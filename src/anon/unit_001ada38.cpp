@@ -191,7 +191,7 @@ extern const char R_0036d820[16] asm("str_idx_name_fmt") = "000%s.idx";
 extern const char R_0036d830[16] asm("str_000gumi_idx") = "000gumi.idx";
 extern const char R_0036d840[8] asm("str_ext_vas") = "vas";
 extern const char R_0036d848[8] asm("str_ext_pss") = "pss";
-extern const char* const R_0036d850[2] asm("D_0036d850") = { R_0036d840, R_0036d848 };
+extern const char* const R_0036d850[2] asm("ys_stream_ext_table") = { R_0036d840, R_0036d848 };
 
 // ---- 001adcf8 from src/anon/batch_w8002_g.cpp
 namespace n001adcf8 {
@@ -305,14 +305,14 @@ u32 idx_read_file(u32 key, u32 buf) {
 // ---- 001ae010 from src/anon/batch_w56.cpp
 namespace n001ae010 {
 struct P1ae { const char* a[2]; };
-extern P1ae D_0036d850 asm("D_0036d850");
+extern P1ae ys_stream_ext_table asm("ys_stream_ext_table");
 char* strrchr(const char*, s32) asm("strrchr");
 s32 strcmp(const char*, const char*) asm("strcmp");
 // Returns 1 when a file name has one of the two stream file extensions.
 s32 filename_is_stream(const char* s) asm("filename_is_stream");
 s32 filename_is_stream(const char* s)
 {
-    P1ae t = D_0036d850;
+    P1ae t = ys_stream_ext_table;
     char* e = strrchr(s, '.');
     if (e) {
         e++;
@@ -1411,13 +1411,13 @@ void func_001af6f0(s32 ev) {
 
 // ---- 001af778 from src/anon/batch_w33.cpp
 namespace n001af778 {
-extern void* D_00350dec asm("D_00350dec");
+extern void* ys_gameover_mset_name asm("ys_gameover_mset_name");
 void* func_001708f8(void*, s32) asm("func_001708f8");
 void* YS__GAMEOVER__get_motion(void*, void*) asm("YS__GAMEOVER__get_motion");
 struct Obj1af { u8 pad[4]; void* a; u8 pad2[40]; void* b; void* c; };
 void gameover_load_motion(Obj1af* o) asm("gameover_load_motion");
 void gameover_load_motion(Obj1af* o) {
-    o->a = func_001708f8(D_00350dec, -1);
+    o->a = func_001708f8(ys_gameover_mset_name, -1);
     o->c = YS__GAMEOVER__get_motion(o, o->b);
 }
 }  // namespace n001af778
@@ -1460,14 +1460,14 @@ s32 YS__GAMEOVER__get_motion(W8008Arg* a, u32 id)
 
 // ---- 001af8d8 from src/anon/auto80_199_queue.cpp
 namespace n001af8d8 {
-extern u32 D_00350dec asm("D_00350dec");
+extern u32 ys_gameover_mset_name asm("ys_gameover_mset_name");
 // Game over: loads the game over files and the object entry needed for the continue
 // scene.
 u32 func_001af8d8(u32 gameOverAddr) asm("_Z13func_001af8d8j");
 u32 func_001af8d8(u32 gameOverAddr) {
     YsGameOver* gameOver = (YsGameOver*)gameOverAddr;
     func_00170320(5000);
-    u32 result = func_00170518(D_00350dec, 5000, 0);
+    u32 result = func_00170518(ys_gameover_mset_name, 5000, 0);
 
     u32 objEntry = (u32)gameOver->s2.a;
     if (objEntry != 0) {

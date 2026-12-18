@@ -900,7 +900,7 @@ void Tz__MCard__GetFname(char* buf, s32 a, s32 mode)
 
 // 00240240 (was src/anon/batch_w1776_nsa.cpp)
 namespace n00240240 {
-extern char D_00371698[] asm("D_00371698");
+extern char str_mcard_root[] asm("str_mcard_root");
 // 001c6fa8: moved to src/anon/unit_001c6e58.cpp (linked unit)
 
 // 001c7048: moved to src/anon/unit_001c6e58.cpp (linked unit)
@@ -914,7 +914,7 @@ void Tz__MCard__GetFullPathFname(char* dst, u32 a, u32 b) asm("Tz__MCard__GetFul
 // Builds "/" + Tz__MCard__GetFname's text in a buffer and copies it twice to dst.
 void Tz__MCard__GetFullPathFname(char* dst, u32 a, u32 b) {
     char buf[80];
-    strcpy_w1776(buf, D_00371698);
+    strcpy_w1776(buf, str_mcard_root);
     s32 l = strlen(buf);
     Tz__MCard__GetFname(&buf[l], a, b);
     l = strlen(buf);
@@ -957,7 +957,7 @@ u32 mcard_get_region_fname(void) {
 namespace n00240360 {
 // ---- 0x240360 ----
 extern void* mcard_fname_buf asm("mcard_fname_buf");
-extern char D_003716b8[] asm("D_003716b8");
+extern char str_mcard_wildcard[] asm("str_mcard_wildcard");
 extern char* mcard_icon_sys_name asm("mcard_icon_sys_name");
 extern char* mcard_icon_name asm("mcard_icon_name");
 extern char* mcard_sys_icon_name asm("mcard_sys_icon_name");
@@ -970,7 +970,7 @@ void Tz__MCard__GetFname(void*, s32, s32) asm("Tz__MCard__GetFname");
 void Tz__MCard__MakeFname(s32 k) asm("Tz__MCard__MakeFname");
 void Tz__MCard__MakeFname(s32 k) {
     if (k == -5) return;
-    if (k == -4) { strcpy(mcard_fname_buf, D_003716b8); return; }
+    if (k == -4) { strcpy(mcard_fname_buf, str_mcard_wildcard); return; }
     if (k == -3) { strcpy(mcard_fname_buf, mcard_icon_sys_name); return; }
     if (k == -2) {
         const char* s;
@@ -1404,7 +1404,7 @@ struct McDirEnt {
 };
 extern McTable* m_card_info asm("m_card_info");
 extern McDirEnt* mcard_dir_entries asm("mcard_dir_entries");
-extern char D_003716d8[] asm("D_003716d8");
+extern char str_mcard_sys[] asm("str_mcard_sys");
 s32 YI_MCARD_GetFileTableMax(s32, s32) asm("_ZN2YI5MCARD15GetFileTableMaxEii");
 void memset(void*, s32, u32) asm("_Z6memsetjjjj");
 s32 strcmp(const char*, const char*) asm("strcmp");
@@ -1424,7 +1424,7 @@ s32 Tz__MCard__UpdateDirInfo(void) {
     for (i = 0; i < n; i++, ent++) {
         if (ent->attr & 0x20) {
             s32 len = strlen(ent->fname);
-            if (len == 18 && strcmp(ent->fname + 0xf, D_003716d8) == 0) {
+            if (len == 18 && strcmp(ent->fname + 0xf, str_mcard_sys) == 0) {
                 m_card_info->hasSystem = 1;
             } else if (len == 17) {
                 if ((u8)(ent->fname[0xf] - '0') < 10) {
@@ -1478,8 +1478,8 @@ struct SaveSel { s8 a, b; };
 extern SaveSel* m_card_info asm("m_card_info");
 extern SaveList* mcard_local_save_list asm("mcard_local_save_list");
 extern DirEnt* mcard_dir_entries asm("mcard_dir_entries");
-extern char D_003716e0[] asm("D_003716e0");
-extern char D_003716e8[] asm("D_003716e8");
+extern char str_mcard_dotdot[] asm("str_mcard_dotdot");
+extern char str_mcard_dot[] asm("str_mcard_dot");
 void Tz__MCard__MakeFname(s32) asm("Tz__MCard__MakeFname");
 s32 func_002349c8(s32, u32) asm("func_002349c8");
 void memset(void*, s32, u32) asm("memset");
@@ -1497,7 +1497,7 @@ s32 Tz__MCard__UpdateLocalInfo(void) {
     memset(mcard_local_save_list, 0, 4);
     mcard_local_save_list->n = n;
     for (s32 i = 0; i < n; i++, e++) {
-        if (strcmp(e->name, D_003716e0) && strcmp(e->name, D_003716e8)) {  // strcmp
+        if (strcmp(e->name, str_mcard_dotdot) && strcmp(e->name, str_mcard_dot)) {  // strcmp
             strcpy(mcard_local_save_list->rec[i].name, e->name);
             if (e->attr & 0x20) mcard_local_save_list->rec[i].type = 1;
             else mcard_local_save_list->rec[i].type = 2;
@@ -2042,8 +2042,8 @@ extern McWork* m_card_info asm("m_card_info");
 extern char* mcard_icon_sys_name asm("mcard_icon_sys_name");
 extern char* mcard_sys_icon_name asm("mcard_sys_icon_name");
 extern char* D_0035ec08 asm("D_0035ec08");
-extern char D_003716e0[] asm("D_003716e0");
-extern char D_003716e8[] asm("D_003716e8");
+extern char str_mcard_dotdot[] asm("str_mcard_dotdot");
+extern char str_mcard_dot[] asm("str_mcard_dot");
 s32 strcmp(const char*, const char*) asm("strcmp");
 // strcmp
 void Tz__MCard__GetFname(char*, s32, s32) asm("Tz__MCard__GetFname");
@@ -2059,8 +2059,8 @@ s32 Tz__MCard__CheckSystem(u8 a) {
     s32 n = W283_GetFileTableMax(m_card_info->slot, 0);
     if (n < 3) return 0;
     for (s32 i = 0; i < n; i++, e++) {
-        if (strcmp(e->name, D_003716e0) == 0) continue;
-        if (strcmp(e->name, D_003716e8) == 0) continue;
+        if (strcmp(e->name, str_mcard_dotdot) == 0) continue;
+        if (strcmp(e->name, str_mcard_dot) == 0) continue;
         if (e->attr & 0x20) continue;
         if (strcmp(e->name, mcard_fname_buf) == 0) {  // strcmp
             if (e->size == 1024) got |= 4;

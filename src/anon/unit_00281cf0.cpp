@@ -254,7 +254,7 @@ void Tz__ItemInfo__ItemInfo(u8* p) {
 // 00281fe0 (was src/anon/batch_w322.cpp)
 namespace n00281fe0 {
 struct W322Pr { s8 a; s8 b; };
-extern W322Pr D_003741b0[] asm("D_003741b0");
+extern W322Pr item_info_type_mask_table[] asm("item_info_type_mask_table");
 s32 find_halfword_index(u32, s32) asm("find_halfword_index");
 // find_halfword_index
 s32 func_002811b0(u32, s32) asm("func_002811b0");
@@ -266,12 +266,12 @@ u32 Tz__ItemInfo__GetItemTypeMask(u8* o, s32 a1, s32 m) {
     u32 r = 0; s32 i;
     if (m == 1 || m == 11 || m == 0) {
         if (a1 == 0) {
-            for (i = 0; D_003741b0[i].a >= 0; i++) r |= 1 << D_003741b0[i].b;
+            for (i = 0; item_info_type_mask_table[i].a >= 0; i++) r |= 1 << item_info_type_mask_table[i].b;
         } else {
             s32 v = find_halfword_index(((ItemInfoWork281*)o)->party_info, a1 < 5 ? a1 - 1 : a1 - 5);  // find_halfword_index
             v = func_002811b0(((ItemInfoWork281*)o)->party_info, v);
-            for (i = 0; D_003741b0[i].a >= 0; i++) {
-                if (D_003741b0[i].a == v) { r = 1 << D_003741b0[i].b; break; }
+            for (i = 0; item_info_type_mask_table[i].a >= 0; i++) {
+                if (item_info_type_mask_table[i].a == v) { r = 1 << item_info_type_mask_table[i].b; break; }
             }
         }
     }

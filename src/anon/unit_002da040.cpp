@@ -2865,13 +2865,13 @@ void mission_add_count(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 
 // 002dd448: add score (10/5/1 per rank) to the mission counter
 struct Score3 { s32 v[3]; };
-extern const Score3 D_00375dc8 asm("D_00375dc8") __attribute__((aligned(4))) = { { 10, 5, 1 } };
+extern const Score3 ti_mg_jump_prize_score_table asm("ti_mg_jump_prize_score_table") __attribute__((aligned(4))) = { { 10, 5, 1 } };
 // Pooh jump minigame: adds the prize score (times the multiplier) to the mission count in play mode 2.
 /*TARGET 002dd448*/
 void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx) asm("Ti__MGJump__on_get_prize");
 void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx)
 {
-    Score3 t = D_00375dc8;
+    Score3 t = ti_mg_jump_prize_score_table;
     if (((TiMgJump*)p)->play_mode == 2) mission_add_count(t.v[idx] * mul, 0);
 }
 }  // namespace n002dd448

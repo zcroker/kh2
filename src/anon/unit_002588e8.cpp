@@ -3553,8 +3553,8 @@ u32 Tz__CMenuHelp__Create_2(u32, u32) asm("Tz__CMenuHelp__Create_2");
 u32 func_00263a58(u32, u32) asm("func_00263a58");
 u32 func_00263d28(void) asm("func_00263d28");
 extern u32 cm_sl_list_sel asm("cm_sl_list_sel");
-extern u32 D_0035f6c4 asm("D_0035f6c4");
-extern u16 D_00372f40[] asm("D_00372f40");
+extern u32 cm_save_help_msg_buf asm("cm_save_help_msg_buf");
+extern u16 cm_save_help_msg_table[] asm("cm_save_help_msg_table");
 // Save/load menu: sets the help text for the current mode: the slot description in the
 // slot list, fixed messages for modes 19 and 12, a formatted message for mode 1,
 // otherwise clears it.
@@ -3565,7 +3565,7 @@ u32 cmsave_update_help_mess(void) {
     u32 id;
     if (v0 == 0) {
         v0 = func_0028b040(cm_sl_list_sel);
-        return func_00263a58(D_00372f40[v0], 1);
+        return func_00263a58(cm_save_help_msg_table[v0], 1);
     }
     id = 0x8A82;
     if (v0 == 19) {
@@ -3573,8 +3573,8 @@ u32 cmsave_update_help_mess(void) {
     }
     if (v0 == 1) {
         u32 a3 = func_0028b040(cm_sl_list_sel);
-        hash_with_seed_choice(D_0035f6c4, 512, 0xB85A, a3);
-        return Tz__CMenuHelp__Create_2(D_0035f6c4, 1);
+        hash_with_seed_choice(cm_save_help_msg_buf, 512, 0xB85A, a3);
+        return Tz__CMenuHelp__Create_2(cm_save_help_msg_buf, 1);
     }
     if (v0 == 12) {
         return func_00263a58(0x8AA1, 1);

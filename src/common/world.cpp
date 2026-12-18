@@ -21,7 +21,7 @@ const char* D_0033cbb8_def[19] asm("world_short_names") = {
 };
 
 // .rodata tables after the strings.
-extern const u32 D_00369ff8_def[19] asm("D_00369ff8") = {
+extern const u32 D_00369ff8_def[19] asm("world_name_table") = {
     0x8211, 0x8212, 0x8213, 0x8214, 0x8215, 0x8216, 0x8217, 0x8218, 0x8219, 0x821a,
     0x821b, 0x821c, 0x821d, 0x821e, 0x821f, 0x8220, 0x8221, 0x8222, 0x8223,
 };
@@ -55,9 +55,9 @@ s32 WORLD__GetIdFromCode(void* p) {
 
 // ---- 00105f80 (from src/anon/tiny_more2.cpp)
 namespace n00105f80 {
-extern u32 D_00369ff8 asm("D_00369ff8");
+extern u32 world_name_table asm("world_name_table");
 u32 WORLD__GetName(u32 world_id,u32 a1,u32 a2,u32 a3) asm("WORLD__GetName");
-u32 WORLD__GetName(u32 world_id,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_00369ff8 + ((u32)world_id << 2) + (0)); }
+u32 WORLD__GetName(u32 world_id,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&world_name_table + ((u32)world_id << 2) + (0)); }
 }  // namespace n00105f80
 
 // ---- 00105f98 (from src/anon/tiny_jal_wrappers_reloc.cpp)

@@ -760,7 +760,7 @@ u32 cana_entry_is_open(u32 a0) asm("_Z18cana_entry_is_openj");
 u32 cana_entry_is_open(u32 a0) {
     u32 s0 = a0;
     u32 result = 1;
-    u32 t = D_003725d0[a0];
+    u32 t = cana_entry_flag_table[a0];
     if (t != 0) {
         result = func_001a6d08(t);
     }
@@ -885,7 +885,7 @@ extern W2446Obj* D_0035ee74 asm("D_0035ee74");
 extern u32 cana_layout asm("cana_layout");
 extern u8 D_00372608[] asm("D_00372608");
 extern u8 D_00372610[][8] asm("D_00372610");
-extern u16 D_003725d8[] asm("D_003725d8");
+extern u16 cana_black_pearl_flag_table[] asm("cana_black_pearl_flag_table");
 extern const s16 D_00372638[] asm("D_00372638");
 s32 func_001a6d08(u32) asm("func_001a6d08");
 void Tz__LaySeq__create(W2446Obj*, s32, s32, s32, u32, u8*, u8*, s32, s32) asm("Tz__LaySeq__create");
@@ -896,7 +896,7 @@ void Tz__CANA__CreateMapBlackPerl(void) asm("Tz__CANA__CreateMapBlackPerl");
 void Tz__CANA__CreateMapBlackPerl(void)
 {
     for (s32 i = 0; i < 4; i++) {
-        if (!func_001a6d08(D_003725d8[i])) continue;
+        if (!func_001a6d08(cana_black_pearl_flag_table[i])) continue;
         u32 t = cana_layout;
         s32 v = D_00372638[i];
         Tz__LaySeq__create(&D_0035ee74[i], 30011, 2, 2, t, D_00372608, D_00372610[i], v, 0);
@@ -1019,13 +1019,13 @@ void Tz__CANA__SetNewFlag(s32 i)
 namespace n00252710 {
 u32 cana_sel_to_item_index(void) asm("cana_sel_to_item_index");
 s32 func_001a6d08(u8) asm("func_001a6d08");
-extern u8 D_00372600[] asm("D_00372600");
+extern u8 cana_item_flag_table[] asm("cana_item_flag_table");
 // Returns 1 when the CANA menu's current item is flagged on in the story flags.
 /*TARGET 00252710*/
 s32 cana_cur_item_flag_on(void) asm("cana_cur_item_flag_on");
 s32 cana_cur_item_flag_on(void) {
     s32 r = 0;
-    u8 c = D_00372600[cana_sel_to_item_index()];
+    u8 c = cana_item_flag_table[cana_sel_to_item_index()];
     if (c) r = func_001a6d08(c) != 0;
     return r;
 }

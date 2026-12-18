@@ -439,9 +439,9 @@ void ttmy_set_msg_by_index(s32 i) {
 namespace n0024f070 {
 struct W93Mdl { u8 pad[392]; s32 f392; u8 p2[408 - 396]; u32 f408; u8 p3[432 - 412]; s32 f432; };
 struct W93Six { s16 id; s16 pad; s16 val; };
-extern s32 D_0035ee2c asm("D_0035ee2c");
+extern s32 ttmy_help_cur_idx asm("ttmy_help_cur_idx");
 extern s32 ttmy_cmark_items[] asm("ttmy_cmark_items");
-extern u32 D_003723b8[] asm("D_003723b8");
+extern u32 ttmy_help_msg_table[] asm("ttmy_help_msg_table");
 union W93MdlP { W93Mdl* p; s32 i; };
 extern W93MdlP ttmy_sel_item asm("ttmy_sel_item");
 extern W93Six D_00372390[] asm("D_00372390");
@@ -458,16 +458,16 @@ void Tz__TTMY__CreateHelpWin(s32 idx) asm("Tz__TTMY__CreateHelpWin");
 // Switches the displayed model slot and reloads/rebinds the model for it.
 void Tz__TTMY__CreateHelpWin(s32 idx)
 {
-    s32 prev = D_0035ee2c;
-    D_0035ee2c = idx;
+    s32 prev = ttmy_help_cur_idx;
+    ttmy_help_cur_idx = idx;
     s32 r = word_table_372368();  // word_table_372368
-    u32 res = D_003723b8[ttmy_cmark_items[idx] ? idx + 5 : idx];
+    u32 res = ttmy_help_msg_table[ttmy_cmark_items[idx] ? idx + 5 : idx];
     if (!dk_obj2d_is_registered(ttmy_sel_item.p)) {
         W93Six* e = &D_00372390[r];
         ttmy_sel_item.p = Tz__MenuItem__start(e->id, 2, 2, ttmy_layout, res, 0);
         ttmy_sel_item.p->f392 = e->val;
         ttmy_sel_item.p->f432 = 2;
-    } else if (prev != D_0035ee2c) {
+    } else if (prev != ttmy_help_cur_idx) {
         W93Six* e = &D_00372390[r];
         func_00138c10(ttmy_sel_item.p, e->id);
         ttmy_sel_item.p->f392 = e->val;
@@ -480,7 +480,7 @@ void Tz__TTMY__CreateHelpWin(s32 idx)
 namespace n0024f1a0 {
 // 0x00244888: definition moved into src/anon/unit_00242478.cpp
 struct E6 { s16 a, b, c; };
-extern s32 D_0035ee2c asm("D_0035ee2c");
+extern s32 ttmy_help_cur_idx asm("ttmy_help_cur_idx");
 extern u8* ttmy_sel_item asm("ttmy_sel_item");
 extern E6 D_00372390[] asm("D_00372390");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -492,13 +492,13 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 void ttmy_sel_item_sync_anim(void) asm("ttmy_sel_item_sync_anim");
 void ttmy_sel_item_sync_anim(void)
 {
-    if (D_0035ee2c < 0) return;
+    if (ttmy_help_cur_idx < 0) return;
     if (!ttmy_sel_item) return;
     if (!dk_obj2d_is_registered(ttmy_sel_item)) return;
-    s32 k = word_table_372368(D_0035ee2c);  // word_table_372368
+    s32 k = word_table_372368(ttmy_help_cur_idx);  // word_table_372368
     s16 v = D_00372390[k].b;
     if (((DkSprite*)ttmy_sel_item)->anim == v) return;
-    D_0035ee2c = -1;
+    ttmy_help_cur_idx = -1;
     func_00138c10(ttmy_sel_item, v);
     ((DkSprite*)ttmy_sel_item)->sq_num = -1;
 }
@@ -507,7 +507,7 @@ void ttmy_sel_item_sync_anim(void)
 // 0024f240 (was src/anon/batch_w49.cpp)
 namespace n0024f240 {
 extern u8* ttmy_sel_item asm("ttmy_sel_item");
-extern u32 D_0035ee2c asm("D_0035ee2c");
+extern u32 ttmy_help_cur_idx asm("ttmy_help_cur_idx");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 word_table_372368(u32) asm("word_table_372368");
 // word_table_372368
@@ -518,7 +518,7 @@ extern E372390 D_00372390[] asm("D_00372390");
 s32 ttmy_sel_item_anim_is_current(void) asm("ttmy_sel_item_anim_is_current");
 s32 ttmy_sel_item_anim_is_current(void) {
     if (ttmy_sel_item == 0 || !dk_obj2d_is_registered(ttmy_sel_item)) return 1;
-    s32 i = word_table_372368(D_0035ee2c);  // word_table_372368
+    s32 i = word_table_372368(ttmy_help_cur_idx);  // word_table_372368
     return ((DkSprite*)ttmy_sel_item)->anim == D_00372390[i].b;
 }
 }  // namespace n0024f240

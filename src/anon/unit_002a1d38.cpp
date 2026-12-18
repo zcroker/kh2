@@ -98,8 +98,8 @@ void jmdiagram_fade_out_list(void) {
 namespace n002a1f40 {
 u32 func_00287bc0(void) asm("func_00287bc0");
 void func_00276c50(u32, u32) asm("func_00276c50");
-extern u32 D_00374b44 asm("D_00374b44");
-extern u32 D_00374b48 asm("D_00374b48");
+extern u32 jm_diagram_help_msg_mode6 asm("jm_diagram_help_msg_mode6");
+extern u32 jm_diagram_help_msg_default asm("jm_diagram_help_msg_default");
 /*TARGET 002a1f40*/
 // 0x00288be8: definition moved into src/anon/unit_00288b00.cpp
 
@@ -108,7 +108,7 @@ void jmdiagram_draw_help_mess(void) asm("jmdiagram_draw_help_mess");
 
 void jmdiagram_draw_help_mess(void) {
     u32 a;
-    if (func_00287bc0() == 6) a = D_00374b44; else a = D_00374b48;
+    if (func_00287bc0() == 6) a = jm_diagram_help_msg_mode6; else a = jm_diagram_help_msg_default;
     func_00276c50(a, 0);
 }
 }  // namespace n002a1f40

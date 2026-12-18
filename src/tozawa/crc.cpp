@@ -12,7 +12,7 @@ void func_00106450(u32*);
 
 ALLOCATOR* tz_heap_allocator;
 u32* tz_crc_table;
-u32 D_0035ecc4 = 0xffffffff;
+u32 tz_crc_value = 0xffffffff;
 
 void Tz__Crc__MakeTable(void);
 void set_global_crc_m1(void);
@@ -73,12 +73,12 @@ void Tz__Crc__MakeTable(void) {
     } while (t1 < 256);
 }
 
-void set_global_crc_m1(void) { D_0035ecc4 = (u32)-1; }
+void set_global_crc_m1(void) { tz_crc_value = (u32)-1; }
 
 u32 crc_byte_update(u8* p, s32 n)
 {
     while (--n >= 0) {
-        D_0035ecc4 = (D_0035ecc4 << 8) ^ tz_crc_table[(D_0035ecc4 >> 24) ^ *p++];
+        tz_crc_value = (tz_crc_value << 8) ^ tz_crc_table[(tz_crc_value >> 24) ^ *p++];
     }
-    return ~D_0035ecc4;
+    return ~tz_crc_value;
 }

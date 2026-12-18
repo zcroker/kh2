@@ -34,7 +34,7 @@ extern u8 D_00329800[] asm("D_00329800"); extern u8 D_00329b40[] asm("D_00329b40
 extern u32 D_003a8e90 asm("D_003a8e90"); extern u32 D_003a8e94 asm("D_003a8e94"); extern u32 D_003a8e98 asm("D_003a8e98"); extern u32 D_003a8e9c asm("D_003a8e9c");
 extern u32 D_00341690 asm("D_00341690"); extern u32 D_00341694 asm("D_00341694");
 extern u32 D_003a8ec8 asm("D_003a8ec8"); extern u32 D_003a8ecc asm("D_003a8ecc");
-extern u64 D_003a8ed0[46] asm("D_003a8ed0");
+extern u64 kn_vu1draw_fb2tex_packet[46] asm("kn_vu1draw_fb2tex_packet");
 #define GSXYZ_aef0(x,y,z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 #define GSXYOFS_aef0(x,y) ((u64)(x) | ((u64)(y) << 32))
 #define GSSCIS_aef0(x0,x1,y0,y1) ((u64)(x0) | ((u64)(x1) << 16) | ((u64)(y0) << 32) | ((u64)(y1) << 48))
@@ -90,7 +90,7 @@ void unit_0010aef0__static_init_and_destroy(int a0, int a1) {
     if (a1 == 0xffff && a0 == 1) D_003a8ecc = 1 << D_00341694;
     if (a1 == 0xffff && a0 == 1) {
         u32 w = D_003a8ec8, h = D_003a8ecc;
-        u64* q = D_003a8ed0;
+        u64* q = kn_vu1draw_fb2tex_packet;
         q[0] = 0x9000000000000001ULL; q[1] = 0xeeeeeeeeeULL;
         q[2] = GSFRAME_aef0(0x140, w >> 6, 0, 0); q[3] = 0x4c;
         q[4] = 0x6800080000aULL; q[5] = 8;

@@ -49,8 +49,8 @@ struct Big {
 };
 struct Inf { u8 kind; u8 pad[3]; u32 n; };
 extern Big* heco_sel_info asm("heco_sel_info");
-extern u8 D_00371ca8[] asm("D_00371ca8");
-extern u8 D_00371cb0[] asm("D_00371cb0");
+extern u8 heco_menu_flag_table0[] asm("heco_menu_flag_table0");
+extern u8 heco_menu_flag_table1[] asm("heco_menu_flag_table1");
 extern u8 D_00371cb8[] asm("D_00371cb8");
 extern u8 D_00371cc0[] asm("D_00371cc0");
 extern s16 D_00371cd0[] asm("D_00371cd0");
@@ -80,7 +80,7 @@ void Tz__HECO__UpdateScore(void) {
     s16* sp = D_00371cd0;
     for (i = 0; i < 4; i++, sp++) {
         if (func_00246968(i)) {
-            Inf* inf = func_001d56c8((func_00246840() ? D_00371cb0 : D_00371ca8)[i]);
+            Inf* inf = func_001d56c8((func_00246840() ? heco_menu_flag_table1 : heco_menu_flag_table0)[i]);
             u8* s2;
             u8* e;
             s32 d;
@@ -133,9 +133,9 @@ u32 heco_entry_is_complete(u32 a0) {
     u32 result = 0;
     u32 s0 = heco_nth_enabled_index(a0);
     if (func_00246840() != 0) {
-        s0 = *((u8*)((u32)&D_00371cb0 + s0));
+        s0 = *((u8*)((u32)&heco_menu_flag_table1 + s0));
     } else {
-        s0 = *((u8*)((u32)&D_00371ca8 + s0));
+        s0 = *((u8*)((u32)&heco_menu_flag_table0 + s0));
     }
 
 struct Ent1d56V { u8 f_0; u8 p1[3]; u32 f_4; };
@@ -243,8 +243,8 @@ struct Sel24 { u8 pad[14664]; s8 cur; };
 struct Sub24 { u8 pad[8]; s8 cur; };
 extern void* heco_top_sel asm("heco_top_sel");
 extern u8* heco_sel_info asm("heco_sel_info");
-extern u8 D_00371ca8[] asm("D_00371ca8");
-extern u8 D_00371cb0[] asm("D_00371cb0");
+extern u8 heco_menu_flag_table0[] asm("heco_menu_flag_table0");
+extern u8 heco_menu_flag_table1[] asm("heco_menu_flag_table1");
 extern u8 D_00371cb8[] asm("D_00371cb8");
 extern u8 D_00371cc0[] asm("D_00371cc0");
 Pad24* func_00167f18(s32) asm("func_00167f18");
@@ -263,7 +263,7 @@ bool Tz__HECO__MoveMaker(u8 down)
     s32 h = func_002891e8(heco_top_sel);
     if (!heco_entry_is_complete(h)) return 0;
     s32 i = heco_nth_enabled_index(h);
-    u32 id = (func_00246840() ? D_00371cb0 : D_00371ca8)[i];
+    u32 id = (func_00246840() ? heco_menu_flag_table1 : heco_menu_flag_table0)[i];
     Info24* info = func_001d56c8(id);
     s32 max = (func_00246840() ? D_00371cc0 : D_00371cb8)[i];
     s32 step = 1;

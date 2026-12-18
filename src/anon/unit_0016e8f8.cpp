@@ -658,10 +658,10 @@ void YS__CACHE_BUFF__thread(void) {
 namespace n0016fa58 {
 void worker_start(void*, s32, void (*)(void), s32) asm("worker_start");
 void YS__CACHE_BUFF__thread(void) asm("YS__CACHE_BUFF__thread");
-extern u8 D_01c5c460[] asm("D_01c5c460");
+extern u8 ys_cache_buff_thread_stack[] asm("ys_cache_buff_thread_stack");
 void YS__CACHE_BUFF__start_thread(void) asm("YS__CACHE_BUFF__start_thread");
 void YS__CACHE_BUFF__start_thread(void) {
-    worker_start(D_01c5c460, 0x3000, YS__CACHE_BUFF__thread, 0);
+    worker_start(ys_cache_buff_thread_stack, 0x3000, YS__CACHE_BUFF__thread, 0);
 }
 } // n0016fa58
 
@@ -1216,7 +1216,7 @@ void YS__CACHE_BUFF__clearLink(void)
 
 // 00170670 (from src/anon/batch_w273.cpp)
 namespace n00170670 {
-extern u32 D_0034dc9c asm("D_0034dc9c");
+extern u32 ys_cache_buff_end asm("ys_cache_buff_end");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 extern u32 ys_cache_buff_flush_limit asm("ys_cache_buff_flush_limit");
 extern u32 D_01c5f460[] asm("D_01c5f460");
@@ -1234,7 +1234,7 @@ void YS__CACHE_BUFF__FlushCompaction(void) {
   YS__CACHE_BUFF__clearLink();
   for (i = 1; i < 7; i++) a[i] = 0;
   a[0] = (u32)D_004fa440;
-  u32 lim = D_0034dc9c;
+  u32 lim = ys_cache_buff_end;
   YsCacheHeader* p = ys_cache_buff_list;
   while (p) {
     s32 t = p->priority;
@@ -1454,7 +1454,7 @@ void YS__CACHE_BUFF__remove_by_name(const char* name)
 namespace n00170b30 {
 extern s32 D_0034dca8 asm("D_0034dca8");
 extern u32 D_01c5c440[] asm("D_01c5c440");
-extern u32 D_0034dc9c asm("D_0034dc9c");
+extern u32 ys_cache_buff_end asm("ys_cache_buff_end");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 void YS__CACHE_BUFF__remove_header(YsCacheHeader*, u32) asm("YS__CACHE_BUFF__remove_header");
 static inline bool func_00170b30_locked(YsCacheHeader* b) { return b->priority >= 10000; }
@@ -1467,16 +1467,16 @@ u32 YS__CACHE_BUFF__FixAlloc(u32 size) {
     size += 127; size &= ~127;
     D_0034dca8--;
     D_01c5c440[D_0034dca8] = size;
-    D_0034dc9c -= size;
+    ys_cache_buff_end -= size;
     for (b = ys_cache_buff_list; b; ) {
         YsCacheHeader* next = b->next;
-        if (D_0034dc9c < b->field_34 + b->size) {
+        if (ys_cache_buff_end < b->field_34 + b->size) {
             if (!func_00170b30_locked(b)) { b->state = 0; b->field_34 = 0; }
             else YS__CACHE_BUFF__remove_header(b, 0);
         }
         b = next;
     }
-    return D_0034dc9c;
+    return ys_cache_buff_end;
 }
 } // n00170b30
 
@@ -1484,7 +1484,7 @@ u32 YS__CACHE_BUFF__FixAlloc(u32 size) {
 namespace n00170c00 {
 void func_00170c00(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00170c00");
 extern u32 D_0034dca8 asm("D_0034dca8");
-extern u32 D_0034dc9c asm("D_0034dc9c");
+extern u32 ys_cache_buff_end asm("ys_cache_buff_end");
 extern u8 D_01c5c440 asm("D_01c5c440");
 // Debug timing helper: adds the next value from a table to a running sum and moves to
 // the next entry.
@@ -1492,10 +1492,10 @@ void func_00170c00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 void func_00170c00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = *(u32*)&D_0034dca8;
     u32* values = (u32*)&D_01c5c440;
-    u32 sum = *(volatile u32*)&D_0034dc9c;
+    u32 sum = *(volatile u32*)&ys_cache_buff_end;
     u32 value = values[idx];
     *(volatile u32*)&D_0034dca8 = idx + 1;
-    *(volatile u32*)&D_0034dc9c = sum + value;
+    *(volatile u32*)&ys_cache_buff_end = sum + value;
 }
 } // n00170c00
 
@@ -1656,7 +1656,7 @@ void func_00170e58(void) {
 
 // 00170e80 (from src/anon/batch_w42.cpp)
 namespace n00170e80 {
-extern s32 D_0034dc9c asm("D_0034dc9c");
+extern s32 ys_cache_buff_end asm("ys_cache_buff_end");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 extern u8 D_004fa440[] asm("D_004fa440");
 // Returns the free space in the object cache buffer between the low and high priority
@@ -1664,7 +1664,7 @@ extern u8 D_004fa440[] asm("D_004fa440");
 s32 YS__CACHE_BUFF__GetFreeSize(void) asm("YS__CACHE_BUFF__GetFreeSize");
 s32 YS__CACHE_BUFF__GetFreeSize(void)
 {
-    s32 end = D_0034dc9c;
+    s32 end = ys_cache_buff_end;
     s32 start = (s32)D_004fa440;
     YsCacheHeader* n = 0;
     while ((n = n ? n->next : ys_cache_buff_list) != 0) {

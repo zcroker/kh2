@@ -358,14 +358,14 @@ u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00143268 from src/anon/tiny.cpp
 namespace n00143268 {
-extern u32 D_0034881e asm("D_0034881e");
+extern u32 dk_octree_skip_all asm("dk_octree_skip_all");
 void dk__Octree__setSkipAll(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22dk__Octree__setSkipAlljjjj");
 void dk__Octree__setSkipAll(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_0034881e = (u8)v;
+    *(u8*)&dk_octree_skip_all = (u8)v;
 }
 }  // namespace n00143268
 
@@ -1158,7 +1158,7 @@ namespace n00144250 {
 extern u8* dk_octree_draw_file asm("dk_octree_draw_file");
 extern u8* dk_octree_model asm("dk_octree_model");
 extern u8 D_0034881d asm("D_0034881d");
-extern u8 D_0034881e asm("D_0034881e");
+extern u8 dk_octree_skip_all asm("dk_octree_skip_all");
 void dk__OctDrawFile__calcViewFrustumMatrix(u8*) asm("dk__OctDrawFile__calcViewFrustumMatrix");
 void dk__OctDrawFile__clearDrawListFlags(u8*) asm("dk__OctDrawFile__clearDrawListFlags");
 void dk__Octree__buildOcclusionFrustum(void) asm("dk__Octree__buildOcclusionFrustum");
@@ -1177,7 +1177,7 @@ void func_00144250(void) {
     s16 list[2048];
     u8 m[64] __attribute__((aligned(16)));
     s32 n;
-    if (D_0034881e == 1) return;
+    if (dk_octree_skip_all == 1) return;
     dk__OctDrawFile__calcViewFrustumMatrix(dk_octree_draw_file);
     dk__OctDrawFile__clearDrawListFlags(dk_octree_draw_file);
     dk__Octree__buildOcclusionFrustum();

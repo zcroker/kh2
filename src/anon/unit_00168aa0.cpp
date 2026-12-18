@@ -303,12 +303,12 @@ u32 YS__EVENT_SKIP__FieldInit() asm("_Z25YS__EVENT_SKIP__FieldInitv");
 u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13YS__FieldInitjjjj");
 // 0x0014f2d8: definition moved into src/anon/unit_0014ecb8.cpp
 
-extern u32 D_004f6280 asm("D_004f6280");
+extern u32 ys_area_loaded_id asm("ys_area_loaded_id");
 // Field start: resets a global and runs the player, jumper and event skip field init.
 u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14;
     r14 = (u32)((s32)0u + (-1));
-    D_004f6280 = r14;
+    ys_area_loaded_id = r14;
     u32 (*fp_call0_00179bc8)() = YS__PLAYER__FieldInit;
     r2 = fp_call0_00179bc8();
     u32 (*fp_call0_0019ef60)() = YS__JUMPER__FieldInit;
@@ -333,7 +333,7 @@ void ys_area_init_clear_work(u32 a0) {
         func_00170a50();
         return;
     }
-    if ((s32)D_004f6280 == t5) {
+    if ((s32)ys_area_loaded_id == t5) {
         func_00170a50();
     }
 }
@@ -346,7 +346,7 @@ namespace n00169030 {
 // ---- 00169030
 struct Area169 { u8 id; u8 pad[3]; u8 f4[1]; };
 extern Area169 area_current asm("area_current");
-extern u32 D_004f6280 asm("D_004f6280");
+extern u32 ys_area_loaded_id asm("ys_area_loaded_id");
 void YS__FILE__Init(u32) asm("YS__FILE__Init");
 s32 func_001688b8(void) asm("func_001688b8");
 void func_00102448(u32, s32) asm("func_00102448");
@@ -372,11 +372,11 @@ void YS__RECOV__Exec(u32) asm("YS__RECOV__Exec");
 void YS__AreaInit(u32 a) asm("YS__AreaInit");
 void YS__AreaInit(u32 a) {
     Area169* ar = &area_current;
-    if (ar->id != D_004f6280) {
+    if (ar->id != ys_area_loaded_id) {
         YS__FILE__Init(ar->id);
         while (func_001688b8()) func_00102448(a, 0);
         ys_area_init_clear_work(ar->id);
-        D_004f6280 = ar->id;
+        ys_area_loaded_id = ar->id;
     }
     YS__OBJENTRY__reset_request_ids();
     YS__AREADATA__Init(ar);

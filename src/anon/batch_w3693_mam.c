@@ -14,8 +14,8 @@ typedef struct Cur { s8 a, b; } Cur;
 extern Cur* m_card_info;
 extern Rec* mcard_dir_entries;
 extern char* mcard_fname_buf;
-extern char D_003716e0[];
-extern char D_003716e8[];
+extern char str_mcard_dotdot[];
+extern char str_mcard_dot[];
 extern Ent D_01dae688[];
 extern Ent D2_01dae688[] asm("D_01dae688");
 void Tz__MCard__MakeFname(s32);
@@ -32,7 +32,7 @@ s32 Tz__MCard__ChkFileSize(s32 mode)
     Tz__MCard__MakeFname(m_card_info->b);
     n = mcard_gftmax_w8017(m_card_info->a, 0);
     for (i = 0; i < n; i++, r++) {
-        if (strcmp(r->name, D_003716e0) && strcmp(r->name, D_003716e8)) {
+        if (strcmp(r->name, str_mcard_dotdot) && strcmp(r->name, str_mcard_dot)) {
             Ent* e = D_01dae688;
             sum += round_up_1024(r->val);
             if (strcmp(r->name, mcard_fname_buf) == 0) {

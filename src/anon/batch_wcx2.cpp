@@ -139,7 +139,7 @@ void func_0013f160(void);
 void YS__EVENT__set_phase(Obj15*, s32, s32, f32);
 void YS__EVENT__phase_fadein(Obj15* p);  // 0x00197430: definition moved into src/anon/unit_00195d00.cpp
 
-extern s8 D_0036d0c8[];
+extern s8 str_tag_comd2[];
 extern u8* ys_player;
 void YS__STDOBJ__reset_special_command(u8*) asm("_Z33YS__STDOBJ__reset_special_commandjjjj");
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
@@ -652,7 +652,7 @@ struct Kind9 { u8 pad[4]; u8 k; };
 struct Obj9 { u8 pad[12]; u8* owner; u8 pad2[24]; Kind9* kind; u8 team; };
 struct Ent9 { Obj9* obj; u8 pad[12]; u8 sub[32]; };
 struct List9 { s32 n; u8 pad[12]; Ent9 e[1]; };
-extern u8 D_0036cce0[][7];
+extern u8 ys_attack_kind_hit_table[][7];
 s32 YS__ATTACK_CHECK__is_hit(u8*, Obj9*);  // state_check5or6
 s32 state_dispatch_0_1_3(u8*, u8*);  // state_dispatch_0_1_3
 s32 YS__ATTACK_WORK__is_reflect_range(Ent9*, Ent9*);
@@ -1001,9 +1001,9 @@ struct Hdr49 { u8 pad[8]; s32 n0; s32 o0; s32 n1; s32 o1; };
 struct Thr49 { u8 pad[48]; void* fn; };
 struct Th49 { u32 pad; u32 id; };
 union U49 { Hdr49* p; u8 c; };
-extern U49 D_0035eb10;
-extern s32 D_0035eb20[2];
-extern s32 D_0035eb18[2];
+extern U49 yi_vibration_header;
+extern s32 yi_vibration_data[2];
+extern s32 yi_vibration_counts[2];
 extern s32 yi_vibration_active;
 extern s32 yi_vibration_timer;
 extern s32 yi_vibration_length;
@@ -1627,7 +1627,7 @@ extern AllocObj254* menu_allocator;
 extern u8 dk_obj2d_vtable[];
 extern u8 tz_layout_vtable[];
 extern u8 D_0035ebb8[];
-extern u8 D_00372988[], D_00372a18[], D_00372978[], D_003729a8[], D_003729b0[], D_003729b8[], D_00372990[], D_00372998[];
+extern u8 D_00372988[], D_00372a18[], cm_top_font_color_seq_table[], D_003729a8[], D_003729b0[], D_003729b8[], D_00372990[], D_00372998[];
 extern u16 D_00372aa6;
 u8* menu_alloc_caller(u32 size);
 void func_0031a838(u8* p);
@@ -2214,7 +2214,7 @@ extern VObj2b4* D_0035f674;
 extern void* D_0035f678;
 extern VObj2b4* cm_sl_light_cur;
 extern VObj2b4* D_0035f6c0;
-extern void* D_0035f6c4;
+extern void* cm_save_help_msg_buf;
 extern void* cm_sl_warning_mess_buf;
 extern Heap2b4* D_0032ba14_47a0 asm("menu_allocator");
 void SelectDtor2b4(void* p) asm("_ZN2Tz6SelectD1Ev");
@@ -4201,8 +4201,8 @@ extern s32 D_0035ed24_246 asm("heco_sel");
 extern s32 D_0035ed20_246 asm("heco_top_sel");
 extern s32 D_0035ed38_246 asm("heco_help_msg");
 extern u8* D_0035ed40_246 asm("heco_sel_info");
-extern u8 D_00371ca8[];
-extern u8 D_00371cb0[];
+extern u8 heco_menu_flag_table0[];
+extern u8 heco_menu_flag_table1[];
 s32 func_00287cd0();
 s32 func_00289380_x10618(s32) asm("select_update_input");
 s32 func_0028acc8_x10619(s32) asm("func_0028acc8");
@@ -4321,7 +4321,7 @@ s32 damage_kind_is_0_or_2_to_5(void*, u8* p);
 // --------------------
 struct E256a58 { u8 pad[20]; u16 id; u8 pad2[14]; };
 extern s32 D_0035f01c_256 asm("camp_menu_list_sel");
-extern E256a58 D_00372a28[];
+extern E256a58 cm_top_sel_seq_table[];
 s32 func_0028b040_x10886(s32) asm("func_0028b040");
 s32 nth_set_bit_index(s32);
 void func_00263a58(s32, s32);
@@ -5903,9 +5903,9 @@ void obj_ctor_copy(Obj324bc0* d, Obj324bc0* s);  // 0x00324bc0: definition moved
 
 // --------------------
 // dk::Camera::draw2Camera: lazily construct the two full-screen fade sprites, then draw them.
-extern s8 D_004f3b50;
+extern s8 dk_camera_draw2_rect_guard;
 extern s8 D_004f3b58;
-extern u8 D_004f3b60[];
+extern u8 dk_camera_draw2_rect[];
 extern u8 D_004f3e70[];
 extern u8 screen_blend_b_alpha;
 extern u8 screen_blend_a_alpha;
@@ -6850,9 +6850,9 @@ extern f32 D_0036d4a8;
 // --------------------
 // 0014a500: per-frame update of the full-screen Ft4 sprite (store/load image, UVs, rotation)
 extern u8 dk_blur_ft4[];
-extern f32 D_00349390;
-extern s32 D_00349394;
-extern f32 D_00349398;
+extern f32 dk_blur_rot_speed;
+extern s32 dk_blur_rot_frames;
+extern f32 dk_blur_rot_timer;
 extern u8 dk_blur_enable;
 extern u8 dk_blur_type;
 extern u8 D_0034939e;

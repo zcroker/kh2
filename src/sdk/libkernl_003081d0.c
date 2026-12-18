@@ -74,13 +74,13 @@ int sifcmd_set_dma_with_tail(SifDmaData_w3695 *src, int n, int mode)
 }
 
 /* ---- 0x308310 */
-extern int D_003660d8;
+extern int sif_cmd_initialized;
 extern unsigned char func_00308248_u(int, int, int) asm("sifcmd_set_dma_with_tail");
 extern unsigned char func_003059e0_u(int, int) asm("func_003059e0");
 int sifcmd_set_dma(int a, int b)
 {
     int s = DIntr();
-    if (D_003660d8) {
+    if (sif_cmd_initialized) {
         if (s) EIntr();
         return func_00308248_u(a, b, 0);
     } else {
@@ -94,7 +94,7 @@ extern int func_00308248_i(int, int, int) asm("sifcmd_set_dma_with_tail");
 extern int func_003059f0_i(int, int) asm("func_003059f0");
 int isifcmd_set_dma(int a, int b)
 {
-    if (D_003660d8)
+    if (sif_cmd_initialized)
         return func_00308248_i(a, b, 1);
     return func_003059f0_i(a, b);
 }
@@ -120,11 +120,11 @@ void sceSifInitCmd(void)
     int i;
     unsigned int r;
     DIntr();
-    if (D_003660d8) {
+    if (sif_cmd_initialized) {
         EIntr();
         return;
     }
-    D_003660d8 = 1;
+    sif_cmd_initialized = 1;
     sif_cmd_data.pktbuf = (unsigned int)D_01e35700 | 0x20000000;
     sif_cmd_data.cmdbuf = (void *)((unsigned int)D_01e35780 | 0x20000000);
     sif_cmd_data.iopbuf = 0;
@@ -180,7 +180,7 @@ void sceSifExitCmd(void)
 {
     DisableDmac(5);
     func_00305350(5, D_01e357d4);
-    D_003660d8 = 0;
+    sif_cmd_initialized = 0;
 }
 
 /* ---- 0x308688 (gap) */

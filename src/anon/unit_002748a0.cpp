@@ -1626,10 +1626,10 @@ s32 Tz_Jiminy_GetSelectPos(s32 index) {
 
 // 00276678 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 00276678
-extern u32 D_00373d88 asm("D_00373d88");
+extern u32 jiminy_scr_bar_seq_table asm("jiminy_scr_bar_seq_table");
 /*TARGET 00276678*/
 void* Tz_Jiminy_GetScrBarSeqTbl() asm("_ZN2Tz6Jiminy15GetScrBarSeqTblEv");
-void* Tz_Jiminy_GetScrBarSeqTbl() { return &D_00373d88; }
+void* Tz_Jiminy_GetScrBarSeqTbl() { return &jiminy_scr_bar_seq_table; }
 }  // Tz
 
 // 00276688 (gap, written for the unit)
@@ -1883,11 +1883,11 @@ u32 func_00276c18(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00276c38 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 00276c38
-extern u32 D_00373da0 asm("D_00373da0");
+extern u32 jiminy_font_color_seq_table asm("jiminy_font_color_seq_table");
 /*TARGET 00276c38*/
 s32 Tz_Jiminy_GetFontColorSeqNum(s32 index) asm("_ZN2Tz6Jiminy18GetFontColorSeqNumEi");
 s32 Tz_Jiminy_GetFontColorSeqNum(s32 index) {
-    return static_cast<s32>(*(s16*)((u32)&D_00373da0 + ((u32)index << 1)));
+    return static_cast<s32>(*(s16*)((u32)&jiminy_font_color_seq_table + ((u32)index << 1)));
 }
 }  // Tz
 
@@ -2260,5 +2260,5 @@ extern const u32 R_00373d68[2] asm("jiminy_parent_seq_table1") __attribute__((al
 extern const u32 R_00373d70[2] asm("D_00373d70") __attribute__((aligned(4))) = { 0x2f622f60, 0x2f61 };
 extern const u32 R_00373d78[2] asm("D_00373d78") __attribute__((aligned(4))) = { 0x890087, 0x88 };
 extern const u32 R_00373d80[2] asm("D_00373d80") __attribute__((aligned(4))) = { 0x250023, 0x24 };
-extern const u32 R_00373d88[6] asm("D_00373d88") __attribute__((aligned(4))) = { 0x8b0001, 0x8c008a, 0x8b0001, 0x8c008a, 0x8b0001, 0x8c008a };
-extern const u32 R_00373da0[4] asm("D_00373da0") __attribute__((aligned(4))) = { 0x8e0094, 0x930095, 0x8f0090, 0x8d };
+extern const u32 R_00373d88[6] asm("jiminy_scr_bar_seq_table") __attribute__((aligned(4))) = { 0x8b0001, 0x8c008a, 0x8b0001, 0x8c008a, 0x8b0001, 0x8c008a };
+extern const u32 R_00373da0[4] asm("jiminy_font_color_seq_table") __attribute__((aligned(4))) = { 0x8e0094, 0x930095, 0x8f0090, 0x8d };

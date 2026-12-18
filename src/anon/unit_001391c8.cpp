@@ -1010,19 +1010,19 @@ u32 Obj2D::GetAllocator() { using namespace ::n0013a1d8; using ::n0013a1d8::dk_o
 // ---- 0013a1e8 from src/anon/tiny_more2.cpp
 namespace n0013a1e8 {
 extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
-extern u32 D_00347f84 asm("D_00347f84");
+extern u32 dk_obj2d_saved_heap asm("dk_obj2d_saved_heap");
 void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z22dk__Obj2D__pushManagerjjjj");
-void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; D_00347f84 = dk_obj2d_heap; }
+void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; dk_obj2d_saved_heap = dk_obj2d_heap; }
 }  // namespace n0013a1e8
 
 // ---- 0013a200 from src/anon/batch_w1.cpp
 namespace n0013a200 {
 extern s32 dk_obj2d_heap asm("dk_obj2d_heap");
-extern s32 D_00347f84 asm("D_00347f84");
+extern s32 dk_obj2d_saved_heap asm("dk_obj2d_saved_heap");
 void dk__Obj2D__popManager(void) asm("dk__Obj2D__popManager");
 void dk__Obj2D__popManager(void) {
-    dk_obj2d_heap = D_00347f84;
-    D_00347f84 = 0;
+    dk_obj2d_heap = dk_obj2d_saved_heap;
+    dk_obj2d_saved_heap = 0;
 }
 }  // namespace n0013a200
 

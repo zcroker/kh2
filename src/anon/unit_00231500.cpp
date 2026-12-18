@@ -69,7 +69,7 @@ extern W1695Track* sa_event_camera_wk asm("sa_event_camera_wk");
 extern s32 sa_event_frame asm("sa_event_frame");
 extern f32 D_0035de1c asm("D_0035de1c");
 extern u8 D_0035de0a asm("D_0035de0a");
-extern u8 D_0035de0b asm("D_0035de0b");
+extern u8 sa_event_bin_seq_start_camera asm("sa_event_bin_seq_start_camera");
 extern s32 D_0035de10 asm("D_0035de10");
 extern u8 D_0035de14 asm("D_0035de14");
 extern u8 D_0035de15 asm("D_0035de15");
@@ -141,7 +141,7 @@ void sa__EVENT__camera_ctrl(void) {
             sa_event_camera.target = *D_0035de18 * sa_event_camera.target;
         }
         f32 fov = cam->fov * 0.0174532924f;
-        dk__EventCamera__lookAt(cam->eye, cam->target, cam->roll, fov, 1, D_0035de14, D_0035de15, D_0035de0b);
+        dk__EventCamera__lookAt(cam->eye, cam->target, cam->roll, fov, 1, D_0035de14, D_0035de15, sa_event_bin_seq_start_camera);
         n++;
         W1695_setCameraNumber(0);
     }
@@ -363,7 +363,7 @@ void sa__EVENT__set_bin_seq_objcamera(s16* p) {
 
 // 00232100 (was src/anon/tiny.cpp)
 namespace n00232100 {
-extern u32 D_0035de0b asm("D_0035de0b");
+extern u32 sa_event_bin_seq_start_camera asm("sa_event_bin_seq_start_camera");
 /*TARGET 00232100*/
 void sa__EVENT__set_bin_seq_start_camera(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35sa__EVENT__set_bin_seq_start_camerajjjj");
 void sa__EVENT__set_bin_seq_start_camera(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -371,7 +371,7 @@ void sa__EVENT__set_bin_seq_start_camera(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_0035de0b = (u8)v;
+    *(u8*)&sa_event_bin_seq_start_camera = (u8)v;
 }
 }  // namespace n00232100
 
@@ -499,7 +499,7 @@ s32 func_00105c30(void) asm("func_00105c30");
 s32 get_voice_language_flag(void) asm("get_voice_language_flag");
 extern u32 region_language asm("region_language");
 extern u32 region_data_language asm("region_data_language");
-extern u8 D_003712d0 asm("D_003712d0");
+extern u8 str_voice_lang_fj asm("str_voice_lang_fj");
 /*TARGET 00232348*/
 // 0x001e6b00: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -509,7 +509,7 @@ u32 sa__EVENT__getVoiceLanguage(void) asm("sa__EVENT__getVoiceLanguage");
 u32 sa__EVENT__getVoiceLanguage(void) {
     u32 r;
     if (func_00105c30() == 8) {
-        if (get_voice_language_flag()) r = (u32)&D_003712d0;
+        if (get_voice_language_flag()) r = (u32)&str_voice_lang_fj;
         else r = region_language;
     } else r = region_data_language;
     return r;

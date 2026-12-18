@@ -2943,7 +2943,7 @@ static inline void MtxInverseOrtho(Mtx* m) {
         "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsqc2 $vf4, 48(%0)"
         : : "r"(m) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
-extern f32 D_00362d70 asm("D_00362d70");
+extern f32 ti_mg_al_escape_fov asm("ti_mg_al_escape_fov");
 u8* kn__getProjection(s32) asm("kn__getProjection");
 // buffer_get_256
 void kn__Projection__setFOV(u8*, s32, f32) asm("kn__Projection__setFOV");
@@ -2960,7 +2960,7 @@ void Ti__MG_ALEscape__task_update_camera(u8* mgALEscape, u32, u32, u32) {
     u8* v = kn__getProjection(1);  // buffer_get_256
     Mtx tmp;
     Mtx* d;
-    kn__Projection__setFOV(v, 1, D_00362d70 * 0.017453292f);
+    kn__Projection__setFOV(v, 1, ti_mg_al_escape_fov * 0.017453292f);
     kn__Projection__calcMatrix(v);
     kn::CameraLayout* c = (kn::CameraLayout*)kn__getCamera(1);  // buffer_get_by_index
     Ti__Afp__calc_node_world_matrix(&tmp, (u32)((MgALEscape*)mgALEscape)->afp, ((MgALEscape*)mgALEscape)->course_info[8], 1);
@@ -3151,7 +3151,7 @@ struct C2040Mtx {
         return r;
     }
 } __attribute__((aligned(16)));
-extern f32 D_00362d70 asm("D_00362d70");
+extern f32 ti_mg_al_escape_fov asm("ti_mg_al_escape_fov");
 C2040Mtx Ti__MG_ALEscape__calc_afp_matrix_1(void*) asm("Ti__MG_ALEscape__calc_afp_matrix_1");
 f32 tanf(f32) asm("tanf");
 f32 fabsf(f32) asm("fabsf");
@@ -3164,7 +3164,7 @@ void Ti__MG_ALEscape__correct_pos(void* self, C2040Vec* v, C2040Vec* mn, C2040Ve
     C2040Mtx inv = m.inverse();
     v->w = 1.0f;
     *v = inv * *v;
-    f32 t = tanf(D_00362d70 * 0.5f * 0.017453292f) * fabsf(v->z);
+    f32 t = tanf(ti_mg_al_escape_fov * 0.5f * 0.017453292f) * fabsf(v->z);
     f32 hx = t * 4.0f / 3.0f;
     if (hx - mx->x < v->x) v->x = hx - mx->x;
     if (v->x < mn->x - hx) v->x = mn->x - hx;

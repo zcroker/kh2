@@ -657,7 +657,7 @@ extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035ebb8[] asm("D_0035ebb8");
 extern u8 D_00372988[] asm("D_00372988");
 extern u8 D_00372a18[] asm("D_00372a18");
-extern u8 D_00372978[] asm("D_00372978");
+extern u8 cm_top_font_color_seq_table[] asm("cm_top_font_color_seq_table");
 extern u8 D_003729a8[] asm("D_003729a8");
 extern u8 D_003729b0[] asm("D_003729b0");
 extern u8 D_003729b8[] asm("D_003729b8");
@@ -716,7 +716,7 @@ void Tz__CmTop__Setup(void) {
     D_0035f040 = m;
     Tz__MenuUtil__CreateLay(g_menuObj254, 30002, 0, 0, 0, 1, 0, 0, 0);
     Tz__Layout__SetImageCache(g_menuObj254);
-    func_00290cf0(D_0035f018, g_menuObj254, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, tz_menu_priority + 3, D_00372a18, D_00372978);
+    func_00290cf0(D_0035f018, g_menuObj254, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, tz_menu_priority + 3, D_00372a18, cm_top_font_color_seq_table);
     Tz__SelHist__Init(camp_menu_lay_unit_seq, camp_menu_lay_unit_image, g_menuObj254, D_003729a8, D_003729b0);
     Tz__CMenuHelp__Init(camp_menu_lay_unit_seq, camp_menu_lay_unit_image, g_menuObj254, D_00372988, D_003729b8);  // store_globals_and_init
     func_002590b0(D_0035f040, 30003, g_menuObj254, D_00372988, D_00372990, -1, 0, 0);
@@ -1020,7 +1020,7 @@ void func_002551a8(void) { D_0035f057 = 0; }
 // 002551b8 (was src/anon/batch_w1614.cpp)
 namespace n002551b8 {
 struct Ent36 { u8 pad[8]; u8 text[10]; u16 id; u8 pad2[16]; };
-extern Ent36 D_00372a28[] asm("D_00372a28");
+extern Ent36 cm_top_sel_seq_table[] asm("cm_top_sel_seq_table");
 extern s8 D_0035f05b asm("D_0035f05b");
 extern s8 D_0035f05c asm("D_0035f05c");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
@@ -1085,8 +1085,8 @@ void Tz__CmTop__SetupTop(void)
     for (s32 i = 0; i < 8; i++) {
         if (((cm_top_enabled_selectors >> i) ^ 1) & 1 & 0xff) continue;
         r = -1;
-        Ent36* e = (Ent36*)((u8*)(i * 36) + (u32)D_00372a28);
-        Tz__Select__SetItem(camp_menu_list_sel, n, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, e->id, e, (u8*)(i * 36) + (u32)D_00372a28[0].text);
+        Ent36* e = (Ent36*)((u8*)(i * 36) + (u32)cm_top_sel_seq_table);
+        Tz__Select__SetItem(camp_menu_list_sel, n, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, e->id, e, (u8*)(i * 36) + (u32)cm_top_sel_seq_table[0].text);
         Tz__Select__SetExOffset(camp_menu_list_sel, n, 0, -1);
         u8* o = func_002891b8(camp_menu_list_sel, n);
         func_00139620(o);
@@ -1716,14 +1716,14 @@ namespace n00256a58 {
 // --------------------
 struct E256a58 { u8 pad[20]; u16 id; u8 pad2[14]; };
 extern s32 D_0035f01c_256 asm("camp_menu_list_sel");
-extern E256a58 D_00372a28[] asm("D_00372a28");
+extern E256a58 cm_top_sel_seq_table[] asm("cm_top_sel_seq_table");
 s32 func_0028b040_x10886(s32) asm("func_0028b040");
 s32 nth_set_bit_index(s32) asm("nth_set_bit_index");
 void func_00263a58(s32, s32) asm("func_00263a58");
 /*TARGET 00256a58*/
 void Tz__CmTop__UpdateHelpMess() asm("Tz__CmTop__UpdateHelpMess");
 void Tz__CmTop__UpdateHelpMess() {
-    func_00263a58(D_00372a28[nth_set_bit_index(func_0028b040_x10886(D_0035f01c_256))].id, 1);
+    func_00263a58(cm_top_sel_seq_table[nth_set_bit_index(func_0028b040_x10886(D_0035f01c_256))].id, 1);
 }
 }  // namespace n00256a58
 
@@ -2048,10 +2048,10 @@ s32 CmTop_GetSelectPos(s32 index) {
 
 // 002570e0 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { namespace n002570e0 { // method (was CmTop::GetTopSelSeqTbl)
-extern u16 D_00372a28 asm("D_00372a28");
+extern u16 cm_top_sel_seq_table asm("cm_top_sel_seq_table");
 /*TARGET 002570e0*/
 u16* CmTop_GetTopSelSeqTbl() asm("_ZN2Tz5CmTop15GetTopSelSeqTblEv");
-u16* CmTop_GetTopSelSeqTbl() { return (u16*)&D_00372a28; }
+u16* CmTop_GetTopSelSeqTbl() { return (u16*)&cm_top_sel_seq_table; }
 } }  // Tz
 
 // 002570f0 (was src/tozawa/cmenu_top.cpp)
@@ -2074,11 +2074,11 @@ void* CmTop_GetTopPlateSeqTbl(s32 index) {
 
 // 00257118 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { namespace n00257118 { // method (was CmTop::GetTopPlate2SeqTbl)
-extern u32 D_003729f0 asm("D_003729f0");
+extern u32 cm_top_plate2_seq_table asm("cm_top_plate2_seq_table");
 /*TARGET 00257118*/
 void* CmTop_GetTopPlate2SeqTbl(s32 index) asm("_ZN2Tz5CmTop18GetTopPlate2SeqTblEi");
 void* CmTop_GetTopPlate2SeqTbl(s32 index) {
-    return reinterpret_cast<void*>((u32)&D_003729f0 + ((u32)index << 3));
+    return reinterpret_cast<void*>((u32)&cm_top_plate2_seq_table + ((u32)index << 3));
 }
 } }  // Tz
 
@@ -2094,11 +2094,11 @@ void* CmTop_GetItemInfo() {
 
 // 00257140 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { namespace n00257140 { // method (was CmTop::GetFontColorSeqNum)
-extern u32 D_00372978 asm("D_00372978");
+extern u32 cm_top_font_color_seq_table asm("cm_top_font_color_seq_table");
 /*TARGET 00257140*/
 s32 CmTop_GetFontColorSeqNum(s32 index) asm("_ZN2Tz5CmTop18GetFontColorSeqNumEi");
 s32 CmTop_GetFontColorSeqNum(s32 index) {
-    return (s32)(*(s16*)((u32)&D_00372978 + ((u32)index << 1)));
+    return (s32)(*(s16*)((u32)&cm_top_font_color_seq_table + ((u32)index << 1)));
 }
 } }  // Tz
 
@@ -2676,7 +2676,7 @@ namespace n00257e00 {
 struct Ent { u8 pad[0x1c]; s8 a[4]; s8 b[4]; };
 struct Sub { u8 pad[0x54]; u16 f54; };
 struct Obj2 { u8 pad[0x244]; Sub* p244; };
-extern Ent D_00372a28[] asm("D_00372a28");
+extern Ent cm_top_sel_seq_table[] asm("cm_top_sel_seq_table");
 extern void* cm_top_party_info asm("cm_top_party_info");
 s32 func_001a6d08(s32) asm("func_001a6d08");
 s32 func_00281100(void*) asm("func_00281100");
@@ -2692,7 +2692,7 @@ s32 Tz__CmTop__GetEnbableSelector(void) {
     s32 mask = 0;
     for (i = 0; i < 8; i++) {
         if (i == 1) continue;
-        Ent* e = &D_00372a28[i];
+        Ent* e = &cm_top_sel_seq_table[i];
         ok = 1;
         {
             s8* p;
@@ -2706,7 +2706,7 @@ s32 Tz__CmTop__GetEnbableSelector(void) {
         }
         if (!ok) continue;
         Ent* f;
-        for (j = 0, f = &D_00372a28[i]; j < 4; j++) {
+        for (j = 0, f = &cm_top_sel_seq_table[i]; j < 4; j++) {
             s8 c = *(f->b + j);
             if (c < 0) break;
             if (func_001a6d08(c) != 0) { ok = 0; break; }

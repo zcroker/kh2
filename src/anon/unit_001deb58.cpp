@@ -27,7 +27,7 @@
 #include "../yasui/libys/party_obj.h"
 
 // Globals reached by address (symbols for the shiftable build).
-extern u32 SR_00352b54 asm("D_00352b54");
+extern u32 SR_00352b54 asm("ys_global_object_prev");
 
 // 001deb58 (was src/anon/perm_001deb58.cpp)
 namespace n001deb58 {
@@ -642,7 +642,7 @@ struct O1df670 {
     Pair1df670* pair;
     u32 flags;
 };
-extern s32 D_00352b50 asm("D_00352b50");
+extern s32 ys_global_object asm("ys_global_object");
 s32 YS__OBJ__is_exist(Model1df670*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_stop(Model1df670*) asm("YS__OBJ__is_stop");
 void set_flag_bit22(void*, s32) asm("set_flag_bit22");
@@ -658,7 +658,7 @@ void kn__ModelObj__getPartMatrix(void*, u16, W1df670Mtx*) asm("kn__ModelObj__get
 void ryj__PAX__MANAGER__get_obj_data(O1df670* o) asm("ryj__PAX__MANAGER__get_obj_data");
 void ryj__PAX__MANAGER__get_obj_data(O1df670* o)
 {
-    switch (D_00352b50) {
+    switch (ys_global_object) {
     case 1:
         if (!YS__OBJ__is_exist(o->model)) {
             o->flags |= 0x10;
@@ -813,7 +813,7 @@ union F1df { f32 f; u32 u; };
 struct V1df { F1df x, y, z; };
 u8* func_001946f0(u32) asm("func_001946f0");
 V1df* func_001dc670(u32) asm("func_001dc670");
-extern s32 D_00352b50 asm("D_00352b50");
+extern s32 ys_global_object asm("ys_global_object");
 /*TARGET 001dfca8*/
 // sets the model tint from the light colour, optionally as greyscale
 void ryj__PAX__MANAGER__set_obj_color(RyjPaxObj* self, u8 grey) asm("ryj__PAX__MANAGER__set_obj_color");
@@ -822,7 +822,7 @@ void ryj__PAX__MANAGER__set_obj_color(RyjPaxObj* self, u8 grey) {
     f32 g = 1.0f;
     f32 r = g;
     f32 b = g;
-    if (D_00352b50 == 1) {
+    if (ys_global_object == 1) {
         u8* c = func_001946f0(self->bind);
         r = c[0] * 0.0078125f;
         g = c[1] * 0.0078125f;
@@ -847,7 +847,7 @@ struct Hdr_1dfdb8 { u8 pad[6]; u16 id; };
 struct Part_1dfdb8 { u8 pad[0xaf8]; Part_1dfdb8* l; Part_1dfdb8* r; };
 struct Obj_1dfdb8 { u8 pad[0x40]; s32 x40; Hdr_1dfdb8* h; Part_1dfdb8* p; };
 f32 func_00194690(Part_1dfdb8*) asm("func_00194690");
-extern s32 D_00352b50 asm("D_00352b50");
+extern s32 ys_global_object asm("ys_global_object");
 s32 YS__OBJ__is_exist(Part_1dfdb8*) asm("YS__OBJ__is_exist");
 s32 func_0019c5d0(Part_1dfdb8*) asm("func_0019c5d0");
 Rec_1dfdb8* func_001dc670(s32) asm("func_001dc670");
@@ -857,7 +857,7 @@ void ryj__PAX__MANAGER__set_obj_fade(Obj_1dfdb8* o) asm("ryj__PAX__MANAGER__set_
 // Store a factor (1, or the left/right part's value when mode 1 is on and the part is usable) into the record.
 void ryj__PAX__MANAGER__set_obj_fade(Obj_1dfdb8* o) {
     f32 f = 1.0f;
-    if (D_00352b50 == 1) {
+    if (ys_global_object == 1) {
         Part_1dfdb8* p = o->p;
         switch (o->h->id) {
         case 0x4003: case 0x4005: case 0x4007: p = p->l; break;
@@ -916,14 +916,14 @@ void ryj__PAX__MANAGER__set_bg_color(RyjPaxObj* o, u8 flag) {
 namespace n001dffd8 {
 // 0x001d6088: definition moved into src/anon/unit_001d4f40.cpp
 
-extern s32 D_00352b50 asm("D_00352b50");
+extern s32 ys_global_object asm("ys_global_object");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
-// Returns 1 when D_00352b50 is 1 and the bound owner no longer exists or has flag 0x20000000
+// Returns 1 when ys_global_object is 1 and the bound owner no longer exists or has flag 0x20000000
 // (flags_160) or 0x400 (flags_10c) set.
 /*TARGET 001dffd8*/
 s32 ryj__PAX__MANAGER__bind_effect_off(RyjPaxObj* p) asm("ryj__PAX__MANAGER__bind_effect_off");
 s32 ryj__PAX__MANAGER__bind_effect_off(RyjPaxObj* p) {
-    if (D_00352b50 != 1) return 0;
+    if (ys_global_object != 1) return 0;
     s32 r = 0;
     if (!YS__OBJ__is_exist(p->bind_p) || (YS_PARTY(p->bind_p)->flags_160 & 0x20000000) ||
         (YS_PARTY(p->bind_p)->flags_10c & 0x400))
@@ -1103,8 +1103,8 @@ Ent* gap_001e02b8(Obj* o, u32 id) {
 
 // 001e02f8 (was src/anon/tiny.cpp)
 namespace n001e02f8 {
-extern u32 D_00352b50 asm("D_00352b50");
-extern u32 D_00352b54 asm("D_00352b54");
+extern u32 ys_global_object asm("ys_global_object");
+extern u32 ys_global_object_prev asm("ys_global_object_prev");
 /*TARGET 001e02f8*/
 // 0x001dc9e0: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -1115,15 +1115,15 @@ void store_global_object(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    D_00352b50 = a0;
-    D_00352b54 = 0;
+    ys_global_object = a0;
+    ys_global_object_prev = 0;
 }
 }  // namespace n001e02f8
 
 // 001e0310 (was src/anon/batch_w1667.cpp)
 namespace n001e0310 {
-extern u32 D_00352b50 asm("D_00352b50");
-extern u32 D_00352b54 asm("D_00352b54");
+extern u32 ys_global_object asm("ys_global_object");
+extern u32 ys_global_object_prev asm("ys_global_object_prev");
 /*TARGET 001e0310*/
 // 0x001afe18: definition moved into src/anon/unit_001ada38.cpp
 
@@ -1131,8 +1131,8 @@ void global_object_push(u32 a) asm("global_object_push");
 // 0x001afe18: definition moved into src/anon/unit_001ada38.cpp
 
 void global_object_push(u32 a) {
-    D_00352b54 = D_00352b50;
-    D_00352b50 = a;
+    ys_global_object_prev = ys_global_object;
+    ys_global_object = a;
 }
 }  // namespace n001e0310
 

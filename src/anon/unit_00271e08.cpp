@@ -615,7 +615,7 @@ typedef signed int s32;
 s32 func_00257070(s32) asm("_ZN2Tz5CmTop9GetCurPosEi");
 void cmcustom_get_type_table(s32, s8 **, s32 *) asm("cmcustom_get_type_table");
 s32 cmcustom_index_to_type(s32) asm("cmcustom_index_to_type");
-extern s8 *D_01e21edc asm("D_01e21edc");
+extern s8 *cm_custom_type_list asm("cm_custom_type_list");
 // Camp menu Customize page: converts cursor row `n` into the customize option type of
 // the current member by summing the row counts of each type. Returns the type, or -1.
 /*TARGET 00272b60*/
@@ -628,13 +628,13 @@ s32 Tz__CmCustom__CurPos2CustomType(s32 n)
   s32 r = -1;
   s32 i;
   new_var = &cnt;
-  cmcustom_get_type_table(i = func_00257070(25), &D_01e21edc, new_var);
+  cmcustom_get_type_table(i = func_00257070(25), &cm_custom_type_list, new_var);
   for (i = 0; i < cnt; i++)
   {
-    sum += cmcustom_index_to_type(D_01e21edc[i]);
+    sum += cmcustom_index_to_type(cm_custom_type_list[i]);
     if (n < sum)
     {
-      r = D_01e21edc[i];
+      r = cm_custom_type_list[i];
       break;
     }
   }
@@ -1409,8 +1409,8 @@ extern const u32 R_00373a78[2] asm("cm_custom_indi_msg_ids") __attribute__((alig
 extern const u32 R_00373a80[2] asm("D_00373a80") __attribute__((aligned(4))) = { 0x9dfa9dfb, 0x0 };
 extern const u32 R_00373a88[2] asm("cm_custom_item_list_msg_ids") __attribute__((aligned(4))) = { 0x9dfc9dfd, 0x0 };
 extern const u32 R_00373a90[2] asm("D_00373a90") __attribute__((aligned(4))) = { 0x9dfe9dff, 0x0 };
-extern const u32 R_00373a98[2] asm("D_00373a98") __attribute__((aligned(4))) = { 0x20100, 0x0 };
-extern const u32 R_00373aa0[2] asm("D_00373aa0") __attribute__((aligned(4))) = { 0x20403, 0x0 };
+extern const u32 R_00373a98[2] asm("cm_custom_type_table0") __attribute__((aligned(4))) = { 0x20100, 0x0 };
+extern const u32 R_00373aa0[2] asm("cm_custom_type_table1") __attribute__((aligned(4))) = { 0x20403, 0x0 };
 extern const u32 R_00373aa8[2] asm("D_00373aa8") __attribute__((aligned(4))) = { 0x23242225, 0x0 };
 extern const u32 R_00373ab0[12] asm("D_00373ab0") __attribute__((aligned(4))) = { 0x9e558486, 0x1d, 0x9e568487, 0x11d, 0x9e578488, 0x21d, 0x9e588489, 0x31d, 0x9e59848a, 0x41d, 0x9e5a848b, 0x51d };
 extern const u32 R_00373ae0[6] asm("D_00373ae0") __attribute__((aligned(4))) = { 0x9e5b9e4e, 0x1a, 0x9e5c9e4f, 0x11b, 0x9e5d9e50, 0x21c };

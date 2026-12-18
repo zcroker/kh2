@@ -2610,7 +2610,7 @@ void sa__EVENT__event_init(u32 a0) {
     D_0035de08 = 0;
     D_0035de58 = 0;
     D_0035de0a = 0;
-    D_0035de0b = 0;
+    sa_event_bin_seq_start_camera = 0;
     D_0035de26 = 0;
 }
 }  // namespace n00227200

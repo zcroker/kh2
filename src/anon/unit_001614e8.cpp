@@ -588,9 +588,9 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 // --------------------
 // dk::Camera::draw2Camera: lazily construct the two full-screen fade sprites, then draw them.
-extern s8 D_004f3b50 asm("D_004f3b50");
+extern s8 dk_camera_draw2_rect_guard asm("dk_camera_draw2_rect_guard");
 extern s8 D_004f3b58 asm("D_004f3b58");
-extern u8 D_004f3b60[] asm("D_004f3b60");
+extern u8 dk_camera_draw2_rect[] asm("dk_camera_draw2_rect");
 extern u8 D_004f3e70[] asm("D_004f3e70");
 extern u8 screen_blend_b_alpha asm("screen_blend_b_alpha");
 extern u8 screen_blend_a_alpha asm("screen_blend_a_alpha");
@@ -615,9 +615,9 @@ void draw2Camera_161aa8(void)
 {
     u8* s0;
     u8* s1;
-    if (!D_004f3b50) {
-        rect_sprite_create_packet_2(D_004f3b60);
-        D_004f3b50 = 1;
+    if (!dk_camera_draw2_rect_guard) {
+        rect_sprite_create_packet_2(dk_camera_draw2_rect);
+        dk_camera_draw2_rect_guard = 1;
         func_002fd188(func_001623d8);
     }
     if (!D_004f3b58) {
@@ -625,7 +625,7 @@ void draw2Camera_161aa8(void)
         D_004f3b58 = 1;
         func_002fd188(func_001623f0);
     }
-    s0 = D_004f3b60;
+    s0 = dk_camera_draw2_rect;
     s1 = D_004f3e70;
     func_0014b5e0(s0, 342);
     func_0014b630(s0, 0);
@@ -1011,9 +1011,9 @@ void task_kill_group5(void) {
 // 001623d8 (was gap)
 namespace g001623d8 {
 extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
-extern void* D_004f3b60 asm("D_004f3b60");
+extern void* dk_camera_draw2_rect asm("dk_camera_draw2_rect");
 void f(void) asm("func_001623d8");
-void f(void) { D_004f3b60 = dk_rect_param_base_vtable; }
+void f(void) { dk_camera_draw2_rect = dk_rect_param_base_vtable; }
 }  // namespace g001623d8
 
 // 001623f0 (was gap)

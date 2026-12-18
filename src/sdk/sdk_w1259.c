@@ -40,7 +40,7 @@ extern int cdvd_check_scmd(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern void func_00305640(int);
 extern char cdvd_ncmd_rpc_client[];
-extern char D_00363e00[];
+extern char cdvd_read_pos_buf[];
 extern int cdvd_ncmd_sema;
 int sceCdGetReadPos(void);  // 0x002f7118: definition moved into src/sdk/libcdvd_002f6870.c
 

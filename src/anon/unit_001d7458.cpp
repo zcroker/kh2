@@ -159,8 +159,8 @@ void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q) {
 namespace n001d7638 {
 s32 func_001bb4a0(void) asm("func_001bb4a0");
 struct E16b { u8 pad[16]; };
-extern E16b D_0036e600[] asm("D_0036e600");
-extern u32 D_0036e620[] asm("D_0036e620");
+extern E16b ys_colosseum_prize_appear_table[] asm("ys_colosseum_prize_appear_table");
+extern u32 ys_colosseum_prize_value_table[] asm("ys_colosseum_prize_value_table");
 extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u8* prize_appear_scattered(u32, void*, u32) asm("prize_appear_scattered");
 void prize_colosseum_phase_move_step(void) asm("prize_colosseum_phase_move_step");
@@ -169,9 +169,9 @@ u8* func_001ba158(void) asm("func_001ba158");
 // Coliseum: drops a prize and counts it toward the mission count.
 void colosseum_prize_appear(u32 a0, s32 i) asm("colosseum_prize_appear");
 void colosseum_prize_appear(u32 a0, s32 i) {
-    u8* r = prize_appear_scattered(ys_prize_colosseum_instance, &D_0036e600[i], a0);
+    u8* r = prize_appear_scattered(ys_prize_colosseum_instance, &ys_colosseum_prize_appear_table[i], a0);
     if (!r) return;
-    u32 v = D_0036e620[i];
+    u32 v = ys_colosseum_prize_value_table[i];
     *(void**)&((YsPrizeEffect*)r)->phase_fn = (void*)prize_colosseum_phase_move_step;
     if (!func_001bb4a0()) return;
     YS__MISSION__AddCountForce(v, 0);

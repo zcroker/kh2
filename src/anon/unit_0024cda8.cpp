@@ -718,16 +718,16 @@ void ttpt_pop_cursor_pos() {
 // 0024dfe0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024dfe0 {
 extern u32 D_0035edf4 asm("D_0035edf4");
-extern u32 D_003722ec asm("D_003722ec");
-extern u32 D_003722f0 asm("D_003722f0");
+extern u32 ttpt_item_count0 asm("ttpt_item_count0");
+extern u32 ttpt_item_count1 asm("ttpt_item_count1");
 // Returns the item count of the small pause menu, picking one of two values by a mode flag.
 /*TARGET 0024dfe0*/
 u32 ttpt_get_item_count() asm("_Z19ttpt_get_item_countv");
 u32 ttpt_get_item_count() {
     if (D_0035edf4 != 0) {
-        return D_003722f0;
+        return ttpt_item_count1;
     }
-    return D_003722ec;
+    return ttpt_item_count0;
 }
 }  // namespace n0024dfe0
 
@@ -738,8 +738,8 @@ namespace n0024e008 {
 
 
 struct S6 { u8 b[6]; };
-extern S6 D_00372160[] asm("D_00372160");
-extern S6 D_00372178[] asm("D_00372178");
+extern S6 ttpt_item_info_table0[] asm("ttpt_item_info_table0");
+extern S6 ttpt_item_info_table1[] asm("ttpt_item_info_table1");
 extern u32 D_0035edf4 asm("D_0035edf4");
 void ttpt_get_item_count(void) asm("ttpt_get_item_count");
 // Returns the item info entry of the small pause menu, from one of two tables picked by a mode flag.
@@ -747,24 +747,24 @@ void ttpt_get_item_count(void) asm("ttpt_get_item_count");
 S6* ttpt_get_item_info(s32 i) asm("ttpt_get_item_info");
 S6* ttpt_get_item_info(s32 i) {
     ttpt_get_item_count();
-    if (D_0035edf4 == 0) return &D_00372160[i];
-    return &D_00372178[i];
+    if (D_0035edf4 == 0) return &ttpt_item_info_table0[i];
+    return &ttpt_item_info_table1[i];
 }
 }  // namespace n0024e008
 
 // 0024e058 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024e058 {
 extern u32 D_0035edf4 asm("D_0035edf4");
-extern u8  D_003721b8 asm("D_003721b8");
-extern u8  D_00372228 asm("D_00372228");
+extern u8  ttpt_pos_table0 asm("ttpt_pos_table0");
+extern u8  ttpt_pos_table1 asm("ttpt_pos_table1");
 // Returns one of two position tables of the small pause menu, picked by a mode flag.
 /*TARGET 0024e058*/
 u32 ttpt_get_pos_table() asm("_Z18ttpt_get_pos_tablev");
 u32 ttpt_get_pos_table() {
     if (D_0035edf4 == 0) {
-        return (u32)&D_003721b8;
+        return (u32)&ttpt_pos_table0;
     }
-    return (u32)&D_00372228;
+    return (u32)&ttpt_pos_table1;
 }
 }  // namespace n0024e058
 
@@ -773,8 +773,8 @@ namespace n0024e080 {
 s32 func_00276c18(void) asm("func_00276c18");
 u8* func_001d56c8(u8) asm("func_001d56c8");
 extern u32 D_0035edf4 asm("D_0035edf4");
-extern s32 D_003722ec asm("D_003722ec");
-extern s32 D_003722f0 asm("D_003722f0");
+extern s32 ttpt_item_count0 asm("ttpt_item_count0");
+extern s32 ttpt_item_count1 asm("ttpt_item_count1");
 extern u8 D_003722e0[] asm("D_003722e0");
 extern u8 D_003722e8[] asm("D_003722e8");
 // Returns 1 when func_00276c18 returns nonzero or any minigame in the current list has score 2 or
@@ -785,8 +785,8 @@ s32 ttpt_any_minigame_cleared(void) {
     if (func_00276c18()) return 1;
     s32 any = 0;
     s32 n;
-    if (!D_0035edf4) n = D_003722ec;
-    else n = D_003722f0;
+    if (!D_0035edf4) n = ttpt_item_count0;
+    else n = ttpt_item_count1;
     for (s32 i = 0; i < n; i++) {
         u8* e;
         if (!D_0035edf4) e = func_001d56c8(D_003722e0[i]);
@@ -1019,7 +1019,7 @@ namespace n0024e678 {
 extern void* ttmy_sel asm("ttmy_sel");
 extern s32 ttmy_layout asm("ttmy_layout");
 extern s32 ttmy_lay_msg asm("ttmy_lay_msg");
-extern s32 D_0035ee2c asm("D_0035ee2c");
+extern s32 ttmy_help_cur_idx asm("ttmy_help_cur_idx");
 extern s32 ttmy_sel_item asm("ttmy_sel_item");
 extern s32 ttmy_cmark_items[5] asm("ttmy_cmark_items");
 struct U13_SysInfo { u32 f0; u32 f4; };
@@ -1050,7 +1050,7 @@ void Tz__TTMY__Init(void) {
     ttmy_layout = 0;
     ttmy_lay_msg = 0;
     ttmy_sel_item = 0;
-    D_0035ee2c = -1;
+    ttmy_help_cur_idx = -1;
     for (i = 0; i < 5; i++) ttmy_cmark_items[i] = 0;
     func_00287bd0(0, 0);
     TASK_MANAGER__create_thread(func_00103eb0()->f4, 0, 2000, func_0024e7e8, 4096);

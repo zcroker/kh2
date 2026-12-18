@@ -15,7 +15,7 @@ extern s32 D_0035ef6c;
 extern s32 camp_menu_lay;
 extern s32 camp_menu_list_sel;
 extern s8* cm_config_work;
-extern const s16 D_00373f08[2];
+extern const s16 cm_config_option_values_default[2];
 u8* func_00257770(void);
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32);
 void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -50,8 +50,8 @@ void Tz__CmConfig__CreateList(void) {
         func_00139688(e);
         ((DkSpriteMessage*)e)->align_type = 2;
     }
-    const s16* tb = D_00373f08;
-    const s16* tb2 = D_00373f08;
+    const s16* tb = cm_config_option_values_default;
+    const s16* tb2 = cm_config_option_values_default;
     for (i = 0; i < 9; i++) {
         s32 c;
         for (c = 0; c < 4; c++) {

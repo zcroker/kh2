@@ -1095,7 +1095,7 @@ struct Kind9 { u8 pad[4]; u8 k; };
 struct Obj9 { u8 pad[12]; u8* owner; u8 pad2[24]; Kind9* kind; u8 team; };
 struct Ent9 { Obj9* obj; u8 pad[12]; u8 sub[32]; };
 struct List9 { s32 n; u8 pad[12]; Ent9 e[1]; };
-extern u8 D_0036cce0[][7] asm("D_0036cce0");
+extern u8 ys_attack_kind_hit_table[][7] asm("ys_attack_kind_hit_table");
 s32 YS__ATTACK_CHECK__is_hit(u8*, Obj9*) asm("YS__ATTACK_CHECK__is_hit");
 s32 state_dispatch_0_1_3(u8*, u8*) asm("state_dispatch_0_1_3");
 s32 YS__ATTACK_WORK__is_reflect_range(Ent9*, Ent9*) asm("YS__ATTACK_WORK__is_reflect_range");
@@ -1111,7 +1111,7 @@ void YS__ATTACK_WORK_MANAGER__check_reflect(List9* l, Ent9* q)
         Obj9* a = e->obj;
         Obj9* b = q->obj;
         if (a->team == b->team) continue;
-        if (!D_0036cce0[a->kind->k][b->kind->k]) continue;
+        if (!ys_attack_kind_hit_table[a->kind->k][b->kind->k]) continue;
         if (!YS__ATTACK_CHECK__is_hit((u8*)a + 48, b)) continue;
         if (!YS__ATTACK_CHECK__is_hit((u8*)q->obj + 48, e->obj)) continue;
         if (!YS__ATTACK_CHECK__is_hit(e->obj->owner + 2640, q->obj)) continue;

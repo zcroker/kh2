@@ -28,8 +28,8 @@
 // 001a9110 (from src/anon/batch_w1726_g.cpp)
 namespace n001a9110 {
 struct U4 { u8 b[4]; };
-extern U4 D_01c6cc48 asm("D_01c6cc48");
+extern U4 ys_area_bgm asm("ys_area_bgm");
 void ys_area_bgm_set(U4* p) asm("ys_area_bgm_set");
-void ys_area_bgm_set(U4* p) { D_01c6cc48 = *p; }
+void ys_area_bgm_set(U4* p) { ys_area_bgm = *p; }
 } // n001a9110
 

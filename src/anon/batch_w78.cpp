@@ -355,8 +355,8 @@ extern "C" {
 s32 func_00276c18(void);
 u8* func_001d56c8(u8);
 extern u32 D_0035edf4;
-extern s32 D_003722ec;
-extern s32 D_003722f0;
+extern s32 ttpt_item_count0;
+extern s32 ttpt_item_count1;
 extern u8 D_003722e0[];
 extern u8 D_003722e8[];
 s32 ttpt_any_minigame_cleared(void);  // 0x0024e080: definition moved into src/anon/unit_0024cda8.cpp

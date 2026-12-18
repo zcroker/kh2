@@ -429,9 +429,9 @@ struct Rec_195360 { u8 pad[8]; s32 v; };
 struct Pair_195360 { s32 a, b; };
 Rec_195360* bar_find_named(s32, s32, s32, s32) asm("bar_find_named");
 extern s32 ys_battle_data_file asm("ys_battle_data_file");
-extern s8 D_0036d018[] asm("D_0036d018");
+extern s8 str_tag_lmgg[] asm("str_tag_lmgg");
 static inline s32 tag_195360(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
-static inline Rec_195360* find_195360(s32 g, s32 id) { return bar_find_named(g, id, tag_195360(D_0036d018), 0); }
+static inline Rec_195360* find_195360(s32 g, s32 id) { return bar_find_named(g, id, tag_195360(str_tag_lmgg), 0); }
 // Reads two area info values (records 0x18 and 0x19) into a pair.
 void area_info_get_pair_18_19(Pair_195360* out) asm("area_info_get_pair_18_19");
 void area_info_get_pair_18_19(Pair_195360* out) {

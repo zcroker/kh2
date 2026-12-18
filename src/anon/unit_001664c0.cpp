@@ -262,8 +262,8 @@ typedef struct { sceGsPmode pmode; sceGsSmode2 smode2; sceGsDispfb dispfb; sceGs
 #define SCE_GS_SET_DISPLAY(dx, dy, magh, magv, dw, dh) \
     ((u_long)(dx) | ((u_long)(dy) << 12) | ((u_long)(magh) << 23) | ((u_long)(magv) << 27) | ((u_long)(dw) << 32) | ((u_long)(dh) << 44))
 typedef struct { u32 fbp; s16 w, h, psm, x, y; u8 direct; } Screen1669e0;
-extern u16 D_0034c870 asm("D_0034c870");
-extern u16 D_0034c872 asm("D_0034c872");
+extern u16 screen_display_offset_x asm("screen_display_offset_x");
+extern u16 screen_display_offset_y asm("screen_display_offset_y");
 extern u16 disp_offset_x asm("disp_offset_x");
 extern u16 disp_offset_y asm("disp_offset_y");
 void config_get_screen_offset(s32*, s32*) asm("config_get_screen_offset");
@@ -280,8 +280,8 @@ void screen_set_display_env(Screen1669e0* s)
     u16 dx, dy;
     config_get_screen_offset(&ox, &oy);
     dx = ox; dy = oy;
-    D_0034c870 = dx;
-    D_0034c872 = dy;
+    screen_display_offset_x = dx;
+    screen_display_offset_y = dy;
     *(u64*)0x120000d0 = 0;
     sceGsSetDefDispEnv(&env, s->psm, s->w, s->h, disp_offset_x + (s->x + dx), disp_offset_y + (s->y + dy));
     env.dispfb.FBP = s->fbp;

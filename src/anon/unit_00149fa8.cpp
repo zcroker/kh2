@@ -115,7 +115,7 @@ void dk__Field__init(void) {
 
 // ---- LoopDemo / soft reset flags ----
 extern u8 dk_loop_demo_flag asm("dk_loop_demo_flag");
-extern u8 D_00349269 asm("D_00349269");
+extern u8 softreset_task_stop_flag asm("softreset_task_stop_flag");
 extern u8 D_0034926a asm("D_0034926a");
 extern u8 dk_soft_reset_disabled asm("dk_soft_reset_disabled");
 extern u8 D_0034926b_a[] asm("dk_soft_reset_disabled");  // [1] is the byte at 0x34926c
@@ -138,11 +138,11 @@ u8 LoopDemo_isLoopDemo(void) {
 }
 
 void softreset_task_request_stop(void) asm("softreset_task_request_stop");
-void softreset_task_request_stop(void) { D_00349269 = 1; }
+void softreset_task_request_stop(void) { softreset_task_stop_flag = 1; }
 void zero_global_byte_b(void) asm("zero_global_byte_b");
-void zero_global_byte_b(void) { D_00349269 = 0; }
+void zero_global_byte_b(void) { softreset_task_stop_flag = 0; }
 u8 softreset_task_stop_requested(void) asm("softreset_task_stop_requested");
-u8 softreset_task_stop_requested(void) { return D_00349269; }
+u8 softreset_task_stop_requested(void) { return softreset_task_stop_flag; }
 
 s32 ssl_get_1e2a3c0(void) asm("ssl_get_1e2a3c0");
 s32 cd_get_last_error(void) asm("cd_get_last_error");
@@ -253,9 +253,9 @@ void func_0014a4f0(void) { D_0034926b_a[1] = 0; }
 
 // ---- Blur ----
 extern u8 dk_blur_ft4[] asm("dk_blur_ft4");
-extern f32 D_00349390 asm("D_00349390");
-extern s32 D_00349394 asm("D_00349394");
-extern f32 D_00349398 asm("D_00349398");
+extern f32 dk_blur_rot_speed asm("dk_blur_rot_speed");
+extern s32 dk_blur_rot_frames asm("dk_blur_rot_frames");
+extern f32 dk_blur_rot_timer asm("dk_blur_rot_timer");
 extern u8 dk_blur_enable asm("dk_blur_enable");
 extern u8 dk_blur_type asm("dk_blur_type");
 extern u8 D_0034939e asm("D_0034939e");
@@ -295,13 +295,13 @@ void dk__Blur__update(void)
     }
     f14a500_setXY(dk_blur_ft4, 256, 208);
     f32 rot;
-    if (D_00349390 == 0.0f) rot = 0.0f;
+    if (dk_blur_rot_speed == 0.0f) rot = 0.0f;
     else {
         rot = dk__Ft4Base__getRot(dk_blur_ft4);
-        if ((s32)D_00349398 < D_00349394) {
-            rot += D_00349390 * dk_vsync_func_frame_time;
+        if ((s32)dk_blur_rot_timer < dk_blur_rot_frames) {
+            rot += dk_blur_rot_speed * dk_vsync_func_frame_time;
             rot = f14a500_FixRadian(rot);
-            D_00349398 += dk_vsync_func_frame_time;
+            dk_blur_rot_timer += dk_vsync_func_frame_time;
         }
     }
     f14a500_setRot(dk_blur_ft4, rot);
@@ -317,10 +317,10 @@ void func_0013ee38(u8*, s32) asm("func_0013ee38");
 // 0014a6e0: dk::Blur::init
 void dk__Blur__init(void) asm("dk__Blur__init");
 void dk__Blur__init(void) {
-    D_00349394 = 1;
+    dk_blur_rot_frames = 1;
     dk_blur_type = 0;
-    D_00349390 = 0;
-    D_00349398 = 0;
+    dk_blur_rot_speed = 0;
+    dk_blur_rot_timer = 0;
     func_0014b208(dk_blur_ft4, 256, 208);
     func_0013edd0(dk_blur_ft4, 0.0f);
     func_0014b248(dk_blur_ft4, 112);
@@ -339,10 +339,10 @@ void Blur_setBlurXYSize(u16 x, u16 y) { func_0014b208(dk_blur_ft4, (u16)(x * 2),
 // 0014a7b8: dk::Blur::setBlurRot
 void dk__Blur__setBlurRot(s32 n, f32 rot) asm("dk__Blur__setBlurRot");
 void dk__Blur__setBlurRot(s32 n, f32 rot) {
-    if (n == 0) D_00349394 = 1;
-    else D_00349394 = n;
-    D_00349390 = rot;
-    D_00349398 = 0;
+    if (n == 0) dk_blur_rot_frames = 1;
+    else dk_blur_rot_frames = n;
+    dk_blur_rot_speed = rot;
+    dk_blur_rot_timer = 0;
 }
 
 // 0014a7e8: dk::Blur::setBlurType

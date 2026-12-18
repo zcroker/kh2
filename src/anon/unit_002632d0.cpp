@@ -241,16 +241,16 @@ u8 cmitem_cur_id_in_range_5_7_131(void) {
 namespace n002636b0 {
 // Returns 1 if the current id is in the -1-terminated list.
 u16* Tz__CmItem__isSoraOnly(void) asm("Tz__CmItem__isSoraOnly");
-extern s16 D_00373270[] asm("D_00373270");
+extern s16 cm_item_sora_only_table[] asm("cm_item_sora_only_table");
 // Item menu: returns 1 if the item id read through Tz__CmItem__isSoraOnly is in the -1-terminated
-// id list D_00373270, else 0.
+// id list cm_item_sora_only_table, else 0.
 /*TARGET 002636b0*/
 s32 cmitem_id_in_list(void) asm("cmitem_id_in_list");
 s32 cmitem_id_in_list(void) {
     u16 k = *Tz__CmItem__isSoraOnly();
     s32 r = 0;
-    for (s32 i = 0; D_00373270[i] >= 0; i++)
-        if (D_00373270[i] == k) {
+    for (s32 i = 0; cm_item_sora_only_table[i] >= 0; i++)
+        if (cm_item_sora_only_table[i] == k) {
             r = 1;
             break;
         }

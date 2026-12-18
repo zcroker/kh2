@@ -336,9 +336,9 @@ struct Hdr49 { u8 pad[8]; s32 n0; s32 o0; s32 n1; s32 o1; };
 struct Thr49 { u8 pad[48]; void* fn; };
 struct Th49 { u32 pad; u32 id; };
 union U49 { Hdr49* p; u8 c; };
-extern U49 D_0035eb10 asm("D_0035eb10");
-extern s32 D_0035eb20[2] asm("D_0035eb20");
-extern s32 D_0035eb18[2] asm("D_0035eb18");
+extern U49 yi_vibration_header asm("yi_vibration_header");
+extern s32 yi_vibration_data[2] asm("yi_vibration_data");
+extern s32 yi_vibration_counts[2] asm("yi_vibration_counts");
 extern s32 yi_vibration_active asm("yi_vibration_active");
 extern s32 yi_vibration_timer asm("yi_vibration_timer");
 extern s32 yi_vibration_length asm("yi_vibration_length");
@@ -357,17 +357,17 @@ void func_0023cdd8(void) asm("func_0023cdd8");
 s32 YI__VIBRATION__Create(Hdr49* h) asm("YI__VIBRATION__Create");
 s32 YI__VIBRATION__Create(Hdr49* h)
 {
-    D_0035eb10.p = h;
-    D_0035eb20[0] = (s32)h + h->o0;
-    D_0035eb20[1] = (s32)h + h->o1;
-    D_0035eb18[0] = h->n0;
-    D_0035eb18[1] = h->n1;
+    yi_vibration_header.p = h;
+    yi_vibration_data[0] = (s32)h + h->o0;
+    yi_vibration_data[1] = (s32)h + h->o1;
+    yi_vibration_counts[0] = h->n0;
+    yi_vibration_counts[1] = h->n1;
     yi_vibration_active = 1;
     yi_vibration_timer = 0;
     yi_vibration_length = 0;
     for (s32 i = 0; i < 2; i++) {
-        s32* p = (s32*)D_0035eb20[i];
-        for (s32 n = D_0035eb18[i]; n > 0; n--, p += 2) {
+        s32* p = (s32*)yi_vibration_data[i];
+        for (s32 n = yi_vibration_counts[i]; n > 0; n--, p += 2) {
             if (yi_vibration_length < *p) yi_vibration_length = *p;
         }
     }
@@ -403,8 +403,8 @@ namespace n0023cfb8 {
 typedef struct { s32 t; s32 v; } W1985Key;
 typedef struct { u8 pad[0x40]; } W1985Obj;
 typedef struct { u8 pad[4]; u8 y; } W1985Byte;
-extern s32 D_0035eb18[2] asm("D_0035eb18");
-extern W1985Key* D_0035eb20[2] asm("D_0035eb20");
+extern s32 yi_vibration_counts[2] asm("yi_vibration_counts");
+extern W1985Key* yi_vibration_data[2] asm("yi_vibration_data");
 extern s32 yi_vibration_active asm("yi_vibration_active");
 extern f32 yi_vibration_timer asm("yi_vibration_timer");
 extern s32 yi_vibration_length asm("yi_vibration_length");
@@ -425,10 +425,10 @@ void YI__VIBRATION__Management(void) {
     if ((f32)yi_vibration_length <= yi_vibration_timer) { yi_vibration_active = 0; yi_vibration_timer = (f32)(yi_vibration_length - 1); }
     if (D_0035eb34 == 0) return;
     for (i = 0; i < 2; i++) {
-        W1985Key* k = D_0035eb20[i] + 1;
+        W1985Key* k = yi_vibration_data[i] + 1;
         s32 j;
         if (yi_vibration_timer < (f32)k[-1].t) continue;
-        for (j = D_0035eb18[i] - 1; j > 0; j--, k++) {
+        for (j = yi_vibration_counts[i] - 1; j > 0; j--, k++) {
             if (yi_vibration_timer <= (f32)k[0].t) {
                 f32 t1 = (f32)k[0].t;
                 f32 t0 = (f32)k[-1].t;

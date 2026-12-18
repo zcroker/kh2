@@ -1228,8 +1228,8 @@ void func_002712d8(s32 who, s32 id, s32* num, s32* val) {
 
 // 002713a0 (was src/anon/batch_w1727_nsa.cpp)
 namespace n002713a0 {
-extern u8 D_00373a98[] asm("D_00373a98");
-extern u8 D_00373aa0[] asm("D_00373aa0");
+extern u8 cm_custom_type_table0[] asm("cm_custom_type_table0");
+extern u8 cm_custom_type_table1[] asm("cm_custom_type_table1");
 static inline void set_ptr_len(u8** out_p, s32* out_n, u8* p, s32 n) {
     *out_p = p;
     *out_n = n;
@@ -1239,9 +1239,9 @@ static inline void set_ptr_len(u8** out_p, s32* out_n, u8* p, s32 n) {
 void cmcustom_get_type_table(s32 a0, u8** a1, s32* a2) asm("cmcustom_get_type_table");
 void cmcustom_get_type_table(s32 a0, u8** a1, s32* a2) {
     if (a0 == 0)
-        set_ptr_len(a1, a2, D_00373a98, 3);
+        set_ptr_len(a1, a2, cm_custom_type_table0, 3);
     else
-        set_ptr_len(a1, a2, D_00373aa0, 3);
+        set_ptr_len(a1, a2, cm_custom_type_table1, 3);
 }
 }  // namespace n002713a0
 

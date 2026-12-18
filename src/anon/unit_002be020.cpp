@@ -279,7 +279,7 @@ bool Libretto::isExec() { return worldmap_libretto_current != 0; }
 }  // namespace worldmap
 
 extern "C" const char str_libretto_wm_bar_fmt[] = "libretto/%s/wm%d.bar";
-extern "C" const char D_00375000[] = "us";
+extern "C" const char str_libretto_us[] = "us";
 
 // ---- 002be4b0 from src/anon/batch_w40.cpp
 namespace n002be4b0 {
@@ -287,13 +287,13 @@ s32 func_00105c30(void) asm("func_00105c30");
 void sprintf(u32*, const char*, const char*, u32) asm("sprintf");
 void func_00170518(u32*, s32, u32) asm("func_00170518");
 void func_00170888(u32) asm("func_00170888");
-extern char D_00375000[] asm("D_00375000");
+extern char str_libretto_us[] asm("str_libretto_us");
 extern char str_libretto_wm_bar_fmt[] asm("str_libretto_wm_bar_fmt");
 extern const char* region_data_language asm("region_data_language");
 // Loads the world map libretto bar file for the current language and waits for it.
 void worldmap__Libretto__flush(u32* p) asm("worldmap__Libretto__flush");
 void worldmap__Libretto__flush(u32* p) {
-    const char* s = func_00105c30() == 8 ? D_00375000 : region_data_language;
+    const char* s = func_00105c30() == 8 ? str_libretto_us : region_data_language;
     sprintf(p + 16, str_libretto_wm_bar_fmt, s, p[0]);
     func_00170518(p + 16, -200, 0);
     func_00170888(0);
@@ -378,8 +378,8 @@ void YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
 void YS__OBJ__set_xyzrot(u32, W1790V4*) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void func_002fd188(void (*)()) asm("func_002fd188");
 void D_002be6e8() asm("D_002be6e8");
-extern s8 D_01e2bc20 asm("D_01e2bc20");
-extern W1790V4 D_01e2bc30 asm("D_01e2bc30");
+extern s8 worldmap_libretto_gotohb_pos_guard asm("worldmap_libretto_gotohb_pos_guard");
+extern W1790V4 worldmap_libretto_gotohb_pos asm("worldmap_libretto_gotohb_pos");
 extern s32 ys_player asm("ys_player");
 // World map story scene: attaches Sora to the Hollow Bastion object, turns him around
 // once and plays his motion.
@@ -389,13 +389,13 @@ void worldmap__Libretto__gotoHb(void) {
     s32 o = ys_player;
     YS__OBJ__attach(o, v, 0x4002, 0);
 
-    if (!D_01e2bc20) {
-        D_01e2bc20 = 1;
-        D_01e2bc30.x = D_01e2bc30.z = D_01e2bc30.w = 0.0f;
-        D_01e2bc30.y = 3.14159274f;
+    if (!worldmap_libretto_gotohb_pos_guard) {
+        worldmap_libretto_gotohb_pos_guard = 1;
+        worldmap_libretto_gotohb_pos.x = worldmap_libretto_gotohb_pos.z = worldmap_libretto_gotohb_pos.w = 0.0f;
+        worldmap_libretto_gotohb_pos.y = 3.14159274f;
         func_002fd188(D_002be6e8);
     }
-    YS__OBJ__set_xyzrot(o, &D_01e2bc30);
+    YS__OBJ__set_xyzrot(o, &worldmap_libretto_gotohb_pos);
     YS__MOTION__start_2(o + 320, 156, 0.0f, 0.0f);
 }
 }  // namespace n002be630

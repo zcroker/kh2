@@ -1049,7 +1049,7 @@ extern u8 std_bad_exception_vtable;
 extern u8 str_mg_lm_mu_2ld_fmt;
 extern u8 D_00372380;
 extern u8 D_00372650;
-extern u8 D_00372a28;
+extern u8 cm_top_sel_seq_table;
 extern u8 cm_custom_message_ids;
 extern u8 simple_stat_table;
 extern u8 D_00374928;
@@ -1078,7 +1078,7 @@ extern u8 sound_state_stack;
 extern u8 sound_seb_filename_buf;
 extern u8 sound_wave_filename_buf;
 extern u8 bgm_music_path_buf;
-extern u8 D_01e2bbe0;
+extern u8 sound_bgm_wave_filename_buf;
 extern u8 D_01e38e68;
 
 // 00106108: moved to src/naka/libkn/memoryallocator.cpp

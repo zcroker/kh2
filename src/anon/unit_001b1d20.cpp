@@ -125,14 +125,14 @@ void func_001b1e00(u8* o) {
 
 // 001b1e58 (from src/anon/tiny.cpp)
 namespace n001b1e58 {
-extern u32 D_01d48c40 asm("D_01d48c40");
+extern u32 ys_itempic_sequence_data asm("ys_itempic_sequence_data");
 extern u32 D_01d48c44 asm("D_01d48c44");
 void YS__ITEMPIC__Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ITEMPIC__Init");
 void YS__ITEMPIC__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    D_01d48c40 = a0;
+    ys_itempic_sequence_data = a0;
     D_01d48c44 = 0;
 }
 }  // namespace n001b1e58
@@ -140,9 +140,9 @@ void YS__ITEMPIC__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001b1e70 (was src/yasui/libys/itempic.cpp)
 namespace n001b1e70 {
 u32 ITEMPIC_GetSequenceData() asm("_ZN2YS7ITEMPIC15GetSequenceDataEv");
-extern u8 D_01d48c40 asm("D_01d48c40");
+extern u8 ys_itempic_sequence_data asm("ys_itempic_sequence_data");
 u32 ITEMPIC_GetSequenceData() {
-    return (u32)(*(u32*)((u32)&D_01d48c40));
+    return (u32)(*(u32*)((u32)&ys_itempic_sequence_data));
 }
 }  // namespace n001b1e70
 

@@ -3388,7 +3388,7 @@ typedef struct {
 typedef struct { s32 id; s32 sub; } PartLast1e6280;
 extern Part1e6280* ppp_part_mng asm("ppp_part_mng");
 extern s32 ppp_stop asm("ppp_stop");
-extern f32 D_00352be0 asm("D_00352be0");
+extern f32 ppp_frame_time asm("ppp_frame_time");
 extern PartLast1e6280 D_00354690 asm("D_00354690");
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
@@ -3430,7 +3430,7 @@ s32 pppPartCalc(Part1e6280* p, s32 force)
     ppp_part_mng = p;
     ppp_part_dec_timers(p);
     if (!ppp_stop && !ppp_part_mng->stopA && !ppp_part_mng->stopB && !(p->flags & 8)) {
-        if (0.0f < p->wait) p->wait -= D_00352be0;
+        if (0.0f < p->wait) p->wait -= ppp_frame_time;
     }
     if (0.0f < p->wait) return ret;
     if (p->p88 && !p->dead && force) p->on = 1;
@@ -3442,7 +3442,7 @@ s32 pppPartCalc(Part1e6280* p, s32 force)
     same = 0;
     if (D_00354690.id == p->id) same = D_00354690.sub == p->sub;
     if (!same) dpd_set_object_data(p);
-    p->acc += D_00352be0;
+    p->acc += ppp_frame_time;
     if (2.0f <= p->acc) {
         p->stopB = 0;
         stop = 0;
@@ -4026,14 +4026,14 @@ void pppSetPartMatrix(u128* a, u128* b, u128* c, u128* d) {
 
 // 001e7008 (was src/anon/tiny.cpp)
 namespace n001e7008 {
-extern u32 D_00352be0 asm("D_00352be0");
+extern u32 ppp_frame_time asm("ppp_frame_time");
 /*TARGET 001e7008*/
 void pppSetFrameTime(f32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15pppSetFrameTimefjjj");
 void pppSetFrameTime(f32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(f32*)&D_00352be0 = a0;
+    *(f32*)&ppp_frame_time = a0;
 }
 }  // namespace n001e7008
 

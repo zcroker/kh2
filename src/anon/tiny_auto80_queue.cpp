@@ -104,7 +104,7 @@ extern "C" u32 func_002595e8(...);
 // ---- Non-function global symbols used as data/function-pointer values ----
 
 extern u8 se_bank_field_slots;
-extern u32 D_003617e0;
+extern u32 sound_iop_buffer;
 extern u32 D_003617e4;
 extern u8  D_003617e8;
 extern u32 D_003617ec;
@@ -139,7 +139,7 @@ extern u8  D_001dda78;
 extern u8  D_001ddb30;
 extern u8  D_00263db0;
 extern u8  D_0026dd40;
-extern u8  D_0032f064;
+extern u8  ys_member_table;
 extern u32 ys_mission_flag_bits[];
 extern u8  D_0032fcc9;
 extern u32 region_language;
@@ -169,7 +169,7 @@ extern u8  D_00349e20;
 extern u32 pointlight_atten_const;
 extern u32 pointlight_atten_linear;
 extern u32 pointlight_atten_quad;
-extern u32 D_0034a78c;
+extern u32 pointlight_allocator;
 extern u32 pointlight_work;
 extern u8  D_0034c770;
 extern u8  D_0034c771;
@@ -278,23 +278,23 @@ extern u8 ys_areadata_cost;
 extern u8  ys_limit_filename_fmt;
 extern u8 D_0036e648;
 extern u8  menu_sound_common_se_sets;
-extern u8  D_00371ad8;
-extern u8  D_00371af0;
+extern u8  heco_item_info_table0;
+extern u8  heco_item_info_table1;
 extern u8  D_00371ee8;
 extern u8  D_00371f30;
-extern u8  D_003721b8;
-extern u8  D_00372228;
-extern u32 D_003722ec;
-extern u32 D_003722f0;
+extern u8  ttpt_pos_table0;
+extern u8  ttpt_pos_table1;
+extern u32 ttpt_item_count0;
+extern u32 ttpt_item_count1;
 extern u8  D_00372608;
 extern u8  D_00372610;
 extern u8  D_00372650;
 extern u8  D_00372eea;
 extern u8  D_00373d50;
 extern u8  D_00373d58;
-extern u8  D_00373ef8;
-extern u8  D_00373f00;
-extern u8  D_00373f08;
+extern u8  cm_config_option_values1;
+extern u8  cm_config_option_values2;
+extern u8  cm_config_option_values_default;
 extern u8  cm_config_option_table;
 extern s32 D_00378ae4;
 extern u32 D_01c62fb0;
@@ -1742,8 +1742,8 @@ extern "C" u32 func_001058e8(...);
 extern "C" u32 submenu_get_current_id(...);
 
 
-extern u8 D_00371b30;
-extern u8 D_00371bc0;
+extern u8 heco_pos_table0;
+extern u8 heco_pos_table1;
 
 u32 heco_get_pos_table(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00246868: definition moved into src/anon/unit_00242478.cpp
 
@@ -4688,7 +4688,7 @@ u32 duplicate_unplaced_001053c0(u32 a0) {
     return r2;
 }
 
-extern u8 D_003a7b60;
+extern u8 u32_stack_buf;
 
 
 extern u8 region_product_codes;
@@ -4714,7 +4714,7 @@ extern u8 D_00340f30;
 
 
 extern "C" u32 kn__Vif1__addGsDirectPacket(...);
-extern u8 D_003a8ed0;
+extern u8 kn_vu1draw_fb2tex_packet;
 
 
 extern "C" u32 func_00135878(...);
@@ -8186,9 +8186,9 @@ u32 duplicate_unplaced_0014a470() {
     return func_00102788(a0, 0u, 0x0001c908u, (u32)&D_0014a310);
 }
 
-extern u8 D_00349390;
-extern u8 D_00349394;
-extern u8 D_00349398;
+extern u8 dk_blur_rot_speed;
+extern u8 dk_blur_rot_frames;
+extern u8 dk_blur_rot_timer;
 
 void dk__Blur__setBlurRot(u32 a0, u32 a1, u32 a2, f32 a3);  // 0014a7b8: moved to src/anon/unit_00149fa8.cpp
 
@@ -11203,7 +11203,7 @@ u32 duplicate_unplaced_002bd260(u32 a0, u32 a1, u32 a2, u32 a3) {
 void duplicate_unplaced_002bd538() {
     D_003617e4 = 0;
     u32 v = ssl_get_iop_buffer();
-    D_003617e0 = v;
+    sound_iop_buffer = v;
     D_003617e8 = 1;
 }
 

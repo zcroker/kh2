@@ -945,7 +945,7 @@ namespace n0028de08 {
 u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 YS__MESSAGE__get_line_length(u32) asm("YS__MESSAGE__get_line_length");
 s32 func_00105c30(void) asm("func_00105c30");
-extern char D_00374470[] asm("D_00374470");
+extern char str_menu_question_mark[] asm("str_menu_question_mark");
 u32 YS__MESSAGE__Sprintf(char*, const char*) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
 void memcpy(u8*, char*, s32) asm("memcpy");
@@ -960,7 +960,7 @@ u8* Tz__MenuUtil__MakeQuestionStr(u32 id, u8* buf)
     s32 n = YS__MESSAGE__get_line_length(YS__MESSAGE__Get(id));
     if (func_00105c30() == 1 || func_00105c30() == 8) flag = 1;
     if (!flag) n = 5;
-    s32 len = func_00192b30(YS__MESSAGE__Sprintf(tmp, D_00374470));
+    s32 len = func_00192b30(YS__MESSAGE__Sprintf(tmp, str_menu_question_mark));
     for (s32 i = 0; i < n; i++) {
         if (i + 1 >= n) len++;
         memcpy(p, tmp, len);
@@ -973,7 +973,7 @@ u8* Tz__MenuUtil__MakeQuestionStr(u32 id, u8* buf)
 // 0028def0 (from src/anon/batch_w88.cpp)
 namespace n0028def0 {
 void memcpy(void*, u32, u32) asm("memcpy");
-extern char D_00374470[] asm("D_00374470");
+extern char str_menu_question_mark[] asm("str_menu_question_mark");
 u8* YS__MESSAGE__Sprintf(u8*, const char*) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u8*) asm("func_00192b30");
 s32 func_00105c30(void) asm("func_00105c30");
@@ -983,7 +983,7 @@ u8* Tz__MenuUtil__MakeQuestionStr_2(u8* dst, s32 n) {
     u8 buf[16];
     u8* q = dst;
     s32 ok = 0;
-    s32 len = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00374470));
+    s32 len = func_00192b30(YS__MESSAGE__Sprintf(buf, str_menu_question_mark));
     if (func_00105c30() == 1 || func_00105c30() == 8) ok = 1;
     if (!ok) n = 5;
     for (s32 i = 0; i < n; i++) {
@@ -1108,7 +1108,7 @@ void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t
 extern "C" const s32 D_00374444 = 0;
 extern "C" const u32 D_00374448[8] __attribute__((aligned(4))) = { 0, 0, 0x402ffce3, 0x402ffce3, 0x3f800000, 0x3f800000, 0, 0 };
 extern "C" const s32 D_00374468[2] __attribute__((aligned(4))) = { 10, 10 };
-extern "C" const char D_00374470[8] __attribute__((aligned(4))) = "?";
+extern "C" const char str_menu_question_mark[8] __attribute__((aligned(4))) = "?";
 
 // 0028e190 (from src/anon/batch_w96.cpp)
 namespace n0028e190 {

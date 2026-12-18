@@ -672,7 +672,7 @@ static inline u8* NextA(u8* n) { if (!n) return ys_cache_buff_list; return *(u8*
 u8* npc_find_colliding_obj(u8*, s32);
 u32 YS__NPC__check_friendship(u8*, u8*);
 // YS::STDOBJ::hook_command_image
-extern s8 D_0036d0c8[4];
+extern s8 str_tag_comd2[4];
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void dk__COMMAND_DRAW__setCommandImage(u32, u32);
 static inline u32 Key4(s8* k) { return k[0] | k[3] << 24 | (k[2] << 16 | k[1] << 8); }
@@ -915,7 +915,7 @@ void func_0023c100(u8*, u32, u8*, u32);
 void func_0023f070(u8*, u32, s32);
 void Tz__Layout__update(u8*);
 void Tz__Layout__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x0023eea0: definition moved into src/anon/unit_0023e5d0.cpp
-extern char D_00371698[];
+extern char str_mcard_root[];
 void strcpy(char*, const char*);
 s32 strlen(const char*);  // strlen
 void Tz__MCard__GetFname(char*, u32, u32);
@@ -1383,7 +1383,7 @@ s32 func_002892f8(u8*);
 s32 func_0028acc8(u8*);
 void select_clear_items(u8*);
 void heft_clear_select_items(void);  // 0x00244888: definition moved into src/anon/unit_00242478.cpp
-extern s32 D_0035ee2c;
+extern s32 ttmy_help_cur_idx;
 extern u8* ttmy_sel_item;
 extern E6 D_00372390[];
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -1452,8 +1452,8 @@ void se3d_node_destroy(u8*, s32);
 static inline u8* NextZ(u8* n) { if (!n) return sound_node_list; return *(u8**)(n + 28); }
 void SOUND__destroySeBank(u32 id);  // 0x002bc470: definition moved into src/anon/unit_002bb8b0.cpp
 extern u8* ys_player;
-extern s8 D_01e2bc20;
-extern V4 D_01e2bc30;
+extern s8 worldmap_libretto_gotohb_pos_guard;
+extern V4 worldmap_libretto_gotohb_pos;
 u32 YS__OBJ__SearchByEntry(s32);
 void YS__OBJ__attach(u8*, u32, s32, s32);
 void func_002fd188(void (*)(void));  // pool_alloc_block
@@ -1527,7 +1527,7 @@ static inline u8* NextA(u8* n) { if (!n) return ys_cache_buff_list; return *(u8*
 u8* npc_find_colliding_obj(u8*, s32);
 u32 YS__NPC__check_friendship(u8*, u8*);
 // YS::STDOBJ::hook_command_image
-extern s8 D_0036d0c8[4];
+extern s8 str_tag_comd2[4];
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void dk__COMMAND_DRAW__setCommandImage(u32, u32);
 static inline u32 Key4(s8* k) { return k[0] | k[1] << 8 | k[2] << 16 | k[3] << 24; }

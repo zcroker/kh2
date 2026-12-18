@@ -973,10 +973,10 @@ static inline W1816Vs W1816MulV(const W1816Mx* m, const W1816Vs* v) {
         : : "r"(&r), "r"(m), "r"(v) : "memory");
     return r;
 }
-extern s8 D_004f6370 asm("D_004f6370");
-extern W1816Vs D_004f6380 asm("D_004f6380");
-extern s8 D_004f6378 asm("D_004f6378");
-extern W1816Vs D_004f6390 asm("D_004f6390");
+extern s8 ys_trap_effect_dir_guard asm("ys_trap_effect_dir_guard");
+extern W1816Vs ys_trap_effect_dir_base asm("ys_trap_effect_dir_base");
+extern s8 ys_trap_effect_dir_result_guard asm("ys_trap_effect_dir_result_guard");
+extern W1816Vs ys_trap_effect_dir_result asm("ys_trap_effect_dir_result");
 void func_0016e8a8(void) asm("func_0016e8a8");
 void func_0016e8b0(void) asm("func_0016e8b0");
 void func_002fd188(void (*)(void)) asm("atexit");
@@ -987,20 +987,20 @@ void func_0011b7b0(W1816Mx*, void*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE
 // stores the result as the object's effect direction.
 void YS__trap_effect_dir(W1816Hd* o) asm("YS__trap_effect_dir");
 void YS__trap_effect_dir(W1816Hd* o) {
-    if (!D_004f6370) {
-        new (&D_004f6380) W1816Vs(0.0f, 0.0f, 1.0f, 0.0f);
-        D_004f6370 = 1;
+    if (!ys_trap_effect_dir_guard) {
+        new (&ys_trap_effect_dir_base) W1816Vs(0.0f, 0.0f, 1.0f, 0.0f);
+        ys_trap_effect_dir_guard = 1;
         func_002fd188(func_0016e8a8);
     }
-    if (!D_004f6378) {
-        D_004f6378 = 1;
+    if (!ys_trap_effect_dir_result_guard) {
+        ys_trap_effect_dir_result_guard = 1;
         func_002fd188(func_0016e8b0);
     }
     W1816Mx m;
     fmatrix_set_identity(&m);
     func_0011b7b0(&m, func_001dc648(o->v));
-    D_004f6390 = W1816MulV(&m, &D_004f6380);
-    o->v = &D_004f6390;
+    ys_trap_effect_dir_result = W1816MulV(&m, &ys_trap_effect_dir_base);
+    o->v = &ys_trap_effect_dir_result;
 }
 }  // namespace n0016e3e0
 

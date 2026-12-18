@@ -39,8 +39,8 @@ void YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
 void YS__OBJ__set_xyzrot(u32, W1790V4*) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void func_002fd188(void (*)());
 void D_002be6e8();
-extern s8 D_01e2bc20;
-extern W1790V4 D_01e2bc30;
+extern s8 worldmap_libretto_gotohb_pos_guard;
+extern W1790V4 worldmap_libretto_gotohb_pos;
 extern s32 ys_player;
 
 void dk__Sprite__draw(W1790Obj*);

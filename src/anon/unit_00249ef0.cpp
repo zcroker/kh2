@@ -762,9 +762,9 @@ void trte_mark_current_seen(void)
 // 0024b1a0 (was src/anon/batch_w34.cpp)
 namespace n0024b1a0 {
 s32 Tz__TRTE__GetSeqInfo(void) asm("Tz__TRTE__GetSeqInfo");
-extern u8 D_00371eb8[] asm("D_00371eb8");
+extern u8 trte_item_info_seq[] asm("trte_item_info_seq");
 struct Entry6 { u8 b[6]; };
-extern Entry6 D_00371ea8[] asm("D_00371ea8");
+extern Entry6 trte_item_info_table[] asm("trte_item_info_table");
 /*TARGET 0024b1a0*/
 // 0x00242d10: definition moved into src/anon/unit_00242478.cpp
 
@@ -772,8 +772,8 @@ void* trte_get_item_info(s32 n) asm("trte_get_item_info");
 // 0x00242d10: definition moved into src/anon/unit_00242478.cpp
 
 void* trte_get_item_info(s32 n) {
-    if (n == 1 && Tz__TRTE__GetSeqInfo()) return D_00371eb8;
-    return &D_00371ea8[n];
+    if (n == 1 && Tz__TRTE__GetSeqInfo()) return trte_item_info_seq;
+    return &trte_item_info_table[n];
 }
 }  // namespace n0024b1a0
 

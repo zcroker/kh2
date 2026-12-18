@@ -265,7 +265,7 @@ u32 YI__IMAGE__GetTexSize(void* imageRaw) {
 
     key = ((YiImageRaw*)imageRaw)->tex_psm;
     i = 0;
-    p = &D_0035ea48[0];
+    p = &yi_image_psm_size_table[0];
 
     while (i < 14) {
         if (p->key == key) {
@@ -299,7 +299,7 @@ u32 YI__IMAGE__GetClutSize(void* imageRaw) {
 
     key = (s32)((YiImageRaw*)imageRaw)->u30.w.clut_psm;
     i = 0;
-    p = &D_0035ea48[0];
+    p = &yi_image_psm_size_table[0];
 
     while (i < 14) {
         if (p->key == key) {

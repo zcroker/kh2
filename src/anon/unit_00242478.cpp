@@ -2729,8 +2729,8 @@ extern s32 D_0035ed24_246 asm("heco_sel");
 extern s32 D_0035ed20_246 asm("heco_top_sel");
 extern s32 D_0035ed38_246 asm("heco_help_msg");
 extern u8* D_0035ed40_246 asm("heco_sel_info");
-extern u8 D_00371ca8[] asm("D_00371ca8");
-extern u8 D_00371cb0[] asm("D_00371cb0");
+extern u8 heco_menu_flag_table0[] asm("heco_menu_flag_table0");
+extern u8 heco_menu_flag_table1[] asm("heco_menu_flag_table1");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00289380_x10618(s32) asm("select_update_input");
 s32 func_0028acc8_x10619(s32) asm("func_0028acc8");
@@ -2770,7 +2770,7 @@ void Tz__HECO__CtrlSel() {
         S246070 tmp = *(S246070*)(heco_nth_enabled_index(n) * 36 + (u32)base);
         if (heco_entry_is_complete(n)) {
             s32 k = heco_nth_enabled_index(n);
-            u8 v = (func_00246840() ? D_00371cb0 : D_00371ca8)[k];
+            u8 v = (func_00246840() ? heco_menu_flag_table1 : heco_menu_flag_table0)[k];
             tmp.h26 = v == 7 ? 4044 : 4045;
         }
         func_002b4388_x10627(D_0035ed38_246, &tmp, 0);
@@ -2862,8 +2862,8 @@ struct Ent246 { u8 pad[4]; s16 f4; };
 extern s32 heco_item_info_layout asm("heco_item_info_layout");
 extern s32 heco_help_msg asm("heco_help_msg");
 extern Msg246 heco_sel_options[] asm("heco_sel_options");
-extern u8 D_00371ca8[] asm("D_00371ca8");
-extern u8 D_00371cb0[] asm("D_00371cb0");
+extern u8 heco_menu_flag_table0[] asm("heco_menu_flag_table0");
+extern u8 heco_menu_flag_table1[] asm("heco_menu_flag_table1");
 s32 func_00287cd0(s32) asm("func_00287cd0");
 s32 func_00289310(s32) asm("func_00289310");
 s32 func_002891e8(s32) asm("func_002891e8");
@@ -2878,7 +2878,7 @@ Msg246* heco_get_pos_table(void) asm("heco_get_pos_table");
 s32 heco_entry_is_complete(s32) asm("heco_entry_is_complete");
 s32 func_00246840(void) asm("func_00246840");
 void func_002b4388(s32, void*, s32) asm("func_002b4388");
-static inline u8 w2406_menuFlag(s32 k) { if (func_00246840()) return D_00371cb0[k]; return D_00371ca8[k]; }
+static inline u8 w2406_menuFlag(s32 k) { if (func_00246840()) return heco_menu_flag_table1[k]; return heco_menu_flag_table0[k]; }
 // Draws the selector of the HECO (Hercules Colosseum) menu: sets each item's sequence
 // number, its marker and the cursor.
 /*TARGET 00246490*/
@@ -2991,17 +2991,17 @@ u32 SubMenu::GetCallSignal() {
 // 00246868 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00246868 {
 u32 func_00246840(...) asm("func_00246840");
-extern u8 D_00371b30 asm("D_00371b30");
-extern u8 D_00371bc0 asm("D_00371bc0");
+extern u8 heco_pos_table0 asm("heco_pos_table0");
+extern u8 heco_pos_table1 asm("heco_pos_table1");
 // HECO menu: returns the position table for the current page.
 /*TARGET 00246868*/
 u32 heco_get_pos_table(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18heco_get_pos_tablejjjjjjjj");
 u32 heco_get_pos_table(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r2 = ((u32(*)())func_00246840)();
-    r15 = (u32)&D_00371bc0;
+    r15 = (u32)&heco_pos_table1;
     if (r2 == 0u) {
-    r15 = (u32)&D_00371b30;
+    r15 = (u32)&heco_pos_table0;
     }
     r2 = r15;
     return r2;
@@ -3010,8 +3010,8 @@ u32 heco_get_pos_table(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 
 // 002468a0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002468a0 {
-extern u8  D_00371ad8 asm("D_00371ad8");
-extern u8  D_00371af0 asm("D_00371af0");
+extern u8  heco_item_info_table0 asm("heco_item_info_table0");
+extern u8  heco_item_info_table1 asm("heco_item_info_table1");
 u32 func_00246840(...) asm("func_00246840");
 // Returns the item info record (6 bytes each) from one of two tables, chosen by a check on the item.
 /*TARGET 002468a0*/
@@ -3019,9 +3019,9 @@ u32 heco_get_item_info(u32 a0) asm("_Z18heco_get_item_infoj");
 u32 heco_get_item_info(u32 a0) {
     u32 s0 = a0;
     if (func_00246840(s0) != 0) {
-        return (u32)((u8*)&D_00371af0 + s0 * 6);
+        return (u32)((u8*)&heco_item_info_table1 + s0 * 6);
     }
-    return (u32)((u8*)&D_00371ad8 + s0 * 6);
+    return (u32)((u8*)&heco_item_info_table0 + s0 * 6);
 }
 }  // namespace n002468a0
 
@@ -3099,9 +3099,9 @@ u32 heco_has_open_entry(void) {
     while (s0 < 4) {
         u32 a0;
         if (func_00246840() != 0) {
-            a0 = *((u8*)((u32)&D_00371cb0 + s0));
+            a0 = *((u8*)((u32)&heco_menu_flag_table1 + s0));
         } else {
-            a0 = *((u8*)((u32)&D_00371ca8 + s0));
+            a0 = *((u8*)((u32)&heco_menu_flag_table0 + s0));
         }
 
         u8* p = func_001d56c8(a0);

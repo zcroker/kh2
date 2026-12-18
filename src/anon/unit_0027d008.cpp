@@ -16,9 +16,9 @@ extern s32 camp_menu_scroll_bar;
 extern s32 D_0035ef6c;
 extern s8* cm_config_work;
 extern const W1610Rc cm_config_option_table[];
-extern const W1610Pr D_00373ef8;
-extern const W1610Pr D_00373f00;
-extern const W1610Pr D_00373f08;
+extern const W1610Pr cm_config_option_values1;
+extern const W1610Pr cm_config_option_values2;
+extern const W1610Pr cm_config_option_values_default;
 W1610Bs* func_00257770(void);
 s32 func_0028b038(s32);
 void func_0028be78(s32, s32);
@@ -58,9 +58,9 @@ void Tz__CmConfig__UpdateList(void) {
     }
     for (j = 0; j < count; j++) {
         s32 r = idx + j;
-        if (cm_config_option_table[r].n == 1) pr = &D_00373ef8;
-        else if (cm_config_option_table[r].n == 2) pr = &D_00373f00;
-        else pr = &D_00373f08;
+        if (cm_config_option_table[r].n == 1) pr = &cm_config_option_values1;
+        else if (cm_config_option_table[r].n == 2) pr = &cm_config_option_values2;
+        else pr = &cm_config_option_values_default;
         for (k = 0; k < getN(r); k++) {
             c = &b->cl[j * 4 + k];
             s32 x, y;

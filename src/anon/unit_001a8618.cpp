@@ -330,14 +330,14 @@ void YS__MEMBER__MEMBER(u8* p) {
 // 001a8bd0 (from src/yasui/libys/member.cpp, YS::MEMBER::Get)
 namespace n001a8bd0 {
 extern u8 area_current asm("area_current");
-extern u8 D_0032f064 asm("D_0032f064");
+extern u8 ys_member_table asm("ys_member_table");
 // Returns the party member table entry for an index (the current area's entry if the index is negative).
 u32 MEMBER_Get(s32 index) asm("_ZN2YS6MEMBER3GetEi");
 u32 MEMBER_Get(s32 index) {
     if (index < 0) {
         index = (s32)(u32)area_current;
     }
-    return (u32)((u32)index << 2) + (u32)&D_0032f064;
+    return (u32)((u32)index << 2) + (u32)&ys_member_table;
 }
 } // n001a8bd0
 

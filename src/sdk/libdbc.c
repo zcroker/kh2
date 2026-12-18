@@ -61,7 +61,7 @@ int sif_cmd_desc(void)
 extern DbcClient D_01e2d980_c asm("dbc_rpc_client");
 extern DbcClient D_01e2d9d0_c asm("D_01e2d9d0");
 extern DbcClient D_01e2d9f8_c[2] asm("D_01e2d9f8");
-extern int D_01e2fe00_i[16] asm("D_01e2fe00");
+extern int D_01e2fe00_i[16] asm("dbc_work_area_copy");
 extern char D_01e2fd80_c[] asm("dbc_work_area");
 /* sceDbcInit: bind the dbcman RPC servers, check the module version, create the semaphore. */
 int sceDbcInit(void)
@@ -215,15 +215,15 @@ int sceDbcDeleteSocket(int x)
 }
 
 extern struct B64 dbc_work_area;
-extern struct B64 D_01e2fe00;
+extern struct B64 dbc_work_area_copy;
 int sceDbcGetDepNumber(int port)
 {
     int r;
     SyncDCache(&dbc_work_area, (char *)&dbc_work_area + 128);
     DIntr();
-    D_01e2fe00 = dbc_work_area;
+    dbc_work_area_copy = dbc_work_area;
     EIntr();
-    if (((int *)&D_01e2fe00)[port] != 1)
+    if (((int *)&dbc_work_area_copy)[port] != 1)
         return -12;
     func_00305660(dbc_sema);
     dbc_rpc_buf[0] = port;
@@ -241,9 +241,9 @@ int dbc_get_port_connection(int port)
 {
     SyncDCache(&dbc_work_area, (char *)&dbc_work_area + 128);
     DIntr();
-    D_01e2fe00 = dbc_work_area;
+    dbc_work_area_copy = dbc_work_area;
     EIntr();
-    return ((int *)&D_01e2fe00)[port] == 1 ? 1 : 3;
+    return ((int *)&dbc_work_area_copy)[port] == 1 ? 1 : 3;
 }
 
 int sceDbcInitSocket(int x)

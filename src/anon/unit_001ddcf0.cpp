@@ -179,7 +179,7 @@ u8* pax_heap_alloc_1(s32) asm("pax_heap_alloc_1");
 void ryj__PAX__MANAGER__MANAGER(u8*, u8*, D1ddef0*, u8*, f32) asm("ryj__PAX__MANAGER__MANAGER");
 void ryj__PAX__MANAGER__get_obj_data(u8*) asm("ryj__PAX__MANAGER__get_obj_data");
 void func_00180df8(u8*, u8*) asm("func_00180df8");
-extern s32 D_00352b50 asm("D_00352b50");
+extern s32 ys_global_object asm("ys_global_object");
 /*TARGET 001ddef0*/
 // Builds an entry from a descriptor and pushes its node onto the owner list head.
 u8* ryj__PAX__create_user(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w) asm("ryj__PAX__create_user");
@@ -211,7 +211,7 @@ u8* ryj__PAX__create_user(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w) {
     }
     if (d->flags & 1) {
         ryj__PAX__MANAGER__get_obj_data(n);
-        if ((d->flags & 0x20) && D_00352b50 == 1) func_00180df8(w + 320, o);
+        if ((d->flags & 0x20) && ys_global_object == 1) func_00180df8(w + 320, o);
     }
     return o;
 }

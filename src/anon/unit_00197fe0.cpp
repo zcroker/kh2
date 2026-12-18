@@ -17,7 +17,7 @@
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
-extern "C" s8 D_0036d0c8[];   // "comd" (0x36d0c8, right after this file's jump table)
+extern "C" s8 str_tag_comd2[];   // "comd" (0x36d0c8, right after this file's jump table)
 #define ID4(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
 static inline u32 Key4(s8* k) { return k[0] | k[1] << 8 | k[2] << 16 | k[3] << 24; }
 
@@ -307,10 +307,10 @@ void YS::STDOBJ::set_special_command(int cmd)
     u8* self = (u8*)this;
     ((void (*)(u8*))YS__STDOBJ__reset_special_command)(self);
     YsObjRes* sub = &((StdObj*)self)->res;
-    BarEntry* r1 = (BarEntry*)bar_find_named((void*)sub->bar, 24, ID4(D_0036d0c8), 0);
+    BarEntry* r1 = (BarEntry*)bar_find_named((void*)sub->bar, 24, ID4(str_tag_comd2), 0);
     void* h = (void*)sub->bar;
     u32 a = r1->data;
-    BarEntry* r2 = (BarEntry*)bar_find_named(h, 25, ID4(D_0036d0c8), 0);
+    BarEntry* r2 = (BarEntry*)bar_find_named(h, 25, ID4(str_tag_comd2), 0);
     u8* o = ys_player->command;
     YS__PLAYER_COMMAND__set_special_command(o, cmd, a, r2->data, self);
     recom_release_and_init(o + 2552);
@@ -335,8 +335,8 @@ void YS::STDOBJ::hook_command_image()
 {
     u8* p = (u8*)this;
     YsObjRes* q = &((StdObj*)p)->res;
-    BarEntry* r1 = (BarEntry*)bar_find_named((void*)q->bar, 24, Key4(D_0036d0c8), 0);
-    u32 k2 = Key4(D_0036d0c8);
+    BarEntry* r1 = (BarEntry*)bar_find_named((void*)q->bar, 24, Key4(str_tag_comd2), 0);
+    u32 k2 = Key4(str_tag_comd2);
     void* o = (void*)q->bar;
     u32 a = r1->data;
     u32 b = ((BarEntry*)bar_find_named(o, 25, k2, 0))->data;

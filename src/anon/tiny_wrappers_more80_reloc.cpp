@@ -100,7 +100,7 @@ extern u8 std_type_info_vtable;
 extern u8 str_gumibattle_advice_imz_fmt;
 extern u8 str_minigame_bar_fmt;
 extern u8 D_0039ea50;
-extern u8 D_003a8ed0;
+extern u8 kn_vu1draw_fb2tex_packet;
 extern u8 kn_friend_warp_points;
 extern u8 dk_dbuf_buffer;
 extern u8 ys_player_res;

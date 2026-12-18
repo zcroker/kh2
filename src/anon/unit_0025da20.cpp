@@ -1151,8 +1151,8 @@ u32 Tz__CmLoad__UpdateHelpMess(void) {
 
     if (mode == 1) {
         u32 a3 = func_0028b040(cm_sl_list_sel);
-        hash_with_seed_choice(D_0035f6c4, 512, 0xB85B, a3);  // hash_with_seed_choice
-        return Tz__CMenuHelp__Create_2(D_0035f6c4, 1);
+        hash_with_seed_choice(cm_save_help_msg_buf, 512, 0xB85B, a3);  // hash_with_seed_choice
+        return Tz__CMenuHelp__Create_2(cm_save_help_msg_buf, 1);
     }
 
     if (mode == 12) {

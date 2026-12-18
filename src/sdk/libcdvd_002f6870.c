@@ -304,16 +304,16 @@ int cdvd_check_ncmd(int cmd)
 
 /* ---- N command 14 (status). */
 extern char cdvd_ncmd_rpc_client[];
-extern char D_00363e00[];
+extern char cdvd_read_pos_buf[];
 int sceCdGetReadPos(void)
 {
     int r;
     if (!cdvd_check_ncmd(2)) return 0;
-    if (sceSifCallRpc(cdvd_ncmd_rpc_client, 14, 0, 0, 0, D_00363e00, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(cdvd_ncmd_rpc_client, 14, 0, 0, 0, cdvd_read_pos_buf, 4, 0, 0) < 0) {
         func_00305640_v(cdvd_ncmd_sema);
         return 0;
     }
-    r = *(int *)((u32)D_00363e00 | 0x20000000);
+    r = *(int *)((u32)cdvd_read_pos_buf | 0x20000000);
     func_00305640_v(cdvd_ncmd_sema);
     return r;
 }
@@ -386,7 +386,7 @@ int cdvd_check_scmd(int cmd)
 /* 0x2f7418: maps an RPC function number to its result buffer; stores it through out. */
 extern int D_00363da8_p asm("cdvd_ncmd_sema");
 extern volatile int D_00363dac_p asm("cdvd_scmd_sema");
-extern char D_00363e00_p[] asm("D_00363e00");
+extern char D_00363e00_p[] asm("cdvd_read_pos_buf");
 extern char D_00363e80_p[] asm("cdvd_read_arg");
 extern char D_00364f50_p[] asm("cdvd_ncmd_rpc_client");
 extern char D_00364f80_p[] asm("cdvd_scmd_recv_buf");

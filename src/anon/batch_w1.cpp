@@ -32,7 +32,7 @@ void fpscamera_calc_look_angles(void*);
 void dk__ObjCamera__setHome(void*);
 
 extern s32 dk_obj2d_heap;
-extern s32 D_00347f84;
+extern s32 dk_obj2d_saved_heap;
 extern u8* dk_glow_panel_first;
 extern s32 screen_blend_b_alpha;
 extern f32 ys_areadata_cost;

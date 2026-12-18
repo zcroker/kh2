@@ -701,11 +701,11 @@ u32 sound_get_bgm_wave_filename(u32) asm("_Z27sound_get_bgm_wave_filenamej");
 u32 sprintf(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z7sprintfjjjjjjjj");
 u32 strlen(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z6strlenjjjjjjjj");
 extern u8 bgm_wave_path_fmt asm("bgm_wave_path_fmt");
-extern u8 D_01e2bbe0 asm("D_01e2bbe0");
+extern u8 sound_bgm_wave_filename_buf asm("sound_bgm_wave_filename_buf");
 // Builds the music wave file name for an id in a shared buffer and returns it.
 u32 sound_get_bgm_wave_filename(u32 a0) asm("_Z27sound_get_bgm_wave_filenamej");
 u32 sound_get_bgm_wave_filename(u32 a0) {
-    u32 result = (u32)&D_01e2bbe0;
+    u32 result = (u32)&sound_bgm_wave_filename_buf;
     ((u32(*)(u32, u32, u32))sprintf)(result, (u32)&bgm_wave_path_fmt, a0);
     ((u32(*)(u32))strlen)(result);
     return result;
@@ -776,14 +776,14 @@ void SOUND__readBgmThread(Ctx2bd310* c)
 // ---- 002bd538 from src/anon/batch_w13.cpp
 namespace n002bd538 {
 u32 ssl_get_iop_buffer(void) asm("ssl_get_iop_buffer");
-extern u32 D_003617e0 asm("D_003617e0");
+extern u32 sound_iop_buffer asm("sound_iop_buffer");
 extern u32 D_003617e4 asm("D_003617e4");
 extern u8 D_003617e8 asm("D_003617e8");
 // Sets up the IOP sound buffer address and marks it ready.
 void sound_iop_buffer_init(void) asm("sound_iop_buffer_init");
 void sound_iop_buffer_init(void) {
     D_003617e4 = 0;
-    D_003617e0 = ssl_get_iop_buffer();
+    sound_iop_buffer = ssl_get_iop_buffer();
     D_003617e8 = 1;
 }
 }  // namespace n002bd538
@@ -832,7 +832,7 @@ void func_002bd5e0(void) {
 // ---- 002bd5f8 gap
 namespace n002bd5f8 {
 struct SifDma { u32 data; u32 addr; u32 size; u32 mode; };
-extern u32 D_003617e0 asm("D_003617e0");
+extern u32 sound_iop_buffer asm("sound_iop_buffer");
 void FlushCache(s32) asm("FlushCache");
 u32 sceSifSetDma(SifDma*, s32) asm("sifcmd_set_dma");
 s32 sceSifDmaStat(u32) asm("sceSifDmaStat");
@@ -843,7 +843,7 @@ void func_002bd5f8(u32 data, u32 size, s32 slot) {
     SifDma d;
     if (slot < 0) slot = 0;
     d.data = data;
-    d.addr = D_003617e0 + (slot << 15);
+    d.addr = sound_iop_buffer + (slot << 15);
     d.size = size;
     d.mode = 0;
     FlushCache(0);

@@ -51,7 +51,7 @@ struct InHdr1941 { s32 off; u32 size; };
 struct InEnt1941 { s32 a; f32 x, y, z, w; s32 b; };
 struct OutEnt1941 { f32 x, y, z, pad; f32 w; u8 rest[44]; };
 // --- 00153678: load a 24-byte entry table, allocate the 64-byte work entries and init each one
-extern Al1941* D_0034a78c asm("D_0034a78c");
+extern Al1941* pointlight_allocator asm("pointlight_allocator");
 extern InEnt1941* pointlight_src asm("pointlight_src");
 extern s32 pointlight_count asm("pointlight_count");
 extern OutEnt1941* pointlight_work asm("pointlight_work");
@@ -62,7 +62,7 @@ void pointlight_apply_mask(void*) asm("pointlight_apply_mask");
 /*TARGET 00153678*/
 void pointlight_init(InHdr1941* h, void* p, Al1941* al) asm("pointlight_init");
 void pointlight_init(InHdr1941* h, void* p, Al1941* al) {
-    D_0034a78c = al;
+    pointlight_allocator = al;
     if (h == 0) {
         pointlight_count = 0;
         pointlight_src = 0;
@@ -89,7 +89,7 @@ void pointlight_init(InHdr1941* h, void* p, Al1941* al) {
 
 // 001537f8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001537f8 {
-extern u32 D_0034a78c asm("D_0034a78c");
+extern u32 pointlight_allocator asm("pointlight_allocator");
 extern u32 pointlight_work asm("pointlight_work");
 // Ends the point light work if it exists.
 /*TARGET 001537f8*/
@@ -97,7 +97,7 @@ void pointlight_exit() asm("_Z15pointlight_exitv");
 void pointlight_exit() {
     u32 v = pointlight_work;
     if (v != 0) {
-        Obj001537f8* o = (Obj001537f8*)D_0034a78c;
+        Obj001537f8* o = (Obj001537f8*)pointlight_allocator;
         o->vtbl->fn4(o, v);
         pointlight_work = 0;
     }

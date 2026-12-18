@@ -284,13 +284,13 @@ Q16* Ti__MGOarashi__get_vacuum_movement(Q16* out, u8* b, u32 c) {
 }  // namespace n002d2870
 
 // .rodata table read by 0x2d28f8 (defined in place)
-extern const u32 R_00375a40[4] asm("D_00375a40") __attribute__((aligned(4))) = { 0xa, 0x5, 0x1, 0x0 };
+extern const u32 R_00375a40[4] asm("ti_mg_oarashi_prize_score_table") __attribute__((aligned(4))) = { 0xa, 0x5, 0x1, 0x0 };
 
 // 002d28f8 (was src/anon/batch_w29.cpp)
 namespace n002d28f8 {
 struct W3 { u32 w[3]; };
 void func_001d86a0(u32, u32) asm("func_001d86a0");
-extern W3 D_00375a40 asm("D_00375a40");
+extern W3 ti_mg_oarashi_prize_score_table asm("ti_mg_oarashi_prize_score_table");
 /*TARGET 002d28f8*/
 // 0x002cf3f8: definition moved into src/anon/unit_002cf260.cpp
 
@@ -298,7 +298,7 @@ void Ti__MGOarashi__on_get_prize(u32 x, u32 m, s32 i) asm("Ti__MGOarashi__on_get
 // 0x002cf3f8: definition moved into src/anon/unit_002cf260.cpp
 
 void Ti__MGOarashi__on_get_prize(u32 x, u32 m, s32 i) {
-    W3 t = D_00375a40;
+    W3 t = ti_mg_oarashi_prize_score_table;
     func_001d86a0(t.w[i] * m, 0);
 }
 }  // namespace n002d28f8

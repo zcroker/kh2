@@ -590,8 +590,8 @@ void Tz__JmPuzzle__UpdateHelpMess(void) {
 namespace n002b1aa0 {
 u32* Tz__JmPuzzle__GetImageInfo(int) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
-extern u32 D_00374ca4 asm("D_00374ca4");
-extern u32 D_00374ca8 asm("D_00374ca8");
+extern u32 jm_puzzle_image_help_msg_flagged asm("jm_puzzle_image_help_msg_flagged");
+extern u32 jm_puzzle_image_help_msg_default asm("jm_puzzle_image_help_msg_default");
 /*TARGET 002b1aa0*/
 // 0x00295228: definition moved into src/anon/unit_00292e60.cpp
 
@@ -601,8 +601,8 @@ u32 jmpuzzle_get_image_help_msg(void) asm("jmpuzzle_get_image_help_msg");
 u32 jmpuzzle_get_image_help_msg(void) {
     u32 f = *Tz__JmPuzzle__GetImageInfo(-1);  // list_entry_by_index_checked
     if (f & 0x04000000) return 20690;
-    if (f & 0x10000000) return D_00374ca4;
-    return D_00374ca8;
+    if (f & 0x10000000) return jm_puzzle_image_help_msg_flagged;
+    return jm_puzzle_image_help_msg_default;
 }
 }  // namespace n002b1aa0
 

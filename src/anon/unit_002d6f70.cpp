@@ -98,7 +98,7 @@ void func_002d6f70(G* g, s32 id, s32 arg, s32 a3)
 namespace n002d7128 {
 struct Blk_d7128 { u32 a; u32 b; u32 data; };
 extern char ti_mg_hachimitsu_vtable[] asm("ti_mg_hachimitsu_vtable");
-extern char D_00375b68[] asm("D_00375b68");
+extern char str_po_07[] asm("str_po_07");
 extern char D_00362570[] asm("D_00362570");
 void Ti__MiniGame__MiniGame(void*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void f2e34b8(void*) asm("_Z26Ti__MapPathOpt__MapPathOptPv");
@@ -134,7 +134,7 @@ void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) {
     p->f64 = 1.04719746f;
     f2e34b8(&p->fbc);
     p->f1d0 = 0; p->f1d1 = 0; p->f1dc = 0; p->f9c = 0;
-    mg_make_data_path(p, buf, D_00375b68);
+    mg_make_data_path(p, buf, str_po_07);
     void* cb = cb_alloc(buf, -1);
     p->f60 = cb;
     bar_find_nth(cb, 42, 0);  // entry_array_find_nth

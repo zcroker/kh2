@@ -780,7 +780,7 @@ u32 YS__WORLDWORK__Clear();
 
 void func_00170a50();
 
-extern u32 D_004f6280;
+extern u32 ys_area_loaded_id;
 
 u32 bar_find_nth(...);
 
@@ -2273,7 +2273,7 @@ extern u32 D_0035de58;
 
 extern u8 D_0035de0a;
 
-extern u8 D_0035de0b;
+extern u8 sa_event_bin_seq_start_camera;
 
 extern u8 D_0035de26;
 
@@ -2516,7 +2516,7 @@ s32 div;
 
 };
 
-extern DivEntry D_0035ea48[14];
+extern DivEntry yi_image_psm_size_table[14];
 
 void YI__IMAGE_CACHE__Load(void*);
 
@@ -2666,9 +2666,9 @@ void AREA__MapJump(void* a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
 u32 func_00246968(u32 a0);
 
-extern u8 D_00371cb0;
+extern u8 heco_menu_flag_table1;
 
-extern u8 D_00371ca8;
+extern u8 heco_menu_flag_table0;
 
 u32 func_00276c18(void);
 
@@ -2754,7 +2754,7 @@ extern u32 cana_layout;
 
 u32 func_0028d980(...);
 
-extern u8 D_003725d0[];
+extern u8 cana_entry_flag_table[];
 
 extern u32 D_0035ee6c;
 
@@ -3115,7 +3115,7 @@ u32 Tz__CMenuHelp__Create_2(void* a0, u32 a1);
 
 u32 func_00263a58(...);
 
-extern void* D_0035f6c4;
+extern void* cm_save_help_msg_buf;
 
 void func_002620a0(void);
 

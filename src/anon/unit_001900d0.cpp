@@ -36,7 +36,7 @@
 namespace n001900d0 {
 struct W1752Tbl { u8 pad[0xa00]; s32 arr[128]; };
 extern W1752Tbl ys_target_pool asm("ys_target_pool");
-extern s32 D_01c61950 asm("D_01c61950");
+extern s32 ys_target_pool_free_count asm("ys_target_pool_free_count");
 extern u8 D_01c60d10[] asm("D_01c60d10");
 void w1752_wt_001cd660(void*) asm("_Z25YS__PRIORITYTARGET__clearjjjj");
 // Target init: fills the 128-slot free list and clears the target slots.
@@ -44,7 +44,7 @@ void YS__TARGET__Init(void) asm("YS__TARGET__Init");
 void YS__TARGET__Init(void) {
     s32 i;
     for (i = 0; i < 128; i++) ys_target_pool.arr[i] = i;
-    D_01c61950 = 128;
+    ys_target_pool_free_count = 128;
     w1752_wt_001cd660(D_01c60d10);
 }
 }  // namespace n001900d0

@@ -249,8 +249,8 @@ struct Sub24 { u8 pad[8]; s8 cur; };
 extern "C" {
 extern void* heco_top_sel;
 extern u8* heco_sel_info;
-extern u8 D_00371ca8[];
-extern u8 D_00371cb0[];
+extern u8 heco_menu_flag_table0[];
+extern u8 heco_menu_flag_table1[];
 extern u8 D_00371cb8[];
 extern u8 D_00371cc0[];
 Pad24* func_00167f18(s32);

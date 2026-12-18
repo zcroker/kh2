@@ -32,14 +32,14 @@
 
 // 001a9130 (from src/anon/tiny.cpp)
 namespace n001a9130 {
-extern u32 D_01c6cc48 asm("D_01c6cc48");
+extern u32 ys_area_bgm asm("ys_area_bgm");
 u32 ys_area_bgm_get(u32 a0, u32 a1, u32 a2, u32 a3) asm("ys_area_bgm_get");
 u32 ys_area_bgm_get(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)&D_01c6cc48;
+    return (u32)&ys_area_bgm;
 }
 } // n001a9130
 

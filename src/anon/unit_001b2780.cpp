@@ -500,7 +500,7 @@ void YS__ACTION_CARPETOBJ__control(u32 self, Obj_w271* o) {
 namespace n001b2f10 {
 void* func_001050c8(void) asm("func_001050c8");
 void dk__ObjOcc__init(void*) asm("dk__ObjOcc__init");
-extern s32 D_01d48c90 asm("D_01d48c90");
+extern s32 ys_objocc_next_id asm("ys_objocc_next_id");
 /*TARGET 001b2f10*/
 // 0x001b0148: definition moved into src/anon/unit_001ada38.cpp
 
@@ -512,7 +512,7 @@ void YS__OBJOCC__Init(void) asm("YS__OBJOCC__Init");
 // 001b1328: moved to src/yasui/libys/lookat.cpp
 
 void YS__OBJOCC__Init(void) {
-    D_01d48c90 = 1;
+    ys_objocc_next_id = 1;
     dk__ObjOcc__init(func_001050c8());
 }
 }  // namespace n001b2f10
@@ -526,7 +526,7 @@ struct W1806Set { W1806Hdr* h; W1806Item* e; s32 p8; s32 id; };
 void* func_001050d8(s32) asm("func_001050d8");
 void dk__ObjOcc__disableWall(s32) asm("dk__ObjOcc__disableWall");
 s32 dk__ObjOcc__create(void*, s32) asm("dk__ObjOcc__create");
-extern s32 D_01d48c90 asm("D_01d48c90");
+extern s32 ys_objocc_next_id asm("ys_objocc_next_id");
 // Object occlusion set: creates an occlusion collision for each entry of the data,
 // turning walls off unless flagged.
 /*TARGET 001b2f38*/
@@ -536,10 +536,10 @@ void YS__OBJOCC__init(W1806Set* o, W1806Hdr* h, u8 flag) {
     o->h = h;
     o->e = (W1806Item*)func_001050d8(h->n * 144);
     for (i = 0; i < o->h->n; i++) {
-        o->e[i].h = dk__ObjOcc__create((u8*)o->h + o->h->e[i].off, D_01d48c90);
+        o->e[i].h = dk__ObjOcc__create((u8*)o->h + o->h->e[i].off, ys_objocc_next_id);
         if (!flag) dk__ObjOcc__disableWall(o->e[i].h);
     }
-    o->id = D_01d48c90++;
+    o->id = ys_objocc_next_id++;
 }
 }  // namespace n001b2f38
 
@@ -772,8 +772,8 @@ struct W1651Entry { W1651Mtx m[2]; s32 pad80[4]; };
 struct W1651Owner { u8 pad[0x808]; s32 cur; };
 struct W1651Ref { W1651Owner* owner; W1651Entry* entry; };
 struct W1651Actor;
-extern s8 D_01d48c98 asm("D_01d48c98");
-extern W1651Vec D_01d48ca0 asm("D_01d48ca0");
+extern s8 ys_objocc_ride_movement_guard asm("ys_objocc_ride_movement_guard");
+extern W1651Vec ys_objocc_ride_movement_dir asm("ys_objocc_ride_movement_dir");
 void func_001b3740(void) asm("func_001b3740");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 W1651Vec* YS__OBJ__get_pos(W1651Actor*) asm("YS__OBJ__get_pos");
@@ -785,9 +785,9 @@ void YS__OBJ__add_rot(W1651Actor*, f32) asm("YS__OBJ__add_rot");
 W1651Vec YS__OBJOCC__RIDE__get_movement(W1651Ref* ref, W1651Actor* act) asm("YS__OBJOCC__RIDE__get_movement");
 W1651Vec YS__OBJOCC__RIDE__get_movement(W1651Ref* ref, W1651Actor* act)
 {
-    if (!D_01d48c98) {
-        new (&D_01d48ca0) W1651Vec(0.0f, 0.0f, 1.0f, 0.0f);
-        D_01d48c98 = 1;
+    if (!ys_objocc_ride_movement_guard) {
+        new (&ys_objocc_ride_movement_dir) W1651Vec(0.0f, 0.0f, 1.0f, 0.0f);
+        ys_objocc_ride_movement_guard = 1;
         func_002fd188(func_001b3740);
     }
     W1651Vec pos;
@@ -801,7 +801,7 @@ W1651Vec YS__OBJOCC__RIDE__get_movement(W1651Ref* ref, W1651Actor* act)
     W1651Vec ret;
     ret = m * pos;
     ret.w = 1.0f;
-    *pd = m * D_01d48ca0;
+    *pd = m * ys_objocc_ride_movement_dir;
     m = ref->entry->m[ref->owner->cur ^ 1];
     ret = m * ret - pos;
     *pd = m * *pd;

@@ -150,9 +150,9 @@ u32 CmConfig_GetSelSeq(s32 group, s32 item) {
 
 // 0027d4f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0027d4f0 {
-extern u8  D_00373ef8 asm("D_00373ef8");
-extern u8  D_00373f00 asm("D_00373f00");
-extern u8  D_00373f08 asm("D_00373f08");
+extern u8  cm_config_option_values1 asm("cm_config_option_values1");
+extern u8  cm_config_option_values2 asm("cm_config_option_values2");
+extern u8  cm_config_option_values_default asm("cm_config_option_values_default");
 extern u8  cm_config_option_table asm("cm_config_option_table");
 // Config menu: returns one of three value tables for an option, picked by the option's kind (1, 2
 // or anything else).
@@ -161,12 +161,12 @@ u32 cmconfig_get_option_table(u32 option) asm("_Z25cmconfig_get_option_tablej");
 u32 cmconfig_get_option_table(u32 option) {
     s16 v = *(s16*)((u32)&cm_config_option_table + option * 20u);
     if (v == 1) {
-        return (u32)&D_00373ef8;
+        return (u32)&cm_config_option_values1;
     }
     if (v == 2) {
-        return (u32)&D_00373f00;
+        return (u32)&cm_config_option_values2;
     }
-    return (u32)&D_00373f08;
+    return (u32)&cm_config_option_values_default;
 }
 }  // namespace n0027d4f0
 

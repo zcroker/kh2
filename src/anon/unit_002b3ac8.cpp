@@ -489,7 +489,7 @@ extern s32 cm_sl_light_cur asm("cm_sl_light_cur");
 extern s32 cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
 extern s32 cm_sl_list_sprites[3][4] asm("cm_sl_list_sprites");
 extern s32 D_0035f6c0 asm("D_0035f6c0");
-extern void* D_0035f6c4 asm("D_0035f6c4");
+extern void* cm_save_help_msg_buf asm("cm_save_help_msg_buf");
 extern void* cm_sl_warning_mess_buf asm("cm_sl_warning_mess_buf");
 extern u8 cm_sl_warning_win_wait asm("cm_sl_warning_win_wait");
 extern s32 tz_menu_priority asm("tz_menu_priority");
@@ -529,9 +529,9 @@ void Tz__CmSLBase__Init(void)
     D_0035f678 = (s32)new Obj52;
     cm_sl_light_cur = (s32)new Obj444;
     D_0035f6c0 = (s32)new Obj460;
-    D_0035f6c4 = func_001063f0(512, func_00103570());
+    cm_save_help_msg_buf = func_001063f0(512, func_00103570());
     cm_sl_warning_mess_buf = func_001063f0(512, func_00103570());
-    memset(D_0035f6c4, 0, 512);
+    memset(cm_save_help_msg_buf, 0, 512);
     memset(cm_sl_warning_mess_buf, 0, 512);
     tz_menu_priority = 30045;
 }
@@ -574,7 +574,7 @@ extern VObj2b4* D_0035f674 asm("D_0035f674");
 extern void* D_0035f678 asm("D_0035f678");
 extern VObj2b4* cm_sl_light_cur asm("cm_sl_light_cur");
 extern VObj2b4* D_0035f6c0 asm("D_0035f6c0");
-extern void* D_0035f6c4 asm("D_0035f6c4");
+extern void* cm_save_help_msg_buf asm("cm_save_help_msg_buf");
 extern void* cm_sl_warning_mess_buf asm("cm_sl_warning_mess_buf");
 extern Heap2b4* D_0032ba14_47a0 asm("menu_allocator");
 void SelectDtor2b4(void* p) asm("_ZN2Tz6SelectD1Ev");
@@ -669,9 +669,9 @@ void ttarget_2b47a0(void) {
         D_0035f6c0->vt[4](D_0035f6c0);
         D_0035f6c0 = 0;
     }
-    if (D_0035f6c4) {
-        DeleteArr2b4(D_0035f6c4);
-        D_0035f6c4 = 0;
+    if (cm_save_help_msg_buf) {
+        DeleteArr2b4(cm_save_help_msg_buf);
+        cm_save_help_msg_buf = 0;
     }
     if (cm_sl_warning_mess_buf) {
         DeleteArr2b4(cm_sl_warning_mess_buf);

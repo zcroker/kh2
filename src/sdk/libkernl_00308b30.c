@@ -15,7 +15,7 @@ typedef struct { int pid; void *pkt; int pktlen; int u0c; int u10; void *rdata; 
 extern RD sif_rpc_data;
 extern char D_01e35a00[], D_01e36200[], D_01e36a00[];
 extern char D_00308e30[], D_00309208[], D_00309428[], D_00308f40[];
-extern int D_003660dc;
+extern int sif_rpc_initialized;
 extern void sceSifInitCmd(void);
 extern int sceSifAddCmdHandler(int, void *, void *);
 extern int func_00305a30(int);
@@ -27,11 +27,11 @@ void sceSifInitRpc(void)
 {
     int *cmd;
     DIntr();
-    if (D_003660dc) {
+    if (sif_rpc_initialized) {
         EIntr();
         return;
     }
-    D_003660dc = 1;
+    sif_rpc_initialized = 1;
     EIntr();
     sceSifInitCmd();
     DIntr();
@@ -62,7 +62,7 @@ void sceSifInitRpc(void)
 
 /* ---- 0x308cd0 */
 extern void sceSifExitCmd(void);
-void sceSifExitRpc(void) { sceSifExitCmd(); D_003660dc = 0; }
+void sceSifExitRpc(void) { sceSifExitCmd(); sif_rpc_initialized = 0; }
 
 /* ---- 0x308cf8 */
 typedef struct { int x0, x4, x8, xc; int flags; void *self; int id; int pad[9]; } Ent_w1898;

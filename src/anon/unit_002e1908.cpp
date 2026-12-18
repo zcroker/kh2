@@ -682,7 +682,7 @@ struct NM1567 {
     }
 } __attribute__((aligned(16)));
 struct QV1567 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern f32 D_00362e60 asm("D_00362e60");
+extern f32 ti_mg_eh_sidecar_fov asm("ti_mg_eh_sidecar_fov");
 s32 func_00197920(void) asm("func_00197920");
 s32 kn__getProjection(s32) asm("kn__getProjection");
 void kn__Projection__setFOV(f32, s32, s32) asm("kn__Projection__setFOV");
@@ -695,7 +695,7 @@ void kn__Camera__lookAt_2(u8*, u8*, QV1567*) asm("kn__Camera__lookAt_2");
 void wt1567(u8* tiEHSidecar, u32, u32, u32) {
     if (func_00197920() == 0) {
         s32 b = kn__getProjection(1);
-        kn__Projection__setFOV(D_00362e60 * 0.017453292f, b, 1);
+        kn__Projection__setFOV(ti_mg_eh_sidecar_fov * 0.017453292f, b, 1);
         kn__Projection__calcMatrix(b);
         u8* cam = kn__getCamera(1);
         NM1567 m = Ti__Afp__calc_node_world_matrix((s32)((TiEHSidecar*)tiEHSidecar)->afp, ((TiEHSidecar*)tiEHSidecar)->course->node, 1);
@@ -781,7 +781,7 @@ struct QM_x {
     }
 } __attribute__((aligned(16)));
 struct Obj_x { u8 pad[0xb0]; QM_x m; };
-extern f32 D_00362e60 asm("D_00362e60");
+extern f32 ti_mg_eh_sidecar_fov asm("ti_mg_eh_sidecar_fov");
 f32 tanf(f32) asm("tanf");
 f32 fabsf(f32) asm("fabsf");
 extern "C" void Ti__MG_EHSidecar__correct_pos(Obj_x* o, QV_x* v, const QV_x* lo, const QV_x* hi)
@@ -790,7 +790,7 @@ extern "C" void Ti__MG_EHSidecar__correct_pos(Obj_x* o, QV_x* v, const QV_x* lo,
     inv.invOrtho();
     v->w = 1.0f;
     *v = inv * *v;
-    f32 t = tanf(D_00362e60 * 0.5f * 0.017453292f);
+    f32 t = tanf(ti_mg_eh_sidecar_fov * 0.5f * 0.017453292f);
     t = t * fabsf(v->z);
     f32 h = t * 4.0f / 3.0f;
     f32 a = h - hi->x;
