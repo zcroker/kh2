@@ -272,8 +272,8 @@ void dk__Sprite__update(Obj3* p);  // 0x00138840: definition moved into src/anon
 extern u32 dk_field2d_loaded_room;
 extern s32 dk_field2d_loaded_chapter;
 extern char D_003b8ba0[];
-extern char D_0036acb0[];
-extern char D_0036acd0[];
+extern char str_field2d_zz0command_fmt[];
+extern char str_field2d_command_fmt[];
 extern char* D_0033caf4;
 extern u8 area_current;
 extern u8 D_004193c0[];
@@ -2215,7 +2215,7 @@ extern void* D_0035f678;
 extern VObj2b4* cm_sl_light_cur;
 extern VObj2b4* D_0035f6c0;
 extern void* D_0035f6c4;
-extern void* D_0035f6c8;
+extern void* cm_sl_warning_mess_buf;
 extern Heap2b4* D_0032ba14_47a0 asm("menu_allocator");
 void SelectDtor2b4(void* p) asm("_ZN2Tz6SelectD1Ev");
 void Tz__Select__Free(void* p);
@@ -5189,9 +5189,9 @@ s32 __sfvwrite(File3032d0* fp, Suio3032d0* uio);  // 0x003032d0: definition move
 
 // --------------------
 // fdlibm/newlib __ieee754_rem_pio2f, EE build (_FLT_LARGEST_EXPONENT_IS_NORMAL: no inf/NaN case).
-// npio2_hw is D_003775c8, two_over_pi is D_003772b0.
-extern const s32 D_003775c8[];
-extern const s32 D_003772b0[];
+// npio2_hw is rem_pio2f_npio2_hw, two_over_pi is rem_pio2f_two_over_pi.
+extern const s32 rem_pio2f_npio2_hw[];
+extern const s32 rem_pio2f_two_over_pi[];
 typedef union { f32 value; u32 word; } FloatShapeRp;
 #define GET_FLOAT_WORD_RP(i, d) do { FloatShapeRp gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD_RP(d, i) do { FloatShapeRp sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)

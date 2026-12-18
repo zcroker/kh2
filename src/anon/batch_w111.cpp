@@ -50,7 +50,7 @@ extern s32 D_0032b9bc;
 extern s32 D_0032ba64;
 extern s32 menu_current_id;
 struct St32 { u8 pad[28]; s32 f28; };
-extern St32 D_0032b968;
+extern St32 field_mode;
 extern St32 gumi_battle_mode;
 extern u8 D_0032b9e8[];
 #define IsMode156(m) ((m) == 1 || (m) == 5 || (m) == 6)

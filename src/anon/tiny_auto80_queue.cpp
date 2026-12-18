@@ -183,7 +183,7 @@ extern u8  D_00350990;
 extern u8  ys_window_system_tutorial_vtable;
 extern u8  ys_window_vtable;
 extern u32 ys_pref_player;
-extern u32 D_00352768;
+extern u32 sys_vbrt;
 extern u8  ys_jigsawpiece_vtable;
 extern u8* ryj_last_xemnus_laser_instance;
 extern u32 yi_vibration_active;
@@ -221,7 +221,7 @@ extern u32 cana_layout;
 extern u32 D_0035ee7c;
 extern u32 alca_layout;
 extern u32 D_0035eea8;
-extern u32 D_0035ef70;
+extern u32 cm_top_enabled_selectors;
 extern u32 camp_menu_list_sel;
 extern u32 camp_menu_sub_sel;
 extern u32 camp_menu_scroll_bar;
@@ -260,7 +260,7 @@ extern s32 D_0035f2fc;
 extern u32 menu_base_phase;
 extern s32 D_0035f310;
 extern u64* menu_base_save_pad;
-extern u16 D_0035f32a;
+extern u16 menu_basic_menu_id;
 extern void* menu_basic_fade_sprite;
 extern void* D_0035f34c;
 extern void* menu_cursor_sel;
@@ -275,7 +275,7 @@ extern f32 D_0036e030[];
 extern u8* D_0036e180;
 extern u8 D_01c6053c;
 extern u8 D_01c60540;
-extern u8  D_0036e448;
+extern u8  ys_limit_filename_fmt;
 extern u8 D_0036e648;
 extern u8  D_003717e8;
 extern u8  D_00371ad8;
@@ -302,8 +302,8 @@ extern u32 D_01c6cb20;
 extern u32 D_01c6cb90;
 extern u32 D_01c6cba0;
 extern u8  ys_window_list;
-extern u8* D_01d5ba30;
-extern u32 D_01d5ba68;
+extern u8* ys_limit_filename_buf;
+extern u32 sys_vbrt_table;
 extern u8* sys_sumn;
 extern u32 ryj_pax_list;
 extern u32 ppp_data_header;
@@ -4651,13 +4651,13 @@ extern u8 gumimenu_mode;
 extern "C" u32 TASK_MANAGER__create_thread(...);
 extern "C" u32 AREA__setCurrent(...);
 extern u8 D_00104a48;
-extern u8 D_0032b96c;
+extern u8 field_task_manager;
 extern u8 area_jump_in_thread;
 
 u32 duplicate_unplaced_00104da0(u32 a0) {
     *(volatile u8*)((u32)&area_jump_in_thread + (s32)(0)) = (u8)0u;
     ((u32(*)())AREA__setCurrent)();
-    u32 r4 = *(volatile u32*)((u32)&D_0032b96c + (s32)(0));
+    u32 r4 = *(volatile u32*)((u32)&field_task_manager + (s32)(0));
     return ((u32(*)(u32, u32, u32, u32, u32))TASK_MANAGER__create_thread)(
         r4,
         1u,
@@ -8136,14 +8136,14 @@ u32 area_pair_lookup(u32 a0);  // 00149fa8: moved to src/anon/unit_00149fa8.cpp
 
 extern "C" u32 TASK_MANAGER__create_thread(...);
 extern u8 D_0014a0a0;
-extern u8 D_0032b96c;
+extern u8 field_task_manager;
 
 void duplicate_unplaced_0014a138(u32 a0) {
     u32 s0 = a0;
     u32 a2 = (u32)(0x0004u << 16);
     u32 a3 = (u32)&D_0014a0a0;
     u32 v0 = TASK_MANAGER__create_thread(
-        *(volatile u32*)((u32)&D_0032b96c + (s32)(0)),
+        *(volatile u32*)((u32)&field_task_manager + (s32)(0)),
         0u,
         (u32)(a2 | 0x93e0u),
         a3,
@@ -10660,7 +10660,7 @@ u32 duplicate_unplaced_002538f8(u32 a0) {
 }
 
 u32 duplicate_unplaced_00258068(s32 a0) {
-    s32 v0 = (s32)(u32)D_0035ef70;
+    s32 v0 = (s32)(u32)cm_top_enabled_selectors;
     v0 = v0 >> a0;
     u8 b = (u8)(v0 & 1);
     return (u32)b;
@@ -11348,7 +11348,7 @@ u32 dk__WM_LANDING__is_jump();  // 0x002c5150: definition moved into src/anon/un
 
 void duplicate_unplaced_002c5418(u32 a0) {
     u32 ctor = (u32)D_002c53c8;
-    u32* obj = (u32*)func_00102788(D_0032b96c, 0, 0x000493e0, ctor);
+    u32* obj = (u32*)func_00102788(field_task_manager, 0, 0x000493e0, ctor);
     obj[1] = a0;
 }
 
@@ -12445,9 +12445,9 @@ void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2);  // 0x001d
 // 001d36e8: moved to src/anon/unit_001d35e0.cpp
 
 u32 duplicate_unplaced_001d3f98(u8* a0) {
-    u8* result = D_01d5ba30;
+    u8* result = ys_limit_filename_buf;
     u32 a2 = region_language;
-    sprintf((u32)result, (u32)D_0036e448, a2, (u32)(a0 + 4));
+    sprintf((u32)result, (u32)ys_limit_filename_fmt, a2, (u32)(a0 + 4));
     return (u32)result;
 }
 
@@ -12469,9 +12469,9 @@ void duplicate_unplaced_001d4dc0(u8* a0, u32 a1, u32 a2, u32 a3) {
 u32 func_001d4ff0(u8* a0);  // 0x001d4ff0: definition moved into src/anon/unit_001d4f40.cpp
 
 void duplicate_unplaced_001d5030(u32 a0) {
-    D_00352768 = a0;
+    sys_vbrt = a0;
     u32 v0 = bar_find_nth(a0, 2, 0);  // entry_array_find_nth
-    D_01d5ba68 = ((Ta80BarEnt*)v0)->field_8;
+    sys_vbrt_table = ((Ta80BarEnt*)v0)->field_8;
 }
 
 u32 duplicate_unplaced_001d5668(u32 a0) {

@@ -432,7 +432,7 @@ struct S102c90 {
     u32 f36;
     u32 f40;
 };
-extern S102c90 D_0032b968 asm("D_0032b968");
+extern S102c90 field_mode asm("field_mode");
 extern u32 D_0032b930 asm("D_0032b930");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 void YS__OBJ__stop_end(void*, u32) asm("YS__OBJ__stop_end");
@@ -1128,7 +1128,7 @@ namespace p30 {
 typedef void (*VFn)(void*);
 u8* TASK_MANAGER__create_thread(u32, s32, u32, void*, s32) asm("TASK_MANAGER__create_thread");
 void dk__Field__execTitle_task(void) asm("dk__Field__execTitle_task");
-extern u32 D_0032b96c asm("D_0032b96c");
+extern u32 field_task_manager asm("field_task_manager");
 void TitleStart(bool) asm("_ZN2dk5Field10TitleStartEb");
 void* func_0016a070(void*) asm("func_0016a070");
 u32 YS__VOICE__GetPartyNum(void*, int) asm("YS__VOICE__GetPartyNum");

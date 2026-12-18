@@ -55,7 +55,7 @@ void func_0014c9d8(s32);
 void func_0014df88(void);
 void func_0014e0d8(void);
 struct S32b968 { u8 pad[28]; s32 f28; };
-extern S32b968 D_0032b968;
+extern S32b968 field_mode;
 extern char D_00369f50[];
 void YS__FILE__ReadBackReserved(char*, s32, s32);
 s32 func_001688b8(void);

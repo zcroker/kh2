@@ -496,7 +496,7 @@ extern s32 D_0032b9bc__b13 asm("D_0032b9bc");
 extern s32 D_0032ba64__b13 asm("D_0032ba64");
 extern s32 D_003a6a50__b13 asm("menu_current_id");
 struct St32 { u8 pad[28]; s32 f28; };
-extern St32 D_0032b968__b13 asm("D_0032b968");
+extern St32 D_0032b968__b13 asm("field_mode");
 extern St32 D_0032ba48__b13 asm("gumi_battle_mode");
 extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b13
@@ -519,7 +519,7 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define D_0032b9bc D_0032b9bc__b13
 #define D_0032ba64 D_0032ba64__b13
 #define menu_current_id D_003a6a50__b13
-#define D_0032b968 D_0032b968__b13
+#define field_mode D_0032b968__b13
 #define gumi_battle_mode D_0032ba48__b13
 #define D_0032b9e8 D_0032b9e8__b13
 #define IsMode156(m) ((m) == 1 || (m) == 5 || (m) == 6)
@@ -539,7 +539,7 @@ void MENU__pauseExecTask(void* task)
         func_0014c9d8(1);
         if (IsMode156(menu_game_mode)) {
             if (menu_current_id != 10) { func_0014df88(); func_0014e0d8(); }
-            if (D_0032b968.f28) D_0032b968.f28 = 2;
+            if (field_mode.f28) field_mode.f28 = 2;
         } else if (menu_game_mode == 2) {
             func_0014df88(); func_0014e0d8();
             if (gumi_battle_mode.f28) gumi_battle_mode.f28 = 2;
@@ -579,7 +579,7 @@ void MENU__pauseExecTask(void* task)
 #undef D_0032b9bc
 #undef D_0032ba64
 #undef menu_current_id
-#undef D_0032b968
+#undef field_mode
 #undef gumi_battle_mode
 #undef D_0032b9e8
 
@@ -617,7 +617,7 @@ void func_0023d368__b15(void) asm("func_0023d368");
 extern u32 D_0032ba24__b15 asm("menu_game_mode");
 extern u32 D_003a6a50__b15 asm("menu_current_id");
 extern u8 D_0032ba1c__b15 asm("D_0032ba1c");
-extern u32 D_0032b968__b15 asm("D_0032b968");
+extern u32 D_0032b968__b15 asm("field_mode");
 extern u32 D_0032ba48__b15 asm("gumi_battle_mode");
 #define func_00105300 func_00105300__b15
 #define MENU__IsMapJump MENU__IsMapJump__b15
@@ -632,7 +632,7 @@ extern u32 D_0032ba48__b15 asm("gumi_battle_mode");
 #define menu_game_mode D_0032ba24__b15
 #define menu_current_id D_003a6a50__b15
 #define D_0032ba1c D_0032ba1c__b15
-#define D_0032b968 D_0032b968__b15
+#define field_mode D_0032b968__b15
 #define gumi_battle_mode D_0032ba48__b15
 // 0x103a40: MENU::finalize().
 void func_00103a40(void) asm("_ZN4MENU8finalizeEv");
@@ -660,7 +660,7 @@ void func_00103a40(void) {
         pad_lock_all();
     }
 
-    mode = (St32*)&D_0032b968;
+    mode = (St32*)&field_mode;
     if (mode->f28 == 0) {
         mode = (St32*)&gumi_battle_mode;
         if (mode->f28 == 0) {
@@ -685,7 +685,7 @@ void func_00103a40(void) {
 #undef menu_game_mode
 #undef menu_current_id
 #undef D_0032ba1c
-#undef D_0032b968
+#undef field_mode
 #undef gumi_battle_mode
 
 u32 func_00102788__b16(u32, u32, u32, u32) asm("func_00102788");

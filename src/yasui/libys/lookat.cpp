@@ -6,7 +6,7 @@
  * Main entry points: YS__LOOKAT__start/start_2/start_dir (begin looking), set_bone (which bone
  * turns), make_to_face (build a "face this" request), set_pos_limit_can_look, is_exec, Replace
  * (move a look-at from one object to another), YS__OBJ__can_look/can_look_2 (cone tests).
- * Globals: D_01c940c0/D_01c940d0 (the shared "face this" request built by make_to_face).
+ * Globals: ys_lookat_face_req_set/ys_lookat_face_req (the shared "face this" request built by make_to_face).
  * Connections: YS::OBJ (positions, aim position, direction, collision search), YS::MATH
  * (VectorAngle), VU0 vector code. Probably used by NPC talk (npc.cpp) and party objects.
  */
@@ -123,8 +123,8 @@ struct Vq278 {
 struct Res278 { Vq278 v; u64 id:16; u64 flag:1; u64 rest:47; };
 
 struct Src278 { u8 pad[4]; s32 type; u8 pad2[4]; u16 id; u8 pad3[2]; f32 t; u8 pad4[12]; Vq278 v; };
-extern s8 D_01c940c0 asm("D_01c940c0");
-extern Res278 D_01c940d0 asm("D_01c940d0");
+extern s8 ys_lookat_face_req_set asm("ys_lookat_face_req_set");
+extern Res278 ys_lookat_face_req asm("ys_lookat_face_req");
 void func_001b13d0() asm("func_001b13d0");
 void func_002fd188(void (*)()) asm("func_002fd188");
 s32 YS__LOOKAT__is_exec(Src278*) asm("YS__LOOKAT__is_exec");
@@ -138,8 +138,8 @@ namespace src3 {
 // state in `s`; returns the result entry (probably null when not active).
 Res278* YS__LOOKAT__make_to_face(Src278* s) asm("YS__LOOKAT__make_to_face");
 Res278* YS__LOOKAT__make_to_face(Src278* s) {
-    if (!D_01c940c0) {
-        D_01c940c0 = 1;
+    if (!ys_lookat_face_req_set) {
+        ys_lookat_face_req_set = 1;
         func_002fd188(func_001b13d0); /* static local dtor registration */
     }
     if (!YS__LOOKAT__is_exec(s)) return 0;
@@ -148,21 +148,21 @@ Res278* YS__LOOKAT__make_to_face(Src278* s) {
         return 0;
     case 1:
     case 2:
-        D_01c940d0.v = s->v;
-        D_01c940d0.v.w = (1.0f - cosf(s->t * 3.1415927f)) * 0.5f;
+        ys_lookat_face_req.v = s->v;
+        ys_lookat_face_req.v.w = (1.0f - cosf(s->t * 3.1415927f)) * 0.5f;
 
-        D_01c940d0.id = s->id;
-        D_01c940d0.flag = 0;
+        ys_lookat_face_req.id = s->id;
+        ys_lookat_face_req.flag = 0;
         break;
     case 3:
-        D_01c940d0.v = s->v;
-        D_01c940d0.v.w = (1.0f - cosf(s->t * 3.1415927f)) * 0.5f;
+        ys_lookat_face_req.v = s->v;
+        ys_lookat_face_req.v.w = (1.0f - cosf(s->t * 3.1415927f)) * 0.5f;
 
-        D_01c940d0.id = s->id;
-        D_01c940d0.flag = 1;
+        ys_lookat_face_req.id = s->id;
+        ys_lookat_face_req.flag = 1;
         break;
     }
-    return &D_01c940d0;
+    return &ys_lookat_face_req;
 }
 }
 

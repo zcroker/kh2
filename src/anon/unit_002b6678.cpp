@@ -29,7 +29,7 @@ s32 ssl_find_free_command_slot(void) {
 }  // namespace n002b6678
 
 // 002b6708, 002b691c (were whole asm: src/anon/asm_002b6708.s, asm_002b691c.s)
-// Sound driver (SIF RPC) code, built -O0 with the default -G8: its two small globals (D_00378ad8, D_00378adc) are
+// Sound driver (SIF RPC) code, built -O0 with the default -G8: its two small globals (ssl_iop_cmd_buf, ssl_iop_buffer) are
 // addressed from $gp (GPREL16 relocations, so they follow _gp and the data).
 namespace n002b6708 {
 extern "C" {
@@ -43,20 +43,20 @@ s32 sceSifCallRpc(void*, u32, u32, void*, s32, void*, s32, void*, void*);
 u32 sceSifSetDma(void*, s32) asm("sifcmd_set_dma");
 void w_002fde18(void*, u32, u32) asm("_Z6memsetjjjj");
 struct DmaT { void* src; void* dst; s32 size; s32 attr; };
-extern DmaT D_0035f6e0[] asm("D_0035f6e0");
+extern DmaT ssl_cmd_dma[] asm("ssl_cmd_dma");
 extern s32 ssl_cmd_slots[] asm("ssl_cmd_slots");
-extern s32 D_0032b920[] asm("D_0032b920");  // unsized: stays lui-addressed under -G8
+extern s32 main_frame_counter[] asm("main_frame_counter");  // unsized: stays lui-addressed under -G8
 struct RpcCd { u8 pad[0x24]; void* serve; };
 extern RpcCd ssl_rpc_client asm("ssl_rpc_client");
 struct SndBuf { s32 a; void* b; void* c; void* d; u8 pad[240]; };
 extern SndBuf ssl_rpc_buf asm("ssl_rpc_buf");
 extern u8 D_01e2a080[] asm("D_01e2a080");
 extern u8 D_01e2a3c0[] asm("D_01e2a3c0");
-extern s32 D_00378ad8 asm("D_00378ad8");  // IOP command buffer address
-extern s32 D_00378adc asm("D_00378adc");
+extern s32 ssl_iop_cmd_buf asm("ssl_iop_cmd_buf");  // IOP command buffer address
+extern s32 ssl_iop_buffer asm("ssl_iop_buffer");
 /* size notes for the assembler: let -G8 make the accesses gp-relative */
-__asm__(".extern D_00378ad8, 4");
-__asm__(".extern D_00378adc, 4");
+__asm__(".extern ssl_iop_cmd_buf, 4");
+__asm__(".extern ssl_iop_buffer, 4");
 
 // Copies n int arguments into a free 64-byte command slot and DMAs it to the IOP; returns the slot.
 s32 ssl_send_command(s32 n, ...) asm("ssl_send_command");
@@ -72,15 +72,15 @@ s32 ssl_send_command(s32 n, ...) {
         ssl_cmd_slots[id * 16 + i] = va_arg(ap, s32);
     }
     ssl_cmd_slots[id * 16 + 15] = 1;
-    (&D_0035f6e0[id])[0].src = &ssl_cmd_slots[id * 16];
-    (&D_0035f6e0[id])[0].dst = (void*)(D_00378ad8 + id * 64);
-    (&D_0035f6e0[id])[0].size = 64;
-    (&D_0035f6e0[id])[0].attr = 0;
+    (&ssl_cmd_dma[id])[0].src = &ssl_cmd_slots[id * 16];
+    (&ssl_cmd_dma[id])[0].dst = (void*)(ssl_iop_cmd_buf + id * 64);
+    (&ssl_cmd_dma[id])[0].size = 64;
+    (&ssl_cmd_dma[id])[0].attr = 0;
     FlushCache(0);
     for (;;) {
-        r = sceSifSetDma(&D_0035f6e0[id], 1);
+        r = sceSifSetDma(&ssl_cmd_dma[id], 1);
         if (r == 0) {
-            printf("\x1b[44m%06d:\x1b[0m", D_0032b920[0]);
+            printf("\x1b[44m%06d:\x1b[0m", main_frame_counter[0]);
             printf("PlayList dma error = %d\n", r);
             continue;
         }
@@ -99,7 +99,7 @@ s32 SslInit(u32 a0) {
     w_002fde18(&ssl_rpc_buf, 0, 256);
     while (1) {
         if (sceSifBindRpc(&ssl_rpc_client, 17, 0) < 0) {
-            printf("\x1b[44m%06d:\x1b[0m", D_0032b920[0]);
+            printf("\x1b[44m%06d:\x1b[0m", main_frame_counter[0]);
             printf("SslInit Bind Error\n");
             return -1;
         }
@@ -114,8 +114,8 @@ s32 SslInit(u32 a0) {
     do {
         r = sceSifCallRpc(&ssl_rpc_client, 0, 0, &ssl_rpc_buf, 256, &ssl_rpc_buf, 256, 0, 0);
     } while (r != 0);
-    D_00378ad8 = ssl_rpc_buf.a;
-    D_00378adc = (s32)ssl_rpc_buf.b;
+    ssl_iop_cmd_buf = ssl_rpc_buf.a;
+    ssl_iop_buffer = (s32)ssl_rpc_buf.b;
     return 0;
 }
 }  // namespace n002b6708
@@ -172,28 +172,28 @@ void* ssl_cmd10(void* a) { return ssl_send_command(2, 10, a); }
 
 // 002b6c44, 002b6d34, 002b6e24 (were whole asm: src/anon/asm_002b6c44.s, asm_002b6d34.s, asm_002b6e24.s)
 // Wave/BGM/SE data loaders: check the 2-byte header, else print an error with a hex dump.
-// The two short strings "\x1b[41m" (D_00378ac8) and "\x1b[0m" (D_00378ad0) are small data, read from $gp.
+// The two short strings "\x1b[41m" (ssl_esc_red) and "\x1b[0m" (ssl_esc_reset) are small data, read from $gp.
 namespace n002b6c44 {
 extern "C" void printf(const char*, ...);
-extern s32 D_0032b920[] asm("D_0032b920");  // unsized: stays lui-addressed under -G8
+extern s32 main_frame_counter[] asm("main_frame_counter");  // unsized: stays lui-addressed under -G8
 s32 ssl_send_command(s32, ...) asm("ssl_send_command");
 void hex_dump(char*, s32) asm("hex_dump");
 void ssl_clear_bank(s32, u32) asm("ssl_clear_bank");
 void w_002b7078(u32) asm("_Z12ssl_bgm_stopjjjj");
 void ssl_se_stop(u32, s32, s32) asm("ssl_se_stop");
-extern char D_00378ac8[6] asm("D_00378ac8");
-extern char D_00378ad0[5] asm("D_00378ad0");
-__asm__(".extern D_00378ac8, 6");
-__asm__(".extern D_00378ad0, 5");
+extern char ssl_esc_red[6] asm("ssl_esc_red");
+extern char ssl_esc_reset[5] asm("ssl_esc_reset");
+__asm__(".extern ssl_esc_red, 6");
+__asm__(".extern ssl_esc_reset, 5");
 struct Hd { char a; char b; };
 
 #define DATA_ERROR(msg, s) \
     { \
-        printf("\x1b[44m%06d:\x1b[0m", D_0032b920[0]); \
+        printf("\x1b[44m%06d:\x1b[0m", main_frame_counter[0]); \
         printf(msg); \
-        printf(D_00378ac8); \
+        printf(ssl_esc_red); \
         hex_dump((char*)(s), 8); \
-        printf(D_00378ad0); \
+        printf(ssl_esc_reset); \
     }
 
 s32 ssl_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17ssl_wave_transferjjjj");

@@ -59,7 +59,7 @@ static inline void w1719_scale(W1719Vec* r, const W1719Vec* a, f32 k) {
 }
 struct W1719Obj;
 struct W1719Cfg { f32 f0; f32 reach; };
-extern W1719Cfg* D_00351f34 asm("D_00351f34");
+extern W1719Cfg* ys_lightcycle_pref asm("ys_lightcycle_pref");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 W1719Vec YS__OBJ__get_dir(W1719Obj*) asm("YS__OBJ__get_dir");
 W1719Vec* YS__OBJ__get_pos(W1719Obj*) asm("YS__OBJ__get_pos");
@@ -69,7 +69,7 @@ W1719Vec YS__OBJ__get_lightcycle_movement(f32 width, W1719Obj* a, W1719Obj* b) {
     W1719Vec dirA = YS__OBJ__get_dir(a);
     W1719Vec aimA, axis, toB;
     W1719Vec* posA = YS__OBJ__get_pos(a);
-    w1719_scale(&toB, &dirA, D_00351f34->reach);
+    w1719_scale(&toB, &dirA, ys_lightcycle_pref->reach);
     w1719_scale(&axis, &toB, dk_vsync_func_frame_time);
     w1719_add(&aimA, posA, &axis);
     W1719Vec dirB = YS__OBJ__get_dir(b);

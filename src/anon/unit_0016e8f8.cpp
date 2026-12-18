@@ -379,11 +379,11 @@ u32 YS__OBJENTRY__is_exist_mset(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0016f470 {
 void sprintf(char*, const char*, void*) asm("sprintf");
 extern char D_004f63b0[] asm("D_004f63b0");
-extern const char D_0036c440[] asm("D_0036c440");
+extern const char str_obj_mdlx_fmt[] asm("str_obj_mdlx_fmt");
 char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) asm("YS__OBJENTRY__make_mdlx_path");
 char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) {
     if (!buf) buf = D_004f63b0;
-    sprintf(buf, D_0036c440, e + 8);
+    sprintf(buf, str_obj_mdlx_fmt, e + 8);
     return buf;
 }
 } // n0016f470
@@ -411,7 +411,7 @@ namespace n0016f520 {
 extern char D_004f6400[] asm("D_004f6400");
 extern char D_0036c460[] asm("D_0036c460");
 extern char D_0036c468[] asm("D_0036c468");
-extern char D_0036c478[] asm("D_0036c478");
+extern char str_obj_memo_mset_fmt[] asm("str_obj_memo_mset_fmt");
 s32 YS__OBJENTRY__is_exist_mset(void) asm("YS__OBJENTRY__is_exist_mset");
 void sprintf(char*, const char*, ...) asm("sprintf");
 s32 get_bit28(u32) asm("get_bit28");
@@ -430,7 +430,7 @@ char* YS__OBJENTRY__make_mset_path(YsObjEntry* r, u32 key, char* buf) {
         return buf;
     }
     if (get_bit28(key)) {              
-        sprintf(buf, D_0036c478, r->name);
+        sprintf(buf, str_obj_memo_mset_fmt, r->name);
     } else buf = 0;
     return buf;
 }

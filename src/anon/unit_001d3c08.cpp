@@ -265,13 +265,13 @@ u32 func_001d3f80(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001d3f98 (from src/anon/batch_w28.cpp)
 namespace n001d3f98 {
 void sprintf(void*, const char*, u32, void*) asm("sprintf");
-extern u8 D_01d5ba30[] asm("D_01d5ba30");
-extern char D_0036e448[] asm("D_0036e448");
+extern u8 ys_limit_filename_buf[] asm("ys_limit_filename_buf");
+extern char ys_limit_filename_fmt[] asm("ys_limit_filename_fmt");
 extern u32 region_language asm("region_language");
 u8* YS__LIMIT_TABLE__get_filename(u8* p) asm("YS__LIMIT_TABLE__get_filename");
 u8* YS__LIMIT_TABLE__get_filename(u8* p) {
-    sprintf(D_01d5ba30, D_0036e448, region_language, p + 4);
-    return D_01d5ba30;
+    sprintf(ys_limit_filename_buf, ys_limit_filename_fmt, region_language, p + 4);
+    return ys_limit_filename_buf;
 }
 } // n001d3f98
 

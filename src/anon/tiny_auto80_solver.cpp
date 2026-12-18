@@ -1225,8 +1225,8 @@ extern u8 D_00373970;
 extern u8 simple_stat_table;
 extern u8 D_00374928;
 extern u8 D_00374d30;
-extern u8 D_00374f70;
-extern u8 D_00374f80;
+extern u8 sound_seb_filename_fmt;
+extern u8 sound_wave_filename_fmt;
 extern u8 D_00374fa8;
 extern u8 D_00374fc0;
 extern u8 D_00375400;
@@ -1247,8 +1247,8 @@ extern u8 D_01d49328;
 extern u8 D_01d49388;
 extern u8 D_01d5ba10;
 extern u8 D_01e2a400;
-extern u8 D_01e2a568;
-extern u8 D_01e2a5a8;
+extern u8 sound_seb_filename_buf;
+extern u8 sound_wave_filename_buf;
 extern u8 D_01e2bba0;
 extern u8 D_01e2bbe0;
 extern u8 D_01e38e68;
@@ -12184,8 +12184,8 @@ u32 duplicate_unplaced_002b9e80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_002ba0b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r6 = r4;
-    r5 = (u32)&D_00374f70;
-    r16 = (u32)&D_01e2a568;
+    r5 = (u32)&sound_seb_filename_fmt;
+    r16 = (u32)&sound_seb_filename_buf;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sprintf)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
@@ -12197,8 +12197,8 @@ u32 duplicate_unplaced_002ba0b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_002ba0f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r6 = r4;
-    r5 = (u32)&D_00374f80;
-    r16 = (u32)&D_01e2a5a8;
+    r5 = (u32)&sound_wave_filename_fmt;
+    r16 = (u32)&sound_wave_filename_buf;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sprintf)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;

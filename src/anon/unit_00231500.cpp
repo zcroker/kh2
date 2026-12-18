@@ -74,7 +74,7 @@ extern s32 D_0035de10 asm("D_0035de10");
 extern u8 D_0035de14 asm("D_0035de14");
 extern u8 D_0035de15 asm("D_0035de15");
 extern W1695Mtx* D_0035de18 asm("D_0035de18");
-extern W1695Camera D_0035db20 asm("D_0035db20");
+extern W1695Camera sa_event_camera asm("sa_event_camera");
 extern u8 sa_event_channels[8][32] asm("sa_event_channels");
 static inline __attribute__((always_inline)) void W1695_Ctl(W1695Key* k, void* c, f32 t) { sa__EVENT__calcValue_objDefault(k, c, t); }
 // Moves the event (cutscene) camera each frame: works out eye, target, field
@@ -104,7 +104,7 @@ void sa__EVENT__camera_ctrl(void) {
         }
     }
     for (i = 0; i < 128; i++) {
-        W1695Camera* cam = &D_0035db20;
+        W1695Camera* cam = &sa_event_camera;
         s32 id = sa_event_camera_wk[i].id;
         if (id == -1) continue;
         start = sa_event_camera_wk[i].start;
@@ -124,21 +124,21 @@ void sa__EVENT__camera_ctrl(void) {
         if (D_0035de0a == 1 && D_0035de10 == 1) {
             W1695_Ctl(&key, sa_event_channels, t);
             copy_floats_to_global(&key);
-            D_0035db20.fov = key.fov;
-            D_0035db20.roll = -key.roll;
+            sa_event_camera.fov = key.fov;
+            sa_event_camera.roll = -key.roll;
             W1695Mtx* m = (W1695Mtx*)((u8*)W1695_GetPlayer() + 0x40);
-            D_0035db20.eye.w = 1.0f;
-            D_0035db20.eye = *m * D_0035db20.eye;
-            D_0035db20.target.w = 1.0f;
-            D_0035db20.target = *m * D_0035db20.target;
+            sa_event_camera.eye.w = 1.0f;
+            sa_event_camera.eye = *m * sa_event_camera.eye;
+            sa_event_camera.target.w = 1.0f;
+            sa_event_camera.target = *m * sa_event_camera.target;
         } else {
             copy_floats_to_global(&key);
-            D_0035db20.roll = key.roll;
-            D_0035db20.fov = key.fov;
-            D_0035db20.eye.w = 1.0f;
-            D_0035db20.eye = *D_0035de18 * D_0035db20.eye;
-            D_0035db20.target.w = 1.0f;
-            D_0035db20.target = *D_0035de18 * D_0035db20.target;
+            sa_event_camera.roll = key.roll;
+            sa_event_camera.fov = key.fov;
+            sa_event_camera.eye.w = 1.0f;
+            sa_event_camera.eye = *D_0035de18 * sa_event_camera.eye;
+            sa_event_camera.target.w = 1.0f;
+            sa_event_camera.target = *D_0035de18 * sa_event_camera.target;
         }
         f32 fov = cam->fov * 0.0174532924f;
         dk__EventCamera__lookAt(cam->eye, cam->target, cam->roll, fov, 1, D_0035de14, D_0035de15, D_0035de0b);
@@ -535,9 +535,9 @@ void event_audio_list_request(W1816M* m) {
 // 00232498 (was src/anon/batch_w46.cpp)
 namespace n00232498 {
 // ---- 00232498: build "voice/<dir>/event/<name>.vag" in a static buffer
-extern char D_01dadbb0[] asm("D_01dadbb0");
-extern char D_003712d8[] asm("D_003712d8");
-extern char D_003712e8[] asm("D_003712e8");
+extern char sa_event_audio_filename_buf[] asm("sa_event_audio_filename_buf");
+extern char sa_event_voice_dir_fmt[] asm("sa_event_voice_dir_fmt");
+extern char sa_event_vag_ext[] asm("sa_event_vag_ext");
 u32 sa__EVENT__getVoiceLanguage(char*) asm("sa__EVENT__getVoiceLanguage");
 void sprintf(char*, char*, u32) asm("sprintf");
 void strcat(char*, char*) asm("strcat");
@@ -547,13 +547,13 @@ void strlen(char*) asm("strlen");
 char* sa__EVENT__getAudioFileName(char* name) asm("sa__EVENT__getAudioFileName");
 // strlen
 char* sa__EVENT__getAudioFileName(char* name) {
-    D_01dadbb0[0] = 0;
+    sa_event_audio_filename_buf[0] = 0;
     u32 v = sa__EVENT__getVoiceLanguage(name);
-    sprintf(D_01dadbb0, D_003712d8, v);
-    strcat(D_01dadbb0, name);
-    strcat(D_01dadbb0, D_003712e8);
-    strlen(D_01dadbb0);  // strlen
-    return D_01dadbb0;
+    sprintf(sa_event_audio_filename_buf, sa_event_voice_dir_fmt, v);
+    strcat(sa_event_audio_filename_buf, name);
+    strcat(sa_event_audio_filename_buf, sa_event_vag_ext);
+    strlen(sa_event_audio_filename_buf);  // strlen
+    return sa_event_audio_filename_buf;
 }
 }  // namespace n00232498
 

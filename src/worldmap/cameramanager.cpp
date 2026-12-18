@@ -11,7 +11,7 @@
 // worldmap::CameraManager (0x2c6120-0x2c6420). Linked unit.
 #include "cameramanager.hpp"
 
-extern u32 D_0032b96c asm("D_0032b96c");
+extern u32 field_task_manager asm("field_task_manager");
 void SINGLETON_TASK__start(void*, u32) asm("SINGLETON_TASK__start");
 void worldmap__Camera__clear_flag0(worldmap::ManagedCamera*) asm("worldmap__Camera__clear_flag0");
 void TASK__kill(TASK*) asm("TASK__kill");
@@ -58,7 +58,7 @@ void CameraManager::set(s32 i, ManagedCamera* cam) {
     u8* o = (u8*)this;
     remove(i);
     ((u32*)(o + 16))[i] = (u32)cam;
-    SINGLETON_TASK__start(o, D_0032b96c);
+    SINGLETON_TASK__start(o, field_task_manager);
 }
 
 void CameraManager::remove(s32 i) {

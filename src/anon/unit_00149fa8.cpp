@@ -83,12 +83,12 @@ void dk__Field__execTitle_task(u8* p) {
 }
 
 u8* TASK_MANAGER__create_thread(u32, s32, u32, void*, s32) asm("TASK_MANAGER__create_thread");
-extern u32 D_0032b96c asm("D_0032b96c");
+extern u32 field_task_manager asm("field_task_manager");
 
 // 0014a138: dk::Field::TitleStart
 void TitleStart(bool flag) asm("_ZN2dk5Field10TitleStartEb");
 void TitleStart(bool flag) {
-    u8* t = TASK_MANAGER__create_thread(D_0032b96c, 0, 0x493e0, (void*)dk__Field__execTitle_task, 4096);
+    u8* t = TASK_MANAGER__create_thread(field_task_manager, 0, 0x493e0, (void*)dk__Field__execTitle_task, 4096);
     t[4] = flag;
 }
 

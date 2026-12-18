@@ -141,7 +141,7 @@ f32 YS__OBJ__get_shadow_height(u8*);
 s32 YS__ACTION_CARPETJUMP__CheckLand(u8* p, f32* q);  // 0x001b2d10: definition moved into src/anon/unit_001b2780.cpp
 
 struct Bits { u32 a, b; u64 on; u64 off; };
-extern u8* D_01d49978;
+extern u8* ys_darkness_table;
 extern u8 D_00321058[];
 Bits* bsearch(u32, u8*, u32, s32, u8*);
 void func_0015ee90(s32);

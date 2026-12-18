@@ -35,7 +35,7 @@ s32 shop_signal = -1;   // signal
 u8 shop_start_pending = 0;
 
 extern "C" {
-extern S32b968 D_0032b968;
+extern S32b968 field_mode;
 extern u32 D_0032b984;
 void pad_lock_all(TASK*);
 void func_0014c9d8(s32);
@@ -62,7 +62,7 @@ void Start(TASK* task) {
     func_0014c9d8(1);
     func_0014df88();
     func_0014e0d8();
-    if (D_0032b968.f28) D_0032b968.f28 = 2;
+    if (field_mode.f28) field_mode.f28 = 2;
     YS__FILE__ReadBackReserved("ovl_shop.x", 0, 0);
     while (func_001688b8()) func_00102448(task, 0);
     func_003058a0(2, 0);

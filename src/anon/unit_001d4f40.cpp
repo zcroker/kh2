@@ -85,28 +85,28 @@ u32 func_001d4ff0(u8* a0) {
 // 001d5030 (from src/anon/batch_w19.cpp)
 namespace n001d5030 {
 void* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
-extern u32 D_00352768 asm("D_00352768");
-extern u32 D_01d5ba68 asm("D_01d5ba68");
+extern u32 sys_vbrt asm("sys_vbrt");
+extern u32 sys_vbrt_table asm("sys_vbrt_table");
 void sys_table_set_vbrt(u32 a) asm("sys_table_set_vbrt");
 void sys_table_set_vbrt(u32 a) {
-    D_00352768 = a;
-    D_01d5ba68 = ((BarEntry*)bar_find_nth(a, 2, 0))->data;
+    sys_vbrt = a;
+    sys_vbrt_table = ((BarEntry*)bar_find_nth(a, 2, 0))->data;
 }
 } // n001d5030
 
 // 001d5068 (from src/anon/batch_w59.cpp)
 namespace n001d5068 {
-extern u8* D_01d5ba68 asm("D_01d5ba68");
+extern u8* sys_vbrt_table asm("sys_vbrt_table");
 extern u8 D_00321790[] asm("D_00321790");
-extern u32 D_00352768 asm("D_00352768");
+extern u32 sys_vbrt asm("sys_vbrt");
 u8* bsearch(u32, u8*, u32, u32, void*) asm("bsearch");
 u8* bar_find_nth(u32, u32, u8) asm("bar_find_nth");
 void YI__VIBRATION__Create(u32) asm("YI__VIBRATION__Create");
 void vibration_create_by_key(u32 key) asm("vibration_create_by_key");
 void vibration_create_by_key(u32 key) {
-    U1d4f40Table* t = (U1d4f40Table*)D_01d5ba68;
+    U1d4f40Table* t = (U1d4f40Table*)sys_vbrt_table;
     u8* r = bsearch(key, t->entries, t->count, 2, D_00321790);
-    YI__VIBRATION__Create(((BarEntry*)bar_find_nth(D_00352768, 47, r[1]))->data);
+    YI__VIBRATION__Create(((BarEntry*)bar_find_nth(sys_vbrt, 47, r[1]))->data);
 }
 } // n001d5068
 

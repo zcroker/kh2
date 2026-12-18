@@ -12,7 +12,7 @@ void pad_set_button_map(s32);
 void* func_00102508_r(void*, u32) asm("_ZN12TASK_MANAGER6CreateEPvj");
 extern u8 D_0038aa50[];
 struct FieldMode { u32 vt; void* manager; u8 pad8[24]; void* setup; void* ensure; u32 f28; };
-extern FieldMode D_0032b968_m asm("D_0032b968");
+extern FieldMode D_0032b968_m asm("field_mode");
 void AREA__ClearMapJumpExec(void);
 void func_00102b68_v(void) asm("field_init_sound");
 void dk__Field__init(void);
@@ -111,7 +111,7 @@ struct W2039Hooks {
 struct W2039Flag { s32 a; inline void Clear() { a = 0; } };
 
 extern "C" {
-extern W2039Hooks D_0032b968_h asm("D_0032b968");
+extern W2039Hooks D_0032b968_h asm("field_mode");
 extern W2039Flag D_0032b994_f asm("D_0032b994");
 
 void FIELD__Init(void) {
@@ -123,30 +123,30 @@ void FIELD__Init(void) {
 
 // 0x102c18: FIELD::CreateTask(int, int, void (*)(TASK*)).
 u32 func_00102788(u32, u32, u32, u32);
-extern "C" u32 D_0032b96c;
+extern "C" u32 field_task_manager;
 u32 func_00102c18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 u32 func_00102c18(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00102788(((u32)(*(u32*)((u32)((u32)&D_0032b96c)))), a0, a1, a2);
+    return func_00102788(((u32)(*(u32*)((u32)((u32)&field_task_manager)))), a0, a1, a2);
 }
 
 // 0x102c48: creates a coroutine task on the field's manager.
 extern "C" {
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
-extern u32 D_0032b96c;
+extern u32 field_task_manager;
 void FIELD__CreateThread(u32 a, u32 b, u32 c, u32 d) {
-    TASK_MANAGER__create_thread(D_0032b96c, a, b, c, d);
+    TASK_MANAGER__create_thread(field_task_manager, a, b, c, d);
 }
 }
 
 // 0x102c80: getFieldMode().
-extern u32 D_0032b968;
+extern u32 field_mode;
 u32 func_00102c80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z12getFieldModev");
 u32 func_00102c80(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)&D_0032b968;
+    return (u32)&field_mode;
 }
 
 // 0x102c90: the static initialiser (fills the field mode object).
@@ -162,7 +162,7 @@ struct S102c90 {
     u32 f36;
     u32 f40;
 };
-extern S102c90 D_0032b968_s asm("D_0032b968");
+extern S102c90 D_0032b968_s asm("field_mode");
 extern u32 D_0032b930;
 void field_static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z26field_static_init_destructjjjj");
 void field_static_init_destruct(u32 a, u32 b, u32, u32) {

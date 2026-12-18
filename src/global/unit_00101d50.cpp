@@ -113,7 +113,7 @@ struct PROC_LIST {
 };
 
 TASK_MANAGER* D_0032b91c;
-u32 D_0032b920;
+u32 main_frame_counter;
 static u8 s_heap[0x10000];
 static PROC_LIST s_procs;
 
@@ -155,7 +155,7 @@ void func_00101d68(void) {
     title_mode.start();
     for (;;) {
         TASK_MANAGER__execAllTasks(D_0032b91c);
-        D_0032b920 = (D_0032b920 + 1) % 1000;
+        main_frame_counter = (main_frame_counter + 1) % 1000;
     }
 }
 

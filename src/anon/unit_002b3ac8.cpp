@@ -476,7 +476,7 @@ extern s32 cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
 extern s32 cm_sl_list_sprites[3][4] asm("cm_sl_list_sprites");
 extern s32 D_0035f6c0 asm("D_0035f6c0");
 extern void* D_0035f6c4 asm("D_0035f6c4");
-extern void* D_0035f6c8 asm("D_0035f6c8");
+extern void* cm_sl_warning_mess_buf asm("cm_sl_warning_mess_buf");
 extern u8 cm_sl_warning_win_wait asm("cm_sl_warning_win_wait");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 /*TARGET 002b4440*/
@@ -514,9 +514,9 @@ void Tz__CmSLBase__Init(void)
     cm_sl_light_cur = (s32)new Obj444;
     D_0035f6c0 = (s32)new Obj460;
     D_0035f6c4 = func_001063f0(512, func_00103570());
-    D_0035f6c8 = func_001063f0(512, func_00103570());
+    cm_sl_warning_mess_buf = func_001063f0(512, func_00103570());
     memset(D_0035f6c4, 0, 512);
-    memset(D_0035f6c8, 0, 512);
+    memset(cm_sl_warning_mess_buf, 0, 512);
     tz_menu_priority = 30045;
 }
 }  // namespace n002b4440
@@ -559,7 +559,7 @@ extern void* D_0035f678 asm("D_0035f678");
 extern VObj2b4* cm_sl_light_cur asm("cm_sl_light_cur");
 extern VObj2b4* D_0035f6c0 asm("D_0035f6c0");
 extern void* D_0035f6c4 asm("D_0035f6c4");
-extern void* D_0035f6c8 asm("D_0035f6c8");
+extern void* cm_sl_warning_mess_buf asm("cm_sl_warning_mess_buf");
 extern Heap2b4* D_0032ba14_47a0 asm("menu_allocator");
 void SelectDtor2b4(void* p) asm("_ZN2Tz6SelectD1Ev");
 void Tz__Select__Free(void* p) asm("Tz__Select__Free");
@@ -657,9 +657,9 @@ void ttarget_2b47a0(void) {
         DeleteArr2b4(D_0035f6c4);
         D_0035f6c4 = 0;
     }
-    if (D_0035f6c8) {
-        DeleteArr2b4(D_0035f6c8);
-        D_0035f6c8 = 0;
+    if (cm_sl_warning_mess_buf) {
+        DeleteArr2b4(cm_sl_warning_mess_buf);
+        cm_sl_warning_mess_buf = 0;
     }
     Tz__CmComm__InitConfirmMess(0);
     Tz__SelHist__Exit();
@@ -1025,18 +1025,18 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 
 struct S1b5108 { u8 pad[0x198]; void* x198; };
 extern S1b5108* cm_sl_warning_win asm("cm_sl_warning_win");
-extern void* D_0035f6c8 asm("D_0035f6c8");
+extern void* cm_sl_warning_mess_buf asm("cm_sl_warning_mess_buf");
 char* YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void hash_with_seed_choice(void*, s32, s32, s32) asm("hash_with_seed_choice");
 /*TARGET 002b5108*/
-// Sets the current message: a non-negative b loads it into D_0035f6c8, otherwise a message string by id.
+// Sets the current message: a non-negative b loads it into cm_sl_warning_mess_buf, otherwise a message string by id.
 void Tz__CmSLBase__SetWarningMess(s32 a, s32 b) asm("Tz__CmSLBase__SetWarningMess");
-// Sets the current message: a non-negative b loads it into D_0035f6c8, otherwise a message string by id.
+// Sets the current message: a non-negative b loads it into cm_sl_warning_mess_buf, otherwise a message string by id.
 void Tz__CmSLBase__SetWarningMess(s32 a, s32 b) {
     dk_obj2d_is_registered(cm_sl_warning_win);
     if (b >= 0) {
-        hash_with_seed_choice(D_0035f6c8, 0x200, a, b);
-        cm_sl_warning_win->x198 = D_0035f6c8;
+        hash_with_seed_choice(cm_sl_warning_mess_buf, 0x200, a, b);
+        cm_sl_warning_win->x198 = cm_sl_warning_mess_buf;
     } else {
         cm_sl_warning_win->x198 = YS__MESSAGE__Get(a);
     }

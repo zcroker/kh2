@@ -42,12 +42,12 @@ void func_002c53c8(u8* t) {
 
 // 002c5418 (from src/anon/batch_w60.cpp)
 namespace n002c5418 {
-extern u32 D_0032b96c asm("D_0032b96c");
+extern u32 field_task_manager asm("field_task_manager");
 u8* func_00102788(u32, s32, u32, void (*)()) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 void func_002c53c8() asm("func_002c53c8");
 void dk__WM_EXIT__jumpGumiMenu(u32 x) asm("dk__WM_EXIT__jumpGumiMenu");
 void dk__WM_EXIT__jumpGumiMenu(u32 x) {
-    ((WmExitTask*)func_00102788(D_0032b96c, 0, 0x493e0, func_002c53c8))->stage_no = x;
+    ((WmExitTask*)func_00102788(field_task_manager, 0, 0x493e0, func_002c53c8))->stage_no = x;
 }
 }  // namespace n002c5418
 

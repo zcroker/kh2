@@ -86,7 +86,7 @@ extern u32 camp_menu_scroll_bar;
 extern u32 D_0035de5c;
 extern u8 D_0035de54;
 extern s32 D_0035de2c;
-extern u16 D_0035ef70;
+extern u16 cm_top_enabled_selectors;
 extern u32 D_0035f23c;
 extern u32 D_0035f240;
 extern u32 menu_base_phase;

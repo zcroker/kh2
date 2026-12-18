@@ -51,7 +51,7 @@ U1D4F40_CHECK(U1d4f40FormEntry, field_2, 0x2);
 U1D4F40_CHECK(U1d4f40FormEntry, exp, 0x4);
 typedef char check_U1d4f40FormEntry_size[(sizeof(U1d4f40FormEntry) == 8) ? 1 : -1];
 
-// Table header with an entry count at 0x4 and entries from 0x8 (D_01d5ba68, sys_fmlv).
+// Table header with an entry count at 0x4 and entries from 0x8 (sys_vbrt_table, sys_fmlv).
 struct U1d4f40Table {
     u32 field_0;              // 0x0
     u32 count;                // 0x4 number of entries (bsearch)

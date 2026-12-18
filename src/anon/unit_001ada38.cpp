@@ -1444,25 +1444,25 @@ namespace n001af9f8 {
 void to_1025f8(...) asm("to_1025f8");
 void YS__GAMEOVER__Abort() asm("_Z19YS__GAMEOVER__Abortv");
 extern u32 ys_gameover_instance asm("ys_gameover_instance");
-extern u32 D_0032b96c asm("D_0032b96c");
+extern u32 field_task_manager asm("field_task_manager");
 void YS__GAMEOVER__Abort() {
     YsGameOver* p = (YsGameOver*)ys_gameover_instance;
     if (p == 0) {
         return;
     }
     u32 handle = (u32)p->task;
-    to_1025f8(D_0032b96c, handle);
+    to_1025f8(field_task_manager, handle);
 }
 }  // namespace n001af9f8
 
 // ---- 001afa30 from src/anon/tiny_wrappers_imp.cpp
 namespace n001afa30 {
-extern u32 D_01c940b4 asm("D_01c940b4");
+extern u32 sys_vtbl asm("sys_vtbl");
 u32 sys_table_vtbl_reset_slots(u32, u32, u32, u32) asm("_Z26sys_table_vtbl_reset_slotsjjjj");
 u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_vtbljjjj");
 u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    D_01c940b4 = r4;
+    sys_vtbl = r4;
     return sys_table_vtbl_reset_slots(r4, r5, r6, r7);
 }
 }  // namespace n001afa30
@@ -1560,7 +1560,7 @@ struct Slot { u32 flags; u32 id; u32 sub; };
 extern Slot D_01c94090[3] asm("D_01c94090");
 extern char* D_0033caf4 asm("D_0033caf4");
 extern char D_0036d938[] asm("D_0036d938");
-extern char D_0036d940[] asm("D_0036d940");
+extern char str_voice_battle_vsb_fmt[] asm("str_voice_battle_vsb_fmt");
 extern u8 area_current asm("area_current");
 extern u32 D_00350e00[] asm("D_00350e00");
 extern U1ada38VoiceWait* ys_voice_read_end asm("ys_voice_read_end");
@@ -1598,7 +1598,7 @@ void YS__VOICE__ReadEntryId(u32 a, void* b)
     D_01c94090[i].id = id;
     D_01c94090[i].sub = sub;
     if (func_00105c30() == 8) lang = D_0036d938;
-    sprintf(buf, D_0036d940, lang, func_00105ee8(area_current), sub, D_00350e00[id]);
+    sprintf(buf, str_voice_battle_vsb_fmt, lang, func_00105ee8(area_current), sub, D_00350e00[id]);
     YS__FILE__ReadBack(buf, b, func_001afdd0, i);
     ys_voice_read_end->pending = 1;
     while (ys_voice_read_end->pending) func_00102448(ys_voice_read_end, 0);
@@ -1674,12 +1674,12 @@ s32 YS__VOICE__GetPartyNum(s32 a, s32 b)
 namespace n001aff90 {
 struct E14 { u8 a; u8 b; u8 pad[12]; };
 struct Tbl { s32 x; s32 n; E14 e[1]; };
-extern Tbl* D_01c940b4 asm("D_01c940b4");
+extern Tbl* sys_vtbl asm("sys_vtbl");
 E14* YS__VOICE__GetTableNum(s32 a, s32 b) asm("YS__VOICE__GetTableNum");
 E14* YS__VOICE__GetTableNum(s32 a, s32 b)
 {
-    E14* e = D_01c940b4->e;
-    for (s32 i = 0; i < D_01c940b4->n; i++, e++) {
+    E14* e = sys_vtbl->e;
+    for (s32 i = 0; i < sys_vtbl->n; i++, e++) {
         if (e->a == a && e->b == b) return e;
     }
     return 0;
@@ -1922,5 +1922,5 @@ extern const char R_0036d920[8] asm("D_0036d920") = "riku";
 extern const char R_0036d928[8] asm("D_0036d928") = "roxas";
 extern const char R_0036d930[8] asm("D_0036d930") = "pin";
 extern const char R_0036d938[8] asm("D_0036d938") = "us";
-extern const char R_0036d940[32] asm("D_0036d940") = "voice/%s/battle/%s%d_%s.vsb";
+extern const char R_0036d940[32] asm("str_voice_battle_vsb_fmt") = "voice/%s/battle/%s%d_%s.vsb";
 

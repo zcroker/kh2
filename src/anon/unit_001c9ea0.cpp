@@ -1,13 +1,13 @@
 /*
  * System overview: First part of the file with the vtable at 0x351f40 and the cached parameter
- *   pointer D_00351f34 (gap method 0x1c9ea0 written here). .rodata at 0x36e0c8. 0x1ca060 (vtable
+ *   pointer ys_lightcycle_pref (gap method 0x1c9ea0 written here). .rodata at 0x36e0c8. 0x1ca060 (vtable
  *   slot 7, 0.8f at 0x36e0cc) is the last function of the unit.
  * Classes: YS::ACTION_LIGHTCYCLE (1).
  * Functions: YS::ACTION_LIGHTCYCLE::control, func_001c9ea0, func_001ca060.
  * Uses: YS::ACTION_LIGHTCYCLE, YS::MATH, YS::PREF, dk_vsync_func_frame_time.
  */
 // Linked unit 0x1c9ea0-0x1ca060: first part of the file with the vtable at 0x351f40 and the cached
-// parameter pointer D_00351f34 (gap method 0x1c9ea0 written here). .rodata at 0x36e0c8.
+// parameter pointer ys_lightcycle_pref (gap method 0x1c9ea0 written here). .rodata at 0x36e0c8.
 // 0x1ca060 (vtable slot 7, 0.8f at 0x36e0cc) is the last function of the unit.
 // unit_001ca148.cpp continues the file.
 
@@ -17,14 +17,14 @@
 namespace n001c9ea0 {
 struct PrefPartyV { u32 f_0; f32 f_4; };
 struct ObjF28V { u8 pad_0[0x28]; f32 f_28; };
-extern u8* D_00351f34 asm("D_00351f34");
+extern u8* ys_lightcycle_pref asm("ys_lightcycle_pref");
 u8* YS__PREF__Party(s32) asm("YS__PREF__Party");
 void func_001c9ea0(void* self, ObjF28V* o) asm("func_001c9ea0");
 void func_001c9ea0(void* self, ObjF28V* o) {
-    u8* p = D_00351f34;
+    u8* p = ys_lightcycle_pref;
     if (p == 0) {
         p = YS__PREF__Party(54);
-        D_00351f34 = p;
+        ys_lightcycle_pref = p;
     }
     o->f_28 = ((PrefPartyV*)p)->f_4;
 }
@@ -71,7 +71,7 @@ struct Mv {
     u32 flags7f8;          
 };
 struct G1f34 { f32 a, b; };
-extern G1f34* D_00351f34 asm("D_00351f34");
+extern G1f34* ys_lightcycle_pref asm("ys_lightcycle_pref");
 s32 YS__ACTION_LIGHTCYCLE__IsRun(Mv*) asm("YS__ACTION_LIGHTCYCLE__IsRun");
 void YS__ACTION_LIGHTCYCLE__CheckCrash(Mv*) asm("YS__ACTION_LIGHTCYCLE__CheckCrash");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
@@ -88,7 +88,7 @@ void YS__ACTION_LIGHTCYCLE__control(void* self, Mv* m) {
         Zero(&m->dir);
     }
     if (YS__ACTION_LIGHTCYCLE__IsRun(m)) {                      
-        m->dir.f[2] += D_00351f34->b;
+        m->dir.f[2] += ys_lightcycle_pref->b;
     } else {
         Zero(&m->dir);
         Zero(&m->v2);
@@ -114,13 +114,13 @@ struct Mv {
     f32 f66c;
 };
 struct G1f34 { f32 a, b; u8 pad[32]; f32 f28; };
-extern G1f34* D_00351f34 asm("D_00351f34");
+extern G1f34* ys_lightcycle_pref asm("ys_lightcycle_pref");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 QWord YS__MATH__VectorRotY(f32, const QWord&) asm("YS__MATH__VectorRotY");
 QWord func_001ca060(void* self, Mv* m) asm("func_001ca060");
 QWord func_001ca060(void* self, Mv* m) {
     f32 k;
-    if (m->flags588 & 0x80) k = D_00351f34->f28;
+    if (m->flags588 & 0x80) k = ys_lightcycle_pref->f28;
     else k = 0.8f;
     QWord w;
     w = Scale(m->dir, m->dir.f[3]);

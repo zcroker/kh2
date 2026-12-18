@@ -730,10 +730,10 @@ void YS__OBJ__DetachAll(void) {
 
 // 001c10b8 (from src/anon/tiny.cpp)
 namespace n001c10b8 {
-extern u32 D_01d49508 asm("D_01d49508");
+extern u32 sys_slct asm("sys_slct");
 void sys_table_set_slct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_slctjjjj");
 void sys_table_set_slct(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d49508 = (u32)a0;
+    sys_slct = (u32)a0;
 }
 } // n001c10b8
 
@@ -754,12 +754,12 @@ void YS__SELECTOR__AreaInit(void) {
 
 // 001c10f8 (from src/anon/batch_w11.cpp)
 namespace n001c10f8 {
-extern u8* D_01d49508 asm("D_01d49508");
+extern u8* sys_slct asm("sys_slct");
 extern u32 D_00320898 asm("D_00320898");
 u8 bsearch(void*, void*, u32, s32, void*) asm("bsearch");
 s32 request_pool_block64(void* a) asm("request_pool_block64");
 s32 request_pool_block64(void* a) {  // request_pool_block64
-    SysTableU1c0* g = (SysTableU1c0*)D_01d49508;
+    SysTableU1c0* g = (SysTableU1c0*)sys_slct;
     return bsearch(a, g->data, (u32)g->count, 64, &D_00320898);
 }
 } // n001c10f8

@@ -47,23 +47,23 @@ struct Holder { u8 pad[0x14]; s32 a; };
 extern Holder* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 D_00288308[] asm("D_00288308");
-extern s16 D_0035f32c asm("D_0035f32c");
-extern s16 D_0035f32e asm("D_0035f32e");
+extern s16 menu_basic_next_menu asm("menu_basic_next_menu");
+extern s16 menu_basic_next_menu2 asm("menu_basic_next_menu2");
 extern u8 D_0035f328 asm("D_0035f328");
 extern void* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
-extern s32 D_0035f33c asm("D_0035f33c");
-extern s32 D_0035f340 asm("D_0035f340");
+extern s32 menu_basic_image_freeze asm("menu_basic_image_freeze");
+extern s32 menu_basic_layout asm("menu_basic_layout");
 extern s32 D_0035f334 asm("D_0035f334");
 /*TARGET 002880b8*/
-// Startup: creates the managers kept in D_0035f334..D_0035f340 and starts a thread.
+// Startup: creates the managers kept in D_0035f334..menu_basic_layout and starts a thread.
 void Tz__MenuBasic__Init(void) asm("Tz__MenuBasic__Init");
-// Startup: creates the managers kept in D_0035f334..D_0035f340 and starts a thread.
+// Startup: creates the managers kept in D_0035f334..menu_basic_layout and starts a thread.
 void Tz__MenuBasic__Init(void) {
     // Taking the reference first creates the store's high half early, so the store is ready
     // before the dk_obj2d_heap field load (retail order).
     s32& g334 = D_0035f334;
-    D_0035f32c = -1;
-    D_0035f32e = -1;
+    menu_basic_next_menu = -1;
+    menu_basic_next_menu2 = -1;
     s32 r = func_001063c0(0x1C, func_00103570());
     func_0023f800(r);
     Holder* h = dk_obj2d_heap;
@@ -76,10 +76,10 @@ void Tz__MenuBasic__Init(void) {
     menu_basic_fade_sprite = p;
     r = func_001063c0(0x18, func_00103570());
     YI__IMAGE_FREEZE__IMAGE_FREEZE(r);
-    D_0035f33c = r;
+    menu_basic_image_freeze = r;
     r = func_001063c0(0x5C, func_00103570());
     YI__LAYOUT__LAYOUT(r);
-    D_0035f340 = r;
+    menu_basic_layout = r;
     D_0035f328 = 0;
     TASK_MANAGER__create_thread(((Ta80Sys*)func_00103eb0())->task_mgr, 0, 0x7CE, D_00288308, 0x1000);
 }
@@ -90,13 +90,13 @@ namespace n002881c0 {
 struct W268VObj { void (**vt)(W268VObj*); };
 struct W268FnHolder { u8 pad[8]; void (*fn)(void); };
 extern u8 D_0035f328 asm("D_0035f328");
-extern s16 D_0035f32a asm("D_0035f32a");
-extern s16 D_0035f32c asm("D_0035f32c");
-extern s16 D_0035f32e asm("D_0035f32e");
+extern s16 menu_basic_menu_id asm("menu_basic_menu_id");
+extern s16 menu_basic_next_menu asm("menu_basic_next_menu");
+extern s16 menu_basic_next_menu2 asm("menu_basic_next_menu2");
 extern W268VObj* D_0035f334 asm("D_0035f334");
 extern W268VObj* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
-extern W268VObj* D_0035f33c asm("D_0035f33c");
-extern W268VObj* D_0035f340 asm("D_0035f340");
+extern W268VObj* menu_basic_image_freeze asm("menu_basic_image_freeze");
+extern W268VObj* menu_basic_layout asm("menu_basic_layout");
 extern s32 D_0035f344 asm("D_0035f344");
 extern u8 lead_data_layfile[] asm("lead_data_layfile");
 extern s32 func_00103398(s32) asm("func_00103398");
@@ -109,8 +109,8 @@ void Tz__MenuBasic__Exit(void) asm("Tz__MenuBasic__Exit");
 void Tz__MenuBasic__Exit(void)
 {
     if (D_0035f328) {
-        s32 id = func_00103398(D_0035f32a);
-        if (func_001033b0(D_0035f32a) != 1) {
+        s32 id = func_00103398(menu_basic_menu_id);
+        if (func_001033b0(menu_basic_menu_id) != 1) {
             campmenu_find_entry(id)->fn();
         } else {
             submenu_find_entry_by_id(id)->fn();
@@ -119,13 +119,13 @@ void Tz__MenuBasic__Exit(void)
     }
     if (D_0035f334) { D_0035f334->vt[1](D_0035f334); D_0035f334 = 0; }
     if (menu_basic_fade_sprite) { menu_basic_fade_sprite->vt[4](menu_basic_fade_sprite); menu_basic_fade_sprite = 0; }
-    if (D_0035f33c) { D_0035f33c->vt[1](D_0035f33c); D_0035f33c = 0; }
-    if (D_0035f340) { D_0035f340->vt[1](D_0035f340); D_0035f340 = 0; }
-    D_0035f32a = -1;
+    if (menu_basic_image_freeze) { menu_basic_image_freeze->vt[1](menu_basic_image_freeze); menu_basic_image_freeze = 0; }
+    if (menu_basic_layout) { menu_basic_layout->vt[1](menu_basic_layout); menu_basic_layout = 0; }
+    menu_basic_menu_id = -1;
     D_0035f344 = 0;
-    D_0035f32c = -1;
+    menu_basic_next_menu = -1;
     D_0035f328 = 0;
-    D_0035f32e = -1;
+    menu_basic_next_menu2 = -1;
 }
 }  // namespace n002881c0
 
@@ -153,8 +153,8 @@ void func_00288308(void* t) {
 // 00288370 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00288370
 extern u32 D_0035f334 asm("D_0035f334");
-extern u32 D_0035f33c asm("D_0035f33c");
-extern u32 D_0035f340 asm("D_0035f340");
+extern u32 menu_basic_image_freeze asm("menu_basic_image_freeze");
+extern u32 menu_basic_layout asm("menu_basic_layout");
 u32 func_0023f948(...) asm("func_0023f948");
 u32 func_0023f908(...) asm("func_0023f908");
 u32 func_00103570(...) asm("func_00103570");
@@ -166,10 +166,10 @@ void MenuBasic::Setup() {
     u32 s0 = func_0023f908(D_0035f334, 0);
     u32 t = func_00103570();
 
-    func_00236a58(D_0035f33c, s0, t);
+    func_00236a58(menu_basic_image_freeze, s0, t);
     t = func_00103570();
 
-    func_0023c100(D_0035f340, s2, D_0035f33c, t);
+    func_0023c100(menu_basic_layout, s2, menu_basic_image_freeze, t);
 }
 }  // Tz
 
@@ -185,7 +185,7 @@ namespace n00288400 {
 /*TARGET 00288400*/
 u32 func_00288400(u32 a0) asm("_Z13func_00288400j");
 u32 func_00288400(u32 a0) {
-    if (D_0035f32a < 0) {
+    if (menu_basic_menu_id < 0) {
         MENU__pauseExit();
         return 1;
     }
@@ -220,9 +220,9 @@ void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 void menubasic_run_end_fade_callback(void) asm("menubasic_run_end_fade_callback");
 void layfile_free_data(void*) asm("layfile_free_data");
-extern s16 D_0035f32a asm("D_0035f32a");
-extern s16 D_0035f32c asm("D_0035f32c");
-extern s16 D_0035f32e asm("D_0035f32e");
+extern s16 menu_basic_menu_id asm("menu_basic_menu_id");
+extern s16 menu_basic_next_menu asm("menu_basic_next_menu");
+extern s16 menu_basic_next_menu2 asm("menu_basic_next_menu2");
 extern u8 D_0035f330 asm("D_0035f330");
 extern u8 lead_data_layfile asm("lead_data_layfile");
 /*TARGET 00288478*/
@@ -230,8 +230,8 @@ void Tz__MenuBasic__MenuThread(void* ctx) asm("Tz__MenuBasic__MenuThread");
 void Tz__MenuBasic__MenuThread(void* ctx) {
     func_002883f8(ctx);
     func_00102448(ctx, 1);
-    s32 id = func_00103398(D_0035f32a);
-    s32 kind = func_001033b0(D_0035f32a);
+    s32 id = func_00103398(menu_basic_menu_id);
+    s32 kind = func_001033b0(menu_basic_menu_id);
     if (kind != 1) {
         Tz__CampMenu__InitPriority();  // set_state_30012
         campmenu_find_entry(id)->f4();
@@ -253,9 +253,9 @@ void Tz__MenuBasic__MenuThread(void* ctx) {
         submenu_find_entry_by_id(id)->f8();
         layfile_free_data(&lead_data_layfile);
     }
-    D_0035f32a = D_0035f32c;
-    D_0035f32c = D_0035f32e;
-    D_0035f32e = -1;
+    menu_basic_menu_id = menu_basic_next_menu;
+    menu_basic_next_menu = menu_basic_next_menu2;
+    menu_basic_next_menu2 = -1;
 }
 }  // namespace n00288478
 
@@ -298,7 +298,7 @@ void func_00288638(void) {
 namespace n00288648 {
 /*TARGET 00288648*/
 void menubasic_set_menu_id(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21menubasic_set_menu_idjjjj");
-extern u16 D_0035f32a_88648 asm("D_0035f32a");
+extern u16 D_0035f32a_88648 asm("menu_basic_menu_id");
 void menubasic_set_menu_id(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_0035f32a_88648 = (u16)a0;
 }
@@ -306,12 +306,12 @@ void menubasic_set_menu_id(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00288658 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00288658
-extern u32 D_0035f32c asm("D_0035f32c");
-extern u32 D_0035f32e asm("D_0035f32e");
+extern u32 menu_basic_next_menu asm("menu_basic_next_menu");
+extern u32 menu_basic_next_menu2 asm("menu_basic_next_menu2");
 /*TARGET 00288658*/
 void MenuBasic::SetNextMenu(s32 nextMenu, s32 nextMenu2) {
-    *(u16*)&D_0035f32c = (u16)nextMenu;
-    *(u16*)&D_0035f32e = (u16)nextMenu2;
+    *(u16*)&menu_basic_next_menu = (u16)nextMenu;
+    *(u16*)&menu_basic_next_menu2 = (u16)nextMenu2;
 }
 }  // Tz
 
@@ -327,8 +327,8 @@ void* GetSequenceUnit(void*, s32) asm("_ZN2YI6LAYOUT15GetSequenceUnitEi");
 u8* GetImage(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
 void dk__Sprite__create(void*, s32, void*, void*, s32, s32) asm("dk__Sprite__create");
 extern W246UP menu_basic_fade_sprite asm("menu_basic_fade_sprite");
-extern void* D_0035f33c asm("D_0035f33c");
-extern void* D_0035f340 asm("D_0035f340");
+extern void* menu_basic_image_freeze asm("menu_basic_image_freeze");
+extern void* menu_basic_layout asm("menu_basic_layout");
 extern void (*D_0035f344)() asm("D_0035f344");
 /*TARGET 00288670*/
 void Tz__MenuBasic__StartFade(void (*cb)()) asm("Tz__MenuBasic__StartFade");
@@ -339,8 +339,8 @@ void Tz__MenuBasic__StartFade(void (*cb)()) {
     }
     s32 on = 1;
     dk_obj2d_is_registered(menu_basic_fade_sprite.c);
-    void* seq = GetSequenceUnit(D_0035f340, 0);
-    u8* img = GetImage(D_0035f33c, 0);
+    void* seq = GetSequenceUnit(menu_basic_layout, 0);
+    u8* img = GetImage(menu_basic_image_freeze, 0);
     img[400] = on;
     dk__Sprite__create(menu_basic_fade_sprite.c, 30036, seq, img, 5, 0);
     ((DkSprite*)menu_basic_fade_sprite.c)->sq_num = on;
@@ -441,11 +441,11 @@ void menubasic_run_end_fade_callback(void) {
 
 // 002888c8 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 002888c8
-extern u16 D_0035f32a asm("D_0035f32a");
+extern u16 menu_basic_menu_id asm("menu_basic_menu_id");
 s32 func_00103398(u32) asm("func_00103398");
 /*TARGET 002888c8*/
 s32 MenuBasic::GetMenuId() {
-    s32 a0 = (s16)D_0035f32a;
+    s32 a0 = (s16)menu_basic_menu_id;
     s32 result = -1;
     if (a0 >= 0) {
         result = (s32)func_00103398((u32)a0);

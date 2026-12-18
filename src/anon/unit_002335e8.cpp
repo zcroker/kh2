@@ -262,7 +262,7 @@ extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
-extern W8022_S420 D_01dae420 asm("D_01dae420");
+extern W8022_S420 yi_mcard_poll asm("yi_mcard_poll");
 typedef struct W8022_438 { void* p; s32 a[12]; } W8022_438;
 extern W8022_438 D_01dae438 asm("D_01dae438");
 extern s32 mcard_port asm("mcard_port");
@@ -278,17 +278,17 @@ void YI__MCARD__Init(void) {
     }
     yi_mcard_cmd_type = 0;
     yi_mcard_cmd_step = 0;
-    D_01dae420.x4 = 300;
+    yi_mcard_poll.x4 = 300;
     yi_mcard_queue_head = 0;
     yi_mcard_queue_tail = 0;
     yi_mcard_queue_serial = 1;
-    D_01dae420.b = 0;
+    yi_mcard_poll.b = 0;
     mcard_port = 0;
     yi_mcard_cmd_id = 1;
     mcard_slot = 0;
-    D_01dae420.xc = 0;
-    D_01dae420.x8 = 300;
-    D_01dae420.x10 = 0;
+    yi_mcard_poll.xc = 0;
+    yi_mcard_poll.x8 = 300;
+    yi_mcard_poll.x10 = 0;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
             W8022_E480* e = &yi_mcard_slot_info[i][j];
@@ -412,15 +412,15 @@ void func_00233f18(s32 id) {
 // 00234040 (was gap)
 namespace n00234040 {
 struct McReq { u8 busy; u8 pad[3]; s32 a; s32 b; s32 c; s32 d; };
-extern McReq D_01dae420 asm("D_01dae420");
+extern McReq yi_mcard_poll asm("yi_mcard_poll");
 u8 func_00234040(void) asm("func_00234040");
-u8 func_00234040(void) { return D_01dae420.busy; }
+u8 func_00234040(void) { return yi_mcard_poll.busy; }
 void func_00234050(s32 a) asm("func_00234050");
-void func_00234050(s32 a) { D_01dae420.busy = 1; D_01dae420.a = a; D_01dae420.b = 0; }
+void func_00234050(s32 a) { yi_mcard_poll.busy = 1; yi_mcard_poll.a = a; yi_mcard_poll.b = 0; }
 void func_00234070(void) asm("func_00234070");
-void func_00234070(void) { D_01dae420.busy = 0; }
+void func_00234070(void) { yi_mcard_poll.busy = 0; }
 void func_00234080(s32 c, s32 d) asm("func_00234080");
-void func_00234080(s32 c, s32 d) { D_01dae420.c = c; D_01dae420.d = d; }
+void func_00234080(s32 c, s32 d) { yi_mcard_poll.c = c; yi_mcard_poll.d = d; }
 }  // namespace n00234040
 
 // 00234098 (was src/anon/batch_w31.cpp)
@@ -1163,14 +1163,14 @@ u32 MCARD::GetFileTableMax(s32 a0, s32 a1) {
 // 002349e8 (was src/anon/batch_w26.cpp)
 namespace n002349e8 {
 extern u32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
-extern u32 D_01dae420[3] asm("D_01dae420");
+extern u32 yi_mcard_poll[3] asm("yi_mcard_poll");
 extern void (*yi_mcard_cmd_callback)(u32) asm("yi_mcard_cmd_callback");
 extern u32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 /*TARGET 002349e8*/
 void YI__MCARD__command_finish(void) asm("YI__MCARD__command_finish");
 void YI__MCARD__command_finish(void) {
     yi_mcard_cmd_type = 0;
-    D_01dae420[2] = D_01dae420[1];
+    yi_mcard_poll[2] = yi_mcard_poll[1];
     if (yi_mcard_cmd_callback) yi_mcard_cmd_callback(yi_mcard_cmd_id);
 }
 }  // namespace n002349e8
@@ -1204,7 +1204,7 @@ extern McEnt yi_mcard_queue[64] asm("yi_mcard_queue");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_tail asm("yi_mcard_queue_tail");
 extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
-extern McPoll D_01dae420 asm("D_01dae420");
+extern McPoll yi_mcard_poll asm("yi_mcard_poll");
 extern s32 D_01dae588[2] asm("D_01dae588");
 // Memory card state step (probably the main per-frame update of the card queue):
 // moves the current card request through its stages and stores the results.
@@ -1372,15 +1372,15 @@ void func_00234a30(void) {
         default: return;
         }
         yi_mcard_cmd_step = 0;
-    } else if (D_01dae420.on) {
-        if (D_01dae420.timer != 0) {
-            D_01dae420.timer--;
+    } else if (yi_mcard_poll.on) {
+        if (yi_mcard_poll.timer != 0) {
+            yi_mcard_poll.timer--;
             return;
         }
-        s32 port = D_01dae420.port;
-        s32 slot = D_01dae420.slot;
+        s32 port = yi_mcard_poll.port;
+        s32 slot = yi_mcard_poll.slot;
         yi_mcard_cmd_type = 1;
-        D_01dae420.timer = D_01dae420.interval;
+        yi_mcard_poll.timer = yi_mcard_poll.interval;
         yi_mcard_cmd_step = 0;
         yi_mcard_retry_count = 0;
         yi_mcard_retry_wait = 0;
@@ -1388,10 +1388,10 @@ void func_00234a30(void) {
         mcard_slot = slot;
         yi_mcard_cmd_callback = 0;
         if (slot == D_01dae588[port] - 1) {
-            D_01dae420.slot = 0;
-            D_01dae420.port = (port + 1) % 2;
+            yi_mcard_poll.slot = 0;
+            yi_mcard_poll.port = (port + 1) % 2;
         } else {
-            D_01dae420.slot = slot + 1;
+            yi_mcard_poll.slot = slot + 1;
         }
     }
 }

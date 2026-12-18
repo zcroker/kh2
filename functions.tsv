@@ -6112,7 +6112,7 @@ menu__LayoutWidget__dtor	00325aa0
 menu__LayoutWidget__dtor_delete	00325ae8
 Tz__CmTutorial__Exit	00325b80
 func_0032b91c	0032b91c
-D_0032b968	0032b968
+field_mode	0032b968
 D_0032b998	0032b998
 title_mode	0032b9a0
 D_0032b9d8	0032b9d8
@@ -6291,7 +6291,7 @@ D_0035ecc8	0035ecc8
 config_flags	0035ecd8
 D_0035eeb8	0035eeb8
 cmdata_entries	0035eee0
-D_0035ef70	0035ef70
+cm_top_enabled_selectors	0035ef70
 cm_top_cur_pos	0035ef78
 D_0035f028	0035f028
 D_0035f054	0035f054
@@ -6312,8 +6312,8 @@ menu_base_phase	0035f30c
 D_0035f310	0035f310
 D_0035f314	0035f314
 D_0035f320	0035f320
-D_0035f32c	0035f32c
-D_0035f32e	0035f32e
+menu_basic_next_menu	0035f32c
+menu_basic_next_menu2	0035f32e
 menu_cursor_sel	0035f3f8
 menu_cursor_objs	0035f3fc
 tz_multi_seq_vtable	0035f440

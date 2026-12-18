@@ -98,8 +98,8 @@ static AREA area_jump_in_thread_pos;
 
 extern "C" {
 extern u8 save_data[];       // SAVERAM
-extern u32 D_0032b968[];
-extern u32 D_0032b96c;
+extern u32 field_mode[];
+extern u32 field_task_manager;
 extern s32 D_0034ecd0;
 extern s32 D_0034ecd4;
 extern u32 D_0034ecec;
@@ -244,7 +244,7 @@ void AREA__mainThread(TASK* task) {
         YS__JUMPER__exec(&j, 0);
         func_00102448(task, 0);
         area_jump_in_thread = 0;
-        TASK_MANAGER__killTasks(D_0032b968[1], 8, 8);
+        TASK_MANAGER__killTasks(field_mode[1], 8, 8);
         ryj__PAX__Ensure();
         AREA::DestroyAllocator();
         set_table_word(6, 0xc0000);
@@ -301,7 +301,7 @@ void AREA__set(AREA* d, AREA* s) {
 void area_start_thread(AREA* a) {
     area_jump_in_thread = 0;
     AREA__setCurrent(a);
-    TASK_MANAGER__create_thread(D_0032b96c, 1, 5000, AREA__mainThread, 0x2000);
+    TASK_MANAGER__create_thread(field_task_manager, 1, 5000, AREA__mainThread, 0x2000);
 }
 
 void area_start_by_entrance(u32 world, u32 area, u32 entrance) {
@@ -325,7 +325,7 @@ void AREA__Exit(void) {
     func_00169308();
     kn__GSEnv__GSEnv();
     dk__Area__exit();
-    TASK_MANAGER__killTasks(D_0032b96c, 1, 1);
+    TASK_MANAGER__killTasks(field_task_manager, 1, 1);
     func_00169350();
     dk__Area__finalizer(&area_next);
     ryj__PAX__Ensure();
@@ -372,7 +372,7 @@ void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
         return;
     }
     pad_lock_all();
-    MAPJUMP_TASK* t = func_00102788(D_0032b96c, 0, 0x493e0, AREA::MapJumpTask);
+    MAPJUMP_TASK* t = func_00102788(field_task_manager, 0, 0x493e0, AREA::MapJumpTask);
     area_map_jump_exec = t;
     t->counter = mode;
     area_map_jump_exec->flag8 = flag;

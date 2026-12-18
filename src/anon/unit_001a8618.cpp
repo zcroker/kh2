@@ -170,17 +170,17 @@ void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) {
 // 001a8908 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001a8908 {
 void sys_table_set_memt(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("sys_table_set_memt");
-extern u8 D_01c6cc08 asm("D_01c6cc08");
-extern u8 D_01c6cc0c asm("D_01c6cc0c");
+extern u8 sys_memt asm("sys_memt");
+extern u8 sys_memt_part2 asm("sys_memt_part2");
 void sys_table_set_memt(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
-    *(u32*)((u32)&D_01c6cc08) = r4;
+    *(u32*)((u32)&sys_memt) = r4;
     r15 = *(u32*)((u32)r4 + (s32)(4));
     r14 = (u32)((s32)0u + (52));
     r15 = (u32)(r15 * r14);
     r4 = (u32)(r4 + r15);
     r4 = (u32)((s32)r4 + (8));
-    *(u32*)((u32)&D_01c6cc0c) = r4;
+    *(u32*)((u32)&sys_memt_part2) = r4;
 }
 } // n001a8908
 
@@ -208,7 +208,7 @@ namespace n001a89f0 {
 struct E1a8 { u32 w0, w4; s32 w8; s32 w12; u16 h[18]; };
 struct T1a8 { u32 w0; s32 n; E1a8 e[1]; };
 struct G1a8 { u8 pad[16]; u16 h[18]; };
-extern T1a8* D_01c6cc08 asm("D_01c6cc08");
+extern T1a8* sys_memt asm("sys_memt");
 extern G1a8 D_01c6cc10 asm("D_01c6cc10");
 extern u8 area_current[] asm("area_current");
 s32 YS__MEMBER__TABLE__InitArea(E1a8*, u8, u8) asm("YS__MEMBER__TABLE__InitArea");
@@ -221,8 +221,8 @@ void YS__MEMBER__TABLE__InitArea_2(void) {
     s32 i;
     E1a8* e;
     for (i = 0; i < 18; i++) D_01c6cc10.h[i] = 0;
-    e = D_01c6cc08->e;
-    for (i = 0; i < D_01c6cc08->n; i++, e++) {
+    e = sys_memt->e;
+    for (i = 0; i < sys_memt->n; i++, e++) {
         if (YS__MEMBER__TABLE__InitArea(e, k0, p[1])) {
             s32 j;
             if (e->w8 > 0) a = e->w8;
@@ -392,7 +392,7 @@ s32 bits5_find_slot(u32 a0, u32 a1)
 // 001a8d40 (from src/anon/batch_w3703.cpp)
 namespace n001a8d40 {
 struct T4 { u8 b[4]; };
-extern T4* D_01c6cc0c asm("D_01c6cc0c");
+extern T4* sys_memt_part2 asm("sys_memt_part2");
 void YS__MEMBER__MEMBER(T4*) asm("YS__MEMBER__MEMBER");
 s32 get_bits5_at(T4*, s32) asm("get_bits5_at");
 void masked_byte_store(T4*, s32, s32) asm("masked_byte_store");
@@ -404,7 +404,7 @@ void func_001a8d40(T4* out, s32 idx)
     s32 i, j;
     YS__MEMBER__MEMBER(&a);
     YS__MEMBER__MEMBER(&b);
-    a = D_01c6cc0c[idx];
+    a = sys_memt_part2[idx];
     masked_byte_store(&b, 0, get_bits5_at(&a, 0));
     j = 1;
     for (i = 1; i < 4; i++) {

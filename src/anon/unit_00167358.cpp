@@ -90,16 +90,16 @@ void func_001672c8(u32 src, s32 n, u32 a, u32 b) {
 
 // 00167358 (src/anon/batch_w250.cpp)
 namespace p0 {
-extern char D_0036b600[] asm("D_0036b600");
+extern char str_cdrom0_root[] asm("str_cdrom0_root");
 char* strcpy(char*, const char*) asm("strcpy");
 char* strcat(char*, const char*) asm("strcat");
 s32 sceSifLoadModule(char*, u32, u32) asm("sceSifLoadModule");
 void sif_load_module_from_path(u32 a0, u32 a1, u32 a2, u32) asm("_Z25sif_load_module_from_pathjjjj");
 void sif_load_module_from_path(u32 a0, u32 a1, u32 a2, u32) {
   char buf[256];
-  strcpy(buf, D_0036b600);
+  strcpy(buf, str_cdrom0_root);
   strcat(buf, (const char*)a0);
-  s32 n0 = strlen(D_0036b600);  // strlen
+  s32 n0 = strlen(str_cdrom0_root);  // strlen
   s32 n = strlen(buf);  // strlen
   for (s32 i = n0; i < n; i++) {
     char* p = &buf[i];
@@ -170,7 +170,7 @@ void iop_reboot_and_load_modules(void) {
 }  // namespace p3
 
 // 16 bytes: the float literals after it sit 8-aligned in retail.
-extern "C" const char D_0036b600[16] = "cdrom0:\\";
+extern "C" const char str_cdrom0_root[16] = "cdrom0:\\";
 
 // 001675b0 (src/anon/batch_w39.cpp)
 namespace p4 {

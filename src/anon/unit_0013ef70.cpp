@@ -76,13 +76,13 @@ u32 func_0013ef90(u32 a0) {
 // ---- 0013efe8 from src/anon/batch_w18.cpp
 namespace n0013efe8 {
 extern u8 D_00348700 asm("D_00348700");
-extern void* D_0032b96c asm("D_0032b96c");
+extern void* field_task_manager asm("field_task_manager");
 void func_0013ef90(void) asm("func_0013ef90");
 void func_00102788(void*, u32, u32, void*) asm("func_00102788");
 void dk__JumpEffect__outInit(void) asm("dk__JumpEffect__outInit");
 void dk__JumpEffect__outInit(void) {
     D_00348700 = 0;
-    func_00102788(D_0032b96c, 0, 300000, (void*)func_0013ef90);
+    func_00102788(field_task_manager, 0, 300000, (void*)func_0013ef90);
 }
 }  // namespace n0013efe8
 

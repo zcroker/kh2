@@ -59,14 +59,14 @@ static s32 s_light asm("D_01c60558");
 static char s_path[40] asm("D_01c60560");
 
 // ---- .rodata
-extern "C" const char D_0036c7b8[] = "ard/%s.ard";
+extern "C" const char str_ard_fmt[] = "ard/%s.ard";
 
 // 181ad0
 namespace g0 {
 struct Name10 { u16 c[5]; };
 extern Name10 D_01c60530 asm("D_01c60530");
 extern void* ys_areadata_buffer asm("ys_areadata_buffer");
-extern char D_0036c7b8[] asm("D_0036c7b8");
+extern char str_ard_fmt[] asm("str_ard_fmt");
 s32 func_001051a0(void*, const char*) asm("func_001051a0");
 void func_00170c00(void*) asm("func_00170c00");
 s32 func_00105140(const char*, s32) asm("func_00105140");
@@ -81,7 +81,7 @@ void YS__AREADATA__Init(const char* name) {
     char buf[48];
     if (func_001051a0(&D_01c60530, name)) return;
     if (ys_areadata_buffer) func_00170c00(ys_areadata_buffer);
-    sprintf(buf, D_0036c7b8, func_00105140(name, 0));
+    sprintf(buf, str_ard_fmt, func_00105140(name, 0));
     ys_areadata_buffer = YS__CACHE_BUFF__FixAlloc((func_001688c8(buf) + 2047) & ~2047);  // alloc_align128
     YS__FILE__ReadBarBack(buf, ys_areadata_buffer, 0, 0);
     D_01c60530 = *(const Name10*)name;

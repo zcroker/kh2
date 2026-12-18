@@ -55,7 +55,7 @@ extern u8 D_0035ef60 asm("D_0035ef60");
 extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern s32 D_0035ef6c asm("D_0035ef6c");
-extern s16 D_0035ef70 asm("D_0035ef70");
+extern s16 cm_top_enabled_selectors asm("cm_top_enabled_selectors");
 void func_00177710(void) asm("func_00177710");
 void func_001a3710(void) asm("func_001a3710");
 void func_00287b18(s32, s32) asm("func_00287b18");
@@ -206,7 +206,7 @@ void func_00253ba8(void) {
     func_00287bd0(0, 0);
     func_00287cc0(0);
     D_0035ef60 = 0;
-    D_0035ef70 = 0;
+    cm_top_enabled_selectors = 0;
     D_0035f05b = Tz__CmTutorial__isNewGet() != 0;
     D_0035f05c = 0;
     TASK_MANAGER__create_thread(func_00103eb0()->f4, 0, 2000, Tz__CmTop__PauseThread, 4096);
@@ -1016,7 +1016,7 @@ extern u32 camp_menu_lay asm("camp_menu_lay");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
-extern u16 D_0035ef70 asm("D_0035ef70");
+extern u16 cm_top_enabled_selectors asm("cm_top_enabled_selectors");
 extern s32 D_00372968 asm("D_00372968");
 extern s32 D_0037296c asm("D_0037296c");
 void chgmember_start_load_thread(void) asm("chgmember_start_load_thread");
@@ -1062,10 +1062,10 @@ void Tz__CmTop__SetupTop(void)
     s32 n = 0;
     s32 r;
     func_0028b1e8(camp_menu_confirm_sel, 0);
-    D_0035ef70 = Tz__CmTop__GetEnbableSelector();
+    cm_top_enabled_selectors = Tz__CmTop__GetEnbableSelector();
     s32 k = tz_menu_priority + 1;
     for (s32 i = 0; i < 8; i++) {
-        if (((D_0035ef70 >> i) ^ 1) & 1 & 0xff) continue;
+        if (((cm_top_enabled_selectors >> i) ^ 1) & 1 & 0xff) continue;
         r = -1;
         Ent36* e = (Ent36*)((u8*)(i * 36) + (u32)D_00372a28);
         Tz__Select__SetItem(camp_menu_list_sel, n, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, e->id, e, (u8*)(i * 36) + (u32)D_00372a28[0].text);
@@ -2673,14 +2673,14 @@ s32 Tz__CmTop__GetEnbableSelector(void) {
 
 // 00257fa8 (was src/anon/batch_w28.cpp)
 namespace n00257fa8 {
-extern u16 D_0035ef70 asm("D_0035ef70");
+extern u16 cm_top_enabled_selectors asm("cm_top_enabled_selectors");
 /*TARGET 00257fa8*/
 // Index of the n-th set bit (of 8) in the mask, or -1.
 s32 nth_set_bit_index(s32 n) asm("nth_set_bit_index");
 // Index of the n-th set bit (of 8) in the mask, or -1.
 s32 nth_set_bit_index(s32 n) {  // nth_set_bit_index
     s32 r = -1;
-    s32 m = D_0035ef70;
+    s32 m = cm_top_enabled_selectors;
     s32 c = 0;
     for (s32 i = 0; i < 8; i++) {
         if ((u8)((m >> i) & 1)) {
@@ -2694,14 +2694,14 @@ s32 nth_set_bit_index(s32 n) {  // nth_set_bit_index
 
 // 00257ff8 (was src/anon/batch_w29.cpp)
 namespace n00257ff8 {
-extern u16 D_0035ef70 asm("D_0035ef70");
+extern u16 cm_top_enabled_selectors asm("cm_top_enabled_selectors");
 /*TARGET 00257ff8*/
-// Rank of bit n among the set bits of D_0035ef70 (-1 if not set).
+// Rank of bit n among the set bits of cm_top_enabled_selectors (-1 if not set).
 s32 cmtop_bitmask_rank(s32 n) asm("cmtop_bitmask_rank");
-// Rank of bit n among the set bits of D_0035ef70 (-1 if not set).
+// Rank of bit n among the set bits of cm_top_enabled_selectors (-1 if not set).
 s32 cmtop_bitmask_rank(s32 n) {
     s32 r = -1;
-    s32 m = D_0035ef70;
+    s32 m = cm_top_enabled_selectors;
     s32 k = 0;
     for (s32 i = 0; i < 8; i++) {
         if ((u8)((m >> i) & 1)) {
@@ -2727,7 +2727,7 @@ u32 CmTop_GetSram() {
 
 // 00258068 (was src/anon/auto200_999.cpp)
 namespace n00258068 {
-extern u16 D_0035ef70 asm("D_0035ef70");
+extern u16 cm_top_enabled_selectors asm("cm_top_enabled_selectors");
 /*TARGET 00258068*/
 // 0x00226f78: definition moved into src/anon/unit_00224780.cpp
 
@@ -2735,7 +2735,7 @@ u32 Tz__CmTop__isEnableSelector(u32 a0) asm("_Z27Tz__CmTop__isEnableSelectorj");
 // 0x00226f78: definition moved into src/anon/unit_00224780.cpp
 
 u32 Tz__CmTop__isEnableSelector(u32 a0) {  // get_global_bit
-    s32 v = D_0035ef70;
+    s32 v = cm_top_enabled_selectors;
     v >>= a0;
     v &= 1;
     u8 ret = (u8)v;

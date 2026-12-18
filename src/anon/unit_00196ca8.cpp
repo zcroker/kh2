@@ -229,7 +229,7 @@ void func_00197c90(void) asm("func_00197c90");
 void SINGLETON_TASK__start(void*, u32) asm("SINGLETON_TASK__start");
 void YS__EVENT__set_phase(P196*, s32, s32, f32) asm("YS__EVENT__set_phase");
 extern P196* ys_event_current asm("ys_event_current");
-extern G196 D_0032b968 asm("D_0032b968");
+extern G196 field_mode asm("field_mode");
 extern u8 D_01c61b10 asm("D_01c61b10");
 extern u8 D_01c61b20 asm("D_01c61b20");
 void YS__EVENT__start(P196* p) asm("YS__EVENT__start");
@@ -245,8 +245,8 @@ void YS__EVENT__start(P196* p) {
     func_0014c9d8(4);
     if (!bit3_196(p->f60)) func_00197760();
     if (!bit2_196(p->f60)) func_00197c90();
-    SINGLETON_TASK__start(&D_01c61b10, D_0032b968.f4);
-    SINGLETON_TASK__start(&D_01c61b20, D_0032b968.f4);
+    SINGLETON_TASK__start(&D_01c61b10, field_mode.f4);
+    SINGLETON_TASK__start(&D_01c61b20, field_mode.f4);
     if (!bit0_196(p->f60)) p->f0 |= 2;
     YS__EVENT__set_phase(p, 0, 0, 0.0f);
 }
@@ -318,7 +318,7 @@ struct Obj14 { u32 flags; u8 pad[56]; Info14* info; };
 static inline bool G00(Info14* d) { return d->bits & 1; }
 static inline bool G01(Info14* d) { return (d->bits >> 1) & 1; }
 extern u8 D_01c61b30[] asm("D_01c61b30");
-extern u32 D_0032b96c asm("D_0032b96c");
+extern u32 field_task_manager asm("field_task_manager");
 u32 func_0014aba8(void) asm("func_0014aba8");
 void func_0014aa58(u32, s32, s32) asm("func_0014aa58");
 void dk__KeyHoleJumpEffect__out(void) asm("dk__KeyHoleJumpEffect__out");
@@ -333,7 +333,7 @@ void YS__EVENT__phase_fadeout(Obj14* o) {
     case 3: dk__KeyHoleJumpEffect__out(); break;
     }
     if (G01(o->info)) {
-        SINGLETON_TASK__start(D_01c61b30, D_0032b96c);
+        SINGLETON_TASK__start(D_01c61b30, field_task_manager);
         if (o->info->type == 16) o->flags |= 4;
         func_002bc788();
     }

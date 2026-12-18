@@ -635,16 +635,16 @@ void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t) {
 // 002314c0 (was src/anon/batch_w11.cpp)
 namespace n002314c0 {
 struct V2 { f32 a[4]; f32 b[4]; };
-extern V2 D_0035db20 asm("D_0035db20");
+extern V2 sa_event_camera asm("sa_event_camera");
 /*TARGET 002314c0*/
 void copy_floats_to_global(f32* s) asm("copy_floats_to_global");
 void copy_floats_to_global(f32* s) {
-    D_0035db20.a[0] = s[0];
-    D_0035db20.a[1] = s[1];
-    D_0035db20.a[2] = s[2];
-    D_0035db20.b[0] = s[3];
-    D_0035db20.b[1] = s[4];
-    D_0035db20.b[2] = s[5];
+    sa_event_camera.a[0] = s[0];
+    sa_event_camera.a[1] = s[1];
+    sa_event_camera.a[2] = s[2];
+    sa_event_camera.b[0] = s[3];
+    sa_event_camera.b[1] = s[4];
+    sa_event_camera.b[2] = s[5];
 }
 }  // namespace n002314c0
 

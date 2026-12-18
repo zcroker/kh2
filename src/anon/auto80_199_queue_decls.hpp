@@ -2563,7 +2563,7 @@ void kn__ModelObj__hidePart(u32, s32);
 
 u32 bar_count_type(...);
 
-extern u32 D_0035ebe8;
+extern u32 save_stack_top;
 
 extern u32 save_stack_count;
 
@@ -3723,9 +3723,9 @@ void Tz__MenuBase__SavePadExit(void);
 
 extern u32 D_0035f334;
 
-extern u32 D_0035f33c;
+extern u32 menu_basic_image_freeze;
 
-extern u32 D_0035f340;
+extern u32 menu_basic_layout;
 
 u32 func_00236a58(...);
 
@@ -3733,7 +3733,7 @@ u32 func_0023c100(...);
 
 extern u8 D_0035f328;
 
-extern s16 D_0035f32a;
+extern s16 menu_basic_menu_id;
 
 void reset_globals_chain(void);
 
@@ -4467,7 +4467,7 @@ void worldmap__Player__ctor(f32, u32, u32, u32, u32);
 
 void SINGLETON_TASK__start(u32, u32);
 
-extern u32 D_0032b96c;
+extern u32 field_task_manager;
 
 void worldmap__ObjCamera__ctor_2(u32, u32, u32);
 

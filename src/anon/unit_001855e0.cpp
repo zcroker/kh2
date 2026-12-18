@@ -134,13 +134,13 @@ void YS__WEAPON_MSET__SysInit(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 }  // namespace r3
 
-extern "C" const char D_0036c8f0[16] = "obj/%s.mset";
+extern "C" const char str_obj_mset_fmt[16] = "obj/%s.mset";
 
 // 00185920 (src/anon/batch_w47.cpp)
 namespace r4 {
 extern u8* ys_weapon_mset_table asm("ys_weapon_mset_table");
 extern char D_01c60890[] asm("D_01c60890");
-extern char D_0036c8f0[] asm("D_0036c8f0");
+extern char str_obj_mset_fmt[] asm("str_obj_mset_fmt");
 void _Z7sprintfjjjj(char*, const char*, ...) asm("_Z7sprintfjjjj");
 
 char* YS__WEAPON_MSET__GetFilename(s32 i, s32 j, char* buf) {
@@ -148,7 +148,7 @@ char* YS__WEAPON_MSET__GetFilename(s32 i, s32 j, char* buf) {
     char* s = (char*)(j * 32 + (u32)row);
     if (!*s) return 0;
     if (!buf) buf = D_01c60890;
-    _Z7sprintfjjjj(buf, D_0036c8f0, s);
+    _Z7sprintfjjjj(buf, str_obj_mset_fmt, s);
     return buf;
 }
 }  // namespace r4

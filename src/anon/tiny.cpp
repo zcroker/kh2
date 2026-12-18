@@ -665,7 +665,7 @@ void _Unwind_SetIP(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x003191f0: definition m
 void func_0031ae00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ae00: definition moved into src/anon/unit_003197d0.cpp
 
 // merged from: tiny_patterns2.cpp
-extern u32 D_0032b968;
+extern u32 field_mode;
 extern u32 title_mode;
 extern u32 D_0032ba2c;
 extern u32 D_0032b9e8;

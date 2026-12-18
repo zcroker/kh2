@@ -20,9 +20,9 @@
 // ---- 001c8e80 from src/anon/tiny.cpp
 namespace n001c8e80 {
 void sys_table_set_darkness(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22sys_table_set_darknessjjjj");
-extern u8 D_01d49978 asm("D_01d49978");
+extern u8 ys_darkness_table asm("ys_darkness_table");
 void sys_table_set_darkness(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01d49978) = (u32)a0;
+    *(u32*)((u32)&ys_darkness_table) = (u32)a0;
 }
 }  // namespace n001c8e80
 
@@ -43,10 +43,10 @@ void YS__DARKNESS__Init() {
 // ---- 001c8ec0 from src/anon/batch_wcx.cpp
 namespace n001c8ec0 {
 struct Bits { u32 a, b; u64 on; u64 off; };
-// Darkness table (D_01d49978): 24-byte Bits entries follow at +8.
+// Darkness table (ys_darkness_table): 24-byte Bits entries follow at +8.
 struct BitsTbl { u32 field_0; u32 count; };
 typedef char check_BitsTbl_count[(offsetof(BitsTbl, count) == 4) ? 1 : -1];
-extern u8* D_01d49978 asm("D_01d49978");
+extern u8* ys_darkness_table asm("ys_darkness_table");
 extern u8 D_00321058[] asm("D_00321058");
 Bits* bsearch(u32, u8*, u32, s32, u8*) asm("bsearch");
 void func_0015ee90(s32) asm("func_0015ee90");
@@ -54,7 +54,7 @@ void func_0015ee10(s32) asm("func_0015ee10");
 void YS__DARKNESS__Set(u32 a0) asm("YS__DARKNESS__Set");
 void YS__DARKNESS__Set(u32 a0)
 {
-    Bits* b = bsearch(a0, D_01d49978 + 8, ((BitsTbl*)D_01d49978)->count, 24, D_00321058);
+    Bits* b = bsearch(a0, ys_darkness_table + 8, ((BitsTbl*)ys_darkness_table)->count, 24, D_00321058);
     for (s32 i = 0; i < 64; i++) {
         if ((u8)((b->on >> i) & 1)) func_0015ee90(i);
         else if ((u8)((b->off >> i) & 1)) func_0015ee10(i);

@@ -36,7 +36,7 @@ struct TutorialPos { s32 x, y; };
 struct TutorialArg { s16 a, b; };
 struct TASK;
 
-// Game mode object returned by GAME_MODE__getCurrent (same layout as D_0032b968 /
+// Game mode object returned by GAME_MODE__getCurrent (same layout as field_mode /
 // gumi_battle_mode): only the word at 0x1c is known (set to 2 / 1 here).
 struct GameModeObj {
     u8 pad_0x0[0x1c];

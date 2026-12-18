@@ -158,8 +158,8 @@ void YS__ITEMPIC__ReadImage(s32 id) {
 namespace n001b1ee8 {
 extern s32 D_00350f18 asm("D_00350f18");
 extern u32 D_00350f1c asm("D_00350f1c");
-extern char D_0036d9a8[] asm("D_0036d9a8");
-extern u8 D_01d44440[] asm("D_01d44440");
+extern char str_itempic_imd_fmt[] asm("str_itempic_imd_fmt");
+extern u8 ys_itempic_image_buf[] asm("ys_itempic_image_buf");
 extern u32 D_01d44400 asm("D_01d44400");
 extern u32 D_01d48c44 asm("D_01d48c44");
 void func_00102448(void*, s32) asm("func_00102448");
@@ -174,9 +174,9 @@ void YS__ITEMPIC__ReadImageThread(u8* o) {
     while (D_00350f18) func_00102448(o, 0);
     D_00350f18 = 1;
     v = *(u32*)&((ItemPicTask*)o)->item_no;
-    sprintf(buf, D_0036d9a8, v);
+    sprintf(buf, str_itempic_imd_fmt, v);
     func_001688c8(buf);
-    YS__FILE__ReadBack(buf, D_01d44440, 0, 0);
+    YS__FILE__ReadBack(buf, ys_itempic_image_buf, 0, 0);
     while (func_001688b8()) func_00102448(o, 0);
     D_00350f1c = v;
     D_00350f18 = 0;
@@ -200,13 +200,13 @@ u32 YS__ITEMPIC__CanGetImageData(u32 a) {
 namespace n001b1ff0 {
 extern u32 D_00350f18 asm("D_00350f18");
 extern u32 D_01d44400 asm("D_01d44400");
-extern u8 D_01d44440[] asm("D_01d44440");
+extern u8 ys_itempic_image_buf[] asm("ys_itempic_image_buf");
 u8* YS__ITEMPIC__GetImageData(s32 a) asm("YS__ITEMPIC__GetImageData");
 u8* YS__ITEMPIC__GetImageData(s32 a) {
     if (a == -1) return 0;
     D_00350f18 = 2;
     D_01d44400++;
-    return D_01d44440;
+    return ys_itempic_image_buf;
 }
 }  // namespace n001b1ff0
 
