@@ -245,7 +245,7 @@ void YS__UNIT__EntryScript(s32) asm("YS__UNIT__EntryScript");
 void YS__AREADATA__SETINDEX__signal_hook(void) asm("YS__AREADATA__SETINDEX__signal_hook");
 s32 func_001a8bd0(s32) asm("func_001a8bd0");
 void func_001a8d40(s32, s32) asm("func_001a8d40");
-void func_001a9110(s32*) asm("func_001a9110");
+void ys_area_bgm_set(s32*) asm("ys_area_bgm_set");
 void func_001bb288(s32, s32*) asm("func_001bb288");
 s32 strlen(const char*) asm("strlen");
 s32 strncmp(const char*, const char*, s32) asm("strncmp");
@@ -315,7 +315,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         func_001a8d40(func_001a8bd0(-1), code->arg[0]);
         break;
     case 16:
-        func_001a9110(code->arg);
+        ys_area_bgm_set(code->arg);
         break;
     case 17:
         D_0034ece4 = code->arg[0];

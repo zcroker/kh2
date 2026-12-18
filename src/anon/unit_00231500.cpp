@@ -139,11 +139,11 @@ namespace n00231928 {
 /*TARGET 00231928*/
 // 00229830: moved to src/sasa/musical_score.cpp (linked unit)
 
-void func_00231928(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00231928jjjj");
+void sa_event_register_cmd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21sa_event_register_cmdjjjj");
 // 00229830: moved to src/sasa/musical_score.cpp (linked unit)
 
 extern u32 D_0035dce0 asm("D_0035dce0");
-void func_00231928(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sa_event_register_cmd(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
     r15 = (u32)(s32)(((EvCmd*)r4)->start_id);
     r13 = D_0035dce0;

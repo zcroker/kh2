@@ -11,8 +11,8 @@
 extern u32 D_00351fe4_g asm("D_00351fe4");
 namespace n001ca8e0 {
 extern u8* D_0036e180 asm("D_0036e180");
-f32 func_001ca8e0(u32 a0) asm("_Z13func_001ca8e0j");
-f32 func_001ca8e0(u32 a0) {
+f32 YS__PRIZE_PO__table_field4(u32 a0) asm("_Z26YS__PRIZE_PO__table_field4j");
+f32 YS__PRIZE_PO__table_field4(u32 a0) {
     a0 = a0 << 4;
     u8* p = (u8*)&D_0036e180 + a0;
     return ((YsPoTableEntry*)p)->field_4;
@@ -985,7 +985,7 @@ extern QWord D_0036e180[] asm("D_0036e180");
 void D_001cab08(void) asm("D_001cab08");
 void fmatrix_set_identity(Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(Mtx*, void*) asm("func_0011b7b0");
-f32 func_001ca8e0(s32) asm("func_001ca8e0");
+f32 YS__PRIZE_PO__table_field4(s32) asm("YS__PRIZE_PO__table_field4");
 Obj* YS__PRIZE_PO__appear(s32, QWord*, QWord*, s32) asm("YS__PRIZE_PO__appear");
 s32 func_002ceb08(void) asm("func_002ceb08");
 Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) asm("YS__PRIZE_PO__Appear");
@@ -997,7 +997,7 @@ Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) {
         func_0011b7b0(&m, rot);
         QWord t;
         QWord v;
-        MulMV(&m, SetV(&v, 0.0f, -func_001ca8e0(i), 0.0f, 0.0f), &t);
+        MulMV(&m, SetV(&v, 0.0f, -YS__PRIZE_PO__table_field4(i), 0.0f, 0.0f), &t);
         VAdd(&v, p, &t);
         Obj* o = YS__PRIZE_PO__appear(D_00351fe4, &D_0036e180[i], &v, 0);
         o->fn = (void*)D_001cab08;

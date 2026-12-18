@@ -54,7 +54,7 @@ void func_0010c828(u8* p);  // 0x0010c828: definition moved into src/anon/unit_0
 void kn__ChickenLittle__set_shoot_target(u8* d, u8* s);  // 0x0011a918: definition moved into src/anon/unit_0011a660.cpp
 
 // Virtual call: slot 0.
-void func_00127da0(void** o);  // 0x00127da0: definition moved into src/anon/unit_00127a88.cpp
+void call_vtable_slot0(void** o);  // 0x00127da0: definition moved into src/anon/unit_00127a88.cpp
 
 void dk__Obj2D__popManager(void);  // 0x0013a200: definition moved into src/anon/unit_001393c8.cpp
 

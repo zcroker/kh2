@@ -230,7 +230,7 @@ Data1c* YS__COMMAND_ELEM__Get(u32);
 void YS__OBJ__is_exist(void*);
 Src1c* func_001bd570(Owner1c*, s32);
 void YS__COMMAND_SLOT__set(Ent1c*, Data1c*, void*, void*, u32);
-s32 func_001bc948(Slot1c*);
+s32 ys_command_list_any_low(Slot1c*);
 // Appends an entry for `id` (redirected through a linked source when present) and sets its initial state.
 Ent1c* YS__COMMAND_MENU__add(Mgr1c* o, u32 id, void* body, u32 b);  // 0x001bc780: definition moved into src/anon/unit_001bc568.cpp
 }

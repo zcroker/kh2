@@ -244,7 +244,7 @@ u32 YS__STATUS__IsFreeAbility(void) {
     return r;
 }
 
-u32 func_00191c88(void) {
+u32 YS__STATUS__is_radar_off(void) {
     u32 r = 0;
     if (!(ys_status_flags.bits & 0x8000)) {
         u32 m = YS::STATUS::GetMode();

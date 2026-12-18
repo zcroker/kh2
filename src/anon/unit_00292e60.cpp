@@ -1491,7 +1491,7 @@ void Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 void func_00287c00(s32) asm("func_00287c00");
 void func_00287cc0(s32) asm("func_00287cc0");
 s32 Tz__JmWorldSel__GetCur2Id(s32) asm("Tz__JmWorldSel__GetCur2Id");
-void func_00276578(s32) asm("func_00276578");
+void jiminy_menu_info_set_field0(s32) asm("jiminy_menu_info_set_field0");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 s32 func_00287bc0() asm("func_00287bc0");
 /*TARGET 00294b80*/
@@ -1563,7 +1563,7 @@ void Tz__JmWorldSel__Control(void) {
         default:
             if (r >= 0) {
                 r = Tz__JmWorldSel__GetCur2Id(r);
-                func_00276578(r);
+                jiminy_menu_info_set_field0(r);
                 Tz__Jiminy__SetParentSeqNum(0, 1);
                 Tz__Jiminy__FadeOutHelp();
                 func_00287c00(r < 15 ? 2 : 13);

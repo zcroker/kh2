@@ -403,7 +403,7 @@ void YS__ENEMY__Init(u32 a0, u32 a1, u32 a2, u32 a3);
 
 void sys_table_set_arif(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194790: definition moved into src/anon/unit_00194790.cpp
 
-void func_00196608(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00196608: definition moved into src/anon/unit_00195d00.cpp
+void worldpoint_set_table(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00196608: definition moved into src/anon/unit_00195d00.cpp
 
 void sys_table_set_atkp(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0019fe80: definition moved into src/anon/unit_0019fb70.cpp
 
@@ -839,7 +839,7 @@ extern "C" u32 func_0019f060(u32, u32, u32, u32) asm("_ZN2YS6JUMPER7is_jumpEv");
 
 u32 get_data_1c7cc10(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a8b28: definition moved into src/anon/unit_001a8618.cpp
 
-u32 func_001a9130(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9130: definition moved into src/anon/unit_001a9130.cpp
+u32 ys_area_bgm_get(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9130: definition moved into src/anon/unit_001a9130.cpp
 
 u32 func_001ab800(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ab800: definition moved into src/anon/unit_001ab598.cpp
 

@@ -1611,8 +1611,8 @@ u32 func_001a1cc0(u32 a0, u32 a1, u32 a2) {
 
 // ---- 001a1d40 from src/anon/auto200_999.cpp
 namespace n001a1d40 {
-void func_001a1d40(u32 a0, f32 f12) asm("_Z13func_001a1d40jf");
-void func_001a1d40(u32 a0, f32 f12) {
+void YS__SHEET__set_mpdrive_time(u32 a0, f32 f12) asm("_Z27YS__SHEET__set_mpdrive_timejf");
+void YS__SHEET__set_mpdrive_time(u32 a0, f32 f12) {
     *(u32 *)&((YsSheet*)a0)->mp = 0;
     ((YsSheet*)a0)->mpdrive_time_max = f12;
     ((YsSheet*)a0)->mpdrive_time = f12;
@@ -1887,7 +1887,7 @@ s32 YS__SHEET__adjust_element_ability(s32 a0, s32 v, P22* p, Q22* q) {
 // ---- 001a2340 from src/anon/batch_w90.cpp
 namespace n001a2340 {
 s32 YS__PARTY__get_combo_num(u32) asm("YS__PARTY__get_combo_num");
-s32 func_00177bf8(u32) asm("func_00177bf8");
+s32 YS__PARTY__clamp_to_ability_max(u32) asm("YS__PARTY__clamp_to_ability_max");
 struct BonusSrc { u8 pad[472]; u32 flags; u8 pad2[58]; u16 r0; u16 r1; u16 r2; u8 pad3[64]; u32 h; };
 struct BonusMask { u8 pad[46]; u8 b0 : 1, b1 : 1, b2 : 1; };
 static inline bool Mask0(BonusMask* q) { return q->b0; }
@@ -1902,7 +1902,7 @@ s32 YS__SHEET__adjust_combo_damage(u32 unused, s32 dmg, BonusSrc* p, BonusMask* 
         dmg += (dmg * (s * YS__PARTY__get_combo_num(p->h)) + 99) / 100;
     } else if ((p->flags & 0x80) && Mask1(q)) {
         s32 s = p->r1;
-        dmg += (dmg * (s * func_00177bf8(p->h)) + 99) / 100;
+        dmg += (dmg * (s * YS__PARTY__clamp_to_ability_max(p->h)) + 99) / 100;
     } else if ((p->flags & 0x100) && Mask2(q)) {
         dmg += (dmg * p->r2 + 99) / 100;
     }

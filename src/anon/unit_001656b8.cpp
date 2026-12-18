@@ -111,8 +111,8 @@ void func_001656b8(void) {}
 
 // 001656c0 (from src/anon/tiny_more2.cpp)
 namespace n001656c0 {
-void func_001656c0(u32 a0,u32 a1,u32 a2,u32 a3) asm("func_001656c0");
-void func_001656c0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; *(u32*)((u32)a0 + (0)) = 0; *(u32*)((u32)a0 + (4)) = 0; *(u32*)((u32)a0 + (8)) = 0; }
+void clear_3words(u32 a0,u32 a1,u32 a2,u32 a3) asm("clear_3words");
+void clear_3words(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; *(u32*)((u32)a0 + (0)) = 0; *(u32*)((u32)a0 + (4)) = 0; *(u32*)((u32)a0 + (8)) = 0; }
 } // n001656c0
 
 // 001656d0 (from src/anon/batch_w58.cpp)
@@ -121,12 +121,12 @@ struct Nd12 { u32 f0; void* f4; u32 f8; Nd12* next; };
 struct L12 { Nd12* head; Nd12* tail; };
 extern L12 D_004f41c0 asm("D_004f41c0");
 extern union { u32 v; u8 c; } D_0034c7a4 asm("D_0034c7a4");
-void func_001656c0(Nd12*) asm("func_001656c0");
+void clear_3words(Nd12*) asm("clear_3words");
 void* func_001063c0(u32, u32) asm("func_001063c0");
 void dk__OctCollFile__setup(void*, u32, s32) asm("dk__OctCollFile__setup");
 void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) asm("dk__ObjOcc__setup");
 void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) {
-    func_001656c0(n);
+    clear_3words(n);
     n->f0 = a2;
     void* o = func_001063c0(224, D_0034c7a4.v);
     dk__OctCollFile__setup(o, a1, -1);

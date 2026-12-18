@@ -214,7 +214,7 @@ struct Rel168eEnt { u16 type; u16 flags; u32 pad; u32 ofs; u32 size; };
 struct Rel168eHdr { u32 pad; s32 count; u32 base; u32 pad2; Rel168eEnt e[1]; };
 void func_0011f3b8_x8152(u32) asm("kn__modelDestroy");
 void func_00131f40(u32) asm("func_00131f40");
-void func_00127da0(u32) asm("func_00127da0");
+void call_vtable_slot0(u32) asm("call_vtable_slot0");
 void SOUND__destroyVsbVoiceBank(u32) asm("SOUND__destroyVsbVoiceBank");
 /*TARGET 00168e30*/
 void bar_release(Rel168eHdr* h) asm("bar_release");
@@ -236,7 +236,7 @@ void bar_release(Rel168eHdr* h) {
             func_00131f40(p);
             break;
         case 9:
-            func_00127da0(p);
+            call_vtable_slot0(p);
             break;
         case 34:
             SOUND__destroyVsbVoiceBank(p);
@@ -297,8 +297,8 @@ u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00168fd8 (was src/anon/auto80_199_queue.cpp)
 namespace n00168fd8 {
 /*TARGET 00168fd8*/
-void func_00168fd8(u32 a0) asm("_Z13func_00168fd8j");
-void func_00168fd8(u32 a0) {
+void ys_area_init_clear_work(u32 a0) asm("_Z23ys_area_init_clear_workj");
+void ys_area_init_clear_work(u32 a0) {
     ys_trap_idset_groups_init();
     sys_table_vtbl_reset_slots();
     YS__WORLDWORK__Clear();  // to_2fd310_block
@@ -325,7 +325,7 @@ extern u32 D_004f6280 asm("D_004f6280");
 void YS__FILE__Init(u32) asm("YS__FILE__Init");
 s32 func_001688b8(void) asm("func_001688b8");
 void func_00102448(u32, s32) asm("func_00102448");
-void func_00168fd8(u32) asm("func_00168fd8");
+void ys_area_init_clear_work(u32) asm("ys_area_init_clear_work");
 void func_0016f7b0(void) asm("func_0016f7b0");
 void YS__AREADATA__Init(Area169*) asm("YS__AREADATA__Init");
 void func_00170320(s32) asm("func_00170320");
@@ -348,7 +348,7 @@ void YS__AreaInit(u32 a) {
     if (ar->id != D_004f6280) {
         YS__FILE__Init(ar->id);
         while (func_001688b8()) func_00102448(a, 0);
-        func_00168fd8(ar->id);
+        ys_area_init_clear_work(ar->id);
         D_004f6280 = ar->id;
     }
     func_0016f7b0();

@@ -3050,7 +3050,7 @@ void sa__EVENT__set_chara(C227e30*, void*) asm("sa__EVENT__set_chara");
 void sa__EVENT__seq_event_end_frame(C227e30*) asm("sa__EVENT__seq_event_end_frame");
 void func_0022d358(void*) asm("func_0022d358");
 void sa__EVENT__system_start(C227e30*, void*) asm("sa__EVENT__system_start");
-void func_00231928(C227e30*) asm("func_00231928");
+void sa_event_register_cmd(C227e30*) asm("sa_event_register_cmd");
 void func_00230838_x9340(C227e30*) asm("event_spline_list_add");
 void func_00230878_x9341(C227e30*) asm("sa__EVENT__set_spline_point_data_set");
 void event_audio_list_request(C227e30*) asm("event_audio_list_request");
@@ -3089,7 +3089,7 @@ void sa__EVENT__event_file(void* th) {
             case 8: sa__EVENT__seq_event_end_frame(c); break;
             case 15: func_0022d358(th); break;
             case 16: sa__EVENT__system_start(c, th); break;
-            case 19: func_00231928(c); D_0035de55 = 1; break;
+            case 19: sa_event_register_cmd(c); D_0035de55 = 1; break;
             case 29: func_00230838_x9340(c); break;
             case 30: func_00230878_x9341(c); break;
             case 35: event_audio_list_request(c); break;

@@ -65,7 +65,7 @@ void sound_request_iop_voice_transfer(u32, u32, u32, u32, u32);
 s32 func_002ba200(void);
 void YS__FILE__ReadBack(void*, u32, u32, u32);
 s32 YS__CACHE_BUFF__IsFlushing(void);
-u16* func_001a9130(void);
+u16* ys_area_bgm_get(void);
 void dk__BGSE__terminate(void);
 void dk__BGSE__playBackGroundSe(void);
 }
@@ -210,7 +210,7 @@ void dk__BGM__typeHold(Pair36fd0*);
 void dk__BGM__typeChange(Pair36fd0*);
 
 void dk__BGM__areaInit(void) {
-    Half36fd0* v = (Half36fd0*)func_001a9130();
+    Half36fd0* v = (Half36fd0*)ys_area_bgm_get();
     union { u32 w[2]; u16 h; } s;
     Flag36fd0* f;
     s32 i;

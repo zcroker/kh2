@@ -1181,7 +1181,7 @@ Vec4* YS__OBJ__get_bone_pos(Vec4* out, f32 s, u32 a, u32 b) {
 
 // 0016b518 (was src/anon/batch_w13.cpp)
 namespace n0016b518 {
-u8 func_00176db0(void*, u32) asm("func_00176db0");
+u8 YS__PARTY__get_bone_matrix_weapon(void*, u32) asm("YS__PARTY__get_bone_matrix_weapon");
 u8 func_0016b558(void*, u32) asm("func_0016b558");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 0016b518*/
@@ -1192,7 +1192,7 @@ u8 YS__OBJ__get_bone_matrix_weapon(u8* p, u32 a1, u32 a2) asm("YS__OBJ__get_bone
 
 u8 YS__OBJ__get_bone_matrix_weapon(u8* p, u32 a1, u32 a2) {
     if (((U169Obj*)p)->flags_588 & 4) {
-        return func_00176db0(p, a1);
+        return YS__PARTY__get_bone_matrix_weapon(p, a1);
     }
     return func_0016b558(p, a2);
 }

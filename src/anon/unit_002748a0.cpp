@@ -1486,8 +1486,8 @@ void* Tz_Jiminy_GetMenuInfo() {
 namespace n00276578 {
 extern u32 jiminy_menu_info asm("jiminy_menu_info");
 /*TARGET 00276578*/
-void func_00276578(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00276578jjjj");
-void func_00276578(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p = jiminy_menu_info; ((TzJmMenuInfo*)p)->field_0 = (u8)a0; }
+void jiminy_menu_info_set_field0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z27jiminy_menu_info_set_field0jjjj");
+void jiminy_menu_info_set_field0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p = jiminy_menu_info; ((TzJmMenuInfo*)p)->field_0 = (u8)a0; }
 }  // namespace n00276578
 
 // 00276588 (was src/tozawa/cmenu_jiminy.cpp)

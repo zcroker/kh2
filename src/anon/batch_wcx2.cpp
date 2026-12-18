@@ -52,7 +52,7 @@ s32 YS__PARTYATTACK__is_active(u8*, u8*);
 void YS__PARTY__partyattack(u8*, u8*, u32);
 // 00176868: moved to src/yasui/libys/party.cpp
 
-s32 func_00179c80(u8*);
+s32 YS__PLAYER__is_lkdash_motion(u8*);
 void func_001dc818(u32);
 u32* func_0015ef28(void);
 s32 func_001de2e0(u32*, u64);
@@ -272,7 +272,7 @@ extern u8 D_004193c0[];
 s32 func_00242ea8(void);
 s32 func_0014a1f0(void);
 s32 func_00242c70(void);
-s32 func_00194a08(void);
+s32 ys_areainfo_current_byte52(void);
 u32 func_00105ee8(u32);
 void sprintf(char*, const char*, ...);
 void strlen(char*);  // strlen
@@ -3262,7 +3262,7 @@ struct Rel168eEnt { u16 type; u16 flags; u32 pad; u32 ofs; u32 size; };
 struct Rel168eHdr { u32 pad; s32 count; u32 base; u32 pad2; Rel168eEnt e[1]; };
 void func_0011f3b8_x8152(u32) asm("kn__modelDestroy");
 void func_00131f40(u32);
-void func_00127da0(u32);
+void call_vtable_slot0(u32);
 void SOUND__destroyVsbVoiceBank(u32);
 void bar_release(Rel168eHdr* h);  // 0x00168e30: definition moved into src/anon/unit_00168aa0.cpp
 
@@ -3555,7 +3555,7 @@ s32 func_0028b040_x9020(s32) asm("func_0028b040");
 void Tz__CmCustom__ChangeCustomInfo();
 void Tz__CmCustom__ChageMpDrive();
 void Tz__CmCustom__ChangeAutoReplenishment();
-void func_00273c40(s32);
+void cmcustom_cycle_selected(s32);
 void Tz__CmCustom__ChageAbility(s32);
 void func_00270c70(s32);
 void cmcustom_change_selected();  // 0x00273530: definition moved into src/anon/unit_00271e08.cpp
@@ -3678,7 +3678,7 @@ void sa__EVENT__set_chara(C227e30*, void*);
 void sa__EVENT__seq_event_end_frame(C227e30*);
 void func_0022d358(void*);
 void sa__EVENT__system_start(C227e30*, void*);
-void func_00231928(C227e30*);
+void sa_event_register_cmd(C227e30*);
 void func_00230838_x9340(C227e30*) asm("event_spline_list_add");
 void func_00230878_x9341(C227e30*) asm("sa__EVENT__set_spline_point_data_set");
 void event_audio_list_request(C227e30*);

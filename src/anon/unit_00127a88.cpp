@@ -165,11 +165,11 @@ namespace n00127da0 {
 // 0x0011a918: definition moved into src/anon/unit_0011a660.cpp
 
 // Virtual call: slot 0.
-void func_00127da0(void** o) asm("func_00127da0");
+void call_vtable_slot0(void** o) asm("call_vtable_slot0");
 // 0x0011a918: definition moved into src/anon/unit_0011a660.cpp
 
 // Virtual call: slot 0.
-void func_00127da0(void** o) {
+void call_vtable_slot0(void** o) {
     (*(void (**)(void*))*o)(o);
 }
 }  // namespace n00127da0

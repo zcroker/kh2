@@ -85,7 +85,7 @@ u32 func_001883d8(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 func_00189108(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00189108: definition moved into src/anon/unit_00188848.cpp
 
-u32 func_00194a08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194a08: definition moved into src/anon/unit_00194790.cpp
+u32 ys_areainfo_current_byte52(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194a08: definition moved into src/anon/unit_00194790.cpp
 
 u32 idset256_contains(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00195530: definition moved into src/anon/unit_00194790.cpp
 

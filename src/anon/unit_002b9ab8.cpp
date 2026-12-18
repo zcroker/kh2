@@ -37,7 +37,7 @@ void SOUND__bgmStop(s32) asm("SOUND__bgmStop");
 void func_002ba390(void) asm("func_002ba390");
 void SE_BANK__setFieldMode(u8*) asm("SE_BANK__setFieldMode");
 void SE_BANK__clearField(u8*) asm("SE_BANK__clearField");
-void func_002b9b78(void) asm("func_002b9b78");
+void se_bank_reset_slots_2_3(void) asm("se_bank_reset_slots_2_3");
 void sound_global_pair_clear(void) asm("sound_global_pair_clear");
 void u_tail0_002b9ad0(void) asm("_Z16u_tail0_002b9ad0v");
 /*TARGET 002b9ad0*/
@@ -52,7 +52,7 @@ void u_tail0_002b9ad0(void)
     func_002ba390();
     SE_BANK__setFieldMode(se_bank_table);
     SE_BANK__clearField(se_bank_table);
-    func_002b9b78();
+    se_bank_reset_slots_2_3();
     sound_global_pair_clear();
     D_003616e0 = 0;
     u32* w = D_01e2a400;
@@ -75,9 +75,9 @@ void find_entry12_set_field(void*, s32, s32) asm("find_entry12_set_field");
 void find_entry12_set_flag(void*, s32) asm("find_entry12_set_flag");
 /*TARGET 002b9b78*/
 // find_entry12_set_flag
-void func_002b9b78(void) asm("func_002b9b78");
+void se_bank_reset_slots_2_3(void) asm("se_bank_reset_slots_2_3");
 // find_entry12_set_flag
-void func_002b9b78(void) {
+void se_bank_reset_slots_2_3(void) {
     void* o = &se_bank_table;
     find_entry12_set_field(o, 2, 0);  // find_entry12_set_field
     find_entry12_set_flag(o, 2);  // find_entry12_set_flag
@@ -216,7 +216,7 @@ namespace n002b9e80 {
 void ssl_cmd50(u32) asm("ssl_cmd50");
 void SE_BANK__setFieldMode(void*) asm("SE_BANK__setFieldMode");
 void SE_BANK__clearField(void*) asm("SE_BANK__clearField");
-void func_002b9b78(void) asm("func_002b9b78");
+void se_bank_reset_slots_2_3(void) asm("se_bank_reset_slots_2_3");
 void func_002ba390(void) asm("func_002ba390");
 void SOUND__worldInit(void) asm("SOUND__worldInit");
 extern u8 se_bank_table[] asm("se_bank_table");
@@ -230,7 +230,7 @@ void SOUND__fieldInit(void) {
     ssl_cmd50(0);
     SE_BANK__setFieldMode(se_bank_table);
     SE_BANK__clearField(se_bank_table);
-    func_002b9b78();
+    se_bank_reset_slots_2_3();
     func_002ba390();
     SOUND__worldInit();
 }
@@ -302,7 +302,7 @@ namespace n002b9fb0 {
 void ssl_cmd50(s32) asm("ssl_cmd50");
 void func_002bced8(void*) asm("func_002bced8");
 void SE_BANK__clearGumi(void*) asm("SE_BANK__clearGumi");
-void func_002b9b78(void) asm("func_002b9b78");
+void se_bank_reset_slots_2_3(void) asm("se_bank_reset_slots_2_3");
 void func_002ba390(void) asm("func_002ba390");
 void func_002bc798(void) asm("func_002bc798");
 void SOUND__popState10(void) asm("SOUND__popState10");
@@ -317,7 +317,7 @@ void SOUND__gumiInit(void) {
     ssl_cmd50(1);
     func_002bced8(se_bank_table);
     SE_BANK__clearGumi(se_bank_table);
-    func_002b9b78();
+    se_bank_reset_slots_2_3();
     func_002ba390();
     func_002bc798();
     SOUND__popState10();

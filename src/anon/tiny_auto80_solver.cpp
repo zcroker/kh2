@@ -459,7 +459,7 @@ u32 get_data_1c7cc10(u32, u32, u32, u32, u32, u32, u32, u32);  // get_data_1c7cc
 u32 func_001a8b38(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001a8b68(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__MEMBER__PartToMemberPart(u32, u32, u32, u32, u32, u32, u32, u32);  // arg_map_0_1_2
-u32 func_001a9110(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 ys_area_bgm_set(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__OBJDATA___set(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001a9350(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 get_flag_bit0(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -838,7 +838,7 @@ u32 ssl_get_iop_buffer(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 ssl_pcm_stop(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 voice_stream_reset(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 voice_stream_setup(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_002b9b78(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 se_bank_reset_slots_2_3(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 SOUND__worldInit(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_002ba2e8(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sound_se_fade_bank2(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -5984,7 +5984,7 @@ u32 duplicate_unplaced_00194930(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r14 = (u32)(r14 << 2);
     r4 = (u32)(r2 + r14);
     r4 = (u32)((s32)r4 + (16));
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001a9110)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))ys_area_bgm_set)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_00195700(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -6047,7 +6047,7 @@ void duplicate_unplaced_001963c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 void worldpoint_clear_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001963f8: definition moved into src/anon/unit_00195d00.cpp
 
-void func_00196670(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00196670: definition moved into src/anon/unit_00195d00.cpp
+void save_data_set_area_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00196670: definition moved into src/anon/unit_00195d00.cpp
 
 void clear_table_entry_u16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00196698: definition moved into src/anon/unit_00195d00.cpp
 
@@ -12169,7 +12169,7 @@ u32 duplicate_unplaced_002b9e80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))SE_BANK__setFieldMode)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))SE_BANK__clearField)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r2 = ((u32(*)())func_002b9b78)();
+    r2 = ((u32(*)())se_bank_reset_slots_2_3)();
     r2 = ((u32(*)())func_002ba390)();
     return ((u32(*)())SOUND__worldInit)();
 }

@@ -87,14 +87,14 @@ u64 dk__Tim2__loadImage(void*, s32, s32) asm("dk__Tim2__loadImage");
 W1646Vec YS__OBJ__get_dir(void*) asm("YS__OBJ__get_dir");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 W1646Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-s32 func_00191c88(void) asm("func_00191c88");
+s32 YS__STATUS__is_radar_off(void) asm("YS__STATUS__is_radar_off");
 s32 YS__AREAINFO__IsShowNavimap(void) asm("YS__AREAINFO__IsShowNavimap");
 s32 func_00242ae8(void) asm("func_00242ae8");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 void dk__Radar__draw(W1646Hud* o) asm("dk__Radar__draw");
 void dk__Radar__draw(W1646Hud* o) {
     if (!o->enabled) return;
-    if (func_00191c88()) return;
+    if (YS__STATUS__is_radar_off()) return;
     void* pl = func_0016b0d0();
     if (!pl) return;
     if (!func_00242ae8()) return;

@@ -23,7 +23,7 @@
 namespace n001a9110 {
 struct U4 { u8 b[4]; };
 extern U4 D_01c6cc48 asm("D_01c6cc48");
-void func_001a9110(U4* p) asm("func_001a9110");
-void func_001a9110(U4* p) { D_01c6cc48 = *p; }
+void ys_area_bgm_set(U4* p) asm("ys_area_bgm_set");
+void ys_area_bgm_set(U4* p) { D_01c6cc48 = *p; }
 } // n001a9110
 

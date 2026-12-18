@@ -572,13 +572,13 @@ void EVENT_ControlOn() {
 
 // ---- 001977a0 from src/anon/tiny_auto80_queue.cpp
 namespace n001977a0 {
-u32 func_001977d8(...) asm("func_001977d8");
+u32 ys_event_current_flag1_set(...) asm("ys_event_current_flag1_set");
 u32 YS__EVENT__CanStart(...) asm("YS__EVENT__CanStart");
 u32 YS__EVENT__IsExecPreEvent(...) asm("YS__EVENT__IsExecPreEvent");
 u32 YS__EVENT__IsExecPreEvent(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__EVENT__IsExecPreEvent");
 u32 YS__EVENT__IsExecPreEvent(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r2 = ((u32(*)())func_001977d8)();
+    r2 = ((u32(*)())ys_event_current_flag1_set)();
     r15 = 0u;
     if (r2 == 0u) {
         r2 = ((u32(*)())YS__EVENT__CanStart)();
@@ -592,8 +592,8 @@ u32 YS__EVENT__IsExecPreEvent(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 // ---- 001977d8 from src/anon/auto200_999.cpp
 namespace n001977d8 {
 extern u32 ys_event_current asm("ys_event_current");
-u32 func_001977d8() asm("_Z13func_001977d8v");
-u32 func_001977d8() {
+u32 ys_event_current_flag1_set() asm("_Z26ys_event_current_flag1_setv");
+u32 ys_event_current_flag1_set() {
     u32 p = ys_event_current;
     u32 ret = 0;
     if (p != 0) {

@@ -568,7 +568,7 @@ struct Sub_w1568 { u16 a; u16 type; };
 struct Ctx_w1568 { u8 pad[0x6c]; Sub_w1568* sub; };
 extern u8 area_current asm("area_current");
 s32 func_001917b0(void) asm("func_001917b0");
-s32 func_00196768(u8, u8) asm("func_00196768");
+s32 worldpoint_lookup_state(u8, u8) asm("worldpoint_lookup_state");
 void unit_group_map_jump(Obj_w1568_9a*, Key_w1568*, s32) asm("unit_group_map_jump");
 s32 YS__UNIT_GROUP__jump_area(Obj_w1568_9a*, Key_w1568*, Sub_w1568*, s32, s32) asm("YS__UNIT_GROUP__jump_area");
 s32 YS__ZONE__check_jump_kind(Ctx_w1568*, u8) asm("YS__ZONE__check_jump_kind");
@@ -588,7 +588,7 @@ s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c)
     default: k.a = area_current; k.b = info->kind; break;
     }
     k.c = info->sub;
-    s32 r = func_00196768(k.a, k.b);
+    s32 r = worldpoint_lookup_state(k.a, k.b);
     switch (c->sub->type) {
     case 0: {
         u8 bb = p->b0;

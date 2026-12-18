@@ -456,7 +456,7 @@ void worldmap__Obj__ctor(u8* p, u32 a, u32 b) {
 // ---- 002be800 from src/anon/batch_w98.cpp
 namespace n002be800 {
 u8* func_001050d8(u32) asm("func_001050d8");
-void func_002bf468(u8*, u8*, u32, f32) asm("func_002bf468");
+void worldmap__Symbol__ctor(u8*, u8*, u32, f32) asm("worldmap__Symbol__ctor");
 void worldmap__Gumi__ctor(u8*, u8*, u32, f32) asm("worldmap__Gumi__ctor");
 void dk__WM_EXIT__WM_EXIT(u8*, u8*, u32, f32) asm("dk__WM_EXIT__WM_EXIT");
 u8* func_002c5ed8(u8*, u32, f32) asm("func_002c5ed8");
@@ -466,7 +466,7 @@ u8* worldmap__Obj__appear(u8* d, u32 a, f32 f) {
     case 0:
         {
             u8* p = func_001050d8(2832);
-            func_002bf468(p, d, a, f);
+            worldmap__Symbol__ctor(p, d, a, f);
             return p;
         }
     case 1:

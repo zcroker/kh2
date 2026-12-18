@@ -28,7 +28,7 @@ u8* func_00257770(void) asm("func_00257770");
 s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_00257070(s32) asm("func_00257070");
 void cmcustom_get_type_table(s32, s8**, s32*) asm("cmcustom_get_type_table");
-s32 func_00272c20(s32) asm("func_00272c20");
+s32 cmcustom_index_to_type(s32) asm("cmcustom_index_to_type");
 void memset(void*, s32, s32) asm("memset");
 u8* func_00273140(s32) asm("func_00273140");
 void Tz__CmCustom__MakeItemMess(s32, u8*, s32, s32, s32) asm("Tz__CmCustom__MakeItemMess");
@@ -62,7 +62,7 @@ void ttarget0_002713c8() {
     else flag = func_00257070(25);
     cmcustom_get_type_table(flag, &D_01e21ed0, &count);
     for (i = 0; i < count; i++) {
-        arr[i] = func_00272c20(D_01e21ed0[i]);
+        arr[i] = cmcustom_index_to_type(D_01e21ed0[i]);
     }
     j = 0;
     memset(base + 0xae10, 0, 0x300);

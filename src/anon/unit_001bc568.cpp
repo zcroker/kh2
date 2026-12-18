@@ -136,7 +136,7 @@ Data1c* YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 void YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 Src1c* func_001bd570(Owner1c*, s32) asm("func_001bd570");
 void YS__COMMAND_SLOT__set(Ent1c*, Data1c*, void*, void*, u32) asm("YS__COMMAND_SLOT__set");
-s32 func_001bc948(Slot1c*) asm("func_001bc948");
+s32 ys_command_list_any_low(Slot1c*) asm("ys_command_list_any_low");
 Ent1c* YS__COMMAND_MENU__add(Mgr1c* o, u32 id, void* body, u32 b) asm("YS__COMMAND_MENU__add");
 Ent1c* YS__COMMAND_MENU__add(Mgr1c* o, u32 id, void* body, u32 b)
 {
@@ -160,7 +160,7 @@ Ent1c* YS__COMMAND_MENU__add(Mgr1c* o, u32 id, void* body, u32 b)
     if (v >= 0 && v != 4) {
         Slot1c* x = (Slot1c*)((u8*)o->owner + v * 116 + 36);
         if (x->busy == 0) o->ent[o->n].state = 5;
-        else if (!func_001bc948(x)) o->ent[o->n].state = 1;
+        else if (!ys_command_list_any_low(x)) o->ent[o->n].state = 1;
     }
     return &o->ent[o->n++];
 }
@@ -171,8 +171,8 @@ namespace n001bc948 {
 struct E1bc { u8 pad[5]; u8 type; u8 pad2[6]; };
 struct S1bc { u8 pad[8]; s32 n; E1bc e[1]; };
 static inline bool isLow(E1bc* e) { return e->type < 4; }
-s32 func_001bc948(S1bc* s) asm("func_001bc948");
-s32 func_001bc948(S1bc* s) {
+s32 ys_command_list_any_low(S1bc* s) asm("ys_command_list_any_low");
+s32 ys_command_list_any_low(S1bc* s) {
     for (s32 i = 0; i < s->n; i++) {
         if (isLow(&s->e[i])) return 1;
     }

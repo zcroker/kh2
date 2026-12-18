@@ -1212,7 +1212,7 @@ void SOUND__bgmStop(s32);
 void func_002ba390(void);
 void SE_BANK__setFieldMode(u8*);
 void SE_BANK__clearField(u8*);
-void func_002b9b78(void);
+void se_bank_reset_slots_2_3(void);
 void sound_global_pair_clear(void);
 void u_tail0_002b9ad0(void) asm("_Z16u_tail0_002b9ad0v");
 void u_tail0_002b9ad0(void);  // 0x002b9ad0: definition moved into src/anon/unit_002b9ab8.cpp

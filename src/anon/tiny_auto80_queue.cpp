@@ -1271,7 +1271,7 @@ extern u8 D_00350338;
 
 void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001969c0: definition moved into src/anon/unit_00195d00.cpp
 
-extern "C" u32 func_001977d8(...);
+extern "C" u32 ys_event_current_flag1_set(...);
 extern "C" u32 YS__EVENT__CanStart(...);
 
 u32 YS__EVENT__IsExecPreEvent(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001977a0: definition moved into src/anon/unit_00195d00.cpp
@@ -2482,7 +2482,7 @@ extern u8 D_00374d30;
 
 
 extern "C" u32 ssl_cmd50(...);
-extern "C" u32 func_002b9b78(...);
+extern "C" u32 se_bank_reset_slots_2_3(...);
 extern "C" u32 SOUND__worldInit(...);
 extern "C" u32 func_002ba390(...);
 extern "C" u32 SE_BANK__setFieldMode(...);
@@ -2498,7 +2498,7 @@ u32 duplicate_unplaced_002b9e80(u32 a0) {
     r2 = ((u32(*)(u32))SE_BANK__setFieldMode)(r4);
     r4 = r16;
     r2 = ((u32(*)(u32))SE_BANK__clearField)(r4);
-    r2 = ((u32(*)())func_002b9b78)();
+    r2 = ((u32(*)())se_bank_reset_slots_2_3)();
     r2 = ((u32(*)())func_002ba390)();
     return ((u32(*)())SOUND__worldInit)();
 }
@@ -9311,7 +9311,7 @@ extern "C" u32 func_0016cce8(...);
 // 00186fd8: moved to src/anon/unit_00185d10.cpp
 void YS__BTLOBJ___OVR_exec_reflect_bg(u32 a0, u32 a1);
 
-void func_001a1d40(u32, f32);
+void YS__SHEET__set_mpdrive_time(u32, f32);
 
 
 extern "C" u32 YS__OBJ___OVR_pre_exec(...);
@@ -12396,7 +12396,7 @@ void YS__DARKNESS__Init();  // 0x001c8e90: definition moved into src/anon/unit_0
 void* func_0016a070(f32);
 void func_001c9780(f32 f12);  // 0x001c9780: definition moved into src/yasui/libys/sacrifice.cpp
 
-f32 func_001ca8e0(u32 a0);  // 0x001ca8e0: definition moved into src/anon/unit_001ca8e0.cpp
+f32 YS__PRIZE_PO__table_field4(u32 a0);  // 0x001ca8e0: definition moved into src/anon/unit_001ca8e0.cpp
 
 void YS__PRIZEEFFECT_PO__set_get_param(f32 a0, f32 a1);  // 0x001ca8f8: definition moved into src/anon/unit_001ca8e0.cpp
 

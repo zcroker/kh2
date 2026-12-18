@@ -29,7 +29,7 @@ struct YsBtlCtl {
 // SHEET::mpdrive also reads a word at this+0x48c, past the end of a sheet (0x268 bytes); kept as a local view.
 struct YsSheetMpdrive {
     u8 pad_0x0[0x48c];
-    u32 field_48c;         // 0x48c passed to func_001a1d40
+    u32 field_48c;         // 0x48c passed to YS__SHEET__set_mpdrive_time
 };
 YS_BTL_CHECK(YsSheetMpdrive, field_48c, 0x48c);
 

@@ -1420,7 +1420,7 @@ namespace q39 {
 extern void (*yi_mcard_command_table[])(void);
 typedef s32 (*VFn2)(void*, s32);
 
-s32 func_00179c80(u8* p) {
+s32 YS__PLAYER__is_lkdash_motion(u8* p) {
     s32 r = 0;
     if (YS_PLAYER(p)->kind == 7) {
         s32 x = YS_PLAYER(p)->motion_id;
@@ -1444,7 +1444,7 @@ struct HeapE;
 void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
 void YS__OBJ__get_dir(Vec4*, u8*) asm("YS__OBJ__get_dir");
 typedef s32 (*Fn5)(void*, void*, u32, void*, u32, u32, u8, u32);
-s32 func_00179c80(u8*) asm("func_00179c80");
+s32 YS__PLAYER__is_lkdash_motion(u8*) asm("YS__PLAYER__is_lkdash_motion");
 void func_001dc818(u32) asm("func_001dc818");
 u32* func_0015ef28(void) asm("func_0015ef28");
 s32 func_001de2e0(u32*, u64) asm("func_001de2e0");
@@ -1456,7 +1456,7 @@ void YS__MATH__VectorToAngle(Vec4*, Vec4*) asm("YS__MATH__VectorToAngle");
 
 void YS__PLAYER__exec_lkdash_effect(u8* p)
 {
-    if (func_00179c80(p)) {
+    if (YS__PLAYER__is_lkdash_motion(p)) {
         u32 h = YS_PLAYER(p)->lkdash_effect;
         if (!h) {
             u32* o = func_0015ef28();

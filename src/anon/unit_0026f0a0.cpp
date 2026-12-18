@@ -352,7 +352,7 @@ void cmtutorial_start(s32, s32) asm("cmtutorial_start");
 void func_002713c8(void) asm("func_002713c8");
 void Tz__CmCustom__ChageMpDrive(void) asm("Tz__CmCustom__ChageMpDrive");
 void Tz__CmCustom__ChageAbility(s32) asm("Tz__CmCustom__ChageAbility");
-void func_00273c40(s32) asm("func_00273c40");
+void cmcustom_cycle_selected(s32) asm("cmcustom_cycle_selected");
 s32 Tz__CmCustom__isTakeOff(void) asm("Tz__CmCustom__isTakeOff");
 void Tz__CmCustom__SetupAutoConfirm(void) asm("Tz__CmCustom__SetupAutoConfirm");
 void Tz__CmCustom__ChangeAutoReplenishment(void) asm("Tz__CmCustom__ChangeAutoReplenishment");
@@ -449,7 +449,7 @@ void Tz__CmCustom__CtrlCustomList(void)
                 }
                 break;
             case 3:
-                func_00273c40(-1);
+                cmcustom_cycle_selected(-1);
                 break;
             case 4:
                 Tz__CmCustom__ChageAbility(-1);

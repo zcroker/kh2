@@ -1134,7 +1134,7 @@ void voice_part(void* self, int n) {
 namespace p31 {
 u32 func_0016b558(u32, u32, u32, u32) asm("func_0016b558");
 
-u32 func_00176db0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PARTY__get_bone_matrix_weapon(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r4 = (u32)YS_PARTY(r4)->field_af8[r5];
     r5 = r6;
@@ -1995,7 +1995,7 @@ struct Lim177 { u8 pad[45]; s8 max; };
 struct Obj177 { u8 pad[2820]; u8 n; };
 Lim177* func_00177860(Obj177*) asm("func_00177860");
 
-s32 func_00177bf8(Obj177* p) {
+s32 YS__PARTY__clamp_to_ability_max(Obj177* p) {
     if (p->n < func_00177860(p)->max) return p->n;
     return func_00177860(p)->max;
 }

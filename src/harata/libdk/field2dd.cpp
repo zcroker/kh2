@@ -44,7 +44,7 @@ void dk__COMMAND_DRAW__leaveAll(void);
 s32 func_00242ea8(void);
 s32 func_0014a1f0(void);
 s32 func_00242c70(void) asm("_ZN2Tz6Config12isCommandKH2Ev");
-s32 func_00194a08(void);
+s32 ys_areainfo_current_byte52(void);
 u32 func_00105ee8(u32);
 void sprintf(char*, const char*, ...);  // sprintf
 void strlen(char*);  // strlen
@@ -104,7 +104,7 @@ s32 dk__Field2DD__readCommand(void) {
         sprintf(D_003b8ba0, "field2d/%s/zz0command.2dd", D_0033caf4);
     } else {
         u32 room = area_current;
-        s32 n = func_00194a08();
+        s32 n = ys_areainfo_current_byte52();
         if (room == D_00347fec && n == D_00347ff0) return 0;
         D_00347ff0 = n;
         D_00347fec = room;

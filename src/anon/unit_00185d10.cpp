@@ -1586,14 +1586,14 @@ s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) {
 namespace YS {
 class SHEET { public: void mpdrive(f32 ratio); };
 }
-extern "C" void func_001a1d40(u32, f32);
+extern "C" void YS__SHEET__set_mpdrive_time(u32, f32);
 void YS::SHEET::mpdrive(f32 ratio) {
     f32 f0 = ratio;
     u32 t7 = (u32)YS_SHEET(this)->field_12c;
     f32 f12 = ((YsSheetSub12c*)t7)->field_1c;
     u32 a0 = ((YsSheetMpdrive*)this)->field_48c;
     f12 = (f32)(f12 * f0);
-    func_001a1d40(a0, f12);
+    YS__SHEET__set_mpdrive_time(a0, f12);
 }
 // 187750
 namespace src15 {

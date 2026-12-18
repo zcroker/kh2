@@ -35,7 +35,7 @@ extern s8 D_0036c628[8] asm("D_0036c628");
 void* YS__DATABUFF__ReadBar(void*) asm("YS__DATABUFF__ReadBar");
 Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");  // entry_array_find_nth
 Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");  // find_entry16_by_half_word
-void func_00196608(u32) asm("func_00196608");
+void worldpoint_set_table(u32) asm("worldpoint_set_table");
 void progress_table_set_wldf(u32) asm("progress_table_set_wldf");
 void progress_table_set_epsd(u32) asm("progress_table_set_epsd");
 void progress_table_set_wlds(u32) asm("progress_table_set_wlds");
@@ -55,7 +55,7 @@ void YS__PROGRESS__Read(void)
         if (!r) D_0034ec70[i] = 0;
         else D_0034ec70[i] = r->data;
     }
-    func_00196608(bar_find_named(h, 2, TAG(D_0036c600), 0)->data);
+    worldpoint_set_table(bar_find_named(h, 2, TAG(D_0036c600), 0)->data);
     progress_table_set_wldf(bar_find_named(h, 2, TAG(D_0036c608), 0)->data);
     progress_table_set_epsd(bar_find_named(h, 2, TAG(D_0036c610), 0)->data);
     progress_table_set_wlds(bar_find_named(h, 2, TAG(D_0036c618), 0)->data);
@@ -92,10 +92,10 @@ void W3721_SetFlag(s32) asm("_ZN2YS8PROGRESS7SetFlagEi");
 void W3721_MenuFlagReset(s32) asm("_ZN2YS8MENUFLAG5ResetEi");
 void W3721_ColosseumCheck(void) asm("_ZN2YS12HE_COLOSSEUM5CheckEv");
 void area_ids_merge(W3721WorldEnt*, u16*) asm("area_ids_merge");
-void func_00196670(u32, u32, u32) asm("func_00196670");
+void save_data_set_area_pair(u32, u32, u32) asm("save_data_set_area_pair");
 void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
-void func_001966b0(u32) asm("func_001966b0");
-void func_00196710(u32) asm("func_00196710");
+void worldpoint_entry_mark_unset(u32) asm("worldpoint_entry_mark_unset");
+void worldpoint_entry_clear(u32) asm("worldpoint_entry_clear");
 void func_001a9140(s32, u32) asm("func_001a9140");
 void progress_clear_flag(u32) asm("progress_clear_flag");
 void YS__MENUFLAG__Set(u32) asm("YS__MENUFLAG__Set");
@@ -128,16 +128,16 @@ void W3721_SetFlag(s32 flag) {
                 area_ids_merge(&D_0032bb40[world][a[i * 4]], &a[i * 4 + 1]);
             break;
         case 2:
-            func_00196670(a[0], a[1], a[2]);
+            save_data_set_area_pair(a[0], a[1], a[2]);
             break;
         case 3:
             clear_table_entry_u16(a[0]);
             break;
         case 4:
-            func_001966b0(a[0]);
+            worldpoint_entry_mark_unset(a[0]);
             break;
         case 5:
-            func_00196710(a[0]);
+            worldpoint_entry_clear(a[0]);
             break;
         case 6:
             func_001a9140(world, a[0]);

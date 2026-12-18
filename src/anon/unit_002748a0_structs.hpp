@@ -36,7 +36,7 @@ typedef char check_TzJmMenu_size[(sizeof(TzJmMenu) == 0x110a0) ? 1 : -1];
 
 // Menu info jiminy_menu_info (Tz::Jiminy::GetMenuInfo).
 struct TzJmMenuInfo {
-    u8 field_0;             // 0x0, set by func_00276578
+    u8 field_0;             // 0x0, set by jiminy_menu_info_set_field0
     u8 cover;               // 0x1, Tz::Jiminy::SetCover
 };
 

@@ -372,7 +372,7 @@ struct S196430 {
     S196430() { u16 m = 0xffff; a = m; b = m; c = m; d = m; e = m; f = m; }
 };
 S196430 YS__WORLDPOINT__GetArea(u32) asm("YS__WORLDPOINT__GetArea");
-s32 func_00196768(u8, u8) asm("func_00196768");
+s32 worldpoint_lookup_state(u8, u8) asm("worldpoint_lookup_state");
 extern u32 D_0032da20[] asm("D_0032da20");
 s32 worldpoint_get_state(u32 x) asm("worldpoint_get_state");
 s32 worldpoint_get_state(u32 x) {
@@ -380,7 +380,7 @@ s32 worldpoint_get_state(u32 x) {
     s32 r = 0;
     if (D_0032da20[x >> 5] & (1 << (x & 0x1f))) {
         s = YS__WORLDPOINT__GetArea(x);
-        r = func_00196768(s.a, s.b) == 0 ? 1 : 2;
+        r = worldpoint_lookup_state(s.a, s.b) == 0 ? 1 : 2;
     }
     return r;
 }
@@ -428,8 +428,8 @@ void YS__WORLDPOINT__ProgressCallback(s32 id) {
 // ---- 00196608 from src/anon/tiny.cpp
 namespace n00196608 {
 extern u32 D_01c61b08 asm("D_01c61b08");
-void func_00196608(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00196608jjjj");
-void func_00196608(u32 a0, u32 a1, u32 a2, u32 a3) {
+void worldpoint_set_table(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20worldpoint_set_tablejjjj");
+void worldpoint_set_table(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01c61b08 = (u32)a0;
 }
 }  // namespace n00196608
@@ -451,8 +451,8 @@ s32 find_record_by_pair(s32 a, s32 b) {
 // ---- 00196670 from src/anon/tiny_auto80_solver.cpp
 namespace n00196670 {
 extern u8 save_data asm("save_data");
-void func_00196670(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00196670jjjjjjjj");
-void func_00196670(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void save_data_set_area_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23save_data_set_area_pairjjjjjjjj");
+void save_data_set_area_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&save_data;
     r4 = (u32)(r4 << 2);    r4 = (u32)(r4 + r15);
@@ -483,8 +483,8 @@ extern Tbl7928 save_data asm("save_data");
 extern u8* D_01c61b08 asm("D_01c61b08");
 s32 YS__WORLDPOINT__AreaToNum(u32, u32) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
-void func_001966b0(s32 i) asm("func_001966b0");
-void func_001966b0(s32 i) {
+void worldpoint_entry_mark_unset(s32 i) asm("worldpoint_entry_mark_unset");
+void worldpoint_entry_mark_unset(s32 i) {
     save_data.arr[i].a = -1;
     u8* e = (u8*)(i * 2 + (u32)D_01c61b08);
     s32 r = YS__WORLDPOINT__AreaToNum(e[2], e[3]);
@@ -498,8 +498,8 @@ void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
 extern u8* D_01c61b08 asm("D_01c61b08");
-void func_00196710(u32 i) asm("func_00196710");
-void func_00196710(u32 i) {
+void worldpoint_entry_clear(u32 i) asm("worldpoint_entry_clear");
+void worldpoint_entry_clear(u32 i) {
     clear_table_entry_u16(i);
     u8* e = (u8*)(i * 2) + (u32)D_01c61b08;
     s32 r = YS__WORLDPOINT__AreaToNum(e[2], e[3]);
@@ -514,8 +514,8 @@ struct W1545S32 { u8 pad[0x1ef8]; W1545T32 arr[1]; };
 s32 find_record_by_pair() asm("find_record_by_pair");
 s32 YS__CA_SHIP__has_area(s32, s32) asm("YS__CA_SHIP__has_area");
 extern W1545S32 save_data asm("save_data");
-s32 func_00196768(s32 a, s32 b) asm("func_00196768");
-s32 func_00196768(s32 a, s32 b) {
+s32 worldpoint_lookup_state(s32 a, s32 b) asm("worldpoint_lookup_state");
+s32 worldpoint_lookup_state(s32 a, s32 b) {
     s32 idx = find_record_by_pair();
     s32 r = 0;
     if (idx >= 0) {

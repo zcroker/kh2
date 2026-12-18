@@ -173,7 +173,7 @@ u32 YS__ATTACK__is_guard(u32 a0);  // 0x0018f010: definition moved into src/anon
 
 u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1, u32, u32);  // 0x00189200: definition moved into src/anon/unit_00188848.cpp
 
-u32 func_001977d8();  // 0x001977d8: definition moved into src/anon/unit_00195d00.cpp
+u32 ys_event_current_flag1_set();  // 0x001977d8: definition moved into src/anon/unit_00195d00.cpp
 
 u32 YS__EVENT__CanStart();  // 0x00197800: definition moved into src/anon/unit_00195d00.cpp
 
@@ -246,7 +246,7 @@ void YS__COLLISION_FLAG__enable(u32 a0, u32 a1);  // 0x0019f490: definition move
 
 void YS__SHEET__max_drive(u32 a0);  // 0x001a1c70: definition moved into src/anon/unit_0019fb70.cpp
 
-void func_001a1d40(u32 a0, f32 f12);  // 0x001a1d40: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__set_mpdrive_time(u32 a0, f32 f12);  // 0x001a1d40: definition moved into src/anon/unit_0019fb70.cpp
 
 // 001a3888: moved to src/anon/unit_001a2a50.cpp
 

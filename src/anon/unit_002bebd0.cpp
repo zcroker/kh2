@@ -484,8 +484,8 @@ extern Ent_2bf468 D_00375420[] asm("D_00375420");
 void worldmap__Obj__ctor_2(Obj_2bf468*) asm("worldmap__Obj__ctor_2");
 s32 table_entry_ptr_b(u8) asm("table_entry_ptr_b");
 void worldmap__Symbol__setState(Obj_2bf468*, s32) asm("worldmap__Symbol__setState");
-void func_002bf468(Obj_2bf468* p, s32* key) asm("func_002bf468");
-void func_002bf468(Obj_2bf468* p, s32* key) {
+void worldmap__Symbol__ctor(Obj_2bf468* p, s32* key) asm("worldmap__Symbol__ctor");
+void worldmap__Symbol__ctor(Obj_2bf468* p, s32* key) {
     worldmap__Obj__ctor_2(p);
     p->sub.a = 0;
     p->vt = worldmap_symbol_vtable;

@@ -437,7 +437,7 @@ u32 YS__TREASURE__GetInfoNum(u32, u32, u32, u32);  // mod8_of_difference
 u32 func_001a8b38(u32, u32, u32, u32);
 u32 func_001a8b68(u32, u32, u32, u32);
 u32 YS__MEMBER__PartToMemberPart(u32, u32, u32, u32);  // arg_map_0_1_2
-u32 func_001a9110(u32, u32, u32, u32);
+u32 ys_area_bgm_set(u32, u32, u32, u32);
 u32 YS__OBJDATA___set(u32, u32, u32, u32);
 u32 func_001a9350(u32, u32, u32, u32);
 u32 func_001ab800(u32, u32, u32, u32);
@@ -771,7 +771,7 @@ u32 ssl_get_iop_buffer(u32, u32, u32, u32);
 u32 ssl_pcm_stop(u32, u32, u32, u32);
 u32 voice_stream_reset(u32, u32, u32, u32);
 u32 voice_stream_setup(u32, u32, u32, u32);
-u32 func_002b9b78(u32, u32, u32, u32);
+u32 se_bank_reset_slots_2_3(u32, u32, u32, u32);
 u32 SOUND__worldInit(u32, u32, u32, u32);
 u32 func_002ba2e8(u32, u32, u32, u32);
 u32 func_002ba390(u32, u32, u32, u32);

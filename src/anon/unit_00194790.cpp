@@ -174,11 +174,11 @@ namespace n00194930 {
 extern u8 area_current[] asm("area_current");
 extern u8 save_data[] asm("save_data");
 u8* YS__AREAINFO__Get(u32, u32) asm("YS__AREAINFO__Get");
-void func_001a9110(void*) asm("func_001a9110");
+void ys_area_bgm_set(void*) asm("ys_area_bgm_set");
 void YS__AREAINFO__SetBgm(void) asm("YS__AREAINFO__SetBgm");
 void YS__AREAINFO__SetBgm(void) {
     u8* v = YS__AREAINFO__Get(area_current[1], area_current[0]);
-    func_001a9110(v + save_data[area_current[0] + 9196] * 4 + 16);
+    ys_area_bgm_set(v + save_data[area_current[0] + 9196] * 4 + 16);
 }
 }  // namespace n00194930
 
@@ -226,8 +226,8 @@ void func_001949f8() { D_01c61af5 = 1; }
 // ---- 00194a08 from src/anon/tiny_jal_wrappers.cpp
 namespace n00194a08 {
 u32 YS__AREAINFO__Get(u32, u32, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
-u32 func_00194a08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194a08jjjj");
-u32 func_00194a08(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 ys_areainfo_current_byte52(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26ys_areainfo_current_byte52jjjj");
+u32 ys_areainfo_current_byte52(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r4 = (u32)((s32)0u + (-1));
     r5 = (u32)((s32)0u + (-1));

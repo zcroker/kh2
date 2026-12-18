@@ -41,7 +41,7 @@ void func_00271b58(s32) asm("_Z13func_00271b58jjjj");
 void cmcustom_get_type_table(s32, s8**, s32*) asm("cmcustom_get_type_table");
 s32 func_00257140(s32) asm("_ZN2Tz5CmTop18GetFontColorSeqNumEi");
 s32 Tz__CmTop__GetItemFontColor(s32, s32, s32) asm("Tz__CmTop__GetItemFontColor");
-s32 func_00272c20(s32) asm("func_00272c20");
+s32 cmcustom_index_to_type(s32) asm("cmcustom_index_to_type");
 void setNum(u8*, s32) asm("_ZN2dk6Sprite6setNumEi");
 u8* GetListBuffer() asm("_ZN2Tz5CmTop13GetListBufferEv");
 extern s32 D_0035ef6c asm("D_0035ef6c");
@@ -76,7 +76,7 @@ void Tz__CmCustom__UpdateTopList(void) {
         ((TzCmStatMenu*)m)->list_b[i].text = 0;
         ((TzCmStatMenu*)m)->icon[i].text = 0;
     }
-    for (i = 0; i < cnt; i++) vals[i] = func_00272c20(D_01e21ed4[i]);
+    for (i = 0; i < cnt; i++) vals[i] = cmcustom_index_to_type(D_01e21ed4[i]);
     idx = 0;
     base = 0;
     for (i = 0; i < cnt; i++) {
@@ -168,7 +168,7 @@ u8* func_002891b8(s32, s32) asm("func_002891b8");
 void func_0028b040(s32) asm("func_0028b040");
 s32 Tz__CmTop__GetItemFontColor(s32, s32, s32) asm("Tz__CmTop__GetItemFontColor");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-s32 func_00272c20(s32) asm("func_00272c20");
+s32 cmcustom_index_to_type(s32) asm("cmcustom_index_to_type");
 s32 func_00192048(u32) asm("func_00192048");
 s32 Tz__CmNewFlg__isMagicNew(s32) asm("Tz__CmNewFlg__isMagicNew");
 s32 Tz__CmNewFlg__isMagicHist(s32) asm("Tz__CmNewFlg__isMagicHist");
@@ -210,7 +210,7 @@ void Tz__CmCustom__UpdateCustomList(void) {
         func_00138c10(b + i * 408 + 0x87d0, D_0035ef6c);
     }
     func_0028b040(camp_menu_list_sel);
-    for (i = 0; i < cnt; i++) vals[i] = func_00272c20(D_01e21ed8[i]);
+    for (i = 0; i < cnt; i++) vals[i] = cmcustom_index_to_type(D_01e21ed8[i]);
     s32 lim = ((s8*)cm_custom_work)[4];
     if (func_00257070(25)) lim++;
     if (lim >= 10) lim = 9;
@@ -583,7 +583,7 @@ typedef signed char s8;
 typedef signed int s32;
 s32 func_00257070(s32) asm("_ZN2Tz5CmTop9GetCurPosEi");
 void cmcustom_get_type_table(s32, s8 **, s32 *) asm("cmcustom_get_type_table");
-s32 func_00272c20(s32) asm("func_00272c20");
+s32 cmcustom_index_to_type(s32) asm("cmcustom_index_to_type");
 extern s8 *D_01e21edc asm("D_01e21edc");
 /*TARGET 00272b60*/
 s32 Tz__CmCustom__CurPos2CustomType(s32 n) asm("Tz__CmCustom__CurPos2CustomType");
@@ -598,7 +598,7 @@ s32 Tz__CmCustom__CurPos2CustomType(s32 n)
   cmcustom_get_type_table(i = func_00257070(25), &D_01e21edc, new_var);
   for (i = 0; i < cnt; i++)
   {
-    sum += func_00272c20(D_01e21edc[i]);
+    sum += cmcustom_index_to_type(D_01e21edc[i]);
     if (n < sum)
     {
       r = D_01e21edc[i];
@@ -616,10 +616,10 @@ extern s8* cm_custom_work asm("cm_custom_work");
 /*TARGET 00272c20*/
 // 0x001d8f38: definition moved into src/anon/unit_001d7458.cpp
 
-s32 func_00272c20(u32 i) asm("func_00272c20");
+s32 cmcustom_index_to_type(u32 i) asm("cmcustom_index_to_type");
 // 0x001d8f38: definition moved into src/anon/unit_001d7458.cpp
 
-s32 func_00272c20(u32 i) {
+s32 cmcustom_index_to_type(u32 i) {
     s32 r = -1;
     switch (i) {
     case 0: return 4;
@@ -965,7 +965,7 @@ s32 func_0028b040_x9020(s32) asm("func_0028b040");
 void Tz__CmCustom__ChangeCustomInfo() asm("Tz__CmCustom__ChangeCustomInfo");
 void Tz__CmCustom__ChageMpDrive() asm("Tz__CmCustom__ChageMpDrive");
 void Tz__CmCustom__ChangeAutoReplenishment() asm("Tz__CmCustom__ChangeAutoReplenishment");
-void func_00273c40(s32) asm("func_00273c40");
+void cmcustom_cycle_selected(s32) asm("cmcustom_cycle_selected");
 void Tz__CmCustom__ChageAbility(s32) asm("Tz__CmCustom__ChageAbility");
 void func_00270c70(s32) asm("func_00270c70");
 /*TARGET 00273530*/
@@ -990,7 +990,7 @@ void cmcustom_change_selected() {
         if (k != cur) Tz__CmCustom__ChangeAutoReplenishment();
         break;
     case 3:
-        func_00273c40(cur);
+        cmcustom_cycle_selected(cur);
         break;
     case 4:
         Tz__CmCustom__ChageAbility(cur);
@@ -1240,10 +1240,10 @@ namespace n00273c40 {
 struct CmCustomWorkV { u8 p0[3]; u8 f_3; };
 /*TARGET 00273c40*/
 /*NOSYM*/
-void func_00273c40(s32 a0);
+void cmcustom_cycle_selected(s32 a0);
 // 0x0026ed48: definition moved into src/anon/unit_0026c450.cpp
 
-void func_00273c40(s32 a0) {
+void cmcustom_cycle_selected(s32 a0) {
     u32 v0 = (u32)Tz::CmTop::GetSelectPos(25);
     u32 p = func_00281180(cm_top_party_info, v0);
     u8* b = ((CmFriendHolder*)p)->save;
