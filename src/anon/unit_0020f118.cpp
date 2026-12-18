@@ -214,7 +214,7 @@ extern u128 D_00359970[] asm("D_00359970");
 extern MdlCounters ppp_perf_counters asm("ppp_perf_counters");
 extern u128 D_01da8c40[] asm("D_01da8c40");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
-extern u8 D_01dac550[] asm("D_01dac550");
+extern u8 dma_pri_list256[] asm("dma_pri_list256");
 void func_00224600(void*, void*, void*) asm("func_00224600");
 #define QCOPY(d, s) asm volatile("lq $2,0(%1)\n\tsq $2,0(%0)" : : "r"(d), "r"(s) : "$2", "memory")
 #define DMA_WAIT() do { \
@@ -756,7 +756,7 @@ common:
         :
         : [r_t6] "r" (D_00359970)
         : "memory");
-    w->m384 = D_01dac550;
+    w->m384 = dma_pri_list256;
     DMA_WAIT();
     for (;;) {
         register s32 n asm("$24");

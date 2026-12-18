@@ -121,7 +121,7 @@ void u_call0_0020de30() {
 // 0020df70 (was src/anon/batch_w3728.cpp)
 namespace n0020df70 {
 struct W3728_Tag { union { w3728_u128 q; struct { u32 x0; W3728_Tag* x4; W3728_Tag* x8; u32 xc; } w; }; };
-extern W3728_Tag D_01dac450[289] asm("D_01dac450");
+extern W3728_Tag dma_pri_list16[289] asm("dma_pri_list16");
 extern u8 D_01da8c40[] asm("D_01da8c40");
 struct W3728_NoTail { ~W3728_NoTail() {} };
 void dma_pri_list_add(void*, s32, s32, s32) asm("dma_pri_list_add");
@@ -133,7 +133,7 @@ void u_call0_0020df70() asm("_Z16u_call0_0020df70v");
 void u_call0_0020df70() {
     W3728_NoTail nt;
     w3728_u128 v = 0x20000000;   // t5: the tag quadword
-    W3728_Tag* p = D_01dac450;
+    W3728_Tag* p = dma_pri_list16;
     register s32 i asm("$12");                      // t4: loop counter
     for (i = 287; i >= 0; i--) {
         p->q = v;

@@ -29,7 +29,7 @@ extern "C" {
 extern YsMission* ys_mission_current;     // the current mission
 extern u32 D_01d49320_w asm("ys_mission_current");  // same, as a word
 #define MISSION_W ((YsMission*)D_01d49320_w)  // stores go through (u32*) so the word is reloaded after each
-extern u8* D_01d49324;
+extern u8* ys_mission_map;
 extern YsMission ys_mission_work;    // the mission object
 extern YsPartyObj* ys_player;
 extern u32 ys_status_flags;
@@ -105,7 +105,7 @@ void YS__MISSION__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     ys_mission_current = 0;
-    D_01d49324 = 0;
+    ys_mission_map = 0;
 }
 
 // Builds the mission work and makes it the current mission.
@@ -420,7 +420,7 @@ void YS__MISSION__Quit(s32 m) {
     u8 buf[48];
     switch (m) {
     case 3:
-        if (is_byte8_eq30(D_01d49324)) YS__HE_COLOSSEUM__Start();
+        if (is_byte8_eq30(ys_mission_map)) YS__HE_COLOSSEUM__Start();
         id = 139;
         break;
     case 4:

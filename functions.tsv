@@ -6281,13 +6281,13 @@ yi_sprite_vtable	0035eae8
 yi_vibration_active	0035eb28
 D_0035eb34	0035eb34
 yi_vibration_vtable	0035eb40
-D_0035eb48	0035eb48
+menu_common_last_access_slot	0035eb48
 D_0035eb4c	0035eb4c
 D_0035eb81	0035eb81
 tz_lay_file_vtable	0035ebd8
 m_card_info	0035ec94
 D_0035ecc4	0035ecc4
-D_0035ecc8	0035ecc8
+menu_sound_common_se	0035ecc8
 config_flags	0035ecd8
 D_0035eeb8	0035eeb8
 cmdata_entries	0035eee0
@@ -6296,7 +6296,7 @@ cm_top_cur_pos	0035ef78
 D_0035f028	0035f028
 D_0035f054	0035f054
 D_0035f055	0035f055
-D_0035f068	0035f068
+pause_menu_active	0035f068
 D_0035f090	0035f090
 D_0035f094	0035f094
 jiminy_cur_pos	0035f158
@@ -6304,8 +6304,8 @@ jiminy_menu_info	0035f1fc
 jiminy_menu_hide_light_cursor	0035f221
 D_0035f23c	0035f23c
 D_0035f240	0035f240
-D_0035f2f0	0035f2f0
-D_0035f2f4	0035f2f4
+menu_base_mode_max	0035f2f0
+menu_base_s_mode_max	0035f2f4
 menu_base_next_mode	0035f300
 menu_base_s_mode	0035f304
 menu_base_phase	0035f30c
@@ -6383,7 +6383,7 @@ str_xaplcloop	00370000
 D_0037109c	0037109c
 D_003710a0	003710a0
 D_00371134	00371134
-D_003717c8	003717c8
+menu_sound_se_id_table	003717c8
 D_00372368	00372368
 D_00372978	00372978
 D_003729c8	003729c8
@@ -6394,7 +6394,7 @@ D_00373788	00373788
 D_00373d88	00373d88
 D_00373da0	00373da0
 str_gumibattle_advice_imz_fmt	003740c8
-D_00374190	00374190
+party_info_entry_ids	00374190
 D_00374cb0	00374cb0
 bgm_music_path_fmt	00374fa8
 bgm_wave_path_fmt	00374fc0
@@ -6421,7 +6421,7 @@ dk_map_color_loaded	004f3700
 D_004f3744	004f3744
 D_004f3810	004f3810
 D_004f3814	004f3814
-D_004f6290	004f6290
+ys_vm_list	004f6290
 D_01c5f460	01c5f460
 ys_player_res	01c5f530
 D_01c60bf0	01c60bf0
@@ -6448,7 +6448,7 @@ ys_limit_instance	01d48cb0
 D_01d48dc0	01d48dc0
 ys_mission_work	01d48de8
 ys_mission_current	01d49320
-D_01d49324	01d49324
+ys_mission_map	01d49324
 ys_attack_check_list	01d49350
 D_01d49388	01d49388
 D_01d50000	01d50000

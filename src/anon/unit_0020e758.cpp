@@ -3,7 +3,7 @@
  * What it does in the game: dma_pri_list_add / dma_pri_list_add_b / dma_pri_list256_add insert
  *   packet nodes into priority lists; dma_pri_list_send waits for the GS to be idle and sends the
  *   sorted list with sceDmaSend.
- * Globals: the list heads at D_01dac450, D_01dac550 and D_01dad550.
+ * Globals: the list heads at dma_pri_list16, dma_pri_list256 and dma_pri_list16_b.
  */
 // Linked unit 0x0020e758-0x0020e8b0: packet node list inserts.
 #include "../common/types.h"
@@ -24,7 +24,7 @@ extern u8 D_003591c8 asm("D_003591c8");
 u32 sceGsSyncPath(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13sceGsSyncPathjjjjjjjj");
 u32 sceDmaSend(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10sceDmaSendjjjjjjjj");
 u32 func_003058a0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_003058a0jjjjjjjj");
-extern u8 D_01dac450 asm("D_01dac450");
+extern u8 dma_pri_list16 asm("dma_pri_list16");
 // Waits for the GS to be idle, then sends the sorted DMA packet list.
 /*TARGET 0020e758*/
 u32 dma_pri_list_send(void) asm("_Z17dma_pri_list_sendv");
@@ -32,7 +32,7 @@ u32 dma_pri_list_send(void) {
     ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
     ((u32(*)(u32))func_003058a0)(0);
     ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
-    ((u32(*)(u32, u32))sceDmaSend)(*(u32*)&D_003591c8, (u32)&D_01dac450);
+    ((u32(*)(u32, u32))sceDmaSend)(*(u32*)&D_003591c8, (u32)&dma_pri_list16);
     return ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
 }
 }  // namespace n0020e758
@@ -43,7 +43,7 @@ namespace n0020e7a8 {
 typedef struct PktNode347 { u32 tag; struct PktNode347* next; u32 w8; u32 wc; } PktNode347;
 /* One of 16 priority lists (circular, tail pointer at +8). */
 typedef struct PktList347 { u32 a; u32 b; PktNode347* volatile tail; u32 c; } PktList347;
-extern PktList347 D_01dac450[16] asm("D_01dac450");
+extern PktList347 dma_pri_list16[16] asm("dma_pri_list16");
 /*TARGET 0020e7a8*/
 /* Clears node n, writes its tag (count - 1, type 0x20000000) and links it after the tail of
    priority list pri (clamped to 0..15). sq $0 zero store: hand asm (no C form found: a TI zero store
@@ -64,7 +64,7 @@ void dma_pri_list_add(PktNode347* n, s32 count, s32 pri) {
     }
     if (pri <= 0) pri = 0;
     if (pri > 15) pri = 15;
-    l = D_01dac450;
+    l = dma_pri_list16;
     l = &l[pri];
     {
         PktNode347* t = l->tail;
@@ -82,7 +82,7 @@ namespace n0020e800 {
 typedef struct PktNode347 { u32 tag; struct PktNode347* next; u32 w8; u32 wc; } PktNode347;
 /* One of 16 priority lists (circular, tail pointer at +8). */
 typedef struct PktList347 { u32 a; u32 b; PktNode347* volatile tail; u32 c; } PktList347;
-extern PktList347 D_01dad550[16] asm("D_01dad550");
+extern PktList347 dma_pri_list16_b[16] asm("dma_pri_list16_b");
 /*TARGET 0020e800*/
 /* Same as dma_pri_list_add for the second list set. */
 void dma_pri_list_add_b(PktNode347* n, s32 count, s32 pri) asm("dma_pri_list_add_b");
@@ -97,7 +97,7 @@ void dma_pri_list_add_b(PktNode347* n, s32 count, s32 pri) {
     }
     if (pri <= 0) pri = 0;
     if (pri > 15) pri = 15;
-    l = D_01dad550;
+    l = dma_pri_list16_b;
     l = &l[pri];
     {
         PktNode347* t = l->tail;
@@ -115,7 +115,7 @@ namespace n0020e858 {
 typedef struct PktNode3687 { u32 tag; struct PktNode3687* next; u32 w8; u32 wc; } PktNode3687;
 /* One of 256 priority lists (circular, tail pointer at +8). */
 typedef struct PktList3687 { u32 a; u32 b; PktNode3687* volatile tail; u32 c; } PktList3687;
-extern PktList3687 D_01dac550[256] asm("D_01dac550");
+extern PktList3687 dma_pri_list256[256] asm("dma_pri_list256");
 /*TARGET 0020e858*/
 /* Clears node n, writes its tag (count - 1, type 0x20000000) and links it after the tail of
    priority list pri (clamped to 0..255). Twin of dma_pri_list_add (batch_w3685_g.c). sq $0 zero
@@ -136,7 +136,7 @@ void dma_pri_list256_add(PktNode3687* n, s32 count, s32 pri) {
     }
     if (pri <= 0) pri = 0;
     if (pri > 255) pri = 255;
-    l = D_01dac550;
+    l = dma_pri_list256;
     l = &l[pri];
     {
         PktNode3687* t = l->tail;

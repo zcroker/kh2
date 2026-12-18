@@ -1950,7 +1950,7 @@ extern VObj0* D_003485ec asm("D_003485ec");
 extern VObj0* D_003485e8 asm("D_003485e8");
 void dk_gauge_draw_destroy_all(void) asm("_Z25dk_gauge_draw_destroy_allv");
 void dk_gauge_draw_destroy_all(void) asm("dk_gauge_draw_destroy_all");
-extern u32 D_0034ece4 asm("D_0034ece4");
+extern u32 ys_message_wall_msg_id asm("ys_message_wall_msg_id");
 void func_00143e50(Vq81*, u16, u32) asm("func_00143e50");
 s32 YS__OBJ__is_jump_area(u8*, Vq81*) asm("YS__OBJ__is_jump_area");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
@@ -1961,13 +1961,13 @@ void billboard_show_disable_reason(u32, f32) asm("billboard_show_disable_reason"
 void YS__PLAYER__check_message_wall(u8* o) {
     u32 id = YS_PLAYER(o)->message_wall_id;
     if (id == 0xffff) return;
-    if (!D_0034ece4) return;
+    if (!ys_message_wall_msg_id) return;
     Vq81 wallDir;
     func_00143e50(&wallDir, id, 0);
     wallDir.y = 0;
     vnorm81(wallDir);
     Vq81 d = vscale81(wallDir, -1.0f);
-    if (YS__OBJ__is_jump_area(o, &d)) billboard_show_disable_reason(YS__MESSAGE__Get(D_0034ece4), 60.0f);
+    if (YS__OBJ__is_jump_area(o, &d)) billboard_show_disable_reason(YS__MESSAGE__Get(ys_message_wall_msg_id), 60.0f);
 }
 }  // namespace q53
 
@@ -2305,15 +2305,15 @@ extern void (*D_0032ba34)(void);
 typedef s32 (*VFn124)(void*, s32, s32, s32, s32, s32, u8, s32);
 s32 YS__ITEM__GetNum(u32, s32) asm("YS__ITEM__GetNum");
 void func_00194070(void*, u8) asm("func_00194070");
-extern u16 D_0036c4e8[3] asm("D_0036c4e8");
-extern u8 D_0036c4f0[] asm("D_0036c4f0");
+extern u16 ys_player_crown_items[3] asm("ys_player_crown_items");
+extern u8 ys_player_crown_by_count[] asm("ys_player_crown_by_count");
 
 // Picks Sora's crown from how many of the 3 crown items he has.
 void YS__PLAYER__CheckCrown(void* p) {
     s32 n = 0;
     s32 i;
-    for (i = 0; i < 3; i++) n += YS__ITEM__GetNum(D_0036c4e8[i], 100) > 0;
-    func_00194070(p, D_0036c4f0[n]);
+    for (i = 0; i < 3; i++) n += YS__ITEM__GetNum(ys_player_crown_items[i], 100) > 0;
+    func_00194070(p, ys_player_crown_by_count[n]);
 }
 }  // namespace q62
 

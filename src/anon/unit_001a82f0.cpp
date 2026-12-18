@@ -4,7 +4,7 @@
  * What it does in the game: opening a treasure records it in a ring of the last 8 opened, sets its
  *   opened flag and returns the item; another check says whether a box was already opened; a helper
  *   gets the next slot of the 8-entry ring (probably shown as "obtained" info).
- * Globals: D_0032dedc (the loaded tables).
+ * Globals: save_treasure_opened_flags (the loaded tables).
  */
 #include "../common/types.h"
 
@@ -62,7 +62,7 @@ static RING s_ring;
 
 extern "C" {
 extern void* ys_player;
-extern u32 D_0032dedc[];
+extern u32 save_treasure_opened_flags[];
 void sys_table_set_item_stat(void*);
 s32 item_stat_find(u32);
 u32 YS__MESSAGE__Get(u32);
@@ -91,7 +91,7 @@ u32 YS__TREASURE__TABLE___get(TBOX* s) {
     if (o) r = YS__ITEM__WhereGet(s->item, func_0016a070(o), 1);
     YS__ITEM__Get(s->item, r, 0);
     u32 f = s->flag;
-    if (f) D_0032dedc[f >> 5] |= 1 << (f & 31);
+    if (f) save_treasure_opened_flags[f >> 5] |= 1 << (f & 31);
     return e->c;
 }
 
@@ -122,7 +122,7 @@ u32 call4_001a8450(TBOX* a) {
         u32 bit = t & 0x1f;
         u32 idx = t >> 5;
         if (t)
-            r = (D_0032dedc[idx] & (1 << bit)) != 0;
+            r = (save_treasure_opened_flags[idx] & (1 << bit)) != 0;
     }
     return r;
 }

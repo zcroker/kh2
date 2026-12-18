@@ -144,15 +144,15 @@ void Tz__CampMenu__Start(u32 menuId, u32 cursorArg, u32 a2, u32 a3) {
 namespace n00253330 {
 // ---------------------------------------------------------------------------
 struct Ent253330 { s16 id; u8 pad[14]; };
-extern Ent253330 D_003726d0[] asm("D_003726d0");
+extern Ent253330 campmenu_entry_table[] asm("campmenu_entry_table");
 /*TARGET 00253330*/
 // Returns the last table entry with the given id (table ends at a negative id).
 Ent253330* campmenu_find_entry(s32 key) asm("campmenu_find_entry");
 // Returns the last table entry with the given id (table ends at a negative id).
 Ent253330* campmenu_find_entry(s32 key) {
     Ent253330* found = 0;
-    for (s32 i = 0; D_003726d0[i].id >= 0; i++)
-        if (D_003726d0[i].id == key) found = &D_003726d0[i];
+    for (s32 i = 0; campmenu_entry_table[i].id >= 0; i++)
+        if (campmenu_entry_table[i].id == key) found = &campmenu_entry_table[i];
     return found;
 }
 }  // namespace n00253330

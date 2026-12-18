@@ -348,8 +348,8 @@ func_0021d048:
 	li	$15,255
 	movz	$13,$15,$14
 .L0021d538:
-	lui	$15,%hi(D_01dac550)
-	addiu	$15,$15,%lo(D_01dac550)
+	lui	$15,%hi(dma_pri_list256)
+	addiu	$15,$15,%lo(dma_pri_list256)
 	psubw	$2,$2,$2
 	lui	$2,0x2000
 	addi	$3,$10,-1
@@ -396,8 +396,8 @@ func_0021d048:
 	li	$13,255
 	movn	$13,$14,$15
 .L0021d5e0:
-	lui	$15,%hi(D_01dac550)
-	addiu	$15,$15,%lo(D_01dac550)
+	lui	$15,%hi(dma_pri_list256)
+	addiu	$15,$15,%lo(dma_pri_list256)
 	psubw	$2,$2,$2
 	lui	$2,0x2000
 	addi	$3,$10,-1

@@ -1546,7 +1546,7 @@ u32 func_0018a218(u32 a0, u32 a1);
 
 void qwbuf_sync_reset();
 
-extern u8 D_003511c3;
+extern u8 qwbuf_from_cache_buff;
 
 void YS__LIBRETTO__make_filename(void* a0);
 
@@ -2580,7 +2580,7 @@ extern "C" u32 func_00241ed8(u32 a0) asm("_ZN2Tz5MCard12ChgWorldNameEi");
 
 extern u32 mcard_fname_buf;
 
-extern u32 D_0035ec8c;
+extern u32 mcard_dir_path;
 
 extern u32 m_card_info;
 
@@ -2610,7 +2610,7 @@ extern u32 menu_sound_bg_se;
 
 u32 SOUND__isPlaySe(u32 a0);
 
-extern s32 D_0035ece0;
+extern s32 submenu_current_id;
 
 extern u8 lead_data_layfile;
 
@@ -2633,7 +2633,7 @@ extern u8 D_00371830;
 
 
 
-extern u32 D_0035ece4;
+extern u32 heft_lead_data_id;
 
 
 void Tz__HEFT__Setup(void);
@@ -2676,7 +2676,7 @@ u8* func_001d56c8(u32 a0);
 
 u32 heco_nth_enabled_index(u32 a0);
 
-extern u32 D_0035ed48;
+extern u32 mumi_lead_data_id;
 
 void Tz__MUMI__Setup(void);
 
@@ -2684,7 +2684,7 @@ u32 Tz__MUMI__Control(void);
 
 void Tz__MUMI__Draw(void);
 
-extern u32 D_0035ed6c;
+extern u32 trte_lead_data_id;
 
 void Tz__TRTE__Setup(void);
 
@@ -2694,7 +2694,7 @@ u32 Tz__TRTE__Control(void);
 
 void Tz__TRTE__Draw(void);
 
-extern u32 D_0035eda4;
+extern u32 hbte_lead_data_id;
 
 void Tz__HBTE__Setup(void);
 
@@ -2702,7 +2702,7 @@ u32 Tz__HBTE__Control(void);
 
 void Tz__HBTE__Draw(void);
 
-extern u32 D_0035edc8;
+extern u32 ttpt_lead_data_id;
 
 void Tz__TTPT__Setup(void);
 
@@ -2710,7 +2710,7 @@ u32 Tz__TTPT__Control(void);
 
 void Tz__TTPT__Draw(void);
 
-extern u32 D_0035ee00;
+extern u32 ttmy_lead_data_id;
 
 void Tz__TTMY__Setup(void);
 
@@ -2718,7 +2718,7 @@ u32 Tz__TTMY__Control(void);
 
 void Tz__TTMY__Draw(void);
 
-extern u32 D_0035ee30;
+extern u32 lmmu_lead_data_id;
 
 void Tz__LMMU__Setup(void);
 
@@ -2732,7 +2732,7 @@ extern u8 D_00372438[];
 
 u32 func_002891e8(...);
 
-extern u32 D_0035ee54;
+extern u32 cana_lead_data_id;
 
 void Tz__CANA__Setup(void);
 
@@ -2953,7 +2953,7 @@ extern u32 pause_fade_sprite;
 
 extern u32 pause_layout;
 
-extern u32 D_0035f08c;
+extern u32 pause_fade_end_cb;
 
 u32 func_00258c48(void) asm("_ZN2Tz5Pause10isLoopFadeEv");
 
@@ -3599,7 +3599,7 @@ u32 Tz__GumiGameOver__Control(void);
 
 void Tz__GumiGameOver__Draw(void);
 
-extern u32 D_00374190;
+extern u32 party_info_entry_ids;
 
 u32 func_00281340(u32);
 
@@ -3698,9 +3698,9 @@ extern u32 menu_base_signal;
 
 extern u32 D_0035f2ec;
 
-extern u32 D_0035f2f0;
+extern u32 menu_base_mode_max;
 
-extern u32 D_0035f2f4;
+extern u32 menu_base_s_mode_max;
 
 extern u32 D_0035f318;
 
@@ -3728,7 +3728,7 @@ u32 func_00236a58(...);
 
 u32 func_0023c100(...);
 
-extern u8 D_0035f328;
+extern u8 menu_basic_thread_running;
 
 extern s16 menu_basic_menu_id;
 
@@ -3738,7 +3738,7 @@ void Tz__MenuBasic__MenuThread(u32);
 
 extern u32 menu_basic_fade_sprite;
 
-extern u32 D_0035f344;
+extern u32 menu_basic_fade_end_cb;
 
 u32 func_00258cd8(...);
 
@@ -3750,9 +3750,9 @@ u32 func_00288820(void);
 
 extern u8 D_0035f348;
 
-extern u32 D_0035f34c;
+extern u32 menu_pad_owner;
 
-extern u32 D_0035f350;
+extern u32 menu_pad_prev_owner;
 
 void Tz__MenuBase__SavePadInit(u32);
 
@@ -4135,11 +4135,11 @@ extern u32 jm_album_layfile;
 
 extern s8 D_0035f5a0;
 
-extern s8 D_0035f5a1;
+extern s8 jm_album_load_index;
 
 extern s8 D_0035f5a2;
 
-extern s8 D_0035f5a3;
+extern s8 jm_album_gra_load_requested;
 
 void func_00298f90(void);
 

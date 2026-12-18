@@ -91,7 +91,7 @@ extern u8 yi_image_vtable;
 extern u8 yi_sprite_vtable;
 extern u8 yi_vibration_vtable;
 extern u8 tz_lay_file_vtable;
-extern u8 D_00363c20;
+extern u8 landing_bar_file_name;
 extern u8 worldmap_camera_vtable;
 extern u8 ti_action_po_jump_vtable;
 extern u8 D_00363410;
@@ -251,7 +251,7 @@ u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd760: definitio
 u32 func_002ceae8(u32 a0, u32 a1, u32 a2, u32 a3);  // 002ceae8: moved to src/taito/minigame_base.cpp (linked unit)
 
 u32 YS__LANDING__ReadRequest(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00170518(((u32)(*(u32*)&D_00363c20)), 0x000003b6u, 0x00000000u, a3);
+    return func_00170518(((u32)(*(u32*)&landing_bar_file_name)), 0x000003b6u, 0x00000000u, a3);
 }
 
 u32 signal(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fed30: definition moved into src/newlib/libc/signal.c

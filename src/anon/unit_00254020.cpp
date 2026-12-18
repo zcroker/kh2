@@ -2911,7 +2911,7 @@ struct AO { AV* vt; };
 struct AH { u8 pad[20]; AO* a; };
 extern AH* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern u8 D_0035f068 asm("D_0035f068");
+extern u8 pause_menu_active asm("pause_menu_active");
 extern u8 D_0035f069 asm("D_0035f069");
 extern u8 D_0035f06a asm("D_0035f06a");
 extern s8 D_0035f06b asm("D_0035f06b");
@@ -2935,7 +2935,7 @@ static inline u8* mk(void) { AO* a = dk_obj2d_heap->a; u8* p = (u8*)a->vt->alloc
 // selector and starts the menu thread.
 void func_002581b0(void) asm("func_002581b0");
 void func_002581b0(void) {
-    D_0035f068 = 1;
+    pause_menu_active = 1;
     movie_sound_pause_request(1);
     D_0035f074 = new (func_00103570()) Tz::LayFile;
     pause_layout = 0;

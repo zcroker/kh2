@@ -426,11 +426,11 @@ void func_0016ce90(u32 a0) {
 // 0016ced0 (src/anon/auto200_999.cpp)
 namespace v14 {
 typedef void (*Fn_00322908)(u32, u32);
-extern u32 D_004f6290 asm("D_004f6290");
+extern u32 ys_vm_list asm("ys_vm_list");
 
 // Adds script VM `a0` to the end of the global VM list.
 void YS__VM__list_append(u32 a0) {  // list_append
-    YsVmList* list = (YsVmList*)&D_004f6290;
+    YsVmList* list = (YsVmList*)&ys_vm_list;
     u32 tail = list->tail;
     if (tail != 0) {
         goto nonempty;
@@ -719,7 +719,7 @@ u32 bd_trap_table_set_3(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace v21 {
 struct W1531_TT { u8 pad[0x28]; W1531_TT* next; };
 struct W1531_TL { W1531_TT* head; s32 count; };
-extern W1531_TL D_004f6290 asm("D_004f6290");
+extern W1531_TL ys_vm_list asm("ys_vm_list");
 void YS__VM__dtor(W1531_TT*) asm("YS__VM__dtor");
 void func_0016c7d8(W1531_TT*) asm("func_0016c7d8");
 
@@ -727,18 +727,18 @@ void func_0016c7d8(W1531_TT*) asm("func_0016c7d8");
 void YS__VM__list_delete_all(void) asm("_Z23YS__VM__list_delete_allv");
 void YS__VM__list_delete_all(void) {
     W1531_TT* nx;
-    W1531_TT* cur = D_004f6290.head;
+    W1531_TT* cur = ys_vm_list.head;
     W1531_TT* it = cur;
     if (cur) {
         do {
-            if (!it) nx = D_004f6290.head; else nx = it->next;
+            if (!it) nx = ys_vm_list.head; else nx = it->next;
             it = nx;
             if (cur) { YS__VM__dtor(cur); func_0016c7d8(cur); }
             cur = nx;
         } while (nx);
     }
-    D_004f6290.head = 0;
-    D_004f6290.count = 0;
+    ys_vm_list.head = 0;
+    ys_vm_list.count = 0;
 }
 }  // namespace v21
 
@@ -842,14 +842,14 @@ void YS__VM__static_init(u32, u32, u32, u32) asm("_Z19YS__VM__static_initjjjj");
 extern u32 ys_vm_allocator asm("ys_vm_allocator");
 extern u32 D_0032b91c asm("D_0032b91c");
 struct W2 { u32 a; u32 b; };
-extern W2 D_004f6290 asm("D_004f6290");
+extern W2 ys_vm_list asm("ys_vm_list");
 
 // Static setup for the script VM: sets the VM allocator and clears the VM list.
 void YS__VM__static_init(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) ys_vm_allocator = D_0032b91c;
     if (b == 0xffff && a == 1) {
-        D_004f6290.b = 0;
-        D_004f6290.a = 0;
+        ys_vm_list.b = 0;
+        ys_vm_list.a = 0;
     }
 }
 }  // namespace v25

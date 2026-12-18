@@ -33,7 +33,7 @@ namespace n002582f8 {
 typedef void (*VF)(void*);
 struct VO { VF* vt; };
 struct Ent { u8 pad[8]; void (*fn)(void); };
-extern u8 D_0035f068 asm("D_0035f068");
+extern u8 pause_menu_active asm("pause_menu_active");
 extern u8 D_0035f069 asm("D_0035f069");
 extern u8 D_0035f06a_b asm("D_0035f06a");
 extern s8 D_0035f06b asm("D_0035f06b");
@@ -45,7 +45,7 @@ extern VO* pause_bg_sprite asm("pause_bg_sprite");
 extern u32 D_0035f080 asm("D_0035f080");
 extern u32 D_0035f084 asm("D_0035f084");
 extern VO* pause_fade_sprite asm("pause_fade_sprite");
-extern u32 D_0035f08c asm("D_0035f08c");
+extern u32 pause_fade_end_cb asm("pause_fade_end_cb");
 Ent* campmenu_find_entry(s32) asm("campmenu_find_entry");
 s32 MENU__getReserveType(void) asm("MENU__getReserveType");
 void Tz__Selector__SetSelectorData(s32, s32, s32) asm("Tz__Selector__SetSelectorData");
@@ -65,7 +65,7 @@ void func_002582f8(void) {
     if (D_0035f074) { D_0035f074->vt[1](D_0035f074); D_0035f074 = 0; }
     if (pause_layout) { pause_layout->vt[4](pause_layout); pause_layout = 0; }
     if (pause_bg_sprite) { pause_bg_sprite->vt[4](pause_bg_sprite); pause_bg_sprite = 0; }
-    D_0035f08c = 0;
+    pause_fade_end_cb = 0;
     if (MENU__getReserveType() != 50) {
         D_0035f080 = 0;
         D_0035f084 = 0;
@@ -83,7 +83,7 @@ void func_002582f8(void) {
     }
     D_0035f06b = 0;
     func_001384a0(0);
-    D_0035f068 = 0;
+    pause_menu_active = 0;
     movie_sound_pause_request(0);
 }
 }  // namespace

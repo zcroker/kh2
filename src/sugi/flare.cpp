@@ -110,19 +110,19 @@ FLARE_OBJ* Ts__FLARE__next(FLARE_OBJ*);
 void Ts__FLARE__set_pos(FLARE_OBJ*, const VEC&);
 void Ts__FLARE__resolve_collision(FLARE_OBJ*);
 }
-FIELD_COLS D_01e2bfb0;
+FIELD_COLS ts_flare_field_collisions;
 
 extern "C" {
 
 // Collects the field's collision shapes.
 void Ts__ExecAllFlare(void) {
     void* x = 0;
-    D_01e2bfb0.count = 0;
+    ts_flare_field_collisions.count = 0;
     void* s = ys_player;
     if (!YS__OBJ__is_exist(s)) return;
     while ((x = func_0016bba8(s, 4, x))) {
-        YS__COLLISION__set(&D_01e2bfb0.e[D_01e2bfb0.count], s, x);
-        D_01e2bfb0.count++;
+        YS__COLLISION__set(&ts_flare_field_collisions.e[ts_flare_field_collisions.count], s, x);
+        ts_flare_field_collisions.count++;
     }
 }
 
@@ -165,9 +165,9 @@ void Ts__FLARE__resolve_collision(FLARE_OBJ* self) {
         }
     }
     s32 i;
-    for (i = 0; i < D_01e2bfb0.count; i++) {
-        if (state_dispatch_0_1_3(&self->col, &D_01e2bfb0.e[i])) {
-            body_pushout_if_round(&self->col, &D_01e2bfb0.e[i], &push);
+    for (i = 0; i < ts_flare_field_collisions.count; i++) {
+        if (state_dispatch_0_1_3(&self->col, &ts_flare_field_collisions.e[i])) {
+            body_pushout_if_round(&self->col, &ts_flare_field_collisions.e[i], &push);
             Ts__FLARE__set_pos(self, VEC(self->pos) - push);
         }
     }

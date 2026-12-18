@@ -25,7 +25,7 @@
 
 // 0024cda8 (was src/tozawa/smenu_ttpt.cpp)
 namespace Tz { // method 0024cda8
-extern u32 D_0035edc8 asm("D_0035edc8");
+extern u32 ttpt_lead_data_id asm("ttpt_lead_data_id");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__TTPT__Setup() asm("Tz__TTPT__Setup");
@@ -37,7 +37,7 @@ void Tz__TTPT__Draw() asm("Tz__TTPT__Draw");
 /*TARGET 0024cda8*/
 void TTPT::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
-    func_002430d8(D_0035edc8);
+    func_002430d8(ttpt_lead_data_id);
     func_00102448(s0, 1);
     Tz__TTPT__Setup();
     while (1) {

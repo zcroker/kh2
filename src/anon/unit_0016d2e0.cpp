@@ -626,32 +626,32 @@ void trap_progress_is_fm_secret_movie(BD_VALUE* bd) {
 
 // 0016dd28 (from anon/batch_w51.cpp)
 namespace n0016dd28 {
-extern u32 D_0034d8a8 asm("D_0034d8a8");
+extern u32 trap_random_seed asm("trap_random_seed");
 // Script call: steps the random seed and returns a random number below the given value.
 void trap_random_int(u32* p) asm("trap_random_int");
 void trap_random_int(u32* p) {
-    u32 seed = D_0034d8a8 * 0x10dcd;
+    u32 seed = trap_random_seed * 0x10dcd;
     u32 n = *p;
-    D_0034d8a8 = seed;
+    trap_random_seed = seed;
     *p = (u64)seed / (((u64)(n - 1) + 0x100000000ull) / n);
 }
 }  // namespace n0016dd28
 
 // 0016dda8 .. 0016de78 (never written before: random float traps, and a wrapper)
 namespace g0016dda8 {
-extern u32 D_0034d8a8 asm("D_0034d8a8");
+extern u32 trap_random_seed asm("trap_random_seed");
 // Script call: returns a random number from 0 up to a value.
 void func_0016dda8(f32* p) asm("func_0016dda8");
 void func_0016dda8(f32* p) {
-    u32 seed = D_0034d8a8 * 0x10dcd;
-    D_0034d8a8 = seed;
+    u32 seed = trap_random_seed * 0x10dcd;
+    trap_random_seed = seed;
     *p = (f32)seed * 2.3283064365386963e-10f * *p;
 }
 // Script call: returns a random number between two values.
 void func_0016de08(f32* p) asm("func_0016de08");
 void func_0016de08(f32* p) {
-    u32 seed = D_0034d8a8 * 0x10dcd;
-    D_0034d8a8 = seed;
+    u32 seed = trap_random_seed * 0x10dcd;
+    trap_random_seed = seed;
     *p = (f32)seed * 2.3283064365386963e-10f * (p[1] - p[0]) + p[0];
 }
 void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
@@ -1199,13 +1199,13 @@ void trap_item_reduce(BD_VALUE* bd) { YS_ITEM_Reduce(bd->i, bd[1].i); }
 
 // 0016e858 (from anon/tiny_auto80_queue.cpp)
 namespace n0016e858 {
-extern u8 D_0034d8a8 asm("D_0034d8a8");
+extern u8 trap_random_seed asm("trap_random_seed");
 // Static setup for the script call code: on start stores the init flag.
 void YS__static_init_destruct(u32 a0, u32 a1) asm("_Z24YS__static_init_destructjjjj");
 void YS__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffffu) {
         if (a0 == 1u) {
-            *(u32*)&D_0034d8a8 = a0;
+            *(u32*)&trap_random_seed = a0;
         }
     }
 }

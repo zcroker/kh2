@@ -121,16 +121,16 @@ u32 Tz__Munny__Sub(u32 n) {
 
 // 002425d0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002425d0 {
-extern u16 D_0035ecc8 asm("D_0035ecc8");
-extern u8  D_003717e8 asm("D_003717e8");
+extern u16 menu_sound_common_se asm("menu_sound_common_se");
+extern u8  menu_sound_common_se_sets asm("menu_sound_common_se_sets");
 // Copies the six common menu sound effect ids for menu sound set `a0`.
 /*TARGET 002425d0*/
 void Tz__MenuSound__SetCommonSE(u32 a0) asm("_Z26Tz__MenuSound__SetCommonSEj");
 void Tz__MenuSound__SetCommonSE(u32 a0) {
     a0 = a0 * 12;
-    u16* t6 = &D_0035ecc8;
+    u16* t6 = &menu_sound_common_se;
     s32 t5 = 5;
-    u16* t7 = (u16*)((u8*)&D_003717e8 + a0);
+    u16* t7 = (u16*)((u8*)&menu_sound_common_se_sets + a0);
     do {
         u16 v = *t7;
         t5 -= 1;
@@ -196,13 +196,13 @@ clear:
 
 // 00242708 (was src/anon/auto200_999.cpp)
 namespace Tz { // method 00242708
-extern s16 D_0035ecc8 asm("D_0035ecc8");
-extern s16 D_003717c8 asm("D_003717c8");
+extern s16 menu_sound_common_se asm("menu_sound_common_se");
+extern s16 menu_sound_se_id_table asm("menu_sound_se_id_table");
 // Returns the sound effect id of a menu sound, mapping the first six through a table.
 /*TARGET 00242708*/
 u32 MenuSound::GetSeId(s32 se) {
-    if (se < 6) se = (&D_0035ecc8)[se];
-    s16* t = &D_003717c8;
+    if (se < 6) se = (&menu_sound_common_se)[se];
+    s16* t = &menu_sound_se_id_table;
     return t[se - 6];
 }
 }  // Tz
@@ -291,11 +291,11 @@ u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00242848 (was src/tozawa/menu_sound.cpp)
 namespace Tz { // method 00242848
 /*TARGET 00242848*/
-extern s16 D_0035ecd0 asm("D_0035ecd0");
+extern s16 menu_sound_beep_se asm("menu_sound_beep_se");
 // Returns 1 when the given sound id is the menu beep sound.
 u32 MenuSound::isBeep(s32 which) {
     u32 result = (u32)which;
-    u32 r4 = (u32)(s32)D_0035ecd0;
+    u32 r4 = (u32)(s32)menu_sound_beep_se;
     u32 seId = GetSeId(r4);
     result = (u32)(result ^ seId);
     result = ((u32)result < 0x00000001u);
@@ -745,8 +745,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // 001815d0: moved to src/yasui/libys/progress.cpp
 
 // --------------------
-extern s32 D_0035ece0 asm("D_0035ece0");
-extern s32 D_003718d0[] asm("D_003718d0");
+extern s32 submenu_current_id asm("submenu_current_id");
+extern s32 submenu_id_table[] asm("submenu_id_table");
 void Tz__MenuCommon__SetOneInter(s32) asm("Tz__MenuCommon__SetOneInter");
 void Tz__MenuSound__SetPause(s32) asm("Tz__MenuSound__SetPause");
 void Tz__MenuBase__Init(s32, s32, s32) asm("Tz__MenuBase__Init");
@@ -767,7 +767,7 @@ void Tz__SubMenu__Init(s32 n) {
     Tz__MenuCursor__Init(func_00103570(), 2);
     Tz__MenuSound__SetCommonSE(2);
     Tz__SubMenu__InitPriority();
-    if (D_0035ece0 < 0) D_0035ece0 = D_003718d0[n];
+    if (submenu_current_id < 0) submenu_current_id = submenu_id_table[n];
     submenu_find_entry_by_id(n)->b();
 }
 }  // namespace n00242f00
@@ -809,13 +809,13 @@ u32 layfile_free_data(...) asm("layfile_free_data");
 u32 Tz__MenuBase__Exit(...) asm("Tz__MenuBase__Exit");
 u32 func_00242790(...) asm("func_00242790");
 u32 func_0023d368(...) asm("func_0023d368");
-extern s32 D_0035ece0 asm("D_0035ece0");
+extern s32 submenu_current_id asm("submenu_current_id");
 extern u8 lead_data_layfile asm("lead_data_layfile");
 // Leaves a camp sub menu: runs its exit handler, frees its layout file and returns to
 // the menu base.
 /*TARGET 00242fc8*/
 u32 SubMenu::Exit(s32) {
-    D_0035ece0 = -1;
+    submenu_current_id = -1;
     u32 subMenuEntry = submenu_find_entry_by_id();
     void (*fn)(void) = ((TzSubMenuEntry*)subMenuEntry)->exit;
     fn();
@@ -852,7 +852,7 @@ void submenu_request_menu_by_id(u32 a0) {
 
 // 002430b0 (was src/anon/batch_w1587.cpp)
 namespace n002430b0 {
-extern s32 D_0035ece0 asm("D_0035ece0");
+extern s32 submenu_current_id asm("submenu_current_id");
 u32 submenu_find_index(s32) asm("submenu_find_index");
 void submenu_request_menu_by_id(u32 a0) asm("submenu_request_menu_by_id");
 // 0x00293500: definition moved into src/anon/unit_00292e60.cpp
@@ -861,7 +861,7 @@ void Tz_SubMenu_Start(s32 a) asm("_ZN2Tz7SubMenu5StartEi");
 /*TARGET 002430b0*/
 void Tz_SubMenu_Start(s32 a) asm("_ZN2Tz7SubMenu5StartEi");
 void Tz_SubMenu_Start(s32 a) {
-    D_0035ece0 = a;
+    submenu_current_id = a;
     submenu_request_menu_by_id(submenu_find_index(a));
 }
 }  // namespace n002430b0
@@ -919,7 +919,7 @@ E243* submenu_find_entry_by_id(s32 id) {
 
 // 00243190 (was src/anon/batch_w7.cpp)
 namespace n00243190 {
-extern u32 D_003718d0[11] asm("D_003718d0");
+extern u32 submenu_id_table[11] asm("submenu_id_table");
 /*TARGET 00243190*/
 // Index of v in an 11-entry table, or 11.
 u32 submenu_find_index(u32 v) asm("submenu_find_index");
@@ -927,7 +927,7 @@ u32 submenu_find_index(u32 v) asm("submenu_find_index");
 u32 submenu_find_index(u32 v) {
     u32 i;
     for (i = 0; i < 11; i++)
-        if (D_003718d0[i] == v) break;
+        if (submenu_id_table[i] == v) break;
     return i;
 }
 }  // namespace n00243190
@@ -936,13 +936,13 @@ u32 submenu_find_index(u32 v) {
 namespace n002431c0 {
 /*TARGET 002431c0*/
 u32 func_002431c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002431c0jjjj");
-extern u32 D_0035ece0 asm("D_0035ece0");
+extern u32 submenu_current_id asm("submenu_current_id");
 u32 func_002431c0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return D_0035ece0;
+    return submenu_current_id;
 }
 }  // namespace n002431c0
 
@@ -1140,7 +1140,7 @@ void func_00243500(void) {
 
 // 002436d0 (was src/tozawa/smenu_he.cpp)
 namespace Tz { // method 002436d0
-extern u32 D_0035ece4 asm("D_0035ece4");
+extern u32 heft_lead_data_id asm("heft_lead_data_id");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__HEFT__Setup() asm("Tz__HEFT__Setup");
@@ -1152,7 +1152,7 @@ void Tz__HEFT__Draw() asm("Tz__HEFT__Draw");
 /*TARGET 002436d0*/
 void HEFT::PauseThread(TASK* a0) {
     u32 task = (u32)a0;
-    func_002430d8(D_0035ece4);
+    func_002430d8(heft_lead_data_id);
     func_00102448(task, 1);
     Tz__HEFT__Setup();
     while (1) {

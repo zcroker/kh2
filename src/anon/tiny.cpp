@@ -1044,7 +1044,7 @@ extern u32 ys_status_lock_out_range;
 extern u32 D_01c62f98;
 extern u32 D_01c6cc60;
 extern u32 ys_mission_current;
-extern u32 D_01d49324;
+extern u32 ys_mission_map;
 extern u32 D_01dad910;
 extern u32 D_01e2a560;
 

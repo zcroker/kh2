@@ -190,7 +190,7 @@ u32 pause_get_bg_layout(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00258af0 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258af0
-extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");  // pause next-menu id (u16 at D_0035f068 + 6)
+extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");  // pause next-menu id (u16 at pause_menu_active + 6)
 /*TARGET 00258af0*/
 void Pause::SetNextMenu(s32 nextMenu) {
     tz_pause_next_menu_id = (u16)nextMenu;
@@ -225,7 +225,7 @@ namespace Tz { // method 00258b38
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 pause_fade_sprite asm("pause_fade_sprite");
 extern u32 pause_layout asm("pause_layout");
-extern u32 D_0035f08c asm("D_0035f08c");
+extern u32 pause_fade_end_cb asm("pause_fade_end_cb");
 // Starts the pause menu fade in and remembers the callback to run when it ends.
 /*TARGET 00258b38*/
 void Pause::StartFade(void (*cb)()) {
@@ -237,7 +237,7 @@ void Pause::StartFade(void (*cb)()) {
     seqFlags |= 8u;
     *(u32*)&seq->flags = seqFlags;
     ((DkSprite*)pause_fade_sprite)->field_195 = 1;
-    D_0035f08c = callback;
+    pause_fade_end_cb = callback;
 }
 }  // Tz
 
@@ -246,7 +246,7 @@ namespace Tz { // method 00258bc0
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
 extern u32 pause_fade_sprite asm("pause_fade_sprite");
-extern u32 D_0035f08c asm("D_0035f08c");
+extern u32 pause_fade_end_cb asm("pause_fade_end_cb");
 // Ends the pause screen fade: starts the fade sprite's fade animation and stores the callback to run after it.
 /*TARGET 00258bc0*/
 void Pause::EndFade(void (*cb)()) {
@@ -254,7 +254,7 @@ void Pause::EndFade(void (*cb)()) {
     dk_obj2d_is_registered((u32)pause_fade_sprite);
     func_00138c10((u32)pause_fade_sprite, 4);
     ((DkSprite*)pause_fade_sprite)->sq_num = -1;
-    D_0035f08c = callback;
+    pause_fade_end_cb = callback;
 }
 }  // Tz
 
@@ -297,25 +297,25 @@ namespace n00258c80 {
 /*TARGET 00258c80*/
 void pause_run_end_fade_callback(void) asm("_Z27pause_run_end_fade_callbackv");
 void pause_run_end_fade_callback(void) {
-    if (D_0035f08c != 0) {
+    if (pause_fade_end_cb != 0) {
         if (dk_obj2d_is_registered(pause_fade_sprite) != 0) {
             if (func_00258c48() == 0) {
                 return;
             }
         }
 
-        ((void(*)(void))D_0035f08c)();
-        D_0035f08c = 0;
+        ((void(*)(void))pause_fade_end_cb)();
+        pause_fade_end_cb = 0;
     }
 }
 }  // namespace n00258c80
 
 // 00258cd8 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258cd8
-extern u32 D_0035f068 asm("D_0035f068");
+extern u32 pause_menu_active asm("pause_menu_active");
 /*TARGET 00258cd8*/
 bool Pause::isPause() {
-    s32 v = *(s8*)&D_0035f068;
+    s32 v = *(s8*)&pause_menu_active;
     return v != 0;
 }
 }  // Tz
@@ -646,16 +646,16 @@ namespace n002594b8 {
 // 0022c4b8: moved to src/sasa/event_layout.cpp (linked unit)
 
 struct KV { s16 k; u16 v; };
-extern KV D_00372be0[] asm("D_00372be0");
+extern KV cm_comm_item_icon_msg_table[] asm("cm_comm_item_icon_msg_table");
 /*TARGET 002594b8*/
 // Map key to value through a table terminated by a negative key; -1 if absent.
 int Tz__CmComm__GetItemIconMsgId(int k) asm("Tz__CmComm__GetItemIconMsgId");
 // Map key to value through a table terminated by a negative key; -1 if absent.
 int Tz__CmComm__GetItemIconMsgId(int k) {
     int r = -1;
-    for (s32 i = 0; D_00372be0[i].k >= 0; i++) {
-        if (D_00372be0[i].k == k) {
-            r = D_00372be0[i].v;
+    for (s32 i = 0; cm_comm_item_icon_msg_table[i].k >= 0; i++) {
+        if (cm_comm_item_icon_msg_table[i].k == k) {
+            r = cm_comm_item_icon_msg_table[i].v;
             break;
         }
     }

@@ -2231,14 +2231,14 @@ struct Pair {
     u32 a, b;
 };
 extern u32 ys_vm_allocator asm("ys_vm_allocator");
-extern Pair D_004f6290 asm("D_004f6290");
+extern Pair ys_vm_list asm("ys_vm_list");
 // Sets the script VM allocator and clears the VM list.
 /*TARGET 0016c750*/
 void YS__VM__Init(u32 a) asm("YS__VM__Init");
 void YS__VM__Init(u32 a) {  // list_init_global
     ys_vm_allocator = a;
-    D_004f6290.b = 0;
-    D_004f6290.a = 0;
+    ys_vm_list.b = 0;
+    ys_vm_list.a = 0;
 }
 }  // namespace n0016c750
 

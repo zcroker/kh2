@@ -979,7 +979,7 @@ extern char str_zmovie_pss_fmt[];
 extern char D_00371168[];
 extern char D_00371170[];
 extern u32 region_language;
-extern u8 D_0035e2ec;
+extern u8 sa_event_secret_movie_flag;
 s32 func_002282f0__77693(s32) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__isJumpMode(s32);  // flag_query_by_index
 u32 func_0014abd8(void);
@@ -2562,7 +2562,7 @@ extern s32 D_0034ecd0;
 extern s32 D_0034ecd4;
 extern s32 D_0034ecec;
 extern s32 D_0034ecf0;
-extern s32 D_0034ece4;
+extern s32 ys_message_wall_msg_id;
 extern s64 D_0034ecc0;
 extern s64 D_0034ecc8;
 extern s32 D_0034ecdc;
@@ -4380,8 +4380,8 @@ void YS__PROGRESS__CheckAndSet(s32, s32);
 // 001815d0: moved to src/yasui/libys/progress.cpp
 
 // --------------------
-extern s32 D_0035ece0;
-extern s32 D_003718d0[];
+extern s32 submenu_current_id;
+extern s32 submenu_id_table[];
 void Tz__MenuCommon__SetOneInter(s32);
 void Tz__MenuSound__SetPause(s32);
 void Tz__MenuBase__Init(s32, s32, s32);
@@ -4643,7 +4643,7 @@ void Tz__IShopInfo__SetDataPtr__194a30(void*) asm("Tz__IShopInfo__SetDataPtr");
 extern void* D_0034f248;
 extern void* D_0034f24c;
 extern void* D_01c61af8;
-extern void* D_01c61afc;
+extern void* ys_battle_data_file;
 void YS__WEAPON_ENTRY__SysInit__194a30(void*) asm("YS__WEAPON_ENTRY__SysInit");
 void YS__WEAPON_MSET__SysInit__194a30(void*) asm("YS__WEAPON_MSET__SysInit");
 void sys_table_set_arif__194a30(void*) asm("sys_table_set_arif");

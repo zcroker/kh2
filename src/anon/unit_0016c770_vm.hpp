@@ -35,7 +35,7 @@ typedef char check_YsVm_kids[(offsetof(YsVm, kids_head) == 0x2c) ? 1 : -1];
 typedef char check_YsVm_owner[(offsetof(YsVm, owner) == 0x38) ? 1 : -1];
 typedef char check_YsVm_size[(sizeof(YsVm) == 0x40) ? 1 : -1];
 
-// Head/tail pair (D_004f6290 and YsVm::kids_head).
+// Head/tail pair (ys_vm_list and YsVm::kids_head).
 struct YsVmList {
     u32 head;  // 0x0
     u32 tail;  // 0x4

@@ -242,7 +242,7 @@ u32 func_001708f8(void*, s32);
 u1baa58_prep::W93Res* func_00168b38_prep(u32, s32, s32) asm("bar_find_nth");  // entry_array_find_nth
 void mission_map_prepare_nop(u1baa58_prep::W93Map*);
 void func_00191990(void);
-extern u1baa58_prep::W93UM D_01d49324;
+extern u1baa58_prep::W93UM ys_mission_map;
 extern u1baa58_prep::W93UM D_0034f240_prep asm("ys_status_flags");
 
 // Prepares a mission: loads its map data and turns on the status flags its map flags ask
@@ -254,7 +254,7 @@ void YS__MISSION__prepare(u1baa58_prep::W93Fld* f)
     W93Map* m = func_00168b38_prep(f->f72, 2, 0)->map;
     mission_map_prepare_nop(m);
     f->map = m;
-    D_01d49324.p = m;
+    ys_mission_map.p = m;
     if (f->map->flags & 1) func_00191990();
     if (f->map->flags & 0x20) D_0034f240_prep.u |= 4;
     if (f->map->flags & 0x40) D_0034f240_prep.u |= 0x200;

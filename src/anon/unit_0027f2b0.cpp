@@ -1589,9 +1589,9 @@ namespace Tz { // method 00281238
 u32 func_001a8bd0(...) asm("func_001a8bd0");
 u32 get_bits5_at(...) asm("get_bits5_at");
 // get_bits5_at
-extern u32 D_00374190 asm("D_00374190");
+extern u32 party_info_entry_ids asm("party_info_entry_ids");
 // Returns the party entry id for slot `index`: finds which of the 4 party slots matches
-// the member and reads the id from table D_00374190.
+// the member and reads the id from table party_info_entry_ids.
 /*TARGET 00281238*/
 u32 PartyInfo::GetEntryId(s32 index) {
     u32 i = 0;
@@ -1607,22 +1607,22 @@ u32 PartyInfo::GetEntryId(s32 index) {
             break;
         }
     }
-    return ((u32*)&D_00374190)[i];
+    return ((u32*)&party_info_entry_ids)[i];
 }
 }  // Tz
 
 // 002812c8 (was src/anon/tiny_more2.cpp)
 namespace n002812c8 {
-extern u32 D_00374190 asm("D_00374190");
+extern u32 party_info_entry_ids asm("party_info_entry_ids");
 /*TARGET 002812c8*/
 u32 func_002812c8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_002812c8jjjj");
-u32 func_002812c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_00374190 + ((u32)a0 << 2) + (0)); }
+u32 func_002812c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&party_info_entry_ids + ((u32)a0 << 2) + (0)); }
 }  // namespace n002812c8
 
 // 002812e0 (was src/anon/batch_w36.cpp)
 namespace n002812e0 {
 u8* func_001058e8(void) asm("func_001058e8");
-extern s8 D_00374188[] asm("D_00374188");
+extern s8 party_info_illegal_world_list[] asm("party_info_illegal_world_list");
 /*TARGET 002812e0*/
 // 0x002637e8: definition moved into src/anon/unit_002632d0.cpp
 
@@ -1635,8 +1635,8 @@ s32 Tz__PartyInfo__isIllegalWorld(void) {
     s32 r = 0;
     u8 c = func_001058e8()[12];
     s32 i;
-    for (i = 0; D_00374188[i] >= 0; i++) {
-        if (D_00374188[i] == c) {
+    for (i = 0; party_info_illegal_world_list[i] >= 0; i++) {
+        if (party_info_illegal_world_list[i] == c) {
             r = 1;
             break;
         }

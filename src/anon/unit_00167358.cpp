@@ -64,9 +64,9 @@ s32 D_0034d780 = 0;
 static u8 s_cdCbBuf[0x1000] asm("ys_cd_callback_buffer") __attribute__((used));
 static s32 s_tableIdx asm("ys_pad_button_map_index") __attribute__((used));
 static u32 s_tableStack[4] asm("D_004f5258") __attribute__((used));
-static f32 s_deadZone asm("D_004f5268") __attribute__((used, aligned(4)));
+static f32 s_deadZone asm("ys_pad_stick_dead_zone") __attribute__((used, aligned(4)));
 static f32 s_repeatDelay asm("ys_pad_repeat_delay") __attribute__((used, aligned(4)));
-static f32 s_repeatRate asm("D_004f5270") __attribute__((used, aligned(4)));
+static f32 s_repeatRate asm("ys_pad_repeat_interval") __attribute__((used, aligned(4)));
 
 // 001672c8: first function of this file (buffer alloc + SIF DMA + free), never written before
 namespace p_1672c8 {
@@ -209,14 +209,14 @@ u32 pad_alarm_update(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00167638 (src/anon/batch_w3.cpp)
 namespace p6 {
-extern f32 D_004f5268 asm("D_004f5268");
+extern f32 ys_pad_stick_dead_zone asm("ys_pad_stick_dead_zone");
 extern f32 ys_pad_repeat_delay asm("ys_pad_repeat_delay");
-extern f32 D_004f5270 asm("D_004f5270");
+extern f32 ys_pad_repeat_interval asm("ys_pad_repeat_interval");
 // Sets the pad key repeat timing.
 void pad_set_repeat_timing(f32 x, f32 y, f32 z) {
-    D_004f5268 = x;
+    ys_pad_stick_dead_zone = x;
     ys_pad_repeat_delay = y;
-    D_004f5270 = z;
+    ys_pad_repeat_interval = z;
 }
 }  // namespace p6
 
@@ -240,7 +240,7 @@ void YS__PAD__clear(u32 a, u64 m, u32, u32) {
 namespace p8 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 ys_pad_repeat_delay asm("ys_pad_repeat_delay");
-extern f32 D_004f5270 asm("D_004f5270");
+extern f32 ys_pad_repeat_interval asm("ys_pad_repeat_interval");
 typedef struct S2 { s64 cur, trg, rel, rep; u8 pad[0x20]; f32 t; } S2;
 // Updates pad button state: pressed, released and auto-repeat with initial and repeat
 // delays.
@@ -254,7 +254,7 @@ void pad_update_button_state(S2* p, s64 v) {
     if (p->trg) { p->t = ys_pad_repeat_delay; p->rep = p->trg; return; }
     if (v) {
         p->t -= dk_vsync_func_frame_time;
-        if (p->t <= 0.0f) { p->t = D_004f5270; p->rep = v; }
+        if (p->t <= 0.0f) { p->t = ys_pad_repeat_interval; p->rep = v; }
     }
 }
 }  // namespace p8
@@ -300,7 +300,7 @@ static inline f32 Normalize(QWord* v)
                  : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
-extern f32 D_004f5268 asm("D_004f5268");
+extern f32 ys_pad_stick_dead_zone asm("ys_pad_stick_dead_zone");
 // Reads an analog stick value from the hardware pad input `in`, normalised (with dead
 // zone). Returns the value.
 u32 YS__HARDPAD__get_stick_value(u8* self, u8* in) {
@@ -311,15 +311,15 @@ u32 YS__HARDPAD__get_stick_value(u8* self, u8* in) {
         for (s32 j = 0; j < 2; j++) {
             *(f32*)((u8*)&v + (j << 2)) = in[i * 2 + j + 2] - 127.5f;
             if (*(f32*)((u8*)&v + (j << 2)) > 0.0f) {
-                *(f32*)((u8*)&v + (j << 2)) -= D_004f5268;
+                *(f32*)((u8*)&v + (j << 2)) -= ys_pad_stick_dead_zone;
                 if (*(f32*)((u8*)&v + (j << 2)) < 0.0f) *(f32*)((u8*)&v + (j << 2)) = 0.0f;
                 else { u32 nm = ((j + 1) << (i * 4 + 16)) | mask; mask = nm; }
             } else {
-                *(f32*)((u8*)&v + (j << 2)) += D_004f5268;
+                *(f32*)((u8*)&v + (j << 2)) += ys_pad_stick_dead_zone;
                 if (*(f32*)((u8*)&v + (j << 2)) > 0.0f) *(u32*)((u8*)&v + (j << 2)) = 0;
                 else { u32 nm = ((j + 1) << (i * 4 + 18)) | mask; mask = nm; }
             }
-            *(f32*)((u8*)&v + (j << 2)) /= 127.5f - D_004f5268;
+            *(f32*)((u8*)&v + (j << 2)) /= 127.5f - ys_pad_stick_dead_zone;
         }
         v.v[2] = 0;
         f32 len = Normalize(&v);

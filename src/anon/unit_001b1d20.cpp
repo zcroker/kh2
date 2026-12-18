@@ -150,14 +150,14 @@ u32 ITEMPIC_GetSequenceData() {
 namespace n001b1e80 {
 struct Tk { u32 f0; s32 id; };
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
-extern s32 D_00350f1c asm("D_00350f1c");
+extern s32 ys_itempic_loaded_item asm("ys_itempic_loaded_item");
 extern u32 D_0032b91c asm("D_0032b91c");
 extern u32 D_01d48c44 asm("D_01d48c44");
 void YS__ITEMPIC__ReadImageThread(void) asm("YS__ITEMPIC__ReadImageThread");
 // Starts a task to load the item picture, unless it is none or already loaded.
 void YS__ITEMPIC__ReadImage(s32 id) asm("YS__ITEMPIC__ReadImage");
 void YS__ITEMPIC__ReadImage(s32 id) {
-    if (id == -1 || id == D_00350f1c) return;
+    if (id == -1 || id == ys_itempic_loaded_item) return;
     Tk* t = func_00102818_t(D_0032b91c, 0, 0x55730, (void*)YS__ITEMPIC__ReadImageThread, 4096);
     D_01d48c44 = (u32)t;
     t->id = id;
@@ -166,11 +166,11 @@ void YS__ITEMPIC__ReadImage(s32 id) {
 
 // 001b1ee8 (from src/anon/batch_w85.cpp)
 namespace n001b1ee8 {
-extern s32 D_00350f18 asm("D_00350f18");
-extern u32 D_00350f1c asm("D_00350f1c");
+extern s32 ys_itempic_image_state asm("ys_itempic_image_state");
+extern u32 ys_itempic_loaded_item asm("ys_itempic_loaded_item");
 extern char str_itempic_imd_fmt[] asm("str_itempic_imd_fmt");
 extern u8 ys_itempic_image_buf[] asm("ys_itempic_image_buf");
-extern u32 D_01d44400 asm("D_01d44400");
+extern u32 ys_itempic_use_count asm("ys_itempic_use_count");
 extern u32 D_01d48c44 asm("D_01d48c44");
 void func_00102448(void*, s32) asm("func_00102448");
 void sprintf(char*, const char*, ...) asm("sprintf");
@@ -183,16 +183,16 @@ void YS__ITEMPIC__ReadImageThread(u8* o) asm("YS__ITEMPIC__ReadImageThread");
 void YS__ITEMPIC__ReadImageThread(u8* o) {
     char buf[48];
     u32 v;
-    while (D_00350f18) func_00102448(o, 0);
-    D_00350f18 = 1;
+    while (ys_itempic_image_state) func_00102448(o, 0);
+    ys_itempic_image_state = 1;
     v = *(u32*)&((ItemPicTask*)o)->item_no;
     sprintf(buf, str_itempic_imd_fmt, v);
     func_001688c8(buf);
     YS__FILE__ReadBack(buf, ys_itempic_image_buf, 0, 0);
     while (func_001688b8()) func_00102448(o, 0);
-    D_00350f1c = v;
-    D_00350f18 = 0;
-    D_01d44400 = 0;
+    ys_itempic_loaded_item = v;
+    ys_itempic_image_state = 0;
+    ys_itempic_use_count = 0;
     D_01d48c44 = 0;
 }
 s32 func_001688b8(void) asm("func_001688b8");
@@ -200,25 +200,25 @@ s32 func_001688b8(void) asm("func_001688b8");
 
 // 001b1fc8 (from src/anon/batch_w9.cpp)
 namespace n001b1fc8 {
-extern u32 D_00350f18 asm("D_00350f18");
-extern u32 D_00350f1c asm("D_00350f1c");
+extern u32 ys_itempic_image_state asm("ys_itempic_image_state");
+extern u32 ys_itempic_loaded_item asm("ys_itempic_loaded_item");
 u32 YS__ITEMPIC__CanGetImageData(u32 a) asm("YS__ITEMPIC__CanGetImageData");
 u32 YS__ITEMPIC__CanGetImageData(u32 a) {
-    return D_00350f18 == 0 && D_00350f1c == a;
+    return ys_itempic_image_state == 0 && ys_itempic_loaded_item == a;
 }
 }  // namespace n001b1fc8
 
 // 001b1ff0 (from src/anon/batch_w20.cpp)
 namespace n001b1ff0 {
-extern u32 D_00350f18 asm("D_00350f18");
-extern u32 D_01d44400 asm("D_01d44400");
+extern u32 ys_itempic_image_state asm("ys_itempic_image_state");
+extern u32 ys_itempic_use_count asm("ys_itempic_use_count");
 extern u8 ys_itempic_image_buf[] asm("ys_itempic_image_buf");
 // Returns the item picture image buffer and marks it used; null for no picture.
 u8* YS__ITEMPIC__GetImageData(s32 a) asm("YS__ITEMPIC__GetImageData");
 u8* YS__ITEMPIC__GetImageData(s32 a) {
     if (a == -1) return 0;
-    D_00350f18 = 2;
-    D_01d44400++;
+    ys_itempic_image_state = 2;
+    ys_itempic_use_count++;
     return ys_itempic_image_buf;
 }
 }  // namespace n001b1ff0
@@ -226,13 +226,13 @@ u8* YS__ITEMPIC__GetImageData(s32 a) {
 // 001b2028 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001b2028 {
 void YS__ITEMPIC__FreeImageData() asm("YS__ITEMPIC__FreeImageData");
-extern u32 D_00350f18 asm("D_00350f18");
-extern u32 D_01d44400 asm("D_01d44400");
+extern u32 ys_itempic_image_state asm("ys_itempic_image_state");
+extern u32 ys_itempic_use_count asm("ys_itempic_use_count");
 // Releases one use of the item picture image buffer; marks it free when no one uses it.
 void YS__ITEMPIC__FreeImageData() {
-    u32 v = D_01d44400 - 1;
-    if (((D_01d44400 = v), v) == 0) {
-        D_00350f18 = 0;
+    u32 v = ys_itempic_use_count - 1;
+    if (((ys_itempic_use_count = v), v) == 0) {
+        ys_itempic_image_state = 0;
     }
 }
 }  // namespace n001b2028

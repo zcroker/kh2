@@ -75,7 +75,7 @@ void Tz__CANA__isExistAll(void) {
 
 // 002510d0 (was src/tozawa/smenu_cana.cpp)
 namespace Tz { // method 002510d0
-extern u32 D_0035ee54 asm("D_0035ee54");
+extern u32 cana_lead_data_id asm("cana_lead_data_id");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__CANA__Setup() asm("Tz__CANA__Setup");
@@ -88,7 +88,7 @@ void Tz__CANA__Draw() asm("Tz__CANA__Draw");
 /*TARGET 002510d0*/
 void CANA::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
-    func_002430d8(D_0035ee54);
+    func_002430d8(cana_lead_data_id);
     func_00102448(s0, 1);
     Tz__CANA__Setup();
     func_00242678(17014);

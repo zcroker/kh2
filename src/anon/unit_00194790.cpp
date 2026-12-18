@@ -289,7 +289,7 @@ void Tz__IShopInfo__SetDataPtr__194a30(void*) asm("Tz__IShopInfo__SetDataPtr");
 extern void* D_0034f248 asm("D_0034f248");
 extern void* D_0034f24c asm("D_0034f24c");
 extern void* D_01c61af8 asm("D_01c61af8");
-extern void* D_01c61afc asm("D_01c61afc");
+extern void* ys_battle_data_file asm("ys_battle_data_file");
 void YS__WEAPON_ENTRY__SysInit__194a30(void*) asm("YS__WEAPON_ENTRY__SysInit");
 void YS__WEAPON_MSET__SysInit__194a30(void*) asm("YS__WEAPON_MSET__SysInit");
 void sys_table_set_arif__194a30(void*) asm("sys_table_set_arif");
@@ -374,7 +374,7 @@ void YS__BATTLE__SysInit(void)
     if (e && e->data) Tz__IShopInfo__SetDataPtr__194a30(e->data);
     sys_table_set_sklt__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_sklt), 0)->data);
     sys_table_set_evtp__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_evtp), 0)->data);
-    D_01c61afc = b = func_001b1490__194a30(D_0034f24c);
+    ys_battle_data_file = b = func_001b1490__194a30(D_0034f24c);
     sys_table_set_atkp__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_atkp), 0)->data);
     sys_table_set_ptya__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_ptya), 0)->data);
     sys_table_set_enmp__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_enmp), 0)->data);
@@ -406,13 +406,13 @@ u32 func_00195318() { return D_01c61af8; }
 namespace n00195328 {
 u32 bar_find_nth(...) asm("bar_find_nth");
 u32 _ZN2YS6BATTLE13GetCameraDataEi(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00195328jjjjjjjj");
-extern u8 D_01c61afc asm("D_01c61afc");
+extern u8 ys_battle_data_file asm("ys_battle_data_file");
 // Returns the battle camera data entry `a0` (type 22) from the battle data file, or 0.
 u32 _ZN2YS6BATTLE13GetCameraDataEi(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r6 = r4;
     r5 = (u32)((s32)0u + (22));
-    r4 = *(u32*)((u32)&D_01c61afc);
+    r4 = *(u32*)((u32)&ys_battle_data_file);
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
@@ -428,15 +428,15 @@ namespace n00195360 {
 struct Rec_195360 { u8 pad[8]; s32 v; };
 struct Pair_195360 { s32 a, b; };
 Rec_195360* bar_find_named(s32, s32, s32, s32) asm("bar_find_named");
-extern s32 D_01c61afc asm("D_01c61afc");
+extern s32 ys_battle_data_file asm("ys_battle_data_file");
 extern s8 D_0036d018[] asm("D_0036d018");
 static inline s32 tag_195360(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 static inline Rec_195360* find_195360(s32 g, s32 id) { return bar_find_named(g, id, tag_195360(D_0036d018), 0); }
 // Reads two area info values (records 0x18 and 0x19) into a pair.
 void func_00195360(Pair_195360* out) asm("func_00195360");
 void func_00195360(Pair_195360* out) {
-    Rec_195360* a = find_195360(D_01c61afc, 0x18);
-    Rec_195360* b = find_195360(D_01c61afc, 0x19);
+    Rec_195360* a = find_195360(ys_battle_data_file, 0x18);
+    Rec_195360* b = find_195360(ys_battle_data_file, 0x19);
     s32 x = a->v; s32 y = b->v;
     out->a = x; out->b = y;
 }

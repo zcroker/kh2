@@ -92,7 +92,7 @@ extern u32 D_0035f240;
 extern u32 menu_base_phase;
 extern u32 D_0035f310;
 extern u32 m_card_info;
-extern s16 D_0035ecc8;
+extern s16 menu_sound_common_se;
 extern u32 D_0035f578;
 extern u8 cm_top_cur_pos;
 extern u8 D_00360000;
@@ -107,10 +107,10 @@ extern f32 D_0036ce9c;
 extern u8 cmdata_entries;
 extern f32 D_003760a0;
 extern f32 D_003760a4;
-extern s16 D_003717c8;
+extern s16 menu_sound_se_id_table;
 extern u8 dk_map_color_default;
 extern u8 dk_map_color_loaded;
-extern u32 D_004f6290;
+extern u32 ys_vm_list;
 
 static inline u32 addr_D_00347e60() { return (u32)&dk_sprite_vtable; }
 static inline u32 addr_D_00347f98() { return (u32)&dk_obj2d_vtable; }

@@ -51,7 +51,7 @@ extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 D_00288308[] asm("D_00288308");
 extern s16 menu_basic_next_menu asm("menu_basic_next_menu");
 extern s16 menu_basic_next_menu2 asm("menu_basic_next_menu2");
-extern u8 D_0035f328 asm("D_0035f328");
+extern u8 menu_basic_thread_running asm("menu_basic_thread_running");
 extern void* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern s32 menu_basic_image_freeze asm("menu_basic_image_freeze");
 extern s32 menu_basic_layout asm("menu_basic_layout");
@@ -82,7 +82,7 @@ void Tz__MenuBasic__Init(void) {
     r = func_001063c0(0x5C, func_00103570());
     YI__LAYOUT__LAYOUT(r);
     menu_basic_layout = r;
-    D_0035f328 = 0;
+    menu_basic_thread_running = 0;
     TASK_MANAGER__create_thread(((Ta80Sys*)func_00103eb0())->task_mgr, 0, 0x7CE, D_00288308, 0x1000);
 }
 }  // namespace n002880b8
@@ -91,7 +91,7 @@ void Tz__MenuBasic__Init(void) {
 namespace n002881c0 {
 struct W268VObj { void (**vt)(W268VObj*); };
 struct W268FnHolder { u8 pad[8]; void (*fn)(void); };
-extern u8 D_0035f328 asm("D_0035f328");
+extern u8 menu_basic_thread_running asm("menu_basic_thread_running");
 extern s16 menu_basic_menu_id asm("menu_basic_menu_id");
 extern s16 menu_basic_next_menu asm("menu_basic_next_menu");
 extern s16 menu_basic_next_menu2 asm("menu_basic_next_menu2");
@@ -99,7 +99,7 @@ extern W268VObj* D_0035f334 asm("D_0035f334");
 extern W268VObj* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern W268VObj* menu_basic_image_freeze asm("menu_basic_image_freeze");
 extern W268VObj* menu_basic_layout asm("menu_basic_layout");
-extern s32 D_0035f344 asm("D_0035f344");
+extern s32 menu_basic_fade_end_cb asm("menu_basic_fade_end_cb");
 extern u8 lead_data_layfile[] asm("lead_data_layfile");
 extern s32 func_00103398(s32) asm("func_00103398");
 extern s32 func_001033b0(s32) asm("func_001033b0");
@@ -113,7 +113,7 @@ extern void layfile_free_data(void*) asm("layfile_free_data");
 void Tz__MenuBasic__Exit(void) asm("Tz__MenuBasic__Exit");
 void Tz__MenuBasic__Exit(void)
 {
-    if (D_0035f328) {
+    if (menu_basic_thread_running) {
         s32 id = func_00103398(menu_basic_menu_id);
         if (func_001033b0(menu_basic_menu_id) != 1) {
             campmenu_find_entry(id)->fn();
@@ -127,9 +127,9 @@ void Tz__MenuBasic__Exit(void)
     if (menu_basic_image_freeze) { menu_basic_image_freeze->vt[1](menu_basic_image_freeze); menu_basic_image_freeze = 0; }
     if (menu_basic_layout) { menu_basic_layout->vt[1](menu_basic_layout); menu_basic_layout = 0; }
     menu_basic_menu_id = -1;
-    D_0035f344 = 0;
+    menu_basic_fade_end_cb = 0;
     menu_basic_next_menu = -1;
-    D_0035f328 = 0;
+    menu_basic_thread_running = 0;
     menu_basic_next_menu2 = -1;
 }
 }  // namespace n002881c0
@@ -191,7 +191,7 @@ void func_002883f8(void* self) {}
 // 00288400 (was src/anon/auto80_199_queue.cpp)
 namespace n00288400 {
 // Menu basic step: with no menu leaves pause and returns 1. Otherwise, on an exit request calls
-// reset_globals_chain, then always runs the menu thread (D_0035f328 set while it runs) and returns
+// reset_globals_chain, then always runs the menu thread (menu_basic_thread_running set while it runs) and returns
 // 0.
 /*TARGET 00288400*/
 u32 func_00288400(u32 a0) asm("_Z13func_00288400j");
@@ -205,9 +205,9 @@ u32 func_00288400(u32 a0) {
         reset_globals_chain();
     }
 
-    D_0035f328 = 1;
+    menu_basic_thread_running = 1;
     Tz__MenuBasic__MenuThread(a0);
-    D_0035f328 = 0;
+    menu_basic_thread_running = 0;
     return 0;
 }
 }  // namespace n00288400
@@ -343,7 +343,7 @@ void dk__Sprite__create(void*, s32, void*, void*, s32, s32) asm("dk__Sprite__cre
 extern W246UP menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern void* menu_basic_image_freeze asm("menu_basic_image_freeze");
 extern void* menu_basic_layout asm("menu_basic_layout");
-extern void (*D_0035f344)() asm("D_0035f344");
+extern void (*menu_basic_fade_end_cb)() asm("menu_basic_fade_end_cb");
 // Starts the camp menu fade-out with done callback `cb`. When paused it uses the plain
 // fade; otherwise it sets up the fade sprite from the menu layout and plays it.
 /*TARGET 00288670*/
@@ -362,14 +362,14 @@ void Tz__MenuBasic__StartFade(void (*cb)()) {
     ((DkSprite*)menu_basic_fade_sprite.c)->sq_num = on;
     menu_basic_fade_sprite.o->sub.set(8);
     menu_basic_fade_sprite.c[405] = on;
-    D_0035f344 = cb;
+    menu_basic_fade_end_cb = cb;
 }
 }  // namespace n00288670
 
 // 00288750 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00288750
 extern u32 menu_basic_fade_sprite asm("menu_basic_fade_sprite");
-extern u32 D_0035f344 asm("D_0035f344");
+extern u32 menu_basic_fade_end_cb asm("menu_basic_fade_end_cb");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
 u32 func_00258cd8(...) asm("func_00258cd8");
@@ -387,7 +387,7 @@ void MenuBasic::EndFade(void (*cb)()) {
     dk_obj2d_is_registered(menu_basic_fade_sprite);
     func_00138c10(menu_basic_fade_sprite, 4);
     ((DkSprite*)menu_basic_fade_sprite)->sq_num = 0xFFFFFFFFu;
-    D_0035f344 = s1;
+    menu_basic_fade_end_cb = s1;
 }
 }  // Tz
 
@@ -447,7 +447,7 @@ namespace n00288870 {
 /*TARGET 00288870*/
 void menubasic_run_end_fade_callback(void) asm("_Z31menubasic_run_end_fade_callbackv");
 void menubasic_run_end_fade_callback(void) {
-    if (D_0035f344 == 0) {
+    if (menu_basic_fade_end_cb == 0) {
         return;
     }
 
@@ -457,8 +457,8 @@ void menubasic_run_end_fade_callback(void) {
         }
     }
 
-    ((void(*)(void))D_0035f344)();
-    D_0035f344 = 0;
+    ((void(*)(void))menu_basic_fade_end_cb)();
+    menu_basic_fade_end_cb = 0;
 }
 }  // namespace n00288870
 

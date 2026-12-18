@@ -97,7 +97,7 @@ extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 extern u128 D_01da8c40[] asm("D_01da8c40");
 extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
-extern u8 D_01dac550[] asm("D_01dac550");
+extern u8 dma_pri_list256[] asm("dma_pri_list256");
 void func_00224600(void* out, const void* m, const void* v) asm("func_00224600");
 /*TARGET 00213ea8*/
 /* Model draw (sibling of func_0020f338): builds the GIF/VIF packet for one model
@@ -553,7 +553,7 @@ u32 func_00213ea8(MdlHdr* mdl, u128* param)
         "\tlqc2 $vf29, 80(%0)\n"
         ".set at\n.set reorder\n"
         : : "r"(D_00359970));
-    register void* tb2 asm("$9") = D_01dac550;
+    register void* tb2 asm("$9") = dma_pri_list256;
     spr->f180.v = tb2;
     asm volatile(
         ".set noreorder\n.set noat\n"
@@ -2097,7 +2097,7 @@ extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 extern u128 D_01da8c40[] asm("D_01da8c40");
 extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
-extern u8 D_01dac550[] asm("D_01dac550");
+extern u8 dma_pri_list256[] asm("dma_pri_list256");
 // Builds the GIF packet for a model (`mdl`) from its command list: texture and
 // CLUT setup, fog, vertex positions, normals and colours.
 // Returns the packet size or end (probably the next free quadword).
@@ -2357,7 +2357,7 @@ u32 func_00215f28(MdlHdr* mdl, u128* param)
         : "memory");
     }
     {
-    register void* tb2 asm("$9") = D_01dac550;
+    register void* tb2 asm("$9") = dma_pri_list256;
     spr->f180.v = tb2;
     }
     asm volatile(".set noreorder\n.set noat\n"

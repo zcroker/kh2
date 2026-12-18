@@ -46,17 +46,17 @@ namespace n00288b18 {
 /*TARGET 00288b18*/
 void func_00288b18(u32 a0) asm("_Z13func_00288b18j");
 void func_00288b18(u32 a0) {
-    if (D_0035f34c != a0) {
-        if (D_0035f34c != 0) {
-            D_0035f350 = D_0035f34c;
+    if (menu_pad_owner != a0) {
+        if (menu_pad_owner != 0) {
+            menu_pad_prev_owner = menu_pad_owner;
         }
-        D_0035f34c = a0;
+        menu_pad_owner = a0;
     } else {
         D_0035f348 = (u8)(D_0035f348 + 1);
     }
 
     if (func_00103b38() != 0) {
-        Tz__MenuBase__SavePadInit(D_0035f34c);
+        Tz__MenuBase__SavePadInit(menu_pad_owner);
     }
 }
 }  // namespace n00288b18
@@ -69,10 +69,10 @@ void Tz__MenuBase__SavePadExit(void) asm("Tz__MenuBase__SavePadExit");
 
 s32 func_00103b38(void) asm("func_00103b38");
 extern s8 D_0035f348 asm("D_0035f348");
-extern u32 D_0035f34c asm("D_0035f34c");
-extern u32 D_0035f350 asm("D_0035f350");
+extern u32 menu_pad_owner asm("menu_pad_owner");
+extern u32 menu_pad_prev_owner asm("menu_pad_prev_owner");
 // Selection end handler: restores the pad state when needed; if the nesting counter is nonzero
-// decrements it, else moves the pending value D_0035f350 into D_0035f34c and clears it.
+// decrements it, else moves the pending value menu_pad_prev_owner into menu_pad_owner and clears it.
 /*TARGET 00288b78*/
 void Select_End(void*) asm("_ZN2Tz6Select3EndEv");
 void Select_End(void*) {
@@ -82,36 +82,36 @@ void Select_End(void*) {
         (*c)--;
         return;
     }
-    u32 n = D_0035f350;
-    if (n) D_0035f34c = n;
-    else D_0035f34c = 0;
-    D_0035f350 = 0;
+    u32 n = menu_pad_prev_owner;
+    if (n) menu_pad_owner = n;
+    else menu_pad_owner = 0;
+    menu_pad_prev_owner = 0;
 }
 }  // namespace n00288b78
 
 // 00288be8 (was src/anon/batch_w20.cpp)
 namespace n00288be8 {
-extern u8* D_0035f34c asm("D_0035f34c");
+extern u8* menu_pad_owner asm("menu_pad_owner");
 /*TARGET 00288be8*/
-// Dispatches through slot 0 of the object at D_0035f34c, passing the caller's return address.
+// Dispatches through slot 0 of the object at menu_pad_owner, passing the caller's return address.
 u32 Tz__Select__Alloc(u32 a) asm("Tz__Select__Alloc");
-// Dispatches through slot 0 of the object at D_0035f34c, passing the caller's return address.
+// Dispatches through slot 0 of the object at menu_pad_owner, passing the caller's return address.
 u32 Tz__Select__Alloc(u32 a) {
-    u8* o = D_0035f34c;
+    u8* o = menu_pad_owner;
     return (*(u32 (**)(u8*, u32, void*))(*(u8**)o))(o, a, __builtin_return_address(0));
 }
 }  // namespace n00288be8
 
 // 00288c20 (was src/anon/batch_w21.cpp)
 namespace n00288c20 {
-extern void** D_0035f34c asm("D_0035f34c");
+extern void** menu_pad_owner asm("menu_pad_owner");
 typedef void (*Slot1Fn)(void*, void*);
 // Frees a select cursor through the select pool (virtual slot 1).
 /*TARGET 00288c20*/
 void Tz__Select__Free(void* a) asm("Tz__Select__Free");
 void Tz__Select__Free(void* a) {
     if (a) {
-        void** o = D_0035f34c;
+        void** o = menu_pad_owner;
         (*(Slot1Fn*)((u8*)*o + 4))(o, a);
     }
 }

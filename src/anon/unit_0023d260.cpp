@@ -59,7 +59,7 @@ void Tz__MenuCommon__BootInit(void) {
 
 // 0023d2b0 (was src/anon/tiny_more2.cpp)
 namespace n0023d2b0 {
-extern u32 D_0035eb48 asm("D_0035eb48");
+extern u32 menu_common_last_access_slot asm("menu_common_last_access_slot");
 extern u32 D_0035eb4c asm("D_0035eb4c");
 /*TARGET 0023d2b0*/
 // 0x0022d3b8: definition moved into src/anon/unit_0022d358.cpp
@@ -67,21 +67,21 @@ extern u32 D_0035eb4c asm("D_0035eb4c");
 void menucommon_boot_reset_ids(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z25menucommon_boot_reset_idsjjjj");
 // 0x0022d3b8: definition moved into src/anon/unit_0022d358.cpp
 
-void menucommon_boot_reset_ids(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 v=(u32)((s32)-1); D_0035eb48=v; D_0035eb4c=v; }
+void menucommon_boot_reset_ids(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 v=(u32)((s32)-1); menu_common_last_access_slot=v; D_0035eb4c=v; }
 }  // namespace n0023d2b0
 
 // 0023d2c8 (was src/anon/tiny_more2.cpp)
 namespace n0023d2c8 {
-extern u32 D_0035eb48 asm("D_0035eb48");
+extern u32 menu_common_last_access_slot asm("menu_common_last_access_slot");
 extern u32 D_0035eb4c asm("D_0035eb4c");
 /*TARGET 0023d2c8*/
 void store_globals_two_c(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z19store_globals_two_cjjjj");
-void store_globals_two_c(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_0035eb48 = a0; D_0035eb4c = a1; }
+void store_globals_two_c(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; menu_common_last_access_slot = a0; D_0035eb4c = a1; }
 }  // namespace n0023d2c8
 
 // 0023d2e0 (was src/anon/batch_w2.cpp)
 namespace n0023d2e0 {
-extern s32 D_0035eb48 asm("D_0035eb48");
+extern s32 menu_common_last_access_slot asm("menu_common_last_access_slot");
 /*TARGET 0023d2e0*/
 // 0x00222978: definition moved into src/anon/unit_00222548.cpp
 
@@ -91,7 +91,7 @@ s32 Tz__MenuCommon__GetLastAccessSlot(s32* out) asm("Tz__MenuCommon__GetLastAcce
 
 // Returns 0 (and stores 0) when the value is unset (-1).
 s32 Tz__MenuCommon__GetLastAccessSlot(s32* out) {  // store_global_test_result
-    s32 v = D_0035eb48;
+    s32 v = menu_common_last_access_slot;
     s32 none = (v == -1);
     *out = none ? 0 : v;
     return none ^ 1;

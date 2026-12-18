@@ -58,9 +58,9 @@ extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
-extern s8 D_0035f5a1 asm("D_0035f5a1");
+extern s8 jm_album_load_index asm("jm_album_load_index");
 extern s8 D_0035f5a2 asm("D_0035f5a2");
-extern s8 D_0035f5a3 asm("D_0035f5a3");
+extern s8 jm_album_gra_load_requested asm("jm_album_gra_load_requested");
 struct Fade { u8 pad[408]; };
 struct Obj { u8 pad[408]; void* x198; u8 pad2[8]; s32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; u8 pad4[4]; };
 void Tz__Select__SetItem(s32, s32, s32, s32, s32, s32, s16*, s16*) asm("Tz__Select__SetItem");
@@ -94,8 +94,8 @@ void Tz__JmAlbum__Setup(void) {
     u8* par = jm_parent();
     Seq* seq = (Seq*)jm_seqtbl();
     D_0035f5a0 = -1;
-    D_0035f5a1 = -1;
-    D_0035f5a3 = 0;
+    jm_album_load_index = -1;
+    jm_album_gra_load_requested = 0;
     D_0035f5a2 = 0;
     select_clear_items(jiminy_list_sel);
     if (!Tz__SelHist__isExist(0)) Tz__SelHist__Create(0, -1, 0);
@@ -601,7 +601,7 @@ namespace n00298ee0 {
 // 0x00295710: definition moved into src/anon/unit_00292e60.cpp
 extern u32 jm_album_layfile asm("jm_album_layfile");
 extern s16* D_0035f598 asm("D_0035f598");
-extern s8 D_0035f5a1 asm("D_0035f5a1");
+extern s8 jm_album_load_index asm("jm_album_load_index");
 extern u8 D_0035f5a2 asm("D_0035f5a2");
 void func_0023f900(u32) asm("func_0023f900");
 s32 func_00292630(void) asm("func_00292630");
@@ -620,7 +620,7 @@ void Tz__JmAlbum__FileAlloc(void)
     char buf[32];
     func_0023f900(jm_album_layfile);
     if (func_00292630()) return;
-    s8* s = func_002983d8(D_0035f598[D_0035f5a1 + 2]);
+    s8* s = func_002983d8(D_0035f598[jm_album_load_index + 2]);
     strcpy(buf, func_00293de8(s[0]));
     strcat(buf, (char*)s + 1);
     func_0023fa08(jm_album_layfile, func_00293db8(3, buf));
@@ -653,8 +653,8 @@ void LayFileReset(void) {
 // 00298fe8 (was src/tozawa/jm_album.cpp)
 namespace Tz { // method 00298fe8
 extern u32 D_0035f598 asm("D_0035f598");
-extern s8 D_0035f5a1 asm("D_0035f5a1");
-extern u8 D_0035f5a3 asm("D_0035f5a3");
+extern s8 jm_album_load_index asm("jm_album_load_index");
+extern u8 jm_album_gra_load_requested asm("jm_album_gra_load_requested");
 u32 LoadDataIsFlushing() asm("_ZN2Tz18LoadDataIsFlushingEv");
 void LayFileBuildData(void*, u32) asm("strcpy");
 void LayFileSetImdData(u32, u32) asm("strcat");
@@ -669,10 +669,10 @@ void JmAlbum::RequestGraLoad(s32 albumIndex) {
     u32 off = (u32)idx;
     off <<= 1;
     off += D_0035f598;
-    D_0035f5a1 = (s8)albumIndex;
+    jm_album_load_index = (s8)albumIndex;
     u32 albumData = (u32)GetAlbumData(((s16*)off)[2]);
     if (LoadDataIsFlushing() != 0) {
-        D_0035f5a3 = 0;
+        jm_album_gra_load_requested = 0;
         return;
     }
     u32 v = GetImageName(*(s8*)albumData);
@@ -681,7 +681,7 @@ void JmAlbum::RequestGraLoad(s32 albumIndex) {
     LayFileReset();
     RequestLoad(3, buf, 0);
     LoadDataFlush();
-    D_0035f5a3 = 1;
+    jm_album_gra_load_requested = 1;
 }
 }  // Tz
 
@@ -740,8 +740,8 @@ void func_00138c68(Ctl2990 *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jm_album_layfile asm("jm_album_layfile");
-extern s8 D_0035f5a1 asm("D_0035f5a1");
-extern u8 D_0035f5a3 asm("D_0035f5a3");
+extern s8 jm_album_load_index asm("jm_album_load_index");
+extern u8 jm_album_gra_load_requested asm("jm_album_gra_load_requested");
 // Refreshes the photo pictures on the Journal Album page: loads the image for each shown
 // photo and creates its sprite.
 /*TARGET 00299090*/
@@ -755,12 +755,12 @@ void Tz__JmAlbum__UpdateGra(void)
   {
     return;
   }
-  if ((D_0035f5a3 == 0) && (D_0035f5a1 >= 0))
+  if ((jm_album_gra_load_requested == 0) && (jm_album_load_index >= 0))
   {
-    func_00298fe8(D_0035f5a1);
+    func_00298fe8(jm_album_load_index);
     return;
   }
-  if ((double) ((D_0035f5a1 < 0) || func_00292630()))
+  if ((double) ((jm_album_load_index < 0) || func_00292630()))
   {
     return;
   }
@@ -783,8 +783,8 @@ void Tz__JmAlbum__UpdateGra(void)
   s32 a = func_0023aa18(s);
   tz_menu_priority += 0;
   func_00138c68(c, a, func_0023aa38(s));
-  D_0035f5a1 = -1;
-  D_0035f5a3 = 0;
+  jm_album_load_index = -1;
+  jm_album_gra_load_requested = 0;
 }
 }  // namespace n00299090
 

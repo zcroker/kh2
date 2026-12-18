@@ -4,7 +4,7 @@
  *   stepping through the table, and an item's stat entry (by equip id for equipment); lookups in
  *   the treasure table (12-byte entries): a box by world, room and number, or an event-type box by
  *   id.
- * Globals: D_0032dedc (the loaded tables). Connections: the menus and YS::TREASURE in the field.
+ * Globals: save_treasure_opened_flags (the loaded tables). Connections: the menus and YS::TREASURE in the field.
  */
 #include "../common/types.h"
 
@@ -65,14 +65,14 @@ struct RING {
 // interblock scheduling. The second part is unit_001a82f0.cpp.
 extern "C" {
 ITEM_FILE* D_01c6cb90 __attribute__((aligned(8)));
-TBOX_FILE* D_01c6cb98 __attribute__((aligned(8)));
+TBOX_FILE* ys_treasure_table __attribute__((aligned(8)));
 }
 #define s_item D_01c6cb90
-#define s_tbox D_01c6cb98
+#define s_tbox ys_treasure_table
 
 extern "C" {
 extern void* ys_player;
-extern u32 D_0032dedc[];
+extern u32 save_treasure_opened_flags[];
 void sys_table_set_item_stat(void*);
 s32 item_stat_find(u32);
 u32 YS__MESSAGE__Get(u32);

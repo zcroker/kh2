@@ -23,7 +23,7 @@
 
 // 00247ff0 (was src/tozawa/smenu_mu.cpp)
 namespace Tz { // method 00247ff0
-extern u32 D_0035ed48 asm("D_0035ed48");
+extern u32 mumi_lead_data_id asm("mumi_lead_data_id");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__MUMI__Setup() asm("Tz__MUMI__Setup");
@@ -35,7 +35,7 @@ void Tz__MUMI__Draw() asm("Tz__MUMI__Draw");
 /*TARGET 00247ff0*/
 void MUMI::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
-    func_002430d8(D_0035ed48);
+    func_002430d8(mumi_lead_data_id);
     func_00102448(s0, 1);
     Tz__MUMI__Setup();
     while (1) {
@@ -999,7 +999,7 @@ void func_00249770(void) {
 
 // 00249940 (was src/tozawa/smenu_tr.cpp)
 namespace Tz { // method 00249940
-extern u32 D_0035ed6c asm("D_0035ed6c");
+extern u32 trte_lead_data_id asm("trte_lead_data_id");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__TRTE__Setup() asm("Tz__TRTE__Setup");
@@ -1012,7 +1012,7 @@ void Tz__TRTE__Draw() asm("Tz__TRTE__Draw");
 /*TARGET 00249940*/
 void TRTE::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
-    func_002430d8(D_0035ed6c);
+    func_002430d8(trte_lead_data_id);
     func_00102448(s0, 1);
     Tz__TRTE__Setup();
     func_00242678(18014);

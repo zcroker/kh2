@@ -85,7 +85,7 @@ u8* func_001050d8(s32) asm("func_001050d8");
 void YS__CHANGEFORM__begin(void*, void*, s32, s32) asm("YS__CHANGEFORM__begin");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 void YS__SACRIFICE__StartForm(s32) asm("YS__SACRIFICE__StartForm");
-extern u8 D_0032f054 asm("D_0032f054");
+extern u8 save_current_form_id asm("save_current_form_id");
 extern u8 save_data[] asm("save_data");
 // Starts a Drive form change to form `id` (if not already in it): creates the change-
 // form object; for a real form it plays motion 52, stops movement and starts the form.
@@ -95,7 +95,7 @@ void YS__CHANGEFORM__Start(u8* self, s32 id) asm("YS__CHANGEFORM__Start");
 void YS__CHANGEFORM__Start(u8* self, s32 id)
 {
     YS__OBJ__is_exist(self);
-    if (id == D_0032f054) return;
+    if (id == save_current_form_id) return;
     u8* o = func_001050d8(32);
     YS__CHANGEFORM__begin(o, self, id, 0);
     if (id) {
@@ -135,11 +135,11 @@ u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b6c20 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001b6c20 {
-extern u8 D_0032f054 asm("D_0032f054");
+extern u8 save_current_form_id asm("save_current_form_id");
 u32 func_001050d8(u32, u32, u32, u32) asm("_Z13func_001050d8jjjj");
 u32 YS__CHANGEFORM__begin(u32, u32, u32, u32) asm("_Z21YS__CHANGEFORM__beginjjjj");
 // Ends a form change capture: calls func_001050d8 with 32 and the original arguments, then calls
-// YS__CHANGEFORM__begin on its result for object a0 with the byte at D_0032f054 (probably the
+// YS__CHANGEFORM__begin on its result for object a0 with the byte at save_current_form_id (probably the
 // current form id).
 /*TARGET 001b6c20*/
 u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__CHANGEFORM__CaptureEndjjjj");
@@ -150,7 +150,7 @@ u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 (*fp_call4_001050d8)(u32, u32, u32, u32) = func_001050d8;
     r2 = fp_call4_001050d8(r4, r5, r6, r7);
     r5 = r16;
-    r6 = (u32)(*(u8*)((u32)&D_0032f054));
+    r6 = (u32)(*(u8*)((u32)&save_current_form_id));
     r4 = r2;
     r7 = 0u;
     return YS__CHANGEFORM__begin(r4, r5, r6, r7);
@@ -164,13 +164,13 @@ namespace n001b6c60 {
 void YS__VOICE__stop(u32) asm("YS__VOICE__stop");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__CHANGEFORM__begin(void*, u8*, u32, u32) asm("YS__CHANGEFORM__begin");
-extern u8 D_0032f054 asm("D_0032f054");
+extern u8 save_current_form_id asm("save_current_form_id");
 // Drive form ends on death: stops the voice and starts changing back.
 /*TARGET 001b6c60*/
 void YS__CHANGEFORM__Dead(u8* p) asm("YS__CHANGEFORM__Dead");
 void YS__CHANGEFORM__Dead(u8* p) {
     YS__VOICE__stop((u32)YS_PARTY(p)->voice);
-    D_0032f054 = 0;
+    save_current_form_id = 0;
     YS__CHANGEFORM__begin(func_001050d8(32), p, 0, 0);
 }
 }  // namespace n001b6c60
@@ -1099,7 +1099,7 @@ s32 YS__CACHE_BUFF__FixAlloc(s32) asm("YS__CACHE_BUFF__FixAlloc");
 void cache_buff_handle_release(void) asm("cache_buff_handle_release");
 void qwbuf_sync_reset(s32) asm("qwbuf_sync_reset");
 extern u32 qwbuf_end asm("qwbuf_end");
-extern u8 D_003511c3 asm("D_003511c3");
+extern u8 qwbuf_from_cache_buff asm("qwbuf_from_cache_buff");
 extern u32 qwbuf_cur asm("qwbuf_cur");
 typedef struct { u32 start; u32 end; u32 data; } Buf;
 // Allocates `n`+1 quadwords for a buffer: small requests come from the ring buffer
@@ -1112,13 +1112,13 @@ void qwbuf_alloc(Buf* b, s32 n) {
     if (n != 0) {
         n++;
         if ((u32)n < 1024) {
-            D_003511c3 = 0;
+            qwbuf_from_cache_buff = 0;
             if (qwbuf_end < qwbuf_cur + n * 16) qwbuf_sync_reset(n * 16);
             b->start = qwbuf_cur;
             qwbuf_cur += n * 16;
         } else {
             b->start = YS__CACHE_BUFF__FixAlloc(n * 16);
-            D_003511c3 = 1;
+            qwbuf_from_cache_buff = 1;
         }
         b->end = b->start + n * 16;
         b->data = b->start + 16;
@@ -1131,14 +1131,14 @@ namespace n001b7f30 {
 extern void (**D_0032b914)() asm("D_0032b914");
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void func_00170c00(void*) asm("func_00170c00");
-extern u8 D_003511c3 asm("D_003511c3");
-// Releases a cache buffer handle: when it has a block and D_003511c3 is 1, syncs and frees the
+extern u8 qwbuf_from_cache_buff asm("qwbuf_from_cache_buff");
+// Releases a cache buffer handle: when it has a block and qwbuf_from_cache_buff is 1, syncs and frees the
 // block; the handle is always cleared.
 /*TARGET 001b7f30*/
 void cache_buff_handle_release(u32* t) asm("cache_buff_handle_release");
 void cache_buff_handle_release(u32* t) {
     if (t[0]) {
-        if (D_003511c3 == 1) {
+        if (qwbuf_from_cache_buff == 1) {
             qwbuf_sync_reset();
             func_00170c00((void*)t[0]);
         }
@@ -1173,12 +1173,12 @@ void qwbuf_sync_reset(void) {
 
 // 001b7fd0 (was src/anon/batch_w6.cpp)
 namespace n001b7fd0 {
-extern u8 D_003511c3 asm("D_003511c3");
+extern u8 qwbuf_from_cache_buff asm("qwbuf_from_cache_buff");
 extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
 /*TARGET 001b7fd0*/
 u32 check_two_globals(void) asm("check_two_globals");
 u32 check_two_globals(void) {
-    if (D_003511c3 != 0) return 0;
+    if (qwbuf_from_cache_buff != 0) return 0;
     return qwbuf_on_spr == 1;
 }
 }  // namespace n001b7fd0

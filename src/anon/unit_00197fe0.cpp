@@ -25,7 +25,7 @@ extern "C" {
 extern u8 D_00350388;
 extern u8 ys_stdobj_vtable[];
 extern u8 ys_voice_ee_vtable[];
-extern u8 D_0032f054;
+extern u8 save_current_form_id;
 extern StdGlobal34e948* ys_player;
 void YS__OBJ__OBJ(void*, u32, u32*, s32, s32);
 void* bar_find_nth(s32, s32, s32);
@@ -74,13 +74,13 @@ void YS__OBJENTRY__actor_obj_ctor(u8* o, u32* a, u32 b, u32 c) {
 
 struct JS_198040 { u8 pad[0x26]; u16 h[7]; };
 JS_198040* get_data_1c7cc10(void);
-// Returns a 16-bit value for kind 1 picked from the current game data by mode D_0032f054
+// Returns a 16-bit value for kind 1 picked from the current game data by mode save_current_form_id
 // (0-6); 0 for other kinds.
 u16 func_00198040(s32 kind) {
     JS_198040* p = get_data_1c7cc10();
     u16 result;
     if (kind == 1) {
-        switch (D_0032f054) {
+        switch (save_current_form_id) {
         case 1: result = p->h[1]; break;
         default: result = p->h[0]; break;
         case 2: result = p->h[2]; break;

@@ -160,7 +160,7 @@ s32 select_cursor_prev_enabled(ListCur* o, s16* cur, s16* top);  // 0x00289d28: 
 struct JmSrc { u8 pad[18]; u16 f18; u16 f20; };
 extern "C" {
 extern u32 D_004f63a0;
-extern u8 D_0032f054;
+extern u8 save_current_form_id;
 extern s32 D_00350cd0;
 u32 func_001d1438(u32);
 u32 func_0017df70(s32);
@@ -179,7 +179,7 @@ extern "C" {
 extern u32 D_004f63a0;
 extern u32 D_004f63a8;
 extern u32 D_004f63ac;
-extern u8 D_0032f054;
+extern u8 save_current_form_id;
 u32 func_001d1438(u32);
 s32 YS__OBJENTRY__IsActor(u32);  // check_flag_4000_type
 s32 YS__OBJENTRY__AllocFriendPriority(u32);  // in_id_special_range

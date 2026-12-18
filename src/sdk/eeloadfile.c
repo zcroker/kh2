@@ -11,7 +11,7 @@
  *   loadfile_iop_read, loadfile_iop_set_val, loadfile_load_module, sceSifLoadElfPart,
  *   sceSifLoadFileReset, sceSifLoadModule and 7 more.
  */
-int D_00366180 = -1;
+int loadfile_bind_state = -1;
 char *D_00366184 = "....";
 
 /* 0030dd70 loadfile_bind (was src/sdk/sdk_w1329.c) */
@@ -19,7 +19,7 @@ extern int sceSifCallRpc_0dd70(void *cd, int fno, int mode, void *send, int ssiz
 extern int sceSifBindRpc_0dd70(void *cd, unsigned int rpc, int mode) asm("sceSifBindRpc");
 struct CD_0dd70 { int pad[9]; void *serve; int pad2[2]; };
 struct B4_0dd70 { char b[4]; };
-extern int D_00366180_0dd70 asm("D_00366180");
+extern int D_00366180_0dd70 asm("loadfile_bind_state");
 extern struct CD_0dd70 D_01e38e40_cd_0dd70 asm("loadfile_rpc_client");
 extern struct B4_0dd70 D_01e38c40_b4_0dd70 asm("loadfile_rpc_buf");
 extern struct B4_0dd70 D_01e38e68_0dd70 asm("D_01e38e68");
@@ -59,7 +59,7 @@ int loadfile_check_version(void)
 }
 
 /* 0030df00 sceSifLoadFileReset (was src/sdk/sdk_w513.c) */
-extern int D_00366180_0df00 asm("D_00366180");
+extern int D_00366180_0df00 asm("loadfile_bind_state");
 extern char D_01e38e68_0df00[] asm("D_01e38e68");
 extern int func_002fde18_0df00(void *, int, int) asm("memset");
 int sceSifLoadFileReset(void)

@@ -64,7 +64,7 @@ struct Pos24 { s16 f0, f2, f4, f6, f8, f10; s16 r[6]; };
 extern "C" {
 extern Pos24 dk_bgse_loaded_info;
 extern u32 dk_bgse_back_ground_se_bank;
-extern u32 D_00347d24;
+extern u32 dk_bgse_back_ground_se_handle;
 Pos24* get_global_1c9408c(void);  // get_global_1c9408c
 void dk_bgse_stop_current(void);
 u32 se_make_id(s32, s32);

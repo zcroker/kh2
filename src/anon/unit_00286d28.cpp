@@ -536,8 +536,8 @@ void Tz__MenuBase__SavePadExit(void) asm("Tz__MenuBase__SavePadExit");
 struct VObj { void (**vt)(VObj*); };
 extern s32 D_0035f2ec asm("D_0035f2ec");
 extern s32 D_0035f318 asm("D_0035f318");
-extern s32 D_0035f2f0 asm("D_0035f2f0");
-extern s32 D_0035f2f4 asm("D_0035f2f4");
+extern s32 menu_base_mode_max asm("menu_base_mode_max");
+extern s32 menu_base_s_mode_max asm("menu_base_s_mode_max");
 extern VObj* menu_base_menu_obj asm("menu_base_menu_obj");
 extern void* menu_base_signal asm("menu_base_signal");
 // Leaves a menu: ends the menu cursor and layout, restores the pad mapping, clears menu
@@ -552,8 +552,8 @@ void Tz__MenuBase__Exit(void) {
     menubase_restore_pad_map();
     D_0035f2ec = -1;
     D_0035f318 = 0;
-    D_0035f2f0 = 0;
-    D_0035f2f4 = 0;
+    menu_base_mode_max = 0;
+    menu_base_s_mode_max = 0;
     clear_global_flag_return_m1();  // clear_global_flag_return_m1
     if (menu_base_menu_obj) {
         menu_base_menu_obj->vt[4](menu_base_menu_obj);
@@ -597,12 +597,12 @@ void MenuBase::SetSignal(s32 v) { menu_base_signal = (u32)v; }
 
 // 00287b18 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287b18
-extern u32 D_0035f2f0 asm("D_0035f2f0");
-extern u32 D_0035f2f4 asm("D_0035f2f4");
+extern u32 menu_base_mode_max asm("menu_base_mode_max");
+extern u32 menu_base_s_mode_max asm("menu_base_s_mode_max");
 /*TARGET 00287b18*/
 void MenuBase::SetModeMax(s32 modeMax, s32 smodeMax) {
-    D_0035f2f0 = (u32)modeMax;
-    D_0035f2f4 = (u32)smodeMax;
+    menu_base_mode_max = (u32)modeMax;
+    menu_base_s_mode_max = (u32)smodeMax;
 }
 }  // Tz
 
@@ -610,19 +610,19 @@ void MenuBase::SetModeMax(s32 modeMax, s32 smodeMax) {
 namespace n00287b30 {
 void store_global_m1_pair(s32) asm("store_global_m1_pair");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
-extern s32 D_0035f2f0 asm("D_0035f2f0");
-extern s32 D_0035f2f4 asm("D_0035f2f4");
+extern s32 menu_base_mode_max asm("menu_base_mode_max");
+extern s32 menu_base_s_mode_max asm("menu_base_s_mode_max");
 extern s32 menu_base_mode asm("menu_base_mode");
-extern s32 D_0035f2fc asm("D_0035f2fc");
-// Resets the menu base state: clears the mode and two state words, sets D_0035f2fc to -1 and
+extern s32 menu_base_chg_mode asm("menu_base_chg_mode");
+// Resets the menu base state: clears the mode and two state words, sets menu_base_chg_mode to -1 and
 // clears the global pair.
 /*TARGET 00287b30*/
 void menubase_reset_mode_state(void) asm("menubase_reset_mode_state");
 void menubase_reset_mode_state(void) {
-    D_0035f2f0 = 0;
-    D_0035f2f4 = 0;
+    menu_base_mode_max = 0;
+    menu_base_s_mode_max = 0;
     menu_base_mode = 0;
-    D_0035f2fc = -1;
+    menu_base_chg_mode = -1;
     store_global_m1_pair(0);
 }
 }  // namespace n00287b30
@@ -726,11 +726,11 @@ u32 MenuBase::NextMode2Mode() {
 // 00287c50 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287c50
 extern u32 menu_base_mode asm("menu_base_mode");
-extern u32 D_0035f2fc asm("D_0035f2fc");
+extern u32 menu_base_chg_mode asm("menu_base_chg_mode");
 // Returns 1 when a menu mode change is pending to a different mode.
 /*TARGET 00287c50*/
 u32 MenuBase::IsChgMode() {
-    s32 t = (s32)D_0035f2fc;
+    s32 t = (s32)menu_base_chg_mode;
     if (t >= 0) {
         return ((u32)(menu_base_mode ^ (u32)t)) != 0u;
     }
@@ -743,15 +743,15 @@ namespace n00287c78 {
 // clear_global_flag_return_m1
 void store_global_m1_pair(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z20store_global_m1_pairjjjjjjjj");
 extern u32 menu_base_s_mode asm("menu_base_s_mode");
-extern u32 D_0035f308 asm("D_0035f308");
-// Stores the first argument in menu_base_s_mode and sets D_0035f308 to -1.
+extern u32 menu_base_chg_s_mode asm("menu_base_chg_s_mode");
+// Stores the first argument in menu_base_s_mode and sets menu_base_chg_s_mode to -1.
 /*TARGET 00287c78*/
 void store_global_m1_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20store_global_m1_pairjjjjjjjj");
 void store_global_m1_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r14 = (u32)((s32)0u + (-1));
     menu_base_s_mode = r4;
-    D_0035f308 = r14;
+    menu_base_chg_s_mode = r14;
 }
 }  // namespace n00287c78
 
@@ -788,11 +788,11 @@ u32 Selector::GetState() { return menu_base_s_mode; }
 // 00287ce0 (was gap, written for the unit)
 namespace n00287ce0 {
 extern s32 menu_base_s_mode asm("menu_base_s_mode");
-extern s32 D_0035f308 asm("D_0035f308");
+extern s32 menu_base_chg_s_mode asm("menu_base_chg_s_mode");
 // Returns 1 when a saved sub mode differs from the current menu sub mode.
 u32 func_00287ce0(void) asm("func_00287ce0");
 u32 func_00287ce0(void) {
-    s32 v = D_0035f308;
+    s32 v = menu_base_chg_s_mode;
     if (v >= 0) return menu_base_s_mode != v;
     return 0;
 }
@@ -840,17 +840,17 @@ u32 func_00287d40(void) {
 // 00287d68 (was src/anon/batch_w19.cpp)
 namespace n00287d68 {
 extern s32 menu_base_mode asm("menu_base_mode");
-extern s32 D_0035f2fc asm("D_0035f2fc");
+extern s32 menu_base_chg_mode asm("menu_base_chg_mode");
 extern s32 menu_base_s_mode asm("menu_base_s_mode");
-extern s32 D_0035f308 asm("D_0035f308");
+extern s32 menu_base_chg_s_mode asm("menu_base_chg_s_mode");
 extern s32 menu_base_phase asm("menu_base_phase");
 extern s32 D_0035f310 asm("D_0035f310");
 // Saves the menu base mode, sub mode and phase.
 /*TARGET 00287d68*/
 void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 void Tz__MenuBase__SaveMode(void) {  // copy_globals_3words
-    D_0035f2fc = menu_base_mode;
-    D_0035f308 = menu_base_s_mode;
+    menu_base_chg_mode = menu_base_mode;
+    menu_base_chg_s_mode = menu_base_s_mode;
     D_0035f310 = menu_base_phase;
 }
 }  // namespace n00287d68

@@ -313,9 +313,9 @@ func_00212338:
 	lqc2	vf27,48($14)
 	lqc2	vf28,64($14)
 	lqc2	vf29,80($14)
-	lui	$15,%hi(D_01dac550)
+	lui	$15,%hi(dma_pri_list256)
 	lui	$13,0x1000
-	addiu	$15,$15,%lo(D_01dac550)
+	addiu	$15,$15,%lo(dma_pri_list256)
 	ori	$13,$13,0xd000
 	sw	$15,384($25)
 .L002127cc:

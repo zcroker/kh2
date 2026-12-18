@@ -1135,8 +1135,8 @@ void func_001faea8(u8*, s32, s32);
 }
 namespace w73_f4 {
 extern "C" {
-extern s32 D_0035ece0;
-extern s32 D_003718d0[];
+extern s32 submenu_current_id;
+extern s32 submenu_id_table[];
 void Tz__MenuCommon__SetOneInter(s32);
 void Tz__MenuSound__SetPause(s32);
 void Tz__MenuBase__Init(s32, s32, s32);
@@ -1423,7 +1423,7 @@ s32 func_002956c0(s32);
 s32 func_00295710(s32 a);  // 0x00295710: definition moved into src/anon/unit_00292e60.cpp
 extern u32 jm_album_layfile;
 extern s16* D_0035f598;
-extern s8 D_0035f5a1;
+extern s8 jm_album_load_index;
 extern u8 D_0035f5a2;
 void func_0023f900(u32);
 s32 func_00292630(void);

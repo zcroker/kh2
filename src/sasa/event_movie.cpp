@@ -47,7 +47,7 @@ void func_00102c18(s32, s32, void*);
 
 extern s32 sa_event_frame;
 extern u32 region_language;
-u8 D_0035e2ec;
+u8 sa_event_secret_movie_flag;
 
 struct Obj48 { u8 pad[4]; s16 id; char name[1]; };
 
@@ -132,7 +132,7 @@ void sa__EVENT__set_bin_seq_movie(Obj48* o, u32 w) {
     char buf[48];
     sprintf(buf, "zmovie/%s/%s.pss", region_language, name);
     sa__EVENT__initSecretMovie();
-    if (!func_002ff538(name, "sec", 3) || !func_002ff538(name, "sec2", 4)) D_0035e2ec = 1;
+    if (!func_002ff538(name, "sec", 3) || !func_002ff538(name, "sec2", 4)) sa_event_secret_movie_flag = 1;
     func_002ff3fc(buf);
     func_002ef7a0(0, buf);
     while (func_002ef7a0(5, 0) != 2) {
@@ -147,6 +147,6 @@ void sa__EVENT__set_bin_seq_movie(Obj48* o, u32 w) {
     func_00102c18(1, 0x16f30, (void*)func_0022ba88);
 }
 
-void sa__EVENT__initSecretMovie(void) { D_0035e2ec = 0; }
+void sa__EVENT__initSecretMovie(void) { sa_event_secret_movie_flag = 0; }
 
-u32 sa__EVENT__isSecretMovie(void) { return D_0035e2ec; }
+u32 sa__EVENT__isSecretMovie(void) { return sa_event_secret_movie_flag; }

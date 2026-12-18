@@ -206,7 +206,7 @@ extern u32 mcard_local_save_list;
 extern u32 D_0035ecb8;
 extern u32 D_0035ecbc;
 extern u32 tz_crc_table;
-extern u16 D_0035ecc8;
+extern u16 menu_sound_common_se;
 extern u32 heft_top_sel;
 extern u32 heco_top_sel;
 extern u32 mumi_top_sel;
@@ -253,16 +253,16 @@ extern u32 D_0035f2bc;
 extern u32 D_0035f2c0;
 extern u32 ending_win_msg;
 extern u32 ending_sel;
-extern u32 D_0035f2f0;
-extern s32 D_0035f2f4;
+extern u32 menu_base_mode_max;
+extern s32 menu_base_s_mode_max;
 extern u32 menu_base_mode;
-extern s32 D_0035f2fc;
+extern s32 menu_base_chg_mode;
 extern u32 menu_base_phase;
 extern s32 D_0035f310;
 extern u64* menu_base_save_pad;
 extern u16 menu_basic_menu_id;
 extern void* menu_basic_fade_sprite;
-extern void* D_0035f34c;
+extern void* menu_pad_owner;
 extern void* menu_cursor_sel;
 extern u8  D_00361899;
 extern u32 D_00361a50;
@@ -277,7 +277,7 @@ extern u8 ys_areadata_cost_max;
 extern u8 ys_areadata_cost;
 extern u8  ys_limit_filename_fmt;
 extern u8 D_0036e648;
-extern u8  D_003717e8;
+extern u8  menu_sound_common_se_sets;
 extern u8  D_00371ad8;
 extern u8  D_00371af0;
 extern u8  D_00371ee8;
@@ -5385,7 +5385,7 @@ void duplicate_unplaced_00136790(u32 a0, u32 a1) {
 }
 
 extern "C" u32 SOUND__destroySe(...);
-extern u8 D_00347d24;
+extern u8 dk_bgse_back_ground_se_handle;
 
 // 00136840: moved to src/harata/libdk/bgse.cpp
 
@@ -8855,7 +8855,7 @@ void duplicate_unplaced_0016e718(u32 a0) {
 extern "C" u32 YS__ITEM__Get(...);
 
 
-extern u8 D_0034d8a8;
+extern u8 trap_random_seed;
 
 // 0016e858: moved to src/anon/unit_0016d2e0.cpp
 
@@ -10881,9 +10881,9 @@ void mg2dtron_leave_entry(void* a0, u32 a1);  // 0x00287880: definition moved in
 void Tz__Mg2DTron__Leave(void* a0);  // 0x002878c8: definition moved into src/anon/unit_00286d28.cpp
 
 void duplicate_unplaced_00287b30() {
-    D_0035f2f0 = 0;
-    D_0035f2fc = -1;
-    D_0035f2f4 = 0;
+    menu_base_mode_max = 0;
+    menu_base_chg_mode = -1;
+    menu_base_s_mode_max = 0;
     menu_base_mode = 0;
     store_global_m1_pair(0);
 }
@@ -10909,7 +10909,7 @@ void menubasic_leave_fade_obj();  // 0x002885d0: definition moved into src/anon/
 
 void duplicate_unplaced_00288c20(void* a0) {
     if (a0 != (void*)0) {
-        void* obj = D_0035f34c;
+        void* obj = menu_pad_owner;
         ((void (*)(void*, void*))(((Ta80VObj*)obj)->vt->slot_04))(obj, a0);
     }
 }

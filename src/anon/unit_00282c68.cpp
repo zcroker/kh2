@@ -40,7 +40,7 @@
 // 00282c68 (was src/anon/batch_w32.cpp)
 namespace n00282c68 {
 struct KeyVal { s16 key, val; };
-extern KeyVal D_003741f0[] asm("D_003741f0");
+extern KeyVal item_info_msg_table[] asm("item_info_msg_table");
 /*TARGET 00282c68*/
 // 0x002670a0: definition moved into src/anon/unit_00265580.cpp
 
@@ -51,8 +51,8 @@ s32 item_info_lookup_msg(s32 key) asm("item_info_lookup_msg");
 // Looks up key in a -1 terminated (key, value) table; last match wins.
 s32 item_info_lookup_msg(s32 key) {
     s32 r = -1;
-    for (s32 i = 0; D_003741f0[i].key >= 0; i++)
-        if (D_003741f0[i].key == key) r = D_003741f0[i].val;
+    for (s32 i = 0; item_info_msg_table[i].key >= 0; i++)
+        if (item_info_msg_table[i].key == key) r = item_info_msg_table[i].val;
     return r;
 }
 }  // namespace n00282c68

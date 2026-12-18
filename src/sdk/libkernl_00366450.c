@@ -9,7 +9,7 @@
  * System overview: Sony PS2 SDK rebuild, libkernl: GetOsdConfigParam2, SetOsdConfigParam2.
  */
 extern unsigned long osd_config;
-extern unsigned char D_800747b0[128];
+extern unsigned char kernel_osd_config2_buf[128];
 
 /* 00366450: returns field 44..47 of the config word when field 6..8 (version) is set, else 0. */
 int GetOsdConfigParam2(unsigned char *config, unsigned int size, unsigned int offset)
@@ -25,7 +25,7 @@ int GetOsdConfigParam2(unsigned char *config, unsigned int size, unsigned int of
         }
     }
     for (i = 0, j = offset; j < size + offset; j++, i++)
-        config[i] = D_800747b0[j];
+        config[i] = kernel_osd_config2_buf[j];
     if (((int)(osd_config >> 6) & 7) == 0)
         return 0;
     return (int)(osd_config >> 44) & 0xf;
@@ -45,5 +45,5 @@ void SetOsdConfigParam2(unsigned char *config, unsigned int size, unsigned int o
         }
     }
     for (i = 0, j = offset; j < size + offset; j++, i++)
-        D_800747b0[j] = config[i];
+        kernel_osd_config2_buf[j] = config[i];
 }

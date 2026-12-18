@@ -248,8 +248,8 @@ u32 kn__Vif1PacketBuffer__addRefPacket_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0)
 s32 YS__MOTIONSET__is_raw(void*) asm("YS__MOTIONSET__is_raw");
 u32 func_001a97b8(u32, s32) asm("func_001a97b8");
 u32 ys_motion_get_motion_data(void*, u32) asm("ys_motion_get_motion_data");
-extern s32 D_0036c5b8[] asm("D_0036c5b8");
-extern s32 D_0036c5cc[] asm("D_0036c5cc");
+extern s32 ys_motion_default_raw_ids[] asm("ys_motion_default_raw_ids");
+extern s32 ys_motion_default_ids[] asm("ys_motion_default_ids");
 u32 YS__MOTION__get_first_motion_data(u32 a0, u32, u32, u32) asm("YS__MOTION__get_first_motion_data");
 
 // Store v at p+16 normalized (VU0), set p+28 = x; returns the original length.

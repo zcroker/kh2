@@ -311,11 +311,11 @@ ret0:
 namespace n001d6d88 {
 u32 YS__SUMMON_TABLE__Get(u32, u32, u32, u32) asm("YS__SUMMON_TABLE__Get");
 u32 func_001d6d88(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d6d88");
-extern u8 D_0032f055 asm("D_0032f055");
+extern u8 save_current_summon_id asm("save_current_summon_id");
 // Returns the summon table entry for the current summon.
 u32 func_001d6d88(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    r4 = (u32)D_0032f055;
+    r4 = (u32)save_current_summon_id;
     return YS__SUMMON_TABLE__Get(r4, r5, r6, r7);
 }
 } // n001d6d88

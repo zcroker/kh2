@@ -13,7 +13,7 @@
 typedef struct { unsigned int src; unsigned int dest; int size; unsigned int attr; } Dma_0ead0;
 typedef struct { unsigned int psize:8; unsigned int dsize:24; unsigned int dest; unsigned int cid; unsigned int opt; } RHdr_0ead0;
 typedef struct { RHdr_0ead0 hdr; int arglen; int mode; char arg[80]; } ResetPkt_0ead0;
-extern ResetPkt_0ead0 D_01e38e80_0ead0 asm("D_01e38e80") __attribute__((aligned(64)));
+extern ResetPkt_0ead0 D_01e38e80_0ead0 asm("iop_reset_packet") __attribute__((aligned(64)));
 extern void func_00308a80_0ead0(void *, int) asm("sceSifWriteBackDCache");
 extern int func_003059e0_0ead0(Dma_0ead0 *, int) asm("func_003059e0");
 extern void func_00310f38_0ead0(int, int) asm("run_gp_callback_table");

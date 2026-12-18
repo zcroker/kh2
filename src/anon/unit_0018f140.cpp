@@ -577,8 +577,8 @@ struct Vq {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern s8 D_01c60cf0 asm("D_01c60cf0");
-extern Vq D_01c60d00 asm("D_01c60d00");
+extern s8 ys_trap_reflect_vector_guard asm("ys_trap_reflect_vector_guard");
+extern Vq ys_trap_reflect_vector asm("ys_trap_reflect_vector");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 void func_001900c8(void) asm("func_001900c8");
 Vq YS__ATTACK_MAGIC__get_reflect_vector(u32) asm("YS__ATTACK_MAGIC__get_reflect_vector");
@@ -586,12 +586,12 @@ Vq YS__ATTACK_MAGIC__get_reflect_vector(u32) asm("YS__ATTACK_MAGIC__get_reflect_
 // *p with a pointer to the magic attack's reflect vector.
 void YS__trap_attack_get_reflect_vector(u32* p) asm("YS__trap_attack_get_reflect_vector");
 void YS__trap_attack_get_reflect_vector(u32* p) {
-    if (!D_01c60cf0) {
-        D_01c60cf0 = 1;
+    if (!ys_trap_reflect_vector_guard) {
+        ys_trap_reflect_vector_guard = 1;
         func_002fd188(func_001900c8);
     }
-    D_01c60d00 = YS__ATTACK_MAGIC__get_reflect_vector(*p);
-    *p = (u32)&D_01c60d00;
+    ys_trap_reflect_vector = YS__ATTACK_MAGIC__get_reflect_vector(*p);
+    *p = (u32)&ys_trap_reflect_vector;
 }
 }  // namespace n0018f940
 

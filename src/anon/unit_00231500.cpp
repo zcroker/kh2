@@ -607,7 +607,7 @@ u32 sa__EVENT__getProjectName(void) asm("sa__EVENT__getProjectName");
 // get_data_1dbd8f8
 s32 strncmp(u32, const char*, u32) asm("strncmp");
 extern const char str_tt_event_618[] asm("str_tt_event_618");
-extern u8 D_0035e359 asm("D_0035e359");
+extern u8 sa_event_tt_voice_play asm("sa_event_tt_voice_play");
 /*TARGET 00232590*/
 // 0x001e7878: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -615,16 +615,16 @@ void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
 // 0x001e7878: definition moved into src/anon/unit_001e0cb8.cpp
 
 void sa__EVENT__set_audio_data(void) {
-    D_0035e359 = 0;
+    sa_event_tt_voice_play = 0;
     if (sa__EVENT__isTT()) {
-        if (strncmp(sa__EVENT__getProjectName(), str_tt_event_618, 12) == 0) D_0035e359 = 1;
+        if (strncmp(sa__EVENT__getProjectName(), str_tt_event_618, 12) == 0) sa_event_tt_voice_play = 1;
     }
 }
 }  // namespace n00232590
 
 // 002325f0 (was src/anon/batch_w78.cpp)
 namespace n002325f0 {
-extern u8 D_0035e359 asm("D_0035e359");
+extern u8 sa_event_tt_voice_play asm("sa_event_tt_voice_play");
 extern char str_voice_tt_titlel_fmt[] asm("str_voice_tt_titlel_fmt");
 extern char str_voice_tt_titler_fmt[] asm("str_voice_tt_titler_fmt");
 u32 sa__EVENT__getVoiceLanguage(void) asm("sa__EVENT__getVoiceLanguage");
@@ -638,7 +638,7 @@ s32 sa__EVENT__isTTPacheVoicePlay(u8* o) asm("sa__EVENT__isTTPacheVoicePlay");
 s32 sa__EVENT__isTTPacheVoicePlay(u8* o) {
     char buf[64];
     s32 r = 0;
-    if (D_0035e359 == 1) {
+    if (sa_event_tt_voice_play == 1) {
     sprintf(buf, str_voice_tt_titlel_fmt, sa__EVENT__getVoiceLanguage());
     if (!strncmp(((EvCmdVoice*)o)->name, buf, 24)) {
         r = 1;

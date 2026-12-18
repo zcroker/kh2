@@ -476,7 +476,7 @@ void func_00180800(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace g52
 
 // target tables of 0x180828 (two rows of 5)
-extern "C" const s32 D_0036c5b8[2][5] = { { 7, 6, 5, 4, -1 }, { 1, 0, -1, 0, 0 } };
+extern "C" const s32 ys_motion_default_raw_ids[2][5] = { { 7, 6, 5, 4, -1 }, { 1, 0, -1, 0, 0 } };
 
 // 00180828 (src/anon/batch_w51.cpp)
 namespace g53 {
@@ -493,15 +493,15 @@ union PktCursor { Pkt* p; u32 u; u16 h; };
 s32 YS__MOTIONSET__is_raw(void*) asm("YS__MOTIONSET__is_raw");
 u32 func_001a97b8(u32, s32) asm("func_001a97b8");
 u32 ys_motion_get_motion_data(void*, u32) asm("ys_motion_get_motion_data");
-extern s32 D_0036c5b8[] asm("D_0036c5b8");
-extern s32 D_0036c5cc[] asm("D_0036c5cc");
+extern s32 ys_motion_default_raw_ids[] asm("ys_motion_default_raw_ids");
+extern s32 ys_motion_default_ids[] asm("ys_motion_default_ids");
 
 // Returns the first motion of a motion set found from the default motion id list (raw or
 // normal list).
 u32 YS__MOTION__get_first_motion_data(u32 a0, u32, u32, u32) {
     u32* p = (u32*)a0;
     if (*p == 0) return 0;
-    s32* t = YS__MOTIONSET__is_raw(p) ? D_0036c5b8 : D_0036c5cc;
+    s32* t = YS__MOTIONSET__is_raw(p) ? ys_motion_default_raw_ids : ys_motion_default_ids;
     s32 id;
     while ((id = *t++) >= 0) {
         u32 r = func_001a97b8(*p, id);

@@ -918,7 +918,7 @@ void Tz__HBTE__Exit(void)
 
 // 0024b510 (was src/tozawa/smenu_hb.cpp)
 namespace Tz { // method 0024b510
-extern u32 D_0035eda4 asm("D_0035eda4");
+extern u32 hbte_lead_data_id asm("hbte_lead_data_id");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__HBTE__Setup() asm("Tz__HBTE__Setup");
@@ -931,7 +931,7 @@ void Tz__HBTE__Draw() asm("Tz__HBTE__Draw");
 /*TARGET 0024b510*/
 void HBTE::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
-    func_002430d8(D_0035eda4);
+    func_002430d8(hbte_lead_data_id);
     func_00102448(s0, 1);
     Tz__HBTE__Setup();
     func_00242678(5014);

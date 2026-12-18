@@ -343,7 +343,7 @@ void wt_002ed268(u32 a, u32 b, u32 c, u32 d) {
 namespace n002ed2b0 {
 void YS__MASSOBJ__MASSOBJ_base(void*, void*, s32, s32, s32, s32, void*) asm("YS__MASSOBJ__MASSOBJ_base");
 extern u8 ts_trinity_shot_obj_vtable[] asm("ts_trinity_shot_obj_vtable");
-extern void* D_00363748 asm("D_00363748");
+extern void* ts_trinity_shot_obj_current asm("ts_trinity_shot_obj_current");
 /*TARGET 002ed2b0*/
 // 002e9b10: moved to src/anon/unit_002e9a00.cpp
 
@@ -353,7 +353,7 @@ void Ts__TRINITY_SHOT_OBJ__ctor(void** p, void* b, void* c) asm("Ts__TRINITY_SHO
 void Ts__TRINITY_SHOT_OBJ__ctor(void** p, void* b, void* c) {
     YS__MASSOBJ__MASSOBJ_base(p, b, 0, 1, 0, 128, c);
     p[0] = ts_trinity_shot_obj_vtable;
-    D_00363748 = p;
+    ts_trinity_shot_obj_current = p;
 }
 }  // namespace n002ed2b0
 
@@ -361,14 +361,14 @@ void Ts__TRINITY_SHOT_OBJ__ctor(void** p, void* b, void* c) {
 namespace n002ed300 {
 void YS__MASSOBJ__MASSOBJ_base(void*, void*, s32, s32, s32, s32, void*) asm("YS__MASSOBJ__MASSOBJ_base");
 extern void* ts_trinity_shot_obj_vtable[] asm("ts_trinity_shot_obj_vtable");
-extern void* D_00363748 asm("D_00363748");
+extern void* ts_trinity_shot_obj_current asm("ts_trinity_shot_obj_current");
 // Trinity shot object constructor: builds the base mass object, sets its vtable and stores it as the current one.
 /*TARGET 002ed300*/
 void Ts__TRINITY_SHOT_OBJ__ctor_2(void** p, void* a, void* b) asm("Ts__TRINITY_SHOT_OBJ__ctor_2");
 void Ts__TRINITY_SHOT_OBJ__ctor_2(void** p, void* a, void* b) {
     YS__MASSOBJ__MASSOBJ_base(p, a, 0, 1, 0, 128, b);
     *p = ts_trinity_shot_obj_vtable;
-    D_00363748 = p;
+    ts_trinity_shot_obj_current = p;
 }
 }  // namespace n002ed300
 
@@ -433,14 +433,14 @@ namespace n002ed478 {
 typedef void (*Fn_002ed478)(u32);
 /*TARGET 002ed478*/
 void Ts__TRINITY_SHOT_OBJ__Ensure() asm("_Z28Ts__TRINITY_SHOT_OBJ__Ensurev");
-extern u32 D_00363748 asm("D_00363748");
+extern u32 ts_trinity_shot_obj_current asm("ts_trinity_shot_obj_current");
 // Ends the Trinity shot object if it exists.
 void Ts__TRINITY_SHOT_OBJ__Ensure() {
-    u32 s0 = D_00363748;
+    u32 s0 = ts_trinity_shot_obj_current;
     if (s0 != 0) {
         Fn_002ed478 fn = *(Fn_002ed478*)(*(u32*)s0 + 32);
         fn(s0);
-        D_00363748 = 0;
+        ts_trinity_shot_obj_current = 0;
     }
 }
 }  // namespace n002ed478
@@ -454,7 +454,7 @@ static inline void cpq(void* d, const void* s) {
 }
 // 002ecb10: moved to src/anon/unit_002ec5f8.cpp
 
-extern u32 D_00363748 asm("D_00363748");
+extern u32 ts_trinity_shot_obj_current asm("ts_trinity_shot_obj_current");
 u8* Ts__TRINITY_SHOT_OBJ__start(u32, u32, u32, Vec4*, Vec4*) asm("Ts__TRINITY_SHOT_OBJ__start");
 // Starts a Trinity shot object with copies of the given position and direction; returns its body or 0.
 /*TARGET 002ed4b8*/
@@ -463,7 +463,7 @@ u8* Ts__TRINITY_SHOT_OBJ__Start(u32 a0, u32 a1, Vec4* a2, Vec4* a3) {
     Vec4 b, c;
     cpq(&b, a3);
     cpq(&c, a2);
-    u8* r = Ts__TRINITY_SHOT_OBJ__start(D_00363748, a0, a1, &c, &b);
+    u8* r = Ts__TRINITY_SHOT_OBJ__start(ts_trinity_shot_obj_current, a0, a1, &c, &b);
     return r ? r + 48 : 0;
 }
 }  // namespace n002ed4b8

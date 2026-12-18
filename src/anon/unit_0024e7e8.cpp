@@ -25,7 +25,7 @@
 
 // 0024e7e8 (was src/tozawa/smenu_ttmy.cpp)
 namespace Tz { // method 0024e7e8
-extern u32 D_0035ee00 asm("D_0035ee00");
+extern u32 ttmy_lead_data_id asm("ttmy_lead_data_id");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__TTMY__Setup() asm("Tz__TTMY__Setup");
@@ -35,7 +35,7 @@ void Tz__TTMY__Draw() asm("Tz__TTMY__Draw");
 /*TARGET 0024e7e8*/
 void TTMY::PauseThread(TASK* task) {
     u32 taskAddr = (u32)task;
-    func_002430d8(D_0035ee00);
+    func_002430d8(ttmy_lead_data_id);
     func_00102448(taskAddr, 1);
     Tz__TTMY__Setup();
     while (1) {
@@ -711,7 +711,7 @@ void Tz__LMMU__Exit(void)
 
 // 0024f698 (was src/tozawa/smenu_lm.cpp)
 namespace Tz { // method 0024f698
-extern u32 D_0035ee30 asm("D_0035ee30");
+extern u32 lmmu_lead_data_id asm("lmmu_lead_data_id");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__LMMU__Setup() asm("Tz__LMMU__Setup");
@@ -724,7 +724,7 @@ void Tz__LMMU__Draw() asm("Tz__LMMU__Draw");
 /*TARGET 0024f698*/
 void LMMU::PauseThread(TASK* task) {
     u32 taskAddr = (u32)task;
-    func_002430d8(D_0035ee30);
+    func_002430d8(lmmu_lead_data_id);
     func_00102448(taskAddr, 1);
     Tz__LMMU__Setup();
     func_00242678(12022);

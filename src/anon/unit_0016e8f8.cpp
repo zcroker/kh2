@@ -43,7 +43,7 @@ void YS__OBJENTRY__Load(void) {
 namespace n0016e920 {
 struct JmSrc { u8 pad[18]; u16 f18; u16 f20; };
 extern u32 D_004f63a0 asm("D_004f63a0");
-extern u8 D_0032f054 asm("D_0032f054");
+extern u8 save_current_form_id asm("save_current_form_id");
 extern s32 D_00350cd0 asm("D_00350cd0");
 u32 func_001d1438(u32) asm("func_001d1438");
 u32 func_0017df70(s32) asm("func_0017df70");
@@ -65,7 +65,7 @@ void* GetCharaData_0016e920(u32 id) {
             if (t) { r = t; break; }
         }
     case 571:
-        r = func_001d1438(D_0032f054);
+        r = func_001d1438(save_current_form_id);
         if (!r) r = func_001d1438(0);
         break;
     case 567: r = func_0017df70(1); break;
@@ -154,7 +154,7 @@ void* GetCharaData_0016e920(u32 id) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 extern u32 D_004f63a0 asm("D_004f63a0");
 extern u32 D_004f63a8 asm("D_004f63a8");
 extern u32 D_004f63ac asm("D_004f63ac");
-extern u8 D_0032f054 asm("D_0032f054");
+extern u8 save_current_form_id asm("save_current_form_id");
 u32 func_001d1438(u32) asm("func_001d1438");
 s32 YS__OBJENTRY__IsActor(u32) asm("YS__OBJENTRY__IsActor");
 s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriority");
@@ -173,7 +173,7 @@ u32 YS__OBJENTRY__ReadRequest(u32 id, u32 kind, u32 mode, u32) {
         } else {
             YsObjEntry* e = (YsObjEntry*)GetCharaData_0016e920(func_001d1438(0));
             u32 r = YS__OBJENTRY__ReadRequestSub(e->id, kind, 4, 7);
-            if (e->field_57 < 7 && D_0032f054) return func_0016ef28(D_0032f054);
+            if (e->field_57 < 7 && save_current_form_id) return func_0016ef28(save_current_form_id);
             return r;
         }
     case 793: return YS__OBJENTRY__ReadRequestSub(0x20000237, kind, 5, -1);
@@ -247,7 +247,7 @@ struct W1634CharaData {
     u8 pad55[2];
     s8 level;
 };
-extern u8 D_0032f054 asm("D_0032f054");
+extern u8 save_current_form_id asm("save_current_form_id");
 void* W1634_AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 W1634CharaData* W1634_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 u32 W1634_SORA_GetEntryId(s32) asm("_ZN2YS4SORA10GetEntryIdEi");
@@ -347,7 +347,7 @@ void* YS__OBJENTRY__Appear(u32 id, void* pos, f32 rot) {
         cd = W1634_GetCharaData(W1634_SORA_GetEntryId(0));
         id = cd->level;
         if (id == 0) {
-            id = D_0032f054;
+            id = save_current_form_id;
             cd = W1634_GetCharaData(W1634_SORA_GetEntryId(id));
         }
         id = (u32)YS__PLAYER__Appear(cd, id, pos, rot);

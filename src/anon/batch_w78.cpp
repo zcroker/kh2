@@ -211,7 +211,7 @@ extern u8 D_00351eb8;
 extern u8 save_data[];
 extern s32 summon_mode;
 extern u32 D_00351214;
-extern u8* D_00351e08;
+extern u8* ys_summon_appear_task;
 // 0x1c8300: moved to src/yasui/libys/summon.cpp
 
 void YS__PLAYER__ctor_b(u8*, u32, s32, u32, u32);
@@ -316,7 +316,7 @@ void sa__MUSICAL_GAUGE4__init(void);  // 002289f0: moved to src/anon/unit_002286
 
 // ---- c6
 extern "C" {
-extern u8 D_0035e359;
+extern u8 sa_event_tt_voice_play;
 extern char str_voice_tt_titlel_fmt[];
 extern char str_voice_tt_titler_fmt[];
 u32 sa__EVENT__getVoiceLanguage(void);
@@ -341,7 +341,7 @@ void func_00106450(void*);
 void func_00106420(void*);
 void Tz__McSys__dtor(void*);
 extern void* mcard_fname_buf;
-extern void* D_0035ec8c;
+extern void* mcard_dir_path;
 extern void* mcard_save_buf;
 extern void* m_card_info;
 extern void* mcard_local_save_list;

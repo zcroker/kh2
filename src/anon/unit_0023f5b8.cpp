@@ -758,7 +758,7 @@ void tz_mcard_free_if_set(void* a) {
 namespace n0023fe60 {
 extern s32 mcard_allocator asm("mcard_allocator");
 extern u8* mcard_fname_buf asm("mcard_fname_buf");
-extern u8* D_0035ec8c asm("D_0035ec8c");
+extern u8* mcard_dir_path asm("mcard_dir_path");
 extern u8* mcard_save_buf asm("mcard_save_buf");
 extern u8* m_card_info asm("m_card_info");
 extern u8* mcard_local_save_list asm("mcard_local_save_list");
@@ -778,7 +778,7 @@ typedef struct W1949_Hd { s8 a; u8 pad; s16 b; } W1949_Hd;
 void Tz__MCard__CreateBuffer(void) asm("Tz__MCard__CreateBuffer");
 void Tz__MCard__CreateBuffer(void) {
     mcard_fname_buf = func_001063f0(0x50, mcard_allocator); memset(mcard_fname_buf, 0, 0x50);
-    D_0035ec8c = func_001063f0(0x1a, mcard_allocator); memset(D_0035ec8c, 0, 0x1a);
+    mcard_dir_path = func_001063f0(0x1a, mcard_allocator); memset(mcard_dir_path, 0, 0x1a);
     s32 a = round_up_1024(0x8a58);
     s32 sz;
     if (a > round_up_1024(0x10fc0)) sz = round_up_1024(0x8a58); else sz = round_up_1024(0x10fc0);
@@ -805,7 +805,7 @@ void func_00106450(void*) asm("_Z13func_00106450Pv");
 void func_00106420(void*) asm("_Z13func_00106420Pv");
 void Tz__McSys__dtor(void*) asm("_Z15Tz__McSys__dtorPv");
 extern void* mcard_fname_buf asm("mcard_fname_buf");
-extern void* D_0035ec8c asm("D_0035ec8c");
+extern void* mcard_dir_path asm("mcard_dir_path");
 extern void* mcard_save_buf asm("mcard_save_buf");
 extern void* m_card_info asm("m_card_info");
 extern void* mcard_local_save_list asm("mcard_local_save_list");
@@ -819,7 +819,7 @@ void Tz__MCard__End(void) asm("_Z14Tz__MCard__Endv");
 void Tz__MCard__End(void) asm("_Z14Tz__MCard__Endv");
 void Tz__MCard__End(void) {
     if (mcard_fname_buf) { func_00106450(mcard_fname_buf); mcard_fname_buf = 0; }
-    if (D_0035ec8c) { func_00106450(D_0035ec8c); D_0035ec8c = 0; }
+    if (mcard_dir_path) { func_00106450(mcard_dir_path); mcard_dir_path = 0; }
     if (mcard_save_buf) { func_00106450(mcard_save_buf); mcard_save_buf = 0; }
     if (m_card_info) { func_00106420(m_card_info); m_card_info = 0; }
     if (mcard_local_save_list) { func_00106420(mcard_local_save_list); mcard_local_save_list = 0; }
@@ -1636,7 +1636,7 @@ s32 Tz__MCard__GetLoadPos(void) {  // find_next_free_slot
 namespace Tz { // method 00241450
 extern McWork* m_card_info asm("m_card_info");
 extern u32 mcard_fname_buf asm("mcard_fname_buf");
-extern u32 D_0035ec8c asm("D_0035ec8c");
+extern u32 mcard_dir_path asm("mcard_dir_path");
 void strlen(...) asm("strlen");
 // strlen
 extern "C" void strcat(...) asm("strcat");
@@ -1645,16 +1645,16 @@ u32 YI__MCARD__EntryChangedir(...) asm("YI__MCARD__EntryChangedir");
 // plus the save folder name.
 /*TARGET 00241450*/
 u32 MCard::ChgDir(s32 doSync) {
-    u32 t5 = D_0035ec8c;
+    u32 t5 = mcard_dir_path;
     ((char*)t5)[0] = '/';
-    u32 t6 = D_0035ec8c;
+    u32 t6 = mcard_dir_path;
     ((char*)t6)[1] = 0;
     if (doSync == 0) {
         strlen(mcard_fname_buf);  // strlen
-        strcat(D_0035ec8c, mcard_fname_buf);
+        strcat(mcard_dir_path, mcard_fname_buf);
     }
     McWork* q = m_card_info;
-    return YI__MCARD__EntryChangedir((s32)q->slot, D_0035ec8c, 0);
+    return YI__MCARD__EntryChangedir((s32)q->slot, mcard_dir_path, 0);
 }
 }  // Tz
 
@@ -1662,7 +1662,7 @@ u32 MCard::ChgDir(s32 doSync) {
 namespace Tz { // method 002414c0
 extern McWork* m_card_info asm("m_card_info");
 extern u32 mcard_fname_buf asm("mcard_fname_buf");
-extern u32 D_0035ec8c asm("D_0035ec8c");
+extern u32 mcard_dir_path asm("mcard_dir_path");
 void strlen(...) asm("strlen");
 // strlen
 extern "C" void strcat(...) asm("strcat");
@@ -1671,13 +1671,13 @@ u32 func_00234650(...) asm("func_00234650");
 /*TARGET 002414c0*/
 u32 MCard::MakeDir() {
     strlen(mcard_fname_buf);  // strlen
-    u32 t5 = D_0035ec8c;
+    u32 t5 = mcard_dir_path;
     ((char*)t5)[0] = '/';
-    u32 t6 = D_0035ec8c;
+    u32 t6 = mcard_dir_path;
     ((char*)t6)[1] = 0;
-    strcat(D_0035ec8c, mcard_fname_buf);
+    strcat(mcard_dir_path, mcard_fname_buf);
     McWork* p = m_card_info;
-    return func_00234650((s32)p->slot, D_0035ec8c, 0);
+    return func_00234650((s32)p->slot, mcard_dir_path, 0);
 }
 }  // Tz
 

@@ -60,7 +60,7 @@ int InitTimer(int mode);  // 0x0030f6c0: definition moved into src/sdk/libkernl_
 /* libkernl sif: sceSifResetIop */
 typedef struct { unsigned int psize:8; unsigned int dsize:24; unsigned int dest; unsigned int cid; unsigned int opt; } RHdr;
 typedef struct { RHdr hdr; int arglen; int mode; char arg[80]; } ResetPkt;
-extern ResetPkt D_01e38e80 __attribute__((aligned(64)));
+extern ResetPkt iop_reset_packet __attribute__((aligned(64)));
 extern void run_gp_callback_table(int, int);
 extern void func_003058f0(void);
 extern unsigned int func_00305a30(int);

@@ -43,7 +43,7 @@ extern s32 summon_mode;
 extern u32 ys_summon_seen_flags[];
 extern YsSumGlobal save_data;
 extern u32 D_00351214;
-extern u8* D_00351e08;
+extern u8* ys_summon_appear_task;
 extern YsSumParam* ys_pref_player;
 extern YsSumObj* ys_player;
 extern f32 dk_vsync_func_frame_time;
@@ -234,7 +234,7 @@ void summon_begin(YsSumObj* o, s32 id)
     }
     *(u32*)&o->flags_108 |= 0x104;
     TASK* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c83f8, 0x2000);
-    D_00351e08 = (u8*)t;
+    ys_summon_appear_task = (u8*)t;
     *(u8**)&t->finalizer_p = (u8*)func_001c86e8;
     YS__SACRIFICE__start_for_friends(15.0f);
     YS__SUMMON__Start();
@@ -297,7 +297,7 @@ void func_001c83f8(u32 th)
 void func_001c86e8(void)
 {
     YS__SUMMON__StartThreadFinalizer();
-    D_00351e08 = 0;
+    ys_summon_appear_task = 0;
 }
 
 // Summon start: locks the summon mutex, pauses the menus, sets the mission flag and stops most objects.
@@ -502,7 +502,7 @@ void YS__SUMMON__set_tink_id(u32 form)
 // Stops the summon task if it is running.
 void YS__SUMMON__Stop(void)
 {
-    TASK* t = (TASK*)D_00351e08;
+    TASK* t = (TASK*)ys_summon_appear_task;
     if (t) to_1025f8(D_00351214, t);
 }
 

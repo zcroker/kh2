@@ -41,8 +41,8 @@ void StopBgSeHandle(u32, u32) asm("SOUND__destroySe");
 
 extern "C" {
 extern u8 area_current;
-s32 D_00347d20 = -1;
-s32 D_00347d24 = -1;
+s32 dk_bgse_loaded_area = -1;
+s32 dk_bgse_back_ground_se_handle = -1;
 u8 D_00347d28;
 static SeInfo dk_bgse_loaded_info;
 static s32 dk_bgse_back_ground_se_bank;
@@ -128,10 +128,10 @@ void dk__BGSE__areaRead(u32 a) {
     if (se_info->f0 == -1) SslSetReverbDepth(20);
     else SslSetReverbDepth(se_info->f0);
     SOUND_setReverb(se_info->f2);
-    if (area_current != D_00347d20) {
+    if (area_current != dk_bgse_loaded_area) {
         dk__BGSE__resetBankIds();
         dk__BGSE__fieldInit();
-        D_00347d20 = area_current;
+        dk_bgse_loaded_area = area_current;
         SOUND__worldInit();
     }
     dk__BGSE__clearIfRequested();
@@ -158,7 +158,7 @@ void dk__BGSE__readFileThread(u32 p, u32 a, u32 b) {
 }
 
 void dk_bgse_stop_current(void) {
-    if (D_00347d24 != -1) StopBgSeHandle(D_00347d24, 480);
+    if (dk_bgse_back_ground_se_handle != -1) StopBgSeHandle(dk_bgse_back_ground_se_handle, 480);
 }
 
 // Starts the map's background sound (f6, f8) when the map changed; keeps the record.
@@ -170,7 +170,7 @@ void dk__BGSE__playBackGroundSe(void) {
     else if (p->f8 == dk_bgse_loaded_info.f8 && p->f4 == dk_bgse_loaded_info.f4 && p->f6 == dk_bgse_loaded_info.f6) {}
     else {
         dk_bgse_stop_current();
-        D_00347d24 = SOUND__createBgLoopSe(se_make_id(p->f6, p->f8), dk_bgse_back_ground_se_bank);
+        dk_bgse_back_ground_se_handle = SOUND__createBgLoopSe(se_make_id(p->f6, p->f8), dk_bgse_back_ground_se_bank);
     }
     dk_bgse_loaded_info = *p;
 }
@@ -185,8 +185,8 @@ void dk__BGSE__init(void) {
     dk_bgse_back_ground_se_bank = -1;
     dk_bgse_loaded_info.f2 = -1;
     dk_bgse_loaded_info.f0 = -1;
-    D_00347d24 = -1;
-    D_00347d20 = -1;
+    dk_bgse_back_ground_se_handle = -1;
+    dk_bgse_loaded_area = -1;
     dk::BGSE::clearOff();
 }
 
