@@ -1,14 +1,13 @@
 /*
- * System overview: Ts target searcher (0x2e99c8-0x2ea0f0, the gap fn 0x2e99c8 is the C2 twin of the
- *   init 0x2e9a00, plus the gap fn 0x2ea0f0 at the end): init, the "already locked" ring of recent
- *   targets, the target filters, the (and more).
- * Classes: Ts::TARGET_SEARCHER (11).
- * Functions: Ts::TARGET_SEARCHER::Search, Ts::TARGET_SEARCHER::add_2,
- *   Ts::TARGET_SEARCHER::check_target, Ts::TARGET_SEARCHER::ctor, Ts::TARGET_SEARCHER::init,
- *   Ts::TARGET_SEARCHER::is_type, Ts::TARGET_SEARCHER::operator_call, Ts::TARGET_SEARCHER::reset,
- *   Ts::TARGET_SEARCHER::set_check_hide_from_friend, Ts::TARGET_SEARCHER::add and 4 more.
- * Uses: YS::OBJ, Ts::TARGET_SEARCHER, YS::COLLISION, dk::TREASURE_INFO, dk_vsync_func_frame_time,
- *   dpcmp, fptodp, item_make_message_static.
+ * System overview: the target searcher (Ts::TARGET_SEARCHER) and a flying item helper.
+ * What it does in the game: finds a target among the objects in a search cone from a point along a
+ *   direction (the nearest if asked), filters them by kind, keeps a ring of recently locked targets
+ *   and finds the hit collision closest to a point; the last function moves an item along an easing
+ *   arc toward the player.
+ * Main functions: Ts::TARGET_SEARCHER::init, is_type, operator(), reset, Search, the history write
+ *   helper, scan_records_by_pair.
+ * Globals: ys_player, dk_vsync_func_frame_time.
+ * Connections: the object and collision lists of the YS game objects.
  */
 #include "../common/types.h"
 #include "unit_002e9a00_structs.hpp"

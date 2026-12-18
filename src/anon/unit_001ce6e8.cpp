@@ -1,13 +1,13 @@
 /*
- * System overview: (never-written function).
- * Classes: YS::LIGHTCYCLE (11), YS::TRPLAYER (3), YS::ACTION_LKDASH_JUMP (2),
- *   YS::OBJ::VTABLE_TRPLAYER (1).
- * Functions: YS::LIGHTCYCLE::Init, YS::LIGHTCYCLE::check_turn,
- *   YS::OBJ::VTABLE_TRPLAYER::initialize, YS::TRPLAYER::TRPLAYER, YS::TRPLAYER::TRPLAYER_base,
- *   YS::TRPLAYER::_OVR_exec, YS::LIGHTCYCLE::Exec, YS::LIGHTCYCLE::dtor, YS::LIGHTCYCLE::exec,
- *   YS::LIGHTCYCLE::request and 14 more.
- * Uses: YS::OBJ, Tz::Mg2DTron, YS::ACTION_JUMP, YS::LIGHTCYCLE, YS::PLAYER,
- *   action_jump_calc_movement_limit, ys_player, ys_trplayer_vtable.
+ * System overview: the Light Cycle minigame in Space Paranoids (YS::LIGHTCYCLE and the light cycle
+ *   player YS::TRPLAYER).
+ * What it does in the game: builds the bike, attaches the player to it and links its motions; each
+ *   frame the player turns left or right and moves according to queued requests, and the bike reports
+ *   its request argument to the 2D minigame.
+ * Main functions: YS::LIGHTCYCLE constructors, destructors, Init, check_turn, request,
+ *   get_request_arg; YS::TRPLAYER constructors and _OVR_exec; the TRPLAYER initialize step.
+ * Globals: ys_lightcycle_instance, ys_player, ys_trplayer_vtable.
+ * Connections: Tz::Mg2DTron (the minigame screen), YS::PLAYER and the jump actions.
  * Struct layouts: src/anon/unit_001ce6e8_structs.hpp.
  */
 #include "../common/types.h"

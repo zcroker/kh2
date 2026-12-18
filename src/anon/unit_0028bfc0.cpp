@@ -1,10 +1,12 @@
 /*
- * System overview: Functions of Tz::MenuItem, Tz::ScrollBar.
- * Functions: Tz::MenuItem::init, Tz::MenuItem::start, Tz::MenuItem::start_2, Tz::ScrollBar::SetMax,
- *   Tz::MenuItem::update, menuitem_alloc_from_pool, obj2d_leave_checked, func_0028c120,
- *   func_0028c380, func_0028c5d8 and 2 more.
- * Uses: Tz::MenuBase, dk::SpriteMessage, dk::Sprite, YI::IMAGE_CACHE, YS::MESSAGE,
- *   dk_obj2d_is_registered, dk_sprite_vtable, dpcmp, fptodp.
+ * System overview: menu item sprites (Tz::MenuItem) and the scroll bar size.
+ * What it does in the game: menu items come from a pool; they are started with a layout, image and
+ *   message, updated, drawn with their text and returned to the pool; the pool can be swapped for a
+ *   pending one.
+ * Main functions: Tz::MenuItem::init, start, update, menuitem_alloc_from_pool, the free, update and
+ *   draw helpers, Tz::ScrollBar::SetMax, the static init of the lead data layout file.
+ * Globals: tz_menu_item_pool, tz_menu_item_count, tz_menu_priority.
+ * Connections: dk::Sprite and the 2D object heap.
  */
 // Linked unit 0x0028bfc0-0x0028c878 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

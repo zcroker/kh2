@@ -1,10 +1,11 @@
 /*
- * System overview: Globals reached by address (symbols for the shiftable build).
- * Classes: YS::SORA (3), YS::SORA::_OVR (1).
- * Functions: YS::SORA::_OVR::dead, YS::SORA::_OVR_exec, YS::SORA::try_item_command_override,
- *   YS::SORA::set_dead_action, func_001d0ce8, func_001d0cb8, func_001d0d08.
- * Uses: YS::CHANGEFORM, YS::PLAYER, YS::BTLOBJ::_OVR, YS::COMMAND_ELEM, YS::COMMAND_SLOT,
- *   count_div4_compare, gameover_create, gameover_create_mode2, gameover_create_mode3.
+ * System overview: Sora's own overrides of the player class (YS::SORA).
+ * What it does in the game: Sora's per-frame update runs the player update and then the item
+ *   shortcut (uses the first usable of his 4 item slots when allowed); also starts his death action
+ *   and motion and handles the leave request.
+ * Main functions: YS::SORA::_OVR_exec, try_item_command_override, set_dead_action, _OVR::dead.
+ * Globals: ys_status_flags.
+ * Connections: YS::PLAYER.
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

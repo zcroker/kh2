@@ -1,10 +1,11 @@
 /*
- * System overview: Fog reset, fog/colour setters, packet stack allocator, file size helpers
- *   (.rodata 0x3707b0).
- * Functions: ppp_fog_set_clamp, ppp_fog_set_range, host_file_read_all, ppp_fog_set_color,
- *   spr_alloc, spr_alloc_reset, spr_free, u_call0_0020e960, func_0020eaa0, func_0020eaa8 and 8
- *   more.
- * Uses: sceOpen, sceRead, sceClose, sceLseek.
+ * System overview: effect fog settings, the scratchpad packet stack and host file helpers.
+ * What it does in the game: resets the particle fog table and colour and sets the fog colour, range
+ *   and clamp; packets are built in a stack allocator that frees only its top block (and crashes on
+ *   purpose otherwise); debug helpers read a whole host file or get its size.
+ * Main functions: ppp_fog_set_color, ppp_fog_set_range, ppp_fog_set_clamp, spr_alloc,
+ *   spr_alloc_reset, spr_free, host_file_read_all.
+ * Globals: ppp_work_stack, ppp_work_stack_depth.
  */
 // Linked unit 0x0020e960-0x0020edd0: fog reset, fog/colour setters, packet stack allocator, file size helpers (.rodata 0x3707b0).
 #include "../common/types.h"

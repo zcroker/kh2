@@ -1,12 +1,13 @@
 /*
- * System overview: View of YS::LOCKON (YsLockon in unit_0019ba60_obj.h).
- * Classes: YS::FIELDOBJ (4), YS::MENUFLAG (3), YS::SYSRC (3), YS::TEAMWORK (2), YS::TEST_LIBRETTO
- *   (2).
- * Functions: YS::FIELDOBJ::FIELDOBJ, YS::FIELDOBJ::ctor_base, YS::MENUFLAG::Set, YS::SYSRC::check,
- *   YS::SYSRC::dtor, YS::SYSRC::talk, YS::TEAMWORK::Alloc, YS::TEAMWORK::Init,
- *   YS::TEST_LIBRETTO::Callback, YS::TEST_LIBRETTO::ExecThread and 11 more.
- * Uses: YS::OBJ, YS::NPC, YS::LIBRETTO, YS::TARGET, dk::TalkCamera, bzero, idset_group_contains,
- *   libretto_slot_alloc, menuflag_bits.
+ * System overview: field objects, menu flags, teamwork buffers and the test talk and check jobs.
+ * What it does in the game: YS::FIELDOBJ is the base of objects placed in the field; menu flags are
+ *   bits checked and set by scripts; teamwork buffers are cached per key; the job code runs talk and
+ *   check reactions (Sora and the NPC turn to face each other, a message window opens and the job
+ *   waits for it).
+ * Main functions: YS::FIELDOBJ constructors, MENUFLAG_Check, YS::MENUFLAG::Set,
+ *   YS::TEAMWORK::Alloc, YS::SYSRC::check, talk, job_start_with_buffer, the job tasks,
+ *   YS::TEST_LIBRETTO::Callback, win_wait_job_obj.
+ * Globals: menuflag_bits, ys_status_flags, ys_fieldobj_vtable.
  */
 #include "../common/types.h"
 #include "../yasui/libys/target.hpp"

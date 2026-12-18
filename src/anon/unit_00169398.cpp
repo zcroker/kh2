@@ -1,11 +1,12 @@
 /*
- * System overview: / 00169990: object constructor (vtable D_0034d850), base-object (C2) and
- *   complete-object (C1) clones from one source. The clones differ only in the two one-word table
- *   Clear calls (see W1637TabA/B below).
- * Classes: W1637Obj (2).
- * Functions: W1637Obj::W1637Obj, W1637TabA<void>__Clear, W1637TabB<void>__Clear.
- * Uses: YS::OBJ, YS::OBJDATA, kn::ModelObj, YS::LOOKAT, YS::MOTION, bar_find_nth,
- *   clear_15_words_at1976, obj_init_float_bytes, obj_init_large.
+ * System overview: the constructor of a game object class (vtable D_0034d850), probably the base YS
+ *   object, in its two compiled copies.
+ * What it does in the game: builds the object's parts (spec, motion, object data, state vectors and
+ *   model chunks) and clears its small tables when an object is created.
+ * Main functions: the base-object and complete-object constructor copies.
+ * Globals: ys_status_flags, D_0034d850 (the vtable).
+ * Connections: YS::SPEC, YS::MOTION, YS::OBJDATA and kn::ModelObj. The two copies differ only in
+ *   where gcc inlines a template Clear() call.
  */
 // 00169398 / 00169990: object constructor (vtable D_0034d850), base-object (C2) and complete-object (C1) clones
 // from one source. The clones differ only in the two one-word table Clear() calls (see W1637TabA/B below).

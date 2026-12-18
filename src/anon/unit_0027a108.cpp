@@ -1,9 +1,10 @@
 /*
- * System overview: Functions of Tz::CmAbility.
- * Functions: Tz::CmAbility::FadeOutSelList, Tz::CmAbility::UpdateSelList,
- *   Tz::CmAbility::LeaveSelList, Tz::CmAbility::isExistSelList.
- * Uses: Tz::CmNewFlg, YS::MESSAGE, Tz::CmCustom, Tz::ScrollBar, ability_entry_selectable,
- *   anim_store4, camp_menu_list_sel, camp_menu_scroll_bar.
+ * System overview: the ability list of the camp menu Abilities page (Tz::CmAbility), second part.
+ * What it does in the game: refreshes the visible rows of the ability list (names, AP costs, on or
+ *   off, greyed out rows), reports whether the list is still busy and fades it out.
+ * Main functions: Tz::CmAbility::UpdateSelList, FadeOutSelList, isExistSelList.
+ * Globals: cm_ability_work, camp_menu_list_sel, camp_menu_scroll_bar.
+ * Connections: the first part is unit_002793b0.cpp; Tz::CmNewFlg and Tz::CmCustom.
  */
 // Linked unit 0x0027a108-0x0027a6d8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

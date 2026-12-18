@@ -1,14 +1,12 @@
 /*
- * System overview: Start of the file before YS::FRIEND (its classes have vtables at
- *   0x34eb58/0x34eb88, retail data, with the base methods 0x17a8f8/0x17a938 from the previous
- *   file), up to the VU0 vtable method 0x17c290 (never written) (and more).
- * Classes: YS::ACTION_IDLE (1), YS::COMMAND (1), x0::YS::COMMAND (1), x2::YS::ACTION_IDLE (1),
- *   x3::YS::ACTION_IDLE (1), x5::YS::ACTION_IDLE (1).
- * Functions: YS::ACTION_IDLE::change_motion, YS::COMMAND::set, x0::YS::COMMAND::clear,
- *   x2::YS::ACTION_IDLE::Jump, x3::YS::ACTION_IDLE::party_jump, x5::YS::ACTION_IDLE::control,
- *   func_0017c290.
- * Uses: YS::OBJ, YS::ACTION_IDLE, YS::COMMAND_ELEM, YS::MOTION, kn::MotionPrototype0,
- *   dk_vsync_func_frame_time.
+ * System overview: commands (YS::COMMAND) and the idle action (YS::ACTION_IDLE).
+ * What it does in the game: a command holds an element id, its kind and a target queue; the idle
+ *   action plays footprints and footsteps, changes the idle motion and lets party members jump.
+ * Main functions: YS::COMMAND::clear, set; YS::ACTION_IDLE::control, Jump, party_jump; the
+ *   per-frame movement getter.
+ * Globals: dk_vsync_func_frame_time.
+ * Connections: sits before the YS::FRIEND code and uses the default action methods of
+ *   unit_0017a8f8.cpp.
  */
 #include "../common/types.h"
 #include "unit_0017bf40_obj.h"

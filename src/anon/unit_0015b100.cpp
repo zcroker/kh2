@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of dk::Exp, dk::BILLBOARD, dk::Radar.
- * Functions: dk::BILLBOARD::exit, dk::Exp::draw, dk::Exp::init, dk::Radar::create,
- *   area_allocator_free, billboard_draw_place_from_map, billboard_show_disable_reason,
- *   dk::BILLBOARD::DrawGuide, dk::Exp::create, dk::Exp::getSeqNumber and 5 more.
- * Uses: YI::SEQUENCE, dk::Obj2D, dk::BILLBOARD, dk::RadarRect, dk::Sprite3D,
- *   dk_billboard_disable_reason_set, dk_exp_vtable, dk_sprite_vtable, mapfile_get_bar24_data.
+ * System overview: the EXP number display (dk::Exp) and billboard and radar creation.
+ * What it does in the game: when enemies give experience, an EXP number appears at a 3D position
+ *   with animated digits; the billboard code shows the guide with the area name ("???" when unknown),
+ *   the place name from the map data and the "can't do that" reason; the radar is created with its 16
+ *   rectangles.
+ * Main functions: dk::Exp::init, create, update, print, draw, getSeqNumber;
+ *   dk::BILLBOARD::DrawGuide, exit, billboard_draw_place_from_map, billboard_show_disable_reason;
+ *   Radar_create.
+ * Globals: dk_exp_vtable, dk_sprite_vtable.
+ * Connections: the billboards in unit_0015a810.cpp and the radar in unit_0015bab8.cpp.
  * Struct layouts: src/anon/unit_0015b100_structs.hpp.
  */
 // Linked unit (extracted from the matched per-function sources).

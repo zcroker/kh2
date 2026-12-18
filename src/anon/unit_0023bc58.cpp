@@ -1,11 +1,13 @@
 /*
- * System overview: YI::SEQUENCE keys, YI::LAYOUT (gap functions written here).
- * Classes: YI::LAYOUT (12), YI::WIN_SEQ (1), Tz::MenuBasic (1).
- * Functions: YI::LAYOUT::ChangeNumber, YI::LAYOUT::GetAllFrame, YI::LAYOUT::LAYOUT,
- *   YI::LAYOUT::SearchSequence, YI::LAYOUT::SetNumber, YI::LAYOUT::dtor_delete,
- *   YI::WIN_SEQ::SetSize, YI::LAYOUT::dtor, YI::LAYOUT::Reset, YI::LAYOUT::dtor_base and 15 more.
- * Uses: YI::SPRITE, YI::LAYOUT, YI::SEQUENCE, YI::IMAGE_FREEZE, yi_image_freeze_entry_ptr, operator
- *   delete[], operator new[], dk_vsync_frame_time.
+ * System overview: 2D menu layouts (YI::LAYOUT) and their animation sequences.
+ * What it does in the game: a layout is a set of animated 2D sequences grouped into animation
+ *   groups; this code creates and frees the sequences, switches the layout to another group, finds a
+ *   sequence by frame, reports the total and last frame and whether it is still playing, and sizes
+ *   nine-part window frames (YI::WIN_SEQ).
+ * Main functions: YI::LAYOUT constructors, ChangeNumber, SetNumber, SearchSequence, GetAllFrame,
+ *   isPlaying, free_sequences, YI::WIN_SEQ::SetSize.
+ * Globals: yi_layout_vtable, dk_vsync_frame_time.
+ * Connections: YI::SEQUENCE, YI::SPRITE and YI::IMAGE_FREEZE; used by almost every menu screen.
  */
 // Linked unit 0x0023bc58-0x0023c968: YI::SEQUENCE keys, YI::LAYOUT (gap functions written here).
 #include "../common/types.h"

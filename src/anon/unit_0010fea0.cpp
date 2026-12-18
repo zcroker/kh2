@@ -1,10 +1,12 @@
 /*
- * System overview: Functions of kn::Friend.
- * Functions: kn::Friend::_OVR_attack_callback, kn::Friend::followEnemy, kn::Friend::adjustSpeed,
- *   kn::Friend::battleAction, kn::Friend::followPlayer, kn_friend_get_repeated_action,
- *   func_00110630, func_001108f0.
- * Uses: kn::Friend, kn::FriendPersonality, YS::FRIEND, YS::OBJ, YS::SHEET,
- *   kn_friend_can_attack_target, check_2924_lt14, is_field912_set, kn_friend_can_attack_now.
+ * System overview: ally battle and follow behaviour (kn::Friend).
+ * What it does in the game: an AI party member follows the player (adjusting its speed by the
+ *   follow mode), follows and attacks its enemy target, picks its battle action, and passes attack
+ *   and damage events to its personality before the default handling.
+ * Main functions: kn::Friend::followPlayer, followEnemy, adjustSpeed, battleAction,
+ *   _OVR_attack_callback, kn_friend_get_repeated_action, the default action and damage handler.
+ * Globals: kn_friend_party_chara.
+ * Connections: kn::FriendPersonality and the other kn::Friend units.
  */
 // Linked unit 0x0010fea0-0x001109c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

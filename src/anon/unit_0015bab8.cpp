@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of dk::MapColor, dk::Radar, dk::ObjEntry.
- * Functions: dk_radar_create, dk_radar_enable, dk_radar_destroy, dk_radar_disable,
- *   dk::Radar::update, dk::MapColor::init, dk::MapColor::setDefaultFog, dk::MapColor::setFog,
- *   dk::MapColor::setFogFar, dk::MapColor::setup and 11 more.
- * Uses: dk::BgObj, kn::VU1Draw, ryj::EFFECT, YS::OBJ, dk::INFO_BASE, dbuf_set_clear_color,
- *   dk_bgobj_allocator, dk_map_color_current, dk_map_color_default.
+ * System overview: the radar (minimap), map colour and fog, and the map's background object list.
+ * What it does in the game: dk::Radar loads the minimap image and draws it in the HUD with rings
+ *   and the player arrow; dk::MapColor sets the screen clear colour, light colours and fog of the
+ *   current area from its data; dk::ObjEntry creates the background objects chosen by a bit mask.
+ * Main functions: dk_radar_create/enable/disable/destroy, dk::Radar::init, update, draw,
+ *   setImageSize, dk::RadarRect::updateRect, dk::MapColor::init, setup, setFog, setFogFar,
+ *   setDefaultFog, dk::ObjEntry::create.
+ * Globals: dk_radar_instance, dk_radar_vtable, dk_map_color_current, dk_map_color_default,
+ *   dk_bgobj_allocator.
+ * Connections: dk::BgObj, dk::INFO_BASE (the HUD parts) and dbuf_set_clear_color.
  * Struct layouts: src/anon/unit_0015bab8_structs.hpp.
  */
 // Linked unit (extracted from the matched per-function sources).

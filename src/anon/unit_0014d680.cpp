@@ -1,11 +1,13 @@
 /*
- * System overview: Display set-up file (0x14d680-0x14e2c0): GS reset and init packet, the
- *   draw-environment and sprite-strip packet objects (464-byte base + zbuf/colour fields), the
- *   frame-capture load/store helpers on the buffer (and more).
- * Functions: drawbuf_dtor, drawbuf_send, store_byte_473, store_3bytes_470, zero_global_byte,
- *   dbuf_get_instance, dbuf_get_gif_dma_chan, drawbuf_build_packets, dbuf_clear_image_buffer,
- *   dbuf_clear_both_frames and 23 more.
- * Uses: dk::Dbuf, sceGsResetPath, dbuf_build_copy_packet, frame_set_with_offset_3, gs_load_image.
+ * System overview: display buffer set-up (the GS draw environment and frame buffers).
+ * What it does in the game: at boot resets the GS and clears both frame buffers, sets a 512x448
+ *   screen, builds the draw-environment packet (ZBUF, FRAME, TEST, ALPHA, SCISSOR), sends it by GIF
+ *   DMA each frame with an optional clear colour, and can read images back from video memory
+ *   (probably for screen captures and the loading screen image).
+ * Main functions: dk_boot_reset_gs, dbuf_clear_both_frames, drawbuf_build_env_packet, drawbuf_send,
+ *   gif_dma_send_sync, gs_store_image_sync, dk_boot_init_frame_task.
+ * Globals: dk_dbuf_instance, dk_dbuf_buffer.
+ * Connections: the sceGs/sceDma library and the frame task of the main loop.
  * Struct layouts: src/anon/unit_0014d680_structs.hpp.
  */
 #include "../common/types.h"

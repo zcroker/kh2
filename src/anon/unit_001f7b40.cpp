@@ -1,8 +1,11 @@
 /*
- * System overview: Ppp programs.
- * Functions: op_shape_draw, pppKeMdlDttDraw, pppKeShpTail, func_001f7e60, func_001f7e78,
- *   func_001f8598, func_001f85a0, func_001f85a8, func_001f85b0.
- * Uses: KeVu0CopyVecXYZ, dma_pri_list256_add, ppp_cur_pobj, ppp_data_header.
+ * System overview: a few particle program ("ppp") commands for model and shape drawing.
+ * What it does in the game: effect scripts use these to draw an effect's model shape sets with a
+ *   given scale and flags (pppKeMdlDttDraw), draw shape tails (pppKeShpTail) and queue shape draws;
+ *   the remaining entries are empty stubs.
+ * Main functions: pppKeMdlDttDraw, pppKeShpTail, op_shape_draw.
+ * Globals: ppp_cur_pobj, ppp_data_header, ppp_part_mng, ppp_proj_matrix, ppp_part_scale.
+ * Connections: dma_pri_list256_add (the sorted draw list) and the Ke* VU0 helpers.
  */
 // Linked unit 0x001f7b40-0x001f87f0 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"

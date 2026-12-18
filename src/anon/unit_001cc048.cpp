@@ -1,12 +1,12 @@
 /*
- * System overview: Globals reached by address (symbols for the shiftable build).
- * Classes: YS::PRIZE_CA (9), YS::PRIZE (1).
- * Functions: YS::PRIZE_CA::InitAppear, YS::PRIZE_CA::PRIZE_CA, YS::PRIZE_CA::Return,
- *   YS::PRIZE_CA::_OVR_check_get, YS::PRIZE_CA::dtor, YS::PRIZE_CA::dtor_base,
- *   YS::PRIZE_CA::dtor_delete, YS::PRIZE_CA::on_get, YS::PRIZE::appear, YS::PRIZE_CA::Appear and 2
- *   more.
- * Uses: YS::BTLOBJ, YS::OBJ, YS::PRIZEEFFECT, YS::BG, YS::PRIZE, obj_bounce_on_ground,
- *   prize_appear_scattered, rand_state, ys_prize_ca_vtable.
+ * System overview: the prize manager of the Caribbean world (YS::PRIZE_CA, Port Royal).
+ * What it does in the game: in Port Royal prizes (probably the Aztec medallions) are dropped in a
+ *   ring around a point, picked up by the first object in range (counting them and sending a signal)
+ *   and can be moved from one object to another.
+ * Main functions: the YS::PRIZE_CA constructors and destructors, InitAppear, PrizeAppear,
+ *   PrizeSetAppear, Return, _OVR_check_get, on_get, the per-frame prize callback.
+ * Globals: ys_prize_ca_instance, ys_prize_ca_vtable, ys_prize_effect_params, rand_state.
+ * Connections: YS::PRIZE and the prize vacuum in unit_001cc868.cpp.
  */
 #include "../common/types.h"
 #include "unit_00185d10_obj.h"

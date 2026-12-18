@@ -1,10 +1,13 @@
 /*
- * System overview: Functions of Tz::CmStat, Tz::IShopInfo.
- * Functions: Tz::CmStat::CtrlTop, Tz::CmStat::Init, Tz::CmStat::SetupTop,
- *   Tz::IShopInfo::AddItemData, Tz::IShopInfo::GetItemStat, Tz::CmStat::Exit, Tz::CmStat::LeaveAll,
- *   Tz::CmStat::FadeOutAll, Tz::IShopInfo::SetDataPtr, ishopinfo_add_other_shop_items and 1 more.
- * Uses: Tz::CmStat, Tz::SelHist, Tz::CmTop, Tz::Select, Tz::CMenuHelp, camp_menu_lay,
- *   camp_menu_list_sel, cm_stat_work, cmstat_fade_out_list_all.
+ * System overview: the Status page of the camp menu (Tz::CmStat) and shop item list helpers
+ *   (Tz::IShopInfo).
+ * What it does in the game: the Status page shows one row per party member and their texts and
+ *   handles the cursor; the shop info helpers build the item list of a shop (adding the items of
+ *   other shops, skipping duplicates and hidden ones) and give the stat value shown for an item.
+ * Main functions: Tz::CmStat::Init, SetupTop, CtrlTop, FadeOutAll, LeaveAll;
+ *   Tz::IShopInfo::AddItemData, GetItemStat, ishopinfo_add_other_shop_items.
+ * Globals: cm_stat_work, camp_menu_lay, camp_menu_list_sel, tz_menu_priority.
+ * Connections: Tz::CmTop, Tz::Select, Tz::SelHist, Tz::CMenuHelp.
  */
 // Linked unit 0x002640a8-0x00264be0 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/cmenu_item.hpp"

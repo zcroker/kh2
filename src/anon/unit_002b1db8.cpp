@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of Tz::JmPuzzle.
- * Functions: Tz::JmPuzzle::CalcUV, Tz::JmPuzzle::ChkImageInfo, Tz::JmPuzzle::FileAlloc,
- *   Tz::JmPuzzle::GetImageInfo, Tz::JmPuzzle::LeaveAll, Tz::JmPuzzle::LeaveSeqTbl,
- *   Tz::JmPuzzle::RequestGraLoad, Tz::JmPuzzle::UpdateGra, jmpuzzle_grid_index,
- *   jmpuzzle_nth_flagged_index and 1 more.
- * Uses: Tz::JmPuzzle, Tz::MenuUtil, YI::IMAGE, YI::SPRITE, YS::MESSAGE, check_global_blocks,
- *   cmitem_is_exist_help, dk_obj2d_is_registered, jiminy_layout.
+ * System overview: the puzzle page of Jiminy's Journal (Tz::JmPuzzle).
+ * What it does in the game: counts which puzzle pieces the player has found (showing "???" for
+ *   missing ones), loads the picture of the selected puzzle, lays out the piece grid and works out
+ *   each piece's UV corners, and frees the page when leaving.
+ * Main functions: Tz::JmPuzzle::ChkImageInfo, RequestGraLoad, UpdateGra, CalcUV, FileAlloc,
+ *   LeaveSeqTbl, LeaveAll, jmpuzzle_nth_flagged_index.
+ * Globals: jm_puzzle_work, jm_puzzle_cursor, jm_puzzle_image_info, jm_puzzle_grid_layout_table,
+ *   jiminy_layout.
+ * Connections: Tz::MenuUtil, YI::IMAGE, YI::SPRITE and YS::MESSAGE.
  */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"

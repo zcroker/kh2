@@ -1,9 +1,10 @@
 /*
- * System overview: Functions of kn::PositionBuffer, kn::VecSet.
- * Functions: kn::PositionBuffer::entry, kn::PositionBuffer::invalidate,
- *   kn_position_buffer_reset_thunk, kn::VecSet::set, kn_position_buffer_reset, func_0010b438,
- *   func_0010b6e8, func_0010b7e0.
- * Uses: kn::PositionBuffer, kn_position_buffer_reset.
+ * System overview: position trails (kn::PositionBuffer) and vector pairs (kn::VecSet).
+ * What it does in the game: keeps a 32-point trail of positions (probably for allies following the
+ *   player), pulls far points in, sets a normalized direction pair, and maps ids to slots in a small
+ *   table.
+ * Main functions: kn::PositionBuffer::entry, invalidate, kn_position_buffer_reset, kn::VecSet::set,
+ *   the id lookup helpers.
  */
 // Linked unit 0x0010b450-0x0010b978 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

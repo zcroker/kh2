@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of Ti::Cord.
- * Functions: Ti::Cord::draw.
- * Uses: YS, kn::Projection, dpadd, dpmul, fptodp.
+ * System overview: drawing of cord objects (Ti::Cord), ropes or cloth strips.
+ * What it does in the game: works out the normal of each quad of the cord with simple lighting,
+ *   projects the points with the current projection and builds the draw packet.
+ * Main functions: Ti::Cord::draw.
+ * Connections: kn::Projection and the soft float helpers (dpadd, dpmul, fptodp).
  */
 // team w4122 2026-12-11: MATCHED (unit row .rodata@00376020, -G0 -fno-strict-aliasing -falign-jumps=1). vs w4105: W3830Pt members are W3830QV (same type as the loop-2 buffer, so gcc's field-based alias check separates .x/.y/.z and gives the retail reloads/store order; union with h.width dropped, width = p[0].v0.y); c0/c1 stores in natural x,y,z order; en computed before the q header (gives the second q reload); soft-double helpers called by their real names (only dptofp aliased to __truncdfsf2).
 // w4105 2026-12-06 best for 0x002e5518: masked diff 16 lines (w4008 draft 250). Flags -G0 -fno-strict-aliasing (+ -falign-jumps=1 removes the extra .p2align nop after the epilogue). Changes vs w4008: soft-double u written per arm with dpmul in each arm and dpadd after the join, the k!=0 arm through a named local double m (gives the retail unfolded lui/addiu/ld 0 and stops crossjumping of fptodp); en computed after q[1]/q[0]/o; sq before tq in vertex 1; pv declared before c. Left: loop-2 c0/c1 store schedule (8 lines), q header: retail reloads q twice (sched1 puts li 28/q[0] before q[1]), 1 insn short.

@@ -1,11 +1,12 @@
 /*
- * System overview: Two overlay classes that draw the queued 3D models with a copy of the current
- *   kn::Projection and kn::Camera, then their rects.
- * Classes: dk::ModelSprite (2), dk::SpotBlend (2), gm::FRAMEBUFFER (1), gm::SPRITEFROM3D (1).
- * Functions: dk::ModelSprite::ModelSprite, dk::ModelSprite::draw, dk::SpotBlend::SpotBlend,
- *   dk::SpotBlend::draw, gm::FRAMEBUFFER::Init, gm::SPRITEFROM3D::draw_common, func_0015eb88.
- * Uses: dk::RectParamBase, dk::RectBase, kn::ModelObj, kn, kn::Projection, dk_model_sprite_vtable,
- *   dk_rect_param_base_vtable, dk_spot_blend_vtable, kn_camera_vtable.
+ * System overview: overlays that draw 3D models into 2D (dk::ModelSprite, dk::SpotBlend).
+ * What it does in the game: the model sprite renders queued models with a copy of the current
+ *   camera and projection and draws them as a screen rectangle (probably for models shown in menus);
+ *   the spot blend overlay copies the frame buffer and blends a rectangle over it.
+ * Main functions: dk::ModelSprite constructor and draw, dk::SpotBlend constructor and draw,
+ *   gm::SPRITEFROM3D::draw_common, gm::FRAMEBUFFER::Init.
+ * Globals: dk_model_sprite_vtable, dk_spot_blend_vtable, kn_camera_vtable.
+ * Connections: kn::Camera and kn::Projection.
  * Struct layouts: src/anon/unit_0015e070_structs.hpp.
  */
 #include "../common/types.h"

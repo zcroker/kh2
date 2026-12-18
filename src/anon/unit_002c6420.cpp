@@ -1,14 +1,14 @@
 /*
- * System overview: World map camera target (a blend camera base with Init/Update, a derived target
- *   class with ctor C2/C1, dtors D2/D1/D0 and a world-map Update, a factory, the instance getter
- *   and the static init of five offset vectors) (and more).
- * Classes: worldmap::ObjCamera (4), worldmap::Camera (3).
- * Functions: vec3_toward_clamped_speed, worldmap::Camera::clear_flag0,
- *   worldmap::Camera::initialize, worldmap::Camera::update, worldmap::ObjCamera::create,
- *   worldmap::ObjCamera::ctor, worldmap::ObjCamera::ctor_2, worldmap::ObjCamera::update,
- *   func_002c6850, func_002c6880 and 3 more.
- * Uses: YS::OBJ, kn::Camera, kn, kn::Projection, worldmap::CameraManager, dk_vsync_func_frame_time,
- *   dk_vsync_inv_func_frame_time, sinf, table_entry_ptr_b.
+ * System overview: world map cameras (worldmap::Camera and the object-following
+ *   worldmap::ObjCamera).
+ * What it does in the game: on the world map the camera eases its eye and target between start and
+ *   end values; the object camera follows the Gummi Ship marker, blending two sets of offsets by
+ *   distance and depth.
+ * Main functions: worldmap::Camera::initialize, update; worldmap::ObjCamera constructors,
+ *   destructors, update, create; vec3_toward_clamped_speed; the static init of the default eye and
+ *   target offsets.
+ * Globals: worldmap_camera_vtable, worldmap_obj_camera_vtable, the frame time values.
+ * Connections: the world map camera manager and worldmap objects.
  */
 // Linked unit 0x2c6420-0x2c6eb8: world map camera target (a blend camera base with Init/Update,
 // a derived target class with ctor C2/C1, dtors D2/D1/D0 and a world-map Update, a factory,

@@ -1,11 +1,13 @@
 /*
- * System overview: YI::LAYOUT tail, YI::VIBRATION, menu state (gap functions written here).
- * Classes: YI::VIBRATION (8), YI::LAYOUT (3).
- * Functions: YI::LAYOUT::Draw, YI::VIBRATION::Create, YI::VIBRATION::Management,
- *   YI::VIBRATION::Reset, YI::LAYOUT::Control, YI::VIBRATION::Stop, YI::VIBRATION::Enable,
- *   YI::VIBRATION::IsBusy, YI::VIBRATION::Disable, YI::LAYOUT::GetLoopMode and 15 more.
- * Uses: YI::SEQUENCE, GAME_MODE, TASK, YI::IMAGE_CACHE, YI::IMAGE, dk_vsync_frame_time,
- *   entry384_get, yi_vibration_active, yi_vibration_length.
+ * System overview: the end of the 2D layout code (YI::LAYOUT) and pad vibration (YI::VIBRATION).
+ * What it does in the game: advances every sequence of a menu layout by one frame (loop or
+ *   one-shot) and draws them at the layout offset; the vibration code plays the controller rumble
+ *   patterns as a two-track key animation run by its own task.
+ * Main functions: YI::LAYOUT::Control, Draw, GetLoopMode; YI::VIBRATION::Create, Management and the
+ *   other vibration task methods.
+ * Globals: yi_vibration_vtable, yi_vibration_active, yi_vibration_task_state, yi_vibration_timer,
+ *   dk_vsync_frame_time.
+ * Connections: YI::SEQUENCE, YI::IMAGE_CACHE, the task system and the pad library.
  * Struct layouts: src/anon/unit_0023c968_structs.hpp.
  */
 // Linked unit 0x0023c968-0x0023d260: YI::LAYOUT tail, YI::VIBRATION, menu state (gap functions written here).

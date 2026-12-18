@@ -1,12 +1,13 @@
 /*
- * System overview: Functions of Ti::MGJumpGimObj, Ti::MGJumpPlayer, Ti::MGJump.
- * Functions: Ti::MGJumpGimObj::MGJumpGimObj, Ti::MGJumpGimObj::MGJumpGimObj_2,
- *   Ti::MGJumpGimObj::dtor_delete, Ti::MGJumpGimObj::is_trigger, Ti::MGJumpPlayer::_OVR_exec,
- *   Ti::MGJumpPlayer::_OVR_initialize, Ti::MGJump::get_prize_data,
- *   YS::OBJ::VTABLE_MGJumpPlayer::pre_exec, Ti::MGJumpGimObj::dtor, Ti::MGJumpPlayer::ctor and 6
- *   more.
- * Uses: Ti::MGObj, Ti::MGPlayer, YS::OBJ, YS::PLAYER, YS::PLAYER_COMMAND, fabsf,
- *   obj_init_field1416_bit800, ti_mg_jump_gim_obj_vtable, ti_mg_jump_player_vtable.
+ * System overview: the jump minigame in the Hundred Acre Wood (Ti::MGJump), with Pooh as the
+ *   player.
+ * What it does in the game: sets up Pooh's jump player (start position, stick speed), pushes him
+ *   along his direction each frame, builds the minigame objects with their height and settings, and
+ *   picks the prize for the final score from one of three tables (probably the difficulty).
+ * Main functions: Ti::MGJump::get_prize_data, Ti::MGJumpPooh and Ti::MGJumpPlayer constructors,
+ *   _OVR_initialize, _OVR_exec, the pre_exec step, Ti::MGJumpGimObj constructors and destructors.
+ * Globals: ti_mini_game_current, ti_mg_jump_player_vtable, ti_mg_jump_gim_obj_vtable.
+ * Connections: Ti::MGObj and Ti::MGPlayer (the minigame bases), YS::PLAYER.
  * Struct layouts: src/anon/unit_002dd650_structs.hpp.
  */
 // Linked unit 0x002dd650-0x002ddbf0 (one namespace per old matched source; class methods in their own namespace).

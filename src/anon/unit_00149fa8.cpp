@@ -1,13 +1,15 @@
 /*
- * System overview: Dk Field / LoopDemo / SoftReset / Blur (0x149fa8-0x14a918): the field start
- *   helpers (area id lookup, world-map and title start), the loop-demo and soft-reset flags, the
- *   soft-reset task and the full-screen blur sprite.
- * Classes: dk::Blur (8), dk::Field (4), dk::LoopDemo (3), dk::SoftReset (2).
- * Functions: dk::Blur::setEnable, dk::Blur::setBlurAlpha, dk::Blur::setBlurXYSize,
- *   dk::Blur::blur_task, dk::Field::TitleStart, dk::LoopDemo::isLoopDemo, dk::LoopDemo::set,
- *   dk::SoftReset::disable, area_pair_lookup, cd_disk_is_ready and 21 more.
- * Uses: dk::Ft4Base, dk, dk::Ft4, AREA, TASK_MANAGER, cd_get_last_error, dk_blur_type,
- *   dk_loop_demo_flag, dk_rect_param_base_vtable.
+ * System overview: field start helpers (dk::Field), the attract demo flag (dk::LoopDemo), soft
+ *   reset (dk::SoftReset) and the full-screen blur (dk::Blur).
+ * What it does in the game: maps area numbers to world ids and starts the world map or the title
+ *   screen (waiting for the fade and loading); remembers whether the looping attract demo is playing;
+ *   runs the soft-reset task that watches for the reset button combination; and draws a full-screen
+ *   blur sprite with alpha, size, rotation and type settings.
+ * Main functions: dk::Field::WorldMapStart, TitleStart, execTitle_task, init; dk::LoopDemo::set,
+ *   reset, isLoopDemo; the soft-reset task and dk::SoftReset::disable; dk::Blur::init, update,
+ *   setBlurAlpha, setBlurXYSize, setBlurRot, setBlurType, setBlurFlag.
+ * Globals: field_task_manager, dk_loop_demo_flag, dk_soft_reset_disabled, dk_blur_ft4,
+ *   dk_blur_type.
  */
 #include "../common/types.h"
 

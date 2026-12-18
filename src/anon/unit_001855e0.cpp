@@ -1,14 +1,13 @@
 /*
- * System overview: YS::OBJ, between src/anon/unit_00183088.cpp and src/anon/unit_00185d10.cpp: OBJ
- *   vtable entries (incl. the never-written 0x1855e0, 0x185658, 0x185688 and 0x185cb8) and helpers.
- * Classes: YS::ENEMY (1), r0::YS::WEAPON (1), r1::YS::WEAPON_ENTRY (1), r2::YS::WEAPON_ENTRY (1),
- *   r3::YS::WEAPON_MSET (1), r4::YS::WEAPON_MSET (1).
- * Functions: YS::ENEMY::ENEMY_base, r0::YS::WEAPON::appear, r1::YS::WEAPON_ENTRY::SysInit,
- *   r2::YS::WEAPON_ENTRY::Get, r3::YS::WEAPON_MSET::SysInit, r4::YS::WEAPON_MSET::GetFilename,
- *   r5::YS::WEAPON::locus, r6::YS::WEAPON::force_destroy, r7::YS::WEAPON::create_attack_obj,
- *   r8::YS::WEAPON::attack_combo_start and 8 more.
- * Uses: YS::OBJ, YS::MOTION, YS::PARTY, YS::WEAPON, ryj::EFFECT, sprintf, dk_vsync_func_frame_time,
- *   get_byte74, ys_weapon_entry_table.
+ * System overview: weapons (YS::WEAPON and the weapon entry and moveset tables) and the enemy base
+ *   class (YS::ENEMY).
+ * What it does in the game: a weapon object attaches to its owner, appears with a fade-in, leaves
+ *   and detaches, and its entry is looked up per character and weapon item; the enemy base sets up
+ *   enemy flags, counts its timer before the battle update and gives Brave Form drive gain on damage.
+ * Main functions: YS::WEAPON::appear, is_equip, attack_combo_start, the leave and update steps,
+ *   YS::WEAPON_ENTRY::Get, the YS::ENEMY constructors, enemy_new, YS::ENEMY::_OVR_pre_exec.
+ * Globals: ys_weapon_entry_table, ys_weapon_mset_table, ys_enemy_vtable.
+ * Connections: sits between unit_00183088.cpp and unit_00185d10.cpp in the YS::OBJ code.
  */
 #include "../common/types.h"
 #include "unit_001855e0_obj.h"  // YsWeapon, YsEnemy

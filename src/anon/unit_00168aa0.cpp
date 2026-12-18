@@ -1,10 +1,15 @@
 /*
- * System overview: Functions of YS, YS::BINARC.
- * Functions: YS::AreaInit, YS::AreaReadRequest, YS::AreaStart, YS::BINARC::get_file_num,
- *   YS::FieldInit, ys_area_init_clear_work, YS::AreaExit, YS::AreaRead, bar_count_type,
- *   bar_find_named and 6 more.
- * Uses: YS::UNIT, kn, YS::AREADATA, YS::ATTACK, YS::EFFECT, databuff_attach, databuff_detach,
- *   pad_system_init, ATTRACT_delete_all.
+ * System overview: game start-up and area loading (YS::AreaInit and friends) plus BAR archive
+ *   helpers.
+ * What it does in the game: starts the game systems (files, pads, data buffer, progress), and on
+ *   entering an area clears the per-area work, queues the area files (libretto, effects, prizes),
+ *   reads them and frees the per-area systems again on exit; BAR archives are relocated after loading
+ *   and released with their nested models and sound banks.
+ * Main functions: YS::AreaInit, AreaReadRequest, AreaRead, AreaStart, AreaExit, FieldInit,
+ *   ys_area_init_clear_work, bar_relocate, bar_rebase, bar_release, bar_count_type, bar_find_named,
+ *   YS::BINARC::get_file_num.
+ * Globals: area_current, ys_status_flags.
+ * Connections: YS::UNIT, YS::AREADATA, YS::ATTACK, YS::EFFECT and the data buffer.
  */
 // Linked unit 0x00168aa0-0x00169398.
 #include "../common/types.h"

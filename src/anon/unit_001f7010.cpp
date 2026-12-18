@@ -1,8 +1,13 @@
 /*
- * System overview: Ppp programs.
- * Functions: pppKeMdlTfd2Draw, pppKeMdlTfdDraw, pppKeMdlTfdUv2Draw, pppKeMdlTfdUvDraw,
- *   func_001f7010, func_001f7378, func_001f7620, func_001f7858, func_001f7b00.
- * Uses: clut256_fill_gradient, dma_pri_list_add, dpdiv, dptoli.
+ * System overview: particle program ("ppp") commands for gradient-textured models (the KeMdlTfd
+ *   family).
+ * What it does in the game: these effect parts draw a model with a gradient palette (CLUT) and
+ *   texture upload packets, optionally with scrolling UVs, and turn a direction vector into rotation
+ *   angles.
+ * Main functions: pppKeMdlTfdDraw, pppKeMdlTfd2Draw, pppKeMdlTfdUvDraw, pppKeMdlTfdUv2Draw and the
+ *   direction-to-angle command.
+ * Globals: ppp_stop, ppp_part_mng, ppp_data_header, ppp_model_packet_last.
+ * Connections: clut256_fill_gradient and dma_pri_list_add.
  */
 // Linked unit 0x001f7010-0x001f7b40 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"

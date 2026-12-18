@@ -1,8 +1,11 @@
 /*
- * System overview: (after whole-asm 0x20d528): VU1/GS packet helpers and texture upload callers.
- * Functions: gs_send_fogcol, ppp_gif_spr_init, gif_dma_chan_init, gs_load_texture_image_and_clut,
- *   gs_resend_cached_ad_pairs, vu0_rand_seed, u_call0_0020de30, u_call0_0020df70, func_0020e160.
- * Uses: FlushCache, sceDmaGetChan, spr_alloc_reset, gif_dma_chan_init.
+ * System overview: GS and DMA packet helpers of the effect renderer.
+ * What it does in the game: sets the GS fog colour, sets up the GIF DMA channel and the scratchpad
+ *   packet buffer, builds a chain of DMA tags, uploads a texture image and its palette to GS memory,
+ *   resends cached register pairs and seeds the VU0 random generator.
+ * Main functions: gs_send_fogcol, ppp_gif_spr_init, gif_dma_chan_init,
+ *   gs_load_texture_image_and_clut, gs_resend_cached_ad_pairs, vu0_rand_seed, a ceil log2 helper.
+ * Connections: sceDmaGetChan, FlushCache and spr_alloc_reset.
  */
 // Linked unit 0x0020dde8-0x0020e2e8 (after whole-asm 0x20d528): VU1/GS packet helpers and texture upload callers.
 #include "../common/types.h"

@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of Tz::CmStat.
- * Functions: Tz::CmStat::CtrlHelp, Tz::CmStat::SetupHelp.
- * Uses: Tz::CmStat, Tz::Select, Tz::SelHist, Tz::CMenuHelp, Tz::CmTop, camp_menu_lay,
- *   camp_menu_list_sel, camp_menu_sub_sel, cm_stat_work.
+ * System overview: the help list of the camp menu Status page (Tz::CmStat).
+ * What it does in the game: builds the list of stat lines the player can choose to read their
+ *   explanation, moves its cursor and goes back to the top list.
+ * Main functions: Tz::CmStat::SetupHelp, CtrlHelp.
+ * Globals: cm_stat_work, camp_menu_lay, camp_menu_list_sel, camp_menu_sub_sel.
+ * Connections: the rest of the Status page in unit_002640a8.cpp; Tz::CMenuHelp.
  */
 // Linked unit 0x00264be0-0x002653a0 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/cmenu_item.hpp"

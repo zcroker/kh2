@@ -1,9 +1,13 @@
 /*
- * System overview: Functions of YS::BLUR, YS::RC_SEARCHER, YS::UNIT.
- * Functions: YS::BLUR::Init, YS::RC_SEARCHER::CheckAutoCommand,
- *   YS::RC_SEARCHER::set_limit_auto_command, YS::BLUR::exec, YS::BLUR::stop, YS::BLUR::start,
- *   YS::UNIT::Activate, ys_area_apply_hide_groups, func_0019ec88, func_0019ed78 and 1 more.
- * Uses: dk::Blur, YS::FADE, YS::BLUR, YS::COMMAND_SLOT, YS::LIMIT_TABLE.
+ * System overview: the screen blur effect (YS::BLUR), auto commands of the reaction command
+ *   searcher (YS::RC_SEARCHER) and map effect start-up (YS::UNIT::Activate).
+ * What it does in the game: starts a screen blur with a type, centre and rotation that fades in and
+ *   stops when done; checks whether an automatic command (such as a reaction or an automatic limit)
+ *   is allowed by its flag or item; starts the map effects chosen by a bit mask and applies the
+ *   area's hidden groups.
+ * Main functions: YS::BLUR::Init, exec, stop, blur_start; YS::RC_SEARCHER::CheckAutoCommand,
+ *   set_limit_auto_command; YS::UNIT::Activate, ys_area_apply_hide_groups.
+ * Connections: dk::Blur (unit_00149fa8.cpp), YS::FADE, YS::COMMAND_SLOT and YS::LIMIT_TABLE.
  */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

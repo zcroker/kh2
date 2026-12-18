@@ -1,9 +1,12 @@
 /*
- * System overview: Functions of Tz::JmQuest.
- * Functions: Tz::JmQuest::CreateList, Tz::JmQuest::DrawUpdate, Tz::JmQuest::UpdateList,
- *   jmquest_draw_help_mess, jmquest_rows_call_slot20, obj_type8_entry, func_002a9470.
- * Uses: Tz::JmNewInfo, Tz::JmQuest, Tz::JmWorldSel, Tz::MenuUtil, Tz::ScrollBar, memset,
- *   dk_obj2d_is_registered, jiminy_is_exist_list_rows, jiminy_is_exist_list_rows2.
+ * System overview: the list of the Journal Quest page (Tz::JmQuest), second part.
+ * What it does in the game: creates the 10 list rows, fills one row per quest with world name and
+ *   title ("???" when unknown), updates the "new" marks when the cursor moves, draws the help text
+ *   and hides the rows on leaving.
+ * Main functions: Tz::JmQuest::CreateList, UpdateList, DrawUpdate, jmquest_draw_help_mess,
+ *   jmquest_rows_call_slot20.
+ * Globals: jm_quest_work_buffers, jiminy_layout, jiminy_list_sel.
+ * Connections: the first part is unit_002a8ac8.cpp; Tz::JmNewInfo, Tz::JmWorldSel.
  */
 // Linked unit 0x002a92a0-0x002a98a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

@@ -1,11 +1,14 @@
 /*
- * System overview: Functions of YS::INDICATION, YS::SUMMON_TABLE, YS::MISSION.
- * Functions: YS::INDICATION::end, YS::INDICATION::exec, YS::INDICATION::hide,
- *   YS::INDICATION::init_area, YS::INDICATION::init_field, YS::INDICATION::release_lockon,
- *   YS::INDICATION::start, YS::MISSION::OptionEnd, YS::MISSION::OptionInit, YS::MISSION::OptionRead
- *   and 18 more.
- * Uses: YS::FIELD_COMMAND, worldmap::Manager, YS::LOCKON, YS::PLAYER_COMMAND, YS::SAVERAM_BATTLE,
- *   recom_release_and_init, gauge_global_clear_obj, saveram_battle, sys_sumn.
+ * System overview: the command indication (YS::INDICATION), the summon table and summon levels, and
+ *   mission options (YS::MISSION).
+ * What it does in the game: shows and hides an on-screen command prompt with its lock-on and gauge;
+ *   tracks which summons can be used and raises the summon level with EXP (with the level-up reward
+ *   and message); and starts or ends the special mode tied to a mission, such as the Hundred Acre
+ *   Wood minigames or the weapon-swap missions.
+ * Main functions: YS::INDICATION::init_area, start, exec, hide, end; YS::SUMMON_TABLE::has_any;
+ *   YS::SUMMON_LEVEL::GetMax, add_exp; YS::MISSION::OptionInit, OptionStart, OptionEnd.
+ * Globals: sys_sumn, saveram_battle, ys_player.
+ * Connections: YS::FIELD_COMMAND, YS::LOCKON, YS::PLAYER_COMMAND and worldmap::Manager.
  */
 #include "../yasui/libys/stop.hpp"
 #include "../common/types.h"

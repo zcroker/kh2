@@ -1,10 +1,12 @@
 /*
- * System overview: Functions of kn::Stitch.
- * Functions: entry64_set_bit10, entry64_set_bit30, entry64_clear_fields,
- *   kn::Stitch::allocEffectSlot, kn::Stitch::Stitch, kn::Stitch::Stitch_2, kn::Stitch::dtor,
- *   kn::Stitch::dtor_2, kn::Stitch::dtor_base, kn::Stitch::getPosition and 7 more.
- * Uses: kn::Friend, kn::Stitch, kn::FriendPersonality, YS::TARGET, YS::MATH,
- *   dk_vsync_inv_func_frame_time, entry64_clear_fields, fabsf, fmatrix_set_identity.
+ * System overview: Stitch, the summon ally (kn::Stitch).
+ * What it does in the game: Stitch's behaviour keeps up to 24 effect slots (position and direction
+ *   each), chooses actions toward a target and runs their steps; the constructors read his settings
+ *   and the destructors free the slots.
+ * Main functions: kn::Stitch constructors and destructors, startEffect, allocEffectSlot,
+ *   getPosition, the action choice and action step functions.
+ * Globals: kn_stitch_vtable, dk_vsync_inv_func_frame_time.
+ * Connections: kn::Friend and kn::FriendPersonality (the ally base), YS::TARGET and YS::MATH.
  * Struct layouts: src/anon/unit_001178b8_structs.hpp.
  */
 // Linked unit 0x00117778-0x00119bf8.

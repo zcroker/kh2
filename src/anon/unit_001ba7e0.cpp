@@ -1,13 +1,13 @@
 /*
- * System overview: YS::MISSION, first part (0x1ba7e0-0x1bb270): the mission object's constructor
- *   (C2 and C1 copies), map preparation, start/end of a mission and the per-frame task that waits
- *   for the mission's exit.
- * Classes: YS::MISSION (7).
- * Functions: YS::MISSION::ReadRequest, YS::MISSION::activate, YS::MISSION::exec,
- *   YS::MISSION::prepare, YS::MISSION::MISSION, YS::MISSION::end, YS::MISSION::Prepare,
- *   func_001ba7e0, func_001bb220.
- * Uses: YS::MISSION, YS::UNITSCRIPT, ryj::PAX, TASK, YS::COMBOCOUNTER, area_current, bar_find_nth,
- *   mission_flag_set, mission_flag_test.
+ * System overview: missions (YS::MISSION), first part: the timed or scored challenges such as
+ *   minigames and special battles.
+ * What it does in the game: prepares a mission (loads its map data and turns on the status flags it
+ *   needs), reads its option files, starts it (unit script, codes, gauges and flags), runs it each
+ *   frame (combo timer, objects, end conditions) and ends it, freeing its 2D parts.
+ * Main functions: YS::MISSION constructors, prepare, YS_MISSION_Prepare, ReadRequest, activate,
+ *   exec, YS_MISSION_end, the mission task step.
+ * Globals: the vtables of the mission 2D, timer, counter and gauge parts.
+ * Connections: YS::MISSION::Option* in unit_001d68e0.cpp and the unit script VM.
  */
 #include "../common/types.h"
 #include "unit_001d7458_mission.hpp"   // YsMission, YsMissionCount, YsMissionGauge

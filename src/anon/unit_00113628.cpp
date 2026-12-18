@@ -1,12 +1,12 @@
 /*
- * System overview: Functions of kn::FriendPersonality.
- * Functions: kn::FriendPersonality::dtor_base, kn::FriendPersonality::deletingDtor,
- *   kn::FriendPersonality::getActionTable, kn::FriendPersonality::getHopParamNum,
- *   kn::FriendPersonality::getActionTblSize, kn::FriendPersonality::FriendPersonality,
- *   kn::FriendPersonality::FriendPersonality_base, kn::FriendPersonality::setObj,
- *   kn::FriendPersonality::getHopParam, kn::FriendPersonality::idle and 7 more.
- * Uses: kn::Friend, YS::OBJ, kn::FriendSaveRam, get_bit3_of_field2940, kn_friend_choose_action,
- *   kn_friend_can_attack_target, kn_friend_check_action_conditions.
+ * System overview: the ally AI personality base class (kn::FriendPersonality).
+ * What it does in the game: every party member's AI has a personality that holds its action table
+ *   and hop parameters; it decides when to idle or pick a new action, starts requested actions, and
+ *   checks whether to use a healing item (HP) or an Ether (MP) on someone in need.
+ * Main functions: the constructors and destructors, linkActionParam, getActionTable, getHopParam,
+ *   getHopParamNum, idle, the HP and MP item checks.
+ * Globals: kn_friend_personality_vtable.
+ * Connections: kn::Friend and the per-ally personalities such as kn::Stitch.
  * Struct layouts: src/anon/unit_00113628_structs.hpp.
  */
 // Linked unit 0x00113628-0x00113fb0 (one namespace per old matched source; class methods in their own namespace).

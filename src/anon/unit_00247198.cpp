@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of Tz::HECO, Tz::MUMI.
- * Functions: Tz::HECO::CreateNewMark, Tz::HECO::MoveMaker, Tz::HECO::UpdateMaker,
- *   Tz::HECO::UpdateScore, Tz::MUMI::Exit, Tz::MUMI::Init, heco_leave_new_marks,
- *   heco_mark_current_seen, func_002474e0.
- * Uses: Tz::Select, Tz::SmHelpMsg, Tz::SubMenu, YS::MESSAGE, TASK_MANAGER, dk_obj2d_is_registered,
- *   heco_nth_enabled_index, dk_obj2d_heap, dk_sprite_vtable.
+ * System overview: two pause-menu screens: the HECO minigame records screen (Tz::HECO) and the
+ *   Moogle shop menu (Tz::MUMI).
+ * What it does in the game: the HECO screen lists the enabled entries with "new" marks, moves the
+ *   selection and shows score, time and record numbers; Tz::MUMI opens and closes the Moogle shop
+ *   with its two selections, help message and item info layout.
+ * Main functions: Tz::HECO::UpdateScore, UpdateMaker, MoveMaker, CreateNewMark,
+ *   heco_mark_current_seen, heco_leave_new_marks, Tz::MUMI::Init and Exit.
+ * Globals: heco_sel_info, heco_top_sel, heco_new_mark_bits, heco_new_marks, heco_layout,
+ *   tz_menu_priority.
+ * Connections: Tz::Select, Tz::SubMenu, Tz::SmHelpMsg, YS::MESSAGE and the 2D object heap.
  */
 // Linked unit 0x00247198-0x00247ff0
 #include "../common/types.h"

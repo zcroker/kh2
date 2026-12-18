@@ -1,14 +1,13 @@
 /*
- * System overview: YS::PRIZE / PRIZE_CA, second part (0x1cc868-0x1cd078): prize motion callbacks
- *   (fall, scatter, fly to the owner), the pick-up area check, a second effect set (ys_prize_tt_effect) and
- *   the HP-orb drop on hit.
- * Classes: YS::PRIZE_TT (7), YS::PRIZE_CA (4), YS::PRIZEEFFECT (2), YS::OBJ::VTABLE_PRIZE_CA (1).
- * Functions: YS::OBJ::VTABLE_PRIZE_CA::exec, YS::PRIZEEFFECT::phase_ca_vacuum,
- *   YS::PRIZEEFFECT::vacuum_ca, YS::PRIZE_CA::PhaseReturn, YS::PRIZE_CA::VacuumRange,
- *   YS::PRIZE_TT::PRIZE_TT, YS::PRIZE_TT::PRIZE_TT_base, YS::PRIZE_TT::Scatter,
- *   YS::PRIZE_TT::_OVR_check_get, YS::PRIZE_TT::dtor and 7 more.
- * Uses: YS::BTLOBJ, YS::OBJ, YS::PRIZEEFFECT, YS::PRIZE, YS::PRIZEOBJ, dk_vsync_func_frame_time,
- *   prize_appear_scattered, rand_state, ys_prize_tt_vtable.
+ * System overview: prize variants, second part: the prize vacuum (YS::PRIZE_CA) and the Twilight
+ *   Town prize manager (YS::PRIZE_TT).
+ * What it does in the game: prizes can be scattered toward a point, fall back with gravity and be
+ *   pulled in by an object within a radius (prize vacuum); the Twilight Town manager scatters prizes
+ *   and gives each to the first battle object that can take it; an HP orb can drop on hit.
+ * Main functions: YS::PRIZE_CA::PhaseReturn, VacuumRange, YS::PRIZEEFFECT::vacuum_ca, the
+ *   YS::PRIZE_TT constructor and destructors, Scatter, _OVR_check_get.
+ * Globals: ys_prize_ca_instance, ys_prize_tt_vtable, ys_prize_tt_effect, rand_state.
+ * Connections: YS::PRIZE (unit_001a4db0.cpp) and YS::PRIZEEFFECT.
  */
 #include "../common/types.h"
 #include "unit_001cc868_obj.h"

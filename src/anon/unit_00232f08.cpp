@@ -1,11 +1,12 @@
 /*
- * System overview: Functions of sa::EVENT.
- * Functions: yi_reset_all, sa::EVENT::motionCallback, sa::EVENT::setActorParam,
- *   sa::EVENT::getMotionFileName, sa::EVENT::motion_ctrl, sa::EVENT::motion_read_set,
- *   sa::EVENT::set_seq_blend_motion, sa::EVENT::set_seq_mob, sa::EVENT::set_seq_save_point,
- *   func_002335d0.
- * Uses: sa::EVENT, YS::OBJ, YS::FILE, YS::OBJENTRY, YI::LAYOUT, yi_sprite_reset, read_wk_loaded_cb,
- *   memcard_system_init, dk_vsync_func_frame_time.
+ * System overview: cutscene (event) commands for actors and motions (sa::EVENT).
+ * What it does in the game: during an event the script hands objects to the cutscene (actor flags),
+ *   loads their motion files into read slots, plays blended motion sequences, moves objects along an
+ *   arc, and spawns mobs and save points as the event asks.
+ * Main functions: sa::EVENT::setActorParam, getMotionFileName, motion_read_set, motion_ctrl,
+ *   motionCallback, set_seq_blend_motion, set_seq_mob, set_seq_save_point, yi_reset_all.
+ * Globals: sa_event_motion_ctrl_wk, dk_vsync_func_frame_time.
+ * Connections: the event player and YS objects.
  * Struct layouts: src/anon/unit_00232f08_structs.hpp.
  */
 // Linked unit 0x00232f08-0x002335e8 (one namespace per old matched source; class methods in their own namespace).

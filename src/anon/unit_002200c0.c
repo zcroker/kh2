@@ -1,8 +1,12 @@
 /*
- * System overview: Strip builder 0x220da0 with its five GNU C nested functions (0x2200c0-0x220cf0).
- *   The nested functions get the parent frame (sp) as static chain in v0.
- * Functions: begin.0, end.2, first.3, second.4, strip.1, func_00220da0.
- * Uses: KeVu0CopyVecXYZ, sceVu0CopyMatrix, mat4_transform_vec, ppp_part_mng.
+ * System overview: the textured strip (ribbon) builder of the particle effects.
+ * What it does in the game: builds a draw packet for a ribbon along a list of points (sword trails
+ *   and similar effects, probably): projects each point and emits the strip vertices; the work is
+ *   split into GNU C nested functions (begin, strip, end, first, second) that share the parent's
+ *   frame.
+ * Main functions: func_00220da0 and its nested functions.
+ * Globals: ppp_part_mng.
+ * Connections: KeVu0CopyVecXYZ, sceVu0CopyMatrix and mat4_transform_vec.
  */
 #include "../common/types.h"
 

@@ -1,7 +1,11 @@
 /*
- * System overview: PartMng family: particle spawn, physics step, emitter update; plain C.
- * Functions: megabirth_birth, megabirth_calc, megabirth_update.
- * Uses: fill_words, fptodp, megabirth_rand_spread_s8, ppp_cur_pobj.
+ * System overview: the "megabirth" particle emitter physics (plain C).
+ * What it does in the game: spawns new particles for an emitter with their start position, speed
+ *   and colour (with random spread), moves each live particle every frame with velocity and gravity
+ *   and fades it out.
+ * Main functions: megabirth_birth, megabirth_calc, megabirth_update.
+ * Globals: ppp_cur_pobj, ppp_data_header, ppp_stop, ppp_part_mng.
+ * Connections: the MegaBirth draw code in unit_0020c580.cpp.
  */
 // Linked unit 0x00203b48-0x00204dd8 (partMng family: particle spawn, physics step, emitter update; plain C).
 #include "../common/types.h"

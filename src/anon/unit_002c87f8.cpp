@@ -1,10 +1,11 @@
 /*
- * System overview: World map landing info window for the gummi route (dk::WM_GLANDING_INFO), first
- *   part: the C2/C1 ctor pair and the file's .rodata tables at 0x3757d8.
- * Classes: dk::WM_GLANDING_INFO (1).
- * Functions: dk::WM_GLANDING_INFO::WM_GLANDING_INFO, func_002c87f8.
- * Uses: Tz::Layout, Tz::LayFile, YI::IMAGE_FREEZE, YI::LAYOUT, dk::Obj2D, dk_obj2d_vtable,
- *   dk_sprite_message_vtable, dk_sprite_set_parent, dk_sprite_vtable.
+ * System overview: the landing info window for Gummi routes (dk::WM_GLANDING_INFO), first part.
+ * What it does in the game: on the world map, when a Gummi route is selected, this window shows the
+ *   route's title and details; this part holds its two constructors (which load its layout and
+ *   images) and the window's constant tables.
+ * Main functions: the two dk::WM_GLANDING_INFO constructors.
+ * Globals: the vtables of dk::WM_GLANDING_INFO, dk::OBJ2D, Tz::Layout and the sprite classes.
+ * Connections: the other world map windows in nearby units (dk::WM_LANDING_INFO).
  */
 // Linked unit 0x2c87f8-0x2c9998: world map landing info window for the gummi route (dk::WM_GLANDING_INFO),
 // first part: the C2/C1 ctor pair and the file's .rodata tables at 0x3757d8. The ctors need

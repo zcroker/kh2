@@ -1,12 +1,12 @@
 /*
- * System overview: Worldmap::CloseUpCamera (C2/C1 ctor, update, D2/D1/D0, start, end), the static
- *   init of its two angles and the _GLOBAL__I_ stub.
- * Classes: worldmap::CloseUpCamera (3).
- * Functions: worldmap::CloseUpCamera::end, worldmap::CloseUpCamera::CloseUpCamera,
- *   worldmap::CloseUpCamera::dtor_delete, func_002cac58, func_002cb070, func_002cb090,
- *   func_002cb0a8, func_002cb0e8.
- * Uses: worldmap::CameraManager, worldmap::Camera, YS::TARGET, worldmap::CloseUpCamera, kn,
- *   to_161f48_arg1, worldmap_camera_vtable, worldmap_close_up_camera_vtable.
+ * System overview: the world map close-up camera (worldmap::CloseUpCamera).
+ * What it does in the game: when the world map focuses on an object (probably a world or the Gummi
+ *   Ship), this camera is started on it and added to the camera manager, follows its target value and
+ *   is removed at the end.
+ * Main functions: the constructors and destructors, update, start, end, the static init of its two
+ *   angles.
+ * Globals: worldmap_close_up_camera_instance, worldmap_close_up_camera_vtable.
+ * Connections: worldmap::Camera (unit_002c6420.cpp).
  */
 // Linked unit 0x2cac58-0x2cb200: worldmap::CloseUpCamera (C2/C1 ctor, update, D2/D1/D0, start, end),
 // the static init of its two angles and the _GLOBAL__I_ stub. The vtable (0x361e60), the instance

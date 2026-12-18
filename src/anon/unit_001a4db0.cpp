@@ -1,13 +1,15 @@
 /*
- * System overview: YS prize/attack-effect manager (0x1a4db0-0x1a5b58, vtable 0x350798): C2/C1
- *   constructors that register the single instance (ys_prize_instance), D2/D1/D0, the hit test, the prize
- *   drops and the static init that sets the 30-degree (and more).
- * Classes: YS::PRIZE (12).
- * Functions: YS::PRIZE::AladdinDrain, YS::PRIZE::Appear, YS::PRIZE::CanGet,
- *   YS::PRIZE::CheckGetGauge, YS::PRIZE::ClearAll, YS::PRIZE::Init, YS::PRIZE::PRIZE,
- *   YS::PRIZE::Read, YS::PRIZE::_OVR_check_get, YS::PRIZE::ctor and 10 more.
- * Uses: YS::OBJ, YS::PRIZEEFFECT, YS::PARTY, YS::STATUS, YS::MASSEFFECT::MANAGER, fabsf,
- *   prize_drop_by_counts, rand_state, ys_player.
+ * System overview: the prize manager (YS::PRIZE), which drops and collects HP orbs, MP orbs, munny,
+ *   Drive orbs and items.
+ * What it does in the game: when an enemy or object is defeated, Appear scatters its prizes using
+ *   the prize table; every frame the pickup check tests whether a party member is close enough, with
+ *   a wider pull when a prize drain ability (or Aladdin's drain in Agrabah) is active, and get_common
+ *   gives the reward (heal HP, add MP, Drive or munny).
+ * Main functions: the YS::PRIZE constructors (the first one becomes the single instance), Appear,
+ *   CanGet, _OVR_check_get, get_common, CheckGetGauge, ClearAll, Init, aladdin_drain_all.
+ * Globals: ys_prize_instance, ys_player, rand_state, ys_status_flags.
+ * Connections: YS::PRIZEEFFECT (the flying prize objects, unit_001c6e58/unit_001c7148), YS::PARTY
+ *   and YS::STATUS for the rewards.
  * Struct layouts: src/anon/unit_001a4db0_structs.hpp.
  */
 #include "../common/types.h"

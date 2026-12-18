@@ -1,11 +1,13 @@
 /*
- * System overview: World map landing info window (dk::WM_LANDING_INFO), first part: two helpers and
- *   the C2/C1 ctor pair. The rest of the file is unit_002c7e68.cpp.
- * Classes: worldmap::Warp (2), dk::WM_LANDING_INFO (1).
- * Functions: dk::WM_LANDING_INFO::WM_LANDING_INFO, worldmap::Warp::exec, worldmap::Warp::start,
- *   func_002c7108.
- * Uses: Tz::Layout, YS::OBJ, WORLD, YI::IMAGE_FREEZE, YI::LAYOUT, clock_get_record_time_hmsms,
- *   dk_obj2d_vtable, dk_sprite_message_vtable, dk_sprite_set_parent.
+ * System overview: world map warps and the first part of the landing info window
+ *   (dk::WM_LANDING_INFO).
+ * What it does in the game: on the world map, worldmap::Warp moves the Gummi Ship marker to a new
+ *   point along a curve over the warp time and snaps it to the ground; the landing info window shows
+ *   the title, icon and play-time record of the selected landing spot.
+ * Main functions: worldmap::Warp::start and exec, the two dk::WM_LANDING_INFO constructors.
+ * Globals: the vtables of dk::WM_LANDING_INFO, dk::OBJ2D, Tz::Layout and dk::Sprite, the frame
+ *   time.
+ * Connections: the rest of the window is in unit_002c7e68.cpp; uses Tz::Layout and YI::LAYOUT.
  */
 // Linked unit 0x2c6eb8-0x2c7e68: world map landing info window (dk::WM_LANDING_INFO), first part:
 // two helpers and the C2/C1 ctor pair. The rest of the file is unit_002c7e68.cpp.

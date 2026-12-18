@@ -1,8 +1,12 @@
 /*
- * System overview: Probably standalone helpers: pppRyjMegaBirthModelDes, get_st, pppRyjDrawKekoto.
- * Functions: pppRyjMegaBirthModelDes, get_st, pppRyjDrawKekoto, func_00208cb0, func_002090c0.
- * Uses: pppFree, megabirth_model_can_update, megabirth_model_reset_matrix,
- *   megabirth_model_set_matrix.
+ * System overview: the model emitter and Kekoto parts of the ryj particle programs.
+ * What it does in the game: moves and draws the model particles of an emitter (matrix, colour,
+ *   fade), clears and frees its work, builds the texture coordinates of particle quads and draws the
+ *   Kekoto part (probably one specific effect).
+ * Main functions: the model emitter update and set-up, pppRyjMegaBirthModelDes, get_st,
+ *   pppRyjDrawKekoto.
+ * Globals: ppp_data_header, ppp_cur_pobj, ppp_model_packet_last.
+ * Connections: the megabirth_model_* helpers of the other MegaBirth units.
  * Struct layouts: src/anon/unit_002090c0_structs.hpp.
  */
 // Linked unit 0x00208cb0-0x00209328 (one namespace per old matched source; class methods in their own namespace).

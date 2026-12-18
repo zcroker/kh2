@@ -1,13 +1,11 @@
 /*
- * System overview: Friend/party motion controllers (idle/turn motion choice, move speed from the
- *   velocity, reaction and pose helpers). Linked unit. The motion tables (0x3638d8) and the six
- *   vtables (0x363920-0x363a40) stay retail data.
- * Classes: kn::ACTION_CHICKENLITTLE_FPS_JUMP (2), kn::ACTION_CHICKENLITTLE_FPS (1),
- *   kn::ACTION_FRIEND_FLY_BLOW (1), kn::ACTION_FRIEND_FLY (1), kn (1).
- * Functions: ctl_2efd68, ctl_2f03b8, ctl_2f0458, ctl_2f0588, ctl_2f0590, ctl_2f0608, ctl_2f0628,
- *   ctl_2f06d0, friend_fly_jump_toward, check_halfwindow and 7 more.
- * Uses: YS::MOTION, YS::OBJ, YS::ACTION_IDLE, YS::ACTION_JUMP, dk_vsync_func_frame_time, fabsf,
- *   to_2f9a38, ys_pref_player.
+ * System overview: motion and movement controllers for party members.
+ * What it does in the game: works out the movement step from the velocity and frame time, keeps the
+ *   motion phase when switching motions, steers flying party members within a turn limit, slows down
+ *   a member that was blown away and handles Chicken Little's first-person actions.
+ * Main functions: kn::calc_motion_start_offset, kn::ACTION_FRIEND_FLY::control,
+ *   kn::ACTION_FRIEND_FLY_BLOW::control, the Chicken Little FPS actions and the movement helpers.
+ * Globals: ys_pref_player; the motion tables and vtables stay retail data.
  */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"

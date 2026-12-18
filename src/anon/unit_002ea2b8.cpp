@@ -1,11 +1,12 @@
 /*
- * System overview: Ts lock-on helpers (0x2ea2b8-0x2eaa68): two small classes with vtable 0x363410
- *   (C2/C1 ctor pairs).
- * Classes: Ts::ACTION_TT_BALL_BLOW (1).
- * Functions: Ts::ACTION_TT_BALL_BLOW::ctor, func_002ea2b8, func_002ea2f8, func_002ea318,
- *   func_002ea338, func_002ea360, func_002ea450.
- * Uses: dk::Octree, YS::OBJ, YS::BG, YS::MOTION, dk_vsync_func_frame_time,
- *   dk_vsync_inv_func_frame_time, dpcmp, fptodp.
+ * System overview: two small lock-on action classes and movement helpers, including
+ *   Ts::ACTION_TT_BALL_BLOW.
+ * What it does in the game: the constructors set each action's kind and vtable (the Twilight Town
+ *   ball blow, probably from the Struggle or a minigame); the helpers turn a heading toward a target
+ *   within a limit and move an object with gravity and a speed cap.
+ * Main functions: Ts::ACTION_TT_BALL_BLOW constructors, the other lock-on action constructors, the
+ *   heading and movement helpers.
+ * Globals: ys_pref_player and the frame time values.
  */
 #include "../common/types.h"
 

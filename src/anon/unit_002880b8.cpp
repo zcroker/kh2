@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of Tz::MenuBasic.
- * Functions: Tz::MenuBasic::Exit, Tz::MenuBasic::Init, Tz::MenuBasic::MenuThread,
- *   Tz::MenuBasic::StartFade, menubasic_set_menu_id, menubasic_leave_fade_obj,
- *   menubasic_run_end_fade_callback, Tz::MenuBasic::SetNextMenu, Tz::MenuBasic::isExistFade,
- *   Tz::MenuBasic::Setup and 11 more.
- * Uses: MENU, YI::IMAGE_FREEZE, YI::LAYOUT, Tz::Pause, TASK_MANAGER, reset_globals_chain,
- *   dk_obj2d_is_registered, campmenu_find_entry, dk_obj2d_heap.
+ * System overview: the basic menu frame (Tz::MenuBasic) that hosts the camp (pause) menu and its
+ *   sub menus.
+ * What it does in the game: opens the menu managers and the menu thread, loads the basic menu
+ *   layout, runs the menu loop until it asks to leave, fades in and out with an end-of-fade callback
+ *   and closes the open camp or sub menu on exit; also has selector grid set-up helpers.
+ * Main functions: Tz::MenuBasic::Init, Exit, Setup, the menu thread, StartFade, EndFade,
+ *   isExistFade, CheckFade, GetMenuId, select_init_fields, select_init_with_tables.
+ * Globals: menu_basic_next_menu, menu_basic_fade_sprite, menu_basic_layout, dk_obj2d_heap.
+ * Connections: Tz::Pause, TASK_MANAGER, YI::LAYOUT and the camp menu pages.
  */
 // Linked unit 0x002880b8-0x00288b00 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

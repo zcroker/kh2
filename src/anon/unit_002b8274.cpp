@@ -1,9 +1,14 @@
 /*
- * System overview: Probably standalone helpers: ssl_pcm_stop, ssl_rpc_func1, ssl_rpc_func2,
- *   voice_stream_fade and 11 more.
- * Functions: ssl_pcm_stop, ssl_rpc_func1, ssl_rpc_func2, voice_stream_fade, bswap32, ssl_cmd36,
- *   ssl_cmd38, ssl_rpc_func4, ssl_rpc_set_pause, voice_stream_check_refill and 7 more.
- * Uses: memcpy, sceSifCallRpc, ssl_rpc_buf, ssl_rpc_client.
+ * System overview: sound driver RPC calls and voice streaming (the ssl_* and voice_stream_*
+ *   functions).
+ * What it does in the game: talks to the sound driver on the IOP through RPC (retrying until the
+ *   call is accepted), stops PCM playback, pauses sound, and feeds voice streams block by block (byte
+ *   swapping the header), checking whether the stream buffer needs a refill and fading it.
+ * Main functions: ssl_rpc_func1, ssl_rpc_func2, ssl_rpc_func4, ssl_rpc_set_pause, ssl_pcm_stop,
+ *   ssl_cmd36, ssl_cmd38, voice_stream_setup, voice_stream_reset, voice_stream_update,
+ *   voice_stream_check_refill, voice_stream_fade, bswap32.
+ * Globals: ssl_rpc_buf, ssl_rpc_client.
+ * Connections: the sound command wrappers in unit_002b6f28.cpp and the sceSif RPC library.
  */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"

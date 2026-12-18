@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of Tz::JmAnsem.
- * Functions: Tz::JmAnsem::CtrlTop, Tz::JmAnsem::SetupInfo.
- * Uses: Tz::Jiminy, Tz::Select, Tz::JmAnsem, Tz::ScrollBar, YS::MESSAGE, global_zero_4dwords,
- *   jiminy_item_image, jiminy_item_seq, jiminy_layout.
+ * System overview: the Ansem Reports page of Jiminy's Journal (Tz::JmAnsem).
+ * What it does in the game: moves the cursor on the list of reports, opens a report or goes back,
+ *   and builds the text page of the chosen report.
+ * Main functions: Tz::JmAnsem::CtrlTop, SetupInfo.
+ * Globals: jiminy_list_sel, jiminy_layout, jiminy_scroll_bar, jiminy_item_image.
+ * Connections: Tz::Jiminy, Tz::Select, Tz::ScrollBar and YS::MESSAGE.
  */
 // Linked unit 0x0029f220-0x0029f938.
 #include "../common/types.h"

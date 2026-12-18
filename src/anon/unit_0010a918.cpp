@@ -1,12 +1,10 @@
 /*
- * System overview: Draw-state helpers (0x10a918-0x10aef0), incl. the never-written 0x10aea0 (log2
- *   of a size). Split from unit_00109c30.cpp where .rodata becomes 8-aligned. Each function keeps
- *   the declarations of the source it was.
- * Classes: kn::VU1Draw (4).
- * Functions: draw_bump_alloc, get_and_set_global_34ed4, get_global_34ed4,
- *   kn::VU1Draw::frameBuffer2Texture, kn::VU1Draw::getContext, kn::VU1Draw::shadowEnv,
- *   kn::VU1Draw::shadowTextureSoft, table_entry_word_34edc, func_0010abf0, func_0010aea0.
- * Uses: kn::Vif1, kn_vu1draw_context.
+ * System overview: VU1 draw state helpers for shadows and model draw blocks (kn::VU1Draw).
+ * What it does in the game: sets up the shadow environment and sends the soft shadow texture for
+ *   the shadow size, and adds a draw block (allocated from the draw bump allocator) for a model.
+ * Main functions: kn::VU1Draw::shadowEnv, shadowTextureSoft, the draw block helper, a log2 helper.
+ * Globals: kn_vu1draw_context, kn_vu1draw_pass_id.
+ * Connections: split from unit_00109c30.cpp.
  */
 #include "../common/types.h"
 

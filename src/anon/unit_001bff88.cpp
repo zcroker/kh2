@@ -1,10 +1,12 @@
 /*
- * System overview: Functions of YS::ATTACK_CHECK.
- * Functions: YS::ATTACK_CHECK::ATTACK_CHECK, YS::ATTACK_CHECK::Exec, YS::ATTACK_CHECK::Init,
- *   YS::ATTACK_CHECK::NewAttackId, YS::ATTACK_CHECK::exec, YS::ATTACK_CHECK::hit,
- *   YS::ATTACK_CHECK::hit_interval_attack, YS::ATTACK_CHECK::is_hit, YS::ATTACK_CHECK::is_strike,
- *   YS::ATTACK_CHECK::unhit and 5 more.
- * Uses: YS::ATTACKPARAM, YS::BTLOBJ, list_unlink_off80, dk_vsync_func_frame_time.
+ * System overview: attack hit bookkeeping (YS::ATTACK_CHECK).
+ * What it does in the game: every attack gets an id from a round-robin pool of 256; each object
+ *   remembers which attack ids already hit it so one swing hits only once, counts combo hits (reset
+ *   when the combo group changes) and keeps four hit-interval timers for attacks that hit repeatedly.
+ * Main functions: YS::ATTACK_CHECK::Init, NewAttackId, FreeAttackId, the constructor, is_strike,
+ *   is_hit, hit, hit_interval_attack, unhit, exec.
+ * Globals: ys_attack_check_slot_bits, ys_attack_check_list.
+ * Connections: YS::ATTACKPARAM and YS::BTLOBJ (battle objects).
  */
 #include "../common/types.h"
 #include "../yasui/libys/commandmenu.hpp"

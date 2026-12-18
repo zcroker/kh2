@@ -1,10 +1,12 @@
 /*
- * System overview: Functions of Tz::JmPuzzle.
- * Functions: Tz::JmPuzzle::CheckComplete, Tz::JmPuzzle::CreateCursor, Tz::JmPuzzle::DrawMess,
- *   Tz::JmPuzzle::HideCursor, Tz::JmPuzzle::ShowCursor, Tz::JmPuzzle::UpdateCursor,
- *   jmpuzzle_any_obj_exists, jmpuzzle_set_piece_flg_current, func_002b2c80.
- * Uses: YS::MESSAGEDRAW, Tz::JmPuzzle, dk::Obj2D, dk::Sprite, Tz::JmNewInfo,
- *   dk_obj2d_is_registered, gif_send_2qw, jiminy_item_image, jiminy_item_seq.
+ * System overview: the cursor and text of the Journal puzzle page (Tz::JmPuzzle), second part.
+ * What it does in the game: creates, shows, hides and moves the puzzle piece cursor over the grid,
+ *   sets the piece numbers, draws the page text clipped to a rectangle and checks whether a puzzle is
+ *   complete.
+ * Main functions: Tz::JmPuzzle::CreateCursor, ShowCursor, HideCursor, UpdateCursor, DrawMess,
+ *   CheckComplete, jmpuzzle_set_piece_flg_current.
+ * Globals: jm_puzzle_cursor, jm_puzzle_work, jiminy_layout.
+ * Connections: the first part is unit_002b1db8.cpp; uses YS::MESSAGEDRAW and Tz::JmNewInfo.
  */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"

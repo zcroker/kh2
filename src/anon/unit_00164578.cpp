@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of dk::OctCollFile.
- * Functions: dk::OctCollFile::collisionSphere, dk::OctCollFile::collisionSphere_2,
- *   poly_closest_edge_point, func_00164c70.
- * Uses: dk::OctCollFile, dk::Aabbox, aabbox_quantize, vtable_get12, zero_6_halfwords.
+ * System overview: sphere collision against the map (dk::OctCollFile).
+ * What it does in the game: picks the nearby map polygons from the octree and pushes a sphere out
+ *   of them (probably giving up after six tries); used to keep characters and the camera out of
+ *   walls.
+ * Main functions: dk::OctCollFile::collisionSphere (two variants), poly_closest_edge_point.
+ * Connections: dk::Aabbox (aabbox_quantize) and dk::ObjOcc.
  */
 #include "../common/types.h"
 

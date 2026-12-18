@@ -1,10 +1,11 @@
 /*
- * System overview: Functions of Tz::McSys.
- * Functions: Tz::McSys::InitKH2_2, Tz::McSys::McSys, Tz::McSys::isGameClearKH2,
- *   Tz::McSys::randomize_buffer, Tz::McSys::dtor, Tz::McSys::Update, Tz::McSys::InitKH2,
- *   Tz::McSys::SetGameClear, Tz::McSys::randomize_tail, Tz::McSys::isEnableDataKH2 and 5 more.
- * Uses: SysDataKH2, SysDataCOM, Tz::McSys, kn, save_header_kh2s_update,
- *   save_header_kh2s_merge_words.
+ * System overview: the system save data on the memory card (Tz::McSys).
+ * What it does in the game: keeps a 1 KB system data block next to the saves; it records whether
+ *   the game was cleared, updates its header and fills its tail with random words (probably padding
+ *   or a check value), and builds a new system save when none exists.
+ * Main functions: the Tz::McSys constructors and destructor, InitKH2_2, Update, SetGameClear,
+ *   isGameClearKH2, randomize_tail.
+ * Connections: SysDataKH2, SysDataCOM, save_header_kh2s_update and the memory card code.
  */
 // Linked unit 0x00241f98-0x002422b8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

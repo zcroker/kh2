@@ -1,10 +1,13 @@
 /*
- * System overview: Functions of Tz::CmSLBase, Tz::SyntheData.
- * Functions: Tz::CmSLBase::DeleteSelectorItem, Tz::CmSLBase::DrawListMess, entry_ptr_12,
- *   slot8_store_pair, Tz::SyntheData::GetMixDataFname, Tz::SyntheData::LeadData,
- *   Tz::CmSLBase::SetLeadData, hash_with_seed_choice, func_002b6530, func_002b6238 and 1 more.
- * Uses: Tz::CMData, YS::MESSAGEDRAW, Tz::MenuFile, YS::MESSAGE, cm_sl_confirm_sel,
- *   cm_sl_list_item_sprites, cm_sl_list_sel, entry16_get_bit1.
+ * System overview: helpers of the save/load menu (Tz::CmSLBase) and the synthesis recipe data
+ *   (Tz::SyntheData).
+ * What it does in the game: the save/load menu creates its lead (header) part, checks the save data
+ *   read, makes sure its menu data block is loaded and clears its list items; the synthesis code
+ *   loads the Moogle shop recipe data file.
+ * Main functions: CmSLBase_SetLeadData, Tz::CmSLBase::DeleteSelectorItem, DrawListMess,
+ *   SyntheData_LeadData, Tz::SyntheData::GetMixDataFname, hash_with_seed_choice.
+ * Globals: cm_sl_list_sel, cm_sl_confirm_sel, cm_sl_list_item_sprites, lead_data_layfile,
+ *   synthe_data_mix_data_fname.
  */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"

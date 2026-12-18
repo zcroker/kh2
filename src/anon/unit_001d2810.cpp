@@ -1,11 +1,14 @@
 /*
- * System overview: Functions of YS::PRIZE_TR, YS::ACTION_LM_DOLPHIN, YS::ACTION_DEADSORA.
- * Functions: YS::ACTION_DEADSORA::calc_movement, YS::ACTION_LM_DOLPHIN::GetNearVector,
- *   YS::ACTION_LM_DOLPHIN::control, YS::PRIZE_TR::Scatter, YS::PRIZE_TR::_OVR_check_get,
- *   YS::PRIZE_TR::dtor_delete, YS::PRIZE_TR::dtor, YS::PRIZE_TR::PRIZE_TR, YS::PRIZE_TR::dtor_base,
- *   YS::PRIZE_TR::PRIZE_TR_base and 5 more.
- * Uses: YS::OBJ, YS::TARGET, YS::PRIZE, YS::MOTION, YS::MATH, dk_vsync_func_frame_time,
- *   prize_appear_scattered, ys_pref_player, ys_prize_tr_vtable.
+ * System overview: the treasure prize manager of one world (YS::PRIZE_TR), the "dead Sora" action
+ *   and the Atlantica dolphin ride action.
+ * What it does in the game: YS::PRIZE_TR is a prize manager variant that collects the treasure
+ *   prizes still on the field; ACTION_DEADSORA keeps only the falling speed of a knocked-out Sora;
+ *   ACTION_LM_DOLPHIN steers the dolphin toward the nearest path point.
+ * Main functions: YS::PRIZE_TR constructors and destructors, PrizeTrGetAll,
+ *   YS::ACTION_DEADSORA::calc_movement, YS::ACTION_LM_DOLPHIN::control, calc_movement, GetNearVector,
+ *   lerp_param_clamped.
+ * Globals: ys_prize_tr_instance, ys_prize_tr_vtable, ys_pref_player.
+ * Connections: YS::PRIZE (prize_appear_scattered), YS::MOTION and YS::MATH.
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

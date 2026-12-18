@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of Tz::JmDic.
- * Functions: Tz::JmDic::CtrlWorldSel, Tz::JmDic::SetupCharaSel, Tz::JmDic::SetupWorldSel.
- * Uses: Tz::JmDic, Tz::Jiminy, Tz::Select, Tz::SelHist, Tz::ScrollBar, global_zero_4dwords,
- *   jiminy_item_image, jiminy_item_seq, jiminy_layout.
+ * System overview: the character pages of Jiminy's Journal (Tz::JmDic), world and character lists.
+ * What it does in the game: sets up the list of worlds, moves its cursor and opens the chosen
+ *   world, then sets up the list of characters met in that world.
+ * Main functions: Tz::JmDic::SetupWorldSel, CtrlWorldSel, SetupCharaSel.
+ * Globals: jiminy_layout, jiminy_list_sel, jiminy_scroll_bar, jiminy_item_image, jiminy_item_seq.
+ * Connections: Tz::Jiminy (the Journal menu), Tz::Select, Tz::SelHist, Tz::ScrollBar.
  */
 // Linked unit 0x0029af20-0x0029b698.
 #include "../common/types.h"

@@ -1,7 +1,12 @@
 /*
- * System overview: Functions of kn::Stitch.
- * Functions: kn::Stitch::end_limit, kn::Stitch::shotEffect, func_001196d0, func_00119bd8.
- * Uses: kn::Friend, YS::OBJ, kn::Stitch, YS::STDOBJ, YS::TARGET, entry64_set_bit10.
+ * System overview: Stitch's shot effect and the end of his limit (kn::Stitch).
+ * What it does in the game: the shot effect picks a target and aims from the camera; when Stitch's
+ *   limit ends, the player's scale, camera, shadows and weapons are restored; messages 525 to 527 run
+ *   the matching action handler at once.
+ * Main functions: kn::Stitch::shotEffect, end_limit, the message handler, the static init of the
+ *   two screen marker positions.
+ * Globals: kn_stitch_marker_pos0, kn_stitch_marker_pos1.
+ * Connections: the other Stitch units and YS::STDOBJ.
  */
 // Linked unit 0x00117778-0x00119bf8.
 #include "../naka/libkn/stitch.hpp"

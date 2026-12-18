@@ -1,12 +1,13 @@
 /*
- * System overview: C2 copy of the ctor after it.
- * Classes: kn::Tink (5), kn::Peterpan (5).
- * Functions: kn::Tink::Tink, kn::Tink::dtor, kn::Tink::Tink_2, kn::Peterpan::dtor,
- *   kn::Tink::dtor_base, kn::Peterpan::Peterpan, kn::Peterpan::dtor_base,
- *   kn::Peterpan::acceptNotifyPlayerTarget, kn::Peterpan::deletingDtor, kn::Tink::deletingDtor and
- *   5 more.
- * Uses: kn::Friend, kn::FriendPersonality, YS::OBJ, YS::TARGET, kn::ChickenLittle,
- *   kn_peterpan_vtable, kn_tink_vtable.
+ * System overview: the AI personalities of Peter Pan, Tinker Bell and Chicken Little (summon and
+ *   guest allies).
+ * What it does in the game: their constructors build the friend personality base and set each
+ *   character's action table and vtable; Chicken Little's update switches between his first-person
+ *   mode and the normal ally AI and aims at the target.
+ * Main functions: kn::Peterpan and kn::Tink constructors and destructors, the Chicken Little
+ *   update.
+ * Globals: kn_peterpan_vtable, kn_tink_vtable.
+ * Connections: kn::FriendPersonality (unit_00113628.cpp).
  */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

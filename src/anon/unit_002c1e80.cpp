@@ -1,12 +1,9 @@
 /*
- * System overview: (-fno-strict-aliasing): a model-view class (C2/C1 ctor 0x2c1e80 / 0x2c1f08,
- *   vtable 0x361be8 stays retail data), the matrix/vector trap helpers and the file statics in .bss
- *   0x1e2bca0 with the empty static initialiser and (and more).
- * Classes: worldmap::ObjWidget (2).
- * Functions: worldmap::ObjWidget::ObjWidget, worldmap::ObjWidget::draw, func_002c1e80,
- *   func_002c20f8, func_002c2168, func_002c21d8.
- * Uses: YS::MATH, menu::ObjWidget, fmatrix_set_identity, view_init_wrapper,
- *   worldmap_obj_widget_vtable.
+ * System overview: world map model widgets (worldmap::ObjWidget).
+ * What it does in the game: draws a model on the world map from its rotation and position under the
+ *   world map view, and sets the camera point or target and rebuilds the view matrix.
+ * Main functions: the worldmap::ObjWidget constructors, draw, the view matrix helpers.
+ * Globals: worldmap_obj_widget_vtable.
  */
 // Linked unit 0x2c1e80-0x2c2228 (-fno-strict-aliasing): a model-view class (C2/C1 ctor 0x2c1e80 /
 // 0x2c1f08, vtable 0x361be8 stays retail data), the matrix/vector trap helpers and the file

@@ -1,9 +1,10 @@
 /*
- * System overview: PppSnoMdlDttNormDrawPacket: GS packet builder around two hand-written VU0
- *   blocks. Flags: -G0 -g -fno-strict-aliasing -fno-gcse (file name suffix _gnsa_nogcse). less-asm:
- *   the VU0 code is inline asm.
- * Functions: pppSnoMdlDttNormDrawPacket.
- * Uses: dma_wait_and_send, sceGsSyncPath, spr_alloc, spr_free.
+ * System overview: the GS packet builder for particle models with normals
+ *   (pppSnoMdlDttNormDrawPacket).
+ * What it does in the game: builds and sends the draw packet of a lit particle model, using two
+ *   hand-written VU0 blocks (kept as inline asm).
+ * Main functions: pppSnoMdlDttNormDrawPacket.
+ * Connections: the ppp effect runtime; built with special flags (the file name suffix).
  */
 // 0020d528 pppSnoMdlDttNormDrawPacket: GS packet builder around two hand-written VU0 blocks.
 // Flags: -G0 -g -fno-strict-aliasing -fno-gcse (file name suffix _gnsa_nogcse).

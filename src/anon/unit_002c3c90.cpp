@@ -1,11 +1,10 @@
 /*
- * System overview: Worldmap landing file, after the whole-asm 0x2c3638 and before the C function
- *   0x2c44b8 (its own unit, src/anon/unit_002c44b8.c).
- * Classes: dk::WM_LANDING (3), dk (1).
- * Functions: dk::WM_LANDING::drawList, dk::WM_LANDING::select, dk::WM_LANDING::update,
- *   dk::mitem_draw, func_002c3da0, func_002c4240, func_002c42f8.
- * Uses: Tz::Select, dk::WM_LANDING, Tz::LightCur, Tz::MenuCursor, dk::Obj2D,
- *   dk_obj2d_is_registered, select_update_input, wlds_find.
+ * System overview: input and drawing of the world map landing menu (dk::WM_LANDING).
+ * What it does in the game: handles the cursor and choice on the landing list (working out the exit
+ *   kind and target), updates the list, cursor and info sprite each frame, and draws the list items
+ *   and their highlight.
+ * Main functions: dk::WM_LANDING::select, update, drawList, dk::mitem_draw and the list helpers.
+ * Connections: the other world map landing units (unit_002c2228.cpp, unit_002c4ca8.cpp).
  */
 // Linked unit 0x2c3c90-0x2c44b8: worldmap landing file, after the whole-asm 0x2c3638 and before
 // the C function 0x2c44b8 (its own unit, src/anon/unit_002c44b8.c).

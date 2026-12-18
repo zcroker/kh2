@@ -1,8 +1,12 @@
 /*
- * System overview: Probably standalone helpers: pppDrawShapeXDraw, pppKeMdlTfdUv3Draw.
- * Functions: pppDrawShapeXDraw, pppKeMdlTfdUv3Draw, func_001fe158, func_001fe378, func_001fe648,
- *   func_001fe688, func_001fe6a8.
- * Uses: clut256_fill_gradient, dma_pri_list_add, ppp_cur_pobj, ppp_data_header.
+ * System overview: particle program ("ppp") commands for gradient-textured models (version 3) and
+ *   type X shapes.
+ * What it does in the game: draws a textured model with a gradient palette and scrolling UVs,
+ *   advances a texture animation by the command's speed, and draws each entry of a type X shape.
+ * Main functions: pppKeMdlTfdUv3Draw, pppDrawShapeXDraw, the gradient model draw step and the
+ *   texture animation step.
+ * Globals: ppp_stop, ppp_part_mng, ppp_data_header, ppp_cur_pobj, ppp_model_packet_last.
+ * Connections: the other KeMdlTfd commands in unit_001f7010.cpp.
  */
 // Linked unit 0x001fe158-0x001fe8d8.
 #include "../common/types.h"

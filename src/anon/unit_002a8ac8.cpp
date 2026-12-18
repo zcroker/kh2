@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of Tz::JmQuest.
- * Functions: Tz::JmQuest::AdjustPos, Tz::JmQuest::Control, Tz::JmQuest::Setup.
- * Uses: Tz::Jiminy, Tz::JmQuest, Tz::Select, Tz::SelHist, Tz::JmCollection, global_zero_4dwords,
- *   jiminy_item_image, jiminy_item_seq, jiminy_layout.
+ * System overview: the Quest page of Jiminy's Journal (Tz::JmQuest).
+ * What it does in the game: sets up the quest list with its select history and cover, moves the
+ *   cursor, loads the page data and adjusts the page position.
+ * Main functions: Tz::JmQuest::Setup, Control, AdjustPos.
+ * Globals: jiminy_layout, jiminy_list_sel, jiminy_scroll_bar, tz_menu_priority.
+ * Connections: Tz::Jiminy, Tz::JmCollection and Tz::Select.
  */
 // Linked unit 0x002a8ac8-0x002a9100 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

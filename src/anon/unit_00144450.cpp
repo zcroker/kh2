@@ -1,9 +1,11 @@
 /*
- * System overview: Functions of dk::Aabbox.
- * Functions: zero_6_halfwords, dk::Aabbox::set_3, dk::Aabbox::setMerge, dk::Aabbox::fitsInBox,
- *   dk::Aabbox::set, dk::Aabbox::init, dk::Aabbox::Aabbox, aabbox_dequantize, aabbox_quantize,
- *   dk::Aabbox::Aabbox_4 and 13 more.
- * Uses: dk::Aabbox.
+ * System overview: axis-aligned bounding boxes (dk::Aabbox).
+ * What it does in the game: used for culling and collision: builds boxes from points or corners,
+ *   merges two boxes, tests whether one fits inside another, gives the centre, transforms a box by a
+ *   matrix (all 8 corners), and converts between float boxes and the integer collision boxes.
+ * Main functions: the dk::Aabbox constructors, init, set, set_3, setMerge, fitsInBox, getCenter,
+ *   mulMatrix, aabbox_quantize, aabbox_dequantize.
+ * Connections: map collision and the model culling code.
  */
 // Linked unit 0x00144450-0x001451e0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

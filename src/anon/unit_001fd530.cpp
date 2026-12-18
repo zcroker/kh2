@@ -1,10 +1,13 @@
 /*
- * System overview: 0x1fd368 (was whole asm), then six ppp functions that were never written as
- *   separate matches (no layout.tsv row), between whole-asm 0x1fd368 and the old whole-asm
- *   0x1fded0, plus 0x1fded0 itself. Flags -G0 -fno-strict-aliasing.
- * Functions: pppDrawMdlTs2Draw, pppDrawMdlTs3Draw, func_001fd530, func_001fd728, func_001fd948,
- *   func_001fdb90, func_001fddc8, func_001fddf8.
- * Uses: ppp_camera_matrix, ppp_cur_pobj, ppp_data_header, ppp_model_make_packet.
+ * System overview: particle program ("ppp") model draw and scale commands (the Ts kinds).
+ * What it does in the game: effect scripts use these to build scale matrices for a part, draw
+ *   particle models (multiply their matrices and build the model packet) and move a 2D value by its
+ *   speed and acceleration each frame.
+ * Main functions: pppDrawMdlTs2Draw, pppDrawMdlTs3Draw and the unnamed scale, draw and movement
+ *   commands.
+ * Globals: ppp_data_header, ppp_cur_pobj, ppp_view_matrix, ppp_part_matrix, ppp_part_scale,
+ *   ppp_model_packet_last.
+ * Connections: the rest of the ppp effect runtime.
  */
 // Linked unit 0x1fd368-0x1fe158: 0x1fd368 (was whole asm), then six ppp functions that were never written as separate matches (no
 // layout.tsv row), between whole-asm 0x1fd368 and the old whole-asm 0x1fded0, plus 0x1fded0 itself. Flags -G0 -fno-strict-aliasing.

@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of kn::MotionPrototype0.
- * Functions: kn::MotionPrototype0::calc, func_00130d18, func_00130ea0.
- * Uses: kn::MotionPrototype0, kn::Model, kn::Motion, kn_motion_prototype0_eval_joints,
- *   kn_motion_prototype0_eval_joints_2.
+ * System overview: a procedural motion type (kn::MotionPrototype0).
+ * What it does in the game: builds the joint records of a motion from the model skeleton, and each
+ *   frame advances the time, sets constants, curve values and constraint activations and evaluates
+ *   the joints.
+ * Main functions: kn::MotionPrototype0::calc, the joint record builder.
+ * Connections: kn::Model, kn::Motion and the kn_motion_prototype0_eval_joints helpers.
  */
 // Linked unit 0x00130d18-0x00131418 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

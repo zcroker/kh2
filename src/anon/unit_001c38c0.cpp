@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of YS::ACTION_GLIDEHOVER, YS::ACTION_GLIDE, YS::ACTION_AIRSLIDE.
- * Functions: YS::ACTION_AIRSLIDE::control, YS::ACTION_GLIDEHOVER::_control,
- *   YS::ACTION_GLIDEHOVER::calc_movement, YS::ACTION_GLIDEHOVER::calc_movement_y,
- *   YS::ACTION_GLIDEHOVER::control, YS::ACTION_GLIDE::calc_movement, YS::ACTION_GLIDE::control,
- *   YS::ACTION_GLIDE::end, YS::ACTION_GLIDE::start, progress_table_set_wlds and 2 more.
- * Uses: YS::ACTION_JUMP, YS::OBJ, YS::MOTION, dk_vsync_func_frame_time, progress_wlds,
- *   table_entry_ptr_b.
+ * System overview: the glide, glide hover and air slide actions of the player.
+ * What it does in the game: gliding (the Glide ability) blends forward speed with a hover height
+ *   above the ground and plays a turn sound on sharp turns; the hover action slows down and rises by
+ *   height; the air slide counts its timer down while the button is held.
+ * Main functions: YS::ACTION_GLIDE::start, control, calc_movement; YS::ACTION_GLIDEHOVER::control,
+ *   _control, calc_movement, calc_movement_y; YS::ACTION_AIRSLIDE::control; wlds_find (world progress
+ *   lookup).
+ * Globals: progress_wlds, wlds_find_result, dk_vsync_func_frame_time.
+ * Connections: YS::ACTION_JUMP and YS::MOTION.
  * Struct layouts: src/anon/unit_001c38c0_structs.hpp.
  */
 #include "../common/types.h"

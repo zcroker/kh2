@@ -1,9 +1,12 @@
 /*
- * System overview: Functions of kn::Stitch.
- * Functions: kn_stitch_cond_mp_ratio, kn::Stitch::lick, kn::Stitch::move_request,
- *   kn::Stitch::set_target, func_00119000, func_00119108, func_001192b0, func_001193f0.
- * Uses: kn::Friend, YS::OBJ, kn::Stitch, kn::ObjObserver, YS::MOTION, dk_vsync_inv_func_frame_time,
- *   entry64_set_bit10, kn_stitch_cond_mp_ratio.
+ * System overview: Stitch's summon actions (kn::Stitch), second part.
+ * What it does in the game: Stitch picks an attack target among the visible enemies, moves toward
+ *   it, licks the player to restore him when his MP ratio passes a check, and plays his ukulele
+ *   actions; a per-frame step places him on screen relative to the camera.
+ * Main functions: kn::Stitch::lick, move_request, set_target, kn_stitch_cond_mp_ratio, the motion
+ *   201 and ukulele action steps, the display update.
+ * Globals: kn_stitch_marker_pos0, kn_stitch_marker_pos1, dk_vsync_inv_func_frame_time.
+ * Connections: the first part is unit_001178b8.cpp; uses kn::Friend and kn::ObjObserver.
  */
 // Linked unit 0x00117778-0x00119bf8.
 #include "../naka/libkn/stitch.hpp"

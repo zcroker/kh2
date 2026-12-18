@@ -1,11 +1,11 @@
 /*
- * System overview: Dk::WM_LANDING list page builder (C, -fno-strict-aliasing). Moved here as is
- *   from src/anon/batch_w3796b_nsa.c. C, not C++ (C++ adds an extra andi 0xff on the flags & 1
- *   test).
- * Classes: dk::WM_LANDING (1).
- * Functions: dk::WM_LANDING::createSelect.
- * Uses: Tz::Select, Tz::LightCur, YI::IMAGE, Tz::LaySeq, Tz::MenuCursor, dk_sprite_set_parent,
- *   landing_entry_count, landing_nth_entry_flag, landing_nth_entry_name.
+ * System overview: the list page builder of the world map landing menu (dk::WM_LANDING), in C.
+ * What it does in the game: lays out the landing entries two per row (with optional second panel
+ *   entries) and the rest of the page.
+ * Main functions: dk::WM_LANDING::createSelect.
+ * Globals: tz_menu_priority.
+ * Connections: the other landing menu units (unit_002c3c90.cpp, unit_002c4ca8.cpp). Built as C
+ *   because C++ adds an extra mask on a flag test.
  * Struct layouts: src/anon/unit_002c44b8.h.
  */
 #include "../common/types.h"

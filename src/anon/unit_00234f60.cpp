@@ -1,11 +1,13 @@
 /*
- * System overview: Memory card request steps (one state machine per request type; gap functions
- *   written here).
- * Classes: YI::MCARD (2).
- * Functions: YI::MCARD::Control, YI::MCARD::command_get_info, func_002351f8, func_00235398,
- *   func_00235528, func_00235638, func_00235748, func_00235850, func_00235958, func_00235b40 and 4
- *   more.
- * Uses: YI::MCARD, mcard_port, mcard_result_change_dir, mcard_result_info_root, mcard_slot.
+ * System overview: the memory card request steps of YI::MCARD.
+ * What it does in the game: each save/load operation is a small state machine called once per
+ *   frame: get card info, read a directory, format or unformat, change or make a directory, create,
+ *   read, write, delete or rename a file; each starts the sceMc call, waits for it with retries and
+ *   turns the result into a status code.
+ * Main functions: YI::MCARD::Control, command_get_info and the per-request step functions.
+ * Globals: yi_mcard_cmd_step, yi_mcard_cmd_id, yi_mcard_retry_count, yi_mcard_sync_result,
+ *   mcard_port, mcard_slot.
+ * Connections: the sceMc library; used by the save and load screens.
  */
 // Linked unit 0x00234f60-0x00236180: memory card request steps (one state machine per request type; gap functions written here).
 #include "../common/types.h"

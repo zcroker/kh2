@@ -1,14 +1,11 @@
 /*
- * System overview: Ts lock-on callbacks (0x2eaa68-0x2ead98): action setters, the per-target
- *   callbacks and their tiny wrappers (0x2eab20, 0x2eab40, 0x2eab58, 0x2eab90, 0x2eacb8, 0x2ead08
- *   and the empty 0x2eaa68 were never written before) (and more).
- * Classes: Ts::ACTION_DICE (7), Ts::ACTION_DICEBLOW (2), Ts::ACTION_DICEJUMP (1),
- *   Ts::ACTION_TT_BALL_BLOW (1).
- * Functions: Ts::ACTION_DICEBLOW::jump, Ts::ACTION_DICEBLOW::land, Ts::ACTION_DICEJUMP::land,
- *   Ts::ACTION_DICE::SetSpec, Ts::ACTION_DICE::calc_movement, Ts::ACTION_DICE::jump_height,
- *   Ts::ACTION_DICE::jump_slot, Ts::ACTION_DICE::jump_wrap, Ts::ACTION_DICE::party_jump,
- *   Ts::ACTION_TT_BALL_BLOW::land and 8 more.
- * Uses: YS::OBJ, Ts::ACTION_DICE, YS::ACTION_IDLE, YS::ACTION_JUMP, YS::MOTION.
+ * System overview: lock-on callbacks and the dice actions (Ts::ACTION_DICE, DICEJUMP, DICEBLOW).
+ * What it does in the game: the dice actions (probably a dice-shaped ride or minigame object) keep
+ *   their turn speed, jump height and movement settings; the lock-on callbacks set actions per target
+ *   and the lock-on tuning values.
+ * Main functions: Ts::ACTION_DICE::SetSpec, calc_movement, the parameter copy helper and the small
+ *   lock-on wrappers.
+ * Connections: several functions of this address range were moved to unit_002e8b50.cpp.
  */
 #include "../common/types.h"
 #include "unit_002eaa68_structs.hpp"

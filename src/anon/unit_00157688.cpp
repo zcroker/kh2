@@ -1,14 +1,13 @@
 /*
- * System overview: Dk::GAUGE_PLAYER, last part (0x157688-0x158050): the drive/alert updates of the
- *   player gauge and the file's static initialiser (the gauge turn step, 4.5 degrees). The first
- *   part of the file is src/anon/unit_00153ea0.cpp.
- * Classes: dk::GAUGE_PLAYER (10), dk::GAUGE_PARTY (1).
- * Functions: dk::GAUGE_PLAYER::checkAlertOff, dk::GAUGE_PARTY::updateAction,
- *   dk::GAUGE_PLAYER::checkHPold, dk::GAUGE_PLAYER::cure, dk::GAUGE_PLAYER::damageLarge,
- *   dk::GAUGE_PLAYER::damageMiddle, dk::GAUGE_PLAYER::setFace, dk::GAUGE_PLAYER::skip,
- *   dk::GAUGE_PLAYER::skip_2, dk::GAUGE_PLAYER::updateDrive and 5 more.
- * Uses: dk::GAUGE_PLAYER, YS::SHEET, dk::Obj2D, dk::COMMAND_DRAW, dk::GAUGE_STATUS,
- *   dk_obj2d_is_registered, dk_gauge_party_process_events, dk_sprite_set_parent,
+ * System overview: the player HUD gauge (dk::GAUGE_PLAYER), last part: HP, MP and Drive updates.
+ * What it does in the game: updates Sora's HP circle and bars when HP changes, the MP bar and MP
+ *   charge, the Drive bar from the drive count, the face pictures, and plays or stops the low-HP
+ *   alert sound; the party gauges update their face icons the same way.
+ * Main functions: dk::GAUGE_PLAYER::setFace, checkHPold, updateMP, updateDrive, skip_2,
+ *   gauge_player_update_hp_bars, gauge_player_update_body, gauge_player_update_alert_se,
+ *   dk::GAUGE_PARTY::updateAction.
+ * Connections: the first part of the gauge is unit_00153ea0.cpp; the static init sets the gauge
+ *   turn step (4.5 degrees).
  */
 #include "../common/types.h"
 #include "unit_00153ea0.h"

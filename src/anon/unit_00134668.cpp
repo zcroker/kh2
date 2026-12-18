@@ -1,12 +1,12 @@
 /*
- * System overview: Lights (0x1345c0-0x1357c8): a directional light (position + colour), the 3-light
- *   set that is sent to VU1 (transposed directions + colour matrix), the global shadow light and
- *   the global ambient colour, and the shadow (and more).
- * Classes: LIGHT (8), LIGHTSET (3), gm::CONVERT (1).
- * Functions: LIGHTSET::addPacket, LIGHTSET::build, LIGHTSET::init, LIGHT::getColor, LIGHT::getPos,
- *   LIGHT::makeLightSet, LIGHT::setPos, LIGHT::LIGHT, LIGHT::~LIGHT, gm::CONVERT::CreateModel and 7
- *   more.
- * Uses: atexit, fmatrix_set_identity, forward_sub24_to_133848.
+ * System overview: lights: single lights (LIGHT), the three-light set sent to VU1 (LIGHTSET) and a
+ *   shadow camera.
+ * What it does in the game: a light set holds three light directions and a colour matrix; build
+ *   turns three lights into the space of a model's matrix and addPacket writes them into the draw
+ *   packet; the shadow helper builds the light view and projection matrices around a box.
+ * Main functions: LIGHTSET::init, build, addPacket, lightset_calc_local_directions, the LIGHT
+ *   constructors and getters, gm::CONVERT::CreateModel.
+ * Connections: the model renderer (VU1 packets).
  */
 // Lights (0x1345c0-0x1357c8): a directional light (position + colour), the 3-light set that is
 // sent to VU1 (transposed directions + colour matrix), the global shadow light and the global

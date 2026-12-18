@@ -1,9 +1,10 @@
 /*
- * System overview: Kn__ModelBG__drawCommon.
- * Classes: kn::ModelBG (1).
- * Functions: kn::ModelBG::drawCommon.
- * Uses: kn::TEXAnmWork, kn::VU1Draw, kn::VU1DrawContext, kn::Vif1, kn::AnimationWork,
- *   entry144_sub_ptr, forward_sub24_to_133848, forward_sub24_to_133980, draw_bind_texture.
+ * System overview: background (map) model drawing (kn::ModelBG::drawCommon).
+ * What it does in the game: draws a map model by walking its groups and parts and uploading their
+ *   matrices, texture animations and geometry to VU1.
+ * Main functions: kn::ModelBG::drawCommon.
+ * Globals: dk_octdrawfile_slot_table.
+ * Connections: kn::VU1Draw, kn::Vif1, kn::TEXAnmWork and kn::AnimationWork.
  */
 // 0011f7a8 kn__ModelBG__drawCommon: matched in C++ (w4189 team). Unit flags -G0 -fno-strict-aliasing (threading on).
 // Key: lastGrp first holds obj->mdl->w4 (copied into kk) before it becomes -1; this shortens its live length so

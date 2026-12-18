@@ -1,9 +1,11 @@
 /*
- * System overview: Functions of Tz::JmTreasure.
- * Functions: Tz::JmTreasure::UpdateGraList, Tz::JmTreasure::UpdateItemMess,
- *   Tz::JmTreasure::UpdateNewMark, select_id_by_check, func_002a3908.
- * Uses: Tz::JmNewInfo, Tz::JmTreasure, YS::MESSAGE, Tz::MenuUtil, YS::ITEM_TABLE, memset,
- *   jm_treasure_list, jm_treasure_work, menu_mode_is_7_or_26.
+ * System overview: the treasure list of Jiminy's Journal (Tz::JmTreasure).
+ * What it does in the game: redraws the grid of treasure cells around the selected item, sets the
+ *   name and text of the selected treasure, shows the help message for the menu mode and sets the
+ *   "new" mark of the current world's entry.
+ * Main functions: Tz::JmTreasure::UpdateGraList, UpdateItemMess, UpdateNewMark, select_id_by_check.
+ * Globals: jm_treasure_work, jm_treasure_list.
+ * Connections: Tz::JmNewInfo, Tz::MenuUtil, YS::ITEM_TABLE and YS::MESSAGE.
  */
 // Linked unit 0x002a3648-0x002a3ba8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

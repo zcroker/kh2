@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of YS::ABILITY, YS::HITMARK, YS::OBJTYPE23.
- * Functions: YS::ABILITY::check, YS::ABILITY::init, YS::ABILITY::set_item, YS::ABILITY::set_level,
- *   YS::HITMARK::Add, YS::HITMARK::Exec, YS::HITMARK::Init, YS::OBJTYPE23::ctor,
- *   YS::OBJTYPE23::ctor_base, YS::PLAYERPARAM::apply and 12 more.
- * Uses: YS::SAVERAM_BATTLE, YS::ENEMYBASE, YS::ITEM_TABLE, YS::ITEM, YS::PARTRAM, table_find_short,
- *   bsearch, landing_entry_flag_test, progress_epsd.
+ * System overview: abilities (YS::ABILITY), hit marks (YS::HITMARK), player parameters and landing
+ *   point flags.
+ * What it does in the game: works out which abilities Sora has and at which level from the owned
+ *   ability bits and equipment; keeps a ring of 8 hit mark effects (the flash where an attack lands);
+ *   and sets, clears and finds the save points / landing flags used by the world map.
+ * Main functions: YS::ABILITY::init, check, set_item, set_level, get_level; YS::HITMARK::Init,
+ *   Exec, Add; YS::PLAYERPARAM::apply; landing_flag_set_both, landing_flag_clear_second,
+ *   landing_find_entry_by_kind.
+ * Globals: sys_sklt, sys_plrp, saveram_battle, progress_epsd.
+ * Connections: YS::ITEM_TABLE, YS::SAVERAM_BATTLE and YS::ENEMYBASE.
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

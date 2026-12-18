@@ -1,13 +1,13 @@
 /*
- * System overview: (YS, after the whole-asm function 0x193608): object helpers, YS::OBJ
- *   texanm/part/colour/camera members, fade alpha, and the file's static init 0x194710 with its
- *   _GLOBAL__I_ stub 0x194750 and the gap _GLOBAL__D_ stub (and more).
- * Classes: YS::OBJ (15).
- * Functions: YS::OBJ::exec_fade, YS::OBJ::exec_pirate, YS::OBJ::is_mirror,
- *   YS::OBJ::make_draw_matrix, YS::OBJ::make_matrix_lk, YS::OBJ::make_matrix_sub, YS::OBJ::set_fog,
- *   YS::OBJ::set_parts_color, YS::OBJ::set_tex_fade, YS::OBJ::exec_fades and 13 more.
- * Uses: kn::ModelObj, YS::FADE, YS::BG, YS::COLLISION, YS::PARTS_COLOR, obj_set_effect_colors,
- *   fmatrix_set_identity, motion_get_root_trans.
+ * System overview: YS::OBJ helpers for matrices, colour fades, fog, part colours and camera
+ *   attachment.
+ * What it does in the game: builds an object's orientation, ground-leaning and draw matrices, runs
+ *   its colour fades (body, effects, fog, model parts), works out its fade alpha (inherited from a
+ *   parent when attached) and attaches or detaches it from a camera matrix.
+ * Main functions: YS::OBJ::make_matrix_sub, make_matrix_lk, make_draw_matrix, exec_fades, set_fog,
+ *   set_parts_color, attach_camera, detach_camera, the fade alpha getter, YS_OBJ_get_draw_color.
+ * Connections: kn::ModelObj, YS::FADE, YS::COLLISION and YS::PARTS_COLOR; the static init sets a
+ *   probably default colour of (0, 1, 0, 1).
  */
 // Linked unit 0x193be8-0x194790 (YS, after the whole-asm function 0x193608): object helpers,
 // YS::OBJ texanm/part/colour/camera members, fade alpha, and the file's static init 0x194710

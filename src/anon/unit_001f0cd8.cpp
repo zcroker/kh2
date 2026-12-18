@@ -1,9 +1,14 @@
 /*
- * System overview: Model render request, ppp matrix and spline programs.
- * Functions: get_st_2, pppDrawMdlLoopZDraw, pppMatrixLoopXZY, pppMatrixLoopYXZ, pppMatrixLoopYZX,
- *   pppMatrixLoopZXY, pppMatrixLoopZYX, shipoly_line_ends, shipoly_spline_eval,
- *   shipoly_spline_solve and 2 more.
- * Uses: pppGetRotMatrixXYZ, ppp_camera_inv_matrix, ppp_cur_pobj, ppp_data_header.
+ * System overview: particle program ("ppp") commands for part matrices, model draw requests and
+ *   shining polygon splines.
+ * What it does in the game: effect scripts build each part's matrix from a rotation in one of the
+ *   six axis orders plus per-axis scale and position (pppMatrixLoop*), queue a model to be drawn, and
+ *   evaluate splines for the shining polygon (ribbon) effects.
+ * Main functions: pppMatrixLoopXZY/YXZ/YZX/ZXY/ZYX, pppDrawMdlLoopZDraw, shipoly_spline_eval,
+ *   shipoly_spline_solve, shipoly_line_ends, get_st_2 (texture rectangle of a split texture).
+ * Globals: ppp_cur_pobj, ppp_data_header, ppp_view_matrix, ppp_camera_inv_matrix, ppp_part_matrix,
+ *   ppp_model_packet_last.
+ * Connections: the rest of the ppp effect runtime and the VU0 maths helpers.
  */
 // Linked unit 0x001f0a38-0x001f1978 (model render request, ppp matrix and spline programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"

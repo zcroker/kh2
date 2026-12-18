@@ -1,8 +1,12 @@
 /*
- * System overview: RyjProg/pppRyjMegaPlace.c part: item add, buffer set-up, two render lists; plain
- *   C.
- * Functions: draw_model, draw_shape, entry_megaplace_lamp, func_00206470.
- * Uses: memset, pppAlloc, pppGetRotMatrixXYZ, ppp_assert_fail.
+ * System overview: part of the "MegaPlace" particle program (plain C): item buffers, lamp entries
+ *   and the shape and model render lists.
+ * What it does in the game: allocates the three item buffers of a place effect, adds lamps (light
+ *   id, colour, flicker) to the first free item, and draws the placed shapes and models with their
+ *   animation frame, rotation, scale and offset.
+ * Main functions: entry_megaplace_lamp, the buffer set-up, draw_shape, draw_model.
+ * Globals: ppp_cur_pobj, ppp_data_header, ppp_part_mng, ppp_camera_matrix, ppp_proj_matrix.
+ * Connections: the MegaPlace commands in unit_00206be8.cpp.
  */
 // Linked unit 0x00206388-0x00206be8 (ryjProg/pppRyjMegaPlace.c part: item add, buffer set-up, two render lists; plain C).
 #include "../common/types.h"

@@ -1,9 +1,9 @@
 /*
- * System overview: Functions of kn::ModelSKL.
- * Functions: kn::ModelSKL::drawOnShadow, kn::ModelSKL::drawSilhouette, func_00123138,
- *   func_00123650.
- * Uses: kn::VU1DrawContext, kn::DrawParam, kn::ModelSKL, kn::VU1Draw, kn::Vif1, draw_bind_texture,
- *   forward_sub24_to_133848, forward_sub24_to_133980.
+ * System overview: extra draw passes of skeleton models (kn::ModelSKL).
+ * What it does in the game: draws a character model and, when asked, a second pass of its masked
+ *   parts, its silhouette (probably the outline seen through walls) and its shadow pass.
+ * Main functions: kn::ModelSKL::drawSilhouette, drawOnShadow and the two pass helpers.
+ * Connections: kn::VU1Draw, kn::VU1DrawContext, kn::Vif1 and draw_bind_texture.
  */
 // Linked unit 0x00123138-0x00123650 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

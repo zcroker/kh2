@@ -1,11 +1,12 @@
 /*
- * System overview: The class with the vtable at 0x351f08 (gap methods 0x1c9288, 0x1c94c8 and
- *   0x1c9608 written here). .rodata at 0x36e098. YS::SACRIFICE (sacrifice.cpp) follows.
- * Classes: YS::ACTION_LKDASH (3).
- * Functions: YS::ACTION_LKDASH::control, YS::ACTION_LKDASH::party_jump, YS::ACTION_LKDASH::start,
- *   func_001c9288, func_001c94c8, func_001c9608.
- * Uses: YS::MOTION, YS::OBJ, YS::ACTION_IDLE, YS::ACTION_LKDASH, kn::MotionPrototype0,
- *   id_in_201_204, dk_vsync_func_frame_time, ys_pref_player.
+ * System overview: the lock-on dash action (YS::ACTION_LKDASH).
+ * What it does in the game: when Sora dashes at a locked-on target, the action sets the dash
+ *   velocity and motion, steers toward the target each frame and lets him (or a party member) jump
+ *   out of the dash at dash speed.
+ * Main functions: YS::ACTION_LKDASH::start, control, party_jump, the speed values getter and the
+ *   party jump helper.
+ * Globals: ys_pref_player, dk_vsync_func_frame_time.
+ * Connections: YS::SACRIFICE follows in the next unit.
  * Struct layouts: src/anon/unit_001c91c8_structs.hpp.
  */
 // Linked unit 0x1c91c8-0x1c9770: the class with the vtable at 0x351f08 (gap methods 0x1c9288,

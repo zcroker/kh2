@@ -1,8 +1,12 @@
 /*
- * System overview: Ppp programs.
- * Functions: pppKeBornRnd, pppKeBornRnd2, pppKeBornRnd2_Born, pppKeBornRnd3, pppKeBornRnd3_Born,
- *   pppKeBornRnd4_Born, func_001f5978, func_001f5cb0, func_001f5ef8, func_001f6130.
- * Uses: KeBornRnd2, KeVu0CopyVecXYZ, KeVu0RndI, KeVu0SubVecXYZ.
+ * System overview: particle program ("ppp") spawn commands (the KeBornRnd family).
+ * What it does in the game: effect parts that create new particle objects at random or at points
+ *   transformed by the current matrices, with a random chance from the part's settings unless effects
+ *   are paused.
+ * Main functions: pppKeBornRnd, pppKeBornRnd2, pppKeBornRnd2_Born, pppKeBornRnd3,
+ *   pppKeBornRnd3_Born, pppKeBornRnd4_Born and a work set-up command.
+ * Globals: ppp_stop, ppp_part_mng, ppp_data_header, ppp_cur_pobj.
+ * Connections: KeBornRnd2 and the KeVu0 vector helpers.
  */
 // Linked unit 0x001f5978-0x001f6298 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"

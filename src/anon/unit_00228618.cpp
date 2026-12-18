@@ -1,12 +1,12 @@
 /*
- * System overview: Musical (Atlantica) minigame gauges and selectors (vtables 0x35e028, 0x35e050).
- * Classes: sa::MUSICAL_GAUGE3 (4), sa::MUSICAL_GAUGE4 (4).
- * Functions: sa::MUSICAL_GAUGE3::init, sa::MUSICAL_GAUGE4::init, sa::MUSICAL_GAUGE3::create,
- *   sa::MUSICAL_GAUGE3::update, sa::MUSICAL_GAUGE4::create, sa::MUSICAL_GAUGE4::update,
- *   musical_create_score_displays, sa::MUSICAL_GAUGE3::calcCursorPos,
- *   sa::MUSICAL_GAUGE4::call_slot7_and_update.
- * Uses: sa::MUSICAL, YI::SEQUENCE, dk::Obj2D, dk::Sprite, sa::MUSICAL_SCORE_BASE, dk_obj2d_heap,
- *   dk_obj2d_is_registered, dk_obj2d_vtable, dk_sprite_set_parent.
+ * System overview: gauges of the Atlantica musical (rhythm) minigame (sa::MUSICAL_GAUGE3 and
+ *   MUSICAL_GAUGE4).
+ * What it does in the game: creates the score counters and two gauge displays; one gauge scales by
+ *   the remaining part of the score (out of 10000), the other springs its cursor toward the current
+ *   value.
+ * Main functions: musical_create_score_displays, sa::MUSICAL_GAUGE3::init, create, update,
+ *   calcCursorPos; sa::MUSICAL_GAUGE4::init, create, update.
+ * Globals: sa_musical_score_vtable, sa_musical_gauge4_vtable, dk_obj2d_heap.
  */
 // Musical (Atlantica) minigame gauges and selectors (vtables 0x35e028, 0x35e050). Linked unit 0x228618-0x228f18.
 #include "../common/types.h"

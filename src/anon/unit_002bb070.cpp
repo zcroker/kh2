@@ -1,9 +1,14 @@
 /*
- * System overview: Functions of SE3D.
- * Functions: SE3D::playPolygonSe, se3d_node_stop, next_global_id, obj_init_with_temp_blocks,
- *   se3d_node_check_handle, se3d_node_init_bg_loop_se, se3d_node_init_event_se,
- *   se3d_node_init_iop_voice, se3d_node_init_pos_se, se3d_node_init_se and 6 more.
- * Uses: next_global_id, se3d_node_set_pos, se3d_node_check_handle, obj_init_with_temp_blocks.
+ * System overview: 3D sound nodes (SE3D).
+ * What it does in the game: sounds placed in the world (positional effects, looping background
+ *   sounds, polygon sound sources, event sounds and IOP or VSB voices) are nodes in a list; each gets
+ *   an id, bank and sound number, a position and a distance scale, can be stopped and reports whether
+ *   it is still playing.
+ * Main functions: SE3D::playPolygonSe, se3d_node_init_se, se3d_node_init_pos_se,
+ *   se3d_node_init_bg_loop_se, se3d_node_init_event_se, se3d_node_init_iop_voice,
+ *   se3d_node_init_vsb_voice, se3d_node_stop, se3d_node_is_playing, se3d_node_set_pos,
+ *   se3d_set_distance_scale, se_number_split.
+ * Globals: sound_node_list.
  */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

@@ -1,11 +1,12 @@
 /*
- * System overview: Functions of Tz::CmAbility.
- * Functions: Tz::CmAbility::CalcEquipAp, Tz::CmAbility::CreateTopList,
- *   Tz::CmAbility::GetFormAbilityInfo, Tz::CmAbility::GetFriendAbilityAI,
- *   Tz::CmAbility::GetWeaponAbilityInfo, Tz::CmAbility::SortAbilityInfo,
- *   Tz::CmAbility::UpdateTopList.
- * Uses: YS::ITEM_TABLE, Tz::CmAbility, Tz::CmCustom, YS::SAVERAM_BATTLE, dk::Obj2D, camp_menu_lay,
- *   camp_menu_list_sel, cm_ability_work, cm_top_party_info.
+ * System overview: the Abilities page of the camp menu (Tz::CmAbility).
+ * What it does in the game: builds the ability lists shown for a party member, a Drive form, the
+ *   equipped weapon or an ally's AI abilities, sorts them, adds up the AP cost of the equipped
+ *   abilities and builds and refreshes the member list at the top of the page.
+ * Main functions: Tz::CmAbility::GetFormAbilityInfo, GetWeaponAbilityInfo, GetFriendAbilityAI,
+ *   SortAbilityInfo, CalcEquipAp, CreateTopList, UpdateTopList.
+ * Globals: cm_ability_work, cm_top_party_info, camp_menu_list_sel, camp_menu_lay.
+ * Connections: YS::ITEM_TABLE, YS::SAVERAM_BATTLE and Tz::CmCustom.
  */
 // Linked unit 0x002793b0-0x00279ec8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

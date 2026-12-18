@@ -1,13 +1,14 @@
 /*
- * System overview: Probably standalone helpers: megabirth_model_filter_nop,
- *   pppRyjDrawMegaBirthUserCtrl, pppRyjDrawMegaBirthUserCtrl2, pppRyjMegaBirthModelFilterDes and 4
- *   more.
- * Functions: megabirth_model_filter_nop, pppRyjDrawMegaBirthUserCtrl, pppRyjDrawMegaBirthUserCtrl2,
- *   pppRyjMegaBirthModelFilterDes, megabirth_model_filter_set_matrix,
- *   megabirth_model_filter_update, pppRyjDrawMegaBirthModelFilter, pppRyjDrawMegaBirthUserCtrl3,
- *   func_0020c6c0, func_0020cd50 and 5 more.
- * Uses: megabirth_model_filter_can_emit, megabirth_user_ctrl2_draw_models,
- *   megabirth_user_ctrl2_draw_shapes, memset.
+ * System overview: the "MegaBirth" model particle emitter of the ryj particle programs.
+ * What it does in the game: an effect part that spawns model particles: each frame it moves them
+ *   (acceleration, velocity, position, scale), sets their matrices from rotation and scale, fades
+ *   them by distance and draws them; user control parts draw extra shapes.
+ * Main functions: the emitter set-up, megabirth_model_filter_update, set_matrix,
+ *   pppRyjDrawMegaBirthModelFilter, pppRyjMegaBirthModelFilterDes, pppRyjDrawMegaBirthUserCtrl (1 to
+ *   3).
+ * Globals: ppp_part_mng, ppp_stop, ppp_cur_pobj, ppp_camera_pos, ppp_camera_matrix,
+ *   ppp_proj_matrix.
+ * Connections: the rest of the ppp effect runtime.
  * Struct layouts: src/anon/unit_0020c580_structs.hpp.
  */
 // Linked unit 0x0020c580-0x0020d178 (one namespace per old matched source; class methods in their own namespace).

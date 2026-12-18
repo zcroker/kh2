@@ -1,12 +1,14 @@
 /*
- * System overview: YS file 0x1a8618-0x1abad8, part.
- * Classes: YS::MEMBER (7), YS::TREASURE_BOX (4), YS::MEMBER::TABLE (2).
- * Functions: YS::MEMBER::MEMBER, YS::MEMBER::PartToMemberPart, YS::MEMBER::TABLE::InitArea,
- *   YS::MEMBER::TABLE::InitArea_2, YS::MEMBER::find_index, YS::MEMBER::is_fix, YS::MEMBER::swap,
- *   YS::TREASURE_BOX::TREASURE_BOX, YS::TREASURE_BOX::_OVR_initialize, YS::TREASURE_BOX::open and
- *   17 more.
- * Uses: YS::STDOBJ, YS::MOTION, YS::AREAINFO, YS::CACHE_BUFF, YS::SACRIFICE, area_current,
- *   pair_flag_table_set_off.
+ * System overview: treasure chests (YS::TREASURE_BOX) and the party member list (YS::MEMBER).
+ * What it does in the game: a chest looks up its treasure table entry for the current area, knows
+ *   whether it was already opened and marks it opened; the member code reads the party members packed
+ *   in the save data, finds, swaps and moves members in the party order, tells whether a member is
+ *   fixed (cannot be swapped out) and maps body parts to member part groups.
+ * Main functions: YS::TREASURE_BOX constructors, set_opened, _OVR_initialize; YS::MEMBER::MEMBER,
+ *   find_index, swap, is_fix, PartToMemberPart, MEMBER_is_exist, party_move_member_to_last,
+ *   YS::MEMBER::TABLE::InitArea.
+ * Globals: area_current, sys_memt, sys_memt_part2 (the member tables).
+ * Connections: the save data and the standard object base.
  */
 // Linked unit 0x1a85b8-0x1a9110 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"

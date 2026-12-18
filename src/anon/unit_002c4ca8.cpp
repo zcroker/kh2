@@ -1,13 +1,12 @@
 /*
- * System overview: End of the worldmap landing file, up to the _GLOBAL__D_ stub 0x2c53a8. Holds the
- *   static init (three .bss vectors, .rodata 0x375574) as a plain function, the two empty atexit
- *   thunks of 0x2c3638's local statics and the I/D stubs.
- * Classes: dk::WM_LANDING (7).
- * Functions: dk::WM_LANDING::is_jump, dk::WM_LANDING::get_jump_flag, dk::WM_LANDING::isListType,
- *   dk::WM_LANDING::isEpisodeType, dk::WM_LANDING::create, dk::WM_LANDING::createSelectDeparture,
- *   dk::WM_LANDING::makeNumber, func_002c5190, func_002c5378, func_002c5380 and 1 more.
- * Uses: Tz::Select, dk::WM_LANDING, Tz::Layout, Tz::LightCur, Tz::LayMsg, dk_obj2d_heap,
- *   laybase_set_field48, menuitem_alloc_from_pool, obj_ctor_copy.
+ * System overview: the end of the world map landing menu (dk::WM_LANDING).
+ * What it does in the game: opens the landing menu once, builds the list of places to land in a
+ *   world and the "select departure" list, tells whether a landing point has its jump flag, and
+ *   splits numbers into digits for display.
+ * Main functions: dk::WM_LANDING::create, createSelectDeparture, get_jump_flag, is_jump,
+ *   makeNumber, the menu open function, the static init of the default vectors.
+ * Globals: dk_wm_landing_instance, tz_menu_priority.
+ * Connections: the start of the landing menu is in unit_002c2228.cpp.
  */
 // Linked unit 0x2c4ca8-0x2c53c8: end of the worldmap landing file, up to the _GLOBAL__D_ stub
 // 0x2c53a8. Holds the static init (three .bss vectors, .rodata 0x375574) as a plain function,

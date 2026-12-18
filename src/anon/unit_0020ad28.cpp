@@ -1,10 +1,13 @@
 /*
- * System overview: Probably standalone helpers: megabirth_filter_nop, pppRyjMegaBirthFilterDes,
- *   megabirth_model_filter_can_emit, megabirth_model_filter_rand_spread_s8 and 3 more.
- * Functions: megabirth_filter_nop, pppRyjMegaBirthFilterDes, megabirth_model_filter_can_emit,
- *   megabirth_model_filter_rand_spread_s8, megabirth_filter_set_matrix, pppRyjDrawMegaBirth,
- *   vu0_rand01_b, func_0020ad28, func_0020b300, func_0020b358.
- * Uses: vu0_rand01_b, megabirth_filter_can_emit, memset, pppFree.
+ * System overview: the "MegaBirth" particle emitter of the ryj particle programs (the sprite
+ *   version; the model version is in unit_0020c580.cpp).
+ * What it does in the game: an effect part that spawns many particles: the set-up allocates its
+ *   work and decides whether it may emit, each live particle gets a matrix (scale, optional Z
+ *   rotation, position in camera space) and is drawn, and the destructor frees its buffers.
+ * Main functions: the emitter set-up, megabirth_filter_set_matrix, pppRyjDrawMegaBirth,
+ *   pppRyjMegaBirthFilterDes, megabirth_model_filter_can_emit, megabirth_model_filter_rand_spread_s8.
+ * Globals: ppp_data_header, ppp_camera_pos, ppp_camera_matrix, ppp_proj_matrix, ppp_part_scale.
+ * Connections: the particle physics in unit_00203b48.c.
  * Struct layouts: src/anon/unit_0020ad28_structs.hpp.
  */
 // Linked unit 0x0020ad28-0x0020b4e8 (one namespace per old matched source; class methods in their own namespace).

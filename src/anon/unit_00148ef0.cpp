@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of dk::OctDrawFile.
- * Functions: dk::OctDrawFile::drawShadowModel.
- * Uses: dk::OctDrawFile, dk::Aabbox, kn::DrawParam, kn::ModelObj, aabbox_transform_vertices.
+ * System overview: the shadow models of a room (dk::OctDrawFile::drawShadowModel).
+ * What it does in the game: merges the boxes of the room's shadow models, culls the hidden ones and
+ *   draws the chosen shadow group.
+ * Main functions: dk::OctDrawFile::drawShadowModel and the static init of its settings.
+ * Connections: dk::Aabbox, kn::DrawParam, kn::ModelObj and aabbox_transform_vertices.
  */
 // Linked unit 0x00148ef0-0x001491a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

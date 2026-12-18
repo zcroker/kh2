@@ -1,9 +1,14 @@
 /*
- * System overview: Functions of dk::LEVELUP_INFO.
- * Functions: dk::LEVELUP_INFO::off, pointlight_set_attenuation, dk::LEVELUP_INFO::openChara,
- *   dk::LEVELUP_INFO::openSummon, dk::LEVELUP_INFO::pushRequest, levelup_info_push_ring_request,
- *   pointlight_calc_attenuation, pointlight_set_color_index, rgba_to_vec4_normalized.
- * Uses: YS::MESSAGE, dk::Obj2D, pointlight_src, ring16_push_matrices.
+ * System overview: the level-up info window (dk::LEVELUP_INFO) and point light colour and falloff
+ *   helpers.
+ * What it does in the game: when a character or a summon levels up, an entry with its messages and
+ *   values is queued in a ring buffer and shown in turn; the window can be turned off. The point
+ *   light helpers set a light's falloff and colour index.
+ * Main functions: dk::LEVELUP_INFO::openChara, openSummon, pushRequest, off,
+ *   levelup_info_push_ring_request, pointlight_set_attenuation, pointlight_calc_attenuation,
+ *   pointlight_set_color_index, rgba_to_vec4_normalized.
+ * Globals: dk_levelup_info_instance, pointlight_src.
+ * Connections: the point lights in unit_00153678.cpp.
  */
 // Linked unit 0x00153158-0x00153678 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

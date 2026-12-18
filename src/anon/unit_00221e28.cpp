@@ -1,9 +1,11 @@
 /*
- * System overview: Probably standalone helpers: KeThBP_Init, KeThBP_Quit, KeThCp_AddBp, KeThCp_Draw
- *   and 5 more.
- * Functions: KeThBP_Init, KeThBP_Quit, KeThCp_AddBp, KeThCp_Draw, KeThCp_Update, KeThCp_Init,
- *   pop_free_node, KeThResHd_Init, ke_thbp_list_quit_all.
- * Uses: KeThBP_Update, KeVu0CopyVecXYZ, KeThBP_Quit, list_set_flag_clear.
+ * System overview: set-up, update and drawing of the branching bolt effects (KeThBP and KeThCp).
+ * What it does in the game: an effect copy (KeThCp) owns a list of bolt parts (KeThBP) taken from a
+ *   resource free list; it updates them each frame, frees the dead ones and sends their draw list by
+ *   DMA.
+ * Main functions: KeThBP_Init, KeThBP_Quit, KeThCp_Init, KeThCp_AddBp, KeThCp_Update, KeThCp_Draw,
+ *   KeThResHd_Init, pop_free_node, ke_thbp_list_quit_all.
+ * Connections: KeThBP_Update (unit_00221348.c) and list_set_flag_clear.
  * Struct layouts: src/anon/unit_00221e28_structs.hpp.
  */
 // Linked unit 0x00221e28-0x002223f0 (one namespace per old matched source; class methods in their own namespace).

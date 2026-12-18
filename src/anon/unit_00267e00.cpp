@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of Tz::CmEquip.
- * Functions: Tz::CmEquip::SetupEquip.
- * Uses: Tz::CmEquip, Tz::SelHist, Tz::CMenuHelp, Tz::CmAbility, Tz::CmItem, camp_menu_list_sel,
- *   cmequip_pack_and_sort, cmequip_setup_yes_no_confirm, cmitem_setup_top.
+ * System overview: set-up of the camp menu Equipment page (Tz::CmEquip::SetupEquip).
+ * What it does in the game: builds and sorts the equipment list for the chosen member, closes the
+ *   old lists and sets up the help text and confirm prompt.
+ * Main functions: Tz::CmEquip::SetupEquip.
+ * Globals: camp_menu_list_sel.
+ * Connections: the page control in unit_00268b30.cpp; Tz::CmItem, Tz::CmAbility, Tz::CMenuHelp.
  */
 // Linked unit 0x00267e00-0x00268460 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

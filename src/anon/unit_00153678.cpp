@@ -1,10 +1,13 @@
 /*
- * System overview: Functions of dk::Layout.
- * Functions: pointlight_exit, dk::Layout::exit, dk::Layout::init, dk::Layout::create,
- *   dk::Layout::destroy, pointlight_apply_mask, pointlight_calc_color, pointlight_clear_flag_by_id,
- *   pointlight_init, pointlight_set_flag_by_id and 4 more.
- * Uses: Tz::Layout, YI::IMAGE_FREEZE, YI::LAYOUT, dk_layout_vtable, menu_alloc_caller,
- *   menu_set_allocator, pointlight_calc_attenuation.
+ * System overview: point lights of the map and the dk::Layout menu layout object.
+ * What it does in the game: point lights are read from the map data (position, attenuation, colour,
+ *   mask), can be switched on and off by id or mask, and tint a colour by the first light that
+ *   reaches a position; dk::Layout creates, opens and destroys a menu layout with its image freeze
+ *   and text data.
+ * Main functions: pointlight_init, pointlight_exit, pointlight_apply_mask,
+ *   pointlight_set_flag_by_id, pointlight_clear_flag_by_id, pointlight_calc_color; dk::Layout::init,
+ *   create, destroy, exit.
+ * Globals: pointlight_src, pointlight_count, pointlight_work, dk_layout_vtable, tz_layout_vtable.
  */
 // Linked unit 0x00153678-0x00153ea0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

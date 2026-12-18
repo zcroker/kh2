@@ -1,11 +1,12 @@
 /*
- * System overview: Functions of Tz::CmEquip, Tz::ItemInfo.
- * Functions: Tz::CmEquip::CtrlAbilityWarning, Tz::CmEquip::CtrlEquip, Tz::CmEquip::CurPos2FormType,
- *   Tz::CmEquip::SetEquipDefaultPos, Tz::CmEquip::SetupAbilityWarning,
- *   Tz::CmEquip::SetupTitleAbility, Tz::ItemInfo::GetEquipMax, cmequip_setup_yes_no_confirm,
- *   func_002691f8.
- * Uses: Tz::CmEquip, Tz::CmTop, Tz::SelHist, Tz::Select, YS::ITEM_TABLE, camp_menu_confirm_sel,
- *   camp_menu_lay, camp_menu_list_sel, camp_menu_scroll_bar.
+ * System overview: the Equipment page of the camp menu (Tz::CmEquip).
+ * What it does in the game: moves the cursor between party members and equipment rows, shows the
+ *   ability that the selected equipment grants, puts the cursor back on its default entry and handles
+ *   the warning window shown when an equip change would remove an ability.
+ * Main functions: Tz::CmEquip::CtrlEquip, SetupTitleAbility, SetEquipDefaultPos,
+ *   SetupAbilityWarning, CtrlAbilityWarning, CurPos2FormType, the top list control step.
+ * Globals: cm_equip_work, camp_menu_lay, camp_menu_list_sel, camp_menu_scroll_bar.
+ * Connections: Tz::CmTop, Tz::Select, Tz::SelHist and YS::ITEM_TABLE.
  */
 // Linked unit 0x00268b30-0x00269658 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

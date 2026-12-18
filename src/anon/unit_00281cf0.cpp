@@ -1,10 +1,12 @@
 /*
- * System overview: Functions of Tz::ItemInfo, Tz::ItemPicDraw.
- * Functions: Tz::ItemInfo::GetItemTypeMask, Tz::ItemInfo::ItemInfo, Tz::ItemPicDraw::ChkLoadEntry,
- *   bit_test_idx, item_info_dtor, item_info_clear_table, Tz::ItemInfo::SetItemInfo,
- *   Tz::ItemInfo::GetInfoMax, Tz::ItemInfo::SetPartyInfo, Tz::ItemInfo::GetInfo and 10 more.
- * Uses: Tz::ItemInfo, Tz::ItemPicDraw, Tz::UnitLoad, memset, bit_test_idx,
- *   dk_vsync_func_frame_time, dpcmp.
+ * System overview: item info lists and item pictures in menus (Tz::ItemInfo, Tz::ItemPicDraw).
+ * What it does in the game: builds the list of owned items of a category for a menu (skipping
+ *   hidden ones), tells which equipment kinds a member can use, and loads and shows the picture of
+ *   the selected item after a short delay (15 frames) along with its help message.
+ * Main functions: Tz::ItemInfo constructors, GetItemTypeMask, SetItemInfo,
+ *   iteminfo_build_item_list, Tz::ItemPicDraw::ChkLoadEntry, helpmess_set.
+ * Globals: itempicdraw_load_wait.
+ * Connections: Tz::UnitLoad (file loading) and the item tables.
  */
 // Linked unit 0x00281cf0-0x002823b0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

@@ -1,10 +1,12 @@
 /*
- * System overview: Probably standalone helpers: ssl_se_stop, ssl_bgm_fade, ssl_bgm_stop,
- *   ssl_bgm_cmd18 and 30 more.
- * Functions: ssl_se_stop, ssl_bgm_fade, ssl_bgm_stop, ssl_bgm_cmd18, ssl_voice_play,
- *   ssl_voice_stop, ssl_voice_pending_count, return_zero_4args, ssl_bgm_play,
- *   ssl_bgm_play_pending_count and 26 more.
- * Uses: printf, ssl_cmd_slots, ssl_send_command.
+ * System overview: sound command wrappers (the ssl_* functions).
+ * What it does in the game: the game queues sound requests in a command table that is sent to the
+ *   sound driver; these wrappers queue playing and stopping sound effects, BGM (play, fade, stop) and
+ *   voices, and count the pending commands of each kind so callers can wait for them.
+ * Main functions: ssl_se_play_ex, ssl_se_stop, ssl_bgm_play, ssl_bgm_fade, ssl_bgm_stop,
+ *   ssl_voice_play, ssl_voice_stop, ssl_cmd29_play and the *_pending_count functions.
+ * Globals: ssl_cmd_slots (the queued commands).
+ * Connections: ssl_send_command and the sound driver on the IOP.
  */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"

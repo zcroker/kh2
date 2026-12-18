@@ -1,8 +1,11 @@
 /*
- * System overview: W4025 (2026-12-06) best for 00221348 KeThBP_Update: 1 diff line vs retail (an
- *   extra .p2align 3 nop before the "src = src->next" block, 0x2218dc). Built on w4009 (see
- *   00221348_best_w4009.c for its header and change list).
- * Functions: KeThBP_Update.
+ * System overview: the update of a branching bolt effect (KeThBP_Update), probably for thunder or
+ *   lightning beams.
+ * What it does in the game: each frame ages and moves the nodes of the effect, grows new branches
+ *   and frees the nodes that have died.
+ * Main functions: KeThBP_Update.
+ * Connections: the KeThBP and KeThCp set-up and draw code in unit_00221e28.cpp. The build is one
+ *   alignment nop away from the original (see the best-version notes next to this file).
  */
 /* w4025 (2026-12-06) best for 00221348 KeThBP_Update: 1 diff line vs retail (an extra .p2align 3 nop before the
    "src = src->next" block, 0x2218dc). Built on w4009 (see 00221348_best_w4009.c for its header and change list).

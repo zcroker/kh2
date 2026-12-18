@@ -1,14 +1,12 @@
 /*
- * System overview: Ts::ACTION_SKATEBOARD and its states (skate, trick, jump, land, rail grind, path
- *   follow), 0x2eaf38-0x2ecd98. Linked unit. The globals (0x363540.., 0x1e2c050..) stay retail
- *   data.
- * Classes: Ts::ACTION_SKATEBOARDRIDEEDGE (4), Ts::ACTION_SKATEBOARDEDGE (3).
- * Functions: Ts::ACTION_SKATEBOARDEDGE::Jump, Ts::ACTION_SKATEBOARDEDGE::control,
- *   Ts::ACTION_SKATEBOARDEDGE::party_jump, Ts::ACTION_SKATEBOARDRIDEEDGE::get_move_offset,
- *   Ts::ACTION_SKATEBOARDRIDEEDGE::jump, Ts::ACTION_SKATEBOARDRIDEEDGE::start,
- *   Ts::ACTION_SKATEBOARDRIDEEDGE::update, path_2ecaa0, path_2ecac8, path_2ecae0 and 4 more.
- * Uses: YS::OBJ, Ti::Path, Ts, Ts::ACTION_SKATEBOARDRIDEEDGE, Ts::ACTION_SKATEBOARDEDGE,
- *   skateboard_jump_toward, dk_vsync_func_frame_time, dpcmp, dpmul.
+ * System overview: the skateboard rail and edge states (Ts::ACTION_SKATEBOARDEDGE and
+ *   Ts::ACTION_SKATEBOARDRIDEEDGE), the end of the skateboard action code.
+ * What it does in the game: when Sora rides the skateboard (probably in Twilight Town) he can grind
+ *   along an edge or rail, follow its path, jump off it, and party members jump along.
+ * Main functions: Ts::ACTION_SKATEBOARDEDGE::Start, control, Jump, party_jump;
+ *   Ts::ACTION_SKATEBOARDRIDEEDGE::start, control, update, calc_movement, get_move_offset, jump.
+ * Connections: the rest of Ts::ACTION_SKATEBOARD; the globals stay retail data and the three angle
+ *   constants are set by the static initialiser.
  */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"

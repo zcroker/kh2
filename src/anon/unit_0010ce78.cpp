@@ -1,11 +1,12 @@
 /*
- * System overview: Functions of kn::Friend.
- * Functions: kn::Friend::searchEnemy_free, kn::Friend::checkLostTarget_far,
- *   kn::Friend::checkLostTarget_near, kn::Friend::checkLostTarget_together,
- *   kn_friend_check_lost_target, func_0010cdd8, func_0010d178, func_0010d180, func_0010d468,
- *   func_0010d570 and 2 more.
- * Uses: YS::TARGET, kn::FriendPersonality, kn::Friend, YS::COLLISION, YS::OBJ, check_2924_lt14,
- *   kn_friend_can_attack_target, kn_friend_party_chara.
+ * System overview: ally target choice and target loss checks (kn::Friend).
+ * What it does in the game: an AI party member picks an enemy to attack within its search range
+ *   (near the player, or the leader's target), and gives up its target when it is too far, too far
+ *   from Sora, no longer the leader's target or already being attacked by another member.
+ * Main functions: kn::Friend::searchEnemy_free, checkLostTarget_far, checkLostTarget_near,
+ *   checkLostTarget_together, kn_friend_check_lost_target and the target pick functions.
+ * Globals: kn_friend_party_chara, friend_leader_target.
+ * Connections: kn::FriendPersonality (search range and stay distance).
  */
 // Linked unit 0x0010cdd8-0x0010d900 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

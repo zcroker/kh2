@@ -1,9 +1,11 @@
 /*
- * System overview: Functions of Tz::JmPuzzle.
- * Functions: Tz::JmPuzzle::Control, Tz::JmPuzzle::CtrlTop, Tz::JmPuzzle::Exit,
- *   Tz::JmPuzzle::SetupTop, Tz::JmPuzzle::FadeOutAll, jmpuzzle_leave_on_puzzle_mode.
- * Uses: Tz::JmPuzzle, Tz::Jiminy, Tz::Select, Tz::SelHist, Tz::JmTreasure, dk_obj2d_vtable,
- *   dk_sprite_vtable, global_zero_4dwords, jiminy_item_image.
+ * System overview: the puzzle page of Jiminy's Journal (Tz::JmPuzzle), control part.
+ * What it does in the game: sets up the puzzle list page, runs the control function of the current
+ *   mode (top, select, game, tutorial) each frame, moves the list cursor, opens a puzzle or goes
+ *   back, and destroys the page on exit.
+ * Main functions: Tz::JmPuzzle::SetupTop, Control, CtrlTop, Exit, jmpuzzle_leave_on_puzzle_mode.
+ * Globals: jm_puzzle_work, jm_puzzle_cursor, jm_puzzle_image_info, jiminy_item_image.
+ * Connections: Tz::Jiminy, Tz::JmTreasure, Tz::Select and the other JmPuzzle units.
  */
 // Linked unit 0x002aeba0-0x002af418 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

@@ -1,10 +1,12 @@
 /*
- * System overview: Probably standalone helpers: KeVu0CopyVecXYZ, KeVu0ItrsBallLine, KeVu0RndI,
- *   KeVu0SubVecXYZ and 12 more.
- * Functions: KeVu0CopyVecXYZ, KeVu0ItrsBallLine, KeVu0RndI, KeVu0SubVecXYZ, vec4_sub_length,
- *   mat4_transform_vec, vec2_add_round_pack, vec2_dst_add, vec2_dst_sub, vec2_ftoi_round_pack and
- *   14 more.
- * Uses: sceVu0SubVector.
+ * System overview: small VU0 vector maths helpers (KeVu0* and vec*).
+ * What it does in the game: used by the effect code: copies, adds, subtracts and scales vectors, 2D
+ *   lengths and maxima, a ray-sphere hit test, matrix transforms and a perspective divide to the GS
+ *   fixed-point screen format, plus a free index list builder.
+ * Main functions: KeVu0CopyVecXYZ, KeVu0SubVecXYZ, KeVu0ItrsBallLine, KeVu0RndI,
+ *   mat4_transform_vec, vec2_length and the other vec helpers.
+ * Connections: the ppp effect programs. One helper stores the wrong register (a bug in the original
+ *   game).
  */
 // Linked unit 0x00222548-0x00222aa8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

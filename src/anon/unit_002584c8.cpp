@@ -1,9 +1,12 @@
 /*
- * System overview: Functions of Tz::Pause.
- * Functions: Tz::Pause::PauseThread, func_002582f8, func_00258468, func_002585a0, func_00258630,
- *   func_002586e0.
- * Uses: MENU, Tz::Layout, TASK_MANAGER, Tz::CampMenu, Tz::Pause, getMenuMode,
- *   pause_run_end_fade_callback, campmenu_find_entry, dk_obj2d_vtable.
+ * System overview: the pause key and the pause menu thread (Tz::Pause).
+ * What it does in the game: on a pause key press (unless the world map is up or a load is busy)
+ *   opens the camp menu or the pause screen, runs the pause thread with its lead message, creates the
+ *   pause background and waits for the pause task before leaving.
+ * Main functions: Tz::Pause::PauseThread, the camp menu open function, the pause key handler and
+ *   the exit step.
+ * Globals: tz_pause_next_menu_id, pause_layout, pause_bg_sprite, pause_fade_sprite.
+ * Connections: Tz::CampMenu, Tz::Layout and TASK_MANAGER.
  */
 // Linked unit 0x002582f8-0x002588e8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

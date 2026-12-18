@@ -1,11 +1,13 @@
 /*
- * System overview: (ray/box triangle query; whole asm -> C 2026-11-19).
- * Classes: dk::ObjOcc (9), dk::OctCollFile (1).
- * Functions: clear_3words, dk::ObjOcc::collisionDown, dk::ObjOcc::collisionSphere,
- *   dk::ObjOcc::create, dk::ObjOcc::destroy, dk::ObjOcc::disableWall, dk::ObjOcc::exit,
- *   dk::ObjOcc::init, dk::ObjOcc::setMatrix, dk::ObjOcc::setup and 3 more.
- * Uses: dk::OctCollFile, Tz, dk::Aabbox, dk::ObjOcc, zero_one_word, operator delete,
- *   aabbox_quantize, dk_obj_occ_list.
+ * System overview: collision of moving map objects (dk::ObjOcc) and ledge finding.
+ * What it does in the game: map objects such as moving platforms get their own octree collision
+ *   from a pool of 64; they can be moved by matrix, have walls turned off, be tested against spheres
+ *   (with a push direction) and cast down to find the floor below an object; getDanglePoint finds a
+ *   ledge an object can hang from.
+ * Main functions: dk::ObjOcc::init, exit, create, setup, destroy, setMatrix, disableWall,
+ *   collisionSphere, collisionDown; dk::OctCollFile::getDanglePoint.
+ * Globals: dk_obj_occ_list.
+ * Connections: dk::OctCollFile (map collision, unit_00164578.cpp).
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
