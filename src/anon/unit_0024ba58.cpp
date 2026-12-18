@@ -487,6 +487,7 @@ extern u32 hbte_top_sel asm("hbte_top_sel");
 void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
+// Restores the saved cursor position of a list from the save stack, if one was pushed.
 /*TARGET 0024c650*/
 void hbte_pop_cursor_pos() asm("_Z19hbte_pop_cursor_posv");
 void hbte_pop_cursor_pos() {

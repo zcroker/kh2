@@ -88,6 +88,7 @@ void pointlight_init(InHdr1941* h, void* p, Al1941* al) {
 namespace n001537f8 {
 extern u32 D_0034a78c asm("D_0034a78c");
 extern u32 pointlight_work asm("pointlight_work");
+// Ends the point light work if it exists.
 /*TARGET 001537f8*/
 void pointlight_exit() asm("_Z15pointlight_exitv");
 void pointlight_exit() {
@@ -129,6 +130,7 @@ namespace n001538d8 {
 extern u8* pointlight_work asm("pointlight_work");
 extern s32 pointlight_count asm("pointlight_count");
 extern u8* pointlight_src asm("pointlight_src");
+// Turns on point lights with a given id.
 /*TARGET 001538d8*/
 void pointlight_set_flag_by_id(u8 id) asm("pointlight_set_flag_by_id");
 void pointlight_set_flag_by_id(u8 id)

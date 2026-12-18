@@ -404,6 +404,7 @@ void func_00194610(u32 a0, f32 a1) {
 
 // ---- 00194648 from src/yasui/libys/obj.cpp
 namespace YS {
+// Attaches an object to a camera matrix.
 void OBJ::attach_camera(kn::FMatrix* camera) {
     YsPartyObj* o = YS_PARTY(this);
     u32 v0 = o->flags_10c;

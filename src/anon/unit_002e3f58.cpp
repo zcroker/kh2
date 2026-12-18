@@ -300,6 +300,7 @@ void func_002e44b8(void* self) {}
 
 // 002e44c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002e44c0 {
+// Scales all four parts of a vector.
 /*TARGET 002e44c0*/
 u32 vec4_scale(u32 vec, f32 scale) asm("_Z10vec4_scalejf");
 u32 vec4_scale(u32 vec, f32 scale) {  // vec4_scale
@@ -376,6 +377,7 @@ namespace n002e46d0 {
 // Quaternion product o = a * b.
 struct Qt { f32 x, y, z, w; };
 void obj_init_floats_b(Qt*, Qt*, Qt*) asm("obj_init_floats_b");
+// Multiplies two quaternions.
 /*TARGET 002e46d0*/
 Qt* quat_mul(Qt* o, Qt* a, Qt* b) asm("quat_mul");
 Qt* quat_mul(Qt* o, Qt* a, Qt* b) {
@@ -742,6 +744,7 @@ f32 fabsf(f32 x) asm("fabsf");
 // --------------------
 struct O2e50f8 { u8 pad[4]; f32 w; u8 pad8[0x1148]; f32 tbl[22]; };
 f32 Ti__Cord__get_vertical_pos(O2e50f8*, f32) asm("Ti__Cord__get_vertical_pos");
+// Returns the height of the cord at a point, lower toward the middle.
 /*TARGET 002e50f8*/
 f32 Ti__Cord__init(O2e50f8* o, f32 a, f32 b) asm("Ti__Cord__init");
 f32 Ti__Cord__init(O2e50f8* o, f32 a, f32 b)

@@ -128,6 +128,7 @@ void sys_table_set_trsr(TBOX_FILE* f) {
     s_tbox = f;
 }
 
+// Finds a treasure box by world, room and number.
 TBOX* YS__TREASURE__TABLE__Get(u32 world, u32 room, u32 no) {
     s32 i;
     TBOX* e = s_tbox->e;

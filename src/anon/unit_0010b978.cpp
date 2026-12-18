@@ -572,6 +572,7 @@ namespace n0010cbc8 {
 void YS_TARGET_set_obj(void* t, void* o, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 void* YS_ITEM_GetCommandElem(s32) asm("_ZN2YS4ITEM14GetCommandElemEi");
 void YS__PARTY__exec_item(void*, void*, void*, s32) asm("YS__PARTY__exec_item");
+// Gives an ally an item command to use on an object, targeting that object.
 /*TARGET 0010cbc8*/
 void kn__Friend__setCommandItem(u8* p, s32 item, void* obj, s32 d) asm("kn__Friend__setCommandItem");
 void kn__Friend__setCommandItem(u8* p, s32 item, void* obj, s32 d) {

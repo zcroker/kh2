@@ -137,6 +137,7 @@ void YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 u32 func_001c0e60(...) asm("func_001c0e60");
 u32 func_0016bd60(...) asm("func_0016bd60");
 u32 func_001c0cd8(...) asm("func_001c0cd8");
+// Starts Sora's death action and motion when allowed.
 void YS__SORA__set_dead_action(u8* a0) asm("_Z25YS__SORA__set_dead_actionPh");
 void YS__SORA__set_dead_action(u8* a0) {
     u8* s0 = a0;

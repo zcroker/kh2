@@ -99,6 +99,7 @@ extern "C++" const u16 R_0036e3a8[4] asm("D_0036e3a8") __attribute__((aligned(8)
 
 // ---- 001d1678 from src/anon/batch_w2.cpp
 namespace n001d1678 {
+// Mission display init: stores the signal parameter and clears the gauge values.
 void YS__MISSION2D__init(s32* p, s32 signalParam) asm("YS__MISSION2D__init");
 void YS__MISSION2D__init(s32* p, s32 signalParam) {
     Mission2D* m = (Mission2D*)p;
@@ -380,6 +381,7 @@ u32 func_001d19e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 001d1a18 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001d1a18 {
 u32 YS__MISSION2D__set_param(u32, u32, u32, u32) asm("_Z24YS__MISSION2D__set_paramjjjj");
+// Sets the parameters of a mission counter display.
 u32 YS__MISSION_COUNT__set_param(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__MISSION_COUNT__set_paramjjjj");
 u32 YS__MISSION_COUNT__set_param(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u, r17 = 0u;
@@ -774,6 +776,7 @@ void obj_ctor_3525c8(u8* p) {
 namespace n001d2020 {
 u32 func_001d2210(u32, u32, u32, u32) asm("_Z13func_001d2210jjjj");
 extern u8 ys_combocounter_vtable asm("ys_combocounter_vtable");
+// Combo counter destructor body: puts back its vtable and frees it.
 u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__COMBOCOUNTER__dtor_basejjjj");
 u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -789,6 +792,7 @@ u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d2048 {
 u32 func_001d2210(u32, u32, u32, u32) asm("_Z13func_001d2210jjjj");
 extern u8 ys_combocounter_vtable asm("ys_combocounter_vtable");
+// Combo counter destructor body: puts back its vtable and frees it.
 u32 YS__COMBOCOUNTER__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__COMBOCOUNTER__dtorjjjj");
 u32 YS__COMBOCOUNTER__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -944,6 +948,7 @@ void u_call4_001d2210(u32 mission, u32, u32, u32) {
 namespace n001d2248 {
 struct M2D { u8 pad[0x1c]; s32 m1c; u8 pad2[0x18]; s32 m38; };
 void check_warning(M2D* self, s32 v) asm("_ZN2YS9MISSION2D13check_warningEi");
+// Records a new peak value of a mission gauge and updates its warning.
 void YS__MISSION2D__update_peak(M2D* o, s32 v) asm("YS__MISSION2D__update_peak");
 void YS__MISSION2D__update_peak(M2D* o, s32 v)
 {

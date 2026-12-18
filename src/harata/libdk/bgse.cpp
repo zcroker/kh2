@@ -198,6 +198,7 @@ void dk__BGSE__resetBankIds(void) {
     dk_bgse_loaded_info.f4 = -1;
 }
 
+// Clears the loaded background sound info for a field.
 void dk__BGSE__fieldInit(void) {
     dk_bgse_loaded_info.r[5] = -1;
     dk_bgse_loaded_info.r[4] = -1;

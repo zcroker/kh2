@@ -100,6 +100,7 @@ u32 func_002337d8(u32 c, u32 m, f32 k) {
 
 // 00233868 (was gap)
 namespace n00233868 {
+// Scales the alpha of an RGBA colour by k/128, clamped to 255.
 u32 func_00233868(u32 c, u32 k) asm("func_00233868");
 u32 func_00233868(u32 c, u32 k) {
     if (k != 128) {
@@ -117,6 +118,7 @@ namespace n002338a8 {
 
 // Scales the alpha byte of an RGBA colour, clamped to 255.
 struct C23 { u8 r, g, b, a; };
+// Scales the alpha of an RGBA colour, clamped to 255.
 /*TARGET 002338a8*/
 u32 rgba_scale_alpha(C23 c, f32 s) asm("rgba_scale_alpha");
 u32 rgba_scale_alpha(C23 c, f32 s) {

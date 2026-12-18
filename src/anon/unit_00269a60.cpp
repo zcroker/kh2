@@ -290,6 +290,7 @@ extern void* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern void* camp_menu_list_sel asm("camp_menu_list_sel");
 s32 func_0028be58(void*) asm("func_0028be58");
 s32 func_0028acc8(void*) asm("func_0028acc8");
+// Returns whether any part of the equipment list still exists.
 /*TARGET 00269f58*/
 s32 Tz__CmEquip__isExistList(void) asm("Tz__CmEquip__isExistList");
 s32 Tz__CmEquip__isExistList(void) {

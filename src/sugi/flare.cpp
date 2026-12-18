@@ -242,6 +242,7 @@ u32 FLARE::IsEmpty() {
 
 extern "C" {
 
+// Takes a flare object from the free pool and constructs it.
 FLARE_OBJ* Ts__FLARE__Alloc(void) {
     D_01e2bfa4++;
     FLARE_POOL* p = flare_pool;

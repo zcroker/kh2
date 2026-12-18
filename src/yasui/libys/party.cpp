@@ -442,6 +442,7 @@ void YS__OBJ__stop_end(void*, u32) asm("YS__OBJ__stop_end");
 void YS__OBJ__set_wish_dir(void*, void*) asm("YS__OBJ__set_wish_dir");  // obj_set_float1644_from_pair
 void YS__STDOBJ___OVR_post_exec(void*) asm("YS__STDOBJ___OVR_post_exec");
 
+// Party member post-update: when visible, keeps attached parts at its position.
 void YS__PARTY___OVR_post_exec(void** o) {
     u32 t[4] __attribute__((aligned(16)));
     if ((*(s32 (**)(void*))(*(u8**)o + 132))(o)) {
@@ -701,6 +702,7 @@ typedef void (*VFn3)(void*, u32, u32);
 typedef u32 (*AllocFn)(void*, u32, s32);
 s32 func_0019c5d0(void*) asm("func_0019c5d0");
 
+// Returns whether a party member is holding a weapon.
 s32 YS__PARTY__have_weapon(u8* o) {
     void** p = (void**)YS_PARTY(o)->field_af8;
     for (s32 i = 0; i < 2; i++) {
@@ -1017,6 +1019,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
+// Counts down a party member's invincibility (star) time.
 void YS__PARTY__update_star(u32 party) {
     f32 starTime = YS_PARTY(party)->star_time;
     if (0.0f < starTime) {
@@ -1126,6 +1129,7 @@ u32 func_0016a070(void*) asm("func_0016a070");
 s32 voice_table_pick(u32, u32, u32, u32*) asm("voice_table_pick");
 void YS__STDOBJ___OVR_voice(void*, s32, u32) asm("YS__STDOBJ___OVR_voice");
 
+// Party member voice: plays a voice line, choosing by its state.
 void YS__PARTY___OVR_voice(u8* p, u32 voiceId, u32 voiceArg) {
     if (YS_PARTY(p)->voice == 0) return;
     u32 s2;
@@ -1559,6 +1563,7 @@ typedef void (*VFn3)(void*, u32, u32);
 typedef u32 (*AllocFn)(void*, u32, s32);
 void YS__PARTY__hide_hilt(void*) asm("YS__PARTY__hide_hilt");
 
+// Party member puts its weapons away and hides the weapon hilt.
 void YS__PARTY__leave_weapon(u8* o) {
     void** p = (void**)YS_PARTY(o)->field_af8;
     for (s32 i = 0; i < 2; i++) {

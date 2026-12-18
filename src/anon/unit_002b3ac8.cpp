@@ -768,6 +768,8 @@ void Tz__CmSLBase__SetWarningMess(s32, s32) asm("Tz__CmSLBase__SetWarningMess");
 void Tz__SelHist__Create(s32, u32, s32) asm("Tz__SelHist__Create");
 void func_00287d20(s32) asm("func_00287d20");
 void func_00234570(s32, s32) asm("func_00234570");
+// Camp list screen: shows a warning window for the selected slot and its selection
+// history.
 /*TARGET 002b4c10*/
 void Tz__CmSLBase__SetupSlotCheck(void) asm("Tz__CmSLBase__SetupSlotCheck");
 void Tz__CmSLBase__SetupSlotCheck(void) {
@@ -1502,6 +1504,7 @@ u32 Tz__CmSLBase__SetListMess(void) {
 namespace n002b5a20 {
 u32 cmsl_any_obj_exists(...) asm("cmsl_any_obj_exists");
 u32 Tz__CmSLBase__SetListMess(...) asm("Tz__CmSLBase__SetListMess");
+// Returns whether any part of the camp list screen still exists.
 /*TARGET 002b5a20*/
 u32 func_002b5a20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002b5a20jjjjjjjj");
 u32 func_002b5a20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

@@ -175,6 +175,7 @@ void dk__Glow__create(void) {
     ((void (*)(void*))o[0])(new_var2);
 }
 
+// Creates the second active panel.
 void Panel_createSecondActive(void) {
     void** heap = D_0034b278;
     void** o = (void**)((void* (*)(void*, u32, void*))(*(void***)heap)[0])(heap, 4928, __builtin_return_address(0));

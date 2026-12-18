@@ -317,6 +317,7 @@ s32 func_0028acc8(s32) asm("func_0028acc8");
 void func_0028abe0(s32) asm("func_0028abe0");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
+// Closes the ability list, its scroll bar and its other parts.
 /*TARGET 0027acf8*/
 void Tz__CmAbility__LeaveAbilityList(void) asm("Tz__CmAbility__LeaveAbilityList");
 void Tz__CmAbility__LeaveAbilityList(void) {
@@ -946,6 +947,7 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
 namespace n0027bba0 {
 extern u32 cm_ability_work asm("cm_ability_work");
 u32 YS__ITEM_TABLE__Get(...) asm("YS__ITEM_TABLE__Get");
+// Returns the item table entry of ability list row n, or 0 when the row is empty.
 /*TARGET 0027bba0*/
 u32 cmability_get_item_entry(u32 a0) asm("_Z24cmability_get_item_entryj");
 u32 cmability_get_item_entry(u32 a0) {
@@ -1168,6 +1170,7 @@ extern u8* cm_ability_work asm("cm_ability_work");
 struct H27c { u16 v : 15; u16 flag : 1; };
 struct W27c { u8 pad[4]; H27c h; };
 struct E27d { u8 pad[14]; u8 b14; s8 b15; };
+// Turns an ability on or off for the selected party member.
 /*TARGET 0027c118*/
 void Tz__CmAbility__SetEquip(s32 i, u8 f) asm("Tz__CmAbility__SetEquip");
 void Tz__CmAbility__SetEquip(s32 i, u8 f) {

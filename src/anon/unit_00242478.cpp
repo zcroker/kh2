@@ -142,6 +142,7 @@ void Tz__MenuSound__SetCommonSE(u32 a0) {
 // 00242618 (was src/tozawa/menu_sound.cpp)
 namespace Tz { // method 00242618
 extern void SOUND_systemSePlay(s32, s32) asm("_ZN5SOUND12systemSePlayEii");
+// Plays a menu sound effect when asked and returns its id.
 /*TARGET 00242618*/
 u32 MenuSound::PlaySE(s32 se, bool play) {
     u32 s0 = (u32)play & 0xFFu;
@@ -209,6 +210,8 @@ s32 func_00197920(void) asm("func_00197920");
 void SOUND__pushState10(s32) asm("SOUND__pushState10");
 s32 func_002ef7b8(void) asm("func_002ef7b8");
 void Tz__MenuSound__SetPauseImpl(void) asm("Tz__MenuSound__SetPauseImpl");
+// Pauses the menu sound state; a negative argument picks the state from the current
+// mode.
 /*TARGET 00242740*/
 void Tz__MenuSound__SetPause(s32 a) asm("Tz__MenuSound__SetPause");
 void Tz__MenuSound__SetPause(s32 a)
@@ -401,6 +404,7 @@ void Tz__Config__SetVibration(u8 on) {
 // 00242a68 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n00242a68 {
 u32 func_001058e8(u32, u32, u32, u32) asm("_Z13func_001058e8jjjj");
+// Returns the sound mode setting from the config.
 /*TARGET 00242a68*/
 u32 config_get_sound_mode(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21config_get_sound_modejjjj");
 u32 config_get_sound_mode(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -458,6 +462,7 @@ void Tz__Config__SetNaviMode(u8 a) {
 // 00242b58 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242b58
 u32 getSaveRam() asm("_Z10getSaveRamv");
+// Returns whether the camera is set to auto in the config.
 /*TARGET 00242b58*/
 u32 Config::isCameraAuto() {
     u32 saveRam = getSaveRam();
@@ -515,6 +520,7 @@ void Tz__Config__SetRightStickCamera(u8 a) {
 // 00242c70 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242c70
 u32 getSaveRam() asm("_Z10getSaveRamv");
+// Returns whether the command style config is set to the KH2 style.
 /*TARGET 00242c70*/
 u32 Config::isCommandKH2() {
     u32 saveRam = getSaveRam();
@@ -541,6 +547,7 @@ void Tz__Config__SetCommandKH2(u8 on) {
 // 00242ce8 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n00242ce8 {
 u32 func_001058e8(u32, u32, u32, u32) asm("_Z13func_001058e8jjjj");
+// Returns whether the horizontal camera is set to inverted in the config.
 /*TARGET 00242ce8*/
 u32 Tz__Config__isCameraHRev(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24Tz__Config__isCameraHRevjjjj");
 u32 Tz__Config__isCameraHRev(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -572,6 +579,7 @@ void Tz__Config__SetCameraHRev(u8 on) {
 // 00242d58 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n00242d58 {
 u32 func_001058e8(u32, u32, u32, u32) asm("_Z13func_001058e8jjjj");
+// Returns whether the vertical camera is set to inverted in the config.
 /*TARGET 00242d58*/
 u32 Tz__Config__isCameraVRev(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24Tz__Config__isCameraVRevjjjj");
 u32 Tz__Config__isCameraVRev(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -600,6 +608,7 @@ void Tz__Config__SetCameraVRev(u8 f) {
 // 00242dc8 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n00242dc8 {
 u32 func_001058e8(u32, u32, u32, u32) asm("_Z13func_001058e8jjjj");
+// Returns the summon effect setting from the config.
 /*TARGET 00242dc8*/
 u32 Tz__Config__GetSummonEffect(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27Tz__Config__GetSummonEffectjjjj");
 u32 Tz__Config__GetSummonEffect(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -763,6 +772,7 @@ u32 Tz__SubMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Tz__SubMe
 // 0022b9e0: moved to src/sasa/musical_2d.cpp (linked unit)
 
 extern u32 tz_menu_priority asm("tz_menu_priority");
+// Sets the starting draw priorities of the sub menus.
 u32 Tz__SubMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u;
     r14 = (u32)((s32)0u + (30012));
@@ -808,6 +818,8 @@ s32 MENU__isPauseMenu(u32) asm("MENU__isPauseMenu");
 u8* submenu_find_entry_by_id(u32) asm("submenu_find_entry_by_id");
 void menu_set_request_id(s16) asm("menu_set_request_id");
 void func_00253538(s16) asm("func_00253538");
+// Requests a sub menu by id, as a pause menu request when paused or directly otherwise;
+// only while an area runs.
 /*TARGET 00243020*/
 void submenu_request_menu_by_id(u32 a0) asm("submenu_request_menu_by_id");
 void submenu_request_menu_by_id(u32 a0) {
@@ -1823,6 +1835,7 @@ extern u32 heft_top_sel asm("heft_top_sel");
 void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
+// Restores the saved list cursor position from the save stack, if one was pushed.
 /*TARGET 002449c0*/
 void heft_pop_cursor() asm("_Z15heft_pop_cursorv");
 void heft_pop_cursor() {
@@ -2926,6 +2939,7 @@ extern u32 heco_top_sel asm("heco_top_sel");
 void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
+// Restores the saved list cursor position from the save stack, if one was pushed.
 /*TARGET 002467f0*/
 void heco_pop_cursor_pos() asm("_Z19heco_pop_cursor_posv");
 void heco_pop_cursor_pos() {

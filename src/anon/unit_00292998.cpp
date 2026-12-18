@@ -75,6 +75,7 @@ namespace n00292af0 {
 extern s16 unit_load_queue_count asm("unit_load_queue_count");
 struct E4 { u16 id; u16 x; };
 extern E4* unit_load_queue asm("unit_load_queue");
+// Returns whether a unit with an id is in the load queue.
 s32 unitload_has_id(s32 id) asm("unitload_has_id");
 s32 unitload_has_id(s32 id)
 {

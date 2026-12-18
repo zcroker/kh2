@@ -257,6 +257,7 @@ void sys_table_set_atkp(u32 atkp, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0019fe90 from src/anon/auto80_199_queue.cpp
 namespace n0019fe90 {
+// Looks up a 48-byte entry by two byte keys.
 u32 func_0019fe90(u32 a0, u32 a1, u32, u32, u32, u32, u32, u32) asm("_Z13func_0019fe90jjjjjjjj");
 u32 func_0019fe90(u32 a0, u32 a1, u32, u32, u32, u32, u32, u32) {
     u32* base = *(u32**)(&D_01c60000[0x2fb4]);
@@ -309,6 +310,7 @@ u8* YS__ATTACKPARAM__get_combo_param(u8* a0, s32 a1, u32, u32, u32, u32, u32, u3
 
 // ---- 0019ff78 from src/anon/tiny_leaf_more.cpp
 namespace n0019ff78 {
+// Returns the reflect action of an attack parameter entry.
 u32 YS__ATTACKPARAM__get_reflect_act(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32YS__ATTACKPARAM__get_reflect_actjjjj");
 u32 YS__ATTACKPARAM__get_reflect_act(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
@@ -657,6 +659,7 @@ void trap_mission_start_combo_counter(BD_VALUE* bd) {
 // ---- 001a0558 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001a0558 {
 u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32) asm("_Z31YS__MISSION__GetMaxComboCounterjjjj");
+// Returns the highest combo count.
 u32 func_001a0558(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a0558jjjj");
 u32 func_001a0558(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -671,6 +674,7 @@ u32 func_001a0558(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001a0588 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001a0588 {
 u32 YS__MISSION__GetComboCounter(u32, u32, u32, u32) asm("_Z28YS__MISSION__GetComboCounterjjjj");
+// Returns the current combo count.
 u32 func_001a0588(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a0588jjjj");
 u32 func_001a0588(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -915,6 +919,7 @@ namespace n001a0b40 {
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
+// Starts an object's idle state and motion.
 void func_001a0b40(void* self, u8* o) asm("func_001a0b40");
 void func_001a0b40(void* self, u8* o) {
     f32 z = 0.0f;
@@ -1114,6 +1119,7 @@ W447E1a1* enemy_sheet_find_or_alloc(u32 a0)
 namespace n001a11b0 {
 u32 YS__SAVERAM_BATTLE__get_formram(u32, u32, u32, u32) asm("_Z31YS__SAVERAM_BATTLE__get_formramjjjj");
 extern u8 saveram_battle asm("saveram_battle");
+// Returns the saved battle data of a Drive Form.
 u32 func_001a11b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a11b0jjjj");
 u32 func_001a11b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -1311,6 +1317,7 @@ void* func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_001a8c10(void*, s32) asm("func_001a8c10");
 u32 func_001a1540(u32) asm("_Z13func_001a1540j");
 u32 func_001a15d0(u32, s32) asm("_Z13func_001a15d0ji");
+// Returns a party member's data of a kind.
 u32 func_001a16b0(s32 kind, s32 n) asm("func_001a16b0");
 u32 func_001a16b0(s32 kind, s32 n) {
     u32 r = func_001a8c10(func_001a8bd0(-1), kind);
@@ -1462,6 +1469,7 @@ store:
 namespace n001a1a20 {
 void YS__BTLOBJ__add_mp(void*, void*) asm("YS__BTLOBJ__add_mp");
 void func_001a1990(void*, void*, u8) asm("func_001a1990");
+// Gives MP to the owner of a sheet if it has one, else to the sheet itself.
 void YS__SHEET__add_mp(u8* p, void* a, u8 b) asm("YS__SHEET__add_mp");
 void YS__SHEET__add_mp(u8* p, void* a, u8 b) {
     void* o = ((YsSheet*)p)->owner;
@@ -1562,6 +1570,7 @@ void YS__SHEET__add_drive_time(u8* p, f32 d) {
 // ---- 001a1c30 from src/anon/tiny_auto80_queue.cpp
 namespace n001a1c30 {
 extern u32 ys_pref_player asm("ys_pref_player");
+// Returns how many Drive gauge bars are full.
 s32 sheet_drive_gauge_level(u32 a0) asm("_Z23sheet_drive_gauge_levelj");
 s32 sheet_drive_gauge_level(u32 sheet) {
     f32 cur = ((YsSheet*)sheet)->drive_time;
@@ -1588,6 +1597,7 @@ void YS__SHEET__max_drive(u32 sheet) {
 // ---- 001a1c90 from src/yasui/libys/sheet.cpp
 namespace YS {
 extern u32 ys_pref_player asm("ys_pref_player");
+// Starts a Drive Form: stores the form and its bars, and sets the drive time.
 void SHEET::start_drive(s32 drive_form, s32 drive_bars) {
     drive_bars += 3;
     ((YsSheet*)this)->drive_form = (u8)drive_form;
@@ -1943,6 +1953,7 @@ void YS__SHEET__add_attack(u8* p, s32 n) {
 namespace n001a25c8 {
 struct Sub1a2 { u8 pad[10]; u8 v; };
 struct Obj1a2 { u8 pad[394]; u16 a; u8 pad2[6]; u16 b; u8 pad3[580 - 404]; Sub1a2* s; };
+// Adds Wisdom Form gauge points, capped at 100.
 void YS__SHEET__add_wisdom(Obj1a2* o, s32 n) asm("YS__SHEET__add_wisdom");
 void YS__SHEET__add_wisdom(Obj1a2* o, s32 n) {
     if (o->s) {

@@ -70,6 +70,7 @@ void Tz__McSys__McSys(W1587_S* p, u32 a1) {
 namespace n00242008 {
 void func_00106450(void*) asm("func_00106450");
 struct Q { u32 a; void* p; };
+// Frees a buffer and clears its fields.
 void func_00242008(Q* q) asm("func_00242008");
 void func_00242008(Q* q) {
     void* p = q->p;

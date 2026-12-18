@@ -37,6 +37,7 @@ void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0ScaleVector(u8*, u8*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
+// Effect part: builds its matrix and scales its vectors.
 /*TARGET 001fcd70*/
 void pppKeDMatPht(void) asm("pppKeDMatPht");
 void pppKeDMatPht(void) {

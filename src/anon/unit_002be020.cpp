@@ -105,6 +105,7 @@ namespace n002be190 {
 u8* bar_find_nth(u32, s32, u32) asm("bar_find_nth");
 void menu__ObjWidget__startMotion(u32, u32, f32) asm("menu__ObjWidget__startMotion");
 void menu__ObjWidget__pushMotion(u32, u32, f32) asm("menu__ObjWidget__pushMotion");
+// Starts a motion on one of the libretto widgets.
 void worldmap__Libretto__startMotion(u8* o, s32 idx, u32* list, s32 n) asm("worldmap__Libretto__startMotion");
 void worldmap__Libretto__startMotion(u8* o, s32 idx, u32* list, s32 n) {
     u32 t = ((worldmap::Libretto*)o)->widgets[idx];
@@ -156,6 +157,7 @@ L290:
 namespace n002be2d8 {
 struct V205 { f32 x, y, z, w; };
 struct O205 { char pad[544]; V205 v; };
+// Sets the position of entry n of an object.
 void entry_set_vec3(char* a0, s32 a1, V205* a2) asm("entry_set_vec3");
 void entry_set_vec3(char* a0, s32 a1, V205* a2) {
     O205* o = *(O205**)(a0 + a1 * 4 + 44);
@@ -252,6 +254,7 @@ struct W1521Holder { s32 a, b; u8 sub[4]; };
 void menu__Widget__updateAll(void*) asm("menu__Widget__updateAll");
 void menu__Widget__drawAll(void*, W1521Pos, W1521Col) asm("menu__Widget__drawAll");
 extern W1521Holder* worldmap_libretto_current asm("worldmap_libretto_current");
+// World map libretto task: updates and draws its widgets, or ends when closed.
 void worldmap__Libretto__widgetTask(void* a0) asm("worldmap__Libretto__widgetTask");
 void worldmap__Libretto__widgetTask(void* a0) {
     if (worldmap_libretto_current == 0) {
@@ -638,6 +641,7 @@ namespace n002bea60 {
 u32 set_table_word(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z14set_table_wordjjjjjjjj");
 u32 func_002c23d8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002c23d8jjjjjjjj");
 u32 YS__LANDING__ReadRequest(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24YS__LANDING__ReadRequestjjjjjjjj");
+// Starts loading the world map files.
 u32 worldmap__Manager__read(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23worldmap__Manager__readjjjjjjjj");
 u32 worldmap__Manager__read(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2;

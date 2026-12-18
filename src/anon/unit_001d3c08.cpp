@@ -259,6 +259,8 @@ s32 YS__LIMIT_TABLE__is_change_idle(u8* p) {
 
 // 001d3f80 (from src/anon/tiny_leaf.cpp)
 namespace n001d3f80 {
+// Probably returns whether the second party member is in a small id range (0 to 4 after
+// adding 56).
 u32 func_001d3f80(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d3f80");
 u32 func_001d3f80(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -567,6 +569,7 @@ struct B4 { u8 b[4]; };
 extern B4 ys_special_command_table[] asm("ys_special_command_table");
 extern B4 D_0036e4d0[] asm("D_0036e4d0");
 void dk__COMMAND_DRAW__setSpecialCommandImage(u32, u32) asm("dk__COMMAND_DRAW__setSpecialCommandImage");
+// Sets the special (reaction) command and its picture; kind 3 also clears its sub slots.
 void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) asm("YS__SPECIAL_COMMAND__set");
 void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) {
     p[0] = a1;
@@ -790,6 +793,7 @@ void YS__MISSION_SCORE__MISSION_SCORE_base(u32* p) {
 
 // 001d4dc0 (from src/anon/batch_w19.cpp)
 namespace n001d4dc0 {
+// Opens a mission score display with its values.
 void YS__MISSION_SCORE__open(u32* p, u32 a, u32 b, u32 c) asm("YS__MISSION_SCORE__open");
 void YS__MISSION_SCORE__open(u32* p, u32 a, u32 b, u32 c) {
     p[0x238 / 4] = a;

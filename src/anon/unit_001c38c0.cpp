@@ -79,6 +79,7 @@ struct U4_Mover { u8 pad[12]; U4_VO* f12; u8 pad2[240 - 16]; U4_Lim* f240; u8 pa
 HasF4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 f32 func_00184a90(U4_Mover*) asm("func_00184a90");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
+// Glide hover control: when close to the ground below, switches to the landing motion.
 void YS__ACTION_GLIDEHOVER___control(void* self, U4_Mover* m) asm("YS__ACTION_GLIDEHOVER___control");
 void YS__ACTION_GLIDEHOVER___control(void* self, U4_Mover* m) {
     if (m->f268 & 4) {
@@ -95,6 +96,7 @@ namespace n001c3aa0 {
 void func_0016bd60(u8*, u32) asm("func_0016bd60");
 void func_0017f540(u8*, u32, f32, f32) asm("func_0017f540");
 void YS__ACTION_GLIDEHOVER___control(u8*, u8*) asm("YS__ACTION_GLIDEHOVER___control");
+// Glide hover control: goes back to falling when moving up, else plays the hover motion.
 void YS__ACTION_GLIDEHOVER__control(u8* a, u8* b) asm("YS__ACTION_GLIDEHOVER__control");
 void YS__ACTION_GLIDEHOVER__control(u8* a, u8* b) {
     if (0.0f < YS_PLAYER(b)->movement[3]) {

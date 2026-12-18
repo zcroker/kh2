@@ -586,6 +586,7 @@ void sa__MUSICAL_INPUT__scorePrint(s32 n, u32 b) {
     func_00229678(o, b, cnt);
 }
 
+// Musical event: creates the "excellent" target print and plays its sound.
 u32 sa__MUSICAL_INPUT__ExcellentPrint(void* v) {
     u32 r = sa__MUSICAL_TARGET__create(142);
     Q16 t;
@@ -595,6 +596,7 @@ u32 sa__MUSICAL_INPUT__ExcellentPrint(void* v) {
     return r;
 }
 
+// Musical event: creates the "good" target print and plays its sound.
 u32 sa__MUSICAL_INPUT__GoodPrint(void* q) {
     u32 v = sa__MUSICAL_TARGET__create(141);
     Q16 t;
@@ -604,6 +606,7 @@ u32 sa__MUSICAL_INPUT__GoodPrint(void* q) {
     return v;
 }
 
+// Musical event: creates the "bad" target print.
 void* sa__MUSICAL_INPUT__BadPrint(void* p) {
     u8 tmp[16] __attribute__((aligned(16)));
     void* v = (void*)sa__MUSICAL_TARGET__create(140);

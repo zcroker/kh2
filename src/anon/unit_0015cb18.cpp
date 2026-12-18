@@ -17,6 +17,7 @@ namespace n0015cb18 {
 extern u8 dk_map_color_default asm("dk_map_color_default");
 void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7) asm("mapcolor_get_saved_rgba");
+// Reads the saved default map colour into four bytes.
 void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7) {
     u8 *p = (u8 *)&dk_map_color_default;
@@ -131,6 +132,7 @@ namespace n0015cc80 {
 extern u8 D_00340eb0 asm("D_00340eb0");
 // Fog colour/range set (layout as dk::Map's Fog in src/harata/libdk/map.cpp): true for the neutral fog.
 struct Fog { u32 rgba; f32 near, far, min, max; };
+// Returns 1 (and marks fog as off) when the fog settings are the neutral defaults.
 s32 test_float12_zero_and_bits(Fog* p) asm("test_float12_zero_and_bits");
 s32 test_float12_zero_and_bits(Fog* p) {  // test_float12_zero_and_bits
     if (p->min == 0.0f && p->max == 255.0f && (p->rgba & 0xffffff) == 0x808080) {

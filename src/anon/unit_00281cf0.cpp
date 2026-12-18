@@ -90,6 +90,7 @@ extern u16 D_0035f280 asm("D_0035f280");
 extern u8  D_0035f298 asm("D_0035f298");
 void Tz__ItemPicDraw__Create(...) asm("Tz__ItemPicDraw__Create");
 u32 Tz__UnitLoad__isLoad(...) asm("Tz__UnitLoad__isLoad");
+// Shows the item picture once its file has finished loading.
 /*TARGET 00281e20*/
 void func_00281e20() asm("_Z13func_00281e20v");
 void func_00281e20() {
@@ -232,6 +233,7 @@ namespace n00281f90 {
 // 0x002594b8: definition moved into src/anon/unit_002588e8.cpp
 
 void* memset_(void*, int, u32) asm("memset");
+// Item info constructor: clears its ids, slots and work buffer.
 /*TARGET 00281f90*/
 void Tz__ItemInfo__ItemInfo(u8* p) asm("Tz__ItemInfo__ItemInfo");
 void Tz__ItemInfo__ItemInfo(u8* p) {

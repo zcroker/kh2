@@ -55,6 +55,7 @@ void func_00239700(u32*) asm("func_00239700");
 s32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 s32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u32*, s32, s32) asm("YI__SEQUENCE__Init");
+// Text cursor constructor: sets up its animation sequence from the font.
 void YS__CURSOR__ctor(u32* p) asm("YS__CURSOR__ctor");
 void YS__CURSOR__ctor(u32* p) {
     YsCursor* c = (YsCursor*)p;
@@ -155,6 +156,7 @@ void YS__CURSOR__ctor(u8*) asm("YS__CURSOR__ctor");
 u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
+// Page turn icon constructor: sets up its sequence and cursor.
 void YS__TURNPAGE__ctor_base(YsTurnPage* p) asm("YS__TURNPAGE__ctor_base");
 void YS__TURNPAGE__ctor_base(YsTurnPage* p) {
     YsTurnPage* t = p;
@@ -164,6 +166,7 @@ void YS__TURNPAGE__ctor_base(YsTurnPage* p) {
     u32 a = YS__FONT__GetSequence();
     YI__SEQUENCE__Init((u8*)&t->seq, a, func_001ab800());
 }
+// Page turn icon constructor: sets up its sequence and cursor.
 void YS__TURNPAGE__ctor(u8* p) asm("YS__TURNPAGE__ctor");
 void YS__TURNPAGE__ctor(u8* p) {
     YsTurnPage* t = (YsTurnPage*)p;
@@ -178,6 +181,7 @@ void YS__TURNPAGE__ctor(u8* p) {
 namespace w32 {
 void YI__SEQUENCE__SetNumber(s32*, s32) asm("YI__SEQUENCE__SetNumber");
 void YS__CURSOR__start(u8*, s32) asm("YS__CURSOR__start");
+// Sets the page turn icon mode: none, page arrow or blinking cursor.
 void YS__TURNPAGE__set(YsTurnPage* p, s32 t) asm("YS__TURNPAGE__set");
 void YS__TURNPAGE__set(YsTurnPage* p, s32 t) {
     p->mode = t;
@@ -1094,6 +1098,7 @@ namespace w1769 {
 void* func_001050d8(u32) asm("_ZN4AREA5AllocEj");
 void YS__WINDOW_BALLOON__ctor_dup(void*, s32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
 void func_001ac7c8(void*, void*) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
+// Opens a talk window.
 void YS__WINDOW_TALK__open_window(YsWindowBase* p, s32 a1, s32 a2, s32 a3) asm("YS__WINDOW_TALK__open_window");
 void YS__WINDOW_TALK__open_window(YsWindowBase* p, s32 a1, s32 a2, s32 a3) {
     YsWindow* o = (YsWindow*)func_001050d8(sizeof(YsWindowBase));

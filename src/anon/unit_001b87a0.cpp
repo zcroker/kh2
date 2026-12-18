@@ -330,6 +330,7 @@ s32 func_00181550(s32) asm("func_00181550");
 s32 func_001b8958(s32) asm("func_001b8958");
 void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
 extern s16 D_0036dbb0[][2] asm("D_0036dbb0");
+// Clears the world flag of a Gummi stage (normal or alternate version).
 void YS__WORLDFLAG__ClearGumiStage(s32 i) asm("YS__WORLDFLAG__ClearGumiStage");
 void YS__WORLDFLAG__ClearGumiStage(s32 i) {
     s32 v;
@@ -361,6 +362,8 @@ struct R1b8 { u16 h0; u16 h2; s16 h4; };
 R1b8* bsearch(u32, u8*, u32, u32, u8*) asm("bsearch");
 u32 func_001a67b0(s32) asm("func_001a67b0");
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
+// Looks up a system command; for a kind-2 command that points elsewhere, also looks up
+// the command it links to.
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) {
     NoTail g;
@@ -394,6 +397,7 @@ struct W1795Ob2 { u8 pad[0x1f]; u8 kind; };
 
 s32 YS__OBJ__can_decide(s32, W1795Ob2*) asm("YS__OBJ__can_decide");
 s32 W1795_ctarget(s32) asm("_Z17YS__OBJ__is_existjjjj");
+// Returns whether a command element can be chosen now, by kind.
 s32 YS__COMMAND_ELEM__can_decide(W1795Ob2* o, s32 a, s32* p) asm("YS__COMMAND_ELEM__can_decide");
 s32 YS__COMMAND_ELEM__can_decide(W1795Ob2* o, s32 a, s32* p) {
     switch (o->kind) {
@@ -1082,6 +1086,7 @@ namespace n001b9c90 {
 u32 func_0016a040(U1b87a0Obj*) asm("func_0016a040");
 s32 func_00105300(void) asm("func_00105300");
 extern u32 D_01d48db8[] asm("D_01d48db8");
+// Returns whether an object may be controlled now (not locked by flags or the script).
 s32 YS__OBJ___OVR_is_control(U1b87a0Obj* p) asm("YS__OBJ___OVR_is_control");
 s32 YS__OBJ___OVR_is_control(U1b87a0Obj* p) {
     s32 r = 0;
@@ -1171,6 +1176,7 @@ static inline U1b87a0Obj* Next1b9(U1b87a0Obj* o) {
     if (!o) return (U1b87a0Obj*)ys_obj_list;
     return o->next;
 }
+// Hides every object whose draw level is at or above the limit.
 void YS__OBJ__Hide(s32 lim) asm("YS__OBJ__Hide");
 void YS__OBJ__Hide(s32 lim) {
     U1b87a0Obj* o = 0;
@@ -1187,6 +1193,7 @@ namespace n001b9f80 {
 extern u8* ys_obj_list asm("ys_obj_list");
 static inline U1b87a0Obj* NextB(U1b87a0Obj* n) { if (!n) return (U1b87a0Obj*)ys_obj_list; return n->next; }
 typedef s32 (*Fn60)(U1b87a0Obj*);
+// Shows every object whose draw level is below lv.
 void YS__OBJ__Show(s32 lv) asm("YS__OBJ__Show");
 void YS__OBJ__Show(s32 lv)
 {

@@ -259,6 +259,7 @@ void Tz__CmNewFlg__SetAbilityFlgMember(s32 mode, u32 id)
 // 00287430 (was src/anon/batch_w60.cpp)
 namespace n00287430 {
 u8* func_002859a0(void) asm("func_002859a0");
+// Marks a Drive Form ability as new in the camp menu flags.
 /*TARGET 00287430*/
 void Tz__CmNewFlg__SetAbilityFlgForm(s32 a, s32 b) asm("Tz__CmNewFlg__SetAbilityFlgForm");
 void Tz__CmNewFlg__SetAbilityFlgForm(s32 a, s32 b) {
@@ -422,6 +423,7 @@ void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2)
 // 00287880 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00287880 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Closes entry n of the Tron minigame 2D display if it is registered.
 /*TARGET 00287880*/
 void mg2dtron_leave_entry(void* a0, u32 a1) asm("_Z20mg2dtron_leave_entryPvj");
 void mg2dtron_leave_entry(void* a0, u32 a1) {
@@ -951,6 +953,7 @@ extern void* menu_base_save_pad asm("menu_base_save_pad");
 void YS__PAD__clear(void*, s32) asm("YS__PAD__clear");
 void global_zero_4dwords() asm("global_zero_4dwords");
 void* func_001063c0_x10951(s32, s32) asm("func_001063c0");
+// Creates the menu's saved pad state on first use and clears it.
 /*TARGET 00287ed8*/
 void Tz__MenuBase__SavePadInit(s32 a) asm("Tz__MenuBase__SavePadInit");
 void Tz__MenuBase__SavePadInit(s32 a) {

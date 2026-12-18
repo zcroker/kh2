@@ -45,6 +45,7 @@ void se_number_split(s32 a0, s32* a1, s32* a2) {
 namespace n002bb0c8 {
 extern u8 D_003616ec asm("D_003616ec");
 void se3d_set_distance_scale(u32, u32, u32, u32, u32, u32, u32, u32) asm("se3d_set_distance_scale");
+// Sets the 3D sound distance scale; -1 means the default of 100.
 void se3d_set_distance_scale(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("se3d_set_distance_scale");
 void se3d_set_distance_scale(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r13 = ~a0;

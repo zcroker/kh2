@@ -900,6 +900,7 @@ extern "C" u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 // 001919d0: moved to src/yasui/libys/status.cpp
 
 extern u8 ys_player asm("ys_player");
+// Returns whether the player exists and can be controlled.
 /*TARGET 001db200*/
 u32 player_exists_and_can_control() asm("_Z29player_exists_and_can_controlv");
 u32 player_exists_and_can_control() {

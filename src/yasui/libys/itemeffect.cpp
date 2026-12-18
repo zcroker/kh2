@@ -60,6 +60,8 @@ namespace YS {
 inline void* ITEM_EFFECT::operator new(u32 n) { return func_001050d8(n); }
 inline void ITEM_EFFECT::operator delete(void* p) { func_00105110(p); }
 
+// Item effect constructor: stores item, user and target (no target for some items),
+// lasts 30 frames, and joins the effect list.
 ITEM_EFFECT::ITEM_EFFECT(OBJ* o, u32 item, u32 tgt) {
     id = item;
     obj = o;

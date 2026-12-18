@@ -204,6 +204,7 @@ u32 YS__UNIT__GetPath(u32 a0) {
     return 0;
 }
 
+// Finds a path by id in any unit group.
 u32 YS__UNIT__GetPathByID(u32 x) {
     s32 i;
     for (i = 0; i < ys_unit_count; i++) {

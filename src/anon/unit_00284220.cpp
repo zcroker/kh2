@@ -574,6 +574,7 @@ void sound_stream_start(void*, s32, s32, s32) asm("sound_stream_start");
 
 extern u32 D_0035f2c0 asm("D_0035f2c0");
 extern u8 str_vagstream_end_piano_vas[] asm("str_vagstream_end_piano_vas");
+// Ending credits: allocates and starts the sound stream.
 /*TARGET 00284e40*/
 void Tz__Ending__SoundSetup(void) asm("Tz__Ending__SoundSetup");
 void Tz__Ending__SoundSetup(void) {

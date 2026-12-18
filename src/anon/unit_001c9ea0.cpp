@@ -19,6 +19,7 @@ struct PrefPartyV { u32 f_0; f32 f_4; };
 struct ObjF28V { u8 pad_0[0x28]; f32 f_28; };
 extern u8* ys_lightcycle_pref asm("ys_lightcycle_pref");
 u8* YS__PREF__Party(s32) asm("YS__PREF__Party");
+// Light Cycle: loads its parameters on first use and copies a speed value to the object.
 void func_001c9ea0(void* self, ObjF28V* o) asm("func_001c9ea0");
 void func_001c9ea0(void* self, ObjF28V* o) {
     u8* p = ys_lightcycle_pref;

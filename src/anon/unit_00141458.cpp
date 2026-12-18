@@ -295,6 +295,7 @@ void dk__OctCollFile__setGroupMask(u8* p, u64 mask) {
 // ---- 001418e8 from src/anon/batch_w14.cpp
 namespace n001418e8 {
 struct Entry20 { u8 pad[16]; u8 on; u8 id; u8 pad2[2]; };
+// Clears the mark of all collision groups with a given id.
 void clear_records_by_index(u8* p, u8 id) asm("clear_records_by_index");
 void clear_records_by_index(u8* p, u8 id) {
     OctCollObj* o = (OctCollObj*)p;
@@ -309,6 +310,7 @@ void clear_records_by_index(u8* p, u8 id) {
 // ---- 00141928 from src/anon/batch_w25.cpp
 namespace n00141928 {
 struct E20 { u8 pad[16]; u8 flag; u8 id; u8 pad2[2]; };
+// Marks all collision groups with a given id.
 void mark_records_by_index(u8* o, u8 id) asm("mark_records_by_index");
 void mark_records_by_index(u8* o, u8 id) {
     s32 n = ((OctCollObj*)o)->n_groups;

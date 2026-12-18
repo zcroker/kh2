@@ -250,6 +250,7 @@ void Tz__CmStat__LeaveTopList(...) asm("Tz__CmStat__LeaveTopList");
 void cmstat_leave_list_all(...) asm("cmstat_leave_list_all");
 void func_00256ea8(...) asm("_ZN2Tz5CmTop12LeavePadHelpEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
+// Closes all parts of the camp status screen when it is open.
 /*TARGET 00264458*/
 void Tz__CmStat__LeaveAll() asm("_Z20Tz__CmStat__LeaveAllv");
 void Tz__CmStat__LeaveAll() {

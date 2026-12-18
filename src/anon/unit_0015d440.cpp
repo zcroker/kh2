@@ -89,6 +89,7 @@ void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
     YI__SEQUENCE__Draw(&dk_keyhole_jump_effect_seq);
 }
 
+// Keyhole jump effect in: starts its task and fades in.
 void dk__KeyHoleJumpEffect__in(void) {
     c8006_clear();
     c8006_create_task(*(void**)((u8*)c8006_getFieldMode() + 4), 1, 0x1D4C0, (void*)dk__KeyHoleJumpEffect__jumpEffectIn_task);

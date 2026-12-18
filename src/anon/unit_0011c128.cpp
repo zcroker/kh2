@@ -441,6 +441,7 @@ void kn__ModelObj__setStealth(KnModelObj* o, u32 a1, u32, u32) asm("_Z24kn__Mode
 // ---- 0011c828
 struct VObj11c { void (**vt)(VObj11c*, u32, u32); };
 s32 kn__Model__isAnyStealth(VObj11c*, u32) asm("kn__Model__isAnyStealth");
+// Turns stealth (see-through) on a model part and updates it.
 /*TARGET 0011c828*/
 void kn__ModelObj__setStealth(KnModelObj* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
 void kn__ModelObj__setStealth(KnModelObj* o, u32 a1, u32, u32) {
@@ -1825,6 +1826,7 @@ void kn__ModelHRC__setHierarchy(Link64* p, s32 n) {
 // 0011ee18 (was src/anon/auto200_999.cpp)
 namespace n0011ee18 {
 extern u8 kn_model_vtable asm("kn_model_vtable");
+// Model constructor: stores the model header and clears the object list and flags.
 /*TARGET 0011ee18*/
 void kn__Model__ctor(u32 model, u32 header) asm("_Z15kn__Model__ctorjj");
 void kn__Model__ctor(u32 model, u32 header) {  // obj_ctor_347940

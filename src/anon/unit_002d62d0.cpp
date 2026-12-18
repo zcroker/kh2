@@ -329,6 +329,7 @@ void YS__OBJ__VTABLE_MGOarashiBalloon__initialize(s32 a0)
 namespace n002d6aa0 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 ti_mg_oarashi_balloon_vtable asm("ti_mg_oarashi_balloon_vtable");
+// Balloon destructor body: puts back its vtable and runs the base destructor.
 /*TARGET 002d6aa0*/
 u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGOarashiBalloon__dtor_2jjjj");
 u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -345,6 +346,7 @@ u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d6ac8 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 ti_mg_oarashi_balloon_vtable asm("ti_mg_oarashi_balloon_vtable");
+// Balloon destructor body: puts back its vtable and runs the base destructor.
 /*TARGET 002d6ac8*/
 u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Ti__MGOarashiBalloon__dtorjjjj");
 u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -468,6 +470,7 @@ u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 // 002d6d10
 extern void* ti_mini_game_current asm("ti_mini_game_current");
 void Ti__MGOarashi__obj_calc_inertia(void*, void*, u32, f32, f32) asm("Ti__MGOarashi__obj_calc_inertia");
+// Windstorm minigame small tornado action: moves Pooh from the config.
 /*TARGET 002d6d10*/
 void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2) asm("Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement");
 void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2)
@@ -519,6 +522,7 @@ namespace n002d6e08 {
 
 // Clear the vector at q+32, then scale p.xyzw by p.w and zero p.z.
 void vec4_clear(f32*, u8*) asm("vec4_clear");
+// Windstorm minigame action: no movement.
 /*TARGET 002d6e08*/
 f32* ti_oarashi_timed_action_calc_movement(f32* p, u32, u8* q) asm("ti_oarashi_timed_action_calc_movement");
 f32* ti_oarashi_timed_action_calc_movement(f32* p, u32, u8* q) {

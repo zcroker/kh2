@@ -219,6 +219,7 @@ bool select_is_created(...) asm("_ZN2Tz6Select9isCreatedEz");
 extern void* gumi_game_over_layout asm("gumi_game_over_layout");
 extern void* D_0035f258 asm("D_0035f258");
 extern void* gumi_game_over_sel asm("gumi_game_over_sel");
+// Returns whether any part of the Gummi pause/game over screen still exists.
 /*TARGET 0027f2b0*/
 bool gumipause_is_exist(void) asm("gumipause_is_exist");
 bool gumipause_is_exist(void) {
@@ -938,6 +939,7 @@ void GumiPause::ChkLoadRequest() {
 namespace n002804f0 {
 extern u32 gumi_pause_work asm("gumi_pause_work");
 void cmdata_release_slot(u32 a0) asm("_Z19cmdata_release_slotj");
+// Releases the Gummi pause menu data slot if it is in use.
 /*TARGET 002804f0*/
 void clear_global_call6() asm("_Z18clear_global_call6v");
 void clear_global_call6() {
@@ -1566,6 +1568,7 @@ namespace n002811f8 {
 // Index of the entry with the given id, or -1.
 struct E281 { s16 id; s16 pad; u32 x[4]; };
 struct T281 { s32 n; E281 e[1]; };
+// Returns the index of the entry with a given id, or -1.
 /*TARGET 002811f8*/
 s32 find_halfword_index(T281* t, s32 key) asm("find_halfword_index");
 s32 find_halfword_index(T281* t, s32 key) {  // find_halfword_index
@@ -1750,6 +1753,7 @@ u32 func_002814b0(u32 a0, u32 a1) {
 namespace n002814f0 {
 u32 YS__SAVERAM_BATTLE__get_formram(...) asm("YS__SAVERAM_BATTLE__get_formram");
 u32 func_001058e8(...) asm("func_001058e8");
+// Writes a value into the saved battle data of a Drive Form.
 /*TARGET 002814f0*/
 void func_002814f0(u32 a0, u32 a1) asm("_Z13func_002814f0jj");
 void func_002814f0(u32 a0, u32 a1) {

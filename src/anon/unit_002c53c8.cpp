@@ -29,6 +29,7 @@ void storeImage() asm("_ZN2dk10storeImageEv");
 void setGumiBattleStageNo(u32) asm("setGumiBattleStageNo");
 M53c8* getGumiMenuMode() asm("_Z15getGumiMenuModev");
 void TASK__kill(u8*) asm("TASK__kill");
+// World map exit task: saves the screen, sets the Gummi stage and kills itself.
 void func_002c53c8(u8* t) asm("func_002c53c8");
 void func_002c53c8(u8* t) {
     clearDrawFrameDisable();

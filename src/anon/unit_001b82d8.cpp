@@ -80,6 +80,8 @@ void YS__LIBRETTO__Read(void) {
 namespace YS {
 namespace LIBRETTO {
 
+// Loads the libretto table file for the current world and marks all 8 libretto slots as
+// free.
 void Init() {
     char buf[48];
     YS__LIBRETTO__make_filename(buf);

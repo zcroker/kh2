@@ -149,6 +149,7 @@ extern char D_01c60890[] asm("D_01c60890");
 extern char str_obj_mset_fmt[] asm("str_obj_mset_fmt");
 void _Z7sprintfjjjj(char*, const char*, ...) asm("_Z7sprintfjjjj");
 
+// Builds the file name of a weapon motion set entry, or 0 when it is empty.
 char* YS__WEAPON_MSET__GetFilename(s32 i, s32 j, char* buf) {
     u8* row = ys_weapon_mset_table + i * 64;
     char* s = (char*)(j * 32 + (u32)row);
@@ -275,6 +276,7 @@ void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 s32 get_byte74(void*) asm("get_byte74");  // get_byte74
 extern u8 ys_enemy_vtable[] asm("ys_enemy_vtable");
 
+// Enemy constructor: builds the enemy base and sets its vtable and enemy flags.
 void YS__ENEMY__ENEMY(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
     ((YsEnemy*)p)->timer_u = 0;

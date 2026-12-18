@@ -367,6 +367,7 @@ void sa__EVENT__objMoveTask(Obj230* o) {
 namespace n00230ae8 {
 void func_00106420(void*) asm("func_00106420");
 struct T4 { u8 pad[8]; void* a; void* b; void* c; };
+// Frees up to three buffers of an event resource.
 void func_00230ae8(T4* t) asm("func_00230ae8");
 void func_00230ae8(T4* t) {
     void* a = t->a;
@@ -657,6 +658,7 @@ void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t) {
 namespace n002314c0 {
 struct V2 { f32 a[4]; f32 b[4]; };
 extern V2 sa_event_camera asm("sa_event_camera");
+// Copies a camera position and target into the event camera.
 /*TARGET 002314c0*/
 void copy_floats_to_global(f32* s) asm("copy_floats_to_global");
 void copy_floats_to_global(f32* s) {

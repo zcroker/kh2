@@ -537,6 +537,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Honey minigame object destructor body: puts back its vtable and runs the base
+// destructor.
 u32 func_002daae0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002daae0");
 u32 func_002daae0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -653,6 +655,7 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Destroys a honey minigame object right away, with an effect.
 void func_002dabe8(u8* p) asm("func_002dabe8");
 void func_002dabe8(u8* p) {
     u8* q = p + 2800;
@@ -714,6 +717,7 @@ void Ti__MGHachimitsuGopher__MGHachimitsuGopher(u8* p, void* b, void* c) {
 namespace n002dacf0 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 ti_mg_hachimitsu_gopher_vtable asm("ti_mg_hachimitsu_gopher_vtable");
+// Gopher destructor body: puts back its vtable and runs the base destructor.
 /*TARGET 002dacf0*/
 u32 Ti__MGHachimitsuGopher__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30Ti__MGHachimitsuGopher__dtor_2jjjj");
 u32 Ti__MGHachimitsuGopher__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -730,6 +734,7 @@ u32 Ti__MGHachimitsuGopher__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002dad18 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 ti_mg_hachimitsu_gopher_vtable asm("ti_mg_hachimitsu_gopher_vtable");
+// Gopher destructor body: puts back its vtable and runs the base destructor.
 /*TARGET 002dad18*/
 u32 Ti__MGHachimitsuGopher__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGHachimitsuGopher__dtorjjjj");
 u32 Ti__MGHachimitsuGopher__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1131,6 +1136,8 @@ namespace n002db530 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32, u32, u32, u32) asm("_Z32Ti__MGHachimitsuYukidama__dtor_2jjjj");
 extern u8 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
+// Snowball (Pooh minigame) destructor body: puts back its vtable and runs the minigame
+// object destructor.
 /*TARGET 002db530*/
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32Ti__MGHachimitsuYukidama__dtor_2jjjj");
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1147,6 +1154,7 @@ u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002db558 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
+// Snowball destructor body: puts back its vtable and runs the base destructor.
 /*TARGET 002db558*/
 u32 Ti__MGHachimitsuYukidama__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30Ti__MGHachimitsuYukidama__dtorjjjj");
 u32 Ti__MGHachimitsuYukidama__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1251,6 +1259,7 @@ u32 Ti__MGHachimitsuPod__MGHachimitsuPod_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002db6b0 {
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32, u32, u32, u32) asm("_Z46Ti__MGHachimitsuYukidama__MGHachimitsuYukidamajjjj");
 extern u8 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
+// Snowball minigame object constructor body: builds the base and sets its vtable.
 /*TARGET 002db6b0*/
 u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14obj_ctor_basicjjjj");
 u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_basic
@@ -1267,6 +1276,7 @@ u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_basic
 namespace n002db6e0 {
 extern u8 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32Ti__MGHachimitsuYukidama__dtor_2jjjj");
+// Honey pot destructor body: puts back its vtable and runs the base destructor.
 /*TARGET 002db6e0*/
 u32 Ti__MGHachimitsuPod__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27Ti__MGHachimitsuPod__dtor_2jjjj");
 u32 Ti__MGHachimitsuPod__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1283,6 +1293,7 @@ u32 Ti__MGHachimitsuPod__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002db708 {
 extern u8 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32Ti__MGHachimitsuYukidama__dtor_2jjjj");
+// Honey pot destructor body: puts back its vtable and runs the base destructor.
 /*TARGET 002db708*/
 u32 Ti__MGHachimitsuPod__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGHachimitsuPod__dtorjjjj");
 u32 Ti__MGHachimitsuPod__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1331,6 +1342,7 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Honey minigame object: sets its state, flags and starting motion.
 void func_002db768(u8* p) asm("func_002db768");
 void func_002db768(u8* p) {
     func_002d00a0(p);
@@ -2366,6 +2378,7 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Returns whether a value is in the object's list of up to 16 entries.
 s32 func_002dcc40(u8* p, s32 v) asm("func_002dcc40");
 s32 func_002dcc40(u8* p, s32 v) {
     struct S { u8 pad[144]; s32 a[16]; };
@@ -2473,6 +2486,7 @@ namespace n002dceb0 {
 u8* func_002dc7c8(u8*) asm("func_002dc7c8");
 /*TARGET 002dceb0*/
 struct MgJumpRatioV { u8 p0[0x68]; f32 f_68; };
+// Returns the jump minigame power ratio, clamped.
 f32 Ti__MGJump__get_clamped_ratio(u8* p) asm("Ti__MGJump__get_clamped_ratio");
 f32 Ti__MGJump__get_clamped_ratio(u8* p) {
     MgJumpRatioV* q = (MgJumpRatioV*)(p + 0x8000);

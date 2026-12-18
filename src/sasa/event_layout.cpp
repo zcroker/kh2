@@ -389,6 +389,7 @@ void sa__shakeTask(u8* a) {
     if (!dk__Shake__exec(&D_01dad990)) TASK__kill(a);
 }
 
+// Event command: shakes the camera from data.
 void sa__EVENT__set_bin_shake(s16* p) {
     EvCmdShake* c = (EvCmdShake*)p;
     if (sa__EVENT__checkStart(c->start)) return;

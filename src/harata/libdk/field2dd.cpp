@@ -89,6 +89,7 @@ void dk__Field2DD__restartCommand(void) {
 
 namespace dk {
 
+// Reads the command menu config and closes the command menu if needed.
 void Field2DD::readConfigCommand() {
     if (dk__Field2DD__readCommand()) {
         if (!func_0013d498()) {

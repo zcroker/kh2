@@ -286,6 +286,7 @@ namespace src4 {
 
 // 154288
 namespace src4 {
+// Maps a gauge state (0, 1, 2) to a picture frame number.
 s32 state_index_0_1_2(u32, s32 a) asm("state_index_0_1_2");
 s32 state_index_0_1_2(u32, s32 a) {  // state_index_0_1_2
     switch (a) {
@@ -357,6 +358,7 @@ void dk__FACE__update(u32 face) {
 
 // 154358
 namespace src6 {
+// Draws the face picture if it has an image.
 void dk__FACE__draw(u32 a0) asm("dk__FACE__draw");
 void dk__FACE__draw(u32 a0) {
     u32 face = a0;
@@ -389,6 +391,7 @@ void dk__FACE__setFaceType_2(u32 a0, u32 a1, u32 a2) {
 
 // 154408
 namespace src6 {
+// Sets the face picture frame from its state, if the face has an image.
 void func_00154408(u32 a0, u32 a1) asm("func_00154408");
 void func_00154408(u32 face, u32 a1) {
     u32 s0 = face;
@@ -544,6 +547,7 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 
 // 1547e0
 namespace src8 {
+// Updates an enemy HP gauge bar: scales it to the HP percentage and moves its end.
 void dk__GAUGE_ENEMY__updateHP(u8* a, s32 b, s32 c) asm("dk__GAUGE_ENEMY__updateHP");
 void dk__GAUGE_ENEMY__updateHP(u8* a, s32 b, s32 c)
 {
@@ -1320,6 +1324,7 @@ void gauge_friend_set_hp_ring(void*, s32, f32) asm("gauge_friend_set_hp_ring");
 
 // 155658
 namespace src25 {
+// Updates an ally's HP ring display toward the current HP.
 void gauge_friend_update_hp_rings(DkGaugeFriend* p) asm("gauge_friend_update_hp_rings");
 void gauge_friend_update_hp_rings(DkGaugeFriend* p) {
     f32 a = dk__GAUGE_STATUS__getHpRate(p->owner);

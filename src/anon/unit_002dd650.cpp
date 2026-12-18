@@ -73,6 +73,8 @@ namespace n002dd700 {
 // obj_init_field1416_bit800
 u32 Ti__MGPlayer__MGPlayer_2(u32, u32, u32, u32) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
 extern u8 ti_mg_jump_player_vtable asm("ti_mg_jump_player_vtable");
+// Pooh jump minigame player constructor body: builds the base player and sets its
+// vtable.
 /*TARGET 002dd700*/
 u32 Ti__MGJumpPooh__MGJumpPooh(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Ti__MGJumpPooh__MGJumpPoohjjjj");
 u32 Ti__MGJumpPooh__MGJumpPooh(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -117,6 +119,7 @@ namespace n002dd790 {
 // 0x002db730: definition moved into src/anon/unit_002da040.cpp
 
 void Ti__MGPlayer___OVR_pre_exec(void*) asm("Ti__MGPlayer___OVR_pre_exec");
+// Jump minigame player pre-update: runs the base pre-update and copies a position.
 /*TARGET 002dd790*/
 void YS__OBJ__VTABLE_MGJumpPlayer__pre_exec(u8* p) asm("YS__OBJ__VTABLE_MGJumpPlayer__pre_exec");
 void YS__OBJ__VTABLE_MGJumpPlayer__pre_exec(u8* p) {
@@ -359,6 +362,8 @@ u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
+// Jump minigame object destructor body: puts back its vtable and runs the base
+// destructor.
 u32 func_002ddb30(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002ddb30");
 u32 func_002ddb30(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;

@@ -26,6 +26,7 @@
 // 002039c0 (was gap, written for the unit)
 namespace n002039c0 {
 extern u8* ppp_part_mng asm("ppp_part_mng");
+// Effect part init: clears its work (bone poly effect).
 void func_002039c0(u8* base, u8* c) asm("func_002039c0");
 void func_002039c0(u8* base, u8* c) {
     PppShipolyWork* s = (PppShipolyWork*)(base + (*(s32**)(c + 12))[1] + 160);
@@ -42,6 +43,7 @@ namespace n002039f8 {
 extern u8 ppp_data_header asm("ppp_data_header");
 // alloc_aligned16
 extern "C" void pppFree(...) asm("pppFree");
+// Effect part end: frees the work buffer of a bone poly effect.
 /*TARGET 002039f8*/
 void pppRyjDrawShipolyBoneDes(u32 a0, u8* pppCmd) asm("_Z24pppRyjDrawShipolyBoneDesjPh");
 void pppRyjDrawShipolyBoneDes(u32 a0, u8* pppCmd) {

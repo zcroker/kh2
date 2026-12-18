@@ -426,6 +426,7 @@ void YS__EVENT__phase_clear_cache(u32* p) {
 namespace n00197390 {
 s32 YS__EVENT__phase_wait_fade(u32*) asm("YS__EVENT__phase_wait_fade");
 void YS__EVENT__set_phase(u32*, s32, s32, f32) asm("YS__EVENT__set_phase");
+// Event fade-out phase: waits for the fade, then moves to phase 4.
 void YS__EVENT__phase_wait_fadeout(u32* p) asm("YS__EVENT__phase_wait_fadeout");
 void YS__EVENT__phase_wait_fadeout(u32* p) {
     if (YS__EVENT__phase_wait_fade(p)) {
@@ -862,6 +863,7 @@ u8 EventExit(void) {
 namespace n00197c28 {
 bool dk__JumpEffect__outIsExist(void) asm("dk__JumpEffect__outIsExist");
 u8* func_0014aba8(void) asm("func_0014aba8");
+// Returns whether an event is still waiting for its screen fade to finish.
 bool YS__EVENT__phase_wait_fade(u8* p) asm("YS__EVENT__phase_wait_fade");
 bool YS__EVENT__phase_wait_fade(u8* p) {
     s32 t = ((YsEvent*)p)->info->kind;

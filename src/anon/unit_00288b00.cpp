@@ -170,6 +170,8 @@ struct O { u8 pad[0x188]; s32 a; u8 p2[0x20]; s32 b; };
 struct T { s16 a; s16 b; s16 c; };
 O* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32) asm("Tz__MenuItem__start");
 void Tz__Select__Set(s32, O*, s32, T*, s32) asm("Tz__Select__Set");
+// Starts a menu item for one list slot from a table row and puts it into the list
+// cursor.
 /*TARGET 00288d80*/
 void Tz__Select__SetItem(s32 a0, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, T* t2, s32 t3) asm("Tz__Select__SetItem");
 void Tz__Select__SetItem(s32 a0, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, T* t2, s32 t3) {
@@ -186,6 +188,8 @@ void Tz__Select__SetItem(s32 a0, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1, T* t2, 
 namespace n00288e08 {
 s32 func_0023aa98(s32) asm("func_0023aa98");
 void func_00138c68(s32, s32, s32) asm("func_00138c68");
+// Sets the extra spacing of list item i; -1 for either axis means use the item's default
+// size.
 /*TARGET 00288e08*/
 void Tz__Select__SetExOffset(s32 p, s32 i, s32 a, s32 b) asm("Tz__Select__SetExOffset");
 void Tz__Select__SetExOffset(s32 p, s32 i, s32 a, s32 b) {
@@ -276,6 +280,8 @@ namespace n00289038 {
 struct O1592 { u8 p[0x188]; s32 v; };
 struct S1592b { u8 p0[0x28]; O1592** a; s16 (*b)[4]; s16 (*c)[4]; };
 void func_00138c10(O1592*, s32) asm("func_00138c10");
+// Sets the animation number and value of list item i, each either taken directly or
+// looked up in the item's table.
 /*TARGET 00289038*/
 void Tz__Select__SetSeqNum(S1592b* s, s32 i, u8 sel, u8 f1, s32 x, u8 f2, s32 y) asm("Tz__Select__SetSeqNum");
 void Tz__Select__SetSeqNum(S1592b* s, s32 i, u8 sel, u8 f1, s32 x, u8 f2, s32 y) {  // anim_apply_child_key
@@ -1043,6 +1049,7 @@ u32 Select::isFadeOut() {
 namespace n0028acc8 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
+// Returns whether any item of a list cursor is still registered on screen.
 /*TARGET 0028acc8*/
 s32 Select_isCreated(u8* s) asm("_ZN2Tz6Select9isCreatedEz");
 s32 Select_isCreated(u8* s) {
@@ -1363,6 +1370,8 @@ u8 select_get_2d_mode(void* self) { return (u8)(((SelectData*)self)->mode2D); }
 
 // 0028b218 (was src/anon/batch_w10.cpp)
 namespace n0028b218 {
+// Turns page mode of a list cursor on or off; page mode also enables the page buttons
+// (0x3000).
 /*TARGET 0028b218*/
 void Tz__Select__SetPageMode(u8* p, u8 on) asm("Tz__Select__SetPageMode");
 void Tz__Select__SetPageMode(u8* p, u8 on) {  // obj_set_flag39_bits3000
@@ -1722,6 +1731,7 @@ void Tz__SaveFile__dtor_delete(u8* p) {
 namespace n0028b870 {
 u32 Tz__LayFile__Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjjjjjj");
 u32 Tz__SaveFile__Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18Tz__SaveFile__Initjjjjjjjj");
+// Save file layout init: initialises the layout file and its fields.
 /*TARGET 0028b870*/
 u32 Tz__SaveFile__Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18Tz__SaveFile__Initjjjjjjjj");
 u32 Tz__SaveFile__Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1738,6 +1748,7 @@ u32 Tz__SaveFile__Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 namespace n0028b8a0 {
 u32 layfile_release(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15layfile_releasejjjjjjjj");
 u32 Tz__SaveFile__free(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18Tz__SaveFile__freejjjjjjjj");
+// Save file layout free: releases the layout file and clears its fields.
 /*TARGET 0028b8a0*/
 u32 Tz__SaveFile__free(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18Tz__SaveFile__freejjjjjjjj");
 u32 Tz__SaveFile__free(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1953,6 +1964,7 @@ void Tz__ScrollBar__Create(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 tot
 
 // 0028bd60 (was src/anon/auto80_199_queue.cpp)
 namespace n0028bd60 {
+// Updates a list's scroll bar and its number display when the value changed.
 /*TARGET 0028bd60*/
 void func_0028bd60(Obj_0028bd60* self) asm("_Z13func_0028bd60P12Obj_0028bd60");
 void func_0028bd60(Obj_0028bd60* self) {

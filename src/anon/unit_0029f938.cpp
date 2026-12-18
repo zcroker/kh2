@@ -684,6 +684,7 @@ namespace n002a0860 {
 extern u8* jm_diagram_layout asm("jm_diagram_layout");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00139510(u8*) asm("func_00139510");
+// Closes the Journal dictionary layout parts.
 /*TARGET 002a0860*/
 void Tz__JmDic__LeaveDicSeq(void) asm("Tz__JmDic__LeaveDicSeq");
 void Tz__JmDic__LeaveDicSeq(void)

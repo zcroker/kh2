@@ -290,6 +290,7 @@ void ryj__EFFECT__operator_delete(u32 a) {
 // ---- 001dc4e8 from src/anon/batch_w61.cpp
 namespace n001dc4e8 {
 s32 ryj__EFFECT_DATA__no_search(u32, u32, void*, void*) asm("ryj__EFFECT_DATA__no_search");
+// Finds effect data by keys and sets its priority; returns 1 when found.
 s32 ryj__EFFECT__find_data(RyjEffectObj* p, u32 a, u32 b, u32 c) asm("ryj__EFFECT__find_data");
 s32 ryj__EFFECT__find_data(RyjEffectObj* p, u32 a, u32 b, u32 c) {
     s32 r = 0;
@@ -722,6 +723,7 @@ void EFFECT::set_no_draw() {
 
 // ---- 001dcc48 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001dcc48 {
+// Probably updates an effect's draw flags from its state bits.
 void func_001dcc48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dcc48jjjj");
 void func_001dcc48(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3) {
     u32 ryjEffectObj = ryjEffectObjArg, r5 = a1, r6 = a2, r7 = a3, r14, r15;
@@ -738,6 +740,7 @@ namespace n001dcc60 {
 s32 ryj__EFFECT__get_relative_id(void*) asm("ryj__EFFECT__get_relative_id");
 s32 func_001c8ab0(void) asm("func_001c8ab0");
 s32 ryj__EFFECT__is_draw(u8*) asm("ryj__EFFECT__is_draw");
+// Returns whether an effect should be drawn (not hidden by flag 0x800000).
 s32 ryj__EFFECT__is_draw(u8* p) asm("ryj__EFFECT__is_draw");
 s32 ryj__EFFECT__is_draw(u8* p) {
     s32 r = 0;
@@ -919,6 +922,7 @@ void func_001dcf58(u32 a0) {
 namespace n001dcfb0 {
 void func_001dc878(void*) asm("func_001dc878");
 extern u8* ryj_effect_list asm("ryj_effect_list");
+// Frees every effect in the list.
 void ryj__EFFECT__free_all(void) asm("ryj__EFFECT__free_all");
 void ryj__EFFECT__free_all(void) {
     u8* p = ryj_effect_list;

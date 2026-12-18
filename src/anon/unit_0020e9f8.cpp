@@ -197,6 +197,8 @@ namespace n0020ebd8 {
 
 extern s32 ppp_work_stack_depth asm("ppp_work_stack_depth");
 extern s32 ppp_work_stack[] asm("ppp_work_stack");
+// Frees the top block of the packet work stack; freeing anything else crashes on
+// purpose.
 /*TARGET 0020ebd8*/
 void spr_free(s32 v) asm("spr_free");
 void spr_free(s32 v) {

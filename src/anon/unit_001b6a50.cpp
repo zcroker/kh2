@@ -36,6 +36,8 @@ extern YsChangeForm* ys_changeform_instance asm("ys_changeform_instance");
 void ys_printf(const char*) asm("TASK__kill");
 void YS__SHEET__add_hp(u8*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__add_mp(u8*, s32, s32) asm("YS__SHEET__add_mp");
+// Debug cheat: refills the Drive Form's HP when a form is active, else prints the
+// message.
 void func_001b6a50(const char* m) asm("func_001b6a50");
 void func_001b6a50(const char* m) {
     if (ys_changeform_instance == 0 || ys_changeform_instance->sheet == 0) {
@@ -56,6 +58,7 @@ u8* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("YS__SAVERAM_BATTLE__get_for
 void func_001a1cc0(u32, u32, u8) asm("func_001a1cc0");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
 extern u8 saveram_battle asm("saveram_battle");
+// Drive Form destructor: saves the form's battle data and frees its sheet.
 /*TARGET 001b6ab8*/
 void YS__CHANGEFORM__dtor(u32* p) asm("YS__CHANGEFORM__dtor");
 void YS__CHANGEFORM__dtor(u32* p) {
@@ -184,6 +187,7 @@ u32 func_001b6ca8(u32 changeFormHolder, u32 a1, u32 a2, u32 a3) {
 namespace n001b6cc8 {
 void YS__CHANGEFORM__cleanup(u8*) asm("YS__CHANGEFORM__cleanup");
 void area_free(u8*) asm("_ZN4AREA4FreeEPv");
+// Frees the Drive Form change data if it exists.
 void func_001b6cc8(u8* o) asm("func_001b6cc8");
 void func_001b6cc8(u8* o) {
     struct NoTail { ~NoTail() {} } nt;
@@ -261,6 +265,7 @@ namespace n001b6d88 {
 // 001abe80: moved to src/anon/unit_001abb28.cpp
 
 struct B4 { u8 c0; u8 c1; u8 c2; u8 b0 : 1; u8 rest : 7; };
+// Sets a flag entry's state; state 3 repeated counts up instead.
 /*TARGET 001b6d88*/
 void flag_entry_set_state(B4* p, s32 a1) asm("flag_entry_set_state");
 void flag_entry_set_state(B4* p, s32 a1) {
@@ -678,6 +683,7 @@ u32 arg123_to_index(u32 a0, s32 a1) {
 
 // 001b75e8 (was src/anon/auto80_199_queue.cpp)
 namespace n001b75e8 {
+// Opens a level up info window with its message.
 /*TARGET 001b75e8*/
 u32 func_001b75e8(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b75e8jjj");
 u32 func_001b75e8(u32 a0, u32 a1, u32 a2) {
@@ -692,6 +698,7 @@ u32 func_001b75e8(u32 a0, u32 a1, u32 a2) {
 
 // 001b7658 (was src/anon/auto80_199_queue.cpp)
 namespace n001b7658 {
+// Probably queues a level up info entry with its message.
 /*TARGET 001b7658*/
 u32 func_001b7658(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b7658jjj");
 u32 func_001b7658(u32 a0, u32 a1, u32 a2) {
@@ -754,6 +761,7 @@ extern "C" const u8 D_0036db10[32] __attribute__((aligned(4))) = { 0x00, 0x00, 0
 namespace n001b77a8 {
 u32 YS__MESSAGE__Get(u32, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
 extern u8 D_0036dad0 asm("D_0036dad0");
+// Returns the message text for a level up bonus kind from a table of message ids.
 /*TARGET 001b77a8*/
 u32 func_001b77a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b77a8jjjj");
 u32 func_001b77a8(u32 a0, u32 a1, u32 a2, u32 a3) {

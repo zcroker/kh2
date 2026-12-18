@@ -77,6 +77,7 @@ extern char ppp_camera_matrix[] asm("ppp_camera_matrix");
 extern char ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
+// Effect part: builds its world and view matrices.
 /*TARGET 00209df0*/
 void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, PppCmd* r) asm("pppRyjDrawDrawMatrixWorldDtt");
 void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, PppCmd* r) {

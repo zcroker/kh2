@@ -269,6 +269,7 @@ struct G13e { u32 v; };
 extern u8* D_003486a4 asm("D_003486a4");
 extern G13e D_003486a0 asm("D_003486a0");
 void dk__LockOn__start(u8*, u32, u32) asm("dk__LockOn__start");
+// Takes a lock-on marker from the free pool and starts it on a target.
 u8* lockon_pool_start(u32 a) asm("lockon_pool_start");
 u8* lockon_pool_start(u32 a) {
     Pool13e* p = (Pool13e*)D_003486a4;
@@ -479,6 +480,7 @@ void dk__Ft4Base__createPacket(W1820Gs* p)
 namespace n0013ea50 {
 union FI { f32 f; s32 i; s16 h; };
 void sceVu0ApplyMatrix(FI*) asm("sceVu0ApplyMatrix");
+// Projects a point and turns it into screen coordinates in 1/16 pixels.
 void dk__Ft4Base__calcRot(u8* p, u32, FI* v, s32* ox, s32* oy) asm("dk__Ft4Base__calcRot");
 void dk__Ft4Base__calcRot(u8* p, u32, FI* v, s32* ox, s32* oy)
 {
@@ -659,6 +661,7 @@ u32 dk__Ft4__Ft4(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0013ee88 {
 u32 dk__Ft4Base__Ft4Base(u32, u32, u32, u32) asm("_Z20dk__Ft4Base__Ft4Basejjjj");
 extern u8 dk_ft4_vtable asm("dk_ft4_vtable");
+// Ft4 constructor body: builds the base and sets the Ft4 vtable.
 u32 dk__Ft4__Ft4_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14dk__Ft4__Ft4_2jjjj");
 u32 dk__Ft4__Ft4_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;

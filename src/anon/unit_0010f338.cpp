@@ -248,6 +248,7 @@ s32 kn__Friend__checkMpRatio(u8* p, f32 f) {  // count_reached_threshold_b
 namespace n0010f748 {
 u8* func_0016a070(void) asm("func_0016a070");
 s32 YS__ITEM__GetNum(u32, u8*) asm("YS__ITEM__GetNum");
+// Returns whether an ally can use an item now (right mode and state).
 /*TARGET 0010f748*/
 s32 kn__Friend__canItemAction(u8* p, u32 b) asm("kn__Friend__canItemAction");
 s32 kn__Friend__canItemAction(u8* p, u32 b) {

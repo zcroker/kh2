@@ -42,6 +42,7 @@ u32 rect_ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0014b668 {
 u32 dk__RectBase__createPacket(u32, u32, u32, u32) asm("_Z26dk__RectBase__createPacketjjjj");
 extern u8 D_00349dd8 asm("D_00349dd8");
+// Rect constructor body: builds the base rect packet and sets the rect vtable.
 /*TARGET 0014b668*/
 u32 rect_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14rect_ctor_basejjjj");
 u32 rect_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {

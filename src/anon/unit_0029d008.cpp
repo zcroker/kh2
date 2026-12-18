@@ -708,6 +708,7 @@ void jmdic_fade_out_base_win() { func_0028dac8(func_002766d0() + 18528, 6); }
 namespace g0029e078 {
 u8* func_002766d0(void) asm("func_002766d0");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
+// Closes a Journal list part if it is registered.
 void func_0029e078(void) asm("func_0029e078");
 void func_0029e078(void) {
     u8* b = func_002766d0();
@@ -738,6 +739,7 @@ u32 jmdic_is_exist_base_win(void) {
 namespace n0029e0f8 {
 u32 func_002766d0(...) asm("func_002766d0");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Returns whether the Journal dictionary's base window is in its looping animation.
 /*TARGET 0029e0f8*/
 u32 jmdic_is_base_win_loop() asm("_Z22jmdic_is_base_win_loopv");
 u32 jmdic_is_base_win_loop() {

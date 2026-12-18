@@ -154,6 +154,7 @@ u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0023c098 {
 u32 YI__LAYOUT__free_sequences(u32, u32, u32, u32) asm("_Z26YI__LAYOUT__free_sequencesjjjj");
 extern u8 yi_layout_vtable asm("yi_layout_vtable");
+// Layout destructor body: puts back its vtable and frees its sequences.
 /*TARGET 0023c098*/
 u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16YI__LAYOUT__dtorjjjj");
 u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eae8_then_call

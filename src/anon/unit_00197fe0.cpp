@@ -233,6 +233,8 @@ void to_1b0250_field(u8* stdObj, u32 a1, u32 a2, u32 a3) {
 }
 }
 
+// Standard object post-update: runs the base update and the object's two looping sounds
+// at its position.
 void YS__STDOBJ___OVR_post_exec(u8* a, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
 void YS__STDOBJ___OVR_post_exec(u8* a, u32, u32, u32) {
     ((void (*)(u8*))to_1b0250_field)(a);
@@ -354,6 +356,7 @@ void YS__STDOBJ__set_se(u8* o, s32 i, s32 v, s32 id) {
 }
 
 typedef void (*Fn80)(u8*, u32, u32, u8*, u32);
+// Turns on an attack's collision for a motion part when its bits allow.
 void YS__STDOBJ__motion_attack_on(u8* p, u32 a, u32 b, u32 c)
 {
     u8* q = ((StdObj*)p)->attack_bits;

@@ -213,6 +213,7 @@ s32 getBaseNum(void*, s32 index) {
 
 // ---- 002c1478 from src/anon/tiny_auto80.cpp
 namespace n002c1478 {
+// Calls virtual slot 16 of the world map total info object if it exists.
 void dk_wm_total_info_call_slot16_if_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35dk_wm_total_info_call_slot16_if_setjjjj");
 void dk_wm_total_info_call_slot16_if_set(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
@@ -324,6 +325,7 @@ namespace n002c1750 {
 extern u32 D_00361a90 asm("D_00361a90");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(...) asm("dk__WM_TOTAL_INFO__WM_TOTAL_INFO");
+// Creates the world map total info screen if it does not exist yet.
 void dk__WM_TOTAL_INFO__start() asm("_Z24dk__WM_TOTAL_INFO__startv");
 void dk__WM_TOTAL_INFO__start() {
     if (D_00361a90 != 0) {
@@ -353,6 +355,7 @@ void wm_exit() {
 namespace n002c17d8 {
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
+// World map warp action start: stops the ship and starts the warp.
 void worldmap__ActionWarp__start(u32, WmActor* p) asm("worldmap__ActionWarp__start");
 void worldmap__ActionWarp__start(u32, WmActor* p) {
     p->flags_108 |= 2;
@@ -569,6 +572,7 @@ void worldmap__Gumi___OVR_applyState(void* p) {
 namespace n002c1c88 {
 u32 YS__MESSAGE__Get(u32, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
 extern u8 worldmap_gumi_course_name_msg_ids asm("worldmap_gumi_course_name_msg_ids");
+// Returns the message id of a Gummi course name.
 u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c1c88jjjj");
 u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;

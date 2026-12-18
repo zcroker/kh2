@@ -78,6 +78,8 @@ void func_0019ca20(u8*) asm("func_0019ca20");
 void gauge_global_clear_obj(s32) asm("gauge_global_clear_obj");
 void YS__FIELD_COMMAND__reset_special_command(u8*) asm("YS__FIELD_COMMAND__reset_special_command");
 extern u32 D_003527e0 asm("D_003527e0");
+// Ends the on-screen indication: frees it, removes the lock-on, clears the gauge and
+// resets the special command.
 void YS__INDICATION__end(YsIndication* p) asm("YS__INDICATION__end");
 void YS__INDICATION__end(YsIndication* p) {
     func_001d6a28((u8*)p);
@@ -251,6 +253,8 @@ namespace n001d6cc8 {
 struct W2361Ent { u8 d[64]; };
 struct W2361Tab { u32 x; s32 n; W2361Ent e[1]; };
 extern W2361Tab* sys_sumn asm("sys_sumn");
+// Walks the summon table: returns the first entry for 0, else the next one, or 0 after
+// the last.
 W2361Ent* YS__SUMMON_TABLE__Each(W2361Ent* e) asm("YS__SUMMON_TABLE__Each");
 W2361Ent* YS__SUMMON_TABLE__Each(W2361Ent* e) {
     if (!e) e = sys_sumn->e;

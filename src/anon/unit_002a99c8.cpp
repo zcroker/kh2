@@ -736,6 +736,7 @@ bool Tz__JmNewInfo__isBattleHist(s32 id)
 // 002aab90 (was src/anon/batch_w27.cpp)
 namespace n002aab90 {
 JmSram* func_002a9d68(void) asm("func_002a9d68");
+// Sets a Journal "new battle record" flag bit.
 void Tz__JmNewInfo__SetBattleFlg(u32 n) asm("Tz__JmNewInfo__SetBattleFlg");
 void Tz__JmNewInfo__SetBattleFlg(u32 n) {
     u32* arr = func_002a9d68()->bits_84;
@@ -924,6 +925,7 @@ W246Sram* GetSram(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
 u8* JmInfo_GetData(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
 W246Score* GetScore(s32) asm("_ZN2YS8MINIGAME8GetScoreEi");
 extern W246Sram* jm_new_info_flags asm("jm_new_info_flags");
+// Journal: checks each minigame's saved score and marks newly completed ones.
 void Tz__JmNewInfo__CheckMiniGame(void) asm("Tz__JmNewInfo__CheckMiniGame");
 void Tz__JmNewInfo__CheckMiniGame(void) {
     W246Sram* sram = GetSram();
@@ -1725,6 +1727,7 @@ struct W2441Rec { u8 pad[324]; W2441Bits b[1]; };
 W2441Hdr* func_00294000(s32) asm("func_00294000");
 s32 func_002b3ac8(s8) asm("func_002b3ac8");
 extern W2441Rec* jm_new_info_flags asm("jm_new_info_flags");
+// Marks the Journal puzzle piece flags for a puzzle entry as new.
 void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx) asm("Tz__JmNewInfo__SetPuzzlePieceFlg");
 void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx) {
     W2441Rec* base = (W2441Rec*)func_002a9d68();

@@ -523,6 +523,7 @@ u32 func_00224e90(...) asm("func_00224e90");
 // 001a7530: static initialiser, now made by gcc in src/anon/unit_001a6a10.cpp
 
 extern "C" u32 func_00102c18(...) asm("func_00102c18");
+// Musical event: when the end flag is set, starts the end task.
 /*TARGET 00224bd0*/
 void func_00224bd0() asm("_Z13func_00224bd0v");
 void func_00224bd0() {
@@ -545,6 +546,7 @@ extern const char R_00370ce8[16] asm("str_lm_event_902") __attribute__((aligned(
 extern const char R_00370cf8[16] asm("str_lm_event_903") __attribute__((aligned(4))) = "lm_event_903";
 extern const char R_00370d08[16] asm("str_lm_event_904") __attribute__((aligned(4))) = "lm_event_904";
 extern const char R_00370d18[16] asm("str_lm_event_905") __attribute__((aligned(4))) = "lm_event_905";
+// Returns which Musical Memory event (1, 2, 3...) the current event project is, or 0.
 /*TARGET 00224c20*/
 s32 sa__EVENT__checkMusicalMemory(void) asm("sa__EVENT__checkMusicalMemory");
 s32 sa__EVENT__checkMusicalMemory(void) {
@@ -806,6 +808,7 @@ void sa__VIEWER__hideAllTask(BD_VALUE* bd) asm("_Z23sa__VIEWER__hideAllTaskP8BD_
 
 extern "C" u32 func_00102c18(...) asm("func_00102c18");
 u32 func_00242ea8(...) asm("func_00242ea8");
+// In the event viewer, starts a task that hides everything.
 /*TARGET 00225208*/
 void func_00225208() asm("_Z13func_00225208v");
 void func_00225208() {
@@ -1023,6 +1026,7 @@ void sa__EVENT__initBgmMemory() {
 namespace n002255f0 {
 u32 func_00170c00(...) asm("func_00170c00");
 u32 func_00106420(...) asm("func_00106420");
+// Frees the event's extra loaded file and its buffer.
 /*TARGET 002255f0*/
 void func_002255f0() asm("_Z13func_002255f0v");
 void func_002255f0() {
@@ -2082,6 +2086,7 @@ extern u32 sa_event_file_thread asm("sa_event_file_thread");
 extern u32 sa_event_ctrl_thread asm("sa_event_ctrl_thread");
 extern u32 D_0035de38 asm("D_0035de38");
 extern u32 sa_event_task_mgr asm("sa_event_task_mgr");
+// Clears the event state for a new area.
 /*TARGET 00226a78*/
 void sa__EVENT__clear_area_state(void) asm("sa__EVENT__clear_area_state");
 void sa__EVENT__clear_area_state(void) {
@@ -2804,6 +2809,7 @@ u32 func_00227818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 00227858 (was src/anon/tiny_leaf.cpp)
 namespace n00227858 {
+// Links a read work to a buffer id and marks it as loading (state 2).
 /*TARGET 00227858*/
 u32 sa__READ_WK__set_buffer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23sa__READ_WK__set_bufferjjjj");
 u32 sa__READ_WK__set_buffer(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2904,6 +2910,7 @@ u32 sa__EVENT__setDeleteMarkTask(u32 task, u32 a1, u32 a2, u32 a3) {
 namespace n00227a28 {
 // --- 00227a28
 extern u8* sa_event_read_wk asm("sa_event_read_wk");
+// Returns the first free event read work (state 0) of the 128, or 0.
 /*TARGET 00227a28*/
 u8* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 u8* sa__EVENT__get_free_read_wk(void) {
@@ -2989,6 +2996,7 @@ u8* find_loaded_read_wk(u32 a0, u32 a1) {
 // 00227c28: gap (unwritten before): find the entry whose id (+24) matches, return its first word
 namespace n00227c28 {
 extern u32 sa_event_read_wk asm("sa_event_read_wk");
+// Returns the index of the event read work with an id, or -1.
 s32 func_00227c28(s32 id) asm("func_00227c28");
 s32 func_00227c28(s32 id) {
     if (sa_event_read_wk == 0) return -1;
@@ -3048,6 +3056,7 @@ u32 func_00227ca8(u16* a0) {
 namespace n00227cd8 {
 struct E40 { s32 id; u8 pad[36]; };
 extern E40* sa_event_entry_pool asm("sa_event_entry_pool");
+// Finds the event entry with an id among the 96.
 /*TARGET 00227cd8*/
 E40* event_idx_find_by_id(s32 id) asm("event_idx_find_by_id");
 E40* event_idx_find_by_id(s32 id) {
@@ -3354,6 +3363,8 @@ void func_00102448(u32, u32) asm("func_00102448");
 s32 func_00225b50(s32) asm("func_00225b50");
 extern s32 sa_event_state asm("sa_event_state");
 extern s32 sa_event_frame asm("sa_event_frame");
+// Returns 1 when no event is waiting to start; else while the start frame is not reached
+// it steps the event and reports if it can start.
 /*TARGET 002282f0*/
 s32 sa__EVENT__checkStart(s32 a, u32 b) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__checkStart(s32 a, u32 b) {
@@ -3419,6 +3430,7 @@ u32 sa__EVENT__isTT(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2;
 
 // 002283f8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002283f8 {
+// Returns how many frames are left in the event, or 0 when there is no end.
 /*TARGET 002283f8*/
 s32 sa__EVENT__getRestFrame() asm("_Z23sa__EVENT__getRestFramev");
 s32 sa__EVENT__getRestFrame() {

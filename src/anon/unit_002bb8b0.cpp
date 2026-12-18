@@ -344,6 +344,7 @@ void SOUND__silentBgSeOff(void) {
 // 002bbf68 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n002bbf68 {
 u32 se3d_node_stop(u32, u32, u32, u32) asm("se3d_node_stop");
+// Stops a 3D sound node and marks it as destroyed (state 4).
 u32 se3d_node_destroy(u32 a0, u32 a1, u32 a2, u32 a3) asm("se3d_node_destroy");
 u32 se3d_node_destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -676,6 +677,7 @@ static inline u8* Next2bc(u8* o) {
     if (!o) return sound_node_list;
     return (u8*)((Se3dNode*)o)->next;
 }
+// Destroys all 3D sound nodes of type 5 that belong to a given voice bank.
 void SOUND__destroyIopVoiceBank(u32 key) asm("SOUND__destroyIopVoiceBank");
 void SOUND__destroyIopVoiceBank(u32 key) {
     u8* o = 0;
@@ -691,6 +693,7 @@ void SOUND__destroyIopVoiceBank(u32 key) {
 namespace n002bc688 {
 u32 sound_alloc_se_node() asm("sound_alloc_se_node");
 void se3d_node_init_vsb_voice(u32, u32, u32, u32, u32) asm("se3d_node_init_vsb_voice");
+// Allocates a 3D sound node and starts a voice in it.
 u32 func_002bc688(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002bc688");
 u32 func_002bc688(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 se3dNode = sound_alloc_se_node();
@@ -738,6 +741,7 @@ static inline u8* nextNode(u8* p) {
     if (p == 0) return sound_node_list;
     return (u8*)((Se3dNode*)p)->next;
 }
+// Counts the sound nodes linked to a key.
 s32 SOUND__getLinkNum(u32 k) asm("SOUND__getLinkNum");
 s32 SOUND__getLinkNum(u32 k) {
     s32 n = 0;

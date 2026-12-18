@@ -158,6 +158,7 @@ void sa_event_register_cmd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21sa_event_reg
 // 00229830: moved to src/sasa/musical_score.cpp (linked unit)
 
 extern u32 D_0035dce0 asm("D_0035dce0");
+// Registers an event command at its start frame.
 void sa_event_register_cmd(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
     r15 = (u32)(s32)(((EvCmd*)r4)->start_id);
@@ -463,6 +464,7 @@ extern u8 D_0035de26 asm("D_0035de26");
 extern u8 D_00232150[] asm("D_00232150");
 void func_00102c18(s32, s32, void*) asm("func_00102c18");
 s32 func_002282f0u(u16) asm("sa__EVENT__checkStart");
+// Event command: moves the camera to an offset from the player.
 /*TARGET 002322b8*/
 void sa__EVENT__set_player_offset_camera(u8* p) asm("sa__EVENT__set_player_offset_camera");
 void sa__EVENT__set_player_offset_camera(u8* p) {

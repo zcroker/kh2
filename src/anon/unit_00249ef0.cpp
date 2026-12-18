@@ -520,6 +520,7 @@ extern u32 trte_top_sel asm("trte_top_sel");
 void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
+// Restores the saved list cursor position from the save stack, if one was pushed.
 /*TARGET 0024abe8*/
 void trte_pop_cursor_pos() asm("_Z19trte_pop_cursor_posv");
 void trte_pop_cursor_pos() {
@@ -718,6 +719,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x002431d0: definition moved into src/anon/unit_00242478.cpp
 
 extern u8* trte_new_marks asm("trte_new_marks");
+// Closes the 2 "new" marks that are still registered.
 /*TARGET 0024b078*/
 void trte_leave_new_marks(void) asm("trte_leave_new_marks");
 void trte_leave_new_marks(void) {

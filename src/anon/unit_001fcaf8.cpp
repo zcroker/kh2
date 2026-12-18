@@ -16,6 +16,7 @@
 
 // 001fcaf8 (was gap)
 namespace n001fcaf8 {
+// Effect part init: clears its work.
 void func_001fcaf8(u8* a0, u8* t) asm("func_001fcaf8");
 void func_001fcaf8(u8* a0, u8* t) {
     struct S { s32 a, b, c; };

@@ -380,6 +380,7 @@ void magic_set_cost(f32 cost, MAGIC* p) {
 
 namespace YS {
 
+// Loads the files for all 6 spell slots.
 void MAGIC::Read(void) {
     s32 i = 0;
     do {
@@ -455,6 +456,7 @@ u16 MAGIC::GetCommand(s32 i) {
     return d->id;
 }
 
+// Deletes a spell if it is in the spell list.
 void MAGIC::Delete(MAGIC* n) {
     if (!n) return;
     MAGIC* it = 0;

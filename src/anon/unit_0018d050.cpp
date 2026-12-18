@@ -309,6 +309,7 @@ void func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 void YS__ATTACK__ExecTask(void) asm("YS__ATTACK__ExecTask");
 extern W2 ys_attack_list asm("ys_attack_list");
 extern u8 D_01c60ce0 asm("D_01c60ce0");
+// Sets up the attack system (hit checks, hit marks) and starts its task.
 void YS__ATTACK__Init(void) asm("YS__ATTACK__Init");
 void YS__ATTACK__Init(void) {
     YS__ATTACK_CHECK__Init();
@@ -473,6 +474,7 @@ namespace n0018db38 {
 s32 YS__ATTACK__is_strike(void*, void*, s32, void*) asm("YS__ATTACK__is_strike");
 void* YS__ATTACK_CHECK__hit(void*, void*, void*) asm("YS__ATTACK_CHECK__hit");
 YsAtkDamage* YS__ATTACK__force_strike(void*, void*, void*, void*) asm("YS__ATTACK__force_strike");
+// Tests an attack against a target and, if it hits, makes the damage record for it.
 YsAtkDamage* YS__ATTACK__strike(void* a, YsAtkBtlObj* b, s32 c, void* d) asm("YS__ATTACK__strike");
 YsAtkDamage* YS__ATTACK__strike(void* a, YsAtkBtlObj* b, s32 c, void* d) {
     u8 flag[16];
@@ -693,6 +695,7 @@ void YS__ATTACK__SetHitmarkPos(Q16* a, Q16* b) {
 // 0018e140 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n0018e140 {
 u32 func_0018ca90(u32, u32, u32, u32) asm("func_0018ca90");
+// Returns a value from an attack's info data.
 u32 func_0018e140(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0018e140");
 u32 func_0018e140(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -1265,6 +1268,7 @@ void set_flag_80_when_ne2(u32 attack) {
 
 // 0018f010 (from src/anon/auto200_999.cpp)
 namespace n0018f010 {
+// Returns whether an attack is a guard kind (kinds 2 and 3).
 u32 YS__ATTACK__is_guard(u32 attack) asm("YS__ATTACK__is_guard");
 u32 YS__ATTACK__is_guard(u32 attack) {
     u32 p = (u32)((YsAttack*)attack)->info;

@@ -71,6 +71,7 @@ ObjObserver::~ObjObserver() {
     if (*owner == this) *owner = 0;
 }
 
+// Forgets all watched objects: count to 0 and all 32 slots cleared.
 void ObjObserver::clear() {
     entryNum = 0;
     u32 i = 31;

@@ -27,6 +27,7 @@ void dk_MapColor_getOnColorTable(u32, u32) asm(
 void dk_RectParamBase_setColor(u32, u32, u32, u32,
                                u32) asm("_ZN2dk13RectParamBase8setColorEhhhh");
 
+// Prepares a jump: stores the jump kind and resets the landing state.
 void YS__OBJ__set_prepare_jump(u32 a0_, u32 a1) {
     YsObj17c400* a0 = (YsObj17c400*)a0_;
     a0->field_514 = a1;
@@ -85,6 +86,8 @@ static inline W1784QV w1784_scale(const W1784QV* v, f32 s) {
 struct W1784C4 { u8 pad[0xc0]; W1784QV dir; };
 void YS__OBJ__prepare_jump_height(W1784C4*, f32) asm("YS__OBJ__prepare_jump_height");
 
+// Prepares a jump toward a direction vector: sets the jump height from its y, then the
+// horizontal direction scaled by its length.
 void YS__OBJ__prepare_jump(W1784C4* c, W1784QV* v) {
     YS__OBJ__prepare_jump_height(c, v->y);
     v->y = 0.0f;
@@ -397,6 +400,7 @@ namespace x17 {
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void motion_start_or_capture(u8*, s32, f32) asm("motion_start_or_capture");
 
+// Starts the falling motion of a jump; motion 4 gets a longer blend.
 void YS__ACTION_JUMP__change_fall_motion(void* unused, u8* p_)
 {
     YsObj17c400* p = (YsObj17c400*)p_;
@@ -543,6 +547,7 @@ f32 FixRadian46(f32 x) {
 namespace x21 {
 f32 func_0017ce10(f32) asm("func_0017ce10");
 
+// Turns angle a toward angle b by at most c radians and keeps the result in range.
 f32 YS__MATH__TurnRadian(f32 a, f32 b, f32 c) {
     f32 d = b - a;
     f32 x;
@@ -908,6 +913,7 @@ void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 M4* func_0011b6d8(M4*, f32) asm("func_0011b6d8");
 M4* func_0011b720(M4*, f32) asm("func_0011b720");
 f32 func_0017ce10(f32) asm("_ZN2YS4MATH9FixRadianEf");
+// Rotates a vector around the Y axis by an angle.
 V4* YS__MATH__VectorRotY(V4* out, V4* in, f32 ang) asm("YS__MATH__VectorRotY");
 V4* YS__MATH__VectorRotY(V4* out, V4* in, f32 ang)
 {
@@ -917,6 +923,7 @@ V4* YS__MATH__VectorRotY(V4* out, V4* in, f32 ang)
     ApplyM(out, &m, in);
     return out;
 }
+// Rotates a vector around the X axis by an angle.
 V4* YS__MATH__VectorRotX(V4* out, V4* in, f32 ang) asm("YS__MATH__VectorRotX");
 V4* YS__MATH__VectorRotX(V4* out, V4* in, f32 ang)
 {

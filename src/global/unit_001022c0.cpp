@@ -201,6 +201,7 @@ struct Ls223 { Nd223* head; Nd223* tail; };
 struct Ow223 { u32 f0; u32 f4; Ls223 l; u8 q[0x110 - 16]; Nd223* cur; };
 extern void func_001022e8_n(Nd223*) asm("TASK__finish");
 
+// Removes a task from the task list, moving the current pointer if needed.
 void TASK_MANAGER__removeTask(Ow223* o, Nd223* n) asm("_Z24TASK_MANAGER__removeTaskPv");
 void TASK_MANAGER__removeTask(Ow223* o, Nd223* n) {
     if (n == o->cur) o->cur = n == 0 ? o->l.head : n->link[0];

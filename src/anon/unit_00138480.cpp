@@ -122,6 +122,7 @@ namespace n001385f8 {
 u32 dk_boot_reset_gs() asm("_Z16dk_boot_reset_gsv");
 u32 dbuf_get_gif_dma_chan() asm("_Z21dbuf_get_gif_dma_chanv");
 u32 dk__Vsync__init() asm("_Z15dk__Vsync__initv");
+// Boot: sets up the double draw buffers.
 u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17dk_boot_init_dbufjjjj");
 u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -685,6 +686,7 @@ void dk__Sprite3D__update(u32 a0) {
 // ---- 00139170 from src/anon/tiny_auto80_queue.cpp
 namespace n00139170 {
 u32 dk__Sprite__draw(...) asm("dk__Sprite__draw");
+// Draws a sprite while its timer is in range.
 void func_00139170(u32 a0) asm("_Z13func_00139170j");
 void func_00139170(u32 a0) {
     s32 v = *(s32*)((u32)a0 + (s32)(432));

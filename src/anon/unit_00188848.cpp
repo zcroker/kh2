@@ -215,6 +215,7 @@ void partram_set_h0_backup(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00188c10 from src/anon/tiny_auto80_solver.cpp
 namespace n00188c10 {
 extern u8 save_data asm("save_data");
+// Restores a party member's saved weapon.
 void YS__PARTRAM__pop_weapon(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23YS__PARTRAM__pop_weaponjjjjjjjj");
 void YS__PARTRAM__pop_weapon(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r13, r14, r15;

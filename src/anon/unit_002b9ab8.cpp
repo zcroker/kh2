@@ -359,6 +359,7 @@ extern u8 se_bank_table[] asm("se_bank_table");
 void SE_BANK__backGroundClear(void*) asm("SE_BANK__backGroundClear");
 void SE_BANK__backGroundDestroy(void*) asm("SE_BANK__backGroundDestroy");
 void ssl_clear_bank(u32, s32) asm("ssl_clear_bank");
+// Clears and destroys the background sound effect banks.
 /*TARGET 002ba040*/
 void SOUND__bgSeClear(void) asm("SOUND__bgSeClear");
 void SOUND__bgSeClear(void) {
@@ -569,6 +570,7 @@ u32 func_002ba2e8(u32, u32, u32, u32) asm("_Z13func_002ba2e8jjjj");
 /*TARGET 002ba368*/
 u32 sound_se_alert_play_on(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22sound_se_alert_play_onjjjj");
 extern u8 D_003616e4_a asm("se_alert_play");
+// Turns on the alert sound flag and plays from sound bank 9.
 u32 sound_se_alert_play_on(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
@@ -585,6 +587,7 @@ u32 sound_se_fade_bank2(u32, u32, u32, u32) asm("_Z19sound_se_fade_bank2jjjj");
 /*TARGET 002ba390*/
 u32 func_002ba390(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ba390jjjj");
 extern u8 D_003616e4_b asm("se_alert_play");
+// Fades out sound effect bank 9 over 60 frames and clears its loaded flag.
 u32 func_002ba390(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r4 = (u32)((s32)0u + (9));

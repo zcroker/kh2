@@ -552,6 +552,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x002322b8: definition moved into src/anon/unit_00231500.cpp
 
 extern u8* lmmu_new_marks asm("lmmu_new_marks");
+// Closes the 5 "new" marks that are still registered.
 /*TARGET 00250928*/
 void lmmu_leave_new_marks(void) asm("lmmu_leave_new_marks");
 void lmmu_leave_new_marks(void) {

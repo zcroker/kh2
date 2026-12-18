@@ -690,6 +690,7 @@ extern u32 mumi_top_sel asm("mumi_top_sel");
 void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
+// Restores the saved list cursor position from the save stack, if one was pushed.
 /*TARGET 00249180*/
 void mumi_pop_cursor_pos() asm("_Z19mumi_pop_cursor_posv");
 void mumi_pop_cursor_pos() {

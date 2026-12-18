@@ -242,6 +242,7 @@ void dk_radar_destroy(void) {
 namespace n0015c1f0 {
 void dk_radar_enable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15dk_radar_enablev");
 extern u32 D_0034ae80 asm("D_0034ae80");
+// Turns the radar (minimap) on.
 void dk_radar_enable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r14 = D_0034ae80;
@@ -459,6 +460,7 @@ void dk__MapColor__init(void) {
 namespace n0015c6d0 {
 using namespace nfog;
 void mapcolor_apply_clear_color(void) asm("mapcolor_apply_clear_color");
+// Sets up the area's map colour and fog from data and applies them.
 void dk__MapColor__setup(MapColor* src) asm("dk__MapColor__setup");
 void dk__MapColor__setup(MapColor* src) {
     dk_map_color_default = *src;
@@ -485,6 +487,7 @@ void dk__MapColor__setFogFar(f32 far) {
 // ---- 0x0015c958 (was whole asm, src/anon/asm_0015c958.s)
 namespace n0015c958 {
 using namespace nfog;
+// Turns fog on with a colour and distances.
 void dk__MapColor__setFog(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) asm("dk__MapColor__setFog");
 void dk__MapColor__setFog(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) {
     D_00340eb0.on = 1;
@@ -500,6 +503,7 @@ void dk__MapColor__setFog(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) {
 // update() first asks test_float12_zero_and_bits whether to skip the setters.
 namespace n0015ca40 {
 using namespace nfog;
+// Sets the default map fog colour and distances.
 void dk__MapColor__setDefaultFog(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) asm("dk__MapColor__setDefaultFog");
 void dk__MapColor__setDefaultFog(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) {
     dk_map_color_default.fog.far = far;

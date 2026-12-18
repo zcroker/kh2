@@ -86,6 +86,7 @@ namespace n001f45f8 {
 extern u8 ppp_data_header asm("ppp_data_header");
 // alloc_aligned16
 extern "C" void pppFree(...) asm("pppFree");
+// Effect part end: frees its work buffer.
 /*TARGET 001f45f8*/
 void pppEiDrawShipolyDes(u32 pppPObj, u8* pppCmd) asm("_Z19pppEiDrawShipolyDesjPh");
 void pppEiDrawShipolyDes(u32 pppPObj, u8* pppCmd) {

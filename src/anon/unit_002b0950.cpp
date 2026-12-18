@@ -431,6 +431,7 @@ u8 cmitem_is_exist_help(void) asm("cmitem_is_exist_help");
 
 // The empty-destructor local keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
+// Probably returns early while any of the puzzle screen's objects are still registered.
 /*TARGET 002b1660*/
 void check_global_blocks(void) asm("check_global_blocks");
 void check_global_blocks(void) {
@@ -449,6 +450,7 @@ namespace n002b16d8 {
 
 struct S16d8 { u8 pad[22012]; s32 a; u8 pad2[23292 - 22016]; s32 b; };
 extern S16d8* jm_puzzle_cursor asm("jm_puzzle_cursor");
+// Probably returns whether the puzzle cursor is on a special entry.
 /*TARGET 002b16d8*/
 u32 func_002b16d8(void) asm("func_002b16d8");
 u32 func_002b16d8(void) {

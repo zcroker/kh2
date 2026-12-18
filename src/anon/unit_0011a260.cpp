@@ -152,6 +152,7 @@ namespace n0011a408 {
 u32 kn__Friend__getFlag(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19kn__Friend__getFlagjjjjjjjj");
 u32 func_00119f48(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00119f48jjjjjjjj");
 u32 func_0011a408(u32) asm("_Z13func_0011a408j");
+// Probably returns the flag object of an ally personality when it is set.
 u32 func_0011a408(u32 friendPersonality) asm("_Z13func_0011a408j");
 u32 func_0011a408(u32 friendPersonality) {
     u32 obj = ((u32(*)(u32))kn__Friend__getFlag)(((KnFriendPersonality*)friendPersonality)->obj);
@@ -192,6 +193,7 @@ u32 kn__Tink__Tink(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0011a490 {
 u32 kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjj");
 extern u8 kn_tink_vtable asm("kn_tink_vtable");
+// Tinker Bell ally constructor body: builds the base personality and sets her vtable.
 u32 kn__Tink__Tink_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16kn__Tink__Tink_2jjjj");
 u32 kn__Tink__Tink_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;

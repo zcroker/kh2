@@ -347,6 +347,8 @@ void drawbuf_dtor(void* self) {}
 namespace n0014dd18 {
 extern "C" u32 drawbuf_build_env_packet(...);
 extern "C" u32 drawbuf_build_clear_packet(...);
+// Builds the draw buffer packets: environment, then the clear packet when clearing is
+// on.
 void drawbuf_build_packets(u32 a0) asm("_Z21drawbuf_build_packetsj");
 void drawbuf_build_packets(u32 a0) {
     u32 s0 = a0;

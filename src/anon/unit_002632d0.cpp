@@ -280,6 +280,7 @@ s32 func_002570a0(s32) asm("func_002570a0");
 u16 *Tz__CmItem__isSoraOnly(s32) asm("Tz__CmItem__isSoraOnly");
 s32 func_002811b0(s32, s32) asm("func_002811b0");
 extern s32 cm_top_party_info asm("cm_top_party_info");
+// Camp item menu: uses the selected item on a party member.
 /*TARGET 00263778*/
 void Tz__CmItem__UseItem(s32 a0) asm("Tz__CmItem__UseItem");
 void Tz__CmItem__UseItem(s32 a0)
@@ -545,6 +546,7 @@ u8 Tz__CMenuHelp__isExist(void)
 namespace Tz { // method 00263d28
 u32 Tz__CMenuHelp__isExist() asm("Tz__CMenuHelp__isExist");
 extern u32 cmenu_help_mess asm("cmenu_help_mess");
+// Closes the camp menu help text if it is open.
 /*TARGET 00263d28*/
 void CMenuHelp::Leave() {
     if (Tz__CMenuHelp__isExist() == 0u) {

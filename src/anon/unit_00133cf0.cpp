@@ -109,6 +109,7 @@ void kn_vif1_add_end_packet(void) {
 
 // 00133ea8 (was src/anon/auto80_199_queue.cpp)
 namespace n00133ea8 {
+// Ends the VIF1 packet buffers and flips the draw buffer.
 /*TARGET 00133ea8*/
 void kn__Vif1__endAndFlip(void) asm("_Z20kn__Vif1__endAndFlipv");
 void kn__Vif1__endAndFlip(void) {

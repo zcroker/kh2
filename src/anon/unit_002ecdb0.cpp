@@ -125,6 +125,7 @@ void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o) {
 // 002eced8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002eced8 {
 u32 func_00195858(u32, u32, u32, u32) asm("_Z13func_00195858jjjj");
+// Ends the Peter Pan limit attack.
 /*TARGET 002eced8*/
 u32 Ts__ACTION_LIMIT_PETERPAN__end(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30Ts__ACTION_LIMIT_PETERPAN__endjjjj");
 u32 Ts__ACTION_LIMIT_PETERPAN__end(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -428,6 +429,7 @@ typedef void (*Fn_002ed478)(u32);
 /*TARGET 002ed478*/
 void Ts__TRINITY_SHOT_OBJ__Ensure() asm("_Z28Ts__TRINITY_SHOT_OBJ__Ensurev");
 extern u32 D_00363748 asm("D_00363748");
+// Ends the Trinity shot object if it exists.
 void Ts__TRINITY_SHOT_OBJ__Ensure() {
     u32 s0 = D_00363748;
     if (s0 != 0) {
@@ -580,6 +582,7 @@ void trinity_shot_effect_tick_timer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30tri
 // 0x002e0870: definition moved into src/anon/unit_002de3c8.cpp
 
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Counts down an effect's life timer by the frame time.
 void trinity_shot_effect_tick_timer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     f32 f0 = 0.0f, f1 = 0.0f;
@@ -826,6 +829,7 @@ namespace n002edaf8 {
 // 0x0019ac30: definition moved into src/anon/unit_00199688.cpp
 
 extern "C" u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
+// Probably clamps a timer at zero and sends script signal 151 when it runs out.
 /*TARGET 002edaf8*/
 void func_002edaf8(f32* a0) asm("_Z13func_002edaf8Pf");
 void func_002edaf8(f32* a0) {
@@ -883,6 +887,7 @@ u32 func_00106420(...) asm("func_00106420");
 /*TARGET 002edbb0*/
 void Ts__SKATEBOARDSCORE__ExecFinalize() asm("_Z33Ts__SKATEBOARDSCORE__ExecFinalizev");
 extern u32 D_003637d0_d asm("D_003637d0");
+// Frees the skateboard score display.
 void Ts__SKATEBOARDSCORE__ExecFinalize() {
     u32 s0 = D_003637d0_d;
 

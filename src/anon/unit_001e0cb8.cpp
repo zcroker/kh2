@@ -890,6 +890,7 @@ void ryj__LAST_XEMNUS_LASER__setup(Self1e1988* s)
 // 001e1ce0 (was src/anon/batch_w15.cpp)
 namespace n001e1ce0 {
 void ryj__LAST_XEMNUS_LASER__setup(void*) asm("ryj__LAST_XEMNUS_LASER__setup");
+// Starts the final Xemnas laser attack: sets it up and counts down its lasers.
 /*TARGET 001e1ce0*/
 void ryj__LAST_XEMNUS_LASER__start(u8* p) asm("ryj__LAST_XEMNUS_LASER__start");
 void ryj__LAST_XEMNUS_LASER__start(u8* p) {
@@ -1321,6 +1322,7 @@ void ryj_xlaser_parts_add(u8* a, Vq* src) {
 
 // 001e2760 (was src/anon/tiny_leaf.cpp)
 namespace n001e2760 {
+// Returns slot n of the laser manager (64 bytes per slot).
 /*TARGET 001e2760*/
 u32 ryj_xlaser_slot_byte60_ptr(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26ryj_xlaser_slot_byte60_ptrjjjj");
 u32 ryj_xlaser_slot_byte60_ptr(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1428,6 +1430,7 @@ void ryj__LAST_XEMNUS_LASER__dtor(Obj1e2* p) { p->~Obj1e2(); }
 
 // 001e2938 (was src/anon/auto80_199_queue.cpp)
 namespace n001e2938 {
+// Final Xemnas laser task: runs the laser states and ends at state 7.
 /*TARGET 001e2938*/
 void ryj__LAST_XEMNUS_LASER__ExecTask(u32 a0) asm("_Z32ryj__LAST_XEMNUS_LASER__ExecTaskj");
 void ryj__LAST_XEMNUS_LASER__ExecTask(u32 a0) {
@@ -3769,6 +3772,7 @@ namespace n001e6b90 {
 extern u32 ppp_data_header asm("ppp_data_header");
 void ppp_part_mng_clear(...) asm("ppp_part_mng_clear");
 u32 pppAlloc(...) asm("pppAlloc");
+// Allocates and clears an effect part manager.
 /*TARGET 001e6b90*/
 u32 func_001e6b90(void) asm("_Z13func_001e6b90v");
 u32 func_001e6b90(void) {

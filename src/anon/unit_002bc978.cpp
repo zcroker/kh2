@@ -81,6 +81,7 @@ void find_entry12_set_field(s32 seBankEntry, u32 a1, u32 data_id) {
 // ---- 002bc9d8 from src/anon/batch_w11.cpp
 namespace n002bc9d8 {
 struct E2bc { s32 v; s32 key; u32 c; };
+// Finds the slot of a sound bank by key, or -1.
 s32 se_bank_find_slot(u8* p, s32 key) asm("se_bank_find_slot");
 s32 se_bank_find_slot(u8* p, s32 key) {
     E2bc* e = (E2bc*)(p + 132);
@@ -95,6 +96,7 @@ s32 se_bank_find_slot(u8* p, s32 key) {
 // ---- 002bca10 from src/anon/batch_w22.cpp
 namespace n002bca10 {
 struct E2bc { s32 b; s32 a; s32 c; };
+// Finds an entry with two words among 11; returns the second word or -1.
 s32 table_find_two_words(E2bc* t, s32 a, s32 b) asm("table_find_two_words");
 s32 table_find_two_words(E2bc* t, s32 a, s32 b) {
     E2bc* e = t;
@@ -615,6 +617,7 @@ namespace n002bd1c0 {
 extern u32 se_bank_field_slots[] asm("se_bank_field_slots");
 void ssl_clear_bank(u32, u32) asm("ssl_clear_bank");
 void func_002b6ab8(void) asm("func_002b6ab8");
+// Clears the field sound bank slots 11 to 24.
 void se_bank_clear_slots_11_to_24(void) asm("se_bank_clear_slots_11_to_24");
 void se_bank_clear_slots_11_to_24(void) {
     s32 i;
@@ -941,6 +944,7 @@ extern u32 D_003617f4 asm("D_003617f4");
 extern u8 D_003617f8 asm("D_003617f8");
 void voice_stream_stop(u32) asm("voice_stream_stop");
 void to_1025f8(u32, u32) asm("to_1025f8");
+// Stops the voice stream and frees the sound buffers it used.
 void global_cleanup(void) asm("global_cleanup");
 void global_cleanup(void) {
     voice_stream_stop(D_003617ec);
@@ -976,6 +980,7 @@ extern u8* D_003617f0 asm("D_003617f0");
 extern u8 D_003617f8 asm("D_003617f8");
 void YS__FILE__ReadBack_2(u8*, u8*, u32, s32, void*, s32) asm("YS__FILE__ReadBack_2");
 void sound_stream_read_done(void) asm("sound_stream_read_done");
+// Sound stream task: when the voice stream needs more data, reads the next block.
 void sound_stream_task(void) asm("sound_stream_task");
 void sound_stream_task(void) {
     if (!voice_stream_check_refill(D_003617ec)) return;

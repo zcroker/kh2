@@ -496,6 +496,7 @@ void path_buffer_free_all(void) {
 // 001b2520 (from src/anon/batch_w56.cpp)
 namespace n001b2520 {
 struct Ring { s32 cap; s32 count; s32 head; u32 pad[2]; u128* buf; };
+// Pushes a point into a path ring buffer, wrapping around and counting up to the size.
 void path_buffer_push(Ring* r, u128* v) asm("path_buffer_push");
 void path_buffer_push(Ring* r, u128* v)
 {
@@ -528,6 +529,7 @@ static inline f32 vlen(const void* v) {
     return d;
 }
 struct Path29 { u32 f0; s32 n; u32 f8; s32 idx; f32 radius; Vec128* pts; };
+// Returns the next path point, moving on when close enough.
 Vec128* path_next_waypoint(Path29* p, Vec128* pos) asm("path_next_waypoint");
 Vec128* path_next_waypoint(Path29* p, Vec128* pos) {
     Vec128 e;

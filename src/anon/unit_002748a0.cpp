@@ -976,6 +976,7 @@ void OvlShop__ItemShop__DrawSelector(s32 a0, u32 a1, s32 a2) {
 
 // 00275980 (was src/anon/auto80_199_queue.cpp)
 namespace n00275980 {
+// Creates the Journal cursor if it does not exist yet.
 /*TARGET 00275980*/
 void Tz__Jiminy__CreateCursor(u32 a0, u32 a1) asm("_Z24Tz__Jiminy__CreateCursorjj");
 void Tz__Jiminy__CreateCursor(u32 a0, u32 a1) {
@@ -1199,6 +1200,7 @@ extern u8* jiminy_main_frame asm("jiminy_main_frame");
 s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 struct S275 { u8 pad[408]; s32 v; };
 static inline S275* sub275() { return (S275*)(jiminy_main_frame + offsetof(TzJmFrame, item[3])); }
+// Sets the text of item 3 in the Journal frame (clears it for -1).
 /*TARGET 00275f08*/
 void jiminy_frame_set_item3_text(s32 i) asm("jiminy_frame_set_item3_text");
 void jiminy_frame_set_item3_text(s32 i) {
@@ -1390,6 +1392,7 @@ s32 Tz_Jiminy_GetParentAnimMode() {
 namespace n00276368 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern u8 jiminy_parent asm("jiminy_parent");
+// Returns whether the Journal parent object exists and is still registered.
 /*TARGET 00276368*/
 u32 Tz__Jiminy__isExistParent(void) asm("_Z25Tz__Jiminy__isExistParentv");
 u32 Tz__Jiminy__isExistParent(void) {
@@ -1818,6 +1821,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x0026b508: definition moved into src/anon/unit_0026a900.cpp
 
 extern u8* jiminy_seq_tbl asm("jiminy_seq_tbl");
+// Closes all 32 rows of the Journal list that are still registered.
 /*TARGET 00276b10*/
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
 void jiminy_leave_list_rows2(void) {

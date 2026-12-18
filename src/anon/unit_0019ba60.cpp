@@ -187,6 +187,8 @@ struct U1_Lock { u8 pad[4]; u32 mask; };
 struct U1_Lk { u8 pad[1140]; u8 a[8]; u8 b[8]; u8 pad2[2264 - 1156]; U1_Lock* lock; };
 s32 bitset_test(u8*, s32) asm("bitset_test");
 s32 bitset_test_after_count(u8*, s32) asm("bitset_test_after_count");
+// Returns whether collision is on for an object part, checking the lock and two bit
+// sets.
 s32 YS__OBJ__is_enable_collision(U1_Lk* o, s32 n) asm("YS__OBJ__is_enable_collision");
 s32 YS__OBJ__is_enable_collision(U1_Lk* o, s32 n) {
     if (!o->lock) return 0;
@@ -276,6 +278,7 @@ struct S19b {
 };
 void func_00185118(S19b*) asm("func_00185118");
 void dk__Octree__collisionToMap(Vq*) asm("dk__Octree__collisionToMap");
+// Returns whether the object would fall at a position (no map floor under it).
 s32 YS__OBJ__is_fall(S19b* p, Vq* v) asm("YS__OBJ__is_fall");
 s32 YS__OBJ__is_fall(S19b* p, Vq* v) {
     func_00185118(p);
@@ -733,6 +736,7 @@ s32 YS__OBJ__is_jump_area(u8* a0, u8* a1)
 // ---- 0019c838 from src/anon/batch_w28.cpp
 namespace n0019c838 {
 u32 YS__OBJ__is_hit_bg(void*) asm("YS__OBJ__is_hit_bg");
+// Returns whether an object can be knocked back (hit a wall or flagged, and not locked).
 u32 YS__OBJ__can_hitback(u8* p) asm("YS__OBJ__can_hitback");
 u32 YS__OBJ__can_hitback(u8* p) {
     u32 r = 0;
@@ -825,6 +829,7 @@ void LOCKON_dtor(void* l) {
 // ---- 0019c9e0 from src/anon/tiny_auto80_queue.cpp
 namespace n0019c9e0 {
 u32 dk__TargetCamera__create(...) asm("dk__TargetCamera__create");
+// Links the lock-on to the player and, in mode 2, creates the target camera.
 void func_0019c9e0(u32 a0, u32 player) asm("_Z13func_0019c9e0jj");
 void func_0019c9e0(u32 a0, u32 player) {
     *(u32*)&YS_LOCKON(a0)->player = player;
@@ -1240,6 +1245,7 @@ void YS__LOCKON__update_mark(P* p) {
 
 // ---- 0019d358 from src/yasui/libys/lockon.cpp
 namespace YS {  // n0019d358
+// Auto lock: in mode 1, locks the best target near the player.
 void LOCKON::auto_lock() {
     if (reinterpret_cast<LOCKONLayout*>(this)->mode != 1) {
         return;
@@ -1450,6 +1456,7 @@ void recom_release_and_init(void* p) {
 // ---- 0019d748 from src/anon/batch_w24.cpp
 namespace n0019d748 {
 s32 YS__PROGRESS__CanRc(u32*) asm("YS__PROGRESS__CanRc");
+// Returns whether a reaction command is allowed now and enabled.
 s32 recom_can_rc(u32* p) asm("recom_can_rc");
 s32 recom_can_rc(u32* p) {
     s32 r = 0;

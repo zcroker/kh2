@@ -89,6 +89,7 @@ void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, 
 namespace n00148e40 {
 struct ShadowObjV { u8 pad_0[0xf8]; u32 f_f8; };
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
+// Collects the shadow casting objects of an octree node and its children.
 /*TARGET 00148e40*/
 void dk__OctDrawFile__drawShadowObject(u32 ctx, u8* n, u8** out, s32* cnt) asm("dk__OctDrawFile__drawShadowObject");
 void dk__OctDrawFile__drawShadowObject(u32 ctx, u8* n, u8** out, s32* cnt)

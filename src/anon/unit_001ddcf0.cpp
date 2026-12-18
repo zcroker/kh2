@@ -303,6 +303,7 @@ u32 gap_001de1c0(Obj* o, u32 id, s32 a2, s32 a3, s32 a4, s32 a5) {
 namespace n001de228 {
 // 0x1c88a8: moved to src/yasui/libys/summon.cpp
 void ryj__PAX__create_user(u8**, u8*, u32, u32, u32, u32) asm("ryj__PAX__create_user");
+// Starts every effect of a group whose key matches.
 /*TARGET 001de228*/
 void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f) asm("ryj__PAX__start_group");
 void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f)
@@ -590,6 +591,7 @@ void effect_group_prune_finished(u8* t) {
 namespace n001de690 {
 extern u32 ryj_pax_list asm("ryj_pax_list");
 void ryj__PAX__MANAGER__update_all(...) asm("ryj__PAX__MANAGER__update_all");
+// Runs the update of every effect manager in the list.
 /*TARGET 001de690*/
 void ryj__PAX__ExecTask(void) asm("_Z18ryj__PAX__ExecTaskv");
 void ryj__PAX__ExecTask(void) {
@@ -606,6 +608,7 @@ void ryj__PAX__ExecTask(void) {
 namespace n001de6d0 {
 extern u32 ryj_pax_list asm("ryj_pax_list");
 void effect_group_prune_finished(...) asm("effect_group_prune_finished");
+// Removes finished effects from every effect group.
 /*TARGET 001de6d0*/
 void effect_groups_prune_all(void) asm("_Z23effect_groups_prune_allv");
 void effect_groups_prune_all(void) {
@@ -622,6 +625,7 @@ void effect_groups_prune_all(void) {
 namespace n001de710 {
 extern u32 ryj_pax_list asm("ryj_pax_list");
 u32 ryj__PAX__ensure(...) asm("ryj__PAX__ensure");
+// Ends every effect manager in the list.
 /*TARGET 001de710*/
 void ryj__PAX__WatchTaskFinalizer(void) asm("_Z28ryj__PAX__WatchTaskFinalizerv");
 void ryj__PAX__WatchTaskFinalizer(void) {

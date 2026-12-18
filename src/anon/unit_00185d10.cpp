@@ -272,6 +272,7 @@ void YS__OBJ__get_dir(void*, u32) asm("YS__OBJ__get_dir");
 
 // 1860b0
 namespace src8 {
+// Returns whether the object faces against a direction (dot product below zero).
 s32 btlobj_dir_opposes(u32 a, f32* b) asm("btlobj_dir_opposes");
 s32 btlobj_dir_opposes(u32 a, f32* b) {
     f32 tmp[4] __attribute__((aligned(16)));
@@ -551,6 +552,7 @@ extern u8 ys_act_shout_list asm("ys_act_shout_list");
 
 // 186548
 namespace src15 {
+// Small spot damage reaction with knock-back.
 void btlobj_exec_damage_small_spot_hitback(u32 a0, u32 a1, f32 f12) asm("btlobj_exec_damage_small_spot_hitback");
 void btlobj_exec_damage_small_spot_hitback(u32 a0, u32 a1, f32 f12) {
     f32 f20 = f12;
@@ -655,6 +657,7 @@ void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* damageMsg, u32 a2) {
 
 // 1866a0
 namespace src15 {
+// Small tornado damage reaction: air damage, then the blow-back with the given strength.
 void YS__BTLOBJ__exec_damage_small_tornado(u32 a0, u32 a1, f32 f12) asm("YS__BTLOBJ__exec_damage_small_tornado");
 void YS__BTLOBJ__exec_damage_small_tornado(u32 a0, u32 a1, f32 f12) {
     f32 f20 = f12;
@@ -1077,6 +1080,8 @@ namespace src24 {
 
 // 186ce8
 namespace src24 {
+// Returns whether the battle object is playing a damage reaction motion (motion kinds 10
+// to 39).
 u32 YS__BTLOBJ__is_damage_motion(u32 a0, u32, u32, u32) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
 u32 YS__BTLOBJ__is_damage_motion(u32 a0, u32, u32, u32) {
     u32* p = YS_BTL(a0)->motion_w;
@@ -1095,6 +1100,8 @@ namespace src25 {
 
 // 186d18
 namespace src25 {
+// Returns whether the battle object is playing a reflect (guard) motion (kinds 140 to
+// 150).
 bool YS__BTLOBJ__is_reflect_motion(u8* a0) asm("YS__BTLOBJ__is_reflect_motion");
 bool YS__BTLOBJ__is_reflect_motion(u8* a0) {  // check_size140to150
     u32* p = YS_BTL(a0)->motion_w;
@@ -1657,6 +1664,7 @@ namespace YS {
 class SHEET { public: void mpdrive(f32 ratio); };
 }
 extern "C" void YS__SHEET__set_mpdrive_time(u32, f32);
+// Drives the MP bar recharge by a ratio.
 void YS::SHEET::mpdrive(f32 ratio) {
     f32 f0 = ratio;
     YsSheetSub12c* t7 = (YsSheetSub12c*)YS_SHEET(this)->field_12c;
@@ -1769,6 +1777,7 @@ static inline bool Bit187920(u32 x, u32 m) { return (x & m) != 0; }
 
 // 187920
 namespace src37 {
+// Returns whether a battle object is invincible now (by any of its flags).
 s32 YS__BTLOBJ___OVR_is_star(u8* p) asm("YS__BTLOBJ___OVR_is_star");
 s32 YS__BTLOBJ___OVR_is_star(u8* p) {
     s32 r = 0;
@@ -1848,6 +1857,7 @@ out:
 
 // 187b30
 namespace src15 {
+// Returns the first free slot of an action table (128 slots), or 0.
 u32 YS__ACT__TABLE__find_free(u32 a0) asm("YS__ACT__TABLE__find_free");
 u32 YS__ACT__TABLE__find_free(u32 a0) {
     if (a0 == 0u) return 0u;
@@ -2194,6 +2204,8 @@ void YS__ACT__start(W1804Obj* o, W1804Desc* d)
 
 // 1880b0
 namespace src7 {
+// Pushes an action by name: finds it in the action table and starts it, unless actions
+// are locked.
 void _ZN2YS3ACT4pushEPc(u32 a0, u32 a1) asm("_ZN2YS3ACT4pushEPc");
 void _ZN2YS3ACT4pushEPc(u32 a0, u32 a1) {
     u32 s0 = a0;
@@ -2433,6 +2445,7 @@ extern E12_1c608c0 ys_act_shout_list[64] asm("ys_act_shout_list");
 
 // 188490
 namespace src54 {
+// Adds a shout (voice line) to the first free slot of the 64-entry list.
 void act_shout_list_add(s32 a, s32 b, f32 c) asm("act_shout_list_add");
 void act_shout_list_add(s32 a, s32 b, f32 c) {
     s32 i = 0;

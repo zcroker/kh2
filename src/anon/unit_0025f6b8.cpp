@@ -1599,6 +1599,7 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 func_0028be58(u32) asm("func_0028be58");
+// Returns whether any part of the camp item list still exists.
 /*TARGET 00262290*/
 s32 Tz__CmItem__isExistCategory(void) asm("Tz__CmItem__isExistCategory");
 s32 Tz__CmItem__isExistCategory(void) {
@@ -1977,6 +1978,7 @@ void CmItem_FadeOutWarn(void*) asm("_ZN2Tz6CmItem11FadeOutWarnEv");
 u8* func_00257770(void) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_0028dac8(void*, s32) asm("func_0028dac8");
+// Fades out the camp item warning parts.
 /*TARGET 00262c40*/
 void CmItem_FadeOutWarn(void*) asm("_ZN2Tz6CmItem11FadeOutWarnEv");
 void CmItem_FadeOutWarn(void*) {
@@ -2122,6 +2124,7 @@ u8* func_00257770(void) asm("func_00257770");
 void func_0028dac8(u8*, u32) asm("func_0028dac8");
 void func_0027e6e0(void) asm("func_0027e6e0");
 void cm_FadeOutStock(void* self) asm("_ZN2Tz6CmItem12FadeOutStockEv");
+// Fades out the stock display in camp menu mode 12.
 /*TARGET 00262fa0*/
 void cm_FadeOutStock(void* self) asm("_ZN2Tz6CmItem12FadeOutStockEv");
 void cm_FadeOutStock(void* self) {
@@ -2192,6 +2195,7 @@ void Tz__CmItem__isExistUseList(void) {
 // 00263160 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n00263160 {
 u32 func_00257770(u32, u32, u32, u32) asm("_Z13func_00257770jjjj");
+// Probably returns whether the camp menu top work is in state 300.
 /*TARGET 00263160*/
 u32 is_field796_eq300(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17is_field796_eq300jjjj");
 u32 is_field796_eq300(u32 a0, u32 a1, u32 a2, u32 a3) {

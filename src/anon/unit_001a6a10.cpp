@@ -114,6 +114,7 @@ void YS__TEAMWORK__FreeAll(void) {
 // ---- two object constructors ----
 
 struct B600 { u32 lo : 3; u32 m : 4; u32 rest : 25; };
+// Field object constructor: builds the battle object and sets field-object defaults.
 void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) asm("YS__FIELDOBJ__ctor_base");
 void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) {
     f_btlobj_ctor(p, a, 4, b);
@@ -124,6 +125,7 @@ void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) {
     ((YsBtlObj*)p)->field_abc[0] |= 4;
 }
 
+// Field object constructor: builds the battle object and sets field-object defaults.
 void YS__FIELDOBJ__FIELDOBJ(u8* p, u32 a, u32 b) asm("YS__FIELDOBJ__FIELDOBJ");
 void YS__FIELDOBJ__FIELDOBJ(u8* p, u32 a, u32 b) {
     f_btlobj_ctor(p, a, 4, b);

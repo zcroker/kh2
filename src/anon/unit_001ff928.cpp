@@ -8,6 +8,7 @@
 #include "../common/types.h"
 namespace n001ff928 {
 struct S { u8 a, b; u16 c, d, e; };
+// Effect part init: clears its work.
 void func_001ff928(u8* o, u8* t) asm("func_001ff928");
 void func_001ff928(u8* o, u8* t) {
     S* s = (S*)(o + (*(s32**)(t + 12))[0] + 160);

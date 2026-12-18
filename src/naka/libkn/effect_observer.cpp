@@ -72,6 +72,7 @@ EffectObserver::~EffectObserver() {
     if (*owner == this) *owner = 0;
 }
 
+// Forgets all watched effects: count to 0 and all 32 object/id pairs cleared.
 void EffectObserver::clear() {
     s32 i;
     entryNum = 0;

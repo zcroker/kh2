@@ -336,6 +336,7 @@ u32 npc_is_turn_fading(u32 npc) {
 // ---- 0018b1b8 from src/anon/tiny_auto80_fptr4.cpp
 namespace n0018b1b8 {
 u32 func_0018c598(u32, u32, u32, u32) asm("_Z13func_0018c598jjjj");
+// Runs an NPC's routine action.
 u32 func_0018b1b8(u32 npc, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018b1b8jjjj");
 u32 func_0018b1b8(u32 npc, u32 a1, u32 a2, u32 a3) {
     u32 r4 = npc, r5 = a1, r6 = a2, r7 = a3, result;
@@ -1051,6 +1052,7 @@ void npc_trap_rtn_action_clear(BD_VALUE* bd) { npc_rtn_action_reset(bd); }
 
 // ---- 0018c438 (RTN_ACTION clear; store order written rotated to get the retail schedule under -g)
 namespace n0018c438 {
+// Resets an NPC routine action to empty.
 void npc_rtn_action_reset(YsNpcRtnAction* p) asm("_Z20npc_rtn_action_resetjjjj");
 void npc_rtn_action_reset(YsNpcRtnAction* p) {
     p->reached = 0;
@@ -1134,6 +1136,7 @@ s32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u32 param_type) {
 // ---- 0018c570 from src/anon/tiny_auto80_queue.cpp
 namespace n0018c570 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Counts down an NPC routine action's timer by the frame time.
 void npc_rtn_action_tick_timer(u32 rtn_action) asm("_Z25npc_rtn_action_tick_timerj");
 void npc_rtn_action_tick_timer(u32 rtn_action) {
     f32 timer = ((YsNpcRtnAction*)rtn_action)->timer;
@@ -1151,6 +1154,7 @@ struct Uc4Tgt { u8 pad[0x154]; s32 state; u8 pad2[0xa4c - 0x158]; u32 id; };
 struct Uc4 { s32 kind; u8 pad4[8]; Uc4Tgt* tgt; u8 pad10[0x20]; u8 on; u8 pad31[0x1f]; f32 time; };
 s32 npc_collides_with_player(u32, s32) asm("npc_collides_with_player");
 s32 YS__OBJ__is_exist(Uc4Tgt*) asm("YS__OBJ__is_exist");
+// NPC routine action check: returns 1 when the action is off or timed out.
 u32 u_call4_0018c598(u32 a, u32 b, u32 c, u32 d) asm("_Z16u_call4_0018c598jjjj");
 u32 u_call4_0018c598(u32 a, u32 b, u32 c, u32 d) {
     Uc4* u = (Uc4*)a;

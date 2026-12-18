@@ -411,6 +411,8 @@ V1d2e68 YS__ACTION_LM_DOLPHIN__GetNearVector(void* self, O1d2e68* o) {
 namespace n001d3000 {
 struct Lerp1d3000 { u8 pad[240]; f32 hiVal; f32 loVal; f32 hi; f32 lo; };
 extern Lerp1d3000* ys_pref_player asm("ys_pref_player");
+// Maps a value to the player's preference curve, linear between the limits and clamped
+// outside.
 f32 lerp_param_clamped(f32 x) asm("lerp_param_clamped");
 f32 lerp_param_clamped(f32 x) {
     Lerp1d3000* t = ys_pref_player;

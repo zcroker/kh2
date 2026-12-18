@@ -661,6 +661,7 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Returns whether the munny display or its sequence is still registered.
 u32 munnydraw_is_exist(void* a0) asm("munnydraw_is_exist");
 u32 munnydraw_is_exist(void* a0) {
     TzDrawParts* s0 = (TzDrawParts*)a0;
@@ -941,6 +942,7 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Returns whether the play time display or its sequence is still registered.
 u32 timedraw_is_exist(void* a0) asm("timedraw_is_exist");
 u32 timedraw_is_exist(void* a0) {
     TzDrawParts* s0 = (TzDrawParts*)a0;
@@ -1089,6 +1091,7 @@ void func_002907c0(u32 self, u32 base, u32 count) {
 namespace n00290820 {
 u32 Tz__MenuFile__free(u32, u32, u32, u32) asm("Tz__MenuFile__free");
 extern u8 tz_menu_file_vtable asm("tz_menu_file_vtable");
+// Menu file destructor body: puts back its vtable and releases the file.
 u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("wordarray_destruct");
 u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -1104,6 +1107,7 @@ u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00290848 {
 u32 Tz__MenuFile__free(u32, u32, u32, u32) asm("Tz__MenuFile__free");
 extern u8 tz_menu_file_vtable asm("tz_menu_file_vtable");
+// Menu file destructor body: puts back its vtable and releases the file.
 u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MenuFile__dtor");
 u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;

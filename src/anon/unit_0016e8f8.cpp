@@ -583,6 +583,7 @@ namespace n0016f8d0 {
 s32 objentry_find_friend_priority(s32) asm("objentry_find_friend_priority");
 extern void* D_004f63a8 asm("D_004f63a8");
 extern void* D_004f63ac asm("D_004f63ac");
+// Sets the cache priority of the ally files from the current ally.
 void objentry_set_friend_priority(void* p) asm("objentry_set_friend_priority");
 void objentry_set_friend_priority(void* p) {
     s32 v = objentry_find_friend_priority((s32)p);
@@ -890,6 +891,7 @@ void YS__CACHE_BUFF__HEADER__transfer(CObj* o) {
 
 // 0016ffc8 (from src/anon/batch_w24.cpp)
 namespace n0016ffc8 {
+// Returns the keep priority of a cached file; some ally files get a special one.
 s32 ys_cache_get_priority(YsCacheHeader* p) asm("ys_cache_get_priority");
 s32 ys_cache_get_priority(YsCacheHeader* p) {
     s32 v = p->priority;
@@ -1318,6 +1320,7 @@ u32 cache_buff_alloc(const char* name, s32 n) {
 // 00170950 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n00170950 {
 u32 YS__CACHE_BUFF__SearchByAddr(u32, u32, u32, u32) asm("YS__CACHE_BUFF__SearchByAddr");
+// Finds a cached file by its address and drops one reference from it.
 u32 func_00170950(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00170950");
 u32 func_00170950(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
@@ -1398,6 +1401,7 @@ next:
 namespace n00170a50 {
 u32 YS__CACHE_BUFF__remove_header(...) asm("YS__CACHE_BUFF__remove_header");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
+// Removes every header of the file cache list.
 void func_00170a50(void) asm("func_00170a50");
 void func_00170a50(void) {
     u32 a0 = (u32)ys_cache_buff_list;
@@ -1466,6 +1470,8 @@ void func_00170c00(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00170c00");
 extern u32 D_0034dca8 asm("D_0034dca8");
 extern u32 D_0034dc9c asm("D_0034dc9c");
 extern u8 D_01c5c440 asm("D_01c5c440");
+// Debug timing helper: adds the next value from a table to a running sum and moves to
+// the next entry.
 void func_00170c00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00170c00");
 void func_00170c00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = *(u32*)&D_0034dca8;

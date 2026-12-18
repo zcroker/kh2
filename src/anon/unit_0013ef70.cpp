@@ -399,6 +399,7 @@ void func_0013f518(ObjCamData* a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0013f538 from src/anon/tiny_auto80.cpp
 namespace n0013f538 {
 struct W538 { u8 pad0[56]; u8 b38; u8 b39; u8 b3a; u8 b3b; u32 w3c; u32 w40; u32 w44; };
+// Clears the camera's state fields.
 void dk__ObjCamera__clearState(W538* a0, u32 a1, u32 a2, u32 a3) asm("_Z25dk__ObjCamera__clearStatejjjj");
 void dk__ObjCamera__clearState(W538* a0, u32 a1, u32 a2, u32 a3) {
     a0->b38 = 0;
@@ -444,6 +445,7 @@ void dk__ObjCamera__reset(u8* p) {
 
 // ---- 0013f5f0 from src/anon/tiny_leaf_fpu.cpp
 namespace n0013f5f0 {
+// Camera: makes the preset field of view and roll the default ones.
 void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32dk__ObjCamera__setDefaultFovRolljjjj");
 void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;

@@ -1058,6 +1058,7 @@ extern s32 D_00348820 asm("D_00348820");
 extern u8 D_00348830[][80] asm("D_00348830");
 s32 mat4_transform_vecs(void*) asm("mat4_transform_vecs");
 s32 occlusion_frustum_contains_points(void*, void*) asm("occlusion_frustum_contains_points");
+// Returns whether an octree node is culled (outside the view or hidden by an occluder).
 s32 dk__Octree__isCulled(void* a, void* b) asm("dk__Octree__isCulled");
 s32 dk__Octree__isCulled(void* a, void* b) {
     s32 i;

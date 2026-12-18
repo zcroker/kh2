@@ -232,6 +232,7 @@ void operator delete(void*) asm("pax_heap_free_1");
 
 void pax_heap_free_2(void*) asm("pax_heap_free_2");
 struct W41Own { u8 pad[0x58]; W41Outer* obj; u32 flags; };
+// Effect manager delete: frees its object the way it was allocated.
 /*TARGET 001ded98*/
 void ryj__PAX__MANAGER__dtor_delete(W41Own* p) asm("ryj__PAX__MANAGER__dtor_delete");
 void ryj__PAX__MANAGER__dtor_delete(W41Own* p) {
@@ -916,6 +917,7 @@ namespace n001dffd8 {
 
 extern s32 D_00352b50 asm("D_00352b50");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
+// Returns whether a bound effect should turn off because its owner is gone or hidden.
 /*TARGET 001dffd8*/
 s32 ryj__PAX__MANAGER__bind_effect_off(RyjPaxObj* p) asm("ryj__PAX__MANAGER__bind_effect_off");
 s32 ryj__PAX__MANAGER__bind_effect_off(RyjPaxObj* p) {
@@ -935,6 +937,8 @@ namespace n001e0058 {
 void SOUND__destroySe(s32, s32) asm("SOUND__destroySe");
 void ryj__PAX__free_buffer(RyjPaxObj*) asm("ryj__PAX__free_buffer");
 void pax_heap_free(RyjPaxObj*) asm("pax_heap_free");
+// Frees a finished effect: stops its sound with a fade, frees its buffer and gives its
+// memory back.
 /*TARGET 001e0058*/
 void ryj__PAX__watch(RyjPaxObj* p) asm("ryj__PAX__watch");
 void ryj__PAX__watch(RyjPaxObj* p) {

@@ -227,6 +227,7 @@ namespace n001d7778 {
 u32 YS__HE_COLOSSEUM__check_unlock_106() asm("YS__HE_COLOSSEUM__check_unlock_106");
 u32 YS__HE_COLOSSEUM__check_unlock_103() asm("YS__HE_COLOSSEUM__check_unlock_103");
 u32 YS__HE_COLOSSEUM__check_unlock_104() asm("YS__HE_COLOSSEUM__check_unlock_104");
+// Runs the Coliseum unlock checks.
 u32 func_001d7778(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7778");
 u32 func_001d7778(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -304,6 +305,7 @@ void YS__HE_COLOSSEUM__check_unlock_104(void) {
 namespace n001d7940 {
 u8* func_001ba158(void) asm("func_001ba158");
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
+// Starts an Olympus Coliseum match: clears the prize record and restores the party.
 void YS__HE_COLOSSEUM__Start(void) asm("YS__HE_COLOSSEUM__Start");
 void YS__HE_COLOSSEUM__Start(void) {
     YsColosseumRecord* v = (YsColosseumRecord*)func_001ba158();
@@ -440,6 +442,7 @@ u32 STOP::is_stop() {
 
 // 001d7b90 (from src/anon/tiny_leaf.cpp)
 namespace n001d7b90 {
+// Returns whether a stop (freeze) still allows damage reactions.
 u32 YS__STOP__is_damage_reaction(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__STOP__is_damage_reaction");
 u32 YS__STOP__is_damage_reaction(u32 stopDataArg, u32 a1, u32 a2, u32 a3) {
     u32 stopData = stopDataArg, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -473,6 +476,7 @@ u32 func_001d7bb8(u16* p) {
 // 001d7bd0 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d7bd0 {
 void YS__MISSION2D__init(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__MISSION2D__init");
+// Mission watch display init.
 u32 YS__MISSION_WATCH__init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__MISSION_WATCH__init");
 u32 YS__MISSION_WATCH__init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
@@ -487,6 +491,7 @@ u32 YS__MISSION_WATCH__init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 // 001d7c00 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n001d7c00 {
 u32 YS__MISSION2D__set_param(u32, u32, u32, u32) asm("YS__MISSION2D__set_param");
+// Sets the parameters of a mission watch display.
 u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MISSION_WATCH__set_param");
 u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u, r17 = 0u;
@@ -1149,6 +1154,7 @@ void func_001d8820(u32 a0) {
 namespace n001d8898 {
 u32 func_001bb4a0() asm("func_001bb4a0");
 u32 func_001bbcb0() asm("func_001bbcb0");
+// Returns whether a mission counter is in its warning range.
 u32 YS__MISSION__IsCountWarning(s32 i) asm("YS__MISSION__IsCountWarning");
 u32 YS__MISSION__IsCountWarning(s32 i) {
     if (func_001bb4a0()) {
@@ -1507,6 +1513,7 @@ void YS__MISSION__WarningGauge(u8 on, s32 i) {
 // 001d9028 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001d9028 {
 u32 YS__MISSION__init_mission2d(u32, u32, u32, u32) asm("YS__MISSION__init_mission2d");
+// Starts a mission combo counter in its slot.
 u32 YS__MISSION__start_combo(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MISSION__start_combo");
 u32 YS__MISSION__start_combo(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;

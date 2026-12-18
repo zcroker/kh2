@@ -44,6 +44,7 @@ s32 vsb_voice_play(u32 a, u32 b, u32 c, u32 d) {
 namespace n002b96a4 {
 s32 vsb_find_voice(u32, u32, u32*, u32*) asm("vsb_find_voice");
 s32 ssl_send_command(s32, s32, s32) asm("ssl_send_command");
+// Stops a sound bank voice.
 /*TARGET 002b96a4*/
 s32 vsb_voice_stop(u32 a, u32 b) asm("vsb_voice_stop");
 s32 vsb_voice_stop(u32 a, u32 b) {

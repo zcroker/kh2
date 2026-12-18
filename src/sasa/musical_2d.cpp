@@ -39,6 +39,7 @@ char* musical_2d_file_name(void) {
     return sa_musical_2d_file_name;
 }
 
+// Musical event 2D: allocates the layout work.
 u32 sa__MUSICAL_2D__read() {
     u8* p = (u8*)func_001050d8(144);
     func_0023f800(p);
@@ -48,6 +49,7 @@ u32 sa__MUSICAL_2D__read() {
     return func_0023fa70(sa_musical_2d_work, musical_2d_file_name(), -200);
 }
 
+// Musical event 2D: loads the layout file and links its parts.
 void sa__MUSICAL_2D__init(void) {
     func_0023fa90(sa_musical_2d_work, musical_2d_file_name());
     u32 a = func_0023f908(sa_musical_2d_work, 0);

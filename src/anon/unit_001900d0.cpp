@@ -373,6 +373,7 @@ namespace n001906f0 {
 struct u128 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__TARGET__make_collision(void*, void*) asm("YS__TARGET__make_collision");
 void obj_get_distance(void*, void*) asm("obj_get_distance");
+// Probably gets the distance from a target's collision shape to a point.
 void YS__TARGET__get_dist(void* a, u128* v) asm("YS__TARGET__get_dist");
 void YS__TARGET__get_dist(void* a, u128* v) {
     u32 buf[8];

@@ -121,6 +121,7 @@ u32 Tz__ItemStat__CheckParam(u32, u32) asm("Tz__ItemStat__CheckParam");
 void Tz__ItemStat__Update(u32, u32, u32, u32) asm("Tz__ItemStat__Update");
 void Tz__ItemStat__UpdateNewItem(u32, u32, u32, u32, u32) asm("Tz__ItemStat__UpdateNewItem");
 void Tz__ItemStat__UpdateNextStat(u32, u32, u32, u32, u32, u32, u32) asm("Tz__ItemStat__UpdateNextStat");
+// Creates the equipment stat display, marking the stats that change.
 void Tz__ItemStat__CreateEquip(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("Tz__ItemStat__CreateEquip");
 void Tz__ItemStat__CreateEquip(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
     Tz__ItemStat__CreateSeq(a, e);

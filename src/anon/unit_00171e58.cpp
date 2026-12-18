@@ -1129,6 +1129,7 @@ extern Vec4 D_01c5f4e0 asm("D_01c5f4e0");
 void func_00175538(void) asm("func_00175538");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 Vec4 func_00143e50(u16, int) asm("func_00143e50");
+// Debug trap: shows the normal of a map polygon.
 void YS__trap_bg_get_normal(void* p) asm("YS__trap_bg_get_normal");
 void YS__trap_bg_get_normal(void* p) {
     if (!D_01c5f4d0) {

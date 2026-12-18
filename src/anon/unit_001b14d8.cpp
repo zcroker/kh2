@@ -28,6 +28,7 @@ extern u8 ys_light_lights_off;
 void YS__LIGHT__Exec();
 void func_001b18e8();
 u8* func_00102c18_14d8(u32, u32, void (*)()) asm("func_00102c18");
+// Sets up the light system: empty list, 16 free light slots.
 void YS__LIGHT__Init() {
     ys_light_list.a = 0;
     ys_light_list.b = 0;
@@ -232,6 +233,7 @@ void YS__LIGHT__destroy(u1b14d8_list::N1b* n) {
 
 // 0x1b1b58: steps the effect's fade; 0 once it has faded out.
 void YS__FADE__exec(...);  // float_accumulate_clamped
+// Runs a light's fade; returns 0 once it has faded out.
 u32 fade_exec_is_active(u8* lightArg) {
     u8* light = lightArg;
     YS__FADE__exec(light + 8);
@@ -249,6 +251,7 @@ u8 func_001b1b98(u8* p) {
 
 // 0x1b1bb8: sets the effect's colour and fades it in.
 void YS__LIGHT__fadein(u8*);
+// Sets a light's colour and fades it in.
 void YS__LIGHT__set_color(u8* p, u32 r, u32 g, u32 b, u32 a) {
     u8* c = p + 20;
     p[20] = r;

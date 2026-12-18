@@ -34,6 +34,7 @@ namespace n002029a0 {
 extern u8 ppp_data_header asm("ppp_data_header");
 // alloc_aligned16
 extern "C" void pppFree(...) asm("pppFree");
+// Effect part end: frees the work buffer of a poly effect.
 /*TARGET 002029a0*/
 void pppRyjDrawShipolyDes(u32 a0, u8* a1) asm("_Z20pppRyjDrawShipolyDesjPh");
 void pppRyjDrawShipolyDes(u32 a0, u8* a1) {

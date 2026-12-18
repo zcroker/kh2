@@ -32,6 +32,7 @@ namespace n001374c8 {
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 u32 func_0013d7e0(void) asm("func_0013d7e0");
 void func_00138d60(void*, u32, u32, u32, u32, u32, u32) asm("func_00138d60");
+// Treasure info base init: makes its 2D object and sets its defaults.
 void dk__TREASURE_INFO_BASE__init(u8* t, f32 f, u32 a, u32 b, u32 c) asm("dk__TREASURE_INFO_BASE__init");
 void dk__TREASURE_INFO_BASE__init(u8* t, f32 f, u32 a, u32 b, u32 c) {
     u32 x = func_0013a7e8(1);

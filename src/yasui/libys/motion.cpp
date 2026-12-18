@@ -251,6 +251,7 @@ u32 func_0017eda8(u32 motion, u32 id) {
 namespace g11 {
 u32 func_001a97b8(u32, s32) asm("func_001a97b8");
 
+// Finds a motion by id, first in the override motion set, then in the base set.
 u32 YS__MOTION__start_id(u32* motion_sets, s32 id) {
     if (id < 0 || motion_sets[0] == 0) return 0;
     if (motion_sets[1]) {
@@ -699,6 +700,7 @@ void* YS__MOTION__id_to_num(void*) asm("YS__MOTION__id_to_num");
 void* YS__MOTION__start_id(void*, void*) asm("YS__MOTION__start_id");
 u8* bar_find_nth(void*, u32, u32) asm("bar_find_nth");  // entry_array_find_nth
 
+// Returns whether the current motion has a change point in its data.
 s32 YS__MOTION__is_change(u8* motion) {
     void* anim = YS__MOTION__start_id(motion, YS__MOTION__id_to_num(motion));
     if (anim) {
@@ -795,6 +797,7 @@ u32 func_0017f5e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace g24 {
 u32 YS__MOTION__push_queue(u32, u32, u32, u32) asm("YS__MOTION__push_queue");
 
+// Queues a motion that continues from the current one.
 u32 YS__MOTION__cont_push(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, req = 0u, flags = 0u;
     req = YS__MOTION__push_queue(r4, r5, r6, r7);
@@ -1252,6 +1255,7 @@ f32 to_2f9a38(f32, f32) asm("to_2f9a38");  // to_2f9a38
 struct Obj17f { u8 pad[160]; Vq pos; Vq rot; };
 Vq motion_get_root_trans(Obj17f*) asm("motion_get_root_trans");
 
+// Applies the root bone movement of the motion to the object position.
 void motion_apply_root_delta(Obj17f* p) {
     Vq t = motion_get_root_trans(p);
     Vq* rot = &p->rot;

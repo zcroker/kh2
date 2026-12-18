@@ -68,6 +68,7 @@ s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) {
 // ---- 001bc688 from src/yasui/libys/commandmenu.cpp
 namespace n001bc688 {
 struct COMMAND_SLOT { u16 h0; u16 h2; u8 b4; u8 b5; u8 b6; u8 pad7; u32 w8; };
+// Clears a command menu slot.
 void slot_clear(COMMAND_SLOT* self) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void slot_clear(COMMAND_SLOT* self) {
     self->h0 = 0;
@@ -123,6 +124,7 @@ void menu_reset_cursor(YS::COMMAND_MENU_Layout* m) {
 // ---- 001bc730 from src/anon/batch_w35.cpp
 namespace n001bc730 {
 void func_001bc720(u8*) asm("func_001bc720");
+// Moves the command menu cursor to entry i if it exists, else resets the cursor.
 void YS__COMMAND_MENU__set_cursor(u8* p, s32 i) asm("YS__COMMAND_MENU__set_cursor");
 void YS__COMMAND_MENU__set_cursor(u8* p, s32 i) {
     if (i < YS_CMDMENU(p)->count) {

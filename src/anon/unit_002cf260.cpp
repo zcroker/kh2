@@ -112,6 +112,7 @@ struct ElemQ_w8024 { s32 a; SubQ_w8024 b; s32 c[8]; ElemQ_w8024() : a(0) { c[0]=
 extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
 extern ElemQ_w8024* ti_mg_obj_members asm("ti_mg_obj_members");
 extern s32 D_00361fa8 asm("D_00361fa8");
+// Allocates the work array for n minigame objects.
 /*TARGET 002cf320*/
 void Ti__MGObj__alloc_work(s32 n) asm("Ti__MGObj__alloc_work");
 void Ti__MGObj__alloc_work(s32 n)
@@ -148,6 +149,7 @@ namespace n002cf438 {
 struct V4g { f32 x, y, z, w; V4g(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
 u8* YS__OBJENTRY__Appear(u32, V4g*, f32) asm("YS__OBJENTRY__Appear");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
+// Makes a minigame object appear by id.
 u8* func_002cf438(u32 id) asm("func_002cf438");
 u8* func_002cf438(u32 id)
 {
@@ -545,6 +547,8 @@ u32 obj_init_field1416_bit800(u32) asm("_Z25obj_init_field1416_bit800j");
 u32 Ti__MGObj__clear_fields(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23Ti__MGObj__clear_fieldsjjjjjjjj");
 extern u8 ti_mg_obj_vtable asm("ti_mg_obj_vtable");
 u32 func_001b3b70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b3b70jjjjjjjj");
+// Minigame object constructor: builds the base object, sets the minigame vtable, clears
+// its flags and marks it with flag 0x08000000.
 /*TARGET 002cfeb0*/
 u32 obj_init_field1416_bit800(u32 a0) asm("_Z25obj_init_field1416_bit800j");
 u32 obj_init_field1416_bit800(u32 a0) {  // obj_init_field1416_bit800
@@ -1749,6 +1753,7 @@ u32 Ti__MGOarashi__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d1818 {
 u32 Ti__MiniGame__dtor_base(u32, u32, u32, u32) asm("_Z23Ti__MiniGame__dtor_basejjjj");
 extern u8 ti_mg_oarashi_vtable asm("ti_mg_oarashi_vtable");
+// Windstorm minigame destructor body: puts back its vtable and runs the base destructor.
 /*TARGET 002d1818*/
 u32 Ti__MGOarashi__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Ti__MGOarashi__dtorjjjj");
 u32 Ti__MGOarashi__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {

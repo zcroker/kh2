@@ -100,6 +100,7 @@ u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) {
 namespace n00194830 {
 u32 YS__AREAINFO__test_bit(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
 u32* YS__AREAINFO__Get(u32, u32, u32, u32) asm("YS__AREAINFO__Get");
+// Tests a bit of an area info entry.
 u32 YS__AREAINFO__test_bit(u32 a, u32 b, u32 c, u32 d) {
     u32* r = YS__AREAINFO__Get(a, b, c, d);
     if (r) {
@@ -242,6 +243,7 @@ void func_001949f8() { D_01c61af5 = 1; }
 // ---- 00194a08 from src/anon/tiny_jal_wrappers.cpp
 namespace n00194a08 {
 u32 YS__AREAINFO__Get(u32, u32, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
+// Returns a byte of the current area's info.
 u32 ys_areainfo_current_byte52(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26ys_areainfo_current_byte52jjjj");
 u32 ys_areainfo_current_byte52(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;

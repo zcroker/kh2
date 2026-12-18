@@ -123,6 +123,7 @@ void EFFECT::Exec(void) {
     } while (i >= 0);
 }
 
+// Keeps a dying effect in a small ring buffer, fading out the oldest.
 void EFFECT::AddDeadEffect(ryj::EFFECT* e) {
     if (!e) return;
     DEAD_RING* ring = &s_dead;

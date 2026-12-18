@@ -389,6 +389,7 @@ void func_00114550(u8* p) {
 
 // 00114580 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00114580 {
+// Ally save data constructor: clears all its bytes.
 /*TARGET 00114580*/
 void kn__FriendSaveRam__FriendSaveRam(u32 frSaveRam) asm("_Z32kn__FriendSaveRam__FriendSaveRamj");
 void kn__FriendSaveRam__FriendSaveRam(u32 frSaveRam) {

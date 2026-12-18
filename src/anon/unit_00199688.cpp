@@ -110,6 +110,8 @@ extern u8 D_00350378 asm("D_00350378");
 extern u8 D_0032bae2 asm("D_0032bae2");
 W1767V* func_0016e920(s32) asm("func_0016e920");
 s32 func_0016f448(u8) asm("func_0016f448");
+// Checks whether a group member can appear (data loaded, not over the limit, right story
+// flag).
 s32 YS__UNIT_GROUP__init_appear_sub(W1767D* p) asm("YS__UNIT_GROUP__init_appear_sub");
 s32 YS__UNIT_GROUP__init_appear_sub(W1767D* p) {
     s32 r = 0;
@@ -1173,6 +1175,7 @@ u32 UG_get_rtn_param(UnitGroup* self) {
 
 // 0019b328 (from src/anon/batch_w28.cpp)
 namespace n0019b328 {
+// Returns the path with an id from a unit group (any path for -1).
 u8* YS__UNIT_GROUP__get_path(UnitGroup* p, s32 id) asm("YS__UNIT_GROUP__get_path");
 u8* YS__UNIT_GROUP__get_path(UnitGroup* p, s32 id) {
     u16* e = p->paths;
@@ -1237,6 +1240,7 @@ extern s32 ys_unit_group_state asm("ys_unit_group_state");
 extern E56 D_01c62198[] asm("D_01c62198");
 extern u8 ys_unit_group_table asm("ys_unit_group_table");
 void idset_group_clear_current(void*) asm("idset_group_clear_current");
+// Resets the current member set of each unit group.
 void func_0019b478(void) asm("func_0019b478");
 void func_0019b478(void) {
     for (s32 i = 0; i < ys_unit_group_state; i++) {

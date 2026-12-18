@@ -343,6 +343,7 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 u32 func_0028be58(u32) asm("func_0028be58");
 void func_0028bd60(u32) asm("func_0028bd60");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
+// Sets up the looping list of the customize screen for the current list kind.
 /*TARGET 00272468*/
 void Tz__CmCustom__SetLoopList(void) asm("Tz__CmCustom__SetLoopList");
 void Tz__CmCustom__SetLoopList(void) {

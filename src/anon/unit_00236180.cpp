@@ -542,6 +542,7 @@ u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002369f0 {
 u32 YI__IMAGE_FREEZE__free_images(u32, u32, u32, u32) asm("_Z29YI__IMAGE_FREEZE__free_imagesjjjj");
 extern u8 yi_image_freeze_vtable asm("yi_image_freeze_vtable");
+// Image freeze destructor body: puts back its vtable and frees the frozen images.
 /*TARGET 002369f0*/
 u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YI__IMAGE_FREEZE__dtorjjjj");
 u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eac8_then_call
@@ -668,6 +669,7 @@ void YI__IMAGE_FREEZE__free_images(void* imageFreezeRaw) {
 
 // 00236ca8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00236ca8 {
+// Returns a pointer to entry n of the frozen image array (416 bytes per entry).
 /*TARGET 00236ca8*/
 u32 func_00236ca8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00236ca8jjjjjjjj");
 u32 func_00236ca8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

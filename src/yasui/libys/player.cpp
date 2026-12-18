@@ -165,6 +165,7 @@ void func_00140d38(u32, s32) asm("func_00140d38");
 void func_001586b8(void) asm("func_001586b8");
 void dk__LightCycleCamera__start(void) asm("dk__LightCycleCamera__start");
 
+// Starts the player camera kind used in the current world (normal, Light Cycle, others).
 void YS__PLAYER__start_player_camera(u32 a) {
     switch (D_0034ece8) {
     case 0: func_00140d38(a, YS__AREAINFO__IsIndoor() != 0); break;
@@ -183,6 +184,8 @@ u32 YS__UNIT__SetPlayer(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__UNIT__S
 u32 YS__INDICATION__start(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__INDICATION__start");
 extern u8 ys_player_res asm("ys_player_res");
 
+// Attaches the player: starts his camera, registers him as the unit player and sets his
+// resources.
 u32 YS__PLAYER__attach(u32 player) {
     u32 savedPlayer = player;
     ((u32(*)(u32))YS__PLAYER__start_player_camera)(player);
@@ -656,6 +659,7 @@ void YS__PARTY___OVR_post_exec(u32) asm("YS__PARTY___OVR_post_exec");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 typedef void (*VFn3)(void*, void*, void*);
 
+// Player post-update: in first-person view, turns him with the camera when allowed.
 void YS__PLAYER___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__PLAYER___OVR_post_execjjjj");
 void YS__PLAYER___OVR_post_exec(u32 player, u32, u32, u32) {
     if (dk__ObjCamera__isSubjective(player) && YS__OBJ__can_control(player)) {
@@ -1734,6 +1738,8 @@ u32 func_00179f10(u32) asm("func_00179f10");
 u32 YS__OBJ__set_ground_pos(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__OBJ__set_ground_pos");
 u32 func_0016bd60(u32 a0, u32 a1) asm("func_0016bd60");
 
+// Player: clears a flag, puts him on the ground, runs the shared state change and makes
+// him owner of his command menu.
 u32 func_00179f10(u32 player) {
     u32 savedPlayer = player;
     YS_PLAYER(player)->flags_7f8 &= (u32)-5;
@@ -2263,6 +2269,7 @@ namespace q61 {
 extern void* ys_player asm("ys_player");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 
+// Returns whether the player is in motion capture mode.
 u32 YS__PLAYER__IsMotionCapture(void) {
     u32 result = 0;
     if (YS__OBJ__is_exist(ys_player)) {

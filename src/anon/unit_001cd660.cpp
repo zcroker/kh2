@@ -490,6 +490,7 @@ extern char str_tag_magi[] asm("str_tag_magi");
 extern char str_tag_sstm[] asm("str_tag_sstm");
 u32 YS__PREF__Get(u32, const char*) asm("YS__PREF__Get");
 u32 offset_table_get_or_default(u32, u32, u32) asm("offset_table_get_or_default");
+// Reads the preference table and the player and form parameter blocks from it.
 void YS__PREF__Init(u32 a) asm("YS__PREF__Init");
 void YS__PREF__Init(u32 a) {
     ys_pref_table = a;
@@ -574,6 +575,8 @@ void YS__STDOBJ__STDOBJ_base(u8*, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 extern u8 ys_crowd_event_vtable[] asm("ys_crowd_event_vtable");
 extern u8 D_01d5b9e0[] asm("D_01d5b9e0");
 void YS__CROWDOBJ__inc_child(u32) asm("YS__CROWDOBJ__inc_child");
+// Crowd event constructor: builds the standard object, links it to its crowd and counts
+// it as a child.
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p, u32 a, u32 b) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, b, 4);
@@ -591,6 +594,8 @@ void YS__STDOBJ__STDOBJ_base(void*, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 void YS__CROWDOBJ__inc_child(void*) asm("YS__CROWDOBJ__inc_child");
 extern u8 ys_crowd_event_vtable[] asm("ys_crowd_event_vtable");
 extern u8 D_01d5b9e0[] asm("D_01d5b9e0");
+// Crowd event constructor: builds the standard object, links it to its crowd and counts
+// it as a child.
 void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) asm("YS__CROWD_EVENT__CROWD_EVENT");
 void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, b, 4);

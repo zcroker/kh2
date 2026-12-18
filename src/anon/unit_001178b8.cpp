@@ -211,6 +211,7 @@ void f(u8* o, s32 i, const Q* v) {
 
 // 00117b20 (was src/anon/tiny_leaf.cpp)
 namespace n00117b20 {
+// Sets bit 0x10 in entry n of a 64-byte entry table.
 /*TARGET 00117b20*/
 void entry64_set_bit10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17entry64_set_bit10jjjj");
 void entry64_set_bit10(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_set_bit10

@@ -133,6 +133,7 @@ void Tz__MenuCommon__SetOneInter(void) {
 
 // 0023d368 (was src/anon/auto80_199_queue.cpp)
 namespace n0023d368 {
+// Probably applies a pending screen setting change and remembers the new value.
 /*TARGET 0023d368*/
 void func_0023d368() asm("_Z13func_0023d368v");
 void func_0023d368() {

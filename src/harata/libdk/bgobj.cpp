@@ -494,6 +494,7 @@ static inline void VCopyM(M4* d, M4* s)
 }
 void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 M4* func_0011b7b0(M4*, u8*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
+// Builds a background object's matrix from its rotation and position.
 void dk__BgObj__calcMatrix(BgObjData* p) asm("dk__BgObj__calcMatrix");
 void dk__BgObj__calcMatrix(BgObjData* p)
 {

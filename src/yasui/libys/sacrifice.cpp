@@ -294,6 +294,7 @@ namespace n001c9df8 {
 inline void* operator new(unsigned int, void* p) { return p; }
 void* friend_get(s32) asm("_ZN2YS6FRIEND3GetEi");
 s32 obj_is_leave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
+// Returns 1 when an ally is currently leaving the field for a Drive or Summon.
 s32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
 s32 YS__SACRIFICE__IsExec(void) {
     s32 i;

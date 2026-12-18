@@ -817,6 +817,7 @@ void trap_bghit_get_cross_pos(BD_VALUE* bd) { bd->i = YS__BGHIT__get_kind(bd->i)
 // 002e8630 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n002e8630 {
 u32 Ts__XEMNAS__Get(u32, u32, u32, u32) asm("_Z15Ts__XEMNAS__Getjjjj");
+// Probably gets the Xemnas object linked to an object.
 /*TARGET 002e8630*/
 u32 func_002e8630(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e8630jjjj");
 u32 func_002e8630(u32 a0, u32 a1, u32 a2, u32 a3) {

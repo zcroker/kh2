@@ -276,6 +276,8 @@ u32 obj_ctor_arg(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_arg
 namespace n002de7c0 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 ti_mg_jump_pooh_vtable asm("ti_mg_jump_pooh_vtable");
+// Pooh jump minigame player destructor body: puts back its vtable and runs the base
+// destructor.
 /*TARGET 002de7c0*/
 u32 Ti__MGJumpPooh__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGJumpPooh__dtor_2jjjj");
 u32 Ti__MGJumpPooh__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -292,6 +294,8 @@ u32 Ti__MGJumpPooh__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002de7e8 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 ti_mg_jump_pooh_vtable asm("ti_mg_jump_pooh_vtable");
+// Pooh jump minigame player destructor body: puts back its vtable and runs the base
+// destructor.
 /*TARGET 002de7e8*/
 u32 Ti__MGJumpPooh__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20Ti__MGJumpPooh__dtorjjjj");
 u32 Ti__MGJumpPooh__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1015,6 +1019,7 @@ void func_0016aef0(u8*, V4_df040*) asm("func_0016aef0");
 V4_df040* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_0016ace0(u8*, V4_df040*) asm("func_0016ace0");
 void func_002deda8(u8*, u8*) asm("func_002deda8");
+// Pooh jump action: faces forward and moves Pooh to the jump depth.
 /*TARGET 002df040*/
 void Ti__ACTION_PO_JUMP__control(u8* actPoJump, u8* a1) asm("Ti__ACTION_PO_JUMP__control");
 void Ti__ACTION_PO_JUMP__control(u8* actPoJump, u8* a1) {
@@ -1352,6 +1357,7 @@ void set_float24_scaled(O*, f32, f32) asm("set_float24_scaled");
 void Ti__ACTION_PO_JUMP__start(O*, P*) asm("Ti__ACTION_PO_JUMP__start");
 
 struct Q { u8 pad[52]; s32 f52; };
+// Jump minigame: places Tigger at his start position from the config.
 void func_002df3f0(O* o, P* p) asm("func_002df3f0");
 void func_002df3f0(O* o, P* p)
 {

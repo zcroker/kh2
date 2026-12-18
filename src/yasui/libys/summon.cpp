@@ -450,6 +450,7 @@ void SUMMON::LeaveTink()
     save_data.summon_form = 0;
 }
 
+// Lists the Drive Forms Genie can copy (all forms except 3 that Sora has).
 s32 SUMMON::MakeGenieFormList(char* list)
 {
     s32 n = 0;

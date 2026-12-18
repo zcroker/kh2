@@ -41,6 +41,7 @@ namespace n0015a850 {
 ObjCommon_001050c8* func_001050c8(void) asm("func_001050c8");
 ObjCommon_001050c8* func_001050c8(void) asm("func_001050c8");
 extern u32 dk_blind_collision_buf asm("dk_blind_collision_buf");
+// Frees the blind collision buffer.
 void dk__BlindCollision__exit() asm("dk__BlindCollision__exit");
 void dk__BlindCollision__exit() {
     u32 v = dk_blind_collision_buf;

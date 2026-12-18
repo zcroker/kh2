@@ -98,6 +98,7 @@ u32 func_001bb4a0(void);
 YsMission* func_001bbcb0(void);
 void func_001bb468(void);
 
+// Clears the current mission.
 void YS__MISSION__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
@@ -334,6 +335,7 @@ void YS__MISSION__ShowInformation(s32 n) {
     if (n > 0) dk__INFORMATION__openInformationWindow(w1758_tail4_192048(n));
 }
 
+// Returns flag bit 4 of the current mission info.
 s32 YS__MISSION__info_flag_bit4(void) {
     s32 r = 0;
     if (func_001bb4a0()) {
@@ -518,6 +520,7 @@ void YS__MISSION__clear_flags528(u32 mask) {
     }
 }
 
+// Returns flag bit 11 of the current mission info.
 u32 YS__MISSION__info_flag_bit11(void) {
     u32 r = 0;
     if (func_001bb4a0()) {

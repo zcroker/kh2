@@ -370,6 +370,7 @@ void yi_sprite_select_group_thunk(void* p) { yi_sprite_select_group(p); }
 // 00237698 (was src/anon/batch_w2029_nsa.cpp)
 namespace n00237698 {
 struct W2029_O68 { u8 p0[8]; u8* f8; u16* fc; u8 p10[4]; u8* f14; u32 f18; u8 p1c[0x4c]; s32 f68; };
+// Selects sprite group n and its frame range.
 /*TARGET 00237698*/
 void yi_sprite_select_group(W2029_O68* o, s32 n) asm("yi_sprite_select_group");
 void yi_sprite_select_group(W2029_O68* o, s32 n) {

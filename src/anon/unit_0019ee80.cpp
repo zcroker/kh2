@@ -383,6 +383,7 @@ u32 bitset_test_after_count(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0019f578 from src/yasui/libys/recomflag.cpp
 namespace YS {
+// Clears the key of all 8 recommended-command flag entries.
 void RECOM_FLAG::clear() {
     u32 a0 = (u32)this;
     u32 t6 = (u32)((s32)a0 + 96);
@@ -512,6 +513,7 @@ struct E19f740 {
     s32 b;
     u8 c;
 };
+// Returns whether one of 8 entries matches a key and is not yet flagged.
 s32 has_entry12_flag_clear(E19f740* e, u32 a, s32 b) asm("has_entry12_flag_clear");
 s32 has_entry12_flag_clear(E19f740* e, u32 a, s32 b) {
     s32 m = -1;
@@ -589,6 +591,7 @@ namespace n0019f8c0 {
 u8* YS__PLACE__GetElem(void) asm("YS__PLACE__GetElem");
 u8* YS__PLACE__get_elem_data(void) asm("YS__PLACE__get_elem_data");
 struct PlaceElemHead { u16 field_0; u16 data_ofs; };  // data_ofs: offset of the element data from the element
+// Returns the data of the current place element, or 0.
 u8* YS__PLACE__get_elem_data(void) {
     u8* v = YS__PLACE__GetElem();
     if (v) {

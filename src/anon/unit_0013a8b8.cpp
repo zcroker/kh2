@@ -167,6 +167,8 @@ namespace dk {
 extern u8 D_0034805c asm("D_0034805c");
 extern "C" u32 dk__Sprite__update(...);
 extern "C" u32 YI__SEQUENCE__Control(...);
+// Command menu entry update: updates the sprite and, for entries past the visible count,
+// only steps its animation sequence.
 void COMMAND_ONE::update() {
     u32 s0 = (u32)this;
     dk__Sprite__update((u32)this);
@@ -236,6 +238,7 @@ namespace n0013aca0 {
 struct Pool13a { u8 pad[28224]; s32 free[36]; s32 n; };
 extern u8* D_00348058 asm("D_00348058");
 u8* dk__COMMAND_ONE__start(u8*, u32, u32, u32, u32, u32, u32) asm("dk__COMMAND_ONE__start");
+// Takes a command menu entry from the free pool and starts it.
 u8* command_one_pool_start(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("command_one_pool_start");
 u8* command_one_pool_start(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     Pool13a* p = (Pool13a*)D_00348058;
@@ -499,6 +502,8 @@ s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(void*, f32) asm("YI__IMAGE__ClutGray");
 void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
 extern u8* dk_command_special_image asm("dk_command_special_image");
+// Creates the special command picture of the command menu and, when needed, its extra
+// parts.
 void dk__COMMAND_DRAW__create(void) asm("dk__COMMAND_DRAW__create");
 void dk__COMMAND_DRAW__create(void) {
     dk__SpriteImage__create(dk_command_special_image, 5200, dk_field2dd_get_imd_command(), 1);
@@ -971,6 +976,7 @@ s32 dk__COMMAND_DRAW__getTitleSeq(s32 a0, s32 a1, s32 a2, u8* a3, s32 a4, u32* a
 namespace n0013bb58 {
 s32 dk__COMMAND_DRAW__getTitleSeq(void*, s32, s32, u8*, s32, s32*, s32*) asm("dk__COMMAND_DRAW__getTitleSeq");
 u8* dk__COMMAND_DRAW__open(void*, s32, s32, s32, u8, s32, s32, s32, f32, u32, s32) asm("dk__COMMAND_DRAW__open");
+// Opens a command menu title with its animation sequence.
 u8* dk__COMMAND_DRAW__openTitle(void* a0, u8* a1, s32 a2, s32 a3, u8 b, s32 c, s32 d) asm("dk__COMMAND_DRAW__openTitle");
 u8* dk__COMMAND_DRAW__openTitle(void* a0, u8* cmdMenu, s32 a2, s32 a3, u8 b, s32 c, s32 d) {
     s32 r20 = 0;
@@ -1265,6 +1271,7 @@ u32 obj_has_sub(u32 commandDrawArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 namespace n0013c6b8 {
 u32 obj_has_sub(...) asm("obj_has_sub");
 extern u8 dk_command_draw_instance asm("dk_command_draw_instance");
+// Returns whether the command menu exists and has a sub menu open.
 u32 command_draw_global_has_sub(void) asm("command_draw_global_has_sub");
 u32 command_draw_global_has_sub(void) {
     u32 r14 = *(u32*)&dk_command_draw_instance;
@@ -1328,6 +1335,7 @@ namespace n0013c7d0 {
 extern void* dk_command_draw_instance asm("dk_command_draw_instance");
 extern u8 D_003484a4 asm("D_003484a4");
 s32 dk__COMMAND_DRAW__is_Command_Skip(void*) asm("dk__COMMAND_DRAW__is_Command_Skip");
+// Returns whether the command menu should be skipped.
 s32 dk__COMMAND_DRAW__isCommandSkip(void) asm("dk__COMMAND_DRAW__isCommandSkip");
 s32 dk__COMMAND_DRAW__isCommandSkip(void) {
     void* p = dk_command_draw_instance;
@@ -1475,6 +1483,7 @@ u32 dk_command_draw_top_menu_is_14(u32 commandDraw, u32 a1, u32 a2, u32 a3) {
 
 // 0013cb30
 namespace dk {
+// Returns the special image of the command menu (top menu 14 uses a different one).
 u32 COMMAND_DRAW::getSqd() {
     if (dk_command_draw_top_menu_is_14(*(u32*)&dk_command_draw_instance) != 0u) {
         return (*(DkCommandDraw**)&dk_command_draw_instance)->special_image;
@@ -1556,6 +1565,7 @@ void dk__COMMAND_DRAW__shortCut(u8* self, W317H* h, u8 a2) {
 // 0013cdc8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013cdc8 {
 u32 func_0023aa98(...) asm("func_0023aa98");
+// Command menu entry: sets its state from its animation sequence.
 void dk_command_one_set_state_from_seq(u32 a0, u32 a1) asm("dk_command_one_set_state_from_seq");
 void dk_command_one_set_state_from_seq(u32 a0, u32 a1) {
     DkCommandOne* commandOne = (DkCommandOne*)a1;
@@ -2224,6 +2234,7 @@ u32 dk__GAUGE__findObjIndex(u32 a0, u32 a1) {
 
 // 0013dc38 (from src/anon/tiny_leaf.cpp)
 namespace n0013dc38 {
+// Puts an object into gauge slot n and marks it changed.
 void dk__GAUGE__setObj(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE__setObj");
 void dk__GAUGE__setObj(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
@@ -2237,6 +2248,7 @@ void dk__GAUGE__setObj(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0013dc58 (from src/anon/tiny_leaf.cpp)
 namespace n0013dc58 {
+// Clears gauge slot n and marks it changed.
 void dk__GAUGE__clearObj(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE__clearObj");
 void dk__GAUGE__clearObj(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
@@ -2397,6 +2409,7 @@ namespace n0013de08 {
 u32 dk__GAUGE__findObjIndex(...) asm("dk__GAUGE__findObjIndex");
 u32 dk__GAUGE__setFlag(...) asm("dk__GAUGE__setFlag");
 extern u8 dk_gauge_work asm("dk_gauge_work");
+// Plays the small damage flash on a gauge object.
 void dk__GAUGE__damageSmall(u32 a0) asm("dk__GAUGE__damageSmall");
 void dk__GAUGE__damageSmall(u32 a0) {
     u32 s0 = (u32)&dk_gauge_work;
@@ -2413,6 +2426,7 @@ namespace n0013de58 {
 u32 dk__GAUGE__findObjIndex(...) asm("dk__GAUGE__findObjIndex");
 u32 dk__GAUGE__setFlag(...) asm("dk__GAUGE__setFlag");
 extern u8 dk_gauge_work asm("dk_gauge_work");
+// Plays the middle damage flash on a gauge object.
 void dk__GAUGE__damageMiddle(u32 a0) asm("dk__GAUGE__damageMiddle");
 void dk__GAUGE__damageMiddle(u32 a0) {
     u32 s0 = (u32)&dk_gauge_work;
@@ -2429,6 +2443,7 @@ namespace n0013dea8 {
 u32 dk__GAUGE__findObjIndex(...) asm("dk__GAUGE__findObjIndex");
 u32 dk__GAUGE__setFlag(...) asm("dk__GAUGE__setFlag");
 extern u8 dk_gauge_work asm("dk_gauge_work");
+// Plays the large damage flash on a gauge object.
 void dk__GAUGE__damageLarge(u32 a0) asm("dk__GAUGE__damageLarge");
 void dk__GAUGE__damageLarge(u32 a0) {
     u32 s0 = (u32)&dk_gauge_work;
@@ -2445,6 +2460,7 @@ namespace n0013def8 {
 u32 dk__GAUGE__findObjIndex(...) asm("dk__GAUGE__findObjIndex");
 u32 dk__GAUGE__setFlag(...) asm("dk__GAUGE__setFlag");
 extern u8 dk_gauge_work asm("dk_gauge_work");
+// Plays the cure flash on a gauge object.
 void dk__GAUGE__cure(u32 a0) asm("dk__GAUGE__cure");
 void dk__GAUGE__cure(u32 a0) {
     u32 s0 = (u32)&dk_gauge_work;
@@ -2460,6 +2476,7 @@ void dk__GAUGE__cure(u32 a0) {
 namespace n0013df48 {
 struct S_348638 { s32 a, b, c; s32 d[3]; };
 extern S_348638 dk_gauge_work asm("dk_gauge_work");
+// File static init: clears the gauge work.
 void unit_0013a8b8__static_init_and_destroy(u32 a, u32 b, u32, u32) asm("_Z38unit_0013a8b8__static_init_and_destroyjjjj");
 void unit_0013a8b8__static_init_and_destroy(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

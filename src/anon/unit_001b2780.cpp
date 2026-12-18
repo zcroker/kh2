@@ -546,6 +546,7 @@ void func_00105110(void*) asm("func_00105110");
 // 001a3a88: moved to src/yasui/libys/effect.cpp
 
 void dk__ObjOcc__destroy(u32) asm("dk__ObjOcc__destroy");
+// Frees all occlusion objects of an object.
 /*TARGET 001b3018*/
 void YS__OBJOCC__dtor(u32* p) asm("YS__OBJOCC__dtor");
 void YS__OBJOCC__dtor(u32* p) {
@@ -911,6 +912,7 @@ u32 func_0016a070(void*) asm("func_0016a070");
 void func_001b3b70(void*, u32, u32, u32) asm("_Z13func_001b3b70jjjjjjjj");
 extern u8 ys_btlnpc_vtable[] asm("ys_btlnpc_vtable");
 extern void* D_00351068 asm("D_00351068");
+// Battle NPC constructor: builds the object, marks it as an NPC and sets its vtable.
 void func_001b3a10(u8* p, u32 a1, u32 a2) asm("func_001b3a10");
 void func_001b3a10(u8* p, u32 a1, u32 a2) {
     func_001b3b70(p, a1, 2, a2);
@@ -931,6 +933,7 @@ u32 func_0016a070(void*) asm("func_0016a070");
 void func_001b3b70(void*, u32, u32, u32) asm("func_001b3b70");
 extern u8 ys_btlnpc_vtable[] asm("ys_btlnpc_vtable");
 extern void* D_00351068 asm("D_00351068");
+// Battle NPC constructor: builds the object, marks it as an NPC and sets its vtable.
 /*TARGET 001b3a90*/
 void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2) asm("YS__BTLNPC__BTLNPC");
 void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2) {
@@ -1757,6 +1760,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // ---- 001b4c48
 u8* func_00168b88_4c48(u32, u32, s32, u32) asm("bar_find_named");
 static inline s32 rd4_1b4c48(s8* b) { return b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24); }
+// Gets the two images of a Limit command from its archive.
 /*TARGET 001b4c48*/
 void YS__LIMIT__set_image(u8* p, u32* out, s8* b) asm("YS__LIMIT__set_image");
 void YS__LIMIT__set_image(u8* p, u32* out, s8* b) {
@@ -2195,6 +2199,8 @@ u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32) asm("YS__OBJENTRY__GetCacheBuffSt
 u32 YS__MISSION_COUNT__is_open(u8*) asm("YS__MISSION_COUNT__is_open");
 u32 YS__MISSION_GAUGE__is_open(u8*) asm("YS__MISSION_GAUGE__is_open");
 u32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
+// Returns whether a Limit attack may end (its files are free and its mission counter is
+// closed).
 /*TARGET 001b55e8*/
 u32 YS__LIMIT__can_end(u8* p) asm("YS__LIMIT__can_end");
 u32 YS__LIMIT__can_end(u8* p) {
@@ -2723,6 +2729,7 @@ void YS__CHANGEIN__Thread() asm("YS__CHANGEIN__Thread");
 void func_001b5fe0() asm("func_001b5fe0");
 u8* TASK_MANAGER__create_thread(u32, u32, u32, void (*)(), u32) asm("TASK_MANAGER__create_thread");
 void func_001c8d80(u8*, u32) asm("func_001c8d80");
+// Starts the form change in thread and sets its end handler.
 /*TARGET 001b5ef0*/
 void YS__CHANGEIN__Start(u8* p) asm("YS__CHANGEIN__Start");
 void YS__CHANGEIN__Start(u8* p) {
@@ -2759,6 +2766,8 @@ void YS__CHANGEIN__Thread(u32 task) {
 
 // 001b5fe0 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5fe0 {
+// Form change end handler: puts the party member back at the end of the list and ends
+// the voice read.
 /*TARGET 001b5fe0*/
 void func_001b5fe0(u32 a0) asm("_Z13func_001b5fe0j");
 void func_001b5fe0(u32 taskArg) {

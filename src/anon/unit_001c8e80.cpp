@@ -51,6 +51,7 @@ extern u8 D_00321058[] asm("D_00321058");
 Bits* bsearch(u32, u8*, u32, s32, u8*) asm("bsearch");
 void func_0015ee90(s32) asm("func_0015ee90");
 void func_0015ee10(s32) asm("func_0015ee10");
+// Sets which darkness (light) groups are on or off from the darkness table entry.
 void YS__DARKNESS__Set(u32 a0) asm("YS__DARKNESS__Set");
 void YS__DARKNESS__Set(u32 a0)
 {
@@ -104,6 +105,7 @@ struct W1774Obj {
 };
 W1774Vec func_0019fbe0r(void) asm("YS__ACTION_BLOW__calc_movement");
 s32 YS__ACTION_CARPETJUMP__CheckLand(void*, W1774Vec*) asm("YS__ACTION_CARPETJUMP__CheckLand");
+// Magic carpet jump: returns the move and checks for landing while going down.
 W1774Vec* carpet_jump_check_land(W1774Vec* r, W1774Obj* o, void* x) asm("carpet_jump_check_land");
 W1774Vec* carpet_jump_check_land(W1774Vec* r, W1774Obj* o, void* x) {
     W1774Vec t;

@@ -727,6 +727,8 @@ namespace Ts {
 struct ACTION_SKATEBOARDJUMP {
     void land(YS::OBJ* o);
 };
+// Skateboard jump landing: plays the landing motion and sound, goes back to the ride
+// action and stops the trick score.
 void ACTION_SKATEBOARDJUMP::land(YS::OBJ* obj) {
     u8* o = (u8*)obj;
     h_002eb778(o, ((TsSkateObj*)o)->jump_land_motion, 1, 0.0f);

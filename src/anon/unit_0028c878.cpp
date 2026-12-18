@@ -258,6 +258,7 @@ void Tz__MenuCursor__SetType(s32 i, u32 v) {  // slot_set_and_refresh
 // 0028cf10 (from src/anon/tiny_leaf.cpp)
 namespace n0028cf10 {
 extern u8 menu_cursor_type asm("menu_cursor_type");
+// Returns the table entry of the current menu cursor type.
 u32 get_table_entry(u32 a0, u32 a1, u32 a2, u32 a3) asm("get_table_entry");
 u32 get_table_entry(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_entry
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;

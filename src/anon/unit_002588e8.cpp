@@ -75,6 +75,7 @@ struct W1590Obj { W1590VT* vt; };
 s32 dk_obj2d_is_registered(W1590Obj*) asm("dk_obj2d_is_registered");
 extern W1590Obj* pause_layout asm("pause_layout");
 extern W1590Obj* pause_bg_sprite asm("pause_bg_sprite");
+// Closes the pause menu background and its layout.
 /*TARGET 002589b0*/
 void pause_leave_bg(void) asm("pause_leave_bg");
 void pause_leave_bg(void) {
@@ -258,6 +259,7 @@ void Pause::EndFade(void (*cb)()) {
 namespace Tz { // method 00258c18
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 pause_fade_sprite asm("pause_fade_sprite");
+// Returns whether the pause menu fade sprite is still registered.
 /*TARGET 00258c18*/
 u32 Pause::isExistFade() {
     u32 r14 = pause_fade_sprite;

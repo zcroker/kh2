@@ -11,6 +11,7 @@ void MUTEX::unlock(s32 index) {
     m_bits &= ~(1u << index);
 }
 
+// Returns whether mutex index is locked (index 0 means any lock).
 u32 MUTEX::is_lock(s32 index) {
     if (index == 0) {
         return (m_bits != 0);

@@ -106,6 +106,7 @@ u8* Work2e7738::getX(s32 i) {
     return r;
 }
 
+// Returns entry i of the Y array when active, else 0.
 u8* Work2e7738::getY(s32 i) {
     u8* r = 0;
     if (flag.active == 1) {

@@ -196,6 +196,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 
 // ---- 0024eb50
 extern VObj* ttmy_cmark_items[5] asm("ttmy_cmark_items");
+// Closes the 5 completion marks.
 /*TARGET 0024eb50*/
 void ttmy_leave_cmarks(void) asm("ttmy_leave_cmarks");
 void ttmy_leave_cmarks(void) {
@@ -567,6 +568,7 @@ extern u32 ttmy_sel asm("ttmy_sel");
 void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
+// Restores the saved list cursor position from the save stack, if one was pushed.
 /*TARGET 0024f348*/
 void ttmy_pop_cursor_pos() asm("_Z19ttmy_pop_cursor_posv");
 void ttmy_pop_cursor_pos() {

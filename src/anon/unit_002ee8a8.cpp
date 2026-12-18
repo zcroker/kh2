@@ -173,6 +173,7 @@ void menu__Motion__ctor(Seq2ee8a8* s, u8* user) {
     SeqInit(s, user);
 }
 
+// Starts a menu motion from an archive entry.
 void menu__Motion__push(Seq2ee8a8* s, u32 id, f32 len) {
     s->src = (VObj*)bar_find_nth(id, 9, 0)->v;
     s->target = bar_find_nth(id, 16, 0)->v;

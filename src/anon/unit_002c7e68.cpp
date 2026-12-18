@@ -280,6 +280,7 @@ void dk__WM_LANDING_INFO__leave_req(u8* self) {
 namespace n002c8520 {
 
 
+// Destroys the landing info object through its vtable.
 void dk__WM_LANDING_INFO__destroy(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__WM_LANDING_INFO__destroy");
 void dk__WM_LANDING_INFO__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;

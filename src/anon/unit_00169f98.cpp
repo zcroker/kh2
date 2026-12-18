@@ -858,6 +858,8 @@ namespace n0016adc8 {
 // 001685f0: moved to src/yasui/libys/file.cpp
 
 void func_0016ace0(u8*) asm("func_0016ace0");
+// Marks an object's position as reset, re-places it and for some objects clears a stored
+// vector.
 /*TARGET 0016adc8*/
 void YS__OBJ__reset_pos(u8* p) asm("YS__OBJ__reset_pos");
 void YS__OBJ__reset_pos(u8* p) {
@@ -932,6 +934,8 @@ void func_0016aeb8(u32 objArg) {
 
 // 0016aef0 (was src/anon/auto80_199_queue.cpp)
 namespace n0016aef0 {
+// Turns an object to face a vector: copies the full rotation for some objects, else just
+// the yaw from the vector's x and z.
 /*TARGET 0016aef0*/
 u32 func_0016aef0(u32 obj, u32 vec) asm("_Z13func_0016aef0jj");
 u32 func_0016aef0(u32 obj, u32 vec) {
@@ -1041,6 +1045,7 @@ void YS__OBJ__set_xyzrot(u32 objAddr, u32 src, u32, u32) {
 // 0016b0a0 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0016b0a0 {
 u32 YS_OBJ_is_xyzrot(u32, u32, u32, u32) asm("_ZN2YS3OBJ9is_xyzrotEv");
+// Returns the rotation part of an object.
 /*TARGET 0016b0a0*/
 u32 func_0016b0a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0016b0a0jjjj");
 u32 func_0016b0a0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1277,6 +1282,7 @@ void YS__OBJ___OVR_leave_req(u8* obj) {
 // 0016b638 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0016b638 {
 u32 YS__OBJ__exec_vm(u32, u32, u32, u32) asm("_Z16YS__OBJ__exec_vmjjjj");
+// Checks whether an object should leave: runs its script, then the base check.
 /*TARGET 0016b638*/
 u32 YS__OBJ___OVR_check_leave(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YS__OBJ___OVR_check_leavejjjj");
 u32 YS__OBJ___OVR_check_leave(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1390,6 +1396,7 @@ void* YS__OBJ__SearchByPart(s32 id) {
 // 0016b860 (was unwritten gap)
 namespace n0016b860 {
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
+// Finds the object whose unit group record has a given id.
 u8* func_0016b860(u32 id) asm("func_0016b860");
 u8* func_0016b860(u32 id) {
     u8* o = 0;
@@ -1638,6 +1645,8 @@ void ACTION_Get(ACTION* self, s32 id) {
 namespace n0016bd60 {
 u32 func_0016bd10(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0016bd10jjjjjjjj");
 u32 func_0016bd60(u32, u32) asm("_Z13func_0016bd60jj");
+// Tells the object's controller that the owner changed (virtual slot 1), then runs the
+// shared state change.
 /*TARGET 0016bd60*/
 u32 func_0016bd60(u32 ownerArg, u32 stateArg) asm("_Z13func_0016bd60jj");
 u32 func_0016bd60(u32 ownerArg, u32 stateArg) {
@@ -1989,6 +1998,7 @@ void func_0016c330(u8* o) { YS__CACHE_BUFF__GetPriority(YS__OBJENTRY__make_mdlx_
 namespace n0016c358 {
 typedef void (*Fn3)(u32, u32, u32);
 u32 func_001050c8(void) asm("func_001050c8");
+// Probably updates the object's attached model part with the current frame and model.
 /*TARGET 0016c358*/
 void func_0016c358(u8* p) asm("func_0016c358");
 void func_0016c358(u8* p) {

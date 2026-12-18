@@ -95,6 +95,7 @@ namespace n0021ea50 {
 
 // Y-axis rotation matrix from the sine table (angle in 1/65536 turns).
 extern f32 ppp_sin_table[] asm("ppp_sin_table");
+// Builds a Y rotation matrix from an angle using the sine table.
 /*TARGET 0021ea50*/
 void ppp_rot_matrix_y(f32* m, u32 a) asm("ppp_rot_matrix_y");
 void ppp_rot_matrix_y(f32* m, u32 a) {  // table_float_pair_lookup_b

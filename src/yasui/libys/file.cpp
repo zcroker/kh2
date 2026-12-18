@@ -146,6 +146,7 @@ void YS__FILE__ReadBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
     req->arg = arg;
 }
 
+// Queues a file read into a buffer with a callback.
 void YS__FILE__ReadBack_2(const char* name, void* buf, u32 ofs, u16 n, REQ_CB cb, u32 arg) {
     REQ* req = new (__builtin_return_address(0)) REQ(0, name);
     req->buf = buf;
@@ -224,6 +225,7 @@ void func_00168678(TASK*) {
     }
 }
 
+// Starts the file read thread and resets the read slots.
 void YS__FILE__Init(s32 a) {
     if (a == -1) {
         worker_start(s_stack, 4096, YS__FILE__ReadThread, 0);

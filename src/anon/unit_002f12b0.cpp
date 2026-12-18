@@ -119,6 +119,7 @@ typedef char check_Obj_mode[((u32)&((Obj*)0)->mode == 0xc) ? 1 : -1];
 typedef char check_Obj_elapsed[((u32)&((Obj*)0)->elapsed == 0x14) ? 1 : -1];
 typedef char check_Obj_pos[((u32)&((Obj*)0)->pos == 0x20) ? 1 : -1];
 
+// Starts a timed scale change on an object.
 void func_002f1460(u32* obj, u32 mode, f32 f12, f32 f13, f32 f14, f32 duration) {
     ((Obj*)obj)->mode = mode;
     *(u32*)&((Obj*)obj)->elapsed = 0;

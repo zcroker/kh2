@@ -789,6 +789,8 @@ struct Pair109 { u32 a; u32 b; };
 extern s32 D_00340eac asm("D_00340eac");
 extern Pair109 D_003a8ea0[] asm("D_003a8ea0");
 void kn__Vif1PacketBuffer__addRefPacket(u32, u32, u32, u32, u32) asm("kn__Vif1PacketBuffer__addRefPacket");
+// Binds a texture for model drawing by adding its packet, unless it is already the bound
+// one.
 void draw_bind_texture(u32 a0, s32 id) asm("draw_bind_texture");
 void draw_bind_texture(u32 a0, s32 id)
 {

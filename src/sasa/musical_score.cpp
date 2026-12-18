@@ -89,6 +89,7 @@ struct B0228f18 { u32 vt; u8 pad[8]; u32 f12; u8 pad2[8]; B0228f18() { vt = (u32
 struct Outer0228f18 : B0228f18 { Sub228f18 subs[7]; u8 tail[20];
   void* operator new(unsigned int n) { return w1992_kalloc(n); } };
 
+// Musical event: creates the score counters.
 void musical_score_create_counters() {
     Outer0228f18* a = new Outer0228f18;
     sa__MUSICAL_SCORE__create((Ow94*)a, 3, (s32)musical_combo_ptr(), (Desc94*)sa_musical_score_counter_desc);

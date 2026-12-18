@@ -93,6 +93,7 @@ u8* YS__STOP_TABLE__Get(u8* p, u32 key) {
 
 static inline bool has4(Prop4* p) { return p && p->val; }
 
+// Stores a message file in slot idx and finds its data parts.
 void YS__MESSAGE__Set(s32 idx, void* obj) {
     MSGFILE* s = &s_files[idx];
     s->file = obj;

@@ -155,6 +155,7 @@ void bonuslevel_up(u32 id)
 // 001c09c0 (from src/anon/auto200_999.cpp)
 namespace n001c09c0 {
 extern u8 D_0032f234 asm("D_0032f234");
+// Tests one bonus level flag bit.
 u32 YS__BONUSLEVEL__is_flag_set(u32 a0) asm("_Z27YS__BONUSLEVEL__is_flag_setj");
 u32 YS__BONUSLEVEL__is_flag_set(u32 a0) {
     u32 idx = a0 >> 5;
@@ -328,6 +329,7 @@ extern Tbl* sys_btlv asm("sys_btlv");
 extern u32 D_0032f254[] asm("D_0032f254");
 void clear_bytes19(void*) asm("clear_bytes19");
 void add_bytes19(void*, void*) asm("add_bytes19");
+// Adds up the stat bonuses of all bonus levels already earned.
 void bonus_stats_accumulate(void* o) asm("bonus_stats_accumulate");
 void bonus_stats_accumulate(void* o)
 {
@@ -558,6 +560,7 @@ u32 OBJ::is_attach() {
 // 001c0ce8 (from src/anon/batch_w26.cpp)
 namespace n001c0ce8 {
 s32 obj_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
+// Returns whether the object is attached to a player-type parent.
 s32 YS__OBJ__attach_parent_is_player(u8* o) asm("YS__OBJ__attach_parent_is_player");
 s32 YS__OBJ__attach_parent_is_player(u8* o) {
     s32 r = 0;
@@ -760,6 +763,7 @@ void sys_table_set_slct(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c10c8 {
 struct E64 { u16 h; u8 pad[62]; };
 extern E64 D_01d49388[6] asm("D_01d49388");
+// Clears the 6 selector entries when an area starts.
 void YS__SELECTOR__AreaInit(void) asm("YS__SELECTOR__AreaInit");
 void YS__SELECTOR__AreaInit(void) {
     s32 i;
@@ -1044,6 +1048,7 @@ u32 func_001c16f0(u32* a0, u32* a1) {
 // 001c1708 (from src/anon/batch_w22.cpp)
 namespace n001c1708 {
 void YS__MASSEFFECT__ELEM__unlink_free(u8*) asm("YS__MASSEFFECT__ELEM__unlink_free");
+// Frees every element of the mass effect list.
 void YS__MASSEFFECT__MANAGER__clear(u8* p) asm("YS__MASSEFFECT__MANAGER__clear");
 void YS__MASSEFFECT__MANAGER__clear(u8* p) {
     u8* n = (u8*)((YsMassEffectU1c0*)p)->head;
@@ -1366,6 +1371,7 @@ namespace n001c1d90 {
 void func_0016bd60(u8*, u32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void YS__ACTION_TORNADO__SetDir(u8*) asm("YS__ACTION_TORNADO__SetDir");
+// Flying tornado control: ends when there is no tornado target.
 void YS__ACTION_FLYTORNADO__control(u32, u8* p) asm("YS__ACTION_FLYTORNADO__control");
 void YS__ACTION_FLYTORNADO__control(u32, u8* p) {
     if (((YsObjU1c0*)p)->tornado_target == 0) {

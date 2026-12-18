@@ -42,6 +42,7 @@ YS_OBJ_CHECK(YsTreasureBox, field_9f8, 0x9f8);
 
 // 001a85b8: C2 constructor copy (same body as the C1 at 0x1a8618)
 namespace n001a85b8 {
+// Treasure box constructor: builds the standard object and sets the treasure box vtable.
 void func_001a85b8(u32 treasureBox, u32 a1, u32 a2) asm("func_001a85b8");
 void func_001a85b8(u32 treasureBox, u32 a1, u32 a2) {
     YS__STDOBJ__STDOBJ_base(treasureBox, a1, 8, a2);
@@ -55,6 +56,7 @@ void func_001a85b8(u32 treasureBox, u32 a1, u32 a2) {
 
 // 001a8618 (from src/anon/auto80_199_queue.cpp)
 namespace n001a8618 {
+// Treasure box constructor: builds the standard object and sets the treasure box vtable.
 void YS__TREASURE_BOX__TREASURE_BOX(u32 treasureBox, u32 a1, u32 a2) asm("YS__TREASURE_BOX__TREASURE_BOX");
 void YS__TREASURE_BOX__TREASURE_BOX(u32 treasureBox, u32 a1, u32 a2) {
     YS__STDOBJ__STDOBJ_base(treasureBox, a1, 8, a2);
@@ -457,6 +459,7 @@ void func_001a8d40(T4* out, s32 idx)
 
 // 001a8f10 (from src/anon/batch_w35.cpp)
 namespace n001a8f10 {
+// Maps a body part number to one of the four party member part groups.
 s32 YS__MEMBER__PartToMemberPart(s32 x) asm("YS__MEMBER__PartToMemberPart");
 s32 YS__MEMBER__PartToMemberPart(s32 x) {
     switch (x) {
@@ -491,6 +494,7 @@ void party_move_member_to_last(void* a0, void* a1) {
 
 // 001a8ff8 (from src/anon/auto200_999.cpp)
 namespace n001a8ff8 {
+// Swaps two bytes of the party member list.
 void YS__MEMBER__swap(u32 a0, u32 a1, u32 a2) asm("YS__MEMBER__swap");
 void YS__MEMBER__swap(u32 a0, u32 a1, u32 a2) {
     u8 *p1 = (u8 *)(a0 + a1);

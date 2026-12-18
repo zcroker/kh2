@@ -316,6 +316,7 @@ namespace g001cec28 {
 extern u8* ys_lightcycle_instance asm("ys_lightcycle_instance");
 void YS__LIGHTCYCLE__dtor(u8*) asm("YS__LIGHTCYCLE__dtor");
 void func_00105110(u8*) asm("func_00105110");
+// Frees the Light Cycle object if it exists.
 void func_001cec28() asm("func_001cec28");
 void func_001cec28() {
     u8* p = ys_lightcycle_instance;
@@ -407,6 +408,8 @@ namespace n001ced10 {
 void YS__PLAYER__ctor_b(void*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__SINGLETON_SE__SINGLETON_SE(void*) asm("YS__SINGLETON_SE__SINGLETON_SE");
 extern void* ys_trplayer_vtable[] asm("ys_trplayer_vtable");
+// Probably the Light Cycle player constructor body: builds the player and clears its
+// turn state.
 void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) asm("YS__TRPLAYER__TRPLAYER_base");
 void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 0, b, c);
@@ -423,6 +426,8 @@ namespace n001ced68 {
 void YS__PLAYER__ctor_b(void*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__SINGLETON_SE__SINGLETON_SE(void*) asm("YS__SINGLETON_SE__SINGLETON_SE");
 extern u8 ys_trplayer_vtable[] asm("ys_trplayer_vtable");
+// Probably the Light Cycle (Tron) player constructor: builds the player and clears its
+// turn state.
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__TRPLAYER__TRPLAYER");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 0, a2, a3);

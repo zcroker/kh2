@@ -1270,6 +1270,7 @@ u32 CmStat_ChgSelChara(bool forward) {
 namespace n00267590 {
 s32 func_00287bc0() asm("func_00287bc0");
 s32 cmstat_mask_count_bits() asm("cmstat_mask_count_bits");
+// Probably returns whether a camp status entry may be chosen.
 s32 func_00267590(s32 a) asm("func_00267590");
 s32 func_00267590(s32 a) {
     s32 m = func_00287bc0();

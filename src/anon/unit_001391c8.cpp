@@ -161,6 +161,7 @@ struct TASK { u32 x0; M* owner; };
 extern M* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__Obj2D__updateViewProjection(void) asm("dk__Obj2D__updateViewProjection");
 void TASK_MANAGER__execAllTasks(u32) asm("TASK_MANAGER__execAllTasks");
+// 2D object task: sets the active 2D heap, updates the view and runs all its tasks.
 void func_00139390(TASK* t) asm("func_00139390");
 void func_00139390(TASK* t) {
     M* m = t->owner;
@@ -551,6 +552,7 @@ static inline Node768* Next768(Node768* n) {
     if (!n) return h->first;
     return n->next;
 }
+// Runs a virtual update on every 2D object that is not paused.
 void func_00139768(void*) asm("_ZN2dk5Obj2D7isExistEPS0_");
 void func_00139768(void*) {
     Node768* n = 0;

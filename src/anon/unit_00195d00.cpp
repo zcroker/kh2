@@ -360,6 +360,7 @@ L0:
 // ---- 001963c8 from src/anon/auto200_999.cpp
 namespace n001963c8 {
 extern u8 D_0032da20 asm("D_0032da20");
+// Sets one world point flag bit.
 void worldpoint_set_flag(u32 a0) asm("_Z19worldpoint_set_flagj");
 void worldpoint_set_flag(u32 a0) {
     u32 idx = a0 >> 5;
@@ -585,6 +586,7 @@ u32 YS__VM__exec(u32, s32) asm("YS__VM__exec");
 extern u32 ys_status_flags asm("ys_status_flags");
 struct P8 { u32 a; u32 b; };
 extern P8 ys_unitscript_slots[8] asm("ys_unitscript_slots");
+// Unit script task: runs the scripts in the 8 slots unless scripts are paused.
 void YS__UNITSCRIPT__ExecTask(void) asm("YS__UNITSCRIPT__ExecTask");
 void YS__UNITSCRIPT__ExecTask(void) {
     YS__VM__list_delete_all();

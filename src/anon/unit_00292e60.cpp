@@ -546,6 +546,7 @@ namespace n00293780 {
 // 0x00277070: definition moved into src/anon/unit_002748a0.cpp
 
 extern "C" u32 func_00106450(...) asm("func_00106450");
+// Party change screen exit: frees its memory.
 /*TARGET 00293780*/
 void Tz__ChgMember__Exit() asm("_Z19Tz__ChgMember__Exitv");
 void Tz__ChgMember__Exit() {
@@ -2097,6 +2098,7 @@ namespace n00295810 {
 extern u8 jm_report_file_requested asm("jm_report_file_requested");
 extern u8 D_0035f591 asm("D_0035f591");
 extern void** jm_report_layfile asm("jm_report_layfile");
+// Closes the Journal report screen and releases its file.
 /*TARGET 00295810*/
 void Tz__JmReport__Exit(void) asm("Tz__JmReport__Exit");
 void Tz__JmReport__Exit(void) {

@@ -168,6 +168,7 @@ u32 cmconfig_get_option_table(u32 option) {
 namespace n0027d540 {
 /*TARGET 0027d540*/
 struct CfgHelpV { u8 p0[12]; u16 f_c; };
+// Updates the Config help text for the selected row and its current setting.
 void cmconfig_update_help_mess(void) asm("_Z25cmconfig_update_help_messv");
 void cmconfig_update_help_mess(void) {
     u32 i = func_0028b040(camp_menu_list_sel);

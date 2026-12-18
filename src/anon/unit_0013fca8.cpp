@@ -783,6 +783,7 @@ s32 ObjCamera::getMode() { return (s32)dk_obj_camera_mode; }
 
 // ---- 00140dd0 from src/anon/auto200_999.cpp
 namespace dk {
+// Camera returns to its normal mode (or mode 2 when a lock is set).
 void ObjCamera::returnMode() {
     ObjCameraLayout* c = reinterpret_cast<ObjCameraLayout*>(this);
     if (c->field_3b != 0) {

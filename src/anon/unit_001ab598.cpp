@@ -136,6 +136,7 @@ u32 YS__FONT__GetSequence(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001ab820 (from src/anon/auto80_199_queue.cpp)
 namespace n001ab820 {
 struct FontV { u8 pad_0[0x10]; u8 f_10; };
+// Returns the width of a space for a font (2/3 width in some regions).
 u32 YS__FONT__get_space_width(u32 fontV) asm("YS__FONT__get_space_width");
 u32 YS__FONT__get_space_width(u32 fontV) {
     s32 region = func_00105c30();

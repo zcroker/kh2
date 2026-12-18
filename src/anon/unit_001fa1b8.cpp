@@ -95,6 +95,7 @@ void func_001fa270(void) {}
 // 001fa278 (gap, written for the unit)
 namespace n001fa278 {
 struct S { u8 a, b; s16 c, d; u8 p[2]; u8 e; };
+// Effect part init: clears its work.
 void func_001fa278(u8* self, PppPrgCtx* t) asm("func_001fa278");
 void func_001fa278(u8* self, PppPrgCtx* t) {
     S* s = (S*)(self + *t->off + 0xa0);

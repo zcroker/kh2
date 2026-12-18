@@ -191,6 +191,7 @@ u32 func_00181c80(u32 event_id, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 namespace g4 {
 void func_00181d30(s16*, s16*, s16*) asm("_ZNK2YS8AREADATA8SETINDEX5parseEPKNS0_4CODEES4_");
 
+// Finds an area data chunk by id and runs it.
 void chunk_find(s16* base, s32 id) asm("chunk_find");
 void chunk_find(s16* base, s32 id) {  // chunk_find
     AreaChunk* p = (AreaChunk*)base;

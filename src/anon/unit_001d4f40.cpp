@@ -45,6 +45,7 @@ void YS__MISSION_COUNT__add_decayed(T8* a0, s32 a1, s32 a2) {
 // 001d4fa8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d4fa8 {
 u32 YS__MISSION_COUNT__set(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__MISSION_COUNT__set");
+// Sets the step values of a mission counter.
 u32 YS__MISSION_COUNT__set_steps(u32 countObj, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__MISSION_COUNT__set_steps");
 u32 YS__MISSION_COUNT__set_steps(u32 countObj, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 offset = a1;
@@ -143,6 +144,7 @@ struct T1d5 { u8 key; u8 val; u16 arg; };
 extern T1d5 D_0036e538[] asm("D_0036e538");
 u32* func_001ba158(u8*) asm("func_001ba158");
 void func_00181178(u16) asm("func_00181178");
+// Carpet/ship arrival: on entering an area, stores the matching value and runs its flag.
 void YS__CA_SHIP__ArriveArea(u8* p) asm("YS__CA_SHIP__ArriveArea");
 void YS__CA_SHIP__ArriveArea(u8* p)
 {
@@ -209,6 +211,8 @@ u32 YS__CA_SHIP__lookup_area(u32 a, u32 b, u32, u32)
 // 001d5370 (from src/anon/batch_w43.cpp)
 namespace n001d5370 {
 void* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
+// Gets the data of two neighbouring archive entries (an image and the next one) into an
+// output pair.
 void YS__IMAGE_DATA__set_by_bar(u32* out, u32 a, s32 b) asm("YS__IMAGE_DATA__set_by_bar");
 void YS__IMAGE_DATA__set_by_bar(u32* out, u32 a, s32 b) {
     u8* v = (u8*)bar_find_nth(a, -1, b);
@@ -318,6 +322,7 @@ void YS__MISSION_CAMERA__start(W93Spec* s, u32 a, u8 flag)
 // 001d5668 (from src/anon/auto200_999.cpp)
 namespace n001d5668 {
 extern u8 D_0032fae4 asm("D_0032fae4");
+// Tests one mission flag bit.
 u32 mission_flag_test(u32 a0) asm("mission_flag_test");
 u32 mission_flag_test(u32 a0) {
     u32 idx = a0 >> 5;
@@ -390,6 +395,7 @@ void YS__SINGLETON_SE__dtor(BD_VALUE* bd) { YS__SINGLETON_SE__stop(bd); }
 // 001d5730 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d5730 {
 u32 SOUND__destroySe(...) asm("SOUND__destroySe");
+// Stops a single looping sound with a short fade and clears its handle.
 void YS__SINGLETON_SE__stop(u32* bd) asm("YS__SINGLETON_SE__stop");
 void YS__SINGLETON_SE__stop(u32* bd) {
     if (bd[0] != 0u) {
@@ -464,6 +470,7 @@ namespace n001d5868 {
 u8 func_00181500(u16) asm("func_00181500");
 u8 func_001b8958(u16) asm("func_001b8958");
 u8 func_001a6d08(u16) asm("func_001a6d08");
+// Checks a link condition: an area flag, a world flag or another kind of flag, by type.
 u8 YS__LINK_FLAG__is_ok(u16* p) asm("YS__LINK_FLAG__is_ok");
 u8 YS__LINK_FLAG__is_ok(u16* p) {
     switch (p[0]) {
@@ -675,6 +682,8 @@ u32 YS__FORM_LEVEL__count_forms_plus2() {
 // 001d5c10 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5c10 {
 u32 YS__FORM_LEVEL__count_forms_plus2() asm("YS__FORM_LEVEL__count_forms_plus2");
+// Returns the Drive Form level entry for a form, or 0 when the form index is out of
+// range.
 u32 form_level_get_entry(u32 a0, u8* a1) asm("form_level_get_entry");
 u32 form_level_get_entry(u32 a0, u8* a1) {
     u32 t14 = YS__FORM_LEVEL__count_forms_plus2();
@@ -916,6 +925,7 @@ void func_001d6110(u32 a0, u8* obj) {
 // 001d6148 (from src/anon/batch_w40.cpp)
 namespace n001d6148 {
 void YS__FORM_LEVEL__AddExp(u8*, u32) asm("YS__FORM_LEVEL__AddExp");
+// Gives Drive Form experience for certain actions while in form 3.
 void YS__FORM_LEVEL__CheckLimit(u8* p, s32 id) asm("YS__FORM_LEVEL__CheckLimit");
 void YS__FORM_LEVEL__CheckLimit(u8* p, s32 id) {
     if (((U1b87a0Obj*)p)->form_id == 3) {

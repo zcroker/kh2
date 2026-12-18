@@ -240,6 +240,7 @@ u32 func_0023f800(u32 layFileObj, u32 a1, u32 a2, u32 a3) {
 namespace n0023f820 {
 u32 layfile_release(u32, u32, u32, u32) asm("_Z15layfile_releasejjjj");
 extern u8 tz_lay_file_vtable asm("tz_lay_file_vtable");
+// Layout file destructor body: puts back its vtable and releases the file.
 /*TARGET 0023f820*/
 u32 Tz__LayFile__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Tz__LayFile__dtor_basejjjj");
 u32 Tz__LayFile__dtor_base(u32 layFileObjArg, u32 a1, u32 a2, u32 a3) {
@@ -256,6 +257,7 @@ u32 Tz__LayFile__dtor_base(u32 layFileObjArg, u32 a1, u32 a2, u32 a3) {
 namespace n0023f848 {
 u32 layfile_release(u32, u32, u32, u32) asm("_Z15layfile_releasejjjj");
 extern u8 tz_lay_file_vtable asm("tz_lay_file_vtable");
+// Layout file destructor body: puts back its vtable and releases the file.
 /*TARGET 0023f848*/
 u32 func_0023f848(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f848jjjj");
 u32 func_0023f848(u32 layFileObjArg, u32 a1, u32 a2, u32 a3) {
@@ -527,6 +529,7 @@ void save_stack_close(void) {
 // 0023fb58 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023fb58 {
 extern u32 D_0035ebe0 asm("D_0035ebe0");
+// Allocates from the global heap, passing the caller address for debugging.
 /*TARGET 0023fb58*/
 u32 global_heap_alloc_caller(u32 a0) asm("_Z24global_heap_alloc_callerj");
 u32 global_heap_alloc_caller(u32 a0) {
@@ -565,6 +568,7 @@ u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 extern u8 save_stack_table asm("save_stack_table");
 extern u8 save_stack_top asm("save_stack_top");
 extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
+// Allocates the save stack table (128 bytes) and its stack (256 bytes).
 /*TARGET 0023fbc8*/
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 u32 save_stack_alloc(void) {
@@ -711,6 +715,7 @@ u32 mcard_shutdown(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0023fdf0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023fdf0 {
 extern u32 mcard_allocator asm("mcard_allocator");
+// Allocates memory card work memory, passing the caller address for debugging.
 /*TARGET 0023fdf0*/
 u32 tz_mcard_alloc_caller(u32 a0) asm("_Z21tz_mcard_alloc_callerj");
 u32 tz_mcard_alloc_caller(u32 a0) {
@@ -1202,6 +1207,7 @@ u32 savedata_calc_crc(u8*) asm("savedata_calc_crc");
 struct B240 { u64 lo : 32; u64 b : 8; u64 f : 1; u64 rest : 23; };
 extern u8* mcard_save_buf asm("mcard_save_buf");
 extern McBlk84 D_0035ec30 asm("D_0035ec30");
+// Copies the live save data into a memory card buffer and adds a random value.
 /*TARGET 00240a70*/
 void Tz__MCard__CopySaveRam2DataBuff(McSaveBuf* p) asm("Tz__MCard__CopySaveRam2DataBuff");
 void Tz__MCard__CopySaveRam2DataBuff(McSaveBuf* p) {

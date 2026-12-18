@@ -452,6 +452,7 @@ void Tz__MenuObj__SwapObj(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023ec18 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023ec18 {
+// Returns whether a menu model slot is active.
 /*TARGET 0023ec18*/
 u32 Tz__MenuObj__isActive(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21Tz__MenuObj__isActivejjjjjjjj");
 u32 Tz__MenuObj__isActive(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -614,6 +615,8 @@ void Tz__Layout__End() {
 // 0023ee30 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023ee30 {
 extern u32 tz_menu_allocator asm("tz_menu_allocator");
+// Allocates menu memory through the menu allocator, passing the caller address for
+// debugging.
 /*TARGET 0023ee30*/
 u32 menu_alloc_caller(u32 a0) asm("_Z17menu_alloc_callerj");
 u32 menu_alloc_caller(u32 a0) {
@@ -819,6 +822,8 @@ void Tz__Layout__update(u32 a0) {
 // 0023f1b0 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0023f1b0 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns the address of the part 48 bytes into a menu model object (the registered
+// check result is not used).
 /*TARGET 0023f1b0*/
 u32 func_0023f1b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f1b0jjjj");
 u32 func_0023f1b0(u32 a0, u32 a1, u32 a2, u32 a3) {

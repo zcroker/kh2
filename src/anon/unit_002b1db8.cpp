@@ -372,6 +372,7 @@ s32 func_00292630(void) asm("func_00292630");
 u8* func_00294000(u32) asm("func_00294000");
 void* func_00293db8(u32, void*) asm("func_00293db8");
 void func_0023fa08(void*, void*) asm("func_0023fa08");
+// Allocates and starts loading the Journal puzzle file.
 /*TARGET 002b27c8*/
 void Tz__JmPuzzle__FileAlloc(void) asm("Tz__JmPuzzle__FileAlloc");
 void Tz__JmPuzzle__FileAlloc(void) {

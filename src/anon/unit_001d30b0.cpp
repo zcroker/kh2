@@ -130,6 +130,7 @@ Registry::Registry() {
 
 extern "C" {
 
+// Finds the slot holding a value among the 3 registry slots.
 u8** registry96_find_slot(Registry* r, u8* v) {
     u8** p = r->slot;
     for (s32 i = 0; i < 3; i++) {

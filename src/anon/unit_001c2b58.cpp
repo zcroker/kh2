@@ -286,6 +286,7 @@ static inline __attribute__((always_inline)) void slots_b(u8* p, u16* b) {
         }
     }
 }
+// Checks the equipped abilities and updates the ability levels.
 void YS__ABILITY__check(u8* p) asm("YS__ABILITY__check");
 void YS__ABILITY__check(u8* p) {
     O40* o = *(O40**)(p + 40);

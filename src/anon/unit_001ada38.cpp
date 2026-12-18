@@ -650,6 +650,7 @@ w1805_a::A* idx_stream_open() {
 namespace n001ae788 {
 struct E2c_1c6cf00 { s32 a; u8 pad[0x28]; };
 extern E2c_1c6cf00 D_01c6cf00[4] asm("D_01c6cf00");
+// Closes a file stream and frees its slot.
 void idx_stream_close(U1ada38CdFile* p) asm("idx_stream_close");
 void idx_stream_close(U1ada38CdFile* p) {
     s32 i;
@@ -1159,6 +1160,7 @@ void func_001af210(u32 gameOverAddr) {
 // ---- 001af290 from src/anon/auto80_199_queue.cpp
 namespace n001af290 {
 extern u32 ys_gameover_instance asm("ys_gameover_instance");
+// Creates the game over sequence if it is not already running.
 void gameover_create(u32 paramArg) asm("_Z15gameover_createj");
 void gameover_create(u32 paramArg) {
     u32 param = paramArg;
@@ -1507,6 +1509,7 @@ void to_1025f8(...) asm("to_1025f8");
 void YS__GAMEOVER__Abort() asm("_Z19YS__GAMEOVER__Abortv");
 extern u32 ys_gameover_instance asm("ys_gameover_instance");
 extern u32 field_task_manager asm("field_task_manager");
+// Aborts the game over sequence if it is running.
 void YS__GAMEOVER__Abort() {
     YsGameOver* p = (YsGameOver*)ys_gameover_instance;
     if (p == 0) {
@@ -1533,6 +1536,7 @@ u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001afa50 {
 struct Trio { s32 a, b, c; };
 extern Trio D_01c94090[3] asm("D_01c94090");
+// Clears the 3 voice table slots.
 void sys_table_vtbl_reset_slots(u32, u32, u32, u32) asm("_Z26sys_table_vtbl_reset_slotsjjjj");
 void sys_table_vtbl_reset_slots(u32, u32, u32, u32) {
     Trio* p;
@@ -1745,6 +1749,7 @@ namespace n001aff90 {
 struct E14 { u8 a; u8 b; u8 pad[12]; };
 struct Tbl { s32 x; s32 n; E14 e[1]; };
 extern Tbl* sys_vtbl asm("sys_vtbl");
+// Finds a voice table entry by its two keys.
 E14* YS__VOICE__GetTableNum(s32 a, s32 b) asm("YS__VOICE__GetTableNum");
 E14* YS__VOICE__GetTableNum(s32 a, s32 b)
 {
@@ -1817,6 +1822,7 @@ namespace n001b0188 {
 u32 YS__VOICE__dtor_base(u32, u32, u32, u32) asm("_Z20YS__VOICE__dtor_basejjjj");
 u32 YS__VOICE__stop(u32, u32, u32, u32) asm("_Z15YS__VOICE__stopjjjj");
 extern u8 ys_voice_vtable asm("ys_voice_vtable");
+// Voice destructor body: puts back the voice vtable and stops the voice.
 u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__VOICE__dtor_basejjjj");
 u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -1832,6 +1838,7 @@ u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001b01b0 {
 u32 YS__VOICE__stop(u32, u32, u32, u32) asm("_Z15YS__VOICE__stopjjjj");
 extern u8 ys_voice_vtable asm("ys_voice_vtable");
+// Voice destructor body: puts back the voice vtable and stops the voice.
 u32 YS__VOICE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15YS__VOICE__dtorjjjj");
 u32 YS__VOICE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -1919,6 +1926,7 @@ u32 YS__VOICE__is_play(u32 voice, u32 a1, u32 a2, u32 a3) {
 namespace n001b0330 {
 u32 YS__VOICE__is_play(u32, u32, u32, u32) asm("YS__VOICE__is_play");
 void SOUND__destroySe(u32, u32) asm("SOUND__destroySe");
+// Stops a voice if it is playing and clears its sound handle and id.
 void YS__VOICE__stop(u32 voice, u32 a1, u32 a2, u32 a3) asm("_Z15YS__VOICE__stopjjjj");
 void YS__VOICE__stop(u32 voice, u32 a1, u32 a2, u32 a3) {
     u32* p = (u32*)voice;

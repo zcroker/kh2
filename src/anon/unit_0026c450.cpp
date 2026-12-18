@@ -1149,6 +1149,7 @@ extern u32 tz_menu_priority asm("tz_menu_priority");
 extern u32 selector_layout asm("selector_layout");
 void func_0028d980(u8*, u32, s32, s32, u32, u32, s32, s32, s32) asm("func_0028d980");
 u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
+// Creates the animation sequence of selector entry i and sets its start number.
 /*TARGET 0026e140*/
 void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) asm("Tz__Selector__CreateSeq");
 void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) {
@@ -1501,6 +1502,7 @@ s32 func_0028d6e8(u32) asm("func_0028d6e8");
 void Tz__LightCur__setParent(u32, u32) asm("Tz__LightCur__setParent");
 // record_set_value_refresh
 extern u32 D_0035f110 asm("D_0035f110");
+// Boot memory card check: draws its selection list.
 /*TARGET 0026eae8*/
 void Title__BootMcChk__SelDraw(u32 a) asm("Title__BootMcChk__SelDraw");
 void Title__BootMcChk__SelDraw(u32 a) {

@@ -820,6 +820,7 @@ void Tz__JmDic__UpdateWorldSel() asm("Tz__JmDic__UpdateWorldSel");
 void Tz__JmDic__UpdateCharaSel() asm("Tz__JmDic__UpdateCharaSel");
 void Tz__JmDic__UpdateNewMark() asm("Tz__JmDic__UpdateNewMark");
 void Tz__JmDic__ChkScrollMark() asm("Tz__JmDic__ChkScrollMark");
+// Journal dictionary: updates the right page when the selection of a given list changes.
 /*TARGET 0029cd70*/
 void jmdic_on_select_change(s32 a0, s32 a1) asm("jmdic_on_select_change");
 void jmdic_on_select_change(s32 a0, s32 a1) {

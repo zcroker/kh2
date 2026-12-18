@@ -135,6 +135,7 @@ static inline bool inRange(u8* p, f32 t) {
     return r;
 }
 typedef void (*W78Cb)(u8*, void*);
+// Runs a callback on each animation attribute range that covers time t.
 void YS__ANMATR__each_range(u8* tbl, W78Cb cb, void* arg, f32 t) asm("YS__ANMATR__each_range");
 void YS__ANMATR__each_range(u8* tbl, W78Cb cb, void* arg, f32 t) {
     u8* p = tbl + 4;
@@ -152,6 +153,7 @@ struct Key { u16 t; u8 f2; u8 n; u16 data[1]; };
 struct Hdr { u8 f0; u8 n; u16 off; };
 typedef void (*KFn)(Key*, void*);
 static inline bool InRange(f32 t, f32 lo, f32 hi) { return (lo < t && t <= hi) || (hi < 0.0f && t == lo); }
+// Runs a callback on each animation attribute key between two times.
 void YS__ANMATR__each_trigger(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi) asm("YS__ANMATR__each_trigger");
 void YS__ANMATR__each_trigger(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi)
 {

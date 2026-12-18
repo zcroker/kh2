@@ -184,6 +184,7 @@ void YS__DAMAGE__Free(DamageRec* d) {
 
 namespace YS {
 
+// Maps a damage kind to its reaction group.
 s32 DAMAGE::GetReactionType(s32 a) {
     switch (a) {
     case 1: case 12: return 1;

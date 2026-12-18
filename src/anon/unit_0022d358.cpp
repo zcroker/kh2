@@ -319,6 +319,7 @@ u32 sa__EVENT__isWide(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0022d7e8 {
 struct Slot8 { u32 a; s16 b, c; };
 extern Slot8 sa_event_message_slots[32] asm("sa_event_message_slots");
+// Clears the 32 event message slots.
 /*TARGET 0022d7e8*/
 void sa__EVENT__initMessage(void) asm("sa__EVENT__initMessage");
 void sa__EVENT__initMessage(void) {
@@ -339,6 +340,7 @@ extern void (**D_0032b914)() asm("D_0032b914");
 // Release every live entry of the 32-slot table.
 struct Ent22 { void** obj; u32 x; };
 extern Ent22 sa_event_message_slots[32] asm("sa_event_message_slots");
+// Ends all event message objects.
 /*TARGET 0022d820*/
 void sa__EVENT__ensureMessage(void) asm("sa__EVENT__ensureMessage");
 void sa__EVENT__ensureMessage(void) {
@@ -822,6 +824,7 @@ void sa__EVENT__leaveAllEffect(void) {
 namespace n0022e330 {
 struct E22e { u32 a; s32 key; u8 pad[44]; };
 extern E22e* sa_event_effect_wk asm("sa_event_effect_wk");
+// Finds the event effect work with a key among the 96.
 /*TARGET 0022e330*/
 E22e* event_effect_wk_find(s32 key) asm("event_effect_wk_find");
 E22e* event_effect_wk_find(s32 key) {
@@ -1390,6 +1393,7 @@ union U22 { s32 i; s16 h; };
 struct R22e { u8 pad[12]; U22 f12; U22 f16; u8 f20; u8 f21; };
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 R22e* func_00227d10(s32) asm("func_00227d10");
+// Event command: starts a fade of an alpha value over frames.
 /*TARGET 0022efb8*/
 void sa__EVENT__set_alpha_seq(S22e* p) asm("sa__EVENT__set_alpha_seq");
 void sa__EVENT__set_alpha_seq(S22e* p) {
@@ -1598,6 +1602,7 @@ void event_idx_add(void*) asm("event_idx_add");
 // 0x001904f0: definition moved into src/anon/unit_001900d0.cpp
 
 struct K_w225 { s32 a, b, c, d, e; u8 f0, f1, f2, f3; u8 g[24]; };
+// Event command: places a character for the event using its name and start frame.
 /*TARGET 0022f528*/
 void sa__EVENT__set_chara(u8* o) asm("sa__EVENT__set_chara");
 void sa__EVENT__set_chara(u8* o) {

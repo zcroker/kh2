@@ -149,6 +149,7 @@ void dk_bgm_on_read_done(W1618Req* r, s32 id) {
     if (id == 118) dk__BGM__transferWaveFile((u32)r);
 }
 
+// Fades out a pending background music track.
 void dk__BGM__fadeOutPending(void) {
     if (ssl_bgm_play_pending_count(1) != 0) {
         if (D_00347d40 != 0) {

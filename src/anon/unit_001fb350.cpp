@@ -230,6 +230,7 @@ namespace n001fb720 {
 // ---- 001fb720
 void pppKeLnsClm(u8*, u8*, u8*) asm("pppKeLnsClm");
 union UH_001fb720 { u16 h; f32 f; };
+// Effect part: runs the lens column effect and its timed part.
 /*TARGET 001fb720*/
 void pppKeLnsClmT(u8* pppPObj, u8* pppIn, u8* pppCmd) asm("pppKeLnsClmT");
 void pppKeLnsClmT(u8* pppPObj, u8* pppIn, u8* pppCmd) {

@@ -273,6 +273,7 @@ void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 
 // 1b0858
 namespace src7 {
+// Turns the head look-at toward a direction over a time.
 void YS__LOOKAT__start_dir(u8* look, f32 duration, u32 dir, u32 field8_value) asm("YS__LOOKAT__start_dir");
 void YS__LOOKAT__start_dir(u8* look, f32 duration, u32 dir, u32 field8_value) {
     if (((YsLookAt*)look)->field_c >= 0) {

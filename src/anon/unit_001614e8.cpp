@@ -313,6 +313,7 @@ void func_001447e0(void*, void*, void*) asm("func_001447e0");
 // 0x0015b4f8: definition moved into src/anon/unit_0015b100.cpp
 
 typedef void (*VFn3)(void*, void*, void*);
+// Sets a motion's bounding box from its animation.
 /*TARGET 00161770*/
 void dk__Motion__setBoundingBox(u8* p) asm("dk__Motion__setBoundingBox");
 void dk__Motion__setBoundingBox(u8* p) {
@@ -652,6 +653,7 @@ void func_00161aa8(...) asm("func_00161aa8");
 // 0x0013f1e8: definition moved into src/anon/unit_0013ef70.cpp
 
 extern "C" u32 TASK__kill(...) asm("TASK__kill");
+// Camera task: runs the single camera after-step, and ends once the flag clears.
 /*TARGET 00161c20*/
 void dk__Camera__singleAfter2CameraTask(u32 a0) asm("_Z34dk__Camera__singleAfter2CameraTaskj");
 void dk__Camera__singleAfter2CameraTask(u32 a0) {

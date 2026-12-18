@@ -531,6 +531,7 @@ void kn__Camera__calcViewMatrix(Cam* c) {
 // ---- 00107288 (gap: sets position, reference and up vector from three vectors)
 namespace n00107288 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
+// Sets a camera's position, look target and a third vector.
 void func_00107288(kn::CameraLayout* p, u8* a, u8* b, u8* c) asm("func_00107288");
 void func_00107288(kn::CameraLayout* p, u8* a, u8* b, u8* c) {
     u8* d = (u8*)&p->positionX;

@@ -163,6 +163,7 @@ void Ti__Path__delete_all() {
 
 // ---- 002cb7a0 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb7a0 {
+// Sets the direction to walk a path unless the direction is locked.
 void func_002cb7a0(Ti::Path* path, u32 way) asm("_Z13func_002cb7a0jj");
 void func_002cb7a0(Ti::Path* path, u32 way) {
     if (path->way_locked == 0) {
@@ -1458,6 +1459,7 @@ static inline QV257 operator-(const QV257& a, const QV257& b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
+// Returns the slope of a Hermite curve at time t.
 QV257 hermite_derivative(void* self, f32 t, const QV257* p, const QV257* q) asm("hermite_derivative");
 QV257 hermite_derivative(void* self, f32 t, const QV257* p, const QV257* q) {
     f32 t2 = t * t;

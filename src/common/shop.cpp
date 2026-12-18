@@ -71,6 +71,7 @@ void Start(TASK* task) {
     func_01f18014(0, &shop_mode);
 }
 
+// Shop task end: clears the shop signal, unlocks the pad and marks the shop as closed.
 void Ensure(TASK* task) {
     shop_signal = -1;
     zero_global_byte();

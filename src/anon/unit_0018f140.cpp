@@ -195,6 +195,7 @@ u32 func_0018f380(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0018f3a8 {
 void* YS__ENEMY__Each(void*) asm("YS__ENEMY__Each");
 s32 YS__BTLOBJ__is_damage_motion(void*) asm("YS__BTLOBJ__is_damage_motion");
+// Debug trap: counts the enemies that are in a damage reaction.
 void YS__trap_enemy_count_damager(s32* out) asm("YS__trap_enemy_count_damager");
 void YS__trap_enemy_count_damager(s32* out) {
     void* v = 0;
@@ -568,6 +569,7 @@ extern Vq D_01c60d00 asm("D_01c60d00");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 void func_001900c8(void) asm("func_001900c8");
 Vq YS__ATTACK_MAGIC__get_reflect_vector(u32) asm("YS__ATTACK_MAGIC__get_reflect_vector");
+// Debug trap: shows the reflect vector of a magic attack.
 void YS__trap_attack_get_reflect_vector(u32* p) asm("YS__trap_attack_get_reflect_vector");
 void YS__trap_attack_get_reflect_vector(u32* p) {
     if (!D_01c60cf0) {

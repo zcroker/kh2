@@ -529,6 +529,8 @@ u32 item_make_message_static(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace i17 {
 u8* YS__ITEM_TABLE__Get(void) asm("YS__ITEM_TABLE__Get");  // table24_find_by_id
 s32 func_001a67b0(u32) asm("func_001a67b0");
+// Returns the command id of the current item (directly, or from a linked entry for kind
+// 18).
 s32 YS__ITEM__GetCommand(void) asm("YS__ITEM__GetCommand");
 s32 YS__ITEM__GetCommand(void) {
     u8* r = YS__ITEM_TABLE__Get();  // table24_find_by_id

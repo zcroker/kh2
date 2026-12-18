@@ -305,6 +305,7 @@ namespace n00145b90 {
 void array_find_byte(void*, u8) asm("array_find_byte");
 struct E28 { u8 b0; u8 pad[27]; };
 struct S145 { u8 pad[8]; E28* arr; u8 pad2[8]; s32 n; };
+// Sets which octree draw groups are visible from a 64-bit mask.
 /*TARGET 00145b90*/
 void dk__OctDrawFile__setGroupMask(S145* a0, u64 mask) asm("dk__OctDrawFile__setGroupMask");
 void dk__OctDrawFile__setGroupMask(S145* a0, u64 mask) {
@@ -539,6 +540,7 @@ namespace n00146128 {
 // 00146128
 s32 aabbox_transform_vertices(void*, void*) asm("aabbox_transform_vertices");
 void array_push_short(void*, s32*, s16) asm("array_push_short");
+// Sorts an octree entry by its box visibility: hidden, fully visible or partly visible.
 /*TARGET 00146128*/
 void dk__OctDrawFile__classifyEntry(u8* self, s32* cnt, s16 idx) asm("dk__OctDrawFile__classifyEntry");
 void dk__OctDrawFile__classifyEntry(u8* self, s32* cnt, s16 idx)

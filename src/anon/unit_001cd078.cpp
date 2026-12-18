@@ -64,6 +64,7 @@ extern A1cd area_current;
 extern Src1cd ys_unit_group_table;
 extern Dst1cd D_01d5a970;
 s32 continue_can_save(void);
+// Saves a continue point (area, unit group and position) when allowed.
 void continue_save_if_allowed(void) {
     if (continue_can_save()) {
         D_01d499b0 = save_data;
@@ -123,6 +124,8 @@ s32 func_001bb4a0(void);
 extern u8 D_00350378;
 extern u8 D_0032bae0b asm("area_current");
 struct AreaCurV { u16 f_0; u16 f_2; u16 f_4; };
+// Returns whether the game may save a continue point here (mission flag, area and other
+// checks).
 s32 continue_can_save(void) {
     s32 r;
     AreaCurV* g = (AreaCurV*)(&D_0032bae0b);

@@ -900,6 +900,7 @@ namespace n00239848 {
 u32 func_00237238(u32, u32, u32, u32) asm("_Z13func_00237238jjjj");
 u32 YI__SEQUENCE__dtor_base(u32, u32, u32, u32) asm("_Z23YI__SEQUENCE__dtor_basejjjj");
 extern u8 yi_sequence_vtable asm("yi_sequence_vtable");
+// Sequence destructor body: puts back the base sequence vtable and frees its data.
 /*TARGET 00239848*/
 u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__SEQUENCE__dtor_basejjjj");
 u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eb28_then_call
@@ -916,6 +917,8 @@ u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eb2
 namespace n00239870 {
 u32 func_00237238(u32, u32, u32, u32) asm("_Z13func_00237238jjjj");
 extern u8 yi_sequence_vtable asm("yi_sequence_vtable");
+// Probably the sequence destructor body: puts back the base sequence vtable and frees
+// its data.
 /*TARGET 00239870*/
 u32 func_00239870(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00239870jjjj");
 u32 func_00239870(u32 a0, u32 a1, u32 a2, u32 a3) {

@@ -23,6 +23,7 @@ namespace n00168aa0 {
 
 struct E16 { u16 id; u8 pad[14]; };
 struct T168 { u32 pad; s32 n; u32 pad2[2]; E16 e[1]; };
+// Counts the archive entries with a given type id.
 /*TARGET 00168aa0*/
 s32 bar_count_type(T168* t, u32 id) asm("bar_count_type");
 s32 bar_count_type(T168* t, u32 id) {

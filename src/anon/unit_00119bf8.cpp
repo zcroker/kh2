@@ -65,6 +65,7 @@ extern u8 kn_genie_vtable asm("kn_genie_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 kn__Genie__Genie(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Genie__Geniejjjjjjjj");
 struct Obj { void* vt; u32 x4, x8, xc; void* vt2; };
+// Genie ally constructor body: builds the base personality and sets his vtable.
 u32 kn__Genie__Genie(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     Obj* o = (Obj*)a0;
@@ -89,6 +90,7 @@ void kn_genie_change_form_by_summon(u32 a0) {
 namespace n00119cb8 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_genie_vtable asm("kn_genie_vtable");
+// Puts back Genie's vtable (probably part of his destructor).
 u32 func_00119cb8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00119cb8");
 u32 func_00119cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -198,6 +200,7 @@ void kn__Genie__changeForm(KnGenie* p, s32 v)
 namespace n00119f08 {
 struct E6_347770 { s16 key; s16 val; s16 pad; };
 extern E6_347770 D_00347770[6] asm("D_00347770");
+// Returns Genie's limit command for his current form.
 s32 kn__Genie__getLimitCommand(KnGenie* p) asm("kn__Genie__getLimitCommand");
 s32 kn__Genie__getLimitCommand(KnGenie* p) {
     E6_347770* e = D_00347770;

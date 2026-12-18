@@ -96,6 +96,7 @@ namespace n00147240 {
 // 0x0013e610: definition moved into src/anon/unit_0013dfb8.cpp
 
 s32 func_00228378(u8*, u8*) asm("func_00228378");
+// Returns whether an octree draw object counts as near the camera.
 /*TARGET 00147240*/
 s32 dk_octdrawfile_is_near_object(u8* p, u8* q, f32 f) asm("dk_octdrawfile_is_near_object");
 s32 dk_octdrawfile_is_near_object(u8* p, u8* q, f32 f) {

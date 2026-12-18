@@ -769,6 +769,7 @@ void vm_refcount_alloc(u32 a0) {
 // 0016d1d8 (src/anon/tiny_leaf.cpp)
 namespace v23 {
 
+// Adds a reference to a shared block and returns its data.
 u32 vm_refcount_retain(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r15 = ((YsRefBlock*)r4)->refs;

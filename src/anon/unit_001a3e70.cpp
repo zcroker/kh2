@@ -468,6 +468,7 @@ void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) {
 
 // 001a49a0 (from anon/batch_w17.cpp)
 namespace n001a49a0 {
+// Sets the start and end points of a magic line attack.
 void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) asm("YS__ATTACK_MAGIC__set_line");
 void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) {
     YsAttackMagic* m = (YsAttackMagic*)p;
@@ -481,6 +482,7 @@ void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) {
 
 // 001a49d8 (from anon/tiny_auto80_queue.cpp)
 namespace n001a49d8 {
+// Sets the size of a magic attack; a non-positive height means use the width.
 void YS__ATTACK_MAGIC__set_size(f32 sizeX, f32 sizeY, u32 a2) asm("YS__ATTACK_MAGIC__set_size");
 void YS__ATTACK_MAGIC__set_size(f32 sizeX, f32 sizeY, u32 a2) {
     YsAttackMagic* m = (YsAttackMagic*)a2;

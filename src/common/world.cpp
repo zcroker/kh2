@@ -41,6 +41,7 @@ namespace n00105f00 {
 s32 strlen(void*) asm("strlen");
 s32 strncmp(void*, u32, s32) asm("strncmp");
 extern u32 world_short_names[] asm("world_short_names");
+// Returns the world id of a two-letter world code, or 0.
 s32 WORLD__GetIdFromCode(void* p) asm("WORLD__GetIdFromCode");
 s32 WORLD__GetIdFromCode(void* p) {
     if (strlen(p) == 2) {  

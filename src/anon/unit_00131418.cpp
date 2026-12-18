@@ -131,6 +131,7 @@ u32 kn__MotionRAW__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001316f0 {
 u32 kn__Motion__ctor(u32, u32, u32, u32) asm("_Z16kn__Motion__ctorjjjj");
 extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
+// Raw motion constructor body: builds the base motion and sets its vtable.
 /*TARGET 001316f0*/
 u32 kn__MotionRAW__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__MotionRAW__ctorjjjj");
 u32 kn__MotionRAW__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -198,6 +199,7 @@ void kn__MotionRAW__dtor_delete(void** self) {
 namespace n001317a8 {
 struct W216Obj { char p[0x24]; s32 cnt; char q[0x30]; float f58; };
 struct W216Holder { s32 p0; W216Obj* o; };
+// Turns a time into a raw motion frame index, clamped to the frame count.
 /*TARGET 001317a8*/
 s32 kn__MotionRAW__getFrameIndex(W216Holder* a, float x) asm("kn__MotionRAW__getFrameIndex");
 s32 kn__MotionRAW__getFrameIndex(W216Holder* a, float x) {

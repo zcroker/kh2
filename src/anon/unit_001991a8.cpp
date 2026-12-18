@@ -172,6 +172,7 @@ void event_watch_add_hp_ratio(u32 obj, s32 event, s32 arg, f32 rate) {
     s_list.push_front(e);
 }
 
+// Adds an event watch that fires when an object's gauge gets full.
 void event_watch_add_gauge_full(u32 obj, s32 event, s32 arg) {
     WATCH* e = s_pool.alloc();
     e->type = 1;

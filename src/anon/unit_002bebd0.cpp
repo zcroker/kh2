@@ -175,6 +175,7 @@ void area_free(void*) asm("_ZN4AREA4FreeEPv");
 extern u8 worldmap_message_widget_vtable[] asm("worldmap_message_widget_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 struct Obj { void (**vt)(Obj*); };
+// World map message widget destructor: frees its box.
 void worldmap__MessageWidget__dtor_delete(u8* o) asm("worldmap__MessageWidget__dtor_delete");
 void worldmap__MessageWidget__dtor_delete(u8* o) {
     WmMessageWidget* w = (WmMessageWidget*)o;
@@ -1336,6 +1337,7 @@ void worldmap__LockOnCamera__getEyeAt(O58a* o, V58a* out1, V58a* out2) {
 
 // ---- 002c0688 from src/anon/auto80_199_queue.cpp
 namespace n002c0688 {
+// Replaces the world map camera with a lock-on camera.
 u32 func_002c0688(u32 a0, u32 a1) asm("_Z13func_002c0688jj");
 u32 func_002c0688(u32 a0, u32 a1) {
     u32 v0 = func_002c6218();

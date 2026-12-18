@@ -1567,6 +1567,7 @@ extern "C" u8 ppp_view_matrix[], ppp_proj_matrix[];
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
+// Effect part: scales its matrix by the part scale.
 void func_001eb2d0(void) asm("func_001eb2d0");
 void func_001eb2d0(void)
 {

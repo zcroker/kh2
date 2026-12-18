@@ -219,6 +219,7 @@ struct W252Pool {
 inline W252Base::W252Base() { c = 0; vt = dk_sprite_vtable; }
 inline W252Item::W252Item() { f = 0; vt = D_0035f3e0; }
 inline W252Pool::W252Pool() { for (s32 i = 0; i < 32; i++) ids[i] = i; count = 32; }
+// Sets up the menu item pool, keeping the old one.
 /*TARGET 0028c3f0*/
 void Tz__MenuItem__init(s32 h) asm("Tz__MenuItem__init");
 void Tz__MenuItem__init(s32 h) {
@@ -289,6 +290,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00239d10(void*) asm("func_00239d10");
 void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
 void func_00139570(void*) asm("func_00139570");
+// Updates or closes a menu item when its parts are gone.
 void func_0028c5d8(MI* o) asm("func_0028c5d8");
 void func_0028c5d8(MI* o) {
     if ((o->f396 && !dk_obj2d_is_registered(o->f396)) || (o->f400 && !func_00239d10(o->f400))) {

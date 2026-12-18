@@ -379,6 +379,8 @@ u32 Ti__MGOarashiGimObj__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d2a30 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 ti_mg_oarashi_gim_obj_vtable asm("ti_mg_oarashi_gim_obj_vtable");
+// Windstorm breakable object destructor body: puts back its vtable and runs the base
+// destructor.
 /*TARGET 002d2a30*/
 u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGOarashiGimObj__dtorjjjj");
 u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -635,6 +637,7 @@ namespace n002d3128 {
 // 002d3128
 u8* func_002d1878(u32) asm("func_002d1878");
 extern u32 ti_mini_game_current asm("ti_mini_game_current");
+// Breakable minigame object: reserves prizes to drop when it falls.
 /*TARGET 002d3128*/
 void Ti__MGOarashiGimObj__reserve_fall_prize(u8* p, s32 n) asm("Ti__MGOarashiGimObj__reserve_fall_prize");
 void Ti__MGOarashiGimObj__reserve_fall_prize(u8* p, s32 n)
@@ -1188,6 +1191,7 @@ s32 func_002cf270(u8*, u32) asm("func_002cf270");
 void func_002cf2b0(u8*, u32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, u32, u32, u32, u32) asm("YS__OBJ__start_pax");
 void Ti__LFlag__set(u8*, u32, u32) asm("Ti__LFlag__set");
+// Destroys a breakable minigame object right away, with an effect.
 /*TARGET 002d3f18*/
 void Ti__MGOarashiGimObj__force_destroy(u8* p) asm("Ti__MGOarashiGimObj__force_destroy");
 void Ti__MGOarashiGimObj__force_destroy(u8* p) {
@@ -1300,6 +1304,7 @@ namespace n002d4240 {
 void Ti__MGOarashiGimObj___OVR_initialize(u8*) asm("Ti__MGOarashiGimObj___OVR_initialize");
 u8* cur(void) asm("_ZN2Ti8MGPlayer7currentEv");
 void Ti__MGOarashiPiglet__set_field3100(u8*, u8*) asm("Ti__MGOarashiPiglet__set_field3100");
+// Windstorm breakable object init: links it to Piglet and clears its seen flag.
 void func_002d4240(u8* o) asm("func_002d4240");
 void func_002d4240(u8* o)
 {
@@ -1317,6 +1322,7 @@ void Ti__MGObj___OVR__destroy(...) asm("Ti__MGObj___OVR__destroy");
 u32 func_002d1260(...) asm("func_002d1260");
 // is_field340_eq151
 extern "C" void Ti__MGOarashiPiglet__set_field3100(...) asm("Ti__MGOarashiPiglet__set_field3100");
+// Piglet object destroy: unlinks it from the current piglet.
 /*TARGET 002d4290*/
 void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 self) asm("_Z41YS__OBJ__VTABLE_MGOarashiPiglet___destroyj");
 void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 self) {

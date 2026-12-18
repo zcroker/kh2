@@ -100,6 +100,7 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
     }
 }
 
+// Destroys the map: its effect, octree and other parts.
 void dk__Map__destroy(void)
 {
     if (dk_map_pax_exist == 1) {
@@ -122,6 +123,7 @@ void Map::setHideGroup(u32 g)
     if (dk_map_pax_exist == 1) ryj__PAX__kill_group(&dk_map_pax, g);
 }
 
+// Shows map group g: its octree part, point lights and objects.
 void Map::setVisibleGroup(u32 g)
 {
     dk_map_group_mask = (1ULL << g) | dk_map_group_mask;

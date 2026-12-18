@@ -2443,6 +2443,7 @@ void* CmTop_GetListBuffer() { return reinterpret_cast<void*>(cm_top_list_buffer)
 namespace n00257780 {
 u32 cmtop_any_sub_obj_exists(...) asm("cmtop_any_sub_obj_exists");
 u32 cmtop_any_list_obj_exists(...) asm("cmtop_any_list_obj_exists");
+// Returns whether any object of the pause menu top page still exists.
 /*TARGET 00257780*/
 u32 cmtop_any_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20cmtop_any_obj_existsjjjjjjjj");
 u32 cmtop_any_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

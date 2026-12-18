@@ -772,6 +772,7 @@ struct Obj { OFn* vt; u8 p4[8]; Ctl* ctl; u8 p16[248]; u32 f264; u8 p268[500]; u
 void YS__ACT__callback(void*, s32, s32, s32) asm("YS__ACT__callback");
 void func_0016cce8(void*, s32, s32, s32, s32) asm("func_0016cce8");
 
+// Object lands: runs the landing callbacks of its actions and plays the landing effect.
 void YS__OBJ__land(Obj* o)
 {
     o->f264 &= ~0x08000000;
@@ -809,6 +810,7 @@ void YS__OBJ___OVR_land(u8* p) {
 namespace o12 {
 typedef s32 (*Fn184478)(void*);
 
+// Returns whether an object moved on the ground plane since the last frame.
 s32 YS__OBJ__is_moved_xz(u8* o) {
     s32 r = 0;
     if ((*(Fn184478*)(*(u8**)o + 64))(o)) {

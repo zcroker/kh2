@@ -673,6 +673,8 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_stop(void*) asm("YS__OBJ__is_stop");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 
+// Returns whether an ally may leave to protect Sora (checks it exists, flags, and no
+// other object is blocking).
 s32 YS__FRIEND__can_sacrifice_leave(u8* self) {
     if (!YS__OBJ__is_exist(self) || (YS_FRIEND(self)->flags_160 & 0x4000) || YS__OBJ__is_stop(self)) return 0;
     u8* other = 0;
@@ -708,6 +710,8 @@ u32 func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_0016a070(u32) asm("func_0016a070");
 s32 func_001a90a8(u32, u32) asm("func_001a90a8");
 
+// Returns whether an ally may be sent off for a Drive or Summon at the current story
+// point.
 s32 YS__FRIEND__can_sacrifice(u32 obj) {
     s32 result = 0;
     if (func_0017e310(obj)) {

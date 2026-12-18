@@ -86,6 +86,7 @@ u32 dk__BGSE__getBackGroundSeBank(void) asm("dk__BGSE__getBackGroundSeBank");
 u32 SOUND__createPolygonSe(u32, u32, u32) asm("SOUND__createPolygonSe");
 extern s32 D_0034a400 asm("D_0034a400");
 extern u32 D_0034a408[] asm("D_0034a408");
+// Creates a sound effect that plays from an area polygon.
 /*TARGET 0014ed28*/
 void dk__POLYGONSE__createSe(u32 a, u32 b) asm("dk__POLYGONSE__createSe");
 void dk__POLYGONSE__createSe(u32 a, u32 b) {
@@ -307,6 +308,7 @@ u32 dk__LEVELUP_INFO__on() asm("_Z20dk__LEVELUP_INFO__onv");
 u32 dk__Exp__on() asm("_Z11dk__Exp__onv");
 u32 dk__TREASURE_INFO__on() asm("_Z21dk__TREASURE_INFO__onv");
 u32 dk__LAYER_ETC__on() asm("_Z17dk__LAYER_ETC__onjjjj");
+// Turns on the extra HUD layer parts (EXP display and others).
 /*TARGET 0014f178*/
 u32 dk__LAYER_ETC__on(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17dk__LAYER_ETC__onjjjj");
 u32 dk__LAYER_ETC__on(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -325,6 +327,7 @@ u32 dk__LEVELUP_INFO__off() asm("_Z21dk__LEVELUP_INFO__offv");
 u32 dk__Exp__off() asm("_Z12dk__Exp__offv");
 u32 dk__TREASURE_INFO__off() asm("_Z22dk__TREASURE_INFO__offv");
 u32 dk__LAYER_ETC__off() asm("_Z18dk__LAYER_ETC__offjjjj");
+// Turns off the extra HUD layer parts (EXP display and others).
 /*TARGET 0014f1a0*/
 u32 dk__LAYER_ETC__off(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__LAYER_ETC__offjjjj");
 u32 dk__LAYER_ETC__off(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -442,6 +445,7 @@ namespace n0014f288 {
 u32 dk_command_draw_shutdown() asm("_Z24dk_command_draw_shutdownv");
 u32 dk_gauge_draw_destroy_all() asm("_Z25dk_gauge_draw_destroy_allv");
 u32 dk_radar_destroy() asm("_Z16dk_radar_destroyv");
+// HUD common layer end: destroys all gauges and their parts.
 /*TARGET 0014f288*/
 u32 dk__LAYER_COMMON__finalizer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__LAYER_COMMON__finalizerjjjj");
 u32 dk__LAYER_COMMON__finalizer(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -460,6 +464,7 @@ u32 dk__COMMAND_DRAW__on() asm("_Z20dk__COMMAND_DRAW__onv");
 u32 dk__GAUGE_DRAW__on() asm("_Z18dk__GAUGE_DRAW__onv");
 u32 func_0014f2b0() asm("_Z13func_0014f2b0jjjj");
 u32 dk_radar_enable() asm("_Z15dk_radar_enablev");
+// Turns the HP gauge and the command menu back on.
 /*TARGET 0014f2b0*/
 u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f2b0jjjj");
 u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -478,6 +483,7 @@ u32 dk__COMMAND_DRAW__off() asm("_Z21dk__COMMAND_DRAW__offv");
 u32 dk__GAUGE_DRAW__off() asm("_Z19dk__GAUGE_DRAW__offv");
 u32 func_0014f2d8() asm("_Z13func_0014f2d8jjjj");
 u32 dk_radar_disable() asm("_Z16dk_radar_disablev");
+// Turns off the HP gauge and the command menu.
 /*TARGET 0014f2d8*/
 u32 func_0014f2d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f2d8jjjj");
 u32 func_0014f2d8(u32 a0, u32 a1, u32 a2, u32 a3) {
