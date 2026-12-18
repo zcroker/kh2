@@ -532,6 +532,7 @@ extern u8 jm_report_file_requested asm("jm_report_file_requested");
 extern u8 D_0035f591 asm("D_0035f591");
 void Tz__JmReport__FileAlloc(void) asm("Tz__JmReport__FileAlloc");
 void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
+// Journal story page load step: allocates the file if needed, then creates the pictures once it has loaded.
 /*TARGET 00296b08*/
 void Tz__JmReport__UpdateLoad(void) asm("Tz__JmReport__UpdateLoad");
 void Tz__JmReport__UpdateLoad(void)
@@ -654,6 +655,7 @@ s32 JmReport_GetIndex(u32 idx)
 namespace Tz { // method 00296ea8
 u32 func_00289310() asm("_ZN2Tz6Select12isCursorMoveEv");
 void func_00296ed0() asm("_ZN2Tz8JmReport10DrawUpdateEPNS_6SelectEii");
+// Updates the Journal story page drawing after the cursor moves.
 /*TARGET 00296ea8*/
 void Jiminy::DrawSelector(Select*, s32, s32) {
     if (func_00289310() != 0u) {
@@ -740,6 +742,7 @@ namespace Tz { // method 00296fa0
 u32 LoadDataGetSystem() asm("_ZN2Tz17LoadDataGetSystemEv");
 u32 LoadDataAlloc(u32, u32) asm("_ZN2Tz13LoadDataAllocEjj");
 extern u32 jm_story_work asm("jm_story_work");
+// Allocates the Journal story work area.
 /*TARGET 00296fa0*/
 u32 JmStory::Init() {
     u32 result = LoadDataGetSystem();
@@ -777,6 +780,7 @@ void Tz__JmStory__FadeOutAll(void* self) {}
 // 00297010 (was src/tozawa/jm_story.cpp)
 namespace Tz { // method 00297010
 void func_00274ac8() asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
+// Leaves the Journal story page and its sprites when it is the current mode.
 /*TARGET 00297010*/
 void JmStory::LeaveAll() {
     if (MenuBase::GetMode() == 3) {
@@ -1064,6 +1068,7 @@ s32 func_00289310(s32) asm("func_00289310");
 s32 func_0028b038(s32) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
 void Tz__JmStory__UpdateNewMark(void) asm("Tz__JmStory__UpdateNewMark");
+// Journal story: after the cursor moves, updates the scroll bar position and the "new" marks.
 void func_00297878(s32 a0, u32 a1, s32 a2) asm("func_00297878");
 void func_00297878(s32 a0, u32 a1, s32 a2) {
     if (func_00289310(a0)) {

@@ -389,6 +389,7 @@ namespace n00287760 {
 typedef void (*VFn)(void*);
 void Tz__Mg2DTron__Leave(void*) asm("Tz__Mg2DTron__Leave");
 u8 func_0023f848(void*) asm("func_0023f848");
+// 2D Tron menu destructor: leaves both entries, deletes its object and frees its layout file.
 /*TARGET 00287760*/
 u8 Tz__Mg2DTron__dtor(u8* p) asm("Tz__Mg2DTron__dtor");
 u8 Tz__Mg2DTron__dtor(u8* p) {
@@ -439,6 +440,7 @@ void mg2dtron_leave_entry(void* a0, u32 a1) {
 // 002878c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002878c8 {
 void mg2dtron_leave_entry(void* a0, u32 a1) asm("_Z20mg2dtron_leave_entryPvj");
+// Leaves both entries of the 2D Tron minigame menu.
 /*TARGET 002878c8*/
 void Tz__Mg2DTron__Leave(void* a0) asm("_Z19Tz__Mg2DTron__LeavePv");
 void Tz__Mg2DTron__Leave(void* a0) {
@@ -612,6 +614,7 @@ extern s32 D_0035f2f0 asm("D_0035f2f0");
 extern s32 D_0035f2f4 asm("D_0035f2f4");
 extern s32 menu_base_mode asm("menu_base_mode");
 extern s32 D_0035f2fc asm("D_0035f2fc");
+// Resets the menu base mode state and the saved pad values.
 /*TARGET 00287b30*/
 void menubase_reset_mode_state(void) asm("menubase_reset_mode_state");
 void menubase_reset_mode_state(void) {
@@ -628,6 +631,7 @@ namespace n00287b70 {
 extern s32 menu_base_mode asm("menu_base_mode");
 void store_global_m1_pair(void) asm("store_global_m1_pair");
 void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
+// Moves the menu to the next mode and clears the pending mode change.
 void func_00287b70(void) asm("func_00287b70");
 void func_00287b70(void) {
     menu_base_mode++;
@@ -668,6 +672,7 @@ void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 // clear_global_flag_return_m1
 void store_global_m1_pair(s32) asm("store_global_m1_pair");
 void next_mode_to_mode(s32 mode, s32 next) asm("_ZN2Tz8MenuBase14NextModeToModeEz");
+// Sets the menu mode and next mode and clears the pending mode change.
 /*TARGET 00287bd0*/
 void next_mode_to_mode(s32 mode, s32 next) asm("_ZN2Tz8MenuBase14NextModeToModeEz");
 void next_mode_to_mode(s32 mode, s32 next) {
@@ -721,6 +726,7 @@ u32 MenuBase::NextMode2Mode() {
 namespace Tz { // method 00287c50
 extern u32 menu_base_mode asm("menu_base_mode");
 extern u32 D_0035f2fc asm("D_0035f2fc");
+// Returns 1 when a menu mode change is pending to a different mode.
 /*TARGET 00287c50*/
 u32 MenuBase::IsChgMode() {
     s32 t = (s32)D_0035f2fc;
@@ -737,6 +743,7 @@ namespace n00287c78 {
 void store_global_m1_pair(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z20store_global_m1_pairjjjjjjjj");
 extern u32 menu_base_s_mode asm("menu_base_s_mode");
 extern u32 D_0035f308 asm("D_0035f308");
+// Stores the menu base mode and resets the next mode to -1.
 /*TARGET 00287c78*/
 void store_global_m1_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20store_global_m1_pairjjjjjjjj");
 void store_global_m1_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -781,6 +788,7 @@ u32 Selector::GetState() { return menu_base_s_mode; }
 namespace n00287ce0 {
 extern s32 menu_base_s_mode asm("menu_base_s_mode");
 extern s32 D_0035f308 asm("D_0035f308");
+// Returns 1 when a saved sub mode differs from the current menu sub mode.
 u32 func_00287ce0(void) asm("func_00287ce0");
 u32 func_00287ce0(void) {
     s32 v = D_0035f308;
@@ -819,6 +827,7 @@ s32 MenuBase::GetPhase() { return (s32)menu_base_phase; }
 namespace n00287d40 {
 extern s32 menu_base_phase asm("menu_base_phase");
 extern s32 D_0035f310 asm("D_0035f310");
+// Returns 1 when a saved phase differs from the current menu phase.
 u32 func_00287d40(void) asm("func_00287d40");
 u32 func_00287d40(void) {
     s32 v = D_0035f310;
@@ -835,6 +844,7 @@ extern s32 menu_base_s_mode asm("menu_base_s_mode");
 extern s32 D_0035f308 asm("D_0035f308");
 extern s32 menu_base_phase asm("menu_base_phase");
 extern s32 D_0035f310 asm("D_0035f310");
+// Saves the menu base mode, sub mode and phase.
 /*TARGET 00287d68*/
 void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 void Tz__MenuBase__SaveMode(void) {  // copy_globals_3words
@@ -977,6 +987,7 @@ struct Obj287f30 {
     static void operator delete(void* p) { func_00106420(p); }
 };
 extern Obj287f30* menu_base_save_pad asm("menu_base_save_pad");
+// Frees the saved pad state of the menu base.
 /*TARGET 00287f30*/
 void Tz__MenuBase__SavePadExit(void) asm("Tz__MenuBase__SavePadExit");
 void Tz__MenuBase__SavePadExit(void) {

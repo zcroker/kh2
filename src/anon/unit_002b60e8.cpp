@@ -15,6 +15,7 @@
 namespace n002b60e8 {
 extern u32 D_0035f660 asm("D_0035f660");
 struct Slot8V { u32 f_0; u32 f_4; };
+// Stores two words into the 8-byte slot (row, column) of the synthesis data table.
 /*TARGET 002b60e8*/
 void slot8_store_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16slot8_store_pairjjjjjjjj");
 void slot8_store_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // slot8_store_pair

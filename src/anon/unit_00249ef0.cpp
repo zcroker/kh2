@@ -505,6 +505,7 @@ extern u32 trte_top_sel asm("trte_top_sel");
 void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
+// Pushes the menu cursor position onto the save stack.
 /*TARGET 0024abb0*/
 void trte_push_cursor_pos() asm("_Z20trte_push_cursor_posv");
 void trte_push_cursor_pos() {
@@ -589,6 +590,7 @@ namespace n0024ad50 {
 // memcpy16
 u8* minigame_get_score(s32) asm("_ZN2YS8MINIGAME8GetScoreEi");
 s32 jiminy_is_full_open(void) asm("_ZN2Tz6Jiminy10isFullOpenEv");
+// Returns 1 when the minigame for this menu is cleared (score 2 or more) or the Journal is fully open.
 /*TARGET 0024ad50*/
 s32 trte_is_cleared(void) asm("trte_is_cleared");
 s32 trte_is_cleared(void) {

@@ -507,6 +507,7 @@ void skate_2ebb08(void* c, u8* o) {
         h_002eba78(c, o);
 }
 
+// Copies the skateboard move speeds, turn speed and jump height from its parameters.
 void skate_2ebbd8(void* c, u8* o) {
     f32* t = ((TsSkateObj*)o)->param_f;
     ((TsSkateObj*)o)->move_speed_1 = t[0];

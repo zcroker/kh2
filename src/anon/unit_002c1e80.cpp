@@ -24,6 +24,7 @@ void* func_001050c8(void) asm("func_001050c8");
 void view_init_wrapper(O3*, void*, u32) asm("view_init_wrapper");
 extern u8 worldmap_obj_widget_vtable[] asm("worldmap_obj_widget_vtable");
 static inline void vset(V4* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
+// World map object widget constructor (second copy): builds the base view and resets its two vectors.
 void func_002c1e80(O3* p, u32 a) asm("func_002c1e80");
 void func_002c1e80(O3* p, u32 a) {
     view_init_wrapper(p, func_001050c8(), a);
@@ -41,6 +42,7 @@ void* func_001050c8(void) asm("func_001050c8");
 void view_init_wrapper(O3*, void*, u32) asm("view_init_wrapper");
 extern u8 worldmap_obj_widget_vtable[] asm("worldmap_obj_widget_vtable");
 static inline void vset(V4* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
+// World map object widget constructor: builds the base view and resets its two vectors.
 void worldmap__ObjWidget__ObjWidget(O3* p, u32 a) asm("worldmap__ObjWidget__ObjWidget");
 void worldmap__ObjWidget__ObjWidget(O3* p, u32 a) {
     view_init_wrapper(p, func_001050c8(), a);

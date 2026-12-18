@@ -154,6 +154,7 @@ extern s32 jm_new_info_flags asm("jm_new_info_flags");
 s32 func_00103570(void) asm("func_00103570");
 s32 func_001063c0(s32, s32) asm("func_001063c0");
 void clear_fixed_blocks(s32) asm("clear_fixed_blocks");
+// Allocates and clears the Journal "new" flag buffer.
 void Tz__JmNewInfo__Init(void) asm("Tz__JmNewInfo__Init");
 void Tz__JmNewInfo__Init(void) {
     s32 p = func_001063c0(0x968, func_00103570());
@@ -166,6 +167,7 @@ void Tz__JmNewInfo__Init(void) {
 namespace Tz { // method 002a9d30
 void func_00106420(u32) asm("func_00106420");
 extern u32 jm_new_info_flags asm("jm_new_info_flags");
+// Frees the Journal "new entry" flag buffer on exit.
 void JmNewInfo::Exit() {
     u32 r15 = jm_new_info_flags;
     if (r15 != 0u) {
@@ -178,6 +180,7 @@ void JmNewInfo::Exit() {
 // 002a9d68 (was src/tozawa/jm_newinfo.cpp)
 namespace Tz { // method 002a9d68
 u32 getSaveRam() asm("_Z10getSaveRamv");
+// Returns the Journal "new" flags block in the save data.
 u32 JmNewInfo::GetSram() {
     u32 result = getSaveRam();
     result = (u32)((s32)result + 19512);

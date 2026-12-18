@@ -43,6 +43,7 @@ struct W1587_S { u32 a; u8* b; };
 namespace n00241f98 {
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 u8* func_001063f0_n(u32 size, u32 heap) asm("func_001063f0");
+// Memory card system constructor (second copy): stores the heap, allocates a 1 KB buffer and randomises it.
 void func_00241f98(W1587_S* p, u32 a1) asm("func_00241f98");
 void func_00241f98(W1587_S* p, u32 a1) {
     p->a = a1;
@@ -57,6 +58,7 @@ namespace n00241fd0 {
 
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 u8* func_001063f0_n(u32 size, u32 heap) asm("func_001063f0");
+// Memory card system constructor: stores the heap, allocates a 1 KB buffer and randomises it.
 /*TARGET 00241fd0*/
 void Tz__McSys__McSys(W1587_S* p, u32 a1) asm("Tz__McSys__McSys");
 void Tz__McSys__McSys(W1587_S* p, u32 a1) {
@@ -196,6 +198,7 @@ u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002421c0 {
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 void SysDataKH2__Init(u32) asm("SysDataKH2__Init");
+// Fills a new KH2 system save: randomises its buffer and writes a new header.
 /*TARGET 002421c0*/
 void Tz__McSys__InitKH2_2(u8* p) asm("Tz__McSys__InitKH2_2");
 void Tz__McSys__InitKH2_2(u8* p) {
@@ -209,6 +212,7 @@ void Tz__McSys__InitKH2_2(u8* p) {
 namespace n002421e8 {
 u32 SysDataKH2__isGameClear(u32) asm("SysDataKH2__isGameClear");
 extern volatile u32 D_0035ecb8 asm("D_0035ecb8");
+// Returns 1 when the KH2 system save says the game was cleared, or a debug flag is set.
 /*TARGET 002421e8*/
 s32 Tz__McSys__isGameClearKH2(u8* p) asm("Tz__McSys__isGameClearKH2");
 s32 Tz__McSys__isGameClearKH2(u8* p) {

@@ -128,6 +128,7 @@ namespace n002a9570 {
 s32 func_00289310(void) asm("func_00289310");
 void Tz__JmQuest__UpdateNewMark(void) asm("Tz__JmQuest__UpdateNewMark");
 void Tz__JmQuest__UpdateList(void) asm("Tz__JmQuest__UpdateList");
+// Updates the Journal quest list and its "new" marks after the cursor moves.
 void Tz__JmQuest__DrawUpdate(void) asm("Tz__JmQuest__DrawUpdate");
 void Tz__JmQuest__DrawUpdate(void) {
     if (func_00289310()) {

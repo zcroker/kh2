@@ -91,6 +91,7 @@ namespace n0025dba8 {
 void OvlShop__ItemShop__SetupConfirm(void) asm("OvlShop__ItemShop__SetupConfirm");
 void func_00240be0(void) asm("func_00240be0");
 void Tz__SelHist__Create(u32, u32, u32) asm("Tz__SelHist__Create");
+// Sets up the load screen confirm window and its selection history.
 /*TARGET 0025dba8*/
 void cmload_setup_confirm(void) asm("cmload_setup_confirm");
 void cmload_setup_confirm(void) {

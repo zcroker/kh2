@@ -548,6 +548,7 @@ u32 func_00293de8(s32) asm("func_00293de8");
 void Tz__JMData__MakeFname(char*, s32, u32) asm("Tz__JMData__MakeFname");
 char* strstr(char*, const char*) asm("strstr");
 void Tz__UnitLoad__SetFname(char*) asm("Tz__UnitLoad__SetFname");
+// Builds the Journal character picture file name for the current entry, swapping a suffix, and queues it for loading.
 /*TARGET 0029dd00*/
 void jmdic_set_gra_fname(void) asm("jmdic_set_gra_fname");
 void jmdic_set_gra_fname(void) {
@@ -877,6 +878,7 @@ namespace n0029e3a0 {
 
 u8* func_002766d0(void) asm("func_002766d0");
 void func_0028da70(void*, u32) asm("func_0028da70");
+// Plays the loop animation on a Journal character list row.
 /*TARGET 0029e3a0*/
 void jmdic_set_row_obj_loop(s32 i) asm("jmdic_set_row_obj_loop");
 void jmdic_set_row_obj_loop(s32 i) {
@@ -1041,6 +1043,7 @@ extern const u32 R_00374a40[2] asm("D_00374a40") __attribute__((aligned(4))) = {
 namespace n0029e7b0 {
 struct W216Pair { s16 k; s16 v; };
 extern W216Pair D_00374a08[] asm("D_00374a08");
+// Looks up a value by key in a short pair table; returns -1 when not found.
 /*TARGET 0029e7b0*/
 s32 short_table_lookup(s32 k) asm("short_table_lookup");
 s32 short_table_lookup(s32 k) {  // short_table_lookup
@@ -1356,6 +1359,7 @@ void Tz__JmAnsem__FadeOutAll(void* self) {}
 namespace n0029ee38 {
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
+// Leaves the Ansem Report sprites when that Journal page is the current mode.
 /*TARGET 0029ee38*/
 void Tz__JmAnsem__LeaveAll() asm("_Z21Tz__JmAnsem__LeaveAllv");
 void Tz__JmAnsem__LeaveAll() {

@@ -422,6 +422,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern void* ttmy_lay_msg asm("ttmy_lay_msg");
 extern u32 D_003723a0[] asm("D_003723a0");
 void Tz__LayMsg__setMsg_2(void*, u32, s32) asm("Tz__LayMsg__setMsg_2");
+// Sets the message of the small pause menu's message layout from a table by index.
 /*TARGET 0024eff8*/
 void ttmy_set_msg_by_index(s32 i) asm("ttmy_set_msg_by_index");
 void ttmy_set_msg_by_index(s32 i) {
@@ -510,6 +511,7 @@ s32 word_table_372368(u32) asm("word_table_372368");
 // word_table_372368
 struct E372390 { s16 a, b, c; };
 extern E372390 D_00372390[] asm("D_00372390");
+// Returns 1 when the small menu's selected item plays the animation for the current entry, or is not shown.
 /*TARGET 0024f240*/
 s32 ttmy_sel_item_anim_is_current(void) asm("ttmy_sel_item_anim_is_current");
 s32 ttmy_sel_item_anim_is_current(void) {
@@ -553,6 +555,7 @@ extern u32 ttmy_sel asm("ttmy_sel");
 void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
+// Pushes the menu cursor position onto the save stack.
 /*TARGET 0024f310*/
 void ttmy_push_cursor_pos() asm("_Z20ttmy_push_cursor_posv");
 void ttmy_push_cursor_pos() {

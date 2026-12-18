@@ -109,6 +109,7 @@ struct SeqPlayer2ef370 {
     ReqQueue2ef370 queue; // +812
 };
 
+// Sets up a layout sequence player: stores the image and sequence ids, then initialises the image and its sequence.
 void layout_seq_player_init(SeqPlayer2ef370* s, u32* a) {
     u32 v = a[0];
     s->f36 = v;
@@ -145,6 +146,7 @@ s32 seq_2ef438(SeqPlayer2ef370* s) {
     return 1;
 }
 
+// Draws a layout sequence player at a position with a colour scaled from 0..128 to 0..1.
 void seq_2ef4f8(SeqPlayer2ef370* s, Pos2ef340 pos, Rgba2ef340 c) {
     YI__IMAGE__InitLoadImage(s->cur);
     to_236830(s->cur);
@@ -173,6 +175,7 @@ void menu__ImageWidget__clearCache(void) {
 
 struct XY2ef628 { s32 x, y; };
 
+// Returns the x/y position of a layout sequence player.
 XY2ef628 layout_seq_player_get_pos(SeqPlayer2ef370* s) {
     XY2ef628 r;
     func_0023a9c0(s->seq, &r.x, &r.y);

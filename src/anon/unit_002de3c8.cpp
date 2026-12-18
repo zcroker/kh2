@@ -186,6 +186,7 @@ namespace n002de698 {
 extern void* ti_mini_game_current asm("ti_mini_game_current");
 void Ti__LFlag__set(void*, s32, s32) asm("Ti__LFlag__set");
 u8* func_002dc7c8(void*) asm("func_002dc7c8");
+// Freezes a Pooh jump object: clears its flag 8 and starts its freeze timer from the minigame settings.
 /*TARGET 002de698*/
 void Ti__MGJumpGimObj__freeze(u8* p) asm("Ti__MGJumpGimObj__freeze");
 void Ti__MGJumpGimObj__freeze(u8* p) {
@@ -365,6 +366,7 @@ struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
 struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
+// Initialises a minigame object, switches it to action 3 and sets flag 0.
 void func_002de848(u8* p) asm("func_002de848");
 void func_002de848(u8* p) {
     func_002d00a0(p);
@@ -589,6 +591,7 @@ namespace n002deac0 {
 
 f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
 struct W214O { u8 pad[24]; f32 f; };
+// Sets a random value between a and b (or a when equal), scaled by 0.01.
 /*TARGET 002deac0*/
 void set_float24_scaled(W214O* o, f32 a, f32 b) asm("set_float24_scaled");
 void set_float24_scaled(W214O* o, f32 a, f32 b) {  // set_float24_scaled
@@ -860,6 +863,7 @@ struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
 struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
+// Returns the object's movement vector scaled by its length, flattened onto the ground (z 0).
 V func_002ded78(u8* self, MgYsObj* x) asm("func_002ded78");
 V func_002ded78(u8* self, MgYsObj* x) {
     V r = *(V*)x->movement;
@@ -992,6 +996,7 @@ struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
 struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
+// Starts the motion returned by the action's virtual slot 11 with an 8 frame blend.
 void func_002deff0(void*** o, u8* p) asm("func_002deff0");
 void func_002deff0(void*** o, u8* p) {
     u8* m = p + 320;
@@ -1660,6 +1665,7 @@ void Ti__ACTION_PO_JUMP_ROO__on_jump(void *action, W *p)
 namespace n002dfac0 {
 extern void obj_init_with_floats(f32, f32) asm("obj_init_with_floats");
 extern u32 ti_action_po_jump_player_vtable asm("ti_action_po_jump_player_vtable");
+// Pooh jump player action constructor: builds the base action, sets flag 0x800 and its vtable.
 /*TARGET 002dfac0*/
 void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER(u32* t) asm("Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER");
 void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER(u32* t) {
@@ -1673,6 +1679,7 @@ void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER(u32* t) {
 namespace n002dfb10 {
 extern void obj_init_with_floats(f32, f32) asm("obj_init_with_floats");
 extern u32 ti_action_po_jump_player_vtable asm("ti_action_po_jump_player_vtable");
+// Pooh jump player action constructor (second copy): builds the base action, sets flag 0x800 and its vtable.
 /*TARGET 002dfb10*/
 void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(u32* t) asm("Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2");
 void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(u32* t) {
@@ -2188,6 +2195,7 @@ struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
 struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
+// Pooh cord jump: lands, bounces or adds a vertical force to the cord depending on height.
 void func_002e05a8(J* o, HmObj* p, f32 x, f32 y, f32 z) asm("func_002e05a8");
 void func_002e05a8(J* o, HmObj* p, f32 x, f32 y, f32 z) {
     if (o->f68 <= x) {
@@ -2253,6 +2261,7 @@ void motion_start_or_capture(u8*, u32, f32) asm("motion_start_or_capture");
 s32 func_00197920() asm("func_00197920");
 void func_001d86a0(s32, u32) asm("func_001d86a0");
 void Ti__MGJump__reset_combo_count(u8*) asm("Ti__MGJump__reset_combo_count");
+// Pooh jump action on landing: starts the land motion and resets the combo count when the combo ends.
 /*TARGET 002e0698*/
 void Ti__ACTION_PO_JUMP_PLAYER__on_land(VT_002e0698** o, u8* p) asm("Ti__ACTION_PO_JUMP_PLAYER__on_land");
 void Ti__ACTION_PO_JUMP_PLAYER__on_land(VT_002e0698** o, u8* p) {
@@ -2827,6 +2836,7 @@ struct W1779V4 {
 } __attribute__((aligned(16)));
 struct W1779Obj { u8 pad[0x7c]; s32 m7c; u8 p80[4]; u8 m84; u8 p85[0xd0 - 0x85]; W1779V4 md0; W1779V4 me0; };
 void Ti__MG_ALEscape__player_control_ok(W1779Obj*, s32) asm("Ti__MG_ALEscape__player_control_ok");
+// Sets the default control values for the Pooh escape minigame and blocks player control.
 /*TARGET 002e1020*/
 void Ti__MG_ALEscape__init_control_params(W1779Obj* p) asm("Ti__MG_ALEscape__init_control_params");
 void Ti__MG_ALEscape__init_control_params(W1779Obj* p) {
@@ -3069,6 +3079,7 @@ struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
 struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
+// Leaves the Pooh minigame by jumping to map 61.
 void func_002e13f8(void) asm("func_002e13f8");
 void func_002e13f8(void) {
     u8 buf[16];
@@ -3299,6 +3310,7 @@ void Ti__MG_ALEscape__exec(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjj
 
 struct Vec4f { f32 x, y, z, w; };
 extern Vec4f D_00362d80 asm("D_00362d80");
+// Pooh escape minigame static init: sets a default camera offset (z 590).
 /*TARGET 002e1878*/
 void Ti__MG_ALEscape__exec(u32 a, u32 b, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 void Ti__MG_ALEscape__exec(u32 a, u32 b, u32, u32) {

@@ -194,6 +194,7 @@ void* func_001063c0(u32, void*) asm("func_001063c0");
 void memset(void*, s32, u32) asm("memset");
 extern void* cm_stat_work asm("cm_stat_work");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
+// Allocates and clears the camp status page work area.
 /*TARGET 00264388*/
 void Tz__CmStat__Init(void) asm("Tz__CmStat__Init");
 void Tz__CmStat__Init(void) {  // alloc_global_buffer

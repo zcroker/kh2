@@ -202,6 +202,7 @@ void dk__WM_OBJ__show_obj(u32 wmObj) {
 namespace n002c5658 {
 void func_001dc978(void*, f32) asm("_ZN3ryj6EFFECT12fadeout_killEf");
 void* ryj__PAX__start(u32, u32, s32, s32, s32, void*) asm("ryj__PAX__start");
+// Starts an effect on a world map object, stopping its old effect first.
 void wm_obj_start_effect(u8* p, u32 a, u32 b) asm("wm_obj_start_effect");
 void wm_obj_start_effect(u8* p, u32 a, u32 b) {
     WmObj* o = (WmObj*)p;
@@ -303,6 +304,7 @@ namespace n002c58c8 {
 void func_001780d8(void*, void*, void*) asm("_ZN2YS6PLAYER15_OVR_initializeEv");
 void func_0016bd60(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void worldmap__ObjCamera__create(void*, u32) asm("worldmap__ObjCamera__create");
+// World map object camera start: runs the base start, changes to action 47 and creates the camera.
 void ObjCamera_start(u8*, void*, void*) asm("_ZN8worldmap9ObjCamera5startEPNS_6PlayerEPN2YS3PADE");
 void ObjCamera_start(u8* self, void* pl, void* pad) {
     func_001780d8(self, pl, pad);
@@ -359,6 +361,7 @@ void YS__PLAYER___OVR_post_exec(u8*) asm("_Z26YS__PLAYER___OVR_post_execjjjj");
 void ryj_effect_slot_clear_if_dead(u8*) asm("ryj_effect_slot_clear_if_dead");
 u32 func_001849b8(u8*) asm("_ZN2YS3OBJ10get_groundEv");
 void worldmap__Player__checkDark(u8*, u32) asm("worldmap__Player__checkDark");
+// World map player after update: runs the base step, clears a finished dash effect and checks for darkness.
 void func_002c5a08(u8* p) asm("func_002c5a08");
 void func_002c5a08(u8* p) {
     YS__PLAYER___OVR_post_exec(p);
@@ -642,6 +645,7 @@ u32 worldmap__Player__endDash(u32 wmPlayer, u32 a1, u32 a2, u32 a3) {
 // 002c5fb8 (from src/anon/batch_w207.cpp)
 namespace n002c5fb8 {
 void YS__OBJ__get_target_pos(void*) asm("_Z23YS__OBJ__get_target_posjjjj");
+// Returns the world map player lock-on point: its target position raised by 3500.
 u32 worldmap__Player___OVR_get_lockon_pos(f32* a) asm("worldmap__Player___OVR_get_lockon_pos");
 u32 worldmap__Player___OVR_get_lockon_pos(f32* a) {
     YS__OBJ__get_target_pos(a);
@@ -654,6 +658,7 @@ u32 worldmap__Player___OVR_get_lockon_pos(f32* a) {
 namespace n002c5ff8 {
 void func_00143e50(void*, u16, u32) asm("func_00143e50");
 void YS__BTLOBJ__set_hitback(void*, void*, f32) asm("YS__BTLOBJ__set_hitback");
+// World map player hits a barrier: works out the push back and applies a hit back.
 void worldmap__Player___OVR_touch_barrier(u8* p, u32 a) asm("worldmap__Player___OVR_touch_barrier");
 void worldmap__Player___OVR_touch_barrier(u8* p, u32 a) {
     f32 tmp[4] __attribute__((aligned(16)));

@@ -91,6 +91,7 @@ void worldmap__Libretto__leaveObj(u8* p, s32 i) {
 // ---- 002be148 from src/worldmap/libretto.cpp
 void worldmap__Libretto__leaveObj(...) asm("worldmap__Libretto__leaveObj");
 namespace worldmap {
+// Removes all four libretto objects from the world map.
 void Libretto::leaveAllObj() {
     s32 i = 0;
     do {
@@ -171,6 +172,7 @@ void entry_set_vec3(char* a0, s32 a1, V205* a2) {
 
 // ---- 002be318 from src/anon/tiny_auto80_queue.cpp
 namespace n002be318 {
+// Stores a vector into the first widget of a libretto entry.
 void entry_set_vec4(u32 a0, u32 a1, kn::FVector* a2) asm("_Z14entry_set_vec4jjPN2kn7FVectorE");
 void entry_set_vec4(u32 a0, u32 a1, kn::FVector* a2) {
     worldmap::Libretto* p = (worldmap::Libretto*)((a1 << 2) + a0);
@@ -188,6 +190,7 @@ void worldmap__Libretto__execThread(void) asm("worldmap__Libretto__execThread");
 void task_end_002be3c8(void*) asm("_ZN8worldmap8Libretto14finalizeThreadEP4TASK");
 void worldmap__Libretto__widgetTask(void) asm("worldmap__Libretto__widgetTask");
 void func_00102c18(s32, s32, void*) asm("func_00102c18");
+// Starts the world map libretto: builds it and creates its run thread and its end task.
 void worldmap__Libretto__start(u32 a) asm("worldmap__Libretto__start");
 void worldmap__Libretto__start(u32 a) {
     void* o = func_001050d8(108);
@@ -284,6 +287,7 @@ void func_00170888(u32) asm("func_00170888");
 extern char D_00375000[] asm("D_00375000");
 extern char str_libretto_wm_bar_fmt[] asm("str_libretto_wm_bar_fmt");
 extern const char* region_data_language asm("region_data_language");
+// Loads the world map libretto bar file for the current language and waits for it.
 void worldmap__Libretto__flush(u32* p) asm("worldmap__Libretto__flush");
 void worldmap__Libretto__flush(u32* p) {
     const char* s = func_00105c30() == 8 ? D_00375000 : region_data_language;
@@ -316,6 +320,7 @@ namespace n002be568 {
 void func_002baa60(u8*) asm("func_002baa60");
 u32* bar_find_nth(u32, s32, u32) asm("bar_find_nth");
 void SOUND__voicePlay(u32, u32, s32, s32) asm("SOUND__voicePlay");
+// Plays a libretto voice: stops the current voice and plays entry x of the libretto file.
 void worldmap__Libretto__playVoice(u8* p, u32 x) asm("worldmap__Libretto__playVoice");
 void worldmap__Libretto__playVoice(u8* p, u32 x) {
     func_002baa60(p);
@@ -462,6 +467,7 @@ void func_002be760(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002be770 {
 void YS__BTLOBJ__ctor_base(void*, u32, u32, u32) asm("YS__BTLOBJ__ctor_base");
 extern u32 worldmap_obj_vtable asm("worldmap_obj_vtable");
+// World map object constructor: builds the base battle object, sets its vtable and marks it active.
 void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) asm("worldmap__Obj__ctor_2");
 void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) {
     YS__BTLOBJ__ctor_base(p, a, 4, b);
@@ -474,6 +480,7 @@ void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) {
 namespace n002be7b8 {
 void YS__BTLOBJ__ctor_base(void*, u32, u32, u32) asm("YS__BTLOBJ__ctor_base");
 extern u8 worldmap_obj_vtable[] asm("worldmap_obj_vtable");
+// World map object constructor (second copy): builds the base battle object, sets its vtable and marks it active.
 void worldmap__Obj__ctor(u8* p, u32 a, u32 b) asm("worldmap__Obj__ctor");
 void worldmap__Obj__ctor(u8* p, u32 a, u32 b) {
     YS__BTLOBJ__ctor_base(p, a, 4, b);
@@ -522,6 +529,7 @@ u8* worldmap__Obj__appear(u8* d, u32 a, f32 f) {
 // ---- 002be908 from src/anon/batch_w1756.cpp
 namespace n002be908 {
 void* YS__OBJ__Each(void*) asm("_Z13YS__OBJ__Eachjjjj");
+// Steps to the next world map object that has the "active" flag (bit 30) set.
 void* worldmap__Obj__next(void* p) asm("worldmap__Obj__next");
 void* worldmap__Obj__next(void* p)
 {
@@ -548,6 +556,7 @@ namespace n002be9b0 {
 void* worldmap__Obj__next(void*) asm("worldmap__Obj__next");
 void worldmap__Course__applyStateAll(void) asm("worldmap__Course__applyStateAll");
 typedef void (*VFn)(void*);
+// Applies the state of every active world map object and course.
 void worldmap__Obj__applyStateAll(void) asm("worldmap__Obj__applyStateAll");
 void worldmap__Obj__applyStateAll(void) {
     void* o = 0;
@@ -628,6 +637,7 @@ extern u8  worldmap_pack_file_names asm("worldmap_pack_file_names");
 extern u8  worldmap_pack_path asm("worldmap_pack_path");
 extern u8  D_00361899 asm("D_00361899");
 void YS__CACHE_BUFF__ReadRequestPack(...) asm("YS__CACHE_BUFF__ReadRequestPack");
+// Requests the world map data pack unless pack reading is turned off.
 void worldmap__Manager__readPack() asm("_Z27worldmap__Manager__readPackv");
 void worldmap__Manager__readPack() {
     if (D_00361899 != 1) {

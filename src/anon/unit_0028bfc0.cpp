@@ -85,6 +85,7 @@ struct MI { MFn* vt; u8 p4[8]; u32 f12; u8 p16[8]; MSub sub; u8 p212[396 - 212];
 struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
 extern MP* tz_menu_item_pool asm("tz_menu_item_pool");
 extern s32 tz_menu_item_count asm("tz_menu_item_count");
+// Returns a menu item to the menu item pool's free list.
 void func_0028c120(MI* w) asm("func_0028c120");
 void func_0028c120(MI* w) {
     w->f436 = 0;
@@ -181,6 +182,7 @@ struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
 extern MP* tz_menu_item_pool asm("tz_menu_item_pool");
 extern s32 tz_menu_item_count asm("tz_menu_item_count");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
+// Removes a menu item sprite when registered and gives the item back to the pool.
 void func_0028c380(MI* w) asm("func_0028c380");
 void func_0028c380(MI* w) {
     if (dk_obj2d_is_registered(w)) w->vt[5](w);

@@ -274,6 +274,7 @@ s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028abe0(void*) asm("func_0028abe0");
 extern void* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern void* camp_menu_list_sel asm("camp_menu_list_sel");
+// Leaves the equip page list: removes the top lists, scroll bar and list cursor.
 /*TARGET 00269ef8*/
 void Tz__CmEquip__LeaveList(void) asm("Tz__CmEquip__LeaveList");
 void Tz__CmEquip__LeaveList(void) {

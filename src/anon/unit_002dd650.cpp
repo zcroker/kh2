@@ -103,6 +103,7 @@ struct Vq {
 void func_001780d8(u8*) asm("func_001780d8");
 void func_00198860(u8*, u32) asm("func_00198860");
 void func_0017a7d8(u8*) asm("func_0017a7d8");
+// Pooh jump player initialise: runs the base init, saves the start position and sets the stick scale to 1.
 /*TARGET 002dd730*/
 void Ti__MGJumpPlayer___OVR_initialize(u8* p) asm("Ti__MGJumpPlayer___OVR_initialize");
 void Ti__MGJumpPlayer___OVR_initialize(u8* p) {
@@ -420,6 +421,7 @@ namespace n002ddbb8 {
 // 0x0029e148: definition moved into src/anon/unit_0029d008.cpp
 
 struct S2dd { u8 pad[0x12]; u16 flags; };
+// Returns 1 when a Pooh jump object's trigger is set.
 /*TARGET 002ddbb8*/
 u32 Ti__MGJumpGimObj__is_trigger(u8* p) asm("Ti__MGJumpGimObj__is_trigger");
 u32 Ti__MGJumpGimObj__is_trigger(u8* p) {  // get_bit0_of_field2808

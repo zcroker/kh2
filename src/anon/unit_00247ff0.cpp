@@ -765,6 +765,7 @@ namespace n00249358 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 struct O408 { void** vt; u8 pad[404]; };
 extern O408* mumi_new_marks asm("mumi_new_marks");
+// Removes the three "new" mark sprites of the small menu.
 /*TARGET 00249358*/
 void mumi_leave_new_marks(void) asm("mumi_leave_new_marks");
 void mumi_leave_new_marks(void) {

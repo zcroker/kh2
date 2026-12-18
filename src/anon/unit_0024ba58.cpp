@@ -472,6 +472,7 @@ extern u32 hbte_top_sel asm("hbte_top_sel");
 void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
+// Pushes the menu cursor position onto the save stack.
 /*TARGET 0024c618*/
 void hbte_push_cursor_pos() asm("_Z20hbte_push_cursor_posv");
 void hbte_push_cursor_pos() {

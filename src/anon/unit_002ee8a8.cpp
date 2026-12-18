@@ -183,6 +183,7 @@ void menu__Motion__push(Seq2ee8a8* s, u32 id, f32 len) {
     menu__Motion___start(s, len, -1.0f);
 }
 
+// Starts a menu model motion: clears its queue and pushes the new motion.
 void menu__Motion__start(Seq2ee8a8* s, u32 id, f32 len) {
     s->queue.w[0] = 0;
     s->queue.w[1] = 0;
@@ -244,6 +245,7 @@ void menu__Motion___start(Seq2ee8a8* s, f32 from, f32 to) {
     if (s->target) YS__ANMATR__each_trigger(s->target, seq_2ef1b8, s, from, to);
 }
 
+// Animation trigger event: plays a sound effect when the event type is 8.
 s32 seq_2ef1b8(u8* ev) {
     s32 r;
     if (ev[2] == 8)

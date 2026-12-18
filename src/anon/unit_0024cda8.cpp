@@ -721,6 +721,7 @@ namespace n0024dfe0 {
 extern u32 D_0035edf4 asm("D_0035edf4");
 extern u32 D_003722ec asm("D_003722ec");
 extern u32 D_003722f0 asm("D_003722f0");
+// Returns the item count of the small pause menu, picking one of two values by a mode flag.
 /*TARGET 0024dfe0*/
 u32 ttpt_get_item_count() asm("_Z19ttpt_get_item_countv");
 u32 ttpt_get_item_count() {
@@ -742,6 +743,7 @@ extern S6 D_00372160[] asm("D_00372160");
 extern S6 D_00372178[] asm("D_00372178");
 extern u32 D_0035edf4 asm("D_0035edf4");
 void ttpt_get_item_count(void) asm("ttpt_get_item_count");
+// Returns the item info entry of the small pause menu, from one of two tables picked by a mode flag.
 /*TARGET 0024e008*/
 S6* ttpt_get_item_info(s32 i) asm("ttpt_get_item_info");
 S6* ttpt_get_item_info(s32 i) {
@@ -756,6 +758,7 @@ namespace n0024e058 {
 extern u32 D_0035edf4 asm("D_0035edf4");
 extern u8  D_003721b8 asm("D_003721b8");
 extern u8  D_00372228 asm("D_00372228");
+// Returns one of two position tables of the small pause menu, picked by a mode flag.
 /*TARGET 0024e058*/
 u32 ttpt_get_pos_table() asm("_Z18ttpt_get_pos_tablev");
 u32 ttpt_get_pos_table() {
@@ -1064,6 +1067,7 @@ extern DO* ttmy_layout asm("ttmy_layout");
 extern DO* ttmy_lay_msg asm("ttmy_lay_msg");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
+// Frees the small pause menu's select cursor and its two layouts.
 void func_0024e758(void) asm("func_0024e758");
 void func_0024e758(void) {
     void* p;

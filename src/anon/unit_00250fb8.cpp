@@ -476,6 +476,7 @@ extern u32 D_0035ee80 asm("D_0035ee80");
 extern u32 cana_sel asm("cana_sel");
 u8 func_00139d78_u8(u32) asm("dk_obj2d_is_registered");
 u8 func_0028acc8(u32) asm("func_0028acc8");
+// Returns 1 while the CANA menu's main sprite or cursor is still active.
 /*TARGET 002519d0*/
 int cana_main_parts_exist(void) asm("cana_main_parts_exist");
 int cana_main_parts_exist(void) {
@@ -665,6 +666,7 @@ extern u32 cana_lay_msg asm("cana_lay_msg");
 s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 D_00372668[] asm("D_00372668");
 void Tz__LayMsg__setMsg_2(u32, u32, u32) asm("Tz__LayMsg__setMsg_2");
+// Sets the message of the CANA menu's message layout from a table by index, when it is shown.
 /*TARGET 00251ec8*/
 void cana_set_msg_by_index(s32 i) asm("cana_set_msg_by_index");
 void cana_set_msg_by_index(s32 i) {
@@ -738,6 +740,7 @@ extern void* cana_sel asm("cana_sel");
 s32 func_002892f8(void*) asm("func_002892f8");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void select_clear_items(void*) asm("select_clear_items");
+// Clears the select items of the small pause menu list when it has items and is not busy.
 /*TARGET 00252020*/
 void cana_clear_select_items(void) asm("cana_clear_select_items");
 void cana_clear_select_items(void) {
@@ -1018,6 +1021,7 @@ namespace n00252710 {
 u32 cana_sel_to_item_index(void) asm("cana_sel_to_item_index");
 s32 func_001a6d08(u8) asm("func_001a6d08");
 extern u8 D_00372600[] asm("D_00372600");
+// Returns 1 when the CANA menu's current item is flagged on in the story flags.
 /*TARGET 00252710*/
 s32 cana_cur_item_flag_on(void) asm("cana_cur_item_flag_on");
 s32 cana_cur_item_flag_on(void) {
@@ -1232,6 +1236,7 @@ extern "C" u32 func_0023f100(...) asm("func_0023f100");
 void Tz__ALCA__SetNextLay(...) asm("Tz__ALCA__SetNextLay");
 void Tz__ALCA__ChgMode(...) asm("Tz__ALCA__ChgMode");
 void Tz__ALCA__SetMess(...) asm("Tz__ALCA__SetMess");
+// ALCA menu: when the layout animation has finished, moves to the next layout, changes mode and sets the message.
 /*TARGET 00252ba8*/
 void alca_next_lay_when_done() asm("_Z23alca_next_lay_when_donev");
 void alca_next_lay_when_done() {
@@ -1249,6 +1254,7 @@ extern u32 alca_layout asm("alca_layout");
 // set_global_byte1
 extern "C" u32 func_0023f100(...) asm("func_0023f100");
 void func_00287da0(...) asm("_ZN2Tz8MenuBase7SetExitEv");
+// ALCA menu: leaves the menu once the layout animation has finished.
 /*TARGET 00252bf0*/
 void alca_exit_when_lay_done() asm("_Z23alca_exit_when_lay_donev");
 void alca_exit_when_lay_done() {

@@ -529,6 +529,7 @@ void Tz__CmTop__SetupWarningConfirm(s32) asm("Tz__CmTop__SetupWarningConfirm");
 struct w1736_B { u8 b; };
 extern w1736_B D_0035f128 asm("D_0035f128");
 extern w1736_B D_0035f130 asm("D_0035f130");
+// Sets up the Customize auto confirm window: saves the mode and shows a warning with a yes/no prompt.
 /*TARGET 0026ff30*/
 void Tz__CmCustom__SetupAutoConfirm(void) asm("Tz__CmCustom__SetupAutoConfirm");
 void Tz__CmCustom__SetupAutoConfirm(void) {
@@ -1233,6 +1234,7 @@ static inline void set_ptr_len(u8** out_p, s32* out_n, u8* p, s32 n) {
     *out_p = p;
     *out_n = n;
 }
+// Returns the Customize type table (three entries), one table for Sora and another for the others.
 /*TARGET 002713a0*/
 void cmcustom_get_type_table(s32 a0, u8** a1, s32* a2) asm("cmcustom_get_type_table");
 void cmcustom_get_type_table(s32 a0, u8** a1, s32* a2) {

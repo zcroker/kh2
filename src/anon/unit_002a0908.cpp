@@ -423,6 +423,7 @@ namespace Tz { // method 002a1398
 extern u32 jm_diagram_layout asm("jm_diagram_layout");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00139510(u32) asm("func_00139510");
+// Removes the Journal diagram's active sequence sprite when it is registered.
 /*TARGET 002a1398*/
 void JmDiagram_LeaveSeq(void) asm("_ZN2Tz9JmDiagram8LeaveSeqEv");
 void JmDiagram_LeaveSeq(void) {
@@ -716,6 +717,7 @@ void func_00293d80(s32) asm("func_00293d80");
 extern u8 jm_diagram_file_requested asm("jm_diagram_file_requested");
 extern u8 D_0035f5e1 asm("D_0035f5e1");
 extern void* jm_diagram_layfile asm("jm_diagram_layfile");
+// Frees the Journal diagram files when no load is flushing and stops its sound.
 /*TARGET 002a1c68*/
 void jmdiagram_file_free(void) asm("jmdiagram_file_free");
 void jmdiagram_file_free(void) {

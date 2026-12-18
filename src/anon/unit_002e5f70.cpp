@@ -610,6 +610,7 @@ void gap_002e6f28(u32* p, u32 b) {
     p[2] = n;
     p[1] = (u32) new (func_001050c8()) ElemW55[n];
 }
+// Builds an AFP animation player: stores the data, counts its nodes and allocates one element per node.
 /*TARGET 002e6fc0*/
 void Ti__Afp__Afp(u32* p, u32 b) asm("Ti__Afp__Afp");
 void Ti__Afp__Afp(u32* p, u32 b) {

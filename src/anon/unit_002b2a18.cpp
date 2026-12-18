@@ -137,6 +137,7 @@ void func_002b2c80(void) {
 namespace n002b2d48 {
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
+// Returns 1 when any Journal puzzle sprite is still registered.
 /*TARGET 002b2d48*/
 s32 jmpuzzle_any_obj_exists(void) asm("jmpuzzle_any_obj_exists");
 s32 jmpuzzle_any_obj_exists(void) {

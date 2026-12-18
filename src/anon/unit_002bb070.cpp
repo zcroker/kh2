@@ -32,6 +32,7 @@ void sound_request_iop_voice_transfer(u32 a, u32 b, u32 c, u32 d, u32 e) {
 
 // 002bb0a0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bb0a0 {
+// Splits a sound number into bank (thousands) and sound index.
 void se_number_split(s32 a0, s32* a1, s32* a2) asm("se_number_split");
 void se_number_split(s32 a0, s32* a1, s32* a2) {
     s32 q = a0 / 1000;
@@ -59,6 +60,7 @@ void se3d_set_distance_scale(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 
 // 002bb0e0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bb0e0 {
+// Marks a 3D sound node as done (state 3) when it has no bank.
 void se3d_node_check_handle(u32 se3dNode) asm("se3d_node_check_handle");
 void se3d_node_check_handle(u32 se3dNode) {
     if (((Se3dNode*)se3dNode)->bank == 0xffffffffu) {
@@ -143,6 +145,7 @@ namespace n002bb228 {
 u32 se3d_node_check_handle(u32, u32, u32, u32, u32, u32, u32, u32) asm("se3d_node_check_handle");
 u32 next_global_id(u32, u32, u32, u32, u32, u32, u32, u32) asm("next_global_id");
 u32 obj_init_with_temp_blocks(u32, u32, u32, u32, u32, u32, u32, u32) asm("obj_init_with_temp_blocks");
+// Sets up a normal sound effect node (kind 1) and checks its handle.
 u32 se3d_node_init_se(u32 a0, u32 a1) asm("se3d_node_init_se");
 u32 se3d_node_init_se(u32 a0, u32 a1) {
     ((u32(*)(u32, u32, u32))next_global_id)(a0, 1, 1);
@@ -156,6 +159,7 @@ namespace n002bb270 {
 u32 se3d_node_check_handle(u32, u32, u32, u32, u32, u32, u32, u32) asm("se3d_node_check_handle");
 u32 next_global_id(u32, u32, u32, u32, u32, u32, u32, u32) asm("next_global_id");
 u32 obj_init_with_temp_blocks(u32, u32, u32, u32, u32, u32, u32, u32) asm("obj_init_with_temp_blocks");
+// Sets up an event sound effect node (kind 3) and checks its handle.
 u32 se3d_node_init_event_se(u32 a0, u32 a1) asm("se3d_node_init_event_se");
 u32 se3d_node_init_event_se(u32 a0, u32 a1) {
     ((u32(*)(u32, u32, u32))next_global_id)(a0, 1, 3);
@@ -239,6 +243,7 @@ u32 se3d_node_init_iop_voice(u32 se3dNodeArg, u32 bankArg, u32 sound_noArg, u32 
 namespace n002bb3f0 {
 void next_global_id(u8*, s32, s32) asm("next_global_id");
 void se3d_node_set_pos(u8*, u32) asm("se3d_node_set_pos");
+// Sets up a 3D sound node for a VSB voice: kind 6, position, bank and sound number.
 void se3d_node_init_vsb_voice(u8* p, u32 a, u32 b, u32 c, u32 d) asm("se3d_node_init_vsb_voice");
 void se3d_node_init_vsb_voice(u8* p, u32 a, u32 b, u32 c, u32 d) {
     next_global_id(p, 1, 6);

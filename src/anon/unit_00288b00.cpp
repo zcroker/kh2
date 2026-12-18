@@ -106,6 +106,7 @@ u32 Tz__Select__Alloc(u32 a) {
 namespace n00288c20 {
 extern void** D_0035f34c asm("D_0035f34c");
 typedef void (*Slot1Fn)(void*, void*);
+// Frees a select cursor through the select pool (virtual slot 1).
 /*TARGET 00288c20*/
 void Tz__Select__Free(void* a) asm("Tz__Select__Free");
 void Tz__Select__Free(void* a) {
@@ -119,6 +120,7 @@ void Tz__Select__Free(void* a) {
 // 00288c58 (was src/anon/batch_w50.cpp)
 namespace n00288c58 {
 u32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
+// Allocates the three tables of a select list for n items.
 /*TARGET 00288c58*/
 void select_alloc_tables(u8* o, s32 n) asm("select_alloc_tables");
 void select_alloc_tables(u8* o, s32 n) {
@@ -132,6 +134,7 @@ void select_alloc_tables(u8* o, s32 n) {
 namespace n00288ca8 {
 void Tz__Select__Free(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16Tz__Select__Freejjjjjjjj");
 u32 select_free_tables(u32) asm("_Z18select_free_tablesj");
+// Frees the three tables of a select list.
 /*TARGET 00288ca8*/
 u32 select_free_tables(u32 a0) asm("_Z18select_free_tablesj");
 u32 select_free_tables(u32 selectData) {
@@ -253,6 +256,7 @@ void func_00288f48(u32 selectDataArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 // 00288f60 (was src/anon/batch_w1528.cpp)
 namespace n00288f60 {
 struct W1528_S5 { u8 pad[0x2c]; u16* a; u16* b; };
+// Copies four animation ids for entry n, and the alternate ids (or the same ones).
 /*TARGET 00288f60*/
 void anim_copy4(W1528_S5* p, s32 n, u16* s, u16* t) asm("anim_copy4");
 void anim_copy4(W1528_S5* p, s32 n, u16* s, u16* t) {  // anim_copy4
@@ -335,6 +339,7 @@ struct ListCur {
 };
 
 namespace n00289178 {
+// Returns entry k of a select list's row table (main or alternate), or -1 when the row has none.
 s16 func_00289178(G1* o, s32 i, u8 alt, s32 k) asm("func_00289178");
 s16 func_00289178(G1* o, s32 i, u8 alt, s32 k) {
     s16* r;
@@ -882,6 +887,7 @@ s32 select_move_page(W1610Lc* l, W1610Pd* p) {
 // 0028a890 (was gap, written for the unit)
 namespace n0028a890 {
 void func_00139580(void*) asm("func_00139580");
+// Shows every item sprite of a select list.
 void func_0028a890(G1* o) asm("func_0028a890");
 void func_0028a890(G1* o) {
     for (s32 i = 0; i < o->n; i++) {
@@ -894,6 +900,7 @@ void func_0028a890(G1* o) {
 // 0028a908 (was src/anon/batch_w44.cpp)
 namespace n0028a908 {
 void func_00139570(void*) asm("func_00139570");
+// Hides every item sprite of a select list.
 /*TARGET 0028a908*/
 void select_hide_items(u8* o) asm("select_hide_items");
 void select_hide_items(u8* o) {
@@ -1128,6 +1135,7 @@ s32 Select::SetEnableButton(u32 v) {
 
 // 0028af28 (was src/tozawa/select.cpp)
 namespace Tz { // method 0028af28
+// Turns off the given buttons in the select list's enabled button mask.
 /*TARGET 0028af28*/
 s32 Select::SetDisableButton(u32 v) {
     u32 r = (u32)reinterpret_cast<SelectLayout*>(this)->enableButton;
@@ -1193,6 +1201,7 @@ s16 Select::GetSelectMax() { return ((SelectData*)this)->selectMax; }
 
 // 0028afb0 (was gap, written for the unit)
 namespace n0028afb0 {
+// Converts a list position to a wrapped index relative to the top row.
 s32 func_0028afb0(G1* o, s32 v) asm("func_0028afb0");
 s32 func_0028afb0(G1* o, s32 v) {
     s32 r = v - o->f18;
@@ -1206,6 +1215,7 @@ namespace n0028afd0 {
 s32 test_bit_field32(void*, s32) asm("test_bit_field32");
 // test_bit_field32
 void select_cursor_next_enabled(void*, void*, void*) asm("select_cursor_next_enabled");
+// Sets the top row of a select list and moves the cursor to the next enabled entry when the current one is disabled.
 /*TARGET 0028afd0*/
 void Tz__Select__SetSelectTop(s16* p, s32 a) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetSelectTop(s16* p, s32 a) {  // obj_set_signed18
@@ -1265,6 +1275,7 @@ struct SelW16 {
 };
 void SetEnableButton(SelW16*, u32) asm("_ZN2Tz6Select15SetEnableButtonEj");
 void SetSelectDisable(SelW16*, u32) asm("_ZN2Tz6Select16SetSelectDisableEj");
+// Resets a select cursor to 2D mode: clears its grid position and scroll, sets the enabled button mask and enables selection.
 /*TARGET 0028b0e0*/
 void Reset2DMode(SelW16* t) asm("_ZN2Tz6Select11Reset2DModeEv");
 void Reset2DMode(SelW16* t) {
@@ -1281,6 +1292,7 @@ void Reset2DMode(SelW16* t) {
 namespace n0028b120 {
 union W207U { s32 i; u8 c; };
 struct W207P { s16 a; char pad[16]; s16 b; char pad2[4]; s16 c; };
+// Converts a list index (or the current one when negative) to a column and row.
 /*TARGET 0028b120*/
 void select_index_to_col_row(W207P* p, W207U* r, W207U* q, s32 x) asm("select_index_to_col_row");
 void select_index_to_col_row(W207P* p, W207U* r, W207U* q, s32 x) {
@@ -1411,6 +1423,7 @@ void* func_00167f18(s32) asm("func_00167f18");
 void obj_copy_48_bytes(B1592*, void*) asm("obj_copy_48_bytes");
 s32 func_00288040(void) asm("func_00288040");
 u64* get_global_36f7d4(void) asm("get_global_36f7d4");
+// Returns 1 when any of the given pad buttons is pressed, including saved menu presses.
 /*TARGET 0028b258*/
 s32 Tz__Select__PressAnyKey(u32 m) asm("Tz__Select__PressAnyKey");
 s32 Tz__Select__PressAnyKey(u32 m) {
@@ -1660,6 +1673,7 @@ namespace n0028b750 {
 extern u32 tz_save_file_vtable asm("tz_save_file_vtable");
 void layfile_construct(void*) asm("layfile_construct");
 void Tz__SaveFile__Init(void*) asm("Tz__SaveFile__Init");
+// Save file constructor (second copy): builds the base layout file, sets its vtable and initialises it.
 /*TARGET 0028b750*/
 void Tz__SaveFile__SaveFile(void** p) asm("Tz__SaveFile__SaveFile");
 void Tz__SaveFile__SaveFile(void** p) {
@@ -1675,6 +1689,7 @@ void LeadDataInit(void*) asm("_ZN2Tz12LeadDataInitEPv");
 extern u32 tz_save_file_vtable asm("tz_save_file_vtable");
 void layfile_construct(void*) asm("layfile_construct");
 void Tz__SaveFile__Init(void*) asm("Tz__SaveFile__Init");
+// Save file constructor: builds the base layout file, sets its vtable and initialises it.
 /*TARGET 0028b788*/
 void LeadDataInit(void* p) asm("_ZN2Tz12LeadDataInitEPv");
 void LeadDataInit(void* p) {
@@ -1689,6 +1704,7 @@ namespace n0028b7c0 {
 void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 u8 Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern u8 tz_save_file_vtable asm("tz_save_file_vtable");
+// Save file destructor (second copy): frees its data and runs the base layout file destructor.
 u8 func_0028b7c0(void** p) asm("func_0028b7c0");
 u8 func_0028b7c0(void** p) {
     *p = &tz_save_file_vtable;
@@ -1703,6 +1719,7 @@ void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 u8 Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 extern u8 tz_save_file_vtable asm("tz_save_file_vtable");
+// Save file destructor: frees its data and runs the base layout file destructor.
 /*TARGET 0028b7f8*/
 u8 Tz__SaveFile__dtor(void** p) asm("Tz__SaveFile__dtor");
 u8 Tz__SaveFile__dtor(void** p) {
@@ -1719,6 +1736,7 @@ void func_00106420(void*) asm("func_00106420");
 void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 void Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern u8 tz_save_file_vtable[] asm("tz_save_file_vtable");
+// Save file deleting destructor: frees its data, runs the base layout file destructor and frees the memory.
 /*TARGET 0028b830*/
 void Tz__SaveFile__dtor_delete(u8* p) asm("Tz__SaveFile__dtor_delete");
 void Tz__SaveFile__dtor_delete(u8* p) {
@@ -1992,6 +2010,7 @@ struct LeadData {
 };
 typedef char check_LeadData_num[(offsetof(LeadData, num) == 0x10) ? 1 : -1];
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
+// Leaves the lead data sprite, first putting back its number when it changed.
 /*TARGET 0028bdb8*/
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
 void lead_data_leave(u32 a) {
@@ -2005,6 +2024,7 @@ void lead_data_leave(u32 a) {
 // 0028be18 (was src/yw/scrollbar.cpp)
 namespace Tz { // method 0028be18
 u32 func_0028be58(...) asm("func_0028be58");
+// Removes the menu scroll bar when it is registered (virtual slot 5).
 /*TARGET 0028be18*/
 void ScrollBar::Leave() {
     u8* s0 = (u8*)this;

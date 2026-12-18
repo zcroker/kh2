@@ -346,6 +346,7 @@ void dk__WM_LANDING_INFO__start(u32 a)
 namespace n002c8648 {
 extern u32 dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 void WM_LANDING_INFO_fadeout(u32) asm("func_002c8550");
+// Fades out and forgets the world map landing info window.
 void WM_LANDING_INFO_exit() asm("_ZN2dk15WM_LANDING_INFO4exitEv");
 void WM_LANDING_INFO_exit() {
     u32 ptr = dk_wm_landing_info_instance;

@@ -273,6 +273,7 @@ void Tz__MenuBasic__MenuThread(void* ctx) {
 namespace n002885d0 {
 extern void* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Removes the menu fade sprite when it is registered (virtual slot 5).
 /*TARGET 002885d0*/
 void menubasic_leave_fade_obj() asm("_Z24menubasic_leave_fade_objv");
 void menubasic_leave_fade_obj() {
@@ -461,6 +462,7 @@ void menubasic_run_end_fade_callback(void) {
 namespace Tz { // method 002888c8
 extern u16 menu_basic_menu_id asm("menu_basic_menu_id");
 s32 func_00103398(u32) asm("func_00103398");
+// Returns the current menu id, mapped through the menu table, or -1 when no menu is open.
 /*TARGET 002888c8*/
 s32 MenuBasic::GetMenuId() {
     s32 a0 = (s16)menu_basic_menu_id;

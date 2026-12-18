@@ -393,6 +393,7 @@ extern JmPuzzleWork* jm_puzzle_work asm("jm_puzzle_work");
 s32 func_0023f900(void*) asm("func_0023f900");
 void layfile_free_data(void*) asm("layfile_free_data");
 void func_00293d80(s32) asm("func_00293d80");
+// Leaves the Journal puzzle page: frees its layout file if loaded, stops its sound and clears the loaded flag.
 /*TARGET 002b2840*/
 void Tz__JmPuzzle__LeaveAll(void) asm("Tz__JmPuzzle__LeaveAll");
 void Tz__JmPuzzle__LeaveAll(void) {

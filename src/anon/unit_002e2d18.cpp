@@ -65,6 +65,7 @@ extern "C" void Ti__MG_EHSidecar__current_move_to_prev_point(void) {
     Ti__MG_EHSidecar__move_to_prev_point(m);
 }
 
+// Side-car minigame: queues the next path and its argument on the current minigame.
 void Ti__MG_EHSidecar__PlayPath(s32 a, u32 b) asm("_Z26Ti__MG_EHSidecar__PlayPathjjjj");
 void Ti__MG_EHSidecar__PlayPath(s32 a, u32 b) {
     u8 c = b;
@@ -81,6 +82,7 @@ extern "C" s32 Ti__MG_EHSidecar__IsPointMoving(void) {
 }
 
 namespace Ti {
+// Returns the current point of the side-car minigame.
 s32 MG_EHSidecar::GetCurrentPoint() {
     u8* m = ti_mini_game_current;
     if (m) MiniGame::type();

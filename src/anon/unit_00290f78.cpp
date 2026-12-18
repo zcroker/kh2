@@ -626,6 +626,7 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
 namespace n002920c0 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
+// Works out the new AP value when one equipped item is swapped for another and compares the old and new values.
 void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) asm("itemstat_calc_ap_change");
 void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) {
     u8* x = find_or_default_offset(a0, a2);
@@ -640,6 +641,7 @@ void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) {
 namespace n00292148 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
+// Works out the new Strength value when one equipped item is swapped for another and compares the old and new values.
 void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) asm("itemstat_calc_strength_change");
 void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) {
     u8* x = find_or_default_offset(a0, a2);
@@ -654,6 +656,7 @@ void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) {
 namespace n002921d0 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
+// Works out the new Magic value when one equipped item is swapped for another and compares the old and new values.
 void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) asm("itemstat_calc_magic_change");
 void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) {
     u8* x = find_or_default_offset(a0, a2);
@@ -670,6 +673,7 @@ typedef struct E6 { u8 pad[6]; u8 b; } E6;
 typedef struct S18c { u8 pad[0x18c]; u16 h; } S18c;
 E6* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 s32 int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
+// Works out the new Defense value when one equipped item is swapped for another and compares the old and new values.
 void itemstat_calc_defense_change(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) asm("itemstat_calc_defense_change");
 void itemstat_calc_defense_change(s32 a0, s32* out, s32 a2, s32 a3, S18c* s) {
     E6* p = find_or_default_offset(a0, a2);
@@ -790,6 +794,7 @@ namespace Tz {
 void LoadDataFlush();
 }
 struct TaskOwnerV { u32 f_0; u32 f_4; };
+// Starts the menu data flush thread with its finaliser.
 void Tz::LoadDataFlush() {
     using namespace n002925c0;
     TaskOwnerV* t = (TaskOwnerV*)func_00103eb0();

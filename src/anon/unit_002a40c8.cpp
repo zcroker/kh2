@@ -251,6 +251,7 @@ void Tz__JmTreasure__LeaveList(void)
 
 // 002a4380 (was src/anon/misc_2.cpp)
 namespace n002a4380 {
+// Returns 1 when the Journal world index is 8, probably the world with no treasures.
 /*TARGET 002a4380*/
 s64 Tz__JmTreasure__isNoneTreasureWorld(s64 param0, s64 param1, s64 param2, s64 param3) asm("_Z35Tz__JmTreasure__isNoneTreasureWorldxxxx");
 s64 Tz__JmTreasure__isNoneTreasureWorld(s64 param0, s64 param1, s64 param2, s64 param3) {

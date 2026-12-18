@@ -84,6 +84,7 @@ extern s16 unit_load_queue_count asm("unit_load_queue_count");
 extern s32 D_0035f4c4 asm("D_0035f4c4");
 u8 Tz__UnitLoad__BackReadItem(void) asm("Tz__UnitLoad__BackReadItem");
 u8 Tz__UnitLoad__BackReadFace(void) asm("Tz__UnitLoad__BackReadFace");
+// Background load step: returns -1 while busy, else reads the next queued item or face picture.
 /*TARGET 00292eb0*/
 s32 Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
 s32 Tz__UnitLoad__ReadCallback(void) {
@@ -196,6 +197,7 @@ namespace n00293148 {
 struct E293 { s32 id; u32 on : 1; u32 pad; u32 val; };
 extern s32 unit_load_queue_max asm("unit_load_queue_max");
 extern E293* unit_load_cache asm("unit_load_cache");
+// Returns the loaded address of a background unit file by id, or 0 when it is not loaded.
 /*TARGET 00293148*/
 u32 Tz__UnitLoad__GetAddr(s32 id) asm("Tz__UnitLoad__GetAddr");
 u32 Tz__UnitLoad__GetAddr(s32 id) {
@@ -306,6 +308,7 @@ namespace n00293350 {
 u8* func_00103eb0(void) asm("func_00103eb0");
 u32* TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void), u32) asm("TASK_MANAGER__create_thread");
 void Tz__ChgWeapon__LoadWeaponThread(void) asm("Tz__ChgWeapon__LoadWeaponThread");
+// Starts the weapon change background load thread with three arguments.
 /*TARGET 00293350*/
 void chgweapon_start_load_thread(u32 a, u32 b, u32 c) asm("chgweapon_start_load_thread");
 void chgweapon_start_load_thread(u32 a, u32 b, u32 c) {
@@ -852,6 +855,7 @@ void Tz__JMData__MakeFname(char* buf, s32 k, const char* s)
 // 00293d80 (was src/tozawa/jm_data.cpp)
 namespace Tz { // method 00293d80
 u32 func_00292690(...) asm("_ZN2Tz8LoadData5ClearEi");
+// Clears a Journal data load slot, default id 5100.
 /*TARGET 00293d80*/
 u32 JMData::Clear(s32 which) {
     u32 r15 = (u32)which;
@@ -872,6 +876,7 @@ u32 JMData::Destroy(s32 which) { return YS__CACHE_BUFF__RemoveByPriority((u32)wh
 namespace Tz { // method 00293db8
 void Tz__JMData__MakeFname(...) asm("Tz__JMData__MakeFname");
 u32 func_002926a8(...) asm("func_002926a8");
+// Builds a Journal data file name and allocates a cache entry for it.
 /*TARGET 00293db8*/
 u32 JMData::CacheAlloc(s32 a0, const char* a1) {
     u8 tmp[128];
@@ -944,6 +949,7 @@ void JmInfo::Exit() {
 
 // 00293f40 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00293f40 {
+// Allocates memory from the Journal info allocator (virtual slot 0) with the caller address as tag.
 /*TARGET 00293f40*/
 u32 jminfo_alloc(u32 a0) asm("_Z12jminfo_allocj");
 u32 jminfo_alloc(u32 a0) {
@@ -959,6 +965,7 @@ u32 jminfo_alloc(u32 a0) {
 namespace n00293f78 {
 typedef void (*VFn2)(void*, void*);
 extern void* jm_info_init asm("jm_info_init");
+// Frees memory from the Journal info allocator (virtual slot 1).
 /*TARGET 00293f78*/
 void jminfo_free(void* a) asm("jminfo_free");
 void jminfo_free(void* a) {
@@ -1102,6 +1109,7 @@ s32 Tz__JmInfo__GetStoryLog(s32 id) {
 
 // 00294268 (was src/tozawa/jm_info.cpp)
 namespace Tz { // method 00294268
+// Returns 1 when the Journal story entry's story progress flag is set.
 /*TARGET 00294268*/
 u32 JmInfo::isEnableStory(JmStoryDataInfo const* info) {
     u32 r4 = (u32)info->progress_flag;
@@ -1156,6 +1164,7 @@ void jminfo_get_story_msg_ids(s32 id, u32* a, u32* b) {
 
 // 00294348 (was src/tozawa/jm_info.cpp)
 namespace Tz { // method 00294348
+// Returns 1 when the Journal album entry's story progress flag is set.
 /*TARGET 00294348*/
 u32 JmInfo::isEnableAlbum(JmAlbumDataInfo const* info) {
     u32 r4 = (u32)info->progress_flag;
@@ -1203,6 +1212,7 @@ u32 test_bit_global_array(u32 a0) {  // test_bit_global_array
 
 // 002943e8 (was src/tozawa/jm_info.cpp)
 namespace Tz { // method 002943e8
+// Returns 1 when the Ansem Report entry is owned.
 /*TARGET 002943e8*/
 u32 JmInfo::isHaveAnsem(JmAnsemDataInfo const* info) {
     u32 r4 = (u32)info->id;
@@ -1218,6 +1228,7 @@ namespace n00294408 {
 
 s32 func_00181500(u16) asm("func_00181500");
 s32 func_001a3570(u16) asm("func_001a3570");
+// Returns 1 when a Journal diagram entry is enabled, by story flag or count, unless its block flag is set.
 /*TARGET 00294408*/
 s32 Tz__JmInfo__isEnableDiagram(u16* p) asm("Tz__JmInfo__isEnableDiagram");
 s32 Tz__JmInfo__isEnableDiagram(u16* p) {
@@ -1252,6 +1263,7 @@ s32 Tz__JmInfo__isEnableDiagramChara(u16* o) {  // record_lookup_success
 
 // 002944d0 (was src/tozawa/jm_info.cpp)
 namespace Tz { // method 002944d0
+// Returns 1 when the Journal limit entry with this id is enabled.
 /*TARGET 002944d0*/
 u32 JmInfo::isEnableLimit(JmLimitDataInfo const* info) {
     u32 r4 = (u32)info->id;
@@ -1652,6 +1664,7 @@ void func_0023f900(u32) asm("func_0023f900");
 s32 func_00292630(void) asm("func_00292630");
 u32 func_00293db8(s32, s32) asm("func_00293db8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
+// Starts loading the Journal world select layout file when nothing else is loading.
 /*TARGET 00294e48*/
 void Tz__JmWorldSel__FileAlloc(void) asm("Tz__JmWorldSel__FileAlloc");
 void Tz__JmWorldSel__FileAlloc(void) {
@@ -1685,6 +1698,7 @@ extern bool jm_world_sel_file_requested asm("jm_world_sel_file_requested");
 extern bool D_0035f581 asm("D_0035f581");
 void Tz__JmWorldSel__FileAlloc() asm("Tz__JmWorldSel__FileAlloc");
 void Tz__JmWorldSel__CreateGra(u32) asm("Tz__JmWorldSel__CreateGra");
+// Journal world select load step: allocates the file if needed, then creates the pictures once it has loaded.
 /*TARGET 00294f00*/
 void Tz__JmWorldSel__UpdateLoad() asm("Tz__JmWorldSel__UpdateLoad");
 void Tz__JmWorldSel__UpdateLoad() {
@@ -2000,6 +2014,7 @@ namespace n00295668 {
 void jmworldsel_update_sel_mess(...) asm("jmworldsel_update_sel_mess");
 void Tz__JmWorldSel__DrawUpdate(...) asm("Tz__JmWorldSel__DrawUpdate");
 u32 func_00289310() asm("_ZN2Tz6Select12isCursorMoveEv");
+// Updates the Journal world select message and drawing when the cursor has moved.
 /*TARGET 00295668*/
 void jmworldsel_on_cursor_move() asm("_Z25jmworldsel_on_cursor_movev");
 void jmworldsel_on_cursor_move() {

@@ -233,6 +233,7 @@ void func_00284220(void)
 namespace n002843c0 {
 u32 Tz__Ending__LeaveAll(...) asm("Tz__Ending__LeaveAll");
 u32 Tz__Ending__isExistAll(...) asm("Tz__Ending__isExistAll");
+// Leaves the ending screens when any of them still exists.
 /*TARGET 002843c0*/
 void ending_leave_all_if_exist(void) asm("_Z25ending_leave_all_if_existv");
 void ending_leave_all_if_exist(void) {
@@ -594,6 +595,7 @@ typedef void (*VFn)(void*, void*);
 extern u32 D_0035f2c0 asm("D_0035f2c0");
 void global_cleanup(void) asm("global_cleanup");
 VObj* func_00103580(void) asm("func_00103580");
+// Ending: cleans up and frees the ending sound buffer.
 /*TARGET 00284ea8*/
 void Tz__Ending__SoundBufferFree(void) asm("Tz__Ending__SoundBufferFree");
 void Tz__Ending__SoundBufferFree(void) {

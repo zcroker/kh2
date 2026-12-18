@@ -1378,6 +1378,7 @@ s32 func_00257130(void) asm("func_00257130");
 s32 func_00281198(s32, s32) asm("func_00281198");
 void iteminfo_build(s32, s32, s32) asm("iteminfo_build");
 void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32) asm("Tz__ItemInfo__MakeMsgTbl");
+// Builds the equip item list for a party member and its message table.
 /*TARGET 00261ce8*/
 void Tz__CmItem__GetEquipList(s32 a) asm("Tz__CmItem__GetEquipList");
 void Tz__CmItem__GetEquipList(s32 a) {
@@ -1503,6 +1504,7 @@ s32 func_0028acc8(void*) asm("func_0028acc8");
 s32 func_0028acb8(void*) asm("func_0028acb8");
 void func_0028aa40(void*) asm("func_0028aa40");
 extern void* camp_menu_list_sel asm("camp_menu_list_sel");
+// Fades out the camp item top list and, if the cursor is active and not locked, probably hides it.
 /*TARGET 002620a0*/
 void CmItem_FadeOutTop(void*) asm("_ZN2Tz6CmItem10FadeOutTopEv");
 void CmItem_FadeOutTop(void*) {
@@ -1520,6 +1522,7 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 void cmtop_leave_list_all(...) asm("cmtop_leave_list_all");
 void func_0028abe0(...) asm("func_0028abe0");
 u32 func_0028acc8(...) asm("func_0028acc8");
+// Leaves the pause top lists and removes the camp list cursor when it is active.
 /*TARGET 00262118*/
 void func_00262118() asm("_Z13func_00262118v");
 void func_00262118() {
@@ -1560,6 +1563,7 @@ s32 func_0028be58(void*) asm("func_0028be58");
 void func_0028bdb8(void*) asm("func_0028bdb8");
 extern void* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 void FadeOutCategory2621a0(void) asm("_ZN2Tz6CmItem15FadeOutCategoryEv");
+// Fades out the camp item category list and hides the scroll bar, when that page is the current mode.
 /*TARGET 002621a0*/
 void FadeOutCategory2621a0(void) asm("_ZN2Tz6CmItem15FadeOutCategoryEv");
 void FadeOutCategory2621a0(void) {
@@ -1581,6 +1585,7 @@ void func_0028be18(u32) asm("func_0028be18");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 void cmitem_leave(void) asm("_ZN2Tz6CmItem13LeaveCategoryEv");
+// Leaves the camp item page: removes its sprite, its list cursor and its scroll bar.
 /*TARGET 00262208*/
 void cmitem_leave(void) asm("_ZN2Tz6CmItem13LeaveCategoryEv");
 void cmitem_leave(void) {
@@ -1726,6 +1731,7 @@ namespace Tz { // method 00262538
 u32 func_00257770() asm("func_00257770");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_0028dac8(...) asm("func_0028dac8");
+// Fades out the camp item list scroll bar when it is registered.
 /*TARGET 00262538*/
 void ScrollBar::FadeOut() {
     u32 s0 = func_00257770() + 2504;
@@ -1793,6 +1799,7 @@ s32 func_0023aa38(u8*) asm("func_0023aa38");
 u32 func_0023a918(u8*) asm("func_0023a918");
 void YS__MESSAGEDRAW__draw(u8*, s32, s32, u32) asm("YS__MESSAGEDRAW__draw");
 
+// Returns 1 when the camp item stock sprite plays animation 242.
 s32 func_002626f0() asm("func_002626f0");
 s32 func_002626f0() {
     u8* o = func_00257770() + 2504;
@@ -1807,6 +1814,7 @@ namespace n00262730 {
 u32 func_00257770() asm("func_00257770");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_0028da70(u32, s32) asm("func_0028da70");
+// Plays animation 242 on the camp item stock sprite.
 /*TARGET 00262730*/
 void cmitem_set_stock_seq_242(void) asm("cmitem_set_stock_seq_242");
 void cmitem_set_stock_seq_242(void) {
@@ -2108,6 +2116,7 @@ u32 is_state_0x129_or_0x132(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 namespace n00262f58 {
 u32 func_00257770() asm("func_00257770");
 void func_0028da70(u32, s32) asm("func_0028da70");
+// Plays animations 0x129 and 0x132 on the camp item page sprites.
 /*TARGET 00262f58*/
 void cmitem_set_seq_129_132(void) asm("cmitem_set_seq_129_132");
 void cmitem_set_seq_129_132(void) {
@@ -2274,6 +2283,7 @@ s32 func_0023aa38(u8*) asm("func_0023aa38");
 u32 func_0023a918(u8*) asm("func_0023a918");
 void YS__MESSAGEDRAW__draw(u8*, s32, s32, u32) asm("YS__MESSAGEDRAW__draw");
 static inline u32 Get(u8* p, s32 off) { return *(u32*)(p + off); }
+// Draws an item list entry's text at its row position in the camp item list.
 void func_00263210(s32 x, s32 y, s32 a2, s32 a3, u8* o) asm("func_00263210");
 void func_00263210(s32 x, s32 y, s32 a2, s32 a3, u8* o) {
     u8 buf[96];

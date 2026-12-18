@@ -39,6 +39,7 @@ namespace Tz { class Select { public: u32 isCursorMove(); u32 isSelectTopMove();
 // ---- 002c2228 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2228 {
 void func_0015ee90(...) asm("func_0015ee90");
+// Shows a world map background group.
 void worldmap__BG__showGroup(u32 a0) asm("_Z23worldmap__BG__showGroupj");
 void worldmap__BG__showGroup(u32 a0) {
     if (a0 != 0) {
@@ -50,6 +51,7 @@ void worldmap__BG__showGroup(u32 a0) {
 // ---- 002c2248 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2248 {
 void func_0015ee10(...) asm("func_0015ee10");
+// Hides a world map background group.
 void worldmap__BG__hideGroup(u32 a0) asm("_Z23worldmap__BG__hideGroupj");
 void worldmap__BG__hideGroup(u32 a0) {
     if (a0 != 0) {
@@ -61,6 +63,7 @@ void worldmap__BG__hideGroup(u32 a0) {
 // ---- 002c2268 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2268 {
 void dk__BgObj__showNth(...) asm("dk__BgObj__showNth");
+// Shows a world map background object.
 void worldmap__BG__showObj(u32 a0) asm("_Z21worldmap__BG__showObjj");
 void worldmap__BG__showObj(u32 a0) {
     if (a0 != 0) {
@@ -72,6 +75,7 @@ void worldmap__BG__showObj(u32 a0) {
 // ---- 002c2288 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2288 {
 void dk__BgObj__hideNth(...) asm("dk__BgObj__hideNth");
+// Hides a world map background object.
 void worldmap__BG__hideObj(u32 a0) asm("_Z21worldmap__BG__hideObjj");
 void worldmap__BG__hideObj(u32 a0) {
     if (a0 != 0) {
@@ -205,6 +209,7 @@ void Menu_exit() {
 namespace n002c24a8 {
 u32 StartJiminy(s32, s32) asm("_ZN2Tz8CampMenu11StartJiminyEii");
 u32 Tz__Jiminy__AreaWorld2JmWorld(u32) asm("Tz__Jiminy__AreaWorld2JmWorld");
+// Opens the Journal from the world map, on the page of the given world when one is given.
 void Menu_toJiminy(s32 index) asm("_ZN8worldmap4Menu8toJiminyEi");
 void Menu_toJiminy(s32 index) {
     if (index == -1) {
@@ -220,6 +225,7 @@ namespace n002c24e0 {
 u32 Tz__Jiminy__AreaWorld2JmWorld(...) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void jminfo_get_story_msg_ids(...) asm("jminfo_get_story_msg_ids");
 u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
+// Looks up the Journal story message ids for a world and gets the first message.
 void wm_story_msg_lookup_first(u32 a0) asm("_Z25wm_story_msg_lookup_firstj");
 void wm_story_msg_lookup_first(u32 a0) {
     u32 out0;
@@ -235,6 +241,7 @@ namespace n002c2518 {
 u32 Tz__Jiminy__AreaWorld2JmWorld(...) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void jminfo_get_story_msg_ids(...) asm("jminfo_get_story_msg_ids");
 u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
+// Looks up the Journal story message ids for a world and gets the second message.
 void wm_story_msg_lookup_second(u32 a0) asm("_Z26wm_story_msg_lookup_secondj");
 void wm_story_msg_lookup_second(u32 a0) {
     u32 out0;
@@ -609,6 +616,7 @@ void func_002c2cb8(WmLanding* t) asm("func_002c2cb8");
 void func_002c2cb8(WmLanding* t) { body(t); }
 void func_002c2e88(WmLanding* t) asm("func_002c2e88");
 void func_002c2e88(WmLanding* t) { body(t); }
+// World map landing deleting destructor: runs the body and gives the memory back to the 2D object heap.
 void func_002c3058(WmLanding* t) asm("func_002c3058");
 void func_002c3058(WmLanding* t)
 {

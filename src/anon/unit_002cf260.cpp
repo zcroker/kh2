@@ -366,6 +366,7 @@ void YS__UNIT__InitMinigame(void) asm("YS__UNIT__InitMinigame");
 
 extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
 extern u8* ti_mg_obj_members asm("ti_mg_obj_members");
+// Resets the per-member counters of the minigame objects and the unit minigame state, when asked.
 /*TARGET 002cf938*/
 void Ti__MGObj__reset_all_members(u8 on) asm("Ti__MGObj__reset_all_members");
 void Ti__MGObj__reset_all_members(u8 on) {  // count_entries_masked
@@ -699,6 +700,7 @@ u32 Ti__MGObj___OVR__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d00a0 {
 u32 YS__STDOBJ___OVR_initialize(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z27YS__STDOBJ___OVR_initializejjjjjjjj");
 u32 func_002d00a0(u32) asm("_Z13func_002d00a0j");
+// Minigame object initialise: runs the base init, then its virtual slot 31.
 /*TARGET 002d00a0*/
 u32 func_002d00a0(u32 a0) asm("_Z13func_002d00a0j");
 u32 func_002d00a0(u32 a0) {
@@ -1221,6 +1223,7 @@ u32 YS__UNIT__SetPlayer(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19YS__UNI
 u32 Ti__MGPlayer__MGPlayer_2(u32, u32, u32, u32) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
 extern u8 ti_mg_player_vtable asm("ti_mg_player_vtable");
 extern u8 D_00362050 asm("D_00362050");
+// Minigame player constructor: builds the base player, sets its vtable, stores it as the current player and registers it.
 /*TARGET 002d0ea8*/
 u32 Ti__MGPlayer__MGPlayer_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
 u32 Ti__MGPlayer__MGPlayer_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1238,6 +1241,7 @@ u32 YS__PLAYER__ctor_b(...) asm("_Z18YS__PLAYER__ctor_bz");
 u32 YS__UNIT__SetPlayer(...) asm("_Z19YS__UNIT__SetPlayerz");
 extern u8 D_00362050 asm("D_00362050");
 extern u8 ti_mg_player_vtable asm("ti_mg_player_vtable");
+// Minigame player constructor: builds the base player, sets its vtable, stores it as the current player and registers it.
 /*TARGET 002d0ef0*/
 u32 Ti__MGPlayer__MGPlayer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGPlayer__MGPlayerjjjj");
 u32 Ti__MGPlayer__MGPlayer(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1771,6 +1775,7 @@ namespace n002d1840 {
 void func_00105110(void*) asm("func_00105110");
 extern u32 ti_mg_oarashi_vtable asm("ti_mg_oarashi_vtable");
 void Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
+// Oarashi minigame deleting destructor: runs the base destructor and frees the memory.
 /*TARGET 002d1840*/
 void Ti__MGOarashi__dtor_delete_2(void** p) asm("Ti__MGOarashi__dtor_delete_2");
 void Ti__MGOarashi__dtor_delete_2(void** p) {
@@ -2222,6 +2227,7 @@ struct S10_w1756 { s16 h[5]; };
 extern S10_w1756 area_current asm("area_current");
 void idset_groups_init_all() asm("idset_groups_init_all");
 void AREA__MapJump(S10_w1756*, s32, s32, s32, s32) asm("AREA__MapJump");
+// Leaves the Oarashi minigame by jumping back to the current map.
 /*TARGET 002d2070*/
 void mgoarashi_exit_map_jump() asm("mgoarashi_exit_map_jump");
 void mgoarashi_exit_map_jump()
@@ -2241,6 +2247,7 @@ static inline f32 norm(V* v) {
         : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
+// Returns the 2D part (x, y) of a vector with its length in w.
 V func_002d20c8(u8* self, const V& b) asm("func_002d20c8");
 V func_002d20c8(u8* self, const V& b)
 {

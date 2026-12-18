@@ -299,6 +299,7 @@ void cmstat_is_exist_list_all() {
 namespace n00265c10 {
 u32 func_00257770() asm("func_00257770");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
+// Returns 1 when the status page list sprite is playing animation 321.
 /*TARGET 00265c10*/
 s32 cmstat_is_list_seq_321(void) asm("cmstat_is_list_seq_321");
 s32 cmstat_is_list_seq_321(void) {
@@ -538,6 +539,7 @@ namespace n00266678 {
 void Tz__CmStat__UpdateTopList(void) asm("Tz__CmStat__UpdateTopList");
 void Tz__CmStat__UpdateNew(void) asm("Tz__CmStat__UpdateNew");
 void Tz__CmStat__UpdateHelpMess(void) asm("Tz__CmStat__UpdateHelpMess");
+// Status page draw update: refreshes the top list on page 23, the "new" marks and the help text.
 /*TARGET 00266678*/
 void Tz__CmStat__DrawUpdate(u32 a0, s32 menuId) asm("Tz__CmStat__DrawUpdate");
 void Tz__CmStat__DrawUpdate(u32 a0, s32 menuId) {

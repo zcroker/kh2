@@ -31,6 +31,7 @@ u16 save_region_code(void) {
     return r;
 }
 
+// Returns 1 when a "COM" save header has the right magic, region and version 1.
 s32 SysDataCOM__isValidHeader(SaveHeader2efbb8* h) {
     s32 r = 0;
     if (h->magic == 0x004d4f43 && h->region == save_region_code())
@@ -38,6 +39,7 @@ s32 SysDataCOM__isValidHeader(SaveHeader2efbb8* h) {
     return r;
 }
 
+// Returns 1 when a "COM" save header is valid and both flag bits 0 and 1 are set.
 s32 func_002efc70(SaveHeader2efbb8* h) {
     s32 r = 0;
     if (SysDataCOM__isValidHeader(h))

@@ -269,6 +269,7 @@ void Tz__Layout__SetImageCache(u32) asm("Tz__Layout__SetImageCache");
 void Tz__GumiPause__GetAdviceInfo() asm("Tz__GumiPause__GetAdviceInfo");
 void func_00287bd0(u32, u32) asm("func_00287bd0");
 void func_0027f4a8() asm("func_0027f4a8");
+// Sets up the Gummi Ship pause top page: creates its layout, caches its images and gets the advice text.
 /*TARGET 0027f370*/
 void GumiPause::SetupTop() {
     Tz__MenuUtil__CreateLay(gumi_game_over_layout, 30002, 0, 0, 0, -1, 0, 0, 0);
@@ -797,6 +798,7 @@ void Tz__GumiPause__CreateAdvice(void)
 namespace n00280240 {
 void func_0028dac8(u8*, s32) asm("func_0028dac8");
 extern u8* D_0035f264 asm("D_0035f264");
+// Fades out the three parts of the Gummi Ship pause advice window.
 /*TARGET 00280240*/
 void Tz__GumiPause__FadeOutAdvice(void) asm("Tz__GumiPause__FadeOutAdvice");
 void Tz__GumiPause__FadeOutAdvice(void) {
@@ -1053,6 +1055,7 @@ void* CMData_GetPtr(s32) {
 // 002806f0 (was gap, written for the unit)
 namespace n002806f0 {
 extern s8 D_00374168[] asm("D_00374168");
+// Returns 1 when a Gummi Ship pause entry is enabled (negative index, entry 2, or a set table value).
 s32 func_002806f0(s32 i) asm("func_002806f0");
 s32 func_002806f0(s32 i) {
     if (i < 0) return 1;
@@ -1511,6 +1514,7 @@ u32 PartyInfo::GetName(s32 index) {
 // 00281158 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00281158 {
 u32 YS__OBJPART__GetMessageId(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25YS__OBJPART__GetMessageIdjjjjjjjj");
+// Returns the name message id of a party member.
 /*TARGET 00281158*/
 u32 Tz__PartyInfo__GetNameId(u32 a0, u32 a1) asm("_Z24Tz__PartyInfo__GetNameIdjj");
 u32 Tz__PartyInfo__GetNameId(u32 a0, u32 a1) {  // entry_short_at
@@ -1670,6 +1674,7 @@ u32 func_00281340(u32 a0) {
 
 // 00281388 (was src/tz/ui_accessors.cpp)
 namespace Tz { // method 00281388
+// Returns 1 for the Drive forms that hold two weapons (indexes 1, 4 and 5).
 /*TARGET 00281388*/
 u32 PartyInfo::isDoubleWeaponForm(s32 index) {
     u32 result = 0u;
@@ -1716,6 +1721,7 @@ u32 PartyInfo::GetAllDoubleWeaponForm() {
 
 // 00281480 (was src/tz/ui_accessors.cpp)
 namespace Tz { // method 00281480
+// Returns 1 when the party slot holds an object whose character id is Sora (1).
 /*TARGET 00281480*/
 u32 PartyInfo::isSora(s32 index) {
     u32 obj = ((PartyInfoData*)this)->e[index].obj;
@@ -1901,6 +1907,7 @@ void itempicdraw_reset_state(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23it
 extern u8 D_0035f280 asm("D_0035f280");
 extern u8 itempicdraw_load_wait asm("itempicdraw_load_wait");
 extern u8 D_0035f298 asm("D_0035f298");
+// Resets the item picture drawer: no item and no load wait.
 /*TARGET 002817b8*/
 void itempicdraw_reset_state(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23itempicdraw_reset_statejjjjjjjj");
 void itempicdraw_reset_state(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

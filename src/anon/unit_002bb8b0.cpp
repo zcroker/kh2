@@ -216,6 +216,7 @@ namespace n002bbd58 {
 u8 SE3D__calcSe(void*) asm("SE3D__calcSe");
 s32 se3d_vsb_voice_calc(void*) asm("se3d_vsb_voice_calc");
 s32 se3d_iop_voice_calc(void*) asm("se3d_iop_voice_calc");
+// Updates a 3D sound node by its kind: IOP voice, VSB voice or a normal sound effect.
 s32 se3d_node_calc(u8* o) asm("se3d_node_calc");
 s32 se3d_node_calc(u8* o) {
     switch (o[49]) {
@@ -231,6 +232,7 @@ namespace n002bbda0 {
 struct L2b { u8 pad[20]; s32 key; u8 pad2[4]; L2b* next; };
 extern L2b* sound_node_list asm("sound_node_list");
 static inline L2b* list2b_next(L2b* n) { if (!n) return sound_node_list; return n->next; }
+// Finds the 3D sound effect node with the given key in the node list.
 L2b* se3d_find_node(s32 key) asm("se3d_find_node");
 L2b* se3d_find_node(s32 key) {
     L2b* n = 0;
@@ -283,6 +285,7 @@ static inline w1736_Node* w1736_next(w1736_Node* p) {
     if (!p) return sound_node_list;
     return p->next;
 }
+// Turns on the mute flag (bit 2) on every background sound effect node.
 void SOUND__muteBgSeOn(void) asm("SOUND__muteBgSeOn");
 void SOUND__muteBgSeOn(void) {
     w1736_Node* p = 0;
@@ -299,6 +302,7 @@ static inline u8* nextNode(u8* n) {
     if (!n) return (u8*)sound_node_list;
     return (u8*)((Se3dNode*)n)->next;
 }
+// Turns off the mute flag (bit 2) on every background sound effect node.
 void SOUND__muteBgSeOff(void) asm("SOUND__muteBgSeOff");
 void SOUND__muteBgSeOff(void) {
     u8* n = 0;
@@ -315,6 +319,7 @@ static inline w1736_Node* w1736_next(w1736_Node* p) {
     if (!p) return sound_node_list;
     return p->next;
 }
+// Turns on the silent flag (bit 3) on every background sound effect node.
 void SOUND__silentBgSeOn(void) asm("SOUND__silentBgSeOn");
 void SOUND__silentBgSeOn(void) {
     w1736_Node* p = 0;
@@ -332,6 +337,7 @@ static inline W1746Node* w1746_next(W1746Node* p) {
     if (!p) return sound_node_list;
     return p->next;
 }
+// Turns off the silent flag (bit 3) on every background sound effect node.
 void SOUND__silentBgSeOff(void) asm("SOUND__silentBgSeOff");
 void SOUND__silentBgSeOff(void) {
     W1746Node* p = 0;
@@ -420,6 +426,7 @@ typedef struct Ent64 { u8 d[64]; } Ent64;
 typedef struct Pool { Ent64 e[64]; s32 idx[64]; s32 n; } Pool;
 extern Pool D_01e2aa90 asm("D_01e2aa90");
 static inline Ent64* pop_w8004(Pool* p) { p->n--; return &p->e[p->idx[p->n]]; }
+// Takes a free 3D sound effect node from the pool, at most 25 in use; 0 when disabled or full.
 Ent64* sound_alloc_se_node(void) asm("sound_alloc_se_node");
 Ent64* sound_alloc_se_node(void) {
     if (se3d_disabled != 0 || D_01e2aa90.n == 0) return 0;
@@ -432,6 +439,7 @@ Ent64* sound_alloc_se_node(void) {
 // 002bc158 (from src/anon/batch_w9.cpp)
 namespace n002bc158 {
 u32 sound_alloc_se_node(s32) asm("sound_alloc_se_node");
+// Allocates a sound effect node for a sound id; 0 for invalid ids.
 u32 SOUND__allocSe(s32 a) asm("SOUND__allocSe");
 u32 SOUND__allocSe(s32 a) {
     if (a == 0) return 0;
@@ -444,6 +452,7 @@ u32 SOUND__allocSe(s32 a) {
 namespace n002bc188 {
 u8* func_002bc158_0(void) asm("SOUND__allocSe");
 void se3d_node_init_pos_se(void*, u32, u32) asm("se3d_node_init_pos_se");
+// Creates a 3D sound effect at a position and returns its handle, or 0 when no node is free.
 u32 sound_create_se_at_pos(u32 a, u32 b) asm("sound_create_se_at_pos");
 u32 sound_create_se_at_pos(u32 a, u32 b) {
     u8* v = func_002bc158_0();
@@ -529,6 +538,7 @@ u32 SOUND__createBgLoopSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 namespace n002bc2e8 {
 u8* func_002bc158_1(u32) asm("SOUND__allocSe");
 void SE3D__playPolygonSe(void*, u32, u32, u32) asm("SE3D__playPolygonSe");
+// Creates a sound effect on a polygon and returns its handle, or 0 when no node is free.
 u32 SOUND__createPolygonSe(u32 a, u32 b, u32 c) asm("SOUND__createPolygonSe");
 u32 SOUND__createPolygonSe(u32 a, u32 b, u32 c) {
     u8* v = func_002bc158_1(a);
@@ -552,6 +562,7 @@ void MenuSound_StopBgSeHandle(u32 a, u32 b) {
 namespace n002bc398 {
 void* se3d_find_node(void*) asm("se3d_find_node");
 void se3d_node_set_pos(void*, void*) asm("se3d_node_set_pos");
+// Sets the position of a playing 3D sound effect and clears its "no position" flag (bit 3).
 void SOUND__setPosSe(void* a, void* b) asm("SOUND__setPosSe");
 void SOUND__setPosSe(void* a, void* b) {
     u8* n = (u8*)se3d_find_node(a);
@@ -635,6 +646,7 @@ static inline Node2bc* next2bc(Node2bc* n) {
     if (!n) return sound_node_list;
     return n->next;
 }
+// Destroys every event sound effect node (kind 3).
 void SOUND__destroyEventSe(void) asm("SOUND__destroyEventSe");
 void SOUND__destroyEventSe(void) {
     Node2bc* n = 0;
@@ -713,6 +725,7 @@ static inline u8* nextNode2bc(u8* n) {
     if (!n) return sound_node_list;
     return (u8*)((Se3dNode*)n)->next;
 }
+// Destroys every VSB voice sound node that belongs to the given bank.
 void SOUND__destroyVsbVoiceBank(s32 id) asm("SOUND__destroyVsbVoiceBank");
 void SOUND__destroyVsbVoiceBank(s32 id) {
     u8* n = 0;

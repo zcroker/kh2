@@ -81,6 +81,7 @@ s32 vsb_voice_set_volume(u32 a, u32 b, s32 c, u32 d)
 namespace n002b97d8 {
 s32 vsb_find_voice(s32, s32, s32*, s32*) asm("vsb_find_voice");
 s32 ssl_send_command(s32, s32, s32, s32, s32) asm("ssl_send_command");
+// Fades a VSB voice: finds it and sends the fade command to the sound driver; -1 when not found.
 /*TARGET 002b97d8*/
 s32 vsb_voice_fade(s32 a, s32 b, s32 c, s32 d) asm("vsb_voice_fade");
 s32 vsb_voice_fade(s32 a, s32 b, s32 c, s32 d) {

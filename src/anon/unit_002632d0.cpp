@@ -258,6 +258,7 @@ s32 cmitem_id_in_list(void) {
 namespace n00263720 {
 u32 Tz__CmItem__isSoraOnly(u32 a0) asm("_Z22Tz__CmItem__isSoraOnlyj");
 u32 func_002811b0(u32, s32) asm("_ZN2Tz9PartyInfo10GetPartNumEi");
+// Checks whether the selected item can be used on the given party member.
 /*TARGET 00263720*/
 void func_00263720(u32 a0) asm("_Z13func_00263720j");
 void func_00263720(u32 a0) {
@@ -423,6 +424,7 @@ namespace n00263a58 {
 void* YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void Tz__CMenuHelp__Create_2(void*, u8) asm("Tz__CMenuHelp__Create_2");
 void Tz_CMenuHelp_Create(s32, bool) asm("_ZN2Tz9CMenuHelp6CreateEib");
+// Shows the camp menu help window with a message, or empty for a negative id.
 /*TARGET 00263a58*/
 void Tz_CMenuHelp_Create(s32 i, bool b) asm("_ZN2Tz9CMenuHelp6CreateEib");
 void Tz_CMenuHelp_Create(s32 i, bool b) {
@@ -532,6 +534,7 @@ void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 // 00263cc0
 extern u8* cmenu_help_mess asm("cmenu_help_mess");
 extern u8* cmenu_help_layout asm("cmenu_help_layout");
+// Returns 1 while the camp menu help message window is shown.
 /*TARGET 00263cc0*/
 u8 Tz__CMenuHelp__isExist(void) asm("Tz__CMenuHelp__isExist");
 u8 Tz__CMenuHelp__isExist(void)
@@ -702,6 +705,7 @@ u32 get_global_36f1d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f1d0
 
 // 00263eb8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00263eb8 {
+// Returns 1 when the shop info header has the "TZSH" magic and version 7.
 /*TARGET 00263eb8*/
 u32 Tz__IShopInfo__ChkData(IShopInfoHeader* iShopInfoHeader) asm("_Z22Tz__IShopInfo__ChkDataPv");
 u32 Tz__IShopInfo__ChkData(IShopInfoHeader* iShopInfoHeader) {

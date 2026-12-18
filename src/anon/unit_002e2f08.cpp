@@ -368,6 +368,7 @@ void trap_get_start_rtn_action(BD_VALUE* bd) {
     bd[0].i = YS__NPC__get_start_rtn_action(TOBJ(bd));
 }
 
+// Path follow action: when the object has a path, stores the path direction at its position as the action result.
 static void trap_2e3540(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (PATH(o)) {
@@ -418,6 +419,7 @@ static void trap_2e3750(BD_VALUE* bd) {
     YS__NPC__end_rtn_action(TOBJ(bd));
 }
 
+// Path action: returns the NPC's return action vector.
 static void trap_2e3770(BD_VALUE* bd) {
     V3_2e3* r = YS__NPC__get_rtn_action(TOBJ(bd));
     s_v3 = *r;
@@ -463,12 +465,14 @@ static void trap_2e38b8(BD_VALUE* bd) {
     }
 }
 
+// Path action: moves the object's path current point forward by a distance.
 void trap_forward_path_current_pointer(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o))
         func_002cbd08(PATH(o), bd[1].f);
 }
 
+// Path action: moves the object's path current point to the nearest point to its position.
 void trap_reset_path_current_pointer(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o))
@@ -499,12 +503,14 @@ void trap_is_end_rtn_action(BD_VALUE* bd) {
     bd[0].i = func_0018b1b8(TOBJ(bd));
 }
 
+// Path action: resets the object's active path when it has one.
 void trap_reset_active_path(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o) && PATH(o)[135])
         Ti__Path__reset_active_path(PATH(o), o, 0);
 }
 
+// Path action: sets the object's path target point.
 void trap_set_path_target_point(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o))
@@ -523,6 +529,7 @@ extern "C" void Ti__trap_get_path_point_pos(BD_VALUE* bd) {
 
 namespace Ti {
 
+// Path action: clears the object's active path when it has one.
 void trap_clear_active_path(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o) && PATH(o)[135])
@@ -576,6 +583,7 @@ void trap_set_path_by_id(BD_VALUE* bd) {
     bd[0].i = YS__OBJ__set_path_by_id(TOBJ(bd), bd[1].i);
 }
 
+// Path action: sets the object's path from a unit group found by id; the result is 0 when not found.
 void trap_set_path_by_group(BD_VALUE* bd) {
     void* g = YS__UNIT_GROUP__Search(bd[1].i & 0xfffeffff);
     if (g)

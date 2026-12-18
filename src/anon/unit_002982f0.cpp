@@ -638,6 +638,7 @@ extern u32 jm_album_layfile asm("jm_album_layfile");
 s32 func_0023f900(u32) asm("func_0023f900");
 void layfile_free_data(u32) asm("layfile_free_data");
 void func_00293d80(u32) asm("func_00293d80");
+// Frees the Journal album layout file when it was loaded and stops its sound.
 /*TARGET 00298f90*/
 void LayFileReset(void) asm("_ZN2Tz12LayFileResetEv");
 void LayFileReset(void) {

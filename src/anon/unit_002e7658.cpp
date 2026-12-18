@@ -92,6 +92,7 @@ Work2e7738::Work2e7738() {
 Work2e7738::~Work2e7738() {
 }
 
+// Clears the work area: its flag, state and both axis vectors.
 void Work2e7738::init() {
     flag.init();
     state.init();
@@ -99,6 +100,7 @@ void Work2e7738::init() {
     memset(y, 0, sizeof(y));
 }
 
+// Returns axis block i of the work area when it is active, else 0.
 u8* Work2e7738::getX(s32 i) {
     u8* r = 0;
     u8* base = x[0];

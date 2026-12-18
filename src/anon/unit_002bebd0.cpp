@@ -34,6 +34,7 @@
 // ---- 002bebd0 from src/anon/batch_w44.cpp
 namespace n002bebd0 {
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
+// World map action ship: plays motion 153 when its speed passes the halfway mark, otherwise the idle motion.
 void worldmap__ActionShip__control(void*, WmActionShip* o) asm("worldmap__ActionShip__control");
 void worldmap__ActionShip__control(void*, WmActionShip* o) {
     s32 c = 0;
@@ -47,6 +48,7 @@ void worldmap__ActionShip__control(void*, WmActionShip* o) {
 // ---- 002bec38 from src/anon/batch_w23.cpp
 namespace n002bec38 {
 void kn__MotionPrototype0__calcLimitValue(void*, void*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
+// World map ship movement: works out the motion limit values from its parameters.
 void* worldmap__ActionShip__calc_movement(void* a, void*, u8* c) asm("worldmap__ActionShip__calc_movement");
 void* worldmap__ActionShip__calc_movement(void* a, void*, u8* c) {
     WmMotionLimitParam* t = (WmMotionLimitParam*)((YsPartyObj*)c)->param;
@@ -143,6 +145,7 @@ namespace n002bee08 {
 extern u8 worldmap_message_widget_vtable[] asm("worldmap_message_widget_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 typedef void (*VFn)(void*);
+// World map message widget destructor (second copy): deletes its message box and falls back to the base widget vtable.
 void func_002bee08(WmMessageWidget* p) asm("func_002bee08");
 void func_002bee08(WmMessageWidget* p) {
     WmMessageWidget* w = p;
@@ -158,6 +161,7 @@ namespace n002bee58 {
 extern u8 worldmap_message_widget_vtable[] asm("worldmap_message_widget_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 typedef void (*VFn)(void*);
+// World map message widget destructor: deletes its message box and falls back to the base widget vtable.
 void worldmap__MessageWidget__dtor(WmMessageWidget* p) asm("worldmap__MessageWidget__dtor");
 void worldmap__MessageWidget__dtor(WmMessageWidget* p) {
     WmMessageWidget* w = p;
@@ -239,6 +243,7 @@ void func_002bef78(W2027Owner* p, W2027Pair v, W2027Tag w) {
 
 // ---- 002befa8 from src/worldmap/messagewidget.cpp
 namespace worldmap {
+// Returns 1 when the world map message box has finished (state 7).
 u32 MessageWidget::isEnd() {
     u32 v = ((WmMessageWidget*)this)->box->state;
     v ^= 0x7u;
@@ -551,6 +556,7 @@ namespace n002bf538 {
 void YS__COLLISION_FLAG__enable(u8*, s32) asm("YS__COLLISION_FLAG__enable");
 void YS__OBJ___OVR_exec(u8*) asm("YS__OBJ___OVR_exec");
 typedef void (*Msg2bf538)(u8*, s32, s32, u8*, s32);
+// Probably enables a world map symbol's collision and sends it a message once it is active, then runs its base update.
 void func_002bf538(u8* p) asm("func_002bf538");
 void func_002bf538(u8* p) {
     if (!(((WmSymbol*)p)->field_ae4 < 2) && (((WmSymbol*)p)->field_ae7 & 2)) {
@@ -713,6 +719,7 @@ void worldmap__Symbol__appearEpisode(O2 *p)
 namespace n002bf978 {
 u8* worldmap__Obj__next(void*) asm("worldmap__Obj__next");
 void worldmap__Symbol__appearEpisode(void*) asm("worldmap__Symbol__appearEpisode");
+// Makes every world map symbol with the episode flag (bit 31) appear for its episode.
 void worldmap__Symbol__appearEpisodeAll(void) asm("worldmap__Symbol__appearEpisodeAll");
 void worldmap__Symbol__appearEpisodeAll(void)
 {
@@ -730,6 +737,7 @@ void* func_001050d8(s32) asm("func_001050d8");
 void worldmap__Event__ctor(void*, void*, void*) asm("worldmap__Event__ctor");
 void func_002bfd90(void) asm("func_002bfd90");
 void func_002bfdb0(void) asm("func_002bfdb0");
+// Creates a world map event: starts its run thread with an end task and builds the event object.
 void worldmap__Event__create(void* arg) asm("worldmap__Event__create");
 void worldmap__Event__create(void* arg)
 {
@@ -898,6 +906,7 @@ void worldmap__Event__exec(Obj81* o)
 // ---- 002bfcf8 gap
 namespace n002bfcf8 {
 u8* YS__WORLDFLAG__Get(u8) asm("YS__WORLDFLAG__Get");
+// Sort compare for world flags: by their third byte.
 s32 func_002bfcf8(u8* a, u8* b) asm("func_002bfcf8");
 s32 func_002bfcf8(u8* a, u8* b) {
     u8* x = YS__WORLDFLAG__Get(*a);
@@ -1088,6 +1097,7 @@ void worldmap__EventCamera__ctor(O2bff98* self, V2bff98* p, V2bff98* q, f32 t) {
 
 // ---- 002c0130 from src/anon/auto80_199_queue.cpp
 namespace n002c0130 {
+// Creates a world map event camera and adds it to the camera manager in slot 2.
 u32 func_002c0130(u32 a0, u32 a1, f32 a2) asm("_Z13func_002c0130jjf");
 u32 func_002c0130(u32 a0, u32 a1, f32 a2) {
     u32 s18 = func_001050d8(208);
@@ -1239,6 +1249,7 @@ namespace n002c0448 {
 u32 func_00105110(u32, u32, u32, u32) asm("_Z13func_00105110jjjj");
 extern u8 D_00361a70 asm("D_00361a70");
 extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
+// World map lock-on camera deleting destructor: forgets the instance, sets the base vtable and frees it.
 u32 worldmap__LockOnCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35worldmap__LockOnCamera__dtor_deletejjjj");
 u32 worldmap__LockOnCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)((u32)&D_00361a70)) = (u32)(0x00000000u);
@@ -1252,6 +1263,7 @@ namespace n002c0470 {
 s32 func_00190140(void*) asm("func_00190140");
 void worldmap__LockOnCamera__getEyeAt(void*, void*, void*) asm("worldmap__LockOnCamera__getEyeAt");
 void worldmap__Camera__update(void*) asm("worldmap__Camera__update");
+// World map lock-on camera update: gets its eye and target while its timer runs and updates the camera.
 s32 worldmap__LockOnCamera__update(u8* p) asm("worldmap__LockOnCamera__update");
 s32 worldmap__LockOnCamera__update(u8* p) {
     if (!func_00190140(p + 100)) return 0;
@@ -1373,6 +1385,7 @@ extern V4f D_01e2bc70 asm("D_01e2bc70");
 extern V4f D_01e2bc80 asm("D_01e2bc80");
 extern V4f D_01e2bc90 asm("D_01e2bc90");
 static inline void Set4(V4f* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
+// World map static init: sets the default camera target and eye positions.
 void unit_002bebd0__static_init_body(u32 a, u32 b, u32 c, u32 d) asm("_Z31unit_002bebd0__static_init_bodyjjjj");
 void unit_002bebd0__static_init_body(u32 a, u32 b, u32 c, u32 d)
 {

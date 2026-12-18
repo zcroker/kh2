@@ -122,6 +122,7 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 func_0028acb8(u32) asm("func_0028acb8");
 void func_0028aa40(u32) asm("func_0028aa40");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+// Fades out the Customize top list and, if the cursor is active and not locked, probably hides it.
 /*TARGET 00271e08*/
 void cmcustom_fade_out_top_list(void) asm("cmcustom_fade_out_top_list");
 void cmcustom_fade_out_top_list(void) {
@@ -139,6 +140,7 @@ void cmtop_leave_list_all(void) asm("_Z20cmtop_leave_list_allv");
 void func_0028abe0(u32) asm("_Z13func_0028abe0j");
 u32 func_0028acc8(u32) asm("_Z13func_0028acc8j");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+// Leaves the pause top lists and removes the camp list cursor when it is active.
 /*TARGET 00271e80*/
 void cmcustom_leave_top_list() asm("_Z23cmcustom_leave_top_listv");
 void cmcustom_leave_top_list() {
@@ -296,6 +298,7 @@ void func_0028be18(u32) asm("_Z13func_0028be18j");
 u32 func_0028be58(u32) asm("_Z13func_0028be58j");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 void cmcustom_leave_top_list() asm("_Z23cmcustom_leave_top_listv");
+// Leaves the Customize top list and removes the scroll bar when it is registered.
 /*TARGET 002723e0*/
 void cmcustom_leave_list_all() asm("_Z23cmcustom_leave_list_allv");
 void cmcustom_leave_list_all() {
@@ -545,6 +548,7 @@ u32 func_00257140(int) asm("func_00257140");
 u16* Tz__CmCustom__GetFriendInfo(int, int) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
 u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
+// Fills the six friend entries of the Customize page with their names.
 /*TARGET 00272a00*/
 void cmcustom_fill_indi_friend3(void) asm("cmcustom_fill_indi_friend3");
 void cmcustom_fill_indi_friend3(void) {
@@ -564,6 +568,7 @@ void func_00138c10(u8*, u32) asm("func_00138c10");
 u16* Tz__CmCustom__GetFriendInfo(u32, s32) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
 u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
+// Fills the three friend entries of the Customize page (friend set 4) with their names.
 /*TARGET 00272a70*/
 void cmcustom_fill_indi_friend4(void) asm("cmcustom_fill_indi_friend4");
 void cmcustom_fill_indi_friend4(void) {
@@ -818,6 +823,7 @@ u32 YS__ITEM_TABLE__Get(...) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 
 struct CmItemSlot { u8 pad_0[8]; s16 h; };  // h at 0x8 (same view as Ent8)
+// Returns the item table entry for a Customize slot, or 0 when the slot is empty.
 u32 Tz_CmCustom_GetItemTbl(s32 index) asm("_ZN2Tz8CmCustom10GetItemTblEi");
 u32 Tz_CmCustom_GetItemTbl(s32 index) {
     CmItemSlot* p = (CmItemSlot*)(((u32)index << 3) + cm_custom_work);
@@ -1086,6 +1092,7 @@ u8* func_00273140(s32) asm("func_00273140");
 s32 func_001a6598(u16) asm("func_001a6598");
 void cmcustom_set_mp_drive(s32, s32) asm("cmcustom_set_mp_drive");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
+// Updates the MP or Drive value shown for the selected Customize party member.
 /*TARGET 002736f8*/
 void Tz__CmCustom__ChageMpDrive(void) asm("Tz__CmCustom__ChageMpDrive");
 void Tz__CmCustom__ChageMpDrive(void)

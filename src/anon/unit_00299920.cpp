@@ -436,6 +436,7 @@ extern bool jm_collection_file_requested asm("jm_collection_file_requested");
 extern bool D_0035f5a9 asm("D_0035f5a9");
 void func_0029a2a0() asm("func_0029a2a0");
 void Tz__JmCollection__CreateGra(u32) asm("Tz__JmCollection__CreateGra");
+// Journal collection page load step: allocates the file if needed, then creates the pictures once it has loaded.
 /*TARGET 0029a368*/
 void Tz__JmCollection__UpdateLoad() asm("Tz__JmCollection__UpdateLoad");
 void Tz__JmCollection__UpdateLoad() {
@@ -559,6 +560,7 @@ s32 Tz__JmCollection__Cur2SelNum(s32 idx) {
 namespace n0029a718 {
 u32 func_00289310() asm("_ZN2Tz6Select12isCursorMoveEv");
 u32 func_0029a740() asm("_ZN2Tz12JmCollection10DrawUpdateEPNS_6SelectEii");
+// Updates the Journal collection page after the cursor moves.
 /*TARGET 0029a718*/
 void jmcollection_on_cursor_move(void) asm("_Z27jmcollection_on_cursor_movev");
 void jmcollection_on_cursor_move(void) {

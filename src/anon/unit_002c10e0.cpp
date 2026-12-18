@@ -229,6 +229,7 @@ void dk_wm_total_info_call_slot16_if_set(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c14a8 {
 void wm_total_info_fadeout(void*) asm("_ZN2dk13WM_TOTAL_INFO7fadeoutEv");
 void func_00138c10(u8*, s32) asm("func_00138c10");
+// Starts the world map total info window's fade out animation (77) when not already playing.
 void wm_total_info_fadeout(void* self) {
     DkSprite* s = &((WmTotalInfo*)self)->seq_c0;
     if (s->anim != 77) {
@@ -310,6 +311,7 @@ void to_236830(u32) asm("to_236830");
 s32 isLeave(u8*) asm("_ZN2dk5Obj2D7isLeaveEv");
 void getNum(u8*) asm("_ZN2Tz6Layout6getNumEv");
 void getBaseNum(u8*, s32) asm("_ZN2dk13WM_TOTAL_INFO10getBaseNumEi");
+// Updates the world map total info window: loads its image and refreshes its numbers when shown.
 void func_002c16e8(WmTotalInfo* self) asm("func_002c16e8");
 void func_002c16e8(WmTotalInfo* self) {
     u8* s = (u8*)&self->obj2d;
@@ -341,6 +343,7 @@ void dk__WM_TOTAL_INFO__start() {
 namespace n002c17a0 {
 extern u32 D_00361a90 asm("D_00361a90");
 void fadeout(u32) asm("_ZN2dk13WM_TOTAL_INFO7fadeoutEv");
+// Fades out and forgets the world map window.
 void wm_exit() asm("_ZN2dk13WM_TOTAL_INFO4exitEv");
 void wm_exit() {
     u32 ptr = D_00361a90;
@@ -380,6 +383,7 @@ namespace n002c1860 {
 void change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void worldmap__Warp__exec(void*) asm("worldmap__Warp__exec");
 static inline bool positive(f32 x) { return 0.0f < x; }
+// World map warp action: runs the warp and goes to action 47 once its timer ends.
 void worldmap__ActionWarp__control(u32, WmActor* obj) asm("worldmap__ActionWarp__control");
 void worldmap__ActionWarp__control(u32, WmActor* obj)
 {
@@ -442,6 +446,7 @@ u32 worldmap__ActionDash__party_jump(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c19b0 {
 s32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void change_action(u8*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
+// World map actor: copies its speed, and when its motion has looped without a request, changes to action 47.
 void func_002c19b0(u32, WmActor* o) asm("func_002c19b0");
 void func_002c19b0(u32, WmActor* o) {
     o->field_10[3] = o->param->field_24;
@@ -474,6 +479,7 @@ extern const u8 R_00375518[9][3] asm("worldmap_gumi_course_bg_ids") = {
 namespace n002c1a58 {
 void worldmap__Obj__ctor_2(u8*) asm("worldmap__Obj__ctor_2");
 extern u8 worldmap_gumi_vtable[] asm("worldmap_gumi_vtable");
+// World map Gummi Ship constructor (second copy): builds the base object, sets its vtable and clears its state.
 void worldmap__Gumi__ctor_2(WmGumi* p) asm("worldmap__Gumi__ctor_2");
 void worldmap__Gumi__ctor_2(WmGumi* p) {
     worldmap__Obj__ctor_2((u8*)p);
@@ -488,6 +494,7 @@ void worldmap__Gumi__ctor_2(WmGumi* p) {
 namespace n002c1aa0 {
 void worldmap__Obj__ctor_2(u8*) asm("worldmap__Obj__ctor_2");
 extern u8 worldmap_gumi_vtable[] asm("worldmap_gumi_vtable");
+// World map Gummi Ship constructor: builds the base object, sets its vtable and clears its state.
 void worldmap__Gumi__ctor(WmGumi* p) asm("worldmap__Gumi__ctor");
 void worldmap__Gumi__ctor(WmGumi* p) {
     worldmap__Obj__ctor_2((u8*)p);
@@ -506,6 +513,7 @@ extern B3 worldmap_gumi_course_bg_ids[] asm("worldmap_gumi_course_bg_ids");
 u32 func_001c2b58(s32) asm("func_001c2b58");
 void worldmap__Gumi__setState(void*, u32) asm("worldmap__Gumi__setState");
 void YS__STDOBJ___OVR_initialize(void*) asm("YS__STDOBJ___OVR_initialize");
+// World map Gummi Ship initialise: gets its background ids and state for its course, then runs the base init.
 void worldmap__Gumi___OVR_initialize(WmGumi* p) asm("worldmap__Gumi___OVR_initialize");
 void worldmap__Gumi___OVR_initialize(WmGumi* p) {
     p->bg_ids = worldmap_gumi_course_bg_ids[func_002c1b48(p) - 1].b;

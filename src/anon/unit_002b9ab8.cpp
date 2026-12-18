@@ -378,6 +378,7 @@ extern u8 sound_seb_filename_buf[] asm("sound_seb_filename_buf");
 extern u8 sound_seb_filename_fmt[] asm("sound_seb_filename_fmt");
 void sprintf(void*, void*, u32) asm("sprintf");
 void strlen(void*) asm("strlen");
+// Builds the sound effect bank file name for an id in a shared buffer and returns it.
 /*TARGET 002ba0b0*/
 void* sound_get_seb_filename(u32 a) asm("sound_get_seb_filename");
 void* sound_get_seb_filename(u32 a) {
@@ -479,6 +480,7 @@ void ssl_bgm_stop(void) asm("_Z12ssl_bgm_stopjjjj");
 
 // 002ba220
 s32 ssl_bgm_play(u32, u32, u32, u32, u32, u32) asm("ssl_bgm_play");
+// Stops the current music and plays new music.
 /*TARGET 002ba220*/
 s32 SOUND__bgmPlay(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("SOUND__bgmPlay");
 s32 SOUND__bgmPlay(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
@@ -787,6 +789,7 @@ u32 se_bank_lookup_loaded_default(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002ba830 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002ba830 {
 u32 ssl_bgm_fade(u32, u32, u32, u32) asm("_Z12ssl_bgm_fadejjjj");
+// Fades the music, with the time in frames scaled by 8.
 /*TARGET 002ba830*/
 u32 func_002ba830(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002ba830jjjj");
 u32 func_002ba830(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -829,6 +832,7 @@ void ssl_bgm_stop(u32) asm("ssl_bgm_stop");
 void ssl_se_stop(s32, s32, u32) asm("ssl_se_stop");
 void func_002baa60(void) asm("func_002baa60");
 void ssl_pcm_stop(void) asm("ssl_pcm_stop");
+// Stops all sound: both music tracks, all sound effects, the streams and PCM.
 /*TARGET 002ba8a8*/
 void sound_stop_all(void) asm("sound_stop_all");
 void sound_stop_all(void) {

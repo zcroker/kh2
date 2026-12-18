@@ -475,6 +475,7 @@ void Tz__Jiminy__LoadData(s32 m)
 namespace n00274db8 {
 void func_00192260(u32, u32) asm("_Z13func_00192260jj");
 extern u32 D_0035f140 asm("D_0035f140");
+// Loads the Journal message data once (load slot 5100), guarded by flag bit 0.
 /*TARGET 00274db8*/
 void func_00274db8() asm("_Z13func_00274db8v");
 void func_00274db8() {
@@ -489,6 +490,7 @@ void func_00274db8() {
 namespace n00274e08 {
 void func_00192290(u32, u32) asm("_Z13func_00192290jj");
 extern u32 D_0035f140 asm("D_0035f140");
+// Opens the Journal message system once, guarded by a flag bit.
 /*TARGET 00274e08*/
 void jiminy_message_init_once() asm("_Z24jiminy_message_init_oncev");
 void jiminy_message_init_once() {
@@ -527,6 +529,7 @@ namespace Tz { // method 00274ea0
 extern u32 D_0035f140 asm("D_0035f140");
 void func_00293bd0(u32, u32, u32) asm("func_00293bd0");
 u32 func_00274db8() asm("func_00274db8");
+// Reads the Journal data from the world map and marks it as read (flag bit 2).
 /*TARGET 00274ea0*/
 u32 Tz_Jiminy_WMRead() asm("_ZN2Tz6Jiminy6WMReadEv");
 u32 Tz_Jiminy_WMRead() {
@@ -566,6 +569,7 @@ u32 jiminy_message_exit(...) asm("jiminy_message_exit");
 // record_set_value_refresh
 extern "C" void func_00293eb0() asm("_ZN2Tz6JmInfo4ExitEv");
 u32 func_00293d80(...) asm("func_00293d80");
+// Leaves the Journal from the world map: clears its flags, closes the message window and frees its data.
 /*TARGET 00274f50*/
 u32 Tz_Jiminy_WMExit() asm("_ZN2Tz6Jiminy6WMExitEv");
 u32 Tz_Jiminy_WMExit() {
@@ -1029,6 +1033,7 @@ extern u32 jiminy_layout asm("jiminy_layout");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 void Tz__Jiminy__SetupMainFrameLR() asm("Tz__Jiminy__SetupMainFrameLR");
 void func_0028d980(...) asm("func_0028d980");
+// Sets up the Journal main frame's third item once, then the rest of the main frame.
 /*TARGET 00275a80*/
 void Tz_Jiminy_SetupMainFrame() asm("_ZN2Tz6Jiminy14SetupMainFrameEv");
 void Tz_Jiminy_SetupMainFrame() {
@@ -1042,6 +1047,7 @@ void Tz_Jiminy_SetupMainFrame() {
 
 // 00275af8 (was src/anon/auto80_199_queue.cpp)
 namespace n00275af8 {
+// Creates the Journal main frame cursor sprite once.
 /*TARGET 00275af8*/
 void jiminy_create_main_frame_cursor() asm("_Z31jiminy_create_main_frame_cursorv");
 void jiminy_create_main_frame_cursor() {
@@ -1084,6 +1090,7 @@ namespace n00275c78 {
 extern u8* jiminy_main_frame asm("jiminy_main_frame");
 void func_0028dac8(void*, s32) asm("func_0028dac8");
 void Tz__Jiminy__FadeOutMainFrameLR(void) asm("Tz__Jiminy__FadeOutMainFrameLR");
+// Fades out the Journal main frame parts and its left/right arrows.
 /*TARGET 00275c78*/
 void Tz__Jiminy__FadeOutMainFrame(void) asm("Tz__Jiminy__FadeOutMainFrame");
 void Tz__Jiminy__FadeOutMainFrame(void) {
@@ -1169,6 +1176,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 
 extern u8* jiminy_main_frame asm("jiminy_main_frame");
 u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
+// Sets the Journal main frame part message, or clears it for a negative id.
 /*TARGET 00275e68*/
 void jm_set_part_message(s32 a) asm("jm_set_part_message");
 void jm_set_part_message(s32 a) {
@@ -1471,6 +1479,7 @@ extern u32 jiminy_list_sel asm("jiminy_list_sel");
 int func_002892f8(u32) asm("func_002892f8");
 int func_0028acc8(u32) asm("func_0028acc8");
 void select_clear_items(u32) asm("select_clear_items");
+// Clears the Journal list items when the list exists, has items and is not busy.
 /*TARGET 00276438*/
 void jiminy_clear_select_items(void) asm("jiminy_clear_select_items");
 void jiminy_clear_select_items(void) {
@@ -1574,6 +1583,7 @@ void jiminy_clear_tables() {
 // 002765e8 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 002765e8
 extern u32 jiminy_cur_pos asm("jiminy_cur_pos");
+// Saves a Journal page's cursor and top row positions.
 /*TARGET 002765e8*/
 void Tz_Jiminy_SaveCurPos(s32 index, s32 pos, s32 topPos) asm("_ZN2Tz6Jiminy10SaveCurPosEiii");
 void Tz_Jiminy_SaveCurPos(s32 index, s32 pos, s32 topPos) {
@@ -1633,6 +1643,7 @@ s32 func_00276688(void) { return 0; }
 namespace Tz { // method 00276690
 extern u8 D_0035f220 asm("D_0035f220");
 void Tz_Jiminy_SetHideLightCursor(bool value) asm("_ZN2Tz6Jiminy18SetHideLightCursorEb");
+// Sets the Journal hide cursor flag and hides or shows the light cursor too.
 /*TARGET 00276690*/
 void Tz_Jiminy_SetHideCursor(bool value) asm("_ZN2Tz6Jiminy13SetHideCursorEb");
 void Tz_Jiminy_SetHideCursor(bool value) {
@@ -1801,6 +1812,7 @@ extern void (**D_0032b914)() asm("D_0032b914");
 // Does any of the 32 records satisfy the predicate?
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u8* jiminy_seq_tbl asm("jiminy_seq_tbl");
+// Probably returns 1 when any of the 32 Journal list row sprites is still registered.
 /*TARGET 00276a90*/
 u32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 u32 jiminy_is_exist_list_rows(void) {
@@ -1887,6 +1899,7 @@ namespace n00276c50 {
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 Tz__Jiminy__CreateHelp(u32, u8) asm("Tz__Jiminy__CreateHelp");
 u32 JmReport_DrawMessage(s32, u8) asm("_ZN2Tz8JmReport11DrawMessageEjj");
+// Shows the Journal help window with a message, or empty for a negative id.
 /*TARGET 00276c50*/
 u32 JmReport_DrawMessage(s32 a, u8 b) asm("_ZN2Tz8JmReport11DrawMessageEjj");
 u32 JmReport_DrawMessage(s32 a, u8 b) {
@@ -1942,6 +1955,7 @@ void Tz__Jiminy__CreateHelp(u32 id, u8 flag) {
 namespace n00276dc0 {
 extern u32 jiminy_seq_tbl asm("jiminy_seq_tbl");
 u32 func_0028dac8(...) asm("func_0028dac8");
+// Fades out the Journal help window, when the Journal sprites exist.
 /*TARGET 00276dc0*/
 void Tz__Jiminy__FadeOutHelp() asm("_Z23Tz__Jiminy__FadeOutHelpv");
 void Tz__Jiminy__FadeOutHelp() {
@@ -1957,6 +1971,7 @@ void Tz__Jiminy__FadeOutHelp() {
 namespace n00276df8 {
 u8 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 jiminy_seq_tbl asm("jiminy_seq_tbl");
+// Returns 1 when the Journal help sprite exists.
 /*TARGET 00276df8*/
 u32 Tz__Jiminy__isExistHelp(void) asm("Tz__Jiminy__isExistHelp");
 u32 Tz__Jiminy__isExistHelp(void) {
@@ -1974,6 +1989,7 @@ u32 Tz__Jiminy__isExistHelp(...) asm("Tz__Jiminy__isExistHelp");
 extern u8* D_0035f21c_e28 asm("jiminy_seq_tbl");
 s32 func_00276df8_e28(void) asm("Tz__Jiminy__isExistHelp");
 void func_00139510_e28(u8*) asm("func_00139510");
+// Removes the Journal help sprite when it exists.
 void Tz__Jiminy__LeaveHelp(void) asm("_Z21Tz__Jiminy__LeaveHelpjjjjjjjj");
 void Tz__Jiminy__LeaveHelp(void) {
     if (D_0035f21c_e28 == 0) return;
@@ -2045,6 +2061,7 @@ namespace n00276fa8 {
 extern u32 jiminy_menu_info asm("jiminy_menu_info");
 extern u8  D_00373d50 asm("D_00373d50");
 extern u8  D_00373d58 asm("D_00373d58");
+// Returns one of two Journal menu tables, chosen by a flag in the Journal menu info.
 /*TARGET 00276fa8*/
 u32 global_ptr_by_flag2() asm("_Z19global_ptr_by_flag2v");
 u32 global_ptr_by_flag2() {  // global_ptr_by_flag2
@@ -2094,6 +2111,7 @@ struct W1589S { u8 pad[4]; u16 h4; u8 pad6; s8 n; u8 p8[4]; W1589En e[1]; };
 /* union with a u16 member: the original reloads the pointer after each u16 store */
 union W1589G { W1589S* p; void* v; u16 h; s8 c; };
 extern W1589G cm_ability_work asm("cm_ability_work");
+// Allocates and clears the camp ability page work area, once.
 /*TARGET 00277020*/
 void Tz__CmAbility__Init(void) asm("Tz__CmAbility__Init");
 void Tz__CmAbility__Init(void)

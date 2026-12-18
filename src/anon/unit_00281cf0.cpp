@@ -37,6 +37,7 @@ extern void func_00281b30(u32) asm("func_00281b30");
 extern u8 D_0035f298 asm("D_0035f298");
 extern f32 itempicdraw_load_wait asm("itempicdraw_load_wait");
 extern u16 D_0035f280 asm("D_0035f280");
+// Sets the item help message: restarts the picture load wait (15 frames) and loads the item picture.
 /*TARGET 00281cf0*/
 void helpmess_set(u32 a) asm("helpmess_set");
 void helpmess_set(u32 a) {
@@ -122,6 +123,7 @@ void Tz__ItemInfo__SetItemInfo(void*) asm("Tz__ItemInfo__SetItemInfo");
 // memset_1920
 void item_info_clear_table(void*) asm("item_info_clear_table");
 void Tz__ItemInfo__ItemInfo(void*) asm("Tz__ItemInfo__ItemInfo");
+// Item info constructor (second copy): clears its picture slots and tables and runs the base setup.
 /*TARGET 00281e88*/
 void item_info_ctor_a(void* p) asm("item_info_ctor_a");
 void item_info_ctor_a(void* p) {
@@ -139,6 +141,7 @@ void Tz__ItemInfo__SetItemInfo(void*) asm("Tz__ItemInfo__SetItemInfo");
 // memset_1920
 void item_info_clear_table(void*) asm("item_info_clear_table");
 void Tz__ItemInfo__ItemInfo(void*) asm("Tz__ItemInfo__ItemInfo");
+// Item info constructor: clears its picture slots and tables and runs the base setup.
 /*TARGET 00281ec8*/
 void item_info_ctor_b(void* p) asm("item_info_ctor_b");
 void item_info_ctor_b(void* p) {
@@ -287,6 +290,7 @@ u32 Tz__ItemInfo__GetItemTypeMask(u8* o, s32 a1, s32 m) {
 
 // 00282228 (was src/anon/auto200_999.cpp)
 namespace n00282228 {
+// Returns 1 when bit n of the value is set.
 /*TARGET 00282228*/
 u32 bit_test_idx(u32 a0, u32 a1, u32 a2) asm("_Z12bit_test_idxjjj");
 u32 bit_test_idx(u32 a0, u32 a1, u32 a2) {  // bit_test_idx

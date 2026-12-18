@@ -445,6 +445,7 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 // 0x002db7d0: definition moved into src/anon/unit_002da040.cpp
 
 void Ts__TARGET_SEARCHER__Search(u32, u32, void*) asm("Ts__TARGET_SEARCHER__Search");
+// Script call: runs a target searcher search from a given position.
 /*TARGET 002e8038*/
 void Ts__trap_target_searcher_search_obj(u32* p) asm("Ts__trap_target_searcher_search_obj");
 void Ts__trap_target_searcher_search_obj(u32* p) {
@@ -462,6 +463,7 @@ void func_002e9cb8(u32, u32, u32) asm("func_002e9cb8");
 struct Args002e8070 {
     u32 a, b, c;
 };
+// Script call: gets the old target from a target searcher.
 /*TARGET 002e8070*/
 void Ts__trap_target_searcher_get_old(Args002e8070* p) asm("Ts__trap_target_searcher_get_old");
 void Ts__trap_target_searcher_get_old(Args002e8070* p) {
@@ -689,6 +691,7 @@ struct Own2e8 { u8 pad[4]; void* h; };
 struct Obj2e8 { Own2e8* o; void* v; f32 a; f32 b; };
 void YS__OBJ__prepare_hop(void*, void*, f32, f32) asm("YS__OBJ__prepare_hop");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
+// Script call: prepares an object hop toward a target position and switches it to action 9.
 /*TARGET 002e8390*/
 void Ts__trap_obj_hop_direct(Obj2e8* o) asm("Ts__trap_obj_hop_direct");
 void Ts__trap_obj_hop_direct(Obj2e8* o) {
@@ -834,6 +837,7 @@ u32 func_002e8630(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002e8660 (was an unwritten gap)
 namespace g002e8660 {
+// Script call: stores three bytes into the target object's work block.
 void gap_002e8660(u32* v) asm("gap_002e8660");
 void gap_002e8660(u32* v) {
     u8* p = ((TsTrapRef*)v[0])->obj->field_678;

@@ -456,6 +456,7 @@ Q1987* quat_slerp(Q1987* out, Q1987* a, Q1987* b, f32 tp)
 
 // 002e49a8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002e49a8 {
+// Returns the dot product of two 4-float vectors.
 /*TARGET 002e49a8*/
 f32 vec4_dot_2(u32 lhs, u32 rhs) asm("_Z10vec4_dot_2jj");
 f32 vec4_dot_2(u32 lhs, u32 rhs) {  // vec4_dot_2

@@ -172,6 +172,7 @@ namespace n002a7588 {
 char* strcpy(char*, const char*) asm("func_00253b30");
 char* func_002b64c8(void) asm("func_002b64c8");
 void func_00170518(char*, s32, s32) asm("func_00170518");
+// Loads the Journal synthesis (mix) data file into load slot 5102.
 /*TARGET 002a7588*/
 void Tz__JmSynthe__ReadMixData(void) asm("Tz__JmSynthe__ReadMixData");
 void Tz__JmSynthe__ReadMixData(void) {
@@ -224,6 +225,7 @@ void sprite_message_grid_10x2_ctor(void*) asm("sprite_message_grid_10x2_ctor");
 /* 002a7678 */
 extern void* jm_mini_game_work asm("jm_mini_game_work");
 extern void* jm_mini_game_grid asm("jm_mini_game_grid");
+// Allocates the Journal minigame page work area and its 10x2 message grid.
 /*TARGET 002a7678*/
 void Tz__JmMiniGame__Init(void) asm("Tz__JmMiniGame__Init");
 void Tz__JmMiniGame__Init(void) {
@@ -278,6 +280,7 @@ namespace n002a7760 {
 void jmminigame_leave_list(...) asm("jmminigame_leave_list");
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
+// Leaves the Journal minigame page and closes its sprites, when that page is the current mode.
 /*TARGET 002a7760*/
 void Tz__JmMiniGame__LeaveAll() asm("_Z24Tz__JmMiniGame__LeaveAllv");
 void Tz__JmMiniGame__LeaveAll() {
@@ -776,6 +779,7 @@ namespace n002a82f8 {
 s32 func_00289310(void) asm("func_00289310");
 void Tz__JmMiniGame__UpdateNewMark(void) asm("Tz__JmMiniGame__UpdateNewMark");
 void Tz__JmMiniGame__UpdateList(void) asm("Tz__JmMiniGame__UpdateList");
+// Updates the Journal minigame list and its "new" marks after the cursor moves.
 /*TARGET 002a82f8*/
 void Tz__JmMiniGame__DrawUpdate(void) asm("Tz__JmMiniGame__DrawUpdate");
 void Tz__JmMiniGame__DrawUpdate(void) {

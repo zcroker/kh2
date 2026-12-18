@@ -394,6 +394,7 @@ namespace n0028fb28 {
 void SetMsgId_impl(void* self, int id, int) asm("_ZN2Tz7SelHist8SetMsgIdEii");
 u32 get_msg_00192048(int) asm("_Z16YS__MESSAGE__Getjjjj");
 void set_msg_0028fb68(void*, u32) asm("_ZN2Tz7SelHist6SetMsgEiPKN2YS7MESSAGEE");
+// Sets a selection history message by id, or empty for a negative id.
 void SetMsgId_impl(void* self, int id, int) {
     u32 m = 0;
     if (id >= 0) m = get_msg_00192048(id);
@@ -406,6 +407,7 @@ void SetMsgId_impl(void* self, int id, int) {
 namespace n0028fb68 {
 void func_0028fb68(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0028fb68");
 extern u32 sel_hist_entries asm("sel_hist_entries");
+// Stores the message id for a selection history entry.
 void func_0028fb68(u32 a0, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2Tz7SelHist6SetMsgEiPKN2YS7MESSAGEE");
 void func_0028fb68(u32 a0, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 stride = 884u;
@@ -580,6 +582,7 @@ namespace n0028ff18 {
 void munnydraw_is_exist(void*) asm("munnydraw_is_exist");
 void func_00138c10(void*, s32) asm("func_00138c10");
 struct SprRef { u8* o; u32 pad[2]; s16 h12; };
+// Puts the munny counter sprite back to its saved animation when it changed.
 void munnydraw_restore_seq(SprRef* p) asm("munnydraw_restore_seq");
 void munnydraw_restore_seq(SprRef* p) {
     munnydraw_is_exist(p);
@@ -1124,6 +1127,7 @@ namespace n00290870 {
 u8 func_00106420(void*) asm("func_00106420");
 void Tz__MenuFile__free(void*) asm("Tz__MenuFile__free");
 extern u8 tz_menu_file_vtable asm("tz_menu_file_vtable");
+// Menu file deleting destructor: frees its data and the memory.
 void Tz__MenuFile__dtor_delete(void* p) asm("Tz__MenuFile__dtor_delete");
 void Tz__MenuFile__dtor_delete(void* p) {
     *(void**)p = &tz_menu_file_vtable;

@@ -164,6 +164,7 @@ s32 menu_heap_alloc(void* a) {
 // 0028cc40 (from src/anon/batch_w12.cpp)
 namespace n0028cc40 {
 extern void** menu_cursor_sel asm("menu_cursor_sel");
+// Frees memory from the menu cursor allocator (virtual slot 1).
 void menu_heap_free(void* a) asm("menu_heap_free");
 void menu_heap_free(void* a) {
     if (a) {
@@ -212,6 +213,7 @@ typedef void (*VFn)(void*);
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern u8* menu_cursor_objs asm("menu_cursor_objs");
 extern u32 D_0035f410 asm("D_0035f410");
+// Removes a menu cursor object if it is registered and marks its bit in the cursor flag word.
 void record408_alloc_init(s32 i) asm("record408_alloc_init");
 void record408_alloc_init(s32 i) {  // record408_alloc_init
     if (dk_obj2d_is_registered(menu_cursor_objs + i * 408)) {
@@ -316,6 +318,7 @@ namespace n0028d008 {
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 extern u8* menu_cursor_objs asm("menu_cursor_objs");
 extern s32 D_0035f410 asm("D_0035f410");
+// Returns 1 when menu cursor i is registered and not marked as removed.
 u8 Tz__MenuCursor__isExist(s32 i) asm("Tz__MenuCursor__isExist");
 u8 Tz__MenuCursor__isExist(s32 i)
 {
@@ -330,6 +333,7 @@ namespace n0028d068 {
 void Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 extern s32 menu_cursor_count asm("menu_cursor_count");
 extern u32 menu_cursor_prio asm("menu_cursor_prio");
+// Sets the draw priority of one menu cursor, or of all of them when the index is negative.
 void Tz__MenuCursor__SetPri(u32 a, u32 b, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 void Tz__MenuCursor__SetPri(u32 a, u32 b, u32, u32) {
     if ((s32)b < 0) {
@@ -367,6 +371,7 @@ void func_00239700(void*) asm("func_00239700");
 void lightcur_init_fields(void*) asm("lightcur_init_fields");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 tz_light_cur_vtable[] asm("tz_light_cur_vtable");
+// Menu light cursor constructor: builds the base sprite, sets its vtable and initialises its fields.
 void Tz__LightCur__LightCur(u8* p) asm("Tz__LightCur__LightCur");
 void Tz__LightCur__LightCur(u8* p) {
     ((DkSprite*)p)->flags = 0;
@@ -384,6 +389,7 @@ void func_00239700(void*) asm("func_00239700");
 void lightcur_init_fields(void*) asm("lightcur_init_fields");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 tz_light_cur_vtable[] asm("tz_light_cur_vtable");
+// Item status sprite constructor: builds the base sprite, sets the light cursor vtable and initialises its fields.
 void ItemStat_ctor(u32* p) {
     p[3] = 0;
     *(void**)p = dk_sprite_vtable;
@@ -599,6 +605,7 @@ void LightCur::FadeOut() {
 // 0028d620 (from src/tozawa/light_cur.cpp)
 namespace Tz {
 u32 func_00139d78_lc(...) asm("dk_obj2d_is_registered");
+// Removes the menu light cursor when it exists (virtual slot 5).
 void LightCur::Leave() {
     u8* lightCur = (u8*)this;
     if (((LightCur*)lightCur)->isExist() != 0u) {
@@ -695,6 +702,7 @@ u32 func_0023f948(void*, u32) asm("func_0023f948");
 u32 func_0023f908(void*, u32) asm("func_0023f908");
 void Tz__Layout__create(u32, u32, u32, u32, u32, u32) asm("Tz__Layout__create");
 void Tz__Layout__setNextNum(u32, u32) asm("Tz__Layout__setNextNum");
+// Creates a menu layout, loading the sprite and sequence from the lead data file when not given.
 void Tz__MenuUtil__CreateLay(u32 layout, u32 a1, u32 spriteNo, u32 sequenceNo, u32 t0, u32 nextNum, u32 x, u32 y, u32 z) asm("Tz__MenuUtil__CreateLay");
 void Tz__MenuUtil__CreateLay(u32 layout, u32 a1, u32 spriteNo, u32 sequenceNo, u32 t0, u32 nextNum, u32 x, u32 y, u32 z) {
     if (!x) x = func_0023f948(&lead_data_layfile, spriteNo);
@@ -751,6 +759,7 @@ namespace n0028da70 {
 void Sel_SetSequence(u8* p, s32 a) asm("_ZN2Tz6Select11SetSequenceEz");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10(void*, s32) asm("func_00138c10");
+// Sets the sprite's animation when it is registered and the animation changed.
 void Sel_SetSequence(u8* p, s32 a) {
     if (!dk_obj2d_is_registered(p)) return;
     if (((DkSprite*)p)->anim != a) {
@@ -987,6 +996,7 @@ u8* Tz__MenuUtil__MakeQuestionStr_2(u8* dst, s32 n) {
 // 0028dfd0 (gap: C2 copy of the ctor at 0x28dfe8)
 namespace n0028dfd0 {
 extern u8 tz_multi_seq_vtable[] asm("tz_multi_seq_vtable");
+// Multi-sequence constructor (second copy): clears its fields and sets its vtable.
 void func_0028dfd0(u32* p) {
     p[14] = 0;
     p[3] = 0;
@@ -997,6 +1007,7 @@ void func_0028dfd0(u32* p) {
 // 0028dfe8 (from src/anon/batch_w2.cpp)
 namespace n0028dfe8 {
 extern u8 tz_multi_seq_vtable[] asm("tz_multi_seq_vtable");
+// Multi-sequence constructor: clears its fields and sets its vtable.
 void Tz__MultiSeq__MultiSeq(u32* p) asm("Tz__MultiSeq__MultiSeq");
 void Tz__MultiSeq__MultiSeq(u32* p) {  // obj_ctor_36f440
     p[14] = 0;
@@ -1079,6 +1090,7 @@ void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 void Tz__MultiSeq__create(u8*, s32) asm("Tz__MultiSeq__create");
 void multiseq_init(u8*, s32) asm("multiseq_init");
 void func_0028e3b8(u8*, s32, u32, u32, s16) asm("func_0028e3b8");
+// Creates a multi-sequence sprite list and adds one entry per id in the given list.
 void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2) asm("multiseq_create_list");
 void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2)
 {
@@ -1161,6 +1173,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 HeapE* func_0013a1d8() asm("func_0013a1d8");
 void func_00239700_e2a8(void*) asm("func_00239700");
 struct T380_0028e2a8 { T380_0028e2a8() { func_00239700_e2a8(this); } ~T380_0028e2a8() {} u8 pad[380]; };
+// Creates the entries of a multi-sequence once and stores its count.
 void Tz__MultiSeq__create(u8* p, s32 n) asm("Tz__MultiSeq__create");
 void Tz__MultiSeq__create(u8* p, s32 n) {
     MultiSeq878* m = (MultiSeq878*)p;
@@ -1201,6 +1214,7 @@ u32 field56;
 };
 u32 YI__SEQUENCE__Init(...) asm("YI__SEQUENCE__Init");
 void Tz__MultiSeq__setNum(u32, u32, u32, s32) asm("Tz__MultiSeq__setNum");
+// Initialises one multi-sequence entry with a sequence and sets its number.
 void func_0028e3b8(Obj_0028e3b8* self, u32 idx, u32 a2, u32 a3, u32 num) asm("_ZN2Tz8MultiSeq7InitSqdEiPvPN2YI5IMAGEEi");
 void func_0028e3b8(Obj_0028e3b8* self, u32 idx, u32 a2, u32 a3, u32 num) {
     dk_obj2d_is_registered((u32)self);
@@ -1327,6 +1341,7 @@ namespace n0028e6c0 {
 bool dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 seq_get_loop_mode(void*, s32) asm("_ZN2YI8SEQUENCE11GetLoopModeEi");
 extern void (*yi_mcard_cmd_callback)(u32) asm("void");
+// Returns the loop mode of one multi-sequence entry.
 u8 multiseq_get_seq_loop_mode(u8* o, s32 i) asm("multiseq_get_seq_loop_mode");
 u8 multiseq_get_seq_loop_mode(u8* o, s32 i) {
     dk_obj2d_is_registered(o);
@@ -1492,6 +1507,7 @@ u32 field36;
 u32 field40;
 
 };
+// Returns the multi-sequence position with its offset added.
 void multiseq_get_pos(Obj_0028e970* self, u32* out1, u32* out2) asm("multiseq_get_pos");
 void multiseq_get_pos(Obj_0028e970* self, u32* out1, u32* out2) {
     dk_obj2d_is_registered((u32)self);
@@ -1533,6 +1549,7 @@ u8 pad1[12];
 u32 field56;
 
 };
+// Gets the x/y position of one multi-sequence entry, offset by the multi-sequence position.
 void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* outX, u32* outY) asm("multiseq_get_seq_active_xy_ofs");
 void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* outX, u32* outY) {
     dk_obj2d_is_registered((u32)self);
@@ -1546,6 +1563,7 @@ void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* outX, u32*
 namespace n0028eab8 {
 u32 func_0023aa18(void*) asm("func_0023aa18");
 u32 func_0023aa38(void*) asm("func_0023aa38");
+// Copies the x/y position of a sprite sequence into a multi-sequence offset.
 void Tz__MultiSeq__setParamXYToOffset(u8* d, u8* s) asm("Tz__MultiSeq__setParamXYToOffset");
 void Tz__MultiSeq__setParamXYToOffset(u8* d, u8* s) {
     u8* q = s + 24;
@@ -1637,6 +1655,7 @@ union Word { f32 f; u32 u; };
 struct I28e { u8 pad[368]; Word x, y; u8 pad2[4]; };
 struct S28e { u8 pad[56]; I28e* items; };
 void func_00139d78_28e(S28e*, int) asm("dk_obj2d_is_registered");
+// Stores the x and y floats of one multi-sequence entry.
 void obj_set_floats_pair(S28e* p, int i, f32 a, f32 b) asm("obj_set_floats_pair");
 void obj_set_floats_pair(S28e* p, int i, f32 a, f32 b) {
     func_00139d78_28e(p, i);

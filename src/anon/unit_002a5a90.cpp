@@ -311,6 +311,7 @@ namespace n002a6290 {
 extern s8* jm_battle_work asm("jm_battle_work");
 u32 jmbattle_get_entry(s32) asm("jmbattle_get_entry");
 s32 func_002944d0(u32) asm("func_002944d0");
+// Counts the Journal battle records that are unlocked.
 /*TARGET 002a6290*/
 s32 Tz__JmBattle__GetEnableCnt(void) asm("Tz__JmBattle__GetEnableCnt");
 s32 Tz__JmBattle__GetEnableCnt(void) {
@@ -663,6 +664,7 @@ namespace n002a6a18 {
 void jmsynthe_leave_list(...) asm("jmsynthe_leave_list");
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
+// Leaves the Journal synthesis list and its sprites when that page is the current mode.
 /*TARGET 002a6a18*/
 void Tz__JmSynthe__LeaveAll() asm("_Z22Tz__JmSynthe__LeaveAllv");
 void Tz__JmSynthe__LeaveAll() {

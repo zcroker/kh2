@@ -264,6 +264,7 @@ extern "C" u32 func_00139510(...) asm("func_00139510");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 
 
+// Removes a world map Gummi landing info sprite when it is registered.
 void func_002c9f20(u32 a0) asm("func_002c9f20");
 void func_002c9f20(u32 a0) {
     u32 p = a0 + 188;
@@ -350,6 +351,7 @@ void dk__WM_GLANDING_INFO__start(u32 a) {
 namespace n002ca0a8 {
 extern u32 dk_wm_glanding_info_current asm("dk_wm_glanding_info_current");
 void WM_GLANDING_INFO_fadeout(u32) asm("func_002c9ed8");
+// Fades out and forgets the world map Gummi landing info window.
 void WM_GLANDING_INFO_exit() asm("_ZN2dk16WM_GLANDING_INFO4exitEv");
 void WM_GLANDING_INFO_exit() {
     u32 ptr = dk_wm_glanding_info_current;

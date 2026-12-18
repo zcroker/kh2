@@ -122,6 +122,7 @@ extern u8 ti_mg_oarashi_piglet_vtable asm("ti_mg_oarashi_piglet_vtable");
 void to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
 u8 Ti__MGOarashiGimObj__dtor_2(void*) asm("Ti__MGOarashiGimObj__dtor_2");
+// Oarashi minigame Piglet destructor: sets its vtable, frees its voice and runs the base destructor.
 /*TARGET 002d47a8*/
 u8 Ti__MGOarashiPiglet__dtor_2(void** self) asm("Ti__MGOarashiPiglet__dtor_2");
 u8 Ti__MGOarashiPiglet__dtor_2(void** self) {
@@ -178,6 +179,7 @@ namespace n002d4868 {
 void Ti__IntervalVoice__stop(u8*) asm("Ti__IntervalVoice__stop");
 void Ti__play_voice_rand(u8*, u32, u8*, f32) asm("Ti__play_voice_rand");
 extern u8 D_00362190[] asm("D_00362190");
+// Oarashi minigame Piglet at game end: stops its interval voice, plays a random end voice and stops turning.
 /*TARGET 002d4868*/
 void Ti__MGOarashiPiglet__game_end(u8* p) asm("Ti__MGOarashiPiglet__game_end");
 void Ti__MGOarashiPiglet__game_end(u8* p) {
@@ -824,6 +826,7 @@ namespace n002d5588 {
 // --- 002d5588: true when the linked object's id is 0x38 or 0x37
 struct I_w1731 { u8 pad[4]; s32 id; };
 struct P_w1731 { u8 pad[12]; I_w1731* i; };
+// Returns 1 when the Oarashi minigame player's action id is a tornado action (0x37 or 0x38).
 /*TARGET 002d5588*/
 s32 oarashi_is_tornado_action(P_w1731* p) asm("oarashi_is_tornado_action");
 s32 oarashi_is_tornado_action(P_w1731* p) {
@@ -1112,6 +1115,7 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) {
 // 002d5ba8 (was never written: gap function)
 namespace n002d5ba8 {
 u32 YS__PLAYER___OVR_is_control(u8*) asm("YS__PLAYER___OVR_is_control");
+// Returns whether the Oarashi minigame player is under player control, never for kind 0x38.
 u32 func_002d5ba8(u8* o) asm("func_002d5ba8");
 u32 func_002d5ba8(u8* o)
 {
@@ -1130,6 +1134,7 @@ namespace n002d5bd8 {
 struct w1736_In { u8 p[4]; s32 kind; };
 struct w1736_Ob { u8 p[0xc]; w1736_In* in; };
 u8 YS__PLAYER___OVR_is_star(w1736_Ob*) asm("YS__PLAYER___OVR_is_star");
+// Returns 1 for the Oarashi player when in a tornado action, else the normal player check.
 /*TARGET 002d5bd8*/
 s32 YS__BTLOBJ__VTABLE_MGOarashiPlayer__is_star(w1736_Ob* o) asm("YS__BTLOBJ__VTABLE_MGOarashiPlayer__is_star");
 s32 YS__BTLOBJ__VTABLE_MGOarashiPlayer__is_star(w1736_Ob* o) {
@@ -1227,6 +1232,7 @@ extern u32 ti_mg_oarashi_po_vtable asm("ti_mg_oarashi_po_vtable");
 void obj_init_field1416_bit800(void*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
 void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoice");
+// Oarashi minigame Pooh constructor: builds the base object, sets its vtable and starts its interval voice.
 /*TARGET 002d5d10*/
 void Ti__MGOarashiPo__ctor(u8* p, u32 a, u32 b) asm("Ti__MGOarashiPo__ctor");
 void Ti__MGOarashiPo__ctor(u8* p, u32 a, u32 b) {
@@ -1244,6 +1250,7 @@ extern u32 ti_mg_oarashi_po_vtable asm("ti_mg_oarashi_po_vtable");
 void obj_init_field1416_bit800(void*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
 void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoice");
+// Oarashi minigame Pooh constructor: builds the base object, sets its vtable and starts its interval voice.
 /*TARGET 002d5d50*/
 void Ti__MGOarashiPo__ctor_2(u8* p, u32 a, u32 b) asm("Ti__MGOarashiPo__ctor_2");
 void Ti__MGOarashiPo__ctor_2(u8* p, u32 a, u32 b) {
@@ -1259,6 +1266,7 @@ extern u8 ti_mg_oarashi_po_vtable[] asm("ti_mg_oarashi_po_vtable");
 void to_2e7458(u8*) asm("to_2e7458");
 void Ti__MGObj__dtor_2(u8*) asm("Ti__MGObj__dtor_2");
 struct NoTail { ~NoTail() {} };
+// Oarashi minigame object destructor: sets its vtable, frees its voice and runs the base destructor.
 void func_002d5d90(u8* o) asm("func_002d5d90");
 void func_002d5d90(u8* o)
 {
@@ -1274,6 +1282,7 @@ namespace n002d5dd0 {
 u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 u8 to_2e7458(void*) asm("to_2e7458");
 extern u8 ti_mg_oarashi_po_vtable[] asm("ti_mg_oarashi_po_vtable");
+// Oarashi minigame Pooh destructor: sets its vtable, frees its voice and runs the base destructor.
 /*TARGET 002d5dd0*/
 u32 Ti__MGOarashiPo__dtor(u8* p) asm("Ti__MGOarashiPo__dtor");
 u32 Ti__MGOarashiPo__dtor(u8* p) {

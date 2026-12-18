@@ -62,6 +62,7 @@ void func_00293bd0(...) asm("func_00293bd0");
 // 00191c88: moved to src/yasui/libys/status.cpp
 
 extern "C" u32 func_00170518(...) asm("func_00170518");
+// Loads a menu data file by name into load slot 5100.
 /*TARGET 00285418*/
 void func_00285418() asm("_Z13func_00285418v");
 void func_00285418() {
@@ -196,6 +197,7 @@ extern u32 ending_win_msg asm("ending_win_msg");
 extern u32 ending_sel asm("ending_sel");
 u32 func_0028acc8(...) asm("func_0028acc8");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Returns 1 while the ending window message or its select cursor is still active.
 /*TARGET 00285728*/
 u32 Tz__Ending__isExistWin() asm("_Z22Tz__Ending__isExistWinv");
 u32 Tz__Ending__isExistWin() {
@@ -306,6 +308,7 @@ void cmnewflg_commit_temp_flags(void) {
 // 002859a0 (was src/tozawa/cmenu_newflg.cpp)
 namespace Tz { // method 002859a0
 u32 getSaveRam() asm("_Z10getSaveRamv");
+// Returns the menu "already seen" flags block in the save data.
 /*TARGET 002859a0*/
 u32 CmNewFlg::GetSram() {
     u32 result = getSaveRam();
@@ -486,6 +489,7 @@ s32 Tz__CmNewFlg__isItemHist(s32 id) {
 namespace n00285f50 {
 // Sets bit `i` in the bitset returned by func_002859a0 (if not already set).
 extern "C" u32* func_002859a0(void) asm("func_002859a0");
+// Sets the "already seen" bit for this entry in the save data bit array.
 /*TARGET 00285f50*/
 void cmnewflg_set_sram_bit(void* a) asm("_Z21cmnewflg_set_sram_bitPv");
 void cmnewflg_set_sram_bit(void* a) {
@@ -533,6 +537,7 @@ void u_call0_00285fa0(void)
 
 // 00286058 (was src/anon/misc_2.cpp)
 namespace n00286058 {
+// Returns 1 when the value is 0x12.
 /*TARGET 00286058*/
 s64 func_00286058(s64 param0, s64 param1, s64 param2, s64 param3) asm("_Z13func_00286058xxxx");
 s64 func_00286058(s64 param0, s64 param1, s64 param2, s64 param3) {

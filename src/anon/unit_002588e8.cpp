@@ -93,6 +93,7 @@ namespace n00258a30 {
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 pause_bg_sprite asm("pause_bg_sprite");
 extern u32 pause_layout asm("pause_layout");
+// Returns 1 while the pause background sprite or the pause layout is still registered.
 /*TARGET 00258a30*/
 u32 pause_bg_exists(void) asm("pause_bg_exists");
 u32 pause_bg_exists(void) {
@@ -201,6 +202,7 @@ namespace n00258b00 {
 u32 func_00138480(u32, u32, u32, u32) asm("_Z13func_00138480jjjj");
 extern u8 D_0035f080 asm("D_0035f080");
 extern u8 D_0035f084 asm("D_0035f084");
+// Stores two values and calls a 2D sprite setup with id 0.
 /*TARGET 00258b00*/
 u32 func_00258b00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00258b00jjjj");
 u32 func_00258b00(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -245,6 +247,7 @@ u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
 extern u32 pause_fade_sprite asm("pause_fade_sprite");
 extern u32 D_0035f08c asm("D_0035f08c");
+// Ends the pause screen fade: starts the fade sprite's fade animation and stores the callback to run after it.
 /*TARGET 00258bc0*/
 void Pause::EndFade(void (*cb)()) {
     u32 callback = (u32)cb;
@@ -354,6 +357,7 @@ namespace n00258d58 {
 extern s16 D_0035f090 asm("D_0035f090");
 extern s16 D_0035f092 asm("D_0035f092");
 extern s16 D_0035f096 asm("D_0035f096");
+// Stores the munny and play time values shown on the save screen.
 /*TARGET 00258d58*/
 void timedraw_set_values(s32 a, s32 b, s32 c) asm("timedraw_set_values");
 void timedraw_set_values(s32 a, s32 b, s32 c) {
@@ -381,6 +385,7 @@ extern s16 D_0035f090 asm("D_0035f090");
 extern s16 D_0035f092 asm("D_0035f092");
 extern s16 D_0035f094 asm("D_0035f094");
 extern s16 D_0035f096 asm("D_0035f096");
+// Clears the saved munny and play time values shown on the save screen.
 /*TARGET 00258dc8*/
 void Tz__CmComm__ResetMunnyAndTime(void) asm("Tz__CmComm__ResetMunnyAndTime");
 void Tz__CmComm__ResetMunnyAndTime(void) {
@@ -579,6 +584,7 @@ s32 entry16_get_bit1(u32) asm("entry16_get_bit1");
 // entry16_get_bit1
 s32 func_00253918(void) asm("func_00253918");
 s32 Tz__CMData__BackRead(u32, s32) asm("Tz__CMData__BackRead");
+// Returns 1 when the save slot data is ready or failed; 0 while a load is still needed.
 /*TARGET 00259350*/
 s32 Tz__CmComm__DataLoad(u32 a) asm("Tz__CmComm__DataLoad");
 s32 Tz__CmComm__DataLoad(u32 a) {
@@ -660,6 +666,7 @@ int Tz__CmComm__GetItemIconMsgId(int k) {
 namespace n00259510 {
 struct W41KV { s16 key, val; };
 extern W41KV D_00372c30[] asm("D_00372c30");
+// Returns the pad icon number for a key, or 11 when not found.
 /*TARGET 00259510*/
 s32 Tz__CmComm__GetPadIcon(s32 k) asm("Tz__CmComm__GetPadIcon");
 s32 Tz__CmComm__GetPadIcon(s32 k) {
@@ -943,6 +950,7 @@ E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
 
+// Leaves the save screen: clears its flags and frees the save/load base.
 void func_002597c0() asm("func_002597c0");
 void func_002597c0() {
     zero_global_byte_b();
@@ -1370,6 +1378,7 @@ void OvlShop__ItemShop__SetupConfirm(void) asm("OvlShop__ItemShop__SetupConfirm"
 void Tz__SelHist__Create(u32, u32, u32) asm("Tz__SelHist__Create");
 void func_00240be0(void) asm("func_00240be0");
 extern u16 D_00372eea asm("D_00372eea");
+// Sets up the save screen confirm window and its selection history.
 /*TARGET 0025a1d0*/
 void cmsave_setup_confirm(void) asm("cmsave_setup_confirm");
 void cmsave_setup_confirm(void) {
@@ -3155,6 +3164,7 @@ void Tz__CmSave__CtrlSysSave(void) {
 
 // 0025ca78 (was src/anon/auto80_199_queue.cpp)
 namespace n0025ca78 {
+// Builds the save/load "yes/no" confirm selector, places it and updates the help message.
 /*TARGET 0025ca78*/
 u32 func_0025ca78(void) asm("_Z13func_0025ca78v");
 u32 func_0025ca78(void) {
@@ -3272,6 +3282,7 @@ void* func_0014aba8(void) asm("func_0014aba8");
 void func_0014aa58(void*, s32, s32) asm("func_0014aa58");
 void sound_stream_fade(s32) asm("sound_stream_fade");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Fades out the sound when leaving the save screen: fades music and the stream over 60 frames.
 /*TARGET 0025cd40*/
 void cmsave_fade_out_sound(void) asm("cmsave_fade_out_sound");
 void cmsave_fade_out_sound(void) {

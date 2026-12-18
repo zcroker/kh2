@@ -79,6 +79,7 @@ u32 Tz__Munny__CanAdd(u32 a) {
 namespace n00242500 {
 s32 Tz__Munny__CanAdd(u32) asm("Tz__Munny__CanAdd");
 u8* func_001058e8(void) asm("func_001058e8");
+// Adds munny to the player, capped at 999999, and returns the new amount.
 /*TARGET 00242500*/
 u32 Munny_Add(u32 n) asm("_ZN2Tz5Munny3AddEj");
 u32 Munny_Add(u32 n) {
@@ -108,6 +109,7 @@ u32 Tz__Munny__isEnough(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 namespace n00242590 {
 u8* func_001058e8(void) asm("func_001058e8");
 s32 Tz__Munny__isEnough(u32) asm("_Z19Tz__Munny__isEnoughjjjjjjjj");
+// Takes munny from the player and returns the new amount.
 /*TARGET 00242590*/
 u32 Tz__Munny__Sub(u32 n) asm("_Z14Tz__Munny__Subjjjjjjjj");
 u32 Tz__Munny__Sub(u32 n) {
@@ -196,6 +198,7 @@ clear:
 namespace Tz { // method 00242708
 extern s16 D_0035ecc8 asm("D_0035ecc8");
 extern s16 D_003717c8 asm("D_003717c8");
+// Returns the sound effect id of a menu sound, mapping the first six through a table.
 /*TARGET 00242708*/
 u32 MenuSound::GetSeId(s32 se) {
     if (se < 6) se = (&D_0035ecc8)[se];
@@ -226,6 +229,7 @@ void Tz__MenuSound__SetPause(s32 a)
 
 // 00242790 (was src/tozawa/menu_sound.cpp)
 namespace Tz { // method 00242790
+// Resets the pause sound state when the pause was active and pops the saved sound state.
 /*TARGET 00242790*/
 u32 MenuSound::ResetPause() {
     u32 r2 = isPauseActive();
@@ -287,6 +291,7 @@ u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace Tz { // method 00242848
 /*TARGET 00242848*/
 extern s16 D_0035ecd0 asm("D_0035ecd0");
+// Returns 1 when the given sound id is the menu beep sound.
 u32 MenuSound::isBeep(s32 which) {
     u32 result = (u32)which;
     u32 r4 = (u32)(s32)D_0035ecd0;
@@ -355,6 +360,7 @@ namespace n00242980 {
 u8* func_001058e8(void) asm("func_001058e8");
 // The pair is read as 16-bit bitfields: plain s16 loads get hoisted above the first store.
 struct Pair16 { s32 x : 16; s32 y : 16; };
+// Reads the screen offset (x, y) from the config save data.
 /*TARGET 00242980*/
 void config_get_screen_offset(s32* a, s32* b) asm("config_get_screen_offset");
 void config_get_screen_offset(s32* a, s32* b) {
@@ -368,6 +374,7 @@ void config_get_screen_offset(s32* a, s32* b) {
 namespace n002429c0 {
 u8* func_001058e8(void) asm("func_001058e8");
 struct Pair16 { s16 a, b; };
+// Stores the screen offset (x, y) in the config save data.
 /*TARGET 002429c0*/
 void config_set_screen_offset(s32 a, s32 b) asm("config_set_screen_offset");
 void config_set_screen_offset(s32 a, s32 b) {
@@ -380,6 +387,7 @@ void config_set_screen_offset(s32 a, s32 b) {
 // 00242a00 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242a00
 u32 getSaveRam() asm("_Z10getSaveRamv");
+// Returns 1 when the vibration option is on (bit 0 of the config flags).
 /*TARGET 00242a00*/
 u32 Config::isVibration() {
     u32 saveRam = getSaveRam();
@@ -424,6 +432,7 @@ namespace n00242a90 {
 struct Bits { u32 b0 : 1; u32 m : 2; u32 rest : 29; };
 struct Blk { u32 _0; Bits f; };
 u8* func_001058e8(void) asm("func_001058e8");
+// Stores the sound mode option (stereo, mono or other) in the config save data.
 /*TARGET 00242a90*/
 void config_set_sound_mode(s32 a) asm("config_set_sound_mode");
 void config_set_sound_mode(s32 a) {
@@ -437,6 +446,7 @@ void config_set_sound_mode(s32 a) {
 // 00242ae8 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242ae8
 u32 getSaveRam() asm("_Z10getSaveRamv");
+// Returns 1 when the navigation option is on (bit 3 of the config flags).
 /*TARGET 00242ae8*/
 u32 Config::isNaviOn() {
     u32 saveRam = getSaveRam();
@@ -478,6 +488,7 @@ u32 Config::isCameraAuto() {
 namespace n00242b88 {
 // --- 00242b88
 extern u8* func_001058e8(void) asm("func_001058e8");
+// Stores the automatic camera option (bit 4 of the config flags, set when off).
 /*TARGET 00242b88*/
 void Tz__Config__SetCameraAuto(u8 a) asm("Tz__Config__SetCameraAuto");
 void Tz__Config__SetCameraAuto(u8 a) {
@@ -490,6 +501,7 @@ void Tz__Config__SetCameraAuto(u8 a) {
 // 00242bd0 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242bd0
 u32 getSaveRam() asm("_Z10getSaveRamv");
+// Returns 1 when the right stick camera option is on (bit 5 of the config flags clear).
 /*TARGET 00242bd0*/
 u32 Config::isRightStickCamera() {
     u32 saveRam = getSaveRam();
@@ -508,6 +520,7 @@ s32 func_00242bd0(void) asm("func_00242bd0");
 s32 func_00242b58(void) asm("func_00242b58");
 void Tz__Config__SetCameraAuto(u32) asm("Tz__Config__SetCameraAuto");
 struct F242 { u32 lo : 5; u32 b5 : 1; u32 rest : 26; };
+// Stores the right stick camera option and turns the automatic camera on when both manual camera options are off.
 /*TARGET 00242c00*/
 void Tz__Config__SetRightStickCamera(u8 a) asm("Tz__Config__SetRightStickCamera");
 void Tz__Config__SetRightStickCamera(u8 a) {
@@ -625,6 +638,7 @@ u32 Tz__Config__GetSummonEffect(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00242df0 {
 // Sets a 2-bit mode field (bits 9-10).
 u8* func_001058e8(void) asm("func_001058e8");
+// Stores the summon effect option (off, on or partial) into bits 9-10 of the config flags.
 /*TARGET 00242df0*/
 void Tz__Config__SetSummonEffect(s32 m) asm("Tz__Config__SetSummonEffect");
 void Tz__Config__SetSummonEffect(s32 m) {
@@ -656,6 +670,7 @@ void func_00242e80(bool b) { u32 t = b != 0; config_flags = (config_flags & ~2) 
 // 00242ea8 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242ea8
 extern u32 config_flags asm("config_flags");
+// Returns 1 when the event viewer option bit is set.
 /*TARGET 00242ea8*/
 u32 Config::isEventViewer() {
     u32 v = config_flags;
@@ -674,6 +689,7 @@ void func_00242ec0(bool b) { u32 t = b != 0; config_flags = (config_flags & ~4) 
 // 00242ee8 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242ee8
 extern u32 config_flags asm("config_flags");
+// Returns 1 when the "all chapters" option bit is set.
 /*TARGET 00242ee8*/
 u32 Config::isChapterAll() {
     u32 v = config_flags;
@@ -856,6 +872,7 @@ u32 func_0023f900(...) asm("func_0023f900");
 extern u32 region_data_language asm("region_data_language");
 extern u8 D_00371830 asm("D_00371830");
 extern u8 lead_data_layfile asm("lead_data_layfile");
+// Builds the language file name for a submenu lead data file and loads it.
 /*TARGET 002430d8*/
 void SubMenu::SetLeadData(const char* a0) {
     u8 spbuf[128];
@@ -869,6 +886,7 @@ void SubMenu::SetLeadData(const char* a0) {
 // 00243130 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00243130 {
 u32 func_00170950(...) asm("func_00170950");
+// Frees a cache buffer when it is set.
 /*TARGET 00243130*/
 void cache_buff_free_if_nonnull(u32 a0) asm("_Z26cache_buff_free_if_nonnullj");
 void cache_buff_free_if_nonnull(u32 a0) {
@@ -884,6 +902,7 @@ namespace n00243150 {
 // Last table entry whose id matches (table ends with a negative id).
 struct E243 { s16 id; s16 pad; u32 a, b; };
 extern E243 submenu_table[] asm("submenu_table");
+// Finds the camp submenu table entry with the given id; returns 0 when none matches.
 /*TARGET 00243150*/
 E243* submenu_find_entry_by_id(s32 id) asm("submenu_find_entry_by_id");
 E243* submenu_find_entry_by_id(s32 id) {
@@ -1820,6 +1839,7 @@ extern u32 heft_top_sel asm("heft_top_sel");
 void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
+// Pushes the menu cursor position onto the save stack.
 /*TARGET 00244988*/
 void heft_push_cursor() asm("_Z16heft_push_cursorv");
 void heft_push_cursor() {
@@ -1852,6 +1872,7 @@ void heft_pop_cursor() {
 namespace n00244a10 {
 u8* func_001d56c8(u32) asm("func_001d56c8");
 s32 func_00276c18(void) asm("func_00276c18");
+// Returns 1 when minigame 8 is cleared (score 2 or more) or a story flag is set.
 /*TARGET 00244a10*/
 s32 heft_is_cleared(void) asm("heft_is_cleared");
 s32 heft_is_cleared(void) {
@@ -2924,6 +2945,7 @@ extern u32 heco_top_sel asm("heco_top_sel");
 void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
+// Pushes the menu cursor position onto the save stack.
 /*TARGET 002467b8*/
 void queue_push_word() asm("_Z15queue_push_wordv");
 void queue_push_word() {  // queue_push_word
@@ -2955,6 +2977,7 @@ void heco_pop_cursor_pos() {
 // 00246840 (was src/tozawa/sub_menu.cpp)
 namespace Tz { // method 00246840
 u32 func_002431c0(...) asm("func_002431c0");
+// Returns 1 when the submenu call signal is 0x16.
 /*TARGET 00246840*/
 u32 SubMenu::GetCallSignal() {
     u32 result = func_002431c0();
@@ -2989,6 +3012,7 @@ namespace n002468a0 {
 extern u8  D_00371ad8 asm("D_00371ad8");
 extern u8  D_00371af0 asm("D_00371af0");
 u32 func_00246840(...) asm("func_00246840");
+// Returns the item info record (6 bytes each) from one of two tables, chosen by a check on the item.
 /*TARGET 002468a0*/
 u32 heco_get_item_info(u32 a0) asm("_Z18heco_get_item_infoj");
 u32 heco_get_item_info(u32 a0) {

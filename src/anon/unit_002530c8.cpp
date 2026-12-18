@@ -272,6 +272,7 @@ s16* campmenu_find_entry(s32) asm("campmenu_find_entry");
 void menu_set_request_id(s32) asm("menu_set_request_id");
 void MENU__startPauseTask(void) asm("MENU__startPauseTask");
 void CampMenu_StartBasic(s32) asm("_ZN2Tz8CampMenu10StartBasicEi");
+// Opens the basic pause menu: sets the menu id and request and starts the pause task.
 /*TARGET 00253538*/
 void CampMenu_StartBasic(s32) asm("_ZN2Tz8CampMenu10StartBasicEi");
 void CampMenu_StartBasic(s32) {

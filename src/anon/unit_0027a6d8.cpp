@@ -208,6 +208,7 @@ void cmability_set_list_sequence(void) {
 namespace Tz { // method 0027aa78
 struct SaveRamV { u8 p0[12]; u8 f_c; };
 u32 getSaveRam() asm("_Z10getSaveRamv");
+// Returns 1 when the current world is world 10 (Pride Lands).
 /*TARGET 0027aa78*/
 u32 CmAbility_isWorldLK() asm("_Z13func_0027aa78v");
 u32 CmAbility_isWorldLK() {
@@ -1088,6 +1089,7 @@ namespace n0027bf20 {
 struct Ent8 { u8 _0[2]; s8 flag; u8 _3[2]; s8 lim; u8 _6[2]; };
 struct Hdr8 { s16 _0; s16 a; s16 b; u8 _6[6]; Ent8 e[1]; };
 extern Hdr8* cm_ability_work asm("cm_ability_work");
+// Returns 1 when a party ability can be turned on: already on, or enough ability points remain.
 /*TARGET 0027bf20*/
 s32 ability_entry_selectable(s32 i) asm("ability_entry_selectable");
 s32 ability_entry_selectable(s32 i) {
@@ -1263,6 +1265,7 @@ void Tz__CmAbility__AdjustInitCurPos(void) {
 // 0027c3b8 (was src/tozawa/cmenu_ability.cpp)
 namespace Tz { // method 0027c3b8
 u32 cmability_get_item_entry(u32) asm("cmability_get_item_entry");
+// Returns 1 when the camp ability entry's flag byte is 1.
 /*TARGET 0027c3b8*/
 u32 CmAbility_GetItemTbl(s32 index) asm("_Z13func_0027c3b8i");
 u32 CmAbility_GetItemTbl(s32 index) {
@@ -1361,6 +1364,7 @@ u32 cmconfig_fade_out_in_mode36(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 namespace Tz { // method 0027c570
 u32 cmconfig_leave_list(...) asm("cmconfig_leave_list");
 u32 func_00287bc0(...) asm("func_00287bc0");
+// Leaves the camp tutorial list when that page is the current mode.
 /*TARGET 0027c570*/
 u32 CmTutorial_LeaveAll() asm("_Z13func_0027c570v");
 u32 CmTutorial_LeaveAll() {

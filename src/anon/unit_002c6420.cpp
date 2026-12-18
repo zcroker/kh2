@@ -368,6 +368,7 @@ extern V4w284 D_01e2bdd0 asm("D_01e2bdd0");
 extern V4w284 D_01e2bde0 asm("D_01e2bde0");
 extern V4w284 D_01e2bdf0 asm("D_01e2bdf0");
 extern V4w284 D_01e2be00 asm("D_01e2be00");
+// World map camera static init: sets the default camera target and eye positions.
 void worldmap__Camera__static_init_body(u32, u32, u32, u32) asm("_Z34worldmap__Camera__static_init_bodyjjjj");
 void worldmap__Camera__static_init_body(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) { f32 z = 0.0f; set4w284(&D_01e2bdc0, z, -500.0f, z, 1.0f); }

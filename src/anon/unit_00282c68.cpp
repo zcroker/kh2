@@ -263,6 +263,7 @@ void cm_tutorial_destroy(void) {
 namespace n00283180 {
 void cmtutorial_fade_out_list(...) asm("cmtutorial_fade_out_list");
 u32 func_00287bc0(...) asm("func_00287bc0");
+// Fades out the camp tutorial list when that page is the current mode.
 /*TARGET 00283180*/
 void cmtutorial_fade_out_in_mode37() asm("_Z29cmtutorial_fade_out_in_mode37v");
 void cmtutorial_fade_out_in_mode37() {
@@ -276,6 +277,7 @@ void cmtutorial_fade_out_in_mode37() {
 namespace n002831b0 {
 void cmtutorial_leave_list(...) asm("cmtutorial_leave_list");
 u32 func_00287bc0(...) asm("func_00287bc0");
+// Leaves the camp tutorial list when that page is the current mode.
 /*TARGET 002831b0*/
 void Tz__CmTutorial__FadeOutAll() asm("_Z26Tz__CmTutorial__FadeOutAllv");
 void Tz__CmTutorial__FadeOutAll() {
@@ -294,6 +296,7 @@ extern s32* D_0035f2b4 asm("D_0035f2b4");
 void Tz__CmTutorial__GetDrawList(void*) asm("Tz__CmTutorial__GetDrawList");
 void Tz__CmTutorial__Setup(void) asm("Tz__CmTutorial__Setup");
 void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
+// Starts the camp menu tutorial page: stores the page id, gets the draw list, then sets up and builds the list.
 /*TARGET 002831e0*/
 void cmtutorial_start(void* a, s32 b) asm("cmtutorial_start");
 void cmtutorial_start(void* a, s32 b) {
@@ -448,6 +451,7 @@ void func_00139510(void*) asm("func_00139510");
 void Tz__CmTutorial__LeaveList(s32) asm("Tz__CmTutorial__LeaveList");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 extern u8* cm_tutorial_work asm("cm_tutorial_work");
+// Removes the camp tutorial list sprite when it is registered and leaves the list.
 /*TARGET 002835d8*/
 void cmtutorial_leave_list(void) asm("cmtutorial_leave_list");
 void cmtutorial_leave_list(void) {
@@ -468,6 +472,7 @@ extern u8* cm_tutorial_work asm("cm_tutorial_work");
 struct NoTail {
     ~NoTail() {}
 };
+// Probably brings back the tutorial page parts that are no longer shown, unless the list is still registered.
 /*TARGET 00283618*/
 void func_00283618(void) asm("func_00283618");
 void func_00283618(void) {
@@ -503,6 +508,7 @@ s32 cmtutorial_is_loop(void) {
 
 // 00283730 (was src/anon/auto80_199_queue.cpp)
 namespace n00283730 {
+// Steps the four animations of the selection history (tutorial) page.
 /*TARGET 00283730*/
 void Tz__SelHist__Loop(void) asm("_Z17Tz__SelHist__Loopv");
 void Tz__SelHist__Loop(void) {
@@ -561,6 +567,7 @@ void Tz__CmTutorial__CreateGra(void)
 
 // 00283900 (was src/anon/auto80_199_queue.cpp)
 namespace n00283900 {
+// Fades out the three parts of the camp tutorial page when the flag is set.
 /*TARGET 00283900*/
 void cmtutorial_fade_out_page(u32 a0) asm("_Z24cmtutorial_fade_out_pagej");
 void cmtutorial_fade_out_page(u32 a0) {

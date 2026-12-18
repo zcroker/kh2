@@ -478,6 +478,7 @@ void func_00253ba8(void) asm("func_00253ba8");
 s32 func_0026d818(void) asm("func_0026d818");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Opens the pause top menu in mode 20 or 21, depending on a menu check.
 void func_00254508(void) asm("func_00254508");
 void func_00254508(void) {
     func_00253ba8();
@@ -1903,6 +1904,7 @@ namespace Tz { namespace n00256e30 { // method (was CmTop::LoopPadHelp)
 // record884_type_index
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 void func_0028da70(...) asm("func_0028da70");
+// Steps the pause top page pad help sprite animation when it is registered.
 /*TARGET 00256e30*/
 void CmTop_LoopPadHelp() asm("_ZN2Tz5CmTop11LoopPadHelpEv");
 void CmTop_LoopPadHelp() {
@@ -1928,6 +1930,7 @@ void CmTop_FadeOutPadHelp() {
 namespace Tz { namespace n00256ea8 { // method (was CmTop::LeavePadHelp)
 // record884_type_index
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Removes the pause top page pad help sprite when it is registered.
 /*TARGET 00256ea8*/
 void CmTop_LeavePadHelp() asm("_ZN2Tz5CmTop12LeavePadHelpEv");
 void CmTop_LeavePadHelp() {
@@ -1962,6 +1965,7 @@ extern void* camp_menu_sub_sel asm("camp_menu_sub_sel");
 extern void* camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 s32 func_002892f8(void*) asm("func_002892f8");
 void select_clear_items(void*) asm("select_clear_items");
+// Clears the items of the three pause top select lists when they have items and are not busy.
 /*TARGET 00256f18*/
 void cmtop_clear_select_items(void) asm("cmtop_clear_select_items");
 void cmtop_clear_select_items(void)
@@ -2384,6 +2388,7 @@ extern u32 cm_top_seq asm("cm_top_seq");
 extern u32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 u32 func_0028acc8(u32) asm("func_0028acc8");
 u32 IsWarningEnabled(...) asm("_ZN2Tz5CmTop16IsWarningEnabledEz");
+// Returns 1 while the pause top warning sprite or its confirm cursor is active.
 /*TARGET 002576d0*/
 u32 IsWarningEnabled(...) asm("_ZN2Tz5CmTop16IsWarningEnabledEz");
 u32 IsWarningEnabled(...) {
@@ -2597,6 +2602,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 extern u8* cm_top_list_buffer asm("cm_top_list_buffer");
 void Tz__CmTop__LeaveListSubWin(void*) asm("_Z26Tz__CmTop__LeaveListSubWinPv");
+// Removes the pause top page sub window sprites that are registered.
 /*TARGET 00257be0*/
 void Tz__CmTop__LeaveListSubWin(void*) asm("_Z26Tz__CmTop__LeaveListSubWinPv");
 void Tz__CmTop__LeaveListSubWin(void*) {
@@ -2862,6 +2868,7 @@ void func_00258120(u32 a0, u32 a1) {
 // 00258158 (was src/anon/batch_w18.cpp)
 namespace n00258158 {
 u8 dk__Sprite__dtor_2(void*) asm("dk__Sprite__dtor_2");
+// Destroys the three sprites of a party entry.
 /*TARGET 00258158*/
 u8 party_exit_three_parts(u8* p) asm("party_exit_three_parts");
 u8 party_exit_three_parts(u8* p) {

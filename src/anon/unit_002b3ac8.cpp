@@ -317,6 +317,7 @@ public:
     virtual ~W90Res();
 };
 struct W90Owner { W90Res* a; W90Part* parts; W90Res* c; };
+// Help message destructor: deletes its three parts.
 /*TARGET 002b3fb0*/
 void Tz__SmHelpMsg__dtor(W90Owner* self) asm("Tz__SmHelpMsg__dtor");
 void Tz__SmHelpMsg__dtor(W90Owner* self)
@@ -941,6 +942,7 @@ extern u8 cm_sl_warning_win_wait asm("cm_sl_warning_win_wait");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 typedef void (*Fn2b4f50)(u8*);
+// Removes the save/load warning window and its confirm cursor.
 /*TARGET 002b4f50*/
 void Tz__CmSLBase__LeaveWarningWin(void) asm("Tz__CmSLBase__LeaveWarningWin");
 void Tz__CmSLBase__LeaveWarningWin(void) {
@@ -1014,6 +1016,7 @@ extern u32 cm_sl_confirm_sel asm("cm_sl_confirm_sel");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 extern u8* cm_sl_seq_num_tbl asm("cm_sl_seq_num_tbl");
 void func_0028ab20(u32) asm("func_0028ab20");
+// Steps the save/load warning window animation and its confirm cursor.
 /*TARGET 002b5078*/
 void Tz__CmSLBase__LoopWarningWin(void) asm("Tz__CmSLBase__LoopWarningWin");
 void Tz__CmSLBase__LoopWarningWin(void) {
@@ -1548,6 +1551,7 @@ void CmSLBase_GetCurrentListItem(void)
 namespace n002b5af0 {
 u32 func_002b5a50() asm("func_002b5a50");
 u32 func_002b5768() asm("func_002b5768");
+// Removes the camp save/load list items and their sprites.
 /*TARGET 002b5af0*/
 void CmSLBase_LeaveListItem() asm("_ZN2Tz8CmSLBase13LeaveListItemEv");
 void CmSLBase_LeaveListItem() {

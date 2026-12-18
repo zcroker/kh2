@@ -113,6 +113,7 @@ namespace n002ece98 {
 // 0x002db858: definition moved into src/anon/unit_002da040.cpp
 
 void func_00195858(u8*, s32) asm("func_00195858");
+// Peter Pan limit start: changes motion, clears its velocity and resets its height to the base height.
 /*TARGET 002ece98*/
 void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o) asm("Ts__ACTION_LIMIT_PETERPAN__start");
 void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o) {
@@ -195,6 +196,7 @@ W1831QC Ts__ACTION_LIMIT_PETERPAN__calc_movement(void* self, W1831Body* o) {
 namespace n002ed020 {
 struct GP20 { f32 f0, f4, f8; };
 extern GP20 D_00363630 asm("D_00363630");
+// Copies an action object's move settings from the default settings.
 void gap_002ed020(void* self, u8* o) asm("gap_002ed020");
 void gap_002ed020(void* self, u8* o) {
     ((ActObj2ecdb0*)o)->field_110 = D_00363630.f0;
@@ -205,6 +207,7 @@ void gap_002ed020(void* self, u8* o) {
 
 // 002ed048 (was gap)
 namespace n002ed048 {
+// Copies an action object's move settings from its parameter block.
 void gap_002ed048(void* self, u8* o) asm("gap_002ed048");
 void gap_002ed048(void* self, u8* o) {
     f32* v = ((ActObj2ecdb0*)o)->field_12c;
@@ -358,6 +361,7 @@ namespace n002ed300 {
 void YS__MASSOBJ__MASSOBJ_base(void*, void*, s32, s32, s32, s32, void*) asm("YS__MASSOBJ__MASSOBJ_base");
 extern void* ts_trinity_shot_obj_vtable[] asm("ts_trinity_shot_obj_vtable");
 extern void* D_00363748 asm("D_00363748");
+// Trinity shot object constructor: builds the base mass object, sets its vtable and stores it as the current one.
 /*TARGET 002ed300*/
 void Ts__TRINITY_SHOT_OBJ__ctor_2(void** p, void* a, void* b) asm("Ts__TRINITY_SHOT_OBJ__ctor_2");
 void Ts__TRINITY_SHOT_OBJ__ctor_2(void** p, void* a, void* b) {
@@ -451,6 +455,7 @@ static inline void cpq(void* d, const void* s) {
 
 extern u32 D_00363748 asm("D_00363748");
 u8* Ts__TRINITY_SHOT_OBJ__start(u32, u32, u32, Vec4*, Vec4*) asm("Ts__TRINITY_SHOT_OBJ__start");
+// Starts a Trinity shot object with copies of the given position and direction; returns its body or 0.
 /*TARGET 002ed4b8*/
 u8* Ts__TRINITY_SHOT_OBJ__Start(u32 a0, u32 a1, Vec4* a2, Vec4* a3) asm("Ts__TRINITY_SHOT_OBJ__Start");
 u8* Ts__TRINITY_SHOT_OBJ__Start(u32 a0, u32 a1, Vec4* a2, Vec4* a3) {
@@ -494,6 +499,7 @@ namespace n002ed558 {
 void obj_init_from_src(void*, u32, u32, u32) asm("obj_init_from_src");
 // obj_init_from_src
 void func_00190128(void*) asm("func_00190128");
+// Trinity shot effect setup: initialises the effect from its source object, stores an argument and resets its timer.
 /*TARGET 002ed558*/
 void Ts__TRINITY_SHOT_EFFECT__setup_2(u8* p, u8* q, u32 a2, u32 a3, u32 a4) asm("Ts__TRINITY_SHOT_EFFECT__setup_2");
 void Ts__TRINITY_SHOT_EFFECT__setup_2(u8* p, u8* q, u32 a2, u32 a3, u32 a4) {
@@ -760,6 +766,7 @@ void Ts__SKATEBOARDSCORE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ts__SKAT
 // 0x002d8898: definition moved into src/anon/unit_002d6f70.cpp
 
 extern u32 D_003637d0_a asm("D_003637d0");
+// Skateboard score constructor: clears its value and stores it as the current one.
 void Ts__SKATEBOARDSCORE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     ((Obj2eda10*)r4)->field_0 = 0u;
@@ -800,6 +807,7 @@ void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) asm("_Z25timer_countd
 // Count the timer down by one; fire event 151 when it runs out.
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
+// Counts a timer down by the frame time and sends signal 151 when it runs out.
 /*TARGET 002eda40*/
 void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) asm("_Z25timer_countdown_signal151jjjj");
 void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) {
@@ -814,6 +822,7 @@ void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) {
 // 002eda90 (was src/anon/batch_w44.cpp)
 namespace n002eda90 {
 void YS__SIGNAL__Call(s32) asm("YS__SIGNAL__Call");
+// Skateboard score: sends signal 140 and raises the score multiplier to the given value, at least 1.
 /*TARGET 002eda90*/
 void Ts__SKATEBOARDSCORE__add_count(f32* p, f32 f) asm("Ts__SKATEBOARDSCORE__add_count");
 void Ts__SKATEBOARDSCORE__add_count(f32* p, f32 f) {
@@ -926,6 +935,7 @@ namespace n002edca0 {
 u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 u32 func_001c0cd8(u32) asm("func_001c0cd8");
 void func_001c1020(u32, u32) asm("func_001c1020");
+// Replaces the attachment on every attached object whose key matches.
 /*TARGET 002edca0*/
 void Ts__OBJATTACH__Replace(u32 key, u32 arg) asm("Ts__OBJATTACH__Replace");
 void Ts__OBJATTACH__Replace(u32 key, u32 arg) {
@@ -1324,6 +1334,7 @@ extern u8 menu_window_list[] asm("menu_window_list");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 void list_unlink_off32(void*, void*) asm("list_unlink_off32");
+// Menu window destructor: unlinks it from the window list and falls back to the base widget vtable.
 void gap_002ee400(void** p) asm("gap_002ee400");
 void gap_002ee400(void** p) {
     *(u32*)p = (u32)menu_window_vtable;

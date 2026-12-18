@@ -400,6 +400,7 @@ namespace n00269378 {
 void Tz__CmTop__SetupWarningWin(u32, u32) asm("Tz__CmTop__SetupWarningWin");
 void Tz__CmTop__SetupWarningConfirm(u32) asm("Tz__CmTop__SetupWarningConfirm");
 void func_00287cc0(u32) asm("func_00287cc0");
+// Shows the equip "ability" warning window without a confirm prompt.
 /*TARGET 00269378*/
 void Tz__CmEquip__SetupAbilityWarning(void) asm("Tz__CmEquip__SetupAbilityWarning");
 void Tz__CmEquip__SetupAbilityWarning(void) {

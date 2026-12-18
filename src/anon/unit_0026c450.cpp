@@ -259,6 +259,7 @@ namespace Tz { // method 0026c9c8
 extern "C" void Tz__CmParty__Setup(void) asm("Tz__CmParty__Setup");
 void func_00257708(u32) asm("func_00257708");
 void cmparty_setup_member_change_confirm(void) asm("cmparty_setup_member_change_confirm");
+// Builds the party page: sets it up and makes the member change confirm window.
 /*TARGET 0026c9c8*/
 void Tz_CmParty_CreateInfo() asm("_ZN2Tz7CmParty10CreateInfoEv");
 void Tz_CmParty_CreateInfo() {
@@ -957,6 +958,7 @@ void func_00287bd0(s32, s32) asm("func_00287bd0");
 u32* func_00103eb0(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(void), s32) asm("TASK_MANAGER__create_thread");
 void func_0026dd40(void) asm("func_0026dd40");
+// Starts the party selector: initialises it, sets mode 0 and creates its thread.
 /*TARGET 0026dcb8*/
 void Tz__Selector__SelInit(void) asm("Tz__Selector__SelInit");
 void Tz__Selector__SelInit(void) {
@@ -1675,6 +1677,7 @@ u32 func_00287bc0() asm("func_00287bc0");
 void cmcustom_leave_top_list() asm("cmcustom_leave_top_list");
 void cmcustom_leave_list_all() asm("cmcustom_leave_list_all");
 void func_00256ea8() asm("func_00256ea8");
+// Leaves the Customize menu: removes the top list and the member lists, only when a Customize page is open.
 /*TARGET 0026ee30*/
 void Tz_CmCustom_LeaveAll() asm("_ZN2Tz8CmCustom8LeaveAllEv");
 void Tz_CmCustom_LeaveAll() {

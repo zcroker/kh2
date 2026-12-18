@@ -181,6 +181,7 @@ void worldmap__CloseUpCamera__CloseUpCamera(ObjE* self, s32* a1, VecE* a2, f32 f
 namespace n002cb070 {
 struct NoTail { ~NoTail() {} };
 s32 worldmap__Camera__update(u8*) asm("worldmap__Camera__update");
+// World map close up camera update: copies its target value then runs the base camera update.
 void func_002cb070(u8* p) asm("func_002cb070");
 void func_002cb070(u8* p) {
     NoTail nt;
@@ -213,6 +214,7 @@ extern u8 worldmap_close_up_camera_instance asm("worldmap_close_up_camera_instan
 extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 
 
+// World map close up camera deleting destructor: forgets the instance, sets the base vtable and frees it.
 u32 worldmap__CloseUpCamera__dtor_delete(u32 self, u32 a1, u32 a2, u32 a3) asm("worldmap__CloseUpCamera__dtor_delete");
 u32 worldmap__CloseUpCamera__dtor_delete(u32 self, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)((u32)&worldmap_close_up_camera_instance)) = (u32)(0x00000000u);

@@ -329,6 +329,7 @@ extern s8* jm_ansem_work asm("jm_ansem_work");
 s32 obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 // obj4_entry_by_index
 s32 func_002943e8(s32) asm("func_002943e8");
+// Counts the Ansem Report entries that are unlocked.
 /*TARGET 002a00f0*/
 s32 Tz__JmAnsem__GetEnableCnt(void) asm("Tz__JmAnsem__GetEnableCnt");
 s32 Tz__JmAnsem__GetEnableCnt(void) {

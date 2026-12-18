@@ -38,12 +38,14 @@ u32 YS__LANDING__ReadRequest(void) {
     return func_00170518(D_00363c20, 950, 0);
 }
 
+// Loads the landing bar archive and finds its landing point list.
 void YS__LANDING__Init(void) {
     u32 v = func_001708f8(D_00363c20, -1);
     D_01e2c0d0 = v;
     ys_landing_list = ((BarEntry*)bar_find_nth(v, 2, 0))->data;
 }
 
+// Frees the landing bar archive.
 void func_002f1850(void) {
     if (D_01e2c0d0) {
         func_00170950(D_01e2c0d0);
@@ -59,6 +61,7 @@ u32 YS__LANDING__GetSqd(void) {
     return ((BarEntry*)bar_find_nth(D_01e2c0d0, 25, 0))->data;
 }
 
+// Returns the data of entry n in the landing bar archive, or 0 when not found.
 u32 func_002f18c8(u8* a0) {
     u8* e = bar_find_nth(D_01e2c0d0, 24, a0[3]);
     u32 r = 0;
@@ -76,6 +79,7 @@ void ryj_effect_slot_clear_if_dead(u32* slot) {
     if (*slot && !ryj_EFFECT_is_alive(*slot)) func_002f1990(slot);
 }
 
+// Frees the effect held in a slot and clears the slot.
 void func_002f1990(u32* slot) {
     if (*slot) {
         func_001dc920(*slot);
@@ -83,6 +87,7 @@ void func_002f1990(u32* slot) {
     }
 }
 
+// Kills a looping singleton effect held in a slot and clears the slot.
 void YS__SINGLETON_EFFECT__loop_end_kill(u32* slot) {
     if (*slot) {
         func_001dc840(*slot);
@@ -90,6 +95,7 @@ void YS__SINGLETON_EFFECT__loop_end_kill(u32* slot) {
     }
 }
 
+// Stops the effect held in a slot and clears the slot.
 void func_002f1a00(u32* slot) {
     if (*slot) {
         func_001dc978(*slot);

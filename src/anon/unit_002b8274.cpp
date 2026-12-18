@@ -111,6 +111,7 @@ namespace n002b84b8 {
 s32 sceSifCallRpc(void*, s32, s32, void*, s32, void*, s32, s32, s32) asm("sceSifCallRpc");
 extern u8 ssl_rpc_client[] asm("ssl_rpc_client");
 extern s32 ssl_rpc_buf asm("ssl_rpc_buf");
+// Calls sound driver RPC 4 until it succeeds and returns the first result word.
 /*TARGET 002b84b8*/
 s32 ssl_rpc_func4(void) asm("ssl_rpc_func4");
 s32 ssl_rpc_func4(void) {
@@ -183,6 +184,7 @@ namespace n002b871c {
 // ---- 002b871c
 struct Clip2b8 { s32 a, b, c, d, e, f, g; s32 xmax; s32 step; s32 ymax; s32 flag; };
 struct Ctx2b8 { u8 pad[0x48000]; Clip2b8 clip; };
+// Resets a voice stream's clip settings to full range with a step of 64.
 /*TARGET 002b871c*/
 void voice_stream_reset(Ctx2b8* p) asm("voice_stream_reset");
 void voice_stream_reset(Ctx2b8* p) {

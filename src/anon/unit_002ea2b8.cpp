@@ -15,6 +15,7 @@
 
 namespace n002ea2b8 {
 extern u32 D_00363410 asm("D_00363410");
+// Lock-on action constructor (second copy): sets its kind (385) and vtable.
 void func_002ea2b8(u32* p) asm("func_002ea2b8");
 void func_002ea2b8(u32* p) {
     p[1] = 1;
@@ -26,6 +27,7 @@ void func_002ea2b8(u32* p) {
 // 002ea2d8 (from src/anon/batch_w5.cpp)
 namespace n002ea2d8 {
 extern u32 D_00363410 asm("D_00363410");
+// Lock-on action constructor (TT ball blow): sets its kind (385) and vtable.
 void Ts__ACTION_TT_BALL_BLOW__ctor(u32* p) asm("Ts__ACTION_TT_BALL_BLOW__ctor");
 void Ts__ACTION_TT_BALL_BLOW__ctor(u32* p) {
     p[1] = 1;
@@ -36,12 +38,14 @@ void Ts__ACTION_TT_BALL_BLOW__ctor(u32* p) {
 
 namespace n002ea2f8 {
 extern u32 D_00363410 asm("D_00363410");
+// Lock-on action constructor (second copy): stores its argument, kind 257 and vtable.
 void func_002ea2f8(u32* p, u32 a) asm("func_002ea2f8");
 void func_002ea2f8(u32* p, u32 a) {
     p[1] = a;
     p[2] = 257;
     p[0] = (u32)&D_00363410;
 }
+// Lock-on action constructor: stores its argument, kind 257 and vtable.
 void func_002ea318(u32* p, u32 a) asm("func_002ea318");
 void func_002ea318(u32* p, u32 a) {
     p[1] = a;

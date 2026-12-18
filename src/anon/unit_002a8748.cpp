@@ -194,6 +194,7 @@ namespace n002a8a88 {
 void jmquest_rows_call_slot20(...) asm("jmquest_rows_call_slot20");
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
+// Leaves the Journal quest page and closes its sprites, when that page is the current mode.
 /*TARGET 002a8a88*/
 void Tz__JmQuest__LeaveAll() asm("_Z21Tz__JmQuest__LeaveAllv");
 void Tz__JmQuest__LeaveAll() {

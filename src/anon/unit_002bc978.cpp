@@ -33,6 +33,7 @@ extern u32 SR_003617dc asm("D_003617dc");
 
 // ---- 002bc978 from src/anon/tiny_leaf_more.cpp
 namespace n002bc978 {
+// Returns the sound bank data slot count, or 1 when it is 0.
 u32 se_bank_data_slot_count(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23se_bank_data_slot_countjjjj");
 u32 se_bank_data_slot_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
@@ -198,6 +199,7 @@ u32 se_bank_assign_slot_pair_key(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 namespace n002bcbf0 {
 s32 se_bank_data_get_id(s32) asm("se_bank_data_get_id");
 void find_entry12_set_field(void*, s32, s32) asm("find_entry12_set_field");
+// Gets the background sound bank slot for a bank id and swaps between slots 20 and 21 for next time.
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) asm("SE_BANK__getBackGroundBank");
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) {
     *t0 = se_bank_data_get_id(a1);
@@ -363,6 +365,7 @@ namespace n002bce40 {
 void SE_BANK__setFieldMode(u32, u32, u32, u32) asm("_Z21SE_BANK__setFieldModejjjj");
 void SE_BANK__setFieldMode(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21SE_BANK__setFieldModejjjj");
 struct Obj { u8 pad[324]; u32 x144; u8 pad148[336 - 328]; u8 b150; };
+// Turns field mode off on the sound effect bank.
 void SE_BANK__setFieldMode(u32 a0, u32 a1, u32 a2, u32 a3) {
     Obj* o = (Obj*)a0;
     o->x144 = 0;
@@ -604,6 +607,7 @@ loop:
 namespace n002bd188 {
 void ssl_clear_bank(s32, u32) asm("ssl_clear_bank");
 void func_002b6ab8(void) asm("func_002b6ab8");
+// Clears a sound bank slot in both sound banks.
 void se_bank_clear_slot(u32 a, u32 b) asm("se_bank_clear_slot");
 void se_bank_clear_slot(u32 a, u32 b) {
     ssl_clear_bank(2, b);
@@ -648,6 +652,7 @@ void sound_global_pair_clear(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002bd230 {
 extern s32 D_003617d8 asm("D_003617d8");
 extern s32 D_003617dc asm("D_003617dc");
+// Stores a pair of sound values and returns 1 when the first one did not change.
 u32 store_global_pair_bool(s32 a, s32 b) asm("store_global_pair_bool");
 u32 store_global_pair_bool(s32 a, s32 b) {
     u32 same = D_003617d8 == a;
@@ -678,6 +683,7 @@ void sprintf(char*, const char*, ...) asm("sprintf");
 void strlen(char*) asm("strlen");
 extern char bgm_music_path_buf[] asm("bgm_music_path_buf");
 extern char bgm_music_path_fmt[] asm("bgm_music_path_fmt");
+// Builds the music file name for an id in a shared buffer and returns it.
 char* SOUND__getBgmFileName(u32 a) asm("SOUND__getBgmFileName");
 char* SOUND__getBgmFileName(u32 a) {
     sprintf(bgm_music_path_buf, bgm_music_path_fmt, a);
@@ -695,6 +701,7 @@ u32 sprintf(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z7sprintfjjjjjjjj");
 u32 strlen(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z6strlenjjjjjjjj");
 extern u8 bgm_wave_path_fmt asm("bgm_wave_path_fmt");
 extern u8 D_01e2bbe0 asm("D_01e2bbe0");
+// Builds the music wave file name for an id in a shared buffer and returns it.
 u32 sound_get_bgm_wave_filename(u32 a0) asm("_Z27sound_get_bgm_wave_filenamej");
 u32 sound_get_bgm_wave_filename(u32 a0) {
     u32 result = (u32)&D_01e2bbe0;
@@ -771,6 +778,7 @@ u32 ssl_get_iop_buffer(void) asm("ssl_get_iop_buffer");
 extern u32 D_003617e0 asm("D_003617e0");
 extern u32 D_003617e4 asm("D_003617e4");
 extern u8 D_003617e8 asm("D_003617e8");
+// Sets up the IOP sound buffer address and marks it ready.
 void sound_iop_buffer_init(void) asm("sound_iop_buffer_init");
 void sound_iop_buffer_init(void) {
     D_003617e4 = 0;
@@ -926,6 +934,7 @@ extern u32 D_0032b91c asm("D_0032b91c");
 void voice_stream_reset(void) asm("voice_stream_reset");
 u32 func_00102788(u32, u32, u32, u32) asm("func_00102788");
 void sound_stream_task(void) asm("sound_stream_task");
+// Starts the sound stream: stores its buffer, resets the voice stream and starts the stream thread.
 void sound_stream_init(u32 a) asm("sound_stream_init");
 void sound_stream_init(u32 a) {
     D_003617f8 = 0;
@@ -961,6 +970,7 @@ namespace n002bd838 {
 extern u32 D_003617ec asm("D_003617ec");
 extern u8  D_003617f8 asm("D_003617f8");
 void voice_stream_update(...) asm("voice_stream_update");
+// Finishes a sound stream read: updates the voice stream and clears the reading flag.
 void sound_stream_read_done() asm("_Z22sound_stream_read_donev");
 void sound_stream_read_done() {
     u32 t = D_003617ec;

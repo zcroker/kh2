@@ -439,6 +439,7 @@ namespace n002daa00 {
 struct O2da { u8 pad[0xbf4]; s32 p; };
 s32 YS__OBJ__get_pos(s32) asm("YS__OBJ__get_pos");
 void sound_create_se_at_pos(s32, s32) asm("sound_create_se_at_pos");
+// Plays a minigame sound effect at the position of the player's pot object, when it exists.
 /*TARGET 002daa00*/
 void Ti__MGHachimitsuPlayer__player_pod_se(O2da* o, u32 a) asm("Ti__MGHachimitsuPlayer__player_pod_se");
 void Ti__MGHachimitsuPlayer__player_pod_se(O2da* o, u32 a)
@@ -755,6 +756,7 @@ void func_00105110(void*) asm("func_00105110");
 // --- 002dad40
 extern u32 ti_mg_hachimitsu_gopher_vtable asm("ti_mg_hachimitsu_gopher_vtable");
 void Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
+// Gopher object deleting destructor: runs the base destructor and frees the memory.
 /*TARGET 002dad40*/
 void Ti__MGHachimitsuGopher__dtor_delete(void** p) asm("Ti__MGHachimitsuGopher__dtor_delete");
 void Ti__MGHachimitsuGopher__dtor_delete(void** p) {
@@ -1174,6 +1176,7 @@ void func_00105110(void*) asm("func_00105110");
 
 extern u32 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
 void Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
+// Snowball object deleting destructor: runs the base destructor and frees the memory.
 /*TARGET 002db580*/
 void Ti__MGHachimitsuYukidama__dtor_delete(void** p) asm("Ti__MGHachimitsuYukidama__dtor_delete");
 void Ti__MGHachimitsuYukidama__dtor_delete(void** p) {
@@ -1203,6 +1206,7 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Initialises a minigame object, stops its movement and sets its flags 0 and 1.
 void func_002db5b8(u8* p) asm("func_002db5b8");
 void func_002db5b8(u8* p) {
     func_002d00a0(p);
@@ -1313,6 +1317,7 @@ void func_00105110(void*) asm("func_00105110");
 
 extern u32 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
 void Ti__MGHachimitsuYukidama__dtor_2(void*) asm("Ti__MGHachimitsuYukidama__dtor_2");
+// Honey pot object deleting destructor: runs the snowball base destructor and frees the memory.
 /*TARGET 002db730*/
 void Ti__MGHachimitsuPod__dtor_delete(void** p) asm("Ti__MGHachimitsuPod__dtor_delete");
 void Ti__MGHachimitsuPod__dtor_delete(void** p) {
@@ -1400,6 +1405,7 @@ void obj_init_field1416_bit800(u8*, u32, s32, u32) asm("obj_init_field1416_bit80
 // obj_init_field1416_bit800
 u8 Ti__IntervalVoice__IntervalVoice(u8*) asm("Ti__IntervalVoice__IntervalVoice");
 extern void* ti_mg_hachimitsu_po_vtable[] asm("ti_mg_hachimitsu_po_vtable");
+// Pooh honey minigame object constructor: builds the base object, sets its vtable and starts its interval voice.
 /*TARGET 002db858*/
 s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b) asm("Ti__MGHachimitsuPo__MGHachimitsuPo");
 s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b) {
@@ -1435,6 +1441,7 @@ void to_2e7458(void*) asm("to_2e7458");
 extern u32 ti_mg_hachimitsu_po_vtable asm("ti_mg_hachimitsu_po_vtable");
 // Destructor-shaped: base teardown runs last as a cleanup (no tail call).
 struct BaseDtor { void** self; ~BaseDtor() { Ti__MGObj__dtor_2(self); } };
+// Pooh honey minigame object destructor: sets its vtable and frees its voice.
 /*TARGET 002db8e8*/
 void Ti__MGHachimitsuPo__dtor(void** p) asm("Ti__MGHachimitsuPo__dtor");
 void Ti__MGHachimitsuPo__dtor(void** p) {
@@ -1453,6 +1460,7 @@ extern void* ti_mg_hachimitsu_po_vtable[] asm("ti_mg_hachimitsu_po_vtable");
 void to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
 void Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
+// Pooh honey minigame object deleting destructor: frees its voice, runs the base destructor and frees the memory.
 /*TARGET 002db928*/
 void Ti__MGHachimitsuPo__dtor_delete(u8* p) asm("Ti__MGHachimitsuPo__dtor_delete");
 void Ti__MGHachimitsuPo__dtor_delete(u8* p) {
@@ -2060,6 +2068,7 @@ extern u32 ti_mg_jump_vtable asm("ti_mg_jump_vtable");
 void in_even_range(void*) asm("in_even_range");
 // in_even_range
 u8 Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
+// Pooh jump minigame destructor (second copy): sets its vtable, frees its cord and runs the base destructor.
 /*TARGET 002dc708*/
 u32 Ti__MGJump__dtor(void** p) asm("Ti__MGJump__dtor");
 u32 Ti__MGJump__dtor(void** p) {
@@ -2075,6 +2084,7 @@ extern u32 ti_mg_jump_vtable asm("ti_mg_jump_vtable");
 u8 in_even_range(void*) asm("in_even_range");
 // in_even_range
 u8 Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
+// Pooh jump minigame destructor: sets its vtable, frees its cord and runs the base destructor.
 /*TARGET 002dc748*/
 s32 Ti__MGJump__dtor_2(void** p) asm("Ti__MGJump__dtor_2");
 s32 Ti__MGJump__dtor_2(void** p) {
@@ -2093,6 +2103,7 @@ void in_even_range(void*) asm("in_even_range");
 // in_even_range
 void Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Pooh jump minigame deleting destructor: frees its cord, runs the base destructor and frees the memory.
 /*TARGET 002dc788*/
 void Ti__MGJump__dtor_delete(u8* p) asm("Ti__MGJump__dtor_delete");
 void Ti__MGJump__dtor_delete(u8* p) {
@@ -2587,6 +2598,7 @@ struct W1757Msg { s16 h[5]; };
 extern W1757Msg area_current asm("area_current");
 void idset_groups_init_all(void) asm("idset_groups_init_all");
 void AREA__MapJump(W1757Msg*, s32, s32, s32, s32) asm("AREA__MapJump");
+// Leaves the Pooh jump minigame by jumping back to the current map.
 /*TARGET 002dd140*/
 void mgjump_exit_map_jump(void) asm("mgjump_exit_map_jump");
 void mgjump_exit_map_jump(void) {
@@ -2764,6 +2776,7 @@ f32 func_002dd2d0(void) { return 0.0f; }
 // 002dd2d8 (was src/anon/batch_w41.cpp)
 namespace n002dd2d8 {
 f32 Ti__Cord__get_length(u8*) asm("Ti__Cord__get_length");
+// Returns the Pooh jump move range, plus and minus half the cord length.
 /*TARGET 002dd2d8*/
 void Ti__MGJump__get_move_range(u8* p, f32* a, f32* b) asm("Ti__MGJump__get_move_range");
 void Ti__MGJump__get_move_range(u8* p, f32* a, f32* b) {
@@ -2831,6 +2844,7 @@ struct DE { u8 _0[0x740]; SubE m740; u8 _758[0xaf0 - 0x758]; u8 maf0[4]; };
 bool fpv(u32, S24c) asm("dk__Aabbox__intersectInBox");
 s32 func_002cf270(u32, s32) asm("func_002cf270");
 void Ti__LFlag__set(u32, s32, s32) asm("Ti__LFlag__set");
+// Returns whether a Pooh jump minigame object may leave, updating its leave flag.
 /*TARGET 002dd3a0*/
 bool Ti__MGJump__obj_leave_ok(u32 a0, DE* a1) asm("Ti__MGJump__obj_leave_ok");
 bool Ti__MGJump__obj_leave_ok(u32 a0, DE* a1) {
@@ -2850,6 +2864,7 @@ void mission_add_count(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 // 002dd448: add score (10/5/1 per rank) to the mission counter
 struct Score3 { s32 v[3]; };
 extern const Score3 D_00375dc8 asm("D_00375dc8") __attribute__((aligned(4))) = { { 10, 5, 1 } };
+// Pooh jump minigame: adds the prize score (times the multiplier) to the mission count in play mode 2.
 /*TARGET 002dd448*/
 void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx) asm("Ti__MGJump__on_get_prize");
 void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx)
@@ -2862,6 +2877,7 @@ void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx)
 // 002dd4a8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002dd4a8 {
 void YS__MISSION__AddComboCounter(u32, u32, f32) asm("_Z28YS__MISSION__AddComboCounterjjf");
+// Adds to the combo count of the Pooh jump minigame and to the mission combo counter.
 /*TARGET 002dd4a8*/
 void Ti__MGJump__add_combo_count(u32 a0, u32 a1) asm("_Z27Ti__MGJump__add_combo_countjj");
 void Ti__MGJump__add_combo_count(u32 tiMgJumpArg, u32 a1) {
@@ -2939,6 +2955,7 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Returns 1 when the point is outside the box (min/max on each axis).
 s32 func_002dd5f0(u8* p, f32* v) asm("func_002dd5f0");
 s32 func_002dd5f0(u8* p, f32* v)
 {

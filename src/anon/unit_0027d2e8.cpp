@@ -113,6 +113,7 @@ namespace n0027d450 {
 s32 func_00257770(void) asm("func_00257770");
 s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 void func_0028da70(s32, s32) asm("func_0028da70");
+// Plays animation 234 on the camp config list sprite.
 /*TARGET 0027d450*/
 void cmconfig_set_list_seq_234(void) asm("cmconfig_set_list_seq_234");
 void cmconfig_set_list_seq_234(void) {
@@ -187,6 +188,7 @@ void cmconfig_update_help_mess(void) asm("cmconfig_update_help_mess");
 void Tz__CmConfig__UpdateActive(void) asm("Tz__CmConfig__UpdateActive");
 void cmconfig_update_enable_button(s32) asm("cmconfig_update_enable_button");
 s32 JmReport_GetData(s16*) asm("_ZN2Tz8JmReport7GetDataEj");
+// Camp config: after the cursor moves, updates the list, help text, active entry and enabled buttons.
 /*TARGET 0027d598*/
 void cmconfig_on_select_change(void* p) asm("cmconfig_on_select_change");
 void cmconfig_on_select_change(void* p) {
@@ -569,6 +571,7 @@ extern Group* simple_stat_work asm("simple_stat_work");
 extern s8 simple_stat_index asm("simple_stat_index");
 extern s8 D_0035f24d asm("D_0035f24d");
 extern s8 D_0035f24e asm("D_0035f24e");
+// Frees the simple status sprite and work area and resets its indexes.
 /*TARGET 0027dd18*/
 void Tz__SimpleStat__Exit(void) asm("Tz__SimpleStat__Exit");
 void Tz__SimpleStat__Exit(void) {

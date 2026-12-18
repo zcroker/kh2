@@ -30,6 +30,7 @@ extern "C" {
 
 u16 get_region_code(void);
 
+// Fills in a new "KH2S" save header: magic, region code, version 1, cleared data.
 void SysDataKH2__Init(SaveHeader2ef938* h) {
     h->magic = 0x5332484b;
     h->region = get_region_code();
@@ -48,6 +49,7 @@ u16 get_region_code(void) {
     return r;
 }
 
+// Returns 1 when a "KH2S" save header has the right magic, region and version 1.
 s32 SysDataKH2__isValidHeader(SaveHeader2ef938* h) {
     s32 r = 0;
     if (h->magic == 0x5332484b && h->region == get_region_code())
@@ -83,6 +85,7 @@ void SysDataKH2__MergeProgress(SaveHeader2ef938* h) {
     h->flags = (h->flags & 1) | (v << 1);
 }
 
+// Merges the save data's 152 word bit field into the system save header with OR.
 void SysDataKH2__Update(SaveHeader2ef938* h) {
     u32* s = (u32*)(getSaveRam() + 7312);
     u32* d = h->data;
@@ -96,6 +99,7 @@ void save_header_kh2s_update(SaveHeader2ef938* h) {
     SysDataKH2__MergeProgress(h);
 }
 
+// ORs the 152 word bit field of the KH2S save header into the output.
 void save_header_kh2s_merge_words(SaveHeader2ef938* h, u32* out) {
     u32* s = h->data;
     s32 i;

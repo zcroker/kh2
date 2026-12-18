@@ -518,6 +518,7 @@ struct PadE { u64 b0 : 1; u64 rest : 63; u64 w8; };
 PadE* entry384_get(s32) asm("entry384_get");
 void mghachimitsu_exit_map_jump(u8*) asm("mghachimitsu_exit_map_jump");
 static inline bool on(PadE* p) { u8 r = p->b0; return r; }
+// Honey minigame pad check: leaves on the exit button and toggles a debug flag on another button.
 void func_002d7a80(u8* o) asm("func_002d7a80");
 void func_002d7a80(u8* o)
 {
@@ -909,6 +910,7 @@ copy:
 // 002d87c0 (was never written: gap function)
 namespace n002d87c0 {
 static inline u32 Id(const char* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
+// Returns 1 when a map id is "m_00" or the map that belongs to the current honey course.
 u32 func_002d87c0(u8* o, u32 id) asm("func_002d87c0");
 u32 func_002d87c0(u8* o, u32 id)
 {

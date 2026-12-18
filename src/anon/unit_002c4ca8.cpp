@@ -217,6 +217,7 @@ bool WM_LANDING_isEpisodeType(u8* t) { return (((u32)((WmLanding*)t)->state ^ 2u
 
 // ---- 002c5140 from src/anon/tiny.cpp
 namespace n002c5140 {
+// Returns 1 when the world map landing point has its jump flag (bit 1) set.
 u32 dk__WM_LANDING__get_jump_flag(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29dk__WM_LANDING__get_jump_flagjjjj");
 u32 dk__WM_LANDING__get_jump_flag(u32 a0, u32 a1, u32 a2, u32 a3) {                  
     (void)a1;
@@ -292,6 +293,7 @@ struct V4 { f32 x, y, z, w; V4(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c
 extern V4 D_01e2bd20 asm("D_01e2bd20");
 extern V4 D_01e2bd30 asm("D_01e2bd30");
 extern V4 D_01e2bd40 asm("D_01e2bd40");
+// World map landing static init: sets the default vectors.
 void dk__WM_LANDING__static_init_body(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32dk__WM_LANDING__static_init_bodyjjjj");
 void dk__WM_LANDING__static_init_body(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff && a0 == 1) new (&D_01e2bd20) V4(0.0f, 0.0f, 1.0f, 0.0f);

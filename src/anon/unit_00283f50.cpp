@@ -77,6 +77,7 @@ extern u32 D_0035f2b0 asm("D_0035f2b0");
 u32 func_00170320(...) asm("func_00170320");
 u32 func_00290940(...) asm("func_00290940");
 void func_00290a60(...) asm("func_00290a60");
+// Frees the member change data when loaded and clears load slot 5100.
 /*TARGET 00284048*/
 u32 ChgMember::Load() {
     if (func_00290940(*(u32*)(u32)&D_0035f2b0) != 0u) {

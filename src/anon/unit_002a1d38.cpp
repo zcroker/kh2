@@ -246,6 +246,7 @@ namespace Tz { // method 002a2150
 u32 func_00287bc0_t(...) asm("func_00287bc0");
 void Tz__JmTreasure__LeaveList(...) asm("Tz__JmTreasure__LeaveList");
 void func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
+// Leaves the Journal treasure list and closes its sprites when a treasure page is open.
 /*TARGET 002a2150*/
 void JmTreasure_LeaveAll(void) asm("_ZN2Tz10JmTreasure8LeaveAllEv");
 void JmTreasure_LeaveAll(void) {

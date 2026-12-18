@@ -85,6 +85,7 @@ void func_002eab20(void*, u8* o) {
     *(f32*)&YS_PARTY(o)->turn_speed = D_00363448;
     *(f32*)&YS_PARTY(o)->jump_height = D_0036344c;
 }
+// Copies the dice action turn speed and jump height from its parameters.
 void func_002eab40(void*, u8* o) asm("func_002eab40");
 void func_002eab40(void*, u8* o) {
     TsDiceParam* t = (TsDiceParam*)YS_PARTY(o)->param;
@@ -174,6 +175,7 @@ extern f32 D_00363440 asm("D_00363440");
 extern f32 D_00363448 asm("D_00363448");
 extern f32 D_0036344c asm("D_0036344c");
 extern f32 D_00363450 asm("D_00363450");
+// Stores the dice action settings (four floats).
 void Ts__ACTION_DICE__SetSpec(f32 a, f32 b, f32 c, f32 d) asm("Ts__ACTION_DICE__SetSpec");
 void Ts__ACTION_DICE__SetSpec(f32 a, f32 b, f32 c, f32 d) {
     D_00363440 = a;

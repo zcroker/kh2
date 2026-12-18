@@ -364,6 +364,7 @@ namespace n002d6af0 {
 void func_00105110(void*) asm("func_00105110");
 u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 extern void* ti_mg_oarashi_balloon_vtable[] asm("ti_mg_oarashi_balloon_vtable");
+// Oarashi minigame balloon deleting destructor: runs the base destructor and frees the memory.
 /*TARGET 002d6af0*/
 void Ti__MGOarashiBalloon__dtor_delete(void** p) asm("Ti__MGOarashiBalloon__dtor_delete");
 void Ti__MGOarashiBalloon__dtor_delete(void** p) {

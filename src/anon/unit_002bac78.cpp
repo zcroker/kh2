@@ -92,6 +92,7 @@ void transfer_enqueue(REQ* e, s32 a, s32 type, s32 b, s32 c, void (*cb)(s32), s3
     }
 }
 
+// Starts the request queue: clears its lists and creates the send thread.
 void TRANSFER__init(void) {
     s_queue.clear();
     s_done.clear();

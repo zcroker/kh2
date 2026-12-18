@@ -80,6 +80,7 @@ void func_002d2330(u8* self, u8* o, const V& off, V& out)
 namespace n002d2498 {
 struct V4g { f32 x, y, z, w; V4g(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
 bool camera_point_in_view(u8*, u8*, V4g*) asm("camera_point_in_view");
+// Returns 1 when the point is outside the camera view with a 100 unit margin.
 bool func_002d2498(u8* a, u8* b) asm("func_002d2498");
 bool func_002d2498(u8* a, u8* b)
 {
@@ -143,6 +144,7 @@ void Ti__MGOarashi__set_current_tornado(Owner1818* s, Obj1818* o) {
 namespace n002d25f0 {
 u8* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 void Ti__MGOarashi__set_current_tornado(void*, void*) asm("Ti__MGOarashi__set_current_tornado");
+// Before the Oarashi minigame update, sets the current tornado from objects with the tornado flag (bit 27).
 /*TARGET 002d25f0*/
 void Ti__MGOarashi__task_pre_exec(void* a) asm("Ti__MGOarashi__task_pre_exec");
 void Ti__MGOarashi__task_pre_exec(void* a) {
@@ -398,6 +400,7 @@ namespace n002d2a58 {
 void func_00105110(void*) asm("func_00105110");
 u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 extern u8 ti_mg_oarashi_gim_obj_vtable[] asm("ti_mg_oarashi_gim_obj_vtable");
+// Oarashi minigame object deleting destructor: runs the base destructor and frees the memory.
 /*TARGET 002d2a58*/
 void Ti__MGOarashiGimObj__dtor_delete(void** p) asm("Ti__MGOarashiGimObj__dtor_delete");
 void Ti__MGOarashiGimObj__dtor_delete(void** p) {
@@ -1272,6 +1275,7 @@ namespace n002d41c0 {
 extern u8 ti_mg_oarashi_piglet_vtable[] asm("ti_mg_oarashi_piglet_vtable");
 void func_002d2948(u8*, u32, u32, void*, f32) asm("_ZN2Ti15MGOarashiGimObjC1EPKN2YS8OBJENTRYEjRKN2kn7FVectorEf");
 void Ti__IntervalVoice__IntervalVoice(u8*) asm("Ti__IntervalVoice__IntervalVoice");
+// Oarashi minigame Piglet constructor: builds the base object, sets its vtable and starts its interval voice.
 void func_002d41c0(u8* o, u32 e, void* pos, f32 r) asm("func_002d41c0");
 void func_002d41c0(u8* o, u32 e, void* pos, f32 r)
 {
