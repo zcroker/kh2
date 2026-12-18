@@ -44,8 +44,51 @@ void func_001b2770(void) {}
 }  // namespace n001b2728
 
 // 001b2780 (was src/anon/batch_w20.cpp)
-namespace n001b2780 {
+// shared by the functions below (was copied into each namespace)
+struct Q16;
+struct QWord;
+struct NoTail;
+struct Obj1b4;
+struct Sub72;
+struct Sub168;
+struct VecD;
+struct W8021Sub;
+struct W8021Owner;
+struct W8021Obj;
+struct W8021T;
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
+struct QWord {
+    union { u32 v[4]; f32 f[4]; };
+    QWord() {}
+    QWord(const QWord& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
+    QWord& operator=(const QWord& o) { if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); return *this; }
+} __attribute__((aligned(16)));
+struct NoTail { ~NoTail() {} };
+struct Obj1b4 { u8 pad[64]; u32 flags; };
+struct Sub72 {
+    u8* vt;
+    u32 f4;
+    s32 f8;
+    u32 f12;
+    u32 f16;
+    u32 f20;
+};
+struct Sub168 {
+    u8* vt;
+    u32 f4;
+    u32 f8;
+    u8 f12[36];
+    u32 f48;
+};
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+// 001b60e0 and 001b6298 are constructor twins. The flags store goes through a
+// byte offset, so it has no MEM_EXPR and sched2 puts the id store before sd ra.
+struct W8021Sub { u8 pad[8]; u32 f8; };
+struct W8021Owner { u8 pad[0xc]; W8021Sub* p0c; u8 pad2[0x160 - 0x10]; u32 f160; };
+struct W8021Obj { u8 pad[4]; void* back; u8 pad2[0x30 - 8]; void* cb; };
+struct W8021T { W8021Owner* owner; s32 id; s32 x; u32 flags; s32 f10; s32 f14; W8021Obj* f18; u8 f1c; };
+
+namespace n001b2780 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void YS__OBJ__prepare_jump(void*, Q16*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
@@ -120,12 +163,6 @@ void YS__ACTION_CARPET__party_jump(u32, u8* p, u8 f) {
 namespace n001b2860 {
 struct Cfg { u8 pad[172]; f32 f172; u8 pad176[12]; f32 f188; };
 extern Cfg* ys_pref_player asm("ys_pref_player");
-struct QWord {
-    union { u32 v[4]; f32 f[4]; };
-    QWord() {}
-    QWord(const QWord& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QWord& operator=(const QWord& o) { if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); return *this; }
-} __attribute__((aligned(16)));
 static inline f32 Normalize(QWord* v) {
     f32 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)"
@@ -192,12 +229,6 @@ void YS__ACTION_CARPET__control(void* self, Ob* o)
 
 // 001b2a90 (was gap, never written)
 namespace n001b2a90 {
-struct QWord {
-    union { u32 v[4]; f32 f[4]; };
-    QWord() {}
-    QWord(const QWord& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QWord& operator=(const QWord& o) { if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); return *this; }
-} __attribute__((aligned(16)));
 static inline f32 Normalize(QWord* v) {
     f32 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)"
@@ -291,7 +322,6 @@ u32 YS__ACTION_CARPETJUMP__start(u32 a0, u32 a1) {
 
 // 001b2bd8 (was gap, never written)
 namespace n001b2bd8 {
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY_G(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void YS__OBJ__prepare_jump(void*, Q16*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
@@ -1273,10 +1303,8 @@ void YS__LIMIT__ExecTask(void) {
 
 // 001b43e0 (was src/anon/batch_w33.cpp)
 namespace n001b43e0 {
-struct NoTail { ~NoTail() {} };
 // 0x001af778: definition moved into src/anon/unit_001ada38.cpp
 
-struct Obj1b4 { u8 pad[64]; u32 flags; };
 extern Obj1b4* D_01d48cb0 asm("D_01d48cb0");
 void YS__LIMIT__destroy(Obj1b4*) asm("YS__LIMIT__destroy");
 void YS__LIMIT__dtor2(Obj1b4*) asm("YS__LIMIT__dtor2");
@@ -1376,21 +1404,6 @@ s32 YS__LIMIT__get_cost(u8*) asm("YS__LIMIT__get_cost");
 void YS__LIMIT__dup_member_vm_func22(u8*) asm("YS__LIMIT__dup_member_vm_func22");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 u8* func_001b1928(s32) asm("func_001b1928");
-struct Sub72 {
-    u8* vt;
-    u32 f4;
-    s32 f8;
-    u32 f12;
-    u32 f16;
-    u32 f20;
-};
-struct Sub168 {
-    u8* vt;
-    u32 f4;
-    u32 f8;
-    u8 f12[36];
-    u32 f48;
-};
 /*TARGET 001b47d8*/
 // Constructor-style init: sets up the sub-objects and spawns up to three child entities from data[1..3].
 void func_001b45b0(u8* self, u8* data, u8* owner, f32 scale) asm("func_001b45b0");
@@ -1492,21 +1505,6 @@ s32 YS__LIMIT__get_cost(u8*) asm("YS__LIMIT__get_cost");
 void YS__LIMIT__dup_member_vm_func22(u8*) asm("YS__LIMIT__dup_member_vm_func22");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 u8* func_001b1928(s32) asm("func_001b1928");
-struct Sub72 {
-    u8* vt;
-    u32 f4;
-    s32 f8;
-    u32 f12;
-    u32 f16;
-    u32 f20;
-};
-struct Sub168 {
-    u8* vt;
-    u32 f4;
-    u32 f8;
-    u8 f12[36];
-    u32 f48;
-};
 /*TARGET 001b47d8*/
 // Constructor-style init: sets up the sub-objects and spawns up to three child entities from data[1..3].
 void YS__LIMIT__LIMIT(u8* self, u8* data, u8* owner, f32 scale) asm("YS__LIMIT__LIMIT");
@@ -1690,7 +1688,6 @@ void YS__LIMIT__setup(Obj* self, f32 f)
 // 001b4c48 (was src/anon/batch_wcx2.cpp)
 namespace n001b4c48 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -1752,7 +1749,6 @@ void YS__LIMIT__dup_vm_func22(u32 a0) {
 // 001b4dd0 (was src/anon/batch_wcx2.cpp)
 namespace n001b4dd0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -1822,7 +1818,6 @@ void YS__LIMIT__dtor(u8* p)
 
 // 001b4f40 (was src/anon/batch_w275.cpp)
 namespace n001b4f40 {
-struct NoTail { ~NoTail() {} };
 // 0017d1d8: moved to src/anon/unit_0017c400.cpp
 
 extern s32 D_01D48CB0 asm("D_01D48CB0");
@@ -1892,7 +1887,6 @@ void YS__LIMIT__motion_start(u8* p, u32 a, u32 b) {
 // 001b50e0 (was src/anon/batch_wcx2.cpp)
 namespace n001b50e0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -2034,10 +2028,8 @@ void limit_gauge_drain(u8* o, f32 x) {
 
 // 001b5400 (was src/anon/batch_w33.cpp)
 namespace n001b5400 {
-struct NoTail { ~NoTail() {} };
 // 0x001af778: definition moved into src/anon/unit_001ada38.cpp
 
-struct Obj1b4 { u8 pad[64]; u32 flags; };
 extern Obj1b4* D_01d48cb0 asm("D_01d48cb0");
 void YS__LIMIT__destroy(Obj1b4*) asm("YS__LIMIT__destroy");
 void YS__LIMIT__dtor2(Obj1b4*) asm("YS__LIMIT__dtor2");
@@ -2737,12 +2729,6 @@ s32 YS__CHANGEIN__CanExec(void) {
 
 // 001b60e0 (was src/anon/batch_w8021_nsa.cpp)
 namespace n001b60e0 {
-// 001b60e0 and 001b6298 are constructor twins. The flags store goes through a
-// byte offset, so it has no MEM_EXPR and sched2 puts the id store before sd ra.
-struct W8021Sub { u8 pad[8]; u32 f8; };
-struct W8021Owner { u8 pad[0xc]; W8021Sub* p0c; u8 pad2[0x160 - 0x10]; u32 f160; };
-struct W8021Obj { u8 pad[4]; void* back; u8 pad2[0x30 - 8]; void* cb; };
-struct W8021T { W8021Owner* owner; s32 id; s32 x; u32 flags; s32 f10; s32 f14; W8021Obj* f18; u8 f1c; };
 extern W8021T* D_00351184 asm("D_00351184");
 extern u32 D_00351214 asm("D_00351214");
 extern u8 D_00351ec0[] asm("D_00351ec0");
@@ -2808,12 +2794,6 @@ out:
 
 // 001b6298 (was src/anon/batch_w8021_nsa.cpp)
 namespace n001b6298 {
-// 001b60e0 and 001b6298 are constructor twins. The flags store goes through a
-// byte offset, so it has no MEM_EXPR and sched2 puts the id store before sd ra.
-struct W8021Sub { u8 pad[8]; u32 f8; };
-struct W8021Owner { u8 pad[0xc]; W8021Sub* p0c; u8 pad2[0x160 - 0x10]; u32 f160; };
-struct W8021Obj { u8 pad[4]; void* back; u8 pad2[0x30 - 8]; void* cb; };
-struct W8021T { W8021Owner* owner; s32 id; s32 x; u32 flags; s32 f10; s32 f14; W8021Obj* f18; u8 f1c; };
 extern W8021T* D_00351184 asm("D_00351184");
 extern u32 D_00351214 asm("D_00351214");
 extern u8 D_00351ec0[] asm("D_00351ec0");

@@ -33,6 +33,17 @@ extern u32 kn_camera_vtable asm("kn_camera_vtable");
 }  // namespace kn
 
 // ---- 001065d8 (from src/anon/batch_w1966.cpp)
+// shared by the functions below (was copied into each namespace)
+struct W1966Pad;
+struct W1966I3;
+struct W1966Pair;
+struct W1966Pad {
+    u8 b[16];
+    W1966Pad& operator=(const W1966Pad&) { return *this; }
+} __attribute__((aligned(16)));
+struct W1966I3 { s32 a, b, c; };
+struct W1966Pair { void* a; void* b; } __attribute__((aligned(8)));
+
 namespace n001065d8 {
 #define W1966_QCOPY4(d, s) asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory")
 #define W1966_QCOPY1(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -44,12 +55,6 @@ struct W1966Vec {
     f32 v[4];
     W1966Vec& operator=(const W1966Vec& o) { if (this != &o) W1966_QCOPY1(this, &o); return *this; }
 } __attribute__((aligned(16)));
-struct W1966Pad {
-    u8 b[16];
-    W1966Pad& operator=(const W1966Pad&) { return *this; }
-} __attribute__((aligned(16)));
-struct W1966I3 { s32 a, b, c; };
-struct W1966Pair { void* a; void* b; } __attribute__((aligned(8)));
 struct W1966A {
     W1966Mat m0;
     f32 f40;
@@ -95,12 +100,6 @@ struct W1966Vec {
     f32 v[4];
     W1966Vec& operator=(const W1966Vec& o) { if (this != &o) W1966_QCOPY1(this, &o); return *this; }
 } __attribute__((aligned(16)));
-struct W1966Pad {
-    u8 b[16];
-    W1966Pad& operator=(const W1966Pad&) { return *this; }
-} __attribute__((aligned(16)));
-struct W1966I3 { s32 a, b, c; };
-struct W1966Pair { void* a; void* b; } __attribute__((aligned(8)));
 struct W1966A {
     W1966Mat m0;
     f32 f40;

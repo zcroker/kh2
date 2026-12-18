@@ -291,8 +291,23 @@ void func_002890e0(Obj_002890e0* self, u32 a1, s32 a2, u32 a3, s32 a4) {
 }  // namespace n002890e0
 
 // 00289178 (was gap, written for the unit)
-namespace n00289178 {
+// shared by the functions below (was copied into each namespace)
+struct G1;
+struct ListCur;
 struct G1 { u8 p0[4]; s16 n; u8 p6[12]; s16 f18; u8 p20[2]; s16 f22; u8 p24[4]; s16 f28; u8 p30[6]; u8 f36; u8 p37[3]; void** items; s16 (*t44)[4]; s16 (*t48)[4]; u32 f52; };
+struct ListCur {
+    s16 def_cur;
+    u16 pad2;
+    s16 rows;
+    u8 pad6[12];
+    s16 def_top;
+    u16 pad20;
+    s16 count;
+    u8 pad24[12];
+    u8 wrap;
+};
+
+namespace n00289178 {
 s16 func_00289178(G1* o, s32 i, u8 alt, s32 k) asm("func_00289178");
 s16 func_00289178(G1* o, s32 i, u8 alt, s32 k) {
     s16* r;
@@ -507,17 +522,6 @@ done:
 
 // 00289b30 (was src/anon/match_00289b30_mam.cpp)
 namespace n00289b30 {
-struct ListCur {
-    s16 def_cur;
-    u16 pad2;
-    s16 rows;
-    u8 pad6[12];
-    s16 def_top;
-    u16 pad20;
-    s16 count;
-    u8 pad24[12];
-    u8 wrap;
-};
 s32 test_bit_field32(ListCur*, s32) asm("test_bit_field32");
 /*TARGET 00289b30*/
 s32 select_cursor_next_enabled(ListCur* o, s16* cur, s16* top) asm("select_cursor_next_enabled");
@@ -555,17 +559,6 @@ s32 select_cursor_next_enabled(ListCur* o, s16* cur, s16* top) {
 
 // 00289d28 (was src/anon/batch_w110.cpp)
 namespace n00289d28 {
-struct ListCur {
-    s16 def_cur;
-    u16 pad2;
-    s16 rows;
-    u8 pad6[12];
-    s16 def_top;
-    u16 pad20;
-    s16 count;
-    u8 pad24[12];
-    u8 wrap;
-};
 s32 test_bit_field32(ListCur*, s32) asm("test_bit_field32");
 /*TARGET 00289d28*/
 // test_bit_field32
@@ -847,7 +840,6 @@ s32 select_move_page(W1610Lc* l, W1610Pd* p) {
 
 // 0028a890 (was gap, written for the unit)
 namespace n0028a890 {
-struct G1 { u8 p0[4]; s16 n; u8 p6[12]; s16 f18; u8 p20[2]; s16 f22; u8 p24[4]; s16 f28; u8 p30[6]; u8 f36; u8 p37[3]; void** items; s16 (*t44)[4]; s16 (*t48)[4]; u32 f52; };
 void func_00139580(void*) asm("func_00139580");
 void func_0028a890(G1* o) asm("func_0028a890");
 void func_0028a890(G1* o) {
@@ -1113,7 +1105,6 @@ s32 Select::SetEnableShortCut(u32 v) {
 
 // 0028af60 (was gap, written for the unit)
 namespace n0028af60 {
-struct G1 { u8 p0[4]; s16 n; u8 p6[12]; s16 f18; u8 p20[2]; s16 f22; u8 p24[4]; s16 f28; u8 p30[6]; u8 f36; u8 p37[3]; void** items; s16 (*t44)[4]; s16 (*t48)[4]; u32 f52; };
 u32 func_0028af60(G1* o, u32 m) asm("func_0028af60");
 u32 func_0028af60(G1* o, u32 m) {
     u32 r = o->f52 & ~(m & 0x700);
@@ -1152,7 +1143,6 @@ s16 Select::GetSelectMax() { return ((SelectData*)this)->selectMax; }
 
 // 0028afb0 (was gap, written for the unit)
 namespace n0028afb0 {
-struct G1 { u8 p0[4]; s16 n; u8 p6[12]; s16 f18; u8 p20[2]; s16 f22; u8 p24[4]; s16 f28; u8 p30[6]; u8 f36; u8 p37[3]; void** items; s16 (*t44)[4]; s16 (*t48)[4]; u32 f52; };
 s32 func_0028afb0(G1* o, s32 v) asm("func_0028afb0");
 s32 func_0028afb0(G1* o, s32 v) {
     s32 r = v - o->f18;
@@ -1303,7 +1293,6 @@ void Select::SetSelectorLoop(bool v) { ((SelectData*)this)->selectorLoop = (u8)(
 
 // 0028b1f8 (was gap, written for the unit)
 namespace n0028b1f8 {
-struct G1 { u8 p0[4]; s16 n; u8 p6[12]; s16 f18; u8 p20[2]; s16 f22; u8 p24[4]; s16 f28; u8 p30[6]; u8 f36; u8 p37[3]; void** items; s16 (*t44)[4]; s16 (*t48)[4]; u32 f52; };
 u8 func_0028b1f8(G1* o) asm("func_0028b1f8");
 u8 func_0028b1f8(G1* o) {
     return o->f36;
@@ -1354,7 +1343,6 @@ void set_field28_half(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_field28_half
 
 // 0028b250 (was gap, written for the unit)
 namespace n0028b250 {
-struct G1 { u8 p0[4]; s16 n; u8 p6[12]; s16 f18; u8 p20[2]; s16 f22; u8 p24[4]; s16 f28; u8 p30[6]; u8 f36; u8 p37[3]; void** items; s16 (*t44)[4]; s16 (*t48)[4]; u32 f52; };
 s16 func_0028b250(G1* o) asm("func_0028b250");
 s16 func_0028b250(G1* o) {
     return o->f28;

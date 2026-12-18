@@ -15,10 +15,18 @@ typedef unsigned int W1820u128 __attribute__((mode(TI)));
 #include "unit_0014b838_structs.hpp"
 
 // 0014b838 (was src/anon/batch_wcx.cpp)
+// shared by the functions below (was copied into each namespace)
+struct Spr;
+struct ParamEnt;
+struct ParamObj;
+struct Spr { u8 pad[4]; u16 w, h; s16 x, y; u32 z; u8 r, g, b, a; u8 pad2[180]; u64 rgbaq; u8 pad3[8]; u64 xyz0; u8 pad4[8]; u64 xyz1; u8 pad5[16]; u8 next[4]; };
+// twin of 0x14c5a0: constructor filling a 17-entry parameter table
+struct ParamEnt { u16 type; u8 pad; u8 flag; void* ptr; u32 p8, pc; };
+struct ParamObj { void* vt; u8 pad[28]; u8 data[224]; ParamEnt e[17]; };
+
 namespace n0014b838 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
-struct Spr { u8 pad[4]; u16 w, h; s16 x, y; u32 z; u8 r, g, b, a; u8 pad2[180]; u64 rgbaq; u8 pad3[8]; u64 xyz0; u8 pad4[8]; u64 xyz1; u8 pad5[16]; u8 next[4]; };
 void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
 /*TARGET 0014b838*/
 void rect_sprite_draw_packet(Spr* p) asm("rect_sprite_draw_packet");
@@ -313,7 +321,6 @@ void rect_sprite_create_packet(W1640ParamObj* p) {
 // 0014c050 (was src/anon/batch_w118.cpp)
 namespace n0014c050 {
 void dk__RectBase__createPacket(u8*) asm("dk__RectBase__createPacket");
-struct ParamEnt { u16 type; u8 pad; u8 flag; void* ptr; u32 p8, pc; };
 struct ParamObj { void* vt; u8 pad[28]; u8 data[224]; ParamEnt e[33]; };
 extern void* D_00349d90[] asm("D_00349d90");
 extern u8 D_00349b50[] asm("D_00349b50");
@@ -382,7 +389,6 @@ void rect_sprite_create_packet_2(ParamObj* p) {
 namespace n0014c350 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
-struct Spr { u8 pad[4]; u16 w, h; s16 x, y; u32 z; u8 r, g, b, a; u8 pad2[180]; u64 rgbaq; u8 pad3[8]; u64 xyz0; u8 pad4[8]; u64 xyz1; u8 pad5[16]; u8 next[4]; };
 void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
 /*TARGET 0014c350*/
 void rect_sprite_draw_packet_2(Spr* p) asm("rect_sprite_draw_packet_2");
@@ -398,9 +404,6 @@ void rect_sprite_draw_packet_2(Spr* p)
 // 0014c408 (was gap)
 namespace n0014c408 {
 void dk__RectBase__createPacket(u8*) asm("dk__RectBase__createPacket");
-// twin of 0x14c5a0: constructor filling a 17-entry parameter table
-struct ParamEnt { u16 type; u8 pad; u8 flag; void* ptr; u32 p8, pc; };
-struct ParamObj { void* vt; u8 pad[28]; u8 data[224]; ParamEnt e[17]; };
 extern void* D_00349d78[] asm("D_00349d78");
 extern u8 D_00349b50[] asm("D_00349b50");
 extern u8 D_00349b70[] asm("D_00349b70");
@@ -440,8 +443,6 @@ void gap_0014c408(ParamObj* p) {
 namespace n0014c5a0 {
 void dk__RectBase__createPacket(u8*) asm("dk__RectBase__createPacket");
 // ---- 0014c5a0: constructor filling a 17-entry parameter table
-struct ParamEnt { u16 type; u8 pad; u8 flag; void* ptr; u32 p8, pc; };
-struct ParamObj { void* vt; u8 pad[28]; u8 data[224]; ParamEnt e[17]; };
 extern void* D_00349d78[] asm("D_00349d78");
 extern u8 D_00349b50[] asm("D_00349b50");
 extern u8 D_00349b70[] asm("D_00349b70");
@@ -483,7 +484,6 @@ void rect_sprite_create_packet_3(ParamObj* p) {
 namespace n0014c738 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
-struct Spr { u8 pad[4]; u16 w, h; s16 x, y; u32 z; u8 r, g, b, a; u8 pad2[180]; u64 rgbaq; u8 pad3[8]; u64 xyz0; u8 pad4[8]; u64 xyz1; u8 pad5[16]; u8 next[4]; };
 void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
 /*TARGET 0014c738*/
 void rect_sprite_draw_packet_3(Spr* p) asm("rect_sprite_draw_packet_3");

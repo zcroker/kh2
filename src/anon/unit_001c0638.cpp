@@ -457,12 +457,25 @@ s32 systable_bsearch(void* a) {
 } // n001c0c38
 
 // 001c0c70 (from src/anon/tiny.cpp)
-namespace n001c0c70 {
+// shared by the functions below (was copied into each namespace)
+struct SysTableLvpmRef;
+struct W8021Pool;
+struct NdB;
+struct LLB;
+struct LsB;
+struct VObj;
 // Word pair at D_01d4937c; +4 holds the lvpm table (12-byte entries, 1-based).
 struct SysTableLvpmRef {
     u32 field_0;      // 0x0
     u32 lvpm;         // 0x4
 };
+struct W8021Pool { u8 pad[0x1c]; };
+struct NdB { u8 q[16]; u32 f16; bool b20; s8 b21; u8 b22; s8 b23; bool b24; u8 pad[3]; void* owner; u32 f32; NdB* next; };
+struct LLB { NdB* head; NdB* tail; };
+struct LsB { u8 pad[8]; u8 b8; u8 pad2[3]; LLB list; };
+struct VObj { void** vt; };
+
+namespace n001c0c70 {
 extern SysTableLvpmRef D_01d4937c asm("D_01d4937c");
 void sys_table_set_lvpm(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_lvpmjjjj");
 void sys_table_set_lvpm(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -472,10 +485,6 @@ void sys_table_set_lvpm(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001c0c80 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001c0c80 {
-struct SysTableLvpmRef {
-    u32 field_0;      // 0x0
-    u32 lvpm;         // 0x4
-};
 extern SysTableLvpmRef D_01d4937c asm("D_01d4937c");
 u32 entry12_by_index(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16entry12_by_indexjjjjjjjj");
 u32 entry12_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16entry12_by_indexjjjjjjjj");
@@ -806,7 +815,6 @@ u32 func_001c1218() {
 // 001c1268 (from src/anon/batch_w8021.cpp)
 namespace n001c1268 {
 inline void* operator new(unsigned int, void* p) { return p; }
-struct W8021Pool { u8 pad[0x1c]; };
 s32 func_001050c8(void) asm("func_001050c8");
 void index_pool_init_b(W8021Pool*, s32, s32, s32) asm("index_pool_init_b");
 void* func_001050d8(s32) asm("func_001050d8");
@@ -835,7 +843,6 @@ void func_001c1268(W8021Buf* o, s32 a, s32 mode, s32 b, s32 n) {
 // 001c1308 (from src/anon/batch_w8021.cpp)
 namespace n001c1308 {
 inline void* operator new(unsigned int, void* p) { return p; }
-struct W8021Pool { u8 pad[0x1c]; };
 s32 func_001050c8(void) asm("func_001050c8");
 void index_pool_init_b(W8021Pool*, s32, s32, s32) asm("index_pool_init_b");
 void* func_001050d8(s32) asm("func_001050d8");
@@ -1016,9 +1023,6 @@ namespace n001c1748 {
 static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-struct NdB { u8 q[16]; u32 f16; bool b20; s8 b21; u8 b22; s8 b23; bool b24; u8 pad[3]; void* owner; u32 f32; NdB* next; };
-struct LLB { NdB* head; NdB* tail; };
-struct LsB { u8 pad[8]; u8 b8; u8 pad2[3]; LLB list; };
 void obj_init_from_src(NdB* n, LsB* l, void* src, u32 a3) asm("obj_init_from_src");
 void obj_init_from_src(NdB* n, LsB* l, void* src, u32 a3) {  // obj_init_from_src
     cpq(n, src);
@@ -1040,9 +1044,6 @@ namespace n001c17a8 {
 static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-struct NdB { u8 q[16]; u32 f16; bool b20; s8 b21; u8 b22; s8 b23; bool b24; u8 pad[3]; void* owner; u32 f32; NdB* next; };
-struct LLB { NdB* head; NdB* tail; };
-struct LsB { u8 pad[8]; u8 b8; u8 pad2[3]; LLB list; };
 void func_001c17a8(NdB* n, LsB* l, void* src, u32 a3) asm("func_001c17a8");
 void func_001c17a8(NdB* n, LsB* l, void* src, u32 a3) {  // obj_init_from_src
     cpq(n, src);
@@ -1399,14 +1400,10 @@ W1972Vec w1972_ctarget(W1972Obj* self) {
 // 001c1fe0 (from src/anon/batch_w77.cpp)
 namespace n001c1fe0 {
 namespace n00124a40 {
-struct VObj;
-struct VObj { void** vt; };
 }
 namespace n00151c70 {
-struct VObj { void** vt; };
 }
 namespace n0016cab8 {
-struct VObj { void** vt; };
 }
 namespace n00186a90 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -1455,7 +1452,6 @@ static inline f32 Normalize(QWord* v)
                  : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
-struct VObj { void** vt; };
 typedef QWord (*PosFn)(VObj*);
 QWord YS__OBJ__get_center_pos(u8*) asm("YS__OBJ__get_center_pos");
 void func_0016aef0(u8*, QWord*) asm("func_0016aef0");

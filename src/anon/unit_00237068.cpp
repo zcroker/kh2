@@ -16,8 +16,10 @@
 #include "unit_00237068_structs.hpp"
 
 // 00237068 (was src/anon/batch_w247.cpp)
-namespace n00237068 {
-extern u8 yi_sprite_vtable asm("yi_sprite_vtable");
+// shared by the functions below (was copied into each namespace)
+struct Sub6_247;
+struct Obj237;
+struct E237;
 struct Sub6_247 { u32 a, b, c, d, e, f; };
 struct Obj237 {
     u32 vt; u32 f4, f8, f12;
@@ -26,6 +28,11 @@ struct Obj237 {
     Sub6_247 s;
     u32 g[14];
 };
+// --- 00237508
+struct E237 { s32 a, b, c, d, e; };
+
+namespace n00237068 {
+extern u8 yi_sprite_vtable asm("yi_sprite_vtable");
 /*TARGET 00237068*/
 // Constructor: vtable, clear every field and seven flag bits.
 void YI__SPRITE__Init(Obj237* o) asm("YI__SPRITE__Init");
@@ -48,14 +55,6 @@ void YI__SPRITE__Init(Obj237* o)
 // 00237150 (was gap)
 namespace n00237150 {
 extern u8 yi_sprite_vtable asm("yi_sprite_vtable");
-struct Sub6_247 { u32 a, b, c, d, e, f; };
-struct Obj237 {
-    u32 vt; u32 f4, f8, f12;
-    u32 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1;
-    u32 f20, f24, f28, f32, f36, f40, f44, f48, f52, f56, f60, f64, f68, f72, f76;
-    Sub6_247 s;
-    u32 g[14];
-};
 // C1 copy of the constructor at 0x237068.
 void func_00237150(Obj237* o) asm("func_00237150");
 void func_00237150(Obj237* o)
@@ -215,7 +214,6 @@ void func_00237410(YiSprite* p, s32 a, s32 b) {
     p->fade_dur_init = a;
     p->fade_wait_init = b;
 }
-struct E237 { s32 a, b, c, d, e; };
 struct T237 { u32 pad[2]; E237* ent; u16* idx; };
 s32 func_00237428(T237* t, s32 i, s32 j) asm("func_00237428");
 s32 func_00237428(T237* t, s32 i, s32 j) {
@@ -236,7 +234,6 @@ void YI__SPRITE__SetGroupX(YiSprite* p, u32 i, s32 j, s32 v) {  // entry20_accum
 
 // 00237498 (was gap)
 namespace n00237498 {
-struct E237 { s32 a, b, c, d, e; };
 struct T237 { u32 pad[2]; E237* ent; u16* idx; };
 s32 func_00237498(T237* t, s32 i, s32 j) asm("func_00237498");
 s32 func_00237498(T237* t, s32 i, s32 j) {
@@ -263,8 +260,6 @@ void YI__SPRITE__SetGroupY(Tbl* t, int i, int j, u32 v) {  // entry20_accumulate
 namespace n00237508 {
 // 0022be28: moved to src/sasa/event_countdown.cpp (linked unit)
 
-// --- 00237508
-struct E237 { s32 a, b, c, d, e; };
 struct T237 { u32 pad[2]; E237* ent; u16* idx; };
 /*TARGET 00237508*/
 s32 YI__SPRITE__GetGroupW(T237* t, s32 i, s32 j) asm("YI__SPRITE__GetGroupW");
@@ -319,7 +314,6 @@ void YI__SPRITE__SetGroupH(YiSprite* o, s32 i, s32 j, s32 d) {
 
 // 002375e8 (was gap)
 namespace n002375e8 {
-struct E237 { s32 a, b, c, d, e; };
 struct T237 { u32 pad[2]; E237* ent; u16* idx; };
 void func_002375e8(T237* t, s32 i, s32 j, s32 x, s32 y) asm("func_002375e8");
 void func_002375e8(T237* t, s32 i, s32 j, s32 x, s32 y) {

@@ -778,9 +778,12 @@ void worldmap__Event__dtor_2(void) {
 }  // namespace n002bfb40
 
 // ---- 002bfb90 from src/anon/batch_wcx2.cpp
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n002bfb90 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -1111,7 +1114,6 @@ void func_002c02d0(u8* p, u32 a1, UA_002c02d0* a2) {
 // ---- 002c0370 from src/anon/batch_wcx2.cpp
 namespace n002c0370 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;

@@ -558,8 +558,19 @@ void func_00172858(BD_VALUE* bd) { bd->i = YS__OBJ__set_path(((YsTrapRef*)bd[0].
 }  // namespace g00172858
 
 // ---- 00172890 from src/anon/batch_w28.cpp
-namespace n00172890 {
+// shared by the functions below (was copied into each namespace)
+struct Q16;
+struct Key;
+struct Elem64;
+struct Vec4;
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
+struct Key { u8 a, b, c, d; u16 e, f, g; };
+struct Elem64 { u8 d[64]; ~Elem64() {} } __attribute__((aligned(16)));
+struct Vec4 {
+    f32 x, y, z, w;
+} __attribute__((aligned(16)));
+
+namespace n00172890 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void YS__OBJ__get_path_movement(Q16*, u32) asm("YS__OBJ__get_path_movement");
 extern Q16 D_01c5f480 asm("D_01c5f480");
@@ -880,7 +891,6 @@ void YS__trap_act_table_add(u32* p) {
 
 // ---- 00172f30 gap
 namespace g00172f30 {
-struct Key { u8 a, b, c, d; u16 e, f, g; };
 extern Key area_current asm("area_current");
 void act_shout_list_add(s32, s32, f32) asm("act_shout_list_add");
 void func_00172f30(BD_VALUE* bd) asm("func_00172f30");
@@ -955,7 +965,6 @@ void func_001730b0(u32 a0) {
 
 // ---- 001730e0 gap
 namespace g001730e0 {
-struct Key { u8 a, b, c, d; u16 e, f, g; };
 extern Key area_current asm("area_current");
 extern Key D_0032bb00 asm("D_0032bb00");
 void func_001730e0(BD_VALUE* bd) asm("func_001730e0");
@@ -978,7 +987,6 @@ void func_00173120(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 00173148 gap
 namespace g00173148 {
-struct Key { u8 a, b, c, d; u16 e, f, g; };
 extern Key D_0032bb00 asm("D_0032bb00");
 extern Key D_0032bb10 asm("D_0032bb10");
 extern u16 D_0032bb14 asm("D_0032bb14");
@@ -1209,7 +1217,6 @@ void YS__trap_bg_set_uvscroll_speed(f32* p) {
 namespace n00173558 {
 extern u8 D_01c5f480[] asm("D_01c5f480");
 void func_001a7888(void*, u32, int, f32, f32) asm("func_001a7888");
-struct Elem64 { u8 d[64]; ~Elem64() {} } __attribute__((aligned(16)));
 void YS__trap_bg_get_random_pos(BD_VALUE* bd) asm("YS__trap_bg_get_random_pos");
 void YS__trap_bg_get_random_pos(BD_VALUE* bd) {
     u32 tmp[4] __attribute__((aligned(16)));
@@ -1226,7 +1233,6 @@ void YS__trap_bg_get_random_pos(BD_VALUE* bd) {
 namespace n001735b0 {
 extern u8 D_01c5f480[] asm("D_01c5f480");
 void* YS__BG__RandomPosAir(void*, u32, int, f32, f32, f32, f32) asm("YS__BG__RandomPosAir");
-struct Elem64 { u8 d[64]; ~Elem64() {} } __attribute__((aligned(16)));
 void YS__trap_bg_get_random_pos_air(BD_VALUE* bd) asm("YS__trap_bg_get_random_pos_air");
 void YS__trap_bg_get_random_pos_air(BD_VALUE* bd) {
     u32 tmp[4] __attribute__((aligned(16)));
@@ -1308,7 +1314,6 @@ void func_001737e8(BD_VALUE* bd) { bd->i = ((YsTrapRef*)bd[0].p)->obj->ctl_trap-
 
 // ---- 00173808 from src/anon/batch_w11.cpp
 namespace n00173808 {
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 struct P173 { u8** a; Q16* q; f32 f; };
 void YS__OBJ__fly(u8*, Q16*, f32) asm("YS__OBJ__fly");
 void YS__trap_obj_fly(P173* p) asm("YS__trap_obj_fly");
@@ -1517,9 +1522,6 @@ void func_00173c70(u32 a0) {
 // ---- 00173ce8 from src/anon/batch_w52.cpp
 namespace n00173ce8 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct Vec4 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16)));
 f32 YS__OBJ__get_bone_matrix(u32, u32, f32*) asm("YS__OBJ__get_bone_matrix");
 #define MULV(m, v, out) asm volatile( \
     "lqc2 $vf5, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tlqc2 $vf4, 48(%0)\n\t" \
@@ -1566,7 +1568,6 @@ void trap_obj_texanm_stop(BD_VALUE* bd) {
 
 // ---- 00173dc0 from src/anon/batch_w29.cpp
 namespace n00173dc0 {
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct E16 { u32 w[4]; ~E16() {} } __attribute__((aligned(16)));
 void YS__OBJ__get_target_pos(Q16*, u32) asm("YS__OBJ__get_target_pos");
@@ -1633,7 +1634,6 @@ void func_00173ef0(BD_VALUE* bd) { bd->p = ((YsTrapRef*)bd[0].p)->obj->sub_110; 
 
 // ---- 00173f08 from src/anon/batch_w47.cpp
 namespace n00173f08 {
-struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 union U173 { f32 f[4]; u32 u[4]; } __attribute__((aligned(16)));
@@ -2430,7 +2430,6 @@ void trap_camera_set_scope_closeup_distance(BD_VALUE* bd) { YS_LIGHT_fadein(bd->
 
 // ---- 00174e10 from src/anon/batch_w5.cpp
 namespace n00174e10 {
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void dk__ScopeCamera__setTargetPos(Q16*) asm("dk__ScopeCamera__setTargetPos");
 void YS__trap_camera_set_scope_target_pos(Q16** pp) asm("YS__trap_camera_set_scope_target_pos");
 void YS__trap_camera_set_scope_target_pos(Q16** pp) {

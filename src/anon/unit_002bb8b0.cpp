@@ -251,8 +251,11 @@ void exit() {}
 }  // namespace SE3D
 
 // 002bbe38 (from src/anon/batch_w1736_nsa.cpp)
-namespace n002bbe38 {
+// shared by the functions below (was copied into each namespace)
+struct w1736_Node;
 struct w1736_Node { u8 p0[0x1c]; w1736_Node* next; u8 p1[4]; u32 flags; u8 p2[9]; u8 type; };
+
+namespace n002bbe38 {
 extern w1736_Node* sound_node_list asm("sound_node_list");
 static inline w1736_Node* w1736_next(w1736_Node* p) {
     if (!p) return sound_node_list;
@@ -285,7 +288,6 @@ void SOUND__muteBgSeOff(void) {
 
 // 002bbed0 (from src/anon/batch_w1736_nsa.cpp)
 namespace n002bbed0 {
-struct w1736_Node { u8 p0[0x1c]; w1736_Node* next; u8 p1[4]; u32 flags; u8 p2[9]; u8 type; };
 extern w1736_Node* sound_node_list asm("sound_node_list");
 static inline w1736_Node* w1736_next(w1736_Node* p) {
     if (!p) return sound_node_list;

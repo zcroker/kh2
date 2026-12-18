@@ -172,8 +172,11 @@ void func_00171258(BD_VALUE* bd) { bd->i = U170(bd[0].p)->motion_id; }
 }  // namespace g00171258
 
 // ---- 00171268 from src/anon/batch_w210.cpp
-namespace n00171268 {
+// shared by the functions below (was copied into each namespace)
+struct O171;
 struct O171 { char p[0x7f8]; u32 fl; char q[0x30]; };
+
+namespace n00171268 {
 struct A171 { O171* o; f32 f; };
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
 void YS__trap_sysobj_fadeout(A171* a) asm("YS__trap_sysobj_fadeout");
@@ -186,7 +189,6 @@ void YS__trap_sysobj_fadeout(A171* a) {
 
 // ---- 001712b0 from src/anon/batch_w210.cpp
 namespace n001712b0 {
-struct O171 { char p[0x7f8]; u32 fl; char q[0x30]; };
 struct A171 { O171* o; f32 f; };
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
 void YS__trap_sysobj_fadein(A171* a) asm("YS__trap_sysobj_fadein");

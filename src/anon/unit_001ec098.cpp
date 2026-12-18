@@ -10,8 +10,33 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 #include <stdarg.h>
 
 // 001ec098 (gap, written for the unit)
-namespace n001ec098 {
+// shared by the functions below (was copied into each namespace)
+struct PMng;
+struct M;
+struct W1573_RandArg;
+struct W1573_T1;
+struct W1572_C8;
+struct W1572_Arg8;
+struct W1572_C16;
+struct W1572_Arg16;
+struct W1835V3;
+struct W1835Src;
+struct W264In8;
+struct W264In16;
 struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
+struct M { s32 id; s32 k; f32 s; u8 flag; };
+struct W1573_RandArg { s32 id; s32 off; f32 a; f32 b; f32 c; u8 two; };
+struct W1573_T1 { u8 pad[12]; s32* p; };
+struct W1572_C8 { u8 r, g, b, a; };
+struct W1572_Arg8 { s32 id; s32 idx; W1572_C8 add; u8 flag; };
+struct W1572_C16 { u16 r, g, b, a; };
+struct W1572_Arg16 { s32 id; s32 idx; W1572_C16 add; u8 flag; };
+struct W1835V3 { f32 x, y, z; };
+struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
+struct W264In8 { u32 id; union { s32 o; f32 fo; }; s8 c[4]; u8 k; };
+struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
+
+namespace n001ec098 {
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -23,7 +48,6 @@ static inline f32 rnd(void)
                  : "=r"(r) : : "$8");
     return r;
 }
-struct M { s32 id; s32 k; f32 s; u8 flag; };
 void func_001ec098(PppPObj* o, M* m, PppCmd* d) asm("func_001ec098");
 void func_001ec098(PppPObj* o, M* m, PppCmd* d)
 {
@@ -49,7 +73,6 @@ void func_001ec098(PppPObj* o, M* m, PppCmd* d)
 
 // 001ec1d8 (gap, written for the unit)
 namespace n001ec1d8 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -61,7 +84,6 @@ static inline f32 rnd(void)
                  : "=r"(r) : : "$8");
     return r;
 }
-struct M { s32 id; s32 k; f32 s; u8 flag; };
 void func_001ec1d8(PppPObj* o, M* m, PppCmd* d) asm("func_001ec1d8");
 void func_001ec1d8(PppPObj* o, M* m, PppCmd* d)
 {
@@ -87,7 +109,6 @@ void func_001ec1d8(PppPObj* o, M* m, PppCmd* d)
 
 // 001ec328 (gap, written for the unit)
 namespace n001ec328 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -99,7 +120,6 @@ static inline f32 rnd(void)
                  : "=r"(r) : : "$8");
     return r;
 }
-struct M { s32 id; s32 k; f32 s; u8 flag; };
 void func_001ec328(PppPObj* o, M* m, PppCmd* d) asm("func_001ec328");
 void func_001ec328(PppPObj* o, M* m, PppCmd* d)
 {
@@ -125,7 +145,6 @@ void func_001ec328(PppPObj* o, M* m, PppCmd* d)
 
 // 001ec478 (gap, written for the unit)
 namespace n001ec478 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -163,7 +182,6 @@ void func_001ec478(PppPObj* o, M* m, PppCmd* d)
 
 // 001ec5c8 (gap, written for the unit)
 namespace n001ec5c8 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -201,7 +219,6 @@ void func_001ec5c8(PppPObj* o, M* m, PppCmd* d)
 
 // 001ec728 (gap, written for the unit)
 namespace n001ec728 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -239,7 +256,6 @@ void func_001ec728(PppPObj* o, M* m, PppCmd* d)
 
 // 001ec888 (gap, written for the unit)
 namespace n001ec888 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -277,7 +293,6 @@ void func_001ec888(PppPObj* o, M* m, PppCmd* d)
 
 // 001ec9d8 (gap, written for the unit)
 namespace n001ec9d8 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -315,7 +330,6 @@ void func_001ec9d8(PppPObj* o, M* m, PppCmd* d)
 
 // 001ecb38 (gap, written for the unit)
 namespace n001ecb38 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -353,7 +367,6 @@ void func_001ecb38(PppPObj* o, M* m, PppCmd* d)
 
 // 001ecc98 (gap, written for the unit)
 namespace n001ecc98 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -391,7 +404,6 @@ void func_001ecc98(PppPObj* o, M* m, PppCmd* d)
 
 // 001ece30 (gap, written for the unit)
 namespace n001ece30 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -429,7 +441,6 @@ void func_001ece30(PppPObj* o, M* m, PppCmd* d)
 
 // 001ecfb0 (gap, written for the unit)
 namespace n001ecfb0 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" u8 ke_lns_default_head[];
@@ -545,8 +556,6 @@ static inline f32 W1573_VRand(void)
     asm volatile("addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvitof0.x $vf2, $vf2\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(u) : : "$8");
     return u;
 }
-struct W1573_RandArg { s32 id; s32 off; f32 a; f32 b; f32 c; u8 two; };
-struct W1573_T1 { u8 pad[12]; s32* p; };
 union W1573_FU { f32 f; s32 i; };
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
@@ -597,8 +606,6 @@ static inline f32 W1573_VRand(void)
     asm volatile("addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvitof0.x $vf2, $vf2\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(u) : : "$8");
     return u;
 }
-struct W1573_RandArg { s32 id; s32 off; f32 a; f32 b; f32 c; u8 two; };
-struct W1573_T1 { u8 pad[12]; s32* p; };
 union W1573_FU { f32 f; s32 i; };
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
@@ -864,8 +871,6 @@ static inline f32 vu0Rand(void) {
                  : "=r"(f) : : "$8");
     return f;
 }
-struct W1572_C8 { u8 r, g, b, a; };
-struct W1572_Arg8 { s32 id; s32 idx; W1572_C8 add; u8 flag; };
 union W1572_FU { f32 f; u8 c; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 ppp_stop asm("ppp_stop");
@@ -920,8 +925,6 @@ static inline f32 vu0Rand(void) {
                  : "=r"(f) : : "$8");
     return f;
 }
-struct W1572_C8 { u8 r, g, b, a; };
-struct W1572_Arg8 { s32 id; s32 idx; W1572_C8 add; u8 flag; };
 union W1572_FU { f32 f; u8 c; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 ppp_stop asm("ppp_stop");
@@ -1036,8 +1039,6 @@ static inline f32 vu0Rand(void) {
     return f;
 }
 union W1572_FU { f32 f; u8 c; };
-struct W1572_C16 { u16 r, g, b, a; };
-struct W1572_Arg16 { s32 id; s32 idx; W1572_C16 add; u8 flag; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
@@ -1092,8 +1093,6 @@ static inline f32 vu0Rand(void) {
     return f;
 }
 union W1572_FU { f32 f; u8 c; };
-struct W1572_C16 { u16 r, g, b, a; };
-struct W1572_Arg16 { s32 id; s32 idx; W1572_C16 add; u8 flag; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
@@ -1162,8 +1161,6 @@ f32 ppp_srand_fv_vrand2(u8 two) {
 
 // 001ee670 (was src/anon/batch_w1835.cpp)
 namespace n001ee670 {
-struct W1835V3 { f32 x, y, z; };
-struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
@@ -1221,8 +1218,6 @@ f32 ppp_srand_up_fv_vrand2(u8 two)
 
 // 001ee850 (was src/anon/batch_w1835.cpp)
 namespace n001ee850 {
-struct W1835V3 { f32 x, y, z; };
-struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
@@ -1281,8 +1276,6 @@ f32 ppp_srand_down_fv_vrand2(u8 two)
 
 // 001eea30 (was src/anon/batch_w1835.cpp)
 namespace n001eea30 {
-struct W1835V3 { f32 x, y, z; };
-struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
@@ -1354,7 +1347,6 @@ f32 ppp_srand_cv_vrand2(u8 a) {
 
 // 001eec28 (was src/anon/batch_w264.cpp)
 namespace n001eec28 {
-struct W264In8 { u32 id; union { s32 o; f32 fo; }; s8 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
@@ -1429,7 +1421,6 @@ f32 ppp_srand_up_cv_vrand2(u8 a) {
 
 // 001eee30 (was src/anon/batch_w264.cpp)
 namespace n001eee30 {
-struct W264In8 { u32 id; union { s32 o; f32 fo; }; s8 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
@@ -1576,7 +1567,6 @@ f32 ppp_srand_hcv_vrand2(u8 a)
 // 001ef238 (was src/anon/batch_w264.cpp)
 namespace n001ef238 {
 union W264H { u16 h; u8 b; };
-struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
@@ -1657,7 +1647,6 @@ f32 ppp_srand_up_hcv_vrand2(u8 a)
 // 001ef440 (was src/anon/batch_w264.cpp)
 namespace n001ef440 {
 union W264H { u16 h; u8 b; };
-struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
@@ -1739,7 +1728,6 @@ f32 ppp_srand_down_hcv_vrand2(u8 a)
 // 001ef648 (was src/anon/batch_w264.cpp)
 namespace n001ef648 {
 union W264H { u16 h; u8 b; };
-struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");

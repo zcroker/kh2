@@ -292,13 +292,31 @@ void pppDrawHookDraw(PppPObj* a, PppPrmHdr8ac8* b, PppCmd* c) {
 }  // namespace n001e9078
 
 // 001e90d8 (gap, written for the unit)
-namespace n001e90d8 {
+// shared by the functions below (was copied into each namespace)
+struct PMng;
+struct PObj;
+struct PDesc;
+struct V;
+struct Slot;
+struct Sys;
+struct Sys2;
+struct Arg1;
+struct Arg2;
+struct Col;
 struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
-extern "C" s32 ppp_stop;
-extern "C" PMng* ppp_part_mng;
 struct PObj { u32 p0, p4, p8; s32 id; };
 struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { f32 x; f32 y; f32 z; };
+struct Slot { u8 pad[28]; u32* h; s32 w32; };
+struct Sys { u8 pad[16]; Slot* slots; };
+struct Sys2 { u8 pad[16]; u8 a16[64]; u8 a80[64]; s32 w144; s32 w148; };
+struct Arg1 { s32 w0; s32 idx; };
+struct Arg2 { u8 pad[12]; s32* off; };
+struct Col { u8 pad[8]; u8 r, g, b, a; };
+
+namespace n001e90d8 {
+extern "C" s32 ppp_stop;
+extern "C" PMng* ppp_part_mng;
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
 void func_001e90d8(PObj* o, M* m, PDesc* d) asm("func_001e90d8");
@@ -315,8 +333,6 @@ void func_001e90d8(PObj* o, M* m, PDesc* d)
 
 // 001e9160 (gap, written for the unit)
 namespace n001e9160 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9160(u8* o, PDesc* d) asm("func_001e9160");
 void func_001e9160(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = v->y = v->z = 0.0f; }
@@ -324,12 +340,8 @@ void func_001e9160(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = 
 
 // 001e9188 (gap, written for the unit)
 namespace n001e9188 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
 void func_001e9188(PObj* o, M* m, PDesc* d) asm("func_001e9188");
@@ -346,8 +358,6 @@ void func_001e9188(PObj* o, M* m, PDesc* d)
 
 // 001e9250 (gap, written for the unit)
 namespace n001e9250 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9250(u8* o, PDesc* d) asm("func_001e9250");
 void func_001e9250(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = v->y = v->z = 0.0f; }
@@ -355,12 +365,8 @@ void func_001e9250(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = 
 
 // 001e9278 (gap, written for the unit)
 namespace n001e9278 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
 void func_001e9278(PObj* o, M* m, PDesc* d) asm("func_001e9278");
@@ -377,8 +383,6 @@ void func_001e9278(PObj* o, M* m, PDesc* d)
 
 // 001e9340 (gap, written for the unit)
 namespace n001e9340 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9340(u8* o, PDesc* d) asm("func_001e9340");
 void func_001e9340(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = v->y = v->z = 0.0f; }
@@ -386,11 +390,8 @@ void func_001e9340(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = 
 
 // 001e9368 (gap, written for the unit)
 namespace n001e9368 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
@@ -408,7 +409,6 @@ void func_001e9368(PObj* o, M* m, PDesc* d)
 
 // 001e93f0 (gap, written for the unit)
 namespace n001e93f0 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e93f0(u8* o, PDesc* d) asm("func_001e93f0");
@@ -417,11 +417,8 @@ void func_001e93f0(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = 
 
 // 001e9410 (gap, written for the unit)
 namespace n001e9410 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
@@ -439,7 +436,6 @@ void func_001e9410(PObj* o, M* m, PDesc* d)
 
 // 001e94d8 (gap, written for the unit)
 namespace n001e94d8 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e94d8(u8* o, PDesc* d) asm("func_001e94d8");
@@ -448,11 +444,8 @@ void func_001e94d8(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = 
 
 // 001e94f8 (gap, written for the unit)
 namespace n001e94f8 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
@@ -470,7 +463,6 @@ void func_001e94f8(PObj* o, M* m, PDesc* d)
 
 // 001e95c0 (gap, written for the unit)
 namespace n001e95c0 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e95c0(u8* o, PDesc* d) asm("func_001e95c0");
@@ -479,12 +471,8 @@ void func_001e95c0(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = 
 
 // 001e95e0 (gap, written for the unit)
 namespace n001e95e0 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
 void func_001e95e0(PObj* o, M* m, PDesc* d) asm("func_001e95e0");
@@ -501,8 +489,6 @@ void func_001e95e0(PObj* o, M* m, PDesc* d)
 
 // 001e9668 (gap, written for the unit)
 namespace n001e9668 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9668(u8* o, PDesc* d) asm("func_001e9668");
 void func_001e9668(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = v->y = v->z = 0.0f; }
@@ -510,12 +496,8 @@ void func_001e9668(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = 
 
 // 001e9690 (gap, written for the unit)
 namespace n001e9690 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
 void func_001e9690(PObj* o, M* m, PDesc* d) asm("func_001e9690");
@@ -532,8 +514,6 @@ void func_001e9690(PObj* o, M* m, PDesc* d)
 
 // 001e9758 (gap, written for the unit)
 namespace n001e9758 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9758(u8* o, PDesc* d) asm("func_001e9758");
 void func_001e9758(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = v->y = v->z = 0.0f; }
@@ -541,12 +521,8 @@ void func_001e9758(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = 
 
 // 001e9780 (gap, written for the unit)
 namespace n001e9780 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
 void func_001e9780(PObj* o, M* m, PDesc* d) asm("func_001e9780");
@@ -563,8 +539,6 @@ void func_001e9780(PObj* o, M* m, PDesc* d)
 
 // 001e9848 (gap, written for the unit)
 namespace n001e9848 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9848(u8* o, PDesc* d) asm("func_001e9848");
 void func_001e9848(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = v->y = v->z = 0.0f; }
@@ -576,8 +550,6 @@ struct PMng { u8 pad[48]; u8 col[16]; u8 pad2[0xa8 - 64]; u64 f0 : 8; u64 f1 : 8
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 extern "C" s32 D_00352c38;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct C4 { u16 x, y, z, w; };
 struct V { C4 c; u8 r, g, b, a; };
 struct PP { u8 pad[160]; V v; };
@@ -606,7 +578,6 @@ void func_001e9870(PObj* o, M* m, PDesc* d)
 
 // 001e99f0 (gap, written for the unit)
 namespace n001e99f0 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x; u16 y; u16 z; u16 w; };
 struct PP { u8 pad[160]; V v; };
 void func_001e99f0(u8* o, PDesc* d) asm("func_001e99f0");
@@ -615,11 +586,8 @@ void func_001e99f0(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = 
 
 // 001e9a18 (gap, written for the unit)
 namespace n001e9a18 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x; u16 y; u16 z; u16 w; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
@@ -637,7 +605,6 @@ void func_001e9a18(PObj* o, M* m, PDesc* d)
 
 // 001e9af8 (gap, written for the unit)
 namespace n001e9af8 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x; u16 y; u16 z; u16 w; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9af8(u8* o, PDesc* d) asm("func_001e9af8");
@@ -646,11 +613,8 @@ void func_001e9af8(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[1]))->v; v->x = 
 
 // 001e9b20 (gap, written for the unit)
 namespace n001e9b20 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x; u16 y; u16 z; u16 w; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
@@ -668,7 +632,6 @@ void func_001e9b20(PObj* o, M* m, PDesc* d)
 
 // 001e9c00 (gap, written for the unit)
 namespace n001e9c00 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x; u16 y; u16 z; u16 w; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9c00(u8* o, PDesc* d) asm("func_001e9c00");
@@ -717,7 +680,6 @@ void pppVertexAttend(PppPObj* base, PppPrmVtx8ac8* a1, PppCmd* a2) {
 
 // 001e9d30 (gap, written for the unit)
 namespace n001e9d30 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x, y; };
 struct PP { u8 pad[160]; V v; };
 void func_001e9d30(u8* o, PDesc* d) asm("func_001e9d30");
@@ -837,7 +799,6 @@ void func_001ea0e0(void) {}
 
 // 001ea0e8 (gap, written for the unit)
 namespace n001ea0e8 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x, y; };
 struct PP { u8 pad[160]; V v; };
 void func_001ea0e8(u8* o, PDesc* d) asm("func_001ea0e8");
@@ -934,7 +895,6 @@ void pppVertexApLc(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c)
 
 // 001ea440 (gap, written for the unit)
 namespace n001ea440 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x, y; };
 struct PP { u8 pad[160]; V v; };
 void func_001ea440(u8* o, PDesc* d) asm("func_001ea440");
@@ -1017,11 +977,8 @@ void pppVertexApAt(s32 base, Obj4d8* o, Arg4d8* arg)
 
 // 001ea6c0 (gap, written for the unit)
 namespace n001ea6c0 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { f32 x, v, a; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; s32 pad[2]; f32 x, v, a; };
@@ -1073,7 +1030,6 @@ void pppDrawVtMime(u8* base, W1944MorphKeys* k, W1944MorphCtx* c)
 
 // 001ea8d8 (gap, written for the unit)
 namespace n001ea8d8 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { f32 x, y, z; s32 w; };
 struct PP { u8 pad[160]; V v; };
 void func_001ea8d8(u8* o, PDesc* d) asm("func_001ea8d8");
@@ -1082,8 +1038,6 @@ void func_001ea8d8(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = 
 
 // 001ea900 (gap, written for the unit)
 namespace n001ea900 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
-struct V { f32 x; f32 y; f32 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001ea900(u8* o, PDesc* d) asm("func_001ea900");
 void func_001ea900(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = v->y = v->z = 0.0f; }
@@ -1606,7 +1560,6 @@ void pppDrawMatrixWood(void)
 
 // 001eb508 (gap, written for the unit)
 namespace n001eb508 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 extern "C" u8* D_01d9ea94;
 void func_001eb508(u8* o, void* m, PDesc* d) asm("func_001eb508");
 void func_001eb508(u8* o, void* m, PDesc* d) { D_01d9ea94 = ((PppPObj*)o)->work + d->off[0]; }
@@ -1618,12 +1571,6 @@ struct Prm {
     s32 flags; void* p4; u16 h8; u8 b10; u8 pad11; s32 w12; s32 w16; s32 w20;
     u8 c24, c25, c26, c27; s32 w28; void* p32; void* p36; void* p40; void* p44; s32 w48; s32 w52; s32 w56; s32 w60; s32 w64; s32 w68; s32 w72; u8 b76; u8 b77; u8 pad78[2]; s32 pad80[4];
 };
-struct Slot { u8 pad[28]; u32* h; s32 w32; };
-struct Sys { u8 pad[16]; Slot* slots; };
-struct Sys2 { u8 pad[16]; u8 a16[64]; u8 a80[64]; s32 w144; s32 w148; };
-struct Arg1 { s32 w0; s32 idx; };
-struct Arg2 { u8 pad[12]; s32* off; };
-struct Col { u8 pad[8]; u8 r, g, b, a; };
 extern Sys* ppp_data_header asm("ppp_data_header");
 extern Sys2* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
@@ -1729,7 +1676,6 @@ void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b) {
 
 // 001eb7a0 (gap, written for the unit)
 namespace n001eb7a0 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { f32 a; f32 b; f32 c; f32 d; f32 e; f32 f; };
 struct PP { u8 pad[160]; V v; };
 void func_001eb7a0(u8* o, PDesc* d) asm("func_001eb7a0");
@@ -1738,11 +1684,8 @@ void func_001eb7a0(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[2]))->v; v->a = 
 
 // 001eb7d0 (gap, written for the unit)
 namespace n001eb7d0 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { f32 a, b, c, d, e, f; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; s32 pad; f32 a, b, c, d, e, f; };
@@ -1769,12 +1712,6 @@ struct Prm {
     union { s32 flags; struct { u32 lo : 4; u32 b4 : 1; } bits; }; void* p4; u16 h8; u8 b10; u8 pad11; s32 w12; s32 w16; s32 w20;
     u8 c24, c25, c26, c27; s32 w28; void* p32; void* p36; void* p40; void* p44; s32 w48; s32 w52; s32 w56; s32 w60; s32 w64; s32 w68; s32 w72; u8 b76; u8 b77; u8 pad78[2]; s32 pad80[4];
 };
-struct Slot { u8 pad[28]; u32* h; s32 w32; };
-struct Sys { u8 pad[16]; Slot* slots; };
-struct Sys2 { u8 pad[16]; u8 a16[64]; u8 a80[64]; s32 w144; s32 w148; };
-struct Arg1 { s32 w0; s32 idx; };
-struct Arg2 { u8 pad[12]; s32* off; };
-struct Col { u8 pad[8]; u8 r, g, b, a; };
 struct Pos { f32 x, y, z, w; };
 extern Sys* ppp_data_header asm("ppp_data_header");
 extern Sys2* ppp_cur_pobj asm("ppp_cur_pobj");
@@ -1826,7 +1763,6 @@ void pppDrawMdlTsDraw(u8* base, Arg1* a, Arg2* b) {
 
 // 001eba20 (gap, written for the unit)
 namespace n001eba20 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u16 x; u16 y; u16 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001eba20(u8* o, PDesc* d) asm("func_001eba20");
@@ -1835,10 +1771,8 @@ void func_001eba20(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = 
 
 // 001eba40 (gap, written for the unit)
 namespace n001eba40 {
-struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct AK { u8 p0[2]; s16 dur; s8 flags; u8 p5[3]; };
 struct AN { u8 p0[6]; s16 count; u8 p8[8]; AK k[1]; };
 struct AE { AN* an; u32 p4; };
@@ -1917,8 +1851,6 @@ struct E16 { u32 p0; u8* obj; u32 p8, pc; };
 struct PMng { u8 pad[0x80]; E16* tbl; u8 pad2[0xa8 - 0x84]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PObj { u32 p0, p4, p8; s32 id; };
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V3 { f32 x, y, z; };
 extern "C" V3 ke_lns_default_head;
 struct V { f32 x, y, z; V3* src; };
@@ -1944,7 +1876,6 @@ void func_001ebc30(PObj* o, M* m, PDesc* d)
 
 // 001ebcd8 (gap, written for the unit)
 namespace n001ebcd8 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u8 a, b; };
 struct PP { u8 pad[160]; V v; };
 void func_001ebcd8(u8* o, PDesc* d) asm("func_001ebcd8");
@@ -1999,7 +1930,6 @@ void pppPointAp(u8* a0, W1836EbArg1* a1, W1836EbArg2* a2)
 
 // 001ebe28 (gap, written for the unit)
 namespace n001ebe28 {
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct V { u8 a, b; };
 struct PP { u8 pad[160]; V v; };
 void func_001ebe28(u8* o, PDesc* d) asm("func_001ebe28");

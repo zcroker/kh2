@@ -374,12 +374,16 @@ void func_001f4d90(u8* obj, u8* in, Ctx* ctx) {
 }  // namespace n001f4d90
 
 // 001f4e18 (was src/anon/batch_w1760_nsa.cpp)
+// shared by the functions below (was copied into each namespace)
+struct W1760S2;
+struct W1760S3;
+struct W1760S2 { u8 pad[0x6c]; s32 a; u64 b, c, d, e; };
+struct W1760S3 { u8 pad[0xc]; s32 a; u8 p2[0x24 - 0x10]; s32 b; u8 p3[4]; s32 c; };
+
 namespace n001f4e18 {
 void KeThCp_Init(void*) asm("KeThCp_Init");
 // 0x00196328: definition moved into src/anon/unit_00195d00.cpp
 
-struct W1760S2 { u8 pad[0x6c]; s32 a; u64 b, c, d, e; };
-struct W1760S3 { u8 pad[0xc]; s32 a; u8 p2[0x24 - 0x10]; s32 b; u8 p3[4]; s32 c; };
 /*TARGET 001f4e18*/
 void pppKeThCon(u8* self, u8* t) asm("pppKeThCon");
 void pppKeThCon(u8* self, u8* t) {
@@ -400,8 +404,6 @@ void pppKeThCon(u8* self, u8* t) {
 
 // 001f4e78 (gap, written for the unit)
 namespace n001f4e78 {
-struct W1760S2 { u8 pad[0x6c]; s32 a; u64 b, c, d, e; };
-struct W1760S3 { u8 pad[0xc]; s32 a; u8 p2[0x24 - 0x10]; s32 b; u8 p3[4]; s32 c; };
 void func_001f4e78(u8* self, u8* t) asm("func_001f4e78");
 void func_001f4e78(u8* self, u8* t) {
     u8* q = self + ((PppCmd*)t)->offs[0];

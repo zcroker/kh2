@@ -641,8 +641,11 @@ u32 munnydraw_is_exist(void* a0) {
 }  // namespace n00290060
 
 // 00290098 (from src/anon/batch_w90.cpp)
-namespace n00290098 {
+// shared by the functions below (was copied into each namespace)
+struct VObj;
 struct VObj { void** vt; };
+
+namespace n00290098 {
 // 00290098
 union HeapRef { u8* p; u32 w; };
 extern HeapRef dk_obj2d_heap asm("dk_obj2d_heap");
@@ -831,7 +834,6 @@ void timedraw_restore_seq(u8* p) {
 // 00290488 (from src/anon/batch_w65.cpp)
 namespace n00290488 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
-struct VObj { void** vt; };
 // 0028da70: moved to src/anon/unit_0028c878.cpp
 
 void timedraw_leave_parts(VObj** p) asm("timedraw_leave_parts");

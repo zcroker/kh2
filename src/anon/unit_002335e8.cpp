@@ -15,8 +15,14 @@
 asm("fptoui = _Z12__fixunssfsif");
 
 // 002335e8 (was gap)
-namespace n002335e8 {
+// shared by the functions below (was copied into each namespace)
+struct V3;
+struct Q234460;
 struct V3 { f32 x, y, z; };
+// Ring-buffered command queue (64 entries).
+struct Q234460 { s32 type; s32 id; u32 a[6]; };
+
+namespace n002335e8 {
 f32 func_002335e8(const V3* v) asm("func_002335e8");
 f32 func_002335e8(const V3* v) {
     return __builtin_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
@@ -25,7 +31,6 @@ f32 func_002335e8(const V3* v) {
 
 // 00233618 (was gap)
 namespace n00233618 {
-struct V3 { f32 x, y, z; };
 f32 func_00233618(const V3* a, const V3* b) asm("func_00233618");
 f32 func_00233618(const V3* a, const V3* b) {
     V3 d;
@@ -678,8 +683,6 @@ s32 YI__MCARD__queue_read(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
 namespace n00234460 {
 // 0x001e2238: definition moved into src/anon/unit_001e0cb8.cpp
 
-// Ring-buffered command queue (64 entries).
-struct Q234460 { s32 type; s32 id; u32 a[6]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern Q234460 yi_mcard_queue[64] asm("yi_mcard_queue");
@@ -707,8 +710,6 @@ s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
 namespace n002344c0 {
 // 0x001e2238: definition moved into src/anon/unit_001e0cb8.cpp
 
-// Ring-buffered command queue (64 entries).
-struct Q234460 { s32 type; s32 id; u32 a[6]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern Q234460 yi_mcard_queue[64] asm("yi_mcard_queue");

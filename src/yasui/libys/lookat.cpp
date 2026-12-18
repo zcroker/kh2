@@ -179,10 +179,13 @@ void func_001b0700(u8* look, f32 duration) {
 }
 
 // ==== from src/anon/batch_w44.cpp
+// shared by the functions below (was copied into each namespace)
+struct Q16;
+struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
+
 namespace src5 {
 
 
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 
 }
@@ -304,7 +307,6 @@ static inline f32 vu0_normalize_nr(Q16& v) {
 
 // 1b08c8
 namespace lookat {
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void func_001b08c8(u8* p, const Q16* v) asm("func_001b08c8");
 void func_001b08c8(u8* p, const Q16* v) {
     Q16* d = (Q16*)(p + 32);

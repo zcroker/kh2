@@ -286,9 +286,12 @@ void YS__ABILITY__check(u8* p) {
 }  // namespace n001c3060
 
 // ---- 001c3150 from src/anon/batch_wcx2.cpp
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n001c3150 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -433,7 +436,6 @@ void progress_table_set_epsd(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001c3670 from src/anon/batch_wcx2.cpp
 namespace n001c3670 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;

@@ -45,12 +45,19 @@ void func_001ef780(u8* o, u8* t) {
 }
 
 // 001ef7b0 (gap, written for the unit)
-namespace n001ef7b0 {
+// shared by the functions below (was copied into each namespace)
+struct M;
+struct O;
+struct C;
+struct V;
 struct M { u8 pad[0xa8]; u64 flags; };
-struct S { s32 a, b, c; f32 x, y, n; f32 u, v, w; };
-struct P { s32 id; s32 a, b, c; f32 x, y; f32 u, v, w; };
 struct O { u8 pad[12]; s32 id; };
 struct C { u8 pad[12]; s32* ofs; };
+struct V { f32 x, y, z; };
+
+namespace n001ef7b0 {
+struct S { s32 a, b, c; f32 x, y, n; f32 u, v, w; };
+struct P { s32 id; s32 a, b, c; f32 x, y; f32 u, v, w; };
 extern s32 ppp_stop asm("ppp_stop");
 extern M* ppp_part_mng asm("ppp_part_mng");
 static inline f32 vsqrt(f32 x) {
@@ -197,11 +204,7 @@ u32 pppMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001efb58 (gap, written for the unit)
 namespace n001efb58 {
-struct V { f32 x, y, z; };
 struct P { s32 id; V v; };
-struct M { u8 pad[0xa8]; u64 flags; };
-struct O { u8 pad[12]; s32 id; };
-struct C { u8 pad[12]; s32* ofs; };
 extern s32 ppp_stop asm("ppp_stop");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern M* ppp_part_mng asm("ppp_part_mng");
@@ -256,9 +259,6 @@ u32 pppAngMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001efc60 {
 struct V { s32 x, y, z; };
 struct P { s32 id; V v; };
-struct M { u8 pad[0xa8]; u64 flags; };
-struct O { u8 pad[12]; s32 id; };
-struct C { u8 pad[12]; s32* ofs; };
 extern s32 ppp_stop asm("ppp_stop");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern M* ppp_part_mng asm("ppp_part_mng");
@@ -310,11 +310,7 @@ u32 pppSclMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001efd78 (gap, written for the unit)
 namespace n001efd78 {
-struct V { f32 x, y, z; };
 struct P { s32 id; V v; };
-struct M { u8 pad[0xa8]; u64 flags; };
-struct O { u8 pad[12]; s32 id; };
-struct C { u8 pad[12]; s32* ofs; };
 extern s32 ppp_stop asm("ppp_stop");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern M* ppp_part_mng asm("ppp_part_mng");
@@ -398,7 +394,6 @@ void func_001eff48(u8* o, u8* t) { ((PppLoopWork*)(((PppPObj*)o)->work + ((PppCm
 
 // 001eff60 (gap, written for the unit)
 namespace n001eff60 {
-struct V { f32 x, y, z; };
 struct T { s32 id; V v; };
 struct S { V v; T* t; };
 void func_001eff60(u8* o, u8* t) asm("func_001eff60");
@@ -584,7 +579,6 @@ void func_001f02c8(u8* o, u8* t) { ((PppLoopWork*)(((PppPObj*)o)->work + ((PppCm
 
 // 001f02e0 (gap, written for the unit)
 namespace n001f02e0 {
-struct V { f32 x, y, z; };
 struct T { s32 id; V v; };
 struct S { V v; T* t; };
 void func_001f02e0(u8* o, u8* t) asm("func_001f02e0");

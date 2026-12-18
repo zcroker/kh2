@@ -479,8 +479,36 @@ void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj(u8* p, u32 a, u32 b) {
 }  // namespace n002daa98
 
 // 002daae0 (was never written: gap function)
-namespace n002daae0 {
+// shared by the functions below (was copied into each namespace)
+struct V;
+struct Z;
+struct B;
+struct W2040Ent;
+struct W2040Obj;
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
+struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
+struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
+struct W2040Ent { u32 a; u32 b; s32 v; };
+struct W2040Obj {
+    u8* vt;
+    u8 pad04[0x58];
+    s32 f5c;
+    s32 f60;
+    f32 f64, f68, f6c;
+    s32 f70;
+    s32 f74[3];
+    s32 f80;
+    u8 pad84[0x100 - 0x84];
+    u8 m100[0x7e20 - 0x100];
+    u8 m7e20[0x8060 - 0x7e20];
+    u8 f8060;
+    u8 pad8061[3];
+    s32 f8064;
+    u8 pad8068[0x10];
+    u8 m8078[0x10];
+};
+
+namespace n002daae0 {
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -498,8 +526,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 u32 func_002daae0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002daae0");
 u32 func_002daae0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -552,7 +578,6 @@ void Ti__MGHachimitsuGimObj__dtor_delete(void** p) {
 
 // 002dab68 (was never written: gap function)
 namespace n002dab68 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -570,8 +595,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002dab68(u8* p) asm("func_002dab68");
 void func_002dab68(u8* p) {
@@ -600,7 +623,6 @@ void YS__OBJ__VTABLE_MGHachimitsuGimObj__exec(BD_VALUE* bd) { YS__OBJ___OVR_exec
 
 // 002dabe8 (was never written: gap function)
 namespace n002dabe8 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -618,8 +640,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002dabe8(u8* p) asm("func_002dabe8");
 void func_002dabe8(u8* p) {
@@ -729,7 +749,6 @@ void Ti__MGHachimitsuGopher__dtor_delete(void** p) {
 
 // 002dad78 (was never written: gap function)
 namespace n002dad78 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -747,8 +766,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002dad78(u8* p) asm("func_002dad78");
 void func_002dad78(u8* p) {
@@ -899,7 +916,6 @@ void Ti__MGHachimitsuGopher___OVR_exec(u8* o) {
 
 // 002db188 (was never written: gap function)
 namespace n002db188 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -917,8 +933,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002db188(u8* p) asm("func_002db188");
 void func_002db188(u8* p) {
@@ -1139,7 +1153,6 @@ void Ti__MGHachimitsuYukidama__dtor_delete(void** p) {
 
 // 002db5b8 (was never written: gap function)
 namespace n002db5b8 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -1157,8 +1170,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002db5b8(u8* p) asm("func_002db5b8");
 void func_002db5b8(u8* p) {
@@ -1276,7 +1287,6 @@ void Ti__MGHachimitsuPod__dtor_delete(void** p) {
 
 // 002db768 (was never written: gap function)
 namespace n002db768 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -1294,8 +1304,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002db768(u8* p) asm("func_002db768");
 void func_002db768(u8* p) {
@@ -1657,7 +1665,6 @@ void Ti__MGHachimitsuPo__separate(Ob2dbd30* self, f32 x) {
 
 // 002dbf38 (was never written: gap function)
 namespace n002dbf38 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -1675,8 +1682,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002dbf38(u8* p) asm("func_002dbf38");
 void func_002dbf38(u8* p) { ((Z*)(p + 16))->Zero(); }
@@ -1852,25 +1857,6 @@ extern const char D_00375d48_def[8] asm("D_00375d48") __attribute__((aligned(4))
 
 // 002dc2b8 (was src/anon/batch_w2040.cpp)
 namespace n002dc2b8 {
-struct W2040Ent { u32 a; u32 b; s32 v; };
-struct W2040Obj {
-    u8* vt;
-    u8 pad04[0x58];
-    s32 f5c;
-    s32 f60;
-    f32 f64, f68, f6c;
-    s32 f70;
-    s32 f74[3];
-    s32 f80;
-    u8 pad84[0x100 - 0x84];
-    u8 m100[0x7e20 - 0x100];
-    u8 m7e20[0x8060 - 0x7e20];
-    u8 f8060;
-    u8 pad8061[3];
-    s32 f8064;
-    u8 pad8068[0x10];
-    u8 m8078[0x10];
-};
 void func_00102c80(void) asm("func_00102c80");
 void func_00144450(void*) asm("func_00144450");
 W2040Ent* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
@@ -1942,25 +1928,6 @@ void Ti__MGJump__MGJump_2(W2040Obj* self, s32 x, s32 y) {
 
 // 002dc4e0 (was src/anon/batch_w2040.cpp)
 namespace n002dc4e0 {
-struct W2040Ent { u32 a; u32 b; s32 v; };
-struct W2040Obj {
-    u8* vt;
-    u8 pad04[0x58];
-    s32 f5c;
-    s32 f60;
-    f32 f64, f68, f6c;
-    s32 f70;
-    s32 f74[3];
-    s32 f80;
-    u8 pad84[0x100 - 0x84];
-    u8 m100[0x7e20 - 0x100];
-    u8 m7e20[0x8060 - 0x7e20];
-    u8 f8060;
-    u8 pad8061[3];
-    s32 f8064;
-    u8 pad8068[0x10];
-    u8 m8078[0x10];
-};
 void func_00102c80(void) asm("func_00102c80");
 void func_00144450(void*) asm("func_00144450");
 W2040Ent* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
@@ -2313,7 +2280,6 @@ void Ti__MGJump__draw(s32 arg)
 
 // 002dcc38 (was never written: gap function)
 namespace n002dcc38 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -2331,8 +2297,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002dcc38(void) asm("func_002dcc38");
 void func_002dcc38(void) {}
@@ -2340,7 +2304,6 @@ void func_002dcc38(void) {}
 
 // 002dcc40 (was never written: gap function)
 namespace n002dcc40 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -2358,8 +2321,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 s32 func_002dcc40(u8* p, s32 v) asm("func_002dcc40");
 s32 func_002dcc40(u8* p, s32 v) {
@@ -2597,7 +2558,6 @@ u32 Ti__MGJump__task_exec_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002dd1c8 (was never written: gap function)
 namespace n002dd1c8 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -2615,8 +2575,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 void func_002dd1c8(void) asm("func_002dd1c8");
 void func_002dd1c8(void) {}
@@ -2660,7 +2618,6 @@ float func_002dd218(u8* a) { return -(Ti__Cord__init(a+256) + 300.0f); }
 
 // 002dd248 (was never written: gap function)
 namespace n002dd248 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -2678,8 +2635,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 s32 func_002dd248(void) asm("func_002dd248");
 s32 func_002dd248(void) { return 1; }
@@ -2724,7 +2679,6 @@ f32 Ti__MGJump__cfg_get_field74() {
 
 // 002dd2d0 (was never written: gap function)
 namespace n002dd2d0 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -2742,8 +2696,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 f32 func_002dd2d0(void) asm("func_002dd2d0");
 f32 func_002dd2d0(void) { return 0.0f; }
@@ -2785,7 +2737,6 @@ f32 Ti__MGJump__clamp_to_move_range(u32 a0, f32 a1) {
 
 // 002dd398 (was never written: gap function)
 namespace n002dd398 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -2803,8 +2754,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 s32 func_002dd398(void) asm("func_002dd398");
 s32 func_002dd398(void) { return 1; }
@@ -2909,7 +2858,6 @@ void Ti__MGJump__start_special_mode(W1794_S0 *arg0, s32 arg1) {
 
 // 002dd5f0 (was never written: gap function)
 namespace n002dd5f0 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
@@ -2927,8 +2875,6 @@ void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-struct Z { f32 x, y, z, w; void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); } } __attribute__((aligned(16)));
-struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 
 s32 func_002dd5f0(u8* p, f32* v) asm("func_002dd5f0");
 s32 func_002dd5f0(u8* p, f32* v)

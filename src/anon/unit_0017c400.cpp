@@ -84,9 +84,12 @@ void YS__OBJ__prepare_jump(W1784C4* c, W1784QV* v) {
 }  // namespace x8
 
 // 0017c578 (src/anon/batch_w76.cpp)
+// shared by the functions below (was copied into each namespace)
+struct Q16;
+struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
+
 namespace x9 {
 f32* YS__OBJ__get_pos(YsObj17c400*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 s32 func_00114620(u32) asm("func_00114620");
 u32 func_0016a070(u32) asm("func_0016a070");
 s32 YS__ITEM__GetNum(s32, u32) asm("YS__ITEM__GetNum");
@@ -236,7 +239,6 @@ void YS__ACTION_JUMP__control(void* self, Obj17* o)
 
 // 0017c870 (src/anon/batch_w53.cpp)
 namespace x12 {
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct NoTail { ~NoTail() {} };
 struct S349 { u8 pad[736]; u8 a[16]; u8 b[480]; u8 c; };

@@ -37,10 +37,16 @@ void kn__IKAdjust__ctor(void* p) {  // vec4_zero
 }  // namespace n0011c138
 
 // 0011c148 (was src/anon/batch_wcx2.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct NoTail;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+// Local with a non-trivial destructor: keeps the final call a jal instead of a sibcall.
+struct NoTail { ~NoTail() {} };
+
 namespace n0011c148 {
 struct VA14;
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -185,9 +191,6 @@ typedef void (*ObjFn)(Obj*, ...);
 struct Obj {
     ObjFn* vt;
 };
-struct NoTail {
-    ~NoTail() {}
-};
 void kn__ModelObj__destroyAnimationList(u8*, u32) asm("kn__ModelObj__destroyAnimationList");
 void kn__ModelObj__unlink(u8*) asm("kn__ModelObj__unlink");
 struct Node11c {
@@ -219,8 +222,6 @@ void kn__ModelObj__release(KnModelObj* p) {
 
 // 0011c3b0 (was src/anon/batch_w53.cpp)
 namespace n0011c3b0 {
-// Local with a non-trivial destructor: keeps the final call a jal instead of a sibcall.
-struct NoTail { ~NoTail() {} };
 struct Node12 { u32 pad[3]; Node12* next; };
 typedef void (*Fn1)(void*, void*);
 void kn__ModelObj__destroyAnimationList(u8*, u32) asm("kn__ModelObj__destroyAnimationList");
@@ -478,7 +479,6 @@ namespace n0011ca20 {
 struct VA14;
 struct Mdl11ca20;
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }

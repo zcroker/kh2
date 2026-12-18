@@ -6,8 +6,13 @@
 // the declarations of the source it was matched in (namespace nADDR); every symbol is bound by asm label.
 
 // 002e99c8 (gap): twin of Ts__TARGET_SEARCHER__init below
-namespace n002e99c8 {
+// shared by the functions below (was copied into each namespace)
+struct T;
+struct VecD;
 struct T { u32 a; u32 b; u32 c; u32 d; u32 e; f32 r; f32 ang; };
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
+namespace n002e99c8 {
 extern "C" void func_002e99c8(T* p, u32 a1) {
     p->a = a1;
     p->b = 0;
@@ -21,7 +26,6 @@ extern "C" void func_002e99c8(T* p, u32 a1) {
 
 // 002e9a00 (from src/anon/auto200_999.cpp)
 namespace n002e9a00 {
-struct T { u32 a; u32 b; u32 c; u32 d; u32 e; f32 r; f32 ang; };
 void Ts__TARGET_SEARCHER__init(T* p, u32 a1) asm("Ts__TARGET_SEARCHER__init");
 void Ts__TARGET_SEARCHER__init(T* p, u32 a1) {
     p->a = a1;
@@ -65,7 +69,6 @@ L_fail:
 namespace n002e9a78 {
 // 128-bit copies (lq/sq) are hand-written asm in the original.
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -177,7 +180,6 @@ void func_002e9cb8(u8* a0, u32 a1, u32 a2) {
 namespace n002e9d08 {
 // 128-bit copies (lq/sq) are hand-written asm in the original.
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -304,7 +306,6 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 // 00185138: moved to src/anon/unit_00183088.cpp
 
 struct B32 { f32 a, y, c; u32 d; Vec4 pos; };
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 void YS__COLLISION__set(B32*, u8*, u32) asm("YS__COLLISION__set");
 struct VA14;
 struct VA14 {

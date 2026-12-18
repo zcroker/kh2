@@ -233,12 +233,27 @@ s32 lightcycle_player_is_running(u8* o) {
 }  // namespace n001cf560
 
 // ---- 001cf5b0 from src/anon/match_001cf5b0_nsa.cpp
+// shared by the functions below (was copied into each namespace)
+struct W1807V4s;
+struct W1807Cam;
+struct Vq;
+struct VecD;
+struct VA14;
+struct NoTail;
+struct W1807V4s { f32 x, y, z, w; void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
+struct W1807Cam { u32 vt; u8 pad[2924]; W1807V4s a; W1807V4s b; f32 r0, r1, r2, r3; u32 z0, z1; };
+struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+struct VA14 {
+    f32 x, y, z, w;
+    VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
+} __attribute__((aligned(16)));
+struct NoTail { ~NoTail() {} };
+
 namespace n001cf5b0 {
 void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void func_00158a90(void*) asm("func_00158a90");
 extern u8 ys_nmplayer_vtable[] asm("ys_nmplayer_vtable");
-struct W1807V4s { f32 x, y, z, w; void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
-struct W1807Cam { u32 vt; u8 pad[2924]; W1807V4s a; W1807V4s b; f32 r0, r1, r2, r3; u32 z0, z1; };
 void YS__NMPLAYER__NMPLAYER_base(W1807Cam* p, u32 a1, u32 a2, u32 a3) asm("YS__NMPLAYER__NMPLAYER_base");
 void YS__NMPLAYER__NMPLAYER_base(W1807Cam* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 11, a2, a3);
@@ -256,8 +271,6 @@ namespace n001cf698 {
 void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void func_00158a90(void*) asm("func_00158a90");
 extern u8 ys_nmplayer_vtable[] asm("ys_nmplayer_vtable");
-struct W1807V4s { f32 x, y, z, w; void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
-struct W1807Cam { u32 vt; u8 pad[2924]; W1807V4s a; W1807V4s b; f32 r0, r1, r2, r3; u32 z0, z1; };
 void YS__NMPLAYER__NMPLAYER(W1807Cam* p, u32 a1, u32 a2, u32 a3) asm("YS__NMPLAYER__NMPLAYER");
 void YS__NMPLAYER__NMPLAYER(W1807Cam* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 11, a2, a3);
@@ -272,7 +285,6 @@ void YS__NMPLAYER__NMPLAYER(W1807Cam* p, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001cf780 gap (never-written function)
 namespace g001cf780 {
-struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 static inline void VZero(void* p) { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p) : "memory"); }
 void func_001780d8(u8*) asm("func_001780d8");
 void func_00198860(u8*, s32) asm("func_00198860");
@@ -329,7 +341,6 @@ void YS__NMPLAYER___OVR_control(u8* a0)
 
 // ---- 001cf8a8 gap (never-written function)
 namespace g001cf8a8 {
-struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 void func_001cf8a8(u8* p) asm("func_001cf8a8");
 void func_001cf8a8(u8* p) { *(Vq*)U1CF_PL(p)->movement = *(Vq*)U1CF_PL(p)->command->move_vec; }
 }  // namespace g001cf8a8
@@ -337,12 +348,6 @@ void func_001cf8a8(u8* p) { *(Vq*)U1CF_PL(p)->movement = *(Vq*)U1CF_PL(p)->comma
 // ---- 001cf8d0 from src/anon/batch_wcx2.cpp
 namespace n001cf8d0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
-struct VA14;
-struct VA14 {
-    f32 x, y, z, w;
-    VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
-} __attribute__((aligned(16)));
 static inline VA14 operator-(const VecD& a, const VecD& b)
 {
     VA14 r;
@@ -421,12 +426,6 @@ void YS__NMPLAYER__set_lamp(u8* p, s32 mode) {
 // ---- 001cfac0 from src/anon/batch_wcx2.cpp
 namespace n001cfac0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
-struct VA14;
-struct VA14 {
-    f32 x, y, z, w;
-    VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
-} __attribute__((aligned(16)));
 static inline VA14 operator-(const VecD& a, const VecD& b)
 {
     VA14 r;
@@ -576,7 +575,6 @@ extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 extern u8 ys_party_vtable[] asm("ys_party_vtable");
 extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
-struct NoTail { ~NoTail() {} };
 void YS__MICKEY__dtor_base(u8* p) asm("YS__MICKEY__dtor_base");
 void YS__MICKEY__dtor_base(u8* p) {
     NoTail g;
@@ -596,7 +594,6 @@ void YS__MICKEY__dtor_base(u8* p) {
 
 // ---- 001cfeb0 from src/anon/batch_w62.cpp
 namespace n001cfeb0 {
-struct NoTail { ~NoTail() {} };
 void func_001c8d98(u8*, u32) asm("func_001c8d98");
 void YS__SACRIFICE__return_all(void) asm("YS__SACRIFICE__return_all");
 void func_001d2710(u8*) asm("func_001d2710");

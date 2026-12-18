@@ -32,8 +32,11 @@ void ppp_draw_mdl_loop_z_init(u32 a0, u32 a1) {
 }  // namespace n001f0868
 
 // 001f0898 (gap, written for the unit)
-namespace n001f0898 {
+// shared by the functions below (was copied into each namespace)
+struct XfCtx2;
 struct XfCtx2 { u8 pad[12]; s32* offs; };
+
+namespace n001f0898 {
 void func_001f0898(u8* base, XfCtx2* c) asm("func_001f0898");
 void func_001f0898(u8* base, XfCtx2* c) {
     *(u32*)(base + c->offs[2] + offsetof(PppPObj, work)) = 0;
@@ -43,7 +46,6 @@ void func_001f0898(u8* base, XfCtx2* c) {
 // 001f08b0 (gap, written for the unit)
 namespace n001f08b0 {
 typedef PppLoopZWork Osc;
-struct XfCtx2 { u8 pad[12]; s32* offs; };
 void func_001f08b0(u8* base, XfCtx2* c) asm("func_001f08b0");
 void func_001f08b0(u8* base, XfCtx2* c) {
     Osc* o = (Osc*)(base + c->offs[2] + offsetof(PppPObj, work));

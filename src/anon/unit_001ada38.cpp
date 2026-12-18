@@ -17,9 +17,12 @@
 #include "unit_001ada38_structs.hpp"
 
 // ---- 001ada38 from src/anon/batch_wcx2.cpp
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n001ada38 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -293,7 +296,6 @@ s32 filename_is_stream(const char* s)
 // ---- 001ae0a0 from src/anon/batch_wcx2.cpp
 namespace n001ae0a0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -408,7 +410,6 @@ u16 idx_name_crc16(const char* s) {
 namespace n001ae308 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;

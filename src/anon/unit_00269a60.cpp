@@ -215,6 +215,10 @@ B:
 }  // namespace n00269a60
 
 // 00269e20 (was src/anon/batch_w3714_g.cpp)
+// shared by the functions below (was copied into each namespace)
+struct E6;
+struct E6 { s16 a; s16 b; s16 c; };
+
 namespace n00269e20 {
 u32 func_00257770(void) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -223,7 +227,6 @@ s32 func_00269508(s32) asm("func_00269508");
 void func_0028dac8(u32, s32) asm("func_0028dac8");
 s32 func_0028be58(u32) asm("func_0028be58");
 void func_0028bdb8(u32) asm("func_0028bdb8");
-struct E6 { s16 a; s16 b; s16 c; };
 extern E6 D_00373798[] asm("D_00373798");
 extern E6 D_003737c8[] asm("D_003737c8");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
@@ -319,7 +322,6 @@ s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 func_0028be58(u32) asm("func_0028be58");
 void func_0028bd60(u32) asm("func_0028bd60");
-struct E6 { s16 a; s16 b; s16 c; };
 extern E6 D_00373798[] asm("D_00373798");
 extern E6 D_003737c8[] asm("D_003737c8");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");

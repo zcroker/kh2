@@ -120,8 +120,9 @@ void u_call0_00236200() {
 }  // namespace n00236200
 
 // 002362b0 (was src/anon/batch_w1886_nsa.cpp)
-namespace n002362b0 {
-/* 002362b0 */
+// shared by the functions below (was copied into each namespace)
+struct W1886GSrc;
+struct W1886GDst;
 struct W1886GSrc {
     u8 pad[8]; s32 o8; u8 pad1[4]; s32 o16; u8 pad2[4];
     s32 v24; u16 h28, h30, h32, h34, h36, h38; s32 v40; u16 h44, h46, h48, h50;
@@ -132,6 +133,9 @@ struct W1886GDst {
     u64 h48:32; u64 b0:1; u64 b1:1; u64 b2:1;
     u8* p56; u8* p60; u8 pad4[400 - 64]; u8 neg2; u8 pad5[3]; s32 z404; u8* p408;
 };
+
+namespace n002362b0 {
+/* 002362b0 */
 // 0x00112ab8: definition moved into src/anon/unit_001117d8.cpp
 
 void tex_upload_build_packet(W1886GDst*) asm("tex_upload_build_packet");
@@ -557,16 +561,6 @@ void YI__IMAGE_FREEZE__Reset(void* self) {}
 // 00236a58 (was src/anon/batch_w1886_nsa.cpp)
 namespace n00236a58 {
 /* 002362b0 */
-struct W1886GSrc {
-    u8 pad[8]; s32 o8; u8 pad1[4]; s32 o16; u8 pad2[4];
-    s32 v24; u16 h28, h30, h32, h34, h36, h38; s32 v40; u16 h44, h46, h48, h50;
-    u8 pad3[8]; u32 f0:1; u32 f1:1; u32 f2:1;
-};
-struct W1886GDst {
-    u8 pad[4]; s32 v4; u32 h8, h12, h16, h20, h24, h28; s32 v32; u32 h36, h40, h44;
-    u64 h48:32; u64 b0:1; u64 b1:1; u64 b2:1;
-    u8* p56; u8* p60; u8 pad4[400 - 64]; u8 neg2; u8 pad5[3]; s32 z404; u8* p408;
-};
 void* func_001063f0(u32, u32) asm("func_001063f0");
 struct W1886Gra {
     u8 pad[396]; u8 flag; u8 pad2[15];

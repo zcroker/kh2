@@ -1062,9 +1062,12 @@ u32 JmInfo::isEnableStory(JmStoryDataInfo const* info) {
 }  // Tz
 
 // 00294288 (was src/anon/batch_wcx2.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n00294288 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -1812,7 +1815,6 @@ E2953* Tz__JmWorldSel__GetId2Info(s32 id) {
 // 00295430 (was src/anon/batch_wcx2.cpp)
 namespace n00295430 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }

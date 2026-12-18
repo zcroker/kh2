@@ -1240,3 +1240,145 @@ The full list of duplicate groups found that day is in the coordination repo (`e
 Tried and left alone: `MotHeader`/`MotPose`/`MotCtx`/`MotVec` in unit_00128480 (one of the 3 copies differs), `Node139` (unit_001391c8),
 `W1633Sprite` (unit_00153ea0) (copies differ); `W8009Pool` (unit_001d9d00) uses the namespace-local `W8009Al`.
 Cross-name candidates still open (YS::PLAYER views `Ys1cfPlayer`/`LmPlayer`/`YsU1bObj` vs `YsPlayerObj`; dk::Sprite local views) are listed in that experiment file.
+
+**Batch 2 (18 Dec 2026, later).** The same fold, done by script (`tools/hoist_dups.py` in the coordination repo) over every
+.cpp: 360 more groups in 131 units. Rules: (1) a struct is folded when at least two of its in-file copies are identical once
+comments and whitespace are ignored; the copy with the longest text (most comments, including the `//` lines directly above it)
+is kept. (2) If some copies differ, only the identical majority is folded (33 groups); a namespace with a different copy keeps it,
+and its local definition hides the file-scope one. (3) A struct is skipped if its body names a type, typedef, macro or
+`extern` declared inside a namespace (found by a check plus a compile of each file; the offending struct is dropped and the
+file retried). Field names were never changed: copies that differ, including copies that only name fields differently, were
+left apart. unit_002cac58.cpp was left alone (error outside the moved block). Full build MATCHED!, `cmp` clean.
+
+Folded structs, by unit (file-scope block starts with `// shared by the functions below`):
+- batch_wcx.cpp: V4 E344 S151 B32 M4 E12 S20 Seg S10 E56 S36 NoTail T96 E6
+- unit_00108068.cpp: GifTag Pkt
+- unit_0010b978.cpp: VecD
+- unit_0010ef48.cpp: E1882 C1882 L1882 M1882 S1882
+- unit_00113fb0.cpp: Ent2364 Tbl2364 Own2364
+- unit_00114a90.cpp: VecD
+- unit_001178b8.cpp: Q NoTail
+- unit_0011b3f8.cpp: NM269
+- unit_0011c128.cpp: VecD NoTail
+- unit_00127f40.cpp: E64 H3 P3
+- unit_00128480.cpp: MotVec MotExpr MotConstraint MotHeader
+- unit_0013a8b8.cpp: Pair8
+- unit_00142c90.cpp: VecD NoTail
+- unit_00144450.cpp: Box
+- unit_0014b838.cpp: Spr ParamEnt ParamObj
+- unit_00153ea0.cpp: W1632Seq W1632Sprite W1633Owner2
+- unit_001614e8.cpp: Fade Q Pair V
+- unit_00169f98.cpp: Vec4
+- unit_0016c770.cpp: W1809HeapVt W1809Heap W1809InfoC8 W1809RefC8 W1809ObjC8 VObj Obj Arg
+- unit_00170f58.cpp: O171
+- unit_00171e58.cpp: Q16 Key Elem64 Vec4
+- unit_0017a8f8.cpp: Q16
+- unit_0017bf40.cpp: VObj Obj Arg Tk
+- unit_0017c400.cpp: Q16
+- unit_0017e9d0.cpp: E7e9d0 P7e9d0
+- unit_00180408.cpp: VObj Obj Arg
+- unit_00183088.cpp: Vq Task104 Vec4 Obj11 HasF4 U11_CurObj U21_DObjVt U21_DObj U23_W80Vec U24_W80Vec U24_W80Param U24_W80Eff U24_W80Own
+- unit_001900d0.cpp: W1655QW W1655Prm W1655ObjVt W1655Obj W1655Tgt W1655Elem W1655Hit W1655Best
+- unit_00196ca8.cpp: VecD
+- unit_00199688.cpp: W2380Hdr W2380Rec W2380Blk P199
+- unit_0019ee80.cpp: W1753Pair W1753Sub W1753S1
+- unit_0019fb70.cpp: W1545V4 W1834E12 W1834H4 W1834P2 W1834Grp W1834Big W1635Gauge W1635Drive W1635SheetData W1635Obj W1635Sheet
+- unit_001a9130.cpp: VecD VA14
+- unit_001aaa08.cpp: S1aae28
+- unit_001abb28.cpp: NoTail
+- unit_001ada38.cpp: VecD
+- unit_001b2780.cpp: Q16 QWord NoTail Obj1b4 Sub72 Sub168 VecD W8021Sub W8021Owner W8021Obj W8021T
+- unit_001bc568.cpp: VecD
+- unit_001c0638.cpp: SysTableLvpmRef W8021Pool NdB LLB LsB VObj
+- unit_001c2b58.cpp: VecD
+- unit_001c38c0.cpp: W1830QW
+- unit_001c4120.cpp: E16f
+- unit_001cd660.cpp: Vq Lockon V4
+- unit_001ce6e8.cpp: Vq
+- unit_001cf0b0.cpp: W1807V4s W1807Cam Vq VecD VA14 NoTail W8008Vt W8008Sub W8008Obj
+- unit_001d14e0.cpp: QW1d2
+- unit_001d2810.cpp: VecD VA14 QW1d2
+- unit_001d9d00.cpp: VObj1db7d0 S1db7d0
+- unit_001de9a8.cpp: Bits
+- unit_001deb58.cpp: NoTail
+- unit_001e0cb8.cpp: NoTail
+- unit_001e8ac8.cpp: PMng PObj PDesc V Slot Sys Sys2 Arg1 Arg2 Col
+- unit_001ec098.cpp: PMng M W1573_RandArg W1573_T1 W1572_C8 W1572_Arg8 W1572_C16 W1572_Arg16 W1835V3 W1835Src W264In8 W264In16
+- unit_001ef780.cpp: M O C V
+- unit_001f0868.cpp: XfCtx2
+- unit_001f45f8.cpp: W1760S2 W1760S3
+- unit_001f7010.cpp: F7Gs F7Idx F7Ctx F7Mot F7Req F7Tex S VecD
+- unit_001fa1b8.cpp: S Prm Spr
+- unit_001fb350.cpp: In
+- unit_001fcaf8.cpp: PppPrgOffV
+- unit_001fcd70.cpp: Prm Slot Sys Sys2 Arg2 Col
+- unit_001fd530.cpp: In M Prm Slot Sys Sys2 Arg2 Col Mtx
+- unit_001fe158.cpp: PDesc
+- unit_00200578.cpp: M_w271
+- unit_00209d68.cpp: NoTail
+- unit_0020ad28.cpp: VG EmG
+- unit_0020c580.cpp: VG EmG
+- unit_0021e988.cpp: V4r M4r DrawReq CamBlk
+- unit_00222aa8.cpp: PrtReq PrtMtx PrtWork PrtState PrtFrame PrtAnim PrtAnimRef PrtBank
+- unit_002302c0.cpp: VecD
+- unit_002335e8.cpp: V3 Q234460
+- unit_00236180.cpp: W1886GSrc W1886GDst
+- unit_00237068.cpp: Sub6_247 Obj237 E237
+- unit_002384f8.cpp: W1699Pkt W1699AD W1699UV W1699XYZ W1699Vtx W1699Quad W1699GifTag W1699Rect W1699Spr W1699Tex
+- unit_0023f5b8.cpp: SaveStackV
+- unit_00241fd0.cpp: W1587_S
+- unit_00242478.cpp: VecD Alloc Holder AV AO AH DV DO Ent36
+- unit_00247ff0.cpp: Ent36 VecD
+- unit_00249ef0.cpp: VecD
+- unit_0024ba58.cpp: VecD
+- unit_0024cda8.cpp: VecD
+- unit_0024e7e8.cpp: VecD
+- unit_0024fbd0.cpp: VecD
+- unit_00250fb8.cpp: Sub30 Obj30
+- unit_00254020.cpp: VecD VA14
+- unit_002588e8.cpp: E32 VecD
+- unit_0025f6b8.cpp: VecD
+- unit_00268b30.cpp: VecD
+- unit_00269a60.cpp: E6
+- unit_00282620.cpp: Item282 List282
+- unit_002853b8.cpp: Flags
+- unit_00286d28.cpp: Save
+- unit_00288b00.cpp: G1 ListCur
+- unit_0028c878.cpp: VecD
+- unit_0028f1e0.cpp: VObj
+- unit_00292e60.cpp: VecD
+- unit_00295d28.cpp: Ent
+- unit_0029b378.cpp: Lay Obj Cur
+- unit_002a0908.cpp: VecD
+- unit_002a1d38.cpp: E8 Big Lay BigV Pad2a23a0 Ent8 EntTbl
+- unit_002a7308.cpp: E436
+- unit_002a99c8.cpp: VecD
+- unit_002b3ac8.cpp: VecD
+- unit_002b8274.cpp: Ctl78 Obj78
+- unit_002bb8b0.cpp: w1736_Node
+- unit_002bebd0.cpp: VecD
+- unit_002c2228.cpp: Id3b2c29d8 Id3h2c29d8 VecD
+- unit_002c3c90.cpp: VecD
+- unit_002c87f8.cpp: W2c90c8 WP2c90c8 Rec2c90c8 M2c90c8
+- unit_002c9998.cpp: E284
+- unit_002cf260.cpp: NoTail
+- unit_002d4548.cpp: Vq
+- unit_002d96d8.cpp: V Snd
+- unit_002da040.cpp: V Z B W2040Ent W2040Obj
+- unit_002dd650.cpp: C J K
+- unit_002e1908.cpp: VecD Rec57 Obj57
+- unit_002e2f08.cpp: Vec4
+- unit_002e5f70.cpp: KV PathKey
+- unit_002e7b10.cpp: VecD QV O
+- unit_002e9a00.cpp: T VecD
+- unit_002ecdb0.cpp: C4 O2ed HT
+- unit_0031f2f8.cpp: NoTail
+- unit_00321728.cpp: VecD
+- camera.cpp: W1966Pad W1966I3 W1966Pair
+- path.cpp: W1779Node W1779List
+- friend.cpp: VObj Obj Arg
+- lookat.cpp: Q16
+- motion.cpp: VObj Obj Arg W1638Vq W1638AnimVt W1638Anim W1638Req W1638Queue W1638Motion
+- party.cpp: VObj Obj Arg W1621Rec20
+- player.cpp: VObj Obj Arg
+- progress.cpp: E1815d0 E1817

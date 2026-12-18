@@ -502,8 +502,8 @@ u32 func_002d4f48(void) { return Ti__MGPlayer___OVR_post_exec(); }
 }  // namespace n002d4e30
 
 // 002d4f60 (was src/anon/batch_w97.cpp)
-namespace n002d4f60 {
-// ---- shared VU0 helpers
+// shared by the functions below (was copied into each namespace)
+struct Vq;
 struct Vq {
     f32 x, y, z, w;
     Vq& operator=(const Vq& o) {
@@ -511,6 +511,9 @@ struct Vq {
         return *this;
     }
 } __attribute__((aligned(16)));
+
+namespace n002d4f60 {
+// ---- shared VU0 helpers
 static inline Vq vsubn(const Vq& a, const Vq& b) {
     Vq r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
@@ -849,13 +852,6 @@ out:
 
 // 002d56a0 (was src/anon/batch_w66.cpp)
 namespace n002d56a0 {
-struct Vq {
-    f32 x, y, z, w;
-    Vq& operator=(const Vq& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 static inline Vq vsub(const Vq& a, const Vq& b) {
     Vq r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"

@@ -567,10 +567,15 @@ u8* YS__PLACE__get_elem_data(void) {
 }  // namespace n0019f8c0
 
 // ---- 0019f8f8 from src/anon/batch_w1753.cpp
-namespace n0019f8f8 {
+// shared by the functions below (was copied into each namespace)
+struct W1753Pair;
+struct W1753Sub;
+struct W1753S1;
 struct W1753Pair { u32 a; u32 b; };
 struct W1753Sub { u32 w[16]; };
 struct W1753S1 { u32 x0; u32 x4; W1753Pair arr[8]; W1753Sub sub; };
+
+namespace n0019f8f8 {
 void YS__ATTACK_CHECK__ATTACK_CHECK(W1753Sub*, u32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__OBJ_ATTACK__OBJ_ATTACK_C2(W1753S1* p, u32 v) asm("YS__OBJ_ATTACK__OBJ_ATTACK_C2");
 void YS__OBJ_ATTACK__OBJ_ATTACK_C2(W1753S1* p, u32 v) {
@@ -583,9 +588,6 @@ void YS__OBJ_ATTACK__OBJ_ATTACK_C2(W1753S1* p, u32 v) {
 
 // ---- 0019f950 from src/anon/batch_w1753.cpp
 namespace n0019f950 {
-struct W1753Pair { u32 a; u32 b; };
-struct W1753Sub { u32 w[16]; };
-struct W1753S1 { u32 x0; u32 x4; W1753Pair arr[8]; W1753Sub sub; };
 void YS__ATTACK_CHECK__ATTACK_CHECK(W1753Sub*, u32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__OBJ_ATTACK__OBJ_ATTACK(W1753S1* p, u32 v) asm("YS__OBJ_ATTACK__OBJ_ATTACK");
 void YS__OBJ_ATTACK__OBJ_ATTACK(W1753S1* p, u32 v) {

@@ -156,9 +156,12 @@ s32 Tz__HBTE__Control(void)
 }  // namespace n0024bd90
 
 // 0024be68 (was src/anon/batch_wcx2.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n0024be68 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -226,7 +229,6 @@ extern const u32 R_00371fc8[2] asm("D_00371fc8") __attribute__((aligned(4))) = {
 // 0024bfb8 (was src/anon/batch_wcx2.cpp)
 namespace n0024bfb8 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -476,7 +478,6 @@ void hbte_pop_cursor_pos() {
 // 0024c6a0 (was src/anon/batch_wcx2.cpp)
 namespace n0024c6a0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }

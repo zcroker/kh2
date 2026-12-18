@@ -188,9 +188,13 @@ void voice_stream_reset(Ctx2b8* p) {
 }  // namespace n002b871c
 
 // 002b8824 (was src/anon/batch_wcx2_O0.cpp)
-namespace n002b8824 {
+// shared by the functions below (was copied into each namespace)
+struct Ctl78;
+struct Obj78;
 struct Ctl78 { s32 on; s32 f4, f8, f12, f16, f20; s32 f24; u32 a, b, c, d; s32 f44, f48, f52; };
 struct Obj78 { u8 pad[0x48000]; Ctl78 ctl; };
+
+namespace n002b8824 {
 /*TARGET 002b8824*/
 void voice_stream_setup(Obj78* o, u32 a, u32 b, u32 c, u32 d) asm("voice_stream_setup");
 void voice_stream_setup(Obj78* o, u32 a, u32 b, u32 c, u32 d)
@@ -269,8 +273,6 @@ s32 voice_stream_check_refill(Strm* p) {
 
 // 002b8c78 (was src/anon/batch_wcx2_O0.cpp)
 namespace n002b8c78 {
-struct Ctl78 { s32 on; s32 f4, f8, f12, f16, f20; s32 f24; u32 a, b, c, d; s32 f44, f48, f52; };
-struct Obj78 { u8 pad[0x48000]; Ctl78 ctl; };
 // ---- 002b8c78
 struct Hdr78 { u8 pad0[12]; s32 f12; u8 pad1[4]; s32 f20; s32 f24; u8 pad2; u8 f29; };
 void memcpy(void*, void*, u32) asm("memcpy");

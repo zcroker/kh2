@@ -2,6 +2,14 @@
 #include "../common/types.h"
 
 // 0029af20 (was whole asm in src/anon/batch_w3941.s)
+// shared by the functions below (was copied into each namespace)
+struct Lay;
+struct Obj;
+struct Cur;
+struct Lay { u8 pad[40]; s32 img; };
+struct Obj { u8 pad[408]; s32 x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; void* x1b4; };
+struct Cur { u8 pad[408]; };
+
 namespace n0029af20 {
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_item_seq asm("jiminy_item_seq");
@@ -11,9 +19,6 @@ extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32* jm_dic_work asm("jm_dic_work");
 extern u8 D_0035f5b4 asm("D_0035f5b4");
-struct Lay { u8 pad[40]; s32 img; };
-struct Obj { u8 pad[408]; s32 x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; void* x1b4; };
-struct Cur { u8 pad[408]; };
 void setOffsetPos(void*, s32, s32) asm("func_00138c68");
 void reset_alpha(void*) asm("func_001395f8");
 void obj_xyoff(void*) asm("func_00139620");
@@ -272,9 +277,6 @@ extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 struct SelState { u32 f0; s8 f4; s8 cnt; };
 extern SelState* jm_dic_work asm("jm_dic_work");
-struct Lay { u8 pad[40]; s32 img; };
-struct Obj { u8 pad[408]; s32 x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; void* x1b4; };
-struct Cur { u8 pad[408]; };
 void setOffsetPos(void*, s32, s32) asm("func_00138c68");
 void reset_alpha(void*) asm("func_001395f8");
 void obj_xyoff(void*) asm("func_00139620");

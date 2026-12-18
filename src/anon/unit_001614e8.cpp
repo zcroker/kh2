@@ -654,6 +654,22 @@ void Camera::multiAfter2CameraTask(TASK* task) {
 }  // dk
 
 // 00161c88 (was gap)
+// shared by the functions below (was copied into each namespace)
+struct Fade;
+struct Q;
+struct Pair;
+struct V;
+struct Fade { u32 pad; f32 t; f32 len; f32 k; };
+struct Q {
+    u32 w[4];
+    Q& operator=(const Q& o) {
+        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
+        return *this;
+    }
+} __attribute__((aligned(16)));
+struct Pair { Q a; Q b; };
+struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
+
 namespace g00161c88 {
 extern u32 D_0034c774 asm("D_0034c774");
 extern u32 D_0034c778 asm("D_0034c778");
@@ -664,7 +680,6 @@ void dk__Camera__createSingleCameraTask(void) asm("dk__Camera__createSingleCamer
 void TASK__kill(void*) asm("TASK__kill");
 void screen_blend_b_set_alpha(s32) asm("screen_blend_b_set_alpha");
 void screen_blend_a_set_alpha(s32) asm("screen_blend_a_set_alpha");
-struct Fade { u32 pad; f32 t; f32 len; f32 k; };
 // Fade task step: counts t down by the frame time, drives both screen fades, ends when t reaches 0.
 void f(Fade* o) asm("func_00161c88");
 void f(Fade* o) {
@@ -695,7 +710,6 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void TASK__kill(void*) asm("TASK__kill");
 void screen_blend_b_set_alpha(s32) asm("screen_blend_b_set_alpha");
 void screen_blend_a_set_alpha(s32) asm("screen_blend_a_set_alpha");
-struct Fade { u32 pad; f32 t; f32 len; f32 k; };
 void f(Fade* o) asm("func_00161d48");
 void f(Fade* o) {
     f32 t = o->t - dk_vsync_func_frame_time;
@@ -1098,14 +1112,6 @@ void poly_to_prism_vertices(Src273* p, V4w273* m) {
 
 // 00162848 (was gap)
 namespace g00162848 {
-struct Q {
-    u32 w[4];
-    Q& operator=(const Q& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
-struct Pair { Q a; Q b; };
 void f(Pair* p, const Q* a, const Q* b) asm("func_00162848");
 void f(Pair* p, const Q* a, const Q* b) {
     Q* q = &p->b;
@@ -1116,14 +1122,6 @@ void f(Pair* p, const Q* a, const Q* b) {
 
 // 00162870 (was gap)
 namespace g00162870 {
-struct Q {
-    u32 w[4];
-    Q& operator=(const Q& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
-struct Pair { Q a; Q b; };
 void f(Pair* p, const Q* a, const Q* b) asm("func_00162870");
 void f(Pair* p, const Q* a, const Q* b) {
     Q* q = &p->b;
@@ -1134,7 +1132,6 @@ void f(Pair* p, const Q* a, const Q* b) {
 
 // 00162898 (was gap)
 namespace g00162898 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 static inline f32 dot(const V* a, const V* b) {
     f32 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0"
@@ -1764,7 +1761,6 @@ void plane_from_points_2(f32* out, FV* p0, FV* p1, FV* p2)
 
 // 00163738 (was gap)
 namespace g00163738 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 static inline f32 normalize(V* v) {
     f32 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)"
@@ -1790,7 +1786,6 @@ void f(V* pl, const V* pt, V* n) {
 
 // 001637b0 (was gap)
 namespace g001637b0 {
-struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 static inline f32 normalize(V* v) {
     f32 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)"

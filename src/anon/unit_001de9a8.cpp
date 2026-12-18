@@ -14,9 +14,12 @@
 #include "../tozawa/help_gra.hpp"
 
 // 001de9a8 (was src/anon/batch_owner1021_gnsa_nogcse.cpp)
-namespace n001de9a8 {
+// shared by the functions below (was copied into each namespace)
+struct Bits;
 // 001de9a8 and 001dea80: two identical bodies, built with -g -fno-strict-aliasing -fno-gcse.
 struct Bits { u32 b0:1; u32 p1:15; u32 b16:1; u32 b17:1; u32 rest:14; };
+
+namespace n001de9a8 {
 struct Info { u32 pad[4]; union { u32 w; s32 sw; Bits f; } fl; };
 struct Obj { u8 pad[0x40]; s32 m40; Info* m44; s32 m48; s32 m4c; f32 m50; s32 m54; s32 m58; s32 m5c; };
 s32 pax_heap_alloc_2(s32) asm("pax_heap_alloc_2");
@@ -40,8 +43,6 @@ void ryj__PAX__MANAGER__MANAGER_base(Obj* o, s32 a1, Info* a2, s32 a3, f32 f) {
 
 // 001dea80 (was src/anon/batch_owner1021_gnsa_nogcse.cpp)
 namespace n001dea80 {
-// 001de9a8 and 001dea80: two identical bodies, built with -g -fno-strict-aliasing -fno-gcse.
-struct Bits { u32 b0:1; u32 p1:15; u32 b16:1; u32 b17:1; u32 rest:14; };
 struct Info { u32 pad[4]; union { u32 w; s32 sw; Bits f; } fl; };
 struct Obj { u8 pad[0x40]; s32 m40; Info* m44; s32 m48; s32 m4c; f32 m50; s32 m54; s32 m58; s32 m5c; };
 s32 pax_heap_alloc_2(s32) asm("pax_heap_alloc_2");

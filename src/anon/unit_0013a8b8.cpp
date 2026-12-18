@@ -1644,8 +1644,11 @@ void dk__COMMAND_DRAW__hideBGIfFlag8(S0013d1d0* p) {
 } // n0013d1d0
 
 // 0013d208 (from src/anon/batch_w89.cpp)
-namespace n0013d208 {
+// shared by the functions below (was copied into each namespace)
+struct Pair8;
 struct Pair8 { u32 x, y; };
+
+namespace n0013d208 {
 extern Pair8 D_00348578[] asm("D_00348578");
 s32 get_global_358050(void) asm("get_global_358050");
 s32 func_0013cb90(void) asm("func_0013cb90");
@@ -1698,7 +1701,6 @@ void dk__COMMAND_DRAW__createBGSprite_2(u8* p) {
 
 // 0013d390 (from src/anon/auto80_199_queue.cpp)
 namespace n0013d390 {
-struct Pair8 { u32 x, y; };
 extern Pair8 D_00348578[] asm("D_00348578");
 u32 dk__COMMAND_DRAW__updateBGSkip(u32 a0) asm("dk__COMMAND_DRAW__updateBGSkip");
 u32 dk__COMMAND_DRAW__updateBGSkip(u32 commandDraw) {

@@ -20,9 +20,12 @@ extern "C" float fabsf(float);
 #include "unit_0010b978_friend.hpp"
 
 // 0010b978 (was src/anon/batch_wcx2.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n0010b978 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -159,7 +162,6 @@ void kn__Friend__Friend_2(Pl10b978* p)
 // 0010c078 (was src/anon/batch_wcx2.cpp)
 namespace n0010c078 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }

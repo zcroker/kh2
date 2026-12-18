@@ -9,6 +9,10 @@
 // bound by asm label.
 
 // 0017a8f8 (src/anon/batch_w11.cpp)
+// shared by the functions below (was copied into each namespace)
+struct Q16;
+struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
+
 namespace b0 {
 extern u32 D_004574b8 asm("D_004574b8");
 extern u32 D_0032b91c asm("D_0032b91c");
@@ -25,7 +29,6 @@ extern u32 saveram_battle asm("saveram_battle");
 void* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("YS__SAVERAM_BATTLE__get_formram");
 void func_001891b8(void*, u32) asm("func_001891b8");
 void trap_saveram_set_form_ability(u32*) asm("_ZN2YS29trap_saveram_set_form_abilityEP8BD_VALUE");
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__OBJ__prepare_jump(void*, Q16*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 
@@ -55,7 +58,6 @@ void YS__ACTION__jump_height(void*, void* o) {
 // 0017a968 (src/anon/batch_w55.cpp)
 namespace b2 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 static inline void copyQ(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }

@@ -445,8 +445,11 @@ void func_001fbca0(void) {}
 }  // namespace n001fbca0
 
 // 001fbca8 (was gap)
-namespace n001fbca8 {
+// shared by the functions below (was copied into each namespace)
+struct In;
 struct In { s32 id; f32 a, b; };
+
+namespace n001fbca8 {
 struct V { f32 x, y; };
 extern u32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
@@ -551,7 +554,6 @@ void func_001fbf68(void) {}
 
 // 001fbf70 (was gap)
 namespace n001fbf70 {
-struct In { s32 id; f32 a, b; };
 struct V { f32 x, y; u8* p; };
 void func_001fbf70(u8* a0, In* in, u8* t) asm("func_001fbf70");
 void func_001fbf70(u8* a0, In* in, u8* t) {

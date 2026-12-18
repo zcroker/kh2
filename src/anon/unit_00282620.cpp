@@ -24,9 +24,13 @@
 #include "../tozawa/chg_member.hpp"
 
 // 00282620 (was src/anon/batch_w85.cpp)
-namespace n00282620 {
+// shared by the functions below (was copied into each namespace)
+struct Item282;
+struct List282;
 struct Item282 { u16 id; u8 a, b; u16 pad; };
 struct List282 { union { s32 n; u16 h; } u; Item282 e[1]; };
+
+namespace n00282620 {
 u8* func_001058e8(void) asm("func_001058e8");
 /*TARGET 00282620*/
 // appends each nonzero id from the 8-entry table that is not already listed
@@ -116,8 +120,6 @@ void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) {
 
 // 00282858 (was src/anon/batch_w85.cpp)
 namespace n00282858 {
-struct Item282 { u16 id; u8 a, b; u16 pad; };
-struct List282 { union { s32 n; u16 h; } u; Item282 e[1]; };
 extern u8 D_003741e8[] asm("D_003741e8");
 u32 func_00259618(u16, u8*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");

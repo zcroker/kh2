@@ -1384,9 +1384,12 @@ void command_menu_add_first_command(u8* o, void* x)
 }  // namespace n001be540
 
 // ---- 001be5f0 from src/anon/batch_wcx2.cpp
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n001be5f0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -1634,7 +1637,6 @@ void YS__FIELD_COMMAND__make_item(Obj *o)
 // ---- 001beb00 from src/anon/batch_wcx2.cpp
 namespace n001beb00 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;

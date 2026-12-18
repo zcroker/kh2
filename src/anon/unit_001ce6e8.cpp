@@ -38,8 +38,11 @@ u32 func_001ce718(u32 a, u8* o) {
 }  // namespace g001ce718
 
 // ---- 001ce740 gap (never-written function)
-namespace g001ce740 {
+// shared by the functions below (was copied into each namespace)
+struct Vq;
 struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
+
+namespace g001ce740 {
 void YS__ACTION_JUMP__control(u32, u8*) asm("YS__ACTION_JUMP__control");
 Vq YS__OBJ__get_wish_dir() asm("YS__OBJ__get_wish_dir");
 void func_001ce740(u32 a, u8* o) asm("func_001ce740");
@@ -59,7 +62,6 @@ void func_001ce740(u32 a, u8* o) {
 
 // ---- 001ce7e8 gap (never-written function)
 namespace g001ce7e8 {
-struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 Vq action_jump_calc_movement_limit(u32, u8*, f32, f32) asm("action_jump_calc_movement_limit");
 Vq func_001ce7e8(u32 a, u8* o) asm("func_001ce7e8");
 Vq func_001ce7e8(u32 a, u8* o) {
@@ -456,7 +458,6 @@ void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) {
 
 // ---- 001cee80 gap (never-written function)
 namespace g001cee80 {
-struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 void func_001cee80(u8* p) asm("func_001cee80");
 void func_001cee80(u8* p) {
     YsObj1ce6e8* o = (YsObj1ce6e8*)p;

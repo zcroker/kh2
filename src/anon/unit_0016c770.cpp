@@ -44,8 +44,15 @@ u32 func_0016c7d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 }  // namespace v2
 
 // 0016c808 (src/anon/batch_w1809_nsa.cpp)
-namespace v3 {
+// shared by the functions below (was copied into each namespace)
+struct W1809HeapVt;
 struct W1809Heap;
+struct W1809InfoC8;
+struct W1809RefC8;
+struct W1809ObjC8;
+struct VObj;
+struct Obj;
+struct Arg;
 struct W1809HeapVt { void* (*alloc)(W1809Heap*, u32, void*); };
 struct W1809Heap { W1809HeapVt* vt; };
 struct W1809InfoC8 { u8 pad[16]; s32 n10; u32 sz14; u32 sz18; };
@@ -54,6 +61,22 @@ struct W1809ObjC8 {
     W1809InfoC8* info; s32 f4; void* f8; void* fc; void* f10; void* f14; void* f18;
     s32 f1c, f20, f24; s32 f28; s32 f2c, f30; void* f34; W1809RefC8* f38;
 };
+struct VObj {
+    u32* vtbl;
+
+};
+struct Obj {
+    u32* vtbl;
+
+};
+struct Arg {
+    u8 pad[40];
+
+u32 flags;
+
+};
+
+namespace v3 {
 extern W1809Heap* D_004f6288 asm("D_004f6288");
 void* vm_refcount_alloc(s32) asm("vm_refcount_alloc");
 void* vm_refcount_retain(void*) asm("vm_refcount_retain");
@@ -85,15 +108,6 @@ void YS__VM__ctor_b(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) 
 
 // 0016c8f8 (src/anon/batch_w1809_nsa.cpp)
 namespace v4 {
-struct W1809Heap;
-struct W1809HeapVt { void* (*alloc)(W1809Heap*, u32, void*); };
-struct W1809Heap { W1809HeapVt* vt; };
-struct W1809InfoC8 { u8 pad[16]; s32 n10; u32 sz14; u32 sz18; };
-struct W1809RefC8 { u8 pad[0x488]; s32 refs; };
-struct W1809ObjC8 {
-    W1809InfoC8* info; s32 f4; void* f8; void* fc; void* f10; void* f14; void* f18;
-    s32 f1c, f20, f24; s32 f28; s32 f2c, f30; void* f34; W1809RefC8* f38;
-};
 extern W1809Heap* D_004f6288 asm("D_004f6288");
 void* vm_refcount_alloc(s32) asm("vm_refcount_alloc");
 void* vm_refcount_retain(void*) asm("vm_refcount_retain");
@@ -270,25 +284,11 @@ void YS__VM__syscallback(u32* const p, s32 n, s32 b, s32 c, u32* q) {
 namespace v11 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 func_0016cce8(...) asm("func_0016cce8");
 u32 func_0016cb88(...) asm("func_0016cb88");
 u32 YS__VM__syscallback(u32, u32, u32, u32, u32) asm("YS__VM__syscallback");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
@@ -421,15 +421,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 YS__VM__alloc(u32) asm("YS__VM__alloc");
 void YS__VM__ctor(u32, u32, u32, u32) asm("YS__VM__ctor");
@@ -439,12 +431,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -542,15 +528,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 void list_unlink_off40_b(u32, u32) asm("list_unlink_off40_b");
 u32 YS__VM__dtor(...) asm("YS__VM__dtor");
@@ -560,12 +538,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -631,15 +603,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 func_0016d080(u32, u32) asm("func_0016d080");
 u32 YS__VM__alloc(u32) asm("YS__VM__alloc");
@@ -648,12 +612,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);

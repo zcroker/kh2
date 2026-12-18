@@ -1098,12 +1098,15 @@ void YS__LMPLAYER__swim(O1d24* o)
 extern "C++" const f32 R_0036e3bc asm("D_0036e3bc") = 60.0f;
 
 // ---- 001d2578 gap (never-written function)
-namespace g001d2578 {
+// shared by the functions below (was copied into each namespace)
+struct QW1d2;
 struct QW1d2 { f32 x, y, z, w;
     QW1d2() {}
     QW1d2(const QW1d2& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
     QW1d2& operator=(const QW1d2& o) { if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); return *this; }
 } __attribute__((aligned(16)));
+
+namespace g001d2578 {
 static inline QW1d2 operator*(const QW1d2& a, f32 k) {
     QW1d2 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(k) : "$8", "memory");
@@ -1130,11 +1133,6 @@ void func_001d2578(void*, Obj1d2* o) {
 
 // ---- 001d2608 gap (never-written function)
 namespace g001d2608 {
-struct QW1d2 { f32 x, y, z, w;
-    QW1d2() {}
-    QW1d2(const QW1d2& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QW1d2& operator=(const QW1d2& o) { if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); return *this; }
-} __attribute__((aligned(16)));
 static inline QW1d2 operator*(const QW1d2& a, f32 k) {
     QW1d2 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(k) : "$8", "memory");

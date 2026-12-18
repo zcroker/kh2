@@ -28,8 +28,11 @@ struct TzMcSysKH2 {
 typedef char check_TzMcSysKH2_sys_data[((u32)&((TzMcSysKH2*)0)->sys_data == 4) ? 1 : -1];
 
 // 00241f98 (was unwritten gap: C2 twin of 0x241fd0)
-namespace n00241f98 {
+// shared by the functions below (was copied into each namespace)
+struct W1587_S;
 struct W1587_S { u32 a; u8* b; };
+
+namespace n00241f98 {
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 u8* func_001063f0_n(u32 size, u32 heap) asm("func_001063f0");
 void func_00241f98(W1587_S* p, u32 a1) asm("func_00241f98");
@@ -44,7 +47,6 @@ void func_00241f98(W1587_S* p, u32 a1) {
 namespace n00241fd0 {
 // 0x0027c4d8: definition moved into src/anon/unit_0027a6d8.cpp
 
-struct W1587_S { u32 a; u8* b; };
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
 u8* func_001063f0_n(u32 size, u32 heap) asm("func_001063f0");
 /*TARGET 00241fd0*/

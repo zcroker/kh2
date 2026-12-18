@@ -476,13 +476,16 @@ void YS__WINDOW__dtor_base(W1521Node* p) {
 }
 }
 
+// shared by the functions below (was copied into each namespace)
+struct NoTail;
+struct NoTail { ~NoTail() {} };
+
 namespace w17 {
 extern u32 ys_window_vtable asm("ys_window_vtable");
 extern u8 ys_window_list asm("ys_window_list");
 void list_unlink_off124(void*, void*) asm("list_unlink_off124");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 void func_001ac630(void** p) asm("func_001ac630");
-struct NoTail { ~NoTail() {} };
 void func_001ac630(void** p) {
     NoTail keep_frame;
     *p = &ys_window_vtable;
@@ -1100,7 +1103,6 @@ void func_0014c9f0(s32) asm("func_0014c9f0");
 void func_00239870(void*) asm("func_00239870");
 void YI__WIN_SEQ__dtor(void*) asm("YI__WIN_SEQ__dtor");
 void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
-struct NoTail { ~NoTail() {} };
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor_base");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) {
     NoTail keep_frame;
@@ -1148,7 +1150,6 @@ void func_0014c9f0(s32) asm("func_0014c9f0");
 void func_00239870(void*) asm("func_00239870");
 void YI__WIN_SEQ__dtor(void*) asm("YI__WIN_SEQ__dtor");
 void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
-struct NoTail { ~NoTail() {} };
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor(YsWindowTutorial* o) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor(YsWindowTutorial* o) {
     NoTail g;

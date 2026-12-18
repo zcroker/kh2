@@ -16,8 +16,11 @@
 #include "tiny_auto80_solver_structs.hpp"
 
 // 00144450 (was src/harata/libdk/aabbox.cpp + small old files: dk::Aabbox)
-namespace n00144450 {
+// shared by the functions below (was copied into each namespace)
+struct Box;
 struct Box { f32 v[6]; };
+
+namespace n00144450 {
 void Aabbox_init(Box* b) asm("_ZN2dk6Aabbox4initEv");
 void Aabbox_init(Box* b) {
     f32 z = 0.0f;
@@ -134,7 +137,6 @@ void dk__Aabbox__set_3(f32* out, BBSrc* s) {
 
 // 001447c0 (was src/harata/libdk/aabbox.cpp)
 namespace n001447c0 {
-struct Box { f32 v[6]; };
 void Aabbox_set_f6(Box* b, f32 a, f32 c, f32 d, f32 e, f32 f, f32 g) asm("_ZN2dk6Aabbox3setEffffff");
 void Aabbox_set_f6(Box* b, f32 a, f32 c, f32 d, f32 e, f32 f, f32 g) {
     b->v[0] = a; b->v[1] = c; b->v[2] = d; b->v[3] = e; b->v[4] = f; b->v[5] = g;

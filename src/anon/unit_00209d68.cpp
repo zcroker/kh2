@@ -52,9 +52,13 @@ u32 pppRyjDrawMatrixWorldDttCon(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n00209dc0
 
 // 00209df0 (was src/anon/batch_w64.cpp)
-namespace n00209df0 {
-// Disables sibling calls (empty destructor keeps a cleanup pending).
+// shared by the functions below (was copied into each namespace)
+struct NoTail;
+// An empty-destructor local keeps a cleanup pending, which stops gcc from
+// turning the final call into a sibling call (as in the game's destructors).
 struct NoTail { ~NoTail() {} };
+
+namespace n00209df0 {
 // ---------------------------------------------------------------------------
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern char D_01d9e730[] asm("D_01d9e730");
@@ -75,9 +79,6 @@ void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) {
 
 // 00209e80 (was src/anon/batch_w27.cpp)
 namespace n00209e80 {
-// An empty-destructor local keeps a cleanup pending, which stops gcc from
-// turning the final call into a sibling call (as in the game's destructors).
-struct NoTail { ~NoTail() {} };
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 // memcpy16
 extern u32 D_00354bc0 asm("D_00354bc0");

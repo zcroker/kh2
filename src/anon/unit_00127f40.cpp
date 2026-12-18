@@ -2,14 +2,19 @@
 #include "../common/types.h"
 
 // 00127ec8 (gap: the other constructor clone, same body as 0x127f40)
+// shared by the functions below (was copied into each namespace)
+struct E64;
+struct H3;
+struct P3;
+struct E64 { u8 b[64]; };
+struct H3 { u8 pad[16]; u32 lo : 16; u32 hi : 16; u32 pad2; u32 off; };
+struct P3 { u32 vt; H3* h; u32 base; u32 a; u32 b; u32 c; };
+
 namespace g00127ec8 {
 void kn__Motion__ctor(void*) asm("kn__Motion__ctor");
 extern void* kn_motion_prototype0_vtable[] asm("kn_motion_prototype0_vtable");
-struct E64 { u8 b[64]; };
 extern E64 D_003a99f0[] asm("D_003a99f0");
 void kn__ModelHRC__setHierarchy(u8*, s32) asm("kn__ModelHRC__setHierarchy");
-struct H3 { u8 pad[16]; u32 lo : 16; u32 hi : 16; u32 pad2; u32 off; };
-struct P3 { u32 vt; H3* h; u32 base; u32 a; u32 b; u32 c; };
 void func_00127ec8(P3* p) asm("func_00127ec8");
 void func_00127ec8(P3* p) {
     kn__Motion__ctor(p);  // obj_ctor_347b88
@@ -29,11 +34,8 @@ namespace n00127f40 {
 void kn__Motion__ctor(void*) asm("kn__Motion__ctor");
 // obj_ctor_347b88
 extern void* kn_motion_prototype0_vtable[] asm("kn_motion_prototype0_vtable");
-struct E64 { u8 b[64]; };
 extern E64 D_003a99f0[] asm("D_003a99f0");
 void kn__ModelHRC__setHierarchy(u8*, s32) asm("kn__ModelHRC__setHierarchy");
-struct H3 { u8 pad[16]; u32 lo : 16; u32 hi : 16; u32 pad2; u32 off; };
-struct P3 { u32 vt; H3* h; u32 base; u32 a; u32 b; u32 c; };
 /*TARGET 00127f40*/
 void kn__MotionPrototype0__ctor(P3* p) asm("kn__MotionPrototype0__ctor");
 void kn__MotionPrototype0__ctor(P3* p) {

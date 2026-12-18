@@ -619,6 +619,10 @@ struct W1655Tgt {
 struct W1655Elem { u8 id; u8 p1; u16 flags; };
 struct W1655Hit { s32 p0; f32 radius; f32 height; s32 pc; W1655QW centre; };
 
+// shared by the functions below (was copied into each namespace)
+struct W1655Best;
+struct W1655Best { W1655Tgt t; f32 v; };
+
 namespace n00190d10 {
 void func_00190128(void*) asm("func_00190128");
 static inline void w1655_vsub(W1655QW* d, const W1655QW* a, const W1655QW* b) {
@@ -641,7 +645,6 @@ f32 f_atan2f(f32, f32) asm("f_atan2f");
 s32 YS__OBJ__can_lockon(W1655Obj*) asm("YS__OBJ__can_lockon");
 void YS__COLLISION__set(W1655Hit*, W1655Obj*, W1655Elem*) asm("YS__COLLISION__set");
 W1655QW YS__TARGET__get_pos(W1655Tgt*) asm("YS__TARGET__get_pos");
-struct W1655Best { W1655Tgt t; f32 v; };
 W1655Tgt YS__TARGET__change(W1655Tgt* cur, W1655Obj* self, f32 scale) asm("YS__TARGET__change");
 W1655Tgt YS__TARGET__change(W1655Tgt* cur, W1655Obj* self, f32 scale) {
     f32 ratio = W1655_GetLockOnRatio();
@@ -869,7 +872,6 @@ void W1655_set_obj(W1655Tgt*, W1655Obj*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OB
 s32 YS__OBJ__can_lockon(W1655Obj*) asm("YS__OBJ__can_lockon");
 void YS__COLLISION__set(W1655Hit*, W1655Obj*, W1655Elem*) asm("YS__COLLISION__set");
 W1655QW YS__TARGET__get_pos(W1655Tgt*) asm("YS__TARGET__get_pos");
-struct W1655Best { W1655Tgt t; f32 v; };
 W1655Tgt YS__TARGET__change_dir(W1655Tgt* cur, W1655Obj* self, const W1655QW* dir) asm("YS__TARGET__change_dir");
 W1655Tgt YS__TARGET__change_dir(W1655Tgt* cur, W1655Obj* self, const W1655QW* dir) {
     f32 ratio = W1655_GetLockOnRatio();

@@ -128,8 +128,11 @@ void YS__FONT__SetImage(u32 a) {
 } // n001aadb0
 
 // 001aade8 (gap: twin of 0x001aae28)
-namespace n001aade8 {
+// shared by the functions below (was copied into each namespace)
+struct S1aae28;
 struct S1aae28 { u32 a, b, c, d; u8 e, f, g, h; u32 j; u32 i; };
+
+namespace n001aade8 {
 void func_001aade8(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i) asm("func_001aade8");
 void func_001aade8(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i) {                        
     s->a = a;
@@ -147,7 +150,6 @@ void func_001aade8(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, 
 
 // 001aae28 (from src/anon/batch_w22.cpp)
 namespace n001aae28 {
-struct S1aae28 { u32 a, b, c, d; u8 e, f, g, h; u32 j; u32 i; };
 void _ZN2YS4FONTC1Ejjjjjjjjjj(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i) asm("_ZN2YS4FONTC1Ejjjjjjjjjj");
 void _ZN2YS4FONTC1Ejjjjjjjjjj(S1aae28* s, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i) {                        
     s->a = a;

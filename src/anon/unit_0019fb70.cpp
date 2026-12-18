@@ -153,7 +153,13 @@ u32 YS__ACTION_BLOW__GetLandMotion(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (voi
 }  // namespace n0019fdb0
 
 // ---- 0019fdc0 from src/anon/batch_w1545.cpp
-namespace n0019fdc0 {
+// shared by the functions below (was copied into each namespace)
+struct W1545V4;
+struct W1834E12;
+struct W1834H4;
+struct W1834P2;
+struct W1834Grp;
+struct W1834Big;
 struct W1545V4 {
     f32 x, y, z, w;
     W1545V4() {}
@@ -163,6 +169,25 @@ struct W1545V4 {
         return *this;
     }
 };
+struct W1834E12 { s32 a, b, c; };
+struct W1834H4 { s16 a, b, c, d; };
+struct W1834P2 { s32 n, m; };
+struct W1834Grp { s32 a[8]; u8 pad[0x78 - 0x20]; };
+struct W1834Big {
+    W1834E12 e[32];                 
+    s32 f180, f184;                 
+    W1834H4 h188, h190;             
+    W1834P2 p198, p1a0;             
+    u8 c1a8[7];                     
+    u8 b1af, b1b0, b1b1, b1b2;
+    s32 w1b4[6];                    
+    W1834Grp grp;                   
+    s32 f244, f248;
+    u8 b24c; u8 pad24d[3];
+    s32 f250, f254, f258, f25c, f260, f264;
+};
+
+namespace n0019fdc0 {
 static inline f32 w1545_vnorm(W1545V4* v) {
     f32 len;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)"
@@ -708,15 +733,6 @@ void func_001a06e0(u32* p) {
 
 // ---- 001a0710 from src/anon/batch_w1545.cpp
 namespace n001a0710 {
-struct W1545V4 {
-    f32 x, y, z, w;
-    W1545V4() {}
-    W1545V4(const W1545V4& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    W1545V4& operator=(const W1545V4& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-};
 static inline f32 w1545_vnorm(W1545V4* v) {
     f32 len;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)"
@@ -896,23 +912,6 @@ void sheet_pool_init() {
 
 // ---- 001a0c18 from src/anon/batch_w1834_nsa.cpp
 namespace n001a0c18 {
-struct W1834E12 { s32 a, b, c; };
-struct W1834H4 { s16 a, b, c, d; };
-struct W1834P2 { s32 n, m; };
-struct W1834Grp { s32 a[8]; u8 pad[0x78 - 0x20]; };
-struct W1834Big {
-    W1834E12 e[32];                 
-    s32 f180, f184;                 
-    W1834H4 h188, h190;             
-    W1834P2 p198, p1a0;             
-    u8 c1a8[7];                     
-    u8 b1af, b1b0, b1b1, b1b2;
-    s32 w1b4[6];                    
-    W1834Grp grp;                   
-    s32 f244, f248;
-    u8 b24c; u8 pad24d[3];
-    s32 f250, f254, f258, f25c, f260, f264;
-};
 void YS__ABILITY__init(W1834Grp*, W1834Big*) asm("YS__ABILITY__init");
 static inline void w1834_h4_init(W1834H4* h) { h->a = 0; h->b = 0; h->c = 0; h->d = 0; }
 static inline void w1834_p2_init(W1834P2* p) { p->n = 99999; p->m = 1; }
@@ -938,23 +937,6 @@ void YS__SHEET__SHEET(W1834Big* o) {
 
 // ---- 001a0d48 from src/anon/batch_w1834_nsa.cpp
 namespace n001a0d48 {
-struct W1834E12 { s32 a, b, c; };
-struct W1834H4 { s16 a, b, c, d; };
-struct W1834P2 { s32 n, m; };
-struct W1834Grp { s32 a[8]; u8 pad[0x78 - 0x20]; };
-struct W1834Big {
-    W1834E12 e[32];                 
-    s32 f180, f184;                 
-    W1834H4 h188, h190;             
-    W1834P2 p198, p1a0;             
-    u8 c1a8[7];                     
-    u8 b1af, b1b0, b1b1, b1b2;
-    s32 w1b4[6];                    
-    W1834Grp grp;                   
-    s32 f244, f248;
-    u8 b24c; u8 pad24d[3];
-    s32 f250, f254, f258, f25c, f260, f264;
-};
 void YS__ABILITY__init(W1834Grp*, W1834Big*) asm("YS__ABILITY__init");
 static inline void w1834_h4_init(W1834H4* h) { h->a = 0; h->b = 0; h->c = 0; h->d = 0; }
 static inline void w1834_p2_init(W1834P2* p) { p->n = 99999; p->m = 1; }

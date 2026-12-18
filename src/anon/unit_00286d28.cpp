@@ -99,8 +99,11 @@ s32 Tz__CmNewFlg__isAbilityNewForm(s32 sel, s32 n) {
 }  // namespace n00286ec8
 
 // 00287028 (was src/anon/batch_w3770.cpp)
-namespace n00287028 {
+// shared by the functions below (was copied into each namespace)
+struct Save;
 struct Save { u8 p0[80]; u32 a[3]; u32 b[1]; };
+
+namespace n00287028 {
 extern Save* cm_new_flg_bits asm("cm_new_flg_bits");
 Save* func_002859a0(void) asm("func_002859a0");
 void* func_00258108(void) asm("func_00258108");
@@ -210,7 +213,6 @@ s32 Tz__CmNewFlg__isAbilityHistForm(s32 a0, s32 a1) {
 
 // 00287358 (was src/anon/batch_w86.cpp)
 namespace n00287358 {
-struct Save { u8 p0[80]; u32 a[3]; u32 b[1]; };
 static inline void SetBit(u32* bits, u32 i)
 {
     u32* p = (u32*)(((i >> 5) << 2) + (u32)bits);

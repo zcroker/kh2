@@ -166,7 +166,8 @@ void YS__ACTION_GLIDE__end(u8* a, u8* b) {
 }  // namespace n001c3cd8
 
 // ---- 001c3cf8 from src/anon/batch_w1830.cpp
-namespace n001c3cf8 {
+// shared by the functions below (was copied into each namespace)
+struct W1830QW;
 struct W1830QW {
     f32 x, y, z, w;
     W1830QW() {}
@@ -176,6 +177,8 @@ struct W1830QW {
         return *this;
     }
 } __attribute__((aligned(16)));
+
+namespace n001c3cf8 {
 static inline f32 w1830_vdot(const W1830QW* a, const W1830QW* b) {
     f32 d;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0"
@@ -210,15 +213,6 @@ void YS__ACTION_GLIDE__control(s32 a0, W1830Obj1* o) {
 
 // ---- 001c3e20 from src/anon/batch_w1830.cpp
 namespace n001c3e20 {
-struct W1830QW {
-    f32 x, y, z, w;
-    W1830QW() {}
-    W1830QW(const W1830QW& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    W1830QW& operator=(const W1830QW& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 static inline f32 w1830_vlen(const W1830QW* v) {
     f32 len;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0"

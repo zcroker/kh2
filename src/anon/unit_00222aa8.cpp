@@ -475,7 +475,14 @@ void func_00223698(const char* name, s32* v) {
 struct PrtReq;
 struct PrtReq { s32 type; s32 w4; f32 f8; s32 w12; s32 rgba[4]; u8 pad32[16]; u128 mtx[4]; };
 
-namespace n002236d0 {
+// shared by the functions below (was copied into each namespace)
+struct PrtMtx;
+struct PrtWork;
+struct PrtState;
+struct PrtFrame;
+struct PrtAnim;
+struct PrtAnimRef;
+struct PrtBank;
 // Shared render-work types (same layout as batch_w1674_nsa.cpp).
 struct PrtMtx { f32 m[4][4]; } __attribute__((aligned(16)));
 struct PrtWork { u8 pad0[0x10]; FMTX world; u128 view[4]; };
@@ -484,6 +491,8 @@ struct PrtFrame { s16 dataOfs; s16 duration; s8 flags; u8 pad5[3]; };
 struct PrtAnim { u8 pad0[6]; s16 count; u8 pad8[8]; PrtFrame frames[1]; };
 struct PrtAnimRef { PrtAnim* anim; s32 x4; };
 struct PrtBank { u8 pad0[0x14]; PrtAnimRef* anims; };
+
+namespace n002236d0 {
 // Draw request (scratchpad packet header).
 // Shadow/marker entry: position; w is either 1.0f or 4 control bytes
 // (alpha, frame, angle, scale).
@@ -602,12 +611,6 @@ void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) {
 
 // 00223af8 (was src/anon/batch_w3910_nsa.cpp)
 namespace n00223af8 {
-struct PrtWork { u8 pad0[0x10]; FMTX world; u128 view[4]; };
-struct PrtState { u8 pad0[0xa8]; u64 flags; };
-struct PrtFrame { s16 dataOfs; s16 duration; s8 flags; u8 pad5[3]; };
-struct PrtAnim { u8 pad0[6]; s16 count; u8 pad8[8]; PrtFrame frames[1]; };
-struct PrtAnimRef { PrtAnim* anim; s32 x4; };
-struct PrtBank { u8 pad0[0x14]; PrtAnimRef* anims; };
 // Draw request (scratchpad packet header).
 extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
 extern PrtBank* ppp_data_header asm("ppp_data_header");
@@ -702,14 +705,6 @@ void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
 
 // 00223e98 (was src/anon/batch_w2466_nsa.cpp)
 namespace n00223e98 {
-// Shared render-work types (same layout as batch_w1674_nsa.cpp).
-struct PrtMtx { f32 m[4][4]; } __attribute__((aligned(16)));
-struct PrtWork { u8 pad0[0x10]; FMTX world; u128 view[4]; };
-struct PrtState { u8 pad0[0xa8]; u64 flags; };
-struct PrtFrame { s16 dataOfs; s16 duration; s8 flags; u8 pad5[3]; };
-struct PrtAnim { u8 pad0[6]; s16 count; u8 pad8[8]; PrtFrame frames[1]; };
-struct PrtAnimRef { PrtAnim* anim; s32 x4; };
-struct PrtBank { u8 pad0[0x14]; PrtAnimRef* anims; };
 // Draw request (scratchpad packet header).
 extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
 extern PrtBank* ppp_data_header asm("ppp_data_header");

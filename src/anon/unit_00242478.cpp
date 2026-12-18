@@ -667,9 +667,36 @@ u32 Config::isChapterAll() {
 }  // Tz
 
 // 00242f00 (was src/anon/batch_wcx2.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct Alloc;
+struct Holder;
+struct AV;
+struct AO;
+struct AH;
+struct DV;
+struct DO;
+struct Ent36;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+struct Alloc { void* (**vt)(Alloc*, u32, void*); };
+struct Holder { u8 pad[0x14]; Alloc* al; };
+struct AV { void* a; void (*free)(void*, void*); };
+struct AO { AV* vt; };
+struct AH { u8 pad[20]; AO* a; };
+struct DV { void* a[4]; void (*del)(void*); };
+struct DO { DV* vt; };
+struct Ent36
+{
+  u8 pad0[8];
+  u8 name[8];
+  s8 f10;
+  u8 pad11;
+  u16 f12;
+  u8 pad14[16];
+};
+
 namespace n00242f00 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -909,8 +936,6 @@ void Tz__SubMenu__SetNew(s32 a0, s32 a1) {
 
 // 00243298 (was src/anon/batch_w3723_nsa.cpp)
 namespace n00243298 {
-struct Alloc { void* (**vt)(Alloc*, u32, void*); };
-struct Holder { u8 pad[0x14]; Alloc* al; };
 extern Holder* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_sprite_message_vtable asm("dk_sprite_message_vtable");
@@ -1021,9 +1046,6 @@ void Tz__HEFT__Init(void) {
 
 // 00243500 (was unwritten gap: HE globals cleanup, like 0x2450c8)
 namespace n00243500 {
-struct AV { void* a; void (*free)(void*, void*); };
-struct AO { AV* vt; };
-struct AH { u8 pad[20]; AO* a; };
 extern AH* dk_obj2d_heap asm("dk_obj2d_heap");
 struct El2 {
     virtual void v0();
@@ -1033,8 +1055,6 @@ struct El2 {
     u8 pad[404];
     static void operator delete[](void* p) { dk_obj2d_heap->a->vt->free(dk_obj2d_heap->a, p); }
 };
-struct DV { void* a[4]; void (*del)(void*); };
-struct DO { DV* vt; };
 extern void* heft_top_sel asm("heft_top_sel");
 extern void* heft_sel asm("heft_sel");
 extern DO* heft_layout asm("heft_layout");
@@ -1098,15 +1118,6 @@ void HEFT::PauseThread(TASK* a0) {
 
 // 00243740 (was src/anon/batch_w3902.cpp)
 namespace n00243740 {
-struct Ent36
-{
-  u8 pad0[8];
-  u8 name[8];
-  s8 f10;
-  u8 pad11;
-  u16 f12;
-  u8 pad14[16];
-};
 struct VObj
 {
   struct VT
@@ -1451,7 +1462,6 @@ s32 Tz__HEFT__Control(void) {
 // 00244148 (was src/anon/batch_wcx2.cpp)
 namespace n00244148 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -1884,7 +1894,6 @@ void Tz__HEFT__UpdateScore(void) {
 // 00244c30 (was src/anon/batch_wcx2.cpp)
 namespace n00244c30 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -1998,8 +2007,6 @@ u32 func_00244ee8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00244f10 (was src/anon/batch_w1576.cpp)
 namespace n00244f10 {
-struct Alloc { void* (**vt)(Alloc*, u32, void*); };
-struct Holder { u8 pad[0x14]; Alloc* al; };
 extern Holder* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern s32 heco_top_sel asm("heco_top_sel");
@@ -2089,9 +2096,6 @@ struct Ek {
     virtual ~Ek();
     u8 pad[432];
 };
-struct AV { void* a; void (*free)(void*, void*); };
-struct AO { AV* vt; };
-struct AH { u8 pad[20]; AO* a; };
 extern AH* dk_obj2d_heap asm("dk_obj2d_heap");
 struct El2 {
     virtual void v0();
@@ -2101,8 +2105,6 @@ struct El2 {
     u8 pad[404];
     static void operator delete[](void* p) { dk_obj2d_heap->a->vt->free(dk_obj2d_heap->a, p); }
 };
-struct DV { void* a[4]; void (*del)(void*); };
-struct DO { DV* vt; };
 void dk__Sprite__dtor_2(void*) asm("dk__Sprite__dtor_2");
 void func_00239870(void*) asm("func_00239870");
 void func_00106420(void*) asm("func_00106420");
@@ -2191,7 +2193,6 @@ namespace n00245488 {
 void func_00139620(u8*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
 void func_00287cc0(s32) asm("func_00287cc0");
-struct Ent36 { u8 pad0[8]; u8 name[8]; s8 f10; u8 pad11; u16 f12; u8 pad14[16]; };
 u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
@@ -2544,7 +2545,6 @@ u32 Tz__HECO__Control(void) {
 // 00245eb8 (was src/anon/batch_wcx2.cpp)
 namespace n00245eb8 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -2622,7 +2622,6 @@ void Tz__HECO__CtrlTop() {
 // 00246070 (was src/anon/batch_wcx2.cpp)
 namespace n00246070 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }

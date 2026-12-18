@@ -34,14 +34,10 @@ struct W2c90c8 {
     s32 f392; W2c90c8* parent; s32 f400; u8 pad2[4];
 };
 
-namespace n002c87f8 {
-void LayFile2c90c8_ctor(void*) asm("_ZN2Tz7LayFileC1Ev");
-void LayFile2c90c8_dtor(void*) asm("_ZN2Tz7LayFileD1Ev");
-struct LayFile2c90c8 {
-    u8 pad[32];
-    LayFile2c90c8() { LayFile2c90c8_ctor(this); }
-    ~LayFile2c90c8() { LayFile2c90c8_dtor(this); }
-};
+// shared by the functions below (was copied into each namespace)
+struct WP2c90c8;
+struct Rec2c90c8;
+struct M2c90c8;
 // 2D-object widget, 408 bytes; member at +24 is its sequence.
 struct WP2c90c8 { W2c90c8 w; s32 f408; s32 f412; s32 f416; u8 pad[12]; s32 f432; };
 struct Rec2c90c8 { u8 pad[27]; u8 icon; u8 pad1[2]; u8 flag; u8 pad2; f32 f32_; };
@@ -59,6 +55,15 @@ struct M2c90c8 {
     s32 cache;
     s32 course;
     s32 mode;
+};
+
+namespace n002c87f8 {
+void LayFile2c90c8_ctor(void*) asm("_ZN2Tz7LayFileC1Ev");
+void LayFile2c90c8_dtor(void*) asm("_ZN2Tz7LayFileD1Ev");
+struct LayFile2c90c8 {
+    u8 pad[32];
+    LayFile2c90c8() { LayFile2c90c8_ctor(this); }
+    ~LayFile2c90c8() { LayFile2c90c8_dtor(this); }
 };
 extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
@@ -248,24 +253,6 @@ struct LayFile2c90c8 {
     u8 pad[32];
     LayFile2c90c8() { LayFile2c90c8_ctor(this); }
     ~LayFile2c90c8() { LayFile2c90c8_dtor(this); }
-};
-// 2D-object widget, 408 bytes; member at +24 is its sequence.
-struct WP2c90c8 { W2c90c8 w; s32 f408; s32 f412; s32 f416; u8 pad[12]; s32 f432; };
-struct Rec2c90c8 { u8 pad[27]; u8 icon; u8 pad1[2]; u8 flag; u8 pad2; f32 f32_; };
-struct M2c90c8 {
-    u32 vt; u8 pad0[8]; s32 f12; u8 pad1[8]; s32 f24;
-    u8 lay[160];
-    WP2c90c8 head;
-    W2c90c8 title;
-    W2c90c8 a[3];
-    W2c90c8 b[3];
-    W2c90c8 c[3];
-    W2c90c8 d[3][3];
-    W2c90c8 e[3];
-    s32 img;
-    s32 cache;
-    s32 course;
-    s32 mode;
 };
 extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");

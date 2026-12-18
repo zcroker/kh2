@@ -175,6 +175,14 @@ void mgjumpplayer_override_cmd565(u32 a0) {
 }  // namespace n002dd968
 
 // 002dd9c0 (was never written: gap function)
+// shared by the functions below (was copied into each namespace)
+struct C;
+struct J;
+struct K;
+struct C { void* vt; s32 f4; s32 f8; f32 f12; f32 f16; f32 f20; u8 pad[32]; s32 f56; };
+struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
+struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
+
 namespace n002dd9c0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct V {
@@ -207,9 +215,6 @@ void idset_groups_init_all(void) asm("idset_groups_init_all");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
 u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
-struct C { void* vt; s32 f4; s32 f8; f32 f12; f32 f16; f32 f20; u8 pad[32]; s32 f56; };
-struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
-struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
 void func_002dd9c0(u8* p) asm("func_002dd9c0");
@@ -249,9 +254,6 @@ void idset_groups_init_all(void) asm("idset_groups_init_all");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
 u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
-struct C { void* vt; s32 f4; s32 f8; f32 f12; f32 f16; f32 f20; u8 pad[32]; s32 f56; };
-struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
-struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
 s32 func_002dd9d8(void) asm("func_002dd9d8");
@@ -341,9 +343,6 @@ void idset_groups_init_all(void) asm("idset_groups_init_all");
 void AREA__MapJump(u8*, s32, s32, s32, s32) asm("AREA__MapJump");
 u32 init(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 
-struct C { void* vt; s32 f4; s32 f8; f32 f12; f32 f16; f32 f20; u8 pad[32]; s32 f56; };
-struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
-struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
 u32 func_002ddb30(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002ddb30");

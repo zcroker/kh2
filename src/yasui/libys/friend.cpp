@@ -286,27 +286,32 @@ void FRIEND::Init() {
 }  // namespace f7
 
 // 0017dee8 (src/anon/auto80_199_queue.cpp)
-namespace f8 {
-typedef u32 (*Fn4)(u32, u32, u32, u32);
-typedef u32 (*FnAlloc)(u32, u32, u32);
+// shared by the functions below (was copied into each namespace)
+struct VObj;
+struct Obj;
+struct Arg;
 struct VObj {
     u32* vtbl;
 
 };
-typedef u32 (*VCall48)(VObj*);
 struct Obj {
     u32* vtbl;
 
 };
-u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
-u32 func_0017f5e0(...) asm("func_0017f5e0");
-typedef u32 (*Fn001c9110)(u32);
 struct Arg {
     u8 pad[40];
 
 u32 flags;
 
 };
+
+namespace f8 {
+typedef u32 (*Fn4)(u32, u32, u32, u32);
+typedef u32 (*FnAlloc)(u32, u32, u32);
+typedef u32 (*VCall48)(VObj*);
+u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
+u32 func_0017f5e0(...) asm("func_0017f5e0");
+typedef u32 (*Fn001c9110)(u32);
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
@@ -344,26 +349,12 @@ u32 FRIEND_Get(s32 index) { return *(u32*)((u32)&friend_table + ((u32)index << 2
 namespace f10 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 func_001a8bd0(...) asm("func_001a8bd0");
 u32 get_bits5_at(...) asm("get_bits5_at");
 u32 func_001a8b38(u32) asm("func_001a8b38");
 u32 func_0017df70(u32 a0) asm("func_0017df70");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
@@ -409,27 +400,13 @@ typedef void (*Fn2)(u32, u32);
 u32 count_div4_compare(u32) asm("count_div4_compare");
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 void YS__PARTY___OVR_exec_damage(u32, u32) asm("YS__PARTY___OVR_exec_damage");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -494,15 +471,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 func_00177860(...) asm("func_00177860");
 u32 YS__CHANGEIN__CanExec() asm("YS__CHANGEIN__CanExec");
@@ -513,12 +482,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -613,15 +576,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 void YS__WEAPON__force_destroy(u32) asm("YS__WEAPON__force_destroy");
 void YS__OBJ__destroy(u32) asm("YS__OBJ__destroy");
@@ -629,12 +584,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -755,26 +704,12 @@ s32 YS__FRIEND__can_sacrifice(u32 obj) {
 namespace f19 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 func_001a8bd0(...) asm("func_001a8bd0");
 u32 func_0016a070(...) asm("func_0016a070");
 u32 func_001a90a8(u32, u32) asm("func_001a90a8");
 u32 YS__FRIEND__can_sacrifice_leave(u32) asm("YS__FRIEND__can_sacrifice_leave");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
@@ -876,24 +811,10 @@ done:
 namespace f22 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 func_0016a070(...) asm("func_0016a070");
 u32 func_0017df58(u32) asm("func_0017df58");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);

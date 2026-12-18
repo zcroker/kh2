@@ -696,17 +696,11 @@ void fmatrix_snap_x_axis_vertical(const M129960* src, M129960* dst)
 }  // namespace n00129960
 
 // 00129c38 (was src/anon/batch_w1658_nsa.cpp)
-namespace n00129c38 {
-// Motion joint solver with per-joint scale (sibling of kn_motion_prototype0_eval_joints_2, which is the
-// same solver without scale). Types are a copy of batch_w1659_nsa.cpp's, kept in
-// namespace mot1 so the two files do not clash; MotCtx gains the accumulated
-// scale array (0x14) and MotBone its rest scale (0x10).
-// Per joint: expression channels, constraint scan, then one of
-//   - 0x200000: plain local rotation (optional rebuild from rot)
-//   - mode 1: one-bone IK, mode 2/3: two-bone IK (with optional ground entities)
-//   - mode 0: constraint driven (copy/aim) or plain FK
-// and finally an optional look-at target.
-
+// shared by the functions below (was copied into each namespace)
+struct MotVec;
+struct MotExpr;
+struct MotConstraint;
+struct MotHeader;
 struct MotVec {
     f32 x, y, z, w;
     MotVec() {}
@@ -733,6 +727,50 @@ struct MotVec {
                      : : "r"(this), "r"(&a), "r"(&b) : "memory");
     }
 } __attribute__((aligned(16)));
+struct MotExpr {            // 8 bytes
+    u16 joint;
+    u16 channel;
+    u16 pad4;
+    u16 node;
+};
+struct MotConstraint {      // 12 bytes
+    u8 type;
+    u8 active;
+    u16 joint;
+    u16 source;
+    u16 limiter;
+    u16 pad8;
+    u16 padA;
+};
+struct MotHeader {
+    u8 pad0[0x10];
+    u16 boneCount;          // 0x10
+    u16 jointCount;         // 0x12
+    u8 pad14[4];
+    s32 restOff;            // 0x18
+    s32 jointOff;           // 0x1c
+    u8 pad20[0x30];
+    s32 constraintOff;      // 0x50
+    s32 constraintCount;    // 0x54
+    u8 pad58[4];
+    s32 limiterOff;         // 0x5c
+    s32 exprOff;            // 0x60
+    s32 exprCount;          // 0x64
+    u8 pad68[0x38];
+    s32 tableA0Off;         // 0xa0
+};
+
+namespace n00129c38 {
+// Motion joint solver with per-joint scale (sibling of kn_motion_prototype0_eval_joints_2, which is the
+// same solver without scale). Types are a copy of batch_w1659_nsa.cpp's, kept in
+// namespace mot1 so the two files do not clash; MotCtx gains the accumulated
+// scale array (0x14) and MotBone its rest scale (0x10).
+// Per joint: expression channels, constraint scan, then one of
+//   - 0x200000: plain local rotation (optional rebuild from rot)
+//   - mode 1: one-bone IK, mode 2/3: two-bone IK (with optional ground entities)
+//   - mode 0: constraint driven (copy/aim) or plain FK
+// and finally an optional look-at target.
+
 static inline MotVec operator-(const MotVec& a, const MotVec& b) {
     MotVec r;
     asm volatile(".set noreorder\n\t"
@@ -866,38 +904,6 @@ struct MotBone {            // 64 bytes: rest pose entry
     f32 len;                // 0x1c
     MotVec rot;             // 0x20
     MotVec trans;           // 0x30
-};
-struct MotExpr {            // 8 bytes
-    u16 joint;
-    u16 channel;
-    u16 pad4;
-    u16 node;
-};
-struct MotConstraint {      // 12 bytes
-    u8 type;
-    u8 active;
-    u16 joint;
-    u16 source;
-    u16 limiter;
-    u16 pad8;
-    u16 padA;
-};
-struct MotHeader {
-    u8 pad0[0x10];
-    u16 boneCount;          // 0x10
-    u16 jointCount;         // 0x12
-    u8 pad14[4];
-    s32 restOff;            // 0x18
-    s32 jointOff;           // 0x1c
-    u8 pad20[0x30];
-    s32 constraintOff;      // 0x50
-    s32 constraintCount;    // 0x54
-    u8 pad58[4];
-    s32 limiterOff;         // 0x5c
-    s32 exprOff;            // 0x60
-    s32 exprCount;          // 0x64
-    u8 pad68[0x38];
-    s32 tableA0Off;         // 0xa0
 };
 struct MotSkel {
     virtual void v0();
@@ -1391,32 +1397,6 @@ namespace n0012d728 {
 //   - mode 0: constraint driven (copy/aim) or plain FK
 // and finally an optional look-at target.
 
-struct MotVec {
-    f32 x, y, z, w;
-    MotVec() {}
-    MotVec(const MotVec& o) {
-        asm volatile(".set noreorder\n\t"
-                 "lq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(this), "r"(&o) : "$8", "memory");
-    }
-    MotVec& operator=(const MotVec& o) {
-        if (this != &o) asm volatile(".set noreorder\n\t"
-                 "lq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-    f32& operator[](s32 i) { return (&x)[i]; }
-    f32 normalize() {
-        f32 len;
-        asm volatile(".set noreorder\n\t"
-                 "lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)\n\t.set reorder"
-                     : "=f"(len) : "r"(this) : "$8", "memory");
-        return len;
-    }
-    void cross(const MotVec& a, const MotVec& b) {
-        asm volatile(".set noreorder\n\t"
-                 "lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf3, $vf0, $vf0\n\tvopmula.xyz ACC, $vf1, $vf2\n\tvopmsub.xyz $vf3, $vf2, $vf1\n\tsqc2 $vf3, 0(%0)\n\t.set reorder"
-                     : : "r"(this), "r"(&a), "r"(&b) : "memory");
-    }
-} __attribute__((aligned(16)));
 static inline MotVec operator-(const MotVec& a, const MotVec& b) {
     MotVec r;
     asm volatile(".set noreorder\n\t"
@@ -1536,38 +1516,6 @@ struct MotBone {            // 64 bytes: rest pose entry
     f32 len;                // 0x1c
     MotVec rot;             // 0x20
     MotVec trans;           // 0x30
-};
-struct MotExpr {            // 8 bytes
-    u16 joint;
-    u16 channel;
-    u16 pad4;
-    u16 node;
-};
-struct MotConstraint {      // 12 bytes
-    u8 type;
-    u8 active;
-    u16 joint;
-    u16 source;
-    u16 limiter;
-    u16 pad8;
-    u16 padA;
-};
-struct MotHeader {
-    u8 pad0[0x10];
-    u16 boneCount;          // 0x10
-    u16 jointCount;         // 0x12
-    u8 pad14[4];
-    s32 restOff;            // 0x18
-    s32 jointOff;           // 0x1c
-    u8 pad20[0x30];
-    s32 constraintOff;      // 0x50
-    s32 constraintCount;    // 0x54
-    u8 pad58[4];
-    s32 limiterOff;         // 0x5c
-    s32 exprOff;            // 0x60
-    s32 exprCount;          // 0x64
-    u8 pad68[0x38];
-    s32 tableA0Off;         // 0xa0
 };
 struct MotSkel {
     virtual void v0();

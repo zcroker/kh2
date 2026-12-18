@@ -292,7 +292,10 @@ void func_00114430(void) {}
 }  // namespace g00114430
 
 // 00114438 (was src/anon/batch_w2364.cpp)
-namespace n00114438 {
+// shared by the functions below (was copied into each namespace)
+struct Ent2364;
+struct Tbl2364;
+struct Own2364;
 // 128-byte entries in a table that sits behind a header (count + byte offset pairs).
 struct Ent2364 { s32 id; u8 pad[124]; };
 struct Tbl2364 {
@@ -304,6 +307,8 @@ struct Tbl2364 {
     s32 off2;    // 0xb4: byte offset of the second list
 };
 struct Own2364 { u8 pad[8]; Tbl2364* t; };
+
+namespace n00114438 {
 /*TARGET 00114438*/
 // Finds the entry with this id in the first list (0 if none).
 Ent2364* kn__FriendPersonality__getActionParam(Own2364* o, s32 id) asm("kn__FriendPersonality__getActionParam");
@@ -323,17 +328,6 @@ Ent2364* kn__FriendPersonality__getActionParam(Own2364* o, s32 id) {
 
 // 00114490 (was src/anon/batch_w2364.cpp)
 namespace n00114490 {
-// 128-byte entries in a table that sits behind a header (count + byte offset pairs).
-struct Ent2364 { s32 id; u8 pad[124]; };
-struct Tbl2364 {
-    u8 pad[0xa0];
-    s32 n;       // 0xa0: entry count, first list
-    s32 off;     // 0xa4: byte offset of the first list
-    u8 pad2[8];
-    s32 n2;      // 0xb0: entry count, second list
-    s32 off2;    // 0xb4: byte offset of the second list
-};
-struct Own2364 { u8 pad[8]; Tbl2364* t; };
 /*TARGET 00114490*/
 // Finds the entry with this id in the second list (0 if none).
 Ent2364* kn__FriendPersonality__getSpecialParam(Own2364* o, s32 id) asm("kn__FriendPersonality__getSpecialParam");

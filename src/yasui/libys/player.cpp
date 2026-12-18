@@ -241,20 +241,31 @@ void YS__PLAYER___OVR_leave_req(void* player, u32, u32, u32) {
 }  // namespace q7
 
 // 001782c8 (src/anon/auto80_199_queue.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VObj;
+struct Obj;
+struct Arg;
+struct VObj {
+    u32* vtbl;
+
+};
+struct Obj {
+    u32* vtbl;
+
+};
+struct Arg {
+    u8 pad[40];
+
+u32 flags;
+
+};
+
 namespace q8 {
 typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 void YS__PLAYER__make_movement_carpet(u32) asm("YS__PLAYER__make_movement_carpet");
 void func_00178570(u32) asm("func_00178570");
@@ -264,12 +275,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -1391,25 +1396,11 @@ u32 YS__PLAYER__AreaInit(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace q38 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 YS__COMMAND_ELEM__can_use(u32, u32) asm("YS__COMMAND_ELEM__can_use");
 u32 YS__OBJ__can_decide(u32, u32) asm("YS__OBJ__can_decide");
 s32 YS__COMMAND_SLOT__GetStatus(u32, u32, u32) asm("YS__COMMAND_SLOT__GetStatus");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
@@ -1541,15 +1532,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 extern u32 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
@@ -1559,12 +1542,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -1632,15 +1609,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 extern u32 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
@@ -1650,12 +1619,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -1934,15 +1897,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 func_001ad938() asm("func_001ad938");
 void YS__PLAYER__set_command_phase(u32, u32) asm("YS__PLAYER__set_command_phase");
@@ -1950,12 +1905,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -2031,15 +1980,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 func_00177860(...) asm("func_00177860");
 void YS__PLAYER__add_drive(u32, f32) asm("YS__PLAYER__add_drive");
@@ -2048,12 +1989,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -2145,15 +2080,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 func_00177870(u32) asm("func_00177870");
 u32 func_00177860(...) asm("func_00177860");
@@ -2164,12 +2091,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);

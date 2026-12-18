@@ -1186,9 +1186,13 @@ void index_pool_init_b(W8009Pool* p, W8009Al* a, s32 sz, s32 cnt) {
 }  // namespace n001db710
 
 // 001db798 (was gap)
-namespace n001db798 {
+// shared by the functions below (was copied into each namespace)
+struct VObj1db7d0;
+struct S1db7d0;
 struct VObj1db7d0 { void** vt; };
 struct S1db7d0 { void* vt; VObj1db7d0* o; u32 p8; u32 c; };
+
+namespace n001db798 {
 extern void* ys_sizeblock_vtable asm("ys_sizeblock_vtable");
 // twin of 0x1db7d0
 void gap_001db798(S1db7d0* s) asm("gap_001db798");
@@ -1201,8 +1205,6 @@ void gap_001db798(S1db7d0* s) {
 
 // 001db7d0 (was src/anon/batch_w1733_nsa.cpp)
 namespace n001db7d0 {
-struct VObj1db7d0 { void** vt; };
-struct S1db7d0 { void* vt; VObj1db7d0* o; u32 p8; u32 c; };
 extern void* ys_sizeblock_vtable asm("ys_sizeblock_vtable");
 /*TARGET 001db7d0*/
 void YS__SIZEBLOCK__dtor(S1db7d0* s) asm("YS__SIZEBLOCK__dtor");

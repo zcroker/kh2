@@ -97,9 +97,30 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
 
 
 // 001fd530 (was gap)
-namespace n001fd530 {
+// shared by the functions below (was copied into each namespace)
+struct In;
+struct M;
+struct Prm;
+struct Slot;
+struct Sys;
+struct Sys2;
+struct Arg2;
+struct Col;
+struct Mtx;
 struct In { s32 id; f32 x, y, z; f32 sx, sy, sz; u8 mode; };
 struct M { f32 m[4][4]; } __attribute__((aligned(16)));
+struct Prm {
+    s32 flags; void* p4; u16 h8; u8 b10; u8 pad11; s32 w12; s64 d16;
+    u8 c24, c25, c26, c27; s32 w28; void* p32; void* p36; void* p40; void* p44; void* p48; s32 w52; s32 w56; s32 w60; s32 w64; void* w68; s32 w72; u8 b76, b77; u8 pad78[2]; s32 pad80[4];
+};
+struct Slot { u8 pad[28]; u32* h; s32 w32; };
+struct Sys { u8 pad[16]; Slot* slots; };
+struct Sys2 { u8 pad[16]; u8 a16[64]; u8 a80[64]; s32 w144; s32 w148; };
+struct Arg2 { u8 pad[12]; s32* off; };
+struct Col { u8 pad[8]; u8 r, g, b, a; };
+struct Mtx { f32 m[4][4]; } __attribute__((aligned(16)));
+
+namespace n001fd530 {
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern f32 D_00354be0[] asm("D_00354be0");
 extern u8 D_01d9e6f0[] asm("D_01d9e6f0");
@@ -152,8 +173,6 @@ void func_001fd530(u8* o, In* in, u8* t)
 
 // 001fd728 (was gap)
 namespace n001fd728 {
-struct In { s32 id; f32 x, y, z; f32 sx, sy, sz; u8 mode; };
-struct M { f32 m[4][4]; } __attribute__((aligned(16)));
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern f32 D_00354be0[] asm("D_00354be0");
@@ -205,17 +224,7 @@ void func_001fd728(u8* o, In* in, u8* t)
 
 // 001fd948 (was gap)
 namespace n001fd948 {
-struct Prm {
-    s32 flags; void* p4; u16 h8; u8 b10; u8 pad11; s32 w12; s64 d16;
-    u8 c24, c25, c26, c27; s32 w28; void* p32; void* p36; void* p40; void* p44; void* p48; s32 w52; s32 w56; s32 w60; s32 w64; void* w68; s32 w72; u8 b76, b77; u8 pad78[2]; s32 pad80[4];
-};
-struct Slot { u8 pad[28]; u32* h; s32 w32; };
-struct Sys { u8 pad[16]; Slot* slots; };
-struct Sys2 { u8 pad[16]; u8 a16[64]; u8 a80[64]; s32 w144; s32 w148; };
 struct Arg1 { s32 w0; s32 idx; u8 b8, b9, b10, b11, b12, b13, b14; };
-struct Arg2 { u8 pad[12]; s32* off; };
-struct Col { u8 pad[8]; u8 r, g, b, a; };
-struct Mtx { f32 m[4][4]; } __attribute__((aligned(16)));
 extern Sys* ppp_data_header asm("ppp_data_header");
 extern Sys2* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
@@ -273,17 +282,7 @@ void func_001fd948(u8* base, Arg1* a, Arg2* b) {
 
 // 001fdb90 (was gap)
 namespace n001fdb90 {
-struct Prm {
-    s32 flags; void* p4; u16 h8; u8 b10; u8 pad11; s32 w12; s64 d16;
-    u8 c24, c25, c26, c27; s32 w28; void* p32; void* p36; void* p40; void* p44; void* p48; s32 w52; s32 w56; s32 w60; s32 w64; void* w68; s32 w72; u8 b76, b77; u8 pad78[2]; s32 pad80[4];
-};
-struct Slot { u8 pad[28]; u32* h; s32 w32; };
-struct Sys { u8 pad[16]; Slot* slots; };
-struct Sys2 { u8 pad[16]; u8 a16[64]; u8 a80[64]; s32 w144; s32 w148; };
 struct Arg1 { s32 w0; s32 idx; u16 h8; u8 b10, b11, b12, b13, b14; };
-struct Arg2 { u8 pad[12]; s32* off; };
-struct Col { u8 pad[8]; u8 r, g, b, a; };
-struct Mtx { f32 m[4][4]; } __attribute__((aligned(16)));
 extern Sys* ppp_data_header asm("ppp_data_header");
 extern Sys2* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");

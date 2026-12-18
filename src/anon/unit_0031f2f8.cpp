@@ -156,6 +156,10 @@ void YS__WINDOW_CREDIT__dtor(void** p) {
 }  // namespace n0031f4b8
 
 // 0031f4f0 (gap; copy of 0x0031e590, was src/anon/batch_wcx.cpp)
+// shared by the functions below (was copied into each namespace)
+struct NoTail;
+struct NoTail { ~NoTail() {} };
+
 namespace n0031f4f0 {
 typedef void (*VFn)(void*);
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
@@ -164,7 +168,6 @@ void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
-struct NoTail { ~NoTail() {} };
 /*TARGET 0031f4f0*/
 void func_0031f4f0(u8* p) asm("func_0031f4f0");
 void func_0031f4f0(u8* p)
@@ -234,7 +237,6 @@ void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
-struct NoTail { ~NoTail() {} };
 /*TARGET 0031f638*/
 void func_0031f638(u8* p) asm("func_0031f638");
 void func_0031f638(u8* p)
@@ -306,7 +308,6 @@ void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
-struct NoTail { ~NoTail() {} };
 /*TARGET 0031f780*/
 void func_0031f780(u8* p) asm("func_0031f780");
 void func_0031f780(u8* p)
@@ -569,7 +570,6 @@ void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
-struct NoTail { ~NoTail() {} };
 /*TARGET 0031fac0*/
 void func_0031fac0(u8* p) asm("func_0031fac0");
 void func_0031fac0(u8* p)
@@ -663,7 +663,6 @@ void YS__WINDOW_TUTORIAL__dtor_delete(u8* p) {
 // 0031fc78 (was src/anon/batch_w84.cpp)
 namespace n0031fc78 {
 typedef void (*VFn)(void*);
-struct NoTail { ~NoTail() {} };
 // Destructor: virtual-destroy two 4-element member arrays, then members and base.
 struct E344 { VFn* vt; u8 pad[340]; };
 extern void* ys_window_tutorial_vtable[] asm("ys_window_tutorial_vtable");

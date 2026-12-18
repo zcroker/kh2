@@ -511,8 +511,11 @@ void pppRyjMatrixWorldYZXCon(u8* p, u8* c) {
 }  // namespace n00201208
 
 // 002012e0 (was src/anon/batch_w271.cpp)
-namespace n002012e0 {
+// shared by the functions below (was copied into each namespace)
+struct M_w271;
 struct M_w271 { f32 m[12]; f32 t[4]; } __attribute__((aligned(16)));
+
+namespace n002012e0 {
 union Cam_w271 { PppPObj* p; f32 f; };
 extern Cam_w271 ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 D_00354bd0[] asm("D_00354bd0");
@@ -649,7 +652,6 @@ void pppRyjMatrixWorldZYXCon(u8* o, u8* a1) {
 
 // 00201740 (was src/anon/batch_w271.cpp)
 namespace n00201740 {
-struct M_w271 { f32 m[12]; f32 t[4]; } __attribute__((aligned(16)));
 union Cam_w271 { PppPObj* p; f32 f; };
 extern Cam_w271 ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 D_00354bd0[] asm("D_00354bd0");

@@ -92,10 +92,10 @@ s32 YS__PRIORITYTARGET__set(W1572_Cand* arg) {
 }  // namespace n001cd7a8
 
 // 0x1cd948 (not in the layout): the C2 copy of the lock-on constructor, same body as 0x1cda88.
-namespace n001cd948 {
-static inline void QCOPY(void* d, const void* s) {
-    asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
-}
+// shared by the functions below (was copied into each namespace)
+struct Vq;
+struct Lockon;
+struct V4;
 struct Vq {
     f32 x, y, z, w;
     Vq& operator=(const Vq& s) {
@@ -103,6 +103,13 @@ struct Vq {
         return *this;
     }
 } __attribute__((aligned(16)));
+struct Lockon { u32 target; u32 pad4[3]; Vq aim; Vq tpos; Vq dir; u32 obj; u32 objId; u32 pad72[2]; Vq opos; u32 t96; u32 t100; };
+struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
+namespace n001cd948 {
+static inline void QCOPY(void* d, const void* s) {
+    asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
+}
 static inline Vq operator-(const Vq& a, const Vq& b) {
     Vq r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
@@ -128,7 +135,6 @@ static inline f32 Normalize(Vq& d) {
         : "=f"(len) : "r"(&d) : "$8", "memory");
     return len;
 }
-struct Lockon { u32 target; u32 pad4[3]; Vq aim; Vq tpos; Vq dir; u32 obj; u32 objId; u32 pad72[2]; Vq opos; u32 t96; u32 t100; };
 static inline Vq operator*(const Vq& a, f32 s) {
     Vq r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(s) : "$8", "memory");
@@ -167,13 +173,6 @@ namespace n001cda88 {
 static inline void QCOPY(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-struct Vq {
-    f32 x, y, z, w;
-    Vq& operator=(const Vq& s) {
-        if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 static inline Vq operator-(const Vq& a, const Vq& b) {
     Vq r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
@@ -199,7 +198,6 @@ static inline f32 Normalize(Vq& d) {
         : "=f"(len) : "r"(&d) : "$8", "memory");
     return len;
 }
-struct Lockon { u32 target; u32 pad4[3]; Vq aim; Vq tpos; Vq dir; u32 obj; u32 objId; u32 pad72[2]; Vq opos; u32 t96; u32 t100; };
 static inline Vq operator*(const Vq& a, f32 s) {
     Vq r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(s) : "$8", "memory");
@@ -296,7 +294,6 @@ void YS__CHOOSE_ATTACK__check_collision(W1980Self81* self, W1980Tgt81* t, s32 ki
 
 // ---- 0x1cddb8
 namespace n001cddb8 {
-struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct B32 { f32 a, y, c; u32 d; V4 pos; };
 struct It { u8* cur; u8 pad[28]; };
 void func_00190128(It*) asm("func_00190128");
@@ -642,7 +639,6 @@ void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2) {
 
 // 0x1ce618 (not in the layout): particle callback, position = owner matrix * relative offset.
 namespace n001ce618 {
-struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct M4 { V4 r[4]; } __attribute__((aligned(16)));
 static inline void QCOPY(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");

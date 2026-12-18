@@ -803,9 +803,13 @@ void func_00252180(void) {
 }  // namespace n00252180
 
 // 00252208 (was src/anon/batch_wcx2.cpp)
-namespace n00252208 {
+// shared by the functions below (was copied into each namespace)
+struct Sub30;
+struct Obj30;
 struct Sub30 { u8 pad[184]; u32 flags; void SetF() { flags |= 8; } };
 struct Obj30 { u8 pad[24]; Sub30 sub; u8 pad2[405 - 24 - 188]; u8 on; u8 pad3[26]; void SetOn() { on = 1; } };
+
+namespace n00252208 {
 extern Obj30* D_0035ee70 asm("D_0035ee70");
 extern u32 cana_layout asm("cana_layout");
 extern u8 D_00372608[] asm("D_00372608");
@@ -862,8 +866,6 @@ void Tz__CANA__CreateMapBlackPerl(void)
 
 // 00252428 (was src/anon/batch_w3882.cpp)
 namespace n00252428 {
-struct Sub30 { u8 pad[184]; u32 flags; void SetF() { flags |= 8; } };
-struct Obj30 { u8 pad[24]; Sub30 sub; u8 pad2[405 - 24 - 188]; u8 on; u8 pad3[26]; void SetOn() { on = 1; } };
 struct Pair { u16 key; u16 val; };
 extern Obj30* D_0035ee78 asm("D_0035ee78");
 extern u32 cana_layout asm("cana_layout");

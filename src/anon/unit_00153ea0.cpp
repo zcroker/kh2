@@ -418,10 +418,11 @@ void gauge_enemy_reset_bar_visibility(u8* p)
 }
 
 // ==== from src/anon/batch_w2407.cpp
-namespace src7 {
-
+// shared by the functions below (was copied into each namespace)
+struct W1632Seq;
+struct W1632Sprite;
+struct W1633Owner2;
 struct W1632Seq { u8 pad[344]; };
-
 struct W1632Sprite {
     u8 pad0[24];
     W1632Seq seq;       // 24
@@ -430,6 +431,15 @@ struct W1632Sprite {
     s32 flag;           // 400
     u8 pad2[4];
 };
+struct W1633Owner2
+{
+  u8 pad[0x250];
+  u32 flags;
+};
+
+namespace src7 {
+
+
 
 struct W1632Menu {
     u8 pad0[32];
@@ -836,7 +846,6 @@ u32 dk__GAUGE_FRIEND__getBaseSqNum(u8* p) {  // field24_state_code
 // ==== from src/anon/batch_w1632.cpp
 namespace src20 {
 
-struct W1632Seq { u8 pad[344]; };
 
 struct W1632Rect { u8 pad[256]; };
 
@@ -924,14 +933,6 @@ static inline void W1632_setParent2b(W1632Sprite2* obj, W1632Sprite2* parent) {
 }void dk__GAUGE_FRIEND__create(W1632Party* self, u32 a1, u32 a2) asm("dk__GAUGE_FRIEND__create");
 
 
-struct W1632Sprite {
-    u8 pad0[24];
-    W1632Seq seq;       // 24
-    u8 pad1[28];
-    void* parent;       // 396
-    s32 flag;           // 400
-    u8 pad2[4];
-};
 
 struct W1632Bar {
     u8 pad0[32];
@@ -1917,7 +1918,6 @@ struct W1633Gauge {
     u8 pad1[0xc];
 };
 
-struct W1633Owner2 { u8 pad[0x250]; u32 flags; };
 
 struct W1633Owner { u8 pad[0x48c]; W1633Owner2* sub; };
 
@@ -2041,11 +2041,6 @@ struct W1633Gauge
 
 typedef struct W1633Owner2 W1633Owner2;
 
-struct W1633Owner2
-{
-  u8 pad[0x250];
-  u32 flags;
-};
 
 typedef struct W1633Owner W1633Owner;
 

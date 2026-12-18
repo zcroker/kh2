@@ -845,8 +845,13 @@ void YS__OBJ__reset_pos(u8* p) {
 }  // namespace n0016adc8
 
 // 0016ae18 (was src/anon/batch_w18.cpp)
+// shared by the functions below (was copied into each namespace)
+struct Vec4;
+struct Vec4 {
+    f32 x, y, z, w;
+} __attribute__((aligned(16)));
+
 namespace n0016ae18 {
-struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 // 00167b60: moved to src/anon/unit_00167358.cpp
 
 void YS__OBJ__reset_pos(void*, Vec4*) asm("YS__OBJ__reset_pos");
@@ -1155,9 +1160,6 @@ f32 YS__OBJ__get_bone_matrix(W1637BObj3* o, u32 id, W1637BMtx* out)
 // 0016b478 (was src/anon/batch_w52.cpp)
 namespace n0016b478 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct Vec4 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16)));
 f32 YS__OBJ__get_bone_matrix(u32, u32, f32*) asm("YS__OBJ__get_bone_matrix");
 #define MULV(m, v, out) asm volatile( \
     "lqc2 $vf5, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tlqc2 $vf4, 48(%0)\n\t" \

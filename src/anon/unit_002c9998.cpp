@@ -16,9 +16,12 @@
 #include "unit_002c9998_structs.hpp"
 
 // ---- 002c9998 (from batch_w284.cpp)
+// shared by the functions below (was copied into each namespace)
+struct E284;
+struct E284 { void (**vt)(E284*); u8 pad[404]; };
+
 namespace n002c9998 {
 // ---- 002c9998 / 002c9b38: destructor (two identical ABI copies)
-struct E284 { void (**vt)(E284*); u8 pad[404]; };
 extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
@@ -60,7 +63,6 @@ void dk__WM_GLANDING_INFO__dtor(u8* p) {
 // ---- 002c9b38 (from batch_w284.cpp)
 namespace n002c9b38 {
 // ---- 002c9998 / 002c9b38: destructor (two identical ABI copies)
-struct E284 { void (**vt)(E284*); u8 pad[404]; };
 extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");

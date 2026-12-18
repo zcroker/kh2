@@ -24,6 +24,20 @@ void* func_0011b3f8(void) {
 }  // namespace n0011b3f8
 
 // ---- 0011b408 from src/anon/batch_w269.cpp
+// shared by the functions below (was copied into each namespace)
+struct NM269;
+struct NM269 {
+    f32 m[16];
+    NM269() {}
+    NM269& operator=(const NM269& o) {
+        if (this != &o)
+            asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
+                         "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
+                         : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory");
+        return *this;
+    }
+} __attribute__((aligned(16)));
+
 namespace n0011b408 {
 #define QCOPY269(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct QV269 {
@@ -53,17 +67,6 @@ static inline LV269 operator+(const LV269& a, const LV269& b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-struct NM269 {
-    f32 m[16];
-    NM269() {}
-    NM269& operator=(const NM269& o) {
-        if (this != &o)
-            asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
-                         "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
-                         : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
@@ -121,17 +124,6 @@ static inline LV269 operator+(const LV269& a, const LV269& b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-struct NM269 {
-    f32 m[16];
-    NM269() {}
-    NM269& operator=(const NM269& o) {
-        if (this != &o)
-            asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
-                         "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
-                         : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
@@ -444,17 +436,6 @@ static inline LV269 operator+(const LV269& a, const LV269& b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-struct NM269 {
-    f32 m[16];
-    NM269() {}
-    NM269& operator=(const NM269& o) {
-        if (this != &o)
-            asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
-                         "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
-                         : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 f32 kn__FMatrix__cofactor(M269*, s32, s32) asm("kn__FMatrix__cofactor");
 f32 kn__FMatrix__inverse44(M269* m) asm("kn__FMatrix__inverse44");
 f32 kn__FMatrix__inverse44(M269* m) {

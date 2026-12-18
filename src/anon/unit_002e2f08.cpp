@@ -14,10 +14,13 @@ extern "C" void func_002e2ed0(void* self, u8* o) {
 }
 
 // ---- 2e2f08 (src/anon/batch_wcx2.cpp)
+// shared by the functions below (was copied into each namespace)
+struct Vec4;
+struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
+
 namespace n2e2f08 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 #define QCOPYN(d, s) asm volatile(".set noreorder\n\tlq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(d), "r"(s) : "$8", "memory")
-struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct HeapE;
 void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
@@ -161,7 +164,6 @@ extern "C" void Ti__ACTION_EH_SIDECAR__control(u32 self, W1618Ob* o) {
 
 // ---- 2e31f0 (src/anon/batch_w47.cpp)
 namespace n2e31f0 {
-struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 s32 func_002ceb28(u32, u8*) asm("func_002ceb28");
 extern void* ys_player asm("ys_player");

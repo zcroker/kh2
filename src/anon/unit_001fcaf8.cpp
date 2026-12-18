@@ -23,6 +23,10 @@ void func_001fcaf8(u8* a0, u8* t) {
 }  // namespace n001fcaf8
 
 // 001fcb18 (was src/anon/batch_w46.cpp)
+// shared by the functions below (was copied into each namespace)
+struct PppPrgOffV;
+struct PppPrgOffV { u32 f_0; u32 f_4; };
+
 namespace n001fcb18 {
 // 001e0750: static initialiser, now made by gcc in src/anon/unit_001e0398.cpp
 
@@ -32,7 +36,6 @@ extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
-struct PppPrgOffV { u32 f_0; u32 f_4; };
 /*TARGET 001fcb18*/
 void pppKeDMat(u8* p, u32, u8* const q) asm("pppKeDMat");
 void pppKeDMat(u8* p, u32, u8* const q) {
@@ -54,7 +57,6 @@ void sceVu0ScaleVector(u8*, u8*, f32) asm("sceVu0ScaleVector");
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
-struct PppPrgOffV { u32 f_0; u32 f_4; };
 /*TARGET 001fcb90*/
 void pppKeDMatFr(u8* a0, u32, u8* a2) asm("pppKeDMatFr");
 void pppKeDMatFr(u8* a0, u32, u8* a2)

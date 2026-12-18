@@ -16,9 +16,12 @@
 #include "unit_002a7308_structs.hpp"
 
 // 002a7308 (gap function, never written before)
+// shared by the functions below (was copied into each namespace)
+struct E436;
+struct E436 { u8 d[436]; };
+
 namespace n002a7308 {
 typedef void (*VFn)(u8*);
-struct E436 { u8 d[436]; };
 extern E436 (*D_0035f5f4b)[2] asm("D_0035f5f4");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
@@ -47,7 +50,6 @@ s32 func_002a7308(void)
 // 002a73d0 (was src/anon/batch_wcx.cpp)
 namespace n002a73d0 {
 typedef void (*VFn)(u8*);
-struct E436 { u8 d[436]; };
 extern E436 (*D_0035f5f4b)[2] asm("D_0035f5f4");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
@@ -699,7 +701,6 @@ void Tz__JmMiniGame__CreateList(void) {
 // 002a81a8 (was src/anon/batch_wcx.cpp)
 namespace n002a81a8 {
 typedef void (*VFn)(u8*);
-struct E436 { u8 d[436]; };
 extern E436 (*D_0035f604b)[2] asm("D_0035f604");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");

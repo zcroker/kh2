@@ -251,11 +251,18 @@ extern "C" void Ti__MG_EHSidecar__init(void* a) {
 }
 
 // ---- 2e1f70 (src/anon/batch_wcx2.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct Rec57;
+struct Obj57;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+struct Rec57 { u8 pad[8]; u32 v; };
+struct Obj57 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
+
 namespace n2e1f70 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct HeapE;
 void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -270,8 +277,6 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 extern u8* ys_player asm("ys_player");
 extern u8* ys_player asm("ys_player");
-struct Rec57 { u8 pad[8]; u32 v; };
-struct Obj57 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
 extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 extern u8 D_00375f18[] asm("D_00375f18");
 extern u8 D_00362e80[] asm("D_00362e80");
@@ -324,7 +329,6 @@ namespace n2e20d8 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct HeapE;
 void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -339,8 +343,6 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 extern u8* ys_player asm("ys_player");
 extern u8* ys_player asm("ys_player");
-struct Rec57 { u8 pad[8]; u32 v; };
-struct Obj57 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
 extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 extern u8 D_00375f18[] asm("D_00375f18");
 extern u8 D_00362e80[] asm("D_00362e80");
@@ -609,7 +611,6 @@ namespace n2e2728 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct HeapE;
 void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;

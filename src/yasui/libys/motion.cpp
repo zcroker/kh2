@@ -484,20 +484,109 @@ W1752Ent* w1752_wt_0017f3d8(W1752Q* q, u32 a, f32 x, f32 y, s32 z) {
 }  // namespace g18
 
 // 0017f430 (src/anon/auto80_199_queue.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VObj;
+struct Obj;
+struct Arg;
+struct W1638Vq;
+struct W1638AnimVt;
+struct W1638Anim;
+struct W1638Req;
+struct W1638Queue;
+struct W1638Motion;
+struct VObj {
+    u32* vtbl;
+
+};
+struct Obj {
+    u32* vtbl;
+
+};
+struct Arg {
+    u8 pad[40];
+
+u32 flags;
+
+};
+struct W1638Vq {
+    f32 x, y, z, w;
+    W1638Vq& operator=(const W1638Vq& o) {
+        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
+        return *this;
+    }
+    void zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
+    void add(const W1638Vq& b) {
+        asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(this), "r"(&b) : "memory");
+    }
+};
+struct W1638AnimVt { void* pad[7]; f32 (*length)(W1638Anim*); };
+struct W1638Anim { W1638AnimVt* vt; };
+struct W1638Req {
+    s32 id;
+    f32 blend;
+    f32 start;
+    void (*fn)(u8*);
+    s32 flags;
+};
+struct W1638Queue {
+    s32 tail;
+    union { s32 head; u8 head_c; };
+    W1638Req e[4];
+    bool empty() { return head == tail; }
+    s32 pop() { s32 h = head; head = (h + 1) % 4; return h; }
+};
+struct W1638Motion {
+    u8 pad0[8];
+    u8* obj;               // 0x08
+    W1638Anim* anim;       // 0x0c
+    u32 anmatr;            // 0x10
+    s32 cur;               // 0x14
+    u32 pad18;
+    u32 f1c;               // 0x1c
+    union {
+        u32 flags;         // 0x20
+        struct {
+            u32 fstop : 1;
+            u32 floop : 1;
+            u32 fb2 : 5;
+            u32 fb7 : 1;
+            u32 fb8 : 1;
+            u32 fb9 : 3;
+            u32 fb12 : 1;
+            u32 fb13 : 1;
+            u32 fb14 : 18;
+        };
+    };
+    u32 pad24[2];
+    f32 end;               // 0x2c
+    f32 time;              // 0x30
+    f32 hold;              // 0x34
+    f32 loop_start;        // 0x38
+    W1638Queue q;          // 0x3c
+    u8 pad94[0xa0 - 0x94];
+    W1638Vq pos;           // 0xa0
+    W1638Vq rot;           // 0xb0
+    W1638Vq prev;          // 0xc0
+    u32 fd0;               // 0xd0
+    u32 fd4;
+    u8 padd8[0xf0 - 0xd8];
+    u32 ff0;               // 0xf0
+    f32 speed;             // 0xf4
+    u8 bf8;
+    u8 bf9;                // 0xf9
+    u8 padfa[2];
+    u32 ffc;               // 0xfc
+    u32 f100;              // 0x100
+    u32 f104;              // 0x104
+    bool has_hold() { return hold > 0.0f; }
+};
+
 namespace g19 {
 typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 void YS__MOTION__clear_queue(u32) asm("YS__MOTION__clear_queue");
 void YS__MOTION__start_motion(u32, u32, f32, f32) asm("YS__MOTION__start_motion");
@@ -505,12 +594,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -613,15 +696,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 void YS__MOTION__clear_queue(u32) asm("YS__MOTION__clear_queue");
@@ -631,12 +706,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -717,17 +786,6 @@ u32 YS__MOTION__cont_push(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0017f620 (src/anon/batch_w1638.cpp)
 namespace g25 {
-struct W1638Vq {
-    f32 x, y, z, w;
-    W1638Vq& operator=(const W1638Vq& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-    void zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
-    void add(const W1638Vq& b) {
-        asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(this), "r"(&b) : "memory");
-    }
-};
 struct W1638Mtx {
     f32 m[4][4];
     W1638Mtx& operator=(const W1638Mtx& o) {
@@ -737,68 +795,6 @@ struct W1638Mtx {
                          : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory");
         return *this;
     }
-};
-struct W1638Anim;
-struct W1638AnimVt { void* pad[7]; f32 (*length)(W1638Anim*); };
-struct W1638Anim { W1638AnimVt* vt; };
-struct W1638Req {
-    s32 id;
-    f32 blend;
-    f32 start;
-    void (*fn)(u8*);
-    s32 flags;
-};
-struct W1638Queue {
-    s32 tail;
-    union { s32 head; u8 head_c; };
-    W1638Req e[4];
-    bool empty() { return head == tail; }
-    s32 pop() { s32 h = head; head = (h + 1) % 4; return h; }
-};
-struct W1638Motion {
-    u8 pad0[8];
-    u8* obj;               // 0x08
-    W1638Anim* anim;       // 0x0c
-    u32 anmatr;            // 0x10
-    s32 cur;               // 0x14
-    u32 pad18;
-    u32 f1c;               // 0x1c
-    union {
-        u32 flags;         // 0x20
-        struct {
-            u32 fstop : 1;
-            u32 floop : 1;
-            u32 fb2 : 5;
-            u32 fb7 : 1;
-            u32 fb8 : 1;
-            u32 fb9 : 3;
-            u32 fb12 : 1;
-            u32 fb13 : 1;
-            u32 fb14 : 18;
-        };
-    };
-    u32 pad24[2];
-    f32 end;               // 0x2c
-    f32 time;              // 0x30
-    f32 hold;              // 0x34
-    f32 loop_start;        // 0x38
-    W1638Queue q;          // 0x3c
-    u8 pad94[0xa0 - 0x94];
-    W1638Vq pos;           // 0xa0
-    W1638Vq rot;           // 0xb0
-    W1638Vq prev;          // 0xc0
-    u32 fd0;               // 0xd0
-    u32 fd4;
-    u8 padd8[0xf0 - 0xd8];
-    u32 ff0;               // 0xf0
-    f32 speed;             // 0xf4
-    u8 bf8;
-    u8 bf9;                // 0xf9
-    u8 padfa[2];
-    u32 ffc;               // 0xfc
-    u32 f100;              // 0x100
-    u32 f104;              // 0x104
-    bool has_hold() { return hold > 0.0f; }
 };
 s32 W1638_is_no_motion(W1638Motion*) asm("_ZN2YS6MOTION12is_no_motionEv");
 void W1638_exec_trigger(W1638Motion*, f32, f32) asm("_ZNK2YS6ANMATR12exec_triggerEPNS_6MOTIONEff");
@@ -878,17 +874,6 @@ void YS__MOTION__add_time(W1638Motion* m, f32 dt) {
 
 // 0017f938 (src/anon/batch_w1899_nsa.cpp)
 namespace g26 {
-struct W1638Vq {
-    f32 x, y, z, w;
-    W1638Vq& operator=(const W1638Vq& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-    void zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
-    void add(const W1638Vq& b) {
-        asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(this), "r"(&b) : "memory");
-    }
-};
 struct W1638Mtx {
     W1638Vq a, b, c, t;
     W1638Mtx& operator=(const W1638Mtx& o) {
@@ -904,68 +889,6 @@ struct W1638Node {
     u8 pad[32];
     W1638Node() { kn__IKAdjust__ctor(this); }
     ~W1638Node() {}
-};
-struct W1638Anim;
-struct W1638AnimVt { void* pad[7]; f32 (*length)(W1638Anim*); };
-struct W1638Anim { W1638AnimVt* vt; };
-struct W1638Req {
-    s32 id;
-    f32 blend;
-    f32 start;
-    void (*fn)(u8*);
-    s32 flags;
-};
-struct W1638Queue {
-    s32 tail;
-    union { s32 head; u8 head_c; };
-    W1638Req e[4];
-    bool empty() { return head == tail; }
-    s32 pop() { s32 h = head; head = (h + 1) % 4; return h; }
-};
-struct W1638Motion {
-    u8 pad0[8];
-    u8* obj;               // 0x08
-    W1638Anim* anim;       // 0x0c
-    u32 anmatr;            // 0x10
-    s32 cur;               // 0x14
-    u32 pad18;
-    u32 f1c;               // 0x1c
-    union {
-        u32 flags;         // 0x20
-        struct {
-            u32 fstop : 1;
-            u32 floop : 1;
-            u32 fb2 : 5;
-            u32 fb7 : 1;
-            u32 fb8 : 1;
-            u32 fb9 : 3;
-            u32 fb12 : 1;
-            u32 fb13 : 1;
-            u32 fb14 : 18;
-        };
-    };
-    u32 pad24[2];
-    f32 end;               // 0x2c
-    f32 time;              // 0x30
-    f32 hold;              // 0x34
-    f32 loop_start;        // 0x38
-    W1638Queue q;          // 0x3c
-    u8 pad94[0xa0 - 0x94];
-    W1638Vq pos;           // 0xa0
-    W1638Vq rot;           // 0xb0
-    W1638Vq prev;          // 0xc0
-    u32 fd0;               // 0xd0
-    u32 fd4;
-    u8 padd8[0xf0 - 0xd8];
-    u32 ff0;               // 0xf0
-    f32 speed;             // 0xf4
-    u8 bf8;
-    u8 bf9;                // 0xf9
-    u8 padfa[2];
-    u32 ffc;               // 0xfc
-    u32 f100;              // 0x100
-    u32 f104;              // 0x104
-    bool has_hold() { return hold > 0.0f; }
 };
 s32 W1638_is_no_motion(W1638Motion*) asm("_ZN2YS6MOTION12is_no_motionEv");
 void W1638_exec_trigger(W1638Motion*, f32, f32) asm("_ZNK2YS6ANMATR12exec_triggerEPNS_6MOTIONEff");
@@ -1106,26 +1029,12 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -1364,15 +1273,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 func_00180cd0(u32) asm("func_00180cd0");
 void func_001447e0(u32, u32, u32) asm("func_001447e0");
@@ -1380,12 +1281,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -1513,15 +1408,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 void YS__MOTION__clear_queue(u32) asm("YS__MOTION__clear_queue");
 u32 func_001a97b8(u32, u32) asm("func_001a97b8");
@@ -1530,12 +1417,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);

@@ -625,9 +625,12 @@ void u_call0_00286298(void)
 }  // namespace n00286298
 
 // 00286418 (was src/anon/batch_w87.cpp)
+// shared by the functions below (was copied into each namespace)
+struct Flags;
+struct Flags { u8 pad[200]; u32 bits[2]; };
+
 namespace n00286418 {
 // ---- 0x286418 / 0x2864f8: flag-bit queries ----
-struct Flags { u8 pad[200]; u32 bits[2]; };
 extern Flags* cm_new_flg_bits asm("cm_new_flg_bits");
 s32 Tz__PartyInfo__isIllegalWorld(void) asm("Tz__PartyInfo__isIllegalWorld");
 /*TARGET 00286418*/
@@ -653,7 +656,6 @@ s32 Tz__CmNewFlg__isStatNew(s32 n) {
 // 002864f8 (was src/anon/batch_w87.cpp)
 namespace n002864f8 {
 // ---- 0x286418 / 0x2864f8: flag-bit queries ----
-struct Flags { u8 pad[200]; u32 bits[2]; };
 struct Flags2 { u8 pad[204]; u32 bits[2]; };
 extern Flags* cm_new_flg_bits asm("cm_new_flg_bits");
 Flags2* func_002859a0(void) asm("func_002859a0");

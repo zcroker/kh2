@@ -56,9 +56,12 @@ void func_00196bf0(REC* o, u32 flags, u32 v) {
 }  // namespace n00196bf0
 
 // ---- 00196ca8 from src/anon/batch_wcx2.cpp
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n00196ca8 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -241,7 +244,6 @@ void YS__EVENT__start(P196* p) {
 // ---- 00197028 from src/anon/batch_wcx2.cpp
 namespace n00197028 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -356,7 +358,6 @@ void func_00197280(u32 a0) {
 // ---- 00197318 from src/anon/batch_wcx2.cpp
 namespace n00197318 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -423,7 +424,6 @@ void YS__EVENT__phase_start_fadein(u8* p) {
 // ---- 00197430 from src/anon/batch_wcx2.cpp
 namespace n00197430 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -624,7 +624,6 @@ u32 YS__EVENT__CanStart() {
 // ---- 00197828 from src/anon/batch_wcx2.cpp
 namespace n00197828 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;

@@ -163,7 +163,9 @@ void entry64_set_bit30(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n00117aa8
 
 // 00117ac8 (was gap)
-namespace g00117ac8 {
+// shared by the functions below (was copied into each namespace)
+struct Q;
+struct NoTail;
 struct Q {
     f32 x, y, z, w;
     Q& operator=(const Q& o) {
@@ -171,6 +173,10 @@ struct Q {
         return *this;
     }
 } __attribute__((aligned(16)));
+// local with an empty destructor: keeps the final call a jal
+struct NoTail { ~NoTail() {} };
+
+namespace g00117ac8 {
 // Slot i's position (w = 1).
 void f(u8* o, s32 i, const Q* v) asm("func_00117ac8");
 void f(u8* o, s32 i, const Q* v) {
@@ -182,13 +188,6 @@ void f(u8* o, s32 i, const Q* v) {
 
 // 00117af8 (was gap)
 namespace g00117af8 {
-struct Q {
-    f32 x, y, z, w;
-    Q& operator=(const Q& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 // Slot i's direction (w = 0).
 void f(u8* o, s32 i, const Q* v) asm("func_00117af8");
 void f(u8* o, s32 i, const Q* v) {
@@ -298,7 +297,6 @@ void kn__Stitch__Stitch(u8* p) {
 
 // 00117d18 (was src/anon/batch_w84.cpp)
 namespace n00117d18 {
-struct NoTail { ~NoTail() {} };
 struct E64 { u8 d[64]; ~E64() {} };
 struct Arr24 { E64 e[24]; };
 // 001051b8: moved to src/common/area.cpp
@@ -336,8 +334,6 @@ void kn__Stitch__dtor_base(u8* p) {
 
 // 00117dd8 (was src/anon/batch_w85.cpp)
 namespace n00117dd8 {
-// local with an empty destructor: keeps the final call a jal
-struct NoTail { ~NoTail() {} };
 struct Slot117 { u32 a, b; void* p; u8 pad[52]; ~Slot117() {} } __attribute__((aligned(16)));
 struct SlotArr117 { Slot117 s[24]; };
 struct Obj117 {

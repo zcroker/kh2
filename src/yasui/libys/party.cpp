@@ -125,20 +125,33 @@ s32 YS__PARTY__PARTY(u8* p, u32 res, u32 a2, u32 a3) {
 }  // namespace p1
 
 // 001758b0 (src/anon/auto80_199_queue.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VObj;
+struct Obj;
+struct Arg;
+struct W1621Rec20;
+struct VObj {
+    u32* vtbl;
+
+};
+struct Obj {
+    u32* vtbl;
+
+};
+struct Arg {
+    u8 pad[40];
+
+u32 flags;
+
+};
+struct W1621Rec20 { u32 w[5]; };
+
 namespace p2 {
 typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 YS__MISSION__info_flag_bit4(u32) asm("YS__MISSION__info_flag_bit4");
 void func_00180800(u32, u32) asm("func_00180800");
@@ -150,12 +163,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -285,15 +292,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 func_0013cb90(void) asm("_ZN2dk12COMMAND_DRAW15getShortCutTypeEv");
 void func_0013edd0(u32 a0, f32 a1) asm("_ZN2dk7Ft4Base6setRotEf");
@@ -312,12 +311,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -490,7 +483,6 @@ s32 YS__PARTY___OVR_is_wish_dir(Obj* o)
 
 // 00175c88 (src/anon/batch_w2414_nsa.cpp)
 namespace p9 {
-struct W1621Rec20 { u32 w[5]; };
 struct W1621Msg { u16 id; u16 arg; u32 flags; W1621Rec20 rec; };
 struct W1621Obj;
 struct W1621Ent { u16 a; u16 kind; };
@@ -842,24 +834,10 @@ void YS__PARTY__hitback(Obj* s) {
 namespace p18 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 u32 func_0017f5e0(...) asm("func_0017f5e0");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
@@ -1232,23 +1210,9 @@ void YS__PARTY__exec_mpdrive(u8* p) {
 namespace p36 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 s32 find_slot_by_byte(u32) asm("find_slot_by_byte");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
@@ -1279,7 +1243,6 @@ u32 func_00176fb0(u32 party) {
 
 // 00177008 (src/anon/batch_w1621.cpp)
 namespace p_7008 {
-struct W1621Rec20 { u32 w[5]; };
 // 16-byte vector; the u8 member makes stores to it alias like the original (no strict aliasing).
 struct W1621V4 {
     union { struct { f32 x, y, z, w; }; u8 b[16]; };
@@ -1478,15 +1441,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 YS__VM__exec(u32, u32) asm("YS__VM__exec");
 void func_00177498(u32) asm("func_00177498");
@@ -1494,12 +1449,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -1786,26 +1735,12 @@ u32 func_00177870(u32 party) {
 namespace p52 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 func_00177870(u32) asm("func_00177870");
 u32 func_00177860(...) asm("func_00177860");
 u32 YS__OBJ__is_jump(...) asm("YS__OBJ__is_jump");
 u32 func_001778c0(u32, u32) asm("func_001778c0");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
@@ -1876,25 +1811,11 @@ u32 func_00177998(u32 party, u32 a1, u32 a2, u32 a3) {
 namespace p55 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 YS__OBJ___OVR_is_control() asm("YS__OBJ___OVR_is_control");
 u32 func_001ad938() asm("func_001ad938");
 extern u32 ys_status_flags asm("ys_status_flags");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
@@ -2040,25 +1961,11 @@ void YS__PARTY___OVR_add_hp(u8* o, s32 dmg, u32 c, u8 flag) {
 namespace p64 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 func_00177860(...) asm("func_00177860");
 u32 YS__BTLOBJ__is_damage_motion(u32) asm("YS__BTLOBJ__is_damage_motion");
 u32 YS__BTLOBJ___OVR_is_withstand(u32, u32) asm("YS__BTLOBJ___OVR_is_withstand");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);

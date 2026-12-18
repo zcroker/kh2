@@ -111,14 +111,28 @@ s32 func_002a1f80(void) { return 0; }
 }  // namespace g002a1f80
 
 // 002a1f88 (was src/anon/batch_w1585_g.cpp)
+// shared by the functions below (was copied into each namespace)
+struct E8;
+struct Big;
+struct Lay;
+struct BigV;
+struct Pad2a23a0;
+struct Ent8;
+struct EntTbl;
+struct E8 { u32 a, b; };
+struct Big { u8 pad[0x108c]; E8 e[10]; };
+struct Lay { u8 pad[40]; void* img; };
+struct BigV { u8 pad[0x1080]; s32 v; };
+struct Pad2a23a0 { u64 a; u64 b; u64 c; u64 d; };
+struct Ent8 { u8 f0, f1, f2, f3; u16 f4, f6; };
+struct EntTbl { Ent8 list[512]; Ent8 sub[15]; s32 count; s32 active; };
+
 namespace n002a1f88 {
 void* tz_lsys(void) asm("_ZN2Tz17LoadDataGetSystemEv");
 void* menu_alloc(void) asm("_ZN4MENU15GetObjAllocatorEv");
 void* tz_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
 void func_003241a0(void*) asm("func_003241a0");
 /* 002a1f88 */
-struct E8 { u32 a, b; };
-struct Big { u8 pad[0x108c]; E8 e[10]; };
 extern Big* jm_treasure_work asm("jm_treasure_work");
 extern void* jm_treasure_list asm("jm_treasure_list");
 /*TARGET 002a1f88*/
@@ -235,8 +249,6 @@ void JmTreasure_LeaveAll(void) {
 // 002a21b0 (was src/anon/batch_w1585_g.cpp)
 namespace n002a21b0 {
 /* 002a1f88 */
-struct E8 { u32 a, b; };
-struct Big { u8 pad[0x108c]; E8 e[10]; };
 extern Big* jm_treasure_work asm("jm_treasure_work");
 /* 002a21b0 */
 u8* jm_parent(void) asm("_ZN2Tz6Jiminy9GetParentEv");
@@ -265,8 +277,6 @@ extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
-struct Lay { u8 pad[40]; void* img; };
-struct BigV { u8 pad[0x1080]; s32 v; };
 /*TARGET 002a21b0*/
 void Tz__JmTreasure__Setup(void) asm("Tz__JmTreasure__Setup");
 void Tz__JmTreasure__Setup(void) {
@@ -300,7 +310,6 @@ void Tz__JmTreasure__Setup(void) {
 
 // 002a23a0 (was src/anon/batch_w1607.cpp)
 namespace n002a23a0 {
-struct Pad2a23a0 { u64 a; u64 b; u64 c; u64 d; };
 Pad2a23a0* func_00167f18(s32) asm("func_00167f18");
 void func_00242618(s32, s32) asm("func_00242618");
 void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
@@ -396,8 +405,6 @@ void Tz__JmTreasure__Control(void) {
 // 002a2600 (was src/anon/batch_w1585_g.cpp)
 namespace n002a2600 {
 /* 002a1f88 */
-struct E8 { u32 a, b; };
-struct Big { u8 pad[0x108c]; E8 e[10]; };
 extern Big* jm_treasure_work asm("jm_treasure_work");
 /* 002a21b0 */
 u8* jm_parent(void) asm("_ZN2Tz6Jiminy9GetParentEv");
@@ -423,8 +430,6 @@ extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
-struct Lay { u8 pad[40]; void* img; };
-struct BigV { u8 pad[0x1080]; s32 v; };
 /* 002a2600 */
 s32 mb_mode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 void Tz__JmTreasure__GetPieceList(void) asm("Tz__JmTreasure__GetPieceList");
@@ -463,7 +468,6 @@ void Tz__JmTreasure__SetupPieceInfo(void) {
 
 // 002a2818 (was src/anon/batch_w1607.cpp)
 namespace n002a2818 {
-struct Pad2a23a0 { u64 a; u64 b; u64 c; u64 d; };
 Pad2a23a0* func_00167f18(s32) asm("func_00167f18");
 void func_00242618(s32, s32) asm("func_00242618");
 void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
@@ -563,8 +567,6 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
 
 // 002a2a80 (was src/anon/batch_w1957_nsa.cpp)
 namespace n002a2a80 {
-struct Ent8 { u8 f0, f1, f2, f3; u16 f4, f6; };
-struct EntTbl { Ent8 list[512]; Ent8 sub[15]; s32 count; s32 active; };
 struct ItemRec { u8 f0, f1; u16 id; u8 f4; u8 f5; u16 f6; u16 f8; };
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
 extern TblPtr jm_treasure_work asm("jm_treasure_work");
@@ -623,8 +625,6 @@ void Tz__JmTreasure__GetTreasureList(void) {
 
 // 002a2c40 (was src/anon/batch_w110.cpp)
 namespace n002a2c40 {
-struct Ent8 { u8 f0, f1, f2, f3; u16 f4, f6; };
-struct EntTbl { Ent8 list[512]; Ent8 sub[15]; s32 count; s32 active; };
 struct ItemRec { u8 f0, f1; u16 id; u8 pad4; u8 f5; };
 struct ItemDef { u8 f0, f1, type; };
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };

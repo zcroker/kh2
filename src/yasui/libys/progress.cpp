@@ -193,8 +193,14 @@ void W3721_SetFlag(s32 flag) {
 }
 }  // namespace g1
 
+// shared by the functions below (was copied into each namespace)
+struct E1815d0;
+struct E1817;
 // flag pairs checked by 0x1815d0: set `a` when `b` is set (0x36c668)
 struct E1815d0 { s32 a; s32 b; };
+// flag -> (a, b) handed to set_bit_in_table by 0x1817f0 (0x36c710)
+struct E1817 { s32 id; s32 a; s32 b; };
+
 extern "C" const E1815d0 D_0036c668[5] = {
     { 0x2408, 0x103b }, { 0x2410, 0x2434 }, { 0x2418, 0x2435 }, { 0x2420, 0x2436 }, { 0x2427, 0x2437 },
 };
@@ -261,7 +267,6 @@ s32 YS__PROGRESS__CheckAndSet(void* a, void* b) {
 
 // 1815d0
 namespace g6 {
-struct E1815d0 { s32 a; s32 b; };
 extern E1815d0 D_0036c668[] asm("D_0036c668");
 void func_001a3458(s32, s32) asm("func_001a3458");
 s32 func_001a3570(s32) asm("func_001a3570");
@@ -338,8 +343,6 @@ void func_00181778(void) {
 }
 }  // namespace g8
 
-// flag -> (a, b) handed to set_bit_in_table by 0x1817f0 (0x36c710)
-struct E1817 { s32 id; s32 a; s32 b; };
 extern "C" const E1817 D_0036c710[14] = {
     { 0x1409, 5, 7 }, { 0x1425, 5, 6 }, { 0x2827, 10, 13 }, { 0x899, 2, 3 }, { 0x899, 2, 4 },
     { 0x899, 2, 6 }, { 0x899, 2, 7 }, { 0x899, 2, 13 }, { 0x3804, 14, 0 }, { 0x380f, 14, 9 },
@@ -348,7 +351,6 @@ extern "C" const E1817 D_0036c710[14] = {
 
 // 1817f0
 namespace g9 {
-struct E1817 { s32 id; s32 a; s32 b; };
 extern E1817 D_0036c710[14] asm("D_0036c710");
 void set_bit_in_table(s32, s32) asm("set_bit_in_table");
 

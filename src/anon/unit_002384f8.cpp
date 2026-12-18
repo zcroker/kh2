@@ -16,7 +16,17 @@
 #include "unit_00237068_structs.hpp"
 
 // 00237d38 (was unwritten gap: YI::SPRITE redraw at the stored position, twin of 0x238570)
-namespace n00237d38 {
+// shared by the functions below (was copied into each namespace)
+struct W1699Pkt;
+struct W1699AD;
+struct W1699UV;
+struct W1699XYZ;
+struct W1699Vtx;
+struct W1699Quad;
+struct W1699GifTag;
+struct W1699Rect;
+struct W1699Spr;
+struct W1699Tex;
 struct W1699Pkt { u8* start; u8* end; u8* cur; };
 struct W1699AD { u64 data; u64 addr; };
 struct W1699UV { s32 u, v, pad0, pad1; };
@@ -27,6 +37,8 @@ struct W1699GifTag { u64 tag; u64 regs; };
 struct W1699Rect { s32 pad0; s32 u0, v0, u1, v1; f32 su, sv; u32 col[4]; };
 struct W1699Spr { s32 x0, y0, x1, y1; s32 rect; };
 struct W1699Tex { u8 pad0[8]; s32 w, h; };
+
+namespace n00237d38 {
 struct W1699Obj {
     u8 pad0[4];
     W1699Rect* rects;   /* 0x04 */
@@ -249,16 +261,6 @@ s32 YI__SPRITE___GetScrollMode(Tbl* t, s32 i) {
 
 // 00238570 (was src/anon/batch_w2476_nsa.cpp)
 namespace n00238570 {
-struct W1699Pkt { u8* start; u8* end; u8* cur; };
-struct W1699AD { u64 data; u64 addr; };
-struct W1699UV { s32 u, v, pad0, pad1; };
-struct W1699XYZ { s32 x, y, z, adc; };
-struct W1699Vtx { W1699UV uv; W1699AD rgba; W1699XYZ xyz; };
-struct W1699Quad { W1699AD clamp; W1699Vtx v[4]; };
-struct W1699GifTag { u64 tag; u64 regs; };
-struct W1699Rect { s32 pad0; s32 u0, v0, u1, v1; f32 su, sv; u32 col[4]; };
-struct W1699Spr { s32 x0, y0, x1, y1; s32 rect; };
-struct W1699Tex { u8 pad0[8]; s32 w, h; };
 struct W1699Obj {
     u8 pad0[4];
     W1699Rect* rects;   /* 0x04 */

@@ -2,15 +2,19 @@
 #include "../common/types.h"
 
 // 0017e858 (gap: the other constructor clone of 0x17e9d0, with the element constructor inlined)
-namespace g0017e858 {
-void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
-void func_00144490(f32, f32, f32, f32, f32, f32, void*) asm("func_00144490");
-void clear_vec_at160(void*) asm("clear_vec_at160");
+// shared by the functions below (was copied into each namespace)
+struct E7e9d0;
+struct P7e9d0;
 struct E7e9d0 { u8 pad[0x10]; u8 sub[4]; };
 struct P7e9d0 { s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28; u8 p2c[0x10];
   s32 f3c[2]; E7e9d0 e44[4]; s32 f94, f98; u8 p9c[0x14]; f32 vb0[4]; u8 pc0[0x10]; s32 fd0, fd4;
   u8 bd8[0x18]; s32 ff0; f32 ff4; s32 ff8; s32 ffc, f100, f104; s32 a108[8][2]; s32 f148; s32 a14c[16];
   s32 f18c, f190, f194; u8 p198[0x20]; s32 f1b8; };
+
+namespace g0017e858 {
+void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
+void func_00144490(f32, f32, f32, f32, f32, f32, void*) asm("func_00144490");
+void clear_vec_at160(void*) asm("clear_vec_at160");
 /*TARGET 0017e9d0*/
 void func_0017e858(P7e9d0* p, s32 a1) asm("func_0017e858");
 void func_0017e858(P7e9d0* p, s32 a1) {
@@ -54,11 +58,6 @@ namespace n0017e9d0 {
 void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
 void func_00144490(f32, f32, f32, f32, f32, f32, void*) asm("func_00144490");
 void clear_vec_at160(void*) asm("clear_vec_at160");
-struct E7e9d0 { u8 pad[0x10]; u8 sub[4]; };
-struct P7e9d0 { s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28; u8 p2c[0x10];
-  s32 f3c[2]; E7e9d0 e44[4]; s32 f94, f98; u8 p9c[0x14]; f32 vb0[4]; u8 pc0[0x10]; s32 fd0, fd4;
-  u8 bd8[0x18]; s32 ff0; f32 ff4; s32 ff8; s32 ffc, f100, f104; s32 a108[8][2]; s32 f148; s32 a14c[16];
-  s32 f18c, f190, f194; u8 p198[0x20]; s32 f1b8; };
 /*TARGET 0017e9d0*/
 void YS__MOTION__MOTION_C1(P7e9d0* p, s32 a1) asm("YS__MOTION__MOTION_C1");
 void YS__MOTION__MOTION_C1(P7e9d0* p, s32 a1) {

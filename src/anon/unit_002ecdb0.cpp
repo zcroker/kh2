@@ -1006,12 +1006,19 @@ Vec82* action_adjust_height_to_floor(Vec82* a0, u32 a1, Vec82* a2, f32 f12, f32 
 }  // namespace n002ede48
 
 // 002edf28 (was src/anon/batch_w25.cpp)
+// shared by the functions below (was copied into each namespace)
+struct C4;
+struct O2ed;
+struct HT;
+struct C4 { u8 r, g, b, a; };
+struct O2ed { void* vt; u32 a, b, c, d, e; C4 col; u32 f; };
+// 0x002d4aa0: definition moved into src/anon/unit_002d4548.cpp
+struct HT { u8* head; u8* tail; };
+
 namespace n002edf28 {
 // 0x002cff50: definition moved into src/anon/unit_002cf260.cpp
 
 extern u8 menu_widget_vtable asm("menu_widget_vtable");
-struct C4 { u8 r, g, b, a; };
-struct O2ed { void* vt; u32 a, b, c, d, e; C4 col; u32 f; };
 /*TARGET 002edf28*/
 // Constructor: zeroed fields, colour 128/128/128/128.
 void menu__Widget__ctor(O2ed* o) asm("menu__Widget__ctor");
@@ -1037,8 +1044,6 @@ void menu__Widget__ctor(O2ed* o) {  // obj_ctor_3637e0
 namespace n002edf68 {
 // C1 twin of the constructor at 0x2edf28 (same body)
 extern u8 menu_widget_vtable asm("menu_widget_vtable");
-struct C4 { u8 r, g, b, a; };
-struct O2ed { void* vt; u32 a, b, c, d, e; C4 col; u32 f; };
 void menu__Widget__Widget_2(O2ed* o) asm("_Z22menu__Widget__Widget_2j");
 void menu__Widget__Widget_2(O2ed* o) {
     o->a = 0;
@@ -1177,8 +1182,6 @@ void menu__Widget__drawAll(Node2ee0* n, Pos2ee0 pos, Col2ee0 col)
 // 002ee220 (was src/anon/batch_wcx.cpp)
 namespace n002ee220 {
 typedef void (*VFn)(u8*);
-// 0x002d4aa0: definition moved into src/anon/unit_002d4548.cpp
-struct HT { u8* head; u8* tail; };
 extern HT D_01e2c080 asm("D_01e2c080");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u32 D_003637f8 asm("D_003637f8");
@@ -1213,8 +1216,6 @@ void menu__Window__Window(u8* p)
 // 002ee2d0 (was gap)
 namespace n002ee2d0 {
 typedef void (*VFn)(u8*);
-// 0x002d4aa0: definition moved into src/anon/unit_002d4548.cpp
-struct HT { u8* head; u8* tail; };
 extern HT D_01e2c080 asm("D_01e2c080");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u32 D_003637f8 asm("D_003637f8");

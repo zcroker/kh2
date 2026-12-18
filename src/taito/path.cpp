@@ -29,7 +29,9 @@
 #include "path.hpp"
 
 // ---- 002cb538 gap: C2 copy of the 0x2cb5d8 ctor
-namespace n002cb538 {
+// shared by the functions below (was copied into each namespace)
+struct W1779Node;
+struct W1779List;
 struct W1779Node {
     u8 m0; u8 p1[3];
     s32 m4, m8, mc;
@@ -44,6 +46,8 @@ struct W1779Node {
     W1779Node* next;
 };
 struct W1779List { W1779Node* head; W1779Node* tail; };
+
+namespace n002cb538 {
 extern W1779List ti_path_list asm("ti_path_list");
 void func_002cb538(W1779Node* p, f32 f) asm("func_002cb538");
 void func_002cb538(W1779Node* p, f32 f) {
@@ -66,20 +70,6 @@ void func_002cb538(W1779Node* p, f32 f) {
 
 // ---- 002cb5d8 from src/anon/batch_w1779_nsa.cpp
 namespace n002cb5d8 {
-struct W1779Node {
-    u8 m0; u8 p1[3];
-    s32 m4, m8, mc;
-    u8 m10; u8 p11[3];
-    f32 m14;
-    s32 m18;
-    f32 m1c, m20, m24;
-    u8 p28[0x80 - 0x28];
-    s32 m80;
-    u8 m84, m85, m86, m87;
-    s32 m88, m8c, m90;
-    W1779Node* next;
-};
-struct W1779List { W1779Node* head; W1779Node* tail; };
 extern W1779List ti_path_list asm("ti_path_list");
 void Ti__Path__ctor(W1779Node* p, f32 f) asm("Ti__Path__ctor");
 void Ti__Path__ctor(W1779Node* p, f32 f) {

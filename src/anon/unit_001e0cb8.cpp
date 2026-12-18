@@ -3105,10 +3105,13 @@ void obj_dec_timer(u32 a0) {  // obj_dec_timer
 }  // namespace n001e6000
 
 // 001e6038 (was src/anon/batch_w49.cpp)
+// shared by the functions below (was copied into each namespace)
+struct NoTail;
+struct NoTail { ~NoTail() {} };
+
 namespace n001e6038 {
 // 00199468: moved to src/anon/unit_001991a8.cpp
 
-struct NoTail { ~NoTail() {} };
 void obj_dec_timer(u8*) asm("obj_dec_timer");
 /*TARGET 001e6038*/
 // obj_dec_timer
@@ -3805,7 +3808,6 @@ extern "C" u32 ppp_stop, D_01d9eaa0;
 extern u8 D_01d9ea40[] asm("D_01d9ea40");
 union QU { u128 q; f32 f[4]; };
 extern QU D_01d9ea80 asm("D_01d9ea80");
-struct NoTail { ~NoTail() {} };
 void ppp_init_dma_subsystems(u32, u32, u32, u32) asm("ppp_init_dma_subsystems");
 void pppCreateHeap(Obj6*, u32, u32) asm("pppCreateHeap");
 void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");

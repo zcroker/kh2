@@ -203,8 +203,12 @@ void ryj__PAX__MANAGER__MANAGER_2(O1dec78 *o, u32 a, u32 b, f32 f, D1dec78 *d)
 }  // namespace n001dec78
 
 // 001ded98 (was src/anon/batch_w41.cpp)
-namespace n001ded98 {
+// shared by the functions below (was copied into each namespace)
+struct NoTail;
+// 001dee10: release the attached object
 struct NoTail { ~NoTail() {} };
+
+namespace n001ded98 {
 // delete[]-free object with a 2-element 16-byte-aligned member array (empty dtors)
 struct W41Inner { u32 w[4]; ~W41Inner() {} } __attribute__((aligned(16)));
 struct W41Outer { u8 pad[32]; W41Inner arr[2]; ~W41Outer() {} };
@@ -229,8 +233,6 @@ void ryj__PAX__MANAGER__dtor_delete(W41Own* p) {
 namespace n001dee10 {
 // 0x001dcb98: definition moved into src/anon/unit_001dbfd8.cpp
 
-// 001dee10: release the attached object
-struct NoTail { ~NoTail() {} };
 struct E16 { u8 d[16]; ~E16() {} } __attribute__((aligned(16)));
 struct Odee { u8 pad[32]; E16 e[2]; static void operator delete(void* p) asm("pax_heap_free_1"); };
 void pax_heap_free_2(void*) asm("pax_heap_free_2");

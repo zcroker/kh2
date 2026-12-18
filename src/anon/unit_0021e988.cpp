@@ -660,22 +660,13 @@ void KeLnsArnd_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 
 }  // namespace n0021fbc0
 
 // 0021fbd8 (was src/anon/batch_w110.cpp)
-namespace n0021fbd8 {
+// shared by the functions below (was copied into each namespace)
+struct V4r;
+struct M4r;
+struct DrawReq;
+struct CamBlk;
 struct V4r { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct M4r { V4r r[4]; };
-struct Model {
-    u8 pad0[48];
-    V4r rows[4];
-    u8 pad112[12];
-    f32 scale;
-    f32 off[3];
-    u8 pad140[3];
-    u8 noOffset;
-    u8 pad144[20];
-    f32 size;
-};
-struct DrawSrc { Model* model; u32 tex; u8 data[1]; };
-struct DrawArg { DrawSrc* src; u32 color; void* mtx; f32 len; u16 div; u16 h; f32* scl; };
 struct DrawReq {
     u32 tex;
     u32 data;
@@ -690,8 +681,23 @@ struct DrawReq {
     u32 f44;
     u8 pad48[16];
 };
-extern Model ke_lns_default_head asm("ke_lns_default_head");
 struct CamBlk { u8 pad[48]; f32 pos[3]; };
+
+namespace n0021fbd8 {
+struct Model {
+    u8 pad0[48];
+    V4r rows[4];
+    u8 pad112[12];
+    f32 scale;
+    f32 off[3];
+    u8 pad140[3];
+    u8 noOffset;
+    u8 pad144[20];
+    f32 size;
+};
+struct DrawSrc { Model* model; u32 tex; u8 data[1]; };
+struct DrawArg { DrawSrc* src; u32 color; void* mtx; f32 len; u16 div; u16 h; f32* scl; };
+extern Model ke_lns_default_head asm("ke_lns_default_head");
 extern CamBlk ppp_view_matrix asm("ppp_view_matrix");
 void sceVu0CopyVector(V4r*, V4r*) asm("sceVu0CopyVector");
 // memcpy16
@@ -773,8 +779,6 @@ void KeLnsCrn_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // 0021fe40 (was src/anon/batch_w320.cpp)
 namespace n0021fe40 {
-struct V4r { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct M4r { V4r r[4]; };
 struct Model {
     u8 pad0[124];
     f32 scale;
@@ -786,21 +790,6 @@ struct Model {
 };
 struct DrawSrc { Model* model; u32 tex; u8 data[1]; };
 struct DrawArg { DrawSrc* src; u32 color; void* mtx; f32 len; u16 div; u8 mx; u8 my; f32* scl; };
-struct DrawReq {
-    u32 tex;
-    u32 data;
-    u8 pad8[10];
-    u16 id;
-    union { u32 color; u8 c[4]; };
-    u32 f24;
-    u16 f28;
-    u16 f30;
-    M4r* mtx;
-    u8 pad36[8];
-    u32 f44;
-    u8 pad48[16];
-};
-struct CamBlk { u8 pad[48]; f32 pos[3]; };
 extern Model ke_lns_default_head asm("ke_lns_default_head");
 extern CamBlk ppp_view_matrix asm("ppp_view_matrix");
 void sceVu0CopyMatrix(M4r*, Model*) asm("sceVu0CopyMatrix");

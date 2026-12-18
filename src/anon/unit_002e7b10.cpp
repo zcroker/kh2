@@ -223,13 +223,28 @@ u32 func_002e7cf0(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n002e7cf0
 
 // 002e7d20 (was src/anon/batch_wcx2.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct QV;
+struct O;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+struct QV {
+    f32 x, y, z, w;
+    QV() {}
+    QV(const QV& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
+    QV& operator=(const QV& o) {
+        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
+        return *this;
+    }
+} __attribute__((aligned(16)));
+struct O { u8 pad[4]; u32 obj; };
+
 namespace n002e7d20 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 // 00185138: moved to src/anon/unit_00183088.cpp
 
 struct B32 { f32 a, y, c; u32 d; Vec4 pos; };
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -291,15 +306,6 @@ void Ts__trap_obj_near_parts(Find30* f)
 
 // 002e7e28 (was an unwritten gap)
 namespace g002e7e28 {
-struct QV {
-    f32 x, y, z, w;
-    QV() {}
-    QV(const QV& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QV& operator=(const QV& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 extern QV D_01e2bf80 asm("D_01e2bf80");
 void gap_002e7e28(u32* v) asm("gap_002e7e28");
 void gap_002e7e28(u32* v) {
@@ -340,18 +346,8 @@ void Ts__trap_obj_tt_ball_blow(u8** p) {
 
 // 002e7ef8 (was an unwritten gap)
 namespace g002e7ef8 {
-struct QV {
-    f32 x, y, z, w;
-    QV() {}
-    QV(const QV& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QV& operator=(const QV& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 void Ts__ACTION_LIMIT_HOVER__Start(u32, QV, f32, f32) asm("Ts__ACTION_LIMIT_HOVER__Start");
 void gap_002e7ef8(BD_VALUE* bd) asm("gap_002e7ef8");
-struct O { u8 pad[4]; u32 obj; };
 void gap_002e7ef8(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 o = ((O*)a.p)->obj; Ts__ACTION_LIMIT_HOVER__Start(o, *(QV*)bd[1].p, bd[2].f, bd[3].f); }
 }  // namespace g002e7ef8
 
@@ -546,7 +542,6 @@ u32 func_002e81b0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002e81d0 (was an unwritten gap)
 namespace g002e81d0 {
 void skateboard_begin_ride(u32, u32) asm("skateboard_begin_ride");
-struct O { u8 pad[4]; u32 obj; };
 void gap_002e81d0(BD_VALUE* bd) asm("gap_002e81d0");
 void gap_002e81d0(BD_VALUE* bd) { O* x = (O*)bd[0].p; O* y = (O*)bd[1].p; skateboard_begin_ride(y->obj, x->obj); }
 void skateboard_play_motion(u32, u32, f32) asm("skateboard_play_motion");
@@ -584,7 +579,6 @@ u32 func_002e8248(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002e8268 (was an unwritten gap)
 namespace g002e8268 {
 void Ts__ACTION_SKATEBOARDEDGE__Jump(u32, u32, u32) asm("Ts__ACTION_SKATEBOARDEDGE__Jump");
-struct O { u8 pad[4]; u32 obj; };
 void gap_002e8268(BD_VALUE* bd) asm("gap_002e8268");
 void gap_002e8268(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 y = bd[1].u; u32 x = ((O*)a.p)->obj; Ts__ACTION_SKATEBOARDEDGE__Jump(x, y, bd[2].u); }
 }  // namespace g002e8268
@@ -736,15 +730,6 @@ u32 func_002e84c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002e84e0 (was an unwritten gap)
 namespace g002e84e0 {
-struct QV {
-    f32 x, y, z, w;
-    QV() {}
-    QV(const QV& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QV& operator=(const QV& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 void YS__ACT__child_push(u32, u32) asm("YS__ACT__child_push");
 void gap_002e84e0(u32* v) asm("gap_002e84e0");
 void gap_002e84e0(u32* v) { YS__ACT__child_push((u32)((TsTrapRef*)v[0])->obj->act_300, v[1]); }
@@ -780,15 +765,6 @@ void Ts__trap_bghit_get_normal(u8* p) {
 
 // 002e85c0 (was an unwritten gap)
 namespace g002e85c0 {
-struct QV {
-    f32 x, y, z, w;
-    QV() {}
-    QV(const QV& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QV& operator=(const QV& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 void gap_002e85c0(u32* v) asm("gap_002e85c0");
 struct Gap2e85c0V { u8 p0[20]; u32 f_14; };
 void gap_002e85c0(u32* v) { v[0] = ~((Gap2e85c0V*)v[0])->f_14 != 0; }
@@ -920,7 +896,6 @@ void Ts__trap_obj_party_attack(u8** a) {
 // 002e87e0 (was src/anon/batch_wcx2.cpp)
 namespace n002e87e0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }

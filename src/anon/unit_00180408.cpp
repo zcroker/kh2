@@ -74,20 +74,31 @@ f32 YS__MOTION__walk_to_run(struct Obj180* o, s32 n, f32 x, f32 y) {
 }  // namespace g42
 
 // 00180510 (src/anon/auto80_199_queue.cpp)
+// shared by the functions below (was copied into each namespace)
+struct VObj;
+struct Obj;
+struct Arg;
+struct VObj {
+    u32* vtbl;
+
+};
+struct Obj {
+    u32* vtbl;
+
+};
+struct Arg {
+    u8 pad[40];
+
+u32 flags;
+
+};
+
 namespace g43 {
 typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 YS__MOTION__id_to_num(...) asm("YS__MOTION__id_to_num");
 u32 YS__MOTION__start_id(u32 a0, u32 a1) asm("YS__MOTION__start_id");
@@ -110,12 +121,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -267,26 +272,12 @@ u32 YS__MOTION__is_in_loop(u8* p) {
 namespace g47 {
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 u32 YS__MOTION__id_to_num(...) asm("YS__MOTION__id_to_num");
 u32 YS__MOTION__start_id(u32 a0, u32 a1) asm("YS__MOTION__start_id");
 u32 ys_motion_get_motion_data(u32 a0, u32 a1) asm("ys_motion_get_motion_data");
 u32 YS__MOTION__get_motion(u32 a0, u32 a1) asm("YS__MOTION__get_motion");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
@@ -310,15 +301,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 YS__MOTION__id_to_num(...) asm("YS__MOTION__id_to_num");
 u32 YS__MOTION__start_id(u32 a0, u32 a1) asm("YS__MOTION__start_id");
@@ -338,12 +321,6 @@ typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);

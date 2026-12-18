@@ -23,12 +23,18 @@ extern "C" float fabsf(float);
 struct E1882;
 struct E1882 { u32 flags; u32 ptr; s32 delta; u8 pad[24]; };
 
-namespace n0010ef48 {
+// shared by the functions below (was copied into each namespace)
+struct C1882;
+struct L1882;
+struct M1882;
+struct S1882;
 struct C1882 { void* vt; };
-typedef s32 (*Fn1882)(C1882*, E1882*, void*, void*, s32);
 struct L1882 { u8 b[32]; };
 struct M1882 { u8 b[16]; };
 struct S1882 { u8 pad[2912]; C1882* obj; u8 pad2[24]; u32 f2940; };
+
+namespace n0010ef48 {
+typedef s32 (*Fn1882)(C1882*, E1882*, void*, void*, s32);
 s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__getActionTblSize");
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");
@@ -66,11 +72,7 @@ s32 kn_friend_choose_action(S1882* self) {
 
 // 0010f098 (was gap): same as 0x10ef48, for actions with flag 0x10
 namespace g0010f098 {
-struct C1882 { void* vt; };
 typedef s32 (*Fn1882)(C1882*, E1882*, void*, void*, s32);
-struct L1882 { u8 b[32]; };
-struct M1882 { u8 b[16]; };
-struct S1882 { u8 pad[2912]; C1882* obj; u8 pad2[24]; u32 f2940; };
 s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__getActionTblSize");
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");
@@ -106,11 +108,7 @@ s32 func_0010f098(S1882* self) {
 
 // 0010f1e8 (was gap): same as 0x10ef48, for actions with flag 0x20
 namespace g0010f1e8 {
-struct C1882 { void* vt; };
 typedef s32 (*Fn1882)(C1882*, E1882*, void*, void*, s32);
-struct L1882 { u8 b[32]; };
-struct M1882 { u8 b[16]; };
-struct S1882 { u8 pad[2912]; C1882* obj; u8 pad2[24]; u32 f2940; };
 s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__getActionTblSize");
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");

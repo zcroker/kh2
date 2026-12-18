@@ -52,9 +52,13 @@ void megabirth_model_filter_update(M20c580* m, C20c580* c, s32 a2) {
 }  // namespace n0020c580
 
 // 0020c6c0 (was gap, written for the unit)
-namespace n0020c6c0 {
+// shared by the functions below (was copied into each namespace)
+struct VG;
+struct EmG;
 struct VG { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct EmG { u8* parts; u8* work; s32 count; f32 f12; u16 timer; u8 on; };
+
+namespace n0020c6c0 {
 struct CtxG { u8 pad0[12]; s32* off; };
 extern u8* ppp_data_header asm("ppp_data_header");
 extern VG D_01d9e7f0 asm("D_01d9e7f0");
@@ -335,7 +339,6 @@ void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg)
 
 // 0020cd50 (was gap, written for the unit)
 namespace n0020cd50 {
-struct VG { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern VG D_01d9e7f0 asm("D_01d9e7f0");
 extern VG D_01d9e800 asm("D_01d9e800");
 extern VG D_01da8ba0 asm("D_01da8ba0");
@@ -351,7 +354,6 @@ void func_0020cd50(void) {
 
 // 0020cda8 (was gap, written for the unit)
 namespace n0020cda8 {
-struct EmG { u8* parts; u8* work; s32 count; f32 f12; u16 timer; u8 on; };
 extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_0020cda8(u8* base, u8* c) asm("func_0020cda8");
 void func_0020cda8(u8* base, u8* c) {

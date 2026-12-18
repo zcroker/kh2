@@ -114,6 +114,12 @@ void pause_set_lead_mes(void) {
 }  // namespace n00258a88
 
 // 00258ab0 (was gap)
+// shared by the functions below (was copied into each namespace)
+struct E32;
+struct VecD;
+struct E32 { u32 a, b, flags; u8 pad[20]; };
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n00258ab0 {
 extern u8 D_0035f070 asm("D_0035f070");
 extern u8 D_0035f0b0 asm("D_0035f0b0");
@@ -155,7 +161,6 @@ s32 Tz__CmLoad__Control() asm("Tz__CmLoad__Control");
 void Tz__CmLoad__Draw() asm("Tz__CmLoad__Draw");
 s64 func_00287bc0_l() asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
-struct E32 { u32 a, b, flags; u8 pad[20]; };
 E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
@@ -762,7 +767,6 @@ s32 Tz__CmLoad__Control() asm("Tz__CmLoad__Control");
 void Tz__CmLoad__Draw() asm("Tz__CmLoad__Draw");
 s64 func_00287bc0_l() asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
-struct E32 { u32 a, b, flags; u8 pad[20]; };
 E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
@@ -848,7 +852,6 @@ s32 Tz__CmLoad__Control() asm("Tz__CmLoad__Control");
 void Tz__CmLoad__Draw() asm("Tz__CmLoad__Draw");
 s64 func_00287bc0_l() asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
-struct E32 { u32 a, b, flags; u8 pad[20]; };
 E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
@@ -910,7 +913,6 @@ s32 Tz__CmLoad__Control() asm("Tz__CmLoad__Control");
 void Tz__CmLoad__Draw() asm("Tz__CmLoad__Draw");
 s64 func_00287bc0_l() asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
-struct E32 { u32 a, b, flags; u8 pad[20]; };
 E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
@@ -996,7 +998,6 @@ s32 Tz__CmLoad__Control() asm("Tz__CmLoad__Control");
 void Tz__CmLoad__Draw() asm("Tz__CmLoad__Draw");
 s64 func_00287bc0_l() asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
-struct E32 { u32 a, b, flags; u8 pad[20]; };
 E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
@@ -1234,7 +1235,6 @@ void Tz__CmSLBase__SetupSlot(void) {
 // 00259fb8 (was src/anon/batch_wcx2.cpp)
 namespace n00259fb8 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -1343,7 +1343,6 @@ void cmsave_setup_confirm(void) {
 // 0025a200 (was src/anon/batch_wcx2.cpp)
 namespace n0025a200 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -1544,7 +1543,6 @@ void cmsave_ctrl_card_check(void)
 // 0025a660 (was src/anon/batch_wcx2.cpp)
 namespace n0025a660 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -2244,7 +2242,6 @@ void Tz__CmSave__CtrlChkFreeSize(void) {
 // 0025b7b8 (was src/anon/batch_wcx2.cpp)
 namespace n0025b7b8 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -3566,7 +3563,6 @@ s32 Tz__CmLoad__Control() asm("Tz__CmLoad__Control");
 void Tz__CmLoad__Draw() asm("Tz__CmLoad__Draw");
 s64 func_00287bc0_l() asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
-struct E32 { u32 a, b, flags; u8 pad[20]; };
 E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
@@ -3679,7 +3675,6 @@ s32 Tz__CmLoad__Control() asm("Tz__CmLoad__Control");
 void Tz__CmLoad__Draw() asm("Tz__CmLoad__Draw");
 s64 func_00287bc0_l() asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
-struct E32 { u32 a, b, flags; u8 pad[20]; };
 E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");

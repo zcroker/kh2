@@ -117,14 +117,23 @@ void YS__PRIZE_TR__Scatter(void* a, s32 n) {
 }  // namespace n001d2930
 
 // ---- 001d29a0 from src/anon/batch_wcx2.cpp
-namespace n001d29a0 {
-#define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+// shared by the functions below (was copied into each namespace)
+struct VecD;
 struct VA14;
+struct QW1d2;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
 } __attribute__((aligned(16)));
+struct QW1d2 { f32 x, y, z, w;
+    QW1d2() {}
+    QW1d2(const QW1d2& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
+    QW1d2& operator=(const QW1d2& o) { if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); return *this; }
+} __attribute__((aligned(16)));
+
+namespace n001d29a0 {
+#define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 static inline VA14 operator-(const VecD& a, const VecD& b)
 {
     VA14 r;
@@ -227,11 +236,6 @@ Vq YS__ACTION_DEADSORA__calc_movement(u32, u8* o) {
 
 // ---- 001d2bb0 gap (never-written function)
 namespace g001d2bb0 {
-struct QW1d2 { f32 x, y, z, w;
-    QW1d2() {}
-    QW1d2(const QW1d2& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QW1d2& operator=(const QW1d2& o) { if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); return *this; }
-} __attribute__((aligned(16)));
 static inline QW1d2 operator*(const QW1d2& a, f32 k) {
     QW1d2 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(k) : "$8", "memory");
@@ -256,11 +260,6 @@ void func_001d2bb0(void* a0, Obj1d2* o) {
 
 // ---- 001d2c78 from src/anon/batch_w1951_nsa.cpp
 namespace n001d2c78 {
-struct QW1d2 { f32 x, y, z, w;
-    QW1d2() {}
-    QW1d2(const QW1d2& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    QW1d2& operator=(const QW1d2& o) { if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); return *this; }
-} __attribute__((aligned(16)));
 static inline QW1d2 operator*(const QW1d2& a, f32 k) {
     QW1d2 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(k) : "$8", "memory");
@@ -401,12 +400,6 @@ f32 lerp_param_clamped(f32 x) {
 // ---- 001d3060 from src/anon/batch_wcx2.cpp
 namespace n001d3060 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
-struct VA14;
-struct VA14 {
-    f32 x, y, z, w;
-    VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
-} __attribute__((aligned(16)));
 static inline VA14 operator-(const VecD& a, const VecD& b)
 {
     VA14 r;

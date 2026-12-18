@@ -585,7 +585,20 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
 }  // namespace o6
 
 // 001840c0 (src/anon/batch_w97.cpp)
-namespace o7 {
+// shared by the functions below (was copied into each namespace)
+struct Vq;
+struct Task104;
+struct Vec4;
+struct Obj11;
+struct HasF4;
+struct U11_CurObj;
+struct U21_DObjVt;
+struct U21_DObj;
+struct U23_W80Vec;
+struct U24_W80Vec;
+struct U24_W80Param;
+struct U24_W80Eff;
+struct U24_W80Own;
 struct Vq {
     f32 x, y, z, w;
     Vq& operator=(const Vq& o) {
@@ -593,6 +606,46 @@ struct Vq {
         return *this;
     }
 } __attribute__((aligned(16)));
+struct Task104 { u32 f0; u32 f4; u8 f8; u32 f12; u32 f16; };
+struct Vec4 {
+    f32 x, y, z, w;
+} __attribute__((aligned(16)));
+struct Obj11 { u8 pad[16]; Vec4 dir; Vec4 pos; };
+struct HasF4 { u32 f0; f32 f4; };
+struct U11_CurObj { u8 pad[24]; u8 sub[184]; u32 f208; u8 pad2[392 - 212]; u32 f392; u8 pad3[405 - 396]; u8 f405; u8 pad4[2]; u8* f408; u8 pad5[428 - 412]; u32 f428; u32 f432; };
+struct U21_DObjVt { void (*dtor)(U21_DObj*); };
+struct U21_DObj { U21_DObjVt* vt; u8 pad[340]; };
+struct U23_W80Vec {
+    f32 x, y, z, w;
+    U23_W80Vec() {}
+    U23_W80Vec(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
+    U23_W80Vec operator-(const U23_W80Vec& b) const {
+        U23_W80Vec r;
+        asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(this), "r"(&b) : "memory");
+        return r;
+    }
+    U23_W80Vec operator+(const U23_W80Vec& b) const {
+        U23_W80Vec r;
+        asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(this), "r"(&b) : "memory");
+        return r;
+    }
+    U23_W80Vec& operator=(const U23_W80Vec& v) {
+        if (this != &v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&v) : "$8", "memory");
+        return *this;
+    }
+} __attribute__((aligned(16)));
+struct U24_W80Vec {
+    f32 x, y, z, w;
+    U24_W80Vec& operator=(const U24_W80Vec& v) {
+        if (this != &v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&v) : "$8", "memory");
+        return *this;
+    }
+} __attribute__((aligned(16)));
+struct U24_W80Param { u32 a, b, c, d, e; };
+struct U24_W80Eff { u8 pad[64]; U24_W80Vec pos; u8 pad2[100 - 80]; U24_W80Param prm; };
+struct U24_W80Own { u8 pad[2548]; u8* heap; };
+
+namespace o7 {
 static inline f32 vnormalize(Vq* v) {
     f32 len;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)"
@@ -612,7 +665,6 @@ static inline void vscalei(Vq* v, f32 s) {
 static inline void vcopy(Vq* d, const Vq* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-struct Task104 { u32 f0; u32 f4; u8 f8; u32 f12; u32 f16; };
 Task104* func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 struct Menu158;
@@ -788,7 +840,6 @@ u32 YS__OBJ__is_moved_xyz(u32 a0) {
 namespace o14 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 #define QCOPYN(d, s) asm volatile(".set noreorder\n\tlq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(d), "r"(s) : "$8", "memory")
-struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct HeapE;
 void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
@@ -809,7 +860,6 @@ static inline void vu_Copy11(Vec4* d, Vec4* s)
 {
     if (d != s) QCOPYN(d, s);
 }
-struct Obj11 { u8 pad[16]; Vec4 dir; Vec4 pos; };
 
 u32 kn__MotionPrototype0__calcLimitValue(u32 out, u32 a1, f32 t, f32 s) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
 u32 kn__MotionPrototype0__calcLimitValue(u32 out, u32 a1, f32 t, f32 s)
@@ -844,9 +894,6 @@ typedef void (*ObjFn)(Obj*, ...);
 struct Obj {
     ObjFn* vt;
 };
-struct Vec4 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16)));
 #define MULV(m, v, out) asm volatile( \
     "lqc2 $vf5, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tlqc2 $vf4, 48(%0)\n\t" \
     "vmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n\tvmaddaz.xyzw ACC, $vf3, $vf5z\n\t" \
@@ -1006,13 +1053,8 @@ f32 func_00184a90(u32 a0) {
 
 // 00184ad0 (src/anon/batch_w80.cpp)
 namespace o21 {
-struct HasF4 { u32 f0; f32 f4; };
 struct U1_Turn { u8 pad[284]; f32 f284; u8 pad2[1372 - 288]; f32 yaw; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-struct U11_CurObj { u8 pad[24]; u8 sub[184]; u32 f208; u8 pad2[392 - 212]; u32 f392; u8 pad3[405 - 396]; u8 f405; u8 pad4[2]; u8* f408; u8 pad5[428 - 412]; u32 f428; u32 f432; };
-struct U21_DObj;
-struct U21_DObjVt { void (*dtor)(U21_DObj*); };
-struct U21_DObj { U21_DObjVt* vt; u8 pad[340]; };
 #define U21_W80_DTOR_ARR(base, off, n) \
     if ((u32)(base) != (u32)-(off)) { \
         U21_DObj* e_ = (U21_DObj*)((base) + (off)) + (n); \
@@ -1023,35 +1065,6 @@ struct U21_DObj { U21_DObjVt* vt; u8 pad[340]; };
             e_->vt->dtor(e_); \
         } \
     }
-struct U23_W80Vec {
-    f32 x, y, z, w;
-    U23_W80Vec() {}
-    U23_W80Vec(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
-    U23_W80Vec operator-(const U23_W80Vec& b) const {
-        U23_W80Vec r;
-        asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(this), "r"(&b) : "memory");
-        return r;
-    }
-    U23_W80Vec operator+(const U23_W80Vec& b) const {
-        U23_W80Vec r;
-        asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(this), "r"(&b) : "memory");
-        return r;
-    }
-    U23_W80Vec& operator=(const U23_W80Vec& v) {
-        if (this != &v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&v) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
-struct U24_W80Vec {
-    f32 x, y, z, w;
-    U24_W80Vec& operator=(const U24_W80Vec& v) {
-        if (this != &v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&v) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
-struct U24_W80Param { u32 a, b, c, d, e; };
-struct U24_W80Eff { u8 pad[64]; U24_W80Vec pos; u8 pad2[100 - 80]; U24_W80Param prm; };
-struct U24_W80Own { u8 pad[2548]; u8* heap; };
 s32 func_0019c400(U1_Turn*) asm("func_0019c400");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
@@ -1251,12 +1264,7 @@ W1676Vec YS__OBJ__get_belt_conveyor_movement(W1676Obj* self)
 
 // 00184eb8 (src/anon/batch_w80.cpp)
 namespace o23 {
-struct HasF4 { u32 f0; f32 f4; };
 struct U1_Eff { u8 pad[1288]; void* eff; u8 pad2[1416 - 1292]; u32 f1416; u8 pad3[2072 - 1420]; void* tgt; };
-struct U11_CurObj { u8 pad[24]; u8 sub[184]; u32 f208; u8 pad2[392 - 212]; u32 f392; u8 pad3[405 - 396]; u8 f405; u8 pad4[2]; u8* f408; u8 pad5[428 - 412]; u32 f428; u32 f432; };
-struct U21_DObj;
-struct U21_DObjVt { void (*dtor)(U21_DObj*); };
-struct U21_DObj { U21_DObjVt* vt; u8 pad[340]; };
 #define U21_W80_DTOR_ARR(base, off, n) \
     if ((u32)(base) != (u32)-(off)) { \
         U21_DObj* e_ = (U21_DObj*)((base) + (off)) + (n); \
@@ -1267,35 +1275,6 @@ struct U21_DObj { U21_DObjVt* vt; u8 pad[340]; };
             e_->vt->dtor(e_); \
         } \
     }
-struct U23_W80Vec {
-    f32 x, y, z, w;
-    U23_W80Vec() {}
-    U23_W80Vec(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
-    U23_W80Vec operator-(const U23_W80Vec& b) const {
-        U23_W80Vec r;
-        asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(this), "r"(&b) : "memory");
-        return r;
-    }
-    U23_W80Vec operator+(const U23_W80Vec& b) const {
-        U23_W80Vec r;
-        asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(this), "r"(&b) : "memory");
-        return r;
-    }
-    U23_W80Vec& operator=(const U23_W80Vec& v) {
-        if (this != &v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&v) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
-struct U24_W80Vec {
-    f32 x, y, z, w;
-    U24_W80Vec& operator=(const U24_W80Vec& v) {
-        if (this != &v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&v) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
-struct U24_W80Param { u32 a, b, c, d, e; };
-struct U24_W80Eff { u8 pad[64]; U24_W80Vec pos; u8 pad2[100 - 80]; U24_W80Param prm; };
-struct U24_W80Own { u8 pad[2548]; u8* heap; };
 void Ti__Path__dtor_delete(void*) asm("Ti__Path__dtor_delete");
 void func_00105110(void*) asm("func_00105110");
 void* YS__UNIT_GROUP__get_path(void*, u32) asm("YS__UNIT_GROUP__get_path");
@@ -1381,7 +1360,6 @@ void YS__OBJ__create_active_path(u32 a, u32 b, u32, u32) {
 
 // 001850a0 (src/anon/batch_w47.cpp)
 namespace o26 {
-struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void vif1_static_init_destruct(s32, s32) asm("_Z25vif1_static_init_destructii");
 void u_call0_0018d790(void) asm("_Z16u_call0_0018d790v");
@@ -1439,7 +1417,6 @@ void func_00185118(u32 a0) {
 namespace o28 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 #define QCOPYN(d, s) asm volatile(".set noreorder\n\tlq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(d), "r"(s) : "$8", "memory")
-struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct HeapE;
 void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
 typedef s32 (*Fn5)(void*, void*, u32, void*, u32, u32, u8, u32);
@@ -1462,7 +1439,6 @@ static inline void vu_Copy11(Vec4* d, Vec4* s)
 {
     if (d != s) QCOPYN(d, s);
 }
-struct Obj11 { u8 pad[16]; Vec4 dir; Vec4 pos; };
 u32 kn__MotionPrototype0__calcLimitValue(u32 out, u32 a1, f32 t, f32 s) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
 u32 kn__MotionPrototype0__calcLimitValue(u32 out, u32 a1, f32 t, f32 s) asm("kn__MotionPrototype0__calcLimitValue");
 struct Ray12 { Vec4 a, b, c, hit; u8 pad[48]; u64 on:1; u64 mode:2; u64 rest:29; u64 hitflag:1; u64 rest2:31; u8 pad2[24]; };
@@ -1547,14 +1523,6 @@ extern "C" const f32 D_0036c8d4 = 0.0f;  // unused constant kept in retail .roda
 
 // 00185330 (src/anon/batch_w97.cpp)
 namespace o31 {
-struct Vq {
-    f32 x, y, z, w;
-    Vq& operator=(const Vq& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
-struct Task104 { u32 f0; u32 f4; u8 f8; u32 f12; u32 f16; };
 Task104* func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 struct Menu158;

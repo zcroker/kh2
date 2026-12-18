@@ -15,9 +15,13 @@
 #include "unit_0020ad28_structs.hpp"
 
 // 0020ad28 (was gap, written for the unit)
-namespace n0020ad28 {
+// shared by the functions below (was copied into each namespace)
+struct VG;
+struct EmG;
 struct VG { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct EmG { u8* parts; u8* work; s32 count; f32 f12; u16 timer; u8 on; };
+
+namespace n0020ad28 {
 struct CtxG { u8 pad0[12]; s32* off; };
 extern u8* ppp_data_header asm("ppp_data_header");
 extern VG D_01d9e7f0 asm("D_01d9e7f0");
@@ -203,7 +207,6 @@ void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {
 
 // 0020b300 (was gap, written for the unit)
 namespace n0020b300 {
-struct VG { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern VG D_01d9e7f0 asm("D_01d9e7f0");
 extern VG D_01d9e800 asm("D_01d9e800");
 extern VG D_01da8b90 asm("D_01da8b90");
@@ -219,7 +222,6 @@ void func_0020b300(void) {
 
 // 0020b358 (was gap, written for the unit)
 namespace n0020b358 {
-struct EmG { u8* parts; u8* work; s32 count; f32 f12; u16 timer; u8 on; };
 extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_0020b358(u8* base, u8* c) asm("func_0020b358");
 void func_0020b358(u8* base, u8* c) {

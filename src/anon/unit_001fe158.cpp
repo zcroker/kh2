@@ -143,8 +143,11 @@ void func_001fe648(u8* self, u8* t) {
 }  // namespace n001fe648
 
 // 001fe688 (was gap)
-namespace n001fe688 {
+// shared by the functions below (was copied into each namespace)
+struct PDesc;
 struct PDesc { u32 p0, p4, p8; s32* off; };
+
+namespace n001fe688 {
 struct V { u16 x; u16 y; u16 z; };
 struct PP { u8 pad[160]; V v; };
 void func_001fe688(u8* o, PDesc* d) asm("func_001fe688");
@@ -156,7 +159,6 @@ namespace n001fe6a8 {
 struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
 extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
-struct PDesc { u32 p0, p4, p8; s32* off; };
 struct AK { u8 p0[2]; s16 dur; s8 flags; u8 p5[3]; };
 struct AN { u8 p0[6]; s16 count; u8 p8[8]; AK k[1]; };
 struct AE { AN* an; u32 p4; };

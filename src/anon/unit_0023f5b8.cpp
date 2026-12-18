@@ -536,12 +536,15 @@ void global_heap_free_if_set(void* a) {
 }  // namespace n0023fb90
 
 // 0023fbc8 (was src/anon/tiny_auto80_solver.cpp)
+// shared by the functions below (was copied into each namespace)
+struct SaveStackV;
+struct SaveStackV { u32 f_0; u32 f_4; };
+
 namespace n0023fbc8 {
 u32 global_heap_alloc_caller(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24global_heap_alloc_callerjjjjjjjj");
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 extern u8 D_0035ebf0 asm("D_0035ebf0");
 extern u8 D_0035ebe8 asm("D_0035ebe8");
-struct SaveStackV { u32 f_0; u32 f_4; };
 extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
 /*TARGET 0023fbc8*/
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
@@ -560,7 +563,6 @@ namespace n0023fc08 {
 void global_heap_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23global_heap_free_if_setjjjjjjjj");
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
 extern u8 D_0035ebf0 asm("D_0035ebf0");
-struct SaveStackV { u32 f_0; u32 f_4; };
 extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
 extern u8 D_0035ebe8 asm("D_0035ebe8");
 /*TARGET 0023fc08*/

@@ -597,10 +597,13 @@ u8 Ti__MGObj__dtor_2(u8* o) {
 }  // namespace n002cff98
 
 // 002cffe0 (was src/anon/batch_w27.cpp)
-namespace n002cffe0 {
+// shared by the functions below (was copied into each namespace)
+struct NoTail;
 // An empty-destructor local keeps a cleanup pending, which stops gcc from
 // turning the final call into a sibling call (as in the game's destructors).
 struct NoTail { ~NoTail() {} };
+
+namespace n002cffe0 {
 // 002ceaa8: moved to src/taito/minigame_base.cpp (linked unit)
 
 extern u32 ys_btlobj_vtable asm("ys_btlobj_vtable");
@@ -1219,7 +1222,6 @@ union U362 { u32 v; void* p; };
 extern U362 D_00362050 asm("D_00362050");
 extern void* ys_party_vtable[] asm("ys_party_vtable");
 extern void* ys_btlobj_vtable[] asm("ys_btlobj_vtable");
-struct NoTail { ~NoTail() {} };
 void u_call4_dtor(u32 a, u32, u32, u32) asm("_Z16u_call4_002d0f38jjjj");
 /*TARGET 002d0f38*/
 // Destructor chain (vtables reset per base, members destroyed).
@@ -1242,7 +1244,6 @@ void u_call4_dtor(u32 a, u32, u32, u32) {
 
 // 002d0fb0 (was src/anon/batch_w41.cpp)
 namespace n002d0fb0 {
-struct NoTail { ~NoTail() {} };
 // 002ceef8: moved to src/taito/minigame_base.cpp (linked unit)
 
 extern void* ti_mg_player_vtable[] asm("ti_mg_player_vtable");

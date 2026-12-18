@@ -155,10 +155,13 @@ void YS__DEADREQUEST__process_next(void) {
 }  // namespace n001c42c0
 
 // ---- 001c4410 gap: C2 copy of the 0x1c4498 ctor (Mgr base ctor, vptr, wave angle table)
+// shared by the functions below (was copied into each namespace)
+struct E16f;
+struct E16f { u8 pad[12]; f32 v; };
+
 namespace n001c4410 {
 void YS__CROWDOBJ__CROWDOBJ_base(void*, u32, s32, s32) asm("YS__CROWDOBJ__CROWDOBJ_base");
 extern u8 D_00351618[] asm("D_00351618");
-struct E16f { u8 pad[12]; f32 v; };
 extern E16f D_01d49590[] asm("D_01d49590");
 void func_001c4410(u8* p, u32 a1) asm("func_001c4410");
 void func_001c4410(u8* p, u32 a1) {
@@ -172,7 +175,6 @@ void func_001c4410(u8* p, u32 a1) {
 namespace n001c4498 {
 void YS__CROWDOBJ__CROWDOBJ_base(void*, u32, s32, s32) asm("YS__CROWDOBJ__CROWDOBJ_base");
 extern u8 D_00351618[] asm("D_00351618");
-struct E16f { u8 pad[12]; f32 v; };
 extern E16f D_01d49590[] asm("D_01d49590");
 void YS__CROWD_M_EX660__CROWD_M_EX660(u8* p, u32 a1) asm("YS__CROWD_M_EX660__CROWD_M_EX660");
 void YS__CROWD_M_EX660__CROWD_M_EX660(u8* p, u32 a1) {

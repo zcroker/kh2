@@ -167,13 +167,20 @@ void YS__UNIT_GROUP__operator_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
 } // n00199998
 
 // 001999b0 (gap: twin of 0x199aa0)
-namespace n001999b0 {
+// shared by the functions below (was copied into each namespace)
+struct W2380Hdr;
+struct W2380Rec;
+struct W2380Blk;
+struct P199;
 struct W2380Hdr { u8 kind; u8 opts; u16 pad; u16 n0; u16 n1; u16 n2; u16 n3; u8 p10[0x10]; u16 h1c; };
 struct W2380Rec { u16 a; u16 n; };
 struct W2380Blk {
     int a0; u32 flags; W2380Hdr* volatile hdr; int c; int d; float f; u8 p18[8]; u8 b20; u8 p21[3];
     u8* p24; u8* p28; u8* p2c; u8* p30; u8* p34;
 };
+struct P199 { u32 f0; u32 flag : 1; u32 rest : 31; u32 f8; u8* o; u32 f16; };
+
+namespace n001999b0 {
 void unit_group_register_signal_hooks(W2380Blk*) asm("unit_group_register_signal_hooks");
 void func_001999b0(W2380Blk* b, int a, W2380Hdr* h) asm("func_001999b0");
 void func_001999b0(W2380Blk* b, int a, W2380Hdr* h)
@@ -211,12 +218,6 @@ void func_001999b0(W2380Blk* b, int a, W2380Hdr* h)
 
 // 00199aa0 (from src/anon/batch_w2380_nsa.cpp)
 namespace n00199aa0 {
-struct W2380Hdr { u8 kind; u8 opts; u16 pad; u16 n0; u16 n1; u16 n2; u16 n3; u8 p10[0x10]; u16 h1c; };
-struct W2380Rec { u16 a; u16 n; };
-struct W2380Blk {
-    int a0; u32 flags; W2380Hdr* volatile hdr; int c; int d; float f; u8 p18[8]; u8 b20; u8 p21[3];
-    u8* p24; u8* p28; u8* p2c; u8* p30; u8* p34;
-};
 void unit_group_register_signal_hooks(W2380Blk*) asm("unit_group_register_signal_hooks");
 void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h) asm("YS__UNIT_GROUP__UNIT_GROUP");
 void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h)
@@ -277,7 +278,6 @@ void unit_group_register_signal_hooks(O9b90* o) {
 
 // 00199c68 (gap: twin of 0x199cd0)
 namespace n00199c68 {
-struct P199 { u32 f0; u32 flag : 1; u32 rest : 31; u32 f8; u8* o; u32 f16; };
 void func_00199c68(P199* p) asm("func_00199c68");
 void func_00199c68(P199* p) {
     p->flag = 1;
@@ -294,7 +294,6 @@ void func_00199c68(P199* p) {
 
 // 00199cd0 (from src/anon/batch_w43.cpp)
 namespace n00199cd0 {
-struct P199 { u32 f0; u32 flag : 1; u32 rest : 31; u32 f8; u8* o; u32 f16; };
 void unit_group_delete_objs(P199* p) asm("unit_group_delete_objs");
 void unit_group_delete_objs(P199* p) {
     p->flag = 1;

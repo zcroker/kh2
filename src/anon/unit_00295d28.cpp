@@ -872,8 +872,11 @@ void Tz__JmStory__Setup(void)
 }  // namespace n00297050
 
 // 00297478 (was src/anon/batch_w3760_nsa.cpp)
-namespace n00297478 {
+// shared by the functions below (was copied into each namespace)
+struct Ent;
 struct Ent { u16 id; s16 idx; s16 mul; s16 val; };
+
+namespace n00297478 {
 struct Hdr { s16 n; u16 m; s16 z; s16 pad; Ent e[64]; };
 struct Src { s8 k; u8 pad[7]; u16 id; u16 pad2; };
 struct SrcList { u8 pad[8]; s32 n; u8 pad2[4]; Src s[1]; };
@@ -1050,7 +1053,6 @@ u32 jmstory_show_help_48d7(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002978f0 (gap: story list draw)
 namespace n002978f0 {
 
-struct Ent { u16 id; s16 idx; s16 mul; s16 val; };
 struct Hdr { s16 n; s16 m; s16 z; s16 pad; Ent e[64]; };
 struct Rc { u8 pad[20]; s32 w; };
 extern s32 jiminy_list_sel asm("jiminy_list_sel");

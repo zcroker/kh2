@@ -260,8 +260,15 @@ void pppKeLnsLpDraw(u8* a, u32 a1, PppPrgCtx* c) {
 }  // namespace n001fa668
 
 // 001fa750 (gap, written for the unit)
-namespace n001fa750 {
+// shared by the functions below (was copied into each namespace)
+struct S;
+struct Prm;
+struct Spr;
 struct S { u8 pad[156]; s32 a; u8 p2[8]; s32 b; };
+struct Prm { u8 pad[8]; u8 c[4]; f32 f; u16 h0, h1; };
+struct Spr { u8* p; u8 c[4]; void* tex; f32 f; u16 h0, h1; void* uv; };
+
+namespace n001fa750 {
 void KeLnsLp_Init(S*) asm("KeLnsLp_Init");
 void func_001fa750(u8* self, PppPrgCtx* t) asm("func_001fa750");
 void func_001fa750(u8* self, PppPrgCtx* t) {
@@ -274,7 +281,6 @@ void func_001fa750(u8* self, PppPrgCtx* t) {
 
 // 001fa790 (gap, written for the unit)
 namespace n001fa790 {
-struct S { u8 pad[156]; s32 a; u8 p2[8]; s32 b; };
 void func_001fa790(u8* self, PppPrgCtx* t) asm("func_001fa790");
 void func_001fa790(u8* self, PppPrgCtx* t) {
     S* s = (S*)(self + *t->off + 0xa0);
@@ -494,8 +500,6 @@ void pppKeLnsCrn(BD_VALUE* bd) { ke_lns_crn_update_shape(bd); }
 
 // 001fabe0 (gap, written for the unit)
 namespace n001fabe0 {
-struct Prm { u8 pad[8]; u8 c[4]; f32 f; u16 h0, h1; };
-struct Spr { u8* p; u8 c[4]; void* tex; f32 f; u16 h0, h1; void* uv; };
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 D_00354be0[] asm("D_00354be0");
@@ -584,8 +588,6 @@ void pppKeLnsFls(BD_VALUE* bd) { ke_lns_fls_update_shape(bd); }
 
 // 001fad90 (gap, written for the unit)
 namespace n001fad90 {
-struct Prm { u8 pad[8]; u8 c[4]; f32 f; u16 h0, h1; };
-struct Spr { u8* p; u8 c[4]; void* tex; f32 f; u16 h0, h1; void* uv; };
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 D_00354be0[] asm("D_00354be0");

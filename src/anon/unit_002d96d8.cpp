@@ -210,7 +210,9 @@ void Ti__MGHachimitsuPlayer___OVR_pre_exec(O2d9810* o)
 }  // namespace n002d9810
 
 // 002d9ad8 (was never written: gap function)
-namespace n002d9ad8 {
+// shared by the functions below (was copied into each namespace)
+struct V;
+struct Snd;
 struct V {
     f32 x, y, z, w;
     V& operator*=(f32 k)
@@ -226,6 +228,8 @@ struct V {
     void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
 struct Snd { void** vt; };
+
+namespace n002d9ad8 {
 extern HachiGame* ti_mini_game_current asm("ti_mini_game_current");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
@@ -283,21 +287,6 @@ void func_002d9ad8(HachiPlayer* o, u16* m)
 
 // 002d9c10 (was never written: gap function)
 namespace n002d9c10 {
-struct V {
-    f32 x, y, z, w;
-    V& operator*=(f32 k)
-    {
-        asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tmfc1 $8, %1\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(this), "f"(k) : "$8", "memory");
-        return *this;
-    }
-    V& operator=(const V& o)
-    {
-        if (this != &o) asm volatile(".set noreorder\n\tlq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-    void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
-} __attribute__((aligned(16)));
-struct Snd { void** vt; };
 extern HachiGame* ti_mini_game_current asm("ti_mini_game_current");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
@@ -361,21 +350,6 @@ void func_002d9c10(HachiPlayer* o)
 
 // 002d9e00 (was never written: gap function)
 namespace n002d9e00 {
-struct V {
-    f32 x, y, z, w;
-    V& operator*=(f32 k)
-    {
-        asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tmfc1 $8, %1\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(this), "f"(k) : "$8", "memory");
-        return *this;
-    }
-    V& operator=(const V& o)
-    {
-        if (this != &o) asm volatile(".set noreorder\n\tlq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-    void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
-} __attribute__((aligned(16)));
-struct Snd { void** vt; };
 extern HachiGame* ti_mini_game_current asm("ti_mini_game_current");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");

@@ -293,6 +293,14 @@ u8 landing_nth_entry_flag(u32 a0, s32 a1) {
 }  // namespace n002c2688
 
 // 002c26f8 (gap, never written): C2 copy of the constructor 002c29d8, same body.
+// shared by the functions below (was copied into each namespace)
+struct Id3b2c29d8;
+struct Id3h2c29d8;
+struct VecD;
+struct Id3b2c29d8 { u8 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
+struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
 namespace n002c26f8 {
 extern u8 dk_wm_landing_vtable[] asm("dk_wm_landing_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
@@ -313,8 +321,6 @@ void Tz__ScrollBar__ctor(void*) asm("Tz__ScrollBar__ctor");
 void func_00190128(void*) asm("func_00190128");
 void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
-struct Id3b2c29d8 { u8 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
-struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
 void func_002c26f8(WmLanding* t) asm("func_002c26f8");
 void func_002c26f8(WmLanding* t)
 {
@@ -406,8 +412,6 @@ void Tz__ScrollBar__ctor(void*) asm("Tz__ScrollBar__ctor");
 void func_00190128(void*) asm("func_00190128");
 void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
-struct Id3b2c29d8 { u8 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
-struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
 void dk__WM_LANDING__WM_LANDING(WmLanding* t) asm("dk__WM_LANDING__WM_LANDING");
 void dk__WM_LANDING__WM_LANDING(WmLanding* t)
 {
@@ -660,7 +664,6 @@ void dk__WM_LANDING__destroy(WmLanding* p)
 // ---- 002c3368 from src/anon/batch_wcx2.cpp
 namespace n002c3368 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -715,7 +718,6 @@ void dk__WM_LANDING__set_mode2(WmLanding* o)
 // ---- 002c34d0 from src/anon/batch_wcx2.cpp
 namespace n002c34d0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;

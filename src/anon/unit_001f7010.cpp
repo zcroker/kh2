@@ -35,9 +35,15 @@ void func_001f7010(u8* o, u8* in, Ctx* c) {
 }  // namespace n001f7010
 
 // 001f7180 (was src/anon/batch_w1984_nsa.cpp)
-namespace n001f7180 {
-// 0x0019dd10: definition moved into src/anon/unit_0019ba60.cpp
-
+// shared by the functions below (was copied into each namespace)
+struct F7Gs;
+struct F7Idx;
+struct F7Ctx;
+struct F7Mot;
+struct F7Req;
+struct F7Tex;
+struct S;
+struct VecD;
 // 001f7180, 001f7660
 struct F7Gs { u8 pad[16]; u8* ent; u8 pad2[148]; u64 st; };
 struct F7Idx { s32 f0; s32 f4; s32 f8; };
@@ -45,6 +51,12 @@ struct F7Ctx { u8 pad[12]; F7Idx* idx; };
 struct F7Mot { f32 x, vx, ax; };
 struct F7Req { s32 id; s32 tex; f32 dx, dvx, dax; s32 sx; s32 sy; u8 frame; u8 f29; };
 struct F7Tex { u8 pad[16]; u32 bits; u8 pad2[16]; };
+struct S { s32 a, b, c; };
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
+namespace n001f7180 {
+// 0x0019dd10: definition moved into src/anon/unit_0019ba60.cpp
+
 extern s32 ppp_stop asm("ppp_stop");
 extern F7Gs* ppp_part_mng asm("ppp_part_mng");
 extern F7Gs* ppp_data_header asm("ppp_data_header");
@@ -90,7 +102,6 @@ void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c)
 
 // 001f7378 (gap, written for the unit)
 namespace n001f7378 {
-struct S { s32 a, b, c; };
 void func_001f7378(u8* self, u8* t) asm("func_001f7378");
 void func_001f7378(u8* self, u8* t) {
     S* s = (S*)(self + (*(s32**)(t + 12))[2] + 0xa0);
@@ -103,7 +114,6 @@ void func_001f7378(u8* self, u8* t) {
 // 001f7398 (was src/anon/batch_wcx2.cpp)
 namespace n001f7398 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -195,13 +205,6 @@ void func_001f7620(u8* self, u8* t) {
 namespace n001f7660 {
 // 0x0019dd10: definition moved into src/anon/unit_0019ba60.cpp
 
-// 001f7180, 001f7660
-struct F7Gs { u8 pad[16]; u8* ent; u8 pad2[148]; u64 st; };
-struct F7Idx { s32 f0; s32 f4; s32 f8; };
-struct F7Ctx { u8 pad[12]; F7Idx* idx; };
-struct F7Mot { f32 x, vx, ax; };
-struct F7Req { s32 id; s32 tex; f32 dx, dvx, dax; s32 sx; s32 sy; u8 frame; u8 f29; };
-struct F7Tex { u8 pad[16]; u32 bits; u8 pad2[16]; };
 extern s32 ppp_stop asm("ppp_stop");
 extern F7Gs* ppp_part_mng asm("ppp_part_mng");
 extern F7Gs* ppp_data_header asm("ppp_data_header");
@@ -247,7 +250,6 @@ void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c)
 
 // 001f7858 (gap, written for the unit)
 namespace n001f7858 {
-struct S { s32 a, b, c; };
 void func_001f7858(u8* self, u8* t) asm("func_001f7858");
 void func_001f7858(u8* self, u8* t) {
     S* s = (S*)(self + (*(s32**)(t + 12))[2] + 0xa0);
@@ -260,7 +262,6 @@ void func_001f7858(u8* self, u8* t) {
 // 001f7878 (was src/anon/batch_wcx2.cpp)
 namespace n001f7878 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }

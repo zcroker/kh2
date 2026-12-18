@@ -341,6 +341,12 @@ zero:
 }  // namespace n002e66f0
 
 // 002e67e8 (was an unwritten gap): path position at time t (lerp between two keys, y/z flipped, w = 0)
+// shared by the functions below (was copied into each namespace)
+struct KV;
+struct PathKey;
+struct KV { f32 x, y, z, w; } __attribute__((aligned(16)));
+struct PathKey { KV pos; KV pad; };
+
 namespace n002e67e8 {
 struct QV {
     f32 x, y, z, w;
@@ -366,8 +372,6 @@ struct QV {
         return r;
     }
 } __attribute__((aligned(16)));
-struct KV { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct PathKey { KV pos; KV pad; };
 struct Path { u32 pad0; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }
 void gap_002e67e8(Path* p, QV* out, f32 t) asm("gap_002e67e8");
@@ -419,8 +423,6 @@ static inline f32 Normalize(QV* v)
                  : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
-struct KV { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct PathKey { KV pos; KV pad; };
 struct Path { u32 pad0; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }
 /*TARGET 002e6930*/
@@ -511,7 +513,6 @@ struct Quat {
 } __attribute__((aligned(16)));
 Quat quat_slerp(const Quat&, const Quat&, f32) asm("quat_slerp");
 Mtx quat_to_mtx(const Quat&) asm("quat_to_matrix");
-struct KV { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct PathKey { KV pos; KV rot; };
 struct Path { u8 pad0[3]; u8 flags; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }

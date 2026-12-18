@@ -8,32 +8,39 @@
 // is bound by asm label.
 
 // 0017bf40 (src/anon/auto80_199_queue.cpp)
-namespace x0 {
-typedef void (*Fn0)(void);
-typedef void (*Fn2)(u32, u32);
-typedef u32 (*Fn4)(u32, u32, u32, u32);
-typedef u32 (*FnAlloc)(u32, u32, u32);
+// shared by the functions below (was copied into each namespace)
+struct VObj;
+struct Obj;
+struct Arg;
+struct Tk;
 struct VObj {
     u32* vtbl;
 
 };
-typedef u32 (*VCall48)(VObj*);
 struct Obj {
     u32* vtbl;
 
 };
-typedef void (*VCall4)(Obj*, u32);
-u32 func_00190128(...) asm("func_00190128");
-typedef void (*FnA0)(u32);
-typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
-typedef void (*VirtCall2)(u32 a0, u32 a1);
-typedef u32 (*Fn001c9110)(u32);
 struct Arg {
     u8 pad[40];
 
 u32 flags;
 
 };
+struct Tk { u32 f0; s32 id; };
+
+namespace x0 {
+typedef void (*Fn0)(void);
+typedef void (*Fn2)(u32, u32);
+typedef u32 (*Fn4)(u32, u32, u32, u32);
+typedef u32 (*FnAlloc)(u32, u32, u32);
+typedef u32 (*VCall48)(VObj*);
+typedef void (*VCall4)(Obj*, u32);
+u32 func_00190128(...) asm("func_00190128");
+typedef void (*FnA0)(u32);
+typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
+typedef void (*VirtCall2)(u32 a0, u32 a1);
+typedef u32 (*Fn001c9110)(u32);
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -100,15 +107,7 @@ typedef void (*Fn0)(void);
 typedef void (*Fn2)(u32, u32);
 typedef u32 (*Fn4)(u32, u32, u32, u32);
 typedef u32 (*FnAlloc)(u32, u32, u32);
-struct VObj {
-    u32* vtbl;
-
-};
 typedef u32 (*VCall48)(VObj*);
-struct Obj {
-    u32* vtbl;
-
-};
 typedef void (*VCall4)(Obj*, u32);
 u32 func_00190128(...) asm("func_00190128");
 u32 YS__COMMAND_ELEM__Get(...) asm("YS__COMMAND_ELEM__Get");
@@ -117,12 +116,6 @@ typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
 void YS__COMMAND__set(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__COMMAND__set");
 typedef u32 (*Fn001c9110)(u32);
-struct Arg {
-    u8 pad[40];
-
-u32 flags;
-
-};
 typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef void (*Cb)(u32);
 typedef void (*Fn_001d8270)(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -194,7 +187,6 @@ void YS__COMMAND__set(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0017c030 (src/anon/batch_w45.cpp)
 namespace x2 {
-struct Tk { u32 f0; s32 id; };
 typedef void (*VFn)(u8*);
 typedef void (*VFn3)(u8*, u32, u32);
 f32 YS__OBJ__get_jump_height_2(u8*, void*) asm("YS__OBJ__get_jump_height_2");
@@ -212,7 +204,6 @@ u8* YS__ACTION_IDLE__Jump(u8* out, u8* obj, void* a2, u8 flag) {
 
 // 0017c0a0 (src/anon/batch_w45.cpp)
 namespace x3 {
-struct Tk { u32 f0; s32 id; };
 typedef void (*VFn)(u8*);
 typedef void (*VFn3)(u8*, u32, u32);
 f32 YS__OBJ__get_jump_height_2(u8*, void*) asm("YS__OBJ__get_jump_height_2");

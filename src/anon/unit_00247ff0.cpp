@@ -38,8 +38,13 @@ void MUMI::PauseThread(TASK* a0) {
 }  // Tz
 
 // 00248060 (was src/anon/batch_w3784_mam.cpp)
-namespace n00248060 {
+// shared by the functions below (was copied into each namespace)
+struct Ent36;
+struct VecD;
 struct Ent36 { u8 pad0[8]; u8 name[8]; s8 f10; u8 pad11; u16 f12; u8 pad14[8]; s8 req[4]; u8 pad32[4]; };
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+
+namespace n00248060 {
 struct VObj { struct VT { u8 pad[24]; void (*f18)(VObj*, s32, u32, s32, s32, s32, s32); }* vt; };
 u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
@@ -335,7 +340,6 @@ s32 Tz__MUMI__Control(void)
 // 002489d8 (was src/anon/batch_wcx2.cpp)
 namespace n002489d8 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -672,7 +676,6 @@ void mumi_pop_cursor_pos() {
 // 002491d0 (was src/anon/batch_wcx2.cpp)
 namespace n002491d0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -986,7 +989,6 @@ void TRTE::PauseThread(TASK* a0) {
 
 // 002499b8 (was src/anon/batch_w3898.s)
 namespace n002499b8 {
-struct Ent36 { u8 pad0[8]; u8 name[8]; s8 f10; u8 pad11; u16 f12; u8 pad14[8]; s8 req[4]; u8 pad32[4]; };
 u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");

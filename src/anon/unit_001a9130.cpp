@@ -572,12 +572,16 @@ void wt_001a9ae8(S1a9* self, s32 x, s32 y, u32 z) {
 } // n001a9ae8
 
 // 001a9c20 (from src/anon/batch_wcx2.cpp)
-namespace n001a9c20 {
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct VA14;
 struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14 {
     f32 x, y, z, w;
     VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
 } __attribute__((aligned(16)));
+
+namespace n001a9c20 {
 static inline VA14 operator-(const VecD& a, const VecD& b)
 {
     VA14 r;
@@ -726,11 +730,6 @@ u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p)
 
 // 001aa0a8 (from src/anon/batch_wcx2.cpp)
 namespace n001aa0a8 {
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
-struct VA14 {
-    f32 x, y, z, w;
-    VA14& operator=(const VA14& s) { if (this != &s) QCOPY(this, &s); return *this; }
-} __attribute__((aligned(16)));
 static inline VA14 operator-(const VecD& a, const VecD& b)
 {
     VA14 r;

@@ -139,9 +139,14 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
 }  // namespace n00142c90
 
 // ---- 00142f50 from src/anon/batch_wcx2.cpp
+// shared by the functions below (was copied into each namespace)
+struct VecD;
+struct NoTail;
+struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
+struct NoTail { ~NoTail() {} };
+
 namespace n00142f50 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -521,7 +526,6 @@ u32 func_001434f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00143520 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 struct VA14;
 struct VA14 {
     f32 x, y, z, w;
@@ -794,7 +798,6 @@ u32 func_00143ac0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // ---- 00143ae0 from src/anon/batch_w56.cpp
 namespace n00143ae0 {
-struct NoTail { ~NoTail() {} };
 extern void* dk_octree_coll_file asm("dk_octree_coll_file");
 void func_00141c18(void*, u32, u32, u32, u32) asm("func_00141c18");
 void dk__OctCollFile__intersectLine(void*, u32, u32, u32, u32) asm("dk__OctCollFile__intersectLine");
@@ -881,7 +884,6 @@ s32 dk__Octree__intersectLineCamera(s32 a, s32 b, u16* out, s32* flag) {
 
 // ---- 00143dd0 from src/anon/batch_w57.cpp
 namespace n00143dd0 {
-struct NoTail { ~NoTail() {} };
 extern u32 dk_octree_coll_file asm("dk_octree_coll_file");
 void func_00141c18(u32, u32, u32, u32, u32) asm("func_00141c18");
 u32 dk__OctCollFile__intersectLine(u32, u32, u32, u32, u32) asm("dk__OctCollFile__intersectLine");
