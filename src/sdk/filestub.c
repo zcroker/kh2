@@ -82,7 +82,7 @@ int fileio_init(void)
 
 /* 0030a600 fileio_check_version (was src/sdk/sdk_w1057.c) */
 extern int memcmp_0a600(void *, void *, int) asm("memcmp");
-extern char D_003660c4_0a600[] asm("D_003660c4");
+extern char D_003660c4_0a600[] asm("str_libkernl_ver_3000");
 extern char *D_00366178_0a600 asm("D_00366178");
 extern char D_01e389a8_0a600[] asm("D_01e389a8");
 int fileio_check_version(void)

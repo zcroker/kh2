@@ -544,7 +544,7 @@ u32 dk__TIMER__ctor(u32);
 
 u32 dk_timer_create_with_param(u32, u32, u32, u32, u32, u32);
 
-extern char D_0036b228[];
+extern char str_09d[];
 
 u32 YS__MESSAGEDRAW__MESSAGEDRAW(...);
 
@@ -2837,7 +2837,7 @@ extern u32 D_0035eed4;
 
 extern u32 region_language;
 
-extern u8 D_00372858;
+extern u8 str_file_s_s;
 
 extern u8 str_menu_path_fmt;
 
@@ -3575,7 +3575,7 @@ extern u32 gumi_pause_advice_work;
 
 extern u32 gumi_pause_work;
 
-extern u8 D_003740c0;
+extern u8 str_02d_gumi_pause;
 
 u32 func_00192c40(u32, u32);
 

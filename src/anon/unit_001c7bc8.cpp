@@ -15,10 +15,10 @@
 extern "C" {
 extern void* ys_prize_mu_instance;
 extern u8 ys_prize_mu_vtable;
-extern const u8 D_0036dfe0[];       // 9 table indexes
-extern const f32 D_0036dff0[];      // 3 scales
-extern const u8 D_0036e000[][16];   // 3 effect descriptors
-extern const f32 D_0036e030[];      // 3 unit sizes
+extern const u8 k_prize_mu_kind_slot[];       // 9 table indexes
+extern const f32 k_prize_mu_scatter_weight[];      // 3 scales
+extern const u8 k_prize_mu_desc[][16];   // 3 effect descriptors
+extern const f32 k_prize_mu_scatter_unit[];      // 3 unit sizes
 
 void YS__PRIZE__PRIZE(void*, u32, s32, s32);
 void func_001a4e30(void*);
@@ -82,7 +82,7 @@ void YS__PRIZE_MU__AppearTable(u32 a, u32 b)
     if (ys_prize_mu_instance) {
         for (s32 i = 0; i < 9; i++) {
             for (s32 j = 0; j < func_001a5bd0(b, i, k); j++)
-                prize_appear_scattered(ys_prize_mu_instance, D_0036e000[D_0036dfe0[i]], a);
+                prize_appear_scattered(ys_prize_mu_instance, k_prize_mu_desc[k_prize_mu_kind_slot[i]], a);
         }
     }
 }
@@ -92,16 +92,16 @@ void YS__PRIZE_MU__Scatter(u32 a0, f32 x)
 {
     if (!ys_prize_mu_instance) return;
     for (s32 i = 0; i < 3; i++) {
-        s32 n = (s32)(x * D_0036dff0[i] / D_0036e030[i]);
-        for (s32 j = 0; j < n; j++) prize_appear_scattered(ys_prize_mu_instance, D_0036e000[i], a0);
-        x -= D_0036e030[i] * (f32)n;
+        s32 n = (s32)(x * k_prize_mu_scatter_weight[i] / k_prize_mu_scatter_unit[i]);
+        for (s32 j = 0; j < n; j++) prize_appear_scattered(ys_prize_mu_instance, k_prize_mu_desc[i], a0);
+        x -= k_prize_mu_scatter_unit[i] * (f32)n;
     }
 }
 
 // 0x1c7ea8: virtual method (last vtable slot); `this` is unused.
 void YS__PRIZEOBJ__VTABLE_PRIZE_MU__check_get(void* self, u8* o)
 {
-    YS__PRIZE__CheckGetGauge(o, 0, D_0036e030[o[20]]);
+    YS__PRIZE__CheckGetGauge(o, 0, k_prize_mu_scatter_unit[o[20]]);
 }
 
 struct PrizeMuV { u8 pad_0[0x9f4]; u32 f_9f4; };

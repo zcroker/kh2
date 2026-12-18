@@ -341,9 +341,9 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 cm_top_party_info asm("cm_top_party_info");
 extern u8* cm_stat_work asm("cm_stat_work");
 extern "C" const s32 D_0037336c = 100;  // .rodata word no code loads
-extern const char D_00373370[8] asm("D_00373370") __attribute__((aligned(4))) = "%d";
-extern const char D_00373378[8] asm("D_00373378") __attribute__((aligned(4))) = "%d/%d";
-extern const char D_00373380[8] asm("D_00373380") __attribute__((aligned(4))) = "%d%%";
+extern const char str_d_cm_stat[8] asm("str_d_cm_stat") __attribute__((aligned(4))) = "%d";
+extern const char str_d_slash_d_cm_stat[8] asm("str_d_slash_d_cm_stat") __attribute__((aligned(4))) = "%d/%d";
+extern const char str_d_percent_cm_stat[8] asm("str_d_percent_cm_stat") __attribute__((aligned(4))) = "%d%%";
 // Refreshes the numbers on the Status page for the chosen member: level, HP,
 // MP, AP, strength, defence, experience to next level and Drive form levels.
 /*TARGET 00265c78*/
@@ -364,28 +364,28 @@ void Tz__CmStat__UpdateTopListNum(void) {
         if (v) o = func_00281180(cm_top_party_info, k);
         else o = *(u8**)cm_stat_work;
         YsSheet* sh = (YsSheet*)o;
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x524, D_00373370, sh->partram_bytes[0xF]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x544, D_00373370, ((YsSaveBattle*)sv)->exp);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x524, str_d_cm_stat, sh->partram_bytes[0xF]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x544, str_d_cm_stat, ((YsSaveBattle*)sv)->exp);
         u32 y = sh->part_id;
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x564, D_00373370, YS__PARTRAM__get_next_exp((u32)sh->partram, y));
-        { s32 b = sh->max_hp; YS__MESSAGE__Sprintf(cm_stat_work + 0x584, D_00373378, sh->hp, b); }
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x5A4, D_00373378, sh->mp, sh->max_mp);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x5C4, D_00373378, cmstat_sum_sheet_item_field7(k), sh->ap);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x664, D_00373370, sh->attack);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x684, D_00373370, sh->wisdom);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x6A4, D_00373370, sh->defence);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x6C4, D_00373380, 100 - o[0x1A9]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x6E4, D_00373380, 100 - o[0x1AA]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x704, D_00373380, 100 - o[0x1AB]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x724, D_00373380, 100 - o[0x1AC]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x564, str_d_cm_stat, YS__PARTRAM__get_next_exp((u32)sh->partram, y));
+        { s32 b = sh->max_hp; YS__MESSAGE__Sprintf(cm_stat_work + 0x584, str_d_slash_d_cm_stat, sh->hp, b); }
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x5A4, str_d_slash_d_cm_stat, sh->mp, sh->max_mp);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x5C4, str_d_slash_d_cm_stat, cmstat_sum_sheet_item_field7(k), sh->ap);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x664, str_d_cm_stat, sh->attack);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x684, str_d_cm_stat, sh->wisdom);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x6A4, str_d_cm_stat, sh->defence);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x6C4, str_d_percent_cm_stat, 100 - o[0x1A9]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x6E4, str_d_percent_cm_stat, 100 - o[0x1AA]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x704, str_d_percent_cm_stat, 100 - o[0x1AB]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x724, str_d_percent_cm_stat, 100 - o[0x1AC]);
         if (v == 0) {
-            if (((TzCmStatWork*)cm_stat_work)->mask & 0x40) YS__MESSAGE__Sprintf(cm_stat_work + 0x5E4, D_00373378, sh->drive_count, sh->drive_count_max);
-            if (((TzCmStatWork*)cm_stat_work)->mask & 0x80) YS__MESSAGE__Sprintf(cm_stat_work + 0x604, D_00373370, ((YsSaveBattle*)sv)->field_1210);
-            if (((TzCmStatWork*)cm_stat_work)->mask & 0x20000) YS__MESSAGE__Sprintf(cm_stat_work + 0x744, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 1)[2]);
-            if (((TzCmStatWork*)cm_stat_work)->mask & 0x100) YS__MESSAGE__Sprintf(cm_stat_work + 0x624, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 2)[2]);
-            if (((TzCmStatWork*)cm_stat_work)->mask & 0x40000) YS__MESSAGE__Sprintf(cm_stat_work + 0x764, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 3)[2]);
-            if (((TzCmStatWork*)cm_stat_work)->mask & 0x200) YS__MESSAGE__Sprintf(cm_stat_work + 0x644, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 4)[2]);
-            if (((TzCmStatWork*)cm_stat_work)->mask & 0x80000) YS__MESSAGE__Sprintf(cm_stat_work + 0x784, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 5)[2]);
+            if (((TzCmStatWork*)cm_stat_work)->mask & 0x40) YS__MESSAGE__Sprintf(cm_stat_work + 0x5E4, str_d_slash_d_cm_stat, sh->drive_count, sh->drive_count_max);
+            if (((TzCmStatWork*)cm_stat_work)->mask & 0x80) YS__MESSAGE__Sprintf(cm_stat_work + 0x604, str_d_cm_stat, ((YsSaveBattle*)sv)->field_1210);
+            if (((TzCmStatWork*)cm_stat_work)->mask & 0x20000) YS__MESSAGE__Sprintf(cm_stat_work + 0x744, str_d_cm_stat, YS__SAVERAM_BATTLE__get_formram(sv, 1)[2]);
+            if (((TzCmStatWork*)cm_stat_work)->mask & 0x100) YS__MESSAGE__Sprintf(cm_stat_work + 0x624, str_d_cm_stat, YS__SAVERAM_BATTLE__get_formram(sv, 2)[2]);
+            if (((TzCmStatWork*)cm_stat_work)->mask & 0x40000) YS__MESSAGE__Sprintf(cm_stat_work + 0x764, str_d_cm_stat, YS__SAVERAM_BATTLE__get_formram(sv, 3)[2]);
+            if (((TzCmStatWork*)cm_stat_work)->mask & 0x200) YS__MESSAGE__Sprintf(cm_stat_work + 0x644, str_d_cm_stat, YS__SAVERAM_BATTLE__get_formram(sv, 4)[2]);
+            if (((TzCmStatWork*)cm_stat_work)->mask & 0x80000) YS__MESSAGE__Sprintf(cm_stat_work + 0x784, str_d_cm_stat, YS__SAVERAM_BATTLE__get_formram(sv, 5)[2]);
         }
         break;
     }
@@ -393,31 +393,31 @@ void Tz__CmStat__UpdateTopListNum(void) {
         u8* o = ((u8**)cm_stat_work)[v];
         u8* inf = YS__SAVERAM_BATTLE__get_formram(sv, v);
         d = 0;
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x524, D_00373370, lv = inf[2]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x544, D_00373370, YS__FORM_LEVEL__get_total_exp(v, inf));
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x524, str_d_cm_stat, lv = inf[2]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x544, str_d_cm_stat, YS__FORM_LEVEL__get_total_exp(v, inf));
         nx = form_level_get_entry(v, inf);
         if (nx) d = ((YsFormLevelEntry*)nx)->exp - ((YsFormRam*)inf)->exp;
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x564, D_00373370, d);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x584, D_00373370, lv + 2);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x664, D_00373370, ((YsSheet*)o)->attack);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x684, D_00373370, ((YsSheet*)o)->wisdom);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x6A4, D_00373370, ((YsSheet*)o)->defence);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x6C4, D_00373380, 100 - o[0x1A9]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x6E4, D_00373380, 100 - o[0x1AA]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x704, D_00373380, 100 - o[0x1AB]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x724, D_00373380, 100 - o[0x1AC]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x564, str_d_cm_stat, d);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x584, str_d_cm_stat, lv + 2);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x664, str_d_cm_stat, ((YsSheet*)o)->attack);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x684, str_d_cm_stat, ((YsSheet*)o)->wisdom);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x6A4, str_d_cm_stat, ((YsSheet*)o)->defence);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x6C4, str_d_percent_cm_stat, 100 - o[0x1A9]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x6E4, str_d_percent_cm_stat, 100 - o[0x1AA]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x704, str_d_percent_cm_stat, 100 - o[0x1AB]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x724, str_d_percent_cm_stat, 100 - o[0x1AC]);
         break;
     }
     case 6: {
         d = 0;
         func_00281180(cm_top_party_info, 0);
         lv = ((YsSaveBattle*)sv)->summon_level;
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x524, D_00373370, lv);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x544, D_00373370, YS__FORM_LEVEL__GetSummonExp());
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x524, str_d_cm_stat, lv);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x544, str_d_cm_stat, YS__FORM_LEVEL__GetSummonExp());
         nx = YS__FORM_LEVEL__GetSummonTable();
         if (nx) d = ((YsFormLevelEntry*)nx)->exp - ((YsSaveBattle*)sv)->summon_exp;
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x564, D_00373370, d);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x584, D_00373370, lv + 2);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x564, str_d_cm_stat, d);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x584, str_d_cm_stat, lv + 2);
         break;
     }
     }

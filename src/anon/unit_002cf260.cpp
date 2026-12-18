@@ -1471,7 +1471,7 @@ void* Ti__MGOarashi__init(u32 a, u32 b) {
 }  // namespace n002d1270
 
 // "po_06" (read by 0x2d12b0 and 0x2d1550), 4-aligned so the unit's .rodata stays 4-aligned
-extern const char D_003759b0[8] asm("D_003759b0") __attribute__((aligned(4))) = "po_06";
+extern const char str_po_06[8] asm("str_po_06") __attribute__((aligned(4))) = "po_06";
 
 // 002d12b0 (was src/anon/batch_w1656_nsa.cpp)
 namespace n002d12b0 {
@@ -1564,7 +1564,7 @@ void Ti__MGOarashi__init_fields(W1656Oarashi* p, s32 id, s32 b)
     p->f320 = 0;
     {
         char path[64] __attribute__((aligned(16)));
-        MiniGame_make_data_path_W1656(p, path, (char*)D_003759b0);
+        MiniGame_make_data_path_W1656(p, path, (char*)str_po_06);
         p->res = r = CACHE_BUFF_Alloc_W1656(path, -1);
     }
     bar_find_nth(r, 42, 0);
@@ -1701,7 +1701,7 @@ void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg)
     s32 bar;
     {
         char path[64];
-        g2d1550_make_data_path(g, path, (char*)D_003759b0);
+        g2d1550_make_data_path(g, path, (char*)str_po_06);
         bar = g2d1550_Alloc(path, -1);
     }
     g->bar = bar;

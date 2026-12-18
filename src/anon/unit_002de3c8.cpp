@@ -2500,7 +2500,7 @@ void Ti__MG_ALEscape__init(u32 a) {
 // 002e0be0 (was src/anon/batch_w267.cpp)
 namespace n002e0be0 {
 extern char ti_mg_al_escape_vtable[] asm("ti_mg_al_escape_vtable");
-extern char D_00375eb8[] asm("D_00375eb8");
+extern char str_al_14[] asm("str_al_14");
 extern char D_00362d90[] asm("D_00362d90");
 extern u8* ys_player asm("ys_player");
 void Ti__MiniGame__MiniGame(void*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
@@ -2573,7 +2573,7 @@ static inline Vec2cd operator+(const Vec2cd& a, const Vec2cd& b)
 }
 struct Buf2e0d { u8 b[64]; };
 extern u8 ti_mg_al_escape_vtable[] asm("ti_mg_al_escape_vtable");
-extern u8 D_00375eb8[] asm("D_00375eb8");
+extern u8 str_al_14[] asm("str_al_14");
 extern u8 D_00362d90[] asm("D_00362d90");
 extern u8* ys_player asm("ys_player");
 void Ti__MiniGame__MiniGame(u8*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");

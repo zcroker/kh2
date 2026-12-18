@@ -289,7 +289,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 extern u8* ys_player asm("ys_player");
 extern u8* ys_player asm("ys_player");
 extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
-extern u8 D_00375f18[] asm("D_00375f18");
+extern u8 str_eh_22[] asm("str_eh_22");
 extern u8 D_00362e80[] asm("D_00362e80");
 extern u8* ys_player asm("ys_player");
 void Ti__MiniGame__MiniGame(Obj57*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
@@ -355,7 +355,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 extern u8* ys_player asm("ys_player");
 extern u8* ys_player asm("ys_player");
 extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
-extern u8 D_00375f18[] asm("D_00375f18");
+extern u8 str_eh_22[] asm("str_eh_22");
 extern u8 D_00362e80[] asm("D_00362e80");
 extern u8* ys_player asm("ys_player");
 void Ti__MiniGame__MiniGame(Obj57*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
@@ -376,7 +376,7 @@ extern u8* ys_player asm("ys_player");
 struct Rec83 { u8 pad[8]; u32 v; };
 struct Obj83 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
 extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
-extern u8 D_00375f18[] asm("D_00375f18");
+extern u8 str_eh_22[] asm("str_eh_22");
 extern u8 D_00362e80[] asm("D_00362e80");
 extern u8* ys_player asm("ys_player");
 void func_002ce958_102666(Obj83*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");

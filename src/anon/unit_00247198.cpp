@@ -35,7 +35,7 @@
 // .rodata words read by other code (retail bytes, in place)
 namespace r00371ab4 {
 extern const u32 R_00371ab4[1] asm("D_00371ab4") __attribute__((aligned(4))) = { 0x16 };
-extern const u32 R_00371ab8[1] asm("D_00371ab8") __attribute__((aligned(4))) = { 0x6425 };
+extern const u32 R_00371ab8[1] asm("str_d_heco_score") __attribute__((aligned(4))) = { 0x6425 };
 }  // namespace r00371ab4
 
 // 00247198 (was src/anon/batch_w3699_nsa.cpp)
@@ -54,7 +54,7 @@ extern u8 heco_menu_flag_table1[] asm("heco_menu_flag_table1");
 extern u8 D_00371cb8[] asm("D_00371cb8");
 extern u8 D_00371cc0[] asm("D_00371cc0");
 extern s16 D_00371cd0[] asm("D_00371cd0");
-extern char D_00371ab8[] asm("D_00371ab8");
+extern char str_d_heco_score[] asm("str_d_heco_score");
 extern s32 D_00371ac4 asm("D_00371ac4");
 extern s32 D_00371ac8 asm("D_00371ac8");
 s32 func_00246968(s32) asm("func_00246968");
@@ -100,17 +100,17 @@ void Tz__HECO__UpdateScore(void) {
                 s2 = (u8*)&heco_sel_info->u[k];
                 if (func_00105c30() == 1 || func_00105c30() == 8) flag = 1;
                 if ((u8)flag) {
-                    e = (u8*)func_00192b30(fmt247198(s2, D_00371ab8, inf->n));
+                    e = (u8*)func_00192b30(fmt247198(s2, str_d_heco_score, inf->n));
                     func_00192c90(YS__MESSAGE__Get(0xcb9a), s2 + (s32)e);
                 } else {
-                    YS__MESSAGE__Sprintf(s2 + func_00192c40(YS__MESSAGE__Get(0xcb9a), s2), D_00371ab8, inf->n);
+                    YS__MESSAGE__Sprintf(s2 + func_00192c40(YS__MESSAGE__Get(0xcb9a), s2), str_d_heco_score, inf->n);
                 }
                 s2 = (u8*)&heco_sel_info->t[k];
                 func_00192c90(YS__MESSAGE__Get(0xcb9b), s2);
             } else if (inf->kind == 3) {
                 YI__SEQUENCE__SetScaleY(1.0f, (u8*)&heco_sel_info->f[k] + 24);
                 s2 = (u8*)&heco_sel_info->t[k];
-                YS__MESSAGE__Sprintf(s2, D_00371ab8, inf->n);
+                YS__MESSAGE__Sprintf(s2, str_d_heco_score, inf->n);
                 e = (u8*)&heco_sel_info->h[k];
                 func_00138c10(e, *sp);
             }
@@ -165,8 +165,8 @@ s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 
 extern s32 heco_top_sel asm("heco_top_sel");
 extern u8* heco_sel_info asm("heco_sel_info");
-extern u8 D_00371ab8[] asm("D_00371ab8");
-extern u8 D_00371ac0[] asm("D_00371ac0");
+extern u8 str_d_heco_score[] asm("str_d_heco_score");
+extern u8 str_space_d_heco_maker[] asm("str_space_d_heco_maker");
 extern u8 D_00371cb8[] asm("D_00371cb8");
 extern u8 D_00371cc0[] asm("D_00371cc0");
 s32 func_002891e8(s32) asm("func_002891e8");
@@ -215,10 +215,10 @@ void Tz__HECO__UpdateMaker(u8 flag) {
         u8* buf = heco_sel_info + 14632;
         c = ((s8*)(sel + (u32)heco_sel_info))[14664];
         if (isjp()) {
-            k = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371ab8, c + 1));
+            k = func_00192b30(YS__MESSAGE__Sprintf(buf, str_d_heco_score, c + 1));
             func_00192c90(YS__MESSAGE__Get(19468), buf + k);
         } else {
-            YS__MESSAGE__Sprintf(buf + func_00192c40(YS__MESSAGE__Get(19468), buf), D_00371ac0, c + 1);
+            YS__MESSAGE__Sprintf(buf + func_00192c40(YS__MESSAGE__Get(19468), buf), str_space_d_heco_maker, c + 1);
         }
         s32 v = func_0023aa98(heco_sel_info + sel * 408 + 7872);
         k = heco_nth_enabled_index(sel);

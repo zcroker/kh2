@@ -271,7 +271,7 @@ extern u32 ti_mg_obj_vtable;
 extern u32 ti_mg_player_instance;
 extern u32 ti_mg_player_vtable;
 extern u32 D_00365c48;
-extern f32 D_0036e030[];
+extern f32 k_prize_mu_scatter_unit[];
 extern u8* ys_prize_po_table;
 extern u8 ys_areadata_cost_max;
 extern u8 ys_areadata_cost;

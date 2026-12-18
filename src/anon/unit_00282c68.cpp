@@ -406,7 +406,7 @@ extern s8* cm_tutorial_state asm("cm_tutorial_state");
 extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 camp_menu_lay asm("camp_menu_lay");
-extern char D_00374250[] asm("D_00374250");
+extern char str_d_slash_d_cm_tutorial[] asm("str_d_slash_d_cm_tutorial");
 extern Ent283 cm_tutorial_table[] asm("cm_tutorial_table");
 extern u16 D_00374318[] asm("D_00374318");
 // Camp menu tutorial screen: creates the page counter and title text sprites if needed,
@@ -423,7 +423,7 @@ void Tz__CmTutorial__CreateList(void) {
     }
     s8* s = cm_tutorial_state + 15;
     s += msgcopy_283(u_tail4_00192048_283(0xcbd8), s);
-    YS__MESSAGE__Sprintf(s, D_00374250, cm_tutorial_state[14] + 1, cm_tutorial_state[13]);
+    YS__MESSAGE__Sprintf(s, str_d_slash_d_cm_tutorial, cm_tutorial_state[14] + 1, cm_tutorial_state[13]);
     if (!u_call4_00139d78_283(cm_tutorial_work + 416)) {
         func_0028d980(cm_tutorial_work + 416, 30022, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 15, 16, -1, 0);
         getXY_283(cm_tutorial_work + 416);

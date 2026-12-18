@@ -33,7 +33,7 @@ typedef char check_TzSmHelpMsg_size[(sizeof(TzSmHelpMsg) == 12) ? 1 : -1];
 struct TzRec1d56c8 {
     u8 kind;                // 0x0, 3 = has a value to print
     u8 pad_1[3];
-    u32 value;              // 0x4, printed with D_00371958
+    u32 value;              // 0x4, printed with str_d_heft_score
 };
 
 // One 36-byte row of the table returned by heco_get_pos_table.

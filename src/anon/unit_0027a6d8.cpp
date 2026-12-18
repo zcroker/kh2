@@ -239,7 +239,7 @@ struct E27aaa0 { s8 a; s8 b; u8 pad[6]; };
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u8* cm_ability_work asm("cm_ability_work");
-extern u8 D_00373de0 asm("D_00373de0");
+extern u8 str_d_cm_ability asm("str_d_cm_ability");
 extern u16 D_00373e60[] asm("D_00373e60");
 // Refreshes the list of one party member's abilities on the camp menu Abilities page:
 // names, AP cost and on/off state, plus the scroll bar.
@@ -254,7 +254,7 @@ void Tz__CmAbility__UpdateIndiAbilityList(void) {
     func_00138c10(o, func_00257140(0));
     ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(((CmItemEntry27*)cmability_get_item_entry(k))->msg_id);
     o = w + 2068;
-    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf(w + 0xb170, &D_00373de0, ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_5);
+    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf(w + 0xb170, &str_d_cm_ability, ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_5);
     cmability_split_type_index(func_002570a0(15), &a, &b);
     s32 f = Tz__CmAbility__Cur2AbiltyType();
     s32 m = func_002570a0(16);
@@ -511,7 +511,7 @@ extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern H1881* cm_ability_work asm("cm_ability_work");
-extern u8 D_00373de8[] asm("D_00373de8");
+extern u8 str_d_slash_d_cm_ability[] asm("str_d_slash_d_cm_ability");
 u8* func_00257770(void) asm("func_00257770");
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32) asm("func_0028d980");
@@ -530,7 +530,7 @@ void Tz__CmAbility__CreateGauge(void) {
         s32 id = tz_menu_priority;
         func_0028d980(w, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 272, 273, -1, 0);
         H1881* h = cm_ability_work;
-        s32 a2 = h->h4; s32 a3 = h->h2; ((DkSpriteMessage*)w)->text = YS__MESSAGE__Sprintf(h->body, D_00373de8, a2, a3);
+        s32 a2 = h->h4; s32 a3 = h->h2; ((DkSpriteMessage*)w)->text = YS__MESSAGE__Sprintf(h->body, str_d_slash_d_cm_ability, a2, a3);
         ((DkSpriteMessage*)w)->align_type = 1;
         u8* w2 = base + 0xb504;
         func_0028d8c0(w2, id + 1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 269, -1, 100);
@@ -561,7 +561,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_002fd178(s32) asm("func_002fd178");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u8* cm_ability_work asm("cm_ability_work");
-extern u32 D_00373de8 asm("D_00373de8");
+extern u32 str_d_slash_d_cm_ability asm("str_d_slash_d_cm_ability");
 extern s32 D_00373df4 asm("D_00373df4");
 extern s32 D_00373df8 asm("D_00373df8");
 // Updates the ability point (AP) gauge on the camp menu Abilities page for the selected
@@ -582,7 +582,7 @@ void Tz__CmAbility__UpdateGauge(s32 arg0) {
     s32 cur = ((Tz::CmAbilityData*)cm_ability_work)->cur;
     s32 max = ((Tz::CmAbilityData*)cm_ability_work)->max;
     f32 fmax = max;
-    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf((u8*)((Tz::CmAbilityData*)cm_ability_work)->msg, &D_00373de8, cur, max);
+    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf((u8*)((Tz::CmAbilityData*)cm_ability_work)->msg, &str_d_slash_d_cm_ability, cur, max);
     f32 r1 = (f32)cur / fmax;
     if (1.0f < r1) r1 = 1.0f;
     cmability_split_type_index(func_002570a0(15), &la, &lb);

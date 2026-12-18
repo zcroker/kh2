@@ -119,7 +119,7 @@ extern void* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern s16 D_00373e18[] asm("D_00373e18");
 extern s16 D_00373e20[] asm("D_00373e20");
 extern u16 D_00373e28[] asm("D_00373e28");
-extern u8 D_00373de0[] asm("D_00373de0");
+extern u8 str_d_cm_ability[] asm("str_d_cm_ability");
 extern s32 D_00373dfc asm("D_00373dfc");
 extern s32 D_00373e00 asm("D_00373e00");
 // Refreshes the visible rows of the ability list: names, AP costs, on/off
@@ -191,7 +191,7 @@ void Tz__CmAbility__UpdateSelList(void) {
             if (cm_ability_work->e[k + 1].b1) {
                 o = p;
                 func_00138c10(o, 251);
-                ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf(base + i * 4 + 0xb170, D_00373de0, cm_ability_work->e[k + 1].b1);
+                ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf(base + i * 4 + 0xb170, str_d_cm_ability, cm_ability_work->e[k + 1].b1);
             }
         }
         if (cm_ability_work->e[k + 1].b2 >= 0) {

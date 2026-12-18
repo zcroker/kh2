@@ -699,7 +699,7 @@ u32 func_00253b30(u32 buf, u32 fileArg) {
     u32 fileId = fileArg;
 
     if (strcmp(D_0035eed4) == 0) {  // strcmp
-        sprintf(savedBuf, &D_00372858, region_data_language, fileId);
+        sprintf(savedBuf, &str_file_s_s, region_data_language, fileId);
         return savedBuf;
     }
 

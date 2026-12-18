@@ -56,7 +56,7 @@ extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_layout asm("jiminy_layout");
-extern u32 D_00374b90 asm("D_00374b90");
+extern u32 str_d_slash_d_jm_treasure asm("str_d_slash_d_jm_treasure");
 // Builds the Journal treasure list for the current world: one row per treasure
 // with its name and found/not-found state.
 /*TARGET 002a3ba8*/
@@ -143,7 +143,7 @@ void Tz__JmTreasure__CreateList(void)
         ((Obj*)o)->x1b0 = 1;
         ((Obj*)o)->x198 = jm_treasure_list + 0x981c;
         memset(jm_treasure_list + 0x981c, 0, 16);
-        YS__MESSAGE__Sprintf(jm_treasure_list + 0x981c, &D_00374b90, jm_treasure_work->field_107c, jm_treasure_work->field_1078);
+        YS__MESSAGE__Sprintf(jm_treasure_list + 0x981c, &str_d_slash_d_jm_treasure, jm_treasure_work->field_107c, jm_treasure_work->field_1078);
     }
     for (i = 0; i < 9; i++) {
         s32 o2 = i * 0xcc0;

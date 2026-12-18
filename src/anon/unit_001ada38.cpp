@@ -1428,7 +1428,7 @@ struct W8008Ent { u8 pad[8]; s32 f8; };
 struct W8008Arg { s32 type; void* f4; };
 struct W8008CD { u8 pad[7]; u8 num; };
 static inline bool w8008_ok(W8008Ent* e) { return e && e->f8; }
-extern char D_0036d8b0[] asm("D_0036d8b0");
+extern char str_03d0[] asm("str_03d0");
 W8008CD* w8008_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 w8008_sprintf(char*, const char*, u32) asm("_Z7sprintfjjjj");
 W8008Ent* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
@@ -1448,7 +1448,7 @@ s32 YS__GAMEOVER__get_motion(W8008Arg* a, u32 id)
     W8008Ent* e = bar_find_nth(a->f4, -1, k);
     if (!w8008_ok(e)) return 0;
     char buf[16];
-    const char* fmt = D_0036d8b0;
+    const char* fmt = str_03d0;
     u8 num = cd->num;
     s32 h = e->f8;
     w8008_sprintf(buf, fmt, num);
@@ -2009,7 +2009,7 @@ u32 unit_001ada38__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n001b0428
 
 // ---- .rodata 0x36d8b0-0x36d960: formats and voice folder names (0x350e04 table)
-extern const char R_0036d8b0[8] asm("D_0036d8b0") = "%03d0";
+extern const char R_0036d8b0[8] asm("str_03d0") = "%03d0";
 extern const char R_0036d8b8[8] asm("str_act_reraise") = "reraise";
 extern const char R_0036d8c0[8] asm("str_voice_folder_sora") = "sora";
 extern const char R_0036d8c8[8] asm("str_voice_folder_donald") = "donald";

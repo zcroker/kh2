@@ -41,7 +41,7 @@ extern char* D_00350a28 asm("D_00350a28");
 extern s32 region_data_language asm("region_data_language");
 extern s8 D_0036d740[8] asm("D_0036d740");
 extern s8 D_0036d748[8] asm("D_0036d748");
-extern s8 D_0036d750[8] asm("D_0036d750");
+extern s8 str_tag_icon[8] asm("str_tag_icon");
 void YS__FONT__InitTexture(void) asm("YS__FONT__InitTexture");
 void sprintf(char*, const char*, ...) asm("sprintf");
 void* YS__DATABUFF__ReadBar(void*) asm("YS__DATABUFF__ReadBar");
@@ -68,7 +68,7 @@ void YS__FONT__Init(void)
     v = bar_find_named(h, 2, TAG(D_0036d748), 0)->data;
     e[4].d1c = v;
     e[3].d1c = v;
-    D_01c6cec4 = bar_find_named(h, 2, TAG(D_0036d750), 0)->data;
+    D_01c6cec4 = bar_find_named(h, 2, TAG(str_tag_icon), 0)->data;
     ys_font_sequence = bar_find_nth(h, 25, 0)->data;
     if (func_00105c30() == 1 || func_00105c30() == 8) f = 1;
     if ((u8)f == 0) {

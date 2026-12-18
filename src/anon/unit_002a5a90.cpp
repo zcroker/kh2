@@ -871,8 +871,8 @@ extern s32 D_00374bf0 asm("D_00374bf0");
 extern s32 D_00374bf4 asm("D_00374bf4");
 extern u16 D_00374bf8[] asm("D_00374bf8");
 extern u16 D_00374c00[] asm("D_00374c00");
-extern char D_00374be0[] asm("D_00374be0");
-extern char D_00374be8[] asm("D_00374be8");
+extern char str_d_jm_synthe[] asm("str_d_jm_synthe");
+extern char str_d_slash_d_jm_synthe[] asm("str_d_slash_d_jm_synthe");
 
 static inline u8*& Tb() { return D_0035f5f4; }
 // Builds the Journal synthesis list: one row per recipe or material the player
@@ -928,7 +928,7 @@ void Tz__JmSynthe__CreateList(void)
                 if (i == 0) {
                     p = D_0035f5f4 + row * 32 + 0xda0;
                     ((DkSpriteMessage*)o)->text = (u32)p;
-                    YS__MESSAGE__Sprintf(p + func_00192c40(YS__MESSAGE__Get(D_00374bf8[0]), p), D_00374be0, sv[576] + 1);
+                    YS__MESSAGE__Sprintf(p + func_00192c40(YS__MESSAGE__Get(D_00374bf8[0]), p), str_d_jm_synthe, sv[576] + 1);
                 } else {
                     ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(D_00374bf8[i]);
                 }
@@ -958,8 +958,8 @@ void Tz__JmSynthe__CreateList(void)
                         v = c3;
                         m = D_0035f5fd;
                     }
-                    if (full) fmtv_00192cc0(p, D_00374be8, v, m);
-                    else YS__MESSAGE__Sprintf(p, D_00374be0, v, m);
+                    if (full) fmtv_00192cc0(p, str_d_slash_d_jm_synthe, v, m);
+                    else YS__MESSAGE__Sprintf(p, str_d_jm_synthe, v, m);
                 }
             } else if (full) {
                 ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(0x36f8);

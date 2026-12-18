@@ -1035,6 +1035,7 @@ sce_gs_gparam	00363c40	sure: sceGsGetGParam returns &D_00363c40 (libgraph)
 sce_gs_vif1_init_qwords	00363c50	libgraph_002f1e18.c: "the VIF1 init quadwords (0x363c50)"; sceGsResetPath "sends the two init quadwords to the VIF1 FIFO" from X[0] / X[4] (next to sce_gs_gparam)
 dma_channel_table	00363c90	libdma.c header: "its globals (channel table 0x363c90, ..."; sceDmaGetChan returns D_00363c90[a]
 dbc_initialized	00363d10	sceDbcInit returns early if X == 1 and sets it to 1 at the end; sceDbcEnd checks it
+str_psiilibpad2_3020	00363d18	retail ELF / source: Sony libpad2 version string, defined in sdk/libpad2.c = "PsIIlibpad2 3020"
 pad2_initialized	00363d28	libpad2: the socket-table reset sets X = 1; scePad2End sets X = 0
 pad2_state_names	00363d38	contents { "NOLINK", "STABLE", "EXECCMD", "ERROR" }; scePad2StateIntToStr copies X[state]
 cdvd_debug_level	00363d90	libcdvd: every scePrintf ("Libcdvd bind err CdSearchFile", "ee call cmd search") is guarded by X > 0
@@ -1064,6 +1065,7 @@ cdvd_scmd_rpc_client	00365900	libcdvd: sceSifBindRpc(&X, 0x80000593) (S-command 
 mc_cur_cmd	00365948	libmc: each sceMc* call stores its command number (20, 2, 11, 3...); sceMcSync returns it in *cmd and clears it
 mc_sema_regs	0036594c	sceMcInit creates it with SemaParam option string "sceMc_sema_regs"; sceMcEnd deletes it
 mc_sema_timer	00365950	sceMcInit creates it with option "sceMc_sema_timer"; mc_rpc_end_callback signals it
+str_libkernl_ver_3000	003660c4	retail ELF / source: the "3000" tail of the retail Sony string "PsIIlibkernl3000"; filestub / eeloadfile memcmp(p, X, 4) version check
 deci2_tty_opened	003660c8	glue_write / glue_read call deci2_tty_open when X == 0 and set X = 1
 thread_top_id	003660d0	InitThread: X = CreateThread(top thread); StartThread(X, thread_top_arg)
 kprintf_deci2_len	003660d4	kprintf_deci2_putc: current length of kprintf_deci2_buf; flushes with kputs when X >= 126 or on newline
@@ -1089,16 +1091,21 @@ std_exception_vtable	00367910	sure: vtable rule (notes/data_names.md): retail wo
 menu_pause_menu_ids	00369d98	common/unit_001031b0.cpp MENU__isPauseMenu(id): for (i; X[i] >= 0) if (id == X[i]) is_pause = 1
 str_ovl_shop_x	00369f50	retail ELF string 'ovl_shop.x' at the label (string start); used as the string in batch_w66
 world_name_table	00369ff8	world.cpp WORLD__GetName(world_id): return X[world_id]
+k_friend_normal_exec_pmf	0036a440	retail ELF / source: kn__Friend__Friend_2: p->pair = X; retail words {0x1112a8 kn__Friend__normal_exec, 0} (member function pointer)
+k_friend_stitch_exec_pmf	0036a448	retail ELF / source: unit_0010b978: p->pair = X; retail words {0x115848 kn__Friend__stitch_exec, 0} (member function pointer)
 str_faint	0036a698	string "faint" in retail ELF; guest-ally event hook starts action D_0036a698 for message 0x2dc-0x2dd
+k_stitch_lick_pmf	0036a760	retail ELF / source: unit_00114a90: kn__FriendPersonality__proc2Action(o->who, X); retail words {0x118998 kn__Stitch__lick, 0}
 kn_model_display_flag_mask	0036a938	unit_0011c128.cpp kn__Model__pushDisplayFlag: m = X (u64); *q = (*q & m) << 4 for each packed nibble word
 str_bgm_music118_vsb	0036ac80	retail ELF string "bgm/music118.vsb"; dk__BGM__transferWaveFile YS_FILE_GetSize(X) / YS__FILE__ReadBack(X, buf)
 str_field2d_zz0command_fmt	0036acb0	retail ELF string "field2d/%s/zz0command.2dd" (extern char array, field 2D command file format)
 str_field2d_command_fmt	0036acd0	retail ELF string "field2d/%s/%s%1dcommand.2dd"
 str_map_path_fmt	0036afb8	retail ELF string 'map/%s/%s.map' at the label (string start); used as the string in tiny_auto80_solver
+str_09d	0036b228	retail ELF / source: unit_0014ecb8 func_00150260: sprintf(buf, X, a1)
 dk_levelup_summon_fmt	0036b248	unit_0014ecb8.cpp dk__LEVEL_UP_SUMMON__draw: YS__MESSAGE__Sprintf(name, X, summon_pic); defined const char "%2d"
 dk_exp_seq_number_fmt	0036b3c0	unit_0015b100.cpp dk__Exp__getSeqNumber: sprintf(buf, X, v), then one sequence per digit; retail string "%d"
 str_cdrom0_root	0036b600	retail ELF string "cdrom0:\\"
 ys_pad_button_map_tables	0036b628	unit_00167358.cpp: "Button-mapping tables (.rodata 0x36b628): {required buttons, result bits} pairs, zero-terminated"
+str_tag_face	0036c1f0	retail ELF / source: 4-char bar tag: bar_find_named(dict->h, 24, W2382Tag(X), 0) in unit_00169f98
 str_obj_mdlx_fmt	0036c440	retail ELF string "obj/%s.mdlx"
 str_obj_a_ext_fmt	0036c450	retail ELF string 'obj/%s.a.%s' at the label (string start); used as the string in unit_0016e8f8
 str_obj_path_fmt	0036c460	retail ELF string 'obj/%s' at the label (string start); used as the string in unit_0016e8f8
@@ -1160,6 +1167,8 @@ recom_lockon_types	0036d3b8	unit_0019ba60.cpp recom_set_id: p->res = lockon_pool
 ys_rc_auto_summon_commands	0036d400	unit_0019ba60.cpp: YS__RC_SEARCHER__check_auto_summon passes this 4-entry u16 reaction-command table (type 4) to YS__RC_SEARCHER__check_auto
 ys_item_form_to_item	0036d458	unit_001a2a50.cpp: YS::ITEM::FormToItem returns X[a0]; header "two form/item u16 tables in .rodata (0x36d458)"; sibling of ys_item_magic_to_item
 ys_item_magic_to_item	0036d468	sure: YS::ITEM::MagicToItem returns D_0036d468[a0]
+k_prize_get_range	0036d4a8	YS__PRIZE_CA___OVR_check_get: YS__PRIZEEFFECT__can_get(target, p, X, 0.0f); defined in prize unit_001a4db0 as const f32 = 120.0f
+str_tag_icon	0036d750	retail ELF / source: 4-char bar tag: bar_find_named(h, 2, TAG(X), 0) in YS font init (unit_001aaa08)
 str_kh2_idx_path	0036d7e0	retail ELF string '\\KH2.IDX;1' at the label (string start); used as the string in unit_001ada38
 str_kh2_img_path	0036d7f0	retail ELF string '\\KH2.IMG;1' at the label (string start); used as the string in unit_001ada38
 str_ovl_idx_path	0036d800	retail ELF string '\\OVL.IDX;1' at the label (string start); used as the string in unit_001ada38
@@ -1171,6 +1180,7 @@ str_ext_pss	0036d848	retail ELF string 'pss' at the label (string start, precedi
 ys_stream_ext_table	0036d850	unit_001ada38.cpp filename_is_stream: compare the extension with X.a[0..1]; retail pointers to "vas" and "pss"
 str_12soundinfo_bar	0036d860	retail ELF string '12soundinfo.bar' at the label (string start); used as the string in unit_001ada38
 str_obj_gameover_mset	0036d870	retail ELF string 'obj/GAMEOVER.mset' at the label (string start); used as the string in unit_001ada38
+str_03d0	0036d8b0	retail ELF / source: YS__GAMEOVER__get_motion: fmt = X (defined R_0036d8b0 = "%03d0")
 str_act_reraise	0036d8b8	retail ELF string 'reraise' at the label (string start, preceding byte 0x00); passed to W1578_YS_ACT_push as the action name (unit_001ada38)
 str_voice_folder_sora	0036d8c0	retail ELF string 'sora' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
 str_voice_folder_donald	0036d8c8	retail ELF string 'donald' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
@@ -1203,8 +1213,14 @@ ys_command_menu_kind_masks	0036dc48	unit_001bc568.cpp: ".rodata 0x36dc48: comman
 ys_field_command_alt_ids	0036dc88	unit_001bc568.cpp: ".rodata 0x36dc88: alternate command ids, read by 0x1bed48" (YS__FIELD_COMMAND__make_shortcut)
 ys_prizebox_model_scales	0036dcf8	unit_001bc568.cpp: ".rodata 0x36dcf8: (model id, scale) table, read by 0x1bf620" (YS__PRIZEBOX__Appear)
 ys_ability_level_ids	0036dde8	unit_001c2b58.cpp YS__ABILITY__set_level: id = X[i][j] (5 x 5 ability ids); level[i] = j + 1 for the highest id whose bit is set
+k_prize_mu_kind_slot	0036dfe0	retail ELF / source: YS__PRIZE_MU__AppearTable: prize_appear_scattered(inst, k_prize_mu_desc[X[i]], a) for the 9 prize kinds (u8 {2,1,0,2,1,2,1,2,1})
+k_prize_mu_scatter_weight	0036dff0	retail ELF / source: YS__PRIZE_MU__Scatter: n = x * X[i] / k_prize_mu_scatter_unit[i] (retail floats 0.9 0.9 1.0)
+k_prize_mu_desc	0036e000	retail ELF / source: YS__PRIZE_MU__AppearTable / Scatter: 16-byte prize descriptors passed to prize_appear_scattered
+k_prize_mu_scatter_unit	0036e030	retail ELF / source: YS__PRIZE_MU__Scatter: x -= X[i] * n, value per prize (retail floats 2.0 0.5 0.1)
 str_appear_area_start	0036e068	retail ELF string 'appear_area_start' at the label (string start); used as the string in batch_wcx
 str_leave	0036e080	string "leave" in retail ELF (single user)
+k_prize_kind7_kind_slot	0036e0f8	retail ELF / source: prize_drop_by_counts: prize_appear_scattered(ys_prize_kind7_instance, k_prize_kind7_desc[X[i]], a0) for 9 kinds
+k_prize_kind7_desc	0036e108	retail ELF / source: prize_drop_by_counts: 16-byte prize descriptors passed to prize_appear_scattered
 ys_prize_po_table	0036e180	unit_001ca8e0.cpp YS__PRIZE_PO__table_field4: 16-byte entries at X + a0*16, returns ->field_4
 ys_prize_effect_params	0036e228	YS::PRIZE_CA (unit_001cc048): extern f32[], comment "prize effect parameters ([1]: height above the ground)"
 str_tag_plyr	0036e2c0	retail ELF string "plyr" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
@@ -1224,6 +1240,7 @@ ys_he_colosseum_unlock104_ids	0036e628	unit_001d7458.cpp YS__HE_COLOSSEUM__check
 ys_battle_report_counters_ptr	0036e640	unit_001d7458.cpp: extern u32 D_0036e640 // pointer to the battle report counters (save_data + 0x3fc4); passed to counter_inc_cap99
 str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; printf'd by ryj_assert_fail_msg, pppLoopEnd
 str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978
+str_quoted_s_newline	0036e9b0	retail ELF / source: unit_001e0cb8: printf(X, d) (device_vprintf_va)
 str_assert_pmng_nonnull	0036e9c0	retail ELF string 'pMng != NULL' at the label (string start); used as the string in unit_001e0cb8
 str_part_mng_c	0036e9d0	sure: rodata "partMng.c": file name passed to the ryj assert helper in ppp part code
 str_assert_texnormal_start_le_texp	0036e9e0	retail ELF string 'TEXNORMAL_START <= (shTexpOld + shTexpDif)' at the label (string start); used as the string in unit_001e0cb8
@@ -1271,6 +1288,9 @@ str_assert_pdv_nonnull	0036efb8	retail ELF string 'pdv != NULL' at the label (st
 str_assert_mng_nonnull	0036efc8	retail ELF string 'mng != NULL' at the label (string start); used as the string in unit_001e8ac8
 str_xaplcloop	00370000	string "xApLcLoop" in retail ELF (single user)
 jtbl_drawShipoly	00370164	jump table: 5 words, all case labels inside drawShipoly (001f1978); used by lw/jr in batch_w3958
+str_no_support_poly_type_shipoly	003702e0	retail ELF / source: batch_w3853b_nsa: puts(X) on an unknown poly type
+str_no_support_poly_type_shipoly_bone	00370378	retail ELF / source: batch_w3857_nsa / unit_00203408: puts(X) in the shipoly bone draw (file str_ppp_ryj_draw_shipoly_bone_c)
+str_false_shipoly_bone	00370390	retail ELF / source: batch_w3857_nsa: ppp_assert_fail(X, str_ppp_ryj_draw_shipoly_bone_c, 448)
 str_ppp_ryj_draw_shipoly_bone_c	00370398	retail ELF string "ryjProg/pppRyjDrawShipolyBone.c"; file argument of ppp_assert_fail(cond, X, line)
 str_assert_pval_pvecsmp_nonnull	003703e0	retail ELF string 'NULL != pVal->pvecSmp' at the label (string start, preceding byte 0x00); assert expression passed to ppp_assert_fail in unit_00203408
 str_assert_psh_counter_le_8	003704d0	retail ELF string 'pSh->counter <= 8' at the label (string start, preceding byte 0x00); assert expression passed as the string in batch_w3683c_nsa
@@ -1297,6 +1317,7 @@ str_lm_event_905	00370d18	retail ELF string 'lm_event_905' at the label (string 
 sa_event_bgm_volume_table	00370d88	unit_00224780.cpp: sa::EVENT BGM commands pass D_00370d88[p[9]] to event_bgm_volume_store / bgm volume
 str_mg_lm_mu_2ld_fmt	00371138	retail ELF string 'file/%s/mg_lm_mu.2ld' at the label (string start); used as the string in tiny_auto80, tiny_auto80_solver
 str_zmovie_pss_fmt	00371150	retail ELF string 'zmovie/%s/%s.pss' at the label (string start); used as the string in batch_wcx2
+str_sec2	00371170	retail ELF / source: retail string 'sec2', extern char in batch_wcx2 next to the sa::EVENT secret movie check
 str_event_effect_dir	003711e8	retail ELF string 'event/effect/' at the label (string start); used as the string in batch_w39, unit_0022d358
 str_pax_ext	003711f8	retail ELF string '.pax' at the label (string start); used as the string in batch_w39, unit_0022d358
 str_voice_lang_fj	003712d0	retail ELF string "fj" at the label (next to "voice/%s/event/"); sa__EVENT__getVoiceLanguage returns &X when get_voice_language_flag()
@@ -1312,6 +1333,7 @@ str_anm_dir	00371370	retail ELF string 'anm/' at the label (string start); used 
 str_anb_ext	00371380	retail ELF string '.anb' at the label (string start); used as the string in unit_00232f08
 str_save_name_fm_wild_fmt	00371658	retail ELF string '%s%s-%s%sFM-*' at the label (string start); used as the string in unit_0023f5b8
 str_save_name_fm_sys_fmt	00371668	retail ELF string '%s%s-%s%sFM-SYS' at the label (string start); used as the string in unit_0023f5b8
+str_s_s_mcard_fname	00371678	retail ELF / source: Tz__MCard__GetFname: sprintf(buf, X, mcard_get_region_fname(), mcard_sys_dir_name)
 str_save_name_fm_num_fmt	00371680	retail ELF string '%s%s-%s%sFM-%02d' at the label (string start); used as the string in unit_0023f5b8
 str_mcard_root	00371698	retail ELF string "/" at the label; Tz__MCard__GetFullPathFname: strcpy(buf, X) then appends the file name
 str_mcard_wildcard	003716b8	retail ELF string "*" at the label; Tz__MCard__MakeFname(-4): strcpy(mcard_fname_buf, X)
@@ -1324,7 +1346,10 @@ menu_sound_common_se_sets	003717e8	unit_00242478.cpp Tz__MenuSound__SetCommonSE:
 submenu_lead_data_path_fmt	00371830	unit_00242478.cpp SubMenu::SetLeadData: sprintf(buf, &X, region_data_language, name); retail string "file/%s/%s"
 submenu_table	00371840	submenu_find_entry_by_id: loops X[i].id >= 0 and returns &X[i] when id matches (comment "12-byte entry of the sub-menu table")
 submenu_id_table	003718d0	unit_00242478.cpp submenu_find_index: "Index of v in an 11-entry table, or 11": u32 X[11]
+str_d_heft_score	00371958	retail ELF / source: Tz__HEFT__UpdateScore: sprintf of the score
 heft_sel_options	003719e8	unit_00242478.cpp Tz__HEFT__SetupSel: Tz__Select__SetItem(heft_sel, i, ..., X[i].icon, &X[i], X[i].name) for 2 entries; X[i].sel picks the default
+str_d_heco_score	00371ab8	retail ELF / source: Tz__HECO__UpdateScore: sprintf of the score
+str_space_d_heco_maker	00371ac0	retail ELF / source: Tz__HECO__UpdateMaker: sprintf of a number with a leading space
 heco_item_info_table0	00371ad8	unit_00242478.cpp heco_get_item_info(i): X + i * 6 when func_00246840() == 0
 heco_item_info_table1	00371af0	unit_00242478.cpp heco_get_item_info(i): X + i * 6 when func_00246840() != 0
 heco_pos_table0	00371b30	unit_00242478.cpp heco_get_pos_table: &X when func_00246840() == 0
@@ -1333,11 +1358,13 @@ heco_sel_options	00371c50	unit_00242478.cpp Tz__HECO__SetupSel: 2 x 36-byte entr
 heco_menu_flag_table0	00371ca8	unit_00242478.cpp w2406_menuFlag(k): X[k] when func_00246840() == 0
 heco_menu_flag_table1	00371cb0	unit_00242478.cpp w2406_menuFlag(k): X[k] when func_00246840() != 0
 mumi_sel_options	00371e00	unit_00247ff0.cpp Tz__MUMI__SetupSel: Tz__Select__SetItem(mumi_sel, i, ..., X[i].id, &X[i], X[i].name) for 2 entries; X[i].on picks the default
+str_d_trte_score	00371e98	retail ELF / source: Tz__TRTE__CreateScore: sprintf of the score
 trte_item_info_table	00371ea8	unit_00249ef0.cpp trte_get_item_info(n): return &X[n] (except n == 1 with Tz__TRTE__GetSeqInfo())
 trte_item_info_seq	00371eb8	unit_00249ef0.cpp trte_get_item_info(n): return X when n == 1 && Tz__TRTE__GetSeqInfo()
 trte_sel_options	00371f58	unit_00249ef0.cpp Tz__TRTE__SetupSel: Tz__Select__SetItem(trte_sel, i, ..., X[i].id, &X[i], X[i].sub) for 2 entries; X[i].on picks the default
 hbte_sel_options	003720a0	unit_0024ba58.cpp Tz__HBTE__SetupSel: Tz__Select__SetItem(hbte_sel, i, ..., X[i].h, &X[i], X[i].b) for 2 entries; X[i].c picks the default
 str_time_mmssff_fmt	00372140	retail ELF string '%02d\'%02d"%02d' at the label (string start); used as the string in batch_wcx2, unit_0024cda8
+str_d_ttpt_score	00372150	retail ELF / source: Tz__TTPT__UpdateScore: sprintf of the score
 ttpt_item_info_table0	00372160	unit_0024cda8.cpp ttpt_get_item_info(i): &X[i] when D_0035edf4 == 0 (else ttpt_item_info_table1)
 ttpt_item_info_table1	00372178	unit_0024cda8.cpp ttpt_get_item_info(i): &X[i] when D_0035edf4 != 0
 ttpt_pos_table0	003721b8	unit_0024cda8.cpp ttpt_get_pos_table: &X when D_0035edf4 == 0
@@ -1355,6 +1382,7 @@ cana_item_flag_table	00372600	unit_00250fb8.cpp cana_cur_item_flag_on: c = X[can
 campmenu_id_list	003726b8	unit_002530c8.cpp campmenu_id_in_table: "Returns 1 if menu id x is in the D_003726b8 list, else 0" (s16 list)
 camp_menu_pause_sound_list	003726c8	unit_002530c8 func_002535d0: "Returns the pause sound mode for camp menu a: 2 if the menu is in the X list"; s8 list ended by negative
 campmenu_entry_table	003726d0	unit_002530c8.cpp campmenu_find_entry: "Returns the last table entry with the given id (table ends at a negative id)": X[i].id
+str_file_s_s	00372858	retail ELF / source: unit_002530c8 func_00253b30: sprintf(savedBuf, X, region_data_language, fileId)
 str_menu_path_fmt	00372868	retail ELF string 'menu/%s/%s' at the label (string start, preceding byte 0x00); sprintf format with region_language and file id in unit_002530c8
 cm_top_font_color_seq_table	00372978	unit_00254020.cpp Tz::CmTop::GetFontColorSeqNum(index) returns ((s16*)&X)[index]
 cm_top_plate2_seq_table	003729f0	unit_00254020.cpp Tz::CmTop::GetTopPlate2SeqTbl(index) returns &X + index * 8
@@ -1367,6 +1395,9 @@ cm_comm_pad_icon_table	00372c30	unit_002588e8.cpp Tz__CmComm__GetPadIcon: for (i
 cm_sl_slot_items	00372ed8	unit_002588e8.cpp Tz__CmSLBase__SetupSlot: Tz__Select__SetItem(cm_sl_list_sel, i, 0, 0, cm_sl_layout, X[i].h18, &X[i], X[i].f8) for the 2 slots
 cm_save_help_msg_table	00372f40	unit_002588e8.cpp cmsave_update_help_mess: mode 0: func_00263a58(X[list sel], 1)
 cm_item_sora_only_table	00373270	unit_002632d0.cpp cmitem_id_in_list: k = *Tz__CmItem__isSoraOnly(); r = 1 if k is in X (list ends with a negative entry)
+str_d_cm_stat	00373370	retail ELF / source: Tz__CmStat__UpdateTopListNum: YS__MESSAGE__Sprintf(.., X, n) (defined = "%d")
+str_d_slash_d_cm_stat	00373378	retail ELF / source: Tz CmStat (unit_00265580): YS__MESSAGE__Sprintf(cm_stat_work + 0x584, X, hp, max_hp)
+str_d_percent_cm_stat	00373380	retail ELF / source: Tz CmStat (unit_00265580): YS__MESSAGE__Sprintf(cm_stat_work + 0x6C4, X, 100 - o[0x1A9])
 cm_equip_type_table	00373798	unit_00269a60.cpp Tz__CmEquip__isBaseLoop: v = X[func_00269508(func_002570a0(2))].c (sequence id per equip type, as cm_custom_type_table / cm_ability_type_table)
 cm_custom_message_ids	00373970	unit_002713c8.cpp cmcustom_copy_table_message(i, b): CopyMessage(b, YS__MESSAGE__Get(X[i]))
 cm_custom_type_table	00373a30	unit_00271e08.cpp Tz__CmCustom__FadeOutAll / SetLoopList / cmcustom_sel_anim_matches: X[Tz__CmCustom__CurPos2CustomType(...)].b / .c / .v (sequence ids per custom type)
@@ -1378,33 +1409,54 @@ jiminy_parent_seq_table0	00373d60	unit_002748a0.cpp Tz__Jiminy__SetParentSeqNum(
 jiminy_parent_seq_table1	00373d68	unit_002748a0.cpp Tz__Jiminy__SetParentSeqNum(mode != 0, idx): t = X; sequence t[idx] for jiminy_parent
 jiminy_scr_bar_seq_table	00373d88	unit_002748a0.cpp Tz_Jiminy_GetScrBarSeqTbl returns &X
 jiminy_font_color_seq_table	00373da0	unit_002748a0.cpp Tz_Jiminy_GetFontColorSeqNum(index) returns ((s16*)&X)[index]
+str_d_cm_ability	00373de0	retail ELF / source: Tz__CmAbility__UpdateIndiAbilityList: sprintf of a number
+str_d_slash_d_cm_ability	00373de8	retail ELF / source: Tz CmAbility (unit_0027a6d8): YS__MESSAGE__Sprintf(msg, X, cur, max)
 cm_ability_type_table	00373e30	unit_0027a6d8.cpp cmability_set_list_sequence / Tz__CmAbility__FadeOutAbilityList: X[Tz__CmAbility__Cur2AbiltyType()].seq / .b
 cm_config_option_values1	00373ef8	unit_0027d2e8.cpp cmconfig_get_option_table: returns &X when the option kind (cm_config_option_table[option].h0) == 1
 cm_config_option_values2	00373f00	unit_0027d2e8.cpp cmconfig_get_option_table: returns &X when the option kind == 2
 cm_config_option_values_default	00373f08	unit_0027d2e8.cpp cmconfig_get_option_table: returns &X for any other option kind
 cm_config_option_table	00373f10	unit_0027d2e8.cpp cmconfig_get_option_table / cmconfig_update_help_mess: 20-byte entries per config option, X[option*10 + value] help message
+str_d_simple_stat	00373fd8	retail ELF / source: Tz__SimpleStat__UpdateNum: sprintf of a stat number
+str_d_slash_d_simple_stat	00373fe0	retail ELF / source: Tz SimpleStat (unit_0027e920): YS__MESSAGE__Sprintf(simple_stat_work + .., X, hp, hpmax)
 simple_stat_table	00374050	comment "Tz::SimpleStat table at D_00374050 (6-byte entries, indexed by D_0035f24c)"; func_0028da70(simple_stat_sprite, X[simple_stat_index].v)
+str_02d_gumi_pause	003740c0	retail ELF / source: GumiPause::UpdateAdvice: YS__MESSAGE__Sprintf(s0, X, val)
 str_gumibattle_advice_imz_fmt	003740c8	retail ELF string 'gumibattle/advice/%s/advice_%03d.imz' at the label (string start); used as the string in tiny_wrappers_more80_reloc, unit_0027f2b0
 party_info_illegal_world_list	00374188	unit_0027f2b0.cpp Tz__PartyInfo__isIllegalWorld: "Is the current id in the -1-terminated table?": for (i; X[i] >= 0) if (X[i] == world byte)
 party_info_entry_ids	00374190	unit_0027f2b0.cpp PartyInfo::GetEntryId: "finds which of the 4 party slots matches the member and reads the id from table D_00374190": return X[i]
 item_info_type_mask_table	003741b0	unit_00281cf0.cpp Tz__ItemInfo__GetItemTypeMask: for (i; X[i].a >= 0) r |= 1 << X[i].b
+str_star_d_item_info	003741e8	retail ELF / source: Tz ItemInfo (unit_00282620): if (e->a != 1) YS__MESSAGE__Sprintf(row + 1540, X, e->a)
 item_info_msg_table	003741f0	unit_00282c68.cpp item_info_lookup_msg: "Looks up key in a -1 terminated (key, value) table; last match wins": X[i].key / X[i].val
+str_d_slash_d_cm_tutorial	00374250	retail ELF / source: unit_00282c68: YS__MESSAGE__Sprintf(s, X, cm_tutorial_state[14] + 1, cm_tutorial_state[13])
 cm_tutorial_lang_chars	00374268	retail ELF bytes "ros" at the label, followed by "%s_%c.bar"; cmtutorial_make_gra_name: sprintf(a0, str_bar_lang_fmt, name, X[gra_lang(...)])
 str_bar_lang_fmt	00374270	retail ELF string '%s_%c.bar' at the label (string start); used as the string in unit_00283eb8
 cm_tutorial_table	003742c8	Tz::CmTutorial: table of tutorial entries ended by id 0; GetDrawList filters X[i].type == type; Ctrl / CreateGra / next_page compare X[list[cur]].g and read X[...].idx for the text
+str_d_percent_ending	00374330	retail ELF / source: Tz__Ending__Setup: YS__MESSAGE__Sprintf(p, X, gumi treasure completion)
+str_d_ending	00374338	retail ELF / source: Tz__Ending__Setup: sprintf of a number
+str_space_d_ending	00374340	retail ELF / source: Tz__Ending__Setup: sprintf of a number with a leading space
 str_vagstream_end_piano_vas	00374348	retail ELF string 'vagstream/End_Piano.vas' at the label (string start); used as the string in auto80_199_queue_decls, unit_00284220
 tr_cy_2ld_filename_fmt	003743f8	retail ELF string "file/%s/tr_cy.2ld"
 mg2dtron_seq_table	00374410	unit_00286d28.cpp Tz__Mg2DTron__CreateSeq(a0, a1, a2): sequence X[a1][a2] for sprite slot a1
+k_light_cur_hermite_keys	00374448	Tz__LightCur__draw: f = hermite_key_interp(X, X + 4, t / dur); defined in unit_0028c878 as const u32[8] (retail floats 0 0 2.75 2.75 1 1 0 0)
 str_menu_question_mark	00374470	retail ELF string "?" at the label; Tz__MenuUtil__MakeQuestionStr_2: YS__MESSAGE__Sprintf(buf, X)
+str_d_percent_item_stat	00374498	retail ELF / source: Tz__ItemStat__Update / UpdateNewItem: YS__MESSAGE__Sprintf(buf, X, 100 - t)
+str_d_item_stat	003744a0	retail ELF / source: Tz__ItemStat__Update: YS__MESSAGE__Sprintf(.., X, n)
 str_itempic_item_imd_fmt	00374578	retail ELF string 'itempic/item-%03d.imd' at the label (string start); used as the string in unit_00292e60
 unit_load_config_table	00374590	unit_00292620.cpp Tz__UnitLoad__Init(idx): unit_load_cache_count = X[idx][0]; slot size = X[idx][1] << 11
 jm_report_help_msg_ids	00374770	unit_00295d28.cpp JmReport::DrawUpdate: a0 = X[GetIndex(GetData(jiminy_list_sel))]; DrawMessage(a0, 0)
+str_d_jm_dic	003749e8	retail ELF / source: Tz__JmDic__CreateCharaInfo: sprintf of a number
 jm_diagram_help_msg_mode6	00374b44	unit_002a1d38.cpp jmdiagram_draw_help_mess: a = X if func_00287bc0() == 6; func_00276c50(a, 0)
 jm_diagram_help_msg_default	00374b48	unit_002a1d38.cpp jmdiagram_draw_help_mess: a = X otherwise; func_00276c50(a, 0)
+str_d_slash_d_jm_treasure	00374b90	retail ELF / source: unit_002a40c8: YS__MESSAGE__Sprintf(jm_treasure_list + 0x981c, X, ...)
+str_d_jm_synthe	00374be0	retail ELF / source: Tz__JmSynthe__CreateList: sprintf of a number
+str_d_slash_d_jm_synthe	00374be8	retail ELF / source: Tz__JmSynthe__CreateList: fmtv_00192cc0(p, X, v, m)
 jm_puzzle_help_msg_table	00374c68	unit_002b0950.cpp Tz__JmPuzzle__UpdateHelpMess: for (i; X[i].a) if (cur == X[i].b) r = X[i].a; func_00276c50(r, 0) shows the help message
 jm_puzzle_image_help_msg_flagged	00374ca4	unit_002b0950.cpp jmpuzzle_get_image_help_msg: return X if image info flag 0x10000000
 jm_puzzle_image_help_msg_default	00374ca8	unit_002b0950.cpp jmpuzzle_get_image_help_msg: return X when neither 0x04000000 nor 0x10000000 is set
 jm_puzzle_grid_layout_table	00374cd0	unit_002b1db8.cpp Tz__JmPuzzle__UpdateGra: "Builds a grid of menu entries (rows x cols from the D_00374cd0 layout table)"; 4-byte rows by kind
+str_02d_cm_sl	00374cf0	retail ELF / source: Tz__CmSLBase__UpdateListMess: Print(ln->f0, X, idx + 1)
+str_space_2d	00374cf8	retail ELF / source: Tz__CmSLBase__UpdateListMess: Print(.., X, r->info.f19)
+str_8d_space	00374d00	retail ELF / source: Tz__CmSLBase__UpdateListMess: YS__MESSAGE__Sprintf(.., X, r->info.f14)
+str_3d_colon_02d	00374d08	retail ELF / source: Tz CmSL list (unit_002b3ac8): Print2(.., X, a, b) time field
 debug_frame_prefix_fmt	00374dd8	vsb_owner1025_O0.cpp: const char X[] = "\x1b[44m%06d:\x1b[0m" (shared .rodata string), printf(X, main_frame_counter) before debug messages
 str_se_se000_seb	00374f30	retail ELF string 'se/se000.seb' at the label (string start); used as the string in unit_002b9ab8
 str_se_se999_seb	00374f40	retail ELF string 'se/se999.seb' at the label (string start); used as the string in unit_002b9ab8
@@ -1463,9 +1515,13 @@ worldmap_gumi_course_name_msg_ids	003754f0	unit_002c10e0.cpp: "worldmap::Gumi::g
 worldmap_gumi_course_bg_ids	00375518	unit_002c10e0.cpp: "the per-course triples used by 0x2c1ae8 (0x375518)" (worldmap__Gumi___OVR_initialize: p->bg_ids = D_00375518[course-1])
 worldmap_total_info_base_num_table	00375540	unit_002c1e80.cpp: "worldmap::WM_TOTAL_INFO::getBaseNum table (0x375540), last object of the file's .rodata"
 str_minigame_bar_fmt	00375958	retail ELF string 'minigame/%s.bar' at the label (string start); used as the string in tiny_wrappers_more80_reloc
+str_po_06	003759b0	retail ELF / source: minigame data folder name, as str_po_07: MiniGame_make_data_path(p, path, X) in unit_002cf260 (defined = "po_06")
 ti_mg_oarashi_prize_score_table	00375a40	unit_002d2498.cpp Ti__MGOarashi__on_get_prize(x, m, i): t = X; func_001d86a0(t.w[i] * m, 0)
 str_po_07	00375b68	retail ELF string "po_07" at the label; unit_002d6f70.cpp Ti__MGHachimitsu ctor: mg_make_data_path(p, buf, X)
+str_po_08	00375d48	retail ELF / source: minigame data folder name, as str_po_07: func_002ceae8(self, buf, X) in unit_002da040
 ti_mg_jump_prize_score_table	00375dc8	unit_002da040.cpp Ti__MGJump__on_get_prize(p, mul, idx): t = X; if play_mode == 2 mission_add_count(t.v[idx] * mul, 0)
+str_al_14	00375eb8	retail ELF / source: minigame data folder name, as str_po_07: Ti__MG_ALEscape__init (unit_002de3c8)
+str_eh_22	00375f18	retail ELF / source: minigame data folder name, as str_po_07 (unit_002e1908, batch_wcx2)
 str_ovl_movie_x	00376210	retail ELF string 'ovl_movie.x' at the label (string start); used as the string in tiny_auto80_solver
 str_rom0_romver	003762c8	retail ELF string 'rom0:ROMVER' at the label (string start); used as the string in batch_w3932, sdk_w1259
 str_cdcbfunc_debug_fmt	00376b48	retail ELF string 'sceCdCbfunc= %d sceCdCbfunc_num= %d\n' at the label (string start); used as the string in libcdvd_002f6698
@@ -1488,6 +1544,7 @@ str_tlb_spad_kernel_fmt	00378418	retail ELF string '# TLB spad=0 kernel=1:%d def
 str_tlb_overflow_1	00378450	retail ELF string '# TLB over flow (1)' at the label (string start, preceding byte 0x00); printf format in sdk_asm_00311530 (libkernl TLB setup)
 str_tlb_overflow_2	00378468	retail ELF string '# TLB over flow (2)' at the label (string start, preceding byte 0x00); printf format in sdk_asm_00311530 (libkernl TLB setup)
 str_tlb_overflow_3	00378480	retail ELF string '# TLB over flow (3)' at the label (string start, preceding byte 0x00); printf format in sdk_asm_00311530 (libkernl TLB setup)
+k_fpbit_thenan_df	00378498	retail ELF / source: libgcc fp-bit.h: asm("__thenan_df = X"), the NaN constant of the double soft-float routines
 clz_tab	003784b0	libgcc udivmoddi4.h: count_leading_zeros reads X[__xr >> __a] (declared as __clz_tab)
 ssl_esc_red	00378ac8	unit_002b6678 comment: the short string "\x1b[41m" (D_00378ac8), printf'd before SSL error messages
 ssl_esc_reset	00378ad0	unit_002b6678 comment: the short string "\x1b[0m" (D_00378ad0), printf'd after SSL error messages

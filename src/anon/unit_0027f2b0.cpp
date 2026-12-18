@@ -735,7 +735,7 @@ void Tz__GumiPause__GetAdviceInfo(void) {
 namespace Tz { // method 002800d0
 extern u32 gumi_pause_advice_work asm("gumi_pause_advice_work");
 extern u32 gumi_pause_work asm("gumi_pause_work");
-extern u32 D_003740c0 asm("D_003740c0");
+extern u32 str_02d_gumi_pause asm("str_02d_gumi_pause");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 func_00192c40(u32, u32) asm("func_00192c40");
 void YS__MESSAGE__Sprintf(u32, u32, s32) asm("YS__MESSAGE__Sprintf");
@@ -752,7 +752,7 @@ void GumiPause::UpdateAdvice() {
     u8* p = (u8*)gumi_pause_work;
     s8 o = ((GpWork*)p)->sel;
     s32 val = (s32)((GpWork*)p)->keys[o];
-    YS__MESSAGE__Sprintf(s0, (u32)&D_003740c0, val);
+    YS__MESSAGE__Sprintf(s0, (u32)&str_02d_gumi_pause, val);
 
     p = (u8*)gumi_pause_work;
     p[6] = p[5];

@@ -61,8 +61,8 @@ struct Pl10b978 {
     u8 pad3[3280 - 3176]; s32 f3280; u32 f3284[7]; u8 pad4[3324 - 3312]; u32 f3324;
 };
 extern u8 kn_friend_vtable[] asm("kn_friend_vtable");
-extern const Pair10b978 D_0036a440 asm("D_0036a440");
-extern const Pair10b978 D_0036a448 asm("D_0036a448");
+extern const Pair10b978 k_friend_normal_exec_pmf asm("k_friend_normal_exec_pmf");
+extern const Pair10b978 k_friend_stitch_exec_pmf asm("k_friend_stitch_exec_pmf");
 extern const Pair10b978 D_0036a450 asm("D_0036a450");
 void YS__FRIEND__ctor_base__10b978(Pl10b978*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10b978(void*) asm("func_00190128");
@@ -95,8 +95,8 @@ void kn__Friend__Friend_2(Pl10b978* p)
     p->vt = (u32)kn_friend_vtable;
     CtorM10b978(p->m3120);
     p->f2896 = 0;
-    p->pair.a = D_0036a440.a;
-    p->pair.b = D_0036a440.b;
+    p->pair.a = k_friend_normal_exec_pmf.a;
+    p->pair.b = k_friend_normal_exec_pmf.b;
     p->flags = 0x10000000;
     p->f3280 = -1;
     p->f2900 = 0;
@@ -142,8 +142,8 @@ void kn__Friend__Friend_2(Pl10b978* p)
         void* c = func_001050d8__10b978(1936);
         kn__Stitch__Stitch__10b978(c, p, Tab10b978(p->kind));
         p->ctl = c;
-        p->pair.a = D_0036a448.a;
-        p->pair.b = D_0036a448.b;
+        p->pair.a = k_friend_stitch_exec_pmf.a;
+        p->pair.b = k_friend_stitch_exec_pmf.b;
         p->flags |= 2;
         break;
     }
@@ -197,8 +197,8 @@ struct Pl10c078 {
     u8 pad3[3280 - 3176]; s32 f3280; u32 f3284[7]; u8 pad4[3324 - 3312]; u32 f3324;
 };
 extern u8 kn_friend_vtable[] asm("kn_friend_vtable");
-extern const Pair10c078 D_0036a440_x11763 asm("D_0036a440");
-extern const Pair10c078 D_0036a448_x11764 asm("D_0036a448");
+extern const Pair10c078 D_0036a440_x11763 asm("k_friend_normal_exec_pmf");
+extern const Pair10c078 D_0036a448_x11764 asm("k_friend_stitch_exec_pmf");
 extern const Pair10c078 D_0036a450_x11765 asm("D_0036a450");
 void YS__FRIEND__ctor_base__10c078(Pl10c078*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10c078(void*) asm("func_00190128");

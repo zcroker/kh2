@@ -1265,7 +1265,7 @@ void func_00150260(u32 a0, u32 a1, s32 a2, u32 a3) {
     s32 s2 = a2;
     u32 s0 = a3;
 
-    sprintf((u32)buf, (u32)D_0036b228, a1);
+    sprintf((u32)buf, (u32)str_09d, a1);
 
     if (s2 > 0) {
         s32 n = s2;
@@ -1516,7 +1516,7 @@ void dk__INFORMATION_WINDOW__create(O1507b8 *o, s32 v)
 
 // .rodata 0x36b224-0x36b230: gas pad + a format string that the code reads as extern D_
 extern "C" const u32 D_0036b224 = 0;
-extern const char R_0036b228[8] asm("D_0036b228") __attribute__((aligned(4))) = "%09d";
+extern const char R_0036b228[8] asm("str_09d") __attribute__((aligned(4))) = "%09d";
 
 // 001508a0 (was src/anon/batch_wcx.cpp)
 namespace n001508a0 {

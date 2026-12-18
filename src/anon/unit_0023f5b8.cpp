@@ -876,7 +876,7 @@ u32 mcard_get_region_fname(void) asm("mcard_get_region_fname");
 void sprintf(char*, const char*, ...) asm("sprintf");
 extern char str_save_name_fm_wild_fmt[] asm("str_save_name_fm_wild_fmt");
 extern char str_save_name_fm_sys_fmt[] asm("str_save_name_fm_sys_fmt");
-extern char D_00371678[] asm("D_00371678");
+extern char str_s_s_mcard_fname[] asm("str_s_s_mcard_fname");
 extern char str_save_name_fm_num_fmt[] asm("str_save_name_fm_num_fmt");
 extern u32 mcard_sys_dir_name asm("mcard_sys_dir_name");
 /*TARGET 00240118*/
@@ -891,7 +891,7 @@ void Tz__MCard__GetFname(char* buf, s32 a, s32 mode)
     } else if (mode == 1) {
         sprintf(buf, str_save_name_fm_sys_fmt, mcard_get_region_fname(), v->a, v->b, v->c);
     } else if (mode == 2) {
-        sprintf(buf, D_00371678, mcard_get_region_fname(), mcard_sys_dir_name);
+        sprintf(buf, str_s_s_mcard_fname, mcard_get_region_fname(), mcard_sys_dir_name);
     } else {
         sprintf(buf, str_save_name_fm_num_fmt, mcard_get_region_fname(), v->a, v->b, v->c, a);
     }

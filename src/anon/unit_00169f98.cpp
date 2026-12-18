@@ -1879,16 +1879,16 @@ namespace n0016c060 {
 // ---- 0016c060
 struct W2382Res { u32 f0; u32 f4; u32 data; };
 struct W2382Dict { u8 pad[0x10]; void* h; };
-extern s8 D_0036c1f0[8] asm("D_0036c1f0");
+extern s8 str_tag_face[8] asm("str_tag_face");
 // Four-character tag read from a byte string (little endian).
 static inline u32 W2382Tag(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 W2382Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
 /*TARGET 0016c060*/
-// Reads entries 24 and 25 (tagged by the name at D_0036c1f0) from the dictionary at o+0x7a0.
+// Reads entries 24 and 25 (tagged by the name at str_tag_face) from the dictionary at o+0x7a0.
 // Returns 1 when both are present and non-zero. The handle goes through a pointer local so its
 // null test gets the pointer branch heuristic (that sets the original's s-register order).
 s32 YS__OBJ__get_face(u8* o, u32* first, u32* second) asm("YS__OBJ__get_face");
-// Reads entries 24 and 25 (tagged by the name at D_0036c1f0) from the dictionary at o+0x7a0.
+// Reads entries 24 and 25 (tagged by the name at str_tag_face) from the dictionary at o+0x7a0.
 // Returns 1 when both are present and non-zero. The handle goes through a pointer local so its
 // null test gets the pointer branch heuristic (that sets the original's s-register order).
 s32 YS__OBJ__get_face(u8* o, u32* first, u32* second)
@@ -1899,9 +1899,9 @@ s32 YS__OBJ__get_face(u8* o, u32* first, u32* second)
     *first = 0;
     *second = 0;
     void* h = dict->h;
-    if (h && (r = bar_find_named(dict->h, 24, W2382Tag(D_0036c1f0), 0)) && (d = r->data)) {
+    if (h && (r = bar_find_named(dict->h, 24, W2382Tag(str_tag_face), 0)) && (d = r->data)) {
         *first = d;
-        if ((r = bar_find_named(dict->h, 25, W2382Tag(D_0036c1f0), 0)) && (d = r->data)) {
+        if ((r = bar_find_named(dict->h, 25, W2382Tag(str_tag_face), 0)) && (d = r->data)) {
             *second = d;
             return 1;
         }
@@ -1912,7 +1912,7 @@ s32 YS__OBJ__get_face(u8* o, u32* first, u32* second)
 
 // .rodata in place (between 0x16c060's and 0x16c168's constants): pad word + the "face" tag that 0x16c060 reads
 extern const u32 R_0036c1ec[1] asm("D_0036c1ec") __attribute__((aligned(4))) = { 0x0 };
-extern const u32 R_0036c1f0[2] asm("D_0036c1f0") __attribute__((aligned(4))) = { 0x65636166, 0x0 };
+extern const u32 R_0036c1f0[2] asm("str_tag_face") __attribute__((aligned(4))) = { 0x65636166, 0x0 };
 
 // 0016c168 (was src/anon/batch_wcx2.cpp)
 namespace n0016c168 {

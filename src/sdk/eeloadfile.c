@@ -45,7 +45,7 @@ int loadfile_bind(void)
 
 /* 0030de70 loadfile_check_version (was src/sdk/sdk_w1057.c) */
 extern int memcmp_0de70(void *, void *, int) asm("memcmp");
-extern char D_003660c4_0de70[] asm("D_003660c4");
+extern char D_003660c4_0de70[] asm("str_libkernl_ver_3000");
 
 extern char *D_00366184_0de70 asm("D_00366184");
 extern char D_01e38e68_0de70[] asm("D_01e38e68");

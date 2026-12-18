@@ -119,7 +119,7 @@ FLO_union_type;
 
 /* __thenan_df lives in its own object (_thenan_df.o, .rodata 0x378498). */
 extern const fp_number_type __thenan_df;
-asm ("__thenan_df = D_00378498");
+asm ("__thenan_df = k_fpbit_thenan_df");
 
 INLINE static fp_number_type *
 nan (void)

@@ -613,7 +613,7 @@ extern u32 trte_layout asm("trte_layout");
 union BufPtr24a { u8* p; u32 u; };
 extern BufPtr24a D_0035ed98 asm("D_0035ed98");
 extern u32 trte_top_sel asm("trte_top_sel");
-extern char D_00371e98[] asm("D_00371e98");
+extern char str_d_trte_score[] asm("str_d_trte_score");
 s32 func_001a6d08(s32) asm("func_001a6d08");
 void func_0028d980(Win24a*, s32, s32, s32, u32, s32, s32, s32, s32) asm("func_0028d980");
 void func_00139620(Win24a*) asm("func_00139620");
@@ -649,7 +649,7 @@ void Tz__TRTE__CreateScore(void) {
     if (v->type != 3) {
         func_00192c90(YS__MESSAGE__Get(0xcb9b), buf);
     } else {
-        s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371e98, v->value));
+        s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, str_d_trte_score, v->value));
         func_00192c90(YS__MESSAGE__Get(0xcb98), buf + n);
     }
     if (func_002891e8(trte_top_sel)) return;

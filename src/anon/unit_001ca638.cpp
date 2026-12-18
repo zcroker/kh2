@@ -112,8 +112,8 @@ void YS__PRIZE_KIND7__dtor_delete(void** p) {
 // ---- 001ca758 from src/anon/batch_w90.cpp
 namespace n001ca758 {
 extern void* ys_prize_kind7_instance asm("ys_prize_kind7_instance");
-extern const u8 D_0036e0f8[] asm("D_0036e0f8");
-extern const u8 D_0036e108[][16] asm("D_0036e108");
+extern const u8 k_prize_kind7_kind_slot[] asm("k_prize_kind7_kind_slot");
+extern const u8 k_prize_kind7_desc[][16] asm("k_prize_kind7_desc");
 void prize_appear_scattered(void*, const void*, u32) asm("prize_appear_scattered");
 // Drops prizes by kind: for each of the 9 prize kinds, scatters the given count of that prize.
 void prize_drop_by_counts(u32 a0, u8* cnt) asm("prize_drop_by_counts");
@@ -122,7 +122,7 @@ void prize_drop_by_counts(u32 a0, u8* cnt)
     if (!ys_prize_kind7_instance) return;
     for (s32 i = 0; i < 9; i++)
         for (s32 j = 0; j < cnt[i + 2]; j++)
-            prize_appear_scattered(ys_prize_kind7_instance, D_0036e108[D_0036e0f8[i]], a0);
+            prize_appear_scattered(ys_prize_kind7_instance, k_prize_kind7_desc[k_prize_kind7_kind_slot[i]], a0);
 }
 }  // namespace n001ca758
 

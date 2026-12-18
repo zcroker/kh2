@@ -27,7 +27,7 @@ extern V203408* D_00354680;
 extern s32 D_00354684;
 extern char str_assert_pval_pvecsmp_nonnull[];
 extern char str_ppp_ryj_draw_shipoly_bone_c[];
-extern char D_00370378[];
+extern char str_no_support_poly_type_shipoly_bone[];
 void* pppAlloc(Res203408*, s32);
 void ppp_assert_fail(char*, char*, s32);
 void sceVu0CopyVector(V203408*, V203408*);
@@ -62,7 +62,7 @@ s32 ryj_shipoly_bone_update_samples(u8* base, Ent203408* e, Ctx203408* c)
         size = 0;
         switch (h->type) {
         case 0: case 1: case 2: case 3: case 5: case 7:
-            return puts(D_00370378);
+            return puts(str_no_support_poly_type_shipoly_bone);
         case 4:
             r = (R203408*)(h + 1);
             for (j = 0; j < h->count; j++, k++) {

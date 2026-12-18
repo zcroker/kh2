@@ -341,9 +341,9 @@ static inline u64 Tag15(s32 qwc, s32 irq)
 void gif_packet_close(Pkt15* p);  // 0x001b80d8: definition moved into src/anon/unit_001b6a50.cpp
 
 extern u32 ys_prize_mu_instance;
-extern f32 D_0036dff0[];
-extern f32 D_0036e030[];
-extern u8 D_0036e000[][16];
+extern f32 k_prize_mu_scatter_weight[];
+extern f32 k_prize_mu_scatter_unit[];
+extern u8 k_prize_mu_desc[][16];
 void prize_appear_scattered(u32, u8*, u32);
 // 0x1c7d90: moved to src/anon/unit_001c7bc8.cpp
 
@@ -977,7 +977,7 @@ void func_00224600(void* out, const void* m, const void* v);  // 0x00224600: def
 struct Obj48 { u8 pad[4]; s16 id; char name[1]; };
 extern char str_zmovie_pss_fmt[];
 extern char D_00371168[];
-extern char D_00371170[];
+extern char str_sec2[];
 extern u32 region_language;
 extern u8 sa_event_secret_movie_flag;
 s32 func_002282f0__77693(s32) asm("sa__EVENT__checkStart");
@@ -1144,7 +1144,7 @@ void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out);  // 0x002b28b0:
 struct Rec57 { u8 pad[8]; u32 v; };
 struct Obj57 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
 extern u8 ti_mg_eh_sidecar_vtable[];
-extern u8 D_00375f18[];
+extern u8 str_eh_22[];
 extern u8 D_00362e80[];
 extern u8* ys_player;
 void Ti__MiniGame__MiniGame(Obj57*, s32, u32, s32);
@@ -1249,7 +1249,7 @@ extern s32 D_0035edf4;
 extern u8 D_003722e0[];
 extern u8 D_003722e8[];
 extern char str_time_mmssff_fmt[];
-extern char D_00372150[];
+extern char str_d_ttpt_score[];
 s32 dk_obj2d_is_registered(void*);
 void memset(void*, s32, s32);
 s32 func_002891e8(u32);
@@ -1362,7 +1362,7 @@ void worldmap__Event__exec(Obj81* o);  // 0x002bfb90: definition moved into src/
 struct Rec83 { u8 pad[8]; u32 v; };
 struct Obj83 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
 extern u8 ti_mg_eh_sidecar_vtable[];
-extern u8 D_00375f18[];
+extern u8 str_eh_22[];
 extern u8 D_00362e80[];
 extern u8* ys_player;
 void func_002ce958_102666(Obj83*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
@@ -4719,8 +4719,8 @@ struct Pl10b978 {
 };
 extern u8 kn_friend_vtable[];
 extern s32 D_00341800[];
-extern const Pair10b978 D_0036a440;
-extern const Pair10b978 D_0036a448;
+extern const Pair10b978 k_friend_normal_exec_pmf;
+extern const Pair10b978 k_friend_stitch_exec_pmf;
 extern const Pair10b978 D_0036a450;
 void YS__FRIEND__ctor_base__10b978(Pl10b978*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10b978(void*) asm("func_00190128");
@@ -4755,8 +4755,8 @@ struct Pl10c078 {
 };
 extern u8 kn_friend_vtable[];
 extern s32 D_00341800[];
-extern const Pair10c078 D_0036a440_x11763 asm("D_0036a440");
-extern const Pair10c078 D_0036a448_x11764 asm("D_0036a448");
+extern const Pair10c078 D_0036a440_x11763 asm("k_friend_normal_exec_pmf");
+extern const Pair10c078 D_0036a448_x11764 asm("k_friend_stitch_exec_pmf");
 extern const Pair10c078 D_0036a450_x11765 asm("D_0036a450");
 void YS__FRIEND__ctor_base__10c078(Pl10c078*) asm("YS__FRIEND__ctor_base");
 void func_00190128__10c078(void*) asm("func_00190128");
@@ -5709,7 +5709,7 @@ struct Fp313c58 {
     int normal_exp;
     union { u64 ll; u32 l[2]; } fraction;
 };
-extern const Fp313c58 D_00378498;
+extern const Fp313c58 k_fpbit_thenan_df;
 static inline int isnan313c58(Fp313c58* x) { return x->fclass == CLASS_SNAN313c58 || x->fclass == CLASS_QNAN313c58; }
 static inline int isinf313c58(Fp313c58* x) { return x->fclass == CLASS_INFINITY313c58; }
 static inline int iszero313c58(Fp313c58* x) { return x->fclass == CLASS_ZERO313c58; }
@@ -5730,7 +5730,7 @@ struct Fp313f98 {
     int normal_exp;
     union { u64 ll; u32 l[2]; } fraction;
 };
-extern const Fp313f98 D_00378498_x14674 asm("D_00378498");
+extern const Fp313f98 D_00378498_x14674 asm("k_fpbit_thenan_df");
 static inline int isnan313f98(Fp313f98* x) { return x->fclass == CLASS_SNAN313f98 || x->fclass == CLASS_QNAN313f98; }
 static inline int isinf313f98(Fp313f98* x) { return x->fclass == CLASS_INFINITY313f98; }
 static inline int iszero313f98(Fp313f98* x) { return x->fclass == CLASS_ZERO313f98; }
@@ -6843,7 +6843,7 @@ s32 c1cc220_00186ce8(O1cc220*) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
 s32 YS__BTLOBJ__is_reflect_motion(O1cc220*);
 s32 c1cc220_001c7950(void*, O1cc220*, f32, f32) asm("YS__PRIZEEFFECT__can_get");
 s32 YS__PRIZE_CA__on_get(O1cc220*, void*);
-extern f32 D_0036d4a8;
+extern f32 k_prize_get_range;
 // 001cc220: moved to src/anon/unit_001cc048.cpp
 
 

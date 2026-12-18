@@ -1328,7 +1328,7 @@ struct Fr115848 {
 };
 extern Lead115848* kn_friend_party_chara asm("kn_friend_party_chara");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern const Pick115848 D_0036a760 asm("D_0036a760");
+extern const Pick115848 k_stitch_lick_pmf asm("k_stitch_lick_pmf");
 extern const Pick115848 D_0036a768 asm("D_0036a768");
 void func_0016bd60(Fr115848*, s32) asm("func_0016bd60");
 void kn__Stitch__set_screen_position(Who115848*, V115848*) asm("kn__Stitch__set_screen_position");
@@ -1369,7 +1369,7 @@ void kn__Friend__stitch_exec(Fr115848* o)
         if (pick) {
             Stats115848* st = lead->stats;
             Ent115848* e;
-            s32 h0=st->f0, m=st->f388, m0=st->f4, h=st->f384; if (h*m0 < h0*m) e = kn__FriendPersonality__proc2Action(o->who, D_0036a760);
+            s32 h0=st->f0, m=st->f388, m0=st->f4, h=st->f384; if (h*m0 < h0*m) e = kn__FriendPersonality__proc2Action(o->who, k_stitch_lick_pmf);
             else e = kn__FriendPersonality__proc2Action(o->who, D_0036a768);
             Tgt115848 t;
             s32 score = 0;

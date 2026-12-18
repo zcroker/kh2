@@ -1565,7 +1565,7 @@ namespace n001e2ad8 {
 // Prints three diagnostic lines, then traps.
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
-extern char D_0036e9b0[] asm("D_0036e9b0");
+extern char str_quoted_s_newline[] asm("str_quoted_s_newline");
 void printf(const char*, ...) asm("printf");
 /*TARGET 001e2ad8*/
 // device_vprintf_va
@@ -1574,7 +1574,7 @@ void ryj_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) asm("ryj_assert_fail_msg");
 void ryj_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) {
     printf(str_ryj_assertion_failed, a);  // device_vprintf_va
     printf(str_assert_file_line, b, c);  // device_vprintf_va
-    printf(D_0036e9b0, d);  // device_vprintf_va
+    printf(str_quoted_s_newline, d);  // device_vprintf_va
     asm volatile("break");
 }
 }  // namespace n001e2ad8
@@ -1730,7 +1730,7 @@ void pppLoopEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
 extern const u32 R_0036e974[1] asm("D_0036e974") __attribute__((aligned(4))) = { 0x0 };
 extern const u32 R_0036e978[8] asm("str_ryj_assertion_failed") __attribute__((aligned(4))) = { 0x416a7952, 0x72657373, 0x6e6f6974, 0x69616620, 0x3a64656c, 0xa732520, 0x0, 0x0 };
 extern const u32 R_0036e998[6] asm("str_assert_file_line") __attribute__((aligned(4))) = { 0x46202020, 0x20656c69, 0x202c7325, 0x656e694c, 0xa752520, 0x0 };
-extern const u32 R_0036e9b0[4] asm("D_0036e9b0") __attribute__((aligned(4))) = { 0x22202020, 0xa227325, 0x0, 0x0 };
+extern const u32 R_0036e9b0[4] asm("str_quoted_s_newline") __attribute__((aligned(4))) = { 0x22202020, 0xa227325, 0x0, 0x0 };
 extern const u32 R_0036e9c0[4] asm("str_assert_pmng_nonnull") __attribute__((aligned(4))) = { 0x676e4d70, 0x203d2120, 0x4c4c554e, 0x0 };
 extern const u32 R_0036e9d0[4] asm("str_part_mng_c") __attribute__((aligned(4))) = { 0x74726170, 0x2e676e4d, 0x63, 0x0 };
 extern const u32 R_0036e9e0[12] asm("str_assert_texnormal_start_le_texp") __attribute__((aligned(4))) = { 0x4e584554, 0x414d524f, 0x54535f4c, 0x20545241, 0x28203d3c, 0x65546873, 0x6c4f7078, 0x202b2064, 0x65546873, 0x69447078, 0x2966, 0x0 };

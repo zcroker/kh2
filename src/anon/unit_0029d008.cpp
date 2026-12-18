@@ -246,7 +246,7 @@ extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern void* jiminy_list_sel asm("jiminy_list_sel");
 extern s16 D_00374ae0[] asm("D_00374ae0");
-extern char D_003749e8[] asm("D_003749e8");
+extern char str_d_jm_dic[] asm("str_d_jm_dic");
 // Builds the text page for the chosen Journal character: name, world name and
 // description lines, and sets up the scrolling list for it.
 /*TARGET 0029d318*/
@@ -312,7 +312,7 @@ void Tz__JmDic__CreateCharaInfo(void)
         func_001395f8(s);
         s = &jm_dic_chara_info.p->a[3];
         func_0028d980(s, base + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, func_00276c38(2), -1, -1, 0);
-        s->x198 = YS__MESSAGE__Sprintf(jm_dic_chara_info.p->num, D_003749e8, func_00294368(e));
+        s->x198 = YS__MESSAGE__Sprintf(jm_dic_chara_info.p->num, str_d_jm_dic, func_00294368(e));
         func_00139620(s);
         func_0028dcc0(s, &jm_dic_chara_info.p->a[2]);
         func_001395f8(s);
@@ -390,7 +390,7 @@ void Tz__JmDic__CreateCharaInfo(void)
                 func_001395f8(s);
                 s = &jm_dic_chara_info.p->cnt[n];
                 func_0028d980(s, 30053, jiminy_item_seq, jiminy_item_image, jiminy_layout, func_00276c38(2), -1, -1, 0);
-                s->x198 = YS__MESSAGE__Sprintf(jm_dic_chara_info.p->nums[n], D_003749e8, v);
+                s->x198 = YS__MESSAGE__Sprintf(jm_dic_chara_info.p->nums[n], str_d_jm_dic, v);
                 func_00139620(s);
                 func_0028dcc0(s, &jm_dic_chara_info.p->item[n]);
                 func_001395f8(s);

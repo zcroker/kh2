@@ -25,7 +25,7 @@ void sceVu0InterVector(Vq* d, Vq* a, Vq* b, f32 t);
 void ryj_shipoly_uv_rect(u8* prm, s32* x, s32* w, s32* y, s32* h);
 s32 puts(const char*);
 extern Vq ppp_part_pos;
-extern char D_003702e0[];
+extern char str_no_support_poly_type_shipoly[];
 
 
 void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
@@ -113,7 +113,7 @@ void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
             sz = 0;
             switch (rec->type) {
             case 0: case 1: case 2: case 3: case 5: case 7:
-                puts(D_003702e0);
+                puts(str_no_support_poly_type_shipoly);
                 return;
             case 4: {
                 ShipolyRec4* e = (ShipolyRec4*)(rec + 1);
@@ -227,7 +227,7 @@ s32 func_00202428(u8* base, u8* e, Ctx* c)
         size = 0;
         switch (h->type) {
         case 0: case 1: case 2: case 3: case 5: case 7:
-            return puts(D_003702e0);
+            return puts(str_no_support_poly_type_shipoly);
         case 4:
             r = (u8*)(h + 1);
             for (j = 0; j < h->count; j++, k++) {

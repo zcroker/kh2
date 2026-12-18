@@ -1934,7 +1934,7 @@ u32 YS__MESSAGE__Sprintf(u8*, void*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
 u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void func_00192c90(u32, u8*) asm("func_00192c90");
-extern u8 D_00371958[] asm("D_00371958");
+extern u8 str_d_heft_score[] asm("str_d_heft_score");
 /*TARGET 00244b38*/
 // 0x001ae4c0: definition moved into src/anon/unit_001ada38.cpp
 
@@ -1953,7 +1953,7 @@ void Tz__HEFT__UpdateScore(void) {
     if (((TzRec1d56c8*)p)->kind != 3) {
         func_00192c90(YS__MESSAGE__Get(0xcb9b), buf);
     } else {
-        s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371958, ((TzRec1d56c8*)p)->value));
+        s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, str_d_heft_score, ((TzRec1d56c8*)p)->value));
         func_00192c90(YS__MESSAGE__Get(0xcb98), buf + n);
     }
 }
@@ -2420,7 +2420,7 @@ void Tz__HECO__Setup(void) {
 // .rodata words read by other code (retail bytes, in place)
 namespace r00371954 {
 extern const u32 R_00371954[1] asm("D_00371954") __attribute__((aligned(4))) = { 0x0 };
-extern const u32 R_00371958[2] asm("D_00371958") __attribute__((aligned(4))) = { 0x6425, 0x0 };
+extern const u32 R_00371958[2] asm("str_d_heft_score") __attribute__((aligned(4))) = { 0x6425, 0x0 };
 extern const u32 R_00371960[2] asm("D_00371960") __attribute__((aligned(4))) = { 0x1f001e, 0x20 };
 extern const u32 R_00371968[4] asm("D_00371968") __attribute__((aligned(4))) = { 0x20000, 0x30001, 0x40005, 0x0 };
 extern const u32 R_00371978[2] asm("D_00371978") __attribute__((aligned(4))) = { 0x140013, 0x15 };

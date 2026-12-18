@@ -100,7 +100,7 @@ void func_001a4f60(C4* p) {
 }  // namespace n001a4e30
 
 // Two literals that no code loads (an earlier copy of the 0x1a4ff8 defaults).
-extern const f32 D_0036d4a8 asm("D_0036d4a8") = 120.0f;
+extern const f32 k_prize_get_range asm("k_prize_get_range") = 120.0f;
 extern const f32 D_0036d4ac asm("D_0036d4ac") = 30.0f;
 
 // 001a4ff8 (from anon/batch_w96.cpp)

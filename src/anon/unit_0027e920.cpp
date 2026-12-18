@@ -115,8 +115,8 @@ extern s32 cm_top_party_info asm("cm_top_party_info");
 extern Ent* simple_stat_work asm("simple_stat_work");
 extern u8 D_0035f24d asm("D_0035f24d");
 extern s8 D_0035f24e asm("D_0035f24e");
-extern char D_00373fd8[] asm("D_00373fd8");
-extern char D_00373fe0[] asm("D_00373fe0");
+extern char str_d_simple_stat[] asm("str_d_simple_stat");
+extern char str_d_slash_d_simple_stat[] asm("str_d_slash_d_simple_stat");
 // Updates the numbers in the simple stat window (level, HP, MP and their maximums) and
 // scales the bars.
 /*TARGET 0027eb10*/
@@ -130,26 +130,26 @@ void Tz__SimpleStat__UpdateNum(void) {
         Obj* o = func_00281180(cm_top_party_info, k);
         switch (D_0035f24d) {
         case 0:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->sub->lv);
-            { s32 hm = o->hpmax; YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13ec), D_00373fe0, o->hp, hm); }
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13f4), D_00373fe0, o->mp, o->mpmax);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), str_d_simple_stat, o->sub->lv);
+            { s32 hm = o->hpmax; YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13ec), str_d_slash_d_simple_stat, o->hp, hm); }
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13f4), str_d_slash_d_simple_stat, o->mp, o->mpmax);
             YI__SEQUENCE__SetScaleY((f32)o->hp / (f32)o->hpmax, simple_stat_work[i].g0);
             YI__SEQUENCE__SetScaleY((f32)o->mp / (f32)o->mpmax, simple_stat_work[i].g1);
             break;
         case 1:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->a188);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), str_d_simple_stat, o->a188);
             break;
         case 2:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->a18c);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), str_d_simple_stat, o->a18c);
             break;
         case 3:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->a18a);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), str_d_simple_stat, o->a18a);
             break;
         case 4:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->a18e);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), str_d_simple_stat, o->a18e);
             break;
         case 5:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->b1b1);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), str_d_simple_stat, o->b1b1);
             YI__SEQUENCE__SetScaleY((f32)o->b1b0 / 100.0f, simple_stat_work[i].g0);
             break;
         }

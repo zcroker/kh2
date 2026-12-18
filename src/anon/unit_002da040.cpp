@@ -1913,7 +1913,7 @@ void Ti__MGJump__init(u32 a, u32 b) {
 
 // 00375d48: data file name read by the minigame setup functions above.
 namespace r00375d48 {
-extern const char D_00375d48_def[8] asm("D_00375d48") __attribute__((aligned(4))) = "po_08";
+extern const char D_00375d48_def[8] asm("str_po_08") __attribute__((aligned(4))) = "po_08";
 }
 
 // 002dc2b8 (was src/anon/batch_w2040.cpp)
@@ -1934,7 +1934,7 @@ void Ti__Tim2__Tim2(void*) asm("Ti__Tim2__Tim2");
 void Ti__Tim2__init(void*, s32) asm("Ti__Tim2__init");
 extern u8 D_00362990[] asm("D_00362990");
 extern u8 ti_mg_jump_vtable[] asm("ti_mg_jump_vtable");
-extern char D_00375d48[] asm("D_00375d48");
+extern char str_po_08[] asm("str_po_08");
 // Second constructor copy of the Pooh jump minigame; does the same as Ti__MGJump__MGJump
 // (gcc emits one per constructor kind).
 /*TARGET 002dc2b8*/
@@ -1958,7 +1958,7 @@ void Ti__MGJump__MGJump_2(W2040Obj* self, s32 x, s32 y) {
     Ti__Tim2__Tim2(m);
     func_00144450(self->m8078);
     func_00102c80();
-    func_002ceae8(self, buf, D_00375d48);
+    func_002ceae8(self, buf, str_po_08);
     h = func_001708f8(buf, -1);
     self->f60 = h;
     bar_find_nth(h, 42, 0);
@@ -2007,7 +2007,7 @@ void Ti__Tim2__Tim2(void*) asm("Ti__Tim2__Tim2");
 void Ti__Tim2__init(void*, s32) asm("Ti__Tim2__init");
 extern u8 D_00362990[] asm("D_00362990");
 extern u8 ti_mg_jump_vtable[] asm("ti_mg_jump_vtable");
-extern char D_00375d48[] asm("D_00375d48");
+extern char str_po_08[] asm("str_po_08");
 // Constructor of the Pooh jump minigame (Ti::MGJump): builds the minigame base, cord and
 // image objects, loads the data and resets the game. `x`/`y` are probably the world and
 // game ids.
@@ -2032,7 +2032,7 @@ void Ti__MGJump__MGJump(W2040Obj* self, s32 x, s32 y) {
     Ti__Tim2__Tim2(m);
     func_00144450(self->m8078);
     func_00102c80();
-    func_002ceae8(self, buf, D_00375d48);
+    func_002ceae8(self, buf, str_po_08);
     h = func_001708f8(buf, -1);
     self->f60 = h;
     bar_find_nth(h, 42, 0);

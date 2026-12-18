@@ -496,7 +496,7 @@ struct Obj28d {
     u8 started; u8 trig; u8 p19e[2];
     f32 t; s32 sx; s32 sy; s32 dx; s32 dy; s32 lx; s32 ly;
 };
-extern f32 D_00374448[] asm("D_00374448");
+extern f32 k_light_cur_hermite_keys[] asm("k_light_cur_hermite_keys");
 s32 dk_obj2d_is_registered(Obj28d*) asm("dk_obj2d_is_registered");
 s32 func_00239d20(Sub28d*) asm("func_00239d20");
 void func_00138cd0(Obj28d*, s32*, s32*) asm("func_00138cd0");
@@ -566,7 +566,7 @@ void Tz__LightCur__draw(Obj28d* o)
         if (dpcmp(0.0, fptodp(dur - t)) <= 0) {
             f32 ex = o->dx - o->sx;
             f32 ey = o->dy - o->sy;
-            f32 f = hermite_key_interp(D_00374448, D_00374448 + 4, t / dur);
+            f32 f = hermite_key_interp(k_light_cur_hermite_keys, k_light_cur_hermite_keys + 4, t / dur);
             o->x = o->sx + (s32)(ex * f);
             o->y = o->sy + (s32)(ey * f);
         }
@@ -1106,7 +1106,7 @@ void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t
 
 // .rodata 0x374448-0x374478: tables of this file that the code reads by address
 extern "C" const s32 D_00374444 = 0;
-extern "C" const u32 D_00374448[8] __attribute__((aligned(4))) = { 0, 0, 0x402ffce3, 0x402ffce3, 0x3f800000, 0x3f800000, 0, 0 };
+extern "C" const u32 k_light_cur_hermite_keys[8] __attribute__((aligned(4))) = { 0, 0, 0x402ffce3, 0x402ffce3, 0x3f800000, 0x3f800000, 0, 0 };
 extern "C" const s32 D_00374468[2] __attribute__((aligned(4))) = { 10, 10 };
 extern "C" const char str_menu_question_mark[8] __attribute__((aligned(4))) = "?";
 

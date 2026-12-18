@@ -43,7 +43,7 @@ extern u8 ys_prize_ca_vtable;
 extern void* ys_prize_ca_instance;
 extern f32 ys_prize_effect_params[];   // prize effect parameters ([1]: height above the ground)
 extern u32 rand_state;
-extern f32 D_0036d4a8;
+extern f32 k_prize_get_range;
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001a4e30(...);
 void func_001a4e30_v(void*) asm("func_001a4e30");
@@ -161,7 +161,7 @@ s32 YS__PRIZE_CA___OVR_check_get(void* self, void* target)
         if (p->flags2 & 4) continue;
         if (c1cc220_00186ce8(p)) continue;
         if (YS__BTLOBJ__is_reflect_motion(p)) continue;
-        if (!YS__PRIZEEFFECT__can_get(target, p, D_0036d4a8, 0.0f)) continue;
+        if (!YS__PRIZEEFFECT__can_get(target, p, k_prize_get_range, 0.0f)) continue;
         return YS__PRIZE_CA__on_get(p, target);
     }
 }

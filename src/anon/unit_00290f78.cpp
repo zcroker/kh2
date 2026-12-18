@@ -319,8 +319,8 @@ namespace n00291510 {
 typedef DkSpriteMessage SprMsg;
 extern u16 D_00374548[] asm("D_00374548");
 extern u16 D_00374560[] asm("D_00374560");
-extern u32 D_00374498 asm("D_00374498");
-extern u32 D_003744a0 asm("D_003744a0");
+extern u32 str_d_percent_item_stat asm("str_d_percent_item_stat");
+extern u32 str_d_item_stat asm("str_d_item_stat");
 u8* find_or_default_offset(u8*, s32) asm("find_or_default_offset");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
@@ -420,8 +420,8 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
             if (mode == 1) ((SprMsg*)e)->align_type = 2;
             ((SprMsg*)e)->text = YS__MESSAGE__Get(((U290ItemEntry*)it)->msg_id);
         } else {
-            if (i - 4 < 4) YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_00374498, 100 - t);
-            else YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_003744a0, t);
+            if (i - 4 < 4) YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &str_d_percent_item_stat, 100 - t);
+            else YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &str_d_item_stat, t);
             ((SprMsg*)e)->text = (u32)(obj + k * 8 + 10904);
         }
         k++;
@@ -439,8 +439,8 @@ s32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 s32 func_00291370(u8*, s32) asm("func_00291370");
 u8* find_or_default_offset(u8*, s32) asm("find_or_default_offset");
-extern u32 D_00374498 asm("D_00374498");
-extern u32 D_003744a0 asm("D_003744a0");
+extern u32 str_d_percent_item_stat asm("str_d_percent_item_stat");
+extern u32 str_d_item_stat asm("str_d_item_stat");
 // Updates the "new item" display for an item stat line: looks up the item entry, sets
 // its text and colour and formats the value message. `mode`, `id1`, `id2` and `mask`
 // pick the item and which parts to show.
@@ -482,12 +482,12 @@ void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) 
             s32 r;
             if (a < b) r = 6; else r = (b < a) ? 3 : 0;
             func_00138c10(d, func_00291370(obj, r));
-            YS__MESSAGE__Sprintf(obj + m * 8 + 0x2a98, &D_00374498, 100 - a);
+            YS__MESSAGE__Sprintf(obj + m * 8 + 0x2a98, &str_d_percent_item_stat, 100 - a);
         } else {
             s32 r;
             if (b < a) r = 6; else r = (a < b) ? 3 : 0;
             func_00138c10(d, func_00291370(obj, r));
-            YS__MESSAGE__Sprintf(obj + m * 8 + 0x2a98, &D_003744a0, a);
+            YS__MESSAGE__Sprintf(obj + m * 8 + 0x2a98, &str_d_item_stat, a);
         }
         k++;
         ((DkSpriteMessage*)d)->text = (u32)(obj + m * 8 + 0x2a98);
@@ -507,8 +507,8 @@ s32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
-extern char D_00374498[] asm("D_00374498");
-extern char D_003744a0[] asm("D_003744a0");
+extern char str_d_percent_item_stat[] asm("str_d_percent_item_stat");
+extern char str_d_item_stat[] asm("str_d_item_stat");
 // Updates an item stat line for the Status or Equip page: reads the stats for the item
 // and formats the value, colour and change arrow. `mode`, `a2`-`a4` and `mask` pick the
 // item and the parts shown.
@@ -549,8 +549,8 @@ void itemstat_update_line(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
         case 7: val = r[428]; break;
         case 8: break;
         }
-        if ((u32)(i - 4) < 4) YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), D_00374498, 100 - val);
-        else YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), D_003744a0, val);
+        if ((u32)(i - 4) < 4) YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), str_d_percent_item_stat, 100 - val);
+        else YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), str_d_item_stat, val);
         n++;
         ((DkSpriteMessage*)o)->text = (u32)(w + k * 8 + 10904);
     }
@@ -562,8 +562,8 @@ void itemstat_update_line(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
 namespace n00291de0 {
 struct W1610Sl { u8 pad[408]; u8* name; u8 pad2[432 - 412]; s32 on; };
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
-extern u8 D_00374498[] asm("D_00374498");
-extern u8 D_003744a0[] asm("D_003744a0");
+extern u8 str_d_percent_item_stat[] asm("str_d_percent_item_stat");
+extern u8 str_d_item_stat[] asm("str_d_item_stat");
 s32 func_001a1728(s32, s32) asm("func_001a1728");
 void YS__SHEET__Free(s32) asm("YS__SHEET__Free");
 s32 func_00291370(u8*, s32) asm("func_00291370");
@@ -613,8 +613,8 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
         s32 a = 6;
         if (res != 2) a = res ? 0 : 3;
         func_00138c10(d, func_00291370(w, a));
-        if ((u32)(i - 4) < 4) YS__MESSAGE__Sprintf(w + k * 8 + 10904, D_00374498, sel);
-        else YS__MESSAGE__Sprintf(w + k * 8 + 10904, D_003744a0, sel);
+        if ((u32)(i - 4) < 4) YS__MESSAGE__Sprintf(w + k * 8 + 10904, str_d_percent_item_stat, sel);
+        else YS__MESSAGE__Sprintf(w + k * 8 + 10904, str_d_item_stat, sel);
         n++;
         d->name = w + k * 8 + 10904;
     }

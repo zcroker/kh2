@@ -407,9 +407,9 @@ extern u16 D_00374398[] asm("D_00374398");
 extern u16 D_003743a0[] asm("D_003743a0");
 extern u8 D_003743b0[] asm("D_003743b0");
 extern u16 D_003743b8[] asm("D_003743b8");
-extern char D_00374330[] asm("D_00374330");
-extern char D_00374338[] asm("D_00374338");
-extern char D_00374340[] asm("D_00374340");
+extern char str_d_percent_ending[] asm("str_d_percent_ending");
+extern char str_d_ending[] asm("str_d_ending");
+extern char str_space_d_ending[] asm("str_space_d_ending");
 void func_002854b0(void) asm("func_002854b0");
 u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u8*) asm("func_0031a838");
@@ -516,14 +516,14 @@ void Tz__Ending__Setup(void)
     n = func_00105868(func_001058e8());
     func_00192c90(YS__MESSAGE__Get(D_00374398[n]), p);
     p = ending_work->buf[1];
-    YS__MESSAGE__Sprintf(p, D_00374330, func_00276fd0());
+    YS__MESSAGE__Sprintf(p, str_d_percent_ending, func_00276fd0());
     p = ending_work->buf[2];
-    YS__MESSAGE__Sprintf(p, D_00374330, (s32)ryj__SAVERAM_GUMIBATTLE__get_all_treasure_complete(func_001058e8() + 0x100e0));
+    YS__MESSAGE__Sprintf(p, str_d_percent_ending, (s32)ryj__SAVERAM_GUMIBATTLE__get_all_treasure_complete(func_001058e8() + 0x100e0));
     p = ending_work->buf[3];
-    n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, st[1]));
+    n = func_00192b30(YS__MESSAGE__Sprintf(p, str_d_ending, st[1]));
     func_00192c90(YS__MESSAGE__Get(0xcc20), p + n);
     p = ending_work->buf[4];
-    n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, ((McSaveBuf*)func_001058e8())->field_3db2));
+    n = func_00192b30(YS__MESSAGE__Sprintf(p, str_d_ending, ((McSaveBuf*)func_001058e8())->field_3db2));
     func_00192c90(YS__MESSAGE__Get(0xcc20), p + n);
 
     best = -1;
@@ -536,11 +536,11 @@ void Tz__Ending__Setup(void)
         }
     }
     n = func_00192c40(YS__MESSAGE__Get(D_003743a0[bi]), p);
-    n += func_00192b30(YS__MESSAGE__Sprintf(p + n, D_00374340, best));
+    n += func_00192b30(YS__MESSAGE__Sprintf(p + n, str_space_d_ending, best));
     func_00192c90(YS__MESSAGE__Get(0xcc20), p + n);
 
     p = ending_work->buf[6];
-    n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, st[9]));
+    n = func_00192b30(YS__MESSAGE__Sprintf(p, str_d_ending, st[9]));
     func_00192c90(YS__MESSAGE__Get(0xcc20), p + n);
 
     best = -1;
@@ -555,7 +555,7 @@ void Tz__Ending__Setup(void)
         }
     } while (++i < 4);
     n = func_00192c40(YS__MESSAGE__Get(D_003743b8[bi]), p);
-    n += func_00192b30(YS__MESSAGE__Sprintf(p + n, D_00374340, best));
+    n += func_00192b30(YS__MESSAGE__Sprintf(p + n, str_space_d_ending, best));
     func_00192c90(YS__MESSAGE__Get(0xcc20), p + n);
 
     if (func_002887c8()) {

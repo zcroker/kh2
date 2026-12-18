@@ -6,7 +6,7 @@
  *   8-entry table to the known list; CalcEquipMax returns how many of an equip slot kind a member
  *   has (1 for weapons, else item, armour or accessory slots).
  * Connections: the item tables and YS::MESSAGE; used by the camp item and shop screens.
- * Globals: D_003741e8.
+ * Globals: str_star_d_item_info.
  */
 // Linked unit 0x00282620-0x00282b00 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
@@ -133,7 +133,7 @@ void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) {
 
 // 00282858 (was src/anon/batch_w85.cpp)
 namespace n00282858 {
-extern u8 D_003741e8[] asm("D_003741e8");
+extern u8 str_star_d_item_info[] asm("str_star_d_item_info");
 u32 func_00259618(u16, u8*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
 void YS__MESSAGE__Sprintf(u8*, u8*, u8) asm("YS__MESSAGE__Sprintf");
@@ -150,7 +150,7 @@ void Tz__ItemInfo__MakeStockMsg(List282* l, s32 first, s32 count) {
         e = &l->e[first + i];
         row = (u8*)l + i * 80;
         func_00192b30(func_00259618(e->id, row + 1556, e->b != 0));
-        if (e->a != 1) YS__MESSAGE__Sprintf(row + 1540, D_003741e8, e->a);
+        if (e->a != 1) YS__MESSAGE__Sprintf(row + 1540, str_star_d_item_info, e->a);
         else row[1540] = 0;
     }
 }
@@ -163,7 +163,7 @@ struct GRow { char name[8]; u8 flag; u8 pad[7]; char buf[64]; };
 struct GObj { s32 count; GEnt e[256]; GRow rows[8]; };
 struct GInfo { u16 h0; u8 b2; u8 b3; u16 h4; };
 struct GItem { u32 f0, f4, f8; };
-extern char D_003741e8[] asm("D_003741e8");
+extern char str_star_d_item_info[] asm("str_star_d_item_info");
 GInfo* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 u32 YS__ITEM__GetCommand(u32) asm("YS__ITEM__GetCommand");
@@ -200,7 +200,7 @@ void Tz__ItemInfo__MakeCommandMsg(GObj* obj, s32 start, s32 n) {
             func_00192b30(func_00259618(obj->e[idx].id, obj->rows[i].buf, obj->e[idx].b3 != 0));
         }
         arg = obj->e[idx].b2;
-        if (arg != 1) YS__MESSAGE__Sprintf(obj->rows[i].name, D_003741e8);
+        if (arg != 1) YS__MESSAGE__Sprintf(obj->rows[i].name, str_star_d_item_info);
         else obj->rows[i].name[0] = 0;
         obj->rows[i].flag = 0;
     }

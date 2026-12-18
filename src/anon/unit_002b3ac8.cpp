@@ -1643,10 +1643,10 @@ extern void* cm_sl_list_sel asm("cm_sl_list_sel");
 extern Line* D_0035f65c asm("D_0035f65c");
 extern s32 D_0035f678 asm("D_0035f678");
 extern void* cm_sl_list_sprites[3][4] asm("cm_sl_list_sprites");
-extern const char D_00374cf0[] asm("D_00374cf0");
-extern const char D_00374cf8[] asm("D_00374cf8");
-extern const char D_00374d00[] asm("D_00374d00");
-extern const char D_00374d08[] asm("D_00374d08");
+extern const char str_02d_cm_sl[] asm("str_02d_cm_sl");
+extern const char str_space_2d[] asm("str_space_2d");
+extern const char str_8d_space[] asm("str_8d_space");
+extern const char str_3d_colon_02d[] asm("str_3d_colon_02d");
 extern const s16 D_00374da8[] asm("D_00374da8");
 extern const s32 D_00374db8[] asm("D_00374db8");
 static inline u8 IsLang(s32 a) { u8 r = 0; if (func_00105c30() == a || func_00105c30() == 8) r = 1; return r; }
@@ -1671,7 +1671,7 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
         s32 idx = (start + i) % cnt;
         Line* ln = &D_0035f65c[i];
         u8* ent = func_002891b8(cm_sl_list_sel, i);
-        ((DkSpriteMessage*)ent)->text = Print(ln->f0, D_00374cf0, idx + 1);
+        ((DkSpriteMessage*)ent)->text = Print(ln->f0, str_02d_cm_sl, idx + 1);
         Rec* r = &recs[idx];
         s32 n = r->info.flags;
         Info* info = &r->info;
@@ -1681,9 +1681,9 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
             s32 a, b, c, d;
             j = 2;
             s32 len = func_00192c40(YS__MESSAGE__Get(0xcd96), D_0035f65c[i].f8);
-            Print(D_0035f65c[i].f8 + len, D_00374cf8, r->info.f19);
+            Print(D_0035f65c[i].f8 + len, str_space_2d, r->info.f19);
             slot8_store_pair(i, 0, 0, (s32)D_0035f65c[i].f8);
-            len = func_00192b30(YS__MESSAGE__Sprintf(D_0035f65c[i].f18, D_00374d00, r->info.f14));
+            len = func_00192b30(YS__MESSAGE__Sprintf(D_0035f65c[i].f18, str_8d_space, r->info.f14));
             func_002595e8(D_0035f65c[i].f18 + len, YS__MESSAGE__Get(0xb7db));
             slot8_store_pair(i, 1, 1, (s32)D_0035f65c[i].f18);
             if (IsLang(one)) {
@@ -1696,7 +1696,7 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
             if (recs[idx].info.fC) slot8_store_pair(i, j++, 3, recs[idx].info.fC);
             dk__Clock__vCountToHMSMS(recs[idx].info.f10, &a, &b, &c, &d);
             s32 ty = IsLang(one) ? 4 : 2;
-            slot8_store_pair(i, j++, ty, Print2(D_0035f65c[i].f10, D_00374d08, a, b));
+            slot8_store_pair(i, j++, ty, Print2(D_0035f65c[i].f10, str_3d_colon_02d, a, b));
         } else if (n & 0x40) {
             slot8_store_pair(i, 0, 5, YS__MESSAGE__Get(arg0 ? 0x8a9f : 0x8a9e));
         } else {

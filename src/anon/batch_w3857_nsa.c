@@ -30,8 +30,8 @@ extern s32 ppp_stop;
 typedef struct { u8 pad[168]; u64 flags; } PCam;
 extern PCam* ppp_part_mng;
 void ppp_assert_fail(const char*, const char*, s32);
-extern char D_00370378[];
-extern char D_00370390[];
+extern char str_no_support_poly_type_shipoly_bone[];
+extern char str_false_shipoly_bone[];
 extern char str_ppp_ryj_draw_shipoly_bone_c[];
 
 void ryj_shipoly_bone_build(TrObj* obj, u8* prm, TrSt* st)
@@ -120,8 +120,8 @@ void ryj_shipoly_bone_build(TrObj* obj, u8* prm, TrSt* st)
             sz = 0;
             switch (rec->type) {
             case 0: case 1: case 2: case 3: case 5: case 7:
-                puts(D_00370378);
-                ppp_assert_fail(D_00370390, str_ppp_ryj_draw_shipoly_bone_c, 448);
+                puts(str_no_support_poly_type_shipoly_bone);
+                ppp_assert_fail(str_false_shipoly_bone, str_ppp_ryj_draw_shipoly_bone_c, 448);
                 return;
             case 4: {
                 u8* e = (u8*)(rec + 1);

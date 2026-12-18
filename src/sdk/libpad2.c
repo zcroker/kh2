@@ -31,7 +31,7 @@ extern int sceDbcDeleteSocket(int);
 extern int sceDbcGetDepNumber(int);
 extern int sceDbcReceiveData(int, int, int *, u8 *);
 
-char D_00363d18[16] = "PsIIlibpad2 3020";
+char str_psiilibpad2_3020[16] = "PsIIlibpad2 3020";
 int pad2_initialized = 0;
 int D_00363d2c = 0;
 int D_00363d30 = 0;
