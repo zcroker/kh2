@@ -577,7 +577,7 @@ void func_0017e0b0(u32 a0) {
     u32 s0 = (u32)YS_FRIEND(s1)->param_friend;
     v0 = func_00177860(s1);
 
-    f32 f0 = ((YsFriendRec*)s0)->field_18;
+    f32 f0 = ((YsFriendRec*)s0)->stun_time;
     f32 f1 = ((YsFriendInfo*)v0)->field_5c;
     f0 = f0 * f1;
     YS_FRIEND(s1)->stun_timer = f0;

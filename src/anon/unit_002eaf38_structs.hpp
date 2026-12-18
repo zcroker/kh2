@@ -19,11 +19,11 @@ struct TsSkateObj : YsObj {
     u8 pad_0x9b4[0x190];
     s32 field_b44;             // 0xb44
     u8 pad_0xb48[0x4];
-    s32 field_b4c;             // 0xb4c unit group id passed to YS__UNIT_GROUP__Search
+    s32 unit_group_id;             // 0xb4c unit group id passed to YS__UNIT_GROUP__Search
 };
 
 U2EAF38_CHECK(TsSkateAction, id, 0x4);
 U2EAF38_CHECK(TsSkateObj, field_b44, 0xb44);
-U2EAF38_CHECK(TsSkateObj, field_b4c, 0xb4c);
+U2EAF38_CHECK(TsSkateObj, unit_group_id, 0xb4c);
 
 #endif

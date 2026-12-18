@@ -94,10 +94,10 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     *(s32*)&((StdObj*)p)->se_bank = 0;
     ((StdObj*)p)->voice = 0;
     ((StdObj*)p)->vt = (u32)ys_stdobj_vtable;
-    *(s32*)&((YsVoice*)s0)->field_8 = -1;
+    *(s32*)&((YsVoice*)s0)->request_id = -1;
     *(s32*)&((YsVoice*)s0)->field_14 = 0x1800;
     *(s32*)&((YsVoice*)s0)->active = 0;
-    *(s32*)&((YsVoice*)s0)->field_c = 0;
+    *(s32*)&((YsVoice*)s0)->request_priority = 0;
     *(s32*)&((YsVoice*)s0)->field_10 = 0;
     ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[0]);
@@ -112,8 +112,8 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
         if (v != 0) {
             s32 t = ((BarEntry*)v)->data;
             if (t != 0) {
-                *(s32*)&((YsVoice*)s0)->field_c = 0;
-                *(s32*)&((YsVoice*)s0)->field_8 = -1;
+                *(s32*)&((YsVoice*)s0)->request_priority = 0;
+                *(s32*)&((YsVoice*)s0)->request_id = -1;
                 *(s32*)&((YsVoice*)s0)->field_14 = 0x1800;
                 *(s32*)&((YsVoice*)s0)->field_10 = 0;
                 ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
@@ -245,7 +245,7 @@ s32 YS__STDOBJ__start_camera(u8* a0, s8* a1, u32 a2, u32) {
     u8* s1 = (u8*)&((StdObj*)a0)->pax;
     u8* s3 = func_001050d8(176);
     YS__EVENT__EVENT(s3, 11, s2);
-    ((StdEvent*)s3)->field_8 = s1;
+    ((StdEvent*)s3)->pax = s1;
     if (a2 != 0) {
         YS__EVENT__set_camera_target(s3, a2);
     }
@@ -278,7 +278,7 @@ void YS::STDOBJ::set_special_command(int cmd)
     void* h = (void*)sub->bar;
     u32 a = r1->data;
     BarEntry* r2 = (BarEntry*)bar_find_named(h, 25, ID4(D_0036d0c8), 0);
-    u8* o = ys_player->field_b44;
+    u8* o = ys_player->command;
     YS__PLAYER_COMMAND__set_special_command(o, cmd, a, r2->data, self);
     recom_release_and_init(o + 2552);
     ((StdObj*)self)->flags_10c |= 0x800;
@@ -288,7 +288,7 @@ void YS::STDOBJ::set_special_command(int cmd)
 void YS__STDOBJ__reset_special_command(u8* p, u32, u32, u32)
 {
     if (((StdObj*)p)->flags_10c & 0x800) {
-        u8* o = ys_player->field_b44;
+        u8* o = ys_player->command;
         ((void (*)(void*))(*(void***)o)[6])(o);
         ((StdObj*)p)->special_cmd_count -= 1;
         ((StdObj*)p)->flags_10c &= ~0x800;

@@ -2221,7 +2221,7 @@ void YS__PLAYER__cast_magic(u32 a0, u32 a1) {
     }
 
     v0 = YS__MAGIC__Cast(s0, s1, v0);
-    YS_PLAYER(s0)->field_b28 = v0;
+    YS_PLAYER(s0)->magic = v0;
     YS_PLAYER(s0)->flags_10c |= 0x00040000;
 }
 }  // namespace q58

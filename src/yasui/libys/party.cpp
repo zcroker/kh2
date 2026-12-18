@@ -46,8 +46,8 @@ s32 YS__PARTY__ctor_b(u8* p, u32 a1, u32 a2, u32 a3) {
     YS_PARTY(p)->field_b05 = 0;
     YsVoice* s = &YS_PARTY(p)->voice_b08;
     s->active = 0;
-    s->field_8 = -1;
-    s->field_c = 0;
+    s->request_id = -1;
+    s->request_priority = 0;
     s->field_10 = 0;
     s->field_14 = 6144;
     *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&ys_voice_iop_vtable;
@@ -60,9 +60,9 @@ s32 YS__PARTY__ctor_b(u8* p, u32 a1, u32 a2, u32 a3) {
     if (YS_PARTY(p)->voice == 0) {
         v = YS__VOICE__GetBank(func_0016a070(p));
         if (v >= 0) {
-            s->field_8 = -1;
+            s->request_id = -1;
             s->field_14 = 6144;
-            s->field_c = 0;
+            s->request_priority = 0;
             s->field_10 = 0;
             s->bank = v;
             *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&ys_voice_iop_vtable;
@@ -96,8 +96,8 @@ s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
     YS_PARTY(p)->field_b05 = 0;
     YsVoice* s = &YS_PARTY(p)->voice_b08;
     s->active = 0;
-    s->field_8 = -1;
-    s->field_c = 0;
+    s->request_id = -1;
+    s->request_priority = 0;
     s->field_10 = 0;
     s->field_14 = 6144;
     *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&ys_voice_iop_vtable;
@@ -110,9 +110,9 @@ s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
     if (YS_PARTY(p)->voice == 0) {
         v = YS__VOICE__GetBank(func_0016a070(p));
         if (v >= 0) {
-            s->field_8 = -1;
+            s->request_id = -1;
             s->field_14 = 6144;
-            s->field_c = 0;
+            s->request_priority = 0;
             s->field_10 = 0;
             s->bank = v;
             *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&ys_voice_iop_vtable;

@@ -1402,12 +1402,12 @@ void func_001b45b0(u8* self, u8* data, u8* owner, f32 scale)
 
     U1B_LIMIT(self)->owner = owner;
     U1B_LIMIT(self)->data = (YsLimitData*)data;
-    U1B_LIMIT(self)->field_4 = 0;
+    U1B_LIMIT(self)->bar = 0;
     U1B_LIMIT(self)->field_8 = 0;
     func_001ddd10((u8*)&U1B_LIMIT(self)->pax);
     U1B_LIMIT(self)->vm = 0;
     U1B_LIMIT(self)->field_38 = 0;
-    U1B_LIMIT(self)->field_3c = 0;
+    U1B_LIMIT(self)->special_command_count = 0;
     U1B_LIMIT(self)->flags_40 = 0;
     U1B_LIMIT(self)->field_44 = 0;
     {
@@ -1518,12 +1518,12 @@ void YS__LIMIT__LIMIT(u8* self, u8* data, u8* owner, f32 scale)
 
     U1B_LIMIT(self)->owner = owner;
     U1B_LIMIT(self)->data = (YsLimitData*)data;
-    U1B_LIMIT(self)->field_4 = 0;
+    U1B_LIMIT(self)->bar = 0;
     U1B_LIMIT(self)->field_8 = 0;
     func_001ddd10((u8*)&U1B_LIMIT(self)->pax);
     U1B_LIMIT(self)->vm = 0;
     U1B_LIMIT(self)->field_38 = 0;
-    U1B_LIMIT(self)->field_3c = 0;
+    U1B_LIMIT(self)->special_command_count = 0;
     U1B_LIMIT(self)->flags_40 = 0;
     U1B_LIMIT(self)->field_44 = 0;
     {
@@ -1708,8 +1708,8 @@ static inline s32 rd4_1b4c48(s8* b) { return b[0] | (b[1] << 8) | (b[2] << 16) |
 /*TARGET 001b4c48*/
 void YS__LIMIT__set_image(u8* p, u32* out, s8* b) asm("YS__LIMIT__set_image");
 void YS__LIMIT__set_image(u8* p, u32* out, s8* b) {
-    u8* x = func_00168b88_4c48(U1B_LIMIT(p)->field_4, 24, rd4_1b4c48(b), 0);
-    u8* y = func_00168b88_4c48(U1B_LIMIT(p)->field_4, 25, rd4_1b4c48(b), 0);
+    u8* x = func_00168b88_4c48(U1B_LIMIT(p)->bar, 24, rd4_1b4c48(b), 0);
+    u8* y = func_00168b88_4c48(U1B_LIMIT(p)->bar, 25, rd4_1b4c48(b), 0);
     u32 a = ((BarEntry*)x)->data;
     u32 c = ((BarEntry*)y)->data;
     out[0] = a;
@@ -1807,8 +1807,8 @@ void YS__LIMIT__dtor(u8* p)
     u8* w = (u8*)&U1B_LIMIT(p)->count;
     fade_to_zero(U1B_LIMIT(p)->field_38, 30.0f);
     YS__OBJ__StopEndAll(1);
-    YS__LIMIT_TABLE__update_score((u32)U1B_LIMIT(p)->data, ((YsLimitCount*)w)->field_38);
-    if (U1B_LIMIT(p)->field_4) func_00170950(U1B_LIMIT(p)->field_4);
+    YS__LIMIT_TABLE__update_score((u32)U1B_LIMIT(p)->data, ((YsLimitCount*)w)->score);
+    if (U1B_LIMIT(p)->bar) func_00170950(U1B_LIMIT(p)->bar);
     D_01d48cb0 = 0;
     if (!YS__LIMIT__get_cost(p) && !func_001b5cb8(p)) func_001c8d98(D_00351eb8, 0);
     U1B_LIMIT(p)->gauge.vt = ys_mission_gauge_vtable;
@@ -1864,8 +1864,8 @@ void YS__LIMIT__dtor2(u8* p) {
     u8* m = (u8*)&U1B_LIMIT(p)->count;
     fade_to_zero((void*)U1B_LIMIT(p)->field_38, 30.0f);
     YS__OBJ__StopEndAll(1);
-    YS__LIMIT_TABLE__update_score(U1B_LIMIT(p)->data, (void*)((YsLimitCount*)m)->field_38);
-    void* o4 = (void*)U1B_LIMIT(p)->field_4; if (o4) func_00170950(o4);
+    YS__LIMIT_TABLE__update_score(U1B_LIMIT(p)->data, (void*)((YsLimitCount*)m)->score);
+    void* o4 = (void*)U1B_LIMIT(p)->bar; if (o4) func_00170950(o4);
     D_01D48CB0 = 0;
     if (!YS__LIMIT__get_cost(p) && !func_001b5cb8(p)) func_001c8d98(&D_00351eb8, 0);
     U1B_LIMIT(p)->gauge.vt = &ys_mission_gauge_vtable;
@@ -1885,7 +1885,7 @@ void func_001802d8(u32, u32, void*, u32, u32, void*) asm("func_001802d8");
 /*TARGET 001b50b0*/
 void YS__LIMIT__motion_start(u8* p, u32 a, u32 b) asm("YS__LIMIT__motion_start");
 void YS__LIMIT__motion_start(u8* p, u32 a, u32 b) {
-    func_001802d8(0, U1B_LIMIT(p)->field_8, &U1B_LIMIT(p)->pax, a, b, &U1B_LIMIT(p)->field_3c);
+    func_001802d8(0, U1B_LIMIT(p)->field_8, &U1B_LIMIT(p)->pax, a, b, &U1B_LIMIT(p)->special_command_count);
 }
 }  // namespace n001b50b0
 
@@ -1938,7 +1938,7 @@ void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake)
     if (YS__LIMIT__get_cost(p)) {
         v = YS__STDOBJ__get_camera_data((u32)U1B_LIMIT(p)->member[0], id);
     } else {
-        u8* r = bar_find_named(U1B_LIMIT(p)->field_4, 22, ID4(id), 0);  // find_entry16_by_half_word
+        u8* r = bar_find_named(U1B_LIMIT(p)->bar, 22, ID4(id), 0);  // find_entry16_by_half_word
         if (Valid13(r)) v = ((BarEntry*)r)->data;
     }
     if (!v) return;
@@ -2143,7 +2143,7 @@ u32 YS__LIMIT__can_end(u8* p) {
     if (YS__MISSION_COUNT__is_open((u8*)&U1B_LIMIT(p)->count)) return 0;
     if (YS__MISSION_GAUGE__is_open((u8*)&U1B_LIMIT(p)->gauge)) return 0;
     if (YS__SACRIFICE__IsExec()) return 0;
-    return U1B_LIMIT(p)->pax.field_c == 0 && U1B_LIMIT(p)->field_3c == 0;
+    return U1B_LIMIT(p)->pax.field_c == 0 && U1B_LIMIT(p)->special_command_count == 0;
 }
 }  // namespace n001b55e8
 
@@ -2199,9 +2199,9 @@ void YS__LIMIT__set_special_command(Obj1b5708* p, void* a) {
     u32 c = packRgba(D_0036da98);
     void* v0 = r0->p;
     R8* r1 = (R8*)bar_find_named(d, 25, c, 0);  // find_entry16_by_half_word
-    YS__PLAYER_COMMAND__set_special_command(U1B_OBJ(U1B_LIMIT(p)->owner)->field_b44, a, v0, r1->p, 0);
+    YS__PLAYER_COMMAND__set_special_command(U1B_OBJ(U1B_LIMIT(p)->owner)->command, a, v0, r1->p, 0);
     U1B_LIMIT(p)->flags_40 |= 8;
-    U1B_LIMIT(p)->field_3c += 1;
+    U1B_LIMIT(p)->special_command_count += 1;
 }
 }  // namespace n001b5708
 
@@ -2212,10 +2212,10 @@ void YS__LIMIT__reset_special_command(u32 a0) asm("_Z32YS__LIMIT__reset_special_
 void YS__LIMIT__reset_special_command(u32 a0) {
     if ((U1B_LIMIT(a0)->flags_40 & 8) != 0) {
         u32 s0 = a0;
-        u32 obj = (u32)U1B_OBJ(U1B_LIMIT(a0)->owner)->field_b44;
+        u32 obj = (u32)U1B_OBJ(U1B_LIMIT(a0)->owner)->command;
         FnA0 fn = (*(FnA0**)obj)[6];
         fn(obj);
-        U1B_LIMIT(s0)->field_3c = U1B_LIMIT(s0)->field_3c - 1;
+        U1B_LIMIT(s0)->special_command_count = U1B_LIMIT(s0)->special_command_count - 1;
         U1B_LIMIT(s0)->flags_40 = U1B_LIMIT(s0)->flags_40 & (u32)-9;
     }
 }
@@ -2514,7 +2514,7 @@ u32 YS_LIMIT_reset_hit_counter(u8* self) asm("_ZN2YS5LIMIT17reset_hit_counterEv"
 
 u32 YS_LIMIT_reset_hit_counter(u8* self) {
     u8* h = (u8*)&U1B_LIMIT(self)->count;
-    u32 n = ((YsLimitCount*)h)->field_2c;
+    u32 n = ((YsLimitCount*)h)->hit_count;
     YS__COMBOCOUNTER__reset(h);
     func_001d20a8(h);
     return n;

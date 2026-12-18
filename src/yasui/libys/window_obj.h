@@ -56,12 +56,12 @@ YS_WIN_SIZE(YsWinTutorialPart, 0x164);
 struct YsMessageDraw {
     u32 flags;           // 0x00 (bit 0 tested before next page)
     u8 pad_0x04[0x0c - 0x04];
-    u32 field_c;         // 0x0c (passed to set_page)
+    u32 page;         // 0x0c (passed to set_page)
     u8 pad_0x10[0x20 - 0x10];
     s32 field_20;        // 0x20 (> 0 selects turn-page mode 2)
     u8 pad_0x24[0x50 - 0x24];
 };
-YS_WIN_CHECK(YsMessageDraw, field_c, 0x0c);
+YS_WIN_CHECK(YsMessageDraw, page, 0x0c);
 YS_WIN_CHECK(YsMessageDraw, field_20, 0x20);
 YS_WIN_SIZE(YsMessageDraw, 0x50);
 

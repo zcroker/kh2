@@ -21,11 +21,11 @@ U13FCA8_CHECK(ObjCamTarget, field_114, 0x114);
 struct ObjCamData {
     f32 eye[4];                 // 0x00 quadword (copied out by dk__ObjCamera__calcDefaultView)
     f32 at[4];                  // 0x10 quadword
-    f32 field_20;               // 0x20 set from eventcamera_get_saved_fov
-    f32 field_24;               // 0x24 set from eventcamera_get_saved_roll
+    f32 fov;               // 0x20 set from eventcamera_get_saved_fov
+    f32 roll;               // 0x24 set from eventcamera_get_saved_roll
     u8 pad_0x28[0x8];
-    f32 field_30;               // 0x30 set from field_dc by dk__ObjCamera__setDefaultFovRoll
-    f32 field_34;               // 0x34 set from field_e0 by dk__ObjCamera__setDefaultFovRoll
+    f32 default_fov;               // 0x30 set from preset_fov by dk__ObjCamera__setDefaultFovRoll
+    f32 default_roll;               // 0x34 set from preset_roll by dk__ObjCamera__setDefaultFovRoll
     u8 field_38;                // 0x38 set by func_00140f10, consumed by func_00140f30
     u8 home_request;            // 0x39 set by setHome, consumed by dk__ObjCamera__checkHomeRequest
     u8 auto_camera;                // 0x3a auto camera enabled when 1
@@ -50,13 +50,13 @@ struct ObjCamData {
     f32 min_radius;             // 0xd0 radius is clamped up to this
     f32 max_radius;             // 0xd4 radius is clamped down to this
     f32 field_d8;               // 0xd8
-    f32 field_dc;               // 0xdc
-    f32 field_e0;               // 0xe0
+    f32 preset_fov;               // 0xdc
+    f32 preset_roll;               // 0xe0
 };
 U13FCA8_CHECK(ObjCamData, at, 0x10);
-U13FCA8_CHECK(ObjCamData, field_20, 0x20);
-U13FCA8_CHECK(ObjCamData, field_30, 0x30);
-U13FCA8_CHECK(ObjCamData, field_34, 0x34);
+U13FCA8_CHECK(ObjCamData, fov, 0x20);
+U13FCA8_CHECK(ObjCamData, default_fov, 0x30);
+U13FCA8_CHECK(ObjCamData, default_roll, 0x34);
 U13FCA8_CHECK(ObjCamData, field_38, 0x38);
 U13FCA8_CHECK(ObjCamData, field_3b, 0x3b);
 U13FCA8_CHECK(ObjCamData, home_request, 0x39);
@@ -76,7 +76,7 @@ U13FCA8_CHECK(ObjCamData, field_c0, 0xc0);
 U13FCA8_CHECK(ObjCamData, defaultRadius, 0xc8);
 U13FCA8_CHECK(ObjCamData, min_radius, 0xd0);
 U13FCA8_CHECK(ObjCamData, max_radius, 0xd4);
-U13FCA8_CHECK(ObjCamData, field_e0, 0xe0);
+U13FCA8_CHECK(ObjCamData, preset_roll, 0xe0);
 U13FCA8_SIZE(ObjCamData, 0xe4);
 
 // Pad/stick input block passed to the camera controls.

@@ -1774,9 +1774,9 @@ void YS__VOICE__deletingDtor(void** p) {
 namespace n001b0210 {
 void YS__VOICE__request(YsVoice* p, s32 a1, s32 a2, s32 a3) asm("YS__VOICE__request");
 void YS__VOICE__request(YsVoice* p, s32 a1, s32 a2, s32 a3) {
-    if ((p->field_8 < 0 && p->field_10 == 0) || a2 >= p->field_c) {
-        p->field_8 = a1;
-        p->field_c = a2;
+    if ((p->request_id < 0 && p->field_10 == 0) || a2 >= p->request_priority) {
+        p->request_id = a1;
+        p->request_priority = a2;
         p->field_18 = a3;
     }
 }

@@ -41,7 +41,7 @@ struct LmPlayer : YsObj {
     LmPlayerW5 field_9f4;       // 0x9f4
     u8 pad_0xa08[0x138];
     u8* field_b40;              // 0xb40
-    void* field_b44;            // 0xb44 YS::FIELD_COMMAND
+    void* command;            // 0xb44 YS::FIELD_COMMAND
 };
 
 #define LMP_CHECK(f, o) typedef char check_LmPlayer_##f[(offsetof(LmPlayer, f) == (o)) ? 1 : -1]
@@ -50,7 +50,7 @@ LMP_CHECK(field_514, 0x514);
 LMP_CHECK(flags_588, 0x588);
 LMP_CHECK(field_9f4, 0x9f4);
 LMP_CHECK(field_b40, 0xb40);
-LMP_CHECK(field_b44, 0xb44);
+LMP_CHECK(command, 0xb44);
 #undef LMP_CHECK
 
 // Object passed to kn__MotionPrototype0__calcLimitValue by func_001d2398, and the block at its +0x12c.

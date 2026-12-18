@@ -25,7 +25,7 @@ struct FriendLayout {
     char _padc64[0xcd8 - 0xc64];
     u32 field_cd8;      // 0xcd8 cleared by warpCntrl
     f32 field_cdc;      // 0xcdc set to 480.0f by warpCntrl
-    u32 field_ce0;      // 0xce0 counted up by warpCntrl
+    u32 warp_count;      // 0xce0 counted up by warpCntrl
     char _padce4[8];
     u32 field_cec;      // 0xcec compared with field_9f4 (func_0010cdd8)
     char _padcf0[8];
@@ -42,7 +42,7 @@ typedef char check_FriendLayout_state[(KN_FRIEND_OFF(state) == 0xb6c) ? 1 : -1];
 typedef char check_FriendLayout_flags_b7c[(KN_FRIEND_OFF(flags_b7c) == 0xb7c) ? 1 : -1];
 typedef char check_FriendLayout_field_ba0[(KN_FRIEND_OFF(field_ba0) == 0xba0) ? 1 : -1];
 typedef char check_FriendLayout_field_cd8[(KN_FRIEND_OFF(field_cd8) == 0xcd8) ? 1 : -1];
-typedef char check_FriendLayout_field_ce0[(KN_FRIEND_OFF(field_ce0) == 0xce0) ? 1 : -1];
+typedef char check_FriendLayout_warp_count[(KN_FRIEND_OFF(warp_count) == 0xce0) ? 1 : -1];
 typedef char check_FriendLayout_toScript[(KN_FRIEND_OFF(toScript) == 0xcf8) ? 1 : -1];
 typedef char check_FriendLayout_size[(sizeof(FriendLayout) == 0xd00) ? 1 : -1];
 

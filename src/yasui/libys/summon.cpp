@@ -249,16 +249,16 @@ void func_001c83f8(u32 th)
     YsSumObj* o = (YsSumObj*)func_001050d8(3328);
     YS__SUMMON__SUMMON(o, func_0016e920(e->model), &pos, 0.0f);
     if (first) {
-        func_001dc920(pl->field_b68);
-        pl->field_b68 = 0;
+        func_001dc920(pl->effect);
+        pl->effect = 0;
         func_00188120(o->act_bytes, "appear");
         summon_mode = 1;
         dk__LAYER_MISSION__off();
         while (func_00197920()) func_00102448(th, 0);
         dk__LAYER_MISSION__on();
     } else {
-        func_001dc840(pl->field_b68);
-        pl->field_b68 = 0;
+        func_001dc840(pl->effect);
+        pl->effect = 0;
         YS__MOTION__start_2(pl->motion, 130, 0.0f, 0.0f);
         func_0017f5e0(pl->motion, 0, 0, 0.0f, 0.0f);
         pos = func_001a7888(&pos, 0x10000, 200.0f, 300.0f);

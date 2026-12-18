@@ -34,7 +34,7 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void dk__WM_GLANDING_INFO__dtor(u8* p) asm("dk__WM_GLANDING_INFO__dtor");
 void dk__WM_GLANDING_INFO__dtor(u8* p) {
     *(void**)p = dk_wm_glanding_info_vtable;
-    u32 x = ((DkWmGlandingInfo*)p)->field_2584;
+    u32 x = ((DkWmGlandingInfo*)p)->file_buf;
     func_00170950(x);
     D_00361e00 = (D_00361e00 == p) ? 0 : D_00361e00;
     ARR(8376, 9600)
@@ -77,7 +77,7 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void dk__WM_GLANDING_INFO__dtor_2(u8* p) asm("dk__WM_GLANDING_INFO__dtor_2");
 void dk__WM_GLANDING_INFO__dtor_2(u8* p) {
     *(void**)p = dk_wm_glanding_info_vtable;
-    u32 x = ((DkWmGlandingInfo*)p)->field_2584;
+    u32 x = ((DkWmGlandingInfo*)p)->file_buf;
     func_00170950(x);
     D_00361e00 = (D_00361e00 == p) ? 0 : D_00361e00;
     ARR(8376, 9600)
@@ -120,7 +120,7 @@ static inline void Free(void* p) { Alloc* al = ((Holder*)dk_obj2d_heap)->al; al-
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) asm("dk__WM_GLANDING_INFO__dtor_delete");
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) {
     *(void**)self = &dk_wm_glanding_info_vtable;
-    func_00170950((s32)((DkWmGlandingInfo*)self)->field_2584);
+    func_00170950((s32)((DkWmGlandingInfo*)self)->file_buf);
     D_00361e00 = (D_00361e00 == self) ? 0 : D_00361e00;
     if (self + 0x20b8) {
         u8* p = self + 0x2580;

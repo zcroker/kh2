@@ -15,7 +15,7 @@
 // YS::BTLOBJ / PIERROT game object (same base as YsPartyObj in yasui/libys/party_obj.h). The fields up to
 // 0xb44 are YS::BTLOBJ (yasui/libys/btlobj_obj.h): old field_9b4 -> se_bank_p, field_9f4 -> target.
 struct YsU1bObj : YsBtlObj {
-    void* field_b44;         // 0xb44 player command object
+    void* command;         // 0xb44 player command object
     u8 pad_0xb48[0x4];
     u8 field_b4c;            // 0xb4c
     u8 pad_0xb4d[0x3];
@@ -23,7 +23,7 @@ struct YsU1bObj : YsBtlObj {
 U1B_CHECK(YsU1bObj, mask_abc, 0xabc);
 U1B_CHECK(YsU1bObj, attacker, 0xae4);
 U1B_CHECK(YsU1bObj, field_aec, 0xaec);
-U1B_CHECK(YsU1bObj, field_b44, 0xb44);
+U1B_CHECK(YsU1bObj, command, 0xb44);
 U1B_CHECK(YsU1bObj, field_b4c, 0xb4c);
 typedef char check_u1b_YsU1bObj_size[(sizeof(YsU1bObj) == 0xb50) ? 1 : -1];
 #define U1B_OBJ(p) ((YsU1bObj*)(p))
@@ -57,23 +57,23 @@ struct YsLimitCount {
     u32 image[2];            // 0x04 set_image output
     u32 flags_c;             // 0x0c (YS::LIMIT+0x74)
     u8 pad_0x10[0x1c];
-    u32 field_2c;            // 0x2c hit count (returned by reset_hit_counter)
+    u32 hit_count;            // 0x2c hit count (returned by reset_hit_counter)
     u8 pad_0x30[8];
-    u32 field_38;            // 0x38 score (YS::LIMIT+0xa0)
+    u32 score;            // 0x38 score (YS::LIMIT+0xa0)
     u8 pad_0x3c[4];
 };
 
 // YS::LIMIT (task object of the limit command).
 struct YsLimit {
     YsLimitData* data;       // 0x00
-    u32 field_4;             // 0x04 bar handle
+    u32 bar;             // 0x04 bar handle
     u32 field_8;             // 0x08
     u8* owner;               // 0x0c
     u8* member[2];           // 0x10 up to two other party members
     YsLimitPax pax;          // 0x18
     u8* vm;                  // 0x34 YS::VM
     u32 field_38;            // 0x38
-    s32 field_3c;            // 0x3c special command count
+    s32 special_command_count;            // 0x3c special command count
     u32 flags_40;            // 0x40
     u32 field_44;            // 0x44 points at voice
     YsVoice voice;      // 0x48 YS::VOICE
@@ -84,7 +84,7 @@ U1B_CHECK(YsLimit, owner, 0xc);
 U1B_CHECK(YsLimit, member, 0x10);
 U1B_CHECK(YsLimit, pax, 0x18);
 U1B_CHECK(YsLimit, vm, 0x34);
-U1B_CHECK(YsLimit, field_3c, 0x3c);
+U1B_CHECK(YsLimit, special_command_count, 0x3c);
 U1B_CHECK(YsLimit, flags_40, 0x40);
 U1B_CHECK(YsLimit, field_44, 0x44);
 U1B_CHECK(YsLimit, voice, 0x48);

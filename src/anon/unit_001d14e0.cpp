@@ -29,7 +29,7 @@ void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
     *(void**)o = &D_003524b8;
     ((LmPlayer*)o)->flags_588 |= 0x4000000;
-    YS__FIELD_COMMAND__set_minigame((u32)((LmPlayer*)o)->field_b44, &D_0036e3a8, 2);
+    YS__FIELD_COMMAND__set_minigame((u32)((LmPlayer*)o)->command, &D_0036e3a8, 2);
 }
 }  // namespace n001d14e0
 
@@ -45,7 +45,7 @@ void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
     *(u8**)o = D_003524b8;
     ((LmPlayer*)o)->flags_588 |= 0x4000000;
-    YS__FIELD_COMMAND__set_minigame(((LmPlayer*)o)->field_b44, D_0036e3a8, 2);
+    YS__FIELD_COMMAND__set_minigame(((LmPlayer*)o)->command, D_0036e3a8, 2);
 }
 }  // namespace n001d1540
 

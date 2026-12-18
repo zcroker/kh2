@@ -313,7 +313,7 @@ void kn__Friend__warpCntrl(u8* p, void* v) {
     u8* o = (u8*)((kn::FriendLayout*)p)->personality;
     (*(void (**)(void*))(*(u32*)o + 48))(o);
     func_00176a60(p, 30.0f);
-    ((kn::FriendLayout*)p)->field_ce0 += 1;
+    ((kn::FriendLayout*)p)->warp_count += 1;
     ((kn::FriendLayout*)p)->field_cdc = 480.0f;
     ((kn::FriendLayout*)p)->field_cd8 = 0;
 }

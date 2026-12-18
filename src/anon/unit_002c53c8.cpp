@@ -311,7 +311,7 @@ void func_002c5980(u8* p) {
     s32* t = (s32*)((WmPlayer*)p)->field_b40;
     if (t[0] == 2) id = t[1];
     WmCmdSlot* s = &((WmPlayer*)p)->field_cmd->slot;
-    u8* r = YS__COMMAND_ELEM__Get(s->field_26);
+    u8* r = YS__COMMAND_ELEM__Get(s->elem_id);
     u16 k = ((CmdElemV*)r)->kind;
     if (k == 159 || k == 518) id = *s->field_2c;
     worldmap__Player__update_landing_info(p, id);

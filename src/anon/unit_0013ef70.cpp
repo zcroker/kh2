@@ -399,7 +399,7 @@ void dk__ObjCamera__reset(u8* p) {
     p[56] = 0;
     p[59] = 0;
     asm volatile("sqc2 $vf0, 0(%0)" : : "r"(p + 160) : "memory");
-    *(u32*)&((ObjCamData*)p)->field_34 = 0;
+    *(u32*)&((ObjCamData*)p)->default_roll = 0;
     if (((ObjCamData*)p)->target) {
         f32 x = dk__ObjCamera__getTargetYaw(p);
         ((ObjCamData*)p)->field_50 = x;
@@ -419,10 +419,10 @@ void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32d
 void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     f32 f0 = 0.0f, f1 = 0.0f;
-    f0 = ((ObjCamData*)r4)->field_dc;
-    f1 = ((ObjCamData*)r4)->field_e0;
-    ((ObjCamData*)r4)->field_30 = f0;
-    ((ObjCamData*)r4)->field_34 = f1;
+    f0 = ((ObjCamData*)r4)->preset_fov;
+    f1 = ((ObjCamData*)r4)->preset_roll;
+    ((ObjCamData*)r4)->default_fov = f0;
+    ((ObjCamData*)r4)->default_roll = f1;
 }
 }  // namespace n0013f5f0
 

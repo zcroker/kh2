@@ -36,7 +36,7 @@ struct Ta80YsObj {
     u32 flags_588;         // 0x588
     u32 flags_58c;         // 0x58c
     u8 pad_0x590[0x428];
-    u32 field_9b8;         // 0x9b8 passed to YS__VOICE__stop
+    u32 voice;         // 0x9b8 passed to YS__VOICE__stop
     u8 pad_0x9bc[0x38];
     u32 field_9f4;         // 0x9f4
     u32 field_9f8;         // 0x9f8
@@ -319,7 +319,7 @@ TA80_CHECK(Ta80YsObj, flags_108, 0x108);
 TA80_CHECK(Ta80YsObj, flags_10c, 0x10c);
 TA80_CHECK(Ta80YsObj, flags_588, 0x588);
 TA80_CHECK(Ta80YsObj, flags_58c, 0x58c);
-TA80_CHECK(Ta80YsObj, field_9b8, 0x9b8);
+TA80_CHECK(Ta80YsObj, voice, 0x9b8);
 TA80_CHECK(Ta80YsObj, field_9f4, 0x9f4);
 TA80_CHECK(Ta80YsObj, field_9f8, 0x9f8);
 TA80_CHECK(Ta80YsObj, cmd_aa4, 0xaa4);

@@ -479,20 +479,20 @@ void func_002d4e30(u8* o)
         u8* m = s->motion;
         if ((s->flags_160 & 0x10) && 0.0f < s->movement[3]) YS__MOTION__start_2(m, 0, 8.0f, 0.0f);
     }
-    if (s->field_c34) {
-        if (func_001dc9d0(s->field_c34)) {
-            *func_001dc5f8(s->field_c34) = YS__OBJ__get_target_pos(s->target_obj);
+    if (s->target_effect) {
+        if (func_001dc9d0(s->target_effect)) {
+            *func_001dc5f8(s->target_effect) = YS__OBJ__get_target_pos(s->target_obj);
         } else {
-            func_001dc920(s->field_c34);
-            s->field_c34 = 0;
+            func_001dc920(s->target_effect);
+            s->target_effect = 0;
         }
     }
-    if (s->field_c30) {
-        if (func_001dc9d0(s->field_c30)) {
-            *func_001dc5f8(s->field_c30) = YS__OBJ__get_target_pos(o);
+    if (s->self_effect) {
+        if (func_001dc9d0(s->self_effect)) {
+            *func_001dc5f8(s->self_effect) = YS__OBJ__get_target_pos(o);
         } else {
-            func_001dc920(s->field_c30);
-            s->field_c30 = 0;
+            func_001dc920(s->self_effect);
+            s->self_effect = 0;
         }
     }
 }

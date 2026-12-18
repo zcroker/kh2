@@ -719,7 +719,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
     case 16: ANM(obj)->field_9b0 = cmd->a; break;
     case 17:
         if (cmd->argc != 0) { s32 x = ctx->x14; if (x != cmd->a) break; }
-        if (ANM(obj)->field_b28) YS__MAGIC__shot(ANM(obj)->field_b28);
+        if (ANM(obj)->magic) YS__MAGIC__shot(ANM(obj)->magic);
         break;
     case 19: YS__OBJ__footprint(obj, cmd->a); break;
     case 21:

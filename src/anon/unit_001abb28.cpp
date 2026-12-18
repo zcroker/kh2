@@ -1020,7 +1020,7 @@ void YS__WINDOW_TALK__WINDOW_TALK(u8* p, u32 a) {
     w->win.vt = ys_window_talk_vtable;
     YS__WINDOW_BASE__set_tail(&w->tail, 1, 1, 0);
     YsMessageDraw* q = &w->win.msg;
-    YS__MESSAGEDRAW__set_page(q, q->field_c);
+    YS__MESSAGEDRAW__set_page(q, q->page);
 }
 }
 
@@ -1038,7 +1038,7 @@ void YS__WINDOW_TALK__ctor_dup(u8* o, u32 a) {
     w->win.vt = ys_window_talk_vtable;
     YS__WINDOW_BASE__set_tail(&w->tail, 1, 1, 0);
     YsMessageDraw* b = &w->win.msg;
-    YS__MESSAGEDRAW__set_page(b, b->field_c);
+    YS__MESSAGEDRAW__set_page(b, b->page);
 }
 }
 

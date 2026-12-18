@@ -4,10 +4,10 @@
 // Parameter block behind ys_pref_player (fields seen in this unit).
 struct U1a28f8Pref {
     u8 pad_0x0[0x3c];
-    f32 field_3c;   // 0x3c velocity damping factor (YS::ACTION_FLYBLOW)
+    f32 flyblow_damping;   // 0x3c velocity damping factor (YS::ACTION_FLYBLOW)
     f32 field_40;   // 0x40 scales the minimum speed
 };
-YS_OBJ_CHECK(U1a28f8Pref, field_3c, 0x3c);
+YS_OBJ_CHECK(U1a28f8Pref, flyblow_damping, 0x3c);
 YS_OBJ_CHECK(U1a28f8Pref, field_40, 0x40);
 
 // Object movement helpers (0x1a28b8-0x1a2a50), the end of the file before YS::ITEM: a forwarder,
@@ -60,7 +60,7 @@ void YS__ACTION_FLYBLOW__Break(u8*) asm("YS__ACTION_FLYBLOW__Break");
 void YS__ACTION_FLYBLOW__control(u32, u8* o) asm("YS__ACTION_FLYBLOW__control");
 void YS__ACTION_FLYBLOW__control(u32, u8* o) {
     u8* v = o + 32;
-    vu_scale(v, ((U1a28f8Pref*)ys_pref_player)->field_3c);
+    vu_scale(v, ((U1a28f8Pref*)ys_pref_player)->flyblow_damping);
     if (vu_len(v) < ((YsObj*)o)->field_f4) {
         f32 z = 0.0f;
         YS__MOTION__start_2(o + 320, YS__ACTION_BLOW__GetLandMotion(o), z, z);

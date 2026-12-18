@@ -50,11 +50,11 @@ YPC_CHECK(YsCmdOverride, level, 0x20);
 // YS::RECOM part at PLAYER_COMMAND +0x9f8 as worldmap::Player reads it.
 struct WmCmdSlot {
     u8 pad_0x0[0x26];
-    u16 field_26;                   // 0x26: command elem id for YS__COMMAND_ELEM__Get
+    u16 elem_id;                   // 0x26: command elem id for YS__COMMAND_ELEM__Get
     u8 pad_0x28[0x4];
     s32* field_2c;                  // 0x2c
 };
-YPC_CHECK(WmCmdSlot, field_26, 0x26);
+YPC_CHECK(WmCmdSlot, elem_id, 0x26);
 YPC_CHECK(WmCmdSlot, field_2c, 0x2c);
 
 // YS::PLAYER_COMMAND, 0xab4 bytes.
@@ -96,7 +96,7 @@ struct YsPlayerCommand {
             u8 field_9f8[0xa18 - 0x9f8];
             s32 field_a18;      // 0xa18
             u8 pad_a1c[2];
-            u16 cmd_elem_id;    // 0xa1e command elem id (WmCmdSlot::field_26)
+            u16 cmd_elem_id;    // 0xa1e command elem id (WmCmdSlot::elem_id)
             u8 pad_a20[4];
             u32* field_a24;     // 0xa24 (WmCmdSlot::field_2c)
         };

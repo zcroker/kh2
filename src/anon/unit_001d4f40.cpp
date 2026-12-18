@@ -36,7 +36,7 @@ u32 YS__MISSION_COUNT__set(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__MISS
 u32 YS__MISSION_COUNT__set_steps(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__MISSION_COUNT__set_steps");
 u32 YS__MISSION_COUNT__set_steps(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 offset = a1;
-    u32 stride = ((U1d4f40CountObj*)a0)->field_238;
+    u32 stride = ((U1d4f40CountObj*)a0)->step;
     u32 base = ((U1d4f40CountObj*)a0)->count;
     offset *= stride;
     base += offset;
@@ -49,7 +49,7 @@ namespace n001d4fd0 {
 u32 YS__MISSION_COUNT__set(u32, u32, u32, u32) asm("YS__MISSION_COUNT__set");
 u32 func_001d4fd0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d4fd0");
 u32 func_001d4fd0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__MISSION_COUNT__set(a0, (u32)((U1d4f40CountObj*)a0)->count + (u32)((U1d4f40CountObj*)a0)->field_240, a2, a3);
+    return YS__MISSION_COUNT__set(a0, (u32)((U1d4f40CountObj*)a0)->count + (u32)((U1d4f40CountObj*)a0)->count_bias, a2, a3);
 }
 } // n001d4fd0
 
@@ -59,10 +59,10 @@ u32 YS__LEVELUP__AddExp(...) asm("YS__LEVELUP__AddExp");
 u32 func_001d4ff0(u8* a0) asm("func_001d4ff0");
 u32 func_001d4ff0(u8* a0) {
     U1d4f40CountObj* o = (U1d4f40CountObj*)a0;
-    s32 d = o->field_238;
+    s32 d = o->step;
     s32 n = o->count;
     s32 q = (n + d - 1) / d;
-    u32 v = o->field_23c;
+    u32 v = o->max_steps;
     if ((s32)v >= q) {
         v = (u32)q;
     }

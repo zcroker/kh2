@@ -23,9 +23,9 @@ YS_FRIEND_CHECK(YsFriendSub, flags_8, 0x8);
 // The record at YsFriendObj.field_12c.
 struct YsFriendRec {
     u8 pad_0x0[0x18];
-    f32 field_18;  // 0x18 stun time, scaled into YsFriendObj.stun_timer on death
+    f32 stun_time;  // 0x18 stun time, scaled into YsFriendObj.stun_timer on death
 };
-YS_FRIEND_CHECK(YsFriendRec, field_18, 0x18);
+YS_FRIEND_CHECK(YsFriendRec, stun_time, 0x18);
 
 // The record returned by func_00177860.
 struct YsFriendInfo {

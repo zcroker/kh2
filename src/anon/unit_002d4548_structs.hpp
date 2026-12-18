@@ -22,8 +22,8 @@ struct MGOPlayer : YsObj {
     u8* field_c18;          // 0xc18 (object: its +0x140 gets a motion)
     u32 field_c1c;          // 0xc1c (object handle; set by Ti__MGOarashiPiglet__set_field3100)
     f32 face_dir[4];       // 0xc20 (direction; [0] set to +-1, [3] flag)
-    u32 field_c30;          // 0xc30 (effect handle)
-    u32 field_c34;          // 0xc34 (effect handle)
+    u32 self_effect;          // 0xc30 (effect handle)
+    u32 target_effect;          // 0xc34 (effect handle)
     u32 tornado_obj;          // 0xc38 (MGOarashiGimObj for the tornado attack)
     s32 field_c3c;          // 0xc3c
 };
@@ -32,7 +32,7 @@ U2D4548_CHECK(MGOPlayer, field_bf0, 0xbf0);
 U2D4548_CHECK(MGOPlayer, target_obj, 0xc14);
 U2D4548_CHECK(MGOPlayer, field_c1c, 0xc1c);
 U2D4548_CHECK(MGOPlayer, face_dir, 0xc20);
-U2D4548_CHECK(MGOPlayer, field_c30, 0xc30);
+U2D4548_CHECK(MGOPlayer, self_effect, 0xc30);
 U2D4548_CHECK(MGOPlayer, tornado_obj, 0xc38);
 U2D4548_CHECK(MGOPlayer, field_c3c, 0xc3c);
 

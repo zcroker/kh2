@@ -58,7 +58,7 @@ struct HmPo : YsObj {
     u8 pad_0xbd4[0x10];
     f32 field_be4;       // 0xbe4
     u8 pad_0xbe8[0x8];
-    f32 field_bf0;       // 0xbf0, timer decremented by the frame time
+    f32 hit_timer;       // 0xbf0, timer decremented by the frame time
 };
 HM_CHECK(HmPo, run_effect_id, 0xb14);
 HM_CHECK(HmPo, horizontal_pos, 0xb18);
@@ -69,7 +69,7 @@ HM_CHECK(HmPo, field_ba0, 0xba0);
 HM_CHECK(HmPo, separate_blow, 0xbc0);
 HM_CHECK(HmPo, field_bd0, 0xbd0);
 HM_CHECK(HmPo, field_be4, 0xbe4);
-HM_CHECK(HmPo, field_bf0, 0xbf0);
+HM_CHECK(HmPo, hit_timer, 0xbf0);
 
 // Ti::MGHachimitsuGopher
 struct HmGopher : YsObj {

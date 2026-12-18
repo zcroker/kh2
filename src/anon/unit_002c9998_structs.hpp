@@ -22,7 +22,7 @@ struct DkWmGlandingInfo {
     u8 pad_0x0274[0x408 - 0x274];
     u8 items_408[0x2580 - 0x408]; // 0x0408 arrays of 0x198-byte objects (destroyed in the dtors)
     u32 handle_2580;         // 0x2580 passed to to_236830
-    u32 field_2584;          // 0x2584 passed to func_00170950 in the dtors
+    u32 file_buf;          // 0x2584 passed to func_00170950 in the dtors
     u32 id_2588;             // 0x2588 start argument (compared in dk__WM_GLANDING_INFO__start)
     u32 index_258c;          // 0x258c index into the s16 table D_003757e0
 };

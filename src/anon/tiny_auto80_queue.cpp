@@ -12241,7 +12241,7 @@ void YS__LIMIT__ComboHit();  // 0x001b5ab0: definition moved into src/anon/unit_
 
 void duplicate_unplaced_001b6c60(u8* a0) {
     u8* s0 = a0;
-    YS__VOICE__stop(((Ta80YsObj*)a0)->field_9b8);
+    YS__VOICE__stop(((Ta80YsObj*)a0)->voice);
     u8* b = (u8*)0x00330000;
     b[-4012] = 0;
     u32 p = func_001050d8(32);

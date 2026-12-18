@@ -43,7 +43,7 @@ static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
 }
 static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     *(void***)p = dk_wm_landing_info_vtable;
-    func_00170950((void*)((WmLandingInfo*)p)->field_bc);
+    func_00170950((void*)((WmLandingInfo*)p)->file_buf);
     D_00361dd8 = (D_00361dd8 == p) ? 0 : D_00361dd8;
     DestroyArr2c7e68(p + 5120, p + 5936, 408);
     Seq2c7e68(p + 4712);
@@ -98,7 +98,7 @@ static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
 }
 static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     *(void***)p = dk_wm_landing_info_vtable;
-    func_00170950((void*)((WmLandingInfo*)p)->field_bc);
+    func_00170950((void*)((WmLandingInfo*)p)->file_buf);
     D_00361dd8 = (D_00361dd8 == p) ? 0 : D_00361dd8;
     DestroyArr2c7e68(p + 5120, p + 5936, 408);
     Seq2c7e68(p + 4712);
@@ -159,7 +159,7 @@ struct W290Big : W290B0 {
 };
 inline W290Big::~W290Big() {
         *(void***)this = dk_wm_landing_info_vtable;
-        func_00170950(((WmLandingInfo*)this)->field_bc);
+        func_00170950(((WmLandingInfo*)this)->file_buf);
         u32 t = D_00361dd8;
         if (t == (u32)this) t = 0;
         D_00361dd8 = t;

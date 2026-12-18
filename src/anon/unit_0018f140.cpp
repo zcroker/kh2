@@ -897,7 +897,7 @@ void func_0018ff28(BD_VALUE* bd) {
 namespace n0018ff38 {
 void func_0018ff38(BD_VALUE* bd) asm("func_0018ff38");
 void func_0018ff38(BD_VALUE* bd) {
-    bd[0].i = ((YsLimit*)bd[0].p)->field_3c;
+    bd[0].i = ((YsLimit*)bd[0].p)->special_command_count;
 }
 }  // namespace n0018ff38
 

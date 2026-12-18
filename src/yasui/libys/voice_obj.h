@@ -9,8 +9,8 @@
 struct YsVoice {
     u32 vt;                 // 0x00
     s32 active;             // 0x04 1 when the bank is bound, 2 once a voice bar entry is found
-    s32 field_8;            // 0x08 request id (< 0 when idle; -1 on reset)
-    s32 field_c;            // 0x0c request priority
+    s32 request_id;            // 0x08 request id (< 0 when idle; -1 on reset)
+    s32 request_priority;            // 0x0c request priority
     s32 field_10;           // 0x10
     s32 field_14;           // 0x14 0x1800 on reset
     s32 field_18;           // 0x18 set by YS__VOICE__request
@@ -19,7 +19,7 @@ struct YsVoice {
         s32 bank;           // result of YS__VOICE__GetBank (party)
     };
 };
-typedef char check_ysv_8[(offsetof(YsVoice, field_8) == 0x8) ? 1 : -1];
+typedef char check_ysv_8[(offsetof(YsVoice, request_id) == 0x8) ? 1 : -1];
 typedef char check_ysv_18[(offsetof(YsVoice, field_18) == 0x18) ? 1 : -1];
 typedef char check_ysv_data[(offsetof(YsVoice, data) == 0x1c) ? 1 : -1];
 typedef char check_ysv_size[(sizeof(YsVoice) == 0x20) ? 1 : -1];

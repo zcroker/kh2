@@ -78,7 +78,7 @@ struct YsAnmObj {
     f32 field_af0;            // 0xaf0
     f32 field_af4;            // 0xaf4
     u8 pad_af8[0x30];
-    u32 field_b28;            // 0xb28 magic handle (YS__MAGIC__shot)
+    u32 magic;            // 0xb28 magic handle (YS__MAGIC__shot)
     u8 pad_b2c[0x18];
     YsPlayerCommand* command; // 0xb44 YS::PLAYER_COMMAND (playercommand_obj.h)
 };
@@ -100,7 +100,7 @@ U188848_CHECK(YsAnmObj, field_9b4, 0x9b4);
 U188848_CHECK(YsAnmObj, field_abc, 0xabc);
 U188848_CHECK(YsAnmObj, field_af0, 0xaf0);
 U188848_CHECK(YsAnmObj, field_af4, 0xaf4);
-U188848_CHECK(YsAnmObj, field_b28, 0xb28);
+U188848_CHECK(YsAnmObj, magic, 0xb28);
 U188848_CHECK(YsAnmObj, command, 0xb44);
 
 // YS::ANMATR: only the owner object and one byte are touched here.

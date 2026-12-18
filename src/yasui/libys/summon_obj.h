@@ -12,10 +12,10 @@
 // (func_001d14a0, ys_player) share this layout.
 struct YsSumObj : YsObj {
     u8 pad_0x9b4[0x1b4];
-    u32 field_b68;              // 0xb68 handle passed to func_001dc920 / func_001dc840, then cleared
+    u32 effect;              // 0xb68 handle passed to func_001dc920 / func_001dc840, then cleared
     u8 pad_0xb6c[0x194];
 };
-YS_CHECK_OFFSET(YsSumObj, field_b68, 0xb68);
+YS_CHECK_OFFSET(YsSumObj, effect, 0xb68);
 typedef char check_YsSumObj_size[(sizeof(YsSumObj) == 0xd00) ? 1 : -1];
 
 // Float parameter block at *ys_pref_player.

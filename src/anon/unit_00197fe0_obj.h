@@ -17,9 +17,9 @@
 // YS::EVENT made by YS::STDOBJ::start_camera (176 bytes); only one field is known.
 struct StdEvent {
     u8 pad_0x0[8];
-    u8* field_8;             // 0x08 set to the object's ryj::PAX before YS::EVENT::start
+    u8* pax;             // 0x08 set to the object's ryj::PAX before YS::EVENT::start
 };
-U197_CHECK(StdEvent, field_8, 0x8);
+U197_CHECK(StdEvent, pax, 0x8);
 
 
 
@@ -38,8 +38,8 @@ U197_CHECK(StdObj, owner, 0xaf8);
 // Object behind the global pointer ys_player.
 struct StdGlobal34e948 {
     u8 pad_0x0[0xb44];
-    u8* field_b44;           // 0xb44 object given to YS__PLAYER_COMMAND__set_special_command
+    u8* command;           // 0xb44 object given to YS__PLAYER_COMMAND__set_special_command
 };
-U197_CHECK(StdGlobal34e948, field_b44, 0xb44);
+U197_CHECK(StdGlobal34e948, command, 0xb44);
 
 #endif

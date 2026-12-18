@@ -204,7 +204,7 @@ V3* func_002cbed8r(V3*, void*) asm("func_002cbed8");
 V3* func_002eaf48r(V3*, u8*, s32) asm("Ts__ACTION_SKATEBOARDEDGE__Start");
 extern "C" void Ts__CheckEdge(u8* self) {
     if (skateboard_is_action_3d_or_33(self)) return;
-    void* t = YS__UNIT_GROUP__Search(((TsSkateObj*)self)->field_b4c);
+    void* t = YS__UNIT_GROUP__Search(((TsSkateObj*)self)->unit_group_id);
     if (!t) return;
     if (!YS__OBJ__set_path(self, -1, t)) return;
     void* m = ((TsSkateObj*)self)->path_vp;

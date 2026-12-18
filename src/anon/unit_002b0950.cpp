@@ -328,7 +328,7 @@ void Tz__JmPuzzle__SetupItemGet(void)
     func_00139620(o);
     func_00138c68(o, x, y);
     func_00139688(o);
-    ((DkSpriteMessage*)o)->text = func_00192048(((JmItemEntry*)info)->field_a);
+    ((DkSpriteMessage*)o)->text = func_00192048(((JmItemEntry*)info)->msg_id);
     Tz__ItemPicDraw__SetData(30062, D_0035f14c, D_0035f148, jiminy_layout, 0, 0, D_00374ce8);  // store_globals_quad
     store_global_and_clear_flag((u8*)jm_puzzle_cursor + 21624);  // store_global_and_clear_flag
     func_00281e20();

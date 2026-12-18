@@ -512,8 +512,8 @@ void dk__ObjCamera__copyFromEventCamera(u8* p) {
     u8* q = p + 16;
     eventcamera_get_saved_position(&t);
     if ((Q16*)q != &t) copyQ(q, &t);
-    ((ObjCamData*)p)->field_20 = eventcamera_get_saved_fov();
-    ((ObjCamData*)p)->field_24 = eventcamera_get_saved_roll();
+    ((ObjCamData*)p)->fov = eventcamera_get_saved_fov();
+    ((ObjCamData*)p)->roll = eventcamera_get_saved_roll();
     dk__EventCamera__resetEventInterpolation();                       
 }
 }  // namespace n001407d0
@@ -786,8 +786,8 @@ void dk__ObjCamera__loadPreset(u32 a, u32 b, u32 c, u32 d)
 {
     ObjCamData* p = (ObjCamData*)a;
     s32 i = b * 6;
-    p->field_dc = Get(i);
-    p->field_e0 = 0.0f;
+    p->preset_fov = Get(i);
+    p->preset_roll = 0.0f;
     dk__ObjCamera__setDefaultFovRoll(p);                         
     dk__ObjCamera__initAngle(p);
     p->defaultRadius = Get(i + 1);

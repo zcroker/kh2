@@ -14,14 +14,14 @@ struct U1d4f40CountObj {
     u8 pad_0x0[0x2c];
     s32 count;                // 0x02c current count (as YS::MISSION2D 0x2c)
     u8 pad_0x30[0x238 - 0x30];
-    s32 field_238;            // 0x238 step: count is advanced by n * field_238
-    s32 field_23c;            // 0x23c upper limit of (count + field_238 - 1) / field_238
-    s32 field_240;            // 0x240 added to count
+    s32 step;            // 0x238 step: count is advanced by n * step
+    s32 max_steps;            // 0x23c upper limit of (count + step - 1) / step
+    s32 count_bias;            // 0x240 added to count
 };
 U1D4F40_CHECK(U1d4f40CountObj, count, 0x2c);
-U1D4F40_CHECK(U1d4f40CountObj, field_238, 0x238);
-U1D4F40_CHECK(U1d4f40CountObj, field_23c, 0x23c);
-U1D4F40_CHECK(U1d4f40CountObj, field_240, 0x240);
+U1D4F40_CHECK(U1d4f40CountObj, step, 0x238);
+U1D4F40_CHECK(U1d4f40CountObj, max_steps, 0x23c);
+U1D4F40_CHECK(U1d4f40CountObj, count_bias, 0x240);
 
 // Record updated by YS__SCORE__update: a rank byte and a value word.
 struct U1d4f40Score {
