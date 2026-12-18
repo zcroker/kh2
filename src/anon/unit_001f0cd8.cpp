@@ -156,10 +156,10 @@ static inline void W248Scale(void* row, f32 s) {
 }
 /*TARGET 001f0dc0*/
 // 0x001eab40: definition moved into src/anon/unit_001e8ac8.cpp
-void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) asm("pppMatrixLoopXZY");
+void pppMatrixLoopXZY(u8* o, u32 a1, PppCmd* x) asm("pppMatrixLoopXZY");
 // 0x001eab40: definition moved into src/anon/unit_001e8ac8.cpp
-void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) {
-    s32* off = ((PppCmd*)x)->offs;
+void pppMatrixLoopXZY(u8* o, u32 a1, PppCmd* x) {
+    s32* off = x->offs;
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
     f32* scl = (f32*)(o + off[2] + 160);
@@ -182,9 +182,9 @@ static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
 /*TARGET 001f0ea8*/
-void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) asm("pppMatrixLoopYXZ");
-void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) {
-    s32* off = ((PppCmd*)x)->offs;
+void pppMatrixLoopYXZ(u8* o, u32 a1, PppCmd* x) asm("pppMatrixLoopYXZ");
+void pppMatrixLoopYXZ(u8* o, u32 a1, PppCmd* x) {
+    s32* off = x->offs;
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
     f32* scl = (f32*)(o + off[2] + 160);

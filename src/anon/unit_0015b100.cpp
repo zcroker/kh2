@@ -203,7 +203,7 @@ void dk__Exp__update(u32 expLayout) {
 namespace n0015b5d8 {
 void func_0015b5d8(u32 expLayout) asm("_ZN2dk3Exp4drawEv");
 void func_0015b5d8(u32 expLayout) {
-    u32 s1 = expLayout;
+    DkExpLayout* s1 = (DkExpLayout*)expLayout;
     s32 n;
     u32 s3;
     u32 digitX;
@@ -222,22 +222,22 @@ void func_0015b5d8(u32 expLayout) {
 
     func_00139170();
     s3 = 0;
-    if (((DkExpLayout*)s1)->digit_count <= 0) {
+    if (s1->digit_count <= 0) {
         return;
     }
-    digitX = (u32)((DkExpLayout*)s1)->digit_x;
-    digits = (u32)((DkExpLayout*)s1)->digits;
+    digitX = (u32)s1->digit_x;
+    digits = (u32)s1->digits;
 
     do {
         v = *(u32*)digitX;
-        posX = ((DkExpLayout*)s1)->sprite.pos_x;
-        posY = ((DkExpLayout*)s1)->sprite.pos_y;
+        posX = s1->sprite.pos_x;
+        posY = s1->sprite.pos_y;
         s3 += 1;
         digitX += 4;
         ((YiSequence*)digits)->x = posX + v;
         ((YiSequence*)digits)->y = posY;
         YI__SEQUENCE__Draw(digits);
-        if ((s32)s3 < ((DkExpLayout*)s1)->digit_count) {
+        if ((s32)s3 < s1->digit_count) {
             digits += 344;
             continue;
         }

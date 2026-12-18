@@ -412,8 +412,8 @@ void Tz__CmTutorial__CreateList(void) {
         resetA_283(cm_tutorial_work + 416);
         ((CmTutorialWork*)cm_tutorial_work)->page.align_type = 2;
     }
-    u8* o = cm_tutorial_work + 416;
-    ((DkSpriteMessage*)o)->text = u_tail4_00192048_283(D_00374318[cm_tutorial_table[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
+    DkSpriteMessage* o = (DkSpriteMessage*)(cm_tutorial_work + 416);
+    o->text = u_tail4_00192048_283(D_00374318[cm_tutorial_table[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
 }
 }  // namespace n002833f8
 

@@ -113,11 +113,11 @@ void kn__Peterpan__deletingDtor(void** p) {
 namespace n0011a378 {
 struct ScriptArg { u8 pad_0[0x20]; u32 f_20; };
 void func_00188170(u32, u32) asm("func_00188170");
-u32 func_0011a378(u8* friendPersonality, u8* a1, u32* a2, u32* a3, u32 a4) asm("func_0011a378");
-u32 func_0011a378(u8* friendPersonality, u8* a1, u32* a2, u32* a3, u32 a4) {
+u32 func_0011a378(KnFriendPersonality* friendPersonality, ScriptArg* a1, u32* a2, u32* a3, u32 a4) asm("func_0011a378");
+u32 func_0011a378(KnFriendPersonality* friendPersonality, ScriptArg* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
         *a3 = 0;
-        FpFriend* obj = (FpFriend*)((KnFriendPersonality*)friendPersonality)->obj;
+        FpFriend* obj = (FpFriend*)friendPersonality->obj;
         a2[0] = obj->target[0];
         a2[1] = obj->target[1];
         a2[2] = obj->target[2];
@@ -126,8 +126,8 @@ u32 func_0011a378(u8* friendPersonality, u8* a1, u32* a2, u32* a3, u32 a4) {
         return 1;
     }
 
-    u32 p = ((KnFriendPersonality*)friendPersonality)->obj;
-    func_00188170(p + 0x300, ((ScriptArg*)a1)->f_20);
+    u32 p = friendPersonality->obj;
+    func_00188170(p + 0x300, a1->f_20);
     return 1;
 }
 }  // namespace n0011a378

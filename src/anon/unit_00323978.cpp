@@ -131,8 +131,8 @@ void Tz__LaySeq__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = dk_obj2d_heap;
-    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    U323978_AllocHolder* base = (U323978_AllocHolder*)dk_obj2d_heap;
+    u32 p = base->allocator;
     FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
@@ -168,8 +168,8 @@ void Tz__LaySeqMess__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = dk_obj2d_heap;
-    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    U323978_AllocHolder* base = (U323978_AllocHolder*)dk_obj2d_heap;
+    u32 p = base->allocator;
     FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
@@ -205,8 +205,8 @@ void dk__Sprite__dtor_delete_3(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = dk_obj2d_heap;
-    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    U323978_AllocHolder* base = (U323978_AllocHolder*)dk_obj2d_heap;
+    u32 p = base->allocator;
     FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
@@ -242,8 +242,8 @@ void Tz__LightCur__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = dk_obj2d_heap;
-    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    U323978_AllocHolder* base = (U323978_AllocHolder*)dk_obj2d_heap;
+    u32 p = base->allocator;
     FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
@@ -275,8 +275,8 @@ void Tz__HelpGra__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = dk_obj2d_heap;
-    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    U323978_AllocHolder* base = (U323978_AllocHolder*)dk_obj2d_heap;
+    u32 p = base->allocator;
     FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }

@@ -190,8 +190,8 @@ u32 func_0014aba8(...) asm("func_0014aba8");
 void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) asm("_Z43dk__FadeBlackJumpEffect__jumpEffectOut_taskj");
 void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) {
     u32 s0 = a0;
-    u32 fade = func_0014aba8();
-    u32 state = ((DkFade*)fade)->state;
+    DkFade* fade = (DkFade*)func_0014aba8();
+    u32 state = fade->state;
     state = (u32)(state ^ 4u);
     if (state == 0u) {
         TASK__kill(s0);
@@ -209,8 +209,8 @@ u32 func_0014aba8(...) asm("func_0014aba8");
 void dk_jump_effect_wait_fade_task(u32 a0) asm("_Z29dk_jump_effect_wait_fade_taskj");
 void dk_jump_effect_wait_fade_task(u32 a0) {
     u32 s0 = a0;
-    u32 fade = func_0014aba8();
-    u32 state = ((DkFade*)fade)->state;
+    DkFade* fade = (DkFade*)func_0014aba8();
+    u32 state = fade->state;
     if (state == 0u) {
         TASK__kill(s0);
         func_0013f048();
@@ -272,8 +272,8 @@ u32 func_0014aba8(...) asm("func_0014aba8");
 void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) asm("_Z42dk__FadeBlackJumpEffect__jumpEffectIn_taskj");
 void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) {
     u32 s0 = a0;
-    u32 fade = func_0014aba8();
-    u32 state = ((DkFade*)fade)->state;
+    DkFade* fade = (DkFade*)func_0014aba8();
+    u32 state = fade->state;
     if (state == 0u) {
         TASK__kill(s0);
         func_0013f048();
@@ -361,16 +361,16 @@ void func_0013f450(void) asm("func_0013f450");
 void dk__StopJumpEffect__in(void) asm("dk__StopJumpEffect__in");
 void dk__StopJumpEffect__in(void) {
     func_0013f030();
-    u8* v = (u8*)func_00102c80();
-    TASK_MANAGER__create_thread(((TaskMgrHolder*)v)->task_mgr, 1, 0x493e0, (void*)func_0013f450, 4096);
+    TaskMgrHolder* v = (TaskMgrHolder*)((u8*)func_00102c80());
+    TASK_MANAGER__create_thread(v->task_mgr, 1, 0x493e0, (void*)func_0013f450, 4096);
 }
 }  // namespace n0013f4d8
 
 // ---- 0013f518 gap (C2 copy of 0x13f538)
 namespace n0013f518 {
-void func_0013f518(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013f518");
-void func_0013f518(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ObjCamData* c = (ObjCamData*)a0;
+void func_0013f518(ObjCamData* a0, u32 a1, u32 a2, u32 a3) asm("func_0013f518");
+void func_0013f518(ObjCamData* a0, u32 a1, u32 a2, u32 a3) {
+    ObjCamData* c = a0;
     *(volatile u32*)&c->target = 0u;
     c->warp_request = (u8)0u;
     *(volatile u8*)&c->home_request = (u8)0u;

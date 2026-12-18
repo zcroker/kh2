@@ -172,14 +172,14 @@ u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 playerObjArg) {
     }
 
     if (is_field340_eq195(s17, playerObj) != 0) {
-        u32 t = (u32)((YsPlayerObj*)playerObj)->command;
-        if ((((YsPlayerCommand*)t)->req_flags & 4) == 0) {
+        YsPlayerCommand* t = (YsPlayerCommand*)((u32)((YsPlayerObj*)playerObj)->command);
+        if ((t->req_flags & 4) == 0) {
             return func_0016bd60(playerObj, 0);
         }
     }
 
-    u32 vt = *(u32*)playerObj;
-    u32 fn_addr = ((Vt1c9110*)vt)->slot_40;
+    Vt1c9110* vt = (Vt1c9110*)(*(u32*)playerObj);
+    u32 fn_addr = vt->slot_40;
     Fn001c9110 fn = (Fn001c9110)fn_addr;
     u32 r = fn(playerObj);
     if (r != 0) {

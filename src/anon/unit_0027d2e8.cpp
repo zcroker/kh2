@@ -166,8 +166,8 @@ void cmconfig_update_help_mess(void) {
     s32 t = (s32)(i * 10u);
     s32 n = (s32)cm_config_work[i];
     t += n;
-    u32 p = (u32)&D_00373f10 + ((u32)t << 1);
-    func_00263a58(((CfgHelpV*)p)->f_c, 1);
+    CfgHelpV* p = (CfgHelpV*)((u32)&D_00373f10 + ((u32)t << 1));
+    func_00263a58(p->f_c, 1);
 }
 }  // namespace n0027d540
 
@@ -328,8 +328,8 @@ void Tz__CmGra__PauseThread(u32 a0) asm("_Z22Tz__CmGra__PauseThreadj");
 /*TARGET 0027d9f0*/
 void func_0027d9f0(void) asm("_Z13func_0027d9f0v");
 void func_0027d9f0(void) {
-    u32 root = *(u32*)&dk_obj2d_heap;
-    u32 obj = (u32)((TzHeapHolder*)root)->heap;
+    TzHeapHolder* root = (TzHeapHolder*)(*(u32*)&dk_obj2d_heap);
+    u32 obj = (u32)root->heap;
     u32 fn = **(u32**)obj;
     u32 s0 = ((u32 (*)(u32, u32, u32))fn)(obj, 832, 0);
     u32 v = Tz__HelpGra__HelpGra(s0);
@@ -409,13 +409,13 @@ extern u32 D_0035f238 asm("D_0035f238");
 /*TARGET 0027db58*/
 u32 cmgra_control(void) asm("cmgra_control");
 u32 cmgra_control(void) {
-    u8* o = func_00167f18(0);
+    Obj167f18* o = (Obj167f18*)func_00167f18(0);
     if (func_00287db0()) {
         if (func_00290740(D_0035f238)) return 0;
         MENU__pauseExit();
         return 1;
     }
-    if (((Obj167f18*)o)->field_8 & 0xc) {
+    if (o->field_8 & 0xc) {
         func_00242618(9, 1);
         func_00287da0();
     }

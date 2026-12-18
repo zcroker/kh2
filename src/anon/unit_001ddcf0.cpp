@@ -405,8 +405,8 @@ void ryj__PAX__kill_group(u32 paxManager, u32 a1) {
     }
 
     while (1) {
-        u32 paxEntry = ((U1DDCF0_PaxUser*)s0)->entry;
-        u32 group = ((U1DDCF0_PaxEntry*)paxEntry)->group;
+        U1DDCF0_PaxEntry* paxEntry = (U1DDCF0_PaxEntry*)(((U1DDCF0_PaxUser*)s0)->entry);
+        u32 group = paxEntry->group;
         u32 next = ((U1DDCF0_PaxUser*)s0)->next;
         if (group == s2) {
             list_unlink_node(s3 + 12, s0);  // list_unlink_node

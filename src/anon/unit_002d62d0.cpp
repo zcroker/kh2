@@ -103,9 +103,9 @@ void Ti__MGOarashiPo__combine(s32 obj) {
         func_0017f540(0.0f, 0.0f, obj + 0x140, 0);
         YS__OBJ__attach(obj, func_002d1260(), 0x43, 0);
         Ti__play_voice_rand(1.0f, obj, 2, D_00362380);
-        u8* p = func_002d1878(owner);
-        u8* q = func_002d1878(owner);
-        Ti__IntervalVoice__start(((MGOConfig*)p)->voice_interval_0, ((MGOConfig*)q)->voice_interval_1, fx, obj, 3, D_00362388);
+        MGOConfig* p = (MGOConfig*)func_002d1878(owner);
+        MGOConfig* q = (MGOConfig*)func_002d1878(owner);
+        Ti__IntervalVoice__start(p->voice_interval_0, q->voice_interval_1, fx, obj, 3, D_00362388);
     }
 }
 }  // namespace n002d6518
@@ -447,8 +447,8 @@ u32 func_002d1878(...) asm("func_002d1878");
 /*TARGET 002d6cd8*/
 void Ti__ACTION_PO_OARASHI_TORNADO_S__start(u32 a0) asm("_Z38Ti__ACTION_PO_OARASHI_TORNADO_S__startj");
 void Ti__ACTION_PO_OARASHI_TORNADO_S__start(u32 a0) {
-    u32 p = func_002d1878(D_00361f60_g);
-    ((U2D62D0_Action*)a0)->timer = ((MGOConfig*)p)->field_ac;
+    MGOConfig* p = (MGOConfig*)func_002d1878(D_00361f60_g);
+    ((U2D62D0_Action*)a0)->timer = p->field_ac;
 }
 }  // namespace n002d6cd8
 
@@ -483,9 +483,9 @@ void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 action, u32 a1) asm("_Z40Ti__A
 void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 action, u32 a1) {
     f32 zero = 0.0f;
     f32 dec = dk_vsync_func_frame_time;
-    u32 self = action;
+    U2D62D0_Action* self = (U2D62D0_Action*)action;
     f32 v = ((U2D62D0_Action*)action)->timer - dec;
-    ((U2D62D0_Action*)self)->timer = v;
+    self->timer = v;
     if (v <= zero) {
         Ti__MGOarashiPlayer__stop_tornado_attack(a1);
     }
@@ -498,8 +498,8 @@ u32 func_002d1878(...) asm("func_002d1878");
 /*TARGET 002d6dd0*/
 void ti_oarashi_timed_action_start(u32 action) asm("_Z29ti_oarashi_timed_action_startj");
 void ti_oarashi_timed_action_start(u32 action) {
-    u32 p = func_002d1878(D_00361f60_g);
-    ((U2D62D0_Action*)action)->timer = ((MGOConfig*)p)->field_b0;
+    MGOConfig* p = (MGOConfig*)func_002d1878(D_00361f60_g);
+    ((U2D62D0_Action*)action)->timer = p->field_b0;
 }
 }  // namespace n002d6dd0
 
@@ -532,9 +532,9 @@ void ti_oarashi_timed_action_control(u32 action, u32 a1) asm("_Z31ti_oarashi_tim
 void ti_oarashi_timed_action_control(u32 action, u32 a1) {
     f32 zero = 0.0f;
     f32 dec = dk_vsync_func_frame_time;
-    u32 self = action;
+    U2D62D0_Action* self = (U2D62D0_Action*)action;
     f32 v = ((U2D62D0_Action*)action)->timer - dec;
-    ((U2D62D0_Action*)self)->timer = v;
+    self->timer = v;
     if (v <= zero) {
         Ti__MGOarashiPlayer__stop_tornado_attack(a1);
     }

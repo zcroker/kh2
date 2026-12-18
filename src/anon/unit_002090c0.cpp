@@ -159,11 +159,11 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
 
 // 002090c0 (was gap, written for the unit)
 namespace n002090c0 {
-void func_002090c0(u8* base, u8* c) asm("func_002090c0");
-void func_002090c0(u8* base, u8* c) {
-    u8* b = base + ((PppCmd*)c)->offs[2];
-    *(u128g*)((PppPObj*)b)->work = 0;
-    EmH* e = (EmH*)((PppPObj*)b)->work;
+void func_002090c0(u8* base, PppCmd* c) asm("func_002090c0");
+void func_002090c0(u8* base, PppCmd* c) {
+    PppPObj* b = (PppPObj*)(base + ((PppCmd*)c)->offs[2]);
+    *(u128g*)b->work = 0;
+    EmH* e = (EmH*)b->work;
     e->parts = 0;
     e->p20 = 0;
     e->p24 = 0;
@@ -177,9 +177,9 @@ void func_002090c0(u8* base, u8* c) {
 namespace n002090f8 {
 extern u8 ppp_data_header asm("ppp_data_header");
 /*TARGET 002090f8*/
-void pppRyjMegaBirthModelDes(u32 pppPObj, u32 pppCmd) asm("_Z23pppRyjMegaBirthModelDesjj");
-void pppRyjMegaBirthModelDes(u32 pppPObj, u32 pppCmd) {
-    s32 workOfs = ((PppCmd*)pppCmd)->offs[2];
+void pppRyjMegaBirthModelDes(u32 pppPObj, PppCmd* pppCmd) asm("_Z23pppRyjMegaBirthModelDesjj");
+void pppRyjMegaBirthModelDes(u32 pppPObj, PppCmd* pppCmd) {
+    s32 workOfs = pppCmd->offs[2];
     EmH* work = (EmH*)((PppPObj*)(pppPObj + workOfs))->work;
 
     u8* parts = work->parts;
@@ -243,9 +243,9 @@ namespace n002092e0 {
 
 u8 get_st(void*, void*) asm("get_st");
 /*TARGET 002092e0*/
-void pppRyjDrawKekoto(u8* a, u32* b, u8* c) asm("pppRyjDrawKekoto");
-void pppRyjDrawKekoto(u8* a, u32* b, u8* c) {
-    u8* t = ((PppPObj*)(a + ((PppCmd*)c)->offs[2]))->work;
+void pppRyjDrawKekoto(u8* a, u32* b, PppCmd* c) asm("pppRyjDrawKekoto");
+void pppRyjDrawKekoto(u8* a, u32* b, PppCmd* c) {
+    u8* t = ((PppPObj*)(a + c->offs[2]))->work;
     if (*b == (u32)((PppPObj*)a)->id) {
         struct NoTail { ~NoTail() {} } g; // keeps the call a jal
         get_st(b, t);

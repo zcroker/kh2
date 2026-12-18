@@ -97,9 +97,9 @@ void func_00237238(u32 sprite, u32 a1, u32 a2, u32 a3) {
 // 00237248 (was gap)
 namespace n00237248 {
 extern u32 yi_sprite_vtable asm("yi_sprite_vtable");
-void func_00237248(u32 sprite) asm("func_00237248");
-void func_00237248(u32 sprite) {
-    ((YiSprite*)sprite)->vt = (u32)&yi_sprite_vtable;
+void func_00237248(YiSprite* sprite) asm("func_00237248");
+void func_00237248(YiSprite* sprite) {
+    sprite->vt = (u32)&yi_sprite_vtable;
 }
 }  // namespace n00237248
 

@@ -381,21 +381,21 @@ void func_001b7538(u32 a0, u32 a1) asm("func_001b7538");
 void func_001d7000(u32 a0, u32 summonLevelEntArg) asm("func_001d7000");
 void func_001d7000(u32 a0, u32 summonLevelEntArg) {
     u8 buf[80];
-    u32 summonLevelEnt = summonLevelEntArg;
+    YsSummonLevelEnt* summonLevelEnt = (YsSummonLevelEnt*)summonLevelEntArg;
     u32 s17 = a0;
-    u32 indPlayer = ys_player;
+    YsIndPlayer* indPlayer = (YsIndPlayer*)ys_player;
 
     func_001b74b8((u32)buf);
     func_001b74c8((u32)buf, 0xc5bd);
 
-    u32 item = ((YsSummonLevelEnt*)summonLevelEnt)->item;
+    u32 item = summonLevelEnt->item;
     if (item != 0) {
         YS__ITEM__Get(item, 1, 0);
-        func_001b7538((u32)buf, ((YsSummonLevelEnt*)summonLevelEnt)->item);
+        func_001b7538((u32)buf, summonLevelEnt->item);
     }
 
     YS__LEVELUP__INFO__show_summon((u32)buf, s17);
-    func_001a1460(((YsIndPlayer*)indPlayer)->sheet);
+    func_001a1460(indPlayer->sheet);
     func_001d7778();
 }
 } // n001d7000

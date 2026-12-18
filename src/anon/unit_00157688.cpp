@@ -135,14 +135,14 @@ L_854:
 
 void func_00157880(u32 gaugeParty) asm("_ZN2dk12GAUGE_PLAYER13checkAlertOffEv");
 void func_00157880(u32 gaugeParty) {
-    u32 s0 = gaugeParty;
+    DkGaugeParty* s0 = (DkGaugeParty*)gaugeParty;
     if (((DkGaugeParty*)gaugeParty)->owner == 0) {
         return;
     }
     if (func_002ba358() == 0) {
         return;
     }
-    if (func_00166cc8((u32)((DkGaugeParty*)s0)->owner) != 0) {
+    if (func_00166cc8((u32)s0->owner) != 0) {
         return;
     }
     return func_002ba390();

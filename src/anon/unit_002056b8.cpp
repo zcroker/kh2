@@ -29,9 +29,9 @@ typedef char check_EmG_p88[(offsetof(EmG, p88) == 88) ? 1 : -1];
 namespace n002056b8 {
 extern f32 D_01da8b50[4][4] asm("D_01da8b50");
 void sceVu0UnitMatrix(f32 (*)[4]) asm("sceVu0UnitMatrix");
-void func_002056b8(u8* base, u8* c) asm("func_002056b8");
-void func_002056b8(u8* base, u8* c) {
-    EmG* e = (EmG*)(base + ((PppCmd*)c)->offs[2] + 160);
+void func_002056b8(u8* base, PppCmd* c) asm("func_002056b8");
+void func_002056b8(u8* base, PppCmd* c) {
+    EmG* e = (EmG*)(base + c->offs[2] + 160);
     sceVu0UnitMatrix(e->m);
     e->v = 0;
     e->parts = 0;
@@ -50,9 +50,9 @@ namespace n00205718 {
 void pppFree(u32, u32) asm("pppFree");
 extern u32 ppp_data_header asm("ppp_data_header");
 /*TARGET 00205718*/
-void pppRyjMegaBirthDes(u8* a0, u8* a1) asm("pppRyjMegaBirthDes");
-void pppRyjMegaBirthDes(u8* a0, u8* a1) {
-    EmG* s = (EmG*)(a0 + (u32)((PppCmd*)a1)->offs[2] + 160);
+void pppRyjMegaBirthDes(u8* a0, PppCmd* a1) asm("pppRyjMegaBirthDes");
+void pppRyjMegaBirthDes(u8* a0, PppCmd* a1) {
+    EmG* s = (EmG*)(a0 + (u32)a1->offs[2] + 160);
     if (s->parts) { pppFree(ppp_data_header, (u32)s->parts); s->parts = 0; }
     if (s->p84) { pppFree(ppp_data_header, (u32)s->p84); s->p84 = 0; }
     if (s->p88) { pppFree(ppp_data_header, (u32)s->p88); s->p88 = 0; }

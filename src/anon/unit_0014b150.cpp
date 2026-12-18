@@ -38,9 +38,9 @@ void obj_init_fields_14b150(u32 a0) {  // obj_init_fields_14b150
     s->b18 = n;
     s->b19 = n;
 }
-void func_0014b198(u32 a0) asm("func_0014b198");
-void func_0014b198(u32 a0) {
-    Obj_0014b150* s = (Obj_0014b150*)a0;
+void func_0014b198(Obj_0014b150* a0) asm("func_0014b198");
+void func_0014b198(Obj_0014b150* a0) {
+    Obj_0014b150* s = a0;
     s->h8 = 0;
     s->h10 = 0;
     s->p = (u32)&dk_rect_param_base_vtable;
@@ -109,10 +109,10 @@ void dk__RectParamBase__getXY(u32 a0, u32 a1, u32 a2, u32 a3) {  // copy_halfwor
 }
 
 // 14b270, 14b288 (never written before): width/height and alpha getters
-void func_0014b270(u32 a0, u16* w, u16* h) asm("func_0014b270");
-void func_0014b270(u32 a0, u16* w, u16* h) {
-    *w = ((k0::Obj_0014b150*)a0)->h4;
-    *h = ((k0::Obj_0014b150*)a0)->h6;
+void func_0014b270(k0::Obj_0014b150* a0, u16* w, u16* h) asm("func_0014b270");
+void func_0014b270(k0::Obj_0014b150* a0, u16* w, u16* h) {
+    *w = a0->h4;
+    *h = a0->h6;
 }
 
 u8 func_0014b288(u32 a0) asm("func_0014b288");

@@ -395,21 +395,21 @@ namespace n0014ddb0 {
 void gif_dma_send_sync(u32) asm("gif_dma_send_sync");
 void drawbuf_send(u32 drawBuf) asm("_Z12drawbuf_sendj");
 void drawbuf_send(u32 drawBuf) {
-    u32 s0 = drawBuf;
+    DrawBuf* s0 = (DrawBuf*)drawBuf;
     gif_dma_send_sync((u32)((DrawBuf*)drawBuf)->env_pk);
-    u32 p = (u32)((DrawBuf*)s0)->clear_pk;
-    if (((DrawBuf*)s0)->clear_on != 1) {
+    u32 p = (u32)s0->clear_pk;
+    if (s0->clear_on != 1) {
         return;
     }
 
-    u8 b2 = ((DrawBuf*)s0)->clear_b;
-    u8 b0 = ((DrawBuf*)s0)->clear_r;
-    u8 b1 = ((DrawBuf*)s0)->clear_g;
+    u8 b2 = s0->clear_b;
+    u8 b0 = s0->clear_r;
+    u8 b1 = s0->clear_g;
     u64 v = ((u64)b0) | (1ULL << 32);
     u64 t = (((u64)b2) << 16) | (1ULL << 31);
     v |= t;
     v |= ((u64)b1) << 8;
-    ((DrawBuf*)s0)->field_b8 = v;
+    s0->field_b8 = v;
     gif_dma_send_sync(p);
 }
 }  // namespace n0014ddb0

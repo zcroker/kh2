@@ -96,9 +96,9 @@ void zero_fields_0_4_6_8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001666b8 gap: second copy of 0x1666a0 (clear the rect)
 namespace n001666b8 {
-void func_001666b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001666b8");
-void func_001666b8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    GsRect166* r = (GsRect166*)a0;
+void func_001666b8(GsRect166* a0, u32 a1, u32 a2, u32 a3) asm("func_001666b8");
+void func_001666b8(GsRect166* a0, u32 a1, u32 a2, u32 a3) {
+    GsRect166* r = a0;
     *(volatile u16*)&r->psm = 0;
     r->fbp = 0;
     *(volatile u16*)&r->w = 0;
@@ -137,15 +137,15 @@ void obj_store_masked(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, 
 
 // ---- 00166710 gap: third copy of the rect setter 0x1666d0
 namespace n00166710 {
-void func_00166710(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00166710");
-void func_00166710(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void func_00166710(GsRect166* a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00166710");
+void func_00166710(GsRect166* a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     psm &= 0xffff;
-    ((GsRect166*)a0)->fbp = fbp;
+    a0->fbp = fbp;
     a3 &= 0xffff;
-    ((GsRect166*)a0)->psm = psm;
+    a0->psm = psm;
     a4 &= 0xffff;
-    ((GsRect166*)a0)->w = a3;
-    ((GsRect166*)a0)->h = a4;
+    a0->w = a3;
+    a0->h = a4;
 }
 }  // namespace n00166710
 
@@ -283,9 +283,9 @@ void screen_set_display_env(Screen1669e0* s)
 
 // ---- 00166c58 gap: byte setter at +14
 namespace n00166c58 {
-void func_00166c58(u8* p, u8 v) asm("func_00166c58");
-void func_00166c58(u8* p, u8 v) {
-    ((GsRect166*)p)->direct = v;
+void func_00166c58(GsRect166* p, u8 v) asm("func_00166c58");
+void func_00166c58(GsRect166* p, u8 v) {
+    p->direct = v;
 }
 }  // namespace n00166c58
 

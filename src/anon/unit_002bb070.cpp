@@ -97,7 +97,7 @@ void obj_init_with_temp_blocks(u32 se3dNode, u32 a1) asm("obj_init_with_temp_blo
 void obj_init_with_temp_blocks(u32 se3dNode, u32 a1) {
     ((Se3dNode*)se3dNode)->field_2a = 0;
 
-    u32 s0 = se3dNode;
+    Se3dNode* s0 = (Se3dNode*)se3dNode;
     u32 out0;
     u32 out1;
 
@@ -105,8 +105,8 @@ void obj_init_with_temp_blocks(u32 se3dNode, u32 a1) {
     u32 bank = se_bank_lookup_loaded_default(out0);
     u32 sound_no = out1;
 
-    ((Se3dNode*)s0)->sound_no = sound_no;
-    *&((Se3dNode*)s0)->bank = bank;
+    s0->sound_no = sound_no;
+    *&s0->bank = bank;
 }
 } // n002bb180
 

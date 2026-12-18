@@ -325,8 +325,8 @@ void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__Motio
 void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) asm("_Z36YS__ACTION_LM_DOLPHIN__calc_movementPvjj");
 void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) {
     (void)a1;
-    u8* prefPlayerV = *(u8**)&ys_pref_player;
-    f32 f12 = ((PrefPlayerV*)prefPlayerV)->f_ec;
+    PrefPlayerV* prefPlayerV = (PrefPlayerV*)(*(u8**)&ys_pref_player);
+    f32 f12 = prefPlayerV->f_ec;
     kn__MotionPrototype0__calcLimitValue(a0, a2, f12, f12);
     return a0;
 }

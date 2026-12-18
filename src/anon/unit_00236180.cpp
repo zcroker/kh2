@@ -61,9 +61,9 @@ void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 namespace n002361c0 {
 extern u32 yi_image_vtable asm("yi_image_vtable");
 // YI::IMAGE::~IMAGE (D2 copy)
-void func_002361c0(u32 imageRaw) asm("func_002361c0");
-void func_002361c0(u32 imageRaw) {
-    ((YiImageRaw*)imageRaw)->vtbl = (u32)&yi_image_vtable;
+void func_002361c0(YiImageRaw* imageRaw) asm("func_002361c0");
+void func_002361c0(YiImageRaw* imageRaw) {
+    imageRaw->vtbl = (u32)&yi_image_vtable;
 }
 }  // namespace n002361c0
 

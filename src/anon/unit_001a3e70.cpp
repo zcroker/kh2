@@ -244,12 +244,12 @@ void YS__ATTACK_MAGIC__ATTACK_MAGIC(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) { 
 
 // 001a4530 (from anon/tiny_auto80_queue.cpp)
 namespace n001a4530 {
-void func_001a4510(u32 atkReaction) asm("func_001a4510");
-void func_001a4510(u32 atkReaction) {
+void func_001a4510(YsAtkReaction* atkReaction) asm("func_001a4510");
+void func_001a4510(YsAtkReaction* atkReaction) {
     f32 z = 0.0f;
-    u32 p = (u32)((YsAtkReaction*)atkReaction)->vec;
+    u32 p = (u32)atkReaction->vec;
     volatile f32* vp = (f32*)p;
-    ((YsAtkReaction*)atkReaction)->field_8 = 0;
+    atkReaction->field_8 = 0;
     vp[0] = z;
     vp[3] = z;
     vp[1] = z;

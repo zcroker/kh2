@@ -76,10 +76,10 @@ extern char ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
 /*TARGET 00209df0*/
-void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) asm("pppRyjDrawDrawMatrixWorldDtt");
-void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) {
+void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, PppCmd* r) asm("pppRyjDrawDrawMatrixWorldDtt");
+void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, PppCmd* r) {
     NoTail nt;
-    u8* b = p + ((PppCmd*)r)->offs[1];
+    u8* b = p + r->offs[1];
     sceVu0MulMatrix(ppp_cur_pobj + 80, b + 224, ppp_cur_pobj + 16);
     sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_camera_matrix, ppp_cur_pobj + 80);
     sceVu0CopyMatrix(b + 160, ppp_cur_pobj + 80);
@@ -94,10 +94,10 @@ void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 extern u32 D_00354bc0 asm("D_00354bc0");
 extern u32 ppp_part_scale asm("ppp_part_scale");
 /*TARGET 00209e80*/
-void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) asm("pppRyjDrawMatrixWorldDttFrCon");
-void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) {
+void pppRyjDrawMatrixWorldDttFrCon(u8* a, PppCmd* b) asm("pppRyjDrawMatrixWorldDttFrCon");
+void pppRyjDrawMatrixWorldDttFrCon(u8* a, PppCmd* b) {
     NoTail g;
-    u8* s = a + ((PppCmd*)b)->offs[1];
+    u8* s = a + b->offs[1];
     sceVu0CopyVector(s + 224, &D_00354bc0);  // memcpy16
     sceVu0CopyVector(s + 240, &ppp_part_scale);  // memcpy16
 }
@@ -116,10 +116,10 @@ void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
 /*TARGET 00209ed0*/
-void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, u8* c) asm("pppRyjDrawDrawMatrixWorldDttFr");
-void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, u8* c) {
+void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, PppCmd* c) asm("pppRyjDrawDrawMatrixWorldDttFr");
+void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, PppCmd* c) {
     f32 m[16] __attribute__((aligned(16)));
-    u8* s = a + (u32)((PppCmd*)c)->offs[1];
+    u8* s = a + (u32)c->offs[1];
     sceVu0UnitMatrix(m);  // vu_store_w_splat
     f32* v = (f32*)(s + 160);
     m[12] = v[16];

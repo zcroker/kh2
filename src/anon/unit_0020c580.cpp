@@ -384,12 +384,12 @@ void func_0020cda8(u8* base, u8* c) {
 namespace n0020cdf0 {
 extern u8 ppp_data_header asm("ppp_data_header");
 /*TARGET 0020cdf0*/
-void pppRyjMegaBirthModelFilterDes(u32 a0, u32 pppCmd) asm("_Z29pppRyjMegaBirthModelFilterDesjj");
-void pppRyjMegaBirthModelFilterDes(u32 a0, u32 pppCmd) {
-    u32 t7 = (u32)((PppCmd*)pppCmd)->offs;
+void pppRyjMegaBirthModelFilterDes(u32 a0, PppCmd* pppCmd) asm("_Z29pppRyjMegaBirthModelFilterDesjj");
+void pppRyjMegaBirthModelFilterDes(u32 a0, PppCmd* pppCmd) {
+    u32 t7 = (u32)pppCmd->offs;
     u32 t6 = ((u32*)t7)[2];
     u32 pppPObj = a0 + t6;
-    u32 pppMbEmit = pppPObj + 160;
+    PppMbEmit* pppMbEmit = (PppMbEmit*)(pppPObj + 160);
 
     u32 work = *(u32*)((PppPObj*)pppPObj)->work;
     if (work != 0) {
@@ -397,10 +397,10 @@ void pppRyjMegaBirthModelFilterDes(u32 a0, u32 pppCmd) {
         *(u32*)((PppPObj*)pppPObj)->work = 0;
     }
 
-    u32 p1 = (u32)((PppMbEmit*)pppMbEmit)->work;
+    u32 p1 = (u32)pppMbEmit->work;
     if (p1 != 0) {
         pppFree(*(u32*)&ppp_data_header, p1);
-        ((PppMbEmit*)pppMbEmit)->work = 0;
+        pppMbEmit->work = 0;
     }
 }
 }  // namespace n0020cdf0
@@ -416,9 +416,9 @@ void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* pppMbUserCtrlIn) asm("_Z27pppRyjDra
 void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* pppMbUserCtrlIn) {
     (void)a0;
     if (*(s32*)&D_00354680 != 0) {
-        u8* t5 = pppMbUserCtrlIn;
+        PppMbUserCtrlIn* t5 = (PppMbUserCtrlIn*)pppMbUserCtrlIn;
         if (*(s32*)&D_00354684 > 0) {
-            megabirth_user_ctrl_draw_shapes(((PppMbUserCtrlIn*)t5)->field_4, (u32)((PppMbUserCtrlIn*)pppMbUserCtrlIn)->field_8, ((PppMbUserCtrlIn*)pppMbUserCtrlIn)->field_10, ((PppMbUserCtrlIn*)t5)->field_11);
+            megabirth_user_ctrl_draw_shapes(t5->field_4, (u32)((PppMbUserCtrlIn*)pppMbUserCtrlIn)->field_8, ((PppMbUserCtrlIn*)pppMbUserCtrlIn)->field_10, t5->field_11);
         }
     }
 }
@@ -442,16 +442,16 @@ extern u8 D_0035468c asm("D_0035468c");
 void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 pppMbUserCtrl2InArg) asm("_Z28pppRyjDrawMegaBirthUserCtrl2jj");
 void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 pppMbUserCtrl2InArg) {
     (void)a0;
-    u32 pppMbUserCtrl2In = pppMbUserCtrl2InArg;
+    PppMbUserCtrl2In* pppMbUserCtrl2In = (PppMbUserCtrl2In*)pppMbUserCtrl2InArg;
     if (*(s32*)&D_00354688 != 0) {
         if (*(s32*)&D_0035468c > 0) {
-            u32 a2 = ((PppMbUserCtrl2In*)pppMbUserCtrl2In)->field_18;
-            u32 a3 = ((PppMbUserCtrl2In*)pppMbUserCtrl2In)->field_19;
-            megabirth_user_ctrl2_draw_models(((PppMbUserCtrl2In*)pppMbUserCtrl2In)->field_10, (u32)((PppMbUserCtrl2In*)pppMbUserCtrl2In)->field_14, a2, a3);
+            u32 a2 = pppMbUserCtrl2In->field_18;
+            u32 a3 = pppMbUserCtrl2In->field_19;
+            megabirth_user_ctrl2_draw_models(pppMbUserCtrl2In->field_10, (u32)pppMbUserCtrl2In->field_14, a2, a3);
 
-            a2 = ((PppMbUserCtrl2In*)pppMbUserCtrl2In)->field_18;
-            a3 = ((PppMbUserCtrl2In*)pppMbUserCtrl2In)->field_19;
-            megabirth_user_ctrl2_draw_shapes(((PppMbUserCtrl2In*)pppMbUserCtrl2In)->field_4, (u32)((PppMbUserCtrl2In*)pppMbUserCtrl2In)->field_8, a2, a3);
+            a2 = pppMbUserCtrl2In->field_18;
+            a3 = pppMbUserCtrl2In->field_19;
+            megabirth_user_ctrl2_draw_shapes(pppMbUserCtrl2In->field_4, (u32)pppMbUserCtrl2In->field_8, a2, a3);
         }
     }
 }
@@ -510,11 +510,11 @@ struct Motion {
 struct MotionDef { s32 id; Vec3 p, v, a; f32 s, sv, sa; };
 extern s32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
-void func_0020cfd8(u8* base, MotionDef* d, u8* c) asm("func_0020cfd8");
-void func_0020cfd8(u8* base, MotionDef* d, u8* c) {
+void func_0020cfd8(u8* base, MotionDef* d, PppCmd* c) asm("func_0020cfd8");
+void func_0020cfd8(u8* base, MotionDef* d, PppCmd* c) {
     if (ppp_stop != 0) return;
     if (((PppMng*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
-    u8* b = base + ((PppCmd*)c)->offs[0];
+    u8* b = base + c->offs[0];
     Motion* m = (Motion*)(b + 160);
     if (d->id == ((PppPObj*)base)->id) {
         m->AddAcc(d->a.x, d->a.y, d->a.z);

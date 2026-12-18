@@ -114,8 +114,8 @@ f32 kn__FriendPersonality__getMagicRatio(u32 friendPersonality, u32 a1, u32 a2, 
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 p = ((KnFriendPersonality*)friendPersonality)->param;
-    return ((KnFriendPersonalityParam*)p)->magic_ratio;
+    KnFriendPersonalityParam* p = (KnFriendPersonalityParam*)(((KnFriendPersonality*)friendPersonality)->param);
+    return p->magic_ratio;
 }
 }  // namespace n001142a0
 
@@ -127,8 +127,8 @@ f32 kn__FriendPersonality__getHopRatio(u32 friendPersonality, u32 a1, u32 a2, u3
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 p = ((KnFriendPersonality*)friendPersonality)->param;
-    return ((KnFriendPersonalityParam*)p)->hop_ratio;
+    KnFriendPersonalityParam* p = (KnFriendPersonalityParam*)(((KnFriendPersonality*)friendPersonality)->param);
+    return p->hop_ratio;
 }
 }  // namespace n001142b0
 
@@ -140,8 +140,8 @@ f32 kn__FriendPersonality__getSearchEnemyRange(u32 friendPersonality, u32 a1, u3
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 p = ((KnFriendPersonality*)friendPersonality)->param;
-    return ((KnFriendPersonalityParam*)p)->search_enemy_range;
+    KnFriendPersonalityParam* p = (KnFriendPersonalityParam*)(((KnFriendPersonality*)friendPersonality)->param);
+    return p->search_enemy_range;
 }
 }  // namespace n001142c0
 
@@ -153,8 +153,8 @@ f32 kn__FriendPersonality__getLostTargetDistance(u32 friendPersonality, u32 a1, 
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 p = ((KnFriendPersonality*)friendPersonality)->param;
-    return ((KnFriendPersonalityParam*)p)->lost_target_distance;
+    KnFriendPersonalityParam* p = (KnFriendPersonalityParam*)(((KnFriendPersonality*)friendPersonality)->param);
+    return p->lost_target_distance;
 }
 }  // namespace n001142d0
 
@@ -213,8 +213,8 @@ f32 kn__FriendPersonality__getStayDistance(u32 friendPersonality, u32 a1, u32 a2
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 p = ((KnFriendPersonality*)friendPersonality)->param;
-    return ((KnFriendPersonalityParam*)p)->stay_distance;
+    KnFriendPersonalityParam* p = (KnFriendPersonalityParam*)(((KnFriendPersonality*)friendPersonality)->param);
+    return p->stay_distance;
 }
 }  // namespace n00114380
 
@@ -226,8 +226,8 @@ f32 kn__FriendPersonality__getAwayDistance(u32 friendPersonality, u32 a1, u32 a2
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 p = ((KnFriendPersonality*)friendPersonality)->param;
-    return ((KnFriendPersonalityParam*)p)->away_distance;
+    KnFriendPersonalityParam* p = (KnFriendPersonalityParam*)(((KnFriendPersonality*)friendPersonality)->param);
+    return p->away_distance;
 }
 }  // namespace n00114390
 
@@ -280,11 +280,11 @@ u32 func_001c0cd8(...) asm("func_001c0cd8");
 u32 func_001c0e60(...) asm("func_001c0e60");
 /*TARGET 001143d8*/
 void FriendPersonality::start_limit() {
-    u32 s0 = (u32)this;
+    KnFriendPersonality* s0 = (KnFriendPersonality*)((u32)this);
     func_0010eed8(((KnFriendPersonality*)this)->obj, 0u, 0u);
-    u32 v0 = func_001c0cd8(((KnFriendPersonality*)s0)->obj);
+    u32 v0 = func_001c0cd8(s0->obj);
     if (v0 != 0u) {
-        func_001c0e60(((KnFriendPersonality*)s0)->obj);
+        func_001c0e60(s0->obj);
     }
 }
 }  // kn
@@ -660,14 +660,14 @@ void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a
 /*TARGET 001148d0*/
 u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00114888");
 u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 friendPersonality = a0;
+    KnFriendPersonality* friendPersonality = (KnFriendPersonality*)a0;
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 action_tbl = (u32)&D_00346220;
     u32 r14 = (u32)&D_00340000;
-    *(volatile s32*)&((KnFriendPersonality*)friendPersonality)->action_tbl = action_tbl;
+    *(volatile s32*)&friendPersonality->action_tbl = action_tbl;
     r14 = (u32)&kn_goofy_vtable;
-    ((KnFriendPersonality*)friendPersonality)->vtbl = r14;
-    *(volatile s32*)&((KnFriendPersonality*)friendPersonality)->action_tbl_size = 18;
+    friendPersonality->vtbl = r14;
+    *(volatile s32*)&friendPersonality->action_tbl_size = 18;
     return result;
 }
 }  // namespace g00114888

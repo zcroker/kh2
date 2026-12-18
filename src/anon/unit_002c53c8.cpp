@@ -96,39 +96,39 @@ extern u8 dk_wm_obj_vtable asm("dk_wm_obj_vtable");
 u32 YS__STDOBJ__STDOBJ_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ_base");
 u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 wmObj = a0;
+    WmObj* wmObj = (WmObj*)a0;
     u32 s1 = a4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STDOBJ__STDOBJ_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 flags = ((WmObj*)wmObj)->flags_10c;
+    u32 flags = wmObj->flags_10c;
     u32 vt = (u32)&dk_wm_obj_vtable;
-    ((WmObj*)wmObj)->field_9f4 = s1;
+    wmObj->field_9f4 = s1;
     flags |= 0x200;
-    ((WmObj*)wmObj)->vt = vt;
-    ((WmObj*)wmObj)->flags_10c = flags;
-    ((WmObj*)wmObj)->effect = 0;
+    wmObj->vt = vt;
+    wmObj->flags_10c = flags;
+    wmObj->effect = 0;
     return ret;
 }
 u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ");
 u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 wmObj = a0;
+    WmObj* wmObj = (WmObj*)a0;
     u32 s1 = a4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STDOBJ__STDOBJ_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 flags = ((WmObj*)wmObj)->flags_10c;
+    u32 flags = wmObj->flags_10c;
     u32 vt = (u32)&dk_wm_obj_vtable;
-    ((WmObj*)wmObj)->field_9f4 = s1;
+    wmObj->field_9f4 = s1;
     flags |= 0x200;
-    ((WmObj*)wmObj)->vt = vt;
-    ((WmObj*)wmObj)->flags_10c = flags;
-    ((WmObj*)wmObj)->effect = 0;
+    wmObj->vt = vt;
+    wmObj->flags_10c = flags;
+    wmObj->effect = 0;
     return ret;
 }
 }  // namespace n002c5508
 
 // 002c55a8 (gap): getter of the word at +2548.
 namespace n002c55a8 {
-u32 func_002c55a8(u8* p) asm("func_002c55a8");
-u32 func_002c55a8(u8* p) {
-    return ((WmObj*)p)->field_9f4;
+u32 func_002c55a8(WmObj* p) asm("func_002c55a8");
+u32 func_002c55a8(WmObj* p) {
+    return p->field_9f4;
 }
 }  // namespace n002c55a8
 
@@ -323,8 +323,8 @@ void func_002c5980(u8* p) {
     s32* t = (s32*)((WmPlayer*)p)->field_b40;
     if (t[0] == 2) id = t[1];
     WmCmdSlot* s = &((WmPlayer*)p)->field_cmd->slot;
-    u8* r = YS__COMMAND_ELEM__Get(s->elem_id);
-    u16 k = ((CmdElemV*)r)->kind;
+    CmdElemV* r = (CmdElemV*)YS__COMMAND_ELEM__Get(s->elem_id);
+    u16 k = r->kind;
     if (k == 159 || k == 518) id = *s->field_2c;
     worldmap__Player__update_landing_info(p, id);
 }

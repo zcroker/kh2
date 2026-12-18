@@ -31,9 +31,9 @@ struct S {
 struct G { u8 pad[171]; u8 b171; };
 struct W0 { s32 w0; };  // first word of S, stored through its own view (s->w0 changes the schedule)
 extern G* ppp_part_mng asm("ppp_part_mng");
-void func_001f4498(u8* self, u8* t) asm("func_001f4498");
-void func_001f4498(u8* self, u8* t) {
- u8* b = self + ((PppCmd*)t)->offs[3];
+void func_001f4498(u8* self, PppCmd* t) asm("func_001f4498");
+void func_001f4498(u8* self, PppCmd* t) {
+ u8* b = self + t->offs[3];
  S* s = (S*)(b + 0xa0);
  ((W0*)(b + 0xa0))->w0 = 0;
  s->q112 = 0; s->q128 = 0; s->q144 = 0; s->q160 = 0; s->q176 = 0; s->q192 = 0;
@@ -56,9 +56,9 @@ struct S {
     u128 q128, q144; f32 f160, f164, f168, f172; u128 q176, q192;
     f32 f208, f212, f216; R* r;
 };
-void func_001f4520(u8* self, u8* t) asm("func_001f4520");
-void func_001f4520(u8* self, u8* t) {
-    S* s = (S*)(((PppPObj*)self)->work + ((PppCmd*)t)->offs[3]);
+void func_001f4520(PppPObj* self, PppCmd* t) asm("func_001f4520");
+void func_001f4520(PppPObj* self, PppCmd* t) {
+    S* s = (S*)(self->work + t->offs[3]);
     R* r = s->r;
     s->f160 -= r->a92;
     s->f164 -= r->a96;
@@ -358,9 +358,9 @@ extern u8 D_01d9e900[] asm("D_01d9e900");
 extern u8 ppp_model_packet_last[] asm("ppp_model_packet_last");
 typedef PppCmd Ctx;
 void KeThCp_Draw(u8* p, u8* list, UV* uv, u8* q, u8* pp, u64 tag, u64 mode) asm("KeThCp_Draw");
-void func_001f4d90(u8* obj, u8* in, Ctx* ctx) asm("func_001f4d90");
-void func_001f4d90(u8* obj, u8* in, Ctx* ctx) {
-    u8* p = ((PppPObj*)obj)->work + *ctx->offs;
+void func_001f4d90(PppPObj* obj, u8* in, Ctx* ctx) asm("func_001f4d90");
+void func_001f4d90(PppPObj* obj, u8* in, Ctx* ctx) {
+    u8* p = obj->work + *ctx->offs;
     UV uv;
     uv.u = ppp_part_scale.u;
     uv.v = ppp_part_scale.v;
@@ -393,9 +393,9 @@ void KeThCp_Init(void*) asm("KeThCp_Init");
 // 0x00196328: definition moved into src/anon/unit_00195d00.cpp
 
 /*TARGET 001f4e18*/
-void pppKeThCon(u8* self, u8* t) asm("pppKeThCon");
-void pppKeThCon(u8* self, u8* t) {
-    u8* q = self + ((PppCmd*)t)->offs[0];
+void pppKeThCon(u8* self, PppCmd* t) asm("pppKeThCon");
+void pppKeThCon(u8* self, PppCmd* t) {
+    u8* q = self + t->offs[0];
     W1760S2* s = (W1760S2*)(q + 0xa0);
     W1760S3* r = (W1760S3*)(q + 0xb0);
     KeThCp_Init(s);
@@ -412,9 +412,9 @@ void pppKeThCon(u8* self, u8* t) {
 
 // 001f4e78 (gap, written for the unit)
 namespace n001f4e78 {
-void func_001f4e78(u8* self, u8* t) asm("func_001f4e78");
-void func_001f4e78(u8* self, u8* t) {
-    u8* q = self + ((PppCmd*)t)->offs[0];
+void func_001f4e78(u8* self, PppCmd* t) asm("func_001f4e78");
+void func_001f4e78(u8* self, PppCmd* t) {
+    u8* q = self + t->offs[0];
     W1760S2* s = (W1760S2*)(q + 0xa0);
     W1760S3* r = (W1760S3*)(q + 0xb0);
     s->b = 0;
@@ -471,9 +471,9 @@ void pppKeThTp(Obj* obj, In* in, Ctx* ctx) {
 // 001f4f98 (gap, written for the unit)
 namespace n001f4f98 {
 struct S { u8 pad[12]; s32 a; u8 p2[12]; s32 b; };
-void func_001f4f98(u8* self, u8* t) asm("func_001f4f98");
-void func_001f4f98(u8* self, u8* t) {
-    S* s = (S*)(((PppPObj*)self)->work + ((PppCmd*)t)->offs[0]);
+void func_001f4f98(PppPObj* self, PppCmd* t) asm("func_001f4f98");
+void func_001f4f98(PppPObj* self, PppCmd* t) {
+    S* s = (S*)(self->work + t->offs[0]);
     s->b = 0;
     s->a = 0;
 }
@@ -482,9 +482,9 @@ void func_001f4f98(u8* self, u8* t) {
 // 001f4fb8 (gap, written for the unit)
 namespace n001f4fb8 {
 struct S { u8 pad[12]; f32 a; u8 p2[12]; s32 b; };
-void func_001f4fb8(u8* self, u8* t) asm("func_001f4fb8");
-void func_001f4fb8(u8* self, u8* t) {
-    S* s = (S*)(((PppPObj*)self)->work + ((PppCmd*)t)->offs[0]);
+void func_001f4fb8(PppPObj* self, PppCmd* t) asm("func_001f4fb8");
+void func_001f4fb8(PppPObj* self, PppCmd* t) {
+    S* s = (S*)(self->work + t->offs[0]);
     s->b = 0;
     s->a = 1.0f;
 }
@@ -504,207 +504,207 @@ u32 pppKeThResCon(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
 // 001f5010 (gap, written for the unit)
 namespace n001f5010 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5010(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5010");
-u32 func_001f5010(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 8, a3);
+u32 func_001f5010(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5010");
+u32 func_001f5010(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 8, a3);
 }
 }  // namespace n001f5010
 
 // 001f5040 (gap, written for the unit)
 namespace n001f5040 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5040(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5040");
-u32 func_001f5040(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 8, a3);
+u32 func_001f5040(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5040");
+u32 func_001f5040(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 8, a3);
 }
 }  // namespace n001f5040
 
 // 001f5070 (gap, written for the unit)
 namespace n001f5070 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5070(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5070");
-u32 func_001f5070(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 128, 8, a3);
+u32 func_001f5070(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5070");
+u32 func_001f5070(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 128, 8, a3);
 }
 }  // namespace n001f5070
 
 // 001f50a0 (gap, written for the unit)
 namespace n001f50a0 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f50a0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f50a0");
-u32 func_001f50a0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 16, a3);
+u32 func_001f50a0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f50a0");
+u32 func_001f50a0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 16, a3);
 }
 }  // namespace n001f50a0
 
 // 001f50d0 (gap, written for the unit)
 namespace n001f50d0 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f50d0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f50d0");
-u32 func_001f50d0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 16, a3);
+u32 func_001f50d0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f50d0");
+u32 func_001f50d0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 16, a3);
 }
 }  // namespace n001f50d0
 
 // 001f5100 (gap, written for the unit)
 namespace n001f5100 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5100(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5100");
-u32 func_001f5100(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 64, 16, a3);
+u32 func_001f5100(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5100");
+u32 func_001f5100(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 64, 16, a3);
 }
 }  // namespace n001f5100
 
 // 001f5130 (gap, written for the unit)
 namespace n001f5130 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5130(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5130");
-u32 func_001f5130(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 24, a3);
+u32 func_001f5130(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5130");
+u32 func_001f5130(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 24, a3);
 }
 }  // namespace n001f5130
 
 // 001f5160 (gap, written for the unit)
 namespace n001f5160 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5160(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5160");
-u32 func_001f5160(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 24, a3);
+u32 func_001f5160(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5160");
+u32 func_001f5160(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 24, a3);
 }
 }  // namespace n001f5160
 
 // 001f5190 (gap, written for the unit)
 namespace n001f5190 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5190(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5190");
-u32 func_001f5190(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 32, a3);
+u32 func_001f5190(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5190");
+u32 func_001f5190(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 32, a3);
 }
 }  // namespace n001f5190
 
 // 001f51c0 (gap, written for the unit)
 namespace n001f51c0 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f51c0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f51c0");
-u32 func_001f51c0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 32, a3);
+u32 func_001f51c0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f51c0");
+u32 func_001f51c0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 32, a3);
 }
 }  // namespace n001f51c0
 
 // 001f51f0 (gap, written for the unit)
 namespace n001f51f0 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f51f0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f51f0");
-u32 func_001f51f0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 32, 32, a3);
+u32 func_001f51f0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f51f0");
+u32 func_001f51f0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 32, 32, a3);
 }
 }  // namespace n001f51f0
 
 // 001f5220 (gap, written for the unit)
 namespace n001f5220 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5220(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5220");
-u32 func_001f5220(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 40, a3);
+u32 func_001f5220(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5220");
+u32 func_001f5220(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 40, a3);
 }
 }  // namespace n001f5220
 
 // 001f5250 (gap, written for the unit)
 namespace n001f5250 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5250(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5250");
-u32 func_001f5250(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 40, a3);
+u32 func_001f5250(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5250");
+u32 func_001f5250(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 40, a3);
 }
 }  // namespace n001f5250
 
 // 001f5280 (gap, written for the unit)
 namespace n001f5280 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5280(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5280");
-u32 func_001f5280(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 48, a3);
+u32 func_001f5280(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5280");
+u32 func_001f5280(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 48, a3);
 }
 }  // namespace n001f5280
 
 // 001f52b0 (gap, written for the unit)
 namespace n001f52b0 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f52b0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f52b0");
-u32 func_001f52b0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 48, a3);
+u32 func_001f52b0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f52b0");
+u32 func_001f52b0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 48, a3);
 }
 }  // namespace n001f52b0
 
 // 001f52e0 (gap, written for the unit)
 namespace n001f52e0 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f52e0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f52e0");
-u32 func_001f52e0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 64, a3);
+u32 func_001f52e0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f52e0");
+u32 func_001f52e0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 64, a3);
 }
 }  // namespace n001f52e0
 
 // 001f5310 (gap, written for the unit)
 namespace n001f5310 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5310(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5310");
-u32 func_001f5310(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 64, a3);
+u32 func_001f5310(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5310");
+u32 func_001f5310(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 64, a3);
 }
 }  // namespace n001f5310
 
 // 001f5340 (gap, written for the unit)
 namespace n001f5340 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5340(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5340");
-u32 func_001f5340(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 16, 64, a3);
+u32 func_001f5340(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5340");
+u32 func_001f5340(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 16, 64, a3);
 }
 }  // namespace n001f5340
 
 // 001f5370 (gap, written for the unit)
 namespace n001f5370 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5370(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5370");
-u32 func_001f5370(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 128, a3);
+u32 func_001f5370(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5370");
+u32 func_001f5370(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 128, a3);
 }
 }  // namespace n001f5370
 
 // 001f53a0 (gap, written for the unit)
 namespace n001f53a0 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f53a0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f53a0");
-u32 func_001f53a0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 128, a3);
+u32 func_001f53a0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f53a0");
+u32 func_001f53a0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 128, a3);
 }
 }  // namespace n001f53a0
 
 // 001f53d0 (gap, written for the unit)
 namespace n001f53d0 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f53d0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f53d0");
-u32 func_001f53d0(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 8, 128, a3);
+u32 func_001f53d0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f53d0");
+u32 func_001f53d0(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 8, 128, a3);
 }
 }  // namespace n001f53d0
 
 // 001f5400 (gap, written for the unit)
 namespace n001f5400 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5400(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5400");
-u32 func_001f5400(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 1, 255, a3);
+u32 func_001f5400(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5400");
+u32 func_001f5400(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 1, 255, a3);
 }
 }  // namespace n001f5400
 
 // 001f5430 (gap, written for the unit)
 namespace n001f5430 {
 u32 KeThResHd_Init(u32, u32, u32, u32) asm("_Z14KeThResHd_Initjjjj");
-u32 func_001f5430(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) asm("func_001f5430");
-u32 func_001f5430(u32 pppPObj, u32 pppCmd, u32 a2, u32 a3) {
-    return KeThResHd_Init((u32)(((PppPObj*)pppPObj)->work + ((PppCmd*)pppCmd)->offs[0]), 4, 255, a3);
+u32 func_001f5430(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) asm("func_001f5430");
+u32 func_001f5430(PppPObj* pppPObj, PppCmd* pppCmd, u32 a2, u32 a3) {
+    return KeThResHd_Init((u32)(pppPObj->work + pppCmd->offs[0]), 4, 255, a3);
 }
 }  // namespace n001f5430
 
@@ -773,9 +773,9 @@ void func_001f5460(O* o, P* p, C* c) {
 
 // 001f5658 (gap, written for the unit)
 namespace n001f5658 {
-void func_001f5658(u8* self, u8* t) asm("func_001f5658");
-void func_001f5658(u8* self, u8* t) {
-    *(((PppPObj*)self)->work + ((PppCmd*)t)->offs[1]) = 0;
+void func_001f5658(PppPObj* self, PppCmd* t) asm("func_001f5658");
+void func_001f5658(PppPObj* self, PppCmd* t) {
+    *(self->work + t->offs[1]) = 0;
 }
 }  // namespace n001f5658
 

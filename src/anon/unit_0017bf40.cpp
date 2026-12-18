@@ -95,10 +95,10 @@ typedef void (*FnMgr)(u32, u32);
 void YS__COMMAND__clear(u32 cmd) {
     ((YsCommand17b*)cmd)->id = 0;
 
-    u32 cmdCopy = cmd;
+    YsCommand17b* cmdCopy = (YsCommand17b*)cmd;
     func_00190128((u32)((YsCommand17b*)cmd)->queue);
 
-    u32 flags = ((YsCommand17b*)cmdCopy)->flags;
+    u32 flags = cmdCopy->flags;
     u32 t6 = (u32)-2;
     u32 t5 = (u32)-3;
     flags &= t6;
@@ -109,7 +109,7 @@ void YS__COMMAND__clear(u32 cmd) {
     flags &= t5;
     t6 = (u32)-17;
     flags &= t6;
-    ((YsCommand17b*)cmdCopy)->flags = flags;
+    cmdCopy->flags = flags;
 }
 }  // namespace x0
 
@@ -177,7 +177,7 @@ struct Auto80_199QueueCopy {
 void YS__COMMAND__set(u32 cmd, u32 elemId, u32 src, u32 elemArg) {
     ((YsCommand17b*)cmd)->id = (u16)elemId;
 
-    u32 cmdCopy = cmd;
+    YsCommand17b* cmdCopy = (YsCommand17b*)cmd;
     u32 elem = elemArg;
     u32 srcCopy = src;
 
@@ -186,14 +186,14 @@ void YS__COMMAND__set(u32 cmd, u32 elemId, u32 src, u32 elemArg) {
     }
 
     u32 kind = ((YsCommandElem17b*)elem)->kind;
-    ((YsCommand17b*)cmdCopy)->kind = (u16)kind;
+    cmdCopy->kind = (u16)kind;
 
     if (srcCopy == 0) {
-        func_00190128((u32)((YsCommand17b*)cmdCopy)->queue);
+        func_00190128((u32)cmdCopy->queue);
         return;
     }
 
-    *(Auto80_199QueueCopy*)((YsCommand17b*)cmdCopy)->queue = *(Auto80_199QueueCopy*)srcCopy;
+    *(Auto80_199QueueCopy*)cmdCopy->queue = *(Auto80_199QueueCopy*)srcCopy;
 }
 }  // namespace x1
 

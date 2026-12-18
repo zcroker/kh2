@@ -118,10 +118,10 @@ u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");  // table24_find_by_id
 struct ItemEntV { u32 f_0; u16 f_4; };
 u32 YS__WEAPON_ENTRY__Get(s32 a, u32 b) {
     if (a == 0 || b == 0 || ys_weapon_entry_table[a] == 0) return 0;
-    u8* v = YS__ITEM_TABLE__Get(b);  // table24_find_by_id
+    ItemEntV* v = (ItemEntV*)YS__ITEM_TABLE__Get(b);  // table24_find_by_id
     u32* t = ys_weapon_entry_table;
     u32* q = &t[t[a]];
-    return q[((ItemEntV*)v)->f_4];
+    return q[v->f_4];
 }
 }  // namespace r2
 

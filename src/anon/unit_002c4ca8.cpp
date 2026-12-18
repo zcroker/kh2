@@ -251,8 +251,8 @@ void func_002c5190(u32 a0) {
     func_00138480(0);
     func_0014f2d8();
 
-    u32 obj2dHeap = dk_obj2d_heap;
-    u32 obj = (u32)((DkObj2dHeap*)obj2dHeap)->al;
+    DkObj2dHeap* obj2dHeap = (DkObj2dHeap*)dk_obj2d_heap;
+    u32 obj = (u32)obj2dHeap->al;
     u32 vt = *(u32*)obj;
     u32 s0 = ((u32 (*)(u32, u32, u32))*(u32*)vt)(obj, 14096, 0);
     dk__WM_LANDING__WM_LANDING(s0);

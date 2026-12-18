@@ -75,8 +75,8 @@ u32 func_0027ea78(void) {
     u32 v = ((DkSprite*)simple_stat_sprite)->anim;
     s32 i = (s32)simple_stat_index;
     s32 off = i * 6;
-    u32 p = (u32)&simple_stat_table + off;
-    s32 y = (s32)((SimpleStatEnt*)p)->field_4;
+    SimpleStatEnt* p = (SimpleStatEnt*)((u32)&simple_stat_table + off);
+    s32 y = (s32)p->field_4;
     return ((v ^ (u32)y) == 0);
 }
 }  // namespace n0027ea78

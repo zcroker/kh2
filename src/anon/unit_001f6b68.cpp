@@ -172,9 +172,9 @@ void func_001f6e38(u8* o, In* in, u8* c) {
 
 // 001f6ea0 (gap, written for the unit)
 namespace n001f6ea0 {
-void func_001f6ea0(u8* self, u8* t) asm("func_001f6ea0");
-void func_001f6ea0(u8* self, u8* t) {
-    *(u32*)(((PppPObj*)self)->work + ((PppCmd*)t)->offs[0]) = 0;
+void func_001f6ea0(PppPObj* self, PppCmd* t) asm("func_001f6ea0");
+void func_001f6ea0(PppPObj* self, PppCmd* t) {
+    *(u32*)(self->work + t->offs[0]) = 0;
 }
 }  // namespace n001f6ea0
 

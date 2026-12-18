@@ -581,8 +581,8 @@ void func_002cab98(u32 a0) {
     func_00138480(0);
     func_0014f2d8();
 
-    u32 sysRoot = dk_obj2d_heap;
-    u32 obj = (u32)((SysRoot*)sysRoot)->alloc;
+    SysRoot* sysRoot = (SysRoot*)dk_obj2d_heap;
+    u32 obj = (u32)sysRoot->alloc;
     u32* vt = *(u32**)obj;
     u32 s0 = ((FnAlloc)vt[0])(obj, 652, 0);
 

@@ -85,9 +85,9 @@ namespace n00204fe0 {
 /*TARGET 00204fe0*/
 void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 pppMbMtxDefArg, u32 a3) asm("_Z27megabirth_mul_work_matricesjjjj");
 void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 pppMbMtxDefArg, u32 a3) {
-    u32 pppMbMtxDef = pppMbMtxDefArg;
+    PppMbMtxDef* pppMbMtxDef = (PppMbMtxDef*)pppMbMtxDefArg;
     u32 s0 = a1;
-    if (((PppMbMtxDef*)pppMbMtxDef)->field_cc != 0) {
+    if (pppMbMtxDef->field_cc != 0) {
         return;
     }
     sceVu0MulMatrix(a1, a3, a1 + 256);

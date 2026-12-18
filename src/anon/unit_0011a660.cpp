@@ -34,13 +34,13 @@ extern u8 D_00347880 asm("D_00347880");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0011a660");
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 chickenLittle = a0;
+    KnChickenLittle* chickenLittle = (KnChickenLittle*)a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    ((KnChickenLittle*)chickenLittle)->lockon = 0;
-    *(volatile u32*)&((KnChickenLittle*)chickenLittle)->vtbl = (u32)&kn_chicken_little_vtable;
-    ((KnChickenLittle*)chickenLittle)->flags = 0;
-    ((KnChickenLittle*)chickenLittle)->action_tbl_size = 1;
-    *(volatile u32*)&((KnChickenLittle*)chickenLittle)->action_tbl = (u32)&D_00347880;
+    chickenLittle->lockon = 0;
+    *(volatile u32*)&chickenLittle->vtbl = (u32)&kn_chicken_little_vtable;
+    chickenLittle->flags = 0;
+    chickenLittle->action_tbl_size = 1;
+    *(volatile u32*)&chickenLittle->action_tbl = (u32)&D_00347880;
     return r;
 }
 }  // namespace n0011a660
@@ -138,11 +138,11 @@ u32 func_0011a7a0(u32 chickenLittle) {
 // ---- 0011a7f0 from src/anon/auto80_199_queue.cpp
 namespace n0011a7f0 {
 struct ScriptArg { u8 pad_0[0x20]; u32 f_20; };
-u32 kn__ChickenLittle__execScriptAttack(u8* chickenLittle, u8* a1, u32* a2, u32* a3, u32 a4) asm("_Z35kn__ChickenLittle__execScriptAttackPhS_PjS0_j");
-u32 kn__ChickenLittle__execScriptAttack(u8* chickenLittle, u8* a1, u32* a2, u32* a3, u32 a4) {
+u32 kn__ChickenLittle__execScriptAttack(KnChickenLittle* chickenLittle, ScriptArg* a1, u32* a2, u32* a3, u32 a4) asm("_Z35kn__ChickenLittle__execScriptAttackPhS_PjS0_j");
+u32 kn__ChickenLittle__execScriptAttack(KnChickenLittle* chickenLittle, ScriptArg* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
         *a3 = 0;
-        YsPartyObj* obj = YS_PARTY(((KnChickenLittle*)chickenLittle)->obj);
+        YsPartyObj* obj = YS_PARTY(chickenLittle->obj);
         a2[0] = obj->rec_9f4[0];
         a2[1] = obj->rec_9f4[1];
         a2[2] = obj->rec_9f4[2];
@@ -151,8 +151,8 @@ u32 kn__ChickenLittle__execScriptAttack(u8* chickenLittle, u8* a1, u32* a2, u32*
         return 1;
     }
 
-    u32 p = ((KnChickenLittle*)chickenLittle)->obj;
-    func_00188170(p + 0x300, ((ScriptArg*)a1)->f_20);
+    u32 p = chickenLittle->obj;
+    func_00188170(p + 0x300, a1->f_20);
     return 1;
 }
 }  // namespace n0011a7f0
@@ -454,10 +454,10 @@ void kn__ChickenLittle__exec_fps(s32 a) asm("kn__ChickenLittle__exec_fps");
 void kn__ChickenLittle__exec_fps(s32 a) {
     s32 h = func_00111e38(0);
     kn__ChickenLittle__update_lockon(a);
-    u8* p = kn__getCamera(1);
+    KnCameraView* p = (KnCameraView*)kn__getCamera(1);
     f32 v[4];
-    f32 x = ((KnCameraView*)p)->field_18;
-    f32 z = ((KnCameraView*)p)->field_38;
+    f32 x = p->field_18;
+    f32 z = p->field_38;
     v[0] = x;
     v[2] = z;
     v[3] = v[1] = 0.0f;

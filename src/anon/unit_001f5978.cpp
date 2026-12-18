@@ -15,9 +15,9 @@ PPP1FB_CHECK(PppSVec3, z, 0x4);
 // 001f5978 (gap, written for the unit)
 namespace n001f5978 {
 struct S { u64 a, b, c, d; s32 e, f, g, h; };
-void func_001f5978(u8* self, u8* t) asm("func_001f5978");
-void func_001f5978(u8* self, u8* t) {
-    S* s = (S*)(((PppPObj*)self)->work + *((PppCmd*)t)->offs);
+void func_001f5978(PppPObj* self, PppCmd* t) asm("func_001f5978");
+void func_001f5978(PppPObj* self, PppCmd* t) {
+    S* s = (S*)(self->work + *t->offs);
     s->g = 0;
     s->e = 0;
     s->f = 0;
@@ -139,9 +139,9 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
 
 // 001f5cb0 (gap, written for the unit)
 namespace n001f5cb0 {
-void func_001f5cb0(u8* self, u8* t) asm("func_001f5cb0");
-void func_001f5cb0(u8* self, u8* t) {
-    *(s16*)&((PppPObj*)self)->work[*((PppCmd*)t)->offs] = 0;
+void func_001f5cb0(PppPObj* self, PppCmd* t) asm("func_001f5cb0");
+void func_001f5cb0(PppPObj* self, PppCmd* t) {
+    *(s16*)&self->work[*t->offs] = 0;
 }
 }  // namespace n001f5cb0
 
@@ -217,9 +217,9 @@ void pppKeBornRnd2(u8* pppPObj, Ev001f* e, u8* pppCmd)
 
 // 001f5ef8 (gap, written for the unit)
 namespace n001f5ef8 {
-void func_001f5ef8(u8* self, u8* t) asm("func_001f5ef8");
-void func_001f5ef8(u8* self, u8* t) {
-    *(s16*)&((PppPObj*)self)->work[*((PppCmd*)t)->offs] = 0;
+void func_001f5ef8(PppPObj* self, PppCmd* t) asm("func_001f5ef8");
+void func_001f5ef8(PppPObj* self, PppCmd* t) {
+    *(s16*)&self->work[*t->offs] = 0;
 }
 }  // namespace n001f5ef8
 
@@ -289,8 +289,8 @@ struct BornRnd3In {
 PPP1FB_CHECK(BornRnd3In, field_7, 0x7);
 PPP1FB_CHECK(BornRnd3In, field_c, 0xc);
 PPP1FB_CHECK(BornRnd3In, field_14, 0x14);
-void pppKeBornRnd3(u8* p, u8* e, u8* c) asm("pppKeBornRnd3");
-void pppKeBornRnd3(u8* p, u8* e, u8* c) {
+void pppKeBornRnd3(u8* p, u8* e, PppCmd* c) asm("pppKeBornRnd3");
+void pppKeBornRnd3(u8* p, u8* e, PppCmd* c) {
     if (D_01d9eab4) return;
     if (ppp_stop) return;
     BornRnd3In* in = (BornRnd3In*)e;
@@ -299,15 +299,15 @@ void pppKeBornRnd3(u8* p, u8* e, u8* c) {
     if ((KeVu0RndI() >> 8) & in->field_7) return;
     if (in->field_c == -1) return;
     if (in->field_14 == -1) return;
-    KeBornRnd2(p, e, pppKeBornRnd3_Born, ((PppPObj*)p)->work + *((PppCmd*)c)->offs, in->field_4, in->field_8, in->field_6);
+    KeBornRnd2(p, e, pppKeBornRnd3_Born, ((PppPObj*)p)->work + *c->offs, in->field_4, in->field_8, in->field_6);
 }
 }  // namespace n001f6030
 
 // 001f6130 (gap, written for the unit)
 namespace n001f6130 {
-void func_001f6130(u8* self, u8* t) asm("func_001f6130");
-void func_001f6130(u8* self, u8* t) {
-    *(s16*)&((PppPObj*)self)->work[*((PppCmd*)t)->offs] = 0;
+void func_001f6130(PppPObj* self, PppCmd* t) asm("func_001f6130");
+void func_001f6130(PppPObj* self, PppCmd* t) {
+    *(s16*)&self->work[*t->offs] = 0;
 }
 }  // namespace n001f6130
 

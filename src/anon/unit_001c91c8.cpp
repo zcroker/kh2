@@ -38,9 +38,9 @@ void YS__ACTION_LKDASH__start(void* unused, u8* p) {
 
 // ---- 001c9288 gap: vtable 0x351f08 slot 1
 namespace n001c9288 {
-void func_001c9288(void* self, u8* o) asm("func_001c9288");
-void func_001c9288(void* self, u8* o) {
-    ((YsPartyObj*)o)->flags_10c &= ~0x10;
+void func_001c9288(void* self, YsPartyObj* o) asm("func_001c9288");
+void func_001c9288(void* self, YsPartyObj* o) {
+    o->flags_10c &= ~0x10;
 }
 }  // namespace n001c9288
 

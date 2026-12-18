@@ -123,14 +123,14 @@ u32 SORA_GetEntryId(s32 a0) asm("_ZN2YS4SORA10GetEntryIdEi");
 u32 SORA_GetEntryId(s32 a0) {
     u32 s1 = get_data_1c7cc10();  // get_data_1c7cc10
     u32 t = (u32)a0 << 1;
-    u32 p = t + s1;
+    SoraData* p = (SoraData*)(t + s1);
     if (a0 == 0) {
         u32 v = func_001a8bd0(-1);
         u32 idx = get_bits5_at(v, 0);  // get_bits5_at
-        u32 q = (idx << 1) + s1;
-        return ((SoraData*)q)->field_10[0];
+        SoraData* q = (SoraData*)((idx << 1) + s1);
+        return q->field_10[0];
     }
-    return ((SoraData*)p)->field_16[0];
+    return p->field_16[0];
 }
 
 // ---- 001d14a0 from src/yasui/libys/sora.cpp

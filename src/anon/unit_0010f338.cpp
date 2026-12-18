@@ -295,9 +295,9 @@ f32 kn__vrandf_range(u32,u32,u32,u32,u32,u32,u32,u32) asm("_Z16kn__vrandf_rangej
 /*TARGET 0010f880*/
 void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26kn__Friend__setActionTimerjjjjjjjj");
 void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 frObj = a0;
+    FrObj* frObj = (FrObj*)a0;
     f32 action_timer = kn__vrandf_range(a0, a1, a2, a3, a4, a5, a6, a7);
-    ((FrObj*)frObj)->action_timer = action_timer;
+    frObj->action_timer = action_timer;
 }
 }  // namespace n0010f880
 
@@ -402,12 +402,12 @@ void kn__Friend__disableInertia(u32, u32, u32, u32) asm("_Z26kn__Friend__disable
 void kn__Friend__disableInertia(u32 a, u32, u32, u32) asm("_Z26kn__Friend__disableInertiajjjj");
 // Clears bit 14 of the flags word unless the target kind is 32.
 void kn__Friend__disableInertia(u32 a, u32, u32, u32) {
-    u8* p = (u8*)a;
-    if (((FrObj*)p)->ctl_fr->kind == 32) {
+    FrObj* p = (FrObj*)((u8*)a);
+    if (p->ctl_fr->kind == 32) {
         func_0016bd60(a, 31);
         return;
     }
-    ((FrObj*)p)->flags &= ~0x4000;
+    p->flags &= ~0x4000;
 }
 }  // namespace n0010f918
 

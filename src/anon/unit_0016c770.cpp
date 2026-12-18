@@ -480,14 +480,14 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 u32 func_0016cf00(u8* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
-    u32 parent = (u32)a0;
+    YsVm* parent = (YsVm*)((u32)a0);
     u32 s2 = a2;
     u32 s3 = a3;
     u32 tag = a1;
     u32 s5 = a4;
 
     u32 result = YS__VM__alloc(64);
-    YS__VM__ctor(result, ((YsVm*)parent)->info, ((YsVm*)parent)->ref_34, ((YsVm*)parent)->owner);
+    YS__VM__ctor(result, parent->info, parent->ref_34, parent->owner);
 
     u32 flags = ((YsVm*)result)->flags;
     ((YsVm*)result)->field_20 = tag;
@@ -514,15 +514,15 @@ typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 func_0016cf00(...) asm("func_0016cf00");
 
 void obj_list_insert(u32 a0) {  // obj_list_insert
-    u32 s0 = a0;
+    YsVm* s0 = (YsVm*)a0;
     u32 v0 = func_0016cf00(a0);
-    YsVmList* kids_head = (YsVmList*)&((YsVm*)s0)->kids_head;
+    YsVmList* kids_head = (YsVmList*)&s0->kids_head;
     u32 t6 = kids_head->tail;
     if (t6 != 0u) {
         ((YsVm*)t6)->next = v0;
     } else {
         kids_head->tail = v0;
-        ((YsVm*)s0)->kids_head = v0;
+        s0->kids_head = v0;
         ((YsVm*)v0)->next = 0u;
         return;
     }
@@ -589,13 +589,13 @@ typedef void (*FnMgr)(u32, u32);
 void func_0016cff0(u8* a0, u32 a1, u32 a2) {
     u32 value = a2;
     u32 mask = a1;
-    u8* vm = a0;
+    YsVm* vm = (YsVm*)a0;
     u32 kid = ((YsVm*)a0)->kids_head;
 
     while (kid != 0) {
         u32 next = ((YsVm*)kid)->next;
         if ((((YsVm*)kid)->field_20 & mask) == value) {
-            list_unlink_off40_b((u32)&((YsVm*)vm)->kids_head, kid);
+            list_unlink_off40_b((u32)&vm->kids_head, kid);
             if (kid != 0) {
                 YS__VM__dtor(kid);
                 func_0016c7d8(kid);
@@ -737,8 +737,8 @@ void vm_refcount_alloc(u32 a0) {
     u32 size = a0;
     u32 caller = (u32)__builtin_return_address(0);
     u32 heap = *(u32*)&ys_vm_allocator;
-    u32 heapVt = (u32)((YsHeap*)heap)->vt;
-    u32 alloc = ((YsHeapVt*)heapVt)->alloc;
+    YsHeapVt* heapVt = (YsHeapVt*)((u32)((YsHeap*)heap)->vt);
+    u32 alloc = heapVt->alloc;
     u32 block = ((u32(*)(u32,u32,u32))alloc)(heap, (u32)((s32)size + (16)), caller);
     ((YsRefBlock*)block)->refs = 0u;
 }

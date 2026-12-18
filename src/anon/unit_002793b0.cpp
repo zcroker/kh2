@@ -58,7 +58,7 @@ void Tz__CmAbility__GetFormAbilityInfo(void) {
     s32 idx = sel - 1;
     if (sel != 7) idx = sel;
     s32 row = idx - 1;
-    u8* rb = (u8*)(row * 96 + (u32)base);
+    Rows* rb = (Rows*)((u8*)(row * 96 + (u32)base));
     c = cm_ability_work->n;
     for (i = 0; i < 24; i++) {
         if (((u16*)(p + 8))[i] & 0x7FFF) {
@@ -74,7 +74,7 @@ void Tz__CmAbility__GetFormAbilityInfo(void) {
             cm_ability_work->e[c].x12 = -1;
             s32 k;
             for (k = 0; k < 48; k++) {
-                if (((Rows*)rb)->r[0][k] == cm_ability_work->e[c].id) break;
+                if (rb->r[0][k] == cm_ability_work->e[c].id) break;
             }
             {s32 m; cm_ability_work->e[c].kind = k < 48 ? (m = -128, m = k | m, m) : -1;}
             c++;

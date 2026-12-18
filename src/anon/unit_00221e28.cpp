@@ -145,10 +145,10 @@ void KeThResHd_Init(u32 keThResHd, u32 a1, u32 a2) {
     ((KeThResHd*)keThResHd)->stride = (u16)a2;
     if ((s32)a1 > 0) {
         do {
-            u32 t7p = t6;
+            KeThBpNode* t7p = (KeThBpNode*)t6;
             a1 = a1 - 1;
             t6 = t6 + a2;
-            ((KeThBpNode*)t7p)->next = (KeThBpNode*)t6;
+            t7p->next = (KeThBpNode*)t6;
         } while ((s32)a1 > 0);
     }
 
@@ -161,8 +161,8 @@ namespace n00222018 {
 /*TARGET 00222018*/
 void ke_thbp_list_quit_all(u32 keThCp, u32 keThResHdArg) asm("_Z21ke_thbp_list_quit_alljj");
 void ke_thbp_list_quit_all(u32 keThCp, u32 keThResHdArg) {
-    u32 keThResHd = keThResHdArg;
-    u32 s3 = keThCp;
+    KeThResHd* keThResHd = (KeThResHd*)keThResHdArg;
+    KeThCp* s3 = (KeThCp*)keThCp;
     u32 s1 = (u32)((KeThCp*)keThCp)->head;
 
     if (s1 != 0) {
@@ -170,13 +170,13 @@ void ke_thbp_list_quit_all(u32 keThCp, u32 keThResHdArg) {
             u32 keThBpNode = s1;
             s1 = (u32)((KeThBpNode*)s1)->next;
             KeThBP_Quit(keThBpNode);
-            u32 free_list = (u32)((KeThResHd*)keThResHd)->free_list;
+            u32 free_list = (u32)keThResHd->free_list;
             ((KeThBpNode*)keThBpNode)->next = (KeThBpNode*)free_list;
-            ((KeThResHd*)keThResHd)->free_list = (KeThBpNode*)keThBpNode;
+            keThResHd->free_list = (KeThBpNode*)keThBpNode;
         } while (s1 != 0);
     }
 
-    ((KeThCp*)s3)->head = 0;
+    s3->head = 0;
 }
 }  // namespace n00222018
 

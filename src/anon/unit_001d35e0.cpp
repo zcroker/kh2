@@ -59,16 +59,16 @@ s32 YS__BGHIT__check_line(BGHIT* o, const VEC& a, const VEC& b, u32 flags) {
 
 }
 
-void* BGHIT_get_normal(void* a0, u8* bghit) asm("_ZN2YS5BGHIT10get_normalEv");
-void* BGHIT_get_normal(void* a0, u8* bghit) {
-    u32 bghitObj = ((BGHIT*)bghit)->hit;
+void* BGHIT_get_normal(void* a0, BGHIT* bghit) asm("_ZN2YS5BGHIT10get_normalEv");
+void* BGHIT_get_normal(void* a0, BGHIT* bghit) {
+    u32 bghitObj = bghit->hit;
     void* result = a0;
     if (bghitObj == 0) {
-        u32 a5 = *(u16*)&((BGHIT*)bghit)->id;
+        u32 a5 = *(u16*)&bghit->id;
         func_00143e50(result, a5, 0);
         return result;
     }
-    u32 a6 = *(u16*)&((BGHIT*)bghit)->id;
+    u32 a6 = *(u16*)&bghit->id;
     u32 a5 = ((BGHIT_OBJ*)bghitObj)->coll;
     dk__OctCollFile__getNormal(result, a5, a6);
     return result;

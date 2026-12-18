@@ -476,8 +476,8 @@ void Tz__JmPuzzle__UpdateTopList(void) {
     for (i = 0; i < n; i++) func_00138c10(base + 0xa998 + i * 408, 2);
     u8* w = base + 0xa998;
     for (i = 0; i < 3; w += 408, i++) {
-        u8* it = func_002891b8(jiminy_list_sel, i);
-        ((DkSpriteMessage*)it)->text = YS__MESSAGE__Get(D_00374cb0[i][0]);
+        DkSpriteMessage* it = (DkSpriteMessage*)func_002891b8(jiminy_list_sel, i);
+        it->text = YS__MESSAGE__Get(D_00374cb0[i][0]);
         if (i == 2) continue;
         s32 a, b;
         if (i == 0) a = Tz__JmNewInfo__isPuzzlePieceNew(-1);

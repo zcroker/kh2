@@ -96,10 +96,10 @@ u32 func_0023ca30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 0023ca58 (was gap)
 namespace n0023ca58 {
-void func_0023ca58(u8* p, s32* x, s32* y) asm("func_0023ca58");
-void func_0023ca58(u8* p, s32* x, s32* y) {
-    *x = ((U23C968_Layout*)p)->x;
-    *y = ((U23C968_Layout*)p)->y;
+void func_0023ca58(U23C968_Layout* p, s32* x, s32* y) asm("func_0023ca58");
+void func_0023ca58(U23C968_Layout* p, s32* x, s32* y) {
+    *x = p->x;
+    *y = p->y;
 }
 }  // namespace n0023ca58
 
@@ -226,9 +226,9 @@ void YI__LAYOUT__Draw(P265* p) {
 // 0023cd58 (was gap)
 namespace n0023cd58 {
 extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
-void func_0023cd58(u32 a0) asm("func_0023cd58");
-void func_0023cd58(u32 a0) {
-    ((U23C968_VObj*)a0)->vt = (u32)&yi_vibration_vtable;
+void func_0023cd58(U23C968_VObj* a0) asm("func_0023cd58");
+void func_0023cd58(U23C968_VObj* a0) {
+    a0->vt = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd58
 
@@ -248,18 +248,18 @@ void func_0023cd68(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0023cd78 (was gap)
 namespace n0023cd78 {
 extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
-void func_0023cd78(u32 a0) asm("func_0023cd78");
-void func_0023cd78(u32 a0) {
-    ((U23C968_VObj*)a0)->vt = (u32)&yi_vibration_vtable;
+void func_0023cd78(U23C968_VObj* a0) asm("func_0023cd78");
+void func_0023cd78(U23C968_VObj* a0) {
+    a0->vt = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd78
 
 // 0023cd88 (was gap)
 namespace n0023cd88 {
 extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
-void func_0023cd88(u32 a0) asm("func_0023cd88");
-void func_0023cd88(u32 a0) {
-    ((U23C968_VObj*)a0)->vt = (u32)&yi_vibration_vtable;
+void func_0023cd88(U23C968_VObj* a0) asm("func_0023cd88");
+void func_0023cd88(U23C968_VObj* a0) {
+    a0->vt = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd88
 

@@ -177,12 +177,12 @@ void dk__LockOn__setPos(u8* o, Vq* v) {
 
 // ---- 0013e410 gap
 namespace n0013e410 {
-void func_0013e410(u8* o) asm("func_0013e410");
-void func_0013e410(u8* o) {
-    f32 v = (f32)((DkLockOn*)o)->field_1b0 * 1e-05f + 0.4f;
+void func_0013e410(DkLockOn* o) asm("func_0013e410");
+void func_0013e410(DkLockOn* o) {
+    f32 v = (f32)o->field_1b0 * 1e-05f + 0.4f;
     if (v > 1.0f) v = 1.0f;
     if (v < 0.5f) v = 0.5f;
-    ((DkLockOn*)o)->sprite.scale = v;
+    o->sprite.scale = v;
 }
 }  // namespace n0013e410
 
@@ -570,10 +570,10 @@ void Ft4Base::setCenterXY(s32 x, s32 y) {
 
 // ---- 0013edf0 gap (Ft4 getCenterXY)
 namespace n0013edf0 {
-void func_0013edf0(u8* p, s32* x, s32* y) asm("func_0013edf0");
-void func_0013edf0(u8* p, s32* x, s32* y) {
-    *x = ((Ft4Fields*)p)->center_x;
-    *y = ((Ft4Fields*)p)->center_y;
+void func_0013edf0(Ft4Fields* p, s32* x, s32* y) asm("func_0013edf0");
+void func_0013edf0(Ft4Fields* p, s32* x, s32* y) {
+    *x = p->center_x;
+    *y = p->center_y;
 }
 void func_0013ee08(u8* p, u64 v) asm("func_0013ee08");
 void func_0013ee08(u8* p, u64 v) { ((Ft4Fields*)p)->gs_40 = v; }

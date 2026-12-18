@@ -351,9 +351,9 @@ struct V;
 struct V { f32 x, vx, ax, y, vy, ay; };
 
 namespace n001fddc8 {
-void func_001fddc8(u8* a0, u8* t) asm("func_001fddc8");
-void func_001fddc8(u8* a0, u8* t) {
-    V* v = (V*)(((PppPObj*)(a0 + ((PppCmd*)t)->offs[2]))->work);
+void func_001fddc8(u8* a0, PppCmd* t) asm("func_001fddc8");
+void func_001fddc8(u8* a0, PppCmd* t) {
+    V* v = (V*)(((PppPObj*)(a0 + t->offs[2]))->work);
     v->vx = v->ax = v->y = v->vy = v->ay = 0.0f;
     v->x = 0.0f;
 }
@@ -364,9 +364,9 @@ namespace n001fddf8 {
 struct In { s32 id; s32 pad; f32 x, vx, ax, y, vy, ay; };
 extern u32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
-void func_001fddf8(u8* a0, In* in, u8* t) asm("func_001fddf8");
-void func_001fddf8(u8* a0, In* in, u8* t) {
-    V* m = (V*)(((PppPObj*)(a0 + ((PppCmd*)t)->offs[2]))->work);
+void func_001fddf8(u8* a0, In* in, PppCmd* t) asm("func_001fddf8");
+void func_001fddf8(u8* a0, In* in, PppCmd* t) {
+    V* m = (V*)(((PppPObj*)(a0 + t->offs[2]))->work);
     if (ppp_stop) return;
     if (((PppMng*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
     m->vx += m->ax;

@@ -166,9 +166,9 @@ void func_00268460(void) {
     n = 8;
     s32 a = func_0023c4b8(func_0023f1b0(D_0035f03c), D_0035ef68);
     if (lt9) n = cnt;
-    u8* t = func_0023f1b0(D_0035f03c);
+    Res268460* t = (Res268460*)func_0023f1b0(D_0035f03c);
     s32 y = D_0035ef64;
-    s32 b = func_00236ca8(((Res268460*)t)->field_28, y);
+    s32 b = func_00236ca8(t->field_28, y);
     func_0028bae0(D_0035f04c, id, a, b, func_002570f0(), cnt, n, base, 0);
     id = tz_menu_priority;
     u8* help = base + 0xb350;

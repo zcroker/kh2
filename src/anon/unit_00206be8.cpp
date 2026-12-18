@@ -211,10 +211,10 @@ extern u32 ppp_data_header asm("ppp_data_header");
 void pppFree(u32, u32) asm("pppFree");
 /*TARGET 00207050*/
 // Releases the three handles at +12/+16/+20 of the sub-block.
-void pppRyjMegaPlaceDes(u8* p, u8* d) asm("pppRyjMegaPlaceDes");
+void pppRyjMegaPlaceDes(PppPObj* p, PppCmd* d) asm("pppRyjMegaPlaceDes");
 // Releases the three handles at +12/+16/+20 of the sub-block.
-void pppRyjMegaPlaceDes(u8* p, u8* d) {
-    u32* s = (u32*)&((PppPObj*)p)->work[*((PppCmd*)d)->offs];
+void pppRyjMegaPlaceDes(PppPObj* p, PppCmd* d) {
+    u32* s = (u32*)&p->work[*d->offs];
     if (s[3]) { pppFree(ppp_data_header, s[3]); s[3] = 0; }
     if (s[4]) { pppFree(ppp_data_header, s[4]); s[4] = 0; }
     if (s[5]) { pppFree(ppp_data_header, s[5]); s[5] = 0; }
@@ -224,10 +224,10 @@ void pppRyjMegaPlaceDes(u8* p, u8* d) {
 // 002070d0 (was src/anon/auto80_199_queue.cpp)
 namespace n002070d0 {
 /*TARGET 002070d0*/
-void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 pppCmd) asm("_Z20pppRyjMegaPlaceShapejjj");
-void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 pppCmd) {
-    PppPObj* o = (PppPObj*)a0;
-    s32* offs = ((PppCmd*)pppCmd)->offs;
+void pppRyjMegaPlaceShape(PppPObj* a0, u32 a1, PppCmd* pppCmd) asm("_Z20pppRyjMegaPlaceShapejjj");
+void pppRyjMegaPlaceShape(PppPObj* a0, u32 a1, PppCmd* pppCmd) {
+    PppPObj* o = a0;
+    s32* offs = pppCmd->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
         return;
@@ -242,11 +242,11 @@ void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 pppCmd) {
 
 // 00207128 (was gap, written for the unit)
 namespace n00207128 {
-void func_00207128(u8* base, u8* c) asm("func_00207128");
-void func_00207128(u8* base, u8* c) {
-    s32* off = ((PppCmd*)c)->offs;
-    u8* p = &((PppPObj*)base)->work[off[1]];
-    s32* q = (s32*)&((PppPObj*)base)->work[off[0]];
+void func_00207128(PppPObj* base, PppCmd* c) asm("func_00207128");
+void func_00207128(PppPObj* base, PppCmd* c) {
+    s32* off = c->offs;
+    u8* p = &base->work[off[1]];
+    s32* q = (s32*)&base->work[off[0]];
     *p = 0;
     q[0]++;
 }
@@ -255,10 +255,10 @@ void func_00207128(u8* base, u8* c) {
 // 00207150 (was src/anon/auto80_199_queue.cpp)
 namespace n00207150 {
 /*TARGET 00207150*/
-void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 pppCmd) asm("_Z20pppRyjMegaPlaceModeljjj");
-void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 pppCmd) {
-    PppPObj* o = (PppPObj*)a0;
-    s32* offs = ((PppCmd*)pppCmd)->offs;
+void pppRyjMegaPlaceModel(PppPObj* a0, u32 a1, PppCmd* pppCmd) asm("_Z20pppRyjMegaPlaceModeljjj");
+void pppRyjMegaPlaceModel(PppPObj* a0, u32 a1, PppCmd* pppCmd) {
+    PppPObj* o = a0;
+    s32* offs = pppCmd->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
         return;
@@ -273,11 +273,11 @@ void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 pppCmd) {
 
 // 002071a8 (was gap, written for the unit)
 namespace n002071a8 {
-void func_002071a8(u8* base, u8* c) asm("func_002071a8");
-void func_002071a8(u8* base, u8* c) {
-    s32* off = ((PppCmd*)c)->offs;
-    u8* p = &((PppPObj*)base)->work[off[1]];
-    s32* q = (s32*)&((PppPObj*)base)->work[off[0]];
+void func_002071a8(PppPObj* base, PppCmd* c) asm("func_002071a8");
+void func_002071a8(PppPObj* base, PppCmd* c) {
+    s32* off = c->offs;
+    u8* p = &base->work[off[1]];
+    s32* q = (s32*)&base->work[off[0]];
     *p = 0;
     q[1]++;
 }
@@ -286,10 +286,10 @@ void func_002071a8(u8* base, u8* c) {
 // 002071d8 (was src/anon/auto80_199_queue.cpp)
 namespace n002071d8 {
 /*TARGET 002071d8*/
-void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 pppCmd) asm("_Z19pppRyjMegaPlaceLampjjj");
-void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 pppCmd) {
-    PppPObj* o = (PppPObj*)a0;
-    s32* offs = ((PppCmd*)pppCmd)->offs;
+void pppRyjMegaPlaceLamp(PppPObj* a0, u32 a1, PppCmd* pppCmd) asm("_Z19pppRyjMegaPlaceLampjjj");
+void pppRyjMegaPlaceLamp(PppPObj* a0, u32 a1, PppCmd* pppCmd) {
+    PppPObj* o = a0;
+    s32* offs = pppCmd->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
         return;
@@ -304,11 +304,11 @@ void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 pppCmd) {
 
 // 00207230 (was gap, written for the unit)
 namespace n00207230 {
-void func_00207230(u8* base, u8* c) asm("func_00207230");
-void func_00207230(u8* base, u8* c) {
-    s32* off = ((PppCmd*)c)->offs;
-    u8* p = &((PppPObj*)base)->work[off[1]];
-    s32* q = (s32*)&((PppPObj*)base)->work[off[0]];
+void func_00207230(PppPObj* base, PppCmd* c) asm("func_00207230");
+void func_00207230(PppPObj* base, PppCmd* c) {
+    s32* off = c->offs;
+    u8* p = &base->work[off[1]];
+    s32* q = (s32*)&base->work[off[0]];
     *p = 0;
     q[2]++;
 }

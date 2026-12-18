@@ -276,8 +276,8 @@ void YS__PRIZE_TT__Scatter(void* a0, s32 a1, s32 n) {
     if (ys_prize_tt_effect) {
         s32 i;
         for (i = 0; i < n; i++) {
-            u8* r = prize_appear_scattered(ys_prize_tt_effect, D_0036e278[a1], a0);
-            ((YsPrizeEffect*)r)->flags |= 4;
+            YsPrizeEffect* r = (YsPrizeEffect*)prize_appear_scattered(ys_prize_tt_effect, D_0036e278[a1], a0);
+            r->flags |= 4;
         }
     }
 }

@@ -139,9 +139,9 @@ extern "C" const u32 D_0037021c = 0;
 namespace n001f7e60 {
 void func_001f7e60(u8* self, u8* t) asm("func_001f7e60");
 void func_001f7e60(u8* self, u8* t) {
-    u8* b = self + **(s32**)(t + 12);
-    ((PppShapeWork*)((PppPObj*)b)->work)->field_0 = 0;
-    ((PppShapeWork*)((PppPObj*)b)->work)->field_8 = 0;
+    PppPObj* b = (PppPObj*)(self + **(s32**)(t + 12));
+    ((PppShapeWork*)b->work)->field_0 = 0;
+    ((PppShapeWork*)b->work)->field_8 = 0;
 }
 }  // namespace n001f7e60
 
@@ -149,9 +149,9 @@ void func_001f7e60(u8* self, u8* t) {
 namespace n001f7e78 {
 void func_001f7e78(u8* self, u8* t) asm("func_001f7e78");
 void func_001f7e78(u8* self, u8* t) {
-    u8* b = self + **(s32**)(t + 12);
-    ((PppShapeWork*)((PppPObj*)b)->work)->field_0 = 0;
-    ((PppShapeWork*)((PppPObj*)b)->work)->field_8 = 0;
+    PppPObj* b = (PppPObj*)(self + **(s32**)(t + 12));
+    ((PppShapeWork*)b->work)->field_0 = 0;
+    ((PppShapeWork*)b->work)->field_8 = 0;
 }
 }  // namespace n001f7e78
 

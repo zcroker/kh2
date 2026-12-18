@@ -124,7 +124,7 @@ void worldmap__Libretto__pushMotion(u32 a0, u32 a1, u32 a2, s32 a3, u32 a4, u32 
     u32 off = a1 << 2;
     off = off + a0;
 
-    u32 s19 = a0;
+    worldmap::Libretto* s19 = (worldmap::Libretto*)a0;
     u32 s18 = ((worldmap::Libretto*)off)->widgets[0];
 
     if (a3 <= 0) {
@@ -136,10 +136,10 @@ void worldmap__Libretto__pushMotion(u32 a0, u32 a1, u32 a2, s32 a3, u32 a4, u32 
     u32 a2v = *(u32*)s17;
 
 L290:
-    u32 h = bar_find_nth(((worldmap::Libretto*)s19)->file_buf, -1, a2v);
+    U2BE020_BarEntry* h = (U2BE020_BarEntry*)(bar_find_nth(((worldmap::Libretto*)s19)->file_buf, -1, a2v));
     s16 = s16 - 1;
     s17 = s17 + 4;
-    menu__ObjWidget__pushMotion(s18, ((U2BE020_BarEntry*)h)->field_8, 0.0f);
+    menu__ObjWidget__pushMotion(s18, h->field_8, 0.0f);
     if (s16 != 0) {
         a2v = *(u32*)s17;
         goto L290;
@@ -166,8 +166,8 @@ void entry_set_vec3(char* a0, s32 a1, V205* a2) {
 namespace n002be318 {
 void entry_set_vec4(u32 a0, u32 a1, kn::FVector* a2) asm("_Z14entry_set_vec4jjPN2kn7FVectorE");
 void entry_set_vec4(u32 a0, u32 a1, kn::FVector* a2) {
-    u32 p = (a1 << 2) + a0;
-    kn::FVector* dst = (kn::FVector*)((U2BE020_ObjWidget*)((worldmap::Libretto*)p)->widgets[0])->vec;
+    worldmap::Libretto* p = (worldmap::Libretto*)((a1 << 2) + a0);
+    kn::FVector* dst = (kn::FVector*)((U2BE020_ObjWidget*)p->widgets[0])->vec;
     *dst = *a2;
 }
 }  // namespace n002be318
@@ -289,13 +289,13 @@ void YS__CACHE_BUFF__WaitFlush(...) asm("YS__CACHE_BUFF__WaitFlush");
 extern void* YS_CACHE_BUFF_Alloc(char const*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 namespace worldmap {
 void Libretto::waitFlush() {
-    u8* libretto = (u8*)this;
-    u32 t7 = ((Libretto*)libretto)->slot;
-    YS__CACHE_BUFF__WaitFlush(((U2BE020_LibrettoSlot*)t7)->field_10);
-    s8 t = *(s8*)&((Libretto*)libretto)->file_name;
+    Libretto* libretto = (Libretto*)((u8*)this);
+    U2BE020_LibrettoSlot* t7 = (U2BE020_LibrettoSlot*)(((Libretto*)libretto)->slot);
+    YS__CACHE_BUFF__WaitFlush(t7->field_10);
+    s8 t = *(s8*)&libretto->file_name;
     if (t != 0) {
-        u32 v = (u32)YS_CACHE_BUFF_Alloc((char const*)&((Libretto*)libretto)->file_name, -1);
-        ((Libretto*)libretto)->file_buf = v;
+        u32 v = (u32)YS_CACHE_BUFF_Alloc((char const*)&libretto->file_name, -1);
+        libretto->file_buf = v;
     }
 }
 }  // namespace worldmap

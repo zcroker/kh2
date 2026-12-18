@@ -84,14 +84,14 @@ extern u32 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 /*TARGET 00113668*/
 // 0x0010fa58: definition moved into src/anon/unit_0010f338.cpp
 
-void func_00113678(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00113678");
+void func_00113678(KnFriendPersonality* a0, u32 a1, u32 a2, u32 a3) asm("func_00113678");
 // 0x0010fa58: definition moved into src/anon/unit_0010f338.cpp
 
-void func_00113678(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {
+void func_00113678(KnFriendPersonality* friendPersonality, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((KnFriendPersonality*)friendPersonality)->vtbl = (u32)&kn_friend_personality_vtable;
+    friendPersonality->vtbl = (u32)&kn_friend_personality_vtable;
 }
 }  // namespace g00113678
 
@@ -253,12 +253,12 @@ u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* pa
 u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* param_4, u8 param_5) {
     if (param_5 != 0) {
         *param_4 = 0;
-        u32 o = ((KnFriendPersonality*)param_1)->obj;
-        param_3->w[0] = ((FpFriend*)o)->target[0];
-        param_3->w[1] = ((FpFriend*)o)->target[1];
-        param_3->w[2] = ((FpFriend*)o)->target[2];
-        param_3->w[3] = ((FpFriend*)o)->target[3];
-        param_3->w[4] = ((FpFriend*)o)->target[4];
+        FpFriend* o = (FpFriend*)(((KnFriendPersonality*)param_1)->obj);
+        param_3->w[0] = o->target[0];
+        param_3->w[1] = o->target[1];
+        param_3->w[2] = o->target[2];
+        param_3->w[3] = o->target[3];
+        param_3->w[4] = o->target[4];
         if (kn__Friend__isContinueAction(((KnFriendPersonality*)param_1)->obj) != 0) {  // test_field2940_bit2
             if (get_bit3_of_field2940(((KnFriendPersonality*)param_1)->obj) != 0) {  // get_bit3_of_field2940
                 return 0;

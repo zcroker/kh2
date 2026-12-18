@@ -45,11 +45,11 @@ extern "C" void pppFree(...) asm("pppFree");
 /*TARGET 002039f8*/
 void pppRyjDrawShipolyBoneDes(u32 a0, u8* pppCmd) asm("_Z24pppRyjDrawShipolyBoneDesjPh");
 void pppRyjDrawShipolyBoneDes(u32 a0, u8* pppCmd) {
-    u8* pppShipolyWork = (u8*)(a0 + (u32)((PppCmd*)pppCmd)->offs[1] + 160);
-    u32 v = ((PppShipolyWork*)pppShipolyWork)->buf;
+    PppShipolyWork* pppShipolyWork = (PppShipolyWork*)((u8*)(a0 + (u32)((PppCmd*)pppCmd)->offs[1] + 160));
+    u32 v = pppShipolyWork->buf;
     if (v != 0) {
         pppFree(*(u32*)&ppp_data_header, v);
-        ((PppShipolyWork*)pppShipolyWork)->buf = 0;
+        pppShipolyWork->buf = 0;
     }
 }
 }  // namespace n002039f8

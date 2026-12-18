@@ -142,9 +142,9 @@ void func_001581f8(u32 gaugePartyLayout) {
     s0->hp_status = 0;
 }
 
-u32 checkMpDrawTrigger(u8* p) asm("_ZN2dk11GAUGE_PARTY18checkMpDrawTriggerEv");
-u32 checkMpDrawTrigger(u8* p) {
-    DkGaugePartyLayout* g = (DkGaugePartyLayout*)p;
+u32 checkMpDrawTrigger(DkGaugePartyLayout* p) asm("_ZN2dk11GAUGE_PARTY18checkMpDrawTriggerEv");
+u32 checkMpDrawTrigger(DkGaugePartyLayout* p) {
+    DkGaugePartyLayout* g = p;
     s32 v = YS__SHEET__is_mpdrive((u32)g->obj->sheet_p);
     u8 old = g->mp_drive;
     g->mp_drive = v;

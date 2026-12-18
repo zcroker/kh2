@@ -37,9 +37,9 @@ extern u16 SR_0032fb1a asm("D_0032fb1a");
 // ---- 00188848 gap: C2 copy of the constructor body at 0x1888c8 (same code, never written before)
 namespace n00188848 {
 void kn__FriendSaveRam__FriendSaveRam(u8*) asm("kn__FriendSaveRam__FriendSaveRam");
-void func_00188848(u8* p) asm("func_00188848");
-void func_00188848(u8* p) {
-    YsPartRam* r = (YsPartRam*)p;
+void func_00188848(YsPartRam* p) asm("func_00188848");
+void func_00188848(YsPartRam* p) {
+    YsPartRam* r = p;
     r->field_4[0] = 100;
     r->field_4[1] = 100;
     r->field_4[2] = 100;
@@ -387,9 +387,9 @@ u32 func_00189108(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00189128 gap: C2 copy of 0x189170 (never written before)
 struct FormRamHdr { u16 a; u8 b; u8 c; u32 d; u16 e[24]; };
 namespace n00189128 {
-void func_00189128(u32 a0) asm("func_00189128");
-void func_00189128(u32 a0) {
-    FormRamHdr* p = (FormRamHdr*)a0;
+void func_00189128(FormRamHdr* a0) asm("func_00189128");
+void func_00189128(FormRamHdr* a0) {
+    FormRamHdr* p = a0;
     p->a = 0;
     p->b = 1;
     p->c = 1;
@@ -457,9 +457,9 @@ namespace n00189258 {
 extern "C" void RECOM_FLAG_clear_0019f578(u32) asm("_ZN2YS10RECOM_FLAG5clearEv");
 void YS__ANMATR__Reset(u32 a0) asm("_Z17YS__ANMATR__Resetj");
 void YS__ANMATR__Reset(u32 a0) {
-    u32 s0 = a0;
+    YsAnmatr* s0 = (YsAnmatr*)a0;
     func_001805e8(a0);
-    YsAnmatr* m = (YsAnmatr*)s0;
+    YsAnmatr* m = s0;
     YS__COLLISION_FLAG__clear((u32)m->obj->collision_flag_474);
     RECOM_FLAG_clear_0019f578((u32)m->obj->recom_flag_3b4);
     YsAnmObj* obj = m->obj;

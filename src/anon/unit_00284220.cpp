@@ -643,9 +643,9 @@ void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 00284fd8*/
 void func_00284fd8(void) asm("func_00284fd8");
 void func_00284fd8(void) {
-    u8* v = func_00167f18(0);
+    Ta80Obj167f18* v = (Ta80Obj167f18*)func_00167f18(0);
     if (((DkSprite*)(ending_work + 436))->anim != 8) return;
-    u64 fl = ((Ta80Obj167f18*)v)->field_8;
+    u64 fl = v->field_8;
     if (fl & 4) {
         func_00242618(8, 1);
         Tz__Ending__CreateWin(0xceca, 0);

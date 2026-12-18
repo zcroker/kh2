@@ -325,16 +325,16 @@ void ke_lns_arnd_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
 
     u32 t3off = t6b << 3;
     u32 t4p = t2->shp;
-    u32 t6c = ppp_data_header;
-    u32 t5c = ((PppDataHdr*)t6c)->shp_tbl;
+    PppDataHdr* t6c = (PppDataHdr*)ppp_data_header;
+    u32 t5c = t6c->shp_tbl;
     u32 t5ptr = t5c + t3off;
     if (t5ptr == t4p) {
         return;
     }
 
     t2->shp = t5ptr;
-    u32 t7d = *(u32*)t5ptr;
-    u16 t6h = ((PppShpHdr*)t7d)->field_12;
+    PppShpHdr* t7d = (PppShpHdr*)(*(u32*)t5ptr);
+    u16 t6h = t7d->field_12;
     t2->field_a = 0;
     t2->field_8 = t6h;
 }
@@ -409,8 +409,8 @@ void pppKeLnsClm(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
         } else {
             u32 t3off = t6b << 3;
             u32 oldp = s1->shp;
-            u32 t6c = ppp_data_header;
-            u32 t5c = ((PppDataHdr*)t6c)->shp_tbl;
+            PppDataHdr* t6c = (PppDataHdr*)ppp_data_header;
+            u32 t5c = t6c->shp_tbl;
             u32 t7c = t5c + t3off;
             if (t7c != oldp) {
                 u32 a2c = s0->field_16;
@@ -570,16 +570,16 @@ void ke_lns_fls_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
 
     u32 t3off = t6b << 3;
     u32 oldp = t2->shp;
-    u32 t6c = ppp_data_header;
-    u32 t5c = ((PppDataHdr*)t6c)->shp_tbl;
+    PppDataHdr* t6c = (PppDataHdr*)ppp_data_header;
+    u32 t5c = t6c->shp_tbl;
     u32 t5ptr = t5c + t3off;
     if (t5ptr == oldp) {
         return;
     }
 
     t2->shp = t5ptr;
-    u32 t7d = *(u32*)t5ptr;
-    u16 t6h = ((PppShpHdr*)t7d)->field_12;
+    PppShpHdr* t7d = (PppShpHdr*)(*(u32*)t5ptr);
+    u16 t6h = t7d->field_12;
     t2->field_a = 0;
     t2->field_8 = t6h;
 }

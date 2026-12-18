@@ -103,8 +103,8 @@ u8* YS__LIBRETTO__init(u32 key) {
 }
 
 u32 YS__LIBRETTO__get_entry_data(u32 key) {
-    u8* e = YS__LIBRETTO__init(key);
-    return (u32)(D_01d48cc4 + ((LibrettoEntry*)e)->data_off);
+    LibrettoEntry* e = (LibrettoEntry*)YS__LIBRETTO__init(key);
+    return (u32)(D_01d48cc4 + e->data_off);
 }
 
 void libretto_slot_init(LibrettoSlot* s, u32 key, s32 (*fn)(void*, LibrettoSlot*)) {

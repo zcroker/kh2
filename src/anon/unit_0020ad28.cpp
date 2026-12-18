@@ -249,23 +249,23 @@ void func_0020b358(u8* base, u8* c) {
 namespace n0020b3a0 {
 extern u8 ppp_data_header asm("ppp_data_header");
 /*TARGET 0020b3a0*/
-void pppRyjMegaBirthFilterDes(u32 a0, u32 pppCmd) asm("_Z24pppRyjMegaBirthFilterDesjj");
-void pppRyjMegaBirthFilterDes(u32 a0, u32 pppCmd) {
-    u32 t7 = (u32)((PppCmd*)pppCmd)->offs;
+void pppRyjMegaBirthFilterDes(u32 a0, PppCmd* pppCmd) asm("_Z24pppRyjMegaBirthFilterDesjj");
+void pppRyjMegaBirthFilterDes(u32 a0, PppCmd* pppCmd) {
+    u32 t7 = (u32)pppCmd->offs;
     u32 t6 = ((u32*)t7)[2];
     u32 s0 = a0 + t6;
-    u32 pppMbEmit = s0 + 160;
+    PppMbEmit* pppMbEmit = (PppMbEmit*)(s0 + 160);
 
-    u32 parts = (u32)((PppMbEmit*)pppMbEmit)->parts;
+    u32 parts = (u32)pppMbEmit->parts;
     if (parts != 0) {
         pppFree(*(u32*)&ppp_data_header, parts);
-        ((PppMbEmit*)pppMbEmit)->parts = 0;
+        pppMbEmit->parts = 0;
     }
 
-    u32 work = (u32)((PppMbEmit*)pppMbEmit)->work;
+    u32 work = (u32)pppMbEmit->work;
     if (work != 0) {
         pppFree(*(u32*)&ppp_data_header, work);
-        ((PppMbEmit*)pppMbEmit)->work = 0;
+        pppMbEmit->work = 0;
     }
 }
 }  // namespace n0020b3a0

@@ -536,9 +536,9 @@ void kn__Friend__setCommandAttack(u8* a0, u8* a1) {
 // 0010cb50 (was src/anon/auto80_199_queue.cpp)
 namespace n0010cb50 {
 /*TARGET 0010cb50*/
-void kn_friend_set_command_target(u8* a0, s32 a1, u32 a2) asm("_Z28kn_friend_set_command_targetPhij");
-void kn_friend_set_command_target(u8* a0, s32 a1, u32 a2) {
-    FriendObj10b978* f = (FriendObj10b978*)a0;
+void kn_friend_set_command_target(FriendObj10b978* a0, s32 a1, u32 a2) asm("_Z28kn_friend_set_command_targetPhij");
+void kn_friend_set_command_target(FriendObj10b978* a0, s32 a1, u32 a2) {
+    FriendObj10b978* f = a0;
     YsTarget* p = &f->target;
     if (a2 == 0) {
         return;

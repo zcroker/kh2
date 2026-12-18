@@ -40,15 +40,15 @@ struct PppWork0d1a0 {
     u64 field_0;  // 0x0
     u32 field_8;  // 0x8
 };
-void func_0020d1a0(u8* self, u8* t) asm("func_0020d1a0");
-void func_0020d1a0(u8* self, u8* t) {
-    PppWork0d1a0* w = (PppWork0d1a0*)(((PppPObj*)self)->work + **(s32**)(t + 12));
+void func_0020d1a0(PppPObj* self, u8* t) asm("func_0020d1a0");
+void func_0020d1a0(PppPObj* self, u8* t) {
+    PppWork0d1a0* w = (PppWork0d1a0*)(self->work + **(s32**)(t + 12));
     w->field_0 = 0;
     w->field_8 = 0;
 }
-void func_0020d1b8(u8* self, u8* t) asm("func_0020d1b8");
-void func_0020d1b8(u8* self, u8* t) {
-    PppWork0d1a0* w = (PppWork0d1a0*)(((PppPObj*)self)->work + **(s32**)(t + 12));
+void func_0020d1b8(PppPObj* self, u8* t) asm("func_0020d1b8");
+void func_0020d1b8(PppPObj* self, u8* t) {
+    PppWork0d1a0* w = (PppWork0d1a0*)(self->work + **(s32**)(t + 12));
     w->field_0 = 0;
     w->field_8 = 0;
 }

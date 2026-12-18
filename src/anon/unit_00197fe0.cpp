@@ -274,8 +274,8 @@ public:
 }
 
 void YS::STDOBJ::show_picture(int a) {
-    u8* p = (u8*)this;
-    BarEntry* v = (BarEntry*)bar_find_nth(((StdObj*)p)->res.bar, 46, 0);
+    StdObj* p = (StdObj*)((u8*)this);
+    BarEntry* v = (BarEntry*)bar_find_nth(p->res.bar, 46, 0);
     dk__Layout__create(v->data, a);
 }
 

@@ -769,9 +769,9 @@ void LoadDataFlush();
 struct TaskOwnerV { u32 f_0; u32 f_4; };
 void Tz::LoadDataFlush() {
     using namespace n002925c0;
-    u8* t = func_00103eb0();
-    u8* r = TASK_MANAGER__create_thread(((TaskOwnerV*)t)->f_4, 0, 0x222e0, (void*)func_00292608, 4096);
-    ((TASK*)r)->finalizer = (u32)func_00292620;
+    TaskOwnerV* t = (TaskOwnerV*)func_00103eb0();
+    TASK* r = (TASK*)(TASK_MANAGER__create_thread(((TaskOwnerV*)t)->f_4, 0, 0x222e0, (void*)func_00292608, 4096));
+    r->finalizer = (u32)func_00292620;
 }
 
 // 00292608 (from src/tozawa/load_data.cpp)

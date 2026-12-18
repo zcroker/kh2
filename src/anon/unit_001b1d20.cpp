@@ -87,8 +87,8 @@ void YS__ZAKO___OVR__dead(u32 a0) {
     YS__SIGNAL__Call(75, v0);
 
     f32 f12 = 0.0f;
-    u32 btlCtl = (u32)((YsBtlObj*)btlObj)->ctl_btl;
-    u32 t7 = ((YsBtlCtl*)btlCtl)->field_4;
+    YsBtlCtl* btlCtl = (YsBtlCtl*)((u32)((YsBtlObj*)btlObj)->ctl_btl);
+    u32 t7 = btlCtl->field_4;
     t7 ^= 0x17;
     if (t7 == 0) {
         ((void(*)(u32, u32, f32, f32))YS__MOTION__start_2)(btlObj + 320, 16, f12, f12);
@@ -229,18 +229,18 @@ u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("Y
 extern u8 D_00350f28 asm("D_00350f28");
 u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001b2050");
 u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 btlObj = a0;
+    YsBtlObj* btlObj = (YsBtlObj*)a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYBASE__ENEMYBASE_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 vtbl = (u32)&D_00350f28;
-    u32 m1 = ((YsBtlObj*)btlObj)->flags_588;
-    u32 m2 = ((YsBtlObj*)btlObj)->field_abc[0];
-    ((YsBtlObj*)btlObj)->vt = vtbl;
+    u32 m1 = btlObj->flags_588;
+    u32 m2 = btlObj->field_abc[0];
+    btlObj->vt = vtbl;
     m1 |= 0x8000;
     m2 |= 4;
-    ((YsBtlObj*)btlObj)->flags_588 = m1;
+    btlObj->flags_588 = m1;
     u32 three = 3;
-    ((YsBtlObj*)btlObj)->field_3b0 = three;
-    ((YsBtlObj*)btlObj)->field_abc[0] = m2;
+    btlObj->field_3b0 = three;
+    btlObj->field_abc[0] = m2;
     return r;
 }
 }  // namespace n001b2050
@@ -251,18 +251,18 @@ u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("Y
 extern u8 D_00350f28 asm("D_00350f28");
 u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001b20a0");
 u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 btlObj = a0;
+    YsBtlObj* btlObj = (YsBtlObj*)a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYBASE__ENEMYBASE_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 vtbl = (u32)&D_00350f28;
-    u32 m1 = ((YsBtlObj*)btlObj)->flags_588;
-    u32 m2 = ((YsBtlObj*)btlObj)->field_abc[0];
-    ((YsBtlObj*)btlObj)->vt = vtbl;
+    u32 m1 = btlObj->flags_588;
+    u32 m2 = btlObj->field_abc[0];
+    btlObj->vt = vtbl;
     m1 |= 0x8000;
     m2 |= 4;
-    ((YsBtlObj*)btlObj)->flags_588 = m1;
+    btlObj->flags_588 = m1;
     u32 three = 3;
-    ((YsBtlObj*)btlObj)->field_3b0 = three;
-    ((YsBtlObj*)btlObj)->field_abc[0] = m2;
+    btlObj->field_3b0 = three;
+    btlObj->field_abc[0] = m2;
     return r;
 }
 }  // namespace n001b20a0

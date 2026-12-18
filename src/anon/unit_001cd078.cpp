@@ -121,9 +121,9 @@ extern u8 D_0032bae0b asm("area_current");
 struct AreaCurV { u16 f_0; u16 f_2; u16 f_4; };
 s32 continue_can_save(void) {
     s32 r;
-    u8* g = &D_0032bae0b;
+    AreaCurV* g = (AreaCurV*)(&D_0032bae0b);
     if (YS__MISSION__info_flag_bit12()) r = 1;
-    else if (((AreaCurV*)g)->f_4 < 51 && !D_00350378 && !func_001bb4a0()) r = 1;
+    else if (g->f_4 < 51 && !D_00350378 && !func_001bb4a0()) r = 1;
     else r = 0;
     return r;
 }

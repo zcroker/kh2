@@ -281,18 +281,18 @@ typedef void (*VF233490)(u8*, V4*, u32);
 void sa__EVENT__set_seq_mob(u8* p) asm("sa__EVENT__set_seq_mob");
 void sa__EVENT__set_seq_mob(u8* p) {
     if (sa__EVENT__checkStart(((EvCmdH*)p)->start)) return;
-    u8* o = func_00227d10(((EvCmdH*)p)->field_6);
-    if (((EvObjEnt*)o)->obj) return;
+    EvObjEnt* o = (EvObjEnt*)(func_00227d10(((EvCmdH*)p)->field_6));
+    if (o->obj) return;
     V4 a, b;
     a.x = func_00227c78(p + 8);
     a.y = func_00227c78(p + 12);
     a.z = func_00227c78(p + 16);
-    ((EvObjEnt*)o)->obj = (u8*)YS__OBJENTRY__Appear(((EvObjEnt*)o)->res | 0x40000000, &a, func_00227c78(p + 36) * 0.017453292f);
+    o->obj = (u8*)YS__OBJENTRY__Appear(o->res | 0x40000000, &a, func_00227c78(p + 36) * 0.017453292f);
     b.x = func_00227c78(p + 24);
     b.y = func_00227c78(p + 28);
     b.z = func_00227c78(p + 32);
     u32 r = func_00227ca8(p + 20);
-    u8* q = ((EvObjEnt*)o)->obj;
+    u8* q = o->obj;
     ((VF233490*)((EvVObj*)q)->vtbl)[22](q, &b, r);
 }
 }  // namespace n00233490

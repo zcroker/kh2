@@ -169,9 +169,9 @@ u32 MENUFLAG_Check(u32 n) {
 
 // ---- job pool handle ----
 
-void job_buffer_free(u32 jobBuf) asm("job_buffer_free");
-void job_buffer_free(u32 jobBuf) {
-    u32 p = ((JobBuf*)jobBuf)->buf;
+void job_buffer_free(JobBuf* jobBuf) asm("job_buffer_free");
+void job_buffer_free(JobBuf* jobBuf) {
+    u32 p = jobBuf->buf;
     if (p != 0u) f_pool_free(p);
 }
 
