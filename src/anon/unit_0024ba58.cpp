@@ -339,6 +339,7 @@ s32 func_00287c50(void) asm("func_00287c50");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__HBTE__DrawSelector(s32, s32, s32) asm("Tz__HBTE__DrawSelector");
 struct NoTailc1a8 { ~NoTailc1a8() {} };
+// Draws the HBTE menu: its layout, list and cursor, and removes the new marks once seen.
 /*TARGET 0024c1a8*/
 void Tz__HBTE__Draw(void) asm("Tz__HBTE__Draw");
 void Tz__HBTE__Draw(void) {
@@ -623,6 +624,8 @@ extern u8* ttpt_help_msg asm("ttpt_help_msg");
 extern u8 D_0035edf0 asm("D_0035edf0");
 extern u8* ttpt_new_marks asm("ttpt_new_marks");
 extern u8 D_0035edfc asm("D_0035edfc");
+// Initialises the TTPT menu: counts its items, allocates the selection list and help
+// text object, creates the task and clears the work area.
 /*TARGET 0024c950*/
 void Tz__TTPT__Init(void) asm("Tz__TTPT__Init");
 void Tz__TTPT__Init(void) {

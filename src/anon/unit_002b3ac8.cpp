@@ -1088,6 +1088,8 @@ void func_00234570(s32, s32) asm("func_00234570");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(s32, s32) asm("set_field28_half");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Sets up the list of the selector/list menu base: creates the images, scroll bar and
+// items with offsets. `arg0`/`arg1` are probably the item count and the first shown row.
 /*TARGET 002b5188*/
 void Tz__CmSLBase__SetupList(s32 arg0, s32 arg1) asm("Tz__CmSLBase__SetupList");
 void Tz__CmSLBase__SetupList(s32 arg0, s32 arg1) {

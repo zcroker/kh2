@@ -117,6 +117,8 @@ void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void sceVu0UnitMatrix(f32 (*)[4]);
 s32 ppp_model_make_packet(Model203740*, Pk203740*, s32);
 static inline void ini203740(Pk203740* q, Model203740* md) { q->p44 = 0; q->h08 = md->h22; q->f1c = 0; q->b0a = 0; }
+// Ribbon/trail particle (Shipoly bone): updates the bone sample positions, then builds
+// the model packet for the strip with the VU0 matrices.
 void func_00203740(u8* base, Par203740* d, Ctx203408* c)
 {
     Pk203740 p;

@@ -68,6 +68,8 @@ struct BonusLvRec {
     u16 item[2];      // 0x8 items given (0 = none)
 };
 typedef char check_BonusLvRec_item[((u32)&((BonusLvRec*)0)->item == 8) ? 1 : -1];
+// Applies a bonus level to a party member: adds HP, MP, Drive, item slots or an ability
+// from the bonus table and queues the level up messages.
 void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) asm("YS__BONUSLEVEL__up");
 void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) {
     u8 buf[80];
@@ -638,6 +640,9 @@ void func_0016ace0(u8*, QV*) asm("func_0016ace0");
 void YS__VM__syscallback(s32, s32, s32*, s32, s32) asm("YS__VM__syscallback");
 void YS__OBJ__make_matrix(u8*) asm("YS__OBJ__make_matrix");
 } // n001c0e60
+// Detaches an object from the object it was attached to: takes its current world
+// position, drops it to the map (ground check), runs the script callback and rebuilds
+// its matrix.
 void YS::OBJ::detach() {
     using namespace n001c0e60;
     u8* o = (u8*)this;

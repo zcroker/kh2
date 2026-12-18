@@ -471,6 +471,8 @@ void YS__PRIZE_PO__Appear(V2cfb30*, V2cfb30*, s32) asm("YS__PRIZE_PO__Appear");
 s32 g2cfb30_type(void) asm("_ZN2Ti8MiniGame4typeEv");
 Rec2cfb30* lookup_entry_by_half(s32, s32, u16) asm("lookup_entry_by_half");
 s32 g2cfb30_001c0d38s(Obj2cfb30*, Obj2cfb30*, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
+// Makes the minigame objects appear: walks the appear table and, for each ready entry,
+// sets its position and rotation and spawns the object or prize.
 /*TARGET 002cfb30*/
 void Ti__MGObj__exec_appear(void) asm("Ti__MGObj__exec_appear");
 void Ti__MGObj__exec_appear(void)
@@ -1497,6 +1499,9 @@ void Ti__Afp__Data__calc_matrix(s32 afp, W1656Mtx* m, f32 t) asm("Ti__Afp__Data_
 void kn__pushCameraNumber(s32 a) asm("kn__pushCameraNumber");
 void Ti__MiniGame__create_task(s32 a, u8* b) asm("Ti__MiniGame__create_task");
 void Ti__MGObj__reset_all_members(s32 a) asm("Ti__MGObj__reset_all_members");
+// Initialises the Oarashi minigame work in `p`: builds the data path, allocates the
+// cache buffer, reads the config and prize params and counts the field objects. `id` and
+// `b` are probably the game id and mode.
 /*TARGET 002d12b0*/
 void Ti__MGOarashi__init_fields(W1656Oarashi* p, s32 id, s32 b) asm("Ti__MGOarashi__init_fields");
 void Ti__MGOarashi__init_fields(W1656Oarashi* p, s32 id, s32 b)
@@ -1637,6 +1642,8 @@ void Ti__Afp__Data__calc_matrix(f32, s32, M2d1550*) asm("Ti__Afp__Data__calc_mat
 void kn__pushCameraNumber(s32) asm("kn__pushCameraNumber");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void Ti__MGObj__reset_all_members(s32) asm("Ti__MGObj__reset_all_members");
+// Constructor of the Oarashi minigame: builds the minigame base, data path, cache
+// buffer, config, prize params and the field object table.
 /*TARGET 002d1550*/
 void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg) asm("Ti__MGOarashi__MGOarashi");
 void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg)

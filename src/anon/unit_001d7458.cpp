@@ -807,6 +807,8 @@ void YS__MISSION__SetTimerParam(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d8310 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8310 {
+// Starts a mission timer when the mission is running: sets the time `a1` for mission
+// `a0`.
 void func_001d8310(s32 a0, u32 a1) asm("func_001d8310");
 void func_001d8310(s32 a0, u32 a1) {
     u32 slot = a1;

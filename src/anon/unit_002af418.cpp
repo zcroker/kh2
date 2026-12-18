@@ -46,6 +46,8 @@ extern s32 jiminy_item_seq;
 extern s32 jiminy_item_image;
 extern s32 jiminy_layout;
 extern s32 jiminy_list_sel;
+// Sets up the Journal puzzle select list: builds the ten rows (two labels each) from the
+// puzzle image info, restores the last cursor position and counts the finished puzzles.
 void Tz__JmPuzzle__SetupSel(void) {
     s16 arr[2][4]; s32 sz; s32 a; u32 w; s32 n, b, i, j, off, r, c, cnt; E* e;
     a = func_00276348();

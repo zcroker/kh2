@@ -565,6 +565,8 @@ s32 func_002a9d68() asm("_ZN2Tz9JmNewInfo7GetSramEv");
 s32 func_00294000(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
 u32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
 extern s32 jm_new_info_flags asm("jm_new_info_flags");
+// Returns nonzero if the Album photo `id` has been seen before (history flag), looking
+// up its world index. `a` is probably the photo set.
 s32 Tz__JmNewInfo__isAlbumHist(s32 a, s32 id) asm("Tz__JmNewInfo__isAlbumHist");
 s32 Tz__JmNewInfo__isAlbumHist(s32 a, s32 id)
 {

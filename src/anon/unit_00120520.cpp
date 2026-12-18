@@ -803,6 +803,8 @@ u32 kn__VU1Draw__getContext(void) asm("kn__VU1Draw__getContext");
 // get_table_34ed8
 void kn__VU1DrawContext__setPacketForce(u32, s32, u64, u64, u32, u32, s32, s32) asm("kn__VU1DrawContext__setPacketForce");
 void vram_block_reserve_default(void) asm("vram_block_reserve_default");
+// Sets a texture fade on a skinned model: sets the texture, then writes the GS alpha and
+// test registers for the blend mode.
 /*TARGET 001219b8*/
 void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32 a6, u32 a7) asm("kn__ModelSKL__setTexfade");
 void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32 a6, u32 a7)

@@ -91,6 +91,9 @@ void YS__OBJ__start_pax(P*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 f32 clamp_angle(f32) asm("clamp_angle");
 void btlobj_pre_exec(P*) asm("_ZN2YS6BTLOBJ13_OVR_pre_execEv");
 
+// Begin step of the MGJump minigame object: clears and sets its flags, picks the jump
+// action, then works out the start direction and speed from the angle in its params
+// (sin/cos). Probably called once when a jump starts.
 void func_002ddbf0(P* o) asm("func_002ddbf0");
 void func_002ddbf0(P* o)
 {

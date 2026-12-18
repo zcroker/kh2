@@ -160,6 +160,8 @@ extern Tex D_00373500[] asm("D_00373500");
 extern Row D_00373530[2] asm("D_00373530");
 extern Row D_003735a8[2] asm("D_003735a8");
 extern Row D_00373620[2] asm("D_00373620");
+// Refreshes the camp menu Status top list: clears it, sets the row mask for the page
+// mode and fills each shown row with its text and numbers.
 /*TARGET 002657a8*/
 void Tz__CmStat__UpdateTopList(void) asm("Tz__CmStat__UpdateTopList");
 void Tz__CmStat__UpdateTopList(void) {
@@ -902,6 +904,8 @@ struct Info { u8 pad[0x18]; s32 mask; u8 pad2[2]; s8 b1e; s8 b1f; };
 s32 func_00266c70(void) asm("func_00266c70");
 union InfoP { Info* p; s32 i; };
 extern InfoP cm_stat_work asm("cm_stat_work");
+// Sets which entries of the camp menu Status top list are shown for page mode `mode`:
+// builds a bit mask of rows, adding rows for owned forms and summons.
 /*TARGET 00266df8*/
 void func_00266df8(u32 mode) asm("func_00266df8");
 void func_00266df8(u32 mode) {

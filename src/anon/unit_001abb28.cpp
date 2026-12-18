@@ -767,6 +767,8 @@ void func_001ac728(T*) asm("func_001ac728");
 void ys_window_tail_next_frame(void*) asm("ys_window_tail_next_frame");
 s32 ys_window_tail_is_playing(void*) asm("ys_window_tail_is_playing");
 inline static u8 isEnd(Sub* s) { return s->state == 3; }
+// Per-frame update of a message window: checks whether it is open, sets the page number,
+// runs the page turn and the balloon tail animation.
 void YS__WINDOW_BASE__update(T* t) asm("YS__WINDOW_BASE__update");
 void YS__WINDOW_BASE__update(T* t)
 {

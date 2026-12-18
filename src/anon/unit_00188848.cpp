@@ -263,6 +263,8 @@ void YS__FORMRAM__FORMRAM(E18b*) asm("YS__FORMRAM__FORMRAM");
 void YS__MEMBER__MEMBER(E18c*) asm("YS__MEMBER__MEMBER");
 void zero_4_words(void*) asm("zero_4_words");
 void YS__BATTLE_REPORT__BATTLE_REPORT(void*) asm("YS__BATTLE_REPORT__BATTLE_REPORT");
+// Constructor of the battle save data: builds the party, form and member data and the
+// battle report.
 void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(Obj18* o) asm("YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1");
 void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(Obj18* o)
 {

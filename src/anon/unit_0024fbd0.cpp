@@ -347,6 +347,7 @@ s32 func_00287c50(void) asm("func_00287c50");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__LMMU__DrawSelector(s32, s32, s32) asm("Tz__LMMU__DrawSelector");
 struct NoTail0328 { ~NoTail0328() {} };
+// Draws the LMMU menu: its layout, list and cursor, and removes the new marks once seen.
 /*TARGET 00250328*/
 void Tz__LMMU__Draw(void) asm("Tz__LMMU__Draw");
 void Tz__LMMU__Draw(void) {

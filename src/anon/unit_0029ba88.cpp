@@ -232,6 +232,9 @@ unsigned short glow_menu_create(void) asm("glow_menu_create");
 void Tz__JmDic__UpdateHelpMess(void) asm("Tz__JmDic__UpdateHelpMess");
 void func_00287cc0(s32 a) asm("func_00287cc0");
 void Tz__JmDic__DrawMess(void) asm("Tz__JmDic__DrawMess");
+// Sets up the character info page of the Journal Characters section: loads the picture
+// file, creates the cover and the text list for the selected character and the scroll
+// marks.
 /*TARGET 0029be08*/
 void jmdic_setup_chara_info_page(void) asm("jmdic_setup_chara_info_page");
 void jmdic_setup_chara_info_page(void)
@@ -588,6 +591,9 @@ void func_00287c00(s32) asm("func_00287c00");
 void Tz__JmDic__ZoomYrot(s32) asm("Tz__JmDic__ZoomYrot");
 s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
+// Control loop of the zoomed character view in the Journal Characters page: moves
+// between characters, creating and clearing their objects, and leaves the zoom on
+// cancel.
 /*TARGET 0029c5c8*/
 void Tz__JmDic__CtrlZoom(void) asm("Tz__JmDic__CtrlZoom");
 void Tz__JmDic__CtrlZoom(void)

@@ -186,6 +186,8 @@ extern s32 D_01da8bf0 asm("D_01da8bf0");
 extern s32 D_01da8bf4 asm("D_01da8bf4");
 void* spr_alloc(s32) asm("spr_alloc");
 void spr_free(s32) asm("spr_free");
+// Particle draw helper: builds a draw packet in the scratchpad from the data in `a` and
+// sends it.
 /*TARGET 00222f88*/
 void func_00222f88(W2042A* a) asm("func_00222f88");
 void func_00222f88(W2042A* a) {
@@ -832,6 +834,8 @@ extern Mtx224358 ppp_proj_camera_matrix asm("ppp_proj_camera_matrix");
 extern Mtx224358* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
 s32 ppp_model_make_packet(Hdr224358*, Prm224358*, s32) asm("ppp_model_make_packet");
+// Particle draw callback: draws the models of a "megabirth" effect (many particles) with
+// colour `rgba`, building one model packet per particle.
 /*TARGET 00224358*/
 void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) asm("megabirth_user_ctrl2_draw_models");
 void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) {

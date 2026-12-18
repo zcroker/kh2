@@ -51,6 +51,8 @@ struct SeqFileHeader {
     s32 range_total;    // 0x28
     s32 ranges_offset;  // 0x2c
 };
+// Starts a 2D sequence from sequence data `d`: attaches the data, sets normal mode,
+// colour, rotation and scale to their defaults. Returns nonzero on success.
 /*TARGET 00239988*/
 s32 YI__SEQUENCE__Init(u8* p, u8* d) asm("YI__SEQUENCE__Init");
 s32 YI__SEQUENCE__Init(u8* p, u8* d) {
@@ -809,6 +811,8 @@ namespace n0023aab8 {
 // 0x0013c190: definition moved into src/anon/unit_0013a8b8.cpp
 
 s32 YI__SPRITE___GetScrollMode(...) asm("YI__SPRITE___GetScrollMode");
+// Per-frame step of a 2D sequence: advances its frame time and works out the current
+// key, handling loop and scroll modes.
 /*TARGET 0023aab8*/
 void YI__SEQUENCE__Calc(u8* p) asm("YI__SEQUENCE__Calc");
 void YI__SEQUENCE__Calc(u8* p) {
@@ -1214,6 +1218,8 @@ using n0023ade0::YI__SPRITE__SetGroup;
 using n0023ade0::YI__SPRITE__SetScale;
 using n0023ade0::D_0035e3c0;
 void YI__SPRITE__draw_offset(SprAnim*, s32, s32, s32, s32) asm("YI__SPRITE__draw_offset");
+// Draws an animated 2D sprite: loads its image to VRAM by DMA if needed, then
+// interpolates position, scale and colour between keys and draws it with the offset.
 void func_0023b8a8(SprAnim* o) asm("func_0023b8a8");
 void func_0023b8a8(SprAnim* o)
 {

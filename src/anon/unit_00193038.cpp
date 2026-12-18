@@ -70,6 +70,8 @@ s32 func_0019c5d0(O193038*) asm("func_0019c5d0");
 s32 func_0019c650(O193038*) asm("func_0019c650");
 s32 func_001c0cd8(O193038*) asm("func_001c0cd8");
 void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
+// Draws a game object: works out its bounding box, shadow, part colours and mirror
+// state, then draws its model.
 void YS__OBJ__draw(O193038* o) asm("YS__OBJ__draw");
 void YS__OBJ__draw(O193038* o)
 {
@@ -197,6 +199,8 @@ struct O193330 {
 void YS__OBJCLSN__calc_bounding_box(void*, Box193330*) asm("YS__OBJCLSN__calc_bounding_box");
 s32 func_00180cd0(void*) asm("func_00180cd0");
 void dk__Aabbox__generateDrawVertex8(Box193330*, V193330*) asm("dk__Aabbox__generateDrawVertex8");
+// Works out an object's bounding box (from its collision or model bounds and radius) and
+// the eight corner points used for draw culling.
 void YS__OBJ__calc_bounding_box(O193330* o) asm("YS__OBJ__calc_bounding_box");
 void YS__OBJ__calc_bounding_box(O193330* o)
 {

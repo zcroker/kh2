@@ -35,6 +35,8 @@ void dk__Sprite__dtor_2(void*) asm("dk__Sprite__dtor_2");
 void dk__Sprite__dtor(void*) asm("dk__Sprite__dtor");
 void func_00239870(void*) asm("func_00239870");
 void Tz__ItemPicDraw__Exit(void) asm("Tz__ItemPicDraw__Exit");
+// Leaves the Journal Puzzle page: destroys its sprites and 2D objects and the item
+// picture drawer.
 void Tz__JmPuzzle__Exit(void) asm("Tz__JmPuzzle__Exit");
 void Tz__JmPuzzle__Exit(void)
 {
@@ -148,6 +150,8 @@ extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
+// Sets up the Journal Puzzle top page: resets the unit loader, creates the select
+// history and the cover, pictures and list rows.
 void Tz__JmPuzzle__SetupTop(void) asm("Tz__JmPuzzle__SetupTop");
 void Tz__JmPuzzle__SetupTop(void) {
     s16 arr[2][4];

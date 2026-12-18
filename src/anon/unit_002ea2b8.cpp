@@ -174,6 +174,9 @@ V oc_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 void* get_player() asm("_ZN2YS3OBJ9GetPlayerEv");
 V turn_toward(f32, V, V) asm("func_002ea360");
 
+// Lock-on helper step: casts a ray from the object along its velocity against the map
+// collision, reads the surface normal and turns the object toward the player. Probably a
+// ball blow action.
 V func_002ea450(void*, OBJ* o) asm("func_002ea450");
 V func_002ea450(void*, OBJ* o) {
     V t;

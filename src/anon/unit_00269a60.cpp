@@ -165,6 +165,8 @@ extern s32 cm_top_party_info asm("cm_top_party_info");
 extern s32 D_0035f018 asm("D_0035f018");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 cm_equip_work asm("cm_equip_work");
+// Updates the help text of the camp menu Equip page for the item under the cursor,
+// depending on the current form and slot.
 /*TARGET 00269a60*/
 void Tz__CmEquip__UpdateHelpMess(void) asm("Tz__CmEquip__UpdateHelpMess");
 void Tz__CmEquip__UpdateHelpMess(void)
@@ -467,6 +469,8 @@ void func_00138c78(u32, s32*, s32*) asm("func_00138c78");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 s32 func_0028b040(u32) asm("func_0028b040");
 void func_00256bb0(u8*) asm("func_00256bb0");
+// Updates the active look of the top list on the camp menu Equip page: highlights the
+// selected slot and moves the cursor to `target` (`follow` makes it follow).
 /*TARGET 0026a3b8*/
 void Tz__CmEquip__UpdateTopSelActive(void* target, u8 follow) asm("Tz__CmEquip__UpdateTopSelActive");
 void Tz__CmEquip__UpdateTopSelActive(void* target, u8 follow)

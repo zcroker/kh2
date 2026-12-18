@@ -722,6 +722,8 @@ void YS__COLLISION__set(W1655Hit*, W1655Obj*, W1655Elem*) asm("YS__COLLISION__se
 W1655QW* YS__OBJ__get_pos(W1655Obj*) asm("YS__OBJ__get_pos");
 W1655QW YS__OBJ__get_dir(W1655Obj*) asm("YS__OBJ__get_dir");
 static inline W1655QW w1655_sub(const W1655QW& a, const W1655QW& b) { W1655QW r; w1655_vsub(&r, &a, &b); return r; }
+// Searches for an auto lock-on target for `self` within distance `limit`: checks each
+// lockable enemy's collision, distance and angle and keeps the best one in `t`.
 void YS__TARGET__search_auto_lockon(W1655Tgt* t, W1655Obj* self, f32 limit) asm("YS__TARGET__search_auto_lockon");
 void YS__TARGET__search_auto_lockon(W1655Tgt* t, W1655Obj* self, f32 limit) {
     f32 best = 0.0f;

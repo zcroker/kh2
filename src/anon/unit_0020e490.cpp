@@ -120,6 +120,8 @@ struct Pkt {
 #define SW(m, v) asm volatile("sw %1, %0" : : "m"(m), "r"(v) : "memory")
 #define SH(m, v) asm volatile("sh %1, %0" : : "m"(m), "r"(v) : "memory")
 
+// Uploads `size` bytes of image data from `a` to the GS through the scratchpad (image
+// load packet on path 2/3), waiting for the transfer to end.
 /*TARGET 0020e590*/
 void func_0020e590(u32 a, s32 size) asm("func_0020e590");
 void func_0020e590(u32 a, s32 size) {

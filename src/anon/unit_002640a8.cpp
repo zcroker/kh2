@@ -85,6 +85,8 @@ namespace n002642a8 {
 typedef unsigned char u8;
 typedef signed int s32;
 u8 *YS__ITEM_TABLE__Get(void) asm("YS__ITEM_TABLE__Get");
+// Item shop info: looks up the selected item in the item table and returns the stat
+// value to show for it (attack, magic or defence, depending on the item kind).
 /*TARGET 002642a8*/
 s32 Tz__IShopInfo__GetItemStat(void) asm("Tz__IShopInfo__GetItemStat");
 s32 Tz__IShopInfo__GetItemStat(void)

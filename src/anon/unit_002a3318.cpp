@@ -47,6 +47,8 @@ void* Tz__MenuUtil__MakeQuestionStr(u32, void*, s32) asm("Tz__MenuUtil__MakeQues
 s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 void Tz__JmTreasure__UpdateGraList(void) asm("Tz__JmTreasure__UpdateGraList");
 void Tz__JmTreasure__UpdateItemMess(void) asm("Tz__JmTreasure__UpdateItemMess");
+// Refreshes the Journal Treasures list: sets the scroll bar, builds the name text of
+// each entry (or "???" when not found yet) and updates the pictures and the help text.
 /*TARGET 002a3318*/
 void Tz__JmTreasure__UpdateList(void) asm("Tz__JmTreasure__UpdateList");
 void Tz__JmTreasure__UpdateList(void) {

@@ -325,6 +325,8 @@ void Tz__CmTutorial__CreateGra() asm("Tz__CmTutorial__CreateGra");
 s32 cmtutorial_is_loop() asm("cmtutorial_is_loop");
 void func_00242618(s32, s32) asm("func_00242618");
 void cmtutorial_next_page() asm("cmtutorial_next_page");
+// Control loop of a camp menu tutorial: shows its pages, saves the seen flag and leaves
+// on confirm or cancel.
 /*TARGET 00283230*/
 void Tz__CmTutorial__Ctrl() asm("Tz__CmTutorial__Ctrl");
 void Tz__CmTutorial__Ctrl()

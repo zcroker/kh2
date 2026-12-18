@@ -859,6 +859,8 @@ extern u8 D_0035f220 asm("D_0035f220");
 extern u8 D_0035f221 asm("D_0035f221");
 static inline bool busy_00275438(u8* v) { return ((DkSprite*)v)->parent_seq || ((DkSprite*)v)->parent; }
 static inline void tailL() { if (func_0028d6e8(jiminy_light_cur)) func_0028d5d0(jiminy_light_cur); }
+// Draws Jiminy's Journal main screen: the frame, the page layouts, the cursor and the
+// current page, unless loading is busy.
 /*TARGET 00275438*/
 void Tz__Jiminy__Draw(void) asm("Tz__Jiminy__Draw");
 void Tz__Jiminy__Draw(void) {

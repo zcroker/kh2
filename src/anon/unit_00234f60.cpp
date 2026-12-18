@@ -321,6 +321,8 @@ void func_00235850(void) {
         break;
     }
 }
+// Memory card request step that creates and writes a file: opens the path with create
+// flags, writes the buffer and closes it, one step per call, then finishes the command.
 void func_00235958(void) asm("func_00235958");
 void func_00235958(void) {
     switch (yi_mcard_cmd_step) {
@@ -396,6 +398,8 @@ void func_00235b40(void) {
         break;
     }
 }
+// Memory card request step that reads a file: opens the path for reading, reads it into
+// the buffer and closes it, one step per call, then finishes the command.
 void func_00235c50(void) asm("func_00235c50");
 void func_00235c50(void) {
     switch (yi_mcard_cmd_step) {
@@ -447,6 +451,8 @@ void func_00235c50(void) {
         break;
     }
 }
+// Memory card request step that writes a file: opens the path for writing, writes the
+// buffer and closes it, one step per call, then finishes the command.
 void func_00235e28(void) asm("func_00235e28");
 void func_00235e28(void) {
     switch (yi_mcard_cmd_step) {

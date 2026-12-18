@@ -442,6 +442,8 @@ void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void Tz__JmDiagram__CalcSelIdx(void) asm("Tz__JmDiagram__CalcSelIdx");
 void Tz__JmDiagram__SetCharaName(void) asm("Tz__JmDiagram__SetCharaName");
 void Tz__JmDiagram__CreateActive(void) asm("Tz__JmDiagram__CreateActive");
+// Moves the cursor in the Journal character diagram from the pad input `p`: works out
+// the new selection, sets the character name and the active mark.
 /*TARGET 002a13e0*/
 void Tz__JmDiagram__MoveCursor(W1610Pad* p) asm("Tz__JmDiagram__MoveCursor");
 void Tz__JmDiagram__MoveCursor(W1610Pad* p) {
@@ -568,6 +570,9 @@ s8* func_00276568(void) asm("func_00276568");
 Tab* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmInfo__isEnableDiagram(Grp*) asm("Tz__JmInfo__isEnableDiagram");
 extern Dst* jm_diagram_work asm("jm_diagram_work");
+// Finds the character index for the Journal character diagram from the overall index
+// `all` and the selected one `sel`, skipping characters whose diagram is not enabled
+// yet.
 /*TARGET 002a18d0*/
 void Tz__JmDiagram__GetCharaIdx(s32 all, s32 sel) asm("Tz__JmDiagram__GetCharaIdx");
 void Tz__JmDiagram__GetCharaIdx(s32 all, s32 sel) {

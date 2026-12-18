@@ -33,6 +33,8 @@ typedef struct Ent { u16 id; s8 on; s8 slot; s8 col; s8 x11; s8 x12; s8 kind; } 
 typedef struct Tbl { s16 mask; u8 pad[5]; s8 n; u8 pad2[4]; Ent e[1]; } Tbl;
 extern Tbl* cm_ability_work asm("cm_ability_work");
 typedef struct Rows { u8 pad[0x5F0]; u16 r[1][48]; } Rows;
+// Builds the ability list of a Drive form for the camp menu Abilities page: reads the
+// form's saved data and looks up each ability in the item table.
 /*TARGET 002793b0*/
 void Tz__CmAbility__GetFormAbilityInfo(void) asm("Tz__CmAbility__GetFormAbilityInfo");
 void Tz__CmAbility__GetFormAbilityInfo(void) {
@@ -231,6 +233,8 @@ struct Ent279a10 { u16 id; u8 type; };
 union MgrP279a10 { Mgr279a10* p; u32 u; u8 c; };
 extern MgrP279a10 cm_ability_work asm("cm_ability_work");
 Ent279a10* func_001a8110_x13535(Ent279a10* p) asm("func_001a8110");
+// Sorts the ability list on the camp menu Abilities page, probably by ability kind and
+// id.
 /*TARGET 00279a10*/
 void Tz__CmAbility__SortAbilityInfo(void) asm("Tz__CmAbility__SortAbilityInfo");
 void Tz__CmAbility__SortAbilityInfo(void)
@@ -305,6 +309,8 @@ void func_00139620(void *) asm("func_00139620");
 void func_001395f8(void *) asm("func_001395f8");
 s32 func_00257140(s32) asm("func_00257140");
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
+// Builds the member list at the top of the camp menu Abilities page with each member's
+// name and picture.
 /*TARGET 00279cd8*/
 void Tz__CmAbility__CreateTopList(void) asm("Tz__CmAbility__CreateTopList");
 void Tz__CmAbility__CreateTopList(void)
@@ -372,6 +378,8 @@ extern s16 D_00373e10[] asm("D_00373e10");
 
 static inline s32 colOf(s32 c) { return D_00373e10[c]; }
 static inline u8 k4(s32 k) { return Tz__CmCustom__GetFriendInfo(4, k)[4]; }
+// Refreshes the member list at the top of the camp menu Abilities page: reads each
+// member's ability info, sets names, colours and AP numbers.
 /*TARGET 00279ec8*/
 void Tz__CmAbility__UpdateTopList(void) asm("Tz__CmAbility__UpdateTopList");
 void Tz__CmAbility__UpdateTopList(void) {

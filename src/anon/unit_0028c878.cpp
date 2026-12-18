@@ -1673,6 +1673,8 @@ u32 GetActiveRGBA(void*) asm("_ZN2YI8SEQUENCE13GetActiveRGBAEv");
 void SetRGBA(Seq*, f32, f32, f32, f32) asm("_Z21yi_sequence_set_colorjjjj");
 void YI__SEQUENCE__Draw(Seq*) asm("YI__SEQUENCE__Draw");
 s32 GetParamEx(Seq*) asm("_ZN2YI8SEQUENCE10GetParamExEv");
+// Draws a menu sequence object: works out its position and colour from the play mode,
+// active offset and alignment, then draws it.
 void func_0028edf0(Obj* o) asm("func_0028edf0");
 void func_0028edf0(Obj* o)
 {

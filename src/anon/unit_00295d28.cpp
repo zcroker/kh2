@@ -364,6 +364,8 @@ void jmreport_set_story_mess() asm("jmreport_set_story_mess");
 void Tz__JmReport__FileAlloc() asm("Tz__JmReport__FileAlloc");
 void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
 struct Sub { u8 pad[0xb8]; u32 fl; };
+// Sets up the Roxas report page in the Journal: clears the list, loads the files,
+// creates the pictures and text of each story entry and lays them out.
 /*TARGET 00296588*/
 void Tz__JmReport__SetupRoxas(void) asm("Tz__JmReport__SetupRoxas");
 void Tz__JmReport__SetupRoxas(void)
@@ -983,6 +985,8 @@ void Tz__JmStory__FadeOutAll(void) asm("Tz__JmStory__FadeOutAll");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 void func_00287c00(s32) asm("func_00287c00");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Control loop of the Journal Story page: reads input, moves through the story entries,
+// changes world and goes back to the parent page on cancel.
 /*TARGET 00297630*/
 void Tz__JmStory__Control(void) asm("Tz__JmStory__Control");
 void Tz__JmStory__Control(void) {
@@ -1084,6 +1088,8 @@ s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void*, s32) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void*, s32, s32, s32) asm("YS__MESSAGEDRAW__draw");
+// Draws the story text of the Journal Story page at `x`/`y` inside a scissor rectangle.
+// `z` is probably the scroll offset.
 void func_002978f0(s32 x, s32 y, s32 z) asm("func_002978f0");
 void func_002978f0(s32 x, s32 y, s32 z) {
     u8 buf[96];

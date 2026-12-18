@@ -579,6 +579,8 @@ s32 func_00181500(s32) asm("func_00181500");
 void YS__SINGLETON_EFFECT__start_bind(void*, s32, W324Obj*) asm("YS__SINGLETON_EFFECT__start_bind");
 static inline bool cf(W324C4* p) { if (p->r < 2) return false; u32 m = p->a & 2; u32 r = m == 0; return r; }
 static inline bool big(W324C4* p) { return p->r >= 3; }
+// Sets the state of a world map symbol (a world or place icon): shows or hides its
+// background groups and starts or stops its effects.
 void worldmap__Symbol__setState(W324Obj* o, W324C4* p) asm("worldmap__Symbol__setState");
 void worldmap__Symbol__setState(W324Obj* o, W324C4* p) {
     s32 m = 151;

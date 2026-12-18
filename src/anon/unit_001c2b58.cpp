@@ -344,6 +344,8 @@ struct Prm1c3 {
 struct Item1c3 { u8 pad[4]; u16 abil; };
 extern Prm1c3* D_00352130_3150 asm("ys_pref_player");
 Item1c3* func_001a80c8_3150(s32 id) asm("YS__ITEM_TABLE__Get");
+// Adds the ability of item `id` to the stats `s` (for equipped items that give
+// abilities).
 void YS__ABILITY__set_item(Stat1c3* s, s32 id) asm("YS__ABILITY__set_item");
 void YS__ABILITY__set_item(Stat1c3* s, s32 id) {
     switch (id) {

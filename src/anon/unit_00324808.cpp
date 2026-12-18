@@ -309,6 +309,8 @@ struct Obj324bc0 {
 };
 extern u8 yi_sequence_vtable[] asm("yi_sequence_vtable");
 void YI__SPRITE__copy_ctor(Obj324bc0* d, Obj324bc0* s) asm("YI__SPRITE__copy_ctor");
+// Copy constructor of a sequence sprite object: copies the sprite base, sets the
+// sequence vtable and copies the sequence fields from `s` to `d`.
 /*TARGET 00324bc0*/
 void obj_ctor_copy(Obj324bc0* d, Obj324bc0* s) asm("obj_ctor_copy");
 void obj_ctor_copy(Obj324bc0* d, Obj324bc0* s)

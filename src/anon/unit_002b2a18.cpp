@@ -40,6 +40,8 @@ void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void func_00139620(u8*) asm("func_00139620");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00139570(u8*) asm("func_00139570");
+// Creates the cursor of the Journal puzzle page: reads the piece image info and creates
+// the cursor sprite at the selected piece.
 /*TARGET 002b2a18*/
 void Tz__JmPuzzle__CreateCursor(void) asm("Tz__JmPuzzle__CreateCursor");
 void Tz__JmPuzzle__CreateCursor(void) {

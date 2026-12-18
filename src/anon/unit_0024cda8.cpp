@@ -533,6 +533,7 @@ s32 func_00287c50(void) asm("func_00287c50");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__TTPT__DrawSelector(s32, s32, s32) asm("Tz__TTPT__DrawSelector");
 struct NoTaildb28 { ~NoTaildb28() {} };
+// Draws the TTPT menu: its layout, list with item info and cursor.
 /*TARGET 0024db28*/
 void Tz__TTPT__Draw(void) asm("Tz__TTPT__Draw");
 void Tz__TTPT__Draw(void) {

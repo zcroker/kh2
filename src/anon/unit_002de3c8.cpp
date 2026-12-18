@@ -1948,6 +1948,9 @@ void Ti__MGJumpGimObj__burst(void*) asm("Ti__MGJumpGimObj__burst");
 void Ti__MGJump__add_combo_count(G2dff60*, s32) asm("Ti__MGJump__add_combo_count");
 void p2dff60_AddCount(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 void p2dff60_ready(P2dff60*, H2dff60*) asm("_ZN2Ti12MGJumpPlayer19ready_jump_reactionEv");
+// Pooh jump minigame: handles Pooh landing on a balloon: if it is a trigger balloon
+// starts the special mode or resets the stage, otherwise bounces him up from its top
+// position.
 /*TARGET 002dff60*/
 void Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon(P2dff60* p, H2dff60* h) asm("Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon");
 void Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon(P2dff60* p, H2dff60* h)
@@ -2048,6 +2051,8 @@ void* YS__OBJ__search_collision(Obj2e0230*, s32, s32) asm("YS__OBJ__search_colli
 s32 state_dispatch_0_1_3(void*, void*) asm("state_dispatch_0_1_3");
 s32 ActPoJump_get_field30(Self2e0230*) asm("ActPoJump_get_field30");
 void Ti__ACTION_PO_JUMP_PLAYER__land_balloon(Self2e0230*, void*, Obj2e0230*, s32, f32) asm("Ti__ACTION_PO_JUMP_PLAYER__land_balloon");
+// Pooh jump minigame: checks Pooh's collision against the other objects (balloons,
+// friends) and starts the matching action. Returns nonzero on a hit.
 /*TARGET 002e0230*/
 s32 Ti__ACTION_PO_JUMP_PLAYER__check_collision(Self2e0230* self, void* ent) asm("Ti__ACTION_PO_JUMP_PLAYER__check_collision");
 s32 Ti__ACTION_PO_JUMP_PLAYER__check_collision(Self2e0230* self, void* ent)
@@ -2355,6 +2360,9 @@ f32 fabsf(f32) asm("fabsf");
 f32 Ti__MGJump__cfg_get_field10(void*, s32) asm("Ti__MGJump__cfg_get_field10");
 f32 get_float_indexed(void*, s32) asm("get_float_indexed");
 void scale_float_sq(O2e0898*, f32*, f32*, f32*) asm("scale_float_sq");
+// Pooh jump minigame: moves the jumper along the current cord (friend) with offset `x`,
+// waits until ready, then adds the vertical force for the jump or lands, using the
+// config jump values.
 /*TARGET 002e0898*/
 void func_002e0898(O2e0898* o, P2e0898* p, f32 x) asm("func_002e0898");
 void func_002e0898(O2e0898* o, P2e0898* p, f32 x)

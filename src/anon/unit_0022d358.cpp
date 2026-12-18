@@ -1855,6 +1855,8 @@ struct Spline { u8 pad0[6]; s16 num; s16 type; u8 pad1[6]; SplKey key[1]; };
 #define SPL_VEC(v) (v).x, (v).y, (v).z, 0.0f
 void event_hermite_eval(SplVec* out, const SplVec* p0, const SplVec* p1, const SplVec* m0, const SplVec* m1, f32 t) asm("event_hermite_eval");
 void event_bspline_eval(SplVec* out, const SplVec* a, const SplVec* b, const SplVec* c, const SplVec* d, f32 t) asm("event_bspline_eval");
+// Evaluates segment `idx` of an event camera spline at `t` (0-1) into `out`, using
+// Hermite or B-spline maths depending on the spline kind.
 /*TARGET 0022fe08*/
 void event_spline_eval_segment(SplVec* out, f32 t, Spline* s, s32 idx) asm("event_spline_eval_segment");
 void event_spline_eval_segment(SplVec* out, f32 t, Spline* s, s32 idx) {

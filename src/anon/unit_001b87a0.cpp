@@ -623,6 +623,8 @@ void YS__MOTION__add_time(void*, f32) asm("YS__MOTION__add_time");
 void YS__MOTION__exec(void*) asm("YS__MOTION__exec");
 void YS__OBJ__move(void*) asm("YS__OBJ__move");
 void kn__ModelObj__playAnimation(u32, f32) asm("kn__ModelObj__playAnimation");
+// System step of an object each frame: unless it is leaving or a dummy, runs the stop
+// timer, adds the motion time, plays the animation, moves it and runs its fades.
 void YS__OBJ__sys_exec(U1b87a0Obj* self) asm("YS__OBJ__sys_exec");
 void YS__OBJ__sys_exec(U1b87a0Obj* self) {
     f32 dt = dk_vsync_func_frame_time;

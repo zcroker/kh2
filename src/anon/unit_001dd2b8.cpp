@@ -79,6 +79,9 @@ extern W2045_Obj* ryj_effect_list asm("ryj_effect_list");
 extern u8 D_00352b00[] asm("D_00352b00");
 static inline bool w2045_flag26(W2045_Obj* o) { u8 b = (o->flags >> 26) & 1; return b; }
 struct W2045_V4b { f32 x, y, z, w; } __attribute__((aligned(16)));
+// Per-frame update of an effect: takes the camera position, sets the part matrix and
+// frame time, counts down the timers and runs its particles. `a0` and `a2` probably pick
+// the effect and its mode.
 void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) asm("ryj__EFFECT__Calc");
 void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
     W2045_V4 v0;

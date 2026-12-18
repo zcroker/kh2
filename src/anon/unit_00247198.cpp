@@ -66,6 +66,8 @@ s32 func_002474e0(s32) asm("func_002474e0");
 void func_00138c10(void*, s32) asm("func_00138c10");
 s32 func_00105c30(void) asm("func_00105c30");
 static inline void* fmt247198(void* s, char* f, u32 n) { return YS__MESSAGE__Sprintf(s, f, n); }
+// Updates the score display of the HECO minigame screen: formats the score, time and
+// record numbers into the text and scales the bars.
 /*TARGET 00247198*/
 void Tz__HECO__UpdateScore(void) asm("Tz__HECO__UpdateScore");
 void Tz__HECO__UpdateScore(void) {

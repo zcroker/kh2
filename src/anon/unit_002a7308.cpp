@@ -321,6 +321,8 @@ void set_field28_half(s32, s32) asm("set_field28_half");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32* jm_mini_game_work asm("jm_mini_game_work");
 static inline s32 GetImg77(s32 i, void* self) { return yi_img(self, i); }
+// Sets up the Journal Minigames page: creates the select history, checks the minigame
+// info and builds the cover and the list rows.
 /*TARGET 002a77a0*/
 void Tz__JmMiniGame__Setup(void) asm("Tz__JmMiniGame__Setup");
 void Tz__JmMiniGame__Setup(void) {

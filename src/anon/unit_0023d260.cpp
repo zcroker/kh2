@@ -379,6 +379,8 @@ void Tz__MenuObj__SetAdjustPos(Mgr11*, s32, s32, s32) asm("Tz__MenuObj__SetAdjus
 // store_2halfwords_2928
 void ryj__EFFECT__DestroyTask(s32) asm("ryj__EFFECT__DestroyTask");
 void Tz__MenuObj__DestroyObj(Mgr11* p) asm("Tz__MenuObj__DestroyObj");
+// Destroys a menu 3D model object: removes its PAX effects and effect task, frees the
+// model and resets its adjust position.
 /*TARGET 0023d820*/
 void Tz__MenuObj__DestroyObj(Mgr11* p) asm("Tz__MenuObj__DestroyObj");
 void Tz__MenuObj__DestroyObj(Mgr11* p) {
@@ -506,6 +508,9 @@ f32 rand_frames_10_to_29_sec(Mgr23da00*) asm("rand_frames_10_to_29_sec");
 void* func_001a9528(void*) asm("func_001a9528");
 void ryj__PAX__init(void*, void*) asm("ryj__PAX__init");
 void YS__OBJDATA__start_model_effect(void*, Obj23da00*, void*, s32*) asm("YS__OBJDATA__start_model_effect");
+// Creates a 3D model object for the menu (such as a character on a menu page): sets the
+// projection position and camera, clears and fills the object data and creates the
+// object.
 /*TARGET 0023da00*/
 void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2) asm("Tz__MenuObj__CreateObj");
 void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2)
@@ -637,6 +642,9 @@ u8 dk_obj2d_is_registered(s32) asm("_Z22dk_obj2d_is_registeredjjjj");
 f32 dk__Vsync__getFuncFrameTime(void) asm("dk__Vsync__getFuncFrameTime");
 void Tz__MenuObj__DestroyObj(W1705Owner*) asm("Tz__MenuObj__DestroyObj");
 f32 rand_frames_10_to_29_sec(W1705Owner*) asm("rand_frames_10_to_29_sec");
+// Per-frame update of a menu 3D prop object: removes it when its 2D parent is gone,
+// counts down its idle timer (random 10-29 s), then plays the idle or action animation
+// and draws the model with its matrix.
 /*TARGET 0023de00*/
 void Tz__MenuObj__update(W1705Owner* o) asm("Tz__MenuObj__update");
 void Tz__MenuObj__update(W1705Owner* o)

@@ -285,6 +285,8 @@ struct Hdr78 { u8 pad0[12]; s32 f12; u8 pad1[4]; s32 f20; s32 f24; u8 pad2; u8 f
 void memcpy(void*, void*, u32) asm("memcpy");
 s32 bswap32(s32) asm("bswap32");
 s32 ssl_send_command(s32, s32, void*, s32, u32, u32, s32, s32) asm("ssl_send_command");
+// Feeds a voice stream: copies the next block of stream data (byte swapping the header)
+// and sends it to the sound driver.
 /*TARGET 002b8c78*/
 void voice_stream_update(Obj78* o) asm("voice_stream_update");
 void voice_stream_update(Obj78* o)

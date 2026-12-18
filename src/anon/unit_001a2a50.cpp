@@ -63,6 +63,8 @@ void YS__SHEET__add_attack(W2040Unit*, s32, s32) asm("YS__SHEET__add_attack");
 void YS__SHEET__add_wisdom(W2040Unit*, s32, s32) asm("YS__SHEET__add_wisdom");
 void YS__SHEET__add_defence(W2040Unit*, s32, s32) asm("YS__SHEET__add_defence");
 void YS__SHEET__add_ap(W2040Unit*, s32, s32) asm("YS__SHEET__add_ap");
+// Applies the effect of item `id` with strength `pct`: adds HP, MP, Drive, attack,
+// magic, defence or AP to the member's stats. `other` is probably the target member.
 void YS__ITEM__UseSub(W2040Req* r, s32 id, s32 other, s32 pct) asm("YS__ITEM__UseSub");
 void YS__ITEM__UseSub(W2040Req* r, s32 id, s32 other, s32 pct) {
     W2040Unit* o = YS__SHEET__AllocPart(id, -1);

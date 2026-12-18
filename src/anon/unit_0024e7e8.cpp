@@ -772,6 +772,8 @@ extern "C" u8 D_00372470[];
 extern "C" u8 D_00372478[];
 extern "C" u8 D_00372480[];
 extern "C" u8 D_00372488[];
+// Sets up the LMMU menu: creates its layout and image cache, fills the item list
+// (marking new entries) and sets alignment and positions.
 void Tz__LMMU__Setup(void) asm("Tz__LMMU__Setup");
 void Tz__LMMU__Setup(void) {
     s32 i, j, ok;

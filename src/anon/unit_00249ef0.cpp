@@ -273,6 +273,8 @@ extern s32 trte_help_msg asm("trte_help_msg");
 extern char D_00371f30[] asm("D_00371f30");
 extern char D_00371ee8[][36] asm("D_00371ee8");
 extern s16 D_00371e78[] asm("D_00371e78");
+// Control loop of the TRTE menu selection: reads input, moves the cursor and starts the
+// chosen sequence or leaves.
 /*TARGET 0024a4d0*/
 void trte_ctrl_sel(void) asm("trte_ctrl_sel");
 void trte_ctrl_sel(void) {
@@ -354,6 +356,7 @@ s32 func_00287c50(void) asm("func_00287c50");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__TRTE__DrawSelector(s32, s32, s32) asm("Tz__TRTE__DrawSelector");
 struct NoTaila710 { ~NoTaila710() {} };
+// Draws the TRTE menu: its layout, list with item info and cursor.
 /*TARGET 0024a710*/
 void Tz__TRTE__Draw(void) asm("Tz__TRTE__Draw");
 void Tz__TRTE__Draw(void) {
@@ -969,6 +972,8 @@ extern "C" u8 D_00372010[];
 extern "C" u8 D_00372018[];
 extern "C" u8 D_00372020[];
 extern "C" u8 D_00372028[];
+// Sets up the HBTE menu: creates its layout and image cache, fills the item list
+// (marking new entries) and sets alignment and positions.
 void Tz__HBTE__Setup(void) asm("Tz__HBTE__Setup");
 void Tz__HBTE__Setup(void) {
     s32 i, j, ok;

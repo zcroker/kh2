@@ -330,6 +330,8 @@ void dk__Sprite__create(Sub4*, s32, u32, u32, s32, u32) asm("dk__Sprite__create"
 void dk__Obj2D__DoubleSuicideOn(Sub4*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(Sub4*, s32) asm("dk_sprite_set_parent");
 
+// Updates the Drive part of Sora's HUD gauge: works out the Drive bar fill from the
+// drive count and max, and creates the drive time circle when in a form.
 void dk__GAUGE_PLAYER__updateDrive(u8* p) asm("dk__GAUGE_PLAYER__updateDrive");
 void dk__GAUGE_PLAYER__updateDrive(u8* p)
 {

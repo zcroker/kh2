@@ -123,6 +123,8 @@ s32 Tz__UnitLoad__isLoad(s16 id) asm("Tz__UnitLoad__isLoad");
 s32 unitload_has_id(s16 id) asm("unitload_has_id");
 void unitload_reset_requests(void) asm("unitload_reset_requests");
 void Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
+// Adds the unit ids in `list` (`n` entries) to the load requests, skipping ones already
+// loaded or listed, then starts reading them.
 void unitload_add_ids(s16* list, s32 n) asm("unitload_add_ids");
 void unitload_add_ids(s16* list, s32 n)
 {

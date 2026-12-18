@@ -127,6 +127,8 @@ void Tz__CmItem__UpdateEquipList(void) asm("Tz__CmItem__UpdateEquipList");
 void Tz__CmItem__UpdateHelpMess(void) asm("Tz__CmItem__UpdateHelpMess");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Sets up the camp menu Items page list: builds the category rows (with new marks) and
+// the help text; `sel` is the row to select first.
 /*TARGET 0025f7f0*/
 void cmitem_setup_top(s32 sel) asm("cmitem_setup_top");
 void cmitem_setup_top(s32 sel) {
@@ -1254,6 +1256,8 @@ s32 func_002570a0(s32) asm("func_002570a0");
 u16* Tz__CmItem__isSoraOnly(s32) asm("Tz__CmItem__isSoraOnly");
 void func_001a3458(s32, s32) asm("func_001a3458");
 void func_00262c40() asm("func_00262c40");
+// Control loop of the "throw away this item?" check on the camp menu Items page: yes
+// removes the item, no or cancel goes back.
 /*TARGET 002618d8*/
 void Tz__CmItem__CtrlItemDumpConfirm() asm("Tz__CmItem__CtrlItemDumpConfirm");
 void Tz__CmItem__CtrlItemDumpConfirm() {
@@ -1392,6 +1396,8 @@ void Tz__CmItem__GetEquipList(s32) asm("Tz__CmItem__GetEquipList");
 s32 get_indexed_word(s32, s32) asm("get_indexed_word");
 u8* func_00281f30(s32) asm("func_00281f30");
 E261d48* func_00281f20(s32) asm("func_00281f20");
+// Refreshes the equipment list on the camp menu Items page: gets the equip list for the
+// selected member and updates the stock list.
 /*TARGET 00261d48*/
 void Tz__CmItem__UpdateEquipList(void) asm("Tz__CmItem__UpdateEquipList");
 void Tz__CmItem__UpdateEquipList(void) {

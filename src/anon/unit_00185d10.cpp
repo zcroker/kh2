@@ -364,6 +364,8 @@ static inline bool isType17(Obj186* o) { return o->info->kind == 0x17; }
 
 // 186160
 namespace src11 {
+// Damage handler of a battle object: checks the reaction type of the hit, detaches it if
+// needed, turns from the attack and plays the hit sound.
 void YS__BTLOBJ__exec_damage(Obj186* obj, Msg186* msg) asm("YS__BTLOBJ__exec_damage");
 void YS__BTLOBJ__exec_damage(Obj186* obj, Msg186* msg) {
     u32 fl = msg->flags & 1;

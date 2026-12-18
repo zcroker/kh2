@@ -435,6 +435,9 @@ s32 func_00291370(u8*, s32) asm("func_00291370");
 u8* find_or_default_offset(u8*, s32) asm("find_or_default_offset");
 extern u32 D_00374498 asm("D_00374498");
 extern u32 D_003744a0 asm("D_003744a0");
+// Updates the "new item" display for an item stat line: looks up the item entry, sets
+// its text and colour and formats the value message. `mode`, `id1`, `id2` and `mask`
+// pick the item and which parts to show.
 void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) asm("Tz__ItemStat__UpdateNewItem");
 void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) {
     u32 i;
@@ -500,6 +503,9 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
 extern char D_00374498[] asm("D_00374498");
 extern char D_003744a0[] asm("D_003744a0");
+// Updates an item stat line for the Status or Equip page: reads the stats for the item
+// and formats the value, colour and change arrow. `mode`, `a2`-`a4` and `mask` pick the
+// item and the parts shown.
 void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) asm("func_00291ba8");
 void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
     s32 z0 = mode != 0;

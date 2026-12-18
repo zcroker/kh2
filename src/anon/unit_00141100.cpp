@@ -40,6 +40,8 @@ extern f32 D_004573f8[4][6] asm("D_004573f8");
 extern u8 dk_obj_camera_instance[] asm("dk_obj_camera_instance");
 void dk__ObjCamera__clearState(u8*) asm("dk__ObjCamera__clearState");
 #define W1625_INIT(var, val) if (id == 0xffff && kind == 1) var = val
+// Static set-up of the object camera tuning values (angles in radians such as 60 degrees
+// and limits); `kind`/`id` are the gcc init and destroy codes.
 void func_00141100_ii(s32 kind, s32 id) asm("_Z38unit_00141100__static_init_and_destroyii");
 void func_00141100_ii(s32 kind, s32 id)
 {

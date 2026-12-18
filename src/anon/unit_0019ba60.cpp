@@ -1464,6 +1464,8 @@ static inline bool low(u8* s) { return YS_RECOM(s)->slot.state < 4; }
 #define SELF_TGT(s) ((Tgt*)YS_RECOM(s)->target)
 #define SELF_ID(s)  (YS_RECOM(s)->slot.id)
 #define SELF_ST(s)  (YS_RECOM(s)->slot.state)
+// Per-frame update of the reaction command: searches for an available reaction command
+// and starts it, or releases it when it is no longer possible.
 void YS__RECOM__exec(u8* self) asm("YS__RECOM__exec");
 void YS__RECOM__exec(u8* self)
 {
@@ -1663,6 +1665,8 @@ s32 YS__RC_SEARCHER__check_auto_summon(u8*, u8*) asm("YS__RC_SEARCHER__check_aut
 s32 func_0019e6e8(u8*, u8*) asm("func_0019e6e8");
 void YS__RC_SEARCHER__set_limit_auto_command(u8*, u8*) asm("YS__RC_SEARCHER__set_limit_auto_command");
 struct Sub140 { u8 pad[32]; u32 flags; u8 pad2[216]; u32 obj; };
+// Searches for a reaction command: checks the objects near the player that allow one
+// (overrides and collision), and sets the best one found.
 void YS__RC_SEARCHER__exec(u8* self) asm("YS__RC_SEARCHER__exec");
 void YS__RC_SEARCHER__exec(u8* self)
 {

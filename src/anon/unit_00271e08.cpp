@@ -1113,6 +1113,8 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 cm_top_party_info asm("cm_top_party_info");
 extern T818* cm_custom_work asm("cm_custom_work");
 static inline s32 tf(s32 x) { return x != 0; }
+// Turns auto replenishment on or off for the selected member and slot on the camp menu
+// Customize page, then re-sorts the items.
 /*TARGET 00273818*/
 void Tz__CmCustom__ChangeAutoReplenishment(void) asm("Tz__CmCustom__ChangeAutoReplenishment");
 void Tz__CmCustom__ChangeAutoReplenishment(void) {

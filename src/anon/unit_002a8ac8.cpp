@@ -58,6 +58,8 @@ extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32* jm_quest_work asm("jm_quest_work");
 struct LayoutV { u8 p0[40]; s32 image_freeze; };
+// Sets up the Journal Quest page: creates the select history, checks the quest info and
+// builds the cover and list rows.
 /*TARGET 002a8ac8*/
 void Tz__JmQuest__Setup(void) asm("Tz__JmQuest__Setup");
 void Tz__JmQuest__Setup(void) {

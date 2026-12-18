@@ -94,6 +94,8 @@ static inline void CtorB1(u8* q) {
     ((GpBase*)q)->vt = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
 }
+// Opens the Gummi Ship pause menu: loads its menu data, plays the open sound, sets the
+// cursor priority and allocates the select list, layout and frozen screen image.
 void func_0027ee48(void) asm("func_0027ee48");
 void func_0027ee48(void) {
     s32 n = 0;
@@ -482,6 +484,8 @@ void func_00287cc0(s32) asm("func_00287cc0");
 void func_00242618(s32, s32) asm("func_00242618");
 void Tz__GumiPause__FadeOutAdvice(void) asm("Tz__GumiPause__FadeOutAdvice");
 void func_002800d0(void) asm("func_002800d0");
+// Control loop of the advice page in the Gummi Ship pause menu: changes the advice
+// picture, loops pages and leaves on cancel.
 /*TARGET 0027f9d8*/
 void Tz__GumiPause__CtrlAdvice(void) asm("Tz__GumiPause__CtrlAdvice");
 void Tz__GumiPause__CtrlAdvice(void) {
@@ -1913,6 +1917,8 @@ extern u8* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern u8* item_pic_draw_image asm("item_pic_draw_image");
 extern s16 D_0035f2a0[3] asm("D_0035f2a0");
 extern s16 D_0035f2a8[2] asm("D_0035f2a8");
+// Creates the item picture drawer (the picture of the selected item in menus): loads its
+// image from the unit loader and creates the sprite.
 /*TARGET 002818b8*/
 void Tz__ItemPicDraw__Create(s32 arg0) asm("Tz__ItemPicDraw__Create");
 void Tz__ItemPicDraw__Create(s32 arg0) {

@@ -758,6 +758,7 @@ extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 void sceVu0MulMatrix(M1f0600*, M1f0600*, M1f0600*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(Mdl1f0600*, Req1f0600*, s32) asm("ppp_model_make_packet");
+// Draws a looping particle model: multiplies the matrices and builds the model packet.
 void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c) asm("pppDrawMdlLoopDraw");
 void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c)
 {

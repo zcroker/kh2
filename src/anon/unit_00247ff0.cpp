@@ -514,6 +514,7 @@ s32 func_00287c50(void) asm("func_00287c50");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__MUMI__DrawSelector(s32, s32, s32) asm("Tz__MUMI__DrawSelector");
 struct NoTail8d28 { ~NoTail8d28() {} };
+// Draws the MUMI menu: its layout, list and cursor, and removes the new marks once seen.
 /*TARGET 00248d28*/
 void Tz__MUMI__Draw(void) asm("Tz__MUMI__Draw");
 void Tz__MUMI__Draw(void) {

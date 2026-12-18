@@ -50,6 +50,8 @@ void func_00256e80(void) asm("func_00256e80");
 void Tz__CmAbility__FadeOutAbilityList(void) asm("Tz__CmAbility__FadeOutAbilityList");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void cmtutorial_start(s32, s32) asm("cmtutorial_start");
+// Control loop of the camp menu Abilities page: reads input, moves through the ability
+// list, turns abilities on or off (checking AP) and leaves the page on cancel.
 /*TARGET 00278dd0*/
 void Tz__CmAbility__CtrlAbility(void) asm("Tz__CmAbility__CtrlAbility");
 void Tz__CmAbility__CtrlAbility(void) {

@@ -1285,6 +1285,8 @@ Ent115848* kn__FriendPersonality__proc2Action(Who115848*, Pick115848) asm("kn__F
 void func_0010eed8(Fr115848*, Ent115848*, s32) asm("func_0010eed8");
 void kn__Friend__battleAction(Fr115848*) asm("kn__Friend__battleAction");
 f32 YS__MATH__TurnRadian(f32, f32, f32) asm("YS__MATH__TurnRadian");
+// Per-frame step of Stitch as a friend: keeps his screen position inside the allowed
+// area, then, when not busy, picks his next action at random from his personality.
 /*TARGET 00115848*/
 void kn__Friend__stitch_exec(Fr115848* o) asm("kn__Friend__stitch_exec");
 void kn__Friend__stitch_exec(Fr115848* o)

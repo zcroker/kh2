@@ -1093,6 +1093,9 @@ V2d3b78 o2d3b78_0016bda8(O2d3b78*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void o2d3b78_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 f32 fabsf(f32) asm("fabsf");
+// Damage handler of a breakable object in the Oarashi minigame: checks the player's
+// current attack type, applies the hit, plays the damage sound and effect and may drop a
+// prize when it breaks.
 /*TARGET 002d3b78*/
 void Ti__MGOarashiGimObj___OVR_exec_damage(O2d3b78* o, Hit2d3b78* h) asm("Ti__MGOarashiGimObj___OVR_exec_damage");
 void Ti__MGOarashiGimObj___OVR_exec_damage(O2d3b78* o, Hit2d3b78* h)
@@ -1348,6 +1351,8 @@ void func_002d4548(u8*) asm("func_002d4548");
 f32 angle_wrap_pi_b(f32) asm("angle_wrap_pi_b");
 f32 cos_(f32) asm("cosf");
 f32 sin_(f32) asm("sinf");
+// Per-frame step of an Oarashi minigame object: runs the base object step, works out its
+// screen position, plays random voices and moves with the minigame camera.
 void func_002d42d0(u8* o) asm("func_002d42d0");
 void func_002d42d0(u8* o)
 {

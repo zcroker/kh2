@@ -1245,6 +1245,8 @@ s32 YS__PLAYER_COMMAND__decide_command(YsCmdPlayer*, YsCommandElem*, TG*) asm("_
 void YS__PLAYER_COMMAND__open(YsCmdPlayer*, s32, s32) asm("YS__PLAYER_COMMAND__open");
 static inline YsCommandSlot* cur(YsCmdMenu* m) { return &m->slot[m->cursor]; }
 static inline TG* owner_tgt(YsCmdPlayer* p) { u8* o = p->obj->field_b40; return (TG*)(o + 4); }
+// Opens the command chosen in Sora's command menu: reads the command element and target,
+// then opens the sub menu or runs the command. Returns nonzero if it was handled.
 s32 func_001be168(YsCmdPlayer* p) asm("func_001be168");
 s32 func_001be168(YsCmdPlayer* p) {
     YsCmdMenu* m = *p->sp;
@@ -1593,6 +1595,8 @@ PR *_ZN2YS5PARTY11get_partramEv(void *) asm("_ZN2YS5PARTY11get_partramEv");
 R* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 void YS__COMMAND_MENU__add(Tbl *, u32, s32, s32) asm("YS__COMMAND_MENU__add");
 void YS__COMMAND_MENU__resync_cursor(Tbl *) asm("YS__COMMAND_MENU__resync_cursor");
+// Builds the Items entries of Sora's command menu: clears the menu, then adds each
+// battle item in the party's item slots from the item table and fixes the cursor.
 void YS__FIELD_COMMAND__make_item(Obj *o) asm("YS__FIELD_COMMAND__make_item");
 void YS__FIELD_COMMAND__make_item(Obj *o)
 {

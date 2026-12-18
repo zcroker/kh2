@@ -2146,6 +2146,9 @@ static inline void W2418_setParent(W2418Sprite* obj, W2418Sprite* parent) {
         }
     }
 }
+// Creates a mission gauge (the bar shown during missions, such as a timer or a protect
+// gauge): loads its image (grey palette if needed), starts its sequence and creates the
+// sprite and info bar. `mode`, `pv` and `f` probably set the gauge kind and value.
 /*TARGET 001516b0*/
 void dk__MISSION_GAUGE__create(W2418Menu3* self, u32 a1, u32 a2, s32 mode, f32* pv, u32 a5, f32 f) asm("dk__MISSION_GAUGE__create");
 void dk__MISSION_GAUGE__create(W2418Menu3* self, u32 a1, u32 a2, s32 mode, f32* pv, u32 a5, f32 f) {

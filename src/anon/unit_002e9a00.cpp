@@ -248,6 +248,9 @@ s32 Ts__TARGET_SEARCHER__check_target(S2e9d08*, u8*) asm("Ts__TARGET_SEARCHER__c
 void Ts__TARGET_SEARCHER__add_2(S2e9d08*, u32*) asm("Ts__TARGET_SEARCHER__add_2");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
+// Target searcher: finds a target among the objects from `origin` along `dir` (nearest
+// one if `nearest`, ignoring height if `flat`) and writes it to `res`. `check` probably
+// adds the target checks.
 void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 nearest, u8 flat, u8 check) asm("Ts__TARGET_SEARCHER__operator_call");
 void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 nearest, u8 flat, u8 check)
 {

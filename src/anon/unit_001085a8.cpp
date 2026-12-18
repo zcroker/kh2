@@ -128,6 +128,8 @@ s32 get_global_34ed4(void) asm("get_global_34ed4");
 void kn__VU1Draw__getFogParam(void*) asm("kn__VU1Draw__getFogParam");
 s32 kn__getProjection(s32) asm("kn__getProjection");
 f32 kn__Projection__getNearZ(s32) asm("kn__Projection__getNearZ");
+// Builds the VU1 draw parameter packet for model draws: the fog values, near Z from the
+// projection and the shading flags. Returns the packet end.
 W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q) asm("kn__DrawParam__setPacket");
 W1986Pkt* kn__DrawParam__setPacket(W1986Src* p, void* q)
 {
@@ -322,6 +324,8 @@ void kn__VU1DrawContext__flush(void) asm("kn__VU1DrawContext__flush");
 void kn__Vif1__openGsRegisterPacket(void) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
 void kn__Vif1__closeGsRegisterPacket(u32) asm("kn__Vif1__closeGsRegisterPacket");
+// Writes the GS register packet for the VU1 draw context (frame, z-buffer, test and
+// other registers from `a1`-`a7`), flushing the old one first.
 void kn__VU1DrawContext__setPacket(u64* vu1DrawContext, u32 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7) asm("kn__VU1DrawContext__setPacket");
 void kn__VU1DrawContext__setPacket(u64* vu1DrawContext, u32 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7) {
     kn__VU1DrawContext__flush();
@@ -831,6 +835,8 @@ struct DTag_w { u16 qwc; u8 mark; u8 id; u32 addr; u32 pad[2]; };
 struct Pkt_w { u8 pad[0x20]; BBuf_w bb; u64 p1; u8 pad2[0x10]; TReg_w tr; u64 p2; u8 pad3[0x30]; DTag_w tag; };
 struct NoTail_w { ~NoTail_w() {} };
 void vram_block_table_fill(s32, s32, s32) asm("vram_block_table_fill");
+// Checks the VRAM blocks used by a draw packet `p` and marks them in the VRAM block
+// table.
 void kn__VU1Draw__checkVRAM(Pkt_w* p, s32 arg) asm("kn__VU1Draw__checkVRAM");
 void kn__VU1Draw__checkVRAM(Pkt_w* p, s32 arg)
 {

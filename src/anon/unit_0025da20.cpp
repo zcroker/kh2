@@ -142,6 +142,8 @@ void func_0028aa40(s32) asm("func_0028aa40");
 void func_00287c00(s32) asm("func_00287c00");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Control loop of the Load menu slot list: moves the cursor between slots and goes to
+// the load check or back.
 /*TARGET 0025dbd8*/
 void Tz__CmLoad__CtrlSlot() asm("Tz__CmLoad__CtrlSlot");
 void Tz__CmLoad__CtrlSlot() {
@@ -215,6 +217,8 @@ void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00241450(s32) asm("func_00241450");
 void Tz__CmSLBase__SetupWarningConfirm(s32) asm("Tz__CmSLBase__SetupWarningConfirm");
 void func_00234570(s32, s32) asm("func_00234570");
+// Load menu memory card check: syncs with the card and checks its type, format and free
+// space, showing the right warning message or going on to the slot list.
 /*TARGET 0025dde8*/
 void Tz__CmLoad__CtrlSlotCheck(void) asm("Tz__CmLoad__CtrlSlotCheck");
 void Tz__CmLoad__CtrlSlotCheck(void) {

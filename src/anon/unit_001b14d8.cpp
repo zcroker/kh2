@@ -75,6 +75,8 @@ void dk__Map__setColor(u8, u8, u8);
 void dk__MapColor__setDefaultFog(u8, u8, u8, f32, f32, f32, f32);
 void dk__Map__noDrawAll(void);
 void dk__Map__drawAll(void);
+// Per-frame update of light and fog effects: steps each active effect and sets the map
+// colours and fog, or the default fog when none is active.
 void YS__LIGHT__Exec(void)
 {
     using namespace u1b14d8_frame;

@@ -32,6 +32,8 @@ f32 func_002f8b30(f32, f32) asm("func_002f8b30");
 extern u8 saveram_battle[] asm("saveram_battle");
 extern u8 *ys_pref_player asm("ys_pref_player");
 extern u32 rand_state asm("rand_state");
+// Returns nonzero if Sora's Anti form has reached its final state, using the form status
+// and the saved form data.
 s32 YS__ANTI_FORM__IsFinal(u8 *a0) asm("YS__ANTI_FORM__IsFinal");
 s32 YS__ANTI_FORM__IsFinal(u8 *a0)
 {

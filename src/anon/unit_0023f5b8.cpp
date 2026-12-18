@@ -1051,6 +1051,8 @@ extern const char* D_0035ec14 asm("D_0035ec14");
 extern const char* D_0035ec18[] asm("D_0035ec18");
 extern const char* D_0035ec28 asm("D_0035ec28");
 extern const char* D_0035ec2c asm("D_0035ec2c");
+// Builds the save file title for `slot` into `buf`: system mode, game level, whether the
+// game is complete, the save location and play time.
 /*TARGET 002405a8*/
 void Tz__MCard__MakeTitle(char* buf, s32 slot) asm("Tz__MCard__MakeTitle");
 void Tz__MCard__MakeTitle(char* buf, s32 slot)

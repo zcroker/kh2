@@ -951,6 +951,9 @@ void Tz__MenuObj__SetCopyDrawBuff(W1610Mdl*, s32) asm("Tz__MenuObj__SetCopyDrawB
 void Tz__MenuObj__SetHidePart(W1610Mdl*, s32, s32) asm("Tz__MenuObj__SetHidePart");
 s32 short_table_lookup(u16) asm("short_table_lookup");
 void func_0023e660(W1610Mdl*, s32, s32) asm("func_0023e660");
+// Creates the 3D/2D object for character row `n` in the Journal Characters page, if not
+// already there: picks its info entry, requests the model and builds its base and
+// position.
 /*TARGET 0029e4c8*/
 void Tz__JmDic__CreateCharaObj(s32 n) asm("Tz__JmDic__CreateCharaObj");
 void Tz__JmDic__CreateCharaObj(s32 n) {

@@ -350,6 +350,8 @@ W1962Chr* GetCharaData_0016e920(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 Ti__MGObj__IsInitAppear(W1962Chr*) asm("Ti__MGObj__IsInitAppear");
 void unit_group_appear_obj(W1962Obj*, W1962Ev*) asm("unit_group_appear_obj");
 void func_0019ab30(W1962Obj*, u16) asm("func_0019ab30");
+// Starts the appearing of a unit group (the enemies or NPCs of an area): creates the
+// zone and makes each member appear, skipping minigame objects not ready to appear.
 void YS__UNIT_GROUP__init_appear(W1962Obj* o) asm("YS__UNIT_GROUP__init_appear");
 void YS__UNIT_GROUP__init_appear(W1962Obj* o) {
     s32 i;
@@ -1302,6 +1304,8 @@ f32 fabsf(f32) asm("fabsf");
 void W1647_appear(W1647Unit*, W1647Group*) asm("_ZNK2YS13UNIT_DATA_OBJ6appearEPNS_10UNIT_GROUPE");
 extern void* ys_player asm("ys_player");
 extern u8 D_0034f250[] asm("D_0034f250");
+// Pooh jump minigame: jump step of a unit group member: finds the object it jumps to,
+// checks distance and direction and makes the next group members appear.
 void Ti__ACTION_PO_JUMP__exec_jump(W1647Group* g) asm("Ti__ACTION_PO_JUMP__exec_jump");
 void Ti__ACTION_PO_JUMP__exec_jump(W1647Group* g)
 {

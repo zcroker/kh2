@@ -2054,6 +2054,8 @@ static inline void shpAssert(const char* e, const char* f, s32 l) {
     printf(D_00370ae8, f, l);
     asm volatile("break");
 }
+// Builds the GIF packet for a sprite shape from its work data and kicks the VIF1 DMA
+// chain.
 /*TARGET 0021cdd0*/
 void shape_build_sprite_packet(Shape21cdd0* sh, ShpWork21cdd0* w) asm("shape_build_sprite_packet");
 void shape_build_sprite_packet(Shape21cdd0* sh, ShpWork21cdd0* w)

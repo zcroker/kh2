@@ -283,6 +283,9 @@ void f_motion_set(u8*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void f_texanm_start(void*, s32) asm("_ZN2YS3OBJ12texanm_startEi");
 void f_texanm_stop(void*, s32) asm("_ZN2YS3OBJ11texanm_stopEi");
 
+// Job task for the talk reaction command: turns Sora and the NPC to face each other,
+// sets their motions and texture animations, runs the talk event and restores them
+// afterwards.
 void func_001a7108(JobTask* t) {
     u32 p = t->p;
     u8* o = (u8*)s_job_tgt.m_obj;

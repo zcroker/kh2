@@ -185,6 +185,8 @@ extern U638 jm_puzzle_work asm("jm_puzzle_work");
 extern s32 jm_puzzle_cursor asm("jm_puzzle_cursor");
 extern s8 D_00374cd0[2][4] asm("D_00374cd0");
 extern s16 D_00374cc0[2] asm("D_00374cc0");
+// Sets up the Journal puzzle game page: reads the image info, sets the current piece
+// flags and creates the cover, pictures and text.
 /*TARGET 002afaf0*/
 void Tz__JmPuzzle__SetupGame(void) asm("Tz__JmPuzzle__SetupGame");
 void Tz__JmPuzzle__SetupGame(void) {

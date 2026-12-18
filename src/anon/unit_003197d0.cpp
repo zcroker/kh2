@@ -1146,6 +1146,8 @@ struct Obj31a850 : Obj31a850Base {
     s32 m154;
 };
 void func_0031a9d8(Obj31a850*, Obj31a850*) asm("func_0031a9d8");
+// Assignment operator of a treasure info window object: copies all fields from `s` to
+// `d` and returns `d`.
 /*TARGET 0031a850*/
 Obj31a850* dk__TREASURE_INFO_BASE__operator_assign(Obj31a850* d, Obj31a850* s) asm("dk__TREASURE_INFO_BASE__operator_assign");
 Obj31a850* dk__TREASURE_INFO_BASE__operator_assign(Obj31a850* d, Obj31a850* s) {

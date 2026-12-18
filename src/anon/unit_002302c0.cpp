@@ -391,6 +391,8 @@ s32 sa__EVENT__getEventPriority(void) asm("sa__EVENT__getEventPriority");
 void sa__EVENT__objMoveTask(void*) asm("sa__EVENT__objMoveTask");
 void func_00230ae8(void*) asm("func_00230ae8");
 void obj_set_lerp_params(W2024c_P3*, f32, f32, f32) asm("obj_set_lerp_params");
+// Event command that moves an object to a set position and rotation: gets the object
+// from the event entry, resets its position and sets its rotation.
 /*TARGET 00230b50*/
 void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e) asm("sa__EVENT__set_bin_seq_pos_move");
 void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e) {
@@ -532,6 +534,9 @@ struct W1694Key {
 };
 s32 sa__EVENT__isSceneEventExec_thunk(void) asm("sa__EVENT__isSceneEventExec_thunk");
 f32 sa__EVENT__calcValue(f32, s32, W1694Key*, s32) asm("sa__EVENT__calcValue");
+// Works out an event key value at `time` from the `n` keys in `keys` (interpolating
+// between keys); when a scene event is running it probably uses the scene time instead.
+// Returns the value.
 /*TARGET 00230f10*/
 f32 sa__EVENT__calcValue_2(f32 time, W1694Key* keys, s32 n, s32 arg) asm("sa__EVENT__calcValue_2");
 f32 sa__EVENT__calcValue_2(f32 time, W1694Key* keys, s32 n, s32 arg) {

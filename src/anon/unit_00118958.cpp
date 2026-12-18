@@ -123,6 +123,10 @@ void func_0017f5e0(void*, s32, f32, f32, void*) asm("func_0017f5e0");
 void func_001a1a50(void*, s32) asm("func_001a1a50");
 void YS__OBJ__start_pax(Model118998*, s32, s32, s32, Lead118998*) asm("YS__OBJ__start_pax");
 void* kn__Stitch__startEffect(Who118998*, s32, Model118998*, s32, s32, s32, s32, s32) asm("kn__Stitch__startEffect");
+// Stitch's lick action (the summon friend): checks the action can run (MP ratio,
+// distance), steers toward the target and starts the lick motion. Writes a priority into
+// `score`; with `check` set it only tests. Returns nonzero if the action is chosen or
+// running.
 /*TARGET 00118998*/
 s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check) asm("kn__Stitch__lick");
 s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 check)
@@ -256,6 +260,8 @@ static inline s32 w2404_first(void* obs, W2404Obj* cur) {
     }
     return v;
 }
+// Picks Stitch's attack target: walks the valid enemy targets, skips culled ones and
+// adds them to his observer list.
 /*TARGET 00118da0*/
 void kn__Stitch__set_target(W2404Self* self) asm("kn__Stitch__set_target");
 void kn__Stitch__set_target(W2404Self* self) {

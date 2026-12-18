@@ -385,6 +385,8 @@ void dk__Fade__fadeIn(void*, s32, s32) asm("dk__Fade__fadeIn");
 void* func_002d1260(void) asm("func_002d1260");
 void Ti__MGHachimitsuPlayer__player_pod_se(void*, u8) asm("Ti__MGHachimitsuPlayer__player_pod_se");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
+// Runs the current command of the Hachimitsu (honey) minigame script: reads the course
+// info, fades in, plays Pooh's sound and sends signals.
 /*TARGET 002d7698*/
 void Ti__MGHachimitsu__run_command(ObjI* self) asm("Ti__MGHachimitsu__run_command");
 void Ti__MGHachimitsu__run_command(ObjI* self) {
@@ -1261,6 +1263,9 @@ Obj* YS__OBJ__Each(Obj*) asm("YS__OBJ__Each");
 QV* YS__OBJ__get_pos(Obj*) asm("YS__OBJ__get_pos");
 s32 state_dispatch_0_1_3(Hit*, Hit*) asm("state_dispatch_0_1_3");
 void Ti__LFlag__set(LFlag*, u32, u32) asm("Ti__LFlag__set");
+// Collision check of the Hachimitsu (honey) minigame: searches the collision of `obj`,
+// interpolates its orientation between `m2` and `m3` and sets flags when it touches
+// another object. Returns nonzero on a hit.
 /*TARGET 002d8d68*/
 s32 Ti__MGHachimitsu__check_collision(void* self, Obj* obj, Mtx* m2, Mtx* m3) asm("Ti__MGHachimitsu__check_collision");
 s32 Ti__MGHachimitsu__check_collision(void* self, Obj* obj, Mtx* m2, Mtx* m3)

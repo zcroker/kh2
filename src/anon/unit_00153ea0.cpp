@@ -1013,6 +1013,9 @@ static inline void W1632_link(W1632Sprite* obj, void* parent) {
 
 // 154f30
 namespace src20 {
+// Builds the HUD gauge for one party member (Donald, Goofy or a guest): creates the HP
+// bar, the circle mask, the face icon and their sprites and links them to the owner.
+// `a1`/`a2` probably pick the slot and member.
 void dk__GAUGE_FRIEND__create(W1632Party* self, u32 a1, u32 a2) asm("dk__GAUGE_FRIEND__create");
 void dk__GAUGE_FRIEND__create(W1632Party* self, u32 a1, u32 a2) {
     u32 tex, img, grp;
@@ -1537,6 +1540,8 @@ u32 table_word_indexed_by_3(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, 
 
 // 155d80
 namespace src0 {
+// Works out the Drive gauge state for Sora's HUD from the stats sheet: returns the bar
+// fill value, using the state code (normal or form).
 u32 func_00155d80(u32 a0) asm("func_00155d80");
 u32 func_00155d80(u32 gaugePlayerArg) {
     u32 gaugePlayer = gaugePlayerArg;
@@ -1811,6 +1816,8 @@ void dk__GAUGE_PLAYER__createDrive(W1632Panel* self, u32 tex, u32 img, u32 grp) 
 
 // 156408
 namespace src0 {
+// Shows or hides parts of Sora's HUD gauge depending on the stats sheet mode (normal,
+// form or limit).
 void func_00156408(u32 a0) asm("func_00156408");
 void func_00156408(u32 gaugePlayer) {
     u32 cursor = gaugePlayer;
@@ -2127,6 +2134,8 @@ inline static void W1633_setParent(W1633Sprite *obj, W1633Sprite *parent)
 
 // 1569d8
 namespace src35 {
+// Builds Sora's HUD gauge: creates the HP circle, the HP and MP bars, the face icon and
+// their masks and sprites, and links them to the owner.
 void dk__GAUGE_PLAYER__create(W1633Hud *self, W1633Owner *owner) asm("dk__GAUGE_PLAYER__create");
 void dk__GAUGE_PLAYER__create(W1633Hud *self, W1633Owner *owner)
 {
@@ -2258,6 +2267,8 @@ void dk__GAUGE_PLAYER__setCure(void*) asm("dk__GAUGE_PLAYER__setCure");
 
 // 156e48
 namespace src37 {
+// Reloads Sora's HUD gauge parts after a change (such as a Drive form): recreates the
+// sprites and sequences for the current mode.
 void dk__GAUGE_PLAYER__reload(u8* p) asm("dk__GAUGE_PLAYER__reload");
 void dk__GAUGE_PLAYER__reload(u8* p) {
     DkSprite* t;

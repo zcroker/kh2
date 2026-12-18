@@ -268,6 +268,8 @@ extern W8022_438 D_01dae438 asm("D_01dae438");
 extern s32 mcard_port asm("mcard_port");
 extern s32 mcard_slot asm("mcard_slot");
 extern W8022_E480 yi_mcard_slot_info[2][4] asm("yi_mcard_slot_info");
+// Initialises the memory card layer: clears the request queue and state and reads how
+// many slots there are.
 /*TARGET 00233ce0*/
 void YI__MCARD__Init(void) asm("YI__MCARD__Init");
 void YI__MCARD__Init(void) {

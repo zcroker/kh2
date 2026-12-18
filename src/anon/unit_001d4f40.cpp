@@ -568,6 +568,8 @@ s32 YS__EVENT_SKIP__IsSkip(void* self, Blk36* out) {
 
 // 001d5af8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5af8 {
+// Updates a mission score record with a new `value` at `rank`: ignores lower ranks and
+// keeps the better value for the same rank. Returns nonzero if the record changed.
 u32 YS__SCORE__update(u8* score, s32 rank, u32 value) asm("YS__SCORE__update");
 u32 YS__SCORE__update(u8* score, s32 rank, u32 value) {
     u32 result = 0;

@@ -36,6 +36,8 @@ extern u8 D_00340fd0 asm("D_00340fd0");
 extern u8 D_00341000 asm("D_00341000");
 extern u8 D_00341030 asm("D_00341030");
 extern u64 kn_vu1draw_context[4] asm("kn_vu1draw_context");
+// Writes the GS register packet for drawing shadows (alpha blend, test and frame mask).
+// `mode` probably turns the shadow setup on or off.
 void kn__VU1Draw__shadowEnv(s32 mode) asm("kn__VU1Draw__shadowEnv");
 void kn__VU1Draw__shadowEnv(s32 mode) {
     u64 scis = 0;

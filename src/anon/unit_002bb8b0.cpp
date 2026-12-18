@@ -84,6 +84,8 @@ void se3d_calc_distance_volume(Snd9b8*) asm("se3d_calc_distance_volume");
 s32 SE3D__checkVolume(Snd9b8*) asm("SE3D__checkVolume");
 void se3d_polygon_se_calc(Snd9b8*) asm("se3d_polygon_se_calc");
 void StopBg9b8(s32, s32) asm("SOUND__destroySe");
+// Per-frame update of a 3D sound effect: works out its volume from distance (or the
+// nearest polygon point) and plays, fades or stops it.
 void SE3D__calcSe(Snd9b8* s) asm("SE3D__calcSe");
 void SE3D__calcSe(Snd9b8* s) {
     s32 r;
@@ -354,6 +356,8 @@ extern s32 D_003616f4 asm("D_003616f4");
 void se3d_node_calc(LNode*) asm("se3d_node_calc");
 static inline LNode* nextA(LNode* n) { return !n ? sound_node_list.head : n->next; }
 static inline LNode* nextB(LNode* n) { return !n ? D_01e2aa88.head : n->next2; }
+// Per-frame update of all 3D sound effects: walks both lists and works out each one's
+// volume.
 void SOUND__calcSe3D(void) asm("SOUND__calcSe3D");
 void SOUND__calcSe3D(void) {
     LNode* n = 0;

@@ -813,6 +813,8 @@ struct K1d4e50
   u16 f2a;
 };
 void YS__MISSION_COUNT__add_decayed(M1d4e50 *, u16, u8) asm("YS__MISSION_COUNT__add_decayed");
+// Mission score step: adds a decayed amount to the mission counter for the event in `k`
+// (probably points that shrink over time).
 void YS__MISSION_SCORE__on_exec(M1d4e50 *m, K1d4e50 *k) asm("YS__MISSION_SCORE__on_exec");
 void YS__MISSION_SCORE__on_exec(M1d4e50 *m, K1d4e50 *k)
 {

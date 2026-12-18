@@ -248,6 +248,9 @@ void YS__OBJ__set_wish_dir(u32, Vec4*) asm("YS__OBJ__set_wish_dir");
 // obj_set_float1644_from_pair
 void YS__OBJ__get_dir(Vec4*, u8*) asm("YS__OBJ__get_dir");
 void kn__Friend__setMovement(u32, Vec4*, s32) asm("kn__Friend__setMovement");
+// Friend personality idle check: continues or picks an action after the action timer
+// runs out, attacking when a target can be hit. Writes the choice to `param_4`; returns
+// nonzero if chosen.
 /*TARGET 00113848*/
 u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* param_4, u8 param_5) asm("kn__FriendPersonality__idle");
 u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* param_4, u8 param_5) {
@@ -383,6 +386,9 @@ static inline bool IsValid(Tgt* s) {
     if (func_00190140(s)) ok = s->w[0] != 0;
     return ok;
 }
+// Friend personality check for using an HP item (such as a Potion): finds a member in
+// need from the HP ratio and checks the item is held and can be used. Writes the target
+// to `t`/`out`; returns nonzero if chosen.
 u8 func_00113af0(Owner* o, Req* a, Tgt* t, s32* out, u8 mode) asm("func_00113af0");
 u8 func_00113af0(Owner* o, Req* a, Tgt* t, s32* out, u8 mode) {
     static const f32 kRange = 0.45f;
@@ -430,6 +436,9 @@ u8 func_00113af0(Owner* o, Req* a, Tgt* t, s32* out, u8 mode) {
     kn__Friend__setCommandItem(o->in, *out, w, 1);
     return 1;
 }
+// Friend personality check for using an MP item (such as an Ether): finds a member in
+// need from the MP ratio and checks the item is held and can be used. Writes the target
+// to `t`/`out`; returns nonzero if chosen.
 u8 func_00113d70(Owner* o, Req* a, Tgt* t, s32* out, u8 mode) asm("func_00113d70");
 u8 func_00113d70(Owner* o, Req* a, Tgt* t, s32* out, u8 mode) {
     static const f32 kRange = 0.45f;

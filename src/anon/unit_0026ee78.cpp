@@ -43,6 +43,8 @@ extern s32 D_003739f0;
 struct PartyItemV { u8 p0[0x198]; s32 f_198; };
 void Tz__CmCustom__SetupTop(void) asm("Tz__CmCustom__SetupTop");
 }
+// Sets up the camp menu Customize page top: creates up to four entries (shortcut sets,
+// magic and others) with their new marks.
 void Tz__CmCustom__SetupTop(void)
 {
     s32 i = 0;

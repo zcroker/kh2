@@ -201,6 +201,7 @@ void dk__Exp__update(u32 expLayout) {
 
 // ---- 0x0015b5d8 (src/anon/auto80_199_queue.cpp)
 namespace n0015b5d8 {
+// Draws the experience (EXP) layout: updates it and draws its sequence.
 void func_0015b5d8(u32 expLayout) asm("_ZN2dk3Exp4drawEv");
 void func_0015b5d8(u32 expLayout) {
     DkExpLayout* s1 = (DkExpLayout*)expLayout;

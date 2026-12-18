@@ -153,6 +153,8 @@ void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF265)(u8*);
 typedef void (*VF265b)(u8*, u8*);
+// Deleting destructor of the world map total info window: frees its cache, layout and
+// frozen image, then the object.
 void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) asm("dk__WM_TOTAL_INFO__dtor_delete");
 void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
     p->vt = dk_wm_total_info_vtable;
@@ -248,6 +250,8 @@ void func_00139570(u8*) asm("func_00139570");
 void func_0023f0c0(u8*) asm("func_0023f0c0");
 void func_002c1460(u8*, s32) asm("func_002c1460");
 typedef void (*VFn2c14e8)(u8*);
+// Updates the world map total info window: clears the image cache and refreshes the
+// numbers and icons shown.
 void dk__WM_TOTAL_INFO__update(WmTotalInfo* self) asm("dk__WM_TOTAL_INFO__update");
 void dk__WM_TOTAL_INFO__update(WmTotalInfo* self) {
     s32 ids[3];

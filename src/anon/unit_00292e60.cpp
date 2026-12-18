@@ -1667,6 +1667,8 @@ void dk__Sprite__create(u8*, s32, s32, u8*, s32, s32) asm("dk__Sprite__create");
 void func_00139620(u8*) asm("func_00139620");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
+// Creates the world pictures in the Journal world select: loads the image for each world
+// and creates its sprite. `flag` probably forces a reload.
 /*TARGET 00294f78*/
 void Tz__JmWorldSel__CreateGra(u8 flag) asm("Tz__JmWorldSel__CreateGra");
 void Tz__JmWorldSel__CreateGra(u8 flag) {

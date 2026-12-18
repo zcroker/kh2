@@ -646,6 +646,8 @@ void YS__OBJ__get_bone_matrix(Model1df670*, u16, W1df670Mtx*) asm("YS__OBJ__get_
 W1df670Vec YS__OBJ__get_bone_pos(Model1df670*, u16, f32) asm("YS__OBJ__get_bone_pos");
 W1df670Mtx Tz__DrawObj__GetBoneMatrix(Model1df670*, u16) asm("Tz__DrawObj__GetBoneMatrix");
 void kn__ModelObj__getPartMatrix(void*, u16, W1df670Mtx*) asm("kn__ModelObj__getPartMatrix");
+// Updates a PAX effect's link to its object: checks the object still exists and is not
+// stopped, then reads the bone or part matrix and position the effect follows.
 /*TARGET 001df670*/
 void ryj__PAX__MANAGER__get_obj_data(O1df670* o) asm("ryj__PAX__MANAGER__get_obj_data");
 void ryj__PAX__MANAGER__get_obj_data(O1df670* o)

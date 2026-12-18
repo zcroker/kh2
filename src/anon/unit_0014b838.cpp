@@ -207,6 +207,8 @@ struct BObj {
 void qwbuf_alloc(BPkt*, s32) asm("qwbuf_alloc");
 void gif_packet_close(BPkt*) asm("gif_packet_close");
 void cache_buff_handle_release(BPkt*) asm("cache_buff_handle_release");
+// Builds and sends the GIF packet for a scissor rectangle object (limits drawing to a
+// screen rectangle), then releases the buffer.
 /*TARGET 0014bb30*/
 void rectscis_draw_packet(BObj* o) asm("rectscis_draw_packet");
 void rectscis_draw_packet(BObj* o) {

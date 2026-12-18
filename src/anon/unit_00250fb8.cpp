@@ -266,6 +266,8 @@ void Tz__CANA__SetupSel() asm("Tz__CANA__SetupSel");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Control loop of the CANA menu: reads input, moves the cursor, updates the pictures and
+// message for the selected entry and leaves on cancel.
 /*TARGET 002513b0*/
 void Tz__CANA__ControlMenu() asm("Tz__CANA__ControlMenu");
 void Tz__CANA__ControlMenu() {

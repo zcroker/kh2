@@ -546,6 +546,8 @@ void YS__PARTY__exec_command(Fr*, u8*) asm("YS__PARTY__exec_command");
 void kn__Friend__jump(Fr*, f32, u32) asm("kn__Friend__jump");
 void kn__Friend__warpCntrl_2(Fr*) asm("kn__Friend__warpCntrl_2");
 static inline bool AnyMoveFlag(u32 f) { u32 g = f, h = f; return (f & 4) || (g & 8) || (h & 0x10); }
+// Per-frame step of a friend (party member) with no special action: clears its command,
+// runs the party hooks and script, and executes its command or a jump.
 void func_00111520(Fr* o) asm("func_00111520");
 void func_00111520(Fr* o) {
     if (!(o->flags & 0x20000000)) {

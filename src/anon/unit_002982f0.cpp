@@ -346,6 +346,8 @@ extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
 extern Cnt* D_0035f598 asm("D_0035f598");
+// Sets up the zoomed photo view of the Journal Album: clears the list, loads the photo
+// file and builds the cover, picture and text.
 /*TARGET 002986e0*/
 void Tz__JmAlbum__PhotoSetup(void) asm("Tz__JmAlbum__PhotoSetup");
 void Tz__JmAlbum__PhotoSetup(void) {
@@ -441,6 +443,9 @@ void func_00287da0() asm("func_00287da0");
 void Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Control loop of the Album photo list in Jiminy's Journal: reads the pad, moves the
+// cursor through the owned photos, opens or leaves the zoomed photo and handles going
+// back to the parent page.
 /*TARGET 00298988*/
 void Tz__JmAlbum__PhotoControl() asm("Tz__JmAlbum__PhotoControl");
 void Tz__JmAlbum__PhotoControl() {
@@ -728,6 +733,8 @@ extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jm_album_layfile asm("jm_album_layfile");
 extern s8 D_0035f5a1 asm("D_0035f5a1");
 extern u8 D_0035f5a3 asm("D_0035f5a3");
+// Refreshes the photo pictures on the Journal Album page: loads the image for each shown
+// photo and creates its sprite.
 /*TARGET 00299090*/
 void Tz__JmAlbum__UpdateGra(void) asm("Tz__JmAlbum__UpdateGra");
 void Tz__JmAlbum__UpdateGra(void)
@@ -1004,6 +1011,8 @@ s32 func_0028af88(void*) asm("func_0028af88");
 void func_0028af18(void*, s32) asm("func_0028af18");
 void func_0029a740(void) asm("func_0029a740");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Sets up the Journal Collection page: clears the list, counts the owned Ansem reports
+// and other collection entries and sets the L/R page labels.
 /*TARGET 002995e8*/
 void Tz__JmCollection__Setup(void) asm("Tz__JmCollection__Setup");
 void Tz__JmCollection__Setup(void) {

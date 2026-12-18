@@ -213,6 +213,8 @@ void f23c598_1987(MB1987*) asm("_Z13func_0023c598Pv");
 void setoff1987(MB1987*, s32, s32) asm("_ZN2YI6LAYOUT9SetOffsetEii");
 void YI__LAYOUT__SetNumber(MB1987*, s32) asm("YI__LAYOUT__SetNumber");
 s32 v1(MB1987* self, u8* res, s32 img, u32 heap) asm("_ZN2Tz9MenuBasic9SetMesResEz");
+// Creates a layout sequence from the resource `res`: inits the sequence, gets image
+// `img` (in heap `heap`), sets the offset and number. Returns nonzero on success.
 /*TARGET 0023c100*/
 s32 v1(MB1987* self, u8* res, s32 img, u32 heap) asm("_ZN2Tz9MenuBasic9SetMesResEz");
 s32 v1(MB1987* self, u8* res, s32 img, u32 heap)

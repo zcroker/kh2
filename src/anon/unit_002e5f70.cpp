@@ -529,6 +529,8 @@ Mtx quat_to_mtx(const Quat&) asm("quat_to_matrix");
 struct Path { u8 pad0[3]; u8 flags; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }
 void path_seek(Path* p, s32* idx, f32* frac, f32 t) asm("Ti__Afp__Data__find_key");
+// Builds the matrix of an AFP path at time `t`: seeks the keys around `t`, interpolates
+// position and rotation (quaternion slerp) and writes `m`.
 /*TARGET 002e6ab0*/
 void Ti__Afp__Data__calc_matrix(Path* p, Mtx* m, f32 t) asm("Ti__Afp__Data__calc_matrix");
 void Ti__Afp__Data__calc_matrix(Path* p, Mtx* m, f32 t)

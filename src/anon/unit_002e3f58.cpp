@@ -395,6 +395,8 @@ void f2e44b8_1987(Q1987*) asm("_Z13func_002e44b8Pv");
 f32 acos1987(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 f32 sinf(f32) asm("sinf");
 f32 fabsf(f32) asm("fabsf");
+// Spherical interpolation between quaternions `a` and `b` at `tp` (0-1), written to
+// `out`; falls back to a straight blend when they are nearly the same. Returns `out`.
 /*TARGET 002e47a8*/
 Q1987* quat_slerp(Q1987* out, Q1987* a, Q1987* b, f32 tp) asm("quat_slerp");
 Q1987* quat_slerp(Q1987* out, Q1987* a, Q1987* b, f32 tp)

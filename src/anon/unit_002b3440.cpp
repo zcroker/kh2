@@ -151,6 +151,8 @@ u32 func_002b3ac8(s32) asm("_ZN2Tz8JmPuzzle12CalcMaxPieceEi");
 u32 kn__vrand(s32) asm("kn__vrand");
 struct PzEnt { s8 id; u8 kind; u8 pad[14]; };
 struct PzTbl { u8 pad[8]; s32 count; u8 pad2[4]; PzEnt e[1]; };
+// Shuffles the piece order of the Journal puzzles (all puzzles if `sel` is negative,
+// else only puzzle `sel`) with random swaps and stores it in the save data.
 void func_002b3908(s32 sel) asm("func_002b3908");
 void func_002b3908(s32 sel)
 {

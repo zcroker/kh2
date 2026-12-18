@@ -822,6 +822,8 @@ f32 cosf(f32) asm("cosf");
 void fmatrix_set_identity(M1e1988*) asm("fmatrix_set_identity");
 void func_0011b720(M1e1988*, f32) asm("func_0011b720");
 void ryj_laser_copy_entry_rows(void*) asm("ryj_laser_copy_entry_rows");
+// Sets up a laser of the final Xemnas battle: sets the effect reference matrix and
+// position, works out its direction and copies its row entries.
 /*TARGET 001e1988*/
 void ryj__LAST_XEMNUS_LASER__setup(Self1e1988* s) asm("ryj__LAST_XEMNUS_LASER__setup");
 void ryj__LAST_XEMNUS_LASER__setup(Self1e1988* s)
@@ -1828,6 +1830,8 @@ static inline void ryj001e3040(const char* e, const char* f, u32 l)
     asm volatile("break"); /* assert trap: hand-written break */
 }
 #define ASSERT1e3040(c, s, line) if (!(c)) ryj001e3040(s, str_part_mng_c, line)
+// Moves the texture and palette positions of the shapes in a particle data header to new
+// VRAM positions `shTexpNew` and `shClutpNew`.
 /*TARGET 001e3040*/
 void dpd_relocate_shape_texp_clutp(PartHdr1e3040* h, PartCur1e3040* cur, s16 shTexpNew, s16 shClutpNew) asm("dpd_relocate_shape_texp_clutp");
 void dpd_relocate_shape_texp_clutp(PartHdr1e3040* h, PartCur1e3040* cur, s16 shTexpNew, s16 shClutpNew)
@@ -3319,6 +3323,9 @@ static inline void ryjAssert1e6280(const char* e, const char* f, u32 l)
     printf(str_assert_file_line, f, l);
     asm volatile("break"); /* assert trap */
 }
+// Runs one particle part for a frame: counts down its timers, sets the draw object data,
+// executes and draws its programs, and frees all its sub parts when it ends. `force`
+// probably forces the stop. Returns nonzero while still alive.
 /*TARGET 001e6280*/
 s32 pppPartCalc(Part1e6280* p, s32 force) asm("pppPartCalc");
 s32 pppPartCalc(Part1e6280* p, s32 force)
@@ -4435,6 +4442,8 @@ static inline void assert_fail_1e7a98(const char* e, const char* f, s32 l) {
     printf(D_0036ef98, f, l);  // device_vprintf_va
     asm volatile("break");
 }
+// Creates a particle object for `own` from the manager `mgr`: allocates it and adds its
+// program handlers. Returns the new object.
 /*TARGET 001e7a98*/
 W268Item* pppCreatePObject(W268Mgr* mgr, W268Owner* own) asm("pppCreatePObject");
 W268Item* pppCreatePObject(W268Mgr* mgr, W268Owner* own) {
@@ -4600,6 +4609,8 @@ static inline void scale1e7da8(V1e7da8* d, V1e7da8* v, f32 s)
 {
     asm volatile("qmtc2 %2, $vf9\n\tlqc2 $vf10, 0(%1)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(d), "r"(v), "r"(s) : "memory");
 }
+// Builds a particle part's world matrix from its rotation (X, Y, Z), scale and position,
+// optionally facing its direction of movement.
 /*TARGET 001e7da8*/
 void pppSetMatrix(Part1e7da8* p) asm("pppSetMatrix");
 void pppSetMatrix(Part1e7da8* p)
@@ -4772,6 +4783,8 @@ extern Dev_e* ppp_part_mng asm("ppp_part_mng");
 extern Node_e* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 ppp_stop asm("ppp_stop");
 void ppp_node_run_restart_handlers(Node_e*) asm("ppp_node_run_restart_handlers");
+// Runs the draw step of a particle part: walks its program nodes and calls each node's
+// draw handler, restarting handlers that ask for it.
 /*TARGET 001e8330*/
 void pppRunPartDraw(Self_e* self) asm("pppRunPartDraw");
 void pppRunPartDraw(Self_e* self)

@@ -133,6 +133,9 @@ void zero_one_word(u32* p) asm("zero_one_word");
 void func_001447c0_x14971(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) asm("func_001447c0");
 void dk__OctDrawFile__setGroupMask(Obj145830* o, s32 a) asm("dk__OctDrawFile__setGroupMask");
 void dk__OctDrawFile__clearNodeObjDrawList(Obj145830* o) asm("dk__OctDrawFile__clearNodeObjDrawList");
+// Constructor of the map draw file: sets up its projection, camera and sprite objects,
+// the group masks and clears the octree nodes. `flag` and `a` probably pick the draw
+// options.
 /*TARGET 00145830*/
 void dk__OctDrawFile__OctDrawFile(Obj145830* o, Hdr145830* h, u8 flag, s32 a) asm("dk__OctDrawFile__OctDrawFile");
 void dk__OctDrawFile__OctDrawFile(Obj145830* o, Hdr145830* h, u8 flag, s32 a)

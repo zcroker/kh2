@@ -909,6 +909,8 @@ void dk__Obj2D__ExecAllTaskFinalizer(void) asm("dk__Obj2D__ExecAllTaskFinalizer"
 void dk__Obj2D__DestroyTask(void) asm("dk__Obj2D__DestroyTask");
 void dk__Obj2D__destroyWithTask(void) asm("dk__Obj2D__destroyWithTask");
 void func_00139308(void) asm("func_00139308");
+// Initialises the 2D object manager: picks the manager for the game mode, allocates its
+// tasks and creates the title or Gummi menu task when needed.
 void dk__Obj2D__init(G139f38* arg) asm("dk__Obj2D__init");
 void dk__Obj2D__init(G139f38* arg) {
     T139f38* o;

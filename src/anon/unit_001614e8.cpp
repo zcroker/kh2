@@ -1420,6 +1420,9 @@ static inline __attribute__((always_inline)) bool W3846InBox(const W3846V& p, co
 yes:
     o = 1; return o;
 }
+// Tests a sphere against a polygon: checks the plane distance, then whether the touch
+// point lies in the polygon or near its edges. Writes the push-out vector to `out` and
+// returns nonzero on a hit.
 /*TARGET 00162c28*/
 s32 sphere_polygon_collide(W3846Sphere* s, W3846Poly* p, W3846V* out) asm("sphere_polygon_collide");
 s32 sphere_polygon_collide(W3846Sphere* s, W3846Poly* p, W3846V* out) {

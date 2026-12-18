@@ -858,6 +858,8 @@ s32 YS__MESSAGE__is_control_code(W1962Cmd*, s32) asm("YS__MESSAGE__is_control_co
 W1962Cmd* YS__MESSAGE__each(W1962Cmd*) asm("YS__MESSAGE__each");
 s32 YS__MESSAGE__get_short(W1962Cmd*, s32) asm("YS__MESSAGE__get_short");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
+// Message layout callback for one text line: measures the line, handles control codes
+// and sends signals for them.
 void wt_001aa388(W1962Ob2* o, W1962Cmd* c, u32, u32) asm("_Z25YS__MESSAGEDRAW__set_pagejjjj");
 void wt_001aa388(W1962Ob2* o, W1962Cmd* c, u32, u32) {
     W1962Cmd* p = c;

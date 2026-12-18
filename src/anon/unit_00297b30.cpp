@@ -54,6 +54,8 @@ extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern Hdr *jm_story_work asm("jm_story_work");
 extern s32 D_00374788 asm("D_00374788");
 extern s32 D_0037478c asm("D_0037478c");
+// Updates the new marks on the Journal story list: for each entry checks the story new
+// and history flags and shows or hides its mark.
 /*TARGET 00297b30*/
 void Tz__JmStory__UpdateNewMark(void) asm("Tz__JmStory__UpdateNewMark");
 void Tz__JmStory__UpdateNewMark(void)

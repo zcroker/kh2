@@ -1639,6 +1639,7 @@ s32 func_00287c50(void) asm("func_00287c50");
 void Tz__MenuCursor__SetType(s32, s32) asm("Tz__MenuCursor__SetType");
 void Tz__HEFT__DrawSelector(s32, s32, s32) asm("Tz__HEFT__DrawSelector");
 struct NoTail4b8 { ~NoTail4b8() {} };
+// Draws the HEFT menu: its layout, list and cursor.
 /*TARGET 002444b8*/
 void Tz__HEFT__Draw(void) asm("Tz__HEFT__Draw");
 void Tz__HEFT__Draw(void) {
@@ -2037,6 +2038,8 @@ void PauseThread_(void*) asm("_ZN2Tz4HECO11PauseThreadEP4TASK");
 typedef void* (*AF)(s32, u32, void*);
 extern s32 D_0032ba14_i asm("menu_allocator");
 static inline void* Al(u32 n) { s32 a = D_0032ba14_i; return (*(AF*)*(s32*)a)(a, n, __builtin_return_address(0)); }
+// Initialises the HECO menu: allocates the select list and help text, clears the work
+// and creates its thread.
 /*TARGET 00244f10*/
 void Tz__HECO__Init(void) asm("Tz__HECO__Init");
 void Tz__HECO__Init(void) {
@@ -2664,6 +2667,8 @@ void func_0028aa40(s32) asm("func_0028aa40");
 void func_002468e8(s32, s32) asm("func_002468e8");
 void YS__HE_COLOSSEUM__Start() asm("YS__HE_COLOSSEUM__Start");
 void func_00287da0() asm("func_00287da0");
+// Control loop of the HECO menu selection: reads input, moves the cursor through the
+// enabled entries and runs the chosen one.
 /*TARGET 00246070*/
 void Tz__HECO__CtrlSel() asm("Tz__HECO__CtrlSel");
 void Tz__HECO__CtrlSel() {

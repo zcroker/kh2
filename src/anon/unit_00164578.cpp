@@ -287,6 +287,8 @@ static inline __attribute__((always_inline)) bool W3868InBox(const W3868V& p, co
 yes:
     o = 1; return o;
 }
+// Finds the closest point on a polygon's edges to point `c`: writes the point to `out`
+// and the edge ends to `outA`/`outB`. Returns nonzero if one is close enough.
 s32 poly_closest_edge_point(void* self, W3868Poly* p, W3868V* c, W3868V* out, W3868V* outA, W3868V* outB) asm("poly_closest_edge_point");
 s32 poly_closest_edge_point(void* self, W3868Poly* p, W3868V* c, W3868V* out, W3868V* outA, W3868V* outB) {
     if (!D_004f41a0) {

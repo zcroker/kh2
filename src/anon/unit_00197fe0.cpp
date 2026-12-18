@@ -98,6 +98,8 @@ public:
     STDOBJ(u32* a1, s32 a2, s32 a3);
 };
 
+// Constructor of a standard game object (YS::STDOBJ): builds the base object, sound,
+// PAX effect and collision parts from the object entry and sets its motion set.
 STDOBJ::STDOBJ(u32* objEntry, s32 a2, s32 a3) {
     u8* p = (u8*)this;
     u8* voice = p + 0x9BC;

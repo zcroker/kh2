@@ -419,6 +419,8 @@ struct Tgt2d4b40 {
 void YS__PLAYER_COMMAND__override(s32, s32, s32, Tgt2d4b40*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 s32 Ti__MGOarashiPlayer__is_combine_ready(O2d4b40*) asm("Ti__MGOarashiPlayer__is_combine_ready");
 void* Ti__MGOarashi__get_attach_ready_tornado(void*, s32) asm("Ti__MGOarashi__get_attach_ready_tornado");
+// Pre-step of the Oarashi minigame player each frame: runs the base player step, updates
+// the minigame camera matrix from the player position and checks for the tornado action.
 /*TARGET 002d4b40*/
 void Ti__MGOarashiPlayer___OVR_pre_exec(O2d4b40* o) asm("Ti__MGOarashiPlayer___OVR_pre_exec");
 void Ti__MGOarashiPlayer___OVR_pre_exec(O2d4b40* o)

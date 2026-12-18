@@ -236,6 +236,9 @@ V10e368* f10e368_attach(O10e368*) asm("YS__OBJ__get_pos");
 f32 kn__FriendPersonality__getMoveRangeHi(s32, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeHi");
 f32 kn__FriendPersonality__getMoveRangeLow(s32, s32, s32, s32) asm("kn__FriendPersonality__getMoveRangeLow");
 f32 kn__Friend__getMoveSpeed(O10e368*, s32) asm("kn__Friend__getMoveSpeed");
+// Keeps a friend (party member) inside its allowed move range around the player: reads
+// the range from its personality and steers it back at its move speed. Returns nonzero
+// if it moved.
 /*TARGET 0010e368*/
 s32 kn__Friend__restrictedMove(O10e368* o, Msg10e368* m) asm("kn__Friend__restrictedMove");
 s32 kn__Friend__restrictedMove(O10e368* o, Msg10e368* m)

@@ -401,6 +401,9 @@ void func_001d5518_x(u1baa58_exit::Q_w1568*, void*, s32) asm("YS__MISSION_CAMERA
 void YS__MISSION__activate_2d(u1baa58_exit::O_w1568_bb*);
 void func_002bc788(void);
 void func_002bc798(void);
+// Per-frame step of a mission (a timed or scored challenge): ticks the combo timer,
+// checks its objects, shows its 2D parts, plays sounds and ends it when done. Returns
+// nonzero while running.
 s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
 {
     using namespace u1baa58_exit;

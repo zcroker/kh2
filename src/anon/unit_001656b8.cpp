@@ -58,6 +58,9 @@ void dk__OctCollFile__createPolygon(ObjN*, u8*, TriN*) asm("dk__OctCollFile__cre
 s32 poly_closest_edge_point(ObjN*, TriN*, V4n*, V4n*, V4n*, V4n*) asm("poly_closest_edge_point");
 f32 func_00164c70(ObjN*, const V4n&, const V4n&, const V4n&) asm("func_00164c70");
 
+// Finds a ledge (dangle) point for an object: selects the collision polygons inside
+// `box` around `pos`, takes the closest edge point and writes the two edge ends, the
+// hang point, direction and polygon id. Returns nonzero if one was found.
 s32 dk__OctCollFile__getDanglePoint(ObjN* o, V4n& pos, AabbN* box, V4n* outA, V4n* outB, V4n& outC, V4n& dir, u16* outId) asm("dk__OctCollFile__getDanglePoint");
 s32 dk__OctCollFile__getDanglePoint(ObjN* o, V4n& pos, AabbN* box, V4n* outA, V4n* outB, V4n& outC, V4n& dir, u16* outId)
 {

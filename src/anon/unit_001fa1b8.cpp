@@ -146,6 +146,8 @@ void func_00222f88(Req1fa2b0*) asm("func_00222f88");
 s32 func_002231b8(Req1fa2b0*) asm("func_002231b8");
 void dma_pri_list_add(u32, u32, s32, s32) asm("dma_pri_list_add");
 void dma_pri_list256_add(u32, u32, s32, s32) asm("dma_pri_list256_add");
+// Draws a particle shape (DTT kind): transforms its position with the VU0 matrix, builds
+// the sprite packet and adds it to the DMA priority list.
 /*TARGET 001fa2b0*/
 void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c) asm("pppKeShpDttDraw");
 void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c)

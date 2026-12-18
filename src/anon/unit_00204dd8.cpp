@@ -37,6 +37,8 @@ void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]) asm("sceVu0CopyMatrix");
 s32 megabirth_can_emit(EmG*, u8*) asm("megabirth_can_emit");
 void megabirth_update(u8*, EmG*, u8*, u8*) asm("megabirth_update");
+// Sets up a "megabirth" particle emitter: allocates its work, normalises its direction
+// and builds its matrices if it can emit.
 void func_00204dd8(u8* base, PppMbMtxDef* d, CtxG* c) asm("func_00204dd8");
 void func_00204dd8(u8* base, PppMbMtxDef* d, CtxG* c) {
     EmG* e = (EmG*)(base + c->off[2] + 160);

@@ -579,6 +579,9 @@ s32 kn__ModelMulti__getGroupNumOffset(Mdl11ca20*, u32) asm("kn__ModelMulti__getG
 Res11ca20* kn__VU1Draw__draw(Self11ca20*, s32, Mdl11ca20*, s32*, s32) asm("kn__VU1Draw__draw");
 Xf11ca20* f11ca20_get(s32) asm("kn__getCamera");
 void f11ca20_submit(Xf11ca20*) asm("func_001070e8");
+// Draws a model object with world matrix `w` and local matrix `l`: picks the model (and
+// group offset) from the multi model, multiplies the matrices and sends it to the VU1
+// draw. `idx` picks the model; returns the draw result.
 /*TARGET 0011ca20*/
 Res11ca20* kn__ModelObj__draw(Self11ca20* s, const M11ca20* w, const M11ca20* l, s32 arg, u32 idx) asm("kn__ModelObj__draw");
 Res11ca20* kn__ModelObj__draw(Self11ca20* s, const M11ca20* w, const M11ca20* l, s32 arg, u32 idx)

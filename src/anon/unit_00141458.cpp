@@ -392,6 +392,8 @@ struct FRes {
 };
 void dk__OctCollFile__createPolygon(FColl*, FTri*, FPoly*) asm("dk__OctCollFile__createPolygon");
 s32 plane_side_test(FV*, FV*, FV*) asm("plane_side_test");
+// Tests map collision polygon `idx` against point `p`: builds the polygon and checks
+// which side of its plane the point is, writing the result to `r`.
 void dk_octcollfile_test_polygon(FColl* c, u16 idx, FRes* r, FV* p) asm("dk_octcollfile_test_polygon");
 void dk_octcollfile_test_polygon(FColl* c, u16 idx, FRes* r, FV* p) {
     if (idx == 0xffff) {

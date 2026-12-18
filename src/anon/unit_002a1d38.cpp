@@ -180,6 +180,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void func_00106420(void*) asm("func_00106420");
 void dk__Sprite__dtor_2(void*) asm("dk__Sprite__dtor_2");
 void func_00239870(void*) asm("func_00239870");
+// Leaves the Journal Treasures page: destroys its sprites and 2D objects.
 /*TARGET 002a2010*/
 void Tz__JmTreasure__Exit(void) asm("Tz__JmTreasure__Exit");
 void Tz__JmTreasure__Exit(void) {
@@ -347,6 +348,8 @@ s32 Tz__JmTreasure__isExistList(void) asm("Tz__JmTreasure__isExistList");
 void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
 void jmtreasure_leave_cursor(void) asm("jmtreasure_leave_cursor");
 void Tz__JmTreasure__MoveCurcor(Pad2a23a0*) asm("Tz__JmTreasure__MoveCurcor");
+// Control loop of the Journal Treasures page: reads input, moves through the treasure
+// list, switches world or page and returns to the parent on cancel.
 /*TARGET 002a23a0*/
 void Tz__JmTreasure__Control(void) asm("Tz__JmTreasure__Control");
 void Tz__JmTreasure__Control(void) {
@@ -589,6 +592,9 @@ u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmTreasure__SortList(void) asm("Tz__JmTreasure__SortList");
 s32 Tz__JmNewInfo__isTreasureNew(s32) asm("Tz__JmNewInfo__isTreasureNew");
 s32 Tz__JmNewInfo__isTreasureHist(s32) asm("Tz__JmNewInfo__isTreasureHist");
+// Builds the treasure chest list of the Journal Treasures page: walks the treasure
+// table, keeps the opened ones, maps them to Journal worlds, sorts them and sets the new
+// marks.
 /*TARGET 002a2a80*/
 void Tz__JmTreasure__GetTreasureList(void) asm("Tz__JmTreasure__GetTreasureList");
 void Tz__JmTreasure__GetTreasureList(void) {
@@ -714,6 +720,9 @@ u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmTreasure__SortList(void) asm("Tz__JmTreasure__SortList");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 s32 Tz__JmNewInfo__isPuzzleInfoHist(s32) asm("Tz__JmNewInfo__isPuzzleInfoHist");
+// Builds the puzzle piece list of the Journal Treasures page: walks the jigsaw table,
+// keeps the pieces found, maps them to Journal worlds, sorts them and sets the new
+// marks.
 /*TARGET 002a2de8*/
 void Tz__JmTreasure__GetPieceList(void) asm("Tz__JmTreasure__GetPieceList");
 void Tz__JmTreasure__GetPieceList(void) {
@@ -772,6 +781,7 @@ extern MgrP2a2ff8 jm_treasure_work asm("jm_treasure_work");
 s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 s32 Tz__JmTreasure__isNoneTreasureWorld(s32 i) asm("Tz__JmTreasure__isNoneTreasureWorld");
 s32 func_002954e0(s32 i) asm("func_002954e0");
+// Sorts the Journal treasure list by world, skipping worlds without treasures.
 /*TARGET 002a2ff8*/
 void Tz__JmTreasure__SortList(void) asm("Tz__JmTreasure__SortList");
 void Tz__JmTreasure__SortList(void)

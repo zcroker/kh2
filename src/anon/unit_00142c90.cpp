@@ -89,6 +89,9 @@ void dk__POLYGONSE__init(void) asm("dk__POLYGONSE__init");
 void pointlight_init(s32, u64, s32) asm("pointlight_init");
 void dk__MapColor__init(void) asm("dk__MapColor__init");
 void dk__MapColor__setup(s32) asm("dk__MapColor__setup");
+// Creates the room octree: sets up wall clipping, then reads the octree, map model and
+// texture blocks from the map file and builds the draw file and model object for them in
+// heap `heap`.
 void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) asm("dk__Octree__create");
 void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     D_0034881c = flag;
@@ -641,6 +644,9 @@ void dk__OctCollFile__createPolygon(MgrQ*, EntQ*, V4q*) asm("dk__OctCollFile__cr
 static inline void negq(V4q* d, const V4q* s) {
     asm volatile("lqc2 $vf4, 0(%1)\n\tvsub.xyz $vf5, $vf0, $vf4\n\tsqc2 $vf5, 0(%0)" : : "r"(d), "r"(s) : "memory");
 }
+// Gets the polygon an object stands on: selects the floor polygons below it in the
+// octree collision file and fills `out` with the ground height, normal, attribute and
+// light colour.
 void dk__Octree__getOnPolygonInfo(ObjQ* o, OutQ* out) asm("dk__Octree__getOnPolygonInfo");
 void dk__Octree__getOnPolygonInfo(ObjQ* o, OutQ* out) {
     out->f40 = 0;

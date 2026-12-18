@@ -32,6 +32,8 @@ void* func_002891b8(s32, s32);
 void func_0028dcc0(void*, void*);
 void Tz__CmConfig__UpdateActive(void);
 static inline s16 getN(s32 r) { return D_00373f10[r].n; }
+// Refreshes the camp menu Config list: for each option sets its text and current value
+// and marks the selected one.
 void Tz__CmConfig__UpdateList(void) {
     s32 j, k;
     W1610Bs* b;

@@ -106,6 +106,8 @@ struct O {
 static inline bool IN(O* o){ return (o->p12->flags & 2)||(o->i352 & 0x40); }
 static inline bool PRED(O* o){ return YS__OBJ__is_jump(o) || IN(o); }
 static inline bool NP(O* o){ return !PRED(o); }
+// Builds an object's world matrix: from position, rotation and scale, adds the motion
+// root move, checks the ground hit, updates the collision and then the draw matrix.
 void func_00193608(O* o) asm("YS__OBJ__make_matrix");
 void func_00193608(O* o)
 {

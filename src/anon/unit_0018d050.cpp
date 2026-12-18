@@ -39,6 +39,8 @@ s32 YS__LIMIT__GetPax(void) asm("YS__LIMIT__GetPax");
 typedef YsAttack W296Obj;
 struct W296List { W296Obj* head; W296Obj* tail; };
 extern W296List D_list asm("ys_attack_list");
+// Constructor of an attack object (a hit box): gives it a new attack id, builds the hit
+// check, sets its team and the Limit PAX effect.
 void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) asm("YS__ATTACK__ctor_base");
 void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v;
@@ -98,6 +100,8 @@ s32 YS__LIMIT__GetPax(void) asm("YS__LIMIT__GetPax");
 typedef YsAttack W296Obj;
 struct W296List { W296Obj* head; W296Obj* tail; };
 extern W296List D_list asm("ys_attack_list");
+// Second constructor copy of an attack object; does the same as YS__ATTACK__ctor_base
+// (gcc emits one per constructor kind).
 void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) asm("YS__ATTACK__ATTACK_2");
 void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     s32 v;
@@ -797,6 +801,8 @@ W2049Q* func_001dc648(s32) asm("func_001dc648");
 void YS__MATH__VectorToAngle(W2049Q*, W2049Hit*) asm("YS__MATH__VectorToAngle");
 void YS__HITMARK__Add(s32) asm("YS__HITMARK__Add");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
+// Places the hit mark (hit spark effect) for a hit: works out its position and angle and
+// starts the PAX and hit effect for the hit kind.
 void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src, u64 mask) asm("YS__ATTACK_WORK__hitmark");
 void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src, u64 mask)
 {

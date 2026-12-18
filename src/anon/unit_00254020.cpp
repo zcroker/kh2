@@ -149,6 +149,9 @@ extern u8 D_0035f057 asm("D_0035f057");
 extern u8 D_0035f05b asm("D_0035f05b");
 extern u8 D_0035f05c asm("D_0035f05c");
 
+// Opens the camp (pause) menu top page: frees and reloads the menu data, resets the page
+// state, sets the cursor priority and creates the party info, item and new-flag work
+// objects.
 /*TARGET 00253ba8*/
 void func_00253ba8(void) asm("func_00253ba8");
 void func_00253ba8(void) {
@@ -790,6 +793,8 @@ void store_byte_2912(List254* l, s32 i, s32 k) asm("store_byte_2912");
 void Tz__MenuObj__SetColor(List254* l, s32 i, s32 a, s32 b, s32 c, s32 d) asm("Tz__MenuObj__SetColor");
 void func_0023e9c8(List254* l, s32 i, u8* p) asm("func_0023e9c8");
 void Tz__MenuObj__SetDelaySprite(List254* l, s32 i, u8* p) asm("Tz__MenuObj__SetDelaySprite");
+// Creates or updates the party member models shown on the camp menu top page, using the
+// party info entries.
 /*TARGET 00254ab8*/
 void Tz__CmTop__SetupPartyObj(void) asm("Tz__CmTop__SetupPartyObj");
 void Tz__CmTop__SetupPartyObj(void) {
@@ -1051,6 +1056,9 @@ void Tz__SimpleStat__Create(s32, s32, s32) asm("Tz__SimpleStat__Create");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void cmtutorial_start(s32, s32) asm("cmtutorial_start");
+// Sets up the camp menu top page: starts the party member load thread and fills the main
+// command list (Items, Abilities, Customize, Party, Status, Journal, Config) with the
+// enabled entries and new marks.
 /*TARGET 002551b8*/
 void Tz__CmTop__SetupTop(void) asm("Tz__CmTop__SetupTop");
 void Tz__CmTop__SetupTop(void)

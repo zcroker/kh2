@@ -511,6 +511,8 @@ void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u16 D_0035f098[2][4] asm("D_0035f098");
 extern u16 D_0035f0a8[] asm("D_0035f0a8");
+// Creates a yes/no style confirm selector: sets its items from `src`, alignment and
+// offsets, the current entry and the entry count.
 /*TARGET 00259108*/
 void Tz__CmComm__CreateConfirmSelector(s32 o, s32 id, s32 a2, s32 a3, s32 a4, s32 two, u16* src) asm("Tz__CmComm__CreateConfirmSelector");
 void Tz__CmComm__CreateConfirmSelector(s32 o, s32 id, s32 a2, s32 a3, s32 a4, s32 two, u16* src) {
@@ -1075,6 +1077,8 @@ void cmsave_setup_confirm(void) asm("cmsave_setup_confirm");
 void Tz__CmSLBase__SetupSlot(void) asm("Tz__CmSLBase__SetupSlot");
 static inline void* Alloc259(u32 size) { return menu_allocator->vt->alloc(menu_allocator, size, __builtin_return_address(0)); }
 enum E259 { E0, E1, E2 };
+// Sets up the Save menu: allocates its layouts and the frozen screen image, creates the
+// image cache, select history and help window.
 /*TARGET 00259998*/
 void Tz__CmSave__Setup(void) asm("Tz__CmSave__Setup");
 void Tz__CmSave__Setup(void)
@@ -1274,6 +1278,8 @@ void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_0025ca78() asm("func_0025ca78");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Control loop of the Save menu top: picks the slot list or the confirm step, or leaves
+// the menu.
 /*TARGET 00259fb8*/
 void Tz__CmSave__CtrlTop() asm("Tz__CmSave__CtrlTop");
 void Tz__CmSave__CtrlTop() {
@@ -1385,6 +1391,8 @@ void func_0028aa40(s32) asm("func_0028aa40");
 void func_00287c00(s32) asm("func_00287c00");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Control loop of the save slot list: moves the cursor between slots, checks the memory
+// card and goes to the "save over this file?" check or back.
 /*TARGET 0025a200*/
 void Tz__CmSave__CtrlSlot() asm("Tz__CmSave__CtrlSlot");
 void Tz__CmSave__CtrlSlot() {
@@ -2429,6 +2437,8 @@ void Tz__CmSLBase__SetWarningMess(s32, s32) asm("Tz__CmSLBase__SetWarningMess");
 void Tz__CmSLBase__SetupWarningConfirm(s32) asm("Tz__CmSLBase__SetupWarningConfirm");
 void Tz__MCard__GetDirInfo(s32) asm("Tz__MCard__GetDirInfo");
 void func_00234570(s32, s32) asm("func_00234570");
+// Save menu step that checks there is space for the save data on the memory card,
+// showing a warning if the card is full or missing.
 /*TARGET 0025bbe0*/
 void Tz__CmSave__CtrlChkDataSize(void) asm("Tz__CmSave__CtrlChkDataSize");
 void Tz__CmSave__CtrlChkDataSize(void) {

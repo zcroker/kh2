@@ -261,6 +261,8 @@ u8* func_001063c0(u32, u32) asm("func_001063c0");
 void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
 void func_002361a0(void*) asm("func_002361a0");
+// Initialises the battle command menu entry objects: allocates their work and creates
+// the task.
 void dk__COMMAND_ONE__init(void) asm("dk__COMMAND_ONE__init");
 void dk__COMMAND_ONE__init(void) {
     u32 h = func_001050c8();
@@ -995,6 +997,8 @@ static inline __attribute__((always_inline)) void W1639_SetShow(W1639Sprite* p, 
         if (p->on190) dk_sprite_set_parent(p, 0);
     }
 }
+// Draws the icon of the current entry in the battle command menu: opens or hides it and
+// sets what is shown from `info` and `show`.
 void dk__COMMAND_DRAW__drawCurrentIcon(W1639Cmd* self, s32* sel, s32 a2, s32 idx, u8 t0, s32 t1, u8* info, s32 show) asm("dk__COMMAND_DRAW__drawCurrentIcon");
 void dk__COMMAND_DRAW__drawCurrentIcon(W1639Cmd* self, s32* sel, s32 a2, s32 idx, u8 t0, s32 t1, u8* info, s32 show)
 {
@@ -1140,6 +1144,8 @@ W1639Sprite* dk__COMMAND_DRAW__open(f32, W1639Cmd*, s32, s32, void*, u8, s32, s3
 void dk__COMMAND_DRAW__drawCurrent(W1639Cmd*, W1639Menu*, s32, s32, u8, s32, s32, s32, W1639Entry*) asm("dk__COMMAND_DRAW__drawCurrent");
 s32 is_zero_arg(W1639Cmd*, s32) asm("is_zero_arg");
 void dk__COMMAND_DRAW__recom(W1639Cmd*, s32) asm("dk__COMMAND_DRAW__recom");
+// Draws one page of the battle command menu: opens the title, reads each command element
+// and its message (or override), opens the entries and draws the current cursor.
 void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s32 col, u8 force) asm("dk__COMMAND_DRAW__drawCommandPage");
 void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s32 col, u8 force)
 {
@@ -1585,6 +1591,9 @@ static inline __attribute__((always_inline)) W1640Spr* W1640_Alloc(void)
     o->nFree--;
     return (W1640Spr*)((u8*)o + o->freeIdx[o->nFree] * 0x198);
 }
+// Rebuilds the battle command menu entries: for each command reads its element and
+// message, creates or updates the sprite and sets colours, flash and the open state. `n`
+// is probably the entry count or the selected index.
 void dk__COMMAND_DRAW__recom(W1640Cmd* self, s32 n) asm("dk__COMMAND_DRAW__recom");
 void dk__COMMAND_DRAW__recom(W1640Cmd* self, s32 n)
 {

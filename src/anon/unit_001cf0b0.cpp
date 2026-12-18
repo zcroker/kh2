@@ -110,6 +110,8 @@ static inline __attribute__((always_inline)) s32 motIdB(Mot* m) { if (m->id == 1
 V YS__OBJ__get_dir(Self*) asm("YS__OBJ__get_dir");
 V YS__MATH__VectorRotY(const V&, f32) asm("YS__MATH__VectorRotY");
 f32 YS__DAMAGE__get_hitback(Tgt*) asm("YS__DAMAGE__get_hitback");
+// Damage reaction of a temporary player (such as Mickey): turns him from the attack
+// direction and starts the hit-back motion.
 void YS__TRPLAYER__ExecDamageReaction(Self* self, Tgt* t) asm("YS__TRPLAYER__ExecDamageReaction");
 void YS__TRPLAYER__ExecDamageReaction(Self* self, Tgt* t)
 {
@@ -1139,6 +1141,8 @@ void func_0017f5e0(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPN
 extern u8 D_001d0cb8[] asm("func_001d0cb8");
 
 static inline bool chk1d0a88(s32 v, s32 lo, s32 hi) { return v != lo && v < hi; }
+// Mickey (temporary player) leaving step: plays his motion and effect and makes him fly
+// off.
 void func_001d0a88(Obj1d0a88* o) asm("func_001d0a88");
 void func_001d0a88(Obj1d0a88* o)
 {

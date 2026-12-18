@@ -927,6 +927,9 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
     m->task->finalizer_p = (void*)func_001af3e0;
 }
 
+// Constructor of the game over object: clears its work, checks for the Mickey rescue,
+// sets up the sequence, plays the game over music and creates its event. `mode` probably
+// picks the kind of game over.
 void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) asm("YS__GAMEOVER__GAMEOVER");
 void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
     m->mode = mode;
@@ -1219,6 +1222,9 @@ void Tz__CampMenu__StartSelector(s32, void*) asm("Tz__CampMenu__StartSelector");
 void func_001af778(W2024d_St*) asm("func_001af778");
 void dk__BGM__Continue(void) asm("dk__BGM__Continue");
 void YS__MICKEY__Start(void) asm("YS__MICKEY__Start");
+// Per-frame game over sequence: keeps the player on the ground, checks for revival
+// (Mickey rescue or a reraise), clears prizes, waits for loads and steps through its
+// states. Returns nonzero while running.
 s32 YS__GAMEOVER__exec(W2024d_St* self) asm("YS__GAMEOVER__exec");
 s32 YS__GAMEOVER__exec(W2024d_St* self) {
     switch (self->step) {

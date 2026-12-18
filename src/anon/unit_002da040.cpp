@@ -1874,6 +1874,8 @@ void Ti__Tim2__init(void*, s32) asm("Ti__Tim2__init");
 extern u8 D_00362990[] asm("D_00362990");
 extern u8 ti_mg_jump_vtable[] asm("ti_mg_jump_vtable");
 extern char D_00375d48[] asm("D_00375d48");
+// Second constructor copy of the Pooh jump minigame; does the same as Ti__MGJump__MGJump
+// (gcc emits one per constructor kind).
 /*TARGET 002dc2b8*/
 void Ti__MGJump__MGJump_2(W2040Obj* self, s32 x, s32 y) asm("Ti__MGJump__MGJump_2");
 void Ti__MGJump__MGJump_2(W2040Obj* self, s32 x, s32 y) {
@@ -1945,6 +1947,9 @@ void Ti__Tim2__init(void*, s32) asm("Ti__Tim2__init");
 extern u8 D_00362990[] asm("D_00362990");
 extern u8 ti_mg_jump_vtable[] asm("ti_mg_jump_vtable");
 extern char D_00375d48[] asm("D_00375d48");
+// Constructor of the Pooh jump minigame (Ti::MGJump): builds the minigame base, cord and
+// image objects, loads the data and resets the game. `x`/`y` are probably the world and
+// game ids.
 /*TARGET 002dc4e0*/
 void Ti__MGJump__MGJump(W2040Obj* self, s32 x, s32 y) asm("Ti__MGJump__MGJump");
 void Ti__MGJump__MGJump(W2040Obj* self, s32 x, s32 y) {
@@ -2350,6 +2355,8 @@ void Ti__MGObj__reset_all_members(s32) asm("Ti__MGObj__reset_all_members");
 void Ti__MGObj__exec_appear(void) asm("Ti__MGObj__exec_appear");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 #define HH_w1983(o) ((H_w1983*)(o))
+// Per-frame step before the Pooh jump minigame runs: walks the unit sequence (loops and
+// returns), resets objects and makes the next ones appear.
 /*TARGET 002dcc90*/
 void Ti__MGJump__pre_exec(int arg) asm("_Z20Ti__MGJump__pre_execi");
 void Ti__MGJump__pre_exec(int arg)

@@ -135,6 +135,8 @@ s32 func_0023f0c0_3e58(u8*) asm("func_0023f0c0");
 s32 func_002c3240(u8*, s32) asm("func_002c3240");
 void dk__WM_LANDING__selectList(u8*) asm("dk__WM_LANDING__selectList");
 void dk__WM_LANDING__select(u8*) asm("dk__WM_LANDING__select");
+// Per-frame update of the world map landing screen: clears the image cache, updates the
+// list, cursor and landing info, and handles the pad.
 void dk__WM_LANDING__update(u8* p) asm("dk__WM_LANDING__update");
 void dk__WM_LANDING__update(u8* p)
 {

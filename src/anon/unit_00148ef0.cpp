@@ -165,6 +165,8 @@ void dk__OctDrawFile__sethitTableAddress(W1654Mgr*, s16*);
 void dk__OctDrawFile__selectShadowGroup(W1654Mgr*, s32, W1654Box*, s32*, u8, W1654Ob**);
 void kn__ModelObj__drawShadow(s32, W1654Gs*, s16*, W1654Ob**, s32);
 
+// Draws the room's shadow models: merges their boxes, runs occlusion culling, picks the
+// shadow group and draws each model in `list` (`n` entries).
 void dk__OctDrawFile__drawShadowModel(W1654Mgr* m, W1654Ob** list, s32 n)
 {
     W1654Gs g;

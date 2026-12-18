@@ -149,6 +149,8 @@ void func_0023f618(u8*, u32) asm("func_0023f618");
 void func_00139638_4e98(u8*) asm("func_00139638");
 void func_001391c8_4e98(u8*, s32, s32) asm("func_001391c8");
 void func_0023f848(La98*) asm("func_0023f848");
+// Creates the world map landing list screen (the list of places to land in a world):
+// builds the landing list, layouts and image cache.
 void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg) asm("dk__WM_LANDING__create");
 void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
 {

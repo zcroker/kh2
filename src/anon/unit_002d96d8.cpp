@@ -175,6 +175,8 @@ W2d9810Vec* o2d9810_0016c028(O2d9810*) asm("YS__OBJ__get_pos");
 void o2d9810_0011b6a8(W2d9810Mtx*) asm("fmatrix_set_identity");
 W2d9810Vec* o2d9810_get_xyzrot(O2d9810*) asm("_ZN2YS3OBJ10get_xyzrotEv");
 void o2d9810_rotateXYZ(W2d9810Mtx*, W2d9810Vec*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
+// Pre-step of the Hachimitsu minigame player each frame: combines Pooh with the player,
+// checks the attach state and whether the gopher is ready.
 /*TARGET 002d9810*/
 void Ti__MGHachimitsuPlayer___OVR_pre_exec(O2d9810* o) asm("Ti__MGHachimitsuPlayer___OVR_pre_exec");
 void Ti__MGHachimitsuPlayer___OVR_pre_exec(O2d9810* o)

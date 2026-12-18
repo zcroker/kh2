@@ -665,6 +665,7 @@ void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void dk__Sprite__dtor_2(u8*) asm("dk__Sprite__dtor_2");
 void func_00239870(u8*) asm("func_00239870");
 void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
+// Leaves the Journal Characters page: destroys its sprites and 2D objects.
 /*TARGET 0029a8e0*/
 void Tz__JmDic__Exit(void) asm("Tz__JmDic__Exit");
 void Tz__JmDic__Exit(void) {

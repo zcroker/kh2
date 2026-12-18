@@ -742,6 +742,9 @@ void W1618_set_dir(W1618Obj*, const W1618V&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVec
 void W1618_set_pos(W1618Obj*, const W1618V&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W1618_change_action(W1618Obj*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 inline W1618Box::W1618Box() { W1618Box_init(this); }
+// Checks whether an object can grab a ledge (hang): looks for a ledge point in front of
+// it in the octree, checks the step height and, if found, sets its position, direction
+// and the hang action. Returns true if it starts hanging.
 bool YS__ACTION_HANG__Check(W1618Obj* o) asm("YS__ACTION_HANG__Check");
 bool YS__ACTION_HANG__Check(W1618Obj* o) {
     W1618V pos;

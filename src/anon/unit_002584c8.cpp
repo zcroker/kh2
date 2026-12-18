@@ -239,6 +239,9 @@ s32 func_0025f568() asm("func_0025f568");
 void func_00258b28(s32) asm("func_00258b28");
 void pause_leave_bg() asm("pause_leave_bg");
 
+// Handles a pause key press: unless the world map is up or a load is busy, opens the
+// camp menu or the world map menu and sets its exit callback. `key` is the pressed
+// button.
 /*TARGET 002586e0*/
 void func_002586e0(u32 key) asm("func_002586e0");
 void func_002586e0(u32 key) {

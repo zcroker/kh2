@@ -272,6 +272,9 @@ f32 W1696_getFov(void) asm("_ZN2dk9ObjCamera6getFovEv");
 W1696Player* W1696_GetPlayer(void) asm("_ZN2YS3OBJ9GetPlayerEv");
 f32 W1696_getRoll(void* cam) asm("_ZNK2kn6Camera7getRollEv");
 f32 W1696_getFOV(const W1696Proj* p, s32 worh) asm("_ZNK2kn10Projection6getFOVENS0_4WorHE");
+// Starts the object camera at the start of an event (cutscene) at `frame`: works out the
+// default view, field of view and roll from the camera and player, so the event camera
+// starts from the game view.
 /*TARGET 002319c0*/
 void sa__EVENT__set_objcamera_event_in(s32 frame) asm("sa__EVENT__set_objcamera_event_in");
 void sa__EVENT__set_objcamera_event_in(s32 frame) {
@@ -687,6 +690,9 @@ typedef struct Hdr_w { s32 a; s16 n; s16 b; Ent_w e[1]; } Hdr_w;
 extern Hdr_w* D_0035de4c asm("D_0035de4c");
 extern s32 sa_event_frame asm("sa_event_frame");
 extern s32 D_0035de2c asm("D_0035de2c");
+// Per-frame audio control for an event (cutscene): plays the voice clips due at the
+// current frame (skipping in jump mode), updates the streams and frees finished read
+// buffers.
 /*TARGET 00232738*/
 void sa__EVENT__audio_ctrl(void) asm("sa__EVENT__audio_ctrl");
 void sa__EVENT__audio_ctrl(void)

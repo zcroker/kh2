@@ -142,6 +142,8 @@ static inline void Add(Vec* d, const Vec* a) {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
         : : "r"(d), "r"(a) : "memory");
 }
+// Per-frame step of a track attack: follows its object, updates its collision, adds it
+// to the attack manager and checks for hitting the map.
 void func_001a40d0(Atk* self, void* mgr) asm("func_001a40d0");
 void func_001a40d0(Atk* self, void* mgr) {
     Vec p;
@@ -361,6 +363,8 @@ static inline void w1686_add(W1686Vec* d, const W1686Vec* a) {
         : : "r"(d), "r"(a) : "memory");
 }
 static inline f32 w1686_min(f32 a, f32 b) { return a < b ? a : b; }
+// Builds the work data for a magic attack: sets its start position and direction (line
+// or track kinds), its speed and adds it to the attack work manager.
 void YS__ATTACK_MAGIC__make_work(W1686Magic* self, void* mgr) asm("YS__ATTACK_MAGIC__make_work");
 void YS__ATTACK_MAGIC__make_work(W1686Magic* self, void* mgr) {
     W1686Vec pos;

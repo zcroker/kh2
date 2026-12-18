@@ -543,6 +543,8 @@ extern u8* cm_ability_work asm("cm_ability_work");
 extern u32 D_00373de8 asm("D_00373de8");
 extern s32 D_00373df4 asm("D_00373df4");
 extern s32 D_00373df8 asm("D_00373df8");
+// Updates the ability point (AP) gauge on the camp menu Abilities page for the selected
+// member: works out used and max AP and formats the numbers.
 /*TARGET 0027b248*/
 void Tz__CmAbility__UpdateGauge(s32 arg0) asm("Tz__CmAbility__UpdateGauge");
 void Tz__CmAbility__UpdateGauge(s32 arg0) {
@@ -864,6 +866,8 @@ extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 struct Ent { u16 id; s8 on; u8 p0; s8 col; u8 p1; s8 kind; u8 p2; };
 struct Tbl { u8 pad[12]; Ent e[1]; };
 extern Tbl* cm_ability_work asm("cm_ability_work");
+// Draws one row of the camp menu Abilities list: its name text at the row position,
+// offset by the list scroll and the select position.
 void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o) asm("func_0027b960");
 void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
 {

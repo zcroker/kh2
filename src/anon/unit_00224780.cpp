@@ -1584,6 +1584,8 @@ void sa__EVENT__effect_read_set(void*, s32) asm("sa__EVENT__effect_read_set");
 void sa__EVENT__chara_read_set(void*, s32, s32) asm("sa__EVENT__chara_read_set");
 void sa__EVENT__audio_read_set(void*, s32) asm("sa__EVENT__audio_read_set");
 void sa__EVENT__motion_read_set(void*, s32, s32, s32, s32) asm("sa__EVENT__motion_read_set");
+// Per-frame read control for event (cutscene) files: sets up reads of motion, audio,
+// character, effect and layout data and then the next map file.
 /*TARGET 00226090*/
 void sa__EVENT__read_ctrl(void) asm("sa__EVENT__read_ctrl");
 void sa__EVENT__read_ctrl(void) {
@@ -3080,6 +3082,8 @@ void func_0022ba08(C227e30*, void*) asm("func_0022ba08");
 void sa__EVENT__set_bin_seq_cameraCollision(C227e30*, void*) asm("sa__EVENT__set_bin_seq_cameraCollision");
 void sa__EVENT__set_bin_seq_start_camera(C227e30*, void*) asm("sa__EVENT__set_bin_seq_start_camera");
 void sa__EVENT__set_bin_light(C227e30*) asm("sa__EVENT__set_bin_light");
+// Event (cutscene) file thread: runs the read control, sets up the musical 2D parts and
+// characters, then starts the event system and registers it.
 /*TARGET 00227e30*/
 void sa__EVENT__event_file(void* th) asm("sa__EVENT__event_file");
 void sa__EVENT__event_file(void* th) {

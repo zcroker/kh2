@@ -144,6 +144,8 @@ void* f119830_cam(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, V119830*) asm("kn__Camera__getPosition");
 f32 kn__Friend__getFRand(void) asm("kn__Friend__getFRand");
 void kn__Friend__strike_2(Model119830*, V119830*, Handle119830*, s32, s32, s32) asm("kn__Friend__strike_2");
+// Stitch's shot effect: starts the effect of kind `kind`, picks a target, aims from the
+// camera with some random spread and does the strike.
 /*TARGET 00119830*/
 void kn__Stitch__shotEffect(Who119830* w, s32 kind) asm("kn__Stitch__shotEffect");
 void kn__Stitch__shotEffect(Who119830* w, s32 kind)

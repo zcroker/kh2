@@ -95,6 +95,8 @@ void select_clear_items(u32) asm("select_clear_items");
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 // sync_global_index_if_changed
 void func_0026cb90(void) asm("func_0026cb90");
+// Control loop of the camp menu Party page: moves through the members, swaps them in or
+// out of the party and leaves the page on cancel.
 /*TARGET 0026c470*/
 void Tz__CmParty__Ctrl(void) asm("Tz__CmParty__Ctrl");
 void Tz__CmParty__Ctrl(void)
@@ -471,6 +473,8 @@ s32 YS__MEMBER__is_fix(s32, s32) asm("YS__MEMBER__is_fix");
 s32 func_001a8c10(s32, s32) asm("func_001a8c10");
 s32 YS__SUMMON_TABLE__has_any(void) asm("YS__SUMMON_TABLE__has_any");
 static inline void setState26c(Item26c* p) { p->state = 2; }
+// Sets up the "change party members?" check window on the camp menu Party page, with the
+// names of the members going in and out.
 /*TARGET 0026ceb0*/
 void cmparty_setup_member_change_confirm(void) asm("cmparty_setup_member_change_confirm");
 void cmparty_setup_member_change_confirm(void)
@@ -568,6 +572,8 @@ s32 func_00192b30(char*) asm("func_00192b30");
 void func_002595b8(s32, char*, s32) asm("func_002595b8");
 s32 func_002595e0(void) asm("func_002595e0");
 char* func_001b77a8(u32) asm("func_001b77a8");
+// Builds the names of the party members that go in and out on the camp menu Party page,
+// skipping members that are fixed, and formats them into the message text.
 /*TARGET 0026d208*/
 void Tz__CmParty__MakeInOutMemberName(void) asm("Tz__CmParty__MakeInOutMemberName");
 void Tz__CmParty__MakeInOutMemberName(void) {
@@ -1276,6 +1282,9 @@ extern u32 selector_sel asm("selector_sel");
 extern s16* D_0035f114 asm("D_0035f114");
 extern F11c* selector_data asm("selector_data");
 extern s8 D_0035f120 asm("D_0035f120");
+// Control loop of the selector (the small menu that leads to camp menu pages or quits a
+// mission): reads input, plays the cursor sound and runs the chosen entry. `a0` probably
+// picks the selector mode.
 /*TARGET 0026e638*/
 void Tz__Selector__CtrlSelector(s32 a0) asm("Tz__Selector__CtrlSelector");
 void Tz__Selector__CtrlSelector(s32 a0) {

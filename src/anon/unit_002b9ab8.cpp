@@ -166,6 +166,8 @@ extern u8 D_00374f30[] asm("D_00374f30");
 extern u8 D_00374f40[] asm("D_00374f40");
 extern u8 D_00374f50[] asm("D_00374f50");
 extern u8 D_00374f60[] asm("D_00374f60");
+// Loads the common sound effect bank: allocates a fixed cache buffer, reads the bank
+// file and transfers the effects and wave data to the sound chip.
 /*TARGET 002b9c80*/
 void SOUND__initCommonSe(void) asm("SOUND__initCommonSe");
 void SOUND__initCommonSe(void)

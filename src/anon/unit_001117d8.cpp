@@ -133,6 +133,8 @@ void atexit(void (*)(void)) asm("atexit");
 void func_001135b0(void) asm("func_001135b0");
 V1118a8* f1118a8_attach(Fr1118a8*) asm("YS__OBJ__get_pos");
 f32 obj_update_sprite_floats(Fr1118a8*) asm("obj_update_sprite_floats");
+// Works out the formation positions of the party members around the player from the
+// player's facing direction.
 /*TARGET 001118a8*/
 void kn__Friend__calc_formation(void) asm("kn__Friend__calc_formation");
 void kn__Friend__calc_formation(void)
@@ -344,6 +346,9 @@ extern Tgt friend_leader_target asm("friend_leader_target");
 extern u32 D_003417c4 asm("D_003417c4");
 extern u8 D_003a9250[] asm("D_003a9250");
 extern u8 kn_friend_warp_points[] asm("kn_friend_warp_points");
+// Runs before the party members are updated each frame: stores the party addresses, the
+// camera and projection matrices, records positions in the position buffer and checks
+// which enemies are valid targets.
 /*TARGET 00111f50*/
 void kn__Friend__pre_friend_proc(void) asm("kn__Friend__pre_friend_proc");
 void kn__Friend__pre_friend_proc(void) {

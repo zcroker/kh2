@@ -49,6 +49,8 @@ void obj_copy_48_bytes(B1615*, void*) asm("obj_copy_48_bytes");
 s32 func_00288040(void) asm("func_00288040");
 P1615* get_global_36f7d4(void) asm("get_global_36f7d4");
 u32* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
+// Pad handler of the Journal puzzle game: reads the pad and moves or places the current
+// piece. Returns the action taken.
 /*TARGET 002b0950*/
 s32 Tz__JmPuzzle__CtrlPad(void) asm("Tz__JmPuzzle__CtrlPad");
 s32 Tz__JmPuzzle__CtrlPad(void)
@@ -108,6 +110,8 @@ typedef unsigned int u32;
 typedef signed int s32;
 s32 Tz__JmPuzzle__GameSelCheck(void) asm("Tz__JmPuzzle__GameSelCheck");
 s32 PlaySE_2b0(s32, s32) asm("_ZN2Tz9MenuSound6PlaySEEib");
+// Pad handler of the Journal puzzle select: returns 1 for confirm/cancel style buttons
+// (mask 0xc00f0), otherwise checks if the puzzle can be chosen and plays the menu sound.
 /*TARGET 002b0de0*/
 s32 func_002b0de0(u32 a) asm("func_002b0de0");
 s32 func_002b0de0(u32 a)

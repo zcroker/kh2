@@ -60,6 +60,8 @@ void store_byte_2912(O26c*, s32, s32) asm("store_byte_2912");
 void Tz__MenuObj__SetColor(O26c*, s32, s32, s32, s32, s32) asm("Tz__MenuObj__SetColor");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void Tz__MenuObj__SetDelaySprite(O26c*, s32, void*) asm("Tz__MenuObj__SetDelaySprite");
+// Creates or updates the party member models on the camp menu Party page: sets their
+// sync, projection and adjust positions from the entry table.
 /*TARGET 0026c140*/
 void Tz__CmParty__SetupPartyObj(void) asm("Tz__CmParty__SetupPartyObj");
 void Tz__CmParty__SetupPartyObj(void) {

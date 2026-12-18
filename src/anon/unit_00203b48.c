@@ -329,6 +329,8 @@ struct Pt048 {
     f32 f52, f56, f60, f64, f68, f72, f76, f80, f84, f88; u8 b92, b93, b94, b95;
 };
 struct Cf048 { f32 x, y, z, w, vx, vy, vz, vw; };
+// Moves one "megabirth" particle for a frame: applies velocity, gravity and the emitter
+// params, and fades its colour `col` over its life.
 void megabirth_calc(Em048* e, Pr048* p, Pt048* pt, u8* col, Cf048* cf)
 {
     s32 alpha = col[11];
@@ -402,6 +404,8 @@ extern Bk204bd0* D_01d9e6e4_bd0 asm("ppp_data_header");
 void func_00204850_bd0(Em204bd0*, Pr204bd0*, Pt204bd0*, s32, Cf204bd0*) asm("megabirth_calc");
 void func_00203b48_bd0(s32, Em204bd0*, Pr204bd0*, s32, Pt204bd0*, Cl204bd0*, Cf204bd0*) asm("megabirth_birth");
 
+// Updates a "megabirth" particle emitter for a frame: spawns new particles and moves the
+// live ones. `col` is probably the colour.
 void megabirth_update(s32 owner, Em204bd0* em, Pr204bd0* pr, s32 col)
 {
     s32 born = 0;

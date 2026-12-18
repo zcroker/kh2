@@ -107,6 +107,9 @@ void YS__OBJ__move_at_bg(W1652Obj*, const W1652Vec&, const W1652Vec&, W1652Vec&)
 static inline bool W1652_CtlBusy(W1652Obj* self) { return (self->ctl->flags & 2) || (self->flags160 & 0x40); }
 static inline bool W1652_CanPush(W1652Obj* self) { bool skip = false; if (YS__OBJ__is_jump(self) || W1652_CtlBusy(self)) skip = true; return !skip; }
 
+// Moves an object for one frame: adds the motion movement, hit-back, conveyor belts,
+// vacuum pulls and the movement of what it rides on, unless it is attached to another
+// object.
 void YS__OBJ__move(W1652Obj* self)
 {
     W1652Vec acc;

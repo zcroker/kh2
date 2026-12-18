@@ -269,6 +269,8 @@ s32 func_002943e8(s32) asm("func_002943e8");
 extern List29f* jm_ansem_work asm("jm_ansem_work");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void Tz__JmAnsem__UpdateNewMark(void) asm("Tz__JmAnsem__UpdateNewMark");
+// Turns the page in the Journal Ansem reports by `dir` (forward or back) and updates the
+// new marks.
 /*TARGET 0029fee8*/
 void Tz__JmAnsem__MovePage(s32 dir) asm("Tz__JmAnsem__MovePage");
 void Tz__JmAnsem__MovePage(s32 dir)

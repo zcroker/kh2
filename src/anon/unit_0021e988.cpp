@@ -812,6 +812,8 @@ void sceVu0ScaleVector(V4r*, V4r*, f32) asm("sceVu0ScaleVector");
 void sceVu0MulMatrix(M4r*, void*, M4r*) asm("sceVu0MulMatrix");
 void ke_shp_anim_step(DrawReq*) asm("ke_shp_anim_step");
 void func_0021f060(DrawReq*) asm("func_0021f060");
+// Draws the KeLnsFls effect part (probably a lens flare): builds its matrix from the
+// camera and scale, steps its shape animation and draws it.
 /*TARGET 0021fe40*/
 void KeLnsFls_Draw(DrawArg* a, u32 id) asm("KeLnsFls_Draw");
 void KeLnsFls_Draw(DrawArg* a, u32 id) {

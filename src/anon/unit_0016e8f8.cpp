@@ -808,6 +808,8 @@ void YS__CACHE_BUFF__remove_header(void*, s32) asm("YS__CACHE_BUFF__remove_heade
 void YS__CACHE_BUFF__Link(CHdr*) asm("YS__CACHE_BUFF__Link");
 void func_00170178(void) asm("func_00170178");
 s16 SOUND__setSe(s16, s32, s32, s32, s32, void (*)(void), CObj*) asm("SOUND__setSe");
+// Moves a loaded cache buffer header into place: allocates heap space, relocates its
+// data, sets its sounds and links it into the cache list.
 void YS__CACHE_BUFF__HEADER__transfer(CObj* o) asm("YS__CACHE_BUFF__HEADER__transfer");
 void YS__CACHE_BUFF__HEADER__transfer(CObj* o) {
     CArr* a;

@@ -1126,6 +1126,8 @@ void YS__ABILITY__init(void*, YsSheet*) asm("YS__ABILITY__init");
 void YS__ABILITY__check(void*) asm("YS__ABILITY__check");
 void YS__SHEET__apply_item(YsSheet*, u16) asm("YS__SHEET__apply_item");
 extern W1635Int D_01c6cabc asm("D_01c6cabc");
+// Loads a party member's stats from the saved parameters `d`: level, AP, abilities and
+// the bonus from equipped items.
 void YS__SHEET__load(YsSheet* s, YsPartyParamRaw* d) asm("YS__SHEET__load");
 void YS__SHEET__load(YsSheet* s, YsPartyParamRaw* d) {
     if (d == 0) {
@@ -1663,6 +1665,8 @@ s32 YS__SHEET__adjust_combo_damage(YsSheet*, s32, YsSheet*, W1635AttackData*) as
 s32 count_div4_compare(YsSheet*) asm("count_div4_compare");
 W1635Default* get_global_35c63c(void) asm("get_global_35c63c") __attribute__((pure));
 static inline bool W1635_is6(YsSheetOwner* o) { return o->field_b50 == 6; }
+// Works out the damage of attack `a` on the stats `s`: applies game level (difficulty),
+// lose count, element abilities and combo modifiers. Returns the damage.
 s32 YS__SHEET__calc_damage(YsSheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx) asm("YS__SHEET__calc_damage");
 s32 YS__SHEET__calc_damage(YsSheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx) {
     s32 v = 0;

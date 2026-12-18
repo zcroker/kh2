@@ -28,6 +28,7 @@ void func_00288d80(s32, s32, s32, s32, s32, s32, s16*, s16*);
 void* func_002891b8(s32, s32);
 void* func_0027d488(s32, s32);
 
+// Builds the list of options in the camp menu Config page with their current values.
 void Tz__CmConfig__CreateList(void) {
     s32 i;
     s16 arr[4];

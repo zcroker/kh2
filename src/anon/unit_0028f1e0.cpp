@@ -1255,6 +1255,8 @@ void itemstat_ctor_b(u32 self) {
 
 // 00290b70 (from src/anon/auto80_199_queue.cpp)
 namespace n00290b70 {
+// Destructor of the item stat view (the other gcc copy): destroys its sprites and 2D
+// objects.
 void itemstat_dtor_a(u32 self) asm("itemstat_dtor_a");
 void itemstat_dtor_a(u32 self) {
     u32 itemStatView = self;
@@ -1301,6 +1303,8 @@ void itemstat_dtor_a(u32 self) {
 
 // 00290c30 (from src/anon/auto80_199_queue.cpp)
 namespace n00290c30 {
+// Destructor of the item stat view (one of two gcc copies): destroys its sprites and 2D
+// objects.
 void itemstat_dtor_b(u32 self) asm("itemstat_dtor_b");
 void itemstat_dtor_b(u32 self) {
     u32 itemStatView = self;

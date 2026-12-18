@@ -52,6 +52,7 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 ppp_model_make_packet(Mdl1fd368*, Req1fd368*, s32) asm("ppp_model_make_packet");
+// Draws a particle model (Ts2 kind): stores its matrix and builds the model packet.
 void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c) asm("pppDrawMdlTs2Draw");
 void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
 {
@@ -242,6 +243,7 @@ extern u8 D_01d9e980[] asm("D_01d9e980");
 extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
+// Draws a particle model: multiplies its matrices and builds the model packet.
 void func_001fd948(u8* base, Arg1* a, Arg2* b) asm("func_001fd948");
 void func_001fd948(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
@@ -300,6 +302,7 @@ extern u8 D_01d9e980[] asm("D_01d9e980");
 extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
+// Draws a particle model: multiplies its matrices and builds the model packet.
 void func_001fdb90(u8* base, Arg1* a, Arg2* b) asm("func_001fdb90");
 void func_001fdb90(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
@@ -428,6 +431,8 @@ extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 void sceVu0MulMatrix(M1fded0*, M1fded0*, M1fded0*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(Mdl1fded0*, Req1fded0*, s32) asm("ppp_model_make_packet");
+// Draws a particle model (Ts3 kind): multiplies its matrices and builds the model packet
+// with the chosen texture, mode and flags.
 void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c) asm("pppDrawMdlTs3Draw");
 void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
 {
