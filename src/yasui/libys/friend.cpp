@@ -361,7 +361,7 @@ typedef u32 (*FnAlloc)(u32, u32, u32);
 typedef u32 (*VCall48)(VObj*);
 u32 func_001a8bd0(...) asm("func_001a8bd0");
 u32 get_bits5_at(...) asm("get_bits5_at");
-u32 func_001a8b38(u32) asm("func_001a8b38");
+u32 sysdata_get_u16_entry(u32) asm("sysdata_get_u16_entry");
 u32 func_0017df70(u32 a0) asm("func_0017df70");
 typedef u32 (*Fn001c9110)(u32);
 typedef u32 (*VirtFn)(Obj*, Arg*);
@@ -378,7 +378,7 @@ u32 func_0017df70(u32 index) {
     u32 entry_check = entry_id;
     u32 out = 0;
     if (entry_check != 18) {
-        return func_001a8b38(entry_id);
+        return sysdata_get_u16_entry(entry_id);
     }
 
     return out;

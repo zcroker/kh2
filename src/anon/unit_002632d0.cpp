@@ -307,8 +307,8 @@ s32 is_halfword14_set(u32) asm("is_halfword14_set");
 // Item menu: returns 1 when the item is usable, 0 when func_002635d8 reports a problem (only
 // checked when `a` is 0), and -1 instead of 1 when the item's halfword-14 flag is not set.
 /*TARGET 002637e8*/
-s32 func_002637e8(s32 a) asm("func_002637e8");
-s32 func_002637e8(s32 a) {
+s32 cmitem_check_usable(s32 a) asm("cmitem_check_usable");
+s32 cmitem_check_usable(s32 a) {
     u32 h = func_002570a0(10);
     if (!a) a = func_002635d8(h) == 0;
     else a = 1;
@@ -352,7 +352,7 @@ void cmitem_fix_cursor_after_remove(s32 a0) {
 namespace n002638e0 {
 s32 func_00287bc0(void) asm("func_00287bc0");
 // get_global_36ee90
-s32 func_002637e8(s32) asm("func_002637e8");
+s32 cmitem_check_usable(s32) asm("cmitem_check_usable");
 /*TARGET 002638e0*/
 // 0x0025d620: definition moved into src/anon/unit_002588e8.cpp
 
@@ -364,7 +364,7 @@ s32 Tz__CmItem__SelCheck(s32 a) {
     switch (func_00287bc0()) {
     case 10: r = 1; break;
     case 1: r = 1; break;
-    case 11: if (a >= 0) r = func_002637e8(a) >= 0; break;
+    case 11: if (a >= 0) r = cmitem_check_usable(a) >= 0; break;
     default: r = 1; break;
     }
     return r;

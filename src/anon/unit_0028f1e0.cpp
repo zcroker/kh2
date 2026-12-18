@@ -1246,12 +1246,12 @@ void jm_unload(u8* j) {
 // 00290a90 (from src/anon/auto80_199_queue.cpp)
 namespace n00290a90 {
 u32 memset(...) asm("memset");
-void func_00323e98(u32) asm("func_00323e98");
+void itemstat_ctor_msg_arrays(u32) asm("itemstat_ctor_msg_arrays");
 // Item status widget constructor: base init, clears the layout and ids (to -1), clears
 // 16 bytes and fills 7 bytes with 100.
 void itemstat_ctor_a(u32 self) asm("itemstat_ctor_a");
 void itemstat_ctor_a(u32 self) {
-    func_00323e98(self);
+    itemstat_ctor_msg_arrays(self);
     s32 neg1 = -1;
     ((ItemStatData*)self)->layout = 0;
     ((ItemStatData*)self)->field_2b14 = neg1;
@@ -1275,12 +1275,12 @@ void itemstat_ctor_a(u32 self) {
 // 00290b00 (from src/anon/auto80_199_queue.cpp)
 namespace n00290b00 {
 u32 memset(...) asm("memset");
-void func_00323e98(u32) asm("func_00323e98");
+void itemstat_ctor_msg_arrays(u32) asm("itemstat_ctor_msg_arrays");
 // Second copy of the item stat display constructor: builds the base, clears the layout
 // and ids, clears its 16-byte work and sets its 7 stat percentages to 100.
 void itemstat_ctor_b(u32 self) asm("itemstat_ctor_b");
 void itemstat_ctor_b(u32 self) {
-    func_00323e98(self);
+    itemstat_ctor_msg_arrays(self);
     s32 neg1 = -1;
     ((ItemStatData*)self)->layout = 0;
     ((ItemStatData*)self)->field_2b14 = neg1;

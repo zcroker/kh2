@@ -153,7 +153,7 @@ s32 func_0023aa78(void*) asm("func_0023aa78");
 s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s32 func_0028b040(s32) asm("func_0028b040");
 u32 cmstat_mask_nth_set_bit(s32) asm("cmstat_mask_nth_set_bit");
-void func_00266df8(u32) asm("func_00266df8");
+void cmstat_set_top_row_mask(u32) asm("cmstat_set_top_row_mask");
 void Tz__CmStat__UpdateTopListNum(void) asm("Tz__CmStat__UpdateTopListNum");
 extern s32 D_0035ef6c asm("D_0035ef6c");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
@@ -178,7 +178,7 @@ void Tz__CmStat__UpdateTopList(void) {
         e++;
     }
     u32 t = cmstat_mask_nth_set_bit(func_0028b040(camp_menu_list_sel));
-    func_00266df8(t);
+    cmstat_set_top_row_mask(t);
     switch (t) {
     case 0: case 7: case 8: case 9:
         for (i = 0; i < 2; i++) tbl[i] = &D_00373530[i];
@@ -437,7 +437,7 @@ s32 func_0023aa78(u32) asm("func_0023aa78");
 s32 func_0023aa98(u32) asm("func_0023aa98");
 void func_0028dcc0(u32, u32) asm("func_0028dcc0");
 s32 Tz__CmNewFlg__isStatNew(s32) asm("Tz__CmNewFlg__isStatNew");
-s32 func_002864f8(s32) asm("func_002864f8");
+s32 cmnew_entry_is_seen(s32) asm("cmnew_entry_is_seen");
 enum Slot { SLOT0 };
 struct Item6 { u16 id; u16 pad; s16 c; };
 struct Col4 { u16 a; u16 v; };
@@ -509,7 +509,7 @@ void Tz__CmStat__UpdateHelpList(void) {
                     default: t = 8; break;
                     }
                     if (Tz__CmNewFlg__isStatNew(t)) {
-                        func_00138c10(base + idx * 0x198 + 0x87D0, func_002864f8(t) ? D_003734fc : D_003734f8);
+                        func_00138c10(base + idx * 0x198 + 0x87D0, cmnew_entry_is_seen(t) ? D_003734fc : D_003734f8);
                     }
                 }
                 n++;
@@ -757,7 +757,7 @@ u32 global_ptr_by_flag32() asm("global_ptr_by_flag32");
 s32 find_free_bit_index(s32) asm("find_free_bit_index");
 s32 Tz__CmNewFlg__isStatNew(s32) asm("Tz__CmNewFlg__isStatNew");
 void cmnewflg_set_sram_bit_204(s32) asm("cmnewflg_set_sram_bit_204");
-s32 func_002864f8(s32) asm("func_002864f8");
+s32 cmnew_entry_is_seen(s32) asm("cmnew_entry_is_seen");
 void func_00138c10(u32, s32) asm("func_00138c10");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 D_003734f8 asm("D_003734f8");
@@ -796,7 +796,7 @@ void Tz__CmStat__UpdateNew(void) {
     }
     if (Tz__CmNewFlg__isStatNew(k) == 0) return;
     cmnewflg_set_sram_bit_204(k);
-    if (func_002864f8(k) != 0) k = D_003734fc;
+    if (cmnew_entry_is_seen(k) != 0) k = D_003734fc;
     else k = D_003734f8;
     if (mode == 23 || v == 6) {
         s32 i = func_0028b040(tgt);
@@ -923,8 +923,8 @@ extern InfoP cm_stat_work asm("cm_stat_work");
 // Sets which entries of the camp menu Status top list are shown for page mode `mode`:
 // builds a bit mask of rows, adding rows for owned forms and summons.
 /*TARGET 00266df8*/
-void func_00266df8(u32 mode) asm("func_00266df8");
-void func_00266df8(u32 mode) {
+void cmstat_set_top_row_mask(u32 mode) asm("cmstat_set_top_row_mask");
+void cmstat_set_top_row_mask(u32 mode) {
     s32 i;
     s32 b;
     cm_stat_work.p->mask = 0;

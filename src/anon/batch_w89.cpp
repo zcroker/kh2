@@ -233,7 +233,7 @@ extern void* heco_sel;
 s32 dk_obj2d_is_registered(void*);
 s32 func_0028acc8(void*);
 void func_0028abe0(void*);
-void func_00246f80(void);
+void heco_update_sprites(void);
 u32 func_00287dc0(void);
 void Tz__MenuObj__DestroyObj(u32);
 void heco_leave_new_marks(void);

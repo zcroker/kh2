@@ -369,7 +369,7 @@ s32 YS__UNIT_GROUP__init_appear_sub(W1962Ev*) asm("YS__UNIT_GROUP__init_appear_s
 W1962Chr* GetCharaData_0016e920(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 Ti__MGObj__IsInitAppear(W1962Chr*) asm("Ti__MGObj__IsInitAppear");
 void unit_group_appear_obj(W1962Obj*, W1962Ev*) asm("unit_group_appear_obj");
-void func_0019ab30(W1962Obj*, u16) asm("func_0019ab30");
+void unit_group_bump_counter_if_absent(W1962Obj*, u16) asm("unit_group_bump_counter_if_absent");
 // Starts the appearing of a unit group (the enemies or NPCs of an area): creates the
 // zone and makes each member appear, skipping minigame objects not ready to appear.
 void YS__UNIT_GROUP__init_appear(W1962Obj* o) asm("YS__UNIT_GROUP__init_appear");
@@ -406,7 +406,7 @@ void YS__UNIT_GROUP__init_appear(W1962Obj* o) {
                     case 2:
                         switch (c->kind) {
                         case 4: case 21:
-                            func_0019ab30(o, e->arg);
+                            unit_group_bump_counter_if_absent(o, e->arg);
                             break;
                         case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14:
                         case 15: case 16: case 17: case 18: case 19: case 20: case 22: case 23:
@@ -425,7 +425,7 @@ void YS__UNIT_GROUP__init_appear(W1962Obj* o) {
 namespace n00199f90 {
 char* func_0016e920(u32) asm("func_0016e920");
 u32 YS__UNIT_GROUP__init_appear_sub(char*) asm("YS__UNIT_GROUP__init_appear_sub");
-u32 func_0019ab30(char*, u32) asm("func_0019ab30");
+u32 unit_group_bump_counter_if_absent(char*, u32) asm("unit_group_bump_counter_if_absent");
 void func_00199938(char*, char*) asm("_ZNK2YS13UNIT_DATA_OBJ6appearEPNS_10UNIT_GROUPE");
 // Makes one unit group entry appear: unless the group is off, and if the entry may
 // appear, spawns it; type 4 and 21 entries spawn only if their id is not already
@@ -439,7 +439,7 @@ void unit_group_appear_obj(char* t, char* s) {
         if (YS__UNIT_GROUP__init_appear_sub(s)) {
             switch (((YsObjEntry*)r)->type) {
             case 4: case 21:
-                if (func_0019ab30(t, ((UgDefEntry*)s)->id))
+                if (unit_group_bump_counter_if_absent(t, ((UgDefEntry*)s)->id))
                     func_00199938(s, t);
                 break;
             default:
@@ -847,8 +847,8 @@ s32 idset_group_contains(void*) asm("idset_group_contains");
 extern u8 ys_unit_group_table asm("ys_unit_group_table");
 // Unit group: when the id set does not contain it, bumps the counter; returns 1 if
 // bumped.
-s32 func_0019ab30(s32* p) asm("func_0019ab30");
-s32 func_0019ab30(s32* p) {
+s32 unit_group_bump_counter_if_absent(s32* p) asm("unit_group_bump_counter_if_absent");
+s32 unit_group_bump_counter_if_absent(s32* p) {
     if (!idset_group_contains(&ys_unit_group_table)) {
         s32 v = p[7] + 1;
         p[7] = v;

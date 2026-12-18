@@ -323,8 +323,8 @@ static inline void ctor_323(u8* e) {
 // Constructs the three message sprite arrays of the item status widget (5, 5 and 15
 // entries).
 /*TARGET 00323e98*/
-void func_00323e98(u8* p) asm("func_00323e98");
-void func_00323e98(u8* p) {
+void itemstat_ctor_msg_arrays(u8* p) asm("itemstat_ctor_msg_arrays");
+void itemstat_ctor_msg_arrays(u8* p) {
     {
         u8* e = p + 4;
         s32 i = 4;

@@ -266,7 +266,7 @@ BarEntry* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
 void YS__UNIT__EntryScript(s32) asm("YS__UNIT__EntryScript");
 void YS__AREADATA__SETINDEX__signal_hook(void) asm("YS__AREADATA__SETINDEX__signal_hook");
 s32 func_001a8bd0(s32) asm("func_001a8bd0");
-void func_001a8d40(s32, s32) asm("func_001a8d40");
+void party_slot_get_member_info(s32, s32) asm("party_slot_get_member_info");
 void ys_area_bgm_set(s32*) asm("ys_area_bgm_set");
 void func_001bb288(s32, s32*) asm("func_001bb288");
 s32 strlen(const char*) asm("strlen");
@@ -338,7 +338,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         D_0034ece0 = code->arg[0];
         break;
     case 15:
-        func_001a8d40(func_001a8bd0(-1), code->arg[0]);
+        party_slot_get_member_info(func_001a8bd0(-1), code->arg[0]);
         break;
     case 16:
         ys_area_bgm_set(code->arg);
@@ -420,7 +420,7 @@ typedef char check_T182280_field_34[(offsetof(T182280, field_34) == 0x34) ? 1 : 
 typedef char check_T182280_a[(offsetof(T182280, a) == 0x48) ? 1 : -1];
 T182280* signal_hook_get_or_add(s32, s32) asm("signal_hook_get_or_add");
 void event_slot_set_flag(T182280*, u32, s32) asm("event_slot_set_flag");
-void func_0019ef90_x8227(void*, u8*) asm("func_0019ef90");
+void func_0019ef90_x8227(void*, u8*) asm("script_place_desc_fill");
 void event_slot_set_se(T182280*, s32) asm("event_slot_set_se");
 void event_slot_set_bgm(T182280*, s32) asm("event_slot_set_bgm");
 void event_slot_set_resources(T182280*, s32, u8*) asm("event_slot_set_resources");

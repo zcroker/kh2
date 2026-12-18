@@ -44,7 +44,7 @@ s32 worldpoint_get_state(u8) asm("worldpoint_get_state");
 W1938Info YS__WORLDPOINT__GetArea(u8) asm("YS__WORLDPOINT__GetArea");
 s32 func_0019f880(u8, s32) asm("func_0019f880");
 s32 func_002f18c8(W1938Entry*) asm("func_002f18c8");
-s32 func_001964d8(u8) asm("func_001964d8");
+s32 worldpoint_show_area_message(u8) asm("worldpoint_show_area_message");
 // Builds the list of landing points for the world map: walks the landing table of the
 // given `type` and writes the ids of the reachable points to `out`. Returns the count.
 s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) asm("dk__WM_LANDING_LIST__createLandingList");
@@ -68,7 +68,7 @@ s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) {
                 s->x8 = func_002f18c8(e);
                 if (r == 2) {
                     t[-1].flags |= 1;
-                    s->x4 = func_001964d8(e->id);
+                    s->x4 = worldpoint_show_area_message(e->id);
                 }
                 n++;
             }

@@ -399,7 +399,7 @@ s32 func_002892f8(u32) asm("func_002892f8");
 s32 func_002570a0(s32) asm("func_002570a0");
 u32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-void func_00272758(void) asm("func_00272758");
+void cmcustom_redraw_item_list(void) asm("cmcustom_redraw_item_list");
 void cmcustom_fill_indi_fixed(void) asm("cmcustom_fill_indi_fixed");
 void Tz__CmCustom__UpdateItemList(void) asm("Tz__CmCustom__UpdateItemList");
 void cmcustom_fill_indi_friend3(void) asm("cmcustom_fill_indi_friend3");
@@ -420,7 +420,7 @@ void Tz__CmCustom__UpdateIndiCustomList(void) {
         p += 436;
     }
     switch (Tz__CmCustom__CurPos2CustomType(func_002570a0(26))) {
-    case 0: func_00272758(); break;
+    case 0: cmcustom_redraw_item_list(); break;
     case 1: cmcustom_fill_indi_fixed(); break;
     case 2: Tz__CmCustom__UpdateItemList(); break;
     case 3: cmcustom_fill_indi_friend3(); break;
@@ -448,8 +448,8 @@ s32 Tz__CmTop__GetItemFontColor(s32, s32, s32) asm("Tz__CmTop__GetItemFontColor"
 // Redraws the item list of the camp menu Customize page with each item's name and font
 // colour.
 /*TARGET 00272758*/
-void func_00272758(void) asm("func_00272758");
-void func_00272758(void) {
+void cmcustom_redraw_item_list(void) asm("cmcustom_redraw_item_list");
+void cmcustom_redraw_item_list(void) {
     s32 k = 0;
     Base272* b = func_00257770();
     s32 skip = func_0028b038(camp_menu_list_sel);
@@ -1144,7 +1144,7 @@ s32 kn__FriendSaveRam__item2index(s32) asm("kn__FriendSaveRam__item2index");
 void Tz__CmEquip__SortItem(s32) asm("Tz__CmEquip__SortItem");
 void func_00270c70(s32) asm("func_00270c70");
 void func_002713c8(void) asm("func_002713c8");
-void func_00273a28(void) asm("func_00273a28");
+void cmcustom_clamp_list_cursor(void) asm("cmcustom_clamp_list_cursor");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 cm_top_party_info asm("cm_top_party_info");
 extern T818* cm_custom_work asm("cm_custom_work");
@@ -1193,7 +1193,7 @@ void Tz__CmCustom__ChangeAutoReplenishment(void) {
         s32 old = cm_custom_work->x4;
         func_00270c70(v);
         func_002713c8();
-        if (old != cm_custom_work->x4) func_00273a28();
+        if (old != cm_custom_work->x4) cmcustom_clamp_list_cursor();
     }
 }
 }  // namespace n00273818
@@ -1217,8 +1217,8 @@ void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 // Customize page: clamps the list's cursor and scroll position after the list size
 // changed, then updates the scroll bar and select list.
 /*TARGET 00273a28*/
-void func_00273a28() asm("func_00273a28");
-void func_00273a28() {
+void cmcustom_clamp_list_cursor() asm("cmcustom_clamp_list_cursor");
+void cmcustom_clamp_list_cursor() {
     s32 n = cm_custom_work->n;
     if (func_00257070(25)) n++;
     s32 a = func_002891e8(camp_menu_list_sel);

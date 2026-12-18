@@ -597,7 +597,7 @@ void chgmember_start_load_thread(void) {
 namespace g00293848 {
 u32* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 get_bits5_at(void*, s32) asm("get_bits5_at");
-u32 func_002812c8(s32) asm("func_002812c8");
+u32 party_info_get_entry_id(s32) asm("party_info_get_entry_id");
 void YS__OBJENTRY__ReadRequest(u32, u32, u32) asm("YS__OBJENTRY__ReadRequest");
 void func_00170888(u32) asm("func_00170888");
 // Background task: requests the models of the current party members (four slots, skipping member
@@ -608,7 +608,7 @@ void task(u32 a0) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (get_bits5_at(m, i) != 18) {
-            YS__OBJENTRY__ReadRequest(func_002812c8(i) | 0x20000000, 5100, 30);
+            YS__OBJENTRY__ReadRequest(party_info_get_entry_id(i) | 0x20000000, 5100, 30);
         }
     }
     func_00170888(a0);
@@ -1021,8 +1021,8 @@ s32 Tz__JmInfo__isEnableDiagramChara(R5_w*) asm("Tz__JmInfo__isEnableDiagramChar
 extern u32* D_0035f578 asm("D_0035f578");
 // Fills the bits of the Journal diagram characters that are enabled into `bits`.
 /*TARGET 00294020*/
-void func_00294020(u32* bits) asm("func_00294020");
-void func_00294020(u32* bits)
+void jm_diagram_get_enabled_bits(u32* bits) asm("jm_diagram_get_enabled_bits");
+void jm_diagram_get_enabled_bits(u32* bits)
 {
     if (bits == 0) bits = D_0035f578;
     T_w* t = func_00294000(3);
@@ -2067,8 +2067,8 @@ s32 func_002956c0(s32) asm("func_002956c0");
 // Returns whether Journal entry `a` can be selected: the two page tabs depend on the
 // main frame mode and count, other entries use the entry check.
 /*TARGET 00295710*/
-s32 func_00295710(s32 a) asm("func_00295710");
-s32 func_00295710(s32 a)
+s32 jiminy_entry_is_selectable(s32 a) asm("jiminy_entry_is_selectable");
+s32 jiminy_entry_is_selectable(s32 a)
 {
     s32 r = 0;
     u32 o = func_00287bc0();

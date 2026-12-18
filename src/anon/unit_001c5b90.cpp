@@ -388,8 +388,8 @@ void func_001c6108(N* o) {
 namespace n001c6310 {
 extern u32 D_001c6108 asm("D_001c6108");
 // Sets a spawner node's state function.
-void func_001c6310(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c6310jjjj");
-void func_001c6310(u32 a0, u32 a1, u32 a2, u32 a3) {
+void spawner_node_set_state_fn(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25spawner_node_set_state_fnjjjj");
+void spawner_node_set_state_fn(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -538,7 +538,7 @@ extern M1c6460 D_01d497f0 asm("D_01d497f0");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__CROWD_M_EX760__leave_if_requested(N1c6460*) asm("YS__CROWD_M_EX760__leave_if_requested");
 s32 crowd_particle_try_cull(N1c6460*) asm("crowd_particle_try_cull");
-void func_001c6310(N1c6460*) asm("func_001c6310");
+void spawner_node_set_state_fn(N1c6460*) asm("spawner_node_set_state_fn");
 s32 YS__CROWDEFFECT__is_culling(N1c6460*) asm("YS__CROWDEFFECT__is_culling");
 void YS__CROWD_M_EX760__AppearObj(N1c6460*) asm("YS__CROWD_M_EX760__AppearObj");
 double fptodp(f32) asm("fptodp");
@@ -569,7 +569,7 @@ void YS__CROWD_M_EX760__ActionAppear(N1c6460* n)
         n->pos += d * dk_vsync_func_frame_time * -30.0f;
         n->pos.w = 1.0f;
         if (dpcmp(fptodp(n->timer), 0.0) > 0) return;
-        func_001c6310(n);
+        spawner_node_set_state_fn(n);
     } else if (860.0f < dist) {
         n->pos = n->home + d * 12.0f * 30.0f;
         n->timer = 12.0f;

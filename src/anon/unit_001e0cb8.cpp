@@ -3532,14 +3532,14 @@ extern u32 ppp_vif1_last_kick_packet asm("ppp_vif1_last_kick_packet");
 extern u8 ppp_spr_buffer_select asm("ppp_spr_buffer_select");
 void ppp_vram_restore(void) asm("ppp_vram_restore");
 void ppp_send_fogcol(void) asm("ppp_send_fogcol");
-void func_0021c9b0(void) asm("func_0021c9b0");
+void shape_init_giftag_templates(void) asm("shape_init_giftag_templates");
 // Particle draw setup: restores the effect VRAM, sends the fog colour and resets the draw counters.
 /*TARGET 001e6648*/
 void pppInitDraw(void) asm("pppInitDraw");
 void pppInitDraw(void) {
     ppp_vram_restore();
     ppp_send_fogcol();
-    func_0021c9b0();
+    shape_init_giftag_templates();
     ppp_vif1_last_kick_packet = 0;
     ppp_spr_buffer_select = 0;
 }

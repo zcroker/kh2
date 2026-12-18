@@ -83,7 +83,7 @@ struct VT1857 { u8 pad[72]; void (*f72)(Obj1857*); };
 struct Obj1857 { VT1857* vt; u32 pad; Info1857* info; u8 pad2[256]; u32 flags; u8 pad3[2276]; u32 w2548; };
 void func_0016ac38_185770(Obj1857*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void YS__OBJ__set_fog(Obj1857*, s32, s32, s32, f32, f32) asm("YS__OBJ__set_fog");  // obj_set_bytes_and_lerp
-s32 func_0019c650(u32) asm("func_0019c650");
+s32 lockon_is_blocked(u32) asm("lockon_is_blocked");
 void YS__PARTY__hide_hilt(u32) asm("YS__PARTY__hide_hilt");
 static inline bool Flag1857(Obj1857* o) { return (o->info->bits >> 7) & 1; }
 
@@ -98,7 +98,7 @@ void YS__WEAPON__appear(Obj1857* o)
         YS__OBJ__set_fog(o, 255, 255, 255, 0.0f, 0.0f);  // obj_set_bytes_and_lerp
         YS__OBJ__set_fog(o, 255, 255, 255, 1.0f, 16.0f);  // obj_set_bytes_and_lerp
     }
-    if (func_0019c650(o->w2548)) {
+    if (lockon_is_blocked(o->w2548)) {
         o->flags &= ~0x100;
         o->flags &= ~0x400;
     }

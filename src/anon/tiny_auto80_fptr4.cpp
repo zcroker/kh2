@@ -381,7 +381,7 @@ void masked_byte_store(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a8c60: definiti
 
 u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9780: definition moved into src/anon/unit_001a9130.cpp
 
-u32 func_001a9798(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9798: definition moved into src/anon/unit_001a9130.cpp
+u32 textbar_header_has_flag2(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9798: definition moved into src/anon/unit_001a9130.cpp
 
 u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b0188: definition moved into src/anon/unit_001ada38.cpp
 
@@ -514,7 +514,7 @@ u32 Tz__MCard__isBrokenData(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00241c20: def
 
 u32 Tz__McSys__isEnableDataKH2(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242180: definition moved into src/anon/unit_00241fd0.cpp
 
-u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002421a0: definition moved into src/anon/unit_00241fd0.cpp
+u32 mcsys_is_valid_header(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002421a0: definition moved into src/anon/unit_00241fd0.cpp
 
 u32 func_00242238(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242238: definition moved into src/anon/unit_00241fd0.cpp
 

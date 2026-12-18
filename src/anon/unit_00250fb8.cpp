@@ -138,8 +138,8 @@ s32 func_00252098(s32) asm("func_00252098");
 void Tz__Select__Set(u32, s32, s32, s32, s32) asm("Tz__Select__Set");
 void Tz__LayMsg__create(u8*, s32, u8*, void*, void*, s32, s32, s32) asm("Tz__LayMsg__create");
 void laybase_set_field48(u8*, s32) asm("laybase_set_field48");
-void func_00252180(void) asm("func_00252180");
-s32 func_00252428(void) asm("func_00252428");
+void cana_create_seq_30003(void) asm("cana_create_seq_30003");
+s32 cana_create_seq_30004(void) asm("cana_create_seq_30004");
 void Tz__CANA__CreateMapBlackPerl(void) asm("Tz__CANA__CreateMapBlackPerl");
 void Tz__CANA__CreateNewMark(void) asm("Tz__CANA__CreateNewMark");
 s32 cana_item_to_sel_index(s32) asm("cana_item_to_sel_index");
@@ -182,8 +182,8 @@ void Tz__CANA__Setup(void)
     cana_lay_msg = p;
     Tz__LayMsg__create(p, 30003, cana_layout, &D_00372608, &D_00372630, -1, 0, 0);
     laybase_set_field48(cana_lay_msg, 2);
-    func_00252180();
-    sel = func_00252428();
+    cana_create_seq_30003();
+    sel = cana_create_seq_30004();
     Tz__CANA__CreateMapBlackPerl();
     Tz__CANA__CreateNewMark();
     Tz__Select__SetCurrent(cana_top_sel, cana_item_to_sel_index(sel), 0, -1, -1);
@@ -516,7 +516,7 @@ extern VObj* cana_msg_cursor asm("cana_msg_cursor");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
 void cana_main_lay_fade_out(void) asm("cana_main_lay_fade_out");
-void func_00251d80(void*, s32, s32) asm("func_00251d80");
+void cana_select_callback(void*, s32, s32) asm("cana_select_callback");
 s32 to_28dbf8_entry8_b(s32) asm("to_28dbf8_entry8_b");
 void cana_msg_cursor_fade_out(void) asm("cana_msg_cursor_fade_out");
 void cana_clear_select_items(void) asm("cana_clear_select_items");
@@ -591,7 +591,7 @@ void Tz__CANA__Draw(void) {
     if (func_00287c50()) {
         if (Tz__MenuCursor__isExist(0)) Tz__MenuCursor__SetType(0, idx);
     }
-    func_00251d80(obj, mode, h);
+    cana_select_callback(obj, mode, h);
 }
 }  // namespace n00251a70
 
@@ -618,8 +618,8 @@ void Tz__MenuCursor__SetParent(s32, s32) asm("Tz__MenuCursor__SetParent");
 // flag and updates the picture; otherwise sets the selected sequence and moves the
 // cursor there.
 /*TARGET 00251d80*/
-void func_00251d80(void* obj, s32 mode, s32 h) asm("func_00251d80");
-void func_00251d80(void* obj, s32 mode, s32 h)
+void cana_select_callback(void* obj, s32 mode, s32 h) asm("cana_select_callback");
+void cana_select_callback(void* obj, s32 mode, s32 h)
 {
     if (!func_00289310(obj)) return;
     if (mode == 0) {
@@ -830,8 +830,8 @@ namespace n00252180 {
 u32 func_00252098(u32 a0) asm("_Z13func_00252098j");
 // CANA menu: creates a layout sequence part when a check passes.
 /*TARGET 00252180*/
-void func_00252180(void) asm("_Z13func_00252180v");
-void func_00252180(void) {
+void cana_create_seq_30003(void) asm("_Z21cana_create_seq_30003v");
+void cana_create_seq_30003(void) {
     dk_obj2d_is_registered(D_0035ee6c);
     if (func_00252098(1) != 0) {
         Tz__LaySeq__create(D_0035ee6c, 30003, 1, 1, cana_layout, (u32)&D_00372608, (u32)&D_00372618, 26, 0);
@@ -923,9 +923,9 @@ s32 func_00181500(u32) asm("func_00181500");
 void Tz__LaySeq__create(Obj30*, s32, s32, s32, u32, u8*, u8*, s32, s32) asm("Tz__LaySeq__create");
 /*TARGET 00252428*/
 // Picks the value of the first table entry whose key func_00181500 accepts, then calls Tz__LaySeq__create with it.
-s32 func_00252428(void) asm("func_00252428");
+s32 cana_create_seq_30004(void) asm("cana_create_seq_30004");
 // Picks the value of the first table entry whose key func_00181500 accepts, then calls Tz__LaySeq__create with it.
-s32 func_00252428(void)
+s32 cana_create_seq_30004(void)
 {
     s32 r = 0;
     for (s32 i = 0; D_003725e8[i].key != 0; i++) {

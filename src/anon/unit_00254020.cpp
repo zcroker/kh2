@@ -692,7 +692,7 @@ void Tz__CmParty__Setup(void) asm("Tz__CmParty__Setup");
 void func_0026c9c8(void) asm("func_0026c9c8");
 void Tz__CmTop__SetupTop(void) asm("Tz__CmTop__SetupTop");
 s32 func_002887c8(void) asm("func_002887c8");
-void func_002550e8(void) asm("func_002550e8");
+void cmtop_restore_top_page(void) asm("cmtop_restore_top_page");
 void func_002551a8(void) asm("func_002551a8");
 void func_00288750(void (*fn)(void)) asm("func_00288750");
 static inline void* Alloc254(u32 size) { return menu_allocator->vt->alloc(menu_allocator, size, __builtin_return_address(0)); }
@@ -743,7 +743,7 @@ void Tz__CmTop__Setup(void) {
         Tz__CmTop__SetupTop();
     }
     if (func_002887c8()) {
-        func_002550e8();
+        cmtop_restore_top_page();
         D_0035f057 = 1;
         func_00288750(func_002551a8);
     }
@@ -870,8 +870,8 @@ u32 func_00287dc0(void) asm("func_00287dc0");
 void Tz__MenuObj__DestroyObj(u32) asm("Tz__MenuObj__DestroyObj");
 // Top pause menu: fades out the top part and its 3D model when leaving.
 /*TARGET 00254e60*/
-void func_00254e60(void) asm("func_00254e60");
-void func_00254e60(void)
+void cmtop_fade_out_top_part(void) asm("cmtop_fade_out_top_part");
+void cmtop_fade_out_top_part(void)
 {
     if (dk_obj2d_is_registered(D_0035f02c)) func_0028dac8(D_0035f02c, 48);
     if (!cmtop_part_exists(0)) return;
@@ -984,8 +984,8 @@ namespace n002550e8 {
 // Camp menu top page: returns the layout, list, munny and time displays to their normal
 // state and sets the side sprite back to animation 47.
 /*TARGET 002550e8*/
-void func_002550e8(void) asm("_Z13func_002550e8v");
-void func_002550e8(void) {
+void cmtop_restore_top_page(void) asm("_Z22cmtop_restore_top_pagev");
+void cmtop_restore_top_page(void) {
     if (dk_obj2d_is_registered(camp_menu_lay) != 0) {
         u32 v0 = func_0023f0c0(camp_menu_lay);
         if (v0 != 1) {
@@ -1054,7 +1054,7 @@ s32 Tz__CmNewFlg__isAbilityHistForm(s32, s32) asm("Tz__CmNewFlg__isAbilityHistFo
 s32 Tz__CmNewFlg__isMagicNew(s32) asm("Tz__CmNewFlg__isMagicNew");
 s32 Tz__CmNewFlg__isMagicHist(s32) asm("Tz__CmNewFlg__isMagicHist");
 s32 Tz__CmNewFlg__isStatNew(s32) asm("Tz__CmNewFlg__isStatNew");
-s32 func_002864f8(s32) asm("func_002864f8");
+s32 cmnew_entry_is_seen(s32) asm("cmnew_entry_is_seen");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
@@ -1103,7 +1103,7 @@ void Tz__CmTop__SetupTop(void)
         } else if (i == 2) {
             if (Tz__CmNewFlg__isMagicNew(-1)) r = Tz__CmNewFlg__isMagicHist(-1) ? D_0037296c : D_00372968;
         } else if (i == 4) {
-            if (Tz__CmNewFlg__isStatNew(-1)) r = func_002864f8(-1) ? D_0037296c : D_00372968;
+            if (Tz__CmNewFlg__isStatNew(-1)) r = cmnew_entry_is_seen(-1) ? D_0037296c : D_00372968;
         } else if (i == 5) {
             if (D_0035f05c) r = 50;
         }
@@ -1293,7 +1293,7 @@ void func_00287da0(void) asm("func_00287da0");
 void func_00287c00(s32) asm("func_00287c00");
 void func_0028aa40(void*) asm("func_0028aa40");
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
-void func_00254e60(void) asm("func_00254e60");
+void cmtop_fade_out_top_part(void) asm("cmtop_fade_out_top_part");
 void func_0027e6e0(void) asm("func_0027e6e0");
 s32 func_002891e8(void*) asm("func_002891e8");
 s32 func_00288040(void) asm("func_00288040");
@@ -1388,7 +1388,7 @@ void Tz__CmTop__CtrlTop(void) {
                 func_00287c00(k);
                 func_0028aa40(camp_menu_list_sel);
                 Tz__CMenuHelp__FadeOut();
-                func_00254e60();
+                cmtop_fade_out_top_part();
                 func_0027e6e0();
                 func_00287c90(1);
             }
@@ -1440,7 +1440,7 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 func_0028acb8(u32) asm("func_0028acb8");
 SelItem* func_002891b8(u32, s32) asm("func_002891b8");
 void func_0028aa40(u32) asm("func_0028aa40");
-void func_00254e60(void) asm("func_00254e60");
+void cmtop_fade_out_top_part(void) asm("cmtop_fade_out_top_part");
 void func_0028f7a0(void) asm("func_0028f7a0");
 void func_0028d5d0(LightCur*) asm("func_0028d5d0");
 void obj_process_field0(u32, s32) asm("obj_process_field0");
@@ -1517,7 +1517,7 @@ void Tz__CmTop__Draw(void)
             START_IF_IDLE(camp_menu_list_sel)
             START_IF_IDLE(camp_menu_sub_sel)
             START_IF_IDLE(camp_menu_confirm_sel)
-            func_00254e60();
+            cmtop_fade_out_top_part();
             func_0028f7a0();
             func_0028d5d0(cm_top_light_cur);
             obj_process_field0(D_0035f044, 1);

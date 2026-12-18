@@ -409,7 +409,7 @@ struct VObj { void** vt; };
 typedef void (*VFn)(void*);
 typedef void (*RelFn)(VObj*, u32);
 struct Nd { u32 h; u32 f4; u32 f8; u8 p12[12]; u32 f24; u8 p28[120]; Nd* child; u8 p152[4]; Nd* next; u8 p160[80]; u32 f240; u8 p244[8]; u32 f252; u32 f256; };
-s32 func_001a9798(u32) asm("func_001a9798");
+s32 textbar_header_has_flag2(u32) asm("textbar_header_has_flag2");
 u32 YS__MOTION__start_id(Nd*, u32) asm("YS__MOTION__start_id");
 s32 YS__MOTION__start_motion(Nd*, u32, f32, f32) asm("YS__MOTION__start_motion");
 u32 func_0017eda8(Nd*, u32) asm("func_0017eda8");
@@ -425,7 +425,7 @@ static inline Nd* Next(Nd* p, Nd* c)
 // start.
 s32 motion_start_by_id(Nd* p, u32 a, f32 x, f32 y)
 {
-    if (func_001a9798(p->h)) x = 0.0f;
+    if (textbar_header_has_flag2(p->h)) x = 0.0f;
     p->f252 = 0;
     p->f256 = 0;
     p->f240 = p->f8 + 128;

@@ -270,8 +270,8 @@ u32 get_data_1c7cc10(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001a8b38 {
 u32 get_data_1c7cc10(u32, u32, u32, u32) asm("get_data_1c7cc10");
 // Returns entry `a0` of a 16-bit table in the system data.
-u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a8b38");
-u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 sysdata_get_u16_entry(u32 a0, u32 a1, u32 a2, u32 a3) asm("sysdata_get_u16_entry");
+u32 sysdata_get_u16_entry(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
     r2 = get_data_1c7cc10(r4, r5, r6, r7);
@@ -284,14 +284,14 @@ u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a8b68 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001a8b68 {
-u32 func_001a8b38(...) asm("func_001a8b38");
+u32 sysdata_get_u16_entry(...) asm("sysdata_get_u16_entry");
 u32 func_0016e920(...) asm("func_0016e920");
 // Returns a value from the current entry's data (probably its id), or 0 when there is
 // none.
 u32 func_001a8b68(u32 a0) asm("func_001a8b68");
 u32 func_001a8b68(u32 a0) {
     u32 r4 = a0, r2, r15;
-    r2 = ((u32(*)())func_001a8b38)();
+    r2 = ((u32(*)())sysdata_get_u16_entry)();
     r4 = r2;
     r15 = 0u;
     if (r2 != 0u) {
@@ -428,8 +428,8 @@ void masked_byte_store(T4*, s32, s32) asm("masked_byte_store");
 s32 bits5_find_slot(T4*, s32) asm("bits5_find_slot");
 // Fills `out` with the party member info for slot `idx`, from the 5-bit fields packed in
 // the save data.
-void func_001a8d40(T4* out, s32 idx) asm("func_001a8d40");
-void func_001a8d40(T4* out, s32 idx)
+void party_slot_get_member_info(T4* out, s32 idx) asm("party_slot_get_member_info");
+void party_slot_get_member_info(T4* out, s32 idx)
 {
     T4 a, b;
     s32 i, j;
@@ -568,8 +568,8 @@ u32 func_001a90a8(u32 a0, u32 a1) {
 // 001a90f0 (from src/anon/batch_w3.cpp)
 namespace n001a90f0 {
 u32 YS__MEMBER__PartToMemberPart() asm("YS__MEMBER__PartToMemberPart");
-void func_001a8b38(u32) asm("func_001a8b38");
+void sysdata_get_u16_entry(u32) asm("sysdata_get_u16_entry");
 void func_001a90f0() asm("func_001a90f0");
-void func_001a90f0() { func_001a8b38(YS__MEMBER__PartToMemberPart()); }
+void func_001a90f0() { sysdata_get_u16_entry(YS__MEMBER__PartToMemberPart()); }
 } // n001a90f0
 

@@ -79,8 +79,8 @@ void worldmap__Libretto__playVoice(Libretto*, u32) asm("worldmap__Libretto__play
 void worldmap__Libretto__startMotion(Libretto*, u32, u32*, s32) asm("worldmap__Libretto__startMotion");
 void worldmap__Libretto__pushMotion(Libretto*, u32, u32*, s32) asm("worldmap__Libretto__pushMotion");
 void worldmap__Libretto__leaveObj(Libretto*, u32) asm("worldmap__Libretto__leaveObj");
-void func_002c2168(Vec4*) asm("func_002c2168");
-void func_002c20f8(Vec4*) asm("func_002c20f8");
+void worldmap_set_view_target(Vec4*) asm("worldmap_set_view_target");
+void worldmap_set_view_eye(Vec4*) asm("worldmap_set_view_eye");
 void entry_set_vec4(Libretto*, u32, Vec4*) asm("entry_set_vec4");
 void entry_set_vec3(Libretto*, u32, Vec4*) asm("entry_set_vec3");
 void worldmap__Libretto__gotoHb(Libretto*) asm("worldmap__Libretto__gotoHb");
@@ -209,12 +209,12 @@ u32 worldmap__Libretto__parse(u32 self, LibCmd* cmd, u32 a2, u32 a3)
     }
     case 0x10b: {
         Vec3_set(&u.v[0], cmd->f[0], cmd->f[1], cmd->f[2]);
-        func_002c20f8(&u.v[0]);
+        worldmap_set_view_eye(&u.v[0]);
         break;
     }
     case 0x10c: {
         Vec3_set(&u.v[0], cmd->f[0], cmd->f[1], cmd->f[2]);
-        func_002c2168(&u.v[0]);
+        worldmap_set_view_target(&u.v[0]);
         break;
     }
     case 0x10d:

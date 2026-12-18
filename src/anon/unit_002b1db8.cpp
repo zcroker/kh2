@@ -143,8 +143,8 @@ void check_global_blocks(void) asm("check_global_blocks");
 // Journal puzzle page: once none of its sprites (48 pieces, cursors, frames) exist any
 // more, runs the final cleanup.
 /*TARGET 002b2220*/
-void func_002b2220(void) asm("func_002b2220");
-void func_002b2220(void) {
+void jm_puzzle_cleanup_when_gone(void) asm("jm_puzzle_cleanup_when_gone");
+void jm_puzzle_cleanup_when_gone(void) {
     struct NoTail { ~NoTail(){} } nt;
     s32 i;
     for (i = 0; i < 48; i++) {

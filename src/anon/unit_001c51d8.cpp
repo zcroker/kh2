@@ -58,7 +58,7 @@ void YS__BG__GetGroundPos(V1c51d8*, V1c51d8*, s32, f32, f32);
 f32 func_002f8870(f32);
 Node1c51d8* YS__SIZEBLOCK__alloc(u8*, s32, void*);
 void YS__CROWDEFFECT__CROWDEFFECT(Node1c51d8*, u8*, V1c51d8*, u8*);
-void func_001c6310(Node1c51d8*);
+void spawner_node_set_state_fn(Node1c51d8*);
 // Spawns a group of crowd enemies at `pos` in `area`: picks free slots with a
 // random number, puts them on the ground and creates their effect. Returns
 // the new group.
@@ -121,7 +121,7 @@ Grp1c51d8* YS__CROWD_M_EX760__Create(void* area, V1c51d8* pos)
             n->slot = D_00351cc0;
             D_01d498a4++;
             D_00351680[D_00351cc0].count++;
-            func_001c6310(n);
+            spawner_node_set_state_fn(n);
         }
     }
     D_00351cc0++;

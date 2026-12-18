@@ -358,8 +358,8 @@ namespace n001906c0 {
 u32 func_00190208(...) asm("func_00190208");
 // Returns 1 when the object's first target (func_00190208 index 0) exists and its byte 1 is
 // nonzero, else 0.
-u32 func_001906c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001906c0jjjjjjjj");
-u32 func_001906c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 obj_first_target_is_active(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26obj_first_target_is_activejjjjjjjj");
+u32 obj_first_target_is_active(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r5 = 0u;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00190208)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -465,10 +465,10 @@ u32 func_00190878(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 001908c0 from src/anon/tiny_auto80_solver.cpp
 namespace n001908c0 {
 void func_00190128(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00190128jjjjjjjj");
-u32 func_001908c0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001908c0jjjjjjjj");
+u32 target_record_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z17target_record_setjjjjjjjj");
 // Sets a target record: clears it, then stores `a2` in word 0 and `a1` in word 2.
-u32 func_001908c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001908c0jjjjjjjj");
-u32 func_001908c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 target_record_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z17target_record_setjjjjjjjj");
+u32 target_record_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16, r17, r18;
     r16 = r4;
     r17 = r6;
@@ -482,10 +482,10 @@ u32 func_001908c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // ---- 00190908 from src/anon/tiny_wrappers_more.cpp
 namespace n00190908 {
-u32 func_001908c0(u32, u32, u32, u32) asm("_Z13func_001908c0jjjj");
+u32 target_record_set(u32, u32, u32, u32) asm("_Z17target_record_setjjjj");
 u32 func_00190908(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00190908jjjj");
 u32 func_00190908(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001908c0(a0, a1, ((u32)((YS::TARGET*)a1)->m_id), a3);
+    return target_record_set(a0, a1, ((u32)((YS::TARGET*)a1)->m_id), a3);
 }
 }  // namespace n00190908
 

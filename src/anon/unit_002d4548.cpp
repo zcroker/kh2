@@ -1035,9 +1035,9 @@ static inline f32 vlen(const QV* v) {
 }
 /*TARGET 002d5958*/
 // Returns the nearest active actor of kind 20 that passes the area checks.
-u8* func_002d5958(u32 id) asm("func_002d5958");
+u8* mg_find_nearest_actor_kind20(u32 id) asm("mg_find_nearest_actor_kind20");
 // Returns the nearest active actor of kind 20 that passes the area checks.
-u8* func_002d5958(u32 id) {
+u8* mg_find_nearest_actor_kind20(u32 id) {
     u8* best = 0;
     f32 bestd = 0.0f;
     u32 area = ti_mini_game_current;

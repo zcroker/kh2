@@ -144,7 +144,7 @@ u32 YS__NPC__set_time_param(u32, u32, u32, u32);
 u32 YS__NPC__static_init_destruct(u32, u32, u32, u32);
 u32 YS__DAMAGE__static_init_destruct(u32, u32, u32, u32);
 extern "C" u32 YS_TARGET_set_obj(u32, u32, u32, u32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
-u32 func_001908c0(u32, u32, u32, u32);
+u32 target_record_set(u32, u32, u32, u32);
 u32 func_001913b8(u32, u32, u32, u32);
 u32 YS__TARGET__static_init_destruct(u32, u32, u32, u32);
 u32 YS__STATUS__Init(u32, u32, u32, u32);

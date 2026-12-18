@@ -153,14 +153,14 @@ u32 func_0011a3e0(u32* a0) {
 // ---- 0011a408 from src/anon/tiny_auto80_solver.cpp
 namespace n0011a408 {
 u32 kn__Friend__getFlag(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19kn__Friend__getFlagjjjjjjjj");
-u32 func_00119f48(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00119f48jjjjjjjj");
+u32 friend_state_timer_expired(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z26friend_state_timer_expiredjjjjjjjj");
 u32 func_0011a408(u32) asm("_Z13func_0011a408j");
-// Gets the friend flag object of the ally personality's owner and returns func_00119f48 applied to
+// Gets the friend flag object of the ally personality's owner and returns friend_state_timer_expired applied to
 // it.
 u32 func_0011a408(u32 friendPersonality) asm("_Z13func_0011a408j");
 u32 func_0011a408(u32 friendPersonality) {
     u32 obj = ((u32(*)(u32))kn__Friend__getFlag)(((KnFriendPersonality*)friendPersonality)->obj);
-    u32 ret = ((u32(*)(u32))func_00119f48)(obj);
+    u32 ret = ((u32(*)(u32))friend_state_timer_expired)(obj);
     if (ret != 0) {
         return ret;
     }

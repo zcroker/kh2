@@ -89,8 +89,8 @@ s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 void jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
 extern u8* jm_quest_work_buffers asm("jm_quest_work_buffers");
 // Journal quest screen: closes the 10 list rows.
-s32 func_002a9470(void) asm("func_002a9470");
-s32 func_002a9470(void) {
+s32 jm_quest_close_list_rows(void) asm("jm_quest_close_list_rows");
+s32 jm_quest_close_list_rows(void) {
     for (s32 i = 0; i < 10; i++) {
         if (dk_obj2d_is_registered(jm_quest_work_buffers + i * 436)) {
             VObj* o = (VObj*)(i * 436 + (u32)jm_quest_work_buffers);

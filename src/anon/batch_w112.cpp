@@ -366,6 +366,6 @@ static inline f32 vlen(const QV* v) {
 }
 extern "C" {
 // Returns the nearest active actor of kind 20 that passes the area checks.
-u8* func_002d5958(u32 id);  // 0x002d5958: definition moved into src/anon/unit_002d4548.cpp
+u8* mg_find_nearest_actor_kind20(u32 id);  // 0x002d5958: definition moved into src/anon/unit_002d4548.cpp
 }
 }

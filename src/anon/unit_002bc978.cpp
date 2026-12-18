@@ -1011,8 +1011,8 @@ struct V4 {
 };
 void* libretto_slot_alloc(u32, void*) asm("libretto_slot_alloc");
 void menu__Widget__Widget_2(void*) asm("menu__Widget__Widget_2");
-void func_002c20f8(void*) asm("func_002c20f8");
-void func_002c2168(void*) asm("func_002c2168");
+void worldmap_set_view_eye(void*) asm("worldmap_set_view_eye");
+void worldmap_set_view_target(void*) asm("worldmap_set_view_target");
 extern char D_002be408[] asm("D_002be408");
 extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 // Libretto constructor (world map): stores the id and its slot, sets up the widget base,
@@ -1030,8 +1030,8 @@ void worldmap__Libretto__ctor_2(u32* p, u32 a1) {
     do { *q = 0; i--; q++; } while (i >= 0);
     ((u8*)p)[64] = 0;
     V4 v(0.0f, 0.0f, 0.0f, 0.0f);
-    func_002c20f8(&v);
-    func_002c2168(&v);
+    worldmap_set_view_eye(&v);
+    worldmap_set_view_target(&v);
 }
 }  // namespace n002bd8f8
 
@@ -1039,8 +1039,8 @@ void worldmap__Libretto__ctor_2(u32* p, u32 a1) {
 namespace n002bd998 {
 void* libretto_slot_alloc(u32, const void*) asm("libretto_slot_alloc");
 void menu__Widget__Widget_2(void*) asm("menu__Widget__Widget_2");
-void func_002c20f8(f32*) asm("func_002c20f8");
-void func_002c2168(f32*) asm("func_002c2168");
+void worldmap_set_view_eye(f32*) asm("worldmap_set_view_eye");
+void worldmap_set_view_target(f32*) asm("worldmap_set_view_target");
 extern const char D_002be408[] asm("D_002be408");
 extern void* worldmap_libretto_current asm("worldmap_libretto_current");
 struct U_002bd998 { u32 a; void* b; u8 p0[0x34]; u32 c; u8 p1[0x28]; u32 f; };
@@ -1060,8 +1060,8 @@ void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) {
     f32 z = 0.0f;
     f32 v[4];
     v[0] = z; v[1] = z; v[2] = z; v[3] = z;
-    func_002c20f8(v);
-    func_002c2168(v);
+    worldmap_set_view_eye(v);
+    worldmap_set_view_target(v);
 }
 }  // namespace n002bd998
 

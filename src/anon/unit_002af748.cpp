@@ -173,7 +173,7 @@ void func_00138c68(s32, s32, s32) asm("func_00138c68");
 void func_001395f8(s32) asm("func_001395f8");
 s32 jmpuzzle_get_image_help_msg(void) asm("jmpuzzle_get_image_help_msg");
 s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
-void func_002b1af0(void) asm("func_002b1af0");
+void jm_puzzle_show_piece_name(void) asm("jm_puzzle_show_piece_name");
 void Tz__JmPuzzle__UpdateGra(void) asm("Tz__JmPuzzle__UpdateGra");
 void Tz__JmPuzzle__UpdateHelpMess(void) asm("Tz__JmPuzzle__UpdateHelpMess");
 void func_002766b0(s32) asm("func_002766b0");
@@ -236,7 +236,7 @@ void Tz__JmPuzzle__SetupGame(void) {
     ((DkSpriteMessage*)r)->color = attr;
     func_001395f8(r);
     ((DkSpriteMessage*)r)->text = YS__MESSAGE__Get(jmpuzzle_get_image_help_msg());
-    if (o->w & 0x4000000) func_002b1af0();
+    if (o->w & 0x4000000) jm_puzzle_show_piece_name();
     Tz__JmPuzzle__UpdateGra();
     Tz__JmPuzzle__UpdateHelpMess();
     func_002766b0(1);
@@ -277,12 +277,12 @@ void Tz__JmPuzzle__SetupSel(void) asm("Tz__JmPuzzle__SetupSel");
 s32 Tz__JmPuzzle__SetupGame() asm("Tz__JmPuzzle__SetupGame");
 s32 Tz__JmPuzzle__SetupTutorial() asm("Tz__JmPuzzle__SetupTutorial");
 s32 Tz__JmPuzzle__CtrlPad() asm("Tz__JmPuzzle__CtrlPad");
-s32 func_002b0de0(s32) asm("func_002b0de0");
+s32 jm_puzzle_sel_pad_action(s32) asm("jm_puzzle_sel_pad_action");
 s32 Tz__JmPuzzle__PieceRot(s32) asm("Tz__JmPuzzle__PieceRot");
 s32 Tz__JmPuzzle__PieceSel(s32) asm("Tz__JmPuzzle__PieceSel");
 s32 Tz__JmPuzzle__ChangeImage(s32) asm("Tz__JmPuzzle__ChangeImage");
 s32 Tz__JmPuzzle__SetupItemGet() asm("Tz__JmPuzzle__SetupItemGet");
-s32 func_002b2220() asm("func_002b2220");
+s32 jm_puzzle_cleanup_when_gone() asm("jm_puzzle_cleanup_when_gone");
 s32 jmpuzzle_nth_flagged_index(s32) asm("jmpuzzle_nth_flagged_index");
 s32 Tz__JmPuzzle__RequestGraLoad(s32) asm("Tz__JmPuzzle__RequestGraLoad");
 s32 Tz__JmPuzzle__UpdateGra() asm("Tz__JmPuzzle__UpdateGra");
@@ -301,7 +301,7 @@ void Tz__JmPuzzle__CtrlGame(void) {
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (Tz__Jiminy__isExistParent() || func_002b2220() || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || jm_puzzle_cleanup_when_gone() || Tz__Jiminy__isExistSeqTbl()) {
             if (f) {
                 menu_pad_mask_add(0);
                 jmpuzzle_leave_on_puzzle_mode(1);
@@ -330,7 +330,7 @@ void Tz__JmPuzzle__CtrlGame(void) {
     }
     if (st == 0 && state_is_150()) func_00287c90(1);
     if (!jmpuzzle_any_obj_exists()) f = 0;
-    if (!func_00242848(func_002b0de0(f))) {
+    if (!func_00242848(jm_puzzle_sel_pad_action(f))) {
         if (f & 0xf0) {
             Tz__JmPuzzle__UpdateCursor(0);
         } else if (f & 0xc0000) {

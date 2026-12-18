@@ -5,7 +5,7 @@
  *   the world map; places give the name and data of the current location; each object keeps up to
  *   eight attack slots with their attack objects and combo groups.
  * Main functions: ys_area_flags_clear, JUMPER::clear, YS__JUMPER__exec, the place/target data
- *   reader (func_0019ef90), YS__PLACE__get_elem_data and the place name lookup; the OBJ_ATTACK
+ *   reader (script_place_desc_fill), YS__PLACE__get_elem_data and the place name lookup; the OBJ_ATTACK
  *   constructor, clear, create_attack_obj, combo_start.
  * Globals: area_current, region_data_language.
  * Connections: the area map jump (src/common/area.cpp) and the attack objects (unit_001a3e70.cpp).
@@ -131,8 +131,8 @@ struct Src19ef90 { s16 type; s16 field_2; s16 field_4; s16 field_6; s16 field_8;
 S19ef90 func_00199718(s32, s32) asm("func_00199718");
 // Fills a script place/target description `d` from raw data `s` by its kind: kind 4
 // takes one id, kind 1 three ids, kind 2 looks up the place, kinds 0 and 6 take nothing.
-void func_0019ef90(T19ef90* d, u8* s) asm("func_0019ef90");
-void func_0019ef90(T19ef90* d, u8* s) {
+void script_place_desc_fill(T19ef90* d, u8* s) asm("script_place_desc_fill");
+void script_place_desc_fill(T19ef90* d, u8* s) {
     d->type = ((U19ef90*)s)->h;
     d->w = ((U19ef90*)(s + 10))->h;
     switch (((U19ef90*)s)->uh) {
@@ -170,7 +170,7 @@ struct Cmd { s32 f0; u8 b4; u8 p[11]; s32 f10; s32 f14; s32 f18; s32 f1c; };
 void YS__MEMBER__MEMBER(Mem*) asm("YS__MEMBER__MEMBER");
 s32 YS__JUMPER__get_jump_area(Cmd*, Sel*) asm("YS__JUMPER__get_jump_area");
 Mem* func_001a8bd0(s32) asm("func_001a8bd0");
-void func_001a8d40(Mem*, s32) asm("func_001a8d40");
+void party_slot_get_member_info(Mem*, s32) asm("party_slot_get_member_info");
 void party_remove_members_in(Mem, Mem*) asm("party_remove_members_in");
 void YS__MAGIC__Reset(void) asm("YS__MAGIC__Reset");
 void func_002533e0(s32, const void*) asm("func_002533e0");
@@ -226,7 +226,7 @@ void YS__JUMPER__exec(Cmd* o, u32 a1) {
     if (o->f14 >= 0) {
         Mem* m = func_001a8bd0(v ? s.a : -1);
         D_01c62fa8 = *m;
-        func_001a8d40(m, o->f14);
+        party_slot_get_member_info(m, o->f14);
         Mem* ps = &D_01c62fa8;
         s32 k = o->f1c;
         if (k != 0) {

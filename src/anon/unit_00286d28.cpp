@@ -296,8 +296,8 @@ static inline u8* heap_alloc_w96(u32 size) {
 // Creates the ending credits image objects: one image sprite and two sprites, then loads
 // the language's layout file and creates the image sprite from it (layer 26000).
 /*TARGET 002874b0*/
-void func_002874b0(u8* self) asm("func_002874b0");
-void func_002874b0(u8* self) {
+void ending_create_credit_images(u8* self) asm("ending_create_credit_images");
+void ending_create_credit_images(u8* self) {
     u8* o;
     s32 i;
     o = heap_alloc_w96(448);

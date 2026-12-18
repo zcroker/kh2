@@ -424,8 +424,8 @@ struct S1964d8 { u8 a, b, c; u16 d, e, f; };
 S1964d8 YS__WORLDPOINT__GetArea(u32) asm("YS__WORLDPOINT__GetArea");
 void worldpoint_pair_get_message(u8, u8, s32) asm("worldpoint_pair_get_message");
 // Shows the message of a world point pair for area `x`.
-void func_001964d8(u32 x) asm("func_001964d8");
-void func_001964d8(u32 x) {
+void worldpoint_show_area_message(u32 x) asm("worldpoint_show_area_message");
+void worldpoint_show_area_message(u32 x) {
     S1964d8 s;
     u16 m = 0xffff;
     s.a = m;

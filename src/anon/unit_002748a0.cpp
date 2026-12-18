@@ -373,7 +373,7 @@ void func_00102448(s32, s32) asm("func_00102448");
 void YS__CACHE_BUFF__WaitFlush(s32) asm("YS__CACHE_BUFF__WaitFlush");
 void jiminy_message_init_once(void) asm("jiminy_message_init_once");
 void Tz__JmInfo__SetLeadData(void) asm("Tz__JmInfo__SetLeadData");
-void func_00294020(s32) asm("func_00294020");
+void jm_diagram_get_enabled_bits(s32) asm("jm_diagram_get_enabled_bits");
 void Tz__JmSynthe__GetMixData(void) asm("Tz__JmSynthe__GetMixData");
 s32 func_00292630(void) asm("func_00292630");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -406,7 +406,7 @@ void Tz__Jiminy__PauseThread(s32 a0) {
     jiminy_message_init_once();
     if (!(D_0035f140 & 4)) {
         Tz__JmInfo__SetLeadData();
-        func_00294020(0);
+        jm_diagram_get_enabled_bits(0);
     }
     Tz__JmSynthe__GetMixData();
     while (func_00292630()) func_00102448(a0, 0);
@@ -547,7 +547,7 @@ extern u32 D_0035f140 asm("D_0035f140");
 void jiminy_message_init_once() asm("jiminy_message_init_once");
 void Tz__JmInfo__Init(u32) asm("Tz__JmInfo__Init");
 void Tz__JmInfo__SetLeadData() asm("Tz__JmInfo__SetLeadData");
-void func_00294020(u32) asm("func_00294020");
+void jm_diagram_get_enabled_bits(u32) asm("jm_diagram_get_enabled_bits");
 // Journal on the world map: sets up its messages, info data and lead data once.
 /*TARGET 00274ee8*/
 void Tz_Jiminy_WMInit(ALLOCATOR* a0) asm("_ZN2Tz6Jiminy6WMInitEP9ALLOCATOR");
@@ -557,7 +557,7 @@ void Tz_Jiminy_WMInit(ALLOCATOR* a0) {
         jiminy_message_init_once();
         Tz__JmInfo__Init(s0);
         Tz__JmInfo__SetLeadData();
-        func_00294020(0);
+        jm_diagram_get_enabled_bits(0);
         D_0035f140 |= 8;
     }
 }

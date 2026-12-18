@@ -1900,8 +1900,8 @@ void func_003058a0(s32) asm("func_003058a0");
 // Builds the fixed GIF tag templates used by the shape drawing code (sprite and
 // quad templates and the packet headers).
 /*TARGET 0021c9b0*/
-void func_0021c9b0(void) asm("func_0021c9b0");
-void func_0021c9b0(void) {
+void shape_init_giftag_templates(void) asm("shape_init_giftag_templates");
+void shape_init_giftag_templates(void) {
     s32* zbp = &D_00352bf4;
     u32 vif;
     DmaTag* t;

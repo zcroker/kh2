@@ -998,7 +998,7 @@ u32 func_001a8bd0(...);
 
 u32 get_bits5_at(...);
 
-u32 func_001a8b38(u32);
+u32 sysdata_get_u16_entry(u32);
 
 void YS__PARTY___OVR_exec_damage(u32, u32);
 
@@ -1258,7 +1258,7 @@ void func_0019d480(u32);
 
 u32 func_00190680(u32);
 
-u32 func_001906c0(u32);
+u32 obj_first_target_is_active(u32);
 
 void func_0019ca90(u32, u32, u32);
 
@@ -3456,7 +3456,7 @@ u32 Tz__JmInfo__Init(...);
 
 u32 Tz__JmInfo__SetLeadData(...);
 
-void func_00294020(u32 a0);
+void jm_diagram_get_enabled_bits(u32 a0);
 
 extern u32 jiminy_item_seq;
 
@@ -3660,9 +3660,9 @@ u32 func_00290948(u32, u32);
 
 extern u8 D_0035f2d0;
 
-void func_00285418(void);
+void ending_load_menu_file(void);
 
-void func_002853b8(void);
+void ending_init_info_and_layout(void);
 
 void Tz__Ending__Setup(void);
 
@@ -4061,7 +4061,7 @@ u32 func_001063f0(u32, u32);
 
 void wordarray_clear(u32);
 
-void func_00323e98(u32);
+void itemstat_ctor_msg_arrays(u32);
 
 void Tz__ItemStat__CreateSeq(u32, u32);
 
@@ -4071,7 +4071,7 @@ u32 Tz__ItemStat__CheckParam(u32, u32);
 
 void Tz__ItemStat__Update(u32, u32, u32, u32);
 
-void func_00291ba8(u32, u32, u32, u32, u32, u32);
+void itemstat_update_line(u32, u32, u32, u32, u32, u32);
 
 void unitload_clear_table(void);
 

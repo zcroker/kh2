@@ -735,8 +735,8 @@ s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 void jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
 // Closes the sprites of the 10 Journal minigame list rows and the shared list rows.
 /*TARGET 002a81a8*/
-s32 func_002a81a8(void) asm("func_002a81a8");
-s32 func_002a81a8(void)
+s32 jm_minigame_close_list_rows(void) asm("jm_minigame_close_list_rows");
+s32 jm_minigame_close_list_rows(void)
 {
     for (s32 i = 0; i < 10; i++) {
         for (s32 j = 0; j < 2; j++) {

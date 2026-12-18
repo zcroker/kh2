@@ -105,7 +105,7 @@ U2D4548_CHECK(MGOConfig, voice_interval_0, 0x100);
 U2D4548_CHECK(MGOConfig, voice_interval_1, 0x104);
 typedef char check_size_MGOConfig[(sizeof(MGOConfig) == 0x108) ? 1 : -1];
 
-// Any object walked by YS::OBJ::Each in func_002d5958. Only the fields used in this unit.
+// Any object walked by YS::OBJ::Each in mg_find_nearest_actor_kind20. Only the fields used in this unit.
 struct MGOAnyObj : YsObj {
     u8 pad_0x9b4[0x13c];
     u8 field_af0[4];        // 0xaf0 (passed to func_002cf270)

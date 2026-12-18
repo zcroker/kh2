@@ -185,8 +185,8 @@ u32 Tz__McSys__isEnableDataKH2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002421a0 {
 u32 SysDataCOM__isValidHeader(u32, u32, u32, u32) asm("_Z25SysDataCOM__isValidHeaderjjjj");
 /*TARGET 002421a0*/
-u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002421a0jjjj");
-u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 mcsys_is_valid_header(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21mcsys_is_valid_headerjjjj");
+u32 mcsys_is_valid_header(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = *(u32*)((u32)r4 + (s32)(4));
     u32 (*fp_call4_002efc10)(u32, u32, u32, u32) = SysDataCOM__isValidHeader;

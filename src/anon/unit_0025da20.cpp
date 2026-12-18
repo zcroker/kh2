@@ -1197,7 +1197,7 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 void YI__MCARD__Control() asm("YI__MCARD__Control");
 s32 Tz__CmSave__Control() asm("Tz__CmSave__Control");
 void Tz__CmSave__Draw() asm("Tz__CmSave__Draw");
-void func_002b6298(u32) asm("func_002b6298");
+void menu_data_block1_ensure_loaded(u32) asm("menu_data_block1_ensure_loaded");
 void YI__MCARD__Sync(s32) asm("YI__MCARD__Sync");
 s32 func_00233e60() asm("func_00233e60");
 void Tz__CmLoad__Setup() asm("Tz__CmLoad__Setup");

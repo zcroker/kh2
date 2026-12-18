@@ -935,9 +935,9 @@ u32 submenu_find_index(u32 v) {
 // 002431c0 (was src/anon/tiny.cpp)
 namespace n002431c0 {
 /*TARGET 002431c0*/
-u32 func_002431c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002431c0jjjj");
+u32 submenu_get_current_id(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22submenu_get_current_idjjjj");
 extern u32 submenu_current_id asm("submenu_current_id");
-u32 func_002431c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 submenu_get_current_id(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -2295,7 +2295,7 @@ s32 func_002891e8(void*) asm("func_002891e8");
 s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 s16* heco_get_item_info(s32) asm("heco_get_item_info");
 void Tz__SmHelpMsg__Create(void*, s32, u8*, u8*, u8*, u8*, u8*, u8*, u8*, s32, Ent36*, s32, s32) asm("Tz__SmHelpMsg__Create");
-s32 func_00246a08(void) asm("func_00246a08");
+s32 heco_has_open_entry(void) asm("heco_has_open_entry");
 void func_0028af40(void*, s32) asm("func_0028af40");
 void func_0028d980_b(u8*, s32, s32, s32, u8*, s32, s32, s32, s32) asm("func_0028d980");
 void Tz__HECO__CleateSelInfo(void) asm("Tz__HECO__CleateSelInfo");
@@ -2390,7 +2390,7 @@ void Tz__HECO__Setup(void) {
     D_0035ed2c = NewLayout();
     Tz__MenuUtil__CreateLay(D_0035ed2c, 30019, 0, 0, 33, 35, 0, 0, 0);
     Tz__Layout__SetImageCache(D_0035ed2c);
-    if (func_00246a08()) {
+    if (heco_has_open_entry()) {
         func_0028af40(heco_top_sel, 512);
         u8* t = heco_sel_info;
         func_0028d980_b(t, 30011, 0, 0, heco_layout, 77, 78, 3971, 0);
@@ -2563,7 +2563,7 @@ extern void* heco_sel asm("heco_sel");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028abe0(void*) asm("func_0028abe0");
-void func_00246f80(void) asm("func_00246f80");
+void heco_update_sprites(void) asm("heco_update_sprites");
 u32 func_00287dc0(void) asm("func_00287dc0");
 void Tz__MenuObj__DestroyObj(u32) asm("Tz__MenuObj__DestroyObj");
 void heco_leave_new_marks(void) asm("heco_leave_new_marks");
@@ -2576,7 +2576,7 @@ void Tz__HECO__LeaveAll(void) {
     if (dk_obj2d_is_registered(D_0035ed2c)) D_0035ed2c->vt[5](D_0035ed2c);
     if (func_0028acc8(heco_top_sel)) func_0028abe0(heco_top_sel);
     if (func_0028acc8(heco_sel)) func_0028abe0(heco_sel);
-    func_00246f80();
+    heco_update_sprites();
     Tz__MenuObj__DestroyObj(func_00287dc0());
     heco_leave_new_marks();
 }
@@ -2602,7 +2602,7 @@ void heco_clear_select_items(void) asm("heco_clear_select_items");
 s32 func_00287db0(void) asm("func_00287db0");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
-void func_00246f80(void) asm("func_00246f80");
+void heco_update_sprites(void) asm("heco_update_sprites");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__HECO__CtrlSel(void) asm("Tz__HECO__CtrlSel");
 void Tz__HECO__CtrlTop(void) asm("Tz__HECO__CtrlTop");
@@ -2616,7 +2616,7 @@ u32 Tz__HECO__Control(void) {
     heco_clear_select_items();
     if (func_00287db0() != 0) {
         if (func_0028acc8(heco_top_sel) == 0 && func_0028acc8(heco_sel) == 0 && dk_obj2d_is_registered(heco_layout) == 0 && dk_obj2d_is_registered(D_0035ed2c) == 0 && dk_obj2d_is_registered(heco_item_info_layout) == 0) {
-            func_00246f80();
+            heco_update_sprites();
             MENU__pauseExit();
             return 1;
         }
@@ -2739,7 +2739,7 @@ void func_0028abe0_x10621(s32) asm("func_0028abe0");
 u8* heco_get_pos_table() asm("heco_get_pos_table");
 s32 func_002891e8_x10623(s32) asm("func_002891e8");
 s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
-s32 func_002474e0(s32) asm("func_002474e0");
+s32 heco_entry_is_complete(s32) asm("heco_entry_is_complete");
 s32 func_00246840() asm("func_00246840");
 void func_002b4388_x10627(s32, void*, s32) asm("func_002b4388");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
@@ -2768,7 +2768,7 @@ void Tz__HECO__CtrlSel() {
         u8* base = heco_get_pos_table();
         n = func_002891e8_x10623(D_0035ed20_246);
         S246070 tmp = *(S246070*)(heco_nth_enabled_index(n) * 36 + (u32)base);
-        if (func_002474e0(n)) {
+        if (heco_entry_is_complete(n)) {
             s32 k = heco_nth_enabled_index(n);
             u8 v = (func_00246840() ? D_00371cb0 : D_00371ca8)[k];
             tmp.h26 = v == 7 ? 4044 : 4045;
@@ -2875,7 +2875,7 @@ void func_0023f070(s32, s32, s32) asm("func_0023f070");
 void Tz__HECO__UpdateMaker(s32) asm("Tz__HECO__UpdateMaker");
 void heco_mark_current_seen(void) asm("heco_mark_current_seen");
 Msg246* heco_get_pos_table(void) asm("heco_get_pos_table");
-s32 func_002474e0(s32) asm("func_002474e0");
+s32 heco_entry_is_complete(s32) asm("heco_entry_is_complete");
 s32 func_00246840(void) asm("func_00246840");
 void func_002b4388(s32, void*, s32) asm("func_002b4388");
 static inline u8 w2406_menuFlag(s32 k) { if (func_00246840()) return D_00371cb0[k]; return D_00371ca8[k]; }
@@ -2908,7 +2908,7 @@ void Tz__HECO__DrawSelector(s32 a, s32 b) {
         i = sel;
         m = l[i];
     }
-    if (b == 0 && func_002474e0(sel)) {
+    if (b == 0 && heco_entry_is_complete(sel)) {
         s32 k = heco_nth_enabled_index(sel);
         s32 c = w2406_menuFlag(k) != 7;
         m.id = c + 4044;
@@ -2977,11 +2977,11 @@ void heco_pop_cursor_pos() {
 
 // 00246840 (was src/tozawa/sub_menu.cpp)
 namespace Tz { // method 00246840
-u32 func_002431c0(...) asm("func_002431c0");
+u32 submenu_get_current_id(...) asm("submenu_get_current_id");
 // Returns 1 when the submenu call signal is 0x16.
 /*TARGET 00246840*/
 u32 SubMenu::GetCallSignal() {
-    u32 result = func_002431c0();
+    u32 result = submenu_get_current_id();
     result = (u32)(result ^ 0x0016u);
     result = ((u32)result < 0x00000001u);
     return result;
@@ -3088,8 +3088,8 @@ namespace n00246a08 {
 // Returns 1 if func_00276c18() is set or any of the 4 entries listed for the current world pause
 // screen has state 2 or more; else 0.
 /*TARGET 00246a08*/
-u32 func_00246a08(void) asm("_Z13func_00246a08v");
-u32 func_00246a08(void) {
+u32 heco_has_open_entry(void) asm("_Z19heco_has_open_entryv");
+u32 heco_has_open_entry(void) {
     if (func_00276c18() != 0) {
         return 1;
     }

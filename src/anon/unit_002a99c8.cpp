@@ -221,7 +221,7 @@ void JmNewInfo::CheckAll() {
 namespace n002a9df0 {
 struct BitInfo { u32 a, b; s32 n; };
 u32* func_002a9d68(void) asm("func_002a9d68");
-void func_00294020(u32*) asm("func_00294020");
+void jm_diagram_get_enabled_bits(u32*) asm("jm_diagram_get_enabled_bits");
 BitInfo* func_00294000(s32) asm("func_00294000");
 union PtrWord { u32* p; u32 u; };
 extern PtrWord jm_new_info_flags asm("jm_new_info_flags");
@@ -231,7 +231,7 @@ void Tz__JmNewInfo__CheckChara(void) asm("Tz__JmNewInfo__CheckChara");
 void Tz__JmNewInfo__CheckChara(void)
 {
     u32* other = func_002a9d68();
-    func_00294020(jm_new_info_flags.p);
+    jm_diagram_get_enabled_bits(jm_new_info_flags.p);
     BitInfo* v = func_00294000(3);
     for (s32 i = 0; i < v->n; i++) {
         u32* base = jm_new_info_flags.p;
@@ -2165,7 +2165,7 @@ namespace n002ad110 {
 // from struct fields.
 union GWord { s32 v; u8 c; };
 struct BitInfo { u32 a, b; s32 n; };
-void func_00294020(u32*) asm("func_00294020");
+void jm_diagram_get_enabled_bits(u32*) asm("jm_diagram_get_enabled_bits");
 BitInfo* func_00294000(s32) asm("func_00294000");
 extern u32* jm_complete_flags asm("jm_complete_flags");
 extern GWord jm_complete_total asm("jm_complete_total");
@@ -2175,7 +2175,7 @@ void Tz__JmComplete__CheckChara(void) asm("Tz__JmComplete__CheckChara");
 // 002ad110: count set bits
 void Tz__JmComplete__CheckChara(void)
 {
-    func_00294020(jm_complete_flags);
+    jm_diagram_get_enabled_bits(jm_complete_flags);
     BitInfo* v = func_00294000(3);
     jm_complete_total.v += v->n;
     for (s32 i = 0; i < v->n; i++) {

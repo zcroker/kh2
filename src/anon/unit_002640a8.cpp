@@ -301,7 +301,7 @@ s32 func_0028afa8(u32) asm("func_0028afa8");
 s32 Tz__CmStat__GetSelMsg(s32) asm("Tz__CmStat__GetSelMsg");
 s32 cmstat_mask_nth_set_bit(s32) asm("cmstat_mask_nth_set_bit");
 s32 Tz__CmNewFlg__isStatNew(s32) asm("Tz__CmNewFlg__isStatNew");
-s32 func_002864f8(s32) asm("func_002864f8");
+s32 cmnew_entry_is_seen(s32) asm("cmnew_entry_is_seen");
 s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 func_00257070(s32) asm("func_00257070");
@@ -363,19 +363,19 @@ void Tz__CmStat__SetupTop(u8 flag)
         s32 id = Tz__CmStat__GetSelMsg(i);
         switch (cmstat_mask_nth_set_bit(i)) {
         case 1:
-            if (Tz__CmNewFlg__isStatNew(0)) r = func_002864f8(0) ? D_003734fc : D_003734f8;
+            if (Tz__CmNewFlg__isStatNew(0)) r = cmnew_entry_is_seen(0) ? D_003734fc : D_003734f8;
             break;
         case 2:
-            if (Tz__CmNewFlg__isStatNew(1)) r = func_002864f8(1) ? D_003734fc : D_003734f8;
+            if (Tz__CmNewFlg__isStatNew(1)) r = cmnew_entry_is_seen(1) ? D_003734fc : D_003734f8;
             break;
         case 3:
-            if (Tz__CmNewFlg__isStatNew(2)) r = func_002864f8(2) ? D_003734fc : D_003734f8;
+            if (Tz__CmNewFlg__isStatNew(2)) r = cmnew_entry_is_seen(2) ? D_003734fc : D_003734f8;
             break;
         case 4:
-            if (Tz__CmNewFlg__isStatNew(3)) r = func_002864f8(3) ? D_003734fc : D_003734f8;
+            if (Tz__CmNewFlg__isStatNew(3)) r = cmnew_entry_is_seen(3) ? D_003734fc : D_003734f8;
             break;
         case 5:
-            if (Tz__CmNewFlg__isStatNew(4)) r = func_002864f8(4) ? D_003734fc : D_003734f8;
+            if (Tz__CmNewFlg__isStatNew(4)) r = cmnew_entry_is_seen(4) ? D_003734fc : D_003734f8;
             break;
         case 6: {
             s32 t;
@@ -389,7 +389,7 @@ void Tz__CmStat__SetupTop(u8 flag)
             if (f) {
                 f = 0;
                 for (t = 5; t < 9; t++) {
-                    if (Tz__CmNewFlg__isStatNew(t) && !func_002864f8(t)) {
+                    if (Tz__CmNewFlg__isStatNew(t) && !cmnew_entry_is_seen(t)) {
                         f = 1;
                         break;
                     }

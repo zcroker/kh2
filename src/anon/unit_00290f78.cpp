@@ -44,7 +44,7 @@ void func_00290d68_is(...) asm("Tz__ItemStat__CreateSeq");
 void func_00290f78_is(...) asm("_ZN2Tz8ItemStat8ClearSeqEv");
 u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");
 void func_00291510_is(...) asm("Tz__ItemStat__Update");
-void func_00291ba8_is(...) asm("func_00291ba8");
+void func_00291ba8_is(...) asm("itemstat_update_line");
 // Clears the text sequences of the item stat window (sets the font sequences and numbers
 // back to empty).
 void* ItemStat::ClearSeq() {
@@ -95,7 +95,7 @@ void func_00290d68_is(...) asm("Tz__ItemStat__CreateSeq");
 void func_00290f78_is(...) asm("_ZN2Tz8ItemStat8ClearSeqEv");
 u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");
 void func_00291510_is(...) asm("Tz__ItemStat__Update");
-void func_00291ba8_is(...) asm("func_00291ba8");
+void func_00291ba8_is(...) asm("itemstat_update_line");
 // Recomputes the shown stats for an item change: base, item bonuses, checks and the
 // final values.
 void ItemStat::UpdateNowStat(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
@@ -512,8 +512,8 @@ extern char D_003744a0[] asm("D_003744a0");
 // Updates an item stat line for the Status or Equip page: reads the stats for the item
 // and formats the value, colour and change arrow. `mode`, `a2`-`a4` and `mask` pick the
 // item and the parts shown.
-void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) asm("func_00291ba8");
-void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
+void itemstat_update_line(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) asm("itemstat_update_line");
+void itemstat_update_line(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
     s32 z0 = mode != 0;
     if (z0 < 1) return;
     if (mode == 4) return;

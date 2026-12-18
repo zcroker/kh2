@@ -351,7 +351,7 @@ void sceVu0CopyVector(V4r*, V4r*);  // memcpy16
 void sceVu0ScaleVector(V4r*, V4r*, f32);  // vec_scale_by_f12
 void sceVu0MulMatrix(M4r*, void*, M4r*);
 void ke_shp_anim_step(DrawReq*);
-void func_0021f060(DrawReq*);
+void ppp_model_part_add_packet(DrawReq*);
 // Builds a billboard matrix from the model rows (scaled by size/length) and queues the draw request.
 void KeLnsCrn_Draw(DrawArg* a, u32 id);  // 0x0021fbd8: definition moved into src/anon/unit_0021e988.cpp
 }

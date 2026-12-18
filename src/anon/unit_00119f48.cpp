@@ -28,8 +28,8 @@ float friend_get_global_3417c8(void) asm("friend_get_global_3417c8");
 float friend_get_global_3417cc(void) asm("friend_get_global_3417cc");
 // Party member AI timer check: returns 1 when the current state is valid and its time
 // has run out (not flag 0x200), else 0.
-int func_00119f48(u32 a) asm("func_00119f48");
-int func_00119f48(u32 a) {
+int friend_state_timer_expired(u32 a) asm("friend_state_timer_expired");
+int friend_state_timer_expired(u32 a) {
     int r = friend_get_global_3417d0(a);
     a &= 0x200;
     if (r >= 0) {
@@ -68,7 +68,7 @@ s32 YS__TARGET__each(W1648Tgt*, s32) asm("YS__TARGET__each");
 s32 kn__Friend__is_active_enemy_target(W1648Tgt*) asm("kn__Friend__is_active_enemy_target");
 void YS__COLLISION__set(W1648Hit*, W1648Obj*, s32) asm("YS__COLLISION__set");
 W1648QW* YS__OBJ__get_pos(W1648Act*) asm("YS__OBJ__get_pos");
-s32 func_00119f48(u32) asm("func_00119f48");
+s32 friend_state_timer_expired(u32) asm("friend_state_timer_expired");
 void kn__Friend__searchEnemy_playerTarget(W1648Act*, W1648Tgt*, W1648Tgt*) asm("kn__Friend__searchEnemy_playerTarget");
 static inline bool W1648_valid(W1648Tgt* t) { return W1648_is_exist(t) && t->a != 0; }
 // Picks an enemy target for Peter Pan as a party member: walks the target list, keeps
@@ -100,7 +100,7 @@ void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* o
         if (best == 0.0f || len < best) { best = len; cur = it; }
     }
     if (!W1648_valid(&cur)) {
-        if (func_00119f48(self->b7c)) kn__Friend__searchEnemy_playerTarget(self, src, &cur);
+        if (friend_state_timer_expired(self->b7c)) kn__Friend__searchEnemy_playerTarget(self, src, &cur);
     }
     if (!W1648_valid(&cur)) cur = *src;
     if (W1648_valid(&cur)) *out = cur;

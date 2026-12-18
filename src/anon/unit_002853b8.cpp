@@ -42,8 +42,8 @@ extern u32 D_0035f2bc asm("D_0035f2bc");
 extern u32 D_0035f2c4 asm("D_0035f2c4");
 // Journal: sets up its info and lead data when not done yet.
 /*TARGET 002853b8*/
-void func_002853b8(void) asm("func_002853b8");
-void func_002853b8(void) {
+void ending_init_info_and_layout(void) asm("ending_init_info_and_layout");
+void ending_init_info_and_layout(void) {
     u8 buf[128];
     if (!func_00293fb0()) {
         Tz__JmInfo__Init(func_00103570());
@@ -64,8 +64,8 @@ void func_00293bd0(...) asm("func_00293bd0");
 extern "C" u32 func_00170518(...) asm("func_00170518");
 // Loads a menu data file by name into load slot 5100.
 /*TARGET 00285418*/
-void func_00285418() asm("_Z13func_00285418v");
-void func_00285418() {
+void ending_load_menu_file() asm("_Z21ending_load_menu_filev");
+void ending_load_menu_file() {
     u8 buf[128];
     func_00293bd0(0u, 0u, 0u);
     func_00253b30(buf, *(u32*)(u32)&D_0035f2bc);
@@ -697,8 +697,8 @@ Flags2* func_002859a0(void) asm("func_002859a0");
 // Camp menu "new" marks: returns whether entry `n` is flagged and seen. With `n` < 0
 // returns 1 only if all 9 flagged entries are seen.
 /*TARGET 002864f8*/
-s32 func_002864f8(s32 n) asm("func_002864f8");
-s32 func_002864f8(s32 n) {
+s32 cmnew_entry_is_seen(s32 n) asm("cmnew_entry_is_seen");
+s32 cmnew_entry_is_seen(s32 n) {
     Flags2* t = func_002859a0();
     s32 r = 1;
     if (n >= 0) {

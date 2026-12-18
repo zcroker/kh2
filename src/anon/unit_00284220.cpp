@@ -141,8 +141,8 @@ void func_00288b00(s32) asm("func_00288b00");
 void Tz__Select__Free(s32) asm("Tz__Select__Free");
 // Frees the ending window: its sound buffer, sprites, 2D objects and list.
 /*TARGET 00284220*/
-void func_00284220(void) asm("func_00284220");
-void func_00284220(void)
+void ending_free_window(void) asm("ending_free_window");
+void ending_free_window(void)
 {
   u8 *o;
   W1572_VObj *p;
@@ -353,10 +353,10 @@ void func_00284738(u32 a0) {
         func_00170888(s0);
     }
 
-    func_00285418();
+    ending_load_menu_file();
     func_00170888(s0);
     func_00102448(s0, 1);
-    func_002853b8();
+    ending_init_info_and_layout();
     Tz__Ending__Setup();
 
     if (D_0035f2d0 == 0) {
@@ -621,7 +621,7 @@ void Tz__Ending__LeaveAll(void) asm("Tz__Ending__LeaveAll");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void Tz__Ending__CtrlInfo(void) asm("Tz__Ending__CtrlInfo");
-void func_00284fd8(void) asm("func_00284fd8");
+void ending_open_followup_window(void) asm("ending_open_followup_window");
 // Ending screen control: when closing, waits for all parts to go (leaving them after the
 // fade in phase 2), then leaves the pause menu and returns 1; otherwise runs the top or
 // info page.
@@ -640,7 +640,7 @@ s32 Tz__Ending__Control(void) {
     }
     if (D_0035f2d0) return 0;
     switch (func_00287bc0()) {
-    case 0: func_00284fd8(); break;
+    case 0: ending_open_followup_window(); break;
     case 1: case 2: Tz__Ending__CtrlInfo(); break;
     }
     return 0;
@@ -662,8 +662,8 @@ void func_00287cc0(s32) asm("func_00287cc0");
 // windows (messages 0xceca or 0xcecb) depending on the event flags 4 or 8 and switches
 // menu mode.
 /*TARGET 00284fd8*/
-void func_00284fd8(void) asm("func_00284fd8");
-void func_00284fd8(void) {
+void ending_open_followup_window(void) asm("ending_open_followup_window");
+void ending_open_followup_window(void) {
     Ta80Obj167f18* v = (Ta80Obj167f18*)func_00167f18(0);
     if (((DkSprite*)(ending_work + 436))->anim != 8) return;
     u64 fl = v->field_8;

@@ -316,8 +316,8 @@ s32 func_0021d048(u8*, void*, s32) asm("func_0021d048");
 // Particle model part setup: adds the part's model packet to the packet chain with its
 // draw flags.
 /*TARGET 0021f060*/
-void func_0021f060(W1765S3* p) asm("func_0021f060");
-void func_0021f060(W1765S3* p) {
+void ppp_model_part_add_packet(W1765S3* p) asm("ppp_model_part_add_packet");
+void ppp_model_part_add_packet(W1765S3* p) {
     W1765Hd* a = p->a;
     W1765E0* e = (W1765E0*)(a->base + p->b[2] * 8);
     p->f18 = 0;
@@ -496,7 +496,7 @@ void U21f620_ucall4(M21f620*, KeLnsObj*) asm("_Z16sceVu0CopyMatrixjjjj");
 void sceVu0UnitMatrix(M21f620*) asm("sceVu0UnitMatrix");
 void U21f620_wtarget(M21f620*, s32, M21f620*) asm("_Z15sceVu0MulMatrixjjjj");
 void ke_shp_anim_step(S21f620*) asm("ke_shp_anim_step");
-void func_0021f060(S21f620*) asm("func_0021f060");
+void ppp_model_part_add_packet(S21f620*) asm("ppp_model_part_add_packet");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
 extern M21f620 ppp_view_matrix asm("ppp_view_matrix");
 /*TARGET 0021f620*/
@@ -571,7 +571,7 @@ void KeLnsClm_Draw(A21f620* a, s32 id) {
         m.m[0][0] = o->m[0][0] * t * a->rot[0];
         m.m[1][1] = o->m[1][1] * t * a->rot[1];
         U21f620_wtarget(&w, a->f8, &m);
-        func_0021f060(&st);
+        ppp_model_part_add_packet(&st);
     }
 }
 }  // namespace n0021f620
@@ -630,7 +630,7 @@ void sceVu0UnitMatrix(W1652M21fa28*) asm("sceVu0UnitMatrix");
 void sceVu0ScaleVector(f32, f32*, f32*) asm("sceVu0ScaleVector");
 void W1652_wtarget(W1652M21fa28*, s32, W1652M21fa28*) asm("_Z15sceVu0MulMatrixjjjj");
 void ke_shp_anim_step(W1652S21fa28*) asm("ke_shp_anim_step");
-void func_0021f060(W1652S21fa28*) asm("func_0021f060");
+void ppp_model_part_add_packet(W1652S21fa28*) asm("ppp_model_part_add_packet");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
 extern W1652M21fa28 ppp_view_matrix asm("ppp_view_matrix");
 // Draws the "line around" shape effect: builds the matrix from its scale and rotation,
@@ -671,7 +671,7 @@ void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) {
     st.f44 = 0;
     st.f24 = 0;
     st.f28 = 0;
-    func_0021f060(&st);
+    ppp_model_part_add_packet(&st);
 }
 }  // namespace n0021fa28
 
@@ -736,7 +736,7 @@ void sceVu0ScaleVector(V4r*, V4r*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0MulMatrix(M4r*, void*, M4r*) asm("sceVu0MulMatrix");
 void ke_shp_anim_step(DrawReq*) asm("ke_shp_anim_step");
-void func_0021f060(DrawReq*) asm("func_0021f060");
+void ppp_model_part_add_packet(DrawReq*) asm("ppp_model_part_add_packet");
 /*TARGET 0021fbd8*/
 // Builds a billboard matrix from the model rows (scaled by size/length) and queues the draw request.
 void KeLnsCrn_Draw(DrawArg* a, u32 id) asm("KeLnsCrn_Draw");
@@ -779,7 +779,7 @@ void KeLnsCrn_Draw(DrawArg* a, u32 id) {
     req.f24 = 0;
     req.f28 = 0;
     req.f30 = 0;
-    func_0021f060(&req);
+    ppp_model_part_add_packet(&req);
 }
 }  // namespace n0021fbd8
 
@@ -831,7 +831,7 @@ void sceVu0ScaleVector(V4r*, V4r*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0MulMatrix(M4r*, void*, M4r*) asm("sceVu0MulMatrix");
 void ke_shp_anim_step(DrawReq*) asm("ke_shp_anim_step");
-void func_0021f060(DrawReq*) asm("func_0021f060");
+void ppp_model_part_add_packet(DrawReq*) asm("ppp_model_part_add_packet");
 // Draws the KeLnsFls effect part (probably a lens flare): builds its matrix from the
 // camera and scale, steps its shape animation and draws it.
 /*TARGET 0021fe40*/
@@ -880,7 +880,7 @@ void KeLnsFls_Draw(DrawArg* a, u32 id) {
     req.f24 = 0;
     req.f28 = 0;
     req.f30 = 0;
-    func_0021f060(&req);
+    ppp_model_part_add_packet(&req);
 }
 }  // namespace n0021fe40
 

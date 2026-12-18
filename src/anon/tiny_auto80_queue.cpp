@@ -96,7 +96,7 @@ extern "C" u32 func_001b83d0(...);
 extern "C" u32 func_001940f0(...);
 extern "C" u32 func_00194108(...);
 extern "C" u32 idset_group_contains(...);
-extern "C" u32 func_001a8b38(...);
+extern "C" u32 sysdata_get_u16_entry(...);
 extern "C" u32 YS__COMBOCOUNTER__reset(...);
 extern "C" void func_001bc688(...);
 extern "C" u32 func_002595e8(...);
@@ -1245,7 +1245,7 @@ extern "C" u32 func_001849b8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_ZN2YS
 extern "C" u32 func_001a3a78(...);
 
 
-extern "C" u32 func_001908c0(...);
+extern "C" u32 target_record_set(...);
 
 
 extern u8 D_01c61970;
@@ -1739,7 +1739,7 @@ extern "C" u32 func_001058e8(...);
 extern "C" u32 func_001058e8(...);
 
 
-extern "C" u32 func_002431c0(...);
+extern "C" u32 submenu_get_current_id(...);
 
 
 extern u8 D_00371b30;
@@ -6337,7 +6337,7 @@ void func_00190000(u32 a0);  // 0x00190000: definition moved into src/anon/unit_
 
 extern "C" u32 func_00190208(...);
 
-u32 func_001906c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001906c0: definition moved into src/anon/unit_001900d0.cpp
+u32 obj_first_target_is_active(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001906c0: definition moved into src/anon/unit_001900d0.cpp
 
 f32 duplicate_unplaced_00191c20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r15 = (u32)(0x01c6u << 16);
@@ -6615,7 +6615,7 @@ u32 duplicate_unplaced_001a90f0(u32 a0) {
     u32 r4 = a0, r2;
     r2 = ((u32(*)())YS__MEMBER__PartToMemberPart)();
     r4 = r2;
-    return ((u32(*)(u32))func_001a8b38)(r4);
+    return ((u32(*)(u32))sysdata_get_u16_entry)(r4);
 }
 
 extern u8 saveflag_bits;
@@ -10321,7 +10321,7 @@ void YI__SEQUENCE__SetZRotate(u8* a0, f32 a1);  // 0x00239df0: definition moved 
 
 f32 yi_sequence_get_active_scale_y(u8* a0);  // 0x0023a8e0: definition moved into src/anon/unit_00239988.cpp
 
-extern "C" u32 func_0023ca30(...);
+extern "C" u32 yi_layout_get_anim_field(...);
 u32 yi_layout_get_last_frame(u32 a0);  // 0x0023c5a0: definition moved into src/anon/unit_0023bc58.cpp
 
 f32 layout_get_all_frame_scaled(u32 a0);  // 0x0023c6b8: definition moved into src/anon/unit_0023bc58.cpp
@@ -10872,7 +10872,7 @@ void duplicate_unplaced_00284ea8() {
     *(u32*)(u32)&ending_sound_buffer = 0u;
 }
 
-void func_00285418();  // 0x00285418: definition moved into src/anon/unit_002853b8.cpp
+void ending_load_menu_file();  // 0x00285418: definition moved into src/anon/unit_002853b8.cpp
 
 u32 Tz__Ending__isExistWin();  // 0x00285728: definition moved into src/anon/unit_002853b8.cpp
 

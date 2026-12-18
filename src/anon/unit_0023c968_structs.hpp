@@ -31,7 +31,7 @@ struct U23C968_AnimRec {
     u16 first;              // 0x00 first seq_tab record
     u16 count;              // 0x02 number of records
     u32 field_4;            // 0x04
-    u32 field_8[3];         // 0x08 indexed by func_0023ca30
+    u32 field_8[3];         // 0x08 indexed by yi_layout_get_anim_field
 };
 U23C968_CHECK(U23C968_AnimRec, count, 0x2);
 U23C968_CHECK(U23C968_AnimRec, field_8, 0x8);

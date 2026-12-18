@@ -1084,7 +1084,7 @@ u16* Tz__JmPuzzle__GetImageInfo(s32);  // list_entry_by_index_checked
 void YS__ITEM__Get(u16, s32, s32);
 u32 jmpuzzle_get_image_help_msg(void);
 u32 YS__MESSAGE__Get__83558(u32) asm("YS__MESSAGE__Get");
-void func_002b1af0(void);
+void jm_puzzle_show_piece_name(void);
 void func_00139580(u8*);
 void itempicdraw_reset_state(void);
 void func_00287c30(void);
@@ -1654,7 +1654,7 @@ void Tz__CmParty__Setup(void);
 void func_0026c9c8(void);
 void Tz__CmTop__SetupTop(void);
 s32 func_002887c8(void);
-void func_002550e8(void);
+void cmtop_restore_top_page(void);
 void func_002551a8(void);
 void func_00288750(void (*fn)(void));
 
@@ -3287,7 +3287,7 @@ void YS__OBJ__footstep(u8* obj, s32 n);  // 0x0016c168: definition moved into sr
 struct T182280 { u8 pad[72]; s32 a; s32 b; s32 c; u32 flags; };
 T182280* signal_hook_get_or_add(s32, s32);
 void event_slot_set_flag(T182280*, u32, s32);
-void func_0019ef90_x8227(void*, u8*) asm("func_0019ef90");
+void func_0019ef90_x8227(void*, u8*) asm("script_place_desc_fill");
 void event_slot_set_se(T182280*, s32);
 void event_slot_set_bgm(T182280*, s32);
 void event_slot_set_resources(T182280*, s32, u8*);
@@ -3327,7 +3327,7 @@ struct S19ef90 { u8 a; u8 b; u8 c; u8 pad; s16 x; s16 y; s16 z; };
 struct T19ef90 { s32 type; S19ef90 s; s32 w; };
 union U19ef90 { s16 h; u16 uh; s32 i; };
 S19ef90 func_00199718(s32, s32);
-void func_0019ef90(T19ef90* d, u8* s);  // 0x0019ef90: definition moved into src/anon/unit_0019ee80.cpp
+void script_place_desc_fill(T19ef90* d, u8* s);  // 0x0019ef90: definition moved into src/anon/unit_0019ee80.cpp
 
 // --------------------
 extern u64 D_0032f050;
@@ -4211,7 +4211,7 @@ void func_0028abe0_x10621(s32) asm("func_0028abe0");
 u8* heco_get_pos_table();
 s32 func_002891e8_x10623(s32) asm("func_002891e8");
 s32 heco_nth_enabled_index(s32);
-s32 func_002474e0(s32);
+s32 heco_entry_is_complete(s32);
 s32 func_00246840();
 void func_002b4388_x10627(s32, void*, s32) asm("func_002b4388");
 void func_00287bd0(s32, s32);
@@ -5458,7 +5458,7 @@ struct Ent10abf0 {
 extern u32 D_0033cc68_x13907 asm("D_0033cc68");
 extern Ent10abf0* D_0033cc70_x13908 asm("D_0033cc70");
 void* draw_bump_alloc(u32 size);
-void func_0010abf0(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx10abf0* m2, Mtx10abf0* m3, u32* list, u32 v);  // 0010abf0: moved to src/anon/unit_0010a918.cpp
+void model_draw_add_block(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx10abf0* m2, Mtx10abf0* m3, u32* list, u32 v);  // 0010abf0: moved to src/anon/unit_0010a918.cpp
 
 // --------------------
 // Quantise six floats to s16 with the per-mode bias/scale tables.

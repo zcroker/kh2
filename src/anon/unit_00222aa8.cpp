@@ -189,8 +189,8 @@ void spr_free(s32) asm("spr_free");
 // Particle draw helper: builds a draw packet in the scratchpad from the data in `a` and
 // sends it.
 /*TARGET 00222f88*/
-void func_00222f88(W2042A* a) asm("func_00222f88");
-void func_00222f88(W2042A* a) {
+void ppp_draw_packet_build_send(W2042A* a) asm("ppp_draw_packet_build_send");
+void ppp_draw_packet_build_send(W2042A* a) {
     W2042P* p = (W2042P*)spr_alloc(0x90);
     p->a0 = (1ULL << 62) | 1;
     p->a8 = 0xeeee;
@@ -248,8 +248,8 @@ struct Req {
 // and writes them into the draw packet. Returns a status (probably the number
 // of points drawn).
 /*TARGET 002231b8*/
-s32 func_002231b8(Req* r) asm("func_002231b8");
-s32 func_002231b8(Req* r)
+s32 ppp_shape_transform_points(Req* r) asm("ppp_shape_transform_points");
+s32 ppp_shape_transform_points(Req* r)
 {
     u8* p = r->pkt;
     s32 clip;

@@ -588,7 +588,7 @@ u32 Tz__MCard__GetSystemMode(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00240108: de
 
 u32 Tz__MCard__GetFnameBuffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00240430: definition moved into src/anon/unit_0023f5b8.cpp
 
-u32 func_002431c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002431c0: definition moved into src/anon/unit_00242478.cpp
+u32 submenu_get_current_id(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002431c0: definition moved into src/anon/unit_00242478.cpp
 
 u32 Tz__CampMenu__GetWorldMapType(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00253578: definition moved into src/anon/unit_002530c8.cpp
 
@@ -860,7 +860,7 @@ u32 func_001b58a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b58a8: definition mo
 
 // 001bb4a0: moved to src/yasui/libys/mission.cpp
 
-void func_001c6310(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c6310: definition moved into src/anon/unit_001c5b90.cpp
+void spawner_node_set_state_fn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c6310: definition moved into src/anon/unit_001c5b90.cpp
 
 u32 is_field340_eq195(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c9100: definition moved into src/anon/unit_001c8e80.cpp
 

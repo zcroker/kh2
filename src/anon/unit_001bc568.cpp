@@ -1100,8 +1100,8 @@ namespace n001bdcd0 {
 u32 func_001819c0(u32) asm("func_001819c0");
 u32 func_001bd590(u32) asm("func_001bd590");
 // Returns 1 if a command is not allowed or is blocked.
-u32 func_001bdcd0(u32 a) asm("func_001bdcd0");
-u32 func_001bdcd0(u32 a) {
+u32 field_command_is_blocked(u32 a) asm("field_command_is_blocked");
+u32 field_command_is_blocked(u32 a) {
     u32 r = 0;
     if (!func_001819c0(a) || func_001bd590(a)) r = 1;
     return r;
@@ -1269,7 +1269,7 @@ struct E1be { s32 type; };
 u32 YS__COMMAND_MENU__exec(E1be*) asm("YS__COMMAND_MENU__exec");
 u32 func_001d48e8(u8*, u32, E1be*) asm("func_001d48e8");
 void YS__FIELD_COMMAND__check_shortcut(u8*) asm("YS__FIELD_COMMAND__check_shortcut");
-u32 func_001bdcd0(u8*) asm("func_001bdcd0");
+u32 field_command_is_blocked(u8*) asm("field_command_is_blocked");
 void YS__FIELD_COMMAND__reset_side(u8*) asm("YS__FIELD_COMMAND__reset_side");
 void YS__PLAYER_COMMAND__close(u8*, s32) asm("YS__PLAYER_COMMAND__close");
 // Field command menu update: runs the current menu; when a selection is made with the
@@ -1288,7 +1288,7 @@ void YS__FIELD_COMMAND___exec(u8* p) {
     E1be** c = (E1be**)YS_CMDPLAYER(p)->sp;
     s32 idx = c ? c - (E1be**)YS_CMDPLAYER(p)->stack + 1 : 0;
     if (idx < 2) {
-        if (!func_001bdcd0(p)) YS__FIELD_COMMAND__reset_side(p);
+        if (!field_command_is_blocked(p)) YS__FIELD_COMMAND__reset_side(p);
     } else {
         YS__PLAYER_COMMAND__close(p, 1);
     }

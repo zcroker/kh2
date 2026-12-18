@@ -402,8 +402,8 @@ u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001a9798 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001a9798 {
 // Text window bar: returns 1 if the header exists and flag bit 2 is set.
-u32 func_001a9798(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a9798");
-u32 func_001a9798(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 textbar_header_has_flag2(u32 a0, u32 a1, u32 a2, u32 a3) asm("textbar_header_has_flag2");
+u32 textbar_header_has_flag2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r2 = 0u;
     if (r4 != 0u) {

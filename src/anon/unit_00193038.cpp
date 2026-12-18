@@ -67,7 +67,7 @@ f32 func_00184a90(O193038*) asm("func_00184a90");
 s32 YS__PARTS_COLOR__make_draw_color(void*, Rgba193038*) asm("YS__PARTS_COLOR__make_draw_color");
 s32 YS__OBJ__is_mirror(O193038*) asm("YS__OBJ__is_mirror");
 s32 func_0019c5d0(O193038*) asm("func_0019c5d0");
-s32 func_0019c650(O193038*) asm("func_0019c650");
+s32 lockon_is_blocked(O193038*) asm("lockon_is_blocked");
 s32 func_001c0cd8(O193038*) asm("func_001c0cd8");
 void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
 // Draws a game object: works out its bounding box, shadow, part colours and mirror
@@ -110,7 +110,7 @@ void YS__OBJ__draw(O193038* o)
     else o->f1656 &= ~8;
     if (func_0019c5d0(o)) o->f1896 &= ~4;
     else o->f1896 |= 4;
-    if (func_0019c650(o)) o->f1896 &= ~8;
+    if (lockon_is_blocked(o)) o->f1896 &= ~8;
     else o->f1896 |= 8;
     if (!func_001c0cd8(o)) dk__Octree__insertDrawObject((u8*)o + 1648);
 }

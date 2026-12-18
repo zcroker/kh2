@@ -117,7 +117,7 @@ s32 func_0019c590(void);
 s32 func_0019c768(u8*);
 s32 func_002be5f8(void);
 
-s32 func_0019c650(u8* p);  // 0x0019c650: definition moved into src/anon/unit_0019ba60.cpp
+s32 lockon_is_blocked(u8* p);  // 0x0019c650: definition moved into src/anon/unit_0019ba60.cpp
 
 u8* func_001ba158(void);
 s32 YS__OBJ__is_exist(u8*);
@@ -827,7 +827,7 @@ void abort(void) __attribute__((noreturn));
 u32 base_of_encoded_value(u8 enc, u32 ctx);  // 0x00316e88: definition moved into src/libgcc/unwind-dw2.c
 extern u8* jm_treasure_work;
 s32 Tz__JmTreasure__Cur2WorldId(u8*);
-s32 func_002a4ad8(s32 a);  // 0x002a4ad8: definition moved into src/anon/unit_002a40c8.cpp
+s32 jm_treasure_cursor_to_world_pos(s32 a);  // 0x002a4ad8: definition moved into src/anon/unit_002a40c8.cpp
 }
 
 }
@@ -1397,7 +1397,7 @@ s32 cmtop_part_exists(s32);
 u8* func_00256b68(s32);
 u32 func_00287dc0(void);
 void Tz__MenuObj__DestroyObj(u32);
-void func_00254e60(void);  // 0x00254e60: definition moved into src/anon/unit_00254020.cpp
+void cmtop_fade_out_top_part(void);  // 0x00254e60: definition moved into src/anon/unit_00254020.cpp
 extern E6 D_00373798[];
 u8* func_00257770(void);
 s32 func_00287bc0(void);
@@ -1420,7 +1420,7 @@ void func_002907c0(u8*, u32, s32);
 void Tz__Jiminy__GetMainFrameLRMode(u32, s32*, s32*);
 s32 func_00276568(void);
 s32 func_002956c0(s32);
-s32 func_00295710(s32 a);  // 0x00295710: definition moved into src/anon/unit_00292e60.cpp
+s32 jiminy_entry_is_selectable(s32 a);  // 0x00295710: definition moved into src/anon/unit_00292e60.cpp
 extern u32 jm_album_layfile;
 extern s16* D_0035f598;
 extern s8 jm_album_load_index;
@@ -1781,7 +1781,7 @@ extern "C" {
 extern E436 (*D_0035f604b)[2] asm("jm_mini_game_grid");
 s32 jiminy_is_exist_list_rows(void);
 void jiminy_is_exist_list_rows2(void);
-s32 func_002a81a8(void);  // 0x002a81a8: definition moved into src/anon/unit_002a7308.cpp
+s32 jm_minigame_close_list_rows(void);  // 0x002a81a8: definition moved into src/anon/unit_002a7308.cpp
 }
 
 }

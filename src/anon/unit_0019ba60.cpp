@@ -655,8 +655,8 @@ s32 func_0019c768(u8*) asm("func_0019c768");
 s32 func_002be5f8(void) asm("func_002be5f8");
 // Lock-on: returns whether target lock is blocked (object flags, a global block, pause
 // and status flags).
-s32 func_0019c650(u8* p) asm("func_0019c650");
-s32 func_0019c650(u8* p)
+s32 lockon_is_blocked(u8* p) asm("lockon_is_blocked");
+s32 lockon_is_blocked(u8* p)
 {
     s32 r;
     u32 f = YS_OBJ(p)->flags_10c;
@@ -994,9 +994,9 @@ void YS__LOCKON__retarget(u32 a0, u32 a1) {
     if (func_00190680(s0) != 0) {
         return;
     }
-    v0 = func_001906c0(s0);
+    v0 = obj_first_target_is_active(s0);
     s0 = v0;
-    v0 = func_001906c0(s2);
+    v0 = obj_first_target_is_active(s2);
     if (s0 != v0) {
         func_0019ca90(s1, *(u32 *)s1, s2);
         goto LAB_TAIL;
@@ -1746,7 +1746,7 @@ void YS__RC_SEARCHER__check_magic(u8*) asm("YS__RC_SEARCHER__check_magic");
 s32 dd_is_exist(u8*) asm("_ZN2YS12COMMAND_SLOT8is_existEv");
 s32 dd_is_pinch(u32) asm("_ZNK2YS5SHEET8is_pinchEv");
 s32 YS__RC_SEARCHER__check_auto_summon(u8*, u8*) asm("YS__RC_SEARCHER__check_auto_summon");
-s32 func_0019e6e8(u8*, u8*) asm("func_0019e6e8");
+s32 lockon_can_auto_lock(u8*, u8*) asm("lockon_can_auto_lock");
 void YS__RC_SEARCHER__set_limit_auto_command(u8*, u8*) asm("YS__RC_SEARCHER__set_limit_auto_command");
 struct Sub140 { u8 pad[32]; u32 flags; u8 pad2[216]; u32 obj; };
 // Searches for a reaction command: checks the objects near the player that allow one
@@ -1791,7 +1791,7 @@ void YS__RC_SEARCHER__exec(u8* self)
     if (YS_OBJ(ob)->flags_160 & 0x4000) return;
     if (!dd_is_pinch((u32)YS_OBJ(ob)->command->stack_u8)) return;
     if (YS__RC_SEARCHER__check_auto_summon(self, ob)) return;
-    if (func_0019e6e8(self, ob)) return;
+    if (lockon_can_auto_lock(self, ob)) return;
     YS__RC_SEARCHER__set_limit_auto_command(self, ob);
 }
 }  // namespace n0019dd10
@@ -2014,7 +2014,7 @@ E4Ent* YS__ATTACK__EachMagic(E4Ent*) asm("YS__ATTACK__EachMagic");
 E4Prm* YS__RC_SEARCHER__get_command_elem(E4Self*, u32) asm("YS__RC_SEARCHER__get_command_elem");
 void e4_make(E4Hit*, s32, f32, f32) asm("_ZN2YS9COLLISION4makeEiff");
 s32 state_dispatch_0_1_3(E4Hit*, E4Hit*) asm("state_dispatch_0_1_3");
-void func_001908c0(E4Tgt*, E4Ent*, u32) asm("func_001908c0");
+void target_record_set(E4Tgt*, E4Ent*, u32) asm("target_record_set");
 E4V YS__TARGET__get_pos(E4Tgt*) asm("YS__TARGET__get_pos");
 s32 e4_draw(E4Self*, E4Prm*) asm("_ZN2YS9COLLISION4drawEji");
 s32 YS__RC_SEARCHER__get_dist(E4Self*, E4Prm*, E4Tgt*, const E4V&, s32) asm("YS__RC_SEARCHER__get_dist");
@@ -2041,7 +2041,7 @@ void YS__RC_SEARCHER__check_magic(E4Self* self)
         e4_make(&hit, 0, e->f11c, e->f120);
         hit.v = e->pa + e->pb;
         if (!state_dispatch_0_1_3(&hit, &self->hit)) continue;
-        func_001908c0(&tgt, e, e->f114);
+        target_record_set(&tgt, e, e->f114);
         d = YS__TARGET__get_pos(&tgt) - self->hit.v;
         d.y = 0.0f;
         len = (s32)d.normalize();
@@ -2118,8 +2118,8 @@ s32 count_div4_compare(void*) asm("count_div4_compare");
 u8 YS__RC_SEARCHER__check_auto(void*, void*, void*, u32) asm("YS__RC_SEARCHER__check_auto");
 extern u8 D_0036d3f0[] asm("D_0036d3f0");
 // Lock-on: checks if an object can be auto locked (it has a sheet and HP).
-u8 func_0019e6e8(void* a, u8* b) asm("func_0019e6e8");
-u8 func_0019e6e8(void* a, u8* b) {
+u8 lockon_can_auto_lock(void* a, u8* b) asm("lockon_can_auto_lock");
+u8 lockon_can_auto_lock(void* a, u8* b) {
     void* t = YS_OBJ(b)->sheet_p;
     if (!t || !count_div4_compare(t)) return 0;
     return YS__RC_SEARCHER__check_auto(a, b, D_0036d3f0, 5);

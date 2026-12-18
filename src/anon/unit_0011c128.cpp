@@ -1299,7 +1299,7 @@ void LIGHT__setPos(void*, V11de88*) asm("LIGHT__setPos");
 void gm__CONVERT__CreateModel(void*, V11de88*, Out11de88*, Mat11de88*, void*) asm("gm__CONVERT__CreateModel");
 void* light_get_default(void) asm("light_get_default");
 void kn__FMatrix__inverse44(M11de88*) asm("kn__FMatrix__inverse44");
-void func_0010abf0(Self11de88*, M11de88*, Desc11de88*, void*, Mat11de88*, Out11de88*, void*, void*) asm("func_0010abf0");
+void model_draw_add_block(Self11de88*, M11de88*, Desc11de88*, void*, Mat11de88*, Out11de88*, void*, void*) asm("model_draw_add_block");
 struct Cam11de88 {
     V11de88 pos;
     f32 f[4];
@@ -1333,7 +1333,7 @@ void kn__ModelObj__drawShadow(Self11de88* s, Desc11de88* d, void* a2, void* a3, 
     } else {
         mt.m = mt.m * s->m128;
     }
-    func_0010abf0(s, &s->m64, d, a2, &mt, &o, a3, e);
+    model_draw_add_block(s, &s->m64, d, a2, &mt, &o, a3, e);
 }
 }  // namespace n0011de88
 

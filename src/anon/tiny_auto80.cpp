@@ -123,7 +123,7 @@ u32 entry64_set_bit30(u32, u32, u32, u32);
 u32 kn__Stitch__move_request(u32, u32, u32, u32);
 u32 kn__Stitch__shotEffect(u32, u32, u32, u32);
 u32 kn__Genie__changeForm(u32, u32, u32, u32);
-u32 func_00119f48(u32, u32, u32, u32);
+u32 friend_state_timer_expired(u32, u32, u32, u32);
 u32 func_0011a408(u32, u32, u32, u32);
 u32 kn__ChickenLittle__set_shoot_target(u32, u32, u32, u32);
 u32 kn__ModelObj__release_2(u32, u32, u32, u32);
@@ -440,7 +440,7 @@ u32 YS__TREASURE__TABLE___get(u32, u32, u32, u32);
 u32 func_001a8418(u32, u32, u32, u32);
 u32 YS__TREASURE__GetInfo(u32, u32, u32, u32);
 u32 YS__TREASURE__GetInfoNum(u32, u32, u32, u32);  // mod8_of_difference
-u32 func_001a8b38(u32, u32, u32, u32);
+u32 sysdata_get_u16_entry(u32, u32, u32, u32);
 u32 func_001a8b68(u32, u32, u32, u32);
 u32 YS__MEMBER__PartToMemberPart(u32, u32, u32, u32);  // arg_map_0_1_2
 u32 ys_area_bgm_set(u32, u32, u32, u32);
@@ -584,7 +584,7 @@ u32 pppPartMngGetAng(u32, u32, u32, u32);
 u32 pppPartMngGetCol(u32, u32, u32, u32);
 u32 pppPartMngIsWaiting(u32, u32, u32, u32);
 u32 pppFree(u32, u32, u32, u32);
-u32 func_0021c9b0(u32, u32, u32, u32);
+u32 shape_init_giftag_templates(u32, u32, u32, u32);
 void KeLnsClm_Init(u32, u32, u32, u32);
 void KeLnsArnd_Init(u32, u32, u32, u32);
 void KeLnsCrn_Init(u32, u32, u32, u32);

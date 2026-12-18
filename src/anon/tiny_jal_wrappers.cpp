@@ -39,7 +39,7 @@ u32 func_001bd570(u32, u32, u32, u32);
 u32 entry12_by_index(u32, u32, u32, u32);
 u32 YS__CA_SHIP__lookup_area(u32, u32, u32, u32);
 u32 prize_colosseum_phase_move(u32, u32, u32, u32);
-u32 func_002431c0(u32, u32, u32, u32);
+u32 submenu_get_current_id(u32, u32, u32, u32);
 u32 func_00257770(u32, u32, u32, u32);
 u32 Tz__CmItem__isSoraOnly(u32, u32, u32, u32);
 u32 Tz__CmCustom__Exit(u32, u32, u32, u32);

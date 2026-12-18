@@ -63,7 +63,7 @@ void copy_quad4_if_diff(void*, W2045_M44*) asm("copy_quad4_if_diff");
 void qwbuf_reset_get_base(void) asm("qwbuf_reset_get_base");
 void zero_global_byte_f(void) asm("zero_global_byte_f");
 s32 state_gate_flags(W2045_Obj*) asm("state_gate_flags");
-s32 func_001dc790(W2045_Obj*) asm("func_001dc790");
+s32 ryj_effect_is_blocked_or_hidden(W2045_Obj*) asm("ryj_effect_is_blocked_or_hidden");
 s32 func_001dc9d0(W2045_Obj*) asm("func_001dc9d0");
 s32 func_001dc9e0(W2045_Obj*) asm("func_001dc9e0");
 void ryj__EFFECT__set_ppp_reference(W2045_Obj*) asm("ryj__EFFECT__set_ppp_reference");
@@ -115,7 +115,7 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
         next = o->next;
         if (func_001dc9d0(o) && !w2045_flag26(o) && ryj__EFFECT__is_draw(o)) {
             if (o->h) {
-                pppStopParticle(o->h, func_001dc790(o));
+                pppStopParticle(o->h, ryj_effect_is_blocked_or_hidden(o));
                 ryj__EFFECT__set_ppp_reference(o);
                 pppSetUp(o->h);
                 if (!pppPartCalc(o->h, ryj__EFFECT__is_visible(o, a2))) {

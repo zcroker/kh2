@@ -1615,8 +1615,8 @@ u32 PartyInfo::GetEntryId(s32 index) {
 namespace n002812c8 {
 extern u32 party_info_entry_ids asm("party_info_entry_ids");
 /*TARGET 002812c8*/
-u32 func_002812c8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_002812c8jjjj");
-u32 func_002812c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&party_info_entry_ids + ((u32)a0 << 2) + (0)); }
+u32 party_info_get_entry_id(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z23party_info_get_entry_idjjjj");
+u32 party_info_get_entry_id(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&party_info_entry_ids + ((u32)a0 << 2) + (0)); }
 }  // namespace n002812c8
 
 // 002812e0 (was src/anon/batch_w36.cpp)

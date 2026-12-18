@@ -66,7 +66,7 @@ void func_00192c90(void*, void*) asm("func_00192c90");
 s32 func_00192c40(void*, void*) asm("func_00192c40");
 void* YS__MESSAGE__Sprintf(void*, char*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(void*) asm("func_00192b30");
-s32 func_002474e0(s32) asm("func_002474e0");
+s32 heco_entry_is_complete(s32) asm("heco_entry_is_complete");
 void func_00138c10(void*, s32) asm("func_00138c10");
 s32 func_00105c30(void) asm("func_00105c30");
 static inline void* fmt247198(void* s, char* f, u32 n) { return YS__MESSAGE__Sprintf(s, f, n); }
@@ -115,7 +115,7 @@ void Tz__HECO__UpdateScore(void) {
                 func_00138c10(e, *sp);
             }
             El* g = &heco_sel_info->g[k];
-            func_00138c10(g, func_002474e0(k) ? D_00371ac4 : D_00371ac8);
+            func_00138c10(g, heco_entry_is_complete(k) ? D_00371ac4 : D_00371ac8);
             k++;
         }
     }
@@ -128,8 +128,8 @@ u32 heco_nth_enabled_index(u32 a0) asm("_Z22heco_nth_enabled_indexj");
 // Tests the `a0`-th enabled entry of the HECO pause screen: returns 1 if its entry state is 3, or
 // (entry 7 only) state 2 with a count of at least 10; else 0.
 /*TARGET 002474e0*/
-u32 func_002474e0(u32 a0) asm("_Z13func_002474e0j");
-u32 func_002474e0(u32 a0) {
+u32 heco_entry_is_complete(u32 a0) asm("_Z22heco_entry_is_completej");
+u32 heco_entry_is_complete(u32 a0) {
     u32 result = 0;
     u32 s0 = heco_nth_enabled_index(a0);
     if (func_00246840() != 0) {
@@ -170,7 +170,7 @@ extern u8 D_00371ac0[] asm("D_00371ac0");
 extern u8 D_00371cb8[] asm("D_00371cb8");
 extern u8 D_00371cc0[] asm("D_00371cc0");
 s32 func_002891e8(s32) asm("func_002891e8");
-s32 func_002474e0(s32) asm("func_002474e0");
+s32 heco_entry_is_complete(s32) asm("heco_entry_is_complete");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void memset(void*, s32, s32) asm("memset");
 s32 func_00105c30(void) asm("func_00105c30");
@@ -200,12 +200,12 @@ void Tz__HECO__UpdateMaker(u8 flag) {
     if (flag) {
         for (s32 i = 0; i < cnt; i++) {
             e = heco_sel_info + i * 408 + 11112;
-            c = func_002474e0(i) ? 31 : 96;
+            c = heco_entry_is_complete(i) ? 31 : 96;
             func_00138c10(e, c);
         }
     }
     u8* cap = heco_sel_info + 436;
-    if (func_002474e0(sel)) {
+    if (heco_entry_is_complete(sel)) {
         e = heco_sel_info + sel * 408 + 11112;
         if (flag) {
             func_00138c10(cap, 33);
@@ -229,7 +229,7 @@ void Tz__HECO__UpdateMaker(u8 flag) {
         memset(heco_sel_info + 14632, 0, 32);
     }
     u32 f = func_0028af88(heco_top_sel);
-    if (func_002474e0(sel)) f |= 0xc0000;
+    if (heco_entry_is_complete(sel)) f |= 0xc0000;
     else f &= 0xfff3ffff;
     func_0028af18(heco_top_sel, f);
 }
@@ -249,7 +249,7 @@ extern u8 D_00371cb8[] asm("D_00371cb8");
 extern u8 D_00371cc0[] asm("D_00371cc0");
 Pad24* func_00167f18(s32) asm("func_00167f18");
 s32 func_002891e8(void*) asm("func_002891e8");
-s32 func_002474e0(s32) asm("func_002474e0");
+s32 heco_entry_is_complete(s32) asm("heco_entry_is_complete");
 s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 s32 func_00246840(void) asm("func_00246840");
 Info24* func_001d56c8(u32) asm("func_001d56c8");
@@ -261,7 +261,7 @@ bool Tz__HECO__MoveMaker(u8 down)
 {
     Pad24* pad = func_00167f18(0);
     s32 h = func_002891e8(heco_top_sel);
-    if (!func_002474e0(h)) return 0;
+    if (!heco_entry_is_complete(h)) return 0;
     s32 i = heco_nth_enabled_index(h);
     u32 id = (func_00246840() ? D_00371cb0 : D_00371ca8)[i];
     Info24* info = func_001d56c8(id);

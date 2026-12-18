@@ -669,7 +669,7 @@ s32 func_0028acc8(void*) asm("func_0028acc8");
 void Tz__Select__SetItem(void*, s32, s32, s32, s32, s32, s16*, s16*) asm("Tz__Select__SetItem");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
 s32 is_halfword14_set(s32) asm("is_halfword14_set");
-s32 func_002637e8(s32) asm("func_002637e8");
+s32 cmitem_check_usable(s32) asm("cmitem_check_usable");
 u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 u16* Tz__CmItem__isSoraOnly(s32) asm("Tz__CmItem__isSoraOnly");
@@ -762,7 +762,7 @@ void Tz__CmItem__SetupItemUse(void) {
             func_00138c68(e, 0, func_0023aa78(e + 24) * i);
             func_00139620(e);
             func_0028dcc0(e, base);
-            if (!is_halfword14_set(h) && func_002637e8(i)) k = 1; else k = 0;
+            if (!is_halfword14_set(h) && cmitem_check_usable(i)) k = 1; else k = 0;
             func_0028d980(o, lvl + 1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay,
                           func_00257140(k), -1, -1, 0);
             func_00139620(o);
@@ -817,7 +817,7 @@ void Tz__CmItem__SetupItemUseParty() asm("Tz__CmItem__SetupItemUseParty");
 void func_00257718(s32) asm("func_00257718");
 s32 is_state_0x129_or_0x132() asm("is_state_0x129_or_0x132");
 void cmitem_set_seq_129_132() asm("cmitem_set_seq_129_132");
-s32 func_002637e8(s32) asm("func_002637e8");
+s32 cmitem_check_usable(s32) asm("cmitem_check_usable");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void Tz__CmItem__SetupItemDumpConfirm() asm("Tz__CmItem__SetupItemDumpConfirm");
 void func_00281b30() asm("func_00281b30");
@@ -873,7 +873,7 @@ void Tz__CmItem__CtrlItemUse(void) {
     if (!func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(camp_menu_list_sel), 1, D_002638e0, 1))) {
         switch (sel) {
         default:
-            if (!func_002637e8(sel)) {
+            if (!cmitem_check_usable(sel)) {
                 func_00257718(0);
                 func_00281b30();
                 func_0025f7d8();

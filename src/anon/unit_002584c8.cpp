@@ -93,7 +93,7 @@ namespace n00258468 {
 void pause_set_lead_mes(u32) asm("pause_set_lead_mes");
 void func_00102448(u32, s32) asm("func_00102448");
 void Tz__Pause__PauseThread(void) asm("Tz__Pause__PauseThread");
-s32 func_00258630(void) asm("func_00258630");
+s32 pause_menu_exit_step(void) asm("pause_menu_exit_step");
 // Pause menu thread: shows the lead message and runs the pause loop until it ends.
 void func_00258468(u32 t) asm("func_00258468");
 void func_00258468(u32 t) {
@@ -101,7 +101,7 @@ void func_00258468(u32 t) {
     func_00102448(t, 1);
     Tz__Pause__PauseThread();
     for (;;) {
-        if (func_00258630()) break;
+        if (pause_menu_exit_step()) break;
         func_00102448(t, 0);
     }
 }
@@ -169,8 +169,8 @@ void Tz__Selector__SetSelectorData(P *, s32, s32) asm("Tz__Selector__SetSelector
 // Pause menu: if a selector is pending and the mode is 9, creates the pause background
 // and sets the selector data; then clears the pending flag.
 /*TARGET 002585a0*/
-void func_002585a0(void) asm("func_002585a0");
-void func_002585a0(void)
+void pause_create_pending_selector(void) asm("pause_create_pending_selector");
+void pause_create_pending_selector(void)
 {
   s16 new_var2;
   s16 new_var;
@@ -207,8 +207,8 @@ extern s16 D_0035f06c asm("D_0035f06c");
 // Pause menu exit step: waits for the pause task, exits the pause when done, otherwise
 // starts the camp menu thread.
 /*TARGET 00258630*/
-s32 func_00258630(void) asm("func_00258630");
-s32 func_00258630(void) {
+s32 pause_menu_exit_step(void) asm("pause_menu_exit_step");
+s32 pause_menu_exit_step(void) {
     u32 list = getMenuMode1593()->list;
     u32 key = (u32)D_002586e0;
     if (TASK_MANAGER__hasTask(list, key)) return 0;
@@ -233,7 +233,7 @@ extern u8 D_0035f06a asm("D_0035f06a");
 extern s16 D_0035f06c asm("D_0035f06c");
 extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");
 extern u8 D_0035f070 asm("D_0035f070");
-void func_002585a0() asm("func_002585a0");
+void pause_create_pending_selector() asm("pause_create_pending_selector");
 void func_00102448(u32, s32) asm("func_00102448");
 s32 dk__WM_COMMON__isWorldMap() asm("dk__WM_COMMON__isWorldMap");
 s32 YS__CACHE_BUFF__IsFlushing() asm("YS__CACHE_BUFF__IsFlushing");
@@ -256,7 +256,7 @@ void pause_leave_bg() asm("pause_leave_bg");
 void func_002586e0(u32 key) asm("func_002586e0");
 void func_002586e0(u32 key) {
     D_0035f06a = 1;
-    func_002585a0();
+    pause_create_pending_selector();
     func_00102448(key, 1);
     if (D_0035f06c == 4 && dk__WM_COMMON__isWorldMap()) {
         while (YS__CACHE_BUFF__IsFlushing()) func_00102448(key, 0);

@@ -147,8 +147,8 @@ static inline void cpq(void* d, const void* s) {
 }
 void YS__MATH__MakeMatrix(M4*, V4*, V4*) asm("YS__MATH__MakeMatrix");
 // World map: sets the camera point and rebuilds the view matrix from it.
-void func_002c20f8(V4* a) asm("func_002c20f8");
-void func_002c20f8(V4* a) {
+void worldmap_set_view_eye(V4* a) asm("worldmap_set_view_eye");
+void worldmap_set_view_eye(V4* a) {
     if (a != &D_01e2bca0) cpq(&D_01e2bca0, a);
     M4 m;
     YS__MATH__MakeMatrix(&m, &D_01e2bcb0, &D_01e2bca0);
@@ -168,8 +168,8 @@ extern Q16 D_01e2bcb0 asm("D_01e2bcb0");
 extern Q16 D_01e2bca0 asm("D_01e2bca0");
 extern M64 D_01e2bcc0 asm("D_01e2bcc0");
 // Sets a model view's target and rebuilds its view matrix from it.
-void func_002c2168(Q16* q) asm("func_002c2168");
-void func_002c2168(Q16* q) {
+void worldmap_set_view_target(Q16* q) asm("worldmap_set_view_target");
+void worldmap_set_view_target(Q16* q) {
     Q16* d = &D_01e2bcb0;
     if (q != d) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(q) : "$8", "memory");
     M64 m;

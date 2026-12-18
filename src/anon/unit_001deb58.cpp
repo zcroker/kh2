@@ -955,7 +955,7 @@ void ryj__PAX__watch(RyjPaxObj* p) {
 
 // 001e00b0 (was src/anon/batch_w43.cpp)
 namespace n001e00b0 {
-s32 func_001dc790(u32) asm("func_001dc790");
+s32 ryj_effect_is_blocked_or_hidden(u32) asm("ryj_effect_is_blocked_or_hidden");
 u32 func_001dc5f8(u32) asm("func_001dc5f8");
 void SOUND__setPosSe(u32, u32) asm("SOUND__setPosSe");
 void SOUND__setVolume0(u32) asm("SOUND__setVolume0");
@@ -968,7 +968,7 @@ void ryj__PAX__update_se_pos(RyjPaxObj* p) asm("ryj__PAX__update_se_pos");
 
 void ryj__PAX__update_se_pos(RyjPaxObj* p) {
     if (p->se < 0) return;
-    if (!func_001dc790(p->effect) && ryj__EFFECT__is_draw(p->effect_p)) {
+    if (!ryj_effect_is_blocked_or_hidden(p->effect) && ryj__EFFECT__is_draw(p->effect_p)) {
         SOUND__setPosSe(p->se, func_001dc5f8(p->effect));
         return;
     }

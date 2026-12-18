@@ -255,7 +255,7 @@ extern u8 D_00371cb8[];
 extern u8 D_00371cc0[];
 Pad24* func_00167f18(s32);
 s32 func_002891e8(void*);
-s32 func_002474e0(s32);
+s32 heco_entry_is_complete(s32);
 s32 heco_nth_enabled_index(s32);
 s32 func_00246840(void);
 Info24* func_001d56c8(u32);

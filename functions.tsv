@@ -2082,11 +2082,11 @@ _ZNK2YS6TARGET8is_validEv	00190180
 _ZNK2YS6TARGET10can_attackEv	001901c0
 _ZNK2YS6TARGET8is_partsEv	00190208
 _ZNK2YS6TARGET7is_sameERKS0_	00190680
-func_001906c0	001906c0
+obj_first_target_is_active	001906c0
 _ZN2YS6TARGET3dupEv	001907e0
 _ZN2YS6TARGET4freeEv	00190840
 _ZN2YS6TARGET7set_objEPNS_3OBJEi	00190878
-func_001908c0	001908c0
+target_record_set	001908c0
 func_00190908	00190908
 YS__TARGET__search_by_kind	00190920
 _ZN2YS6TARGET17ClearBeforePlayerEv	001913b8
@@ -2491,7 +2491,7 @@ YS__TREASURE_BOX__TREASURE_BOX	001a8618
 YS__TREASURE_BOX__set_opened	001a8678
 sys_table_set_memt	001a8908
 get_data_1c7cc10	001a8b28
-func_001a8b38	001a8b38
+sysdata_get_u16_entry	001a8b38
 _ZN2YS6MEMBER5TABLE7GetPartEi	001a8b68
 _ZN2YS6MEMBER3GetEi	001a8bd0
 _ZNK2YS6MEMBER8get_partEi	001a8c10
@@ -2512,7 +2512,7 @@ _ZN2YS7OBJDATA7get_kntEv	001a9420
 _ZN2YS7OBJDATA16get_model_effectEv	001a9528
 _ZN2YS7OBJDATA8CanAllocEjPKNS_8OBJENTRYE	001a9758
 get_flag_bit0	001a9780
-func_001a9798	001a9798
+textbar_header_has_flag2	001a9798
 _ZNK2YS9MOTIONSET9is_playerEv	001a97b8
 sys_table_set_ftst	001a97e8
 _ZN2YS9FONTSTYLE3GetEii	001a9808
@@ -2873,7 +2873,7 @@ YS__CROWD_M_EX760__CROWD_M_EX760	001c51a0
 crowd_particle_try_cull	001c5c08
 is_field92_kind_5bd	001c5f78
 D_001c6108	001c6108
-func_001c6310	001c6310
+spawner_node_set_state_fn	001c6310
 crowd_particle_hide	001c6c60
 unit_001c6c60__static_init_destruct	001c6c78
 unit_001c6c60__static_init	001c6e18
@@ -3822,7 +3822,7 @@ layout_get_all_frame_scaled	0023c6b8
 YI__LAYOUT__SetNumber	0023c6f8
 YI__LAYOUT__isPlaying	0023c900
 YI__LAYOUT__GetLoopMode	0023c978
-func_0023ca30	0023ca30
+yi_layout_get_anim_field	0023ca30
 _ZN2YI6LAYOUT9SetOffsetEii	0023ca70
 YI__LAYOUT__Control	0023ca80
 _ZN2YI9VIBRATIONC1Ev	0023cd68
@@ -3949,7 +3949,7 @@ Tz__McSys__InitKH2	002420d0
 Tz__McSys__SetGameClear	002420d8
 Tz__McSys__Update	00242110
 Tz__McSys__isEnableDataKH2	00242180
-func_002421a0	002421a0
+mcsys_is_valid_header	002421a0
 Tz__McSys__InitKH2_2	002421c0
 func_00242238	00242238
 Tz__McSys__randomize_tail	00242258
@@ -4000,7 +4000,7 @@ _ZN2Tz7SubMenu4ExitEi	00242fc8
 _ZN2Tz7SubMenu5StartEi	002430b0
 _ZN2Tz7SubMenu11SetLeadDataEPKc	002430d8
 cache_buff_free_if_nonnull	00243130
-func_002431c0	002431c0
+submenu_get_current_id	002431c0
 _ZN2Tz4HEFT11PauseThreadEP4TASK	002436d0
 Tz__HEFT__Control	00244068
 heft_push_cursor	00244988
@@ -4016,8 +4016,8 @@ heco_get_item_info	002468a0
 _ZN2YS12TEST_MAPJUMP4ExecEv	002468e8
 _ZN2Tz4HECO10Cur2SelPosEi	00246968
 heco_nth_enabled_index	002469a0
-func_00246a08	00246a08
-func_002474e0	002474e0
+heco_has_open_entry	00246a08
+heco_entry_is_complete	002474e0
 _ZN2Tz4MUMI11PauseThreadEP4TASK	00247ff0
 Tz__MUMI__Control	00248900
 mumi_push_cursor_pos	00249148
@@ -4060,7 +4060,7 @@ _Z16u_call4_00252098jjjj	00252098
 func_002520f0	002520f0
 cana_sel_to_item_index	00252110
 cana_item_to_sel_index	00252148
-func_00252180	00252180
+cana_create_seq_30003	00252180
 cana_set_item_lay_seq	00252618
 Tz__ALCA__Exit	00252810
 _ZN7OvlShop8ItemShop11PauseThreadEP4TASK	00252890
@@ -4093,7 +4093,7 @@ _ZN2Tz5CmTop4InitEv	00253b30
 Tz::CmTop::ExitPartyImpl(...)	00254020
 _ZN2Tz5CmTop9ExitPartyEv	00254550
 cmtop_leave_top_and_base_sprite	00254f08
-func_002550e8	002550e8
+cmtop_restore_top_page	002550e8
 cmtop_leave_menuobj_munny_time	00256aa0
 cmtop_set_lead_text	00256b40
 _ZN2Tz5CmTop13GetBaseSpriteEi	00256b68
@@ -4415,7 +4415,7 @@ _ZN2Tz9PartyInfo8GetPartyEi	00281198
 _ZN2Tz9PartyInfo10GetPartNumEi	002811b0
 party_info_entry_field4	002811e0
 _ZN2Tz9PartyInfo10GetEntryIdEi	00281238
-func_002812c8	002812c8
+party_info_get_entry_id	002812c8
 _Z16u_call4_00281340jjjj	00281340
 _ZN2Tz9PartyInfo18isDoubleWeaponFormEi	00281388
 _ZN2Tz9PartyInfo14GetAllHaveFormEv	002813b8
@@ -4466,8 +4466,8 @@ _ZN2Tz6Ending11PauseThreadEP4TASK	00284738
 Tz__Ending__SoundSetup	00284e40
 Tz__Ending__SoundBufferFree	00284ea8
 Tz__Ending__Control	00284ef0
-func_002853b8	002853b8
-func_00285418	00285418
+ending_init_info_and_layout	002853b8
+ending_load_menu_file	00285418
 _ZN2Tz6Ending4ExitEv	00285460
 _ZN2YS13BATTLE_REPORT16GetResultPictureEv	002854c0
 Tz__Ending__FadeOutWin	002856c8
@@ -7080,7 +7080,7 @@ dk__BGSE__init	00136968
 ys_cache_get_priority	0016ffc8
 YS__ATTACK__Init	0018d738
 YS__EVENT__phase_wait_fadeout	00197390
-func_0019ab30	0019ab30
+unit_group_bump_counter_if_absent	0019ab30
 recom_can_rc	0019d748
 YS__COMMAND_MENU__is_shortcut_menu	001bcf38
 YS__ATTACK_CHECK__Exec	001c0560
@@ -7149,7 +7149,7 @@ YS__SHEET__add_wisdom	001a25c8
 YS__TREASURE__TABLE__GetEvent	001a8258
 sheet_apply_max_drive	001adbc0
 YS__LIMIT__Finalizer	001b43e0
-func_001dc790	001dc790
+ryj_effect_is_blocked_or_hidden	001dc790
 vu0_rand01_a	00203a40
 megabirth_model_can_update	00207308
 savedata_crc_equal	00241670
@@ -7281,7 +7281,7 @@ YI__SPRITE___GetScrollMode	002384f8
 YI__SEQUENCE__GetAllFrame	00239b50
 cana_set_msg_by_index	00251ec8
 Tz__CmItem__isExistCategory	00262290
-func_002637e8	002637e8
+cmitem_check_usable	002637e8
 Tz__PartyInfo__isIllegalWorld	002812e0
 Tz__JmNewInfo__SetSynthesisFlg	002abdc8
 check_global_blocks	002b1660
@@ -7301,7 +7301,7 @@ YS__MOTION__is_change	0017f4e0
 YS__ENEMY__ENEMY	00185b70
 YS__trap_enemy_count_damager	0018f3a8
 YS__STATUS__IsDisableZone	00191a50
-func_0019e6e8	0019e6e8
+lockon_can_auto_lock	0019e6e8
 YS__SHEET__Free	001a17c8
 idx_name_crc32	001ae210
 YS__PRIZE_PO__AppearForPO08	001cbeb8
@@ -7333,7 +7333,7 @@ frame_set_with_offset	00166808
 YS__CACHE_BUFF__thread	0016f9e8
 YS__DAMAGE__Alloc	0018c8f0
 YS__MESSAGE__SysInit	00192320
-func_001964d8	001964d8
+worldpoint_show_area_message	001964d8
 YS__ATTACK_OBJ__dtor	001a4060
 YS__SACRIFICE__can_end_all	001c9c00
 YS__PRIZE_TR__Scatter	001d2930
@@ -7480,7 +7480,7 @@ Tz__MultiSeq__setMultiNextNum	0028e5e0
 record884_type_index	0028f690
 Tz__JmDic__ChkGraLoad	0029dda8
 worldmap__Gumi___OVR_initialize	002c1ae8
-func_002c20f8	002c20f8
+worldmap_set_view_eye	002c20f8
 worldmap__Player__ctor	002c5850
 lookup_entry_by_half	002e3260
 Ts__ACTION_SKATEBOARDRIDEEDGE__start	002eca38
@@ -7642,7 +7642,7 @@ trte_leave_new_marks	0024b078
 select_hide_items	0028a908
 Tz__ChgWeapon__isExist	00293668
 worldmap__ActionShip__control	002bebd0
-func_002c2168	002c2168
+worldmap_set_view_target	002c2168
 Ti__MGObj__reset_all_members	002cf938
 YS__OBJ__VTABLE_MGPlayer___delete	002d1028
 Ti__trap_get_path_current_pos	002e3a18
@@ -7990,7 +7990,7 @@ YS__PARTRAM__recharge	00188ac8
 YS__TARGET__get_pos	00190388
 YS__LIMIT__can_end	001b55e8
 YS__OBJ__Hide	001b9ee8
-func_001bdcd0	001bdcd0
+field_command_is_blocked	001bdcd0
 YS__OBJ__VTABLE_MICKEY__initialize	001cffe0
 vibration_create_by_key	001d5068
 YS__SUMMON_TABLE__find_index	001d6d00
@@ -8062,7 +8062,7 @@ ryj__LASER__exec	001e15a8
 pppRyjMegaBirthDes	00205718
 Tz__CmEquip__SortEquip	0026b508
 jiminy_leave_list_rows2	00276b10
-func_002a9470	002a9470
+jm_quest_close_list_rows	002a9470
 Tz__JmComplete__isBattleComp	002ad660
 ssl_find_free_command_slot	002b6678
 Ti__MGObj__IsInitAppear	002d0200
@@ -8160,7 +8160,7 @@ ppp_rot_matrix_x	0021e9d0
 YI__SEQUENCE__SetScaleZ	00239f78
 campmenu_find_entry	00253330
 Tz__CmItem__isExistUseList	002630d8
-func_00284fd8	00284fd8
+ending_open_followup_window	00284fd8
 record408_alloc_init	0028cdb8
 vsb_voice_stop	002b96a4
 dk__WM_GLANDING__WM_GLANDING_2	002ca0e0
@@ -8261,7 +8261,7 @@ YS__SAVEPOINT__SAVEPOINT	00195ed8
 YS__EVENT__Start	00197930
 YS__STDOBJ__motion_attack_on	00198ae0
 YS__UNIT_DATA_OBJ__appear	00199890
-func_0019c650	0019c650
+lockon_is_blocked	0019c650
 YS__RC_SEARCHER__check_all_obj	0019e170
 YS__SHEET__AllocParty	001a1490
 YS__SHEET__adjust_lose_count	001a2200
@@ -8312,7 +8312,7 @@ lmmu_clear_select_items	00250698
 lmmu_mark_current_seen	00250998
 Tz__CANA__SetNewFlag	00252660
 Tz__ALCA__SetNextLay	00252ce0
-func_00254e60	00254e60
+cmtop_fade_out_top_part	00254e60
 Tz__CmEquip__isBaseLoop	00269fc0
 Tz__CmParty__Setup2ndSel	0026c760
 cmparty_find_old_member_slot	0026d8c0
@@ -8323,14 +8323,14 @@ hermite_key_interp	0028f1e0
 Tz__SelHist__isExist	0028f930
 Tz__UnitLoad__Exit	002927b8
 Tz__ChgWeapon__Init	00293240
-func_00295710	00295710
+jiminy_entry_is_selectable	00295710
 Tz__JmAlbum__FileAlloc	00298ee0
 Tz__JmCollection__SelCheck	0029a780
-func_002a4ad8	002a4ad8
+jm_treasure_cursor_to_world_pos	002a4ad8
 Tz__JmSynthe__Exit	002a6970
 jmsynthe_leave_list	002a73d0
 Tz__JmSynthe__GetMixData	002a75c0
-func_002a81a8	002a81a8
+jm_minigame_close_list_rows	002a81a8
 Tz__JmQuest__isEnable	002a9b88
 Tz__JmNewInfo__isCharaNew	002a9e98
 Tz__JmNewInfo__isWorldCharaNew	002aa098
@@ -8482,7 +8482,7 @@ Tz__JMData__MakeFname	00293cb8
 Tz__JmReport__FileAlloc	002969e0
 Tz__JmDic__ChkScrollMark	0029daa0
 Tz__JmNewInfo__isQuestHist	002aad58
-func_002b1af0	002b1af0
+jm_puzzle_show_piece_name	002b1af0
 worldmap__MessageWidget__MessageWidget	002bed48
 worldmap__RootWindow__RootWindow	002bf098
 dk__WM_LANDING__destroy	002c3280
@@ -8916,7 +8916,7 @@ Tz__HBTE__LoopAll	0024bbb0
 Tz__TTMY__SetupCMark	0024e9c0
 Tz__ItemPicDraw__Exit	002816f0
 Tz__CmNewFlg__isStatNew	00286418
-func_002864f8	002864f8
+cmnew_entry_is_seen	002864f8
 Tz__JmDic__SetupDiagramCharaInfo	0029c880
 Tz__SmHelpMsg__SmHelpMsg	002b3df8
 dk__WM_GLANDING__select	002ca4c0
@@ -9062,7 +9062,7 @@ YS__FONT__InitTexture	001aabd8
 YS__WINDOW_BASE__ctor_base	001ac970
 ryj__qsort_effect	001dd568
 Tz__HEFT__SetupSel	00243cd8
-func_002874b0	002874b0
+ending_create_credit_images	002874b0
 multiseq_init	0028e190
 Tz__JmTreasure__isExistList	002a40c8
 Tz__JmComplete__Init	002acda8
@@ -9090,9 +9090,9 @@ Tz__Mg2DTron__Mg2DTron	002875e8
 Tz__JmComplete__isPuzzlePieceComp	002ae660
 worldmap__Player___OVR_exec_command_player	002c5b20
 Ti__MGOarashiPlayer__get_attack_dir	002d4f60
-func_002da3d8	002da3d8
+honey_hunt_point_in_reach	002da3d8
 _reclaim_reent	00304ba8
-func_00323e98	00323e98
+itemstat_ctor_msg_arrays	00323e98
 kn__Projection__setFOV	00106de8
 tim2_load_and_store_back	001664c0
 YS__trap_camera_get_projection_pos	00174e38
@@ -9245,7 +9245,7 @@ YS__MICKEY___OVR_pre_exec	001d03a0
 Tz__JmQuest__GetQuestStat	002a99c8
 voice_stream_check_refill	002b8ac0
 sound_set_se_impl	002ba3e8
-func_002d5958	002d5958
+mg_find_nearest_actor_kind20	002d5958
 dk__TREASURE_EVENT_INFO__update	001379e0
 rect_sprite_create_packet_3	0014c5a0
 dk__TIMER__init	00150be8
@@ -9417,7 +9417,7 @@ dma_wait_and_send	001e7470
 musical_create_print_task	00224f38
 event_motion_wk_setup	00232ea0
 sceGsResetPath	002f1fb8
-func_00119f48	00119f48
+friend_state_timer_expired	00119f48
 ryj__LAST_XEMNUS_LASER__Start	001e29e0
 occlusion_frustum_contains_points	00146cb0
 YS__TARGET__make_talk_camera_collision	001904f0
@@ -9437,7 +9437,7 @@ worldmap__Manager__initialize	002bea88
 dk__TREASURE_INFO__dtor	0031a790
 YS__LOCKON__libra	0019cb48
 ryj_xlaser_pos_list_a_add	001e23b0
-func_002b6298	002b6298
+menu_data_block1_ensure_loaded	002b6298
 YS__DAMAGE__get_blow	0018cd28
 Ti__MGHachimitsu__is_appear_mass_obj_ok	002d8910
 dk__TREASURE_INFO__openPrizeInfo	00138210
@@ -9570,7 +9570,7 @@ dk__WM_TOTAL_INFO__dtor	002c1200
 Ti__MGJumpGimObj__burst	002de3e0
 YS__GAMEOVER__check_mickey	001aefa0
 Tz__JmNewInfo__isStoryNew	002abff0
-func_002b2220	002b2220
+jm_puzzle_cleanup_when_gone	002b2220
 worldmap__Player__landingGumi	002c5dc0
 hermite_derivative	002cd950
 Ti__MGHachimitsuPo___OVR_post_exec	002dbb88
@@ -9747,7 +9747,7 @@ Tz__Selector__SetupSelector	0026df30
 Tz__Selector__AdjustSeqPos	0026e3b0
 dk__COMMAND_DRAW__shortCut	0013cbb8
 pppKeHitChkPxB	001fc320
-func_00246f80	00246f80
+heco_update_sprites	00246f80
 kn__Friend__searchEnemy	0010df18
 dk__GAUGE_PLAYER__reload	00156e48
 YS__NPC__RTN_ACTION__lot	0018c650
@@ -9811,7 +9811,7 @@ YS__AREADATA__SETINDEX__signal_hook	00182280
 func_00186110	00186110
 YS__MESSAGE__Sprintf	00192cc0
 YS__EVENT__exec	00197028
-func_0019ef90	0019ef90
+script_place_desc_fill	0019ef90
 YS__RECOV__Exec	001ada38
 YS__LIGHT__fadein	001b1be0
 YS__LIBRETTO__CodeParser	001b8520
@@ -9985,7 +9985,7 @@ execute_stack_op	003172f0
 uw_install_context_1	00318290
 libgcc_divdi3	00311dd0
 __moddi3	003125c0
-func_0010abf0	0010abf0
+model_draw_add_block	0010abf0
 kn__Stitch__calc_move_target	001169e8
 Tz__CmAbility__SortAbilityInfo	00279a10
 unitload_add_ids	00292b40
@@ -10388,7 +10388,7 @@ jmdic_on_select_change	0029cd70
 Tz__JmSynthe__Init	002a68e8
 Tz__JmPuzzle__Init	002aea98
 Tz__JmPuzzle__Control	002af010
-func_00258630	00258630
+pause_menu_exit_step	00258630
 Tz__CmEquip__CurPos2FormType	002695a0
 Tz__Selector__LeaveAll	0026ebc0
 menuitem_alloc_from_pool	0028c2c8
@@ -10397,7 +10397,7 @@ cmsave_update_help_mess	0025d560
 Tz__JmDiagram__Exit	002a06b8
 Tz__CmTop__SaveOrgInfo	00254568
 Tz__CmTutorial__isNewGet	00283b78
-func_00273a28	00273a28
+cmcustom_clamp_list_cursor	00273a28
 iteminfo_build_item_list	002822c0
 cmnewflg_create_work	00285828
 cmsave_update_list_cursor	0025d3c8
@@ -10427,7 +10427,7 @@ Tz__CmCustom__SetIndiCustomDefaultPos	00270648
 Tz__CmAbility__CtrlAbility	00278dd0
 Tz__JmTreasure__Control	002a23a0
 Tz__JmTreasure__CtrlPieceInfo	002a2818
-func_00266df8	00266df8
+cmstat_set_top_row_mask	00266df8
 OvlShop__ItemShop__DrawSelector	002756f8
 Tz__ItemStat__UpdateNewItem	00291918
 Tz__CmSave__Setup	00259998
@@ -10485,7 +10485,7 @@ YS__MOTION__add_time	0017f620
 YS__OBJ___OVR_pre_exec	0016a5b0
 YS__OBJ__get_bone_matrix	0016b0e0
 rect_sprite_create_packet	0014bd50
-func_00284220	00284220
+ending_free_window	00284220
 Tz__CmAbility__CreateTopList	00279cd8
 Tz__CmStat__UpdateHelpMess	002666a8
 Tz__JmDic__CtrlCharaInfo	0029c098
@@ -10508,7 +10508,7 @@ YS__OBJ__move_at_bg	00183918
 YS__OBJ__get_belt_conveyor_movement	00184bb0
 YS__OBJ__is_hit_bg	0019bad8
 ke_shp_anim_step	0021efc0
-func_0021f060	0021f060
+ppp_model_part_add_packet	0021f060
 KeLnsArnd_Draw	0021fa28
 YS__TARGET__change	00190d10
 YS__TARGET__search_auto_lockon	00190f80
@@ -11015,7 +11015,7 @@ Tz__CmTutorial__CreateList	002833f8
 Tz__JmDic__UpdateNewMark	0029eaa8
 func_002442b8	002442b8
 Tz__Selector__Init	0026d968
-func_00294020	00294020
+jm_diagram_get_enabled_bits	00294020
 glue_write	00305be8
 glue_read	00305c68
 Tz__ItemStat__CreateSeq	00290d68
@@ -11134,7 +11134,7 @@ Ti__MGJump__MGJump	002dc4e0
 Ti__MG_ALEscape__correct_pos	002e1440
 sceMcInit	002fb928
 YS__OBJ__check_step	00184780
-func_00222f88	00222f88
+ppp_draw_packet_build_send	00222f88
 kn__Stitch__ukulele_strike	00118378
 kn__MotionPrototype0__getPosition	00131450
 sphere_from_aabbox_thunk	00162a58
@@ -11193,7 +11193,7 @@ index_pool_init_b	001db710
 pppDrawMdlSemiDraw	001eb668
 sa__EVENT__motion_read_set	002331a0
 Tz__HECO__Draw	00246328
-func_00251d80	00251d80
+cana_select_callback	00251d80
 Tz__CmStat__UpdateTopList	002657a8
 Tz__CmAbility__DrawUpdate	0027bbe0
 Tz__CmTutorial__CreateGra	00283790
@@ -11313,7 +11313,7 @@ Ti__Afp__calc_local_matrix	002db968
 kernel_load_osd_config	00366390
 YS__PLAYER___OVR_make_movement	001784a8
 YS__BTLOBJ__exec_damage_small_spot	00186478
-func_00195360	00195360
+area_info_get_pair_18_19	00195360
 ryj__PAX__MANAGER__set_obj_fade	001dfdb8
 rgba_modulate	00233708
 Ti__MGHachimitsuPlayer__is_combine_ready	002da238
@@ -11338,7 +11338,7 @@ Ti__MGJump__reset	002dc850
 YS__ACTION_JUMP__calc_movement_y	0017c930
 ppp_model_make_packet	0020f1e0
 dk__Octree__calcSpotSize	001440e0
-func_00272758	00272758
+cmcustom_redraw_item_list	00272758
 __cxa_get_globals	00316af8
 Ti__Afp__Data__path_direction	002e6930
 kn__MotionPrototype0__setConstantValue	00128480
@@ -11458,7 +11458,7 @@ YS__TREASURE__TABLE__Each	001a82b0
 YS__MAGIC__Init	001a5f50
 sa__ROUND_NUMBER__create	0022c1f8
 Tz__CmAbility__GetWeaponAbilityInfo	00279620
-func_00291ba8	00291ba8
+itemstat_update_line	00291ba8
 Tz__JmDiagram__GetCharaIdx	002a18d0
 ryj__EFFECT__SortEffect	001dd6a0
 pppVertexAp	001e9e48
@@ -11474,7 +11474,7 @@ ryj_laser_set_matrix_pos	001e0d08
 sa__EVENT__set_bin_seq_wait_message	0022d9b0
 Tz__TTMY__Setup	0024e850
 Tz__CmTop__SetupWarningConfirm	002571e0
-func_002585a0	002585a0
+pause_create_pending_selector	002585a0
 Tz__CmEquip__CtrlAutoConfirm	0026b0f8
 Tz__CmParty__Exit	0026bab8
 Tz__CmCustom__CurPos2CustomType	00272b60
@@ -11485,7 +11485,7 @@ Tz__JmAlbum__UpdateGra	00299090
 Tz__JmDic__UpdateCharaSel	0029d008
 Tz__JmDiagram__Init	002a0588
 Tz__JmNewInfo__isAlbumHist	002aa788
-func_002b0de0	002b0de0
+jm_puzzle_sel_pad_action	002b0de0
 Tz__CmSLBase__SetupListGra	002b57e0
 YI__SPRITE__copy_ctor	00324d50
 sceCdRead	002f7be8
@@ -11567,7 +11567,7 @@ YS__MESSAGE__GetFilename	001921d8
 Tz__MCard__ChkFileSize	00241c40
 Tz__JmPuzzle__DrawMess	002b31c0
 dk__LightCycleCamera__update	00159368
-func_002231b8	002231b8
+ppp_shape_transform_points	002231b8
 Tz__JmPuzzle__SetupGame	002afaf0
 Tz__CmStat__CtrlHelp	00265018
 Tz__JmReport__Control	00296168
@@ -11584,7 +11584,7 @@ Tz__CmTop__GetEnbableSelector	00257e00
 motion_find_entry_by_id	00124c48
 YS__STDOBJ__STDOBJ_base	001980d0
 Tz__JmDic__CreateCharaInfo	0029d318
-func_001a8d40	001a8d40
+party_slot_get_member_info	001a8d40
 megabirth_model_set_matrix	00208a30
 ppp_add_color_rect_packet	0020e8b0
 dk__OctDrawFile__drawModelBase	00147f08
@@ -11743,7 +11743,7 @@ Tz__CmCustom__SetupCustom	002700f0
 Ts__CheckEdge	002eb1e8
 kprintf_vformat	003071d0
 YS__BGHIT__check_line	001d35e0
-func_0021c9b0	0021c9b0
+shape_init_giftag_templates	0021c9b0
 Tz__Jiminy__GetMainFrameLRMess	00276088
 cmtutorial_make_gra_name	00283eb8
 kn__Stitch__startEffect	00117970
@@ -11803,7 +11803,7 @@ Tz__JmMiniGame__UpdateList	002a8330
 YI__SPRITE___Draw2	00238c90
 Tz__JmNewInfo__isTreasureHist	002ab620
 Tz__HBTE__Setup	0024b588
-func_00252428	00252428
+cana_create_seq_30004	00252428
 YS__CROWD_M_EX660___OVR_exec	001c4918
 pppDrawMdlLoopDraw	001f0600
 dk__MapColor__setFog	0015c958

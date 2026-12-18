@@ -117,8 +117,8 @@ void func_00102448(u32, s32) asm("func_00102448");
 // Makes sure menu data block 1 is loaded: starts the background read if needed and waits
 // until it is done. Returns 1.
 /*TARGET 002b6298*/
-s32 func_002b6298(u32 a) asm("func_002b6298");
-s32 func_002b6298(u32 a) {
+s32 menu_data_block1_ensure_loaded(u32 a) asm("menu_data_block1_ensure_loaded");
+s32 menu_data_block1_ensure_loaded(u32 a) {
     if (entry16_get_flag_bit(1)) return 1;
     if (!entry16_get_bit1(1)) {  // entry16_get_bit1
         for (;;) {

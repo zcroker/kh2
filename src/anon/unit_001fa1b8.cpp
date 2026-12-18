@@ -150,8 +150,8 @@ extern f32 ppp_part_scale[] asm("ppp_part_scale");
 extern "C" s32 D_00352be4, D_00352be8, D_00352bec, D_00352bf0, D_00352bf8, D_00352bfc;
 extern u64 D_00352c18 asm("D_00352c18");
 void sceVu0ApplyMatrix(V1fa2b0*, V1fa2b0*, V1fa2b0*) asm("sceVu0ApplyMatrix");
-void func_00222f88(Req1fa2b0*) asm("func_00222f88");
-s32 func_002231b8(Req1fa2b0*) asm("func_002231b8");
+void ppp_draw_packet_build_send(Req1fa2b0*) asm("ppp_draw_packet_build_send");
+s32 ppp_shape_transform_points(Req1fa2b0*) asm("ppp_shape_transform_points");
 void dma_pri_list_add(u32, u32, s32, s32) asm("dma_pri_list_add");
 void dma_pri_list256_add(u32, u32, s32, s32) asm("dma_pri_list256_add");
 // Draws a particle shape (DTT kind): transforms its position with the VU0 matrix, builds
@@ -208,8 +208,8 @@ void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c)
     r.b.y = -pos[0];
     sceVu0ApplyMatrix(&r.b, m, &r.b);
     *(s32*)&r.b.w = e->b25;
-    func_00222f88(&r);
-    if (func_002231b8(&r)) {
+    ppp_draw_packet_build_send(&r);
+    if (ppp_shape_transform_points(&r)) {
         if (e->b25 & 2) dma_pri_list_add(ppp_model_packet_last, (r.w36 - ppp_model_packet_last) >> 4, 4, 0);
         else dma_pri_list256_add(ppp_model_packet_last, (r.w36 - ppp_model_packet_last) >> 4, r.w44 / 12288, 0);
         D_01d9eaa8 += r.w36 - ppp_model_packet_last;

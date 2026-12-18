@@ -116,8 +116,8 @@ s32 PlaySE_2b0(s32, s32) asm("_ZN2Tz9MenuSound6PlaySEEib");
 // mask 0xc00f0, then 3, 2, 5, 2 or 0 for other buttons), forced to 4 when the puzzle cannot be
 // chosen. Nonzero codes go through the menu sound call, whose result is returned.
 /*TARGET 002b0de0*/
-s32 func_002b0de0(u32 a) asm("func_002b0de0");
-s32 func_002b0de0(u32 a)
+s32 jm_puzzle_sel_pad_action(u32 a) asm("jm_puzzle_sel_pad_action");
+s32 jm_puzzle_sel_pad_action(u32 a)
 {
   u32 *new_var;
   s32 r;
@@ -376,7 +376,7 @@ u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 void YS__ITEM__Get(u16, s32, s32) asm("YS__ITEM__Get");
 u32 jmpuzzle_get_image_help_msg(void) asm("jmpuzzle_get_image_help_msg");
 u32 YS__MESSAGE__Get__83558(u32) asm("YS__MESSAGE__Get");
-void func_002b1af0(void) asm("func_002b1af0");
+void jm_puzzle_show_piece_name(void) asm("jm_puzzle_show_piece_name");
 void func_00139580(u8*) asm("func_00139580");
 void itempicdraw_reset_state(void) asm("itempicdraw_reset_state");
 void func_00287c30(void) asm("func_00287c30");
@@ -403,7 +403,7 @@ void Tz__JmPuzzle__CtrlItemGet(void)
         YS__ITEM__Get(*Tz__JmPuzzle__GetImageInfo(-1), 100, 0);
         u8* o = D_0035f634__83558 + 22468;
         ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get__83558(jmpuzzle_get_image_help_msg());
-        func_002b1af0();
+        jm_puzzle_show_piece_name();
         func_00139580(D_0035f634__83558 + 24212);
         itempicdraw_reset_state();
         func_00287c30();
@@ -625,8 +625,8 @@ u32 item_make_message_static(u16, s32) asm("item_make_message_static");
 void message_format(u32, u8*, s32, u32) asm("message_format");
 // Shows the Journal puzzle piece name message under the cursor.
 /*TARGET 002b1af0*/
-void func_002b1af0(void) asm("func_002b1af0");
-void func_002b1af0(void)
+void jm_puzzle_show_piece_name(void) asm("jm_puzzle_show_piece_name");
+void jm_puzzle_show_piece_name(void)
 {
     u32 r = func_002766d0();
     s32 k = tz_menu_priority + 2;

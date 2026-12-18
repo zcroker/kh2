@@ -433,8 +433,8 @@ extern s8 D_0036d018[] asm("D_0036d018");
 static inline s32 tag_195360(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 static inline Rec_195360* find_195360(s32 g, s32 id) { return bar_find_named(g, id, tag_195360(D_0036d018), 0); }
 // Reads two area info values (records 0x18 and 0x19) into a pair.
-void func_00195360(Pair_195360* out) asm("func_00195360");
-void func_00195360(Pair_195360* out) {
+void area_info_get_pair_18_19(Pair_195360* out) asm("area_info_get_pair_18_19");
+void area_info_get_pair_18_19(Pair_195360* out) {
     Rec_195360* a = find_195360(ys_battle_data_file, 0x18);
     Rec_195360* b = find_195360(ys_battle_data_file, 0x19);
     s32 x = a->v; s32 y = b->v;

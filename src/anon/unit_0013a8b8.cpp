@@ -1032,7 +1032,7 @@ void dk_sprite_set_parent(W1639Sprite*, s32) asm("dk_sprite_set_parent");
 void func_00139570(W1639Sprite*) asm("func_00139570");
 void func_00139580(W1639Sprite*) asm("func_00139580");
 void dk__COMMAND_DRAW__openHidden(W1639Cmd*, s32) asm("dk__COMMAND_DRAW__openHidden");
-s32 func_001bdcd0(s32) asm("func_001bdcd0");
+s32 field_command_is_blocked(s32) asm("field_command_is_blocked");
 static inline __attribute__((always_inline)) void W1639_SetShow(W1639Sprite* p, s32 v)
 {
     p->on18c = v;
@@ -1074,7 +1074,7 @@ void dk__COMMAND_DRAW__drawCurrentIcon(W1639Cmd* self, s32* sel, s32 a2, s32 idx
         W1639_SetShow(p, show);
         if (self->unkD0 == -1) func_00139580(p);
         else func_00139570(p);
-        if (func_001bdcd0(self->unk29C)) func_00139570(p);
+        if (field_command_is_blocked(self->unk29C)) func_00139570(p);
     } else {
         f32 f = 1.0f;
         
@@ -1084,7 +1084,7 @@ void dk__COMMAND_DRAW__drawCurrentIcon(W1639Cmd* self, s32* sel, s32 a2, s32 idx
         dk__COMMAND_DRAW__openHidden(self, a2);
         p = dk__COMMAND_DRAW__open(f, self, a2, kind, 0, t0, 0, 0, 0, t1, 2);
         W1639_SetShow(p, show);
-        if (func_001bdcd0(self->unk29C)) func_00139570(p);
+        if (field_command_is_blocked(self->unk29C)) func_00139570(p);
         else func_00139580(p);
     }
 }

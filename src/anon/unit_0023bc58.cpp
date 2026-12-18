@@ -408,14 +408,14 @@ void func_0023c598(void* self) { ((U23C968_Layout*)self)->field_40 = 0; }
 namespace n0023c5a0 {
 // find_entry_in_group
 extern "C" u32 YI__LAYOUT__GetAllFrame(...) asm("YI__LAYOUT__GetAllFrame");
-u32 func_0023ca30(...) asm("func_0023ca30");
+u32 yi_layout_get_anim_field(...) asm("yi_layout_get_anim_field");
 // Menu layout: returns the last frame of the layout, capped by its animation end if one
 // is set.
 /*TARGET 0023c5a0*/
 u32 yi_layout_get_last_frame(u32 a0) asm("_Z24yi_layout_get_last_framej");
 u32 yi_layout_get_last_frame(u32 a0) {
     s32 s1 = (s32)YI__LAYOUT__GetAllFrame(a0) - 1;
-    s32 v0 = (s32)func_0023ca30(a0, 0);
+    s32 v0 = (s32)yi_layout_get_anim_field(a0, 0);
     if (v0 != 0) {
         if (v0 < s1) {
             s1 = v0;

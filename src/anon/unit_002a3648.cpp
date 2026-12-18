@@ -143,7 +143,7 @@ struct W270It { u8 pad[8]; u16 h8; };
 extern W270Lt* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
 s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
-s32 func_002a4ad8(s32) asm("func_002a4ad8");
+s32 jm_treasure_cursor_to_world_pos(s32) asm("jm_treasure_cursor_to_world_pos");
 s32 menu_mode_is_8_or_33(void) asm("menu_mode_is_8_or_33");
 s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 W270It* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
@@ -164,7 +164,7 @@ void Tz__JmTreasure__UpdateItemMess(void) {
         W270_wtarget(jm_treasure_list + 0x982c, 0, 32);
         return;
     }
-    s32 b = func_002a4ad8(-1);
+    s32 b = jm_treasure_cursor_to_world_pos(-1);
     W270Le* e = (W270Le*)((u32)(b * 8) + (u32)jm_treasure_work->ent[a].list);
     u32 id = e->h6;
     if (e->b1) {

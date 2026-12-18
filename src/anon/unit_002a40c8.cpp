@@ -546,8 +546,8 @@ s32 Tz__JmTreasure__Cur2WorldId(u8*) asm("Tz__JmTreasure__Cur2WorldId");
 // Journal treasure page: turns cursor index `a` (the current cursor when < 0) into the
 // position within its world's list, by subtracting the rows of the worlds before it.
 /*TARGET 002a4ad8*/
-s32 func_002a4ad8(s32 a) asm("func_002a4ad8");
-s32 func_002a4ad8(s32 a)
+s32 jm_treasure_cursor_to_world_pos(s32 a) asm("jm_treasure_cursor_to_world_pos");
+s32 jm_treasure_cursor_to_world_pos(s32 a)
 {
     if (a < 0) a = jm_treasure_work->cursor;
     s32 n = Tz__JmTreasure__Cur2WorldId((u8*)jm_treasure_work->top_row + a / 8);

@@ -46,8 +46,8 @@ static inline void w317upd(void* p) {
 // Updates the sprites of the HECO small menu: its two header sprites and the 4 rows of 8
 // list sprites.
 /*TARGET 00246f80*/
-void func_00246f80(void) asm("func_00246f80");
-void func_00246f80(void) {
+void heco_update_sprites(void) asm("heco_update_sprites");
+void heco_update_sprites(void) {
     w317upd(&heco_sel_info->b0);
     w317upd(&heco_sel_info->b1);
     s32 k = 0;

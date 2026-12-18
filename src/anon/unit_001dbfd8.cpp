@@ -450,8 +450,8 @@ bool state_gate_flags(RyjEffectObj* p) {
 namespace n001dc790 {
 s32 state_gate_flags(void*) asm("state_gate_flags");
 // Returns 1 if the effect is blocked or flagged hidden.
-s32 func_001dc790(RyjEffectObj* p) asm("func_001dc790");
-s32 func_001dc790(RyjEffectObj* p) {
+s32 ryj_effect_is_blocked_or_hidden(RyjEffectObj* p) asm("ryj_effect_is_blocked_or_hidden");
+s32 ryj_effect_is_blocked_or_hidden(RyjEffectObj* p) {
     s32 r = 0;
     if (state_gate_flags(p) || (p->flags & 0x200000)) r = 1;
     return r;
