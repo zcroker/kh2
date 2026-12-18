@@ -1624,7 +1624,7 @@ void Ti__MGHachimitsuPo___OVR_post_exec(u8* a0) {
     if (!s) return;
     if (Ti__MGHachimitsu__check_collision(s, a0, (u8*)po->field_b20, (u8*)po->field_b60) <= 0) return;
     po->step_positive = po->horizontal_pos < 0.0f;
-    ((UF*)&po->hit_timer)->f = func_002d73f0(s)->field_34;
+    ((UF*)&po->hit_timer)->f = func_002d73f0(s)->hit_time;
     if (((HmGame*)s)->field_98 == 1) func_001d86a0(-1, 0);
 }
 }  // namespace n002dbb88
@@ -1801,7 +1801,7 @@ f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) {
     if (po->separate_blow) {
         po->horizontal_pos = r.x + po->horizontal_vel * dk_vsync_func_frame_time;
     } else if (po->hit_timer > r.y) {
-        f32 s = func_002d73f0(cam)->field_30;
+        f32 s = func_002d73f0(cam)->hit_speed;
         f32 dt = dk_vsync_func_frame_time;
         po->horizontal_pos = r.x + (po->step_positive ? s : -s) * dt;
         po->hit_timer -= dk_vsync_func_frame_time;

@@ -58,15 +58,15 @@ YS_CHECK_OFFSET(YsPlayerObj, command_phase, 0xb64);
 // YS::ABILITY record returned by YS::PARTY::get_ability (func_00177860); only the floats player.cpp reads.
 struct YsAbility {
     u8 pad_0x0[0x40];
-    f32 field_40;    // 0x040 speed scale (state 2 of the sheet)
+    f32 drive_drain_form2;    // 0x040 speed scale (state 2 of the sheet)
     u8 pad_0x44[0x10];
-    f32 field_54;    // 0x054
+    f32 drive_gain_form1;    // 0x054
     u8 pad_0x58[0x14];
-    f32 field_6c;    // 0x06c speed scale (state 3 of the sheet)
+    f32 drive_drain_form3;    // 0x06c speed scale (state 3 of the sheet)
 };
-YS_CHECK_OFFSET(YsAbility, field_40, 0x40);
-YS_CHECK_OFFSET(YsAbility, field_54, 0x54);
-YS_CHECK_OFFSET(YsAbility, field_6c, 0x6c);
+YS_CHECK_OFFSET(YsAbility, drive_drain_form2, 0x40);
+YS_CHECK_OFFSET(YsAbility, drive_gain_form1, 0x54);
+YS_CHECK_OFFSET(YsAbility, drive_drain_form3, 0x6c);
 
 // ys_pref_player tuning record; only the field read through a byte pointer here.
 struct YsPrefPlayer {

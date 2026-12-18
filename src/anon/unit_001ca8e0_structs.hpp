@@ -16,11 +16,11 @@ struct YsPrizeEffectPo {
     u32 field_54;         // 0x54 last constructor argument
     u32 field_58;         // 0x58 cleared by the constructor
     u8 pad_5c[0x90 - 0x5c];
-    f32 field_90[4];      // 0x90 vector; [3] (0x9c) scales it in the fall phase
+    f32 fly_offset[4];      // 0x90 vector; [3] (0x9c) scales it in the fall phase
 };
 U1CA8E0_CHECK(YsPrizeEffectPo, field_54, 0x54);
 U1CA8E0_CHECK(YsPrizeEffectPo, field_58, 0x58);
-U1CA8E0_CHECK(YsPrizeEffectPo, field_90, 0x90);
+U1CA8E0_CHECK(YsPrizeEffectPo, fly_offset, 0x90);
 
 // Size block holder reached from YS::PRIZE_PO (+0x9f4, then +0x14).
 struct YsPrizePoBlock {

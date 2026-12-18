@@ -1846,7 +1846,7 @@ s32 YS__SHEET__adjust_lose_count(u8* p, s32 n)
 {
     if (n <= 0) return n;
     if (!(ys_status_flags & 0x20000)) return n;
-    s32 c = func_001ba158()->field_8 + 1;
+    s32 c = func_001ba158()->ally_count + 1;
     if (c < 2) return n;
     if (YS__OBJ__is_exist((u8*)((YsSheet*)p)->owner) && (((YsSheet*)p)->owner_obj->flags_588 & 0x80)) {
         n /= c;

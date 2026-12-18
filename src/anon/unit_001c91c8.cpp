@@ -36,7 +36,7 @@ void YS__ACTION_LKDASH__start(void* unused, u8* p) {
     po->flags_10c = (po->flags_10c | 0x10) & ~0x20;
     YS__MOTION__start_2(p + 320, 202, 0.0f, 0.0f);
     func_0017f5e0(p + 320, 201, 0, 0.0f, 0.0f);
-    po->field_f0 = ((U1c91c8Cfg*)ys_pref_player)->field_c0;
+    po->field_f0 = ((U1c91c8Cfg*)ys_pref_player)->coast_time;
 }
 }  // namespace n001c91c8
 
@@ -149,12 +149,12 @@ V94c8 func_001c94c8(void* self, u8* o) {
     if (fl & 0x10) {
         U1c91c8Param* t = (U1c91c8Param*)po->param;
         po->movement[3] = t->dash_speed;
-        v = t->field_28;
+        v = t->dash_limit;
     } else if (fl & 0x20) {
         po->movement[3] = 0.0f;
-        v = ((U1c91c8Cfg*)ys_pref_player)->field_c8;
+        v = ((U1c91c8Cfg*)ys_pref_player)->stop_limit;
     } else {
-        if (0.0f < po->movement[3]) po->movement[3] = ((U1c91c8Cfg*)ys_pref_player)->field_cc;
+        if (0.0f < po->movement[3]) po->movement[3] = ((U1c91c8Cfg*)ys_pref_player)->coast_speed;
         f32 t = po->field_f0 - dk_vsync_func_frame_time;
         po->field_f0 = t;
         if (t <= 0.0f) {
@@ -163,7 +163,7 @@ V94c8 func_001c94c8(void* self, u8* o) {
             func_0017f5e0(o + 320, 0, 0, 0.0f, 0.0f);
             po->flags_10c |= 0x20;
         }
-        v = ((U1c91c8Cfg*)ys_pref_player)->field_c4;
+        v = ((U1c91c8Cfg*)ys_pref_player)->coast_limit;
     }
     return kn__MotionPrototype0__calcLimitValue(o, v, v);
 }

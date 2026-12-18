@@ -565,10 +565,10 @@ void YS__PLAYER___OVR_pre_exec(u8* p)
         if (!func_001917c0()) s *= ((YsPrefPlayer*)ys_pref_player)->time_scale;
         switch (YS_PLAYER(p)->sheet->drive_form) {
         case 2:
-            s *= ((YsAbility*)func_00177860(p))->field_40;
+            s *= ((YsAbility*)func_00177860(p))->drive_drain_form2;
             break;
         case 3:
-            s *= ((YsAbility*)func_00177860(p))->field_6c;
+            s *= ((YsAbility*)func_00177860(p))->drive_drain_form3;
             break;
         }
         YS__SHEET__add_drive_time((u8*)YS_PLAYER(p)->sheet, -s);
@@ -2132,7 +2132,7 @@ void YS__PLAYER___OVR_add_hp(u32 obj, u32 amount, u32 hpArg2, u32 hpArg3) {
                 driveGain = driveGain / fDivisor;
 
                 YsAbility* ability = (YsAbility*)func_00177860(savedObj);
-                fDivisor = ability->field_54;
+                fDivisor = ability->drive_gain_form1;
                 driveGain = driveGain * fDivisor;
                 YS__PLAYER__add_drive(savedObj, driveGain);
             }

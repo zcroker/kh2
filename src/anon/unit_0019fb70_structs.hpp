@@ -99,9 +99,9 @@ typedef char check_YsSysTables_atkp[(offsetof(YsSysTables, atkp) == 0x4) ? 1 : -
 struct YsWorldWork {
     u32 world;              // 0x0 current world id
     u32 field_4;            // 0x4
-    s32 field_8;            // 0x8 adjust_lose_count uses field_8 + 1
+    s32 ally_count;            // 0x8 adjust_lose_count uses ally_count + 1
 };
-typedef char check_YsWorldWork_field_8[(offsetof(YsWorldWork, field_8) == 0x8) ? 1 : -1];
+typedef char check_YsWorldWork_field_8[(offsetof(YsWorldWork, ally_count) == 0x8) ? 1 : -1];
 
 // Item parameter record from YS__ITEM_TABLE__get_param (read by YS__SHEET__apply_item).
 struct YsItemParam {

@@ -69,7 +69,7 @@ void func_001ce740(u32 a, u8* o) {
     } else {
         if (f & 0x40000) ob->flags_10c = f | 0x80000;
         if (ob->movement[3] == 0.0f) *(Vq*)ob->movement = YS__OBJ__get_wish_dir();
-        ob->movement[3] = ob->param_ce6e8->field_24;
+        ob->movement[3] = ob->param_ce6e8->jump_speed;
     }
     YS__ACTION_JUMP__control(a, o);
 }
@@ -124,8 +124,8 @@ u32 YS__LIGHTCYCLE__LIGHTCYCLE_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
     ((LightCycle*)r16)->req = 0u;
     r4 = (u32)((s32)r4 + (12));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__Mg2DTron__Mg2DTron)(r4, r5, r6, r7, r8, r9, r10, r11);
-    ((LightCycle*)r16)->field_34 = 0u;
-    ((LightCycle*)r16)->field_38 = 0u;
+    ((LightCycle*)r16)->req1_arg = 0u;
+    ((LightCycle*)r16)->req2_arg = 0u;
     return r2;
 }
 }  // namespace n001ce880
@@ -142,8 +142,8 @@ u32 YS__LIGHTCYCLE__LIGHTCYCLE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
     ((LightCycle*)r16)->req = 0u;
     r4 = (u32)((s32)r4 + (12));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__Mg2DTron__Mg2DTron)(r4, r5, r6, r7, r8, r9, r10, r11);
-    ((LightCycle*)r16)->field_34 = 0u;
-    ((LightCycle*)r16)->field_38 = 0u;
+    ((LightCycle*)r16)->req1_arg = 0u;
+    ((LightCycle*)r16)->req2_arg = 0u;
     return r2;
 }
 }  // namespace n001ce8b8
@@ -353,7 +353,7 @@ void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) {
         ((LightCycle*)lightCycle)->req = t;
 
         u32 p2 = ys_lightcycle_instance;
-        ((LightCycle*)p2)->field_34 = a0;
+        ((LightCycle*)p2)->req1_arg = a0;
         return;
     }
 
@@ -363,7 +363,7 @@ void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) {
     ((LightCycle*)lightCycle)->req = t;
 
     u32 p2 = ys_lightcycle_instance;
-    ((LightCycle*)p2)->field_38 = a0;
+    ((LightCycle*)p2)->req2_arg = a0;
 }
 }  // namespace n001cec70
 
@@ -401,10 +401,10 @@ ret0:
     return 0;
 
 ret56:
-    return v0->field_38;
+    return v0->req2_arg;
 
 ret52:
-    return v0->field_34;
+    return v0->req1_arg;
 }
 }  // namespace n001cecc8
 

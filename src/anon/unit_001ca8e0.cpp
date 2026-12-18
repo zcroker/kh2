@@ -375,8 +375,8 @@ s32 uc1567(u8* o, u32, u32, u32) {
     ((YsPrizeEffect*)o)->timer -= dk_vsync_func_frame_time;
     if (((YsPrizeEffect*)o)->timer <= 0.0f || !YS__OBJ__is_exist(pl)) return 0;
     f32 t = ((YsPrizeEffect*)o)->timer / ys_prizeeffect_po_get_param_a;
-    QV1567b v(*(QV1567b*)((YsPrizeEffectPo*)o)->field_90);
-    v.scale(((YsPrizeEffectPo*)o)->field_90[3] * t);
+    QV1567b v(*(QV1567b*)((YsPrizeEffectPo*)o)->fly_offset);
+    v.scale(((YsPrizeEffectPo*)o)->fly_offset[3] * t);
     v.w = 1.0f;
     QM1567b m;
     fmatrix_set_identity(&m);

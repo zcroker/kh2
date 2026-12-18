@@ -123,14 +123,14 @@ struct HmCfg {
     u8 pad_0x14[0x14];
     f32 field_28;        // 0x28
     f32 field_2c;        // 0x2c, angle
-    f32 field_30;        // 0x30, horizontal speed of the po
-    f32 field_34;        // 0x34, copied to HmPo::field_bf0 on a hit
+    f32 hit_speed;        // 0x30, horizontal speed of the po
+    f32 hit_time;        // 0x34, copied to HmPo::hit_timer on a hit
     u8 pad_0x38[0x8];
     f32 field_40;        // 0x40
 };
 HM_CHECK(HmCfg, near, 0xc);
 HM_CHECK(HmCfg, field_28, 0x28);
-HM_CHECK(HmCfg, field_34, 0x34);
+HM_CHECK(HmCfg, hit_time, 0x34);
 HM_CHECK(HmCfg, field_40, 0x40);
 
 // Ti::MGHachimitsu (the current minigame, ti_mini_game_current; partial).

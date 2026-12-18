@@ -13,7 +13,7 @@
 // YS OBJ (game object; player, TRPLAYER). Only the fields used in unit_001ce6e8.cpp.
 struct YsObjParam {            // pointed to by YsObj1ce6e8::param (+0x12c)
     u8 pad_0x0[0x24];
-    f32 field_24;              // copied into YsObj1ce6e8::field_10[3] while jumping
+    f32 jump_speed;              // copied into YsObj1ce6e8::movement[3] while jumping
     f32 field_28;
     f32 field_2c;
 };
@@ -40,7 +40,7 @@ typedef char check_YsObj_b68[(offsetof(YsObj1ce6e8, field_b68) == 0xb68) ? 1 : -
 typedef char check_YsObj_b6c[(offsetof(YsObj1ce6e8, attached) == 0xb6c) ? 1 : -1];
 typedef char check_YsObj_b70[(offsetof(YsObj1ce6e8, turn_state) == 0xb70) ? 1 : -1];
 typedef char check_YsObj_b74[(offsetof(YsObj1ce6e8, singleton_se) == 0xb74) ? 1 : -1];
-typedef char check_YsObjParam_24[(offsetof(YsObjParam, field_24) == 0x24) ? 1 : -1];
+typedef char check_YsObjParam_24[(offsetof(YsObjParam, jump_speed) == 0x24) ? 1 : -1];
 typedef char check_YsObjParam_2c[(offsetof(YsObjParam, field_2c) == 0x2c) ? 1 : -1];
 
 // YS LIGHTCYCLE state (ys_lightcycle_instance), 60 bytes (YS__LIGHTCYCLE__Init allocates 60).
@@ -49,13 +49,13 @@ struct LightCycle {
     u32 sides;                 // 0x04 bit 0 / bit 1: per-side enable, passed to Tz__Mg2DTron__CreateSeq
     u32 req;                   // 0x08 bit 0 / bit 1 requests
     u8 tron[40];               // 0x0c Tz::Mg2DTron
-    u32 field_34;              // 0x34 value for req bit 0 (returned for state 1..2)
-    u32 field_38;              // 0x38 value for req bit 1 (returned for state 3)
+    u32 req1_arg;              // 0x34 value for req bit 0 (returned for state 1..2)
+    u32 req2_arg;              // 0x38 value for req bit 1 (returned for state 3)
 };
 typedef char check_LightCycle_4[(offsetof(LightCycle, sides) == 0x4) ? 1 : -1];
 typedef char check_LightCycle_8[(offsetof(LightCycle, req) == 0x8) ? 1 : -1];
 typedef char check_LightCycle_c[(offsetof(LightCycle, tron) == 0xc) ? 1 : -1];
-typedef char check_LightCycle_34[(offsetof(LightCycle, field_34) == 0x34) ? 1 : -1];
-typedef char check_LightCycle_38[(offsetof(LightCycle, field_38) == 0x38) ? 1 : -1];
+typedef char check_LightCycle_34[(offsetof(LightCycle, req1_arg) == 0x34) ? 1 : -1];
+typedef char check_LightCycle_38[(offsetof(LightCycle, req2_arg) == 0x38) ? 1 : -1];
 typedef char check_LightCycle_size[(sizeof(LightCycle) == 60) ? 1 : -1];
 #endif
