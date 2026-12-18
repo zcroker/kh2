@@ -6,8 +6,8 @@ u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32);
 u32 kn__Model__dtor_base(u32, u32, u32, u32);  // set_vtbl_347940
 u32 kn__Motion__dtor_base(u32, u32, u32, u32);  // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32);  // set_vtbl_347c00
-u32 func_001336f8(u32, u32, u32, u32);
-u32 func_00139d78(u32, u32, u32, u32);
+u32 vif1_packet_buffer_get_current(u32, u32, u32, u32);
+u32 dk_obj2d_is_registered(u32, u32, u32, u32);
 u32 func_0016a358(u32, u32, u32, u32);
 u32 func_0016cb88(u32, u32, u32, u32);
 u32 func_00181500(u32, u32, u32, u32);
@@ -16,7 +16,7 @@ u32 YS__BTLOBJ___turn_to_target(u32, u32, u32, u32);
 u32 YS__BTLOBJ___turn_to_target_range(u32, u32, u32, u32);
 u32 func_0018c598(u32, u32, u32, u32);
 u32 func_0018ca90(u32, u32, u32, u32);
-u32 func_00194830(u32, u32, u32, u32);
+u32 YS__AREAINFO__test_bit(u32, u32, u32, u32);
 u32 idset256_contains(u32, u32, u32, u32);
 u32 func_00195858(u32, u32, u32, u32);
 u32 YS__SHEET__is_mpdrive(u32, u32, u32, u32);
@@ -26,7 +26,7 @@ u32 func_001a4e30(u32, u32, u32, u32);
 u32 func_001a8450(u32, u32, u32, u32);
 u32 get_flag_bit0(u32, u32, u32, u32);
 u32 YS__VOICE__dtor_base(u32, u32, u32, u32);
-u32 func_001b0330(u32, u32, u32, u32);
+u32 YS__VOICE__stop(u32, u32, u32, u32);
 u32 YS__COMMAND_ELEM__Get(u32, u32, u32, u32);
 u32 func_001c0cd8(u32, u32, u32, u32);
 u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32);
@@ -48,12 +48,12 @@ u32 func_00237238(u32, u32, u32, u32);
 u32 YI__SEQUENCE__dtor_base(u32, u32, u32, u32);  // set_vtbl_36eb28_then_call
 u32 func_0023aa98(u32, u32, u32, u32);
 u32 func_0023c300(u32, u32, u32, u32);
-u32 func_0023f8c8(u32, u32, u32, u32);
+u32 layfile_release(u32, u32, u32, u32);
 u32 func_00242708(u32, u32, u32, u32);
 u32 func_00242ea8(u32, u32, u32, u32);
 u32 func_00252098(u32, u32, u32, u32);
-u32 func_00257780(u32, u32, u32, u32);
-u32 func_00257910(u32, u32, u32, u32);
+u32 cmtop_any_obj_exists(u32, u32, u32, u32);
+u32 cmtop_any_list_obj_exists(u32, u32, u32, u32);
 u32 func_00281340(u32, u32, u32, u32);
 u32 Tz__Mg2DTron__dtor(u32, u32, u32, u32);
 u32 func_002908f0(u32, u32, u32, u32);

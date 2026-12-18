@@ -69,15 +69,15 @@ void dk__TREASURE_BOX_INFO__init(u8* p, u32 a, u32 b) {
 
 // ---- 00137630 from src/anon/batch_w65.cpp
 namespace n00137630 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 void YS__ITEMPIC__FreeImageData(u32) asm("YS__ITEMPIC__FreeImageData");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) asm("dk__TREASURE_BOX_INFO__destroy");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) {
     if (((TreasureObj*)p)->image_data) {
-        if (func_00139d78(p + 448)) func_00139510(p + 448);
-        if (func_00139d78(p + 896)) func_00139510(p + 896);
+        if (dk_obj2d_is_registered(p + 448)) func_00139510(p + 448);
+        if (dk_obj2d_is_registered(p + 896)) func_00139510(p + 896);
         YS__ITEMPIC__FreeImageData(((TreasureObj*)p)->image_data);
     }
     YS__SIGNAL__Call(36, 0);
@@ -203,7 +203,7 @@ void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00137930 from src/anon/batch_w66.cpp
 namespace n00137930 {
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
 struct VObj { void (**vt)(VObj*); };
 extern VObj* D_00347d5c asm("D_00347d5c");
@@ -215,8 +215,8 @@ void dk__TREASURE_EVENT_INFO__destroy(u8* p) {
     u8* b = p + 896;
     u8* a = p + 448;
     if (((TreasureObj*)p)->image_data) {
-        if (func_00139d78(a)) func_00139510(a);
-        if (func_00139d78(b)) func_00139510(b);
+        if (dk_obj2d_is_registered(a)) func_00139510(a);
+        if (dk_obj2d_is_registered(b)) func_00139510(b);
         (*(void (**)(VObj*))((u8*)D_00347d5c->vt + 20))(D_00347d5c);
         YS__ITEMPIC__FreeImageData(((TreasureObj*)p)->image_data);
     }
@@ -397,7 +397,7 @@ struct W1622Mgr {
 };
 void dk__TREASURE_BOX_INFO__init(W1622Item1*, u32, u32) asm("dk__TREASURE_BOX_INFO__init");
 void dk_treasure_box_info_init(W1622Item2*, u32*) asm("dk_treasure_box_info_init");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__TREASURE_INFO__update(W1622Mgr* m) asm("dk__TREASURE_INFO__update");
 void dk__TREASURE_INFO__update(W1622Mgr* m) {
     if (!m->q1.empty()) {
@@ -406,7 +406,7 @@ void dk__TREASURE_INFO__update(W1622Mgr* m) {
             dk__TREASURE_BOX_INFO__init(cur, cur->f520, cur->f524);
             m->f1.clearBusy();
             if (m->f1.more() == true) cur->rate = 0;
-        } else if (!func_00139d78(cur)) {
+        } else if (!dk_obj2d_is_registered(cur)) {
             *cur = m->q1.pop();
             m->f1.setBusy();
             m->f1.setMore(!m->q1.empty());
@@ -418,7 +418,7 @@ void dk__TREASURE_INFO__update(W1622Mgr* m) {
             dk_treasure_box_info_init(cur, cur->tail);
             m->f2.clearBusy();
             if (m->f2.more() == true) cur->rate = 0;
-        } else if (!func_00139d78(cur)) {
+        } else if (!dk_obj2d_is_registered(cur)) {
             *cur = m->q2.pop();
             m->f2.setBusy();
             m->f2.setMore(!m->q2.empty());
@@ -441,8 +441,8 @@ extern u32 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u32 dk_treasure_prize_info_vtable[] asm("dk_treasure_prize_info_vtable");
 extern u8* volatile D_00347d64 asm("D_00347d64");
 typedef u8* (*AllocFn)(void*, u32, u32);
-void u_call0_00137fb8(void) asm("_Z16u_call0_00137fb8v");
-void u_call0_00137fb8(void) {
+void dk_treasure_info_create_manager(void) asm("_Z31dk_treasure_info_create_managerv");
+void dk_treasure_info_create_manager(void) {
     void** a = *(void***)(dk_obj2d_heap + 20);
     u8* p = (*(AllocFn*)*a)(a, 18320, 0);
     ((TreasureInfoMgr*)p)->field_c = 0;
@@ -657,7 +657,7 @@ void dk__TREASURE_INFO__createEventInfo(void)
 // ---- 00138440 from src/harata/libdk/treasure_info.cpp
 namespace n00138440 {
 extern u32 D_00347d60 asm("D_00347d60");
-extern "C" u32 dk_treasure_info_open_event_info(u32) asm("_Z16u_call4_00139d78jjjj");
+extern "C" u32 dk_treasure_info_open_event_info(u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 }  // namespace n00138440
 namespace dk {
 u32 TREASURE_INFO::isEventInfoExist() { using namespace ::n00138440; using ::n00138440::D_00347d60; using ::n00138440::dk_treasure_info_open_event_info;

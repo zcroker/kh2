@@ -206,14 +206,14 @@ u32 func_00233c00(u32 f) { return (u32)((f32)((u32)(f32)f % 60) * 1.6666666f); }
 
 // 00233c98 (was src/anon/batch_w25.cpp)
 namespace n00233c98 {
-void u_call0_00233c98(void) asm("_Z16u_call0_00233c98v");
+void memcard_system_init(void) asm("_Z19memcard_system_initv");
 // Clears a 256-entry u64 table; the original has a 3-nop pad in the loop (asm).
 extern u64 D_01dadc00[] asm("D_01dadc00");
 void sceMcInit(void) asm("sceMcInit");
 void YI__MCARD__Init(void) asm("YI__MCARD__Init");
 /*TARGET 00233c98*/
-void u_call0_00233c98(void) asm("_Z16u_call0_00233c98v");
-void u_call0_00233c98(void) {
+void memcard_system_init(void) asm("_Z19memcard_system_initv");
+void memcard_system_init(void) {
     s32 i;
     u64* p;
     sceMcInit();

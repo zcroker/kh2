@@ -404,7 +404,7 @@ namespace p7 {
 void field_static_init_destruct(u32, u32, u32, u32) asm("_Z26field_static_init_destructjjjj");
 void YS__OBJ__StopEndAll(u32, u32, u32, u32) asm("_Z19YS__OBJ__StopEndAlljjjj");
 void idset256_add(u32, u32, u32, u32) asm("_Z12idset256_addjjjj");
-void u_call0_001d3b68(void) asm("_Z16u_call0_001d3b68v");
+void ATTRACT_delete_all(void) asm("_Z18ATTRACT_delete_allv");
 void u_call4_002908f0(u32, u32, u32, u32) asm("_Z16u_call4_002908f0jjjj");
 struct S102c90 {
     void* vt;

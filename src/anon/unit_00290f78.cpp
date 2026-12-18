@@ -26,7 +26,7 @@ struct U290ItemEntry { u8 pad_0x0[8]; u16 field_8; };
 
 // 00290f78 (from src/tozawa/item_stat.cpp)
 namespace Tz {
-u32 u_call4_00139d78_is(u32) asm("_Z16u_call4_00139d78jjjj");
+u32 u_call4_00139d78_is(u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 void dk_Sprite_setNum_raw_is(u32, u32) asm("_ZN2dk6Sprite6setNumEi");
 u32 wtarget_002fde18_is(u32, u32, u32) asm("_Z6memsetjjjj");
 void func_00290d68_is(...) asm("Tz__ItemStat__CreateSeq");
@@ -75,7 +75,7 @@ void* ItemStat::ClearSeq() {
 
 // 00291068 (from src/tozawa/item_stat.cpp)
 namespace Tz {
-u32 u_call4_00139d78_is(u32) asm("_Z16u_call4_00139d78jjjj");
+u32 u_call4_00139d78_is(u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 void dk_Sprite_setNum_raw_is(u32, u32) asm("_ZN2dk6Sprite6setNumEi");
 u32 wtarget_002fde18_is(u32, u32, u32) asm("_Z6memsetjjjj");
 void func_00290d68_is(...) asm("Tz__ItemStat__CreateSeq");
@@ -119,7 +119,7 @@ void Tz__ItemStat__CreateEquip(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) 
 
 // 002911f8 (from src/anon/auto80_199_queue.cpp)
 namespace n002911f8 {
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 void Tz__ItemStat__isExist(u32 self) asm("Tz__ItemStat__isExist");
 void Tz__ItemStat__isExist(u32 self) {
     u32 s16 = self;
@@ -127,10 +127,10 @@ void Tz__ItemStat__isExist(u32 self) {
     u32 s18 = self;
 
     for (;;) {
-        if (func_00139d78(s16 + 4) != 0) {
+        if (dk_obj2d_is_registered(s16 + 4) != 0) {
             break;
         }
-        if (func_00139d78(s16 + 2184) != 0) {
+        if (dk_obj2d_is_registered(s16 + 2184) != 0) {
             break;
         }
         s17 += 1;
@@ -144,7 +144,7 @@ void Tz__ItemStat__isExist(u32 self) {
             s17 = 0;
             u32 arg = s16;
             for (;;) {
-                if (func_00139d78(arg) != 0) {
+                if (dk_obj2d_is_registered(arg) != 0) {
                     break;
                 }
                 s17 += 1;
@@ -164,10 +164,10 @@ void Tz__ItemStat__isExist(u32 self) {
 namespace n00291288 {
 struct VObj { void** vt; };
 typedef DkSpriteMessage SprMsg;
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 00265ab8: stop every active effect slot.
 typedef void (*VoidFn)(void*);
-static inline void StopIfActive(VObj* o) { if (func_00139d78(o)) ((VoidFn)o->vt[5])(o); }
+static inline void StopIfActive(VObj* o) { if (dk_obj2d_is_registered(o)) ((VoidFn)o->vt[5])(o); }
 // 00291288
 void statwin_stop_all_parts(u8* self) asm("statwin_stop_all_parts");
 void statwin_stop_all_parts(u8* self)

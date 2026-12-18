@@ -244,7 +244,7 @@ u32 value_approach_step_frame(u32 a0) {
 
 // 0014f118 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n0014f118 {
-u32 func_00137fb8() asm("_Z13func_00137fb8v");
+u32 dk_treasure_info_create_manager() asm("_Z31dk_treasure_info_create_managerv");
 u32 dk__LockOn__init() asm("_Z16dk__LockOn__initv");
 u32 func_0015b770() asm("_Z13func_0015b770v");
 u32 dk__LEVELUP_INFO__init() asm("_Z22dk__LEVELUP_INFO__initv");
@@ -260,7 +260,7 @@ u32 func_0014f118(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_0015b770();
     u32 (*fp_call0_0013e688)() = dk__LockOn__init;
     r2 = fp_call0_0013e688();
-    u32 (*fp_call0_00137fb8)() = func_00137fb8;
+    u32 (*fp_call0_00137fb8)() = dk_treasure_info_create_manager;
     r2 = fp_call0_00137fb8();
     return dk__LEVELUP_INFO__init();
 }
@@ -405,8 +405,8 @@ void dk__LAYER_MISSION__off(BD_VALUE* bd) { dk__INFORMATION__off(bd); }
 // 0014f268 (was src/anon/tiny_jal_tail_wrappers.cpp)
 namespace n0014f268 {
 // zero_global_byte_b
-u32 func_0015c0f8() asm("_Z13func_0015c0f8v");
-u32 func_0013d820() asm("_Z13func_0013d820v");
+u32 dk_radar_create() asm("_Z15dk_radar_createv");
+u32 dk_gauge_draw_create_all() asm("_Z24dk_gauge_draw_create_allv");
 /*TARGET 0014f268*/
 // 0013a6d0: moved to src/harata/libdk/field2dd.cpp
 
@@ -415,25 +415,25 @@ u32 func_0014f268(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f268jjjj");
 
 u32 func_0014f268(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_0015c0f8();
-    return func_0013d820();
+    r2 = dk_radar_create();
+    return dk_gauge_draw_create_all();
 }
 }  // namespace n0014f268
 
 // 0014f288 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n0014f288 {
-u32 func_0013b458() asm("_Z13func_0013b458v");
-u32 func_0013d9e0() asm("_Z13func_0013d9e0v");
-u32 func_0015c1b0() asm("_Z13func_0015c1b0v");
+u32 dk_command_draw_shutdown() asm("_Z24dk_command_draw_shutdownv");
+u32 dk_gauge_draw_destroy_all() asm("_Z25dk_gauge_draw_destroy_allv");
+u32 dk_radar_destroy() asm("_Z16dk_radar_destroyv");
 /*TARGET 0014f288*/
 u32 dk__LAYER_COMMON__finalizer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__LAYER_COMMON__finalizerjjjj");
 u32 dk__LAYER_COMMON__finalizer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call0_0013d9e0)() = func_0013d9e0;
+    u32 (*fp_call0_0013d9e0)() = dk_gauge_draw_destroy_all;
     r2 = fp_call0_0013d9e0();
-    u32 (*fp_call0_0013b458)() = func_0013b458;
+    u32 (*fp_call0_0013b458)() = dk_command_draw_shutdown;
     r2 = fp_call0_0013b458();
-    return func_0015c1b0();
+    return dk_radar_destroy();
 }
 }  // namespace n0014f288
 
@@ -442,7 +442,7 @@ namespace n0014f2b0 {
 u32 dk__COMMAND_DRAW__on() asm("_Z20dk__COMMAND_DRAW__onv");
 u32 dk__GAUGE_DRAW__on() asm("_Z18dk__GAUGE_DRAW__onv");
 u32 func_0014f2b0() asm("_Z13func_0014f2b0jjjj");
-u32 func_0015c1f0() asm("_Z13func_0015c1f0v");
+u32 dk_radar_enable() asm("_Z15dk_radar_enablev");
 /*TARGET 0014f2b0*/
 u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f2b0jjjj");
 u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -451,7 +451,7 @@ u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_0013daf8();
     u32 (*fp_call0_0013b4b0)() = dk__COMMAND_DRAW__on;
     r2 = fp_call0_0013b4b0();
-    return func_0015c1f0();
+    return dk_radar_enable();
 }
 }  // namespace n0014f2b0
 
@@ -460,7 +460,7 @@ namespace n0014f2d8 {
 u32 dk__COMMAND_DRAW__off() asm("_Z21dk__COMMAND_DRAW__offv");
 u32 dk__GAUGE_DRAW__off() asm("_Z19dk__GAUGE_DRAW__offv");
 u32 func_0014f2d8() asm("_Z13func_0014f2d8jjjj");
-u32 func_0015c210() asm("_Z13func_0015c210v");
+u32 dk_radar_disable() asm("_Z16dk_radar_disablev");
 /*TARGET 0014f2d8*/
 u32 func_0014f2d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f2d8jjjj");
 u32 func_0014f2d8(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -469,7 +469,7 @@ u32 func_0014f2d8(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_0013db60();
     u32 (*fp_call0_0013b508)() = dk__COMMAND_DRAW__off;
     r2 = fp_call0_0013b508();
-    return func_0015c210();
+    return dk_radar_disable();
 }
 }  // namespace n0014f2d8
 
@@ -603,7 +603,7 @@ void dk__INFORMATION__openInformationWindow(u32 a) {
 // 0014f5d0 (was src/anon/batch_w48.cpp)
 namespace n0014f5d0 {
 // vec_copy_at416_if_diff
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x00144060: definition moved into src/anon/unit_00142c90.cpp
 
 s32 func_00150bc0(void*) asm("func_00150bc0");
@@ -615,7 +615,7 @@ void dk__INFORMATION__closeInformationWindow(s32 id) asm("dk__INFORMATION__close
 void dk__INFORMATION__closeInformationWindow(s32 id) {
     if (!func_00150bc0(D_0034a42c)) return;
     if (id != 0 && func_00150be0(D_0034a42c) != id) return;
-    if (!func_00139d78(D_0034a42c)) return;
+    if (!dk_obj2d_is_registered(D_0034a42c)) return;
     func_00150b68(D_0034a42c);
 }
 }  // namespace n0014f5d0
@@ -663,13 +663,13 @@ void dk__INFORMATION__openTimer(u32 a, u32 b, u32 c, u32 d, u32 e) {
 
 // 0014f6c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014f6c8 {
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__close(...) asm("dk__TIMER__close");
 extern u8 D_0034a428 asm("D_0034a428");
 /*TARGET 0014f6c8*/
 void dk__INFORMATION__closeTimer() asm("_Z27dk__INFORMATION__closeTimerv");
 void dk__INFORMATION__closeTimer() {
-    if (func_00139d78(*(u32*)&D_0034a428) == 0u) {
+    if (dk_obj2d_is_registered(*(u32*)&D_0034a428) == 0u) {
         return;
     }
     dk__TIMER__close(*(u32*)&D_0034a428);
@@ -678,13 +678,13 @@ void dk__INFORMATION__closeTimer() {
 
 // 0014f708 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014f708 {
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__alert(...) asm("dk__TIMER__alert");
 extern u8 D_0034a428 asm("D_0034a428");
 /*TARGET 0014f708*/
 void dk__INFORMATION__alertTimer() asm("_Z27dk__INFORMATION__alertTimerv");
 void dk__INFORMATION__alertTimer() {
-    if (func_00139d78(*(u32*)&D_0034a428) == 0u) {
+    if (dk_obj2d_is_registered(*(u32*)&D_0034a428) == 0u) {
         return;
     }
     dk__TIMER__alert(*(u32*)&D_0034a428);
@@ -693,13 +693,13 @@ void dk__INFORMATION__alertTimer() {
 
 // 0014f748 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014f748 {
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__forceLeave(...) asm("dk__TIMER__forceLeave");
 extern u8 D_0034a428 asm("D_0034a428");
 /*TARGET 0014f748*/
 void dk__INFORMATION__forceLeaveTimer() asm("_Z32dk__INFORMATION__forceLeaveTimerv");
 void dk__INFORMATION__forceLeaveTimer() {
-    if (func_00139d78(*(u32*)&D_0034a428) == 0u) {
+    if (dk_obj2d_is_registered(*(u32*)&D_0034a428) == 0u) {
         return;
     }
     dk__TIMER__forceLeave(*(u32*)&D_0034a428);
@@ -740,18 +740,18 @@ u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 namespace n0014f830 {
 // 0x00142900: definition moved into src/anon/unit_00141458.cpp
 
-int func_00139d78(void*) asm("func_00139d78");
+int dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__TIMER__close(void*) asm("dk__TIMER__close");
 /*TARGET 0014f830*/
 void dk__INFORMATION__closeHiTimer(void* p) asm("dk__INFORMATION__closeHiTimer");
 void dk__INFORMATION__closeHiTimer(void* p) {
-    if (func_00139d78(p)) dk__TIMER__close(p);
+    if (dk_obj2d_is_registered(p)) dk__TIMER__close(p);
 }
 }  // namespace n0014f830
 
 // 0014f870 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0014f870 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 0014f870*/
 // 0014b208: moved to src/anon/unit_0014b150.cpp
 
@@ -760,7 +760,7 @@ u32 dk__INFORMATION__isOpenHiTimer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30dk__
 
 u32 dk__INFORMATION__isOpenHiTimer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }
@@ -768,12 +768,12 @@ u32 dk__INFORMATION__isOpenHiTimer(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0014f890 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014f890 {
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__forceLeave(...) asm("dk__TIMER__forceLeave");
 /*TARGET 0014f890*/
 void dk__INFORMATION__forceLeaveHiTimer(u32 a0) asm("_Z34dk__INFORMATION__forceLeaveHiTimerj");
 void dk__INFORMATION__forceLeaveHiTimer(u32 a0) {
-    if (func_00139d78(a0) == 0u) {
+    if (dk_obj2d_is_registered(a0) == 0u) {
         return;
     }
     dk__TIMER__forceLeave(a0);
@@ -807,23 +807,23 @@ void* dk__INFORMATION__openCounter(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32
 
 // 0014f9a8 (was src/anon/batch_w16.cpp)
 namespace n0014f9a8 {
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__COUNTER__close(void*) asm("dk__COUNTER__close");
 /*TARGET 0014f9a8*/
 void dk__INFORMATION__closeCounter(void* p) asm("dk__INFORMATION__closeCounter");
 void dk__INFORMATION__closeCounter(void* p) {
-    if (func_00139d78(p)) dk__COUNTER__close(p);
+    if (dk_obj2d_is_registered(p)) dk__COUNTER__close(p);
 }
 }  // namespace n0014f9a8
 
 // 0014f9e8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0014f9e8 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 0014f9e8*/
 u32 dk__INFORMATION__isOpenCounter(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30dk__INFORMATION__isOpenCounterjjjj");
 u32 dk__INFORMATION__isOpenCounter(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }
@@ -832,12 +832,12 @@ u32 dk__INFORMATION__isOpenCounter(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0014fa08 (was src/anon/batch_w17.cpp)
 namespace n0014fa08 {
 void forceLeaveCounter(void* c) asm("_ZN2dk11INFORMATION17forceLeaveCounterEPNS_7COUNTERE");
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__COUNTER__forceLeave(void*) asm("dk__COUNTER__forceLeave");
 /*TARGET 0014fa08*/
 void forceLeaveCounter(void* c) asm("_ZN2dk11INFORMATION17forceLeaveCounterEPNS_7COUNTERE");
 void forceLeaveCounter(void* c) {
-    if (func_00139d78(c)) dk__COUNTER__forceLeave(c);
+    if (dk_obj2d_is_registered(c)) dk__COUNTER__forceLeave(c);
 }
 }  // namespace n0014fa08
 
@@ -864,23 +864,23 @@ void* dk__INFORMATION__openMissionGauge(s32 a, s32 b, s32 c, f32 f, s32 d, s32 e
 namespace n0014fb00 {
 // 0014d8d0: moved to src/anon/unit_0014d680.cpp
 
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__MISSION_GAUGE__close(void*) asm("dk__MISSION_GAUGE__close");
 /*TARGET 0014fb00*/
 void dk__INFORMATION__closeMissionGauge(void* p) asm("dk__INFORMATION__closeMissionGauge");
 void dk__INFORMATION__closeMissionGauge(void* p) {
-    if (func_00139d78(p)) dk__MISSION_GAUGE__close(p);
+    if (dk_obj2d_is_registered(p)) dk__MISSION_GAUGE__close(p);
 }
 }  // namespace n0014fb00
 
 // 0014fb40 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0014fb40 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 0014fb40*/
 u32 dk__INFORMATION__isOpenMissionGauge(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35dk__INFORMATION__isOpenMissionGaugejjjj");
 u32 dk__INFORMATION__isOpenMissionGauge(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }
@@ -888,13 +888,13 @@ u32 dk__INFORMATION__isOpenMissionGauge(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0014fb60 (was src/anon/batch_w19.cpp)
 namespace n0014fb60 {
-u8 func_00139d78(void*) asm("func_00139d78");
+u8 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__MISSION_GAUGE__forceLeave(void*) asm("dk__MISSION_GAUGE__forceLeave");
 void force_leave_mission_gauge(void* g) asm("_ZN2dk11INFORMATION22forceLeaveMissionGaugeEPNS_13MISSION_GAUGEE");
 /*TARGET 0014fb60*/
 void force_leave_mission_gauge(void* g) asm("_ZN2dk11INFORMATION22forceLeaveMissionGaugeEPNS_13MISSION_GAUGEE");
 void force_leave_mission_gauge(void* g) {
-    if (func_00139d78(g)) dk__MISSION_GAUGE__forceLeave(g);
+    if (dk_obj2d_is_registered(g)) dk__MISSION_GAUGE__forceLeave(g);
 }
 }  // namespace n0014fb60
 
@@ -1250,7 +1250,7 @@ namespace n00150328 {
 extern u8 D_0034a4f0[] asm("D_0034a4f0");
 extern u8 D_0034a518[] asm("D_0034a518");
 void dk__INFO_BASE__update(void*) asm("dk__INFO_BASE__update");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__COUNTER__forceLeave(void*) asm("dk__COUNTER__forceLeave");
 void func_00138c40(void*, u32, u32) asm("func_00138c40");
 void func_00150260(void*, u32, s32, s32*) asm("func_00150260");
@@ -1264,7 +1264,7 @@ void dk__COUNTER__update(u8* self) {
     DkCounter* c = (DkCounter*)self;
     dk__INFO_BASE__update(self);
     if (c->closing == 1) {
-        if (!func_00139d78(self + 840)) dk__COUNTER__forceLeave(self);
+        if (!dk_obj2d_is_registered(self + 840)) dk__COUNTER__forceLeave(self);
         return;
     }
     func_00138c40(self + 840, c->base.pos_x, c->base.pos_y);
@@ -1377,7 +1377,7 @@ void dk__COUNTER__close(u32 a0) {
 
 // 001506e0 (was src/anon/batch_w91.cpp)
 namespace n001506e0 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00139510(void*) asm("func_00139510");
 // --- 001506e0
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
@@ -1387,10 +1387,10 @@ struct Own506 { void (**vt)(Own506*); u8 pad[44]; u8 sub[792]; Ent506 e[13]; };
 /*TARGET 001506e0*/
 void dk__COUNTER__forceLeave(Own506* p) asm("dk__COUNTER__forceLeave");
 void dk__COUNTER__forceLeave(Own506* p) {
-    if (u_call4_00139d78(p)) p->vt[5](p);
-    if (u_call4_00139d78(p->sub)) func_00139510(p->sub);
+    if (dk_obj2d_is_registered(p)) p->vt[5](p);
+    if (dk_obj2d_is_registered(p->sub)) func_00139510(p->sub);
     for (s32 i = 0; i < 13; i++) {
-        if (u_call4_00139d78(&p->e[i])) {
+        if (dk_obj2d_is_registered(&p->e[i])) {
             p->e[i].a = 0;
             dk__Obj2D__DoubleSuicideOn(&p->e[i]);
             if (p->e[i].a) {
@@ -1605,13 +1605,13 @@ void INFORMATION_WINDOW_close(INFORMATION_WINDOW* self) {
 
 // 00150bc0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00150bc0 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 00150bc0*/
 u32 func_00150bc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00150bc0jjjj");
 u32 func_00150bc0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)r4 + (48));
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }
@@ -1739,7 +1739,7 @@ struct W1630Menu2 {
 };
 s32 dk__TIMER__isCreate(W1630Menu2*) asm("dk__TIMER__isCreate");
 void dk__TIMER__releaseAlert(W1630Menu2*) asm("dk__TIMER__releaseAlert");
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__SpriteImage__create(W1630Sprite*, u32, u32, u32) asm("dk__SpriteImage__create");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(void*, f32) asm("YI__IMAGE__ClutGray");
@@ -1769,7 +1769,7 @@ void dk__TIMER__create(W1630Menu2* self, u32 a1, u32 a2, s32 mode, u32 a4) {
         dk__TIMER__releaseAlert(self);
         return;
     }
-    if (!func_00139d78(&self->root)) {
+    if (!dk_obj2d_is_registered(&self->root)) {
         dk__SpriteImage__create(&self->root, 3600, a1, 9);
         if (func_0013a9d0()) {
             YI__IMAGE__ClutGray((u8*)&self->root + 32, 0.8f);
@@ -1792,22 +1792,22 @@ void dk__TIMER__create(W1630Menu2* self, u32 a1, u32 a2, s32 mode, u32 a4) {
     YI__SEQUENCE__Control(&self->seq);
     self->x = func_0023a950(&self->seq);
     dk__Sprite__create(&self->title, 3600, a2, s5, 3, 9);
-    if (!func_00139d78(&self->base)) {
+    if (!dk_obj2d_is_registered(&self->base)) {
         dk__Sprite__create(&self->base, 3600, a2, s5, 9, 9);
     }
     for (i = 0; i < 6; i++) {
-        if (!func_00139d78(&self->items[i])) {
+        if (!dk_obj2d_is_registered(&self->items[i])) {
             dk__Sprite__create(&self->items[i], 3600, a2, s5, 12, 9);
         }
     }
-    if (!func_00139d78(&self->extra)) {
+    if (!dk_obj2d_is_registered(&self->extra)) {
         dk__Sprite__create(&self->extra, 3600, a2, s5, 23, 9);
     }
-    if (!func_00139d78(&self->extra2)) {
+    if (!dk_obj2d_is_registered(&self->extra2)) {
         dk__Sprite__create(&self->extra2, 3600, a2, s5, 24, 9);
     }
     cr = func_0023aa78(&self->title.seq);
-    if (!func_00139d78(self)) {
+    if (!dk_obj2d_is_registered(self)) {
         dk__INFO_BASE__create(self, a4, cr, 3600, 9, mode);
     }
     dk__TIMER__init(self);
@@ -1875,7 +1875,7 @@ struct W1898Menu2 {
     s32 f6568;
 };
 void dk__INFO_BASE__update(W1898Menu2*) asm("dk__INFO_BASE__update");
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__TIMER__forceLeave(W1898Menu2*) asm("dk__TIMER__forceLeave");
 void func_00138c40(W1898Sprite*, s32, s32) asm("func_00138c40");
 s32 timer_get_count(void) asm("timer_get_count");
@@ -1897,7 +1897,7 @@ void dk__TIMER__update(W1898Menu2* self) {
     void* s4;
     dk__INFO_BASE__update(self);
     if (self->f6568 == 1) {
-        if (!func_00139d78(&self->title)) {
+        if (!dk_obj2d_is_registered(&self->title)) {
             dk__TIMER__forceLeave(self);
         }
         return;
@@ -1940,19 +1940,19 @@ void dk__TIMER__update(W1898Menu2* self) {
     if (self->time == -1 && func_0014c9a0() && a == 0 && b == 0) {
         s3 = self->f6556;
         s4 = (u8*)&self->root + 32;
-        if (c == 2 && !func_00139d78(&self->icons[0]) && (self->flags & 1) == 0) {
+        if (c == 2 && !dk_obj2d_is_registered(&self->icons[0]) && (self->flags & 1) == 0) {
             dk__Sprite__create(&self->icons[0], 3600, s3, s4, 31, 7);
             self->flags |= 1;
             func_002ba2e8(43, 0);
-        } else if (c == 1 && !func_00139d78(&self->icons[1]) && !(self->flags & 2)) {
+        } else if (c == 1 && !dk_obj2d_is_registered(&self->icons[1]) && !(self->flags & 2)) {
             dk__Sprite__create(&self->icons[1], 3600, s3, s4, 30, 7);
             self->flags |= 2;
             func_002ba2e8(43, 0);
-        } else if (c == 0 && !func_00139d78(&self->icons[2]) && !(self->flags & 4)) {
+        } else if (c == 0 && !dk_obj2d_is_registered(&self->icons[2]) && !(self->flags & 4)) {
             dk__Sprite__create(&self->icons[2], 3600, s3, s4, 29, 7);
             self->flags |= 4;
             func_002ba2e8(43, 0);
-        } else if (v == 0 && !func_00139d78(&self->icons[3]) && !(self->flags & 8)) {
+        } else if (v == 0 && !dk_obj2d_is_registered(&self->icons[3]) && !(self->flags & 8)) {
             dk__Sprite__create(&self->icons[3], 3600, s3, s4, 28, 7);
             self->flags |= 8;
         }
@@ -2024,13 +2024,13 @@ void dk__TIMER__close(u32 a0) {
 
 // 00151590 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00151590 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 00151590*/
 u32 dk__TIMER__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__TIMER__isCreatejjjj");
 u32 dk__TIMER__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)r4 + (496));
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }
@@ -2038,7 +2038,7 @@ u32 dk__TIMER__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001515b0 (was src/anon/batch_w91.cpp)
 namespace n001515b0 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00139510(void*) asm("func_00139510");
 /*TARGET 001515b0*/
 // --- 001515b0
@@ -2046,15 +2046,15 @@ void dk__TIMER__forceLeave(u8* p) asm("dk__TIMER__forceLeave");
 // --- 001515b0
 void dk__TIMER__forceLeave(u8* p) {
     s32 i;
-    if (u_call4_00139d78(p)) (*(void (**)(u8*))(*(u8**)p + 20))(p);
-    if (u_call4_00139d78(p + 48)) func_00139510(p + 48);
+    if (dk_obj2d_is_registered(p)) (*(void (**)(u8*))(*(u8**)p + 20))(p);
+    if (dk_obj2d_is_registered(p + 48)) func_00139510(p + 48);
     for (i = 0; i < 10; i++) {
         u8* o = p + 496 + i * 408;
-        if (u_call4_00139d78(o)) (*(void (**)(u8*))(*(u8**)o + 20))(o);
+        if (dk_obj2d_is_registered(o)) (*(void (**)(u8*))(*(u8**)o + 20))(o);
     }
     for (i = 0; i < 4; i++) {
         u8* o = p + 4576 + i * 408;
-        if (u_call4_00139d78(o)) (*(void (**)(u8*))(*(u8**)o + 20))(o);
+        if (dk_obj2d_is_registered(o)) (*(void (**)(u8*))(*(u8**)o + 20))(o);
     }
 }
 }  // namespace n001515b0
@@ -2216,7 +2216,7 @@ void dk__MISSION_GAUGE__updateGauge(u8* p) {
 namespace n00151aa8 {
 // zero_global_byte_g
 void dk__INFO_BASE__update(u8*) asm("dk__INFO_BASE__update");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__MISSION_GAUGE__forceLeave(u8*) asm("dk__MISSION_GAUGE__forceLeave");
 void func_00138c40(u8*, u32, u32) asm("func_00138c40");
 void dk__MISSION_GAUGE__updateGauge(u8*) asm("dk__MISSION_GAUGE__updateGauge");
@@ -2230,7 +2230,7 @@ void dk__MISSION_GAUGE__update(u8* p) {
     dk__INFO_BASE__update(p);
     DkMissionGauge* g = (DkMissionGauge*)p;
     if (g->closing == 1) {
-        if (!func_00139d78(p + 840)) {
+        if (!dk_obj2d_is_registered(p + 840)) {
             dk__MISSION_GAUGE__forceLeave(p);
         }
         return;
@@ -2309,13 +2309,13 @@ void dk__MISSION_GAUGE__close(u32 a0) {
 
 // 00151c50 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00151c50 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 00151c50*/
 u32 dk__MISSION_GAUGE__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__MISSION_GAUGE__isCreatejjjj");
 u32 dk__MISSION_GAUGE__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)r4 + (840));
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }
@@ -2326,7 +2326,7 @@ namespace n00151c70 {
 typedef void (*VFn)(void*);
 struct Elem { void** vt; u8 pad[392]; u32 f396; u32 f400; u8 pad2[4]; };
 struct Own { void** vt; u8 pad[44]; u8 sub[792]; Elem e[5]; };
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(void*, s32) asm("dk_sprite_set_parent");
@@ -2334,11 +2334,11 @@ void dk_sprite_set_parent(void*, s32) asm("dk_sprite_set_parent");
 void dk__MISSION_GAUGE__forceLeave(Own* p) asm("dk__MISSION_GAUGE__forceLeave");
 void dk__MISSION_GAUGE__forceLeave(Own* p)
 {
-    if (func_00139d78(p)) ((VFn)p->vt[5])(p);
-    if (func_00139d78(p->sub)) func_00139510(p->sub);
+    if (dk_obj2d_is_registered(p)) ((VFn)p->vt[5])(p);
+    if (dk_obj2d_is_registered(p->sub)) func_00139510(p->sub);
     Elem* e = p->e;
     for (s32 i = 0; i < 5; i++, e++) {
-        if (func_00139d78(e)) {
+        if (dk_obj2d_is_registered(e)) {
             p->e[i].f396 = 0;
             dk__Obj2D__DoubleSuicideOn(e);
             if (p->e[i].f396) {
@@ -2501,13 +2501,13 @@ void dk__GET_MUNNY__addMunny(u8* p, s32 a) {
 
 // 00152100 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00152100 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 00152100*/
 u32 dk__GET_MUNNY__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dk__GET_MUNNY__isCreatejjjj");
 u32 dk__GET_MUNNY__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)r4 + (48));
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }
@@ -2654,13 +2654,13 @@ void dk__NEXT_EXP__setNumber(Obj00152498* a0, u32 a1) {
 
 // 001524e8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001524e8 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 001524e8*/
 u32 dk__NEXT_EXP__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22dk__NEXT_EXP__isCreatejjjj");
 u32 dk__NEXT_EXP__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)r4 + (48));
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }
@@ -2939,7 +2939,7 @@ struct W1631Entry {
     u8 info[64];    // 0x1d8
     u8 ext[64];     // 0x218
 };
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 levelup_info_create_q0_entry(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("levelup_info_create_q0_entry");
 s32 levelup_info_create_q1_entry(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("levelup_info_create_q1_entry");
 s32 levelup_info_create_fixed_entry(W1631Entry*, s32, s32, void*, void*, s32, s32, s32) asm("levelup_info_create_fixed_entry");
@@ -2973,7 +2973,7 @@ template <int N> struct W1631Queue {
         flags &= ~1;
     }
     __attribute__((always_inline)) void check() {
-        if (cur && !func_00139d78(cur)) {
+        if (cur && !dk_obj2d_is_registered(cur)) {
             cur = 0;
             acc = 0;
             flags |= 1;

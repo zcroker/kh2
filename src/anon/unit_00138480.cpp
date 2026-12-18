@@ -274,7 +274,7 @@ struct Obj3 {
     void* wait1;
     u8 dirty;
 };
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00239d10(void*) asm("func_00239d10");
 void YI__SEQUENCE__SetScaleX(Anm3*, f32) asm("YI__SEQUENCE__SetScaleX");
 s32 func_00239d30(Anm3*, s32) asm("func_00239d30");
@@ -290,7 +290,7 @@ void dk__Sprite__update(Obj3* p)
 {
     if (p->flags & 0x100) return;
     if (!(p->flags & 0x800)) goto update;
-    if (p->wait0 && !func_00139d78(p->wait0)) goto fin;
+    if (p->wait0 && !dk_obj2d_is_registered(p->wait0)) goto fin;
     if (!p->wait1 || func_00239d10(p->wait1)) goto update;
 fin:
     Idle3(p);
@@ -338,7 +338,7 @@ struct W1622Sprite {
     u8 clear;
     void setPos(s32 x, s32 y) { posX = x; posY = y; }
 };
-s32 W1622_isActive(W1622Sprite*) asm("_Z16u_call4_00139d78jjjj");
+s32 W1622_isActive(W1622Sprite*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 W1622_getDrawMode(W1622Seq*) asm("_ZN2YI8SEQUENCE11GetDrawModeEv");
 void W1622_getXYAddOff(W1622Sprite*, s32*, s32*) asm("_ZN2dk6Sprite23getSeqActiveXYAddOffsetERiS1_");
 void W1622_getActiveXY(W1622Seq*, s32*, s32*) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
@@ -553,7 +553,7 @@ struct W1622Sprite {
     s32 msgB;
     void setPos(s32 x, s32 y) { posX = x; posY = y; }
 };
-s32 W1622_isActive(W1622Sprite*) asm("_Z16u_call4_00139d78jjjj");
+s32 W1622_isActive(W1622Sprite*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 W1622_getPlayMode(W1622Seq*) asm("_ZN2YI8SEQUENCE11GetPlayModeEv");
 void W1622_getXYAddOff(W1622Sprite*, s32*, s32*) asm("_ZN2dk6Sprite23getSeqActiveXYAddOffsetERiS1_");
 s32 W1622_getParamX(W1622Seq*) asm("_ZN2YI8SEQUENCE9GetParamXEv");

@@ -684,7 +684,7 @@ void Tz__LaySeq__SetSeqNum(TzLaySeq*, u32) asm("Tz__LaySeq__SetSeqNum");
 void Tz__LaySeq__SetLayNum(TzLaySeq*, u8*) asm("Tz__LaySeq__SetLayNum");
 void Tz__LayMsg__SetLayNum__84943(WmLandingLyt*, u32) asm("Tz__LayMsg__SetLayNum");
 void Tz__LayMsg__SetSeqNum__84943(WmLandingLyt*, Prm54*) asm("Tz__LayMsg__SetSeqNum");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10__84943(u8*, s32) asm("func_00138c10");
 void func_002cb0e8(u8*, u8*, f32) asm("func_002cb0e8");
 void dk__WM_LANDING__set_mode2(WmLanding* o) asm("dk__WM_LANDING__set_mode2");
@@ -704,7 +704,7 @@ void dk__WM_LANDING__set_mode2(WmLanding* o)
         Tz__LayMsg__SetSeqNum__84943(&o->lyt[i], &D_00375638[i]);
     }
     u8* t = o->obj_2e60;
-    if (func_00139d78(t)) {
+    if (dk_obj2d_is_registered(t)) {
         func_00138c10__84943(t, 94);
         ((DkSprite*)t)->sq_num = 95;
     }
@@ -743,7 +743,7 @@ void Tz__LaySeq__SetSeqNum__99908(TzLaySeq*, u32) asm("Tz__LaySeq__SetSeqNum");
 void Tz__LaySeq__SetLayNum__99908(TzLaySeq*, u8*) asm("Tz__LaySeq__SetLayNum");
 void Tz__LayMsg__SetLayNum__99908(WmLandingLyt*, u32) asm("Tz__LayMsg__SetLayNum");
 void Tz__LayMsg__SetSeqNum__99908(WmLandingLyt*, Prm80*) asm("Tz__LayMsg__SetSeqNum");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10__99908(u8*, s32) asm("func_00138c10");
 void func_002cb0e8(u8*, u8*, f32) asm("func_002cb0e8");
 void dk__WM_LANDING__set_mode3(WmLanding* o) asm("dk__WM_LANDING__set_mode3");
@@ -763,7 +763,7 @@ void dk__WM_LANDING__set_mode3(WmLanding* o)
         Tz__LayMsg__SetSeqNum__99908(&o->lyt[i], &D_00375640[i]);
     }
     u8* t = o->obj_2e60;
-    if (func_00139d78(t)) {
+    if (dk_obj2d_is_registered(t)) {
         func_00138c10__99908(t, 96);
         ((DkSprite*)t)->sq_num = 1;
     }

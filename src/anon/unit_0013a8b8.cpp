@@ -620,8 +620,8 @@ void command_draw_global_recreate(void) {
 
 // 0013b458 (from src/anon/auto80_199_queue.cpp)
 namespace n0013b458 {
-void func_0013b458(void) asm("func_0013b458");
-void func_0013b458(void) {
+void dk_command_draw_shutdown(void) asm("dk_command_draw_shutdown");
+void dk_command_draw_shutdown(void) {
     dk__COMMAND_DRAW__leaveAll();
     obj2d_push_manager0_if_menu();
     dk__COMMAND_ONE__exit();
@@ -1983,8 +1983,8 @@ void dk__GAUGE_FRIEND__create(void*, s32, s32) asm("dk__GAUGE_FRIEND__create");
 void dk__GAUGE_PLAYER__create(void*, s32) asm("dk__GAUGE_PLAYER__create");
 void dk__GAUGE_ENEMY__create(void*) asm("dk__GAUGE_ENEMY__create");
 void dk__GAUGE_DRAW__off(void) asm("dk__GAUGE_DRAW__off");
-void ttarget0_0013d820(void) asm("_Z17ttarget0_0013d820v");
-void ttarget0_0013d820(void) {
+void dk_gauge_draw_create_all(void) asm("_Z24dk_gauge_draw_create_allv");
+void dk_gauge_draw_create_all(void) {
     Heap1956* h;
     void* p;
     D_003485fc = 0;
@@ -2027,8 +2027,8 @@ extern VObj0* D_003485f4 asm("D_003485f4");
 extern VObj0* dk_gauge_draw_friend1 asm("dk_gauge_draw_friend1");
 extern VObj0* D_003485ec asm("D_003485ec");
 extern VObj0* D_003485e8 asm("D_003485e8");
-void u_call0_0013d9e0(void) asm("_Z16u_call0_0013d9e0v");
-void u_call0_0013d9e0(void) {
+void dk_gauge_draw_destroy_all(void) asm("_Z25dk_gauge_draw_destroy_allv");
+void dk_gauge_draw_destroy_all(void) {
     if (D_003485f8) { D_003485f8->vt[4](D_003485f8); D_003485f8 = 0; }
     if (D_003485f4) { D_003485f4->vt[4](D_003485f4); D_003485f4 = 0; }
     if (dk_gauge_draw_friend1) { dk_gauge_draw_friend1->vt[4](dk_gauge_draw_friend1); dk_gauge_draw_friend1 = 0; }

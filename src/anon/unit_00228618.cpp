@@ -65,7 +65,7 @@ void sa__MUSICAL__setScore(s32);
 QV vec_spring_damper_step(QV, QV, QV, f32, f32, f32, f32);
 void func_00138c68(void*, s32, s32);
 void func_00138c10(void*, s32);
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 void func_00139570(void*);
 void func_00139580(void*);
 }
@@ -236,7 +236,7 @@ void sa__MUSICAL_GAUGE3__calcCursorPos(C8BD8O* o) {
         s1->f188 = 23;
         if (c >= 6000) {
             C8BD8Sel* s = &o->s348;
-            if (!func_00139d78(s)) {
+            if (!dk_obj2d_is_registered(s)) {
                 s32 r0 = func_0022b9e0();
                 s32 r1 = func_0022b720();
                 dk__Sprite__create(s, 2800, r0, r1, 25, 11);
@@ -247,7 +247,7 @@ void sa__MUSICAL_GAUGE3__calcCursorPos(C8BD8O* o) {
                 func_00139580(s);
             }
         } else {
-            if (func_00139d78(&o->s348)) func_00139570(&o->s348);
+            if (dk_obj2d_is_registered(&o->s348)) func_00139570(&o->s348);
         }
     }
     o->f4e8 = c;

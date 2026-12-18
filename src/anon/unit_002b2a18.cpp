@@ -24,7 +24,7 @@ extern s32 jiminy_layout asm("jiminy_layout");
 extern s16 D_00374cc8[] asm("D_00374cc8");
 u8* func_002766d0(void) asm("func_002766d0");
 St2b2a18* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
-void func_00139d78(u8*) asm("func_00139d78");
+void dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 s32 func_0023f1b0(s32) asm("func_0023f1b0");
 s32 func_0023c4b8(s32, s32) asm("func_0023c4b8");
 void dk__Sprite__create(u8*, s32, s32, u8*, s32, s32) asm("dk__Sprite__create");
@@ -45,7 +45,7 @@ void Tz__JmPuzzle__CreateCursor(void) {
     u8* b;
     u8* q;
     s32 w;
-    func_00139d78(base);
+    dk_obj2d_is_registered(base);
     s32 t = D_0035f3d4;
     u32 h; asm("lui %0,%%hi(D_00374cd8)" : "=r"(h) : "r"(t));
     id = t + 3;
@@ -99,7 +99,7 @@ struct U19_VObj;
 struct U19_VObjVt { void* f[5]; void (*f20)(U19_VObj*); };
 struct U19_VObj { U19_VObjVt* vt; };
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 /*TARGET 002b2c80*/
 // 0x002adbd0: definition moved into src/anon/unit_002a99c8.cpp
@@ -113,25 +113,25 @@ void func_002b2c80(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         u32 off = i * 408;
-        if (func_00139d78(jm_puzzle_cursor + off + 19992)) {
+        if (dk_obj2d_is_registered(jm_puzzle_cursor + off + 19992)) {
             U19_VObj* o = (U19_VObj*)(off + (u32)jm_puzzle_cursor + 19992);
             o->vt->f20(o);
         }
     }
-    if (func_00139d78(jm_puzzle_cursor + 19584)) func_00139510(jm_puzzle_cursor + 19584);
-    if (func_00139d78(jm_puzzle_cursor + 20808)) func_00139510(jm_puzzle_cursor + 20808);
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 19584)) func_00139510(jm_puzzle_cursor + 19584);
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 20808)) func_00139510(jm_puzzle_cursor + 20808);
 }
 }  // namespace n002b2c80
 
 // 002b2d48 (was src/anon/batch_w37.cpp)
 namespace n002b2d48 {
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 /*TARGET 002b2d48*/
 s32 jmpuzzle_any_obj_exists(void) asm("jmpuzzle_any_obj_exists");
 s32 jmpuzzle_any_obj_exists(void) {
     s32 r = 0;
-    if (func_00139d78(jm_puzzle_cursor + 19992) || func_00139d78(jm_puzzle_cursor + 20400)) r = 1;
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 19992) || dk_obj2d_is_registered(jm_puzzle_cursor + 20400)) r = 1;
     return r;
 }
 }  // namespace n002b2d48
@@ -146,7 +146,7 @@ extern CurOwn278* jm_puzzle_cursor asm("jm_puzzle_cursor");
 extern CurTbl278 D_00374cd8[] asm("D_00374cd8");
 CurSt278* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
-void Call4_278(CurItem278*) asm("_Z16u_call4_00139d78jjjj");
+void Call4_278(CurItem278*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 IsHide278(CurItem278*) asm("_ZN2dk5Obj2D6isHideEv");
 void Show278(CurItem278*) asm("_ZN2dk5Obj2D4showEv");
 void SetNum278(CurItem278*, s32) asm("_ZN2dk6Sprite6setNumEi");
@@ -196,7 +196,7 @@ extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
 extern AnmId3 D_00374cd8[] asm("D_00374cd8");
 u32* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_001396c0(u8*) asm("func_001396c0");
 void func_00139570(u8*) asm("func_00139570");
 void func_00138c10(u8*, s16) asm("func_00138c10");
@@ -206,7 +206,7 @@ void Tz__JmPuzzle__HideCursor(s32 idx) asm("Tz__JmPuzzle__HideCursor");
 void Tz__JmPuzzle__HideCursor(s32 idx) {
     u32* st = Tz__JmPuzzle__GetImageInfo(-1);  // list_entry_by_index_checked
     u8* p = jm_puzzle_cursor + idx * 408 + 19992;
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     if (!func_001396c0(p)) func_00139570(p);
     p = jm_puzzle_cursor + 20808;
     if (!func_001396c0(p)) func_00139570(p);

@@ -134,7 +134,7 @@ struct W1886GDst {
 };
 // 0x00112ab8: definition moved into src/anon/unit_001117d8.cpp
 
-void func_00236560(W1886GDst*) asm("func_00236560");
+void tex_upload_build_packet(W1886GDst*) asm("tex_upload_build_packet");
 /*TARGET 002362b0*/
 void YI__IMAGE__Init(W1886GDst* d, W1886GSrc* s) asm("YI__IMAGE__Init");
 void YI__IMAGE__Init(W1886GDst* d, W1886GSrc* s)
@@ -159,13 +159,13 @@ void YI__IMAGE__Init(W1886GDst* d, W1886GSrc* s)
     d->neg2 = s->v24 == -2;
     d->z404 = 0;
     d->p408 = (u8*)s + 56;
-    func_00236560(d);
+    tex_upload_build_packet(d);
 }
 }  // namespace n002362b0
 
 // 00236410 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00236410 {
-u32 func_00236560() asm("_Z13func_00236560v");
+u32 tex_upload_build_packet() asm("_Z23tex_upload_build_packetv");
 /*TARGET 00236410*/
 // 0x00233580: definition moved into src/anon/unit_00232f08.cpp
 
@@ -175,54 +175,54 @@ u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YI__IMAGE__SetT
 u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set4_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     ((YiImageRaw*)r4)->tex_bp = r5;
-    return func_00236560();
+    return tex_upload_build_packet();
 }
 }  // namespace n00236410
 
 // 00236428 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00236428 {
-u32 func_00236560() asm("_Z13func_00236560v");
+u32 tex_upload_build_packet() asm("_Z23tex_upload_build_packetv");
 /*TARGET 00236428*/
 u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YI__IMAGE__SetClutBPjjjj");
 u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set32_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     ((YiImageRaw*)r4)->clut_bp = r5;
-    return func_00236560();
+    return tex_upload_build_packet();
 }
 }  // namespace n00236428
 
 // 00236440 (was src/anon/tiny_auto80_add_force0.cpp)
 namespace n00236440 {
-u32 func_00236560(u32, u32, u32, u32) asm("_Z13func_00236560jjjj");
+u32 tex_upload_build_packet(u32, u32, u32, u32) asm("_Z23tex_upload_build_packetjjjj");
 /*TARGET 00236440*/
 u32 yi_image_set_vram(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17yi_image_set_vramjjjj");
 u32 yi_image_set_vram(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     ((YiImageRaw*)r4)->tex_bp = r5;
     ((YiImageRaw*)r4)->clut_bp = r6;
-    return ((u32(*)(u32))func_00236560)(r4);
+    return ((u32(*)(u32))tex_upload_build_packet)(r4);
 }
 }  // namespace n00236440
 
 // 00236460 (was gap)
 namespace n00236460 {
-void u_tail0_00236560(u8* p) asm("_Z16u_tail0_00236560v");
+void tex_upload_build_packet(u8* p) asm("_Z23tex_upload_build_packetv");
 void func_00236460(u8* p, s32 v) asm("func_00236460");
 void func_00236460(u8* p, s32 v) {
     ((YiImageRaw*)p)->tex_psm = v;
-    u_tail0_00236560(p);
+    tex_upload_build_packet(p);
 }
 }  // namespace n00236460
 
 // 00236478 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00236478 {
-u32 func_00236560() asm("_Z13func_00236560v");
+u32 tex_upload_build_packet() asm("_Z23tex_upload_build_packetv");
 /*TARGET 00236478*/
 u32 yi_image_set_clut_psm(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21yi_image_set_clut_psmjjjj");
 u32 yi_image_set_clut_psm(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     ((YiImageRaw*)r4)->u30.w.clut_psm = r5;
-    return func_00236560();
+    return tex_upload_build_packet();
 }
 }  // namespace n00236478
 
@@ -313,10 +313,10 @@ struct TexUpload2351 {
     u8 clutXfer[0x60];
     u64 g[0x20];
 };
-void u_tail0_00236560(TexUpload2351* p) asm("_Z16u_tail0_00236560v");
+void tex_upload_build_packet(TexUpload2351* p) asm("_Z23tex_upload_build_packetv");
 /*TARGET 00236560*/
-void u_tail0_00236560(TexUpload2351* p) asm("_Z16u_tail0_00236560v");
-void u_tail0_00236560(TexUpload2351* p) {
+void tex_upload_build_packet(TexUpload2351* p) asm("_Z23tex_upload_build_packetv");
+void tex_upload_build_packet(TexUpload2351* p) {
     s32 cbp = p->cbp;
     s32 tbp = p->tbp;
     s32 tbw, psm, w, h;

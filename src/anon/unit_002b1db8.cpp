@@ -87,7 +87,7 @@ namespace n002b20b8 {
 
 struct Ob31;
 extern Ob31* jm_puzzle_cursor asm("jm_puzzle_cursor");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
 s32 cmitem_is_exist_help(void) asm("cmitem_is_exist_help");
 void func_00281c50(void) asm("func_00281c50");
@@ -98,14 +98,14 @@ struct Ob31 {
 };
 static inline void Kill31(s32 off)
 {
-    if (func_00139d78((u8*)jm_puzzle_cursor + off)) func_00139510((u8*)jm_puzzle_cursor + off);
+    if (dk_obj2d_is_registered((u8*)jm_puzzle_cursor + off)) func_00139510((u8*)jm_puzzle_cursor + off);
 }
 /*TARGET 002b20b8*/
 void Tz__JmPuzzle__LeaveSeqTbl(void) asm("Tz__JmPuzzle__LeaveSeqTbl");
 void Tz__JmPuzzle__LeaveSeqTbl(void)
 {
     for (s32 i = 0; i < 48; i++) {
-        if (func_00139d78(&jm_puzzle_cursor[i])) jm_puzzle_cursor[i].v5();
+        if (dk_obj2d_is_registered(&jm_puzzle_cursor[i])) jm_puzzle_cursor[i].v5();
     }
     Kill31(21216);
     Kill31(22032);
@@ -123,7 +123,7 @@ void Tz__JmPuzzle__LeaveSeqTbl(void)
 // 002b2220 (was src/anon/batch_w257.cpp)
 namespace n002b2220 {
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void check_global_blocks(void) asm("check_global_blocks");
 /*TARGET 002b2220*/
 void func_002b2220(void) asm("func_002b2220");
@@ -131,17 +131,17 @@ void func_002b2220(void) {
     struct NoTail { ~NoTail(){} } nt;
     s32 i;
     for (i = 0; i < 48; i++) {
-        if (func_00139d78(jm_puzzle_cursor + i * 408)) return;
+        if (dk_obj2d_is_registered(jm_puzzle_cursor + i * 408)) return;
     }
-    if (func_00139d78(jm_puzzle_cursor + 19584)) return;
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 19584)) return;
     for (i = 0; i < 2; i++) {
-        if (func_00139d78(jm_puzzle_cursor + 19992 + i * 408)) return;
+        if (dk_obj2d_is_registered(jm_puzzle_cursor + 19992 + i * 408)) return;
     }
-    if (func_00139d78(jm_puzzle_cursor + 20808)) return;
-    if (func_00139d78(jm_puzzle_cursor + 21216)) return;
-    if (func_00139d78(jm_puzzle_cursor + 22032)) return;
-    if (func_00139d78(jm_puzzle_cursor + 22468)) return;
-    if (func_00139d78(jm_puzzle_cursor + 24212)) return;
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 20808)) return;
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 21216)) return;
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 22032)) return;
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 22468)) return;
+    if (dk_obj2d_is_registered(jm_puzzle_cursor + 24212)) return;
     check_global_blocks();
 }
 }  // namespace n002b2220

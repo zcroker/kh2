@@ -517,7 +517,7 @@ kn__Vif1PacketBuffer__isEmpty	00133658
 kn__Vif1PacketBuffer__swapBuffer	00133690
 kn__Vif1PacketBuffer__saveCurrent	001336d8
 kn__Vif1PacketBuffer__restoreCurrent	001336e8
-_Z16u_call4_001336f8jjjj	001336f8
+vif1_packet_buffer_get_current	001336f8
 kn__Vif1PacketBuffer__getCurrent	00133718
 kn__Vif1PacketBuffer__getUsedSize	00133720
 kn__Vif1PacketBuffer__getFreeSize	00133768
@@ -616,7 +616,7 @@ dk__BGM__Continue	001373d8
 bgm_static_init	00137458
 bgm_global_ctors	001374a8
 dk_treasure_box_info_init	00137840
-_Z16u_call0_00137fb8v	00137fb8
+dk_treasure_info_create_manager	00137fb8
 dk__TREASURE_INFO__exit	001380e8
 dk__TREASURE_INFO__on	00138128
 dk__TREASURE_INFO__off	00138140
@@ -687,7 +687,7 @@ _ZN2dk5Obj2D7isExistEPS0_	00139768
 dk__Obj2D__leaveGroup	001397d8
 _ZN2dk5Obj2D9showGroupEi	00139858
 dk__Obj2D__hideGroup	001398d0
-_Z16u_call4_00139d78jjjj	00139d78
+dk_obj2d_is_registered	00139d78
 dk__Obj2D__selectManager	00139dc0
 dk_obj2d_select_manager_0	00139de8
 _ZN2dk5Obj2D12GetAllocatorEv	0013a1d8
@@ -728,7 +728,7 @@ command_draw_global_on	0013b2f8
 command_draw_global_off	0013b320
 _ZN2dk12COMMAND_DRAW5startEPN2YS14PLAYER_COMMANDE	0013b348
 command_draw_global_recreate	0013b3f8
-_Z16u_call0_0013b458v	0013b458
+dk_command_draw_shutdown	0013b458
 dk__COMMAND_DRAW__on	0013b4b0
 dk__COMMAND_DRAW__off	0013b508
 dk__COMMAND_DRAW__leaveAll	0013b538
@@ -765,8 +765,8 @@ dk__COMMAND_DRAW__resetBGskip	0013d7d0
 _ZN2dk10GAUGE_DRAW8getImageEv	0013d7e0
 _ZN2dk10GAUGE_DRAW10getFriend1Ev	0013d7f0
 gauge_draw_get_global_3485f8	0013d810
-_Z17ttarget0_0013d820v	0013d820
-_Z16u_call0_0013d9e0v	0013d9e0
+dk_gauge_draw_create_all	0013d820
+dk_gauge_draw_destroy_all	0013d9e0
 gauge_draw_on_set_flag	0013dab0
 dk__GAUGE_DRAW__drawEnd	0013dad0
 dk__GAUGE_DRAW__on	0013daf8
@@ -1301,10 +1301,10 @@ dk__Exp__on	0015b780
 dk__Exp__off	0015b7a0
 _ZN2dk5Radar6createEPv	0015b7c0
 _ZN2dk5Radar6updateEv	0015bc50
-_Z17ctarget0_0015c0f8v	0015c0f8
-_Z16u_tail0_0015c1b0v	0015c1b0
-_Z16u_tail0_0015c1f0v	0015c1f0
-_Z16u_tail0_0015c210v	0015c210
+dk_radar_create	0015c0f8
+dk_radar_destroy	0015c1b0
+dk_radar_enable	0015c1f0
+dk_radar_disable	0015c210
 dk__ObjEntry__hide	0015c4a0
 mapcolor_apply_clear_color	0015c4b8
 mapcolor_get_saved_rgba	0015cb18
@@ -1414,7 +1414,7 @@ pad_alarm_update	00167618
 YS__PAD__clear	00167658
 pad_port_init	00167728
 sif_send_tag	00167ad0
-_Z16u_call4_00167b08jjjj	00167b08
+pad_ports_send_tag_all	00167b08
 entry384_get	00167bf0
 pad_map_buttons	00167c90
 pad_lock	00167e00
@@ -2094,7 +2094,7 @@ YS__TARGET__static_init_destruct	00191658
 YS__TARGET__static_init	00191738
 _ZN2YS6STATUS7GetModeEv	001917b0
 _ZN2YS6STATUS12IsBattleModeEv	001917c0
-_Z16u_tail0_001917d0v	001917d0
+YS__STATUS__update_battle_mode	001917d0
 YS__STATUS__Init	00191938
 _ZN2YS6STATUS6CageOnEv	00191990
 YS__STATUS__ResetMode	001919a8
@@ -2147,7 +2147,7 @@ YS__OBJ__static_init	00194750
 sys_table_set_arif	00194790
 _ZN2YS8AREAINFO4InitEv	001947a0
 YS__AREAINFO__Get	001947c0
-_Z16u_call4_00194830jjjj	00194830
+YS__AREAINFO__test_bit	00194830
 YS__AREAINFO__IsKnown	00194878
 YS__AREAINFO__IsIndoor	00194898
 YS__AREAINFO__IsMonochrome	001948c0
@@ -2598,7 +2598,7 @@ YS__VOICE__dtor	001b01b0
 YS__VOICE__deletingDtor	001b01d8
 YS__VOICE__request	001b0210
 YS__VOICE__is_play	001b0320
-_Z16u_call4_001b0330jjjj	001b0330
+YS__VOICE__stop	001b0330
 YS__VOICE_IOP__play	001b0370
 YS__VOICE_IOP__static_init_destruct	001b03b0
 unit_001ada38__static_init	001b0428
@@ -2816,7 +2816,7 @@ YS__FIELD_COMMAND__rebuild_menu	001bf0c8
 YS__PLAYER_COMMAND__mask_ab0_set	001bf100
 YS__PLAYER_COMMAND__mask_ab0_test	001bf140
 YS__PRIZEBOX__Read	001bfbd8
-_Z17ttarget0_001bfc28v	001bfc28
+ys_prizebox_get_all	001bfc28
 is_result_0x883	001bfca0
 YS__ATTACK_CHECK__FreeAttackId	001c0058
 _ZN2YS12ATTACK_CHECK13NewComboGroupEv	001c0090
@@ -2852,7 +2852,7 @@ unit_001c0638__static_init	001c2b18
 _ZN2YS6COURSE3GetEi	001c2b58
 sys_table_set_sklt	001c2d38
 sys_table_set_plrp	001c2d78
-_Z16u_call4_001c2eb8jjjj	001c2eb8
+YS__PLAYERPARAM__apply_all	001c2eb8
 YS__ABILITY__get_level	001c3618
 progress_table_set_epsd	001c3660
 landing_flag_clear_second	001c36e8
@@ -3059,7 +3059,7 @@ _ZN2YS5BGHIT10get_normalEv	001d3698
 YS__BGHIT__get_kind	001d36e8
 YS__VACUUM__dtor	001d3878
 vacuum_area_init_nop	001d3b60
-_Z16u_call0_001d3b68v	001d3b68
+ATTRACT_delete_all	001d3b68
 bghit_static_init_destruct	001d3bc0
 bghit_static_init	001d3be8
 sys_table_set_limt	001d3c08
@@ -3712,7 +3712,7 @@ sa__EVENT__motionCallback	002330b0
 _ZN2sa5EVENT13setActorParamEPN2YS3OBJE	00233280
 yi_reset_all	00233580
 rgba_average	00233a18
-_Z16u_call0_00233c98v	00233c98
+memcard_system_init	00233c98
 YI__MCARD__End	00233e58
 _ZN2YI5MCARD6isIdleEv	00233e60
 YI__MCARD__queue_get_info	00234098
@@ -3755,7 +3755,7 @@ yi_image_set_vram	00236440
 yi_image_set_clut_psm	00236478
 YI__IMAGE__GetTexSize	00236490
 YI__IMAGE__GetClutSize	002364f8
-_Z16u_tail0_00236560v	00236560
+tex_upload_build_packet	00236560
 to_236830	00236788
 YI__IMAGE__ResetGS	002367a0
 YI__IMAGE__InitLoadImage	002367c8
@@ -3887,7 +3887,7 @@ Tz__LayFile__dtor_base	0023f820
 _ZN2Tz7LayFileD1Ev	0023f848
 Tz__LayFile__dtor_delete	0023f870
 Tz__LayFile__Init	0023f8a8
-_Z16u_call4_0023f8c8jjjj	0023f8c8
+layfile_release	0023f8c8
 _ZNK2Tz7LayFile14getFileAddressEv	0023f900
 Tz::MenuBasic::GetMesRes(...)	0023f908
 Tz::MenuBasic::GetGraRes(...)	0023f948
@@ -4124,8 +4124,8 @@ _ZN2Tz5CmTop13SetHideCursorEb	00257708
 _ZN2Tz5CmTop12SetDelCursorEb	00257718
 _ZN2Tz5CmTop9DelCursorEv	00257728
 _ZN2Tz5CmTop13GetListBufferEv	00257770
-_Z16u_call4_00257780jjjj	00257780
-_Z16u_call4_00257910jjjj	00257910
+cmtop_any_obj_exists	00257780
+cmtop_any_list_obj_exists	00257910
 func_002579e0	002579e0
 _Z17ctarget0_00257a00v	00257a00
 Tz__CmTop__LeaveListSubWin	00257be0

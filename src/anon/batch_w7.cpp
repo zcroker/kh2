@@ -41,7 +41,7 @@ void func_0023fa08(u32, u32);
 void Tz__CmTop__SetupWarningWin(u32, u32);
 void Tz__CmTop__SetupWarningConfirm(u32);
 void func_00287cc0(u32);
-u8 func_00139d78(u32);
+u8 dk_obj2d_is_registered(u32);
 void sound_set_se_impl(u32, u32, u32, u32, u32, s32*, u32, u32);
 void ssl_bgm_fade(u32, u32, u32);
 u32 func_0010c7e8(u32);

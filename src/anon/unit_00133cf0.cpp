@@ -150,7 +150,7 @@ void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 s32 vif1_dma_hw_reset(void) asm("vif1_dma_hw_reset");
 void func_003058a0(s32) asm("func_003058a0");
 s32 kn__Vif1__getUsedSize(void) asm("kn__Vif1__getUsedSize");
-u32 func_001336f8(void*) asm("func_001336f8");
+u32 vif1_packet_buffer_get_current(void*) asm("vif1_packet_buffer_get_current");
 void sceDmaSend(s32, u32) asm("sceDmaSend");
 extern s32 D_00347cac asm("D_00347cac");
 extern volatile u8 D_00347cb4 asm("D_00347cb4");
@@ -168,7 +168,7 @@ s32 kn__Vif1__kick(void) {
     D_00347cb4 = 1;
     s32 r = kn__Vif1__getUsedSize();
     asm volatile("sync.p");
-    sceDmaSend(D_00347cac, func_001336f8(kn_vif1_packet_buffer) & 0xcfffffff);
+    sceDmaSend(D_00347cac, vif1_packet_buffer_get_current(kn_vif1_packet_buffer) & 0xcfffffff);
     asm volatile("sync.p");
     return r;
 }

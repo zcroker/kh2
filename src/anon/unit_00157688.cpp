@@ -144,7 +144,7 @@ s32 table_word_indexed_by_3(u8*, s32) asm("table_word_indexed_by_3");  // table_
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 s32 gauge_player_get_panel_sq_num(u8*) asm("gauge_player_get_panel_sq_num");
 void dk__GAUGE_PLAYER__skip(u8*) asm("dk__GAUGE_PLAYER__skip");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 
 void dk__GAUGE_PLAYER__skip_2(u8* p) asm("dk__GAUGE_PLAYER__skip_2");
@@ -155,7 +155,7 @@ void dk__GAUGE_PLAYER__skip_2(u8* p)
         u8* s = p + 12060;
         func_00138c10(p + 6704, table_word_indexed_by_3(p, 0));
         func_00138c10(p + 11648, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
-        if (u_call4_00139d78(s)) func_00138c10(s, gauge_player_get_panel_sq_num(p));
+        if (dk_obj2d_is_registered(s)) func_00138c10(s, gauge_player_get_panel_sq_num(p));
         dk__GAUGE_PLAYER__skip(p);
         p[32] = 1;
     } else if (p[12052]) {
@@ -313,7 +313,7 @@ u32 func_00158290(u8*) asm("func_00158290");
 u32 func_0013a7e8(s32) asm("func_0013a7e8");
 u32 func_0013d7e0(void) asm("func_0013d7e0");
 s32 dk__Obj2D__checkDoubleCreate(u8*) asm("dk__Obj2D__checkDoubleCreate");
-s32 func_00139d78(Sub4*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(Sub4*) asm("dk_obj2d_is_registered");
 void dk__Sprite__create(Sub4*, s32, u32, u32, s32, u32) asm("dk__Sprite__create");
 void dk__Obj2D__DoubleSuicideOn(Sub4*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(Sub4*, s32) asm("dk_sprite_set_parent");
@@ -360,7 +360,7 @@ void dk__GAUGE_PLAYER__updateDrive(u8* p)
             u32 h = func_0013a7e8(1);
             u32 w = func_0013d7e0();
             Sub4* s = (Sub4*)(p + dk__Obj2D__checkDoubleCreate(p + 2548) * 408 + 2548);
-            if (!func_00139d78(s)) {
+            if (!dk_obj2d_is_registered(s)) {
                 dk__Sprite__create(s, 7000, h, w, 22, c);
                 s->owner = p + 11648;
                 dk__Obj2D__DoubleSuicideOn(s);

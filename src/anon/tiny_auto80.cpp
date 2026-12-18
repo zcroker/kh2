@@ -9,10 +9,10 @@ u32 func_002bbe30();
 u32 YS__LANDING__ReadRequest();
 void func_001384a0(u32, u32, u32, u32);
 u32 func_0015ee10(u32, u32, u32, u32);
-u32 func_00167b08(u32, u32, u32, u32);
+u32 pad_ports_send_tag_all(u32, u32, u32, u32);
 u32 set_table_word(u32, u32, u32, u32);  // set_table_word
 u32 YS__STATUS__Init(u32, u32, u32, u32);
-u32 func_001c2eb8(u32, u32, u32, u32);
+u32 YS__PLAYERPARAM__apply_all(u32, u32, u32, u32);
 u32 func_00224780(u32, u32, u32, u32);
 u32 Tz__Munny__isEnough(u32, u32, u32, u32);
 u32 func_00293bd0(u32, u32, u32, u32);
@@ -21,7 +21,7 @@ u32 ssl_se_stop(u32, u32, u32, u32);
 u32 dk__SoftReset__enable();
 u32 func_0014d060();
 u32 func_0015e038();
-u32 func_001917d0();
+u32 YS__STATUS__update_battle_mode();
 u32 func_001b87b0();
 u32 sa__MUSICAL_2D__read();
 u32 ssl_pcm_stop();
@@ -134,7 +134,7 @@ u32 kn__Chunk__getSize(u32, u32, u32, u32);
 u32 kn__Chunk__isChunkData(u32, u32, u32, u32);
 u32 kn__AnimationWork__ctor(u32, u32, u32, u32);  // obj_ctor_347c00
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32);  // set_vtbl_347c00
-u32 func_001336f8(u32, u32, u32, u32);
+u32 vif1_packet_buffer_get_current(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__getCurrent(u32, u32, u32, u32);
 u32 forward_sub24_to_133848(u32, u32, u32, u32);  // forward_sub24_to_133848
 u32 forward_sub24_to_133938(u32, u32, u32, u32);
@@ -181,7 +181,7 @@ u32 dk__Obj2D__setPauseGroup(u32, u32, u32, u32);
 u32 dk__Obj2D__resetPauseGroup(u32, u32, u32, u32);
 u32 dk__Obj2D__setLocalPauseGroup(u32, u32, u32, u32);
 u32 dk__Obj2D__resetLocalPauseGroup(u32, u32, u32, u32);
-u32 func_00139d78(u32, u32, u32, u32);
+u32 dk_obj2d_is_registered(u32, u32, u32, u32);
 u32 dk__Obj2D__destroyLoopExec(u32, u32, u32, u32);
 u32 dk__Field2DD__readCommand(u32, u32, u32, u32);
 u32 dk__Field2DD__read(u32, u32, u32, u32);
@@ -456,7 +456,7 @@ u32 YS__GAMEOVER__get_motion(u32, u32, u32, u32);
 u32 func_001afaf0(u32, u32, u32, u32);
 u32 YS__VOICE__GetPartyNum(u32, u32, u32, u32);
 u32 YS__VOICE__dtor_base(u32, u32, u32, u32);
-u32 func_001b0330(u32, u32, u32, u32);
+u32 YS__VOICE__stop(u32, u32, u32, u32);
 u32 YS__DATABUFF__Read(u32, u32, u32, u32);
 u32 YS__ITEMPIC__ReadImage(u32, u32, u32, u32);
 u32 path_buffer_free_all(u32, u32, u32, u32);
@@ -602,7 +602,7 @@ u32 YI__MCARD__EntryMakeFile(u32, u32, u32, u32);
 u32 YI__MCARD__EntryDelete(u32, u32, u32, u32);
 u32 func_002361d0(u32, u32, u32, u32);
 u32 YI__IMAGE__Init(u32, u32, u32, u32);
-u32 func_00236560(u32, u32, u32, u32);
+u32 tex_upload_build_packet(u32, u32, u32, u32);
 u32 YI__IMAGE__InitLoadImage(u32, u32, u32, u32);  // obj_dispatch_bitfield64
 u32 YI__IMAGE_FREEZE__dtor(u32, u32, u32, u32);  // set_vtbl_36eac8_then_call
 u32 func_00236c38(u32, u32, u32, u32);
@@ -634,7 +634,7 @@ u32 layfile_construct(u32, u32, u32, u32);
 u32 Tz__LayFile__dtor_base(u32, u32, u32, u32);
 u32 func_0023f848(u32, u32, u32, u32);
 void Tz__LayFile__Init(u32, u32, u32, u32);
-u32 func_0023f8c8(u32, u32, u32, u32);
+u32 layfile_release(u32, u32, u32, u32);
 u32 func_0023fa08(u32, u32, u32, u32);
 u32 global_heap_alloc_caller(u32, u32, u32, u32);
 void global_heap_free_if_set(u32, u32, u32, u32);

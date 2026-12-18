@@ -68,7 +68,7 @@ void kn__PositionBuffer__entry(u8*, Vq*);
 void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) asm("_Z30kn__PositionBuffer__invalidatejjjj");
 void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r);  // 0x0010b568: definition moved into src/anon/unit_0010b450.cpp
 // ---- 0013793c
-s32 func_00139d78(u8*);
+s32 dk_obj2d_is_registered(u8*);
 void func_00139510(u8*);
 struct VObj { void (**vt)(VObj*); };
 extern VObj* D_00347d5c;

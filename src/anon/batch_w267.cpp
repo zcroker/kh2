@@ -24,7 +24,7 @@ void Tz__CmSLBase__DeleteSelectorItem(void*);
 void Tz__CmComm__CreateConfirmSelector(u32, s32, u32, u32, u32, void*, u32);
 void func_00288f48(u32, s32, s32, s32, s32);
 void func_0028af28(u32, s32);
-s32 func_00139d78(u32);
+s32 dk_obj2d_is_registered(u32);
 s32 func_002892f8(u32);
 u32 func_002891b8(u32, s32);
 void func_0028dcc0(u32, u32);

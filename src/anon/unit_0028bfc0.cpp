@@ -84,12 +84,12 @@ void func_0028c120(MI* w) {
 
 // 0028c170 (was src/anon/batch_w8.cpp)
 namespace n0028c170 {
-void func_00139d78(void*) asm("func_00139d78");
+void dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 /*TARGET 0028c170*/
 void obj2d_leave_checked(void* p) asm("obj2d_leave_checked");
 void obj2d_leave_checked(void* p) {
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     func_00139510(p);
 }
 }  // namespace n0028c170
@@ -165,10 +165,10 @@ struct MI { MFn* vt; u8 p4[8]; u32 f12; u8 p16[8]; MSub sub; u8 p212[396 - 212];
 struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
 extern MP* D_0035f3c4 asm("D_0035f3c4");
 extern s32 D_0035f3cc asm("D_0035f3cc");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0028c380(MI* w) asm("func_0028c380");
 void func_0028c380(MI* w) {
-    if (func_00139d78(w)) w->vt[5](w);
+    if (dk_obj2d_is_registered(w)) w->vt[5](w);
     MP* p = D_0035f3c4;
     p->free[p->n++] = (MI*)w - (MI*)p;
 }
@@ -269,13 +269,13 @@ struct MI { MFn* vt; u8 p4[8]; u32 f12; u8 p16[8]; MSub sub; u8 p212[396 - 212];
 struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
 extern MP* D_0035f3c4 asm("D_0035f3c4");
 extern s32 D_0035f3cc asm("D_0035f3cc");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00239d10(void*) asm("func_00239d10");
 void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
 void func_00139570(void*) asm("func_00139570");
 void func_0028c5d8(MI* o) asm("func_0028c5d8");
 void func_0028c5d8(MI* o) {
-    if ((o->f396 && !func_00139d78(o->f396)) || (o->f400 && !func_00239d10(o->f400))) {
+    if ((o->f396 && !dk_obj2d_is_registered(o->f396)) || (o->f400 && !func_00239d10(o->f400))) {
         if (o->f12 & 0x80) func_00139570(o);
         else o->vt[5](o);
         return;
@@ -294,7 +294,7 @@ struct MI { MFn* vt; u8 p4[8]; u32 f12; u8 p16[8]; MSub sub; u8 p212[396 - 212];
 struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
 extern MP* D_0035f3c4 asm("D_0035f3c4");
 extern s32 D_0035f3cc asm("D_0035f3cc");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00239d10(void*) asm("func_00239d10");
 s32 Tz__MenuBase__GetLoadImage(void) asm("Tz__MenuBase__GetLoadImage");
 void Tz__MenuBase__SetLoadImage(s32) asm("Tz__MenuBase__SetLoadImage");
@@ -305,7 +305,7 @@ void dk__Sprite__getPosAddOffset(void*, s32*, s32*) asm("dk__Sprite__getPosAddOf
 s32 func_0023a918(void*) asm("func_0023a918");
 void func_0028c678(MI* o) asm("func_0028c678");
 void func_0028c678(MI* o) {
-    if (o->f396 && !func_00139d78(o->f396)) return;
+    if (o->f396 && !dk_obj2d_is_registered(o->f396)) return;
     MSub* s = &o->sub;
     if (o->f400 && !func_00239d10(o->f400)) return;
     u8 b = (s->flags >> 3) & 1;

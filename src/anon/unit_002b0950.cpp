@@ -401,7 +401,7 @@ void Tz__JmPuzzle__CtrlItemGet(void)
 
 // 002b1660 (was src/anon/batch_w36.cpp)
 namespace n002b1660 {
-s32 func_00139d78(u32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
 u8 cmitem_is_exist_help(void) asm("cmitem_is_exist_help");
 // 0x002abdc8: definition moved into src/anon/unit_002a99c8.cpp
@@ -412,10 +412,10 @@ struct NoTail { ~NoTail() {} };
 void check_global_blocks(void) asm("check_global_blocks");
 void check_global_blocks(void) {
     NoTail g;
-    if (func_00139d78((u32)(jm_puzzle_cursor + 21624))) return;
-    if (func_00139d78((u32)(jm_puzzle_cursor + 22904))) return;
-    if (func_00139d78((u32)(jm_puzzle_cursor + 23340))) return;
-    if (func_00139d78((u32)(jm_puzzle_cursor + 23776))) return;
+    if (dk_obj2d_is_registered((u32)(jm_puzzle_cursor + 21624))) return;
+    if (dk_obj2d_is_registered((u32)(jm_puzzle_cursor + 22904))) return;
+    if (dk_obj2d_is_registered((u32)(jm_puzzle_cursor + 23340))) return;
+    if (dk_obj2d_is_registered((u32)(jm_puzzle_cursor + 23776))) return;
     cmitem_is_exist_help();
 }
 }  // namespace n002b1660

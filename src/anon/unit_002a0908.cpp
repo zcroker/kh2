@@ -183,7 +183,7 @@ s32 state_is_150(void) asm("state_is_150");
 // state_is_150
 void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32 a) asm("func_00287c90");
-s32 func_00139d78_0cb8(u8* p) asm("func_00139d78");
+s32 func_00139d78_0cb8(u8* p) asm("dk_obj2d_is_registered");
 void Tz__JmDiagram__CreateCursor(void) asm("Tz__JmDiagram__CreateCursor");
 void Tz__JmDiagram__CalcSelIdx(void) asm("Tz__JmDiagram__CalcSelIdx");
 void Tz__JmDiagram__SetCharaName(void) asm("Tz__JmDiagram__SetCharaName");
@@ -366,7 +366,7 @@ extern u32 D_0035f148 asm("D_0035f148");
 extern u32 jiminy_layout asm("jiminy_layout");
 extern u32 D_00374b3c asm("D_00374b3c");
 extern u32 D_00374b40 asm("D_00374b40");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510_113723(void*) asm("func_00139510");
 u8* func_002766d0(void) asm("func_002766d0");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -377,8 +377,8 @@ static inline void Flag96(u8* e) { Sub96* sb = (Sub96*)(e + 24); sb->fl |= 8; }
 void Tz__JmDiagram__CreateActive(void) asm("Tz__JmDiagram__CreateActive");
 void Tz__JmDiagram__CreateActive(void)
 {
-    s32 a = func_00139d78((u8*)&((JmDiagramLayout*)jm_diagram_layout.p)->cursor);
-    s32 b = func_00139d78((u8*)&((JmDiagramLayout*)jm_diagram_layout.p)->active);
+    s32 a = dk_obj2d_is_registered((u8*)&((JmDiagramLayout*)jm_diagram_layout.p)->cursor);
+    s32 b = dk_obj2d_is_registered((u8*)&((JmDiagramLayout*)jm_diagram_layout.p)->active);
     u8* w = func_002766d0();
     if (!a) {
         if (b) func_00139510_113723((u8*)&((JmDiagramLayout*)jm_diagram_layout.p)->active);
@@ -407,13 +407,13 @@ void Tz__JmDiagram__CreateActive(void)
 // 002a1398 (was src/tozawa/jm_diagram.cpp)
 namespace Tz { // method 002a1398
 extern u32 jm_diagram_layout asm("jm_diagram_layout");
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00139510(u32) asm("func_00139510");
 /*TARGET 002a1398*/
 void JmDiagram_LeaveSeq(void) asm("_ZN2Tz9JmDiagram8LeaveSeqEv");
 void JmDiagram_LeaveSeq(void) {
     u32 p = (u32)&((JmDiagramLayout*)jm_diagram_layout)->active;
-    if (func_00139d78(p) == 0u) {
+    if (dk_obj2d_is_registered(p) == 0u) {
         return;
     }
     func_00139510((u32)&((JmDiagramLayout*)jm_diagram_layout)->active);
@@ -427,7 +427,7 @@ struct W1610Pad { u64 btn; u8 pad[0x28]; f32 lx; f32 ly; u8 pad2[4]; f32 mag; };
 union W1610CU { W1610Cur* p; s16 h; };
 extern W1610CU jm_diagram_work asm("jm_diagram_work");
 extern u8* jm_diagram_layout asm("jm_diagram_layout");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void Tz__JmDiagram__CalcSelIdx(void) asm("Tz__JmDiagram__CalcSelIdx");
 void Tz__JmDiagram__SetCharaName(void) asm("Tz__JmDiagram__SetCharaName");
@@ -435,7 +435,7 @@ void Tz__JmDiagram__CreateActive(void) asm("Tz__JmDiagram__CreateActive");
 /*TARGET 002a13e0*/
 void Tz__JmDiagram__MoveCursor(W1610Pad* p) asm("Tz__JmDiagram__MoveCursor");
 void Tz__JmDiagram__MoveCursor(W1610Pad* p) {
-    if (!func_00139d78((u8*)&((JmDiagramLayout*)jm_diagram_layout)->cursor)) return;
+    if (!dk_obj2d_is_registered((u8*)&((JmDiagramLayout*)jm_diagram_layout)->cursor)) return;
     u64 b = p->btn;
     s32 x = jm_diagram_work.p->x;
     s32 y = jm_diagram_work.p->y;
@@ -515,7 +515,7 @@ void Tz__JmDiagram__CalcSelIdx(void) {
 
 // 002a17e8 (was src/anon/batch_w91.cpp)
 namespace n002a17e8 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 u32 func_00192048(u32) asm("func_00192048");
 // 0x0029ad40: definition moved into src/anon/unit_00299920.cpp
 
@@ -530,7 +530,7 @@ void func_002595e8(u8*, u32) asm("func_002595e8");
 /*TARGET 002a17e8*/
 void Tz__JmDiagram__SetCharaName(void) asm("Tz__JmDiagram__SetCharaName");
 void Tz__JmDiagram__SetCharaName(void) {
-    u_call4_00139d78(&((JmDiagramLayout*)jm_diagram_layout)->name_sprite);
+    dk_obj2d_is_registered(&((JmDiagramLayout*)jm_diagram_layout)->name_sprite);
     s8 k = ((s8*)jm_diagram_work)[1];
     if (k < 0) {
         ((JmDiagramLayout*)jm_diagram_layout)->name_sprite.field_198 = 0;

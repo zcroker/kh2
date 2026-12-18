@@ -21,7 +21,7 @@
 // 00264be0 (was src/anon/batch_wcx2_gnsa.cpp)
 namespace n00264be0 {
 u32 func_00257770() asm("func_00257770");
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 u32 func_00257070(s32) asm("func_00257070");
 void func_00266df8(u32) asm("func_00266df8");
@@ -80,7 +80,7 @@ void Tz__CmStat__SetupHelp(void) {
     s32 cnt, col, i10, curId, fadeId;
     Num nums[4];
     u32 base = func_00257770();
-    func_00139d78(base);
+    dk_obj2d_is_registered(base);
     Tz__SelHist__Create(1, -1, 0);
     func_00266df8(func_00257070(0x17));
     { s16* p = &nums[0].n; while (i >= 0) { *p++ = D_0035ef6c_h; i--; } }

@@ -238,13 +238,13 @@ u32 func_002c9ed8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 002c9f20 (from tiny_auto80_queue.cpp)
 namespace n002c9f20 {
 extern "C" u32 func_00139510(...) asm("func_00139510");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 
 
 void func_002c9f20(u32 a0) asm("func_002c9f20");
 void func_002c9f20(u32 a0) {
     u32 p = a0 + 188;
-    if (func_00139d78(p) != 0) {
+    if (dk_obj2d_is_registered(p) != 0) {
         func_00139510(p);
     }
 }
@@ -273,7 +273,7 @@ void dk__WM_GLANDING_INFO__update(u8* a0) {
     }
 
     s0 = s1 + 28;
-    if (func_00139d78(s0) != 0) {
+    if (dk_obj2d_is_registered(s0) != 0) {
         func_00139510(s0);
     }
 

@@ -182,8 +182,8 @@ static inline CEnt* FindC(u32 id) {
         if (p->id == id) return p;
     return 0;
 }
-void u_call4_001c2eb8(u32, u32, u32, u32) asm("_Z16u_call4_001c2eb8jjjj");
-void u_call4_001c2eb8(u32 id, u32, u32, u32) {
+void YS__PLAYERPARAM__apply_all(u32, u32, u32, u32) asm("_Z26YS__PLAYERPARAM__apply_alljjjj");
+void YS__PLAYERPARAM__apply_all(u32 id, u32, u32, u32) {
     CEnt* p = FindC(id);
     while (p < &sys_plrp->e[sys_plrp->count] && p->id == id) {
         YS__PLAYERPARAM__apply(p);

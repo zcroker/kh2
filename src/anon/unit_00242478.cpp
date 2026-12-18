@@ -1136,7 +1136,7 @@ void func_0023d808(VObj *, s32) asm("func_0023d808");
 void func_0023e858(VObj *, s32, f32) asm("func_0023e858");
 void func_0023e8b8(VObj *, s32, f32) asm("func_0023e8b8");
 void func_0023e8d8(VObj *, s32, f32) asm("func_0023e8d8");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 void func_0023e9b0(VObj *, s32, s32) asm("func_0023e9b0");
 void func_0023e690(VObj *, s32, s32, s32) asm("func_0023e690");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
@@ -1261,7 +1261,7 @@ void Tz__HEFT__Setup(void)
   func_0023e8d8(p, 0, 30.0f);
   {
     u8 *s = D_0035ed08;
-    func_00139d78(((TzSmHelpMsg *) s)->field_8);
+    dk_obj2d_is_registered(((TzSmHelpMsg *) s)->field_8);
     func_0023e9b0(p, 0, inline_fn(((TzSmHelpMsg *) s)->field_8));
   }
   func_0023e690(p, 0, 135, -1);
@@ -1329,7 +1329,7 @@ void Tz__HEFT__SetupSel(void) {
 
 // 00243e30 (was src/anon/batch_w94.cpp)
 namespace n00243e30 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 s32 func_0028acc8(void*) asm("func_0028acc8");
@@ -1348,14 +1348,14 @@ extern Ent243 D_00371968[] asm("D_00371968");
 /*TARGET 00243e30*/
 void Tz__HEFT__LoopAll(void) asm("Tz__HEFT__LoopAll");
 void Tz__HEFT__LoopAll(void) {
-    if (func_00139d78(D_0035ecf0) && func_0023f0c0(D_0035ecf0) != 32) func_0023f070(D_0035ecf0, 32, -1);
+    if (dk_obj2d_is_registered(D_0035ecf0) && func_0023f0c0(D_0035ecf0) != 32) func_0023f070(D_0035ecf0, 32, -1);
     if (func_0028acc8(heft_top_sel)) {
         func_0028ab20(heft_top_sel);
         s32 k = func_00244ee8(func_002891e8(heft_top_sel));
-        if (func_00139d78(D_0035ecf8) && func_0023f0c0(D_0035ecf8) != D_00371968[k].mot)
+        if (dk_obj2d_is_registered(D_0035ecf8) && func_0023f0c0(D_0035ecf8) != D_00371968[k].mot)
             func_0023f070(D_0035ecf8, D_00371968[k].mot, -1);
     }
-    if (func_00139d78(D_0035ecf4) && func_0023f0c0(D_0035ecf4) != 35) func_0023f070(D_0035ecf4, 35, -1);
+    if (dk_obj2d_is_registered(D_0035ecf4) && func_0023f0c0(D_0035ecf4) != 35) func_0023f070(D_0035ecf4, 35, -1);
     func_0028da70(D_0035ecfc, 33);
     func_0028da70(D_0035ed00, 41);
 }
@@ -1363,7 +1363,7 @@ void Tz__HEFT__LoopAll(void) {
 
 // 00243f48 (was src/anon/batch_w94.cpp)
 namespace n00243f48 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028abe0(void*) asm("func_0028abe0");
 void func_00244db8(void) asm("func_00244db8");
@@ -1380,13 +1380,13 @@ typedef void (*VFn243)(void*);
 /*TARGET 00243f48*/
 void Tz__HEFT__LeaveAll(void) asm("Tz__HEFT__LeaveAll");
 void Tz__HEFT__LeaveAll(void) {
-    if (func_00139d78(D_0035ecf0)) VCALL20(D_0035ecf0);
-    if (func_00139d78(D_0035ecf8)) VCALL20(D_0035ecf8);
-    if (func_00139d78(D_0035ecf4)) VCALL20(D_0035ecf4);
+    if (dk_obj2d_is_registered(D_0035ecf0)) VCALL20(D_0035ecf0);
+    if (dk_obj2d_is_registered(D_0035ecf8)) VCALL20(D_0035ecf8);
+    if (dk_obj2d_is_registered(D_0035ecf4)) VCALL20(D_0035ecf4);
     if (func_0028acc8(heft_top_sel)) func_0028abe0(heft_top_sel);
     if (func_0028acc8(heft_sel)) func_0028abe0(heft_sel);
-    if (func_00139d78(D_0035ecfc)) VCALL20(D_0035ecfc);
-    if (func_00139d78(D_0035ed00)) VCALL20(D_0035ed00);
+    if (dk_obj2d_is_registered(D_0035ecfc)) VCALL20(D_0035ecfc);
+    if (dk_obj2d_is_registered(D_0035ed00)) VCALL20(D_0035ed00);
     func_00244db8();
     func_0028ce38();
 }
@@ -1412,7 +1412,7 @@ void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 // copy_globals_3words
 s32 func_00287db0(void) asm("func_00287db0");
 s32 func_0028acc8(u32) asm("func_0028acc8");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void Tz__HEFT__LeaveAll(void) asm("Tz__HEFT__LeaveAll");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__HEFT__CtrlTop(void) asm("Tz__HEFT__CtrlTop");
@@ -1423,7 +1423,7 @@ s32 Tz__HEFT__Control(void) {
     s32 m = func_00287bc0();
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
-        if (func_0028acc8(heft_top_sel) || func_0028acc8(heft_sel) || func_00139d78((void*)D_0035ecf0) || func_00139d78((void*)D_0035ecf4) || func_00139d78((void*)D_0035ecf8)) return 0;
+        if (func_0028acc8(heft_top_sel) || func_0028acc8(heft_sel) || dk_obj2d_is_registered((void*)D_0035ecf0) || dk_obj2d_is_registered((void*)D_0035ecf4) || dk_obj2d_is_registered((void*)D_0035ecf8)) return 0;
         Tz__HEFT__LeaveAll();
         MENU__pauseExit();
         return 1;
@@ -1599,7 +1599,7 @@ void func_0028dae0(s32, s32) asm("func_0028dae0");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 func_0028acb8(s32) asm("func_0028acb8");
 void func_0028aa40(s32) asm("func_0028aa40");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_00244ee8(s32) asm("func_00244ee8");
 void func_0028dac8(s32, s32) asm("func_0028dac8");
@@ -1624,7 +1624,7 @@ void Tz__HEFT__Draw(void) {
     if (func_00287db0() != 0) {
         if (func_002887c8() == 0) {
             func_0028dae0(D_0035ecf0, 31);
-            if (func_0028acc8(heft_top_sel) != 0 && func_00139d78(D_0035ecf8) != 0) {
+            if (func_0028acc8(heft_top_sel) != 0 && dk_obj2d_is_registered(D_0035ecf8) != 0) {
                 s32 i = func_00244ee8(func_002891e8(heft_top_sel));
                 func_0028dae0(D_0035ecf8, D_00371968[i].b);
             }
@@ -1830,7 +1830,7 @@ void heft_create_score_cursor(void) {
 
 // 00244b38 (was src/anon/batch_w79.cpp)
 namespace n00244b38 {
-s32 func_00139d78(u32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 D_0035ed00 asm("D_0035ed00");
 extern u8* D_0035ed10 asm("D_0035ed10");
 extern u32 heft_top_sel asm("heft_top_sel");
@@ -1854,7 +1854,7 @@ void Tz__HEFT__UpdateScore(void) asm("Tz__HEFT__UpdateScore");
 void Tz__HEFT__UpdateScore(void) {
     u8* buf;
     u8* p;
-    if (func_00139d78(D_0035ed00) == 0) return;
+    if (dk_obj2d_is_registered(D_0035ed00) == 0) return;
     memset(D_0035ed10, 0, 32);
     if (func_00244ee8(func_002891e8(heft_top_sel)) == 0) dk__Obj2D__hideGroup(100);
     else func_00139858(100);
@@ -1889,7 +1889,7 @@ extern u8* D_0035ed04 asm("D_0035ed04");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern u32 heft_top_sel asm("heft_top_sel");
 extern u32 D_0035ecf0 asm("D_0035ecf0");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00244938(s32) asm("func_00244938");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
 void func_0028d8c0_110390(u8*, s32, s32, s32, u32, s32, s32, s32) asm("func_0028d8c0");
@@ -1904,7 +1904,7 @@ void Tz__HEFT__CreateNewMark(void) asm("Tz__HEFT__CreateNewMark");
 void Tz__HEFT__CreateNewMark(void)
 {
     if (!D_0035ed14) return;
-    if (func_00139d78(D_0035ed04)) return;
+    if (dk_obj2d_is_registered(D_0035ed04)) return;
     s32 id = D_0035f3d4 + 1;
     s32 k = 0;
     for (s32 i = 0; i < 2; i++) {
@@ -1928,13 +1928,13 @@ void Tz__HEFT__CreateNewMark(void)
 namespace n00244db8 {
 struct W41VO2 { void** vt; };
 extern u8* D_0035ed04 asm("D_0035ed04");
-u32 func_00139d78(u8*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 /*TARGET 00244db8*/
 void func_00244db8(void) asm("func_00244db8");
 void func_00244db8(void) {
     for (s32 i = 0; i < 2; i++) {
         u32 off = i * 408;
-        if (func_00139d78(D_0035ed04 + off)) {
+        if (dk_obj2d_is_registered(D_0035ed04 + off)) {
             W41VO2* o = (W41VO2*)(off + (u32)D_0035ed04);
             ((void (*)(W41VO2*))o->vt[5])(o);
         }
@@ -1949,7 +1949,7 @@ extern s8 D_0035ed14 asm("D_0035ed14");
 extern u8* D_0035ed04 asm("D_0035ed04");
 s32 func_002891e8(u32) asm("func_002891e8");
 s32 func_00244ee8(s32) asm("func_00244ee8");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
 /*TARGET 00244e28*/
@@ -1959,7 +1959,7 @@ void Tz__HEFT__UpdateNewMark(void) {
     s32 b = func_00244ee8(i);
     u8 off = !((D_0035ed14 >> b) & 1);
     if (off) return;
-    if (func_00139d78(D_0035ed04 + i * 408)) {
+    if (dk_obj2d_is_registered(D_0035ed04 + i * 408)) {
         u8* e = D_0035ed04 + i * 408;
         if (((DkSprite*)e)->anim != 37) func_00138c10(e, 37);
     }
@@ -2353,7 +2353,7 @@ void func_0023d808(VO*, s32) asm("func_0023d808");
 void func_0023e858(VO*, s32, f32) asm("func_0023e858");
 void func_0023e8b8(VO*, s32, f32) asm("func_0023e8b8");
 void func_0023e8d8(VO*, s32, f32) asm("func_0023e8d8");
-s32 func_00139d78(u32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_0023e9b0(VO*, s32, u32) asm("func_0023e9b0");
 void func_0023e690(VO*, s32, s32, s32) asm("func_0023e690");
 extern Hd* D_0035ed38 asm("D_0035ed38");
@@ -2377,7 +2377,7 @@ void Tz__HECO__CreateObj(void) {
     ((VFn6)o->vt[6])(o, 0, id | 0x20000000, 134, 2, x, y);
     SetXyz(o, f, 0.0f, 22.0f);
     Hd* h = D_0035ed38;
-    func_00139d78(h->f8);
+    dk_obj2d_is_registered(h->f8);
     u32 v = h->f8;
     func_0023e9b0(o, 0, v);
     func_0023e690(o, 0, 135, -1);
@@ -2432,7 +2432,7 @@ extern void* D_0035ed28 asm("D_0035ed28");
 extern void* heco_top_sel asm("heco_top_sel");
 extern void* D_0035ed30 asm("D_0035ed30");
 extern void* D_0035ed2c asm("D_0035ed2c");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 s32 func_0028acc8(void*) asm("func_0028acc8");
@@ -2444,13 +2444,13 @@ Info* heco_get_item_info(void*) asm("heco_get_item_info");
 void Tz__HECO__LoopAll(void) asm("Tz__HECO__LoopAll");
 void Tz__HECO__LoopAll(void)
 {
-    if (func_00139d78(D_0035ed28) && func_0023f0c0(D_0035ed28) != 32) func_0023f070(D_0035ed28, 32, -1);
+    if (dk_obj2d_is_registered(D_0035ed28) && func_0023f0c0(D_0035ed28) != 32) func_0023f070(D_0035ed28, 32, -1);
     if (func_0028acc8(heco_top_sel)) {
         func_0028ab20(heco_top_sel);
         Info* in = heco_get_item_info(heco_nth_enabled_index(func_002891e8(heco_top_sel)));
-        if (func_00139d78(D_0035ed30) && func_0023f0c0(D_0035ed30) != in->anim) func_0023f070(D_0035ed30, in->anim, -1);
+        if (dk_obj2d_is_registered(D_0035ed30) && func_0023f0c0(D_0035ed30) != in->anim) func_0023f070(D_0035ed30, in->anim, -1);
     }
-    if (func_00139d78(D_0035ed2c) && func_0023f0c0(D_0035ed2c) != 35) func_0023f070(D_0035ed2c, 35, -1);
+    if (dk_obj2d_is_registered(D_0035ed2c) && func_0023f0c0(D_0035ed2c) != 35) func_0023f070(D_0035ed2c, 35, -1);
 }
 }  // namespace n00245be8
 
@@ -2462,7 +2462,7 @@ extern VObj* D_0035ed2c asm("D_0035ed2c");
 extern VObj* D_0035ed30 asm("D_0035ed30");
 extern void* heco_top_sel asm("heco_top_sel");
 extern void* heco_sel asm("heco_sel");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028abe0(void*) asm("func_0028abe0");
 void func_00246f80(void) asm("func_00246f80");
@@ -2472,9 +2472,9 @@ void heco_leave_new_marks(void) asm("heco_leave_new_marks");
 /*TARGET 00245ce8*/
 void Tz__HECO__LeaveAll(void) asm("Tz__HECO__LeaveAll");
 void Tz__HECO__LeaveAll(void) {
-    if (func_00139d78(D_0035ed28)) D_0035ed28->vt[5](D_0035ed28);
-    if (func_00139d78(D_0035ed30)) D_0035ed30->vt[5](D_0035ed30);
-    if (func_00139d78(D_0035ed2c)) D_0035ed2c->vt[5](D_0035ed2c);
+    if (dk_obj2d_is_registered(D_0035ed28)) D_0035ed28->vt[5](D_0035ed28);
+    if (dk_obj2d_is_registered(D_0035ed30)) D_0035ed30->vt[5](D_0035ed30);
+    if (dk_obj2d_is_registered(D_0035ed2c)) D_0035ed2c->vt[5](D_0035ed2c);
     if (func_0028acc8(heco_top_sel)) func_0028abe0(heco_top_sel);
     if (func_0028acc8(heco_sel)) func_0028abe0(heco_sel);
     func_00246f80();
@@ -2502,7 +2502,7 @@ void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 void heco_clear_select_items(void) asm("heco_clear_select_items");
 s32 func_00287db0(void) asm("func_00287db0");
 s32 func_0028acc8(s32) asm("func_0028acc8");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 void func_00246f80(void) asm("func_00246f80");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__HECO__CtrlSel(void) asm("Tz__HECO__CtrlSel");
@@ -2514,9 +2514,7 @@ u32 Tz__HECO__Control(void) {
     Tz__MenuBase__SaveMode();
     heco_clear_select_items();
     if (func_00287db0() != 0) {
-        if (func_0028acc8(heco_top_sel) == 0 && func_0028acc8(heco_sel) == 0 &&
-            func_00139d78(D_0035ed28) == 0 && func_00139d78(D_0035ed2c) == 0 &&
-            func_00139d78(D_0035ed30) == 0) {
+        if (func_0028acc8(heco_top_sel) == 0 && func_0028acc8(heco_sel) == 0 && dk_obj2d_is_registered(D_0035ed28) == 0 && dk_obj2d_is_registered(D_0035ed2c) == 0 && dk_obj2d_is_registered(D_0035ed30) == 0) {
             func_00246f80();
             MENU__pauseExit();
             return 1;
@@ -2717,7 +2715,7 @@ void func_0028dac8(s32, s32) asm("func_0028dac8");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 func_0028acb8(s32) asm("func_0028acb8");
 void func_0028aa40(s32) asm("func_0028aa40");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 s32 func_002891e8(s32) asm("func_002891e8");
 s16* heco_get_item_info(s32) asm("heco_get_item_info");
 void heco_leave_new_marks(void) asm("heco_leave_new_marks");
@@ -2734,7 +2732,7 @@ void Tz__HECO__Draw(void)
     if (t) {
         if (!func_002887c8()) {
             func_0028dae0(D_0035ed28, 31);
-            if (func_0028acc8(heco_top_sel) && func_00139d78(D_0035ed30))
+            if (func_0028acc8(heco_top_sel) && dk_obj2d_is_registered(D_0035ed30))
                 func_0028dae0(D_0035ed30, heco_get_item_info(func_002891e8(heco_top_sel))[1]);
             func_0028dae0(D_0035ed2c, 34);
             if (func_0028acc8(heco_top_sel) && !func_0028acb8(heco_top_sel)) func_0028aa40(heco_top_sel);

@@ -1,6 +1,6 @@
 #include "../common/types.h"
 u8* w1967_GetListBuffer(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
-s32 w1967_call4(void*) asm("_Z16u_call4_00139d78jjjj");
+s32 w1967_call4(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void w1967_CreateFade(void*, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz5Pause16CreateFadeObjectEz");
 void w1967_CurCreate(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz10MenuCursor6CreateEz");
 s32 w1967_GetParamEx(void*) asm("_ZN2YI8SEQUENCE10GetParamExEv");

@@ -54,7 +54,7 @@ s32 sa__EVENT__isJumpMode(s16);
 void func_00239700(void*);
 void func_0031a838(void*);  // ErrorRaise
 void func_002361a0(void*);  // YI::IMAGE::IMAGE
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 }
 
 extern Mgr8* dk_obj2d_heap;
@@ -243,14 +243,14 @@ void sa__ROUND_NUMBER__destroy(u8* p) {
 }
 
 void sa__ROUND_NUMBER__update(u8* self) {
-    if (func_00139d78(*(u8**)(self + 24)) != 0) {
+    if (dk_obj2d_is_registered(*(u8**)(self + 24)) != 0) {
         return;
     }
     u8* o = self;
     s32 i = 2;
     do {
         u8* s = o + 28;
-        if (func_00139d78(s) != 0) {
+        if (dk_obj2d_is_registered(s) != 0) {
             (*(void (**)(u8*))(*(u8**)(o + 28) + 20))(s);
         }
         i--;

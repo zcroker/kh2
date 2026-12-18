@@ -35,7 +35,7 @@ typedef char check_CmFriendHolder_save[(offsetof(CmFriendHolder, save) == 0x244)
 // 00271b78 (was whole asm in src/anon/batch_w3931.s)
 namespace n00271b78 {
 struct Ent8 { u8 pad[8]; s16 h; };
-void func_00139d78(u8*) asm("_Z16u_call4_00139d78jjjj");
+void dk_obj2d_is_registered(u8*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 func_002891e8(s32) asm("func_002891e8");
 void func_00271b58(s32) asm("_Z13func_00271b58jjjj");
 void cmcustom_get_type_table(s32, s8**, s32*) asm("cmcustom_get_type_table");
@@ -64,7 +64,7 @@ void Tz__CmCustom__UpdateTopList(void) {
     s32 cnt;
     s32 i, flag, n, tex, base, idx;
     u8* m = GetListBuffer();
-    func_00139d78(m);
+    dk_obj2d_is_registered(m);
     flag = func_002891e8(camp_menu_list_sel);
     func_00271b58(flag);
     cmcustom_get_type_table(flag, &D_01e21ed4, &cnt);
@@ -139,7 +139,7 @@ void cmcustom_leave_top_list() {
 
 // 00271ec8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00271ec8 {
-u32 func_00257780(u32, u32, u32, u32) asm("_Z13func_00257780jjjj");
+u32 cmtop_any_obj_exists(u32, u32, u32, u32) asm("_Z20cmtop_any_obj_existsjjjj");
 /*TARGET 00271ec8*/
 /*NOSYM*/
 u32 func_00271ec8(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -147,7 +147,7 @@ u32 func_00271ec8(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 func_00271ec8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_00257780)(u32, u32, u32, u32) = func_00257780;
+    u32 (*fp_call4_00257780)(u32, u32, u32, u32) = cmtop_any_obj_exists;
     r2 = fp_call4_00257780(r4, r5, r6, r7);
     return r2;
 }
@@ -157,7 +157,7 @@ u32 func_00271ec8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00271ee8 {
 struct Ent8 { u8 pad[8]; s16 h; };
 u8* func_00257770(void) asm("func_00257770");
-void func_00139d78(u8*) asm("func_00139d78");
+void dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 s32 func_0028b038(s32) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
 s32 func_00257070(s32) asm("func_00257070");
@@ -194,7 +194,7 @@ void Tz__CmCustom__UpdateCustomList(void) {
     s32 lbl;
     s32 i;
     u8* b = func_00257770();
-    func_00139d78(b);
+    dk_obj2d_is_registered(b);
     s32 nEnt = func_0028b038(camp_menu_list_sel);
     Tz__ScrollBar__SetPos(camp_menu_scroll_bar, nEnt);
     cmcustom_get_type_table(func_00257070(25), &D_01e21ed8, &cnt);
@@ -315,7 +315,7 @@ u32 func_00272428() {
 
 // 00272468 (was src/anon/batch_w91.cpp)
 namespace n00272468 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // --- 0024a270
 s32 func_00287bc0(void) asm("func_00287bc0");
 // 0x00262588: definition moved into src/anon/unit_0025f6b8.cpp
@@ -337,7 +337,7 @@ void Tz__CmCustom__SetLoopList(void) {
     s32 m = func_00287bc0();
     u8* b = cmtop_list_buffer2();
     if (!(m == 26 || m == 27)) v = D_00373a30[Tz__CmCustom__CurPos2CustomType(cmtop_select_pos(26))].c;
-    if (b && u_call4_00139d78(b) && ((DkSprite*)b)->anim != v) func_00138c10(b, v);
+    if (b && dk_obj2d_is_registered(b) && ((DkSprite*)b)->anim != v) func_00138c10(b, v);
     if (func_0028be58(camp_menu_scroll_bar)) func_0028bd60(camp_menu_scroll_bar);
 }
 }  // namespace n00272468
@@ -349,7 +349,7 @@ struct E13 { s16 a, b, v; };
 extern E13 D_00373a30[] asm("D_00373a30");
 u8* func_00257770(void) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 u32 func_002570a0(s32) asm("func_002570a0");
 s32 Tz__CmCustom__CurPos2CustomType(u32) asm("Tz__CmCustom__CurPos2CustomType");
 /*TARGET 00272538*/
@@ -358,7 +358,7 @@ s32 func_00272538(void) {
     s32 r = 0;
     u8* p = (u8*)func_00257770();
     s32 id = func_00287bc0();
-    if (p && func_00139d78(p)) {
+    if (p && dk_obj2d_is_registered(p)) {
         s32 v = 228;
         if (id != 26 && id != 27) v = D_00373a30[Tz__CmCustom__CurPos2CustomType(func_002570a0(26))].v;
         r = ((DkSprite*)p)->anim == v;
@@ -885,7 +885,7 @@ extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s16 D_00373a60[] asm("D_00373a60");
 u8* func_00257770(void) asm("func_00257770");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__MenuCursor__isExist(u8*) asm("Tz__MenuCursor__isExist");
 void func_00139510(u8*) asm("func_00139510");
@@ -905,7 +905,7 @@ void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) asm("Tz__CmCustom__UpdateT
 void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) {
     u8* m = func_00257770();
     u8* e = m + 816;
-    s32 busy = func_00139d78(e);
+    s32 busy = dk_obj2d_is_registered(e);
     s32 mode = func_00287bc0();
     s32 x, y;
     if (Tz__MenuCursor__isExist(p)) {
@@ -922,7 +922,7 @@ void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) {
             func_00138c78(((DkSprite*)func_0028d0e0(p))->parent, &x, &y);
             func_00138c68(e, x, y);
         }
-        if (func_00139d78(m + 2504) && !flag) return;
+        if (dk_obj2d_is_registered(m + 2504) && !flag) return;
         if ((u32)(mode - 26) < 2 && Tz__CmCustom__CurPos2CustomType(func_0028b040(camp_menu_list_sel))) {
             func_00256bb0(func_0028d0e0(p));
             return;

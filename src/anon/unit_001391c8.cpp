@@ -724,19 +724,19 @@ typedef struct Pair139
   u8 pad[20];
   VObj139 b;
 } Pair139;
-s32 u_call4_00139d78(void *) asm("_Z16u_call4_00139d78jjjj");
+s32 dk_obj2d_is_registered(void *) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 dk__Obj2D__checkDoubleCreate(Pair139 *p) asm("dk__Obj2D__checkDoubleCreate");
 s32 dk__Obj2D__checkDoubleCreate(Pair139 *p)
 {
   VObj139 *new_var;
-  if (u_call4_00139d78(p))
+  if (dk_obj2d_is_registered(p))
   {
     new_var = &p->a;
     p->a.vt[5](new_var);
     return 1;
   }
   new_var = &p->b;
-  if (u_call4_00139d78(new_var))
+  if (dk_obj2d_is_registered(new_var))
   {
     p->b.vt[5](new_var);
   }
@@ -796,8 +796,8 @@ static inline s32 list_has(LNode** hp, u32 a) {
     }
     return 0;
 }
-u8 u_call4_00139d78(u32, u32, u32, u32) asm("_Z16u_call4_00139d78jjjj");
-u8 u_call4_00139d78(u32 a, u32, u32, u32) {
+u8 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+u8 dk_obj2d_is_registered(u32 a, u32, u32, u32) {
     *(u32*)&((Obj2DManager*)dk_obj2d_heap)->field_64 = a;
     return list_has(&((LMgr*)dk_obj2d_heap)->head, a);
 }

@@ -28,18 +28,18 @@ namespace Tz { // method 0027e6e0
 extern u32 D_0035f244 asm("D_0035f244");
 extern s8 D_0035f24c asm("D_0035f24c");
 extern u8 D_00374050 asm("D_00374050");
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0028dac8(...) asm("func_0028dac8");
 /*TARGET 0027e6e0*/
 void SimpleStat_FadeOut() asm("_Z13func_0027e6e0v");
 void SimpleStat_FadeOut() {
-    if (func_00139d78(D_0035f244) == 0) {
+    if (dk_obj2d_is_registered(D_0035f244) == 0) {
         return;
     }
     s32 i = (s32)D_0035f24c;
     u32 ptab = (u32)&D_00374050 + i * 6;
     s16 target = ((SimpleStatEnt*)ptab)->field_2;
-    if (func_00139d78(D_0035f244) == 0) {
+    if (dk_obj2d_is_registered(D_0035f244) == 0) {
         return;
     }
     u32 p = D_0035f244;
@@ -56,7 +56,7 @@ namespace n0027e770 {
 typedef void (*VFn10)(u8*);
 extern u8* D_0035f244 asm("D_0035f244");
 extern u8* simple_stat_work asm("simple_stat_work");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
 static inline void vstop(u8* o) { (*(VFn10*)((*(u8**)o) + 20))(o); }
 void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
@@ -64,17 +64,17 @@ void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
 void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
 void Tz__SimpleStat__Leave(void) {
     s32 g, j, off;
-    if (func_00139d78(D_0035f244)) vstop(D_0035f244);
+    if (dk_obj2d_is_registered(D_0035f244)) vstop(D_0035f244);
     for (g = 0; g < 4; g++) {
-        if (func_00139d78(simple_stat_work + g * 5116)) func_00139510(simple_stat_work + g * 5116);
-        if (func_00139d78(simple_stat_work + g * 5116 + 436)) func_00139510(simple_stat_work + g * 5116 + 436);
+        if (dk_obj2d_is_registered(simple_stat_work + g * 5116)) func_00139510(simple_stat_work + g * 5116);
+        if (dk_obj2d_is_registered(simple_stat_work + g * 5116 + 436)) func_00139510(simple_stat_work + g * 5116 + 436);
         for (j = 0, off = g * 5116; j < 2; j++, off += 408) {
-            if (func_00139d78((u8*)(off + (u32)simple_stat_work + 844))) vstop((u8*)(off + (u32)simple_stat_work + 844));
-            if (func_00139d78((u8*)(off + (u32)simple_stat_work + 1660))) vstop((u8*)(off + (u32)simple_stat_work + 1660));
+            if (dk_obj2d_is_registered((u8*)(off + (u32)simple_stat_work + 844))) vstop((u8*)(off + (u32)simple_stat_work + 844));
+            if (dk_obj2d_is_registered((u8*)(off + (u32)simple_stat_work + 1660))) vstop((u8*)(off + (u32)simple_stat_work + 1660));
         }
         for (j = 0, off = g * 5116; j < 3; j++, off += 436) {
-            if (func_00139d78((u8*)(off + (u32)simple_stat_work + 2476))) vstop((u8*)(off + (u32)simple_stat_work + 2476));
-            if (func_00139d78((u8*)(off + (u32)simple_stat_work + 3784))) vstop((u8*)(off + (u32)simple_stat_work + 3784));
+            if (dk_obj2d_is_registered((u8*)(off + (u32)simple_stat_work + 2476))) vstop((u8*)(off + (u32)simple_stat_work + 2476));
+            if (dk_obj2d_is_registered((u8*)(off + (u32)simple_stat_work + 3784))) vstop((u8*)(off + (u32)simple_stat_work + 3784));
         }
     }
 }

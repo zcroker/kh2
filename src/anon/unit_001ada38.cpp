@@ -1729,14 +1729,14 @@ s32 voice_resolve_speaker(s32 x, s32 a, s32 v, s32 b) {
 // ---- 001b0188 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001b0188 {
 u32 YS__VOICE__dtor_base(u32, u32, u32, u32) asm("_Z20YS__VOICE__dtor_basejjjj");
-u32 func_001b0330(u32, u32, u32, u32) asm("_Z13func_001b0330jjjj");
+u32 YS__VOICE__stop(u32, u32, u32, u32) asm("_Z15YS__VOICE__stopjjjj");
 extern u8 ys_voice_vtable asm("ys_voice_vtable");
 u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__VOICE__dtor_basejjjj");
 u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&ys_voice_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_001b0330)(u32, u32, u32, u32) = func_001b0330;
+    u32 (*fp_call4_001b0330)(u32, u32, u32, u32) = YS__VOICE__stop;
     r2 = fp_call4_001b0330(r4, r5, r6, r7);
     return r2;
 }
@@ -1744,14 +1744,14 @@ u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001b01b0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001b01b0 {
-u32 func_001b0330(u32, u32, u32, u32) asm("_Z13func_001b0330jjjj");
+u32 YS__VOICE__stop(u32, u32, u32, u32) asm("_Z15YS__VOICE__stopjjjj");
 extern u8 ys_voice_vtable asm("ys_voice_vtable");
 u32 YS__VOICE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15YS__VOICE__dtorjjjj");
 u32 YS__VOICE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&ys_voice_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_001b0330)(u32, u32, u32, u32) = func_001b0330;
+    u32 (*fp_call4_001b0330)(u32, u32, u32, u32) = YS__VOICE__stop;
     r2 = fp_call4_001b0330(r4, r5, r6, r7);
     return r2;
 }
@@ -1760,12 +1760,12 @@ u32 YS__VOICE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001b01d8 from src/anon/batch_w11.cpp
 namespace n001b01d8 {
 extern u32 ys_voice_vtable asm("ys_voice_vtable");
-void func_001b0330(void*) asm("func_001b0330");
+void YS__VOICE__stop(void*) asm("YS__VOICE__stop");
 void func_00106420(void*) asm("func_00106420");
 void YS__VOICE__deletingDtor(void** p) asm("YS__VOICE__deletingDtor");
 void YS__VOICE__deletingDtor(void** p) {
     *p = &ys_voice_vtable;
-    func_001b0330(p);
+    YS__VOICE__stop(p);
     func_00106420(p);
 }
 }  // namespace n001b01d8
@@ -1787,7 +1787,7 @@ namespace n001b0250 {
 struct Obj;
 typedef u32 (*MkFn)(Obj*, s32, u32);
 struct Obj { void** vt; u32 f4; s32 id; u32 f12; u32 h16; u32 f20; u32 h24; };
-void func_001b0330(Obj*) asm("func_001b0330");
+void YS__VOICE__stop(Obj*) asm("YS__VOICE__stop");
 s32 YS__VOICE__is_play(Obj*) asm("YS__VOICE__is_play");
 u32 YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 s32 SOUND__isPlaySe(u32) asm("SOUND__isPlaySe");
@@ -1798,7 +1798,7 @@ void YS__VOICE__exec(Obj* o)
 {
     s32 id = o->id;
     if (id >= 0) {
-        func_001b0330(o);
+        YS__VOICE__stop(o);
         o->h16 = ((MkFn)o->vt[2])(o, id, YS__OBJ__get_pos(o->h24));
         return;
     }
@@ -1831,8 +1831,8 @@ u32 YS__VOICE__is_play(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001b0330 {
 u32 YS__VOICE__is_play(u32, u32, u32, u32) asm("YS__VOICE__is_play");
 void SOUND__destroySe(u32, u32) asm("SOUND__destroySe");
-void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16u_call4_001b0330jjjj");
-void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__VOICE__stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15YS__VOICE__stopjjjj");
+void YS__VOICE__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32* p = (u32*)a0;
     if (YS__VOICE__is_play(a0, a1, a2, a3)) {
         SOUND__destroySe(p[4], 0);

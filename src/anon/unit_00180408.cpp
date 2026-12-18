@@ -187,7 +187,7 @@ void TargetCamera_change(u32*) asm("_ZN2dk12TargetCamera6changeEPN2YS6TARGETE");
 s32 MOTION_is_exist(void*, s32) asm("_ZN2YS6MOTION8is_existEi");
 void INDICATION_disable(u8*) asm("_ZN2YS10INDICATION7disableEv");
 void u_call4_001d2210(u32, u32, u32, u32) asm("_Z16u_call4_001d2210jjjj");
-void u_call4_00139d78(u32) asm("_Z16u_call4_00139d78jjjj");
+void dk_obj2d_is_registered(u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 
 s32 MOTION_is_exist(void* m, s32 i) {
     return ys_motion_get_motion_data(m, YS__MOTION__start_id(m, YS__MOTION__id_to_num(m, i))) != 0;

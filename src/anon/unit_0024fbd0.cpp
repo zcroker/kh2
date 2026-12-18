@@ -65,7 +65,7 @@ extern void* lmmu_top_sel asm("lmmu_top_sel");
 extern void* D_0035ee44 asm("D_0035ee44");
 extern void* D_0035ee40 asm("D_0035ee40");
 extern Tbl6 D_00372448[] asm("D_00372448");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 s32 func_002891e8(u32) asm("func_002891e8");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
@@ -74,17 +74,17 @@ void func_0028ab20(void*) asm("func_0028ab20");
 /*TARGET 0024fd28*/
 void Tz__LMMU__LoopAll(void) asm("Tz__LMMU__LoopAll");
 void Tz__LMMU__LoopAll(void) {
-    if (func_00139d78(D_0035ee3c)) {
+    if (dk_obj2d_is_registered(D_0035ee3c)) {
         if (func_0023f0c0(D_0035ee3c) != 32) func_0023f070(D_0035ee3c, 32, -1);
     }
     if (func_0028acc8(lmmu_top_sel)) {
         func_0028ab20(lmmu_top_sel);
         s32 i = func_002891e8((u32)lmmu_top_sel);
-        if (func_00139d78(D_0035ee44)) {
+        if (dk_obj2d_is_registered(D_0035ee44)) {
             if (func_0023f0c0(D_0035ee44) != D_00372448[i].c) func_0023f070(D_0035ee44, D_00372448[i].c, -1);
         }
     }
-    if (func_00139d78(D_0035ee40)) {
+    if (dk_obj2d_is_registered(D_0035ee40)) {
         if (func_0023f0c0(D_0035ee40) != 35) func_0023f070(D_0035ee40, 35, -1);
     }
 }
@@ -100,7 +100,7 @@ extern VObj20* D_0035ee44 asm("D_0035ee44");
 extern VObj20* D_0035ee40 asm("D_0035ee40");
 extern void* lmmu_top_sel asm("lmmu_top_sel");
 extern void* lmmu_sel asm("lmmu_sel");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028abe0(void*) asm("func_0028abe0");
 void lmmu_leave_new_marks(void) asm("lmmu_leave_new_marks");
@@ -108,9 +108,9 @@ void func_0028ce38(void) asm("func_0028ce38");
 /*TARGET 0024fe30*/
 void lmmu_leave_all(void) asm("lmmu_leave_all");
 void lmmu_leave_all(void) {
-    if (func_00139d78(D_0035ee3c)) D_0035ee3c->f20();
-    if (func_00139d78(D_0035ee44)) D_0035ee44->f20();
-    if (func_00139d78(D_0035ee40)) D_0035ee40->f20();
+    if (dk_obj2d_is_registered(D_0035ee3c)) D_0035ee3c->f20();
+    if (dk_obj2d_is_registered(D_0035ee44)) D_0035ee44->f20();
+    if (dk_obj2d_is_registered(D_0035ee40)) D_0035ee40->f20();
     if (func_0028acc8(lmmu_top_sel)) func_0028abe0(lmmu_top_sel);
     if (func_0028acc8(lmmu_sel)) func_0028abe0(lmmu_sel);
     lmmu_leave_new_marks();
@@ -130,7 +130,7 @@ namespace n0024ff08 {
 // 0x00283b78: definition moved into src/anon/unit_00282c68.cpp
 
 void MENU__pauseExit() asm("MENU__pauseExit");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void Tz__LMMU__CtrlTop() asm("Tz__LMMU__CtrlTop");
 void lmmu_ctrl_sel() asm("lmmu_ctrl_sel");
@@ -150,8 +150,8 @@ s32 Tz__LMMU__Control(void) {
     s32 s = func_00287bc0();
     Tz__MenuBase__SaveMode();
     if (func_00287db0()) {
-        if (func_0028acc8(lmmu_top_sel) || func_0028acc8(lmmu_sel) || func_00139d78(D_0035ee3c)
-            || func_00139d78(D_0035ee40) || func_00139d78(D_0035ee44)) return 0;
+        if (func_0028acc8(lmmu_top_sel) || func_0028acc8(lmmu_sel) || dk_obj2d_is_registered(D_0035ee3c)
+            || dk_obj2d_is_registered(D_0035ee40) || dk_obj2d_is_registered(D_0035ee44)) return 0;
         MENU__pauseExit();
         return 1;
     }
@@ -323,7 +323,7 @@ void func_0028dae0(s32, s32) asm("func_0028dae0");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 func_0028acb8(s32) asm("func_0028acb8");
 void func_0028aa40(s32) asm("func_0028aa40");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 s32 func_002891e8(s32) asm("func_002891e8");
 void func_0028ce38(void) asm("func_0028ce38");
 void lmmu_leave_new_marks(void) asm("lmmu_leave_new_marks");
@@ -346,7 +346,7 @@ void Tz__LMMU__Draw(void) {
     if (func_00287db0() != 0) {
         if (func_002887c8() == 0) {
             func_0028dae0(D_0035ee3c, 31);
-            if (func_0028acc8(lmmu_top_sel) != 0 && func_00139d78(D_0035ee44) != 0) {
+            if (func_0028acc8(lmmu_top_sel) != 0 && dk_obj2d_is_registered(D_0035ee44) != 0) {
                 s32 i = func_002891e8(lmmu_top_sel);
                 func_0028dae0(D_0035ee44, D_00372448[i].b);
             }
@@ -489,7 +489,7 @@ extern u8* D_0035ee48 asm("D_0035ee48");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern u32 lmmu_top_sel asm("lmmu_top_sel");
 extern u32 D_0035ee3c asm("D_0035ee3c");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_002892f8(u32) asm("func_002892f8");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
 void func_0028d8c0__96362(u8*, s32, s32, s32, u32, s32, s32, s32) asm("func_0028d8c0");
@@ -504,7 +504,7 @@ void Tz__LMMU__CreateNewMark(void) asm("Tz__LMMU__CreateNewMark");
 void Tz__LMMU__CreateNewMark(void)
 {
     if (!D_0035ee51) return;
-    if (func_00139d78(D_0035ee48)) return;
+    if (dk_obj2d_is_registered(D_0035ee48)) return;
     s32 id = D_0035f3d4 + 1;
     s32 n = func_002892f8(lmmu_top_sel);
     for (s32 i = 0; i < n; i++) {
@@ -524,7 +524,7 @@ void Tz__LMMU__CreateNewMark(void)
 
 // 00250928 (was src/anon/batch_w47.cpp)
 namespace n00250928 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x002322b8: definition moved into src/anon/unit_00231500.cpp
 
 extern u8* D_0035ee48 asm("D_0035ee48");
@@ -532,7 +532,7 @@ extern u8* D_0035ee48 asm("D_0035ee48");
 void lmmu_leave_new_marks(void) asm("lmmu_leave_new_marks");
 void lmmu_leave_new_marks(void) {
     for (s32 i = 0; i < 5; i++) {
-        if (func_00139d78(D_0035ee48 + i * 408)) {
+        if (dk_obj2d_is_registered(D_0035ee48 + i * 408)) {
             u8* o = (u8*)(i * 408 + (u32)D_0035ee48);
             (*(void (**)(u8*))(*(u8**)o + 20))(o);
         }
@@ -546,7 +546,7 @@ extern u8* lmmu_top_sel asm("lmmu_top_sel");
 extern s8 D_0035ee51 asm("D_0035ee51");
 extern u8* D_0035ee48 asm("D_0035ee48");
 s32 func_002891e8(u8*) asm("func_002891e8");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
 /*TARGET 00250998*/
@@ -555,7 +555,7 @@ void lmmu_mark_current_seen(void)
 {
     s32 i = func_002891e8(lmmu_top_sel);
     if (!((D_0035ee51 >> i) & 1)) return;
-    if (u_call4_00139d78(D_0035ee48 + i * 408)) {
+    if (dk_obj2d_is_registered(D_0035ee48 + i * 408)) {
         u8* o = D_0035ee48 + i * 408;
         if (((DkSprite*)o)->anim != 34) func_00138c10(o, 34);
     }

@@ -270,7 +270,7 @@ void Tz__JmDic__MovePage(s32 dir);  // 0x0029cb28: definition moved into src/ano
 extern "C" {
 extern u32 D_0035ef64, D_0035ef68, D_0035ef6c, camp_menu_lay;
 u8* func_00257770(void);
-s32 func_00139d78(u8*);
+s32 dk_obj2d_is_registered(u8*);
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32);
 void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32);
 s32 func_0023aa98(u8*);

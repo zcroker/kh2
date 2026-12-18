@@ -453,7 +453,7 @@ s32 jmbattle_get_entry(s32) asm("jmbattle_get_entry");
 s32 func_002944d0(s32) asm("func_002944d0");
 void Tz__JmNewInfo__SetBattleFlg(s32) asm("Tz__JmNewInfo__SetBattleFlg");
 s32 func_002891e8(s32) asm("func_002891e8");
-s32 func_00139d78(Ent *) asm("func_00139d78");
+s32 dk_obj2d_is_registered(Ent *) asm("dk_obj2d_is_registered");
 void func_00138c10(Ent *, s32) asm("func_00138c10");
 /*TARGET 002a65d0*/
 void Tz__JmBattle__UpdateNewMark(void) asm("Tz__JmBattle__UpdateNewMark");
@@ -474,7 +474,7 @@ void Tz__JmBattle__UpdateNewMark(void)
         s32 i = func_002891e8(jiminy_list_sel);
         asm("mult %0,%1,%0" : "+r"(sz) : "r"(i));
         Ent *p = (Ent*)((u8*)b + sz + 0xa998);
-        if (func_00139d78(p)) func_00138c10(p, 58);
+        if (dk_obj2d_is_registered(p)) func_00138c10(p, 58);
       }
     }
   }
@@ -489,7 +489,7 @@ namespace n002a6718 {
 u32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 u32 func_0028acc8(u32) asm("func_0028acc8");
 u32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-u32 func_00139d78(u8*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
 extern u8* D_0035f5f0 asm("D_0035f5f0");
 /*TARGET 002a6718*/
@@ -500,7 +500,7 @@ void func_002a6718(void) {
     if (Tz__Jiminy__isExistSeqTbl()) return;
     s32 i;
     for (i = 0; i < 10; i++) {
-        if (func_00139d78(D_0035f5f0 + i * 436)) return;
+        if (dk_obj2d_is_registered(D_0035f5f0 + i * 436)) return;
     }
 }
 }  // namespace n002a6718
@@ -514,7 +514,7 @@ extern u8* D_0035f5f0 asm("D_0035f5f0");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
 extern u32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 s32 func_0028acc8(u32) asm("func_0028acc8");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0028abe0(u32) asm("func_0028abe0");
 U12_VObj* func_00276348(void) asm("func_00276348");
 s32 func_0028be58(u32) asm("func_0028be58");
@@ -528,13 +528,13 @@ void w80_JmBattle_LeaveAllInner(void) {
     s32 i;
     for (i = 0; i < 10; i++) {
         u32 off = i * 436;
-        if (func_00139d78(D_0035f5f0 + off)) {
+        if (dk_obj2d_is_registered(D_0035f5f0 + off)) {
             U12_VObj* o = (U12_VObj*)(off + (u32)D_0035f5f0);
             o->vt->f20(o);
         }
     }
     if (func_0028acc8(jiminy_list_sel)) func_0028abe0(jiminy_list_sel);
-    if (func_00139d78(func_00276348())) {
+    if (dk_obj2d_is_registered(func_00276348())) {
         U12_VObj* o = func_00276348();
         o->vt->f20(o);
     }

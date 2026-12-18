@@ -133,7 +133,7 @@ u8 softreset_task_stop_requested(void) { return D_00349269; }
 s32 ssl_get_1e2a3c0(void) asm("ssl_get_1e2a3c0");
 s32 cd_get_last_error(void) asm("cd_get_last_error");
 s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
-void func_00167b08(s32) asm("func_00167b08");
+void pad_ports_send_tag_all(s32) asm("pad_ports_send_tag_all");
 void func_0014d060(void) asm("func_0014d060");
 
 // 0014a268: reset buttons held
@@ -155,7 +155,7 @@ bool cd_disk_is_ready(void) { return sceCdDiskReady(1) == 2; }
 // 0014a2f0: wait one frame
 void softreset_wait_frame(void) asm("softreset_wait_frame");
 void softreset_wait_frame(void) {
-    func_00167b08(0);
+    pad_ports_send_tag_all(0);
     func_0014d060();
 }
 

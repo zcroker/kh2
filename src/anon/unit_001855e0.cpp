@@ -341,7 +341,7 @@ u32 enemy_new(u32 a0, u32 a1, float a2) {
 namespace r13 {
 typedef unsigned int u128  asm("u128")__attribute__((mode(TI)));
 void LoadDataFree(...) asm("_ZdlPv");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void change_action(void*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void vm_call(u32, s32, void*, s32) asm("_ZN2YS2VM4callEiP8BD_VALUEi");
 void vm_callback(u32, s32, void*, s32, void*) asm("_ZN2YS2VM8callbackEiP8BD_VALUEiPS0_");

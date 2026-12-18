@@ -359,7 +359,7 @@ struct Mgr11 {
 };
 typedef void (*VFn11)(Mgr11*);
 typedef void (*VRel11)(u8*, u32, u8*);
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 u32 func_00103580(void) asm("func_00103580");
 void func_001dc920(u32) asm("func_001dc920");
 void ryj__PAX__ensure(u32*) asm("ryj__PAX__ensure");
@@ -374,7 +374,7 @@ void Tz__MenuObj__DestroyObj(Mgr11* p) asm("Tz__MenuObj__DestroyObj");
 void Tz__MenuObj__DestroyObj(Mgr11* p) {
     s32 any, i, k;
     if (p->busy) return;
-    if (func_00139d78((u8*)p)) (*(VFn11*)((*(u8**)p) + 20))(p);
+    if (dk_obj2d_is_registered((u8*)p)) (*(VFn11*)((*(u8**)p) + 20))(p);
     any = 0;
     for (i = 0; i < p->count; i++) {
         if (!p->slots) break;
@@ -623,7 +623,7 @@ void fmatrix_set_identity(W1705Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(W1705Mtx*, W1705Vec*) asm("func_0011b7b0");
 void kn__ModelObj__calcWithMatrix(f32, s32, W1705Mtx*, W1705Motion*, s32, s32, s32) asm("kn__ModelObj__calcWithMatrix");
 void kn__ModelObj__playAnimation(f32, s32) asm("kn__ModelObj__playAnimation");
-u8 u_call4_00139d78(s32) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(s32) asm("_Z22dk_obj2d_is_registeredjjjj");
 f32 dk__Vsync__getFuncFrameTime(void) asm("dk__Vsync__getFuncFrameTime");
 void Tz__MenuObj__DestroyObj(W1705Owner*) asm("Tz__MenuObj__DestroyObj");
 f32 rand_frames_10_to_29_sec(W1705Owner*) asm("rand_frames_10_to_29_sec");
@@ -634,8 +634,8 @@ void Tz__MenuObj__update(W1705Owner* o)
     s32 i;
     for (i = 0; i < o->count; i++) {
         W1705Prop* p = &o->props[o->propIdx[i]];
-        if ((o->handleA[i] && !u_call4_00139d78(o->handleA[i])) ||
-            (o->handleB[i] && !u_call4_00139d78(o->handleB[i]))) {
+        if ((o->handleA[i] && !dk_obj2d_is_registered(o->handleA[i])) ||
+            (o->handleB[i] && !dk_obj2d_is_registered(o->handleB[i]))) {
             Tz__MenuObj__DestroyObj(o);
             return;
         }

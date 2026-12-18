@@ -56,7 +56,7 @@ extern void* D_0035ed80 asm("D_0035ed80");
 extern void* D_0035ed7c asm("D_0035ed7c");
 extern void* D_0035ed84 asm("D_0035ed84");
 extern void* D_0035ed88 asm("D_0035ed88");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 s32 func_0028acc8(void*) asm("func_0028acc8");
@@ -70,13 +70,13 @@ void Tz__TRTE__LoopAll(void) asm("Tz__TRTE__LoopAll");
 // 0x00245be8: definition moved into src/anon/unit_00242478.cpp
 void Tz__TRTE__LoopAll(void)
 {
-    if (func_00139d78(D_0035ed78) && func_0023f0c0(D_0035ed78) != 32) func_0023f070(D_0035ed78, 32, -1);
+    if (dk_obj2d_is_registered(D_0035ed78) && func_0023f0c0(D_0035ed78) != 32) func_0023f070(D_0035ed78, 32, -1);
     if (func_0028acc8(trte_top_sel)) {
         func_0028ab20(trte_top_sel);
         Info* in = trte_get_item_info(func_002891e8(trte_top_sel));
-        if (func_00139d78(D_0035ed80) && func_0023f0c0(D_0035ed80) != in->anim) func_0023f070(D_0035ed80, in->anim, -1);
+        if (dk_obj2d_is_registered(D_0035ed80) && func_0023f0c0(D_0035ed80) != in->anim) func_0023f070(D_0035ed80, in->anim, -1);
     }
-    if (func_00139d78(D_0035ed7c) && func_0023f0c0(D_0035ed7c) != 35) func_0023f070(D_0035ed7c, 35, -1);
+    if (dk_obj2d_is_registered(D_0035ed7c) && func_0023f0c0(D_0035ed7c) != 35) func_0023f070(D_0035ed7c, 35, -1);
     func_0028da70(D_0035ed84, 33);
     func_0028da70(D_0035ed88, 41);
 }
@@ -93,20 +93,20 @@ extern VObj* D_0035ed84 asm("D_0035ed84");
 extern VObj* D_0035ed88 asm("D_0035ed88");
 extern u32 trte_top_sel asm("trte_top_sel");
 extern u32 trte_sel asm("trte_sel");
-s32 func_00139d78(u32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 void trte_leave_new_marks(void) asm("trte_leave_new_marks");
 void func_0028ce38(void) asm("func_0028ce38");
 void func_0024a150(void) asm("func_0024a150");
 void func_0024a150(void) {
-    if (func_00139d78((u32)D_0035ed78)) D_0035ed78->vt[5](D_0035ed78);
-    if (func_00139d78((u32)D_0035ed80)) D_0035ed80->vt[5](D_0035ed80);
-    if (func_00139d78((u32)D_0035ed7c)) D_0035ed7c->vt[5](D_0035ed7c);
+    if (dk_obj2d_is_registered((u32)D_0035ed78)) D_0035ed78->vt[5](D_0035ed78);
+    if (dk_obj2d_is_registered((u32)D_0035ed80)) D_0035ed80->vt[5](D_0035ed80);
+    if (dk_obj2d_is_registered((u32)D_0035ed7c)) D_0035ed7c->vt[5](D_0035ed7c);
     if (func_0028acc8(trte_top_sel)) func_0028abe0(trte_top_sel);
     if (func_0028acc8(trte_sel)) func_0028abe0(trte_sel);
-    if (func_00139d78((u32)D_0035ed84)) D_0035ed84->vt[5](D_0035ed84);
-    if (func_00139d78((u32)D_0035ed88)) D_0035ed88->vt[5](D_0035ed88);
+    if (dk_obj2d_is_registered((u32)D_0035ed84)) D_0035ed84->vt[5](D_0035ed84);
+    if (dk_obj2d_is_registered((u32)D_0035ed88)) D_0035ed88->vt[5](D_0035ed88);
     trte_leave_new_marks();
     func_0028ce38();
 }
@@ -120,7 +120,7 @@ void func_0024a260(void) { D_0035ed94 = 0; }
 
 // 0024a270 (was src/anon/batch_w91.cpp)
 namespace n0024a270 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // --- 0024a270
 s32 func_00287bc0(void) asm("func_00287bc0");
 void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
@@ -141,7 +141,7 @@ u32 Tz__TRTE__Control(void) {
     s32 s = func_00287bc0();
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
-        if (!func_0028acc8(trte_top_sel) && !func_0028acc8(trte_sel) && !u_call4_00139d78(D_0035ed78) && !u_call4_00139d78(D_0035ed7c) && !u_call4_00139d78(D_0035ed80)) {
+        if (!func_0028acc8(trte_top_sel) && !func_0028acc8(trte_sel) && !dk_obj2d_is_registered(D_0035ed78) && !dk_obj2d_is_registered(D_0035ed7c) && !dk_obj2d_is_registered(D_0035ed80)) {
             MENU__pauseExit();
             return 1;
         }
@@ -326,7 +326,7 @@ void func_0028dae0(s32, s32) asm("func_0028dae0");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 func_0028acb8(s32) asm("func_0028acb8");
 void func_0028aa40(s32) asm("func_0028aa40");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 s32 func_002891e8(s32) asm("func_002891e8");
 Ta710* trte_get_item_info(s32) asm("trte_get_item_info");
 void func_0028dac8(s32, s32) asm("func_0028dac8");
@@ -350,7 +350,7 @@ void Tz__TRTE__Draw(void) {
     if (func_00287db0() != 0) {
         if (func_002887c8() == 0) {
             func_0028dae0(D_0035ed78, 31);
-            if (func_0028acc8(trte_top_sel) != 0 && func_00139d78(D_0035ed80) != 0) {
+            if (func_0028acc8(trte_top_sel) != 0 && dk_obj2d_is_registered(D_0035ed80) != 0) {
                 func_0028dae0(D_0035ed80, trte_get_item_info(func_002891e8(trte_top_sel))->b);
             }
             func_0028dae0(D_0035ed7c, 34);
@@ -643,7 +643,7 @@ extern u8* D_0035ed8c asm("D_0035ed8c");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern u32 trte_top_sel asm("trte_top_sel");
 extern u32 D_0035ed78 asm("D_0035ed78");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028afa8(u32) asm("func_0028afa8");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
 void func_0028d8c0__93727(u8*, s32, s32, s32, u32, s32, s32, s32) asm("func_0028d8c0");
@@ -658,7 +658,7 @@ void Tz__TRTE__CreateNewMark(void) asm("Tz__TRTE__CreateNewMark");
 void Tz__TRTE__CreateNewMark(void)
 {
     if (!D_0035ed9c) return;
-    if (func_00139d78(D_0035ed8c)) return;
+    if (dk_obj2d_is_registered(D_0035ed8c)) return;
     s32 id = D_0035f3d4 + 1;
     s32 n = func_0028afa8(trte_top_sel);
     for (s32 i = 0; i < n; i++) {
@@ -679,7 +679,7 @@ void Tz__TRTE__CreateNewMark(void)
 // 0024b078 (was src/anon/batch_w44.cpp)
 namespace n0024b078 {
 typedef void (*VFn)(void*);
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x002431d0: definition moved into src/anon/unit_00242478.cpp
 
 extern u8* D_0035ed8c asm("D_0035ed8c");
@@ -687,7 +687,7 @@ extern u8* D_0035ed8c asm("D_0035ed8c");
 void trte_leave_new_marks(void) asm("trte_leave_new_marks");
 void trte_leave_new_marks(void) {
     for (s32 i = 0; i < 2; i++) {
-        if (func_00139d78(D_0035ed8c + i * 408)) {
+        if (dk_obj2d_is_registered(D_0035ed8c + i * 408)) {
             u8* o = (u8*)(i * 408 + (u32)D_0035ed8c);
             (*(VFn*)(*(u8**)o + 20))(o);
         }
@@ -701,7 +701,7 @@ extern u8* trte_top_sel asm("trte_top_sel");
 extern s8 D_0035ed9c asm("D_0035ed9c");
 extern u8* D_0035ed8c asm("D_0035ed8c");
 s32 func_002891e8(u8*) asm("func_002891e8");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
 /*TARGET 0024b0e8*/
@@ -710,7 +710,7 @@ void trte_mark_current_seen(void)
 {
     s32 i = func_002891e8(trte_top_sel);
     if (!((D_0035ed9c >> i) & 1)) return;
-    if (u_call4_00139d78(D_0035ed8c + i * 408)) {
+    if (dk_obj2d_is_registered(D_0035ed8c + i * 408)) {
         u8* o = D_0035ed8c + i * 408;
         if (((DkSprite*)o)->anim != 37) func_00138c10(o, 37);
     }

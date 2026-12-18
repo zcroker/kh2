@@ -23,7 +23,7 @@ namespace n0025da20 {
 extern s32 cm_sl_confirm_sel asm("cm_sl_confirm_sel");
 extern s32 cm_sl_layout asm("cm_sl_layout");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 s32 func_00233e60(void) asm("func_00233e60");
 void YI__MCARD__Sync(s32) asm("YI__MCARD__Sync");
 s32 func_0023f0c0(s32) asm("func_0023f0c0");
@@ -51,13 +51,13 @@ s32 Tz__CmLoad__Control(void) {
     if (func_00287db0()) {
         YI__MCARD__Sync(0);
         if (!func_00233e60()) return 0;
-        if (func_00139d78(cm_sl_layout) || func_002b55e0() || func_0028acc8(cm_sl_confirm_sel)) return 0;
+        if (dk_obj2d_is_registered(cm_sl_layout) || func_002b55e0() || func_0028acc8(cm_sl_confirm_sel)) return 0;
         func_002b5af0();
         cmload_selhist_leave_all();
         MENU__pauseExit();
         return 1;
     } else {
-        if (func_00139d78(cm_sl_layout) == 0 || func_0023f0c0(cm_sl_layout) == 1) {
+        if (dk_obj2d_is_registered(cm_sl_layout) == 0 || func_0023f0c0(cm_sl_layout) == 1) {
             switch (func_00287bc0()) {
             case 1: Tz__CmLoad__CtrlSlot(); break;
             case 2: Tz__CmLoad__CtrlSlotCheck(); break;
@@ -913,7 +913,7 @@ extern u16 D_00373130[] asm("D_00373130");
 u32 mb_GetMode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 mb_GetNextMode(void) asm("_ZN2Tz8MenuBase11GetNextModeEv");
 u32 ci_isPadHelpVisible(void) asm("_ZN2Tz6CmItem16isPadHelpVisibleEv");
-s32 obj_isActive(W3862Layout*) asm("_Z16u_call4_00139d78jjjj");
+s32 obj_isActive(W3862Layout*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 lay_getNum(W3862Layout*) asm("_ZN2Tz6Layout6getNumEv");
 void lay_setNum(W3862Layout*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 s32 sel_isCreated(W3862Select*) asm("_ZN2Tz6Select9isCreatedEz");

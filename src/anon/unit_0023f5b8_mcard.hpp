@@ -43,7 +43,7 @@ struct LayFileObj {
 typedef char check_LayFileObj_count_24[(offsetof(LayFileObj, count_24) == 0x14) ? 1 : -1];
 typedef char check_LayFileObj_loaded[(offsetof(LayFileObj, loaded) == 0x18) ? 1 : -1];
 
-// Objects whose setters first call func_00139d78 (a shared base method) and then store one field.
+// Objects whose setters first call dk_obj2d_is_registered (a shared base method) and then store one field.
 // Only the offsets seen in this unit are named; they may belong to several derived classes.
 struct LayBaseObj {
     u8 pad_00[0x1c];

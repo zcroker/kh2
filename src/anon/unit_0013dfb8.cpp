@@ -158,11 +158,11 @@ struct Vq {
     }
 } __attribute__((aligned(16)));
 void dk__Sprite3D__setPos(void*, Vq) asm("dk__Sprite3D__setPos");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void dk__LockOn__setPos(u8* o, Vq* v) asm("dk__LockOn__setPos");
 void dk__LockOn__setPos(u8* o, Vq* v) {
     dk__Sprite3D__setPos(o, *v);
-    if (func_00139d78(o + 448)) dk__Sprite3D__setPos(o + 448, *v);
+    if (dk_obj2d_is_registered(o + 448)) dk__Sprite3D__setPos(o + 448, *v);
 }
 }  // namespace n0013e3b0
 
@@ -180,13 +180,13 @@ void func_0013e410(u8* o) {
 // ---- 0013e470 from src/anon/tiny_auto80_queue.cpp
 namespace n0013e470 {
 u32 dk__Sprite3D__update(...) asm("dk__Sprite3D__update");
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 void dk__LockOn__update(u32 a0) asm("_Z18dk__LockOn__updatej");
 void dk__LockOn__update(u32 a0) {
     u32 base = a0;
     dk__Sprite3D__update(a0);
     u32 dst = (u32)((s32)base + (448));
-    if (func_00139d78(dst) != 0u) {
+    if (dk_obj2d_is_registered(dst) != 0u) {
         ((DkLockOn*)dst)->sprite.field_180 = ((DkLockOn*)base)->sprite.field_180;
     }
 }
@@ -194,15 +194,15 @@ void dk__LockOn__update(u32 a0) {
 
 // ---- 0013e4b8 from src/anon/batch_w47.cpp
 namespace n0013e4b8 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 struct S13e { u8 pad[388]; s32 f388; u8 pad2[56]; u8 sub[16]; };
 void func_00138c10(void*, s32) asm("func_00138c10");
 void func_00139510(void*) asm("func_00139510");
 void dk__LockOn__end(S13e* p) asm("dk__LockOn__end");
 void dk__LockOn__end(S13e* p) {
-    if (!func_00139d78(p)) return;
+    if (!dk_obj2d_is_registered(p)) return;
     func_00138c10(p, p->f388 - 1);
-    if (func_00139d78(p->sub)) func_00139510(p->sub);
+    if (dk_obj2d_is_registered(p->sub)) func_00139510(p->sub);
 }
 }  // namespace n0013e4b8
 
@@ -213,7 +213,7 @@ void func_0013e520(u32 a0, u32 a1) {
     u32 s0 = a0 + 448;
     u32 s1 = a1 & 0xFF;
 
-    if (func_00139d78(s0) == 0) {
+    if (dk_obj2d_is_registered(s0) == 0) {
         return;
     }
 
@@ -229,14 +229,14 @@ void func_0013e520(u32 a0, u32 a1) {
 
 // ---- 0013e5a8 from src/anon/batch_w46.cpp
 namespace n0013e5a8 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 void lockon_pool_start(u32) asm("lockon_pool_start");
 struct O13e { void (**vt)(O13e*); u8 pad[432]; u32 f1b4; u32 pad2[2]; u8 sub[16]; };
-static inline void upd13e(u8* s) { if (func_00139d78(s)) func_00139510(s); }
+static inline void upd13e(u8* s) { if (dk_obj2d_is_registered(s)) func_00139510(s); }
 void dk__LockOn__change(O13e* p) asm("dk__LockOn__change");
 void dk__LockOn__change(O13e* p) {
-    if (func_00139d78(p)) p->vt[5](p);
+    if (dk_obj2d_is_registered(p)) p->vt[5](p);
     upd13e(p->sub);
     lockon_pool_start(p->f1b4);
 }

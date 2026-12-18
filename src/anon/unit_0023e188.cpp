@@ -52,7 +52,7 @@ struct Mgr {
     s32 c[4];
     u8 flag[3];
 };
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 void Tz__MenuObj__SyncAlpha(Mgr*) asm("Tz__MenuObj__SyncAlpha");
 void func_00138c50(s32, s32*, s32*) asm("func_00138c50");
 void func_00138cb8(s32, s32*, s32*) asm("func_00138cb8");
@@ -113,7 +113,7 @@ void func_0023e188(Mgr* m)
     }
     for (i = 0; i < m->count2; i++) {
         if (m->c[i]) {
-            if (!func_00139d78(m->c[i])) m->c[i] = 0;
+            if (!dk_obj2d_is_registered(m->c[i])) m->c[i] = 0;
         }
     }
     Tz__MenuObj__SyncAlpha(m);

@@ -568,8 +568,8 @@ u32 sif_send_tag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7)
 namespace p13 {
 void sif_send_tag(u8*, u32) asm("sif_send_tag");
 extern u8 pad_ports[] asm("pad_ports");
-void u_call4_00167b08(u32, u32, u32, u32) asm("_Z16u_call4_00167b08jjjj");
-void u_call4_00167b08(u32 a, u32, u32, u32) {
+void pad_ports_send_tag_all(u32, u32, u32, u32) asm("_Z22pad_ports_send_tag_alljjjj");
+void pad_ports_send_tag_all(u32 a, u32, u32, u32) {
     for (u8* p = pad_ports; (s32)p < (s32)(pad_ports + 768); p += 384)
         sif_send_tag(p, a);
 }

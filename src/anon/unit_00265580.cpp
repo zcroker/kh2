@@ -44,7 +44,7 @@ namespace n002655e8 {
 struct VObj82 { struct VT { void* f[8]; }* vt; };
 extern u8* camp_menu_list_sel asm("camp_menu_list_sel");
 static inline void VCall5_82(VObj82* o) { ((void (*)(VObj82*))o->vt->f[5])(o); }
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
 void func_0028abe0(u8*) asm("func_0028abe0");
 u8* func_00257770(void) asm("func_00257770");
@@ -59,12 +59,12 @@ void Tz__CmStat__LeaveTopList(void)
 {
     u8* base = func_00257770();
     s32 i;
-    if (func_00139d78(base)) func_00139510(base);
+    if (dk_obj2d_is_registered(base)) func_00139510(base);
     for (i = 0; i < 20; i++) {
         u8* e = base + i * 436;
         TzCmStatMenu* m = (TzCmStatMenu*)e;
-        if (func_00139d78((u8*)m->list_a)) VCall5_82((VObj82*)m->list_a);
-        if (func_00139d78((u8*)m->list_b)) VCall5_82((VObj82*)m->list_b);
+        if (dk_obj2d_is_registered((u8*)m->list_a)) VCall5_82((VObj82*)m->list_a);
+        if (dk_obj2d_is_registered((u8*)m->list_b)) VCall5_82((VObj82*)m->list_b);
     }
     if (func_0028acc8(camp_menu_list_sel)) func_0028abe0(camp_menu_list_sel);
 }
@@ -74,7 +74,7 @@ void Tz__CmStat__LeaveTopList(void)
 namespace n002656c0 {
 // Local type whose non-trivial destructor keeps gcc from emitting a sibling call.
 struct NoTail { ~NoTail() {} };
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // 002656c0
 u8* func_00257770(void) asm("func_00257770");
 void func_0028acc8(u32) asm("func_0028acc8");
@@ -85,10 +85,10 @@ void Tz__CmStat__isExistTopList(void)
 {
     NoTail g;
     u8* p = func_00257770();
-    if (u_call4_00139d78(p)) return;
+    if (dk_obj2d_is_registered(p)) return;
     for (s32 i = 0; i < 20; i++) {
-        if (u_call4_00139d78(((TzCmStatMenu*)p)->list_a)) return;
-        if (u_call4_00139d78(((TzCmStatMenu*)p)->list_b)) return;
+        if (dk_obj2d_is_registered(((TzCmStatMenu*)p)->list_a)) return;
+        if (dk_obj2d_is_registered(((TzCmStatMenu*)p)->list_b)) return;
         p += 436;
     }
     func_0028acc8(camp_menu_list_sel);
@@ -98,7 +98,7 @@ void Tz__CmStat__isExistTopList(void)
 // 00265740 (was src/anon/batch_w1581_g.cpp)
 namespace n00265740 {
 u32 func_00257770() asm("func_00257770");
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 /*TARGET 00265740*/
 // 0x00262f58: definition moved into src/anon/unit_0025f6b8.cpp
 
@@ -107,7 +107,7 @@ s32 cmstat_is_top_list_seq_141(void) asm("cmstat_is_top_list_seq_141");
 
 s32 cmstat_is_top_list_seq_141(void) {
     u32 p = func_00257770();
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     return ((DkSprite*)p)->anim == 0x8D;
 }
 }  // namespace n00265740
@@ -220,7 +220,7 @@ void cmstat_fade_out_list_all(void) {
 namespace n00265ab8 {
 struct VObj { void** vt; };
 s32 func_0028acc8(void*) asm("func_0028acc8");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 00256f18
 extern void* camp_menu_list_sel asm("camp_menu_list_sel");
 extern void* camp_menu_sub_sel asm("camp_menu_sub_sel");
@@ -228,7 +228,7 @@ extern void* camp_menu_sub_sel asm("camp_menu_sub_sel");
 
 // 00265ab8: stop every active effect slot.
 typedef void (*VoidFn)(void*);
-static inline void StopIfActive(VObj* o) { if (func_00139d78(o)) ((VoidFn)o->vt[5])(o); }
+static inline void StopIfActive(VObj* o) { if (dk_obj2d_is_registered(o)) ((VoidFn)o->vt[5])(o); }
 u8* func_00257770(void) asm("func_00257770");
 void func_00139510(void*) asm("func_00139510");
 void func_0028abe0(void*) asm("func_0028abe0");
@@ -237,7 +237,7 @@ void cmstat_leave_list_all(void) asm("cmstat_leave_list_all");
 void cmstat_leave_list_all(void)
 {
     u8* w = func_00257770();
-    if (func_00139d78(w)) func_00139510(w);
+    if (dk_obj2d_is_registered(w)) func_00139510(w);
     u8* p = w;
     for (s32 i = 19; i >= 0; i--) {
         StopIfActive((VObj*)((TzCmStatMenu*)p)->list_b);
@@ -254,7 +254,7 @@ namespace n00265b88 {
 
 // ---- 00265b88
 u8* func_00257770_5b88() asm("func_00257770");
-s32 func_00139d78_5b88(u8*) asm("func_00139d78");
+s32 func_00139d78_5b88(u8*) asm("dk_obj2d_is_registered");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 s32 func_0028acc8(u32) asm("func_0028acc8");
@@ -277,12 +277,12 @@ void cmstat_is_exist_list_all() {
 // 00265c10 (was src/anon/batch_w1581_g.cpp)
 namespace n00265c10 {
 u32 func_00257770() asm("func_00257770");
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 /*TARGET 00265c10*/
 s32 cmstat_is_list_seq_321(void) asm("cmstat_is_list_seq_321");
 s32 cmstat_is_list_seq_321(void) {
     u32 p = func_00257770();
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     return ((DkSprite*)p)->anim == 0x141;
 }
 }  // namespace n00265c10

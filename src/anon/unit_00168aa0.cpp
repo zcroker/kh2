@@ -531,7 +531,7 @@ u32 func_00182d80() asm("_Z13func_00182d80v");
 u32 func_0018d790() asm("_Z13func_0018d790v");
 u32 func_001a3b08() asm("_Z13func_001a3b08v");
 u32 func_001b5400() asm("_Z13func_001b5400v");
-u32 func_001d3b68() asm("_Z13func_001d3b68v");
+u32 ATTRACT_delete_all() asm("_Z18ATTRACT_delete_allv");
 u32 func_001a6ae8() asm("_Z13func_001a6ae8v");
 /*TARGET 00169350*/
 u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00169350jjjj");
@@ -547,7 +547,7 @@ u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_0016c770();
     u32 (*fp_call0_00182d80)() = func_00182d80;
     r2 = fp_call0_00182d80();
-    u32 (*fp_call0_001d3b68)() = func_001d3b68;
+    u32 (*fp_call0_001d3b68)() = ATTRACT_delete_all;
     r2 = fp_call0_001d3b68();
     return func_001a6ae8();
 }

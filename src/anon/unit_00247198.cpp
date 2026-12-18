@@ -283,7 +283,7 @@ bool Tz__HECO__MoveMaker(u8 down)
 
 // 00247a20 (was src/anon/batch_w110.cpp)
 namespace n00247a20 {
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 extern s8 D_0035ed44 asm("D_0035ed44");
 extern u8* D_0035ed34 asm("D_0035ed34");
@@ -305,7 +305,7 @@ void Tz__HECO__CreateNewMark(void) asm("Tz__HECO__CreateNewMark");
 // Re-creates the enabled entry widgets of the list (bit per entry in D_0035ed44).
 void Tz__HECO__CreateNewMark(void) {
     if (!D_0035ed44) return;
-    if (func_00139d78(D_0035ed34)) return;
+    if (dk_obj2d_is_registered(D_0035ed34)) return;
     s32 id = D_0035f3d4 + 1;
     s32 n = func_0028afa8(heco_top_sel);
     for (s32 i = 0; i < n; i++) {
@@ -328,7 +328,7 @@ void Tz__HECO__CreateNewMark(void) {
 
 // 00247bb0 (was src/anon/batch_w42.cpp)
 namespace n00247bb0 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // 00242418: moved to src/tozawa/crc.cpp (linked unit)
 
 // 00247bb0: update the four active entries
@@ -338,7 +338,7 @@ void heco_leave_new_marks(void) asm("heco_leave_new_marks");
 void heco_leave_new_marks(void)
 {
     for (s32 i = 0; i < 4; i++) {
-        if (u_call4_00139d78(D_0035ed34 + i * 408)) {
+        if (dk_obj2d_is_registered(D_0035ed34 + i * 408)) {
             u8* o = (u8*)(i * 408 + (u32)D_0035ed34);
             ((void (*)(void*))(*(void***)o)[5])(o);
         }
@@ -357,7 +357,7 @@ struct E408 { u8 pad[388]; s32 st; u8 pad2[16]; };
 extern E408* D_0035ed34 asm("D_0035ed34");
 s32 func_002891e8(void*) asm("func_002891e8");
 s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00246840(void) asm("func_00246840");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
 /*TARGET 00247c20*/
@@ -367,7 +367,7 @@ void heco_mark_current_seen(void) {
     s32 b = heco_nth_enabled_index(a);
     bool off = !((D_0035ed44 >> b) & 1);
     if (off) return;
-    if (func_00139d78(&D_0035ed34[a])) {
+    if (dk_obj2d_is_registered(&D_0035ed34[a])) {
         E408* e = &D_0035ed34[a];
         if (e->st != 82) func_00138c10(e, 82);
     }

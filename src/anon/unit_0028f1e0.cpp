@@ -164,7 +164,7 @@ extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s16 D_0035f470[] asm("D_0035f470");
 extern s16 D_0035f468[] asm("D_0035f468");
 extern u8 D_0035f478[] asm("D_0035f478");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 Lay* tz_getLayout(void*) asm("_ZN2Tz6Layout9getLayoutEv");
 void* yi_GetSequenceUnit(void*, s32) asm("_ZN2YI6LAYOUT15GetSequenceUnitEi");
 void* yi_GetImage(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
@@ -179,7 +179,7 @@ void Tz__LightCur__setParent(void*, void*) asm("Tz__LightCur__setParent");
 void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) asm("Tz__SelHist__Create");
 void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     u8* e = BASE + idx * 884;
-    if (u_call4_00139d78(e)) return;
+    if (dk_obj2d_is_registered(e)) return;
     void* unit = yi_GetSequenceUnit(tz_getLayout((void*)D_0035f460), D_0035f45c);
     void* img = yi_GetImage(tz_getLayout((void*)D_0035f460)->f28, D_0035f458);
     s32 id = D_0035f3d4;
@@ -221,7 +221,7 @@ Ent8* record884_type_index(s32 i) {  // record884_type_index
 namespace n0028f6f0 {
 union UG_0028f6f0 { u8* p; u32 i; };
 extern UG_0028f6f0 D_0035f480 asm("D_0035f480");
-s32 func_00139d78_f6f0(u8*) asm("func_00139d78");
+s32 func_00139d78_f6f0(u8*) asm("dk_obj2d_is_registered");
 s16* record884_type_index(s32) asm("record884_type_index");
 void func_00138c10_f6f0(u8*, s32) asm("func_00138c10");
 void func_0028d5d0(u8*) asm("func_0028d5d0");
@@ -260,7 +260,7 @@ void func_0028f7a0() {
 // 0028f7e8 (from src/anon/batch_w54.cpp)
 namespace n0028f7e8 {
 extern void (*D_0032ba34)(void) asm("void");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern u8* D_0035f480 asm("D_0035f480");
 void func_00139510(void*) asm("func_00139510");
 s32 func_0028d6e8(void*) asm("func_0028d6e8");
@@ -269,7 +269,7 @@ void JmStory_LeaveAllPost(s32 i) asm("_ZN2Tz7JmStory12LeaveAllPostEz");
 void JmStory_LeaveAllPost(s32 i) {
     if (!D_0035f480) return;
     s32 off = i * 884;
-    if (func_00139d78(D_0035f480 + off)) func_00139510(D_0035f480 + off);
+    if (dk_obj2d_is_registered(D_0035f480 + off)) func_00139510(D_0035f480 + off);
     if (func_0028d6e8(((SelHistEntry*)(D_0035f480 + off))->light_cur)) func_00139510(((SelHistEntry*)(D_0035f480 + off))->light_cur);
 }
 }  // namespace n0028f7e8
@@ -280,7 +280,7 @@ namespace n0028f878 {
 extern "C" u8* D_0035f480;
 union GPi_w8004 { u8* p; s32 i; };
 extern GPi_w8004 D_0035f480u_w8004 asm("D_0035f480");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 s32 func_0028d6e8(void*) asm("func_0028d6e8");
 // The exit test inside a for(;;) with break keeps the loop counting up (slti 4).
@@ -289,7 +289,7 @@ void Tz__SelHist__LeaveAll(void*) {
     s32 i;
     if (D_0035f480) {
         for (i = 0;;) {
-            if (func_00139d78(D_0035f480 + i * 884)) func_00139510(D_0035f480 + i * 884);
+            if (dk_obj2d_is_registered(D_0035f480 + i * 884)) func_00139510(D_0035f480 + i * 884);
             ((SelHistEntry*)D_0035f480)[i].msg = 0;
             if (func_0028d6e8(D_0035f480u_w8004.p + i * 884 + 436)) func_00139510(D_0035f480u_w8004.p + i * 884 + 436);
             i++;
@@ -301,12 +301,12 @@ void Tz__SelHist__LeaveAll(void*) {
 
 // 0028f930 (from src/anon/batch_wcx.cpp)
 namespace n0028f930 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 extern u8* D_0035f480 asm("D_0035f480");
 s32 func_0028d6e8(u8*) asm("func_0028d6e8");
 s32 Tz__SelHist__isExist(s32 k) asm("Tz__SelHist__isExist");
@@ -315,7 +315,7 @@ s32 Tz__SelHist__isExist(s32 k)
     s32 r = 0;
     for (s32 i = 0; i < 4; i++) {
         if (k >= 0 && k != i) continue;
-        if (u_call4_00139d78(D_0035f480 + i * 884) || func_0028d6e8(D_0035f480 + i * 884 + 436)) { r = 1; break; }
+        if (dk_obj2d_is_registered(D_0035f480 + i * 884) || func_0028d6e8(D_0035f480 + i * 884 + 436)) { r = 1; break; }
     }
     return r;
 }
@@ -324,7 +324,7 @@ s32 Tz__SelHist__isExist(s32 k)
 // 0028f9d8 (gap: unwritten in the old code)
 namespace n0028f9d8 {
 extern u8* D_0035f480 asm("D_0035f480");
-s32 f_139d78(u8*) asm("func_00139d78");
+s32 f_139d78(u8*) asm("dk_obj2d_is_registered");
 u8* f_28f690(s32) asm("record884_type_index");
 u32 f_28d6e8(u8*) asm("_ZN2Tz8LightCur7isExistEv");
 s32 func_0028f9d8(s32 idx) {
@@ -344,7 +344,7 @@ s32 func_0028f9d8(s32 idx) {
 
 // 0028fa98 (from src/anon/auto80_199_queue.cpp)
 namespace n0028fa98 {
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0028da70(...) asm("func_0028da70");
 extern u32 D_0035f480 asm("D_0035f480");
 u32 record884_type_index(u32) asm("record884_type_index");
@@ -356,7 +356,7 @@ void func_0028fa98(s32 which) {
     u32 off = 0;
     do {
         if (which < 0 || which == (s32)i) {
-            if (func_00139d78(D_0035f480 + off) != 0) {
+            if (dk_obj2d_is_registered(D_0035f480 + off) != 0) {
                 u32 p = record884_type_index(i);  // record884_type_index
                 func_0028da70(D_0035f480 + off, (u32)((TzSelType*)p)->ids[2]);
             }
@@ -563,21 +563,21 @@ void munnydraw_restore_seq(SprRef* p) {
 // 0028ff68 (from src/anon/batch_w64.cpp)
 namespace n0028ff68 {
 typedef void (*VFn)(void*);
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0028cdb8: moved to src/anon/unit_0028c878.cpp
 
 // ---------------------------------------------------------------------------
 void munnydraw_leave_parts(u8** p) asm("munnydraw_leave_parts");
 void munnydraw_leave_parts(u8** p) {
-    if (p[0] && func_00139d78(p[0])) ((VFn)((TzVtObj*)p[0])->vt[5])(p[0]);
-    if (p[1] && func_00139d78(p[1])) ((VFn)((TzVtObj*)p[1])->vt[5])(p[1]);
+    if (p[0] && dk_obj2d_is_registered(p[0])) ((VFn)((TzVtObj*)p[0])->vt[5])(p[0]);
+    if (p[1] && dk_obj2d_is_registered(p[1])) ((VFn)((TzVtObj*)p[1])->vt[5])(p[1]);
 }
 }  // namespace n0028ff68
 
 // 0028ffe8 (from src/anon/auto80_199_queue.cpp)
 namespace n0028ffe8 {
 u32 func_00138c10(...) asm("func_00138c10");
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 munnydraw_is_exist(u32) asm("munnydraw_is_exist");
 struct Obj_0028ffe8 {
     u32 field0;
@@ -592,7 +592,7 @@ void obj_process_field0(Obj_0028ffe8* self, u32 idx) {
     if (munnydraw_is_exist((u32)self) == 0) {
         return;
     }
-    if (func_00139d78(self->field0) != 0) {
+    if (dk_obj2d_is_registered(self->field0) != 0) {
         s32 value = (s32)self->arr[idx];
         u32 base = self->field0;
         if (((DkSprite*)base)->anim != value) {
@@ -605,36 +605,36 @@ void obj_process_field0(Obj_0028ffe8* self, u32 idx) {
 
 // 00290060 (from src/anon/tiny_auto80_queue.cpp)
 namespace n00290060 {
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 munnydraw_is_exist(void* a0) asm("munnydraw_is_exist");
 u32 munnydraw_is_exist(void* a0) {
     TzDrawParts* s0 = (TzDrawParts*)a0;
-    u32 v0 = func_00139d78(s0->obj2d);
+    u32 v0 = dk_obj2d_is_registered(s0->obj2d);
     if (v0 == 0u) {
-        v0 = func_00139d78(s0->multiseq);
+        v0 = dk_obj2d_is_registered(s0->multiseq);
     }
     return v0;
 }
@@ -830,21 +830,21 @@ void timedraw_restore_seq(u8* p) {
 
 // 00290488 (from src/anon/batch_w65.cpp)
 namespace n00290488 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 struct VObj { void** vt; };
 // 0028da70: moved to src/anon/unit_0028c878.cpp
 
 void timedraw_leave_parts(VObj** p) asm("timedraw_leave_parts");
 void timedraw_leave_parts(VObj** p) {
-    if (p[0] && func_00139d78(p[0])) ((void (*)(VObj*))p[0]->vt[5])(p[0]);
-    if (p[1] && func_00139d78(p[1])) ((void (*)(VObj*))p[1]->vt[5])(p[1]);
+    if (p[0] && dk_obj2d_is_registered(p[0])) ((void (*)(VObj*))p[0]->vt[5])(p[0]);
+    if (p[1] && dk_obj2d_is_registered(p[1])) ((void (*)(VObj*))p[1]->vt[5])(p[1]);
 }
 }  // namespace n00290488
 
 // 00290508 (from src/anon/auto80_199_queue.cpp)
 namespace n00290508 {
 u32 func_00138c10(...) asm("func_00138c10");
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 timedraw_is_exist(u32) asm("timedraw_is_exist");
 struct Obj_00290508 {
     u32 field0;
@@ -859,7 +859,7 @@ void obj_process_arg(Obj_00290508* self, u32 idx) {
     if (timedraw_is_exist((u32)self) == 0) {
         return;
     }
-    if (func_00139d78(self->field0) != 0) {
+    if (dk_obj2d_is_registered(self->field0) != 0) {
         s32 value = (s32)self->arr[idx];
         u32 base = self->field0;
         if (((DkSprite*)base)->anim != value) {
@@ -872,36 +872,36 @@ void obj_process_arg(Obj_00290508* self, u32 idx) {
 
 // 00290580 (from src/anon/tiny_auto80_queue.cpp)
 namespace n00290580 {
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 timedraw_is_exist(void* a0) asm("timedraw_is_exist");
 u32 timedraw_is_exist(void* a0) {
     TzDrawParts* s0 = (TzDrawParts*)a0;
-    u32 v0 = func_00139d78(s0->obj2d);
+    u32 v0 = dk_obj2d_is_registered(s0->obj2d);
     if (v0 == 0u) {
-        v0 = func_00139d78(s0->multiseq);
+        v0 = dk_obj2d_is_registered(s0->multiseq);
     }
     return v0;
 }
@@ -990,11 +990,11 @@ void Selector::SetHelpGraMsg(u32 a0, s32 v) {
 
 // 00290740 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n00290740 {
-u32 func_00139d78(u32, u32, u32, u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("dk_obj2d_is_registered");
 u32 func_00290740(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00290740");
 u32 func_00290740(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = func_00139d78;
+    u32 (*fp_call4_00139d78)(u32, u32, u32, u32) = dk_obj2d_is_registered;
     r2 = fp_call4_00139d78(r4, r5, r6, r7);
     return r2;
 }

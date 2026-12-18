@@ -326,7 +326,7 @@ void Tz__MenuObj__SetDelaySprite(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0023e9f0 {
 struct Obj { u8 p0[2924]; s32 n; u8 p2928[2368]; u8* a[4]; u8* b[4]; u8* c[4]; };
 u32 func_0023f6f8(u8*) asm("func_0023f6f8");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 u32 func_0023a918(u8*) asm("func_0023a918");
 void menuobj_set_slot_alpha(Obj*, s32, u32) asm("menuobj_set_slot_alpha");
 /*TARGET 0023e9f0*/
@@ -337,8 +337,8 @@ void Tz__MenuObj__SyncAlpha(Obj* o)
         u32 v;
         if (!o->a[i]) {
             if (!o->b[i]) continue;
-            if (o->c[i] && func_00139d78(o->c[i])) v = func_0023a918(o->c[i] + 24) >> 24;
-            else if (func_00139d78(o->b[i])) v = func_0023a918(o->b[i] + 24) >> 24;
+            if (o->c[i] && dk_obj2d_is_registered(o->c[i])) v = func_0023a918(o->c[i] + 24) >> 24;
+            else if (dk_obj2d_is_registered(o->b[i])) v = func_0023a918(o->b[i] + 24) >> 24;
             else v = 0;
         } else v = func_0023f6f8(o->a[i]);
         menuobj_set_slot_alpha(o, i, v);
@@ -695,7 +695,7 @@ void func_0023f058(u8* p) { YI__LAYOUT__Draw(p + 48); }
 namespace n0023f070 {
 void Layout_setNum(void*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 // vu_store_w_splat
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void Tz__Layout__setNextNum(void*, s32) asm("Tz__Layout__setNextNum");
 /*TARGET 0023f070*/
 // 0x002342f0: definition moved into src/anon/unit_002335e8.cpp
@@ -704,7 +704,7 @@ void Layout_setNum(void* l, s32 n, s32 m) asm("_ZN2Tz6Layout6setNumEii");
 // 0x002342f0: definition moved into src/anon/unit_002335e8.cpp
 
 void Layout_setNum(void* l, s32 n, s32 m) {
-    func_00139d78(l);
+    dk_obj2d_is_registered(l);
     ((TzLayout*)l)->num = n;
     ((TzLayout*)l)->shown_num = n;
     Tz__Layout__setNextNum(l, m);
@@ -719,7 +719,7 @@ s32 Layout::getNum() { return reinterpret_cast<TzLayout*>(this)->num; }
 
 // 0023f0c8 (was src/anon/batch_w16.cpp)
 namespace n0023f0c8 {
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 /*TARGET 0023f0c8*/
 // 0x00237640: definition moved into src/anon/unit_00237068.cpp
 
@@ -727,7 +727,7 @@ void Tz__Layout__setNextNum(u8* p, u32 v) asm("Tz__Layout__setNextNum");
 // 0x00237640: definition moved into src/anon/unit_00237068.cpp
 
 void Tz__Layout__setNextNum(u8* p, u32 v) {
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     ((TzLayout*)p)->nextNum = v;
 }
 }  // namespace n0023f0c8
@@ -757,13 +757,13 @@ u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023f140 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0023f140 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 0023f140*/
 u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21Tz__Layout__isChgNextjjjj");
 u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00139d78(r4, r5, r6, r7);
+    r2 = dk_obj2d_is_registered(r4, r5, r6, r7);
     r2 = ((TzLayout*)r16)->changed;
     return r2;
 }
@@ -787,13 +787,13 @@ void Tz__Layout__update(u32 a0) {
 
 // 0023f1b0 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0023f1b0 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 0023f1b0*/
 u32 func_0023f1b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f1b0jjjj");
 u32 func_0023f1b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00139d78(r4, r5, r6, r7);
+    r2 = dk_obj2d_is_registered(r4, r5, r6, r7);
     r16 = (u32)((s32)r16 + (48));
     r2 = r16;
     return r2;
@@ -886,7 +886,7 @@ struct LM {
     u32 f68;        // 68
     u32 f72;        // 72
 };
-s32 func_00139d78(u32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 u8* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s16, s32) asm("YI__LAYOUT__SearchSequence");
 u32 func_0023aa78(u32) asm("func_0023aa78");
@@ -894,7 +894,7 @@ void entry_set_field68(LM*, u32) asm("entry_set_field68");
 void func_0023f340(LM* p) asm("func_0023f340");
 void func_0023f340(LM* p) {
     if (p->f36 < 0 && p->f32_ == 0) return;
-    if (func_00139d78(p->bank) == 0) {
+    if (dk_obj2d_is_registered(p->bank) == 0) {
         ((void (*)(LM*))p->vt[5])(p);
         p->voice = 0;
         return;
@@ -923,7 +923,7 @@ void func_0023f418(LM* p) asm("func_0023f418");
 void func_0023f418(LM* p) {
     u32 m = 0;
     if (p->f36 < 0 && p->f32_ == 0) return;
-    if (func_00139d78(p->bank) == 0) return;
+    if (dk_obj2d_is_registered(p->bank) == 0) return;
     for (s32 i = 0; i < 3; i++) {
         if (((SprInfo878*)func_0023f1b0(p->bank))->field_4c == p->ids[i]) {
             m = YI__LAYOUT__SearchSequence(func_0023f1b0(p->bank), p->sel[i], 0);

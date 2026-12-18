@@ -79,7 +79,7 @@ void YS__STATUS__SetLockOnRatio(f32 x);
 void YS__STATUS__SetLockOutRange(f32 a);
 s32 YS__STATUS__CheckBattleMode(void);
 void YS__STATUS__CheckEnemy(void);
-void u_tail0_001917d0(void) asm("_Z16u_tail0_001917d0v");
+void YS__STATUS__update_battle_mode(void) asm("_Z30YS__STATUS__update_battle_modev");
 
 void YS__STATUS__Reset(void) {
     ys_status_flags.bits = 0;
@@ -103,7 +103,7 @@ u32 STATUS::IsBattleMode() { return ys_status_mode != 0; }
 
 extern "C" {
 
-void u_tail0_001917d0(void) {
+void YS__STATUS__update_battle_mode(void) {
     YS__STATUS__CheckEnemy();
     if (ys_status_mode == 2) return;
     s32 n = YS__STATUS__CheckBattleMode();
@@ -149,7 +149,7 @@ extern "C" {
 void YS__STATUS__ResetMode(void) {
     YS__STATUS__Init(0);
     D_01c61960 = 0;
-    u_tail0_001917d0();
+    YS__STATUS__update_battle_mode();
 }
 
 u32 YS__STATUS__IsPrizeDrain(void) {

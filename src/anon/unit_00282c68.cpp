@@ -368,7 +368,7 @@ void Tz__CmTutorial__Ctrl()
 // 002833f8 (was src/anon/batch_w1926_nsa.cpp)
 namespace n002833f8 {
 struct Ent283 { u8 p[6]; u8 idx; u8 p7; };
-s32 u_call4_00139d78_283(u8*) asm("_Z16u_call4_00139d78jjjj");
+s32 u_call4_00139d78_283(u8*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 void getXY_283(u8*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void resetA_283(u8*) asm("_ZN2dk5Obj2D17resetSeqAlphaOnlyEv");
@@ -422,7 +422,7 @@ u32 cmtutorial_fade_out_list(void) {
 
 // 002835d8 (was src/anon/batch_w13.cpp)
 namespace n002835d8 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 void Tz__CmTutorial__LeaveList(s32) asm("Tz__CmTutorial__LeaveList");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
@@ -430,7 +430,7 @@ extern u8* D_0035f2b8 asm("D_0035f2b8");
 /*TARGET 002835d8*/
 void cmtutorial_leave_list(void) asm("cmtutorial_leave_list");
 void cmtutorial_leave_list(void) {
-    if (func_00139d78(D_0035f2b8 + 852)) {
+    if (dk_obj2d_is_registered(D_0035f2b8 + 852)) {
         func_00139510(D_0035f2b8 + 852);
     }
     Tz__CmTutorial__LeaveList(1);
@@ -440,7 +440,7 @@ void cmtutorial_leave_list(void) {
 // 00283618 (was src/anon/batch_w34.cpp)
 namespace n00283618 {
 // vu_store_w_splat
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void entry416_by_masked_index(s32) asm("entry416_by_masked_index");
 extern u8* D_0035f2b8 asm("D_0035f2b8");
 // Keeps the final call from becoming a sibling call.
@@ -451,28 +451,28 @@ struct NoTail {
 void func_00283618(void) asm("func_00283618");
 void func_00283618(void) {
     NoTail g;
-    if (func_00139d78(D_0035f2b8 + 852)) return;
-    if (!func_00139d78(D_0035f2b8 + 416)) entry416_by_masked_index(1);
+    if (dk_obj2d_is_registered(D_0035f2b8 + 852)) return;
+    if (!dk_obj2d_is_registered(D_0035f2b8 + 416)) entry416_by_masked_index(1);
 }
 }  // namespace n00283618
 
 // 00283668 (was src/anon/batch_w89.cpp)
 namespace n00283668 {
 extern u8* D_0035f2b8 asm("D_0035f2b8");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 /*TARGET 00283668*/
 // True when every active sub-object is in its expected state.
 s32 cmtutorial_is_loop(void) asm("cmtutorial_is_loop");
 // True when every active sub-object is in its expected state.
 s32 cmtutorial_is_loop(void) {
     s32 ok = 1;
-    if (func_00139d78(D_0035f2b8 + 852) && ((CmTutorialWork*)D_0035f2b8)->list.sprite.anim != 0x13) ok = 0;
+    if (dk_obj2d_is_registered(D_0035f2b8 + 852) && ((CmTutorialWork*)D_0035f2b8)->list.sprite.anim != 0x13) ok = 0;
     if (ok) {
-        if (func_00139d78(D_0035f2b8 + 416) && ((CmTutorialWork*)D_0035f2b8)->page.sprite.anim != 0x10) ok = 0;
+        if (dk_obj2d_is_registered(D_0035f2b8 + 416) && ((CmTutorialWork*)D_0035f2b8)->page.sprite.anim != 0x10) ok = 0;
         if (ok) {
-            if (func_00139d78(D_0035f2b8 + 1288) && ((CmTutorialWork*)D_0035f2b8)->spr_508.anim != 2) ok = 0;
+            if (dk_obj2d_is_registered(D_0035f2b8 + 1288) && ((CmTutorialWork*)D_0035f2b8)->spr_508.anim != 2) ok = 0;
             if (ok) {
-                if (func_00139d78(D_0035f2b8 + 1696) && ((CmTutorialWork*)D_0035f2b8)->spr_6a0.anim != 5) ok = 0;
+                if (dk_obj2d_is_registered(D_0035f2b8 + 1696) && ((CmTutorialWork*)D_0035f2b8)->spr_6a0.anim != 5) ok = 0;
             }
         }
     }
@@ -502,7 +502,7 @@ extern u8* D_0035f2b8 asm("D_0035f2b8");
 extern St283790* D_0035f2b4 asm("D_0035f2b4");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern Ent283790 D_003742c8[] asm("D_003742c8");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 static inline void SetFlag283790(u8* p) { ((Sub283790*)p)->flags |= 8; }
 u32 func_0023f1b0(u32) asm("func_0023f1b0");
 u32 func_0023c4b8(u32, s32) asm("func_0023c4b8");
@@ -513,7 +513,7 @@ void Tz__CmTutorial__CreateGra(void)
 {
     s32 same = 0;
     u8* b;
-    if (!func_00139d78(D_0035f2b8 + 1288)) {
+    if (!dk_obj2d_is_registered(D_0035f2b8 + 1288)) {
         u32 v = func_0023c4b8(func_0023f1b0(camp_menu_lay), 0);
         b = D_0035f2b8;
         Obj283790* o = (Obj283790*)(b + 1288);
@@ -524,7 +524,7 @@ void Tz__CmTutorial__CreateGra(void)
     }
     St283790* s = D_0035f2b4;
     if (s->cur + 1 < s->n) same = D_003742c8[s->list[s->cur]].g == D_003742c8[s->list[s->cur + 1]].g;
-    if (!func_00139d78(D_0035f2b8 + 1696) && same) {
+    if (!dk_obj2d_is_registered(D_0035f2b8 + 1696) && same) {
         u32 v = func_0023c4b8(func_0023f1b0(camp_menu_lay), 0);
         b = D_0035f2b8;
         Obj283790* o = (Obj283790*)(b + 1696);
@@ -555,16 +555,16 @@ namespace n00283960 {
 void Tz__CmTutorial__LeaveList(u32 a0) asm("_Z25Tz__CmTutorial__LeaveListj");
 void Tz__CmTutorial__LeaveList(u32 a0) {
     if ((a0 & 0xffu) != 0) {
-        if (func_00139d78(D_0035f2b8 + 416) != 0) {
+        if (dk_obj2d_is_registered(D_0035f2b8 + 416) != 0) {
             func_00139510(D_0035f2b8 + 416);
         }
     }
 
-    if (func_00139d78(D_0035f2b8 + 1288) != 0) {
+    if (dk_obj2d_is_registered(D_0035f2b8 + 1288) != 0) {
         func_00139510(D_0035f2b8 + 1288);
     }
 
-    if (func_00139d78(D_0035f2b8 + 1696) != 0) {
+    if (dk_obj2d_is_registered(D_0035f2b8 + 1696) != 0) {
         func_00139510(D_0035f2b8 + 1696);
     }
 }
@@ -577,13 +577,13 @@ u32 entry416_by_masked_index(u32 a0) asm("_Z24entry416_by_masked_indexj");
 u32 entry416_by_masked_index(u32 a0) {  // entry416_by_masked_index
     u32 v = 0;
     if ((a0 & 0xffu) != 0) {
-        v = func_00139d78(D_0035f2b8 + 416);
+        v = dk_obj2d_is_registered(D_0035f2b8 + 416);
     }
 
     if (v == 0) {
-        v = func_00139d78(D_0035f2b8 + 1288);
+        v = dk_obj2d_is_registered(D_0035f2b8 + 1288);
         if (v == 0) {
-            v = func_00139d78(D_0035f2b8 + 1696);
+            v = dk_obj2d_is_registered(D_0035f2b8 + 1696);
         }
     }
     return v;

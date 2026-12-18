@@ -146,7 +146,7 @@ void Tz__TTMY__SetupCMark(void) {
 
 // 0024eac0 (was src/anon/batch_w54.cpp)
 namespace n0024eac0 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern u8* D_0035ee18[5] asm("D_0035ee18");
 void func_00138c10(void*, s32) asm("func_00138c10");
 /*TARGET 0024eac0*/
@@ -155,7 +155,7 @@ void Tz__TTMY__CloseHelpWin(void) {
     s32 i;
     for (i = 0; i < 5; i++) {
         if (D_0035ee18[i]) {
-            if (func_00139d78(D_0035ee18[i])) {
+            if (dk_obj2d_is_registered(D_0035ee18[i])) {
                 if (((DkSprite*)D_0035ee18[i])->anim != 2) {
                     func_00138c10(D_0035ee18[i], 2);
                     ((DkSprite*)D_0035ee18[i])->sq_num = -1;
@@ -174,7 +174,7 @@ struct VObj { void (**vt)(VObj*); };
 // 0x001397d8: definition moved into src/anon/unit_001393c8.cpp
 
 // ---- 0013e5a8
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x00232498: definition moved into src/anon/unit_00231500.cpp
 
 // ---- 0024eb50
@@ -184,7 +184,7 @@ void ttmy_leave_cmarks(void) asm("ttmy_leave_cmarks");
 void ttmy_leave_cmarks(void) {
     for (s32 i = 0; i < 5; i++) {
         if (D_0035ee18[i]) {
-            if (func_00139d78(D_0035ee18[i])) D_0035ee18[i]->vt[5](D_0035ee18[i]);
+            if (dk_obj2d_is_registered(D_0035ee18[i])) D_0035ee18[i]->vt[5](D_0035ee18[i]);
             else D_0035ee18[i] = 0;
         }
     }
@@ -193,7 +193,7 @@ void ttmy_leave_cmarks(void) {
 
 // 0024ebc0 (was src/anon/batch_w55.cpp)
 namespace n0024ebc0 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 // copy_globals_3words
 s32 func_00287db0(void) asm("func_00287db0");
@@ -214,7 +214,7 @@ s32 Tz__TTMY__Control(void) asm("Tz__TTMY__Control");
 s32 Tz__TTMY__Control(void) {
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
-        if (!Select_isCreated(ttmy_sel) && !func_00139d78(D_0035ee08) && !func_00139d78(D_0035ee10)) {
+        if (!Select_isCreated(ttmy_sel) && !dk_obj2d_is_registered(D_0035ee08) && !dk_obj2d_is_registered(D_0035ee10)) {
             ttmy_leave_cmarks();
             refresh_global_record();
             MENU__pauseExit();
@@ -313,7 +313,7 @@ extern u8* D_0035ee08 asm("D_0035ee08");
 extern u8* D_0035ee0c asm("D_0035ee0c");
 extern u8* D_0035ee10 asm("D_0035ee10");
 s32 func_00287db0(void) asm("func_00287db0");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 s32 func_0023f0c0(u8*) asm("func_0023f0c0");
 void func_0023f070(u8*, s32, s32) asm("func_0023f070");
 void select_clear_items(u8*) asm("select_clear_items");
@@ -336,15 +336,15 @@ typedef void (*VFn)(u8*);
 void Tz__TTMY__Draw(void) asm("Tz__TTMY__Draw");
 void Tz__TTMY__Draw(void) {
     if (func_00287db0()) {
-        if (!func_00139d78(D_0035ee08)) return;
+        if (!dk_obj2d_is_registered(D_0035ee08)) return;
         if (func_0023f0c0(D_0035ee08) == 2) return;
-        if (func_00139d78(D_0035ee08)) {
+        if (dk_obj2d_is_registered(D_0035ee08)) {
             if (func_0023f0c0(D_0035ee08) != 2) func_0023f070(D_0035ee08, 2, -1);
         }
-        if (D_0035ee0c && func_00139d78(D_0035ee0c)) {
+        if (D_0035ee0c && dk_obj2d_is_registered(D_0035ee0c)) {
             ((VFn*)((TzObj2DHead*)D_0035ee0c)->vtbl)[5](D_0035ee0c);
         }
-        if (D_0035ee10 && func_00139d78(D_0035ee10)) {
+        if (D_0035ee10 && dk_obj2d_is_registered(D_0035ee10)) {
             ((VFn*)((TzObj2DHead*)D_0035ee10)->vtbl)[5](D_0035ee10);
         }
         select_clear_items(ttmy_sel);
@@ -355,7 +355,7 @@ void Tz__TTMY__Draw(void) {
         s32 r;
         refresh_global_record();
         r = func_002891e8(ttmy_sel);
-        if (func_00139d78(D_0035ee08) && func_00287cd0() == 1 && Tz__MenuCursor__isExist(0) == 0) {
+        if (dk_obj2d_is_registered(D_0035ee08) && func_00287cd0() == 1 && Tz__MenuCursor__isExist(0) == 0) {
             Tz__MenuCursor__Create(0, 2, 2, D_0035ee08, 4, 4);
             func_0028cf98(0, to_28dbf8_entry6(r));
         }
@@ -391,7 +391,7 @@ u32 to_28dbf8_entry6(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 0024eff8 (was src/anon/batch_w48.cpp)
 namespace n0024eff8 {
 // vec_copy_at416_if_diff
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x00232db0: definition moved into src/anon/unit_00231500.cpp
 
 extern void* D_0035ee0c asm("D_0035ee0c");
@@ -401,7 +401,7 @@ void Tz__LayMsg__setMsg_2(void*, u32, s32) asm("Tz__LayMsg__setMsg_2");
 void ttmy_set_msg_by_index(s32 i) asm("ttmy_set_msg_by_index");
 void ttmy_set_msg_by_index(s32 i) {
     if (!D_0035ee0c) return;
-    if (!func_00139d78(D_0035ee0c)) return;
+    if (!dk_obj2d_is_registered(D_0035ee0c)) return;
     u32 v = D_003723a0[i];
     Tz__LayMsg__setMsg_2(D_0035ee0c, v, 0);
 }
@@ -420,7 +420,7 @@ extern W93Six D_00372390[] asm("D_00372390");
 extern u32 D_0035ee08 asm("D_0035ee08");
 s32 word_table_372368(void) asm("word_table_372368");
 // word_table_372368
-s32 func_00139d78(W93Mdl*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(W93Mdl*) asm("dk_obj2d_is_registered");
 W93Mdl* Tz__MenuItem__start(s32, s32, s32, u32, u32, u32) asm("Tz__MenuItem__start");
 void func_00138c10(W93Mdl*, s32) asm("func_00138c10");
 u32 func_00192048(u32) asm("func_00192048");
@@ -434,7 +434,7 @@ void Tz__TTMY__CreateHelpWin(s32 idx)
     D_0035ee2c = idx;
     s32 r = word_table_372368();  // word_table_372368
     u32 res = D_003723b8[D_0035ee18[idx] ? idx + 5 : idx];
-    if (!func_00139d78(D_0035ee10.p)) {
+    if (!dk_obj2d_is_registered(D_0035ee10.p)) {
         W93Six* e = &D_00372390[r];
         D_0035ee10.p = Tz__MenuItem__start(e->id, 2, 2, D_0035ee08, res, 0);
         D_0035ee10.p->f392 = e->val;
@@ -455,7 +455,7 @@ struct E6 { s16 a, b, c; };
 extern s32 D_0035ee2c asm("D_0035ee2c");
 extern u8* D_0035ee10 asm("D_0035ee10");
 extern E6 D_00372390[] asm("D_00372390");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 word_table_372368(s32) asm("word_table_372368");
 // word_table_372368
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -465,7 +465,7 @@ void func_0024f1a0(void)
 {
     if (D_0035ee2c < 0) return;
     if (!D_0035ee10) return;
-    if (!u_call4_00139d78(D_0035ee10)) return;
+    if (!dk_obj2d_is_registered(D_0035ee10)) return;
     s32 k = word_table_372368(D_0035ee2c);  // word_table_372368
     s16 v = D_00372390[k].b;
     if (((DkSprite*)D_0035ee10)->anim == v) return;
@@ -479,7 +479,7 @@ void func_0024f1a0(void)
 namespace n0024f240 {
 extern u8* D_0035ee10 asm("D_0035ee10");
 extern u32 D_0035ee2c asm("D_0035ee2c");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 word_table_372368(u32) asm("word_table_372368");
 // word_table_372368
 struct E372390 { s16 a, b, c; };
@@ -487,7 +487,7 @@ extern E372390 D_00372390[] asm("D_00372390");
 /*TARGET 0024f240*/
 s32 func_0024f240(void) asm("func_0024f240");
 s32 func_0024f240(void) {
-    if (D_0035ee10 == 0 || !func_00139d78(D_0035ee10)) return 1;
+    if (D_0035ee10 == 0 || !dk_obj2d_is_registered(D_0035ee10)) return 1;
     s32 i = word_table_372368(D_0035ee2c);  // word_table_372368
     return ((DkSprite*)D_0035ee10)->anim == D_00372390[i].b;
 }
@@ -506,13 +506,13 @@ namespace n0024f2d0 {
 extern u32 D_0035ee10 asm("D_0035ee10");
 // 0x002251c8: definition moved into src/anon/unit_00224780.cpp
 
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 0024f2d0*/
 void refresh_global_record() asm("_Z21refresh_global_recordv");
 void refresh_global_record() {
     u32 s0 = D_0035ee10;
     if (s0 != 0) {
-        u32 v0 = func_00139d78(s0);
+        u32 v0 = dk_obj2d_is_registered(s0);
         u32 t7 = D_0035ee10;
         t7 = (v0 != 0) ? t7 : 0;
         D_0035ee10 = t7;

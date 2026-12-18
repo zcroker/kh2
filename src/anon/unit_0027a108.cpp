@@ -56,11 +56,11 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 u32 func_0028acc8(...) asm("func_0028acc8");
 // 0x00262118: definition moved into src/anon/unit_0025f6b8.cpp
 
-extern "C" u32 func_00257780(...) asm("func_00257780");
+extern "C" u32 cmtop_any_obj_exists(...) asm("cmtop_any_obj_exists");
 /*TARGET 0027a1c8*/
 u32 Tz__CmAbility__isExistSelList() asm("_Z29Tz__CmAbility__isExistSelListv");
 u32 Tz__CmAbility__isExistSelList() {
-    u32 v0 = func_00257780();
+    u32 v0 = cmtop_any_obj_exists();
     if (v0 == 0u) {
         u32 a0 = *(u32*)(u32)&camp_menu_list_sel;
         if (a0 != 0u) {

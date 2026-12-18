@@ -155,7 +155,7 @@ u32 func_0027a990() {
         s1 = D_00373e30[i * 3 + 2];
     }
 
-    if (func_00139d78(s0) == 0) {
+    if (dk_obj2d_is_registered(s0) == 0) {
         return 0;
     }
     return (u32)((u32)((DkSprite*)s0)->anim == (u32)s1);
@@ -165,7 +165,7 @@ u32 func_0027a990() {
 // 0027aa10 (was src/anon/batch_w3687_g.c)
 namespace n0027aa10 {
 u8* Tz_CmTop_GetListBuffer(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
-s32 u_call4_00139d78(u8*) asm("_Z16u_call4_00139d78jjjj");
+s32 dk_obj2d_is_registered(u8*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 Tz_MenuBase_GetMode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 Tz__CmAbility__Cur2AbiltyType(void) asm("Tz__CmAbility__Cur2AbiltyType");
 void Tz_Select_SetSequence(u8*, s32) asm("_ZN2Tz6Select11SetSequenceEz");
@@ -179,7 +179,7 @@ void cmability_set_list_sequence(void) asm("cmability_set_list_sequence");
 void cmability_set_list_sequence(void) {
     u8* p = Tz_CmTop_GetListBuffer();
     s32 n;
-    u_call4_00139d78(p);
+    dk_obj2d_is_registered(p);
     if (Tz_MenuBase_GetMode() == 16) n = 231;
     else n = D_00373e30[Tz__CmAbility__Cur2AbiltyType()].seq;
     Tz_Select_SetSequence(p, n);
@@ -287,7 +287,7 @@ void Tz__CmAbility__FadeOutAbilityList(void) {
 // 0027acf8 (was src/anon/batch_w1583_g.cpp)
 namespace n0027acf8 {
 s32 func_00257770(void) asm("func_00257770");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 void func_00257a00(void) asm("func_00257a00");
 void func_00139510(s32) asm("func_00139510");
 s32 func_0028be58(s32) asm("func_0028be58");
@@ -302,7 +302,7 @@ void Tz__CmAbility__LeaveAbilityList(void) {
     s32 p = func_00257770();
     func_00257a00();
     p += 0x814;
-    if (func_00139d78(p)) func_00139510(p);
+    if (dk_obj2d_is_registered(p)) func_00139510(p);
     if (func_0028be58(camp_menu_scroll_bar)) func_0028be18(camp_menu_scroll_bar);
     if (func_0028acc8(camp_menu_list_sel)) func_0028abe0(camp_menu_list_sel);
 }
@@ -312,7 +312,7 @@ void Tz__CmAbility__LeaveAbilityList(void) {
 namespace n0027ad80 {
 // 0x0010b568: definition moved into src/anon/unit_0010b450.cpp
 // ---- 0013793c
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 // 0x0026e140: definition moved into src/anon/unit_0026c450.cpp
 // ---- 0027a7e0
@@ -328,7 +328,7 @@ s32 Tz__CmAbility__isExistAbilityList(void) {
     u8* v = func_00257770();
     s32 r = cmtop_any_sub_obj_exists();
     if (r) return r;
-    r = func_00139d78(v + 2504) != 0;
+    r = dk_obj2d_is_registered(v + 2504) != 0;
     if (r) return r;
     if (camp_menu_scroll_bar) {
         if (func_0028be58(camp_menu_scroll_bar)) r = 1;
@@ -483,7 +483,7 @@ extern u32 D_0035ef64 asm("D_0035ef64");
 extern H1881* cm_ability_work asm("cm_ability_work");
 extern u8 D_00373de8[] asm("D_00373de8");
 u8* func_00257770(void) asm("func_00257770");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32) asm("func_0028d980");
 s32 YS__MESSAGE__Sprintf(u8*, u8*, s32, s32) asm("YS__MESSAGE__Sprintf");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
@@ -494,7 +494,7 @@ void Tz__CmAbility__CreateGauge(void) asm("Tz__CmAbility__CreateGauge");
 void Tz__CmAbility__CreateGauge(void) {
     u8* base = func_00257770();
     u8* w = base + 0xb350;
-    if (!func_00139d78(w)) {
+    if (!dk_obj2d_is_registered(w)) {
         s32 id = D_0035f3d4;
         func_0028d980(w, id, D_0035ef68, D_0035ef64, camp_menu_lay, 272, 273, -1, 0);
         H1881* h = cm_ability_work;
@@ -517,7 +517,7 @@ struct W2408Ent { u8 pad[0xe]; s8 b0e; u8 pad2[2]; s8 b11; };
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_00139570(u8*) asm("func_00139570");
 void func_00139580(u8*) asm("func_00139580");
-void func_00139d78(u8*) asm("func_00139d78");
+void dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 s32 YS__MESSAGE__Sprintf(u8*, u32*, ...) asm("YS__MESSAGE__Sprintf");
 void YI__SEQUENCE__SetScaleY(f32, u8*) asm("YI__SEQUENCE__SetScaleY");
 void func_0023aa58(u8*) asm("func_0023aa58");
@@ -539,7 +539,7 @@ void Tz__CmAbility__UpdateGauge(s32 arg0) {
     u8 flag = arg0;
     u8* w = func_00257770();
     u8* o = w + 0xb350;
-    func_00139d78(o);
+    dk_obj2d_is_registered(o);
     if (((Tz::CmAbilityData*)cm_ability_work)->field_7 == 0) {
         func_00139570(w + 0xb504);
         func_00139570(w + 0xb6b8);
@@ -607,12 +607,12 @@ void cmability_leave_list_sub_win(BD_VALUE* bd) { Tz__CmTop__LeaveListSubWin(bd)
 
 // 0027b528 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0027b528 {
-u32 func_00257910(u32, u32, u32, u32) asm("_Z13func_00257910jjjj");
+u32 cmtop_any_list_obj_exists(u32, u32, u32, u32) asm("_Z25cmtop_any_list_obj_existsjjjj");
 /*TARGET 0027b528*/
 u32 func_0027b528(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0027b528jjjj");
 u32 func_0027b528(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_00257910)(u32, u32, u32, u32) = func_00257910;
+    u32 (*fp_call4_00257910)(u32, u32, u32, u32) = cmtop_any_list_obj_exists;
     r2 = fp_call4_00257910(r4, r5, r6, r7);
     return r2;
 }
@@ -979,7 +979,7 @@ void Tz__CmAbility__DrawUpdate(s32 a0, s32 a1) {
 
 // 0027bd40 (was src/anon/batch_w295.cpp)
 namespace n0027bd40 {
-s32 chk_139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+s32 chk_139d78(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void lv_139510(void*) asm("_ZN2dk5Obj2D5leaveEv");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 struct T373 { u8 pad[8]; s16 t[1]; };

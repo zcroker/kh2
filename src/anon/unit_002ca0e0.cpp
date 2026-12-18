@@ -340,7 +340,7 @@ void func_002ca630(WMGlanding* a0) {
     YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
     TzLayout* s1 = &s0->layout;
 
-    if (func_00139d78(s1) != 0) {
+    if (dk_obj2d_is_registered(s1) != 0) {
         if (func_00139538(s1) != 0) {
             if (func_0028acc8(s0->select) != 0) {
                 func_0028abe0(s0->select);
@@ -348,7 +348,7 @@ void func_002ca630(WMGlanding* a0) {
         }
     }
 
-    if (func_00139d78(s1) == 0) {
+    if (dk_obj2d_is_registered(s1) == 0) {
         u32* vt = *(u32**)s0;
         ((VCall20)vt[5])(s0);
         return;

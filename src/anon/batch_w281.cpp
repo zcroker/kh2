@@ -12,7 +12,7 @@ u8* menu_alloc_caller(s32); void func_0031a838(void*); void YI__IMAGE_FREEZE__IM
 void Tz__MenuUtil__CreateLay(void*, s32, s32, s32, s32, s32, s32, s32, s32);
 void Tz__Selector__CreateObj(void); s32 func_00287bc0(void); void Tz__Selector__SetupSelector(void);
 void* func_0023f1b0(void*); void* YI__LAYOUT__SearchSequence(void*, s32, s32);
-s32 func_00139d78(void*); void func_0028dd28(void*, void*);
+s32 dk_obj2d_is_registered(void*); void func_0028dd28(void*, void*);
 s32 func_002892f8(void*); void* func_002891b8(void*, s32);
 void Tz__Selector__AdjustSeqPos(void); void func_0028af28(void*, s32); void func_00287cc0(s32);
 extern u8* D_0035f100; extern u8* D_0035f104; extern void* selector_sel; extern u8* D_0035f118;

@@ -25,7 +25,7 @@
 
 // 0023f5b8 (was src/anon/batch_w3699.cpp)
 namespace n0023f5b8 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 u32 func_00192048(s32) asm("func_00192048");
 struct O24 { u8 pad[0x20]; u32 v; s32 id;
   void set(s32 n) { if (n >= 0 && n != id) { u32 r = func_00192048(n); id = n; v = r; } }
@@ -37,7 +37,7 @@ void Tz__LayMsg__setMsg_2(O24* o, s32 id) {
     // the original saves s2 without using it (an eliminated pseudo); an s2 pin reproduces the save
     register s32 k asm("$18");
     asm volatile("" : "=r"(k));
-    func_00139d78(o);
+    dk_obj2d_is_registered(o);
     o->set(id);
 }
 }  // namespace n0023f5b8
@@ -56,24 +56,24 @@ void func_0023f618(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023f628 (was src/anon/batch_w17.cpp)
 namespace n0023f628 {
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 /*TARGET 0023f628*/
 void laybase_set_field40(LayBaseObj* p, u32 a) asm("laybase_set_field40");
 void laybase_set_field40(LayBaseObj* p, u32 a) {
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     p->field_40 = a;
 }
 }  // namespace n0023f628
 
 // 0023f660 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0023f660 {
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 0023f660*/
 u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19laybase_get_field40jjjj");
 u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00139d78(r4, r5, r6, r7);
+    r2 = dk_obj2d_is_registered(r4, r5, r6, r7);
     r2 = ((LayBaseObj*)r16)->field_40;
     return r2;
 }
@@ -83,7 +83,7 @@ u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0023f688 {
 // 0014d8d0: moved to src/anon/unit_0014d680.cpp
 
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 /*TARGET 0023f688*/
 // 0x00226a78: definition moved into src/anon/unit_00224780.cpp
 
@@ -91,18 +91,18 @@ void laybase_set_field28(LayBaseObj* p, u32 v) asm("laybase_set_field28");
 // 0x00226a78: definition moved into src/anon/unit_00224780.cpp
 
 void laybase_set_field28(LayBaseObj* p, u32 v) {
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     p->field_28 = v;
 }
 }  // namespace n0023f688
 
 // 0023f6c0 (was src/anon/batch_w19.cpp)
 namespace n0023f6c0 {
-u8 func_00139d78(void*) asm("func_00139d78");
+u8 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 /*TARGET 0023f6c0*/
 void laybase_set_field48(LayBaseObj* p, u32 a) asm("laybase_set_field48");
 void laybase_set_field48(LayBaseObj* p, u32 a) {
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     p->field_48 = a;
 }
 }  // namespace n0023f6c0
@@ -111,7 +111,7 @@ void laybase_set_field48(LayBaseObj* p, u32 a) {
 namespace n0023f6f8 {
 // 0x002251c8: definition moved into src/anon/unit_00224780.cpp
 
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0023a918(...) asm("func_0023a918");
 /*TARGET 0023f6f8*/
 u32 func_0023f6f8(u32 a0, u32 a1) asm("_Z13func_0023f6f8jj");
@@ -119,7 +119,7 @@ u32 func_0023f6f8(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 t6 = 0;
 
-    if (func_00139d78(a0, a1) == 0) {
+    if (dk_obj2d_is_registered(a0, a1) == 0) {
         return t6;
     }
     u32 t7 = ((LayBaseObj*)s0)->field_1c;
@@ -133,7 +133,7 @@ u32 func_0023f6f8(u32 a0, u32 a1) {
 
 // 0023f740 (was src/anon/batch_w20.cpp)
 namespace n0023f740 {
-void func_00139d78(void*) asm("func_00139d78");
+void dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 /*TARGET 0023f740*/
 // 0x00236a18: definition moved into src/anon/unit_00236180.cpp
 
@@ -141,7 +141,7 @@ void entry_set_field68(LayBaseObj* p, u32 a) asm("entry_set_field68");
 // 0x00236a18: definition moved into src/anon/unit_00236180.cpp
 
 void entry_set_field68(LayBaseObj* p, u32 a) {
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     p->field_44 = a;
 }
 }  // namespace n0023f740
@@ -220,7 +220,7 @@ u32 func_0023f800(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023f820 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023f820 {
-u32 func_0023f8c8(u32, u32, u32, u32) asm("_Z13func_0023f8c8jjjj");
+u32 layfile_release(u32, u32, u32, u32) asm("_Z15layfile_releasejjjj");
 extern u8 tz_lay_file_vtable asm("tz_lay_file_vtable");
 /*TARGET 0023f820*/
 u32 Tz__LayFile__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Tz__LayFile__dtor_basejjjj");
@@ -228,7 +228,7 @@ u32 Tz__LayFile__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&tz_lay_file_vtable;
     ((LayFileObj*)r4)->vtbl = r15;
-    u32 (*fp_call4_0023f8c8)(u32, u32, u32, u32) = func_0023f8c8;
+    u32 (*fp_call4_0023f8c8)(u32, u32, u32, u32) = layfile_release;
     r2 = fp_call4_0023f8c8(r4, r5, r6, r7);
     return r2;
 }
@@ -236,7 +236,7 @@ u32 Tz__LayFile__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023f848 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023f848 {
-u32 func_0023f8c8(u32, u32, u32, u32) asm("_Z13func_0023f8c8jjjj");
+u32 layfile_release(u32, u32, u32, u32) asm("_Z15layfile_releasejjjj");
 extern u8 tz_lay_file_vtable asm("tz_lay_file_vtable");
 /*TARGET 0023f848*/
 u32 func_0023f848(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f848jjjj");
@@ -244,7 +244,7 @@ u32 func_0023f848(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&tz_lay_file_vtable;
     ((LayFileObj*)r4)->vtbl = r15;
-    u32 (*fp_call4_0023f8c8)(u32, u32, u32, u32) = func_0023f8c8;
+    u32 (*fp_call4_0023f8c8)(u32, u32, u32, u32) = layfile_release;
     r2 = fp_call4_0023f8c8(r4, r5, r6, r7);
     return r2;
 }
@@ -252,14 +252,14 @@ u32 func_0023f848(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023f870 (was src/anon/batch_w21.cpp)
 namespace n0023f870 {
-void func_0023f8c8(void*) asm("func_0023f8c8");
+void layfile_release(void*) asm("layfile_release");
 void func_00106420(void*) asm("func_00106420");
 extern u32 tz_lay_file_vtable asm("tz_lay_file_vtable");
 /*TARGET 0023f870*/
 void Tz__LayFile__dtor_delete(void** p) asm("Tz__LayFile__dtor_delete");
 void Tz__LayFile__dtor_delete(void** p) {
     *p = &tz_lay_file_vtable;
-    func_0023f8c8(p);
+    layfile_release(p);
     func_00106420(p);
 }
 }  // namespace n0023f870
@@ -293,10 +293,10 @@ void layfile_free_data(void*) asm("layfile_free_data");
 
 // 00159c20: moved to src/harata/libdk/talkcamera.cpp
 
-void u_call4_0023f8c8(LayFileObj* a) asm("_Z16u_call4_0023f8c8jjjj");
+void layfile_release(LayFileObj* a) asm("_Z15layfile_releasejjjj");
 /*TARGET 0023f8c8*/
-void u_call4_0023f8c8(LayFileObj* a) asm("_Z16u_call4_0023f8c8jjjj");
-void u_call4_0023f8c8(LayFileObj* a) {
+void layfile_release(LayFileObj* a) asm("_Z15layfile_releasejjjj");
+void layfile_release(LayFileObj* a) {
   if (a->loaded) layfile_free_data(a);
   a->data = 0;
 }

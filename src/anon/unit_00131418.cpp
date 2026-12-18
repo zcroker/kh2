@@ -1701,7 +1701,7 @@ void kn__Vif1PacketBuffer__setPacketBuffer(u32 a0, u32 a1, u32 a2) {
     (((U131418_Vif1PacketBuffer*)a0)->buf0 = t6, ((U131418_Vif1PacketBuffer*)a0)->buf1 = t7, ((U131418_Vif1PacketBuffer*)a0)->field_4 = t6);
     ((U131418_Vif1PacketBuffer*)a0)->buf_size = a1n;
 
-    u32 v0 = func_001336f8(a0);
+    u32 v0 = vif1_packet_buffer_get_current(a0);
     ((U131418_Vif1PacketBuffer*)a0)->cur = v0;
 
     ((U131418_Vif1PacketBuffer*)a0)->field_14 = 0;
@@ -1739,13 +1739,13 @@ void kn__Vif1PacketBuffer__releasePacketBuffer(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00133658 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00133658 {
 // set_vtbl_347c00
-u32 func_001336f8(u32, u32, u32, u32) asm("_Z13func_001336f8jjjj");
+u32 vif1_packet_buffer_get_current(u32, u32, u32, u32) asm("_Z30vif1_packet_buffer_get_currentjjjj");
 /*TARGET 00133658*/
 u32 kn__Vif1PacketBuffer__isEmpty(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29kn__Vif1PacketBuffer__isEmptyjjjj");
 u32 kn__Vif1PacketBuffer__isEmpty(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15, r16;
     r16 = r4;
-    u32 (*fp_call4_001336f8)(u32, u32, u32, u32) = func_001336f8;
+    u32 (*fp_call4_001336f8)(u32, u32, u32, u32) = vif1_packet_buffer_get_current;
     r2 = fp_call4_001336f8(r4, r5, r6, r7);
     r15 = r2;
     r2 = ((U131418_Vif1PacketBuffer*)r16)->cur;
@@ -1757,7 +1757,7 @@ u32 kn__Vif1PacketBuffer__isEmpty(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00133690 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00133690 {
-u32 func_001336f8(u32 a0) asm("_Z13func_001336f8j");
+u32 vif1_packet_buffer_get_current(u32 a0) asm("_Z30vif1_packet_buffer_get_currentj");
 /*TARGET 00133690*/
 // 0x00127cf8: definition moved into src/anon/unit_00127a88.cpp
 
@@ -1772,7 +1772,7 @@ void kn__Vif1PacketBuffer__swapBuffer(u32 a0) {
     }
     ((U131418_Vif1PacketBuffer*)a0)->buf_sel = 1;
 call:
-    u32 v0 = func_001336f8(s0);
+    u32 v0 = vif1_packet_buffer_get_current(s0);
     ((U131418_Vif1PacketBuffer*)s0)->cur = v0;
     ((U131418_Vif1PacketBuffer*)s0)->field_14 = 0;
 }
@@ -1804,8 +1804,8 @@ void kn__Vif1PacketBuffer__restoreCurrent(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001336f8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001336f8 {
 /*TARGET 001336f8*/
-u32 func_001336f8(u32 a0) asm("_Z13func_001336f8j");
-u32 func_001336f8(u32 a0) {
+u32 vif1_packet_buffer_get_current(u32 a0) asm("_Z30vif1_packet_buffer_get_currentj");
+u32 vif1_packet_buffer_get_current(u32 a0) {
     u32 t7 = (u32)((U131418_Vif1PacketBuffer*)a0)->buf_sel;
     if (t7 == 0u) return ((U131418_Vif1PacketBuffer*)a0)->buf0;
     return ((U131418_Vif1PacketBuffer*)a0)->buf1;
@@ -1821,7 +1821,7 @@ s32 kn__Vif1PacketBuffer__getCurrent(void* self) { return (s32)((U131418_Vif1Pac
 
 // 00133720 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00133720 {
-u32 func_001336f8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001336f8jjjjjjjj");
+u32 vif1_packet_buffer_get_current(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z30vif1_packet_buffer_get_currentjjjjjjjj");
 u32 kn__Vif1PacketBuffer__getCurrent(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z32kn__Vif1PacketBuffer__getCurrentjjjjjjjj");
 u32 kn__Vif1PacketBuffer__getUsedSize(u32) asm("_Z33kn__Vif1PacketBuffer__getUsedSizej");
 /*TARGET 00133720*/
@@ -1829,7 +1829,7 @@ u32 kn__Vif1PacketBuffer__getUsedSize(u32 a0) asm("_Z33kn__Vif1PacketBuffer__get
 u32 kn__Vif1PacketBuffer__getUsedSize(u32 a0) {
     u32 s1 = a0;
     u32 s0 = ((u32(*)(u32))kn__Vif1PacketBuffer__getCurrent)(a0);
-    u32 v0 = ((u32(*)(u32))func_001336f8)(s1);
+    u32 v0 = ((u32(*)(u32))vif1_packet_buffer_get_current)(s1);
     return (s0 - v0) + ((U131418_Vif1PacketBuffer*)s1)->field_14;
 }
 }  // namespace n00133720

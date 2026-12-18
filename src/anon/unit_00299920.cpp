@@ -739,7 +739,7 @@ void func_00274ac8(void) asm("func_00274ac8");
 void func_0028f7e8(s32) asm("func_0028f7e8");
 void jmdic_destroy_objs(void) asm("jmdic_destroy_objs");
 u8* func_00287dc0(void) asm("func_00287dc0");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void Tz__MenuObj__DestroyObj(u8*) asm("Tz__MenuObj__DestroyObj");
 void func_0029e9d0(void) asm("func_0029e9d0");
 /*TARGET 0029aac0*/
@@ -753,8 +753,8 @@ void Tz__JmDic__LeaveAll(s32 k)
     if (!((u32)(k - 15) < 2 || k == 18 || k == 21)) func_0028f7e8(1);
     jmdic_destroy_objs();
     u8* o = func_00287dc0();
-    if (func_00139d78(o)) Tz__MenuObj__DestroyObj(o);
-    if (func_00139d78(D_0035f5bc)) Tz__MenuObj__DestroyObj(D_0035f5bc);
+    if (dk_obj2d_is_registered(o)) Tz__MenuObj__DestroyObj(o);
+    if (dk_obj2d_is_registered(D_0035f5bc)) Tz__MenuObj__DestroyObj(D_0035f5bc);
     func_0029e9d0();
 }
 }  // namespace n0029aac0
@@ -762,7 +762,7 @@ void Tz__JmDic__LeaveAll(s32 k)
 // 0029ac00 (was src/anon/batch_w265.cpp)
 namespace n0029ac00 {
 extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 struct W265Sub { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); u8 pad[432]; };
 struct W265Big { u8 pad[1744]; W265Sub arr[10]; };
@@ -772,15 +772,15 @@ void jmdic_destroy_objs(void) {
     s32 i;
     s32 off;
     if (jm_dic_chara_info == 0) return;
-    if (func_00139d78(jm_dic_chara_info)) func_00139510(jm_dic_chara_info);
-    if (func_00139d78(jm_dic_chara_info + 436)) func_00139510(jm_dic_chara_info + 436);
-    if (func_00139d78(jm_dic_chara_info + 872)) func_00139510(jm_dic_chara_info + 872);
-    if (func_00139d78(jm_dic_chara_info + 6104)) func_00139510(jm_dic_chara_info + 6104);
-    if (func_00139d78(jm_dic_chara_info + 6512)) func_00139510(jm_dic_chara_info + 6512);
+    if (dk_obj2d_is_registered(jm_dic_chara_info)) func_00139510(jm_dic_chara_info);
+    if (dk_obj2d_is_registered(jm_dic_chara_info + 436)) func_00139510(jm_dic_chara_info + 436);
+    if (dk_obj2d_is_registered(jm_dic_chara_info + 872)) func_00139510(jm_dic_chara_info + 872);
+    if (dk_obj2d_is_registered(jm_dic_chara_info + 6104)) func_00139510(jm_dic_chara_info + 6104);
+    if (dk_obj2d_is_registered(jm_dic_chara_info + 6512)) func_00139510(jm_dic_chara_info + 6512);
     off = 0;
     for (i = 4; i >= 0; i--) {
-        if (func_00139d78(&((W265Big*)jm_dic_chara_info)->arr[off])) ((W265Big*)jm_dic_chara_info)->arr[off].v5();
-        if (func_00139d78(&((W265Big*)jm_dic_chara_info)->arr[off + 5])) ((W265Big*)jm_dic_chara_info)->arr[off].v5();
+        if (dk_obj2d_is_registered(&((W265Big*)jm_dic_chara_info)->arr[off])) ((W265Big*)jm_dic_chara_info)->arr[off].v5();
+        if (dk_obj2d_is_registered(&((W265Big*)jm_dic_chara_info)->arr[off + 5])) ((W265Big*)jm_dic_chara_info)->arr[off].v5();
         off++;
     }
 }
@@ -788,7 +788,7 @@ void jmdic_destroy_objs(void) {
 
 // 0029ad40 (was src/anon/batch_w91.cpp)
 namespace n0029ad40 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // 0x00292f18: definition moved into src/anon/unit_00292e60.cpp
 
 // --- 0029ad40
@@ -799,16 +799,16 @@ struct NoTail91 { ~NoTail91() {} };
 void func_0029ad40(void) asm("func_0029ad40");
 void func_0029ad40(void) {
     NoTail91 nt;
-    if (u_call4_00139d78(jm_dic_chara_info)) return;
-    if (u_call4_00139d78(jm_dic_chara_info + 436)) return;
-    if (u_call4_00139d78(jm_dic_chara_info + 872)) return;
-    if (u_call4_00139d78(jm_dic_chara_info + 1308)) return;
+    if (dk_obj2d_is_registered(jm_dic_chara_info)) return;
+    if (dk_obj2d_is_registered(jm_dic_chara_info + 436)) return;
+    if (dk_obj2d_is_registered(jm_dic_chara_info + 872)) return;
+    if (dk_obj2d_is_registered(jm_dic_chara_info + 1308)) return;
     for (s32 i = 0; i < 5; i++) {
-        if (u_call4_00139d78(jm_dic_chara_info + i * 436 + 1744)) return;
-        if (u_call4_00139d78(jm_dic_chara_info + i * 436 + 3924)) return;
+        if (dk_obj2d_is_registered(jm_dic_chara_info + i * 436 + 1744)) return;
+        if (dk_obj2d_is_registered(jm_dic_chara_info + i * 436 + 3924)) return;
     }
-    if (u_call4_00139d78(jm_dic_chara_info + 6104)) return;
-    u_call4_00139d78(jm_dic_chara_info + 6512);
+    if (dk_obj2d_is_registered(jm_dic_chara_info + 6104)) return;
+    dk_obj2d_is_registered(jm_dic_chara_info + 6512);
 }
 }  // namespace n0029ad40
 

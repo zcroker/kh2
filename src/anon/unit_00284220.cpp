@@ -238,7 +238,7 @@ extern u8* D_0035f2c8 asm("D_0035f2c8");
 extern u8* ending_work asm("ending_work");
 extern u8* D_0035f2d8 asm("D_0035f2d8");
 extern u8* ending_sel asm("ending_sel");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
 void func_0028abe0(u8*) asm("func_0028abe0");
@@ -246,21 +246,21 @@ void func_0028abe0(u8*) asm("func_0028abe0");
 void Tz__Ending__LeaveAll(void) asm("Tz__Ending__LeaveAll");
 void Tz__Ending__LeaveAll(void) {
     s32 i;
-    if (func_00139d78(D_0035f2c8)) VCALL269(D_0035f2c8);
-    if (func_00139d78(ending_work)) func_00139510(ending_work);
-    if (func_00139d78(ending_work + 436)) func_00139510(ending_work + 436);
+    if (dk_obj2d_is_registered(D_0035f2c8)) VCALL269(D_0035f2c8);
+    if (dk_obj2d_is_registered(ending_work)) func_00139510(ending_work);
+    if (dk_obj2d_is_registered(ending_work + 436)) func_00139510(ending_work + 436);
     for (i = 0; i < 8; i++) {
-        if (func_00139d78(ending_work + i * 436 + 872)) VCALL269(ending_work + i * 436 + 872);
-        if (func_00139d78(ending_work + i * 436 + 4360)) VCALL269(ending_work + i * 436 + 4360);
+        if (dk_obj2d_is_registered(ending_work + i * 436 + 872)) VCALL269(ending_work + i * 436 + 872);
+        if (dk_obj2d_is_registered(ending_work + i * 436 + 4360)) VCALL269(ending_work + i * 436 + 4360);
     }
-    if (func_00139d78(D_0035f2d8)) VCALL269(D_0035f2d8);
+    if (dk_obj2d_is_registered(D_0035f2d8)) VCALL269(D_0035f2d8);
     if (func_0028acc8(ending_sel)) func_0028abe0(ending_sel);
 }
 }  // namespace n002843e8
 
 // 00284538 (was src/anon/batch_w94.cpp)
 namespace n00284538 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 extern u8* D_0035f2c8 asm("D_0035f2c8");
 extern u8* ending_work asm("ending_work");
@@ -271,18 +271,18 @@ typedef void (*VFn284)(u8*);
 /*TARGET 00284538*/
 s32 Tz__Ending__isExistAll(void) asm("Tz__Ending__isExistAll");
 s32 Tz__Ending__isExistAll(void) {
-    s32 r = func_00139d78(D_0035f2c8);
+    s32 r = dk_obj2d_is_registered(D_0035f2c8);
     if (r) goto out;
-    r = func_00139d78(ending_work);
+    r = dk_obj2d_is_registered(ending_work);
     if (r) goto out;
-    r = func_00139d78(ending_work + 436);
+    r = dk_obj2d_is_registered(ending_work + 436);
     if (r) goto out;
     for (s32 i = 0; i < 8; i++) {
-        if (func_00139d78(ending_work + i * 436 + 872)) VCALL20(ending_work + i * 436 + 872);
-        if (func_00139d78(ending_work + i * 436 + 4360)) VCALL20(ending_work + i * 436 + 4360);
+        if (dk_obj2d_is_registered(ending_work + i * 436 + 872)) VCALL20(ending_work + i * 436 + 872);
+        if (dk_obj2d_is_registered(ending_work + i * 436 + 4360)) VCALL20(ending_work + i * 436 + 4360);
     }
     if (r) goto out;
-    r = func_00139d78(D_0035f2d8);
+    r = dk_obj2d_is_registered(D_0035f2d8);
     if (r) goto out;
     r = func_0028acc8(ending_sel);
 out:
@@ -297,7 +297,7 @@ struct Tri { s8 a, b, anim; };
 extern void* D_0035f2c8 asm("D_0035f2c8");
 extern Item* ending_work asm("ending_work");
 extern Tri D_00374360[] asm("D_00374360");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_002854c0(void) asm("func_002854c0");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 void func_00138c10(void*, s32) asm("func_00138c10");
@@ -305,14 +305,14 @@ void func_00138c10(void*, s32) asm("func_00138c10");
 void Tz__Ending__LoopAll(void) asm("Tz__Ending__LoopAll");
 void Tz__Ending__LoopAll(void)
 {
-    func_00139d78(D_0035f2c8);
+    dk_obj2d_is_registered(D_0035f2c8);
     func_0023f070(D_0035f2c8, D_00374360[func_002854c0()].anim, -1);
-    func_00139d78(&ending_work[0]);
+    dk_obj2d_is_registered(&ending_work[0]);
     func_00138c10(&ending_work[0], 2);
-    func_00139d78(&ending_work[1]);
+    dk_obj2d_is_registered(&ending_work[1]);
     func_00138c10(&ending_work[1], 8);
     for (s32 i = 0; i < 8; i++) {
-        func_00139d78(&ending_work[i + 2]);
+        dk_obj2d_is_registered(&ending_work[i + 2]);
         func_00138c10(&ending_work[i + 2], 5);
     }
 }

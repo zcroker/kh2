@@ -72,14 +72,14 @@ namespace n002a9470 {
 // 00108600: moved to src/anon/unit_001085a8.cpp
 
 struct VObj { s32 (**vt)(...); };
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 void jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
 extern u8* D_0035f60c asm("D_0035f60c");
 s32 func_002a9470(void) asm("func_002a9470");
 s32 func_002a9470(void) {
     for (s32 i = 0; i < 10; i++) {
-        if (func_00139d78(D_0035f60c + i * 436)) {
+        if (dk_obj2d_is_registered(D_0035f60c + i * 436)) {
             VObj* o = (VObj*)(i * 436 + (u32)D_0035f60c);
             ((void (*)(VObj*))o->vt[5])(o);
         }
@@ -92,7 +92,7 @@ s32 func_002a9470(void) {
 // 002a94f8 (was src/anon/batch_w45.cpp)
 namespace n002a94f8 {
 typedef void (*VFn)(u8*);
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u8* D_0035f60c asm("D_0035f60c");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
@@ -100,7 +100,7 @@ void jmquest_rows_call_slot20(void) asm("jmquest_rows_call_slot20");
 void jmquest_rows_call_slot20(void) {
     u32 off = 0;
     for (s32 i = 9; i >= 0; i--) {
-        if (func_00139d78(D_0035f60c + off)) {
+        if (dk_obj2d_is_registered(D_0035f60c + off)) {
             u8* o = (u8*)(off + (u32)D_0035f60c);
             (*(VFn*)(*(u8**)o + 20))(o);
         }

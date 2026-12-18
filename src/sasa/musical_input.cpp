@@ -145,7 +145,7 @@ u32 func_0022b720(void);
 u32 func_0022b9e0(void);
 void dk__GAUGE_ONE__create(void*, s32, u32, u32, s32, s32, s32);
 void dk__Sprite__create(void*, s32, u32, u32, s32, s32);
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 void func_0014b200(void*, u32);
 void func_00138c10(void*, s32);
 void dk__Sprite3D__update(void*);
@@ -312,7 +312,7 @@ s32 sa__MUSICAL_INPUT__createCircleSize(s32 n, f32 x, s32* a, s32* b, s32* c, s3
 
 void W2023_hide(void*) asm("_ZN2dk5Obj2D9localHideEv");
 void W2023_show(void*) asm("_ZN2dk5Obj2D9localShowEv");
-void W2023_call4(void*) asm("_Z16u_call4_00139d78jjjj");
+void W2023_call4(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void W2023_setRot(void*, f32) asm("_ZN2dk7Ft4Base6setRotEf");
 void W2023_setXY(void*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void W2023_setZ(void*, u32) asm("_ZN2dk13RectParamBase4setZEj");
@@ -379,7 +379,7 @@ inline static void W1636_setParent(W1636Spr* s, W1636Score* p)
 
 inline static void W1636_setZ(W1636Group* g, u32 z)
 {
-    func_00139d78(g);
+    dk_obj2d_is_registered(g);
     func_0014b200(&g->r0, z);
     func_0014b200(&g->r1, z);
     func_0014b200(&g->r2, z);
@@ -387,7 +387,7 @@ inline static void W1636_setZ(W1636Group* g, u32 z)
 
 inline static void W1636_attach(W1636Group* g, W1636Score* s)
 {
-    func_00139d78(g);
+    dk_obj2d_is_registered(g);
     g->owner = s;
 }
 

@@ -69,7 +69,7 @@ void cmitem_on_select_change(u32 a0, u32 a1) {
 
 // 002633a8 (was src/anon/batch_w98.cpp)
 namespace n002633a8 {
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u32 D_0035f3d4 asm("D_0035f3d4");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
@@ -89,7 +89,7 @@ void Tz__CmItem__UpdateTopSelActive(u32 id, u8 show) {
     s32 k = func_00287bc0();
     u8* m = k == 11 ? base + 816 : base + 1224;
     if (k == 13) id = 1;
-    s32 busy = func_00139d78(m);
+    s32 busy = dk_obj2d_is_registered(m);
     if (Tz__MenuCursor__isExist(id)) {
         if (!busy) {
             func_0028d8c0(m, D_0035f3d4 + 2, D_0035ef68, D_0035ef64, camp_menu_lay, 290, -1, 0);
@@ -494,7 +494,7 @@ void Tz__CMenuHelp__FadeOut(void) {  // sync_global_index_if_changed
 
 // 00263cc0 (was src/anon/batch_w42.cpp)
 namespace n00263cc0 {
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 // 00263cc0
 extern u8* D_0035f0dc asm("D_0035f0dc");
@@ -504,8 +504,8 @@ u8 Tz__CMenuHelp__isExist(void) asm("Tz__CMenuHelp__isExist");
 u8 Tz__CMenuHelp__isExist(void)
 {
     if (!D_0035f0dc) return 0;
-    if (!u_call4_00139d78(D_0035f0c0) && u_call4_00139d78(D_0035f0dc)) menu_help_leave();
-    return u_call4_00139d78(D_0035f0dc);
+    if (!dk_obj2d_is_registered(D_0035f0c0) && dk_obj2d_is_registered(D_0035f0dc)) menu_help_leave();
+    return dk_obj2d_is_registered(D_0035f0dc);
 }
 }  // namespace n00263cc0
 
@@ -527,7 +527,7 @@ void CMenuHelp::Leave() {
 // 00263d60 (was gap)
 namespace n00263d60 {
 u8* func_00257770() asm("func_00257770");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 D_0035f0dc asm("D_0035f0dc");
 s32 Tz__Select__GetPtr2Idx(u32, u8*) asm("Tz__Select__GetPtr2Idx");
@@ -559,7 +559,7 @@ void Tz__ItemGet__Init(void) {
 // 00263da8 (was gap)
 namespace n00263da8 {
 u8* func_00257770() asm("func_00257770");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 D_0035f0dc asm("D_0035f0dc");
 s32 Tz__Select__GetPtr2Idx(u32, u8*) asm("Tz__Select__GetPtr2Idx");

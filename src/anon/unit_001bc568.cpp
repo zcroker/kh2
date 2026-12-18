@@ -2225,11 +2225,11 @@ void YS__PRIZEBOX__Read(void) {
 
 // ---- 001bfc28 from src/anon/batch_w49.cpp
 namespace n001bfc28 {
-void ttarget0_001bfc28(void) asm("_Z17ttarget0_001bfc28v");
+void ys_prizebox_get_all(void) asm("_Z19ys_prizebox_get_allv");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 extern u32 ys_player asm("ys_player");
 void YS__PRIZEBOX__get(u8*, u32) asm("YS__PRIZEBOX__get");
-void ttarget0_001bfc28(void) {
+void ys_prizebox_get_all(void) {
     u32 v = ys_player;
     u8* n = 0;
     while ((n = YS__OBJ__Each(n)) != 0)

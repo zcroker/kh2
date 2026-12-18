@@ -33,7 +33,7 @@ extern s32 D_0035ef68 asm("D_0035ef68");
 extern s32 D_0035ef64 asm("D_0035ef64");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 O26c* func_00287dc0(void) asm("func_00287dc0");
-s32 func_00139d78(O26c*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(O26c*) asm("dk_obj2d_is_registered");
 void func_0023d808(O26c*, s32) asm("func_0023d808");
 void Tz__MenuObj__SetSyncPos(O26c*, s32) asm("Tz__MenuObj__SetSyncPos");
 s32 get_entry20_field16(s32, s32) asm("get_entry20_field16");
@@ -62,7 +62,7 @@ void Tz__CmParty__SetupPartyObj(void) {
     s32 i;
     u8 flag = 0;
     O26c* o = func_00287dc0();
-    if (!func_00139d78(o)) {
+    if (!dk_obj2d_is_registered(o)) {
         func_0023d808(o, 0x7545);
         Tz__MenuObj__SetSyncPos(o, 1);
         y = 0;

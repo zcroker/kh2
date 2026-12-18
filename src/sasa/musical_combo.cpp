@@ -35,7 +35,7 @@ void sa__CIRCLE_MASK_INPUT__create(W1635ComboPart*, s32, s32, s32);
 void dk__GAUGE_ONE__create(W1635Sel*, s32, void*, void*, s32, s32, s32);
 void dk__Sprite__create(W1635Sel*, s32, void*, void*, s32, s32);
 void W1635_hide(W1635Sel*) asm("_ZN2dk5Obj2D4hideEv");
-u8 W1635_call139d78(W1635ComboPart*) asm("_Z16u_call4_00139d78jjjj");
+u8 W1635_call139d78(W1635ComboPart*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void W1635_setZ(void*, u32) asm("_ZN2dk13RectParamBase4setZEj");
 void dk__Obj2D__DoubleSuicideOn(W1635Sel*);
 void dk_sprite_set_parent(W1635Sel*, s32);
@@ -112,7 +112,7 @@ void sa__MUSICAL_COMBO__create(W1635Combo* c, s32 mode) {
 s32 sa__MUSICAL_INPUT__createCircleSize(s32 n, f32 x, s32* a, s32* b, s32* c, s32* d, s32* e, s32* f, s32* g, s32* h, f32* out);
 void W2023_hide(void*) asm("_ZN2dk5Obj2D9localHideEv");
 void W2023_show(void*) asm("_ZN2dk5Obj2D9localShowEv");
-void W2023_call4(void*) asm("_Z16u_call4_00139d78jjjj");
+void W2023_call4(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void W2023_setRot(void*, f32) asm("_ZN2dk7Ft4Base6setRotEf");
 void W2023_setXY(void*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void W2023_setZ(void*, u32) asm("_ZN2dk13RectParamBase4setZEj");

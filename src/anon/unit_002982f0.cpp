@@ -695,7 +695,7 @@ inline static void SetC(Ctl2990 *c, s32 v)
   c->b195 = v;
 }
 Base2990 *func_002766d0() asm("_ZN2Tz6Jiminy9GetSeqTblEv");
-s32 func_00139d78(Ctl2990 *) asm("_Z16u_call4_00139d78jjjj");
+s32 dk_obj2d_is_registered(Ctl2990 *) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00298fe8(s32) asm("_ZN2Tz7JmAlbum14RequestGraLoadEi");
 s32 func_00292630() asm("_ZN2Tz18LoadDataIsFlushingEv");
 void Tz__JmAlbum__FileAlloc() asm("Tz__JmAlbum__FileAlloc");
@@ -721,7 +721,7 @@ void Tz__JmAlbum__UpdateGra(void)
   Base2990 *base = func_002766d0();
   Ctl2990 *new_var;
   Ctl2990 *c = &base->ctl;
-  if (func_00139d78(c))
+  if (dk_obj2d_is_registered(c))
   {
     return;
   }
@@ -794,7 +794,7 @@ extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s16* D_0035f598 asm("D_0035f598");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
 void func_00138c10(s32, s32) asm("func_00138c10");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 s8* func_00276568() asm("func_00276568");
 s32 func_002766d0() asm("func_002766d0");
 s32 func_00287bc0() asm("func_00287bc0");
@@ -833,7 +833,7 @@ void Tz__JmAlbum__UpdateNewMark(void) {
     qq += p;
     qq += 0xA998;
     p = (s32)qq;
-    if (func_00139d78(p) == 0) return;
+    if (dk_obj2d_is_registered(p) == 0) return;
     func_00138c10(p, 0x5D);
 }
 }  // namespace n00299290

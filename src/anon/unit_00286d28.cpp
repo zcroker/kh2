@@ -376,7 +376,7 @@ u8 Tz__Mg2DTron__dtor(u8* p) {
 
 // 002877a0 (was src/anon/batch_w82.cpp)
 namespace n002877a0 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, u32) asm("func_00138c10");
 extern s16 D_00374410[][5] asm("D_00374410");
 u32 func_0023f9c8(u8*, s32) asm("func_0023f9c8");
@@ -386,7 +386,7 @@ void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2) asm("Tz__Mg2DTron__CreateSe
 void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2)
 {
     u32* slot = (u32*)(a1 * 4 + (u32)a0);
-    if (func_00139d78((void*)slot[1])) {
+    if (dk_obj2d_is_registered((void*)slot[1])) {
         func_00138c10((u8*)slot[1], D_00374410[a1][a2]);
         return;
     }
@@ -396,12 +396,12 @@ void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2)
 
 // 00287880 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00287880 {
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 00287880*/
 void mg2dtron_leave_entry(void* a0, u32 a1) asm("_Z20mg2dtron_leave_entryPvj");
 void mg2dtron_leave_entry(void* a0, u32 a1) {
     u8* s0 = (u8*)((a1 << 2) + (u32)a0);
-    if (func_00139d78(*(void**)(s0 + 4)) == 0u) {
+    if (dk_obj2d_is_registered(*(void**)(s0 + 4)) == 0u) {
         return;
     }
     void* obj = *(void**)(s0 + 4);

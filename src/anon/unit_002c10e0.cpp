@@ -222,7 +222,7 @@ void wm_total_info_fadeout(void* self) {
 // ---- 002c14e8 from src/anon/batch_w109.cpp
 namespace n002c14e8 {
 void YI__IMAGE_CACHE__Clear(u8*) asm("YI__IMAGE_CACHE__Clear");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
 s32 func_00139538(u8*) asm("func_00139538");
 void func_0014cbe0(s32*, s32*, s32*, s32*) asm("func_0014cbe0");
@@ -243,7 +243,7 @@ void dk__WM_TOTAL_INFO__update(WmTotalInfo* self) {
     s32 a, b, c, d;
     YI__IMAGE_CACHE__Clear((u8*)self);
     if (self->flag_18) {
-        if (func_00139d78((u8*)&self->obj2d)) func_00139510((u8*)&self->obj2d);
+        if (dk_obj2d_is_registered((u8*)&self->obj2d)) func_00139510((u8*)&self->obj2d);
         (*(VFn2c14e8*)((u8*)self->vt + 20))((u8*)self);
         return;
     }

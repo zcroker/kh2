@@ -133,7 +133,7 @@ extern u8* mumi_top_sel;
 extern s8 D_0035ed69;
 extern u8* D_0035ed64;
 s32 func_002891e8(u8*);
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32);
 void Tz__SubMenu__SetNew(s32, s32);
 
@@ -467,7 +467,7 @@ extern u8* trte_top_sel;
 extern s8 D_0035ed9c;
 extern u8* D_0035ed8c;
 s32 func_002891e8(u8*);
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32);
 void Tz__SubMenu__SetNew(s32, s32);
 void trte_mark_current_seen(void);  // 0x0024b0e8: definition moved into src/anon/unit_00249ef0.cpp
@@ -728,7 +728,7 @@ extern u8* hbte_top_sel;
 extern s8 D_0035edc5;
 extern u8* D_0035edbc;
 s32 func_002891e8(u8*);
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32);
 void Tz__SubMenu__SetNew(s32, s32);
 void hbte_mark_current_seen(void);  // 0x0024c898: definition moved into src/anon/unit_0024ba58.cpp
@@ -842,7 +842,7 @@ void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s8 D_004f3590;
 extern f32 D_004f3598;
 f32 func_0017ce10(f32);
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_0013edd0(u8*, f32);
 void func_0014b1e0(u8*, s32, s32);
 // 00155cb0: moved to src/anon/unit_00153ea0.cpp
@@ -913,7 +913,7 @@ extern u8* lmmu_top_sel;
 extern s8 D_0035ee51;
 extern u8* D_0035ee48;
 s32 func_002891e8(u8*);
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32);
 void Tz__SubMenu__SetNew(s32, s32);
 void lmmu_mark_current_seen(void);  // 0x00250998: definition moved into src/anon/unit_0024fbd0.cpp
@@ -1148,7 +1148,7 @@ u8* submenu_find_entry_by_id(void);
 extern u8* D_0035eea4;
 extern s16 D_0035eea0;
 extern s16* D_0035ee9c;
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 func_0023f100(u8*);
 s32 func_0023f0c0(u8*);
 void Tz__Layout__setNextNum(u8*, s32);
@@ -1394,7 +1394,7 @@ struct E6 { s16 a, b, c; };
 extern s32 D_0035ee2c;
 extern u8* D_0035ee10;
 extern E6 D_00372390[];
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 word_table_372368(s32);  // word_table_372368
 void func_00138c10(u8*, s32);
 void func_0024f1a0(void);  // 0x0024f1a0: definition moved into src/anon/unit_0024e7e8.cpp
@@ -1592,7 +1592,7 @@ s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*);
 s32 gauge_player_get_panel_sq_num(u8*);
 void func_00138c10(u8*, s32);
 void dk__GAUGE_PLAYER__skip(u8*);
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // 001578d8: moved to src/anon/unit_00157688.cpp
 extern u64 dk_map_group_mask;
 extern u8 dk_map_pax_exist;
@@ -1729,7 +1729,7 @@ extern u8 D_00373af8[];
 extern u8 D_00373ae0[];
 u8* Tz__CmCustom__GetFriendInfo(s32 k, s32 id);  // 0x00273180: definition moved into src/anon/unit_00271e08.cpp
 extern u8* jm_diagram_layout;
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00139510(u8*);
 void Tz__JmDic__LeaveDicSeq(void);  // 0x002a0860: definition moved into src/anon/unit_0029f938.cpp
 extern u8* D_0035f5f4;
@@ -1788,7 +1788,7 @@ namespace wcx_retry_r1 {
 extern "C" {
 extern u8* D_0035f5f4;
 typedef void (*VFn)(u8*);
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void jiminy_leave_list_rows(void);
 void jiminy_leave_list_rows2(void);
 struct E436 { u8 d[436]; };

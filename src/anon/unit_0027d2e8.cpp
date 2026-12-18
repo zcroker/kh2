@@ -60,7 +60,7 @@ namespace n0027d3b0 {
 /*TARGET 0027d3b0*/
 u32 cmconfig_is_exist_list(void) asm("_Z22cmconfig_is_exist_listv");
 u32 cmconfig_is_exist_list(void) {
-    u32 v0 = func_00257780();
+    u32 v0 = cmtop_any_obj_exists();
     if (v0 == 0) {
         u32 p = camp_menu_list_sel;
         if (p != 0) {
@@ -79,12 +79,12 @@ u32 cmconfig_is_exist_list(void) {
 // 0027d408 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { // method 0027d408
 // record884_type_index
-extern "C" u32 func_00139d78(...) asm("func_00139d78");
+extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 0027d408*/
 u32 CmTop_isExistListAll() asm("_Z13func_0027d408v");
 u32 CmTop_isExistListAll() {
     u32 r16 = CmTop::GetTopBase();
-    u32 r2 = func_00139d78(r16);
+    u32 r2 = dk_obj2d_is_registered(r16);
     u32 r4 = 0u;
     if (r2 != 0u) {
         u32 r15 = ((DkSprite*)(r16))->anim;
@@ -98,13 +98,13 @@ u32 CmTop_isExistListAll() {
 // 0027d450 (was src/anon/batch_w1583_g.cpp)
 namespace n0027d450 {
 s32 func_00257770(void) asm("func_00257770");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 void func_0028da70(s32, s32) asm("func_0028da70");
 /*TARGET 0027d450*/
 void cmconfig_set_list_seq_234(void) asm("cmconfig_set_list_seq_234");
 void cmconfig_set_list_seq_234(void) {
     s32 p = func_00257770();
-    func_00139d78(p);
+    dk_obj2d_is_registered(p);
     func_0028da70(p, 0xEA);
 }
 }  // namespace n0027d450
@@ -193,7 +193,7 @@ extern E1e21ef0* D_01e21ef0 asm("D_01e21ef0");
 u8* func_00257770(void) asm("func_00257770");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_0028acc8(u32) asm("func_0028acc8");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
 s32 func_002891e8(u32) asm("func_002891e8");
 s32 func_0028b038(u32) asm("func_0028b038");
@@ -221,7 +221,7 @@ void Tz__CmConfig__UpdateActive(void)
         s32 a = func_002891e8(camp_menu_list_sel);
         s32 b = func_0028b038(camp_menu_list_sel);
         D_01e21ef0 = cmconfig_get_option_table(a + b);
-        if (!func_00139d78(w)) {
+        if (!dk_obj2d_is_registered(w)) {
             func_0028d8c0(w, D_0035f3d4 + 1, D_0035ef68, D_0035ef64, camp_menu_lay, D_01e21ef0->h4, -1, 0);
             func_0028dcc0(w, func_0027d488(a, b));
             return;
@@ -236,13 +236,13 @@ void Tz__CmConfig__UpdateActive(void)
             dk__Obj2D__DoubleSuicideOn(w);
             if (((DkSprite*)(w))->parent_seq) dk_sprite_set_parent(w, 0);
         }
-        if (!func_00139d78(cm_top_light_cur)) return;
+        if (!dk_obj2d_is_registered(cm_top_light_cur)) return;
         s32 v = ((DkSprite*)(cm_top_light_cur))->parent;
         if (v == ((DkSprite*)(func_002891d0(camp_menu_list_sel)))->parent) return;
         Tz__LightCur__setParent(cm_top_light_cur, ((DkSprite*)(func_002891d0(camp_menu_list_sel)))->parent);  // record_set_value_refresh
     } else {
         u8* w = base + 816;
-        if (func_00139d78(w)) func_00139510(w);
+        if (dk_obj2d_is_registered(w)) func_00139510(w);
     }
 }
 }  // namespace n0027d5d8

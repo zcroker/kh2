@@ -151,8 +151,8 @@ VEC* YS__VACUUM__sum_movement(VEC* out, u8* b) {
 
 void vacuum_area_init_nop(void*) {}
 
-void u_call0_001d3b68(void) asm("_Z16u_call0_001d3b68v");
-void u_call0_001d3b68(void) {
+void ATTRACT_delete_all(void) asm("_Z18ATTRACT_delete_allv");
+void ATTRACT_delete_all(void) {
     ATTRACT* n = D_01d5ba20.head;
     while (n != 0) {
         ATTRACT* next = n->next;

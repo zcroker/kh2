@@ -22,7 +22,7 @@
 namespace n002a1d38 {
 void dk__Sprite__create(void*, s32, s32, void*, s32, s32) asm("dk__Sprite__create");
 void func_00139620(void*) asm("func_00139620");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void YI__IMAGE__Init(void*, s32) asm("YI__IMAGE__Init");
 s32 func_0023c4b8(s32, s32) asm("func_0023c4b8");
 s32 func_0023f1b0(s32) asm("func_0023f1b0");
@@ -45,7 +45,7 @@ void Tz__JmDiagram__UpdateGra(void) asm("Tz__JmDiagram__UpdateGra");
 void Tz__JmDiagram__UpdateGra(void) {
     u8* w = func_002766d0();
     if (D_0035f5e0 == 0) return;
-    if (func_00139d78(w + 0x4398)) return;
+    if (dk_obj2d_is_registered(w + 0x4398)) return;
     s32 k = D_0035f3d4 + 3;
     s32 m = func_0023c4b8(func_0023f1b0(jiminy_layout), 0);
     s32 idx = jm_diagram_work->kind == 0x10;

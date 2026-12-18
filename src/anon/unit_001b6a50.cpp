@@ -140,14 +140,14 @@ u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001b6c60 {
 // 0x0019bf50: definition moved into src/anon/unit_0019ba60.cpp
 
-void func_001b0330(u32) asm("func_001b0330");
+void YS__VOICE__stop(u32) asm("YS__VOICE__stop");
 void* func_001050d8(u32) asm("func_001050d8");
 void func_001b6298(void*, u8*, u32, u32) asm("func_001b6298");
 extern u8 D_0032f054 asm("D_0032f054");
 /*TARGET 001b6c60*/
 void YS__CHANGEFORM__Dead(u8* p) asm("YS__CHANGEFORM__Dead");
 void YS__CHANGEFORM__Dead(u8* p) {
-    func_001b0330((u32)YS_PARTY(p)->voice);
+    YS__VOICE__stop((u32)YS_PARTY(p)->voice);
     D_0032f054 = 0;
     func_001b6298(func_001050d8(32), p, 0, 0);
 }

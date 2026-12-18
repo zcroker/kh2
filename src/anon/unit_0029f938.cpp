@@ -462,11 +462,11 @@ s32 obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 func_002943e8(s32) asm("func_002943e8");
 void Tz__JmNewInfo__SetAnsemFlg(s32) asm("Tz__JmNewInfo__SetAnsemFlg");
 s32 func_002891e8(s32) asm("func_002891e8");
-s32 func_00139d78(Ent *) asm("func_00139d78");
+s32 dk_obj2d_is_registered(Ent *) asm("dk_obj2d_is_registered");
 void func_00138c10(Ent *, s32) asm("func_00138c10");
 /*TARGET 002a03d0*/
 void Tz__JmAnsem__UpdateNewMark(void) asm("Tz__JmAnsem__UpdateNewMark");
-// idx is one variable for the list index and for the func_00139d78 result.
+// idx is one variable for the list index and for the dk_obj2d_is_registered result.
 // Its last use overlaps p (s0), so idx gets s1 and the jm_ansem_work %hi gets s0.
 void Tz__JmAnsem__UpdateNewMark(void)
 {
@@ -484,7 +484,7 @@ void Tz__JmAnsem__UpdateNewMark(void)
   s32 m = 408;
   m = func_002891e8(jiminy_list_sel) * m;
   Ent *p = (Ent*)((u8*)b + m + 0xa998);
-  idx = func_00139d78(p);
+  idx = dk_obj2d_is_registered(p);
   if (idx) func_00138c10(p, 93);
 }
 }  // namespace n002a03d0
@@ -618,7 +618,7 @@ void Tz__JmDiagram__Exit(void) {
 // 002a0780 (was src/tozawa/jm_diagram.cpp)
 namespace Tz { // method 002a0780
 extern u32 jm_diagram_layout asm("jm_diagram_layout");
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00139510(u32) asm("func_00139510");
 u32 func_00287bc0() asm("func_00287bc0");
 /*TARGET 002a0780*/
@@ -627,7 +627,7 @@ void JmDiagram_FadeOutAll(void) {
     u32 v0 = func_00287bc0();
     if (v0 == 6 || v0 == 12 || v0 == 40) {
         u32* s0 = &jm_diagram_layout;
-        if (func_00139d78(*s0 + 816) != 0) {
+        if (dk_obj2d_is_registered(*s0 + 816) != 0) {
             func_00139510(*s0 + 816);
         }
     }
@@ -657,17 +657,17 @@ void Tz__JmDiagram__LeaveAll(u32 a0) {
 namespace n002a0860 {
 // 0x00273180: definition moved into src/anon/unit_00271e08.cpp
 extern u8* jm_diagram_layout asm("jm_diagram_layout");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00139510(u8*) asm("func_00139510");
 /*TARGET 002a0860*/
 void Tz__JmDic__LeaveDicSeq(void) asm("Tz__JmDic__LeaveDicSeq");
 void Tz__JmDic__LeaveDicSeq(void)
 {
     if (!jm_diagram_layout) return;
-    if (u_call4_00139d78(jm_diagram_layout)) func_00139510(jm_diagram_layout);
-    if (u_call4_00139d78(jm_diagram_layout + 408)) func_00139510(jm_diagram_layout + 408);
-    if (u_call4_00139d78(jm_diagram_layout + 816)) func_00139510(jm_diagram_layout + 816);
-    if (u_call4_00139d78(jm_diagram_layout + 1224)) func_00139510(jm_diagram_layout + 1224);
+    if (dk_obj2d_is_registered(jm_diagram_layout)) func_00139510(jm_diagram_layout);
+    if (dk_obj2d_is_registered(jm_diagram_layout + 408)) func_00139510(jm_diagram_layout + 408);
+    if (dk_obj2d_is_registered(jm_diagram_layout + 816)) func_00139510(jm_diagram_layout + 816);
+    if (dk_obj2d_is_registered(jm_diagram_layout + 1224)) func_00139510(jm_diagram_layout + 1224);
 }
 }  // namespace n002a0860
 

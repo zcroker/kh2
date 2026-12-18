@@ -258,7 +258,7 @@ u8* kn__TEXAnmWork__getChunkData(u32 a0, u32 a1);
 
 s32 kn__TEXAnmWork__getSequenceNo(u32 a0, u32 a1, u32 a2);
 
-u32 func_001336f8(u32 a0);
+u32 vif1_packet_buffer_get_current(u32 a0);
 
 void forward_sub24_to_1338e8(u32 a0, u32 a1, u32 a2, u32 a3);
 
@@ -428,7 +428,7 @@ void func_0014b208(u32 a0, u32 a1, u32 a2);
 
 void func_0013ede0(u32 a0, u32 a1, u32 a2) asm("_ZN2dk7Ft4Base11setCenterXYEii");
 
-u32 func_00139d78(...);
+u32 dk_obj2d_is_registered(...);
 
 u32 func_001395a8(...);
 
@@ -3504,7 +3504,7 @@ extern u32 cm_ability_work;
 
 u32 Tz__CmAbility__GetTopSelMessage();
 
-u32 func_00257780(void);
+u32 cmtop_any_obj_exists(void);
 
 extern s8* cm_config_work;
 

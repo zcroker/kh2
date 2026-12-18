@@ -6,7 +6,7 @@ struct Own68 { u32 pad; Cur68 c[25]; u8 pad2[120]; u32 x2b10; u32 x2b14; u32 x2b
 s32 func_00291370(Own68*, s32);
 s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);
-s32 func_00139d78(Cur68*);
+s32 dk_obj2d_is_registered(Cur68*);
 void func_0028d980(Cur68*, s32, u32, u32, u32, s32, s32, s32, s32);
 void func_00139620(Cur68*);
 void func_001395f8(Cur68*);
@@ -20,7 +20,7 @@ void Tz__ItemStat__CreateSeq(Own68* o, Cur68* parent) {
     s32 i;
     for (i = 0; i < 5; i++) {
         Cur68* c = &o->c[i];
-        if (!func_00139d78(c)) {
+        if (!dk_obj2d_is_registered(c)) {
             func_0028d980(c, id, o->x2b14, o->x2b18, o->x2b10, seq, -1, -1, 0);
             func_00139620(c);
             func_001395f8(c);
@@ -28,7 +28,7 @@ void Tz__ItemStat__CreateSeq(Own68* o, Cur68* parent) {
         }
         func_0028dcc0(c, parent);
         c = &o->c[i + 5];
-        if (!func_00139d78(c)) {
+        if (!dk_obj2d_is_registered(c)) {
             func_0028d980(c, id, o->x2b14, o->x2b18, o->x2b10, seq, -1, -1, 0);
             func_00139620(c);
             func_001395f8(c);
@@ -39,7 +39,7 @@ void Tz__ItemStat__CreateSeq(Own68* o, Cur68* parent) {
     id++;
     for (i = 0; i < 15; i++) {
         Cur68* c = &o->c[i + 10];
-        if (!func_00139d78(c)) {
+        if (!dk_obj2d_is_registered(c)) {
             func_0028d980(c, id, o->x2b14, o->x2b18, o->x2b10, seq, -1, -1, 0);
             func_00139620(c);
             func_001395f8(c);

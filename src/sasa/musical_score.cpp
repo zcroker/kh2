@@ -24,7 +24,7 @@ s32 func_0022b720(void);
 void dk__Sprite__create(void*, s32, s32, s32, s32, s32);
 void dk__Obj2D__DoubleSuicideOn(void*);
 void dk_sprite_set_parent(void*, s32);
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 void func_00138c10(void*, s32);
 void func_00139660(void*);
 void func_00139688(void*);
@@ -123,7 +123,7 @@ void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
             s32 j = 0;
             i = n - 1;
             do {
-                if (func_00139d78(o) == 0) {
+                if (dk_obj2d_is_registered(o) == 0) {
                     dk__Sprite__create(o, 0xaf0, a, b, D_0035e118[j], 11);
                     o->val = D_0035e130[j];
                 } else if (o->id == D_0035e148[j]) {

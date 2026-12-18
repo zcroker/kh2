@@ -409,7 +409,7 @@ u32 jmdic_info3_entry(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 namespace n0029daa0 {
 extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_0028afa8(u32) asm("func_0028afa8");
 void func_00139570(u8*) asm("func_00139570");
@@ -418,8 +418,8 @@ void func_00139580(u8*) asm("func_00139580");
 void Tz__JmDic__ChkScrollMark(void) asm("Tz__JmDic__ChkScrollMark");
 void Tz__JmDic__ChkScrollMark(void)
 {
-    if (!func_00139d78(jm_dic_chara_info + 6104)) return;
-    if (!func_00139d78(jm_dic_chara_info + 6512)) return;
+    if (!dk_obj2d_is_registered(jm_dic_chara_info + 6104)) return;
+    if (!dk_obj2d_is_registered(jm_dic_chara_info + 6512)) return;
     s32 cur = func_0028b040(jiminy_list_sel);
     s32 n = func_0028afa8(jiminy_list_sel);
     if (n < 2) {
@@ -588,7 +588,7 @@ extern s16* jm_dic_work asm("jm_dic_work");
 void dk__Sprite__create(u8*, s32, s32, u8*, s32, s32) asm("dk__Sprite__create");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void func_00139620(u8*) asm("func_00139620");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void YI__IMAGE__Init(u8*, s32) asm("YI__IMAGE__Init");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
@@ -610,7 +610,7 @@ void Tz__JmDic__UpdateGra(void) {
     u8* obj = w + 0x4398;
     s32 kind = jmdic_info3_entry(jm_dic_work[func_00276638(0xF) + 4])[1];
     if (Tz__UnitLoad__isLoad(kind) == 0) return;
-    if (func_00139d78(obj) != 0) return;
+    if (dk_obj2d_is_registered(obj) != 0) return;
     u8* s3 = w + 0x18;
     s32 s1 = D_0035f3d4 + 2;
     s32 s2 = func_0023c4b8(func_0023f1b0(jiminy_layout), 0);
@@ -647,7 +647,7 @@ void jmdic_seq_fade_out(void) {
 // 0029dfc0 (was src/tozawa/jm_dic.cpp)
 namespace Tz { // method 0029dfc0
 u32 func_002766d0() asm("func_002766d0");
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_0028d8c0(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0028d8c0");
 void func_0028dcc0(u32, u32) asm("func_0028dcc0");
 extern u32 D_0035f14c asm("D_0035f14c");
@@ -658,7 +658,7 @@ void JmDic::SetupCharaInfo() {
     u32 s1 = func_002766d0();
     u32 s0 = s1 + 0x4860;
 
-    if (func_00139d78(s0) != 0) {
+    if (dk_obj2d_is_registered(s0) != 0) {
         return;
     }
 
@@ -681,12 +681,12 @@ void jmdic_fade_out_base_win() { func_0028dac8(func_002766d0() + 18528, 6); }
 // 0029e078 (gap: menu object update)
 namespace g0029e078 {
 u8* func_002766d0(void) asm("func_002766d0");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0029e078(void) asm("func_0029e078");
 void func_0029e078(void) {
     u8* b = func_002766d0();
     u8* o = b + 0x4860;
-    if (func_00139d78(o)) {
+    if (dk_obj2d_is_registered(o)) {
         void** vt = *(void***)&((TzJmMenu*)b)->list_b[3];
         ((void (*)(u8*))vt[5])(o);
     }
@@ -696,7 +696,7 @@ void func_0029e078(void) {
 // 0029e0d0 (was src/anon/batch_w4.cpp)
 namespace n0029e0d0 {
 void* func_002766d0(void) asm("func_002766d0");
-u8 func_00139d78(void*) asm("func_00139d78");
+u8 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 /*TARGET 0029e0d0*/
 // 0x00265c50: definition moved into src/anon/unit_00265580.cpp
 
@@ -704,20 +704,20 @@ u32 jmdic_is_exist_base_win(void) asm("jmdic_is_exist_base_win");
 // 0x00265c50: definition moved into src/anon/unit_00265580.cpp
 
 u32 jmdic_is_exist_base_win(void) {
-    return func_00139d78((u8*)func_002766d0() + 18528);
+    return dk_obj2d_is_registered((u8*)func_002766d0() + 18528);
 }
 }  // namespace n0029e0d0
 
 // 0029e0f8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0029e0f8 {
 u32 func_002766d0(...) asm("func_002766d0");
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 0029e0f8*/
 u32 jmdic_is_base_win_loop() asm("_Z22jmdic_is_base_win_loopv");
 u32 jmdic_is_base_win_loop() {
     u32 s1 = 0;
     u32 s0 = func_002766d0() + 18528;
-    if (func_00139d78((void*)s0) != 0) {
+    if (dk_obj2d_is_registered((void*)s0) != 0) {
         s1 = ((u32)((DkSprite*)s0)->anim == 5);
     }
     return s1;
@@ -739,7 +739,7 @@ void jmdic_set_base_win_loop(void) {
 
 // 0029e170 (was src/anon/batch_w90.cpp)
 namespace n0029e170 {
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 00291288: moved to src/anon/unit_00290f78.cpp
 
 // 0029e170
@@ -760,7 +760,7 @@ void Tz__JmDic__CreateCharaBase(s32 a0)
     s32 n = a0 + 1;
     u8* o = w + n * 408 + 17304;
     u8* h = D_0035f3d4 + 4;
-    if (!func_00139d78(o)) {
+    if (!dk_obj2d_is_registered(o)) {
         func_0028d8c0(o, h, D_0035f14c, D_0035f148, jiminy_layout, 7, 8, 0);
         func_0028dcc0(o, w);
     }
@@ -798,7 +798,7 @@ void jmdic_row_obj_call_slot20(u32 a0) {
     u32 s0 = v0 + a0 * 408u;
     u32 s1 = s0 + 17304u;
 
-    if (func_00139d78(s1) == 0) {
+    if (dk_obj2d_is_registered(s1) == 0) {
         return;
     }
 
@@ -812,7 +812,7 @@ namespace n0029e2f8 {
 // 0x00293f78: definition moved into src/anon/unit_00292e60.cpp
 
 u8* func_002766d0(void) asm("func_002766d0");
-u8 func_00139d78_u8(void*) asm("func_00139d78");
+u8 func_00139d78_u8(void*) asm("dk_obj2d_is_registered");
 /*TARGET 0029e2f8*/
 u8 jmdic_is_exist_row_obj(s32 i) asm("jmdic_is_exist_row_obj");
 u8 jmdic_is_exist_row_obj(s32 i) {
@@ -831,7 +831,7 @@ u32 jmdic_row_obj_is_state8(u32 a0) {
     u32 v0 = func_002766d0();
     u32 s0 = v0 + a0 * 408u + 17304u;
 
-    if (func_00139d78(s0) != 0) {
+    if (dk_obj2d_is_registered(s0) != 0) {
         s1 = (*(u32*)(s0 + 388u) == 8u);
     }
 
@@ -882,7 +882,7 @@ namespace n0029e430 {
 /* 0029e430 (matches only with -g) */
 s32 Tz_LoadDataIsFlushing(void) asm("_ZN2Tz18LoadDataIsFlushingEv");
 void* Tz_MenuBase_GetMenuObj(void) asm("_ZN2Tz8MenuBase10GetMenuObjEv");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void Tz__MenuObj__DestroyObj(void*) asm("Tz__MenuObj__DestroyObj");
 void Tz_JMData_Clear(s32) asm("_ZN2Tz6JMData5ClearEi");
 void Tz_JMData_Destroy(s32) asm("_ZN2Tz6JMData7DestroyEi");
@@ -894,8 +894,8 @@ void Tz__JmDic__CrearCharaObj(void) asm("Tz__JmDic__CrearCharaObj");
 void Tz__JmDic__CrearCharaObj(void) {
     Tz_LoadDataIsFlushing();
     void* o = Tz_MenuBase_GetMenuObj();
-    if (u_call4_00139d78(o)) Tz__MenuObj__DestroyObj(o);
-    if (u_call4_00139d78(D_0035f5bc)) Tz__MenuObj__DestroyObj(D_0035f5bc);
+    if (dk_obj2d_is_registered(o)) Tz__MenuObj__DestroyObj(o);
+    if (dk_obj2d_is_registered(D_0035f5bc)) Tz__MenuObj__DestroyObj(D_0035f5bc);
     D_0035f5b6 = -1;
     if (D_0035f228 == 1) Tz_JMData_Destroy(5103);
     else Tz_JMData_Clear(5103);
@@ -910,7 +910,7 @@ struct W1610Mdl { W1610MdlVt* vt; };
 struct W1610Fx { u8 pad[12]; u16 id; u16 sub; u16 fl; s16 x0; s16 y0; s16 z0; s16 x1; s16 y1; f32 s0; f32 s1; };
 union W1610Fl { u16 w; struct { u16 v : 10; u16 pad : 2; u16 on : 1; u16 hi : 1; u16 r : 2; } b; };
 struct W1610Tb { u8 pad[8]; s16 idx[1]; };
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 00291de0: moved to src/anon/unit_00290f78.cpp
 extern W1610Tb* jm_dic_work asm("jm_dic_work");
 extern s16 D_0035f5b6 asm("D_0035f5b6");
@@ -951,10 +951,10 @@ void Tz__JmDic__CreateCharaObj(s32 n) {
     W1610Mdl* m;
     if (n == 0) {
         m = func_00287dc0();
-        if (!func_00139d78(m)) func_0023d808(m, 30051);
+        if (!dk_obj2d_is_registered(m)) func_0023d808(m, 30051);
     } else {
         m = D_0035f5bc;
-        if (!func_00139d78(m)) func_0023d808(m, 30056);
+        if (!dk_obj2d_is_registered(m)) func_0023d808(m, 30056);
     }
     f32 y = -100.0f;
     f32 z;
@@ -1140,7 +1140,7 @@ s32 func_00276638(s32) asm("func_00276638");
 s32 test_bit_global_array(u8*) asm("test_bit_global_array");
 void Tz__JmNewInfo__SetCharaFlg(s32) asm("Tz__JmNewInfo__SetCharaFlg");
 s32 func_002891e8(s32) asm("func_002891e8");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 struct S5ac { u8 pad[5]; s8 b5; u8 pad2[2]; s16 ids[1]; };
 extern S5ac* jm_dic_work asm("jm_dic_work");
@@ -1173,7 +1173,7 @@ void Tz__JmDic__UpdateNewMark(void) {
     case 15: case 18: case 21: {
         idx = func_002891e8(jiminy_list_sel);
         u8* o = base + idx * 0x198 + 0xa998;
-        if (func_00139d78(o) != 0) func_00138c10(o, 93);
+        if (dk_obj2d_is_registered(o) != 0) func_00138c10(o, 93);
         break;
     }
     }

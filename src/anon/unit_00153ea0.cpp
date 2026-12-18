@@ -132,7 +132,7 @@ void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 void func_0031ac78(u8*, s32) asm("func_0031ac78");
 void dk__Sprite__initWork(u8* p) asm("dk__Sprite__initWork");
 
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");f32 func_0017ce10(f32) asm("func_0017ce10");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");f32 func_0017ce10(f32) asm("func_0017ce10");
 void YI__SEQUENCE__SetScaleY(u8*, f32) asm("YI__SEQUENCE__SetScaleY");
 void YI__SEQUENCE__SetScaleY(u8*, f32) asm("YI__SEQUENCE__SetScaleY");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
@@ -765,7 +765,7 @@ void func_0013edd0(u8*, f32) asm("func_0013edd0");
 void func_0014b1e0(u8*, s16, s16) asm("func_0014b1e0");
 void func_0014b208(u8*, u16, u16) asm("func_0014b208");
 
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");extern f32 D_0034a838 asm("D_0034a838");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");extern f32 D_0034a838 asm("D_0034a838");
 
 }
 
@@ -779,9 +779,9 @@ void gauge_friend_set_hp_ring(u8* p, s32 i, f32 t) {
 
     f32 s = t * 3.1415925f + -1.5707963f;
     s = func_0017ce10(s);
-    u_call4_00139d78(p + i*592 + 2576);
+    dk_obj2d_is_registered(p + i*592 + 2576);
     func_0013edd0(p + i*592 + 2608, s);
-    u_call4_00139d78(p + i*592 + 2576);
+    dk_obj2d_is_registered(p + i*592 + 2576);
     func_0014b1e0(p + i*592 + 2896, x, y);
     func_0014b208(p + i*592 + 2896, w, h);
 }
@@ -791,7 +791,7 @@ void gauge_friend_set_hp_ring(u8* p, s32 i, f32 t) {
 namespace src18 {
 
 
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");f32 func_0017ce10(f32) asm("func_0017ce10");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");f32 func_0017ce10(f32) asm("func_0017ce10");
 void func_0013edd0(u8*, f32) asm("func_0013edd0");
 void func_0014b1e0(u8*, s16, s16) asm("func_0014b1e0");
 void func_0014b208(u8*, u16, u16) asm("func_0014b208");
@@ -808,9 +808,9 @@ void gauge_friend_set_mp_ring(u8* p, f32 t) {
     else { w = 1; h = 1; x = -64; y = 0; }
     f32 s = (1.0f - t) * 3.1415925f;
     s = func_0017ce10(s);
-    u_call4_00139d78(p + 4944);
+    dk_obj2d_is_registered(p + 4944);
     func_0013edd0(p + 4976, s);
-    u_call4_00139d78(p + 4944);
+    dk_obj2d_is_registered(p + 4944);
     func_0014b1e0(p + 5264, x, y);
     func_0014b208(p + 5264, w, h);
 }
@@ -881,7 +881,7 @@ void dk__GAUGE_ONE__create(W1632Sprite2*, u32, u32, u32, u32, u32, u32) asm("dk_
 void dk__CIRCLE_MASK__create(W1632Gauge*, u32, u32, u32) asm("dk__CIRCLE_MASK__create");
 void func_001581f8(W1632Party*) asm("func_001581f8");
 void dk__FACE__create(W1632Sprite2*, u32, s32, s32, s32, u32) asm("dk__FACE__create");
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0014b208(W1632Rect*, u32, u32) asm("func_0014b208");
 void func_0014b200(W1632Rect*, u32) asm("func_0014b200");
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
@@ -959,7 +959,7 @@ void func_00156408(W1632Panel*) asm("func_00156408");
 void dk__GAUGE_ONE__create(W1632Sprite2*, u32, u32, u32, u32, u32, u32) asm("dk__GAUGE_ONE__create");
 void func_0013dfb8(W1632Bar*, u32, u32) asm("func_0013dfb8");
 void dk__Sprite__create(W1632Sprite*, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
-u32 func_00139d78(void*) asm("func_00139d78");
+u32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0014b200(W1632Rect*, u32) asm("func_0014b200");
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(void*, u32) asm("dk_sprite_set_parent");
@@ -1026,23 +1026,23 @@ void dk__GAUGE_FRIEND__create(W1632Party* self, u32 a1, u32 a2) {
         s32 c = self->f24;
         dk__FACE__create(&self->head, 7000, self->f48 + 1, self->f52, c, grp);
     }
-    func_00139d78(&self->g[0]);
+    dk_obj2d_is_registered(&self->g[0]);
     func_0014b208(&self->g[0].r1, 64, 64);
-    func_00139d78(&self->g[3]);
+    dk_obj2d_is_registered(&self->g[3]);
     func_0014b208(&self->g[3].r1, 64, 64);
-    func_00139d78(&self->g[0]);
+    dk_obj2d_is_registered(&self->g[0]);
     func_0014b200(&self->g[0].r1, 0);
     func_0014b200(&self->g[0].r2, 0);
-    func_00139d78(&self->g[3]);
+    dk_obj2d_is_registered(&self->g[3]);
     func_0014b200(&self->g[3].r1, 0);
     func_0014b200(&self->g[3].r2, 0);
-    func_00139d78(&self->g[1]);
+    dk_obj2d_is_registered(&self->g[1]);
     func_0014b200(&self->g[1].r1, 200);
     func_0014b200(&self->g[1].r2, 200);
-    func_00139d78(&self->g[2]);
+    dk_obj2d_is_registered(&self->g[2]);
     func_0014b200(&self->g[2].r1, 2000);
     func_0014b200(&self->g[2].r2, 2000);
-    func_00139d78(&self->g[4]);
+    dk_obj2d_is_registered(&self->g[4]);
     func_0014b200(&self->g[4].r1, 20000);
     func_0014b200(&self->g[4].r2, 20000);
     for (i = 0; i < 4; i++) {
@@ -1052,7 +1052,7 @@ void dk__GAUGE_FRIEND__create(W1632Party* self, u32 a1, u32 a2) {
     }
     for (j = 0; j < 5; j++) {
         g = &self->g[j];
-        func_00139d78(g);
+        dk_obj2d_is_registered(g);
         g->owner = root;
     }
     W1632_setParent2b(&self->head, root);
@@ -1374,7 +1374,7 @@ s32 gauge_player_calc_bar_params(s32 a0, f32* a1, f32* a2, f32* a3) {
 namespace src29 {
 void func_00139598(u32) asm("func_00139598");
 s32 gauge_player_calc_ring_params(u32, s32*, s32*, s32*, s32*, f32*) asm("gauge_player_calc_ring_params");
-s32 func_00139d78(u8*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_0013edd0(u32, f32) asm("func_0013edd0");
 void func_0014b1e0(u32, s16, s16) asm("func_0014b1e0");
 void func_0014b208(u32, u32, u32) asm("func_0014b208");
@@ -1396,13 +1396,13 @@ void dk__GAUGE_PLAYER__createCircle(u32 self, u32 a1, s32 idx) {  // entry592_pr
     if (gauge_player_calc_ring_params(a1, &x, &y, &w, &h, &f) == 0) {
         f32 scale = f;
         s32 sx, sy, sw, sh;
-        func_00139d78((u8*)obj);
+        dk_obj2d_is_registered((u8*)obj);
         func_0013edd0(e + 13264, scale);
         sx = x;
         sy = y;
         sw = w;
         sh = h;
-        func_00139d78((u8*)obj);
+        dk_obj2d_is_registered((u8*)obj);
         func_0014b1e0(s7, sx, sy);
         func_0014b208(s7, (u16)sw, (u16)sh);
         func_001395a8(obj);
@@ -1457,7 +1457,7 @@ extern s8 D_004f3590 asm("D_004f3590");
 extern f32 D_004f3598 asm("D_004f3598");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");void func_0013edd0(u8*, f32) asm("func_0013edd0");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");void func_0013edd0(u8*, f32) asm("func_0013edd0");
 void func_0014b1e0(u8*, s32, s32) asm("func_0014b1e0");
 
 }
@@ -1478,9 +1478,9 @@ void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a)
     if (a == 100) x = 200.0f * D_004f3598;
     else x = (f32)a * D_004f3598;
     x = func_0017ce10(x);
-    u_call4_00139d78(p + 12896);
+    dk_obj2d_is_registered(p + 12896);
     func_0013edd0(p + 12928, x);
-    u_call4_00139d78(p + 12896);
+    dk_obj2d_is_registered(p + 12896);
     func_0014b1e0(p + 12928, 50, 100);
 }
 }
@@ -1492,9 +1492,9 @@ void dk__GAUGE_PLAYER__createDriveTimeCircle(u8* p, s32 a, s32 b)
 {
     f32 x = (f32)a * (23.0f / (f32)b * 0.01745329238474369f);
     x = func_0017ce10(x);
-    u_call4_00139d78(p + 12896);
+    dk_obj2d_is_registered(p + 12896);
     func_0013edd0(p + 12928, x);
-    u_call4_00139d78(p + 12896);
+    dk_obj2d_is_registered(p + 12896);
     func_0014b1e0(p + 12928, 50, 100);
 }
 }
@@ -1770,7 +1770,7 @@ void dk__GAUGE_PLAYER__createDrive(W1632Panel* self, u32 tex, u32 img, u32 grp) 
     dk__GAUGE_ONE__create(&self->spr[1], 7000, tex, img, gauge_player_get_panel_sq_num(self), 5000, grp);
     dk__GAUGE_ONE__create(&self->spr[2], 7000, tex, img, dk__GAUGE_PLAYER__getDriveCounter(self), 0, grp);
     dk__Sprite__create(&self->icon, 7010, tex, img, 20, grp);
-    func_00139d78(bar);
+    dk_obj2d_is_registered(bar);
     func_0014b200(&bar->r, 6000);
     for (i = 0; i < 3; i++) {
         W1632_link2(&self->spr[i], &self->frame);
@@ -1779,7 +1779,7 @@ void dk__GAUGE_PLAYER__createDrive(W1632Panel* self, u32 tex, u32 img, u32 grp) 
     }
     W1632_link2(&self->spr[1], head);
     W1632_link2(&self->spr[2], head);
-    func_00139d78(bar);
+    dk_obj2d_is_registered(bar);
     bar->owner = head;
     W1632_link(&self->icon, head);
     func_00139598(&self->icon);
@@ -1938,7 +1938,7 @@ struct W1633Hud {
 };
 void dk__CIRCLE_MASK__create(W1633Gauge*, u32, u32, u32) asm("dk__CIRCLE_MASK__create");
 void dk__GAUGE_ONE__create(W1633Sprite*, u32, u32, u32, u32, u32, u32) asm("dk__GAUGE_ONE__create");
-void func_00139d78(void*) asm("func_00139d78");
+void dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0014b200(void*, u32) asm("func_0014b200");
 void func_00139598(void*) asm("func_00139598");
 
@@ -1958,13 +1958,13 @@ void dk__GAUGE_PLAYER__createHP(W1633Hud* self, u32 a1, u32 a2, u32 a3) {
     dk__GAUGE_ONE__create(&self->spr[5], 7000, a1, a2, 127, 0, a3);
     dk__GAUGE_ONE__create(&self->spr[6], 7000, a1, a2, 129, 0, a3);
     dk__GAUGE_ONE__create(&self->spr[7], 7000, a1, a2, 123, 0, a3);
-    func_00139d78(&self->gauge[1]);
+    dk_obj2d_is_registered(&self->gauge[1]);
     func_0014b200(self->gauge[1].barA, 200);
     func_0014b200(self->gauge[1].barB, 200);
-    func_00139d78(&self->gauge[2]);
+    dk_obj2d_is_registered(&self->gauge[2]);
     func_0014b200(self->gauge[2].barA, 600);
     func_0014b200(self->gauge[2].barB, 600);
-    func_00139d78(&self->gauge[3]);
+    dk_obj2d_is_registered(&self->gauge[3]);
     func_0014b200(self->gauge[3].barA, 2000);
     func_0014b200(self->gauge[3].barB, 2000);
     if (self->owner != 0 && (self->owner->sub->flags & 2)) {
@@ -2086,7 +2086,7 @@ u32 func_0013d7e0(void) asm("func_0013d7e0");
 u32 func_00158290(W1633Hud *) asm("func_00158290");
 unsigned char dk__GAUGE_ONE__create(W1633Sprite *, u32, u32, u32, u32, u32, u32) asm("dk__GAUGE_ONE__create");
 void dk__CIRCLE_MASK__create(W1633Gauge *, u32, u32, u32) asm("dk__CIRCLE_MASK__create");
-void func_00139d78(void *) asm("func_00139d78");
+void dk_obj2d_is_registered(void *) asm("dk_obj2d_is_registered");
 void func_0014b200(void *, u32) asm("func_0014b200");
 void func_001581f8(W1633Hud *) asm("func_001581f8");
 void dk__GAUGE_PLAYER__createHP(W1633Hud *, u32, u32, u32) asm("dk__GAUGE_PLAYER__createHP");
@@ -2144,7 +2144,7 @@ void dk__GAUGE_PLAYER__create(W1633Hud *self, W1633Owner *owner)
   self->b3cfb = 0;
   dk__GAUGE_ONE__create(top, 7000, a, b, 136, 0, c);
   dk__CIRCLE_MASK__create(&self->gauge[0], 7000, 0, c);
-  func_00139d78(&self->gauge[0]);
+  dk_obj2d_is_registered(&self->gauge[0]);
   func_0014b200(self->gauge[0].barA, 0);
   func_0014b200(self->gauge[0].barB, 0);
   func_001581f8(self);
@@ -2161,7 +2161,7 @@ void dk__GAUGE_PLAYER__create(W1633Hud *self, W1633Owner *owner)
   for (j = 0; j < 4; j++)
   {
     g = &self->gauge[j];
-    func_00139d78(g);
+    dk_obj2d_is_registered(g);
     g->parent = top;
   }
 

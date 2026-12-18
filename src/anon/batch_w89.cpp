@@ -177,9 +177,9 @@ static inline CEnt* FindC(u32 id) {
         if (p->id == id) return p;
     return 0;
 }
-void u_call4_001c2eb8(u32, u32, u32, u32) asm("_Z16u_call4_001c2eb8jjjj");
+void YS__PLAYERPARAM__apply_all(u32, u32, u32, u32) asm("_Z26YS__PLAYERPARAM__apply_alljjjj");
 // Runs YS__PLAYERPARAM__apply on every consecutive table entry with the given id.
-void u_call4_001c2eb8(u32 id, u32, u32, u32);  // 0x001c2eb8: definition moved into src/anon/unit_001c2b58.cpp
+void YS__PLAYERPARAM__apply_all(u32 id, u32, u32, u32);  // 0x001c2eb8: definition moved into src/anon/unit_001c2b58.cpp
 }
 }
 
@@ -222,7 +222,7 @@ extern VObj* D_0035ed2c;
 extern VObj* D_0035ed30;
 extern void* heco_top_sel;
 extern void* heco_sel;
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 s32 func_0028acc8(void*);
 void func_0028abe0(void*);
 void func_00246f80(void);
@@ -242,7 +242,7 @@ extern void* lmmu_top_sel;
 extern void* D_0035ee44;
 extern void* D_0035ee40;
 extern Tbl6 D_00372448[];
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 s32 func_0028acc8(void*);
 s32 func_002891e8(u32);
 s32 func_0023f0c0(void*);
@@ -257,7 +257,7 @@ namespace n00252d88 {
 extern "C" {
 extern void* D_0035eea4;
 extern s16* D_0035ee90[3];
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 s32 func_0023f0c0(void*);
 s32 func_00287bc0(void);
 void func_00287bd0(s32, s32);
@@ -276,7 +276,7 @@ extern Pt8 D_00372a08;
 extern u32 D_0035ef68;
 extern u32 D_0035ef64;
 extern u32 camp_menu_lay;
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 void func_0028d980(u32, u32, u32, u32, u32, s32, s32, u32, u32);
 void func_00139620(u32);
 void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1);  // 0x00257388: definition moved into src/anon/unit_00254020.cpp
@@ -324,7 +324,7 @@ s32 Tz__GumiPause__Control(void);  // 0x0027f3d8: definition moved into src/anon
 namespace n00283668 {
 extern "C" {
 extern u8* D_0035f2b8;
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 // True when every active sub-object is in its expected state.
 s32 cmtutorial_is_loop(void);  // 0x00283668: definition moved into src/anon/unit_00282c68.cpp
 }
@@ -487,7 +487,7 @@ extern s8 D_0035ed14;
 extern u8* D_0035ed04;
 s32 func_002891e8(u32);
 s32 func_00244ee8(s32);
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 void func_00138c10(u8*, s32);
 void Tz__SubMenu__SetNew(s32, s32);
 void Tz__HEFT__UpdateNewMark(void);  // 0x00244e28: definition moved into src/anon/unit_00242478.cpp

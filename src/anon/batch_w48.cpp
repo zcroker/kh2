@@ -20,7 +20,7 @@ void kn__ChickenLittle__update_lockon(s32);
 u8* kn__getCamera(s32);  // buffer_get_by_index
 void func_0016aef0(s32, f32*);
 void dk__Sprite3D__setPos(void*, Vq);  // vec_copy_at416_if_diff
-s32 func_00139d78(void*);
+s32 dk_obj2d_is_registered(void*);
 Vq YS__OBJ__get_dir(u32);
 void func_0013fcd8(void*, Vq);
 void kn__Camera__getPosition(void*, void*);  // vec_copy_at80_if_diff

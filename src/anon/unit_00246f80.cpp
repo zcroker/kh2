@@ -30,11 +30,11 @@ struct W317B { u8 d[436]; };
 struct W317G { W317B b0; W317B b1; W317B b[4][4]; u8 pad[7848 - 872 - 436 * 16]; W317A a[4][4]; };
 // 0x0013cbb8: definition moved into src/anon/unit_0013a8b8.cpp
 
-s32 func_00139d78(W317Obj*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(W317Obj*) asm("dk_obj2d_is_registered");
 extern W317G* heco_sel_info asm("heco_sel_info");
 static inline void w317upd(void* p) {
     W317Obj* o = (W317Obj*)p;
-    if (func_00139d78(o)) o->vt->f20(o);
+    if (dk_obj2d_is_registered(o)) o->vt->f20(o);
 }
 /*TARGET 00246f80*/
 void func_00246f80(void) asm("func_00246f80");

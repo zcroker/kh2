@@ -112,7 +112,7 @@ typedef void (*VFn58)(void*);
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 void func_002c3368_3e58(u8*) asm("dk__WM_LANDING__set_mode2");
 void func_002c34d0_3e58(u8*) asm("dk__WM_LANDING__set_mode3");
-s32 func_00139d78_3e58(u8*) asm("func_00139d78");
+s32 func_00139d78_3e58(u8*) asm("dk_obj2d_is_registered");
 s32 func_00139538(u8*) asm("func_00139538");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");

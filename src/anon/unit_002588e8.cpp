@@ -28,7 +28,7 @@ namespace n002588e8 {
 struct O25;
 struct O25V { u8 pad[20]; void (*f)(O25*); };
 struct O25 { O25V* vt; u8 pad[384]; s32 id; };
-s32 func_00139d78(O25*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(O25*) asm("dk_obj2d_is_registered");
 void func_00138c10(O25*, s32) asm("func_00138c10");
 void func_0028d8c0(O25*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 extern O25* D_0035f07c asm("D_0035f07c");
@@ -37,14 +37,14 @@ extern s32 D_0035f078 asm("D_0035f078");
 void Tz__Pause__CreateBg(s32 a) asm("Tz__Pause__CreateBg");
 void Tz__Pause__CreateBg(s32 a) {
     if (a >= 0) {
-        if (!func_00139d78(D_0035f07c)) {
+        if (!dk_obj2d_is_registered(D_0035f07c)) {
             func_0028d8c0(D_0035f07c, 30001, 0, 0, D_0035f078, a, -1, 0);
             return;
         }
         if (D_0035f07c->id != a) {
             func_00138c10(D_0035f07c, a);
         }
-    } else if (func_00139d78(D_0035f07c)) {
+    } else if (dk_obj2d_is_registered(D_0035f07c)) {
         D_0035f07c->vt->f(D_0035f07c);
     }
 }
@@ -55,16 +55,16 @@ namespace n002589b0 {
 struct W1590Obj;
 struct W1590VT { void* f[5]; void (*fn)(W1590Obj*); };
 struct W1590Obj { W1590VT* vt; };
-s32 func_00139d78(W1590Obj*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(W1590Obj*) asm("dk_obj2d_is_registered");
 extern W1590Obj* D_0035f078 asm("D_0035f078");
 extern W1590Obj* D_0035f07c asm("D_0035f07c");
 /*TARGET 002589b0*/
 void pause_leave_bg(void) asm("pause_leave_bg");
 void pause_leave_bg(void) {
-    if (D_0035f07c && func_00139d78(D_0035f07c)) {
+    if (D_0035f07c && dk_obj2d_is_registered(D_0035f07c)) {
         D_0035f07c->vt->fn(D_0035f07c);
     }
-    if (D_0035f078 && func_00139d78(D_0035f078)) {
+    if (D_0035f078 && dk_obj2d_is_registered(D_0035f078)) {
         D_0035f078->vt->fn(D_0035f078);
     }
 }
@@ -72,15 +72,15 @@ void pause_leave_bg(void) {
 
 // 00258a30 (was src/anon/batch_w29.cpp)
 namespace n00258a30 {
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 D_0035f07c asm("D_0035f07c");
 extern u32 D_0035f078 asm("D_0035f078");
 /*TARGET 00258a30*/
 u32 pause_bg_exists(void) asm("pause_bg_exists");
 u32 pause_bg_exists(void) {
     u32 r = 0;
-    if (D_0035f07c) r = func_00139d78(D_0035f07c) != 0;
-    if (!r && D_0035f078) r = func_00139d78(D_0035f078) != 0;
+    if (D_0035f07c) r = dk_obj2d_is_registered(D_0035f07c) != 0;
+    if (!r && D_0035f078) r = dk_obj2d_is_registered(D_0035f078) != 0;
     return r;
 }
 }  // namespace n00258a30
@@ -152,13 +152,13 @@ void func_00258ab0() { D_0035f070 = 1; }
 // 00258ac0 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00258ac0 {
 extern u8 D_0035f078 asm("D_0035f078");
-u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
+u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 /*TARGET 00258ac0*/
 u32 pause_get_bg_layout(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19pause_get_bg_layoutjjjj");
 u32 pause_get_bg_layout(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r4 = *(u32*)((u32)&D_0035f078);
-    r2 = func_00139d78(r4, r5, r6, r7);
+    r2 = dk_obj2d_is_registered(r4, r5, r6, r7);
     r2 = *(u32*)((u32)&D_0035f078);
     return r2;
 }
@@ -197,14 +197,14 @@ void func_00258b28(s32 a) { D_0035f06b = a; }
 
 // 00258b38 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258b38
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 D_0035f088 asm("D_0035f088");
 extern u32 D_0035f078 asm("D_0035f078");
 extern u32 D_0035f08c asm("D_0035f08c");
 /*TARGET 00258b38*/
 void Pause::StartFade(void (*cb)()) {
     u32 s1 = (u32)cb;
-    func_00139d78((u32)D_0035f088);
+    dk_obj2d_is_registered((u32)D_0035f088);
     CreateFadeObject((u32)D_0035f088, 30036, 0, 0, D_0035f078, 5, 1, 0);
     YiSequence* seq = &((DkSprite*)D_0035f088)->seq;  // the union member form (flags.w) costs 2 instructions
     u32 t7 = *(u32*)&seq->flags;
@@ -217,14 +217,14 @@ void Pause::StartFade(void (*cb)()) {
 
 // 00258bc0 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258bc0
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
 extern u32 D_0035f088 asm("D_0035f088");
 extern u32 D_0035f08c asm("D_0035f08c");
 /*TARGET 00258bc0*/
 void Pause::EndFade(void (*cb)()) {
     u32 s1 = (u32)cb;
-    func_00139d78((u32)D_0035f088);
+    dk_obj2d_is_registered((u32)D_0035f088);
     func_00138c10((u32)D_0035f088, 4);
     ((DkSprite*)D_0035f088)->sq_num = -1;
     D_0035f08c = s1;
@@ -233,14 +233,14 @@ void Pause::EndFade(void (*cb)()) {
 
 // 00258c18 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258c18
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 D_0035f088 asm("D_0035f088");
 /*TARGET 00258c18*/
 u32 Pause::isExistFade() {
     u32 r14 = D_0035f088;
     u32 r2 = 0u;
     if (r14 != 0u) {
-        r2 = func_00139d78(r14);
+        r2 = dk_obj2d_is_registered(r14);
     }
     return r2;
 }
@@ -248,11 +248,11 @@ u32 Pause::isExistFade() {
 
 // 00258c48 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258c48
-u32 func_00139d78(u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 /*TARGET 00258c48*/
 u32 Pause::isLoopFade() {
     u32 r4 = *(u32*)((u32)&D_0035f088);
-    u32 r2 = func_00139d78(r4);
+    u32 r2 = dk_obj2d_is_registered(r4);
     u32 r15 = *(u32*)((u32)&D_0035f088);
     r2 = *(u32*)((u32)r15 + (s32)(388));
     r2 = (u32)(r2 ^ 0x0001u);
@@ -267,7 +267,7 @@ namespace n00258c80 {
 void pause_run_end_fade_callback(void) asm("_Z27pause_run_end_fade_callbackv");
 void pause_run_end_fade_callback(void) {
     if (D_0035f08c != 0) {
-        if (func_00139d78(D_0035f088) != 0) {
+        if (dk_obj2d_is_registered(D_0035f088) != 0) {
             if (func_00258c48() == 0) {
                 return;
             }
@@ -913,7 +913,7 @@ namespace n002597f0 {
 /*TARGET 002597f0*/
 u32 func_002597f0(void) asm("_Z13func_002597f0v");
 u32 func_002597f0(void) {
-    if (func_00139d78(cm_sl_layout) != 0) {
+    if (dk_obj2d_is_registered(cm_sl_layout) != 0) {
         Obj002597f0* obj = (Obj002597f0*)cm_sl_layout;
         obj->vtbl->fn20(obj);
     }
@@ -1111,7 +1111,7 @@ extern s32 cm_sl_confirm_sel asm("cm_sl_confirm_sel");
 extern s32 cm_sl_layout asm("cm_sl_layout");
 extern s32 D_0035f670 asm("D_0035f670");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
-s32 func_00139d78(s32) asm("func_00139d78");
+s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
 s32 func_00233e60(void) asm("func_00233e60");
 void YI__MCARD__Sync(s32) asm("YI__MCARD__Sync");
 s32 func_0023f0c0(s32) asm("func_0023f0c0");
@@ -1150,14 +1150,14 @@ s32 Tz__CmSave__Control(void) {
     if (func_00287db0()) {
         YI__MCARD__Sync(0);
         if (!func_00233e60()) return 0;
-        if (func_00139d78(cm_sl_layout) || func_002b55e0() || func_0028acc8(cm_sl_confirm_sel)) return 0;
+        if (dk_obj2d_is_registered(cm_sl_layout) || func_002b55e0() || func_0028acc8(cm_sl_confirm_sel)) return 0;
         func_002b5af0();
         cmsave_leave_windows();
         MENU__pauseExit();
         return 1;
     } else {
         if (timedraw_is_exist(D_0035f670)) func_00290420(D_0035f670);
-        if (func_00139d78(cm_sl_layout) == 0 || func_0023f0c0(cm_sl_layout) == 1) {
+        if (dk_obj2d_is_registered(cm_sl_layout) == 0 || func_0023f0c0(cm_sl_layout) == 1) {
             switch (func_00287bc0()) {
             case 0: Tz__CmSave__CtrlTop(); break;
             case 1: Tz__CmSave__CtrlSlot(); break;
@@ -3246,7 +3246,7 @@ extern u16 D_00372ec0[] asm("D_00372ec0");
 u32 mb_GetMode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 mb_GetNextMode(void) asm("_ZN2Tz8MenuBase11GetNextModeEv");
 u32 ci_isPadHelpVisible(void) asm("_ZN2Tz6CmItem16isPadHelpVisibleEv");
-s32 obj_isActive(W1709Layout*) asm("_Z16u_call4_00139d78jjjj");
+s32 obj_isActive(W1709Layout*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 lay_getNum(W1709Layout*) asm("_ZN2Tz6Layout6getNumEv");
 void lay_setNum(W1709Layout*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 s32 sel_isCreated(W1709Select*) asm("_ZN2Tz6Select9isCreatedEz");
@@ -3431,7 +3431,7 @@ namespace n0025d4e8 {
 /*TARGET 0025d4e8*/
 void cmsave_leave_windows(void) asm("_Z20cmsave_leave_windowsv");
 void cmsave_leave_windows(void) {
-    if (func_00139d78(D_0035f668) != 0) {
+    if (dk_obj2d_is_registered(D_0035f668) != 0) {
         Obj0025d4e8* obj = (Obj0025d4e8*)D_0035f668;
         obj->vtbl->fn20(obj);
     }
@@ -3597,7 +3597,7 @@ namespace n0025d748 {
 /*TARGET 0025d748*/
 u32 cmsave_destroy_windows(void) asm("_Z22cmsave_destroy_windowsv");
 u32 cmsave_destroy_windows(void) {
-    if (func_00139d78((void*)cm_sl_layout) != 0) {
+    if (dk_obj2d_is_registered((void*)cm_sl_layout) != 0) {
         u32 t7 = cm_sl_layout;
         u32 t6 = *(u32*)t7;
         ((void (*)(u32))(((Ta80Vtbl*)t6)->slot_14))(t7);

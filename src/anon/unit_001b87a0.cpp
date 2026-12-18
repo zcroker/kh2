@@ -677,7 +677,7 @@ struct Cam : CamBase, M44 {};
 extern u8* D_01d48da0 asm("D_01d48da0");
 extern u32 D_00351210 asm("D_00351210");
 extern M44 D_003511d0 asm("D_003511d0");
-void func_001917d0(void) asm("func_001917d0");
+void YS__STATUS__update_battle_mode(void) asm("YS__STATUS__update_battle_mode");
 s32 func_001c0cd8(U1b87a0Obj*) asm("func_001c0cd8");
 void YS__OBJ__sys_exec(U1b87a0Obj*) asm("YS__OBJ__sys_exec");
 void YS__OBJ__CalcMotion(void) asm("YS__OBJ__CalcMotion");
@@ -690,7 +690,7 @@ void func_001b9670(void) asm("func_001b9670");
 void func_001b9670(void) {
     U1b87a0Obj* o = 0;
     s32 c = 0;
-    func_001917d0();
+    YS__STATUS__update_battle_mode();
     while ((o = Next(o))) {
         D_00351210 = (u32)o;
         if (o->field_800 != 0 && !func_001c0cd8(o)) YS__OBJ__sys_exec(o);

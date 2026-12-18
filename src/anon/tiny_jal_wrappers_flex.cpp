@@ -9,7 +9,7 @@ u32 kn_friend_exchange_cf4(u32, u32, u32, u32);
 u32 kn__ModelObj__destroyAnimationList(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__getUsedSize(u32, u32, u32, u32);
 u32 dmatag_add_next(u32, u32, u32, u32);
-u32 func_00139d78(u32, u32, u32, u32);
+u32 dk_obj2d_is_registered(u32, u32, u32, u32);
 extern "C" u32 dk_ObjCamera_getInstance(u32, u32, u32, u32) asm("_ZN2dk9ObjCamera11getInstanceEv");
 u32 dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32);
 u32 dk__INFO_BASE__update(u32, u32, u32, u32);

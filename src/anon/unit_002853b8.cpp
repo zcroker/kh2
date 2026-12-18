@@ -114,7 +114,7 @@ extern UP297 D_0035f2d8 asm("D_0035f2d8");
 extern UP297 ending_sel asm("ending_sel");
 extern s32 D_0035f2c8 asm("D_0035f2c8");
 extern u8 D_00374378[] asm("D_00374378");
-void func_00139d78(void*) asm("func_00139d78");
+void dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 void func_00139620(void*) asm("func_00139620");
 s32 func_00192048(void*) asm("func_00192048");
@@ -130,7 +130,7 @@ void func_0028af28(void*, s32) asm("func_0028af28");
 /*TARGET 002854d8*/
 void Tz__Ending__CreateWin(void* p, u8 flag) asm("Tz__Ending__CreateWin");
 void Tz__Ending__CreateWin(void* p, u8 flag) {
-    func_00139d78(D_0035f2d8.p);
+    dk_obj2d_is_registered(D_0035f2d8.p);
     func_0028d980(D_0035f2d8.p, 30013, 0, 0, D_0035f2c8, 4, 5, -1, 0);
     func_00139620(D_0035f2d8.p);
     ((DkSpriteMessage*)D_0035f2d8.p)->align_type = 2;
@@ -179,11 +179,11 @@ namespace n00285728 {
 extern u32 D_0035f2d8 asm("D_0035f2d8");
 extern u32 ending_sel asm("ending_sel");
 u32 func_0028acc8(...) asm("func_0028acc8");
-u32 func_00139d78(...) asm("func_00139d78");
+u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 00285728*/
 u32 Tz__Ending__isExistWin() asm("_Z22Tz__Ending__isExistWinv");
 u32 Tz__Ending__isExistWin() {
-    u32 v0 = func_00139d78((void*)(*(u32*)(u32)&D_0035f2d8));
+    u32 v0 = dk_obj2d_is_registered((void*)(*(u32*)(u32)&D_0035f2d8));
     if (v0 == 0u) {
         v0 = func_0028acc8(*(u32*)(u32)&ending_sel);
     }

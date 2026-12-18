@@ -191,9 +191,9 @@ extern s32 D_0034ece0 asm("D_0034ece0");
 void func_0031daf0(void*) asm("func_0031daf0");
 void* mapfile_get_radar_data(void*, s32) asm("mapfile_get_radar_data");
 void dk__Radar__init(void*, void*) asm("dk__Radar__init");
-void ctarget0_0015c0f8(void* p) asm("_Z17ctarget0_0015c0f8v");
-void ctarget0_0015c0f8(void* p) asm("_Z17ctarget0_0015c0f8v");
-void ctarget0_0015c0f8(void* p) {
+void dk_radar_create(void* p) asm("_Z15dk_radar_createv");
+void dk_radar_create(void* p) asm("_Z15dk_radar_createv");
+void dk_radar_create(void* p) {
     Alloc1* a = dk_obj2d_heap->alloc;
     u8* o = (u8*)a->vt[0](a, 3040, 0);
     ((DkRadar*)o)->base.field_c = 0;
@@ -210,8 +210,8 @@ void ctarget0_0015c0f8(void* p) {
 // ---- 0x0015c1b0 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015c1b0 {
 extern u8 D_0034ae80 asm("D_0034ae80");
-void func_0015c1b0(void) asm("_Z16u_tail0_0015c1b0v");
-void func_0015c1b0(void) {
+void dk_radar_destroy(void) asm("_Z16dk_radar_destroyv");
+void dk_radar_destroy(void) {
     u32 s0 = (u32)&D_0034ae80;
     u32 t7 = *(u32*)((u32)s0 + (s32)(0));
     if (t7 != 0u) {
@@ -225,9 +225,9 @@ void func_0015c1b0(void) {
 
 // ---- 0x0015c1f0 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015c1f0 {
-void func_0015c1f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16u_tail0_0015c1f0v");
+void dk_radar_enable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15dk_radar_enablev");
 extern u32 D_0034ae80 asm("D_0034ae80");
-void func_0015c1f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void dk_radar_enable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r14 = D_0034ae80;
     r15 = (u32)((s32)0u + (1));
@@ -241,8 +241,8 @@ void func_0015c1f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 namespace n0015c210 {
 extern u8 D_0034ae80 asm("D_0034ae80");
 extern u8 D_0034ae80 asm("D_0034ae80");
-void func_0015c210(void) asm("_Z16u_tail0_0015c210v");
-void func_0015c210(void) {
+void dk_radar_disable(void) asm("_Z16dk_radar_disablev");
+void dk_radar_disable(void) {
     u32 t7 = *(u32*)(u32)&D_0034ae80;
     if (t7 != 0u) {
         ((DkRadar*)t7)->enabled = (u8)0u;

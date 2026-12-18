@@ -10,7 +10,7 @@ u32 sa__MUSICAL_2D__freeze_image(void);  // sa::MUSICAL_2D::getImd (musical_2d.c
 void dk__Sprite__create(u8*, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
 void dk__Sprite3D__update(void) asm("dk__Sprite3D__update");
 void dk__Sprite__update(u8*) asm("dk__Sprite__update");
-u32 func_00139d78(u8*, u32) asm("func_00139d78");
+u32 dk_obj2d_is_registered(u8*, u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, u32) asm("func_00138c10");
 void func_00239700(u8*) asm("func_00239700");
 void func_002361a0(u8*) asm("func_002361a0");
@@ -45,7 +45,7 @@ void sa__MUSICAL_TARGET__update(u8* p) {
 }
 
 void func_0022b638(u8* p, u32 a) {
-    if (func_00139d78(p, a) != 0) {
+    if (dk_obj2d_is_registered(p, a) != 0) {
         func_00138c10(p, a);
     }
 }

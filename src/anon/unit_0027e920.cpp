@@ -30,29 +30,29 @@ namespace n0027e920 {
 struct E27A { u8 d[0x1b4]; };
 struct E27B { u8 d[0x198]; };
 struct O27 { E27A a; E27B b[5]; E27A c[6]; u8 pad[24]; };
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern void* D_0035f244 asm("D_0035f244");
 extern O27* simple_stat_work asm("simple_stat_work");
 /*TARGET 0027e920*/
-// Returns the first nonzero func_00139d78 result over D_0035f244 and, for each of the four
+// Returns the first nonzero dk_obj2d_is_registered result over D_0035f244 and, for each of the four
 // entries of simple_stat_work, its a, b[0], b[1]/b[3], b[2]/b[4], then c[0]/c[3] .. c[2]/c[5].
 s32 Tz__SimpleStat__isExist(void) asm("Tz__SimpleStat__isExist");
-// Returns the first nonzero func_00139d78 result over D_0035f244 and, for each of the four
+// Returns the first nonzero dk_obj2d_is_registered result over D_0035f244 and, for each of the four
 // entries of simple_stat_work, its a, b[0], b[1]/b[3], b[2]/b[4], then c[0]/c[3] .. c[2]/c[5].
 s32 Tz__SimpleStat__isExist(void)
 {
     s32 i, j;
-    s32 r = func_00139d78(D_0035f244);
+    s32 r = dk_obj2d_is_registered(D_0035f244);
     for (i = 0; i < 4 && r == 0; i++) {
-        r = func_00139d78(&simple_stat_work[i].a);
-        if (r == 0) r = func_00139d78(&simple_stat_work[i].b[0]);
+        r = dk_obj2d_is_registered(&simple_stat_work[i].a);
+        if (r == 0) r = dk_obj2d_is_registered(&simple_stat_work[i].b[0]);
         for (j = 0; j < 2 && r == 0; j++) {
-            r = func_00139d78(&simple_stat_work[i].b[j + 1]);
-            if (r == 0) r = func_00139d78(&simple_stat_work[i].b[j + 3]);
+            r = dk_obj2d_is_registered(&simple_stat_work[i].b[j + 1]);
+            if (r == 0) r = dk_obj2d_is_registered(&simple_stat_work[i].b[j + 3]);
         }
         for (j = 0; j < 3 && r == 0; j++) {
-            r = func_00139d78(&simple_stat_work[i].c[j]);
-            if (r == 0) r = func_00139d78(&simple_stat_work[i].c[j + 3]);
+            r = dk_obj2d_is_registered(&simple_stat_work[i].c[j]);
+            if (r == 0) r = dk_obj2d_is_registered(&simple_stat_work[i].c[j + 3]);
         }
     }
     return r;
@@ -64,7 +64,7 @@ namespace n0027ea78 {
 /*TARGET 0027ea78*/
 u32 func_0027ea78(void) asm("_Z13func_0027ea78v");
 u32 func_0027ea78(void) {
-    func_00139d78(D_0035f244);
+    dk_obj2d_is_registered(D_0035f244);
     u32 v = ((DkSprite*)D_0035f244)->anim;
     s32 i = (s32)D_0035f24c;
     s32 off = i * 6;

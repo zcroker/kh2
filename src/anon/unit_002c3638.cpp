@@ -61,7 +61,7 @@ void m2c3638_sePlay(s32) asm("_ZN2dk2SE4PlayEi");
 s32 m2c3638_getBaseNum(M2c3638*, s32) asm("_ZN2dk10WM_LANDING10getBaseNumEi");
 void m2c3638_setNum(void*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 void m2c3638_toJiminy(s32) asm("_ZN8worldmap4Menu8toJiminyEi");
-s32 m2c3638_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+s32 m2c3638_00139d78(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void m2c3638_sprSetNum(void*, s32) asm("_ZN2dk6Sprite6setNumEi");
 s32 m2c3638_GetCurrent(s32) asm("_ZN2Tz6Select10GetCurrentEv");
 s32 select_update_input(s32);

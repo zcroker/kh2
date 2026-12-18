@@ -268,7 +268,7 @@ s32 YS__OBJ__can_control(u32) asm("YS__OBJ__can_control");  // vtable_call_slot6
 void YS__OBJ__add_rot(u32, f32) asm("YS__OBJ__add_rot");
 void YS__PARTY___OVR_post_exec(u32) asm("YS__PARTY___OVR_post_exec");
 u8* func_00256b68(s32) asm("func_00256b68");
-s32 func_00139d78(void*) asm("func_00139d78");
+s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 s32 func_0028be58(u32) asm("func_0028be58");
@@ -614,7 +614,7 @@ static inline void vcopy(Vq* d, const Vq* s) {
 }
 struct Task104 { u32 f0; u32 f4; u8 f8; u32 f12; u32 f16; };
 Task104* func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 struct Menu158;
 typedef void (*Menu158Fn)(Menu158*);
 struct Menu158 { Menu158Fn* vt; u8 pad[40]; u32 f44; u32 f48; u32 f52; };
@@ -1556,7 +1556,7 @@ struct Vq {
 } __attribute__((aligned(16)));
 struct Task104 { u32 f0; u32 f4; u8 f8; u32 f12; u32 f16; };
 Task104* func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
-u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
+u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 struct Menu158;
 typedef void (*Menu158Fn)(Menu158*);
 struct Menu158 { Menu158Fn* vt; u8 pad[40]; u32 f44; u32 f48; u32 f52; };

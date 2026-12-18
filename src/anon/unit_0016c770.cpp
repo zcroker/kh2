@@ -832,12 +832,12 @@ static inline s32 list_has(LNode** hp, u32 a) {
     }
     return 0;
 }
-u8 u_call4_00139d78(u32, u32, u32, u32) asm("_Z16u_call4_00139d78jjjj");
-u8 u_call4_00139d78(u32 a, u32, u32, u32) asm("func_00139d78");
-void u_call4_00167b08(u32, u32, u32, u32) asm("_Z16u_call4_00167b08jjjj");
+u8 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+u8 dk_obj2d_is_registered(u32 a, u32, u32, u32) asm("dk_obj2d_is_registered");
+void pad_ports_send_tag_all(u32, u32, u32, u32) asm("_Z22pad_ports_send_tag_alljjjj");
 void sif_send_tag(u8*, u32) asm("sif_send_tag");
 extern u8 pad_ports[] asm("pad_ports");
-void u_call4_00167b08(u32 a, u32, u32, u32) asm("func_00167b08");
+void pad_ports_send_tag_all(u32 a, u32, u32, u32) asm("pad_ports_send_tag_all");
 void YS__VM__static_init(u32, u32, u32, u32) asm("_Z19YS__VM__static_initjjjj");
 extern u32 D_004f6288 asm("D_004f6288");
 extern u32 D_0032b91c asm("D_0032b91c");

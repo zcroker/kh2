@@ -20,7 +20,7 @@ typedef char check_TzSubMenuEntry_exit[(offsetof(TzSubMenuEntry, exit) == 0x8) ?
 struct TzSmHelpMsg {
     u32 field_0;            // 0x0
     u32 field_4;            // 0x4
-    s32 field_8;            // 0x8, passed to func_00139d78 and func_0023e9b0
+    s32 field_8;            // 0x8, passed to dk_obj2d_is_registered and func_0023e9b0
 };
 typedef char check_TzSmHelpMsg_size[(sizeof(TzSmHelpMsg) == 12) ? 1 : -1];
 

@@ -86,9 +86,9 @@ u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) {
 
 // ---- 00194830 from src/anon/batch_w25.cpp
 namespace n00194830 {
-u32 u_call4_00194830(u32, u32, u32, u32) asm("_Z16u_call4_00194830jjjj");
+u32 YS__AREAINFO__test_bit(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
 u32* YS__AREAINFO__Get(u32, u32, u32, u32) asm("YS__AREAINFO__Get");
-u32 u_call4_00194830(u32 a, u32 b, u32 c, u32 d) {
+u32 YS__AREAINFO__test_bit(u32 a, u32 b, u32 c, u32 d) {
     u32* r = YS__AREAINFO__Get(a, b, c, d);
     if (r) {
         if (*r & (1 << c)) return 1;
@@ -100,12 +100,12 @@ u32 u_call4_00194830(u32 a, u32 b, u32 c, u32 d) {
 
 // ---- 00194878 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194878 {
-u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
 u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__AREAINFO__IsKnownjjjj");
 u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r6 = 0u;
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z22YS__AREAINFO__test_bitjjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -113,14 +113,14 @@ u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00194898 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194898 {
-u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
 u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__AREAINFO__IsIndoorjjjj");
 u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (-1));
     r5 = (u32)((s32)0u + (-1));
     r6 = (u32)((s32)0u + (1));
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z22YS__AREAINFO__test_bitjjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -128,12 +128,12 @@ u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001948c0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001948c0 {
-u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
 u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__AREAINFO__IsMonochromejjjj");
 u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r6 = (u32)((s32)0u + (2));
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z22YS__AREAINFO__test_bitjjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -141,14 +141,14 @@ u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001948e0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001948e0 {
-u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
 u32 _ZN2YS8AREAINFO10IsNoShadowEv(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001948e0jjjj");
 u32 _ZN2YS8AREAINFO10IsNoShadowEv(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (-1));
     r5 = (u32)((s32)0u + (-1));
     r6 = (u32)((s32)0u + (3));
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z22YS__AREAINFO__test_bitjjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }
@@ -156,14 +156,14 @@ u32 _ZN2YS8AREAINFO10IsNoShadowEv(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00194908 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194908 {
-u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
+u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
 u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__AREAINFO__IsGlowjjjj");
 u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (-1));
     r5 = (u32)((s32)0u + (-1));
     r6 = (u32)((s32)0u + (4));
-    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;
+    u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z22YS__AREAINFO__test_bitjjjj;
     r2 = fp_call4_00194830(r4, r5, r6, r7);
     return r2;
 }

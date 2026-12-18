@@ -242,7 +242,7 @@ void anim_store4(S288* p, int i, int v, int w);  // 0x00288fd8: definition moved
 
 // --- 0028ae28
 struct S28a { u8 pad[40]; u8** items; };
-void func_00139d78(u8*);
+void dk_obj2d_is_registered(u8*);
 s16* lookup_by_index_align(S28a*, int);  // lookup_by_index_align
 int IsSeqDone_impl(S28a* p, int i) asm("_ZN2Tz6Select9IsSeqDoneEz");
 int IsSeqDone_impl(S28a* p, int i);  // 0x0028ae28: definition moved into src/anon/unit_00288b00.cpp
@@ -250,13 +250,13 @@ int IsSeqDone_impl(S28a* p, int i);  // 0x0028ae28: definition moved into src/an
 // --- 0028eb88
 struct I28e { u8 pad[368]; Word x, y; u8 pad2[4]; };
 struct S28e { u8 pad[56]; I28e* items; };
-void func_00139d78_28e(S28e*, int) asm("func_00139d78");
+void func_00139d78_28e(S28e*, int) asm("dk_obj2d_is_registered");
 void obj_set_floats_pair(S28e* p, int i, f32 a, f32 b);  // 0028eb88: moved to src/anon/unit_0028c878.cpp
 
 // --- 002b5768
 struct VObj { void** vt; u8 pad[432]; VObj* f436; };
 extern VObj* D_0035f680[4];
-int func_00139d78_2b5(VObj*) asm("func_00139d78");
+int func_00139d78_2b5(VObj*) asm("dk_obj2d_is_registered");
 void LeaveListItemImpl_impl(void) asm("_ZN2Tz8CmSLBase17LeaveListItemImplEv");
 void LeaveListItemImpl_impl(void);  // 0x002b5768: definition moved into src/anon/unit_002b3ac8.cpp
 

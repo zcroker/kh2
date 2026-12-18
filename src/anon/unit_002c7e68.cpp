@@ -216,7 +216,7 @@ void dk__WM_LANDING_INFO__update(u8* a0) {
     }
 
     s0 = s1 + 28;
-    if (func_00139d78(s0) != 0) {
+    if (dk_obj2d_is_registered(s0) != 0) {
         func_00139510(s0);
     }
 
@@ -247,15 +247,15 @@ void dk__WM_LANDING_INFO__leave_req(u8* a0) {
     u8* s1 = a0 + 1856;
     u8* s2 = a0 + 2264;
 
-    if (func_00139d78(s0) != 0) {
+    if (dk_obj2d_is_registered(s0) != 0) {
         func_00139510(s0);
     }
 
-    if (func_00139d78(s1) != 0) {
+    if (dk_obj2d_is_registered(s1) != 0) {
         func_00139510(s1);
     }
 
-    if (func_00139d78(s2) != 0) {
+    if (dk_obj2d_is_registered(s2) != 0) {
         func_00139510(s2);
     }
 }

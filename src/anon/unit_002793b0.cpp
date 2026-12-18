@@ -281,7 +281,7 @@ extern s32 D_0035ef68 asm("D_0035ef68");
 extern s32 D_0035ef6c asm("D_0035ef6c");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 u8 *func_00257770(void) asm("func_00257770");
-void func_00139d78(void *) asm("func_00139d78");
+void dk_obj2d_is_registered(void *) asm("dk_obj2d_is_registered");
 void func_0028d8c0(void *, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028d980(void *, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 s32 func_0023aa98(void *) asm("func_0023aa98");
@@ -303,7 +303,7 @@ void Tz__CmAbility__CreateTopList(void)
   int new_var;
   s32 i = 0;
   u8 *base = func_00257770();
-  func_00139d78(base);
+  dk_obj2d_is_registered(base);
   u8 *p = base;
   func_0028d8c0(base, 30013, D_0035ef68, D_0035ef64, camp_menu_lay, 140, 141, 100);
   do
