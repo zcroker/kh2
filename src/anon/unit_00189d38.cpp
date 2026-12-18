@@ -93,6 +93,8 @@ void func_00190128(W1816Buf*) asm("func_00190128");
 void func_00190878(W1816Buf*, W1816Act*, s32) asm("func_00190878");
 s32 YS__PLAYER_COMMAND__force_override(s32, s32, s32, W1816Buf*, s32, s32) asm("YS__PLAYER_COMMAND__force_override");
 s32 YS__PLAYER_COMMAND__override(s32, s32, s32, W1816Buf*, s32, s32) asm("YS__PLAYER_COMMAND__override");
+// Offers a reaction command (Triangle prompt) for this object to Sora: builds the target
+// info and overrides his command slot, then remembers the command id.
 void YS__ANMATR__ReactionCommand(W1816Act* self, s32 a, s32 b) asm("YS__ANMATR__ReactionCommand");
 void YS__ANMATR__ReactionCommand(W1816Act* self, s32 a, s32 b) {
     W1816Act* pl = ys_player;

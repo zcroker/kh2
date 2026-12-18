@@ -172,6 +172,7 @@ Tbl* func_00294000(s32) asm("func_00294000");
 s8* func_00276568() asm("func_00276568");
 s32 func_00294348(Ent12*) asm("func_00294348");
 s32 func_00276c18() asm("func_00276c18");
+// Builds the list of owned photos in the current Journal album.
 /*TARGET 002982f0*/
 void jmalbum_build_id_list() asm("jmalbum_build_id_list");
 void jmalbum_build_id_list() {

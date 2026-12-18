@@ -638,6 +638,8 @@ extern T1592b* jm_diagram_work asm("jm_diagram_work");
 void Tz__JmDiagram__GetCharaIdx(void) asm("Tz__JmDiagram__GetCharaIdx");
 s32 Tz__JmNewInfo__isCharaNew(u16) asm("Tz__JmNewInfo__isCharaNew");
 s32 Tz__JmNewInfo__isCharaHist(u16) asm("Tz__JmNewInfo__isCharaHist");
+// Returns 1 if a diagram character has new info, 2 if all new ones were already seen
+// before (history), 0 if none.
 /*TARGET 002a1b18*/
 s32 Tz__JmDiagram__GetNewInfo(void) asm("Tz__JmDiagram__GetNewInfo");
 s32 Tz__JmDiagram__GetNewInfo(void) {
@@ -683,6 +685,8 @@ u32 func_00292630() asm("func_00292630");
 u32 func_00293de8(u32) asm("func_00293de8");
 u32 func_00293db8(u32, u32) asm("func_00293db8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
+// Requests the Journal diagram layout file for the current diagram, unless a load is
+// already running.
 /*TARGET 002a1bf8*/
 void JmDiagram_FileAlloc(void) asm("_ZN2Tz9JmDiagram9FileAllocEv");
 void JmDiagram_FileAlloc(void) {

@@ -228,6 +228,8 @@ void memcard_system_init(void) asm("_Z19memcard_system_initv");
 extern u64 yi_mcard_queue[] asm("yi_mcard_queue");
 void sceMcInit(void) asm("sceMcInit");
 void YI__MCARD__Init(void) asm("YI__MCARD__Init");
+// Starts the memory card system: initializes the library, clears the 256-entry request
+// queue and the card state.
 /*TARGET 00233c98*/
 void memcard_system_init(void) asm("_Z19memcard_system_initv");
 void memcard_system_init(void) {
@@ -433,6 +435,7 @@ extern u32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern u32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 struct TargetEv { u32 active, serial, a, b, c, pad[3]; };
 extern TargetEv yi_mcard_queue[] asm("yi_mcard_queue");
+// Queues a memory card info request; returns its request id.
 /*TARGET 00234098*/
 u32 YI__MCARD__queue_get_info(u32 a, u32 b, u32 c, u32 d) asm("_Z25YI__MCARD__queue_get_infojjjj");
 u32 YI__MCARD__queue_get_info(u32 a, u32 b, u32 c, u32 d) {
@@ -515,6 +518,7 @@ extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern WTarget_w1756 yi_mcard_queue[] asm("yi_mcard_queue");
 u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__MCARD__queue_formatjjjj");
+// Queues a memory card format request; returns its request id.
 /*TARGET 002341e8*/
 u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__MCARD__queue_formatjjjj");
 u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3)
@@ -539,6 +543,7 @@ struct RE_w1671 { s32 type; s32 id; s32 a; s32 b; s32 c; s32 pad[3]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern RE_w1671 yi_mcard_queue[] asm("yi_mcard_queue");
+// Queues a memory card unformat request; returns its request id.
 /*TARGET 00234240*/
 s32 YI__MCARD__queue_unformat(s32 a0, s32 a1, s32 a2) asm("YI__MCARD__queue_unformat");
 s32 YI__MCARD__queue_unformat(s32 a0, s32 a1, s32 a2) {
@@ -563,6 +568,7 @@ extern Ev234 yi_mcard_queue[] asm("yi_mcard_queue");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue_chdirjjjj");
+// Queues a memory card change-directory request; returns its request id.
 /*TARGET 00234298*/
 u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue_chdirjjjj");
 u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) {
@@ -657,6 +663,7 @@ extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern u32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern REnt yi_mcard_queue[] asm("yi_mcard_queue");
 u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) asm("_Z23YI__MCARD__queue_deletejjjj");
+// Queues a memory card delete request; returns its request id.
 /*TARGET 002343a8*/
 u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) asm("_Z23YI__MCARD__queue_deletejjjj");
 u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) {

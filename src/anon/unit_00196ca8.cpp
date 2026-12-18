@@ -336,6 +336,8 @@ void dk__KeyHoleJumpEffect__out(void) asm("dk__KeyHoleJumpEffect__out");
 void SINGLETON_TASK__start(u8*, u32) asm("SINGLETON_TASK__start");
 void func_002bc788(void) asm("func_002bc788");
 void YS__EVENT__set_phase(Obj14*, s32, s32, f32) asm("YS__EVENT__set_phase");
+// Event fade-out phase: starts the requested fade (half-length, white/black) or the
+// keyhole effect, stops field tasks if needed, then moves to the next phase.
 void YS__EVENT__phase_fadeout(Obj14* o) asm("YS__EVENT__phase_fadeout");
 void YS__EVENT__phase_fadeout(Obj14* o) {
     switch (o->info->kind) {
@@ -684,6 +686,8 @@ void func_00196e88_7828(G197*, u32, u32, f32) asm("YS__EVENT__set_phase");
 struct F197 { u16 pad; u16 b0:1; u16 b1:1; u16 b2:1; u16 b3:1; u16 b4:1; u16 b5:1; };
 static inline u8 b0_197828() { return ((F197*)ys_event_current.g->o)->b0; }
 static inline u8 b5_197828() { return ((F197*)ys_event_current.g->o)->b5; }
+// Starts the main event (cutscene): sets the pause mode, stops the music if needed and
+// moves the event to its run phase.
 void YS__EVENT__StartMainEvent(f32 f) asm("YS__EVENT__StartMainEvent");
 void YS__EVENT__StartMainEvent(f32 f) {
     dk__Vsync__initGameSpeed();
@@ -929,6 +933,8 @@ void func_0014aa58(u8*, s32, s32) asm("func_0014aa58");
 void YS__EVENT__set_camera_target(u8*, u8*) asm("YS__EVENT__set_camera_target");
 void store_pair(u8*, s32, s32) asm("store_pair");
 void YS__EVENT_CAMERA__make_matrix(u8*) asm("YS__EVENT_CAMERA__make_matrix");
+// Event camera step `m`: fade, aim at Sora, or reset, then rebuilds the event camera
+// matrix.
 void func_00197d40(s32 m) asm("func_00197d40");
 void func_00197d40(s32 m) {
     switch (m) {

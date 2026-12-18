@@ -100,6 +100,7 @@ void func_00105110(void*) asm("func_00105110");
 struct N2cb678 { u8 pad[0x80]; void* buf; u8 pad2[0x10]; N2cb678* next; };
 struct L2cb678 { N2cb678* head; N2cb678* tail; };
 extern L2cb678 ti_path_list asm("ti_path_list");
+// Path destructor: frees its buffer and unlinks it from the global path list.
 void Ti__Path__dtor(N2cb678* n) asm("Ti__Path__dtor");
 void Ti__Path__dtor(N2cb678* n) {
     func_00105110(n->buf);
@@ -741,6 +742,8 @@ struct QV_b0a8 {
 QV_bfa0* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void Ti__Path__search_near_point(Ob_c620*, s32*, f32*, QV_bfa0*) asm("Ti__Path__search_near_point");
 QV_bfa0 Ti__Path__calc_curve_pos_2(Ob_c620*, s32, f32) asm("Ti__Path__calc_curve_pos_2");
+// Decides which way along a path an object should move to get away from another object
+// (stores the forward/backward choice).
 void Ti__Path__reset_leave_way(Ob_c620* o, void* a, void* b) asm("Ti__Path__reset_leave_way");
 void Ti__Path__reset_leave_way(Ob_c620* o, void* a, void* b) {
   if (o->x86) return;
@@ -1167,6 +1170,7 @@ struct Obj { u8 p0[8]; s32 f8; };
 QWord* Ti__Path__calc_curve_speed(Obj*, QWord*) asm("Ti__Path__calc_curve_speed");
 Pt* func_002cb8e0(Obj*) asm("func_002cb8e0");
 s32 get_sum_fields_minus1(Obj*) asm("get_sum_fields_minus1");
+// Adds a point to a path being recorded if it is at least 100 units from the last point.
 void ti_path_add_point(Obj* o, QWord* p) asm("ti_path_add_point");
 void ti_path_add_point(Obj* o, QWord* p)
 {
@@ -1375,6 +1379,8 @@ static inline Vec2cd operator+(const Vec2cd& a, const Vec2cd& b)
         : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
+// Cubic Hermite interpolation between two path points (each a position followed by a
+// tangent) at `t`.
 Vec2cd hermite_interp(void*, Vec2cd* p, Vec2cd* q, f32 t) asm("hermite_interp");
 Vec2cd hermite_interp(void*, Vec2cd* p, Vec2cd* q, f32 t)
 {

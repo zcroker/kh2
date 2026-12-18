@@ -314,6 +314,7 @@ u32 vec4_scale(u32 vec, f32 scale) {  // vec4_scale
 
 // 002e44f8, 002e4520 (were unwritten gaps): copy (returns the target) and inverse
 namespace n002e44f8 {
+// Copies a 4-float vector; returns the destination.
 f32* gap_002e44f8(f32* d, f32* s) asm("gap_002e44f8");
 f32* gap_002e44f8(f32* d, f32* s) {
     volatile f32* v = (f32*)s;
@@ -762,6 +763,8 @@ static inline K96* KeyAt(K96* k, s32 i) {
     K96* r = k + i;
     return r;
 }
+// Returns the height of a cord at position `t`, interpolated from its 41 key values (0
+// outside the cord).
 /*TARGET 002e51b0*/
 f32 Ti__Cord__get_vertical_pos(K96* k, f32 t) asm("Ti__Cord__get_vertical_pos");
 f32 Ti__Cord__get_vertical_pos(K96* k, f32 t) {
@@ -786,6 +789,8 @@ static inline K96* KeyAt(K96* k, s32 i) {
     K96* r = k + i;
     return r;
 }
+// Returns the value of a cord key table at position `t`, interpolated from its 41 keys
+// (0 outside the cord).
 f32 gap_002e5280(K96* k, f32 t) asm("gap_002e5280");
 f32 gap_002e5280(K96* k, f32 t) {
     f32 r = 0.0f;
@@ -816,6 +821,8 @@ struct W1962Pt { W1962QV v0, pos, vel, acc, frc, imp; };
 struct W1962Sys { W1962Pt p[41]; };
 // ---- Ti__Cord__step
 void Ti__Cord__apply_forces(W1962Sys*) asm("Ti__Cord__apply_forces");
+// Simulates a 41-point cord for time `t` in `n` sub steps: applies the forces to each
+// point, then clears them.
 /*TARGET 002e5350*/
 void Ti__Cord__step(W1962Sys* s, f32 t, s32 n) asm("Ti__Cord__step");
 void Ti__Cord__step(W1962Sys* s, f32 t, s32 n) {

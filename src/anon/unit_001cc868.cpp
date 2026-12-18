@@ -99,6 +99,7 @@ struct Vc {
 extern "C" {
 u8* YS__OBJ__get_pos(u8*);
 u8* func_001c16f0(u8*, u8*);
+// Pulls loose prizes within radius `r` of an object toward it (prize vacuum).
 void YS__PRIZE_CA__VacuumRange(u8* o, f32 r) {
     Vc pos(*(Vc*)YS__OBJ__get_pos(o));  // obj_get_attach_or_alt
     u8* e = 0;

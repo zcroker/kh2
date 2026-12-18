@@ -634,6 +634,8 @@ struct Obj2dHeapV { u8 p0[20]; u32 f_14; };
 void Tz__JmDic__CreateWork(void) asm("Tz__JmDic__CreateWork");
 // Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
 extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
+// Allocates the Journal dictionary work data, the character info and its 2D work, and
+// resets the dictionary state.
 void Tz__JmDic__CreateWork(void) {
     jm_dic_work = func_001063c0(0x388, func_00103570());
     // The address of the global is taken before the allocation, so the store after the
@@ -757,6 +759,8 @@ u8* func_00287dc0(void) asm("func_00287dc0");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void Tz__MenuObj__DestroyObj(u8*) asm("Tz__MenuObj__DestroyObj");
 void func_0029e9d0(void) asm("func_0029e9d0");
+// Closes the Journal dictionary screen parts, keeping the ones the next mode `k` still
+// needs.
 /*TARGET 0029aac0*/
 void Tz__JmDic__LeaveAll(s32 k) asm("Tz__JmDic__LeaveAll");
 void Tz__JmDic__LeaveAll(s32 k)
@@ -812,6 +816,8 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // Returns early as soon as any of the menu's sprites is still alive.
 extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
 struct NoTail91 { ~NoTail91() {} };
+// Checks whether any part of the Journal character info page is still shown (probably
+// for a caller that only waits on it).
 /*TARGET 0029ad40*/
 void jm_dic_chara_any_registered(void) asm("jm_dic_chara_any_registered");
 void jm_dic_chara_any_registered(void) {

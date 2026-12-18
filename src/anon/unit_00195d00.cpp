@@ -89,6 +89,8 @@ u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 s32 func_0016a020(u8*) asm("func_0016a020");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_set_flag(s32) asm("worldpoint_set_flag");
+// Save point constructor: base object setup, save point vtable and flags, starts its
+// effect and marks the world point for its area as found.
 void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b) asm("YS__SAVEPOINT__ctor_base");
 void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b)
 {
@@ -115,6 +117,8 @@ u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 s32 func_0016a020(u8*) asm("func_0016a020");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_set_flag(s32) asm("worldpoint_set_flag");
+// Save point constructor: base object setup, save point vtable and flags, starts its
+// effect, and marks the world point for its area as found.
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b) asm("YS__SAVEPOINT__SAVEPOINT");
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b)
 {
@@ -147,6 +151,7 @@ void savepoint_leave(u8* o) {
 namespace n00195fb8 {
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void func_001dc818(u32) asm("func_001dc818");
+// Starts or stops the save point's extra effect when the effect request changes.
 void func_00195fb8(u8* o) asm("func_00195fb8");
 void func_00195fb8(u8* o) {
     YsSavePoint* sp = (YsSavePoint*)o;
@@ -364,6 +369,7 @@ void worldpoint_set_flag(u32 a0) {
 // ---- 001963f8 from src/anon/tiny_auto80_solver.cpp
 namespace n001963f8 {
 extern u8 D_0032da20 asm("D_0032da20");
+// Clears world point flag `a0` (a found save point / world point).
 void worldpoint_clear_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21worldpoint_clear_flagjjjjjjjj");
 void worldpoint_clear_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;
@@ -425,6 +431,7 @@ void func_001964d8(u32 x) {
 // ---- 00196540 from src/anon/batch_w87.cpp
 namespace n00196540 {
 void worldpoint_set_flag(s32) asm("worldpoint_set_flag");
+// Marks world points as found when certain story progress events happen.
 void YS__WORLDPOINT__ProgressCallback(s32 id) asm("YS__WORLDPOINT__ProgressCallback");
 void YS__WORLDPOINT__ProgressCallback(s32 id) {
     switch (id) {
@@ -607,6 +614,7 @@ namespace n001969c0 {
 u32 YS__VM__list_append(...) asm("YS__VM__list_append");
 extern u8 ys_unitscript_slots asm("ys_unitscript_slots");
 u32 YS__UNITSCRIPT__Stop(...) asm("YS__UNITSCRIPT__Stop");
+// Stops unit script slot `a0`: returns its script VM to the free list.
 void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__UNITSCRIPT__Stop");
 void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15, r16;

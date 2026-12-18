@@ -314,6 +314,8 @@ u32 func_001e6b90(void) asm("func_001e6b90");
 u32 pppStartPartMng(u32, u32, u32, u32, f32) asm("pppStartPartMng");
 void ppp_part_mng_free_checked(u32) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(u32) asm("pppDeleteMng");
+// Starts an effect: gets a part manager and starts the effect data in it; frees the
+// manager on failure. Returns 1 on success.
 s32 ryj__EFFECT__start(RyjEffectObj* p, f32 f) asm("ryj__EFFECT__start");
 s32 ryj__EFFECT__start(RyjEffectObj* p, f32 f) {
     s32 ok = 1;
@@ -382,6 +384,7 @@ void EFFECT_color(void* e) {
 
 // ---- 001dc698 from src/anon/tiny_auto80_queue.cpp
 namespace n001dc698 {
+// Sets or clears effect flag bit 21.
 void set_flag_bit21(u8* a0, u32 a1) asm("_Z14set_flag_bit21Phj");
 void set_flag_bit21(u8* ryjEffectObj, u32 a1) {
     a1 &= 0xFF;
@@ -409,6 +412,7 @@ void func_001dc6d0(RyjEffectObj* o) {
 
 // ---- 001dc700 from src/anon/tiny_auto80_queue.cpp
 namespace n001dc700 {
+// Sets or clears effect flag bit 22.
 void set_flag_bit22(u8* a0, u32 a1) asm("_Z14set_flag_bit22Phj");
 void set_flag_bit22(u8* ryjEffectObj, u32 a1) {
     a1 &= 0xFF;
@@ -499,6 +503,8 @@ void EFFECT_free(RyjEffectObj* e) {
 
 // ---- 001dc8c8 from src/anon/auto80_199_queue.cpp
 namespace n001dc8c8 {
+// Fades an effect out over `a1` frames and frees it afterwards (frees it now when `a1`
+// is 0).
 void ryj__EFFECT__fadeout_free(u32 a0, f32 a1) asm("_Z25ryj__EFFECT__fadeout_freejf");
 void ryj__EFFECT__fadeout_free(u32 ryjEffectObj, f32 a1) {
     if (0.0f < a1) {
@@ -644,6 +650,8 @@ namespace n001dcae0 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32* func_001dc670(u8*) asm("func_001dc670");
 void func_001dc878(u8*) asm("func_001dc878");
+// Fades the effect's alpha by its fade speed each frame (clamped at 0), applies it to
+// the effect color, and frees the effect once faded out if it is set to auto-free.
 void ryj__EFFECT__fade(RyjEffectObj* p) asm("ryj__EFFECT__fade");
 void ryj__EFFECT__fade(RyjEffectObj* p)
 {
@@ -851,6 +859,7 @@ extern VObj* ryj_effect_allocator asm("ryj_effect_allocator");
 extern u32 D_01d5bb04 asm("D_01d5bb04");
 extern u32 D_01d5bb08 asm("D_01d5bb08");
 extern u8 D_00352af0 asm("D_00352af0");
+// Frees all effects, their two buffers and turns monochrome effect mode off.
 void ryj__EFFECT__release_all(void) asm("ryj__EFFECT__release_all");
 void ryj__EFFECT__release_all(void) {
     ryj__EFFECT__free_all();
@@ -912,6 +921,8 @@ void ryj__EFFECT__free_all(void) {
 
 // ---- 001dcff0 from src/anon/auto80_199_queue.cpp
 namespace n001dcff0 {
+// Creates and starts an effect: allocates it, finds its effect data and starts it with
+// speed/time `a5`.
 u32 func_001dcff0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5) asm("_Z13func_001dcff0jjjjjf");
 u32 func_001dcff0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5) {
     f32 f20 = a5;
@@ -931,6 +942,8 @@ u32 func_001dcff0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5) {
 
 // ---- 001dd098 from src/anon/auto80_199_queue.cpp
 namespace n001dd098 {
+// Creates and starts an effect from given effect data: allocates it, sets the data and
+// starts it with speed/time `a5`.
 u32 func_001dd098(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5) asm("_Z13func_001dd098jjjjjf");
 u32 func_001dd098(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5) {
     f32 f20 = a5;

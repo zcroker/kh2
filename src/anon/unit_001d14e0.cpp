@@ -250,6 +250,8 @@ void func_001d17b0(u32 missionArg) {
 // ---- 001d1820 from src/anon/batch_w1671.cpp
 namespace n001d1820 {
 void SOUND__createSe(void*) asm("SOUND__createSe");
+// Turns on a mission display's warning state, playing the warning sound the first time
+// when shown.
 void YS__MISSION2D__set_warning(u8* a0) asm("YS__MISSION2D__set_warning");
 void YS__MISSION2D__set_warning(u8* a0) {
     Mission2D* m = (Mission2D*)a0;
@@ -267,6 +269,8 @@ set:
 
 // ---- 001d1878 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1878 {
+// Hides a mission display: if it is shown, calls its hide method through the vtable,
+// then marks it disabled.
 void YS__MISSION2D__disable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YS__MISSION2D__disablejjjjjjjj");
 void YS__MISSION2D__disable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15, r16;
@@ -622,6 +626,8 @@ u32 YS__MISSION_GAUGE__deactivate(u32 a0) {
 namespace n001d1da0 {
 void YS__MISSION2D__send_signal(u8*, s32) asm("YS__MISSION2D__send_signal");
 void func_001d17b0(u8*, s32) asm("func_001d17b0");
+// Sets a mission gauge value clamped to 0..max, sending a signal when it hits empty or
+// full.
 void YS__MISSION_GAUGE__set(u8* p, f32 x) asm("YS__MISSION_GAUGE__set");
 void YS__MISSION_GAUGE__set(u8* p, f32 x)
 {
@@ -707,6 +713,8 @@ void func_001d19e8(void*, s32) asm("func_001d19e8");
 void func_001d16e8(void*, u32, u32) asm("func_001d16e8");
 extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
 extern u8 ys_combocounter_vtable[] asm("ys_combocounter_vtable");
+// Combo counter display constructor: mission display base setup, combo counter vtable
+// and cleared values.
 void YS__COMBOCOUNTER__COMBOCOUNTER(u32* p) asm("YS__COMBOCOUNTER__COMBOCOUNTER");
 void YS__COMBOCOUNTER__COMBOCOUNTER(u32* p) {
     p[1] = 0;
@@ -875,6 +883,7 @@ void mission2d_add_count(u8* p, s32 n, f32 f) {
 // ---- 001d2180 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001d2180 {
 u32 obj_set_clamped_index(u32, u32, u32, u32) asm("_Z21obj_set_clamped_indexjjjj");
+// Resets the combo counter to 0 and clears its flag.
 u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__COMBOCOUNTER__resetjjjj");
 u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -1111,6 +1120,8 @@ V1d24 YS__OBJ__get_dir(O1d24*) asm("YS__OBJ__get_dir");
 void func_0016bd60_1d2418(O1d24*, s32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
+// Starts swimming for the player in the Atlantica style mode: sets the swim direction
+// and speed and plays the swim motion.
 void YS__LMPLAYER__swim(O1d24* o) asm("YS__LMPLAYER__swim");
 void YS__LMPLAYER__swim(O1d24* o)
 {
@@ -1223,6 +1234,7 @@ void YS__INTERVAL_INFO__push(RingW55* r, u32 b, f32 f) {
 // ---- 001d2710 from src/anon/tiny_auto80_queue.cpp
 namespace n001d2710 {
 u32 dk__INFORMATION__closeInformationWindow(...) asm("dk__INFORMATION__closeInformationWindow");
+// Resets a mission information slot and closes its information window if open.
 void func_001d2710(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001d2710jjjjjjjj");
 void func_001d2710(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;

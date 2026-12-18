@@ -340,6 +340,7 @@ u32 func_0023f6f8(u8*) asm("func_0023f6f8");
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 u32 func_0023a918(u8*) asm("func_0023a918");
 void menuobj_set_slot_alpha(Obj*, s32, u32) asm("menuobj_set_slot_alpha");
+// Copies the alpha of each menu model's linked layout or sprite onto the model slot.
 /*TARGET 0023e9f0*/
 void Tz__MenuObj__SyncAlpha(Obj* o) asm("Tz__MenuObj__SyncAlpha");
 void Tz__MenuObj__SyncAlpha(Obj* o)
@@ -372,6 +373,7 @@ u8 func_0023ead0(u8* p, s32 i) { return ((Tz::MenuObjLayout*)p)->field_b60[i]; }
 
 // 0023eae0 (was src/anon/auto80_199_queue.cpp)
 namespace n0023eae0 {
+// Hides parts `a2` to `a3`-1 of a menu 3D model.
 /*TARGET 0023eae0*/
 void Tz__MenuObj__SetHidePartAll(void* a0, u32 a1, s32 a2, s32 a3) asm("_Z27Tz__MenuObj__SetHidePartAllPvjii");
 void Tz__MenuObj__SetHidePartAll(void* a0, u32 a1, s32 a2, s32 a3) {
@@ -641,6 +643,8 @@ void func_00236a58(u8*, u32, u32) asm("func_00236a58");
 void func_0023c100(u8*, u32, u8*, u32) asm("func_0023c100");
 void func_0023f070(u8*, u32, s32) asm("func_0023f070");
 void Tz__Layout__update(u8*) asm("Tz__Layout__update");
+// Creates a menu layout: sets up its image and layout data, plays animation `d` and
+// updates it.
 /*TARGET 0023eea0*/
 void Tz__Layout__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e) asm("Tz__Layout__create");
 void Tz__Layout__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e)

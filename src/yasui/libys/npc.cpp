@@ -99,6 +99,7 @@ void YS__NPC__NPC(YsNpc* p) {
 
 // ---- 0018ac80 from src/anon/tiny_leaf_more.cpp
 namespace n0018ac80 {
+// Tests bit `flag` in the NPC's option flags.
 u32 func_0018ac80(u32 npc, u32 flag, u32 a2, u32 a3) asm("_Z13func_0018ac80jjjj");
 u32 func_0018ac80(u32 npc, u32 flag, u32 a2, u32 a3) {
     u32 word_base = npc, bit_index = flag, r6 = a2, r7 = a3, result = 0u, mask = 0u, word_offset = 0u;
@@ -342,6 +343,8 @@ u32 func_0018b1b8(u32 npc, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0018b1d8 from src/anon/tiny_auto80_queue.cpp
 namespace n0018b1d8 {
+// Returns 1 if the NPC turns its eyes to look at the player when talking (option flags
+// 0x10 and 0x40 off).
 u32 YS__NPC__talk_eye(u32 npc) asm("_Z17YS__NPC__talk_eyej");
 u32 YS__NPC__talk_eye(u32 npc) {
     u32 flags = ((YsNpc*)npc)->option_flags[0];
@@ -618,6 +621,8 @@ Obj_w2370* npc_find_friend_partner(void* npc, s32* out) {
 
 // ---- 0018b988 from src/anon/auto80_199_queue.cpp
 namespace n0018b988 {
+// Makes an NPC step aside for another NPC ahead of it on its route when the two are not
+// friends.
 void npc_check_give_way(u32 npc) asm("_Z18npc_check_give_wayj");
 void npc_check_give_way(u32 npc) {
     u32 self = npc;
@@ -916,6 +921,8 @@ struct W78St {
 };
 void YS__NPC__rtn_action_set_reached(W78St*, s32) asm("YS__NPC__rtn_action_set_reached");
 void npc_rtn_action_reset(W78St*) asm("npc_rtn_action_reset");
+// Ends the NPC's current routine action: saves it, resets it and sets the wait time for
+// its kind.
 void YS__NPC__end_rtn_action(YsNpc* p) asm("YS__NPC__end_rtn_action");
 void YS__NPC__end_rtn_action(YsNpc* p) {
     W78St* s = (W78St*)&p->rtn_action;

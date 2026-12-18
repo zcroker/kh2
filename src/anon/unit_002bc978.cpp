@@ -108,6 +108,7 @@ s32 table_find_two_words(E2bc* t, s32 a, s32 b) {
 
 // ---- 002bca48 from src/anon/tiny_auto80_queue.cpp
 namespace n002bca48 {
+// Returns the slot of the sound bank entry with data id `a1` in a 27-entry table, or -1.
 s32 table_find_word(s32 seBankEntry, u32 a1) asm("_Z15table_find_wordij");
 s32 table_find_word(s32 seBankEntry, u32 a1) {
     s32 end = seBankEntry + 324;
@@ -338,6 +339,7 @@ loop:
 
 // ---- 002bce10 from src/anon/tiny_auto80_queue.cpp
 namespace n002bce10 {
+// Sets the flag of the sound bank entry whose id is `a1` in a 27-entry table.
 void find_entry12_set_flag(u32* a0, u32 a1) asm("_Z21find_entry12_set_flagPjj");
 void find_entry12_set_flag(u32* a0, u32 a1) {
     u32* end = (u32*)((u8*)a0 + 324);
@@ -1046,6 +1048,8 @@ void YS__LIBRETTO__Free(u32) asm("YS__LIBRETTO__Free");
 void func_00170320(s32) asm("func_00170320");
 extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
+// World map story scene destructor (second copy): deletes its child objects, frees the
+// file buffer and story slot, and clears the current instance.
 void worldmap__Libretto__dtor_2(u8* p) asm("worldmap__Libretto__dtor_2");
 void worldmap__Libretto__dtor_2(u8* p) {
     func_002be148(p);
@@ -1073,6 +1077,8 @@ void func_00170320(s32) asm("func_00170320");
 union U003617fc { u32 v; u8 c; };
 extern U003617fc worldmap_libretto_current asm("worldmap_libretto_current");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
+// World map story scene destructor: deletes its child objects, frees the file buffer and
+// the story slot, and clears the current instance.
 void worldmap__Libretto__dtor(u8* p) asm("worldmap__Libretto__dtor");
 void worldmap__Libretto__dtor(u8* p) {
     func_002be148(p);

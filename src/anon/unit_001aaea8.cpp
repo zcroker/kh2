@@ -27,6 +27,8 @@
 // 001aaea8 (from src/anon/batch_w1811.cpp)
 namespace n001aaea8 {
 struct W1811Tex { s32 fmt; s32 tbp; s32 tw; s32 th; u8 pad[2]; u8 dw; u8 dh; };
+// Builds the GS TEX0 register value for font page `n` (texture base, width, palette and
+// format).
 u64 font_make_tex0(W1811Tex* t, s32 n) asm("font_make_tex0");
 u64 font_make_tex0(W1811Tex* t, s32 n) {
     s32 q = n / (((1 << t->tw) / t->dw) * ((1 << t->th) / t->dh));

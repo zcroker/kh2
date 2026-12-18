@@ -84,6 +84,8 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__MATH__Bezier4(W1781Vec* out, W1781Obj* self, f32 t) asm("YS__MATH__Bezier4");
 
 
+// World map warp step: moves the object along a Bezier curve over the warp time, then
+// snaps it to the end position.
 void worldmap__Warp__exec(W1781Obj* self, void* obj) asm("worldmap__Warp__exec");
 void worldmap__Warp__exec(W1781Obj* self, void* obj) {
     W1781Vec v;

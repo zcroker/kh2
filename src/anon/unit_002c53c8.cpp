@@ -94,6 +94,8 @@ u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 namespace n002c5508 {
 extern u8 dk_wm_obj_vtable asm("dk_wm_obj_vtable");
 u32 YS__STDOBJ__STDOBJ_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
+// World map object base constructor: standard object setup, world map vtable and flags,
+// no effect.
 u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ_base");
 u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     WmObj* wmObj = (WmObj*)a0;
@@ -108,6 +110,8 @@ u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
     wmObj->effect = 0;
     return ret;
 }
+// World map object constructor: standard object setup, world map vtable and flags, no
+// effect.
 u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ");
 u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     WmObj* wmObj = (WmObj*)a0;
@@ -355,6 +359,8 @@ void dk__WM_LANDING_INFO__start(s32) asm("dk__WM_LANDING_INFO__start");
 void func_002c8648() asm("func_002c8648");
 void dk__WM_GLANDING_INFO__start(s32) asm("dk__WM_GLANDING_INFO__start");
 void func_002ca0a8() asm("func_002ca0a8");
+// World map: shows or hides the landing info windows (normal and gummi) for the object
+// the player ship is near.
 void worldmap__Player__update_landing_info(void* self, S5a48* o) asm("worldmap__Player__update_landing_info");
 void worldmap__Player__update_landing_info(void* self, S5a48* o) {
     if (worldmap__Event__isActive() != 0) return;

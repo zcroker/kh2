@@ -22,6 +22,8 @@ typedef unsigned int W1820u128 __attribute__((mode(TI)));
 namespace n0014b7a8 {
 u32 dk__RectBase__createPacket(u32, u32, u32, u32) asm("_Z26dk__RectBase__createPacketjjjj");
 extern u8 D_00349dc0 asm("D_00349dc0");
+// Rectangle sprite constructor: creates the GS packet and sets the vtable and packet
+// header fields.
 /*TARGET 0014b7a8*/
 u32 rect_sprite_ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16rect_sprite_ctorjjjj");
 u32 rect_sprite_ctor(u32 a0, u32 a1, u32 a2, u32 a3) {

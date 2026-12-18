@@ -1491,6 +1491,7 @@ static inline __attribute__((always_inline)) void DelA322c98(O322c98* o)
         }
     }
 }
+// Menu 3D model deleting destructor: destroys it once, frees its parts and the object.
 /*TARGET 00322c98*/
 void Tz__MenuObj__dtor_delete(O322c98* o) asm("Tz__MenuObj__dtor_delete");
 void Tz__MenuObj__dtor_delete(O322c98* o)

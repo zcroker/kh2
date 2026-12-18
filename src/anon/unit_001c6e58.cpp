@@ -94,6 +94,8 @@ void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b)
     o->b16 = -1;
 }
 
+// Prize effect landing phase setup: inits the object from its source, clears its
+// velocity, and sets its life (900), owner data and timers.
 void YS__PRIZEEFFECT__phase_land(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) asm("YS__PRIZEEFFECT__phase_land");
 void YS__PRIZEEFFECT__phase_land(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) {
     obj_init_from_src(o, s->f9f4, a, b);

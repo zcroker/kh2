@@ -74,6 +74,7 @@ ITEM_EFFECT::~ITEM_EFFECT() {
     s_list.Remove(this);
 }
 
+// Uses an item effect: starts its PAX effect at the user's hit collision (or position).
 void ITEM_EFFECT::use(void) {
     HIT h;
     h.n = 0;

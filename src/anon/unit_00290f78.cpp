@@ -96,6 +96,8 @@ void func_00290f78_is(...) asm("_ZN2Tz8ItemStat8ClearSeqEv");
 u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");
 void func_00291510_is(...) asm("Tz__ItemStat__Update");
 void func_00291ba8_is(...) asm("func_00291ba8");
+// Recomputes the shown stats for an item change: base, item bonuses, checks and the
+// final values.
 void ItemStat::UpdateNowStat(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     u32 s19 = (u32)a1;
     u32 self = (u32)this;

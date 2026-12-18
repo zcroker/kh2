@@ -154,6 +154,8 @@ void dk__JumpEffect__in(void) asm("dk__JumpEffect__in");
 void dk__KeyHoleJumpEffect__in(void) asm("dk__KeyHoleJumpEffect__in");
 void dk__FadeBlackJumpEffect__in(void) asm("dk__FadeBlackJumpEffect__in");
 void dk__StopJumpEffect__in(void) asm("dk__StopJumpEffect__in");
+// Starts the map jump transition effect by type (normal, keyhole, fade to black or
+// stop), or skips it.
 void dk__JumpEffect__inByType(void) asm("dk__JumpEffect__inByType");
 void dk__JumpEffect__inByType(void) {
     if (YS__SIGNAL__Call(0, 0)) {

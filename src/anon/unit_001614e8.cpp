@@ -1040,6 +1040,7 @@ static inline QW_w271 Cross_w271(const QW_w271& a, const QW_w271& b)
 struct Poly_w271 { QW_w271* v[4]; s32 n; };
 extern s32 D_0034c780[] asm("D_0034c780");
 extern s32 D_0034c790[] asm("D_0034c790");
+// Returns 1 if a point is inside a polygon when seen from above (XZ plane), else 0.
 /*TARGET 00162408*/
 s32 polygon_contains_point_xz(Poly_w271* o, QW_w271* pt) asm("polygon_contains_point_xz");
 s32 polygon_contains_point_xz(Poly_w271* o, QW_w271* pt) {
@@ -1089,6 +1090,8 @@ struct Poly1941 { V1941* v[4]; s32 n; };
 // --- 00162560: is the point inside the polygon (every edge cross product faces away from the normal)
 extern s32 D_0034c780[] asm("D_0034c780");
 extern s32 D_0034c790[] asm("D_0034c790");
+// Returns 1 if a point on a polygon's plane is inside the polygon (3 or 4 sides), else
+// 0.
 /*TARGET 00162560*/
 s32 polygon_contains_point(Poly1941* o, V1941* p, V1941* nrm) asm("polygon_contains_point");
 s32 polygon_contains_point(Poly1941* o, V1941* p, V1941* nrm) {
@@ -1116,6 +1119,8 @@ struct V4w273 {
   }
 } __attribute__((aligned(16)));
 struct Src273 { V4w273* v[4]; s32 n; };
+// Builds the 8 corners of a prism from a polygon (3 or 4 sides), repeated for top and
+// bottom.
 /*TARGET 001626e0*/
 void poly_to_prism_vertices(Src273* p, V4w273* m) asm("poly_to_prism_vertices");
 void poly_to_prism_vertices(Src273* p, V4w273* m) {
@@ -1200,6 +1205,8 @@ static inline V1628 add(const V1628& a, const V1628& b) {
     return r;
 }
 s32 polygon_contains_point(V1628**, V1628*) asm("polygon_contains_point");
+// Checks whether a ray segment hits a polygon: finds where the ray crosses the polygon's
+// plane (front side only, 0 <= t <= 1) and tests if that point is inside.
 /*TARGET 001628d8*/
 s32 segment_polygon_intersect(Ray1628* ray, V1628** pp, V1628* n, V1628* out) asm("segment_polygon_intersect");
 s32 segment_polygon_intersect(Ray1628* ray, V1628** pp, V1628* n, V1628* out)

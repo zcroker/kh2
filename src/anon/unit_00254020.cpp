@@ -2831,6 +2831,7 @@ namespace n00258120 {
 u32 YS__MEMBER__MEMBER(...) asm("YS__MEMBER__MEMBER");
 // obj_set_header_bytes
 extern u8 D_0035f060 asm("D_0035f060");
+// Static constructor that sets up a global member data block.
 /*TARGET 00258120*/
 void func_00258120(u32 a0, u32 a1) asm("_Z13func_00258120jj");
 void func_00258120(u32 a0, u32 a1) {

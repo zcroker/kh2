@@ -1076,6 +1076,7 @@ namespace n001e02b8 {
 struct Ent { u16 a; u16 id; u8 pad[76]; };
 struct Hdr { u8 pad[8]; s32 n; };
 struct Obj { Hdr* h; Ent* e; };
+// Returns the PAX entry with `id` in an object's list, or 0.
 Ent* gap_001e02b8(Obj* o, u32 id) asm("gap_001e02b8");
 Ent* gap_001e02b8(Obj* o, u32 id) {
     s32 n = o->h->n;

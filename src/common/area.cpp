@@ -304,6 +304,8 @@ void area_start_thread(AREA* a) {
     TASK_MANAGER__create_thread(field_task_manager, 1, 5000, AREA__mainThread, 0x2000);
 }
 
+// Starts loading area `area` of world `world` at entrance `entrance` with default
+// layout, event and battle settings.
 void area_start_by_entrance(u32 world, u32 area, u32 entrance) {
     struct {
         u8 world, area, entrance, pad;
@@ -319,6 +321,8 @@ void area_start_by_entrance(u32 world, u32 area, u32 entrance) {
     area_start_thread((AREA*)&s);
 }
 
+// Leaves the current area: locks the pads, kills field tasks, shuts down the area, PAX
+// effects and monochrome mode, and frees the area allocator.
 void AREA__Exit(void) {
     area_running = 0;
     pad_lock_all();

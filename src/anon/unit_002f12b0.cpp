@@ -69,6 +69,8 @@ void dk__Turn__start(void* sv, f32 deg, u32 h, f32 t, s32 flag) {
 union F25 { f32 f; u8 c; };
 struct O21 { u32 f0; u32 h; f32 time; f32 dflt; f32 speed; f32 val; };
 extern F25 D_00349e10_u asm("dk_vsync_func_frame_time");
+// Turn step: moves the angle by speed times frame time; after the time runs out sets the
+// final angle and returns 0, else returns 1.
 s32 dk__Turn__exec(void* ov) {
     O21* o = (O21*)ov;
     if (!YS__OBJ__is_valid(o->h)) return 0;

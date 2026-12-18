@@ -183,6 +183,8 @@ void ppp_rot_matrix_yxz(void*, void*) asm("ppp_rot_matrix_yxz");
 static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
+// Effect program that builds the part matrix: Y-X-Z rotation, per-axis scale and
+// position.
 /*TARGET 001f0ea8*/
 void pppMatrixLoopYXZ(u8* o, u32 a1, PppCmd* x) asm("pppMatrixLoopYXZ");
 void pppMatrixLoopYXZ(u8* o, u32 a1, PppCmd* x) {

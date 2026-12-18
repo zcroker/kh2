@@ -358,6 +358,7 @@ struct C34e0 { u8 v:8; };
 typedef struct E34e0 { u8 b0, b1, b2, b3; u8 pad[0xe]; u16 h12; } E34e0;
 extern u8 saveram_battle[] asm("saveram_battle");
 E34e0* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
+// Removes `a1` of an item from the stock (or clears its owned bit for single items).
 void YS__ITEM__ReduceBackyard(s32 a0, s32 a1) asm("YS__ITEM__ReduceBackyard");
 void YS__ITEM__ReduceBackyard(s32 a0, s32 a1) {
     E34e0* e = YS__ITEM_TABLE__Get(a0);
@@ -486,6 +487,8 @@ void func_001a3710() {
     } while (s0 < 4);
 }
 
+// Builds a message that names item `a1` with an icon code (the item's own icon when `a2`
+// is negative); returns its length.
 u32 YS__ITEM__MakeMessage(u8* a0, u32 a1, s32 a2) asm("_Z21YS__ITEM__MakeMessagejjjj");
 u32 YS__ITEM__MakeMessage(u8* a0, u32 a1, s32 a2) {
     u8* s1 = a0;

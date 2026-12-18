@@ -248,6 +248,7 @@ u32 func_001208a8(O* o) { return o->h->field_10; }
 
 // 001208b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001208b8 {
+// Returns the bone hierarchy data of a skeleton model, or 0 when it has none.
 /*TARGET 001208b8*/
 u32 kn__ModelSKL__getHrc(u8* a0) asm("_Z20kn__ModelSKL__getHrcPh");
 u32 kn__ModelSKL__getHrc(u8* a0) {

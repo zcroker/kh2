@@ -231,6 +231,8 @@ static inline QWord operator-(const QWord& a, const QWord& b)
 }
 struct Cea { s32 state; u32 b0 : 1; u32 b1 : 1; u32 rest : 30; };
 void Tz__Mg2DTron__CreateSeq(u8*, u32, u32) asm("Tz__Mg2DTron__CreateSeq");
+// Light Cycle minigame: on left/right pad input, plays the turn arrow animation and sets
+// the bike's turn state (1 left, 2 right).
 void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad) asm("YS__LIGHTCYCLE__check_turn");
 void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad) {
     u64 b = *pad;
@@ -456,6 +458,8 @@ void func_0017f488_edc0(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
 void func_0016bd60_edc0(u8*, u32) asm("func_0016bd60");
 void func_00198860(u8*, u32) asm("func_00198860");
+// Light Cycle player setup: creates the bike, attaches the player to it, links the
+// motions and starts the riding pose.
 void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) asm("YS__OBJ__VTABLE_TRPLAYER__initialize");
 void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) {
     func_001780d8(p);
@@ -475,6 +479,8 @@ void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) {
 
 // ---- 001cee80 gap (never-written function)
 namespace g001cee80 {
+// Sets the movement direction of an attached object: +1 or -1 along X from its owner's
+// speed, or its own facing when still.
 void func_001cee80(YsObj1ce6e8* p) asm("func_001cee80");
 void func_001cee80(YsObj1ce6e8* p) {
     YsObj1ce6e8* o = p;

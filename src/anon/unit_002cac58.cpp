@@ -225,6 +225,7 @@ u32 worldmap__CloseUpCamera__dtor_delete(u32 self, u32 a1, u32 a2, u32 a3) {
 namespace n002cb0e8 {
 
 
+// Starts a world map close-up camera on an object and adds it to the camera manager.
 void func_002cb0e8(u32 a0, u32 a1, f32 a2) asm("func_002cb0e8");
 void func_002cb0e8(u32 a0, u32 a1, f32 a2) {
     u32 s1 = a0;

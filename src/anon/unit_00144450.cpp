@@ -213,6 +213,7 @@ void dk__Aabbox__setMerge(Box144860* __restrict o, Box144860* a, Box144860* b) {
 // 00144908 (was src/anon/batch_wcx.cpp)
 namespace n00144908 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
+// Returns the center point of an axis-aligned box.
 /*TARGET 00144908*/
 void dk__Aabbox__getCenter(f32* b, V4* out) asm("dk__Aabbox__getCenter");
 void dk__Aabbox__getCenter(f32* b, V4* out)
@@ -448,6 +449,8 @@ extern f32 D_00348d40[] asm("D_00348d40");
     } \
 } while (0)
 union O144e50 { s16 v; u8 c; };
+// Converts a float bounding box to integer collision box coordinates (expanded by a
+// margin, scaled for mode).
 /*TARGET 00144e50*/
 void aabbox_quantize(O144e50* out, f32* in, s32 mode) asm("aabbox_quantize");
 void aabbox_quantize(O144e50* out, f32* in, s32 mode)

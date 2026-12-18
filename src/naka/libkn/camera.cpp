@@ -631,6 +631,7 @@ static inline void vu_minv(f32 (*d)[4], f32 (*s)[4]) {
                  "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsqc2 $vf4, 48(%0)"
                  : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
+// Gets the camera eye position by inverting its view matrix.
 f32* kn__Camera__getEyeFromMatrix(f32* out, kn::CameraLayout* o) asm("kn__Camera__getEyeFromMatrix");
 f32* kn__Camera__getEyeFromMatrix(f32* out, kn::CameraLayout* o) {
     f32 m[4][4] __attribute__((aligned(16)));

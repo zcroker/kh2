@@ -42,6 +42,8 @@ W1595Fns* campmenu_find_entry(s32) asm("campmenu_find_entry");
 extern volatile s32 D_0035f3d4v asm("tz_menu_priority");
 struct W1595Pair { s16 a, b; };
 extern W1595Pair campmenu_saved_priority asm("campmenu_saved_priority");
+// Opens the camp (pause) menu with screen `id`: sets the pause sound, saves the
+// priority, starts the menu base and cursor and runs the screen's init.
 /*TARGET 00252fe8*/
 void Tz__CampMenu__Init(s32 id) asm("Tz__CampMenu__Init");
 void Tz__CampMenu__Init(s32 id) {

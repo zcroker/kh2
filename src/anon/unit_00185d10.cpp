@@ -235,6 +235,8 @@ void _ZN2YS3ACT4pushEPc(u32 a0, u32 a1) asm("_ZN2YS3ACT4pushEPc");
 
 // 186020
 namespace src7 {
+// Battle object leave request: clears its attacks and hit mark effect, then runs the
+// object leave request.
 void YS__BTLOBJ___OVR_leave_req(u32 a0) asm("YS__BTLOBJ___OVR_leave_req");
 void YS__BTLOBJ___OVR_leave_req(u32 a0) {
     u32 s0 = a0;
@@ -455,6 +457,8 @@ static inline bool flags_2_and_40(u32 fl) {
 
 // 1863a8
 namespace src13 {
+// Small damage reaction: chooses an air hitback, a tornado (when jumping) or a ground
+// hitback, breaking any fly-blow action first.
 void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) asm("YS__BTLOBJ__exec_damage_small");
 void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) {
     if (YS_BTL(p)->ctl_btl->flags_8 & 0x10) {
@@ -779,6 +783,8 @@ void btl_blow(u8* self, const FV& v) asm("_ZN2YS6BTLOBJ4blowERKN2kn7FVectorE");
 
 // 186888
 namespace src18 {
+// Blows an object back along `v` (horizontal direction times strength, with upward
+// speed) and starts the blow action.
 void btl_blow(u8* self, const FV& v) asm("_ZN2YS6BTLOBJ4blowERKN2kn7FVectorE");
 void btl_blow(u8* self, const FV& v)
 {
@@ -945,6 +951,8 @@ namespace src21 {
 // 186a90
 namespace src21 {
 using namespace n00186a90;
+// Sets an object's hitback direction and strength (negative strength pushes the other
+// way), adding the target's extra hitback.
 void YS__BTLOBJ__set_hitback(Ent* p, QWord* v, f32 k) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 void YS__BTLOBJ__set_hitback(Ent* p, QWord* v, f32 k)
 {
@@ -1803,6 +1811,7 @@ u32 YS__ACT__TABLE__search(u32* t, u32 b, u32 c, u32 d) asm("_Z22YS__ACT__TABLE_
 
 // 187ab8
 namespace src40 {
+// Finds the entry named `b` in a 128-entry action table; returns its address, or 0.
 u32 YS__ACT__TABLE__search(u32* t, u32 b, u32 c, u32 d) asm("_Z22YS__ACT__TABLE__searchjjjj");
 u32 YS__ACT__TABLE__search(u32* t, u32 b, u32 c, u32 d) {
   u32 r = 0;
@@ -2084,6 +2093,7 @@ void _ZN9W1637TabAIvE5ClearEv(s32*) asm("_ZN9W1637TabAIvE5ClearEv");
 
 // 187ef0
 namespace src45 {
+// Pushes action `v` onto the end of a 16-entry action ring (ignored when full).
 void YS__ACT__queue_push(Ring16* r, s32 v) asm("YS__ACT__queue_push");
 void YS__ACT__queue_push(Ring16* r, s32 v) {
     s32 i = r->head;
@@ -2265,6 +2275,8 @@ void _ZN9W1637TabAIvE5ClearEv(u32*) asm("_ZN9W1637TabAIvE5ClearEv");
 
 // 1882a8
 namespace src48 {
+// Pushes the next action chosen from the object's action table to the front of its
+// 16-entry action queue.
 void YS__ACT__queue_push_front(u8* p) asm("YS__ACT__queue_push_front");
 void YS__ACT__queue_push_front(u8* p) {
     u32 v = _Z22YS__ACT__TABLE__searchjjjj(YS_ACT(p)->table);
@@ -2290,6 +2302,8 @@ u32 act_owner_vm_syscallback(u8*, u32, u32*, u32) asm("act_owner_vm_syscallback"
 
 // 188340
 namespace src49 {
+// Runs action callback `i` of an object's action script with the given arguments (the
+// owner by default).
 u32 YS__ACT__callback(u8* p, s32 i, u32* a2, u32 a3) asm("YS__ACT__callback");
 u32 YS__ACT__callback(u8* p, s32 i, u32* a2, u32 a3) {
     u8* t = YS_ACT(p)->desc;

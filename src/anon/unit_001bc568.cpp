@@ -47,6 +47,8 @@ s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 s32 YS__OBJ__is_exist(B1bc*) asm("YS__OBJ__is_exist");
 s32 YS__SACRIFICE__GetCommandStatus(E1bc*) asm("YS__SACRIFICE__GetCommandStatus");
 s32 YS__MISSION__info_flag_bit1(void) asm("YS__MISSION__info_flag_bit1");
+// Returns 1 if the Drive command can be used now: no lock, Sora can act, not in certain
+// modes, and enough Drive gauge.
 s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) asm("YS__COMMAND_SLOT__CanDrive");
 s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) {
     if (elem_is_menu(e)) return 1;
@@ -365,6 +367,7 @@ u8 func_001bcde0(u8* p, s32 i) {
 namespace n001bce00 {
 void func_001bc720(void*) asm("func_001bc720");
 void YS__COMMAND_MENU__set_cursor(YsCmdMenu*, s32) asm("YS__COMMAND_MENU__set_cursor");
+// Moves the command menu cursor back onto the remembered command after the list changes.
 void YS__COMMAND_MENU__resync_cursor(YsCmdMenu* p) asm("YS__COMMAND_MENU__resync_cursor");
 void YS__COMMAND_MENU__resync_cursor(YsCmdMenu* p)
 {
@@ -905,6 +908,7 @@ void YS__PLAYER_COMMAND___decide(u8* p) {
 
 // ---- 001bd918 from src/anon/auto80_199_queue.cpp
 namespace n001bd918 {
+// Uses a command from the command menu if it can be chosen now; returns 1 if used.
 u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 commandElemArg, u32 a2) asm("_Z34YS__PLAYER_COMMAND__decide_commandjjj");
 u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 commandElemArg, u32 a2) {
     u32 commandElem = commandElemArg;
@@ -991,6 +995,7 @@ L001bdae0:
 
 // ---- 001bdb10 from src/anon/auto80_199_queue.cpp
 namespace n001bdb10 {
+// Opens command submenu `a1` (closing any open ones); returns 0 if it is already open.
 u32 func_001bdb10(u32 a0, u32 a1) asm("_Z13func_001bdb10jj");
 u32 func_001bdb10(u32 a0, u32 a1) {
     u32 s0 = a0;
@@ -1761,6 +1766,8 @@ s32 YS__OBJ__is_exist(YsCmdObj*) asm("YS__OBJ__is_exist");
 u32 func_0016a070(YsCmdObj*) asm("func_0016a070");
 u32 YS__OBJPART__GetTargetCommand(u32) asm("YS__OBJPART__GetTargetCommand");
 void YS__COMMAND_MENU__add(YsCmdMenu*, u32, s32, s32) asm("YS__COMMAND_MENU__add");
+// Builds the field command list (Triangle commands) from the party members that have a
+// target command.
 void YS__FIELD_COMMAND__make(u8* p) asm("YS__FIELD_COMMAND__make");
 void YS__FIELD_COMMAND__make(u8* p)
 {
@@ -1977,6 +1984,7 @@ static inline f32 frand(void) {
 static inline f32 rrange(f32 lo, f32 hi) {
     return lo + frand() * (hi - lo);
 }
+// Prize object constructor: random facing, item id, scale and its starting motion.
 void prize_obj_ctor(u8* p, u32* src, u32 arg, u32 owner, f32 f) asm("prize_obj_ctor");
 void prize_obj_ctor(u8* p, u32* src, u32 arg, u32 owner, f32 f) {
     YS__OBJ__OBJ(p, *src, src, 4, arg, rrange(-3.1415927f, 3.1415927f));
@@ -2001,6 +2009,8 @@ void YS__OBJ__OBJ(void*, u32, void*, s32, s32, f32) asm("YS__OBJ__OBJ");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 static inline f32 rf() { rand_state = rand_state * 0x10dcd; return (f32)rand_state * 2.3283064e-10f; }
 static inline f32 rnd2(f32 lo, f32 w) { return lo + rf() * w; }
+// Prize box (dropped item) constructor: random facing, item id, scale and its starting
+// motion.
 void YS__PRIZEBOX__PRIZEBOX(u8* a0, u32* a1, s32 a2, u32 a3, f32 f) asm("YS__PRIZEBOX__PRIZEBOX");
 void YS__PRIZEBOX__PRIZEBOX(u8* a0, u32* a1, s32 a2, u32 a3, f32 f) {
     YS__OBJ__OBJ(a0, *a1, a1, 4, a2, rnd2(-3.1415927f, 6.2831855f));

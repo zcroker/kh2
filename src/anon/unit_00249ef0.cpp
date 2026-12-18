@@ -148,6 +148,8 @@ extern u32 trte_sel asm("trte_sel");
 extern u8* trte_layout asm("trte_layout");
 extern u8* D_0035ed7c asm("D_0035ed7c");
 extern u8* trte_item_info_layout asm("trte_item_info_layout");
+// Menu control loop for a small pause menu: exits when nothing is open, otherwise runs
+// the top or selection step.
 /*TARGET 0024a270*/
 u32 Tz__TRTE__Control(void) asm("Tz__TRTE__Control");
 u32 Tz__TRTE__Control(void) {

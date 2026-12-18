@@ -47,6 +47,8 @@ void dk_monochrome_apply(void) {
 
 // 0013a8f8 (from src/anon/auto80_199_queue.cpp)
 namespace n0013a8f8 {
+// Turns monochrome (black and white) mode on or off from the current area's info, used
+// for Timeless River.
 void dk__Monochrome__init(void) asm("dk__Monochrome__init");
 void dk__Monochrome__init(void) {
     u32 a0;
@@ -211,6 +213,7 @@ void dk__COMMAND_ONE__draw(W1790Obj* o) {
 namespace n0013ac60 {
 extern u8 D_00348000 asm("D_00348000");
 u32 YI__SEQUENCE__SetNumber(...) asm("YI__SEQUENCE__SetNumber");
+// Sets the number shown in a command menu entry and its animation from the table.
 u32 func_0013ac60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0013ac60");
 u32 func_0013ac60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
@@ -631,6 +634,7 @@ void func_0013b348(u32 a0) {
 
 // 0013b3f8 (from src/anon/auto80_199_queue.cpp)
 namespace n0013b3f8 {
+// Recreates the command menu's sprites and objects and turns it back on.
 void command_draw_global_recreate(void) asm("command_draw_global_recreate");
 void command_draw_global_recreate(void) {
     u32 instance = dk_command_draw_instance;
@@ -649,6 +653,7 @@ void command_draw_global_recreate(void) {
 
 // 0013b458 (from src/anon/auto80_199_queue.cpp)
 namespace n0013b458 {
+// Shuts down the command menu: removes its parts and deletes the instance.
 void dk_command_draw_shutdown(void) asm("dk_command_draw_shutdown");
 void dk_command_draw_shutdown(void) {
     dk__COMMAND_DRAW__leaveAll();
@@ -898,6 +903,7 @@ namespace n0013b988 {
 extern u32 D_003484a8[] asm("D_003484a8");
 extern u32 D_003484f8[] asm("D_003484f8");
 extern u32 D_003484d0[] asm("D_003484d0");
+// Returns a command menu color/value from one of three tables by the flags.
 u32 table_by_arg_flags(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("table_by_arg_flags");
 u32 table_by_arg_flags(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {                       
     u32 i = a2 & 0xFF;
@@ -1068,6 +1074,8 @@ extern u32 D_00348470[][3] asm("D_00348470");
 extern u32 D_00348440[][3] asm("D_00348440");
 u32 entry168_by_index(u32, u32) asm("entry168_by_index");
 struct Fl6 { u16 on : 1; u16 rest : 15; u8 On() { return on; } };
+// Picks the command menu slot colors for an override command (such as a reaction or
+// limit), flagging `changed` when the slot entry differs from the override.
 void dk__COMMAND_DRAW__checkOverRide(u32 a0, Fl6* fl, u32 a2, s32 col, u8* changed, s32 row, u32* outA, u32* outB) asm("dk__COMMAND_DRAW__checkOverRide");
 void dk__COMMAND_DRAW__checkOverRide(u32 a0, Fl6* fl, u32 a2, s32 col, u8* changed, s32 row, u32* outA, u32* outB)
 {
@@ -1865,6 +1873,8 @@ void command_draw_global_reset(void) asm("command_draw_global_reset");
 u8* get_global_358050(void) asm("get_global_358050");
 void dk__Sprite__initSqd(u8*, u32, u8*, u32) asm("dk__Sprite__initSqd");
 void command_draw_global_set_f2b0(f32) asm("command_draw_global_set_f2b0");
+// Sets the picture for the special command (reaction/limit) slot of the command menu,
+// gray when disabled.
 void dk__COMMAND_DRAW__setSpecialCommandImage(u32 a, u32 b) asm("dk__COMMAND_DRAW__setSpecialCommandImage");
 void dk__COMMAND_DRAW__setSpecialCommandImage(u32 a, u32 b) {
     u8* s;
@@ -2126,6 +2136,8 @@ u32 dk__GAUGE_DRAW__drawEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0013daf8 (from src/anon/auto80_199_queue.cpp)
 namespace n0013daf8 {
+// Turns the HUD gauges back on: re-shows 2D groups 3 to 6 and resets their local pause
+// state (skipped when the gauge draw is disabled).
 void dk__GAUGE_DRAW__on(void) asm("dk__GAUGE_DRAW__on");
 void dk__GAUGE_DRAW__on(void) {
     if (D_003485fc == 0) {

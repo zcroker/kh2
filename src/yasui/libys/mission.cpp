@@ -271,6 +271,8 @@ void func_001bb740(s32 a) {
     YS__MISSION__complete(ys_mission_current, 16, a);
 }
 
+// Mission success end: plays the end sound, starts the mission camera, then either moves
+// to the complete state or ends in game over.
 void func_001bb768(void) {
     YS__MISSION__play_se_if(MISSION_W->info->field_18);
     *(u32*)&MISSION_W->field_a0.field_14 = 2;
@@ -412,6 +414,8 @@ void YS__MISSION__Quit(s32 m) {
     YS__JUMPER__exec(buf, 0x40000000);
 }
 
+// Mission failure that ends in game over: uses the special game over mode for some
+// mission types, the normal one otherwise.
 void mission_end_gameover(void) {
     u8 k = ys_mission_current->info->type;
     func_001bb468();
@@ -436,6 +440,7 @@ s32 mission_get_info_field_e(void) {
     return 1;
 }
 
+// Passes an action to the current mission's score counter, if scoring is on.
 void YS__MISSION__score_on_exec(u32 execArg) {
     u32 execId = execArg;
     if (func_001bb4a0() == 0) {
@@ -451,6 +456,7 @@ void YS__MISSION__score_on_exec(u32 execArg) {
     return YS__MISSION_SCORE__on_exec((u8*)&mission->score, execId);
 }
 
+// Passes an attack hit to the current mission's score counter, if scoring is on.
 void YS__MISSION__score_on_attack(u32 attackArg) {
     u32 attackId = attackArg;
     if (func_001bb4a0() == 0) {

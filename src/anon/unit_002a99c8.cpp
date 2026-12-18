@@ -198,6 +198,7 @@ void Tz__JmNewInfo__CheckNavi(...) asm("Tz__JmNewInfo__CheckNavi");
 void Tz__JmNewInfo__CheckSynthesis(...) asm("Tz__JmNewInfo__CheckSynthesis");
 void Tz__JmNewInfo__CheckStory(...) asm("Tz__JmNewInfo__CheckStory");
 void Tz__JmNewInfo__CheckPuzzle(...) asm("Tz__JmNewInfo__CheckPuzzle");
+// Checks every Journal category for new info.
 void JmNewInfo::CheckAll() {
     Tz__JmNewInfo__CheckChara();
     Tz__JmNewInfo__CheckAnsem();
@@ -2392,6 +2393,8 @@ void Tz__JmComplete__CheckQuest()
 namespace n002ad7d0 {
 u8* func_00294000(s32) asm("func_00294000");
 extern JmSram* jm_complete_flags asm("jm_complete_flags");
+// Returns 1 if quest `id` (or all quests when negative) is complete in the Journal, else
+// 0.
 s32 Tz__JmComplete__isQuestComp(s32 id) asm("Tz__JmComplete__isQuestComp");
 s32 Tz__JmComplete__isQuestComp(s32 id)
 {
@@ -2421,6 +2424,7 @@ extern union { U17_GotBits* p; s32 v; } U17_D_0035f620_u asm("jm_complete_flags"
 extern s32 jm_complete_done asm("jm_complete_done");
 U17_GotList* func_00294000(u32) asm("func_00294000");
 s32 Tz__JmMiniGame__isPlay(u32) asm("Tz__JmMiniGame__isPlay");
+// Marks each played minigame as complete for the Journal completion count.
 void Tz__JmComplete__CheckMiniGame(void) asm("Tz__JmComplete__CheckMiniGame");
 void Tz__JmComplete__CheckMiniGame(void) {
     s32 i;
@@ -2441,6 +2445,8 @@ void Tz__JmComplete__CheckMiniGame(void) {
 namespace n002ad950 {
 u8* func_00294000(s32) asm("func_00294000");
 extern JmSram* jm_complete_flags asm("jm_complete_flags");
+// Returns 1 if minigame `id` (or all minigames when negative) is complete in the
+// Journal, else 0.
 s32 Tz__JmComplete__isMiniGameComp(s32 id) asm("Tz__JmComplete__isMiniGameComp");
 s32 Tz__JmComplete__isMiniGameComp(s32 id)
 {
@@ -3010,6 +3016,8 @@ void func_002aeb28() asm("func_002aeb28");
 extern s32 jm_puzzle_image_info asm("jm_puzzle_image_info");
 extern s32 jm_puzzle_cursor asm("jm_puzzle_cursor");
 extern s32 jm_puzzle_work asm("jm_puzzle_work");
+// Sets up the Journal puzzle screen: image info, cursor, work data and the item picture
+// drawer.
 void Tz__JmPuzzle__Init(void) asm("Tz__JmPuzzle__Init");
 void Tz__JmPuzzle__Init(void) {
     jm_puzzle_image_info = func_001063f0(0x168, func_00103570());

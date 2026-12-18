@@ -589,6 +589,8 @@ void YS__SPECIAL_COMMAND__reset(Obj* o) {
 
 // 001d48e8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d48e8 {
+// Returns 1 when the special command check passes; otherwise clears the pending special
+// command on the linked object (if any) and returns 0.
 u32 func_001d48e8(u32* a0) asm("func_001d48e8");
 u32 func_001d48e8(u32* a0) {
     u32* s0 = a0;
@@ -759,6 +761,9 @@ void func_00320400(void*) asm("func_00320400");
 void YS__MISSION2D__init(void*, s32) asm("YS__MISSION2D__init");
 void func_001d19e8(void*, s32) asm("func_001d19e8");
 void func_001d16e8(void*, s32, s32) asm("func_001d16e8");
+// Mission score widget constructor: runs the 2D mission base setup, sets the mission
+// score vtable, clears the 128 per-entry flag bytes, then resets the score and its
+// range.
 void YS__MISSION_SCORE__MISSION_SCORE_base(u32* p) asm("YS__MISSION_SCORE__MISSION_SCORE_base");
 void YS__MISSION_SCORE__MISSION_SCORE_base(u32* p) {
     p[1] = 0;

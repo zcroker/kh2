@@ -477,6 +477,8 @@ namespace n002378c8 {
 // ---- 0x2378c8: rotation matrix rows from Euler angles at +112 ----
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
+// Sets a sprite's Y rotation and rebuilds its rotation matrix from the X, Y and Z
+// angles.
 /*TARGET 002378c8*/
 void yi_sprite_set_rot_y(f32* p, f32 z) asm("yi_sprite_set_rot_y");
 void yi_sprite_set_rot_y(f32* p, f32 z) {

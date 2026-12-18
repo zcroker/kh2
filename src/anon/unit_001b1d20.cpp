@@ -310,6 +310,8 @@ struct Vec4 {
 } __attribute__((aligned(16)));
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 Vec4 kn__MotionPrototype0__calcLimitValue(u8*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
+// Hop movement: horizontal speed limit plus gravity on the vertical speed, capped at the
+// max fall speed; scaled by frame time.
 Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o) asm("YS__ACTION_HOP__calc_movement");
 Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o)
 {
@@ -429,6 +431,7 @@ struct Nd { u32 f0, f4, f8, fc; f32 f10; void* data; Nd* next; };
 struct Ls { Nd* head; Nd* tail; };
 extern Ls ys_path_buffer_list asm("ys_path_buffer_list");
 void func_00105110(void*) asm("func_00105110");
+// Frees a path buffer node and unlinks it from the global path buffer list.
 void func_001b23f8(Nd* p) asm("func_001b23f8");
 void func_001b23f8(Nd* p) {
     func_00105110(p->data);

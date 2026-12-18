@@ -394,6 +394,7 @@ namespace n00195328 {
 u32 bar_find_nth(...) asm("bar_find_nth");
 u32 _ZN2YS6BATTLE13GetCameraDataEi(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00195328jjjjjjjj");
 extern u8 D_01c61afc asm("D_01c61afc");
+// Returns the battle camera data entry `a0` (type 22) from the battle data file, or 0.
 u32 _ZN2YS6BATTLE13GetCameraDataEi(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r6 = r4;
@@ -648,6 +649,8 @@ void YS__SPEC__SPEC(f32* p) {
 namespace n00195858 {
 f32* YS__PREF__Party(u32) asm("_Z15YS__PREF__Partyj");
 u32 YS__PREF__Player(u32) asm("_Z16YS__PREF__Playerj");
+// Copies party movement settings (speeds and related values) for character `a1` into a
+// work block.
 void u_call4_00195858(u32 a0, u32 a1, u32, u32) asm("_Z16u_call4_00195858jjjj");
 void u_call4_00195858(u32 a0, u32 a1, u32, u32) {
     f32* o = (f32*)a0;

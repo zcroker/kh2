@@ -1388,6 +1388,7 @@ void dk_counter_reset_sprite_loops(u32 counter,u32 a1,u32 a2,u32 a3) { (void)a1;
 
 // 00150678 (was src/anon/auto80_199_queue.cpp)
 namespace n00150678 {
+// Starts closing the counter display: plays the close animations on its two sprites.
 /*TARGET 00150678*/
 void dk__COUNTER__close(u32 counter) asm("_Z18dk__COUNTER__closej");
 void dk__COUNTER__close(u32 counter) {
@@ -2050,6 +2051,7 @@ void dk__TIMER__releaseAlert(u8* p) {
 
 // 00151528 (was src/anon/auto80_199_queue.cpp)
 namespace n00151528 {
+// Starts closing the mission timer: plays the close animations on its two sprites.
 /*TARGET 00151528*/
 void dk__TIMER__close(u32 a0) asm("_Z16dk__TIMER__closej");
 void dk__TIMER__close(u32 timer) {
@@ -2337,6 +2339,7 @@ void dk_mission_gauge_reset_sprite_loops(u32 missionGauge,u32 a1,u32 a2,u32 a3) 
 
 // 00151bf0 (was src/anon/auto80_199_queue.cpp)
 namespace n00151bf0 {
+// Starts closing the mission gauge: plays the close animations on its two sprites.
 /*TARGET 00151bf0*/
 void dk__MISSION_GAUGE__close(u32 missionGauge) asm("_Z24dk__MISSION_GAUGE__closej");
 void dk__MISSION_GAUGE__close(u32 missionGauge) {
@@ -2846,6 +2849,8 @@ namespace n00152820 {
 void func_0023a9c0(void*, s32*, s32*) asm("func_0023a9c0");
 u32 func_0023a918(void*) asm("func_0023a918");
 s32 func_0023aa98(void*) asm("func_0023aa98");
+// Works out the screen position of a level up info entry: left, top, right, bottom and
+// color flags.
 /*TARGET 00152820*/
 void dk__LEVEL_UP__calcPos(u8* p, s32* x, s32* y, s32* r, s32* b, u32* fl) asm("dk__LEVEL_UP__calcPos");
 void dk__LEVEL_UP__calcPos(u8* p, s32* x, s32* y, s32* r, s32* b, u32* fl) {
@@ -2950,6 +2955,8 @@ void levelup_info_create_fixed_entry(W203C* a, u32 a1, u32 a2, u32 a3, u32 a4, u
 // 00152ae8 (was src/anon/auto80_199_queue.cpp)
 namespace n00152ae8 {
 void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
+// Draws a level up info entry without the sub lines: main message and the summon level
+// line.
 /*TARGET 00152ae8*/
 void levelup_info_draw_entry_no_sub(u32 a0) asm("_Z30levelup_info_draw_entry_no_subj");
 void levelup_info_draw_entry_no_sub(u32 a0) {

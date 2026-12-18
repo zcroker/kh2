@@ -962,6 +962,8 @@ u32 obj_exists_with_flag4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 
 // 00112cc8 (was src/anon/auto80_199_queue.cpp)
 namespace n00112cc8 {
+// Returns whether the object pointed to by `a0` exists and has flag 4, when the target
+// system is active.
 /*TARGET 00112cc8*/
 u32 func_00112cc8(s32* a0) asm("_Z13func_00112cc8Pi");
 u32 func_00112cc8(s32* a0) {

@@ -432,6 +432,7 @@ u32 MenuBasic::CheckFade() {
 
 // 00288870 (was src/anon/auto80_199_queue.cpp)
 namespace n00288870 {
+// Runs the pending end-of-fade callback once the menu fade sprite has finished.
 /*TARGET 00288870*/
 void menubasic_run_end_fade_callback(void) asm("_Z31menubasic_run_end_fade_callbackv");
 void menubasic_run_end_fade_callback(void) {

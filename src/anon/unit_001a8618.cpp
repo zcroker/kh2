@@ -69,6 +69,7 @@ void YS__TREASURE_BOX__TREASURE_BOX(u32 treasureBox, u32 a1, u32 a2) {
 // 001a8678 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n001a8678 {
 u32 pair_flag_table_set_off(u32, u32, u32, u32) asm("pair_flag_table_set_off");
+// Marks a treasure box as opened (clears its unopened flag and sets the opened bit).
 u32 YS__TREASURE_BOX__set_opened(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__TREASURE_BOX__set_opened");
 u32 YS__TREASURE_BOX__set_opened(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -277,6 +278,8 @@ u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001a8b68 {
 u32 func_001a8b38(...) asm("func_001a8b38");
 u32 func_0016e920(...) asm("func_0016e920");
+// Returns a value from the current entry's data (probably its id), or 0 when there is
+// none.
 u32 func_001a8b68(u32 a0) asm("func_001a8b68");
 u32 func_001a8b68(u32 a0) {
     u32 r4 = a0, r2, r15;

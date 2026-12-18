@@ -1054,6 +1054,7 @@ namespace n001c1748 {
 static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
+// Adds a prize effect node to its owner's list and sets its start values.
 void obj_init_from_src(NdB* n, LsB* l, void* src, u32 a3) asm("obj_init_from_src");
 void obj_init_from_src(NdB* n, LsB* l, void* src, u32 a3) {  // obj_init_from_src
     cpq(n, src);
@@ -1075,6 +1076,7 @@ namespace n001c17a8 {
 static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
+// Adds a prize effect node to its owner's list and sets its start values (another copy).
 void func_001c17a8(NdB* n, LsB* l, void* src, u32 a3) asm("func_001c17a8");
 void func_001c17a8(NdB* n, LsB* l, void* src, u32 a3) {  // obj_init_from_src
     cpq(n, src);
@@ -1722,6 +1724,8 @@ u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 u32 YS__MASSEFFECT__MANAGER__dtor(...) asm("YS__MASSEFFECT__MANAGER__dtor");
+// Mass object leave request: frees its mass effect manager, then runs the base leave
+// request.
 u32 YS__MASSOBJ___OVR_leave_req(u32 a0) asm("_Z27YS__MASSOBJ___OVR_leave_reqj");
 u32 YS__MASSOBJ___OVR_leave_req(u32 a0) {
     u32 r4 = a0, r2, r16, r17;
@@ -1798,6 +1802,8 @@ void func_001c2790(u8* o, f32 f) {
 
 // 001c27b8 (gap, copy of 001c2858)
 namespace n001c27b8 {
+// Copies two vectors into a grid object and splits the area into about `n` cells keeping
+// the aspect ratio, storing the cell counts and sizes.
 void func_001c27b8(f32* o, void* a, void* b, s32 n) asm("func_001c27b8");
 void func_001c27b8(f32* o, void* a, void* b, s32 n) {  // copy_2quads_and_ratio
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(o), "r"(a) : "$8", "memory");
@@ -1842,6 +1848,8 @@ struct V4 { f32 x, y, z, w; };
 struct G { V4 p; f32 ox, ry, oz, pad1; f32 sx, pad2, sz, pad3; s32 nx, ny, ix, iy; };
 extern u32 rand_state asm("rand_state");
 static inline f32 frand(f32 max) { rand_state = rand_state * 0x10dcd; return (f32)rand_state * 2.3283064e-10f * max; }
+// Next position in a grid of mass object spawn points (with optional random jitter);
+// returns 0 when all have been given.
 s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) asm("YS__MASSOBJ__APPEAR_ITER__exec");
 s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) {
     if (g->iy >= g->ny) return 0;

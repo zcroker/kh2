@@ -531,6 +531,7 @@ void YS__WINDOW_OBJ2D__dtor(u32 self) {
 
 // 0031f9c0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031f9c0 {
+// Window 2D object deleting destructor: deletes its child object and frees it.
 /*TARGET 0031f9c0*/
 void YS__WINDOW_OBJ2D__dtor_delete(u32 self) asm("_Z29YS__WINDOW_OBJ2D__dtor_deletej");
 void YS__WINDOW_OBJ2D__dtor_delete(u32 self) {
@@ -975,6 +976,7 @@ void func_00320088(void** p) {
 
 // 003200c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n003200c0 {
+// Fills a 16-entry free index list and sets its count to 16.
 /*TARGET 003200c0*/
 void index_pool_init16(u32* a0) asm("_Z17index_pool_init16Pj");
 void index_pool_init16(u32* a0) {
@@ -1250,6 +1252,7 @@ u32 func_00320408(u32 a, u16* b) { a -= *b; return a; }
 
 // 00320418 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00320418 {
+// Fills an 8-entry free index list and sets its count to 8.
 /*TARGET 00320418*/
 void index_pool_init8(u32* a0) asm("_Z16index_pool_init8Pj");
 void index_pool_init8(u32* a0) {

@@ -254,6 +254,8 @@ s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
 void func_0028abe0(u8*) asm("func_0028abe0");
+// Closes every part of the ending screen: layout, sprites, message window and selection
+// list.
 /*TARGET 002843e8*/
 void Tz__Ending__LeaveAll(void) asm("Tz__Ending__LeaveAll");
 void Tz__Ending__LeaveAll(void) {
@@ -315,6 +317,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_002854c0(void) asm("func_002854c0");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 void func_00138c10(void*, s32) asm("func_00138c10");
+// Ending screen loop: keeps the layout and its sprites on their loop animations.
 /*TARGET 00284650*/
 void Tz__Ending__LoopAll(void) asm("Tz__Ending__LoopAll");
 void Tz__Ending__LoopAll(void)

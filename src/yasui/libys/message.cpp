@@ -386,6 +386,7 @@ void message_measure_text(u8* text, MsgFont* font, MsgStyle c, P2* out_size) {
     out_size->y = (out_size->y + 1) & ~1;
 }
 
+// Counts the characters in a message line up to the next line break or end code.
 s32 YS__MESSAGE__get_line_length(u8* p) {
     s32 n = 0;
     for (; p; p = YS__MESSAGE__each(p)) {

@@ -132,6 +132,8 @@ void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
+// Gummi landing menu destructor: clears the global instance, starts the total info
+// window and destroys the light cursor and layout.
 void func_002ca200(WMGlanding* o) asm("func_002ca200");
 void func_002ca200(WMGlanding* o)
 {
@@ -160,6 +162,8 @@ void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
+// Gummi landing menu destructor (second copy): clears the global instance, starts the
+// total info window and destroys the light cursor and layout.
 void func_002ca290(WMGlanding* o) asm("func_002ca290");
 void func_002ca290(WMGlanding* o)
 {
@@ -331,6 +335,8 @@ void dk__WM_GLANDING__select(WMGlanding* p) {
 namespace n002ca5b8 {
 
 
+// Gummi landing menu update: refreshes the layout, runs the selection list and the light
+// cursor.
 void func_002ca5b8(WMGlanding* a0) asm("func_002ca5b8");
 void func_002ca5b8(WMGlanding* a0) {
     WMGlanding* s0 = a0;
@@ -421,6 +427,8 @@ namespace n002ca7b0 {
 void dk__WM_GLANDING__drawSelectDeparture(u8* a0) asm("dk__WM_GLANDING__drawSelectDeparture");
 
 
+// Gummi landing menu draw: draws the departure selection when the layout is on that
+// animation.
 void dk__WM_GLANDING__draw(WMGlanding* a0) asm("dk__WM_GLANDING__draw");
 void dk__WM_GLANDING__draw(WMGlanding* a0) {
     TzLayout* layout = &a0->layout;

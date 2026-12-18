@@ -27,6 +27,8 @@ u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32) asm("YS__PRIZEOBJ__PRIZEOBJ");
 extern u8 D_003507a0 asm("D_003507a0");
 u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__PRIZE");
 extern u32 ys_prize_instance asm("ys_prize_instance");
+// Prize manager constructor: base prize object setup, prize vtable, and becomes the
+// global instance if none exists.
 u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
@@ -418,6 +420,8 @@ u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 u32 YS__PRIZEEFFECT__can_get(...) asm("YS__PRIZEEFFECT__can_get");
 u32 YS__PRIZEEFFECT__get(...) asm("YS__PRIZEEFFECT__get");
 void YS__MISSION__AddGauge(u32 a0, f32 a1) asm("YS__MISSION__AddGauge");
+// Gives a prize (gauge orb) to Sora if he exists, the prize is active and he can pick it
+// up, then adds the amount to mission gauge `a1`.
 void YS__PRIZE__CheckGetGauge(u32 prizeEffect, u32 a1, f32 a2) asm("YS__PRIZE__CheckGetGauge");
 void YS__PRIZE__CheckGetGauge(u32 prizeEffect, u32 a1, f32 a2) {
     u32 s0 = ys_player;

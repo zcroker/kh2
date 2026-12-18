@@ -261,6 +261,8 @@ void func_0023f070(void*, s32, s32) asm("func_0023f070");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028ab20(void*) asm("func_0028ab20");
 s32 func_002891e8(void*) asm("func_002891e8");
+// Updates the small menu's layouts every frame: keeps them on their loop animations and
+// refreshes the info for the cursor item.
 /*TARGET 00248720*/
 void Tz__MUMI__LoopAll(void) asm("Tz__MUMI__LoopAll");
 void Tz__MUMI__LoopAll(void) {
@@ -618,6 +620,8 @@ u32 func_002891d0(u32) asm("func_002891d0");
 void Tz__MenuCursor__SetParent(u32, u32) asm("Tz__MenuCursor__SetParent");
 // record408_set_and_refresh
 void func_002b4388(u32, S36_248*, s32) asm("func_002b4388");
+// Updates a selection list in a small menu: highlights the cursor item, shows its info
+// text and help message and moves the cursor marker.
 /*TARGET 00248f50*/
 void Tz__MUMI__DrawSelector(u32 obj, s32 mode, u32 w) asm("Tz__MUMI__DrawSelector");
 void Tz__MUMI__DrawSelector(u32 obj, s32 mode, u32 w)
@@ -799,6 +803,7 @@ namespace n00249480 {
 struct Ent36 { u8 pad[32]; s8 ids[4]; };
 extern Ent36 D_00371d90[] asm("D_00371d90");
 s32 func_001a6d08(s32) asm("func_001a6d08");
+// Returns 1 if none of the conditions for small menu entry `idx` are met yet, else 0.
 /*TARGET 00249480*/
 s32 Tz__MUMI__SelCheck(s32 idx) asm("Tz__MUMI__SelCheck");
 s32 Tz__MUMI__SelCheck(s32 idx) {

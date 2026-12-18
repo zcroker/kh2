@@ -355,6 +355,7 @@ void YS__SAVERAM_BATTLE__set_partram(void* a, void* b, void* c, void* d) {
 
 // ---- 00189068 from src/anon/tiny_auto80_queue.cpp
 namespace n00189068 {
+// Returns a pointer to the kill counter for enemy id `a1` in the battle save data, or 0.
 u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32 a0, u32 a1) asm("_Z37YS__SAVERAM_BATTLE__get_kill_count_ptjj");
 u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32 a0, u32 a1) {
     // ids 1000..1071 count at +4696, ids 3000..3011 at +5080 (word arrays)

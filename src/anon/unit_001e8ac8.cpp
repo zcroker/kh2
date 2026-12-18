@@ -837,6 +837,8 @@ namespace n001ea100 {
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 PppPObj* pppCreatePObject(PppMng*, PppEmit*) asm("pppCreatePObject");
 union HF { s16 h; f32 f; };
+// Effect program that creates a particle from emitter `d->emit` and stores a start
+// vector in its work data.
 /*TARGET 001ea100*/
 void pppVertexApLcCreatePObject(u32 x, PppPrmCreate8ac8* d, HF* v) asm("pppVertexApLcCreatePObject");
 void pppVertexApLcCreatePObject(u32 x, PppPrmCreate8ac8* d, HF* v)
@@ -1139,6 +1141,8 @@ void ppp_rot_matrix_xzy(void*, void*) asm("ppp_rot_matrix_xzy");
 static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
+// Effect program that builds the part matrix: X-Z-Y rotation, per-axis scale and
+// position.
 /*TARGET 001eaa58*/
 void pppMatrixXZY(u8* o, u32 a1, PppCmd* x) asm("pppMatrixXZY");
 void pppMatrixXZY(u8* o, u32 a1, PppCmd* x) {
@@ -1164,6 +1168,8 @@ void ppp_rot_matrix_yzx(void*, void*) asm("ppp_rot_matrix_yzx");
 static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
+// Effect program that builds the part matrix: Y-Z-X rotation, per-axis scale and
+// position.
 /*TARGET 001eab40*/
 void pppMatrixYZX(u8* o, u32 a1, PppCmd* x) asm("pppMatrixYZX");
 void pppMatrixYZX(u8* o, u32 a1, PppCmd* x) {
@@ -1230,6 +1236,8 @@ void ppp_rot_matrix_zxy(u8*, u8*) asm("ppp_rot_matrix_zxy");
 static inline void vscl91(u8* m, u32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(m), "r"(s) : "memory");
 }
+// Effect program that builds the part matrix: Z-X-Y rotation, per-axis scale and
+// position.
 /*TARGET 001ead10*/
 void pppMatrixZXY(PppPObj* base, u32, PppCmd* a2) asm("pppMatrixZXY");
 void pppMatrixZXY(PppPObj* base, u32, PppCmd* a2) {
@@ -1730,6 +1738,8 @@ extern "C" PMng* ppp_part_mng;
 struct V { f32 a, b, c, d, e, f; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; s32 pad; f32 a, b, c, d, e, f; };
+// Effect program that moves a value with velocity and acceleration each frame (two
+// sets), adding the source's values when the ids match.
 void func_001eb7d0(PObj* o, M* m, PDesc* d) asm("func_001eb7d0");
 void func_001eb7d0(PObj* o, M* m, PDesc* d)
 {

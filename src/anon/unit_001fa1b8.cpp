@@ -21,6 +21,8 @@ struct BD_VALUE;
 namespace n001fa1b8 {
 struct S { u64 a, b, c, d, e, f; u8 pad[496 - 48]; s32 w; s16 h; u8 p2[2]; s16 r; u8 b6; };
 s32 func_002fea18(void) asm("func_002fea18");
+// Effect program init (another copy): clears the part's work data and picks a random
+// value for it.
 void func_001fa1b8(u8* self, PppPrgCtx* t) asm("func_001fa1b8");
 void func_001fa1b8(u8* self, PppPrgCtx* t) {
     u8* b = self + *t->off;
@@ -364,6 +366,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 ppp_part_scale[] asm("ppp_part_scale");
 void KeLnsArnd_Draw(Spr*, s32) asm("KeLnsArnd_Draw");
+// Effect program draw: scales the part color by the global color scale and draws a lens
+// ring sprite.
 void func_001fa848(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fa848");
 void func_001fa848(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
@@ -451,6 +455,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 ppp_part_scale[] asm("ppp_part_scale");
 void KeLnsClm_Draw(Spr*, s32) asm("KeLnsClm_Draw");
+// Effect program draw: scales the part color by the global color scale and draws a lens
+// column sprite.
 void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001faa18");
 void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;

@@ -120,6 +120,8 @@ struct Owner1818 { u8 pad[320]; u32 q[4]; };
 extern Vec1818* YS__OBJ__get_pos(Obj1818*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 extern Obj1818* func_002d1260(void) asm("func_002d1260");
+// Oarashi minigame: remembers the nearest tornado of each of the two kinds (ids 2031 and
+// 2032) to the player's ship.
 /*TARGET 002d24e8*/
 void Ti__MGOarashi__set_current_tornado(Owner1818* s, Obj1818* o) asm("Ti__MGOarashi__set_current_tornado");
 void Ti__MGOarashi__set_current_tornado(Owner1818* s, Obj1818* o) {
@@ -233,6 +235,8 @@ static inline W1834Vec w1834_lerp(const W1834Vec& a, const W1834Vec& b, f32 t) {
         : : "r"(&r), "r"(&a), "r"(&b), "f"(t) : "$8", "memory");
     return r;
 }
+// Oarashi minigame object inertia: blends the movement vector toward the new one at rate
+// `t0` or `t1` and scales by frame time.
 /*TARGET 002d2740*/
 W1834Vec Ti__MGOarashi__obj_calc_inertia(void* self, W1834VObj* o, f32 t0, f32 t1) asm("Ti__MGOarashi__obj_calc_inertia");
 W1834Vec Ti__MGOarashi__obj_calc_inertia(void* self, W1834VObj* o, f32 t0, f32 t1) {

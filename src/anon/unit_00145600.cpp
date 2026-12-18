@@ -893,6 +893,8 @@ static inline f32 dot1(f32* v, f32* pl) {
             : "=f"(d) : "r"(v), "r"(pl) : "$8", "memory");
     return d;
 }
+// Returns 1 if an axis-aligned box is inside or touching all five frustum planes, else 0
+// (culled).
 /*TARGET 00146c08*/
 s32 dk__OcclusionFrustum__culling(f32* pl, f32* box) asm("dk__OcclusionFrustum__culling");
 s32 dk__OcclusionFrustum__culling(f32* pl, f32* box) {

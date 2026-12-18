@@ -342,6 +342,8 @@ extern u8* sel_hist_entries asm("sel_hist_entries");
 s32 f_139d78(u8*) asm("dk_obj2d_is_registered");
 u8* f_28f690(s32) asm("record884_type_index");
 u32 f_28d6e8(u8*) asm("_ZN2Tz8LightCur7isExistEv");
+// Returns 1 if the selection history entry `idx` (or all four when negative) is on its
+// final animation, refreshing the light cursor.
 s32 func_0028f9d8(s32 idx) {
     s32 r = 1;
     s32 off = 0;
@@ -480,6 +482,7 @@ struct Obj_0028fd68 {
 u32 p1;
 
 };
+// Removes the munny counter's parts and deletes its two objects.
 void Tz__MunnyDraw__Leave(Obj_0028fd68* self) asm("Tz__MunnyDraw__Leave");
 void Tz__MunnyDraw__Leave(Obj_0028fd68* self) {
     munnydraw_leave_parts((u32)self);
@@ -505,6 +508,7 @@ struct Obj_0028fdd0 {
 u32 p1;
 
 };
+// Munny counter destructor: removes its parts and deletes its two objects.
 void Tz__MunnyDraw__dtor(Obj_0028fdd0* self) asm("Tz__MunnyDraw__dtor");
 void Tz__MunnyDraw__dtor(Obj_0028fdd0* self) {
     munnydraw_leave_parts((u32)self);
@@ -607,6 +611,8 @@ u8 pad4[4];
 s16 arr[6];
 
 };
+// Changes the munny counter sprite to animation `idx` if it is shown and not already
+// playing it.
 void obj_process_field0(Obj_0028ffe8* self, u32 idx) asm("obj_process_field0");
 void obj_process_field0(Obj_0028ffe8* self, u32 idx) {
     if (munnydraw_is_exist((u32)self) == 0) {
@@ -676,6 +682,8 @@ void timedraw_set_values(u32, u32, u32) asm("timedraw_set_values");
 typedef u8* (*AllocFn)(void*, u32, u32);
 static inline u8* HeapAlloc(u32 n) { VObj* al = (VObj*)((TzHeapHolder*)dk_obj2d_heap.p)->heap; return ((AllocFn)al->vt[0])(al, n, 0); }
 struct Pair290 { u8* a; u8* b; u16 v[3]; u16 pad; u32 x; };
+// Builds the play time counter parts: a sprite and a multi-sequence, the three sprite
+// ids and the position, then sets the shown time.
 void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src) asm("timedraw_construct_parts");
 void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
 {
@@ -731,6 +739,7 @@ struct Obj_00290298 {
 u32 p1;
 
 };
+// Removes the play time counter's parts and deletes its two objects.
 void Tz__TimeDraw__Leave(Obj_00290298* self) asm("Tz__TimeDraw__Leave");
 void Tz__TimeDraw__Leave(Obj_00290298* self) {
     timedraw_leave_parts((u32)self);
@@ -756,6 +765,7 @@ struct Obj_00290300 {
 u32 p1;
 
 };
+// Play time counter destructor: removes its parts and deletes its two objects.
 void obj_release_via_vtable(Obj_00290300* self) asm("obj_release_via_vtable");
 void obj_release_via_vtable(Obj_00290300* self) {
     timedraw_leave_parts((u32)self);
@@ -814,6 +824,8 @@ void func_00259020(
     u32 a6,
     u32 a7
 ) asm("func_00259020");
+// Creates the play time counter sprite and its digit sequence parts, then draws the
+// value.
 void Tz__TimeDraw__Create(Obj_00290368* self, u32 a1, u32 a2, u32 a3) asm("Tz__TimeDraw__Create");
 void Tz__TimeDraw__Create(Obj_00290368* self, u32 a1, u32 a2, u32 a3) {
     dk__Sprite__create(self->field0, a1, a2, a3, (u32)(s32)self->field8, 0);
@@ -878,6 +890,8 @@ u8 pad4[4];
 s16 arr[8];
 
 };
+// Changes the play time counter sprite to animation `idx` if it is shown and not already
+// playing it.
 void obj_process_arg(Obj_00290508* self, u32 idx) asm("obj_process_arg");
 void obj_process_arg(Obj_00290508* self, u32 idx) {
     if (timedraw_is_exist((u32)self) == 0) {

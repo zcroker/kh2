@@ -206,6 +206,8 @@ s32 YS__BG__GetGroundPos(unsigned int src_pos, unsigned int out_pos, unsigned in
     return 0;
 }
 
+// Finds the footprint position under `pos` (a segment from 50 below to 100 above);
+// returns 1 if found, else copies `pos` and returns 0.
 u32 YS__BG__GetFootPrintPos(Vk* pos, Vk* out) {
     Vk seg_start, seg_end;
     Seg91 s;

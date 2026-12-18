@@ -993,6 +993,7 @@ void Tz__Selector__SetSelectorData(s32 a0, s32 a1, s32 a2) {  // store_session_g
 
 // 0026dd40 (was src/tozawa/cmenu_selector.cpp)
 namespace Tz { // method 0026dd40
+// Runs the party member selector in its own pause thread until it finishes.
 /*TARGET 0026dd40*/
 void Tz_Selector_PauseThread(TASK* task) asm("_ZN2Tz8Selector11PauseThreadEP4TASK");
 void Tz_Selector_PauseThread(TASK* task) {
@@ -1170,6 +1171,8 @@ void func_0023e858(Obj273*, s32, f32) asm("func_0023e858");
 void func_0023e8b8(Obj273*, s32, f32) asm("func_0023e8b8");
 void func_0023e8d8(Obj273*, s32, f32) asm("func_0023e8d8");
 void func_0023e9c8(Obj273*, s32, s32) asm("func_0023e9c8");
+// Creates the 3D model shown by the party member selector, placed and rotated in the
+// menu.
 /*TARGET 0026e1e0*/
 void Tz__Selector__CreateObj(void) asm("Tz__Selector__CreateObj");
 void Tz__Selector__CreateObj(void) {
@@ -1555,6 +1558,7 @@ extern s8 D_0035f129 asm("D_0035f129");
 extern u8 D_0035f128 asm("D_0035f128");
 extern s16 D_01e21ec0[2][4] asm("D_01e21ec0");
 void Tz__CmCustom__Init(void) asm("Tz__CmCustom__Init");
+// Resets the customize screen state and the per-slot defaults, then initializes it.
 /*TARGET 0026ec98*/
 void cmcustom_reset_and_init(void) asm("cmcustom_reset_and_init");
 void cmcustom_reset_and_init(void) {

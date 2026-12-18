@@ -325,6 +325,7 @@ void YS__COLLISION_FLAG__enable(u32 a0, u32 a1) {
 
 // ---- 0019f4b8 from src/anon/auto200_999.cpp
 namespace n0019f4b8 {
+// Sets bit `a1` in a bit table that starts one word after `a0`.
 void bitset_set_bit_off4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7) asm("_Z19bitset_set_bit_off4jjjjjjjj");
 void bitset_set_bit_off4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
@@ -361,6 +362,7 @@ u32 bitset_test(u32 a0, u32 a1) {
 
 // ---- 0019f550 from src/anon/tiny_leaf_more.cpp
 namespace n0019f550 {
+// Tests bit `a1` in a bit table that starts one word after `a0`.
 u32 bitset_test_after_count(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23bitset_test_after_countjjjj");
 u32 bitset_test_after_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
@@ -391,6 +393,8 @@ void RECOM_FLAG::clear() {
 
 // ---- 0019f5a8 from src/anon/auto200_999.cpp
 namespace n0019f5a8 {
+// Returns the first empty slot in an 8-entry table of 12-byte records (first word 0), or
+// 0 if full.
 u32 find_empty_entry12(u32 a0) asm("_Z18find_empty_entry12j");
 u32 find_empty_entry12(u32 a0) {
     u32 end = a0 + 96;
@@ -422,6 +426,8 @@ Pair12* find_entry12_pair(Pair12* e, u32 a, u32 b) {
 
 // ---- 0019f610 from src/anon/auto80_199_queue.cpp
 namespace n0019f610 {
+// Turns a flag on in the pair flag table: finds the entry for the key pair, or takes an
+// empty one and stores the two keys, then sets it on.
 void pair_flag_table_set_on(u32 a0, u32 a1, u32 a2) asm("_Z22pair_flag_table_set_onjjj");
 void pair_flag_table_set_on(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a0;
@@ -538,6 +544,8 @@ extern void* D_01c62fb0 asm("D_01c62fb0");
 s8* func_00105ee8(s32) asm("func_00105ee8");
 struct Res168 { u32 x0; u32 x4; u32* x8; };
 Res168* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
+// Returns a pointer to place entry `idx` of area `id` (current area/place when negative)
+// from the area's place table in the loaded BAR file, or 0 if not found.
 u32* YS__PLACE__GetElem(s32 idx, s32 id) asm("YS__PLACE__GetElem");
 u32* YS__PLACE__GetElem(s32 idx, s32 id)
 {
@@ -680,6 +688,8 @@ W2380Ent* func_0019fa08(W2380Mgr*, u32, u32) asm("func_0019fa08");
 void func_0018f028(W2380Obj*) asm("func_0018f028");
 W2380Obj* func_001050d8(u32) asm("func_001050d8");
 void YS__ATTACK_OBJ__ATTACK_OBJ(W2380Obj*, W2380Ctx*, u32, u32, W2380Obj**, s32, u32) asm("YS__ATTACK_OBJ__ATTACK_OBJ");
+// Creates (or replaces) the attack object for attack `key` in the object's attack slot
+// table, unless the same attack is already there.
 void YS__OBJ_ATTACK__create_attack_obj(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) asm("_Z33YS__OBJ_ATTACK__create_attack_objjjjj");
 void YS__OBJ_ATTACK__create_attack_obj(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) {
     s32 id = tag ? m->f4 : -1;

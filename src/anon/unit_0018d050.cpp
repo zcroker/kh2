@@ -199,6 +199,8 @@ void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void func_0018d500(YsAttack* p) asm("func_0018d500");
 struct NoTail { ~NoTail() {} };
+// Attack destructor: drops the references to its owner objects, unlinks it, refreshes
+// the hit list, frees its attack id and its hit check.
 void func_0018d500(YsAttack* p) {
     NoTail nt;
     p->vt = &ys_attack_vtable;
@@ -1268,6 +1270,7 @@ u32 YS__ATTACK__is_guard(u32 attack) {
 namespace n0018f028 {
 extern u8 D_01c60ce0 asm("D_01c60ce0");
 u32 YS__ATTACK__is_exist(...) asm("YS__ATTACK__is_exist");
+// Marks an attack as finished (flag 0x800) if the attack system is running.
 void func_0018f028(u32 attackArg) asm("func_0018f028");
 void func_0018f028(u32 attackArg) {
     YsAttack* attack = (YsAttack*)attackArg;

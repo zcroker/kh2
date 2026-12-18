@@ -559,6 +559,7 @@ extern s32 ppp_stop asm("ppp_stop");
 extern W2381Mng* ppp_part_mng asm("ppp_part_mng");
 void ppp_angle_loop_init(W2381Move*, W2381Vec*) asm("ppp_angle_loop_init");
 void angle3_wrap_fixed16(W2381Vec*) asm("angle3_wrap_fixed16");
+// Effect program that turns the part's angles by a speed each frame and wraps them.
 /*TARGET 001f01b8*/
 void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d) asm("pppAngleLoop");
 void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d)

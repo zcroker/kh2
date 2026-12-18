@@ -490,6 +490,8 @@ f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 void YS__OBJ__prepare_hop(u8*, Vc, f32, f32) asm("YS__OBJ__prepare_hop");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
+// Party member hop: jumps in direction `a` degrees from its facing with the given height
+// and speed, using the hop motions.
 /*TARGET 0010c9f8*/
 void kn__Friend__startHop(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e) asm("kn__Friend__startHop");
 void kn__Friend__startHop(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e) {

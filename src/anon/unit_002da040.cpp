@@ -303,6 +303,8 @@ struct LO269 {
 // 0x0029a8e0: definition moved into src/anon/unit_00299920.cpp
 
 void Ti__MGObj__set_matrix_2(LO269*, const LM269*) asm("Ti__MGObj__set_matrix_2");
+// Pooh minigame player: sets the new matrix and fills 8 points between the old and new
+// positions (for hit checks along the move).
 /*TARGET 002da520*/
 void Ti__MGHachimitsuPlayer__set_matrix(LO269* a0, const LM269* a1) asm("Ti__MGHachimitsuPlayer__set_matrix");
 void Ti__MGHachimitsuPlayer__set_matrix(LO269* a0, const LM269* a1) {
@@ -804,6 +806,8 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void func_0016ace0(u8*, V4*) asm("func_0016ace0");
 void YS__OBJ__set_xyzrot(u8*, V4*) asm("YS__OBJ__set_xyzrot");
 s32 Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
+// Pooh minigame gopher joins Sora: attaches to him 70 units behind and plays a random
+// voice.
 /*TARGET 002dae38*/
 void Ti__MGHachimitsuGopher__combine(u8* p) asm("Ti__MGHachimitsuGopher__combine");
 void Ti__MGHachimitsuGopher__combine(u8* p)
@@ -1079,6 +1083,7 @@ namespace n002db4b0 {
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z46Ti__MGHachimitsuYukidama__MGHachimitsuYukidamajjjjjjjj");
 extern u8 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
 u32 obj_init_field1416_bit800(u32 a0) asm("_Z25obj_init_field1416_bit800j");
+// Pooh minigame snowball constructor: base object setup, its vtable and an unset id.
 /*TARGET 002db4b0*/
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z46Ti__MGHachimitsuYukidama__MGHachimitsuYukidamajjjjjjjj");
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -2869,6 +2874,8 @@ s32 func_0016a060(void *) asm("func_0016a060");
 s32 func_0019c768(void *) asm("func_0019c768");
 void *YS__OBJ__Each(void *) asm("YS__OBJ__Each");
 void Ti__LFlag__set(void *, s32, s32) asm("Ti__LFlag__set");
+// Pooh minigame: starts special mode with value `arg1`, resetting its counters and
+// setting a local flag on every matching active object.
 /*TARGET 002dd530*/
 void Ti__MGJump__start_special_mode(W1794_S0 *arg0, s32 arg1) asm("Ti__MGJump__start_special_mode");
 void Ti__MGJump__start_special_mode(W1794_S0 *arg0, s32 arg1) {

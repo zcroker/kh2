@@ -923,6 +923,7 @@ void func_001a0b40(void* self, u8* o) {
 
 // ---- 001a0bc0 from src/anon/auto80_199_queue.cpp
 namespace n001a0bc0 {
+// Resets the free list of the 64 sheet (status) entries in the pool.
 void sheet_pool_init() asm("_Z15sheet_pool_initv");
 void sheet_pool_init() {
     u8* base = ys_sheet_pool;
@@ -1085,6 +1086,8 @@ static inline __attribute__((always_inline)) W447E1a1* w447_next1a1(W447E1a1* p)
     }
     return 0;
 }
+// Finds the shared status sheet for an enemy type (adding a reference), or allocates a
+// new one.
 W447E1a1* enemy_sheet_find_or_alloc(u32 a0) asm("enemy_sheet_find_or_alloc");
 W447E1a1* enemy_sheet_find_or_alloc(u32 a0)
 {
@@ -1591,6 +1594,8 @@ void SHEET::start_drive(s32 drive_form, s32 drive_bars) {
 
 // ---- 001a1cc0 from src/anon/auto80_199_queue.cpp
 namespace n001a1cc0 {
+// Fully heals a status sheet; for mode 6 also sets the value based on the player
+// settings.
 u32 func_001a1cc0(u32 a0, u32 a1, u32 a2) asm("_Z13func_001a1cc0jjj");
 u32 func_001a1cc0(u32 sheetArg, u32 a1, u32 a2) {
     u32 sheet = sheetArg;
@@ -1794,6 +1799,8 @@ namespace n001a2200 {
 extern u32 ys_status_flags asm("ys_status_flags");
 YsWorldWork* func_001ba158(void) asm("func_001ba158");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
+// Scales an enemy's lose (drop) count by the number of party members when a status flag
+// is set: divides it for party-owned objects, multiplies otherwise.
 s32 YS__SHEET__adjust_lose_count(u8* p, s32 n) asm("YS__SHEET__adjust_lose_count");
 s32 YS__SHEET__adjust_lose_count(u8* p, s32 n)
 {
@@ -1837,6 +1844,8 @@ struct BonusMask { u8 pad[46]; u8 b0 : 1, b1 : 1, b2 : 1; };
 static inline bool Mask0(BonusMask* q) { return q->b0; }
 static inline bool Mask1(BonusMask* q) { return q->b1; }
 static inline bool Mask2(BonusMask* q) { return q->b2; }
+// Adds combo bonus damage: extra percent per combo count, per ability level, or a flat
+// percent, depending on the bonus flags.
 s32 YS__SHEET__adjust_combo_damage(u32 unused, s32 dmg, BonusSrc* p, BonusMask* q) asm("YS__SHEET__adjust_combo_damage");
 s32 YS__SHEET__adjust_combo_damage(u32 unused, s32 dmg, BonusSrc* p, BonusMask* q)
 {
@@ -1887,6 +1896,7 @@ u32 YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 YsItemParam* YS__ITEM_TABLE__get_param(u32) asm("YS__ITEM_TABLE__get_param");
 void YS__ABILITY__set_item(void*, u16) asm("YS__ABILITY__set_item");
 struct St1a2 { u8 pad[392]; u16 s[4]; u8 p400[24]; u8 r[8]; u8 p432[28]; u8 f460[4]; };
+// Adds an equipped item's stat bonuses, resistance rates and ability to a status sheet.
 void YS__SHEET__apply_item(St1a2* o, u32 id) asm("YS__SHEET__apply_item");
 void YS__SHEET__apply_item(St1a2* o, u32 id) {
     YsItemParam* v;
@@ -1962,6 +1972,7 @@ void YS__SHEET__add_ap(u8* p, s32 n) {
 
 // ---- 001a26b8 from src/anon/auto80_199_queue.cpp
 namespace n001a26b8 {
+// Turns on the HUD gauge for a status sheet once, when its owner has a face picture.
 void func_001a26b8(u32 a0) asm("_Z13func_001a26b8j");
 void func_001a26b8(u32 sheet) {
     YsSheet* s0 = (YsSheet*)sheet;

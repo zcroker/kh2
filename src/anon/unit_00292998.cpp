@@ -19,6 +19,7 @@ extern GS unit_load_cur_slot asm("unit_load_cur_slot");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern GP unit_load_cache asm("unit_load_cache");
 void memset(void*, s32, u32) asm("memset");
+// Clears the background menu file load queue and the current cache slot.
 void unitload_reset_requests(void) asm("unitload_reset_requests");
 void unitload_reset_requests(void) {
     unit_load_queue_count = 0;

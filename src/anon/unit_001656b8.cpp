@@ -297,6 +297,8 @@ struct Me165 { Vn81 pos; Vn81 dir; u8 pad[16]; Vn81 tgt; u8 pad2[60]; u32 id; };
 Ent165* dk__ObjOcc__each(Ent165*) asm("dk__ObjOcc__each");
 s32 dk__OctCollFile__isSmallMatrix(u32) asm("dk__OctCollFile__isSmallMatrix");
 s32 dk__OctCollFile__collisionSphere_2(u32, Me165*) asm("dk__OctCollFile__collisionSphere_2");
+// Tests a sphere against every other active collision object; on a hit returns 1 and
+// sets the push direction from the hit point to the sphere center.
 s32 dk__ObjOcc__collisionSphere(Me165* m) asm("dk__ObjOcc__collisionSphere");
 s32 dk__ObjOcc__collisionSphere(Me165* m) {
     Ent165* e = 0;

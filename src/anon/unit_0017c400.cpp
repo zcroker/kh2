@@ -142,6 +142,7 @@ void flagupd_0017c578(void*, YsObj17c400* o)
 // 0017c660 (src/anon/tiny_auto80_fptr4.cpp)
 namespace x10 {
 
+// Ends the jump action: clears the jump related bits in the object's flags.
 void YS__ACTION_JUMP__end(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r12, r13, r14, r15;
     r15 = ((YsObj17c400*)r5)->flags_108;
@@ -960,6 +961,7 @@ namespace x32 {
 struct W1937V4 { f32 v[4]; };
 f32 func_002f8b30(f32, f32) asm("func_002f8b30");
 
+// Cubic Bezier curve point at `t` from four control points.
 f32* YS__MATH__Bezier4(f32* out, W1937V4* p, f32 t) {
     s32 i = 0;
     f32* p0 = p[0].v; f32* p1 = p[1].v; f32* p2 = p[2].v; f32* p3 = p[3].v;

@@ -105,6 +105,7 @@ struct W1572_Mgr { W1572_Vt* vt; u8 pad[428]; W1572_Obj objs[5]; u8 pad3[2472 - 
 struct S229 { u8 pad[392]; s32 f392; u32 f396; u32 f400; };
 static inline void init229(S229* s, u32 x, u32 y) { dk__Sprite__create((u8*)s, 2800, x, y, 21, 11); s->f396 = 0; s->f392 = 22; }
 
+// Sets up the first score counter of the Atlantica rhythm minigame and its sprite.
 void sa__MUSICAL_SCORE1__init(u8* p) {
     sa__MUSICAL_SCORE_BASE__create(p, 2800);
     ((W1572_Mgr*)p)->cur = sa__MUSICAL__getSuccessNg();

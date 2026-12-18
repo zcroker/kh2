@@ -297,6 +297,7 @@ extern u8 D_001f6648[] asm("D_001f6648");
 struct A1f { u8 pad[4]; s16 h; u8 pad2[6]; u8 b12; u8 b13:8; u8 b14; u8 pad3; s32 w16; u32 pad4; s32 w24; };
 struct S1f { u8 pad[2]; u8 cnt:8; };
 void KeBornRnd2(u8*, A1f*, u8*, S1f*, s32, u32, u32) asm("KeBornRnd2");
+// Effect program that spawns particles at random every N frames.
 /*TARGET 001f6778*/
 void pppKeBornRnd5(u8* base, A1f* a1, u8* a2) asm("pppKeBornRnd5");
 void pppKeBornRnd5(u8* base, A1f* a1, u8* a2) {

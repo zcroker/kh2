@@ -20,6 +20,7 @@
 namespace n0015bab8 {
 void func_0014b1e0(u8*, s32, s16) asm("func_0014b1e0");
 void dk__RectScis__setScis(u8*, s32, s16, s32, s32) asm("dk__RectScis__setScis");
+// Places the radar frame, ring parts and gauge scissor at the radar's vertical offset.
 void dk__RadarRect__updateRect(DkRadarMap* p) asm("dk__RadarRect__updateRect");
 void dk__RadarRect__updateRect(DkRadarMap* p) {
     func_0014b1e0((u8*)&p->frame, 408, p->yoff_s16 + 8);

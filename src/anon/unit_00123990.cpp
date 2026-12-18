@@ -532,6 +532,8 @@ extern void (**D_0032b914)() asm("D_0032b914");
 u32 kn__ModelMulti__getModel(void*) asm("kn__ModelMulti__getModel");
 // list_nth_node_rel
 typedef s32 (*VFn124)(KnSubModel*);
+// Returns the bone group offset of the current sub model by summing the group counts of
+// the ones before it.
 /*TARGET 00124788*/
 s32 kn__ModelMulti__getGroupNumOffset(KnModelMulti* a) asm("kn__ModelMulti__getGroupNumOffset");
 s32 kn__ModelMulti__getGroupNumOffset(KnModelMulti* a) {
@@ -618,6 +620,8 @@ struct W1985Bone { u32 f0; s16 parent; s16 f6; u64 flags; u8 pad[48]; };
 struct W1985SkelVt { void* f[8]; W1985Bone* (*bones)(void*); };
 struct W1985Skel { W1985SkelVt* vt; };
 struct W1985Bones { u32 f0; W1985Mtx* mats; u8 pad[12]; W1985Skel* skel; };
+// Gets the matrix of bone `idx`, multiplying in its flagged parent bones (those whose
+// matrices are stored locally).
 /*TARGET 00124848*/
 void bone_matrix_through_flagged_parents(W1985Bones* self, s32 idx, W1985Mtx* out) asm("bone_matrix_through_flagged_parents");
 void bone_matrix_through_flagged_parents(W1985Bones* self, s32 idx, W1985Mtx* out)
@@ -642,6 +646,7 @@ typedef u8* (*GetFn)(VObj*);
 typedef s32 (*CountFn)(VObj*);
 struct VObj { void** vt; };
 void bone_matrix_through_flagged_parents(Obj00124810*, s32, u32) asm("bone_matrix_through_flagged_parents");
+// Computes the bone matrices of a skeleton once per frame, skipping flagged bones.
 /*TARGET 00124a40*/
 void skeleton_calc_matrices(Obj00124810* p) asm("skeleton_calc_matrices");
 void skeleton_calc_matrices(Obj00124810* p)

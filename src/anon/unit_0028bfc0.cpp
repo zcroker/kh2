@@ -54,6 +54,8 @@ typedef signed int s32;
 void func_00138d60(void *, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 extern s32 tz_menu_priority asm("tz_menu_priority");
+// Starts a menu item sprite with the menu priority, its text message and a default
+// color.
 /*TARGET 0028c0a0*/
 void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("Tz__MenuItem__start_2");
 void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1)
@@ -149,6 +151,7 @@ extern P28c2c8* tz_menu_item_pool asm("tz_menu_item_pool");
 union C28c2c8 { s32 i; u32 u; };
 extern C28c2c8 tz_menu_item_count asm("tz_menu_item_count");
 void Tz__MenuItem__start_2(W28c2c8*, u32, u32, u8*, u32, u32) asm("Tz__MenuItem__start_2");
+// Takes a menu item from the pool, starts it and counts it.
 /*TARGET 0028c2c8*/
 W28c2c8* menuitem_alloc_from_pool(u32 h, u8* z, u32 id, u32 c, u32 d) asm("menuitem_alloc_from_pool");
 W28c2c8* menuitem_alloc_from_pool(u32 h, u8* z, u32 id, u32 c, u32 d)
@@ -252,6 +255,7 @@ static inline void Release()
         tz_menu_item_pool = 0;
     }
 }
+// Frees the menu item pool and swaps in the pending pool if there is one.
 /*TARGET 0028c4f8*/
 void menuitem_update(void) asm("_ZN2Tz8MenuItem6updateEv");
 void menuitem_update(void)

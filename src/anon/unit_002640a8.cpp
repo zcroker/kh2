@@ -64,6 +64,8 @@ namespace n002641c8 {
 // Adds each id from the list that is not present yet and passes the mask.
 u16 Tz__IShopInfo__GetItemStat(u16) asm("Tz__IShopInfo__GetItemStat");
 struct Lst { u8 _0[10]; u16 cnt; u8 _12[4]; u16 ids[1]; };
+// Adds the items in `list` to the shop item list, skipping ones already present and ones
+// whose status does not match `mask`.
 /*TARGET 002641c8*/
 void Tz__IShopInfo__AddItemData(Lst* p, u16* list, s32 n, u16 mask) asm("Tz__IShopInfo__AddItemData");
 void Tz__IShopInfo__AddItemData(Lst* p, u16* list, s32 n, u16 mask) {

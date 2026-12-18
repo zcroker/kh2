@@ -110,6 +110,7 @@ extern char str_itempic_item_imd_fmt[] asm("str_itempic_item_imd_fmt");
 extern u8 D_00292e60[] asm("D_00292e60");
 void sprintf(char*, char*, ...) asm("sprintf");
 void YS__FILE__ReadBack(char*, u32, u8*, E16*) asm("YS__FILE__ReadBack");
+// Starts a background read of the next queued item picture file into its cache slot.
 /*TARGET 00292f18*/
 u32 Tz__UnitLoad__BackReadItem(void) asm("Tz__UnitLoad__BackReadItem");
 u32 Tz__UnitLoad__BackReadItem(void) {
@@ -143,6 +144,8 @@ void strlen(void*) asm("strlen");
 // strlen
 void YS__FILE__ReadBack_2(void*, s32, s32, u16, void*, void*) asm("YS__FILE__ReadBack_2");
 void func_00292e60(void) asm("func_00292e60");
+// Starts a background read of the next queued face picture from the face file into its
+// cache slot.
 /*TARGET 00292fe8*/
 s32 Tz__UnitLoad__BackReadFace(void) asm("Tz__UnitLoad__BackReadFace");
 s32 Tz__UnitLoad__BackReadFace(void) {
@@ -252,6 +255,8 @@ extern GP chg_weapon_org_table asm("chg_weapon_org_table");
 u32 func_00103570(void) asm("func_00103570");
 s16* func_001063f0(s32, u32) asm("func_001063f0");
 void Tz__ChgWeapon__ResetPause(void) asm("Tz__ChgWeapon__ResetPause");
+// Sets up the weapon swap request and original tables (8 entries of 3 values, all -1)
+// and resets the pause state.
 /*TARGET 00293240*/
 void Tz__ChgWeapon__Init(void) asm("Tz__ChgWeapon__Init");
 void Tz__ChgWeapon__Init(void)
@@ -272,6 +277,7 @@ void Tz__ChgWeapon__Init(void)
 
 // 002932f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002932f8 {
+// Frees the weapon swap request and original tables and resets the pause state.
 /*TARGET 002932f8*/
 void Tz__ChgWeapon__Exit(void) asm("_Z19Tz__ChgWeapon__Exitv");
 void Tz__ChgWeapon__Exit(void) {
@@ -874,6 +880,7 @@ void func_002907c0(void*, s32, s32) asm("func_002907c0");
 extern s32 jm_info_init asm("jm_info_init");
 extern void* D_0035f574 asm("D_0035f574");
 extern u32* D_0035f578 asm("D_0035f578");
+// Sets up the Journal info data: a 10-entry list and a cleared 16-word table.
 /*TARGET 00293e00*/
 void Tz__JmInfo__Init(s32 a) asm("Tz__JmInfo__Init");
 void Tz__JmInfo__Init(s32 a) {
@@ -1106,6 +1113,8 @@ u8* func_00294000(u32) asm("func_00294000");
 // ---- 00294288
 union UH_294288 { u16 h; u32 i; };
 s32 func_00294268(u8*) asm("func_00294268");
+// Finds the story title and text message ids for world `id` in the Journal story table
+// (a default message when not found).
 /*TARGET 00294288*/
 void jminfo_get_story_msg_ids(s32 id, u32* a, u32* b) asm("jminfo_get_story_msg_ids");
 void jminfo_get_story_msg_ids(s32 id, u32* a, u32* b) {
@@ -1137,6 +1146,8 @@ u32 JmInfo::isEnableAlbum(JmAlbumDataInfo const* info) {
 
 // 00294368 (was src/tozawa/jm_info.cpp)
 namespace Tz { // method 00294368
+// Returns how many times the character in a Journal entry has been defeated (only for
+// entries with the defeat count flag), else 0.
 /*TARGET 00294368*/
 u32 JmInfo::GetDefeatCnt(JmCharaDataInfo const* info) {
     u32 flags = (u32)info->flags;
@@ -1913,6 +1924,8 @@ s32 func_0028b040(s32) asm("func_0028b040");
 s32 Tz__MenuUtil__MakeQuestionStr(s32, s32, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 s32 Tz__JmWorldSel__UpdateWorldName(s32, s32) asm("Tz__JmWorldSel__UpdateWorldName");
 s32 func_002956c0(s32) asm("func_002956c0");
+// Updates the Journal world select message: the world name, or "???" when the world is
+// not open yet.
 /*TARGET 00295508*/
 void jmworldsel_update_sel_mess(void) asm("jmworldsel_update_sel_mess");
 void jmworldsel_update_sel_mess(void) {
@@ -2080,6 +2093,7 @@ namespace n00295868 {
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
 u32 Tz__JmReport__LeaveAll(...) asm("Tz__JmReport__LeaveAll");
+// Closes the Journal report screen when in mode 1 or 2.
 /*TARGET 00295868*/
 u32 jmreport_leave_on_mode1_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25jmreport_leave_on_mode1_2jjjjjjjj");
 u32 jmreport_leave_on_mode1_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

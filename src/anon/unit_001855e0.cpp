@@ -168,6 +168,8 @@ s32 _ZN2YS3OBJ7is_hideEv(u8*) asm("_ZN2YS3OBJ7is_hideEv");
 s32 _ZN3ryj6EFFECT9is_activeEv(u32) asm("_ZN3ryj6EFFECT9is_activeEv");
 void _ZN3ryj6EFFECT8loop_endEv(u32) asm("_ZN3ryj6EFFECT8loop_endEv");
 
+// Starts or stops the weapon's swing trail effect when the trail flag or visibility
+// changes.
 void YS__WEAPON__locus(u8* p)
 {
     u32 h = ((YsWeapon*)p)->locus;

@@ -311,6 +311,8 @@ u8* func_00257770(void) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_002570a0(s32) asm("func_002570a0");
 s32 func_00269508(s32) asm("func_00269508");
+// Returns 1 if the equip screen's base sprite is on its loop animation for the current
+// mode, else 0.
 /*TARGET 00269fc0*/
 s32 Tz__CmEquip__isBaseLoop(void) asm("Tz__CmEquip__isBaseLoop");
 s32 Tz__CmEquip__isBaseLoop(void)

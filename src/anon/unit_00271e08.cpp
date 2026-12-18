@@ -578,6 +578,7 @@ u32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
 u16* func_00273140(s32) asm("func_00273140");
 s32 Tz__CmNewFlg__isMagicNew(u32) asm("Tz__CmNewFlg__isMagicNew");
 void Tz__CmNewFlg__SetMagicFlg(u32) asm("Tz__CmNewFlg__SetMagicFlg");
+// Marks the magic under the customize screen cursor as seen.
 /*TARGET 00272ae0*/
 void cmcustom_mark_cur_magic_seen(void) asm("cmcustom_mark_cur_magic_seen");
 void cmcustom_mark_cur_magic_seen(void) {

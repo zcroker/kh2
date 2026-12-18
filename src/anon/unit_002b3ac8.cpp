@@ -195,6 +195,8 @@ static inline T* NewT(void* p)
     t->vt = (u32)D_0035ebb8;
     return t;
 }
+// Help message constructor: allocates its three text parts and the array of three sub
+// parts from the system allocator.
 /*TARGET 002b3d00*/
 void Tz__SmHelpMsg__SmHelpMsg_2(Obj* o) asm("Tz__SmHelpMsg__SmHelpMsg_2");
 void Tz__SmHelpMsg__SmHelpMsg_2(Obj* o)
@@ -1189,6 +1191,8 @@ u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
 void func_0028ab20(u32) asm("func_0028ab20");
 void func_0028bd60(u32) asm("func_0028bd60");
+// List screen loop: keeps the list frame on its loop animation and updates the list and
+// scroll bar.
 /*TARGET 002b54f8*/
 void CmSLBase_LoopList() asm("_ZN2Tz8CmSLBase8LoopListEv");
 void CmSLBase_LoopList() {

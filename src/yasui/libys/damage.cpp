@@ -280,6 +280,8 @@ void YS__DAMAGE__get_blow(DamageRec* d, f32* x, f32* y) {
 
 namespace YS {
 
+// Returns 1 if a hit counts toward the combo (not flagged out, and not a kind 5 hit
+// without a combo value), else 0.
 u32 DAMAGE::is_count_combo() const {
     u32 result = 0u;
     u32 flags = ((const DamageRec*)this)->flags;

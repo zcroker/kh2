@@ -237,6 +237,8 @@ void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) {
 namespace n00108a10 {
 extern u8 D_003a8cd0 asm("D_003a8cd0");
 void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
+// Sends the default GS environment packet through VIF1 and remembers its FRAME, ZBUF,
+// TEST, ALPHA, FOGCOL and RGBAQ register values in the draw context.
 void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) asm("kn__VU1DrawContext__setSystemDefaultEnv");
 void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) {
     KnVU1DrawContext* s1 = (KnVU1DrawContext*)a0;
@@ -629,6 +631,7 @@ extern I32 D_0033cc60 asm("D_0033cc60");
 extern u8 D_0033cca8 asm("D_0033cca8");
 extern void* D_00340ea8 asm("D_00340ea8");
 extern u32 D_0033cca4 asm("D_0033cca4");
+// Clears the draw buffer lists and resets the draw buffer pointer.
 void draw_buffers_reset(void) asm("draw_buffers_reset");
 void draw_buffers_reset(void) {
     s32 i;

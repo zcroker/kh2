@@ -604,6 +604,7 @@ extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 extern u8 ys_party_vtable[] asm("ys_party_vtable");
 extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
+// Mickey (temporary player) base destructor: same cleanup as the main destructor.
 void YS__MICKEY__dtor_base(u8* p) asm("YS__MICKEY__dtor_base");
 void YS__MICKEY__dtor_base(u8* p) {
     NoTail g;
@@ -635,6 +636,8 @@ extern u8 ys_party_vtable[] asm("ys_party_vtable");
 extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 D_00351ec0[] asm("D_00351ec0");
+// Mickey (temporary player) destructor: restores the swapped data, returns the borrowed
+// party members and frees his voice, attack and attack check parts.
 void YS__MICKEY__dtor(u8* p) asm("YS__MICKEY__dtor");
 void YS__MICKEY__dtor(u8* p) {
     NoTail g;
@@ -667,6 +670,8 @@ void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(u8*) asm("big_obj_dtor");
 void func_00105110(u8*) asm("func_00105110");
+// Mickey (temporary player) deleting destructor: restores the swapped data, returns the
+// borrowed party members, frees his parts and the object.
 void YS__OBJ__VTABLE_MICKEY___delete(u8* p) asm("YS__OBJ__VTABLE_MICKEY___delete");
 void YS__OBJ__VTABLE_MICKEY___delete(u8* p) {
     *(void**)p = ys_mickey_vtable;

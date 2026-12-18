@@ -657,6 +657,8 @@ void JmDiagram_FadeOutAll(void) {
 
 // 002a07f0 (was src/anon/auto80_199_queue.cpp)
 namespace n002a07f0 {
+// Closes the Journal diagram screen and frees its file; also leaves the dictionary
+// unless the next mode is 16.
 /*TARGET 002a07f0*/
 void Tz__JmDiagram__LeaveAll(u32 a0) asm("_Z23Tz__JmDiagram__LeaveAllj");
 void Tz__JmDiagram__LeaveAll(u32 a0) {

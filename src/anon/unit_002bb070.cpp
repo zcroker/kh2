@@ -285,6 +285,7 @@ void list_contains_node(void*, void*) asm("list_contains_node");
 u32 ssl_voice_pending_count(u32, u32, u32) asm("ssl_voice_pending_count");
 u32 vsb_voice_pending_count(u32, u32) asm("vsb_voice_pending_count");
 u32 ssl_se_play_pending_count(u32, u32, u32) asm("ssl_se_play_pending_count");
+// Returns 1 if a 3D sound node is still playing (voice, stream or effect), else 0.
 u32 se3d_node_is_playing(u8* p) asm("se3d_node_is_playing");
 u32 se3d_node_is_playing(u8* p) {
     list_contains_node(sound_node_list, p);

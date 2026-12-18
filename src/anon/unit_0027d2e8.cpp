@@ -346,6 +346,8 @@ void func_0027d9f0(void) {
 
 // 0027da60 (was src/anon/auto80_199_queue.cpp)
 namespace n0027da60 {
+// Leaves the camp menu graphics view: re-enables fades and deletes the current graphics
+// object.
 /*TARGET 0027da60*/
 void Tz__CmGra__Exit(void) asm("_Z15Tz__CmGra__Exitv");
 void Tz__CmGra__Exit(void) {
@@ -366,6 +368,7 @@ void Tz__CmGra__Exit(void) {
 
 // 0027dab8 (was src/anon/auto80_199_queue.cpp)
 namespace n0027dab8 {
+// Runs the camp menu graphics viewer in its own pause thread until it closes.
 /*TARGET 0027dab8*/
 void Tz__CmGra__PauseThread(u32 task) asm("_Z22Tz__CmGra__PauseThreadj");
 void Tz__CmGra__PauseThread(u32 task) {
@@ -410,6 +413,8 @@ void MENU__pauseExit(void) asm("MENU__pauseExit");
 void func_00242618(u32, u32) asm("func_00242618");
 void func_00287da0(void) asm("func_00287da0");
 extern u32 D_0035f238 asm("D_0035f238");
+// Camp menu graphics viewer control: exits the pause when done, or closes on the cancel
+// button.
 /*TARGET 0027db58*/
 u32 cmgra_control(void) asm("cmgra_control");
 u32 cmgra_control(void) {

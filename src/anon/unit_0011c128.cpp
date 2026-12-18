@@ -1340,6 +1340,8 @@ void kn__ModelObj__synchronizeAnimation(void*, void*, void*) asm("kn__ModelObj__
 struct ChunkList { s16 tag; s16 pad; u32 n; };
 struct ChunkUser { u8 pad[52]; ChunkList* list; };
 static inline void* ChunkAt(ChunkList* c, s32 i) { return entry_ptr_from_header(kn__getTextureData(c, i)); }
+// Sets a model's animation chunk list: the first chunk as the main animation, the others
+// added and synchronized.
 /*TARGET 0011e260*/
 void kn__ModelObj__setChunkList(ChunkUser* self, ChunkList* c) asm("kn__ModelObj__setChunkList");
 void kn__ModelObj__setChunkList(ChunkUser* self, ChunkList* c)
@@ -1740,6 +1742,7 @@ namespace n0011ecc8 {
 // Unlink the node with this key from the list at +292 and hand it to the owner's release method.
 struct Node { s32 key; u32 pad; Node* prev; Node* next; };
 struct VObj { void** vt; };
+// Removes property `key` from a model's property list and frees it.
 /*TARGET 0011ecc8*/
 void kn__ModelObj__removeProperty(KnModelObj* p, s32 key) asm("kn__ModelObj__removeProperty");
 void kn__ModelObj__removeProperty(KnModelObj* p, s32 key) {
@@ -2151,6 +2154,8 @@ void kn__ModelMulti__ctor(void*, void*) asm("kn__ModelMulti__ctor");
 void kn__ModelBG__ctor(void*, void*) asm("kn__ModelBG__ctor");
 void kn__ModelSKL__ctor(void*, void*) asm("kn__ModelSKL__ctor");
 void kn__ModelHRC__setHierarchy(s32, s32) asm("kn__ModelHRC__setHierarchy");
+// Creates the right model class for a model file (multi, background or skeleton) and
+// sets its bone hierarchy.
 /*TARGET 0011f2f0*/
 VObj* kn__modelSetup(u8* self) asm("kn__modelSetup");
 VObj* kn__modelSetup(u8* self)
@@ -2371,6 +2376,8 @@ namespace n0011f6e8 {
 struct D18_1792 { u8 pad[0x18]; s32 off18; };
 struct O4_1792 { u32 pad; D18_1792* d; };
 void kn__Model__clearDisplayFlag(void*) asm("kn__Model__clearDisplayFlag");
+// Sets the display flags of a background model's parts from a list of group ids (high
+// bit picks the second flag).
 /*TARGET 0011f6e8*/
 void kn__ModelBG__setDisplayFlag(O4_1792* o, u8* bits, s16* list) asm("kn__ModelBG__setDisplayFlag");
 void kn__ModelBG__setDisplayFlag(O4_1792* o, u8* bits, s16* list) {

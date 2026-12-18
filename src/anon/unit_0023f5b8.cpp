@@ -127,6 +127,8 @@ namespace n0023f6f8 {
 
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0023a918(...) asm("func_0023a918");
+// Returns the top byte of the layout's current value (probably its state), or 0 when the
+// layout is not shown.
 /*TARGET 0023f6f8*/
 u32 func_0023f6f8(u32 a0, u32 a1) asm("_Z13func_0023f6f8jj");
 u32 func_0023f6f8(u32 a0, u32 a1) {
@@ -946,6 +948,7 @@ void strcpy(void*, const char*) asm("strcpy");
 s32 Tz__MCard__GetSystemMode(void) asm("Tz__MCard__GetSystemMode");
 // get_global_36eb68
 void Tz__MCard__GetFname(void*, s32, s32) asm("Tz__MCard__GetFname");
+// Builds a memory card file name for kind `k` (icon, system icon, or a save file slot).
 /*TARGET 00240360*/
 void Tz__MCard__MakeFname(s32 k) asm("Tz__MCard__MakeFname");
 void Tz__MCard__MakeFname(s32 k) {
@@ -1569,6 +1572,8 @@ struct Tbl40 { s32 n; s32 cur; Ent40 e[1]; };
 extern union { Tbl40* p; s32 i; } D_0035ec98 asm("D_0035ec98");
 extern union { u32 v; u8 c; } mcard_fname_buf asm("mcard_fname_buf");
 void strcpy(u32, void*) asm("strcpy");
+// Finds the first memory card file flagged with an error, copies its name and returns
+// its index (or -1).
 /*TARGET 00241358*/
 s32 Tz__MCard__GetErrorFname(void) asm("Tz__MCard__GetErrorFname");
 s32 Tz__MCard__GetErrorFname(void) {

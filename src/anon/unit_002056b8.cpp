@@ -29,6 +29,7 @@ typedef char check_EmG_p88[(offsetof(EmG, p88) == 88) ? 1 : -1];
 namespace n002056b8 {
 extern f32 D_01da8b50[4][4] asm("D_01da8b50");
 void sceVu0UnitMatrix(f32 (*)[4]) asm("sceVu0UnitMatrix");
+// Effect program init: resets the part's matrix, counters and the shared matrix.
 void func_002056b8(u8* base, PppCmd* c) asm("func_002056b8");
 void func_002056b8(u8* base, PppCmd* c) {
     EmG* e = (EmG*)(base + c->offs[2] + 160);

@@ -217,6 +217,8 @@ u32 YS__MESSAGE__Get(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
 void fadeout_kill_9fd8(u32, f32) asm("_ZN3ryj6EFFECT12fadeout_killEf");
 u32 YS__OBJ__start_pax(void*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
+// Puzzle piece pickup: when the player is near, shows the piece name, removes its glow
+// effect, plays the get effect and runs the pickup method.
 void gap_001d9fd8(u8* p) asm("gap_001d9fd8");
 void gap_001d9fd8(u8* p) {
     YsJigsawPiece1d9* o = (YsJigsawPiece1d9*)p;
@@ -508,6 +510,8 @@ namespace n001da4d8 {
 
 union U16Any { u16 h; s32 i; };
 struct Reader1da { u8* base; s32 idx; u32 a; u32 pad; u32 b; };
+// Reads the next value from a crowd script stream and offsets it by the base chosen by
+// the subtype.
 /*TARGET 001da4d8*/
 u32 stream_op_by_subtype(Reader1da* s, u16 k) asm("stream_op_by_subtype");
 u32 stream_op_by_subtype(Reader1da* s, u16 k) {  // stream_op_by_subtype
@@ -859,6 +863,8 @@ namespace n001db198 {
 
 s32 player_exists_and_can_control(void*, s32) asm("player_exists_and_can_control");
 s32 YS__ZONE__is_jump(void*) asm("YS__ZONE__is_jump");
+// Returns 1 if a zone allows jump kind `n` (kind 0 always, kinds 1 and 2 only when the
+// player can control and the zone is a jump zone).
 /*TARGET 001db198*/
 s32 YS__ZONE__check_jump_kind(void* p, s32 n) asm("YS__ZONE__check_jump_kind");
 s32 YS__ZONE__check_jump_kind(void* p, s32 n) {

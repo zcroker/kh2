@@ -1963,6 +1963,8 @@ u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) asm("_Z42YS__
 s32 func_00105868(void*) asm("func_00105868");
 s32 func_00276fd0(void) asm("func_00276fd0");
 extern u8 save_data[] asm("save_data");
+// Picks the picture shown on the battle report result screen from the game difficulty,
+// using the 100% completion variant when the completion value is 100.
 u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) {
     s32 v = func_00105868(save_data);
     switch (v) {
@@ -1984,6 +1986,8 @@ namespace n001d9a18 {
 u64 __udivdi3(u64, u64) asm("__udivdi3");
 extern u32 rand_state asm("rand_state");
 static inline u32 Rand() { return rand_state = rand_state * 69069; }
+// Picks one of five lottery slots at random (avoiding `a1` when given) and marks it as
+// the winner.
 void area_lottery_reset(u32 a0, u32 a1, u32, u32) asm("area_lottery_reset");
 void area_lottery_reset(u32 a0, u32 a1, u32, u32) {
     u8* p = (u8*)a0;

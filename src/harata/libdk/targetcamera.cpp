@@ -350,6 +350,8 @@ void dk::TargetCamera::update(TcCam* c) {
     checkEyeCollision(c);
 }
 
+// Starts the lock-on target camera for target `t` (not in some camera modes), keeping
+// the current camera height.
 void dk::TargetCamera::create(YS::TARGET* t) {
     dk__ObjCamera__cancelSubjective(30.0f);
     u8* o = func_00140df0();

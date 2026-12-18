@@ -112,6 +112,7 @@ void YS__CHANGEFORM__Start(u8* self, s32 id)
 namespace n001b6bd8 {
 u32 func_001050d8(u32, u32, u32, u32) asm("_Z13func_001050d8jjjj");
 u32 YS__CHANGEFORM__begin(u32, u32, u32, u32) asm("_Z21YS__CHANGEFORM__beginjjjj");
+// Allocates and starts a Drive form change (type 12) for an object.
 /*TARGET 001b6bd8*/
 u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__CHANGEFORM__Capturejjjj");
 u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -593,6 +594,7 @@ INFO::INFO() {
 // 001b74c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b74c8 {
 u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
+// Adds the text of message `a1` to a message list and returns it.
 /*TARGET 001b74c8*/
 u32 func_001b74c8(u32 a0, u32 a1) asm("_Z13func_001b74c8jj");
 u32 func_001b74c8(u32 a0, u32 a1) {
@@ -649,6 +651,7 @@ void func_001b7538(u32 a0, u32 a1) {
 
 // 001b75b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b75b0 {
+// Maps 1, 2, 3 to 0, 1, 2 and anything else to 3.
 /*TARGET 001b75b0*/
 u32 arg123_to_index(u32 a0, s32 a1) asm("_Z15arg123_to_indexji");
 u32 arg123_to_index(u32 a0, s32 a1) {
@@ -819,6 +822,8 @@ s32 func_001b7818(s32 a0) {
 
 // 001b7850 (was src/anon/auto80_199_queue.cpp)
 namespace n001b7850 {
+// Allocates the collision list for an object, sized from the collision data found for
+// `a1`/`a2`; returns it or 0 when there is no data.
 /*TARGET 001b7850*/
 u32 func_001b7850(u32 objArg, u32 a1, u32 a2) asm("_Z13func_001b7850jjj");
 u32 func_001b7850(u32 objArg, u32 a1, u32 a2) {

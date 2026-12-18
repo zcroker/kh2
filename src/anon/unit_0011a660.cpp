@@ -123,6 +123,8 @@ u32 func_00105110(...) asm("func_00105110");
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
+// Chicken Little (party member) deleting destructor: ends his lock-on, runs the base
+// destructor and frees him.
 u32 func_0011a7a0(u32 chickenLittle) asm("_Z13func_0011a7a0j");
 u32 func_0011a7a0(u32 chickenLittle) {
     u32 tmp;

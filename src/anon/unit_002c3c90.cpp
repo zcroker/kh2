@@ -244,6 +244,8 @@ void dk__WM_LANDING__drawList(Obj98* o)
 
 // ---- 002c4240 from src/anon/auto80_199_queue.cpp
 namespace n002c4240 {
+// World map landing menu: when the cursor moves, updates the selected item's highlight
+// and moves the light cursor onto it.
 void func_002c4240(u8* self) asm("_Z13func_002c4240Ph");
 void func_002c4240(u8* self) {
     u8* s2 = self + 876;

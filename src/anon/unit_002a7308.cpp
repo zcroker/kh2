@@ -66,6 +66,7 @@ extern E436 (*D_0035f5f4b)[2] asm("D_0035f5f4");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
+// Closes the Journal synthesis list rows and their sprites.
 /*TARGET 002a73d0*/
 void jmsynthe_leave_list(void) asm("jmsynthe_leave_list");
 void jmsynthe_leave_list(void)
@@ -725,6 +726,7 @@ extern E436 (*D_0035f604b)[2] asm("jm_mini_game_grid");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 void jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
+// Closes the sprites of the 10 Journal minigame list rows and the shared list rows.
 /*TARGET 002a81a8*/
 s32 func_002a81a8(void) asm("func_002a81a8");
 s32 func_002a81a8(void)

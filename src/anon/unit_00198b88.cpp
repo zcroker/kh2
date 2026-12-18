@@ -47,6 +47,8 @@ void signal_hook_pool_init(void) {
 }
 }
 
+// Finds the signal hook for (a, b); an exact match wins, otherwise one whose key b is a
+// wildcard.
 EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) asm("_Z23YS__SIGNAL_HOOK__Searchjjjj");
 EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) {
     EVENT88* best = 0;
@@ -62,6 +64,7 @@ EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) {
 }
 
 extern "C" {
+// Returns the signal hook for the key pair (a, b), or sets up a free one for it.
 EVENT88* signal_hook_get_or_add(s32 a, s32 b) {
     EVENT88* fr = 0;
     for (s32 i = 0; i < 16; i++) {

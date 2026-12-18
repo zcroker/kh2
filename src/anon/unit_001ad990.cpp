@@ -27,6 +27,8 @@ void YS__FADE__start(u32 p, f32 a, f32 b, f32 t) {
 // ---- 001ad9c8 from src/anon/batch_w43.cpp
 namespace n001ad9c8 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Steps a fade value toward 0 or 1 by its speed; stops at the ends. Returns 1 while
+// fading, 0 when idle.
 s32 YS__FADE__exec(f32* p) asm("YS__FADE__exec");
 s32 YS__FADE__exec(f32* p) {                             
     if (p[1] == 0.0f) return 0;

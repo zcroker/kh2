@@ -735,6 +735,7 @@ void func_0031eb08(u8* p) { ((Flags10cObj*)p)->flags |= 0x700; }
 // 0031eb18 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0031eb18 {
 u32 YS__OBJ__show_shadow(u32, u32, u32, u32) asm("_Z20YS__OBJ__show_shadowjjjj");
+// Shows the object's shadow, clearing flag 0x100 before and flag 0x400 after.
 /*TARGET 0031eb18*/
 u32 obj_show_shadow_clear_flags(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27obj_show_shadow_clear_flagsjjjj");
 u32 obj_show_shadow_clear_flags(u32 a0, u32 a1, u32 a2, u32 a3) {

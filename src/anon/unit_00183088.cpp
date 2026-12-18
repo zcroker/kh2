@@ -1066,6 +1066,8 @@ namespace o20 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 f32 YS__OBJ__get_shadow_height(u32) asm("YS__OBJ__get_shadow_height");
 
+// Returns the reference height for a moving object: the jump start height while jumping,
+// else its shadow height.
 f32 func_00184a90(u32 moveObj) {
     YsMoveCtl* moveCtl = (YsMoveCtl*)((YsMoveObj*)moveObj)->ctl_move;
     u32 t6 = moveCtl->flags_8;
@@ -1529,6 +1531,7 @@ typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 func_0016ad38(...) asm("func_0016ad38");
 extern "C" u32 YS__OBJ__get_move_to_space_pos(...) asm("YS__OBJ__get_move_to_space_pos");
 
+// Moves the object to its "move to" position in space if one is set.
 void func_00185278(u32 a0, u32 a1) {
     struct {
         u32 w0;

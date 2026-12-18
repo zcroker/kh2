@@ -598,6 +598,7 @@ s32 func_00257070(s32) asm("func_00257070");
 u8* func_00281180(u32, s32) asm("func_00281180");
 // Packs the non-zero entries to the front.
 struct Slots26b { u8 pad[16]; u8 n; u8 pad2[3]; u16 a[1]; };
+// Packs a party member's item slots so the filled ones come first.
 /*TARGET 0026b470*/
 void cmequip_pack_item_slots(void) asm("cmequip_pack_item_slots");
 void cmequip_pack_item_slots(void) {
@@ -621,6 +622,7 @@ u32 func_00257070(u32) asm("func_00257070");
 u8* func_00281180(u32, u32) asm("func_00281180");
 extern u32 cm_top_party_info asm("cm_top_party_info");
 struct T26 { u8 pad[17]; u8 n; u8 pad2[18]; u16 a[1]; };
+// Sorts a party member's equipment slots so the filled ones come first.
 /*TARGET 0026b508*/
 void Tz__CmEquip__SortEquip(void) asm("Tz__CmEquip__SortEquip");
 void Tz__CmEquip__SortEquip(void) {
@@ -1085,6 +1087,8 @@ void Tz__Select__SetSelectMax(u32, s32) asm("Tz__Select__SetSelectMax");
 // obj_set_field22_from_arg
 void func_0028b1e8(u32, u32) asm("func_0028b1e8");
 void func_00257708(u32) asm("func_00257708");
+// Builds the second selection list in the party screen from the party members that can
+// be chosen, and limits the cursor to that count.
 /*TARGET 0026c048*/
 void cmparty_setup_second_select(void) asm("cmparty_setup_second_select");
 void cmparty_setup_second_select(void) {

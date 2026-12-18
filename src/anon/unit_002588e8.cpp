@@ -49,6 +49,7 @@ void func_00138c10(O25*, s32) asm("func_00138c10");
 void func_0028d8c0(O25*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 extern O25* pause_bg_sprite asm("pause_bg_sprite");
 extern s32 pause_layout asm("pause_layout");
+// Creates, changes or removes the pause menu background sprite (`a` < 0 removes it).
 /*TARGET 002588e8*/
 void Tz__Pause__CreateBg(s32 a) asm("Tz__Pause__CreateBg");
 void Tz__Pause__CreateBg(s32 a) {
@@ -314,6 +315,8 @@ bool Pause::isPause() {
 namespace n00258ce8 {
 // int_to_float_scaled
 extern u16 D_0035f0a8[3] asm("D_0035f0a8");
+// Sets the three confirmation message ids for the save/load screen (defaults when `a` is
+// null).
 /*TARGET 00258ce8*/
 void Tz__CmComm__InitConfirmMess(u16* a) asm("Tz__CmComm__InitConfirmMess");
 void Tz__CmComm__InitConfirmMess(u16* a) {
@@ -389,6 +392,7 @@ void Tz__MultiSeq__setMultiNum(s32, u16*, s32, s32) asm("Tz__MultiSeq__setMultiN
 extern u16 D_0035f090 asm("D_0035f090");
 extern u16 D_0035f094 asm("D_0035f094");
 void Tz__CmComm__SetDrawMunnies(s32 a) asm("_Z12func_00258df0i");
+// Shows the player's munny in a six-digit counter, blank leading zeros.
 /*TARGET 00258df0*/
 void Tz__CmComm__SetDrawMunnies(s32 a) asm("_Z12func_00258df0i");
 void Tz__CmComm__SetDrawMunnies(s32 a) {
@@ -604,6 +608,7 @@ out:
 namespace n00259460 {
 struct E6_w1756 { s16 id; s16 a; s16 b; };
 extern E6_w1756 D_00372b50[] asm("D_00372b50");
+// Returns the icon number for item kind `id` (second icon when `f` is set), default 11.
 /*TARGET 00259460*/
 s32 Tz__CmComm__GetItemIcon(s32 id, u8 f) asm("Tz__CmComm__GetItemIcon");
 s32 Tz__CmComm__GetItemIcon(s32 id, u8 f)
@@ -670,6 +675,8 @@ void cmcomm_item_font_icon(u32 a, u32 b, u8 c, u8 d) {
 
 // 002595b8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002595b8 {
+// Writes an icon control code (9) with icon `a0` into a message buffer, optionally
+// ending the string; returns the buffer.
 /*TARGET 002595b8*/
 u32 func_002595b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002595b8jjjj");
 u32 func_002595b8(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -3629,6 +3636,8 @@ void func_0025d6a0() { D_0035f0b1 = 0; }
 
 // 0025d6b0 (was src/anon/auto80_199_queue.cpp)
 namespace n0025d6b0 {
+// Opens the save screen: sets its layouts, animation table and confirmation messages,
+// then starts its menu thread.
 /*TARGET 0025d6b0*/
 u32 Tz__CmSave__Init(void) asm("_Z16Tz__CmSave__Initv");
 u32 Tz__CmSave__Init(void) {

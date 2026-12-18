@@ -80,6 +80,7 @@ void ObjObserver::clear() {
     } while ((s32)--i >= 0);
 }
 
+// Removes objects that no longer exist from the observer list and compacts it.
 void ObjObserver::update() {
     u32 tmp[32];
     s32 n = 0;

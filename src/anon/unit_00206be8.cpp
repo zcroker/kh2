@@ -225,6 +225,7 @@ void pppRyjMegaPlaceDes(PppPObj* p, PppCmd* d) {
 
 // 002070d0 (was src/anon/auto80_199_queue.cpp)
 namespace n002070d0 {
+// Effect program that places a shape effect once.
 /*TARGET 002070d0*/
 void pppRyjMegaPlaceShape(PppPObj* a0, u32 a1, PppCmd* pppCmd) asm("_Z20pppRyjMegaPlaceShapejjj");
 void pppRyjMegaPlaceShape(PppPObj* a0, u32 a1, PppCmd* pppCmd) {
@@ -256,6 +257,7 @@ void func_00207128(PppPObj* base, PppCmd* c) {
 
 // 00207150 (was src/anon/auto80_199_queue.cpp)
 namespace n00207150 {
+// Effect program that places a model effect once.
 /*TARGET 00207150*/
 void pppRyjMegaPlaceModel(PppPObj* a0, u32 a1, PppCmd* pppCmd) asm("_Z20pppRyjMegaPlaceModeljjj");
 void pppRyjMegaPlaceModel(PppPObj* a0, u32 a1, PppCmd* pppCmd) {
@@ -287,6 +289,7 @@ void func_002071a8(PppPObj* base, PppCmd* c) {
 
 // 002071d8 (was src/anon/auto80_199_queue.cpp)
 namespace n002071d8 {
+// Effect program that places a lamp effect once.
 /*TARGET 002071d8*/
 void pppRyjMegaPlaceLamp(PppPObj* a0, u32 a1, PppCmd* pppCmd) asm("_Z19pppRyjMegaPlaceLampjjj");
 void pppRyjMegaPlaceLamp(PppPObj* a0, u32 a1, PppCmd* pppCmd) {

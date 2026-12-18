@@ -312,6 +312,8 @@ u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00168fd8 (was src/anon/auto80_199_queue.cpp)
 namespace n00168fd8 {
+// Clears the per-area work when entering an area: trap id groups, system table slots and
+// world work, plus extra cleanup for world 13.
 /*TARGET 00168fd8*/
 void ys_area_init_clear_work(u32 a0) asm("_Z23ys_area_init_clear_workj");
 void ys_area_init_clear_work(u32 a0) {

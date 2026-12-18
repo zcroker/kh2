@@ -223,6 +223,8 @@ s32 ssl_bgm_transfer(u32 a0, u32 a1, u32 a2) {
     }
 }
 
+// Sends sound effect bank data to the IOP after checking its "Se" header: stops and
+// clears the bank first.
 s32 ssl_se_transfer(s32 a0, u32 a1, u32 a2) asm("ssl_se_transfer");
 s32 ssl_se_transfer(s32 a0, u32 a1, u32 a2) {
     char* s;

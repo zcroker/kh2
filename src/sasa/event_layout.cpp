@@ -281,6 +281,8 @@ void sa__EVENT__vibTaskFinalizer(u8* task) {
     }
 }
 
+// Event command that starts a fade in or fade out (black or white, on one of the fade
+// layers).
 void sa__EVENT__set_bin_seq_fade(C22cc38* c) {
     if (sa__EVENT__checkStart(c->id)) return;
     switch (c->type) {
@@ -295,6 +297,7 @@ void sa__EVENT__set_bin_seq_fade(C22cc38* c) {
     }
 }
 
+// Event command that turns screen blur on (with its type, center and rotation) or off.
 void sa__EVENT__set_bin_seq_blur(u8* o) {
     EvCmdB* c = (EvCmdB*)o;
     if (sa__EVENT__checkStart(c->start)) return;
@@ -384,6 +387,8 @@ void sa__EVENT__set_bin_shake(s16* p) {
     func_00102c18(1, 29999, (void*)sa__shakeTask);
 }
 
+// Event task that moves the fog far distance over time; ends and frees its work data
+// when done.
 void sa__EVENT__blackFogTask(u8* task) {
     TASK* t = (TASK*)task;
     f32* s = t->work_fp;

@@ -341,6 +341,8 @@ struct Vq {
 // 0x002d56a0: definition moved into src/anon/unit_002d4548.cpp
 // ---- 002e7e58
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
+// Script call that blows the Twilight Town ball: sets its velocity from a direction and
+// speed and plays its blow motion.
 /*TARGET 002e7e58*/
 void Ts__trap_obj_tt_ball_blow(u8** p) asm("Ts__trap_obj_tt_ball_blow");
 void Ts__trap_obj_tt_ball_blow(u8** p) {

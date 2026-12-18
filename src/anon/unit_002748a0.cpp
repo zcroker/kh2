@@ -504,6 +504,7 @@ void jiminy_message_init_once() {
 namespace n00274e50 {
 extern u32 D_0035f140 asm("D_0035f140");
 u32 YS__MESSAGE__Exit(...) asm("YS__MESSAGE__Exit");
+// Closes the Journal's message window if it is open, unless closing is blocked.
 /*TARGET 00274e50*/
 void jiminy_message_exit() asm("_Z19jiminy_message_exitv");
 void jiminy_message_exit() {
@@ -1827,6 +1828,7 @@ void jiminy_leave_list_rows2(void) {
 namespace n00276b90 {
 extern u8* jiminy_seq_tbl asm("jiminy_seq_tbl");
 u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
+// Returns 1 if any of the 32 Journal list rows is shown, else 0.
 /*TARGET 00276b90*/
 u32 jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
 u32 jiminy_is_exist_list_rows2(void) {

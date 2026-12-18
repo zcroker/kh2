@@ -138,6 +138,8 @@ void func_001d6ab0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001d6ae0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d6ae0 {
 void func_001a26b8(u32 a0) asm("func_001a26b8");
+// Shows the command menu and HUD for an indication once: opens the command draw and
+// turns on the player's gauge.
 void func_001d6ae0(u32 a0) asm("func_001d6ae0");
 void func_001d6ae0(u32 a0) {
     YsIndication* s16 = (YsIndication*)a0;
@@ -177,6 +179,8 @@ void YS__LOCKON__exec(u8*) asm("YS__LOCKON__exec");
 void YS__PLAYER_COMMAND__exec(u8*) asm("YS__PLAYER_COMMAND__exec");
 void func_001d6ab0(u8*) asm("func_001d6ab0");
 typedef s32 (*Fn64)(u8*);
+// Runs the on-screen command indication: updates the lock-on (if enabled), the player
+// commands, and counts down the indication timer.
 void YS__INDICATION__exec(YsIndication* p) asm("YS__INDICATION__exec");
 void YS__INDICATION__exec(YsIndication* p)
 {
@@ -269,6 +273,7 @@ s32 YS__SUMMON_TABLE__find_index(u32 id) {
 // 001d6d58 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d6d58 {
 extern YsSummonTable* sys_sumn asm("sys_sumn");
+// Returns summon table entry `a0` (1-based), or 0 when out of range.
 u8* YS__SUMMON_TABLE__Get(s32 a0) asm("YS__SUMMON_TABLE__Get");
 u8* YS__SUMMON_TABLE__Get(s32 a0) {
     YsSummonTable* t6;

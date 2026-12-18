@@ -1001,6 +1001,7 @@ void YS__WINDOW_BASE__ctor_base(u8*, s32, s32, u32, s32, s32, s32, s32) asm("YS_
 void ys_window_tutorial_part_ctor(u8*) asm("ys_window_tutorial_part_ctor");
 void func_00239700(u8*) asm("func_00239700");
 void YS__MESSAGEDRAW__set_font_size(u8*, s32) asm("YS__MESSAGEDRAW__set_font_size");
+// Tutorial window base constructor: same setup as the main tutorial window constructor.
 void YS__WINDOW_TUTORIAL__ctor_base(u8* p, u32 a) asm("YS__WINDOW_TUTORIAL__ctor_base");
 void YS__WINDOW_TUTORIAL__ctor_base(u8* p, u32 a)
 {
@@ -1014,6 +1015,8 @@ void YS__WINDOW_TUTORIAL__ctor_base(u8* p, u32 a)
     t->base.win.field_68.u = 0;
     t->base.win.y += t->base.win.height >> 1;
 }
+// Tutorial window constructor: window base setup, its parts and sequences and font size
+// 16, centered vertically.
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8* p, u32 a) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8* p, u32 a)
 {

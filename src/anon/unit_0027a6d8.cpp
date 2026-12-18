@@ -110,6 +110,8 @@ void cmability_fade_out_list(u8 a) {
 
 // 0027a898 (was src/anon/auto80_199_queue.cpp)
 namespace n0027a898 {
+// Closes the ability list in the camp menu: removes the list objects, optionally the sub
+// window, and hides the scroll bar and selection list if they are shown.
 /*TARGET 0027a898*/
 void cmability_leave_list(u32 a0) asm("_Z20cmability_leave_listj");
 void cmability_leave_list(u32 a0) {
@@ -339,6 +341,7 @@ extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 // ---- 0027ad80
 s32 cmtop_any_sub_obj_exists(void) asm("cmtop_any_sub_obj_exists");
+// Returns 1 if any part of the ability list screen is still shown, else 0.
 /*TARGET 0027ad80*/
 s32 Tz__CmAbility__isExistAbilityList(void) asm("Tz__CmAbility__isExistAbilityList");
 s32 Tz__CmAbility__isExistAbilityList(void) {
@@ -430,6 +433,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
 extern s8* cm_ability_work asm("cm_ability_work");
+// Returns the ability category (0-3) of the ability list entry under the cursor, or -1.
 /*TARGET 0027af58*/
 s32 Tz__CmAbility__Cur2AbiltyType(void) asm("Tz__CmAbility__Cur2AbiltyType");
 s32 Tz__CmAbility__Cur2AbiltyType(void)
@@ -1231,6 +1235,8 @@ void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 void Tz__Select__SetSelectTop(u32, s32) asm("Tz__Select__SetSelectTop");
 // obj_set_signed18
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+// Keeps the ability list cursor and scroll position inside the list after it changes
+// size.
 /*TARGET 0027c2f8*/
 void Tz__CmAbility__AdjustInitCurPos(void) asm("Tz__CmAbility__AdjustInitCurPos");
 void Tz__CmAbility__AdjustInitCurPos(void) {

@@ -141,6 +141,8 @@ void event_slot_add_entry1(EVENT88* e, u32 id) {
     x->id = id;
 }
 
+// Runs an event signal hook: plays its sound, sets its menu flag, gives its treasures
+// and runs its entries.
 void YS__SIGNAL_HOOK__exec(EVENT88* o) {
     if (o->se != 0xffff && !func_00181500(o->se)) func_00181178(o->se);
     if (o->bgm >= 0) YS__MENUFLAG__Set(o->bgm);  // set_bit_in_array_b

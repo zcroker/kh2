@@ -77,6 +77,8 @@ void EventCamera::start() {
 
 extern "C" {
 
+// Ends the event camera: switches back to the game camera, optionally saving the event
+// camera position, target and projection.
 void dk__EventCamera__end(u8 a) {
     u8 b[16];
     u8 c[16];

@@ -59,6 +59,8 @@ s32 YS__BGHIT__check_line(BGHIT* o, const VEC& a, const VEC& b, u32 flags) {
 
 }
 
+// Returns the surface normal of a background hit (map polygon or collision object
+// polygon).
 void* BGHIT_get_normal(void* a0, BGHIT* bghit) asm("_ZN2YS5BGHIT10get_normalEv");
 void* BGHIT_get_normal(void* a0, BGHIT* bghit) {
     u32 bghitObj = bghit->hit;

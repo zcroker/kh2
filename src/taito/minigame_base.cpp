@@ -304,6 +304,8 @@ u32 Ti::MiniGame::bbox_is_visible(const void* box) {
     return vf_culling(ti_mini_game_current, (void*)box) != 0;
 }
 
+// Returns 1 if a prize at `pos` is on screen (a 200-unit box around it is not culled),
+// else 0.
 u8 Ti__MiniGame__prize_is_visible(void* a0, V2c* pos) {
     V2c lo(-100.0f, -100.0f, -100.0f, 0.0f);
     V2c hi(100.0f, 100.0f, 100.0f, 0.0f);

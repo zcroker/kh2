@@ -140,6 +140,8 @@ extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 void func_002f4000_x8625(void*, u8*, EmR*) asm("sceVu0UnitMatrix");
 void func_002f3d08_x8626(void*, u8*, u8*) asm("sceVu0MulMatrix");
+// Resets an effect model's matrix, multiplying in the view matrix for the billboard
+// types.
 /*TARGET 00208978*/
 void megabirth_model_reset_matrix(void* a, u8* b, EmR* c) asm("megabirth_model_reset_matrix");
 void megabirth_model_reset_matrix(void* a, u8* b, EmR* c) {

@@ -105,6 +105,7 @@ void AREADATA::Destroy() {}
 namespace g1 {
 u32 bar_find_named(...) asm("bar_find_named");  // find_entry16_by_half_word
 
+// Returns the data of unit entry `unit_id` (type 12) in the loaded area data file, or 0.
 u32 YS__AREADATA__GetUnitData(u32 unit_id, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__AREADATA__GetUnitData");
 u32 YS__AREADATA__GetUnitData(u32 unit_id, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = unit_id, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, entry, data;
@@ -121,6 +122,7 @@ u32 YS__AREADATA__GetUnitData(u32 unit_id, u32 a1, u32 a2, u32 a3, u32 a4, u32 a
     return entry;
 }
 
+// Returns the data of entry `entry_id` (type 3) in the loaded area data file, or 0.
 u32 YS__AREADATA__find_type3(u32 entry_id, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__AREADATA__find_type3");
 u32 YS__AREADATA__find_type3(u32 entry_id, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = entry_id, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, entry, data;
@@ -143,6 +145,8 @@ namespace g2 {
 u32 bar_find_named(u32 a0, u32 a1, u32 a2, u32 a3) asm("bar_find_named");
 extern u32 ys_areadata_buffer asm("ys_areadata_buffer");
 
+// Returns the data of the event script entry (type 22) named by a 4-character tag in the
+// loaded area data file.
 u32 YS__AREADATA__find_type22_by_tag(const s8 *tag) asm("YS__AREADATA__find_type22_by_tag");
 u32 YS__AREADATA__find_type22_by_tag(const s8 *tag) {
     s32 byte1 = (s32)tag[1];
@@ -164,6 +168,8 @@ u32 YS__AREADATA__find_type22_by_tag(const s8 *tag) {
 namespace g3 {
 u32 bar_find_named(...) asm("bar_find_named");  // find_entry16_by_half_word
 
+// Returns the data of the event script entry `event_id` (type 22) in the loaded area
+// data file, or 0.
 u32 func_00181c80(u32 event_id, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2YS8AREADATA12GetEventDataEj");
 u32 func_00181c80(u32 event_id, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = event_id, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, entry, data;

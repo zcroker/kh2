@@ -41,6 +41,8 @@ u32 func_00288b00(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00288b18 (was src/anon/auto80_199_queue.cpp)
 namespace n00288b18 {
+// Switches the menu pad owner to `a0`, remembering the previous one; when unchanged,
+// counts frames and saves the pad state for the owner.
 /*TARGET 00288b18*/
 void func_00288b18(u32 a0) asm("_Z13func_00288b18j");
 void func_00288b18(u32 a0) {
@@ -422,6 +424,8 @@ u32 Select::isCursorMove() {
 
 // 00289358 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00289358 {
+// Returns 1 if the list's saved top index differs from its current top, else 0 (0 when
+// unset).
 /*TARGET 00289358*/
 u32 func_00289358(void* a0) asm("_Z13func_00289358Pv");
 u32 func_00289358(void* selectData) {
@@ -931,6 +935,8 @@ u8* lookup_by_index_align(Sel*, s32) asm("lookup_by_index_align");
 // lookup_by_index_align
 void func_00138c10(void*, s32) asm("func_00138c10");
 void sel_start(Sel* s) asm("_ZN2Tz6Select5StartEz");
+// Plays the "selected" animation on each list item whose animation is not already the
+// right one, then marks the list started.
 /*TARGET 0028aa40*/
 void sel_start(Sel* s) asm("_ZN2Tz6Select5StartEz");
 void sel_start(Sel* s) {
@@ -1268,6 +1274,7 @@ void select_index_to_col_row(W207P* p, W207U* r, W207U* q, s32 x) {
 // 0028b160 (was src/anon/batch_w211.cpp)
 namespace n0028b160 {
 struct W211S28 { u8 p[4]; s16 n; u8 q[0x22]; u32* tbl; };
+// Returns the index of `key` in the list's item table, or -1.
 /*TARGET 0028b160*/
 s32 Tz__Select__GetPtr2Idx(W211S28* s, u32 key) asm("Tz__Select__GetPtr2Idx");
 s32 Tz__Select__GetPtr2Idx(W211S28* s, u32 key) {  // find_index_in_array

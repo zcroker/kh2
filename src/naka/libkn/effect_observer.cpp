@@ -103,6 +103,8 @@ void EffectObserver::update() {
     entryNum = n;
 }
 
+// Adds an effect to the effect observer's 32-entry list (removes it first; makes room
+// when full).
 void EffectObserver::addEntry(EFFECT* e) {
     if (!e) return;
     removeEntry(e);

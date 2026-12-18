@@ -238,6 +238,8 @@ u32 func_00138c10(u32, u32, u32, u32) asm("func_00138c10");
 extern u8 D_003757e0 asm("D_003757e0");
 
 
+// Sets the landing info text for the currently selected entry from the message id table,
+// then marks the window's cached index as unset.
 u32 func_002c9ed8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c9ed8");
 u32 func_002c9ed8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -326,6 +328,8 @@ void func_002c9f20(u8*) asm("func_002c9f20");
 void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(void*, u32) asm("dk__WM_GLANDING_INFO__WM_GLANDING_INFO");
 
 
+// Opens the gummi landing info window for entry `a`, replacing the current one unless it
+// already shows it.
 void dk__WM_GLANDING_INFO__start(u32 a) asm("dk__WM_GLANDING_INFO__start");
 void dk__WM_GLANDING_INFO__start(u32 a) {
     if (func_002cab58(a)) return;

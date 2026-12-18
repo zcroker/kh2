@@ -607,6 +607,8 @@ void func_0028d6e8(void*) asm("func_0028d6e8");
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(void*, u32) asm("dk_sprite_set_parent");
 struct T28d { u8 p[396]; u32 f396; u32 f400; u8 p2[9]; u8 b413; };
+// Attaches the light cursor to a new parent sprite and refreshes it when the parent
+// changes.
 void Tz__LightCur__setParent(T28d* t, u32 v) asm("Tz__LightCur__setParent");
 void Tz__LightCur__setParent(T28d* t, u32 v) {  // record_set_value_refresh
     func_0028d6e8(t);
@@ -649,6 +651,7 @@ u32 func_002892f8(...) asm("func_002892f8");
 u32 func_002891b8(u32, u32) asm("func_002891b8");
 void sprite_set_color_rate_reset_alpha(u32, f32, f32, f32, f32) asm("sprite_set_color_rate_reset_alpha");
 typedef s32 (*Cb_0028d730)(u32);
+// Sets the color rate of every list item that the callback does not filter out.
 void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 red, f32 green, f32 blue, f32 alpha) asm("select_set_items_color_rate_filtered");
 void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 red, f32 green, f32 blue, f32 alpha) {
     s32 count = (s32)func_002892f8(self);
@@ -1207,6 +1210,7 @@ void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w) {
 // 0028e4c8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e4c8 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Returns a value of sequence `a1` in a multi-sequence sprite (field at 344).
 u32 entry380_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("entry380_by_index");
 u32 entry380_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17;
@@ -1225,6 +1229,7 @@ u32 entry380_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 // 0028e510 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e510 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Sets a value of sequence `a1` in a multi-sequence sprite (field at 348).
 u32 entry_ptr_large(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("entry_ptr_large");
 u32 entry_ptr_large(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_ptr_large
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17, r18;
@@ -1320,6 +1325,7 @@ void Tz__MultiSeq__setParent(u32 p, u32 a) {
 // 0028e748 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e748 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Sets the value of sequence `a1` in a multi-sequence sprite.
 u32 multiseq_set_seq_field178(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_set_seq_field178");
 u32 multiseq_set_seq_field178(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17, r18;

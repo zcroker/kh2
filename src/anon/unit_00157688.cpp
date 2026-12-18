@@ -138,6 +138,8 @@ L_854:
     return dk__GAUGE_PLAYER__setFace(gaugeParty);
 }
 
+// Plays the party HUD warning sound when allowed and the owner is not in a state that
+// blocks it.
 void func_00157880(u32 gaugeParty) asm("_ZN2dk12GAUGE_PLAYER13checkAlertOffEv");
 void func_00157880(u32 gaugeParty) {
     DkGaugeParty* s0 = (DkGaugeParty*)gaugeParty;
@@ -164,6 +166,8 @@ void dk__GAUGE_PLAYER__skip(u8*) asm("dk__GAUGE_PLAYER__skip");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 
+// Skips Sora's HUD gauge animations to their end state when command skip is active (or
+// once the gauge is ready), done only once.
 void dk__GAUGE_PLAYER__skip_2(u8* p) asm("dk__GAUGE_PLAYER__skip_2");
 void dk__GAUGE_PLAYER__skip_2(u8* p)
 {

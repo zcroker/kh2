@@ -605,6 +605,8 @@ s32 ryj__LASER__check_obj_hit(void*, u32) asm("ryj__LASER__check_obj_hit");
 u32 func_0017df58(u32) asm("func_0017df58");
 extern u32 ys_player asm("ys_player");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Moves a laser, checks hits on Sora and the first party member, and ends it after 60
+// frames.
 /*TARGET 001e15a8*/
 void ryj__LASER__exec(u8* p) asm("ryj__LASER__exec");
 void ryj__LASER__exec(u8* p) {
@@ -1034,6 +1036,7 @@ namespace n001e2130 {
 
 // 001e2130
 void ryj__LASER__attack(void*) asm("ryj__LASER__attack");
+// Laser attack state 5: once every laser is ready, fires them all and moves to state 6.
 /*TARGET 001e2130*/
 void ryj_xlaser_state5_attack_all(u8* self) asm("ryj_xlaser_state5_attack_all");
 void ryj_xlaser_state5_attack_all(u8* self)
@@ -2014,6 +2017,8 @@ void w_part_mode_even(struct PartW* p, u32 k) {
 // 001e3590 (was src/anon/batch_w401.cpp)
 namespace n001e3590 {
 struct S109 { u8 pad[168]; u8 f168; };
+// Returns the "draw first" order group (1-6) of an effect part from its draw mode (odd
+// modes), else 0.
 /*TARGET 001e3590*/
 int pppIsDrawFirst(S109* a0) asm("pppIsDrawFirst");
 int pppIsDrawFirst(S109* a0) {
@@ -2034,6 +2039,8 @@ int pppIsDrawFirst(S109* a0) {
 // 001e35f0 (was src/anon/batch_w401.cpp)
 namespace n001e35f0 {
 struct S109 { u8 pad[168]; u8 f168; };
+// Returns the "draw last" order group (1-6) of an effect part from its draw mode (even
+// modes), else 0.
 /*TARGET 001e35f0*/
 int pppIsDrawLast(S109* a0) asm("pppIsDrawLast");
 int pppIsDrawLast(S109* a0) {
@@ -2565,6 +2572,8 @@ typedef struct Px { u8 r, g, b, a; u32 x4; } Px;
 typedef struct Sub { s16 x0; s16 n; s32 off; } Sub;
 typedef struct Ent { s16 off; s16 x2; s32 x4; } Ent;
 typedef struct Hd { s16 x0, x2; s32 x4:16; s32 n:16; u32 x8, xc; Ent e[1]; } Hd;
+// Switches every pixel color in a list of effect texture data to monochrome; returns the
+// address after the list.
 /*TARGET 001e4e18*/
 s32* dpd_set_monochrome_rsd_data(s32* p) asm("dpd_set_monochrome_rsd_data");
 s32* dpd_set_monochrome_rsd_data(s32* p) {
@@ -2663,6 +2672,7 @@ static inline void assert_fail_1e50a8(const char* e, const char* f, s32 l) {
     printf(str_assert_file_line, f, l);  // device_vprintf_va
     asm volatile("break");
 }
+// Moves (relocates) effect data by offset `a1`, checking alignment of every part.
 /*TARGET 001e50a8*/
 void dpd_shift(s32* a0, s32 a1) asm("dpd_shift");
 void dpd_shift(s32* a0, s32 a1) {
@@ -3131,6 +3141,8 @@ void ppp_vcache_alloc_tex(u32 a0, u32 a1) {
 // 001e5f88 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001e5f88 {
 s32 ppp_vcache_alloc(...) asm("ppp_vcache_alloc");
+// Allocates CLUT space in the effect texture cache and stores its buffer address (0 on
+// failure).
 /*TARGET 001e5f88*/
 void ppp_vcache_alloc_clut(u32 a0, u32 a1) asm("_Z21ppp_vcache_alloc_clutjj");
 void ppp_vcache_alloc_clut(u32 a0, u32 a1) {
@@ -3244,6 +3256,7 @@ extern char D_01d9e4b0[] asm("D_01d9e4b0");
 char* ppp_format_performance(u8* p) asm("ppp_format_performance");
 /* Empty asm ties keep the two lo_sum addresses of the buffer apart and place the second one before the load. */
 struct PppPerfV { u8 pad_0[0xf0]; s32 f_f0; };
+// Formats the effect manager's performance numbers (parts, memory) into a debug string.
 char* ppp_format_performance(u8* p) {
     char* a = D_01d9e4b0; asm("" : "+r"(a));
     char* r = D_01d9e4b0;
@@ -4081,6 +4094,7 @@ u128* func_001e7150(u128* d, u128* s, s32 n) { while (n--) *d++ = *s++; return d
 
 // 001e7188 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001e7188 {
+// Fills `a2` words at `a0` with `a1`; returns the end address.
 /*TARGET 001e7188*/
 u32 fill_words(u32 a0, u32 a1, s32 a2) asm("_Z10fill_wordsjji");
 u32 fill_words(u32 a0, u32 a1, s32 a2) {  // fill_words
@@ -4195,6 +4209,7 @@ void gif_dma_wait(void) {
 
 // 001e7470 (was src/anon/batch_owner1021_g.cpp)
 namespace n001e7470 {
+// Waits for the VIF1 DMA channel to be idle, then sends a DMA chain starting at `a`.
 /*TARGET 001e7470*/
 void dma_wait_and_send(u32 a) asm("dma_wait_and_send");
 void dma_wait_and_send(u32 a) {

@@ -1136,6 +1136,8 @@ void Ti__MGObj__hibernate(u8* p) {
 namespace n002d0d48 {
 u32 YS__BTLOBJ___OVR_leave_req(...) asm("YS__BTLOBJ___OVR_leave_req");
 u32 func_001dc818(...) asm("func_001dc818");
+// Minigame object leave request: frees its effect, then runs the battle object leave
+// request.
 /*TARGET 002d0d48*/
 u32 Ti__MGObj___OVR_leave_req(u32 a0) asm("_Z25Ti__MGObj___OVR_leave_reqj");
 u32 Ti__MGObj___OVR_leave_req(u32 a0) {
@@ -1379,6 +1381,8 @@ f32 ObjCamera_getObjBackDirection_w(Cam_w*) asm("_ZN2dk9ObjCamera19getObjBackDir
 const QV_w* OBJ_get_xyzrot_w(Cam_w*) asm("_ZN2YS3OBJ10get_xyzrotEv");
 s32 OBJ_is_xyzrot_w(Cam_w*) asm("_ZN2YS3OBJ9is_xyzrotEv");
 const QV_w* YS__OBJ__get_pos(Cam_w*) asm("YS__OBJ__get_pos");
+// Minigame player pre-update: builds the player's camera matrix from its rotation and
+// position (lowered by 80) and its inverse.
 /*TARGET 002d10a0*/
 void Ti__MGPlayer___OVR_pre_exec(Cam_w* o) asm("Ti__MGPlayer___OVR_pre_exec");
 void Ti__MGPlayer___OVR_pre_exec(Cam_w* o)

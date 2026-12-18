@@ -176,6 +176,8 @@ extern E1c5 D_00351680[] asm("D_00351680");
 void func_001c5e18(void) asm("func_001c5e18");
 static inline void dec1c5(Sub1c5* s) { s->cnt--; }
 struct CrowdFnV { u8 pad_0[0x54]; u32 fn; };
+// Crowd effect particle leave action: drops the particle when culled, otherwise gives it
+// a leave velocity and switches to the leave update.
 void YS__CROWD_M_EX760__ActionLeave(u8* p) asm("YS__CROWD_M_EX760__ActionLeave");
 void YS__CROWD_M_EX760__ActionLeave(u8* p) {
     s32 v = YS__CROWDEFFECT__is_culling(p);
@@ -404,6 +406,8 @@ static inline void Add(QW* d, QW* a, QW* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(d), "r"(a), "r"(b) : "memory");
 }
+// Crowd particle linear update: moves by its velocity while its timer runs, fading in
+// its last 4 frames, then appears again.
 void crowd_particle_update_linear(P* s) asm("crowd_particle_update_linear");
 void crowd_particle_update_linear(P* s) {
     if (YS__CROWD_M_EX760__leave_if_requested(s)) return;
@@ -623,6 +627,8 @@ void crowd_particle_step_drag(void*) asm("crowd_particle_step_drag");
 u32 YS__CROWDEFFECT__is_culling(void*) asm("YS__CROWDEFFECT__is_culling");
 void crowd_set_action_appear(void*) asm("crowd_set_action_appear");
 struct T1c6 { u8 p[4]; f32 f4; u8 p2[13]; u8 b21; u8 p3[30]; f32 f52; u8 p4[20]; f32 f76; u8 b80; };
+// Crowd particle drag update: steps the drag movement or waits, then appears again once
+// culled.
 void crowd_particle_update_drag(T1c6* t) asm("crowd_particle_update_drag");
 void crowd_particle_update_drag(T1c6* t) {
     if (YS__CROWD_M_EX760__leave_if_requested(t)) return;

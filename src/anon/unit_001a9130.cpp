@@ -68,6 +68,7 @@ void YS__SAVEFLAG__Set(u32 n) {
 // 001a9190 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001a9190 {
 extern u8 saveflag_bits asm("saveflag_bits");
+// Clears save flag bit `a0`.
 void func_001a9190(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a9190");
 void func_001a9190(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;
@@ -223,6 +224,7 @@ void YS__OBJDATA__reset(u32* p, u32 v) {
 // 001a93e8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001a93e8 {
 u32 bar_find_nth(...) asm("bar_find_nth");
+// Returns the first message data (type 4) entry in the object's BAR file, or 0.
 u32 func_001a93e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a93e8");
 u32 func_001a93e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -242,6 +244,7 @@ u32 func_001a93e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 001a9420 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001a9420 {
 u32 bar_find_nth(...) asm("bar_find_nth");
+// Returns the message data entry of type 7 in the object's BAR file, or 0.
 u32 func_001a9420(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a9420");
 u32 func_001a9420(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -301,6 +304,7 @@ u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b) {
 // 001a9528 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001a9528 {
 u32 bar_find_nth(...) asm("bar_find_nth");
+// Returns the message data entry of type 18 in the object's BAR file, or 0.
 u32 func_001a9528(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a9528");
 u32 func_001a9528(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -406,6 +410,7 @@ u32 func_001a9798(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001a97b8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001a97b8 {
 u32 bar_find_nth(...) asm("bar_find_nth");
+// Returns the data of entry `a1` (any type) in a BAR file, or 0.
 u32 func_001a97b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a97b8");
 u32 func_001a97b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -1027,6 +1032,7 @@ namespace n001aa790 {
 struct Tri { u32 a, b, c; };
 void obj_init_float_const(void*) asm("obj_init_float_const");
 void font_packet_setup(u32, void*) asm("font_packet_setup");
+// Font packet constructor: sets default font values and builds the font packet.
 void font_packet_init(u32* p, u32 a) asm("font_packet_init");
 void font_packet_init(u32* p, u32 a) {
     p[0] = a;
@@ -1051,6 +1057,8 @@ void font_packet_setup(u32, void*) asm("font_packet_setup");
 struct Q3 {
     u32 a, b, c;
 };
+// Message draw environment constructor: sets default font values and builds the font
+// packet.
 void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a) asm("YS__MESSAGEDRAW__ENV__ENV");
 void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a) {
     p[0] = a;

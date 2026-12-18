@@ -265,6 +265,8 @@ void Tz__HelpGra__dtor(u32 self) {
 
 // 00323e28 (was src/anon/auto80_199_queue.cpp)
 namespace n00323e28 {
+// Help picture deleting destructor: destroys its image and sprite and frees it from the
+// 2D object heap.
 /*TARGET 00323e28*/
 void Tz__HelpGra__dtor_delete(u32 self) asm("_Z24Tz__HelpGra__dtor_deletej");
 void Tz__HelpGra__dtor_delete(u32 self) {

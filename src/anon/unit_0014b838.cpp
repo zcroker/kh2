@@ -92,6 +92,7 @@ struct W1764Pkt { u32 a, b; u128* p; };
 void qwbuf_alloc(W1764Pkt*, s32) asm("qwbuf_alloc");
 void gif_packet_close(W1764Pkt*) asm("gif_packet_close");
 void cache_buff_handle_release(W1764Pkt*) asm("cache_buff_handle_release");
+// Sends two quadwords to the GS through a GIF packet.
 /*TARGET 0014b9a8*/
 void gif_send_2qw(u128* src) asm("gif_send_2qw");
 void gif_send_2qw(u128* src) {
@@ -118,6 +119,8 @@ namespace n0014ba20 {
 extern u64 D_0036b0d8 asm("D_0036b0d8");
 extern void* D_00349da8[] asm("D_00349da8");
 void dk__RectBase__createPacket(u8*) asm("dk__RectBase__createPacket");
+// Scissor rectangle constructor: creates the base packet and fills the two SCISSOR
+// register entries.
 /*TARGET 0014ba20*/
 void rectscis_create_packet(u8* p) asm("rectscis_create_packet");
 void rectscis_create_packet(u8* p) {

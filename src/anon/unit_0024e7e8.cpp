@@ -31,6 +31,7 @@ void func_00102448(u32, u32) asm("func_00102448");
 void Tz__TTMY__Setup() asm("Tz__TTMY__Setup");
 u32 Tz__TTMY__Control() asm("Tz__TTMY__Control");
 void Tz__TTMY__Draw() asm("Tz__TTMY__Draw");
+// Runs a small menu in its own pause thread until it finishes.
 /*TARGET 0024e7e8*/
 void TTMY::PauseThread(TASK* task) {
     u32 taskAddr = (u32)task;
@@ -481,6 +482,7 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 word_table_372368(s32) asm("word_table_372368");
 // word_table_372368
 void func_00138c10(u8*, s32) asm("func_00138c10");
+// Syncs the selected item sprite of a small menu with its pending animation, once.
 /*TARGET 0024f1a0*/
 void ttmy_sel_item_sync_anim(void) asm("ttmy_sel_item_sync_anim");
 void ttmy_sel_item_sync_anim(void)

@@ -147,6 +147,8 @@ extern LightPool D_01d44108_c asm("ys_light_pool");
 struct LightList { u8* head; u8* tail; };
 extern LightList D_01d44100_c asm("ys_light_list");
 void YS__LIGHT__Create(u8*, s32);
+// Takes a light/fog effect from the free pool, creates it with type `t` and adds it to
+// the active list.
 u8* ys_light_create(s32 t) asm("_ZN2YS5LIGHT6CreateEi");
 u8* ys_light_create(s32 t) {
     s32 n = --D_01d44108_c.count;

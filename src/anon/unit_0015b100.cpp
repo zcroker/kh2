@@ -46,6 +46,8 @@ char* func_0019f880(void*, void*) asm("func_0019f880");
 char* YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_00192c40(char*, char*) asm("func_00192c40");
 void dk__BILLBOARD_BASE__create(void*, char*, s32, f32) asm("dk__BILLBOARD_BASE__create");
+// Shows the guide billboard with the area name (or "???" when unknown), optionally with
+// an extra line.
 void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) asm("dk__BILLBOARD__DrawGuide");
 void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) {
     s32 n;
@@ -157,6 +159,8 @@ void area_allocator_free(void* p) {
 namespace n0015b4f8 {
 void sprintf(char*, const char*, ...) asm("sprintf");
 extern char D_0036b3c0[] asm("D_0036b3c0");
+// Converts number `v` to its digits and maps each to an animation number from `tbl`;
+// returns the digit count.
 s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) asm("dk__Exp__getSeqNumber");
 s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) {
     char buf[16];

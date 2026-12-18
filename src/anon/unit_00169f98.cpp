@@ -317,6 +317,7 @@ void clear_15_words_at1976(u32 cursor) {  // clear_15_words_at1976
 
 // 0016a2e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0016a2e0 {
+// Destroys an object once: calls its destroy method and marks it destroyed.
 /*TARGET 0016a2e0*/
 void YS__OBJ__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16YS__OBJ__destroyjjjjjjjj");
 void YS__OBJ__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1191,6 +1192,8 @@ f32 YS__OBJ__get_bone_matrix(u32, u32, f32*) asm("YS__OBJ__get_bone_matrix");
     "lqc2 $vf5, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tlqc2 $vf4, 48(%0)\n\t" \
     "vmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n\tvmaddaz.xyzw ACC, $vf3, $vf5z\n\t" \
     "vmaddw.xyzw $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%2)" : : "r"(m), "r"(v), "r"(out) : "memory")
+// Returns a point along bone `b` of object `a`, `s` times the bone length, in world
+// space.
 /*TARGET 0016b478*/
 Vec4* YS__OBJ__get_bone_pos(Vec4* out, f32 s, u32 a, u32 b) asm("YS__OBJ__get_bone_pos");
 Vec4* YS__OBJ__get_bone_pos(Vec4* out, f32 s, u32 a, u32 b) {
@@ -1490,6 +1493,7 @@ void func_0016baa8(u8* o, u32 a, u32 b) {
 // 0016bae8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0016bae8 {
 u32 func_0016cce8(...) asm("func_0016cce8");
+// Sends a 3-value command (id 11) to the object's script VM, probably to set a position.
 /*TARGET 0016bae8*/
 void func_0016bae8(u32 obj, u32 a1, u32 a2, u32 a3) asm("_Z13func_0016bae8jjjj");
 void func_0016bae8(u32 obj, u32 a1, u32 a2, u32 a3) {
@@ -2148,6 +2152,8 @@ void YS__OBJ__StopEndAll(u32 a, u32, u32, u32) {
 // 0016c698 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0016c698 {
 u32 func_0016cce8(...) asm("func_0016cce8");
+// Sends a 3-value command (id 27, with the object itself as the first value) to the
+// object's script VM.
 /*TARGET 0016c698*/
 void func_0016c698(u32 obj, u32 a1, u32 a2) asm("_Z13func_0016c698jjj");
 void func_0016c698(u32 obj, u32 a1, u32 a2) {

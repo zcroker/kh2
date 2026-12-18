@@ -121,6 +121,7 @@ u32 Tz__Munny__Sub(u32 n) {
 namespace n002425d0 {
 extern u16 D_0035ecc8 asm("D_0035ecc8");
 extern u8  D_003717e8 asm("D_003717e8");
+// Copies the six common menu sound effect ids for menu sound set `a0`.
 /*TARGET 002425d0*/
 void Tz__MenuSound__SetCommonSE(u32 a0) asm("_Z26Tz__MenuSound__SetCommonSEj");
 void Tz__MenuSound__SetCommonSE(u32 a0) {
@@ -1378,6 +1379,8 @@ extern void* heft_score_msg asm("heft_score_msg");
 extern void* heft_top_sel asm("heft_top_sel");
 struct Ent243 { s16 a, b, mot; };
 extern Ent243 D_00371968[] asm("D_00371968");
+// Small menu loop: keeps its layouts on their loop animations and refreshes the info and
+// score text for the cursor item.
 /*TARGET 00243e30*/
 void Tz__HEFT__LoopAll(void) asm("Tz__HEFT__LoopAll");
 void Tz__HEFT__LoopAll(void) {
@@ -2965,6 +2968,7 @@ u32 heco_get_item_info(u32 a0) {
 
 // 002468e8 (was src/anon/auto80_199_queue.cpp)
 namespace n002468e8 {
+// Jumps to the map for entry `a0` (picked from one of two tables) at entrance `a1`.
 /*TARGET 002468e8*/
 void func_002468e8(u32 a0, u32 a1) asm("_Z13func_002468e8jj");
 void func_002468e8(u32 a0, u32 a1) {

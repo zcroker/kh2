@@ -417,6 +417,8 @@ namespace n00131e80 {
 struct E131e80 { u8 pad[0x74]; u32 ptr; u8 pad78[0x18]; };
 struct N131e80 { s16 type; u16 done; u32 nkids; s32 last; u8 padc[8]; u32 tbl; };
 N131e80* Reloc131e80(N131e80* n) asm("color_tree_relocate");
+// Fixes up the offsets in a loaded node tree into real pointers (recursing into child
+// lists); runs only once per node.
 /*TARGET 00131e80*/
 N131e80* Reloc131e80(N131e80* n) asm("color_tree_relocate");
 N131e80* Reloc131e80(N131e80* n)
@@ -1440,6 +1442,8 @@ s32 kn__AnimationWork__getType(u8*) asm("kn__AnimationWork__getType");
 // get_field8
 u8* kn__TEXAnmWork__getChunkData(u8*) asm("kn__TEXAnmWork__getChunkData");
 u8* func_00132350(u8*) asm("func_00132350");
+// Collects the active texture animations in a list (optionally only those of `owner`);
+// returns how many were found.
 /*TARGET 00132f98*/
 s32 kn__TEXAnmWork__getActiveTEXAnmWork(u8* p, u32 id, u8** out, u32, u8* owner) asm("kn__TEXAnmWork__getActiveTEXAnmWork");
 s32 kn__TEXAnmWork__getActiveTEXAnmWork(u8* p, u32 id, u8** out, u32, u8* owner) {
@@ -1460,6 +1464,8 @@ s32 kn__TEXAnmWork__getActiveTEXAnmWork(u8* p, u32 id, u8** out, u32, u8* owner)
 // 00133078 (was src/anon/batch_w88.cpp)
 namespace n00133078 {
 s32 kn__TEXAnmWork__getActiveTEXAnmWork(void*, u32, u32*, u32, u32) asm("kn__TEXAnmWork__getActiveTEXAnmWork");
+// Collects the active texture animations of `n` models into one table: a count and
+// offset per model followed by the entries; returns the total.
 /*TARGET 00133078*/
 s32 kn__TEXAnmWork__getActiveTEXAnmWork_2(void* a, u32* tab, u32, u32 n, u32 x) asm("kn__TEXAnmWork__getActiveTEXAnmWork_2");
 s32 kn__TEXAnmWork__getActiveTEXAnmWork_2(void* a, u32* tab, u32, u32 n, u32 x) {
@@ -1891,6 +1897,8 @@ u8 func_00133798(u8* p) { return *p; }
 // 001337a0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001337a0 {
 u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z41kn__Vif1PacketBuffer__addGsDirectPacket_2jjjjjjjj");
+// Writes a DMA "ref" tag with a VIF DIRECT code that sends `a2` quadwords from `result`
+// to the GS; returns `result`.
 /*TARGET 001337a0*/
 u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32 a0, u32 result, u32 a2, u32 vif0, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z41kn__Vif1PacketBuffer__addGsDirectPacket_2jjjjjjjj");
 u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32 a0, u32 result, u32 a2, u32 vif0, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1916,6 +1924,8 @@ u8* kn_vif1_packet_add_direct(u32, u32, u32, u32) asm("_Z25kn_vif1_packet_add_di
 // Append a packet header of n quadwords to a packet cursor; returns its payload.
 struct Pk { u16 h0; u8 b2; u8 b3; u32 f4; u32 f8; u32 fc; };
 union PkCursor { Pk* p; u32 w; u16 h; };
+// Writes a DMA tag with a VIF DIRECT code for `n` quadwords at the packet cursor and
+// advances past them; returns the data start.
 /*TARGET 001337f0*/
 u8* kn_vif1_packet_add_direct(u32 a, u32 n, u32 c, u32) asm("_Z25kn_vif1_packet_add_directjjjj");
 u8* kn_vif1_packet_add_direct(u32 a, u32 n, u32 c, u32) {
@@ -1935,6 +1945,8 @@ u8* kn_vif1_packet_add_direct(u32 a, u32 n, u32 c, u32) {
 // 00133848 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00133848 {
 u32 entry16_init_flag16(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19entry16_init_flag16jjjjjjjj");
+// Writes a DMA tag with two VIF codes at the packet cursor for `a1` quadwords and
+// advances the cursor; returns the data start.
 /*TARGET 00133848*/
 u32 entry16_init_flag16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19entry16_init_flag16jjjjjjjj");
 u32 entry16_init_flag16(u32 a0, u32 a1, u32 vif0, u32 vif1, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_init_flag16
@@ -1999,6 +2011,8 @@ namespace n00133938 {
 // 00133938: write a 16-byte packet header at the cursor and advance the cursor
 struct PktHdr { u16 id; u8 b2; u8 b3; PktHdr* next; PktHdr* p8; PktHdr* p12; };
 PktHdr* dmatag_add_next(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4) asm("_Z15dmatag_add_nextjjjj");
+// Writes a "next" DMA tag pointing at `next` with two VIF codes and moves the packet
+// cursor there; returns the data start.
 /*TARGET 00133938*/
 PktHdr* dmatag_add_next(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4) asm("_Z15dmatag_add_nextjjjj");
 PktHdr* dmatag_add_next(PktHdr** pp, PktHdr* next, u32 id, u32 a3, u32 a4)

@@ -49,6 +49,8 @@ void collision_to_map_from_obj(u8* p) {
 // 001c71b8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001c71b8 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Counts down a prize effect's life timer; returns 1 while still alive (or when it does
+// not time out), else 0.
 s32 YS__PRIZEEFFECT__tick_timer(u8* prizeEffect) asm("YS__PRIZEEFFECT__tick_timer");
 s32 YS__PRIZEEFFECT__tick_timer(u8* prizeEffect) {
     if ((((YsPrizeEffect*)prizeEffect)->flags & 4) != 0) {

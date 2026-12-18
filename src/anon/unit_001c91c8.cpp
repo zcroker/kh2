@@ -20,6 +20,8 @@ void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 extern u8* ys_pref_player asm("ys_pref_player");
 struct Elem64 { u8 p8[8]; void* h; u8 d[52]; ~Elem64() {} } __attribute__((aligned(16)));
+// Starts the Light Cycle style dash: sets the velocity from the dash speed, plays the
+// dash motion and sets its timer.
 void YS__ACTION_LKDASH__start(void* unused, u8* p) asm("YS__ACTION_LKDASH__start");
 void YS__ACTION_LKDASH__start(void* unused, u8* p) {
     f32 tmp[4] __attribute__((aligned(16)));

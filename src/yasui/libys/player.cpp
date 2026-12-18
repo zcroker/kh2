@@ -484,6 +484,8 @@ struct P178 { u64 fl; u8 pad[48 - 8]; u8 m48[12]; f32 f60; };
 struct O178 { u8 pad[16]; W259V4 v; u8 p1[272 - 32]; f32 f272; f32 f276; u8 p2[292 - 280]; f32 f292; u8 p3[2872 - 296]; P178* f2872; };
 W259V4 YS__PLAYER__PadToMovement(void*) asm("YS__PLAYER__PadToMovement");
 
+// Builds the magic carpet movement vector from the stick (slow or fast speed by tilt)
+// plus up/down from the buttons.
 void YS__PLAYER__make_movement_carpet(O178* o) {
     w259_vzero(&o->v);
     if (0.0f < o->f2872->f60) {
@@ -1103,6 +1105,8 @@ void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 static inline bool func_00179450_flag(U0_Act* a) { return (a->sub->f8 & 2) || (a->f352 & 0x40); }
 static inline bool func_00179450_busy(U0_Act* a) { bool b = YS__OBJ__is_jump(a) || func_00179450_flag(a); return b == false; }
 
+// Ability check for the Light Cycle style dash: starts it (action 22) when the player
+// can act and the ability flag is set.
 s32 YS__PLAYER__ability_lkdash(U0_Act* a) {
     if (a->state == 7) {
         if (!func_00179450_busy(a)) return 0;
@@ -1459,6 +1463,8 @@ namespace q39 {
 extern void (*yi_mcard_command_table[])(void);
 typedef s32 (*VFn2)(void*, s32);
 
+// Returns 1 if the player is in a Light Cycle style dash motion (kind 7, motions
+// 203/204), else 0.
 s32 YS__PLAYER__is_lkdash_motion(u8* p) {
     s32 result = 0;
     if (YS_PLAYER(p)->kind == 7) {
@@ -1531,6 +1537,8 @@ void YS__PLAYER__exec_lkdash_effect(u8* p)
 namespace q41 {
 u32 YS__COMMAND_ELEM__Get(u32, u32, u32, u32) asm("YS__COMMAND_ELEM__Get");
 
+// Gets the command element for `elemArg` and stores its id in the player (or 0 when the
+// element has flag bit 9 set); returns the element.
 u32 func_00179dd0(u32 player, u32 elemArg, u32 a2, u32 a3) {
     u32 callArg0 = player, callArg1 = elemArg, callArg2 = a2, callArg3 = a3, elem, elemFlag, b48Value, savedPlayer;
     savedPlayer = callArg0;
@@ -1691,6 +1699,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Restores the saved player object when the player pointer is empty and re-attaches it;
+// returns the player.
 u32 func_00179eb8() {
     if (ys_player == 0) {
         YS__OBJ__is_exist(ys_player_saved);
@@ -1978,6 +1988,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Starts Sora's command phase when he can act (or a forced command is pending) and no
+// command is running.
 void YS__PLAYER__check_command_start(u32 player) {
     u32 savedPlayer = player;
 
@@ -2167,6 +2179,7 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 u32 func_001778c0(u32 a0, u32 a1) asm("func_001778c0");
 
+// Casts magic `magicId` for Sora (except in kind 7) and marks him as casting.
 void YS__PLAYER__cast_magic(u32 player, u32 magicId) {
     u32 result = 0;
     u32 savedPlayer = player;
@@ -2213,6 +2226,8 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 YS__PARTY___OVR_is_control(...) asm("YS__PARTY___OVR_is_control");
 extern "C" u32 YS__MISSION__allows_control(...) asm("YS__MISSION__allows_control");
 
+// Returns 1 if Sora can be controlled now (the mission and the party checks allow it),
+// else 0.
 u32 YS__PLAYER___OVR_is_control(u32 player) {
     u32 arg = player, ret, savedPlayer, allowed;
     savedPlayer = arg;

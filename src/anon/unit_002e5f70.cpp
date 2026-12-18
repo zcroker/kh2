@@ -837,6 +837,7 @@ static inline bool has23(N23* x) {
     return false;
 }
 void f_002e7458(N23* n) asm("_Z23Ti__IntervalVoice__stopPv");
+// Removes a node from the interval voice list if it is in it.
 /*TARGET 002e7458*/
 void f_002e7458(N23* n) asm("_Z23Ti__IntervalVoice__stopPv");
 void f_002e7458(N23* n) {

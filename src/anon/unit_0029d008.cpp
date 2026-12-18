@@ -815,6 +815,7 @@ void jmdic_row_fade_out(s32 i) {
 
 // 0029e298 (was src/anon/auto80_199_queue.cpp)
 namespace n0029e298 {
+// Closes row `a0` of the Journal character list if it is shown.
 /*TARGET 0029e298*/
 void jmdic_row_obj_call_slot20(u32 a0) asm("_Z25jmdic_row_obj_call_slot20j");
 void jmdic_row_obj_call_slot20(u32 a0) {
@@ -1145,6 +1146,7 @@ namespace n0029ea30 {
 
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00276c50(s32, s32) asm("func_00276c50");
+// Shows the Journal character dictionary help message for the current mode.
 /*TARGET 0029ea30*/
 void Tz__JmDic__UpdateHelpMess(void) asm("Tz__JmDic__UpdateHelpMess");
 void Tz__JmDic__UpdateHelpMess(void) {

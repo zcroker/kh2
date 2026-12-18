@@ -88,6 +88,8 @@ struct Node_w1796 {
     Item_w1796 items[1];
 };
 void list_set_flag_clear(Item_w1796*, u16) asm("list_set_flag_clear");
+// Removes a thunder/bolt effect part: clears the flag on its items and unlinks it from
+// its list.
 /*TARGET 00221ed0*/
 void KeThBP_Quit(Node_w1796* n) asm("KeThBP_Quit");
 void KeThBP_Quit(Node_w1796* n) {

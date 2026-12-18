@@ -1208,6 +1208,8 @@ void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
 
 struct SlEntV { u32 f_0, f_4, f_8; };
+// Returns 1 if the save/load screen should allow the current slot (mode 1, or mode 12
+// with a valid slot), else 0.
 s32 func_0025f610() asm("func_0025f610");
 s32 func_0025f610() {
     s32 r = 1;

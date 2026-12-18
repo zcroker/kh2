@@ -64,6 +64,7 @@ extern s8 D_004f62b0 asm("D_004f62b0");
 extern Vec4 D_004f62c0 asm("D_004f62c0");
 void func_002fd188(void (*)(void)) asm("atexit");
 void func_0016e878(void) asm("func_0016e878");
+// Trap call: adds two vectors into a static result vector and returns it.
 void trap_vector_add(Vec4** p) asm("trap_vector_add");
 void trap_vector_add(Vec4** p) {
     Vec4* a = p[0];
@@ -437,6 +438,7 @@ static inline void W2437_scaleM(W2437M4* m, W2437V4* s) {
 }
 struct W2437Obj { W2437V4* pos; f32 scale; };
 void fmatrix_set_identity(W2437M4*) asm("fmatrix_set_identity");
+// Builds an object's world matrix from its uniform scale and position.
 void ys_make_scale_pos_matrix(W2437Obj* o) asm("ys_make_scale_pos_matrix");
 void ys_make_scale_pos_matrix(W2437Obj* o) {
     W2437M4 m;

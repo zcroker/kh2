@@ -100,6 +100,8 @@ u32 func_00171090(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001710d0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001710d0 {
 u32 YS__OBJ__is_exist(u32, u32, u32, u32) asm("_Z17YS__OBJ__is_existjjjj");
+// Trap call: writes whether the object has flag 0x1000000 set; returns whether it
+// exists.
 u32 func_001710d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001710d0jjjj");
 u32 func_001710d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -119,6 +121,7 @@ u32 func_001710d0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00171110 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00171110 {
 u32 YS__OBJ__is_exist(u32, u32, u32, u32) asm("_Z17YS__OBJ__is_existjjjj");
+// Trap call: writes whether the object has flag 0x10000 set; returns whether it exists.
 u32 func_00171110(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00171110jjjj");
 u32 func_00171110(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -658,6 +661,8 @@ void trap_obj_has_ability(u32* v) {
 // ---- 00171ac8 from src/anon/auto80_199_queue.cpp
 namespace n00171ac8 {
 u32 YS__OBJ__get_target_pos(u32 a0, u32 a1) asm("_Z23YS__OBJ__get_target_posjj");
+// Trap call: tests the line between two objects' target positions against the map and
+// writes the result.
 void func_00171ac8(u32* a0) asm("_Z13func_00171ac8Pj");
 void func_00171ac8(u32* a0) {
     u8 local[32];
@@ -753,6 +758,7 @@ struct R171 { u32 x0, x4, x8, xc, x10, x14; };
 struct A171 { In171* p0; In171* p4; u32 p8; u32 pc; u32 p10; u32 p14; };
 extern u32 D_0034d8a0 asm("D_0034d8a0");
 R171* u_tail4(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
+// Trap call: attaches one object to another, with an optional callback.
 void YS__trap_obj_attach(A171* a) asm("YS__trap_obj_attach");
 void YS__trap_obj_attach(A171* a) {
     u32 y = a->p4->x4;

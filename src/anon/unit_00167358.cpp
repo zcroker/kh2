@@ -94,6 +94,8 @@ extern char str_cdrom0_root[] asm("str_cdrom0_root");
 char* strcpy(char*, const char*) asm("strcpy");
 char* strcat(char*, const char*) asm("strcat");
 s32 sceSifLoadModule(char*, u32, u32) asm("sceSifLoadModule");
+// Loads an IOP module (IRX) from the disc, building an upper-case cdrom0 path with
+// backslashes and retrying until it loads.
 void sif_load_module_from_path(u32 a0, u32 a1, u32 a2, u32) asm("_Z25sif_load_module_from_pathjjjj");
 void sif_load_module_from_path(u32 a0, u32 a1, u32 a2, u32) {
   char buf[256];
@@ -232,6 +234,8 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_004f526c asm("D_004f526c");
 extern f32 D_004f5270 asm("D_004f5270");
 typedef struct S2 { s64 cur, trg, rel, rep; u8 pad[0x20]; f32 t; } S2;
+// Updates pad button state: pressed, released and auto-repeat with initial and repeat
+// delays.
 void pad_update_button_state(S2* p, s64 v) {
     s64 x;
     p->rep = 0;
@@ -563,6 +567,7 @@ done:
 namespace p12 {
 u32 sceVibSetActParam(...) asm("sceVibSetActParam");
 extern u8 D_0034d7f0 asm("D_0034d7f0");
+// Sends a vibration (rumble) setting to the pad on the port stored in `a0`.
 u32 sif_send_tag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // sif_send_tag
     u32 p0 = a1;
     return sceVibSetActParam(
@@ -656,6 +661,8 @@ void pad_init_logical(void) {
 
 // 00167c90 (src/anon/tiny_auto80_queue.cpp)
 namespace p19 {
+// Maps raw pad buttons to game buttons with a mapping table (all bits of each mask must
+// be held).
 u64 pad_map_buttons(u32 a0, u32 a1) {  // flag_test_table
     u64 t5 = *(u64*)((u32)*(u32*)((u32)a0 + (s32)(68)) + (s32)(0));
     u64 result = 0ull;
@@ -703,6 +710,9 @@ u64 pad_remap_port(void*) asm("pad_remap_port");
 void pad_update_button_state(void*, u64) asm("pad_update_button_state");
 struct Flags167 { u32 a : 1; u32 b : 1; };
 static inline bool flagA167(u8* p) { return ((Flags167*)(p + 72))->a; }
+// Updates one logical pad: clears it when disabled, otherwise reads the remapped
+// buttons, updates pressed/held state and tracks whether the physical port is still
+// connected.
 void pad_update_logical(u8* p) {
     if (flagA167(p)) {
         YS__PAD__clear(p, 0);

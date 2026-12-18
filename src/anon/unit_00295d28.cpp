@@ -157,6 +157,8 @@ u8* GetSeqTbl_w1772(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 s8* GetMenuInfo_w1772(void) asm("_ZN2Tz6Jiminy11GetMenuInfoEv");
 void jminfo_get_story_msg_ids(s32, s32*, s32*) asm("jminfo_get_story_msg_ids");
 s32 tail4_w1772(s32) asm("_Z16YS__MESSAGE__Getjjjj");
+// Fills the four text lines of the Journal story page: the world's story title and text
+// plus two fixed headings.
 /*TARGET 002960d0*/
 void jmreport_set_story_mess(void) asm("jmreport_set_story_mess");
 void jmreport_set_story_mess(void) {
@@ -628,6 +630,8 @@ s32 Tz__JmPuzzle__isEnable(void) asm("Tz__JmPuzzle__isEnable");
 s32 Tz__JmQuest__isEnable(s8) asm("Tz__JmQuest__isEnable");
 s32 Tz__JmMiniGame__isEnable(s8) asm("Tz__JmMiniGame__isEnable");
 s32 JmReport_GetIndex(u32 idx) asm("_ZN2Tz8JmReport8GetIndexEj");
+// Maps a Journal report page index to its section, skipping sections not open in the
+// current world (treasure, puzzle, quest, minigame).
 /*TARGET 00296da8*/
 s32 JmReport_GetIndex(u32 idx) asm("_ZN2Tz8JmReport8GetIndexEj");
 s32 JmReport_GetIndex(u32 idx)

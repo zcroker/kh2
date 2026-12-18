@@ -523,6 +523,8 @@ extern W1816M* D_0035de4c asm("D_0035de4c");
 void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
 W1816O* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 void strcat(char*, const char*) asm("strcat");
+// Requests the cutscene audio files in a list: gives each a free read work with its file
+// name.
 /*TARGET 00232398*/
 void event_audio_list_request(W1816M* m) asm("event_audio_list_request");
 void event_audio_list_request(W1816M* m) {
@@ -893,6 +895,8 @@ void SOUND__destroySe(u32, s32) asm("SOUND__destroySe");
 extern s32 D_0035e35c asm("D_0035e35c");
 extern u32 D_0035db60[] asm("D_0035db60");
 struct W78Snd2 { s16 x0, x2, slot, kind; u8 name[4]; s16 id; };
+// Event command that starts or stops a sound effect: starts the named effect (in the
+// current world bank) or destroys the one in the slot, unless skipping.
 /*TARGET 00232c88*/
 void sa__EVENT__set_se_seq(W78Snd2* o) asm("sa__EVENT__set_se_seq");
 void sa__EVENT__set_se_seq(W78Snd2* o) {

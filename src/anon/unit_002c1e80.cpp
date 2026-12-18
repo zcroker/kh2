@@ -116,6 +116,8 @@ extern W1888cM D_01e2bcc0 asm("D_01e2bcc0");
 void fmatrix_set_identity(W1888cM*) asm("fmatrix_set_identity");
 W1888cM* func_0011b7b0(W1888cM*, W1888cV*) asm("func_0011b7b0");
 void menu__ObjWidget__draw(W1888cO*, W1888cA, W1888cB) asm("menu__ObjWidget__draw");
+// World map model widget draw: builds its matrix from rotation and position, applies the
+// world map view matrix and draws it.
 void worldmap__ObjWidget__draw(W1888cO* o, W1888cA a, W1888cB b) asm("worldmap__ObjWidget__draw");
 void worldmap__ObjWidget__draw(W1888cO* o, W1888cA a, W1888cB b)
 {

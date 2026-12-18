@@ -59,6 +59,8 @@ namespace n002d9730 {
 
 extern u32 ti_mg_hachimitsu_player_vtable asm("ti_mg_hachimitsu_player_vtable");
 void Ti__MGPlayer__MGPlayer_2(void*) asm("Ti__MGPlayer__MGPlayer_2");
+// Pooh minigame player constructor: base player setup, its vtable and cleared pot, Pooh
+// and effect links.
 /*TARGET 002d9730*/
 void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(HachiPlayer* p) asm("Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2");
 void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(HachiPlayer* p) {

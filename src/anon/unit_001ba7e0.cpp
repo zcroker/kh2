@@ -245,6 +245,8 @@ void func_00191990(void);
 extern u1baa58_prep::W93UM D_01d49324;
 extern u1baa58_prep::W93UM D_0034f240_prep asm("ys_status_flags");
 
+// Prepares a mission: loads its map data and turns on the status flags its map flags ask
+// for.
 void YS__MISSION__prepare(u1baa58_prep::W93Fld* f)
 {
     using namespace u1baa58_prep;

@@ -105,6 +105,7 @@ static inline void elems(u8* e) {
     }
 }
 
+// Creates the score counter displays of the Atlantica rhythm minigame.
 void musical_create_score_displays(void) {
     u8* o = alloc(2900);
     ((Obj2DData*)o)->flags = 0;

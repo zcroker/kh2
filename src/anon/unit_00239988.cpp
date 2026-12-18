@@ -220,6 +220,7 @@ namespace n00239c68 {
 
 s32 yi_sequence_get_last_frame(YiSequence*, u32) asm("yi_sequence_get_last_frame");
 void YI__SEQUENCE__ChangeNumber(YiSequence* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
+// Changes a 2D sequence to animation `number`, resetting the loop counters and end time.
 /*TARGET 00239c68*/
 void YI__SEQUENCE__ChangeNumber(YiSequence* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
 void YI__SEQUENCE__ChangeNumber(YiSequence* p, u32 number, u32 a2, u32 a3) {
@@ -454,6 +455,8 @@ namespace n00239fd0 {
 
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
 void wt239(u8* a0, f32 r, f32 g, f32 b, f32 a) asm("_Z21yi_sequence_set_colorjjjj");
+// Sets a 2D sequence's color multiplier (r, g, b, a); turns on color mode and packs it
+// unless it is plain white.
 /*TARGET 00239fd0*/
 void wt239(u8* a0, f32 r, f32 g, f32 b, f32 a) asm("_Z21yi_sequence_set_colorjjjj");
 void wt239(u8* a0, f32 r, f32 g, f32 b, f32 a) {

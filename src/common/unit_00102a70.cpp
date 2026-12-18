@@ -164,6 +164,7 @@ struct S102c90 {
 };
 extern S102c90 D_0032b968_s asm("field_mode");
 extern u32 D_0032b930;
+// Static constructor for the field task manager settings.
 void field_static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z26field_static_init_destructjjjj");
 void field_static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

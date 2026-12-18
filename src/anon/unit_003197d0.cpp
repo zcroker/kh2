@@ -805,6 +805,8 @@ extern u8 dk_treasure_box_info_vtable[] asm("dk_treasure_box_info_vtable");
 extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 void func_00239700(void*) asm("func_00239700");
 void func_002361a0(void*) asm("func_002361a0");
+// Treasure box info window constructor: sets up its sprites and image with their
+// vtables.
 /*TARGET 0031a350*/
 void dk__TREASURE_BOX_INFO__ctor(u32* p) asm("dk__TREASURE_BOX_INFO__ctor");
 void dk__TREASURE_BOX_INFO__ctor(u32* p) {
@@ -936,6 +938,8 @@ extern u8 dk_treasure_event_info_vtable asm("dk_treasure_event_info_vtable");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 extern u8 dk_sprite_image_vtable asm("dk_sprite_image_vtable");
+// Treasure event info window destructor: destroys its sprites and image back to the 2D
+// base object.
 /*TARGET 0031a5a0*/
 void dk__TREASURE_EVENT_INFO__dtor(u8* t) asm("dk__TREASURE_EVENT_INFO__dtor");
 void dk__TREASURE_EVENT_INFO__dtor(u8* t) {

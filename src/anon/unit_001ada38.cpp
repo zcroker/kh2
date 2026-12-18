@@ -133,6 +133,7 @@ void sheet_apply_max_drive(void) {
 namespace n001adc08 {
 // 16-byte table entry; the table's first word is the entry count.
 struct Ent { u32 field_0; u32 field_4; u32 field_8; u32 off; };
+// Adds an offset to every entry of a counted offset table (pointer fix-up).
 void add_offset_to_entries(u32* table, u32* a1, u32* offset) asm("_Z21add_offset_to_entriesPjS_S_");
 void add_offset_to_entries(u32* table, u32* a1, u32* offset) {
     (void)a1;
@@ -414,6 +415,8 @@ u32 idx_name_crc32(const s8* s) {
 // ---- 001ae270 from src/anon/batch_w58.cpp
 namespace n001ae270 {
 u32 strlen(const char*) asm("strlen");
+// CRC-16 (CCITT polynomial 0x1021) of a name string, read from the last character
+// backwards, used to look up entries by name.
 u16 idx_name_crc16(const char* s) asm("idx_name_crc16");
 u16 idx_name_crc16(const char* s) {
     u16 crc = 0xffff;
@@ -693,6 +696,8 @@ extern u8 D_00350ca8[] asm("D_00350ca8");
 s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
 void to_306698_arg10(void) asm("to_306698_arg10");
+// Starts an async CD read of `size` bytes from a file's sector into `buf`, retrying
+// until the drive accepts the request.
 void idx_read_async(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e) asm("idx_read_async");
 void idx_read_async(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e)
 {

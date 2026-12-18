@@ -770,6 +770,8 @@ extern s32 D_003722ec asm("D_003722ec");
 extern s32 D_003722f0 asm("D_003722f0");
 extern u8 D_003722e0[] asm("D_003722e0");
 extern u8 D_003722e8[] asm("D_003722e8");
+// Returns 1 if any minigame in the current list has been cleared (or the debug check is
+// on), else 0.
 /*TARGET 0024e080*/
 s32 ttpt_any_minigame_cleared(void) asm("ttpt_any_minigame_cleared");
 s32 ttpt_any_minigame_cleared(void) {

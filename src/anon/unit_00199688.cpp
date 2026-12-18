@@ -71,6 +71,8 @@ u8* bsearch(u32, u8*, u32, s32, u8*) asm("bsearch");
 struct Sub199b { u16 a, b, c; };
 struct S199b { u8 b0, b1, b2, b3; Sub199b s; };
 static inline void init199(Sub199b* s, u32 a, u32 m) { s->a = a; s->b = m; s->c = m; }
+// Builds a map jump target for area key `a` in world `k` (current world when negative)
+// by looking up the area table.
 S199b* func_00199718(S199b* p, u32 a, s32 k) asm("func_00199718");
 S199b* func_00199718(S199b* p, u32 a, s32 k) {
     if (k < 0) k = area_current;

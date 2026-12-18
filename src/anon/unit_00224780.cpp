@@ -1445,6 +1445,7 @@ u32 func_00225e68(u32* p) { return p[2]; }
 
 // 00225e70 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00225e70 {
+// Sets up a simple heap over a memory area with one 64-byte aligned free block.
 /*TARGET 00225e70*/
 void func_00225e70(u32 a0, u32 base, u32 size, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00225e70jjjjjjjj");
 void func_00225e70(u32 a0, u32 base, u32 size, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1526,6 +1527,7 @@ namespace n00225fa0 {
 
 /* heap block free + coalesce with free neighbours */
 struct Blk_225fa0 { Blk_225fa0* next; Blk_225fa0* prev; u8 used; u8 pad[3]; s32 size; };
+// Frees a block in the event heap and merges it with free neighbours.
 /*TARGET 00225fa0*/
 void event_heap_free(void* a0, void* p) asm("event_heap_free");
 void event_heap_free(void* a0, void* p) {
@@ -2795,6 +2797,7 @@ u32 sa__READ_WK__set_buffer(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00227870 (was src/anon/auto80_199_queue.cpp)
 namespace n00227870 {
+// Allocates a 2 KB event read buffer, clears it and assigns it to a read work.
 /*TARGET 00227870*/
 u32 func_00227870(u32 a0, u32 a1, u32 a2) asm("_Z13func_00227870jjj");
 u32 func_00227870(u32 a0, u32 a1, u32 a2) {
@@ -3259,6 +3262,8 @@ extern u8* sa_event_ctrl_thread asm("sa_event_ctrl_thread");
 extern u8* D_0035de38 asm("D_0035de38");
 extern u32 sa_event_task_mgr asm("sa_event_task_mgr");
 extern u8 D_0035de27 asm("D_0035de27");
+// Starts the event (cutscene) task and its file and control threads if they do not
+// exist.
 /*TARGET 00228150*/
 void sa__EVENT__event_task_create(u32 a) asm("sa__EVENT__event_task_create");
 void sa__EVENT__event_task_create(u32 a) {

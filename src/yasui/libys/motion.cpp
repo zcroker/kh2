@@ -264,6 +264,7 @@ extern void (**D_0032b914)();
 void* func_001050c8(void) asm("func_001050c8");
 void kn__Motion__destroyMotionContext(u32, void*, u32) asm("kn__Motion__destroyMotionContext");
 
+// Motion destructor: destroys its two motion contexts.
 void YS__MOTION__dtor(u8* t) {
     YsMotion* m = YS_MOTION(t);
     u32 s = YS_PARTY(m->obj)->model;
@@ -295,6 +296,8 @@ struct Ob {
     f32 mx[3];
 };
 
+// Starts blending motions: sets the blend times and grows the motion's bounding box to
+// cover the new pose.
 void YS__MOTION__start_blend(Ob* o, f32 a, f32 b) {
     f32 lo[4];
     f32 hi[4];
@@ -413,6 +416,8 @@ static inline Nd* Next(Nd* p, Nd* c)
     return c->next;
 }
 
+// Starts motion `a` on a motion node and all its child nodes; returns 0 if it could not
+// start.
 s32 motion_start_by_id(Nd* p, u32 a, f32 x, f32 y)
 {
     if (func_001a9798(p->h)) x = 0.0f;
@@ -1026,6 +1031,7 @@ public:
     void sync(MOTION*) asm("_ZN2YS6MOTION4syncEPS0_");
 };
 
+// Adds another motion to this motion's sync list so they play together.
 void MOTION::sync(MOTION* other) {
     YsMotionList* l = &YS_MOTION(this)->sync;
     if (l->tail == 0) {
@@ -1347,6 +1353,8 @@ struct AnimVt { u32 fn_0, fn_4, fn_8, fn_c, fn_10, fn_14; };
 struct AnimObj { AnimVt* vt; };
 typedef char check_AnimVt_fn_14[((u32)&((AnimVt*)0)->fn_14 == 0x14) ? 1 : -1];
 
+// Updates the motion's bounding box from the animation and transforms it, unless that is
+// disabled.
 void YS__MOTION__update_aabb(u32 motion) {
     u8 buf[32];
 

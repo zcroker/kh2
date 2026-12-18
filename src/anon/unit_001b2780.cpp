@@ -256,6 +256,8 @@ struct P300 { u8 pad[40]; f32 f40; f32 f44; };
 struct Ob { u8 p0[32]; QWord q32; u8 p48[300 - 48]; P300* p300; };
 s32 YS__ACTION_CARPET__calc_movement(Ob*) asm("_Z32YS__ACTION_CARPET__calc_movementPh");
 QWord kn__MotionPrototype0__calcLimitValue(Ob*, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
+// Magic carpet speed limit: uses the carpet movement values (or the defaults from the
+// player settings) to limit the speed along the facing.
 QWord func_001b2a90(void* self, Ob* o) asm("func_001b2a90");
 QWord func_001b2a90(void* self, Ob* o) {
     QWord v;
@@ -675,6 +677,8 @@ struct W1778Tbl { u32 a; s32 n; };
 struct W1778Grp { u8 pad[0x800]; W1778Tbl* t; W1778Item* items; };
 struct W1778Res { W1778Grp* g; W1778Item* it; };
 W1778Grp* YS__OBJ__Each(W1778Grp*) asm("YS__OBJ__Each");
+// Finds the object group and item that holds ride key `key`; result is cleared if not
+// found.
 /*TARGET 001b3388*/
 void YS__OBJOCC__RIDE__check(W1778Res* r, s32 key) asm("YS__OBJOCC__RIDE__check");
 void YS__OBJOCC__RIDE__check(W1778Res* r, s32 key) {
@@ -954,6 +958,8 @@ namespace n001b3b70 {
 u32 YS__BTLOBJ__ctor_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z21YS__BTLOBJ__ctor_basejjjjjjjj");
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001b3b70jjjjjjjj");
 extern u8 ys_pierrot_vtable asm("ys_pierrot_vtable");
+// Carpet-style battle object base constructor: battle object setup, its vtable and flag,
+// no attacker.
 /*TARGET 001b3b70*/
 u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b3b70jjjjjjjj");
 u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1214,6 +1220,8 @@ void ys_obj_get_aim_pos(Tmp48*, u8*) asm("ys_obj_get_aim_pos");
 void YS__PIERROT__AddExp(u8*, u32, Tmp48*) asm("YS__PIERROT__AddExp");
 void func_0016be00(u8*, u16) asm("func_0016be00");
 void YS__BTLOBJ___OVR__dead(u8*) asm("YS__BTLOBJ___OVR__dead");
+// Pierrot (enemy) death override: ends its dead tag, gives its EXP at its aim position,
+// drops its prize, then runs the normal battle object death.
 /*TARGET 001b40e0*/
 void YS__PIERROT___OVR__dead(u8* p) asm("YS__PIERROT___OVR__dead");
 void YS__PIERROT___OVR__dead(u8* p)
@@ -2076,6 +2084,7 @@ void YS__LIMIT__destroy(Obj1b4*) asm("YS__LIMIT__destroy");
 void YS__LIMIT__dtor2(Obj1b4*) asm("YS__LIMIT__dtor2");
 void func_00105110(void*) asm("func_00105110");
 void YS__LIMIT__DestroyGlobal(void) asm("_Z24YS__LIMIT__DestroyGlobalv");
+// Ends and deletes the current limit attack object, if any.
 /*TARGET 001b5400*/
 void YS__LIMIT__DestroyGlobal(void) asm("_Z24YS__LIMIT__DestroyGlobalv");
 void YS__LIMIT__DestroyGlobal(void) {
@@ -2142,6 +2151,7 @@ void YS__LIMIT__destroy(u8* o) {
 
 // 001b5588 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5588 {
+// Turns off a limit attack's mission counter display once (when it was active).
 /*TARGET 001b5588*/
 void func_001b5588(u32 limitArg) asm("_Z13func_001b5588j");
 void func_001b5588(u32 limitArg) {
@@ -2434,6 +2444,7 @@ namespace n001b5a60 {
 void YS__VOICE__request(...) asm("YS__VOICE__request");
 /*TARGET 001b5a60*/
 extern u32 ys_limit_instance asm("ys_limit_instance");
+// Plays a voice line through the current limit attack's voice player, if any.
 void YS__LIMIT__PlayVoice(u32 a0, u32 a1, u32 a2) asm("_Z20YS__LIMIT__PlayVoicejjj");
 void YS__LIMIT__PlayVoice(u32 a0, u32 a1, u32 a2) {
     u32 t1 = a0;
@@ -2703,6 +2714,8 @@ void YS__CHANGEIN__Start(u8* p) {
 
 // 001b5f68 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5f68 {
+// Task that runs a character change-in (party member swap in): builds the change object,
+// runs it and sends a message to the new object.
 /*TARGET 001b5f68*/
 void YS__CHANGEIN__Thread(u32 a0) asm("_Z20YS__CHANGEIN__Threadj");
 void YS__CHANGEIN__Thread(u32 task) {

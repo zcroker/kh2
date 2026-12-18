@@ -193,6 +193,8 @@ void func_00101ea8(TASK* t) {
     s_procs.remove(self);
 }
 
+// Starts a process: marks every process sharing its mask as running and creates its task
+// thread.
 void PROC::start() {
     if (state != 3) {
         PROC* p = 0;

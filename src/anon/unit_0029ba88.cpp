@@ -670,6 +670,8 @@ void func_00287bd0(s32, s32) asm("func_00287bd0");
 void jmdic_set_gra_fname(void) asm("jmdic_set_gra_fname");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void jmdic_setup_chara_info_page(void) asm("jmdic_setup_chara_info_page");
+// Sets up the Journal character diagram page for character list `p` and page kind `k`:
+// copies the character ids, sets the picture file name and the scroll range.
 /*TARGET 0029c880*/
 void Tz__JmDic__SetupDiagramCharaInfo(s8* p, s32 k) asm("Tz__JmDic__SetupDiagramCharaInfo");
 void Tz__JmDic__SetupDiagramCharaInfo(s8* p, s32 k) {
@@ -717,6 +719,8 @@ namespace n0029c9d8 {
 s32 func_0028b040(u32) asm("func_0028b040");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32* jm_dic_work asm("jm_dic_work");
+// Converts a Journal list index to the world number, counting only unlocked worlds (16
+// for the first entry).
 /*TARGET 0029c9d8*/
 s32 Tz__JmDic__GetCur2World(s32 n) asm("Tz__JmDic__GetCur2World");
 s32 Tz__JmDic__GetCur2World(s32 n) {

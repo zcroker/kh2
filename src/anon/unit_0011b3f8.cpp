@@ -503,6 +503,7 @@ struct V11bfa0 {
 } __attribute__((aligned(16)));
 struct M11bfa0 { V11bfa0 r[4]; };
 extern M11bfa0 D_003478f0 asm("D_003478f0");
+// Static initializer that fills the global identity matrix.
 void fmatrix_static_init_destruct(s32 init, s32 prio, u32, u32) asm("_Z28fmatrix_static_init_destructjjjj");
 void fmatrix_static_init_destruct(s32 init, s32 prio, u32, u32)
 {

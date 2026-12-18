@@ -49,6 +49,7 @@ u32 YS__OBJ__is_exist(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0019baa8 from src/yasui/libys/obj.cpp
 namespace YS {  // n0019baa8
+// Returns 1 if the object is leaving (flag 0x80000 or 0x10000000 set), else 0.
 u32 OBJ::is_leave() {
     u32 t6 = YS_OBJ(this)->flags_108;
     u32 t7 = (u32)(0x0008u << 16);
@@ -161,6 +162,8 @@ s32 each_coll_19bc38(Obj_19bc38*, s32, void*) asm("_ZN2YS3OBJ14each_collisionEiP
 s32 battle_19bc38(void) asm("_ZN2YS6STATUS12IsBattleModeEv");
 s32 attach_19bc38(Obj_19bc38*) asm("_ZN2YS3OBJ9is_attachEv");
 extern u32 ys_status_flags asm("ys_status_flags");
+// Returns 1 if the object can be locked on: not hidden by its rider, lock-on flag set,
+// not leaving, and it has a lock-on collision; some types never can.
 s32 YS__OBJ__can_lockon(Obj_19bc38* p) asm("YS__OBJ__can_lockon");
 s32 YS__OBJ__can_lockon(Obj_19bc38* p) {
     switch (get_type_19bc38(p)) {
@@ -560,6 +563,8 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 s32 YS__OBJ__is_stop(u8 *) asm("YS__OBJ__is_stop");
+// Returns 1 if an object cannot be used for reaction commands (disabled, leaving, hidden
+// or similar flags), else 0.
 s32 YS__OBJ__is_disable_rc(u8 *p) asm("YS__OBJ__is_disable_rc");
 s32 YS__OBJ__is_disable_rc(u8 *p)
 {
@@ -1139,6 +1144,8 @@ void YS__LOCKON__release(u8*) asm("YS__LOCKON__release");
 void YS__LOCKON__check_release(u8*) asm("YS__LOCKON__check_release");
 void YS__LOCKON__check_lockon(u8*) asm("YS__LOCKON__check_lockon");
 void YS__LOCKON__update_mark(u8*) asm("YS__LOCKON__update_mark");
+// Updates the L1/R1 lock-on: releases it when not allowed or the target is gone,
+// otherwise checks release, new targets and the mark.
 void YS__LOCKON__exec(u8* p) asm("YS__LOCKON__exec");
 void YS__LOCKON__exec(u8* p) {
     u8* o;
@@ -2004,6 +2011,8 @@ struct FindWk { u8 pad[0x9e0]; FindPl* pl; };
 struct FindCtx { FindWk** w; };
 FindEnt* YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
 s32 func_001917c0(void) asm("func_001917c0");
+// Returns the command element `id` for the lock-on searcher if it can be used now
+// (checks the command flags against the player's state and id), else 0.
 FindEnt* YS__RC_SEARCHER__get_command_elem(FindCtx* c, s32 id) asm("YS__RC_SEARCHER__get_command_elem");
 FindEnt* YS__RC_SEARCHER__get_command_elem(FindCtx* c, s32 id) {
     FindPl* pl = (*c->w)->pl;

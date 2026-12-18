@@ -117,6 +117,8 @@ u32 STATUS::IsBattleMode() { return ys_status_mode != 0; }
 
 extern "C" {
 
+// Decides each frame whether Sora is in field or battle mode, with hold and switch
+// delays so the mode (and music) does not flicker.
 void YS__STATUS__update_battle_mode(void) {
     YS__STATUS__CheckEnemy();
     if (ys_status_mode == 2) return;
@@ -194,6 +196,8 @@ out:
     return r;
 }
 
+// Returns 1 if any party member has a weapon object that is not equipped (probably
+// dropped or detached), else 0.
 s32 ys_party_has_unequipped_weapon(void) {
     s32 i, j;
     for (i = 0; i < 3; i++) {

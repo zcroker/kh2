@@ -877,6 +877,7 @@ extern u8 D_01e2a400 asm("D_01e2a400");
 /*TARGET 002ba978*/
 u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18SOUND__pushState10jjjjjjjj");
 extern u32 D_003616e0_z asm("D_003616e0");
+// Sends sound command 10 and pushes its argument on the sound state stack.
 u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
 
     u32 base = (u32)&D_01e2a400;
@@ -1026,6 +1027,7 @@ struct SeBankSlot {
 };
 typedef char check_SeBankSlot_size[(sizeof(SeBankSlot) == 12) ? 1 : -1];
 extern u8 se_bank_table asm("se_bank_table");
+// Static constructor for the sound bank table: marks all 27 slots empty.
 /*TARGET 002bac08*/
 void sound_cpp_static_init(u32 a0, u32 a1) asm("_Z21sound_cpp_static_initjj");
 void sound_cpp_static_init(u32 a0, u32 a1) {

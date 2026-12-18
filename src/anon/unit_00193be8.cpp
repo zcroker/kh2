@@ -63,6 +63,8 @@ static inline QWord Scale(const QWord& a, f32 s)
                  : : "r"(&r), "r"(&a), "f"(s) : "$8", "memory");
     return r;
 }
+// Builds an orientation matrix from a direction `a` and up vector `b`: x = a cross b, z
+// = -a, y = z cross x, all normalized, with the last row zeroed.
 void YS__OBJ__make_matrix_sub(void* self, const QWord* a, const QWord* b, QWord* m) asm("YS__OBJ__make_matrix_sub");
 void YS__OBJ__make_matrix_sub(void* self, const QWord* a, const QWord* b, QWord* m) {
     m[0] = Cross(*a, *b);
@@ -258,6 +260,8 @@ u32 func_00194108(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00194120 from src/anon/batch_w89.cpp
 namespace n00194120 {
 void YS__OBJ__set_tex_fade(u8*, s32, f32) asm("YS__OBJ__set_tex_fade");
+// Fades an object in or out by `v` (0..1), setting its alpha and the texture fade for
+// its kind.
 void YS__OBJ__exec_fade(u8* o, f32 v) asm("YS__OBJ__exec_fade");
 void YS__OBJ__exec_fade(u8* o, f32 v) {
     f32 c = v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);

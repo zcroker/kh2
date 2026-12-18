@@ -32,6 +32,8 @@
 
 // 002632d0 (was src/anon/auto80_199_queue.cpp)
 namespace n002632d0 {
+// Returns the item table entry for list item `a0` in the item info list, or 0 when the
+// list is empty.
 /*TARGET 002632d0*/
 u32 Tz__CmItem__isSoraOnly(u32 a0) asm("_Z22Tz__CmItem__isSoraOnlyj");
 u32 Tz__CmItem__isSoraOnly(u32 a0) {
@@ -131,6 +133,8 @@ extern s8 D_0035f0b5 asm("D_0035f0b5");
 s32 func_00257130(void) asm("func_00257130");
 void iteminfo_build(s32, s32, s32) asm("iteminfo_build");
 void Tz__ItemInfo__SortItemInfo(s32) asm("Tz__ItemInfo__SortItemInfo");
+// Builds and sorts the item info list for item category `a` (current category when
+// negative), mapping the category to its info table index.
 /*TARGET 002634d8*/
 void Tz__CmItem__GetItemInfo(s32 a) asm("Tz__CmItem__GetItemInfo");
 void Tz__CmItem__GetItemInfo(s32 a) {
@@ -602,6 +606,7 @@ void func_00263da8() {}
 
 // 00263db0 (was src/anon/auto80_199_queue.cpp)
 namespace n00263db0 {
+// Runs the "item got" info in its own pause thread until it closes.
 /*TARGET 00263db0*/
 void Tz__ItemGet__Thread(u32 a0) asm("_Z19Tz__ItemGet__Threadj");
 void Tz__ItemGet__Thread(u32 a0) {
@@ -640,6 +645,8 @@ u32 func_00287db0(void) asm("func_00287db0");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void player_check_crown(void) asm("player_check_crown");
 void func_00287da0(void) asm("func_00287da0");
+// Pause thread while the "item got" treasure info is shown; exits the pause and checks
+// the crown when it closes.
 /*TARGET 00263e18*/
 u32 Tz__ItemGet__PauseThread(void) asm("Tz__ItemGet__PauseThread");
 u32 Tz__ItemGet__PauseThread(void) {

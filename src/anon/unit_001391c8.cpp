@@ -1035,6 +1035,8 @@ namespace n0013a240 {
 struct Obj { s32 a0; s32 a4; s32 a8; s32 ac; s32 b0; s32 b4; u8 pad[8]; u8 sub[0x40]; s32 c0; u8 pad2[0xc]; ~Obj() {} };
 extern Obj dk_obj2d_managers[2] asm("dk_obj2d_managers");
 void func_0031ae00(void*) asm("func_0031ae00");
+// Static constructor/destructor for the 2D object managers: clears them at start-up and
+// frees them at exit.
 void dk__Obj2D__static_init_and_destroy(int a, int b) asm("_Z34dk__Obj2D__static_init_and_destroyii");
 void dk__Obj2D__static_init_and_destroy(int a, int b) {
     if (b == 0xffff && a == 1) {

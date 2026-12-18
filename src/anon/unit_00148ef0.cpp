@@ -220,6 +220,7 @@ void dk__OctDrawFile__drawShadowModel(W1654Mgr* m, W1654Ob** list, s32 n)
 namespace n00149150 {
 u32 kn__DrawParam__DrawParam(...) asm("kn__DrawParam__DrawParam");
 extern u8 D_00457480 asm("D_00457480");
+// Static constructor for the room shadow draw settings.
 /*TARGET 00149150*/
 void unit_00148ef0__static_init_and_destroy(u32 a0, u32 a1) asm("_Z38unit_00148ef0__static_init_and_destroyjj");
 void unit_00148ef0__static_init_and_destroy(u32 a0, u32 a1) {

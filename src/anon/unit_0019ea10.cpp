@@ -32,6 +32,8 @@ s32 YS__COMMAND_SLOT__GetStatus(void*, void*, s32) asm("YS__COMMAND_SLOT__GetSta
 static inline bool lt4(void* c, void* a) { return YS__COMMAND_SLOT__GetStatus(c, a, 0) < 4; }
 // Auto command record: field_2 selects how field_0 / field_4 are checked.
 struct AutoCmd { u16 field_0; u8 field_2; u8 field_3; u16 field_4; };
+// Checks whether an auto command (such as a reaction) is allowed: its required flag or
+// item is present, then compares priority.
 bool YS__RC_SEARCHER__CheckAutoCommand(void* a, u8* b, void* c) asm("YS__RC_SEARCHER__CheckAutoCommand");
 bool YS__RC_SEARCHER__CheckAutoCommand(void* a, u8* b, void* c) {
     u32* bits = func_00177860();
@@ -117,6 +119,7 @@ void func_0019ec68() { YS__BLUR__exec(D_00350448); }
 // ---- 0019ec88 from src/anon/tiny_auto80_solver.cpp
 namespace n0019ec88 {
 void func_0019ec88(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0019ec88jjjjjjjj");
+// Fills a small settings block with its defaults.
 void func_0019ec88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0019ec88jjjjjjjj");
 void func_0019ec88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     Init_0019ec88* p = (Init_0019ec88*)a0;

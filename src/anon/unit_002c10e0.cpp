@@ -610,6 +610,7 @@ void worldmap__Gumi__Table__setState(u8* c, s32 mode) {
 namespace n002c1d48 {
 u8* nextObj(u8*) asm("_Z13YS__OBJ__Eachjjjj");
 u32 getCourse(u8*) asm("_ZN8worldmap4Gumi9getCourseEv");
+// Returns the active Gummi route object for course `course`, or 0.
 u8* func_002c1d48(u32 course) asm("func_002c1d48");
 u8* func_002c1d48(u32 course) {
     u8* o = 0;

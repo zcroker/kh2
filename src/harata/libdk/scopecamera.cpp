@@ -58,6 +58,8 @@ V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void dk__ObjCamera__cancelSubjective(f32);
 u8* func_00140df0(void) asm("_ZN2dk9ObjCamera11getInstanceEv");
 
+// Scope (first-person aim) camera update: places the eye at the target's head and blends
+// the look point toward a fixed point.
 void dk__ScopeCamera__update(C8708* o) {
     V4 a;
     V4 d;

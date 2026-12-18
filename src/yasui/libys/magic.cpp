@@ -205,6 +205,7 @@ void func_001a5db8(TASK*) {
 
 namespace YS {
 
+// Deletes all active magic (spell) objects and kills the effects of all six magic slots.
 void MAGIC::ClearAll(void) {
     MAGIC* n = s_list.head;
     if (n) {

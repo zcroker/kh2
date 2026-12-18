@@ -363,6 +363,7 @@ void dk__FACE__draw(u32 a0) {
 
 // 1543a0
 namespace src0 {
+// Sets the face picture type, picking the face frame for state 1.
 void dk__FACE__setFaceType_2(u32 a0, u32 a1, u32 a2) asm("dk__FACE__setFaceType_2");
 void dk__FACE__setFaceType_2(u32 a0, u32 a1, u32 a2) {
     u32 face = a0;
@@ -804,6 +805,7 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");extern f3
 
 // 154cd0
 namespace src17 {
+// Sets party member HUD ring `i` to fill amount `t` (angle and clip rectangle).
 void gauge_friend_set_hp_ring(u8* p, s32 i, f32 t) asm("gauge_friend_set_hp_ring");
 void gauge_friend_set_hp_ring(u8* p, s32 i, f32 t) {
     s32 w, h, x, y;
@@ -1124,6 +1126,8 @@ L_call_55528:
 
 // 155390
 namespace src0 {
+// Party member HUD gauge damage: updates the shown HP, plays the damage animation and
+// changes the face.
 void dk__GAUGE_FRIEND__setDamage(u32 a0, u32 a1) asm("dk__GAUGE_FRIEND__setDamage");
 void dk__GAUGE_FRIEND__setDamage(u32 a0, u32 a1) {
     u32 gaugeFriend = a0;
@@ -1331,6 +1335,8 @@ void gauge_friend_update_mp_ring(u8* p) {
 
 // 1556f0
 namespace src0 {
+// Party member HUD gauge update: handles events, appear/move animation and the HP and MP
+// rings.
 void dk__GAUGE_FRIEND__update(u32 a0) asm("dk__GAUGE_FRIEND__update");
 void dk__GAUGE_FRIEND__update(u32 gaugeFriendArg) {
     u32 gaugeFriend = gaugeFriendArg;
@@ -1449,6 +1455,8 @@ void dk__GAUGE_PLAYER__createCircle(u32 self, u32 a1, s32 idx) {  // entry592_pr
 
 // 1559e8
 namespace src24 {
+// Sizes and places HUD bar `idx` (scale and offset from its value); hides it when there
+// is nothing to show.
 void dk__GAUGE_PLAYER__createBar(u8* p, u32 a, s32 idx) asm("dk__GAUGE_PLAYER__createBar");
 void dk__GAUGE_PLAYER__createBar(u8* p, u32 a, s32 idx)
 {
@@ -1639,6 +1647,8 @@ s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p) {
 
 // 155ee8
 namespace src10 {
+// Returns the animation number for the "drive in" HUD effect for Sora's current Drive
+// form.
 s32 dk__GAUGE_PLAYER__getDriveInSqNum(u8* p) asm("dk__GAUGE_PLAYER__getDriveInSqNum");
 s32 dk__GAUGE_PLAYER__getDriveInSqNum(u8* p) {
     DkGaugeOwner* o = ((DkGaugePlayer*)p)->owner;
@@ -1720,6 +1730,7 @@ u32 gauge_player_sheet_mode_is_zero(u32 gaugePlayer) {
 
 // 156030
 namespace src6 {
+// Returns 1 if Sora is in Drive form 4, else 0.
 u32 gauge_player_sheet_mode_is_4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("gauge_player_sheet_mode_is_4");
 u32 gauge_player_sheet_mode_is_4(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -1737,6 +1748,7 @@ u32 gauge_player_sheet_mode_is_4(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32
 
 // 156058
 namespace src6 {
+// Returns 1 if Sora is in Drive form 2, else 0.
 u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_2");
 u32 state_code_is_2(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_2
     u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -1754,6 +1766,7 @@ u32 state_code_is_2(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 // 156080
 namespace src6 {
+// Returns 1 if Sora is in Drive form 3, else 0.
 u32 state_code_is_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_3");
 u32 state_code_is_3(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_3
     u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -2037,6 +2050,8 @@ void dk__GAUGE_PLAYER__createHP(W1633Hud* self, u32 a1, u32 a2, u32 a3) {
 
 // 156880
 namespace src10 {
+// Creates the four MP gauge parts of Sora's HUD and hides them when the owner's sheet
+// flag says MP is not shown.
 void dk__GAUGE_PLAYER__createMP(u8* p, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_PLAYER__createMP");
 void dk__GAUGE_PLAYER__createMP(u8* p, u32 a1, u32 a2, u32 a3)
 {
@@ -2369,6 +2384,8 @@ namespace src38 {
 
 // 1570a0
 namespace src38 {
+// Returns 1 when Sora has just changed into Drive form 4 (the HUD is not yet in state
+// 4), else 0.
 u32 gauge_player_mode_entered_4(u8 *a0) asm("gauge_player_mode_entered_4");
 u32 gauge_player_mode_entered_4(u8 *gaugePlayer) {
     u32 state = ((DkGaugePlayer *)gaugePlayer)->state;
@@ -2387,6 +2404,7 @@ u32 gauge_player_mode_entered_4(u8 *gaugePlayer) {
 
 // 1570d0
 namespace src6 {
+// Returns 1 when Sora has just left Drive form 4 (the HUD is still in state 4), else 0.
 u32 gauge_player_mode_left_4(u8* a0) asm("gauge_player_mode_left_4");
 u32 gauge_player_mode_left_4(u8* gaugePlayer) {
     u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
@@ -2405,6 +2423,8 @@ u32 gauge_player_mode_left_4(u8* gaugePlayer) {
 
 // 157100
 namespace src6 {
+// Returns 1 when Sora has just changed into Drive form 3 (the HUD is not yet in state
+// 3), else 0.
 u32 gauge_player_mode_entered_3(u8* a0) asm("gauge_player_mode_entered_3");
 u32 gauge_player_mode_entered_3(u8* gaugePlayer) {
     u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
@@ -2423,6 +2443,7 @@ u32 gauge_player_mode_entered_3(u8* gaugePlayer) {
 
 // 157130
 namespace src6 {
+// Returns 1 when Sora has just left Drive form 3 (the HUD is still in state 3), else 0.
 u32 gauge_player_mode_left_3(u8* a0) asm("gauge_player_mode_left_3");
 u32 gauge_player_mode_left_3(u8* gaugePlayer) {
     u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
@@ -2614,6 +2635,8 @@ void dk__GAUGE_PLAYER__setDamage(u32 a, u32 b, u32, u32) {
 
 // 1575c0
 namespace src27 {
+// Sora HUD heal: sets the shown HP to the current HP, plays the heal animations and the
+// face, and stops the warning sound if healed.
 void dk__GAUGE_PLAYER__setCure(u8* p) asm("_Z25dk__GAUGE_PLAYER__setCurejjjj");
 void dk__GAUGE_PLAYER__setCure(u8* p) {
     u32 v = DKG_SHEET(((DkGaugeParty*)p)->owner)->hp;

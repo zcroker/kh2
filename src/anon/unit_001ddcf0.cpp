@@ -251,6 +251,8 @@ namespace n001de168 {
 // 0x001d14e0: definition moved into src/anon/unit_001d14e0.cpp
 
 u8 ryj__PAX__create_user(u32**, u8*) asm("ryj__PAX__create_user");
+// Starts the PAX effect with `id` from the manager's list; returns the created user, or
+// 0 if not found.
 /*TARGET 001de168*/
 u32 ryj__PAX__start(u32** o, u32 id) asm("ryj__PAX__start");
 u32 ryj__PAX__start(u32** o, u32 id) {  // scan_list_by_half
@@ -484,6 +486,7 @@ void set_flag_bit22(void*, s32) asm("set_flag_bit22");
 
 struct Binding { u8 pad[0x40]; void* eff; u32 pad44; u32 w48; u8 pad2[0x10]; u32 f5c; Binding* next; };
 void PAX_unbind(u8*, void*) asm("_ZN3ryj3PAX6unbindEPNS_6EFFECTE");
+// Unbinds effect `e` from a PAX: clears its binding and flag.
 /*TARGET 001de508*/
 void PAX_unbind(u8* pax, void* e) asm("_ZN3ryj3PAX6unbindEPNS_6EFFECTE");
 void PAX_unbind(u8* pax, void* e) {

@@ -127,6 +127,7 @@ s32 Tz__McSys__InitKH2(void* self) { return (s32)((TzMcSysKH2*)self)->sys_data; 
 // 002420d8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002420d8 {
 extern u32 D_0035ecb8 asm("D_0035ecb8");
+// Sets or clears the "game cleared" flag in the memory card system data.
 /*TARGET 002420d8*/
 void Tz__McSys__SetGameClear(u32 a0, u32 a1) asm("_Z23Tz__McSys__SetGameClearjj");
 void Tz__McSys__SetGameClear(u32 a0, u32 a1) {

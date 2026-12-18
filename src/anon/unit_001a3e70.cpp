@@ -212,6 +212,8 @@ void func_001a4530(void*) asm("_ZN2YS6ATTACKC2EPNS_6BTLOBJEPNS_6STDOBJEiiii");
 extern u8 ys_attack_magic_vtable[] asm("ys_attack_magic_vtable");
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct A1 { u32 vt; u32 flags; u8 pad[0xc4 - 8]; s32 c4; f32 c8; s32 cc; u8 pad2[0x100 - 0xd0]; V4 v; u8 m110[4]; } A1;
+// Magic attack constructor (another copy): base attack setup, clears the extra fields,
+// sets the magic attack vtable and flag.
 void func_001a4420(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) asm("func_001a4420");
 void func_001a4420(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) {  // obj_ctor_derived
     V4* v;
@@ -227,6 +229,8 @@ void func_001a4420(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) {  // obj_ctor_deri
     func_001a4530(p->m110);
     p->flags |= 0x100;
 }
+// Magic attack constructor: runs the base attack setup, clears the extra fields and
+// position, sets the magic attack vtable and its flag.
 void YS__ATTACK_MAGIC__ATTACK_MAGIC(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) asm("YS__ATTACK_MAGIC__ATTACK_MAGIC");
 void YS__ATTACK_MAGIC__ATTACK_MAGIC(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) {  // obj_ctor_derived
     V4* v;
@@ -273,6 +277,8 @@ void func_001a4530(u32 atkReaction) {
 namespace n001a4550 {
 u32 func_001050d8(...) asm("func_001050d8");
 void YS__ATTACK_MAGIC__ATTACK_MAGIC(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("YS__ATTACK_MAGIC__ATTACK_MAGIC");
+// Copies a magic attack: allocates a new one with the same attacker, group and id and
+// shares its effect list.
 u32 func_001a4550(u32 a0, u32 a1) asm("_ZN2YS12ATTACK_MAGIC3dupEi");
 u32 func_001a4550(u32 a0, u32 a1) {
     u32 attack = func_001050d8(sizeof(YsAttackMagic));
@@ -619,6 +625,8 @@ void YS__ATTACK_MAGIC__set_effect(u8* p, u32 v) { ((YsAttackMagic*)p)->effect = 
 
 // 001a4d78 (from anon/tiny_auto80_queue.cpp)
 namespace n001a4d78 {
+// Sets the timing of a magic attack: duration `a1` and the start sizes (current size
+// when not given).
 void YS__ATTACK_MAGIC__set_time(u32 a0, f32 a1, f32 a2, f32 a3) asm("YS__ATTACK_MAGIC__set_time");
 void YS__ATTACK_MAGIC__set_time(u32 a0, f32 a1, f32 a2, f32 a3) {
     YsAttackMagic* m = (YsAttackMagic*)a0;

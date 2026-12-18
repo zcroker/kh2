@@ -120,6 +120,8 @@ struct G1f34 { f32 a, b; u8 pad[32]; f32 f28; };
 extern G1f34* ys_lightcycle_pref asm("ys_lightcycle_pref");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 QWord YS__MATH__VectorRotY(f32, const QWord&) asm("YS__MATH__VectorRotY");
+// Light Cycle movement step: smooths the forward speed, rotates the vector by the bike's
+// angle and scales it by frame time.
 QWord func_001ca060(void* self, Mv* m) asm("func_001ca060");
 QWord func_001ca060(void* self, Mv* m) {
     f32 k;

@@ -52,6 +52,7 @@ void Tz__CmTutorial__Setup(void) {
 namespace n00283fb0 {
 u32 func_00253b30(u32 a0, u32 a1) asm("_Z13func_00253b30jj");
 struct TutImageV { u8 p0[400]; u8 f_190; };
+// Loads the tutorial picture file for the current tutorial page and sets up its image.
 /*TARGET 00283fb0*/
 void func_00283fb0(void) asm("_Z13func_00283fb0v");
 void func_00283fb0(void) {

@@ -472,6 +472,8 @@ static inline bool Flag(Obj* o)
 double fptodp(f32) asm("fptodp");  // float_to_double
 s32 dpcmp(double, double) asm("dpcmp");  // double_compare
 
+// Returns 1 if a party character wants to move in its input direction (has movement and
+// is allowed to turn), else 0.
 s32 YS__PARTY___OVR_is_wish_dir(Obj* o)
 {
     QWord v = o->pos;
@@ -1449,6 +1451,7 @@ typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 func_0016c7d8(...) asm("func_0016c7d8");
 extern "C" u32 YS__VM__dtor(...) asm("YS__VM__dtor");
 
+// Destroys a party character's hook script VM.
 void func_00177498(u32 party) {
     u32 arg = party, vm, savedParty;
     savedParty = arg;
@@ -1853,6 +1856,8 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
+// Returns 1 if a party character can be controlled now (base check passes, no blocking
+// state and the no-control status flag is off).
 u32 YS__PARTY___OVR_is_control() {
     u32 result = 0;
 

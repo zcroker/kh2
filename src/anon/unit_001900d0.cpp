@@ -384,6 +384,8 @@ struct W1784Iter { void* p; u32 type; };
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 s32 YS__OBJ__can_lockon(void*) asm("YS__OBJ__can_lockon");
 W1784It* func_0016bba8(void*, s32, W1784It*) asm("func_0016bba8");
+// Iterates over all lock-on targets of objects that can be locked on; returns the next
+// one, or 0 at the end.
 W1784It* YS__TARGET__each(W1784Iter* it, W1784It* cur) asm("YS__TARGET__each");
 W1784It* YS__TARGET__each(W1784Iter* it, W1784It* cur) {
     if (it->p == 0) {
@@ -530,6 +532,8 @@ s32 W1786_ctarget(W1786Ob2*) asm("_Z17YS__OBJ__is_existjjjj");
 void W1786_set_obj(W1786Tg*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 extern u8 D_01c60d10 asm("D_01c60d10");
 extern W1786Ob2* ys_player asm("ys_player");
+// Picks the target for a revenge (counter) attack: a priority target if allowed, else
+// the object's last attacker when it is still a valid target, else Sora.
 void YS__TARGET__search_revenge(W1786Tg* t, W1786Ob* o) asm("YS__TARGET__search_revenge");
 void YS__TARGET__search_revenge(W1786Tg* t, W1786Ob* o) {
     W1786Ob2* r = 0;
@@ -946,6 +950,8 @@ struct B91658 { E91658 e[128]; s32 idx[128]; s32 n; };
 extern A91658 D_01c60d10[8] asm("D_01c60d10");
 extern B91658 ys_target_pool asm("ys_target_pool");
 void func_00190128(E91658*) asm("func_00190128");
+// Static initializer for the target system: clears the priority targets and fills the
+// 128-entry target pool and its free index list.
 void YS__TARGET__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32YS__TARGET__static_init_destructjjjj");
 void YS__TARGET__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff && a0 == 1) {

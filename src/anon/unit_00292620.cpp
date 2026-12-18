@@ -154,6 +154,8 @@ extern E4* unit_load_queue asm("unit_load_queue");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern s16 unit_load_cur_slot asm("unit_load_cur_slot");
 extern E16* unit_load_cache asm("unit_load_cache");
+// Removes `n` finished requests from the background menu file load queue and clears the
+// cache slot when the queue empties.
 void func_002928f0(s32 n) asm("func_002928f0");
 void func_002928f0(s32 n) {
     s16 c = unit_load_queue_count;

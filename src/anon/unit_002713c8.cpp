@@ -180,6 +180,7 @@ u32 cmcustom_copy_table_message(u32 i, u32 b) {
 namespace n00271870 {
 u8* func_001a8110(u8*) asm("func_001a8110");
 u32 YS__ITEM__GetCommand(u16) asm("YS__ITEM__GetCommand");
+// Returns the item id whose command is `key` (searching item and ability entries), or 0.
 /*TARGET 00271870*/
 u32 Tz__CmCustom__Command2Item(u32 key) asm("Tz__CmCustom__Command2Item");
 u32 Tz__CmCustom__Command2Item(u32 key) {

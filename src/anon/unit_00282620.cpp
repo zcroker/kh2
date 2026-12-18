@@ -135,6 +135,8 @@ extern u8 D_003741e8[] asm("D_003741e8");
 u32 func_00259618(u16, u8*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
 void YS__MESSAGE__Sprintf(u8*, u8*, u8) asm("YS__MESSAGE__Sprintf");
+// Builds the item name and stock count text lines for `count` rows of an item list
+// starting at `first`.
 /*TARGET 00282858*/
 void Tz__ItemInfo__MakeStockMsg(List282* l, s32 first, s32 count) asm("Tz__ItemInfo__MakeStockMsg");
 void Tz__ItemInfo__MakeStockMsg(List282* l, s32 first, s32 count) {

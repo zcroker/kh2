@@ -255,6 +255,7 @@ namespace v9 {
 u32 func_0016cb88(u32, u32, u32, u32) asm("func_0016cb88");
 u32 YS__VM__call_pc(u32, u32, u32, u32) asm("YS__VM__call_pc");
 
+// Looks up the script entry point for `a1` and runs it in the VM.
 u32 func_0016cbc8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16, r17, r18;
     r16 = r4;
@@ -792,6 +793,7 @@ typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
+// Drops one reference of a script VM block and frees it when it reaches 0.
 void vm_refcount_release(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // ref_release
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r5 = r4;

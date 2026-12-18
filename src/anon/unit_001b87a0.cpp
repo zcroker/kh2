@@ -1051,6 +1051,7 @@ void control_off(s32 i) {
 namespace n001b9c58 {
 void func_001b9c58(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001b9c58jjjjjjjj");
 extern u8 D_01d48db8 asm("D_01d48db8");
+// Clears bit `a0` in the world flag bit table.
 void func_001b9c58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b9c58jjjjjjjj");
 void func_001b9c58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;

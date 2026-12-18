@@ -212,6 +212,8 @@ static inline f32 w1810_len(const W1810Vec* v) {
 }
 struct W1810Ray { W1810Vec o; W1810Vec d; };
 struct W1810Seg2 { W1810Vec a; W1810Vec b; };
+// Returns 10 times the distance between the direction from `a` to `c` and `b` (probably
+// a direction mismatch score).
 f32 func_00164c70(void* self, const W1810Vec& a, const W1810Vec& b, const W1810Vec& c) asm("func_00164c70");
 f32 func_00164c70(void* self, const W1810Vec& a, const W1810Vec& b, const W1810Vec& c)
 {

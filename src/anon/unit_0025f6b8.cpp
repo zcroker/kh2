@@ -60,6 +60,8 @@ void CmItem::FadeOutAll() {
 
 // 0025f750 (was src/tozawa/cmenu_item.cpp)
 namespace Tz { // method 0025f750
+// Closes every part of the camp menu item screen (top, category, stock, warnings, help,
+// popup, pad help) when an item screen is open.
 /*TARGET 0025f750*/
 void CmItem::LeaveAll() {
     u32 v0 = (u32)MenuBase::GetMode();
@@ -1628,6 +1630,7 @@ u32 cmitem_is_base_seq_294(void) {
 
 // 00262360 (was src/anon/auto80_199_queue.cpp)
 namespace n00262360 {
+// Sets the item screen's base sprite to animation 294 if it is shown.
 /*TARGET 00262360*/
 void cmitem_set_base_seq_294(void) asm("_Z23cmitem_set_base_seq_294v");
 void cmitem_set_base_seq_294(void) {

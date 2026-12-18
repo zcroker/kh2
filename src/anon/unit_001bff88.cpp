@@ -44,6 +44,8 @@ void YS__ATTACK_CHECK__Init() {
 namespace n001bffd8 {
 extern u32 D_01d49328[] asm("D_01d49328");
 extern s32 D_01d49348 asm("D_01d49348");
+// Hands out a new attack id: steps a round-robin counter until it finds an id not marked
+// in the 256-bit in-use table, marks it and returns it (0 when all are taken).
 u32 YS__ATTACK_CHECK__NewAttackId(void) asm("YS__ATTACK_CHECK__NewAttackId");
 u32 YS__ATTACK_CHECK__NewAttackId(void) {
     for (s32 i = 0; i < 256; i++) {
@@ -64,6 +66,7 @@ u32 YS__ATTACK_CHECK__NewAttackId(void) {
 // ---- 001c0058 from src/anon/tiny_auto80_solver.cpp
 namespace n001c0058 {
 extern u8 D_01d49328 asm("D_01d49328");
+// Frees an attack id in the in-use bit table.
 void YS__ATTACK_CHECK__FreeAttackId(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30YS__ATTACK_CHECK__FreeAttackIdjjjjjjjj");
 void YS__ATTACK_CHECK__FreeAttackId(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;
@@ -171,6 +174,7 @@ namespace n001c01e0 {
 struct L_001c01e0 { YsAttackCheck* head; YsAttackCheck* tail; };
 extern L_001c01e0 ys_attack_check_list asm("ys_attack_check_list");
 #define NX(o) ((o)->next)
+// Unlinks an attack check from the global attack check list.
 void func_001c01e0(YsAttackCheck* p) asm("func_001c01e0");
 void func_001c01e0(YsAttackCheck* p) {
     YsAttackCheck* prev;

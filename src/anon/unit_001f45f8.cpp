@@ -418,6 +418,7 @@ void pppKeThCon(u8* self, PppCmd* t) {
 
 // 001f4e78 (gap, written for the unit)
 namespace n001f4e78 {
+// Effect program init: clears the part's work values.
 void func_001f4e78(u8* self, PppCmd* t) asm("func_001f4e78");
 void func_001f4e78(u8* self, PppCmd* t) {
     u8* q = self + t->offs[0];

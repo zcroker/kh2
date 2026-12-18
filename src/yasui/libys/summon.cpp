@@ -203,6 +203,8 @@ void summon_obj_delete(SumObj* p)
     func_00105110(p);
 }
 
+// Summon HP change: damage to the summon drains Sora's Drive time by a share of its max
+// HP; returns the max HP.
 u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* summon, s32 hp_delta)
 {
     if (hp_delta < 0) {

@@ -1007,6 +1007,8 @@ s32 value_approach_step_frame(f32*) asm("value_approach_step_frame");
 void sa__EVENT__setScale(s32, u32, f32) asm("sa__EVENT__setScale");
 void func_00106420(f32*) asm("func_00106420");
 void TASK__kill(u8*) asm("TASK__kill");
+// Task that changes an object's scale over time during an event; when finished it frees
+// its work data and ends itself.
 void func_0022e728(u8* t) asm("func_0022e728");
 void func_0022e728(u8* t) {
     u32 obj = ((TASK*)t)->obj;
@@ -1261,6 +1263,8 @@ s32 YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 s32 value_approach_step_frame(f32*) asm("value_approach_step_frame");
 void func_00106420(f32*) asm("func_00106420");
 void TASK__kill(u8*) asm("TASK__kill");
+// Event task that changes an actor value (probably its alpha/fade) over time; ends and
+// frees its work data when done.
 void func_0022ed70(u8* t) asm("func_0022ed70");
 void func_0022ed70(u8* t) {
     u8* obj = (u8*)((TASK*)t)->obj;
@@ -1343,6 +1347,7 @@ void sa__EVENT__set_shadow_alpha_seq(A22e* a) {
 
 // 0022ef50 (was src/anon/auto80_199_queue.cpp)
 namespace n0022ef50 {
+// Event command that shows or hides parts of an actor's model.
 /*TARGET 0022ef50*/
 void sa__EVENT__set_part_seq(u32 evCmd) asm("_Z23sa__EVENT__set_part_seqj");
 void sa__EVENT__set_part_seq(u32 evCmd) {

@@ -920,6 +920,8 @@ u32 vtable_get12(u8*) asm("vtable_get12");
 void aabbox_quantize(V4*, Seg*, u32) asm("aabbox_quantize");
 void func_00141c18(u8*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(u8*, s32, V4*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
+// Finds the floor polygon under an object by testing a vertical segment below it against
+// the map collision; returns its index.
 u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p) asm("dk__OctCollFile__selectDownAllPolygon");
 u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p)
 {

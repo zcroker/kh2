@@ -100,6 +100,7 @@ W1719Vec YS__OBJ__get_lightcycle_movement(f32 width, W1719Obj* a, W1719Obj* b) {
 
 // ---- 001ca448 from src/anon/batch_w31.cpp
 namespace n001ca448 {
+// Returns 1 if the Light Cycle bike is in a running motion, else 0.
 int YS__ACTION_LIGHTCYCLE__IsRun(u8* p) asm("YS__ACTION_LIGHTCYCLE__IsRun");
 int YS__ACTION_LIGHTCYCLE__IsRun(u8* p) {                      
     switch (((YsObj*)p)->motion_id) {

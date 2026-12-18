@@ -231,6 +231,7 @@ void func_0015ad28(u32 billboardBaseArg) {
 // ---- 0x0015ad80 (src/anon/auto80_199_queue.cpp)
 namespace n0015ad80 {
 void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("func_00138d60");
+// Shows a "can't do that" reason billboard with message `a1` for the given time.
 void dk__BILLBOARD__DrawDisableReason(u32 billboardDisableReasonArg, u32 a1, f32 timerArg) asm("dk__BILLBOARD__DrawDisableReason");
 void dk__BILLBOARD__DrawDisableReason(u32 billboardDisableReasonArg, u32 a1, f32 timerArg) {
     u32 billboardDisableReason = billboardDisableReasonArg;
@@ -254,6 +255,8 @@ s32 func_00197920(void*) asm("func_00197920");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
 struct V15ae { u8 p[20]; void (*f5)(void*); };
+// Billboard "can't do that" reason message: counts down, then replays its animation, and
+// updates the message.
 void dk__BILLBOARD_DISABLE_REASON__update(u8* a) asm("dk__BILLBOARD_DISABLE_REASON__update");
 void dk__BILLBOARD_DISABLE_REASON__update(u8* a) {
     if (func_00197920(a)) {

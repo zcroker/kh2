@@ -205,6 +205,8 @@ struct W1830Obj1 { u8 p0[0x10]; W1830QW dir; u8 p20[0x140 - 0x20]; u8 snd[4]; };
 W1830QW YS__OBJ__get_dir(void*) asm("YS__OBJ__get_dir");
 void func_0017f540(f32, f32, void*, s32) asm("func_0017f540");
 void YS__ACTION_GLIDEHOVER___control(s32, W1830Obj1*) asm("YS__ACTION_GLIDEHOVER___control");
+// Glide control: plays a turn sound when the facing changes a lot, then runs the glide
+// hover control.
 void YS__ACTION_GLIDE__control(s32 a0, W1830Obj1* o) asm("YS__ACTION_GLIDE__control");
 void YS__ACTION_GLIDE__control(s32 a0, W1830Obj1* o) {
     W1830QW c;

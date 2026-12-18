@@ -54,6 +54,8 @@ u32 ppp_spr_buffer_flip(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19ppp_spr_buffer_
 // 0x0019ff78: definition moved into src/anon/unit_0019fb70.cpp
 
 extern u8 D_01d9e6b0 asm("D_01d9e6b0");
+// Flips between the two effect sprite buffers and returns the VIF offset code for the
+// one now in use.
 u32 ppp_spr_buffer_flip(u32 a0, u32 a1, u32 a2, u32 a3) {  // select_vif_regs
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
     r13 = (u32)&D_01d9e6b0;
@@ -124,6 +126,7 @@ void ppp_rot_matrix_z(f32* m, u32 ang) {  // table_float_pair_lookup
 
 // 0021eb50 (was src/anon/auto80_199_queue.cpp)
 namespace n0021eb50 {
+// Effect part rotation matrix in Y, Z, X order.
 /*TARGET 0021eb50*/
 void ppp_rot_matrix_xzy(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_xzyPvj");
 void ppp_rot_matrix_xzy(void* a0, u32 pppRotAnglesArg) {
@@ -143,6 +146,7 @@ void ppp_rot_matrix_xzy(void* a0, u32 pppRotAnglesArg) {
 
 // 0021ebe8 (was src/anon/auto80_199_queue.cpp)
 namespace n0021ebe8 {
+// Effect part rotation matrix in X, Z, Y order.
 /*TARGET 0021ebe8*/
 void ppp_rot_matrix_yzx(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_yzxPvj");
 void ppp_rot_matrix_yzx(void* a0, u32 pppRotAnglesArg) {
@@ -162,6 +166,7 @@ void ppp_rot_matrix_yzx(void* a0, u32 pppRotAnglesArg) {
 
 // 0021ec80 (was src/anon/auto80_199_queue.cpp)
 namespace n0021ec80 {
+// Effect part rotation matrix in Z, X, Y order.
 /*TARGET 0021ec80*/
 void ppp_rot_matrix_yxz(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_yxzPvj");
 void ppp_rot_matrix_yxz(void* a0, u32 pppRotAnglesArg) {
@@ -181,6 +186,7 @@ void ppp_rot_matrix_yxz(void* a0, u32 pppRotAnglesArg) {
 
 // 0021ed18 (was src/anon/auto80_199_queue.cpp)
 namespace n0021ed18 {
+// Effect part rotation matrix in Y, X, Z order.
 /*TARGET 0021ed18*/
 void ppp_rot_matrix_zxy(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_zxyPvj");
 void ppp_rot_matrix_zxy(void* a0, u32 pppRotAnglesArg) {
@@ -200,6 +206,7 @@ void ppp_rot_matrix_zxy(void* a0, u32 pppRotAnglesArg) {
 
 // 0021edb0 (was src/anon/auto80_199_queue.cpp)
 namespace n0021edb0 {
+// Effect part rotation matrix in X, Y, Z order.
 /*TARGET 0021edb0*/
 void ppp_rot_matrix_zyx(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_zyxPvj");
 void ppp_rot_matrix_zyx(void* a0, u32 pppRotAnglesArg) {
@@ -571,6 +578,8 @@ namespace n0021f908 {
 struct U6_Osc { f32 f0; f32 val; };
 struct U6_OscSet { u8 pad[4]; u32 f4; u8 n; u8 flags; u8 pad2[6]; U6_Osc e[1]; };
 void ke_shp_anim_init(U6_Osc*, u32) asm("ke_shp_anim_init");
+// Sets up a group of shape oscillators: initializes each one and, once, gives each a
+// pseudo-random start phase from `seed`.
 /*TARGET 0021f908*/
 void ke_osc_set_init(U6_OscSet* s, u32 a, u32 seed) asm("ke_osc_set_init");
 void ke_osc_set_init(U6_OscSet* s, u32 a, u32 seed) {

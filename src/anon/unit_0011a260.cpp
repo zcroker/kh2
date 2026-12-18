@@ -277,6 +277,8 @@ static inline u8 valid(Tgt* t) {
     if (func_00190140(t)) ok = t->a != 0;
     return ok;
 }
+// Chicken Little AI update: runs his first-person mode or the normal friend AI and aims
+// at the target (or 200 ahead).
 void func_0011a548(Self* self) asm("func_0011a548");
 void func_0011a548(Self* self) {
     Tgt* t = &self->tgt;

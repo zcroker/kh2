@@ -16,6 +16,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 namespace n00200578 {
 struct S { u64 a, b, c, d, e, f; u8 pad[496 - 48]; s32 w; s16 h; u8 p2[2]; s16 r; u8 b6; };
 s32 func_002fea18(void) asm("func_002fea18");
+// Effect program init: clears the part's work data and picks a random value for it.
 void func_00200578(u8* self, PppCmd* t) asm("func_00200578");
 void func_00200578(u8* self, PppCmd* t) {
     PppPObj* b = (PppPObj*)(self + t->offs[0]);
@@ -876,6 +877,8 @@ struct Vq {
 
 // Cubic interpolation between key pairs a[i..i+1] / b[i..i+1] at fractional t (VU0).
 extern Vq D_003590d0 asm("D_003590d0");
+// Evaluates a spline segment between two point lists at position `t` (whole part picks
+// the segment) with VU0.
 /*TARGET 00201b30*/
 void ryj_shipoly_spline_eval(Vq* o, Vq* a, Vq* b, f32 t) asm("ryj_shipoly_spline_eval");
 void ryj_shipoly_spline_eval(Vq* o, Vq* a, Vq* b, f32 t) {

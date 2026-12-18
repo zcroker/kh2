@@ -200,6 +200,8 @@ void reset_globals_chain() asm("reset_globals_chain");
 s32 func_00287db0() asm("func_00287db0");
 extern u8 D_002586e0[] asm("D_002586e0");
 extern s16 D_0035f06c asm("D_0035f06c");
+// Pause menu exit step: waits for the pause task, exits the pause when done, otherwise
+// starts the camp menu thread.
 /*TARGET 00258630*/
 s32 func_00258630(void) asm("func_00258630");
 s32 func_00258630(void) {

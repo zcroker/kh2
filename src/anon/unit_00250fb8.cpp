@@ -750,6 +750,8 @@ void cana_clear_select_items(void) {
 
 // 00252098 (was src/anon/auto80_199_queue.cpp)
 namespace n00252098 {
+// Returns whether small menu entry `a0` is open (from its condition flag; entry 1 is
+// inverted).
 /*TARGET 00252098*/
 u32 func_00252098(u32 a0) asm("_Z13func_00252098j");
 u32 func_00252098(u32 a0) {
@@ -847,6 +849,7 @@ extern u8 D_00372610[][8] asm("D_00372610");
 u8* func_001058e8(void) asm("func_001058e8");
 s32 func_00252098(s32) asm("func_00252098");
 void Tz__LaySeq__create(Obj30*, s32, s32, s32, u32, u8*, u8*, s32, s32) asm("Tz__LaySeq__create");
+// Creates the "new" marks on the entries that are open and not yet seen.
 /*TARGET 00252208*/
 void Tz__CANA__CreateNewMark(void) asm("Tz__CANA__CreateNewMark");
 void Tz__CANA__CreateNewMark(void)
@@ -983,6 +986,7 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 // 0x0024c898: definition moved into src/anon/unit_0024ba58.cpp
 u8* func_001058e8(void) asm("func_001058e8");
 extern u8* cana_new_marks asm("cana_new_marks");
+// Marks small menu entry `i` as seen and plays its "seen" animation on the new mark.
 /*TARGET 00252660*/
 void Tz__CANA__SetNewFlag(s32 i) asm("Tz__CANA__SetNewFlag");
 void Tz__CANA__SetNewFlag(s32 i)
@@ -1085,6 +1089,8 @@ void Tz__ALCA__Exit(void) {
 
 // 00252890 (was src/anon/auto80_199_queue.cpp)
 namespace n00252890 {
+// Runs a full-screen pause menu in its own thread until it finishes, clearing the image
+// cache each frame.
 /*TARGET 00252890*/
 void func_00252890(u32 a0) asm("_Z13func_00252890j");
 void func_00252890(u32 a0) {
@@ -1121,6 +1127,8 @@ void YI__LAYOUT__LAYOUT(u32*) asm("YI__LAYOUT__LAYOUT");
 void Tz__MenuUtil__CreateLay(u32*, s32, s32, s32, s32, s32, s32, s32, s32) asm("Tz__MenuUtil__CreateLay");
 void Tz__Layout__SetImageCache(u32*) asm("Tz__Layout__SetImageCache");
 void Tz__ALCA__ChgMode() asm("Tz__ALCA__ChgMode");
+// Pause thread setup for a small menu: creates its layout, sets the image cache and the
+// first mode.
 /*TARGET 00252900*/
 void Tz__ALCA__PauseThread() asm("Tz__ALCA__PauseThread");
 void Tz__ALCA__PauseThread() {
@@ -1256,6 +1264,8 @@ void Tz__ALCA__SetMess(void) asm("Tz__ALCA__SetMess");
 u8* func_00167f18(u32) asm("func_00167f18");
 void func_00242618(u32, u32) asm("func_00242618");
 void func_0023f108(u32) asm("func_0023f108");
+// Small menu control: steps the layouts and messages, and moves to the next page when
+// the confirm button is pressed on the loop animation.
 /*TARGET 00252c20*/
 void Tz__ALCA__Control(void) asm("Tz__ALCA__Control");
 void Tz__ALCA__Control(void) {

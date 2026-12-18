@@ -50,6 +50,8 @@ void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_001395a8(u8*) asm("func_001395a8");
 void dk__Sprite__update(u8*) asm("dk__Sprite__update");
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
+// Treasure info window update: counts down its display time, then plays a sound once and
+// starts hiding.
 void dk__TREASURE_INFO_BASE__update(u8* p) asm("dk__TREASURE_INFO_BASE__update");
 void dk__TREASURE_INFO_BASE__update(u8* p) {
     if (0.0f < ((TreasureObj*)p)->timer) {
@@ -319,6 +321,8 @@ s32 GetParamY137(u8*) asm("_ZN2YI8SEQUENCE9GetParamYEv");
 s32 GetParamEx137(u8*) asm("_ZN2YI8SEQUENCE10GetParamExEv");
 void func_001a98e8_137(Printer137*, s32, u32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void print137(Printer137*, s32, s32, u32) asm("_Z21YS__MESSAGEDRAW__drawjjjj");
+// Treasure info window draw: draws the sprite and message, then prints the item name
+// text at its position.
 void func_00137b88(u8* p) asm("func_00137b88");
 void func_00137b88(u8* p) {
     u8* seq = p + 24;

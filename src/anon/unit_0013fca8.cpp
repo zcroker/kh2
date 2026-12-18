@@ -322,6 +322,8 @@ void dk__ObjCamera__auto_camera(ObjCamData* o, ObjCamInput* b, f32 k) {
 // ---- 00140370 from src/anon/tiny_auto80_queue.cpp
 namespace n00140370 {
 u32 dk__ObjCamera__resetToHome(...) asm("dk__ObjCamera__resetToHome");
+// If a camera home (reset behind Sora) request is pending, clears it, resets the camera
+// and returns 1; otherwise passes `a1` through.
 u32 dk__ObjCamera__checkHomeRequest(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z31dk__ObjCamera__checkHomeRequestjjjjjjjj");
 u32 dk__ObjCamera__checkHomeRequest(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16;
@@ -351,6 +353,8 @@ void dk__ObjCamera__auto_camera(void*, s32, f32) asm("dk__ObjCamera__auto_camera
 void dk__ObjCamera__setTargetFromObj(void*) asm("dk__ObjCamera__setTargetFromObj");
 void dk__ObjCamera__calcEyeTarget(void*, void*, s32) asm("dk__ObjCamera__calcEyeTarget");
 void func_0013fca8(void*) asm("func_0013fca8");
+// Game camera update: sets default FOV, runs manual control from the right stick, home
+// (reset) requests or the auto camera, then computes the eye and target.
 void dk__ObjCamera__updateObjective(u8* self) asm("dk__ObjCamera__updateObjective");
 void dk__ObjCamera__updateObjective(u8* self)
 {
@@ -383,6 +387,8 @@ struct Q16Pair {
     Q16 v[2];
 };
 s32 dk__Octree__intersectLineCamera(Q16Pair*, Q16*, void*, s32*) asm("dk__Octree__intersectLineCamera");
+// Pulls the camera eye in to where the line from the target to the eye hits the room
+// collision, if it does.
 void dk__ObjCamera__calcAtTarget(Q16* p) asm("dk__ObjCamera__calcAtTarget");
 void dk__ObjCamera__calcAtTarget(Q16* p) {
     Q16Pair in;
@@ -935,6 +941,7 @@ f32 func_00141070(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00141080 {
 u32 func_00140dc0(...) asm("func_00140dc0");
 u32 dk__ObjCamera__isExist(...) asm("dk__ObjCamera__isExist");
+// Returns 1 if the game camera exists and is in first-person (subjective) mode, else 0.
 u32 dk__ObjCamera__isSubjective(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27dk__ObjCamera__isSubjectivejjjjjjjj");
 u32 dk__ObjCamera__isSubjective(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;

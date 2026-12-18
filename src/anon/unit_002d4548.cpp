@@ -1058,6 +1058,8 @@ u8* func_002d5958(u32 id) {
 
 // 002d5af0 (was src/anon/auto80_199_queue.cpp)
 namespace n002d5af0 {
+// Oarashi minigame player: starts the tornado attack on the gimmick object and plays the
+// matching action (55 or 56).
 /*TARGET 002d5af0*/
 void func_002d5af0(u32 a0) asm("_Z13func_002d5af0j");
 void func_002d5af0(u32 a0) {

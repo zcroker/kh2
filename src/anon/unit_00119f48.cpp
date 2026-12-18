@@ -25,6 +25,8 @@ namespace n00119f48 {
 int friend_get_global_3417d0(u32) asm("friend_get_global_3417d0");
 float friend_get_global_3417c8(void) asm("friend_get_global_3417c8");
 float friend_get_global_3417cc(void) asm("friend_get_global_3417cc");
+// Party member AI timer check: returns 1 when the current state is valid and its time
+// has run out (not flag 0x200), else 0.
 int func_00119f48(u32 a) asm("func_00119f48");
 int func_00119f48(u32 a) {
     int r = friend_get_global_3417d0(a);

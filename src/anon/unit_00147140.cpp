@@ -841,6 +841,7 @@ void dk__OctDrawFile__drawModel(W1790Mgr* g, W1790Node* n) {
 
 // 00148528 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00148528 {
+// Shows the room's sky object(s) by setting their visible flag.
 /*TARGET 00148528*/
 void dk__OctDrawFile__showSky(u32 sky_obj_alt) asm("_Z24dk__OctDrawFile__showSkyj");
 void dk__OctDrawFile__showSky(u32 sky_obj_alt) {
@@ -1142,6 +1143,7 @@ typedef struct G48 { u32 flags; u32 x4; s8 c[4]; } G48;
 extern G48 D_00457480 asm("D_00457480");
 extern s32 D_00457478 asm("D_00457478");
 void kn__ModelObj__drawShadow(s32, G48*, s16*, s32, s32) asm("_Z24kn__ModelObj__drawShadowiP3G48Psii");
+// Draws an object's shadow in the room with a fixed gray color.
 /*TARGET 00148b40*/
 void dk_octdrawfile_draw_object_shadow(s32 u, s32* p) asm("_Z33dk_octdrawfile_draw_object_shadowiPi");
 void dk_octdrawfile_draw_object_shadow(s32 u, s32* p) {

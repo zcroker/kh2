@@ -486,6 +486,8 @@ struct O2e2350 {
 };
 s32* func_002e34d8_2e2350(u8*, s32) asm("Ti__MapPathOpt__get_course_info");
 void Ti__MG_EHSidecar__update_path_matrix(O2e2350*) asm("Ti__MG_EHSidecar__update_path_matrix");
+// Sidecar minigame setup: starts at the first course point, builds the path matrix and
+// sets the default camera offsets.
 void Init2e2350(O2e2350* o) asm("Ti__MG_EHSidecar__start_path");
 void Init2e2350(O2e2350* o)
 {
@@ -588,6 +590,8 @@ struct M81 {
 union IF81 { s32 i; f32 f; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 func_00197920(u8*) asm("func_00197920");
+// Sidecar minigame post-update: saves the camera matrix and moves the position along the
+// course forward or backward, clamped at its ends.
 void Ti__MG_EHSidecar__post_exec(u8* o, u32, u32, u32) {
     if (func_00197920(o)) return;
     *(M81*)((TiEHSidecar*)o)->pre_camera_matrix = *(M81*)((TiEHSidecar*)o)->camera_matrix;

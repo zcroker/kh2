@@ -53,6 +53,7 @@ void kn__MemoryAllocator__MemoryAllocator(S* allocator, u32 start, u32 end) {
 
 // ---- 00106108 (from src/anon/tiny_auto80.cpp)
 namespace n00106108 {
+// Resets a memory allocator to one free block covering its whole area.
 void kn__MemoryAllocator__reset(kn::MemoryAllocator* m) asm("kn__MemoryAllocator__reset");
 void kn__MemoryAllocator__reset(kn::MemoryAllocator* m) {
     volatile kn::MemoryAllocator* vm = m;
@@ -198,6 +199,8 @@ u32 func_00106350(Alloc* m) { return m->used; }
 namespace n00106358 {
 extern u32 D_0033cc08 asm("D_0033cc08");
 u32 func_00106178(u32 a0, u32 a1) asm("func_00106178");
+// Replaces the global memory allocator with a new one at `base`/`size`, destroying the
+// old one.
 u32 kn_memory_allocator_recreate_global(u32 base, u32 size) asm("kn_memory_allocator_recreate_global");
 u32 kn_memory_allocator_recreate_global(u32 base, u32 size) {
     u32 old = D_0033cc08;

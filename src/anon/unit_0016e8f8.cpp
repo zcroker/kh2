@@ -980,6 +980,7 @@ static inline __attribute__((always_inline)) void W1788_link(YsCacheHeader* n, Y
         prev->next = n;
     }
 }
+// Inserts a cache buffer into the cache list ordered by priority.
 void YS__CACHE_BUFF__Link(YsCacheHeader* n) asm("YS__CACHE_BUFF__Link");
 void YS__CACHE_BUFF__Link(YsCacheHeader* n) {
     YsCacheHeader* prev = 0;
@@ -1486,6 +1487,7 @@ static inline YsCacheHeader* next_70c50(YsCacheHeader* n) {
     if (!n) return ys_cache_buff_list;
     return n->next;
 }
+// Returns 1 while the object cache buffer is still flushing (or loading) files, else 0.
 s32 YS__CACHE_BUFF__IsFlushingList(void) asm("YS__CACHE_BUFF__IsFlushingList");
 s32 YS__CACHE_BUFF__IsFlushingList(void) {
     if (func_00170c38()) return 1;
@@ -1597,6 +1599,7 @@ u32 ys_cache_all_priority_high() {
 // 00170e58 (from src/anon/tiny_auto80_queue.cpp)
 namespace n00170e58 {
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
+// Walks to the end of the cache buffer list (probably a leftover with no effect).
 void func_00170e58(void) asm("func_00170e58");
 void func_00170e58(void) {
     u32 t6 = 0u;
@@ -1617,6 +1620,8 @@ namespace n00170e80 {
 extern s32 D_0034dc9c asm("D_0034dc9c");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 extern u8 D_004fa440[] asm("D_004fa440");
+// Returns the free space in the object cache buffer between the low and high priority
+// ends.
 s32 YS__CACHE_BUFF__GetFreeSize(void) asm("YS__CACHE_BUFF__GetFreeSize");
 s32 YS__CACHE_BUFF__GetFreeSize(void)
 {

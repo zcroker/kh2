@@ -70,6 +70,8 @@ s32 func_002be5b8(void*) asm("func_002be5b8");
 void dk__Map__drawAll(void) asm("dk__Map__drawAll");
 void YS__DARKNESS__Init(void) asm("YS__DARKNESS__Init");
 void worldmap__Obj__applyStateAll(void) asm("worldmap__Obj__applyStateAll");
+// Removes story scene object `i` from the world map; when none are left, redraws the map
+// and refreshes the world states.
 void worldmap__Libretto__leaveObj(u8* p, s32 i) asm("worldmap__Libretto__leaveObj");
 void worldmap__Libretto__leaveObj(u8* p, s32 i) {
     u8** slot = (u8**)((u8*)(i * 4) + (u32)p + 44);
@@ -364,6 +366,8 @@ void D_002be6e8() asm("D_002be6e8");
 extern s8 D_01e2bc20 asm("D_01e2bc20");
 extern W1790V4 D_01e2bc30 asm("D_01e2bc30");
 extern s32 ys_player asm("ys_player");
+// World map story scene: attaches Sora to the Hollow Bastion object, turns him around
+// once and plays his motion.
 void worldmap__Libretto__gotoHb(void) asm("worldmap__Libretto__gotoHb");
 void worldmap__Libretto__gotoHb(void) {
     s32 v = YS__OBJ__SearchByEntry(931);
@@ -653,6 +657,8 @@ void YS__STATUS__SetLockOutRange(f32) asm("YS__STATUS__SetLockOutRange");
 void worldmap__Course__applyStateAll(void) asm("worldmap__Course__applyStateAll");
 void dk__WM_TOTAL_INFO__start(void) asm("dk__WM_TOTAL_INFO__start");
 void worldmap__Event__create(int) asm("worldmap__Event__create");
+// Starts the world map: darkness, camera manager, root window, lock-on settings, routes
+// and the world map event.
 void worldmap__Manager__initialize(void) asm("worldmap__Manager__initialize");
 void worldmap__Manager__initialize(void) {
   D_00361898 = 1;

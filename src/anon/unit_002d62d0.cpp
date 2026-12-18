@@ -577,6 +577,7 @@ u8* func_002d6ec8(u8* out, u32 a1, u32 a2) {
 namespace n002d6f28 {
 u32 func_001050d8(u32, u32, u32, u32) asm("_Z13func_001050d8jjjj");
 u32 Ti__MGHachimitsu__MGHachimitsu(u32, u32, u32, u32) asm("_Z30Ti__MGHachimitsu__MGHachimitsujjjj");
+// Allocates and builds a honey pot minigame object.
 /*TARGET 002d6f28*/
 u32 func_002d6f28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d6f28jjjj");
 u32 func_002d6f28(u32 a0, u32 a1, u32 a2, u32 a3) {

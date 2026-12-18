@@ -595,6 +595,8 @@ extern S349 dk_dbuf_instance asm("dk_dbuf_instance");
 void gsrect_init_direct_u16(u8*) asm("gsrect_init_direct_u16");
 void drawbuf_reset(u8*) asm("drawbuf_reset");
 void drawbuf_dtor(u8*) asm("_Z12drawbuf_dtorPv");
+// Static constructor/destructor for the display buffers: sets up the GS rectangle and
+// draw buffer at start-up and frees the draw buffer at exit.
 void unit_0014d680__static_init_and_destroy(s32 a, s32 b) asm("_Z38unit_0014d680__static_init_and_destroyii");
 void unit_0014d680__static_init_and_destroy(s32 a, s32 b) {
     NoTail g;

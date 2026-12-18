@@ -248,6 +248,7 @@ static inline void StopIfActive(VObj* o) { if (dk_obj2d_is_registered(o)) ((Void
 u8* func_00257770(void) asm("func_00257770");
 void func_00139510(void*) asm("func_00139510");
 void func_0028abe0(void*) asm("func_0028abe0");
+// Closes the status page list rows and its selection lists.
 /*TARGET 00265ab8*/
 void cmstat_leave_list_all(void) asm("cmstat_leave_list_all");
 void cmstat_leave_list_all(void)
@@ -807,6 +808,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 u32 func_00257070(s32) asm("func_00257070");
 s32 Tz__CmNewFlg__isStatNew(s32) asm("Tz__CmNewFlg__isStatNew");
 void cmnewflg_set_sram_bit_204(s32) asm("cmnewflg_set_sram_bit_204");
+// Marks the status page entry under the cursor as seen.
 /*TARGET 00266b58*/
 void Tz__CmStat__UpdateTopNew(void) asm("Tz__CmStat__UpdateTopNew");
 void Tz__CmStat__UpdateTopNew(void) {
@@ -827,6 +829,7 @@ void Tz__CmStat__UpdateTopNew(void) {
 // 00266c00 (was src/anon/auto80_199_queue.cpp)
 namespace n00266c00 {
 extern const u16 D_00373470_def[4] asm("D_00373470") __attribute__((aligned(4))) = { 0x19, 0x9f, 0xa0, 0x17f };
+// Returns a bit mask of which of the four tracked Ansem report related items are owned.
 /*TARGET 00266c00*/
 u32 cmstat_ansem_report_mask(void) asm("_Z24cmstat_ansem_report_maskv");
 u32 cmstat_ansem_report_mask(void) {

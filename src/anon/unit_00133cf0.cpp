@@ -75,6 +75,8 @@ u32* vif1_dma_hw_reset(void) {
 
 // 00133de8 (was src/anon/auto80_199_queue.cpp)
 namespace n00133de8 {
+// Resets the VIF1 DMA path: waits for the GS, frees the packet buffer and sends the
+// reset packet.
 /*TARGET 00133de8*/
 void kn__Vif1__reset(void) asm("_Z15kn__Vif1__resetv");
 void kn__Vif1__reset(void) {

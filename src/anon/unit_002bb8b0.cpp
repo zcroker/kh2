@@ -250,6 +250,8 @@ extern SeList2363 sound_node_list asm("sound_node_list");
 extern SeList2363 D_01e2aa88 asm("D_01e2aa88");
 void se3d_set_distance_scale(s32) asm("se3d_set_distance_scale");
 void se3d_enable_w2363() asm("_ZN5SOUND10SE3DEnableEv");
+// Starts the 3D sound system: clears its node lists, sets the distance scale and enables
+// it.
 void SE3D__init() asm("SE3D__init");
 void SE3D__init()
 {
@@ -477,6 +479,8 @@ u32 SOUND__createSe(u32 a0, u32 a1) {
 namespace n002bc238 {
 u32 se3d_node_init_event_se(...) asm("se3d_node_init_event_se");
 u32 SOUND__allocSe(...) asm("SOUND__allocSe");
+// Allocates a sound effect for event `a1` and starts it; returns its handle, or 0 if no
+// slot was free.
 u32 func_002bc238(u32 a0, u32 a1) asm("func_002bc238");
 u32 func_002bc238(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r16, r17;
@@ -577,6 +581,7 @@ u32 SOUND__setVolume0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 namespace n002bc420 {
 u32 se3d_node_is_playing(...) asm("se3d_node_is_playing");
 u32 se3d_find_node(...) asm("se3d_find_node");
+// Returns 1 if the sound effect found by the lookup is still playing, else 0.
 u32 SOUND__isPlaySe(u32 a0) asm("SOUND__isPlaySe");
 u32 SOUND__isPlaySe(u32 a0) {
     u32 r4 = a0, r2, r15;

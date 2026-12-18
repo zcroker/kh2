@@ -565,6 +565,8 @@ void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 YsFriendInfo* func_00177860(void*) asm("func_00177860");
 extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
 
+// Party member recovers from stun: plays the recovery motion and returns the recovery
+// time scaled by its settings.
 s32 YS__FRIEND__stun_recov(u8* self, s32 n)
 {
     YS_FRIEND(self)->flags_7f8 &= ~4;
@@ -725,6 +727,8 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
+// Returns 1 when a party member can leave the party for a sacrifice (probably when its
+// slot count is below 1), else 0.
 u32 func_0017e3b8(u32 obj) {
     u32 self = obj;
     u32 result = 0;
@@ -862,6 +866,7 @@ namespace f23 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 
+// Returns 1 if either party member slot is filled, else 0.
 u32 friend_exists_any() {
     u32 slot = 0u;
     u32 found;

@@ -81,6 +81,8 @@ u32 func_00293eb0(...) asm("func_00293eb0");
 /*TARGET 00285460*/
 u32 func_00285460(u32 a0) asm("_Z13func_00285460j");
 extern u32 D_0035f2c4 asm("D_0035f2c4");
+// Frees the loaded menu layout file if one is loaded, releases the related data and
+// frees heap group 5100.
 u32 func_00285460(u32 a0) {
     u32 r4 = a0, r2, r16;
     r4 = D_0035f2c4;
@@ -169,6 +171,7 @@ void Tz__Ending__CreateWin(void* p, u8 flag) {
 
 // 002856c8 (was src/anon/auto80_199_queue.cpp)
 namespace n002856c8 {
+// Fades out the ending screen message window and closes the selection list.
 /*TARGET 002856c8*/
 void Tz__Ending__FadeOutWin(void) asm("_Z22Tz__Ending__FadeOutWinv");
 void Tz__Ending__FadeOutWin(void) {
@@ -249,6 +252,7 @@ O285828* func_001063c0(s32, s32) asm("func_001063c0");
 void zero_20_words(void*) asm("zero_20_words");
 void memset(void*, s32, s32) asm("memset");
 void Tz__CmNewFlg__Init() asm("Tz__CmNewFlg__Init");
+// Allocates the "new item" flag work data, clears it and initializes it.
 /*TARGET 00285828*/
 void cmnewflg_create_work() asm("cmnewflg_create_work");
 void cmnewflg_create_work() {
@@ -278,6 +282,8 @@ void func_00106420(void*) asm("func_00106420");
 struct CmNewFlgBits { u32 seen[51]; u32 fresh[64]; };
 typedef char check_CmNewFlgBits_fresh[(offsetof(CmNewFlgBits, fresh) == 0xcc) ? 1 : -1];
 extern union { CmNewFlgBits* p; u8 c; } cm_new_flg_bits asm("cm_new_flg_bits");
+// Copies the temporary "new item" flags into the saved flags (640 bits) and frees the
+// temporary flag buffer.
 /*TARGET 00285910*/
 void cmnewflg_commit_temp_flags(void) asm("cmnewflg_commit_temp_flags");
 void cmnewflg_commit_temp_flags(void) {
@@ -425,6 +431,8 @@ extern u32* cm_new_flg_bits asm("cm_new_flg_bits");
 Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 byte_list_contains(u8) asm("byte_list_contains");
+// Returns whether item `id` is marked new; with a negative id, whether any new item of
+// the listed kinds exists.
 /*TARGET 00285d58*/
 s32 Tz__CmNewFlg__isItemNew(s32 id) asm("Tz__CmNewFlg__isItemNew");
 s32 Tz__CmNewFlg__isItemNew(s32 id)

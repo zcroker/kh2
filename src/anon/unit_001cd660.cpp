@@ -325,6 +325,8 @@ void func_00190128(It*) asm("func_00190128");
 u8* YS__TARGET__each(It*, u8*) asm("YS__TARGET__each");
 void YS__CHOOSE_ATTACK__check_collision(u32, B32*, s32) asm("YS__CHOOSE_ATTACK__check_collision");
 void YS__COLLISION__set(B32*, u8*, u8*) asm("YS__COLLISION__set");
+// Checks every lock-on target of party characters against the attack's collision for the
+// attack chooser.
 void YS__CHOOSE_ATTACK__check_enemy(u32 a) asm("YS__CHOOSE_ATTACK__check_enemy");
 void YS__CHOOSE_ATTACK__check_enemy(u32 a) {
     It it;

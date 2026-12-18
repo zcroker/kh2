@@ -116,6 +116,8 @@ struct B36 { u32 w[9]; };
 u32 YS__MISSION__GetCurrentId(void) asm("YS__MISSION__GetCurrentId");
 u32* func_001ba158(void) asm("func_001ba158");
 void YS__SIGNAL_HOOK__GetJumper(B36*, s32) asm("YS__SIGNAL_HOOK__GetJumper");
+// Checks whether a map jump can skip ahead during a ship mission: returns 1 and the jump
+// target when the destination matches the current world.
 u32 YS__CA_SHIP__IsSkipArea(u8* p, B36* out) asm("YS__CA_SHIP__IsSkipArea");
 u32 YS__CA_SHIP__IsSkipArea(u8* p, B36* out) {
     if (p[0] != 16) return 0;
@@ -645,6 +647,7 @@ u8 YS__FORM_LEVEL__find_entry(u32 a, u32 b) {
 
 // 001d5bb8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5bb8 {
+// Returns 2 plus the number of Drive forms (ids 1 to 5) that have a level above 0.
 u32 YS__FORM_LEVEL__count_forms_plus2() asm("YS__FORM_LEVEL__count_forms_plus2");
 u32 YS__FORM_LEVEL__count_forms_plus2() {
     u32 s16 = 1;
@@ -795,6 +798,8 @@ void YS__FORM_LEVEL__LevelUp(Obj1d5d80* o, void* a) {
 namespace n001d5ec0 {
 struct Row1d5 { u16 v[5]; };
 extern Row1d5 D_0036e5a0[] asm("D_0036e5a0");
+// Replaces a halfword id in a list using the form ability upgrade table (keeps the top
+// bit); returns the new id.
 u16 halfword_table_lookup(u16* p, int n, int a, int b) asm("halfword_table_lookup");
 u16 halfword_table_lookup(u16* p, int n, int a, int b) {
     Row1d5* r = &D_0036e5a0[a - 1];
@@ -871,6 +876,7 @@ void YS__FORM_LEVEL__CheckBrave(u32 a0, u32 a1) {
 namespace n001d6088 {
 s32 func_0019c898(u32) asm("func_0019c898");
 void YS__FORM_LEVEL__AddExp(u8*, u32) asm("YS__FORM_LEVEL__AddExp");
+// Gives Wisdom Form EXP for defeated Heartless and Final Form EXP for defeated Nobodies.
 void YS__FORM_LEVEL__CheckWisdomAndFinal(u32 id, u8* o) asm("YS__FORM_LEVEL__CheckWisdomAndFinal");
 void YS__FORM_LEVEL__CheckWisdomAndFinal(u32 id, u8* o) {
     switch (((U1b87a0Obj*)o)->form_id) {
@@ -959,6 +965,8 @@ u8* func_00177860(u8*) asm("func_00177860");
 s32 mission_get_info_field_e(void) asm("mission_get_info_field_e");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
 extern u32 rand_state asm("rand_state");
+// Rolls whether Sora turns into Anti Form when he drives, using the chance table for his
+// Anti counter (always 100% in some cases); bumps the counter.
 u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) asm("YS__ANTI_FORM__IsAnti");
 u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) {
     s32 r = 0;

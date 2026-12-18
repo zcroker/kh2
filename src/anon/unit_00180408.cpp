@@ -665,6 +665,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 SOUND__destroySe(...) asm("SOUND__destroySe");
 
+// Stops all 8 sound effects attached to a motion.
 void func_00180c38(u32 a0) {
     u32 s0 = (u32)((s32)a0 + (256));
     s32 s1 = 7;
@@ -798,6 +799,7 @@ typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
+// Appends node `a1` to the end of a motion's linked list (next pointer at offset 44).
 void func_00180df8(u32 a0, u32 a1) {
     u32 t7 = (u32)((s32)a0 + (396));
     u32 t6 = *(u32*)((u32)t7 + (s32)(4));

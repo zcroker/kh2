@@ -143,6 +143,8 @@ void Area::cacheBuffDestroy(AREA* a) {
     }
 }
 
+// Shuts down the room: blind collision, layouts, 2D layers, the map, collision objects,
+// the map file and the cache buffer.
 void Area::finalizer(AREA* a) {
     dk__BlindCollision__exit();
     dk__Layout__exit();

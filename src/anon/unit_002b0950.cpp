@@ -266,6 +266,8 @@ struct Ent36 { u32 f; u32 r[8]; };
 extern u32* jm_puzzle_image_info asm("jm_puzzle_image_info");
 s32 func_00276608(s32) asm("func_00276608");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
+// Switches the Journal puzzle picture to the next or previous unlocked one (wraps
+// around).
 /*TARGET 002b1208*/
 void Tz__JmPuzzle__ChangeImage(u32 a) asm("Tz__JmPuzzle__ChangeImage");
 void Tz__JmPuzzle__ChangeImage(u32 a) {
@@ -560,6 +562,8 @@ extern E19 D_00374c68[] asm("D_00374c68");
 u32* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 void func_00276c50(s32, u32) asm("func_00276c50");
+// Shows the Journal puzzle help message for the current mode (special text for a flagged
+// picture).
 /*TARGET 002b1a00*/
 void Tz__JmPuzzle__UpdateHelpMess(void) asm("Tz__JmPuzzle__UpdateHelpMess");
 void Tz__JmPuzzle__UpdateHelpMess(void) {
@@ -613,6 +617,7 @@ u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 u32 item_make_message_static(u16, s32) asm("item_make_message_static");
 void message_format(u32, u8*, s32, u32) asm("message_format");
+// Shows the Journal puzzle piece name message under the cursor.
 /*TARGET 002b1af0*/
 void func_002b1af0(void) asm("func_002b1af0");
 void func_002b1af0(void)

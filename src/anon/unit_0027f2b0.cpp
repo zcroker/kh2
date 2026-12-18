@@ -823,6 +823,7 @@ u32 Tz__GumiPause__isExistAdvice(void) {
 
 // 002802e8 (was src/anon/auto80_199_queue.cpp)
 namespace n002802e8 {
+// Removes the Gummi pause advice text and picture sprites if shown.
 /*TARGET 002802e8*/
 void Tz__GumiPause__LeaveAdvice(void) asm("_Z26Tz__GumiPause__LeaveAdvicev");
 void Tz__GumiPause__LeaveAdvice(void) {
@@ -842,6 +843,8 @@ void Tz__GumiPause__LeaveAdvice(void) {
 
 // 00280368 (was src/anon/auto80_199_queue.cpp)
 namespace n00280368 {
+// Returns 1 if one of the Gummi advice text sprites has reached its loop animation, else
+// 0.
 /*TARGET 00280368*/
 u32 gumipause_is_advice_loop(void) asm("_Z24gumipause_is_advice_loopv");
 u32 gumipause_is_advice_loop(void) {
@@ -987,6 +990,7 @@ u32 func_0023f1b0(u32) asm("func_0023f1b0");
 u32 func_0023c4b8(u32, s32) asm("func_0023c4b8");
 u32 func_00236ca8(u8*, s32) asm("func_00236ca8");
 void dk__Sprite__create(u8*, s32, u32, u32, s32, s32) asm("dk__Sprite__create");
+// Creates the advice picture sprite on the Gummi game over screen.
 /*TARGET 002805d0*/
 void Tz__GumiPause__CreateAdviceGra(void) asm("Tz__GumiPause__CreateAdviceGra");
 void Tz__GumiPause__CreateAdviceGra(void)
@@ -1172,6 +1176,7 @@ void func_002808e8(void) {
 
 // 002809d8 (was src/anon/auto80_199_queue.cpp)
 namespace n002809d8 {
+// Runs the Gummi Ship game over menu in its own thread until it finishes.
 /*TARGET 002809d8*/
 void func_002809d8(u32 a0) asm("_Z13func_002809d8j");
 void func_002809d8(u32 a0) {
@@ -1817,6 +1822,8 @@ static inline __attribute__((always_inline)) u8* w1825_mk() {
     func_00239700(a + 24);
     return a;
 }
+// Sets up the item picture drawer used in menus: creates its sprites and image buffer,
+// clears the loaded ids and resets its state.
 /*TARGET 002815d8*/
 void Tz__ItemPicDraw__Init(void) asm("Tz__ItemPicDraw__Init");
 void Tz__ItemPicDraw__Init(void)
@@ -2043,6 +2050,7 @@ extern u32 D_0035f28c asm("D_0035f28c");
 extern u8  D_0035f299 asm("D_0035f299");
 u32 func_00281c30(...) asm("func_00281c30");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Returns whether the item help window is shown.
 /*TARGET 00281be0*/
 u32 cmitem_is_exist_help() asm("_Z20cmitem_is_exist_helpv");
 u32 cmitem_is_exist_help() {

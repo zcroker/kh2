@@ -82,6 +82,7 @@ void trap_obj_scatter_prize(BD_VALUE* bd) {
 namespace n00171f20 {
 u32 YS__OBJ__get_target_pos(...) asm("YS__OBJ__get_target_pos");
 u32 YS__PRIZE_MU__Scatter(...) asm("YS__PRIZE_MU__Scatter");
+// Trap call: scatters munny at the object's target position with the given amount.
 void func_00171f20(u32 a0) asm("_Z13func_00171f20j");
 void func_00171f20(u32 a0) {
     struct {
@@ -109,6 +110,7 @@ void func_00171f60(BD_VALUE* bd) {}
 namespace n00171f68 {
 u32 YS__OBJ__get_target_pos(...) asm("YS__OBJ__get_target_pos");
 u32 YS__PRIZE_TR__Scatter(...) asm("YS__PRIZE_TR__Scatter");
+// Trap call: scatters prizes (orbs) at the object's target position.
 void func_00171f68(u32 a0) asm("_Z13func_00171f68j");
 void func_00171f68(u32 a0) {
     struct {
@@ -603,6 +605,7 @@ namespace n001728e0 {
 u32 func_0016a020(...) asm("func_0016a020");
 u32 func_0016ace0(...) asm("func_0016ace0");
 u32 YS__UNIT_GROUP__RandomPosPlayer(...) asm("YS__UNIT_GROUP__RandomPosPlayer");
+// Trap call: moves an object to a random position near the player in its unit group.
 void func_001728e0(u32 a0) asm("_Z13func_001728e0j");
 void func_001728e0(u32 a0) {
     struct {
@@ -793,6 +796,7 @@ extern V4 D_01c5f4c0 asm("D_01c5f4c0");
 void func_00175530(void) asm("func_00175530");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 u32 YS__OBJ__SearchByCamera(s32, V4*, s32) asm("YS__OBJ__SearchByCamera");
+// Trap call: finds an object seen by the camera with the given id and returns it.
 void func_00172ca0(BD_VALUE* bd) asm("func_00172ca0");
 void func_00172ca0(BD_VALUE* bd) {
     if (D_01c5f4b0 == 0) {
@@ -1019,6 +1023,7 @@ void func_00173148(BD_VALUE* bd) {
 
 // ---- 001731e0 from src/anon/auto80_199_queue.cpp
 namespace n001731e0 {
+// Trap call: creates a speech balloon window and its holder, and returns the window.
 void func_001731e0(u32* a0) asm("_Z13func_001731e0Pj");
 void func_001731e0(u32* a0) {
     BD_VALUE* bd = (BD_VALUE*)a0;
@@ -1080,6 +1085,7 @@ void trap_bg_cross_pos(u32* v) {
 // ---- 00173300 from src/anon/tiny_auto80_queue.cpp
 namespace n00173300 {
 u32 func_00143f28(...) asm("func_00143f28");
+// Checks a condition id (negative ids are always true) and writes the result back.
 u32 func_00173300(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00173300jjjj");
 u32 func_00173300(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 result = 0u;
@@ -1521,6 +1527,7 @@ void func_00173c38(u32 a0) {
 
 // ---- 00173c70 from src/anon/auto80_199_queue.cpp
 namespace n00173c70 {
+// Trap call: adds an entry to an object's script VM list and returns it.
 void func_00173c70(u32 a0) asm("_Z13func_00173c70j");
 void func_00173c70(u32 a0) {
     BD_VALUE* bd = (BD_VALUE*)a0;
@@ -2477,6 +2484,8 @@ static inline void mulmat174(M174* d, const void* a, const void* b) {
         "sqc2 $vf5,0(%0)\n\tsqc2 $vf6,16(%0)\n\tsqc2 $vf7,32(%0)\n\tsqc2 $vf8,48(%0)"
         : : "r"(d), "r"(a), "r"(b) : "memory");
 }
+// Trap call: converts a world position to screen coordinates through the camera and
+// projection.
 void YS__trap_camera_get_projection_pos(PU174* pv) asm("YS__trap_camera_get_projection_pos");
 void YS__trap_camera_get_projection_pos(PU174* pv) {
     M174 m;

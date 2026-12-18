@@ -420,6 +420,8 @@ void func_001108f0(u8* p, u8* m) {
 
 // 00110960 (was src/anon/auto80_199_queue.cpp)
 namespace n00110960 {
+// Party member attack callback: notifies its personality, then runs the party attack
+// callback.
 /*TARGET 00110960*/
 void kn__Friend___OVR_attack_callback(u8* fdObjArg, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Friend___OVR_attack_callbackPhjjj");
 void kn__Friend___OVR_attack_callback(u8* fdObjArg, u32 a1, u32 a2, u32 a3) {

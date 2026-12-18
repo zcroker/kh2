@@ -65,6 +65,8 @@ static inline f32 frand() { rand_state *= 0x10dcd; return (f32)rand_state * 2.32
 static inline f32 frange(f32 lo, f32 hi) { return lo + frand() * (hi - lo); }
 static inline void rnd(V& o) { f32 one = 1.0f; f32 x = frange(-400.0f, 400.0f); f32 z = -(frand() * 400.0f); o.x = x; o.y = 0.0f; o.w = one; o.z = z; }
 static inline s32 ground(V* v, V* b, HIT* h) { *v = D_01d49830 * *v; *b = *v; v->y = -10000.0f; b->y = 10000.0f; return YS__BGHIT__check_line(h, *v, *b, 1); }
+// Crowd spawner: picks a random ground point and spawns a crowd object there if under
+// the 1000-object limit.
 void func_001c6a28(N* o) asm("func_001c6a28");
 void func_001c6a28(N* o) {
     V v, b;
