@@ -1218,6 +1218,8 @@ void func_0028aa40(u32) asm("func_0028aa40");
 void func_0028dac8(u8*, s32) asm("func_0028dac8");
 u32 func_0028be58(u32) asm("func_0028be58");
 void func_0028bdb8(u32) asm("func_0028bdb8");
+// Fades out the list of a camp menu list screen: plays the close animation, closes the
+// list and hides the scroll bar.
 /*TARGET 002b5558*/
 void CmSLBase_FadeOutList() asm("_ZN2Tz8CmSLBase11FadeOutListEv");
 void CmSLBase_FadeOutList() {

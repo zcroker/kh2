@@ -214,6 +214,8 @@ void func_00108990(void* self) {}
 namespace n00108998 {
 extern u8 D_003a8db0 asm("D_003a8db0");
 void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
+// Sends the default GS draw environment packet and stores its register values in the
+// draw context.
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) {
     KnVU1DrawContext* s1 = (KnVU1DrawContext*)a0;
@@ -382,6 +384,8 @@ void kn__VU1DrawContext__setPacket(u64* vu1DrawContext, u32 a1, u64 a2, u64 a3, 
 namespace n00108d68 {
 void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+// Sets the GS FRAME register in the draw context if it changed, opening a GS register
+// packet when none is open. Returns the old value.
 u64 kn__VU1DrawContext__setFrame(KnVU1DrawContext* a0, u64 frameArg) asm("kn__VU1DrawContext__setFrame");
 u64 kn__VU1DrawContext__setFrame(KnVU1DrawContext* a0, u64 frameArg) {
     KnVU1DrawContext* s0 = a0;
@@ -405,6 +409,8 @@ u64 kn__VU1DrawContext__setFrame(KnVU1DrawContext* a0, u64 frameArg) {
 namespace n00108dd8 {
 void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+// Sets the GS ZBUF register in the draw context if it changed, opening a GS register
+// packet when none is open. Returns the old value.
 u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 zbufArg) asm("kn__VU1DrawContext__setZbuf");
 u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 zbufArg) {
     KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
@@ -428,6 +434,8 @@ u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 zbufArg) {
 namespace n00108e48 {
 void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+// Sets the GS TEST register (alpha/depth test) in the draw context if it changed,
+// opening a GS register packet when none is open. Returns the old value.
 u64 kn__VU1DrawContext__setTest(KnVU1DrawContext* a0, u64 testArg) asm("kn__VU1DrawContext__setTest");
 u64 kn__VU1DrawContext__setTest(KnVU1DrawContext* a0, u64 testArg) {
     KnVU1DrawContext* s0 = a0;
@@ -451,6 +459,8 @@ u64 kn__VU1DrawContext__setTest(KnVU1DrawContext* a0, u64 testArg) {
 namespace n00108eb8 {
 void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+// Sets the GS ALPHA register (blend mode) in the draw context if it changed, opening a
+// GS register packet when none is open. Returns the old value.
 u64 kn__VU1DrawContext__setAlpha(u8* a0, u64 alphaArg) asm("kn__VU1DrawContext__setAlpha");
 u64 kn__VU1DrawContext__setAlpha(u8* a0, u64 alphaArg) {
     KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
@@ -474,6 +484,8 @@ u64 kn__VU1DrawContext__setAlpha(u8* a0, u64 alphaArg) {
 namespace n00108f28 {
 void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+// Sets the GS FOGCOL register (fog colour) in the draw context if it changed, opening a
+// GS register packet when none is open. Returns the old value.
 u64 kn__VU1DrawContext__setFogcol(u8* a0, u64 fogcolArg) asm("kn__VU1DrawContext__setFogcol");
 u64 kn__VU1DrawContext__setFogcol(u8* a0, u64 fogcolArg) {
     KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
@@ -497,6 +509,8 @@ u64 kn__VU1DrawContext__setFogcol(u8* a0, u64 fogcolArg) {
 namespace n00108f98 {
 void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
+// Sets the GS RGBAQ register (vertex colour) in the draw context if it changed, opening
+// a GS register packet when none is open. Returns the old value.
 u64 kn__VU1DrawContext__setRgbaq(u8* a0, u64 rgbaqArg) asm("kn__VU1DrawContext__setRgbaq");
 u64 kn__VU1DrawContext__setRgbaq(u8* a0, u64 rgbaqArg) {
     KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
@@ -783,6 +797,8 @@ void draw_bind_texture(u32 a0, s32 id)
 // 001093c8 (from src/anon/auto80_199_queue.cpp)
 namespace n001093c8 {
 u32 forward_sub24_to_133848(u32, u32, u32, u32) asm("forward_sub24_to_133848");
+// Writes a VU1 mode packet header for `a2`+1 qwords followed by four mode words. Returns
+// the address after the header.
 u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("kn__VU1Draw__setModePacket");
 u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
     u32 s3 = a1;

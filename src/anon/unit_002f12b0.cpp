@@ -47,6 +47,8 @@ void func_002f17a8(void);
 // --- 002f12b0: start a timed turn towards an angle (degrees) around an object
 struct W1816Turn { bool rev; u32 h; f32 time; f32 dst; f32 speed; f32 val; };
 struct W1816Q { f32 x, y, z, w; };
+// Starts a timed turn of object `h` to angle `deg` over time `t`, in the short or (with
+// `flag`) the reverse direction.
 void dk__Turn__start(void* sv, f32 deg, u32 h, f32 t, s32 flag) {
     W1816Turn* s = (W1816Turn*)sv;
     s->rev = flag != 0;

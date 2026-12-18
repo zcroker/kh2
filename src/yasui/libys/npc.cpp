@@ -596,6 +596,8 @@ namespace n0018b8e0 {
 struct Obj_w2370 { u8 pad[0x588]; u32 flags; u8 pad2[0xa70 - 0x58c]; u8 busy; };
 Obj_w2370* npc_find_colliding_obj(void*, s32) asm("npc_find_colliding_obj");
 s32 YS__NPC__check_friendship(void*, void*) asm("YS__NPC__check_friendship");
+// Finds an NPC partner: the object touching this NPC, if it is a free NPC and both like
+// each other; writes both friendship values to `out`.
 Obj_w2370* npc_find_friend_partner(void* npc, s32* out) asm("npc_find_friend_partner");
 Obj_w2370* npc_find_friend_partner(void* npc, s32* out) {
     Obj_w2370* partner = npc_find_colliding_obj(npc, 0);
@@ -686,6 +688,8 @@ W1545E18* YS__NPC__check_friendship(W1545O18* self, s32 key) {
 
 // ---- 0018bb70 from src/anon/auto80_199_queue.cpp
 namespace n0018bb70 {
+// Starts an NPC's friend routine action (kind 5) with partner `partner` for a set time,
+// optionally turning to face the partner.
 void npc_start_friend_rtn_action(u32 npc, u32 friend_param, u32 partner, u32 flag, float f12) asm("_Z27npc_start_friend_rtn_actionjjjjf");
 void npc_start_friend_rtn_action(u32 npc, u32 friend_param, u32 partner, u32 flag, float f12) {
     YsNpc* self = (YsNpc*)npc;
@@ -731,6 +735,8 @@ void YS__COLLISION__set(Info32*, void*, void*) asm("YS__COLLISION__set");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 s32 func_0016bff0(void*) asm("func_0016bff0");
 s32 state_dispatch_0_1_3(Info32*, Info32*) asm("state_dispatch_0_1_3");
+// Finds another object of a different kind whose collision in `group` touches `obj`'s
+// collision; returns it or 0. Used by NPCs to see if their path is blocked.
 void* npc_find_colliding_obj(void* obj, void* group) asm("npc_find_colliding_obj");
 void* npc_find_colliding_obj(void* obj, void* group) {
     void* collision = YS__OBJ__search_collision(obj, group, -1);
@@ -757,6 +763,8 @@ u32 YS__OBJ__search_collision(u32, u32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(S18b*, u32, u32) asm("YS__COLLISION__set");
 s32 state_dispatch_0_1_3(S18b*, S18b*) asm("state_dispatch_0_1_3");
 extern u32 ys_player asm("ys_player");
+// Returns 1 if the NPC's collision in `group` touches the player's collision, otherwise
+// 0.
 s32 npc_collides_with_player(u32 obj, u32 group) asm("npc_collides_with_player");
 s32 npc_collides_with_player(u32 obj, u32 group) {
     u32 collision = YS__OBJ__search_collision(obj, group, -1);

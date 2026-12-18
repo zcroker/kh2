@@ -363,6 +363,8 @@ s32 YS__OBJ__is_exist(Pl1567*) asm("YS__OBJ__is_exist");
 void fmatrix_set_identity(QM1567b*) asm("fmatrix_set_identity");
 void func_0011b768(QM1567b*, f32) asm("func_0011b768");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
+// Minigame prize "fly to player" phase: counts the timer down and ends when it runs out
+// or the player is gone; otherwise moves the prize on a turning path toward the player.
 s32 uc1567(u8* o, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_get_po06_falljjjj");
 s32 uc1567(u8* o, u32, u32, u32) {
     Pl1567* pl = func_002d1260();
@@ -452,6 +454,9 @@ void YS__PRIZEEFFECT_PO__PhaseGetPO06Fall(void) asm("YS__PRIZEEFFECT_PO__PhaseGe
 static inline __attribute__((always_inline)) void vadd(f32* d, f32* s) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(s) : "memory");
 }
+// Minigame prize move phase: follows the camera movement; when the timer runs out and
+// the prize is picked up, switches to the fall phase, tells the minigame and plays the
+// sound.
 bool YS__PRIZEEFFECT_PO__phase_move(B1a0Obj* self) asm("YS__PRIZEEFFECT_PO__phase_move");
 bool YS__PRIZEEFFECT_PO__phase_move(B1a0Obj* self) {
     if (ti_mini_game_current) {
@@ -858,6 +863,9 @@ s32 func_001cba90(void* p) {
 
 // ---- 001cbab0 from src/anon/auto80_199_queue.cpp
 namespace n001cbab0 {
+// Pickup check for a minigame prize: if its owner object still exists and the prize is
+// active (flag 1), asks the owner (vtable slot 42) whether it got the prize; otherwise
+// returns 0.
 u32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(Arg* a0) asm("_Z40YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_getP3Arg");
 u32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(Arg* a0) {
     Obj* s0 = (Obj*)func_002d1260(a0);

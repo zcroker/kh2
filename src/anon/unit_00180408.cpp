@@ -172,6 +172,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Returns 1 if the object's current motion loops (its loop top frame is before its last
+// frame), otherwise 0.
 u32 YS__MOTION__is_loop_motion(u32 a0) {
     u32 result = 0;
 
@@ -555,6 +557,8 @@ s32 kn__IKAdjust__is_terminator(It180*) asm("kn__IKAdjust__is_terminator");
 u16 kn__IKAdjust__getBone(It180*) asm("kn__IKAdjust__getBone");
 void func_0016c698(void*, u16, It180*) asm("func_0016c698");
 
+// Updates the IK bones of a motion: reads the bone list, and starts IK for every bone
+// that was not active before.
 void YS__MOTION__check_ik(Obj180* o, It180* it) {
     u16 old[16];
     s32 i, j, n = o->n;
@@ -709,6 +713,8 @@ void func_00180c38(void*) asm("func_00180c38");
 void motion_unlink_effects(void*) asm("motion_unlink_effects");
 typedef void (*Fn1)(void*);
 
+// Releases a motion: drops the reference on its data, stops it, unlinks its effects and
+// calls the end callback once.
 void motion_release(u8* p) {
     YsMotion* m = (YsMotion*)p;
     s32* r = m->ref;

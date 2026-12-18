@@ -997,6 +997,7 @@ extern u32 D_00373d80 asm("D_00373d80");
 u32 func_0028d6e8(...) asm("func_0028d6e8");
 void Tz__LightCur__Create(...) asm("Tz__LightCur__Create");
 void Tz__LightCur__setParent(...) asm("Tz__LightCur__setParent");
+// Creates the Journal light cursor or moves it to sprite `a0`.
 /*TARGET 002759e8*/
 void Tz_Jiminy_CreateLightCursor(::dk::Sprite* a0) asm("_ZN2Tz6Jiminy17CreateLightCursorEPN2dk6SpriteE");
 void Tz_Jiminy_CreateLightCursor(::dk::Sprite* a0) {
@@ -1540,6 +1541,7 @@ namespace n00276598 {
 // 0x0026eda8: definition moved into src/anon/unit_0026c450.cpp
 
 extern u8 jiminy_cur_pos asm("jiminy_cur_pos");
+// Clears the two Journal cursor position tables (41 halfwords each).
 /*TARGET 00276598*/
 void jiminy_clear_tables() asm("_Z19jiminy_clear_tablesv");
 void jiminy_clear_tables() {
@@ -1762,6 +1764,7 @@ s32 Tz__Jiminy__isExistSeqTbl(void) {
 
 // 00276a18 (was src/anon/auto80_199_queue.cpp)
 namespace n00276a18 {
+// Hides the 32 Journal list row sprites that are shown.
 /*TARGET 00276a18*/
 void jiminy_leave_list_rows() asm("_Z22jiminy_leave_list_rowsv");
 void jiminy_leave_list_rows() {

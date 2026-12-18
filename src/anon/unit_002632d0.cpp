@@ -182,6 +182,7 @@ void cmitem_cycle_category(s32 a0) {
 // 002635d8 (was src/anon/batch_w54.cpp)
 namespace n002635d8 {
 u8* Tz__CmItem__isSoraOnly(void) asm("Tz__CmItem__isSoraOnly");
+// Returns 1 if the selected item's type is 0 or 1, otherwise 0.
 /*TARGET 002635d8*/
 s32 func_002635d8(void) asm("func_002635d8");
 s32 func_002635d8(void) {
@@ -371,6 +372,8 @@ extern u8 D_0035f360[] asm("D_0035f360");
 extern u32* cmenu_help_mess asm("cmenu_help_mess");
 void Tz__CMenuHelp__SetLaySeqNum(u32, u32) asm("Tz__CMenuHelp__SetLaySeqNum");
 void func_00239700(u32*) asm("func_00239700");
+// Camp menu help init: stores the image, sequence and layout ids and the layout/sequence
+// numbers, then allocates the help message sprite.
 /*TARGET 00263960*/
 void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) asm("Tz__CMenuHelp__Init");
 void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) {  // store_globals_and_init
@@ -471,6 +474,8 @@ void Tz__CMenuHelp__Create_2(u32 text, u8 a1) {
 
 // 00263bb0 (was src/anon/auto80_199_queue.cpp)
 namespace n00263bb0 {
+// Stores the three layout and five sequence numbers for the camp menu help, and applies
+// them right away if the help is shown.
 /*TARGET 00263bb0*/
 void Tz__CMenuHelp__SetLaySeqNum(u16* a0, u16* a1) asm("_Z27Tz__CMenuHelp__SetLaySeqNumPtS_");
 void Tz__CMenuHelp__SetLaySeqNum(u16* a0, u16* a1) {

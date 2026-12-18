@@ -646,6 +646,8 @@ s32 YS__MASSOBJ__APPEAR_ITER__exec(It18*, VB18*, s32) asm("YS__MASSOBJ__APPEAR_I
 Pt18* YS__SIZEBLOCK__alloc(u8*, s32, void*) asm("YS__SIZEBLOCK__alloc");
 void YS__CROWDEFFECT__CROWDEFFECT(Pt18*, u8*, VB18*, u32) asm("YS__CROWDEFFECT__CROWDEFFECT");
 void func_001ce618() asm("func_001ce618");
+// Crowd event appear callback: for each spawn point from the appear iterator, allocates
+// a crowd effect object there with a life of 1.
 void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2) asm("YS__CROWD_EVENT___OVR_appear");
 void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2) {
     f32 life = 1.0f;

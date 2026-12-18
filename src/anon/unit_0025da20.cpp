@@ -1139,6 +1139,8 @@ void func_0025f578(void) { D_0035f0b4 = 0; }
 
 // 0025f588 (was src/anon/auto80_199_queue.cpp)
 namespace n0025f588 {
+// Updates the help text of the load screen depending on the menu mode (slot list,
+// confirm or default).
 /*TARGET 0025f588*/
 u32 Tz__CmLoad__UpdateHelpMess(void) asm("_Z26Tz__CmLoad__UpdateHelpMessv");
 u32 Tz__CmLoad__UpdateHelpMess(void) {

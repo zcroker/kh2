@@ -775,6 +775,8 @@ extern u8* tz_menu_priority asm("tz_menu_priority");
 extern u32 jiminy_item_image asm("jiminy_item_image");
 extern u32 jiminy_item_seq asm("jiminy_item_seq");
 extern u32 jiminy_layout asm("jiminy_layout");
+// Creates the Journal character base sprite for page `a0` (if not yet made) and places
+// it on the left or right side.
 /*TARGET 0029e170*/
 void Tz__JmDic__CreateCharaBase(s32 a0) asm("Tz__JmDic__CreateCharaBase");
 void Tz__JmDic__CreateCharaBase(s32 a0)
@@ -1092,6 +1094,8 @@ void jmdic_set_image_index(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (v
 
 // 0029e960 (was src/anon/auto80_199_queue.cpp)
 namespace n0029e960 {
+// Creates the menu glow task if it does not exist yet, saves the old priority and turns
+// on the second panel.
 /*TARGET 0029e960*/
 void glow_menu_create(void) asm("_Z16glow_menu_createv");
 void glow_menu_create(void) {
@@ -1277,6 +1281,8 @@ u8* func_00294000_x9122(s32) asm("func_00294000");
 s32 Tz__JmDic__GetCur2World(s32) asm("Tz__JmDic__GetCur2World");
 s32 func_002954e0(s32) asm("func_002954e0");
 s32 test_bit_global_array(u8*) asm("test_bit_global_array");
+// Returns whether Journal character entry `a` can be selected, depending on the menu
+// mode (world list, character list or detail).
 /*TARGET 0029ecf0*/
 s32 Tz__JmDic__SelCheck(s32 a) asm("Tz__JmDic__SelCheck");
 s32 Tz__JmDic__SelCheck(s32 a) {

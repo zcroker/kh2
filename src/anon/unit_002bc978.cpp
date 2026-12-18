@@ -60,6 +60,7 @@ u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002bc9a8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bc9a8 {
+// Sets the data id of the sound bank entry using slot `a1` (27 entries).
 void find_entry12_set_field(s32 seBankEntry, u32 a1, u32 data_id) asm("_Z22find_entry12_set_fieldijj");
 void find_entry12_set_field(s32 seBankEntry, u32 a1, u32 data_id) {
     s32 end = seBankEntry + 324;
@@ -369,6 +370,9 @@ namespace n002bce50 {
 extern u32 D_003616f8[] asm("D_003616f8");
 void SOUND__destroySeBank(u32) asm("SOUND__destroySeBank");
 struct Ent12b { u32 a; s32 b; u32 c; };
+// Clears the field sound effect bank slots: resets the next free slot (30) and BG slot
+// (20), and for all 27 entries restores the default bank id, marks it unused and
+// destroys the loaded bank.
 void SE_BANK__clearField(u8* p) asm("SE_BANK__clearField");
 void SE_BANK__clearField(u8* p) {
     ((SE_BANK*)p)->field_150 = 0;
@@ -503,6 +507,7 @@ loop:
 // ---- 002bd078 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd078 {
 extern u8 D_003616f8 asm("D_003616f8");
+// Clears the 5 footstep sound effect bank slots back to their default bank ids.
 void SE_BANK__footStepClear(u32* a0) asm("_Z22SE_BANK__footStepClearPj");
 void SE_BANK__footStepClear(u32* a0) {
     a0 = (u32*)((u8*)a0 + 24);
@@ -544,6 +549,7 @@ loop:
 // ---- 002bd100 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd100 {
 extern u8 D_003616f8 asm("D_003616f8");
+// Clears the 4 weapon sound effect bank slots back to their default bank ids.
 void SE_BANK__weaponClear(u32* a0) asm("_Z20SE_BANK__weaponClearPj");
 void SE_BANK__weaponClear(u32* a0) {
     a0 = (u32*)((u8*)a0 + 84);
@@ -808,6 +814,8 @@ extern u32 D_003617e0 asm("D_003617e0");
 void FlushCache(s32) asm("FlushCache");
 u32 sceSifSetDma(SifDma*, s32) asm("sifcmd_set_dma");
 s32 sceSifDmaStat(u32) asm("sceSifDmaStat");
+// Sends sound data to IOP memory slot `slot` (32 KB each) by SIF DMA and waits until it
+// is done.
 void func_002bd5f8(u32 data, u32 size, s32 slot) asm("func_002bd5f8");
 void func_002bd5f8(u32 data, u32 size, s32 slot) {
     SifDma d;
@@ -979,6 +987,8 @@ void func_002c20f8(void*) asm("func_002c20f8");
 void func_002c2168(void*) asm("func_002c2168");
 extern char D_002be408[] asm("D_002be408");
 extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
+// Libretto constructor (world map): stores the id and its slot, sets up the widget base,
+// registers itself as the current libretto and clears its state and two view vectors.
 void worldmap__Libretto__ctor_2(u32* p, u32 a1) asm("worldmap__Libretto__ctor_2");
 void worldmap__Libretto__ctor_2(u32* p, u32 a1) {
     p[0] = a1;
@@ -1006,6 +1016,8 @@ void func_002c2168(f32*) asm("func_002c2168");
 extern const char D_002be408[] asm("D_002be408");
 extern void* worldmap_libretto_current asm("worldmap_libretto_current");
 struct U_002bd998 { u32 a; void* b; u8 p0[0x34]; u32 c; u8 p1[0x28]; u32 f; };
+// Libretto constructor (world map): stores the id and its slot, sets up the widget base,
+// registers itself as the current libretto and clears its state and two view vectors.
 void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) asm("worldmap__Libretto__ctor");
 void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) {
     t->a = a1;

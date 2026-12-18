@@ -251,6 +251,7 @@ void pad_update_button_state(S2* p, s64 v) {
 namespace p9 {
 u32 scePad2CreateSocket(u32, u32, u32, u32) asm("scePad2CreateSocket");
 extern u8 D_0034d7b0 asm("D_0034d7b0");
+// Opens pad port `a1`: clears the pad state and creates its pad socket.
 u32 pad_port_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     *(u8*)((u32)r4 + (s32)(69)) = (u8)0u;

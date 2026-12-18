@@ -1909,6 +1909,9 @@ s32 Ti__MGJumpGimObj__is_trigger(u32) asm("Ti__MGJumpGimObj__is_trigger");
 // get_bit0_of_field2808
 void* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__play_voice_rand(void*, s32, void*, f32) asm("Ti__play_voice_rand");
+// Pooh jump game: lands Pooh on a balloon object, freezes it, starts the landing motion
+// and sets the bounce speed; if the balloon is a trigger, a friend plays a random voice
+// line.
 /*TARGET 002dfe38*/
 void Ti__ACTION_PO_JUMP_PLAYER__land_balloon(W261Act* o, u8* obj, u32 gimObj, u32 a3, f32 f) asm("Ti__ACTION_PO_JUMP_PLAYER__land_balloon");
 void Ti__ACTION_PO_JUMP_PLAYER__land_balloon(W261Act* o, u8* obj, u32 gimObj, u32 a3, f32 f) {
@@ -2289,6 +2292,8 @@ struct J { u8 pad[49]; u8 b49; u8 pad2[10]; f32 f60; f32 f64; f32 f68; };
 struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
+// Pooh jump game: starts the bounce motion and picks the normal or alternate jump
+// settings; unless muted, a friend plays a voice line.
 void func_002e0768(K* o, u8* p, s32 flag) asm("func_002e0768");
 void func_002e0768(K* o, u8* p, s32 flag) {
     u32 v = ((u32 (*)(K*))o->vt[10])(o);

@@ -49,6 +49,8 @@ struct W1779List { W1779Node* head; W1779Node* tail; };
 
 namespace n002cb538 {
 extern W1779List ti_path_list asm("ti_path_list");
+// Path constructor: sets default speed and tension values, the given value `f`, clears
+// the state and adds the path to the end of the global path list.
 void func_002cb538(W1779Node* p, f32 f) asm("func_002cb538");
 void func_002cb538(W1779Node* p, f32 f) {
     p->m0 = 0; p->m4 = 0; p->m8 = 0; p->mc = 0; p->m10 = 0;
@@ -71,6 +73,8 @@ void func_002cb538(W1779Node* p, f32 f) {
 // ---- 002cb5d8 from src/anon/batch_w1779_nsa.cpp
 namespace n002cb5d8 {
 extern W1779List ti_path_list asm("ti_path_list");
+// Path constructor: sets default speed and tension values, the given value `f`, clears
+// the state and adds the path to the end of the global path list.
 void Ti__Path__ctor(W1779Node* p, f32 f) asm("Ti__Path__ctor");
 void Ti__Path__ctor(W1779Node* p, f32 f) {
     p->m0 = 0; p->m4 = 0; p->m8 = 0; p->mc = 0; p->m10 = 0;
@@ -1388,6 +1392,8 @@ Vec2cd hermite_interp(void*, Vec2cd* p, Vec2cd* q, f32 t)
 
 // ---- 002cd878 from src/anon/auto80_199_queue.cpp
 namespace n002cd878 {
+// Interpolates between path points `a2` and the next one at parameter `a3` with a
+// Hermite curve, writing the result to `a0`.
 u32 ti_path_curve_lerp(u32 a0, u32 a1, s32 a2, f32 a3) asm("ti_path_curve_lerp");
 u32 ti_path_curve_lerp(u32 a0, u32 a1, s32 a2, f32 a3) {
     u32 s3 = a0;
@@ -1454,6 +1460,8 @@ QV257 hermite_derivative(void* self, f32 t, const QV257* p, const QV257* q) {
 
 // ---- 002cda68 from src/anon/auto80_199_queue.cpp
 namespace n002cda68 {
+// Gives the tangent of the path curve between point `a2` and the next one at parameter
+// `a3`, writing the result to `a0`.
 u32 Ti__Path__calc_curve_pos_2(u32 a0, u32 a1, s32 a2, f32 a3) asm("_Z26Ti__Path__calc_curve_pos_2jjif");
 u32 Ti__Path__calc_curve_pos_2(u32 a0, u32 a1, s32 a2, f32 a3) {
     u32 s3 = a0;
@@ -1505,6 +1513,8 @@ struct QWord {
 } __attribute__((aligned(16)));
 QWord hermite_interp(void* p, const QWord* lo, const QWord* hi, f32 t) asm("hermite_interp");
 void ti_path_point_segment_dist(void* p, f32* d, void* q, QWord* a, QWord* b) asm("ti_path_point_segment_dist");
+// Bisects a path curve segment (33 steps) to find the point closest to `q`; writes the
+// curve parameter to `out` and returns the distance.
 f32 ti_path_bisect_nearest_t(void* p, f32* out, void* q, const QWord* lo, const QWord* hi, f32 t0, f32 t1) asm("ti_path_bisect_nearest_t");
 f32 ti_path_bisect_nearest_t(void* p, f32* out, void* q, const QWord* lo, const QWord* hi, f32 t0, f32 t1) {
     QWord a = *lo;
@@ -1776,6 +1786,9 @@ struct Seg258 { V4w258 a, b; };
 struct Rail258 { u8 p0[8]; s32 n; u8 p1[12]; f32 f18; u8 p2[12]; f32 f28; u8 p3[4]; V4w258 a0, b0, a1, b1; };
 f32 Ti__Path__search_near_point(Rail258*, s32*, f32*, u32) asm("Ti__Path__search_near_point");
 Seg258* Ti__Path__calc_curve_pos(Rail258*, s32) asm("Ti__Path__calc_curve_pos");
+// Finds the path point nearest the object, caches the curve points of that segment and
+// the next one, stores the position along the path and the segment length. Returns the
+// distance found by the search.
 f32 Ti__Path__calc_current_condition(Rail258* p, u32 a1) asm("_Z32Ti__Path__calc_current_conditionjjjj");
 f32 Ti__Path__calc_current_condition(Rail258* p, u32 a1) {
     s32 i;
@@ -1823,6 +1836,8 @@ f32 Ti__Path__search_near_point_from_pre_point(W1952Path*, s32*, f32*, W1952Vec*
 f32 Ti__Path__search_near_point(W1952Path*, s32*, f32*, W1952Vec*) asm("Ti__Path__search_near_point");
 W1952Seg* Ti__Path__calc_curve_pos(W1952Path*, s32) asm("Ti__Path__calc_curve_pos");
 W1952Vec hermite_interp(W1952Path*, W1952Seg*, W1952Seg*, f32) asm("hermite_interp");
+// Resets where the object is on the path: searches near the previous point (or the whole
+// path), caches the segment and its length and returns the distance.
 f32 Ti__Path__reset_current(W1952Path* p, W1952Vec* out, f32 lim) asm("Ti__Path__reset_current");
 f32 Ti__Path__reset_current(W1952Path* p, W1952Vec* out, f32 lim) {
     s32 i;

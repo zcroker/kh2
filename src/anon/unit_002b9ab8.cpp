@@ -325,6 +325,8 @@ void func_002baa60(void) asm("func_002baa60");
 void SOUND__destroyIopVoiceBank(s32) asm("SOUND__destroyIopVoiceBank");
 void SOUND__calcSe3D(void) asm("SOUND__calcSe3D");
 extern u8 se_bank_table[] asm("se_bank_table");
+// Sound setup for the Gummi Ship: clears the gummi banks, resets slots, restores state
+// and destroys the field effect and voice banks.
 /*TARGET 002b9fb0*/
 void SOUND__gumiInit(void) asm("SOUND__gumiInit");
 void SOUND__gumiInit(void) {
@@ -789,6 +791,8 @@ u32 func_002ba830(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002ba848 (was src/anon/auto80_199_queue.cpp)
 namespace n002ba848 {
+// Fades out both BGM tracks and all sound effects over `a0` frames, runs the sound
+// cleanup and stops the streamed PCM sound.
 /*TARGET 002ba848*/
 u32 func_002ba848(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002ba848jjjjjjjj");
 u32 func_002ba848(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

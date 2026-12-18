@@ -299,6 +299,8 @@ f32 dk__ObjCamera__getTargetYaw(ObjCamData*) asm("dk__ObjCamera__getTargetYaw");
 f32 fabsf(f32) asm("fabsf");
 f32 YS__MATH__TurnRadian(f32, f32, f32) asm("YS__MATH__TurnRadian");
 void dk__ObjCamera__stepRadiusHalfToDefault(ObjCamData*, f32) asm("dk__ObjCamera__stepRadiusHalfToDefault");
+// Auto camera: when the target moves and the stick is not used, turns the camera yaw
+// toward the target's facing at a speed based on the movement.
 void dk__ObjCamera__auto_camera(ObjCamData* o, ObjCamInput* b, f32 k) asm("dk__ObjCamera__auto_camera");
 void dk__ObjCamera__auto_camera(ObjCamData* o, ObjCamInput* b, f32 k) {
     f32 h, r, sc, v, a, c;
@@ -809,6 +811,8 @@ static inline f32 Get(s32 i)
 {
     return D_004573f8[i];
 }
+// Loads camera preset `b`: field of view, default and lock-on radius, min and max radius
+// and one more value from the preset table, then resets angle and roll.
 void dk__ObjCamera__loadPreset(u32 a, u32 b, u32 c, u32 d)
 {
     ObjCamData* p = (ObjCamData*)a;

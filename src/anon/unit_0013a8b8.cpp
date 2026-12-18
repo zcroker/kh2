@@ -1363,6 +1363,8 @@ extern u8 dk_command_draw_instance asm("dk_command_draw_instance");
 extern "C" u32 dk_command_draw_top_menu_is_14(...);
 extern "C" u32 YS__COMMAND_MENU__is_shortcut_menu(...);
 extern "C" u32 func_0013a810(...);
+// Returns whether the command menu is in a shortcut menu (not top menu 14), so a skip
+// command can be added.
 u32 COMMAND_DRAW::isInsertSkipCommand() {
     u32 result;
     u32 cmdDrawPlayerCmd = (u32)((DkCommandDraw*)this)->player_cmd;
@@ -1705,6 +1707,8 @@ void func_00138c40(u8*, u32, u32) asm("func_00138c40");
 f32 mul_float684_692(u8*) asm("mul_float684_692");
 void func_00138d48(u8*, f32, f32, f32, f32) asm("func_00138d48");
 void dk__COMMAND_DRAW__hideBGIfFlag8(u8*) asm("dk__COMMAND_DRAW__hideBGIfFlag8");
+// Creates the command menu background sprite for the current menu size and sets its
+// position and fade.
 void dk__COMMAND_DRAW__createBGSprite(u8* o) asm("dk__COMMAND_DRAW__createBGSprite");
 void dk__COMMAND_DRAW__createBGSprite(u8* o) {
     s32 a = get_global_358050();                      
@@ -1784,6 +1788,8 @@ void dk__Obj2D__localShowGroup(s32) asm("dk__Obj2D__localShowGroup");
 void command_draw_global_set_f2b0(f32) asm("command_draw_global_set_f2b0");
 f32 mul_float684_692(u8*) asm("mul_float684_692");
 void func_00138d48(u8*, f32, f32, f32, f32) asm("func_00138d48");
+// Draws the command menu background: while skipping it hides the menu group, otherwise
+// shows it and sets its colour and fade.
 void dk__COMMAND_DRAW__drawBG(u8* p) asm("dk__COMMAND_DRAW__drawBG");
 void dk__COMMAND_DRAW__drawBG(u8* p)
 {
@@ -2220,6 +2226,7 @@ void dk__GAUGE__clearObj(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0013dc78 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013dc78 {
+// Sets bit `bit` of flag group `group` in the gauge flag words.
 void dk__GAUGE__setFlag(u32 a0, u32 a1, u32 a2) asm("dk__GAUGE__setFlag");
 void dk__GAUGE__setFlag(u32 addr, u32 group, u32 bit) {
     group = (u32)(group << 2);
@@ -2240,6 +2247,7 @@ void dk__GAUGE__setFlag(u32 addr, u32 group, u32 bit) {
 // 0013dcb0 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0013dcb0 {
 void dk__GAUGE__resetFlag(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__GAUGE__resetFlag");
+// Clears bit `bit` of flag group `group` in the gauge flag words.
 void dk__GAUGE__resetFlag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__GAUGE__resetFlag");
 void dk__GAUGE__resetFlag(u32 addr, u32 group, u32 bit, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     group <<= 2;
@@ -2260,6 +2268,7 @@ void dk__GAUGE__resetFlag(u32 addr, u32 group, u32 bit, u32 a3, u32 a4, u32 a5, 
 
 // 0013dce8 (from src/anon/tiny_leaf_more.cpp)
 namespace n0013dce8 {
+// Returns 1 if bit `a2` of flag group `a1` is set in the gauge flag words, otherwise 0.
 u32 dk__GAUGE__checkFlag(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE__checkFlag");
 u32 dk__GAUGE__checkFlag(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;

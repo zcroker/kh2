@@ -118,6 +118,8 @@ struct W3_w2440 { u32 a; u32 b; f32 c; };
 extern W3_w2440 D_01d49580 asm("D_01d49580");
 extern W3_w2440 D_01d49658[30] asm("D_01d49658");
 extern Arr_w2440 D_01d49590 asm("D_01d49590");
+// Static init/destroy for the hit message system: sets the defaults and clears the 30
+// slots; destroys the array on exit.
 void wt_001c5060(u32 a, u32 b, u32, u32) asm("_Z35unit_001c4dc8__static_init_destructjjjj");
 void wt_001c5060(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

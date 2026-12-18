@@ -981,6 +981,8 @@ extern u8 D_0035e280[] asm("D_0035e280");
 void func_0031a838(void*) asm("func_0031a838");
 void dk__Ft4__Ft4_2(void*) asm("dk__Ft4__Ft4_2");
 void rect_ctor_base(void*) asm("rect_ctor_base");
+// Musical combo display constructor: sets up the base sprite, the gauge, two rectangle
+// sprites and their other parts with the right vtables.
 /*TARGET 00322418*/
 void sa__MUSICAL_COMBO__MUSICAL_COMBO(u8* t) asm("sa__MUSICAL_COMBO__MUSICAL_COMBO");
 void sa__MUSICAL_COMBO__MUSICAL_COMBO(u8* t) {
@@ -1288,6 +1290,7 @@ void func_00322998(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 003229a0 (was src/anon/auto80_199_queue.cpp)
 namespace n003229a0 {
+// Countdown display destructor: destroys its image and sprite parts.
 /*TARGET 003229a0*/
 void sa__COUNTDOWN__dtor(u32 self) asm("_Z19sa__COUNTDOWN__dtorj");
 void sa__COUNTDOWN__dtor(u32 self) {

@@ -108,6 +108,8 @@ s32 entry16_get_bit1(s32) asm("entry16_get_bit1");
 s32 func_00253918(void) asm("func_00253918");
 s32 Tz__CMData__BackRead(s32, s32) asm("Tz__CMData__BackRead");
 void func_00102448(u32, s32) asm("func_00102448");
+// Makes sure menu data block 1 is loaded: starts the background read if needed and waits
+// until it is done. Returns 1.
 /*TARGET 002b6298*/
 s32 func_002b6298(u32 a) asm("func_002b6298");
 s32 func_002b6298(u32 a) {

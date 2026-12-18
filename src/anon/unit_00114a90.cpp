@@ -632,6 +632,8 @@ u32 kn__Sparrow__scriptAction_c(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 // 00115128 (was src/anon/auto80_199_queue.cpp)
 namespace n00115128 {
+// Event hook for a guest ally: for message types 0x2dc-0x2dd it starts action D_0036a698
+// if that action is allowed.
 /*TARGET 00115128*/
 void func_00115128(u32 param_1, u32 param_2) asm("_Z13func_00115128jj");
 void func_00115128(u32 param_1, u32 param_2) {

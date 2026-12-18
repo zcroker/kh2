@@ -128,6 +128,8 @@ u32 isAlertEnd(u8* p) {
     return result;
 }
 
+// Updates a party gauge's HP state (2 dead, 1 low, 0 normal), keeping the previous
+// state.
 void func_001581f8(u32 gaugePartyLayout) asm("_ZN2dk11GAUGE_PARTY12calcHPStatusEv");
 void func_001581f8(u32 gaugePartyLayout) {
     DkGaugePartyLayout* s0 = (DkGaugePartyLayout*)gaugePartyLayout;

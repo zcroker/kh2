@@ -429,6 +429,7 @@ void func_00195360(Pair_195360* out) {
 
 // ---- 00195430 from src/anon/tiny_auto80_queue.cpp
 namespace n00195430 {
+// Inits an id set: clears its count and the 256 slots.
 void _Z13idset256_initjjjj(u32 a0) asm("_Z13idset256_initj");
 void _Z13idset256_initjjjj(u32 a0) {
     u32 t7 = (u32)-1;

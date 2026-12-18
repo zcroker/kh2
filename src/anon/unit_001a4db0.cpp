@@ -123,6 +123,9 @@ static inline f32 vlen_w96(const Vq_w96& a) {
 u8* func_00177860(void) asm("_ZN2YS5PARTY11get_abilityEv");
 struct AbilityV { u8 pad_0[0x34]; f32 f_34; };
 f32 fabsf(f32) asm("fabsf");
+// Returns 1 if party member `o` is close enough to pick up a prize at `p`: within radius
+// `r` (default 120, plus ability and stat bonuses) and height `h` (default 30). Always 1
+// when the pickup-all flag is set, 0 when locked.
 s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) asm("YS__PRIZE__CanGet");
 s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) {
     Vq_w96 d;
@@ -202,6 +205,8 @@ void YS__PLAYER__add_drive(void*, f32) asm("YS__PLAYER__add_drive");
 void func_001d6110(u8, void*) asm("_ZN2YS10FORM_LEVEL11CheckMasterEiPNS_6PLAYERE");
 void dk__INFORMATION__openGetMunny(u8) asm("dk__INFORMATION__openGetMunny");
 void func_00242500(u8) asm("_ZN2Tz5Munny3AddEj");
+// Gives a picked up prize: heals HP, gives MP, Drive or munny and other effects from the
+// prize table entry.
 void YS__PRIZE__get_common(void* a0, void** o, u8* c) asm("YS__PRIZE__get_common");
 void YS__PRIZE__get_common(void* a0, void** o, u8* c) {
     struct E1a5* e = &D_0036d578[c[20]];

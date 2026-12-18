@@ -419,6 +419,7 @@ namespace v14 {
 typedef void (*Fn_00322908)(u32, u32);
 extern u32 D_004f6290 asm("D_004f6290");
 
+// Adds script VM `a0` to the end of the global VM list.
 void YS__VM__list_append(u32 a0) {  // list_append
     YsVmList* list = (YsVmList*)&D_004f6290;
     u32 tail = list->tail;
@@ -528,6 +529,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 func_0016cf00(...) asm("func_0016cf00");
 
+// Creates a new script VM child and adds it to the end of the parent's child list.
 void obj_list_insert(u32 a0) {  // obj_list_insert
     YsVm* s0 = (YsVm*)a0;
     u32 v0 = func_0016cf00(a0);
@@ -711,6 +713,7 @@ extern W1531_TL D_004f6290 asm("D_004f6290");
 void YS__VM__dtor(W1531_TT*) asm("YS__VM__dtor");
 void func_0016c7d8(W1531_TT*) asm("func_0016c7d8");
 
+// Deletes every script VM in the global VM list and empties the list.
 void YS__VM__list_delete_all(void) asm("_Z23YS__VM__list_delete_allv");
 void YS__VM__list_delete_all(void) {
     W1531_TT* nx;

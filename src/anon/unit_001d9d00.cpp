@@ -77,6 +77,8 @@ s32 YS__JIGSAW__is_get(BitKey* k) {
 namespace n001d9d88 {
 u32 func_00181500(...) asm("func_00181500");
 struct Arg { u8 pad_0x0[8]; u16 field_8; };
+// Returns 1 if the object at offset 8 is unset or its check passes (func_00181500),
+// otherwise 0.
 /*TARGET 001d9d88*/
 u32 func_001d9d88(u8* a0) asm("_Z13func_001d9d88Ph");
 u32 func_001d9d88(u8* a0) {

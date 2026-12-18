@@ -56,6 +56,8 @@ struct V {
 V* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void Ti__MGOarashi__clamp_to_view_default(u8*, V*) asm("Ti__MGOarashi__clamp_to_view_default");
 void Ti__MGOarashi__clamp_to_view(u8*, V*, V*, V*) asm("Ti__MGOarashi__clamp_to_view");
+// Oarashi minigame: clamps an object's position plus offset to the visible area (player
+// objects to the default view, others to a 50x30 margin).
 void func_002d2330(u8* self, u8* o, const V& off, V& out) asm("func_002d2330");
 void func_002d2330(u8* self, u8* o, const V& off, V& out)
 {

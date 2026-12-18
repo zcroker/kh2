@@ -265,6 +265,8 @@ void dk__Sprite3D__setPos(u8*, V4*) asm("dk__Sprite3D__setPos");
 void dk__INFORMATION__openNextExp(u32) asm("dk__INFORMATION__openNextExp");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_exp_vtable[] asm("dk_exp_vtable");
+// Shows an experience number at a 3D position: allocates the experience sprite with its
+// digits and places it in 3D space.
 void dk__Exp__print(V4* pos, u32 a, u32 b) asm("dk__Exp__print");
 void dk__Exp__print(V4* pos, u32 a, u32 b) {
     u8* o = func_001063c0(2880, func_001050c8());

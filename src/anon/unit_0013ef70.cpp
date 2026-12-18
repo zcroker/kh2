@@ -550,6 +550,8 @@ static inline f32 Normalize13f6(V13f6& v)
         : "=f"(len) : "r"(&v) : "$8", "memory");
     return len;
 }
+// Spring-damper step: pulls `pos` toward the rest distance from `anchor` with spring `k`
+// and damping `c` over `dt`. Returns the new position.
 V13f6 vec_spring_damper_step(V13f6* pos, V13f6* anchor, V13f6* vel, f32 dt, f32 k, f32 c, f32 rest) asm("vec_spring_damper_step");
 V13f6 vec_spring_damper_step(V13f6* pos, V13f6* anchor, V13f6* vel, f32 dt, f32 k, f32 c, f32 rest)
 {

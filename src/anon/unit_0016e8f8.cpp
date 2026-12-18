@@ -214,6 +214,8 @@ u32 func_0016ef28(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016ef58 (from src/anon/auto80_199_queue.cpp)
 namespace n0016ef58 {
+// Reads the files of an object entry and, unless it is an actor, also queues its weapon
+// motion set file.
 void func_0016ef58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("func_0016ef58");
 void func_0016ef58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s0 = a2;
@@ -427,6 +429,8 @@ s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriorit
 s32 func_00170978(char*) asm("func_00170978");
 char* strrchr(char*, s32) asm("strrchr");
 void strcpy(char*, const char*) asm("strcpy");
+// Builds the file path of an object's motion set, using the memo version for some
+// entries.
 char* YS__OBJENTRY__make_mset_path(YsObjEntry* r, u32 key, char* buf) asm("YS__OBJENTRY__make_mset_path");
 char* YS__OBJENTRY__make_mset_path(YsObjEntry* r, u32 key, char* buf) {
     if (!buf) buf = D_004f6400;
@@ -450,6 +454,8 @@ extern u8 saveram_battle[] asm("saveram_battle");
 u16* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 u16* YS__SAVERAM_BATTLE__get_partram(void*, u16) asm("YS__SAVERAM_BATTLE__get_partram");
 static inline __attribute__((always_inline)) u16 getK_0016f610(YsObjEntry* o) { return o->part_num; }
+// Returns saved value `a1` of an object entry's party member (from form data for Sora's
+// form slot 1), or 0.
 u16 ys_obj_get_party_ram_value(YsObjEntry* o, s32 a1) asm("ys_obj_get_party_ram_value");
 u16 ys_obj_get_party_ram_value(YsObjEntry* o, s32 a1) {
     u16 r;
@@ -923,6 +929,7 @@ namespace n001700e8 {
 void YS__CACHE_BUFF__heap_free(void*) asm("YS__CACHE_BUFF__heap_free");
 struct List { YsCacheHeader* head; YsCacheHeader* tail; };
 extern List ys_cache_buff_list asm("ys_cache_buff_list");
+// Removes a header from the cache buffer list and frees its memory.
 void YS__CACHE_BUFF__remove_header(YsCacheHeader* n) asm("YS__CACHE_BUFF__remove_header");
 void YS__CACHE_BUFF__remove_header(YsCacheHeader* n) {
     YsCacheHeader* prev;
@@ -1417,6 +1424,9 @@ extern u32 D_0034dc9c asm("D_0034dc9c");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 void YS__CACHE_BUFF__remove_header(YsCacheHeader*, u32) asm("YS__CACHE_BUFF__remove_header");
 static inline bool func_00170b30_locked(YsCacheHeader* b) { return b->priority >= 10000; }
+// Takes a fixed-size block from the top of the cache buffer (rounded up to 128 bytes),
+// records its size on the fixed stack and drops or removes cached files that now overlap
+// it. Returns the new top.
 u32 YS__CACHE_BUFF__FixAlloc(u32 size) asm("YS__CACHE_BUFF__FixAlloc");
 u32 YS__CACHE_BUFF__FixAlloc(u32 size) {                   
     YsCacheHeader* b;

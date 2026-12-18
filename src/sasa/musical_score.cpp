@@ -156,6 +156,8 @@ void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
     m->cur = success_count;
 }
 
+// Allocates the first Atlantica score display from the 2D heap, builds its five sprites
+// and inits it.
 void musical_score1_new() {
     u8* h = *(u8**)((u8*)dk_obj2d_heap + 20);
     u8* o = (**(AllocFn**)h)(h, 2476, 0);
@@ -235,6 +237,8 @@ namespace dk { struct Sprite; }
 namespace sa {
 struct MUSICAL_SCORE { void setBaseParent(dk::Sprite*, int); };
 
+// Sets the parent sprite of the Atlantica score display (unlinking it if the parent is
+// gone) and its base value.
 void MUSICAL_SCORE::setBaseParent(dk::Sprite* parent, int base) {
     Ow94* self = (Ow94*)this;
     Nd94* s = &self->root;

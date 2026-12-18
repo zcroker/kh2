@@ -435,6 +435,8 @@ static inline f32 VLength(const Vq& v) {
 }
 struct Trk { u32 _0; u32 flags; u8 _8[216]; Vq cur; Vq prev; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Sets the position of a tracking magic shot: keeps the previous position and sets flag
+// 4 if it moved more than twice the frame time; the first call sets both positions.
 void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) asm("YS__ATTACK_MAGIC__set_pos");
 void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) {
     u32 f = t->flags & 1;
@@ -572,6 +574,8 @@ V58e YS__OBJ__get_target_pos(s32) asm("_Z23YS__OBJ__get_target_posjjjj");
 V58e YS__OBJ__get_dir(S58e*) asm("YS__OBJ__get_dir");
 s32 func_00190140(void*) asm("_ZNK2YS6TARGET8is_existEv");
 V58e YS__TARGET__get_pos(void*) asm("YS__TARGET__get_pos");
+// Gets the direction a reflected magic shot flies: toward its target if it still exists,
+// otherwise the owner's facing blended with the direction to the owner's lock-on target.
 V58e* YS__ATTACK_MAGIC__get_reflect_vector(V58e* r, O58e* o) asm("YS__ATTACK_MAGIC__get_reflect_vector");
 V58e* YS__ATTACK_MAGIC__get_reflect_vector(V58e* r, O58e* o) {
     V58e d;

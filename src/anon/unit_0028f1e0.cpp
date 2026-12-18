@@ -103,6 +103,8 @@ inline Rec0028f280::Rec0028f280() {
         ((DkSpriteMessage*)a)->text = 0;
         func_0028d140(b);
 }
+// Selection history init: stores the image, sequence and layout ids, allocates 4 entries
+// and copies the layout and sequence numbers.
 void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e) asm("Tz__SelHist__Init");
 void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e)
 {
@@ -136,6 +138,7 @@ struct M1b4_28f3e8 { u8 d[884 - 436]; ~M1b4_28f3e8() { Tz__LightCur__dtor(this);
 struct C0_28f3e8 : B0_28f3e8 { M1b4_28f3e8 m2; ~C0_28f3e8() {} };
 extern "C" C0_28f3e8* sel_hist_entries;
 extern C0_28f3e8* D_0035f480_b asm("sel_hist_entries");
+// Shuts down the selection history: clears its ids and destroys the entry array.
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
 void Tz__SelHist__Exit(void) {
     sel_hist_image = -1;
@@ -415,6 +418,9 @@ extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 void func_00239700(u8*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(u8*) asm("Tz__MultiSeq__MultiSeq");
 void set_short_pair(u32, u32) asm("set_short_pair");
+// Builds the munny counter parts: allocates a sprite and a multi-sequence from the 2D
+// object heap, stores the three sprite ids and the position, then sets the position
+// pair.
 void munnydraw_construct_parts(u8** o, u32 a, u32 b, u16* c) asm("munnydraw_construct_parts");
 void munnydraw_construct_parts(u8** o, u32 a, u32 b, u16* c) {
     VObjP81* al = (VObjP81*)((TzHeapHolder*)dk_obj2d_heap)->heap;
@@ -445,6 +451,8 @@ void func_00239700(u8*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(void*) asm("Tz__MultiSeq__MultiSeq");
 void set_short_pair(u32, u32) asm("set_short_pair");
 static inline void* Alloc82(u32 n) { Alloc0014* h = dk_obj2d_heap->heap; return h->vt->alloc(h, n, 0); }
+// Munny counter constructor: allocates the sprite and the multi-sequence from the 2D
+// heap, stores the three sprite ids and the position, then sets the position pair.
 void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3) asm("Tz__MunnyDraw__MunnyDraw");
 void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
 {
@@ -693,6 +701,8 @@ void func_00239700(u8*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(u8*) asm("Tz__MultiSeq__MultiSeq");
 void timedraw_set_values(u32, u32, u32) asm("timedraw_set_values");
 typedef u8* (*AllocFn91)(u8*, u32, u32);
+// Time display constructor: allocates the sprite and the multi-sequence from the 2D
+// heap, stores the three sprite ids and the position, and sets the shown time values.
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) asm("Tz__TimeDraw__TimeDraw");
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
     TzDrawParts* d = (TzDrawParts*)self;

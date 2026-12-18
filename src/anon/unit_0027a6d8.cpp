@@ -156,6 +156,8 @@ bool cmability_any_open(u8 a) {
 
 // 0027a990 (was src/anon/auto80_199_queue.cpp)
 namespace n0027a990 {
+// Returns 1 if the ability menu list sprite is playing the animation for the current
+// ability type (231 in mode 16), otherwise 0.
 /*TARGET 0027a990*/
 u32 cmability_sel_anim_matches() asm("_Z26cmability_sel_anim_matchesv");
 u32 cmability_sel_anim_matches() {
@@ -397,6 +399,8 @@ namespace n0027aed8 {
 // 0x0026e5b8: definition moved into src/anon/unit_0026c450.cpp
 
 s32 cmability_count_type_bits(void) asm("cmability_count_type_bits");
+// Splits ability list index `a` into a type (1 for the first group, 0 otherwise) and an
+// index within that group.
 /*TARGET 0027aed8*/
 void cmability_split_type_index(s32 a, s32* o1, s32* o2) asm("cmability_split_type_index");
 void cmability_split_type_index(s32 a, s32* o1, s32* o2) {

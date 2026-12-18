@@ -318,6 +318,7 @@ void worldmap__Libretto__playVoice(u8* p, u32 x) {
 
 // ---- 002be5b8 from src/worldmap/libretto.cpp
 namespace worldmap {
+// Returns 1 if the current libretto has any of its 4 objects, otherwise 0.
 u32 Libretto::isExistObj() {
     s32 i = 0;
     u32* p = (u32*)(worldmap_libretto_current + 44);

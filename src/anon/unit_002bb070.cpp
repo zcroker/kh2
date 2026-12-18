@@ -72,6 +72,8 @@ struct Nd28 { u8 pad[20]; s32 id; u8 pad2[4]; Nd28* next; u8 pad3[4]; s32 f36; u
 struct L28 { Nd28* head; Nd28* tail; };
 extern L28 sound_node_list asm("sound_node_list");
 extern s32 D_003616e8 asm("D_003616e8");
+// Gives a sound node a new id and default volume/pan values and adds it to the end of
+// the sound node list.
 void next_global_id(Nd28* n, s32 a1, s32 a2) asm("next_global_id");
 void next_global_id(Nd28* n, s32 a1, s32 a2) {
     s32 id = D_003616e8;
@@ -93,6 +95,8 @@ void next_global_id(Nd28* n, s32 a1, s32 a2) {
 namespace n002bb180 {
 u32 se_bank_lookup_loaded_default(...) asm("se_bank_lookup_loaded_default");
 void se_number_split(s32 a0, s32* a1, s32* a2) asm("se_number_split");
+// Sets up a 3D sound node's sound: splits the sound number into bank and number and
+// looks up the loaded bank.
 void obj_init_with_temp_blocks(u32 se3dNode, u32 a1) asm("obj_init_with_temp_blocks");
 void obj_init_with_temp_blocks(u32 se3dNode, u32 a1) {
     ((Se3dNode*)se3dNode)->field_2a = 0;
@@ -112,6 +116,8 @@ void obj_init_with_temp_blocks(u32 se3dNode, u32 a1) {
 
 // 002bb1c8 (from src/anon/auto80_199_queue.cpp)
 namespace n002bb1c8 {
+// Sets up a 3D sound node: gives it a new id, sets its position and sound data, then
+// checks its handle. Returns the check result.
 u32 se3d_node_init_pos_se(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("se3d_node_init_pos_se");
 u32 se3d_node_init_pos_se(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a3;
@@ -159,6 +165,8 @@ u32 se3d_node_init_event_se(u32 a0, u32 a1) {
 
 // 002bb2b8 (from src/anon/auto80_199_queue.cpp)
 namespace n002bb2b8 {
+// Sets up a 3D sound node for a looping background sound of bank `bank`: new id, sound
+// data, then checks its handle.
 u32 se3d_node_init_bg_loop_se(u32 se3dNodeArg, u32 a1, u32 bankArg, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("se3d_node_init_bg_loop_se");
 u32 se3d_node_init_bg_loop_se(u32 se3dNodeArg, u32 a1, u32 bankArg, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a4;

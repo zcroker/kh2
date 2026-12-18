@@ -797,6 +797,8 @@ u32 YS__OBJPART__GetChangeinCommand(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b7818 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b7818 {
+// Maps party member id `a0` to the id used for its saved data: 14 becomes 1, 15 becomes
+// 6, others stay; 0 for bad ids.
 /*TARGET 001b7818*/
 s32 func_001b7818(s32 a0) asm("_Z13func_001b7818i");
 s32 func_001b7818(s32 a0) {

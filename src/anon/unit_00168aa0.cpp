@@ -423,6 +423,9 @@ void YS__PRIZEBOX__Read(void) asm("YS__PRIZEBOX__Read");
 void YS__UNIT__ReadRequest(void) asm("YS__UNIT__ReadRequest");
 void func_001c8838(s32) asm("func_001c8838");
 void YS__MISSION__ReadRequest(void) asm("YS__MISSION__ReadRequest");
+// Queues the files needed by the current area: libretto, effects, prizes and, unless the
+// area is a special mode (flags 0x200/0x400), prize boxes, units, missions and other
+// data.
 /*TARGET 00169178*/
 void YS__AreaReadRequest(void) asm("YS__AreaReadRequest");
 void YS__AreaReadRequest(void) {
@@ -551,6 +554,8 @@ u32 func_001a3b08() asm("_Z13func_001a3b08v");
 u32 YS__LIMIT__DestroyGlobal() asm("_Z24YS__LIMIT__DestroyGlobalv");
 u32 ATTRACT_delete_all() asm("_Z18ATTRACT_delete_allv");
 u32 YS__TEAMWORK__FreeAll() asm("_Z21YS__TEAMWORK__FreeAllv");
+// Frees the per-area game systems: limits, attacks, script VMs, units, attract objects
+// and teamwork data.
 /*TARGET 00169350*/
 u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00169350jjjj");
 u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) {

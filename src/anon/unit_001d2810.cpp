@@ -225,6 +225,8 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 func_00184a90(u8*) asm("func_00184a90");
 Vq* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 struct VqI { FI x, y, z, w; } __attribute__((aligned(16)));
+// Movement of the "dead Sora" action: keeps only the vertical speed, slowing it near the
+// ground and speeding up (to 6) higher up.
 Vq YS__ACTION_DEADSORA__calc_movement(u32, u8* o) asm("YS__ACTION_DEADSORA__calc_movement");
 Vq YS__ACTION_DEADSORA__calc_movement(u32, u8* o) {
     VqI v;

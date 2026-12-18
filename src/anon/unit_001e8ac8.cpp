@@ -724,6 +724,8 @@ extern Oe9* ppp_part_mng asm("ppp_part_mng");
 extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 Re9* pppCreatePObject(Oe9*, void*) asm("pppCreatePObject");
 void sceVu0ApplyMatrix(V4e9*, void*, V4e9*) asm("sceVu0ApplyMatrix");
+// Effect program "apea": creates a new particle part from the given part index and
+// places it at the point `a2` turned by the current part's matrix.
 /*TARGET 001e9d48*/
 void apea(s32 a0, Ae9* a1, s16* a2) asm("apea");
 void apea(s32 a0, Ae9* a1, s16* a2) {
@@ -1107,6 +1109,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
+// Effect program: builds the part matrix from an X-Y-Z rotation, scales its axes and
+// sets its translation.
 /*TARGET 001ea970*/
 void pppMatrixXYZ(u8* base, u32 unused, PppCmd* desc) asm("pppMatrixXYZ");
 void pppMatrixXYZ(u8* base, u32 unused, PppCmd* desc)
@@ -1192,6 +1196,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
+// Effect program: builds the part matrix from a Y-X-Z rotation, scales its axes and sets
+// its translation.
 /*TARGET 001eac28*/
 void pppMatrixYXZ(u8* base, u32 unused, PppCmd* desc) asm("pppMatrixYXZ");
 void pppMatrixYXZ(u8* base, u32 unused, PppCmd* desc)
@@ -1257,6 +1263,8 @@ static inline void ScaleRow(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
+// Effect program: builds the part matrix from a Z-Y-X rotation, scales its axes and sets
+// its translation.
 /*TARGET 001eadf8*/
 void pppMatrixZYX(u8* base, u32 unused, PppCmd* desc) asm("pppMatrixZYX");
 void pppMatrixZYX(u8* base, u32 unused, PppCmd* desc)
@@ -1323,6 +1331,7 @@ extern G1eaf50 D_01d9e6e8_1eaf50 asm("ppp_cur_pobj");
 struct O1eaf50 { u32 a; u32 b; };
 struct H1eaf50 { u8 pad[0xc]; O1eaf50* ofs; };
 void sceVu0UnitMatrix(f32 (*)[4]) asm("sceVu0UnitMatrix");
+// Effect program: sets the part matrix to a plain scale and translation.
 /*TARGET 001eaf50*/
 void pppMatrixScl(u8* base, u32, H1eaf50* h) asm("pppMatrixScl");
 void pppMatrixScl(u8* base, u32, H1eaf50* h)
@@ -1895,6 +1904,8 @@ extern "C" V3 ke_lns_default_head;
 struct V { f32 x, y, z; V3* src; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; s32 k; s32 off; };
+// Effect program: on the start frame links the part to a source position (another part
+// or the default) and copies it.
 void func_001ebc30(PObj* o, M* m, PDesc* d) asm("func_001ebc30");
 void func_001ebc30(PObj* o, M* m, PDesc* d)
 {

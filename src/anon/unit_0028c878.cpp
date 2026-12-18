@@ -863,6 +863,7 @@ u32 field396;
 u32 field400;
 
 };
+// Sets the image of a menu sprite and refreshes it.
 void func_0028dd28(Obj_0028dd28* self, u32 value) asm("_ZN2Tz8MenuUtil16SetSprtParentSeqEPN2dk6SpriteEPN2YI8SEQUENCEE");
 void func_0028dd28(Obj_0028dd28* self, u32 value) {
     self->field400 = value;
@@ -917,6 +918,8 @@ extern char D_00374470[] asm("D_00374470");
 u32 YS__MESSAGE__Sprintf(char*, const char*) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
 void memcpy(u8*, char*, s32) asm("memcpy");
+// Builds the question mark placeholder string ("???") into `buf`, repeated to the length
+// of message `id` in Japanese builds or 5 times otherwise. Returns `buf`.
 u8* Tz__MenuUtil__MakeQuestionStr(u32 id, u8* buf) asm("Tz__MenuUtil__MakeQuestionStr");
 u8* Tz__MenuUtil__MakeQuestionStr(u32 id, u8* buf)
 {

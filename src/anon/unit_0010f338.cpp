@@ -269,6 +269,8 @@ u8* func_001058e8(void) asm("func_001058e8");
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 struct Entry { u16 id : 15; u16 on : 1; };
 u32 kn__Friend__equipedAbility(u32, u32, s32, u32) asm("_Z26kn__Friend__equipedAbilityjjjj");
+// Returns 1 if ability `id` (or the ally's default when negative) is owned and turned on
+// in the party member's saved ability list, otherwise 0.
 /*TARGET 0010f7b0*/
 u32 kn__Friend__equipedAbility(u32 a, u32 b, s32 id, u32 d) asm("_Z26kn__Friend__equipedAbilityjjjj");
 u32 kn__Friend__equipedAbility(u32 a, u32 b, s32 id, u32 d)

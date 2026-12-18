@@ -83,6 +83,8 @@ void func_0014b208(u8*, s32, s32) asm("func_0014b208");
 void func_0013ede0(u8*, s32, s32) asm("func_0013ede0");
 void func_0014b5e0(u8*, u32) asm("func_0014b5e0");
 void func_0014b618(u8*, u32) asm("func_0014b618");
+// Creates a circle mask sprite: a full circle (mode 0) or a smaller offset one with an
+// extra frame.
 void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 mode, u32 a3) asm("dk__CIRCLE_MASK__create");
 void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 mode, u32 a3) {
     func_001391c8(o, a1, a3);
@@ -223,6 +225,8 @@ void dk__LockOn__end(S13e* p) {
 
 // ---- 0013e520 from src/anon/auto80_199_queue.cpp
 namespace n0013e520 {
+// Pauses or resumes the sprite at offset 448: with `a1` 1 it is shown and unpaused,
+// otherwise hidden and paused.
 void func_0013e520(u32 a0, u32 a1) asm("_Z13func_0013e520jj");
 void func_0013e520(u32 a0, u32 a1) {
     u32 s0 = a0 + 448;

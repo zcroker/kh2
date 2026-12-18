@@ -243,6 +243,8 @@ void YS__OBJ__set_movement(O*, QV*, f32) asm("YS__OBJ__set_movement");
 QV kn__MotionPrototype0__calcLimitValue(O*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 void YS__OBJ__turn_to_dir(O*, QV*, f32) asm("YS__OBJ__turn_to_dir");
 QV action_adjust_height_to_floor(O*, QV*, f32, f32) asm("action_adjust_height_to_floor");
+// Movement of the hover limit: moves toward the wanted direction, slowing down near the
+// target value.
 /*TARGET 002ed068*/
 QV Ts__ACTION_LIMIT_HOVER__calc_movement(void* unused, O* o) asm("Ts__ACTION_LIMIT_HOVER__calc_movement");
 QV Ts__ACTION_LIMIT_HOVER__calc_movement(void* unused, O* o) {
@@ -1061,6 +1063,8 @@ void menu__Widget__ctor(O2ed* o) {  // obj_ctor_3637e0
 namespace n002edf68 {
 // C1 twin of the constructor at 0x2edf28 (same body)
 extern u8 menu_widget_vtable asm("menu_widget_vtable");
+// Menu widget constructor: clears the links, sets the vtable and a neutral colour (128
+// in all channels).
 void menu__Widget__Widget_2(O2ed* o) asm("_Z22menu__Widget__Widget_2j");
 void menu__Widget__Widget_2(O2ed* o) {
     o->a = 0;
@@ -1081,6 +1085,7 @@ void menu__Widget__Widget_2(O2ed* o) {
 
 // 002edfa8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002edfa8 {
+// Adds menu widget `a1` to the end of the parent's child list and sets its parent.
 /*TARGET 002edfa8*/
 void func_002edfa8(u32* menuWidget, u32 a1) asm("_Z13func_002edfa8Pjj");
 void func_002edfa8(u32* menuWidget, u32 a1) {

@@ -489,6 +489,8 @@ extern "C" void skateboard_set_speed_motion_254(void* a, u8* b) {
     h_002eb9d8(a, b, 254, 4.0f);
 }
 
+// Skateboard jump start: sets the jump height (385) and skate mode, then picks the high
+// or low jump by the run speed.
 void skate_2ebb08(void* c, u8* o) {
     D_00363560 = 0;
     ((TsSkateObj*)o)->jump_height = 385.0f;

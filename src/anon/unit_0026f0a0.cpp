@@ -1204,6 +1204,8 @@ extern u32 cm_top_party_info asm("cm_top_party_info");
 u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 s32 func_001a3570(s32) asm("func_001a3570");
 u8* func_00281180(u32, s32) asm("func_00281180");
+// For item `id` gives its value and how many of it party member `who` already has
+// equipped in their item slots (0 for both when `id` is 0).
 void func_002712d8(s32 who, s32 id, s32* num, s32* val) asm("func_002712d8");
 void func_002712d8(s32 who, s32 id, s32* num, s32* val) {
     if (id == 0) {

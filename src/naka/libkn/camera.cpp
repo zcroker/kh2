@@ -362,6 +362,8 @@ namespace n00106de8 {
 f32 tanf(f32) asm("tanf");
 f32 atanf(f32) asm("atanf");
 struct Proj106 { u8 pad[64]; f32 dist; f32 fovx; f32 fovy; f32 w; f32 h; };
+// Sets the projection field of view: horizontal (or vertical with `vert`) angle `fov`,
+// computing the view distance and the other angle for the 512x416 screen.
 void kn__Projection__setFOV(Proj106* p, s32 vert, f32 fov) asm("kn__Projection__setFOV");
 void kn__Projection__setFOV(Proj106* p, s32 vert, f32 fov) {
     if (!vert) {
@@ -846,6 +848,8 @@ static inline void AddTo86(V86& a, const V86& b)
                  : : "r"(&a), "r"(&b) : "memory");
 }
 struct Cam86 { u8 pad[80]; V86 eye; V86 at; V86 up; };
+// Pans the camera: moves both the eye and the look-at point sideways by `dx` and up by
+// `dy` in the camera's own axes.
 void kn__Camera__pan(Cam86* c, f32 dx, f32 dy) asm("kn__Camera__pan");
 void kn__Camera__pan(Cam86* c, f32 dx, f32 dy)
 {

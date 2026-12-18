@@ -756,6 +756,8 @@ extern s32 D_01c61b40 asm("D_01c61b40");
 s32 YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void TASK__kill(void*) asm("TASK__kill");
 struct F197a { u16 pad; u16 b0:1; u8 isB0() { return b0; } };
+// Event task: runs the current event each frame; when it ends, deletes it, sends signal
+// 76 if needed and kills the task.
 void YS__EVENT__ExecTask(void* a) asm("YS__EVENT__ExecTask");
 void YS__EVENT__ExecTask(void* a) {
     if (ys_event_current != 0) {

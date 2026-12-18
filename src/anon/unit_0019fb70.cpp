@@ -141,6 +141,8 @@ V4fbe0 YS__ACTION_BLOW__calc_movement(void* unused, Objfbe0* o) {
 
 // ---- 0019fd00 from src/anon/auto80_199_queue.cpp
 namespace n0019fd00 {
+// Knock-back landing: starts the land motion picked for the object and sets flag
+// 0x08000000 to mark that it has landed.
 void YS__ACTION_BLOW___land(u32 a0, u32 a1, u32 a2) asm("_Z22YS__ACTION_BLOW___landjjj");
 void YS__ACTION_BLOW___land(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a1;
@@ -944,6 +946,8 @@ void YS__ABILITY__init(W1834Grp*, W1834Big*) asm("YS__ABILITY__init");
 static inline void w1834_h4_init(W1834H4* h) { h->a = 0; h->b = 0; h->c = 0; h->d = 0; }
 static inline void w1834_p2_init(W1834P2* p) { p->n = 99999; p->m = 1; }
 static inline void w1834_grp_init(W1834Grp* g) { s32 k; for (k = 0; k < 8; k++) g->a[k] = 0; }
+// Stat sheet constructor: clears the 31 entries, the counters and flags, sets the
+// defaults, sets 7 values to 100 and inits the abilities.
 void YS__SHEET__SHEET(W1834Big* o) asm("YS__SHEET__SHEET");
 void YS__SHEET__SHEET(W1834Big* o) {
     W1834E12* e = o->e;
@@ -969,6 +973,8 @@ void YS__ABILITY__init(W1834Grp*, W1834Big*) asm("YS__ABILITY__init");
 static inline void w1834_h4_init(W1834H4* h) { h->a = 0; h->b = 0; h->c = 0; h->d = 0; }
 static inline void w1834_p2_init(W1834P2* p) { p->n = 99999; p->m = 1; }
 static inline void w1834_grp_init(W1834Grp* g) { s32 k; for (k = 0; k < 8; k++) g->a[k] = 0; }
+// Stat sheet constructor (second part): clears the 31 entries, the counters and flags,
+// sets the defaults, sets 7 values to 100 and inits the abilities.
 void YS__SHEET__SHEET_C1(W1834Big* o) asm("YS__SHEET__SHEET_C1");
 void YS__SHEET__SHEET_C1(W1834Big* o) {
     W1834E12* e = o->e;
@@ -1207,6 +1213,9 @@ u8* entry_pool_next_unused(u8*, u8*) asm("entry_pool_next_unused");
 void YS__SHEET__save(u8*) asm("YS__SHEET__save");
 u8* YS__SHEET__alloc(void) asm("YS__SHEET__alloc");
 u32 YS__SAVERAM_BATTLE__get_partram(u8*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
+// Gets the stat sheet for party member `k` (1-15): reuses an existing one (adding a
+// reference and saving it) or allocates a new one linked to the member's saved battle
+// data. Returns 0 for a bad id.
 u8* YS__SHEET__AllocParty(s32 k) asm("YS__SHEET__AllocParty");
 u8* YS__SHEET__AllocParty(s32 k)
 {
@@ -1229,6 +1238,8 @@ u8* YS__SHEET__AllocParty(s32 k)
 // ---- 001a1540 from src/anon/auto80_199_queue.cpp
 namespace n001a1540 {
 void* YS__SHEET__alloc() asm("_Z16YS__SHEET__allocv");
+// Gets the stat sheet for party member `a0`, or creates one loaded from slot 1 saved
+// data and filled to max HP.
 u32 func_001a1540(u32 a0) asm("_Z13func_001a1540j");
 u32 func_001a1540(u32 a0) {
     u32 part_id = a0;
@@ -1517,6 +1528,9 @@ namespace n001a1b68 {
 void YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 s32 sheet_drive_gauge_level(u8*) asm("sheet_drive_gauge_level");
 void YS__SUMMON_LEVEL__add_exp(s32) asm("YS__SUMMON_LEVEL__add_exp");
+// Adds `d` seconds to the drive gauge time, clamped to 0..max; in form 6 the change is
+// always negative. While in form 3 (summon) the gauge levels used up are given as summon
+// experience.
 void YS__SHEET__add_drive_time(u8* p, f32 d) asm("YS__SHEET__add_drive_time");
 void YS__SHEET__add_drive_time(u8* p, f32 d) {
     YS__OBJ__is_exist((u32)((YsSheet*)p)->owner);

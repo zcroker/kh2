@@ -542,6 +542,7 @@ void kn__Friend__setCommandAttack(u8* a0, u8* a1) {
 
 // 0010cb50 (was src/anon/auto80_199_queue.cpp)
 namespace n0010cb50 {
+// Gives an ally a command target: stores the command and switches its target to `a2`.
 /*TARGET 0010cb50*/
 void kn_friend_set_command_target(FriendObj10b978* a0, s32 a1, u32 a2) asm("_Z28kn_friend_set_command_targetPhij");
 void kn_friend_set_command_target(FriendObj10b978* a0, s32 a1, u32 a2) {
@@ -603,6 +604,8 @@ u32 kn__Friend__getEnemyVec(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0010cc80 (was src/anon/auto80_199_queue.cpp)
 namespace n0010cc80 {
+// Returns 1 if the ally may attack: not blocked (flag 0x40) and its target is an active
+// enemy that passes the target check.
 /*TARGET 0010cc80*/
 u32 kn_friend_can_attack_target(u8* a0) asm("_Z27kn_friend_can_attack_targetPh");
 u32 kn_friend_can_attack_target(u8* a0) {

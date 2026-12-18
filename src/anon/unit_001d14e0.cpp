@@ -179,6 +179,8 @@ void YS__MISSION2D__clear_flag4(u32 mission, u32 a1, u32 a2, u32 a3) {
 // ---- 001d1720 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1720 {
 u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
+// Sends signal `signalId` from a mission display to the script when it has a signal
+// target and its signal flag (4) is on.
 void YS__MISSION2D__send_signal(u8* missionArg, u32 signalIdArg) asm("_Z26YS__MISSION2D__send_signalPhj");
 void YS__MISSION2D__send_signal(u8* missionArg, u32 signalIdArg) {
     Mission2D* m = (Mission2D*)missionArg;
@@ -316,6 +318,8 @@ extern "C" void dk_Timer_start_exact_0014c9b8(void) asm("_ZN2dk5Timer5startEv");
 void func_0014c940(...) asm("func_0014c940");
 void func_0014c9f0(...) asm("func_0014c9f0");
 void dk__Timer__setCountUp(u32 a0) asm("_Z21dk__Timer__setCountUpj");
+// Starts a mission timer: counts down from `time` when it is positive, otherwise counts
+// up to the mission's maximum, and shows the timer.
 void YS__MISSION_TIMER__start(u8* a0, s32 time) asm("_Z24YS__MISSION_TIMER__startPhi");
 void YS__MISSION_TIMER__start(u8* mission2DArg, s32 time) {
     u8* mission2D = mission2DArg;
@@ -727,6 +731,8 @@ void func_00320400(u8*) asm("func_00320400");
 void YS__MISSION2D__init(u8*, int) asm("YS__MISSION2D__init");
 void func_001d19e8(u8*, int) asm("func_001d19e8");
 void func_001d16e8(u8*, int, int) asm("func_001d16e8");
+// Combo counter constructor: runs the mission 2D base setup, switches to the combo
+// counter vtable, clears the count and resets the display.
 void obj_ctor_3525c8(u8* p) asm("obj_ctor_3525c8");
 void obj_ctor_3525c8(u8* p) {
     Mission2D* m = (Mission2D*)p;
@@ -959,6 +965,8 @@ struct Ch {
     u8 snd[0x20];
     u32 flags;
 };
+// Atlantica control: picks the swim motion from the movement (idle, slow, fast or turn
+// up/down) and starts it.
 void YS__ACTION_LM__control(void* a, Ch* c) asm("YS__ACTION_LM__control");
 void YS__ACTION_LM__control(void* a, Ch* c) {
     s32 id;

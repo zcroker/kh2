@@ -416,6 +416,9 @@ bool YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 bool dk__ObjCamera__isMode7() asm("dk__ObjCamera__isMode7");
 bool func_001917c0() asm("func_001917c0");
 s32 YS__SHEET__is_mpdrive(s32) asm("YS__SHEET__is_mpdrive");
+// Returns 1 if Sora can use a limit now: he must exist and have a stat sheet, and no
+// blocking state may be active (event, locked mutex, camera mode 7, command check
+// failing); he must also not be in MP charge.
 s32 YS__LIMIT_TABLE__CanExec() asm("YS__LIMIT_TABLE__CanExec");
 s32 YS__LIMIT_TABLE__CanExec() {
     O_w3727* o = ys_player;
@@ -726,6 +729,8 @@ void func_001d19e8(u8*, s32) asm("func_001d19e8");
 void func_001d16e8(u8*, u32, u32) asm("func_001d16e8");
 extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
 extern u8 D_00352750[] asm("D_00352750");
+// Mission score constructor: runs the mission 2D base setup, switches to the score
+// vtable, clears 128 score entries and resets the score display.
 void YS__MISSION_SCORE__MISSION_SCORE(u8* p) asm("YS__MISSION_SCORE__MISSION_SCORE");
 void YS__MISSION_SCORE__MISSION_SCORE(u8* p) {
     Mission2D* m = (Mission2D*)p;
@@ -788,6 +793,8 @@ void YS__MISSION_SCORE__open(u32* p, u32 a, u32 b, u32 c) {
 namespace n001d4e00 {
 u32 dk__INFORMATION__openCounter(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__INFORMATION__openCounter");
 u32 func_001d16f8(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d16f8");
+// Mission 2D refresh: runs the base update and redraws the mission display with its
+// current values.
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001d4e00");
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 mission2D = a0;

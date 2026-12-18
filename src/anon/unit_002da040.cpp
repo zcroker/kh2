@@ -102,6 +102,8 @@ R2d* fmat_w256(H2d*) asm("_ZN2kn7FMatrixaSERKS0_");
 void f17f488_w256(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void Ti__MGHachimitsuGopher__separate(void*) asm("Ti__MGHachimitsuGopher__separate");
 void Ti__MGHachimitsuPo__separate(void*, f32) asm("Ti__MGHachimitsuPo__separate");
+// Honey minigame player hit: drops the held gopher, or loses a point and plays the hit
+// motion on the player and Pooh.
 /*TARGET 002da120*/
 void Ti__MGHachimitsuPlayer__damage(A2d* a) asm("Ti__MGHachimitsuPlayer__damage");
 void Ti__MGHachimitsuPlayer__damage(A2d* a) {
@@ -772,6 +774,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Honey minigame gopher appear: stops it, sets its rotation from its minigame entry,
+// tells the minigame and plays a random voice line.
 void func_002dad78(u8* p) asm("func_002dad78");
 void func_002dad78(u8* p) {
     func_002d00a0(p);
@@ -1527,6 +1531,8 @@ struct Obj2dbad8 {
     u8 pad3[4];
     f32 c;            /* bf4 */
 };
+// Honey minigame Pooh pre-update: while bouncing, moves up and slows the bounce; stops
+// and clears the movement once it has settled.
 /*TARGET 002dbad8*/
 void Ti__MGHachimitsuPo___OVR_pre_exec(Obj2dbad8* p) asm("Ti__MGHachimitsuPo___OVR_pre_exec");
 void Ti__MGHachimitsuPo___OVR_pre_exec(Obj2dbad8* p) {
@@ -2740,6 +2746,7 @@ void Ti__MGJump__get_move_range(u8* p, f32* a, f32* b) {
 // 002dd348 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002dd348 {
 void Ti__MGJump__get_move_range(...) asm("Ti__MGJump__get_move_range");
+// Clamps `a1` to the minigame movement range.
 /*TARGET 002dd348*/
 f32 Ti__MGJump__clamp_to_move_range(u32 a0, f32 a1) asm("_Z31Ti__MGJump__clamp_to_move_rangejf");
 f32 Ti__MGJump__clamp_to_move_range(u32 a0, f32 a1) {

@@ -594,6 +594,9 @@ struct Own273 { u8 pad[4]; Sub273* sub; };
 Sub273* kn__ModelSKL__getShadowData(Own273*) asm("kn__ModelSKL__getShadowData");
 // obj_get_sub_ptr_by12
 void kn__Model__clearDisplayFlag(Own273*, u8*) asm("kn__Model__clearDisplayFlag");
+// Sets the display flags of a skeleton model from a part list (ended by -1): matching
+// mesh parts and shadow parts get flag 1, or 2 when the high bit of the list entry is
+// set.
 /*TARGET 00121218*/
 void kn__ModelSKL__setDisplayFlag(Own273* o, u8* fl, u16* list) asm("kn__ModelSKL__setDisplayFlag");
 void kn__ModelSKL__setDisplayFlag(Own273* o, u8* fl, u16* list) {

@@ -449,6 +449,7 @@ void func_0020ceb0(void) {
 namespace n0020ced0 {
 extern u8 D_00354688 asm("D_00354688");
 extern u8 D_0035468c asm("D_0035468c");
+// Particle birth user control: draws the user models of the effect.
 /*TARGET 0020ced0*/
 void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 pppMbUserCtrl2InArg) asm("_Z28pppRyjDrawMegaBirthUserCtrl2jj");
 void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 pppMbUserCtrl2InArg) {

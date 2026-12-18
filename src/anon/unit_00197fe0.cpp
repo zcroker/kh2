@@ -74,6 +74,8 @@ void YS__OBJENTRY__actor_obj_ctor(u8* o, u32* a, u32 b, u32 c) {
 
 struct JS_198040 { u8 pad[0x26]; u16 h[7]; };
 JS_198040* get_data_1c7cc10(void);
+// Returns a 16-bit value for kind 1 picked from the current game data by mode D_0032f054
+// (0-6); 0 for other kinds.
 u16 func_00198040(s32 kind) {
     JS_198040* p = get_data_1c7cc10();
     u16 result;
@@ -196,6 +198,8 @@ s32 YS__STDOBJ___OVR_check_leave(u8* stdObj) {
     return r;
 }
 
+// Plays sound `id` at the object. Ids 500xxx are swapped to the owner's own sound bank
+// (bank number from the object or its owner).
 void YS__STDOBJ__call_se(u8* o, s32 id)
 {
     u8* q = 0;
@@ -285,6 +289,8 @@ void YS::STDOBJ::show_picture(int a) {
 
 void YS__STDOBJ__reset_special_command(u8* p, u32, u32, u32) asm("_Z33YS__STDOBJ__reset_special_commandjjjj");
 
+// Sets object special command `cmd`: resets the old one, reads the command data from the
+// object's resource file and gives it to the player's command menu.
 void YS::STDOBJ::set_special_command(int cmd)
 {
     u8* self = (u8*)this;

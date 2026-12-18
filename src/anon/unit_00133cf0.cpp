@@ -53,6 +53,7 @@ namespace n00133d38 {
 u32* ctarget_002f35e8_w1784(u32) asm("_Z13sceDmaGetChanj");
 // absolute alias: the C definition in sdk_w507.c links elsewhere
 void FlushCache(s32) asm("FlushCache");
+// Resets the VIF1 DMA hardware registers and the VIF1 state, then flushes the cache.
 /*TARGET 00133d38*/
 u32* vif1_dma_hw_reset(void) asm("vif1_dma_hw_reset");
 u32* vif1_dma_hw_reset(void) {

@@ -661,6 +661,8 @@ void pad_set_button_map(s32) asm("pad_set_button_map");
 s32 func_002c5120(WmLanding*) asm("func_002c5120");
 void func_001384a0(s32) asm("func_001384a0");
 void func_0014f2b0(void) asm("func_0014f2b0");
+// World map landing destroy: frees the cache, removes the landing camera, does the exit
+// (jump to field), restores the pad mapping and deletes its selects and itself.
 void dk__WM_LANDING__destroy(WmLanding* p) asm("dk__WM_LANDING__destroy");
 void dk__WM_LANDING__destroy(WmLanding* p)
 {

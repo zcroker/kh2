@@ -769,6 +769,8 @@ static inline FV MulMV(const M44* m, const FV* v)
 }
 struct PtrList { FV* p[4]; s32 n; };
 void dk__OctCollFile__createPolygon(void*, void*, PtrList*) asm("dk__OctCollFile__createPolygon");
+// Gets the vertices of collision polygon `a1`, transformed by the object matrix when
+// needed. Returns the vertex count.
 u32 dk__OctCollFile__getVertex(u8* self, u32 a1, FV* out, u32) asm("_Z26dk__OctCollFile__getVertexjjjj");
 u32 dk__OctCollFile__getVertex(u8* self, u32 a1, FV* out, u32)
 {

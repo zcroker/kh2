@@ -20,6 +20,8 @@ void __deregister_frame_info(BD_VALUE*) asm("__deregister_frame_info") __attribu
 extern u8 D_0037aa00 asm("D_0037aa00");
 extern void (**D_0032b914)() asm("D_0032b914");
 extern BD_VALUE D_00378ae8 asm("D_00378ae8");
+// C runtime: runs the global destructors once at exit and removes the exception frame
+// info.
 /*TARGET 001002b0*/
 void __do_global_dtors_aux(void) asm("__do_global_dtors_aux");
 void __do_global_dtors_aux(void) {

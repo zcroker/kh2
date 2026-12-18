@@ -175,6 +175,8 @@ s32 func_00276c18() asm("func_00276c18");
 // ---- 0029fbf0
 s32 func_002943e8(u8*) asm("func_002943e8");
 extern u8* jm_ansem_work asm("jm_ansem_work");
+// Builds the list of Ansem reports the player has (all of them in debug mode) and stores
+// the count.
 /*TARGET 0029fbf0*/
 void Tz__JmAnsem__GetHaveReport() asm("Tz__JmAnsem__GetHaveReport");
 void Tz__JmAnsem__GetHaveReport() {

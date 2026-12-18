@@ -645,6 +645,8 @@ struct Tree146 { u32 a; Node146* nodes; u8* items; };
 s32 dk__OctDrawFile__occlusionCulling(Tree146*, Vq81*) asm("dk__OctDrawFile__occlusionCulling");
 void array_push_short(Tree146*, u32, s16) asm("array_push_short");
 void dk__OctDrawFile__drawSlotList(Tree146*, Node146*) asm("dk__OctDrawFile__drawSlotList");
+// Collects the visible octree nodes from node `idx`: skips nodes hidden by occlusion,
+// adds the items of each visible node and goes into its children.
 /*TARGET 00146390*/
 void dk__OctDrawFile__collectVisibleNodes(Tree146* t, s32 idx, u32 arg) asm("dk__OctDrawFile__collectVisibleNodes");
 void dk__OctDrawFile__collectVisibleNodes(Tree146* t, s32 idx, u32 arg) {

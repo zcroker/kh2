@@ -222,6 +222,8 @@ static inline V4 operator*(const M4& m, const V4& v) {
                  "sqc2 $vf5, 0(%0)" : : "r"(&r), "r"(&m), "r"(&v) : "memory");
     return r;
 }
+// Builds the texture coordinates of a particle quad from its width, height and base
+// settings.
 /*TARGET 00209178*/
 void get_st(u8* a0, f32* m) asm("get_st");
 void get_st(u8* a0, f32* m) {

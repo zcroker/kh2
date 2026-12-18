@@ -186,6 +186,8 @@ extern s32 D_003591c8 asm("D_003591c8");
 extern u64 D_01da8c40[] asm("D_01da8c40");
 // GIF packet: 128-bit tag, GIFtag (NLOOP=1, EOP, NREG=2, REGS=A+D,A+D), two A+D pairs.
 struct Pkt_w1772 { u128 tag; u64 a; u64 b; u64 c[4]; };
+// Resends the cached GS register pairs from D_01da8c40 as a small direct packet over
+// DMA, syncing the GS path before and after.
 /*TARGET 0020e0a0*/
 void gs_resend_cached_ad_pairs(void) asm("gs_resend_cached_ad_pairs");
 void gs_resend_cached_ad_pairs(void) {

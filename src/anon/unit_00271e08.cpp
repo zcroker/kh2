@@ -755,6 +755,8 @@ s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 u32 func_0023a918(u8*) asm("func_0023a918");
 void YS__MESSAGEDRAW__draw(u8*, s32, s32, u32) asm("YS__MESSAGEDRAW__draw");
+// Draws the value text next to a customize list row (in modes 27-28, for valid rows) at
+// the row's text position.
 void func_00272f48(s32 a0, s32 a1, u32 a2, u32 a3, u8* o) asm("func_00272f48");
 void func_00272f48(s32 a0, s32 a1, u32 a2, u32 a3, u8* o) {
     u8 buf[96];
@@ -825,6 +827,8 @@ namespace n00273180 {
 extern u8 D_00373ab0[] asm("D_00373ab0");
 extern u8 D_00373af8[] asm("D_00373af8");
 extern u8 D_00373ae0[] asm("D_00373ae0");
+// Returns the customize info entry with id `id` for party member kind `k` (2, 3 or 4),
+// or the whole table when `id` is negative.
 /*TARGET 00273180*/
 u8* Tz__CmCustom__GetFriendInfo(s32 k, s32 id) asm("Tz__CmCustom__GetFriendInfo");
 u8* Tz__CmCustom__GetFriendInfo(s32 k, s32 id)

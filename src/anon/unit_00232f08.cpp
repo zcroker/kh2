@@ -161,6 +161,8 @@ char* sa__EVENT__getMotionFileName(char*, char*) asm("sa__EVENT__getMotionFileNa
 s32 readBuffAlloc_w8010(char*, Wk*, s32) asm("_ZN2sa5EVENT13readBuffAllocEPcPNS_7READ_WKENS_11EVENT_ALLOC10ALLOC_TYPEE");
 void sa__EVENT__motionCallback() asm("sa__EVENT__motionCallback");
 void YS__FILE__ReadBarBack(char*, s32, void (*)(), Wk*) asm("YS__FILE__ReadBarBack");
+// Event motion load: takes a free read slot, stores the motion name and skeleton,
+// allocates a buffer and starts loading the motion file in the background.
 /*TARGET 002331a0*/
 void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) asm("sa__EVENT__motion_read_set");
 void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) {
@@ -282,6 +284,8 @@ u32 YS__OBJENTRY__Appear(u32, V4*, f32) asm("YS__OBJENTRY__Appear");
 // 0x001cf9e0: definition moved into src/anon/unit_001cf0b0.cpp
 
 typedef void (*VF233490)(u8*, V4*, u32);
+// Event command: makes a mob object appear at the given position (unless started already
+// or present), then sets its direction and rotation through its vtable.
 /*TARGET 00233490*/
 void sa__EVENT__set_seq_mob(u8* p) asm("sa__EVENT__set_seq_mob");
 void sa__EVENT__set_seq_mob(u8* p) {

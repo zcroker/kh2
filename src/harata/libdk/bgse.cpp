@@ -119,6 +119,8 @@ void dk__BGSE__loadWave(u32 self) {
     if (se_info->r[5] != -1 && se_info->r[5] != dk_bgse_loaded_info.r[5]) func_001364b8(self, se_info->r[5], 14);
 }
 
+// Area sound load: sets reverb from the area sound info, and on a new area resets the
+// field banks and world sound, then loads the area sound effects and wave data.
 void dk__BGSE__areaRead(u32 a) {
     SeInfo* se_info = get_global_1c9408c(a);
     if (!se_info) return;

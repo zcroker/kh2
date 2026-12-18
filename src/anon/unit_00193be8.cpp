@@ -162,6 +162,8 @@ typedef void (*VF2)(u8*, QMat*);
 QWord motion_get_root_trans(u8*, f32) asm("motion_get_root_trans");
 void fmatrix_set_identity(QMat*) asm("fmatrix_set_identity");
 QMat* func_0011b720(QMat*, f32) asm("func_0011b720");
+// Builds an object's draw matrix: removes the root motion movement from the world matrix
+// and rotates it; objects with flag 0x8000000 then adjust it through their vtable.
 void YS__OBJ__make_draw_matrix(u8* o) asm("YS__OBJ__make_draw_matrix");
 void YS__OBJ__make_draw_matrix(u8* o)
 {

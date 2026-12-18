@@ -84,6 +84,8 @@ void Tz__CampMenu__StartSelector(u32, u32) asm("Tz__CampMenu__StartSelector");
 void func_00102448(u32, u32) asm("func_00102448");
 void* func_001050c8(void) asm("func_001050c8");
 typedef void (*VFn)(void*);
+// Pause thread: each frame, when the start button may open the menu (not disabled, area
+// running, no event), opens the camp menu or the party selector.
 void dk__Pause__pause_thread(u32 a) asm("dk__Pause__pause_thread");
 void dk__Pause__pause_thread(u32 a)
 {
@@ -658,6 +660,8 @@ void func_001390e8(u8*) {}
 
 // ---- 001390f0 from src/anon/auto80_199_queue.cpp
 namespace n001390f0 {
+// 3D sprite update: unless fixed, projects its 3D position to the screen, stores the
+// screen position and depth and updates the sprite.
 void dk__Sprite3D__update(u32 a0) asm("_Z20dk__Sprite3D__updatej");
 void dk__Sprite3D__update(u32 a0) {
     DkSprite3D* s = (DkSprite3D*)a0;

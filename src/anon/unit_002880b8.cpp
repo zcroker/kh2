@@ -185,6 +185,8 @@ void func_002883f8(void* self) {}
 
 // 00288400 (was src/anon/auto80_199_queue.cpp)
 namespace n00288400 {
+// Menu basic step: with no menu it leaves pause (returns 1); otherwise on request runs
+// the menu thread. Returns 0.
 /*TARGET 00288400*/
 u32 func_00288400(u32 a0) asm("_Z13func_00288400j");
 u32 func_00288400(u32 a0) {
@@ -335,6 +337,8 @@ extern W246UP menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern void* menu_basic_image_freeze asm("menu_basic_image_freeze");
 extern void* menu_basic_layout asm("menu_basic_layout");
 extern void (*D_0035f344)() asm("D_0035f344");
+// Starts the camp menu fade-out with done callback `cb`. When paused it uses the plain
+// fade; otherwise it sets up the fade sprite from the menu layout and plays it.
 /*TARGET 00288670*/
 void Tz__MenuBasic__StartFade(void (*cb)()) asm("Tz__MenuBasic__StartFade");
 void Tz__MenuBasic__StartFade(void (*cb)()) {

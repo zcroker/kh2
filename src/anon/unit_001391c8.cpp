@@ -133,6 +133,8 @@ namespace n00139308 {
 struct N139 { void (**vt)(N139*); u32 p4; N139* next; u32 flags; };
 struct M139 { u32 p0, p4, p8; N139* first; N139* last; u8 pad[76]; u32 cur; };
 static inline N139* Next139(M139* m, N139* n) { return !n ? m->first : n->next; }
+// Runs the update of every active 2D object in the manager (skipping paused or dead
+// ones), then resets the list cursors.
 void func_00139308(u8* t) asm("func_00139308");
 void func_00139308(u8* t) {
     M139* m = (M139*)((Obj2DTask*)t)->manager;
@@ -209,6 +211,8 @@ struct W2374List {
 };
 struct W2374Owner { W2374Link* h; W2374List list; };
 void to_1025f8(W2374Link*, s32) asm("to_1025f8");
+// Destroys every 2D object in the list that is marked for deletion: unlinks it, kills
+// its task and calls its destructor.
 void dk__Obj2D__DestroyLoop(int a) asm("_Z22dk__Obj2D__DestroyLoopi");
 void dk__Obj2D__DestroyLoop(int a)
 {
@@ -739,6 +743,9 @@ typedef struct Pair139
   VObj139 b;
 } Pair139;
 s32 dk_obj2d_is_registered(void *) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Guards against creating a 2D object twice: if the first object of the pair is
+// registered it is released (vtable slot 5) and 1 is returned; otherwise the second is
+// released if registered and 0 is returned.
 s32 dk__Obj2D__checkDoubleCreate(Pair139 *p) asm("dk__Obj2D__checkDoubleCreate");
 s32 dk__Obj2D__checkDoubleCreate(Pair139 *p)
 {

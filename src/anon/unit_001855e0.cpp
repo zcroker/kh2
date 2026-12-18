@@ -52,6 +52,8 @@ void func_00185658(u8* o) {
     YS__STDOBJ___OVR__destroy(o);
 }
 
+// Weapon update: shows the weapon when its owner has no motion; when attached, shows or
+// hides it to match the owner's state.
 void func_00185688(u8* o) asm("func_00185688");
 void func_00185688(u8* o) {
     if (motion_is_no_motion(o + 320)) {
@@ -83,6 +85,8 @@ s32 func_0019c650(u32) asm("func_0019c650");
 void YS__PARTY__hide_hilt(u32) asm("YS__PARTY__hide_hilt");
 static inline bool Flag1857(Obj1857* o) { return (o->info->bits >> 7) & 1; }
 
+// Weapon appear: shows the weapon and fades it in (weapon 114 appears at once); then
+// hides or shows it depending on its owner's state, and hides the hilt if needed.
 void YS__WEAPON__appear(Obj1857* o)
 {
     func_0016ac38_185770(o, 0, 1, 0, 0);

@@ -446,6 +446,8 @@ void func_001716c0(BD_VALUE* bd) {
 
 // ---- 00171740 from src/anon/auto80_199_queue.cpp
 namespace n00171740 {
+// If the referenced object has flag 2, replaces `*a0` with the object returned by its
+// vtable slot 24; otherwise sets it to 0.
 void func_00171740(u32* a0) asm("_Z13func_00171740Pj");
 void func_00171740(u32* a0) {
     u32* s0 = a0;

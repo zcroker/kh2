@@ -240,6 +240,8 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__GumiPause__Control() asm("Tz__GumiPause__Control");
 void Tz__GumiPause__Draw() asm("Tz__GumiPause__Draw");
+// Gummi Ship pause thread: waits for data, sets up the top page, then runs control and
+// draw every frame until the menu exits.
 /*TARGET 0027f2f8*/
 void GumiPause::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
@@ -292,6 +294,9 @@ void YI__VIBRATION__Disable(void) asm("YI__VIBRATION__Disable");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__GumiPause__CtrlTop(void) asm("Tz__GumiPause__CtrlTop");
 void Tz__GumiPause__CtrlAdvice(void) asm("Tz__GumiPause__CtrlAdvice");
+// Gummi Ship pause menu control: on exit request, once the menus are gone it restores
+// vibration and leaves pause (returns 1); otherwise runs the top page or the advice
+// page. Returns 0 while open.
 /*TARGET 0027f3d8*/
 s32 Tz__GumiPause__Control(void) asm("Tz__GumiPause__Control");
 s32 Tz__GumiPause__Control(void) {
@@ -734,6 +739,8 @@ u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 func_00192c40(u32, u32) asm("func_00192c40");
 void YS__MESSAGE__Sprintf(u32, u32, s32) asm("YS__MESSAGE__Sprintf");
 void gumipause_fade_out_advice_gra() asm("gumipause_fade_out_advice_gra");
+// Gummi pause advice update: builds the advice text with the selected value and fades
+// out the advice picture.
 /*TARGET 002800d0*/
 void GumiPause::UpdateAdvice() {
     u32 s0 = D_0035f264;
@@ -1142,6 +1149,8 @@ extern Ob* gumi_game_over_layout asm("gumi_game_over_layout");
 extern Sys* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
+// Frees the Gummi Ship game over menu: destroys the sprite array, the window, the select
+// list, the layout and other objects.
 void func_002808e8(void) asm("func_002808e8");
 void func_002808e8(void) {
     if (D_0035f25c) {
@@ -1565,6 +1574,8 @@ u32 func_001a8bd0(...) asm("func_001a8bd0");
 u32 get_bits5_at(...) asm("get_bits5_at");
 // get_bits5_at
 extern u32 D_00374190 asm("D_00374190");
+// Returns the party entry id for slot `index`: finds which of the 4 party slots matches
+// the member and reads the id from table D_00374190.
 /*TARGET 00281238*/
 u32 PartyInfo::GetEntryId(s32 index) {
     u32 i = 0;
@@ -1623,6 +1634,8 @@ namespace n00281340 {
 u32 func_001a3570(...) asm("func_001a3570");
 u32 func_001a36e0(...) asm("func_001a36e0");
 u32 Tz__PartyInfo__isIllegalWorld(...) asm("Tz__PartyInfo__isIllegalWorld");
+// Returns 1 if the party member has the item from func_001a36e0 in stock (always 0 in
+// restricted worlds).
 /*TARGET 00281340*/
 u32 func_00281340(u32 a0) asm("_Z13func_00281340j");
 u32 func_00281340(u32 a0) {
@@ -1703,6 +1716,7 @@ u32 PartyInfo::isSora(s32 index) {
 namespace n002814b0 {
 u32 func_001058e8(...) asm("func_001058e8");
 u32 YS__SAVERAM_BATTLE__get_formram(...) asm("YS__SAVERAM_BATTLE__get_formram");
+// Returns the first saved value of form `a0` (probably its level), or 0.
 /*TARGET 002814b0*/
 u32 func_002814b0(u32 a0, u32 a1) asm("_Z13func_002814b0jj");
 u32 func_002814b0(u32 a0, u32 a1) {

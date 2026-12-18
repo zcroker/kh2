@@ -328,6 +328,10 @@ void fmatrix_set_identity(Mtx11*) asm("fmatrix_set_identity");
 typedef void (*Fn11a)(VObj11*, u8*, Mtx11*, u32, u32, f32);
 typedef void (*Fn11b)(VObj11*, u8*);
 #define WORK_MTX(o) ((Mtx11*)(o)->work_mtx)
+// Computes a model's bones with a given world matrix: copies the matrix (flipping the y
+// and z axes) or uses identity, stores it and the second matrix in the shared work
+// slots, then runs the motion `src` (or the model's default pose) and clears the dirty
+// flag.
 /*TARGET 0011c4e8*/
 void kn__ModelObj__calcWithMatrix(KnModelObj* o, Mtx11* m, VObj11* src, u32 a3, u32 a4, Mtx11* m2, f32 f) asm("kn__ModelObj__calcWithMatrix");
 void kn__ModelObj__calcWithMatrix(KnModelObj* o, Mtx11* m, VObj11* src, u32 a3, u32 a4, Mtx11* m2, f32 f)

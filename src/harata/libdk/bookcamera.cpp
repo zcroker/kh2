@@ -188,6 +188,9 @@ void dk__DangleCamera__control(BcPad* a, BcCam* b) {
     dk__DangleCamera__calcEyeTarget(b);
 }
 
+// Book camera eye and target: turns the angle toward the wanted one, places the eye at
+// the set radius around the center and lowers it by a height that grows with the
+// distance.
 void dk__DangleCamera__calcEyeTarget(BcCam* c) {
     VAssign(&c->v128, (V4*)&dk_book_camera_center);
     f32 d = c->radius - c->field_d0;

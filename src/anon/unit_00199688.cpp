@@ -864,6 +864,8 @@ void unit_group_dec_count(u32 unitGroup) {
 namespace n0019abe8 {
 extern u8 D_00350440 asm("D_00350440");
 extern u8 D_01c62198 asm("D_01c62198");
+// Adds up the remaining counts (offset 24) of all loaded unit groups. Probably the
+// number of enemies still left to appear in the area.
 u32 unit_group_sum_remaining(void) asm("unit_group_sum_remaining");
 u32 unit_group_sum_remaining(void) {
     u32 t7 = *(u32*)((u32)&D_00350440 + (s32)(0));

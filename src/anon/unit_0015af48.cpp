@@ -43,6 +43,8 @@ extern List* D_0034aaa0 asm("D_0034aaa0");
 extern Target* D_0034aa9c asm("D_0034aa9c");
 extern TargetB* D_0034aaa4 asm("D_0034aaa4");
 extern TargetS* D_0034aaa8 asm("D_0034aaa8");
+// Billboard (target marker) system init: allocates the list and target objects, choosing
+// the big target sprite when the map file has the needed data.
 void dk__BILLBOARD__init(u32 a0, u32, u32, u32) asm("dk__BILLBOARD__init");
 void dk__BILLBOARD__init(u32 a0, u32, u32, u32) {
     D_0034aaac = a0;

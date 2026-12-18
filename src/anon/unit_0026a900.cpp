@@ -87,6 +87,8 @@ s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 u32 func_0023a918(u8*) asm("func_0023a918");
 void YS__MESSAGEDRAW__draw(u8*, s32, s32, u32) asm("YS__MESSAGEDRAW__draw");
+// Draws the stock count next to an item in the equipment list (at the item's text
+// position), except for the first row in modes where it is the empty entry.
 /*TARGET 0026a9f8*/
 void Tz__CmEquip__DrawStockNum(s32 x, s32 y, u32 a2, u32 a3, u8* o) asm("Tz__CmEquip__DrawStockNum");
 void Tz__CmEquip__DrawStockNum(s32 x, s32 y, u32 a2, u32 a3, u8* o) {
@@ -327,6 +329,9 @@ u8* func_00281f20(void*) asm("func_00281f20");
 u32 func_0028b040(void*) asm("func_0028b040");
 void func_001a3458(u32, s32) asm("func_001a3458");
 struct Six { u8 b0, b1, b2, b3, b4, b5; };
+// Equips item `id` into slot `idx` of the current party member: returns the old item to
+// the stock, then puts the new one in the main or alternate slot depending on the list
+// entry. Returns 1.
 /*TARGET 0026af30*/
 s32 cmequip_set_item(s32 idx, u32 id) asm("cmequip_set_item");
 s32 cmequip_set_item(s32 idx, u32 id) {

@@ -65,6 +65,8 @@ void cmconfig_leave_list(void) {
 
 // 0027d3b0 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d3b0 {
+// Returns nonzero if any part of the config menu (top objects, the list or the scroll
+// bar) is still shown.
 /*TARGET 0027d3b0*/
 u32 cmconfig_is_exist_list(void) asm("_Z22cmconfig_is_exist_listv");
 u32 cmconfig_is_exist_list(void) {

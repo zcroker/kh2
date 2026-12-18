@@ -363,6 +363,7 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
+// Returns the object of party slot `index`, or 0 when the slot is the empty id 18.
 u32 func_0017df70(u32 index) {
     u32 index_copy = index;
 
@@ -451,6 +452,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Ally damage handler: runs the party damage code, and if this hit made the ally's HP
+// drop into the low range, sends message 9 to the ally through its vtable.
 void YS__FRIEND___OVR_exec_damage(u32 obj, u32 damage) {
     u32 self = obj;
     u32 damage_copy = damage;
@@ -747,6 +750,8 @@ s32 YS__SACRIFICE__CheckForm(u8, u16) asm("YS__SACRIFICE__CheckForm");  // state
 void* func_001050d8(u32) asm("func_001050d8");
 void kn__Friend__Friend(void*, u8*, u32, f32) asm("kn__Friend__Friend");
 
+// Makes an ally appear: during a summon or when the form takes the ally's slot it is
+// replaced; otherwise creates the ally object. Returns it.
 u32 YS__FRIEND__Appear(u8* entry, u32 entry_id, f32 f)
 {
     void* friend_obj;
@@ -890,6 +895,8 @@ YsSheet* YS__SHEET__AllocPart(u32, s32) asm("YS__SHEET__AllocPart");  // state_d
 void YS__SHEET__add_hp(u8*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__Free(u8*) asm("YS__SHEET__Free");
 
+// Ally auto heal: every heal interval, gives 1 HP to each party member that has the auto
+// heal ability.
 void YS__FRIEND__AutoHeal(void)
 {
     if ((D_0034ebb8 -= dk_vsync_func_frame_time) <= 0.0f) {

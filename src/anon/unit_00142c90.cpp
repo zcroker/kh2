@@ -598,6 +598,8 @@ extern T143* dk_octree_mon_file asm("dk_octree_mon_file");
 void func_00141980(T143*, u8*) asm("func_00141980");
 u32 dk__OctCollFile__selectDownAllPolygon(T143*, u32) asm("dk__OctCollFile__selectDownAllPolygon");
 u32 dk__OctCollFile__getOnPolygon(T143*, u32*, u32, u32) asm("dk__OctCollFile__getOnPolygon");
+// Returns the skeleton type (2 bits of the polygon attribute) of the floor polygon under
+// point `a`, or 0 when there is no floor or no collision file.
 u32 dk__Octree__getSkeltonType(u32 a) asm("dk__Octree__getSkeltonType");
 u32 dk__Octree__getSkeltonType(u32 a) {
     u8 buf[2048];
@@ -893,6 +895,8 @@ namespace n00143d10 {
 extern s32 dk_octree_och_file asm("dk_octree_och_file");
 void func_00141c18(s32, s32, s32, s32, s32) asm("func_00141c18");
 s32 dk__OctCollFile__intersectLine(s32, s32, s32, void*, s32) asm("dk__OctCollFile__intersectLine");
+// Casts a line from `a` to `b` against the camera collision; on a hit writes the polygon
+// id to `out` and returns 1.
 s32 dk__Octree__intersectLineCamera(s32 a, s32 b, u16* out, s32* flag) asm("dk__Octree__intersectLineCamera");
 s32 dk__Octree__intersectLineCamera(s32 a, s32 b, u16* out, s32* flag) {
     s32 ret = 0;

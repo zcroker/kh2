@@ -397,6 +397,8 @@ extern u8* ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 // Unused 16-byte local with trivial ctor/dtor: reserves the frame slot and blocks the tail call.
 struct NT16 { u32 x[4]; NT16() {} ~NT16() {} };
 struct AttackF28V { u8 pad_0[0x28]; u32 f_28; };
+// Xemnas laser strike: creates an attack from the laser owner and forces a hit on object
+// `a`, sends the damage to the object and frees it.
 /*TARGET 001e1070*/
 void ryj__LASER__strike(u32, u8* a) asm("ryj__LASER__strike");
 void ryj__LASER__strike(u32, u8* a) {
@@ -465,6 +467,8 @@ static inline f32 W1975_frand() {
     return (f32)rand_state * 2.3283064e-10f;
 }
 static inline f32 W1975_frange(f32 lo, f32 hi) { return lo + W1975_frand() * (hi - lo); }
+// Scatters a laser part in a random direction: back along its entry direction, tilted
+// down a random amount and turned up to 10 degrees, then resets its state.
 /*TARGET 001e1160*/
 void ryj_laser_scatter_random_dir(W1975Obj* self) asm("ryj_laser_scatter_random_dir");
 void ryj_laser_scatter_random_dir(W1975Obj* self) {
@@ -1135,6 +1139,8 @@ namespace n001e23b0 {
 s64 __udivdi3(s64, s64) asm("__udivdi3");
 extern u32 rand_state asm("rand_state");
 struct W231Sl { u8 pad[12]; u8 st; u8 b13; s8 b14; s8 b15; };
+// Adds a laser position to the first free of 10 slots in list A: copies it and gives it
+// a random value and a 30 frame life.
 /*TARGET 001e23b0*/
 void ryj_xlaser_pos_list_a_add(W231Sl* p, W231Sl* src) asm("ryj_xlaser_pos_list_a_add");
 void ryj_xlaser_pos_list_a_add(W231Sl* p, W231Sl* src) {
@@ -1283,6 +1289,8 @@ struct Vq {
 
 extern u32 rand_state asm("rand_state");
 s64 __udivdi3(u64, u64) asm("__udivdi3");
+// Adds a new part to the laser effect at the first free of 200 slots: copies the
+// position and gives it a random value.
 /*TARGET 001e26b8*/
 void ryj_xlaser_parts_add(u8* a, Vq* src) asm("ryj_xlaser_parts_add");
 void ryj_xlaser_parts_add(u8* a, Vq* src) {
@@ -2617,6 +2625,8 @@ static inline void assert_fail_1e4f40(const char* e, const char* f, s32 l) {
   asm volatile("break");
 }
 void dpd_setup(void* p) asm("_Z9dpd_setupPv");
+// Sets up loaded particle effect data: checks alignment, relocates the data and inits
+// each effect program in its list; makes all effects monochrome when that mode is on.
 /*TARGET 001e4f40*/
 void dpd_setup(void* p) asm("_Z9dpd_setupPv");
 void dpd_setup(void* p) {
@@ -3150,6 +3160,8 @@ void ppp_timer0_start(void) {
 
 // 001e6000 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001e6000 {
+// Effect timer step: clears the work values and counts down; when it wraps it restarts
+// at 60.
 /*TARGET 001e6000*/
 void obj_dec_timer(u32 a0) asm("_Z13obj_dec_timerj");
 void obj_dec_timer(u32 a0) {  // obj_dec_timer
@@ -4572,6 +4584,7 @@ namespace n001e7cc0 {
 void pppAllFreePObject(void*) asm("pppAllFreePObject");
 void pppFree(u32, u32) asm("pppFree");
 extern u32 ppp_data_header asm("ppp_data_header");
+// Frees all particle parts of the manager and its data buffer.
 /*TARGET 001e7cc0*/
 void ppp_part_mng_free_all(u8* p) asm("ppp_part_mng_free_all");
 void ppp_part_mng_free_all(u8* p) {

@@ -157,6 +157,8 @@ s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 u32 func_00190208(u8*, u32) asm("func_00190208");
 void YS__COLLISION__set(u8*, u32, u32) asm("YS__COLLISION__set");
 Vec82* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
+// Fills a collision position for the target: from the target point if one is set, else
+// from the object's collision or position, else zero. The w component is set to 1.
 void YS__TARGET__make_collision(u8* a0, u8* collisionPos) asm("YS__TARGET__make_collision");
 void YS__TARGET__make_collision(u8* a0, u8* collisionPos)
 {
@@ -222,6 +224,8 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void* func_0016bc20b(void*, s32, void*) asm("YS__OBJ__search_collision");
 void func_0018a818b(void*, void*, void*) asm("YS__COLLISION__set");
 void YS__TARGET__make_collision(void*, void*) asm("YS__TARGET__make_collision");
+// Fills a collision position for the camera from the target: target point, the object's
+// camera collision (type 7) or its normal collision, else zero.
 void YS__TARGET__make_camera_collision(void** p, u8* out) asm("YS__TARGET__make_camera_collision");
 void YS__TARGET__make_camera_collision(void** p, u8* out) {
     u8* o = (u8*)p[2];
@@ -319,6 +323,8 @@ void YS__TARGET__Replace(s32 a0, s32 a1) {
 
 // ---- 00190680 from src/anon/tiny_auto80_queue.cpp
 namespace n00190680 {
+// Returns 1 if two targets are the same: same target point when one is set, otherwise
+// the same object and collision id.
 u32 func_00190680(u32 a0, u32 a1) asm("_Z13func_00190680jj");
 u32 func_00190680(u32 a0, u32 a1) {
     u32 t6 = *(u32*)((u32)a0 + (s32)(8));

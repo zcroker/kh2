@@ -327,6 +327,8 @@ static inline u8 valid(Tgt* t) {
     if (Tgt_is_exist(t)) r = t->a != 0;
     return r;
 }
+// Picks an attack target for an ally: first a target near the player, else the leader's
+// target if it is an active enemy in range.
 void func_0010d468(Act* self, s32 a1, Tgt* out) asm("func_0010d468");
 void func_0010d468(Act* self, s32 a1, Tgt* out) {
     Tgt it;

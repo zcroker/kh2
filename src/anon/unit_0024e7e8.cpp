@@ -163,6 +163,8 @@ namespace n0024eac0 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern u8* ttmy_cmark_items[5] asm("ttmy_cmark_items");
 void func_00138c10(void*, s32) asm("func_00138c10");
+// Closes the TTMY help window marks: plays the close animation on each mark sprite, or
+// forgets it once the animation is done.
 /*TARGET 0024eac0*/
 void Tz__TTMY__CloseHelpWin(void) asm("Tz__TTMY__CloseHelpWin");
 void Tz__TTMY__CloseHelpWin(void) {
@@ -707,6 +709,8 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__LMMU__Control() asm("Tz__LMMU__Control");
 void Tz__LMMU__Draw() asm("Tz__LMMU__Draw");
+// LMMU menu pause thread: loads its data, sets it up, then runs control and draw every
+// frame until the menu exits.
 /*TARGET 0024f698*/
 void LMMU::PauseThread(TASK* task) {
     u32 taskAddr = (u32)task;

@@ -84,6 +84,7 @@ void EFFECT::Ensure(void) {
 
 extern "C" {
 
+// Starts effect `effect_no` from a category at position `pos`. Returns the effect or 0.
 u8* YS__EFFECT__CategoryStart(u32 pax, u32 effect_no, V4* pos, u32 c, u32 d, u32 e)
 {
     s32 id = func_001de2e0(pax, effect_no);

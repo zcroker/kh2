@@ -33,6 +33,8 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__TTPT__Control() asm("Tz__TTPT__Control");
 void Tz__TTPT__Draw() asm("Tz__TTPT__Draw");
+// TTPT menu pause thread: loads its data, sets it up, then runs control and draw every
+// frame until the menu exits.
 /*TARGET 0024cda8*/
 void TTPT::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
@@ -325,6 +327,9 @@ s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void ttpt_ctrl_sel(void) asm("ttpt_ctrl_sel");
 void Tz__TTPT__CtrlTop(void) asm("Tz__TTPT__CtrlTop");
+// TTPT menu control: on exit request, once all lists and sprites are gone it leaves
+// pause (returns 1); otherwise runs the top page or the select page. Returns 0 while
+// open.
 /*TARGET 0024d6c8*/
 s32 Tz__TTPT__Control(void) asm("Tz__TTPT__Control");
 s32 Tz__TTPT__Control(void)

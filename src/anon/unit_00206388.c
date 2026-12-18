@@ -42,6 +42,8 @@ extern u8* D_01d9e6e4_470 asm("ppp_data_header");
 u8* pppAlloc(u8*, s32);
 void memset(u8*, s32, s32);
 void ppp_assert_fail(char*, char*, s32);
+// Allocates the three item buffers of a particle place effect (32, 32 and 48 bytes per
+// item) if not allocated yet, and clears them.
 void func_00206470(u8* base, u8* d, u8* c)
 {
     Buf470* s = (Buf470*)(base + (*(s32**)(c + 12))[0] + 160);

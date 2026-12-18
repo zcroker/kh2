@@ -101,6 +101,8 @@ u32 kn__MemoryAllocator__deletingDtor(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, 
 // ---- 00106178 (from src/anon/auto80_199_queue.cpp)
 namespace n00106178 {
 void kn__MemoryAllocator__MemoryAllocator(u32, u32, u32) asm("kn__MemoryAllocator__MemoryAllocator");
+// Places a memory allocator in the buffer at `base` (aligned to 16) if at least 80 bytes
+// fit; returns the allocator address or 0 when the buffer is too small.
 u32 func_00106178(u32 base, u32 size) asm("func_00106178");
 u32 func_00106178(u32 base, u32 size) {
     u32 aligned = (base + 15u) & ~15u;

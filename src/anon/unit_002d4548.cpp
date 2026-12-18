@@ -1077,6 +1077,9 @@ void func_002d5af0(u32 a0) {
 
 // 002d5b48 (was src/anon/auto80_199_queue.cpp)
 namespace n002d5b48 {
+// Ends the tornado attack in the Oarashi minigame: if a tornado object is active it is
+// stopped through its vtable and cleared, and the player's action state is set back to
+// 37.
 /*TARGET 002d5b48*/
 void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) asm("_Z40Ti__MGOarashiPlayer__stop_tornado_attackj");
 void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) {

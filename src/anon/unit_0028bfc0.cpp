@@ -119,6 +119,8 @@ u32 func_0023c4b8_28c198(u8*, u32) asm("func_0023c4b8");
 u8* func_00236ca8_28c198(u32, u32) asm("func_00236ca8");
 void Tz__MenuItem__start_2(W28c198*, u32, u32, u8*, u32, u32) asm("Tz__MenuItem__start_2");
 struct LayoutV { u8 p0[40]; u32 image_freeze; };
+// Starts a menu item sprite from the free pool with the layout and image of `bank`; sets
+// its sub flag from the image.
 /*TARGET 0028c198*/
 W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d) asm("Tz__MenuItem__start");
 W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d)
@@ -343,6 +345,8 @@ void func_0028c678(MI* o) {
 
 // 0028c7c0 (was src/anon/auto80_199_queue.cpp)
 namespace n0028c7c0 {
+// Static init/destroy for the lead data layout file: init when called with (1, 0xFFFF),
+// destroy when called with (0, 0xFFFF).
 /*TARGET 0028c7c0*/
 void lead_data_static_init_destruct(s32 a0, s32 a1) asm("_Z30lead_data_static_init_destructii");
 void lead_data_static_init_destruct(s32 a0, s32 a1) {

@@ -667,6 +667,9 @@ struct W1810Obj;
 struct W1810VT { void* p[15]; int (*f3c)(W1810Obj*); };
 struct W1810Obj { W1810VT* vt; u8 pad[4]; W1810S8* s8; };
 
+// Gives party member `o` weapon slot `n`: creates the weapon object with the right model
+// (a special one for form change), stores it and starts the weapon motion matching the
+// owner.
 void YS__PARTY__set_weapon(W1810Obj* o, u32 id, int n)
 {
     W1810Sub* s = (W1810Sub*)YS_PARTY(o)->motion;
@@ -954,6 +957,8 @@ void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 void func_0016aef0(W1809O76*, W1809V4*) asm("func_0016aef0");
 
+// Knock-back recovery for a party member: starts recovery motion 40 and keeps the
+// remaining speed (or sets an upward speed when there is none).
 void YS__PARTY__blow_recov(W1809O76* o) {
     W1809S76* s = o->p130;
     YS__MOTION__start_2(o->x140, 40, 0.0f, 0.0f);

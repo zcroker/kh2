@@ -425,6 +425,9 @@ u32 YS__OBJ__start_pax(u8*, u32, u32, u32, u32) asm("YS__OBJ__start_pax");
 void func_001dc840(u32) asm("func_001dc840");
 void func_001940f0(u8*, u32) asm("func_001940f0");
 void func_00194108(u8*, u32) asm("func_00194108");
+// Switches Mickey's lamp effect: mode 0 starts lamp effect 12 and stops the other, mode
+// 1 starts effect 13 and stops the first; each also swaps the two light settings.
+// Probably the light/dark lamp states.
 void YS__NMPLAYER__set_lamp(u8* p, s32 mode) asm("YS__NMPLAYER__set_lamp");
 void YS__NMPLAYER__set_lamp(u8* p, s32 mode) {
     switch (mode) {
@@ -742,6 +745,8 @@ void YS__MOTION__capture(f32, u8*, u8*, s32) asm("YS__MOTION__capture");
 void* YS_EFFECT_GetSystemPax(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 s32 ryj__PAX__start(void*, s32, s32, s32, s32, u8*) asm("ryj__PAX__start");
 void YS__TARGET__Replace(u8*, u8*) asm("YS__TARGET__Replace");
+// Starts Mickey's rescue: picks a ground point near the stunned player, creates Mickey
+// there facing the player and captures the player into Mickey's motion.
 void YS__MICKEY__Start(void) asm("YS__MICKEY__Start");
 void YS__MICKEY__Start(void) {
     s32 id = YS_TABLE_Get();
@@ -900,6 +905,7 @@ done:
 
 // ---- 001d0558 from src/anon/auto80_199_queue.cpp
 namespace n001d0558 {
+// Starts Mickey's effects 10 to 21 on the object and marks them as started.
 void YS__MICKEY__start_pax_10_21(u8* a0) asm("_Z27YS__MICKEY__start_pax_10_21Ph");
 void YS__MICKEY__start_pax_10_21(u8* a0) {
     s32 i = 10;

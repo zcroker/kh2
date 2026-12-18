@@ -206,6 +206,8 @@ struct Obj { u8 pad_0x0[12]; s32 id; };
 struct PartMng { u8 pad_0x0[168]; u64 flags; };
 extern u32 ppp_stop asm("ppp_stop");
 extern PartMng* ppp_part_mng asm("ppp_part_mng");
+// Effect program: moves a 2D value by its speed and the speed by its acceleration each
+// frame; on the start frame of this part, adds the starting values from the program.
 void func_001fd290(u8* a0, In* in, u8* t) asm("func_001fd290");
 void func_001fd290(u8* a0, In* in, u8* t) {
     V* m = (V*)(a0 + (*(s32**)(t + 12))[2] + 160);

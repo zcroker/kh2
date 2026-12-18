@@ -44,6 +44,8 @@ u32 rect_sprite_ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0014b7f0 {
 u32 dk__RectBase__createPacket(u32, u32, u32, u32) asm("_Z26dk__RectBase__createPacketjjjj");
 extern u8 D_00349dc0 asm("D_00349dc0");
+// Rectangle sprite base constructor: creates its packet and sets its vtable and
+// defaults.
 /*TARGET 0014b7f0*/
 u32 rect_sprite_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21rect_sprite_ctor_basejjjj");
 u32 rect_sprite_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {

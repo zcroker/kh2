@@ -519,6 +519,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 ppp_part_scale[] asm("ppp_part_scale");
 void KeLnsCrn_Draw(Spr*, s32) asm("KeLnsCrn_Draw");
+// Effect program: draws a corner sprite with the program colour scaled by the effect
+// colour.
 void func_001fabe0(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fabe0");
 void func_001fabe0(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
@@ -608,6 +610,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 ppp_part_scale[] asm("ppp_part_scale");
 void KeLnsFls_Draw(Spr*, s32) asm("KeLnsFls_Draw");
+// Effect program: draws a flash sprite with the program colour scaled by the effect
+// colour.
 void func_001fad90(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fad90");
 void func_001fad90(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;

@@ -222,6 +222,8 @@ void Tz__UnitLoad__SetFname(u32 a0) {
 // 00293200 (was src/tozawa/unitload.cpp)
 namespace Tz { // method 00293200
 u32 func_001688b8() asm("func_001688b8");
+// Returns 1 while menu files are still being read (the loader is busy or the read flag
+// SR_0035f4e2 is set), otherwise 0.
 /*TARGET 00293200*/
 u32 UnitLoad::isReading() {
     u32 result;
@@ -1732,6 +1734,8 @@ namespace n00295158 {
 u8* func_00294000(u32) asm("func_00294000");
 s32 func_002941a8(u8*) asm("func_002941a8");
 s32 func_00276c18() asm("func_00276c18");
+// Returns the Journal world table index for list position `k`, counting only worlds that
+// are open. -1 if none.
 /*TARGET 00295158*/
 s32 Tz__JmWorldSel__GetCur2Idx(s32 k) asm("Tz__JmWorldSel__GetCur2Idx");
 s32 Tz__JmWorldSel__GetCur2Idx(s32 k) {
@@ -2002,6 +2006,8 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 void Tz__Jiminy__GetMainFrameLRMode(u32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMode");
 s32 func_00276568(void) asm("func_00276568");
 s32 func_002956c0(s32) asm("func_002956c0");
+// Returns whether Journal entry `a` can be selected: the two page tabs depend on the
+// main frame mode and count, other entries use the entry check.
 /*TARGET 00295710*/
 s32 func_00295710(s32 a) asm("func_00295710");
 s32 func_00295710(s32 a)

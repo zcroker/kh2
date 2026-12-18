@@ -956,6 +956,8 @@ void func_003212c8(u32 self) {
 
 // 00321338 (was src/anon/auto80_199_queue.cpp)
 namespace n00321338 {
+// Deleting destructor of the temporary player: destroys the sound list, voice, attack
+// slots and attack checks, the object base, then frees the memory.
 /*TARGET 00321338*/
 void YS__TRPLAYER__dtor_delete(u32 self) asm("_Z25YS__TRPLAYER__dtor_deletej");
 void YS__TRPLAYER__dtor_delete(u32 self) {

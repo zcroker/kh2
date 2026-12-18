@@ -156,6 +156,8 @@ struct W1786S350 { void (*fn)(s32, u32, s32); W1786Q4* p; s32 a; u32 b; s32 c; }
 void FlushCache(s32) asm("FlushCache");
 s32 sceCdGetError() asm("sceCdGetError");
 extern W1786S350 cd_idx_read_req asm("cd_idx_read_req");
+// Disc read done callback: calls the waiting request's callback with 0 or -1 (on a disc
+// error) and moves its read position forward.
 void cd_read_done_callback(s32 x) asm("cd_read_done_callback");
 void cd_read_done_callback(s32 x) {
     if (x == 1 && cd_idx_read_req.fn) {
@@ -339,6 +341,9 @@ void cd_sync_wait(void) asm("cd_sync_wait");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
 void to_306698_arg10(void) asm("to_306698_arg10");
 s32 sceCdGetError(void) asm("sceCdGetError");
+// Reads `sectorCount` sectors of disc file `fileId` from `sectorOfs` into `buf`,
+// retrying on errors until it works. Returns the byte count, or 0 if the file is not in
+// the index.
 u32 idx_read_sectors(u32 fileId, u32 buf, u32 sectorOfs, u16 sectorCount) asm("idx_read_sectors");
 u32 idx_read_sectors(u32 fileId, u32 buf, u32 sectorOfs, u16 sectorCount)
 {
@@ -540,6 +545,8 @@ void cd_read_retry(u32 a, u32 b, void* c) {
 // ---- 001ae590 from src/anon/auto80_199_queue.cpp
 namespace n001ae590 {
 extern u32 idx_cd_error asm("idx_cd_error");
+// Searches the disc for a file, retrying every frame until the disc is ready and the
+// search works; the last disc error is kept in idx_cd_error.
 void cd_search_file_retry(u32 fileInfoArg, u32 nameArg) asm("_Z20cd_search_file_retryjj");
 void cd_search_file_retry(u32 fileInfoArg, u32 nameArg) {
     u32 name = nameArg;
@@ -1566,6 +1573,8 @@ void func_001afaf0(u32 owner) {
 // ---- 001afb80 from src/anon/auto80_199_queue.cpp
 namespace n001afb80 {
 void voice_wait_acquire(u32 a0) asm("_Z18voice_wait_acquirej");
+// Loads voice entry `entryId` of voice bank `bankKey` into `buf`: waits for the voice
+// loader, clears the bank's ready flag, reads the entry and finishes the read.
 void func_001afb80(u32 owner, u32 bufArg, u32 bankKeyArg, u32 entryIdArg) asm("_Z13func_001afb80jjjj");
 void func_001afb80(u32 owner, u32 bufArg, u32 bankKeyArg, u32 entryIdArg) {
     u32 bankKey = bankKeyArg;
@@ -1915,6 +1924,7 @@ u32 func_001b0390(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001b03b0 from src/anon/auto80_199_queue.cpp
 namespace n001b03b0 {
+// Static init for the IOP voice banks: clears both slots.
 void YS__VOICE_IOP__static_init_destruct(s32 initFlag, s32 priority) asm("_Z35YS__VOICE_IOP__static_init_destructii");
 void YS__VOICE_IOP__static_init_destruct(s32 initFlag, s32 priority) {
     if ((u32)priority == 0xffffu && initFlag == 1) {

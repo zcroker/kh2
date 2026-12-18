@@ -98,6 +98,8 @@ void Tz__JmPuzzle__FadeOutAll(void* self) {}
 
 // 002aecf0 (was src/anon/auto80_199_queue.cpp)
 namespace n002aecf0 {
+// In the Journal puzzle modes, hides the puzzle page (when `a0` is set) and its sequence
+// table.
 u32 jmpuzzle_leave_on_puzzle_mode(u32 a0) asm("_Z29jmpuzzle_leave_on_puzzle_modej");
 u32 jmpuzzle_leave_on_puzzle_mode(u32 a0) {
     u32 s0 = a0 & 0xff;

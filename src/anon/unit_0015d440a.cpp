@@ -20,6 +20,8 @@ void func_0014aa58(u32, s32, s32) asm("func_0014aa58");
 void func_0013f020() asm("func_0013f020");
 void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(void*) asm("YI__SEQUENCE__Draw");
+// Keyhole jump effect fade-out task: plays the effect sequence and, when it ends,
+// restores the screen and returns 1; returns 0 while running.
 /*TARGET 0015d440*/
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() asm("dk__KeyHoleJumpEffect__jumpEffectOut_task");
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() {

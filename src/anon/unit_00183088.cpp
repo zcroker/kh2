@@ -346,6 +346,8 @@ s32 dk__Aabbox__intersectInBox(u8*, u8*) asm("dk__Aabbox__intersectInBox");
 s32 Ti__MiniGame__check_obj_collision_ok(u8*, u8*) asm("Ti__MiniGame__check_obj_collision_ok");
 void YS__OBJCLSN__check(u32, u32, u32) asm("YS__OBJCLSN__check");
 
+// Checks collisions between object `a` and every other blocking object that is not its
+// parent or child, with a box test first when both have boxes.
 void YS__OBJ__check_collisions_with_all(u8* a, u32 b) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o)) != 0) {
@@ -838,6 +840,7 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
+// Returns 1 if the object moved this frame in any axis, otherwise 0.
 u32 YS__OBJ__is_moved_xyz(u32 moveObjArg) {
     u32 moveObj = moveObjArg;
     u32 result = 0;
@@ -1315,6 +1318,9 @@ void Ts__TRINITY_SHOT_EFFECT__setup_2(U24_W80Eff*, U24_W80Own*, u32, u32, void (
 void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
 void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 
+// Gives the object path `id`: deletes the old path, looks it up in the target unit group
+// (or the global unit table if allowed) and creates a new path from it. Returns 1 if a
+// path was set.
 s32 YS__OBJ__set_path(U1_Eff* o, u32 id, void* t) {
     void* s;
     if (!t) t = o->tgt;

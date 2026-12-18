@@ -748,6 +748,8 @@ void YS__MEMBER__swap(u32, s32, s32) asm("YS__MEMBER__swap");
 void partyinfo_rebuild(u32, u32) asm("partyinfo_rebuild");
 u32 func_00287dc0() asm("func_00287dc0");
 void Tz__MenuObj__SwapObj(u32, s32, s32) asm("Tz__MenuObj__SwapObj");
+// Swaps the party members at the two selected list positions in the party, the menu data
+// and the shown 3D models.
 /*TARGET 0026d748*/
 void cmparty_swap_members(void) asm("cmparty_swap_members");
 void cmparty_swap_members(void) {
@@ -882,6 +884,8 @@ void select_init_with_tables(void*, s32, s32) asm("select_init_with_tables");
 struct W1934X444 { u8 d[444]; W1934X444() { func_0028d140(this); } static void* operator new(unsigned int n) { return W1934Alloc(n); } };
 struct W1934X832 { u8 d[832]; W1934X832() { Tz__HelpGra__HelpGra(this); } static void* operator new(unsigned int n) { return W1934Alloc(n); } };
 struct W1934X56 { u8 d[56]; W1934X56(s32 a, s32 b) { select_init_with_tables(this, a, b); } static void* operator new(unsigned int n) { return Tz__Select__Alloc(n); } };
+// Party selector init: sets menu mode, cursor priority and allocates the select list,
+// sprite objects and the 9-entry member table.
 /*TARGET 0026d968*/
 void Tz__Selector__Init(void) asm("Tz__Selector__Init");
 void Tz__Selector__Init(void)

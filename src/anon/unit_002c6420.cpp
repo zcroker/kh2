@@ -182,6 +182,9 @@ extern u8 D_00361dc8[] asm("D_00361dc8");
 extern UA_002c6780 D_00361db8 asm("D_00361db8");
 extern u8 D_01e2bdd0[] asm("D_01e2bdd0");
 extern u8 D_01e2bdc0[] asm("D_01e2bdc0");
+// World map camera constructor: sets up the base camera, switches to the target camera
+// vtable, stores the two arguments and the default offsets, registers itself as the
+// current camera and sets the default view angles (60/65).
 void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) asm("worldmap__ObjCamera__ctor_2");
 void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) {
     *(u32*)p = (u32)worldmap_camera_vtable;

@@ -115,6 +115,8 @@ void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
+// Effect part world matrix (Dtt variant): translation from the part position into camera
+// space, the part axes scaled, the result kept in the part and then projected.
 /*TARGET 00209ed0*/
 void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, PppCmd* c) asm("pppRyjDrawDrawMatrixWorldDttFr");
 void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, PppCmd* c) {

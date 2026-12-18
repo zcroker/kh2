@@ -1204,6 +1204,9 @@ void gauge_friend_cure_thunk(BD_VALUE* bd) { dk__GAUGE_FRIEND__cure(bd); }
 
 // 1554c0
 namespace src0 {
+// Party member gauge appear wait: when the command menu is skipped it jumps the gauge to
+// its base sequence; otherwise it waits for the appear animation to end. Sets the ready
+// flag either way.
 void gauge_friend_wait_appear(u32 a0) asm("gauge_friend_wait_appear");
 void gauge_friend_wait_appear(u32 gaugeFriendArg) {
     u32 gaugeFriend = gaugeFriendArg;
@@ -1498,6 +1501,8 @@ extern "C" const s32 D_0036b29c = 100;
 
 // 155bf0
 namespace src30 {
+// Sets the Drive gauge circle size from drive value `a` (100 means full) and its start
+// angle.
 void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a) asm("dk__GAUGE_PLAYER__createDriveCircle");
 void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a)
 {

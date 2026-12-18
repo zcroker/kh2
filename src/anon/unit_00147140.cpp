@@ -861,6 +861,7 @@ void dk__OctDrawFile__showSky(u32 sky_obj_alt) {
 
 // 00148560 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00148560 {
+// Hides the sky by clearing the draw flag (bit 2) on the sky model and its alternate.
 /*TARGET 00148560*/
 void dk__OctDrawFile__hideSky(u32 sky_obj_alt) asm("_Z24dk__OctDrawFile__hideSkyj");
 void dk__OctDrawFile__hideSky(u32 sky_obj_alt) {

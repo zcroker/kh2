@@ -463,6 +463,8 @@ void YS__SYSRC__dtor(u8*) asm("YS__SYSRC__dtor");
 void func_00187b90(u8*) asm("func_00187b90");
 void YS__MOTION__release_dtor2(u8*) asm("YS__MOTION__release_dtor2");
 void func_001ddd88(u8*) asm("func_001ddd88");
+// Object destructor: frees the stat sheet, both collision sets and the path, then
+// destroys the occlusion list, message data, resources, motion and other parts.
 /*TARGET 0016a4e8*/
 void YS__OBJ__deleting_dtor(u8* o) asm("YS__OBJ__deleting_dtor");
 void YS__OBJ__deleting_dtor(u8* o) {
@@ -888,6 +890,7 @@ void YS__OBJ__reset_first_pos(u8* p) {
 
 // 0016ae58 (was src/anon/auto80_199_queue.cpp)
 namespace n0016ae58 {
+// Sets the object's facing to direction `dir` and returns its yaw.
 /*TARGET 0016ae58*/
 f32 func_0016ae58(u8* objArg, f32 dirArg) asm("_Z13func_0016ae58Phf");
 f32 func_0016ae58(u8* objArg, f32 dirArg) {
@@ -1709,6 +1712,8 @@ namespace n0016be98 {
 struct L16be98 { u32 a, b, c, d; u128 v; };
 void* YS__OBJ__search_collision(u8*, s32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(void*, u8*, void*) asm("YS__COLLISION__set");
+// Gets the object's center: the center of its main collision, or its position when it
+// has none.
 /*TARGET 0016be98*/
 u128* YS__OBJ__get_center_pos(u128* out, u8* a) asm("YS__OBJ__get_center_pos");
 u128* YS__OBJ__get_center_pos(u128* out, u8* a)
@@ -1990,6 +1995,8 @@ namespace n0016c3a8 {
 u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 u32 func_0016bba8(u32, u32, u32) asm("func_0016bba8");
 void YS__COLLISION__set(u8*, u32, u32) asm("YS__COLLISION__set");
+// Collects every type 18 collision of all objects into `arr` (up to `n`). Returns the
+// count.
 /*TARGET 0016c3a8*/
 s32 YS__OBJ__collect_collisions18(u8* arr, s32 n) asm("YS__OBJ__collect_collisions18");
 s32 YS__OBJ__collect_collisions18(u8* arr, s32 n) {

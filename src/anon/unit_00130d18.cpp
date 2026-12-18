@@ -53,6 +53,9 @@ void kn__MotionPrototype0__setFcurveValue(Obj*, Arg*, f32) asm("kn__MotionProtot
 void kn__MotionPrototype0__setConstraintActivation(Obj*, f32) asm("kn__MotionPrototype0__setConstraintActivation");
 void kn_motion_prototype0_eval_joints_2(Obj*, Arg*, Mtx*, void*, void*) asm("kn_motion_prototype0_eval_joints_2");
 void kn_motion_prototype0_eval_joints(Obj*, Arg*, Mtx*, void*, void*) asm("kn_motion_prototype0_eval_joints");
+// Motion prototype calc: advances the time, sets constants, curve values and constraint
+// activations, then builds the bone matrices from the given world matrix (y and z axes
+// flipped).
 /*TARGET 00130d28*/
 void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t) asm("kn__MotionPrototype0__calc");
 void kn__MotionPrototype0__calc(Obj* o, Arg* a, const Mtx* mtx, void* p3, void* p4, f32 t) {

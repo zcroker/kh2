@@ -111,6 +111,8 @@ static inline void Kill31(s32 off)
 {
     if (dk_obj2d_is_registered((u8*)jm_puzzle_cursor + off)) func_00139510((u8*)jm_puzzle_cursor + off);
 }
+// Hides the Journal puzzle page: releases the 48 piece cursors and the page sprites,
+// closes the help if shown and runs the page cleanup.
 /*TARGET 002b20b8*/
 void Tz__JmPuzzle__LeaveSeqTbl(void) asm("Tz__JmPuzzle__LeaveSeqTbl");
 void Tz__JmPuzzle__LeaveSeqTbl(void)

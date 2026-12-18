@@ -127,6 +127,8 @@ struct E2a9c40 { u16 a; u16 id; u8 pad[12]; };
 struct T2a9c40 { u8 pad[8]; s32 n; u8 pad2[4]; E2a9c40 e[1]; };
 T2a9c40* func_00294000_2a9c40(s32) asm("func_00294000");
 s32 Tz__JmQuest__GetQuestStat(E2a9c40*) asm("Tz__JmQuest__GetQuestStat");
+// Returns 1 if Journal quest `id` is in progress or complete (state 1 or 2), otherwise
+// 0.
 s32 jmquest_is_quest_active(u32 id) asm("jmquest_is_quest_active");
 s32 jmquest_is_quest_active(u32 id)
 {
@@ -241,6 +243,8 @@ void Tz__JmNewInfo__CheckChara(void)
 namespace n002a9e98 {
 u8* func_00294000(s32) asm("func_00294000");
 extern u32* jm_new_info_flags asm("jm_new_info_flags");
+// Returns whether Journal character `id` is marked new. With a negative id it returns 1
+// if any character is new.
 s32 Tz__JmNewInfo__isCharaNew(s32 id) asm("Tz__JmNewInfo__isCharaNew");
 s32 Tz__JmNewInfo__isCharaNew(s32 id)
 {
@@ -705,6 +709,8 @@ namespace n002aaab8 {
 static inline bool TestBit(u32* bits, u32 i) { return (bits[i >> 5] & (1 << (i & 31))) != 0; }
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 JmSram* func_002a9d68(s32) asm("func_002a9d68");
+// Returns whether a battle history entry has been seen in the Journal. With a negative
+// id it checks all 32 entries and returns false if any unlocked entry is still unseen.
 bool Tz__JmNewInfo__isBattleHist(s32 id) asm("Tz__JmNewInfo__isBattleHist");
 bool Tz__JmNewInfo__isBattleHist(s32 id)
 {
@@ -803,6 +809,8 @@ static inline s32 TestBit(u32* bits, u32 i)
 {
     return bits[i >> 5] & (1 << (i & 31));
 }
+// Returns whether a quest history entry has been seen in the Journal. With `n` negative
+// it checks all 192 entries and returns 0 if any unlocked entry is still unseen.
 s32 Tz__JmNewInfo__isQuestHist(s32 n) asm("Tz__JmNewInfo__isQuestHist");
 s32 Tz__JmNewInfo__isQuestHist(s32 n)
 {
@@ -1109,6 +1117,8 @@ static inline bool tbit91(u32* a, u32 i) { return (a[i >> 5] & (1 << (i & 31))) 
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
+// Returns 1 if any treasure (of Journal world `who`, or of all worlds when negative) is
+// still marked new in the Journal.
 u32 Tz__JmNewInfo__isTreasureNew(s32 who) asm("Tz__JmNewInfo__isTreasureNew");
 u32 Tz__JmNewInfo__isTreasureNew(s32 who) {
     u8* p = 0;
@@ -1333,6 +1343,8 @@ JmSram* jm_GetSram(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
 s32 Tz__JmSynthe__isEnableRecipe(void) asm("Tz__JmSynthe__isEnableRecipe");
 s32 Tz__JmSynthe__isEnableMaterial(void) asm("Tz__JmSynthe__isEnableMaterial");
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
+// Journal: marks the four synthesis entries as new when their recipe or material list
+// became available and was not seen yet.
 void Tz__JmNewInfo__CheckSynthesis(void) asm("Tz__JmNewInfo__CheckSynthesis");
 void Tz__JmNewInfo__CheckSynthesis(void) {
     JmSram* p = jm_GetSram();
@@ -1519,6 +1531,8 @@ s32 Tz__JmNewInfo__GetStoryWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetStoryWorldI
 static inline s32 tst_002abff0(s32 a0, s32 b) {
     u32* p = &jm_new_info_flags->bits_ac[a0]; return (p[(u32)b >> 5] & (1 << (b & 31))) != 0;
 }
+// Returns whether a story entry of Journal world `a0` is new. With a negative index it
+// checks every story entry of the world and returns at the first new one.
 s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 storyWorldIdx) asm("Tz__JmNewInfo__isStoryNew");
 s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 storyWorldIdx) {
     s32 res = 0;
@@ -2160,6 +2174,8 @@ namespace n002ad1b0 {
 /* ---- 002ad1b0 ---- */
 u8* func_00294000(s32) asm("func_00294000");
 extern u32* jm_complete_flags asm("jm_complete_flags");
+// Returns 1 if every Journal character (of world `id`, or all) has been met, otherwise
+// 0.
 s32 Tz__JmComplete__isCharaComp(s32 id) asm("Tz__JmComplete__isCharaComp");
 s32 Tz__JmComplete__isCharaComp(s32 id) {
     s32 ok = 1;
@@ -2188,6 +2204,8 @@ extern JmSram* jm_complete_flags asm("jm_complete_flags");
 union C2ad258 { s32 i; u32 u; };
 extern C2ad258 jm_complete_total asm("jm_complete_total");
 extern s32 jm_complete_done asm("jm_complete_done");
+// Journal completion for Ansem reports: adds the report count to the total, and for each
+// report found sets its done bit and counts it.
 void Tz__JmComplete__CheckAnsem() asm("Tz__JmComplete__CheckAnsem");
 void Tz__JmComplete__CheckAnsem()
 {
@@ -2298,6 +2316,8 @@ extern JmSram* D_0035f620_2ad580 asm("jm_complete_flags");
 union C2ad580 { s32 i; u32 u; };
 extern C2ad580 D_0035f628_2ad580 asm("jm_complete_total");
 extern s32 D_0035f62c_2ad580 asm("jm_complete_done");
+// Journal completion for battle history: adds the entry count to the total, and for each
+// entry already done sets its done bit and counts it.
 void Tz__JmComplete__CheckBattle() asm("Tz__JmComplete__CheckBattle");
 void Tz__JmComplete__CheckBattle()
 {
@@ -2347,6 +2367,8 @@ extern JmSram* D_0035f620_2ad6e8 asm("jm_complete_flags");
 union C2ad6e8 { s32 i; u32 u; };
 extern C2ad6e8 D_0035f628_2ad6e8 asm("jm_complete_total");
 extern s32 D_0035f62c_2ad6e8 asm("jm_complete_done");
+// Journal completion for quests: adds the quest count to the total, and for each quest
+// found complete sets its done bit and counts it.
 void Tz__JmComplete__CheckQuest() asm("Tz__JmComplete__CheckQuest");
 void Tz__JmComplete__CheckQuest()
 {
@@ -2543,6 +2565,8 @@ u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
+// Returns 1 if every navigation map treasure (of Journal world `id`, or all when
+// negative) has been found, otherwise 0.
 s32 Tz__JmComplete__isNaviComp(s32 id) asm("Tz__JmComplete__isNaviComp");
 s32 Tz__JmComplete__isNaviComp(s32 id) {
     u8* e = 0;

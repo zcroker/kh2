@@ -420,6 +420,9 @@ extern f32 D_003417c8 asm("D_003417c8");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 u8 func_001917c0() asm("func_001917c0");
 void friend_obj_list_clear() asm("friend_obj_list_clear");
+// Ally per-frame update: clears the friend list when leaving battle, resets the warp
+// state when the leader changes, counts down a timer and runs the update of the two ally
+// personalities.
 void func_001122a0() asm("func_001122a0");
 void func_001122a0() {
     u8 v = func_001917c0();

@@ -332,6 +332,9 @@ extern u8 menu_widget_vtable asm("menu_widget_vtable");
 void func_00170950(u32) asm("_ZN2YS10CACHE_BUFF4FreeEPv");
 void YI__LAYOUT__dtor(void*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(void*) asm("YI__IMAGE_FREEZE__dtor");
+// World map root window destructor: clears the global instance, deletes the child window
+// through its vtable, frees the cache buffer, then destroys the layout and frozen image
+// and falls back to the base menu widget vtable.
 void func_002bf170(WmRootWindow* self) asm("func_002bf170");
 void func_002bf170(WmRootWindow* self) {
     WmRootWindow* r = self;
@@ -354,6 +357,9 @@ void func_002bf170(WmRootWindow* self) {
 
 // ---- 002bf1f0 from src/anon/auto80_199_queue.cpp
 namespace n002bf1f0 {
+// World map root window destructor: clears the global instance, deletes the child window
+// through its vtable, frees the cache buffer, then destroys the layout and frozen image
+// and falls back to the base menu widget vtable.
 void worldmap__RootWindow__dtor(WmRootWindow* self) asm("_Z26worldmap__RootWindow__dtorPh");
 void worldmap__RootWindow__dtor(WmRootWindow* self) {
     WmRootWindow* r = self;
@@ -973,6 +979,8 @@ struct O2bfe08 { u32 vt; u8 pad[12]; V4w282b m16; V4w282b m32; u8 pad2[36]; u32 
 extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 extern u8 worldmap_event_camera_vtable[] asm("worldmap_event_camera_vtable");
 void worldmap__Camera__initialize(O2bfe08*) asm("worldmap__Camera__initialize");
+// World map event camera constructor: sets up the base camera and computes the start,
+// end and in-between points (20% and 95%) of the camera move over time `f`.
 void worldmap__EventCamera__ctor_2(O2bfe08* o, V4w282b* a, V4w282b* b, f32 f) asm("worldmap__EventCamera__ctor_2");
 void worldmap__EventCamera__ctor_2(O2bfe08* o, V4w282b* a, V4w282b* b, f32 f) {
     o->f84 = 0;
@@ -1048,6 +1056,8 @@ void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
 void worldmap__Camera__initialize(O2bff98*) asm("worldmap__Camera__initialize");
 extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 extern u8 worldmap_event_camera_vtable asm("worldmap_event_camera_vtable");
+// World map event camera constructor: sets up the base camera and computes the start,
+// end and in-between points (20% and 95%) of the camera move over time `t`.
 void worldmap__EventCamera__ctor(O2bff98* self, V2bff98* p, V2bff98* q, f32 t) asm("worldmap__EventCamera__ctor");
 void worldmap__EventCamera__ctor(O2bff98* self, V2bff98* p, V2bff98* q, f32 t) {
     self->vt = (u32)&worldmap_camera_vtable;
@@ -1132,6 +1142,8 @@ void worldmap__Camera__initialize(u8*) asm("worldmap__Camera__initialize");
 extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 extern u8 worldmap_lock_on_camera_vtable[] asm("worldmap_lock_on_camera_vtable");
 extern UA_002c02d0 D_00361a70 asm("D_00361a70");
+// World map lock-on camera constructor: sets up the base camera, switches to the lock-on
+// vtable and copies the target settings.
 void func_002c02d0(u8* p, u32 a1, UA_002c02d0* a2) asm("func_002c02d0");
 void func_002c02d0(u8* p, u32 a1, UA_002c02d0* a2) {
     *(u32*)p = (u32)worldmap_camera_vtable;
@@ -1177,6 +1189,8 @@ void worldmap__Camera__initialize(u8*) asm("worldmap__Camera__initialize");
 extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 extern u8 worldmap_lock_on_camera_vtable[] asm("worldmap_lock_on_camera_vtable");
 extern UA_002c0370 D_00361a70 asm("D_00361a70");
+// World map lock-on camera constructor: sets up the base camera, switches to the lock-on
+// vtable and copies the target settings.
 void worldmap__LockOnCamera__ctor(u8* p, u32 a1, UA_002c0370* a2) asm("worldmap__LockOnCamera__ctor");
 void worldmap__LockOnCamera__ctor(u8* p, u32 a1, UA_002c0370* a2) {
     *(u32*)p = (u32)worldmap_camera_vtable;

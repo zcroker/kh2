@@ -686,6 +686,8 @@ void kn__Projection__calcMatrix(s32) asm("kn__Projection__calcMatrix");
 u8* kn__getCamera(s32) asm("kn__getCamera");
 NM1567 Ti__Afp__calc_node_world_matrix(s32, u8, s32) asm("Ti__Afp__calc_node_world_matrix");
 void kn__Camera__lookAt_2(u8*, u8*, QV1567*) asm("kn__Camera__lookAt_2");
+// Moves camera 1 to an AFP node: sets the field of view and builds the camera matrix
+// from the node world matrix plus an offset, unless an event camera is active.
 void wt1567(u8* tiEHSidecar, u32, u32, u32) {
     if (func_00197920() == 0) {
         s32 b = kn__getProjection(1);

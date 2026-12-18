@@ -461,6 +461,8 @@ namespace n001fbca8 {
 struct V { f32 x, y; };
 extern u32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
+// Effect program: adds offsets to a 2D value on the start frame and adds the value to
+// the work.
 void func_001fbca8(u8* a0, In* in, u8* t) asm("func_001fbca8");
 void func_001fbca8(u8* a0, In* in, u8* t) {
     if (ppp_stop) return;

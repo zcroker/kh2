@@ -113,6 +113,8 @@ void kn__Peterpan__deletingDtor(void** p) {
 namespace n0011a378 {
 struct ScriptArg { u8 pad_0[0x20]; u32 f_20; };
 void func_00188170(u32, u32) asm("func_00188170");
+// Ally script attack: with check flag set it copies the ally's current target to `a2`
+// and returns 1; otherwise it starts the attack from the script argument. Returns 1.
 u32 func_0011a378(KnFriendPersonality* friendPersonality, ScriptArg* a1, u32* a2, u32* a3, u32 a4) asm("func_0011a378");
 u32 func_0011a378(KnFriendPersonality* friendPersonality, ScriptArg* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {

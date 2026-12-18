@@ -178,6 +178,7 @@ s32 YS__SACRIFICE__CanSummon(void) {
 namespace n001c9b38 {
 int YS__SACRIFICE__CanSummon(void*) asm("YS__SACRIFICE__CanSummon");
 int YS__SACRIFICE__GetFormStatus(int) asm("YS__SACRIFICE__GetFormStatus");
+// Returns the status of a Drive Form or summon command (0 if it can be used).
 int YS__SACRIFICE__GetCommandStatus(YsSacCmd* p) asm("YS__SACRIFICE__GetCommandStatus");
 int YS__SACRIFICE__GetCommandStatus(YsSacCmd* p) {
     int status;

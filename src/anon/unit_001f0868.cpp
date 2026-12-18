@@ -21,6 +21,8 @@ void ppp_draw_mdl_loop_z_init(u32 a0, u32 a1) asm("_Z24ppp_draw_mdl_loop_z_initj
 
 
 
+// Inits the Z loop oscillator of a model effect: copies the two start positions and
+// clears speeds and accelerations.
 void ppp_draw_mdl_loop_z_init(u32 a0, u32 a1) {
     PppLoopZParam* in = (PppLoopZParam*)a0;
     PppLoopZWork* o = (PppLoopZWork*)a1;

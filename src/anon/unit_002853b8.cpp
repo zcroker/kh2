@@ -216,6 +216,9 @@ void func_0028ab20(void*) asm("func_0028ab20");
 void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 extern void* ending_sel asm("ending_sel");
 extern void* ending_win_msg asm("ending_win_msg");
+// Ending menu select: handles input on the choice list; once decided, closes it, plays
+// the pad sound and returns 0 for the first choice or cancel, 1 for the second, -1 while
+// waiting.
 /*TARGET 00285760*/
 s32 Tz__Ending__SelCtrl(void) asm("Tz__Ending__SelCtrl");
 s32 Tz__Ending__SelCtrl(void)
@@ -647,6 +650,9 @@ namespace n00286418 {
 // ---- 0x286418 / 0x2864f8: flag-bit queries ----
 extern Flags* cm_new_flg_bits asm("cm_new_flg_bits");
 s32 Tz__PartyInfo__isIllegalWorld(void) asm("Tz__PartyInfo__isIllegalWorld");
+// Returns whether stat `n` is marked new in the camp menu. With `n` negative it checks
+// the first 9 stats and returns 1 if any is new. The first 5 are never new in worlds
+// where the party is restricted.
 /*TARGET 00286418*/
 s32 Tz__CmNewFlg__isStatNew(s32 n) asm("Tz__CmNewFlg__isStatNew");
 s32 Tz__CmNewFlg__isStatNew(s32 n) {

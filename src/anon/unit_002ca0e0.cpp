@@ -393,6 +393,8 @@ class Select { public: u32 isCursorMove(); u32 isSelectTopMove(); };
 void func_002890e0(Obj_002890e0* self, u32 a1, s32 a2, u32 a3, s32 a4) asm("func_002890e0");
 
 
+// World map landing menu: when the departure list cursor moves, redraws the list
+// highlight on the new item and moves the light cursor to it.
 void dk__WM_GLANDING__drawSelectDeparture(WMGlanding* a0) asm("dk__WM_GLANDING__drawSelectDeparture");
 void dk__WM_GLANDING__drawSelectDeparture(WMGlanding* a0) {
     TzLightCur* light_cur = &a0->light_cur;

@@ -172,6 +172,8 @@ void sa__MUSICAL_GAUGE4__call_slot7_and_update(void** p) {
     sa__MUSICAL_GAUGE4__update((u8*)p);
 }
 
+// Allocates the fourth Atlantica gauge display from the 2D heap, builds its three
+// sprites and creates it.
 void sa__MUSICAL_GAUGE4__init(void) {
     W78Alloc* a = (W78Alloc*)((Obj2DManager*)dk_obj2d_heap)->allocator;
     u8* v = a->vt[0](a, 1248, 0);
@@ -198,6 +200,8 @@ static inline void Settle228(u8* m) {
     }
 }
 
+// Creates the third Atlantica gauge: the two sprites (one a child of the other) and the
+// starting score.
 void sa__MUSICAL_GAUGE3__create(u8* o) {
     u8* m1 = o + 432;
     u8* m2 = o + 24;
@@ -277,6 +281,8 @@ static inline u8* alloc_obj(s32 size) {
     return (**(AF**)a)(a, size, 0);
 }
 
+// Allocates the third Atlantica gauge display from the 2D heap, builds its three sprites
+// and creates it.
 void sa__MUSICAL_GAUGE3__init(void) {
     u8* v = alloc_obj(1260);
     u8* e;

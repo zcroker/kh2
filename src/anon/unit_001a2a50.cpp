@@ -122,6 +122,8 @@ s32 id_in_range_5_7_131(s32) asm("id_in_range_5_7_131");
 void* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8c10(void*, s32) asm("func_001a8c10");
+// Returns 1 if item `id` can be used on target `a`; for party-wide items (ids 5-7, 131)
+// checks each party member.
 s32 YS__ITEM__CanUse(s32 id, s32 a) asm("YS__ITEM__CanUse");
 s32 YS__ITEM__CanUse(s32 id, s32 a)
 {
@@ -543,6 +545,7 @@ void GetCommandElem(s32 id) {
 
 // 001a3888
 namespace i19 {
+// Returns 1 if id `a0` is 5, 6, 7 or 131, otherwise 0.
 u32 id_in_range_5_7_131(s32 a0) asm("id_in_range_5_7_131");
 u32 id_in_range_5_7_131(s32 a0) {  // id_in_range_5_7_131
     if (a0 < 5) {

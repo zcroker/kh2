@@ -751,6 +751,8 @@ typedef void (*VF0)(u8*, u8);
 typedef void (*VF5)(u8*, u32, u32, u32);
 void func_001d5370b(u8*, u32, s32) asm("YS__IMAGE_DATA__set_by_bar");
 void func_001d16e8(u8*, u8, s32) asm("func_001d16e8");
+// Sets up a mission display part from its parameters: slot, position, picture and
+// layout, and adds it to the part list.
 void YS__MISSION__init_mission2d(u32, u32, u32, u32) asm("_Z27YS__MISSION__init_mission2djjjj");
 void YS__MISSION__init_mission2d(u32 a, u32 b, u32 c, u32)
 {
@@ -1218,6 +1220,8 @@ void YS__MISSION__SetCountFigureNum(s32 digit, s32 val, s32 idx) {
 namespace n001d8ad8 {
 u8* func_001bbcb0(void) asm("func_001bbcb0");
 u32 func_001bb4a0(void) asm("func_001bb4a0");
+// Shows or hides the warning of mission counter `idx`: when the counter is active,
+// starts the warning if `flag` is set, or stops it if not.
 void YS__MISSION__WarningCount(s32 idx, u8 flag) asm("YS__MISSION__WarningCount");
 void YS__MISSION__WarningCount(s32 idx, u8 flag) {
     u8* b = func_001bbcb0() + idx * 56;
@@ -1933,6 +1937,8 @@ s32 func_00105868(void*) asm("func_00105868");
 s32 func_00276fd0(void) asm("func_00276fd0");
 s32 func_001e0a90(void*) asm("func_001e0a90");
 static inline bool Is100() { return func_00276fd0() == 100; }
+// Returns whether the secret movie can be watched, depending on the game's mode setting:
+// the 100% check, a flag, or owning three special items.
 bool IsFMSecretMovie(void) asm("_ZN2YS13BATTLE_REPORT15IsFMSecretMovieEv");
 bool IsFMSecretMovie(void)
 {

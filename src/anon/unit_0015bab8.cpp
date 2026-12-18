@@ -360,6 +360,7 @@ u32 dk__ObjEntry__hide(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0015c4b8 {
 extern "C" u32 dbuf_set_clear_color(...) asm("dbuf_set_clear_color");
 extern "C" u32 mapcolor_get_current_rgba(...) asm("mapcolor_get_current_rgba");
+// Sets the screen clear colour from the current map colour.
 void mapcolor_apply_clear_color(void) asm("mapcolor_apply_clear_color");
 void mapcolor_apply_clear_color(void) {
     struct {

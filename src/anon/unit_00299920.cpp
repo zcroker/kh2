@@ -533,6 +533,8 @@ s32 Tz__JmMiniGame__isEnable(s32) asm("Tz__JmMiniGame__isEnable");
 s32 Tz__JmPuzzle__isEnable(void) asm("Tz__JmPuzzle__isEnable");
 s32 Tz__JmBattle__isEnableBattleReport(void) asm("Tz__JmBattle__isEnableBattleReport");
 s32 Tz__JmSynthe__isEnable(void) asm("Tz__JmSynthe__isEnable");
+// Maps a Journal collection list position to its entry number, skipping entries not
+// unlocked yet (reports, quests, minigames, puzzles, battles).
 /*TARGET 0029a5f0*/
 s32 Tz__JmCollection__Cur2SelNum(s32 idx) asm("Tz__JmCollection__Cur2SelNum");
 s32 Tz__JmCollection__Cur2SelNum(s32 idx) {
@@ -589,6 +591,8 @@ u32 func_00287bc0(void) asm("func_00287bc0");
 void Tz__Jiminy__GetMainFrameLRMode(u32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMode");
 s8* func_00276568(void) asm("func_00276568");
 s32 Tz__JmCollection__Cur2SelNum(s32) asm("Tz__JmCollection__Cur2SelNum");
+// Returns whether Journal collection entry `a` can be selected: the two page tabs depend
+// on the main frame mode and count, other entries must be within the 12 shown slots.
 /*TARGET 0029a780*/
 s32 Tz__JmCollection__SelCheck(s32 a) asm("Tz__JmCollection__SelCheck");
 s32 Tz__JmCollection__SelCheck(s32 a)
@@ -777,6 +781,8 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 struct W265Sub { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); u8 pad[432]; };
 struct W265Big { u8 pad[1744]; W265Sub arr[10]; };
+// Releases the Journal character list sprites (title, portrait, frame and list rows) if
+// they are registered.
 /*TARGET 0029ac00*/
 void jmdic_destroy_objs(void) asm("jmdic_destroy_objs");
 void jmdic_destroy_objs(void) {

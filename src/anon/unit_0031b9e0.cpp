@@ -903,6 +903,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void func_00239870(void*) asm("func_00239870");
 // Destructor: 7 344-byte members destroyed in reverse through their vtables.
 extern u8 dk_get_munny_vtable[] asm("dk_get_munny_vtable");
+// Munny pickup display destructor: destroys the 7 digit sequences and its sprite parts.
 /*TARGET 0031c668*/
 void dk__GET_MUNNY__dtor(DkInfoNumber* p) asm("dk__GET_MUNNY__dtor");
 void dk__GET_MUNNY__dtor(DkInfoNumber* p) {
@@ -967,6 +968,8 @@ extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_next_exp_vtable[] asm("dk_next_exp_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void func_00239870(u8*) asm("func_00239870");
+// Next experience display destructor: destroys the 7 digit sequences and its sprite
+// parts.
 /*TARGET 0031c7a8*/
 void dk__NEXT_EXP__dtor(DkInfoNumber* p) asm("dk__NEXT_EXP__dtor");
 void dk__NEXT_EXP__dtor(DkInfoNumber* p) {
@@ -2352,6 +2355,7 @@ void obj_init_large(Obj0031e158* s) {  // obj_init_large
 
 // 0031e208 (was src/anon/batch_w41.cpp)
 namespace n0031e208 {
+// Updates the tracked GPR position fields from the given flags.
 /*TARGET 0031e208*/
 void gpr_field_update(u32, Obj0031b9e0* p, u32* flags, u32 v, u8* src) asm("gpr_field_update");
 void gpr_field_update(u32, Obj0031b9e0* p, u32* flags, u32 v, u8* src) {  // gpr_field_update

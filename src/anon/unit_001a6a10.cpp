@@ -217,6 +217,8 @@ void f_npc_before(void*) asm("YS__NPC__before_check");
 void f_npc_after(void*) asm("_ZN2YS3NPC11after_checkEv");
 u32 f_event_exec(void) asm("_ZN2YS5EVENT6IsExecEv");
 
+// Job task: turns the object toward its target, runs one step of the job and, when no
+// event runs any more, unlocks and restores the saved state.
 void func_001a6ef0(JobTask* t) asm("func_001a6ef0");
 void func_001a6ef0(JobTask* t) {
     u32 p = t->p;

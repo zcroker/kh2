@@ -1818,6 +1818,7 @@ namespace Tz { namespace n00256c40 { // method (was CmTop::LeaveShortCutInfo)
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 void dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(...) asm("dk_sprite_set_parent");
+// Hides the shortcut info of the camp menu top page (unlinks its parent first).
 /*TARGET 00256c40*/
 void CmTop_LeaveShortCutInfo() asm("_ZN2Tz5CmTop17LeaveShortCutInfoEv");
 void CmTop_LeaveShortCutInfo() {
@@ -2098,6 +2099,8 @@ namespace n00257158 {
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_001a6598(u16) asm("func_001a6598");
+// Returns the camp menu font colour for item `id`: plain items get colour 3 (or 0) when
+// `b` is set, type 18 items depend on their state, others 0.
 /*TARGET 00257158*/
 s32 Tz__CmTop__GetItemFontColor(u32 id, s32 a, u8 b) asm("Tz__CmTop__GetItemFontColor");
 s32 Tz__CmTop__GetItemFontColor(u32 id, s32 a, u8 b) {
@@ -2496,6 +2499,7 @@ s32 cmtop_any_sub_obj_exists(void) {
 
 // 00257910 (was src/anon/auto80_199_queue.cpp)
 namespace n00257910 {
+// Returns nonzero if any of the three camp menu top list window sprites is registered.
 /*TARGET 00257910*/
 u32 cmtop_any_list_obj_exists(void) asm("_Z25cmtop_any_list_obj_existsv");
 u32 cmtop_any_list_obj_exists(void) {
@@ -2553,6 +2557,8 @@ extern W5* cm_top_list_buffer asm("cm_top_list_buffer");
 s32 chk_139d78(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void lv_139510(void*) asm("_ZN2dk5Obj2D5leaveEv");
 void cmtop_leave_list_objs(void) asm("_Z21cmtop_leave_list_objsv");
+// Hides every registered sprite of the camp menu top list (headers, both columns and the
+// 24 list rows).
 /*TARGET 00257a00*/
 void cmtop_leave_list_objs(void) asm("_Z21cmtop_leave_list_objsv");
 void cmtop_leave_list_objs(void) {
@@ -2906,6 +2912,8 @@ u8* func_00103eb0(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(u32), s32) asm("TASK_MANAGER__create_thread");
 void func_00258468(u32) asm("func_00258468");
 static inline u8* mk(void) { AO* a = dk_obj2d_heap->a; u8* p = (u8*)a->vt->alloc(a, 408, 0); *(u8**)p = dk_sprite_vtable; ((DkSprite*)p)->flags = 0; func_00239700(p + 24); return p; }
+// Camp menu start: pauses movie sound, allocates the layout file and sprites, resets the
+// selector and starts the menu thread.
 void func_002581b0(void) asm("func_002581b0");
 void func_002581b0(void) {
     D_0035f068 = 1;

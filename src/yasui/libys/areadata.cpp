@@ -200,6 +200,8 @@ void chunk_find(s16* base, s32 id) {  // chunk_find
 namespace g5 {
 u32 YS__AREADATA__SETINDEX__parse_code(u32 a0, u32 a1) asm("YS__AREADATA__SETINDEX__parse_code");
 
+// Runs the area set-up code from `code` to `code_end` one command at a time; stops if a
+// command says so.
 void func_00181d30(u32 self, u32 code, u32 code_end) asm("_ZNK2YS8AREADATA8SETINDEX5parseEPKNS0_4CODEES4_");
 void func_00181d30(u32 self, u32 code, u32 code_end) {
     u32 cur = code;

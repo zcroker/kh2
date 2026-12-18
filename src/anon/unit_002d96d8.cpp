@@ -465,6 +465,8 @@ s32 Ti__MGHachimitsu__is_player_operation(u8*) asm("Ti__MGHachimitsu__is_player_
 s32 Ti__MGHachimitsu__is_reverse_control(u8*) asm("Ti__MGHachimitsu__is_reverse_control");
 f32* func_002d73f0(u8*) asm("func_002d73f0");
 
+// Honey minigame player move: turns the stick input into sideways movement (faster in
+// some states, reversed when the controls are reversed).
 void func_002d9f10(Obj* o) asm("func_002d9f10");
 void func_002d9f10(Obj* o)
 {

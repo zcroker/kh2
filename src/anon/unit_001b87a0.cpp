@@ -470,6 +470,8 @@ namespace n001b90f0 {
 
 // ---- 0x1b90f0 ----
 s32 func_0016a080(void*) asm("func_0016a080");
+// Returns 1 if command element `o` can be used by party member `p` (not in form 12 and
+// not blocked by flags for the current form or character), otherwise 0.
 s32 YS__COMMAND_ELEM__can_use(YsCommandElem* o, u8* p) asm("YS__COMMAND_ELEM__can_use");
 s32 YS__COMMAND_ELEM__can_use(YsCommandElem* o, u8* p) {
     U1b87a0Obj* q = (U1b87a0Obj*)p;

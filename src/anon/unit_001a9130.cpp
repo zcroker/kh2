@@ -458,6 +458,8 @@ u32 func_001a9808(u32 a0, s32 a1) {
 
 // 001a9860 (from src/anon/auto80_199_queue.cpp)
 namespace n001a9860 {
+// Message draw constructor: stores the message data, owner and draw arguments, clears
+// the text state and sets the font size.
 void func_001a9860(u32* a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("func_001a9860");
 void func_001a9860(u32* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     a0[0] = 0;
@@ -482,6 +484,8 @@ namespace n001a98e8 {
 void obj_init_float_const(void *) asm("obj_init_float_const");
 void YS__MESSAGEDRAW__set_font_size(void *, u32) asm("YS__MESSAGEDRAW__set_font_size");
 u32 func_001aae68(u32) asm("func_001aae68");
+// Message draw constructor: stores the message data, owner and draw arguments, clears
+// the text state and sets the font size.
 void YS__MESSAGEDRAW__MESSAGEDRAW(u32 *a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__MESSAGEDRAW(u32 *a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     a0[0] = 0;
@@ -506,6 +510,8 @@ namespace n001a9970 {
 struct S6 { u32 a[6]; };
 void message_measure_text(u32, u32, S6*, char*) asm("message_measure_text");
 void YS__MESSAGEDRAW__set_page(char*, u32) asm("YS__MESSAGEDRAW__set_page");
+// Sets the message font size: the text scale is `n` divided by the font's base size (1.0
+// when `n` is 0); if a message is set, the text is measured again and the page rebuilt.
 void YS__MESSAGEDRAW__set_font_size(char* t, int n) asm("YS__MESSAGEDRAW__set_font_size");
 void YS__MESSAGEDRAW__set_font_size(char* t, int n) {
     float f;

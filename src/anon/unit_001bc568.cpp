@@ -330,6 +330,8 @@ static inline bool entry_busy(void* e) {
     if (func_001bcf18(e) || YS__COMMAND_MENU__is_shortcut_menu(e)) b = true;
     return b;
 }
+// Command menu close check: if the current submenu is empty and nothing is busy, closes
+// all submenus and the command menu with the cancel sound. Returns 1 when closed.
 s32 YS__COMMAND_MENU__check_close(YsCmdMenu* p) asm("YS__COMMAND_MENU__check_close");
 s32 YS__COMMAND_MENU__check_close(YsCmdMenu* p) {
     YsCmdMenu** s = p->owner->sp;
@@ -394,6 +396,7 @@ void YS__COMMAND_MENU__make_by_table(u32 a, Ent4* e, u32 n, u32 c) {
 
 // ---- 001bcf18 from src/anon/tiny_auto80_queue.cpp
 namespace n001bcf18 {
+// Returns 1 if the first word of `a0` is 0 or 6, otherwise 0.
 u32 func_001bcf18(u32* a0) asm("_Z13func_001bcf18Pj");
 u32 func_001bcf18(u32* a0) {
     u32 a = *a0;
@@ -936,6 +939,9 @@ static inline bool Done18(Hdr18* h) {
     if (func_001bcf18(h) || YS__COMMAND_MENU__is_shortcut_menu(h)) r = true;
     return r;
 }
+// Command menu decide: when the current entry is not waiting it plays the select sound
+// if allowed; otherwise it runs the chosen command and either resets the cursor or
+// closes the command menu.
 void YS__PLAYER_COMMAND__decide(Obj18* o) asm("YS__PLAYER_COMMAND__decide");
 void YS__PLAYER_COMMAND__decide(Obj18* o) {
     Ent18* e = Cur18(*o->seq);
@@ -2176,6 +2182,8 @@ QV func_001bf890(u32, u8* o) {
 namespace n001bf930 {
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void sound_create_se_at_pos(s32, u32) asm("sound_create_se_at_pos");
+// Prize box landing: bounces it up (at 80% speed) while it falls fast, playing a sound
+// on the first two bounces; then stops it and marks it as landed.
 void YS__ACTION_PRIZEBOX__land(u32, u8* p) asm("YS__ACTION_PRIZEBOX__land");
 void YS__ACTION_PRIZEBOX__land(u32, u8* p) {
     f32 v = YS_PRIZE(p)->vel[1];

@@ -340,6 +340,9 @@ namespace n001a8c10 {
 u32 func_0016e920(...) asm("func_0016e920");
 u32 get_data_1c7cc10(...) asm("get_data_1c7cc10");
 u32 get_bits5_at(...) asm("get_bits5_at");
+// Looks up a 16-bit value (offset 76) from the object entry of the current item, unless
+// the current slot type is 18, in which case it returns 0. Probably the model or file id
+// of the equipped item.
 u32 func_001a8c10(u32 a0) asm("func_001a8c10");
 u32 func_001a8c10(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -520,6 +523,8 @@ u32 MEMBER_is_exist(const void* self, s32 index) {
 namespace n001a90a8 {
 u32 YS__MEMBER__is_fix(...) asm("YS__MEMBER__is_fix");
 u32 YS__MEMBER__find_index(...) asm("YS__MEMBER__find_index");
+// Returns 1 if member `a1` is in the party and fixed (cannot be swapped out), otherwise
+// 0.
 u32 func_001a90a8(u32 a0, u32 a1) asm("func_001a90a8");
 u32 func_001a90a8(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;

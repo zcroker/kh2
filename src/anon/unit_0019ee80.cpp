@@ -441,6 +441,8 @@ void pair_flag_table_set_on(u32 a0, u32 a1, u32 a2) {
 
 // ---- 0019f670 from src/anon/auto80_199_queue.cpp
 namespace n0019f670 {
+// Turns off the reaction command flag for the pair (a1, a2), adding a new entry if
+// needed.
 void pair_flag_table_set_off(u32 a0, u32 a1, u32 a2) asm("_Z23pair_flag_table_set_offjjj");
 void pair_flag_table_set_off(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a0;

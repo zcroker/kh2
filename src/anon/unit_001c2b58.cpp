@@ -534,6 +534,8 @@ Ent_w96* landing_find_entry_by_kind(u32 kind, Ent_w96* e) {
 // ---- 001c3850 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001c3850 {
 extern u8 D_0032fca8 asm("D_0032fca8");
+// Returns 1 if the bit numbered by the halfword at `a0` is set in the bit table
+// D_0032fca8, otherwise 0.
 u32 landing_entry_flag_test(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23landing_entry_flag_testjjjj");
 u32 landing_entry_flag_test(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r12, r13, r14, r15;
@@ -555,6 +557,8 @@ u32 landing_entry_flag_test(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001c3888 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001c3888 {
 extern u8 D_0032fcb8 asm("D_0032fcb8");
+// Returns 1 if the bit numbered by the halfword at `a0` is set in the bit table
+// D_0032fcb8, otherwise 0.
 u32 test_bit_by_halfword(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20test_bit_by_halfwordjjjj");
 u32 test_bit_by_halfword(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r12, r13, r14, r15;

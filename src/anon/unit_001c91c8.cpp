@@ -224,6 +224,9 @@ struct Mtx {
 void YS__OBJ__prepare_jump(void*, Vec4) asm("YS__OBJ__prepare_jump");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 Vec4 YS__ACTION_IDLE__Jump(u8*, s32*, u8) asm("YS__ACTION_IDLE__Jump");
+// Jump out of a lock-on dash: with the dash flag set it jumps at dash speed and sets
+// jump state 5; otherwise it does a normal jump with its motion and the usual fall and
+// land motions.
 void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f) asm("YS__ACTION_LKDASH__party_jump");
 void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f)
 {

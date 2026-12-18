@@ -202,6 +202,8 @@ namespace w63 {
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_001ac728(u32) asm("func_001ac728");
 void YS__CURSOR__exec(u8*) asm("YS__CURSOR__exec");
+// Page turn handler: in mode 1 a confirm button press turns the page with a sound; in
+// mode 2 it runs the cursor.
 void YS__TURNPAGE__exec(YsTurnPage* a0, u32 a1, YsPadState* a2) asm("YS__TURNPAGE__exec");
 void YS__TURNPAGE__exec(YsTurnPage* a0, u32 a1, YsPadState* a2) {
     switch (a0->mode) {

@@ -289,6 +289,8 @@ void func_001c79a0b(void*, void*, s32) asm("YS__PRIZEEFFECT__get");
 void func_001d86a0(s32, s32);
 u8* func_00186078b(u8*) asm("YS__BTLOBJ__Each");
 struct Fl40 { u32 on:1; u32 rest:31; };
+// Prize pickup check: gives the prize to the first battle object that can take it (not
+// in damage or reflect motion) and is close enough.
 void YS__PRIZE_TT___OVR_check_get(void* self, u8* a) {
     if (((Fl40*)&((YsPrizeEffect*)a)->flags)->on) {
         u8* it = 0;

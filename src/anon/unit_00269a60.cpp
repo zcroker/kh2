@@ -243,6 +243,8 @@ void func_0028bdb8(u32) asm("func_0028bdb8");
 extern E6 D_00373798[] asm("D_00373798");
 extern E6 D_003737c8[] asm("D_003737c8");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
+// Fades out the two equipment list columns, using the entry numbers for the current
+// character page (or fixed defaults), and hides the scroll bar if it is shown.
 /*TARGET 00269e20*/
 void Tz__CmEquip__FadeOutList(void) asm("Tz__CmEquip__FadeOutList");
 void Tz__CmEquip__FadeOutList(void) {
@@ -341,6 +343,9 @@ extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 static inline void set_0026a060(u8* q, s32 v) {
     if (dk_obj2d_is_registered(q) && ((DkSprite*)q)->anim != v) func_00138c10(q, v);
 }
+// Restarts the looping animation of the two equipment list columns, using the entry
+// numbers for the current character page (or fixed defaults in mode 2), and shows the
+// scroll bar's loop if it is visible.
 /*TARGET 0026a060*/
 void Tz__CmEquip__SetLoopList(void) asm("Tz__CmEquip__SetLoopList");
 void Tz__CmEquip__SetLoopList(void) {

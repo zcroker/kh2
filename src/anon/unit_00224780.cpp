@@ -554,6 +554,8 @@ s32 sa__EVENT__checkMusicalMemory(void) {
 namespace n00224cf0 {
 u32 sa__EVENT__checkMusicalMemory() asm("sa__EVENT__checkMusicalMemory");
 extern u32 sa_event_heap_size asm("sa_event_heap_size");
+// Sets the event heap size from the musical memory mode: 0x700000 for modes 1-2 and
+// 0x600000 for modes 3-5.
 /*TARGET 00224cf0*/
 void event_set_musical_mem_size() asm("event_set_musical_mem_size");
 void event_set_musical_mem_size()
@@ -618,6 +620,8 @@ s32 sa__EVENT__musical_2d_init(void) {
 
 // 00224e28 (was src/anon/auto80_199_queue.cpp)
 namespace n00224e28 {
+// Musical event end: if the event is done, hides and frees the Atlantica 2D parts and
+// resets the timer.
 /*TARGET 00224e28*/
 void func_00224e28() asm("_Z13func_00224e28v");
 void func_00224e28() {
@@ -2262,6 +2266,8 @@ u32 sa__EVENT__getEventPriority(void) asm("sa__EVENT__getEventPriority");
 // limit_15000_or_25000
 void FIELD__CreateThread(s32, u32, void*, s32) asm("FIELD__CreateThread");
 void event_end_finish(s32) asm("event_end_finish");
+// Starts ending the current event: disables the pad, frees event audio and sound
+// effects, and runs the end step in a thread (or right away).
 /*TARGET 00226dc8*/
 void event_end_begin(void) asm("event_end_begin");
 void event_end_begin(void)
@@ -2970,6 +2976,8 @@ s32 func_00227c28(s32 id) {
 
 // 00227c78 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00227c78 {
+// Reads a float stored as two halfwords in an event command (the halfwords may not be
+// word aligned).
 /*TARGET 00227c78*/
 f32 func_00227c78(u16* a0) asm("_Z13func_00227c78Pt");
 f32 func_00227c78(u16* a0) {
@@ -2990,6 +2998,8 @@ f32 func_00227c78(u16* a0) {
 
 // 00227ca8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00227ca8 {
+// Reads a 32-bit value stored as two halfwords in an event command (the halfwords may
+// not be word aligned).
 /*TARGET 00227ca8*/
 u32 func_00227ca8(u16* a0) asm("_Z13func_00227ca8Pt");
 u32 func_00227ca8(u16* a0) {
@@ -3027,6 +3037,7 @@ E40* event_idx_find_by_id(s32 id) {
 // 00227d10 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00227d10 {
 u32 func_00227d10(...) asm("func_00227d10");
+// Finds the event index entry with key `a0` among the 96 used entries; returns it or 0.
 /*TARGET 00227d10*/
 u8* func_00227d10(u32 a0) asm("_Z13func_00227d10j");
 u8* func_00227d10(u32 a0) {
@@ -3047,6 +3058,8 @@ u8* func_00227d10(u32 a0) {
 
 // 00227d58 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00227d58 {
+// Finds the event index entry with key `a0` among the 96 used entries and returns its
+// data block (112 bytes each), or 0 if not found.
 /*TARGET 00227d58*/
 u8* event_idx_find_data(u32 a0) asm("_Z19event_idx_find_dataj");
 u8* event_idx_find_data(u32 a0) {
@@ -3273,6 +3286,8 @@ extern u32 sa_event_file_thread asm("sa_event_file_thread");
 extern u32 sa_event_ctrl_thread asm("sa_event_ctrl_thread");
 extern u32 D_0035de38 asm("D_0035de38");
 extern u8 D_0035de27 asm("D_0035de27");
+// Removes the event file thread, the event control thread and the extra event task from
+// the task manager (the last only when it is not kept), then forgets the task manager.
 /*TARGET 00228240*/
 void event_free_heap_buffers(void) asm("event_free_heap_buffers");
 void event_free_heap_buffers(void) {

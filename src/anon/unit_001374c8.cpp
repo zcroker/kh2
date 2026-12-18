@@ -565,6 +565,8 @@ inline int inline_fn(s32 arg0, Ring *arg1)
 {
   return ((arg0 - arg1->tail) + 8) % 8;
 }
+// Queues a treasure box info window (item `a`, `b`) in the 8-entry ring if there is
+// room.
 void dk__TREASURE_INFO__openBoxInfo(s32 a, s32 b) asm("dk__TREASURE_INFO__openBoxInfo");
 void dk__TREASURE_INFO__openBoxInfo(s32 a, s32 b)
 {

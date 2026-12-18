@@ -130,6 +130,8 @@ void YS__BONUSLEVEL__up(u8*, u32) asm("YS__BONUSLEVEL__up");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void bonuslevel_up(u32) asm("_ZN2YS10BONUSLEVEL2UpEi");
+// Gives bonus level `id` once: marks it taken, applies every reward entry for it to the
+// matching party member's stats and checks Atlantica progress.
 void bonuslevel_up(u32 id) asm("bonuslevel_up");
 void bonuslevel_up(u32 id)
 {
@@ -180,6 +182,9 @@ extern u8 D_01d49368[] asm("D_01d49368");
 extern void* D_00351338 asm("D_00351338");
 extern s32 D_01d4937c asm("D_01d4937c");
 extern u8 area_current asm("area_current");
+// Sets the bonus level: with `a` 0 it adds up the bonus stats and takes the entry for
+// the current area, otherwise uses `a` directly (at least 1), then caches that level
+// table entry.
 void func_001c0a00(s32 a) asm("func_001c0a00");
 void func_001c0a00(s32 a) {
     if (a == 0) {
@@ -926,6 +931,8 @@ s32 YS__MASSEFFECT__exec(W1789Node*) asm("YS__MASSEFFECT__exec");
 void YS__MASSEFFECT__make_reference(W1789Node*, W1789Ctx*) asm("YS__MASSEFFECT__make_reference");
 void YS__MASSEFFECT__ELEM__unlink_free(W1789Node*) asm("YS__MASSEFFECT__ELEM__unlink_free");
 void masseffect_set_reference_pos(W1789List*, s32) asm("masseffect_set_reference_pos");
+// Runs every mass effect element: keeps live ones (adding to the reference position) and
+// frees finished ones.
 void YS__MASSEFFECT__MANAGER__exec(W1789List* l) asm("YS__MASSEFFECT__MANAGER__exec");
 void YS__MASSEFFECT__MANAGER__exec(W1789List* l) {
     W1789Node* n = l->head;
@@ -1090,6 +1097,8 @@ struct LItem { u8 pad[12]; LItem* head; LItem* tail; u8 pad2[8]; LItem* owner; u
 struct LItemList { LItem* head; LItem* tail; };
 struct NoTail { ~NoTail() {} };
 void index_pool_free(void*, LItem*) asm("index_pool_free");
+// Mass effect destructor: unlinks the item from its owner's list and returns it to the
+// owner's pool.
 void YS__MASSEFFECT__dtor(LItem* n) asm("YS__MASSEFFECT__dtor");
 void YS__MASSEFFECT__dtor(LItem* n) {
     NoTail g;
@@ -1808,6 +1817,8 @@ void func_001c27b8(f32* o, void* a, void* b, s32 n) {  // copy_2quads_and_ratio
 
 // 001c2858 (from src/anon/batch_w68.cpp)
 namespace n001c2858 {
+// Sets up a mass object spread: copies the two corner vectors and works out a grid size
+// that fits `n` items in the area.
 void copy_2quads_and_ratio(f32* o, void* a, void* b, s32 n) asm("copy_2quads_and_ratio");
 void copy_2quads_and_ratio(f32* o, void* a, void* b, s32 n) {  // copy_2quads_and_ratio
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(o), "r"(a) : "$8", "memory");

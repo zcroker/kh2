@@ -158,6 +158,8 @@ namespace n0022d598 {
 // 0x0016fba0: definition moved into src/anon/unit_0016e8f8.cpp
 
 void func_00170888(u32 a0) asm("_Z13func_00170888j");
+// Event command: reloads the event actors: hides them all, waits, frees memory and loads
+// them again.
 /*TARGET 0022d598*/
 void func_0022d598(u32 evCmd, u32 a1) asm("_Z13func_0022d598jj");
 void func_0022d598(u32 evCmd, u32 a1) {
@@ -1140,6 +1142,8 @@ f32 func_00227c78(u8*) asm("func_00227c78");
 void dk__Turn__start(u8*, u32, s32, f32, f32) asm("dk__Turn__start");
 void func_0016aeb8(u32, f32) asm("func_0016aeb8");
 union Slot { u8* p; s16 h; };
+// Event command: starts a turn of an event object, as a task unless the event is being
+// skipped.
 /*TARGET 0022ea28*/
 void sa__EVENT__set_turn_seq(u8* p) asm("sa__EVENT__set_turn_seq");
 void sa__EVENT__set_turn_seq(u8* p) {
@@ -1457,6 +1461,7 @@ L0022f254:
 
 // 0022f280 (was src/anon/auto80_199_queue.cpp)
 namespace n0022f280 {
+// Event command: sets (arg 1) or clears a flag value on the event object.
 /*TARGET 0022f280*/
 void func_0022f280(u32 evCmd) asm("_Z13func_0022f280j");
 void func_0022f280(u32 evCmd) {

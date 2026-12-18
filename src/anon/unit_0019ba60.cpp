@@ -215,6 +215,8 @@ u8 obj_is_collision_enabled_override(u8* o, u32 a, u32 b)
 // ---- 0019be88 from src/anon/auto80_199_queue.cpp
 namespace n0019be88 {
 extern "C" u32 YS_STATUS_IsBattleMode(void) asm("_ZN2YS6STATUS12IsBattleModeEv");
+// When a battle-capable object is in battle mode but the game has left battle, clears
+// its battle flag (0x00100000) so it goes back to relaxed.
 void YS__OBJ__check_battle_to_relax(u32 a0) asm("_Z30YS__OBJ__check_battle_to_relaxj");
 void YS__OBJ__check_battle_to_relax(u32 a0) {
     u32 v0 = (*(u32 (**)(u32))((u32)YS_OBJ(a0)->vtbl + 0x40))(a0);
@@ -301,6 +303,8 @@ struct Obj1792 {
 };
 void func_00185118(Obj1792*, QW1792*) asm("func_00185118");
 void dk__Octree__collisionToMap(QW1792*) asm("dk__Octree__collisionToMap");
+// Moves the object to `v` and snaps it to the map collision; returns true if it moved
+// less than 5 units, meaning it can hang there.
 s32 YS__OBJ__check_hang(Obj1792* self, QW1792* v) asm("YS__OBJ__check_hang");
 s32 YS__OBJ__check_hang(Obj1792* self, QW1792* v)
 {
@@ -1305,6 +1309,8 @@ void func_0019d480(void) {
 namespace n0019d4a8 {
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 u32 func_0019d4a8(...) asm("func_0019d4a8");
+// Returns 1 if the object linked at offset 0x28 still exists and has flag 0x20000000 set
+// in its word at 0x588, otherwise 0.
 u32 func_0019d4a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0019d4a8");
 u32 func_0019d4a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15, r16, r17;

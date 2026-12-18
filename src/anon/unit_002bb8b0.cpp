@@ -26,6 +26,8 @@
 // 002bb8b0 (from src/anon/batch_w228.cpp)
 namespace n002bb8b0 {
 void return_zero_4args(u32, u32, u32, u32) asm("return_zero_4args");
+// Returns a 3D sound's volume: fixed for type 3, lowered to 80% with flag 4, 0 when
+// muted (flag 8).
 s32 SE3D__checkVolume(u8* p) asm("SE3D__checkVolume");
 s32 SE3D__checkVolume(u8* p) {
     Se3dNode* n = (Se3dNode*)p;
@@ -452,6 +454,8 @@ u32 sound_create_se_at_pos(u32 a, u32 b) {
 namespace n002bc1e8 {
 u32 se3d_node_init_se(...) asm("se3d_node_init_se");
 u32 SOUND__allocSe(...) asm("SOUND__allocSe");
+// Plays sound effect `a1`: takes a free sound node and sets it up. Returns its handle,
+// or 0 if no node is free.
 u32 SOUND__createSe(u32 a0, u32 a1) asm("SOUND__createSe");
 u32 SOUND__createSe(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r16, r17;

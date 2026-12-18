@@ -253,6 +253,9 @@ s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 void fmatrix_set_identity(QMat*) asm("fmatrix_set_identity");
 QMat* func_0011b720(QMat*, f32) asm("func_0011b720");
 QWord YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
+// Prize get phase: counts the timer down and ends (returns 0) when it runs out or the
+// target is gone; otherwise spirals the prize into the target's center and fades it with
+// the timer. Returns 1.
 s32 YS__PRIZEEFFECT__phase_get(u8* o) asm("YS__PRIZEEFFECT__phase_get");
 s32 YS__PRIZEEFFECT__phase_get(u8* o) {
     f32 t = ((YsPrizeEffect*)o)->timer - dk_vsync_func_frame_time;
@@ -334,6 +337,9 @@ void fmatrix_set_identity(QM1577*) asm("fmatrix_set_identity");
 QM1577* func_0011b720(QM1577*, f32) asm("func_0011b720");
 QV1577 YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
+// Prize effect "fly to owner" phase: counts the timer down and ends (returns 0) when it
+// runs out or the owner is gone; otherwise turns the direction toward the owner, moves
+// closer and fades with the timer. Returns 1.
 s32 YS__PRIZEEFFECT__phase_al_get(Obj1c7720* p) asm("YS__PRIZEEFFECT__phase_al_get");
 s32 YS__PRIZEEFFECT__phase_al_get(Obj1c7720* p) {
     if ((p->f40 -= dk_vsync_func_frame_time) <= 0.0f || !YS__OBJ__is_exist(p->p48)) return 0;

@@ -521,6 +521,8 @@ u32 getCourse(void* self) {
 // ---- 002c1b60 from src/anon/batch_w61.cpp
 namespace n002c1b60 {
 void worldmap__Gumi__Table__setState(u32, u8) asm("worldmap__Gumi__Table__setState");
+// Sets the state of the Gummi Ship on the world map: states 1 and 2 clear its hide
+// flags, others set them; updates its BG table.
 void worldmap__Gumi__setState(WmGumi* p, u8* a) asm("worldmap__Gumi__setState");
 void worldmap__Gumi__setState(WmGumi* p, u8* a) {
     if (*a == 1) goto clr;

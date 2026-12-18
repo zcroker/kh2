@@ -154,6 +154,9 @@ void YS__CROWDEFFECT__CROWDEFFECT(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*) asm("Y
 void func_001ce618(void) asm("func_001ce618");
 extern V1d65f8 D_01d5ba78 asm("D_01d5ba78");
 extern V1d65f8 D_01d5ba88 asm("D_01d5ba88");
+// Crowd appear callback (Mu060): for each spawn point from the appear iterator, picks
+// one of two random settings, snaps the point to the ground and allocates a crowd effect
+// object there, aimed away from the spawner.
 void YS__CROWD_N_MU060___OVR_appear(T1d65f8* self, void* a, void* b) asm("YS__CROWD_N_MU060___OVR_appear");
 void YS__CROWD_N_MU060___OVR_appear(T1d65f8* self, void* a, void* b) {
     u8 obj[80];

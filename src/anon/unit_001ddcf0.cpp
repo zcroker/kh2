@@ -140,6 +140,8 @@ struct LList { LNode* head; LNode* tail; };
 extern LList ryj_pax_list asm("ryj_pax_list");
 s32 func_00321cb0(void*, void*) asm("func_00321cb0");
 void ryj__PAX__kill_all(void*) asm("ryj__PAX__kill_all");
+// Removes particle effect node `n` from the active list after killing all of its parts,
+// and marks it unused.
 /*TARGET 001dde40*/
 void ryj__PAX__ensure(LNode* n) asm("ryj__PAX__ensure");
 void ryj__PAX__ensure(LNode* n) {
@@ -273,6 +275,8 @@ struct Ent { u16 a; u16 id; u8 pad[76]; };
 struct Hdr { u8 pad[8]; s32 n; };
 struct Obj { Hdr* h; Ent* e; };
 u32 ryj__PAX__create_bind(Obj*, Ent*, s32, s32, s32, s32) asm("ryj__PAX__create_bind");
+// Finds the effect entry whose id matches `id` and creates a bound particle effect from
+// it with the given arguments; returns the result, or 0 when no entry matches.
 u32 gap_001de1c0(Obj* o, u32 id, s32 a2, s32 a3, s32 a4, s32 a5) asm("gap_001de1c0");
 u32 gap_001de1c0(Obj* o, u32 id, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 n = o->h->n;
@@ -525,6 +529,8 @@ namespace n001de590 {
 extern u8* D_00352b58 asm("D_00352b58");
 s32 func_001dc9e0(u8*) asm("func_001dc9e0");
 void f1de590_update(u8*) asm("ryj__PAX__MANAGER__exec");
+// Updates every effect user of a particle effect manager whose effect is still alive and
+// not paused.
 /*TARGET 001de590*/
 void ryj__PAX__MANAGER__update_all(u8* p) asm("ryj__PAX__MANAGER__update_all");
 void ryj__PAX__MANAGER__update_all(u8* p) {
@@ -555,6 +561,8 @@ u32 get_bit20_of_field8(void*) asm("get_bit20_of_field8");
 void list_unlink_node(void*, void*) asm("list_unlink_node");
 // list_unlink_node
 void ryj__PAX__watch(void*) asm("ryj__PAX__watch");
+// Removes finished effects from a particle effect group: unlinks each user whose effect
+// is done and hands it to the watcher.
 /*TARGET 001de610*/
 void effect_group_prune_finished(u8* t) asm("effect_group_prune_finished");
 void effect_group_prune_finished(u8* t) {

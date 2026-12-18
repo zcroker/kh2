@@ -115,6 +115,8 @@ u32 YS__INDICATION__release_lockon(u32 indication) {
 
 // 001d6ab0 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001d6ab0 {
+// Turns the indication on: sets the active flags, clears flag 1 at offset 0x20 and
+// resets the counter.
 void func_001d6ab0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d6ab0");
 void func_001d6ab0(u32 a0, u32 a1, u32 a2, u32 a3) {
     YsIndication* r4 = (YsIndication*)a0;

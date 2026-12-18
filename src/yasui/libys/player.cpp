@@ -888,6 +888,9 @@ bool YS__PARTYATTACK__is_active(Fe8Atk*, Fe8Party*) asm("YS__PARTYATTACK__is_act
 bool YS__PARTY__check_combo_continue(Fe8Party*, bool) asm("YS__PARTY__check_combo_continue");
 void YS__PARTY__partyattack(Fe8Party*, Fe8Atk*, s32) asm("YS__PARTY__partyattack");
 
+// Runs ability attack slot `i` if it is active and the combo rules allow it (combo
+// attack or combo not finished, attack input pressed, combo may continue). Returns 1 if
+// the attack started.
 bool YS__PLAYER__ability_attack(Fe8Party* self, s32 i) {
     Fe8Atk* a = fe8_get_partyattack(self, i);
     if (a) {
@@ -1018,6 +1021,8 @@ static inline u8 busy(u8* p) {
     return result;
 }
 
+// Starts Glide when Sora has the Glide ability, is in the air, can be controlled and is
+// high enough above the ground for its level. Returns 1 if gliding starts.
 s32 YS__PLAYER__ability_glide(u8* p) {
     s32 glideLevel = YS__ABILITY__get_level(func_00177860(p), 3);
     if (glideLevel > 0 && !busy(p) && YS__OBJ__is_jump(p) && YS__OBJ__can_control(p)) {  // obj_is_enabled
@@ -1430,6 +1435,8 @@ typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
 typedef u32 (*Method1)(u32);
 
+// Returns 1 if command element `elem` can be used and chosen by the object and its slot
+// status is below 4.
 u32 func_00179c08(u32 obj, u32 elem) {
     u32 objArg = obj;
     u32 elemArg = elem;

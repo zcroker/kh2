@@ -31,6 +31,8 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__MUMI__Control() asm("Tz__MUMI__Control");
 void Tz__MUMI__Draw() asm("Tz__MUMI__Draw");
+// MUMI menu pause thread: loads its data, sets it up, then runs control and draw every
+// frame until the menu exits.
 /*TARGET 00247ff0*/
 void MUMI::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
@@ -330,6 +332,9 @@ extern void* mumi_sel asm("mumi_sel");
 extern void* mumi_layout asm("mumi_layout");
 extern void* D_0035ed58 asm("D_0035ed58");
 extern void* mumi_item_info_layout asm("mumi_item_info_layout");
+// MUMI menu control: on exit request, once all lists and sprites are gone it leaves
+// pause (returns 1); otherwise runs the top page or the select page. Returns 0 while
+// open.
 /*TARGET 00248900*/
 s32 Tz__MUMI__Control(void) asm("Tz__MUMI__Control");
 s32 Tz__MUMI__Control(void)
@@ -960,6 +965,8 @@ void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void Tz__SmHelpMsg__dtor(void*) asm("Tz__SmHelpMsg__dtor");
 void func_00106450(void*) asm("func_00106450");
+// Frees the TRTE menu: its select lists, layouts, help message and other message
+// objects.
 void func_00249770(void) asm("func_00249770");
 void func_00249770(void) {
     void* p;
@@ -991,6 +998,8 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__TRTE__Control() asm("Tz__TRTE__Control");
 void Tz__TRTE__Draw() asm("Tz__TRTE__Draw");
+// TRTE menu pause thread: loads its data, sets it up, then runs control and draw every
+// frame until the menu exits.
 /*TARGET 00249940*/
 void TRTE::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;

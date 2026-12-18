@@ -129,6 +129,8 @@ void YS__PARTRAM__set_item_max(O9* o, s32 n) {
 // ---- 00188a28 from src/anon/batch_w58.cpp
 namespace n00188a28 {
 struct S188 { u8 pad[18]; u8 n; u8 pad2[33]; u16 a[8]; u16 b[8]; };
+// Adds item `v` to the first free slot of a party RAM list, keeping it in the slot it
+// had before when possible.
 void YS__PARTRAM__add_item(S188* p, u32 v) asm("YS__PARTRAM__add_item");
 void YS__PARTRAM__add_item(S188* p, u32 v) {
     s32 i, j;
@@ -465,6 +467,8 @@ void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) {
 // ---- 00189258 from src/anon/auto80_199_queue.cpp
 namespace n00189258 {
 extern "C" void RECOM_FLAG_clear_0019f578(u32) asm("_ZN2YS10RECOM_FLAG5clearEv");
+// Resets an animation attribute player: stops it, clears the collision and reaction
+// command flags and its state.
 void YS__ANMATR__Reset(u32 a0) asm("_Z17YS__ANMATR__Resetj");
 void YS__ANMATR__Reset(u32 a0) {
     YsAnmatr* s0 = (YsAnmatr*)a0;

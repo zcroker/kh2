@@ -76,6 +76,8 @@ struct W1776Obj {
 struct W1776Src { u8 pad[0x9f4]; u32 f9f4; };
 void obj_init_from_src(W1776Obj*, u32, u32, u32) asm("obj_init_from_src");
 
+// Prize effect constructor: sets up the object from its source, clears its direction and
+// sets the start timer (900) and colour.
 void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) asm("YS__PRIZEEFFECT__PRIZEEFFECT");
 void YS__PRIZEEFFECT__PRIZEEFFECT(W1776Obj* o, W1776Src* s, u8* p, u32 a, u32 b) {
     obj_init_from_src(o, s->f9f4, a, b);

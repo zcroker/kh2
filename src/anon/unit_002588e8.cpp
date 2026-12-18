@@ -710,6 +710,8 @@ u32 func_002595e8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00259618 (was src/anon/auto80_199_queue.cpp)
 namespace n00259618 {
+// Builds the name message of item `itemId` into `resultArg`, with its icon when `a2` is
+// set. Returns the buffer.
 /*TARGET 00259618*/
 u32 func_00259618(u32 a0, u32 resultArg, u32 a2) asm("_Z13func_00259618jjj");
 u32 func_00259618(u32 a0, u32 resultArg, u32 a2) {
@@ -782,6 +784,8 @@ u32 func_00259680(u32 a) { return a < 18; }
 
 // 00259690 (was src/anon/auto80_199_queue.cpp)
 namespace n00259690 {
+// Load screen init: sets the list layout, dummy sequence, sequence table and confirm
+// messages, then starts the menu thread.
 /*TARGET 00259690*/
 u32 Tz__CmLoad__Init(void) asm("_Z16Tz__CmLoad__Initv");
 u32 Tz__CmLoad__Init(void) {
@@ -3484,6 +3488,8 @@ void cmsave_update_list_cursor(u32 a0, s32 a1, u32 a2) {
 
 // 0025d4e8 (was src/anon/auto80_199_queue.cpp)
 namespace n0025d4e8 {
+// Hides the save menu windows: the main window, the munny and play time displays and the
+// history list.
 /*TARGET 0025d4e8*/
 void cmsave_leave_windows(void) asm("_Z20cmsave_leave_windowsv");
 void cmsave_leave_windows(void) {
@@ -3547,6 +3553,9 @@ u32 cmsave_update_help_mess(void) {
 namespace n0025d620 {
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__CampMenu__GetWorldMapType(void) asm("Tz__CampMenu__GetWorldMapType");
+// Returns whether the save option can be picked in the current menu mode: always in
+// modes 1 and 12, in mode 0 only if not on the world map (when `a` is set), never
+// otherwise.
 /*TARGET 0025d620*/
 s32 Tz__CmSave__SelCheck(s32 a) asm("Tz__CmSave__SelCheck");
 s32 Tz__CmSave__SelCheck(s32 a) {

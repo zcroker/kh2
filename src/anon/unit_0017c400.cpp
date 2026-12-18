@@ -43,6 +43,7 @@ f32 YS__MATH__JumpHeightToUpTime(f32) asm("YS__MATH__JumpHeightToUpTime");
 void YS__OBJ__set_prepare_jump(u8*, s32) asm("YS__OBJ__set_prepare_jump");
 struct J_17c430 { u8 pad[0xd0]; f32 d0, d4, d8, dc; };
 
+// Prepares a jump of height `x` (positive up, negative down) and turns the jump on.
 void YS__OBJ__prepare_jump_height(J_17c430* a0, f32 x) {
     if (0.0f <= x) {
         a0->d0 = 0.0f;
@@ -370,6 +371,8 @@ s32 YS__ACTION_JUMP__CanHold(void* self, u8* p_)
 namespace x16 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 
+// Returns 1 if the jump may switch to its fall motion: jumping, a fall motion is set and
+// the hold flag is off.
 u32 YS__ACTION_JUMP__is_change_fall_motion(u32 a0, u32 a1) {  // can_run_when_268_bit0
     u32 result = 0u;
     u32 t7 = ((YsObj17c400*)a1)->flags_10c;
@@ -422,6 +425,8 @@ void cc30_push(u8*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJ
 s32 cc30_is_exist(u8*, s32) asm("_ZN2YS6MOTION8is_existEi");
 void cc30_change_action(Cc30Obj*, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 
+// Jump landing: starts the landing motion (or the special land motion 5 if present),
+// changes to action `act` and marks the object as landed.
 void YS__ACTION_JUMP___land(u32, Cc30Obj*, u32, u32) asm("_Z22YS__ACTION_JUMP___landjjjj");
 void YS__ACTION_JUMP___land(u32 a0, Cc30Obj* o, u32 act, u32 a3) {
     u8* m = o->mot;

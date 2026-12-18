@@ -68,6 +68,8 @@ extern "C" s8 D_00374590[][2];
 u32 func_00103570(void) asm("func_00103570");
 void* func_001063f0(s32, u32) asm("func_001063f0");
 void memset(void*, s32, s32) asm("memset");
+// Menu unit loader init: allocates the cache, queue and file name buffers sized from
+// table entry `idx`.
 void Tz__UnitLoad__Init(s32 idx) asm("Tz__UnitLoad__Init");
 void Tz__UnitLoad__Init(s32 idx) {
     D_0035f4c4 = idx;
@@ -94,6 +96,8 @@ extern void* unit_load_cache asm("unit_load_cache");
 extern void* unit_load_queue asm("unit_load_queue");
 extern void* unit_load_fname asm("unit_load_fname");
 void func_00106450(void*) asm("func_00106450");
+// Shuts down the menu unit loader: clears the counters and frees the cache, queue and
+// file name buffers.
 void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
 void Tz__UnitLoad__Exit(void)
 {

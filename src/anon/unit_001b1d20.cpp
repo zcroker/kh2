@@ -79,6 +79,8 @@ u32 func_0016bff0(...) asm("_ZN2YS3OBJ10get_serialEv");
 u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
 u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 void YS__ENEMY___OVR__dead(u32 a0) asm("YS__ENEMY___OVR__dead");
+// Basic enemy death: sends signal 75 with its id; enemy kind 0x17 also starts death
+// motion 16 first. Then runs the common enemy death.
 void YS__ZAKO___OVR__dead(u32 a0) asm("YS__ZAKO___OVR__dead");
 void YS__ZAKO___OVR__dead(u32 a0) {
     u32 btlObj = a0;
@@ -167,6 +169,8 @@ void sprintf(char*, const char*, ...) asm("sprintf");
 void func_001688c8(char*) asm("func_001688c8");
 void YS__FILE__ReadBack(char*, void*, s32, s32) asm("YS__FILE__ReadBack");
 s32 func_001688b8(void) asm("func_001688b8");
+// Item picture load thread: waits for the loader, loads the picture file of the item
+// into the image buffer and records which item is shown.
 void YS__ITEMPIC__ReadImageThread(u8* o) asm("YS__ITEMPIC__ReadImageThread");
 void YS__ITEMPIC__ReadImageThread(u8* o) {
     char buf[48];
@@ -227,6 +231,8 @@ void YS__ITEMPIC__FreeImageData() {
 namespace n001b2050 {
 u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00350f28 asm("D_00350f28");
+// Enemy base constructor for an item picture class: builds the enemy base, sets its
+// vtable and turns on flags 0x8000 and 4 with mode 3.
 u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001b2050");
 u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     YsBtlObj* btlObj = (YsBtlObj*)a0;
@@ -249,6 +255,8 @@ u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n001b20a0 {
 u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00350f28 asm("D_00350f28");
+// Enemy base constructor for an item picture class: builds the enemy base, sets its
+// vtable and turns on flags 0x8000 and 4 with mode 3.
 u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001b20a0");
 u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     YsBtlObj* btlObj = (YsBtlObj*)a0;
@@ -529,6 +537,7 @@ Src* YS__UNIT__GetPath(void) asm("YS__UNIT__GetPath");
 u8* func_001050d8(s32) asm("func_001050d8");
 void path_buffer_ctor(u8*, u16) asm("path_buffer_ctor");
 void path_buffer_push(u8*, f32*) asm("path_buffer_push");
+// Builds a path buffer from the unit path: allocates it and copies every point (w = 1).
 u8* path_buffer_from_unit(void) asm("path_buffer_from_unit");
 u8* path_buffer_from_unit(void)
 {

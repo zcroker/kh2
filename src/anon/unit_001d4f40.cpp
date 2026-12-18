@@ -724,6 +724,8 @@ namespace n001d5d20 {
 struct G32bb30 { u8 pad[13606]; u8 n; u8 pad2[14052 - 13607]; s32 total; u8 pad3[8]; u8 pad4[8]; u16 cur[4]; };
 extern G32bb30 save_data asm("save_data");
 u8* YS__FORM_LEVEL__find_entry(s32, s32) asm("YS__FORM_LEVEL__find_entry");
+// Returns the total summon experience: the stored total plus the experience needed for
+// each level below the current summon level.
 s32 YS__FORM_LEVEL__GetSummonExp(void) asm("YS__FORM_LEVEL__GetSummonExp");
 s32 YS__FORM_LEVEL__GetSummonExp(void) {
     u8* e = YS__FORM_LEVEL__find_entry(0, 1);
@@ -926,6 +928,9 @@ static inline void sub_clamp(u8* e, s32 d) {
     if (x < 0) x = 0;
     ((U1d4f40FormEntry*)e)->exp = x;
 }
+// Applies Anti Form when Sora drives: forced Final Form (5) uses up Anti points;
+// otherwise if the Anti check fires and the area allows it, he either becomes Final Form
+// (an item is given) or Anti Form (6). Returns the form to use.
 s32 YS__ANTI_FORM__CheckForm(void* a, s32 b) asm("YS__ANTI_FORM__CheckForm");
 s32 YS__ANTI_FORM__CheckForm(void* a, s32 b) {
     u8* e = YS__SAVERAM_BATTLE__get_formram(saveram_battle, 6);

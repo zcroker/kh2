@@ -651,6 +651,9 @@ void func_00242618(s32, s32) asm("func_00242618");
 void Tz__Ending__CreateWin(s32, s32) asm("Tz__Ending__CreateWin");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// After the ending window's animation reaches state 8, opens one of two follow-up
+// windows (messages 0xceca or 0xcecb) depending on the event flags 4 or 8 and switches
+// menu mode.
 /*TARGET 00284fd8*/
 void func_00284fd8(void) asm("func_00284fd8");
 void func_00284fd8(void) {

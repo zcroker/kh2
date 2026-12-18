@@ -264,6 +264,8 @@ void func_002c4240(u8* self) {
 // ---- 002c42f8 from src/anon/auto80_199_queue.cpp
 namespace n002c42f8 {
 void func_002c4240(u8* self) asm("_Z13func_002c4240Ph");
+// World map landing list update: once the layout reaches the expected sequence, draws
+// the list or the other panel.
 void func_002c42f8(u8* self) asm("_Z13func_002c42f8Ph");
 void func_002c42f8(u8* self) {
     u8* s0 = self + 28;
@@ -296,6 +298,7 @@ s32 Tz__Select__GetPtr2Idx(s32, Obj2c1832*) asm("Tz__Select__GetPtr2Idx");
 s32 dk__get_episode_content(s32, s32) asm("dk__get_episode_content");
 extern s32 D_00361c0c asm("D_00361c0c");
 extern s32 D_01e2bd10 asm("D_01e2bd10");
+// Draws the text of a world map menu item at its row position.
 void dk__mitem_draw(s32 en, s32 a1, s32 a2, s32 a3, Obj2c1832* o) asm("dk__mitem_draw");
 void dk__mitem_draw(s32 en, s32 a1, s32 a2, s32 a3, Obj2c1832* o) {
     s32 px, py, qx, qy;

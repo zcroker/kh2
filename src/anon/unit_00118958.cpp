@@ -354,6 +354,9 @@ void func_00112778(Obj119000*, s32 (*)(void*, s32)) asm("_ZN2kn6Friend17setCallF
 void func_00198860(Obj119000*, s32) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 void func_00117588(Who119000*) asm("_ZN2kn6Stitch14update_obj_posEv");
 
+// Stitch action with motion 201. With `check` set it only returns 1 if that action is
+// already running. Otherwise, if not running, it targets, places the screen marker,
+// starts the motion and captures the player into motion 257. Returns 1.
 s32 func_00119000(Who119000* w, void* e, void* t, s32* score, u8 check) asm("func_00119000");
 s32 func_00119000(Who119000* w, void* e, void* t, s32* score, u8 check)
 {

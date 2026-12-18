@@ -295,6 +295,8 @@ void dk__WM_LANDING_INFO__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c8550 {
 
 
+// Resets three sprites of the world map landing info window to sequences 154, 74 and 67
+// with no sequence number.
 void func_002c8550(u8* a0) asm("func_002c8550");
 void func_002c8550(u8* a0) {
     u8* s0 = a0;

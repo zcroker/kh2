@@ -142,6 +142,7 @@ void Tz__JmAlbum__Init(void) {
 // 00297d78 (was src/anon/auto80_199_queue.cpp)
 namespace n00297d78 {
 struct VtblV { u32 f_0; u32 f_4; };
+// Journal album shutdown: frees its buffer and layout file and resets its state.
 /*TARGET 00297d78*/
 void Tz__JmAlbum__Exit(void) asm("_Z17Tz__JmAlbum__Exitv");
 void Tz__JmAlbum__Exit(void) {
@@ -170,6 +171,7 @@ void Tz__JmAlbum__FadeOutAll(void* self) {}
 
 // 00297e00 (was src/anon/auto80_199_queue.cpp)
 namespace n00297e00 {
+// Leaves the Journal album page (in modes 4-5) and its frame unless staying in it.
 /*TARGET 00297e00*/
 void Tz__JmAlbum__LeaveAll(u32 a0) asm("_Z21Tz__JmAlbum__LeaveAllj");
 void Tz__JmAlbum__LeaveAll(u32 a0) {

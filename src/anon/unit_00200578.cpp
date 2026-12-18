@@ -133,6 +133,8 @@ void sceVu0ScaleVector(f32*, f32*, f32) asm("sceVu0ScaleVector");
 void sceVu0ApplyMatrix(f32*, W78Vec*, f32*) asm("sceVu0ApplyMatrix");
 extern u8 ppp_camera_matrix[] asm("ppp_camera_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
+// Effect part world matrix (front facing): translation into camera space and the part
+// axes scaled, so it always faces the camera.
 /*TARGET 00200700*/
 void pppRyjDrawDrawMatrixWorldFront(u8* o, u32 a1, PppCmd* a2) asm("pppRyjDrawDrawMatrixWorldFront");
 void pppRyjDrawDrawMatrixWorldFront(u8* o, u32 a1, PppCmd* a2) {
@@ -189,6 +191,9 @@ void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0ScaleVector(f32*, f32*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0MulVector(f32*, f32*, f32*) asm("sceVu0MulVector");
+// Effect part world matrix without rotation: translation from the part position into
+// camera space, the part axes scaled by its x/y/z scale, the offset added, then the
+// projection matrix applied.
 /*TARGET 00200830*/
 void pppRyjDrawDrawMatrixWorldNoRot(u8* base, u32, XfCtx* c) asm("pppRyjDrawDrawMatrixWorldNoRot");
 void pppRyjDrawDrawMatrixWorldNoRot(u8* base, u32, XfCtx* c) {
@@ -270,6 +275,9 @@ void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 union PQ { PppPObj* p; u128 q; };
 extern PQ D_01d9e6e8u asm("ppp_cur_pobj");
 extern u8 D_01d9e940[] asm("D_01d9e940");
+// Effect part world matrix (wood variant): builds a translation matrix from the part
+// position, takes it into camera and projection space, scales the part's axes by its
+// scale and applies the extra matrix D_01d9e940.
 /*TARGET 00200a78*/
 void pppRyjDrawDrawMatrixWorldWood(u8* a, u32, PppCmd* c) asm("pppRyjDrawDrawMatrixWorldWood");
 void pppRyjDrawDrawMatrixWorldWood(u8* a, u32, PppCmd* c) {

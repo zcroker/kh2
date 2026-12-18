@@ -225,6 +225,8 @@ void lst_165898(void*) asm("_Z13zero_one_wordPv");
 extern Pair_165898 dk_obj_occ_list asm("dk_obj_occ_list");
 extern s32 D_0034c7a4 asm("D_0034c7a4");
 extern Pool_165898* D_0034c7a0 asm("D_0034c7a0");
+// Sets up the occlusion object pool: allocates 64 nodes, clears them and fills the free
+// index list.
 void dk__ObjOcc__init(u32 arg) asm("dk__ObjOcc__init");
 void dk__ObjOcc__init(u32 arg) {
     dk_obj_occ_list.b = 0;

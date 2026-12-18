@@ -515,6 +515,8 @@ s32 Tz__JmTreasure__Cur2WorldId(s32 row) {
 namespace n002a4a00 {
 extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
+// Returns how many columns the current Journal treasure row has (8, or fewer on the last
+// row of a world).
 /*TARGET 002a4a00*/
 s32 Tz__JmTreasure__GetCurXMax(s32 i) asm("Tz__JmTreasure__GetCurXMax");
 s32 Tz__JmTreasure__GetCurXMax(s32 i) {

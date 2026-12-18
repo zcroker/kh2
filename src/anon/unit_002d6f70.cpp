@@ -753,6 +753,8 @@ W2d8150Mtx c2d8150(X2d8150* x, f32* y, const W2d8150Mtx& base, f32 h)
 
 // 002d8460 (was never written: gap function)
 namespace n002d8460 {
+// Returns the course group for the honey minigame course kind (0, 1 or 2; -1 for kinds
+// without one).
 s32 func_002d8460(u8* o) asm("func_002d8460");
 s32 func_002d8460(u8* o)
 {
@@ -1436,6 +1438,9 @@ u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__Afp__calc_local_matrix(u8*, u8) asm("Ti__Afp__calc_local_matrix");
 extern s32 ys_player asm("ys_player");
 struct W1799Obj { u8 pad[200]; u8 flag; u8 active; };
+// Honey minigame intro check: when the intro is active and the event ends or has under a
+// second left, it ends the intro, starts the character's texture animation and, if set,
+// moves the player into place. Returns 1 then, else 0.
 /*TARGET 002d94b8*/
 s32 Ti__MGHachimitsu__demo_is_end(W1799Obj* self) asm("Ti__MGHachimitsu__demo_is_end");
 s32 Ti__MGHachimitsu__demo_is_end(W1799Obj* self) {

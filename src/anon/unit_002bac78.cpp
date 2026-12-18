@@ -72,6 +72,8 @@ void SOUND__sebTransfer(s32, s32, s32);
 
 void TRANSFER__sendTask(s32 task);
 
+// Adds request `e` to the end of the transfer queue after filling in its type, arguments
+// and done callback; an empty queue gets it as both head and tail.
 void transfer_enqueue(REQ* e, s32 a, s32 type, s32 b, s32 c, void (*cb)(s32), s32 arg) {
     e->type = type;
     e->a = a;

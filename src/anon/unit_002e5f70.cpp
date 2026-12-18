@@ -281,6 +281,7 @@ s32 Ti__Afp__find_data_index(u32 a0, u32 a1, Ti::AfpLayout* a2) {
 
 // 002e6540, 002e6598 (were unwritten gaps): find an entry by its two id bytes; time to key position
 namespace n002e6540 {
+// Finds the AFP layout entry with type `a0` and sub type `a1`; returns it or 0.
 u8* gap_002e6540(u32 a0, u32 a1, Ti::AfpLayout* a2) asm("gap_002e6540");
 u8* gap_002e6540(u32 a0, u32 a1, Ti::AfpLayout* a2) {
     s32 n = a2->count;
@@ -800,6 +801,8 @@ void Ti__IntervalVoice__reset_timer(TiIntervalVoice* p) {
 
 // 002e73d8 (was src/anon/auto80_199_queue.cpp)
 namespace n002e73d8 {
+// Interval voice timer: counts down and, when done, plays a random voice from the table
+// on the object and restarts the timer.
 /*TARGET 002e73d8*/
 void timer_decrement(u32 a0) asm("_Z15timer_decrementj");
 void timer_decrement(u32 a0) {  // timer_decrement

@@ -38,6 +38,8 @@
 // 0025f6b8 (was src/tozawa/cmenu_item.cpp)
 namespace Tz { // method 0025f6b8
 u32 CmItem::isPadHelpVisible() asm("_ZN2Tz6CmItem16isPadHelpVisibleEv");
+// Fades out every part of the item menu (top, categories, scroll bar, warnings, stock,
+// help and pad help) in the item menu modes.
 /*TARGET 0025f6b8*/
 void CmItem::FadeOutAll() {
     u32 v0 = (u32)MenuBase::GetMode();
@@ -1464,6 +1466,8 @@ void Tz__CmItem__GetItemInfo(s32) asm("Tz__CmItem__GetItemInfo");
 s32 func_00281f18(s32) asm("func_00281f18");
 s32 func_00281f30(s32) asm("func_00281f30");
 void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32) asm("Tz__ItemInfo__MakeMsgTbl");
+// Refreshes the item menu stock list: rebuilds the message table and sets the sprites of
+// up to 20 rows.
 /*TARGET 00261fb8*/
 void Tz__CmItem__UpdateStockList(void) asm("Tz__CmItem__UpdateStockList");
 void Tz__CmItem__UpdateStockList(void) {
@@ -2008,6 +2012,8 @@ void func_00139510__97494(void*) asm("func_00139510");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 void LeaveWarn74(void) asm("_ZN2Tz6CmItem9LeaveWarnEv");
+// Hides the item menu warning windows and lists: releases the windows, closes the three
+// select lists and every registered row sprite.
 /*TARGET 00262cb8*/
 void LeaveWarn74(void) asm("_ZN2Tz6CmItem9LeaveWarnEv");
 void LeaveWarn74(void)
@@ -2063,6 +2069,8 @@ u8 cmitem_is_any_part_exist(void) {
 // 00262f18 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00262f18 {
 u32 func_00257770(...) asm("func_00257770");
+// Returns 1 if either of the two item menu list sprites is playing animation 0x129 or
+// 0x132, otherwise 0.
 /*TARGET 00262f18*/
 u32 is_state_0x129_or_0x132(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23is_state_0x129_or_0x132jjjjjjjj");
 u32 is_state_0x129_or_0x132(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

@@ -108,6 +108,8 @@ extern u64 D_0035e3c0[6] asm("D_0035e3c0");
 extern u64 D_0035e3f0[10] asm("D_0035e3f0");
 void func_003058a0(s32) asm("func_003058a0");
 void u_call0_00236200() asm("_Z16u_call0_00236200v");
+// Fills in the two fixed GIF/VIF packet headers used for texture uploads (D_0035e3c0 and
+// D_0035e3f0), then calls func_003058a0(0).
 /*TARGET 00236200*/
 void u_call0_00236200() asm("_Z16u_call0_00236200v");
 void u_call0_00236200() {
@@ -594,6 +596,8 @@ struct W1886Menu { u8 pad[4]; u32 heap; W1886Res* res; W1886Ent* ents; s32 n; W1
 void YI__IMAGE__Init(W1886GDst* d, W1886GSrc* s) asm("YI__IMAGE__Init");
 void YI__IMAGE__InitLoadImage(W1886Gra*) asm("YI__IMAGE__InitLoadImage");
 void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap) asm("_ZN2Tz9MenuBasic9SetGraResEz");
+// Sets the graphics resource of a menu: stores it and creates an image for each of its
+// entries.
 /*TARGET 00236a58*/
 void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap) asm("_ZN2Tz9MenuBasic9SetGraResEz");
 void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap)
@@ -719,6 +723,7 @@ struct Slot236 { u8 used; u8 pad[3]; s32 a; s32 b; s32 pad2; s32 x; s32 y; };
 extern Slot236 yi_image_cache_slots[] asm("yi_image_cache_slots");
 extern s32 D_0035ea40 asm("D_0035ea40");
 void init_00236d10(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
+// Inits the 64 image cache slots with their VRAM positions.
 /*TARGET 00236d10*/
 void init_00236d10(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 void init_00236d10(void*) {

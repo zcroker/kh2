@@ -35,6 +35,8 @@ extern s8 simple_stat_index asm("simple_stat_index");
 extern u8 simple_stat_table asm("simple_stat_table");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0028dac8(...) asm("func_0028dac8");
+// Fades out the simple status window by starting its fade animation from the table
+// entry, unless it is already playing.
 /*TARGET 0027e6e0*/
 void SimpleStat_FadeOut() asm("_Z13func_0027e6e0v");
 void SimpleStat_FadeOut() {
@@ -65,6 +67,8 @@ s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
 static inline void vstop(u8* o) { (*(VFn10*)((*(u8**)o) + 20))(o); }
 void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
+// Hides the simple status window: stops the main sprite and, for each of the 4 party
+// slots, every registered name, gauge and number sprite.
 /*TARGET 0027e770*/
 void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
 void Tz__SimpleStat__Leave(void) {

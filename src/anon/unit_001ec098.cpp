@@ -816,6 +816,8 @@ enum E_w1568_ed990 { E_w1568_0 = 0, E_w1568_BIG = 0x7fffffff };
 struct P1_w1568_ed990 { s32 id; s32 off; E_w1568_ed990 a; E_w1568_ed990 b; E_w1568_ed990 c; u8 two; };
 struct P2_w1568_ed990 { u8 pad[0xc]; s32* off; };
 union U_w1568_ed990 { f32 f; s32 v[3]; };
+// Effect program: on the start frame picks a random negative factor (averaged with a
+// second one if set) and lowers three values (colour or similar) by it.
 /*TARGET 001ed990*/
 void pppRandDownIV(PppPObj* obj, P1_w1568_ed990* p, P2_w1568_ed990* q) asm("pppRandDownIV");
 void pppRandDownIV(PppPObj* obj, P1_w1568_ed990* p, P2_w1568_ed990* q)

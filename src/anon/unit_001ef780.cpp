@@ -220,6 +220,8 @@ struct P { s32 id; V v; };
 extern s32 ppp_stop asm("ppp_stop");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern M* ppp_part_mng asm("ppp_part_mng");
+// Effect program: adds the program speed to a speed value on the start frame, then adds
+// the speed to the position each frame (float).
 void func_001efb58(O* o, P* p, C* c) asm("func_001efb58");
 void func_001efb58(O* o, P* p, C* c) {
     V* a = (V*)((u8*)o + c->ofs[0] + 160);
@@ -274,6 +276,8 @@ struct P { s32 id; V v; };
 extern s32 ppp_stop asm("ppp_stop");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern M* ppp_part_mng asm("ppp_part_mng");
+// Effect program: adds the program speed to a speed value on the start frame, then adds
+// the speed to the position each frame (integer).
 void func_001efc60(O* o, P* p, C* c) asm("func_001efc60");
 void func_001efc60(O* o, P* p, C* c) {
     V* a = (V*)((u8*)o + c->ofs[0] + 160);
@@ -326,6 +330,8 @@ struct P { s32 id; V v; };
 extern s32 ppp_stop asm("ppp_stop");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern M* ppp_part_mng asm("ppp_part_mng");
+// Effect program: adds the program speed to a speed value on the start frame, then adds
+// the speed to the position each frame (float).
 void func_001efd78(O* o, P* p, C* c) asm("func_001efd78");
 void func_001efd78(O* o, P* p, C* c) {
     V* a = (V*)((u8*)o + c->ofs[0] + 160);

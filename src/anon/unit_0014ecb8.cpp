@@ -736,6 +736,8 @@ u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("_Z
 // 0014ddb0: moved to src/anon/unit_0014d680.cpp
 
 extern U250Root* dk_obj2d_heap asm("dk_obj2d_heap");
+// Opens a high-score timer window: allocates and builds a timer from the 2D heap with
+// the given settings. Returns it.
 u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s1 = a4;
     u32 s2 = a1;
@@ -1412,6 +1414,8 @@ void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(void*, s32) asm("dk_sprite_set_parent");
 struct Ent506 { void (**vt)(Ent506*); u8 pad[392]; u32 a; u32 b; u8 pad2[4]; };
 struct Own506 { void (**vt)(Own506*); u8 pad[44]; u8 sub[792]; Ent506 e[13]; };
+// Forces the counter display off right away: releases its sprite, its sub sprite and
+// each of its 13 digit sprites (unlinking any paired objects first).
 /*TARGET 001506e0*/
 void dk__COUNTER__forceLeave(Own506* p) asm("dk__COUNTER__forceLeave");
 void dk__COUNTER__forceLeave(Own506* p) {
@@ -1493,6 +1497,8 @@ void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_001395a8(u8*) asm("func_001395a8");
 void YS__MESSAGEDRAW__MESSAGEDRAW(T96*, s32, u32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
+// Information window init: plays sound 34, shows the window, measures message `a` to set
+// the scroll end and waits 180 frames.
 /*TARGET 001508a0*/
 void dk__INFORMATION_WINDOW__init(u8* p, u32 a) asm("dk__INFORMATION_WINDOW__init");
 void dk__INFORMATION_WINDOW__init(u8* p, u32 a)
@@ -2513,6 +2519,8 @@ void dk__Obj2D__draw(u8*) asm("dk__Obj2D__draw");
 void func_00138c50(u8*, s32*, s32*) asm("func_00138c50");
 void func_00138cd0(u8*, s32*, s32*) asm("func_00138cd0");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
+// Draws an info number: draws the base sprite, then each digit sprite at the window
+// position plus its digit offset.
 void func_00151fe0(u8* p) asm("func_00151fe0");
 void func_00151fe0(u8* p) {
     s32 i = 0;
@@ -2665,6 +2673,8 @@ void dk__Obj2D__draw(u8*) asm("dk__Obj2D__draw");
 void func_00138c50(u8*, s32*, s32*) asm("func_00138c50");
 void func_00138cd0(u8*, s32*, s32*) asm("func_00138cd0");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
+// Draws an info number: draws the base sprite, then each digit sprite at the window
+// position plus its digit offset.
 void func_001523b8(u8* p) asm("func_001523b8");
 void func_001523b8(u8* p) {
     s32 i = 0;
@@ -2857,6 +2867,8 @@ void dk__LEVEL_UP__calcPos(u8* p, s32* x, s32* y, s32* r, s32* b, u32* fl) {
 namespace n00152910 {
 void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29levelup_info_draw_sub_messagejjjj");
 void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
+// Draws a level-up info entry: computes positions, draws the main message, the summon
+// picture and the sub message.
 /*TARGET 00152910*/
 void levelup_info_draw_entry(u32 a0) asm("_Z23levelup_info_draw_entryj");
 void levelup_info_draw_entry(u32 a0) {
@@ -2900,6 +2912,8 @@ void levelup_info_create_q1_entry(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32
 namespace n00152a30 {
 void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29levelup_info_draw_sub_messagejjjj");
 void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
+// Draws the level-up info entry for a summon option: computes positions, draws the main
+// message, the summon picture when one is set and then the sub message.
 /*TARGET 00152a30*/
 void levelup_info_draw_entry_opt_summon(u32 a0) asm("_Z34levelup_info_draw_entry_opt_summonj");
 void levelup_info_draw_entry_opt_summon(u32 spriteExLayoutArg) {

@@ -66,6 +66,8 @@ TutorialWidget::TutorialWidget(s32 a) {
 
 static inline bool is_phase(u8* w, s32 p) { return ((YsWindow*)w)->state == p; }
 
+// Tutorial window update: once the window reaches phase 3 it starts closing, and once it
+// reaches phase 7 the state becomes 2 (done). Always returns 1.
 s32 TutorialWidget::update() {
     u8* w = widget;
     YS__WINDOW_BASE__update(w);

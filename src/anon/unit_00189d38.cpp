@@ -38,6 +38,9 @@ s32 YS__LIMIT__AnmatrEffect(s32*, void*, u16, s32) asm("YS__LIMIT__AnmatrEffect"
 void func_0016cce8(s32, s32, Msg189d38*, s32, s32) asm("func_0016cce8");
 struct Obj189d38 { u8 pad0[8]; u8* owner; u8 pad[0xf0-12]; s32* list; u8 pad2[8]; u8* alt; };
 struct Arg189d38 { s32 x; u16 id; };
+// Animation trigger for an effect: starts the effect on the object unless disabled, then
+// lets the limit code handle it or sends message 16 to the object's script with the
+// effect id.
 void YS__ANMATR__TriggerEffect(Obj189d38* self, Arg189d38* arg) asm("YS__ANMATR__TriggerEffect");
 void YS__ANMATR__TriggerEffect(Obj189d38* self, Arg189d38* arg) {
     u8* owner = self->owner;

@@ -754,6 +754,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Changes the motion to `anim` with blending, clearing the queue first; uses the
+// walk/run blend when switching between those.
 void func_0017f540(u32 motion, u32 anim, f32 blend_time, f32 start_frame) {
     f32 blend_copy = blend_time;
     f32 frame_copy = start_frame;
@@ -1170,6 +1172,8 @@ f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 void func_00102788(u32, s32, s32, void (*)(void)) asm("func_00102788");
 static inline bool is_up(u8* o) { return YS_MOTION(o)->hold > 0.0f; }
 
+// Gets the root bone movement of a motion at time `t` (current time when negative): x,
+// y, z (y and z flipped) and the turn angle. Zero if the motion is off.
 f32* motion_get_root_trans(f32* out, u8* o, f32 t) {
     f32 m[16];
     u8* c;

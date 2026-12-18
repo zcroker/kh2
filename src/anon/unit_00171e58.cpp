@@ -1197,6 +1197,8 @@ u32 func_00173450(u32 a0) {
 
 // ---- 001734b0 from src/anon/auto80_199_queue.cpp
 namespace n001734b0 {
+// Background belt task: counts down and, when done, sets animation speed of the map
+// model's texture animation 2 and kills itself.
 u32 YS__trap_bg_set_uvscroll_speed_task(u32 a0) asm("_Z35YS__trap_bg_set_uvscroll_speed_taskj");
 u32 YS__trap_bg_set_uvscroll_speed_task(u32 a0) {
     u32 s0 = a0;

@@ -168,6 +168,8 @@ u64 gs_test_for_blend_mode(u32 mode, s32 flag, u8 v)
 
 // 00109f58 (from src/anon/batch_w1770.cpp)
 namespace n00109f58 {
+// Returns the GS ALPHA register value for a draw blend mode: normal blend (0x44),
+// additive (0x8000000044) or 42 for some modes when alpha is 0x80.
 u64 gs_alpha_for_blend_mode(u32 blendMode, u32 flag, u8 alpha) asm("gs_alpha_for_blend_mode");
 u64 gs_alpha_for_blend_mode(u32 blendMode, u32 flag, u8 alpha) {
     switch (blendMode) {

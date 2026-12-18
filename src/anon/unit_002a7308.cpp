@@ -136,6 +136,8 @@ s32 Tz__JmSynthe__isEnableMaterial(void) {
 
 // 002a7530 (was src/anon/auto80_199_queue.cpp)
 namespace n002a7530 {
+// Returns 1 if the synthesis page of the Journal is available (a recipe or a material is
+// known, or the synthesis flag is set), otherwise 0.
 /*TARGET 002a7530*/
 u32 Tz__JmSynthe__isEnable(void) asm("_Z22Tz__JmSynthe__isEnablev");
 u32 Tz__JmSynthe__isEnable(void) {

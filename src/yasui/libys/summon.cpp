@@ -138,6 +138,8 @@ void summon_obj_ctor(YsSumObj* o, u32 model, void* pos, f32 ang)
     kn__Friend___OVR_initialize(o);
 }
 
+// Summon constructor: builds the ally base, sets the summon vtable and flags, registers
+// it in a free summon slot and inits it.
 void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang)
 {
     kn__Friend__Friend_2(o);

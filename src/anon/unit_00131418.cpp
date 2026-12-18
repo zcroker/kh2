@@ -521,6 +521,8 @@ void func_001320a8(void) {}
 
 // 001320b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001320b0 {
+// Returns a chunk's tag (first word), read byte by byte when the chunk pointer is not
+// word aligned.
 /*TARGET 001320b0*/
 u32 kn__Chunk__getTag(u32 chunk) asm("_Z17kn__Chunk__getTagj");
 u32 kn__Chunk__getTag(u32 chunk) {  // read_u32_be
@@ -543,6 +545,8 @@ u32 kn__Chunk__getTag(u32 chunk) {  // read_u32_be
 
 // 001320f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001320f0 {
+// Returns a chunk's size, read byte by byte from offset 4 when the chunk pointer is not
+// word aligned.
 /*TARGET 001320f0*/
 u32 kn__Chunk__getSize(u32 a0) asm("_Z18kn__Chunk__getSizej");
 u32 kn__Chunk__getSize(u32 chunk) {

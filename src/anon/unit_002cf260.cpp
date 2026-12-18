@@ -1093,6 +1093,8 @@ void Ti__LFlag__set(u8*, u32, u32) asm("Ti__LFlag__set");
 s32 func_002cf270(u8*, u32) asm("func_002cf270");
 void func_002cf2b0(u8*, u32) asm("func_002cf2b0");
 void Ti__MGObj__hibernate(u8*) asm("Ti__MGObj__hibernate");
+// Requests a minigame object to sleep: on the first request frees its effect, hides it
+// and sets the sleep flag; counts the requests.
 /*TARGET 002d0c28*/
 void Ti__MGObj__hibernate_req(u8* o) asm("Ti__MGObj__hibernate_req");
 void Ti__MGObj__hibernate_req(u8* o) {

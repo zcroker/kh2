@@ -371,6 +371,8 @@ namespace n001fddf8 {
 struct In { s32 id; s32 pad; f32 x, vx, ax, y, vy, ay; };
 extern u32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
+// Effect program: moves a 2D value by its speed and the speed by its acceleration each
+// frame; on the start frame of this part, adds the starting values from the program.
 void func_001fddf8(u8* a0, In* in, PppCmd* t) asm("func_001fddf8");
 void func_001fddf8(u8* a0, In* in, PppCmd* t) {
     V* m = (V*)(((PppPObj*)(a0 + t->offs[2]))->work);

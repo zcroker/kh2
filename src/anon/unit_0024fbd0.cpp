@@ -82,6 +82,8 @@ s32 func_002891e8(u32) asm("func_002891e8");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 void func_0028ab20(void*) asm("func_0028ab20");
+// Starts the loop animation of every visible part of the LMMU menu (layout, select list,
+// item info, other windows) unless it is already looping.
 /*TARGET 0024fd28*/
 void Tz__LMMU__LoopAll(void) asm("Tz__LMMU__LoopAll");
 void Tz__LMMU__LoopAll(void) {

@@ -472,6 +472,8 @@ namespace n0023ec48 {
 
 /* ---- 0023ec48: out = obj->mtx(+128) * m (VU0) ---- */
 void kn__ModelObj__getPartMatrix(u32, u32, f32*) asm("kn__ModelObj__getPartMatrix");
+// Gets the world matrix of bone `a2` of a menu 3D model (bone matrix times the model's
+// matrix).
 /*TARGET 0023ec48*/
 f32* Tz__DrawObj__GetBoneMatrix(f32* out, u8* obj, u32 a2) asm("Tz__DrawObj__GetBoneMatrix");
 f32* Tz__DrawObj__GetBoneMatrix(f32* out, u8* obj, u32 a2) {

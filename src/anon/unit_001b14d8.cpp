@@ -275,6 +275,8 @@ extern struct { u32 a, b; } ys_light_list asm("ys_light_list");
 extern u8 ys_light_pool[] asm("ys_light_pool");
 void zero_one_word(void*) asm("_Z13zero_one_wordPv");
 void index_pool_init16(void*) asm("index_pool_init16");
+// Static init for the light effects: clears the light list and the 16 light slots and
+// resets the free slot pool.
 void YS__LIGHT__static_init_destruct(u32 a, u32 b) asm("_Z31YS__LIGHT__static_init_destructjjjj");
 void YS__LIGHT__static_init_destruct(u32 a, u32 b)
 {

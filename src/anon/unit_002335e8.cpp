@@ -487,6 +487,8 @@ struct W1761Ev { s32 type; s32 id; s32 a[6]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern W1761Ev yi_mcard_queue[64] asm("yi_mcard_queue");
+// Queues a memory card get-directory request (type 3) with six arguments in the 64-entry
+// request ring. Returns the request id.
 /*TARGET 00234188*/
 s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) asm("YI__MCARD__queue_get_dir");
 s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
@@ -702,6 +704,8 @@ namespace n00234460 {
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern Q234460 yi_mcard_queue[64] asm("yi_mcard_queue");
+// Queues a memory card write request (type 11) with its six arguments in the 64-entry
+// request ring. Returns the request id.
 /*TARGET 00234460*/
 s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("YI__MCARD__queue_write");
 s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
@@ -729,6 +733,8 @@ namespace n002344c0 {
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern Q234460 yi_mcard_queue[64] asm("yi_mcard_queue");
+// Queues a memory card delete request (type 9) with five arguments in the 64-entry
+// request ring. Returns the request id.
 /*TARGET 002344c0*/
 s32 YI__MCARD__queue_delete_ex(u32 a, u32 b, u32 c, u32 d, u32 e) asm("YI__MCARD__queue_delete_ex");
 s32 YI__MCARD__queue_delete_ex(u32 a, u32 b, u32 c, u32 d, u32 e) {

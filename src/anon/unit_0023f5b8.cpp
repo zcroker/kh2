@@ -162,6 +162,7 @@ void entry_set_field68(LayBaseObj* p, u32 a) {
 
 // 0023f778 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f778 {
+// Copies the three layout numbers into a layout message (offset 44).
 /*TARGET 0023f778*/
 void Tz__LayMsg__SetLayNum(u32 a0, u32 a1) asm("_Z21Tz__LayMsg__SetLayNumjj");
 void Tz__LayMsg__SetLayNum(u32 a0, u32 a1) {  // copy_3halfwords_44
@@ -183,6 +184,7 @@ void Tz__LayMsg__SetLayNum(u32 a0, u32 a1) {  // copy_3halfwords_44
 
 // 0023f7a8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f7a8 {
+// Copies the three sequence numbers into a layout message (offset 50).
 /*TARGET 0023f7a8*/
 void Tz__LayMsg__SetSeqNum(u32 a0, u32 a1) asm("_Z21Tz__LayMsg__SetSeqNumjj");
 void Tz__LayMsg__SetSeqNum(u32 a0, u32 a1) {  // copy_3halfwords_50
@@ -658,6 +660,8 @@ u32 global_flag_nonzero(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_flag_nonzer
 
 // 0023fd40 (was src/anon/auto80_199_queue.cpp)
 namespace n0023fd40 {
+// Sets up the memory card system with allocator `a0`: creates the buffers, resets state
+// and stores whether the card is formatted (probably) in bit 8 of the save buffer flags.
 /*TARGET 0023fd40*/
 void func_0023fd40(u32 a0) asm("_Z13func_0023fd40j");
 void func_0023fd40(u32 a0) {
@@ -790,6 +794,8 @@ extern u32 mcard_dir_entries asm("mcard_dir_entries");
 extern void* D_0035eca0 asm("D_0035eca0");
 extern void* mcard_mcsys asm("mcard_mcsys");
 void Tz__MCard__End(void) asm("_Z14Tz__MCard__Endv");
+// Shuts down the memory card system: frees the file name, save, card info and directory
+// buffers.
 /*TARGET 00240000*/
 void Tz__MCard__End(void) asm("_Z14Tz__MCard__Endv");
 void Tz__MCard__End(void) {

@@ -50,6 +50,9 @@ void dk__BgObj__ctor_a(BgObjData*, u32, u32, QWord, QWord, QWord, u32, s32, u32,
 void state_set_slot(void*, u32) asm("state_set_slot");
 void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f7f0");
 void dk__Sky__Sky(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("dk__Sky__Sky");
+// Sky constructor: builds the background object, switches to the sky vtable, sets a
+// plain white colour when no graphics slot is given (otherwise uses the slot), and
+// clears its entries and draw flags.
 void func_0015f7f0(BgObjData* o, u32 bop, const QWord& a, const QWord& b, const QWord& c, u32 task_prio, u32 gfx_slot) {
     dk__BgObj__ctor_a(o, 0, bop, a, b, c, task_prio, -1, 0, 0, 0);
     o->vt = dk_sky_vtable;
@@ -66,6 +69,9 @@ void func_0015f7f0(BgObjData* o, u32 bop, const QWord& a, const QWord& b, const 
     o->flags &= ~0x80;
     o->flags &= ~0x100;
 }
+// Sky constructor: builds the background object, switches to the sky vtable, sets a
+// plain white colour when no graphics slot is given (otherwise uses the slot), and
+// clears its entries and draw flags.
 void dk__Sky__Sky(BgObjData* o, u32 bop, const QWord& a, const QWord& b, const QWord& c, u32 task_prio, u32 gfx_slot) {
     dk__BgObj__ctor_a(o, 0, bop, a, b, c, task_prio, -1, 0, 0, 0);
     o->vt = dk_sky_vtable;
@@ -624,6 +630,8 @@ void dk__BgObj__calcMotionBoundingBox(void*) asm("dk__BgObj__calcMotionBoundingB
 void dk__BgObj__draw(void*) asm("dk__BgObj__draw");
 void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
 void dk_octree_request_draw_object(void*) asm("dk_octree_request_draw_object");
+// Background object update: recomputes the motion bounding box when it is animated, then
+// draws it and adds it to the octree draw list when visible.
 void dk__BgObj__update(BgObjData* bgobj) asm("dk__BgObj__update");
 void dk__BgObj__update(BgObjData* bgobj) {
     if ((bgobj->state & 2u) != 0u) {

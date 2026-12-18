@@ -55,6 +55,8 @@ void EFFECT_DATA::set(void* v) { reinterpret_cast<EFFECT_DATA_Layout*>(this)->va
 
 // ---- 001dc018 from src/anon/batch_w31.cpp
 namespace n001dc018 {
+// Looks up effect data by `key` in the table; writes its data and id to `a` and `b` and
+// returns true if found.
 bool ryj__EFFECT_DATA__no_search(u8** p, s32 key, u32* a, u32* b) asm("ryj__EFFECT_DATA__no_search");
 bool ryj__EFFECT_DATA__no_search(u8** p, s32 key, u32* a, u32* b) {
     RyjEffectDataHdr* t = (RyjEffectDataHdr*)*p;
@@ -85,6 +87,8 @@ s32 func_001dc088(u8** p) { return ((RyjEffectDataHdr*)*p)->count; }
 namespace n001dc098 {
 struct WHdr_w2370 { u8 pad[12]; s32 count; };
 void dpd_setup(u32) asm("_Z9dpd_setupj");
+// Sets up loaded effect data: relocates the entry pointers and sets up each particle
+// data block in the list.
 void ryj__EFFECT_DATA__Setup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23ryj__EFFECT_DATA__Setupjjjj");
 void ryj__EFFECT_DATA__Setup(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 base = a0;
@@ -529,6 +533,8 @@ void EFFECT_kill(void* e) {
 
 // ---- 001dc978 from src/anon/auto80_199_queue.cpp
 namespace n001dc978 {
+// Fades a particle effect out over `a1` frames (sets the fade flags and speed); with no
+// time given it is stopped right away.
 void func_001dc978(u32 a0, f32 a1) asm("_Z13func_001dc978jf");
 void func_001dc978(u32 ryjEffectObj, f32 a1) {
     if (0.0f < a1) {

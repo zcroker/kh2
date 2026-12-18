@@ -227,6 +227,8 @@ extern DA* ppp_data_header asm("ppp_data_header");
 extern DB* ppp_cur_pobj asm("ppp_cur_pobj");
 s32 KeVu0RndI() asm("KeVu0RndI");
 typedef void (*CB)(s32, s32, s32);
+// Effect helper: calls `cb` for `cnt` points of point group `gi`, picked at random or
+// one after another from `*pidx` (which is updated).
 /*TARGET 0021ee48*/
 void KeBornRnd2(s32 a0, s32 a1, CB cb, u16* pidx, s16 gi, u8 rnd, u8 cnt) asm("KeBornRnd2");
 void KeBornRnd2(s32 a0, s32 a1, CB cb, u16* pidx, s16 gi, u8 rnd, u8 cnt) {

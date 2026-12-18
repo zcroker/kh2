@@ -49,6 +49,8 @@ s32 KeVu0RndI(void) {  // vu_const_5f_d
 namespace n002225a8 {
 struct Ray_002225a8 { f32 ox, oy, oz, pad0; f32 dx, dy, dz, pad1; f32 r; f32 t; };
 f32 vu_sqrt_f12(f32) asm("vu_sqrt_f12");
+// Ray-sphere test: returns 1 if the ray hits the sphere and stores the distance to the
+// first hit point in `t`, otherwise 0.
 /*TARGET 002225a8*/
 s32 KeVu0ItrsBallLine(Ray_002225a8* s) asm("KeVu0ItrsBallLine");
 s32 KeVu0ItrsBallLine(Ray_002225a8* s) {

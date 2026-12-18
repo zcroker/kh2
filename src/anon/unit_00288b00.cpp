@@ -284,6 +284,7 @@ void Tz__Select__SetSeqNum(S1592b* s, s32 i, u8 sel, u8 f1, s32 x, u8 f2, s32 y)
 
 // 002890e0 (was src/anon/auto80_199_queue.cpp)
 namespace n002890e0 {
+// Sets the sequence number of every item in the selection list with the same arguments.
 /*TARGET 002890e0*/
 void func_002890e0(Obj_002890e0* self, u32 a1, s32 a2, u32 a3, s32 a4) asm("_Z13func_002890e0P12Obj_002890e0jiji");
 void func_002890e0(Obj_002890e0* self, u32 a1, s32 a2, u32 a3, s32 a4) {
@@ -1516,6 +1517,8 @@ void Tz__LaySeqMess__SetSeqNum(u8*, u32) asm("Tz__LaySeqMess__SetSeqNum");
 u8* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s32, s32) asm("YI__LAYOUT__SearchSequence");
 void func_0028dd28(u8*, u32) asm("func_0028dd28");
+// Layout sequence message: creates the message sprite, stores its layout and sequence
+// numbers and picks the entry matching the current layout sequence.
 /*TARGET 0028b520*/
 void Tz__LaySeqMess__create(u8* p, u32 a, u32 b, u32 c, u32 id, u32 x, u32 y, u32 z, u32 w) asm("Tz__LaySeqMess__create");
 void Tz__LaySeqMess__create(u8* p, u32 a, u32 b, u32 c, u32 id, u32 x, u32 y, u32 z, u32 w)
@@ -1809,6 +1812,8 @@ void Tz__ScrollBar__ctor(u32* p) {
 
 // 0028ba20 (was src/anon/auto80_199_queue.cpp)
 namespace n0028ba20 {
+// Scroll bar release: stops its sprite if shown, then deletes the sprite and clears the
+// pointer.
 /*TARGET 0028ba20*/
 void scrollbar_release(Obj_0028ba20* self) asm("_Z17scrollbar_releaseP12Obj_0028ba20");
 void scrollbar_release(Obj_0028ba20* self) {
@@ -1831,6 +1836,8 @@ void scrollbar_release(Obj_0028ba20* self) {
 
 // 0028ba80 (was src/anon/auto80_199_queue.cpp)
 namespace n0028ba80 {
+// Scroll bar destructor: stops the bar's sprite if it is shown, then deletes it through
+// its vtable and clears the pointer.
 /*TARGET 0028ba80*/
 void Tz__ScrollBar__dtor(Obj_0028ba80* self) asm("_Z19Tz__ScrollBar__dtorP12Obj_0028ba80");
 void Tz__ScrollBar__dtor(Obj_0028ba80* self) {

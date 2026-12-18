@@ -455,6 +455,8 @@ extern s32 ppp_stop asm("ppp_stop");
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern Sub ke_lns_default_head asm("ke_lns_default_head");
 void KeVu0CopyVecXYZ(Sub*, u8*) asm("KeVu0CopyVecXYZ");
+// Effect program: on the start frame stores three values and links to a parent part (or
+// none), then copies the position.
 /*TARGET 001f4eb8*/
 void pppKeThTp(Obj* obj, In* in, Ctx* ctx) asm("pppKeThTp");
 void pppKeThTp(Obj* obj, In* in, Ctx* ctx) {

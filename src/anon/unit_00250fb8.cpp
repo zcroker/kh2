@@ -52,6 +52,8 @@ extern "C" u32 cana_top_sel;
 extern "C" u32 cana_sel;
 s32 call4_w256(u32) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 iscreated_w256(u32) asm("_ZN2Tz6Select9isCreatedEz");
+// Returns early as soon as any part of the CANA menu (layout, cursor, windows, new
+// marks, select lists) still exists. Probably used as an "is anything left" check.
 /*TARGET 00250fb8*/
 void Tz__CANA__isExistAll(void) asm("Tz__CANA__isExistAll");
 void Tz__CANA__isExistAll(void) {
@@ -82,6 +84,8 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__CANA__Control() asm("Tz__CANA__Control");
 void Tz__CANA__Draw() asm("Tz__CANA__Draw");
+// CANA menu pause thread: loads its data, sets it up, then runs control and draw every
+// frame until the menu exits.
 /*TARGET 002510d0*/
 void CANA::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
@@ -672,6 +676,8 @@ void cana_set_msg_by_index(s32 i) {
 
 // 00251f40 (was src/anon/auto80_199_queue.cpp)
 namespace n00251f40 {
+// Creates the message cursor sprite of the CANA menu (message 18405, centered) if it
+// does not exist yet.
 /*TARGET 00251f40*/
 void cana_create_msg_cursor(void) asm("_Z22cana_create_msg_cursorv");
 void cana_create_msg_cursor(void) {
@@ -1027,6 +1033,8 @@ void func_00239700(u8*) asm("func_00239700");
 u8* func_00103eb0() asm("func_00103eb0");
 void func_00252890() asm("func_00252890");
 void func_00102818_2760(u32, u32, u32, void (*)(), u32) asm("TASK_MANAGER__create_thread");
+// ALCA menu init: sets menu mode, clears state, allocates the message sprite and creates
+// the menu task.
 /*TARGET 00252760*/
 void Tz__ALCA__Init() asm("Tz__ALCA__Init");
 void Tz__ALCA__Init() {
@@ -1177,6 +1185,8 @@ void Tz__MenuBase__SaveMode() asm("Tz__MenuBase__SaveMode");
 s32 func_00287db0() asm("func_00287db0");
 extern void* alca_layout asm("alca_layout");
 extern void* D_0035eea8 asm("D_0035eea8");
+// ALCA menu update by mode: on exit request leaves pause when everything is gone;
+// otherwise runs the layout wait, the control or the exit wait.
 /*TARGET 00252ad8*/
 s32 alca_update_by_mode(void) asm("alca_update_by_mode");
 s32 alca_update_by_mode(void) {

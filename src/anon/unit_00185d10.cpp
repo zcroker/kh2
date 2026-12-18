@@ -160,6 +160,9 @@ void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__ctor_
 
 // 185ed8
 namespace src6 {
+// Battle object base constructor: builds the standard object, sets the battle object
+// vtable, sets up its target and attack slots and clears the hit-back, prize and status
+// fields.
 void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__ctor_base");
 void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__STDOBJ__STDOBJ_base(p, a1, a2, a3);
@@ -180,6 +183,8 @@ void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) {
 
 // 185f70
 namespace src6 {
+// Battle object constructor: builds the standard object, sets the battle object vtable,
+// sets up its target and attack slots and clears the hit-back, prize and status fields.
 void YS__BTLOBJ__BTLOBJ(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__BTLOBJ");
 void YS__BTLOBJ__BTLOBJ(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__STDOBJ__STDOBJ_base(p, a1, a2, a3);
@@ -865,6 +870,9 @@ void YS__BTLOBJ__set_hitback(u8*, Mv*, f32) asm("YS__BTLOBJ__set_hitback");
 
 // 186988
 namespace src20 {
+// Large damage reaction: picks the front or back knock motion depending on the hit
+// direction, faces the object, starts the motion, applies the hit-back push and marks
+// the hit as handled.
 void YS__BTLOBJ__exec_damage_large(u8* p, Mv* m, f32 f) asm("YS__BTLOBJ__exec_damage_large");
 void YS__BTLOBJ__exec_damage_large(u8* p, Mv* m, f32 f) {
     Vq t;
@@ -979,6 +987,8 @@ static inline u32 pos186(f32 f) { return 0.0f < f; }
 
 // 186b90
 namespace src22 {
+// Returns the hit-back movement for this frame and lets it fade out (scaled by 0.9 per
+// frame); clears it when it drops below 1.
 Vec4* YS__BTLOBJ__exec_hitback(Vec4* out, u8* o) asm("YS__BTLOBJ__exec_hitback");
 Vec4* YS__BTLOBJ__exec_hitback(Vec4* out, u8* o) {
     f32 f = YS_BTL(o)->hitback[3];
@@ -1282,6 +1292,8 @@ s32 YS__BTLOBJ___turn_to_target(W1825Act* o, W1825Tgt* t, f32 r) asm("_Z27YS__BT
 
 // 186ec0
 namespace src27 {
+// Returns 1 if the battle object withstands the hit `p` without the damage reaction
+// (super armour flags, unless it is a boss-killing blow), otherwise 0.
 s32 YS__BTLOBJ___OVR_is_withstand(W1825Obj* o, W1825Oth* p) asm("YS__BTLOBJ___OVR_is_withstand");
 s32 YS__BTLOBJ___OVR_is_withstand(W1825Obj* o, W1825Oth* p)
 {
@@ -1596,6 +1608,8 @@ s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) asm("_Z18YS__BTLOBJ__add_mpj
 
 // 187650
 namespace src34 {
+// Adds `n` to the object's MP. Returns 0 without a stat sheet or when locked. If the
+// result would go below zero it triggers MP recharge instead. Returns the change made.
 s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) asm("_Z18YS__BTLOBJ__add_mpjjjj");
 s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) {
     u8* t = YS_BTL(o)->sheet_p;
@@ -2126,6 +2140,8 @@ void act_owner_vm_syscallback(W1804Obj*, s32, W1804Loc*, s32) asm("act_owner_vm_
 
 // 187fd8
 namespace src46 {
+// Starts action `d` on the object: duplicates the action's script VM, stores the action
+// and its flags, and calls the start callback.
 void YS__ACT__start(W1804Obj* o, W1804Desc* d) asm("YS__ACT__start");
 void YS__ACT__start(W1804Obj* o, W1804Desc* d)
 {
@@ -2216,6 +2232,8 @@ void YS__ACT__push(u32 a0, u32 a1) {
 
 // 188250
 namespace src7 {
+// Pushes action `a1` on the action stack and marks the slot just before the read
+// position (in the 16-entry ring) as a child action.
 void YS__ACT__child_push(u32 a0, u32 a1) asm("YS__ACT__child_push");
 void YS__ACT__child_push(u32 a0, u32 a1) {
     u32 s0 = a0;

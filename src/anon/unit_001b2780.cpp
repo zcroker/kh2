@@ -1004,6 +1004,7 @@ u32 YS__PIERROT__PIERROT(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 
 // 001b3c00 (was src/anon/auto80_199_queue.cpp)
 namespace n001b3c00 {
+// Gives the object its own copy of enemy stat sheet `enemyId`, freeing the old one.
 /*TARGET 001b3c00*/
 void func_001b3c00(u32 ownerArg, u32 enemyIdArg) asm("_Z13func_001b3c00jj");
 void func_001b3c00(u32 ownerArg, u32 enemyIdArg) {
@@ -1025,6 +1026,8 @@ void func_001b3c00(u32 ownerArg, u32 enemyIdArg) {
 
 // 001b3c58 (was src/anon/auto80_199_queue.cpp)
 namespace n001b3c58 {
+// Gives the Pierrot object its own copy of enemy stat sheet `enemyId`, freeing the old
+// one.
 /*TARGET 001b3c58*/
 void YS__PIERROT__dup_sheet(u32 ownerArg, u32 enemyIdArg) asm("_Z22YS__PIERROT__dup_sheetjj");
 void YS__PIERROT__dup_sheet(u32 ownerArg, u32 enemyIdArg) {

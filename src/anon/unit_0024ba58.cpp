@@ -34,6 +34,9 @@ u32 func_0028ddd8(u32) asm("func_0028ddd8");
 void func_001395f8(u8*) asm("func_001395f8");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_002b4388(void*, E_w271*, s32) asm("func_002b4388");
+// Sets up the two-option select of the HBTE menu: adds both items with their messages
+// and offsets, sets text alignment and font, puts the cursor on the selected one and
+// shows its help text.
 /*TARGET 0024ba58*/
 void Tz__HBTE__SetupSel(void) asm("Tz__HBTE__SetupSel");
 void Tz__HBTE__SetupSel(void) {
@@ -71,6 +74,8 @@ s32 func_0023f0c0(void*) asm("func_0023f0c0");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028ab20(void*) asm("func_0028ab20");
+// Starts the loop animation of every visible part of the HBTE menu (layout, select list,
+// item info, other windows) unless it is already looping.
 /*TARGET 0024bbb0*/
 void Tz__HBTE__LoopAll(void) asm("Tz__HBTE__LoopAll");
 void Tz__HBTE__LoopAll(void) {
@@ -416,6 +421,8 @@ extern void* hbte_item_info_layout asm("hbte_item_info_layout");
 extern void* hbte_help_msg asm("hbte_help_msg");
 extern W268E36 D_00372030[] asm("D_00372030");
 extern W268E36 D_003720a0[] asm("D_003720a0");
+// HBTE menu selector draw: when the cursor moves, redraws the highlight, updates the
+// item info and seen mark, moves the cursor and shows the help text.
 /*TARGET 0024c420*/
 void Tz__HBTE__DrawSelector(void* a0, s32 a1, s32 a2) asm("Tz__HBTE__DrawSelector");
 void Tz__HBTE__DrawSelector(void* a0, s32 a1, s32 a2)
@@ -730,6 +737,8 @@ void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void Tz__SmHelpMsg__dtor(void*) asm("Tz__SmHelpMsg__dtor");
 void func_00106450(void*) asm("func_00106450");
+// Frees the TTPT menu: its select lists, layouts, help message and other message
+// objects.
 void func_0024cbd8(void) asm("func_0024cbd8");
 void func_0024cbd8(void) {
     void* p;

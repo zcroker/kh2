@@ -1035,6 +1035,8 @@ s32 cmstat_sum_sheet_item_field7(u32 a) {
 // 002671e8 (was src/anon/batch_w43.cpp)
 namespace n002671e8 {
 extern u8* cm_stat_work asm("cm_stat_work");
+// Returns the bit index of the `n`th set bit on the current page (10 bits per page) of
+// the status menu mask, or -1.
 /*TARGET 002671e8*/
 s32 find_free_bit_index(s32 n) asm("find_free_bit_index");
 s32 find_free_bit_index(s32 n) {  // find_free_bit_index
@@ -1170,6 +1172,8 @@ extern s32 D_0035f010_x8940 asm("cm_top_party_info");
 u16* func_0026b850(s32) asm("func_0026b850");
 s32 func_002670a0_x8942(s32) asm("cmstat_mask_nth_set_bit");
 s32 Tz__PartyInfo__GetNameId(s32, s32) asm("Tz__PartyInfo__GetNameId");
+// Returns the message id shown for status menu row `a`: the character name, an entry
+// from the stats table, a fixed message or a party member's name.
 /*TARGET 00267408*/
 s32 Tz__CmStat__GetSelMsg(s32 a) asm("Tz__CmStat__GetSelMsg");
 s32 Tz__CmStat__GetSelMsg(s32 a) {
@@ -1193,6 +1197,7 @@ s32 Tz__CmStat__GetSelMsg(s32 a) {
 // 002674b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002674b8 {
 extern u32 cm_stat_work asm("cm_stat_work");
+// Counts the set bits in the 10-bit status menu mask.
 /*TARGET 002674b8*/
 u32 cmstat_mask_count_bits() asm("_Z22cmstat_mask_count_bitsv");
 u32 cmstat_mask_count_bits() {

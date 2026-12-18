@@ -720,6 +720,8 @@ Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) {
 // 0031a260 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0031a260 {
 void dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
+// Sets the parent of a sprite and unlinks it again if the parent is gone; also clears
+// its parent sequence the same way.
 /*TARGET 0031a260*/
 void dk_sprite_set_parent(u8* s0, u32 a1) asm("dk_sprite_set_parent");
 void dk_sprite_set_parent(u8* sprite, u32 parent) {
@@ -835,6 +837,7 @@ extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 void func_00239870(void*) asm("func_00239870");
 void func_002361d0(void*) asm("func_002361d0");
 void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
+// Treasure box info window destructor: destroys its sprite parts.
 /*TARGET 0031a3d8*/
 void dk__TREASURE_BOX_INFO__dtor(u8* p) asm("dk__TREASURE_BOX_INFO__dtor");
 void dk__TREASURE_BOX_INFO__dtor(u8* p)
@@ -864,6 +867,8 @@ void func_00239870(u8*) asm("func_00239870");
 void func_002361d0(u8*) asm("func_002361d0");
 void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 typedef void (*FreeFn)(u8*, u8*);
+// Deleting destructor of the treasure box info window: destroys its sprite parts and
+// frees it.
 /*TARGET 0031a460*/
 void dk__TREASURE_BOX_INFO__dtor_delete(u8* p) asm("dk__TREASURE_BOX_INFO__dtor_delete");
 void dk__TREASURE_BOX_INFO__dtor_delete(u8* p)
@@ -959,6 +964,8 @@ extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00239870(u8*) asm("func_00239870");
 void func_002361d0(u8*) asm("func_002361d0");
 void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
+// Deleting destructor of the treasure event info window: destroys its sprite parts and
+// frees it.
 /*TARGET 0031a628*/
 void dk__TREASURE_EVENT_INFO__dtor_delete(u8* p) asm("dk__TREASURE_EVENT_INFO__dtor_delete");
 void dk__TREASURE_EVENT_INFO__dtor_delete(u8* p)

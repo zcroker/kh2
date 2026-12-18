@@ -946,6 +946,8 @@ void func_002fd188(void (*)(void)) asm("atexit");
 void fmatrix_set_identity(W1816Mx*) asm("fmatrix_set_identity");
 void* func_001dc648(W1816Vs*) asm("_ZN3ryj6EFFECT5angleEv");
 void func_0011b7b0(W1816Mx*, void*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
+// Script call "effect dir": turns the forward vector (0,0,1) by the object's angle and
+// stores the result as the object's effect direction.
 void YS__trap_effect_dir(W1816Hd* o) asm("YS__trap_effect_dir");
 void YS__trap_effect_dir(W1816Hd* o) {
     if (!D_004f6370) {

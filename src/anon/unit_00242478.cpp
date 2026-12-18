@@ -169,6 +169,8 @@ void MenuSound::PlayBgSE(s32) { menu_sound_bg_se = SOUND__createSe(); }
 // 002426a0 (was src/tozawa/menu_sound.cpp)
 namespace Tz { // method 002426a0
 extern u32 menu_sound_bg_se asm("menu_sound_bg_se");
+// Stops a menu background sound: `which` 0 means the stored one; destroys it if playing
+// and clears the stored id.
 /*TARGET 002426a0*/
 void MenuSound::StopBgSE(u32 which) {
     u32 s16 = which;
@@ -295,6 +297,8 @@ struct Flags { u16 a; u16 b; u32 f0 : 1; u32 f1 : 2; u32 f3 : 1; u32 f4 : 1; u32
 u8* func_001058e8(void) asm("func_001058e8");
 void memset(void*, s32, s32) asm("memset");
 extern u8 config_flags[] asm("config_flags");
+// Resets the config options in the save data to their defaults and clears the config
+// flags.
 /*TARGET 00242880*/
 void Tz__Config__Init(void) asm("Tz__Config__Init");
 void Tz__Config__Init(void) {
@@ -1072,6 +1076,8 @@ void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void Tz__SmHelpMsg__dtor(void*) asm("Tz__SmHelpMsg__dtor");
 void func_00106450(void*) asm("func_00106450");
+// Frees the HEFT menu: its select lists, layouts, help message and other message
+// objects.
 void func_00243500(void) asm("func_00243500");
 void func_00243500(void) {
     void* p;
@@ -1101,6 +1107,8 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__HEFT__Control() asm("Tz__HEFT__Control");
 void Tz__HEFT__Draw() asm("Tz__HEFT__Draw");
+// HEFT menu pause thread: loads its data, sets it up, then runs control and draw every
+// frame until the menu exits.
 /*TARGET 002436d0*/
 void HEFT::PauseThread(TASK* a0) {
     u32 task = (u32)a0;
@@ -1442,6 +1450,8 @@ void Tz__HEFT__LeaveAll(void) asm("Tz__HEFT__LeaveAll");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__HEFT__CtrlTop(void) asm("Tz__HEFT__CtrlTop");
 void func_002442b8(void) asm("func_002442b8");
+// HEFT menu control: on exit request, once all lists and sprites are gone it hides the
+// menu and leaves pause (returns 1); otherwise runs the top page or the select page.
 /*TARGET 00244068*/
 s32 Tz__HEFT__Control(void) asm("Tz__HEFT__Control");
 s32 Tz__HEFT__Control(void) {

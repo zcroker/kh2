@@ -259,6 +259,7 @@ void sa__ROUND_NUMBER__destroy(u8* p) {
     }
 }
 
+// Round number update: if the main sprite is gone, updates the three digit sprites.
 void sa__ROUND_NUMBER__update(u8* self) {
     if (dk_obj2d_is_registered(*(u8**)(self + 24)) != 0) {
         return;

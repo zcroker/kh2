@@ -126,6 +126,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
+// Effect program: builds the part matrix from an X-Y-Z rotation, scales its axes and
+// sets its translation.
 /*TARGET 001f0cd8*/
 void func_001f0cd8(u8* base, u32 unused, u8* desc) asm("func_001f0cd8");
 void func_001f0cd8(u8* base, u32 unused, u8* desc)
@@ -213,6 +215,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
+// Effect program: builds the part matrix from a Y-Z-X rotation, scales its axes and sets
+// its translation.
 /*TARGET 001f0f90*/
 void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopYZX");
 void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc)
@@ -248,6 +252,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
+// Effect program: builds the part matrix from a Z-X-Y rotation, scales its axes and sets
+// its translation.
 /*TARGET 001f1078*/
 void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopZXY");
 void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc)
@@ -283,6 +289,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
+// Effect program: builds the part matrix from a Z-Y-X rotation, scales its axes and sets
+// its translation.
 /*TARGET 001f1160*/
 void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopZYX");
 void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc)

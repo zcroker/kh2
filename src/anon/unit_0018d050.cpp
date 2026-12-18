@@ -981,6 +981,9 @@ void* ryj__PAX__start(u32, u32, s32, s32, s32, s32) asm("ryj__PAX__start");
 W93Vec* func_001dc5f8(void*) asm("func_001dc5f8");
 void YS__HITMARK__Add(void*) asm("YS__HITMARK__Add");
 void set_flag_80_when_ne2(W93Hdr*) asm("set_flag_80_when_ne2");
+// Draws the "reflect" spark where two attacks clash: unless either is already marked,
+// starts effect (x, y) at a point between them, adds it as a hit mark and marks both
+// attacks.
 void YS__ATTACK_WORK__draw_refmark(W93Act* a, u32 x, u32 y, W93Act* b) asm("YS__ATTACK_WORK__draw_refmark");
 void YS__ATTACK_WORK__draw_refmark(W93Act* a, u32 x, u32 y, W93Act* b)
 {
@@ -1115,6 +1118,8 @@ s32 YS__ATTACK__is_strike(u8*, u8*) asm("YS__ATTACK__is_strike");
 s32 YS__ATTACK__is_guard(u8*) asm("YS__ATTACK__is_guard");
 u32 YS__OBJCLSN__check_collision(u32, u8*) asm("YS__OBJCLSN__check_collision");
 void YS__ATTACK_WORK__hit(Ent18e*, u8*, u32) asm("YS__ATTACK_WORK__hit");
+// Attack check pass: for every battle object that can be hit, tests each active attack
+// in the list against its collision and handles the hits.
 void YS__ATTACK_WORK_MANAGER__check(List18e* l) asm("YS__ATTACK_WORK_MANAGER__check");
 void YS__ATTACK_WORK_MANAGER__check(List18e* l) {
     u8* e = 0;
@@ -1148,6 +1153,8 @@ u32 YS__ATTACK__Each(u32 attack) {
 // 0018ee28 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018ee28 {
 extern u32 ys_attack_list asm("ys_attack_list");
+// Steps through the attack list to the next magic attack (flag 0x100) after `attack`;
+// with `attack` 0 it starts at the head. Returns 0 at the end.
 u32 YS__ATTACK__EachMagic(u32 attack) asm("YS__ATTACK__EachMagic");
 u32 YS__ATTACK__EachMagic(u32 attack) {
     u32 t6 = ys_attack_list;
