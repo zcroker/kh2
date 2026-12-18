@@ -46,7 +46,7 @@ struct Pl10b978 {
     u32 f2936; u32 flags; u8 pad2[3120 - 2944]; u8 m3120[8]; u8 m3128[40]; u32 f3168; u32 f3172;
     u8 pad3[3280 - 3176]; s32 f3280; u32 f3284[7]; u8 pad4[3324 - 3312]; u32 f3324;
 };
-extern u8 D_00345c08[] asm("D_00345c08");
+extern u8 kn_friend_vtable[] asm("kn_friend_vtable");
 extern const Pair10b978 D_0036a440 asm("D_0036a440");
 extern const Pair10b978 D_0036a448 asm("D_0036a448");
 extern const Pair10b978 D_0036a450 asm("D_0036a450");
@@ -76,7 +76,7 @@ void kn__Friend__Friend_2(Pl10b978* p) asm("kn__Friend__Friend_2");
 void kn__Friend__Friend_2(Pl10b978* p)
 {
     YS__FRIEND__ctor_base__10b978(p);
-    p->vt = (u32)D_00345c08;
+    p->vt = (u32)kn_friend_vtable;
     CtorM10b978(p->m3120);
     p->f2896 = 0;
     p->pair.a = D_0036a440.a;
@@ -181,7 +181,7 @@ struct Pl10c078 {
     u32 f2936; u32 flags; u8 pad2[3120 - 2944]; u8 m3120[8]; u8 m3128[40]; u32 f3168; u32 f3172;
     u8 pad3[3280 - 3176]; s32 f3280; u32 f3284[7]; u8 pad4[3324 - 3312]; u32 f3324;
 };
-extern u8 D_00345c08[] asm("D_00345c08");
+extern u8 kn_friend_vtable[] asm("kn_friend_vtable");
 extern const Pair10c078 D_0036a440_x11763 asm("D_0036a440");
 extern const Pair10c078 D_0036a448_x11764 asm("D_0036a448");
 extern const Pair10c078 D_0036a450_x11765 asm("D_0036a450");
@@ -210,7 +210,7 @@ void kn__Friend__Friend(Pl10c078* p) asm("kn__Friend__Friend");
 void kn__Friend__Friend(Pl10c078* p)
 {
     YS__FRIEND__ctor_base__10c078(p);
-    p->vt = (u32)D_00345c08;
+    p->vt = (u32)kn_friend_vtable;
     CtorM10c078(p->m3120);
     p->f2896 = 0;
     p->pair.a = D_0036a440_x11763.a;

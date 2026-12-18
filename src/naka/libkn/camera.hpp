@@ -6,7 +6,7 @@ namespace kn {
 
 // kn::Camera object, 0x90 bytes (the static camera tables step by 0x90).
 struct CameraLayout {
-    u32 vptr;               // 0x00: D_0033cc50 (Camera vtable)
+    u32 vptr;               // 0x00: kn_camera_vtable (Camera vtable)
     char _pad4[12];
     f32 viewMatrix[4][4];   // 0x10: written by calcViewMatrix
     f32 positionX;          // 0x50: eye position (quadword)

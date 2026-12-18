@@ -15,7 +15,7 @@ struct DrawArgY { u16 a; u8 b; };
 
 extern "C" {
 extern u8 menu_obj_widget_vtable[];
-extern u8 D_003637e0[];
+extern u8 menu_widget_vtable[];
 extern f32 dk_vsync_func_frame_time;
 void menu__Widget__ctor(u8*);
 void YS__OBJDATA__clear(u8*);
@@ -92,7 +92,7 @@ static inline void ViewFini(u8* p) {
     ((void (*)(void*, u32, u32))(*(void***)v)[10])(v, ((MenuObjWidget*)p)->field_28, ((MenuObjWidget*)p)->model);
     func_00106ac8(p + 80);
     func_001a9350(p + 44);
-    *(u32*)p = (u32)D_003637e0;
+    *(u32*)p = (u32)menu_widget_vtable;
 }
 
 void func_002eec58(u8* p) {

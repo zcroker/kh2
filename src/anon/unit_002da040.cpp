@@ -432,7 +432,7 @@ namespace n002daa50 {
 void obj_init_field1416_bit800(u32*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
 void Ti__LFlag__set(void*, u32, u32) asm("Ti__LFlag__set");
-extern u8 D_00362858[] asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable[] asm("ti_mg_hachimitsu_gim_obj_vtable");
 /*TARGET 002daa50*/
 // 0x002d28f8: definition moved into src/anon/unit_002d2498.cpp
 
@@ -441,7 +441,7 @@ void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj_2(u32* p, u32 a, u32 b) asm("Ti_
 
 void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj_2(u32* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 3, b);  // obj_init_field1416_bit800
-    *(void**)p = D_00362858;
+    *(void**)p = ti_mg_hachimitsu_gim_obj_vtable;
     Ti__LFlag__set((u8*)p + 2800, 1, 0);
 }
 }  // namespace n002daa50
@@ -450,7 +450,7 @@ void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj_2(u32* p, u32 a, u32 b) {
 namespace n002daa98 {
 void obj_init_field1416_bit800(void*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
-extern u8 D_00362858[] asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable[] asm("ti_mg_hachimitsu_gim_obj_vtable");
 void Ti__LFlag__set(void*, u32, u32) asm("Ti__LFlag__set");
 /*TARGET 002daa98*/
 // 0x002d1270: definition moved into src/anon/unit_002cf260.cpp
@@ -460,7 +460,7 @@ void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj(u8* p, u32 a, u32 b) asm("Ti__MG
 
 void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 3, b);  // obj_init_field1416_bit800
-    *(void**)p = D_00362858;
+    *(void**)p = ti_mg_hachimitsu_gim_obj_vtable;
     Ti__LFlag__set(p + 2800, 1, 0);
 }
 }  // namespace n002daa98
@@ -468,7 +468,7 @@ void Ti__MGHachimitsuGimObj__MGHachimitsuGimObj(u8* p, u32 a, u32 b) {
 // 002daae0 (was never written: gap function)
 namespace n002daae0 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -491,7 +491,7 @@ struct B { u8 pad[0x8078]; f32 mn[3]; f32 mx[3]; };
 u32 func_002daae0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002daae0");
 u32 func_002daae0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362858;
+    r15 = (u32)&ti_mg_hachimitsu_gim_obj_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
@@ -502,7 +502,7 @@ u32 func_002daae0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002dab08 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002dab08 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 /*TARGET 002dab08*/
 // 0x002d73f0: definition moved into src/anon/unit_002d6f70.cpp
 
@@ -511,7 +511,7 @@ u32 Ti__MGHachimitsuGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MG
 
 u32 Ti__MGHachimitsuGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362858;
+    r15 = (u32)&ti_mg_hachimitsu_gim_obj_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
@@ -523,7 +523,7 @@ u32 Ti__MGHachimitsuGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002dab30 {
 void func_00105110(void*) asm("func_00105110");
 void Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
-extern u32 D_00362858 asm("D_00362858");
+extern u32 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 /*TARGET 002dab30*/
 // 0x002a92a0: definition moved into src/anon/unit_002a92a0.cpp
 
@@ -531,7 +531,7 @@ void Ti__MGHachimitsuGimObj__dtor_delete(void** p) asm("Ti__MGHachimitsuGimObj__
 // 0x002a92a0: definition moved into src/anon/unit_002a92a0.cpp
 
 void Ti__MGHachimitsuGimObj__dtor_delete(void** p) {
-    *p = &D_00362858;
+    *p = &ti_mg_hachimitsu_gim_obj_vtable;
     Ti__MGObj__dtor_2(p);
     func_00105110(p);
 }
@@ -540,7 +540,7 @@ void Ti__MGHachimitsuGimObj__dtor_delete(void** p) {
 // 002dab68 (was never written: gap function)
 namespace n002dab68 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -588,7 +588,7 @@ void YS__OBJ__VTABLE_MGHachimitsuGimObj__exec(BD_VALUE* bd) { YS__OBJ___OVR_exec
 // 002dabe8 (was never written: gap function)
 namespace n002dabe8 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -717,7 +717,7 @@ void Ti__MGHachimitsuGopher__dtor_delete(void** p) {
 // 002dad78 (was never written: gap function)
 namespace n002dad78 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -887,7 +887,7 @@ void Ti__MGHachimitsuGopher___OVR_exec(u8* o) {
 // 002db188 (was never written: gap function)
 namespace n002db188 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -1037,7 +1037,7 @@ void Ti__MGHachimitsuGopher__separate(O2db210* o)
 // 002db4b0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002db4b0 {
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z46Ti__MGHachimitsuYukidama__MGHachimitsuYukidamajjjjjjjj");
-extern u8 D_00362738 asm("D_00362738");
+extern u8 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
 u32 obj_init_field1416_bit800(u32 a0) asm("_Z25obj_init_field1416_bit800j");
 /*TARGET 002db4b0*/
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z46Ti__MGHachimitsuYukidama__MGHachimitsuYukidamajjjjjjjj");
@@ -1047,7 +1047,7 @@ u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32 a0, u32 a1, u32 a2, u32 a
     r6 = (u32)((s32)0u + (1));
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))obj_init_field1416_bit800)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362738;
+    r15 = (u32)&ti_mg_hachimitsu_yukidama_vtable;
     r14 = (u32)((s32)0u + (-1));
     *(u32*)((u32)r16 + (s32)(2836)) = r14;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
@@ -1057,7 +1057,7 @@ u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32 a0, u32 a1, u32 a2, u32 a
 
 // 002db4f0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002db4f0 {
-extern u8 D_00362738 asm("D_00362738");
+extern u8 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
 u32 obj_init_field1416_bit800(u32 a0) asm("_Z25obj_init_field1416_bit800j");
 /*TARGET 002db4f0*/
 u32 Ti__MGHachimitsuPod__MGHachimitsuPod(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z36Ti__MGHachimitsuPod__MGHachimitsuPodjjjjjjjj");
@@ -1067,7 +1067,7 @@ u32 Ti__MGHachimitsuPod__MGHachimitsuPod(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4,
     r6 = (u32)((s32)0u + (1));
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))obj_init_field1416_bit800)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362738;
+    r15 = (u32)&ti_mg_hachimitsu_yukidama_vtable;
     r14 = (u32)((s32)0u + (-1));
     *(u32*)((u32)r16 + (s32)(2836)) = r14;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
@@ -1079,12 +1079,12 @@ u32 Ti__MGHachimitsuPod__MGHachimitsuPod(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4,
 namespace n002db530 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32, u32, u32, u32) asm("_Z32Ti__MGHachimitsuYukidama__dtor_2jjjj");
-extern u8 D_00362738 asm("D_00362738");
+extern u8 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
 /*TARGET 002db530*/
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32Ti__MGHachimitsuYukidama__dtor_2jjjj");
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362738;
+    r15 = (u32)&ti_mg_hachimitsu_yukidama_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
@@ -1095,12 +1095,12 @@ u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002db558 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002db558 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
-extern u8 D_00362738 asm("D_00362738");
+extern u8 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
 /*TARGET 002db558*/
 u32 Ti__MGHachimitsuYukidama__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30Ti__MGHachimitsuYukidama__dtorjjjj");
 u32 Ti__MGHachimitsuYukidama__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362738;
+    r15 = (u32)&ti_mg_hachimitsu_yukidama_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
@@ -1113,12 +1113,12 @@ namespace n002db580 {
 void func_00105110(void*) asm("func_00105110");
 // 0x002bec38: definition moved into src/anon/unit_002bebd0.cpp
 
-extern u32 D_00362738 asm("D_00362738");
+extern u32 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
 void Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 /*TARGET 002db580*/
 void Ti__MGHachimitsuYukidama__dtor_delete(void** p) asm("Ti__MGHachimitsuYukidama__dtor_delete");
 void Ti__MGHachimitsuYukidama__dtor_delete(void** p) {
-    *p = &D_00362738;
+    *p = &ti_mg_hachimitsu_yukidama_vtable;
     Ti__MGObj__dtor_2(p);
     func_00105110(p);
 }
@@ -1127,7 +1127,7 @@ void Ti__MGHachimitsuYukidama__dtor_delete(void** p) {
 // 002db5b8 (was never written: gap function)
 namespace n002db5b8 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -1180,7 +1180,7 @@ void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id) {
 // 002db680 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n002db680 {
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32, u32, u32, u32) asm("_Z46Ti__MGHachimitsuYukidama__MGHachimitsuYukidamajjjj");
-extern u8 D_003626a8 asm("D_003626a8");
+extern u8 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
 /*TARGET 002db680*/
 // 0x002d69c8: definition moved into src/anon/unit_002d62d0.cpp
 
@@ -1191,7 +1191,7 @@ u32 Ti__MGHachimitsuPod__MGHachimitsuPod_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(r4, r5, r6, r7);
-    r15 = (u32)&D_003626a8;
+    r15 = (u32)&ti_mg_hachimitsu_pod_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -1200,14 +1200,14 @@ u32 Ti__MGHachimitsuPod__MGHachimitsuPod_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002db6b0 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n002db6b0 {
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32, u32, u32, u32) asm("_Z46Ti__MGHachimitsuYukidama__MGHachimitsuYukidamajjjj");
-extern u8 D_003626a8 asm("D_003626a8");
+extern u8 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
 /*TARGET 002db6b0*/
 u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14obj_ctor_basicjjjj");
 u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_basic
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(r4, r5, r6, r7);
-    r15 = (u32)&D_003626a8;
+    r15 = (u32)&ti_mg_hachimitsu_pod_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -1215,13 +1215,13 @@ u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_basic
 
 // 002db6e0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002db6e0 {
-extern u8 D_003626a8 asm("D_003626a8");
+extern u8 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32Ti__MGHachimitsuYukidama__dtor_2jjjj");
 /*TARGET 002db6e0*/
 u32 Ti__MGHachimitsuPod__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27Ti__MGHachimitsuPod__dtor_2jjjj");
 u32 Ti__MGHachimitsuPod__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003626a8;
+    r15 = (u32)&ti_mg_hachimitsu_pod_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002db530)(u32, u32, u32, u32) = Ti__MGHachimitsuYukidama__dtor_2;
     r2 = fp_call4_002db530(r4, r5, r6, r7);
@@ -1231,13 +1231,13 @@ u32 Ti__MGHachimitsuPod__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002db708 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002db708 {
-extern u8 D_003626a8 asm("D_003626a8");
+extern u8 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32Ti__MGHachimitsuYukidama__dtor_2jjjj");
 /*TARGET 002db708*/
 u32 Ti__MGHachimitsuPod__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGHachimitsuPod__dtorjjjj");
 u32 Ti__MGHachimitsuPod__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003626a8;
+    r15 = (u32)&ti_mg_hachimitsu_pod_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002db530)(u32, u32, u32, u32) = Ti__MGHachimitsuYukidama__dtor_2;
     r2 = fp_call4_002db530(r4, r5, r6, r7);
@@ -1250,12 +1250,12 @@ namespace n002db730 {
 void func_00105110(void*) asm("func_00105110");
 // 0x002c58c8: definition moved into src/anon/unit_002c53c8.cpp
 
-extern u32 D_003626a8 asm("D_003626a8");
+extern u32 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
 void Ti__MGHachimitsuYukidama__dtor_2(void*) asm("Ti__MGHachimitsuYukidama__dtor_2");
 /*TARGET 002db730*/
 void Ti__MGHachimitsuPod__dtor_delete(void** p) asm("Ti__MGHachimitsuPod__dtor_delete");
 void Ti__MGHachimitsuPod__dtor_delete(void** p) {
-    *p = &D_003626a8;
+    *p = &ti_mg_hachimitsu_pod_vtable;
     Ti__MGHachimitsuYukidama__dtor_2(p);
     func_00105110(p);
 }
@@ -1264,7 +1264,7 @@ void Ti__MGHachimitsuPod__dtor_delete(void** p) {
 // 002db768 (was never written: gap function)
 namespace n002db768 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -1645,7 +1645,7 @@ void Ti__MGHachimitsuPo__separate(Ob2dbd30* self, f32 x) {
 // 002dbf38 (was never written: gap function)
 namespace n002dbf38 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -2301,7 +2301,7 @@ void Ti__MGJump__draw(s32 arg)
 // 002dcc38 (was never written: gap function)
 namespace n002dcc38 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -2328,7 +2328,7 @@ void func_002dcc38(void) {}
 // 002dcc40 (was never written: gap function)
 namespace n002dcc40 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -2585,7 +2585,7 @@ u32 Ti__MGJump__task_exec_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002dd1c8 (was never written: gap function)
 namespace n002dd1c8 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -2648,7 +2648,7 @@ float func_002dd218(u8* a) { return -(Ti__Cord__init(a+256) + 300.0f); }
 // 002dd248 (was never written: gap function)
 namespace n002dd248 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -2712,7 +2712,7 @@ f32 Ti__MGJump__cfg_get_field74() {
 // 002dd2d0 (was never written: gap function)
 namespace n002dd2d0 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -2773,7 +2773,7 @@ f32 Ti__MGJump__clamp_to_move_range(u32 a0, f32 a1) {
 // 002dd398 (was never written: gap function)
 namespace n002dd398 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
@@ -2897,7 +2897,7 @@ void Ti__MGJump__start_special_mode(W1794_S0 *arg0, s32 arg1) {
 // 002dd5f0 (was never written: gap function)
 namespace n002dd5f0 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8 D_00362858 asm("D_00362858");
+extern u8 ti_mg_hachimitsu_gim_obj_vtable asm("ti_mg_hachimitsu_gim_obj_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362690[] asm("D_00362690");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");

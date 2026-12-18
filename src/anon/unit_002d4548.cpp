@@ -104,14 +104,14 @@ void func_002d47a0(void) {}
 namespace n002d47a8 {
 // 0x002c1c50: definition moved into src/anon/unit_002c10e0.cpp
 
-extern u8 D_003621a0 asm("D_003621a0");
+extern u8 ti_mg_oarashi_piglet_vtable asm("ti_mg_oarashi_piglet_vtable");
 void to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
 u8 Ti__MGOarashiGimObj__dtor_2(void*) asm("Ti__MGOarashiGimObj__dtor_2");
 /*TARGET 002d47a8*/
 u8 Ti__MGOarashiPiglet__dtor_2(void** self) asm("Ti__MGOarashiPiglet__dtor_2");
 u8 Ti__MGOarashiPiglet__dtor_2(void** self) {
-    *self = &D_003621a0;
+    *self = &ti_mg_oarashi_piglet_vtable;
     to_2e7458(((MGOPiglet*)self)->voice);  // to_2e7458
     return Ti__MGOarashiGimObj__dtor_2(self);
 }
@@ -122,7 +122,7 @@ namespace n002d47e8 {
 u8 to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
 u8 Ti__MGOarashiGimObj__dtor_2(void*) asm("Ti__MGOarashiGimObj__dtor_2");
-extern u8 D_003621a0 asm("D_003621a0");
+extern u8 ti_mg_oarashi_piglet_vtable asm("ti_mg_oarashi_piglet_vtable");
 /*TARGET 002d47e8*/
 // 0x002c22b8: definition moved into src/anon/unit_002c2228.cpp
 
@@ -130,7 +130,7 @@ u8 Ti__MGOarashiPiglet__dtor(u8* p) asm("Ti__MGOarashiPiglet__dtor");
 // 0x002c22b8: definition moved into src/anon/unit_002c2228.cpp
 
 u8 Ti__MGOarashiPiglet__dtor(u8* p) {
-    *(void**)p = &D_003621a0;
+    *(void**)p = &ti_mg_oarashi_piglet_vtable;
     to_2e7458(((MGOPiglet*)p)->voice);  // to_2e7458
     return Ti__MGOarashiGimObj__dtor_2(p);
 }
@@ -139,7 +139,7 @@ u8 Ti__MGOarashiPiglet__dtor(u8* p) {
 // 002d4828 (was src/anon/batch_w31.cpp)
 namespace n002d4828 {
 void func_00105110(void*) asm("func_00105110");
-extern void* D_003621a0[] asm("D_003621a0");
+extern void* ti_mg_oarashi_piglet_vtable[] asm("ti_mg_oarashi_piglet_vtable");
 void to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
 void Ti__MGOarashiGimObj__dtor_2(void*) asm("Ti__MGOarashiGimObj__dtor_2");
@@ -150,7 +150,7 @@ void Ti__MGOarashiPiglet__dtor_delete(void** p) asm("Ti__MGOarashiPiglet__dtor_d
 // 0x002bbe80: definition moved into src/anon/unit_002bb8b0.cpp
 
 void Ti__MGOarashiPiglet__dtor_delete(void** p) {
-    *p = D_003621a0;
+    *p = ti_mg_oarashi_piglet_vtable;
     to_2e7458(((MGOPiglet*)p)->voice);  // to_2e7458
     Ti__MGOarashiGimObj__dtor_2(p);
     func_00105110(p);

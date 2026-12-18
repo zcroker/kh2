@@ -120,12 +120,12 @@ void ryj__EFFECT_DATA__Shift(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001dc1f8 {
 extern void* ryj_effect_list[2] asm("ryj_effect_list");
 extern s32 D_00352ae8 asm("D_00352ae8");
-extern u8 D_00352b48 asm("D_00352b48");
+extern u8 ryj_effect_vtable asm("ryj_effect_vtable");
 void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) asm("func_001dc1f8");
 void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) {
     p->relative = 0;
     p->priority = 0;
-    p->vt = (u32)&D_00352b48;
+    p->vt = (u32)&ryj_effect_vtable;
     p->data = 0;
     p->id = 0;
     p->mng = 0;
@@ -150,12 +150,12 @@ void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) {
 namespace n001dc278 {
 extern void* ryj_effect_list[2] asm("ryj_effect_list");
 extern s32 D_00352ae8 asm("D_00352ae8");
-extern u8 D_00352b48 asm("D_00352b48");
+extern u8 ryj_effect_vtable asm("ryj_effect_vtable");
 void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) asm("_Z19ryj__EFFECT__EFFECTPhii");
 void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) {
     p->relative = 0;
     p->priority = 0;
-    p->vt = (u32)&D_00352b48;
+    p->vt = (u32)&ryj_effect_vtable;
     p->data = 0;
     p->id = 0;
     p->mng = 0;
@@ -196,10 +196,10 @@ void pppDeleteMng(void*) asm("pppDeleteMng");
 void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 extern EFFLIST ryj_effect_list asm("ryj_effect_list");
 extern s32 D_00352ae8 asm("D_00352ae8");
-extern u8 D_00352b48[] asm("D_00352b48");
+extern u8 ryj_effect_vtable[] asm("ryj_effect_vtable");
 void func_001dc2f8(EFF* o) asm("func_001dc2f8");
 void func_001dc2f8(EFF* o) {
-    o->vt = D_00352b48;
+    o->vt = ryj_effect_vtable;
     if (o->f28) {
         ppp_part_mng_free_checked(o->f28);
         pppDeleteMng(o->f28);
@@ -209,7 +209,7 @@ void func_001dc2f8(EFF* o) {
 }
 void func_001dc3b0(RyjEffectObj* o) asm("func_001dc3b0");
 void func_001dc3b0(RyjEffectObj* o) {
-    o->vt = (u32)D_00352b48;
+    o->vt = (u32)ryj_effect_vtable;
     if (o->mng) {
         ppp_part_mng_free_checked((void*)o->mng);
         pppDeleteMng((void*)o->mng);
@@ -227,10 +227,10 @@ void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 void ryj__EFFECT__operator_delete(void*) asm("ryj__EFFECT__operator_delete");
 extern u8 ryj_effect_list[] asm("ryj_effect_list");
 extern s32 D_00352ae8 asm("D_00352ae8");
-extern u8 D_00352b48[] asm("D_00352b48");
+extern u8 ryj_effect_vtable[] asm("ryj_effect_vtable");
 void ryj__EFFECT__dtor(RyjEffectObj* o) asm("ryj__EFFECT__dtor");
 void ryj__EFFECT__dtor(RyjEffectObj* o) {
-    o->vt = (u32)D_00352b48;
+    o->vt = (u32)ryj_effect_vtable;
     if (o->mng) {
         ppp_part_mng_free_checked((void*)o->mng);
         pppDeleteMng((void*)o->mng);

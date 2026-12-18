@@ -13,7 +13,7 @@ void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__ctor_
 s32 offset_table_get_entry(u32) asm("offset_table_get_entry");
 void* func_0016a070(u8*) asm("func_0016a070");
 s32 YS__VOICE__GetBank(void*) asm("YS__VOICE__GetBank");
-extern u8 D_0034e8b8 asm("D_0034e8b8");
+extern u8 ys_party_vtable asm("ys_party_vtable");
 extern u8 ys_voice_iop_vtable asm("ys_voice_iop_vtable");
 
 // The s32 return keeps v live past its store to 2852, so sched1 keeps the
@@ -22,7 +22,7 @@ s32 YS__PARTY__ctor_b(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__BTLOBJ__ctor_base(p, a1, a2, a3);
     YS_PARTY(p)->field_ae4 = 0;
     YS_PARTY(p)->field_aec = 0;
-    *(u32*)p = (u32)&D_0034e8b8;
+    *(u32*)p = (u32)&ys_party_vtable;
     s32 v = offset_table_get_entry(YS_PARTY(p)->entry->field_4e);
     YS_PARTY(p)->field_af0 = v;
     YS_PARTY(p)->field_af4 = 0;
@@ -65,14 +65,14 @@ void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__ctor_
 s32 offset_table_get_entry(u32) asm("offset_table_get_entry");
 void* func_0016a070(u8*) asm("func_0016a070");
 s32 YS__VOICE__GetBank(void*) asm("YS__VOICE__GetBank");
-extern u8 D_0034e8b8 asm("D_0034e8b8");
+extern u8 ys_party_vtable asm("ys_party_vtable");
 extern u8 ys_voice_iop_vtable asm("ys_voice_iop_vtable");
 
 s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__BTLOBJ__ctor_base(p, a1, a2, a3);
     YS_PARTY(p)->field_ae4 = 0;
     YS_PARTY(p)->field_aec = 0;
-    *(u32*)p = (u32)&D_0034e8b8;
+    *(u32*)p = (u32)&ys_party_vtable;
     s32 v = offset_table_get_entry(YS_PARTY(p)->entry->field_4e);
     YS_PARTY(p)->field_af0 = v;
     YS_PARTY(p)->field_af4 = 0;

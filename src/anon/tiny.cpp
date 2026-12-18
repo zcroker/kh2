@@ -667,7 +667,7 @@ extern u32 gumimenu_mode;
 extern u32 area_map_jump_exec;
 extern u32 save_data;
 extern u32 D_0033cc44;
-extern u32 D_0033cc50;
+extern u32 kn_camera_vtable;
 extern u32 D_00340ed8;
 extern u32 kn_friend_personality_vtable;
 extern u32 kn_model_vtable;
@@ -743,7 +743,7 @@ extern u32 D_00367910;
 extern u32 D_00367928;
 extern u32 D_00369928;
 extern u32 dk_obj2d_vtable;
-extern u32 D_00348698;
+extern u32 dk_rect_param_base_vtable;
 
 // 00102c80: getFieldMode, moved to src/common/unit_00102a70.cpp
 

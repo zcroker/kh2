@@ -55,7 +55,7 @@ void YS__SINGLETON_SE__dtor(void*) asm("YS__SINGLETON_SE__dtor");
 void YS__VOICE_EE__dtor(void*) asm("YS__VOICE_EE__dtor");
 void func_0016a358(void*) asm("_Z16u_call4_0016a358jjjj");
 extern u8 D_003507a0 asm("D_003507a0");
-extern u8 D_003503e0 asm("D_003503e0");
+extern u8 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern union DU { void* p; u8 c; } D_00350790 asm("D_00350790");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 struct Base4 { void* vt; ~Base4() { func_0016a358(this); } };
@@ -66,7 +66,7 @@ struct C4 : Base4 {
     ~C4() {
         vt = &D_003507a0;
         if (D_00350790.p == this) D_00350790.p = 0;
-        vt = &D_003503e0;
+        vt = &ys_stdobj_vtable;
     }
     static void operator delete(void* p) { func_00105110(p); }
 };

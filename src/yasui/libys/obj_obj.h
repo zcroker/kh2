@@ -98,7 +98,7 @@ struct YsFade {
 };
 
 struct YsObj {
-    union {                         // 0x000 vtable (D_0034e8b8 family)
+    union {                         // 0x000 vtable (ys_party_vtable family)
         u32 vt;
         void** vtbl;
         u8* vt_bytes;

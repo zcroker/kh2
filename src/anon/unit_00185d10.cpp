@@ -139,7 +139,7 @@ struct F4_w1772 { f32 x, y, z, w; F4_w1772() { x = w = z = y = 0.0f; } };
 void YS__STDOBJ__STDOBJ_base(u8*, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 void _ZN2YS6TARGETC1Ev(u8*) asm("_ZN2YS6TARGETC1Ev");
 void YS__OBJ_ATTACK__OBJ_ATTACK(u8*, u8*) asm("YS__OBJ_ATTACK__OBJ_ATTACK");
-extern u8 D_0034ee08 asm("D_0034ee08");
+extern u8 ys_btlobj_vtable asm("ys_btlobj_vtable");
 void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__ctor_base");
 
 }
@@ -149,7 +149,7 @@ namespace src6 {
 void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__ctor_base");
 void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__STDOBJ__STDOBJ_base(p, a1, a2, a3);
-    *(u32*)p = (u32)&D_0034ee08;
+    *(u32*)p = (u32)&ys_btlobj_vtable;
     _ZN2YS6TARGETC1Ev(YS_BTL(p)->target);
     YS__OBJ_ATTACK__OBJ_ATTACK(p + 2568, p);
     YS_BTL(p)->field_aa4 = 0;
@@ -169,7 +169,7 @@ namespace src6 {
 void YS__BTLOBJ__BTLOBJ(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__BTLOBJ");
 void YS__BTLOBJ__BTLOBJ(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__STDOBJ__STDOBJ_base(p, a1, a2, a3);
-    *(u32*)p = (u32)&D_0034ee08;
+    *(u32*)p = (u32)&ys_btlobj_vtable;
     _ZN2YS6TARGETC1Ev(YS_BTL(p)->target);
     YS__OBJ_ATTACK__OBJ_ATTACK(p + 2568, p);
     YS_BTL(p)->field_aa4 = 0;

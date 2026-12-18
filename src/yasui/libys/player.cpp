@@ -12,7 +12,7 @@
 
 // 00177dc8 (src/anon/batch_wcx2.cpp)
 namespace q_7dc8 {
-extern u8 D_0034e958[] asm("D_0034e958");
+extern u8 ys_player_vtable[] asm("ys_player_vtable");
 extern u8 D_01c5f530[] asm("D_01c5f530");
 extern u32 D_0034e948__48451 asm("ys_player");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32) asm("YS__PARTY__ctor_b");
@@ -31,7 +31,7 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
 {
     YS__PARTY__ctor_b(p, res, 0, t0);
     YS_PLAYER(p)->field_b38 = (u64*)a3;
-    YS_PLAYER(p)->vt_bytes = D_0034e958;
+    YS_PLAYER(p)->vt_bytes = ys_player_vtable;
     YS_PLAYER(p)->kind = kind;
     YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
     YS_PLAYER(p)->field_b4c = -1;
@@ -68,7 +68,7 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
 
 // 00177f50 (src/anon/batch_wcx2.cpp)
 namespace q_7f50 {
-extern u8 D_0034e958[] asm("D_0034e958");
+extern u8 ys_player_vtable[] asm("ys_player_vtable");
 extern u8 D_01c5f530[] asm("D_01c5f530");
 extern u32 D_0034e948__48451 asm("ys_player");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32) asm("YS__PARTY__ctor_b");
@@ -87,7 +87,7 @@ void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
 {
     YS__PARTY__ctor_b(p, res, 0, t0);
     YS_PLAYER(p)->field_b38 = (u64*)a3;
-    YS_PLAYER(p)->vt_bytes = D_0034e958;
+    YS_PLAYER(p)->vt_bytes = ys_player_vtable;
     YS_PLAYER(p)->kind = kind;
     YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
     YS_PLAYER(p)->field_b4c = -1;

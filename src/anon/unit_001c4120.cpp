@@ -4,7 +4,7 @@
 
 // ---- 001c40e0: C2 constructor copy (same body as 0x1c4120)
 namespace n001c40e0 {
-extern u8 D_00351580 asm("D_00351580");
+extern u8 ys_largezako_vtable asm("ys_largezako_vtable");
 u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__ZAKO__ZAKO_basejjjj");
 u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c40e0");
 u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -12,7 +12,7 @@ u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = YS__ZAKO__ZAKO_base(r4, r5, r6, r7);
     r14 = *(u32*)((u32)r16 + (s32)(2748));
-    r15 = (u32)&D_00351580;
+    r15 = (u32)&ys_largezako_vtable;
     r14 = (u32)(r14 | 0x0080u);
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)((u32)r16 + (s32)(2748)) = r14;
@@ -22,7 +22,7 @@ u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001c4120 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001c4120 {
-extern u8 D_00351580 asm("D_00351580");
+extern u8 ys_largezako_vtable asm("ys_largezako_vtable");
 u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__ZAKO__ZAKO_basejjjj");
 u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__LARGEZAKO__LARGEZAKOjjjj");
 u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -30,7 +30,7 @@ u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = YS__ZAKO__ZAKO_base(r4, r5, r6, r7);
     r14 = *(u32*)((u32)r16 + (s32)(2748));
-    r15 = (u32)&D_00351580;
+    r15 = (u32)&ys_largezako_vtable;
     r14 = (u32)(r14 | 0x0080u);
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)((u32)r16 + (s32)(2748)) = r14;

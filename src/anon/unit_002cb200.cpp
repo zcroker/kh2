@@ -72,14 +72,14 @@ s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) {
 // ---- 002cb378 gap: C2 copy of the 0x2cb3f8 ctor
 namespace n002cb378 {
 extern WmGumiRow D_00361e70[9] asm("D_00361e70");
-extern u8 D_00361ee8 asm("D_00361ee8");
+extern u8 dk_wm_gumi_vtable asm("dk_wm_gumi_vtable");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
 void func_002cb378(u8* p, u32 a1, u32 a2) asm("func_002cb378");
 void func_002cb378(u8* p, u32 a1, u32 a2) {
     wp_ctor_w1672(p, a1, 5, a2, 1);
     ((WmGumi*)p)->field_9fc = 0;
-    *(u32*)p = (u32)&D_00361ee8;
+    *(u32*)p = (u32)&dk_wm_gumi_vtable;
     s32 n = get_part_num_w1672(p);
     for (s32 i = 0; i < 9; i++) {
         if (n == D_00361e70[i].key) { ((WmGumi*)p)->field_9fc = D_00361e70[i].val; break; }
@@ -90,14 +90,14 @@ void func_002cb378(u8* p, u32 a1, u32 a2) {
 // ---- 002cb3f8 from src/anon/batch_w1672.cpp
 namespace n002cb3f8 {
 extern WmGumiRow D_00361e70[9] asm("D_00361e70");
-extern u8 D_00361ee8 asm("D_00361ee8");
+extern u8 dk_wm_gumi_vtable asm("dk_wm_gumi_vtable");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
 void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) asm("dk__WM_GUMI__WM_GUMI");
 void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) {
     wp_ctor_w1672(p, a1, 5, a2, 1);
     ((WmGumi*)p)->field_9fc = 0;
-    *(u32*)p = (u32)&D_00361ee8;
+    *(u32*)p = (u32)&dk_wm_gumi_vtable;
     s32 n = get_part_num_w1672(p);
     for (s32 i = 0; i < 9; i++) {
         if (n == D_00361e70[i].key) { ((WmGumi*)p)->field_9fc = D_00361e70[i].val; break; }

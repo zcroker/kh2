@@ -62,10 +62,10 @@ extern u8 dk_sprite_vtable;
 extern u8 dk_obj2d_vtable;
 extern u32 ys_cache_buff_list;
 extern u32 D_00352bd0;
-extern u32 D_0034e8b8;
-extern u32 D_0034ee08;
+extern u32 ys_party_vtable;
+extern u32 ys_btlobj_vtable;
 extern u32 ys_event_current;
-extern u32 D_003503e0;
+extern u32 ys_stdobj_vtable;
 extern u8 D_00350000;
 extern u32 ys_voice_ee_vtable;
 extern u32 ys_voice_iop_vtable;
@@ -91,7 +91,7 @@ extern u8 D_00360000;
 extern u8 D_003616f8;
 extern u8 ti_mg_obj_vtable;
 extern u8 ti_mg_player_vtable;
-extern u8 D_003637e0;
+extern u8 menu_widget_vtable;
 extern f32 D_0036c1a0;
 extern f32 D_0036c554;
 extern f32 D_0036ce98;
@@ -106,9 +106,9 @@ extern u32 D_004f6290;
 
 static inline u32 addr_D_00347e60() { return (u32)&dk_sprite_vtable; }
 static inline u32 addr_D_00347f98() { return (u32)&dk_obj2d_vtable; }
-static inline u32 addr_D_0034e8b8() { return (u32)&D_0034e8b8; }
-static inline u32 addr_D_0034ee08() { return (u32)&D_0034ee08; }
-static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
+static inline u32 addr_D_0034e8b8() { return (u32)&ys_party_vtable; }
+static inline u32 addr_D_0034ee08() { return (u32)&ys_btlobj_vtable; }
+static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 static inline u32 addr_D_00350e60() { return (u32)&ys_voice_iop_vtable; }
 

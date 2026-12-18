@@ -22,8 +22,8 @@ struct Vq {
 
 extern "C" {
 extern u8 D_00351e18[];
-extern u8 D_00345c08[];
-extern u8 D_0034ebc8[];
+extern u8 kn_friend_vtable[];
+extern u8 ys_friend_vtable[];
 extern YsSumObj* D_01d49960[2];
 extern s32 summon_mode;
 extern u32 D_01d49970[];
@@ -144,13 +144,13 @@ void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang)
 // Destructor chain: summon object -> 0x345c08 class (6 vectors at +3184) -> 0x34ebc8 base.
 struct SumBase0 { u32 vt; };
 struct SumBase1 : SumBase0 {
-    ~SumBase1() { vt = (u32)D_0034ebc8; func_00320fa8(this); }
+    ~SumBase1() { vt = (u32)ys_friend_vtable; func_00320fa8(this); }
 };
 struct SumVec { u8 d[16]; ~SumVec() {} };
 struct SumBase2 : SumBase1 {
     u8 pad[3180];
     SumVec arr[6];
-    ~SumBase2() { vt = (u32)D_00345c08; }
+    ~SumBase2() { vt = (u32)kn_friend_vtable; }
 };
 struct SumObj : SumBase2 {
     __attribute__((always_inline)) ~SumObj()

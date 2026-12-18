@@ -1,12 +1,12 @@
 #include "../common/types.h"
 
 // Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time; its pointer is
-// D_00351d98 and its vtable D_00351da8 (both retail .data, left as data). The base class
+// D_00351d98 and its vtable ys_prize_mu_vtable (both retail .data, left as data). The base class
 // ctor/dtor are 0x1a4db0 / 0x1a4e30. The C2 ctor copy at 0x1c7b88 has the same body as 0x1c7bc8.
 
 extern "C" {
 extern void* D_00351d98;
-extern u8 D_00351da8;
+extern u8 ys_prize_mu_vtable;
 extern const u8 D_0036dfe0[];       // 9 table indexes
 extern const f32 D_0036dff0[];      // 3 scales
 extern const u8 D_0036e000[][16];   // 3 effect descriptors
@@ -28,7 +28,7 @@ extern "C" {
 void func_001c7b88(void* p, u32 a1)
 {
     YS__PRIZE__PRIZE(p, a1, 256, 96);
-    *(void**)p = &D_00351da8;
+    *(void**)p = &ys_prize_mu_vtable;
     D_00351d98 = p;
 }
 
@@ -36,7 +36,7 @@ void func_001c7b88(void* p, u32 a1)
 void YS__PRIZE_MU__PRIZE_MU(void* p, u32 a1)
 {
     YS__PRIZE__PRIZE(p, a1, 256, 96);
-    *(void**)p = &D_00351da8;
+    *(void**)p = &ys_prize_mu_vtable;
     D_00351d98 = p;
 }
 
@@ -44,7 +44,7 @@ void YS__PRIZE_MU__PRIZE_MU(void* p, u32 a1)
 void YS__PRIZE_MU__dtor_base(void* p)
 {
     struct NoTail { ~NoTail() {} } nt;
-    *(void**)p = &D_00351da8;
+    *(void**)p = &ys_prize_mu_vtable;
     D_00351d98 = 0;
     func_001a4e30(p);
 }
@@ -52,7 +52,7 @@ void YS__PRIZE_MU__dtor_base(void* p)
 void YS__PRIZE_MU__dtor(void* p)
 {
     struct NoTail { ~NoTail() {} } nt;
-    *(void**)p = &D_00351da8;
+    *(void**)p = &ys_prize_mu_vtable;
     D_00351d98 = 0;
     func_001a4e30(p);
 }
@@ -60,7 +60,7 @@ void YS__PRIZE_MU__dtor(void* p)
 // 0x1c7c68: D0 (deleting) destructor.
 void YS__PRIZE_MU__dtor_delete(void* p)
 {
-    *(void**)p = &D_00351da8;
+    *(void**)p = &ys_prize_mu_vtable;
     D_00351d98 = 0;
     func_001a4e30(p);
     func_00105110(p);

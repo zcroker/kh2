@@ -50,7 +50,7 @@ void dk__WM_EXIT__jumpField(u32 a) {
 
 // 002c5488 (gap, C2 copy of 002c54c8) and 002c54c8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n002c54c8 {
-extern u8 D_00361c40 asm("D_00361c40");
+extern u8 dk_wm_exit_vtable asm("dk_wm_exit_vtable");
 u32 dk__WM_OBJ__WM_OBJ_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_002c5488");
 u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -60,7 +60,7 @@ u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r8 = (u32)((s32)0u + (3));
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__WM_OBJ__WM_OBJ_base)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00361c40;
+    r15 = (u32)&dk_wm_exit_vtable;
     ((WmObj*)r16)->vt = r15;
     return r2;
 }
@@ -72,7 +72,7 @@ u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
     r8 = (u32)((s32)0u + (3));
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__WM_OBJ__WM_OBJ_base)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00361c40;
+    r15 = (u32)&dk_wm_exit_vtable;
     ((WmObj*)r16)->vt = r15;
     return r2;
 }
@@ -80,7 +80,7 @@ u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // 002c5508 / 002c5558 (C2/C1, from src/anon/tiny_auto80_solver.cpp)
 namespace n002c5508 {
-extern u8 D_00361ca0 asm("D_00361ca0");
+extern u8 dk_wm_obj_vtable asm("dk_wm_obj_vtable");
 u32 YS__STDOBJ__STDOBJ_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ_base");
 u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -88,7 +88,7 @@ u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
     u32 s1 = a4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STDOBJ__STDOBJ_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 flags = ((WmObj*)s0)->flags_10c;
-    u32 vt = (u32)&D_00361ca0;
+    u32 vt = (u32)&dk_wm_obj_vtable;
     ((WmObj*)s0)->field_9f4 = s1;
     flags |= 0x200;
     ((WmObj*)s0)->vt = vt;
@@ -102,7 +102,7 @@ u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
     u32 s1 = a4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STDOBJ__STDOBJ_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 flags = ((WmObj*)s0)->flags_10c;
-    u32 vt = (u32)&D_00361ca0;
+    u32 vt = (u32)&dk_wm_obj_vtable;
     ((WmObj*)s0)->field_9f4 = s1;
     flags |= 0x200;
     ((WmObj*)s0)->vt = vt;
@@ -237,13 +237,13 @@ u8* func_002c5710(u8* e, u32 a, f32 f) {
 // 002c57d8 (gap, C2 copy of 002c5850) and 002c5850 (from src/anon/batch_w43.cpp)
 namespace n002c5850 {
 void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
-extern void* D_00361d00[] asm("D_00361d00");
+extern void* worldmap_player_vtable[] asm("worldmap_player_vtable");
 void YS__FIELD_COMMAND__set_minigame(u32, s32, s32) asm("YS__FIELD_COMMAND__set_minigame");
 void func_002c57d8(u8* p, u32 a, u32 b, u32 c) asm("func_002c57d8");
 void func_002c57d8(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 11, b, c);
     WmPlayer* q = (WmPlayer*)p;
-    q->vtbl = D_00361d00;
+    q->vtbl = worldmap_player_vtable;
     q->flags_588 |= 0x20000000;
     q->field_bc4 = 0;
     q->dash_effect = 0;
@@ -256,7 +256,7 @@ void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) asm("worldmap__Player__c
 void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 11, b, c);
     WmPlayer* q = (WmPlayer*)p;
-    q->vtbl = D_00361d00;
+    q->vtbl = worldmap_player_vtable;
     q->flags_588 |= 0x20000000;
     q->field_bc4 = 0;
     q->dash_effect = 0;

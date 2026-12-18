@@ -353,14 +353,14 @@ void func_0014a830(u8* p) {
 
 void dk__Ft4__Ft4_2(void*) asm("dk__Ft4__Ft4_2");
 extern u32 D_00349270_w asm("D_00349270");
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 
 // 0014a868: static init/destroy of the blur sprite (built by the sprite C1 0x13ee88, destroyed by the
 // inline base dtor that only sets vptr 0x348698).
 void unit_00149fa8__static_init_and_destroy(int a, int b) asm("_Z38unit_00149fa8__static_init_and_destroyii");
 void unit_00149fa8__static_init_and_destroy(int a, int b) {
     if (b == 0xffff && a == 1) dk__Ft4__Ft4_2(D_00349270);
-    if (b == 0xffff && a == 0) D_00349270_w = (u32)D_00348698;
+    if (b == 0xffff && a == 0) D_00349270_w = (u32)dk_rect_param_base_vtable;
 }
 
 // 0014a8d8: _GLOBAL__I_ stub; 0014a8f8: _GLOBAL__D_ stub (never written before)

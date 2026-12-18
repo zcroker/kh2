@@ -1899,7 +1899,7 @@ namespace n001bf168 {
 void YS__OBJ__OBJ(u8*, u32, u32*, s32, u32, f32) asm("YS__OBJ__OBJ");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 extern u32 rand_state asm("rand_state");
-extern u32 D_003512e8[] asm("D_003512e8");
+extern u32 ys_prizebox_vtable[] asm("ys_prizebox_vtable");
 static inline f32 frand(void) {
     u32 s = rand_state * 69069;
     rand_state = s;
@@ -1915,7 +1915,7 @@ void prize_obj_ctor(u8* p, u32* src, u32 arg, u32 owner, f32 f) {
     YS_PRIZE(p)->item = owner;
     YS_PRIZE(p)->scale_base = f;
     YS_PRIZE(p)->scale = f;
-    *(u32*)p = (u32)D_003512e8;
+    *(u32*)p = (u32)ys_prizebox_vtable;
     YS_PRIZE(p)->flags_108 |= 2;
     YS_PRIZE(p)->state = 0;
     YS_PRIZE(p)->bounce = 0;
@@ -1927,7 +1927,7 @@ void prize_obj_ctor(u8* p, u32* src, u32 arg, u32 owner, f32 f) {
 // ---- 001bf270 from src/anon/batch_w253.cpp
 namespace n001bf270 {
 extern u32 rand_state asm("rand_state");
-extern u32 D_003512e8 asm("D_003512e8");
+extern u32 ys_prizebox_vtable asm("ys_prizebox_vtable");
 void YS__OBJ__OBJ(void*, u32, void*, s32, s32, f32) asm("YS__OBJ__OBJ");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 static inline f32 rf() { rand_state = rand_state * 0x10dcd; return (f32)rand_state * 2.3283064e-10f; }
@@ -1939,7 +1939,7 @@ void YS__PRIZEBOX__PRIZEBOX(u8* a0, u32* a1, s32 a2, u32 a3, f32 f) {
     YS_PRIZE(a0)->item = a3;
     YS_PRIZE(a0)->scale_base = f;
     YS_PRIZE(a0)->scale = f;
-    *(u32*)a0 = (u32)&D_003512e8;
+    *(u32*)a0 = (u32)&ys_prizebox_vtable;
     YS_PRIZE(a0)->flags_108 |= 2;
     YS_PRIZE(a0)->state = 0;
     YS_PRIZE(a0)->bounce = 0;

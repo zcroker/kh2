@@ -120,7 +120,7 @@ u32 func_003218b8(u32 a, u16* b) { a -= *b; return a; }
 
 // 003218c8 (was src/anon/batch_w31.cpp)
 namespace n003218c8 {
-extern void* D_0034ee08[] asm("D_0034ee08");
+extern void* ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
@@ -133,7 +133,7 @@ struct NoTail { ~NoTail() {} };
 void YS__ENEMYBASE__dtor(void** p) asm("YS__ENEMYBASE__dtor");
 void YS__ENEMYBASE__dtor(void** p) {
     NoTail g;
-    *p = D_0034ee08;
+    *p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor((u8*)p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
@@ -143,7 +143,7 @@ void YS__ENEMYBASE__dtor(void** p) {
 // 00321910 (was src/anon/batch_w31.cpp)
 namespace n00321910 {
 void func_00105110(void*) asm("func_00105110");
-extern void* D_0034ee08[] asm("D_0034ee08");
+extern void* ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
@@ -151,7 +151,7 @@ void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 00321910*/
 void YS__ENEMYBASE__dtor_delete(void** p) asm("YS__ENEMYBASE__dtor_delete");
 void YS__ENEMYBASE__dtor_delete(void** p) {
-    *p = D_0034ee08;
+    *p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor((u8*)p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
@@ -1087,15 +1087,15 @@ struct AO { AVt* vt; };
 struct H { u8 pad[20]; AO* al; };
 union HU { H* h; u32 u; };
 extern HU dk_obj2d_heap asm("dk_obj2d_heap");
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 /*TARGET 00322710*/
 void func_00322710(u8* p) asm("func_00322710");
 void func_00322710(u8* p) {
     *(u8**)p = dk_obj2d_vtable;
-    ((Elem848_321*)p)->sub_vt_240 = (u32)D_00348698;
-    ((Elem848_321*)p)->sub_vt_140 = (u32)D_00348698;
-    ((Elem848_321*)p)->sub_vt_20 = (u32)D_00348698;
+    ((Elem848_321*)p)->sub_vt_240 = (u32)dk_rect_param_base_vtable;
+    ((Elem848_321*)p)->sub_vt_140 = (u32)dk_rect_param_base_vtable;
+    ((Elem848_321*)p)->sub_vt_20 = (u32)dk_rect_param_base_vtable;
     AO* al = dk_obj2d_heap.h->al;
     al->vt->free(al, p);
 }
@@ -1103,14 +1103,14 @@ void func_00322710(u8* p) {
 
 // 00322768 (gap)
 namespace n00322768 {
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 /*TARGET 00322768*/
 void func_00322768(u8* p) asm("func_00322768");
 void func_00322768(u8* p) {
-    ((Elem848_321*)p)->sub_vt_240 = (u32)D_00348698;
-    ((Elem848_321*)p)->sub_vt_140 = (u32)D_00348698;
-    ((Elem848_321*)p)->sub_vt_20 = (u32)D_00348698;
+    ((Elem848_321*)p)->sub_vt_240 = (u32)dk_rect_param_base_vtable;
+    ((Elem848_321*)p)->sub_vt_140 = (u32)dk_rect_param_base_vtable;
+    ((Elem848_321*)p)->sub_vt_20 = (u32)dk_rect_param_base_vtable;
     *(u8**)p = dk_obj2d_vtable;
 }
 }  // namespace n00322768
@@ -1360,11 +1360,11 @@ void func_001070e8(void*) asm("func_001070e8");
 void func_00106ac8(void*) asm("func_00106ac8");
 extern void* dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern void* tz_menu_obj_vtable[] asm("tz_menu_obj_vtable");
-extern void* D_00348698[] asm("D_00348698");
+extern void* dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 struct Base31 { u32 vt; ~Base31() { *(void**)this = dk_obj2d_vtable; } };
 struct E320 { u8 pad[192]; u8 m[128]; ~E320() { func_001ddd88(m); } };
 struct E400 { u8 pad[256]; u8 m[144]; ~E400() { func_001070e8(m); func_00106ac8(this); } };
-struct M784 { u32 vt; u8 pad[780]; ~M784() { *(void**)this = D_00348698; } };
+struct M784 { u32 vt; u8 pad[780]; ~M784() { *(void**)this = dk_rect_param_base_vtable; } };
 struct Obj322 : Base31 {
     u8 pad[28];
     E400 a[4];
@@ -1403,7 +1403,7 @@ struct H322c98 { u8 pad[20]; AO322c98* al; };
 union HU322c98 { H322c98* h; u32 u; };
 extern HU322c98 D_00347f80_322c98 asm("dk_obj2d_heap");
 extern u8 D_0035eb60_322c98[] asm("tz_menu_obj_vtable");
-extern u8 D_00348698_322c98[] asm("D_00348698");
+extern u8 D_00348698_322c98[] asm("dk_rect_param_base_vtable");
 extern u8 D_00347f98_322c98[] asm("dk_obj2d_vtable");
 void menu_obj_destroy_once(void*) asm("menu_obj_destroy_once");
 void func_001070e8(u8*) asm("func_001070e8");

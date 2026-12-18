@@ -28,7 +28,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -316,7 +316,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -447,7 +447,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -508,7 +508,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -679,7 +679,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -721,7 +721,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -763,7 +763,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -805,7 +805,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -935,7 +935,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -1012,7 +1012,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -1110,7 +1110,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -1152,7 +1152,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -1644,7 +1644,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -1686,7 +1686,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -1728,7 +1728,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -2099,7 +2099,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -2147,7 +2147,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -2227,7 +2227,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -2614,7 +2614,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -2656,7 +2656,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -2965,7 +2965,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -3253,7 +3253,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");

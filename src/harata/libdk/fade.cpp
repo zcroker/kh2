@@ -13,7 +13,7 @@ extern u8 D_003497e0[];
 extern u8 D_003498f0[];
 extern u8 dk_fade_wide_mask_before[];  // wide mask before fade
 extern u8 D_00349b10;    // update paused flag
-extern u8 D_00349b28[];  // Fade vtable
+extern u8 dk_rect_vtable[];  // Fade vtable
 extern f32 dk_vsync_frame_time;   // frame step (1.0f)
 extern u32 D_0032b91c;
 
@@ -30,14 +30,14 @@ void func_00102c18(s32, s32, void (*)(void));
 // 0x14a918: dk::Fade C2 ctor (same body as the C1)
 extern "C" void func_0014a918(void** p) {
     rect_ctor(p);
-    *p = D_00349b28;
+    *p = dk_rect_vtable;
     clear_fields_244_260(p);
 }
 
 // 0x14a950: dk::Fade C1 ctor
 extern "C" void dk__Fade__Fade(void** p) {
     rect_ctor(p);
-    *p = D_00349b28;
+    *p = dk_rect_vtable;
     clear_fields_244_260(p);
 }
 

@@ -139,7 +139,7 @@ void func_001d9e78(u32 id, u32 n) {
 namespace n001d9eb0 {
 // 0x001d7a50: definition moved into src/anon/unit_001d7458.cpp
 
-extern u32 D_00352908 asm("D_00352908");
+extern u32 ys_jigsawpiece_vtable asm("ys_jigsawpiece_vtable");
 void YS__STDOBJ__STDOBJ_base(void*, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 /*TARGET 001d9eb0*/
 void YS__JIGSAWPIECE__JIGSAWPIECE_base(u8* p, u32 a, u32 b) asm("YS__JIGSAWPIECE__JIGSAWPIECE_base");
@@ -148,7 +148,7 @@ void YS__JIGSAWPIECE__JIGSAWPIECE_base(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, a, 10, b);
     o->jigsaw_entry = 0;
     o->effect = 0;
-    o->vtbl = (u8*)&D_00352908;
+    o->vtbl = (u8*)&ys_jigsawpiece_vtable;
 }
 }  // namespace n001d9eb0
 
@@ -156,7 +156,7 @@ void YS__JIGSAWPIECE__JIGSAWPIECE_base(u8* p, u32 a, u32 b) {
 namespace n001d9ef0 {
 // entry_array_find_nth
 void YS__STDOBJ__STDOBJ_base(void*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
-extern u8 D_00352908[] asm("D_00352908");
+extern u8 ys_jigsawpiece_vtable[] asm("ys_jigsawpiece_vtable");
 /*TARGET 001d9ef0*/
 // 0x001d5030: definition moved into src/anon/unit_001d4f40.cpp
 
@@ -168,7 +168,7 @@ void YS__JIGSAWPIECE__JIGSAWPIECE(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, a, 10, b);
     o->jigsaw_entry = 0;
     o->effect = 0;
-    o->vtbl = D_00352908;
+    o->vtbl = ys_jigsawpiece_vtable;
 }
 }  // namespace n001d9ef0
 
@@ -282,11 +282,11 @@ u32 YS__OBJ__VTABLE_JIGSAWPIECE__leave_req(u32 a0) {
 namespace n001da198 {
 void YS__PRIZE__PRIZE(void*, u32, s32, s32) asm("YS__PRIZE__PRIZE");
 extern void* D_00352960 asm("D_00352960");
-extern u8 D_00352970[] asm("D_00352970");
+extern u8 ys_prize_kind16_vtable[] asm("ys_prize_kind16_vtable");
 void gap_001da198(void* p, u32 a1) asm("gap_001da198");
 void gap_001da198(void* p, u32 a1) {
     YS__PRIZE__PRIZE(p, a1, 256, 96);
-    *(u32*)p = (u32)D_00352970;
+    *(u32*)p = (u32)ys_prize_kind16_vtable;
     D_00352960 = p;
 }
 }  // namespace n001da198
@@ -295,7 +295,7 @@ void gap_001da198(void* p, u32 a1) {
 namespace n001da1d8 {
 extern u8 D_00352960 asm("D_00352960");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
-extern u8 D_00352970 asm("D_00352970");
+extern u8 ys_prize_kind16_vtable asm("ys_prize_kind16_vtable");
 /*TARGET 001da1d8*/
 // 0x001d7458: definition moved into src/anon/unit_001d7458.cpp
 
@@ -308,7 +308,7 @@ u32 YS__PRIZE_KIND16__PRIZE_KIND16(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
-    r15 = (u32)&D_00352970;
+    r15 = (u32)&ys_prize_kind16_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)((u32)&D_00352960) = r16;
     return r2;
@@ -319,7 +319,7 @@ u32 YS__PRIZE_KIND16__PRIZE_KIND16(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001da218 {
 extern u8 D_00352960 asm("D_00352960");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
-extern u8 D_00352970 asm("D_00352970");
+extern u8 ys_prize_kind16_vtable asm("ys_prize_kind16_vtable");
 /*TARGET 001da218*/
 // 0x001d9028: definition moved into src/anon/unit_001d7458.cpp
 
@@ -328,7 +328,7 @@ u32 YS__PRIZE_KIND16__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__PRI
 
 u32 YS__PRIZE_KIND16__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
-    r14 = (u32)&D_00352970;
+    r14 = (u32)&ys_prize_kind16_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
     *(u32*)((u32)&D_00352960) = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
@@ -341,12 +341,12 @@ u32 YS__PRIZE_KIND16__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001da248 {
 extern u8 D_00352960 asm("D_00352960");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
-extern u8 D_00352970 asm("D_00352970");
+extern u8 ys_prize_kind16_vtable asm("ys_prize_kind16_vtable");
 /*TARGET 001da248*/
 u32 YS__PRIZE_KIND16__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_KIND16__dtorjjjj");
 u32 YS__PRIZE_KIND16__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
-    r14 = (u32)&D_00352970;
+    r14 = (u32)&ys_prize_kind16_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
     *(u32*)((u32)&D_00352960) = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
@@ -360,13 +360,13 @@ namespace n001da278 {
 void func_00105110(void*) asm("func_00105110");
 // 0x001d97f0: definition moved into src/anon/unit_001d7458.cpp
 
-extern u32 D_00352970 asm("D_00352970");
+extern u32 ys_prize_kind16_vtable asm("ys_prize_kind16_vtable");
 extern void* D_00352960 asm("D_00352960");
 void func_001a4e30(void*) asm("func_001a4e30");
 /*TARGET 001da278*/
 void YS__PRIZE_KIND16__dtor_delete(void** p) asm("YS__PRIZE_KIND16__dtor_delete");
 void YS__PRIZE_KIND16__dtor_delete(void** p) {
-    *p = &D_00352970;
+    *p = &ys_prize_kind16_vtable;
     D_00352960 = 0;
     func_001a4e30(p);
     func_00105110(p);

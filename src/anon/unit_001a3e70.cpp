@@ -9,7 +9,7 @@
 // 001a3f08 (from anon/batch_wcx2.cpp)
 namespace n001a3f08 {
 typedef int qs_cmp_t(const void*, const void*);
-extern u8 D_00350758[] asm("D_00350758");
+extern u8 ys_attack_obj_vtable[] asm("ys_attack_obj_vtable");
 void YS__ATTACK__ctor_base(u8*, u8*, u32, u32, u32, s32, u32) asm("YS__ATTACK__ctor_base");
 static inline u32 K1a3f08(u8* p)
 {
@@ -24,7 +24,7 @@ void func_001a3e70(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
     YS__ATTACK__ctor_base(o, p, a2, a3, K1a3f08(p), -1, y);
     t->id = z;
     t->owner_slot = (u32*)x;
-    *(u32*)o = (u32)D_00350758;
+    *(u32*)o = (u32)ys_attack_obj_vtable;
     if (!(t->base.info->flags_12 & 0xa)) t->base.effect_list = &t->base.field_10->effect_list;
 }
 void YS__ATTACK_OBJ__ATTACK_OBJ(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z) asm("YS__ATTACK_OBJ__ATTACK_OBJ");
@@ -34,7 +34,7 @@ void YS__ATTACK_OBJ__ATTACK_OBJ(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 
     YS__ATTACK__ctor_base(o, p, a2, a3, K1a3f08(p), -1, y);
     t->id = z;
     t->owner_slot = (u32*)x;
-    *(u32*)o = (u32)D_00350758;
+    *(u32*)o = (u32)ys_attack_obj_vtable;
     if (!(t->base.info->flags_12 & 0xa)) t->base.effect_list = &t->base.field_10->effect_list;
 }
 }  // namespace n001a3f08
@@ -44,14 +44,14 @@ namespace n001a4060 {
 struct E16 { u8 d[16]; ~E16() {} };
 extern void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 extern void YS__ATTACK__dtor_base(void*) asm("YS__ATTACK__dtor_base");
-extern void* D_00350758[] asm("D_00350758");
+extern void* ys_attack_obj_vtable[] asm("ys_attack_obj_vtable");
 struct Head18d420 { u32 vt; ~Head18d420() { YS__ATTACK__dtor_base(this); } };
 struct Obj1a4060 {
     Head18d420 head;
     u8 pad4[204];
     E16 arr[32];
     u32* f720;
-    ~Obj1a4060() { *(void**)this = D_00350758; *f720 = 0; }
+    ~Obj1a4060() { *(void**)this = ys_attack_obj_vtable; *f720 = 0; }
     static void operator delete(void* p) { func_00105110(p); }
 };
 void func_001a3fa0(Obj1a4060* p) asm("func_001a3fa0");
@@ -195,7 +195,7 @@ void YS__ATTACK_OBJ__Exec(void) {
 namespace n001a4498 {
 void YS__ATTACK__ctor_base(void*, s32, s32, s32, s32, s32, s32) asm("YS__ATTACK__ctor_base");
 void func_001a4530(void*) asm("_ZN2YS6ATTACKC2EPNS_6BTLOBJEPNS_6STDOBJEiiii");
-extern u8 D_00350778[] asm("D_00350778");
+extern u8 ys_attack_magic_vtable[] asm("ys_attack_magic_vtable");
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct A1 { u32 vt; u32 flags; u8 pad[0xc4 - 8]; s32 c4; f32 c8; s32 cc; u8 pad2[0x100 - 0xd0]; V4 v; u8 m110[4]; } A1;
 void func_001a4420(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) asm("func_001a4420");
@@ -205,7 +205,7 @@ void func_001a4420(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) {  // obj_ctor_deri
     YS__ATTACK__ctor_base(p, a, a, b, d, e, c);
     p->c4 = 0;
     p->c8 = 0.0f;
-    p->vt = (u32)D_00350778;
+    p->vt = (u32)ys_attack_magic_vtable;
     p->cc = 0;
     v = &p->v;
     f = p->c8;
@@ -220,7 +220,7 @@ void YS__ATTACK_MAGIC__ATTACK_MAGIC(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) { 
     YS__ATTACK__ctor_base(p, a, a, b, d, e, c);
     p->c4 = 0;
     p->c8 = 0.0f;
-    p->vt = (u32)D_00350778;
+    p->vt = (u32)ys_attack_magic_vtable;
     p->cc = 0;
     v = &p->v;
     f = p->c8;

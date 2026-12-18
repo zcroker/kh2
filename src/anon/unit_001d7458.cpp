@@ -23,7 +23,7 @@
 namespace n001d7418 {
 extern u32 D_003527e4 asm("D_003527e4");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("YS__PRIZE__PRIZE");
-extern u8 D_003527f0 asm("D_003527f0");
+extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7418");
 u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -31,7 +31,7 @@ u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
-    r15 = (u32)&D_003527f0;
+    r15 = (u32)&ys_prize_colosseum_vtable;
     r14 = (u32)&D_003527e4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)r14 = r16;
@@ -43,7 +43,7 @@ u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d7458 {
 extern u32 D_003527e4 asm("D_003527e4");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("YS__PRIZE__PRIZE");
-extern u8 D_003527f0 asm("D_003527f0");
+extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM");
 u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -51,7 +51,7 @@ u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
-    r15 = (u32)&D_003527f0;
+    r15 = (u32)&ys_prize_colosseum_vtable;
     r14 = (u32)&D_003527e4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)r14 = r16;
@@ -63,11 +63,11 @@ u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d7498 {
 extern u32 D_003527e4 asm("D_003527e4");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
-extern u8 D_003527f0 asm("D_003527f0");
+extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor_base");
 u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
-    r14 = (u32)&D_003527f0;
+    r14 = (u32)&ys_prize_colosseum_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
     r13 = (u32)&D_003527e4;
     *(u32*)r13 = 0u;
@@ -81,11 +81,11 @@ u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d74c8 {
 extern u32 D_003527e4 asm("D_003527e4");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
-extern u8 D_003527f0 asm("D_003527f0");
+extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor");
 u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
-    r14 = (u32)&D_003527f0;
+    r14 = (u32)&ys_prize_colosseum_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
     r13 = (u32)&D_003527e4;
     *(u32*)r13 = 0u;
@@ -99,11 +99,11 @@ u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d74f8 {
 void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
-extern u32 D_003527f0 asm("D_003527f0");
+extern u32 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 extern void* D_003527e4 asm("D_003527e4");
 void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) asm("YS__PRIZE_COLOSSEUM__dtor_delete");
 void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) {
-    *p = &D_003527f0;
+    *p = &ys_prize_colosseum_vtable;
     D_003527e4 = 0;
     func_001a4e30(p);
     func_00105110(p);
@@ -510,14 +510,14 @@ u32 YS__MISSION_WATCH__deactivate(u32 a0) {
 
 // 001d7cd0 (from src/anon/batch_w65.cpp)
 namespace n001d7cd0 {
-extern u8 D_00352878[] asm("D_00352878");
+extern u8 ys_enemybase_vtable[] asm("ys_enemybase_vtable");
 void func_001b3b70(void*, void*, s32, u32) asm("func_001b3b70");
 s32 YS__OBJ__is_kinoko(void*) asm("YS__OBJ__is_kinoko");
 struct Bits1536 { u32 lo:3; u32 v:4; u32 hi:25; };
 void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) asm("YS__ENEMYBASE__ENEMYBASE_base");
 void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) {
     func_001b3b70(p, q, 3, c);
-    ((YsU1bObj*)p)->vt = (u32)D_00352878;
+    ((YsU1bObj*)p)->vt = (u32)ys_enemybase_vtable;
     ((YsU1bObj*)p)->flags_588 |= 0x20000;
     if (!YS__OBJ__is_kinoko(p)) ((YsU1bObj*)p)->field_3b0_u = 2;
     ((Bits1536*)&((YsU1bObj*)p)->flags_600)->v = (((YsObjEntry*)q)->flags16 >> 3 & 1) ? 2 : 1;
@@ -529,11 +529,11 @@ namespace n001d7d68 {
 struct Bits1536 { u32 lo : 3; u32 kind : 4; u32 hi : 25; };
 void func_001b3b70(void*, void*, s32, u32) asm("func_001b3b70");
 s32 YS__OBJ__is_kinoko(void*) asm("YS__OBJ__is_kinoko");
-extern u8 D_00352878[] asm("D_00352878");
+extern u8 ys_enemybase_vtable[] asm("ys_enemybase_vtable");
 void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b) asm("YS__ENEMYBASE__ENEMYBASE");
 void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b) {
     func_001b3b70(o, a, 3, b);
-    ((YsU1bObj*)o)->vt = (u32)D_00352878;
+    ((YsU1bObj*)o)->vt = (u32)ys_enemybase_vtable;
     ((YsU1bObj*)o)->flags_588 |= 0x20000;
     if (!YS__OBJ__is_kinoko(o)) ((YsU1bObj*)o)->field_3b0_u = 2;
     ((Bits1536*)&((YsU1bObj*)o)->flags_600)->kind = (((YsObjEntry*)a)->flags16 >> 3 & 1) ? 2 : 1;

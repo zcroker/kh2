@@ -71,13 +71,13 @@ inline Proj15e608::~Proj15e608() { b15e_projDtor(this); }
 inline Proj15e608::Proj15e608(const Proj15e608& o)
     : world(o.world), f40(o.f40), h44(o.h44), p48(o.p48), i4c(o.i4c), v50(o.v50), p54(o.p54), r58(o.r58), p60(o.p60),
       f64(o.f64), f68(o.f68), f6c(o.f6c), f70(o.f70), f74(o.f74), f78(o.f78), view(o.view), clip(o.clip) {}
-extern u8 D_0033cc50 asm("D_0033cc50");
+extern u8 kn_camera_vtable asm("kn_camera_vtable");
 struct Cam15e608 {
     u32 vt;
     M15e608 m;
     V15e608 a, b, c;
     f32 d;
-    Cam15e608(const Cam15e608& o) : m(o.m), a((vt = (u32)&D_0033cc50, o.a)), b(o.b), c(o.c), d(o.d) {}
+    Cam15e608(const Cam15e608& o) : m(o.m), a((vt = (u32)&kn_camera_vtable, o.a)), b(o.b), c(o.c), d(o.d) {}
     ~Cam15e608();
 } __attribute__((aligned(16)));
 void b15e_camDtor(Cam15e608*) asm("_ZN2kn6CameraD1Ev");
@@ -320,11 +320,11 @@ void dk__ModelSprite__ModelSprite(u32 p) {
 namespace n15eaf8 {
 void rect_sprite_create_packet_2(void*) asm("rect_sprite_create_packet_2");
 extern u8 D_004f3820[] asm("D_004f3820");
-extern void* D_00348698[] asm("D_00348698");
+extern void* dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 void unit_0015e070__static_init_and_destroy(u32 a, u32 b, u32, u32) asm("_Z38unit_0015e070__static_init_and_destroyjjjj");
 void unit_0015e070__static_init_and_destroy(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) rect_sprite_create_packet_2(D_004f3820);
-    if (b == 0xffff && a == 0) *(void***)D_004f3820 = D_00348698;
+    if (b == 0xffff && a == 0) *(void***)D_004f3820 = dk_rect_param_base_vtable;
 }
 u32 sid_0015eaf8(u32, u32, u32, u32) asm("_Z38unit_0015e070__static_init_and_destroyjjjj");
 u32 unit_0015e070__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("unit_0015e070__static_init");

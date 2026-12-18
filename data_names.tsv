@@ -18,14 +18,22 @@ saveflag_bits	0032df30	sure: YS::SAVEFLAG::Set sets bit n of D_0032df30[n>>5]
 jigsaw_bits	0032dfd0	sure: YS::JIGSAW::is_get tests D_0032dfd0[id].w bits
 saveram_battle	0032e020	likely: passed to YS::SAVERAM_BATTLE::inc_kill_count / get_partram / get_formram
 magic_mp_drive_bits	0032f274	sure: MAGIC::MpDriveEnable clears bit a
+kn_camera_vtable	0033cc50	sure: vtable: dtor _ZN2kn6CameraD1Ev (slot 0); 33 uses
 kn_friend_party_chara	00341708	sure: void*[6]: Friend::getPartyChara(index) returns D_00341708[index]; kn::Friend::setPartyCharaAddress fills it
+kn_friend_vtable	00345c08	sure: vtable: dtor kn__Friend__dtor (slot 0); 18 uses
 kn_friend_personality_vtable	00345cf8	sure: vtable: deleting dtor kn__FriendPersonality::dtor_delete
 kn_donald_vtable	003461e8	sure: vtable: deleting dtor kn__Donald::dtor_delete
 kn_goofy_vtable	003464b0	sure: vtable: deleting dtor kn__Goofy::dtor_delete
 kn_auron_vtable	00346658	sure: vtable: deleting dtor kn__Auron::dtor_delete
+kn_pin_vtable	003467b8	sure: vtable: dtor kn__Pin__dtor (slot 0); 27 uses
 kn_mulan_vtable	00346960	sure: vtable: deleting dtor kn__Mulan::dtor_delete
 kn_aladdin_vtable	00346b08	sure: vtable: deleting dtor kn__Aladdin::dtor_delete
 kn_sparrow_vtable	00346cd8	sure: vtable: deleting dtor kn__Sparrow::dtor_delete
+kn_beast_vtable	00346e80	sure: vtable: dtor kn__Beast__dtor (slot 0); 27 uses
+kn_jack_vtable	00347050	sure: vtable: dtor kn__Jack__dtor (slot 0); 27 uses
+kn_simba_vtable	00347220	sure: vtable: dtor kn__Simba__dtor (slot 0); 27 uses
+kn_tron_vtable	003473c8	sure: vtable: dtor kn__Tron__dtor (slot 0); 27 uses
+kn_riku_vtable	00347550	sure: vtable: dtor kn__Riku__dtor (slot 0); 26 uses
 kn_stitch_vtable	003476f0	sure: vtable: dtor kn__Stitch::dtor
 kn_genie_vtable	003477a0	sure: vtable: deleting dtor kn__Genie::dtor_delete
 kn_peterpan_vtable	00347808	sure: vtable: deleting dtor kn__Peterpan::dtor_delete
@@ -63,6 +71,7 @@ dk_reaction_decide_sprite_vtable	003485d0	sure: vtable: dtor dk__ReactionDecideS
 dk_gauge_draw_friend1	003485f0	sure: GAUGE_DRAW::getFriend1 returns it
 dk_gauge_party_vtable	00348608	sure: vtable: deleting dtor dk__GAUGE_PARTY::dtor_delete
 dk_gauge_work	00348638	likely: int[8]: &D_00348638 passed to every dk::GAUGE create/init helper
+dk_rect_param_base_vtable	00348698	sure: vtable: deleting dtor dk__RectParamBase__dtor_delete (slot 1); 139 uses
 dk_lock_on_vtable	003486b0	sure: vtable: deleting dtor dk__LockOn::dtor_delete
 dk_ft4_vtable	003486d8	sure: vtable: deleting dtor dk__Ft4::dtor_delete
 dk_obj_camera_instance	00348710	sure: ObjCamera::getInstance returns &D_00348710
@@ -75,6 +84,7 @@ dk_blur_type	0034939d	sure: dk::Blur::setBlurType stores it
 dk_fade_all	003493a0	sure: getAllFade returns it
 dk_fade_3d	003494b0	sure: get3DFade returns it
 dk_fade_wide_mask_before	00349a00	sure: getWideMaskBeforeFade returns it
+dk_rect_vtable	00349b28	sure: vtable: deleting dtor dk__Rect__dtor_delete (slot 1); 8 uses
 dk_timer_pause_flags	00349dec	sure: Timer_pauseOn / Timer_pauseOff set/clear bits
 dk_vsync_game_speed	00349e0c	sure: float: dk::Vsync::initGameSpeed sets 1.0f; setGameSpeed stores its argument
 dk_vsync_func_frame_time	00349e10	sure: float (709 uses): dk::Vsync::getFuncFrameTime returns it; set to frame time * game speed, capped at 6.0f; timers subtract it each frame
@@ -114,12 +124,24 @@ bd_trap_table_0	0034d8b0	likely: struct BdMethod[105]; entry 0 of D_0034dbf8
 bd_trap_tables	0034dbf8	likely: void*[12] list of the trap tables above (index = trap table number); passed as &D_0034dbf8 to func_001da558 (BD VM setup)
 ys_cache_buff_list	0034dca0	likely: list header (.first/.last/.head/.tail) walked by YS::CACHE_BUFF::Link/clearLink/SearchByName/remove_header
 bd_trap_table_1	0034dd00	sure: struct BdMethod[369] {func, nargs}: script (BD) trap functions trap_obj_set_rot, trap_obj_set_wish_dir, YS::trap_sysobj_moveto ...; entry 1 of D_0034dbf8
+ys_tutorial_pause_vtable	0034e888	sure: vtable: deleting dtor YS__TUTORIAL_PAUSE__dtor_delete (slot 1); 9 uses
+yi_win_seq_vtable	0034e8a8	sure: vtable: dtor YI__WIN_SEQ__dtor (slot 0); 56 uses
+ys_party_vtable	0034e8b8	sure: vtable: dtor YS__PARTY__dtor (slot 0); 45 uses
 ys_player	0034e948	sure: player object pointer: getters OBJ_GetPlayer and player return it
+ys_player_vtable	0034e958	sure: vtable: dtor YS__PLAYER__dtor (slot 0); 7 uses
+ys_friend_vtable	0034ebc8	sure: vtable: dtor YS__FRIEND__dtor (slot 0); 10 uses
 ys_unit_player	0034ed04	sure: YS::UNIT::SetPlayer stores its argument here
+ys_btlobj_vtable	0034ee08	sure: vtable: dtor YS__BTLOBJ__dtor (slot 0); 143 uses
+ys_attack_vtable	0034ef18	sure: vtable: dtor YS__ATTACK__dtor (slot 1); 15 uses
 bd_trap_table_2	0034ef30	likely: ntraptable::TRAP[98] (src/anon/unit_0018f140.cpp); entry 2 of D_0034dbf8
 ys_status_flags	0034f240	likely: bit field: YS::STATUS::StopStart sets 0x20; YS::STATUS::CheckEnemy, trap_pax_start test bits
+ys_savepoint_vtable	003502d8	sure: vtable: dtor YS__SAVEPOINT__dtor (slot 0); 8 uses
 ys_event_current	0035037c	likely: EVENT_IsExec returns D_0035037c != 0; YS::EVENT::GetJumpArea uses D_0035037c + 12
+ys_stdobj_vtable	003503e0	sure: vtable: deleting dtor YS__STDOBJ__dtor_delete (slot 1); 25 uses
 bd_trap_table_4	003504e0	sure: struct BdMethod[60]: YS::trap_event_is_exec ... (event traps); entry 4 of D_0034dbf8
+ys_attack_obj_vtable	00350758	sure: vtable: dtor YS__ATTACK_OBJ__dtor (slot 1); 8 uses
+ys_attack_magic_vtable	00350778	sure: vtable: deleting dtor YS__ATTACK_MAGIC__dtor_delete (slot 1); 15 uses
+ys_window_system_tutorial_vtable	00350a70	sure: vtable: dtor YS__WINDOW_SYSTEM_TUTORIAL__dtor (slot 1); 18 uses
 ys_window_tutorial_vtable	00350ab0	likely: vtable: YS::WINDOW_TUTORIAL::draw over YS::WINDOW_BASE methods
 ys_window_check_vtable	00350af0	sure: vtable: deleting dtor YS__WINDOW_CHECK::dtor_delete
 ys_window_talk_vtable	00350b30	sure: vtable: deleting dtor YS__WINDOW_TALK::dtor_delete
@@ -132,25 +154,41 @@ ys_voice_read_end	00350df8	sure: YS::VOICE::ReadEnd clears it
 ys_voice_ee_vtable	00350e48	sure: vtable: dtor YS__VOICE_EE::dtor
 ys_voice_iop_vtable	00350e60	sure: vtable: deleting dtor YS__VOICE_IOP::dtor_delete
 ys_voice_vtable	00350e78	sure: vtable: deleting dtor YS__VOICE::dtor_delete
+ys_zako_vtable	00350e98	sure: vtable: dtor YS__ZAKO__dtor (slot 0); 7 uses
 ys_player_command_vtable	00351228	sure: vtable: deleting dtor YS__PLAYER_COMMAND::dtor_delete
 ys_field_command_vtable	00351260	sure: vtable: deleting dtor YS__FIELD_COMMAND::dtor_delete
+ys_prizebox_vtable	003512e8	sure: vtable: dtor YS__PRIZEBOX__dtor (slot 0); 18 uses
+ys_largezako_vtable	00351580	sure: vtable: dtor YS__LARGEZAKO__dtor (slot 0); 10 uses
+ys_crowd_m_ex760_vtable	00351cd8	sure: vtable: dtor YS__CROWD_M_EX760__dtor (slot 0); 7 uses
+ys_masseffect_manager_vtable	00351d38	sure: vtable: dtor YS__MASSEFFECT__MANAGER__dtor_complete (slot 0); 7 uses
+ys_prize_mu_vtable	00351da8	sure: vtable: dtor YS__PRIZE_MU__dtor (slot 0); 16 uses
+ys_prize_kind7_vtable	00351f78	sure: vtable: dtor YS__PRIZE_KIND7__dtor (slot 0); 24 uses
+ys_prize_po_vtable	00351ff0	sure: vtable: dtor YS__PRIZE_PO__dtor (slot 0); 26 uses
 ys_prize_ca_vtable	00352060	sure: obj method table: YS::OBJ::VTABLE<PRIZE_CA> methods
+ys_prize_tt_vtable	003520d0	sure: vtable: dtor YS__PRIZE_TT__dtor (slot 0); 18 uses
 ys_pref_player	00352130	likely: pref record (->range, ->lockRange) read by YS::TARGET::search_lockon; set from YS::PREF::Get(2, ...)
 ys_pref_table	00352134	sure: YS::PREF::Get searches D_00352134 by kind
 ys_trplayer_vtable	003521e0	sure: obj method table: YS::OBJ::VTABLE<TRPLAYER>::initialize, YS::TRPLAYER::_OVR_exec
+ys_nmplayer_vtable	00352288	sure: vtable: dtor YS__NMPLAYER__dtor (slot 0); 7 uses
 ys_mickey_vtable	00352360	sure: obj method table: YS::OBJ::VTABLE<MICKEY>::initialize/_delete, YS::MICKEY::_OVR_pre_exec
 ys_sora	00352400	sure: getter SORA_Get returns it
 ys_sora_vtable	00352410	likely: obj method table: YS::SORA::_OVR_exec over YS::PLAYER methods
 ys_mission_gauge_vtable	00352560	likely: vtable: YS::MISSION_GAUGE::init/deactivate/reset_warning
 ys_mission2d_vtable	003525c8	likely: vtable: YS::MISSION2D::init/set_warning
 ys_combocounter_vtable	003525e8	sure: vtable: deleting dtor YS__COMBOCOUNTER::dtor_delete
+ys_prize_tr_vtable	00352678	sure: vtable: dtor YS__PRIZE_TR__dtor (slot 0); 26 uses
 ys_event_skip_skip_flag	00352770	sure: YS::EVENT_SKIP::ResetSkipFlag clears it
+ys_prize_colosseum_vtable	003527f0	sure: vtable: dtor YS__PRIZE_COLOSSEUM__dtor (slot 0); 24 uses
+ys_enemybase_vtable	00352878	sure: vtable: dtor YS__ENEMYBASE__dtor (slot 0); 27 uses
 sys_ptya	003528f8	sure: sys_table_set_ptya stores the 03system ptya table pointer
+ys_jigsawpiece_vtable	00352908	sure: vtable: dtor YS__JIGSAWPIECE__dtor (slot 0); 9 uses
+ys_prize_kind16_vtable	00352970	sure: vtable: dtor YS__PRIZE_KIND16__dtor (slot 0); 24 uses
 ys_zone_cylinder_vtable	003529d8	sure: vtable: dtor YS__ZONE_CYLINDER::dtor
 ys_zone_infinity_vtable	003529f0	sure: vtable: dtor YS__ZONE_INFINITY::dtor
 ys_zone_box_vtable	00352a08	sure: vtable: dtor YS__ZONE_BOX::dtor
 ys_sizeblock_vtable	00352a38	sure: vtable: deleting dtor YS__SIZEBLOCK::dtor_delete
 ryj_effect_list	00352ae0	likely: list walked by ryj::EFFECT::SortEffect/DrawTask/CalcTask
+ryj_effect_vtable	00352b48	sure: vtable: dtor ryj__EFFECT__dtor (slot 1); 14 uses
 bd_trap_table_8	00352b88	sure: ryj::TRAP[9]: ryj::trap_obj_target_radius, ryj::trap_obj_set_xyzrot (src/rikeda/saveram_gumibattle.cpp); entry 8 of D_0034dbf8
 ppp_program_table	00354bf0	sure: PppProgram[244]: name string + up to 9 handlers per particle program (pppDummyFunc, pppKeThRes, ...). Comment in data_00354bd0.c says so
 ppp_sin_table	00359a20	sure: float table 0.0, 0.00153398 (= sin(2pi/4096)), ...; read as sin [(a>>4)&0xfff] and cos [((a+0x4000)>>4)&0xfff] in ppp_rot_matrix_x/y. 4096 entries; D_0035c288 is a label inside it (entry 2586) and should become ppp_sin_table+0x2868 or be dropped
@@ -280,29 +318,42 @@ worldmap_libretto_current	003617fc	sure: Libretto::isExec returns D_003617fc != 
 dk_wm_common_world_map	00361800	sure: dk::WM_COMMON::isWorldMap returns D_00361800 != 0
 worldmap_root_window_instance	00361998	sure: RootWindow::get returns it
 worldmap_root_window_vtable	003619a8	sure: vtable: dtor worldmap__RootWindow::dtor
+worldmap_symbol_vtable	003619c8	sure: vtable: dtor worldmap__Symbol__dtor (slot 0); 6 uses
+worldmap_event_camera_vtable	00361a60	sure: vtable: deleting dtor worldmap__EventCamera__dtor_delete (slot 1); 12 uses
 worldmap_lock_on_camera_vtable	00361a80	sure: vtable: deleting dtor worldmap__LockOnCamera::dtor_delete
 dk_wm_total_info_vtable	00361aa0	likely: vtable: dk::WM_TOTAL_INFO::update
 worldmap_obj_widget_vtable	00361bf0	likely: vtable: worldmap::ObjWidget::draw, menu::ObjWidget::update
 dk_wm_landing_vtable	00361c20	likely: vtable: dk::WM_LANDING::destroy/update
+dk_wm_exit_vtable	00361c40	sure: vtable: dtor dk__WM_EXIT__dtor (slot 0); 7 uses
+dk_wm_obj_vtable	00361ca0	sure: vtable: deleting dtor dk__WM_OBJ__dtor_delete (slot 1); 6 uses
+worldmap_player_vtable	00361d00	sure: vtable: deleting dtor worldmap__Player__dtor_delete (slot 1); 10 uses
 worldmap_camera_vtable	00361da8	likely: vtable: worldmap::Camera::update; used by worldmap::LockOnCamera/ObjCamera/CloseUpCamera ctors
 dk_wm_landing_info_vtable	00361de8	sure: vtable: dtor dk__WM_LANDING_INFO::dtor
 dk_wm_glanding_info_vtable	00361e10	likely: vtable: dk::WM_GLANDING_INFO::update
 dk_wm_glanding_vtable	00361e38	likely: vtable: dk::WM_GLANDING::draw
 worldmap_close_up_camera_vtable	00361e60	sure: vtable: deleting dtor worldmap__CloseUpCamera::dtor_delete
+dk_wm_gumi_vtable	00361ee8	sure: vtable: dtor dk__WM_GUMI__dtor (slot 0); 6 uses
 ti_mini_game_current	00361f60	likely: pointer: current Ti::MiniGame (get_global_361f60 returns != 0; Ti::MiniGame::bbox_is_visible and Ti::MGOarashi camera code read it)
 ti_mini_game_vtable	00361f70	sure: vtable: deleting dtor Ti__MiniGame::dtor_delete
 ti_mg_obj_vtable	00361fc8	sure: vtable: dtor Ti__MGObj::dtor
 ti_mg_player_vtable	00362060	sure: vtable: dtor Ti__MGPlayer::dtor
 ti_mg_oarashi_vtable	00362158	sure: vtable: dtor Ti__MGOarashi::dtor
+ti_mg_oarashi_piglet_vtable	003621a0	sure: vtable: dtor Ti__MGOarashiPiglet__dtor (slot 0); 28 uses
+ti_mg_oarashi_gim_obj_vtable	00362230	sure: vtable: dtor Ti__MGOarashiGimObj__dtor (slot 0); 25 uses
 ti_mg_oarashi_player_vtable	003622c0	sure: obj method table: Ti::MGOarashiPlayer::_OVR_initialize/_OVR_pre_exec
+ti_mg_oarashi_balloon_vtable	00362398	sure: vtable: dtor Ti__MGOarashiBalloon__dtor (slot 0); 30 uses
 ti_mg_oarashi_po_vtable	00362428	sure: obj method table: Ti::MGOarashiPo::_OVR_initialize/_OVR_pre_exec
 ti_mg_hachimitsu_vtable	003625a8	sure: vtable: deleting dtor Ti__MGHachimitsu::dtor_delete
 ti_mg_hachimitsu_player_vtable	003625e0	sure: obj method table: Ti::MGHachimitsuPlayer::_OVR_initialize/_OVR_pre_exec
+ti_mg_hachimitsu_pod_vtable	003626a8	sure: vtable: dtor Ti__MGHachimitsuPod__dtor (slot 0); 30 uses
+ti_mg_hachimitsu_yukidama_vtable	00362738	sure: vtable: dtor Ti__MGHachimitsuYukidama__dtor (slot 0); 27 uses
 ti_mg_hachimitsu_gopher_vtable	003627c8	sure: obj method table: Ti::MGHachimitsuGopher::_OVR_pre_exec/_OVR_exec
+ti_mg_hachimitsu_gim_obj_vtable	00362858	sure: vtable: dtor Ti__MGHachimitsuGimObj__dtor (slot 0); 55 uses
 ti_mg_hachimitsu_po_vtable	00362908	sure: obj method table: Ti::MGHachimitsuPo::_OVR_initialize/_OVR_pre_exec/_OVR_post_exec
 ti_mg_jump_vtable	003629e8	sure: vtable: deleting dtor Ti__MGJump::dtor_delete
 ti_mg_jump_player_vtable	00362a20	sure: obj method table: Ti::MGJumpPlayer::_OVR_initialize/_OVR_exec
 ti_mg_jump_pooh_vtable	00362ad8	sure: obj method table: YS::OBJ::VTABLE<MGJumpPooh>::post_exec
+ti_mg_jump_gim_obj_vtable	00362b68	sure: vtable: dtor Ti__MGJumpGimObj__dtor (slot 0); 71 uses
 ti_action_po_jump_player_vtable	00362c18	sure: action method table: Ti::ACTION_PO_JUMP_PLAYER::start/control
 ti_action_po_jump_roo_vtable	00362c70	sure: action method table: Ti::ACTION_PO_JUMP_ROO::start
 ti_action_po_jump_tigger_vtable	00362cc8	sure: action method table: Ti::ACTION_PO_JUMP_TIGGER::control
@@ -311,13 +362,22 @@ ti_mg_al_escape_vtable	00362dc8	sure: vtable: deleting dtor Ti__MG_ALEscape::dto
 ti_mg_eh_sidecar_vtable	00362eb8	sure: vtable: deleting dtor Ti__MG_EHSidecar::dtor_delete
 bd_trap_table_6	00363060	sure: void*[48] {func, nargs} pairs: Ts::trap_prize_appear, Ts::trap_target_searcher_init, Ts::trap_obj_stop; entry 6 of D_0034dbf8
 bd_trap_table_7	003632a0	likely: struct PK: Ts::trap_attack_hit_mark_pos ...; entry 7 of D_0034dbf8
+ts_trinity_shot_obj_vtable	00363758	sure: vtable: dtor Ts__TRINITY_SHOT_OBJ__dtor (slot 0); 7 uses
+menu_widget_vtable	003637e0	sure: vtable: deleting dtor menu__Widget__dtor_delete (slot 1); 86 uses
 menu_window_vtable	00363808	sure: vtable: deleting dtor menu__Window::dtor_delete
 menu_tutorial_widget_vtable	00363828	sure: vtable: menu::TutorialWidget::update/draw
 menu_obj_widget_vtable	00363860	sure: vtable: deleting dtor menu__ObjWidget::dtor_delete
+menu_layout_widget_vtable	00363880	sure: vtable: dtor menu__LayoutWidget__dtor (slot 0); 25 uses
 menu_sound_pause_active	003638c0	sure: MenuSound::isPauseActive returns it
 rand_state	003638d0	sure: int: Rand/rnd do seed *= 69069 (0x10dcd) and return it
 ys_landing_list	00363c24	sure: YS::LANDING::GetList returns it
 sce_gs_gparam	00363c40	sure: sceGsGetGParam returns &D_00363c40 (libgraph)
+vmi_class_type_info_vtable	003677b8	sure: vtable: dtor __vmi_class_type_info__dtor (slot 0); 8 uses
+si_class_type_info_vtable	003677e8	sure: vtable: dtor __si_class_type_info__dtor (slot 0); 8 uses
+class_type_info_vtable	00367818	sure: vtable: dtor __class_type_info__dtor (slot 0); 10 uses
+std_bad_typeid_vtable	00367848	sure: vtable: dtor std__bad_typeid__dtor (slot 0); 10 uses
+std_bad_cast_vtable	00367860	sure: vtable: dtor std__bad_cast__dtor (slot 0); 10 uses
+std_bad_exception_vtable	003678f8	sure: vtable: dtor std__bad_exception__dtor (slot 0); 10 uses
 ys_item_magic_to_item	0036d468	sure: YS::ITEM::MagicToItem returns D_0036d468[a0]
 str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; printf'd by ryj_assert_fail_msg, pppLoopEnd
 str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978

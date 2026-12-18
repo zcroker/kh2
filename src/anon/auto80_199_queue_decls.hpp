@@ -4386,9 +4386,9 @@ extern u8 worldmap_root_window_vtable;
 
 extern u32 worldmap_root_window_instance;
 
-extern u8 D_00363880;
+extern u8 menu_layout_widget_vtable;
 
-extern u8 D_003637e0;
+extern u8 menu_widget_vtable;
 
 void worldmap__EventCamera__ctor(u32, u32, u32, f32);
 
@@ -4726,11 +4726,11 @@ void func_0016a358(u32);
 
 extern u32 ys_voice_iop_vtable;
 
-extern u32 D_0034e8b8;
+extern u32 ys_party_vtable;
 
-extern u32 D_0034ee08;
+extern u32 ys_btlobj_vtable;
 
-extern u32 D_003503e0;
+extern u32 ys_stdobj_vtable;
 
 void YS__VOICE_IOP__dtor(u32);
 
@@ -4796,13 +4796,13 @@ typedef void (*FnMgr)(u32, u32);
 
 extern u32 dk_sprite_message_vtable;
 
-static inline u32 addr_D_0034e8b8() { return (u32)&D_0034e8b8; }
+static inline u32 addr_D_0034e8b8() { return (u32)&ys_party_vtable; }
 
 static inline u32 addr_D_00350e60() { return (u32)&ys_voice_iop_vtable; }
 
-static inline u32 addr_D_0034ee08() { return (u32)&D_0034ee08; }
+static inline u32 addr_D_0034ee08() { return (u32)&ys_btlobj_vtable; }
 
-static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
+static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 

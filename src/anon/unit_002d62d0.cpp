@@ -241,7 +241,7 @@ void Ti__MGObj__VTABLE_MGOarashiPo__correct_draw_matrix(u8* p, u8* o)
 // 002d6990 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n002d6990 {
 u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
-extern u8 D_00362398 asm("D_00362398");
+extern u8 ti_mg_oarashi_balloon_vtable asm("ti_mg_oarashi_balloon_vtable");
 /*TARGET 002d6990*/
 // 002cea68: moved to src/taito/minigame_base.cpp (linked unit)
 
@@ -254,7 +254,7 @@ u32 Ti__MGOarashiBalloon__MGOarashiBalloon(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (1));
     r16 = r4;
     r2 = obj_init_field1416_bit800(r4, r5, r6, r7);  // obj_init_field1416_bit800
-    r15 = (u32)&D_00362398;
+    r15 = (u32)&ti_mg_oarashi_balloon_vtable;
     ((U2D62D0_VObj*)r16)->vt = r15;
     return r2;
 }
@@ -263,7 +263,7 @@ u32 Ti__MGOarashiBalloon__MGOarashiBalloon(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002d69c8 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n002d69c8 {
 u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
-extern u8 D_00362398 asm("D_00362398");
+extern u8 ti_mg_oarashi_balloon_vtable asm("ti_mg_oarashi_balloon_vtable");
 /*TARGET 002d69c8*/
 u32 Ti__MGOarashiBalloon__MGOarashiBalloon_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z40Ti__MGOarashiBalloon__MGOarashiBalloon_2jjjj");
 u32 Ti__MGOarashiBalloon__MGOarashiBalloon_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -272,7 +272,7 @@ u32 Ti__MGOarashiBalloon__MGOarashiBalloon_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (1));
     r16 = r4;
     r2 = obj_init_field1416_bit800(r4, r5, r6, r7);  // obj_init_field1416_bit800
-    r15 = (u32)&D_00362398;
+    r15 = (u32)&ti_mg_oarashi_balloon_vtable;
     ((U2D62D0_VObj*)r16)->vt = r15;
     return r2;
 }
@@ -308,12 +308,12 @@ void YS__OBJ__VTABLE_MGOarashiBalloon__initialize(s32 a0)
 // 002d6aa0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d6aa0 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
-extern u8 D_00362398 asm("D_00362398");
+extern u8 ti_mg_oarashi_balloon_vtable asm("ti_mg_oarashi_balloon_vtable");
 /*TARGET 002d6aa0*/
 u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGOarashiBalloon__dtor_2jjjj");
 u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362398;
+    r15 = (u32)&ti_mg_oarashi_balloon_vtable;
     ((U2D62D0_VObj*)r4)->vt = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
@@ -324,12 +324,12 @@ u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002d6ac8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d6ac8 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
-extern u8 D_00362398 asm("D_00362398");
+extern u8 ti_mg_oarashi_balloon_vtable asm("ti_mg_oarashi_balloon_vtable");
 /*TARGET 002d6ac8*/
 u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Ti__MGOarashiBalloon__dtorjjjj");
 u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362398;
+    r15 = (u32)&ti_mg_oarashi_balloon_vtable;
     ((U2D62D0_VObj*)r4)->vt = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
@@ -341,11 +341,11 @@ u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d6af0 {
 void func_00105110(void*) asm("func_00105110");
 u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
-extern void* D_00362398[] asm("D_00362398");
+extern void* ti_mg_oarashi_balloon_vtable[] asm("ti_mg_oarashi_balloon_vtable");
 /*TARGET 002d6af0*/
 void Ti__MGOarashiBalloon__dtor_delete(void** p) asm("Ti__MGOarashiBalloon__dtor_delete");
 void Ti__MGOarashiBalloon__dtor_delete(void** p) {
-    *p = D_00362398;
+    *p = ti_mg_oarashi_balloon_vtable;
     Ti__MGObj__dtor_2(p);
     func_00105110(p);
 }

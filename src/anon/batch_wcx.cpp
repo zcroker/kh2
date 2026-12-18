@@ -65,7 +65,7 @@ void func_002361d0(u8*);
 void unit_0015d440__static_init_and_destroy(u32, u32, u32, u32) asm("_Z38unit_0015d440__static_init_and_destroyjjjj");
 // 0015d730: static initialiser, now made by gcc in src/anon/unit_0015d440.cpp
 
-extern u8 D_003502d8[];
+extern u8 ys_savepoint_vtable[];
 extern u8 area_current[];
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32);
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
@@ -197,7 +197,7 @@ s32 __sbprintf(SFile* fp, const char* fmt, void* ap);  // 0x002ffc50: definition
 extern "C" {
 // 0031f820 / 0031c518: destructors (member arrays destroyed back to front)
 extern u8 ys_window_base_vtable[];
-extern u8 D_0034e8a8[];
+extern u8 yi_win_seq_vtable[];
 void func_00239870(u8*);
 void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*);
@@ -330,7 +330,7 @@ void func_00182940(E12*);
 V4* func_0016c028v(u8*) asm("YS__OBJ__get_pos");
 void func_0018b008(u8*, V4*, u32, V4*);
 
-extern u8 D_003502d8[];
+extern u8 ys_savepoint_vtable[];
 extern u8 D_0032bae0a[] asm("area_current");
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32);
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32);
@@ -570,7 +570,7 @@ namespace w70_a2 {
 extern "C" {
 typedef void (*VFn)(void*);
 extern u8 ys_window_base_vtable[];
-extern u8 D_0034e8a8[];
+extern u8 yi_win_seq_vtable[];
 void func_00239870(u8*);
 void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*);
@@ -941,7 +941,7 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 typedef void (*VFn)(void*);
 extern u8 ys_window_base_vtable[];
-extern u8 D_0034e8a8[];
+extern u8 yi_win_seq_vtable[];
 void func_00239870(u8*);
 void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*);

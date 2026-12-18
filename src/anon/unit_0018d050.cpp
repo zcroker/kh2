@@ -16,7 +16,7 @@
 
 // 0018d050 (from src/anon/batch_w296.cpp)
 namespace n0018d050 {
-extern u8 D_0034ef18[] asm("D_0034ef18");
+extern u8 ys_attack_vtable[] asm("ys_attack_vtable");
 extern u8* ys_player asm("ys_player");
 s32 YS__ATTACK_CHECK__NewAttackId(void) asm("YS__ATTACK_CHECK__NewAttackId");
 s32 func_001c0090(void) asm("func_001c0090");
@@ -32,7 +32,7 @@ void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s
     s32 v;
     *(u32*)&o->flags = 0;
     o->field_10 = (YsAtkBtlObj*)a2;
-    o->vt = D_0034ef18;
+    o->vt = ys_attack_vtable;
     o->field_8 = (YsAtkBtlObj*)a1;
     o->field_c = (YsAtkBtlObj*)a1;
     o->field_14 = a3;
@@ -75,7 +75,7 @@ void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s
 
 // 0018d238 (from src/anon/batch_w296.cpp)
 namespace n0018d238 {
-extern u8 D_0034ef18[] asm("D_0034ef18");
+extern u8 ys_attack_vtable[] asm("ys_attack_vtable");
 extern u8* ys_player asm("ys_player");
 s32 YS__ATTACK_CHECK__NewAttackId(void) asm("YS__ATTACK_CHECK__NewAttackId");
 s32 func_001c0090(void) asm("func_001c0090");
@@ -91,7 +91,7 @@ void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s3
     s32 v;
     *(u32*)&o->flags = 0;
     o->field_10 = (YsAtkBtlObj*)a2;
-    o->vt = D_0034ef18;
+    o->vt = ys_attack_vtable;
     o->field_8 = (YsAtkBtlObj*)a1;
     o->field_c = (YsAtkBtlObj*)a1;
     o->field_14 = a3;
@@ -138,14 +138,14 @@ struct NoTail81 { ~NoTail81() {} };
 typedef YsAttack Node18d;
 struct List18d { Node18d* head; Node18d* tail; };
 extern List18d D_01c60cd8 asm("D_01c60cd8");
-extern u8 D_0034ef18[] asm("D_0034ef18");
+extern u8 ys_attack_vtable[] asm("ys_attack_vtable");
 void YS__ATTACK__refresh(Node18d*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void YS__ATTACK__dtor_base(Node18d* o) asm("YS__ATTACK__dtor_base");
 void YS__ATTACK__dtor_base(Node18d* o) {
     NoTail81 nt;
-    o->vt = D_0034ef18;
+    o->vt = ys_attack_vtable;
     if (o->field_8) o->field_8->ref_count--;
     if (o->field_10) o->field_10->ref_count--;
     Node18d* prev;
@@ -173,7 +173,7 @@ void YS__ATTACK__dtor_base(Node18d* o) {
 
 // 0018d500 (never written before)
 namespace n0018d500 {
-extern u8 D_0034ef18 asm("D_0034ef18");
+extern u8 ys_attack_vtable asm("ys_attack_vtable");
 extern u8 D_01c60cd8 asm("D_01c60cd8");
 void list_unlink_off192(void*, void*) asm("list_unlink_off192");
 void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
@@ -183,7 +183,7 @@ void func_0018d500(YsAttack* p) asm("func_0018d500");
 struct NoTail { ~NoTail() {} };
 void func_0018d500(YsAttack* p) {
     NoTail nt;
-    p->vt = &D_0034ef18;
+    p->vt = &ys_attack_vtable;
     YsAtkBtlObj* o = p->field_8;
     if (o) o->ref_count--;
     o = p->field_10;
@@ -200,7 +200,7 @@ void func_0018d500(YsAttack* p) {
 // 0018d590 (from src/anon/batch_w65.cpp)
 namespace n0018d590 {
 void func_00105110(void*) asm("func_00105110");
-extern u8 D_0034ef18[] asm("D_0034ef18");
+extern u8 ys_attack_vtable[] asm("ys_attack_vtable");
 extern u8 D_01c60cd8[] asm("D_01c60cd8");
 void list_unlink_off192(void*, void*) asm("list_unlink_off192");
 void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
@@ -208,7 +208,7 @@ void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void YS__ATTACK__dtor(YsAttack* p) asm("YS__ATTACK__dtor");
 void YS__ATTACK__dtor(YsAttack* p) {
-    p->vt = D_0034ef18;
+    p->vt = ys_attack_vtable;
     if (p->field_8) p->field_8->ref_count--;
     if (p->field_10) p->field_10->ref_count--;
     list_unlink_off192(D_01c60cd8, p);

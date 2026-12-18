@@ -382,12 +382,12 @@ void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
-extern u8 D_00345c08 asm("D_00345c08");
-extern u8 D_0034e8b8 asm("D_0034e8b8");
-extern u8 D_0034ee08 asm("D_0034ee08");
+extern u8 kn_friend_vtable asm("kn_friend_vtable");
+extern u8 ys_party_vtable asm("ys_party_vtable");
+extern u8 ys_btlobj_vtable asm("ys_btlobj_vtable");
 struct G0 { u8* t; ~G0() { big_obj_dtor(t); } };
-struct G1 { u8* t; ~G1() { *(void**)t = &D_0034ee08; YS__OBJ_ATTACK__clear(t + 2568); YS__ATTACK_CHECK__dtor(t + 2640); } };
-struct G2 { u8* t; ~G2() { *(void**)t = &D_0034e8b8; YS__VOICE_IOP__dtor(t + 2824); } };
+struct G1 { u8* t; ~G1() { *(void**)t = &ys_btlobj_vtable; YS__OBJ_ATTACK__clear(t + 2568); YS__ATTACK_CHECK__dtor(t + 2640); } };
+struct G2 { u8* t; ~G2() { *(void**)t = &ys_party_vtable; YS__VOICE_IOP__dtor(t + 2824); } };
 struct B319 {
     void* vt;
     ~B319() {
@@ -399,7 +399,7 @@ struct B319 {
 struct C319 : B319 {
     u8 p[3184 - 4];
     E16 arr[6];
-    ~C319() { vt = &D_00345c08; }
+    ~C319() { vt = &kn_friend_vtable; }
 };
 /*TARGET 00319d68*/
 void kn__Friend__dtor(C319* t) asm("kn__Friend__dtor");
@@ -409,9 +409,9 @@ void kn__Friend__dtor(C319* t) { t->~C319(); }
 // 00319df8 (was src/anon/batch_w1566.cpp)
 namespace n00319df8 {
 struct W1566E16 { u32 w[4]; };
-extern u8 D_00345c08[] asm("D_00345c08");
-extern u8 D_0034e8b8[] asm("D_0034e8b8");
-extern u8 D_0034ee08[] asm("D_0034ee08");
+extern u8 kn_friend_vtable[] asm("kn_friend_vtable");
+extern u8 ys_party_vtable[] asm("ys_party_vtable");
+extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
@@ -426,14 +426,14 @@ void kn__Friend__dtor_delete(u8* p) asm("kn__Friend__dtor_delete");
 
 // deleting destructor: three vtable levels, member array of 16-byte objects, then operator delete
 void kn__Friend__dtor_delete(u8* p) {
-    *(void**)p = D_00345c08;
+    *(void**)p = kn_friend_vtable;
     if ((W1566E16*)(p + 3184)) {
         W1566E16* e = (W1566E16*)(p + 3280);
         for (;;) { if ((W1566E16*)(p + 3184) == e) break; e--; }
     }
-    *(void**)p = D_0034e8b8;
+    *(void**)p = ys_party_vtable;
     YS__VOICE_IOP__dtor(p + 2824);
-    *(void**)p = D_0034ee08;
+    *(void**)p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(p + 2568);
     YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);
@@ -540,9 +540,9 @@ namespace n00319fb0 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
-extern u32 D_003503e0 asm("D_003503e0");
+extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
-static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
+static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 /*TARGET 00319fb0*/
 void big_obj_dtor(u32 self) asm("_Z12big_obj_dtorj");
@@ -1916,13 +1916,13 @@ void func_0031b6d0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0031b6d8 (gap)
 namespace n0031b6d8 {
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 /*TARGET 0031b6d8*/
 // Destructor: the member at +32 falls back to its base vtable, then the base vtable.
 void func_0031b6d8(u8* p) asm("func_0031b6d8");
 void func_0031b6d8(u8* p) {
-    ((DkVt592*)p)->vt_20 = D_00348698;
+    ((DkVt592*)p)->vt_20 = dk_rect_param_base_vtable;
     ((DkVt592*)p)->vt = dk_obj2d_vtable;
 }
 }  // namespace n0031b6d8
@@ -1934,13 +1934,13 @@ struct AO { AVt* vt; };
 struct H { u8 pad[20]; AO* al; };
 union HU { H* h; u32 u; };
 extern HU dk_obj2d_heap asm("dk_obj2d_heap");
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 /*TARGET 0031b6f8*/
 // Deleting destructor of 0x31b6d8's class (frees through the allocator).
 void func_0031b6f8(u8* p) asm("func_0031b6f8");
 void func_0031b6f8(u8* p) {
-    ((DkVt592*)p)->vt_20 = D_00348698;
+    ((DkVt592*)p)->vt_20 = dk_rect_param_base_vtable;
     ((DkVt592*)p)->vt = dk_obj2d_vtable;
     AO* al = dk_obj2d_heap.h->al;
     al->vt->free(al, p);
@@ -1949,13 +1949,13 @@ void func_0031b6f8(u8* p) {
 
 // 0031b748 (gap)
 namespace n0031b748 {
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 /*TARGET 0031b748*/
 void func_0031b748(u8* p) asm("func_0031b748");
 void func_0031b748(u8* p) {
-    ((DkVt592*)p)->vt_140 = D_00348698;
-    ((DkVt592*)p)->vt_20 = D_00348698;
+    ((DkVt592*)p)->vt_140 = dk_rect_param_base_vtable;
+    ((DkVt592*)p)->vt_20 = dk_rect_param_base_vtable;
     ((DkVt592*)p)->vt = dk_obj2d_vtable;
 }
 }  // namespace n0031b748
@@ -1967,13 +1967,13 @@ struct AO { AVt* vt; };
 struct H { u8 pad[20]; AO* al; };
 union HU { H* h; u32 u; };
 extern HU dk_obj2d_heap asm("dk_obj2d_heap");
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 /*TARGET 0031b768*/
 void func_0031b768(u8* p) asm("func_0031b768");
 void func_0031b768(u8* p) {
-    ((DkVt592*)p)->vt_140 = D_00348698;
-    ((DkVt592*)p)->vt_20 = D_00348698;
+    ((DkVt592*)p)->vt_140 = dk_rect_param_base_vtable;
+    ((DkVt592*)p)->vt_20 = dk_rect_param_base_vtable;
     ((DkVt592*)p)->vt = dk_obj2d_vtable;
     AO* al = dk_obj2d_heap.h->al;
     al->vt->free(al, p);
@@ -1982,21 +1982,21 @@ void func_0031b768(u8* p) {
 
 // 0031b7b8 (gap; copy of 0x0031b910, was src/anon/tiny.cpp)
 namespace n0031b7b8 {
-extern u32 D_00348698 asm("D_00348698");
+extern u32 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031b7b8*/
 void func_0031b7b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0031b7b8");
 void func_0031b7b8(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
     (void)a1;
     (void)a2;
     (void)a3;
-    ((DkVtObj*)a0)->vt = (u32)&D_00348698;
+    ((DkVtObj*)a0)->vt = (u32)&dk_rect_param_base_vtable;
 }
 }  // namespace n0031b7b8
 
 // 0031b7c8 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n0031b7c8 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_00348698 asm("D_00348698");
+extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031b7c8*/
 // 0x00315608: definition moved into src/libsupc++/tinfo.cpp
 
@@ -2005,7 +2005,7 @@ u32 dk__RectParamBase__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a
 
 u32 dk__RectParamBase__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00348698;
+    r15 = (u32)&dk_rect_param_base_vtable;
     ((DkVtObj*)r4)->vt = r15;
     return ((u32(*)())func_00106420)();
 }
@@ -2069,26 +2069,26 @@ void dk__LockOn__dtor_delete(u8* p) {
 
 // 0031b8e0 (gap; copy of 0x0031b910, was src/anon/tiny.cpp)
 namespace n0031b8e0 {
-extern u32 D_00348698 asm("D_00348698");
+extern u32 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031b8e0*/
 void func_0031b8e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0031b8e0");
 void func_0031b8e0(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
     (void)a1;
     (void)a2;
     (void)a3;
-    ((DkVtObj*)a0)->vt = (u32)&D_00348698;
+    ((DkVtObj*)a0)->vt = (u32)&dk_rect_param_base_vtable;
 }
 }  // namespace n0031b8e0
 
 // 0031b8f0 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n0031b8f0 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_00348698 asm("D_00348698");
+extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031b8f0*/
 u32 rect_abstract_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25rect_abstract_dtor_deletejjjjjjjj");
 u32 rect_abstract_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00348698;
+    r15 = (u32)&dk_rect_param_base_vtable;
     ((DkVtObj*)r4)->vt = r15;
     return ((u32(*)())func_00106420)();
 }
@@ -2096,26 +2096,26 @@ u32 rect_abstract_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 
 // 0031b910 (was src/anon/tiny.cpp)
 namespace n0031b910 {
-extern u32 D_00348698 asm("D_00348698");
+extern u32 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031b910*/
 void dk__Ft4__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13dk__Ft4__dtorjjjj");
 void dk__Ft4__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
     (void)a1;
     (void)a2;
     (void)a3;
-    ((DkVtObj*)a0)->vt = (u32)&D_00348698;
+    ((DkVtObj*)a0)->vt = (u32)&dk_rect_param_base_vtable;
 }
 }  // namespace n0031b910
 
 // 0031b920 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n0031b920 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_00348698 asm("D_00348698");
+extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031b920*/
 u32 dk__Ft4__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20dk__Ft4__dtor_deletejjjjjjjj");
 u32 dk__Ft4__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00348698;
+    r15 = (u32)&dk_rect_param_base_vtable;
     ((DkVtObj*)r4)->vt = r15;
     return ((u32(*)())func_00106420)();
 }

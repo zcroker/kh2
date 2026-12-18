@@ -164,12 +164,12 @@ void YS__FIELD_COMMAND__dtor_delete(u8* p) {
 // 003207a0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n003207a0 {
 u32 func_0016a358(u32, u32, u32, u32) asm("_Z13func_0016a358jjjj");
-extern u8 D_003512e8 asm("D_003512e8");
+extern u8 ys_prizebox_vtable asm("ys_prizebox_vtable");
 /*TARGET 003207a0*/
 u32 YS__PRIZEBOX__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__PRIZEBOX__dtorjjjj");
 u32 YS__PRIZEBOX__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003512e8;
+    r15 = (u32)&ys_prizebox_vtable;
     ((VObj321*)r4)->vt = r15;
     u32 (*fp_call4_0016a358)(u32, u32, u32, u32) = func_0016a358;
     r2 = fp_call4_0016a358(r4, r5, r6, r7);
@@ -182,12 +182,12 @@ namespace n003207c8 {
 void func_00105110(void*) asm("func_00105110");
 // 0x00315678: definition moved into src/libsupc++/tinfo.cpp
 
-extern u8 D_003512e8 asm("D_003512e8");
+extern u8 ys_prizebox_vtable asm("ys_prizebox_vtable");
 void func_0016a358(void*) asm("func_0016a358");
 /*TARGET 003207c8*/
 void YS__PRIZEBOX__dtor_delete(void** self) asm("YS__PRIZEBOX__dtor_delete");
 void YS__PRIZEBOX__dtor_delete(void** self) {
-    *self = &D_003512e8;
+    *self = &ys_prizebox_vtable;
     func_0016a358(self);
     func_00105110(self);
 }
@@ -387,9 +387,9 @@ namespace n00320a70 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
-extern u32 D_003503e0 asm("D_003503e0");
+extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
-static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
+static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 /*TARGET 00320a70*/
 void func_00320a70(u32 self) asm("func_00320a70");
@@ -452,7 +452,7 @@ void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
-extern u8 D_0034ee08[] asm("D_0034ee08");
+extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 /*TARGET 00320b78*/
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
@@ -464,7 +464,7 @@ u8 func_00320b78(u8* o) asm("func_00320b78");
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
 u8 func_00320b78(u8* o) {
-    ((VObjP320*)o)->vt = D_0034ee08;
+    ((VObjP320*)o)->vt = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor(o + 2640);
     return big_obj_dtor(o);  // big_obj_dtor
@@ -474,7 +474,7 @@ u8 func_00320b78(u8* o) {
 // 00320bc0 (was src/anon/batch_w30.cpp)
 namespace n00320bc0 {
 // strlen
-extern u8 D_0034ee08[] asm("D_0034ee08");
+extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
@@ -484,7 +484,7 @@ void func_00105110(void*) asm("func_00105110");
 /*TARGET 00320bc0*/
 void func_00320bc0(u8* p) asm("func_00320bc0");
 void func_00320bc0(u8* p) {
-    ((VObjP320*)p)->vt = D_0034ee08;
+    ((VObjP320*)p)->vt = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
@@ -516,12 +516,12 @@ Ent8_320* table_find_short(Table8_320* p, u32 id) {  // table_find_short
 // 00320c58 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00320c58 {
 u32 func_0031ffc0(u32, u32, u32, u32) asm("_Z13func_0031ffc0jjjj");
-extern u8 D_00352878 asm("D_00352878");
+extern u8 ys_enemybase_vtable asm("ys_enemybase_vtable");
 /*TARGET 00320c58*/
 u32 YS__LARGEZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__LARGEZAKO__dtorjjjj");
 u32 YS__LARGEZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00352878;
+    r15 = (u32)&ys_enemybase_vtable;
     ((VObj321*)r4)->vt = r15;
     u32 (*fp_call4_0031ffc0)(u32, u32, u32, u32) = func_0031ffc0;
     r2 = fp_call4_0031ffc0(r4, r5, r6, r7);
@@ -534,7 +534,7 @@ namespace n00320c80 {
 void func_00105110(void*) asm("func_00105110");
 // set_vtbl_367878
 void func_0031ffc0(void*) asm("func_0031ffc0");
-extern u8 D_00352878 asm("D_00352878");
+extern u8 ys_enemybase_vtable asm("ys_enemybase_vtable");
 /*TARGET 00320c80*/
 // 0x003157b8: definition moved into src/libsupc++/tinfo.cpp
 
@@ -542,7 +542,7 @@ void YS__LARGEZAKO__dtor_delete(void* p) asm("YS__LARGEZAKO__dtor_delete");
 // 0x003157b8: definition moved into src/libsupc++/tinfo.cpp
 
 void YS__LARGEZAKO__dtor_delete(void* p) {
-    ((VObjP320*)p)->vt = &D_00352878;
+    ((VObjP320*)p)->vt = &ys_enemybase_vtable;
     func_0031ffc0(p);
     func_00105110(p);
 }
@@ -893,8 +893,8 @@ void YS__CROWD_EVENT__dtor_delete(u32 self) {
 // 003212c8 (gap)
 namespace n003212c8 {
 extern u32 ys_trplayer_vtable asm("ys_trplayer_vtable");
-extern u32 D_0034e8b8 asm("D_0034e8b8");
-extern u32 D_0034ee08 asm("D_0034ee08");
+extern u32 ys_party_vtable asm("ys_party_vtable");
+extern u32 ys_btlobj_vtable asm("ys_btlobj_vtable");
 void YS__SINGLETON_SE__dtor(u32) asm("YS__SINGLETON_SE__dtor");
 void YS__VOICE_IOP__dtor(u32) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u32) asm("YS__OBJ_ATTACK__clear");
@@ -907,9 +907,9 @@ void func_003212c8(u32 self) {
     u32 s16 = self;
     ((VObj321*)s16)->vt = (u32)&ys_trplayer_vtable;
     YS__SINGLETON_SE__dtor(s16 + 2932);
-    ((VObj321*)s16)->vt = (u32)&D_0034e8b8;
+    ((VObj321*)s16)->vt = (u32)&ys_party_vtable;
     YS__VOICE_IOP__dtor(s16 + 2824);
-    ((VObj321*)s16)->vt = (u32)&D_0034ee08;
+    ((VObj321*)s16)->vt = (u32)&ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(s16 + 2568);
     YS__ATTACK_CHECK__dtor(s16 + 2640);
     big_obj_dtor(s16);

@@ -9,13 +9,13 @@
 // 14b150, 14b198: RectParamBase constructor (C1 and C2 clones; the second was never written)
 namespace k0 {
 struct Obj_0014b150 { u32 p; u16 h4; u16 h6; u16 h8; u16 h10; u32 w12; s8 b16, b17, b18, b19; };
-extern u8 D_00348698 asm("D_00348698");
+extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 void obj_init_fields_14b150(u32 a0) asm("obj_init_fields_14b150");
 void obj_init_fields_14b150(u32 a0) {  // obj_init_fields_14b150
     Obj_0014b150* s = (Obj_0014b150*)a0;
     s->h8 = 0;
     s->h10 = 0;
-    s->p = (u32)&D_00348698;
+    s->p = (u32)&dk_rect_param_base_vtable;
     s->h4 = 512;
     s8 n = -128;
     u16 k = 416;
@@ -32,7 +32,7 @@ void func_0014b198(u32 a0) {
     Obj_0014b150* s = (Obj_0014b150*)a0;
     s->h8 = 0;
     s->h10 = 0;
-    s->p = (u32)&D_00348698;
+    s->p = (u32)&dk_rect_param_base_vtable;
     s->h4 = 512;
     s8 n = -128;
     u16 k = 416;

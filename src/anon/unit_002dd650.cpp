@@ -187,7 +187,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -229,7 +229,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -267,7 +267,7 @@ union Word { f32 f; u32 u; };
 
 void obj_init_field1416_bit800(u8*, void*, s32, s32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
-extern u8 D_00362b68[] asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable[] asm("ti_mg_jump_gim_obj_vtable");
 /*TARGET 002dd9e0*/
 // 002dd9e0: constructor
 void Ti__MGJumpGimObj__MGJumpGimObj_2(u8* o, Word* p, s32 c) asm("Ti__MGJumpGimObj__MGJumpGimObj_2");
@@ -275,7 +275,7 @@ void Ti__MGJumpGimObj__MGJumpGimObj_2(u8* o, Word* p, s32 c) asm("Ti__MGJumpGimO
 void Ti__MGJumpGimObj__MGJumpGimObj_2(u8* o, Word* p, s32 c)
 {
     obj_init_field1416_bit800(o, p, 3, c);  // obj_init_field1416_bit800
-    *(u8**)o = D_00362b68;
+    *(u8**)o = ti_mg_jump_gim_obj_vtable;
     ((MgJumpGimObj*)o)->field_b18 = 300.0f;
     switch (p->u) {
     case 1637: ((MgJumpGimObj*)o)->field_b14 = 1; break;
@@ -291,13 +291,13 @@ namespace n002dda88 {
 /* ---- 002dda88 ---- */
 void obj_init_field1416_bit800(void*, void*, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
-extern void* D_00362b68 asm("D_00362b68");
+extern void* ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 union U20 { u32 id; f32 f; };
 /*TARGET 002dda88*/
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) asm("Ti__MGJumpGimObj__MGJumpGimObj");
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) {
     obj_init_field1416_bit800(o, a1, 3, a2);  // obj_init_field1416_bit800
-    *(u32*)o = (u32)&D_00362b68;
+    *(u32*)o = (u32)&ti_mg_jump_gim_obj_vtable;
     ((MgJumpGimObj*)o)->field_b18 = 300.0f;
     switch (a1->id) {
     case 1636: ((MgJumpGimObj*)o)->field_b14 = 2; break;
@@ -321,7 +321,7 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
@@ -349,7 +349,7 @@ void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 u32 func_002ddb30(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002ddb30");
 u32 func_002ddb30(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362b68;
+    r15 = (u32)&ti_mg_jump_gim_obj_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
@@ -360,7 +360,7 @@ u32 func_002ddb30(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002ddb58 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002ddb58 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 /*TARGET 002ddb58*/
 // 0x002db708: definition moved into src/anon/unit_002da040.cpp
 
@@ -369,7 +369,7 @@ u32 Ti__MGJumpGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGJumpGi
 
 u32 Ti__MGJumpGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362b68;
+    r15 = (u32)&ti_mg_jump_gim_obj_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
@@ -381,7 +381,7 @@ u32 Ti__MGJumpGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002ddb80 {
 void func_00105110(void*) asm("func_00105110");
 void Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
-extern u8 D_00362b68 asm("D_00362b68");
+extern u8 ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 /*TARGET 002ddb80*/
 // 0x002cb708: definition moved into src/taito/path.cpp
 
@@ -391,7 +391,7 @@ void Ti__MGJumpGimObj__dtor_delete(void** p) asm("Ti__MGJumpGimObj__dtor_delete"
 
 // Deleting destructor: reset vtable, run base dtor, free.
 void Ti__MGJumpGimObj__dtor_delete(void** p) {
-    *p = &D_00362b68;
+    *p = &ti_mg_jump_gim_obj_vtable;
     Ti__MGObj__dtor_2(p);
     func_00105110(p);
 }

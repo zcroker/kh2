@@ -236,13 +236,13 @@ s32 lightcycle_player_is_running(u8* o) {
 namespace n001cf5b0 {
 void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void func_00158a90(void*) asm("func_00158a90");
-extern u8 D_00352288[] asm("D_00352288");
+extern u8 ys_nmplayer_vtable[] asm("ys_nmplayer_vtable");
 struct W1807V4s { f32 x, y, z, w; void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
 struct W1807Cam { u32 vt; u8 pad[2924]; W1807V4s a; W1807V4s b; f32 r0, r1, r2, r3; u32 z0, z1; };
 void YS__NMPLAYER__NMPLAYER_base(W1807Cam* p, u32 a1, u32 a2, u32 a3) asm("YS__NMPLAYER__NMPLAYER_base");
 void YS__NMPLAYER__NMPLAYER_base(W1807Cam* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 11, a2, a3);
-    p->vt = (u32)D_00352288;
+    p->vt = (u32)ys_nmplayer_vtable;
     p->a.set(0.0f, -200.0f, 200.0f, 1.0f);
     p->b.set(0.0f, 0.0f, -100.0f, 1.0f);
     p->r0 = 0.05235987529158592f; p->r1 = 0.7853981256484985f; p->r2 = 0.01745329238474369f; p->r3 = 0.2617993652820587f;
@@ -255,13 +255,13 @@ void YS__NMPLAYER__NMPLAYER_base(W1807Cam* p, u32 a1, u32 a2, u32 a3) {
 namespace n001cf698 {
 void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void func_00158a90(void*) asm("func_00158a90");
-extern u8 D_00352288[] asm("D_00352288");
+extern u8 ys_nmplayer_vtable[] asm("ys_nmplayer_vtable");
 struct W1807V4s { f32 x, y, z, w; void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
 struct W1807Cam { u32 vt; u8 pad[2924]; W1807V4s a; W1807V4s b; f32 r0, r1, r2, r3; u32 z0, z1; };
 void YS__NMPLAYER__NMPLAYER(W1807Cam* p, u32 a1, u32 a2, u32 a3) asm("YS__NMPLAYER__NMPLAYER");
 void YS__NMPLAYER__NMPLAYER(W1807Cam* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 11, a2, a3);
-    p->vt = (u32)D_00352288;
+    p->vt = (u32)ys_nmplayer_vtable;
     p->a.set(0.0f, -200.0f, 200.0f, 1.0f);
     p->b.set(0.0f, 0.0f, -100.0f, 1.0f);
     p->r0 = 0.05235987529158592f; p->r1 = 0.7853981256484985f; p->r2 = 0.01745329238474369f; p->r3 = 0.2617993652820587f;
@@ -574,8 +574,8 @@ void big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 ys_mickey_vtable[] asm("ys_mickey_vtable");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 D_00351ec0[] asm("D_00351ec0");
-extern u8 D_0034e8b8[] asm("D_0034e8b8");
-extern u8 D_0034ee08[] asm("D_0034ee08");
+extern u8 ys_party_vtable[] asm("ys_party_vtable");
+extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 struct NoTail { ~NoTail() {} };
 void YS__MICKEY__dtor_base(u8* p) asm("YS__MICKEY__dtor_base");
 void YS__MICKEY__dtor_base(u8* p) {
@@ -585,9 +585,9 @@ void YS__MICKEY__dtor_base(u8* p) {
     func_001c8d98(D_00351ec0, 4);
     YS__SACRIFICE__return_all();
     func_001d2710(U1CF_MK(p)->interval_b74);
-    *(u8**)p = D_0034e8b8;
+    *(u8**)p = ys_party_vtable;
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
-    *(u8**)p = D_0034ee08;
+    *(u8**)p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
     YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
     big_obj_dtor(p);                 
@@ -605,8 +605,8 @@ void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(u8*) asm("big_obj_dtor");
 extern u8 ys_mickey_vtable[] asm("ys_mickey_vtable");
-extern u8 D_0034e8b8[] asm("D_0034e8b8");
-extern u8 D_0034ee08[] asm("D_0034ee08");
+extern u8 ys_party_vtable[] asm("ys_party_vtable");
+extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 void YS__MICKEY__dtor(u8* p) asm("YS__MICKEY__dtor");
@@ -617,9 +617,9 @@ void YS__MICKEY__dtor(u8* p) {
     func_001c8d98(D_00351ec0, 4);
     YS__SACRIFICE__return_all();
     func_001d2710(U1CF_MK(p)->interval_b74);
-    *(u32*)p = (u32)D_0034e8b8;
+    *(u32*)p = (u32)ys_party_vtable;
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
-    *(u32*)p = (u32)D_0034ee08;
+    *(u32*)p = (u32)ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
     YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
     big_obj_dtor(p);                 
@@ -629,8 +629,8 @@ void YS__MICKEY__dtor(u8* p) {
 // ---- 001cff48 from src/anon/batch_w64.cpp
 namespace n001cff48 {
 extern char ys_mickey_vtable[] asm("ys_mickey_vtable");
-extern char D_0034e8b8[] asm("D_0034e8b8");
-extern char D_0034ee08[] asm("D_0034ee08");
+extern char ys_party_vtable[] asm("ys_party_vtable");
+extern char ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 extern char D_00351eb8[] asm("D_00351eb8");
 extern char D_00351ec0[] asm("D_00351ec0");
 void func_001c8d98(void*, s32) asm("func_001c8d98");
@@ -648,9 +648,9 @@ void YS__OBJ__VTABLE_MICKEY___delete(u8* p) {
     func_001c8d98(D_00351ec0, 4);
     YS__SACRIFICE__return_all();
     func_001d2710(U1CF_MK(p)->interval_b74);
-    *(void**)p = D_0034e8b8;
+    *(void**)p = ys_party_vtable;
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
-    *(void**)p = D_0034ee08;
+    *(void**)p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
     YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
     big_obj_dtor(p);                 

@@ -645,7 +645,7 @@ void YI__SEQUENCE__Init(u32, u32, u32) asm("YI__SEQUENCE__Init");
 void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
 void YS__MESSAGEDRAW__set_window(u32, u32) asm("YS__MESSAGEDRAW__set_window");
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
-extern u8 D_0034e8a8[] asm("D_0034e8a8");
+extern u8 yi_win_seq_vtable[] asm("yi_win_seq_vtable");
 struct Rgb_w96 { u8 c[3]; };
 extern Rgb_w96 D_00350a38[] asm("D_00350a38");
 // Constructor: base init, vtables, four child panels, colour from a kind table.
@@ -657,7 +657,7 @@ void YS__WINDOW_BASE__ctor_base(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5
     w->win.vt = ys_window_base_vtable;
     YI__SEQUENCE__SEQUENCE_base((u32)&w->frame);
     w->kind = kind;
-    w->frame.vt = D_0034e8a8;
+    w->frame.vt = yi_win_seq_vtable;
     YS__TURNPAGE__ctor((u32)&w->turnpage);
     w->child = 0;
     ys_window_tail_ctor((u32)&w->tail);
@@ -692,7 +692,7 @@ void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
 void YI__SEQUENCE__SetNumber(u8*, u8) asm("YI__SEQUENCE__SetNumber");
 void YS__MESSAGEDRAW__set_window(u8*, u8*) asm("YS__MESSAGEDRAW__set_window");
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
-extern u8 D_0034e8a8[] asm("D_0034e8a8");
+extern u8 yi_win_seq_vtable[] asm("yi_win_seq_vtable");
 extern u8 D_00350a38[][3] asm("D_00350a38");
 void YS__WINDOW_BASE__WINDOW_BASE(u8* p, u32 a1, u32 a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 kind) asm("YS__WINDOW_BASE__WINDOW_BASE");
 void YS__WINDOW_BASE__WINDOW_BASE(YsWindowBase* p, u32 a1, u32 a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 kind) {
@@ -700,7 +700,7 @@ void YS__WINDOW_BASE__WINDOW_BASE(YsWindowBase* p, u32 a1, u32 a2, u32 a3, s32 a
     p->win.vt = ys_window_base_vtable;
     YI__SEQUENCE__SEQUENCE_base((u8*)&p->frame);
     p->kind = kind;
-    p->frame.vt = D_0034e8a8;
+    p->frame.vt = yi_win_seq_vtable;
     YS__TURNPAGE__ctor((u8*)&p->turnpage);
     p->child = 0;
     ys_window_tail_ctor((u8*)&p->tail);
@@ -1059,14 +1059,14 @@ void YS__WINDOW_TALK__open_window(YsWindowBase* p, s32 a1, s32 a2, s32 a3) {
 
 namespace w31 {
 void YS__WINDOW_TUTORIAL__ctor_base(void*) asm("YS__WINDOW_TUTORIAL__ctor_base");
-extern void* D_00350a70[] asm("D_00350a70");
+extern void* ys_window_system_tutorial_vtable[] asm("ys_window_system_tutorial_vtable");
 extern u8 D_00350a56 asm("D_00350a56");
 void YS__SELECTOR__SetPauseMode(int) asm("YS__SELECTOR__SetPauseMode");
 void func_0014c9d8(int) asm("func_0014c9d8");
 void YS__WINDOW_SYSTEM_TUTORIAL__WINDOW_SYSTEM_TUTORIAL(void** p) asm("YS__WINDOW_SYSTEM_TUTORIAL__WINDOW_SYSTEM_TUTORIAL");
 void YS__WINDOW_SYSTEM_TUTORIAL__WINDOW_SYSTEM_TUTORIAL(void** p) {
     YS__WINDOW_TUTORIAL__ctor_base(p);
-    ((YsWindow*)p)->vt = D_00350a70;
+    ((YsWindow*)p)->vt = ys_window_system_tutorial_vtable;
     D_00350a56 = 1;
     YS__SELECTOR__SetPauseMode(12);
     func_0014c9d8(8);
@@ -1077,12 +1077,12 @@ namespace w32b {
 void YS__WINDOW_TUTORIAL__ctor_base(void*) asm("YS__WINDOW_TUTORIAL__ctor_base");
 void YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 void func_0014c9d8(s32) asm("func_0014c9d8");
-extern u8 D_00350a70[] asm("D_00350a70");
+extern u8 ys_window_system_tutorial_vtable[] asm("ys_window_system_tutorial_vtable");
 extern u8 D_00350a56 asm("D_00350a56");
 void YS__WINDOW_SYSTEM_TUTORIAL__ctor_dup(void** p) asm("YS__WINDOW_SYSTEM_TUTORIAL__ctor_dup");
 void YS__WINDOW_SYSTEM_TUTORIAL__ctor_dup(void** p) {
     YS__WINDOW_TUTORIAL__ctor_base(p);
-    ((YsWindow*)p)->vt = D_00350a70;
+    ((YsWindow*)p)->vt = ys_window_system_tutorial_vtable;
     D_00350a56 = 1;
     YS__SELECTOR__SetPauseMode(12);
     func_0014c9d8(8);
@@ -1091,7 +1091,7 @@ void YS__WINDOW_SYSTEM_TUTORIAL__ctor_dup(void** p) {
 
 namespace w87 {
 typedef void (*VFn)(void*);
-extern u8 D_00350a70[] asm("D_00350a70");
+extern u8 ys_window_system_tutorial_vtable[] asm("ys_window_system_tutorial_vtable");
 extern u8 ys_window_tutorial_vtable[] asm("ys_window_tutorial_vtable");
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
 extern u8 D_00350a56 asm("D_00350a56");
@@ -1104,7 +1104,7 @@ struct NoTail { ~NoTail() {} };
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor_base");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) {
     NoTail keep_frame;
-    p->base.win.vt = D_00350a70;
+    p->base.win.vt = ys_window_system_tutorial_vtable;
     D_00350a56 = 0;
     func_001c11a8(12);
     func_0014c9f0(8);
@@ -1139,7 +1139,7 @@ void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) {
 
 namespace w88 {
 typedef void (*Dtor)(u8*);
-extern u8 D_00350a70[] asm("D_00350a70");
+extern u8 ys_window_system_tutorial_vtable[] asm("ys_window_system_tutorial_vtable");
 extern u8 ys_window_tutorial_vtable[] asm("ys_window_tutorial_vtable");
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
 extern u8 D_00350a56 asm("D_00350a56");
@@ -1152,7 +1152,7 @@ struct NoTail { ~NoTail() {} };
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor(YsWindowTutorial* o) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor(YsWindowTutorial* o) {
     NoTail g;
-    o->base.win.vt = D_00350a70;
+    o->base.win.vt = ys_window_system_tutorial_vtable;
     D_00350a56 = 0;
     func_001c11a8(12);
     func_0014c9f0(8);
@@ -1183,7 +1183,7 @@ struct U21_DObjVt { void (*dtor)(U21_DObj*); };
 struct U21_DObj { U21_DObjVt* vt; u8 pad[340]; };
 extern u8 ys_window_tutorial_vtable[] asm("ys_window_tutorial_vtable");
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
-extern u8 D_00350a70[] asm("D_00350a70");
+extern u8 ys_window_system_tutorial_vtable[] asm("ys_window_system_tutorial_vtable");
 extern u8 D_00350a56 asm("D_00350a56");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 void func_00239870(u8*) asm("func_00239870");
@@ -1204,7 +1204,7 @@ void func_0014c9f0(u32) asm("func_0014c9f0");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_delete(u8* o) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor_delete");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_delete(u8* o) {
     YsWindowTutorial* t = (YsWindowTutorial*)o;
-    t->base.win.vt = D_00350a70;
+    t->base.win.vt = ys_window_system_tutorial_vtable;
     D_00350a56 = 0;
     func_001c11a8(12);
     func_0014c9f0(8);

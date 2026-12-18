@@ -319,7 +319,7 @@ void wt_002ed268(u32 a, u32 b, u32 c, u32 d) {
 // 002ed2b0 (was src/anon/batch_w32.cpp)
 namespace n002ed2b0 {
 void YS__MASSOBJ__MASSOBJ_base(void*, void*, s32, s32, s32, s32, void*) asm("YS__MASSOBJ__MASSOBJ_base");
-extern u8 D_00363758[] asm("D_00363758");
+extern u8 ts_trinity_shot_obj_vtable[] asm("ts_trinity_shot_obj_vtable");
 extern void* D_00363748 asm("D_00363748");
 /*TARGET 002ed2b0*/
 // 002e9b10: moved to src/anon/unit_002e9a00.cpp
@@ -329,7 +329,7 @@ void Ts__TRINITY_SHOT_OBJ__ctor(void** p, void* b, void* c) asm("Ts__TRINITY_SHO
 
 void Ts__TRINITY_SHOT_OBJ__ctor(void** p, void* b, void* c) {
     YS__MASSOBJ__MASSOBJ_base(p, b, 0, 1, 0, 128, c);
-    p[0] = D_00363758;
+    p[0] = ts_trinity_shot_obj_vtable;
     D_00363748 = p;
 }
 }  // namespace n002ed2b0
@@ -337,13 +337,13 @@ void Ts__TRINITY_SHOT_OBJ__ctor(void** p, void* b, void* c) {
 // 002ed300 (was src/anon/batch_w33.cpp)
 namespace n002ed300 {
 void YS__MASSOBJ__MASSOBJ_base(void*, void*, s32, s32, s32, s32, void*) asm("YS__MASSOBJ__MASSOBJ_base");
-extern void* D_00363758[] asm("D_00363758");
+extern void* ts_trinity_shot_obj_vtable[] asm("ts_trinity_shot_obj_vtable");
 extern void* D_00363748 asm("D_00363748");
 /*TARGET 002ed300*/
 void Ts__TRINITY_SHOT_OBJ__ctor_2(void** p, void* a, void* b) asm("Ts__TRINITY_SHOT_OBJ__ctor_2");
 void Ts__TRINITY_SHOT_OBJ__ctor_2(void** p, void* a, void* b) {
     YS__MASSOBJ__MASSOBJ_base(p, a, 0, 1, 0, 128, b);
-    *p = D_00363758;
+    *p = ts_trinity_shot_obj_vtable;
     D_00363748 = p;
 }
 }  // namespace n002ed300
@@ -1009,7 +1009,7 @@ Vec82* action_adjust_height_to_floor(Vec82* a0, u32 a1, Vec82* a2, f32 f12, f32 
 namespace n002edf28 {
 // 0x002cff50: definition moved into src/anon/unit_002cf260.cpp
 
-extern u8 D_003637e0 asm("D_003637e0");
+extern u8 menu_widget_vtable asm("menu_widget_vtable");
 struct C4 { u8 r, g, b, a; };
 struct O2ed { void* vt; u32 a, b, c, d, e; C4 col; u32 f; };
 /*TARGET 002edf28*/
@@ -1019,7 +1019,7 @@ void menu__Widget__ctor(O2ed* o) asm("menu__Widget__ctor");
 void menu__Widget__ctor(O2ed* o) {  // obj_ctor_3637e0
     o->a = 0;
     o->c = 0;
-    o->vt = &D_003637e0;
+    o->vt = &menu_widget_vtable;
     o->b = 0;
     o->d = 0;
     o->e = 0;
@@ -1036,14 +1036,14 @@ void menu__Widget__ctor(O2ed* o) {  // obj_ctor_3637e0
 // 002edf68 (was src/anon/auto200_999.cpp)
 namespace n002edf68 {
 // C1 twin of the constructor at 0x2edf28 (same body)
-extern u8 D_003637e0 asm("D_003637e0");
+extern u8 menu_widget_vtable asm("menu_widget_vtable");
 struct C4 { u8 r, g, b, a; };
 struct O2ed { void* vt; u32 a, b, c, d, e; C4 col; u32 f; };
 void menu__Widget__Widget_2(O2ed* o) asm("_Z22menu__Widget__Widget_2j");
 void menu__Widget__Widget_2(O2ed* o) {
     o->a = 0;
     o->c = 0;
-    o->vt = &D_003637e0;
+    o->vt = &menu_widget_vtable;
     o->b = 0;
     o->d = 0;
     o->e = 0;
@@ -1252,7 +1252,7 @@ typedef struct W1767Node { void* vt; u8 pad[0x1c]; struct W1767Node* next; } W17
 typedef struct W1767List { W1767Node* head; W1767Node* tail; } W1767List;
 extern W1767List D_01e2c080 asm("D_01e2c080");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
-extern u8 D_003637e0[] asm("D_003637e0");
+extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 /*TARGET 002ee380*/
 // 0x001c3b20: definition moved into src/anon/unit_001c2b58.cpp
 
@@ -1274,7 +1274,7 @@ void menu__Window__dtor(W1767Node* n) {
     }
     if (n == D_01e2c080.tail) D_01e2c080.tail = prev;
     n->next = 0;
-    n->vt = D_003637e0;
+    n->vt = menu_widget_vtable;
 }
 }  // namespace n002ee380
 
@@ -1283,13 +1283,13 @@ namespace n002ee400 {
 // destructor twin of 0x2ee448 without the base destructor call
 extern u8 D_01e2c080[] asm("D_01e2c080");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
-extern u8 D_003637e0[] asm("D_003637e0");
+extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 void list_unlink_off32(void*, void*) asm("list_unlink_off32");
 void gap_002ee400(void** p) asm("gap_002ee400");
 void gap_002ee400(void** p) {
     *(u32*)p = (u32)menu_window_vtable;
     list_unlink_off32(D_01e2c080, p);
-    *p = D_003637e0;
+    *p = menu_widget_vtable;
 }
 }  // namespace n002ee400
 
@@ -1297,7 +1297,7 @@ void gap_002ee400(void** p) {
 namespace n002ee448 {
 extern u8 D_01e2c080[] asm("D_01e2c080");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
-extern u8 D_003637e0[] asm("D_003637e0");
+extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 void list_unlink_off32(void*, void*) asm("list_unlink_off32");
 void func_00106420(void*) asm("func_00106420");
 /*TARGET 002ee448*/
@@ -1307,7 +1307,7 @@ void menu__Window__dtor_delete(void** p) asm("menu__Window__dtor_delete");
 void menu__Window__dtor_delete(void** p) {
     *(u32*)p = (u32)menu_window_vtable;
     list_unlink_off32(D_01e2c080, p);
-    *p = D_003637e0;
+    *p = menu_widget_vtable;
     func_00106420(p);
 }
 }  // namespace n002ee448

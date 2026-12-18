@@ -15,7 +15,7 @@ u8 D_0033cc44_def asm("D_0033cc44") = 0;   // multi view flag
 
 namespace kn {
 extern u32 D_0033cc44 asm("D_0033cc44");
-extern u32 D_0033cc50 asm("D_0033cc50");
+extern u32 kn_camera_vtable asm("kn_camera_vtable");
 }  // namespace kn
 
 // ---- 001065d8 (from src/anon/batch_w1966.cpp)
@@ -420,36 +420,36 @@ f32 func_001070b0(u32 a0) { return ((kn::ProjectionLayout*)a0)->farZ; }
 
 // ---- 001070b8 (gap: Camera C2 constructor, sets the vptr)
 namespace n001070b8 {
-extern u32 D_0033cc50 asm("D_0033cc50");
+extern u32 kn_camera_vtable asm("kn_camera_vtable");
 void func_001070b8(u32 a0) asm("func_001070b8");
-void func_001070b8(u32 a0) { ((kn::CameraLayout*)a0)->vptr = (u32)&D_0033cc50; }
+void func_001070b8(u32 a0) { ((kn::CameraLayout*)a0)->vptr = (u32)&kn_camera_vtable; }
 }  // namespace n001070b8
 
 // ---- 001070c8 (from src/anon/tiny.cpp)
 namespace n001070c8 {
-extern u32 D_0033cc50 asm("D_0033cc50");
+extern u32 kn_camera_vtable asm("kn_camera_vtable");
 void kn__Camera__Camera(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__Camera__Camera");
 void kn__Camera__Camera(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((kn::CameraLayout*)a0)->vptr = (u32)&D_0033cc50;
+    ((kn::CameraLayout*)a0)->vptr = (u32)&kn_camera_vtable;
 }
 }  // namespace n001070c8
 
 // ---- 001070d8 / 001070e8 kn::Camera D2/D1
 namespace kn {
-Camera::~Camera() { reinterpret_cast<CameraLayout*>(this)->vptr = (u32)&D_0033cc50; }
+Camera::~Camera() { reinterpret_cast<CameraLayout*>(this)->vptr = (u32)&kn_camera_vtable; }
 }  // namespace kn
 
 // ---- 001070f8 (from src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n001070f8 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00106420");
-extern u8 D_0033cc50 asm("D_0033cc50");
+extern u8 kn_camera_vtable asm("kn_camera_vtable");
 u32 kn__Camera__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("kn__Camera__deletingDtor");
 u32 kn__Camera__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0033cc50;
+    r15 = (u32)&kn_camera_vtable;
     ((kn::CameraLayout*)r4)->vptr = r15;
     return ((u32(*)())func_00106420)();
 }

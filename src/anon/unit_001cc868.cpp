@@ -199,8 +199,8 @@ void YS__OBJ__VTABLE_PRIZE_CA__exec(u8* p) {
 
 void func_001ccdf0(void) {}
 
-// ---- the second effect set (vtable D_003520d0, instance D_003520c0)
-extern u8 D_003520d0;
+// ---- the second effect set (vtable ys_prize_tt_vtable, instance D_003520c0)
+extern u8 ys_prize_tt_vtable;
 extern void* D_003520c0;
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001a4e30(...);
@@ -213,7 +213,7 @@ u32 YS__PRIZE_TT__PRIZE_TT_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
-    r15 = (u32)&D_003520d0;
+    r15 = (u32)&ys_prize_tt_vtable;
     ((YsVtHead*)r16)->vt = r15;
     *(u32*)&D_003520c0 = r16;
     return r2;
@@ -225,7 +225,7 @@ u32 YS__PRIZE_TT__PRIZE_TT(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
-    r15 = (u32)&D_003520d0;
+    r15 = (u32)&ys_prize_tt_vtable;
     ((YsVtHead*)r16)->vt = r15;
     *(u32*)&D_003520c0 = r16;
     return r2;
@@ -233,7 +233,7 @@ u32 YS__PRIZE_TT__PRIZE_TT(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 u32 YS__PRIZE_TT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
-    r14 = (u32)&D_003520d0;
+    r14 = (u32)&ys_prize_tt_vtable;
     ((YsVtHead*)r4)->vt = r14;
     *(u32*)&D_003520c0 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = (u32 (*)(u32, u32, u32, u32))func_001a4e30;
@@ -243,7 +243,7 @@ u32 YS__PRIZE_TT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 u32 YS__PRIZE_TT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
-    r14 = (u32)&D_003520d0;
+    r14 = (u32)&ys_prize_tt_vtable;
     ((YsVtHead*)r4)->vt = r14;
     *(u32*)&D_003520c0 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = (u32 (*)(u32, u32, u32, u32))func_001a4e30;
@@ -252,7 +252,7 @@ u32 YS__PRIZE_TT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 void YS__PRIZE_TT__dtor_delete(void* p) {
-    *(void**)p = &D_003520d0;
+    *(void**)p = &ys_prize_tt_vtable;
     D_003520c0 = 0;
     func_001a4e30v(p);
     func_00105110(p);

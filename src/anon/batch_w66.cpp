@@ -320,7 +320,7 @@ void func_00106ac8(void*);
 extern void* dk_gauge_enemy_vtable[];
 extern void* dk_obj2d_vtable[];
 extern void* tz_menu_obj_vtable[];
-extern void* D_00348698[];
+extern void* dk_rect_param_base_vtable[];
 }
 
 void light_static_init(int a, int b) asm("_Z17light_static_initii");
@@ -344,7 +344,7 @@ struct Obj31c : Base31 {
 
 struct E320 { u8 pad[192]; u8 m[128]; ~E320() { func_001ddd88(m); } };
 struct E400 { u8 pad[256]; u8 m[144]; ~E400() { func_001070e8(m); func_00106ac8(this); } };
-struct M784 { u32 vt; u8 pad[780]; ~M784() { *(void**)this = D_00348698; } };
+struct M784 { u32 vt; u8 pad[780]; ~M784() { *(void**)this = dk_rect_param_base_vtable; } };
 struct Obj322 : Base31 {
     u8 pad[28];
     E400 a[4];

@@ -12,7 +12,7 @@ static inline u32 Key4(s8* k) { return k[0] | k[1] << 8 | k[2] << 16 | k[3] << 2
 
 extern "C" {
 extern u8 D_00350388;
-extern u8 D_003503e0[];
+extern u8 ys_stdobj_vtable[];
 extern u8 ys_voice_ee_vtable[];
 extern u8 D_0032f054;
 extern StdGlobal34e948* ys_player;
@@ -93,7 +93,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     YS__OBJ__OBJ(p, *a1, a1, a2, a3);
     *(s32*)&((StdObj*)p)->se_bank = 0;
     ((StdObj*)p)->voice = 0;
-    ((StdObj*)p)->vt = (u32)D_003503e0;
+    ((StdObj*)p)->vt = (u32)ys_stdobj_vtable;
     *(s32*)&((YsVoice*)s0)->field_8 = -1;
     *(s32*)&((YsVoice*)s0)->field_14 = 0x1800;
     *(s32*)&((YsVoice*)s0)->active = 0;

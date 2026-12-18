@@ -25,7 +25,7 @@ struct VObjVt321 {
 CHECK_OFS_321(VObjVt321, dtor, 12);
 CHECK_OFS_321(VObjVt321, fn_14, 20);
 
-// Object with vtable D_003503e0: a sub-object at +2492 (own vtable) and two 12-byte nodes at +2524.
+// Object with vtable ys_stdobj_vtable: a sub-object at +2492 (own vtable) and two 12-byte nodes at +2524.
 struct Node12_321 {
     u8 data[12];
 };

@@ -349,14 +349,14 @@ struct QM323 {
             "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsqc2 $vf4, 48(%0)" : : "r"(this) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
     }
 } __attribute__((aligned(16)));
-extern u8 D_0033cc50 asm("D_0033cc50");
+extern u8 kn_camera_vtable asm("kn_camera_vtable");
 void func_001070e8(void*) asm("func_001070e8");
 struct Cam323 {
     u32 vt;
     QM323 m;
     QV323 a, b, c;
     f32 d;
-    Cam323(const Cam323& o) : m(o.m), a((vt = (u32)&D_0033cc50, o.a)), b(o.b), c(o.c), d(o.d) {}
+    Cam323(const Cam323& o) : m(o.m), a((vt = (u32)&kn_camera_vtable, o.a)), b(o.b), c(o.c), d(o.d) {}
     ~Cam323() { func_001070e8(this); }
 } __attribute__((aligned(16)));
 Cam323* kn__getCamera(s32) asm("kn__getCamera");

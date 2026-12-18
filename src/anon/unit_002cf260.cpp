@@ -581,7 +581,7 @@ void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
-extern u8 D_0034ee08[] asm("D_0034ee08");
+extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 /*TARGET 002cff98*/
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
@@ -589,7 +589,7 @@ u8 Ti__MGObj__dtor_2(u8* o) asm("Ti__MGObj__dtor_2");
 // 0x002beea8: definition moved into src/anon/unit_002bebd0.cpp
 
 u8 Ti__MGObj__dtor_2(u8* o) {
-    *(u8**)o = D_0034ee08;
+    *(u8**)o = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor(o + 2640);
     return big_obj_dtor(o);  // big_obj_dtor
@@ -603,7 +603,7 @@ namespace n002cffe0 {
 struct NoTail { ~NoTail() {} };
 // 002ceaa8: moved to src/taito/minigame_base.cpp (linked unit)
 
-extern u32 D_0034ee08 asm("D_0034ee08");
+extern u32 ys_btlobj_vtable asm("ys_btlobj_vtable");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
@@ -614,7 +614,7 @@ void Ti__MGObj__dtor(u8* p) asm("Ti__MGObj__dtor");
 // big_obj_dtor
 void Ti__MGObj__dtor(u8* p) {
     NoTail g;
-    *(void**)p = &D_0034ee08;
+    *(void**)p = &ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
@@ -624,7 +624,7 @@ void Ti__MGObj__dtor(u8* p) {
 // 002d0028 (was src/anon/batch_w30.cpp)
 namespace n002d0028 {
 // strlen
-extern u8 D_0034ee08[] asm("D_0034ee08");
+extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
@@ -636,7 +636,7 @@ void func_00105110(void*) asm("func_00105110");
 void Ti__MGObj__dtor_delete(u8* p) asm("Ti__MGObj__dtor_delete");
 // Deleting destructor.
 void Ti__MGObj__dtor_delete(u8* p) {
-    *(void**)p = D_0034ee08;
+    *(void**)p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
@@ -1217,8 +1217,8 @@ void big_obj_dtor(u8*) asm("big_obj_dtor");
 extern void* ti_mg_player_vtable[] asm("ti_mg_player_vtable");
 union U362 { u32 v; void* p; };
 extern U362 D_00362050 asm("D_00362050");
-extern void* D_0034e8b8[] asm("D_0034e8b8");
-extern void* D_0034ee08[] asm("D_0034ee08");
+extern void* ys_party_vtable[] asm("ys_party_vtable");
+extern void* ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 struct NoTail { ~NoTail() {} };
 void u_call4_dtor(u32 a, u32, u32, u32) asm("_Z16u_call4_002d0f38jjjj");
 /*TARGET 002d0f38*/
@@ -1231,9 +1231,9 @@ void u_call4_dtor(u32 a, u32, u32, u32) {
     *(void**)p = ti_mg_player_vtable;
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
     D_00362050.v = 0;
-    *(void**)p = D_0034e8b8;
+    *(void**)p = ys_party_vtable;
     YS__VOICE_IOP__dtor(p + 2824);
-    *(void**)p = D_0034ee08;
+    *(void**)p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
@@ -1246,8 +1246,8 @@ struct NoTail { ~NoTail() {} };
 // 002ceef8: moved to src/taito/minigame_base.cpp (linked unit)
 
 extern void* ti_mg_player_vtable[] asm("ti_mg_player_vtable");
-extern void* D_0034e8b8[] asm("D_0034e8b8");
-extern void* D_0034ee08[] asm("D_0034ee08");
+extern void* ys_party_vtable[] asm("ys_party_vtable");
+extern void* ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 extern void* D_00362050 asm("D_00362050");
 void YS__UNIT__SetPlayer(u32) asm("YS__UNIT__SetPlayer");
 // store_global_35ed04
@@ -1265,9 +1265,9 @@ void Ti__MGPlayer__dtor(u8* p) {
     *(void**)p = ti_mg_player_vtable;
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
     D_00362050 = 0;
-    *(void**)p = D_0034e8b8;
+    *(void**)p = ys_party_vtable;
     YS__VOICE_IOP__dtor(p + 2824);
-    *(void**)p = D_0034ee08;
+    *(void**)p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
@@ -1288,17 +1288,17 @@ void func_00105110(void*) asm("func_00105110");
 // Destructor chain: vtables reset as each base is torn down.
 extern u8 ti_mg_player_vtable[] asm("ti_mg_player_vtable");
 extern void* D_00362050 asm("D_00362050");
-extern u8 D_0034e8b8[] asm("D_0034e8b8");
-extern u8 D_0034ee08[] asm("D_0034ee08");
+extern u8 ys_party_vtable[] asm("ys_party_vtable");
+extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 /*TARGET 002d1028*/
 void YS__OBJ__VTABLE_MGPlayer___delete(u8* o) asm("YS__OBJ__VTABLE_MGPlayer___delete");
 void YS__OBJ__VTABLE_MGPlayer___delete(u8* o) {
     *(void**)o = ti_mg_player_vtable;
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
     D_00362050 = 0;
-    *(void**)o = D_0034e8b8;
+    *(void**)o = ys_party_vtable;
     YS__VOICE_IOP__dtor(o + 2824);
-    *(void**)o = D_0034ee08;
+    *(void**)o = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
     YS__ATTACK_CHECK__dtor(o + 2640);
     big_obj_dtor(o);  // big_obj_dtor

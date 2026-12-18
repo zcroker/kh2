@@ -5,7 +5,7 @@
 
 // dk::Fade data layout (0x110 bytes; see fade.cpp: ctor, fadeSetup, fadeIn/fadeOut, update).
 struct DkFadeData {
-    u32 vt;            // 0x000 vtable (D_00349b28)
+    u32 vt;            // 0x000 vtable (dk_rect_vtable)
     u8 pad_0x4[0xf];
     u8 alpha;          // 0x013 colour alpha, 0..0x80
     u8 pad_0x14[0xe0];

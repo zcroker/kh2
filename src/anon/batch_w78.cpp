@@ -208,7 +208,7 @@ extern u8* D_00351e08;
 
 void YS__PLAYER__ctor_b(u8*, u32, s32, u32, u32);
 void func_00158a90(u8*);
-extern u8 D_00352288[];
+extern u8 ys_nmplayer_vtable[];
 struct W78V4 {
     f32 x, y, z, w;
     void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }

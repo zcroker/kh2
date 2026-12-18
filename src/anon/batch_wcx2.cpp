@@ -624,7 +624,7 @@ static inline f32 Dist2_6(const VB6& b, const VB6& a)
 }
 u32 dk__OctCollFile__getLineCrossPolygon(Mesh6* m, VB6* ray, s32 n, VB6* out);  // 0x00141e78: definition moved into src/anon/unit_00141458.cpp
 
-extern u8 D_0034e958[];
+extern u8 ys_player_vtable[];
 extern u8 D_01c5f530[];
 extern u32 D_0034e948__48451 asm("ys_player");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32);
@@ -4462,21 +4462,21 @@ void YS__UNIT__static_init_destruct(s32 init, s32 prio, u32, u32) asm("_Z30YS__U
 
 // --------------------
 extern u8 D_00351e18[];
-extern u8 D_00345c08[];
-extern u8 D_0034ebc8[];
+extern u8 kn_friend_vtable[];
+extern u8 ys_friend_vtable[];
 extern void* D_01d49960[2];
 extern u32 summon_mode;
 struct L0_1c8118;
 void func_00320fa8__1c8118(L0_1c8118*) asm("func_00320fa8");
 struct L0_1c8118 { u32 vt; };
 struct L1_1c8118 : L0_1c8118 {
-    ~L1_1c8118() { *(u32*)this = (u32)D_0034ebc8; func_00320fa8__1c8118(this); }
+    ~L1_1c8118() { *(u32*)this = (u32)ys_friend_vtable; func_00320fa8__1c8118(this); }
 };
 struct M1c8118 { u8 d[16]; ~M1c8118() {} };
 struct L2_1c8118 : L1_1c8118 {
     u8 pad[3180];
     M1c8118 arr[6];
-    ~L2_1c8118() { *(u32*)this = (u32)D_00345c08; }
+    ~L2_1c8118() { *(u32*)this = (u32)kn_friend_vtable; }
 };
 struct L3_1c8118 : L2_1c8118 {
     __attribute__((always_inline)) ~L3_1c8118()
@@ -4709,7 +4709,7 @@ struct Pl10b978 {
     u32 f2936; u32 flags; u8 pad2[3120 - 2944]; u8 m3120[8]; u8 m3128[40]; u32 f3168; u32 f3172;
     u8 pad3[3280 - 3176]; s32 f3280; u32 f3284[7]; u8 pad4[3324 - 3312]; u32 f3324;
 };
-extern u8 D_00345c08[];
+extern u8 kn_friend_vtable[];
 extern s32 D_00341800[];
 extern const Pair10b978 D_0036a440;
 extern const Pair10b978 D_0036a448;
@@ -4745,7 +4745,7 @@ struct Pl10c078 {
     u32 f2936; u32 flags; u8 pad2[3120 - 2944]; u8 m3120[8]; u8 m3128[40]; u32 f3168; u32 f3172;
     u8 pad3[3280 - 3176]; s32 f3280; u32 f3284[7]; u8 pad4[3324 - 3312]; u32 f3324;
 };
-extern u8 D_00345c08[];
+extern u8 kn_friend_vtable[];
 extern s32 D_00341800[];
 extern const Pair10c078 D_0036a440_x11763 asm("D_0036a440");
 extern const Pair10c078 D_0036a448_x11764 asm("D_0036a448");
@@ -6216,7 +6216,7 @@ f32 func_0017ce10(f32);
 void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V2e9d08* dir, u8 nearest, u8 flat, u8 check);  // 002e9d08: moved to src/anon/unit_002e9a00.cpp
 
 // --------------------
-extern u8 D_00350758[];
+extern u8 ys_attack_obj_vtable[];
 void YS__ATTACK__ctor_base(u8*, u8*, u32, u32, u32, s32, u32);
 static inline u32 K1a3f08(u8* p)
 {
@@ -6497,7 +6497,7 @@ struct H322c98 { u8 pad[20]; AO322c98* al; };
 union HU322c98 { H322c98* h; u32 u; };
 extern HU322c98 D_00347f80_322c98 asm("dk_obj2d_heap");
 extern u8 D_0035eb60_322c98[] asm("tz_menu_obj_vtable");
-extern u8 D_00348698_322c98[] asm("D_00348698");
+extern u8 D_00348698_322c98[] asm("dk_rect_param_base_vtable");
 extern u8 D_00347f98_322c98[] asm("dk_obj2d_vtable");
 void menu_obj_destroy_once(void*);
 void func_001070e8(u8*);
@@ -6924,13 +6924,13 @@ inline Proj15e608::~Proj15e608() { b15e_projDtor(this); }
 inline Proj15e608::Proj15e608(const Proj15e608& o)
     : world(o.world), f40(o.f40), h44(o.h44), p48(o.p48), i4c(o.i4c), v50(o.v50), p54(o.p54), r58(o.r58), p60(o.p60),
       f64(o.f64), f68(o.f68), f6c(o.f6c), f70(o.f70), f74(o.f74), f78(o.f78), view(o.view), clip(o.clip) {}
-extern u8 D_0033cc50;
+extern u8 kn_camera_vtable;
 struct Cam15e608 {
     u32 vt;
     M15e608 m;
     V15e608 a, b, c;
     f32 d;
-    Cam15e608(const Cam15e608& o) : m(o.m), a((vt = (u32)&D_0033cc50, o.a)), b(o.b), c(o.c), d(o.d) {}
+    Cam15e608(const Cam15e608& o) : m(o.m), a((vt = (u32)&kn_camera_vtable, o.a)), b(o.b), c(o.c), d(o.d) {}
     ~Cam15e608();
 } __attribute__((aligned(16)));
 void b15e_camDtor(Cam15e608*) asm("_ZN2kn6CameraD1Ev");
@@ -7486,7 +7486,7 @@ struct M11ca20 {
 struct XfB11ca20 {
     u32 vt;
     M11ca20 m;
-    XfB11ca20(const XfB11ca20& o) : m(o.m) { vt = (u32)&D_0033cc50; }
+    XfB11ca20(const XfB11ca20& o) : m(o.m) { vt = (u32)&kn_camera_vtable; }
 };
 struct Xf11ca20 : XfB11ca20 {
     V11ca20 a, b, c;

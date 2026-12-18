@@ -69,7 +69,7 @@ CHECK_OFS_320(MissionObj320, field_2d0, 0x2d0);
 CHECK_OFS_320(MissionObj320, field_2d4, 0x2d4);
 CHECK_OFS_320(MissionObj320, sub_2e4, 0x2e4);
 
-// Object with vtable D_0034e8b8 (derived from the D_0034ee08 / D_003503e0 object): a second vtable
+// Object with vtable ys_party_vtable (derived from the ys_btlobj_vtable / ys_stdobj_vtable object): a second vtable
 // word at +2824 (YS::VOICE base, freed by YS__VOICE__dtor_base), members at +2568 and +2640.
 struct Obj34e8b8_320 {
     u32 vt;

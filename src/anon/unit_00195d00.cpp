@@ -70,7 +70,7 @@ extern "C" const char D_0036d060[24] __attribute__((aligned(4))) = "00worldpoint
 
 // ---- 00195e28 from src/anon/batch_wcx.cpp
 namespace n00195e28 {
-extern u8 D_003502d8[] asm("D_003502d8");
+extern u8 ys_savepoint_vtable[] asm("ys_savepoint_vtable");
 extern u8 area_current[] asm("area_current");
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
@@ -82,7 +82,7 @@ void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b)
 {
     YS__STDOBJ__STDOBJ_base(p, a, 7, b);
     ((YsSavePoint*)p)->pax_9f8 = 0;
-    ((YsSavePoint*)p)->vtbl = D_003502d8;
+    ((YsSavePoint*)p)->vtbl = ys_savepoint_vtable;
     ((YsSavePoint*)p)->field_9fd = 1;
     ((YsSavePoint*)p)->flags_588 |= 0x1000;
     ((YsSavePoint*)p)->field_9fc = 0;
@@ -96,7 +96,7 @@ void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b)
 
 // ---- 00195ed8 from src/anon/batch_wcx.cpp
 namespace n00195ed8 {
-extern u8 D_003502d8[] asm("D_003502d8");
+extern u8 ys_savepoint_vtable[] asm("ys_savepoint_vtable");
 extern u8 D_0032bae0a[] asm("area_current");
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
@@ -108,7 +108,7 @@ void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b)
 {
     YS__STDOBJ__STDOBJ_base(p, a, 7, b);
     ((YsSavePoint*)p)->pax_9f8 = 0;
-    ((YsSavePoint*)p)->vtbl = D_003502d8;
+    ((YsSavePoint*)p)->vtbl = ys_savepoint_vtable;
     ((YsSavePoint*)p)->field_9fd = 1;
     ((YsSavePoint*)p)->flags_588 |= 0x1000;
     ((YsSavePoint*)p)->field_9fc = 0;

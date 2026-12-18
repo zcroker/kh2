@@ -4,18 +4,18 @@ u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32);
 
 extern u8 D_0033cc18;
-extern u8 D_0033cc50;
+extern u8 kn_camera_vtable;
 extern u8 kn_model_vtable;
 extern u8 kn_motion_vtable;
 extern u8 kn_animation_work_vtable;
-extern u8 D_00348698;
+extern u8 dk_rect_param_base_vtable;
 extern u8 D_00348d58;
 extern u8 yi_image_vtable;
 extern u8 yi_sprite_vtable;
 extern u8 yi_vibration_vtable;
 extern u8 ti_action_po_jump_vtable;
 extern u8 D_00363410;
-extern u8 D_003637e0;
+extern u8 menu_widget_vtable;
 extern u8 D_00367878;
 
 // 001022c0: moved to src/global/unit_001022c0.cpp

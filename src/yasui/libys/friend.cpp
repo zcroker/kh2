@@ -31,7 +31,7 @@ static u32 s_friend[2] asm("friend_table");
 namespace f0 {
 extern u32 friend_table[2] asm("friend_table");
 extern f32 D_01c60520 asm("D_01c60520");
-extern u32 D_0034ebc8[] asm("D_0034ebc8");
+extern u32 ys_friend_vtable[] asm("ys_friend_vtable");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32) asm("YS__PARTY__ctor_b");
 u8* func_0016a070(u8*) asm("func_0016a070");
 u8* func_001a1540(u8*) asm("func_001a1540");
@@ -45,7 +45,7 @@ void YS__FRIEND__ctor_base(u8* p, u32 a, u32 b) {
     YS_FRIEND(p)->field_b38 = 0;
     YS_FRIEND(p)->stun_timer = 0;
     YS_FRIEND(p)->pax = 0;
-    YS_FRIEND(p)->vt = (u32)D_0034ebc8;
+    YS_FRIEND(p)->vt = (u32)ys_friend_vtable;
     YS_FRIEND(p)->field_b4c = 0;
     for (; i < 2; i++) {
         if (!friend_table[i]) break;
@@ -68,7 +68,7 @@ void YS__FRIEND__ctor_base(u8* p, u32 a, u32 b) {
 
 // 0017da90 (src/anon/batch_w99.cpp)
 namespace f1 {
-extern u8 D_0034ebc8[] asm("D_0034ebc8");
+extern u8 ys_friend_vtable[] asm("ys_friend_vtable");
 extern u32 friend_table[] asm("friend_table");
 extern f32 D_01c60520 asm("D_01c60520");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32) asm("YS__PARTY__ctor_b");
@@ -84,7 +84,7 @@ void YS__FRIEND__FRIEND(u8* p, u32 a, u32 b)
     YS_FRIEND(p)->field_b38 = 0;
     YS_FRIEND(p)->stun_timer = 0;
     YS_FRIEND(p)->pax = 0;
-    YS_FRIEND(p)->vt = (u32)D_0034ebc8;
+    YS_FRIEND(p)->vt = (u32)ys_friend_vtable;
     YS_FRIEND(p)->field_b4c = 0;
     for (; i < 2; i++) {
         if (!friend_table[i]) break;

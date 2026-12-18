@@ -962,18 +962,18 @@ void task_kill_group5(void) {
 
 // 001623d8 (was gap)
 namespace g001623d8 {
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 extern void* D_004f3b60 asm("D_004f3b60");
 void f(void) asm("func_001623d8");
-void f(void) { D_004f3b60 = D_00348698; }
+void f(void) { D_004f3b60 = dk_rect_param_base_vtable; }
 }  // namespace g001623d8
 
 // 001623f0 (was gap)
 namespace g001623f0 {
-extern u8 D_00348698[] asm("D_00348698");
+extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 extern void* D_004f3e70 asm("D_004f3e70");
 void f(void) asm("func_001623f0");
-void f(void) { D_004f3e70 = D_00348698; }
+void f(void) { D_004f3e70 = dk_rect_param_base_vtable; }
 }  // namespace g001623f0
 
 // 00162408 (was src/anon/batch_w271.cpp)

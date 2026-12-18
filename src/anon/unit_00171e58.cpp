@@ -2701,13 +2701,13 @@ u8* func_001050d8(u32) asm("func_001050d8");
 void menu__Window__Window(u8*) asm("menu__Window__Window");
 void func_002ee5d8(u8*, u32) asm("func_002ee5d8");
 void func_002edfa8(u8*, u8*) asm("func_002edfa8");
-extern void* D_0034e888[] asm("D_0034e888");
+extern void* ys_tutorial_pause_vtable[] asm("ys_tutorial_pause_vtable");
 void YS__trap_tutorial_pause(u32* a) asm("YS__trap_tutorial_pause");
 void YS__trap_tutorial_pause(u32* a) {
     u8* o = func_001050d8(4736);
     u32 v = *a;
     menu__Window__Window(o);
-    *(void**)o = D_0034e888;
+    *(void**)o = ys_tutorial_pause_vtable;
     func_002ee5d8(o + 36, v);
     func_002edfa8(o, o + 36);
 }

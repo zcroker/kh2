@@ -490,7 +490,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern u8 D_0033cc50 asm("D_0033cc50");
+extern u8 kn_camera_vtable asm("kn_camera_vtable");
 struct V11ca20 {
     f32 x, y, z, w;
     V11ca20() {}
@@ -530,7 +530,7 @@ struct M11ca20 {
 struct XfB11ca20 {
     u32 vt;
     M11ca20 m;
-    XfB11ca20(const XfB11ca20& o) : m(o.m) { vt = (u32)&D_0033cc50; }
+    XfB11ca20(const XfB11ca20& o) : m(o.m) { vt = (u32)&kn_camera_vtable; }
 };
 struct Xf11ca20 : XfB11ca20 {
     V11ca20 a, b, c;
@@ -661,11 +661,11 @@ struct M11cdf0 {
         return o;
     }
 } __attribute__((aligned(16)));
-extern u8 D_0033cc50[] asm("D_0033cc50");
+extern u8 kn_camera_vtable[] asm("kn_camera_vtable");
 struct XfB11cdf0 {
     u32 vt;
     M11cdf0 m;
-    XfB11cdf0(const XfB11cdf0& o) : m(o.m) { vt = (u32)D_0033cc50; }
+    XfB11cdf0(const XfB11cdf0& o) : m(o.m) { vt = (u32)kn_camera_vtable; }
 };
 struct Xf11cdf0 : XfB11cdf0 {
     V11cdf0 a, b, c;
