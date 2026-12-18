@@ -311,7 +311,7 @@ src/anon/unit_002823b0.cpp	002823b0	00282620	-	-G0 -fmove-all-movables
 src/anon/unit_00282620.cpp	00282620	00282b00	.rodata@003741d0	-G0
 src/anon/unit_00282b00.cpp	00282b00	00282c68	-	-G0 -fmove-all-movables
 src/anon/unit_00282c68.cpp	00282c68	00283eb8	-	-G0 -fno-strict-aliasing
-src/anon/unit_00283eb8.cpp	00283eb8	00283f50	-	-G0 -fno-sched-interblock
+src/anon/unit_00283eb8.cpp	00283eb8	00283f50	-	-G0
 src/anon/unit_00283f50.cpp	00283f50	00284088	-	-G0
 src/anon/unit_00284220.cpp	00284088	00285070	-	-G0 -fno-strict-aliasing
 src/anon/unit_00285070.cpp	00285070	002853b8	-	-G0 -g
