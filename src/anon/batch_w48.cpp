@@ -69,7 +69,7 @@ void YS__CA_SHIP__ArriveArea(S10*);
 // 00178220: moved to src/yasui/libys/player.cpp
 
 struct E1817 { s32 id; s32 a; s32 b; };
-extern E1817 D_0036c710[14];
+extern E1817 progress_id_flag_table[14];
 // 001817f0: moved to src/yasui/libys/progress.cpp
 
 s32 func_001c0cd8(void*);

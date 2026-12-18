@@ -97,7 +97,7 @@ u32 sprintf(...);
 
 extern u8 D_003a0000;
 
-extern u8 D_00370000;
+extern u8 str_xaplcloop;
 
 u32 YS__CA_SHIP__IsSkipArea(u32, u32);
 
@@ -185,7 +185,7 @@ u32 func_001883d8(u32 a0, u32 a1);
 
 u32 func_00188170(...);
 
-extern u32 D_0036a698;
+extern u32 str_faint;
 
 u32 func_0010f648(u32 a0);
 
@@ -2924,9 +2924,9 @@ u32 func_0028acb8(...);
 
 u32 func_0028aa40(...);
 
-extern u8 D_00372a00;
+extern u8 camp_warning_window_pos0;
 
-extern u8 D_00372a08;
+extern u8 camp_warning_window_pos1;
 
 extern u32 cm_top_seq;
 
@@ -4715,10 +4715,10 @@ void rect_ctor_base(u32);
 
 void rect_sprite_create_packet_3(u32);
 
-extern u32 D_0034b250;
+extern u32 dk_glow_panel_vtable;
 
 static inline u32 addr_D_0034b250() {
-    return (u32)&D_0034b250;
+    return (u32)&dk_glow_panel_vtable;
 }
 
 void YS__VOICE__dtor_base(u32);

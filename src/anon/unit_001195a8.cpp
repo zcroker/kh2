@@ -197,28 +197,28 @@ void kn__Stitch__shotEffect(Who119830* w, s32 kind)
 // 00119b10 (was src/anon/batch_w234.cpp)
 namespace n00119b10 {
 struct V { f32 x, y, z; u32 w; };
-extern V D_003a99d0 asm("D_003a99d0");
-extern V D_003a99e0 asm("D_003a99e0");
+extern V kn_stitch_marker_pos0 asm("kn_stitch_marker_pos0");
+extern V kn_stitch_marker_pos1 asm("kn_stitch_marker_pos1");
 void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35kn__Stitch__static_init_and_destroyjjjj");
 // Event hook for Stitch: for item 0xffff with type 1, resets the two screen marker
-// positions (D_003a99d0 and D_003a99e0) to their default coordinates.
+// positions (kn_stitch_marker_pos0 and kn_stitch_marker_pos1) to their default coordinates.
 /*TARGET 00119b10*/
 void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35kn__Stitch__static_init_and_destroyjjjj");
 void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff) {
         if (a0 == 1) {
-            D_003a99d0.x = -218.0f;
-            D_003a99d0.w = 0;
-            D_003a99d0.z = 1024.0f;
-            D_003a99d0.y = 55.0f;
+            kn_stitch_marker_pos0.x = -218.0f;
+            kn_stitch_marker_pos0.w = 0;
+            kn_stitch_marker_pos0.z = 1024.0f;
+            kn_stitch_marker_pos0.y = 55.0f;
         }
     }
     if (a1 == 0xffff) {
         if (a0 == 1) {
-            D_003a99e0.x = 185.0f;
-            D_003a99e0.w = 0;
-            D_003a99e0.z = 1024.0f;
-            D_003a99e0.y = 125.0f;
+            kn_stitch_marker_pos1.x = 185.0f;
+            kn_stitch_marker_pos1.w = 0;
+            kn_stitch_marker_pos1.z = 1024.0f;
+            kn_stitch_marker_pos1.y = 125.0f;
         }
     }
 }

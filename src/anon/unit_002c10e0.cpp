@@ -456,10 +456,10 @@ u8* worldmap__ActionDash__calc_movement(u8* p, u32 a, u32 b) { f32 f = 0.95f; kn
 
 // .rodata tables of this file, emitted in place: worldmap::Gumi::getCourseName message ids
 // (0x3754f0) and the per-course triples used by 0x2c1ae8 (0x375518).
-extern const u32 R_003754f0[9] asm("D_003754f0") = {
+extern const u32 R_003754f0[9] asm("worldmap_gumi_course_name_msg_ids") = {
     0x8224, 0x8225, 0x8226, 0x8227, 0x8228, 0x8229, 0x822a, 0x822b, 0x822c,
 };
-extern const u8 R_00375518[9][3] asm("D_00375518") = {
+extern const u8 R_00375518[9][3] asm("worldmap_gumi_course_bg_ids") = {
     { 0x00, 0x09, 0x12 }, { 0x01, 0x0a, 0x13 }, { 0x05, 0x0e, 0x14 }, { 0x06, 0x0f, 0x15 },
     { 0x02, 0x0b, 0x16 }, { 0x07, 0x10, 0x17 }, { 0x03, 0x0c, 0x18 }, { 0x04, 0x0d, 0x19 },
     { 0x08, 0x11, 0x1a },
@@ -497,13 +497,13 @@ void worldmap__Gumi__ctor(WmGumi* p) {
 namespace n002c1ae8 {
 s32 func_002c1b48(void*) asm("func_002c1b48");
 struct B3 { u8 b[3]; };
-extern B3 D_00375518[] asm("D_00375518");
+extern B3 worldmap_gumi_course_bg_ids[] asm("worldmap_gumi_course_bg_ids");
 u32 func_001c2b58(s32) asm("func_001c2b58");
 void worldmap__Gumi__setState(void*, u32) asm("worldmap__Gumi__setState");
 void YS__STDOBJ___OVR_initialize(void*) asm("YS__STDOBJ___OVR_initialize");
 void worldmap__Gumi___OVR_initialize(WmGumi* p) asm("worldmap__Gumi___OVR_initialize");
 void worldmap__Gumi___OVR_initialize(WmGumi* p) {
-    p->bg_ids = D_00375518[func_002c1b48(p) - 1].b;
+    p->bg_ids = worldmap_gumi_course_bg_ids[func_002c1b48(p) - 1].b;
     worldmap__Gumi__setState(p, func_001c2b58(func_002c1b48(p)));
     YS__STDOBJ___OVR_initialize(p);
 }
@@ -566,11 +566,11 @@ void worldmap__Gumi___OVR_applyState(void* p) {
 // ---- 002c1c88 from src/anon/tiny_auto80_fptr4.cpp
 namespace n002c1c88 {
 u32 YS__MESSAGE__Get(u32, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
-extern u8 D_003754f0 asm("D_003754f0");
+extern u8 worldmap_gumi_course_name_msg_ids asm("worldmap_gumi_course_name_msg_ids");
 u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c1c88jjjj");
 u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
-    r15 = (u32)&D_003754f0;
+    r15 = (u32)&worldmap_gumi_course_name_msg_ids;
     r4 = (u32)(r4 << 2);
     r4 = (u32)(r4 + r15);
     r4 = *(u32*)((u32)r4 + (s32)(-4));

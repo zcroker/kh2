@@ -203,7 +203,7 @@ struct E1815d0 { s32 a; s32 b; };
 // flag -> (a, b) handed to set_bit_in_table by 0x1817f0 (0x36c710)
 struct E1817 { s32 id; s32 a; s32 b; };
 
-extern "C" const E1815d0 D_0036c668[5] = {
+extern "C" const E1815d0 progress_pooh_flag_pairs[5] = {
     { 0x2408, 0x103b }, { 0x2410, 0x2434 }, { 0x2418, 0x2435 }, { 0x2420, 0x2436 }, { 0x2427, 0x2437 },
 };
 
@@ -269,7 +269,7 @@ s32 YS__PROGRESS__CheckAndSet(void* a, void* b) {
 
 // 1815d0
 namespace g6 {
-extern E1815d0 D_0036c668[] asm("D_0036c668");
+extern E1815d0 progress_pooh_flag_pairs[] asm("progress_pooh_flag_pairs");
 void func_001a3458(s32, s32) asm("func_001a3458");
 s32 func_001a3570(s32) asm("func_001a3570");
 void YS__PROGRESS__CheckAndSet(s32, s32) asm("YS__PROGRESS__CheckAndSet");
@@ -285,7 +285,7 @@ void YS__PROGRESS__CheckPooh(s32 id) {
         return;
     }
     if (func_001a3570(32)) {
-        E1815d0* e = D_0036c668;
+        E1815d0* e = progress_pooh_flag_pairs;
         s32 i;
         for (i = 4; i >= 0; i--, e++) YS__PROGRESS__CheckAndSet(e->a, e->b);
     }
@@ -352,7 +352,7 @@ void func_00181778(void) {
 }
 }  // namespace g8
 
-extern "C" const E1817 D_0036c710[14] = {
+extern "C" const E1817 progress_id_flag_table[14] = {
     { 0x1409, 5, 7 }, { 0x1425, 5, 6 }, { 0x2827, 10, 13 }, { 0x899, 2, 3 }, { 0x899, 2, 4 },
     { 0x899, 2, 6 }, { 0x899, 2, 7 }, { 0x899, 2, 13 }, { 0x3804, 14, 0 }, { 0x380f, 14, 9 },
     { 0x102b, 4, 2 }, { 0x1c25, 7, 3 }, { 0x1415, 5, 4 }, { 0x8df, 2, 8 },
@@ -360,12 +360,12 @@ extern "C" const E1817 D_0036c710[14] = {
 
 // 1817f0
 namespace g9 {
-extern E1817 D_0036c710[14] asm("D_0036c710");
+extern E1817 progress_id_flag_table[14] asm("progress_id_flag_table");
 void set_bit_in_table(s32, s32) asm("set_bit_in_table");
 
 void progress_set_flags_for_id(s32 id) asm("progress_set_flags_for_id");
 void progress_set_flags_for_id(s32 id) {
-    for (E1817* e = D_0036c710; (s32)e < (s32)(D_0036c710 + 14); e++) {
+    for (E1817* e = progress_id_flag_table; (s32)e < (s32)(progress_id_flag_table + 14); e++) {
         if (e->id == id) set_bit_in_table(e->a, e->b);
     }
 }

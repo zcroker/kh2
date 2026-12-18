@@ -106,7 +106,7 @@ YS_WIN_SIZE(YsWindow, 0x84);
 struct YsWindowBase {
     YsWindow win;        // 0x000
     YiSequence frame;         // 0x084
-    s32 kind;            // 0x1dc (index into the colour table D_00350a38)
+    s32 kind;            // 0x1dc (index into the colour table ys_window_kind_colour_table)
     YsTurnPage turnpage; // 0x1e0
     YsWindow* child;     // 0x4a8 (balloon window opened by open_window)
     YsWinTail tail;      // 0x4ac

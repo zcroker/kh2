@@ -36,7 +36,7 @@
 #include "unit_002588e8_structs.hpp"   // TzObj2DHead
 #include "tiny_auto80_queue_objs.hpp"  // Ta80Vtbl, Ta80Sys
 
-// Warning-window position pairs D_00372a00 / D_00372a08 (also viewed as Pt8 / P257 below).
+// Warning-window position pairs camp_warning_window_pos0 / camp_warning_window_pos1 (also viewed as Pt8 / P257 below).
 struct CmWarnPos { s16 field_0; s16 field_2; s16 field_4; s16 field_6; };
 
 // 00253ba8 (was whole asm, src/anon/batch_w3908.s)
@@ -2204,8 +2204,8 @@ namespace n00257388 {
 struct VObj2 { void (**vt)(VObj2*); };
 struct Pt8 { s16 x, p, y, q; };
 extern u32 cm_top_seq asm("cm_top_seq");
-extern Pt8 D_00372a00 asm("D_00372a00");
-extern Pt8 D_00372a08 asm("D_00372a08");
+extern Pt8 camp_warning_window_pos0 asm("camp_warning_window_pos0");
+extern Pt8 camp_warning_window_pos1 asm("camp_warning_window_pos1");
 extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern u32 camp_menu_lay asm("camp_menu_lay");
@@ -2216,7 +2216,7 @@ void func_00139620(u32) asm("func_00139620");
 void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1) asm("Tz__CmTop__SetupWarningWin");
 void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1) {
     if (dk_obj2d_is_registered((void*)cm_top_seq)) ((VObj2*)cm_top_seq)->vt[5]((VObj2*)cm_top_seq);
-    Pt8* t = !a1 ? &D_00372a00 : &D_00372a08;
+    Pt8* t = !a1 ? &camp_warning_window_pos0 : &camp_warning_window_pos1;
     func_0028d980(cm_top_seq, 30022, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, t->x, t->y, a0, 0);
     func_00139620(cm_top_seq);
     ((DkSpriteMessage*)cm_top_seq)->align_type = 2;
@@ -2238,8 +2238,8 @@ extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 struct P257 { s16 x, y, z, w; };
-extern P257 D_00372a00 asm("D_00372a00");
-extern P257 D_00372a08 asm("D_00372a08");
+extern P257 camp_warning_window_pos0 asm("camp_warning_window_pos0");
+extern P257 camp_warning_window_pos1 asm("camp_warning_window_pos1");
 void func_0028d980(u32, u32, u32, u32, u32, s32, s32, s32, u32) asm("func_0028d980");
 void func_00139620(u32) asm("func_00139620");
 // Pause top menu: opens the warning window with one of two messages.
@@ -2248,7 +2248,7 @@ void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) asm("Tz__CmTop__SetupWarningWin_
 void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) {
     if (dk_obj2d_is_registered(cm_top_seq)) (*(VObjV81*)cm_top_seq).vt[5](cm_top_seq);
     P257* p;
-    if (b == 0) p = &D_00372a00; else p = &D_00372a08;
+    if (b == 0) p = &camp_warning_window_pos0; else p = &camp_warning_window_pos1;
     func_0028d980(cm_top_seq, 30022, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, p->x, p->z, -1, 0);
     ((DkSpriteMessage*)cm_top_seq)->text = a;
     func_00139620(cm_top_seq);
@@ -2270,11 +2270,11 @@ void func_00257530(u32 a0) {
     if (a0 != 0) {
         goto nonzero;
     }
-    p = &D_00372a00;
+    p = &camp_warning_window_pos0;
     goto cont;
 
 nonzero:
-    p = &D_00372a08;
+    p = &camp_warning_window_pos1;
 
 cont:
     func_0028dac8(cm_top_seq, ((CmWarnPos*)p)->field_2);
@@ -2325,11 +2325,11 @@ u32 Tz__CmTop__isLoopWarningWin(u32 a0) {
     if (s0 != 0) {
         goto nonzero;
     }
-    p = &D_00372a00;
+    p = &camp_warning_window_pos0;
     goto cont;
 
 nonzero:
-    p = &D_00372a08;
+    p = &camp_warning_window_pos1;
 
 cont:
     s32 t4 = ((CmWarnPos*)p)->field_4;
@@ -2343,8 +2343,8 @@ cont:
 // 00257670 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { namespace n00257670 { // method (was CmTop::LoopWarningWin)
 extern u32 cm_top_seq asm("cm_top_seq");
-extern u8 D_00372a00 asm("D_00372a00");
-extern u8 D_00372a08 asm("D_00372a08");
+extern u8 camp_warning_window_pos0 asm("camp_warning_window_pos0");
+extern u8 camp_warning_window_pos1 asm("camp_warning_window_pos1");
 void func_0028da70(...) asm("func_0028da70");
 // Camp menu top: shows warning window `which` (0 or 1) if enabled, by setting its
 // sequence.
@@ -2360,11 +2360,11 @@ void CmTop_LoopWarningWin(s32 which) {
     if (warnIndex != 0u) {
         goto nonzero;
     }
-    p = &D_00372a00;
+    p = &camp_warning_window_pos0;
     goto cont;
 
 nonzero:
-    p = &D_00372a08;
+    p = &camp_warning_window_pos1;
 
 cont:
     func_0028da70(cm_top_seq, ((CmWarnPos*)p)->field_4);

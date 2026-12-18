@@ -882,13 +882,13 @@ void event_bgm_volume_apply(void)
 // .rodata tables at 0x370d78/0x370d88 (read by 0x225328, 0x2253a0)
 extern "C" const u32 D_00370d74 = 0;
 extern const u32 R_00370d78[4] asm("D_00370d78") __attribute__((aligned(4))) = { 0x14, 0x28, 0x50, 0x1 };
-extern const u32 R_00370d88[4] asm("D_00370d88") __attribute__((aligned(4))) = { 0x3000, 0x1800, 0x0, 0x0 };
+extern const u32 R_00370d88[4] asm("sa_event_bgm_volume_table") __attribute__((aligned(4))) = { 0x3000, 0x1800, 0x0, 0x0 };
 
 // 00225328 (was src/anon/batch_w43.cpp)
 namespace n00225328 {
 void set_global_byte1_D(void*) asm("set_global_byte1_D");
 void event_bgm_volume_store(u32, u32) asm("event_bgm_volume_store");
-extern u32 D_00370d88[] asm("D_00370d88");
+extern u32 sa_event_bgm_volume_table[] asm("sa_event_bgm_volume_table");
 /*TARGET 00225328*/
 // 0x001e7cc0: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -900,7 +900,7 @@ void sa__EVENT__set_bgm_volume_continue(u8* p) {
     u16 t = ((EvCmdU*)p)->arg_8;
     if (t == 0) event_bgm_volume_store(p[11], 12288);
     else if (t == 257) event_bgm_volume_store(p[11], 6144);
-    else event_bgm_volume_store(p[11], D_00370d88[p[9]]);
+    else event_bgm_volume_store(p[11], sa_event_bgm_volume_table[p[9]]);
 }
 }  // namespace n00225328
 
@@ -919,7 +919,7 @@ void func_002ba830(u8, s32, s32) asm("func_002ba830");
 s32 ssl_bgm_play_pending_count(s32) asm("ssl_bgm_play_pending_count");
 void bgm_slot_set_volume(u8, s32) asm("bgm_slot_set_volume");
 // entry16_set_field8
-extern s32 D_00370d88[] asm("D_00370d88");
+extern s32 sa_event_bgm_volume_table[] asm("sa_event_bgm_volume_table");
 extern s32 D_00370d78[] asm("D_00370d78");
 // Event command: changes the BGM when its start frame is reached: waits for sound, then
 // plays the BGM with the given volume.
@@ -947,7 +947,7 @@ void sa__EVENT__set_bgm_seq(u8* p, s32 arg) {
         else SOUND__bgmPlay(p[11], 6144, 6144, 0, 0, 0);
         bgm_slot_set_volume(p[11], 6144);  // entry16_set_field8
     } else {
-        s32 a = D_00370d88[p[9]];
+        s32 a = sa_event_bgm_volume_table[p[9]];
         func_002ba830(p[11], a, D_00370d78[p[10]]);
         bgm_slot_set_volume(p[11], a);  // entry16_set_field8
     }
@@ -2397,13 +2397,13 @@ void sa__EVENT__setJumpMode(u32 a0) {
 // 00226f90 (was src/anon/batch_w5.cpp)
 namespace n00226f90 {
 struct Tri { u32 a, b, c; };
-extern Tri D_0035db50 asm("D_0035db50");
+extern Tri sa_event_command_stream asm("sa_event_command_stream");
 /*TARGET 00226f90*/
 void zero_global_block(void) asm("zero_global_block");
 void zero_global_block(void) {
-    D_0035db50.a = 0;
-    D_0035db50.b = 0;
-    D_0035db50.c = 0;
+    sa_event_command_stream.a = 0;
+    sa_event_command_stream.b = 0;
+    sa_event_command_stream.c = 0;
 }
 }  // namespace n00226f90
 
@@ -2524,7 +2524,7 @@ namespace n00227130 {
 s32 strlen(const char*) asm("strlen");
 // Lazily records the owner, copies the name and sets the size limit.
 struct G3 { void* a; s32 b, c; };
-extern G3 D_0035db50 asm("D_0035db50");
+extern G3 sa_event_command_stream asm("sa_event_command_stream");
 extern u32 sa_event_heap_size asm("sa_event_heap_size");
 extern char D_01dad918[] asm("D_01dad918");
 void strcpy(char*, const char*) asm("strcpy");
@@ -2535,7 +2535,7 @@ void event_set_musical_mem_size(u32) asm("event_set_musical_mem_size");
 /*TARGET 00227130*/
 void sa__EVENT__set_project_name(u8* p) asm("sa__EVENT__set_project_name");
 void sa__EVENT__set_project_name(u8* p) {
-    if (D_0035db50.a == 0) goto init;
+    if (sa_event_command_stream.a == 0) goto init;
 cont:
     for (s32 i = 0; i < 32; i++) D_01dad918[i] = 0;
     strcpy(D_01dad918, ((EvCmdName*)p)->name);
@@ -2552,9 +2552,9 @@ cont:
     }
     return;
 init:
-    D_0035db50.a = p;
-    D_0035db50.b = 0;
-    D_0035db50.c = 0;
+    sa_event_command_stream.a = p;
+    sa_event_command_stream.b = 0;
+    sa_event_command_stream.c = 0;
     goto cont;
 }
 }  // namespace n00227130
@@ -2609,7 +2609,7 @@ extern u8 D_0035de24 asm("D_0035de24");
 extern s32 D_0035de40 asm("D_0035de40");
 extern u8 D_0035de55 asm("D_0035de55");
 extern u8 D_0035de56 asm("D_0035de56");
-extern Ent D_0035db50[] asm("D_0035db50");
+extern Ent sa_event_command_stream[] asm("sa_event_command_stream");
 void func_00102448(void*, s32) asm("func_00102448");
 s32 YS__EVENT__CanStart(void) asm("YS__EVENT__CanStart");
 void YS__EVENT__StartMainEvent(f32) asm("YS__EVENT__StartMainEvent");
@@ -2679,10 +2679,10 @@ void sa__EVENT__set_bin_wall_clip(Cmd*, void*) asm("sa__EVENT__set_bin_wall_clip
 void sa__EVENT__set_bin_voice_all_fadeout(Cmd*, void*) asm("sa__EVENT__set_bin_voice_all_fadeout");
 /*TARGET 002272b8*/
 // Event-script thread: waits for the event system to be ready, then runs the
-// command stream of D_0035db50 (u16 size, s16 opcode) one command per step.
+// command stream of sa_event_command_stream (u16 size, s16 opcode) one command per step.
 void sa__EVENT__event_ctrl(void* th) asm("sa__EVENT__event_ctrl");
 // Event-script thread: waits for the event system to be ready, then runs the
-// command stream of D_0035db50 (u16 size, s16 opcode) one command per step.
+// command stream of sa_event_command_stream (u16 size, s16 opcode) one command per step.
 void sa__EVENT__event_ctrl(void* th) {
     for (;;) {
         for (;;) { if (D_0035de44 == 1) break; func_00102448(th, 0); }
@@ -2699,8 +2699,8 @@ void sa__EVENT__event_ctrl(void* th) {
         s32 i = 0;
     next:
           {
-            if (D_0035db50[i].base) {
-                Cmd* c = (Cmd*)(D_0035db50[i].base + D_0035db50[i].ofs);
+            if (sa_event_command_stream[i].base) {
+                Cmd* c = (Cmd*)(sa_event_command_stream[i].base + sa_event_command_stream[i].ofs);
                 u32 size = c->size;
                 if (size == 0) {
                     D_0035de56 = 1;
@@ -2765,7 +2765,7 @@ void sa__EVENT__event_ctrl(void* th) {
         case 82: sa__EVENT__set_bin_wall_clip(c, th); break;
         case 83: sa__EVENT__set_bin_voice_all_fadeout(c, th); break;
                 }
-                D_0035db50[i].ofs += size;
+                sa_event_command_stream[i].ofs += size;
             }
             if (sa_event_state != 3) continue;
             if (++i >= 1) i = 0;
@@ -3116,7 +3116,7 @@ namespace n00227e30 {
 // --------------------
 struct S227e30 { u8* base; s32 pad; s32 ofs; };
 struct C227e30 { u16 size; s16 type; };
-extern S227e30 D_0035db50[] asm("D_0035db50");
+extern S227e30 sa_event_command_stream[] asm("sa_event_command_stream");
 extern s32 D_0035dd04 asm("D_0035dd04");
 extern s32 sa_event_heap_size asm("sa_event_heap_size");
 extern u8 D_0035de24 asm("D_0035de24");
@@ -3151,8 +3151,8 @@ void sa__EVENT__event_file(void* th) {
     for (;;) {
         s32 i;
         for (i = 0; i < 1; i++) {
-            if (!D_0035db50[i].base) continue;
-            C227e30* c = (C227e30*)(D_0035db50[i].base + D_0035db50[i].ofs);
+            if (!sa_event_command_stream[i].base) continue;
+            C227e30* c = (C227e30*)(sa_event_command_stream[i].base + sa_event_command_stream[i].ofs);
             u32 size = c->size;
             cnt++;
             if (size == 0) {
@@ -3184,7 +3184,7 @@ void sa__EVENT__event_file(void* th) {
             case 76: sa__EVENT__set_bin_seq_start_camera(c, th); break;
             case 78: sa__EVENT__set_bin_light(c); break;
             }
-            D_0035db50[i].ofs += size;
+            sa_event_command_stream[i].ofs += size;
         }
         if (cnt == 0) func_00102448_x9334(th, 0);
         cnt = 0;

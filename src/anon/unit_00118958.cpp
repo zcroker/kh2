@@ -327,8 +327,8 @@ struct Who119000 {
     u8 hidden[3];
 };
 struct V119000 { f32 x, y, z, w; };
-extern V119000 D_003a99d0 asm("D_003a99d0");
-extern V119000 D_003a99e0 asm("D_003a99e0");
+extern V119000 kn_stitch_marker_pos0 asm("kn_stitch_marker_pos0");
+extern V119000 kn_stitch_marker_pos1 asm("kn_stitch_marker_pos1");
 s32 kn__Friend__isContinueAction(Obj119000*) asm("kn__Friend__isContinueAction");
 void kn__Stitch__set_target(Who119000*) asm("kn__Stitch__set_target");
 Obj119000* func_00111e38(s32) asm("_ZN2kn6Friend13getPartyCharaEi");
@@ -366,7 +366,7 @@ s32 func_00119000(Who119000* w, void* e, void* t, s32* score, u8 check)
     } else if (!kn__Friend__isContinueAction(w->model)) {
         kn__Stitch__set_target(w);
         Obj119000* pc = func_00111e38(0);
-        kn__Stitch__set_screen_position(w, &D_003a99d0);
+        kn__Stitch__set_screen_position(w, &kn_stitch_marker_pos0);
         YS__MOTION__start_2((u8*)w->model + 320, 201, 0.0f, 0.0f);
         func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
         YS__MOTION__capture((u8*)w->model + 320, pc, 257, 0.0f);
@@ -389,7 +389,7 @@ s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check)
     } else {
     if (!kn__Friend__isContinueAction(w->model)) {
         Obj119000* pc = func_00111e38(0);
-        kn__Stitch__set_screen_position(w, &D_003a99d0);
+        kn__Stitch__set_screen_position(w, &kn_stitch_marker_pos0);
         YS__MOTION__start_2((u8*)w->model + 320, 205, 0.0f, 0.0f);
         func_0017f5e0((u8*)w->model + 320, 0, 0.0f, 0.0f, 0);
         s32 r = YS__MOTION__capture((u8*)w->model + 320, pc, 255, 0.0f);
@@ -416,7 +416,7 @@ s32 func_001192b0(Who119000* w, void* e, void* t, s32* score, u8 check)
         if (!kn__Friend__isContinueAction(w->model)) {
             kn__Stitch__set_target(w);
             Obj119000* pc = func_00111e38(0);
-            kn__Stitch__set_screen_position(w, &D_003a99e0);
+            kn__Stitch__set_screen_position(w, &kn_stitch_marker_pos1);
             YS__MOTION__start_2((u8*)w->model + 320, 242, 0.0f, 0.0f);
             s32 r = YS__MOTION__capture((u8*)w->model + 320, pc, 256, 0.0f);
             kn__Stitch__startEffect(w, 12, 0, -1, 242, 0, 1, 0);
@@ -435,7 +435,7 @@ void func_001193f0(Who119000* w)
     func_00135aa0(func_0010c778(w->model));
     func_001143d8(w);
     Obj119000* pc = func_00111e38(0);
-    kn__Stitch__set_screen_position(w, &D_003a99d0);
+    kn__Stitch__set_screen_position(w, &kn_stitch_marker_pos0);
     YS__MOTION__start_2((u8*)w->model + 320, 0, 0.0f, 0.0f);
     YS__MOTION__capture((u8*)w->model + 320, pc, 254, 0.0f);
     func_00194648(pc, w->cam);

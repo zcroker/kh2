@@ -992,7 +992,7 @@ f32 cosf(f32) asm("cosf");
 u32 __fixunssfsi(f32)  asm("__fixunssfsi")__attribute__((const));
 // __fixunssfsi (float -> u32)
 
-extern u8 D_0035e3c0[] asm("D_0035e3c0");
+extern u8 yi_image_upload_header0[] asm("yi_image_upload_header0");
 extern u8 D_01dae590[][0x30] asm("D_01dae590");
 extern u8 D_01dae5f0[][0x30] asm("D_01dae5f0");
 #define ILERP(a, b, t) ((a) + (s32)((f32)((b) - (a)) * (t)))
@@ -1012,7 +1012,7 @@ void YI__SEQUENCE__Draw(SprAnim* o)
     if ((u8)((o->mode >> 3) & 1)) YI_IMAGE_LoadImage(o->image);
     u8* img = (u8*)o->image;
     sceDmaSend(sceDmaGetChan(2), img + 0x100);
-    if (((o->state >> 1) & 1) == 1) sceDmaSend(sceDmaGetChan(2), D_0035e3c0);
+    if (((o->state >> 1) & 1) == 1) sceDmaSend(sceDmaGetChan(2), yi_image_upload_header0);
 
     s32 n = o->nkeys;
     SprKey* k = o->keys;
@@ -1236,7 +1236,7 @@ using n0023ade0::sceDmaGetChan;
 using n0023ade0::sceDmaSend;
 using n0023ade0::YI__SPRITE__SetGroup;
 using n0023ade0::YI__SPRITE__SetScale;
-using n0023ade0::D_0035e3c0;
+using n0023ade0::yi_image_upload_header0;
 void YI__SPRITE__draw_offset(SprAnim*, s32, s32, s32, s32) asm("YI__SPRITE__draw_offset");
 // Draws an animated 2D sprite: loads its image to VRAM by DMA if needed, then
 // interpolates position, scale and colour between keys and draws it with the offset.
@@ -1251,7 +1251,7 @@ void func_0023b8a8(SprAnim* o)
     if ((u8)((o->mode >> 3) & 1)) YI_IMAGE_LoadImage(o->image);
     u8* img = (u8*)o->image;
     sceDmaSend(sceDmaGetChan(2), img + 0x100);
-    if (((o->state >> 1) & 1) == 1) sceDmaSend(sceDmaGetChan(2), D_0035e3c0);
+    if (((o->state >> 1) & 1) == 1) sceDmaSend(sceDmaGetChan(2), yi_image_upload_header0);
     SprKey* k = o->keys;
     o->state |= 8;
     s32 n = o->nkeys;

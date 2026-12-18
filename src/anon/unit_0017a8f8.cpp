@@ -144,9 +144,9 @@ void YS__ACTION__blow(BlowHit* a0, YsObj* a1)
 
 // 0017aab8 (src/anon/tiny_more2.cpp)
 namespace b4 {
-extern u32 D_0034e9f8 asm("D_0034e9f8");
+extern u32 ys_action_singletons asm("ys_action_singletons");
 
-u32 table_word_get(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_0034e9f8 + ((u32)a0 << 2) + (0)); }
+u32 table_word_get(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&ys_action_singletons + ((u32)a0 << 2) + (0)); }
 }  // namespace b4
 
 // 0017aad0 (src/anon/batch_w3737.cpp): static init/destruct of the battle command objects. The id field is an

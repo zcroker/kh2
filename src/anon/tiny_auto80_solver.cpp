@@ -1028,11 +1028,11 @@ extern u8 dk_timer_pause_flags;
 extern u8 dk_timer_count;
 extern u8 dk_timer_state;
 extern u8 D_00349e28;
-extern u8 D_0034a458;
+extern u8 dk_info_obj_height_table;
 extern u8 D_0034a878;
 extern u32 D_0034dca8;
 extern u32 D_0034dc9c;
-extern u8 D_00350440;
+extern u8 ys_unit_group_state;
 extern u8 D_00350f28;
 extern u8 ttmy_layout;
 extern u8 yi_image_vtable;
@@ -1047,7 +1047,7 @@ extern u8 D_00374cd0;
 extern u8 str_ovl_movie_x;
 extern u8 dk_bgse_loaded_info;
 extern u8 D_004573c0;
-extern u8 D_00457580;
+extern u8 dk_dbuf_buffer;
 extern u8 dk_map_color_loaded;
 extern u8 D_01c5c440;
 extern u8 D_01c61970;
@@ -1071,7 +1071,7 @@ extern u8 D_0032f234;
 extern u8 magic_mp_drive_bits;
 extern u8 D_0032fae4;
 extern u8 ys_worldflag_bits;
-extern u8 D_0033cae8;
+extern u8 gumibattle_advice_flag_bits;
 extern u8 region_product_codes;
 extern u8 kn_memory_allocator_vtable;
 extern u8 D_00340000;
@@ -1137,7 +1137,7 @@ extern u8 pad_ports;
 extern u8 pad_ports_logical;
 extern u8 yi_win_seq_vtable;
 extern u8 ys_btlobj_vtable;
-extern u8 D_0034f250;
+extern u8 ys_unit_group_table;
 extern u8 D_0034fa78;
 extern u8 D_00350388;
 extern u8 D_00350448;
@@ -1206,7 +1206,7 @@ extern u8 ti_action_po_jump_tigger_vtable;
 extern u8 menu_widget_vtable;
 extern u8 menu_window_vtable;
 extern u8 menu_layout_widget_vtable;
-extern u8 D_003638a8;
+extern u8 tz_cm_tutorial_vtable;
 extern u8 D_00363c20;
 extern u8 vmi_class_type_info_vtable;
 extern u8 si_class_type_info_vtable;
@@ -6003,7 +6003,7 @@ u32 duplicate_unplaced_00195700(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00195750(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2;
-    r4 = (u32)&D_0034f250;
+    r4 = (u32)&ys_unit_group_table;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))idset_group_init)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = (u32)&D_0034fa78;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))idset_group_init)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -14360,7 +14360,7 @@ u32 duplicate_unplaced_002f1a80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_002f1ae0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)(r4 >> 5);
-    r15 = (u32)&D_0033cae8;
+    r15 = (u32)&gumibattle_advice_flag_bits;
     r14 = (u32)(r14 << 2);
     r14 = (u32)(r14 + r15);
     r4 = (u32)(r4 & 0x001fu);
@@ -15981,7 +15981,7 @@ u32 duplicate_unplaced_00325ae8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00325b80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003638a8;
+    r15 = (u32)&tz_cm_tutorial_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (468));

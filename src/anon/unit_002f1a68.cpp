@@ -13,7 +13,7 @@
 
 extern "C" {
 void YS__FILE__ReadBack(const char*, void*, void (*)(void), u32);
-extern u32 D_0033cae8[];
+extern u32 gumibattle_advice_flag_bits[];
 }
 
 const char* D_00363c28 = "gumibattle/advice.bin";
@@ -42,11 +42,11 @@ u8* entry_ptr(u32 n) {
 }
 
 bool bitmask_test(u32 n) {
-    return (D_0033cae8[n >> 5] & (1 << (n & 31))) != 0;
+    return (gumibattle_advice_flag_bits[n >> 5] & (1 << (n & 31))) != 0;
 }
 
 void func_002f1b10(u32* n) {
-    D_0033cae8[*n >> 5] |= 1 << (*n & 31);
+    gumibattle_advice_flag_bits[*n >> 5] |= 1 << (*n & 31);
 }
 
 }

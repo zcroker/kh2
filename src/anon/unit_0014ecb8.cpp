@@ -920,21 +920,21 @@ void force_leave_mission_gauge(void* g) {
 
 // 0014fba0 (was src/anon/batch_w63.cpp)
 namespace n0014fba0 {
-extern s16 D_0034a458[19][3] asm("D_0034a458");
+extern s16 dk_info_obj_height_table[19][3] asm("dk_info_obj_height_table");
 /*TARGET 0014fba0*/
 void dk__INFORMATION__clearSlots(void) asm("dk__INFORMATION__clearSlots");
 void dk__INFORMATION__clearSlots(void) {
     for (s32 i = 0; i < 19; i++)
         for (s32 j = 0; j < 3; j++)
-            D_0034a458[i][j] = 0;
+            dk_info_obj_height_table[i][j] = 0;
 }
 }  // namespace n0014fba0
 
 // 0014fbf8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014fbf8 {
-extern u8 D_0034a458 asm("D_0034a458");
+extern u8 dk_info_obj_height_table asm("dk_info_obj_height_table");
 // Adds up a column of the info table: sums `table_row` 16-bit values in column
-// `table_col` of the 3-column table D_0034a458. Returns the total.
+// `table_col` of the 3-column table dk_info_obj_height_table. Returns the total.
 /*TARGET 0014fbf8*/
 u32 sum_table_shorts(u32 a0) asm("_Z16sum_table_shortsj");
 u32 sum_table_shorts(u32 infoBase) {  // sum_table_shorts
@@ -946,7 +946,7 @@ u32 sum_table_shorts(u32 infoBase) {  // sum_table_shorts
     s32 t5 = table_row;
     u32 result = 0u;
     table_col = (u32)(table_col << 1);
-    u32 p = (u32)((u32)&D_0034a458 + table_col);
+    u32 p = (u32)((u32)&dk_info_obj_height_table + table_col);
     do {
         s32 t = (s32)*(s16*)((u32)p + (s32)(0));
         t5 = (s32)(t5 + (-1));
@@ -967,13 +967,13 @@ union S16c {
 
 void func_001391c8(void*, s32, s32) asm("func_001391c8");
 s32 sum_table_shorts(void*) asm("sum_table_shorts");
-extern S16c D_0034a458[][3] asm("D_0034a458");
+extern S16c dk_info_obj_height_table[][3] asm("dk_info_obj_height_table");
 // Creates an info base sprite and registers it in the info table slot (row, column).
 /*TARGET 0014fc40*/
 void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("dk__INFO_BASE__create");
 void dk__INFO_BASE__create(u8* p, s32 table_row, s32 a2, s32 a3, s32 t0, s32 table_col) {
     func_001391c8(p, a3, t0);
-    D_0034a458[table_row][table_col].v = a2;
+    dk_info_obj_height_table[table_row][table_col].v = a2;
     DkInfoBase* o = (DkInfoBase*)p;
     o->table_row = table_row;
     o->table_col = table_col;
@@ -1037,7 +1037,7 @@ void w2381_ctarget(u32 a0, u32, u32, u32)
 
 // 0014fdd0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0014fdd0 {
-extern u8 D_0034a458 asm("D_0034a458");
+extern u8 dk_info_obj_height_table asm("dk_info_obj_height_table");
 /*TARGET 0014fdd0*/
 void dk__INFO_BASE__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22dk__INFO_BASE__destroyjjjjjjjj");
 void dk__INFO_BASE__destroy(u32 infoBase, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_clear_by_fields
@@ -1047,7 +1047,7 @@ void dk__INFO_BASE__destroy(u32 infoBase, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5
     idx += x;
     idx += y;
     idx <<= 1;
-    u32 base = (u32)&D_0034a458;
+    u32 base = (u32)&dk_info_obj_height_table;
     *(u16*)(idx + base) = 0;
 }
 }  // namespace n0014fdd0

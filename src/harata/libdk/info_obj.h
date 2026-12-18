@@ -51,7 +51,7 @@ struct DkInfoBase {
     u8 pad_4[0x8];
     s32 field_c;            // 0xc, zeroed by the constructors
     u8 pad_10[0x8];
-    s32 table_row;          // 0x18, row in the D_0034a458 height table
+    s32 table_row;          // 0x18, row in the dk_info_obj_height_table height table
     s32 table_col;          // 0x1c, column in that table
     s32 pos_x;              // 0x20
     s32 pos_y;              // 0x24, sum of the table rows above

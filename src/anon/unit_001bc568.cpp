@@ -31,7 +31,7 @@
 #include "unit_001bc568_obj.h"
 
 // .rodata 0x36dc48: command kind masks, read by 0x1bc9e8.
-extern const u64 R_0036dc48[4] asm("D_0036dc48") = { 0x01000000ull, 0x02000000ull, 0x04000000ull, 0x08000000ull };
+extern const u64 R_0036dc48[4] asm("ys_command_menu_kind_masks") = { 0x01000000ull, 0x02000000ull, 0x04000000ull, 0x08000000ull };
 
 // ---- 001bc568 from src/anon/batch_w1828_nsa.cpp
 namespace n001bc568 {
@@ -291,7 +291,7 @@ s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) {
 // ---- 001bcc28 from src/anon/batch_w88.cpp
 namespace n001bcc28 {
 void YS__PLAYER_COMMAND__decide(YsCmdPlayer*) asm("YS__PLAYER_COMMAND__decide");
-extern u64 D_0036dc48[] asm("D_0036dc48");
+extern u64 ys_command_menu_kind_masks[] asm("ys_command_menu_kind_masks");
 // Command menu shortcut: picks the entry whose shortcut button was pressed and decides
 // it (command 454 sets a request flag instead). With no match, buttons 0x100 and 0x200
 // set request flags.
@@ -302,7 +302,7 @@ void YS__COMMAND_MENU__exec_shortcut(YsCmdMenu* p) {
     YsCmdPad* a3 = owner->pad;
     p->cursor = -1;
     for (s32 i = 0; i < n; i++) {
-        if (a3->trig & D_0036dc48[p->slot[i].field_6 - 1]) { p->cursor = i; break; }
+        if (a3->trig & ys_command_menu_kind_masks[p->slot[i].field_6 - 1]) { p->cursor = i; break; }
     }
     s32 idx = p->cursor;
     if (idx >= 0) {
@@ -1802,7 +1802,7 @@ u32 YS__FIELD_COMMAND__make_limit_menu(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n001bed30
 
 // .rodata 0x36dc88: alternate command ids, read by 0x1bed48.
-extern const u16 R_0036dc88[4] asm("D_0036dc88") = { 0x02ba, 0x02bd, 0x02c0, 0x02ab };
+extern const u16 R_0036dc88[4] asm("ys_field_command_alt_ids") = { 0x02ba, 0x02bd, 0x02c0, 0x02ab };
 
 // ---- 001bed48 from src/anon/batch_w1835.cpp
 namespace n001bed48 {
@@ -1813,7 +1813,7 @@ struct W1835Mode { u8 pad[0xb50]; s32 mode; };
 struct W1835Self { u8 pad[0x268]; u8 sub[0x9e0 - 0x268]; W1835Mode* o; };
 struct W1835Tbl { u8 pad[0x36f8]; u16 ids[4]; };
 extern W1835Tbl save_data asm("save_data");
-extern u16 D_0036dc88[4] asm("D_0036dc88");
+extern u16 ys_field_command_alt_ids[4] asm("ys_field_command_alt_ids");
 void func_001bc778(void*) asm("func_001bc778");
 W1835Res* YS__COMMAND_MENU__add(void*, u16, s32, s32) asm("YS__COMMAND_MENU__add");
 W1835Ent* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
@@ -1826,7 +1826,7 @@ void YS__FIELD_COMMAND__make_shortcut(W1835Self* self) {
     s32 i = 0;
     func_001bc778(sub);
     W1835Tbl* t = &save_data;
-    u16* alt = D_0036dc88;
+    u16* alt = ys_field_command_alt_ids;
     u16* ids = t->ids;
     do {
         u16 id = *ids;
@@ -2122,12 +2122,12 @@ namespace n001bf620 {
 struct EntW55 { u32 id; f32 f; };
 u8* func_0016e920(u32) asm("func_0016e920");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
-extern EntW55 D_0036dcf8[] asm("D_0036dcf8");
+extern EntW55 ys_prizebox_model_scales[] asm("ys_prizebox_model_scales");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__PRIZEBOX__PRIZEBOX(void*, u8*, u32, u32, f32) asm("YS__PRIZEBOX__PRIZEBOX");
 void* YS__PRIZEBOX__Appear(u32 a, u32 b) asm("YS__PRIZEBOX__Appear");
 void* YS__PRIZEBOX__Appear(u32 a, u32 b) {
-    EntW55* e = &D_0036dcf8[YS__ITEM_TABLE__Get(a)[22]];
+    EntW55* e = &ys_prizebox_model_scales[YS__ITEM_TABLE__Get(a)[22]];
     void* m = func_001050d8(2544);
     YS__PRIZEBOX__PRIZEBOX(m, func_0016e920(e->id), b, a, e->f);
     return m;
@@ -2301,7 +2301,7 @@ void YS__ACTION_PRIZEBOX_GET__control(u8* a0, u8* p)
 
 // .rodata 0x36dcf8: (model id, scale) table, read by 0x1bf620.
 struct R_EntW55 { u32 id; f32 f; };
-extern const R_EntW55 R_0036dcf8[12] asm("D_0036dcf8") = {
+extern const R_EntW55 R_0036dcf8[12] asm("ys_prizebox_model_scales") = {
     { 0x3b9, 1.6f }, { 0x3b9, 2.3f }, { 0x3b9, 3.2f },
     { 0x3bb, 1.6f }, { 0x3bb, 2.3f }, { 0x3bb, 3.2f },
     { 0x3ba, 1.6f }, { 0x3ba, 2.3f }, { 0x3ba, 3.2f },

@@ -312,8 +312,8 @@ extern u8* sa_event_layout_file_name;
 extern u32 yi_vibration_task_state;
 extern u8  D_01e2bda0;
 
-// D_0034b244 is a pointer to Obj0015de58
-extern Obj0015de58* D_0034b244;
+// dk_glow_panel_second is a pointer to Obj0015de58
+extern Obj0015de58* dk_glow_panel_second;
 
 // ---- Function forward declarations (from missing_decls) ----
 
@@ -4587,11 +4587,11 @@ u32 duplicate_unplaced_00325ae8(u32 a0) {
 extern "C" u32 func_00106420(...);
 extern "C" u32 func_002361d0(...);
 extern u8 menu_widget_vtable;
-extern u8 D_003638a8;
+extern u8 tz_cm_tutorial_vtable;
 
 u32 duplicate_unplaced_00325b80(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
-    r15 = (u32)&D_003638a8;
+    r15 = (u32)&tz_cm_tutorial_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (468));
@@ -5792,7 +5792,7 @@ u32 duplicate_unplaced_0014f528(u32 a0) {
     return ((u32(*)(u32))dk__Obj2D__setPauseGroup)(r4);
 }
 
-extern u8 D_0034a458;
+extern u8 dk_info_obj_height_table;
 
 
 u32 duplicate_unplaced_00150578(u32 a0, u32 a1) {
@@ -7320,13 +7320,13 @@ u32 duplicate_unplaced_0022be28(u32 a0) {
 
 extern "C" u32 sceDmaGetChan(...);
 extern "C" u32 sceDmaSend(...);
-extern u8 D_0035e3f0;
+extern u8 yi_image_upload_header1;
 
 u32 duplicate_unplaced_002367a0(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2;
     r4 = (u32)((s32)0u + (2));
     r2 = ((u32(*)(u32,u32))sceDmaGetChan)(r4, r5);
-    r5 = (u32)&D_0035e3f0;
+    r5 = (u32)&yi_image_upload_header1;
     r4 = r2;
     return ((u32(*)(u32,u32))sceDmaSend)(r4, r5);
 }
@@ -8375,7 +8375,7 @@ extern "C" u32 dk__TIMER__forceLeave(...);
 
 void dk__INFORMATION__forceLeaveHiTimer(u32 a0);  // 0x0014f890: definition moved into src/anon/unit_0014ecb8.cpp
 
-extern u8 D_0034a458;
+extern u8 dk_info_obj_height_table;
 
 u32 sum_table_shorts(u32 a0);  // 0x0014fbf8: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -8607,11 +8607,11 @@ extern "C" u32 YS__AREAINFO__IsGlow(...);
 
 // 0015df68: moved to src/anon/unit_0015d828.cpp
 
-// D_0034b244 declared as Obj0015de58* in declaration block above
+// dk_glow_panel_second declared as Obj0015de58* in declaration block above
 
 // 0015df98: moved to src/anon/unit_0015d828.cpp
 
-extern u8 D_0034b240;
+extern u8 dk_glow_panel_first;
 
 // 0015dfd8: moved to src/anon/unit_0015d828.cpp
 
@@ -9562,11 +9562,11 @@ extern "C" u32 idset256_find(...);
 void idset256_remove(u32 a0, u32 a1);  // 0x001954f8: definition moved into src/anon/unit_00194790.cpp
 
 extern "C" u32 idset_group_init(...);
-extern u8 D_0034f250;
+extern u8 ys_unit_group_table;
 extern u8 D_0034fa78;
 
 void duplicate_unplaced_00195750(void) {
-    idset_group_init((u32)&D_0034f250);
+    idset_group_init((u32)&ys_unit_group_table);
     idset_group_init((u32)&D_0034fa78);
 }
 
@@ -9635,13 +9635,13 @@ extern "C" u32 YS__UNIT_DATA_OBJ__appear(...);
 
 void func_00199938(u32 a0, u32 a1);  // 0x00199938: definition moved into src/anon/unit_00199688.cpp
 
-extern u8 D_00350440;
+extern u8 ys_unit_group_state;
 extern u8 D_01c62198;
 
 u32 unit_group_sum_remaining(void);  // 0x0019abe8: definition moved into src/anon/unit_00199688.cpp
 
 extern "C" u32 YS__OBJ__SearchBySerial(...);
-extern u8 D_0034f250;
+extern u8 ys_unit_group_table;
 
 u32 func_0019ac30(u32 a0, u32 a1);  // 0x0019ac30: definition moved into src/anon/unit_00199688.cpp
 

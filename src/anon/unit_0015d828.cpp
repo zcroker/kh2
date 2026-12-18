@@ -29,8 +29,8 @@ struct Panel {
 };
 
 extern "C" {
-void** D_0034b240 = 0;
-void** D_0034b244 = 0;
+void** dk_glow_panel_first = 0;
+void** dk_glow_panel_second = 0;
 }
 
 extern void** D_0034b278 asm("D_0034b278");
@@ -150,12 +150,12 @@ void func_0015d8b0(u8* p) {
 
 // 0x15de18 / 0x15de58: draw a panel when it is active.
 void func_0015de18(void) {
-    Panel* o = (Panel*)D_0034b240;
+    Panel* o = (Panel*)dk_glow_panel_first;
     if (o->active == 1) o->vt->draw(o);
 }
 
 void dk__Glow__draw(void) {
-    Panel* o = (Panel*)D_0034b244;
+    Panel* o = (Panel*)dk_glow_panel_second;
     if (o->active == 1) o->vt->draw(o);
 }
 
@@ -167,7 +167,7 @@ void dk__Glow__create(void) {
     void** new_var;
     void** new_var2;
     Panel_ctor((Panel*)o);
-    D_0034b240 = o;
+    dk_glow_panel_first = o;
     new_var = o;
     new_var2 = new_var;
     new_var3 = *((void***)new_var2);
@@ -179,9 +179,9 @@ void Panel_createSecondActive(void) {
     void** heap = D_0034b278;
     void** o = (void**)((void* (*)(void*, u32, void*))(*(void***)heap)[0])(heap, 4928, __builtin_return_address(0));
     Panel_ctor((Panel*)o);
-    D_0034b244 = o;
+    dk_glow_panel_second = o;
     ((void (*)(void*))(*(void***)o)[0])(o);
-    ((u8*)D_0034b244)[4] = 1;
+    ((u8*)dk_glow_panel_second)[4] = 1;
 }
 
 void dk__Glow__createArea(void) {
@@ -195,29 +195,29 @@ void dk__Glow__createArea(void) {
 
 // 0x15df98 / 0x15dfd8: delete a panel.
 void glow_destroy_panel(void) {
-    Panel* o = (Panel*)D_0034b244;
+    Panel* o = (Panel*)dk_glow_panel_second;
     if (o) o->vt->d0(o);
-    D_0034b244 = 0;
+    dk_glow_panel_second = 0;
 }
 
 void dk__Glow__destroy(void) {
-    Panel* o = (Panel*)D_0034b240;
+    Panel* o = (Panel*)dk_glow_panel_first;
     if (o) o->vt->d0(o);
-    D_0034b240 = 0;
+    dk_glow_panel_first = 0;
 }
 
 void dk__Glow__on(void) {
-    Panel* o = (Panel*)D_0034b240;
+    Panel* o = (Panel*)dk_glow_panel_first;
     if (o) o->active = 1;
 }
 
 void dk__Glow__off(void) {
-    Panel* o = (Panel*)D_0034b240;
+    Panel* o = (Panel*)dk_glow_panel_first;
     if (o) o->active = 0;
 }
 
 u8 func_0015e050(void) {
-    Panel* o = (Panel*)D_0034b240;
+    Panel* o = (Panel*)dk_glow_panel_first;
     if (o) return o->active;
     return 0;
 }

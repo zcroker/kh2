@@ -111,7 +111,7 @@ void worldpoint_set_flag(s32);
 
 void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b);  // 0x00195e28: definition moved into src/anon/unit_00195d00.cpp
 
-extern u8 D_00350e8c;
+extern u8 ys_light_lights_off;
 extern u32 ys_status_flags;
 s32 func_0019c590(void);
 s32 func_0019c768(u8*);
@@ -372,7 +372,7 @@ f32 func_0017ce10(f32);
 u8* YS__OBJENTRY__Appear(u32, u32, f32);
 s32 YS__UNIT_GROUP__get_level_cost(u8*);
 void YS__HISTORY__set(u8*, u16);
-extern u8 D_0034f250[];
+extern u8 ys_unit_group_table[];
 typedef void (*Fn56)(u8*, u32, u8*);
 u8* YS__UNIT_DATA_OBJ__appear(u8* p, u32 a, u32 b);  // 0x00199890: definition moved into src/anon/unit_00199688.cpp
 

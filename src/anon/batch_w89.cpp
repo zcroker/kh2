@@ -139,7 +139,7 @@ void YS__OBJ__exec_fade(u8* o, f32 v);  // 0x00194120: definition moved into src
 // ---- 0019aa60
 namespace n0019aa60 {
 extern "C" {
-extern u8 D_0034f250;
+extern u8 ys_unit_group_table;
 s32 byte48_ge100(u8*, u8*);
 u32 func_0016bff0(u8*);
 void idset_group_remove(u8*, u32);
@@ -279,8 +279,8 @@ struct VObj2 { void (**vt)(VObj2*); };
 struct Pt8 { s16 x, p, y, q; };
 extern "C" {
 extern u32 cm_top_seq;
-extern Pt8 D_00372a00;
-extern Pt8 D_00372a08;
+extern Pt8 camp_warning_window_pos0;
+extern Pt8 camp_warning_window_pos1;
 extern u32 camp_menu_lay_unit_image;
 extern u32 camp_menu_lay_unit_seq;
 extern u32 camp_menu_lay;

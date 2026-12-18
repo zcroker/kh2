@@ -24,7 +24,7 @@ extern T2_001b14d8 ys_light_list;
 struct Sub_001b14d8 { u8 pad[640]; s32 arr[16]; };
 extern Sub_001b14d8 ys_light_pool;
 extern s32 D_01d443c8;
-extern u8 D_00350e8c;
+extern u8 ys_light_lights_off;
 void YS__LIGHT__Exec();
 void func_001b18e8();
 u8* func_00102c18_14d8(u32, u32, void (*)()) asm("func_00102c18");
@@ -33,7 +33,7 @@ void YS__LIGHT__Init() {
     ys_light_list.b = 0;
     for (s32 i = 0; i < 16; i++) ys_light_pool.arr[i] = i;
     D_01d443c8 = 16;
-    D_00350e8c = 0;
+    ys_light_lights_off = 0;
     *(void (**)())(func_00102c18_14d8(1, 42000, YS__LIGHT__Exec) + 48) = func_001b18e8;
 }
 }
@@ -109,13 +109,13 @@ void YS__LIGHT__Exec(void)
     dk__Map__setColor(col.r, col.g, col.b);
     dk__MapColor__setDefaultFog(fog.c.r, fog.c.g, fog.c.b, fog.near, fog.far, fog.min, fog.max);
     if (!(col.r | col.g | col.b)) {
-        if (!D_00350e8c) {
+        if (!ys_light_lights_off) {
             dk__Map__noDrawAll();
-            D_00350e8c = 1;
+            ys_light_lights_off = 1;
         }
-    } else if (D_00350e8c) {
+    } else if (ys_light_lights_off) {
         dk__Map__drawAll();
-        D_00350e8c = 0;
+        ys_light_lights_off = 0;
     }
 }
 }

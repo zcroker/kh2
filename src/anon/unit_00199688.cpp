@@ -32,7 +32,7 @@
 #include "../yasui/libys/player_obj.h"
 
 // Globals reached by address (symbols for the shiftable build).
-extern u32 SR_00350440 asm("D_00350440");
+extern u32 SR_00350440 asm("ys_unit_group_state");
 
 // 00199688 (from src/anon/batch_w51.cpp)
 namespace n00199688 {
@@ -126,7 +126,7 @@ f32 func_0017ce10(f32) asm("func_0017ce10");
 u8* YS__OBJENTRY__Appear(u32, u32, f32) asm("YS__OBJENTRY__Appear");
 s32 YS__UNIT_GROUP__get_level_cost(u8*) asm("YS__UNIT_GROUP__get_level_cost");
 void YS__HISTORY__set(u8*, u16) asm("YS__HISTORY__set");
-extern u8 D_0034f250[] asm("D_0034f250");
+extern u8 ys_unit_group_table[] asm("ys_unit_group_table");
 typedef void (*Fn56)(u8*, u32, u8*);
 struct VObj56 { Fn56* vt; };  // vtable slot 14 (+0x38)
 u8* YS__UNIT_DATA_OBJ__appear(UgDefEntry* p, u32 a, u32 b) asm("YS__UNIT_DATA_OBJ__appear");
@@ -136,7 +136,7 @@ u8* YS__UNIT_DATA_OBJ__appear(UgDefEntry* p, u32 a, u32 b)
     u8* o = YS__OBJENTRY__Appear(p->obj, b, r);
     if (o) {
         ((VObj56*)o)->vt[14](o, a, (u8*)p);
-        if (YS__UNIT_GROUP__get_level_cost((u8*)p)) YS__HISTORY__set(D_0034f250, p->id);
+        if (YS__UNIT_GROUP__get_level_cost((u8*)p)) YS__HISTORY__set(ys_unit_group_table, p->id);
     }
     return o;
 }
@@ -720,7 +720,7 @@ struct W1965cHdr { u8 pad[24]; u8 type; u8 mode; u16 id; };
 struct W1965cEnt { s32 a; f32 x, y, z; u8 pad[12]; u8 type; u8 mode; u16 id; u8 pad2[10]; u16 delay; u8 pad3[2]; u16 r; u8 lvl; u8 pad4[15]; };
 struct W1965cTbl { u8 pad[4]; u16 count; u8 pad2[38]; W1965cEnt ent[1]; };
 struct W1965cObj { u8 pad[8]; W1965cTbl* tbl; u8 pad2[8]; f32 timer; u8 pad3[8]; u8 level; };
-extern u8 D_0034f250[] asm("D_0034f250");
+extern u8 ys_unit_group_table[] asm("ys_unit_group_table");
 s32 YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
 s32 idset_group_contains(u8*, u16) asm("idset_group_contains");
 s32 YS__UNIT_DATA_OBJ__appear(W1965cEnt*, W1965cObj*, W1965cV*) asm("YS__UNIT_DATA_OBJ__appear");
@@ -745,7 +745,7 @@ void YS__UNIT_GROUP__spawn_units(W1965cObj* o)
                 if (type == 2) {
                     s32 r;
                     if (YS__OBJ__SearchBySerial(id)) continue;
-                    if (idset_group_contains(D_0034f250, id)) continue;
+                    if (idset_group_contains(ys_unit_group_table, id)) continue;
                     if (o->level < o->tbl->ent[i].lvl) continue;
                     W1965cV v;
                     switch (o->tbl->ent[i].mode) {
@@ -806,7 +806,7 @@ void YS__UNIT_GROUP__dead_enemy(BF* a0, UgBtlObj* a1) {
 
 // 0019aa60 (from src/anon/batch_w89.cpp)
 namespace n0019aa60 {
-extern u8 D_0034f250 asm("D_0034f250");
+extern u8 ys_unit_group_table asm("ys_unit_group_table");
 s32 byte48_ge100(u8*, u8*) asm("byte48_ge100");
 u32 func_0016bff0(u8*) asm("func_0016bff0");
 void idset_group_remove(u8*, u32) asm("idset_group_remove");
@@ -815,9 +815,9 @@ void unit_group_dec_count(u8*) asm("unit_group_dec_count");
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) asm("YS__UNIT_GROUP__leave_enemy");
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
     if (e->flags_7f8 & 4) {
-        if (byte48_ge100((u8*)o, (u8*)e)) idset_group_remove(&D_0034f250, func_0016bff0((u8*)e));
+        if (byte48_ge100((u8*)o, (u8*)e)) idset_group_remove(&ys_unit_group_table, func_0016bff0((u8*)e));
     } else {
-        idset_group_remove(&D_0034f250, func_0016bff0((u8*)e));
+        idset_group_remove(&ys_unit_group_table, func_0016bff0((u8*)e));
         s32 r = func_0016bf20((u8*)e);
         if (r >= 0 && (r < 2 || r == 3) && (e->flags_588 & 0x800)) unit_group_dec_count((u8*)o);
     }
@@ -828,10 +828,10 @@ void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
 // 0019ab30 (from src/anon/batch_w24.cpp)
 namespace n0019ab30 {
 s32 idset_group_contains(void*) asm("idset_group_contains");
-extern u8 D_0034f250 asm("D_0034f250");
+extern u8 ys_unit_group_table asm("ys_unit_group_table");
 s32 func_0019ab30(s32* p) asm("func_0019ab30");
 s32 func_0019ab30(s32* p) {
-    if (!idset_group_contains(&D_0034f250)) {
+    if (!idset_group_contains(&ys_unit_group_table)) {
         s32 v = p[7] + 1;
         p[7] = v;
         p[6] = v;
@@ -870,13 +870,13 @@ void unit_group_dec_count(u32 unitGroup) {
 
 // 0019abe8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0019abe8 {
-extern u8 D_00350440 asm("D_00350440");
+extern u8 ys_unit_group_state asm("ys_unit_group_state");
 extern u8 D_01c62198 asm("D_01c62198");
 // Adds up the remaining counts (offset 24) of all loaded unit groups. Probably the
 // number of enemies still left to appear in the area.
 u32 unit_group_sum_remaining(void) asm("unit_group_sum_remaining");
 u32 unit_group_sum_remaining(void) {
-    u32 t7 = *(u32*)((u32)&D_00350440 + (s32)(0));
+    u32 t7 = *(u32*)((u32)&ys_unit_group_state + (s32)(0));
     u32 result = 0u;
     if ((s32)t7 > 0) {
         u32 t6 = t7;
@@ -897,12 +897,12 @@ u32 unit_group_sum_remaining(void) {
 namespace n0019ac30 {
 u32 idset_group_contains(...) asm("idset_group_contains");
 u32 YS__OBJ__SearchBySerial(...) asm("YS__OBJ__SearchBySerial");
-extern u8 D_0034f250 asm("D_0034f250");
+extern u8 ys_unit_group_table asm("ys_unit_group_table");
 u32 func_0019ac30(u32 a0, u32 a1) asm("func_0019ac30");
 u32 func_0019ac30(u32 a0, u32 a1) {
     u32 s0 = a1;
     u32 result = 0u;
-    if (idset_group_contains((u32)&D_0034f250) != 0u) {
+    if (idset_group_contains((u32)&ys_unit_group_table) != 0u) {
         u32 v0 = YS__OBJ__SearchBySerial(s0);
         result = (u32)(v0 < 1u);
     }
@@ -988,7 +988,7 @@ void YS__UNIT_GROUP__levelup(UnitGroup* p) {
 
 // 0019aec0 (from src/anon/batch_w77.cpp)
 namespace n0019aec0 {
-extern u8 D_0034f250 asm("D_0034f250");
+extern u8 ys_unit_group_table asm("ys_unit_group_table");
 s32 func_0019ac30(void*, u16) asm("func_0019ac30");
 void idset_group_remove(void*, u16) asm("idset_group_remove");
 struct Rec { u8 pad[30]; u16 id; u8 pad2[16]; u8 lv; u8 pad3[15]; };
@@ -1002,7 +1002,7 @@ void YS__UNIT_GROUP__check_levelup(Own* p, s32 lv)
         if (*((u8*)p->tbl + i * 64 + 72) != 2) continue;
         if (p->recs[i].lv < lv) continue;
         if (func_0019ac30(p, p->recs[i].id))
-            idset_group_remove(&D_0034f250, p->recs[i].id);
+            idset_group_remove(&ys_unit_group_table, p->recs[i].id);
     }
     p->lv = lv;
 }
@@ -1106,11 +1106,11 @@ void YS__UNIT_GROUP__exec_battle(UnitGroup* p) {
 // 0019b260 (from src/anon/batch_w35.cpp)
 namespace n0019b260 {
 struct E56 { u32 a, b; u16* p; u8 pad[44]; };
-extern s32 D_00350440 asm("D_00350440");
+extern s32 ys_unit_group_state asm("ys_unit_group_state");
 extern E56 D_01c62198[] asm("D_01c62198");
 u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32) asm("_Z22YS__UNIT_GROUP__Searchjjjj");
 u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32) {
-    for (s32 i = 0; i < D_00350440; i++) {
+    for (s32 i = 0; i < ys_unit_group_state; i++) {
         E56* e = &D_01c62198[i];
         if (e->p[1] == id) return (u32)e;
     }
@@ -1217,18 +1217,18 @@ L:
 namespace n0019b478 {
 struct S16 { u32 a, b, c, d; void reset() { c = d; } };
 struct E56 { u8 pad[16]; S16 s; u8 pad2[24]; };
-extern s32 D_00350440 asm("D_00350440");
+extern s32 ys_unit_group_state asm("ys_unit_group_state");
 extern E56 D_01c62198[] asm("D_01c62198");
-extern u8 D_0034f250 asm("D_0034f250");
+extern u8 ys_unit_group_table asm("ys_unit_group_table");
 void idset_group_clear_current(void*) asm("idset_group_clear_current");
 void func_0019b478(void) asm("func_0019b478");
 void func_0019b478(void) {
-    for (s32 i = 0; i < D_00350440; i++) {
+    for (s32 i = 0; i < ys_unit_group_state; i++) {
         E56* e = &D_01c62198[i];
         S16* p = &e->s;
         p->c = p->d;
     }
-    idset_group_clear_current(&D_0034f250);
+    idset_group_clear_current(&ys_unit_group_table);
 }
 } // n0019b478
 
@@ -1347,7 +1347,7 @@ s32 idset_group_contains(void*, u16) asm("idset_group_contains");
 f32 fabsf(f32) asm("fabsf");
 void W1647_appear(W1647Unit*, W1647Group*) asm("_ZNK2YS13UNIT_DATA_OBJ6appearEPNS_10UNIT_GROUPE");
 extern void* ys_player asm("ys_player");
-extern u8 D_0034f250[] asm("D_0034f250");
+extern u8 ys_unit_group_table[] asm("ys_unit_group_table");
 // Pooh jump minigame: jump step of a unit group member: finds the object it jumps to,
 // checks distance and direction and makes the next group members appear.
 void Ti__ACTION_PO_JUMP__exec_jump(W1647Group* g) asm("Ti__ACTION_PO_JUMP__exec_jump");
@@ -1371,7 +1371,7 @@ void Ti__ACTION_PO_JUMP__exec_jump(W1647Group* g)
                 YS__OBJ__get_dir(&t, player);
                 if (d.dot(t) < -0.7f) o->vt->kill(o);
             }
-        } else if (idset_group_contains(D_0034f250, u->id) == 0) {
+        } else if (idset_group_contains(ys_unit_group_table, u->id) == 0) {
             f32 px = u->pos.x, py = u->pos.y, pz = u->pos.z;
             d.x = px; d.y = py; d.z = pz; d.w = 0.0f;
             d -= *YS__OBJ__get_pos(player);

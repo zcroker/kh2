@@ -501,7 +501,7 @@ extern s32 ys_areadata_light asm("ys_areadata_light");
 extern const char str_areadata_chunk_map[] asm("str_areadata_chunk_map");
 extern const char str_areadata_chunk_btl[] asm("str_areadata_chunk_btl");
 extern const char str_areadata_chunk_evt[] asm("str_areadata_chunk_evt");
-extern u8 D_0034f250[] asm("D_0034f250");
+extern u8 ys_unit_group_table[] asm("ys_unit_group_table");
 extern u8 D_0034fa78[] asm("D_0034fa78");
 void YS__UNIT__ClearPlayer(void) asm("YS__UNIT__ClearPlayer");
 BarEntry* bar_find_named(u32, s32, u32, s32) asm("bar_find_named");  // find_entry16_by_half_word
@@ -544,7 +544,7 @@ void YS__AREADATA__InitSet(u16* set_ids)
         D_0034ecd8 = 0;
         D_0034ecdc = 0;
     }
-    YS__HISTORY__next(D_0034f250, D_0034ecd8);
+    YS__HISTORY__next(ys_unit_group_table, D_0034ecd8);
     YS__HISTORY__next(D_0034fa78, D_0034ecdc);
     func_001c0a00(ys_areadata_light);
     D_0034ecc0 = (D_0034ecc0 | ys_areadata_flags_on) & ~ys_areadata_flags_off;

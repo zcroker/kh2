@@ -2130,7 +2130,7 @@ void dk__GlowPanel__ctor(u32 self) {
 
 // 0031ddf0 (gap)
 namespace n0031ddf0 {
-extern u32 D_0034b250 asm("D_0034b250");
+extern u32 dk_glow_panel_vtable asm("dk_glow_panel_vtable");
 extern u32 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 extern u32 D_0034b268 asm("D_0034b268");
 typedef void (*DtorFn)(u8*);
@@ -2138,7 +2138,7 @@ typedef void (*DtorFn)(u8*);
 // Destructor (0x31dee8 is the deleting one).
 void func_0031ddf0(u8* self) asm("func_0031ddf0");
 void func_0031ddf0(u8* self) {
-    *(u32*)self = (u32)&D_0034b250;
+    *(u32*)self = (u32)&dk_glow_panel_vtable;
     u8* end = self + 4144;
     *(u32*)end = (u32)&dk_rect_param_base_vtable;
     if (self + 2608) {
@@ -2165,7 +2165,7 @@ void func_0031ddf0(u8* self) {
 namespace n0031dee8 {
 // 0x001bf270: definition moved into src/anon/unit_001bc568.cpp
 
-extern u32 D_0034b250 asm("D_0034b250");
+extern u32 dk_glow_panel_vtable asm("dk_glow_panel_vtable");
 extern u32 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 extern u32 D_0034b268 asm("D_0034b268");
 extern u32 D_0034b278 asm("D_0034b278");
@@ -2175,7 +2175,7 @@ typedef void (*DtorFn)(u8*);
 /*TARGET 0031dee8*/
 void Panel_dtor_delete(u8* self) asm("Panel_dtor_delete");
 void Panel_dtor_delete(u8* self) {
-    *(u32*)self = (u32)&D_0034b250;
+    *(u32*)self = (u32)&dk_glow_panel_vtable;
     u8* end = self + 4144;
     *(u32*)end = (u32)&dk_rect_param_base_vtable;
     if (self + 2608) {

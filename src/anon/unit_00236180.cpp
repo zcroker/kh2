@@ -104,29 +104,29 @@ namespace n00236200 {
 // 0x0013eeb8: definition moved into src/anon/unit_0013dfb8.cpp
 
 /* 00236200 */
-extern u64 D_0035e3c0[6] asm("D_0035e3c0");
-extern u64 D_0035e3f0[10] asm("D_0035e3f0");
+extern u64 yi_image_upload_header0[6] asm("yi_image_upload_header0");
+extern u64 yi_image_upload_header1[10] asm("yi_image_upload_header1");
 void func_003058a0(s32) asm("func_003058a0");
 void u_call0_00236200() asm("_Z16u_call0_00236200v");
-// Fills in the two fixed GIF/VIF packet headers used for texture uploads (D_0035e3c0 and
-// D_0035e3f0), then calls func_003058a0(0).
+// Fills in the two fixed GIF/VIF packet headers used for texture uploads (yi_image_upload_header0 and
+// yi_image_upload_header1), then calls func_003058a0(0).
 /*TARGET 00236200*/
 void u_call0_00236200() asm("_Z16u_call0_00236200v");
 void u_call0_00236200() {
-    D_0035e3c0[0] = 0x70000002;
-    D_0035e3c0[2] = (1ULL << 60) | 0x8001;
-    D_0035e3c0[3] = 0xe;
-    D_0035e3c0[4] = 0x30000;
-    D_0035e3c0[5] = 0x47;
-    D_0035e3f0[0] = 0x70000004;
-    D_0035e3f0[2] = (3ULL << 60) | 0x8001;
-    D_0035e3f0[3] = 0xeee;
-    D_0035e3f0[4] = 5;
-    D_0035e3f0[5] = 8;
-    D_0035e3f0[6] = 0x60;
-    D_0035e3f0[7] = 0x14;
-    D_0035e3f0[8] = 0x44;
-    D_0035e3f0[9] = 0x42;
+    yi_image_upload_header0[0] = 0x70000002;
+    yi_image_upload_header0[2] = (1ULL << 60) | 0x8001;
+    yi_image_upload_header0[3] = 0xe;
+    yi_image_upload_header0[4] = 0x30000;
+    yi_image_upload_header0[5] = 0x47;
+    yi_image_upload_header1[0] = 0x70000004;
+    yi_image_upload_header1[2] = (3ULL << 60) | 0x8001;
+    yi_image_upload_header1[3] = 0xeee;
+    yi_image_upload_header1[4] = 5;
+    yi_image_upload_header1[5] = 8;
+    yi_image_upload_header1[6] = 0x60;
+    yi_image_upload_header1[7] = 0x14;
+    yi_image_upload_header1[8] = 0x44;
+    yi_image_upload_header1[9] = 0x42;
     func_003058a0(0);
 }
 }  // namespace n00236200
@@ -390,7 +390,7 @@ void to_236830(BD_VALUE* bd) { func_00236830(bd); }
 namespace n002367a0 {
 u32 sceDmaGetChan(u32) asm("sceDmaGetChan");
 void sceDmaSend(u32, void*) asm("sceDmaSend");
-extern char D_0035e3f0[] asm("D_0035e3f0");
+extern char yi_image_upload_header1[] asm("yi_image_upload_header1");
 /*TARGET 002367a0*/
 // 0x00234590: definition moved into src/anon/unit_002335e8.cpp
 
@@ -398,7 +398,7 @@ void YI__IMAGE__ResetGS(void) asm("YI__IMAGE__ResetGS");
 // 0x00234590: definition moved into src/anon/unit_002335e8.cpp
 
 void YI__IMAGE__ResetGS(void) {
-    sceDmaSend(sceDmaGetChan(2), D_0035e3f0);
+    sceDmaSend(sceDmaGetChan(2), yi_image_upload_header1);
 }
 }  // namespace n002367a0
 

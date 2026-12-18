@@ -59,7 +59,7 @@ PadFilter pad_ports_logical[2];
 s32 D_0034d780 = 0;
 
 // ---- file statics (.bss 0x4f4250) ----
-static u8 s_cdCbBuf[0x1000] asm("D_004f4250") __attribute__((used));
+static u8 s_cdCbBuf[0x1000] asm("ys_cd_callback_buffer") __attribute__((used));
 static s32 s_tableIdx asm("D_004f5250") __attribute__((used));
 static u32 s_tableStack[4] asm("D_004f5258") __attribute__((used));
 static f32 s_deadZone asm("D_004f5268") __attribute__((used, aligned(4)));
@@ -147,7 +147,7 @@ void sceSifInitRpc(s32) asm("sceSifInitRpc");
 void sceFsReset() asm("sceFsReset");
 s32 sceSifSyncIop() asm("sceSifSyncIop");
 s32 sceSifRebootIop(const char*) asm("sceSifRebootIop");
-extern u8 D_004f4250[] asm("D_004f4250");
+extern u8 ys_cd_callback_buffer[] asm("ys_cd_callback_buffer");
 
 // IRX module load list. The two pad2/ds2o.irx loads are a 2-iteration loop:
 // gcc fully unrolls it and hoists only %hi of the string into s0.
@@ -160,7 +160,7 @@ void iop_reboot_and_load_modules(void) {
     while (sceSifSyncIop() == 0) {}
     sceSifInitRpc(0);
     sceCdInit(0);
-    sceCdInitEeCB(10, D_004f4250, 0x1000);
+    sceCdInitEeCB(10, ys_cd_callback_buffer, 0x1000);
     cdvd_scmd34_call(2);
     iop_load_module("sio2man.irx");
     iop_load_module("sio2d.irx");
@@ -329,7 +329,7 @@ u32 YS__HARDPAD__get_stick_value(u8* self, u8* in) {
 }  // namespace p10
 
 // Button-mapping tables (.rodata 0x36b628): {required buttons, result bits} pairs, zero-terminated.
-extern "C" const u64 D_0036b628[] = {
+extern "C" const u64 ys_pad_button_map_tables[] = {
     0xf09ull, 0x1ull,
     0x8ull, 0x2ull,
     0x1000000ull, 0x4ull,
@@ -495,7 +495,7 @@ extern "C" const u64 D_0036bef8[] = {
 };
 
 // Mapping-table set per index (.data 0x34d788), current extra table, dbc socket params and send tag.
-const u64* D_0034d788[9] = {
+const u64* ys_pad_button_map_sets[9] = {
     0, D_0036b6f8, D_0036b918, D_0036ba88, D_0036bac8, D_0036bb68, D_0036bda8, D_0036be08, D_0036bef8,
 };
 const u64* D_0034d7ac = 0;
@@ -694,10 +694,10 @@ struct Vec4 {
     }
 } __attribute__((aligned(16)));
 u32 pad_map_buttons(u8*, void*) asm("pad_map_buttons");
-extern u8 D_0036b628[] asm("D_0036b628");
+extern u8 ys_pad_button_map_tables[] asm("ys_pad_button_map_tables");
 extern void* D_0034d7ac asm("D_0034d7ac");
 u32 pad_remap_port(u8* p) {
-    u32 r = pad_map_buttons(p, D_0036b628);
+    u32 r = pad_map_buttons(p, ys_pad_button_map_tables);
     if (D_0034d7ac) r |= pad_map_buttons(p, D_0034d7ac);
     *(Vec4*)(p + 32) = *(Vec4*)(*(u8**)(p + 68) + 32);
     *(Vec4*)(p + 48) = *(Vec4*)(*(u8**)(p + 68) + 48);
@@ -803,13 +803,13 @@ u32 func_00167f18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00167f38 (src/anon/batch_w63.cpp)
 namespace p28 {
 void YS__PAD__clear(void*, s32) asm("YS__PAD__clear");
-extern u32 D_0034d788[] asm("D_0034d788");
+extern u32 ys_pad_button_map_sets[] asm("ys_pad_button_map_sets");
 extern u32 D_0034d7ac asm("D_0034d7ac");
 extern u8 pad_ports_logical[] asm("pad_ports_logical");
 extern s32 D_004f5250 asm("D_004f5250");
 // Switches the pad button map to layout `idx` and clears both logical pads.
 void pad_set_button_map(s32 idx) {
-    D_0034d7ac = D_0034d788[idx];
+    D_0034d7ac = ys_pad_button_map_sets[idx];
     u8* p = pad_ports_logical;
     u8* end = p + 192;
     do {

@@ -1486,7 +1486,7 @@ void menu__LayoutWidget__dtor_delete(void** p) {
 // 00325b38 (gap; copy of 0x00325aa0, was src/anon/batch_w35.cpp)
 namespace n00325b38 {
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
-extern u8 D_003638a8[] asm("D_003638a8");
+extern u8 tz_cm_tutorial_vtable[] asm("tz_cm_tutorial_vtable");
 void func_00239870(void*) asm("func_00239870");
 // set_vtbl_36eae8_then_call
 void func_002361d0(void*) asm("func_002361d0");
@@ -1495,7 +1495,7 @@ void func_002361d0(void*) asm("func_002361d0");
 void func_00325b38(u8* p) asm("func_00325b38");
 // set_vtbl_36eac8_then_call
 void func_00325b38(u8* p) {
-    *(void**)p = D_003638a8;
+    *(void**)p = tz_cm_tutorial_vtable;
     func_00239870(p + 468);
     func_002361d0(p + 48);
     *(void**)p = menu_widget_vtable;
@@ -1506,14 +1506,14 @@ void func_00325b38(u8* p) {
 namespace n00325b80 {
 void func_00106420(void*) asm("func_00106420");
 // big_obj_dtor
-extern u8 D_003638a8[] asm("D_003638a8");
+extern u8 tz_cm_tutorial_vtable[] asm("tz_cm_tutorial_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 void func_00239870(void*) asm("func_00239870");
 void func_002361d0(void*) asm("func_002361d0");
 /*TARGET 00325b80*/
 void Tz__CmTutorial__Exit(void** p) asm("Tz__CmTutorial__Exit");
 void Tz__CmTutorial__Exit(void** p) {
-    p[0] = D_003638a8;
+    p[0] = tz_cm_tutorial_vtable;
     func_00239870((u8*)p + 0x1d4);
     func_002361d0((u8*)p + 48);
     p[0] = menu_widget_vtable;

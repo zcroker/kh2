@@ -61,15 +61,15 @@ struct Src1cd { B1cd b; B1cd c; };
 extern Big1cd save_data;
 extern Big1cd D_01d499b0;
 extern A1cd area_current;
-extern Src1cd D_0034f250;
+extern Src1cd ys_unit_group_table;
 extern Dst1cd D_01d5a970;
 s32 continue_can_save(void);
 void continue_save_if_allowed(void) {
     if (continue_can_save()) {
         D_01d499b0 = save_data;
         D_01d5a970.a = area_current;
-        D_01d5a970.b = D_0034f250.b;
-        D_01d5a970.c = D_0034f250.c;
+        D_01d5a970.b = ys_unit_group_table.b;
+        D_01d5a970.c = ys_unit_group_table.c;
     }
 }
 
@@ -98,7 +98,7 @@ void continue_save(void) {
 struct SaveMid { u32 d[2088 / 4]; };
 extern Big1cd D_01d499b0b asm("D_01d499b0");
 extern SaveMid D_01d5a97c;
-extern SaveMid D_0034f250m asm("D_0034f250");
+extern SaveMid D_0034f250m asm("ys_unit_group_table");
 extern SaveMid D_01d5b1a4;
 extern SaveMid D_0034fa78;
 void YS__RECOV__Exec(u32);

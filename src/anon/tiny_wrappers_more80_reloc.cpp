@@ -102,7 +102,7 @@ extern u8 str_minigame_bar_fmt;
 extern u8 D_0039ea50;
 extern u8 D_003a8ed0;
 extern u8 kn_friend_warp_points;
-extern u8 D_00457580;
+extern u8 dk_dbuf_buffer;
 extern u8 ys_player_res;
 extern u8 D_01c60d10;
 extern u8 D_01d48dc0;

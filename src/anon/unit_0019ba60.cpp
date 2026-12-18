@@ -634,7 +634,7 @@ LAB_RET:
 
 // ---- 0019c650 from src/anon/batch_wcx.cpp
 namespace n0019c650 {
-extern u8 D_00350e8c asm("D_00350e8c");
+extern u8 ys_light_lights_off asm("ys_light_lights_off");
 extern u32 ys_status_flags asm("ys_status_flags");
 s32 func_0019c590(void) asm("func_0019c590");
 s32 func_0019c768(u8*) asm("func_0019c768");
@@ -647,7 +647,7 @@ s32 func_0019c650(u8* p)
     u32 b = f & 0x80;
     u32 a = f & 0x200;
     r = 0;
-    if (b || a || D_00350e8c || func_0019c590() || (ys_status_flags & 0x1000) || func_0019c768(p) || func_002be5f8()) r = 1;
+    if (b || a || ys_light_lights_off || func_0019c590() || (ys_status_flags & 0x1000) || func_0019c768(p) || func_002be5f8()) r = 1;
     return r;
 }
 }  // namespace n0019c650
@@ -2066,7 +2066,7 @@ u32 func_0019e698(u32 owner, u32 a1) {
 
 // .rodata id tables at 0x36d3f0 / 0x36d400 (passed by 0x19e6e8 / 0x19e758 to 0x19e848)
 extern "C" const u16 D_0036d3f0[5] = { 0x184, 0x183, 0x238, 0x182, 0x181 };
-extern "C" const u16 D_0036d400[4] = { 0x19, 0x9f, 0xa0, 0x17f };
+extern "C" const u16 ys_rc_auto_summon_commands[4] = { 0x19, 0x9f, 0xa0, 0x17f };
 
 // ---- 0019e6e8 from src/anon/batch_w37.cpp
 namespace n0019e6e8 {
@@ -2108,10 +2108,10 @@ u32* func_00177860_19e758(u8*) asm("func_00177860");
 u8* func_0017df58_19e758(s32) asm("func_0017df58");
 s32 func_0019ba60_19e758(u8*) asm("YS__OBJ__is_exist");
 u8 func_0019e848_19e758(u8*, u8*, u8*, s32) asm("YS__RC_SEARCHER__check_auto");
-extern u8 D_0036d400[] asm("D_0036d400");
+extern u8 ys_rc_auto_summon_commands[] asm("ys_rc_auto_summon_commands");
 // Reaction command search for auto-summon: if target `t` has the auto-summon flag and
 // its command stack top is 6, and one of the two party members has flag 0x4, tests
-// reaction command D_0036d400 (type 4). Returns 0 otherwise.
+// reaction command ys_rc_auto_summon_commands (type 4). Returns 0 otherwise.
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t) asm("YS__RC_SEARCHER__check_auto_summon");
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t)
 {
@@ -2127,7 +2127,7 @@ s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t)
             }
         }
         if (!found) return 0;
-        return func_0019e848_19e758(o, t, D_0036d400, 4);
+        return func_0019e848_19e758(o, t, ys_rc_auto_summon_commands, 4);
     }
     return 0;
 }

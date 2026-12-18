@@ -52,7 +52,7 @@ void M_rotateZ(QM*, f32) asm("_ZN2kn7FMatrix7rotateZEf");
 f32 FixRadian(f32) asm("_ZN2YS4MATH9FixRadianEf");
 extern "C" {
 QV YS__MOTION__get_trans(u8*);
-extern QV D_003a99e0;
+extern QV kn_stitch_marker_pos1;
 }
 // The matrix is a plain f32[4][4]: the column stores then may alias the temp vector reads, so they stay grouped.
 /*TARGET 00117588*/
@@ -75,7 +75,7 @@ void Stitch_update_obj_pos(Stitch* self) {
         self->m1.m[3][3] = w;
     }
     M_identity(&self->m2);
-    self->m2.row(3) = D_003a99e0 * k;
+    self->m2.row(3) = kn_stitch_marker_pos1 * k;
     self->m2.m[3][3] = 1.0f;
     {
         QV t(0.0f, -70.0f, 0.0f, 0.0f);

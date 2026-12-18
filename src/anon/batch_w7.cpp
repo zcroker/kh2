@@ -63,7 +63,7 @@ extern Blob10 D_01d5a970;
 extern u32 pax_heap;
 struct ZeroPair { u32 a, b; };
 extern ZeroPair ryj_pax_list;
-extern char D_0035e3f0[];
+extern char yi_image_upload_header1[];
 extern u8* m_card_info;
 extern u32 D_003718d0[11];
 extern u32 D_0035f074;

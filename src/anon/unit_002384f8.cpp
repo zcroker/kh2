@@ -99,8 +99,8 @@ u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 s32 sceDmaGetChan(s32) asm("sceDmaGetChan");
 void sceDmaSend(s32, void*) asm("sceDmaSend");
-extern u64 D_0035e3c0[6] asm("D_0035e3c0");
-extern u64 D_0035e3f0[10] asm("D_0035e3f0");
+extern u64 yi_image_upload_header0[6] asm("yi_image_upload_header0");
+extern u64 yi_image_upload_header1[10] asm("yi_image_upload_header1");
 // Builds and sends the GS packet for a 2D sprite: UVs, scale, rotation, clamp
 // and colour (with alpha), from the sprite object.
 void func_00237d38(W1699Obj* obj) asm("func_00237d38");
@@ -123,7 +123,7 @@ void func_00237d38(W1699Obj* obj)
         u8* p = (u8*)obj->tex + 256;
         sceDmaSend(sceDmaGetChan(2), p);
     }
-    if (obj->B1()) sceDmaSend(sceDmaGetChan(2), D_0035e3c0);
+    if (obj->B1()) sceDmaSend(sceDmaGetChan(2), yi_image_upload_header0);
     cx = (obj->a1 << 4) + 0x7000;
     cy = (obj->a2 << 4) + 0x7300;
     ox = obj->a3 << 4;
@@ -244,7 +244,7 @@ void func_00237d38(W1699Obj* obj)
     tag->regs = W1699Regs(0xE, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4, 3, 0xE, 4);
     bump_field8_alloc(&pk, obj->count * 13 + 1);
     gif_packet_close(&pk);
-    if (obj->B2()) sceDmaSend(sceDmaGetChan(2), D_0035e3f0);
+    if (obj->B2()) sceDmaSend(sceDmaGetChan(2), yi_image_upload_header1);
     cache_buff_handle_release(&pk);
 }
 }  // namespace n00237d38

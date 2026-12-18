@@ -2578,7 +2578,7 @@ extern s32 ys_areadata_light;
 extern const char str_areadata_chunk_map[];
 extern const char str_areadata_chunk_btl[];
 extern const char str_areadata_chunk_evt[];
-extern u8 D_0034f250[];
+extern u8 ys_unit_group_table[];
 extern u8 D_0034fa78[];
 void YS__UNIT__ClearPlayer(void);
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
@@ -2930,7 +2930,7 @@ extern T2_001b14d8 ys_light_list;
 struct Sub_001b14d8 { u8 pad[640]; s32 arr[16]; };
 extern Sub_001b14d8 ys_light_pool;
 extern s32 D_01d443c8;
-extern u8 D_00350e8c;
+extern u8 ys_light_lights_off;
 void YS__LIGHT__Exec();
 void func_001b18e8();
 u8* func_00102c18_14d8(u32, u32, void (*)()) asm("func_00102c18");
@@ -3673,7 +3673,7 @@ V1d3148* func_001dc5f8_x9293(u8*) asm("func_001dc5f8");
 // --------------------
 struct S227e30 { u8* base; s32 pad; s32 ofs; };
 struct C227e30 { u16 size; s16 type; };
-extern S227e30 D_0035db50[];
+extern S227e30 sa_event_command_stream[];
 extern s32 D_0035dd04;
 extern s32 sa_event_heap_size;
 extern u8 D_0035de24;
@@ -4373,7 +4373,7 @@ void ryj__LASER__exec_state(u8* p);  // 0x001e1728: definition moved into src/an
 
 // --------------------
 struct E1815d0 { s32 a; s32 b; };
-extern E1815d0 D_0036c668[];
+extern E1815d0 progress_pooh_flag_pairs[];
 void func_001a3458(s32, s32);
 s32 func_001a3570(s32);
 void YS__PROGRESS__CheckAndSet(s32, s32);
@@ -4526,7 +4526,7 @@ void bzero__1a6a20(void*, u32) asm("bzero");
 
 // --------------------
 extern u8* D_01d49960__1c89a8[2] asm("ys_summon_objs");
-extern char D_0036e080[];
+extern char str_leave[];
 s32 func_0019ba60__1c89a8(u8*) asm("YS__OBJ__is_exist");
 void func_001880b0__1c89a8(u8*, char*) asm("func_001880b0");
 void func_00102448__1c89a8(u32, u32) asm("func_00102448");
@@ -6663,7 +6663,7 @@ u8* func_00177860_19e758(u8*) asm("func_00177860");
 u8* func_0017df58_19e758(s32) asm("func_0017df58");
 s32 func_0019ba60_19e758(u8*) asm("YS__OBJ__is_exist");
 u8 func_0019e848_19e758(u8*, u8*, u8*, s32) asm("YS__RC_SEARCHER__check_auto");
-extern u8 D_0036d400[];
+extern u8 ys_rc_auto_summon_commands[];
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t);  // 0x0019e758: definition moved into src/anon/unit_0019ba60.cpp
 
 // --------------------

@@ -13,7 +13,7 @@
 
 // Display set-up file (0x14d680-0x14e2c0): GS reset and init packet, the draw-environment and
 // sprite-strip packet objects (464-byte base + zbuf/colour fields), the frame-capture
-// load/store helpers on the buffer D_00457580, and the static init of the global dk_dbuf_instance
+// load/store helpers on the buffer dk_dbuf_buffer, and the static init of the global dk_dbuf_instance
 // (members at +0x2e0 and +0x2f0, flag byte at +0x4d0).
 // Each function keeps the declarations of the old file it was matched in.
 
@@ -529,7 +529,7 @@ u32 dbuf_get_instance(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // --- 0014e098, 0014e0d8
 namespace n0014e098 {
-extern u8 D_00457580 asm("D_00457580");
+extern u8 dk_dbuf_buffer asm("dk_dbuf_buffer");
 extern u8 dk_dbuf_instance asm("dk_dbuf_instance");
 u32 dbuf_load_frame_fields(u32, u32, u32, u32, u32, u32, u32, u32) asm("dbuf_load_frame_fields");
 u32 gs_store_image_sync(u32, u32, u32, u32, u32, u32, u32, u32) asm("gs_store_image_sync");
@@ -538,30 +538,30 @@ u32 func_0014e098(u32 a0) asm("_Z13func_0014e098j");
 u32 func_0014e098(u32 a0) {
     u32 s0 = a0;
     u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&dk_dbuf_instance);
-    return ((u32(*)(u32, u32, u32))dbuf_load_frame_fields)(v0, (u32)&D_00457580, s0);
+    return ((u32(*)(u32, u32, u32))dbuf_load_frame_fields)(v0, (u32)&dk_dbuf_buffer, s0);
 }
 
 u32 func_0014e0d8(void) asm("_Z13func_0014e0d8v");
 u32 func_0014e0d8(void) {
     u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&dk_dbuf_instance);
-    return ((u32(*)(u32, u32))gs_store_image_sync)(v0, (u32)&D_00457580);
+    return ((u32(*)(u32, u32))gs_store_image_sync)(v0, (u32)&dk_dbuf_buffer);
 }
 }  // namespace n0014e098
 
 // --- 0014e108 (gap: address of the capture buffer)
 namespace n0014e108 {
-extern u8 D_00457580[] asm("D_00457580");
+extern u8 dk_dbuf_buffer[] asm("dk_dbuf_buffer");
 u8* func_0014e108(void) asm("func_0014e108");
-u8* func_0014e108(void) { return D_00457580; }
+u8* func_0014e108(void) { return dk_dbuf_buffer; }
 }  // namespace n0014e108
 
 // --- 0014e118
 namespace n0014e118 {
-extern u8 D_00457580 asm("D_00457580");
+extern u8 dk_dbuf_buffer asm("dk_dbuf_buffer");
 u32 memset(u32, u32, u32, u32) asm("memset");
 u32 dbuf_clear_image_buffer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dbuf_clear_image_bufferjjjj");
 u32 dbuf_clear_image_buffer(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return memset((u32)&D_00457580, 0x00000000u, 0x0009c000u, a3);
+    return memset((u32)&dk_dbuf_buffer, 0x00000000u, 0x0009c000u, a3);
 }
 }  // namespace n0014e118
 

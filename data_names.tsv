@@ -38,6 +38,7 @@ jigsaw_bits	0032dfd0	sure: YS::JIGSAW::is_get tests D_0032dfd0[id].w bits
 saveram_battle	0032e020	likely: passed to YS::SAVERAM_BATTLE::inc_kill_count / get_partram / get_formram
 magic_mp_drive_bits	0032f274	sure: MAGIC::MpDriveEnable clears bit a
 ys_worldflag_bits	0032fb68	YS::WORLDFLAG: WORLDFLAG_Check reads X.bits[code >> 5]; YS__WORLDFLAG__Set / GetUpdateFlag use &X
+gumibattle_advice_flag_bits	0033cae8	unit_002f1a68.cpp (gumibattle/advice.bin): "a flag bitset test/set on the bit array at 0x33cae8"
 region_language	0033caf0	common/region.cpp REGION::Init: X = region language table[mode-1]; used as the %s of "msg/%s/sys.bar" (YS::MESSAGE)
 region_data_language	0033caf4	common/region.cpp REGION::Init: X = region_language_codes[1] ("us") for mode 3, [0] ("jp") for mode 8, else region_language; used as the %s of file paths ("file/%s/wm_ws.2ld", ...). Was registered as func_0033caf4
 region_mode	0033cafc	REGION::Init(mode) stores mode in X first
@@ -166,6 +167,7 @@ dk_fps_camera_height	0034a3f8	harata/libdk/fpscamera.cpp: height offset added to
 dk_information_timer	0034a428	dk::INFORMATION::init: p = alloc(0x19b0) + dk__TIMER__ctor(p); X = p; exit releases X; openTimer / closeTimer / alertTimer / forceLeaveTimer use X
 dk_information_window	0034a42c	dk::INFORMATION::init: q = alloc(0x3e0) with dk_information_window_vtable (ScisSpriteMessage + cursor sprite); X = q; exit releases X; openInformationWindow dk__INFORMATION_WINDOW__setMessage / create(X, msg)
 dk_scis_sprite_message_vtable	0034a440	sure: vtable: deleting dtor dk__ScisSpriteMessage::dtor_delete
+dk_info_obj_height_table	0034a458	info_obj.h: "s32 table_row; // 0x18, row in the D_0034a458 height table"; unit_0014ecb8: 3-column table summed by column
 dk_counter_vtable	0034a548	sure: vtable: deleting dtor dk__COUNTER::dtor_delete
 dk_information_window_vtable	0034a568	sure: vtable: deleting dtor dk__INFORMATION_WINDOW::dtor_delete
 dk_timer_vtable	0034a5b0	sure: vtable: deleting dtor dk__TIMER::dtor_delete
@@ -212,6 +214,9 @@ dk_billboard_guide_vtable	0034ab18	vtable: retail words hold dk__BILLBOARD_BASE_
 dk_exp_vtable	0034ab80	sure: vtable: deleting dtor dk__Exp::dtor_delete
 dk_radar_vtable	0034af08	likely: vtable: dk::Radar::update/draw
 dk_keyhole_jump_effect_seq	0034b0e0	dk::KeyHoleJumpEffect: YI::SEQUENCE object; jumpEffectIn_task / jumpEffectOut_task call YI__SEQUENCE__Control(&X) and YI__SEQUENCE__Draw(&X); in / out start it
+dk_glow_panel_first	0034b240	unit_0015d828.cpp header: the full-screen glow overlay panel, "Two instances live at 0x34b240 and 0x34b244" (first)
+dk_glow_panel_second	0034b244	unit_0015d828.cpp header: second glow panel instance pointer (0x34b244), set by Panel_createSecondActive
+dk_glow_panel_vtable	0034b250	vtable: dk__GlowPanel__ctor (0x31dd50) stores it; comment "Object built by dk__GlowPanel__ctor (vtable D_0034b250; destructors 0x31ddf0 / 0x31dee8)"; retail slot 3 is the deleting dtor 0x31dee8 (Panel_dtor_delete)
 dk_model_sprite_vtable	0034c6c8	sure: vtable: deleting dtor dk__ModelSprite::dtor_delete
 dk_spot_blend_vtable	0034c6e0	sure: vtable: deleting dtor dk__SpotBlend::dtor_delete
 dk_map_pax	0034c6f0	sure: Map::getPax returns &D_0034c6f0
@@ -224,6 +229,7 @@ dk_bg_obj_vtable	0034c750	sure: vtable: dtor dk__BgObj::dtor
 dk_camera_crossfade_task	0034c774	dk__Camera__crossFadeStartTask: kills the old X (to_1025f8), then X = func_00102c18(1, 0x16007, crossfade step); the fade tasks clear X when done
 pad_ports	0034d3c0	likely: pad_read_all_ports / pad_init_ports loop over it
 pad_ports_logical	0034d6c0	likely: pad_lock_all / pad_update_logical_all loop over it
+ys_pad_button_map_sets	0034d788	unit_00167358.cpp: "Mapping-table set per index (.data 0x34d788)": const u64* D_0034d788[9]
 bd_trap_table_0	0034d8b0	likely: struct BdMethod[105]; entry 0 of D_0034dbf8
 bd_trap_tables	0034dbf8	likely: void*[12] list of the trap tables above (index = trap table number); passed as &D_0034dbf8 to func_001da558 (BD VM setup)
 obj_entry_kind_names	0034dc30	contents: { "PLAYER", "FRIEND", "NPC", "BOSS", "ZAKO", "WEAPON", "E_WEAPON", "SP", "F_OBJ", "BTLNPC", ... } after "00objentry.bin"
@@ -235,6 +241,7 @@ ys_party_vtable	0034e8b8	sure: vtable: dtor YS__PARTY__dtor (slot 0); 45 uses
 ys_player	0034e948	sure: player object pointer: getters OBJ_GetPlayer and player return it
 ys_player_saved	0034e94c	YS player: func_00179e48 detaches ys_player, stores it here and clears ys_player; func_00179eb8 moves it back to ys_player and calls YS__PLAYER__reraise_attach
 ys_player_vtable	0034e958	sure: vtable: dtor YS__PLAYER__dtor (slot 0); 7 uses
+ys_action_singletons	0034e9f8	unit_00169f98.cpp (was YS::ACTION::Get): "One singleton per action ID (table at 0x34e9f8, filled by the static constructor at 0x17aad0)"
 ys_friend_vtable	0034ebc8	sure: vtable: dtor YS__FRIEND__dtor (slot 0); 10 uses
 ys_progress_filename	0034ec68	yasui/libys/progress.cpp: void* X = "00progress.bin"; YS__PROGRESS__Read: YS__DATABUFF__ReadBar(X)
 progress_world_flag_scripts	0034ec70	progress: extern W3721FlagTbl* D_0034ec70[] // per-world flag script tables
@@ -249,10 +256,12 @@ ys_npc_vtable	0034ee90	sure: vtable rule (notes/data_names.md): retail words at 
 ys_attack_vtable	0034ef18	sure: vtable: dtor YS__ATTACK__dtor (slot 1); 15 uses
 bd_trap_table_2	0034ef30	likely: ntraptable::TRAP[98] (src/anon/unit_0018f140.cpp); entry 2 of D_0034dbf8
 ys_status_flags	0034f240	likely: bit field: YS::STATUS::StopStart sets 0x20; YS::STATUS::CheckEnemy, trap_pax_start test bits
+ys_unit_group_table	0034f250	unit_00199688.cpp (unit groups: who appears in a room): "Globals: the group table at 0x34f250 and the state at 0x350440"
 ys_savepoint_vtable	003502d8	sure: vtable: dtor YS__SAVEPOINT__dtor (slot 0); 8 uses
 ys_unitscript_slots	00350338	YS::UNITSCRIPT: E196 X[8]; YS__UNITSCRIPT__Start takes the first X[i] with f4 == 0; Init clears X[i].b; DamageCallback walks X
 ys_event_current	0035037c	likely: EVENT_IsExec returns D_0035037c != 0; YS::EVENT::GetJumpArea uses D_0035037c + 12
 ys_stdobj_vtable	003503e0	sure: vtable: deleting dtor YS__STDOBJ__dtor_delete (slot 1); 25 uses
+ys_unit_group_state	00350440	unit_00199688.cpp: "the state at 0x350440" of the unit-group system
 ys_lockon_instance	00350444	YS::LOCKON: YS__LOCKON__LOCKON sets X = X ? X : this; lockon_unregister / LOCKON_dtor clear X when X == this
 bd_trap_table_4	003504e0	sure: struct BdMethod[60]: YS::trap_event_is_exec ... (event traps); entry 4 of D_0034dbf8
 ys_attack_obj_vtable	00350758	sure: vtable: dtor YS__ATTACK_OBJ__dtor (slot 1); 8 uses
@@ -262,6 +271,7 @@ ys_magic_entries	00350800	yasui/libys/magic.cpp: MAGIC_ENT X[6]; MAGIC::ClearAll
 ys_fieldobj_vtable	00350910	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__FIELDOBJ__dtor_delete (slot 1), the only .data table holding it
 ys_bg_next_search_dir	003509a0	yasui/libys/bg.cpp: comment "next search direction"; angle from X bits, X = (X + 1) % 8
 ys_treasure_box_vtable	003509c0	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__TREASURE_BOX__dtor (slot 0), the only .data table holding it
+ys_window_kind_colour_table	00350a38	window_obj.h: "s32 kind; // 0x1dc (index into the colour table D_00350a38)"; read as D_00350a38[kind][0]
 ys_window_system_tutorial_vtable	00350a70	sure: vtable: dtor YS__WINDOW_SYSTEM_TUTORIAL__dtor (slot 1); 18 uses
 ys_window_tutorial_vtable	00350ab0	likely: vtable: YS::WINDOW_TUTORIAL::draw over YS::WINDOW_BASE methods
 ys_window_check_vtable	00350af0	sure: vtable: deleting dtor YS__WINDOW_CHECK::dtor_delete
@@ -283,6 +293,7 @@ ys_voice_ee_vtable	00350e48	sure: vtable: dtor YS__VOICE_EE::dtor
 ys_voice_iop_vtable	00350e60	sure: vtable: deleting dtor YS__VOICE_IOP::dtor_delete
 ys_voice_vtable	00350e78	sure: vtable: deleting dtor YS__VOICE::dtor_delete
 ys_databuff_next	00350e88	yasui/libys/databuff.cpp YS::DATABUFF: next free byte of the data buffer (0 while closed)
+ys_light_lights_off	00350e8c	unit_001b14d8.cpp (light/fog effects): "the \"lights off\" flag (0x350e8c)"
 ys_zako_vtable	00350e98	sure: vtable: dtor YS__ZAKO__dtor (slot 0); 7 uses
 ys_btlnpc_vtable	00351078	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__BTLNPC__dtor_delete (slot 1), the only .data table holding it
 ys_pierrot_vtable	00351100	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__PIERROT__dtor (slot 0), the only .data table holding it
@@ -366,6 +377,7 @@ sa_event_state	0035db10	sa::EVENT: event_set_state_ready sets X = 2; event_init 
 sa_event_heap_buf	0035db14	sa::EVENT::fixAlloc: X = YS__CACHE_BUFF__FixAlloc(sa_event_heap_size); fixFree func_00170c00(X), X = 0
 sa_event_heap_size	0035db18	sa::EVENT: event_set_musical_mem_size sets X = 0x700000 / 0x600000; fixAlloc buf = YS__CACHE_BUFF__FixAlloc(X) and EvAllocInitE(..., buf, X); read paths compare X with 0x400000
 sa_event_camera	0035db20	sa::EVENT camera pass: copy_floats_to_global writes eye / target from the camera key, X.fov / X.roll set, eye / target transformed, then dk__EventCamera__lookAt(X.eye, X.target, X.roll, X.fov * deg2rad, ...)
+sa_event_command_stream	0035db50	unit_00224780.cpp: sa__EVENT__event_ctrl "runs the command stream of D_0035db50 (u16 size, s16 opcode) one command per step"
 sa_event_camera_wk	0035dce4	sa::EVENT: fixAlloc X = new PoolB[128] / fixFree; set_camera_seq fills 8-byte entries of X; camera_ctrl reads them
 sa_event_spline_wk	0035dcec	sa::EVENT: fixAlloc / fixFree own X; set_bin_spline_seq fills a free X[i] (a, b, c); sa__EVENT__spline_ctrl walks X[i].o / .r->clip
 sa_event_read_wk	0035dcf0	sa::EVENT: fixAlloc X = new PoolF[128]; event_read_wk_free(&X[i]) for entries with state 2; get_read_wk_by_name_sub / read_wk_free_all_state2 walk it
@@ -405,6 +417,8 @@ yi_mcard_cmd_id	0035e36c	YI::MCARD: set to e->id when a queued request starts; S
 yi_mcard_cmd_type	0035e370	YI::MCARD: yi_mcard_command_table[X](); comment in unit_002335e8 "(X = request type, yi_mcard_cmd_step = step, D_0035e36c = request id)"; Sync waits while X != 0
 yi_mcard_cmd_step	0035e374	likely: step of the command state machine (comment at 00234f60 "D_0035e374 = step")
 yi_mcard_command_table	0035e380	likely: Fn[16]: memory card command handlers, slot 1 = YI::MCARD::command_get_info
+yi_image_upload_header0	0035e3c0	unit_00236180.cpp: "Fills in the two fixed GIF/VIF packet headers used for texture uploads (D_0035e3c0 and D_0035e3f0)"
+yi_image_upload_header1	0035e3f0	unit_00236180.cpp: second fixed GIF/VIF texture-upload packet header (see yi_image_upload_header0)
 yi_image_cache_slots	0035e440	YI::IMAGE_CACHE: 64-entry table of 24-byte slots (used, id, run length); YI__IMAGE_CACHE__Load gives an object a run of slots; Clear resets all 64
 yi_image_freeze_vtable	0035eac8	sure: vtable: deleting dtor YI__IMAGE_FREEZE::dtor_delete
 yi_image_vtable	0035ead8	sure: vtable: deleting dtor YI__IMAGE::dtor_delete
@@ -691,6 +705,7 @@ dk_wm_glanding_info_current	00361e00	dk::WM_GLANDING_INFO: func_002c87f8 stores 
 dk_wm_glanding_info_vtable	00361e10	likely: vtable: dk::WM_GLANDING_INFO::update
 dk_wm_glanding_instance	00361e28	comment "dk::WM_GLANDING, 0x28c bytes (... global instance at D_00361e28)"; ctor X = p; dtor clears X when X == this
 dk_wm_glanding_vtable	00361e38	likely: vtable: dk::WM_GLANDING::draw
+worldmap_close_up_camera_instance	00361e50	unit_002cac58.cpp (worldmap::CloseUpCamera): "The vtable (0x361e60), the instance pointer (0x361e50)"
 worldmap_close_up_camera_vtable	00361e60	sure: vtable: deleting dtor worldmap__CloseUpCamera::dtor_delete
 dk_wm_gumi_vtable	00361ee8	sure: vtable: dtor dk__WM_GUMI__dtor (slot 0); 6 uses
 ti_mini_game_current	00361f60	likely: pointer: current Ti::MiniGame (get_global_361f60 returns != 0; Ti::MiniGame::bbox_is_visible and Ti::MGOarashi camera code read it)
@@ -732,11 +747,13 @@ menu_tutorial_widget_vtable	00363828	sure: vtable: menu::TutorialWidget::update/
 menu_mode_vtable	00363848	vtable: retail words hold menu::Mode::start, menu::Mode::initialize(TASK*), menu__Mode__finalize (slots 0-2), then zeros before menu_obj_widget_vtable
 menu_obj_widget_vtable	00363860	sure: vtable: deleting dtor menu__ObjWidget::dtor_delete
 menu_layout_widget_vtable	00363880	sure: vtable: dtor menu__LayoutWidget__dtor (slot 0); 25 uses
+tz_cm_tutorial_vtable	003638a8	vtable: retail slot 0 = 0x325b38 (dtor: stores this vtable, destroys members at +468/+48), slot 1 = Tz__CmTutorial__Exit, slot 4 = menu__Widget__drawAll
 menu_sound_pause_active	003638c0	sure: MenuSound::isPauseActive returns it
 rand_state	003638d0	sure: int: Rand/rnd do seed *= 69069 (0x10dcd) and return it
 friend_motion_id_tables	003638d8	unit_002efd68 (friend/party motion controllers): s32[3][6], comment "motion id tables: idle, idle2, stop, turn right, turn left"; overview "The motion tables (0x3638d8)"
 ys_landing_list	00363c24	sure: YS::LANDING::GetList returns it
 sce_gs_gparam	00363c40	sure: sceGsGetGParam returns &D_00363c40 (libgraph)
+dma_channel_table	00363c90	libdma.c header: "its globals (channel table 0x363c90, ..."; sceDmaGetChan returns D_00363c90[a]
 dbc_initialized	00363d10	sceDbcInit returns early if X == 1 and sets it to 1 at the end; sceDbcEnd checks it
 pad2_initialized	00363d28	libpad2: the socket-table reset sets X = 1; scePad2End sets X = 0
 pad2_state_names	00363d38	contents { "NOLINK", "STABLE", "EXECCMD", "ERROR" }; scePad2StateIntToStr copies X[state]
@@ -784,11 +801,13 @@ std_type_info_vtable	00367878	sure: vtable rule (notes/data_names.md): retail wo
 std_bad_exception_vtable	003678f8	sure: vtable: dtor std__bad_exception__dtor (slot 0); 10 uses
 std_exception_vtable	00367910	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor std__exception__deleting_dtor (slot 1), the only .data table holding it
 str_ovl_shop_x	00369f50	retail ELF string 'ovl_shop.x' at the label (string start); used as the string in batch_w66
+str_faint	0036a698	string "faint" in retail ELF; guest-ally event hook starts action D_0036a698 for message 0x2dc-0x2dd
 str_bgm_music118_vsb	0036ac80	retail ELF string "bgm/music118.vsb"; dk__BGM__transferWaveFile YS_FILE_GetSize(X) / YS__FILE__ReadBack(X, buf)
 str_field2d_zz0command_fmt	0036acb0	retail ELF string "field2d/%s/zz0command.2dd" (extern char array, field 2D command file format)
 str_field2d_command_fmt	0036acd0	retail ELF string "field2d/%s/%s%1dcommand.2dd"
 str_map_path_fmt	0036afb8	retail ELF string 'map/%s/%s.map' at the label (string start); used as the string in tiny_auto80_solver
 str_cdrom0_root	0036b600	retail ELF string "cdrom0:\\"
+ys_pad_button_map_tables	0036b628	unit_00167358.cpp: "Button-mapping tables (.rodata 0x36b628): {required buttons, result bits} pairs, zero-terminated"
 str_obj_mdlx_fmt	0036c440	retail ELF string "obj/%s.mdlx"
 str_obj_a_ext_fmt	0036c450	retail ELF string 'obj/%s.a.%s' at the label (string start); used as the string in unit_0016e8f8
 str_obj_path_fmt	0036c460	retail ELF string 'obj/%s' at the label (string start); used as the string in unit_0016e8f8
@@ -800,6 +819,8 @@ str_tag_epsd	0036c610	retail ELF string "epsd" at the label (4-char bar entry ta
 str_tag_wlds	0036c618	retail ELF string "wlds" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_link	0036c620	retail ELF string "link" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_wmky	0036c628	retail ELF string "wmky" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+progress_pooh_flag_pairs	0036c668	progress.cpp: "flag pairs checked by 0x1815d0 (YS__PROGRESS__CheckPooh): set `a` when `b` is set (0x36c668)"; const E1815d0[5]
+progress_id_flag_table	0036c710	progress.cpp: "flag -> (a, b) handed to set_bit_in_table by 0x1817f0 (progress_set_flags_for_id) (0x36c710)"
 str_ard_fmt	0036c7b8	retail ELF string "ard/%s.ard"
 str_areadata_chunk_map	0036c878	retail ELF string 'map' at the label (string start, preceding byte 0x00); area part chunk id passed to bar_find_named in YS areadata (src/yasui/libys/areadata.cpp comment: chunk ids of the three area parts)
 str_areadata_chunk_btl	0036c880	retail ELF string 'btl' at the label (string start, preceding byte 0x00); area part chunk id passed to bar_find_named in YS areadata (same comment)
@@ -836,6 +857,7 @@ str_tag_fmlv	0036d008	retail ELF string "fmlv" at the label (4-char bar entry ta
 str_tag_stop	0036d010	retail ELF string "stop" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_00common_bdx	0036d050	retail ELF string '00common.bdx' at the label (string start); used as the string in unit_00195d00
 str_00worldpoint_bin	0036d060	retail ELF string '00worldpoint.bin' at the label (string start); used as the string in unit_00195d00
+ys_rc_auto_summon_commands	0036d400	unit_0019ba60.cpp: YS__RC_SEARCHER__check_auto_summon passes this 4-entry u16 reaction-command table (type 4) to YS__RC_SEARCHER__check_auto
 ys_item_magic_to_item	0036d468	sure: YS::ITEM::MagicToItem returns D_0036d468[a0]
 str_kh2_idx_path	0036d7e0	retail ELF string '\\KH2.IDX;1' at the label (string start); used as the string in unit_001ada38
 str_kh2_img_path	0036d7f0	retail ELF string '\\KH2.IMG;1' at the label (string start); used as the string in unit_001ada38
@@ -872,7 +894,11 @@ str_tag_gage	0036da80	retail ELF string "gage" at the label (4-char bar entry ta
 str_tag_comd	0036da98	retail ELF string "comd" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_event	0036dbd8	retail ELF string 'event' at the label (string start, preceding byte 0x00); passed as a name string to func_00188120 in unit_001b87a0
 str_msn_bar_fmt	0036dbf0	retail ELF string "msn/%s/%s.bar"
+ys_command_menu_kind_masks	0036dc48	unit_001bc568.cpp: ".rodata 0x36dc48: command kind masks, read by 0x1bc9e8" (YS__COMMAND_MENU__exec)
+ys_field_command_alt_ids	0036dc88	unit_001bc568.cpp: ".rodata 0x36dc88: alternate command ids, read by 0x1bed48" (YS__FIELD_COMMAND__make_shortcut)
+ys_prizebox_model_scales	0036dcf8	unit_001bc568.cpp: ".rodata 0x36dcf8: (model id, scale) table, read by 0x1bf620" (YS__PRIZEBOX__Appear)
 str_appear_area_start	0036e068	retail ELF string 'appear_area_start' at the label (string start); used as the string in batch_wcx
+str_leave	0036e080	string "leave" in retail ELF (single user)
 ys_prize_effect_params	0036e228	YS::PRIZE_CA (unit_001cc048): extern f32[], comment "prize effect parameters ([1]: height above the ground)"
 str_tag_plyr	0036e2c0	retail ELF string "plyr" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_fmab	0036e2c8	retail ELF string "fmab" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
@@ -927,6 +953,7 @@ str_ppppart_c	0036ef88	retail ELF string 'pppPart.c' at the label (string start)
 str_ppp_part_file_line_fmt	0036ef98	retail ELF string '   File %s, Line %u\n' at the label (string start); used as the string in unit_001e0cb8, unit_001e8ac8
 str_assert_pdv_nonnull	0036efb8	retail ELF string 'pdv != NULL' at the label (string start); used as the string in unit_001e8ac8
 str_assert_mng_nonnull	0036efc8	retail ELF string 'mng != NULL' at the label (string start); used as the string in unit_001e8ac8
+str_xaplcloop	00370000	string "xApLcLoop" in retail ELF (single user)
 jtbl_drawShipoly	00370164	jump table: 5 words, all case labels inside drawShipoly (001f1978); used by lw/jr in batch_w3958
 str_ppp_ryj_draw_shipoly_bone_c	00370398	retail ELF string "ryjProg/pppRyjDrawShipolyBone.c"; file argument of ppp_assert_fail(cond, X, line)
 str_assert_pval_pvecsmp_nonnull	003703e0	retail ELF string 'NULL != pVal->pvecSmp' at the label (string start, preceding byte 0x00); assert expression passed to ppp_assert_fail in unit_00203408
@@ -950,6 +977,7 @@ str_lm_event_902	00370ce8	retail ELF string 'lm_event_902' at the label (string 
 str_lm_event_903	00370cf8	retail ELF string 'lm_event_903' at the label (string start, preceding byte 0x00); project name compared by sa__EVENT__checkMusicalMemory (strncmp, unit_00224780)
 str_lm_event_904	00370d08	retail ELF string 'lm_event_904' at the label (string start, preceding byte 0x00); project name compared by sa__EVENT__checkMusicalMemory (strncmp, unit_00224780)
 str_lm_event_905	00370d18	retail ELF string 'lm_event_905' at the label (string start, preceding byte 0x00); project name compared by sa__EVENT__checkMusicalMemory (strncmp, unit_00224780)
+sa_event_bgm_volume_table	00370d88	unit_00224780.cpp: sa::EVENT BGM commands pass D_00370d88[p[9]] to event_bgm_volume_store / bgm volume
 str_mg_lm_mu_2ld_fmt	00371138	retail ELF string 'file/%s/mg_lm_mu.2ld' at the label (string start); used as the string in tiny_auto80, tiny_auto80_solver
 str_zmovie_pss_fmt	00371150	retail ELF string 'zmovie/%s/%s.pss' at the label (string start); used as the string in batch_wcx2
 str_event_effect_dir	003711e8	retail ELF string 'event/effect/' at the label (string start); used as the string in batch_w39, unit_0022d358
@@ -972,6 +1000,8 @@ submenu_table	00371840	submenu_find_entry_by_id: loops X[i].id >= 0 and returns 
 str_time_mmssff_fmt	00372140	retail ELF string '%02d\'%02d"%02d' at the label (string start); used as the string in batch_wcx2, unit_0024cda8
 camp_menu_pause_sound_list	003726c8	unit_002530c8 func_002535d0: "Returns the pause sound mode for camp menu a: 2 if the menu is in the X list"; s8 list ended by negative
 str_menu_path_fmt	00372868	retail ELF string 'menu/%s/%s' at the label (string start, preceding byte 0x00); sprintf format with region_language and file id in unit_002530c8
+camp_warning_window_pos0	00372a00	unit_00254020.cpp (camp menu top page): "Warning-window position pairs D_00372a00 / D_00372a08"; picked when a1 == 0
+camp_warning_window_pos1	00372a08	unit_00254020.cpp: second warning-window position pair (picked when a1 != 0)
 simple_stat_table	00374050	comment "Tz::SimpleStat table at D_00374050 (6-byte entries, indexed by D_0035f24c)"; func_0028da70(simple_stat_sprite, X[simple_stat_index].v)
 str_gumibattle_advice_imz_fmt	003740c8	retail ELF string 'gumibattle/advice/%s/advice_%03d.imz' at the label (string start); used as the string in tiny_wrappers_more80_reloc, unit_0027f2b0
 str_bar_lang_fmt	00374270	retail ELF string '%s_%c.bar' at the label (string start); used as the string in unit_00283eb8
@@ -1032,6 +1062,8 @@ str_obj_wm_symbol_lk_mset	003753b0	retail ELF string 'obj/WM_SYMBOL_LK.mset' at 
 str_obj_wm_symbol_eh_mset	003753c8	retail ELF string 'obj/WM_SYMBOL_EH.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
 worldmap_pack_path	003753e0	contents: "npack/worldobj.bar"; worldmap__Manager__readPack passes it to YS__CACHE_BUFF__ReadRequestPack. Was registered as func_003753e0
 wm_ws_path_fmt	00375400	contents: "file/%s/wm_ws.2ld"; 0x2beb90 sprintf(wm_ws_path_buf, X, region_data_language). Was registered as func_00375400
+worldmap_gumi_course_name_msg_ids	003754f0	unit_002c10e0.cpp: "worldmap::Gumi::getCourseName message ids (0x3754f0)" = {0x8224..0x822c}
+worldmap_gumi_course_bg_ids	00375518	unit_002c10e0.cpp: "the per-course triples used by 0x2c1ae8 (0x375518)" (worldmap__Gumi___OVR_initialize: p->bg_ids = D_00375518[course-1])
 worldmap_total_info_base_num_table	00375540	unit_002c1e80.cpp: "worldmap::WM_TOTAL_INFO::getBaseNum table (0x375540), last object of the file's .rodata"
 str_minigame_bar_fmt	00375958	retail ELF string 'minigame/%s.bar' at the label (string start); used as the string in tiny_wrappers_more80_reloc
 str_ovl_movie_x	00376210	retail ELF string 'ovl_movie.x' at the label (string start); used as the string in tiny_auto80_solver
@@ -1074,12 +1106,15 @@ kn_camera_saved	003a83b0	kn__saveCameraState copies kn_camera_multi into X; kn__
 kn_system_default_env_packet	003a8cd0	kn__VU1DrawContext__setSystemDefaultEnv sends this 14-qword GS default-env packet
 kn_vu1_draw_default_env_packet	003a8db0	kn__VU1DrawContext__setVU1DrawDefaultEnv sends this 14-qword GS default draw-environment packet
 kn_friend_warp_points	003a9040	sure: kn::Friend::addWarpPoint / invalidateWarpPoint pass &D_003a9040 to kn::PositionBuffer
+kn_stitch_marker_pos0	003a99d0	unit_001195a8.cpp: Stitch event hook "resets the two screen marker positions (D_003a99d0 and D_003a99e0) to their default coordinates"
+kn_stitch_marker_pos1	003a99e0	unit_001195a8.cpp: second Stitch screen marker position (see kn_stitch_marker_pos0)
 dk_bgse_loaded_info	003b8b20	harata/libdk/bgse.cpp: dk::BGSE load functions return early when the new SE info equals X, then copy it into X
 dk_bgse_back_ground_se_bank	003b8b38	sure: dk::BGSE::getBackGroundSeBank returns it
 dk_field2dd_field_filename	003b8b80	field2dd.cpp: comment "field file name"; sprintf(X, "field2d/%s/%s0field.2dd", ...) then YS__FILE__ReadBarBack(X, field buf)
 dk_field2dd_command_filename	003b8ba0	field2dd.cpp: comment "command file name"; sprintf(X, "field2d/%s/zz0command.2dd" / "%s%1dcommand.2dd") then ReadBarBack(X, command buf)
 dk_field2dd_field_buf	003b8bc0	field2dd.cpp: comment "field file buffer"; ReadBarBack target; dk_field2dd_files.res = X
 dk_field2dd_command_buf	004193c0	field2dd.cpp: comment "command file buffer"; ReadBarBack target; dk_field2dd_command_files.res = X
+dk_dbuf_buffer	00457580	unit_0014d680.cpp: "load/store helpers on the buffer D_00457580" (dbuf_load_frame_fields / gs_store_image_sync), next to dk_dbuf_instance
 dk_gauge_player_turn_step	004f3588	Dk::GAUGE_PLAYER (unit_00157688): static f32 = Radians(4.5), comment "gauge turn step"; *ang = n * X
 dk_book_camera_data	004f35a0	dk book camera (bookcamera.cpp): static u8*, comment "book data"
 dk_book_camera_turn_speed	004f35a4	dk book camera (bookcamera.cpp): static f32 = Radians(3), comment "turn speed"
@@ -1108,6 +1143,7 @@ dk_bgobj_draw_list	004f3b40	dk__BgObj__drawList walks then clears X.head/X.tail
 dk_bgobj_destroy_list	004f3b48	unit_001611a8.cpp: static BgList D_004f3b48 // objects to destroy (link at +128), next to dk_bgobj_draw_list
 dk_obj_occ_list	004f41c0	dk::ObjOcc setup/destroy/init/each: head/tail list of occluder objects
 screen_fade_state	004f4240	unit_001664c0 comment "the screen fade (D_004f4240)" and "Screen fade state D_004f4240 (also passed to screen_effect_draw)"; X.time = t; X.flag = 1
+ys_cd_callback_buffer	004f4250	unit_00167358.cpp: static u8 s_cdCbBuf[0x1000] asm("D_004f4250"); passed to sceCdInitEeCB(10, buf, 0x1000)
 ys_vm_allocator	004f6288	YS__VM__Init(a): X = a; comment "The heap object at D_004f6288: vtable slot 0 = alloc, slot 1 = free"; unit_0016c770 allocates through X's vtable
 ys_player_res	01c5f530	yasui/libys/player.cpp: static PlayerRes s_res asm("D_01c5f530"); YS::PLAYER FieldInit/AreaInit point command / indication at X and lockon at X + 0xac0
 friend_table	01c60528	sure: FRIEND_Get(index) returns word index of this table

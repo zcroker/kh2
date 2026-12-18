@@ -62,12 +62,12 @@ void dma_bzero(char *p, int n)
 }
 
 /* 0x2f35e8 sceDmaGetChan */
-extern int D_00363c90[];
+extern int dma_channel_table[];
 int sceDmaGetChan(unsigned int a) asm("_Z13sceDmaGetChanjjjj");
 int sceDmaGetChan(unsigned int a)
 {
     if (a < 10)
-        return D_00363c90[a];
+        return dma_channel_table[a];
     return 0;
 }
 
@@ -76,7 +76,7 @@ const int D_003767e8[10] = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
 
 /* 0x2f3610 sceDmaReset */
 typedef struct { int x0; int p0[3]; int x10; int p1[7]; int x30; int p2[3]; int x40; int p3[3]; int x50; int p4[11]; int x80; } Ch_3610;
-extern Ch_3610 *D_00363c90_c[] asm("D_00363c90");
+extern Ch_3610 *D_00363c90_c[] asm("dma_channel_table");
 extern int func_002f36f0_v(void *) asm("sceDmaPutEnv");
 int sceDmaReset(int mode)
 {

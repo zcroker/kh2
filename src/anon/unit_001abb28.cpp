@@ -677,7 +677,7 @@ void YS__MESSAGEDRAW__set_window(u32, u32) asm("YS__MESSAGEDRAW__set_window");
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
 extern u8 yi_win_seq_vtable[] asm("yi_win_seq_vtable");
 struct Rgb_w96 { u8 c[3]; };
-extern Rgb_w96 D_00350a38[] asm("D_00350a38");
+extern Rgb_w96 ys_window_kind_colour_table[] asm("ys_window_kind_colour_table");
 // Constructor: base init, vtables, four child panels, colour from a kind table.
 void YS__WINDOW_BASE__ctor_base(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 kind) asm("YS__WINDOW_BASE__ctor_base");
 void YS__WINDOW_BASE__ctor_base(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 kind) {
@@ -701,7 +701,7 @@ void YS__WINDOW_BASE__ctor_base(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5
         u32 a = YS__FONT__GetSequence();
         YI__SEQUENCE__Init((u32)&w->frame, a, func_001ab800());
     }
-    YI__SEQUENCE__SetNumber((u32)&w->frame, D_00350a38[(u32)w->kind].c[0]);
+    YI__SEQUENCE__SetNumber((u32)&w->frame, ys_window_kind_colour_table[(u32)w->kind].c[0]);
     for (s32 i = 0; i < 4; i++) {
         u32 a = YS__FONT__GetSequence();
         YI__SEQUENCE__Init((u32)&w->anime[i], a, func_001ab800());
@@ -723,7 +723,7 @@ void YI__SEQUENCE__SetNumber(u8*, u8) asm("YI__SEQUENCE__SetNumber");
 void YS__MESSAGEDRAW__set_window(u8*, u8*) asm("YS__MESSAGEDRAW__set_window");
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
 extern u8 yi_win_seq_vtable[] asm("yi_win_seq_vtable");
-extern u8 D_00350a38[][3] asm("D_00350a38");
+extern u8 ys_window_kind_colour_table[][3] asm("ys_window_kind_colour_table");
 // Constructor of a message window: builds the window, its sequences, the page-turn mark
 // and tail, and the font sequence for `kind`.
 void YS__WINDOW_BASE__WINDOW_BASE(u8* p, u32 a1, u32 a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 kind) asm("YS__WINDOW_BASE__WINDOW_BASE");
@@ -746,7 +746,7 @@ void YS__WINDOW_BASE__WINDOW_BASE(YsWindowBase* p, u32 a1, u32 a2, u32 a3, s32 a
         u32 x = YS__FONT__GetSequence();
         YI__SEQUENCE__Init((u8*)&p->frame, x, func_001ab800());
     }
-    YI__SEQUENCE__SetNumber((u8*)&p->frame, D_00350a38[(u32)p->kind][0]);
+    YI__SEQUENCE__SetNumber((u8*)&p->frame, ys_window_kind_colour_table[(u32)p->kind][0]);
     for (s32 i = 0; i < 4; i++) {
         u32 x = YS__FONT__GetSequence();
         YI__SEQUENCE__Init((u8*)&p->anime[i], x, func_001ab800());
@@ -773,7 +773,7 @@ struct T {
     Sub* f1192;
     u8 s1196[4];
 };
-extern Ent3 D_00350a38[] asm("D_00350a38");
+extern Ent3 ys_window_kind_colour_table[] asm("ys_window_kind_colour_table");
 s32 func_00167f18(s32) asm("func_00167f18");
 s32 func_00239d10(void*) asm("func_00239d10");
 void YI__SEQUENCE__SetNumber(void*, u32) asm("YI__SEQUENCE__SetNumber");
@@ -795,7 +795,7 @@ void YS__WINDOW_BASE__update(T* t)
     {
     case 0:
         if (func_00239d10(t->s132)) return;
-        YI__SEQUENCE__SetNumber(t->s132, D_00350a38[t->f476].b1);
+        YI__SEQUENCE__SetNumber(t->s132, ys_window_kind_colour_table[t->f476].b1);
         t->state = 1;
         break;
     case 1:
@@ -831,7 +831,7 @@ void YS__WINDOW_BASE__update(T* t)
         break;
     case 5:
         if (ys_window_tail_is_playing(t->s1196)) return;
-        YI__SEQUENCE__SetNumber(t->s132, D_00350a38[t->f476].b2);
+        YI__SEQUENCE__SetNumber(t->s132, ys_window_kind_colour_table[t->f476].b2);
         t->state = 6;
         break;
     case 6:
@@ -917,14 +917,14 @@ void YS__WINDOW_BASE__draw(YsWindow* r) {
 namespace w44b {
 s32 YI__SEQUENCE__SetNumber(void*, u32) asm("YI__SEQUENCE__SetNumber");
 struct B3 { u8 a, b, c; };
-extern B3 D_00350a38[] asm("D_00350a38");
+extern B3 ys_window_kind_colour_table[] asm("ys_window_kind_colour_table");
 // Only the first arm is a tail call: the function falls off the end otherwise.
 s32 YS__WINDOW_BASE__set_type(YsWindowBase* o, s32 n) asm("YS__WINDOW_BASE__set_type");
 s32 YS__WINDOW_BASE__set_type(YsWindowBase* o, s32 n) {
     if (n == o->kind) return;
     o->kind = n;
-    if ((u32)o->win.state == 0) return YI__SEQUENCE__SetNumber(&o->frame, D_00350a38[n].a);
-    YI__SEQUENCE__SetNumber(&o->frame, D_00350a38[n].b);
+    if ((u32)o->win.state == 0) return YI__SEQUENCE__SetNumber(&o->frame, ys_window_kind_colour_table[n].a);
+    YI__SEQUENCE__SetNumber(&o->frame, ys_window_kind_colour_table[n].b);
 }
 }
 
