@@ -183,11 +183,11 @@ u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 00285728*/
 u32 Tz__Ending__isExistWin() asm("_Z22Tz__Ending__isExistWinv");
 u32 Tz__Ending__isExistWin() {
-    u32 v0 = dk_obj2d_is_registered((void*)(*(u32*)(u32)&ending_win_msg));
-    if (v0 == 0u) {
-        v0 = func_0028acc8(*(u32*)(u32)&ending_sel);
+    u32 result = dk_obj2d_is_registered((void*)(*(u32*)(u32)&ending_win_msg));
+    if (result == 0u) {
+        result = func_0028acc8(*(u32*)(u32)&ending_sel);
     }
-    return v0;
+    return result;
 }
 }  // namespace n00285728
 
@@ -286,9 +286,9 @@ namespace Tz { // method 002859a0
 u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 002859a0*/
 u32 CmNewFlg::GetSram() {
-    u32 r2 = getSaveRam();
-    r2 = (u32)((s32)r2 + 16808);
-    return r2;
+    u32 result = getSaveRam();
+    result = (u32)((s32)result + 16808);
+    return result;
 }
 }  // Tz
 

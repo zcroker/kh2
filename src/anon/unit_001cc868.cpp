@@ -147,27 +147,27 @@ struct ObjH { VH pos; u8 pad[32]; VH vel; u8 pad2[8]; u8* owner; };
 extern "C" {
 VH func_0016bda8h(u8*) asm("YS__OBJ__get_target_pos");
 s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* a0);
-s32 func_001ccaa0(ObjH* a0) {
+s32 func_001ccaa0(ObjH* effect) {
     s32 (*move)(ObjH*) = YS__PRIZEEFFECT__phase_ca_vacuum;
-    return move(a0);
+    return move(effect);
 }
-void YS__PRIZEEFFECT__vacuum_ca(u8* a0, u32 a1) {
-    *(u32*)&((YsPrizeEffect*)a0)->phase = (u32)func_001ccaa0;
-    *(u32*)&((YsPrizeEffect*)a0)->owner = a1;
-    V4* v = (V4*)((YsPrizeEffect*)a0)->vel;
+void YS__PRIZEEFFECT__vacuum_ca(u8* prizeEffect, u32 owner) {
+    *(u32*)&((YsPrizeEffect*)prizeEffect)->phase = (u32)func_001ccaa0;
+    *(u32*)&((YsPrizeEffect*)prizeEffect)->owner = owner;
+    V4* v = (V4*)((YsPrizeEffect*)prizeEffect)->vel;
     f32 x = rng(20.0f, -10.0f);
     f32 y = rng(10.0f, -30.0f);
     f32 z = rng(20.0f, -10.0f);
     v->x = x; v->y = y; v->z = z; v->w = 0;
 }
-s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* a0) {
-    VH d = func_0016bda8h(a0->owner) - a0->pos;
+s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* effect) {
+    VH d = func_0016bda8h(effect->owner) - effect->pos;
     f32 len = d.Normalize();
     d *= 20.0f;
-    a0->vel = Lerp(a0->vel, d, 0.1f);
-    a0->pos += a0->vel * dk_vsync_func_frame_time;
+    effect->vel = Lerp(effect->vel, d, 0.1f);
+    effect->pos += effect->vel * dk_vsync_func_frame_time;
     if (len < 100.0f) {
-        ++((YsPrizeHolder*)a0->owner)->prize_num;
+        ++((YsPrizeHolder*)effect->owner)->prize_num;
         return 0;
     }
     return 1;
@@ -178,13 +178,13 @@ s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* a0) {
 extern "C" {
 u32 GetAppearNum(void) asm("_ZN2YS8PRIZE_CA12GetAppearNumEv");
 u32 GetAppearNum(void) {
-    u8* t7 = D_00352050;
-    if (t7 != 0) {
-        YsPrizeList* t7b = ((YsPrizeHolder*)t7)->list;
+    u8* prizeHolder = D_00352050;
+    if (prizeHolder != 0) {
+        YsPrizeList* t7b = ((YsPrizeHolder*)prizeHolder)->list;
         return t7b->appear_num;
     }
-    u32 v0 = 0;
-    return v0;
+    u32 result = 0;
+    return result;
 }
 
 void YS__PRIZEOBJ___OVR_exec(u8*);

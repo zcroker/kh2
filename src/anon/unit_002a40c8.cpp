@@ -275,9 +275,9 @@ u32 func_001a3570(...) asm("func_001a3570");
 u32 JmTreasure_isEnableNavi(const void* entry) asm("_ZN2Tz10JmTreasure12isEnableNaviEPKN2YS8TREASURE5TABLEE");
 u32 JmTreasure_isEnableNavi(const void* entry) {
     u32 r4 = (u32)(((const TreasureEnt*)entry)->item);
-    u32 r2 = func_001a3570(r4);
-    r2 = ((s32)0u < (s32)r2);
-    return r2;
+    u32 result = func_001a3570(r4);
+    result = ((s32)0u < (s32)result);
+    return result;
 }
 }  // namespace n002a43b0
 
@@ -478,15 +478,15 @@ extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 s32 Tz__JmTreasure__Cur2WorldId(s32 a0) asm("Tz__JmTreasure__Cur2WorldId");
 // 00292a90: moved to src/anon/unit_00292998.cpp
 
-s32 Tz__JmTreasure__Cur2WorldId(s32 a0) {
-    if (a0 < 0) a0 = jm_treasure_work->top_row + jm_treasure_work->cursor / 8;
+s32 Tz__JmTreasure__Cur2WorldId(s32 row) {
+    if (row < 0) row = jm_treasure_work->top_row + jm_treasure_work->cursor / 8;
     s32 sum = 0;
     s32 i;
     for (i = 0; i < 15; i++) {
         u8 c = jm_treasure_work->world[i].rows;
         if (c) {
             sum += c;
-            if (a0 < sum) break;
+            if (row < sum) break;
         }
     }
     return i;

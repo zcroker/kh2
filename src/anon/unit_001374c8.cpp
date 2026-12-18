@@ -172,12 +172,12 @@ void dk__TREASURE_INFO_BASE__init(...) asm("dk__TREASURE_INFO_BASE__init");
 u32 func_0023aa98(...) asm("func_0023aa98");
 void dk_treasure_box_info_init(u32 a0, u32 a1) asm("_Z25dk_treasure_box_info_initjj");
 void dk_treasure_box_info_init(u32 a0, u32 a1) {
-    u32 s0 = a0;
+    u32 treasureObj = a0;
     f32 f12 = 0.0f;
     ((void(*)(u32, u32, u32, u32, f32))dk__TREASURE_INFO_BASE__init)(a0, 76, a1, 0xFFFFFFFFu, f12);
-    u32 v0 = func_0023aa98(s0 + 24);
+    u32 v0 = func_0023aa98(treasureObj + 24);
     if (v0 == 1) {
-        ((TreasureObj*)s0)->field_1b0 = 2;
+        ((TreasureObj*)treasureObj)->field_1b0 = 2;
     }
 }
 }  // namespace n00137840
@@ -187,13 +187,13 @@ namespace n00137890 {
 extern u8* D_00347d5c asm("D_00347d5c");
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void func_00138d60(void*, u32, u32, void*, u32, u32, u32) asm("func_00138d60");
-void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 a2, u32 a3) asm("dk__TREASURE_EVENT_INFO__init");
-void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 a2, u32 a3) {
+void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 itemId, u32 msgId) asm("dk__TREASURE_EVENT_INFO__init");
+void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 itemId, u32 msgId) {
     u8* base = D_00347d5c + 32;
     u32 r = func_0013a7e8(1);
     func_00138d60(p, 11100, r, base, 77, a1, 0);
-    ((TreasureObj*)p)->msg_id = a3;
-    ((TreasureObj*)p)->item_id = a2;
+    ((TreasureObj*)p)->msg_id = msgId;
+    ((TreasureObj*)p)->item_id = itemId;
     ((TreasureObj*)p)->field_1a8 = 16;
     ((TreasureObj*)p)->field_1b0 = 2;
     ((TreasureObj*)p)->image_data = 0;
@@ -456,7 +456,7 @@ void dk_treasure_info_create_manager(void) {
     }
     r[0] = 0;
     r[1] = 0;
-    u8** r2 = (u8**)&((TreasureInfoMgr*)p)->prize_head;
+    u8** prizeHead = (u8**)&((TreasureInfoMgr*)p)->prize_head;
     zero_one_word(&((TreasureInfoMgr*)p)->field_29c0);
     q = (u8*)((TreasureInfoMgr*)p)->prizes;
     for (s32 i = 15; i != -1; i--) {
@@ -468,8 +468,8 @@ void dk_treasure_info_create_manager(void) {
         *(u32**)q = dk_treasure_prize_info_vtable;
         q += 476;
     }
-    r2[0] = 0;
-    r2[1] = 0;
+    prizeHead[0] = 0;
+    prizeHead[1] = 0;
     D_00347d64 = p;
     dk__TREASURE_INFO__create(D_00347d64);
 }

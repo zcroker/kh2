@@ -232,22 +232,22 @@ void YS__ATTACK_MAGIC__ATTACK_MAGIC(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) { 
 
 // 001a4530 (from anon/tiny_auto80_queue.cpp)
 namespace n001a4530 {
-void func_001a4510(u32 a0) asm("func_001a4510");
-void func_001a4510(u32 a0) {
+void func_001a4510(u32 atkReaction) asm("func_001a4510");
+void func_001a4510(u32 atkReaction) {
     f32 z = 0.0f;
-    u32 p = (u32)((YsAtkReaction*)a0)->vec;
+    u32 p = (u32)((YsAtkReaction*)atkReaction)->vec;
     volatile f32* vp = (f32*)p;
-    ((YsAtkReaction*)a0)->field_8 = 0;
+    ((YsAtkReaction*)atkReaction)->field_8 = 0;
     vp[0] = z;
     vp[3] = z;
     vp[1] = z;
     vp[2] = z;
 }
-void func_001a4530(u32 a0) asm("_ZN2YS6ATTACKC2EPNS_6BTLOBJEPNS_6STDOBJEiiii");
-void func_001a4530(u32 a0) {
+void func_001a4530(u32 atkReaction) asm("_ZN2YS6ATTACKC2EPNS_6BTLOBJEPNS_6STDOBJEiiii");
+void func_001a4530(u32 atkReaction) {
     f32 z = 0.0f;
-    f32* v = ((YsAtkReaction*)a0)->vec;
-    ((YsAtkReaction*)a0)->field_8 = 0;
+    f32* v = ((YsAtkReaction*)atkReaction)->vec;
+    ((YsAtkReaction*)atkReaction)->field_8 = 0;
     v[0] = z;
     v[1] = z;
     v[2] = z;
@@ -261,17 +261,17 @@ u32 func_001050d8(...) asm("func_001050d8");
 void YS__ATTACK_MAGIC__ATTACK_MAGIC(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("YS__ATTACK_MAGIC__ATTACK_MAGIC");
 u32 func_001a4550(u32 a0, u32 a1) asm("_ZN2YS12ATTACK_MAGIC3dupEi");
 u32 func_001a4550(u32 a0, u32 a1) {
-    u32 s1 = func_001050d8(sizeof(YsAttackMagic));
+    u32 attack = func_001050d8(sizeof(YsAttackMagic));
     YsAttack* src = (YsAttack*)a0;
     YS__ATTACK_MAGIC__ATTACK_MAGIC(
-        s1,
+        attack,
         (u32)src->field_c,
         a1,
         src->field_20,
         src->field_18,
         src->attack_id);
-    ((YsAttack*)s1)->effect_list = src->effect_list;
-    return s1;
+    ((YsAttack*)attack)->effect_list = src->effect_list;
+    return attack;
 }
 }  // namespace n001a4550
 
@@ -452,14 +452,14 @@ void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) {
 
 // 001a49d8 (from anon/tiny_auto80_queue.cpp)
 namespace n001a49d8 {
-void YS__ATTACK_MAGIC__set_size(f32 a0, f32 a1, u32 a2) asm("YS__ATTACK_MAGIC__set_size");
-void YS__ATTACK_MAGIC__set_size(f32 a0, f32 a1, u32 a2) {
+void YS__ATTACK_MAGIC__set_size(f32 sizeX, f32 sizeY, u32 a2) asm("YS__ATTACK_MAGIC__set_size");
+void YS__ATTACK_MAGIC__set_size(f32 sizeX, f32 sizeY, u32 a2) {
     YsAttackMagic* m = (YsAttackMagic*)a2;
-    m->size_x = a0;
-    if (!(0.0f < a1)) {
-        a1 = a0;
+    m->size_x = sizeX;
+    if (!(0.0f < sizeY)) {
+        sizeY = sizeX;
     }
-    m->size_y = a1;
+    m->size_y = sizeY;
 }
 }  // namespace n001a49d8
 
@@ -577,10 +577,10 @@ V58e* YS__ATTACK_MAGIC__get_reflect_vector(V58e* r, O58e* o) {
 
 // 001a4d40 (from anon/tiny_auto80_queue.cpp)
 namespace n001a4d40 {
-void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 a3, u32 a4) asm("YS__ATTACK_MAGIC__set_reaction_command");
-void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 a3, u32 a4) {
+void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 command, u32 a4) asm("YS__ATTACK_MAGIC__set_reaction_command");
+void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 command, u32 a4) {
     YsAttackMagic* m = (YsAttackMagic*)a2;
-    m->reaction.command = a3;
+    m->reaction.command = command;
     m->reaction.target = (u32)m->base.field_c;
     m->reaction.field_8 = a4;
     m->reaction.field_c = a0;

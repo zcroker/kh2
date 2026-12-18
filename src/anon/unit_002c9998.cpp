@@ -256,17 +256,17 @@ void func_002c9f20(u32 a0) {
 namespace n002c9f60 {
 
 
-void dk__WM_GLANDING_INFO__update(u8* a0) asm("dk__WM_GLANDING_INFO__update");
-void dk__WM_GLANDING_INFO__update(u8* a0) {
-    u8* s1 = a0;
-    u8* t6 = a0 + 188;
+void dk__WM_GLANDING_INFO__update(u8* wmGlandingInfo) asm("dk__WM_GLANDING_INFO__update");
+void dk__WM_GLANDING_INFO__update(u8* wmGlandingInfo) {
+    u8* s1 = wmGlandingInfo;
+    u8* t6 = wmGlandingInfo + 188;
     u8* s0;
 
-    u32 t7 = ((DkWmGlandingInfo*)a0)->flags_18;
+    u32 t7 = ((DkWmGlandingInfo*)wmGlandingInfo)->flags_18;
     t7 = t7 & 1;
     if (t7 != 0) {
-        u32* vt = *(u32**)a0;
-        ((VCall20)vt[5])(a0);
+        u32* vt = *(u32**)wmGlandingInfo;
+        ((VCall20)vt[5])(wmGlandingInfo);
         return;
     }
 

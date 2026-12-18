@@ -83,46 +83,46 @@ void quat_from_axis_angle(f32* a0, f32* a1, f32 a2) asm("_Z20quat_from_axis_angl
 
 // 002e3de0: moved to src/anon/unit_002e2f08.cpp
 
-void quat_from_axis_angle(f32* a0, f32* a1, f32 a2) {
-    f32 v = cosf((u32)a0, (u32)a1);
-    a0[3] = v;
-    f32 s = sinf(a2);
+void quat_from_axis_angle(f32* out, f32* axis, f32 angle) {
+    f32 v = cosf((u32)out, (u32)axis);
+    out[3] = v;
+    f32 s = sinf(angle);
 
-    a0[0] = a1[0] * s;
-    a0[1] = a1[1] * s;
-    a0[2] = a1[2] * s;
+    out[0] = axis[0] * s;
+    out[1] = axis[1] * s;
+    out[2] = axis[2] * s;
 }
 }  // namespace n002e3fa0
 
 // 002e4010 (was src/anon/auto80_199_queue.cpp)
 namespace n002e4010 {
 /*TARGET 002e4010*/
-void quat_from_axis_angle_2(f32* a0, f32* a1, f32 a2) asm("_Z22quat_from_axis_angle_2PfS_f");
-void quat_from_axis_angle_2(f32* a0, f32* a1, f32 a2) {
-    f32 v = cosf((u32)a0, (u32)a1);
-    a0[3] = v;
-    f32 s = sinf(a2);
+void quat_from_axis_angle_2(f32* out, f32* axis, f32 angle) asm("_Z22quat_from_axis_angle_2PfS_f");
+void quat_from_axis_angle_2(f32* out, f32* axis, f32 angle) {
+    f32 v = cosf((u32)out, (u32)axis);
+    out[3] = v;
+    f32 s = sinf(angle);
 
-    a0[0] = a1[0] * s;
-    a0[1] = a1[1] * s;
-    a0[2] = a1[2] * s;
+    out[0] = axis[0] * s;
+    out[1] = axis[1] * s;
+    out[2] = axis[2] * s;
 }
 }  // namespace n002e4010
 
 // 002e4080 (was an unwritten gap): the twin of 0x2e40a8
 namespace n002e4080 {
-void gap_002e4080(u32 a0, u32 a1) asm("gap_002e4080");
-void gap_002e4080(u32 a0, u32 a1) {
-    volatile f32* s = (f32*)a1;
-    f32 f0 = s[3];
-    f32 f1 = s[0];
-    f32 f2 = s[1];
-    f32 f3 = s[2];
-    volatile f32* d = (f32*)a0;
-    d[3] = f0;
-    ((f32*)a0)[0] = f1;
-    d[1] = f2;
-    d[2] = f3;
+void gap_002e4080(u32 dst, u32 src) asm("gap_002e4080");
+void gap_002e4080(u32 dst, u32 src) {
+    volatile f32* s = (f32*)src;
+    f32 w = s[3];
+    f32 x = s[0];
+    f32 y = s[1];
+    f32 z = s[2];
+    volatile f32* d = (f32*)dst;
+    d[3] = w;
+    ((f32*)dst)[0] = x;
+    d[1] = y;
+    d[2] = z;
 }
 }  // namespace n002e4080
 
@@ -150,9 +150,9 @@ void quat_copy(u32 a0, u32 a1) asm("_Z9quat_copyjj");
 
 // 002e3be8: moved to src/anon/unit_002e2f08.cpp
 
-void quat_copy(u32 a0, u32 a1) {
-    f32* s = (f32*)a1;
-    f32* d = (f32*)a0;
+void quat_copy(u32 dst, u32 src) {
+    f32* s = (f32*)src;
+    f32* d = (f32*)dst;
     f32 x = s[0];
     f32 y = s[1];
     f32 z = s[2];
@@ -292,14 +292,14 @@ void func_002e44b8(void* self) {}
 // 002e44c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002e44c0 {
 /*TARGET 002e44c0*/
-u32 vec4_scale(u32 a0, f32 a1) asm("_Z10vec4_scalejf");
-u32 vec4_scale(u32 a0, f32 a1) {  // vec4_scale
-    f32* v = (f32*)a0;  // x, y, z, w
-    v[0] *= a1;
-    v[1] *= a1;
-    v[2] *= a1;
-    v[3] *= a1;
-    return a0;
+u32 vec4_scale(u32 vec, f32 scale) asm("_Z10vec4_scalejf");
+u32 vec4_scale(u32 vec, f32 scale) {  // vec4_scale
+    f32* v = (f32*)vec;  // x, y, z, w
+    v[0] *= scale;
+    v[1] *= scale;
+    v[2] *= scale;
+    v[3] *= scale;
+    return vec;
 }
 }  // namespace n002e44c0
 
@@ -440,10 +440,10 @@ Q1987* quat_slerp(Q1987* out, Q1987* a, Q1987* b, f32 tp)
 // 002e49a8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002e49a8 {
 /*TARGET 002e49a8*/
-f32 vec4_dot_2(u32 a0, u32 a1) asm("_Z10vec4_dot_2jj");
-f32 vec4_dot_2(u32 a0, u32 a1) {  // vec4_dot_2
-    f32* p = (f32*)a0;
-    f32* q = (f32*)a1;
+f32 vec4_dot_2(u32 lhs, u32 rhs) asm("_Z10vec4_dot_2jj");
+f32 vec4_dot_2(u32 lhs, u32 rhs) {  // vec4_dot_2
+    f32* p = (f32*)lhs;
+    f32* q = (f32*)rhs;
     return p[0] * q[0] + p[1] * q[1] + p[2] * q[2] + p[3] * q[3];
 }
 }  // namespace n002e49a8

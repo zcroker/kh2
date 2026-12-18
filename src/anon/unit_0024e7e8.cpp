@@ -22,17 +22,17 @@ void Tz__TTMY__Setup() asm("Tz__TTMY__Setup");
 u32 Tz__TTMY__Control() asm("Tz__TTMY__Control");
 void Tz__TTMY__Draw() asm("Tz__TTMY__Draw");
 /*TARGET 0024e7e8*/
-void TTMY::PauseThread(TASK* a0) {
-    u32 s0 = (u32)a0;
+void TTMY::PauseThread(TASK* task) {
+    u32 taskAddr = (u32)task;
     func_002430d8(D_0035ee00);
-    func_00102448(s0, 1);
+    func_00102448(taskAddr, 1);
     Tz__TTMY__Setup();
     while (1) {
         if (Tz__TTMY__Control() != 0) {
             return;
         }
         Tz__TTMY__Draw();
-        func_00102448(s0, 0);
+        func_00102448(taskAddr, 0);
     }
 }
 }  // Tz
@@ -688,10 +688,10 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 extern "C" u32 Tz__LMMU__Control() asm("Tz__LMMU__Control");
 void Tz__LMMU__Draw() asm("Tz__LMMU__Draw");
 /*TARGET 0024f698*/
-void LMMU::PauseThread(TASK* a0) {
-    u32 s0 = (u32)a0;
+void LMMU::PauseThread(TASK* task) {
+    u32 taskAddr = (u32)task;
     func_002430d8(D_0035ee30);
-    func_00102448(s0, 1);
+    func_00102448(taskAddr, 1);
     Tz__LMMU__Setup();
     func_00242678(12022);
     while (1) {
@@ -700,7 +700,7 @@ void LMMU::PauseThread(TASK* a0) {
             return;
         }
         Tz__LMMU__Draw();
-        func_00102448(s0, 0);
+        func_00102448(taskAddr, 0);
     }
 }
 }  // Tz

@@ -206,14 +206,14 @@ namespace r9 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 _ZN2YS3OBJ9is_attachEv(...) asm("_ZN2YS3OBJ9is_attachEv");
 
-u32 YS__WEAPON__is_equip(u32 a0) {
-    s32 s0 = (u32)0u;
-    if (*(u32*)((YsWeapon*)a0)->motion == 0u) goto L1;
+u32 YS__WEAPON__is_equip(u32 weapon) {
+    s32 result = (u32)0u;
+    if (*(u32*)((YsWeapon*)weapon)->motion == 0u) goto L1;
     if (_ZN2YS3OBJ9is_attachEv() == 0u) goto L0;
 L1:
-    s0 = 1u;
+    result = 1u;
 L0:
-    return (u32)s0;
+    return (u32)result;
 }
 }  // namespace r9
 
@@ -331,9 +331,9 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 u32 enemy_new(u32 a0, u32 a1, float a2) {
-    u32 s0 = _ZN4AREA5AllocEj(2816);
-    YS__ENEMY__ENEMY(s0, a0, a1, a2);
-    return s0;
+    u32 result = _ZN4AREA5AllocEj(2816);
+    YS__ENEMY__ENEMY(result, a0, a1, a2);
+    return result;
 }
 }  // namespace r12
 

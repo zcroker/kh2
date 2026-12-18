@@ -80,24 +80,24 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
-void YS__COMMAND__clear(u32 a0) {
-    ((YsCommand17b*)a0)->id = 0;
+void YS__COMMAND__clear(u32 cmd) {
+    ((YsCommand17b*)cmd)->id = 0;
 
-    u32 s0 = a0;
-    func_00190128((u32)((YsCommand17b*)a0)->queue);
+    u32 cmdCopy = cmd;
+    func_00190128((u32)((YsCommand17b*)cmd)->queue);
 
-    u32 t7 = ((YsCommand17b*)s0)->flags;
+    u32 flags = ((YsCommand17b*)cmdCopy)->flags;
     u32 t6 = (u32)-2;
     u32 t5 = (u32)-3;
-    t7 &= t6;
-    t7 &= t5;
+    flags &= t6;
+    flags &= t5;
     t6 = (u32)-5;
-    t7 &= t6;
+    flags &= t6;
     t5 = (u32)-9;
-    t7 &= t5;
+    flags &= t5;
     t6 = (u32)-17;
-    t7 &= t6;
-    ((YsCommand17b*)s0)->flags = t7;
+    flags &= t6;
+    ((YsCommand17b*)cmdCopy)->flags = flags;
 }
 }  // namespace x0
 
@@ -162,26 +162,26 @@ struct Auto80_199QueueCopy {
     u32 e;
 };
 
-void YS__COMMAND__set(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((YsCommand17b*)a0)->id = (u16)a1;
+void YS__COMMAND__set(u32 cmd, u32 elemId, u32 src, u32 elemArg) {
+    ((YsCommand17b*)cmd)->id = (u16)elemId;
 
-    u32 s0 = a0;
-    u32 v0 = a3;
-    u32 s1 = a2;
+    u32 cmdCopy = cmd;
+    u32 elem = elemArg;
+    u32 srcCopy = src;
 
-    if (a3 == 0) {
-        v0 = YS__COMMAND_ELEM__Get(a1);
+    if (elemArg == 0) {
+        elem = YS__COMMAND_ELEM__Get(elemId);
     }
 
-    u32 t7 = ((YsCommandElem17b*)v0)->kind;
-    ((YsCommand17b*)s0)->kind = (u16)t7;
+    u32 kind = ((YsCommandElem17b*)elem)->kind;
+    ((YsCommand17b*)cmdCopy)->kind = (u16)kind;
 
-    if (s1 == 0) {
-        func_00190128((u32)((YsCommand17b*)s0)->queue);
+    if (srcCopy == 0) {
+        func_00190128((u32)((YsCommand17b*)cmdCopy)->queue);
         return;
     }
 
-    *(Auto80_199QueueCopy*)((YsCommand17b*)s0)->queue = *(Auto80_199QueueCopy*)s1;
+    *(Auto80_199QueueCopy*)((YsCommand17b*)cmdCopy)->queue = *(Auto80_199QueueCopy*)srcCopy;
 }
 }  // namespace x1
 

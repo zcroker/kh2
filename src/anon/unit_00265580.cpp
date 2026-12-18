@@ -526,9 +526,9 @@ void Tz__CmStat__UpdateTopList(void) asm("Tz__CmStat__UpdateTopList");
 void Tz__CmStat__UpdateNew(void) asm("Tz__CmStat__UpdateNew");
 void Tz__CmStat__UpdateHelpMess(void) asm("Tz__CmStat__UpdateHelpMess");
 /*TARGET 00266678*/
-void Tz__CmStat__DrawUpdate(u32 a0, s32 a1) asm("Tz__CmStat__DrawUpdate");
-void Tz__CmStat__DrawUpdate(u32 a0, s32 a1) {
-    if (a1 == 23) Tz__CmStat__UpdateTopList();
+void Tz__CmStat__DrawUpdate(u32 a0, s32 menuId) asm("Tz__CmStat__DrawUpdate");
+void Tz__CmStat__DrawUpdate(u32 a0, s32 menuId) {
+    if (menuId == 23) Tz__CmStat__UpdateTopList();
     Tz__CmStat__UpdateNew();
     Tz__CmStat__UpdateHelpMess();
 }
@@ -897,16 +897,16 @@ s32 func_00266c70(void) asm("func_00266c70");
 union InfoP { Info* p; s32 i; };
 extern InfoP cm_stat_work asm("cm_stat_work");
 /*TARGET 00266df8*/
-void func_00266df8(u32 arg0) asm("func_00266df8");
-void func_00266df8(u32 arg0) {
+void func_00266df8(u32 mode) asm("func_00266df8");
+void func_00266df8(u32 mode) {
     s32 i;
     s32 b;
     cm_stat_work.p->mask = 0;
-    switch (arg0) {
+    switch (mode) {
     case 0: case 7: case 8: case 9:
         for (i = 0; i < 6; i++) cm_stat_work.p->mask |= 1 << i;
         for (i = 10; i < 17; i++) cm_stat_work.p->mask |= 1 << i;
-        if (arg0 == 0) {
+        if (mode == 0) {
             if (func_00266c70()) cm_stat_work.p->mask |= 0x40;
             cm_stat_work.p->mask |= 0x80;
             for (i = 0; i < 7; i++) {
@@ -1205,30 +1205,30 @@ u32 Tz__CmStat__GetSelMsg(...) asm("Tz__CmStat__GetSelMsg");
 u32 func_0028fb28(...) asm("func_0028fb28");
 u32 Tz__CmStat__UpdateTopNew(...) asm("Tz__CmStat__UpdateTopNew");
 /*TARGET 002674f8*/
-u32 CmStat_ChgSelChara(bool a0) asm("_ZN2Tz6CmStat11ChgSelCharaEb");
-u32 CmStat_ChgSelChara(bool a0) {
-    u32 s0 = (u32)a0 & 0xFF;
-    u32 t = func_00257070(23);
-    t = mask_bit_rank(t);
-    u32 v0 = cmstat_mask_count_bits();
-    u32 s1 = t;
-    s32 t6 = (s32)v0 - 1;
+u32 CmStat_ChgSelChara(bool forward) asm("_ZN2Tz6CmStat11ChgSelCharaEb");
+u32 CmStat_ChgSelChara(bool forward) {
+    u32 forwardFlag = (u32)forward & 0xFF;
+    u32 current = func_00257070(23);
+    current = mask_bit_rank(current);
+    u32 count = cmstat_mask_count_bits();
+    u32 sel = current;
+    s32 last = (s32)count - 1;
 
-    if (s0 != 0) {
-        s1 = s1 + 1;
-        if (!((s32)s1 < (s32)v0)) {
-            s1 = 0;
+    if (forwardFlag != 0) {
+        sel = sel + 1;
+        if (!((s32)sel < (s32)count)) {
+            sel = 0;
         }
     } else {
-        s1 = s1 - 1;
-        if ((s32)s1 < 0) {
-            s1 = (u32)t6;
+        sel = sel - 1;
+        if ((s32)sel < 0) {
+            sel = (u32)last;
         }
     }
 
-    u32 idx = cmstat_mask_nth_set_bit(s1);
+    u32 idx = cmstat_mask_nth_set_bit(sel);
     func_00257050(23, idx, 0);
-    func_0028fb28(1, Tz__CmStat__GetSelMsg(s1));
+    func_0028fb28(1, Tz__CmStat__GetSelMsg(sel));
     return Tz__CmStat__UpdateTopNew();
 }
 }  // Tz
@@ -1350,26 +1350,26 @@ void cmequip_bd_reset_itempic(BD_VALUE* bd) { itempicdraw_reset_state(bd); }
 // 002677f0 (was src/anon/auto80_199_queue.cpp)
 namespace n002677f0 {
 /*TARGET 002677f0*/
-u32 cmequip_setup_top_by_mode(u32 a0, u32 a1) asm("_Z25cmequip_setup_top_by_modejj");
-u32 cmequip_setup_top_by_mode(u32 a0, u32 a1) {
-    u32 s0 = a0;
-    u32 s1 = a1;
+u32 cmequip_setup_top_by_mode(u32 mode, u32 chara) asm("_Z25cmequip_setup_top_by_modejj");
+u32 cmequip_setup_top_by_mode(u32 mode, u32 chara) {
+    u32 modeArg = mode;
+    u32 charaArg = chara;
 
-    u16* p = func_002570e0(s0);
+    u16* p = func_002570e0(modeArg);
     func_0028fb28(0, p[9]);
     func_00257050(0, 0, 0);
 
-    if (s0 == 1) {
-        return cmitem_setup_top(s1);
+    if (modeArg == 1) {
+        return cmitem_setup_top(charaArg);
     }
 
-    if (func_00257070(1) != s1) {
+    if (func_00257070(1) != charaArg) {
         func_00257050(2, 0, 0);
-        func_00257050(1, s1, 0);
+        func_00257050(1, charaArg, 0);
     }
 
-    u32 v = func_00281140(cm_top_party_info, s1);
-    func_0028fb68(1, v);
+    u32 partyInfo = func_00281140(cm_top_party_info, charaArg);
+    func_0028fb68(1, partyInfo);
     return Tz__CmEquip__SetupTop();
 }
 }  // namespace n002677f0

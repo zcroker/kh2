@@ -205,32 +205,32 @@ extern "C" void func_0015ace0(u8* o) {
 
 // ---- 0x0015ad28 (src/anon/auto80_199_queue.cpp)
 namespace n0015ad28 {
-void func_0015ad28(u32 a0) asm("_ZN2dk17BILLBOARD_PLACE_M4drawEv");
-void func_0015ad28(u32 a0) {
-    u32 s0 = a0;
-    if (func_00139538(s0) != 0) {
+void func_0015ad28(u32 billboardBaseArg) asm("_ZN2dk17BILLBOARD_PLACE_M4drawEv");
+void func_0015ad28(u32 billboardBaseArg) {
+    u32 billboardBase = billboardBaseArg;
+    if (func_00139538(billboardBase) != 0) {
         return;
     }
-    YS__MESSAGEDRAW__Draw(2, ((DkBillboardBase*)s0)->msg, 256, 192, 0x80ffffff, 0, 4);
+    YS__MESSAGEDRAW__Draw(2, ((DkBillboardBase*)billboardBase)->msg, 256, 192, 0x80ffffff, 0, 4);
 }
 }  // namespace n0015ad28
 
 // ---- 0x0015ad80 (src/anon/auto80_199_queue.cpp)
 namespace n0015ad80 {
 void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("func_00138d60");
-void dk__BILLBOARD__DrawDisableReason(u32 a0, u32 a1, f32 a2) asm("dk__BILLBOARD__DrawDisableReason");
-void dk__BILLBOARD__DrawDisableReason(u32 a0, u32 a1, f32 a2) {
-    u32 s1 = a0;
+void dk__BILLBOARD__DrawDisableReason(u32 billboardDisableReasonArg, u32 a1, f32 timerArg) asm("dk__BILLBOARD__DrawDisableReason");
+void dk__BILLBOARD__DrawDisableReason(u32 billboardDisableReasonArg, u32 a1, f32 timerArg) {
+    u32 billboardDisableReason = billboardDisableReasonArg;
     u32 s2 = a1;
-    f32 f20 = a2;
+    f32 timer = timerArg;
     u32 s0;
     u32 v0;
 
     s0 = func_0013a7e8(1);
     v0 = func_0013d7e0();
-    ((DkBillboardDisableReason*)s1)->timer = f20;
-    func_00138d60(s1, 10000, s0, v0, 47, s2, 0);
-    ((DkBillboardDisableReason*)s1)->msg.font_type = 1;
+    ((DkBillboardDisableReason*)billboardDisableReason)->timer = timer;
+    func_00138d60(billboardDisableReason, 10000, s0, v0, 47, s2, 0);
+    ((DkBillboardDisableReason*)billboardDisableReason)->msg.font_type = 1;
 }
 }  // namespace n0015ad80
 

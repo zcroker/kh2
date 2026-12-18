@@ -191,17 +191,17 @@ u32 halfword_375540_b(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_375540_b
 namespace n002c83c0 {
 
 
-void dk__WM_LANDING_INFO__update(u8* a0) asm("dk__WM_LANDING_INFO__update");
-void dk__WM_LANDING_INFO__update(u8* a0) {
-    u8* s1 = a0;
-    u8* t6 = a0 + 196;
+void dk__WM_LANDING_INFO__update(u8* wmLandingInfo) asm("dk__WM_LANDING_INFO__update");
+void dk__WM_LANDING_INFO__update(u8* wmLandingInfo) {
+    u8* s1 = wmLandingInfo;
+    u8* t6 = wmLandingInfo + 196;
     u8* s0;
 
-    u32 t7 = ((WmLandingInfo*)a0)->flags;
-    t7 = t7 & 1;
-    if (t7 != 0) {
-        u32* vt = *(u32**)a0;
-        ((VCall20)vt[5])(a0);
+    u32 flags = ((WmLandingInfo*)wmLandingInfo)->flags;
+    flags = flags & 1;
+    if (flags != 0) {
+        u32* vt = *(u32**)wmLandingInfo;
+        ((VCall20)vt[5])(wmLandingInfo);
         return;
     }
 
@@ -220,9 +220,9 @@ void dk__WM_LANDING_INFO__update(u8* a0) {
         func_00139510(s0);
     }
 
-    t7 = ((WmLandingInfo*)s1)->flags;
-    t7 = t7 | 1;
-    ((WmLandingInfo*)s1)->flags = t7;
+    flags = ((WmLandingInfo*)s1)->flags;
+    flags = flags | 1;
+    ((WmLandingInfo*)s1)->flags = flags;
     return;
 
 L_fail:
@@ -241,11 +241,11 @@ void func_002c8478(u8* p) { to_236830(((WmLandingInfo*)p)->image); }
 namespace n002c8490 {
 
 
-void dk__WM_LANDING_INFO__leave_req(u8* a0) asm("dk__WM_LANDING_INFO__leave_req");
-void dk__WM_LANDING_INFO__leave_req(u8* a0) {
-    u8* s0 = a0 + 196;
-    u8* s1 = a0 + 1856;
-    u8* s2 = a0 + 2264;
+void dk__WM_LANDING_INFO__leave_req(u8* self) asm("dk__WM_LANDING_INFO__leave_req");
+void dk__WM_LANDING_INFO__leave_req(u8* self) {
+    u8* s0 = self + 196;
+    u8* s1 = self + 1856;
+    u8* s2 = self + 2264;
 
     if (dk_obj2d_is_registered(s0) != 0) {
         func_00139510(s0);
@@ -283,19 +283,19 @@ namespace n002c8550 {
 void func_002c8550(u8* a0) asm("func_002c8550");
 void func_002c8550(u8* a0) {
     u8* s0 = a0;
-    u8* s2 = a0 + 196;
-    s32 s1 = -1;
+    u8* sprite = a0 + 196;
+    s32 sqNum = -1;
 
-    func_00138c10(s2, 154);
-    ((DkSprite*)s2)->sq_num = s1;
+    func_00138c10(sprite, 154);
+    ((DkSprite*)sprite)->sq_num = sqNum;
 
     u8* s3 = s0 + 1856;
     func_00138c10(s3, 74);
-    ((DkSprite*)s3)->sq_num = s1;
+    ((DkSprite*)s3)->sq_num = sqNum;
 
     s0 = s0 + 2264;
     func_00138c10(s0, 67);
-    ((DkSprite*)s0)->sq_num = s1;
+    ((DkSprite*)s0)->sq_num = sqNum;
 }
 }  // namespace n002c8550
 

@@ -165,22 +165,22 @@ s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) {
 // ---- 0x0015b578 (src/anon/auto80_199_queue.cpp)
 namespace n0015b578 {
 void dk__Sprite3D__update(u32 a0) asm("dk__Sprite3D__update");
-void dk__Exp__update(u32 a0) asm("dk__Exp__update");
-void dk__Exp__update(u32 a0) {
+void dk__Exp__update(u32 expLayout) asm("dk__Exp__update");
+void dk__Exp__update(u32 expLayout) {
     u32 s1 = 0;
-    u32 s2 = a0;
-    u32 s0;
+    u32 s2 = expLayout;
+    u32 digits;
     s32 n;
 
-    n = ((DkExpLayout*)a0)->digit_count;
+    n = ((DkExpLayout*)expLayout)->digit_count;
     if (n > 0) {
-        s0 = (u32)((DkExpLayout*)a0)->digits;
+        digits = (u32)((DkExpLayout*)expLayout)->digits;
         do {
-            YI__SEQUENCE__Control(s0);
+            YI__SEQUENCE__Control(digits);
             s1 += 1;
             n = ((DkExpLayout*)s2)->digit_count;
             if ((s32)s1 < n) {
-                s0 += 344;
+                digits += 344;
                 continue;
             }
             break;
@@ -192,18 +192,18 @@ void dk__Exp__update(u32 a0) {
 
 // ---- 0x0015b5d8 (src/anon/auto80_199_queue.cpp)
 namespace n0015b5d8 {
-void func_0015b5d8(u32 a0) asm("_ZN2dk3Exp4drawEv");
-void func_0015b5d8(u32 a0) {
-    u32 s1 = a0;
+void func_0015b5d8(u32 expLayout) asm("_ZN2dk3Exp4drawEv");
+void func_0015b5d8(u32 expLayout) {
+    u32 s1 = expLayout;
     s32 n;
     u32 s3;
-    u32 s2;
-    u32 s0;
+    u32 digitX;
+    u32 digits;
     u32 v;
-    u32 t0;
-    u32 t1;
+    u32 posX;
+    u32 posY;
 
-    n = ((DkExpLayout*)a0)->field_1b0;
+    n = ((DkExpLayout*)expLayout)->field_1b0;
     if (n <= 0) {
         return;
     }
@@ -216,20 +216,20 @@ void func_0015b5d8(u32 a0) {
     if (((DkExpLayout*)s1)->digit_count <= 0) {
         return;
     }
-    s2 = (u32)((DkExpLayout*)s1)->digit_x;
-    s0 = (u32)((DkExpLayout*)s1)->digits;
+    digitX = (u32)((DkExpLayout*)s1)->digit_x;
+    digits = (u32)((DkExpLayout*)s1)->digits;
 
     do {
-        v = *(u32*)s2;
-        t0 = ((DkExpLayout*)s1)->sprite.pos_x;
-        t1 = ((DkExpLayout*)s1)->sprite.pos_y;
+        v = *(u32*)digitX;
+        posX = ((DkExpLayout*)s1)->sprite.pos_x;
+        posY = ((DkExpLayout*)s1)->sprite.pos_y;
         s3 += 1;
-        s2 += 4;
-        ((YiSequence*)s0)->x = t0 + v;
-        ((YiSequence*)s0)->y = t1;
-        YI__SEQUENCE__Draw(s0);
+        digitX += 4;
+        ((YiSequence*)digits)->x = posX + v;
+        ((YiSequence*)digits)->y = posY;
+        YI__SEQUENCE__Draw(digits);
         if ((s32)s3 < ((DkExpLayout*)s1)->digit_count) {
-            s0 += 344;
+            digits += 344;
             continue;
         }
         break;

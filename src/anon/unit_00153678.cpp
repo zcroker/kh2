@@ -274,23 +274,23 @@ void dk__Layout__destroy(W1669VObj* p) {
 // 00153cc8 (was src/anon/auto80_199_queue.cpp)
 namespace n00153cc8 {
 /*TARGET 00153cc8*/
-void func_00153cc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("_Z13func_00153cc8jjjjj");
-void func_00153cc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+void func_00153cc8(u32 layoutArg, u32 textData, u32 a2, u32 a3, u32 a4) asm("_Z13func_00153cc8jjjjj");
+void func_00153cc8(u32 layoutArg, u32 textData, u32 a2, u32 a3, u32 a4) {
     u8 ctx[32];
-    u32 s0 = a0;
+    u32 layout = layoutArg;
     u32 s2 = a2;
     u32 s3 = a3;
     u32 s4 = a4;
 
-    ((DkLayout*)s0)->text_data = a1;
+    ((DkLayout*)layout)->text_data = textData;
 
     func_0023f800(ctx);
-    func_0023fa08(ctx, ((DkLayout*)s0)->text_data);
+    func_0023fa08(ctx, ((DkLayout*)layout)->text_data);
 
     u32 s1 = func_0023f948(ctx, 0);
     u32 v = func_0023f908(ctx, 0);
 
-    Tz__Layout__create(s0, s2, s1, v, s3, s4);
+    Tz__Layout__create(layout, s2, s1, v, s3, s4);
     func_0023f848(ctx);
 }
 }  // namespace n00153cc8

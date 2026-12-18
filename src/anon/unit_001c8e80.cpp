@@ -152,30 +152,30 @@ namespace n001c9110 {
 // Player vtable view: only slot 0x40 (called by LKDASH::check_cancel) is used.
 struct Vt1c9110 { u32 slot[16]; u32 slot_40; };
 typedef char check_Vt1c9110_slot_40[(offsetof(Vt1c9110, slot_40) == 0x40) ? 1 : -1];
-u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 a1) asm("_Z31YS__ACTION_LKDASH__check_canceljj");
-u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 a1) {
-    u32 s16 = a1;
+u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 playerObjArg) asm("_Z31YS__ACTION_LKDASH__check_canceljj");
+u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 playerObjArg) {
+    u32 playerObj = playerObjArg;
     u32 s17 = a0;
 
-    if (id_in_201_204(s17, s16) == 0 && is_field340_eq195(s17, s16) == 0 && YS__MOTION__is_magic_exec(s16 + 320) == 0) {                  
-        return func_0016bd60(s16, 0);
+    if (id_in_201_204(s17, playerObj) == 0 && is_field340_eq195(s17, playerObj) == 0 && YS__MOTION__is_magic_exec(playerObj + 320) == 0) {                  
+        return func_0016bd60(playerObj, 0);
     }
 
-    if (is_field340_eq195(s17, s16) != 0) {
-        u32 t = (u32)((YsPlayerObj*)s16)->command;
+    if (is_field340_eq195(s17, playerObj) != 0) {
+        u32 t = (u32)((YsPlayerObj*)playerObj)->command;
         if ((((YsPlayerCommand*)t)->req_flags & 4) == 0) {
-            return func_0016bd60(s16, 0);
+            return func_0016bd60(playerObj, 0);
         }
     }
 
-    u32 vt = *(u32*)s16;
+    u32 vt = *(u32*)playerObj;
     u32 fn_addr = ((Vt1c9110*)vt)->slot_40;
     Fn001c9110 fn = (Fn001c9110)fn_addr;
-    u32 r = fn(s16);
+    u32 r = fn(playerObj);
     if (r != 0) {
         return r;
     }
-    return func_0016bd60(s16, 0);
+    return func_0016bd60(playerObj, 0);
 }
 }  // namespace n001c9110
 

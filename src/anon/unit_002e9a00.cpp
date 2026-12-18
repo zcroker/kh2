@@ -40,24 +40,24 @@ void Ts__TARGET_SEARCHER__init(T* p, u32 a1) {
 
 // 002e9a38 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002e9a38 {
-u32 scan_records_by_pair(u32* a0, u32 a1, u32 a2) asm("scan_records_by_pair");
-u32 scan_records_by_pair(u32* a0, u32 a1, u32 a2) {
-    s32 t5 = (s32)((TsTargetSearcher*)a0)->count;
+u32 scan_records_by_pair(u32* tsTargetSearcher, u32 a1, u32 a2) asm("scan_records_by_pair");
+u32 scan_records_by_pair(u32* tsTargetSearcher, u32 a1, u32 a2) {
+    s32 count = (s32)((TsTargetSearcher*)tsTargetSearcher)->count;
     s32 t6 = 0;
-    if (t5 <= 0) {
+    if (count <= 0) {
         goto L_fail;
     }
 L_loop:
-    if (((TsTargetSearcher*)a0)->recs[0].obj != a1) {
+    if (((TsTargetSearcher*)tsTargetSearcher)->recs[0].obj != a1) {
         goto L_miss;
     }
-    if (((TsTargetSearcher*)a0)->recs[0].key == a2) {
+    if (((TsTargetSearcher*)tsTargetSearcher)->recs[0].key == a2) {
         return 1;
     }
 L_miss:
     t6 = t6 + 1;
-    if (t6 < t5) {
-        a0 = (u32*)((u8*)a0 + sizeof(TsTargetRec));  // next ring entry
+    if (t6 < count) {
+        tsTargetSearcher = (u32*)((u8*)tsTargetSearcher + sizeof(TsTargetRec));  // next ring entry
         goto L_loop;
     }
 L_fail:
@@ -162,15 +162,15 @@ namespace n002e9cb8 {
 extern "C" u32 func_00190878(...) asm("func_00190878");
 extern "C" u32 func_00190878(...) asm("func_00190878");
 extern "C" u32 func_00190878(...) asm("func_00190878");
-void func_002e9cb8(u8* a0, u32 a1, u32 a2) asm("_ZN2Ts15TARGET_SEARCHER7get_oldEPN2YS6TARGETEi");
-void func_002e9cb8(u8* a0, u32 a1, u32 a2) {
-    u8* t4 = a0;
-    s32 t6 = (s32)(u32)((TsTargetSearcher*)a0)->cur;
-    s32 t5 = ((TsTargetSearcher*)a0)->max;
-    t6 = t6 - (s32)a2;
-    t6 = t6 + t5;
-    t6 = t6 - 1;
-    s32 t7 = t6 % t5;
+void func_002e9cb8(u8* tsTargetSearcher, u32 a1, u32 a2) asm("_ZN2Ts15TARGET_SEARCHER7get_oldEPN2YS6TARGETEi");
+void func_002e9cb8(u8* tsTargetSearcher, u32 a1, u32 a2) {
+    u8* t4 = tsTargetSearcher;
+    s32 cur = (s32)(u32)((TsTargetSearcher*)tsTargetSearcher)->cur;
+    s32 max = ((TsTargetSearcher*)tsTargetSearcher)->max;
+    cur = cur - (s32)a2;
+    cur = cur + max;
+    cur = cur - 1;
+    s32 t7 = cur % max;
     t4 = t4 + ((u32)t7 << 3);
     func_00190878(a1, ((TsTargetSearcher*)t4)->recs[0].obj, ((TsTargetSearcher*)t4)->recs[0].key);
 }

@@ -112,19 +112,19 @@ namespace n001ca830 {
 struct PrizeV { u8 pad_0[0x14]; u8 f_14; u8 pad_15[0x13]; u32 f_28; };
 void prize_try_collect(u32, u8* a1) asm("_Z17prize_try_collectjPh");
 extern u32 ys_player asm("ys_player");
-void prize_try_collect(u32, u8* a1) {
+void prize_try_collect(u32, u8* prizeV) {
     u32 s0 = ys_player;
     if (YS__OBJ__is_exist(s0) == 0) {
         return;
     }
-    if ((((PrizeV*)a1)->f_28 & 1u) == 0) {
+    if ((((PrizeV*)prizeV)->f_28 & 1u) == 0) {
         return;
     }
-    if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)((u32)a1, s0, 0.0f, 0.0f) == 0) {
+    if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)((u32)prizeV, s0, 0.0f, 0.0f) == 0) {
         return;
     }
-    YS__PRIZEEFFECT__get(a1, s0, 0);
-    func_001d86a0(D_0036e128[(u32)((PrizeV*)a1)->f_14], 0);
+    YS__PRIZEEFFECT__get(prizeV, s0, 0);
+    func_001d86a0(D_0036e128[(u32)((PrizeV*)prizeV)->f_14], 0);
 }
 }  // namespace n001ca830
 

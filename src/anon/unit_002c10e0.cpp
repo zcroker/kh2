@@ -309,8 +309,8 @@ void dk__WM_TOTAL_INFO__start() {
     if (func_00361a90 != 0) {
         return;
     }
-    SysAllocator* a0 = dk_obj2d_heap->alloc;
-    u32 v0 = ((u32(*)(SysAllocator*, u32, u32))a0->vt->fn_0)(a0, sizeof(WmTotalInfo), 0);
+    SysAllocator* alloc = dk_obj2d_heap->alloc;
+    u32 v0 = ((u32(*)(SysAllocator*, u32, u32))alloc->vt->fn_0)(alloc, sizeof(WmTotalInfo), 0);
     dk__WM_TOTAL_INFO__WM_TOTAL_INFO(v0);
 }
 }  // namespace n002c1750

@@ -166,10 +166,10 @@ u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0019ed78 from src/anon/tiny_auto80_queue.cpp
 namespace n0019ed78 {
 void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
-void func_0019ed78(u32 a0, f32 a1) asm("_Z13func_0019ed78jf");
-void func_0019ed78(u32 a0, f32 a1) {
-    f32 f14 = a1;
-    YS__FADE__start((u32)((s32)a0 + (28)), *(f32*)((u32)a0 + (s32)(28)), 0.0f, f14);
+void func_0019ed78(u32 blur, f32 duration) asm("_Z13func_0019ed78jf");
+void func_0019ed78(u32 blur, f32 duration) {
+    f32 durationArg = duration;
+    YS__FADE__start((u32)((s32)blur + (28)), *(f32*)((u32)blur + (s32)(28)), 0.0f, durationArg);
 }
 }  // namespace n0019ed78
 
@@ -184,26 +184,26 @@ struct Blur {
     f32 fade;              // 0x1c YS::FADE, its first word is the current value
 };
 typedef char check_Blur_fade[((u32)&((Blur*)0)->fade == 0x1c) ? 1 : -1];
-void YS__BLUR__exec(u32 a0) asm("_Z14YS__BLUR__execj");
-void YS__BLUR__exec(u32 a0) {
-    u32 *s0 = (u32 *)a0;
+void YS__BLUR__exec(u32 blurArg) asm("_Z14YS__BLUR__execj");
+void YS__BLUR__exec(u32 blurArg) {
+    u32 *blur = (u32 *)blurArg;
     u32 t7;
     f32 f1;
     f32 f0;
     s32 i0;
 
-    t7 = s0[0];
+    t7 = blur[0];
     t7 = t7 & 1;
     if (t7 == 0) {
         return;
     }
-    YS__FADE__exec((void *)((u8 *)s0 + 28));                             
-    f1 = ((Blur *)s0)->fade;
+    YS__FADE__exec((void *)((u8 *)blur + 28));                             
+    f1 = ((Blur *)blur)->fade;
     if (f1 == 0.0f) {
-        YS__BLUR__stop((u32)s0);
+        YS__BLUR__stop((u32)blur);
         return;
     }
-    i0 = ((Blur *)s0)->field_8;
+    i0 = ((Blur *)blur)->field_8;
     f0 = (f32)i0;
     f0 = f0 * f1;
     i0 = (s32)f0;

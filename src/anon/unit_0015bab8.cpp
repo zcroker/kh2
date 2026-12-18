@@ -213,10 +213,10 @@ extern u8 D_0034ae80 asm("D_0034ae80");
 void dk_radar_destroy(void) asm("_Z16dk_radar_destroyv");
 void dk_radar_destroy(void) {
     u32 s0 = (u32)&D_0034ae80;
-    u32 t7 = *(u32*)((u32)s0 + (s32)(0));
-    if (t7 != 0u) {
-        u32 a0 = t7;
-        u32 t6 = ((u32*)((DkRadar*)t7)->base.vtbl)[4];
+    u32 radar = *(u32*)((u32)s0 + (s32)(0));
+    if (radar != 0u) {
+        u32 a0 = radar;
+        u32 t6 = ((u32*)((DkRadar*)radar)->base.vtbl)[4];
         ((void(*)(u32))t6)(a0);
         *(u32*)((u32)s0 + (s32)(0)) = 0u;
     }
@@ -243,9 +243,9 @@ extern u8 D_0034ae80 asm("D_0034ae80");
 extern u8 D_0034ae80 asm("D_0034ae80");
 void dk_radar_disable(void) asm("_Z16dk_radar_disablev");
 void dk_radar_disable(void) {
-    u32 t7 = *(u32*)(u32)&D_0034ae80;
-    if (t7 != 0u) {
-        ((DkRadar*)t7)->enabled = (u8)0u;
+    u32 radar = *(u32*)(u32)&D_0034ae80;
+    if (radar != 0u) {
+        ((DkRadar*)radar)->enabled = (u8)0u;
     }
 }
 }  // namespace n0015c210

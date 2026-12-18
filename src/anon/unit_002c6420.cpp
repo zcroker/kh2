@@ -321,11 +321,11 @@ void worldmap__ObjCamera__create(u32 a0, u32 a1) {
     u32 s1 = a0;
     u32 s2 = a1;
 
-    u32 s0 = func_001050d8(160);
-    worldmap__ObjCamera__ctor_2(s0, s1, s2);
+    u32 camera = func_001050d8(160);
+    worldmap__ObjCamera__ctor_2(camera, s1, s2);
 
-    u32 v0 = func_002c6218();
-    worldmap__CameraManager__append(v0, 0, s0);
+    u32 manager = func_002c6218();
+    worldmap__CameraManager__append(manager, 0, camera);
 }
 }
 

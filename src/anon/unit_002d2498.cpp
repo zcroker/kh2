@@ -304,22 +304,22 @@ extern u8 ti_mg_oarashi_gim_obj_vtable asm("ti_mg_oarashi_gim_obj_vtable");
 void func_002d2948(u8* a0) asm("_Z13func_002d2948Ph");
 // 0x002ce870: definition moved into src/taito/path.cpp
 
-void func_002d2948(u8* a0) {
-    u8* s0 = a0;
+void func_002d2948(u8* self) {
+    u8* obj = self;
 
-    obj_init_field1416_bit800((u32)a0);  // obj_init_field1416_bit800
+    obj_init_field1416_bit800((u32)self);  // obj_init_field1416_bit800
 
-    MGOGimObj* g = (MGOGimObj*)s0;
+    MGOGimObj* g = (MGOGimObj*)obj;
     g->vtable = (u8*)(&ti_mg_oarashi_gim_obj_vtable);
     Ti__LFlag__set(g->lflag, 1, 0);
 
-    u32 t7 = g->flags_10c;
-    u32 t6 = g->flags_108;
-    t7 = t7 | 0x8000;
+    u32 flagsHi = g->flags_10c;
+    u32 flagsLo = g->flags_108;
+    flagsHi = flagsHi | 0x8000;
     g->field_b24 = 0;
-    t6 = t6 | 0x1;
-    g->flags_10c = t7;
-    g->flags_108 = t6;
+    flagsLo = flagsLo | 0x1;
+    g->flags_10c = flagsHi;
+    g->flags_108 = flagsLo;
 }
 }  // namespace n002d2948
 
@@ -327,23 +327,23 @@ void func_002d2948(u8* a0) {
 namespace n002d29a8 {
 extern u8 ti_mg_oarashi_gim_obj_vtable asm("ti_mg_oarashi_gim_obj_vtable");
 /*TARGET 002d29a8*/
-void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* a0) asm("_Z36Ti__MGOarashiGimObj__MGOarashiGimObjPh");
-void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* a0) {
-    u8* s0 = a0;
+void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* self) asm("_Z36Ti__MGOarashiGimObj__MGOarashiGimObjPh");
+void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* self) {
+    u8* obj = self;
 
-    obj_init_field1416_bit800((u32)a0);  // obj_init_field1416_bit800
+    obj_init_field1416_bit800((u32)self);  // obj_init_field1416_bit800
 
-    MGOGimObj* g = (MGOGimObj*)s0;
+    MGOGimObj* g = (MGOGimObj*)obj;
     g->vtable = (u8*)(&ti_mg_oarashi_gim_obj_vtable);
     Ti__LFlag__set(g->lflag, 1, 0);
 
-    u32 t7 = g->flags_10c;
-    u32 t6 = g->flags_108;
-    t7 = t7 | 0x8000;
+    u32 flagsHi = g->flags_10c;
+    u32 flagsLo = g->flags_108;
+    flagsHi = flagsHi | 0x8000;
     g->field_b24 = 0;
-    t6 = t6 | 0x1;
-    g->flags_10c = t7;
-    g->flags_108 = t6;
+    flagsLo = flagsLo | 0x1;
+    g->flags_10c = flagsHi;
+    g->flags_108 = flagsLo;
 }
 }  // namespace n002d29a8
 
@@ -1292,14 +1292,14 @@ u32 func_002d1260(...) asm("func_002d1260");
 // is_field340_eq151
 extern "C" void Ti__MGOarashiPiglet__set_field3100(...) asm("Ti__MGOarashiPiglet__set_field3100");
 /*TARGET 002d4290*/
-void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 a0) asm("_Z41YS__OBJ__VTABLE_MGOarashiPiglet___destroyj");
-void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 a0) {
-    u32 s0 = a0;
-    u32 p = func_002d1260(a0);
-    if (p != 0) {
-        Ti__MGOarashiPiglet__set_field3100(p, 0);
+void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 self) asm("_Z41YS__OBJ__VTABLE_MGOarashiPiglet___destroyj");
+void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 self) {
+    u32 obj = self;
+    u32 piglet = func_002d1260(self);
+    if (piglet != 0) {
+        Ti__MGOarashiPiglet__set_field3100(piglet, 0);
     }
-    Ti__MGObj___OVR__destroy(s0);
+    Ti__MGObj___OVR__destroy(obj);
 }
 }  // namespace n002d4290
 

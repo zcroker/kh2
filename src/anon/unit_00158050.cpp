@@ -36,10 +36,10 @@ void gauge_one_send_ztest_always() {
     cache_buff_handle_release(p);
 }
 
-void dk__GAUGE_ONE__draw(u32 a0) asm("dk__GAUGE_ONE__draw");
-void dk__GAUGE_ONE__draw(u32 a0) {
-    u32 s0 = a0;
-    if (((DkGaugeOneLayout*)a0)->draw_z != 0) {
+void dk__GAUGE_ONE__draw(u32 gaugeOneLayout) asm("dk__GAUGE_ONE__draw");
+void dk__GAUGE_ONE__draw(u32 gaugeOneLayout) {
+    u32 s0 = gaugeOneLayout;
+    if (((DkGaugeOneLayout*)gaugeOneLayout)->draw_z != 0) {
         gauge_one_send_ztest_always();
         YiSequence* p = &((DkGaugeOneLayout*)s0)->sprite.seq;
         u32 m = 0xfffffffd;
@@ -61,24 +61,24 @@ s32 YS__SHEET__is_mpdrive(u32) asm("_Z21YS__SHEET__is_mpdrivejjjj");
 void dk__Obj2D__localHideByOwner(u32) asm("dk__Obj2D__localHideByOwner");
 void dk__Obj2D__localShowGroup(u32) asm("dk__Obj2D__localShowGroup");
 
-u32 func_00158138(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2dk11GAUGE_PARTY6createEPN2YS3OBJEii");
-u32 func_00158138(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 func_00158138(u32 a0, u32 btlObj, u32 slot, u32 groupBase) asm("_ZN2dk11GAUGE_PARTY6createEPN2YS3OBJEii");
+u32 func_00158138(u32 a0, u32 btlObj, u32 slot, u32 groupBase) {
     u32 s0 = a0;
     DkGaugePartyLayout* g = (DkGaugePartyLayout*)a0;
     u32 v;
 
-    g->group_base = a3;
-    g->slot = a2;
-    *(u32*)&g->obj = a1;
+    g->group_base = groupBase;
+    g->slot = slot;
+    *(u32*)&g->obj = btlObj;
     g->prev_hp_status = 0;
     g->hp_status = 0;
     g->field_20 = 0;
     g->mp_drive = 0;
 
-    if (a1 != 0) {
-        u32 t6 = *(u32*)*(u32*)&((YsBtlObj*)a1)->sheet_p;
-        g->field_28 = t6;
-        g->field_24 = t6;
+    if (btlObj != 0) {
+        u32 sheetP = *(u32*)*(u32*)&((YsBtlObj*)btlObj)->sheet_p;
+        g->field_28 = sheetP;
+        g->field_24 = sheetP;
     } else {
         g->field_28 = 0;
         g->field_24 = 0;
@@ -90,34 +90,34 @@ u32 func_00158138(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 u32 isAlertStart(u8* p) asm("_ZN2dk11GAUGE_PARTY12isAlertStartEv");
 u32 isAlertStart(u8* p) {
-    u32 t4 = ((DkGaugePartyLayout*)p)->prev_hp_status;
-    u32 v0 = 0;
-    if (t4 != 1) {
+    u32 prevHpStatus = ((DkGaugePartyLayout*)p)->prev_hp_status;
+    u32 result = 0;
+    if (prevHpStatus != 1) {
         if (((DkGaugePartyLayout*)p)->hp_status == 1) {
             return 1;
         }
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }
 
 u32 isAlertEnd(u8* p) asm("_ZN2dk11GAUGE_PARTY10isAlertEndEv");
 u32 isAlertEnd(u8* p) {
-    u32 t4 = ((DkGaugePartyLayout*)p)->prev_hp_status;
-    u32 v0 = 0;
-    if (t4 == 1) {
-        if (((DkGaugePartyLayout*)p)->hp_status != t4) {
+    u32 prevHpStatus = ((DkGaugePartyLayout*)p)->prev_hp_status;
+    u32 result = 0;
+    if (prevHpStatus == 1) {
+        if (((DkGaugePartyLayout*)p)->hp_status != prevHpStatus) {
             return 1;
         }
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }
 
-void func_001581f8(u32 a0) asm("_ZN2dk11GAUGE_PARTY12calcHPStatusEv");
-void func_001581f8(u32 a0) {
-    DkGaugePartyLayout* s0 = (DkGaugePartyLayout*)a0;
-    u32 p = (u32)((DkGaugePartyLayout*)a0)->obj;
+void func_001581f8(u32 gaugePartyLayout) asm("_ZN2dk11GAUGE_PARTY12calcHPStatusEv");
+void func_001581f8(u32 gaugePartyLayout) {
+    DkGaugePartyLayout* s0 = (DkGaugePartyLayout*)gaugePartyLayout;
+    u32 p = (u32)((DkGaugePartyLayout*)gaugePartyLayout)->obj;
     s0->prev_hp_status = s0->hp_status;
     if (dk__GAUGE_STATUS__isDead(p) != 0) {
         s0->hp_status = 2;
@@ -145,11 +145,11 @@ u32 getGroup(u8* p) {
     return (u32)((s32)v + 3);
 }
 
-void func_001582a8(u32 a0) asm("_ZN2dk11GAUGE_PARTY8checkObjEv");
-void func_001582a8(u32 a0) {
-    u32 s0 = a0;
-    u32 v = func_00158290(s0);
-    if (((DkGaugePartyLayout*)s0)->obj == 0) {
+void func_001582a8(u32 gaugePartyLayoutArg) asm("_ZN2dk11GAUGE_PARTY8checkObjEv");
+void func_001582a8(u32 gaugePartyLayoutArg) {
+    u32 gaugePartyLayout = gaugePartyLayoutArg;
+    u32 v = func_00158290(gaugePartyLayout);
+    if (((DkGaugePartyLayout*)gaugePartyLayout)->obj == 0) {
         return dk__Obj2D__localHideByOwner(v);
     }
     if (v != 3) {

@@ -372,22 +372,22 @@ u32 func_00258cd8(...) asm("func_00258cd8");
 u32 func_00258c18(...) asm("func_00258c18");
 /*TARGET 002887c8*/
 u32 MenuBasic::isExistFade() {
-    u32 t5 = 0;
+    u32 result = 0;
 
     if (func_00258cd8() != 0) {
-        t5 = func_00258c18();
+        result = func_00258c18();
         goto ret;
     }
 
     {
         u32 t7 = menu_basic_fade_sprite;
         if (t7 != 0) {
-            t5 = dk_obj2d_is_registered(t7);
+            result = dk_obj2d_is_registered(t7);
         }
     }
 
 ret:
-    return t5;
+    return result;
 }
 }  // Tz
 
@@ -398,15 +398,15 @@ u32 func_00258cd8(...) asm("func_00258cd8");
 u32 func_00258c48(...) asm("func_00258c48");
 /*TARGET 00288820*/
 u32 MenuBasic::CheckFade() {
-    u32 v0;
+    u32 result;
     if (func_00258cd8() != 0u) {
-        v0 = func_00258c48();
+        result = func_00258c48();
     } else {
         dk_obj2d_is_registered(*(u32*)((u8*)&menu_basic_fade_sprite));
         u32 t6 = *(u32*)((u8*)&menu_basic_fade_sprite);
-        v0 = (*(u32*)(t6 + 388u)) == 1u;
+        result = (*(u32*)(t6 + 388u)) == 1u;
     }
-    return v0;
+    return result;
 }
 }  // Tz
 
@@ -437,11 +437,11 @@ s32 func_00103398(u32) asm("func_00103398");
 /*TARGET 002888c8*/
 s32 MenuBasic::GetMenuId() {
     s32 a0 = (s16)D_0035f32a;
-    s32 v0 = -1;
+    s32 result = -1;
     if (a0 >= 0) {
-        v0 = (s32)func_00103398((u32)a0);
+        result = (s32)func_00103398((u32)a0);
     }
-    return v0;
+    return result;
 }
 }  // Tz
 

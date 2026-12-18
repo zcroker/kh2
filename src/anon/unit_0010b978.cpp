@@ -299,12 +299,12 @@ class Friend;
 /*TARGET 0010c778*/
 u32 Friend::getObjObserver() {
     FriendObj10b978* f = reinterpret_cast<FriendObj10b978*>(this);
-    u32 r2 = f->obj_observer;
-    if (r2 == 0u) {
+    u32 objObserver = f->obj_observer;
+    if (objObserver == 0u) {
         ObjObserver_Create(&f->obj_observer);
-        r2 = f->obj_observer;
+        objObserver = f->obj_observer;
     }
-    return r2;
+    return objObserver;
 }
 }  // kn
 
@@ -591,17 +591,17 @@ namespace n0010cc80 {
 u32 kn_friend_can_attack_target(u8* a0) asm("_Z27kn_friend_can_attack_targetPh");
 u32 kn_friend_can_attack_target(u8* a0) {
     FriendObj10b978* f = (FriendObj10b978*)a0;
-    u8* s0 = (u8*)&f->target;
-    u32 s1 = 0;
+    u8* target = (u8*)&f->target;
+    u32 result = 0;
 
     if ((f->flags_b7c & 0x40) == 0) {
-        if (kn__Friend__is_active_enemy_target(s0) != 0) {
-            u32 v0 = func_001901c0(s0);
-            s1 = (v0 != 0);
+        if (kn__Friend__is_active_enemy_target(target) != 0) {
+            u32 v0 = func_001901c0(target);
+            result = (v0 != 0);
         }
     }
 
-    return s1;
+    return result;
 }
 }  // namespace n0010cc80
 

@@ -166,11 +166,11 @@ namespace n002dd968 {
 void mgjumpplayer_override_cmd565(u32 a0) asm("_Z28mgjumpplayer_override_cmd565j");
 // 0x002da8f0: definition moved into src/anon/unit_002da040.cpp
 
-void mgjumpplayer_override_cmd565(u32 a0) {
+void mgjumpplayer_override_cmd565(u32 playerObj) {
     u32 scratch[8];
     func_00190128(scratch);
-    func_00190878(scratch, a0, 0);
-    YS__PLAYER_COMMAND__override((u32)((YsPlayerObj*)a0)->command, 1, 565, scratch, 1, 100);
+    func_00190878(scratch, playerObj, 0);
+    YS__PLAYER_COMMAND__override((u32)((YsPlayerObj*)playerObj)->command, 1, 565, scratch, 1, 100);
 }
 }  // namespace n002dd968
 

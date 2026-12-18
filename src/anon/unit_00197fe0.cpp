@@ -62,21 +62,21 @@ void YS__OBJENTRY__actor_obj_ctor(u8* o, u32* a, u32 b, u32 c) {
 
 struct JS_198040 { u8 pad[0x26]; u16 h[7]; };
 JS_198040* get_data_1c7cc10(void);
-u16 func_00198040(s32 a0) {
+u16 func_00198040(s32 kind) {
     JS_198040* p = get_data_1c7cc10();
-    u16 r;
-    if (a0 == 1) {
+    u16 result;
+    if (kind == 1) {
         switch (D_0032f054) {
-        case 1: r = p->h[1]; break;
-        default: r = p->h[0]; break;
-        case 2: r = p->h[2]; break;
-        case 3: r = p->h[3]; break;
-        case 4: r = p->h[4]; break;
-        case 5: r = p->h[5]; break;
-        case 6: r = p->h[6]; break;
+        case 1: result = p->h[1]; break;
+        default: result = p->h[0]; break;
+        case 2: result = p->h[2]; break;
+        case 3: result = p->h[3]; break;
+        case 4: result = p->h[4]; break;
+        case 5: result = p->h[5]; break;
+        case 6: result = p->h[6]; break;
         }
-    } else r = 0;
-    return r;
+    } else result = 0;
+    return result;
 }
 }
 
@@ -86,52 +86,52 @@ public:
     STDOBJ(u32* a1, s32 a2, s32 a3);
 };
 
-STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
+STDOBJ::STDOBJ(u32* objEntry, s32 a2, s32 a3) {
     u8* p = (u8*)this;
-    u8* s0 = p + 0x9BC;
-    YsObjRes* s2 = &((StdObj*)p)->res;
-    YS__OBJ__OBJ(p, *a1, a1, a2, a3);
+    u8* voice = p + 0x9BC;
+    YsObjRes* res = &((StdObj*)p)->res;
+    YS__OBJ__OBJ(p, *objEntry, objEntry, a2, a3);
     *(s32*)&((StdObj*)p)->se_bank = 0;
     ((StdObj*)p)->voice = 0;
     ((StdObj*)p)->vt = (u32)ys_stdobj_vtable;
-    *(s32*)&((YsVoice*)s0)->request_id = -1;
-    *(s32*)&((YsVoice*)s0)->field_14 = 0x1800;
-    *(s32*)&((YsVoice*)s0)->active = 0;
-    *(s32*)&((YsVoice*)s0)->request_priority = 0;
-    *(s32*)&((YsVoice*)s0)->field_10 = 0;
+    *(s32*)&((YsVoice*)voice)->request_id = -1;
+    *(s32*)&((YsVoice*)voice)->field_14 = 0x1800;
+    *(s32*)&((YsVoice*)voice)->active = 0;
+    *(s32*)&((YsVoice*)voice)->request_priority = 0;
+    *(s32*)&((YsVoice*)voice)->field_10 = 0;
     ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[0]);
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[1]);
     *(s32*)&((StdObj*)p)->flags_588 |= 1;
-    if (s2->bar != 0) {
-        u8* v = (u8*)bar_find_nth(s2->bar, 0x12, 0);
+    if (res->bar != 0) {
+        u8* v = (u8*)bar_find_nth(res->bar, 0x12, 0);
         if (v != 0 && ((BarEntry*)v)->data != 0) {
             ryj__PAX__init(&((StdObj*)p)->pax, ((BarEntry*)v)->data);
         }
-        v = (u8*)bar_find_nth(s2->bar, 0x22, 0);
+        v = (u8*)bar_find_nth(res->bar, 0x22, 0);
         if (v != 0) {
             s32 t = ((BarEntry*)v)->data;
             if (t != 0) {
-                *(s32*)&((YsVoice*)s0)->request_priority = 0;
-                *(s32*)&((YsVoice*)s0)->request_id = -1;
-                *(s32*)&((YsVoice*)s0)->field_14 = 0x1800;
-                *(s32*)&((YsVoice*)s0)->field_10 = 0;
+                *(s32*)&((YsVoice*)voice)->request_priority = 0;
+                *(s32*)&((YsVoice*)voice)->request_id = -1;
+                *(s32*)&((YsVoice*)voice)->field_14 = 0x1800;
+                *(s32*)&((YsVoice*)voice)->field_10 = 0;
                 ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
-                ((YsVoice*)s0)->data = (void*)t;  // a pointer field: no alias with the int stores
-                *(s32*)&((YsVoice*)s0)->active = 2;
-                ((StdObj*)p)->voice = (u32)s0;
+                ((YsVoice*)voice)->data = (void*)t;  // a pointer field: no alias with the int stores
+                *(s32*)&((YsVoice*)voice)->active = 2;
+                ((StdObj*)p)->voice = (u32)voice;
             }
         }
-        *(s32*)&((StdObj*)p)->se_bank = obj_get_payload(s2->bar);
-        v = (u8*)bar_find_nth(s2->bar, 0x26, 0);
+        *(s32*)&((StdObj*)p)->se_bank = obj_get_payload(res->bar);
+        v = (u8*)bar_find_nth(res->bar, 0x26, 0);
         if (v != 0 && ((BarEntry*)v)->data != 0) {
             YsObjOcc* q = &((StdObj*)p)->occ;
-            YS__OBJOCC__init(q, ((BarEntry*)v)->data, (u8)((((YsObjEntry*)a1)->flags16 >> 6) & 1));
+            YS__OBJOCC__init(q, ((BarEntry*)v)->data, (u8)((((YsObjEntry*)objEntry)->flags16 >> 6) & 1));
             ((StdObj*)p)->field_60c = q->field_c;
         }
     }
-    if (s2->bar_14 != 0) {
-        YS__MOTION__set_mset(((StdObj*)p)->motion, s2->bar_14);
+    if (res->bar_14 != 0) {
+        YS__MOTION__set_mset(((StdObj*)p)->motion, res->bar_14);
     }
     u16 h = ((StdObj*)p)->entry->field_4e;
     if (h != 0) {
@@ -149,28 +149,28 @@ void YS__STDOBJ___OVR_initialize(u8* p) {
     YS__OBJ___OVR_initialize(p);
 }
 
-s32 YS__STDOBJ___OVR__destroy(u8* s0) {
-    u8* s1 = (u8*)&((StdObj*)s0)->pax;
-    motion_release(((StdObj*)s0)->motion);
-    if (((StdObj*)s0)->pax != 0) {
-        ryj__PAX__kill_all(s1);
-        ryj__PAX__ensure(s1);
+s32 YS__STDOBJ___OVR__destroy(u8* stdObj) {
+    u8* pax = (u8*)&((StdObj*)stdObj)->pax;
+    motion_release(((StdObj*)stdObj)->motion);
+    if (((StdObj*)stdObj)->pax != 0) {
+        ryj__PAX__kill_all(pax);
+        ryj__PAX__ensure(pax);
     }
-    return YS__OBJ___OVR__destroy(s0);
+    return YS__OBJ___OVR__destroy(stdObj);
 }
 
-s32 YS__STDOBJ___OVR_check_leave(u8* s0) {
-    if (YS__OBJ___OVR_check_leave(s0) == 0) {
+s32 YS__STDOBJ___OVR_check_leave(u8* stdObj) {
+    if (YS__OBJ___OVR_check_leave(stdObj) == 0) {
         return 0;
     }
     s32 r = 0;
-    if (((StdObj*)s0)->pax != 0) {
-        if (((StdObj*)s0)->pax_8c != 0) {
+    if (((StdObj*)stdObj)->pax != 0) {
+        if (((StdObj*)stdObj)->pax_8c != 0) {
             return r;
         }
     }
-    ((void (*)(u8*))to_1b0250_field)(s0);
-    u32 p = ((StdObj*)s0)->voice;
+    ((void (*)(u8*))to_1b0250_field)(stdObj);
+    u32 p = ((StdObj*)stdObj)->voice;
     if (p != 0) {
         if (YS__VOICE__is_play(p) != 0) {
             return r;
@@ -203,10 +203,10 @@ void YS__STDOBJ___OVR_voice(u8* self, u32 a1, u32 a2) {
     }
 }
 
-void to_1b0250_field(u8* a0, u32 a1, u32 a2, u32 a3) {
-    u32 t7 = ((StdObj*)a0)->voice;
-    if (t7 != 0) {
-        YS__VOICE__exec(t7, a1, a2, a3);
+void to_1b0250_field(u8* stdObj, u32 a1, u32 a2, u32 a3) {
+    u32 voice = ((StdObj*)stdObj)->voice;
+    if (voice != 0) {
+        YS__VOICE__exec(voice, a1, a2, a3);
     }
 }
 }
@@ -239,17 +239,17 @@ s32 YS__STDOBJ__get_camera_data(u8* o, s8* b) {
 }
 }
 
-s32 YS__STDOBJ__start_camera(u8* a0, s8* a1, u32 a2, u32) asm("_Z24YS__STDOBJ__start_camerajjjj");
-s32 YS__STDOBJ__start_camera(u8* a0, s8* a1, u32 a2, u32) {
-    s32 s2 = YS__STDOBJ__get_camera_data(a0, a1);
-    u8* s1 = (u8*)&((StdObj*)a0)->pax;
-    u8* s3 = func_001050d8(176);
-    YS__EVENT__EVENT(s3, 11, s2);
-    ((StdEvent*)s3)->pax = s1;
+s32 YS__STDOBJ__start_camera(u8* stdObj, s8* a1, u32 a2, u32) asm("_Z24YS__STDOBJ__start_camerajjjj");
+s32 YS__STDOBJ__start_camera(u8* stdObj, s8* a1, u32 a2, u32) {
+    s32 cameraData = YS__STDOBJ__get_camera_data(stdObj, a1);
+    u8* pax = (u8*)&((StdObj*)stdObj)->pax;
+    u8* stdEvent = func_001050d8(176);
+    YS__EVENT__EVENT(stdEvent, 11, cameraData);
+    ((StdEvent*)stdEvent)->pax = pax;
     if (a2 != 0) {
-        YS__EVENT__set_camera_target(s3, a2);
+        YS__EVENT__set_camera_target(stdEvent, a2);
     }
-    return YS__EVENT__start(s3);
+    return YS__EVENT__start(stdEvent);
 }
 
 namespace YS {

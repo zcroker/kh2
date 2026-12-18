@@ -550,9 +550,9 @@ void Tz__JmAlbum__MovePage(s32 dir) {
 namespace n00298e20 {
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 /*TARGET 00298e20*/
-void Tz__JmAlbum__DrawUpdate(u32 a0, s32 a1) asm("Tz__JmAlbum__DrawUpdate");
-void Tz__JmAlbum__DrawUpdate(u32 a0, s32 a1) {
-    if (a1 == 4) Tz__JmAlbum__UpdateNewMark();
+void Tz__JmAlbum__DrawUpdate(u32 a0, s32 menuId) asm("Tz__JmAlbum__DrawUpdate");
+void Tz__JmAlbum__DrawUpdate(u32 a0, s32 menuId) {
+    if (menuId == 4) Tz__JmAlbum__UpdateNewMark();
 }
 }  // namespace n00298e20
 
@@ -578,8 +578,8 @@ void Tz__JmAlbum__UpdateMess(void) {
     u8* s = func_002766d0() + 3376;
     v = func_002983d8(D_0035f598[D_0035f5a0 + 2]);
     ((DkSpriteMessage*)s)->text = func_00192048(((JmAlbumEntry*)v)->msg_id);
-    u8* s2 = func_002891b8(jiminy_list_sel, 0);
-    ((DkSpriteMessage*)s2)->text = func_00192048(((JmAlbumEntry*)v)->field_a);
+    u8* spriteMessage = func_002891b8(jiminy_list_sel, 0);
+    ((DkSpriteMessage*)spriteMessage)->text = func_00192048(((JmAlbumEntry*)v)->field_a);
 }
 }  // namespace n00298e48
 
@@ -645,21 +645,21 @@ void LayFileSetImdData(u32, u32) asm("strcat");
 void LayFileReset() asm("_ZN2Tz12LayFileResetEv");
 void LoadDataFlush() asm("_ZN2Tz13LoadDataFlushEv");
 /*TARGET 00298fe8*/
-void JmAlbum::RequestGraLoad(s32 a0) {
+void JmAlbum::RequestGraLoad(s32 albumIndex) {
     u8 buf[32];
-    s32 idx = (s8)a0;
+    s32 idx = (s8)albumIndex;
     u32 off = (u32)idx;
     off <<= 1;
     off += D_0035f598;
-    D_0035f5a1 = (s8)a0;
-    u32 s0 = (u32)GetAlbumData(((s16*)off)[2]);
+    D_0035f5a1 = (s8)albumIndex;
+    u32 albumData = (u32)GetAlbumData(((s16*)off)[2]);
     if (LoadDataIsFlushing() != 0) {
         D_0035f5a3 = 0;
         return;
     }
-    u32 v = GetImageName(*(s8*)s0);
+    u32 v = GetImageName(*(s8*)albumData);
     LayFileBuildData(buf, v);
-    LayFileSetImdData((u32)buf, s0 + 1);
+    LayFileSetImdData((u32)buf, albumData + 1);
     LayFileReset();
     RequestLoad(3, buf, 0);
     LoadDataFlush();
@@ -858,14 +858,14 @@ s32 func_00294348(void*) asm("func_00294348");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 s32 func_00299408(s32 a0) asm("func_00299408");
 s32 func_00299408(s32 a0) {
-    s32 r;
-    u32 m = func_00287bc0();
-    if (m == 4) goto c4;
-    if (m == 5) goto c5;
+    s32 result;
+    u32 mode = func_00287bc0();
+    if (mode == 4) goto c4;
+    if (mode == 5) goto c5;
 dflt:
-    r = 1;
+    result = 1;
 done:
-    return r;
+    return result;
 c5:
     if ((u32)(a0 + 11) >= 2) goto dflt;
     {
@@ -874,12 +874,12 @@ c5:
             if (func_00294348(func_002983d8(D_0035f598->e[i]))) c++;
         }
         i = c >= 2;
-        r = i;
+        result = i;
     }
     goto done;
 c4:
-    r = 1;
-    if (a0 >= 0) r = func_00294348(func_002983d8(D_0035f598->e[a0])) != 0;
+    result = 1;
+    if (a0 >= 0) result = func_00294348(func_002983d8(D_0035f598->e[a0])) != 0;
     Tz__JmAlbum__UpdateNewMark();
     goto done;
 }

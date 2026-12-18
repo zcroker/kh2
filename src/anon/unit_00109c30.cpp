@@ -154,16 +154,16 @@ u64 gs_test_for_blend_mode(u32 mode, s32 flag, u8 v)
 
 // 00109f58 (from src/anon/batch_w1770.cpp)
 namespace n00109f58 {
-u64 gs_alpha_for_blend_mode(u32 a0, u32 a1, u8 a2) asm("gs_alpha_for_blend_mode");
-u64 gs_alpha_for_blend_mode(u32 a0, u32 a1, u8 a2) {
-    switch (a0) {
+u64 gs_alpha_for_blend_mode(u32 blendMode, u32 flag, u8 alpha) asm("gs_alpha_for_blend_mode");
+u64 gs_alpha_for_blend_mode(u32 blendMode, u32 flag, u8 alpha) {
+    switch (blendMode) {
     case 7:
-        if (a1 == 0) return 0x8000000044ULL;
+        if (flag == 0) return 0x8000000044ULL;
     case 1: case 3: case 5:
-        if (a2 != 0x80) return 0x8000000044ULL;
+        if (alpha != 0x80) return 0x8000000044ULL;
         return 42;
     case 11:
-        if (a1 == 0) return 0x8000000044ULL;
+        if (flag == 0) return 0x8000000044ULL;
     case 2: case 4: case 8:
         return 0x8000000044ULL;
     default:
@@ -330,24 +330,24 @@ u32 fn(...) asm("fn");
 // Draw list node (same layout as N7 in vu1draw_draw_model_list).
 struct DrawNode { u8 pad_0x0[16]; u8* next; u8 pad_0x14[0x3c]; u32 cb80; u32 cb84; };
 typedef char check_DrawNode_cb80[((u32)&((DrawNode*)0)->cb80 == 80) ? 1 : -1];
-void vu1draw_run_list_callbacks(u32 a0) asm("vu1draw_run_list_callbacks");
-void vu1draw_run_list_callbacks(u32 a0) {
-    u32 s1 = a0 & 0xff;
-    u8* s0 = *(u8**)&D_0033cc84;
+void vu1draw_run_list_callbacks(u32 arg) asm("vu1draw_run_list_callbacks");
+void vu1draw_run_list_callbacks(u32 arg) {
+    u32 argByte = arg & 0xff;
+    u8* node = *(u8**)&D_0033cc84;
 
-    while (s0 != 0) {
-        u32 fn = ((DrawNode*)s0)->cb80;
+    while (node != 0) {
+        u32 fn = ((DrawNode*)node)->cb80;
         if (fn != 0) {
-            ((void (*)(u8*, u32))fn)(s0, s1);
+            ((void (*)(u8*, u32))fn)(node, argByte);
         }
 
-        fn = ((DrawNode*)s0)->cb84;
+        fn = ((DrawNode*)node)->cb84;
         if (fn != 0) {
-            ((void (*)(u8*, u32))fn)(s0, s1);
+            ((void (*)(u8*, u32))fn)(node, argByte);
         }
 
         kn__Vif1__addFlushTag();
-        s0 = *(u8**)(s0 + 16);
+        node = *(u8**)(node + 16);
     }
 }
 }  // namespace n0010a580
@@ -459,12 +459,12 @@ void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b) {  // store_triple_bytes
 // 0010a800 (from src/anon/auto200_999.cpp)
 namespace n0010a800 {
 extern u8 D_00340ed0 asm("D_00340ed0");
-void kn__VU1Draw__getFogColor(u8 *a0, u8 *a1, u8 *a2) asm("kn__VU1Draw__getFogColor");
-void kn__VU1Draw__getFogColor(u8 *a0, u8 *a1, u8 *a2) {  // copy_global_3bytes
+void kn__VU1Draw__getFogColor(u8 *outR, u8 *outG, u8 *outB) asm("kn__VU1Draw__getFogColor");
+void kn__VU1Draw__getFogColor(u8 *outR, u8 *outG, u8 *outB) {  // copy_global_3bytes
     u8 *p = &D_00340ed0;
-    *a0 = p[0];
-    *a1 = p[1];
-    *a2 = p[2];
+    *outR = p[0];
+    *outG = p[1];
+    *outB = p[2];
 }
 }  // namespace n0010a800
 
@@ -515,12 +515,12 @@ namespace n0010a8e0 {
 extern f32 D_00340ebc asm("D_00340ebc");
 extern f32 D_00340ec0 asm("D_00340ec0");
 extern f32 D_00340ec8[] asm("D_00340ec8");
-void kn__VU1Draw__getFogParam(f32* a0) asm("kn__VU1Draw__getFogParam");
-void kn__VU1Draw__getFogParam(f32* a0) {
-    a0[0] = D_00340ebc;
-    a0[1] = D_00340ec0;
-    a0[2] = D_00340ec8[0];
-    a0[3] = D_00340ec8[1];
+void kn__VU1Draw__getFogParam(f32* out) asm("kn__VU1Draw__getFogParam");
+void kn__VU1Draw__getFogParam(f32* out) {
+    out[0] = D_00340ebc;
+    out[1] = D_00340ec0;
+    out[2] = D_00340ec8[0];
+    out[3] = D_00340ec8[1];
 }
 }  // namespace n0010a8e0
 

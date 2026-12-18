@@ -180,15 +180,15 @@ void func_002cb070(u8* p) {
 namespace n002cb090 {
 extern u8 D_00361e50 asm("D_00361e50");
 extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
-void func_002cb090(u32 a0) asm("func_002cb090");
-void func_002cb090(u32 a0) {
+void func_002cb090(u32 self) asm("func_002cb090");
+void func_002cb090(u32 self) {
     *(u32*)((u32)((u32)&D_00361e50)) = (u32)(0x00000000u);
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
+    *(u32*)((u32)(self) + 0u) = (u32)((u32)&worldmap_camera_vtable);
 }
-void func_002cb0a8(u32 a0) asm("func_002cb0a8");
-void func_002cb0a8(u32 a0) {
+void func_002cb0a8(u32 self) asm("func_002cb0a8");
+void func_002cb0a8(u32 self) {
     *(u32*)((u32)((u32)&D_00361e50)) = (u32)(0x00000000u);
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
+    *(u32*)((u32)(self) + 0u) = (u32)((u32)&worldmap_camera_vtable);
 }
 }  // namespace n002cb090
 
@@ -199,11 +199,11 @@ extern u8 D_00361e50 asm("D_00361e50");
 extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 
 
-u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__CloseUpCamera__dtor_delete");
-u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 worldmap__CloseUpCamera__dtor_delete(u32 self, u32 a1, u32 a2, u32 a3) asm("worldmap__CloseUpCamera__dtor_delete");
+u32 worldmap__CloseUpCamera__dtor_delete(u32 self, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)((u32)&D_00361e50)) = (u32)(0x00000000u);
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
-    return func_00105110(a0, a1, a2, a3);
+    *(u32*)((u32)(self) + 0u) = (u32)((u32)&worldmap_camera_vtable);
+    return func_00105110(self, a1, a2, a3);
 }
 }  // namespace n002cb0c0
 
@@ -219,11 +219,11 @@ void func_002cb0e8(u32 a0, u32 a1, f32 a2) {
 
     func_002cb160(s1);
 
-    u32 s0 = func_001050d8(112);
-    worldmap__CloseUpCamera__CloseUpCamera(f20, s0, s1, s2);
+    u32 camera = func_001050d8(112);
+    worldmap__CloseUpCamera__CloseUpCamera(f20, camera, s1, s2);
 
-    u32 v0 = func_002c6218();
-    worldmap__CameraManager__append(v0, 2, s0);
+    u32 manager = func_002c6218();
+    worldmap__CameraManager__append(manager, 2, camera);
 }
 }  // namespace n002cb0e8
 

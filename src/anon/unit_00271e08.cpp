@@ -314,14 +314,14 @@ u32 func_0028be58(...) asm("func_0028be58");
 /*TARGET 00272428*/
 /*NOSYM*/ u32 cmcustom_any_obj_or_scroll_busy();
 u32 cmcustom_any_obj_or_scroll_busy() {
-    u32 v0 = cmcustom_any_obj_exists();
-    if (v0 == 0u) {
+    u32 result = cmcustom_any_obj_exists();
+    if (result == 0u) {
         u32 a0 = *(u32*)(u32)&camp_menu_scroll_bar;
         if (a0 != 0u) {
-            v0 = (u32)(0u < func_0028be58(a0));
+            result = (u32)(0u < func_0028be58(a0));
         }
     }
-    return v0;
+    return result;
 }
 }  // namespace n00272428
 
@@ -1255,19 +1255,19 @@ struct CmCustomWorkV { u8 p0[3]; u8 f_3; };
 void cmcustom_cycle_selected(s32 a0);
 // 0x0026ed48: definition moved into src/anon/unit_0026c450.cpp
 
-void cmcustom_cycle_selected(s32 a0) {
-    u32 v0 = (u32)Tz::CmTop::GetSelectPos(25);
-    u32 p = func_00281180(cm_top_party_info, v0);
+void cmcustom_cycle_selected(s32 value) {
+    u32 selPos = (u32)Tz::CmTop::GetSelectPos(25);
+    u32 p = func_00281180(cm_top_party_info, selPos);
     u8* b = ((CmFriendHolder*)p)->save;
 
-    if (a0 < 0) {
+    if (value < 0) {
         u32 n = (u32)b[244] + 1;
         b[244] = (u8)n;
         if ((n & 0xffu) >= 6) {
             b[244] = 0;
         }
     } else {
-        b[244] = (u8)a0;
+        b[244] = (u8)value;
     }
 
     ((CmCustomWorkV*)cm_custom_work)->f_3 = b[244];

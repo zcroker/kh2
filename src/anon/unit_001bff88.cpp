@@ -86,9 +86,9 @@ s32 new_combo_group(void) {
 namespace n001c00c0 {
 struct L_001c00c0 { YsAttackCheck* head; YsAttackCheck* tail; };
 extern L_001c00c0 D_01d49350 asm("D_01d49350");
-void func_001c00c0(YsAttackCheck* p, u32 a1) asm("func_001c00c0");
-void func_001c00c0(YsAttackCheck* p, u32 a1) {
-    p->owner = (YsAtkBtlObj*)a1;
+void func_001c00c0(YsAttackCheck* p, u32 owner) asm("func_001c00c0");
+void func_001c00c0(YsAttackCheck* p, u32 owner) {
+    p->owner = (YsAtkBtlObj*)owner;
     for (s32 i = 0; i < 8; i++) p->hit_bits[i] = 0;
     p->combo_group = 0;
     p->combo_count = 0;
@@ -132,9 +132,9 @@ struct PoolI {
 } __attribute__((aligned(16)));
 struct L_001c0150 { YsAttackCheck* head; YsAttackCheck* tail; };
 extern L_001c0150 D_01d49350 asm("D_01d49350");
-void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 a1) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
-void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 a1) {
-    p->owner = (YsAtkBtlObj*)a1;
+void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 owner) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
+void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 owner) {
+    p->owner = (YsAtkBtlObj*)owner;
     for (s32 i = 0; i < 8; i++) p->hit_bits[i] = 0;
     p->combo_group = 0;
     p->combo_count = 0;

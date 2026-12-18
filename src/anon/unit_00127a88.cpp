@@ -92,23 +92,23 @@ Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap)
 // 00127c70 (was src/anon/auto80_199_queue.cpp)
 namespace n00127c70 {
 /*TARGET 00127c70*/
-void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 a2) asm("_Z32kn__Motion__destroyMotionContextjP3Objj");
-void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 a2) {
+void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 motionContextArg) asm("_Z32kn__Motion__destroyMotionContextjP3Objj");
+void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 motionContextArg) {
     Obj* s0 = a1;
-    u32 s1 = a2;
+    u32 motionContext = motionContextArg;
 
-    u32 t7 = ((KnMotionContext*)s1)->field_c;
+    u32 t7 = ((KnMotionContext*)motionContext)->field_c;
     if (t7 != 0) {
         ((VCall4)s0->vtbl[1])(s0, t7);
     }
 
-    t7 = ((KnMotionContext*)s1)->field_10;
+    t7 = ((KnMotionContext*)motionContext)->field_10;
     if (t7 != 0) {
         ((VCall4)s0->vtbl[1])(s0, t7);
     }
 
-    func_00124840(s1);
-    ((VCall4)s0->vtbl[1])(s0, s1);
+    func_00124840(motionContext);
+    ((VCall4)s0->vtbl[1])(s0, motionContext);
     (void)a0;
 }
 }  // namespace n00127c70
@@ -116,25 +116,25 @@ void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 a2) {
 // 00127cf8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00127cf8 {
 /*TARGET 00127cf8*/
-void kn__Motion__clearIKAdjustResult(u32 a0) asm("_Z31kn__Motion__clearIKAdjustResultj");
-void kn__Motion__clearIKAdjustResult(u32 a0) {
-    if (a0 == 0) {
+void kn__Motion__clearIKAdjustResult(u32 ikAdjust) asm("_Z31kn__Motion__clearIKAdjustResultj");
+void kn__Motion__clearIKAdjustResult(u32 ikAdjust) {
+    if (ikAdjust == 0) {
         return;
     }
 
     u64 mask = 1;
     mask <<= 53;
-    u64 flags = ((KnIKAdjust*)a0)->flags;
+    u64 flags = ((KnIKAdjust*)ikAdjust)->flags;
     if ((flags & mask) != 0) {
         return;
     }
 
-    ((KnIKAdjust*)a0)->flags_lo = 0;
+    ((KnIKAdjust*)ikAdjust)->flags_lo = 0;
 loop:
-    a0 += 32;
-    flags = ((KnIKAdjust*)a0)->flags;
+    ikAdjust += 32;
+    flags = ((KnIKAdjust*)ikAdjust)->flags;
     if ((flags & mask) == 0) {
-        ((KnIKAdjust*)a0)->flags_lo = 0;
+        ((KnIKAdjust*)ikAdjust)->flags_lo = 0;
         goto loop;
     }
 }

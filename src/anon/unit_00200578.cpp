@@ -393,10 +393,10 @@ static inline void ScaleRow200e(f32* row, f32 s)
         : : "r"(row), "r"(s) : "memory");
 }
 /*TARGET 00200e80*/
-void pppRyjMatrixWorldXZY(u8* p, u32, u8* a2) asm("pppRyjMatrixWorldXZY");
-void pppRyjMatrixWorldXZY(u8* p, u32, u8* a2)
+void pppRyjMatrixWorldXZY(u8* p, u32, u8* pppCmd) asm("pppRyjMatrixWorldXZY");
+void pppRyjMatrixWorldXZY(u8* p, u32, u8* pppCmd)
 {
-    u32* offs = (u32*)((PppCmd*)a2)->offs;
+    u32* offs = (u32*)((PppCmd*)pppCmd)->offs;
     f32* pos = (f32*)(((PppPObj*)p)->work + offs[0]);
     u8* rot = ((PppPObj*)p)->work + offs[1];
     u8* m = ((PppPObj*)p)->work + offs[3];
@@ -432,11 +432,11 @@ void pppRyjMatrixWorldYXZCon(u8* a0, u8* a1) asm("pppRyjMatrixWorldYXZCon");
 // 0x001fcb90: definition moved into src/anon/unit_001fcaf8.cpp
 
 // Converts the global euler angles (radians) to 16-bit fixed angles and applies them.
-void pppRyjMatrixWorldYXZCon(u8* a0, u8* a1)
+void pppRyjMatrixWorldYXZCon(u8* pppPObj, u8* pppCmd)
 {
     s32 v[4];
     u8* p;
-    p = ((PppPObj*)a0)->work + (u32)((PppCmd*)a1)->offs[3];
+    p = ((PppPObj*)pppPObj)->work + (u32)((PppCmd*)pppCmd)->offs[3];
     v[0] = (s32)(D_00354bd0[0] * 32768.0f / 3.14159274f);
     v[1] = (s32)(D_00354bd0[1] * 32768.0f / 3.14159274f);
     v[2] = (s32)(D_00354bd0[2] * 32768.0f / 3.14159274f);
@@ -594,9 +594,9 @@ static inline void ScaleRow1885(f32* row, f32 s)
 // 00201510: model node matrix build (rotate, translate, multiply, VU0 row scale). Same shape as pppRyjMatrixWorldXZY.
 void pppRyjMatrixWorldZXY(u8* p, u32, u8* a2) asm("pppRyjMatrixWorldZXY");
 // 00201510: model node matrix build (rotate, translate, multiply, VU0 row scale). Same shape as pppRyjMatrixWorldXZY.
-void pppRyjMatrixWorldZXY(u8* p, u32, u8* a2)
+void pppRyjMatrixWorldZXY(u8* p, u32, u8* pppCmd)
 {
-    u32* offs = (u32*)((PppCmd*)a2)->offs;
+    u32* offs = (u32*)((PppCmd*)pppCmd)->offs;
     f32* pos = (f32*)(((PppPObj*)p)->work + offs[0]);
     u8* rot = ((PppPObj*)p)->work + offs[1];
     u8* m = ((PppPObj*)p)->work + offs[3];
@@ -633,13 +633,13 @@ void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
 // converts the current rotation (radians) to fixed-point angles and applies it
 void pppRyjMatrixWorldZYXCon(u8* o, u8* a1) asm("pppRyjMatrixWorldZYXCon");
 // converts the current rotation (radians) to fixed-point angles and applies it
-void pppRyjMatrixWorldZYXCon(u8* o, u8* a1) {
+void pppRyjMatrixWorldZYXCon(u8* o, u8* pppCmd) {
     s32 r[3];
     u8* t;
     f32 x = D_00354bd0.x * 32768.0f / 3.1415927f;
     f32 y = D_00354bd0.y * 32768.0f / 3.1415927f;
     f32 z = D_00354bd0.z * 32768.0f / 3.1415927f;
-    t = ((PppPObj*)o)->work + ((PppCmd*)a1)->offs[3];
+    t = ((PppPObj*)o)->work + ((PppCmd*)pppCmd)->offs[3];
     r[0] = (s32)x;
     r[2] = (s32)z;
     r[1] = (s32)y;

@@ -60,19 +60,19 @@ namespace n0027d3b0 {
 /*TARGET 0027d3b0*/
 u32 cmconfig_is_exist_list(void) asm("_Z22cmconfig_is_exist_listv");
 u32 cmconfig_is_exist_list(void) {
-    u32 v0 = cmtop_any_obj_exists();
-    if (v0 == 0) {
+    u32 result = cmtop_any_obj_exists();
+    if (result == 0) {
         u32 p = camp_menu_list_sel;
         if (p != 0) {
-            v0 = func_0028acc8(p);
-            v0 = (v0 != 0);
+            result = func_0028acc8(p);
+            result = (result != 0);
         }
-        if (v0 == 0) {
-            v0 = func_0028be58(camp_menu_scroll_bar);
-            v0 = (v0 != 0);
+        if (result == 0) {
+            result = func_0028be58(camp_menu_scroll_bar);
+            result = (result != 0);
         }
     }
-    return v0;
+    return result;
 }
 }  // namespace n0027d3b0
 
@@ -87,9 +87,9 @@ u32 CmTop_isExistListAll() {
     u32 r2 = dk_obj2d_is_registered(r16);
     u32 r4 = 0u;
     if (r2 != 0u) {
-        u32 r15 = ((DkSprite*)(r16))->anim;
-        r15 = (u32)(r15 ^ 0x00eau);
-        r4 = ((u32)r15 < 0x00000001u);
+        u32 anim = ((DkSprite*)(r16))->anim;
+        anim = (u32)(anim ^ 0x00eau);
+        r4 = ((u32)anim < 0x00000001u);
     }
     return r4;
 }
@@ -114,10 +114,10 @@ namespace Tz { // method 0027d488
 extern s8* cm_config_work asm("cm_config_work");
 u32 func_00257770(...) asm("func_00257770");
 /*TARGET 0027d488*/
-u32 CmConfig_GetSelSeq(s32 a0, s32 a1) asm("_Z13func_0027d4881a1b");
-u32 CmConfig_GetSelSeq(s32 a0, s32 a1) {
-    u32 s0 = (u32)a1;
-    u32 s1 = (u32)a0;
+u32 CmConfig_GetSelSeq(s32 group, s32 item) asm("_Z13func_0027d4881a1b");
+u32 CmConfig_GetSelSeq(s32 group, s32 item) {
+    u32 s0 = (u32)item;
+    u32 s1 = (u32)group;
     u32 base = func_00257770();
     u32 t = s1 + s0;
     s1 <<= 2;
@@ -135,9 +135,9 @@ extern u8  D_00373f00 asm("D_00373f00");
 extern u8  D_00373f08 asm("D_00373f08");
 extern u8  D_00373f10 asm("D_00373f10");
 /*TARGET 0027d4f0*/
-u32 cmconfig_get_option_table(u32 a0) asm("_Z25cmconfig_get_option_tablej");
-u32 cmconfig_get_option_table(u32 a0) {
-    s16 v = *(s16*)((u32)&D_00373f10 + a0 * 20u);
+u32 cmconfig_get_option_table(u32 option) asm("_Z25cmconfig_get_option_tablej");
+u32 cmconfig_get_option_table(u32 option) {
+    s16 v = *(s16*)((u32)&D_00373f10 + option * 20u);
     if (v == 1) {
         return (u32)&D_00373ef8;
     }
@@ -250,15 +250,15 @@ void Tz__CmConfig__UpdateActive(void)
 // 0027d810 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d810 {
 /*TARGET 0027d810*/
-void cmconfig_update_enable_button(u32 a0) asm("_Z29cmconfig_update_enable_buttonj");
-void cmconfig_update_enable_button(u32 a0) {
-    u32 v = func_0028af88(camp_menu_list_sel);
-    if (a0 == 9) {
-        v &= 0xfff3ffffu;
+void cmconfig_update_enable_button(u32 item) asm("_Z29cmconfig_update_enable_buttonj");
+void cmconfig_update_enable_button(u32 item) {
+    u32 buttonMask = func_0028af88(camp_menu_list_sel);
+    if (item == 9) {
+        buttonMask &= 0xfff3ffffu;
     } else {
-        v |= 0x000c0000u;
+        buttonMask |= 0x000c0000u;
     }
-    func_0028af18(camp_menu_list_sel, v);
+    func_0028af18(camp_menu_list_sel, buttonMask);
 }
 }  // namespace n0027d810
 
@@ -355,9 +355,9 @@ void Tz__CmGra__Exit(void) {
 // 0027dab8 (was src/anon/auto80_199_queue.cpp)
 namespace n0027dab8 {
 /*TARGET 0027dab8*/
-void Tz__CmGra__PauseThread(u32 a0) asm("_Z22Tz__CmGra__PauseThreadj");
-void Tz__CmGra__PauseThread(u32 a0) {
-    func_00102448(a0, 1);
+void Tz__CmGra__PauseThread(u32 task) asm("_Z22Tz__CmGra__PauseThreadj");
+void Tz__CmGra__PauseThread(u32 task) {
+    func_00102448(task, 1);
     Tz__CmGra__Setup();
     func_00242618(11, 1);
     while (true) {
@@ -366,7 +366,7 @@ void Tz__CmGra__PauseThread(u32 a0) {
             break;
         }
         func_0027dbd8();
-        func_00102448(a0, 0);
+        func_00102448(task, 0);
     }
 }
 }  // namespace n0027dab8
@@ -444,7 +444,7 @@ extern u32 D_0035f240 asm("D_0035f240");
 void set_pair_globals(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z16set_pair_globalsjjjj");
 // 0x00258d40: definition moved into src/anon/unit_002588e8.cpp
 
-void set_pair_globals(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_0035f240 = a0; D_0035f23c = a1; }
+void set_pair_globals(u32 first,u32 second,u32 a2,u32 a3) { (void)a2; (void)a3; D_0035f240 = first; D_0035f23c = second; }
 }  // namespace n0027dc08
 
 // 0027dc20 (was src/anon/auto200_999.cpp)
@@ -452,10 +452,10 @@ namespace n0027dc20 {
 extern u32 D_0035f23c asm("D_0035f23c");
 extern u32 D_0035f240 asm("D_0035f240");
 /*TARGET 0027dc20*/
-void Tz__CmGra__GetData(u32 *a0, u32 *a1) asm("_Z18Tz__CmGra__GetDataPjS_");
-void Tz__CmGra__GetData(u32 *a0, u32 *a1) {
-    *a0 = D_0035f240;
-    *a1 = D_0035f23c;
+void Tz__CmGra__GetData(u32 *outFirst, u32 *outSecond) asm("_Z18Tz__CmGra__GetDataPjS_");
+void Tz__CmGra__GetData(u32 *outFirst, u32 *outSecond) {
+    *outFirst = D_0035f240;
+    *outSecond = D_0035f23c;
 }
 }  // namespace n0027dc20
 
