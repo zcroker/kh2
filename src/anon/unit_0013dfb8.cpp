@@ -173,7 +173,7 @@ void func_0013e410(u8* o) {
     f32 v = (f32)((DkLockOn*)o)->field_1b0 * 1e-05f + 0.4f;
     if (v > 1.0f) v = 1.0f;
     if (v < 0.5f) v = 0.5f;
-    ((DkLockOn*)o)->sprite.field_180 = v;
+    ((DkLockOn*)o)->sprite.scale = v;
 }
 }  // namespace n0013e410
 
@@ -187,7 +187,7 @@ void dk__LockOn__update(u32 a0) {
     dk__Sprite3D__update(a0);
     u32 dst = (u32)((s32)base + (448));
     if (dk_obj2d_is_registered(dst) != 0u) {
-        ((DkLockOn*)dst)->sprite.field_180 = ((DkLockOn*)base)->sprite.field_180;
+        ((DkLockOn*)dst)->sprite.scale = ((DkLockOn*)base)->sprite.scale;
     }
 }
 }  // namespace n0013e470

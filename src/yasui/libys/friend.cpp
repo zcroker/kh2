@@ -890,7 +890,7 @@ void YS__FRIEND__AutoHeal(void)
                 YS__SHEET__Free((u8*)q);
             }
         }
-        D_0034ebb8 = ys_pref_player->field_168;
+        D_0034ebb8 = ys_pref_player->heal_interval;
     }
 }
 }  // namespace f24

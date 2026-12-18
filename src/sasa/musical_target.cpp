@@ -26,7 +26,7 @@ u8* sa_musical_target_image asm("sa_musical_target_image");
 
 void sa__MUSICAL_TARGET__start(u8* p, u32 a, u32 b) {
     dk__Sprite__create(p, 2500, func_0022b9e0(), b, a, 11);
-    ((SaMusicalTarget*)p)->s3d.sprite.field_180 = 1.0f;
+    ((SaMusicalTarget*)p)->s3d.sprite.scale = 1.0f;
 }
 
 void sa__MUSICAL_TARGET__destroy(u8* p) {

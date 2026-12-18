@@ -1056,7 +1056,7 @@ f32 func_00184a90(u32 a0) {
     t6 = (u32)(t6 & 0x20u);
     if (t6 != 0u) {
         if ((u32)(t5 & 0xffu) != 0u) {
-            return ((YsMoveObj*)a0)->field_e0;
+            return ((YsMoveObj*)a0)->jump_start_y;
         }
     }
     return YS__OBJ__get_shadow_height(a0);

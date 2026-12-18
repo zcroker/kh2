@@ -70,7 +70,7 @@ struct TiMgHachimitsu {
     u8 pad_0x0ca[0x2];
     u32 config_table;    // 0x0cc, TiMgHachimitsuConfig[], indexed by course_kind - 1
     u8 pad_0x0d0[0xf0];
-    f32 field_1c0[4];    // 0x1c0, position the object distances are measured from
+    f32 range_center[4];    // 0x1c0, position the object distances are measured from
     u8 pad_0x1d0[0x4];
     u32 range_max;       // 0x1d4, read as f32 by get_horizontal_range (max)
     u32 range_min;       // 0x1d8, read as f32 by get_horizontal_range (min)
@@ -89,7 +89,7 @@ TI_MGH_CHECK(TiMgHachimitsu, player_op_off, 0xc0);
 TI_MGH_CHECK(TiMgHachimitsu, field_c1, 0xc1);
 TI_MGH_CHECK(TiMgHachimitsu, field_c9, 0xc9);
 TI_MGH_CHECK(TiMgHachimitsu, config_table, 0xcc);
-TI_MGH_CHECK(TiMgHachimitsu, field_1c0, 0x1c0);
+TI_MGH_CHECK(TiMgHachimitsu, range_center, 0x1c0);
 TI_MGH_CHECK(TiMgHachimitsu, range_max, 0x1d4);
 TI_MGH_CHECK(TiMgHachimitsu, range_min, 0x1d8);
 TI_MGH_CHECK(TiMgHachimitsu, gopher, 0x1dc);

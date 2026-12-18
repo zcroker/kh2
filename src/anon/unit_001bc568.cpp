@@ -481,7 +481,7 @@ void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p) {
     zero_halfword(p + 2588);
     slot_clear(p + 2588);
     YS__RECOM__init(q);
-    YS_CMDPLAYER(p)->field_a40 = 1.0f;
+    YS_CMDPLAYER(p)->alpha = 1.0f;
     YS__COMMAND__clear(p + 4);
     i = 0;
     m = p;
@@ -562,7 +562,7 @@ void func_001bd128(u8* p) {
     zero_halfword(p + 2588);
     slot_clear(p + 2588);
     YS__RECOM__init(q);
-    YS_CMDPLAYER(p)->field_a40 = 1.0f;
+    YS_CMDPLAYER(p)->alpha = 1.0f;
     YS__COMMAND__clear(p + 4);
     i = 0;
     m = p;
@@ -1074,16 +1074,16 @@ void YS__PLAYER_COMMAND__check_alpha(u8* self)
     if (!(YS_CMDPLAYER(self)->flags & 0x40)) return;
     YsCmdObj* t = YS_CMDPLAYER(self)->obj;
     f32 step = 0.125f;
-    f32 v = YS_CMDPLAYER(self)->field_a40 + step;
+    f32 v = YS_CMDPLAYER(self)->alpha + step;
     if (t->ctl_cmd->flags & 0x10000) {
         f32 a[4];
         f32 b[4];
         YS__OBJ__get_target_pos(b, t);
         YS__MATH__GetScreenPos(a, b);
-        if (a[0] < 1984.0f && 2080.0f < a[1]) v = YS_CMDPLAYER(self)->field_a40 - step;
+        if (a[0] < 1984.0f && 2080.0f < a[1]) v = YS_CMDPLAYER(self)->alpha - step;
     }
     f32 r = v < 0.5f ? 0.5f : (1.0f < v ? 1.0f : v);
-    YS_CMDPLAYER(self)->field_a40 = r;
+    YS_CMDPLAYER(self)->alpha = r;
     command_draw_global_set_f2b4(r);
 }
 }  // namespace n001bdd50

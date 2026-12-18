@@ -1009,7 +1009,7 @@ s32 Ti__MGHachimitsu__obj_appear_ok(u8* p, u8* a) {
     if ((u32)(t[0] - 2034) < 2) return 1;
     Pt4 q(((f32*)t)[1], ((f32*)t)[2], ((f32*)t)[3], 0.0f);
     Vec4 d;
-    vsub(&d, ((TiMgHachimitsu*)p)->field_1c0, &q);
+    vsub(&d, ((TiMgHachimitsu*)p)->range_center, &q);
     f32 dist = vlen(&d);
     if (func_002d73f0()->appear_range < dist) return 0;
     return Ti__MiniGame__obj_is_visible(p, t);
@@ -1099,7 +1099,7 @@ u32 func_002d8b58(u8* o, u8* x) asm("func_002d8b58");
 u32 func_002d8b58(u8* o, u8* x)
 {
     TiMgHachimitsuPrize* px = (TiMgHachimitsuPrize*)x;
-    f32 d = (*(V*)((TiMgHachimitsu*)o)->field_1c0 - *(V*)px->pos).length();
+    f32 d = (*(V*)((TiMgHachimitsu*)o)->range_center - *(V*)px->pos).length();
     if (config(o)->leave_range < d) return 1;
     if (Ti__MiniGame__prize_is_visible(o, x)) px->hidden_time = 0.0f;
     else px->hidden_time += 2.0f;
@@ -1112,7 +1112,7 @@ void func_002d8c30(u8* o, u8* e)
     TiMgHachimitsuZone* z = (TiMgHachimitsuZone*)e;
     if (z->flags & 4) {
         TiMgHachimitsuTarget* t = z->target;
-        f32 d = (*(V*)((TiMgHachimitsu*)o)->field_1c0 - V(t->x, t->y, t->z, 0.0f)).length();
+        f32 d = (*(V*)((TiMgHachimitsu*)o)->range_center - V(t->x, t->y, t->z, 0.0f)).length();
         if (config(o)->leave_range < d) z->flags |= 2;
     }
 }

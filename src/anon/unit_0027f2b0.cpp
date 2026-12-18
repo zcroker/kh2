@@ -1955,7 +1955,7 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
     ((YiSequence*)s)->flags.w |= 8;
     u64 d = fptodp((f32)n);
     u8* q = D_0035f290;
-    ((DkSprite*)q)->field_180 = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
+    ((DkSprite*)q)->scale = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
     ((DkSprite*)D_0035f290)->field_195 = 1;
     dk__Obj2D__DoubleSuicideOn(D_0035f290);
 }

@@ -10,7 +10,7 @@ typedef int (*FriendCallback)(Friend*, int);
 
 struct FriendLayout {
     char _pad0[0x9f4];
-    u32 target;      // 0x9f4 YS::TARGET (its first word is compared with field_cec)
+    u32 target;      // 0x9f4 YS::TARGET (its first word is compared with last_attacker)
     char _pad9f8[0xb60 - 0x9f8];
     s32 personality;    // 0xb60 kn::FriendPersonality object (passed as a u32 handle)
     char _padb64[8];
@@ -27,7 +27,7 @@ struct FriendLayout {
     f32 field_cdc;      // 0xcdc set to 480.0f by warpCntrl
     u32 warp_count;      // 0xce0 counted up by warpCntrl
     char _padce4[8];
-    u32 field_cec;      // 0xcec compared with target (func_0010cdd8)
+    u32 last_attacker;      // 0xcec compared with target (func_0010cdd8)
     char _padcf0[8];
     s32 toScript;       // 0xcf8
     FriendCallback callFromScript;
@@ -35,7 +35,7 @@ struct FriendLayout {
 #define KN_FRIEND_OFF(f) ((u32)&((FriendLayout*)0)->f)
 typedef char check_FriendLayout_field_9f4[(KN_FRIEND_OFF(target) == 0x9f4) ? 1 : -1];
 typedef char check_FriendLayout_field_c60[(KN_FRIEND_OFF(field_c60) == 0xc60) ? 1 : -1];
-typedef char check_FriendLayout_field_cec[(KN_FRIEND_OFF(field_cec) == 0xcec) ? 1 : -1];
+typedef char check_FriendLayout_last_attacker[(KN_FRIEND_OFF(last_attacker) == 0xcec) ? 1 : -1];
 typedef char check_FriendLayout_toScript[(KN_FRIEND_OFF(toScript) == 0xcf8) ? 1 : -1];
 typedef char check_FriendLayout_personality[(KN_FRIEND_OFF(personality) == 0xb60) ? 1 : -1];
 typedef char check_FriendLayout_state[(KN_FRIEND_OFF(state) == 0xb6c) ? 1 : -1];

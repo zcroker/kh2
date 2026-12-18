@@ -198,7 +198,7 @@ void dk__Sprite__initWork(u8* p)
     s->pos_x = 0;
     s->pos_y = 0;
     s->offset_x = 0;
-    s->field_180 = 1.0f;
+    s->scale = 1.0f;
     s->offset_y = 0;
     s->parent = 0;
     dk__Obj2D__DoubleSuicideOn(p);

@@ -326,7 +326,7 @@ u32 YS__ACTION_CARPETJUMP__start(u32 actionArg, u32 objArg) {
 
     if (YS__OBJ__is_jump(objArg) == 0) {  // obj_is_enabled
         u32 u1bPos = YS__OBJ__get_pos(obj);  // obj_get_attach_or_alt
-        U1B_OBJ(obj)->field_e0 = ((YsU1bPos*)u1bPos)->y;
+        U1B_OBJ(obj)->jump_start_y = ((YsU1bPos*)u1bPos)->y;
     }
 
     return YS__ACTION_JUMP__start(action, obj);
@@ -418,7 +418,7 @@ s32 YS__ACTION_CARPETJUMP__CheckLand(u8* p, f32* q)
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&t), "r"(src) : "$8", "memory");
     f32 s = t.y + q[1];
     if (YS__OBJ__get_shadow_height(p) - 100.0f <= s) { q[1] = 0; return 1; }
-    if (U1B_OBJ(p)->field_e0 <= s) { q[1] = U1B_OBJ(p)->field_e0 - t.y; return 1; }
+    if (U1B_OBJ(p)->jump_start_y <= s) { q[1] = U1B_OBJ(p)->jump_start_y - t.y; return 1; }
     return 0;
 }
 }  // namespace n001b2d10

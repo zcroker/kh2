@@ -57,8 +57,8 @@ struct YsPartyObj : YsObj {
     u8 field_af4;               // 0xaf4
     u8 pad_0xaf5[0x3];
     u8* field_af8[2];           // 0xaf8 two optional child objects with vtables
-    f32 field_b00;              // 0xb00
-    u8 field_b04;               // 0xb04
+    f32 star_time;              // 0xb00
+    u8 combo_count;               // 0xb04
     u8 field_b05;               // 0xb05
     u8 pad_0xb06[0x2];
     YsVoice voice_b08;     // 0xb08
@@ -73,7 +73,7 @@ YS_CHECK_OFFSET(YsPartyObj, voice, 0x9b8);
 YS_CHECK_OFFSET(YsPartyObj, field_9f4, 0x9f4);
 YS_CHECK_OFFSET(YsPartyObj, field_ae4, 0xae4);
 YS_CHECK_OFFSET(YsPartyObj, field_af8, 0xaf8);
-YS_CHECK_OFFSET(YsPartyObj, field_b00, 0xb00);
+YS_CHECK_OFFSET(YsPartyObj, star_time, 0xb00);
 YS_CHECK_OFFSET(YsPartyObj, voice_b08, 0xb08);
 YS_CHECK_OFFSET(YsPartyObj, item_b2c, 0xb2c);
 YS_CHECK_OFFSET(YsPartyObj, field_b30, 0xb30);

@@ -55,7 +55,7 @@ f32 kn__FriendPersonality__getAwayDistance(u32) asm("kn__FriendPersonality__getA
 s32 func_0010cdd8(u8* o) asm("func_0010cdd8");
 s32 func_0010cdd8(u8* o)
 {
-    u32 t = ((kn::FriendLayout*)o)->field_cec;
+    u32 t = ((kn::FriendLayout*)o)->last_attacker;
     if (t && ((kn::FriendLayout*)o)->target != t) return 1;
     V10ce d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(o);
     f32 r = kn__FriendPersonality__getLostTargetDistance(((kn::FriendLayout*)o)->personality);

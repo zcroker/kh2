@@ -30,7 +30,7 @@ struct YsNpcRtnAction {
 
 struct YsNpc : YsObj {
     u8 pad_0x9b4[0x4c];
-    u8 field_a00;          // 0xa00
+    u8 lookat_after_fade;          // 0xa00
     u8 pad_0xa01[0x3];
     f32 field_a04;         // 0xa04
     f32 field_a08;         // 0xa08
@@ -38,13 +38,13 @@ struct YsNpc : YsObj {
     f32 field_a10[4];      // 0xa10
     YsFade npc_fade;   // 0xa20 YS::FADE
     u8 pad_0xa28[0x8];
-    s32 field_a30;         // 0xa30
+    s32 appeal_zone_id;         // 0xa30
     u8 pad_0xa34[0xc];
     YsNpcRtnAction rtn_action;   // 0xa40 (YS::NPC::get_rtn_action)
     YsNpcRtnAction saved_rtn_action;    // 0xaa0 saved copy of rtn_action
     f32 field_b00;         // 0xb00
     u32 option_flags[1];   // 0xb04 bit array (YS::NPC::set_option_flag)
-    u8* field_b08;         // 0xb08 other object
+    u8* talk_partner;         // 0xb08 other object
     s32 fade_wait;         // 0xb0c counter
     f32 time_param[9];     // 0xb10 (YS::NPC::set_time_param)
 };
@@ -58,15 +58,15 @@ YSNPC_CHECK(YsNpcRtnAction, field_30, 0x30);
 YSNPC_CHECK(YsNpcRtnAction, field_31, 0x31);
 YSNPC_CHECK(YsNpcRtnAction, field_50, 0x50);
 typedef char check_YsNpcRtnAction_size[(sizeof(YsNpcRtnAction) == 0x60) ? 1 : -1];
-YSNPC_CHECK(YsNpc, field_a00, 0xa00);
+YSNPC_CHECK(YsNpc, lookat_after_fade, 0xa00);
 YSNPC_CHECK(YsNpc, field_a10, 0xa10);
 YSNPC_CHECK(YsNpc, npc_fade, 0xa20);
-YSNPC_CHECK(YsNpc, field_a30, 0xa30);
+YSNPC_CHECK(YsNpc, appeal_zone_id, 0xa30);
 YSNPC_CHECK(YsNpc, rtn_action, 0xa40);
 YSNPC_CHECK(YsNpc, saved_rtn_action, 0xaa0);
 YSNPC_CHECK(YsNpc, field_b00, 0xb00);
 YSNPC_CHECK(YsNpc, option_flags, 0xb04);
-YSNPC_CHECK(YsNpc, field_b08, 0xb08);
+YSNPC_CHECK(YsNpc, talk_partner, 0xb08);
 YSNPC_CHECK(YsNpc, fade_wait, 0xb0c);
 YSNPC_CHECK(YsNpc, time_param, 0xb10);
 

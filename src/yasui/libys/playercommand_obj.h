@@ -103,7 +103,7 @@ struct YsPlayerCommand {
     };
     u8 pad_a28[0xa30 - 0xa28];
     f32 move_vec[4];         // 0xa30 vector copied into the obj movement (unit_001cf0b0); [0] compared against 0
-    f32 field_a40;              // 0xa40
+    f32 alpha;              // 0xa40
     u16 magic_list[7];         // 0xa44 magic list (FIELD_COMMAND::has_magic, COMMAND_MENU::make for menu[1])
     u8 summon_list[0xa5c - 0xa52]; // 0xa52 summon list (SUMMON_TABLE::MakeList)
     u32 target[3];              // 0xa5c target object per slot of menu[4]
@@ -128,7 +128,7 @@ YPC_CHECK(YsPlayerCommand, field_a18, 0xa18);
 YPC_CHECK(YsPlayerCommand, cmd_elem_id, 0xa1e);
 YPC_CHECK(YsPlayerCommand, field_a24, 0xa24);
 YPC_CHECK(YsPlayerCommand, move_vec, 0xa30);
-YPC_CHECK(YsPlayerCommand, field_a40, 0xa40);
+YPC_CHECK(YsPlayerCommand, alpha, 0xa40);
 YPC_CHECK(YsPlayerCommand, target, 0xa5c);
 YPC_CHECK(YsPlayerCommand, cmd_mask, 0xab0);
 typedef char check_ypc_YsPlayerCommand_size[(sizeof(YsPlayerCommand) == 0xab4) ? 1 : -1];

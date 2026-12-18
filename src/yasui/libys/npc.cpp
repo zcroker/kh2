@@ -42,13 +42,13 @@ void func_0018aac0(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
     p->vtable = D_0034ee90;
     p->npc_fade.field_4 = p->npc_fade.field_0 = 0.0f;
-    p->field_a30 = 0;
+    p->appeal_zone_id = 0;
     npc_trap_rtn_action_clear(&p->rtn_action);
     npc_trap_rtn_action_clear(&p->saved_rtn_action);
     p->field_b00 = 0.0f;
     p->flags_588 |= 8;
     p->flags_600 = (p->flags_600 & ~0x78) | 0x18;
-    p->field_b08 = 0;
+    p->talk_partner = 0;
     p->option_flags[0] = 0;
     p->fade_wait = 0;
     p->time_param[0] = 360.0f;
@@ -73,13 +73,13 @@ void YS__NPC__NPC(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
     p->vtable = D_0034ee90;
     p->npc_fade.field_4 = p->npc_fade.field_0 = 0.0f;
-    p->field_a30 = 0;
+    p->appeal_zone_id = 0;
     npc_trap_rtn_action_clear(&p->rtn_action);
     npc_trap_rtn_action_clear(&p->saved_rtn_action);
     p->field_b00 = 0.0f;
     p->flags_588 |= 8;
     p->flags_600 = (p->flags_600 & ~0x78) | 0x18;
-    p->field_b08 = 0;
+    p->talk_partner = 0;
     p->option_flags[0] = 0;
     p->fade_wait = 0;
     p->time_param[0] = 360.0f;
@@ -302,9 +302,9 @@ void npc_exec_turn_fade(YsNpc* p) {
     YS__FADE__exec(&p->npc_fade);
     func_0016aeb8(p, p->field_a04 + p->field_a08 * p->npc_fade.field_0);
     if (npc_is_turn_fading(p)) return;
-    if (p->field_a00) {
+    if (p->lookat_after_fade) {
         YS__LOOKAT__start(p->lookat, p->field_a10, 0, 20.0f);
-        p->field_a00 = 0;
+        p->lookat_after_fade = 0;
     }
 }
 }  // namespace n0018b110
@@ -391,8 +391,8 @@ void YS__NPC__before_talk(YsNpc* npc, V4* v, f32 x)
         func_0016aef0(npc, &d);
     }
     if (npc->entry_bytes[4] != 15) return;
-    u8* partner = npc->field_b08;
-    if (partner && YS__OBJ__is_exist(partner)) YS__MOTION__start_2(npc->field_b08 + 320, 50, x, 0.0f);
+    u8* partner = npc->talk_partner;
+    if (partner && YS__OBJ__is_exist(partner)) YS__MOTION__start_2(npc->talk_partner + 320, 50, x, 0.0f);
 }
 }  // namespace n0018b288
 
@@ -561,7 +561,7 @@ void YS__NPC__check_in_zone(YsNpc* npc) {
     group = npc->unit_group;
     if (group == 0) return;
     id = YS__UNIT_GROUP__get_in_rtn_appeal_zone(group, &pos);
-    if (id == npc->field_a30) return;
+    if (id == npc->appeal_zone_id) return;
     {
         YsNpcRtnAction* rtn_action = &npc->rtn_action;
         if (rtn_action->field_30 == 0) {
@@ -574,7 +574,7 @@ void YS__NPC__check_in_zone(YsNpc* npc) {
             }
         }
     }
-    npc->field_a30 = id;
+    npc->appeal_zone_id = id;
 }
 }  // namespace n0018b7f8
 

@@ -2509,11 +2509,11 @@ void func_002dcf90_i(u8* self) {
     u8* p1 = func_002dc7c8(self);
     u8* tiMgJumpConfig = func_002dc7c8(self);
     f32 t = Ti__MGJump__get_clamped_ratio(self);
-    f32 lo = ((TiMgJumpConfig*)tiMgJumpConfig)->field_a8;
-    f32 ang = (((TiMgJumpConfig*)p1)->field_a4 - lo) * t + lo;
-    pos.y = y - sinf(ang) * ((TiMgJump*)self)->field_68;
-    pos.z = -cosf(ang) * ((TiMgJump*)self)->field_68;
-    ref.x = pos.x = v.x * ((TiMgJump*)self)->field_6c;
+    f32 lo = ((TiMgJumpConfig*)tiMgJumpConfig)->cam_angle_start;
+    f32 ang = (((TiMgJumpConfig*)p1)->cam_angle_end - lo) * t + lo;
+    pos.y = y - sinf(ang) * ((TiMgJump*)self)->cam_radius;
+    pos.z = -cosf(ang) * ((TiMgJump*)self)->cam_radius;
+    ref.x = pos.x = v.x * ((TiMgJump*)self)->cam_x_scale;
     ref.y -= 300.0f;
     pos.y -= 300.0f;
     func_00107340_c(cam, ref.x, ref.y, ref.z);
@@ -2794,7 +2794,7 @@ void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx) asm("Ti__MGJump__on_get_p
 void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx)
 {
     Score3 t = D_00375dc8;
-    if (((TiMgJump*)p)->field_80 == 2) mission_add_count(t.v[idx] * mul, 0);
+    if (((TiMgJump*)p)->play_mode == 2) mission_add_count(t.v[idx] * mul, 0);
 }
 }  // namespace n002dd448
 

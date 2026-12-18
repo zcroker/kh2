@@ -41,8 +41,8 @@ s32 YS__PARTY__ctor_b(u8* p, u32 res, u32 a2, u32 a3) {
     s32 v = offset_table_get_entry(YS_PARTY(p)->entry->field_4e);
     YS_PARTY(p)->field_af0 = v;
     YS_PARTY(p)->field_af4 = 0;
-    YS_PARTY(p)->field_b00 = 0;
-    YS_PARTY(p)->field_b04 = 0;
+    YS_PARTY(p)->star_time = 0;
+    YS_PARTY(p)->combo_count = 0;
     YS_PARTY(p)->field_b05 = 0;
     YsVoice* s = &YS_PARTY(p)->voice_b08;
     s->active = 0;
@@ -91,8 +91,8 @@ s32 YS__PARTY__PARTY(u8* p, u32 res, u32 a2, u32 a3) {
     s32 v = offset_table_get_entry(YS_PARTY(p)->entry->field_4e);
     YS_PARTY(p)->field_af0 = v;
     YS_PARTY(p)->field_af4 = 0;
-    YS_PARTY(p)->field_b00 = 0;
-    YS_PARTY(p)->field_b04 = 0;
+    YS_PARTY(p)->star_time = 0;
+    YS_PARTY(p)->combo_count = 0;
     YS_PARTY(p)->field_b05 = 0;
     YsVoice* s = &YS_PARTY(p)->voice_b08;
     s->active = 0;
@@ -969,7 +969,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
 void func_00176a60(u32 party, u32 a1, u32 a2, f32 starTime, u32 a4, u32 a5, u32 a6, u32 a7) {
-    YS_PARTY(party)->field_b00 = starTime;
+    YS_PARTY(party)->star_time = starTime;
 }
 }  // namespace p22
 
@@ -989,11 +989,11 @@ typedef void (*Fn_002f07c8)(u32);
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
 void YS__PARTY__update_star(u32 party) {
-    f32 starTime = YS_PARTY(party)->field_b00;
+    f32 starTime = YS_PARTY(party)->star_time;
     if (0.0f < starTime) {
         f32 remain = dk_vsync_func_frame_time;
         remain = (f32)(starTime - remain);
-        YS_PARTY(party)->field_b00 = remain;
+        YS_PARTY(party)->star_time = remain;
     }
 }
 }  // namespace p23
@@ -1008,7 +1008,7 @@ u8* func_00102788(u32, s32, u32, void (*)()) asm("func_00102788");
 
 s32 YS__PARTY___OVR_is_star(u8* p) {
     s32 result = 0;
-    if (YS__BTLOBJ___OVR_is_star(p) || (YS_PARTY(p)->flags_10c & 0x10000) || 0.0f < YS_PARTY(p)->field_b00 || (ys_status_flags & 2) || YS__EVENT__IsScene()) result = 1;
+    if (YS__BTLOBJ___OVR_is_star(p) || (YS_PARTY(p)->flags_10c & 0x10000) || 0.0f < YS_PARTY(p)->star_time || (ys_status_flags & 2) || YS__EVENT__IsScene()) result = 1;
     return result;
 }
 }  // namespace p24
@@ -1759,14 +1759,14 @@ u32 func_001778c0(u32 party, u32 arg1) {
     }
 
     if (YS__OBJ__is_jump(savedParty) != 0) {  // obj_is_enabled
-        u32 comboCount = YS_PARTY(savedParty)->field_b04;
+        u32 comboCount = YS_PARTY(savedParty)->combo_count;
         u32 param = func_00177860(savedParty);
         comboCount += savedArg1;
         s8 comboMax = ((YsPartyParam*)param)->combo_max_air;
         return (u32)(((s32)comboCount < (s32)comboMax) ^ 1);
     }
 
-    u32 comboCount = YS_PARTY(savedParty)->field_b04;
+    u32 comboCount = YS_PARTY(savedParty)->combo_count;
     u32 param = func_00177860(savedParty);
     comboCount += savedArg1;
     s8 comboMax = ((YsPartyParam*)param)->combo_max_ground;
@@ -1841,7 +1841,7 @@ namespace p56 {
 void YS__PARTY__reset_combo(u32 party, u32 a1, u32 a2, u32 a3) {  // set_bytes_2820_2821
     u32 partyArg = party, r5 = a1, r6 = a2, r7 = a3, one;
     one = (u32)((s32)0u + (1));
-    YS_PARTY(partyArg)->field_b04 = (u8)one;
+    YS_PARTY(partyArg)->combo_count = (u8)one;
     YS_PARTY(partyArg)->field_b05 = (u8)one;
 }
 }  // namespace p56

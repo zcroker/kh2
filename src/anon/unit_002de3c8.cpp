@@ -2207,7 +2207,7 @@ void Ti__ACTION_PO_JUMP_PLAYER__on_land(VT_002e0698** o, u8* p) {
     u32 t = (*o)->f(o);
     motion_start_or_capture(p + 320, t, 0.0f);
     u8* g = ti_mini_game_current;
-    if (((TiMgJump*)g)->combo_count > 0 && ((TiMgJump*)g)->field_80 == 2 && !func_00197920()) func_001d86a0(-1, 1);
+    if (((TiMgJump*)g)->combo_count > 0 && ((TiMgJump*)g)->play_mode == 2 && !func_00197920()) func_001d86a0(-1, 1);
     Ti__MGJump__reset_combo_count(g);
 }
 }  // namespace n002e0698

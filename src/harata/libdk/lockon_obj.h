@@ -8,7 +8,7 @@
 #include <stddef.h>
 
 struct DkLockOn {
-    DkSprite sprite;         // 0x000 dk::Sprite3D base; sprite.field_180 is the lock-on scale
+    DkSprite sprite;         // 0x000 dk::Sprite3D base; sprite.scale is the lock-on scale
     u8 pad_0x198[0x18];      // 0x198 (Sprite3D pos3d at 0x1a0)
     s32 field_1b0;           // 0x1b0 (Sprite3D projected word; read as signed here)
     u32 field_1b4;           // 0x1b4

@@ -60,7 +60,7 @@ void YS__ACTION_BLOW__start(void*, u8*) asm("YS__ACTION_BLOW__start");
 void func_001c8f68(void* self, u8* o) asm("func_001c8f68");
 void func_001c8f68(void* self, u8* o) {
     if (YS__OBJ__is_jump(o) == 0) {
-        ((YsObj*)o)->field_e0 = ((YsPos4*)YS__OBJ__get_pos(o))->y;
+        ((YsObj*)o)->jump_start_y = ((YsPos4*)YS__OBJ__get_pos(o))->y;
     }
     YS__ACTION_BLOW__start(self, o);
 }

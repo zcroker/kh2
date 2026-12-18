@@ -44,12 +44,12 @@ struct YsFriendCfg {
     f32 field_58;   // 0x58
     f32 field_5c;   // 0x5c
     u8 pad_0x60[0x108];
-    f32 field_168;  // 0x168 auto-heal interval
+    f32 heal_interval;  // 0x168 auto-heal interval
 };
 YS_FRIEND_CHECK(YsFriendCfg, field_54, 0x54);
 YS_FRIEND_CHECK(YsFriendCfg, field_58, 0x58);
 YS_FRIEND_CHECK(YsFriendCfg, field_5c, 0x5c);
-YS_FRIEND_CHECK(YsFriendCfg, field_168, 0x168);
+YS_FRIEND_CHECK(YsFriendCfg, heal_interval, 0x168);
 
 // An object whose u16 at 0x4c is read as a form/kind id (func_0016e920 result, YS__FRIEND__Appear arg).
 struct YsFriendEntry {

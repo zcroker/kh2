@@ -25,7 +25,7 @@ struct DkSprite {
     s32 pos_y;          // 0x174
     s32 offset_x;       // 0x178 dk::Sprite::setOffsetPos (dk::Exp::create stores a centring offset here)
     s32 offset_y;       // 0x17c
-    f32 field_180;      // 0x180 set to 1.0 by initWork
+    f32 scale;      // 0x180 set to 1.0 by initWork
     s32 anim;           // 0x184 sequence number set with func_00138c10 (Select::SetSequence); compared with sq numbers
     s32 sq_num;         // 0x188 set to -1 by initSqd
     u32 parent;         // 0x18c sprite this one follows, 0 = none (dk_sprite_set_parent, MenuCursor::AttachSprite)
@@ -37,7 +37,7 @@ struct DkSprite {
 typedef char check_DkSprite_flags[(offsetof(DkSprite, flags) == 0xc) ? 1 : -1];
 typedef char check_DkSprite_seq[(offsetof(DkSprite, seq) == 0x18) ? 1 : -1];
 typedef char check_DkSprite_pos_x[(offsetof(DkSprite, pos_x) == 0x170) ? 1 : -1];
-typedef char check_DkSprite_field_180[(offsetof(DkSprite, field_180) == 0x180) ? 1 : -1];
+typedef char check_DkSprite_field_180[(offsetof(DkSprite, scale) == 0x180) ? 1 : -1];
 typedef char check_DkSprite_anim[(offsetof(DkSprite, anim) == 0x184) ? 1 : -1];
 typedef char check_DkSprite_parent[(offsetof(DkSprite, parent) == 0x18c) ? 1 : -1];
 typedef char check_DkSprite_field_195[(offsetof(DkSprite, field_195) == 0x195) ? 1 : -1];

@@ -162,7 +162,7 @@ struct YsObj {
         f32 field_dc;               // 0x0dc
         u32 field_dc_u;
     };
-    f32 field_e0;                   // 0x0e0
+    f32 jump_start_y;                   // 0x0e0
     u8 pad_0xe4[0xc];
     union {
         f32 field_f0;               // 0x0f0 timer (YS::ACTION_LKDASH counts it down)
@@ -440,7 +440,7 @@ YS_OBJ_CHECK(YsObj, mtx_pos, 0x70);
 YS_OBJ_CHECK(YsObj, pax, 0x80);
 YS_OBJ_CHECK(YsObj, field_98, 0x98);
 YS_OBJ_CHECK(YsObj, field_c0, 0xc0);
-YS_OBJ_CHECK(YsObj, field_e0, 0xe0);
+YS_OBJ_CHECK(YsObj, jump_start_y, 0xe0);
 YS_OBJ_CHECK(YsObj, field_f0, 0xf0);
 YS_OBJ_CHECK(YsObj, flags_108, 0x108);
 YS_OBJ_CHECK(YsObj, move_speed_1, 0x110);

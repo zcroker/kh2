@@ -23,8 +23,8 @@ struct TiMgJumpConfig {
     f32 stick_scale_min;    // 0x98, lower clamp of MGJumpPlayer stick_scale
     f32 stick_scale_max;    // 0x9c, upper clamp of MGJumpPlayer stick_scale
     f32 field_a0;           // 0xa0, divisor of TiMgJump::field_8068
-    f32 field_a4;           // 0xa4, camera angle end
-    f32 field_a8;           // 0xa8, camera angle start
+    f32 cam_angle_end;           // 0xa4, camera angle end
+    f32 cam_angle_start;           // 0xa8, camera angle start
     f32 freeze_time;        // 0xac, copied into a gimmick object's timer by MGJumpGimObj::freeze
     u8 pad_0xb0[0x4];
     f32 field_b4;           // 0xb4, used instead of field_0 when TiMgJump::use_alt_config is set
@@ -55,8 +55,8 @@ TI_MGJ_CHECK(TiMgJumpConfig, field_90, 0x90);
 TI_MGJ_CHECK(TiMgJumpConfig, stick_scale_step, 0x94);
 TI_MGJ_CHECK(TiMgJumpConfig, stick_scale_max, 0x9c);
 TI_MGJ_CHECK(TiMgJumpConfig, field_a0, 0xa0);
-TI_MGJ_CHECK(TiMgJumpConfig, field_a4, 0xa4);
-TI_MGJ_CHECK(TiMgJumpConfig, field_a8, 0xa8);
+TI_MGJ_CHECK(TiMgJumpConfig, cam_angle_end, 0xa4);
+TI_MGJ_CHECK(TiMgJumpConfig, cam_angle_start, 0xa8);
 TI_MGJ_CHECK(TiMgJumpConfig, freeze_time, 0xac);
 TI_MGJ_CHECK(TiMgJumpConfig, field_b4, 0xb4);
 TI_MGJ_CHECK(TiMgJumpConfig, field_b8, 0xb8);
@@ -72,11 +72,11 @@ typedef char check_TiMgJumpConfig_size[(sizeof(TiMgJumpConfig) == 0x108) ? 1 : -
 struct TiMgJump {
     u8 pad_0x00[0x64];
     f32 fov;                // 0x64, passed to kn::Projection::setFOV
-    f32 field_68;           // 0x68, camera orbit radius
-    f32 field_6c;           // 0x6c, camera x scale
+    f32 cam_radius;           // 0x68, camera orbit radius
+    f32 cam_x_scale;           // 0x6c, camera x scale
     s32 config;             // 0x70, settings block (TiMgJumpConfig*), returned by Ti::MGJump::config
     u8 pad_0x74[0xc];
-    s32 field_80;           // 0x80, 2 in mission mode
+    s32 play_mode;           // 0x80, 2 in mission mode
     u8 pad_0x84[0x8000 - 0x84];
     u8 pad_0x8000[0x60];
     u8 field_8060;          // 0x8060
@@ -89,7 +89,7 @@ struct TiMgJump {
 };
 TI_MGJ_CHECK(TiMgJump, fov, 0x64);
 TI_MGJ_CHECK(TiMgJump, config, 0x70);
-TI_MGJ_CHECK(TiMgJump, field_80, 0x80);
+TI_MGJ_CHECK(TiMgJump, play_mode, 0x80);
 TI_MGJ_CHECK(TiMgJump, field_8060, 0x8060);
 TI_MGJ_CHECK(TiMgJump, field_8068, 0x8068);
 TI_MGJ_CHECK(TiMgJump, field_806c, 0x806c);

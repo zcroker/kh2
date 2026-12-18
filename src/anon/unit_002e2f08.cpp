@@ -565,7 +565,7 @@ void trap_set_path_by_group(BD_VALUE* bd) {
 }
 
 static void trap_2e3e38(BD_VALUE* bd) {
-    *(u32*)&((YsNpc*)TOBJ(bd))->field_b08 = (u32)YS_BD_OBJ(bd[1]);
+    *(u32*)&((YsNpc*)TOBJ(bd))->talk_partner = (u32)YS_BD_OBJ(bd[1]);
 }
 
 void trap_eh22_path_move_before(BD_VALUE* bd) {
