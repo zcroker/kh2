@@ -1,8 +1,12 @@
 /*
- * System overview: Ppp programs.
- * Functions: KeBornPtCmlp, pppKeBornRnd6, func_001f69c0, func_001f6c40, func_001f6e38,
- *   func_001f6ea0.
- * Uses: KeBornRnd2, KeVu0CopyVecXYZ, dpdiv, dptoli.
+ * System overview: particle ("ppp") programs that spawn particles.
+ * What it does in the game: one step creates child particles in random directions around a point;
+ *   pppKeBornRnd6 spawns a number of particles every few frames at points of a point group (random
+ *   when asked) through KeBornRnd2; KeBornPtCmlp spawns points along the line from the last emit
+ *   position to the current one so fast emitters leave an even trail; another step spawns particles
+ *   at points unless particles are stopped.
+ * Notes: gcc's soft-float double helpers (dpdiv, dptoli) are bound to the retail libgcc copies.
+ * Connections: the spawn programs in unit_001f6298.cpp.
  */
 // Linked unit 0x001f69c0-0x001f6eb8 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"

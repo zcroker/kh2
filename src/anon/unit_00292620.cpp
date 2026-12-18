@@ -1,12 +1,12 @@
 /*
- * System overview: (gap: unwritten in the old code; the task end callback that LoadDataFlush
- *   installs).
- * Classes: Tz::UnitLoad (2), Tz::LoadData (2), Tz (1).
- * Functions: Tz::UnitLoad::Exit, Tz::UnitLoad::Init, Tz::LoadDataIsFlushing,
- *   Tz::LoadData::CacheAlloc, Tz::LoadData::Clear, unitload_init_buffers, func_00292620,
- *   func_002928f0.
- * Uses: YS::CACHE_BUFF, TASK_MANAGER, Tz::CMData, get_global_ptr_1dae6c0, memset, unit_load_cache,
- *   unit_load_fname.
+ * System overview: the menu unit loader (Tz::UnitLoad), which loads menu files in the background.
+ * What it does in the game: Init allocates the cache, queue and file name buffers, sized from a
+ *   table entry; Exit clears the counters and frees them; another function sets up the buffers
+ *   (free size, queue length capped by the cache count, slot pointers); another removes finished
+ *   requests from the load queue and clears the cache slot when it empties. Tz::LoadDataIsFlushing
+ *   is true while load data is still being flushed, and a gap function is the task end callback
+ *   that LoadDataFlush installs.
+ * Connections: the rest of the loader is in unit_00292998.cpp; the menus use it to stream data.
  */
 #include "../common/types.h"
 #include "../tozawa/load_data.hpp"

@@ -1,14 +1,12 @@
 /*
- * System overview: A model view object (model, light/camera block at +80, a motion sequencer at
- *   +456 with a 4-entry request queue). Linked unit. The vtable (0x363860) stays retail data; the
- *   constructors and destructors are written as plain functions.
- * Classes: menu::ObjWidget (8), menu::Motion (6).
- * Functions: menu::Motion::_start, menu::Motion::ctor, menu::Motion::push,
- *   menu::Motion::push_or_queue, menu::Motion::start, menu::Motion::update,
- *   menu::ObjWidget::ObjWidget, menu::ObjWidget::draw, menu::ObjWidget::dtor,
- *   menu::ObjWidget::dtor_delete and 9 more.
- * Uses: kn::ModelObj, kn::Projection, YS::ANMATR, YS::OBJDATA, SOUND, bar_find_nth,
- *   dk_vsync_func_frame_time, fmatrix_set_identity, menu_obj_widget_vtable.
+ * System overview: a menu model view widget (a 3D model shown inside a menu screen).
+ * What it does in the game: initialises the widget (object data, projection, draw parameters); each
+ *   update steps its motion, plays the model animation and calculates its matrix; motions are
+ *   started from an archive entry and either played at once or queued in a 4-entry ring, and at the
+ *   end of a motion the next queued one plays or the current one loops; an animation event of type
+ *   8 plays a sound effect.
+ * Globals: menu_obj_widget_vtable, menu_widget_vtable (the vtable 0x363860 stays retail data),
+ *   dk_vsync_func_frame_time.
  */
 #include "../common/types.h"
 #include "unit_002ee8a8_structs.hpp"

@@ -1,9 +1,10 @@
 /*
- * System overview: S67 2026-11-27: MATCH (0 words). From S62 draft; fix = arg var x reused for
- *   clamp_angle result, branch-3 split subtraction.
- * Functions: func_002de028.
- * Uses: YS::OBJ, Ti::LFlag, Ti::MGJump, clamp_angle, dk_vsync_func_frame_time, sinf,
- *   ti_mini_game_current.
+ * System overview: one object update of the Hundred Acre Wood jumping minigame.
+ * What it does in the game: runs the base object update, then moves the object along its direction
+ *   with speed and a sine wobble and starts its next action (probably a moving gimmick or effect
+ *   object in the minigame).
+ * Connections: Ti::MGJump, Ti::LFlag, YS::OBJ and clamp_angle; the minigame is in
+ *   unit_002de3c8.cpp.
  */
 // 002de028 S67 2026-11-27: MATCH (0 words). From S62 draft; fix = arg var x reused for clamp_angle result, branch-3 split subtraction.
 namespace n002de028 {

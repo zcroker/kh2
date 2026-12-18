@@ -1,8 +1,9 @@
 /*
- * System overview: Functions of Tz::JmPuzzle.
- * Functions: Tz::JmPuzzle::CtrlTutorial.
- * Uses: Tz::Jiminy, Tz::JmPuzzle, Tz::MenuBase, Tz::ScrollBar, global_zero_4dwords,
- *   jiminy_list_sel, jiminy_scroll_bar, jmpuzzle_leave_on_puzzle_mode.
+ * System overview: control of the puzzle tutorial in Jiminy's Journal.
+ * What it does in the game: Tz::JmPuzzle::CtrlTutorial waits for input each frame and then goes
+ *   back to the puzzle page.
+ * Connections: Tz::Jiminy, Tz::MenuBase, jiminy_list_sel and jiminy_scroll_bar; the puzzle page is
+ *   in unit_002b3440.cpp and unit_002af418.cpp.
  */
 // Linked unit 0x002b05f8-0x002b0950 (C, was src/anon/batch_w1910_nsa.c).
 #include "../common/types.h"

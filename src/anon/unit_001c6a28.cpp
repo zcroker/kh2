@@ -1,9 +1,9 @@
 /*
- * System overview: Spawner file, "drop at a random ground point" (state set by 0x1c6c60). Written
- *   from the retail disassembly; the V/M helpers are the file's usual VU asm idiom (see
- *   unit_001c5b90.cpp).
- * Functions: func_001c6a28.
- * Uses: YS::BGHIT, YS::CROWD_M_EX760, rand_state.
+ * System overview: one crowd spawner state, "drop at a random ground point".
+ * What it does in the game: picks a random ground point and spawns a crowd object there if the
+ *   1000-object limit is not reached; the state is set by 0x1c6c60.
+ * Notes: written from the retail disassembly; the vector helpers are the file's usual VU0 asm idiom
+ *   (see unit_001c5b90.cpp).
  */
 // 0x1c6a28-0x1c6c60: spawner file, "drop at a random ground point" (state set by 0x1c6c60). Written from
 // the retail disassembly; the V/M helpers are the file's usual VU asm idiom (see unit_001c5b90.cpp).

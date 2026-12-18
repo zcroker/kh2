@@ -1,9 +1,11 @@
 /*
- * System overview: Yasui/libys battle objects, second part (0x188550-0x188848; plain -O2, unlike
- *   the first part).
- * Classes: YS::ACT (4).
- * Functions: YS::ACT::ExecTask, YS::ACT::Init, YS::ACT::can_control, YS::ACT::end, func_001886d0.
- * Uses: YS::ACT, YS::OBJ, rand_state.
+ * System overview: battle object "acts" (YS::ACT), second part of the yasui/libys battle objects.
+ * What it does in the game: the act task runs queued shouts (up to 64), each heard by every object
+ *   at once or after a random delay; Init clears the shout list and starts the task; end ends all
+ *   acts and deletes the script VMs; can_control is true when a battle object can take player
+ *   control (action table, not locked, not in a fresh damage motion); another check looks at the
+ *   owner's parent and jump state.
+ * Globals: ys_act_shout_list. Build: plain -O2.
  */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"

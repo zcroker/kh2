@@ -1,11 +1,10 @@
 /*
- * System overview: YS__CROWD_M_EX760__Create: spawner. Picks 3 distinct slots with the 0x10dcd LCG,
- *   then spawns one node per point. Notes: loop 1 uses the global seed directly (the libcall
- *   division lets loop.c keep it in a register).
- * Classes: YS::CROWD_M_EX760 (1).
- * Functions: YS::CROWD_M_EX760::Create.
- * Uses: YS::BG, YS::CROWDEFFECT, YS::CROWDOBJ, YS::CROWD_M_EX760, YS::MASSOBJ::APPEAR_ITER,
- *   copy_2quads_and_ratio, rand_state.
+ * System overview: a crowd enemy group spawner (YS::CROWD_M_EX760::Create).
+ * What it does in the game: spawns a group of crowd enemies at a position in an area: picks three
+ *   free slots with a random number (an LCG), puts each member on the ground, creates its effect
+ *   and returns the new group.
+ * Globals: rand_state and the crowd tables around 0x1d497c0-0x1d498b0.
+ * Build: -G0 -falign-functions=4. Connections: the EX660 crowd in unit_001c4dc8.cpp.
  */
 // YS__CROWD_M_EX760__Create: spawner. Picks 3 distinct slots with the 0x10dcd LCG, then spawns one node per point.
 // Notes: loop 1 uses the global seed directly (the libcall division lets loop.c keep it in a register);

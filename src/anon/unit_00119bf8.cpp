@@ -1,10 +1,11 @@
 /*
- * System overview: Kn::Genie (a kn::FriendPersonality with its own vtables).
- * Classes: kn::Genie (6).
- * Functions: kn::Genie::dtor, kn::Genie::Genie, kn::Genie::changeForm, kn::Genie::deletingDtor,
- *   kn::Genie::getLimitCommand, kn::Genie::potion, kn_genie_change_form_by_summon, func_00119bf8,
- *   func_00119cb8, func_00119d40.
- * Uses: kn::FriendPersonality, kn::Friend, YS::SUMMON, kn_genie_vtable.
+ * System overview: Genie's party member AI (kn::Genie, a kn::FriendPersonality).
+ * What it does in the game: the constructors build the base friend personality and set Genie's
+ *   vtables; the destructors restore them; one command uses a potion on the player (the check form
+ *   only targets the player at 25% HP or less); changeForm switches his form and swaps the matching
+ *   model parts and summon id; getLimitCommand returns his limit command for the form.
+ * Connections: kn::FriendPersonality / kn::Friend (the shared party AI, unit_0010d900.cpp and
+ *   neighbours); D_00347770 is probably a vtable.
  */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

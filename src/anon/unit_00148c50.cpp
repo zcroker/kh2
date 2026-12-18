@@ -1,7 +1,10 @@
 /*
- * System overview: Functions of dk::OctDrawFile.
- * Functions: dk::OctDrawFile::drawShadowObject, dk::OctDrawFile::selectShadowGroup.
- * Uses: dk::Aabbox, aabbox_transform_vertices.
+ * System overview: the shadow part of the map (octree) drawing (dk::OctDrawFile).
+ * What it does in the game: selectShadowGroup walks the octree and collects the triangles whose
+ *   group is k, k+1 or k-1 and that pass the box tests; drawShadowObject draws the shadow of an
+ *   object onto those triangles.
+ * Notes: partial inline asm (empty asms that rebuild the original's spill order, see the comments).
+ * Connections: dk::Aabbox, aabbox_transform_vertices and unit_00148ef0.cpp (shadow models).
  */
 // Linked unit 0x00148c50-0x00148ef0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of worldmap::Libretto.
- * Functions: worldmap::Libretto::parse.
- * Uses: worldmap::Libretto, worldmap::Obj, AREA, SOUND, TASK, entry_set_vec3, entry_set_vec4.
+ * System overview: the world map cutscene script ("libretto") player.
+ * What it does in the game: worldmap::Libretto::parse runs one script command of a world map
+ *   cutscene: shows messages, starts motions, loads objects and flushes, and returns a status.
+ * Connections: worldmap::Obj (the objects it drives), AREA, SOUND and TASK; entry_set_vec3 /
+ *   entry_set_vec4 store vector arguments.
  */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

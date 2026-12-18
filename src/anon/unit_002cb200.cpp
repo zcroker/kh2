@@ -1,10 +1,10 @@
 /*
- * System overview: Dk::WM_GUMI (a YS::WORLDPOINT object on the world map).
- * Classes: dk::WM_GUMI (2), dk::WM_LANDING_LIST (1).
- * Functions: dk_wm_gumi_noop, dk::WM_GUMI::showCheck, dk::WM_GUMI::WM_GUMI,
- *   dk::WM_LANDING_LIST::createLandingList, func_002cb378, func_002cb478, func_002cb528.
- * Uses: dk::WM_OBJ, YS::LANDING, YS::WORLDPOINT, YS::OBJ, table_entry_ptr_b, dk_wm_gumi_vtable,
- *   worldpoint_get_state.
+ * System overview: world map Gummi points (dk::WM_GUMI, a YS::WORLDPOINT) and the landing list.
+ * What it does in the game: the WM_GUMI constructors (two copies) set up the world point and pick
+ *   its value from a table by part number; showCheck shows or hides the Gummi Ship symbol from its
+ *   table entry; dk::WM_LANDING_LIST builds the list of reachable landing points of a type and
+ *   returns the count.
+ * Globals: D_00361e70 (the landing point table). Connections: the landing menu (unit_002c3638.cpp).
  */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

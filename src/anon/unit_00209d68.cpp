@@ -1,12 +1,12 @@
 /*
- * System overview: Probably standalone helpers: megabirth_filter_can_emit,
- *   pppRyjDrawMatrixWorldDttCon, megabirth_filter_rand_spread_s8, pppRyjDrawDrawMatrixWorldDtt and
- *   3 more.
- * Functions: megabirth_filter_can_emit, pppRyjDrawMatrixWorldDttCon,
- *   megabirth_filter_rand_spread_s8, pppRyjDrawDrawMatrixWorldDtt, pppRyjDrawDrawMatrixWorldDttFr,
- *   pppRyjDrawMatrixWorldDttFrCon, vu0_rand01_c, func_00209d68, func_00209da8, func_00209db0 and 1
- *   more.
- * Uses: vu0_rand01_c, sceVu0CopyMatrix, ppp_camera_matrix, ppp_cur_pobj.
+ * System overview: particle ("ppp") programs that set up part matrices, plus emitter filters.
+ * What it does in the game: pppRyjDrawMatrixWorldDtt(Con) and pppRyjDrawDrawMatrixWorldDtt build a
+ *   part's world and view matrices (translation into camera space, axes scaled, then projected) or
+ *   copy the world matrix and part scale into the particle's work area; a setup step clears eight
+ *   work vectors; megabirth_filter_can_emit says whether an emitter may emit now and
+ *   megabirth_filter_rand_spread_s8 returns a random signed spread; a VU0 random routine steps the
+ *   generator five times.
+ * Globals: ppp_camera_matrix, ppp_proj_matrix.
  */
 // Linked unit 0x00209d68-0x0020a090 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

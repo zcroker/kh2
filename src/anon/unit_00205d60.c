@@ -1,9 +1,9 @@
 /*
- * System overview: 0x00205d60: particle/emitter draw. Per-entry scale matrices, then for each live
- *   point: packet alloc, colour from the emitter entry, frame pick (VU0 random frame when frame ==
- *   255 and the last frame is flagged), model (and more).
- * Functions: pppRyjMegaBirthPrizeDraw.
- * Uses: gs_resend_cached_ad_pairs, hw_regs_setup, ppp_camera_matrix, ppp_cur_pobj.
+ * System overview: one particle draw function (plain C) for prize orbs.
+ * What it does in the game: draws the prize (orb) particles of an emitter: builds a scale matrix
+ *   per live entry, picks the animation frame (a VU0 random frame when asked) and colour from the
+ *   emitter entry, allocates and builds the sprite packets.
+ * Globals: ppp_stop, ppp_camera_matrix, ppp_proj_matrix, D_00354684.
  */
 /* 0x00205d60: particle/emitter draw. Per-entry scale matrices, then for each live point: packet alloc, colour from the
    emitter entry, frame pick (VU0 random frame when frame == 255 and the last frame is flagged), model matrix via VU0,

@@ -1,8 +1,11 @@
 /*
- * System overview: Was whole asm). Projected sprite/quad -> GIF packet: two edge widths from the
- *   camera, 8 corners, colour scale + clamp, ST/RGBA/XYZ2 vertices, DMA kick. Plain C.
- * Functions: pppRyjDrawDrawKekoto.
- * Uses: ppp_cur_pobj, ppp_data_header, ppp_proj_matrix, ppp_view_matrix.
+ * System overview: one particle draw function, pppRyjDrawDrawKekoto (plain C).
+ * What it does in the game: draws a projected sprite quad for a particle: works out the two edge
+ *   widths from the camera (perspective path), builds the 8 corners, scales and clamps the colour,
+ *   writes ST/RGBA/XYZ2 vertices into a GIF packet and kicks the DMA.
+ * Globals: ppp_view_matrix, ppp_proj_matrix, ppp_work_stack_depth, D_01da8be0.
+ * Notes: it was whole asm; the comments explain the loop and allocation details needed to match. It
+ *   is called by the Kekoto step in unit_002090c0.cpp.
  */
 // Linked unit 0x00209328-0x00209d68 (was whole asm). Projected sprite/quad -> GIF packet:
 // two edge widths from the camera, 8 corners, colour scale + clamp, ST/RGBA/XYZ2 vertices, DMA kick.

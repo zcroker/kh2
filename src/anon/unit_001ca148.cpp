@@ -1,11 +1,11 @@
 /*
- * System overview: Rest of the file that unit_001c9ea0.cpp starts ("dead_crash"). .rodata at
- *   0x36e0d0.
- * Classes: YS::ACTION_LIGHTCYCLE (2), YS::OBJ (1).
- * Functions: YS::ACTION_LIGHTCYCLE::CheckCrash, YS::ACTION_LIGHTCYCLE::IsRun,
- *   YS::OBJ::get_lightcycle_movement, obj_action_is_31_or_32.
- * Uses: YS::OBJ, YS::ATTACK, YS::BTLOBJ, YS::MATH, dk_vsync_func_frame_time,
- *   obj_action_is_31_or_32.
+ * System overview: the Light Cycle minigame actions (YS::ACTION_LIGHTCYCLE), second part.
+ * What it does in the game: one helper works out a light cycle's movement vector relative to
+ *   another with a lane width (rotate, scale, normalise); another returns 1 if the bike is in a
+ *   running motion; CheckCrash tests the bike's speed against the wall direction and strikes it
+ *   with the "dead_crash" attack.
+ * Notes: the rest of the file that unit_001c9ea0.cpp starts; built with -fno-strict-aliasing.
+ * Connections: YS::OBJ (the bike object) and the attack system.
  */
 // Linked unit 0x1ca148-0x1ca638: rest of the file that unit_001c9ea0.cpp starts ("dead_crash").
 // .rodata at 0x36e0d0. Built with -fno-strict-aliasing (old copy from a _nsa file).

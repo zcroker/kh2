@@ -1,9 +1,12 @@
 /*
- * System overview: Functions of Tz::CmCustom.
- * Functions: Tz::CmCustom::Command2Item, Tz::CmCustom::MakeItemMess, ttarget0_002713c8,
- *   cmcustom_copy_table_message.
- * Uses: YS::MESSAGE, Tz::CmCustom, YS::COMMAND_ELEM, YS::ITEM_TABLE, YS::ITEM, camp_menu_list_sel,
- *   cm_custom_work, cmcomm_item_font_icon, cmcustom_get_type_table.
+ * System overview: helpers of the camp menu Customize page (Tz::CmCustom), where commands and items
+ *   are set to the command menu and item slots.
+ * What it does in the game: MakeItemMess writes an item line (item or ability icon then the item or
+ *   command name, or "empty"); Command2Item returns the item id whose command is a key;
+ *   cmcustom_copy_table_message copies a table message and marks the default selection, loading
+ *   icons for types 2 and 4.
+ * Connections: YS::MESSAGE, YS::COMMAND_ELEM, YS::ITEM_TABLE. Globals: the .rodata tables at
+ *   0x37396c-0x37399c.
  */
 // Linked unit 0x002713c8-0x00271900 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

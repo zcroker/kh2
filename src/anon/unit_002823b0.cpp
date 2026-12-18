@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of Tz::ItemInfo.
- * Functions: Tz::ItemInfo::SetEquip.
- * Uses: Tz::ItemInfo, find_halfword_index.
+ * System overview: the equip part of the item info box (Tz::ItemInfo::SetEquip).
+ * What it does in the game: fills the item info box with the equip data of the chosen item: how
+ *   many are equipped, the maximum and the stat numbers.
+ * Connections: the rest of Tz::ItemInfo in unit_00282620.cpp.
  */
 // Linked unit 0x002823b0-0x00282620 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

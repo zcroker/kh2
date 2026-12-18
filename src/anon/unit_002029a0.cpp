@@ -1,9 +1,11 @@
 /*
- * System overview: Probably standalone helpers: pppRyjDrawShipolyDes, ryj_shipoly_bone_spline_eval,
- *   ryj_shipoly_bone_spline_solve, ryj_shipoly_bone_uv_rect.
- * Functions: pppRyjDrawShipolyDes, ryj_shipoly_bone_spline_eval, ryj_shipoly_bone_spline_solve,
- *   ryj_shipoly_bone_uv_rect, func_00202978.
- * Uses: pppFree, ppp_data_header.
+ * System overview: particle ("ppp") steps of the Ryj "Shipoly" bone-polygon effect.
+ * What it does in the game: one step resets the part state; pppRyjDrawShipolyDes frees the poly
+ *   effect's work buffer; ryj_shipoly_bone_spline_eval / _solve do cubic interpolation between key
+ *   pairs (VU0); ryj_shipoly_bone_uv_rect returns the UV rectangle of a bone texture from its size
+ *   codes (full, half, quarter) and offset code.
+ * Connections: the effect's build step ryj_shipoly_build (func_00202428) and the 16-byte aligned
+ *   vector type shared with the other ppp files.
  */
 // Linked unit 0x00202978-0x00202ce0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

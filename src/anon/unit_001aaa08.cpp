@@ -1,10 +1,11 @@
 /*
- * System overview: YS file 0x1a8618-0x1abad8, part.
- * Classes: YS::FONT (5).
- * Functions: YS::FONT::Init, YS::FONT::InitTexture, YS::FONT::SetImage, YS::FONT::get_width,
- *   YS::FONT::FONT, get_byte_from_global, gs_load_image_sync, func_001aade8, func_001aae68.
- * Uses: YI::IMAGE, YS::CACHE_BUFF, YS::DATABUFF, sceGsSyncPath, sceGsExecLoadImage,
- *   sceGsSetDefLoadImage, bar_find_named.
+ * System overview: the game font (YS::FONT).
+ * What it does in the game: Init reads the font file and finds its texture and data entries in the
+ *   archive; InitTexture loads the font texture file for the current language and uploads its three
+ *   images to fixed spots in GS memory, then frees the load buffer; SetImage and get_width set the
+ *   image and give character widths; gs_load_image_sync uploads an image and waits.
+ * Globals: the font work at D_01c6cc60 / D_01c6cd20 and the file name strings near 0x36d740.
+ * Connections: YS::MESSAGE text drawing uses this font.
  */
 // Linked unit 0x1aaa08-0x1aaea8 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"

@@ -1,9 +1,10 @@
 /*
- * System overview: Two worker threads (0x14d298-0x14d680). Each runs a callback, then waits on its
- *   own semaphore; a shared semaphore lets the main thread wait for them.
- * Functions: worker_clear_slot, worker_isignal_main, worker_signal_all, worker_start,
- *   worker_system_init, worker_wait_all, func_0014d298.
- * Uses: ChangeThreadPriority, CreateSema, CreateThread, GetThreadId.
+ * System overview: two worker threads.
+ * What it does in the game: a worker is started with a callback and stack in the first free of the
+ *   two slots (its own semaphore, priority 40 plus the slot); its loop runs the callback and then
+ *   waits on its semaphore forever; a shared semaphore lets the main thread wait for them; other
+ *   functions set up the thread priority and semaphores, wake both workers and clear a slot.
+ * Globals: D_0037a800. Connections: the PS2 kernel thread and semaphore calls.
  */
 #include "../common/types.h"
 

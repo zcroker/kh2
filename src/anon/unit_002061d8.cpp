@@ -1,9 +1,9 @@
 /*
- * System overview: Probably standalone helpers: ppp_entry_table_attach_src,
- *   ppp_entry_table_attach_src_b.
- * Functions: ppp_entry_table_attach_src, ppp_entry_table_attach_src_b, func_002061f0,
- *   func_002061d8.
- * Uses: ppp_part_mng.
+ * System overview: particle ("ppp") entry table helpers.
+ * What it does in the game: ppp_entry_table_attach_src (and its _b copy) attaches a particle source
+ *   to the first free entry of a table: stores it, looks up its handle and adds its position;
+ *   returns 0 if the table is missing.
+ * Build: -g -fno-strict-aliasing -fno-gcse. Connections: ppp_part_mng.
  */
 // Linked unit 0x002061d8-0x00206388 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

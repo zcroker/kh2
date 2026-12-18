@@ -1,13 +1,11 @@
 /*
- * System overview: (was whole asm, never written in C): message handler. The result variable starts
- *   as the message pointer (r = (s32)m): that copy is what puts m in v0 at entry, and `r = base;
- *   return r;` keeps the base call a jal.
- * Classes: YS::SORA (3), YS::STDOBJ::VTABLE_SORA (1).
- * Functions: YS::STDOBJ::VTABLE_SORA::voice, YS::SORA::GetEntryId, YS::SORA::set_skateboard_mode,
- *   YS::SORA::Get, changein_begin, summon_invoke, func_001d1408, func_001d1190.
- * Uses: YS::PARTY, YS::MOTION, YS::MEMBER, YS::ANTI_FORM, YS::BATTLE_REPORT, get_bits5_at,
- *   get_data_1c7cc10, summon_begin, ys_sora.
- * Struct layouts: src/anon/unit_001d12e8_structs.hpp.
+ * System overview: Sora's command message handler and the Drive/summon steps it starts.
+ * What it does in the game: the handler takes command messages: 5 reverts the form, 4 starts a
+ *   Drive (Anti form check, drive cost, report count), 72 summons, 81/707 start a Limit, 316 a
+ *   special command, 73 a party change; others go to the player handler. Helpers start the form
+ *   change motion and voice, start the summon motion and effect (using the drive gauge), end a
+ *   summon, and return the object entry id of Sora's current form or of a party slot.
+ * Connections: the Drive form task (unit_001b65e0.cpp) and the YS player object.
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

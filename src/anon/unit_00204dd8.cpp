@@ -1,8 +1,10 @@
 /*
- * System overview: Probably standalone helpers: megabirth_mul_work_matrices, qsort_desc_f32_idx.
- * Functions: megabirth_mul_work_matrices, qsort_desc_f32_idx, func_00204dd8.
- * Uses: sceVu0MulMatrix, fill_words, megabirth_can_emit, megabirth_update.
- * Struct layouts: src/anon/unit_00204dd8_structs.hpp.
+ * System overview: particle ("ppp") helpers for the MegaBirth emitter.
+ * What it does in the game: one step sets up a MegaBirth emitter (allocates its work, normalises
+ *   its direction and builds its matrices if it can emit); megabirth_mul_work_matrices multiplies
+ *   the work matrices unless turned off; qsort_desc_f32_idx quicksorts keys in descending order and
+ *   permutes an index array alongside (probably for depth sorting).
+ * Globals: ppp_part_scale, ppp_part_matrix.
  */
 // Linked unit 0x00204dd8-0x00205178 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

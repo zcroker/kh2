@@ -1,9 +1,10 @@
 /*
- * System overview: Parameter block behind ys_pref_player (fields seen in this unit).
- * Classes: YS::ACTION_FLYBLOW (3).
- * Functions: YS::ACTION_FLYBLOW::Break, YS::ACTION_FLYBLOW::control, YS::ACTION_FLYBLOW::end,
- *   func_001a28b8, func_001a29f0.
- * Uses: YS::ACTION_BLOW, YS::BTLOBJ, YS::MOTION, dk_vsync_func_frame_time, ys_pref_player.
+ * System overview: the fly-blow action (YS::ACTION_FLYBLOW) and object movement helpers.
+ * What it does in the game: when an object is blown into the air, control slows its flight each
+ *   frame and, when slow enough, plays the landing motion and ends; Break stops the movement and
+ *   starts the fall or landing action; the helpers damp a velocity (stopping below a minimum),
+ *   scale it by the frame time and stop the object.
+ * Globals: the parameter block behind ys_pref_player.
  */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"

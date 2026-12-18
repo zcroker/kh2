@@ -1,9 +1,11 @@
 /*
- * System overview: Draws a trail of sprites along a ring buffer of points, fading colour and scale
- *   per step. The VU0 vector helpers are the inline-asm macros of the original (bare asm
- *   statements, no clobber lists).
- * Functions: func_001feb18.
- * Uses: ppp_camera_matrix, ppp_cur_pobj, ppp_data_header, ppp_model_packet_last.
+ * System overview: particle ("ppp") sprite trail drawing.
+ * What it does in the game: draws a trail of sprites along the trail's ring of past positions,
+ *   fading colour and scale along the trail and animating the sprite frames.
+ * Notes: the VU0 vector helpers are the original's inline-asm macros (bare asm statements, no
+ *   clobber lists); the quad trail variants are unit_001f9010.cpp, unit_001f87f0.cpp and
+ *   unit_001ff350.cpp.
+ * Globals: ppp_part_scale.
  */
 #include "../common/types.h"
 // 001feb18: draws a trail of sprites along a ring buffer of points, fading colour and scale per step.

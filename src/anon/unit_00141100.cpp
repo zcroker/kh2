@@ -1,7 +1,9 @@
 /*
- * System overview: Unnamed functions, probably helpers of dk::ObjCamera (they call into it).
- * Functions: func_00141438.
- * Uses: dk::ObjCamera, dk_obj_camera_instance.
+ * System overview: the static set-up of the object camera tuning values (dk::ObjCamera).
+ * What it does in the game: at startup fills the object camera's tuning values: angles in radians
+ *   (such as 60 degrees) and limits; `kind`/`id` are gcc's init and destroy codes.
+ * Globals: dk_obj_camera_instance, D_004573f8. Connections: the object camera code in
+ *   src/anon/unit_0013fca8.cpp.
  */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

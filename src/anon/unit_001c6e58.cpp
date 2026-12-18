@@ -1,11 +1,10 @@
 /*
- * System overview: First part of one original file (effect objects that fly out of ys_prize_effect_manager): the
- *   ctor pair, the manager z-sort hook and the two object init functions. 0x1c70e8 partial asm.
- * Classes: YS::PRIZEOBJ (4), YS::PRIZEEFFECT (2).
- * Functions: YS::PRIZEEFFECT::PRIZEEFFECT, YS::PRIZEEFFECT::phase_land, YS::PRIZEOBJ::PRIZEOBJ,
- *   YS::PRIZEOBJ::PRIZEOBJ_c1, YS::PRIZEOBJ::_OVR_exec, YS::PRIZEOBJ::appear.
- * Uses: YS::MASSEFFECT::MANAGER, YS::MASSOBJ, YS::OBJ, YS::SIZEBLOCK, obj_init_from_src,
- *   ys_masseffect_manager_vtable.
+ * System overview: prize effect objects (the orbs and items that fly out), first part.
+ * What it does in the game: allocates a prize effect from the pool of ys_prize_effect_manager and
+ *   starts it in the landing phase; the constructor sets up the object from its source, clears its
+ *   direction and sets the start timer (900) and colour; the landing setup clears its velocity and
+ *   sets life, owner and timers; a z-sort hook orders the manager's objects.
+ * Notes: the rest of the file is src/anon/unit_001c7148.cpp; 0x1c70e8 is partial asm.
  */
 // Linked unit 0x1c6e58-0x1c70e8: first part of one original file (effect objects that fly out of
 // ys_prize_effect_manager): the ctor pair, the manager z-sort hook and the two object init functions.

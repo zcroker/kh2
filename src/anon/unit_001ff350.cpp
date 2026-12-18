@@ -1,8 +1,10 @@
 /*
- * System overview: Ppp trail draw with blend flags (sibling of 0x1f9010, same body plus the
- *   0x800/0x400 flags and the optional second ring for f1c).
- * Functions: func_001ff350.
- * Uses: ppp_camera_matrix, ppp_cur_pobj, ppp_data_header, ppp_model_packet_last.
+ * System overview: particle ("ppp") trail drawing with blend flags.
+ * What it does in the game: the same trail walk as unit_001f87f0.cpp (one quad per step along the
+ *   ring of past positions, colour and width fading from start to end) plus the 0x800/0x400 blend
+ *   flags and an optional second position ring.
+ * Notes: the VU0 helpers are inline VU0 code with no clobber list, as in the original, which the
+ *   comments explain is needed for the register allocation to match.
  */
 // Linked unit 0x001ff350-0x001ff928: ppp trail draw with blend flags (sibling of 0x1f9010, same body plus the 0x800/0x400
 // flags and the optional second ring for f1c). Walks the position ring of the trail work (owner + ofs[0] + 160) from the newest

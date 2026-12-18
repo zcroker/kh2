@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of Tz::JmPuzzle.
- * Functions: Tz::JmPuzzle::SetPiece, func_002b3908.
- * Uses: YS::JIGSAW, Tz::JmPuzzle, kn.
+ * System overview: the puzzle page of Jiminy's Journal (Tz::JmPuzzle).
+ * What it does in the game: SetPiece places the puzzle pieces the player has found on the board and
+ *   marks the new ones; another function shuffles the piece order of the puzzles (all, or one) with
+ *   random swaps and stores it in the save data.
+ * Connections: YS::JIGSAW (the puzzle piece data).
  */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"

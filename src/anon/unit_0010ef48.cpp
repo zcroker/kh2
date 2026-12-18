@@ -1,7 +1,8 @@
 /*
- * System overview: Probably standalone helpers: kn_friend_choose_action.
- * Functions: kn_friend_choose_action, func_0010f098, func_0010f1e8.
- * Uses: kn::FriendPersonality, kn_friend_get_repeated_action.
+ * System overview: action choice for party members.
+ * What it does in the game: kn_friend_choose_action and two variants pick a party member's next
+ *   action from its personality action table, avoiding repeats, and return the action index.
+ * Connections: kn::FriendPersonality and kn_friend_get_repeated_action.
  */
 // Linked unit 0x0010ef48-0x0010f338 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

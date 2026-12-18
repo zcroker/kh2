@@ -1,8 +1,11 @@
 /*
- * System overview: Functions of Tz::CmAbility.
- * Functions: Tz::CmAbility::CtrlAbility, Tz::CmAbility::GetAbilityInfo.
- * Uses: Tz::CmAbility, Tz::SelHist, Tz::CMenuHelp, Tz::MenuBase, YS::ITEM_TABLE,
- *   camp_menu_list_sel, cm_ability_work, cm_top_party_info, cmability_set_list_sequence.
+ * System overview: control of the camp menu Abilities page (Tz::CmAbility).
+ * What it does in the game: CtrlAbility is the page loop: reads input, moves through the list,
+ *   turns abilities on or off (checking the AP left) and leaves the page on cancel; GetAbilityInfo
+ *   collects the ability list for the chosen member and type (own, weapon, Drive form or party
+ *   member abilities) with AP costs and counts.
+ * Connections: YS::ITEM_TABLE (ability data), Tz::SelHist (cursor memory), Tz::CMenuHelp and
+ *   camp_menu_list_sel; the list drawing is in unit_0027a108.cpp.
  */
 // Linked unit 0x00278dd0-0x002793b0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

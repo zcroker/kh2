@@ -1,9 +1,13 @@
 /*
- * System overview: Probably standalone helpers: ssl_bgm_transfer, ssl_wave_transfer,
- *   ssl_set_reverb_depth, SslInit and 7 more.
- * Functions: ssl_bgm_transfer, ssl_wave_transfer, ssl_set_reverb_depth, SslInit, ssl_clear_bank,
- *   ssl_cmd10, ssl_cmd7, ssl_find_free_command_slot, ssl_se_transfer, ssl_send_command and 2 more.
- * Uses: FlushCache, ssl_bgm_stop, memset, hex_dump.
+ * System overview: the EE side of the sound driver ("ssl"), talking to the sound module on the IOP.
+ * What it does in the game: SslInit binds the sound SIF RPC server and exchanges buffer addresses
+ *   with the IOP; commands are copied into free 64-byte slots and DMAed to the IOP;
+ *   ssl_wave_transfer, ssl_bgm_transfer and the SE loader check the 2-byte header ("WD", "BG",
+ *   "Se") and send the data (printing a red error and hex dump on bad data); ssl_clear_bank and
+ *   ssl_set_reverb_depth are simple commands.
+ * Build: -O0 with the default -G8, so its small globals (ssl_iop_cmd_buf, ssl_iop_buffer, the
+ *   escape strings) are $gp-relative.
+ * Globals: ssl_cmd_slots, ssl_cmd_dma. Connections: the dk::BGM / dk::BGSE players.
  */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"

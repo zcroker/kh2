@@ -1,9 +1,10 @@
 /*
- * System overview: Tz Jiminy journal: story list.
- * Classes: Tz::JmAlbum (4), Tz::JmStory (1).
- * Functions: Tz::JmAlbum::Init, Tz::JmStory::UpdateNewMark, Tz::JmAlbum::Exit,
- *   Tz::JmAlbum::LeaveAll, Tz::JmAlbum::FadeOutAll.
- * Uses: Tz::JmNewInfo, Tz::Jiminy, jiminy_list_sel, jm_story_work.
+ * System overview: Jiminy's Journal photo album and story pages (Tz::JmAlbum, Tz::JmStory).
+ * What it does in the game: JmAlbum::Init allocates the album work and layout file and resets the
+ *   selection; Exit frees them; LeaveAll and FadeOutAll leave and fade the page; JmStory's
+ *   UpdateNewMark shows or hides the "new" mark of each story entry from the story new and history
+ *   flags.
+ * Connections: the other Journal pages in the 0x29f000-0x2b4000 unit files.
  */
 // Linked unit 0x00297b30-0x00297e68 (Tz Jiminy journal: story list).
 #include "../common/types.h"

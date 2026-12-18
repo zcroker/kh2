@@ -1,8 +1,9 @@
 /*
- * System overview: Functions of Tz::JmBattle.
- * Functions: Tz::JmBattle::CtrlTop.
- * Uses: Tz::Jiminy, Tz::JmBattle, Tz::JmCollection, Tz::MenuBase, Tz::SelHist, global_zero_4dwords,
- *   jiminy_list_sel, menu_pad_mask_add, select_update_input.
+ * System overview: control of the Jiminy's Journal battle records list (Tz::JmBattle::CtrlTop).
+ * What it does in the game: each frame moves the cursor, opens a record or goes back to the parent
+ *   page.
+ * Connections: Tz::Jiminy, Tz::JmCollection, Tz::SelHist, jiminy_list_sel and menu_pad_mask_add;
+ *   the page setup is in unit_002a4e38.cpp.
  */
 // Linked unit 0x002a52b0-0x002a5590.
 #include "../common/types.h"

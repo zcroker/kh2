@@ -1,11 +1,11 @@
 /*
- * System overview: YS::LIBRETTO (0x1b82d8-0x1b87a0): loads the libretto table for the current
- *   language and runs its commands through a pool of eight slots.
- * Classes: YS::LIBRETTO (9).
- * Functions: YS::LIBRETTO::CodeParser, YS::LIBRETTO::Free, YS::LIBRETTO::get_entry_data,
- *   YS::LIBRETTO::init, YS::LIBRETTO::Read, YS::LIBRETTO::exec, YS::LIBRETTO::make_filename,
- *   YS::LIBRETTO::Init, YS::LIBRETTO::Ensure, libretto_slot_alloc and 1 more.
- * Uses: TASK, YS::SIGNAL, dk::Fade, area_current, bar_find_nth, bsearch, index_pool_init8.
+ * System overview: the libretto runner (YS::LIBRETTO), small story scripts tied to areas.
+ * What it does in the game: loads the libretto table file for the current world and language (a
+ *   count then 8-byte entries sorted for bsearch); a pool of 8 slots runs the commands: a slot is
+ *   taken with a key and callback, set up from the table entry and given back when done; CodeParser
+ *   runs one command (sleep, send a signal, start a fade-in or call a function).
+ * Globals: area_current. Connections: YS::SIGNAL and the fade code; the world map libretto is
+ *   separate (unit_002bdb70.cpp).
  */
 #include "../common/types.h"
 

@@ -1,8 +1,10 @@
 /*
- * System overview: Texture slot allocator.
- * Classes: YI::IMAGE_CACHE (1).
- * Functions: YI::IMAGE_CACHE::Load.
- * Uses: YI::IMAGE, yi_image_cache_slots, yi_image_exec_load, yi_image_set_vram.
+ * System overview: the image cache slot allocator (YI::IMAGE_CACHE::Load).
+ * What it does in the game: gives an image a run of slots in the 64-entry cache table: nothing if
+ *   it already owns one, else the first free run that fits, else frees the start of the table and
+ *   takes slots from 0; then the image is loaded into video memory.
+ * Globals: yi_image_cache_slots (24-byte slots: used, id, run length). Connections: YI::IMAGE,
+ *   yi_image_exec_load and yi_image_set_vram.
  */
 // Linked unit 0x00236d98-0x00237068 (texture slot allocator; was whole asm in src/anon/batch_w3875.s).
 #include "../common/types.h"

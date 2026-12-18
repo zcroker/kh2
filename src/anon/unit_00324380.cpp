@@ -1,10 +1,10 @@
 /*
- * System overview: Linkonce (template) copies of game code that the linker gathered after the
- *   toolchain libraries.
- * Classes: sa::MUSICAL_SCORE5 (1).
- * Functions: zero_one_word_c, sprite_message_grid_4x2_ctor, sprite_message_grid_10x2_ctor,
- *   list_contains_node, sa::MUSICAL_SCORE5::init.
- * Uses: dk_obj2d_vtable, dk_sprite_message_vtable, dk_sprite_vtable.
+ * System overview: linkonce (template and inline) copies of game code that the linker placed after
+ *   the toolchain libraries.
+ * What it does in the game: constructors of 4x2 and 10x2 grids of sprite message text cells, the
+ *   init of the Atlantica musical score object type 5 (sa::MUSICAL_SCORE5), and small helpers (is a
+ *   value in a linked list, clear a word).
+ * Globals: dk_obj2d_vtable, dk_sprite_vtable, dk_sprite_message_vtable.
  */
 // Linked unit 0x00324380: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.

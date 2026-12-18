@@ -1,9 +1,10 @@
 /*
- * System overview: Functions of dk::MapColor.
- * Functions: dk::MapColor::getFogDefault, dk::MapColor::getOnColorTable, dk::MapColor::getFog,
- *   dk::MapColor::getFogBase, dk::MapColor::setOnColorTable, mapcolor_get_current_rgba,
- *   mapcolor_get_saved_rgba, set_global_rgba, test_float12_zero_and_bits, func_0015cbe8.
- * Uses: dk_fog_default, dk_map_color_default, dk_map_color_loaded.
+ * System overview: map colour and fog settings (dk::MapColor).
+ * What it does in the game: reads and sets the current map colour as RGBA bytes, reads the saved
+ *   default colour, gets and sets entries of the map colour table, and returns the fog settings
+ *   (current, base and default); a check returns 1 (and marks fog off) when the fog is the neutral
+ *   default; a static init resets the three fog settings.
+ * Connections: dk::Map's fog (src/harata/libdk/map.cpp). Globals: D_004f3704.
  */
 // Linked unit (extracted from the matched per-function sources).
 #include "../common/types.h"

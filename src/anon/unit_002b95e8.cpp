@@ -1,9 +1,9 @@
 /*
- * System overview: Probably standalone helpers: ssl_get_1e2a3c0, ssl_all_voice_stop, ssl_cmd41,
- *   ssl_cmd42 and 7 more.
- * Functions: ssl_get_1e2a3c0, ssl_all_voice_stop, ssl_cmd41, ssl_cmd42, ssl_cmd53, ssl_cmd54,
- *   vsb_voice_fade, vsb_voice_pending_count, vsb_voice_play, vsb_voice_set_volume and 1 more.
- * Uses: ssl_cmd_slots, ssl_send_command, vsb_find_voice.
+ * System overview: voice control commands of the sound driver ("ssl"), EE side.
+ * What it does in the game: stops all voices or one sound bank voice, sets the volume of a playing
+ *   voice (returns -1 if not found), fades a VSB voice, and sends lookup-based commands
+ *   (ssl_cmd41/42/53/54) through ssl_send_command; small helpers count matching entries.
+ * Globals: ssl_cmd_slots. Connections: the driver core in unit_002b6678.cpp.
  */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"

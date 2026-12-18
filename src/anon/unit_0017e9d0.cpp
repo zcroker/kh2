@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of YS::MOTION.
- * Functions: YS::MOTION::MOTION_C1, func_0017e858.
- * Uses: clear_vec_at160.
+ * System overview: constructors of the YS motion object (YS::MOTION).
+ * What it does in the game: two constructor kinds set up the motion object's fields and clear its
+ *   vectors; the first also links it to the model.
+ * Connections: the kn::Motion system (unit_00127a88.cpp) that plays the animation.
  */
 // Linked unit 0x0017e858-0x0017eb68.
 #include "../common/types.h"

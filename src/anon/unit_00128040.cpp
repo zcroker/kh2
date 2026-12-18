@@ -1,7 +1,9 @@
 /*
- * System overview: Joint limit clamp 0x128040 own unit: it.
- * Functions: kn_motion_apply_joint_limit.
- * Uses: to_2f97c8.
+ * System overview: the joint limit clamp of the motion system (kn_motion_apply_joint_limit).
+ * What it does in the game: clamps a joint to its limit shape: a sphere of a radius or a box with
+ *   per-axis enables, optionally with an exponential soft edge of a margin width.
+ * Build: own unit because it needs -fno-rerun-loop-opt; the VU0 vector helpers are inline asm.
+ * Connections: kn::Motion (unit_00127a88.cpp).
  */
 // Joint limit clamp 0x128040 (own unit: it needs -fno-rerun-loop-opt, which its neighbours do not take).
 // With a signed loop counter the soft-edge loop counts up as in retail only when loop.c does not run its

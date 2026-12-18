@@ -1,8 +1,10 @@
 /*
- * System overview: 0x1c5580 (gap function,): per-frame target/camera update. Unit flags: -G0
- *   -fno-strict-aliasing -fmove-all-movables.
- * Functions: func_001c5580.
- * Uses: YS::OBJ, YS::ATTACK, YS::CROWDOBJ, YS::ENEMY, kn, dpcmp, fptodp, ys_player.
+ * System overview: one per-frame target and camera update (func_001c5580, a gap function).
+ * What it does in the game: finds attacks and enemies near the player and in front of the camera
+ *   and updates the object's target, probably for crowd enemies.
+ * Connections: YS::OBJ, YS::ATTACK, YS::CROWDOBJ, YS::ENEMY and the kn camera code.
+ * Build: -G0 -fno-strict-aliasing -fmove-all-movables; the player global is read through a
+ *   reference accessor so the schedule matches. Globals: D_00351680.
  */
 // 0x1c5580 (gap function, was whole asm in asm_001c5580.s): per-frame target/camera update.
 // Unit flags: -G0 -fno-strict-aliasing -fmove-all-movables.

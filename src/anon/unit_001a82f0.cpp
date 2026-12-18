@@ -1,11 +1,10 @@
 /*
- * System overview: Item and treasure tables, second part (0x1a82f0-0x1a85b8): opening a treasure,
- *   and a ring of the last 8 treasures opened. The first part is unit_001a8098.cpp.
- * Classes: YS::TREASURE (5), YS::TREASURE::TABLE (3).
- * Functions: YS::TREASURE::GetInfo, YS::TREASURE::GetInfoNum, YS::TREASURE::Init,
- *   YS::TREASURE::IsInfoEmpty, YS::TREASURE::ShowInfo, YS::TREASURE::TABLE::_get,
- *   YS::TREASURE::TABLE::get_treasurebox, YS::TREASURE::TABLE::get_event, YS__TREASURE__TABLE__IsTaken.
- * Uses: YS::ITEM, YS::ITEMPIC, YS::ITEM_TABLE, YS::MESSAGE, dk::TREASURE_INFO, ys_player.
+ * System overview: item and treasure tables, second part (YS::TREASURE); the first part is
+ *   unit_001a8098.cpp.
+ * What it does in the game: opening a treasure records it in a ring of the last 8 opened, sets its
+ *   opened flag and returns the item; another check says whether a box was already opened; a helper
+ *   gets the next slot of the 8-entry ring (probably shown as "obtained" info).
+ * Globals: D_0032dedc (the loaded tables).
  */
 #include "../common/types.h"
 

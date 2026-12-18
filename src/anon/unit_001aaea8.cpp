@@ -1,7 +1,10 @@
 /*
- * System overview: YS file 0x1a8618-0x1abad8, part.
- * Classes: YS::FONT (2).
- * Functions: YS::FONT::is_clip, YS::FONT::make_packet_italic, font_make_tex0, font_put_glyph.
+ * System overview: glyph drawing helpers of the game font (YS::FONT).
+ * What it does in the game: font_make_tex0 builds the GS TEX0 value for a font page (texture base,
+ *   width, palette); YS::FONT::is_clip returns 1 if a text box is fully off screen;
+ *   make_packet_italic builds the GS packet for one italic character (colour, scale, aspect) and
+ *   font_put_glyph writes one glyph as a triangle strip; both return 0 when clipped.
+ * Connections: the font loader (unit_001aaa08.cpp) and cell drawing (unit_001ab598.cpp).
  */
 // Linked unit 0x1aaea8-0x1ab598 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"

@@ -1,11 +1,11 @@
 /*
- * System overview: Effect class with vtable 0x351f78 and instance pointer 0x351f68 (C2 constructor
- *   copy 0x1ca638 written here). Its const tables 0x36e0f8-0x36e140 stay retail data.
- * Classes: YS::PRIZE_KIND7 (4).
- * Functions: YS::PRIZE_KIND7::dtor_delete, prize_try_collect, YS::PRIZE_KIND7::dtor,
- *   YS::PRIZE_KIND7::dtor_base, YS::PRIZE_KIND7::PRIZE_KIND7, prize_drop_by_counts, func_001ca638.
- * Uses: YS::PRIZEEFFECT, YS::PRIZE, YS::OBJ, prize_appear_scattered, ys_player,
- *   ys_prize_kind7_vtable.
+ * System overview: one prize manager type (YS::PRIZE_KIND7); prizes are the orbs, munny and items
+ *   that enemies and objects drop.
+ * What it does in the game: the constructors (two copies) build the base prize manager, set the
+ *   kind 7 vtable (0x351f78) and register the instance (0x351f68); the destructors clear it; one
+ *   function scatters a given count of each of the 9 prize kinds; another gives a prize to the
+ *   player when it can be picked up and runs the table entry for its kind.
+ * Globals: the const tables 0x36e0f8-0x36e140 (retail data).
  */
 // Linked unit 0x1ca638-0x1ca8e0: effect class with vtable 0x351f78 and instance pointer 0x351f68
 // (C2 constructor copy 0x1ca638 written here). Its const tables 0x36e0f8-0x36e140 stay retail data.

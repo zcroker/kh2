@@ -1,11 +1,10 @@
 /*
- * System overview: A registry of up to three 96-byte-entry tables (searched by key), plus a
- *   camera-matrix follower and its command setter.
- * Classes: YS::EVENT_CAMERA (2), Registry (2).
- * Functions: YS::EVENT_CAMERA::make_matrix, YS::EVENT_CAMERA::replace, Registry::Registry,
- *   event_table_bsearch, registry96_add, registry96_bsearch, registry96_find_slot,
- *   registry96_next_entry, registry96_on_add_nop, registry96_remove and 6 more.
- * Uses: YS::OBJ, bsearch.
+ * System overview: an event camera follower (YS::EVENT_CAMERA) and a small table registry.
+ * What it does in the game: YS::EVENT_CAMERA::make_matrix builds an event camera matrix from its
+ *   target object's position (when the object exists), with a command setter; the registry keeps up
+ *   to three tables of 96-byte entries: find the slot holding a table, binary-search all three for
+ *   a key, and step to the next entry across them.
+ * Globals: D_003216a8, D_003216b8 (the registry slots).
  */
 #include "../common/types.h"
 #include <stddef.h>

@@ -1,8 +1,9 @@
 /*
- * System overview: Functions of Tz::JmTreasure.
- * Functions: Tz::JmTreasure::UpdateList.
- * Uses: Tz::JmTreasure, Tz::JmWorldSel, Tz::MenuUtil, Tz::ScrollBar, YS::MESSAGE,
- *   jiminy_scroll_bar, jm_treasure_list, jm_treasure_work, memset.
+ * System overview: the list refresh of the Jiminy's Journal treasures page.
+ * What it does in the game: Tz::JmTreasure::UpdateList sets the scroll bar, builds the name text of
+ *   each entry (or "???" when not found yet) and updates the pictures and help text.
+ * Globals: jm_treasure_list, jm_treasure_work, jiminy_scroll_bar. Connections: the rest of the page
+ *   in unit_002a3648.cpp.
  */
 // Linked unit 0x002a3318-0x002a3648 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

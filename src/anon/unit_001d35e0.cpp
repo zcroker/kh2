@@ -1,13 +1,11 @@
 /*
- * System overview: Background-hit queries (line test, surface normal and attribute) and the
- *   attractor fields (ATTRACT) that pull objects, kept in a file-wide list. VU0 macro code and
- *   128-bit lq/sq copies are inline asm, as in the original.
- * Classes: ATTRACT (4), YS::BGHIT (3), YS::VACUUM (2).
- * Functions: YS::BGHIT::check_line, YS::BGHIT::get_kind, YS::VACUUM::add_movement,
- *   YS::VACUUM::sum_movement, ATTRACT_delete_all, vacuum_area_init_nop, YS::BGHIT::get_normal,
- *   LIST<ATTRACT>__Remove, ATTRACT::ATTRACT, ATTRACT::~ATTRACT.
- * Uses: YS::OBJ, dk::Octree, YS::MATH, dk::OctCollFile, dk_vsync_func_frame_time.
- * Struct layouts: src/anon/unit_001d35e0.hpp.
+ * System overview: background hit queries and the attract fields.
+ * What it does in the game: a line test from a to b against the map fills the hit point and id;
+ *   another returns the surface normal of a hit (map polygon or collision object polygon); attract
+ *   points (ATTRACT) pull things like prizes toward them: one is created and added to a file-wide
+ *   list, and the pull of every field on an object is summed each frame.
+ * Notes: the VU0 code and 128-bit copies are inline asm as in the original.
+ * Globals: dk_vsync_func_frame_time.
  */
 #include "unit_001d35e0.hpp"
 

@@ -1,10 +1,11 @@
 /*
- * System overview: Kn__Friend__emergencyAction (camera target pick), was whole asm
- *   (src/anon/asm_0010fb10.s). Byte-identical with -G0 -fno-strict-aliasing -fno-gcse.
- * Classes: kn::Friend (1).
- * Functions: kn::Friend::emergencyAction.
- * Uses: kn::FriendPersonality, YS::SHEET, is_field912_set, kn_friend_clear_action_history,
- *   kn_friend_push_action_history.
+ * System overview: one party member AI function, kn::Friend::emergencyAction.
+ * What it does in the game: probably picks the target for an ally's emergency action (such as
+ *   healing or protecting the player) by walking a table of candidates and counting them, using the
+ *   camera target.
+ * Notes: was whole asm; byte-identical with -G0 -fno-strict-aliasing -fno-gcse; the comments say
+ *   the source is a reconstruction of what the optimiser produced, not the original text. The
+ *   sibling 0x10ff08 is in unit_0010fea0.cpp.
  */
 // Linked unit 0x0010fb10-0x0010fea0: kn__Friend__emergencyAction (camera target pick), was whole asm (src/anon/asm_0010fb10.s).
 // Byte-identical with -G0 -fno-strict-aliasing -fno-gcse. No asm, pins or volatile, but the source is a reconstruction of

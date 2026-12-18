@@ -1,10 +1,11 @@
 /*
- * System overview: The player as YS__UNIT__ExecTask sees it (YS::BTLOBJ plus one word).
- * Classes: YS::UNIT (23).
- * Functions: YS::UNIT::Activate, YS::UNIT::ActivateAll, YS::UNIT::ClearPlayer, YS::UNIT::Entry,
- *   YS::UNIT::EntryScript, YS::UNIT::ExecTask, YS::UNIT::GetPath, YS::UNIT::GetPathByID,
- *   YS::UNIT::InitMinigame, YS::UNIT::ReadRequest and 10 more.
- * Uses: YS::UNIT_GROUP, YS::OBJ, YS::AREADATA, YS::BTLOBJ, YS::UNITSCRIPT, unit_group_delete_objs.
+ * System overview: battle units (YS::UNIT), groups of objects with their own update and draw.
+ * What it does in the game: units live in a static pool of 64 and are created per object from its
+ *   unit data (with an object or a script); Activate starts a unit's script or its group appear;
+ *   ActivateAll / activate by 4-letter key start several; the unit task copies each battle object's
+ *   position and runs its group; update reads the group's files; draw runs the group; delete
+ *   removes all units newest first; ClearPlayer and path lookup by id help the rest.
+ * Connections: YS::BTLOBJ (the player as the unit task sees it) and the unit groups.
  */
 #include "../common/types.h"
 #include "unit_00185d10_obj.h"

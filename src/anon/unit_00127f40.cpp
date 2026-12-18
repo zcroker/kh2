@@ -1,8 +1,9 @@
 /*
- * System overview: Functions of kn::MotionPrototype0.
- * Functions: kn::MotionPrototype0::dtor, kn::MotionPrototype0::dtor_base,
- *   kn::MotionPrototype0::ctor, kn::MotionPrototype0::dtor_delete, func_00127ec8.
- * Uses: kn::Motion, kn::ModelHRC, kn_motion_prototype0_vtable.
+ * System overview: constructors and destructors of the prototype motion (kn::MotionPrototype0).
+ * What it does in the game: the constructors (two copies) build the base motion, set the vtable and
+ *   point the bone buffers into the shared work area; the destructors restore the vtable and run
+ *   the motion destructor (with a deleting variant).
+ * Globals: kn_motion_prototype0_vtable. Connections: the calc in unit_00130d18.cpp.
  */
 // Linked unit 0x00127ec8-0x00128040.
 #include "../common/types.h"

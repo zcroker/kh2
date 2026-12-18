@@ -1,10 +1,9 @@
 /*
- * System overview: The light-cycle follow camera, second file (0x159240-0x159790): follows the bike
- *   from behind, or from a fixed point when the pad button toggles it.
- * Classes: dk::LightCycleCamera (2).
- * Functions: camera_probe_vertical, dk::LightCycleCamera::start, dk::LightCycleCamera::update,
- *   lightcyclecamera_toggle_view.
- * Uses: YS::OBJ, dk::Camera, dk::ObjCamera, dk::Octree, atexit, to_161f48_arg1.
+ * System overview: the Light Cycle follow camera (dk::LightCycleCamera), second file.
+ * What it does in the game: follows the bike from behind, or from a fixed point when the pad button
+ *   toggles the view (unless a cross fade is running); a helper drops a point onto the ground below
+ *   it.
+ * Connections: the Light Cycle actions (unit_001c9ea0.cpp, unit_001ca148.cpp) and kn::Camera.
  */
 #include "../common/types.h"
 

@@ -1,9 +1,10 @@
 /*
- * System overview: YS file 0x1a8618-0x1abad8, part.
- * Classes: YS::FONT (2).
- * Functions: YS::FONT::GetSequence, YS::FONT::get_space_width, font_packet_setup, font_put_cell24,
- *   func_001ab800.
- * Uses: YS::FONT, YI::IMAGE, font_make_tex0, gif_packet_add_ad_regs, gif_packet_close, qwbuf_alloc.
+ * System overview: font cell drawing helpers (YS::FONT).
+ * What it does in the game: font_put_cell24 writes the sprite packet for a 24x24 font cell (10 per
+ *   row) at a position with the alpha from the colour; font_packet_setup adds the GS packet that
+ *   sets up the font texture and blending; get_space_width returns the space width (2/3 or 1/3 of a
+ *   field by region); GetSequence returns a font sequence.
+ * Connections: YI::IMAGE and the other font files (unit_001aaa08.cpp, unit_001aaea8.cpp).
  */
 // Linked unit 0x1ab598-0x1abad8 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"

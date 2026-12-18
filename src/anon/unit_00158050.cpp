@@ -1,14 +1,12 @@
 /*
- * System overview: Dk gauge parts (0x158050-0x158450): a gauge sprite with a sound handle
- *   (0x158050-0x158138) and dk::GAUGE_PARTY (0x158138-0x158450), the party member gauges. Their
- *   vtables are retail data (0x34a950 and the GAUGE_PARTY one).
- * Classes: dk::GAUGE_PARTY (7), dk::GAUGE_ONE (2).
- * Functions: dk::GAUGE_PARTY::isAlertEnd, dk::GAUGE_PARTY::calcHPStatus,
- *   dk::GAUGE_PARTY::isAlertStart, dk::GAUGE_PARTY::checkMpDrawTrigger, dk::GAUGE_PARTY::create,
- *   dk::GAUGE_PARTY::checkObj, dk::GAUGE_PARTY::getGroup, dk::GAUGE_ONE::create,
- *   dk::GAUGE_ONE::draw, dk_gauge_party_process_events and 1 more.
- * Uses: dk::Obj2D, dk::Sprite, YI::SPRITE, YS::SHEET, dk::GAUGE_STATUS, cache_buff_handle_release,
- *   gauge_global_check_flag, gauge_global_reset_flag, gif_packet_add_ad_regs.
+ * System overview: the party member gauges in the battle HUD (dk::GAUGE_PARTY) and a gauge sprite.
+ * What it does in the game: a gauge sprite with a sound handle is drawn with the depth test turned
+ *   off when asked (a GS packet sets the test to "always pass"); GAUGE_PARTY sets up a slot for an
+ *   ally's battle object (slot, group, sheet, HP/MP states), tracks the HP state (dead, low,
+ *   normal) and reports the frames it enters or leaves the low HP alert, checks Drive state
+ *   changes, and lays out or hides the gauge.
+ * Notes: the vtables (0x34a950 and the GAUGE_PARTY one) stay retail data; each function keeps the
+ *   declarations of the source it was matched in.
  */
 #include "../common/types.h"
 #include "unit_00158050_structs.hpp"

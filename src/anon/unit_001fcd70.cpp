@@ -1,8 +1,12 @@
 /*
- * System overview: Probably standalone helpers: pppKeDMatPht.
- * Functions: pppKeDMatPht, func_001fce30, func_001fcf48, func_001fd0d8, func_001fd260,
- *   func_001fd290.
- * Uses: ppp_cur_pobj, ppp_data_header, ppp_model_make_packet, ppp_model_packet_last.
+ * System overview: particle ("ppp") program steps for model particles.
+ * What it does in the game: one step scales the work matrix rows by a bone's scale and copies its
+ *   translation; one sets a node's RGBA from 0-255 inputs scaled by the global colour; one builds a
+ *   part's matrix from saved axes scaled by the part scale; pppKeDMatPht draws a model particle
+ *   with colour and scale from its work slots; the last pair clears and then integrates a 2D value
+ *   with speed and acceleration each frame.
+ * Globals: ppp_part_scale, ppp_view_matrix, ppp_proj_matrix.
+ * Connections: ppp_model_make_packet and ppp_cur_pobj (the effect object being run).
  */
 // Linked unit 0x001fcd70-0x001fd368 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

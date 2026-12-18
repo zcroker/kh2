@@ -1,12 +1,10 @@
 /*
- * System overview: Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time;
- *   its pointer is ys_prize_mu_instance and its vtable ys_prize_mu_vtable (both retail .data, left as data).
- *   The base class ctor/dtor are 0x1a4db0 / 0x1a4e30.
- * Classes: YS::PRIZE_MU (7), YS::PRIZEOBJ::VTABLE_PRIZE_MU (1).
- * Functions: YS::PRIZEOBJ::VTABLE_PRIZE_MU::check_get, YS::PRIZE_MU::AppearTable,
- *   YS::PRIZE_MU::ClearAll, YS::PRIZE_MU::PRIZE_MU, YS::PRIZE_MU::Scatter, YS::PRIZE_MU::dtor,
- *   YS::PRIZE_MU::dtor_base, YS::PRIZE_MU::dtor_delete, func_001c7b88.
- * Uses: YS::PRIZE, YS::MASSEFFECT::MANAGER, prize_appear_scattered, ys_prize_mu_vtable.
+ * System overview: the prize spawner for Atlantica (YS::PRIZE_MU, probably "mu" for the mermaid
+ *   world).
+ * What it does in the game: one instance lives at a time (ys_prize_mu_instance); it scatters prizes
+ *   worth a value (largest kinds first) or from a table through the prize manager, and clears all
+ *   Atlantica prize effects; the destructor clears the instance pointer.
+ * Globals: ys_prize_mu_vtable and the tables at 0x36dfe0-0x36e030 (retail data).
  */
 #include "../common/types.h"
 

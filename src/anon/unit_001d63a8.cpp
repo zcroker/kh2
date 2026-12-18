@@ -1,9 +1,12 @@
 /*
- * System overview: Functions of YS::CROWD_N_MU060, YS::ANTI_FORM.
- * Functions: YS::ANTI_FORM::IsFinal, YS::CROWD_N_MU060::CROWD_N_MU060, YS::CROWD_N_MU060::Create,
- *   YS::CROWD_N_MU060::MakeBow, YS::CROWD_N_MU060::_OVR_appear, func_001d64f8.
- * Uses: YS::CROWDOBJ, YS::BG, YS::CROWDEFFECT, YS::CROWD_EVENT, YS::MASSOBJ::APPEAR_ITER,
- *   copy_2quads_and_ratio, rand_state, saveram_battle, ys_pref_player.
+ * System overview: a crowd event object, probably for an Atlantica scene (YS::CROWD_N_MU060), and
+ *   one Anti form helper.
+ * What it does in the game: CROWD_N_MU060 / Create build the crowd object and its crowd base;
+ *   _OVR_appear spawns crowd members at the appear points (random setting, snapped to the ground,
+ *   facing away from the spawner); MakeBow makes the members inside a box bow; a static init sets
+ *   two position records. YS::ANTI_FORM::IsFinal is true when Sora's Anti form has reached its
+ *   final state (form status plus saved form data).
+ * Globals: saveram_battle, ys_crowd_n_mu060_vtable.
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

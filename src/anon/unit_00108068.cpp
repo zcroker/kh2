@@ -1,11 +1,11 @@
 /*
- * System overview: GS packet helpers (0x108068-0x108438), incl. the never-written 0x1082f8 (copy of
- *   the GIF tag set-up 0x108398). Left outside: the two never-written 7-register packet set-ups
- *   0x108438/0x1084f0.
- * Classes: kn::GSEnv (1).
- * Functions: clear_quads_set_flags, kn::GSEnv::GSEnv, kn_friend_reset_globals_thunk,
- *   kn_gsenv_init_packet, kn_gsenv_init_packet_2, func_001082f8, func_00108438, func_001084f0.
- * Uses: kn::Friend.
+ * System overview: small GS packet builders.
+ * What it does in the game: two copies fill a packet that sets the default GS drawing environment
+ *   (frame, test, alpha and colour registers); one clears a 3-quadword packet and fills its GIF
+ *   tags and A+D register ids; two copies write a 7-register GIF packet (registers 0x3f, 0x34,
+ *   0x36, 0x16, 0x14, 6 and 8) with fixed values (probably a texture/frame setup).
+ * Notes: each function keeps the declarations of the source it was matched in and every symbol is
+ *   bound by asm label; two more never-written set-ups (0x108438, 0x1084f0) are left outside.
  */
 #include "../common/types.h"
 

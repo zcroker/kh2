@@ -1,10 +1,10 @@
 /*
- * System overview: Functions of Tz::JmQuest, Tz::JmMiniGame.
- * Functions: Tz::JmMiniGame::UpdateNewMark, Tz::JmMiniGame::isEnable, Tz::JmMiniGame::isPlay,
- *   Tz::JmQuest::Init, Tz::JmQuest::Exit, Tz::JmQuest::LeaveAll, Tz::JmQuest::FadeOutAll,
- *   jmminigame_draw_help_mess.
- * Uses: Tz::JmNewInfo, Tz::Jiminy, dk_sprite_message_vtable, dk_sprite_vtable, jiminy_list_sel,
- *   jm_mini_game_work.
+ * System overview: Jiminy's Journal quest page setup and the minigame record page.
+ * What it does in the game: Tz::JmQuest::Init, Exit and LeaveAll open the quest page, close it and
+ *   free its memory, and close its sprites when it is the current mode; Tz::JmMiniGame::isEnable
+ *   says whether a minigame entry of a kind is unlocked, isPlay whether it was played, and
+ *   UpdateNewMark sets its "new" marks.
+ * Build: -fno-strength-reduce. Connections: the quest list in unit_002a92a0.cpp.
  */
 // Linked unit 0x002a8748-0x002a8ac8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

@@ -1,12 +1,11 @@
 /*
- * System overview: Dk::BgObj, last part (0x1610c0-0x1614a8; bgobj.cpp has the first part up to
- *   0x1610c0): the re-light loop over all objects (VU0 light set-up as in the ctor), colour, show
- *   flag, animation speed for every object (and more).
- * Classes: dk::BgObj (3).
- * Functions: bgobj_global_flag_clear, bgobj_global_flag_set, dk::BgObj::init,
- *   dk::BgObj::setAnimationSpeedRatioAll, dk::BgObj::setColorAll, func_001610c0.
- * Uses: dk::BgObj, TASK_MANAGER, GAME_MODE, FIELD, dk::Octree, getFieldMode, getGumiBattleMode,
- *   dk_bgobj_allocator, dk_bgobj_map_file.
+ * System overview: the last part of the background object system (dk::BgObj); the first part is
+ *   src/harata/libdk/bgobj.cpp.
+ * What it does in the game: relights all background objects (VU0 light set-up as in the
+ *   constructor), lights the floor-lit ones from the colour of the polygon under them, applies a
+ *   colour, show flag or animation speed to every object, and dk::BgObj::init keeps the allocator
+ *   and map file and starts the object tasks for the mode; the static init sets up the lists.
+ * Connections: the map file loader and the map polygon colour lookup.
  */
 // dk::BgObj, last part (0x1610c0-0x1614a8; bgobj.cpp has the first part up to 0x1610c0): the re-light
 // loop over all objects (VU0 light set-up as in the ctor), colour, show flag, animation speed for every object, dk::BgObj::init (allocator, map file, the tasks), and

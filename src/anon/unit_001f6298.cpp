@@ -1,7 +1,11 @@
 /*
- * System overview: Ppp programs.
- * Functions: pppKeBornRnd4, pppKeBornRnd5, pppKeBornRnd5_Born, func_001f6630, func_001f6850.
- * Uses: KeBornRnd2, KeVu0CopyVecXYZ, KeVu0RndI, pppCreatePObject.
+ * System overview: particle ("ppp") programs that spawn new particles.
+ * What it does in the game: pppKeBornRnd4 spawns particle objects at random points on a model with
+ *   a direction and speed from the parameters; pppKeBornRnd5 / pppKeBornRnd5_Born spawn one at a
+ *   point (transformed by the current matrix) with a velocity pointing away from the emitter
+ *   centre; another program spawns particles at random every N frames.
+ * Connections: pppCreatePObject (makes the new particle), KeBornRnd2, KeVu0RndI (VU0 random) and
+ *   KeVu0CopyVecXYZ.
  */
 // Linked unit 0x001f6298-0x001f6868 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"

@@ -1,11 +1,10 @@
 /*
- * System overview: Last part of the PRIZE file before its static init (0x1cd078-0x1cd548): the
- *   HP-orb drop on hit, and the snapshot/restore of the game-state blocks around a retry.
- * Classes: YS::CONTINUE (1), YS::PRIZE_TT (1).
- * Functions: YS::CONTINUE::Load, YS::PRIZE_TT::ExecDamage, continue_can_save, continue_save,
- *   continue_save_if_allowed, copy_map_jump_info.
- * Uses: YS, YS::MISSION, YS::OBJ, YS::PRIZE_TT, YS::RECOV, area_current,
- *   config_apply_vibration_sound, idset_group_init, save_data.
+ * System overview: the retry (continue) point and one prize helper, the end of the PRIZE file.
+ * What it does in the game: YS::CONTINUE checks whether a continue point may be saved here (mission
+ *   flag, area), saves it (area, unit group, position and a copy of the save data) and, on retry
+ *   after a game over, restores the save data and world state and restarts the field; YS::PRIZE_TT
+ *   scatters prizes from a Twilight Town object when it is hit.
+ * Globals: save_data, ys_continue_save_data, ys_continue_point, area_current, ys_unit_group_table.
  */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"

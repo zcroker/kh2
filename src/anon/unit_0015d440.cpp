@@ -1,10 +1,10 @@
 /*
- * System overview: (unit: 0x15d540-0x15d828): the field 2D-demo sequence player. It owns a
- *   YI::IMAGE (0x34af40) and a YI::SEQUENCE (0x34b0e0), and runs them from a field task.
- * Classes: dk::KeyHoleJumpEffect (3).
- * Functions: dk::KeyHoleJumpEffect::in, dk::KeyHoleJumpEffect::jumpEffectIn_task,
- *   dk::KeyHoleJumpEffect::out.
- * Uses: YI::SEQUENCE, YI::IMAGE, TASK_MANAGER, dk, dk::Field2DD, getFieldMode, to_236830.
+ * System overview: the keyhole jump effect (dk::KeyHoleJumpEffect), a field 2D demo sequence.
+ * What it does in the game: when travelling through a keyhole, starts the fade out, a task and its
+ *   image and animation sequence (a YI::IMAGE and a YI::SEQUENCE), plays the keyhole sequence until
+ *   it ends and the fade is done, then kills itself; the "in" variant starts the task and fades in.
+ * Notes: some functions of the file are linked in unit_0015d440a.cpp. Connections: dk::Fade and the
+ *   map jump in src/common/area.cpp.
  */
 #include "../common/types.h"
 

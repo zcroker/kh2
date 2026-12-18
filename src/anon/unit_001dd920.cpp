@@ -1,9 +1,12 @@
 /*
- * System overview: Functions of ryj::EFFECT.
- * Functions: ryj::EFFECT::StopTask, ryj::EFFECT::StartTask, ryj::EFFECT::DestroyTask,
- *   ryj::EFFECT::DrawTask, ryj::EFFECT::clear_all_flag_4000000, ryj::EFFECT::create_tasks,
- *   ryj::EFFECT::set_all_flag_4000000, func_001ddb30.
- * Uses: ryj::EFFECT, pppDeleteMng, pppInitDraw, pppPartDraw, pppPartDrawReady.
+ * System overview: the task side of the effect manager (ryj::EFFECT).
+ * What it does in the game: create_tasks makes the three effect tasks (update, draw, end) with
+ *   their priorities; DrawTask sorts the effects, prepares particle drawing and draws each visible
+ *   effect's parts; the end task frees effects marked for deletion or marks those whose end flag is
+ *   set; StartTask, StopTask and DestroyTask control the tasks; clear_all_flag_4000000 sets flag
+ *   0x4000000 on every effect (probably to end them all).
+ * Connections: the update task and sort are in unit_001dd2b8.cpp; the particle ("ppp") programs do
+ *   the drawing.
  */
 #include "../common/types.h"
 #include "../ryj/effect.hpp"

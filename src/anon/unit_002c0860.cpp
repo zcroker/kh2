@@ -1,10 +1,10 @@
 /*
- * System overview: Constructor (both clones) of a menu object (layout file + 3 + 1 + 2 sprites with
- *   parents), written in C++ from the retail asm (was whole asm, L135 2026-11-18).
- * Classes: dk::WM_TOTAL_INFO (1).
- * Functions: dk::WM_TOTAL_INFO::WM_TOTAL_INFO, func_002c0860.
- * Uses: Tz::Layout, YI::IMAGE_FREEZE, YI::LAYOUT, dk::Obj2D, dk::Sprite, dk_obj2d_vtable,
- *   dk_sprite_set_parent, dk_sprite_vtable, dk_wm_total_info_vtable.
+ * System overview: the constructor of the world map total info window (dk::WM_TOTAL_INFO).
+ * What it does in the game: loads the window's layout file and images and sets up the title and
+ *   icon sprites (3 + 1 + 2 sprites, with parents).
+ * Notes: retail has the constructor twice (0x2c0860 and 0x2c0ca0, complete and base object clones);
+ *   gcc emits both from this one body. It was whole asm before being written in C++.
+ * Globals: the vtables of dk::WM_TOTAL_INFO, dk::Obj2D, the layout class and dk::Sprite.
  */
 // Linked unit 0x2c0860-0x2c10e0: constructor (both clones) of a menu object (layout file + 3 + 1 + 2 sprites with parents), written in C++
 // from the retail asm (was whole asm, L135 2026-11-18). Needs -fno-gcse: with gcse the &mid.seq address is shared and spilled.

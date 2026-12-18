@@ -1,8 +1,8 @@
 /*
- * System overview: Functions of kn::Stitch.
- * Functions: kn::Stitch::update_obj_pos, kn::Stitch::post_exec, func_00117790.
- * Uses: YS::MOTION, YS::MATH, kn::FMatrix, fmatrix_set_identity, entry64_clear_fields,
- *   get_bit20_of_field8.
+ * System overview: helpers of the Stitch summon (kn::Stitch).
+ * What it does in the game: update_obj_pos updates the positions of Stitch's objects from a matrix;
+ *   post_exec calls a slot handler for each of the 24 slots whose object is still alive.
+ * Globals: kn_stitch_marker_pos1. Connections: YS::MOTION and YS::MATH.
  */
 // Linked unit 0x00117588-0x00117808.
 #include "../naka/libkn/stitch.hpp"

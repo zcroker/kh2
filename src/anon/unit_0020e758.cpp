@@ -1,7 +1,9 @@
 /*
- * System overview: Packet node list inserts.
- * Functions: dma_pri_list_send, dma_pri_list256_add, dma_pri_list_add, dma_pri_list_add_b.
- * Uses: sceDmaSend, sceGsSyncPath.
+ * System overview: the sorted DMA packet lists used by the particle renderer.
+ * What it does in the game: dma_pri_list_add / dma_pri_list_add_b / dma_pri_list256_add insert
+ *   packet nodes into priority lists; dma_pri_list_send waits for the GS to be idle and sends the
+ *   sorted list with sceDmaSend.
+ * Globals: the list heads at D_01dac450, D_01dac550 and D_01dad550.
  */
 // Linked unit 0x0020e758-0x0020e8b0: packet node list inserts.
 #include "../common/types.h"

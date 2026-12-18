@@ -1,10 +1,10 @@
 /*
- * System overview: YS model object per-frame colour/shadow update and its helper 0x193330). The
- *   whole-asm function 0x193608 (src/anon/batch_w3952.s) follows this unit; unit_00193be8.cpp
- *   follows it.
- * Classes: YS::OBJ (2).
- * Functions: YS::OBJ::calc_bounding_box, YS::OBJ::draw.
- * Uses: YS::OBJ, YS::OBJCLSN, YS::PARTS_COLOR, dk::Aabbox, dk::Octree.
+ * System overview: per-frame drawing of a game object's model (YS::OBJ).
+ * What it does in the game: the main function works out the object's bounding box, shadow, part
+ *   colours and mirror state, then draws its model; the helper 0x193330 computes the bounding box
+ *   (from collision or model bounds and radius) and the eight corner points used for culling.
+ * Build: -G0 -g -fno-strict-aliasing. The whole-asm function 0x193608 (src/anon/batch_w3952.s)
+ *   follows this unit, then unit_00193be8.cpp.
  */
 // Linked unit 0x193038-0x193608 (YS model object per-frame colour/shadow update and its helper 0x193330).
 // The whole-asm function 0x193608 (src/anon/batch_w3952.s) follows this unit; unit_00193be8.cpp follows it.

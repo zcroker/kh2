@@ -1,9 +1,11 @@
 /*
- * System overview: Message handler (75 = hit).
- * Classes: YS::CROWD_M_EX660 (1).
- * Functions: YS::CROWD_M_EX660::ActionIdle, func_001c4dc8, func_001c4ff0, func_001c5148.
- * Uses: YS::DEADREQUEST, YS::SIGNAL, get_global_byte_35d60c, dk_vsync_func_frame_time,
- *   global_pair_diff.
+ * System overview: crowd enemy helpers (YS::CROWD_M_EX660) and the hit message slots.
+ * What it does in the game: a message handler processes the next death request on a hit message
+ *   (75) and sends signal 157 when the count is reached; ActionIdle keeps a crowd member at its
+ *   anchor plus an offset, queues a death request by distance and sinks it below the anchor when
+ *   close to the reference point; a particle helper moves a particle and fades it out; a static
+ *   init clears the 30 hit message slots (destroyed on exit).
+ * Connections: YS::DEADREQUEST and YS::SIGNAL. Globals: D_01d49590, D_01d49658.
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

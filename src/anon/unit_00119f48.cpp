@@ -1,8 +1,9 @@
 /*
- * System overview: Functions of kn::Friend.
- * Functions: kn::Friend::searchEnemy_peterpan, func_00119f48, func_00119fb8.
- * Uses: YS::TARGET, kn::Friend, YS::COLLISION, YS::OBJ, friend_get_global_3417c8,
- *   friend_get_global_3417cc, friend_get_global_3417d0, kn_friend_party_chara.
+ * System overview: party member AI helpers (kn::Friend).
+ * What it does in the game: searchEnemy_peterpan picks an enemy target for Peter Pan as a party
+ *   member (attackable live enemies in range, falling back to the player's search); a timer check
+ *   returns 1 when the AI state is valid and its time has run out.
+ * Connections: YS::TARGET, YS::COLLISION, YS::OBJ and the other searches in unit_0010d900.cpp.
  */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

@@ -1,10 +1,10 @@
 /*
- * System overview: First part of the file with the vtable at 0x351f40 and the cached parameter
- *   pointer ys_lightcycle_pref (gap method 0x1c9ea0 written here). .rodata at 0x36e0c8. 0x1ca060 (vtable
- *   slot 7, 0.8f at 0x36e0cc) is the last function of the unit.
- * Classes: YS::ACTION_LIGHTCYCLE (1).
- * Functions: YS::ACTION_LIGHTCYCLE::control, func_001c9ea0, func_001ca060.
- * Uses: YS::ACTION_LIGHTCYCLE, YS::MATH, YS::PREF, dk_vsync_func_frame_time.
+ * System overview: the Light Cycle minigame actions (YS::ACTION_LIGHTCYCLE), first part.
+ * What it does in the game: loads the bike's parameters on first use (cached in ys_lightcycle_pref)
+ *   and copies a speed value to the object; the control step checks for crashes while running,
+ *   picks the left or right lean motion from the steering and adds forward speed; the movement step
+ *   smooths the speed, rotates the vector by the bike's angle and scales it by the frame time.
+ * Connections: unit_001ca148.cpp continues the file; the camera is in unit_00159240.cpp.
  */
 // Linked unit 0x1c9ea0-0x1ca060: first part of the file with the vtable at 0x351f40 and the cached
 // parameter pointer ys_lightcycle_pref (gap method 0x1c9ea0 written here). .rodata at 0x36e0c8.

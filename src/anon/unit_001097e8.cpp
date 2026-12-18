@@ -1,9 +1,9 @@
 /*
- * System overview: GS image upload.
- * Classes: kn::VU1Draw (1).
- * Functions: kn::VU1Draw::makeSendImagePacket.
- * Uses: kn::Vif1PacketBuffer, clear_quads_set_flags, entry16_init_flag16, entry16_init_flag96,
- *   kn_vif1_packet_add_direct.
+ * System overview: the image upload packet builder of the VU1 renderer.
+ * What it does in the game: kn::VU1Draw::makeSendImagePacket uploads an image to GS memory through
+ *   the VIF1 packet buffer, splitting it in two transfers when it crosses a page row (cases for
+ *   32/16/8/4-bit images).
+ * Connections: kn::Vif1PacketBuffer and kn_vif1_packet_add_direct.
  */
 // Linked unit 0x001097e8-0x00109c30 (GS image upload; was whole asm in src/anon/asm_001097e8.s).
 #include "../common/types.h"

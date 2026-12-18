@@ -276,12 +276,12 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/tiny_wrappers_more_alt.cpp` | Auto-generated collection file of small wrapper functions (each mostly forwards to one other function), grouped by ... |
 | anon | `src/anon/unit_00100228.cpp` | Probably standalone helpers: align_and_zero_fill |
 | anon | `src/anon/unit_001002b0.cpp` | Functions of call_ |
-| anon | `src/anon/unit_00105550.cpp` | Probably standalone helpers: swap_context_qregs, longjmp_qregs, setjmp_qregs |
+| anon | `src/anon/unit_00105550.cpp` | setjmp/longjmp and context swap with 128-bit registers |
 | anon | `src/anon/unit_001056e8.cpp` | A stack of four jmpbuf pointers (grows down from index 4) used with the hand-written setjmp/longjmp at ... |
 | anon | `src/anon/unit_00106490.cpp` | Random number helpers (0x106490-0x1065d8): srand wrapper, integer and float ranges |
-| anon | `src/anon/unit_00108068.cpp` | GS packet helpers (0x108068-0x108438), incl. the never-written 0x1082f8 (copy of the GIF tag set-up 0x108398). ... |
+| anon | `src/anon/unit_00108068.cpp` | GS packet builders: default draw environment and GIF tag setups |
 | anon | `src/anon/unit_00109788.cpp` | One function between the whole-asm functions 0x109708 and 0x1097e8. Each function keeps the declarations of the ... |
-| anon | `src/anon/unit_001097e8.cpp` | GS image upload |
+| anon | `src/anon/unit_001097e8.cpp` | VU1 image upload packet (kn::VU1Draw::makeSendImagePacket) |
 | anon | `src/anon/unit_00109c30.cpp` | The VU1 draw queue and scene passes (kn::VU1Draw) |
 | anon | `src/anon/unit_0010a918.cpp` | VU1 draw state helpers for shadows and model draw blocks (kn::VU1Draw) |
 | anon | `src/anon/unit_0010aef0.cpp` | Static initialiser 0x10aef0 (partial asm, moved as is) and its _GLOBAL__I_ stub 0x10b418 as plain functions. ... |
@@ -321,7 +321,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00149fa8.cpp` | Field start helpers (dk::Field), the attract demo flag (dk::LoopDemo), soft reset (dk::SoftReset) and the full-screen blur (dk::Blur) |
 | anon | `src/anon/unit_0014b150.cpp` | Dk::RectParamBase and the filled rectangle (0x14b150-0x14b518): the rectangle parameter constructor (both clones) ... |
 | anon | `src/anon/unit_0014b518.c` | Rect pair helper (0x14b518-0x14b5e0), between unit_0014b150.cpp and rect.cpp: a C function |
-| anon | `src/anon/unit_0014b638.cpp` | Functions of dk::Rect |
+| anon | `src/anon/unit_0014b638.cpp` | Rectangle draw object (dk::Rect): constructor and draw packet |
 | anon | `src/anon/unit_0014b7a8.cpp` | Probably standalone helpers: rect_sprite_ctor, rect_sprite_ctor_base |
 | anon | `src/anon/unit_0014b838.cpp` | GS packets for rectangle sprites and scissor areas |
 | anon | `src/anon/unit_0014c7f0.cpp` | The play clock, timers and the vsync/frame timing (dk::Clock, dk::Vsync) |
@@ -368,10 +368,10 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00195d00.cpp` | The ledge hang action, save points, unit scripts and event flags (YS::ACTION_HANG, YS::SAVEPOINT, YS::UNITSCRIPT, YS::EVENT) |
 | anon | `src/anon/unit_00197fe0.cpp` | The standard game object (YS::STDOBJ), first part |
 | anon | `src/anon/unit_00198b88.cpp` | Event slots, part 1 (0x198b88-0x198d50): reset, lookup and allocation of the 16 event slots |
-| anon | `src/anon/unit_00198e40.cpp` | Event slots, part 2 (0x198e40-0x1991a8): slot setters, running a slot, and the slot array with its static ... |
-| anon | `src/anon/unit_001991a8.cpp` | Event watches (0x1991a8-0x199688): up to four pending events, each fired once a watched object's HP ratio falls to ... |
+| anon | `src/anon/unit_00198e40.cpp` | Event slots and signal hooks (YS::SIGNAL_HOOK), part 2 |
+| anon | `src/anon/unit_001991a8.cpp` | Game signals and event watches on HP ratio or gauge (YS::SIGNAL) |
 | anon | `src/anon/unit_0019ee80.cpp` | Area exits (jumpers), place names and per-object attack slots (YS::JUMPER, YS::PLACE, YS::OBJ_ATTACK) |
-| anon | `src/anon/unit_001a28f8.cpp` | Parameter block behind ys_pref_player (fields seen in this unit) |
+| anon | `src/anon/unit_001a28f8.cpp` | Fly-blow action (YS::ACTION_FLYBLOW) and movement damping helpers |
 | anon | `src/anon/unit_001a2a50.cpp` | Item use and item commands (YS::ITEM) |
 | anon | `src/anon/unit_001a3d70.cpp` | YS::EFFECT file tail (0x1a3d70-0x1a3e70): the static initialiser / teardown of the effect work (0x1c6cae0, a ...) |
 | anon | `src/anon/unit_001a3e70.cpp` | Attack objects and magic attacks (YS::ATTACK_OBJ, YS::ATTACK_MAGIC) |
@@ -383,9 +383,9 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001a8618.cpp` | Treasure chests (YS::TREASURE_BOX) and the party member list (YS::MEMBER) |
 | anon | `src/anon/unit_001a9110.cpp` | YS file 0x1a8618-0x1abad8, part |
 | anon | `src/anon/unit_001aa980.c` | (one C function built without sched1). 001aa980: writes a two-word GIF tag header into the packet |
-| anon | `src/anon/unit_001aaa08.cpp` | YS file 0x1a8618-0x1abad8, part |
-| anon | `src/anon/unit_001aaea8.cpp` | YS file 0x1a8618-0x1abad8, part |
-| anon | `src/anon/unit_001ab598.cpp` | YS file 0x1a8618-0x1abad8, part |
+| anon | `src/anon/unit_001aaa08.cpp` | Game font loading and texture upload (YS::FONT) |
+| anon | `src/anon/unit_001aaea8.cpp` | Font glyph packets: italic glyph, TEX0 value, clip test (YS::FONT) |
+| anon | `src/anon/unit_001ab598.cpp` | Font cell drawing and draw setup (YS::FONT) |
 | anon | `src/anon/unit_001ad990.cpp` | Fade value helpers (set target, step toward 0 or 1). .rodata at 0x36d7a4 (1.0f only, 4-aligned), so this file ends ... |
 | anon | `src/anon/unit_001b14d8.cpp` | Temporary light and fog effects (YS::LIGHT) |
 | anon | `src/anon/unit_001b1d20.cpp` | Common enemies (YS::ZAKO), path buffers and item pictures (YS::ITEMPIC) |
@@ -396,12 +396,12 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001c4120.cpp` | Large enemies (YS::LARGEZAKO), the death request list and the EX660 crowd manager (YS::CROWD_M_EX660) |
 | anon | `src/anon/unit_001c4dc8.cpp` | Message handler (75 = hit) |
 | anon | `src/anon/unit_001c5168.cpp` | C2 (gap, 0x1c5168) and C1 (0x1c51a0) constructors of the spawner group (base ctor 0x1db8f8, vtable 0x351cd8). The ... |
-| anon | `src/anon/unit_001c51d8.cpp` | YS__CROWD_M_EX760__Create: spawner. Picks 3 distinct slots with the 0x10dcd LCG, then spawns one node per point. ... |
-| anon | `src/anon/unit_001c557c.cpp` | 0x1c5580 (gap function,): per-frame target/camera update. Unit flags: -G0 -fno-strict-aliasing -fmove-all-movables |
+| anon | `src/anon/unit_001c51d8.cpp` | Crowd enemy group spawner (YS::CROWD_M_EX760::Create) |
+| anon | `src/anon/unit_001c557c.cpp` | Per-frame target and camera update near the player (probably crowd enemies) |
 | anon | `src/anon/unit_001c5b90.cpp` | Crowd spawner and crowd particles (YS::CROWD_M_EX760), probably the stampede or crowd scenes where many small figures run past |
-| anon | `src/anon/unit_001c6a28.cpp` | Spawner file, "drop at a random ground point" (state set by 0x1c6c60). Written from the retail disassembly; the ... |
+| anon | `src/anon/unit_001c6a28.cpp` | Crowd spawner: drop a crowd object at a random ground point |
 | anon | `src/anon/unit_001c6c60.cpp` | End of the spawner file: state setter, static init (plain function), its _GLOBAL__I_ stub and the _GLOBAL__D_ stub ... |
-| anon | `src/anon/unit_001c6e58.cpp` | First part of one original file (effect objects that fly out of D_01d498d0): the ctor pair, the manager z-sort ... |
+| anon | `src/anon/unit_001c6e58.cpp` | Prize effect objects: constructor, landing phase setup, pool allocation |
 | anon | `src/anon/unit_001c70e8.cpp` | Functions of YS::PRIZEEFFECT |
 | anon | `src/anon/unit_001c7148.cpp` | The prize effects (YS::PRIZEEFFECT), the flying orb and munny objects; this is the rest of the file that unit_001c6e58.cpp starts |
 | anon | `src/anon/unit_001c7bc8.cpp` | Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time; its pointer is D_00351d98 and its ... |
@@ -424,7 +424,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001dd6a0.c` | Functions of ryj::EFFECT |
 | anon | `src/anon/unit_001ddcf0.cpp` | The PAX particle effect manager (ryj::PAX) |
 | anon | `src/anon/unit_001de9a8.cpp` | Functions of ryj::PAX::MANAGER |
-| anon | `src/anon/unit_001e0398.cpp` | Pad vibration wave (0x1e0398-0x1e0808): two phases that drive the motors, and the task that runs it while the ... |
+| anon | `src/anon/unit_001e0398.cpp` | Pad vibration wave (PadWave) and screen shake task (ryj::SHAKE) |
 | anon | `src/anon/unit_001ef780.cpp` | Particle program commands for movement and loops (the "ppp" effect scripts) |
 | anon | `src/anon/unit_001f0868.cpp` | Ppp oscillator programs |
 | anon | `src/anon/unit_001f0cd8.cpp` | Particle program ("ppp") commands for part matrices, model draw requests and shining polygon splines |
@@ -437,7 +437,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001f7b40.cpp` | A few particle program ("ppp") commands for model and shape drawing |
 | anon | `src/anon/unit_001f87f0.cpp` | Ppp trail draw (plain variant). Walks the position ring of the trail work (owner + ofs[0] + 160) from the newest ... |
 | anon | `src/anon/unit_001f8dd0.cpp` | Probably standalone helpers: pppKeShpTail2 |
-| anon | `src/anon/unit_001f9010.cpp` | Ppp trail draw. Walks the position ring of the trail work (owner + ofs[0] + 160) from the newest entry and draws ... |
+| anon | `src/anon/unit_001f9010.cpp` | Particle trail draw (base variant) |
 | anon | `src/anon/unit_001f95a8.cpp` | A ppp init (never written as a separate match, no layout.tsv row), alone between two files that are not linked ... |
 | anon | `src/anon/unit_001fa1b8.cpp` | Particle program commands for lens flare and shape parts (the "ppp" effect scripts, Ke* family), the base versions of the lens parts |
 | anon | `src/anon/unit_001fb350.cpp` | Particle program commands for lens flares and particle forces (the "ppp" effect scripts, Ke* family) |
@@ -448,7 +448,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001feb18.cpp` | Draws a trail of sprites along a ring buffer of points, fading colour and scale per step. The VU0 vector helpers ... |
 | anon | `src/anon/unit_001ff0e0.cpp` | Ring init (was part of the whole-asm blob at 0x1fe8d8) |
 | anon | `src/anon/unit_001ff110.cpp` | Probably standalone helpers: pppKeShpTail2X |
-| anon | `src/anon/unit_001ff350.cpp` | Ppp trail draw with blend flags (sibling of 0x1f9010, same body plus the 0x800/0x400 flags and the optional second ...) |
+| anon | `src/anon/unit_001ff350.cpp` | Particle trail draw with blend flags |
 | anon | `src/anon/unit_001ff928.cpp` | A ppp init (never written as a separate match, no layout.tsv row), alone between two files that are not linked ... |
 | anon | `src/anon/unit_00201bb0.cpp` | Probably standalone helpers: ryj_shipoly_line_ends, ryj_shipoly_uv_rect |
 | anon | `src/anon/unit_002029a0.cpp` | Probably standalone helpers: pppRyjDrawShipolyDes, ryj_shipoly_bone_spline_eval, ryj_shipoly_bone_spline_solve ... |
@@ -488,12 +488,12 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00232f08.cpp` | Cutscene (event) commands for actors and motions (sa::EVENT) |
 | anon | `src/anon/unit_00234f60.cpp` | The memory card request steps of YI::MCARD |
 | anon | `src/anon/unit_00236180.cpp` | 2D images and frozen image sets for menus (YI::IMAGE, YI::IMAGE_FREEZE) |
-| anon | `src/anon/unit_00236d98.cpp` | Texture slot allocator |
+| anon | `src/anon/unit_00236d98.cpp` | Image cache slot allocator (YI::IMAGE_CACHE::Load) |
 | anon | `src/anon/unit_00237068.cpp` | Menu sprites with groups, rotation and fades (YI::SPRITE) |
 | anon | `src/anon/unit_0023bc58.cpp` | 2D menu layouts (YI::LAYOUT) and their animation sequences |
 | anon | `src/anon/unit_0023c968.cpp` | The end of the 2D layout code (YI::LAYOUT) and pad vibration (YI::VIBRATION) |
 | anon | `src/anon/unit_0023d260.cpp` | Shared menu set-up and 3D model objects in menus (Tz::MenuCommon, Tz::MenuObj) |
-| anon | `src/anon/unit_0023e188.cpp` | Draw of the 4-slot model viewer (Mgr23da00 in unit_0023d260): sorts the active slots by kind, drops dead handles ... |
+| anon | `src/anon/unit_0023e188.cpp` | Menu 4-slot model viewer draw |
 | anon | `src/anon/unit_0023e580.cpp` | Motion change of one slot of the 4-slot model viewer (Mgr23da00 in unit_0023d260), never written as a separate ... |
 | anon | `src/anon/unit_00241e18.cpp` | Tz::MCard tail |
 | anon | `src/anon/unit_00241f20.cpp` | Save-file name table, built by gcc's static initialiser (0x241f20) with its _GLOBAL__I_ stub (0x241f78) |
@@ -512,11 +512,11 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00267e00.cpp` | Set-up of the camp menu Equipment page (Tz::CmEquip::SetupEquip) |
 | anon | `src/anon/unit_00268b30.cpp` | The Equipment page of the camp menu (Tz::CmEquip) |
 | anon | `src/anon/unit_00269a60.cpp` | The Equipment page of the pause (camp) menu (Tz::CmEquip) |
-| anon | `src/anon/unit_0026c140.cpp` | Functions of Tz::CmParty |
+| anon | `src/anon/unit_0026c140.cpp` | Camp menu Party page member models (Tz::CmParty::SetupPartyObj) |
 | anon | `src/anon/unit_0026ee78.cpp` | Tz__CmCustom__SetupTop: creates up to four menu entry objects (one per active slot) and, for slot 0, a linked label |
-| anon | `src/anon/unit_002713c8.cpp` | Functions of Tz::CmCustom |
-| anon | `src/anon/unit_00271900.cpp` | Functions of Tz::CmCustom |
-| anon | `src/anon/unit_002772c8.cpp` | Functions of Tz::CmAbility |
+| anon | `src/anon/unit_002713c8.cpp` | Camp menu Customize page item lines and command-to-item lookup (Tz::CmCustom) |
+| anon | `src/anon/unit_00271900.cpp` | Camp menu Customize page top tiles (Tz::CmCustom::CreateTopList) |
+| anon | `src/anon/unit_002772c8.cpp` | Camp menu Abilities page top setup (Tz::CmAbility::SetupTop) |
 | anon | `src/anon/unit_00277708.cpp` | The Abilities page of the pause (camp) menu (Tz::CmAbility) |
 | anon | `src/anon/unit_002788c0.cpp` | Menu sprite setup |
 | anon | `src/anon/unit_00278dd0.cpp` | Functions of Tz::CmAbility |
@@ -551,9 +551,9 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002a3318.cpp` | Functions of Tz::JmTreasure |
 | anon | `src/anon/unit_002a3648.cpp` | The treasure list of Jiminy's Journal (Tz::JmTreasure) |
 | anon | `src/anon/unit_002a40c8.cpp` | The Journal treasure page and the start of the battle records page (Tz::JmTreasure, Tz::JmBattle) |
-| anon | `src/anon/unit_002a4e38.cpp` | Jiminy list menu set-up |
-| anon | `src/anon/unit_002a52b0.cpp` | Functions of Tz::JmBattle |
-| anon | `src/anon/unit_002a5590.cpp` | Tz__JmBattle__SetupInfo : Jiminy battle page setup: two fade objects, the list item and the cursor objects, the ... |
+| anon | `src/anon/unit_002a4e38.cpp` | Jiminy's Journal battle list page top setup (Tz::JmBattle::SetupTop) |
+| anon | `src/anon/unit_002a52b0.cpp` | Jiminy's Journal battle records list control (Tz::JmBattle::CtrlTop) |
+| anon | `src/anon/unit_002a5590.cpp` | Jiminy's Journal battle info page setup (Tz::JmBattle::SetupInfo) |
 | anon | `src/anon/unit_002a7308.cpp` | Journal pages for synthesis and minigames (Tz::JmSynthe, Tz::JmMiniGame) |
 | anon | `src/anon/unit_002a8330.cpp` | List page setup . Flags: -G0 -g -fno-strict-aliasing. .rodata@00374c18: the two format strings |
 | anon | `src/anon/unit_002a8748.cpp` | Functions of Tz::JmQuest, Tz::JmMiniGame |
@@ -565,7 +565,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002aeba0.cpp` | The puzzle page of Jiminy's Journal (Tz::JmPuzzle), control part |
 | anon | `src/anon/unit_002af418.cpp` | Tz__JmPuzzle__SetupSel: builds the ten list rows (two labels each), then counts the flagged entries. Row flags ... |
 | anon | `src/anon/unit_002af748.cpp` | The Journal puzzle board and puzzle tutorial (Tz::JmPuzzle, second part) |
-| anon | `src/anon/unit_002b05f8.c` | Functions of Tz::JmPuzzle |
+| anon | `src/anon/unit_002b05f8.c` | Jiminy's Journal puzzle tutorial control (Tz::JmPuzzle::CtrlTutorial) |
 | anon | `src/anon/unit_002b0950.cpp` | The Journal puzzle page (Tz::JmPuzzle) |
 | anon | `src/anon/unit_002b1db8.cpp` | The puzzle page of Jiminy's Journal (Tz::JmPuzzle) |
 | anon | `src/anon/unit_002b2a18.cpp` | The cursor and text of the Journal puzzle page (Tz::JmPuzzle), second part |
@@ -600,7 +600,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002dd650.cpp` | The jump minigame in the Hundred Acre Wood (Ti::MGJump), with Pooh as the player |
 | anon | `src/anon/unit_002ddbf0.cpp` | Ti::MGJump jump set-up (vtable slot after YS::BTLOBJ; base 0x2d00d8), never written as a separate match. The VU0 ... |
 | anon | `src/anon/unit_002de010.cpp` | Pre_exec wrapper of the Ti::MGJump object whose jump set-up (0x2ddbf0) and jump move (0x2de028) sit on either side ... |
-| anon | `src/anon/unit_002de028.cpp` | S67 2026-11-27: MATCH (0 words). From S62 draft; fix = arg var x reused for clamp_angle result, branch-3 split ... |
+| anon | `src/anon/unit_002de028.cpp` | Hundred Acre Wood jumping minigame moving object update (Ti::MGJump) |
 | anon | `src/anon/unit_002e2d18.cpp` | Ti::MG_EHSidecar (the side-car shooting minigame), second part 0x2e2d18-0x2e2ed0 (after 0x2e2c98). Linked unit. ... |
 | anon | `src/anon/unit_002e2f08.cpp` | Minigame unit sequence files and path-following script calls for trap objects (Ti::MGUnitSeq and the trap_* script built-ins) |
 | anon | `src/anon/unit_002e3f58.cpp` | Quaternion maths and a springy cord (rope) simulation (Ti::Cord) |
@@ -624,7 +624,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002f17e0.cpp` | Game file 0x2f17e0-0x2f1a68: the "70landing.bar" archive (loaded by name, entries looked up by kind) and small ... |
 | anon | `src/anon/unit_002f1a68.cpp` | Game file 0x2f1a68-0x2f1b48: gumibattle/advice.bin (loaded into a static buffer; 64-byte entries after an 8-byte ...) |
 | anon | `src/anon/unit_00323978.cpp` | Linkonce (template) copies of game code that the linker gathered after the toolchain libraries |
-| anon | `src/anon/unit_00324380.cpp` | Linkonce (template) copies of game code that the linker gathered after the toolchain libraries |
+| anon | `src/anon/unit_00324380.cpp` | Linkonce copies: sprite message grids, Atlantica score 5, list membership |
 | anon | `src/anon/unit_00324750.cpp` | Linkonce (template) copies of game code that the linker gathered after the toolchain libraries |
 | anon | `src/anon/vsb_dump_owner1025_O0.c` | A linked unit (-O0 -G8): its three format strings are its own .sdata at 0x378ab0, read gp-relative |
 | anon | `src/anon/vsb_owner1025_O0.cpp` | A linked unit (-O0 -G8): its strings are its own .rodata (0x374ec0) and .sdata (0x378ac8) |
@@ -1014,12 +1014,12 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | libsupc++ | `src/libsupc++/tinfo.cpp` | libsupc++ (GCC C++ runtime) rebuild, RTTI type_info classes |
 | libsupc++ | `src/libsupc++/unwind-cxx.h` | libsupc++ (GCC C++ runtime) rebuild, shared header: declarations and macros used by the files next to it |
 | libsupc++ | `src/libsupc++/unwind-pe.h` | libsupc++ (GCC C++ runtime) rebuild, shared header: declarations and macros used by the files next to it |
-| anon | `src/anon/unit_00119f48.cpp` | Functions of kn::Friend |
+| anon | `src/anon/unit_00119f48.cpp` | Peter Pan party member enemy search and AI timer check (kn::Friend) |
 | anon | `src/anon/unit_001374c8.cpp` | The treasure and prize info windows (dk::TREASURE_INFO and its box, event and prize variants) |
 | anon | `src/anon/unit_00138480.cpp` | The pause thread, boot set-up and the 2D sprite classes (dk::Pause, dk::Sprite, dk::SpriteMessage, dk::Sprite3D) |
 | anon | `src/anon/unit_0013dfb8.cpp` | HUD helper sprites, the lock-on mark and flat textured quads (dk::LockOn, dk::CIRCLE_MASK, dk::Ft4Base, dk::Ft4) |
 | anon | `src/anon/unit_0013ef70.cpp` | Screen transition effects and the object (field) camera (dk::JumpEffect, dk::FadeBlackJumpEffect, dk::ObjCamera) |
-| anon | `src/anon/unit_00141100.cpp` | Unnamed functions, probably helpers of dk::ObjCamera (they call into it) |
+| anon | `src/anon/unit_00141100.cpp` | Object camera tuning values static set-up (dk::ObjCamera) |
 | anon | `src/anon/unit_00165db8.cpp` | Functions of dk::ObjOcc |
 | anon | `src/anon/unit_0019ea10.cpp` | The screen blur effect (YS::BLUR), auto commands of the reaction command searcher (YS::RC_SEARCHER) and map effect start-up (YS::UNIT::Activate) |
 | anon | `src/anon/unit_001bc2a8.cpp` | Functions of YS::COMMAND_SLOT |
@@ -1035,5 +1035,5 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00292998.cpp` | Functions of Tz::UnitLoad |
 | anon | `src/anon/unit_002bb070.cpp` | 3D sound nodes (SE3D) |
 | anon | `src/anon/unit_002bb8b0.cpp` | Positioned 3D sound effects and voices (SE3D and SOUND node lists) |
-| anon | `src/anon/unit_002bdb70.cpp` | Functions of worldmap::Libretto |
+| anon | `src/anon/unit_002bdb70.cpp` | World map cutscene script command parser (worldmap::Libretto::parse) |
 | anon | `src/anon/unit_002be020.cpp` | World map objects, story scenes ("libretto") and the world map manager |

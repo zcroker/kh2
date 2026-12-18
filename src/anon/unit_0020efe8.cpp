@@ -1,7 +1,9 @@
 /*
- * System overview: Relocation wrappers, header table lookup and two VU0 random helpers.
- * Functions: ppp_data_relocate_inplace, func_0020f008, func_0020f030, func_0020f088, func_0020f0d8.
- * Uses: ppp_data_relocate.
+ * System overview: small particle ("ppp") data helpers.
+ * What it does in the game: ppp_data_relocate_inplace and its wrappers fix up the pointers of a
+ *   loaded effect data block; one helper returns an entry of a table kind from a block whose header
+ *   holds the table offsets; two VU0 random helpers return values in [-x, x) and [0, x).
+ * Connections: ppp_data_relocate.
  */
 // Linked unit 0x0020efe8-0x0020f118: relocation wrappers, header table lookup and two VU0 random helpers.
 #include "../common/types.h"

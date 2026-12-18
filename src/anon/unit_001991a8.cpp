@@ -1,11 +1,11 @@
 /*
- * System overview: Event watches (0x1991a8-0x199688): up to four pending events, each fired once a
- *   watched object's HP ratio falls to a limit (type 0) or its gauge fills (type 1). A task polls
- *   them.
- * Classes: YS::SIGNAL (3).
- * Functions: YS::SIGNAL::Call, YS::SIGNAL::Init, YS::SIGNAL::Replace, event_watch_add_gauge_full,
- *   event_watch_add_hp_ratio, event_watch_cancel, func_00199280.
- * Uses: YS::OBJ, SHOP, signal_hook_call, unitscript_signal_callback, ys_obj_all_call_slot13.
+ * System overview: game signals and event watches (YS::SIGNAL).
+ * What it does in the game: firing a signal opens the shop or a menu for those signals, else
+ *   notifies the script, every object and the signal hook; event watches (up to four) fire a signal
+ *   when a watched object's HP ratio falls to a limit or its gauge fills; a task polls them;
+ *   watches can be added, removed (one or all for an event), moved to another object, and the pool
+ *   is reset at start.
+ * Globals: D_00350438.
  */
 #include "../common/types.h"
 

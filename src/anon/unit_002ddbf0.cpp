@@ -1,8 +1,10 @@
 /*
- * System overview: Ti::MGJump jump set-up (vtable slot after YS::BTLOBJ; base 0x2d00d8), never
- *   written as a separate match. The VU0 vector operators are inline asm (as in unit_002de3c8's V).
- * Functions: func_002ddbf0.
- * Uses: Ti::LFlag, Ti::MGObj, Ti::MGJump, YS::OBJ, cosf, sinf, ti_mini_game_current.
+ * System overview: the jump start step of the Hundred Acre Wood jumping minigame (Ti::MGJump).
+ * What it does in the game: clears and sets the minigame object's flags, picks the jump action and
+ *   works out the start direction and speed from the angle in its parameters (sin/cos); probably
+ *   called once when a jump starts.
+ * Connections: the rest of the minigame in unit_002de3c8.cpp; the VU0 vector operators are inline
+ *   asm as there.
  */
 // Linked unit 0x002ddbf0-0x002de010: Ti::MGJump jump set-up (vtable slot after YS::BTLOBJ; base 0x2d00d8), never
 // written as a separate match. The VU0 vector operators are inline asm (as in unit_002de3c8's V).

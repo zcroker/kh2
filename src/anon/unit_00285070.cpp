@@ -1,8 +1,8 @@
 /*
- * System overview: Functions of Tz::Ending.
- * Functions: Tz::Ending::CtrlInfo, Tz::Ending::Draw.
- * Uses: Tz::Ending, Tz::MenuCursor, Tz::LightCur, Tz::MenuBasic, Tz::Select, ending_layout,
- *   ending_sel, sound_stream_fade.
+ * System overview: the ending info screen (Tz::Ending).
+ * What it does in the game: CtrlInfo waits for the window, fades out and stops the streamed sound;
+ *   Draw creates the menu cursor and light cursor and attaches them to their parent.
+ * Connections: Tz::MenuCursor, Tz::LightCur, Tz::Select, ending_layout and sound_stream_fade.
  */
 // Linked unit 0x00285070-0x002853b8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

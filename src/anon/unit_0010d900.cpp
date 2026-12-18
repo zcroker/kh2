@@ -1,8 +1,12 @@
 /*
- * System overview: Functions of kn::Friend.
- * Functions: kn::Friend::searchEnemy_lockon, kn::Friend::searchEnemy_playerAttacker,
- *   kn::Friend::searchEnemy_playerTarget, func_0010dc08, func_0010dd80.
- * Uses: YS::TARGET, kn::Friend, YS::BTLOBJ, YS::COLLISION, YS::OBJ.
+ * System overview: target search for party members (kn::Friend).
+ * What it does in the game: picks which enemy an ally attacks: searchEnemy_lockon walks the friend
+ *   object list and takes the first valid active enemy target; searchEnemy_playerTarget takes the
+ *   player's current target when valid and in range; searchEnemy_playerAttacker picks among enemies
+ *   in a damage or reflect motion; another picks the closest live attackable enemy. Each writes the
+ *   result to `out`.
+ * Globals: friend_obj_list. Connections: YS::TARGET (target records) and the per-ally personalities
+ *   such as kn::Genie (unit_00119bf8.cpp).
  */
 // Linked unit 0x0010d900-0x0010dee8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

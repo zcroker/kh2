@@ -1,7 +1,10 @@
 /*
- * System overview: Probably standalone helpers: pppKeDMat, pppKeDMatFr.
- * Functions: pppKeDMat, pppKeDMatFr, func_001fcaf8, func_001fcc58.
- * Uses: ppp_cur_pobj, ppp_part_scale, ppp_proj_matrix, ppp_rot_matrix_zyx.
+ * System overview: particle ("ppp") programs that build part matrices.
+ * What it does in the game: an init clears the part work; one step builds the part's view matrices;
+ *   pppKeDMat / pppKeDMatFr scale the part matrix by the part scale, transform its position by the
+ *   view matrix, store it in the frame data and multiply by the projection; another builds the
+ *   matrix from a ZYX rotation, scale and position.
+ * Globals: ppp_view_matrix, ppp_proj_matrix, ppp_part_scale.
  */
 // Linked unit 0x001fcaf8-0x001fcd70 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

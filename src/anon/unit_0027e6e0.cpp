@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of Tz::SimpleStat.
- * Functions: Tz::SimpleStat::Leave, func_0027e6e0.
- * Uses: dk_obj2d_is_registered, simple_stat_sprite, simple_stat_work.
+ * System overview: closing of the simple status window (Tz::SimpleStat).
+ * What it does in the game: Leave starts the window's fade-out animation unless it is already
+ *   playing; another function hides it at once (the main sprite and every name, gauge and number
+ *   sprite of the 4 party slots).
+ * Globals: simple_stat_sprite, simple_stat_work. Connections: unit_0027e920.cpp.
  */
 // Linked unit 0x0027e6e0-0x0027e920 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

@@ -1,8 +1,11 @@
 /*
- * System overview: Probably standalone helpers: megabirth_model_reset_matrix,
- *   megabirth_model_update.
- * Functions: megabirth_model_reset_matrix, megabirth_model_update, func_00208828.
- * Uses: memset, megabirth_model_birth, megabirth_model_calc, megabirth_model_can_update.
+ * System overview: particle ("ppp") model emitter programs (MegaBirth).
+ * What it does in the game: megabirth_model_update allocates the part arrays on first use (176
+ *   bytes per part plus optional extras), stores the normalised direction and updates the emitter;
+ *   the spawn slot update ticks live slots and spawns free ones after a delay (up to a max per
+ *   call); megabirth_model_reset_matrix resets a model's matrix, multiplying in the view matrix for
+ *   billboards.
+ * Globals: ppp_view_matrix. Connections: unit_002090c0.cpp (draw and cleanup of the same emitter).
  */
 // Linked unit 0x002086e0-0x00208a30 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

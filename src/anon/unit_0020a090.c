@@ -1,7 +1,8 @@
 /*
- * System overview: Strip particle init; moved from src/anon/batch_wcx2_nsi.c.
- * Functions: birth.
- * Uses: dpcmp, fptodp, megabirth_filter_rand_spread_s8, ppp_data_header.
+ * System overview: one particle function, birth (plain C).
+ * What it does in the game: sets up one new strip particle at a position: copies its kind, life,
+ *   texture and colour from the source settings with random spread.
+ * Connections: megabirth_filter_rand_spread_s8 (unit_00209d68.cpp) and ppp_data_header.
  */
 // Linked unit 0x0020a090-0x0020a510 (strip particle init; moved from src/anon/batch_wcx2_nsi.c).
 #include "../common/types.h"

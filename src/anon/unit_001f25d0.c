@@ -1,7 +1,10 @@
 /*
- * System overview: Probably standalone helpers: drawDistShipoly.
- * Functions: drawDistShipoly.
- * Uses: dma_wait_and_send, gif_dma_wait, ppp_proj_matrix, ppp_project_point_on_screen.
+ * System overview: one particle draw function, drawDistShipoly (plain C).
+ * What it does in the game: draws a distortion polygon strip for an effect: projects the vertices
+ *   to the screen (ppp_project_point_on_screen), blends the colour with fade and pulse values and
+ *   sends the packet by DMA (gif_dma_wait, dma_wait_and_send).
+ * Globals: ppp_proj_matrix.
+ * Connections: the Shipoly effect steps in unit_002029a0.cpp.
  */
 /* 001f25d0 drawDistShipoly, team w4339 2026-12-18. Row: src/anon/unit_001f25d0.c .rodata@00370178 -G0 -fno-strict-aliasing.
    Source model: offset.x/.y computed whole inside each mode arm from the globals; fade set in an if/else; one

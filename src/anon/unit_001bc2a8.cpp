@@ -1,8 +1,9 @@
 /*
- * System overview: Functions of YS::COMMAND_SLOT.
- * Functions: YS::COMMAND_SLOT::GetStatus.
- * Uses: YS::COMMAND_ELEM, YS::COMMAND_SLOT, YS::LIMIT, YS::MISSION, YS::MUTEX,
- *   mission_info_flag_bit14.
+ * System overview: the battle command availability check (YS::COMMAND_SLOT::GetStatus).
+ * What it does in the game: tells whether a battle command can be used by an object right now
+ *   (Drive, limits, summons, MP, mission locks and similar) and returns its status: usable, greyed
+ *   out or hidden in the command menu.
+ * Connections: YS::COMMAND_ELEM, YS::LIMIT, YS::MISSION and YS::MUTEX.
  */
 #include "../common/types.h"
 #include "../yasui/libys/commandmenu.hpp"

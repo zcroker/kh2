@@ -1,12 +1,10 @@
 /*
- * System overview: Item and treasure tables, first part (0x1a8098-0x1a82b0): look-ups in the loaded
- *   item table (24-byte entries) and treasure table (12-byte entries), and a ring of the last 8
- *   treasures opened.
- * Classes: YS::ITEM_TABLE (3), YS::TREASURE::TABLE (2).
- * Functions: YS::ITEM_TABLE::Get, YS::ITEM_TABLE::get_param, YS::TREASURE::TABLE::Get,
- *   YS::TREASURE::TABLE::GetEvent, YS::ITEM_TABLE::Each, sys_table_set_item, sys_table_set_trsr,
- *   func_001a8158, func_001a8168.
- * Uses: item_stat_find, sys_table_set_item_stat.
+ * System overview: item and treasure tables, first part; the second part is unit_001a82f0.cpp.
+ * What it does in the game: lookups in the loaded item table (24-byte entries): an entry by id,
+ *   stepping through the table, and an item's stat entry (by equip id for equipment); lookups in
+ *   the treasure table (12-byte entries): a box by world, room and number, or an event-type box by
+ *   id.
+ * Globals: D_0032dedc (the loaded tables). Connections: the menus and YS::TREASURE in the field.
  */
 #include "../common/types.h"
 

@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of Tz::CmAbility.
- * Functions: Tz::CmAbility::SetupTop.
- * Uses: Tz::CmNewFlg, Tz::CmAbility, Tz::Select, Tz::CmTop, Tz::SelHist, camp_menu_lay,
- *   camp_menu_list_sel, cm_ability_work, cm_top_party_info.
+ * System overview: setup of the camp menu Abilities page top screen (Tz::CmAbility::SetupTop).
+ * What it does in the game: builds the party member selection list (one row per member from the
+ *   party info) with its "new" flags and cursor history, then sets the page flags.
+ * Connections: Tz::CmTop (the top camp menu), Tz::Select, Tz::SelHist, Tz::CmNewFlg, camp_menu_lay
+ *   and cm_ability_work; the rest of the page is in unit_00278dd0.cpp and unit_0027a108.cpp.
+ * Build: -fmove-all-movables (see the register notes in the file).
  */
 // Linked unit 0x002772c8-0x00277708 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

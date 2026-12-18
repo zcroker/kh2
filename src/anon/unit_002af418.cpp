@@ -1,10 +1,9 @@
 /*
- * System overview: Tz__JmPuzzle__SetupSel: builds the ten list rows (two labels each), then counts
- *   the flagged entries. Row flags: -G0 -g -fno-strict-aliasing.
- * Classes: Tz::JmPuzzle (1).
- * Functions: Tz::JmPuzzle::SetupSel.
- * Uses: Tz::JmPuzzle, Tz::SelHist, Tz::Select, halfword_table_374cb0, jiminy_item_image,
- *   jiminy_item_seq, jiminy_layout.
+ * System overview: setup of the Jiminy's Journal puzzle select list (Tz::JmPuzzle::SetupSel).
+ * What it does in the game: builds the ten list rows (two labels each) from the puzzle image info,
+ *   restores the last cursor position and counts the finished puzzles.
+ * Globals: tz_menu_priority, jiminy_item_seq, jiminy_item_image, jiminy_layout, jiminy_list_sel.
+ * Flags: -G0 -g -fno-strict-aliasing.
  */
 // Tz__JmPuzzle__SetupSel: builds the ten list rows (two labels each), then counts the flagged entries.
 // Row flags: -G0 -g -fno-strict-aliasing. What the match needed: one variable `n` for both loads of

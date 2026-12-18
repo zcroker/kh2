@@ -1,6 +1,8 @@
 /*
- * System overview: Probably standalone helpers: swap_context_qregs, longjmp_qregs, setjmp_qregs.
- * Functions: swap_context_qregs, longjmp_qregs, setjmp_qregs.
+ * System overview: setjmp/longjmp with 128-bit registers (hand-written assembly).
+ * What it does in the game: setjmp_qregs saves gp, sp, fp, ra, s0-s7 (all 128 bits) and f20-f31;
+ *   longjmp_qregs restores them; swap_context_qregs switches between two saved contexts (probably
+ *   used by the game's task or script threads).
  */
 // Linked unit 0x00105550-0x001056e8.
 #include "../common/types.h"

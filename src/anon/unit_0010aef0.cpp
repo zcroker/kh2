@@ -1,8 +1,11 @@
 /*
- * System overview: Static initialiser 0x10aef0 (partial asm, moved as is) and its _GLOBAL__I_ stub
- *   0x10b418 as plain functions. 0x10b438 belongs to the next file. Each function keeps the
- *   declarations of the source it was.
- * Uses: kn_gsenv_init_packet_2, kn_vu1draw_context.
+ * System overview: a g++ static initialiser (0x10aef0) and its _GLOBAL__I_ stub.
+ * What it does in the game: at startup it sets table sizes and builds the default GS environment
+ *   register packets used by the kn renderer (kn_system_default_env_packet,
+ *   kn_vu1_draw_default_env_packet) and the kn_vu1draw_context.
+ * Notes: the initialiser is partial asm moved as is; each function keeps the declarations of the
+ *   source it was matched in and every symbol is bound by asm label; 0x10b438 belongs to the next
+ *   file.
  */
 #include "../common/types.h"
 

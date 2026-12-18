@@ -1,9 +1,11 @@
 /*
- * System overview: YS__OBJ__make_matrix (object world-matrix build), converted from whole asm. The
- *   vector/matrix helpers are the VU0 inline math library, kept as inline asm (less-asm).
- * Classes: YS::OBJ (1).
- * Functions: YS::OBJ::make_matrix.
- * Uses: YS::OBJ, YS::OBJCLSN, fmatrix_set_identity, motion_get_root_trans.
+ * System overview: the build of a game object's world matrix (YS::OBJ::make_matrix).
+ * What it does in the game: from the object's position, rotation and scale it builds the world
+ *   matrix, adds the motion root move, checks the ground hit, updates the collision and then the
+ *   draw matrix.
+ * Notes: converted from whole asm; the vector/matrix helpers are the VU0 inline math library kept
+ *   as inline asm. Flags -G0 -fno-strict-aliasing. Connections: the object draw in
+ *   unit_00193038.cpp.
  */
 // Linked unit 0x193608-0x193be8: YS__OBJ__make_matrix (object world-matrix build), converted from whole asm.
 // The vector/matrix helpers are the VU0 inline math library, kept as inline asm (less-asm).

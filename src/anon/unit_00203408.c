@@ -1,8 +1,11 @@
 /*
- * System overview: RyjProg/pppRyjDrawShipolyBone.c: trail/strip set-up and draw; set-up moved from
- *   src/anon/batch_wcx2_nsi.c, draw 0x203740 was a gap.
- * Functions: ryj_shipoly_bone_update_samples, func_00203740.
- * Uses: pppAlloc, ppp_assert_fail, ppp_cur_pobj, ppp_data_header.
+ * System overview: the ribbon/trail particle that follows bones (pppRyjDrawShipolyBone.c).
+ * What it does in the game: ryj_shipoly_bone_update_samples records the latest bone positions in
+ *   the trail's history buffer (allocated on first use) and rebuilds the strip; func_00203740
+ *   builds the model packet for the strip with the VU0 matrices.
+ * Globals: ppp_view_matrix, ppp_proj_camera_matrix, ppp_model_packet_last; the assert strings name
+ *   the original file.
+ * Connections: the other Shipoly steps in unit_002029a0.cpp and unit_001f25d0.c.
  */
 // Linked unit 0x00203408-0x002039c0 (ryjProg/pppRyjDrawShipolyBone.c: trail/strip set-up and draw; set-up moved from src/anon/batch_wcx2_nsi.c, draw 0x203740 was a gap).
 #include "../common/types.h"

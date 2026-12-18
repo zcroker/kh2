@@ -1,10 +1,12 @@
 /*
- * System overview: Functions of Tz::ItemInfo.
- * Functions: Tz::ItemInfo::AddKnowItemInfo, Tz::ItemInfo::CalcEquipMax,
- *   Tz::ItemInfo::MakeCommandMsg, Tz::ItemInfo::MakeMsgTbl, Tz::ItemInfo::MakeStockMsg,
- *   get_indexed_word.
- * Uses: YS::MESSAGE, Tz::ItemInfo, YS::COMMAND_ELEM, YS::ITEM_TABLE, YS::ITEM,
- *   cmcomm_item_font_icon, item_info_clear_table.
+ * System overview: item info text building for the menus (Tz::ItemInfo).
+ * What it does in the game: MakeMsgTbl clears the message table and builds the stock or equip list;
+ *   MakeStockMsg builds the item name and stock count lines for a range of rows; MakeCommandMsg
+ *   builds an item's command list (names and icons); AddKnowItemInfo appends each new id from an
+ *   8-entry table to the known list; CalcEquipMax returns how many of an equip slot kind a member
+ *   has (1 for weapons, else item, armour or accessory slots).
+ * Connections: the item tables and YS::MESSAGE; used by the camp item and shop screens.
+ * Globals: D_003741e8.
  */
 // Linked unit 0x00282620-0x00282b00 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

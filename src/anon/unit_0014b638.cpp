@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of dk::Rect.
- * Functions: rect_ctor_base, rect_ctor, dk::Rect::drawPacket.
- * Uses: dk::RectBase, cache_buff_handle_release, gif_packet_close, qwbuf_alloc.
+ * System overview: the rectangle draw object (dk::Rect).
+ * What it does in the game: the constructor builds the base rect packet (a 16-quadword GS register
+ *   packet with two GIF tags) and sets the vtable; drawPacket adds it to the draw buffer.
+ * Connections: dk::RectBase, qwbuf_alloc, gif_packet_close and the filled rectangle in
+ *   unit_0014b150.cpp.
  */
 // Linked unit 0x0014b638-0x0014b7a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

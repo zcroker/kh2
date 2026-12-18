@@ -1,8 +1,10 @@
 /*
- * System overview: Functions of Tz::UnitLoad.
- * Functions: Tz::UnitLoad::isLoad, unitload_add_ids, unitload_clear_table, unitload_has_id,
- *   unitload_reset_requests.
- * Uses: Tz::UnitLoad, memset, unit_load_cache.
+ * System overview: the request queue of the menu unit loader (Tz::UnitLoad).
+ * What it does in the game: unitload_add_ids adds the unit ids of a list to the load requests
+ *   (skipping loaded or listed ones) and starts reading them; ring slots are assigned to ids not
+ *   yet resident; isLoad / unitload_has_id say whether an id is queued; unitload_clear_table and
+ *   unitload_reset_requests clear the queue and the current cache slot.
+ * Globals: unit_load_cache. Connections: unit_00292620.cpp (loader init and buffers).
  */
 #include "../common/types.h"
 #include "../tozawa/load_data.hpp"

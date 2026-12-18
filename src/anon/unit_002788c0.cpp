@@ -1,9 +1,9 @@
 /*
- * System overview: Menu sprite setup.
- * Classes: Tz::CmAbility (1).
- * Functions: Tz::CmAbility::SetupAbility.
- * Uses: Tz::CmAbility, Tz::Select, Tz::CmTop, Tz::CmTutorial, Tz::ScrollBar, camp_menu_lay,
- *   camp_menu_list_sel, camp_menu_scroll_bar, cm_ability_work.
+ * System overview: sprite setup of the camp menu Abilities page (Tz::CmAbility::SetupAbility).
+ * What it does in the game: fills the two colour rows, creates the base sprite, the cursor sprites
+ *   and one sprite per list entry (4 or 2), then the window.
+ * Connections: Tz::CmTop, Tz::Select, Tz::ScrollBar, Tz::CmTutorial and camp_menu_lay; the page
+ *   control is in unit_00278dd0.cpp. Globals: the const tables at 0x373e30-0x373e58.
  */
 // Linked unit 0x002788c0-0x00278dd0 (menu sprite setup; was whole asm in src/anon/asm_002788c0.s).
 #include "../common/types.h"

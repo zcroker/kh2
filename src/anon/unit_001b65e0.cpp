@@ -1,9 +1,10 @@
 /*
- * System overview: (drive form change task). Notes for the next reader: - YS__SACRIFICE__IsExec
- *   takes no argument (see its definition in src/yasui/libys/sacrifice.cpp).
- * Classes: YS::CHANGEFORM (1).
- * Functions: YS::CHANGEFORM::exec.
- * Uses: YS::OBJ, YS::MOTION, YS::SACRIFICE, TASK, Ts::OBJATTACH, fade_to_zero.
+ * System overview: the Drive form change task (YS::CHANGEFORM).
+ * What it does in the game: runs a Drive form change: plays the change effect and light, swaps the
+ *   player model and motion to the new form, and releases the party members used up by the change.
+ * Connections: YS::SACRIFICE (IsExec, src/yasui/libys/sacrifice.cpp), YS::OBJ, and Sora's command
+ *   handler (unit_001d12e8.cpp) which starts it. Globals: D_00351eb8, D_00350448.
+ * Notes: the comments list the declaration details that were needed for a byte match.
  */
 // Linked unit 0x001b65e0-0x001b6a50 (drive form change task; was whole asm in src/anon/asm_001b65e0.s).
 // Notes for the next reader:

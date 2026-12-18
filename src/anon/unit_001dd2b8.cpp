@@ -1,8 +1,11 @@
 /*
- * System overview: Functions of ryj::EFFECT, ryj.
- * Functions: ryj::EFFECT::Calc, ryj::EFFECT::CalcTask, ryj::qsort_effect.
- * Uses: ryj::EFFECT, kn::Camera, kn, copy_quad4_if_diff, dk_vsync_func_frame_time, pppDeleteMng,
- *   pppPartCalc.
+ * System overview: the update side of the effect manager (ryj::EFFECT).
+ * What it does in the game: CalcTask runs the effect update with the current camera unless effects
+ *   are stopped or not loaded; Calc updates one effect per frame (camera position, part matrix,
+ *   frame time, timers, then its particles); ryj::qsort_effect quicksorts effect ids by float keys
+ *   in descending order (probably by depth for drawing).
+ * Connections: kn::Camera, dk_vsync_func_frame_time, pppDeleteMng and the particle managers; the
+ *   draw and end tasks are in unit_001dd920.cpp. Globals: D_00352b00.
  */
 #include "../common/types.h"
 #include "../ryj/effect.hpp"

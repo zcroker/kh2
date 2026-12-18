@@ -1,9 +1,10 @@
 /*
- * System overview: Jiminy list menu set-up.
- * Classes: Tz::JmBattle (1).
- * Functions: Tz::JmBattle::SetupTop.
- * Uses: Tz::Jiminy, Tz::Select, Tz::JmBattle, YI::SEQUENCE, Tz::SelHist, jiminy_item_image,
- *   jiminy_item_seq, jiminy_layout, jiminy_list_sel.
+ * System overview: setup of a Jiminy's Journal list page (Tz::JmBattle::SetupTop).
+ * What it does in the game: builds the two frame objects, then up to 10 list rows (the Select item,
+ *   its menu cursor and fade object, each row lower than the one before), then the page and scroll
+ *   bar.
+ * Connections: Tz::Jiminy, Tz::Select, Tz::SelHist, YI::SEQUENCE and the jiminy item images; the
+ *   info page is set up in unit_002a5590.cpp.
  */
 // Linked unit 0x002a4e38-0x002a52b0 (Jiminy list menu set-up; was whole asm in src/anon/batch_w3942.s).
 #include "../common/types.h"

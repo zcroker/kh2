@@ -1,13 +1,11 @@
 /*
- * System overview: Ts traps (0x2e8b50-0x2e9248): script traps for attacks, flares, friends and
- *   Trinity shots, with one static work vector (0x1e2bf90) that some traps return a pointer to.
- * Classes: Ts (19).
- * Functions: Ts::trap_flare_get_pos, Ts::trap_flare_set_pos, Ts::trap_flare_set_radius,
- *   Ts::trap_limit_aladdin_exclamation_mark_pos, Ts::trap_flare_free, Ts::trap_friend_call,
- *   Ts::trap_flare_is_empty, Ts::trap_trinity_shot_init, Ts::trap_enemy_summon_entry,
- *   Ts::trap_attack_hit_mark_pos and 24 more.
- * Uses: Ts::FLARE, kn::Friend, Ts::TRINITY_SHOT_OBJ, YS::OBJ, YS::LIMIT, dpcmp, dpmul, fptodp,
- *   kn_friend_exchange_cf4.
+ * System overview: script "traps" (functions the event/AI scripts call) in the Ts:: code.
+ * What it does in the game: about 19 trap functions for starting attacks, flares, party member
+ *   actions and Trinity shots; some return a pointer to one static work vector (0x1e2bf90).
+ * Notes: the 128-bit copies are inline asm as in the original (see src/sugi/flare.cpp); gcc's
+ *   soft-float double routines are called for a few computations; the object types passed to some
+ *   traps (func_002e8c80, func_002e8c90, func_002e9148) are not known yet.
+ * Globals: D_0034eef0 (probably a trap table or constant block).
  */
 #include "../common/types.h"
 #include "../yasui/libys/friend_obj.h"

@@ -1,9 +1,9 @@
 /*
- * System overview: Ppp oscillator programs.
- * Functions: ppp_draw_mdl_loop_z_init, pppDrawMdlLoopZ, func_001f0898, func_001f08b0,
- *   func_001f08d8.
- * Uses: ppp_draw_mdl_loop_z_init, ppp_part_mng, ppp_stop, to_2f9a38.
- * Struct layouts: src/anon/unit_001f0868_structs.hpp.
+ * System overview: particle ("ppp") oscillator programs for model effects.
+ * What it does in the game: ppp_draw_mdl_loop_z_init copies the two start positions and clears the
+ *   speeds and accelerations of a model effect's Z loop; pppDrawMdlLoopZ moves it each frame unless
+ *   particles are stopped.
+ * Globals: ppp_part_mng, ppp_stop.
  */
 // Linked unit 0x001f0868-0x001f0a38 (ppp oscillator programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"

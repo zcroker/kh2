@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of Tz::CmCustom.
- * Functions: Tz::CmCustom::CreateTopList, func_00271b58.
- * Uses: camp_menu_lay, dk_obj2d_is_registered.
+ * System overview: the top list of the camp menu Customize page (Tz::CmCustom::CreateTopList).
+ * What it does in the game: builds the 18 menu tiles, each a base sprite plus two overlays, laid
+ *   out two per row.
+ * Connections: camp_menu_lay and dk_obj2d_is_registered; the item lines are in unit_002713c8.cpp.
  */
 // Linked unit 0x00271900-0x00271b78 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

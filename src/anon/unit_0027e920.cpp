@@ -1,9 +1,11 @@
 /*
- * System overview: Functions of Tz::SimpleStat.
- * Functions: Tz::SimpleStat::Loop, Tz::SimpleStat::UpdateNum, Tz::SimpleStat::isExist,
- *   copy_static_data, simple_stat_anim_is_current.
- * Uses: YI::SEQUENCE, YS::MESSAGE, dk_obj2d_is_registered, cm_top_party_info, simple_stat_sprite,
- *   simple_stat_work.
+ * System overview: the simple status window in the menus (Tz::SimpleStat).
+ * What it does in the game: UpdateNum updates the numbers (level, HP, MP and their maximums) for up
+ *   to four members and scales the bars; Loop runs the window each frame; isExist is true while any
+ *   of its sprites is still registered; simple_stat_anim_is_current checks a sprite's sequence; a
+ *   helper maps a key to a value in a static id table.
+ * Globals: simple_stat_table, simple_stat_sprite, simple_stat_work.
+ * Connections: YI::SEQUENCE, YS::MESSAGE and the dk_obj2d sprites. Build: -fmove-all-movables.
  */
 // Linked unit 0x0027e920-0x0027ee48 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

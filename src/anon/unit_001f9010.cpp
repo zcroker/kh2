@@ -1,9 +1,11 @@
 /*
- * System overview: Ppp trail draw. Walks the position ring of the trail work (owner + ofs[0] + 160)
- *   from the newest entry and draws one sprite per step along the path, fading the colour from c0
- *   to c1 and the size from w0 to w1.
- * Functions: func_001f9010.
- * Uses: ppp_camera_matrix, ppp_cur_pobj, ppp_data_header, ppp_model_packet_last.
+ * System overview: particle ("ppp") trail drawing, the base variant.
+ * What it does in the game: walks the ring of past positions of the trail work from the newest
+ *   entry and draws one quad per step along the path, fading the colour from c0 to c1 and the width
+ *   from w0 to w1.
+ * Notes: the VU0 helpers are the original's inline VU0 code with no clobber list; the variants are
+ *   in unit_001f87f0.cpp (plain), unit_001ff350.cpp (blend flags) and unit_001feb18.cpp.
+ * Globals: ppp_part_scale.
  */
 // Linked unit 0x001f9010-0x001f95a8: ppp trail draw. Walks the position ring of the trail work (owner + ofs[0] + 160) from the
 // newest entry and draws one sprite per step along the path, fading the colour from c0 to c1 and the size from w0 to w1.
