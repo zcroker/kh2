@@ -44,7 +44,7 @@ struct YsAtkInfo {
     u8 pad_0x0[4];
     u8 kind;                    // 0x04 attack kind (2 = guard; 5 and 6 are a special pair)
     u8 pad_0x5[3];
-    u8 team;                    // 0x08 attacking team (0 or 1 = player side, passed to YS__ATTACK__set_team)
+    u8 team;                    // 0x08 attacking team: 0 = take the attacker's team, 1 = player side (attacker becomes ys_player)
     u8 pad_0x9;
     u8 field_a;                 // 0x0a
     u8 hitmark;                 // 0x0b hitmark bit index (1-based)
@@ -81,7 +81,7 @@ struct YsAtkHit {
 
 // YS::ATTACK (size 0xc4, list ys_attack_list linked through next).
 struct YsAttack {
-    void* vt;                   // 0x00 vtable pointer
+    void* vt;                   // 0x00
     u32 flags;                  // 0x04 attack flags: 2 = attacker marked, 0x40 skip, 0x80, 0x100/0x200 guard state, 0x400, 0x800, 0x1000 held
     YsAtkBtlObj* owner;       // 0x08 ref counted
     YsAtkBtlObj* attacker;       // 0x0c battle object credited with the attack (ys_player for team 1)

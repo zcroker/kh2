@@ -18,7 +18,7 @@
 
 // Any kn:: object: the first word is the vtable pointer.
 struct U131418_VObj {
-    u32 vtbl;  // vtable pointer
+    u32 vtbl;
 };
 
 // kn::Chunk header (getTag reads +0, getSize reads +4).
@@ -30,7 +30,7 @@ U131418_CHECK(U131418_Chunk, size, 0x4);
 
 // kn::AnimationWork (base of TEXAnmWork and UVScrollWork).
 struct U131418_AnimationWork {
-    u32 vtbl;                       // 0x00 vtable pointer
+    u32 vtbl;                       // 0x00
     u32 owner;                      // 0x04 compared with the owner argument of getActiveTEXAnmWork
     u32 type;                       // 0x08 getType: 1 = TEXAnmWork, 2 = UVScrollWork
     u32 field_c;                    // 0x0c
@@ -149,7 +149,7 @@ U131418_CHECK(U131418_MotionRawData, matrix_count, 0x10);
 U131418_CHECK(U131418_MotionRawData, matrix_off, 0x28);
 U131418_CHECK(U131418_MotionRawData, position_off, 0x2c);
 struct U131418_MotionRAW {
-    u32 vtbl;  // vtable pointer
+    u32 vtbl;
     U131418_MotionRawData* data;    // 0x4 motion data (frame matrices)
 };
 U131418_CHECK(U131418_MotionRAW, data, 0x4);

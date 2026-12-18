@@ -77,7 +77,7 @@ union YsWord { u32 u; s32 s; f32 f; };
 // YS::WINDOW (0x84 bytes): on the priority-sorted list ys_window_list.
 struct YsWindow {
     union {              // 0x00
-        void* vt;  // vtable pointer
+        void* vt;
         u32 vt_u;        // stored as a plain word (old Win590::vt, unit_0031f2f8)
     };
     s32 x;               // 0x04 screen x position
@@ -141,7 +141,7 @@ typedef char check_yswin_part_seq[(offsetof(YsWindowTutorial, part.seq) == 0xb78
 // YS::WINDOW_OBJ2D (0x1c bytes): ctor func_001ac790 / C1; drawn at the window's priority + 25000.
 struct YsWindowObj2d {
     union {              // 0x00
-        void* vt;  // vtable pointer
+        void* vt;
         u32 vt_u;        // old WinObj2d::vt
     };
     u8 pad_0x04[0x0c - 0x04];

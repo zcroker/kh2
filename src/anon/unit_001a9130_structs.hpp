@@ -18,7 +18,7 @@
 // BAR file header.
 struct U1a9BarHdr {
     u32 magic;               // 0x00 BAR file magic
-    s32 count;               // 0x04 number of entries
+    s32 count;               // 0x04
     u32 field_8;             // 0x08
     u32 flags;               // 0x0c bit 0 and bit 1 tested (get_flag_bit0, func_001a9798)
 };

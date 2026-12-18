@@ -18,7 +18,7 @@
 
 // Message box object owned by worldmap::MessageWidget (made by YS__WINDOW_BALLOON__ctor_dup / YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL).
 struct WmMsgBox {
-    void* vtbl;             // 0x00 vtable pointer
+    void* vtbl;             // 0x00
     s32 field_4;            // 0x04
     s32 field_8;            // 0x08
     u8 pad_0xc[0x64 - 0xc];
@@ -32,7 +32,7 @@ U2BEBD0_CHECK(WmMsgBox, state, 0x70);
 
 // worldmap::MessageWidget (derived from menu::Widget).
 struct WmMessageWidget {
-    void* vtbl;             // 0x00 vtable pointer
+    void* vtbl;             // 0x00
     u8 pad_0x4[0x24 - 0x4];
     WmMsgBox* box;          // 0x24 owned message box window
     u32 flags;              // 0x28 widget state flags (bit 0 set / cleared by show and hide)
@@ -42,7 +42,7 @@ U2BEBD0_CHECK(WmMessageWidget, flags, 0x28);
 
 // worldmap::RootWindow (derived from menu::Widget).
 struct WmRootWindow {
-    void* vtbl;             // 0x00 vtable pointer
+    void* vtbl;             // 0x00
     u32 flags;              // 0x04 menu::Widget flags (bits 0 and 1 hide it)
     void* child;            // 0x08 (deleted through its vtable in the dtor)
     u8 pad_0xc[0x24 - 0xc];

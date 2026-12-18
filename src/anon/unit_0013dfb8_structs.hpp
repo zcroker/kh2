@@ -12,7 +12,7 @@
 
 // Full field view of dk::Ft4Base (see ../harata/libdk/ft4.hpp for the class).
 struct Ft4Fields {
-    void* vtbl;              // 0x00 vtable pointer
+    void* vtbl;              // 0x00
     u8 pad_0x4[0x3c];
     u64 gs_40;               // 0x40 GS register value in the packet, probably a register set-up word
     u8 pad_0x48[0x8];
@@ -79,7 +79,7 @@ typedef char check_pool_count[(offsetof(LockOnPoolFields, free_count) == 0x1fa4)
 
 // Object allocated in dk::LockOn::init (448 bytes, vtable at 0).
 struct LockOnImageFields {
-    void* vtbl;              // 0x0 vtable pointer
+    void* vtbl;              // 0x0
     u8 pad_0x4[0x8];
     u32 field_c;             // 0xc
 };

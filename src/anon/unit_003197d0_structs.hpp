@@ -170,7 +170,7 @@ U3197D0_CHECK(Flags10c, flags_10c, 0x10c);
 
 // 448-byte member: vt, sub-object at +32 (func_002361d0 tears it down).
 struct DkObj448 {
-    void* vt;  // vtable pointer
+    void* vt;
     u8 pad_4[28];
     u8 sub_20[416];  // sub-object torn down by func_002361d0
 };

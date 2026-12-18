@@ -22,7 +22,7 @@
 
 // Object at party+0x00c (has a vtable; slot 8 is called by exec_reaction_command).
 struct YsPlayerC {
-    u8* vt;          // 0x00 vtable pointer
+    u8* vt;          // 0x00
     u32 field_4;     // 0x04 compared with 0x2, 0x16, 0x18, 0x1a, 0x35
     u32 flags_8;     // 0x08 bit 0x40, 0x800 checked by check_blow_recov; bit 2 = busy
 };

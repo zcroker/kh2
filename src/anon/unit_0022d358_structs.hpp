@@ -21,7 +21,7 @@ struct EvCmd {
     s16 start_id;   // 0x4 event frame the command fires on (checked by sa__EVENT__checkStart)
     s16 arg_6;      // 0x6 first argument, often an actor entry index for func_00227d10
     s16 arg_8;      // 0x8 second argument (entry index or value, per command)
-    s16 arg_a;      // 0xa third argument (a flag or a time halved in frames)
+    s16 arg_a;      // 0xa third argument (a flag, or a time stored halved: the turn command doubles it)
 };
 U22D358_CHECK(EvCmd, start_id, 0x4);
 U22D358_CHECK(EvCmd, arg_6, 0x6);
@@ -32,7 +32,7 @@ U22D358_CHECK(EvCmd, arg_a, 0xa);
 struct EvCmdU {
     u8 pad_0[4];
     u16 start_id;   // 0x4 event frame the command fires on, unsigned view
-    u16 arg_6;      // 0x6 first argument, unsigned view (e.g. a frame count read as float)
+    u16 arg_6;      // 0x6 first argument, unsigned view
     u16 arg_8;      // 0x8 second argument, unsigned view
 };
 U22D358_CHECK(EvCmdU, start_id, 0x4);
@@ -44,8 +44,8 @@ struct EvCmdB {
     s16 start_id;   // 0x4 event frame the command fires on
     s8 arg_6;       // 0x6 byte argument (BG group id passed to func_0015ee10/90)
     s8 arg_7;       // 0x7 byte argument, 0 picks the func_0015ee10 path
-    u16 arg_8;      // 0x8 halfword argument
-    s8 arg_a;       // 0xa byte argument
+    u16 arg_8;      // 0x8
+    s8 arg_a;       // 0xa
 };
 U22D358_CHECK(EvCmdB, arg_6, 0x6);
 U22D358_CHECK(EvCmdB, arg_7, 0x7);

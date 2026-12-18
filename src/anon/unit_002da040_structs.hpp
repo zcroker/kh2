@@ -87,7 +87,7 @@ struct HmGopher : YsObj {
     f32 vel[4];          // 0xb20, added to ofs each frame
     f32 ofs[4];          // 0xb30 current offset from base (vel added each frame)
     f32 base[4];         // 0xb40 base position the offset is applied to
-    f32 rot[4];          // 0xb50 rotation vector
+    f32 rot[4];          // 0xb50
 };
 HM_CHECK(HmGopher, balloon, 0xb14);
 HM_CHECK(HmGopher, active, 0xb18);

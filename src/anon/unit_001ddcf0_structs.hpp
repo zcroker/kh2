@@ -24,7 +24,7 @@ U1DDCF0_CHECK(U1DDCF0_PaxData, effect_off, 0xc);
 // PAX header: number of entries at 0x08.
 struct U1DDCF0_PaxHeader {
     u8 pad_0[8];
-    s32 count;              // 0x08 number of entries
+    s32 count;              // 0x08
 };
 U1DDCF0_CHECK(U1DDCF0_PaxHeader, count, 0x8);
 

@@ -108,7 +108,7 @@ struct Half320 {
 
 // Any object whose vtable word at +0 is stored as a pointer.
 struct VObjP320 {
-    void* vt;  // vtable pointer
+    void* vt;
 };
 
 #endif

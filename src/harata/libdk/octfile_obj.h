@@ -83,7 +83,7 @@ struct DkOctDrawFile {
     DkOctSlot* slots;       // 0x0004 slot array (n_slots entries)
     u8* ents28;             // 0x0008 array of 28-byte entries
     u8 pad_0xc[0x10 - 0xc];
-    s32 n_slots;            // 0x0010 number of slots
+    s32 n_slots;            // 0x0010
     s32 n_ents28;           // 0x0014 number of ents28 entries
     u8 pad_0x18[0x1c - 0x18];
     u16* idx_list;          // 0x001c draw index list (bit 15 set on case-2 entries)

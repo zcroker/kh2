@@ -21,7 +21,7 @@ struct PppMbFilterDef {
     s32 field_4;       // 0x04 0xffff = disabled
     u8 pad_0x8[2];
     u16 count;         // 0x0a number of particles to allocate
-    u16 max;           // 0x0c cap on live particles (no emit at or above it)
+    u16 max;           // 0x0c most new particles emitted in one update
     u16 period;        // 0x0e emit interval in ticks
     u8 pad_0x10[0xd8];
     f32 range;         // 0xe8 emits only while the camera is closer than this

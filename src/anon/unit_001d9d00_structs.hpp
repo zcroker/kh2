@@ -47,7 +47,7 @@ struct IndexPool1d9 {
     u8 pad_0x0[0x8];
     s32 count;                   // 0x08 probably the number of indices in use
     u8 pad_0xc[0x10 - 0xc];
-    s32* indices;                // 0x10 index array
+    s32* indices;                // 0x10
     u8 pad_0x14[0x18 - 0x14];
     s32 capacity;                // 0x18 size of the index array
 };
@@ -77,7 +77,7 @@ struct YsJigsawEntry1d9 {
 };
 struct YsJigsawTable1d9 {
     u32 field_0;                 // 0x0
-    s32 count;                   // 0x4 number of entries
+    s32 count;                   // 0x4
     YsJigsawEntry1d9 entries[1]; // 0x8 jigsaw entries (count of them)
 };
 U1D9D00_CHECK(YsJigsawEntry1d9, message_id, 0x2);

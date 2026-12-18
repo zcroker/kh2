@@ -198,7 +198,7 @@ struct YsObj {
         u8 sub_110[4];              // 0x110 sub-object start (0x30 bytes in two views)
     };
     f32 move_speed_2;               // 0x114 second movement speed parameter (run, probably)
-    f32 jump_height;                  // 0x118 jump height parameter
+    f32 jump_height;                  // 0x118
     f32 turn_speed;                 // 0x11c 4th param after move_speed_1/2, jump_height (skate s_turn_small/s_turn_big)
     f32 field_120;                  // 0x120
     u8 pad_0x124[8];
@@ -337,7 +337,7 @@ struct YsObj {
         u32 field_610_u;
     };
     u8 pad_0x614[0x1c];
-    f32 up[4];                      // 0x630 up vector
+    f32 up[4];                      // 0x630
     u8 pad_0x640[8];
     u32 field_648;                  // 0x648
     u8 pad_0x64c[0x18];

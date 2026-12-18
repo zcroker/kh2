@@ -17,7 +17,7 @@
 
 // Ti::MG_ALEscape (partial view with the fields used here).
 struct MgALEscape {
-    void* vtbl;             // 0x00 vtable pointer
+    void* vtbl;             // 0x00
     u8 pad_0x04[0x54];
     u8 field_58;            // 0x58, set to 1 at the end of the constructor
     u8 pad_0x59[0x7];
@@ -40,7 +40,7 @@ MJ_CHECK(MgALEscape, path_pos, 0x78);
 
 // Ti::ACTION_PO_JUMP and its PLAYER/TIGGER/ROO variants (partial view with the fields used here).
 struct ActPoJump {
-    void* vtbl;             // 0x00 vtable pointer
+    void* vtbl;             // 0x00
     u32 field_4;            // 0x04
     u32 field_8;            // 0x08
     f32 field_c;            // 0x0c
@@ -86,7 +86,7 @@ MJ_CHECK(MgJumpGimObj, freeze_time, 0xbf4);
 
 // YS::OBJ prefix as reached through plain object pointers in unit_002de3c8.cpp (partial view).
 struct MgYsObj {
-    void** vtbl;            // 0x000 vtable pointer
+    void** vtbl;            // 0x000
     u8 pad_0x4[0xc];
     f32 movement[4];        // 0x010 vector; [3] is its length (speed)
     u8 pad_0x20[0x120];

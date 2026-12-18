@@ -53,7 +53,7 @@ struct KnDataNode {
 
 // kn::Model (ctor 0x11ee18, initModelObj, getNextModelObj).
 struct KnModel {
-    u32 vt;       // 0x0 vtable word
+    u32 vt;       // 0x0
     u8* header;   // 0x4 model data (u16 part count at +0x10)
     u32 obj_list; // 0x8 first KnModelObj
     u32 flags;    // 0xc model flags (bit 0, bit 1 set and cleared by the model code)
@@ -67,7 +67,7 @@ struct KnIKAdjust {
         u32 flags_lo; // 0x10 low word (cleared by kn__Motion__clearIKAdjustResult)
     };
     u8 pad_18[6];
-    u16 bone;    // 0x1e bone index
+    u16 bone;    // 0x1e
 };
 
 typedef char check_KnModelObj_flags[(offsetof(KnModelObj, flags) == 0xc) ? 1 : -1];
@@ -90,7 +90,7 @@ struct KnHrcBone {
     u32 field_0;   // 0x0
     s16 parent;    // 0x4 parent index (< 0: none)
     s16 field_6;   // 0x6
-    u64 flags;     // 0x8 bone flags (bit 53 = terminator)
+    u64 flags;     // 0x8 probably bone flags (not read in this unit)
     u8 pad_10[0x30];
 };
 

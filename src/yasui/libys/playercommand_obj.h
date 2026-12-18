@@ -67,7 +67,7 @@ YPC_CHECK(WmCmdSlot, field_2c, 0x2c);
 
 // YS::PLAYER_COMMAND, 0xab4 bytes.
 struct YsPlayerCommand {
-    void** vtbl;                // 0x0 vtable pointer
+    void** vtbl;                // 0x0
     u16 field_4;                // 0x4 YS::COMMAND
     u16 field_6;                // 0x6
     union {

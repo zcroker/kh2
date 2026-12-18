@@ -50,7 +50,7 @@ TI_MGH_CHECK(TiMgHachimitsuConfig, field_20, 0x20);
 
 // Ti::MGHachimitsu
 struct TiMgHachimitsu {
-    void* vtbl;          // 0x000 vtable pointer
+    void* vtbl;          // 0x000
     u8 pad_0x004[0x64];
     u32 field_68;        // 0x068, low 12 bits: course number
     s32 field_6c[3];     // 0x06c

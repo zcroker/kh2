@@ -48,8 +48,8 @@ struct YsSheetOwner;  // owner object view, unit_0019fb70_structs.hpp
 struct YsPartyParamRaw;  // the partram row as read byte by byte by YS__SHEET__load (unit_0019fb70.cpp)
 // HP gauge triple at 0x0; YS__SHEET__calc_damage indexes it as an array (stride 0xc).
 struct YsSheetGauge {
-    s32 cur;  // current value
-    s32 max;  // maximum value
+    s32 cur;
+    s32 max;
     s32 field_8;
 };
 
@@ -74,7 +74,7 @@ struct YsSheet {
     YsSheetSub12c* field_12c;   // 0x12c read by SHEET::mpdrive
     u8 pad_0x130[0x180 - 0x130];
     s32 mp;                     // 0x180 (BTLOBJ::add_mp checks mp + n < 0)
-    s32 max_mp;                 // 0x184 maximum MP
+    s32 max_mp;                 // 0x184
     u16 attack;                 // 0x188 YS__SHEET__add_attack
     u16 wisdom;                 // 0x18a YS__SHEET__add_wisdom
     u16 defence;                // 0x18c YS__SHEET__add_defence
@@ -93,8 +93,8 @@ struct YsSheet {
     u8 drive_count;             // 0x1b1 drive bars filled, compared with drive_count_max
     u8 drive_count_max;         // 0x1b2 drive is full when drive_count >= drive_count_max
     u8 drive_bars;               // 0x1b3 start_drive arg 2 + 3; gauge bar count (gauge_player_calc_drive_bar_fill: drive_time_max / n per bar)
-    f32 drive_time;             // 0x1b4 drive form time left, in frames
-    f32 drive_time_max;         // 0x1b8 drive form time at start, in frames
+    f32 drive_time;             // 0x1b4 drive form time left, probably in frames (loaded from the drive table)
+    f32 drive_time_max;         // 0x1b8 drive form time at start, probably in frames
     f32 mpdrive_time;           // 0x1bc MP charge time, in frames (seconds * 60)
     f32 mpdrive_time_max;       // 0x1c0 is_mpdrive: > 0
     f32 prize_radius_add;        // 0x1c4 added to the prize pick-up radius

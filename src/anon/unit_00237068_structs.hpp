@@ -26,11 +26,11 @@ struct YiSprGroupEnt {
 // Group index entry: first entry index and entry count.
 struct YiSprGroupIdx {
     u16 base;  // index of the group's first YiSprGroupEnt
-    u16 count;  // number of entries in the group
+    u16 count;
 };
 
 struct YiSprite {
-    u32 vt;                   // +0x00 vtable word
+    u32 vt;                   // +0x00
     void* field_4;            // +0x04
     YiSprGroupEnt* ents;      // +0x08 group rectangle entries
     YiSprGroupIdx* groups;    // +0x0c group index table (group_count entries)
@@ -45,7 +45,7 @@ struct YiSprite {
     f32 scale_xz;             // +0x30  scale.x * scale.z
     s32 field_34;             // +0x34
     s32 field_38;             // +0x38
-    s32 group_count;          // +0x3c number of groups
+    s32 group_count;          // +0x3c
     s32 field_40;             // +0x40
     f32 speed;                // +0x44 playback speed, multiplies dk_vsync_frame_time
     f32 time;                 // +0x48 elapsed time, advanced by frame time * speed
@@ -56,7 +56,7 @@ struct YiSprite {
     f32 fade_wait;            // +0x5c delay left before the fade starts, in frames
     s32 fade_dur_init;        // +0x60 duration to load when the fade starts, -1 = keep
     s32 fade_wait_init;       // +0x64 delay to load when the fade starts, -1 = keep
-    s32 cur_group;            // +0x68 current group index
+    s32 cur_group;            // +0x68
     f32 fade_out;             // +0x6c fade value 0.0..1.0 (1 = fully shown)
     f32 rot_x;                // +0x70 rotation angle about x, radians
     f32 rot_y;                // +0x74 rotation angle about y, radians

@@ -49,7 +49,7 @@ struct CmdMenuEntry {
     u8 pad_0[2];
     u16 id;                    // passed to YS::COMMAND_ELEM::Get
     u8 pad_4;
-    u8 kind;  // entry kind byte
+    u8 kind;
     u8 pad_6[6];
 };
 struct CmdMenu {

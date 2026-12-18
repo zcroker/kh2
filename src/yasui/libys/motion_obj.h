@@ -56,7 +56,7 @@ struct YsMotion {
     u32 anmatr_28;              // 0x028 cleared by reset_anmatr_flag
     f32 length;                 // 0x02c returned by get_length for the current motion
     f32 time;                   // 0x030 current playback time in frames (advanced by dt * speed)
-    f32 hold;                   // 0x034 loop end time; when time >= hold it wraps back to the loop start (0 = no loop)
+    f32 hold;                   // 0x034 loop end time: once time >= hold, time wraps back to loop_start and hold is cleared (0 = none)
     u8 pad_0x38[4];
     u8 queue_3c[0x58];          // 0x03c request queue (4 YsMotionReq + head/tail)
     YsMotionList sync;          // 0x094 list of synced motions (sync / unsync)

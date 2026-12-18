@@ -45,7 +45,7 @@ DK_INFO_CHECK(DkSpriteExLayout, has_summon_pic, 0x1c0);
 // dk::INFO_BASE head, shared by all info panels (old DkInfoBaseLayout, DkPanelBase0).
 struct DkInfoBase {
     union {                 // 0x0
-        void* vtbl;  // vtable pointer
+        void* vtbl;
         u32 vt;             // stored as a plain word by the constructors/destructors (old DkPanelBase0::vt)
     };
     u8 pad_4[0x8];
