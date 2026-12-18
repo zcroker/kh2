@@ -27,7 +27,7 @@
 
 // ---- 001d2810 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001d2810 {
-extern u8 D_00352668 asm("D_00352668");
+extern u8 ys_prize_tr_instance asm("ys_prize_tr_instance");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_tr_vtable asm("ys_prize_tr_vtable");
 u32 YS__PRIZE_TR__PRIZE_TR_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__PRIZE_TR__PRIZE_TR_basejjjj");
@@ -39,14 +39,14 @@ u32 YS__PRIZE_TR__PRIZE_TR_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&ys_prize_tr_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)&D_00352668 = r16;
+    *(u32*)&ys_prize_tr_instance = r16;
     return r2;
 }
 }  // namespace n001d2810
 
 // ---- 001d2850 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001d2850 {
-extern u8 D_00352668 asm("D_00352668");
+extern u8 ys_prize_tr_instance asm("ys_prize_tr_instance");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_tr_vtable asm("ys_prize_tr_vtable");
 u32 YS__PRIZE_TR__PRIZE_TR(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_TR__PRIZE_TRjjjj");
@@ -58,14 +58,14 @@ u32 YS__PRIZE_TR__PRIZE_TR(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&ys_prize_tr_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)&D_00352668 = r16;
+    *(u32*)&ys_prize_tr_instance = r16;
     return r2;
 }
 }  // namespace n001d2850
 
 // ---- 001d2890 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001d2890 {
-extern u8 D_00352668 asm("D_00352668");
+extern u8 ys_prize_tr_instance asm("ys_prize_tr_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_tr_vtable asm("ys_prize_tr_vtable");
 u32 YS__PRIZE_TR__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__PRIZE_TR__dtor_basejjjj");
@@ -73,7 +73,7 @@ u32 YS__PRIZE_TR__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_tr_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    *(u32*)&D_00352668 = 0u;
+    *(u32*)&ys_prize_tr_instance = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -82,7 +82,7 @@ u32 YS__PRIZE_TR__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d28c0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001d28c0 {
-extern u8 D_00352668 asm("D_00352668");
+extern u8 ys_prize_tr_instance asm("ys_prize_tr_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_tr_vtable asm("ys_prize_tr_vtable");
 u32 YS__PRIZE_TR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__PRIZE_TR__dtorjjjj");
@@ -90,7 +90,7 @@ u32 YS__PRIZE_TR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_tr_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    *(u32*)&D_00352668 = 0u;
+    *(u32*)&ys_prize_tr_instance = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -101,12 +101,12 @@ u32 YS__PRIZE_TR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d28f0 {
 void func_00105110(void*) asm("func_00105110");
 extern void* ys_prize_tr_vtable asm("ys_prize_tr_vtable");
-extern void* D_00352668 asm("D_00352668");
+extern void* ys_prize_tr_instance asm("ys_prize_tr_instance");
 void func_001a4e30(void*) asm("func_001a4e30");
 void YS__PRIZE_TR__dtor_delete(void** p) asm("YS__PRIZE_TR__dtor_delete");
 void YS__PRIZE_TR__dtor_delete(void** p) {
     *p = &ys_prize_tr_vtable;
-    D_00352668 = 0;
+    ys_prize_tr_instance = 0;
     func_001a4e30(p);
     func_00105110(p);
 }
@@ -114,13 +114,13 @@ void YS__PRIZE_TR__dtor_delete(void** p) {
 
 // ---- 001d2930 from src/anon/batch_w38.cpp
 namespace n001d2930 {
-extern void* D_00352668 asm("D_00352668");
+extern void* ys_prize_tr_instance asm("ys_prize_tr_instance");
 extern const f32 D_0036e3d0_x asm("D_0036e3d0");
 void prize_appear_scattered(void*, const void*, void*) asm("prize_appear_scattered");
 void YS__PRIZE_TR__Scatter(void* a, s32 n) asm("YS__PRIZE_TR__Scatter");
 void YS__PRIZE_TR__Scatter(void* a, s32 n) {
-    if (D_00352668) {
-        for (s32 i = 0; i < n; i++) prize_appear_scattered(D_00352668, &D_0036e3d0_x, a);
+    if (ys_prize_tr_instance) {
+        for (s32 i = 0; i < n; i++) prize_appear_scattered(ys_prize_tr_instance, &D_0036e3d0_x, a);
     }
 }
 }  // namespace n001d2930
@@ -174,15 +174,15 @@ extern "C++" const s32 R_0036e3dc asm("D_0036e3dc") = 42;
 
 // ---- 001d29c8 from src/anon/batch_w60.cpp
 namespace n001d29c8 {
-extern u8* D_00352668 asm("D_00352668");
+extern u8* ys_prize_tr_instance asm("ys_prize_tr_instance");
 u8* func_001c16f0(void*, void*) asm("func_001c16f0");
 void YS__PRIZEEFFECT__get(void*, void*, s32) asm("YS__PRIZEEFFECT__get");
 void PrizeTrGetAll(void* o) asm("_ZN2YS8PRIZE_TR6GetAllEPNS_6BTLOBJE");
 struct PrizeNodeV { u8 pad_0[0x48]; s32 f_48; };
 void PrizeTrGetAll(void* o) {
-    if (!D_00352668) return;
+    if (!ys_prize_tr_instance) return;
     u8* n = 0;
-    while ((n = func_001c16f0(*(void**)(D_00352668 + 2548), n))) {
+    while ((n = func_001c16f0(*(void**)(ys_prize_tr_instance + 2548), n))) {
         if (((PrizeNodeV*)n)->f_48 == 0) YS__PRIZEEFFECT__get(n, o, 0);
     }
 }

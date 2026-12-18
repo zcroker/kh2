@@ -493,7 +493,7 @@ struct Heap;
 struct HeapVT { void* (*alloc)(Heap*, u32, s32); };
 struct Heap { HeapVT* vt; };
 struct Sys { u8 pad[0x14]; Heap* heap; };
-extern void* D_0034a428 asm("D_0034a428");
+extern void* dk_information_timer asm("dk_information_timer");
 extern void* dk_information_window asm("dk_information_window");
 extern void* D_0034a430 asm("D_0034a430");
 extern void* D_0034a434 asm("D_0034a434");
@@ -512,7 +512,7 @@ static inline void* halloc(u32 n) { Sys* s = dk_obj2d_heap; return s->heap->vt->
 /*TARGET 0014f300*/
 void dk__INFORMATION__init(void* a0) asm("_Z21dk__INFORMATION__initPv");
 void dk__INFORMATION__init(void* a0) {
-    void*& g0 = D_0034a428; void*& g2 = D_0034a430;
+    void*& g0 = dk_information_timer; void*& g2 = D_0034a430;
     dk__INFORMATION__clearSlots(a0);
     void* p = halloc(0x19b0);
     dk__TIMER__ctor(p);
@@ -542,7 +542,7 @@ typedef void (*VFn)(void*);
 extern void* D_0034a434 asm("D_0034a434");
 extern void* D_0034a430 asm("D_0034a430");
 extern void* dk_information_window asm("dk_information_window");
-extern void* D_0034a428 asm("D_0034a428");
+extern void* dk_information_timer asm("dk_information_timer");
 #define RELEASE_GLOBAL(g) if (g) { (*(VFn*)(*(u8**)g + 16))(g); g = 0; }
 /*TARGET 0014f428*/
 // 0014f428: release four global objects
@@ -553,7 +553,7 @@ void dk__INFORMATION__exit(void*)
     RELEASE_GLOBAL(D_0034a434);
     RELEASE_GLOBAL(D_0034a430);
     RELEASE_GLOBAL(dk_information_window);
-    RELEASE_GLOBAL(D_0034a428);
+    RELEASE_GLOBAL(dk_information_timer);
 }
 }  // namespace n0014f428
 
@@ -663,7 +663,7 @@ u32 dk__INFORMATION__openGetMunny(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0014f688 (was src/anon/batch_w19.cpp)
 namespace n0014f688 {
 void func_00150dc0(u32, u32, u32, u32, u32, u32) asm("func_00150dc0");
-extern u32 D_0034a428 asm("D_0034a428");
+extern u32 dk_information_timer asm("dk_information_timer");
 /*TARGET 0014f688*/
 // 0x0013f160: definition moved into src/anon/unit_0013ef70.cpp
 
@@ -671,7 +671,7 @@ void dk__INFORMATION__openTimer(u32 a, u32 b, u32 c, u32 d, u32 e) asm("dk__INFO
 // 0x0013f160: definition moved into src/anon/unit_0013ef70.cpp
 
 void dk__INFORMATION__openTimer(u32 a, u32 b, u32 c, u32 d, u32 e) {
-    func_00150dc0(D_0034a428, a, b, c, d, e);
+    func_00150dc0(dk_information_timer, a, b, c, d, e);
 }
 }  // namespace n0014f688
 
@@ -679,14 +679,14 @@ void dk__INFORMATION__openTimer(u32 a, u32 b, u32 c, u32 d, u32 e) {
 namespace n0014f6c8 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__close(...) asm("dk__TIMER__close");
-extern u8 D_0034a428 asm("D_0034a428");
+extern u8 dk_information_timer asm("dk_information_timer");
 /*TARGET 0014f6c8*/
 void dk__INFORMATION__closeTimer() asm("_Z27dk__INFORMATION__closeTimerv");
 void dk__INFORMATION__closeTimer() {
-    if (dk_obj2d_is_registered(*(u32*)&D_0034a428) == 0u) {
+    if (dk_obj2d_is_registered(*(u32*)&dk_information_timer) == 0u) {
         return;
     }
-    dk__TIMER__close(*(u32*)&D_0034a428);
+    dk__TIMER__close(*(u32*)&dk_information_timer);
 }
 }  // namespace n0014f6c8
 
@@ -694,14 +694,14 @@ void dk__INFORMATION__closeTimer() {
 namespace n0014f708 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__alert(...) asm("dk__TIMER__alert");
-extern u8 D_0034a428 asm("D_0034a428");
+extern u8 dk_information_timer asm("dk_information_timer");
 /*TARGET 0014f708*/
 void dk__INFORMATION__alertTimer() asm("_Z27dk__INFORMATION__alertTimerv");
 void dk__INFORMATION__alertTimer() {
-    if (dk_obj2d_is_registered(*(u32*)&D_0034a428) == 0u) {
+    if (dk_obj2d_is_registered(*(u32*)&dk_information_timer) == 0u) {
         return;
     }
-    dk__TIMER__alert(*(u32*)&D_0034a428);
+    dk__TIMER__alert(*(u32*)&dk_information_timer);
 }
 }  // namespace n0014f708
 
@@ -709,14 +709,14 @@ void dk__INFORMATION__alertTimer() {
 namespace n0014f748 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__forceLeave(...) asm("dk__TIMER__forceLeave");
-extern u8 D_0034a428 asm("D_0034a428");
+extern u8 dk_information_timer asm("dk_information_timer");
 /*TARGET 0014f748*/
 void dk__INFORMATION__forceLeaveTimer() asm("_Z32dk__INFORMATION__forceLeaveTimerv");
 void dk__INFORMATION__forceLeaveTimer() {
-    if (dk_obj2d_is_registered(*(u32*)&D_0034a428) == 0u) {
+    if (dk_obj2d_is_registered(*(u32*)&dk_information_timer) == 0u) {
         return;
     }
-    dk__TIMER__forceLeave(*(u32*)&D_0034a428);
+    dk__TIMER__forceLeave(*(u32*)&dk_information_timer);
 }
 }  // namespace n0014f748
 
@@ -3073,30 +3073,30 @@ struct Obj152f40 : ObjB1577 {
     Grp1577<1, 4> g1;
     Grp1577<2, 4> g2;
 };
-extern Obj152f40* D_0034a6f0 asm("D_0034a6f0");
+extern Obj152f40* dk_levelup_info_instance asm("dk_levelup_info_instance");
 void dk__LEVELUP_INFO__init(void) asm("_Z22dk__LEVELUP_INFO__initv");
 void dk__LEVELUP_INFO__init(void) {
-    D_0034a6f0 = new (dk_obj2d_heap->heap->Alloc(14484, 0)) Obj152f40;
-    dk__LEVELUP_INFO__create(D_0034a6f0);
+    dk_levelup_info_instance = new (dk_obj2d_heap->heap->Alloc(14484, 0)) Obj152f40;
+    dk__LEVELUP_INFO__create(dk_levelup_info_instance);
 }
 }  // namespace n00152f40
 
 // 00153100 (was src/anon/batch_w21.cpp)
 namespace n00153100 {
-extern void** D_0034a6f0 asm("D_0034a6f0");
+extern void** dk_levelup_info_instance asm("dk_levelup_info_instance");
 /*TARGET 00153100*/
 // 0x0014ad20: definition moved into src/harata/libdk/fade.cpp
 
-// Release the object held in D_0034a6f0 (virtual slot 4) and clear the pointer.
+// Release the object held in dk_levelup_info_instance (virtual slot 4) and clear the pointer.
 void dk__LEVELUP_INFO__exit(void) asm("dk__LEVELUP_INFO__exit");
 // 0x0014ad20: definition moved into src/harata/libdk/fade.cpp
 
-// Release the object held in D_0034a6f0 (virtual slot 4) and clear the pointer.
+// Release the object held in dk_levelup_info_instance (virtual slot 4) and clear the pointer.
 void dk__LEVELUP_INFO__exit(void) {
-    void** o = D_0034a6f0;
+    void** o = dk_levelup_info_instance;
     if (o) {
         (*(void (**)(void*))((u8*)*o + 16))(o);
-        D_0034a6f0 = 0;
+        dk_levelup_info_instance = 0;
     }
 }
 }  // namespace n00153100

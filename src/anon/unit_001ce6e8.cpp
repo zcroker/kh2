@@ -279,11 +279,11 @@ struct W2365_Obj {
     static void* operator new(unsigned int n) { return W2365_AreaAlloc(n); }
     W2365_Obj() { YS__LIGHTCYCLE__LIGHTCYCLE(this); }
 };
-extern W2365_Obj* D_003521d0 asm("D_003521d0");
+extern W2365_Obj* ys_lightcycle_instance asm("ys_lightcycle_instance");
 void YS__LIGHTCYCLE__Init(void) asm("YS__LIGHTCYCLE__Init");
 void YS__LIGHTCYCLE__Init(void)
 {
-    D_003521d0 = new W2365_Obj;
+    ys_lightcycle_instance = new W2365_Obj;
     W2365_CreateTask(1, 14001, YS__LIGHTCYCLE__Exec)->next = func_001cec28;
 }
 }  // namespace n001cebb0
@@ -292,7 +292,7 @@ void YS__LIGHTCYCLE__Init(void)
 namespace n001cec08 {
 u32 YS__LIGHTCYCLE__exec(u32, u32, u32, u32) asm("_Z20YS__LIGHTCYCLE__execjjjj");
 u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__LIGHTCYCLE__Execjjjj");
-extern u32 D_003521d0_g asm("D_003521d0");
+extern u32 D_003521d0_g asm("ys_lightcycle_instance");
 u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r4 = D_003521d0_g;
@@ -303,17 +303,17 @@ u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001cec28 gap (never-written function)
 namespace g001cec28 {
-extern u8* D_003521d0 asm("D_003521d0");
+extern u8* ys_lightcycle_instance asm("ys_lightcycle_instance");
 void YS__LIGHTCYCLE__dtor(u8*) asm("YS__LIGHTCYCLE__dtor");
 void func_00105110(u8*) asm("func_00105110");
 void func_001cec28() asm("func_001cec28");
 void func_001cec28() {
-    u8* p = D_003521d0;
+    u8* p = ys_lightcycle_instance;
     if (p) {
         YS__LIGHTCYCLE__dtor(p);
         func_00105110(p);
     }
-    D_003521d0 = 0;
+    ys_lightcycle_instance = 0;
 }
 }  // namespace g001cec28
 
@@ -321,7 +321,7 @@ void func_001cec28() {
 namespace n001cec70 {
 void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) asm("_Z23YS__LIGHTCYCLE__requestjjj");
 void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) {
-    u32 p = D_003521d0;
+    u32 p = ys_lightcycle_instance;
     if (p == 0) {
         return;
     }
@@ -330,32 +330,32 @@ void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) {
     ((LightCycle*)p)->sides = sides;
 
     if (a2 != 0) {
-        u32 lightCycle = D_003521d0;
+        u32 lightCycle = ys_lightcycle_instance;
         u32 t = ((LightCycle*)lightCycle)->req;
         t = t | 1u;
         ((LightCycle*)lightCycle)->req = t;
 
-        u32 p2 = D_003521d0;
+        u32 p2 = ys_lightcycle_instance;
         ((LightCycle*)p2)->field_34 = a0;
         return;
     }
 
-    u32 lightCycle = D_003521d0;
+    u32 lightCycle = ys_lightcycle_instance;
     u32 t = ((LightCycle*)lightCycle)->req;
     t = t | 2u;
     ((LightCycle*)lightCycle)->req = t;
 
-    u32 p2 = D_003521d0;
+    u32 p2 = ys_lightcycle_instance;
     ((LightCycle*)p2)->field_38 = a0;
 }
 }  // namespace n001cec70
 
 // ---- 001cecc8 from src/anon/tiny_auto80_queue.cpp
 namespace n001cecc8 {
-extern u8 D_003521d0 asm("D_003521d0");
+extern u8 ys_lightcycle_instance asm("ys_lightcycle_instance");
 u32 YS__LIGHTCYCLE__get_request_arg() asm("_Z31YS__LIGHTCYCLE__get_request_argv");
 u32 YS__LIGHTCYCLE__get_request_arg() {
-    LightCycle* v0 = *(LightCycle**)&D_003521d0;
+    LightCycle* v0 = *(LightCycle**)&ys_lightcycle_instance;
     s32 state;
     s32 t7;
 

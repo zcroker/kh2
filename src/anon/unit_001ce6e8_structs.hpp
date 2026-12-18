@@ -43,7 +43,7 @@ typedef char check_YsObj_b74[(offsetof(YsObj1ce6e8, singleton_se) == 0xb74) ? 1 
 typedef char check_YsObjParam_24[(offsetof(YsObjParam, field_24) == 0x24) ? 1 : -1];
 typedef char check_YsObjParam_2c[(offsetof(YsObjParam, field_2c) == 0x2c) ? 1 : -1];
 
-// YS LIGHTCYCLE state (D_003521d0), 60 bytes (YS__LIGHTCYCLE__Init allocates 60).
+// YS LIGHTCYCLE state (ys_lightcycle_instance), 60 bytes (YS__LIGHTCYCLE__Init allocates 60).
 struct LightCycle {
     s32 state;                 // 0x00 0..3
     u32 sides;                 // 0x04 bit 0 / bit 1: per-side enable, passed to Tz__Mg2DTron__CreateSeq

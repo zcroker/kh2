@@ -880,7 +880,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // 0x002491d0: definition moved into src/anon/unit_00247ff0.cpp
 
 extern s8 D_0035edfc asm("D_0035edfc");
-extern u8* D_0035ede8 asm("D_0035ede8");
+extern u8* ttpt_new_marks asm("ttpt_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 ttpt_top_sel asm("ttpt_top_sel");
 extern u32 ttpt_layout asm("ttpt_layout");
@@ -899,18 +899,18 @@ void Tz__TTPT__CreateNewMark(void) asm("Tz__TTPT__CreateNewMark");
 void Tz__TTPT__CreateNewMark(void)
 {
     if (!D_0035edfc) return;
-    if (dk_obj2d_is_registered(D_0035ede8)) return;
+    if (dk_obj2d_is_registered(ttpt_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(ttpt_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(ttpt_top_sel, i);
         u8* a = o + 24;
         if ((u8)((D_0035edfc >> i) & 1)) {
-            func_0028d8c0__59439(D_0035ede8 + i * 408, id, 0, 0, ttpt_layout, 38, -1, 0);
-            func_0028dcc0__59439(D_0035ede8 + i * 408, o);
-            func_00139648(D_0035ede8 + i * 408);
+            func_0028d8c0__59439(ttpt_new_marks + i * 408, id, 0, 0, ttpt_layout, 38, -1, 0);
+            func_0028dcc0__59439(ttpt_new_marks + i * 408, o);
+            func_00139648(ttpt_new_marks + i * 408);
             u32 x = func_0023aa18(a);
-            func_00138c68(D_0035ede8 + i * 408, x, func_0023aa38(a));
+            func_00138c68(ttpt_new_marks + i * 408, x, func_0023aa38(a));
         }
     }
     ttpt_mark_current_seen();
@@ -927,14 +927,14 @@ struct Obj408 {
     void** vtbl;
     u8 pad[404];
 };
-extern Obj408* D_0035ede8 asm("D_0035ede8");
+extern Obj408* ttpt_new_marks asm("ttpt_new_marks");
 /*TARGET 0024e530*/
 void ttpt_leave_new_marks(void) asm("ttpt_leave_new_marks");
 void ttpt_leave_new_marks(void) {
     s32 i;
     for (i = 0; i < ttpt_get_item_count(); i++) {
-        if (dk_obj2d_is_registered(&D_0035ede8[i])) {
-            Obj408* o = (Obj408*)((u8*)(i * 408) + (u32)D_0035ede8);
+        if (dk_obj2d_is_registered(&ttpt_new_marks[i])) {
+            Obj408* o = (Obj408*)((u8*)(i * 408) + (u32)ttpt_new_marks);
             ((void (*)(Obj408*))o->vtbl[5])(o);
         }
     }
@@ -960,7 +960,7 @@ void ttpt_mark_current_seen(void) asm("ttpt_mark_current_seen");
 // ---- 0024e5b0
 extern u32 ttpt_top_sel asm("ttpt_top_sel");
 extern s8 D_0035edfc asm("D_0035edfc");
-extern u8* D_0035ede8 asm("D_0035ede8");
+extern u8* ttpt_new_marks asm("ttpt_new_marks");
 extern s32 D_0035edf4 asm("D_0035edf4");
 s32 func_002891e8(u32) asm("func_002891e8");
 s32 func_00139d78_e5b0(u8*) asm("dk_obj2d_is_registered");
@@ -971,8 +971,8 @@ void ttpt_mark_current_seen() asm("ttpt_mark_current_seen");
 void ttpt_mark_current_seen() {
     s32 i = func_002891e8(ttpt_top_sel);
     if (!((D_0035edfc >> i) & 1)) return;
-    if (func_00139d78_e5b0(D_0035ede8 + i * 408)) {
-        u8* a = D_0035ede8 + i * 408;
+    if (func_00139d78_e5b0(ttpt_new_marks + i * 408)) {
+        u8* a = ttpt_new_marks + i * 408;
         if (((DkSprite*)a)->anim != 37) func_00138c10_e5b0(a, 37);
     }
     Tz__SubMenu__SetNew(0, D_0035edf4 ? i + 3 : i);

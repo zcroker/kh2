@@ -917,8 +917,8 @@ extern W3862Select* cm_sl_list_sel asm("cm_sl_list_sel");
 extern W3862Select* cm_sl_confirm_sel asm("cm_sl_confirm_sel");
 extern W3862Layout* cm_sl_layout asm("cm_sl_layout");
 extern W3862LightCur* cm_sl_light_cur asm("cm_sl_light_cur");
-extern s32 D_0035f640 asm("D_0035f640");
-extern s32 D_0035f644 asm("D_0035f644");
+extern s32 cm_sl_lay_unit_seq asm("cm_sl_lay_unit_seq");
+extern s32 cm_sl_lay_unit_image asm("cm_sl_lay_unit_image");
 extern u16 D_00373130[] asm("D_00373130");
 u32 mb_GetMode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 mb_GetNextMode(void) asm("_ZN2Tz8MenuBase11GetNextModeEv");
@@ -1012,7 +1012,7 @@ void Tz__CmLoad__Draw(void) {
                 if (Tz__MenuCursor__isExist(0)) {
                     Tz__MenuCursor__SetType(0, 1);
                 } else {
-                    Tz__MenuCursor__Create(0, D_0035f644, D_0035f640, cm_sl_layout, 12, 10);
+                    Tz__MenuCursor__Create(0, cm_sl_lay_unit_image, cm_sl_lay_unit_seq, cm_sl_layout, 12, 10);
                     Tz__MenuCursor__SetParent(0, sel_GetCurrentItemPtr(cm_sl_list_sel));
                 }
             }

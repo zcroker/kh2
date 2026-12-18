@@ -185,7 +185,7 @@ u64 gs_alpha_for_blend_mode(u32 blendMode, u32 flag, u8 alpha) {
 
 // 00109fe8 (from src/anon/batch_w295.cpp)
 namespace n00109fe8 {
-extern u8 D_00340ed0[3] asm("D_00340ed0");
+extern u8 kn_vu1draw_fog_color[3] asm("kn_vu1draw_fog_color");
 extern u32 kn_vu1draw_pass_id asm("kn_vu1draw_pass_id");
 extern u64 kn_vu1draw_context[] asm("kn_vu1draw_context");
 struct N7;
@@ -200,7 +200,7 @@ void vu1draw_draw_model_list(N7* n) asm("vu1draw_draw_model_list");
 void vu1draw_draw_model_list(N7* n) {
   while (n) {
     if (n->w0 != 0) {
-      if (!(n->w24 & 2)) { n->b32 = D_00340ed0[0]; n->b33 = D_00340ed0[1]; n->b34 = D_00340ed0[2]; }
+      if (!(n->w24 & 2)) { n->b32 = kn_vu1draw_fog_color[0]; n->b33 = kn_vu1draw_fog_color[1]; n->b34 = kn_vu1draw_fog_color[2]; }
       if ((s8)n->b31 < 0) {
         s32 a = gs_alpha_for_blend_mode(kn_vu1draw_pass_id, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->field_4, n->b31);
         s32 b = gs_test_for_blend_mode(kn_vu1draw_pass_id, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->field_4, n->b31);
@@ -405,7 +405,7 @@ void vu1draw_flush_shadow_queue(void) asm("vu1draw_flush_shadow_queue");
 void kn__VU1DrawContext__setSystemDefaultEnv(void*) asm("kn__VU1DrawContext__setSystemDefaultEnv");
 void draw_buffers_reset(void) asm("draw_buffers_reset");
 extern void* D_0033cc78[5] asm("D_0033cc78");
-extern u8 D_00340ed0[3] asm("D_00340ed0");
+extern u8 kn_vu1draw_fog_color[3] asm("kn_vu1draw_fog_color");
 extern s32 kn_vu1draw_pass_id asm("kn_vu1draw_pass_id");
 extern u8 kn_vu1draw_context[] asm("kn_vu1draw_context");
 // Runs the scene passes over the four draw lists (pass id in kn_vu1draw_pass_id).
@@ -415,7 +415,7 @@ void ctarget0_0010a618(void) {
     to_109450_zero();  // to_109450_zero
     kn__Vif1__setDoubleBuffer(64);
     kn__VU1DrawContext__setVU1DrawDefaultEnv(kn_vu1draw_context);
-    kn__VU1DrawContext__setFogcol(kn_vu1draw_context, (u64)D_00340ed0[0] | ((u64)D_00340ed0[1] << 8) | ((u64)D_00340ed0[2] << 16));
+    kn__VU1DrawContext__setFogcol(kn_vu1draw_context, (u64)kn_vu1draw_fog_color[0] | ((u64)kn_vu1draw_fog_color[1] << 8) | ((u64)kn_vu1draw_fog_color[2] << 16));
     kn__VU1DrawContext__flush(kn_vu1draw_context);
     if (D_0033cc78[0]) {
         kn_vu1draw_pass_id = 1;
@@ -456,11 +456,11 @@ namespace n0010a7d8 {
 // Batch w2: small leaf / wrapper functions.
 
 struct Rgb8 { u8 r, g, b; };
-extern Rgb8 D_00340ed0 asm("D_00340ed0");
+extern Rgb8 kn_vu1draw_fog_color asm("kn_vu1draw_fog_color");
 // Set the current RGB colour.
 void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b) asm("kn__VU1Draw__setFogColor");
 void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b) {  // store_triple_bytes
-    u8* c = (u8*)&D_00340ed0;
+    u8* c = (u8*)&kn_vu1draw_fog_color;
     c[0] = r;
     c[1] = g;
     c[2] = b;
@@ -469,10 +469,10 @@ void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b) {  // store_triple_bytes
 
 // 0010a800 (from src/anon/auto200_999.cpp)
 namespace n0010a800 {
-extern u8 D_00340ed0 asm("D_00340ed0");
+extern u8 kn_vu1draw_fog_color asm("kn_vu1draw_fog_color");
 void kn__VU1Draw__getFogColor(u8 *outR, u8 *outG, u8 *outB) asm("kn__VU1Draw__getFogColor");
 void kn__VU1Draw__getFogColor(u8 *outR, u8 *outG, u8 *outB) {  // copy_global_3bytes
-    u8 *p = &D_00340ed0;
+    u8 *p = &kn_vu1draw_fog_color;
     *outR = p[0];
     *outG = p[1];
     *outB = p[2];

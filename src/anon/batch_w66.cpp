@@ -246,7 +246,7 @@ void Tz__CmSLBase__DeleteSelectorItem(void);  // 0x002b6418: definition moved in
 // ---- 0026e140
 extern u8* D_0035f104;
 extern u32 tz_menu_priority;
-extern u32 D_0035f100;
+extern u32 selector_layout;
 void func_0028d980(u8*, u32, s32, s32, u32, u32, s32, s32, s32);
 u32 YS__MESSAGE__Get(s32);
 void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c);  // 0x0026e140: definition moved into src/anon/unit_0026c450.cpp

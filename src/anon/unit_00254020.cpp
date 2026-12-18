@@ -141,7 +141,7 @@ extern Lay47212* cm_top_list_buffer asm("cm_top_list_buffer");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern s32 D_0035f040 asm("D_0035f040");
 extern s32 D_0035f044 asm("D_0035f044");
-extern s32 D_0035f048 asm("D_0035f048");
+extern s32 cm_top_time_draw asm("cm_top_time_draw");
 extern Obj52* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern Obj444* cm_top_light_cur asm("cm_top_light_cur");
 extern u8 D_0035f054 asm("D_0035f054");
@@ -165,7 +165,7 @@ void func_00253ba8(void) {
     camp_menu_lay = 0;
     D_0035f040 = 0;
     D_0035f044 = 0;
-    D_0035f048 = 0;
+    cm_top_time_draw = 0;
     camp_menu_scroll_bar = 0;
     cm_top_light_cur = 0;
     D_0035f054 = 0;
@@ -245,7 +245,7 @@ extern u8* cm_top_list_buffer asm("cm_top_list_buffer");
 extern VO4020* camp_menu_lay asm("camp_menu_lay");
 extern VO4020* D_0035f040 asm("D_0035f040");
 extern void* D_0035f044 asm("D_0035f044");
-extern void* D_0035f048 asm("D_0035f048");
+extern void* cm_top_time_draw asm("cm_top_time_draw");
 extern void* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern VO4020* cm_top_light_cur asm("cm_top_light_cur");
 void partyinfo_bd_destroy(void*) asm("partyinfo_bd_destroy");
@@ -430,11 +430,11 @@ void ExitPartyImpl_4020(void) {
         menu_allocator->vt->f4(menu_allocator, p);
         D_0035f044 = 0;
     }
-    p = D_0035f048;
+    p = cm_top_time_draw;
     if (p) {
         obj_release_via_vtable(p);
         menu_allocator->vt->f4(menu_allocator, p);
-        D_0035f048 = 0;
+        cm_top_time_draw = 0;
     }
     p = camp_menu_scroll_bar;
     if (p) {
@@ -635,7 +635,7 @@ extern u8 D_0035f057 asm("D_0035f057");
 extern u8* g_menuObj254 asm("camp_menu_lay");
 extern u8* D_0035f040 asm("D_0035f040");
 extern void* g_sel0_254 asm("D_0035f044");
-extern void* g_sel1_254 asm("D_0035f048");
+extern void* g_sel1_254 asm("cm_top_time_draw");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern s32 tz_menu_priority asm("tz_menu_priority");
@@ -905,7 +905,7 @@ extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 extern u32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 extern u32 cm_top_light_cur asm("cm_top_light_cur");
 extern u32 D_0035f044 asm("D_0035f044");
-extern u32 D_0035f048 asm("D_0035f048");
+extern u32 cm_top_time_draw asm("cm_top_time_draw");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
@@ -948,7 +948,7 @@ void Tz__CmTop__LeaveAll(void)
     func_00256c40();
     func_00256ea8();
     munnydraw_leave_parts(D_0035f044);
-    timedraw_leave_parts(D_0035f048);
+    timedraw_leave_parts(cm_top_time_draw);
     global_zero_4dwords();  // global_zero_4dwords
     func_0028ce38();
     cmtop_leave_menuobj_munny_time();
@@ -981,7 +981,7 @@ void func_002550e8(void) {
     }
 
     munnydraw_restore_seq(D_0035f044);
-    timedraw_restore_seq(D_0035f048);
+    timedraw_restore_seq(cm_top_time_draw);
 
     if (dk_obj2d_is_registered(D_0035f02c) != 0) {
         u32 p = D_0035f02c;
@@ -1117,7 +1117,7 @@ s32 func_0023f0c0(void*) asm("func_0023f0c0");
 s32 func_00287db0(void) asm("func_00287db0");
 struct W1580Word4 { u8 b[4]; };
 extern void* camp_menu_lay asm("camp_menu_lay");
-extern void* D_0035f048 asm("D_0035f048");
+extern void* cm_top_time_draw asm("cm_top_time_draw");
 extern W1580Word4 D_0035f060 asm("D_0035f060");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void dk__Field2DD__restartCommand(void) asm("dk__Field2DD__restartCommand");
@@ -1192,7 +1192,7 @@ s32 Tz__CmTop__Control(void) {
         MENU__pauseExit();
         return 1;
     }
-    if (timedraw_is_exist(D_0035f048)) func_00290420(D_0035f048);
+    if (timedraw_is_exist(cm_top_time_draw)) func_00290420(cm_top_time_draw);
     if (dk_obj2d_is_registered(camp_menu_lay) && func_0023f0c0(camp_menu_lay) != 1) {
         if (Tz__MenuBase__isPressAnyKey()) func_0023f070(camp_menu_lay, 1, -1);
         else return 0;
@@ -1464,7 +1464,7 @@ extern u32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 extern VObj* D_0035f030 asm("D_0035f030");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 D_0035f044 asm("D_0035f044");
-extern u32 D_0035f048 asm("D_0035f048");
+extern u32 cm_top_time_draw asm("cm_top_time_draw");
 extern LightCur* cm_top_light_cur asm("cm_top_light_cur");
 extern u8 D_0035f054 asm("D_0035f054");
 extern u8 D_0035f055 asm("D_0035f055");
@@ -1497,7 +1497,7 @@ void Tz__CmTop__Draw(void)
             func_0028f7a0();
             func_0028d5d0(cm_top_light_cur);
             obj_process_field0(D_0035f044, 1);
-            obj_process_arg(D_0035f048, 1);
+            obj_process_arg(cm_top_time_draw, 1);
             func_0025f6b8();
             func_002676e8();
             func_0026bbe0();
@@ -1720,8 +1720,8 @@ void cmtop_leave_menuobj_munny_time(void) {
         munnydraw_leave_parts(D_0035f044);
     }
 
-    if (timedraw_is_exist(D_0035f048) != 0) {
-        timedraw_leave_parts(D_0035f048);
+    if (timedraw_is_exist(cm_top_time_draw) != 0) {
+        timedraw_leave_parts(cm_top_time_draw);
     }
 
     Tz__SelHist__LeaveAll();

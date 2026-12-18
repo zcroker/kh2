@@ -90,19 +90,19 @@ struct WORKER : THREAD {
 
 extern "C" {
 SEMA D_00349e28;
-WORKER D_00349e48[2];
+WORKER worker_pool[2];
 
 static void func_0014d298(s32 i) {
-    WORKER* w = &D_00349e48[i];
+    WORKER* w = &worker_pool[i];
     for (;;) {
         if (w->cb) w->cb(w->arg);
-        D_00349e48[i].sema.wait();
+        worker_pool[i].sema.wait();
     }
 }
 
 void worker_clear_slot(s32 i) {
-    D_00349e48[i].cb = 0;
-    D_00349e48[i].arg = 0;
+    worker_pool[i].cb = 0;
+    worker_pool[i].arg = 0;
 }
 
 void worker_system_init(void) {
@@ -117,11 +117,11 @@ void worker_start(void* stack, s32 size, void (*func)(void*), void* arg) {
     s32 i;
     s32 off;
     for (i = 0, off = 0; i < 2; i++, off += 88) {
-        WORKER* e = &D_00349e48[i];
+        WORKER* e = &worker_pool[i];
         if (e->cb == 0) {
             e->cb = func;
             e->arg = arg;
-            e->sema.id = CreateSema((SemaParam*)((u8*)&D_00349e48[0].sema.p + off));
+            e->sema.id = CreateSema((SemaParam*)((u8*)&worker_pool[0].sema.p + off));
             e->tp.func = func_0014d298;
             e->tp.stack = stack;
             e->tp.stackSize = size;
@@ -135,13 +135,13 @@ void worker_start(void* stack, s32 size, void (*func)(void*), void* arg) {
 
 void worker_wait_all(void) {
     s32 i;
-    for (i = 0; i < 2; i++) D_00349e48[i].sema.wait();
+    for (i = 0; i < 2; i++) worker_pool[i].sema.wait();
 }
 
 void worker_signal_all(void) {
     s32 i;
     D_00349e28.wait();
-    for (i = 0; i < 2; i++) D_00349e48[i].sema.signal();
+    for (i = 0; i < 2; i++) worker_pool[i].sema.signal();
 }
 
 void worker_isignal_main(void) {

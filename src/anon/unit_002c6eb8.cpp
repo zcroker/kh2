@@ -157,7 +157,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
-extern W1722Menu* D_00361dd8 asm("D_00361dd8");
+extern W1722Menu* dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
@@ -267,7 +267,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     sep = &self->sep;
     W1722InitArray(self->numC, 1);
 
-    D_00361dd8 = self;
+    dk_wm_landing_info_instance = self;
     func_0023f800(&lf);
     func_0023fa08(&lf, self->cache);
     gra = func_0023f948(&lf, 0);
@@ -357,7 +357,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
-extern W1722Menu* D_00361dd8 asm("D_00361dd8");
+extern W1722Menu* dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
@@ -467,7 +467,7 @@ void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) {
     sep = &self->sep;
     W1722InitArray(self->numC, 1);
 
-    D_00361dd8 = self;
+    dk_wm_landing_info_instance = self;
     func_0023f800(&lf);
     func_0023fa08(&lf, self->cache);
     gra = func_0023f948(&lf, 0);

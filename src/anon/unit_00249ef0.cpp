@@ -651,7 +651,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // 0x001d7218: definition moved into src/anon/unit_001d68e0.cpp
 
 extern s8 D_0035ed9c asm("D_0035ed9c");
-extern u8* D_0035ed8c asm("D_0035ed8c");
+extern u8* trte_new_marks asm("trte_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 trte_top_sel asm("trte_top_sel");
 extern u32 trte_layout asm("trte_layout");
@@ -670,18 +670,18 @@ void Tz__TRTE__CreateNewMark(void) asm("Tz__TRTE__CreateNewMark");
 void Tz__TRTE__CreateNewMark(void)
 {
     if (!D_0035ed9c) return;
-    if (dk_obj2d_is_registered(D_0035ed8c)) return;
+    if (dk_obj2d_is_registered(trte_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(trte_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(trte_top_sel, i);
         u8* a = o + 24;
         if ((u8)((D_0035ed9c >> i) & 1)) {
-            func_0028d8c0__93727(D_0035ed8c + i * 408, id, 0, 0, trte_layout, 38, -1, 0);
-            func_0028dcc0__93727(D_0035ed8c + i * 408, o);
-            func_00139648(D_0035ed8c + i * 408);
+            func_0028d8c0__93727(trte_new_marks + i * 408, id, 0, 0, trte_layout, 38, -1, 0);
+            func_0028dcc0__93727(trte_new_marks + i * 408, o);
+            func_00139648(trte_new_marks + i * 408);
             u32 x = func_0023aa18(a);
-            func_00138c68(D_0035ed8c + i * 408, x, func_0023aa38(a));
+            func_00138c68(trte_new_marks + i * 408, x, func_0023aa38(a));
         }
     }
     trte_mark_current_seen();
@@ -694,13 +694,13 @@ typedef void (*VFn)(void*);
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x002431d0: definition moved into src/anon/unit_00242478.cpp
 
-extern u8* D_0035ed8c asm("D_0035ed8c");
+extern u8* trte_new_marks asm("trte_new_marks");
 /*TARGET 0024b078*/
 void trte_leave_new_marks(void) asm("trte_leave_new_marks");
 void trte_leave_new_marks(void) {
     for (s32 i = 0; i < 2; i++) {
-        if (dk_obj2d_is_registered(D_0035ed8c + i * 408)) {
-            u8* o = (u8*)(i * 408 + (u32)D_0035ed8c);
+        if (dk_obj2d_is_registered(trte_new_marks + i * 408)) {
+            u8* o = (u8*)(i * 408 + (u32)trte_new_marks);
             (*(VFn*)(*(u8**)o + 20))(o);
         }
     }
@@ -711,7 +711,7 @@ void trte_leave_new_marks(void) {
 namespace n0024b0e8 {
 extern u8* trte_top_sel asm("trte_top_sel");
 extern s8 D_0035ed9c asm("D_0035ed9c");
-extern u8* D_0035ed8c asm("D_0035ed8c");
+extern u8* trte_new_marks asm("trte_new_marks");
 s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -722,8 +722,8 @@ void trte_mark_current_seen(void)
 {
     s32 i = func_002891e8(trte_top_sel);
     if (!((D_0035ed9c >> i) & 1)) return;
-    if (dk_obj2d_is_registered(D_0035ed8c + i * 408)) {
-        u8* o = D_0035ed8c + i * 408;
+    if (dk_obj2d_is_registered(trte_new_marks + i * 408)) {
+        u8* o = trte_new_marks + i * 408;
         if (((DkSprite*)o)->anim != 37) func_00138c10(o, 37);
     }
     Tz__SubMenu__SetNew(2, i);
@@ -790,7 +790,7 @@ extern void* hbte_sel asm("hbte_sel");
 extern "C" s32 hbte_layout;
 extern "C" s32 D_0035edb4;
 extern "C" s32 hbte_item_info_layout;
-extern W1925_T* D_0035edbc asm("D_0035edbc");
+extern W1925_T* hbte_new_marks asm("hbte_new_marks");
 extern void* hbte_help_msg asm("hbte_help_msg");
 extern "C" u8 D_0035edc4;
 extern "C" u8 D_0035edc5;
@@ -813,7 +813,7 @@ void Tz__HBTE__Init(void) {
     Tz__SmHelpMsg__SmHelpMsg(o);
     hbte_help_msg = o;
     D_0035edc4 = 0;
-    D_0035edbc = new (*(W1925_Al**)(dk_obj2d_heap + 20)) W1925_T[3];
+    hbte_new_marks = new (*(W1925_Al**)(dk_obj2d_heap + 20)) W1925_T[3];
     D_0035edc5 = 0;
     Tz__MenuCursor__SetPri(30026, -1);
     TASK_MANAGER__create_thread(func_00103eb0()->task_manager, 0, 2000, (void*)func_0024b510, 4096);
@@ -852,7 +852,7 @@ extern VObj0024b3a0* D_0035edb0_x15321 asm("hbte_layout");
 extern VObj0024b3a0* D_0035edb4 asm("D_0035edb4");
 extern VObj0024b3a0* hbte_item_info_layout asm("hbte_item_info_layout");
 extern void* hbte_help_msg asm("hbte_help_msg");
-extern Panel0024b3a0* D_0035edbc_x15325 asm("D_0035edbc");
+extern Panel0024b3a0* D_0035edbc_x15325 asm("hbte_new_marks");
 extern Alloc0024b3a0* D_0032ba14_x15326 asm("menu_allocator");
 extern Heap0024b3a0* D_00347f80_x15327 asm("dk_obj2d_heap");
 void func_00288b00(void* w) asm("func_00288b00");

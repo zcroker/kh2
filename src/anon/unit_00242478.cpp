@@ -294,7 +294,7 @@ namespace n00242880 {
 struct Flags { u16 a; u16 b; u32 f0 : 1; u32 f1 : 2; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; u32 f9 : 2; };
 u8* func_001058e8(void) asm("func_001058e8");
 void memset(void*, s32, s32) asm("memset");
-extern u8 D_0035ecd8[] asm("D_0035ecd8");
+extern u8 config_flags[] asm("config_flags");
 /*TARGET 00242880*/
 void Tz__Config__Init(void) asm("Tz__Config__Init");
 void Tz__Config__Init(void) {
@@ -310,7 +310,7 @@ void Tz__Config__Init(void) {
     p->f7 = 0;
     p->f8 = 0;
     p->f9 = 2;
-    memset(D_0035ecd8, 0, 4);
+    memset(config_flags, 0, 4);
 }
 }  // namespace n00242880
 
@@ -622,27 +622,27 @@ void Tz__Config__SetSummonEffect(s32 m) {
 
 // 00242e48 (was src/anon/tiny_more.cpp)
 namespace n00242e48 {
-extern u32 D_0035ecd8 asm("D_0035ecd8");
+extern u32 config_flags asm("config_flags");
 /*TARGET 00242e48*/
 u32 get_voice_language_flag(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z23get_voice_language_flagjjjj");
-u32 get_voice_language_flag(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 v = D_0035ecd8; return v & 0x1u; }
+u32 get_voice_language_flag(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 v = config_flags; return v & 0x1u; }
 }  // namespace n00242e48
 
 // 00242e58 (was unwritten gap: Config bit setters)
 namespace n00242e58 {
-extern u32 D_0035ecd8 asm("D_0035ecd8");
+extern u32 config_flags asm("config_flags");
 void func_00242e58(bool b) asm("func_00242e58");
-void func_00242e58(bool b) { D_0035ecd8 = (D_0035ecd8 & ~1) | (b != 0); }
+void func_00242e58(bool b) { config_flags = (config_flags & ~1) | (b != 0); }
 void func_00242e80(bool b) asm("func_00242e80");
-void func_00242e80(bool b) { u32 t = b != 0; D_0035ecd8 = (D_0035ecd8 & ~2) | (t << 1); }
+void func_00242e80(bool b) { u32 t = b != 0; config_flags = (config_flags & ~2) | (t << 1); }
 }  // namespace n00242e58
 
 // 00242ea8 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242ea8
-extern u32 D_0035ecd8 asm("D_0035ecd8");
+extern u32 config_flags asm("config_flags");
 /*TARGET 00242ea8*/
 u32 Config::isEventViewer() {
-    u32 v = D_0035ecd8;
+    u32 v = config_flags;
     v = (u32)((s32)v >> 1);
     return v & 0x1u;
 }
@@ -650,17 +650,17 @@ u32 Config::isEventViewer() {
 
 // 00242ec0 (was unwritten gap: Config bit setter)
 namespace n00242ec0 {
-extern u32 D_0035ecd8 asm("D_0035ecd8");
+extern u32 config_flags asm("config_flags");
 void func_00242ec0(bool b) asm("func_00242ec0");
-void func_00242ec0(bool b) { u32 t = b != 0; D_0035ecd8 = (D_0035ecd8 & ~4) | (t << 2); }
+void func_00242ec0(bool b) { u32 t = b != 0; config_flags = (config_flags & ~4) | (t << 2); }
 }  // namespace n00242ec0
 
 // 00242ee8 (was src/tozawa/config.cpp)
 namespace Tz { // method 00242ee8
-extern u32 D_0035ecd8 asm("D_0035ecd8");
+extern u32 config_flags asm("config_flags");
 /*TARGET 00242ee8*/
 u32 Config::isChapterAll() {
-    u32 v = D_0035ecd8;
+    u32 v = config_flags;
     v = (u32)((s32)v >> 2);
     return v & 0x1u;
 }
@@ -946,9 +946,9 @@ extern s32 heft_layout asm("heft_layout");
 extern s32 D_0035ecf4 asm("D_0035ecf4");
 extern s32 heft_item_info_layout asm("heft_item_info_layout");
 extern void* D_0035ecfc asm("D_0035ecfc");
-extern void* D_0035ed00 asm("D_0035ed00");
+extern void* heft_score_msg asm("heft_score_msg");
 extern s32 D_0035ed10 asm("D_0035ed10");
-extern u8* D_0035ed04 asm("D_0035ed04");
+extern u8* heft_new_marks asm("heft_new_marks");
 extern s8 D_0035ed14 asm("D_0035ed14");
 void func_00287b18(s32, s32) asm("func_00287b18");
 s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
@@ -1012,16 +1012,16 @@ void Tz__HEFT__Init(void) {
         func_00239700(&((DkSprite*)o)->seq);
         *(void**)o = &dk_sprite_message_vtable;
         ((DkSpriteMessage*)o)->text = 0;
-        D_0035ed00 = o;
+        heft_score_msg = o;
     }
     v = func_001063f0(0x20, func_00103570());
     D_0035ed10 = v;
     memset(v, 0, 0x20);
     {
-        // Destination address taken before the allocation (as `D_0035ed04 = new (...) T[2]` does):
+        // Destination address taken before the allocation (as `heft_new_marks = new (...) T[2]` does):
         // its lui/addiu fill sched1 slots after memset, so the a2 load lands between the al and vt
         // loads (t7 reused, no local-alloc fake-lifetime clash) and the two tail stores get t7/t6.
-        u8** dst = &D_0035ed04;
+        u8** dst = &heft_new_marks;
         Holder* hh = dk_obj2d_heap;
         Alloc* al = hh->al;
         s32* p = (s32*)(*al->vt)(al, 820, 0);
@@ -1061,8 +1061,8 @@ extern DO* heft_layout asm("heft_layout");
 extern DO* D_0035ecf4 asm("D_0035ecf4");
 extern DO* heft_item_info_layout asm("heft_item_info_layout");
 extern DO* D_0035ecfc asm("D_0035ecfc");
-extern DO* D_0035ed00 asm("D_0035ed00");
-extern El2* D_0035ed04 asm("D_0035ed04");
+extern DO* heft_score_msg asm("heft_score_msg");
+extern El2* heft_new_marks asm("heft_new_marks");
 extern void* heft_help_msg asm("heft_help_msg");
 extern void* D_0035ed10 asm("D_0035ed10");
 extern AO* menu_allocator asm("menu_allocator");
@@ -1080,11 +1080,11 @@ void func_00243500(void) {
     if (heft_item_info_layout) { heft_item_info_layout->vt->del(heft_item_info_layout); heft_item_info_layout = 0; }
     if ((p = heft_help_msg) != 0) { Tz__SmHelpMsg__dtor(p); menu_allocator->vt->free(menu_allocator, p); heft_help_msg = 0; }
     if (D_0035ecfc) { D_0035ecfc->vt->del(D_0035ecfc); D_0035ecfc = 0; }
-    if (D_0035ed00) { D_0035ed00->vt->del(D_0035ed00); D_0035ed00 = 0; }
+    if (heft_score_msg) { heft_score_msg->vt->del(heft_score_msg); heft_score_msg = 0; }
     if (D_0035ed10) { func_00106450(D_0035ed10); D_0035ed10 = 0; }
-    if (D_0035ed04) {
-        delete[] D_0035ed04;
-        D_0035ed04 = 0;
+    if (heft_new_marks) {
+        delete[] heft_new_marks;
+        heft_new_marks = 0;
     }
 }
 }  // namespace n00243500
@@ -1364,7 +1364,7 @@ extern void* heft_layout asm("heft_layout");
 extern void* D_0035ecf4 asm("D_0035ecf4");
 extern void* heft_item_info_layout asm("heft_item_info_layout");
 extern void* D_0035ecfc asm("D_0035ecfc");
-extern void* D_0035ed00 asm("D_0035ed00");
+extern void* heft_score_msg asm("heft_score_msg");
 extern void* heft_top_sel asm("heft_top_sel");
 struct Ent243 { s16 a, b, mot; };
 extern Ent243 D_00371968[] asm("D_00371968");
@@ -1380,7 +1380,7 @@ void Tz__HEFT__LoopAll(void) {
     }
     if (dk_obj2d_is_registered(D_0035ecf4) && func_0023f0c0(D_0035ecf4) != 35) func_0023f070(D_0035ecf4, 35, -1);
     func_0028da70(D_0035ecfc, 33);
-    func_0028da70(D_0035ed00, 41);
+    func_0028da70(heft_score_msg, 41);
 }
 }  // namespace n00243e30
 
@@ -1395,7 +1395,7 @@ extern void* heft_layout asm("heft_layout");
 extern void* D_0035ecf4 asm("D_0035ecf4");
 extern void* heft_item_info_layout asm("heft_item_info_layout");
 extern void* D_0035ecfc asm("D_0035ecfc");
-extern void* D_0035ed00 asm("D_0035ed00");
+extern void* heft_score_msg asm("heft_score_msg");
 extern void* heft_top_sel asm("heft_top_sel");
 extern void* heft_sel asm("heft_sel");
 typedef void (*VFn243)(void*);
@@ -1409,7 +1409,7 @@ void Tz__HEFT__LeaveAll(void) {
     if (func_0028acc8(heft_top_sel)) func_0028abe0(heft_top_sel);
     if (func_0028acc8(heft_sel)) func_0028abe0(heft_sel);
     if (dk_obj2d_is_registered(D_0035ecfc)) VCALL20(D_0035ecfc);
-    if (dk_obj2d_is_registered(D_0035ed00)) VCALL20(D_0035ed00);
+    if (dk_obj2d_is_registered(heft_score_msg)) VCALL20(heft_score_msg);
     func_00244db8();
     func_0028ce38();
 }
@@ -1612,7 +1612,7 @@ extern s32 heft_layout asm("heft_layout");
 extern s32 D_0035ecf4 asm("D_0035ecf4");
 extern s32 heft_item_info_layout asm("heft_item_info_layout");
 extern s32 D_0035ecfc asm("D_0035ecfc");
-extern s32 D_0035ed00 asm("D_0035ed00");
+extern s32 heft_score_msg asm("heft_score_msg");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287db0(void) asm("func_00287db0");
@@ -1658,7 +1658,7 @@ void Tz__HEFT__Draw(void) {
                 func_0028aa40(heft_sel);
             }
             func_0028dac8(D_0035ecfc, 32);
-            func_0028dac8(D_0035ed00, 40);
+            func_0028dac8(heft_score_msg, 40);
         }
         func_0028ce38();
         func_00244db8();
@@ -1822,7 +1822,7 @@ namespace n00244a60 {
 // ---- unit 10 (good244a.cpp)
 struct U10_CurSub { u8 pad[184]; u32 f184; };
 struct U10_CurObj { u8 pad[24]; U10_CurSub sub; u8 pad2[392 - 212]; u32 f392; u8 pad3[405 - 396]; u8 f405; u8 pad4[2]; u8* f408; u8 pad5[428 - 412]; u32 f428; u32 f432; };
-extern union { U10_CurObj* p; u32 u; } U10_D_0035ed00_u asm("D_0035ed00");
+extern union { U10_CurObj* p; u32 u; } U10_D_0035ed00_u asm("heft_score_msg");
 #define U10_D_0035ed00 (U10_D_0035ed00_u.p)
 extern u32 heft_layout asm("heft_layout");
 extern union { u8* p; u32 u; } U10_D_0035ed10_u asm("D_0035ed10");
@@ -1853,7 +1853,7 @@ void heft_create_score_cursor(void) {
 // 00244b38 (was src/anon/batch_w79.cpp)
 namespace n00244b38 {
 s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
-extern u32 D_0035ed00 asm("D_0035ed00");
+extern u32 heft_score_msg asm("heft_score_msg");
 extern u8* D_0035ed10 asm("D_0035ed10");
 extern u32 heft_top_sel asm("heft_top_sel");
 void memset(void*, s32, u32) asm("memset");
@@ -1876,7 +1876,7 @@ void Tz__HEFT__UpdateScore(void) asm("Tz__HEFT__UpdateScore");
 void Tz__HEFT__UpdateScore(void) {
     u8* buf;
     u8* p;
-    if (dk_obj2d_is_registered(D_0035ed00) == 0) return;
+    if (dk_obj2d_is_registered(heft_score_msg) == 0) return;
     memset(D_0035ed10, 0, 32);
     if (func_00244ee8(func_002891e8(heft_top_sel)) == 0) dk__Obj2D__hideGroup(100);
     else func_00139858(100);
@@ -1906,7 +1906,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
     return r;
 }
 extern s8 D_0035ed14 asm("D_0035ed14");
-extern u8* D_0035ed04 asm("D_0035ed04");
+extern u8* heft_new_marks asm("heft_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 heft_top_sel asm("heft_top_sel");
 extern u32 heft_layout asm("heft_layout");
@@ -1925,7 +1925,7 @@ void Tz__HEFT__CreateNewMark(void) asm("Tz__HEFT__CreateNewMark");
 void Tz__HEFT__CreateNewMark(void)
 {
     if (!D_0035ed14) return;
-    if (dk_obj2d_is_registered(D_0035ed04)) return;
+    if (dk_obj2d_is_registered(heft_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 k = 0;
     for (s32 i = 0; i < 2; i++) {
@@ -1933,11 +1933,11 @@ void Tz__HEFT__CreateNewMark(void)
         u8* o = func_002891b8(heft_top_sel, k);
         u8* a = o + 24;
         if ((u8)((D_0035ed14 >> i) & 1)) {
-            func_0028d8c0_110390(D_0035ed04 + k * 408, id, 0, 0, heft_layout, 38, -1, 0);
-            func_0028dcc0_110390(D_0035ed04 + k * 408, o);
-            func_00139648(D_0035ed04 + k * 408);
+            func_0028d8c0_110390(heft_new_marks + k * 408, id, 0, 0, heft_layout, 38, -1, 0);
+            func_0028dcc0_110390(heft_new_marks + k * 408, o);
+            func_00139648(heft_new_marks + k * 408);
             u32 x = func_0023aa18(a);
-            func_00138c68(D_0035ed04 + k * 408, x, func_0023aa38(a));
+            func_00138c68(heft_new_marks + k * 408, x, func_0023aa38(a));
         }
         k++;
     }
@@ -1948,15 +1948,15 @@ void Tz__HEFT__CreateNewMark(void)
 // 00244db8 (was src/anon/batch_w41.cpp)
 namespace n00244db8 {
 struct W41VO2 { void** vt; };
-extern u8* D_0035ed04 asm("D_0035ed04");
+extern u8* heft_new_marks asm("heft_new_marks");
 u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 /*TARGET 00244db8*/
 void func_00244db8(void) asm("func_00244db8");
 void func_00244db8(void) {
     for (s32 i = 0; i < 2; i++) {
         u32 off = i * 408;
-        if (dk_obj2d_is_registered(D_0035ed04 + off)) {
-            W41VO2* o = (W41VO2*)(off + (u32)D_0035ed04);
+        if (dk_obj2d_is_registered(heft_new_marks + off)) {
+            W41VO2* o = (W41VO2*)(off + (u32)heft_new_marks);
             ((void (*)(W41VO2*))o->vt[5])(o);
         }
     }
@@ -1967,7 +1967,7 @@ void func_00244db8(void) {
 namespace n00244e28 {
 extern u32 heft_top_sel asm("heft_top_sel");
 extern s8 D_0035ed14 asm("D_0035ed14");
-extern u8* D_0035ed04 asm("D_0035ed04");
+extern u8* heft_new_marks asm("heft_new_marks");
 s32 func_002891e8(u32) asm("func_002891e8");
 s32 func_00244ee8(s32) asm("func_00244ee8");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -1980,8 +1980,8 @@ void Tz__HEFT__UpdateNewMark(void) {
     s32 b = func_00244ee8(i);
     u8 off = !((D_0035ed14 >> b) & 1);
     if (off) return;
-    if (dk_obj2d_is_registered(D_0035ed04 + i * 408)) {
-        u8* e = D_0035ed04 + i * 408;
+    if (dk_obj2d_is_registered(heft_new_marks + i * 408)) {
+        u8* e = heft_new_marks + i * 408;
         if (((DkSprite*)e)->anim != 37) func_00138c10(e, 37);
     }
     Tz__SubMenu__SetNew(3, b);
@@ -2014,7 +2014,7 @@ extern s32 heco_sel asm("heco_sel");
 extern s32 heco_layout asm("heco_layout");
 extern s32 D_0035ed2c asm("D_0035ed2c");
 extern s32 heco_item_info_layout asm("heco_item_info_layout");
-extern void* D_0035ed34 asm("D_0035ed34");
+extern void* heco_new_marks asm("heco_new_marks");
 extern s32 heco_help_msg asm("heco_help_msg");
 extern s8 D_0035ed3c asm("D_0035ed3c");
 extern s32 heco_sel_info asm("heco_sel_info");
@@ -2073,7 +2073,7 @@ void Tz__HECO__Init(void) {
             func_00239700(&((DkSprite*)q)->seq);
             q += 0x198;
         } while (i != -1);
-        D_0035ed34 = base;
+        heco_new_marks = base;
     }
     D_0035ed44 = 0;
     TASK_MANAGER__create_thread(func_00103eb0()[1], 0, 2000, (void*)PauseThread_, 0x1000);
@@ -2123,7 +2123,7 @@ extern void* heco_sel asm("heco_sel");
 extern DO* heco_layout asm("heco_layout");
 extern DO* D_0035ed2c asm("D_0035ed2c");
 extern DO* heco_item_info_layout asm("heco_item_info_layout");
-extern El2* D_0035ed34 asm("D_0035ed34");
+extern El2* heco_new_marks asm("heco_new_marks");
 extern void* heco_help_msg asm("heco_help_msg");
 extern Big* heco_sel_info asm("heco_sel_info");
 extern AO* menu_allocator asm("menu_allocator");
@@ -2146,9 +2146,9 @@ void Tz__HECO__Exit(void) {
         delete heco_sel_info;
         heco_sel_info = 0;
     }
-    if (D_0035ed34) {
-        delete[] D_0035ed34;
-        D_0035ed34 = 0;
+    if (heco_new_marks) {
+        delete[] heco_new_marks;
+        heco_new_marks = 0;
     }
 }
 }  // namespace n002450c8

@@ -1093,7 +1093,7 @@ void func_00181178(u32 a0);
 
 u32 bar_find_named(u32 a0, u32 a1, u32 a2, u32 a3);
 
-extern u32 D_0034ecf4;
+extern u32 ys_areadata_buffer;
 
 u32 YS__AREADATA__SETINDEX__parse_code(u32 a0, u32 a1);
 
@@ -1348,7 +1348,7 @@ extern u8 D_01c6cb20;
 
 void func_0031f298(u32 a0, u32 a1);
 
-extern u8 D_00350800;
+extern u8 ys_magic_entries;
 
 void YS__MAGIC__ClearAll(void);
 
@@ -1748,7 +1748,7 @@ u32 flags;
 
 typedef u32 (*VirtFn)(Obj*, Arg*);
 
-extern u32 D_00352050;
+extern u32 ys_prize_ca_instance;
 
 struct __attribute__((aligned(16))) V4 {
     u32 x;
@@ -1767,7 +1767,7 @@ void YS__PRIZEEFFECT__vacuum_ca(u32, u32);
 
 void Tz__Mg2DTron__CreateSeq(u32, u32, u32);
 
-extern u32 D_003521d0;
+extern u32 ys_lightcycle_instance;
 
 void YS__INDICATION__release_lockon(u32);
 
@@ -2882,7 +2882,7 @@ extern u32 camp_menu_list_sel;
 
 extern u32 D_0035f044;
 
-extern u32 D_0035f048;
+extern u32 cm_top_time_draw;
 
 struct Vtbl00256aa0 {
     u32 pad0[5];
@@ -3048,7 +3048,7 @@ extern u32 cm_sl_light_cur;
 
 extern u32 D_0035f66c;
 
-extern u32 D_0035f670;
+extern u32 cm_sl_time_draw;
 
 void Tz__CmComm__CreateConfirmSelector(u32, s32, u32, u32, u32, u32, u32);
 
@@ -3265,7 +3265,7 @@ extern s32 cmenu_help_seq;
 
 extern s32 cmenu_help_layout;
 
-extern Obj_002639f8* D_0035f0dc;
+extern Obj_002639f8* cmenu_help_mess;
 
 u32 Tz__CMenuHelp__isExist(void);
 
@@ -3632,7 +3632,7 @@ extern s16 D_0035f2aa;
 
 u32 func_00281c30(void);
 
-extern u32 D_0035f294;
+extern u32 itempicdraw_load_wait;
 
 extern u8 D_0035f298;
 
@@ -3815,13 +3815,13 @@ s16 field16;
 
 };
 
-extern s32 D_0035f404;
+extern s32 menu_cursor_count;
 
 extern u32 D_0035f410;
 
 u32 record408_alloc_init(...);
 
-extern u32 D_0035f3fc;
+extern u32 menu_cursor_objs;
 
 u32 func_0031ac78(...);
 
@@ -4082,9 +4082,9 @@ extern u32 unit_load_fname;
 
 void Tz__ChgWeapon__ResetPause(void);
 
-extern u32 D_0035f4e8;
+extern u32 chg_weapon_req_table;
 
-extern u32 D_0035f4ec;
+extern u32 chg_weapon_org_table;
 
 u32 TASK_MANAGER__hasTask(u32, u32);
 

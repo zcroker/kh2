@@ -30,7 +30,7 @@ extern void* dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern void* dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern void* dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
 extern void* tz_layout_vtable[] asm("tz_layout_vtable");
-extern u8* D_00361dd8 asm("D_00361dd8");
+extern u8* dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 void func_00170950(void*) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -56,7 +56,7 @@ static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
 static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     *(void***)p = dk_wm_landing_info_vtable;
     func_00170950((void*)((WmLandingInfo*)p)->file_buf);
-    D_00361dd8 = (D_00361dd8 == p) ? 0 : D_00361dd8;
+    dk_wm_landing_info_instance = (dk_wm_landing_info_instance == p) ? 0 : dk_wm_landing_info_instance;
     DestroyArr2c7e68(p + 5120, p + 5936, 408);
     Seq2c7e68(p + 4712);
     DestroyArr2c7e68(p + 3488, p + 4712, 408);
@@ -85,7 +85,7 @@ extern void* dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern void* dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern void* dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
 extern void* tz_layout_vtable[] asm("tz_layout_vtable");
-extern u8* D_00361dd8 asm("D_00361dd8");
+extern u8* dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 void func_00170950(void*) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -111,7 +111,7 @@ static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
 static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     *(void***)p = dk_wm_landing_info_vtable;
     func_00170950((void*)((WmLandingInfo*)p)->file_buf);
-    D_00361dd8 = (D_00361dd8 == p) ? 0 : D_00361dd8;
+    dk_wm_landing_info_instance = (dk_wm_landing_info_instance == p) ? 0 : dk_wm_landing_info_instance;
     DestroyArr2c7e68(p + 5120, p + 5936, 408);
     Seq2c7e68(p + 4712);
     DestroyArr2c7e68(p + 3488, p + 4712, 408);
@@ -140,7 +140,7 @@ extern void* dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
-extern u32 D_00361dd8 asm("D_00361dd8");
+extern u32 dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 void func_00170950(u32) asm("func_00170950");
 void func_00239870(void*) asm("func_00239870");
 void YI__LAYOUT__dtor(void*) asm("YI__LAYOUT__dtor");
@@ -172,9 +172,9 @@ struct W290Big : W290B0 {
 inline W290Big::~W290Big() {
         *(void***)this = dk_wm_landing_info_vtable;
         func_00170950(((WmLandingInfo*)this)->file_buf);
-        u32 t = D_00361dd8;
+        u32 t = dk_wm_landing_info_instance;
         if (t == (u32)this) t = 0;
-        D_00361dd8 = t;
+        dk_wm_landing_info_instance = t;
 }
 
 
@@ -318,17 +318,17 @@ s32 dk__WM_LANDING__is_jump(u32) asm("dk__WM_LANDING__is_jump");
 void dk__WM_LANDING_INFO__leave_req(u8*) asm("dk__WM_LANDING_INFO__leave_req");
 void* func_001050d8(u32) asm("func_001050d8");
 void dk__WM_LANDING_INFO__WM_LANDING_INFO(void*, u32) asm("dk__WM_LANDING_INFO__WM_LANDING_INFO");
-extern u8* D_00361dd8 asm("D_00361dd8");
+extern u8* dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 
 void dk__WM_LANDING_INFO__start(u32 a) asm("dk__WM_LANDING_INFO__start");
 void dk__WM_LANDING_INFO__start(u32 a)
 {
     if (dk__WM_LANDING__is_jump(a)) return;
-    u8* p = D_00361dd8;
+    u8* p = dk_wm_landing_info_instance;
     if (p) {
         if (((WmLandingInfo*)p)->id == a) return;
         dk__WM_LANDING_INFO__leave_req(p);
-        D_00361dd8 = 0;
+        dk_wm_landing_info_instance = 0;
     }
     dk__WM_LANDING_INFO__WM_LANDING_INFO(func_001050d8(5944), a);
 }
@@ -336,14 +336,14 @@ void dk__WM_LANDING_INFO__start(u32 a)
 
 // ---- 002c8648: dk::WM_LANDING_INFO::exit (from src/worldmap/wm_landing_info.cpp)
 namespace n002c8648 {
-extern u32 D_00361dd8 asm("D_00361dd8");
+extern u32 dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 void WM_LANDING_INFO_fadeout(u32) asm("func_002c8550");
 void WM_LANDING_INFO_exit() asm("_ZN2dk15WM_LANDING_INFO4exitEv");
 void WM_LANDING_INFO_exit() {
-    u32 ptr = D_00361dd8;
+    u32 ptr = dk_wm_landing_info_instance;
     if (ptr) {
         WM_LANDING_INFO_fadeout(ptr);
-        D_00361dd8 = 0;
+        dk_wm_landing_info_instance = 0;
     }
 }
 }  // namespace n002c8648

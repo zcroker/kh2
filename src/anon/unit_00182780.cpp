@@ -45,7 +45,7 @@ u32 YS__UNIT_GROUP__get_path_by_id(void*, u32);
 void YS__UNIT_GROUP__init_minigame(void*);
 }
 
-s32 D_0034ed00 = 0;   // units in use
+s32 ys_unit_count = 0;   // units in use
 u8* ys_unit_player = 0;   // player
 
 namespace YS {
@@ -68,14 +68,14 @@ public:
 
 }  // namespace YS
 
-static YS::UNIT D_01c60588[64];
+static YS::UNIT ys_unit_pool[64];
 
 void* YS::UNIT::operator new(unsigned int) {
-    return &D_01c60588[D_0034ed00++];
+    return &ys_unit_pool[ys_unit_count++];
 }
 
 void YS::UNIT::operator delete(void*) {
-    D_0034ed00--;
+    ys_unit_count--;
 }
 
 YS::UNIT::UNIT(u32 k, void* o, u8 inactive) {
@@ -141,23 +141,23 @@ void YS__UNIT__EntryScript(u32 v) {
 }
 
 void YS__UNIT__ReadRequest(void) {
-    for (s32 i = 0; i < D_0034ed00; i++) D_01c60588[i].update();
+    for (s32 i = 0; i < ys_unit_count; i++) ys_unit_pool[i].update();
 }
 
 void YS__UNIT__ExecTask(void);
 
 void YS__UNIT__ActivateAll(void) {
     func_00102c18(1, 12000, YS__UNIT__ExecTask);
-    for (s32 i = 0; i < D_0034ed00; i++) {
+    for (s32 i = 0; i < ys_unit_count; i++) {
         u32 off = i * 12;
-        if (!(*(u32*)(off + (u8*)&D_01c60588[0].flags) & 2)) ((YS::UNIT*)(off + (u8*)D_01c60588))->activate();
+        if (!(*(u32*)(off + (u8*)&ys_unit_pool[0].flags) & 2)) ((YS::UNIT*)(off + (u8*)ys_unit_pool))->activate();
     }
 }
 
 void YS__UNIT__Activate(s8* k) {
     u32 key = k[0] | k[1] << 8 | k[2] << 16 | k[3] << 24;
-    for (s32 i = 0; i < D_0034ed00; i++)
-        if (D_01c60588[i].key == key) D_01c60588[i].activate();
+    for (s32 i = 0; i < ys_unit_count; i++)
+        if (ys_unit_pool[i].key == key) ys_unit_pool[i].activate();
 }
 
 void YS__UNIT__ExecTask(void) {
@@ -173,8 +173,8 @@ void YS__UNIT__ExecTask(void) {
         if (((YsObj*)ys_unit_player)->flags_588 & 0x80) {
             ((U182780Player*)ys_unit_player)->field_b4c = -1;
         }
-        for (i = 0; i < D_0034ed00; i++) {
-            D_01c60588[i].draw(&q);
+        for (i = 0; i < ys_unit_count; i++) {
+            ys_unit_pool[i].draw(&q);
         }
     }
     n = 0;
@@ -188,15 +188,15 @@ void YS__UNIT__ExecTask(void) {
 // Deletes every unit, newest first.
 void YS__UNIT__DeleteAll(void) asm("_Z19YS__UNIT__DeleteAllv");
 void YS__UNIT__DeleteAll(void) {
-    for (s32 i = D_0034ed00 - 1; i >= 0; i--) delete &D_01c60588[i];
+    for (s32 i = ys_unit_count - 1; i >= 0; i--) delete &ys_unit_pool[i];
 }
 
 void YS__UNIT__ClearPlayer(void) { ys_unit_player = 0; }
 void func_00182e00(void) {}
 
 u32 YS__UNIT__GetPath(u32 a0) {
-    for (s32 i = 0; i < D_0034ed00; i++) {
-        u32 r = YS__UNIT_GROUP__get_path(D_01c60588[i].obj, a0);
+    for (s32 i = 0; i < ys_unit_count; i++) {
+        u32 r = YS__UNIT_GROUP__get_path(ys_unit_pool[i].obj, a0);
         if (r) return r;
     }
     return 0;
@@ -204,8 +204,8 @@ u32 YS__UNIT__GetPath(u32 a0) {
 
 u32 YS__UNIT__GetPathByID(u32 x) {
     s32 i;
-    for (i = 0; i < D_0034ed00; i++) {
-        u32 r = YS__UNIT_GROUP__get_path_by_id(D_01c60588[i].obj, x);
+    for (i = 0; i < ys_unit_count; i++) {
+        u32 r = YS__UNIT_GROUP__get_path_by_id(ys_unit_pool[i].obj, x);
         if (r) return r;
     }
     return 0;
@@ -214,7 +214,7 @@ u32 YS__UNIT__GetPathByID(u32 x) {
 void YS__UNIT__SetPlayer(u8* p) { ys_unit_player = p; }
 
 void YS__UNIT__InitMinigame(void) {
-    for (s32 i = 0; i < D_0034ed00; i++) YS__UNIT_GROUP__init_minigame(D_01c60588[i].obj);
+    for (s32 i = 0; i < ys_unit_count; i++) YS__UNIT_GROUP__init_minigame(ys_unit_pool[i].obj);
 }
 
 }

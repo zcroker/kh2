@@ -920,17 +920,17 @@ void sa__EVENT__set_bin_seq_bgse(u8* evCmdBU) {
 namespace n00232db0 {
 struct E232 { s32 a; s32 b; s32 c; u8 pad[52]; };
 union U232 { E232* p; s32 i; };
-extern U232 D_0035dcf8 asm("D_0035dcf8");
+extern U232 sa_event_motion_ctrl_wk asm("sa_event_motion_ctrl_wk");
 /*TARGET 00232db0*/
 /* release the slot owned by id */
 void sa__EVENT__clearMotionCtrlWk(s32 id) asm("sa__EVENT__clearMotionCtrlWk");
 /* release the slot owned by id */
 void sa__EVENT__clearMotionCtrlWk(s32 id) {
     for (s32 i = 0; i < 64; i++) {
-        if (D_0035dcf8.p[i].a != -1 && D_0035dcf8.p[i].b == id) {
-            D_0035dcf8.p[i].a = -1;
-            D_0035dcf8.p[i].b = -1;
-            D_0035dcf8.p[i].c = 0;
+        if (sa_event_motion_ctrl_wk.p[i].a != -1 && sa_event_motion_ctrl_wk.p[i].b == id) {
+            sa_event_motion_ctrl_wk.p[i].a = -1;
+            sa_event_motion_ctrl_wk.p[i].b = -1;
+            sa_event_motion_ctrl_wk.p[i].c = 0;
             return;
         }
     }
@@ -939,12 +939,12 @@ void sa__EVENT__clearMotionCtrlWk(s32 id) {
 
 // 00232e18 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00232e18 {
-extern u8 D_0035dcf8 asm("D_0035dcf8");
+extern u8 sa_event_motion_ctrl_wk asm("sa_event_motion_ctrl_wk");
 /*TARGET 00232e18*/
 u32 event_motion_wk_find(u32 a0) asm("_Z20event_motion_wk_findj");
 u32 event_motion_wk_find(u32 a0) {
     s32 i = 0;
-    u8* result = *(u8**)((u8*)&D_0035dcf8);
+    u8* result = *(u8**)((u8*)&sa_event_motion_ctrl_wk);
     while (true) {
         if (((EvMotionWk*)result)->kind != -1) {
             if (((EvMotionWk*)result)->id == a0) {
@@ -963,12 +963,12 @@ u32 event_motion_wk_find(u32 a0) {
 
 // 00232e60 (was src/anon/batch_w13.cpp)
 namespace n00232e60 {
-extern u32* D_0035dcf8 asm("D_0035dcf8");
+extern u32* sa_event_motion_ctrl_wk asm("sa_event_motion_ctrl_wk");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 00232e60*/
 u32* event_motion_wk_get_free(void) asm("event_motion_wk_get_free");
 u32* event_motion_wk_get_free(void) {
-    u32* p = D_0035dcf8;
+    u32* p = sa_event_motion_ctrl_wk;
     s32 i;
     for (i = 0; i < 64; i++) {
         if (*p == (u32)-1) return p;

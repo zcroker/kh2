@@ -1,6 +1,6 @@
 /*
  * System overview: Rest of the file that src/anon/unit_001c6e58.cpp starts (effect objects that fly
- *   out of D_01d498d0, their step callbacks, and the static init + I/D stubs).
+ *   out of ys_prize_effect_manager, their step callbacks, and the static init + I/D stubs).
  * Classes: YS::PRIZEEFFECT (9).
  * Functions: YS::PRIZEEFFECT::PhaseMove_thunk, YS::PRIZEEFFECT::call_owner_slot22,
  *   YS::PRIZEEFFECT::call_owner_slot22_thunk, YS::PRIZEEFFECT::can_get, YS::PRIZEEFFECT::get,
@@ -11,8 +11,8 @@
  * Struct layouts: src/anon/unit_001c7148_structs.hpp.
  */
 // Linked unit 0x1c7148-0x1c7b88: rest of the file that src/anon/unit_001c6e58.cpp starts (effect
-// objects that fly out of D_01d498d0, their step callbacks, and the static init + I/D stubs).
-// The .bss globals (D_01d498c0, D_01d498c4, D_01d498d0) stay extern (symbols.ld provides them);
+// objects that fly out of ys_prize_effect_manager, their step callbacks, and the static init + I/D stubs).
+// The .bss globals (D_01d498c0, D_01d498c4, ys_prize_effect_manager) stay extern (symbols.ld provides them);
 // the static init and both stubs are plain functions, so the retail .ctors entry stays as it is.
 #include "../common/types.h"
 #include "./unit_001c7148_structs.hpp"
@@ -32,11 +32,11 @@ struct Vq {
 
 namespace n001c7148 {
 struct M1c7148 { Vq a, b; };
-extern M1c7148 D_01d498d0 asm("D_01d498d0");
+extern M1c7148 ys_prize_effect_manager asm("ys_prize_effect_manager");
 void dk__Octree__collisionToMap(M1c7148*) asm("dk__Octree__collisionToMap");
 void collision_to_map_from_obj(u8* p) asm("collision_to_map_from_obj");
 void collision_to_map_from_obj(u8* p) {
-    M1c7148* m = &D_01d498d0;
+    M1c7148* m = &ys_prize_effect_manager;
     m->a = *(Vq*)((YsPrizeEffect*)p)->pos;
     m->a.y += ((YsPrizeEffect*)p)->field_4c[1];
     m->a.w = 1.0f;
@@ -90,7 +90,7 @@ struct W1972Ent {
     W1972Own* own;      // 0x4c
 };
 
-extern W1972Glob D_01d498d0 asm("D_01d498d0");
+extern W1972Glob ys_prize_effect_manager asm("ys_prize_effect_manager");
 extern u8 D_001c7520[] asm("func_001c7520");
 
 static inline W1972Vq w1972_vsub(const W1972Vq& a, const W1972Vq& b) {
@@ -111,7 +111,7 @@ void obj_bounce_on_ground(W1972Ent* o, f32 k) asm("obj_bounce_on_ground");
 void obj_bounce_on_ground(W1972Ent* o, f32 k) {
     collision_to_map_from_obj(o);
     f32 vy = o->vel.y;
-    if (0.0f <= vy && !(D_01d498d0.flags & (1ULL << 32))) {
+    if (0.0f <= vy && !(ys_prize_effect_manager.flags & (1ULL << 32))) {
         if (5.0f < vy) {
             o->vel.y = vy * k;
             if (o->cnt < 2) sound_create_se_at_pos(o->own->f8, o);
@@ -122,11 +122,11 @@ void obj_bounce_on_ground(W1972Ent* o, f32 k) {
         }
     }
     W1972Vq d;
-    d = w1972_vsub(D_01d498d0.res, D_01d498d0.a);
+    d = w1972_vsub(ys_prize_effect_manager.res, ys_prize_effect_manager.a);
     f32 lim = 0.1f;
     if (lim < fabsf(d.x - o->vel.x)) o->vel.x = -o->vel.x;
     if (lim < fabsf(d.z - o->vel.z)) o->vel.z = -o->vel.z;
-    o->pos = D_01d498d0.res;
+    o->pos = ys_prize_effect_manager.res;
     o->pos.y -= o->own->y;
     f32 v = o->vel.y + 3.0f;
     o->vel.y = v;
@@ -455,14 +455,14 @@ void YS__PRIZEEFFECT__get(Homing* h, u32 target, s32 mode) {
 namespace n001c7ab8 {
 extern f32 D_01d498c0 asm("D_01d498c0");
 extern f32 D_01d498c4 asm("D_01d498c4");
-extern u8 D_01d498d0 asm("D_01d498d0");
+extern u8 ys_prize_effect_manager asm("ys_prize_effect_manager");
 void obj_reset_state_vectors(u8*) asm("obj_reset_state_vectors");
 void YS__PRIZEEFFECT__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z37YS__PRIZEEFFECT__static_init_destructjjjj");
 void YS__PRIZEEFFECT__static_init_destruct(u32 a, u32 b, u32, u32) {
     NoTail nt;
     if (b == 0xffff) { if (a == 1) D_01d498c0 = 0.52359873f; }
     if (b == 0xffff) { if (a == 1) D_01d498c4 = 0.5934119f; }
-    if (b == 0xffff) { if (a == 1) obj_reset_state_vectors(&D_01d498d0); }
+    if (b == 0xffff) { if (a == 1) obj_reset_state_vectors(&ys_prize_effect_manager); }
 }
 } // n001c7ab8
 

@@ -81,7 +81,7 @@ void func_00190878(Hnd10da40*, s32, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi")
 s32 YS__TARGET__each(Hnd10da40*, s32) asm("YS__TARGET__each");
 void YS__COLLISION__set(Info10da40*, s32, s32) asm("YS__COLLISION__set");
 void* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-extern Hnd10da40 D_003417b0 asm("D_003417b0");
+extern Hnd10da40 friend_leader_target asm("friend_leader_target");
 extern s32 D_003417c4 asm("D_003417c4");
 static inline void vsub10da40(const Vec10da40* a, const Vec10da40* b, Vec10da40* r) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%2)" : : "r"(a), "r"(b), "r"(r) : "memory");
@@ -96,8 +96,8 @@ static inline bool valid10da40(Hnd10da40* h) { return func_00190140(h) && h->id 
 void kn__Friend__searchEnemy_playerTarget(void* self, s32 unused, Hnd10da40* out) asm("kn__Friend__searchEnemy_playerTarget");
 void kn__Friend__searchEnemy_playerTarget(void* self, s32 unused, Hnd10da40* out) {
     if (D_003417c4 == 0) return;
-    if (valid10da40(&D_003417b0) && D_003417b0.id == D_003417c4) {
-        *out = D_003417b0;
+    if (valid10da40(&friend_leader_target) && friend_leader_target.id == D_003417c4) {
+        *out = friend_leader_target;
         return;
     }
     Info10da40 info;

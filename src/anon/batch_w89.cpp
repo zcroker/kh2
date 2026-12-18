@@ -492,7 +492,7 @@ namespace n00244e28 {
 extern "C" {
 extern u32 heft_top_sel;
 extern s8 D_0035ed14;
-extern u8* D_0035ed04;
+extern u8* heft_new_marks;
 s32 func_002891e8(u32);
 s32 func_00244ee8(s32);
 s32 dk_obj2d_is_registered(void*);

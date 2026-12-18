@@ -26,8 +26,8 @@ struct W1697Slot {
     s32 pad1c;   /* 0x1c */
 };
 extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
-extern s32 D_01dae400 asm("D_01dae400");
-extern s32 D_01dae404 asm("D_01dae404");
+extern s32 yi_mcard_retry_count asm("yi_mcard_retry_count");
+extern s32 yi_mcard_retry_wait asm("yi_mcard_retry_wait");
 extern s32 D_01dae438 asm("D_01dae438");
 extern s32 yi_mcard_sync_result asm("yi_mcard_sync_result");
 extern s32 mcard_port asm("mcard_port");
@@ -60,9 +60,9 @@ void YI__MCARD__command_get_info(void) {
         }
         break;
     case 2:
-        if (yi_mcard_sync_result < -2 && D_01dae400 != 0) {
-            D_01dae400--;
-            D_01dae404 = 1;
+        if (yi_mcard_sync_result < -2 && yi_mcard_retry_count != 0) {
+            yi_mcard_retry_count--;
+            yi_mcard_retry_wait = 1;
             yi_mcard_cmd_step = 3;
         } else {
             W1697Slot* p = &yi_mcard_slot_info[mcard_port][mcard_slot];
@@ -102,8 +102,8 @@ void YI__MCARD__command_get_info(void) {
         }
         break;
     case 3:
-        if (D_01dae404 != 0) {
-            D_01dae404--;
+        if (yi_mcard_retry_wait != 0) {
+            yi_mcard_retry_wait--;
         } else {
             yi_mcard_cmd_step = 0;
         }
@@ -117,8 +117,8 @@ namespace n002351f8 {
 struct McSlotS { s32 state, b, c, mode, f10, f14, f18, f1c; };
 extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
-extern s32 D_01dae400 asm("D_01dae400");
-extern s32 D_01dae404 asm("D_01dae404");
+extern s32 yi_mcard_retry_count asm("yi_mcard_retry_count");
+extern s32 yi_mcard_retry_wait asm("yi_mcard_retry_wait");
 extern s32 yi_mcard_cmd_path asm("yi_mcard_cmd_path");
 extern s32 D_01dae40c asm("D_01dae40c");
 extern s32 D_01dae410 asm("D_01dae410");
@@ -127,13 +127,13 @@ extern s32 D_01dae418 asm("D_01dae418");
 extern s32 yi_mcard_cmd_callback asm("yi_mcard_cmd_callback");
 extern s32 mcard_result_info_root asm("mcard_result_info_root");
 extern s32 D_01dae440 asm("D_01dae440");
-extern s32 D_01dae444 asm("D_01dae444");
+extern s32 yi_mcard_format_result asm("yi_mcard_format_result");
 extern s32 D_01dae448 asm("D_01dae448");
 extern s32 mcard_result_change_dir asm("mcard_result_change_dir");
 extern s32 D_01dae450 asm("D_01dae450");
 extern s32 yi_mcard_makefile_result asm("yi_mcard_makefile_result");
 extern s32 D_01dae458 asm("D_01dae458");
-extern s32 D_01dae45c asm("D_01dae45c");
+extern s32 yi_mcard_read_result asm("yi_mcard_read_result");
 extern s32 yi_mcard_write_result asm("yi_mcard_write_result");
 extern s32 D_01dae464 asm("D_01dae464");
 extern s32 D_01dae46c asm("D_01dae46c");
@@ -225,21 +225,21 @@ void func_00235528(void) {
         break;
     case 2:
         if (yi_mcard_sync_result != 0) {
-            if (D_01dae400 != 0) {
-                D_01dae400--;
-                D_01dae404 = 60;
+            if (yi_mcard_retry_count != 0) {
+                yi_mcard_retry_count--;
+                yi_mcard_retry_wait = 60;
                 yi_mcard_cmd_step = 3;
             } else {
-                D_01dae444 = 1;
+                yi_mcard_format_result = 1;
                 YI__MCARD__command_finish();
             }
         } else {
-            D_01dae444 = 0;
+            yi_mcard_format_result = 0;
             YI__MCARD__command_finish();
         }
         break;
     case 3:
-        if (D_01dae404 != 0) D_01dae404--;
+        if (yi_mcard_retry_wait != 0) yi_mcard_retry_wait--;
         else yi_mcard_cmd_step = 0;
         break;
     }
@@ -256,9 +256,9 @@ void func_00235638(void) {
         break;
     case 2:
         if (yi_mcard_sync_result != 0) {
-            if (D_01dae400 != 0) {
-                D_01dae400--;
-                D_01dae404 = 60;
+            if (yi_mcard_retry_count != 0) {
+                yi_mcard_retry_count--;
+                yi_mcard_retry_wait = 60;
                 yi_mcard_cmd_step = 3;
             } else {
                 D_01dae448 = 1;
@@ -270,7 +270,7 @@ void func_00235638(void) {
         }
         break;
     case 3:
-        if (D_01dae404 != 0) D_01dae404--;
+        if (yi_mcard_retry_wait != 0) yi_mcard_retry_wait--;
         else yi_mcard_cmd_step = 0;
         break;
     }
@@ -410,12 +410,12 @@ void func_00235c50(void) {
             D_01dae474 = yi_mcard_sync_result;
             yi_mcard_cmd_step++;
         } else {
-            if (yi_mcard_sync_result == -2) D_01dae45c = 5;
-            else if (yi_mcard_sync_result == -3) D_01dae45c = 6;
-            else if (yi_mcard_sync_result == -4) D_01dae45c = 1;
-            else if (yi_mcard_sync_result == -5) D_01dae45c = 2;
-            else if (yi_mcard_sync_result == -7) D_01dae45c = 7;
-            else D_01dae45c = 4;
+            if (yi_mcard_sync_result == -2) yi_mcard_read_result = 5;
+            else if (yi_mcard_sync_result == -3) yi_mcard_read_result = 6;
+            else if (yi_mcard_sync_result == -4) yi_mcard_read_result = 1;
+            else if (yi_mcard_sync_result == -5) yi_mcard_read_result = 2;
+            else if (yi_mcard_sync_result == -7) yi_mcard_read_result = 7;
+            else yi_mcard_read_result = 4;
             YI__MCARD__command_finish();
         }
         break;
@@ -425,14 +425,14 @@ void func_00235c50(void) {
         break;
     case 5:
         if (yi_mcard_sync_result >= 0) {
-            if (yi_mcard_sync_result == D_01dae414) D_01dae45c = 0;
-            else D_01dae45c = 3;
+            if (yi_mcard_sync_result == D_01dae414) yi_mcard_read_result = 0;
+            else yi_mcard_read_result = 3;
         } else {
-            if (yi_mcard_sync_result == -2) D_01dae45c = 5;
-            else if (yi_mcard_sync_result == -3) D_01dae45c = 3;
-            else if (yi_mcard_sync_result == -4) D_01dae45c = 7;
-            else if (yi_mcard_sync_result == -5) D_01dae45c = 2;
-            else D_01dae45c = 4;
+            if (yi_mcard_sync_result == -2) yi_mcard_read_result = 5;
+            else if (yi_mcard_sync_result == -3) yi_mcard_read_result = 3;
+            else if (yi_mcard_sync_result == -4) yi_mcard_read_result = 7;
+            else if (yi_mcard_sync_result == -5) yi_mcard_read_result = 2;
+            else yi_mcard_read_result = 4;
         }
         yi_mcard_cmd_step++;
         break;

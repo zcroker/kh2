@@ -35,12 +35,12 @@ namespace n00281cf0 {
 // --- 00281cf0
 extern void func_00281b30(u32) asm("func_00281b30");
 extern u8 D_0035f298 asm("D_0035f298");
-extern f32 D_0035f294 asm("D_0035f294");
+extern f32 itempicdraw_load_wait asm("itempicdraw_load_wait");
 extern u16 D_0035f280 asm("D_0035f280");
 /*TARGET 00281cf0*/
 void helpmess_set(u32 a) asm("helpmess_set");
 void helpmess_set(u32 a) {
-    D_0035f294 = 15.0f;
+    itempicdraw_load_wait = 15.0f;
     D_0035f298 = 0;
     func_00281b30(a);
     D_0035f280 = a;
@@ -58,7 +58,7 @@ s16 func_00281d38(void) {
 
 // 00281d48 (was src/anon/batch_w85.cpp)
 namespace n00281d48 {
-extern f32 D_0035f294 asm("D_0035f294");
+extern f32 itempicdraw_load_wait asm("itempicdraw_load_wait");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern u8 D_0035f298 asm("D_0035f298");
 struct Snd281 { s16 id; };
@@ -73,10 +73,10 @@ void unitload_add_ids(Snd281*, s32) asm("unitload_add_ids");
 /*TARGET 00281d48*/
 void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void Tz__ItemPicDraw__ChkLoadEntry(void) {
-    if (D_0035f294 <= 0.0f) return;
-    if (0.0f < D_0035f294) D_0035f294 = D_0035f294 - dk_vsync_func_frame_time;
-    if (dpcmp(fptodp(D_0035f294), 0.0) < 0) D_0035f294 = 0.0f;
-    if (dpcmp(fptodp(D_0035f294), 0.0) > 0) return;
+    if (itempicdraw_load_wait <= 0.0f) return;
+    if (0.0f < itempicdraw_load_wait) itempicdraw_load_wait = itempicdraw_load_wait - dk_vsync_func_frame_time;
+    if (dpcmp(fptodp(itempicdraw_load_wait), 0.0) < 0) itempicdraw_load_wait = 0.0f;
+    if (dpcmp(fptodp(itempicdraw_load_wait), 0.0) > 0) return;
     if (func_001688b8()) return;
     if (!Tz__UnitLoad__isLoad(D_0035f280.id)) unitload_add_ids(&D_0035f280, 1);
     D_0035f298 = 1;

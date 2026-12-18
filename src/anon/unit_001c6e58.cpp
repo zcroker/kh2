@@ -1,5 +1,5 @@
 /*
- * System overview: First part of one original file (effect objects that fly out of D_01d498d0): the
+ * System overview: First part of one original file (effect objects that fly out of ys_prize_effect_manager): the
  *   ctor pair, the manager z-sort hook and the two object init functions. 0x1c70e8 partial asm.
  * Classes: YS::PRIZEOBJ (4), YS::PRIZEEFFECT (2).
  * Functions: YS::PRIZEEFFECT::PRIZEEFFECT, YS::PRIZEEFFECT::phase_land, YS::PRIZEOBJ::PRIZEOBJ,
@@ -8,7 +8,7 @@
  *   ys_masseffect_manager_vtable.
  */
 // Linked unit 0x1c6e58-0x1c70e8: first part of one original file (effect objects that fly out of
-// D_01d498d0): the ctor pair, the manager z-sort hook and the two object init functions.
+// ys_prize_effect_manager): the ctor pair, the manager z-sort hook and the two object init functions.
 // 0x1c70e8 (partial asm, needs -fno-schedule-insns) stays in src/anon/batch_w3719_nosched.cpp;
 // the rest of the file is src/anon/unit_001c7148.cpp. Every function and global is bound by asm label.
 #include "../common/types.h"

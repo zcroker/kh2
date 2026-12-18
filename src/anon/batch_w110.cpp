@@ -24,7 +24,7 @@ void kn__VU1DrawContext__setSystemDefaultEnv(void*);
 void draw_buffers_reset(void);
 }
 extern void* D_0033cc78[5];
-extern u8 D_00340ed0[3];
+extern u8 kn_vu1draw_fog_color[3];
 extern s32 kn_vu1draw_pass_id;
 extern u8 kn_vu1draw_context[];
 // Runs the scene passes over the four draw lists (pass id in kn_vu1draw_pass_id).
@@ -295,7 +295,7 @@ void Tz__CmItem__CreateEquipList(void);  // 0x00261b30: definition moved into sr
 
 extern "C" {
 extern s8 D_0035ed44;
-extern u8* D_0035ed34;
+extern u8* heco_new_marks;
 extern void* heco_top_sel;
 extern u32 heco_layout;
 extern s32 tz_menu_priority;

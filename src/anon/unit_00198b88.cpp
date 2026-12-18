@@ -37,13 +37,13 @@ struct EVENT88 {
 } __attribute__((aligned(8)));
 
 extern "C" {
-extern EVENT88 D_01c61b48[16];
+extern EVENT88 signal_hook_pool[16];
 void YS__SIGNAL_HOOK__exec(EVENT88*);
 s32 YS__SIGNAL_HOOK__SignalCall(EVENT88*);
 
 void signal_hook_pool_init(void) {
     EVENT88* p;
-    for (p = D_01c61b48; (s32)p < (s32)(D_01c61b48 + 16); p++) new (p) EVENT88;
+    for (p = signal_hook_pool; (s32)p < (s32)(signal_hook_pool + 16); p++) new (p) EVENT88;
 }
 }
 
@@ -51,7 +51,7 @@ EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) asm("_Z23YS__SIGNAL_HOOK__Searchj
 EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) {
     EVENT88* best = 0;
     EVENT88* e;
-    for (e = D_01c61b48; (s32)e < (s32)(D_01c61b48 + 16); e++) {
+    for (e = signal_hook_pool; (s32)e < (s32)(signal_hook_pool + 16); e++) {
         if (e->a == a) {
             s32 k = e->b;
             if (k == b) return e;
@@ -65,9 +65,9 @@ extern "C" {
 EVENT88* signal_hook_get_or_add(s32 a, s32 b) {
     EVENT88* fr = 0;
     for (s32 i = 0; i < 16; i++) {
-        EVENT88* e = &D_01c61b48[i];
+        EVENT88* e = &signal_hook_pool[i];
         if (e->a == a && e->b == b) return e;
-        if (D_01c61b48[i].a < 0) fr = &D_01c61b48[i];
+        if (signal_hook_pool[i].a < 0) fr = &signal_hook_pool[i];
     }
     new (fr) EVENT88;
     fr->a = a;

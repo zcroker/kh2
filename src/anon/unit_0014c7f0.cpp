@@ -24,44 +24,44 @@ typedef unsigned int W1820u128 __attribute__((mode(TI)));
 // 0014c7f0 (was gap)
 namespace n0014c7f0 {
 // dk::Timer per-frame update (registered by 0x14c908)
-extern s32 D_00349de8 asm("D_00349de8");
-extern s32 D_00349df0 asm("D_00349df0");
-extern s32 D_00349df4 asm("D_00349df4");
-extern s32 D_00349df8 asm("D_00349df8");
-extern u32 D_00349dfc asm("D_00349dfc");
-extern u8 D_00349e00 asm("D_00349e00");
+extern s32 dk_timer_frames asm("dk_timer_frames");
+extern s32 dk_timer_start_frame asm("dk_timer_start_frame");
+extern s32 dk_timer_limit asm("dk_timer_limit");
+extern s32 dk_timer_count asm("dk_timer_count");
+extern u32 dk_timer_state asm("dk_timer_state");
+extern u8 dk_timer_is_down asm("dk_timer_is_down");
 u32 func_0014ca10_7f0() asm("_Z17get_global_359e0cjjjj");
 void func_001991a8_7f0(s32, s32) asm("YS__SIGNAL__Call");
 void gap_0014c7f0() asm("gap_0014c7f0");
 void gap_0014c7f0() {
     if (func_0014ca10_7f0()) return;
-    switch (D_00349dfc) {
+    switch (dk_timer_state) {
     case 0:
         return;
     case 1:
-        D_00349dfc = 2;
+        dk_timer_state = 2;
         return;
     case 2:
         break;
     default:
         return;
     }
-    if (D_00349e00 == 1) {
-        D_00349df8 = D_00349df4 - (D_00349de8 - D_00349df0);
-        if (D_00349df8 > 0) return;
-        D_00349df8 = 0;
-        D_00349dfc = 0;
+    if (dk_timer_is_down == 1) {
+        dk_timer_count = dk_timer_limit - (dk_timer_frames - dk_timer_start_frame);
+        if (dk_timer_count > 0) return;
+        dk_timer_count = 0;
+        dk_timer_state = 0;
         func_001991a8_7f0(74, 0);
     } else {
-        D_00349df8 = D_00349de8 - D_00349df0;
-        if (D_00349df8 > 0x34bbf) {
-            D_00349df8 = 0x34bbf;
+        dk_timer_count = dk_timer_frames - dk_timer_start_frame;
+        if (dk_timer_count > 0x34bbf) {
+            dk_timer_count = 0x34bbf;
             return;
         }
-        if (D_00349df4 <= 0) return;
-        if (D_00349df8 < D_00349df4) return;
-        D_00349df8 = D_00349df4;
-        D_00349dfc = 0;
+        if (dk_timer_limit <= 0) return;
+        if (dk_timer_count < dk_timer_limit) return;
+        dk_timer_count = dk_timer_limit;
+        dk_timer_state = 0;
         func_001991a8_7f0(74, 0);
     }
 }
@@ -70,19 +70,19 @@ void gap_0014c7f0() {
 // 0014c8e0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0014c8e0 {
 void timer_clear_all(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15timer_clear_alljjjjjjjj");
-extern u8 D_00349de8 asm("D_00349de8");
+extern u8 dk_timer_frames asm("dk_timer_frames");
 extern u8 dk_timer_pause_flags asm("dk_timer_pause_flags");
-extern u8 D_00349df8 asm("D_00349df8");
-extern u8 D_00349dfc asm("D_00349dfc");
+extern u8 dk_timer_count asm("dk_timer_count");
+extern u8 dk_timer_state asm("dk_timer_state");
 /*TARGET 0014c8e0*/
 void timer_clear_all(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15timer_clear_alljjjjjjjj");
 void timer_clear_all(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32* r15 = (u32*)&D_00349de8;
-    u32* r14 = (u32*)&D_00349df8;
+    u32* r15 = (u32*)&dk_timer_frames;
+    u32* r14 = (u32*)&dk_timer_count;
     *r15 = 0;
     *r14 = 0;
     r15 = (u32*)&dk_timer_pause_flags;
-    r14 = (u32*)&D_00349dfc;
+    r14 = (u32*)&dk_timer_state;
     *r15 = 0;
     *r14 = 0;
 }
@@ -110,10 +110,10 @@ u32 dk__Timer__init() {
 
 // 0014c940 (was src/anon/batch_w10.cpp)
 namespace n0014c940 {
-extern s32 D_00349df4 asm("D_00349df4");
-extern u8 D_00349e00 asm("D_00349e00");
-extern s32 D_00349df8 asm("D_00349df8");
-extern s32 D_00349dfc asm("D_00349dfc");
+extern s32 dk_timer_limit asm("dk_timer_limit");
+extern u8 dk_timer_is_down asm("dk_timer_is_down");
+extern s32 dk_timer_count asm("dk_timer_count");
+extern s32 dk_timer_state asm("dk_timer_state");
 void Timer_setCountDown(u32) asm("_ZN2dk5Timer12setCountDownEj");
 /*TARGET 0014c940*/
 // 0x00123dd0: definition moved into src/anon/unit_00123990.cpp
@@ -127,19 +127,19 @@ void Timer_setCountDown(u32 n) asm("_ZN2dk5Timer12setCountDownEj");
 
 void Timer_setCountDown(u32 n) {
     n *= 60;
-    D_00349dfc = 0;
-    D_00349df8 = n;
-    D_00349e00 = 1;
-    D_00349df4 = n;
+    dk_timer_state = 0;
+    dk_timer_count = n;
+    dk_timer_is_down = 1;
+    dk_timer_limit = n;
 }
 }  // namespace n0014c940
 
 // 0014c970 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014c970 {
-extern u32 D_00349df4 asm("D_00349df4");
-extern u32 D_00349df8 asm("D_00349df8");
-extern u32 D_00349dfc asm("D_00349dfc");
-extern u32 D_00349e00 asm("D_00349e00");
+extern u32 dk_timer_limit asm("dk_timer_limit");
+extern u32 dk_timer_count asm("dk_timer_count");
+extern u32 dk_timer_state asm("dk_timer_state");
+extern u32 dk_timer_is_down asm("dk_timer_is_down");
 /*TARGET 0014c970*/
 // 0x00146e88: definition moved into src/anon/unit_00145600.cpp
 
@@ -148,19 +148,19 @@ void dk__Timer__setCountUp(u32 a0) asm("_Z21dk__Timer__setCountUpj");
 
 void dk__Timer__setCountUp(u32 a0) {
     a0 = a0 * 60;
-    *(u8*)&D_00349e00 = 0;
-    D_00349df4 = a0;
-    D_00349dfc = 0;
-    D_00349df8 = 0;
+    *(u8*)&dk_timer_is_down = 0;
+    dk_timer_limit = a0;
+    dk_timer_state = 0;
+    dk_timer_count = 0;
 }
 }  // namespace n0014c970
 
 // 0014c9a0 (was src/harata/libdk/timer.cpp)
 namespace dk { // method 0014c9a0
-extern u32 D_00349e00 asm("D_00349e00");
+extern u32 dk_timer_is_down asm("dk_timer_is_down");
 /*TARGET 0014c9a0*/
 u32 Timer::isDown() {
-    u32 v = *(u8*)&D_00349e00;
+    u32 v = *(u8*)&dk_timer_is_down;
     v ^= 0x1u;
     return (v < 1u);
 }
@@ -168,12 +168,12 @@ u32 Timer::isDown() {
 
 // 0014c9b8 (was src/anon/batch_w5.cpp)
 namespace dk { // method 0014c9b8
-extern u32 D_00349de8 asm("D_00349de8");
-extern u32 D_00349df0 asm("D_00349df0");
-extern u32 D_00349dfc asm("D_00349dfc");
+extern u32 dk_timer_frames asm("dk_timer_frames");
+extern u32 dk_timer_start_frame asm("dk_timer_start_frame");
+extern u32 dk_timer_state asm("dk_timer_state");
 void Timer::start() {
-    D_00349df0 = D_00349de8;
-    D_00349dfc = 1;
+    dk_timer_start_frame = dk_timer_frames;
+    dk_timer_state = 1;
 }
 }  // dk
 
@@ -219,8 +219,8 @@ u32 get_global_359e0c(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_359e0c
 
 // 0014ca20 (was src/anon/batch_w2.cpp)
 namespace n0014ca20 {
-extern u32 D_00349df8 asm("D_00349df8");
-extern u32 D_00349dfc asm("D_00349dfc");
+extern u32 dk_timer_count asm("dk_timer_count");
+extern u32 dk_timer_state asm("dk_timer_state");
 /*TARGET 0014ca20*/
 // 0x00143448: definition moved into src/anon/unit_00142c90.cpp
 
@@ -228,15 +228,15 @@ u32 dk__Timer__end(void) asm("dk__Timer__end");
 // 0x00143448: definition moved into src/anon/unit_00142c90.cpp
 
 u32 dk__Timer__end(void) {
-    u32 r = D_00349df8;
-    D_00349dfc = 0;
+    u32 r = dk_timer_count;
+    dk_timer_state = 0;
     return r;
 }
 }  // namespace n0014ca20
 
 // 0014ca38 (was src/anon/tiny.cpp)
 namespace n0014ca38 {
-extern u8 D_00349df8 asm("D_00349df8");
+extern u8 dk_timer_count asm("dk_timer_count");
 void timer_get_count(void*) asm("_Z15timer_get_countjjjj");
 /*TARGET 0014ca38*/
 // 0x0014ace8: definition moved into src/harata/libdk/fade.cpp
@@ -249,13 +249,13 @@ u32 timer_get_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(*(u32*)((u32)&D_00349df8));
+    return (u32)(*(u32*)((u32)&dk_timer_count));
 }
 }  // namespace n0014ca38
 
 // 0014ca48 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014ca48 {
-extern u8 D_00349de8 asm("D_00349de8");
+extern u8 dk_timer_frames asm("dk_timer_frames");
 u32 get_global_359e0c(...) asm("get_global_359e0c");
 /*TARGET 0014ca48*/
 // get_global_359e0c
@@ -267,9 +267,9 @@ u32 timer_tick(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r2 = ((u32(*)())get_global_359e0c)();
     if (r2 == 0u) {
-        r15 = *(u32*)((u32)&D_00349de8);
+        r15 = *(u32*)((u32)&dk_timer_frames);
         r15 = (u32)((s32)r15 + (1));
-        *(u32*)((u32)&D_00349de8) = r15;
+        *(u32*)((u32)&dk_timer_frames) = r15;
     }
     return r2;
 }

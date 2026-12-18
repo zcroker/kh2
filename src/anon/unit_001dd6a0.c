@@ -14,7 +14,7 @@ typedef struct Node {
     struct Node* next;
 } Node;
 typedef struct { Node* head; Node* tail; } NodeList;
-extern s32 D_00352ae8;
+extern s32 ryj_effect_count;
 struct Alloc;
 typedef struct {
     void* (*alloc)(struct Alloc*, s32, s32);
@@ -42,12 +42,12 @@ void ryj__EFFECT__SortEffect(void)
     Node* n;
     s32 i;
     f32 farZ;
-    if (D_00352ae8 < 2) return;
+    if (ryj_effect_count < 2) return;
     farZ = 1000000.0f;
     n = 0;
     i = 0;
-    nodes = (Node**)ryj_effect_allocator->vt->alloc(ryj_effect_allocator, D_00352ae8 * 4, 0);
-    keys = (f32*)ryj_effect_allocator->vt->alloc(ryj_effect_allocator, D_00352ae8 * 4, 0);
+    nodes = (Node**)ryj_effect_allocator->vt->alloc(ryj_effect_allocator, ryj_effect_count * 4, 0);
+    keys = (f32*)ryj_effect_allocator->vt->alloc(ryj_effect_allocator, ryj_effect_count * 4, 0);
     view = (Vec*)(kn__getCamera(0) + 16);
     for (; (n = nextNode(n)) != 0; i++) {
         s32 v;
@@ -74,10 +74,10 @@ void ryj__EFFECT__SortEffect(void)
             keys[i] = 0.0f;
         }
     }
-    ryj__qsort_effect(nodes, keys, 0, D_00352ae8 - 1);
+    ryj__qsort_effect(nodes, keys, 0, ryj_effect_count - 1);
     ryj_effect_list.head = 0;
     ryj_effect_list.tail = 0;
-    for (i = 0; i < D_00352ae8; i++) {
+    for (i = 0; i < ryj_effect_count; i++) {
         Node* p = nodes[i];
         if (ryj_effect_list.tail == 0) {
             ryj_effect_list.tail = p;

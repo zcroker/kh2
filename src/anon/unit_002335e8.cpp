@@ -926,7 +926,7 @@ u32 func_00234768(void) { return D_01dae440; }
 
 // 00234778 (was src/anon/tiny.cpp)
 namespace n00234778 {
-extern u32 D_01dae444 asm("D_01dae444");
+extern u32 yi_mcard_format_result asm("yi_mcard_format_result");
 /*TARGET 00234778*/
 // 0x0022d7d8: definition moved into src/anon/unit_0022d358.cpp
 
@@ -938,7 +938,7 @@ u32 YI__MCARD__GetResultFormat(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(D_01dae444);
+    return (u32)(yi_mcard_format_result);
 }
 }  // namespace n00234778
 
@@ -1002,7 +1002,7 @@ u32 YI__MCARD__GetResultDelete(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_
 
 // 002347d8 (was src/anon/tiny.cpp)
 namespace n002347d8 {
-extern u32 D_01dae45c asm("D_01dae45c");
+extern u32 yi_mcard_read_result asm("yi_mcard_read_result");
 /*TARGET 002347d8*/
 u32 YI__MCARD__GetResultRead(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YI__MCARD__GetResultReadjjjj");
 u32 YI__MCARD__GetResultRead(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe45c
@@ -1010,7 +1010,7 @@ u32 YI__MCARD__GetResultRead(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1d
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(D_01dae45c);
+    return (u32)(yi_mcard_read_result);
 }
 }  // namespace n002347d8
 
@@ -1187,8 +1187,8 @@ namespace n00234a30 {
    its own block; the shared `yi_mcard_cmd_step = 0` after the switch is only for the other cases). */
 extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
-extern s32 D_01dae400 asm("D_01dae400");
-extern s32 D_01dae404 asm("D_01dae404");
+extern s32 yi_mcard_retry_count asm("yi_mcard_retry_count");
+extern s32 yi_mcard_retry_wait asm("yi_mcard_retry_wait");
 extern s32 yi_mcard_cmd_path asm("yi_mcard_cmd_path");
 extern s32 D_01dae40c asm("D_01dae40c");
 extern s32 D_01dae410 asm("D_01dae410");
@@ -1215,8 +1215,8 @@ void func_00234a30(void) {
             McEnt* e = &yi_mcard_queue[t];
             yi_mcard_cmd_type = 1;
             yi_mcard_cmd_step = 0;
-            D_01dae400 = 3;
-            D_01dae404 = 0;
+            yi_mcard_retry_count = 3;
+            yi_mcard_retry_wait = 0;
             mcard_port = e->a;
             mcard_slot = e->b;
             yi_mcard_cmd_callback = e->c;
@@ -1258,8 +1258,8 @@ void func_00234a30(void) {
             yi_mcard_cmd_callback = e->c;
             yi_mcard_cmd_id = e->id;
             yi_mcard_cmd_step = 0;
-            D_01dae400 = 0;
-            D_01dae404 = 0;
+            yi_mcard_retry_count = 0;
+            yi_mcard_retry_wait = 0;
             yi_mcard_queue_tail = (t + 1) & 63;
             return; }
         case 5: {
@@ -1271,8 +1271,8 @@ void func_00234a30(void) {
             yi_mcard_cmd_callback = e->c;
             yi_mcard_cmd_id = e->id;
             yi_mcard_cmd_step = 0;
-            D_01dae400 = 0;
-            D_01dae404 = 0;
+            yi_mcard_retry_count = 0;
+            yi_mcard_retry_wait = 0;
             yi_mcard_queue_tail = (t + 1) & 63;
             return; }
         case 6: {
@@ -1380,8 +1380,8 @@ void func_00234a30(void) {
         yi_mcard_cmd_type = 1;
         D_01dae420.timer = D_01dae420.interval;
         yi_mcard_cmd_step = 0;
-        D_01dae400 = 0;
-        D_01dae404 = 0;
+        yi_mcard_retry_count = 0;
+        yi_mcard_retry_wait = 0;
         mcard_port = port;
         mcard_slot = slot;
         yi_mcard_cmd_callback = 0;

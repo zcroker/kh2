@@ -131,7 +131,7 @@ void ryj__EFFECT_DATA__Shift(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001dc1f8 manual (gap: C2 copy of the ctor 0x1dc278)
 namespace n001dc1f8 {
 extern void* ryj_effect_list[2] asm("ryj_effect_list");
-extern s32 D_00352ae8 asm("D_00352ae8");
+extern s32 ryj_effect_count asm("ryj_effect_count");
 extern u8 ryj_effect_vtable asm("ryj_effect_vtable");
 void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) asm("func_001dc1f8");
 void func_001dc1f8(RyjEffectObj* p, s32 flags, s32 type) {
@@ -154,14 +154,14 @@ void func_001dc1f8(RyjEffectObj* p, s32 flags, s32 type) {
     }
     p->flags = flags;
     p->type = type;
-    D_00352ae8++;
+    ryj_effect_count++;
 }
 }  // namespace n001dc1f8
 
 // ---- 001dc278 from src/anon/sweep_001dc278_nsa.cpp
 namespace n001dc278 {
 extern void* ryj_effect_list[2] asm("ryj_effect_list");
-extern s32 D_00352ae8 asm("D_00352ae8");
+extern s32 ryj_effect_count asm("ryj_effect_count");
 extern u8 ryj_effect_vtable asm("ryj_effect_vtable");
 void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) asm("_Z19ryj__EFFECT__EFFECTPhii");
 void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 flags, s32 type) {
@@ -184,7 +184,7 @@ void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 flags, s32 type) {
     }
     p->flags = flags;
     p->type = type;
-    D_00352ae8++;
+    ryj_effect_count++;
 }
 }  // namespace n001dc278
 
@@ -207,7 +207,7 @@ void ppp_part_mng_free_checked(void*) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(void*) asm("pppDeleteMng");
 void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 extern EFFLIST ryj_effect_list asm("ryj_effect_list");
-extern s32 D_00352ae8 asm("D_00352ae8");
+extern s32 ryj_effect_count asm("ryj_effect_count");
 extern u8 ryj_effect_vtable[] asm("ryj_effect_vtable");
 void func_001dc2f8(EFF* o) asm("func_001dc2f8");
 void func_001dc2f8(EFF* o) {
@@ -217,7 +217,7 @@ void func_001dc2f8(EFF* o) {
         pppDeleteMng(o->f28);
     }
     ryj_effect_list.Remove(o);
-    D_00352ae8--;
+    ryj_effect_count--;
 }
 void func_001dc3b0(RyjEffectObj* o) asm("func_001dc3b0");
 void func_001dc3b0(RyjEffectObj* o) {
@@ -227,7 +227,7 @@ void func_001dc3b0(RyjEffectObj* o) {
         pppDeleteMng((void*)o->mng);
     }
     list_unlink_off40(&ryj_effect_list, o);
-    D_00352ae8--;
+    ryj_effect_count--;
 }
 }  // namespace n001dc2f8
 
@@ -238,7 +238,7 @@ void pppDeleteMng(void*) asm("pppDeleteMng");
 void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 void ryj__EFFECT__operator_delete(void*) asm("ryj__EFFECT__operator_delete");
 extern u8 ryj_effect_list[] asm("ryj_effect_list");
-extern s32 D_00352ae8 asm("D_00352ae8");
+extern s32 ryj_effect_count asm("ryj_effect_count");
 extern u8 ryj_effect_vtable[] asm("ryj_effect_vtable");
 void ryj__EFFECT__dtor(RyjEffectObj* o) asm("ryj__EFFECT__dtor");
 void ryj__EFFECT__dtor(RyjEffectObj* o) {
@@ -248,7 +248,7 @@ void ryj__EFFECT__dtor(RyjEffectObj* o) {
         pppDeleteMng((void*)o->mng);
     }
     list_unlink_off40(ryj_effect_list, o);
-    D_00352ae8--;
+    ryj_effect_count--;
     ryj__EFFECT__operator_delete(o);
 }
 }  // namespace n001dc418
@@ -815,7 +815,7 @@ extern Obj1dc* ryj_effect_allocator asm("ryj_effect_allocator");
 extern s32 D_01d5bb04 asm("D_01d5bb04");
 extern s32 D_01d5bb08 asm("D_01d5bb08");
 extern Pair1dc ryj_effect_list asm("ryj_effect_list");
-extern s32 D_00352ae8 asm("D_00352ae8");
+extern s32 ryj_effect_count asm("ryj_effect_count");
 void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, u32 s0, u32 s1, u32 s2, u64 c,
                    u64 d0, u64 d1, u64 d2, u64 d3, u64 d4, u64 d5) asm("pppInitPartRender");
 void ryj__EFFECT__Init(Obj1dc* o, s32 a, s32 b) asm("ryj__EFFECT__Init");
@@ -828,7 +828,7 @@ void ryj__EFFECT__Init(Obj1dc* o, s32 a, s32 b) {
     Pair1dc* p = &ryj_effect_list;
     p->a = 0;
     p->b = 0;
-    D_00352ae8 = 0;
+    ryj_effect_count = 0;
 }
 }  // namespace n001dcdb8
 
@@ -997,10 +997,10 @@ u32 ryj__EFFECT__Monochrome(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001dd220 {
 typedef RyjEffectObj EFF;  // next at 0x28
 extern EFF* ryj_effect_list[2] asm("ryj_effect_list");
-extern s32 D_00352ae8 asm("D_00352ae8");
+extern s32 ryj_effect_count asm("ryj_effect_count");
 extern void* ryj_effect_allocator asm("ryj_effect_allocator");
 s32 func_001dd220(void) asm("func_001dd220");
-s32 func_001dd220(void) { return D_00352ae8; }
+s32 func_001dd220(void) { return ryj_effect_count; }
 void* func_001dd230(void) asm("func_001dd230");
 void* func_001dd230(void) { return ryj_effect_allocator; }
 EFF* func_001dd240(EFF* e) asm("func_001dd240");
@@ -1017,7 +1017,7 @@ EFF* func_001dd268(EFF* e) {
     EFF* p;
     if (!e) p = ryj_effect_list[0];
     else p = e;
-    for (s32 i = 0; i < D_00352ae8 - 1; i++) {
+    for (s32 i = 0; i < ryj_effect_count - 1; i++) {
         EFF* h = ryj_effect_list[0];
         p = p->next;
         if (!p) p = h;

@@ -340,7 +340,7 @@ s32 YS__OBJ__is_exist(u32) asm("_Z17YS__OBJ__is_existjjjj");
 void friend_obj_list_compact(void) asm("friend_obj_list_compact");
 void kn__Friend__calc_formation(void) asm("kn__Friend__calc_formation");
 extern Chara* kn_friend_party_chara[3] asm("kn_friend_party_chara");
-extern Tgt D_003417b0 asm("D_003417b0");
+extern Tgt friend_leader_target asm("friend_leader_target");
 extern u32 D_003417c4 asm("D_003417c4");
 extern u8 D_003a9250[] asm("D_003a9250");
 extern u8 kn_friend_warp_points[] asm("kn_friend_warp_points");
@@ -360,13 +360,13 @@ void kn__Friend__pre_friend_proc(void) {
     Chara* lead = kn_friend_party_chara[0];
     if (lead) {
         if (TgtValid(&lead->tgt)) {
-            D_003417b0 = kn_friend_party_chara[0]->tgt;
+            friend_leader_target = kn_friend_party_chara[0]->tgt;
         }
         if (!(kn_friend_party_chara[0]->x160 & 0x4000)) {
             s6 = kn__PositionBuffer__entry(kn_friend_warp_points, YS__OBJ__get_pos(kn_friend_party_chara[0]));
         }
     }
-    Tgt* t = &D_003417b0;
+    Tgt* t = &friend_leader_target;
     if (t->w[2] || !TgtValid(t) || !kn__Friend__is_active_enemy_target(t)) func_00190128(t);
     s32 i;
     for (i = 1; i < 3; i++) {
@@ -475,7 +475,7 @@ extern Vec4 D_00341720[3] asm("D_00341720");
 extern Vec4 D_00341750[3] asm("D_00341750");
 extern u8 D_00341700 asm("D_00341700");
 extern u32 D_00341780 asm("D_00341780");
-extern u8 D_003417b0[] asm("D_003417b0");
+extern u8 friend_leader_target[] asm("friend_leader_target");
 /*TARGET 001123f0*/
 void kn__Friend__Init(void) asm("kn__Friend__Init");
 void kn__Friend__Init(void) {
@@ -491,7 +491,7 @@ void kn__Friend__Init(void) {
     D_00341700 = 0;
     D_00341780 = 2;
     friend_obj_list_clear();
-    func_00190128(D_003417b0);
+    func_00190128(friend_leader_target);
     kn__ObjObserver__Init();
     kn__EffectObserver__Init();
 }
@@ -583,7 +583,7 @@ u32 kn__Friend__getSaveRamByte0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001125d8 {
 struct S20 { u32 w[5]; };
 struct Obj { u8 pad[2548]; S20 s; u8 pad2[2940-2548-20]; u32 flags; };
-extern S20 D_003417b0 asm("D_003417b0");
+extern S20 friend_leader_target asm("friend_leader_target");
 void func_00190128(S20*) asm("func_00190128");
 s32 func_00190140(S20*) asm("func_00190140");
 void kn__Friend__searchEnemy_playerAttacker(Obj*, S20*, S20*) asm("kn__Friend__searchEnemy_playerAttacker");
@@ -598,7 +598,7 @@ void kn__Friend__setTarget(Obj* o, s32 mode, S20* src) {
     switch (mode) {
     case 0: break;
     case 1: o->s = *src; break;
-    case 2: o->s = D_003417b0; break;
+    case 2: o->s = friend_leader_target; break;
     case 3: func_00190128(&o->s); kn__Friend__searchEnemy_playerAttacker(o, &o->s, &o->s); break;
     }
     if (!IsValid(&o->s)) func_00190128(&o->s);
@@ -1274,12 +1274,12 @@ void func_00190128(void*) asm("func_00190128");
 extern W1878H kn_friend_warp_points asm("kn_friend_warp_points");
 extern W1878E D_00341750[3] asm("D_00341750");
 extern W1878E D_00341720[3] asm("D_00341720");
-extern u8 D_003417b0[] asm("D_003417b0");
+extern u8 friend_leader_target[] asm("friend_leader_target");
 /*TARGET 00113470*/
 void kn__Friend__static_init_and_destroy(int a, int b) asm("_Z35kn__Friend__static_init_and_destroyii");
 void kn__Friend__static_init_and_destroy(int a, int b) {
     if (b == 0xffff && a == 1) kn_position_buffer_reset_thunk(&kn_friend_warp_points);
-    if (b == 0xffff && a == 1) func_00190128(D_003417b0);
+    if (b == 0xffff && a == 1) func_00190128(friend_leader_target);
     if (b == 0xffff && a == 0) {
         if (D_00341750) {
             W1878E* e = D_00341750 + 3;

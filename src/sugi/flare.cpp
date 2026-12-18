@@ -95,7 +95,7 @@ struct FIELD_COLS {
 extern "C" {
 extern u8* D_003633c8;          // the task
 extern void* ys_player;
-FLARE_POOL* D_01e2bfa0;
+FLARE_POOL* flare_pool;
 s32 D_01e2bfa4;
 s32 YS__OBJ__is_exist(void*);
 void* func_0016bba8(void*, s32, void*);
@@ -136,8 +136,8 @@ void func_002e92e8(void*) {
 }
 
 void Ts__ExecAllFlareFinalizer(void*) {
-    delete D_01e2bfa0;
-    D_01e2bfa0 = 0;
+    delete flare_pool;
+    flare_pool = 0;
     D_003633c8 = 0;
 }
 
@@ -194,14 +194,14 @@ void FLARE::Init() {
         u8* t = CreateTask(1, 0x501e, func_002e92e8);
         D_003633c8 = t;
         *(void (**)(void*))(t + 0x30) = Ts__ExecAllFlareFinalizer;
-        FLARE_POOL** pp = &D_01e2bfa0;
+        FLARE_POOL** pp = &flare_pool;
         FLARE_POOL* p = new FLARE_POOL;
         s32 i;
         for (i = 0; i < 30; i++) p->free[i] = i;
         p->count = 30;
         *pp = p;
     }
-    FLARE_POOL* q = D_01e2bfa0;
+    FLARE_POOL* q = flare_pool;
     D_01e2bfa4 = 0;
     s32 j;
     for (j = 0; j < 30; j++) q->free[j] = j;
@@ -214,7 +214,7 @@ extern "C" {
 
 // The next object in use after p (0: the first).
 FLARE_OBJ* Ts__FLARE__next(FLARE_OBJ* p) {
-    FLARE_POOL* pool = D_01e2bfa0;
+    FLARE_POOL* pool = flare_pool;
     FLARE_OBJ* q = p ? p + 1 : pool->item;
     while (q < pool->item + 30) {
         s32 idx = q - pool->item;
@@ -231,7 +231,7 @@ FLARE_OBJ* Ts__FLARE__next(FLARE_OBJ* p) {
 namespace Ts {
 
 u32 FLARE::IsEmpty() {
-    return D_01e2bfa0->count == 30;
+    return flare_pool->count == 30;
 }
 
 }  // namespace Ts
@@ -240,7 +240,7 @@ extern "C" {
 
 FLARE_OBJ* Ts__FLARE__Alloc(void) {
     D_01e2bfa4++;
-    FLARE_POOL* p = D_01e2bfa0;
+    FLARE_POOL* p = flare_pool;
     p->count--;
     FLARE_OBJ* obj = &p->item[p->free[p->count]];
     new (obj) FLARE_OBJ;
@@ -248,7 +248,7 @@ FLARE_OBJ* Ts__FLARE__Alloc(void) {
 }
 
 void Ts__FLARE__Free(FLARE_OBJ* e) {
-    FLARE_POOL* p = D_01e2bfa0;
+    FLARE_POOL* p = flare_pool;
     D_01e2bfa4--;
     s32 n = p->count;
     s32* s = (s32*)((u8*)(n * 4) + (u32)p->free);

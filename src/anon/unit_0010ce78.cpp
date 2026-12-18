@@ -76,19 +76,19 @@ s32 func_0010cdd8(u8* o)
 
 // 0010ce78 (was src/anon/batch_w1564.cpp)
 namespace n0010ce78 {
-extern s32 D_003417b0 asm("D_003417b0");
+extern s32 friend_leader_target asm("friend_leader_target");
 s32 TARGET_is_exist_00190140(void*) asm("_ZNK2YS6TARGET8is_existEv");
 typedef struct S0_0010ce78 { u8 pad[0x9f4]; s32 f; } S0_0010ce78;
 static inline u8 h0_0010ce78(void) {
     u8 r = 0;
-    if (TARGET_is_exist_00190140(&D_003417b0)) r = D_003417b0 != 0;
+    if (TARGET_is_exist_00190140(&friend_leader_target)) r = friend_leader_target != 0;
     return r;
 }
 /*TARGET 0010ce78*/
 s32 kn__Friend__checkLostTarget_together(S0_0010ce78* p) asm("kn__Friend__checkLostTarget_together");
 s32 kn__Friend__checkLostTarget_together(S0_0010ce78* p) {
     if (!h0_0010ce78()) return 0;
-    s32 d = D_003417b0;
+    s32 d = friend_leader_target;
     if (d != 0 && p->f == d) return 0;
     return 1;
 }
@@ -301,7 +301,7 @@ struct QW { f32 x, y, z, w;
 struct Tgt { s32 a, b, c, d, e; };
 struct Hit { s32 p0; f32 r; s32 p8; s32 z; QW v; Hit() { z = 0; } };
 struct Act { u8 pad[0xb60]; s32 b60; };
-extern Tgt D_003417b0 asm("D_003417b0");
+extern Tgt friend_leader_target asm("friend_leader_target");
 extern Act* kn_friend_party_chara asm("kn_friend_party_chara");
 f32 kn__FriendPersonality__getSearchEnemyRange(s32) asm("kn__FriendPersonality__getSearchEnemyRange");
 f32 kn__FriendPersonality__getStayDistance(s32) asm("kn__FriendPersonality__getStayDistance");
@@ -335,9 +335,9 @@ void func_0010d468(Act* self, s32 a1, Tgt* out) {
         *out = it;
         return;
     }
-    if (kn__Friend__is_active_enemy_target(&D_003417b0)) {
+    if (kn__Friend__is_active_enemy_target(&friend_leader_target)) {
         QW pos(*YS__OBJ__get_pos(self));
-        s32 id = D_003417b0.a;
+        s32 id = friend_leader_target.a;
         f32 r = kn__FriendPersonality__getSearchEnemyRange(self->b60);
         kn__Friend__setAttackTarget(id, out, &pos, r);
     }

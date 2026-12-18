@@ -46,7 +46,7 @@ extern "C" u32 D_0035ee6c;
 extern "C" u32 D_0035ee7c;
 extern "C" u32 D_0035ee78;
 extern "C" u32 D_0035ee80;
-extern "C" u32 D_0035ee70;
+extern "C" u32 cana_new_marks;
 extern "C" u32 D_0035ee74;
 extern "C" u32 cana_top_sel;
 extern "C" u32 cana_sel;
@@ -63,7 +63,7 @@ void Tz__CANA__isExistAll(void) {
   if (call4_w256(D_0035ee78)) return;
   if (call4_w256(D_0035ee80)) return;
   for (s32 i = 0; i < 4; i++) {
-    if (call4_w256(D_0035ee70 + i * 432)) return;
+    if (call4_w256(cana_new_marks + i * 432)) return;
     if (call4_w256(D_0035ee74 + i * 432)) return;
   }
   if (iscreated_w256(cana_top_sel)) return;
@@ -118,7 +118,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035ebb8[] asm("D_0035ebb8");
 extern u8* cana_layout asm("cana_layout");
-extern u8* D_0035ee64 asm("D_0035ee64");
+extern u8* cana_lay_msg asm("cana_lay_msg");
 extern u32 cana_top_sel asm("cana_top_sel");
 extern Sys251* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 D_00372608 asm("D_00372608");
@@ -174,9 +174,9 @@ void Tz__CANA__Setup(void)
     p = dk_obj2d_heap->heap->vt->alloc(dk_obj2d_heap->heap, 76, 0);
     ((DkSprite*)p)->flags = 0;
     *(u8**)p = D_0035ebb8;
-    D_0035ee64 = p;
+    cana_lay_msg = p;
     Tz__LayMsg__create(p, 30003, cana_layout, &D_00372608, &D_00372630, -1, 0, 0);
-    laybase_set_field48(D_0035ee64, 2);
+    laybase_set_field48(cana_lay_msg, 2);
     func_00252180();
     sel = func_00252428();
     Tz__CANA__CreateMapBlackPerl();
@@ -498,7 +498,7 @@ struct VObj { void (**vt)(VObj*); };
 extern void* cana_top_sel asm("cana_top_sel");
 extern void* cana_sel asm("cana_sel");
 extern void* cana_layout asm("cana_layout");
-extern VObj* D_0035ee64 asm("D_0035ee64");
+extern VObj* cana_lay_msg asm("cana_lay_msg");
 extern VObj* cana_msg_cursor asm("cana_msg_cursor");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
@@ -544,8 +544,8 @@ void Tz__CANA__Draw(void) {
         if (func_0028acc8(cana_sel) && !func_0028acb8(cana_sel)) {
             func_0028aa40(cana_sel);
         }
-        if (D_0035ee64 && dk_obj2d_is_registered(D_0035ee64)) {
-            D_0035ee64->vt[5](D_0035ee64);
+        if (cana_lay_msg && dk_obj2d_is_registered(cana_lay_msg)) {
+            cana_lay_msg->vt[5](cana_lay_msg);
         }
         if (cana_msg_cursor && dk_obj2d_is_registered(cana_msg_cursor)) {
             cana_msg_cursor->vt[5](cana_msg_cursor);
@@ -645,16 +645,16 @@ void to_28dbf8_entry8_b(s32 i) {  // to_28dbf8_entry8_b
 namespace n00251ec8 {
 // fprintf_stream_va
 
-extern u32 D_0035ee64 asm("D_0035ee64");
+extern u32 cana_lay_msg asm("cana_lay_msg");
 s32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 D_00372668[] asm("D_00372668");
 void Tz__LayMsg__setMsg_2(u32, u32, u32) asm("Tz__LayMsg__setMsg_2");
 /*TARGET 00251ec8*/
 void cana_set_msg_by_index(s32 i) asm("cana_set_msg_by_index");
 void cana_set_msg_by_index(s32 i) {
-    if (D_0035ee64 && dk_obj2d_is_registered(D_0035ee64)) {
+    if (cana_lay_msg && dk_obj2d_is_registered(cana_lay_msg)) {
         u32 v = D_00372668[i];
-        Tz__LayMsg__setMsg_2(D_0035ee64, v, 0);
+        Tz__LayMsg__setMsg_2(cana_lay_msg, v, 0);
     }
 }
 }  // namespace n00251ec8
@@ -823,7 +823,7 @@ struct Sub30 { u8 pad[184]; u32 flags; void SetF() { flags |= 8; } };
 struct Obj30 { u8 pad[24]; Sub30 sub; u8 pad2[405 - 24 - 188]; u8 on; u8 pad3[26]; void SetOn() { on = 1; } };
 
 namespace n00252208 {
-extern Obj30* D_0035ee70 asm("D_0035ee70");
+extern Obj30* cana_new_marks asm("cana_new_marks");
 extern u32 cana_layout asm("cana_layout");
 extern u8 D_00372608[] asm("D_00372608");
 extern u8 D_00372610[][8] asm("D_00372610");
@@ -839,9 +839,9 @@ void Tz__CANA__CreateNewMark(void)
         if (!func_00252098(i)) continue;
         u32 b = i + 8;
         if (bits[b >> 5] & (1 << (b & 31))) continue;
-        Tz__LaySeq__create(&D_0035ee70[i], 30012, 2, 2, cana_layout, D_00372608, D_00372610[i], 23, 0);
-        D_0035ee70[i].SetOn();
-        Sub30* sb = &D_0035ee70[i].sub;
+        Tz__LaySeq__create(&cana_new_marks[i], 30012, 2, 2, cana_layout, D_00372608, D_00372610[i], 23, 0);
+        cana_new_marks[i].SetOn();
+        Sub30* sb = &cana_new_marks[i].sub;
         sb->SetF();
     }
 }
@@ -965,7 +965,7 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 // 0x0024c898: definition moved into src/anon/unit_0024ba58.cpp
 u8* func_001058e8(void) asm("func_001058e8");
-extern u8* D_0035ee70 asm("D_0035ee70");
+extern u8* cana_new_marks asm("cana_new_marks");
 /*TARGET 00252660*/
 void Tz__CANA__SetNewFlag(s32 i) asm("Tz__CANA__SetNewFlag");
 void Tz__CANA__SetNewFlag(s32 i)
@@ -975,8 +975,8 @@ void Tz__CANA__SetNewFlag(s32 i)
     u32 m = 1 << (k & 31);
     u32 w = bits[k >> 5];
     if (!(w & m)) bits[k >> 5] = w | m;
-    if (dk_obj2d_is_registered(D_0035ee70 + i * 432)) {
-        u8* o = D_0035ee70 + i * 432;
+    if (dk_obj2d_is_registered(cana_new_marks + i * 432)) {
+        u8* o = cana_new_marks + i * 432;
         if (((DkSprite*)o)->anim != 24) func_00138c10(o, 24);
     }
 }

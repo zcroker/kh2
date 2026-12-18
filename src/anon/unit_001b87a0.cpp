@@ -44,10 +44,10 @@ void u_tail0_001b87b0(void) asm("_Z16u_tail0_001b87b0v");
 void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
 void YS__WORLDFLAG__exec_updated(void) asm("YS__WORLDFLAG__exec_updated");
 struct B288 { u32 w[8]; u8 _20[255]; u8 flag; };
-extern B288 D_0032fb68 asm("D_0032fb68");
+extern B288 ys_worldflag_bits asm("ys_worldflag_bits");
 void u_tail0_001b87b0(void) asm("_Z16u_tail0_001b87b0v");
 void u_tail0_001b87b0(void) {
-    B288* b = &D_0032fb68;
+    B288* b = &ys_worldflag_bits;
     u32* w = b->w;
     for (s32 i = 7; i >= 0;) {
         *w = 0;
@@ -78,14 +78,14 @@ namespace n001b8838 {
 // 0x001ae0a0: definition moved into src/anon/unit_001ada38.cpp
 
 struct Q18 { u32 bits[8]; u8 queue[255]; u8 count; };
-extern Q18 D_0032fb68 asm("D_0032fb68");
+extern Q18 ys_worldflag_bits asm("ys_worldflag_bits");
 s32 func_001b8958(s32) asm("func_001b8958");
 u8* YS__WORLDFLAG__Get(s32) asm("YS__WORLDFLAG__Get");
 s32 func_00181550(void) asm("func_00181550");
 void YS__WORLDFLAG__Set(s32 code) asm("YS__WORLDFLAG__Set");
 void YS__WORLDFLAG__Set(s32 code)
 {
-    Q18* q = &D_0032fb68;
+    Q18* q = &ys_worldflag_bits;
     switch (code) {
     case 37:
         if (func_001b8958(115)) return;
@@ -100,7 +100,7 @@ void YS__WORLDFLAG__Set(s32 code)
         if (func_001b8958(114)) return;
         break;
     }
-    u32* w = &D_0032fb68.bits[(u32)code >> 5];
+    u32* w = &ys_worldflag_bits.bits[(u32)code >> 5];
     u32 v = *w;
     u32 m = 1 << (code & 31);
     if (v & m) return;
@@ -112,12 +112,12 @@ void YS__WORLDFLAG__Set(s32 code)
 
 // 001b8958 (was src/anon/auto200_999.cpp)
 namespace n001b8958 {
-extern u8 D_0032fb68 asm("D_0032fb68");
+extern u8 ys_worldflag_bits asm("ys_worldflag_bits");
 u32 WORLDFLAG_Check(s32 a0) asm("_ZN2YS9WORLDFLAG5CheckEi");
 u32 WORLDFLAG_Check(s32 a0) {
     u32 v = (u32)a0;
     u32 idx = v >> 5;
-    u32 *p = (u32 *)((u8 *)&D_0032fb68 + (idx << 2));
+    u32 *p = (u32 *)((u8 *)&ys_worldflag_bits + (idx << 2));
     u32 bit = v & 31;
     u32 val = *p;
     u32 mask = 1u << bit;
@@ -290,13 +290,13 @@ void YS__WORLDFLAG__ProgressCallback(u32 key) {
 
 // 001b8d60 (was src/anon/batch_w12.cpp)
 namespace n001b8d60 {
-extern u8 D_0032fb68[] asm("D_0032fb68");
+extern u8 ys_worldflag_bits[] asm("ys_worldflag_bits");
 u8 YS__WORLDFLAG__GetUpdateFlag(u8* dst) asm("YS__WORLDFLAG__GetUpdateFlag");
 u8 YS__WORLDFLAG__GetUpdateFlag(u8* dst) {
     s32 i;
-    u8 n = D_0032fb68[287];
-    D_0032fb68[287] = 0;
-    for (i = 0; i < n; i++) dst[i] = D_0032fb68[32 + i];
+    u8 n = ys_worldflag_bits[287];
+    ys_worldflag_bits[287] = 0;
+    for (i = 0; i < n; i++) dst[i] = ys_worldflag_bits[32 + i];
     return n;
 }
 }  // namespace n001b8d60

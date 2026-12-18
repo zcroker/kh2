@@ -28,11 +28,11 @@
 // ---- 0x0015a810 (src/anon/batch_w12.cpp)
 namespace n0015a810 {
 void* func_001050c8(void) asm("func_001050c8");
-extern s32 D_0034aa90 asm("D_0034aa90");
+extern s32 dk_blind_collision_buf asm("dk_blind_collision_buf");
 void dk__BlindCollision__init(void) asm("dk__BlindCollision__init");
 void dk__BlindCollision__init(void) {
     void* a = func_001050c8();
-    D_0034aa90 = (*(s32 (**)(void*, s32, s32))*(void**)a)(a, 0x800, 0);
+    dk_blind_collision_buf = (*(s32 (**)(void*, s32, s32))*(void**)a)(a, 0x800, 0);
 }
 }  // namespace n0015a810
 
@@ -40,14 +40,14 @@ void dk__BlindCollision__init(void) {
 namespace n0015a850 {
 ObjCommon_001050c8* func_001050c8(void) asm("func_001050c8");
 ObjCommon_001050c8* func_001050c8(void) asm("func_001050c8");
-extern u32 D_0034aa90 asm("D_0034aa90");
+extern u32 dk_blind_collision_buf asm("dk_blind_collision_buf");
 void dk__BlindCollision__exit() asm("dk__BlindCollision__exit");
 void dk__BlindCollision__exit() {
-    u32 v = D_0034aa90;
+    u32 v = dk_blind_collision_buf;
     if (v != 0) {
         Obj0015a850* o = func_001050c8();
-        o->vtbl->fn4(o, D_0034aa90);
-        D_0034aa90 = 0;
+        o->vtbl->fn4(o, dk_blind_collision_buf);
+        dk_blind_collision_buf = 0;
     }
 }
 }  // namespace n0015a850
@@ -55,12 +55,12 @@ void dk__BlindCollision__exit() {
 // ---- 0x0015a8a0 (src/anon/batch_w9.cpp)
 namespace n0015a8a0 {
 u32 YS__OBJ__collect_collisions18(u32, u32) asm("YS__OBJ__collect_collisions18");
-extern u32 D_0034aa90 asm("D_0034aa90");
+extern u32 dk_blind_collision_buf asm("dk_blind_collision_buf");
 extern u32 D_0034aa94 asm("D_0034aa94");
 void bc_make(void) asm("_ZN2dk14BlindCollision4makeEv");
 void bc_make(void) asm("_ZN2dk14BlindCollision4makeEv");
 void bc_make(void) {
-    D_0034aa94 = YS__OBJ__collect_collisions18(D_0034aa90, 64);
+    D_0034aa94 = YS__OBJ__collect_collisions18(dk_blind_collision_buf, 64);
 }
 }  // namespace n0015a8a0
 
@@ -88,7 +88,7 @@ struct W1959V {
 } __attribute__((aligned(16)));
 struct W1959Sphere { W1959V c; f32 r; };
 struct W1959Item { u32 pad0; f32 r; u32 pad8[2]; W1959V c; };
-extern W1959Item* D_0034aa90 asm("D_0034aa90");
+extern W1959Item* dk_blind_collision_buf asm("dk_blind_collision_buf");
 extern s32 D_0034aa94 asm("D_0034aa94");
 s32 vec3_distance(W1959Sphere*, W1959V*, f32*) asm("vec3_distance");
 s32 sphere_segment_collide(W1959Sphere*, W1959V*, W1959V*) asm("sphere_segment_collide");
@@ -100,7 +100,7 @@ s32 blind_collision_test_segment(W1959V* seg, W1959V* out) {
     W1959V d;
     d.sub(seg[1], seg[0]);
     f32 len = d.length();
-    W1959Item* it = D_0034aa90;
+    W1959Item* it = dk_blind_collision_buf;
     s32 found = 0;
     s32 i;
     for (i = 0; i < D_0034aa94; i++) {

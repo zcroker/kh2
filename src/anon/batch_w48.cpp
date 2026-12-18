@@ -151,7 +151,7 @@ f32 func_0017ce10(f32);
 
 struct E232 { s32 a; s32 b; s32 c; u8 pad[52]; };
 union U232 { E232* p; s32 i; };
-extern U232 D_0035dcf8;
+extern U232 sa_event_motion_ctrl_wk;
 /* release the slot owned by id */
 void sa__EVENT__clearMotionCtrlWk(s32 id);  // 0x00232db0: definition moved into src/anon/unit_00231500.cpp
 

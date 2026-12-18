@@ -8,12 +8,12 @@
 // ---- 001c4050 gap (calls 001c3f58, then publishes the record pointer)
 namespace n001c4050 {
 void wlds_find(void) asm("wlds_find");
-extern u8 D_01d49570[] asm("D_01d49570");
+extern u8 wlds_find_result[] asm("wlds_find_result");
 extern u8* D_0032b994 asm("D_0032b994");
 void func_001c4050(void) asm("func_001c4050");
 void func_001c4050(void) {
     wlds_find();
-    D_0032b994 = D_01d49570;
+    D_0032b994 = wlds_find_result;
 }
 }  // namespace n001c4050
 
@@ -21,11 +21,11 @@ void func_001c4050(void) {
 namespace n001c4080 {
 void unit_001c4050__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001c4050__static_init_destructjjjj");
 struct Flags3 { u8 a[3]; u8 pad; u16 h[3]; };
-extern Flags3 D_01d49570 asm("D_01d49570");
+extern Flags3 wlds_find_result asm("wlds_find_result");
 void unit_001c4050__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
-        u16* h = D_01d49570.h;
-        u8* c = D_01d49570.a;
+        u16* h = wlds_find_result.h;
+        u8* c = wlds_find_result.a;
         c[1] = b; c[0] = b; c[2] = b;
         h[0] = b; h[1] = b; h[2] = b;
     }

@@ -108,7 +108,7 @@ static LIST<MAGIC> s_list;
 static W261Tb* s_table;
 #define D_01c6cb28 s_table
 extern "C" {
-MAGIC_ENT D_00350800[6];
+MAGIC_ENT ys_magic_entries[6];
 extern u32 magic_mp_drive_bits[];
 extern u8 area_current;
 extern W1626Tune* ys_pref_player;
@@ -215,7 +215,7 @@ void MAGIC::ClearAll(void) {
         } while (n);
     }
     for (s32 i = 0; i < 6; i++) {
-        if (*(u32*)D_00350800[i].pax.d) ryj__PAX__kill_all(&D_00350800[i].pax);
+        if (*(u32*)ys_magic_entries[i].pax.d) ryj__PAX__kill_all(&ys_magic_entries[i].pax);
     }
 }
 
@@ -223,7 +223,7 @@ void MAGIC::Finalizer(TASK*) {
     ClearAll();
     s32 i = 5;
     u32 off = 0;
-    u32 base = (u32)&D_00350800;
+    u32 base = (u32)&ys_magic_entries;
     u32 base2 = base + 12;
     while (1) {
         u32 p = off + base;
@@ -252,7 +252,7 @@ void YS__MAGIC__Init(void)
     Pair1a5f50* z = (Pair1a5f50*)&s_list;
     z->b = 0;
     z->a = 0;
-    Ent1a5f50* base = (Ent1a5f50*)D_00350800;
+    Ent1a5f50* base = (Ent1a5f50*)ys_magic_entries;
     u8* pa = base->arg;
     Ent1a5f50* pc = base;
     Data1a5f50** pd = &base->data;
@@ -280,7 +280,7 @@ void YS__MAGIC__Init(void)
 
 void YS__MAGIC__Reset(void)
 {
-    for (s32 i = 0; i < 6; i++) D_00350800[i].data = (W1626ScriptData*)YS__MAGIC__GetTable(i);
+    for (s32 i = 0; i < 6; i++) ys_magic_entries[i].data = (W1626ScriptData*)YS__MAGIC__GetTable(i);
     YS__FIELD_COMMAND__InitShortcut();
 }
 
@@ -292,7 +292,7 @@ MAGIC* YS__MAGIC__Start(u32 pool, u32 entry, u32 args, u32 argCount) {
 W1626Task* YS__MAGIC__Cast(W1626VObj* obj, s32 id, u8 alt)
 {
     u32 args[4];
-    W1626ScriptEntry* e = (W1626ScriptEntry*)D_00350800;
+    W1626ScriptEntry* e = (W1626ScriptEntry*)ys_magic_entries;
     W1626ScriptData* d = 0;
     s32 i;
     s32 base;
@@ -429,7 +429,7 @@ W261En* YS__MAGIC__GetTable(s32 id) {
 }
 
 u8 func_001a6780(s32 i) {
-    W1626ScriptData* d = D_00350800[i].data;
+    W1626ScriptData* d = ys_magic_entries[i].data;
     if (!d) return 0;
     return d->lenUnit;
 }
@@ -439,7 +439,7 @@ u8 func_001a6780(s32 i) {
 namespace YS {
 
 u16 MAGIC::GetCommand(s32 i) {
-    W1626ScriptData* d = D_00350800[i].data;
+    W1626ScriptData* d = ys_magic_entries[i].data;
     if (!d) return 0;
     return d->id;
 }

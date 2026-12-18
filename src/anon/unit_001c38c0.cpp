@@ -261,7 +261,7 @@ void progress_table_set_wlds(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n001c3f48
 
 // ---- 001c3f58 (was whole asm, src/anon/asm_001c3f58.s): find the table entry with this id and the
-// current kind, fill the static result record D_01d49570 from it and return the record.
+// current kind, fill the static result record wlds_find_result from it and return the record.
 // Two returns (one inside the loop, one after it) are what make the epilogue load the address as one `la`.
 namespace n001c3f58 {
 struct Ent { u8 id; u8 kind; u8 c; u8 d; };
@@ -270,7 +270,7 @@ struct S3 { u16 x, y, z; };
 struct R { u8 a, b, c, pad; S3 s; };
 struct Q { u8 x; u8 kind; };
 extern Tbl* progress_wlds asm("progress_wlds");
-extern R D_01d49570 asm("D_01d49570");
+extern R wlds_find_result asm("wlds_find_result");
 Q* table_entry_ptr_b(s32) asm("table_entry_ptr_b");
 R func_00199718(u8 c, s32 id) asm("func_00199718");
 static inline void init3(S3* s, u32 a, u32 m) { s->x = a; s->y = m; s->z = m; }
@@ -283,16 +283,16 @@ R* wlds_find(s32 id) {
             u8 c = e->c;
             if (c < 51) {
                 u8 d = e->d;
-                D_01d49570.a = id;
-                D_01d49570.b = c;
-                D_01d49570.c = d;
-                init3(&D_01d49570.s, 0xffff, 0xffff);
+                wlds_find_result.a = id;
+                wlds_find_result.b = c;
+                wlds_find_result.c = d;
+                init3(&wlds_find_result.s, 0xffff, 0xffff);
             } else {
-                D_01d49570 = func_00199718(c, id);
+                wlds_find_result = func_00199718(c, id);
             }
-            return &D_01d49570;
+            return &wlds_find_result;
         }
     }
-    return &D_01d49570;
+    return &wlds_find_result;
 }
 }  // namespace n001c3f58

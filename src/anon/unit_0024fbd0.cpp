@@ -494,7 +494,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
     return r;
 }
 extern s8 D_0035ee51 asm("D_0035ee51");
-extern u8* D_0035ee48 asm("D_0035ee48");
+extern u8* lmmu_new_marks asm("lmmu_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 lmmu_top_sel asm("lmmu_top_sel");
 extern u32 lmmu_layout asm("lmmu_layout");
@@ -513,18 +513,18 @@ void Tz__LMMU__CreateNewMark(void) asm("Tz__LMMU__CreateNewMark");
 void Tz__LMMU__CreateNewMark(void)
 {
     if (!D_0035ee51) return;
-    if (dk_obj2d_is_registered(D_0035ee48)) return;
+    if (dk_obj2d_is_registered(lmmu_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_002892f8(lmmu_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(lmmu_top_sel, i);
         u8* a = o + 24;
         if ((u8)((D_0035ee51 >> i) & 1)) {
-            func_0028d8c0__96362(D_0035ee48 + i * 408, id, 0, 0, lmmu_layout, 35, -1, 0);
-            func_0028dcc0__96362(D_0035ee48 + i * 408, o);
-            func_00139648(D_0035ee48 + i * 408);
+            func_0028d8c0__96362(lmmu_new_marks + i * 408, id, 0, 0, lmmu_layout, 35, -1, 0);
+            func_0028dcc0__96362(lmmu_new_marks + i * 408, o);
+            func_00139648(lmmu_new_marks + i * 408);
             u32 x = func_0023aa18(a);
-            func_00138c68(D_0035ee48 + i * 408, x, func_0023aa38(a));
+            func_00138c68(lmmu_new_marks + i * 408, x, func_0023aa38(a));
         }
     }
     lmmu_mark_current_seen();
@@ -536,13 +536,13 @@ namespace n00250928 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x002322b8: definition moved into src/anon/unit_00231500.cpp
 
-extern u8* D_0035ee48 asm("D_0035ee48");
+extern u8* lmmu_new_marks asm("lmmu_new_marks");
 /*TARGET 00250928*/
 void lmmu_leave_new_marks(void) asm("lmmu_leave_new_marks");
 void lmmu_leave_new_marks(void) {
     for (s32 i = 0; i < 5; i++) {
-        if (dk_obj2d_is_registered(D_0035ee48 + i * 408)) {
-            u8* o = (u8*)(i * 408 + (u32)D_0035ee48);
+        if (dk_obj2d_is_registered(lmmu_new_marks + i * 408)) {
+            u8* o = (u8*)(i * 408 + (u32)lmmu_new_marks);
             (*(void (**)(u8*))(*(u8**)o + 20))(o);
         }
     }
@@ -553,7 +553,7 @@ void lmmu_leave_new_marks(void) {
 namespace n00250998 {
 extern u8* lmmu_top_sel asm("lmmu_top_sel");
 extern s8 D_0035ee51 asm("D_0035ee51");
-extern u8* D_0035ee48 asm("D_0035ee48");
+extern u8* lmmu_new_marks asm("lmmu_new_marks");
 s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -564,8 +564,8 @@ void lmmu_mark_current_seen(void)
 {
     s32 i = func_002891e8(lmmu_top_sel);
     if (!((D_0035ee51 >> i) & 1)) return;
-    if (dk_obj2d_is_registered(D_0035ee48 + i * 408)) {
-        u8* o = D_0035ee48 + i * 408;
+    if (dk_obj2d_is_registered(lmmu_new_marks + i * 408)) {
+        u8* o = lmmu_new_marks + i * 408;
         if (((DkSprite*)o)->anim != 34) func_00138c10(o, 34);
     }
     Tz__SubMenu__SetNew(6, i);
@@ -605,10 +605,10 @@ struct Y : Alloc {
 extern void* cana_top_sel asm("cana_top_sel");
 extern void* cana_sel asm("cana_sel");
 extern s32 cana_layout asm("cana_layout");
-extern s32 D_0035ee64 asm("D_0035ee64");
+extern s32 cana_lay_msg asm("cana_lay_msg");
 extern X* cana_msg_cursor asm("cana_msg_cursor");
 extern Y* D_0035ee6c asm("D_0035ee6c");
-extern Y* D_0035ee70 asm("D_0035ee70");
+extern Y* cana_new_marks asm("cana_new_marks");
 extern Y* D_0035ee74 asm("D_0035ee74");
 extern Y* D_0035ee78 asm("D_0035ee78");
 extern Z* D_0035ee7c asm("D_0035ee7c");
@@ -638,10 +638,10 @@ void Tz__CANA__Init(void) {
     select_init_with_tables(p, 2, 0);
     r5c = p;
     cana_layout = 0;
-    D_0035ee64 = 0;
+    cana_lay_msg = 0;
     cana_msg_cursor = new X;
     D_0035ee6c = new Y;
-    D_0035ee70 = new Y[4];
+    cana_new_marks = new Y[4];
     D_0035ee74 = new Y[4];
     D_0035ee78 = new Y;
     D_0035ee7c = new Z;
@@ -669,9 +669,9 @@ struct DO { DV* vt; };
 extern void* cana_sel asm("cana_sel");
 extern void* cana_top_sel asm("cana_top_sel");
 extern DO* cana_layout asm("cana_layout");
-extern DO* D_0035ee64 asm("D_0035ee64");
+extern DO* cana_lay_msg asm("cana_lay_msg");
 extern DO* D_0035ee6c asm("D_0035ee6c");
-extern El3* D_0035ee70 asm("D_0035ee70");
+extern El3* cana_new_marks asm("cana_new_marks");
 extern El3* D_0035ee74 asm("D_0035ee74");
 extern DO* D_0035ee78 asm("D_0035ee78");
 extern DO* D_0035ee7c asm("D_0035ee7c");
@@ -684,11 +684,11 @@ void func_00250da8(void) {
     if ((p = cana_sel) != 0) { func_00288b00(p); Tz__Select__Free(p); cana_sel = 0; }
     if ((p = cana_top_sel) != 0) { func_00288b00(p); Tz__Select__Free(p); cana_top_sel = 0; }
     if (cana_layout) { cana_layout->vt->del(cana_layout); cana_layout = 0; }
-    if (D_0035ee64) { D_0035ee64->vt->del(D_0035ee64); D_0035ee64 = 0; }
+    if (cana_lay_msg) { cana_lay_msg->vt->del(cana_lay_msg); cana_lay_msg = 0; }
     if (D_0035ee6c) { D_0035ee6c->vt->del(D_0035ee6c); D_0035ee6c = 0; }
-    if (D_0035ee70) {
-        delete[] D_0035ee70;
-        D_0035ee70 = 0;
+    if (cana_new_marks) {
+        delete[] cana_new_marks;
+        cana_new_marks = 0;
     }
     if (D_0035ee74) {
         delete[] D_0035ee74;

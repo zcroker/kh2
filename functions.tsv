@@ -6145,7 +6145,7 @@ kn_camera_multi_view	0033cc44
 kn_camera_vtable	0033cc50
 D_00340000	00340000
 D_00340eac	00340eac
-D_00340ed0	00340ed0
+kn_vu1draw_fog_color	00340ed0
 kn_vu1draw_pass_id	00340ed4
 kn_vu1draw_context	00340ed8
 D_00340f30	00340f30
@@ -6206,7 +6206,7 @@ D_00349b10	00349b10
 D_00349dc0	00349dc0
 D_00349dd8	00349dd8
 dk_timer_pause_flags	00349dec
-D_00349e00	00349e00
+dk_timer_is_down	00349e00
 dk_vsync_game_speed	00349e0c
 dk_vsync_func_frame_time	00349e10
 D_00349e20	00349e20
@@ -6230,7 +6230,7 @@ ys_zako_vtable	00350e98
 ys_largezako_vtable	00351580
 ys_crowd_m_ex760_vtable	00351cd8
 ys_masseffect_manager_vtable	00351d38
-D_00351d98	00351d98
+ys_prize_mu_instance	00351d98
 ys_prize_mu_vtable	00351da8
 D_00351ec8	00351ec8
 ys_prize_kind7_vtable	00351f78
@@ -6288,7 +6288,7 @@ tz_lay_file_vtable	0035ebd8
 m_card_info	0035ec94
 D_0035ecc4	0035ecc4
 D_0035ecc8	0035ecc8
-D_0035ecd8	0035ecd8
+config_flags	0035ecd8
 D_0035eeb8	0035eeb8
 cmdata_entries	0035eee0
 D_0035ef70	0035ef70
@@ -6315,7 +6315,7 @@ D_0035f320	0035f320
 D_0035f32c	0035f32c
 D_0035f32e	0035f32e
 menu_cursor_sel	0035f3f8
-D_0035f3fc	0035f3fc
+menu_cursor_objs	0035f3fc
 tz_multi_seq_vtable	0035f440
 D_0035f4fa	0035f4fa
 jm_album_image_names	0035f520
@@ -6323,8 +6323,8 @@ jm_info_init	0035f570
 D_0035f578	0035f578
 jm_dic_work	0035f5ac
 D_0035f5b4	0035f5b4
-D_0035f640	0035f640
-D_0035f644	0035f644
+cm_sl_lay_unit_seq	0035f640
+cm_sl_lay_unit_image	0035f644
 D_0035f660	0035f660
 cm_sl_warning_win_wait	0035f6d0
 D_00360000	00360000

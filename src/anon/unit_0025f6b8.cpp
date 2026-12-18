@@ -1747,7 +1747,7 @@ namespace n002626f0 {
 u8* func_00257770() asm("func_00257770");
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
-extern u32 D_0035f0dc asm("D_0035f0dc");
+extern u32 cmenu_help_mess asm("cmenu_help_mess");
 s32 Tz__Select__GetPtr2Idx(u32, u8*) asm("Tz__Select__GetPtr2Idx");
 u32 func_00257130() asm("func_00257130");
 s32 func_00281f30(u32) asm("func_00281f30");

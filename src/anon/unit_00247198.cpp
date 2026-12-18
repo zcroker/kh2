@@ -294,7 +294,7 @@ namespace n00247a20 {
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 extern s8 D_0035ed44 asm("D_0035ed44");
-extern u8* D_0035ed34 asm("D_0035ed34");
+extern u8* heco_new_marks asm("heco_new_marks");
 extern void* heco_top_sel asm("heco_top_sel");
 extern u32 heco_layout asm("heco_layout");
 extern s32 tz_menu_priority asm("tz_menu_priority");
@@ -313,7 +313,7 @@ void Tz__HECO__CreateNewMark(void) asm("Tz__HECO__CreateNewMark");
 // Re-creates the enabled entry widgets of the list (bit per entry in D_0035ed44).
 void Tz__HECO__CreateNewMark(void) {
     if (!D_0035ed44) return;
-    if (dk_obj2d_is_registered(D_0035ed34)) return;
+    if (dk_obj2d_is_registered(heco_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(heco_top_sel);
     for (s32 i = 0; i < n; i++) {
@@ -322,12 +322,12 @@ void Tz__HECO__CreateNewMark(void) {
         s32 m = D_0035ed44;
         u8 on = (m >> heco_nth_enabled_index(i)) & 1;
         if (on) {
-            func_0028d8c0(D_0035ed34 + i * 408, id, 0, 0, heco_layout, 83, -1, 0);
-            func_0028dcc0(D_0035ed34 + i * 408, nd);
-            func_00139648(D_0035ed34 + i * 408);
+            func_0028d8c0(heco_new_marks + i * 408, id, 0, 0, heco_layout, 83, -1, 0);
+            func_0028dcc0(heco_new_marks + i * 408, nd);
+            func_00139648(heco_new_marks + i * 408);
             s32 x = func_0023aa18(sub);
             s32 y = func_0023aa38(sub);
-            func_00138c68(D_0035ed34 + i * 408, x, y);
+            func_00138c68(heco_new_marks + i * 408, x, y);
         }
     }
     heco_mark_current_seen();
@@ -340,14 +340,14 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // 00242418: moved to src/tozawa/crc.cpp (linked unit)
 
 // 00247bb0: update the four active entries
-extern u8* D_0035ed34 asm("D_0035ed34");
+extern u8* heco_new_marks asm("heco_new_marks");
 /*TARGET 00247bb0*/
 void heco_leave_new_marks(void) asm("heco_leave_new_marks");
 void heco_leave_new_marks(void)
 {
     for (s32 i = 0; i < 4; i++) {
-        if (dk_obj2d_is_registered(D_0035ed34 + i * 408)) {
-            u8* o = (u8*)(i * 408 + (u32)D_0035ed34);
+        if (dk_obj2d_is_registered(heco_new_marks + i * 408)) {
+            u8* o = (u8*)(i * 408 + (u32)heco_new_marks);
             ((void (*)(void*))(*(void***)o)[5])(o);
         }
     }
@@ -362,7 +362,7 @@ void func_00138c10(void*, s32) asm("func_00138c10");
 extern void* heco_top_sel asm("heco_top_sel");
 extern s8 D_0035ed44 asm("D_0035ed44");
 struct E408 { u8 pad[388]; s32 st; u8 pad2[16]; };
-extern E408* D_0035ed34 asm("D_0035ed34");
+extern E408* heco_new_marks asm("heco_new_marks");
 s32 func_002891e8(void*) asm("func_002891e8");
 s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -375,8 +375,8 @@ void heco_mark_current_seen(void) {
     s32 b = heco_nth_enabled_index(a);
     bool off = !((D_0035ed44 >> b) & 1);
     if (off) return;
-    if (dk_obj2d_is_registered(&D_0035ed34[a])) {
-        E408* e = &D_0035ed34[a];
+    if (dk_obj2d_is_registered(&heco_new_marks[a])) {
+        E408* e = &heco_new_marks[a];
         if (e->st != 82) func_00138c10(e, 82);
     }
     Tz__SubMenu__SetNew(4, func_00246840() ? b + 4 : b);
@@ -405,7 +405,7 @@ struct Elem7cf0 {
     Elem7cf0() { f12 = 0; vt = dk_sprite_vtable; func_00239700(sub); }
     ~Elem7cf0();
 };
-extern Elem7cf0* D_0035ed64 asm("D_0035ed64");
+extern Elem7cf0* mumi_new_marks asm("mumi_new_marks");
 extern u8 D_0035ed68 asm("D_0035ed68");
 extern u8 D_0035ed69 asm("D_0035ed69");
 void func_00287b18(s32, s32) asm("func_00287b18");
@@ -437,7 +437,7 @@ void Tz__MUMI__Init(void) {
     Tz__SmHelpMsg__SmHelpMsg(p);
     mumi_help_msg = p;
     D_0035ed68 = 0;
-    D_0035ed64 = new (dk_obj2d_heap->al) Elem7cf0[3];
+    mumi_new_marks = new (dk_obj2d_heap->al) Elem7cf0[3];
     D_0035ed69 = 0;
     Tz__MenuCursor__SetPri(30026, -1);
     TASK_MANAGER__create_thread(func_00103eb0()->f4, 0, 2000, func_00247ff0, 4096);
@@ -471,7 +471,7 @@ extern VObj00247e80* D_0035ed54_x15276 asm("mumi_layout");
 extern VObj00247e80* D_0035ed58 asm("D_0035ed58");
 extern VObj00247e80* mumi_item_info_layout asm("mumi_item_info_layout");
 extern void* mumi_help_msg asm("mumi_help_msg");
-extern Panel00247e80* D_0035ed64_x15280 asm("D_0035ed64");
+extern Panel00247e80* D_0035ed64_x15280 asm("mumi_new_marks");
 extern Alloc00247e80* D_0032ba14_x15281 asm("menu_allocator");
 extern Heap00247e80* D_00347f80_x15282 asm("dk_obj2d_heap");
 void func_00288b00(void* w) asm("func_00288b00");

@@ -28,10 +28,10 @@ inline void* operator new[](unsigned int, void* p) { return p; }
 namespace n00153158 {
 struct CallSub { f32 a; u32 b; u32 c; u32 d; u32 e; };
 struct CallMgr { u8 pad[24]; CallSub s0; u8 pad2[9644 - 44]; CallSub s1; u8 pad3[12064 - 9664]; CallSub s2; };
-extern u32 D_0034a6f0 asm("D_0034a6f0");
+extern u32 dk_levelup_info_instance asm("dk_levelup_info_instance");
 // CallMgr*, kept as an integer (it is reloaded after the u32 stores)
 // The m-relative stores go through a pointer cast (*(T*)&m->sN.f): as plain member stores gcc
-// treats them as not aliasing D_0034a6f0 and stops reloading it.
+// treats them as not aliasing dk_levelup_info_instance and stops reloading it.
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 void dk__Obj2D__leaveGroup(s32) asm("dk__Obj2D__leaveGroup");
 /*TARGET 00153158*/
@@ -42,7 +42,7 @@ void dk__LEVELUP_INFO__off(void) {
     dk__Obj2D__hideGroup(14);
     dk__Obj2D__leaveGroup(14);
     {
-        CallMgr* m = (CallMgr*)D_0034a6f0;
+        CallMgr* m = (CallMgr*)dk_levelup_info_instance;
         CallSub* s = &m->s0;
         *(f32*)&m->s0.a = 0;
         s->b = 0;
@@ -52,7 +52,7 @@ void dk__LEVELUP_INFO__off(void) {
         *(u32*)&m->s0.e = 0;
     }
     {
-        CallMgr* m = (CallMgr*)D_0034a6f0;
+        CallMgr* m = (CallMgr*)dk_levelup_info_instance;
         CallSub* s = &m->s1;
         *(f32*)&m->s1.a = 0;
         s->b = 0;
@@ -62,7 +62,7 @@ void dk__LEVELUP_INFO__off(void) {
         *(u32*)&m->s1.e = 0;
     }
     {
-        CallMgr* m = (CallMgr*)D_0034a6f0;
+        CallMgr* m = (CallMgr*)dk_levelup_info_instance;
         CallSub* s = &m->s2;
         *(f32*)&m->s2.a = 0;
         s->b = 0;
@@ -105,7 +105,7 @@ struct Mgr
   u8 pad[0x24];
   Q q;
 };
-extern Mgr *D_0034a6f0 asm("D_0034a6f0");
+extern Mgr *dk_levelup_info_instance asm("dk_levelup_info_instance");
 void func_00192c90(s32, M64 *) asm("_ZNK2YS7MESSAGE3dupEPc");
 void func_00192b30(s32) asm("_ZNK2YS7MESSAGE8get_sizeEv");
 inline int inline_fn(s32 arg0, Q *arg1)
@@ -116,7 +116,7 @@ inline int inline_fn(s32 arg0, Q *arg1)
 void dk__LEVELUP_INFO__openChara(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) asm("dk__LEVELUP_INFO__openChara");
 void dk__LEVELUP_INFO__openChara(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
-  Q *q = &D_0034a6f0->q;
+  Q *q = &dk_levelup_info_instance->q;
   s32 h = q->head;
   if (inline_fn(h, q) < 15)
   {
@@ -143,12 +143,12 @@ namespace n00153310 {
 // 0014d910: moved to src/anon/unit_0014d680.cpp
 
 // --- 00153310
-extern u8* D_0034a6f0 asm("D_0034a6f0");
+extern u8* dk_levelup_info_instance asm("dk_levelup_info_instance");
 void ring16_push_matrices(u8*, u32, u32, u32, u32, u32, u32) asm("ring16_push_matrices");
 /*TARGET 00153310*/
 void levelup_info_push_ring_request(u32 a, u32 b, u32 c, u32 d, u32 e) asm("levelup_info_push_ring_request");
 void levelup_info_push_ring_request(u32 a, u32 b, u32 c, u32 d, u32 e) {
-    ring16_push_matrices(D_0034a6f0 + 24, 1, a, b, c, d, e);
+    ring16_push_matrices(dk_levelup_info_instance + 24, 1, a, b, c, d, e);
 }
 }  // namespace n00153310
 
@@ -183,7 +183,7 @@ struct Mgr
   u8 pad[0x25b8];
   Q q;
 };
-extern Mgr *D_0034a6f0 asm("D_0034a6f0");
+extern Mgr *dk_levelup_info_instance asm("dk_levelup_info_instance");
 void func_00192c90(s32, M64 *) asm("_ZNK2YS7MESSAGE3dupEPc");
 void func_00192b30(s32) asm("_ZNK2YS7MESSAGE8get_sizeEv");
 /*TARGET 00153350*/
@@ -191,7 +191,7 @@ void dk__LEVELUP_INFO__pushRequest(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) asm("
 void dk__LEVELUP_INFO__pushRequest(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
   int new_var;
-  Q *q = &D_0034a6f0->q;
+  Q *q = &dk_levelup_info_instance->q;
   s32 h = q->head;
   new_var = ((h - q->tail) + 4) % 4;
   if (new_var < 3)
@@ -230,7 +230,7 @@ struct Ring600 {
     s32 tail;
     Entry600 e[4];
 };
-extern u8* D_0034a6f0 asm("D_0034a6f0");
+extern u8* dk_levelup_info_instance asm("dk_levelup_info_instance");
 void func_00192c90(char*, char*) asm("func_00192c90");
 void func_00192b30(char*) asm("func_00192b30");
 /*TARGET 00153468*/
@@ -238,7 +238,7 @@ void func_00192b30(char*) asm("func_00192b30");
 void dk__LEVELUP_INFO__openSummon(s32 a, char* name, s32 b) asm("dk__LEVELUP_INFO__openSummon");
 // Push an entry into a 4-slot ring buffer if there is room.
 void dk__LEVELUP_INFO__openSummon(s32 a, char* name, s32 b) {
-    Ring600* r = (Ring600*)(D_0034a6f0 + 12076);
+    Ring600* r = (Ring600*)(dk_levelup_info_instance + 12076);
     s32 idx = r->head;
     s32 n = (idx - r->tail + 4) % 4;
     if (n < 3) {

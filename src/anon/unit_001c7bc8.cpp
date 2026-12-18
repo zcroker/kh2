@@ -1,6 +1,6 @@
 /*
  * System overview: Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time;
- *   its pointer is D_00351d98 and its vtable ys_prize_mu_vtable (both retail .data, left as data).
+ *   its pointer is ys_prize_mu_instance and its vtable ys_prize_mu_vtable (both retail .data, left as data).
  *   The base class ctor/dtor are 0x1a4db0 / 0x1a4e30.
  * Classes: YS::PRIZE_MU (7), YS::PRIZEOBJ::VTABLE_PRIZE_MU (1).
  * Functions: YS::PRIZEOBJ::VTABLE_PRIZE_MU::check_get, YS::PRIZE_MU::AppearTable,
@@ -11,11 +11,11 @@
 #include "../common/types.h"
 
 // Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time; its pointer is
-// D_00351d98 and its vtable ys_prize_mu_vtable (both retail .data, left as data). The base class
+// ys_prize_mu_instance and its vtable ys_prize_mu_vtable (both retail .data, left as data). The base class
 // ctor/dtor are 0x1a4db0 / 0x1a4e30. The C2 ctor copy at 0x1c7b88 has the same body as 0x1c7bc8.
 
 extern "C" {
-extern void* D_00351d98;
+extern void* ys_prize_mu_instance;
 extern u8 ys_prize_mu_vtable;
 extern const u8 D_0036dfe0[];       // 9 table indexes
 extern const f32 D_0036dff0[];      // 3 scales
@@ -39,7 +39,7 @@ void func_001c7b88(void* p, u32 a1)
 {
     YS__PRIZE__PRIZE(p, a1, 256, 96);
     *(void**)p = &ys_prize_mu_vtable;
-    D_00351d98 = p;
+    ys_prize_mu_instance = p;
 }
 
 // 0x1c7bc8: C1 constructor.
@@ -47,7 +47,7 @@ void YS__PRIZE_MU__PRIZE_MU(void* p, u32 a1)
 {
     YS__PRIZE__PRIZE(p, a1, 256, 96);
     *(void**)p = &ys_prize_mu_vtable;
-    D_00351d98 = p;
+    ys_prize_mu_instance = p;
 }
 
 // 0x1c7c08 / 0x1c7c38: D2 / D1 destructors.
@@ -55,7 +55,7 @@ void YS__PRIZE_MU__dtor_base(void* p)
 {
     struct NoTail { ~NoTail() {} } nt;
     *(void**)p = &ys_prize_mu_vtable;
-    D_00351d98 = 0;
+    ys_prize_mu_instance = 0;
     func_001a4e30(p);
 }
 
@@ -63,7 +63,7 @@ void YS__PRIZE_MU__dtor(void* p)
 {
     struct NoTail { ~NoTail() {} } nt;
     *(void**)p = &ys_prize_mu_vtable;
-    D_00351d98 = 0;
+    ys_prize_mu_instance = 0;
     func_001a4e30(p);
 }
 
@@ -71,7 +71,7 @@ void YS__PRIZE_MU__dtor(void* p)
 void YS__PRIZE_MU__dtor_delete(void* p)
 {
     *(void**)p = &ys_prize_mu_vtable;
-    D_00351d98 = 0;
+    ys_prize_mu_instance = 0;
     func_001a4e30(p);
     func_00105110(p);
 }
@@ -79,20 +79,20 @@ void YS__PRIZE_MU__dtor_delete(void* p)
 void YS__PRIZE_MU__AppearTable(u32 a, u32 b)
 {
     f32 k = func_00191b70();
-    if (D_00351d98) {
+    if (ys_prize_mu_instance) {
         for (s32 i = 0; i < 9; i++) {
             for (s32 j = 0; j < func_001a5bd0(b, i, k); j++)
-                prize_appear_scattered(D_00351d98, D_0036e000[D_0036dfe0[i]], a);
+                prize_appear_scattered(ys_prize_mu_instance, D_0036e000[D_0036dfe0[i]], a);
         }
     }
 }
 
 void YS__PRIZE_MU__Scatter(u32 a0, f32 x)
 {
-    if (!D_00351d98) return;
+    if (!ys_prize_mu_instance) return;
     for (s32 i = 0; i < 3; i++) {
         s32 n = (s32)(x * D_0036dff0[i] / D_0036e030[i]);
-        for (s32 j = 0; j < n; j++) prize_appear_scattered(D_00351d98, D_0036e000[i], a0);
+        for (s32 j = 0; j < n; j++) prize_appear_scattered(ys_prize_mu_instance, D_0036e000[i], a0);
         x -= D_0036e030[i] * (f32)n;
     }
 }
@@ -106,7 +106,7 @@ void YS__PRIZEOBJ__VTABLE_PRIZE_MU__check_get(void* self, u8* o)
 struct PrizeMuV { u8 pad_0[0x9f4]; u32 f_9f4; };
 void YS__PRIZE_MU__ClearAll(void)
 {
-    u8* p = (u8*)D_00351d98;
+    u8* p = (u8*)ys_prize_mu_instance;
     if (p) YS__MASSEFFECT__MANAGER__clear(((PrizeMuV*)p)->f_9f4);
 }
 

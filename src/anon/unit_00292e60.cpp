@@ -245,8 +245,8 @@ out:
 // 00293240 (was src/anon/batch_wcx.cpp)
 namespace n00293240 {
 union GP { s16* p; s16 h; };
-extern GP D_0035f4e8 asm("D_0035f4e8");
-extern GP D_0035f4ec asm("D_0035f4ec");
+extern GP chg_weapon_req_table asm("chg_weapon_req_table");
+extern GP chg_weapon_org_table asm("chg_weapon_org_table");
 u32 func_00103570(void) asm("func_00103570");
 s16* func_001063f0(s32, u32) asm("func_001063f0");
 void Tz__ChgWeapon__ResetPause(void) asm("Tz__ChgWeapon__ResetPause");
@@ -254,15 +254,15 @@ void Tz__ChgWeapon__ResetPause(void) asm("Tz__ChgWeapon__ResetPause");
 void Tz__ChgWeapon__Init(void) asm("Tz__ChgWeapon__Init");
 void Tz__ChgWeapon__Init(void)
 {
-    D_0035f4e8.p = func_001063f0(48, func_00103570());
-    D_0035f4ec.p = func_001063f0(48, func_00103570());
+    chg_weapon_req_table.p = func_001063f0(48, func_00103570());
+    chg_weapon_org_table.p = func_001063f0(48, func_00103570());
     for (s32 i = 0; i < 8; i++) {
-        D_0035f4e8.p[i * 3 + 0] = -1;
-        D_0035f4e8.p[i * 3 + 1] = -1;
-        D_0035f4e8.p[i * 3 + 2] = -1;
-        D_0035f4ec.p[i * 3 + 0] = -1;
-        D_0035f4ec.p[i * 3 + 1] = -1;
-        D_0035f4ec.p[i * 3 + 2] = -1;
+        chg_weapon_req_table.p[i * 3 + 0] = -1;
+        chg_weapon_req_table.p[i * 3 + 1] = -1;
+        chg_weapon_req_table.p[i * 3 + 2] = -1;
+        chg_weapon_org_table.p[i * 3 + 0] = -1;
+        chg_weapon_org_table.p[i * 3 + 1] = -1;
+        chg_weapon_org_table.p[i * 3 + 2] = -1;
     }
     Tz__ChgWeapon__ResetPause();
 }
@@ -273,14 +273,14 @@ namespace n002932f8 {
 /*TARGET 002932f8*/
 void Tz__ChgWeapon__Exit(void) asm("_Z19Tz__ChgWeapon__Exitv");
 void Tz__ChgWeapon__Exit(void) {
-    if (D_0035f4e8 != 0) {
-        func_00106450(D_0035f4e8);
-        D_0035f4e8 = 0;
+    if (chg_weapon_req_table != 0) {
+        func_00106450(chg_weapon_req_table);
+        chg_weapon_req_table = 0;
     }
 
-    if (D_0035f4ec != 0) {
-        func_00106450(D_0035f4ec);
-        D_0035f4ec = 0;
+    if (chg_weapon_org_table != 0) {
+        func_00106450(chg_weapon_org_table);
+        chg_weapon_org_table = 0;
     }
 
     Tz__ChgWeapon__ResetPause();
@@ -325,16 +325,16 @@ namespace n002933d8 {
 // 0x0025f430: definition moved into src/anon/unit_0025da20.cpp
 
 struct P6 { s16 x, y, z; };
-extern P6* D_0035f4e8 asm("D_0035f4e8");
+extern P6* chg_weapon_req_table asm("chg_weapon_req_table");
 union UP6 { P6* p; s16 h; };
-extern UP6 D_0035f4ec_ asm("D_0035f4ec");
-#define D_0035f4ec D_0035f4ec_.p
+extern UP6 D_0035f4ec_ asm("chg_weapon_org_table");
+#define chg_weapon_org_table D_0035f4ec_.p
 /*TARGET 002933d8*/
 void Tz__ChgWeapon__Set(s32 a0, s32 a1, s32 a2, P6* a3) asm("Tz__ChgWeapon__Set");
 void Tz__ChgWeapon__Set(s32 a0, s32 a1, s32 a2, P6* a3) {  // table_find_pair
     s32 i;
     s32 found = -1;
-    if (!a3) a3 = D_0035f4e8;
+    if (!a3) a3 = chg_weapon_req_table;
     for (i = 0; i < 8; i++) {
         if (a3[i].x == a0 && a3[i].y == a1) {
             a3[i].x = a0;
@@ -355,9 +355,9 @@ void Tz__ChgWeapon__Set(s32 a0, s32 a1, s32 a2, P6* a3) {  // table_find_pair
             }
         }
     }
-    if (a3 == D_0035f4ec) return;
+    if (a3 == chg_weapon_org_table) return;
     for (i = 0; i < 8; i++) {
-        if (D_0035f4ec[i].x == a3[found].x && D_0035f4ec[i].y == a3[found].y && D_0035f4ec[i].z == a3[found].z) {
+        if (chg_weapon_org_table[i].x == a3[found].x && chg_weapon_org_table[i].y == a3[found].y && chg_weapon_org_table[i].z == a3[found].z) {
             a3[found].x = -1;
             a3[found].y = -1;
             a3[found].z = -1;
@@ -366,11 +366,11 @@ void Tz__ChgWeapon__Set(s32 a0, s32 a1, s32 a2, P6* a3) {  // table_find_pair
     }
 }
 }  // namespace n002933d8
-#undef D_0035f4ec
+#undef chg_weapon_org_table
 
 // 00293500 (was src/anon/batch_w1587.cpp)
 namespace n00293500 {
-extern u32 D_0035f4ec asm("D_0035f4ec");
+extern u32 chg_weapon_org_table asm("chg_weapon_org_table");
 u32 Tz__ChgWeapon__Set(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__ChgWeapon__Set");
 /*TARGET 00293500*/
 // 0x00276fe8: definition moved into src/anon/unit_002748a0.cpp
@@ -378,7 +378,7 @@ u32 Tz__ChgWeapon__Set(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__ChgWeapon__Set")
 void Tz__ChgWeapon__SetOrg(u32 a0, u32 a1, u32 a2) asm("Tz__ChgWeapon__SetOrg");
 // 0x00276fe8: definition moved into src/anon/unit_002748a0.cpp
 
-void Tz__ChgWeapon__SetOrg(u32 a0, u32 a1, u32 a2) { Tz__ChgWeapon__Set(a0, a1, a2, D_0035f4ec); }
+void Tz__ChgWeapon__SetOrg(u32 a0, u32 a1, u32 a2) { Tz__ChgWeapon__Set(a0, a1, a2, chg_weapon_org_table); }
 }  // namespace n00293500
 
 // 00293520 (was src/anon/batch_w95.cpp)
@@ -401,7 +401,7 @@ struct TaskInfo { u32 a; u32 name; };
 
 extern u8 chg_weapon_pause asm("chg_weapon_pause");
 union SeReqRef { SeReq* p; s16 h; };
-extern SeReqRef D_0035f4e8 asm("D_0035f4e8");
+extern SeReqRef chg_weapon_req_table asm("chg_weapon_req_table");
 TaskInfo* func_00103eb0(void) asm("func_00103eb0");
 s32 TASK_MANAGER__hasTask(u32, void (*)(void)) asm("TASK_MANAGER__hasTask");
 // list_contains_id
@@ -418,11 +418,11 @@ void Tz__ChgWeapon__Update(void) {
     s32 found = -1;
     for (s32 pass = 0; pass < 2; pass++) {
         for (s32 i = 0; i < 8; i++) {
-            if (D_0035f4e8.p[i].id == id) {
-                D_0035f4e8.p[i].id = -1;
-                D_0035f4e8.p[i].pass = -1;
-                D_0035f4e8.p[i].arg = -1;
-            } else if (D_0035f4e8.p[i].id >= 0 && D_0035f4e8.p[i].pass == pass) {
+            if (chg_weapon_req_table.p[i].id == id) {
+                chg_weapon_req_table.p[i].id = -1;
+                chg_weapon_req_table.p[i].pass = -1;
+                chg_weapon_req_table.p[i].arg = -1;
+            } else if (chg_weapon_req_table.p[i].id >= 0 && chg_weapon_req_table.p[i].pass == pass) {
                 found = i;
                 break;
             }
@@ -430,10 +430,10 @@ void Tz__ChgWeapon__Update(void) {
         if (found >= 0) break;
     }
     if (found >= 0) {
-        chgweapon_start_load_thread(D_0035f4e8.p[found].id, D_0035f4e8.p[found].pass, D_0035f4e8.p[found].arg);
-        D_0035f4e8.p[found].id = -1;
-        D_0035f4e8.p[found].pass = -1;
-        D_0035f4e8.p[found].arg = -1;
+        chgweapon_start_load_thread(chg_weapon_req_table.p[found].id, chg_weapon_req_table.p[found].pass, chg_weapon_req_table.p[found].arg);
+        chg_weapon_req_table.p[found].id = -1;
+        chg_weapon_req_table.p[found].pass = -1;
+        chg_weapon_req_table.p[found].arg = -1;
     }
 }
 }  // namespace n00293520
@@ -446,13 +446,13 @@ void Tz__ChgWeapon__LoadWeaponThread(void) asm("Tz__ChgWeapon__LoadWeaponThread"
 // Tz::LoadDataIsFlushing(): true while load data is still being flushed.
 // 00292630: moved to src/anon/unit_00292620.cpp
 
-extern s16* D_0035f4e8 asm("D_0035f4e8");
+extern s16* chg_weapon_req_table asm("chg_weapon_req_table");
 /*TARGET 00293668*/
 s32 Tz__ChgWeapon__isExist(void) asm("Tz__ChgWeapon__isExist");
 s32 Tz__ChgWeapon__isExist(void) {
     s32 r = 0;
     if (!TASK_MANAGER__hasTask((void*)((Ta80Sys*)func_00103eb0())->task_mgr, (void*)Tz__ChgWeapon__LoadWeaponThread)) {  // list_contains_id
-        s16* p = D_0035f4e8;
+        s16* p = chg_weapon_req_table;
         for (s32 i = 0; i < 8; i++, p += 3) {
             if (*p >= 0) { r = 1; break; }
         }

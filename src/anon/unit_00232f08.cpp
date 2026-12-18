@@ -51,7 +51,7 @@ struct W1573_E {
     u8 flag;
     u8 pad49[15];
 };
-extern W1573_E* D_0035dcf8 asm("D_0035dcf8");
+extern W1573_E* sa_event_motion_ctrl_wk asm("sa_event_motion_ctrl_wk");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 W1573_Q* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
@@ -64,10 +64,10 @@ void sa__EVENT__motion_ctrl(void)
 {
     s32 i;
 
-    if (D_0035dcf8 == 0) return;
+    if (sa_event_motion_ctrl_wk == 0) return;
 
     for (i = 0; i < 64; i++) {
-        W1573_E* e = &D_0035dcf8[i];
+        W1573_E* e = &sa_event_motion_ctrl_wk[i];
         if (e->id == -1) continue;
         if (e->obj == 0) continue;
         if (e->b != -1) {

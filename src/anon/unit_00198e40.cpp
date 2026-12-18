@@ -37,7 +37,7 @@ struct EVENT88 {
 struct S36 { u32 w[9]; };
 
 extern "C" {
-static EVENT88 D_01c61b48[16];
+static EVENT88 signal_hook_pool[16];
 }
 
 // EVENT88 constructor pair (C2 0x198d50 inlines the +84 member's ctor, C1 0x198dc0 calls linkonce 0x31cc28),

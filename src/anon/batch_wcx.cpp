@@ -166,7 +166,7 @@ void YS__MISSION_GAUGE__set(u8* p, f32 x);  // 0x001d1da0: definition moved into
 
 extern u8* mumi_top_sel;
 extern s8 D_0035ed69;
-extern u8* D_0035ed64;
+extern u8* mumi_new_marks;
 s32 func_002891e8(u8*);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32);
@@ -350,8 +350,8 @@ static inline u8* NextA(u8* n) { if (!n) return ys_cache_buff_list; return *(u8*
 u8* YS__CACHE_BUFF__SearchByName(u32, u32, u32, u32) asm("_Z28YS__CACHE_BUFF__SearchByNamejjjj");
 u8* YS__CACHE_BUFF__SearchByName(u32 name, u32 id, u32, u32);  // 0x00170240: definition moved into src/anon/unit_0016e8f8.cpp
 
-extern E12 D_01c60588[];
-extern s32 D_0034ed00;
+extern E12 ys_unit_pool[];
+extern s32 ys_unit_count;
 void YS__UNIT__ExecTask(void);
 void func_00102c18(s32, s32, void (*)(void));
 void func_00182940(E12*);
@@ -394,8 +394,8 @@ extern "C" {
 typedef u8* (*AllocFn)(u8*, s32, void*);
 extern u8* D_0032b91c;
 void obj_init_name_string(u8*, s32, u32);  // obj_init_name_string
-extern E12 D_01c60588[];
-extern s32 D_0034ed00;
+extern E12 ys_unit_pool[];
+extern s32 ys_unit_count;
 void YS__UNIT__ExecTask(void);
 void func_00102c18(s32, s32, void (*)(void));
 void func_00182940(E12*);
@@ -487,7 +487,7 @@ typedef void (*VFn)(u8*);
 
 extern u8* trte_top_sel;
 extern s8 D_0035ed9c;
-extern u8* D_0035ed8c;
+extern u8* trte_new_marks;
 s32 func_002891e8(u8*);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32);
@@ -530,8 +530,8 @@ void func_00239700(u8*);
 namespace w70_y {
 extern "C" {
 union GP { s16* p; s16 h; };
-extern GP D_0035f4e8;
-extern GP D_0035f4ec;
+extern GP chg_weapon_req_table;
+extern GP chg_weapon_org_table;
 u32 func_00103570(void);
 s16* func_001063f0(s32, u32);
 void Tz__ChgWeapon__ResetPause(void);
@@ -738,14 +738,14 @@ typedef void (*VFn)(u8*);
 void layout_full_control(u8* p);  // 0x0023efb8: definition moved into src/anon/unit_0023e5d0.cpp
 extern u8* hbte_top_sel;
 extern s8 D_0035edc5;
-extern u8* D_0035edbc;
+extern u8* hbte_new_marks;
 s32 func_002891e8(u8*);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32);
 void Tz__SubMenu__SetNew(s32, s32);
 void hbte_mark_current_seen(void);  // 0x0024c898: definition moved into src/anon/unit_0024ba58.cpp
 u8* func_001058e8(void);
-extern u8* D_0035ee70;
+extern u8* cana_new_marks;
 void Tz__CANA__SetNewFlag(s32 i);  // 0x00252660: definition moved into src/anon/unit_00250fb8.cpp
 extern u8* D_0035f264;
 extern u32 gumi_game_over_layout;
@@ -921,7 +921,7 @@ s32 strlen(const char*);  // strlen
 void Tz__MCard__GetFname(char*, u32, u32);
 extern u8* lmmu_top_sel;
 extern s8 D_0035ee51;
-extern u8* D_0035ee48;
+extern u8* lmmu_new_marks;
 s32 func_002891e8(u8*);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32);
@@ -1315,8 +1315,8 @@ void bgobj_global_flag_clear(void);
 u8* ryj__PAX__each_group(u8*, s32, u8*);
 s32 func_001dc9e0(u8*);
 void set_flag_bit21(u8*, s32);
-extern E12 D_01c60588[];
-extern s32 D_0034ed00;
+extern E12 ys_unit_pool[];
+extern s32 ys_unit_count;
 void func_00182940(E12*);
 // 00182bc0: moved to src/anon/unit_00182780.cpp
 f32 func_0017ce10(f32);

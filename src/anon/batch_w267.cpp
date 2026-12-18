@@ -23,8 +23,8 @@ void func_00239700(S239* p) asm("_ZN2YI8SEQUENCEC1Ev");  // YI::SEQUENCE::SEQUEN
 void func_00239700(S239* p);  // 0x00239700: definition moved into src/anon/unit_002384f8.cpp
 extern u32 cm_sl_confirm_sel;
 extern u32 cm_sl_warning_win;
-extern u32 D_0035f644;
-extern u32 D_0035f640;
+extern u32 cm_sl_lay_unit_image;
+extern u32 cm_sl_lay_unit_seq;
 extern u32 cm_sl_layout;
 extern u32* cm_sl_seq_num_tbl;
 void Tz__CmSLBase__DeleteSelectorItem(void*);

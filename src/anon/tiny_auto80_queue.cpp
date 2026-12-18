@@ -147,7 +147,7 @@ extern u32 D_0033caf4;
 extern f32 D_00340ebc;
 extern f32 D_00340ec0;
 extern f32 D_00340ec8[];
-extern f32 D_00340ed0[];
+extern f32 kn_vu1draw_fog_color[];
 extern u8 ability_item_table;
 extern u32 D_00347e08;
 extern u32 dk_obj2d_heap;
@@ -157,12 +157,12 @@ extern u32 D_00348810;
 extern u8  D_0034881f;
 extern u32 D_00348820;
 extern u32 D_00348830;
-extern u32 D_00349de8;
-extern u32 D_00349df0;
-extern u32 D_00349df4;
-extern u32 D_00349df8;
-extern u32 D_00349dfc;
-extern u32 D_00349e00;
+extern u32 dk_timer_frames;
+extern u32 dk_timer_start_frame;
+extern u32 dk_timer_limit;
+extern u32 dk_timer_count;
+extern u32 dk_timer_state;
+extern u32 dk_timer_is_down;
 extern f32 dk_vsync_frame_time;
 extern u32 D_00349e1c;
 extern u8  D_00349e20;
@@ -178,7 +178,7 @@ extern u32 D_0034c778;
 extern u32 D_00350470;
 extern u32 D_00350748;
 extern u32 D_00350790;
-extern u8  D_00350800;
+extern u8  ys_magic_entries;
 extern u8  D_00350990;
 extern u8  ys_window_system_tutorial_vtable;
 extern u8  ys_window_vtable;
@@ -229,10 +229,10 @@ extern u32 cm_top_light_cur;
 extern u16 D_0035f090;
 extern u16 D_0035f092;
 extern u16 D_0035f096;
-extern u32 D_0035f0dc;
+extern u32 cmenu_help_mess;
 extern u32 cm_stat_work;
 extern u32 D_0035f118;
-extern u32 D_0035f11c;
+extern u32 selector_data;
 extern u8  D_0035f120;
 extern u32 cm_custom_work;
 extern u32 D_0035f140;
@@ -5696,7 +5696,7 @@ u32 duplicate_unplaced_0014cf88(u32 a0) {
     return ((u32(*)(u32))dbuf_send_copy_packet)(r4);
 }
 
-extern u8 D_00349e48;
+extern u8 worker_pool;
 
 
 extern "C" u32 sceGsSyncPath(...);
@@ -8346,27 +8346,27 @@ extern "C" u32 func_0015b778(...);
 void dk__LAYER_ETC__finalizer();  // 0x0014f148: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern "C" u32 func_00150dc0(...);
-extern u8 D_0034a428;
+extern u8 dk_information_timer;
 
 u32 duplicate_unplaced_0014f688(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
-    return func_00150dc0(*(volatile u32*)((u32)&D_0034a428 + (s32)(0)), a0, a1, a2, a3, a4);
+    return func_00150dc0(*(volatile u32*)((u32)&dk_information_timer + (s32)(0)), a0, a1, a2, a3, a4);
 }
 
 extern "C" u32 dk_obj2d_is_registered(...);
 extern "C" u32 dk__TIMER__close(...);
-extern u8 D_0034a428;
+extern u8 dk_information_timer;
 
 void dk__INFORMATION__closeTimer();  // 0x0014f6c8: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern "C" u32 dk_obj2d_is_registered(...);
 extern "C" u32 dk__TIMER__alert(...);
-extern u8 D_0034a428;
+extern u8 dk_information_timer;
 
 void dk__INFORMATION__alertTimer();  // 0x0014f708: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern "C" u32 dk_obj2d_is_registered(...);
 extern "C" u32 dk__TIMER__forceLeave(...);
-extern u8 D_0034a428;
+extern u8 dk_information_timer;
 
 void dk__INFORMATION__forceLeaveTimer();  // 0x0014f748: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -8533,11 +8533,11 @@ void duplicate_unplaced_0015a6c8(u32 a0) {
 }
 
 extern "C" u32 YS__OBJ__collect_collisions18(...);
-extern u32 D_0034aa90;
+extern u32 dk_blind_collision_buf;
 extern u8 D_0034aa94;
 
 void duplicate_unplaced_0015a8a0(void) {
-    u32 a0 = *(volatile u32*)(u32)&D_0034aa90;
+    u32 a0 = *(volatile u32*)(u32)&dk_blind_collision_buf;
     u32 v0 = YS__OBJ__collect_collisions18(a0, 64u);
     *(volatile u32*)(u32)&D_0034aa94 = v0;
 }
@@ -10757,7 +10757,7 @@ u32 duplicate_unplaced_0026dcb8() {
 
 void duplicate_unplaced_0026dd18(u32 a0, u32 a1, s32 a2) {
     *(u32*)(u32)&D_0035f118 = a0;
-    *(u32*)(u32)&D_0035f11c = a1;
+    *(u32*)(u32)&selector_data = a1;
     if (a2 < 0) {
         return;
     }
@@ -11705,9 +11705,9 @@ void PROC__end(u32* a0, u32 a1);  // 0x00102158: definition moved into src/globa
 // 001033b0: Tz::MenuBase::Reset, moved to src/common/unit_001031b0.cpp
 
 void duplicate_unplaced_0010a800(u8* a0, u8* a1, u8* a2) {
-    *a0 = D_00340ed0[0];
-    *a1 = D_00340ed0[1];
-    *a2 = D_00340ed0[2];
+    *a0 = kn_vu1draw_fog_color[0];
+    *a1 = kn_vu1draw_fog_color[1];
+    *a2 = kn_vu1draw_fog_color[2];
 }
 
 void kn__VU1Draw__setFogLimiter(f32 f12, f32 f13);  // 0010a8a8: moved to src/anon/unit_00109c30.cpp
@@ -11867,15 +11867,15 @@ void dk_octdrawfile_request_draw_object(u32 a0, u32 a1);  // 0x00146e88: definit
 void dk__Timer__setCountUp(u32 a0);  // 0x0014c970: definition moved into src/anon/unit_0014c7f0.cpp
 
 void func_0014c9b8() {
-    u32 t5 = D_00349de8;
+    u32 t5 = dk_timer_frames;
     u32 t4 = 1;
-    D_00349df0 = t5;
-    D_00349dfc = t4;
+    dk_timer_start_frame = t5;
+    dk_timer_state = t4;
 }
 
 u32 duplicate_unplaced_0014ca20() {
-    u32 v = D_00349df8;
-    D_00349dfc = 0u;
+    u32 v = dk_timer_count;
+    dk_timer_state = 0u;
     return v;
 }
 
@@ -11914,7 +11914,7 @@ u32 gauge_player_mode_left_3(u8* a0);
 
 void duplicate_unplaced_0015a810() {
     Obj0015a810* o = func_001050c8();
-    D_0034aa90 = o->vtbl->fn0(o, 2048, 0);
+    dk_blind_collision_buf = o->vtbl->fn0(o, 2048, 0);
 }
 
 void dk__BlindCollision__exit();  // 0x0015a850: definition moved into src/anon/unit_0015a810.cpp

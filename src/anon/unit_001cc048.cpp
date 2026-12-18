@@ -12,7 +12,7 @@
 #include "unit_00185d10_obj.h"
 
 // Globals reached by address (symbols for the shiftable build).
-extern u32 SR_00352050 asm("D_00352050");
+extern u32 SR_00352050 asm("ys_prize_ca_instance");
 
 // YS::PRIZE (prize effect set) and YS::PRIZE_CA, first part (0x1cc048-0x1cc868): the effect set's
 // constructor and destructors, prize spawning, the pick-up hand-over, the ring burst spawner
@@ -40,7 +40,7 @@ struct O1cc220 { u8 pad[0x588]; u32 flags; u8 pad2[0x7f8 - 0x58c]; u32 flags2; }
 
 extern "C" {
 extern u8 ys_prize_ca_vtable;
-extern void* D_00352050;
+extern void* ys_prize_ca_instance;
 extern f32 D_0036e228[];   // prize effect parameters ([1]: height above the ground)
 extern u32 rand_state;
 extern f32 D_0036d4a8;
@@ -107,7 +107,7 @@ u32 YS__PRIZE_CA__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 void YS__PRIZE_CA__dtor_delete(void** self) {
     *self = &ys_prize_ca_vtable;
-    D_00352050 = 0;
+    ys_prize_ca_instance = 0;
     func_001a4e30_v(self);
     func_00105110(self);
 }
@@ -125,13 +125,13 @@ void PrizeAppear(u8* obj, s32 n) asm("_ZN2YS8PRIZE_CA6AppearEPNS_6BTLOBJEi");
 void PrizeAppear(u8* obj, s32 n)
 {
     if (((YsBtlObj*)obj)->prize_count < n) n = ((YsBtlObj*)obj)->prize_count;
-    if (!D_00352050) return;
+    if (!ys_prize_ca_instance) return;
     if (n == 0) return;
     Vn1cc0 pos;
     pos = YS__OBJ__get_target_pos(obj);
     s32 i;
     for (i = 0; i < n; i++) {
-        u8* p = PrizeSetAppear(D_00352050, &pos);
+        u8* p = PrizeSetAppear(ys_prize_ca_instance, &pos);
         if (!p) return;
         *(u32*)&((Prize1cc5c8*)p)->phase = (u32)func_001cc358;
         ((YsBtlObj*)obj)->prize_count--;
@@ -170,7 +170,7 @@ s32 func_001cc358(void)
 {
     u8* p;
     obj_bounce_on_ground(p, -0.5f);
-    if (p[68] >= 2) { PrizeSet* s = (PrizeSet*)D_00352050; s->vt->take(s, p); }
+    if (p[68] >= 2) { PrizeSet* s = (PrizeSet*)ys_prize_ca_instance; s->vt->take(s, p); }
     return 1;
 }
 
@@ -193,7 +193,7 @@ static inline f32 Rand(f32 range)
 // Spawn n prizes on a ring around pos: random radius (0..300) and angle, dropped to the ground.
 void YS__PRIZE_CA__InitAppear(Vn1cc0* pos, s32 n)
 {
-    if (!D_00352050) return;
+    if (!ys_prize_ca_instance) return;
     Vn1cc0 off;
     off.w = off.z = off.y = off.x = 0.0f;
     for (s32 i = 0; i < n; i++) {
@@ -206,7 +206,7 @@ void YS__PRIZE_CA__InitAppear(Vn1cc0* pos, s32 n)
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&p), "r"(pos), "r"(&off) : "memory");
         YS__BG__GetGroundPos(&p, &g, 4, 1000.0f, 200.0f);
         g.y -= D_0036e228[1];
-        Prize1cc3b8* fx = (Prize1cc3b8*)PrizeSetAppear(D_00352050, &g);
+        Prize1cc3b8* fx = (Prize1cc3b8*)PrizeSetAppear(ys_prize_ca_instance, &g);
         fx->func = func_001c7520;
         asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&fx->vel) : "memory");
     }
@@ -227,7 +227,7 @@ static inline f32 RandRange(f32 lo, f32 hi)
     return lo + Mulf(Mulf((f32)rand_state, 2.3283064e-10f), hi - lo);
 }
 // The prize effect set, taken by reference (the loop hoists its address first because of this).
-static inline void*& PrizeSet1cc5c8() { return D_00352050; }
+static inline void*& PrizeSet1cc5c8() { return ys_prize_ca_instance; }
 
 // Moves up to n prizes from one object to another: each one appears at a fixed offset
 // (0, -100, -80) in the source's local frame and flies to a random spot around the target.

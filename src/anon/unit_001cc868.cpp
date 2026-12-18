@@ -56,7 +56,7 @@ s32 YS__PRIZE_CA__PhaseReturn(W63Body* b) {
 }  // namespace p888
 
 extern "C" {
-extern u8* D_00352050;
+extern u8* ys_prize_ca_instance;
 struct V920 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void YS__OBJ__get_target_pos(V920*, u8*) asm("YS__OBJ__get_target_pos");
 u8* func_001cc128(u8*, V920*) asm("_ZN2YS5PRIZE6appearEPKNS_11PRIZEEFFECT5PARAMERKN2kn7FVectorE");
@@ -73,7 +73,7 @@ u32 c_001cc920(u8* to, u8* from, s32 n) {
             if (((YsPrizeHolder*)from)->prize_num == 0) {
                 return 1;
             }
-            u8* obj = func_001cc128(D_00352050, &pos);
+            u8* obj = func_001cc128(ys_prize_ca_instance, &pos);
             if (obj == 0) {
                 return 1;
             }
@@ -102,7 +102,7 @@ u8* func_001c16f0(u8*, u8*);
 void YS__PRIZE_CA__VacuumRange(u8* o, f32 r) {
     Vc pos(*(Vc*)YS__OBJ__get_pos(o));  // obj_get_attach_or_alt
     u8* e = 0;
-    while ((e = func_001c16f0((u8*)((YsPrizeHolder*)D_00352050)->list, e)) != 0) {
+    while ((e = func_001c16f0((u8*)((YsPrizeHolder*)ys_prize_ca_instance)->list, e)) != 0) {
         if (((YsPrizeEffect*)e)->owner) continue;
         Vc d;
         f32 len;
@@ -190,7 +190,7 @@ s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* effect) {
 extern "C" {
 u32 GetAppearNum(void) asm("_ZN2YS8PRIZE_CA12GetAppearNumEv");
 u32 GetAppearNum(void) {
-    u8* prizeHolder = D_00352050;
+    u8* prizeHolder = ys_prize_ca_instance;
     if (prizeHolder != 0) {
         YsPrizeList* t7b = ((YsPrizeHolder*)prizeHolder)->list;
         return t7b->appear_num;

@@ -232,10 +232,10 @@ extern void* D_0035dce8;
 extern void* sa_event_spline_wk;
 extern void* sa_event_read_wk;
 extern E52* sa_event_effect_wk;
-extern E64* D_0035dcf8;
+extern E64* sa_event_motion_ctrl_wk;
 extern void* sa_event_entry_pool;
 extern E112* D_0035dd00;
-extern void* D_0035db14;
+extern void* sa_event_heap_buf;
 }
 extern "C" {
 // Frees all of this module's buffers.

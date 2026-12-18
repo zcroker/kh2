@@ -701,7 +701,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // 00177f50: moved to src/yasui/libys/player.cpp
 
 extern s8 D_0035ed69 asm("D_0035ed69");
-extern u8* D_0035ed64 asm("D_0035ed64");
+extern u8* mumi_new_marks asm("mumi_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 mumi_top_sel asm("mumi_top_sel");
 extern u32 mumi_layout asm("mumi_layout");
@@ -720,18 +720,18 @@ void Tz__MUMI__CreateNewMark(void) asm("Tz__MUMI__CreateNewMark");
 void Tz__MUMI__CreateNewMark(void)
 {
     if (!D_0035ed69) return;
-    if (dk_obj2d_is_registered(D_0035ed64)) return;
+    if (dk_obj2d_is_registered(mumi_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(mumi_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(mumi_top_sel, i);
         u8* a = o + 24;
         if ((u8)((D_0035ed69 >> i) & 1)) {
-            func_0028d8c0__58307(D_0035ed64 + i * 408, id, 0, 0, mumi_layout, 38, -1, 0);
-            func_0028dcc0__58307(D_0035ed64 + i * 408, o);
-            func_00139648(D_0035ed64 + i * 408);
+            func_0028d8c0__58307(mumi_new_marks + i * 408, id, 0, 0, mumi_layout, 38, -1, 0);
+            func_0028dcc0__58307(mumi_new_marks + i * 408, o);
+            func_00139648(mumi_new_marks + i * 408);
             u32 x = func_0023aa18(a);
-            func_00138c68(D_0035ed64 + i * 408, x, func_0023aa38(a));
+            func_00138c68(mumi_new_marks + i * 408, x, func_0023aa38(a));
         }
     }
     mumi_mark_current_seen();
@@ -742,12 +742,12 @@ void Tz__MUMI__CreateNewMark(void)
 namespace n00249358 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 struct O408 { void** vt; u8 pad[404]; };
-extern O408* D_0035ed64 asm("D_0035ed64");
+extern O408* mumi_new_marks asm("mumi_new_marks");
 /*TARGET 00249358*/
 void mumi_leave_new_marks(void) asm("mumi_leave_new_marks");
 void mumi_leave_new_marks(void) {
     for (s32 i = 0; i < 3; i++) {
-        if (dk_obj2d_is_registered(&D_0035ed64[i])) ((void (*)(void*))D_0035ed64[i].vt[5])(&D_0035ed64[i]);
+        if (dk_obj2d_is_registered(&mumi_new_marks[i])) ((void (*)(void*))mumi_new_marks[i].vt[5])(&mumi_new_marks[i]);
     }
 }
 }  // namespace n00249358
@@ -758,7 +758,7 @@ namespace n002493c8 {
 
 extern u8* mumi_top_sel asm("mumi_top_sel");
 extern s8 D_0035ed69 asm("D_0035ed69");
-extern u8* D_0035ed64 asm("D_0035ed64");
+extern u8* mumi_new_marks asm("mumi_new_marks");
 s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -769,8 +769,8 @@ void mumi_mark_current_seen(void)
 {
     s32 i = func_002891e8(mumi_top_sel);
     if (!((D_0035ed69 >> i) & 1)) return;
-    if (dk_obj2d_is_registered(D_0035ed64 + i * 408)) {
-        u8* o = D_0035ed64 + i * 408;
+    if (dk_obj2d_is_registered(mumi_new_marks + i * 408)) {
+        u8* o = mumi_new_marks + i * 408;
         if (((DkSprite*)o)->anim != 37) func_00138c10(o, 37);
     }
     Tz__SubMenu__SetNew(5, i);
@@ -816,7 +816,7 @@ extern s32 trte_item_info_layout asm("trte_item_info_layout");
 extern void* D_0035ed84 asm("D_0035ed84");
 extern void* trte_score_msg asm("trte_score_msg");
 extern s32 D_0035ed98 asm("D_0035ed98");
-extern u8* D_0035ed8c asm("D_0035ed8c");
+extern u8* trte_new_marks asm("trte_new_marks");
 extern s8 D_0035ed9c asm("D_0035ed9c");
 void func_00287b18(s32, s32) asm("func_00287b18");
 s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
@@ -905,7 +905,7 @@ void func_00249508(void) {
             func_00239700(q + 0x18);
             q += 0x198;
         } while (i != m1);
-        D_0035ed8c = base;
+        trte_new_marks = base;
         D_0035ed9c = 0;
         // Same call in both arms: the arms merge after reload, but until then the argument
         // loads sit in their own blocks, so the two stores stay next to each other in the
@@ -942,7 +942,7 @@ extern DO* D_0035ed7c asm("D_0035ed7c");
 extern DO* trte_item_info_layout asm("trte_item_info_layout");
 extern DO* D_0035ed84 asm("D_0035ed84");
 extern DO* trte_score_msg asm("trte_score_msg");
-extern El2* D_0035ed8c asm("D_0035ed8c");
+extern El2* trte_new_marks asm("trte_new_marks");
 extern AO* menu_allocator asm("menu_allocator");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
@@ -960,9 +960,9 @@ void func_00249770(void) {
     if (D_0035ed84) { D_0035ed84->vt->del(D_0035ed84); D_0035ed84 = 0; }
     if (trte_score_msg) { trte_score_msg->vt->del(trte_score_msg); trte_score_msg = 0; }
     if (D_0035ed98) { func_00106450(D_0035ed98); D_0035ed98 = 0; }
-    if (D_0035ed8c) {
-        delete[] D_0035ed8c;
-        D_0035ed8c = 0;
+    if (trte_new_marks) {
+        delete[] trte_new_marks;
+        trte_new_marks = 0;
     }
 }
 }  // namespace n00249770
