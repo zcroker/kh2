@@ -1,5 +1,5 @@
 /*
- * System overview: the init step of one ryj particle program (probably a ring effect).
+ * System overview: the init step of one ryj particle program.
  * What it does in the game: when an effect part starts, sets the first field of its work to 31 and
  *   clears the rest.
  * Connections: the same init appears in unit_001ff928.cpp and unit_001f95a8.cpp.

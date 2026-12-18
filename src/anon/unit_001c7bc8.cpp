@@ -1,9 +1,9 @@
 /*
- * System overview: the prize spawner for Atlantica (YS::PRIZE_MU, probably "mu" for the mermaid
- *   world).
+ * System overview: the prize spawner of one world (YS::PRIZE_MU; "mu" is probably the Land
+ *   of Dragons world code).
  * What it does in the game: one instance lives at a time (ys_prize_mu_instance); it scatters prizes
  *   worth a value (largest kinds first) or from a table through the prize manager, and clears all
- *   Atlantica prize effects; the destructor clears the instance pointer.
+ *   its prize effects; the destructor clears the instance pointer.
  * Globals: ys_prize_mu_vtable and the tables at 0x36dfe0-0x36e030 (retail data).
  */
 #include "../common/types.h"
@@ -105,7 +105,7 @@ void YS__PRIZEOBJ__VTABLE_PRIZE_MU__check_get(void* self, u8* o)
 }
 
 struct PrizeMuV { u8 pad_0[0x9f4]; u32 f_9f4; };
-// Clears all Atlantica prize effects, if the prize object exists.
+// Clears all PRIZE_MU prize effects, if the prize object exists.
 void YS__PRIZE_MU__ClearAll(void)
 {
     u8* p = (u8*)ys_prize_mu_instance;

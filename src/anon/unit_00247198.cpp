@@ -1,8 +1,8 @@
 /*
  * System overview: two pause-menu screens: the HECO minigame records screen (Tz::HECO) and the
- *   Moogle shop menu (Tz::MUMI).
+ *   Land of Dragons world screen (Tz::MUMI, was smenu_mu; "mu" is probably that world's code).
  * What it does in the game: the HECO screen lists the enabled entries with "new" marks, moves the
- *   selection and shows score, time and record numbers; Tz::MUMI opens and closes the Moogle shop
+ *   selection and shows score, time and record numbers; Tz::MUMI opens and closes its screen
  *   with its two selections, help message and item info layout.
  * Main functions: Tz::HECO::UpdateScore, UpdateMaker, MoveMaker, CreateNewMark,
  *   heco_mark_current_seen, heco_leave_new_marks, Tz::MUMI::Init and Exit.
@@ -429,7 +429,7 @@ void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 Ret7cf0* func_00103eb0(void) asm("func_00103eb0");
 void func_00247ff0(void) asm("func_00247ff0");
 void TASK_MANAGER__create_thread(s32, s32, s32, void (*)(void), s32) asm("TASK_MANAGER__create_thread");
-// Opens the Moogle shop menu: creates its two selections, help message and 3 "new"
+// Opens the MUMI world screen: creates its two selections, help message and 3 "new"
 // marks, sets the cursor priority and starts the loading thread.
 /*TARGET 00247cf0*/
 void Tz__MUMI__Init(void) asm("Tz__MUMI__Init");
@@ -491,7 +491,7 @@ extern Heap00247e80* D_00347f80_x15282 asm("dk_obj2d_heap");
 void func_00288b00(void* w) asm("func_00288b00");
 void Tz__Select__Free(void* w) asm("Tz__Select__Free");
 void Tz__SmHelpMsg__dtor(void* o) asm("Tz__SmHelpMsg__dtor");
-// Closes the Moogle shop menu: frees its two selections, layouts, item info layout, help
+// Closes the MUMI world screen: frees its two selections, layouts, item info layout, help
 // message and panel array.
 /*TARGET 00247e80*/
 void Tz__MUMI__Exit(void) asm("Tz__MUMI__Exit");

@@ -1,7 +1,8 @@
 /*
- * System overview: the lock-on dash action (YS::ACTION_LKDASH).
- * What it does in the game: when Sora dashes at a locked-on target, the action sets the dash
- *   velocity and motion, steers toward the target each frame and lets him (or a party member) jump
+ * System overview: the LK dash action (YS::ACTION_LKDASH; "lk" is probably the Pride Lands world
+ *   code, so probably lion Sora's dash, though the function comments read it as a lock-on dash).
+ * What it does in the game: the action sets the dash
+ *   velocity and motion, steers the dash direction each frame and lets him (or a party member) jump
  *   out of the dash at dash speed.
  * Main functions: YS::ACTION_LKDASH::start, control, party_jump, the speed values getter and the
  *   party jump helper.

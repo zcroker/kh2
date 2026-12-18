@@ -1,8 +1,8 @@
 /*
- * System overview: the treasure prize manager of one world (YS::PRIZE_TR), the "dead Sora" action
+ * System overview: the prize manager of the TR world (YS::PRIZE_TR, probably Space Paranoids), the "dead Sora" action
  *   and the Atlantica dolphin ride action.
- * What it does in the game: YS::PRIZE_TR is a prize manager variant that collects the treasure
- *   prizes still on the field; ACTION_DEADSORA keeps only the falling speed of a knocked-out Sora;
+ * What it does in the game: YS::PRIZE_TR is a prize manager variant that collects the prizes
+ *   still on the field; ACTION_DEADSORA keeps only the falling speed of a knocked-out Sora;
  *   ACTION_LM_DOLPHIN steers the dolphin toward the nearest path point.
  * Main functions: YS::PRIZE_TR constructors and destructors, PrizeTrGetAll,
  *   YS::ACTION_DEADSORA::calc_movement, YS::ACTION_LM_DOLPHIN::control, calc_movement, GetNearVector,

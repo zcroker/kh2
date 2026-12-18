@@ -1,5 +1,5 @@
 /*
- * System overview: a crowd event object, probably for an Atlantica scene (YS::CROWD_N_MU060), and
+ * System overview: a crowd event object, probably for a Land of Dragons scene (YS::CROWD_N_MU060), and
  *   one Anti form helper.
  * What it does in the game: CROWD_N_MU060 / Create build the crowd object and its crowd base;
  *   _OVR_appear spawns crowd members at the appear points (random setting, snapped to the ground,
@@ -90,7 +90,7 @@ namespace n001d64f8 {
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 extern u8 D_01d5ba78[] asm("D_01d5ba78");
 extern u8 ys_crowd_n_mu060_vtable[] asm("ys_crowd_n_mu060_vtable");
-// Builds the crowd event object for Atlantica (probably the mu060 scene).
+// Builds the crowd event object of the mu060 scene (mu: probably Land of Dragons).
 void func_001d64f8(u8* p) asm("func_001d64f8");
 void func_001d64f8(u8* p) {
     YS__CROWD_EVENT__CROWD_EVENT_base(p);
@@ -104,7 +104,7 @@ namespace n001d6538 {
 void YS__CROWD_EVENT__CROWD_EVENT_base(void*) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 extern void* D_01d5ba78[] asm("D_01d5ba78");
 extern void* ys_crowd_n_mu060_vtable[] asm("ys_crowd_n_mu060_vtable");
-// Builds the crowd event object for Atlantica (probably the mu060 scene).
+// Builds the crowd event object of the mu060 scene (mu: probably Land of Dragons).
 void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) asm("YS__CROWD_N_MU060__CROWD_N_MU060");
 void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) {
     YS__CROWD_EVENT__CROWD_EVENT_base(p);
@@ -189,7 +189,7 @@ struct Trig { f32 x, y, z; u8 pad[8]; u8 cnt; u8 pad2[2]; u8 flag; u8 pad3[68]; 
 void* func_0016e920(s32) asm("func_0016e920");
 u8* YS__CROWDOBJ__Search(void*) asm("YS__CROWDOBJ__Search");
 Trig* func_001c16f0(void*, Trig*) asm("func_001c16f0");
-// Crowd (Atlantica, probably): bows the crowd members that are inside the given box.
+// Crowd (mu060 scene): bows the crowd members that are inside the given box.
 void YS__CROWD_N_MU060__MakeBow(f32* box) asm("YS__CROWD_N_MU060__MakeBow");
 void YS__CROWD_N_MU060__MakeBow(f32* box) {
     void* list = *(void**)(YS__CROWDOBJ__Search(func_0016e920(2120)) + 2548);

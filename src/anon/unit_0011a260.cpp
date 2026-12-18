@@ -1,6 +1,5 @@
 /*
- * System overview: the AI personalities of Peter Pan, Tinker Bell and Chicken Little (summon and
- *   guest allies).
+ * System overview: the AI personalities of Peter Pan, Tinker Bell and Chicken Little (summons).
  * What it does in the game: their constructors build the friend personality base and set each
  *   character's action table and vtable; Chicken Little's update switches between his first-person
  *   mode and the normal ally AI and aims at the target.

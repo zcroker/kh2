@@ -303,7 +303,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00118958.cpp` | Stitch's summon actions (kn::Stitch), second part |
 | anon | `src/anon/unit_001195a8.cpp` | Stitch's shot effect and the end of his limit (kn::Stitch) |
 | anon | `src/anon/unit_00119bf8.cpp` | Kn::Genie (a kn::FriendPersonality with its own vtables) |
-| anon | `src/anon/unit_0011a260.cpp` | The AI personalities of Peter Pan, Tinker Bell and Chicken Little (summon and guest allies) |
+| anon | `src/anon/unit_0011a260.cpp` | The AI personalities of Peter Pan, Tinker Bell and Chicken Little (summons) |
 | anon | `src/anon/unit_0011a660.cpp` | The Chicken Little ally (kn::ChickenLittle, a summon-like party member) |
 | anon | `src/anon/unit_0011b3f8.cpp` | 4x4 matrix maths (kn::FMatrix) |
 | anon | `src/anon/unit_0011f7a8.cpp` | Background (map) model drawing (kn::ModelBG::drawCommon) |
@@ -406,7 +406,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001c7148.cpp` | The prize effects (YS::PRIZEEFFECT), the flying orb and munny objects; this is the rest of the file that unit_001c6e58.cpp starts |
 | anon | `src/anon/unit_001c7bc8.cpp` | Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time; its pointer is D_00351d98 and its ... |
 | anon | `src/anon/unit_001c8e80.cpp` | The file after mutex.cpp. Its vtable is at 0x351ed0 (gap methods 0x1c8f68 and 0x1c8fc0 written here). No .rodata ... |
-| anon | `src/anon/unit_001c91c8.cpp` | The lock-on dash action (YS::ACTION_LKDASH) |
+| anon | `src/anon/unit_001c91c8.cpp` | The LK dash action (YS::ACTION_LKDASH; probably the Pride Lands lion dash) |
 | anon | `src/anon/unit_001c9ea0.cpp` | First part of the file with the vtable at 0x351f40 and the cached parameter pointer D_00351f34 (gap method ...) |
 | anon | `src/anon/unit_001ca148.cpp` | Rest of the file that unit_001c9ea0.cpp starts ("dead_crash"). .rodata at 0x36e0d0 |
 | anon | `src/anon/unit_001ca638.cpp` | Effect class with vtable 0x351f78 and instance pointer 0x351f68 (C2 constructor copy 0x1ca638 written here). Its ... |
@@ -499,7 +499,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00241f20.cpp` | Save-file name table, built by gcc's static initialiser (0x241f20) with its _GLOBAL__I_ stub (0x241f78) |
 | anon | `src/anon/unit_00241fd0.cpp` | The system save data on the memory card (Tz::McSys) |
 | anon | `src/anon/unit_00246f80.cpp` | HECO small menu sprite update |
-| anon | `src/anon/unit_00247198.cpp` | Two pause-menu screens: the HECO minigame records screen (Tz::HECO) and the Moogle shop menu (Tz::MUMI) |
+| anon | `src/anon/unit_00247198.cpp` | Two pause-menu screens: the HECO minigame records screen (Tz::HECO) and the Land of Dragons world screen (Tz::MUMI) |
 | anon | `src/anon/unit_0024ba58.cpp` | Two world-specific pause menus, HBTE and TTPT (Tz:: menu classes; probably Hollow Bastion and Twilight Town special menus, guessed from the prefixes) |
 | anon | `src/anon/unit_0024fbd0.cpp` | Two world-specific pause menus, LMMU and CANA (Tz:: menu classes; the comments link LMMU to Atlantica, probably the song/learn menu there) |
 | anon | `src/anon/unit_00252fe8.cpp` | Camp (pause) menu open (Tz::CampMenu::Init) |
@@ -1026,7 +1026,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001bff88.cpp` | Attack hit bookkeeping (YS::ATTACK_CHECK) |
 | anon | `src/anon/unit_001c2b58.cpp` | Abilities (YS::ABILITY), hit marks (YS::HITMARK), player parameters and landing point flags |
 | anon | `src/anon/unit_001c38c0.cpp` | The glide, glide hover and air slide actions of the player |
-| anon | `src/anon/unit_001d2810.cpp` | The treasure prize manager of one world (YS::PRIZE_TR), the "dead Sora" action and the Atlantica dolphin ride action |
+| anon | `src/anon/unit_001d2810.cpp` | The prize manager of the TR world (YS::PRIZE_TR, probably Space Paranoids), the "dead Sora" action and the Atlantica dolphin ride action |
 | anon | `src/anon/unit_001d3c08.cpp` | The Limit and summon table (YS::LIMIT_TABLE) and the special (reaction) command slot (YS::SPECIAL_COMMAND) |
 | anon | `src/anon/unit_001d63a8.cpp` | Functions of YS::CROWD_N_MU060, YS::ANTI_FORM |
 | anon | `src/anon/unit_001d68e0.cpp` | The command indication (YS::INDICATION), the summon table and summon levels, and mission options (YS::MISSION) |

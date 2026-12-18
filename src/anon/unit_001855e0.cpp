@@ -3,7 +3,7 @@
  *   class (YS::ENEMY).
  * What it does in the game: a weapon object attaches to its owner, appears with a fade-in, leaves
  *   and detaches, and its entry is looked up per character and weapon item; the enemy base sets up
- *   enemy flags, counts its timer before the battle update and gives Brave Form drive gain on damage.
+ *   enemy flags, counts its timer before the battle update and checks Brave Form level gain on damage.
  * Main functions: YS::WEAPON::appear, is_equip, attack_combo_start, the leave and update steps,
  *   YS::WEAPON_ENTRY::Get, the YS::ENEMY constructors, enemy_new, YS::ENEMY::_OVR_pre_exec.
  * Globals: ys_weapon_entry_table, ys_weapon_mset_table, ys_enemy_vtable.

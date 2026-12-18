@@ -87,6 +87,7 @@ systems and their source files.
 * `notes/e3/` holds name mappings from the E3 2014 PS3 debug build. They were used as evidence,
   checked against the code.
 * `notes/SYSTEMS.md` lists the main game systems and the source file of each.
+* `notes/CONVENTIONS.md` explains the naming, file layout and comment rules, and how to rename safely.
 
 **4. Optional: a PC port.** Without a port, the rebuilt game runs only on a PS2 or a PS2 emulator.
 A port is a separate, later project. It needs steps 1 to 3 first, and it will still need your own
