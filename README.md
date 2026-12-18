@@ -75,12 +75,13 @@ the original executable. If you add one instruction, everything after it moves a
 break. This step makes the linker place everything and fix every address, so that code and data
 can grow or shrink. Steps 1 and 2 must both be done before anybody can safely change the game.
 
-**3. Names and types.** Make the code easy to read for people and for AI agents. About 98% of
-functions have real names now. The roughly 230 that are left have little or no evidence for a name
+**3. Names and types.** Make the code easy to read for people and for AI agents. About 99% of
+functions have real names now. The roughly 100 that are left have little or no evidence for a name
 (empty stubs, thin wrappers, compiler-made code). No code reads fields through raw offsets any more,
-and the local variables of most files have real names. What is left is types and names: about 400
-struct fields are still called `field_XXX`, many global data symbols are still `D_XXXXXXXX`, and some
-classes still have more than one view (`notes/structs.md`). `notes/SYSTEMS.md` lists the main game
+and the local variables of most files have real names. Every source file starts with an overview comment and most functions have a one-line comment
+saying what they do. What is left is types and names: about 350 struct fields are still called
+`field_XXX`, many global data symbols are still `D_XXXXXXXX`, and some classes still have more
+than one view (`notes/structs.md`). `notes/CONVENTIONS.md` explains the naming rules. `notes/SYSTEMS.md` lists the main game
 systems and their source files.
 
 * `notes/function_names.tsv` records where each name comes from and how sure it is.
