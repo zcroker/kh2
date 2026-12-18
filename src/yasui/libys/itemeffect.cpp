@@ -87,6 +87,8 @@ void ITEM_EFFECT::use(void) {
     }
 }
 
+// Per-frame update of an item effect: applies the item from the item table to
+// its target party member (healing etc.) and ends when done.
 s32 ITEM_EFFECT::exec(void) {
     B16 b;
     f32 t = time;

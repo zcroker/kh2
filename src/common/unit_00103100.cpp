@@ -20,6 +20,8 @@ void Tz__SubMenu__Init(s32) asm("Tz__SubMenu__Init");
 void ryj__EFFECT__set_all_flag_4000000(void) asm("ryj__EFFECT__set_all_flag_4000000");
 void global_object_push(s32) asm("global_object_push");
 }
+// Initialises the field game mode: unlocks pads, creates the menu allocator,
+// initialises the camp and sub menus and pushes the global objects.
 void func_00103100(void) asm("func_00103100");
 void func_00103100(void)
 {

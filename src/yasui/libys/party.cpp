@@ -83,6 +83,8 @@ s32 YS__VOICE__GetBank(void*) asm("YS__VOICE__GetBank");
 extern u8 ys_party_vtable asm("ys_party_vtable");
 extern u8 ys_voice_iop_vtable asm("ys_voice_iop_vtable");
 
+// Constructor for a party member object: builds the battle object base, then
+// clears the party fields (MP cost, combo count, requests) and loads its voice bank.
 s32 YS__PARTY__PARTY(u8* p, u32 res, u32 a2, u32 a3) {
     YS__BTLOBJ__ctor_base(p, res, a2, a3);
     YS_PARTY(p)->prize_recov_effect = 0;
@@ -203,6 +205,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Initialise override for a party member: puts away the weapon in certain
+// missions, sets the starting motion and runs the standard initialiser.
 u32 func_001758b0(u32 party) {
     u32 savedParty = party;
     if (YS__MISSION__info_flag_bit4(party) != 0) {
@@ -387,6 +391,8 @@ extern "C" u32 YS_STATUS_IsBattleMode(void) asm("_ZN2YS6STATUS12IsBattleModeEv")
 extern "C" u32 func_001dc9d0(u32) asm("_ZN3ryj6EFFECT8is_aliveEv");
 extern "C" void RECOM_FLAG_clear_0019f578(u32) asm("_ZN2YS10RECOM_FLAG5clearEv");
 
+// Per-frame party battle timers: in battle mode updates star time, handle timer,
+// MP drive and a status effect.
 u32 func_00175af8(u32 party) {
     u32 savedParty = party;
     u32 bit = 0x00100000;
@@ -501,6 +507,9 @@ static inline u32 W1621B(u8* p) { return YS_PARTY(p)->flags_160 & 8; }
 static inline u32 W1621C(u8* p) { return YS_PARTY(p)->flags_160 & 0x10; }
 static inline bool W1621Any(u8* p) { return W1621A(p) || W1621B(p) || W1621C(p); }
 
+// Runs a command message for a party member (attack, combo continue, item, magic,
+// camera command). Checks ability and state flags, sets the pending MP cost and
+// returns the entry that handled it (probably null if refused).
 W1621Ent* YS__PARTY__exec_command(u8* p, W1621Msg* m)
 {
     u8 buf[16];  /* unused local: the original frame has 16 bytes of locals (debug buffer?) */
@@ -593,6 +602,8 @@ void* func_001a90f0(u32) asm("func_001a90f0");
 s32 objentry_find_friend_priority(void*) asm("objentry_find_friend_priority");
 static inline s32 W1986_hid(W1986Ob* o) { return o->p9b4 ? *o->p9b4 : -1; }
 
+// Swaps the weapon of a party member: destroys the old weapon object, frees its
+// cache, looks up the new weapon entry and attaches it.
 void YS__PARTY__ChangeWeapon(u32 a, u32 b, u32 c, u32 d) asm("_Z23YS__PARTY__ChangeWeaponjjjj");
 void YS__PARTY__ChangeWeapon(u32 a, u32 b, u32 c, u32 d)
 {
@@ -727,6 +738,8 @@ void dk__GAUGE__damageMiddle(ActObj*) asm("dk__GAUGE__damageMiddle");
 void dk__GAUGE__damageLarge(ActObj*) asm("dk__GAUGE__damageLarge");
 void func_00186148(ActObj*, HitEv*) asm("func_00186148");
 
+// Override for when a party member takes a hit: skips guarded hits, converts
+// the attack pattern, adds damage and shakes the HP gauge by damage size.
 void YS__PARTY___OVR_exec_damage(ActObj* o, HitEv* e) {
     if ((o->flags & 4) || o->vt->canHit(o)) {
         if (!IsGuardKind(e)) return;
@@ -760,6 +773,8 @@ void YS__PARTY__hitback(W291A17*, W291B17*, W291B17*) asm("YS__PARTY__hitback");
 static inline bool w291_h1(W291A17* s) { return (s->p12->f8 & 2) || (s->f352 & 0x40); }
 static inline bool w291_h2(W291A17* s) { return YS__OBJ__is_jump() || w291_h1(s); }
 
+// Override for when a party member's attack is reflected: draws the reflect
+// mark, cuts the combo and knocks the attacker back.
 void YS__PARTY___OVR_exec_reflect(W291A17* s, W291B17** b, W291B17** c)
 {
     s->f264 |= 0x2000000;
@@ -887,6 +902,9 @@ u8* func_00176fb0(u8*, s32) asm("func_00176fb0");
 s32 YS__PARTYATTACK__is_active(u8*, u8*) asm("YS__PARTYATTACK__is_active");
 void YS__PARTY__partyattack(u8*, u8*, u32) asm("YS__PARTY__partyattack");
 
+// Handles recovery from being knocked back (blow) for a party member: starts the
+// recovery or a counterattack when the input/state allows. Returns nonzero if
+// it acted.
 s32 YS__PARTY__check_blow_recov(u8* p, p9::W1621Msg* msg)
 {
     u32 f = ((YsPlayerC*)YS_PARTY(p)->ctl)->flags_8;
@@ -1218,6 +1236,8 @@ typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
 typedef u32 (*Method1)(u32);
 
+// Returns a slot value of the party member found by byte search in its
+// field_af0 table (probably the active ability slot).
 u32 func_00176fb0(u32 party) {
     u32 result = 0;
     u32 savedParty = party;
@@ -1303,6 +1323,9 @@ static inline bool W1621Bit1(W1621Act* e) { return e->fl.b1; }
 static inline u32 W1621Busy(u8* p) { return ((YsPlayerC*)YS_PARTY(p)->ctl)->flags_8 & 2; }
 static inline u32 W1621Hold(u8* p) { return YS_PARTY(p)->flags_160 & 0x40; }
 static inline bool W1621Any2(u8* p) { return W1621Busy(p) || W1621Hold(p); }
+// Starts a party member's attack motion from record `r`: resets the combo, aims
+// at the target with collision offset, computes jump speed/height and notifies
+// the friend AI.
 void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r) asm("YS__PARTY__partyattack");
 void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r)
 {
@@ -1488,6 +1511,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Runs the party member's hook VM script for this frame and handles its result.
 u32 YS__PARTY__exec_hook(u32 party) {
     u32 savedParty = party;
     u32 vm = YS_PARTY(party)->hook_vm;
@@ -1678,6 +1702,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 void func_0016cce8(u32, s32, u32*, s32, s32) asm("func_0016cce8");
 typedef void (*VFn4)(void*, u32, u32, u32);
 
+// Override called when a party member's attack hits: runs the motion's hit
+// script and probably the hit effects, then the generic callback.
 void YS__PARTY___OVR_attack_callback(u8* o, u32 a, u32 b, u32 c)
 {
     s32 result = func_001b58a8(o, a, b, c);
@@ -1746,6 +1772,8 @@ typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
 typedef u32 (*Method1)(u32);
 
+// Returns nonzero if the party member has combo attacks left: compares the
+// combo count with the air or ground maximum depending on whether it is jumping.
 u32 func_001778c0(u32 party, u32 arg1) {
     u32 savedParty = party;
     u32 savedArg1 = arg1;
@@ -1884,6 +1912,9 @@ void YS__PARTY__add_combo(u8*) asm("YS__PARTY__add_combo");
 void obj_inc_counter(u8*) asm("obj_inc_counter");
 void YS__PARTY__reset_combo(u8*) asm("YS__PARTY__reset_combo");  // set_bytes_2820_2821
 
+// Checks if a party member's attack combo may continue: adds to the combo count
+// and counters when allowed, else resets the combo. `force` skips the checks.
+// Returns nonzero if the combo continues.
 u8 YS__PARTY__check_combo_continue(u8* p, u8 force) {
     u32 f;
     if ((YS_PARTY(p)->flags_168 & 0x20) && force) {
@@ -1971,6 +2002,9 @@ typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
 typedef u32 (*Method1)(u32);
 
+// Override of "withstand" (no flinch) for party members: returns nonzero if
+// `party` should not react to `attack`, from its sheet flags, HP and current
+// damage motion, else falls back to the battle object rule.
 u32 YS__PARTY___OVR_is_withstand(u32 party, u32 attack) {
     u32 savedParty = party;
     u32 savedAttack = attack;

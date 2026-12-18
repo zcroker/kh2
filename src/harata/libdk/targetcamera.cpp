@@ -269,6 +269,8 @@ void dk::TargetCamera::control(TcPad* p, TcCam* o) {
     }
 }
 
+// Per-frame update of the lock-on camera: lerps toward the target, checks the
+// target is visible, adjusts pitch/yaw when clipped and clamps the radius.
 void dk::TargetCamera::updateTargetCamera(TcCam* self, TcVec* target, f32 t) {
     TcVec cur;
     dk__TargetCamera__lerpTargetPos(self, target, &cur, t);

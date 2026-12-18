@@ -37,6 +37,7 @@ namespace n0018aac0 {
 void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
 void npc_trap_rtn_action_clear(void*) asm("npc_trap_rtn_action_clear");
 extern void* D_0034ee90[] asm("D_0034ee90");
+// Second copy of the NPC constructor (same body as YS__NPC__NPC).
 void func_0018aac0(YsNpc* p) asm("func_0018aac0");
 void func_0018aac0(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
@@ -68,6 +69,8 @@ namespace n0018aba0 {
 void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
 void npc_trap_rtn_action_clear(void*) asm("npc_trap_rtn_action_clear");
 extern void* D_0034ee90[] asm("D_0034ee90");
+// Constructor for an NPC object: builds the standard object base and sets the
+// default routine action, fade and talk fields and timing parameters.
 void YS__NPC__NPC(YsNpc* p) asm("YS__NPC__NPC");
 void YS__NPC__NPC(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
@@ -194,6 +197,8 @@ s32 YS__STATUS__IsDisableZone() asm("YS__STATUS__IsDisableZone");
 void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 void YS__OBJ___OVR_pre_exec(void*) asm("YS__OBJ___OVR_pre_exec");
 static inline u8 nz(f32 v) { return v != 0.0f; }
+// NPC work done before the main update each frame: checks routine actions,
+// turns and fades out the NPC in disabled zones, then runs the base pre-exec.
 void func_0018ae30(YsNpc* p) asm("func_0018ae30");
 void func_0018ae30(YsNpc* p) {
     if ((p->option_flags[0] & 1) == 1) p->flags_108 |= 4;
@@ -480,6 +485,9 @@ W1646Npc* npc_find_friend_partner(W1646Npc*, s32*) asm("npc_find_friend_partner"
 void YS__OBJ__get_dir(W1646Vec*, W1646Npc*) asm("YS__OBJ__get_dir");
 void npc_start_friend_rtn_action(W1646Npc*, s32, W1646Npc*, u8, f32) asm("npc_start_friend_rtn_action");
 void YS__NPC__check_in_zone(W1646Npc*) asm("YS__NPC__check_in_zone");
+// Per-frame check of an NPC's routine actions: ticks the action timer, resets it
+// on player contact, starts paired actions with a facing friend NPC and checks
+// zone entry.
 void YS__NPC__check_run_action(W1646Npc* o) asm("YS__NPC__check_run_action");
 void YS__NPC__check_run_action(W1646Npc* o) {
     if (func_001c0cd8(o)) return;
@@ -552,6 +560,8 @@ s32 YS__UNIT_GROUP__get_in_rtn_appeal_zone(void*, Q16*) asm("YS__UNIT_GROUP__get
 void npc_rtn_action_reset(void*) asm("npc_rtn_action_reset");
 s32 func_0019b308(void*) asm("func_0019b308");
 void YS__NPC__RTN_ACTION__lot(void*, Q16*, u32, s32, s32, f32, f32) asm("YS__NPC__RTN_ACTION__lot");
+// Checks whether an NPC is inside a routine-action "appeal" zone of its unit
+// group and, when it enters one, picks a routine action from the zone's table.
 void YS__NPC__check_in_zone(YsNpc* npc) asm("YS__NPC__check_in_zone");
 void YS__NPC__check_in_zone(YsNpc* npc) {
     Q16 pos = *YS__OBJ__get_pos(npc);                          
@@ -624,6 +634,8 @@ void npc_check_give_way(u32 npc) {
 namespace n0018ba28 {
 void npc_rtn_action_reset(void*) asm("npc_rtn_action_reset");
 void npc_set_sidestep_dir(void*, void*, f32) asm("npc_set_sidestep_dir");
+// Makes NPC `a` step aside for `b`: resets its routine action and starts a
+// side-step for a set time.
 void npc_start_give_way(YsNpc* a, YsNpc* b) asm("npc_start_give_way");
 void npc_start_give_way(YsNpc* a, YsNpc* b)
 {
@@ -783,6 +795,8 @@ W1949Obj* YS__OBJ__Each(W1949Obj*) asm("YS__OBJ__Each");
 s32 func_0016bff0(W1949Obj*) asm("func_0016bff0");
 s32 state_dispatch_0_1_3(W1949Hit*, W1949Hit*) asm("state_dispatch_0_1_3");
 void npc_set_sidestep_dir(W1949Obj*, W1949Obj*, f32) asm("npc_set_sidestep_dir");
+// Looks for an object of `group` in front of the NPC (collision probe ahead of
+// it) and starts a side-step if one blocks the way. Returns the object found.
 W1949Obj* npc_find_obj_ahead(W1949Obj* npc, s32 group) asm("npc_find_obj_ahead");
 W1949Obj* npc_find_obj_ahead(W1949Obj* npc, s32 group) {
     void* collision = YS__OBJ__search_collision(npc, group, -1);
@@ -947,6 +961,8 @@ QW18c* YS__OBJ__get_pos(Obj18c*) asm("YS__OBJ__get_pos");
 s32 npc_rtn_action_is_active(s32*) asm("npc_rtn_action_is_active");
 s32 ctarget_0019ba60_18c(Obj18c*) asm("_Z17YS__OBJ__is_existjjjj");
 extern Obj18c* ys_player asm("ys_player");
+// Returns the direction an NPC should face during its routine action: toward the
+// action target if one is active, otherwise its current direction.
 QW18c YS__NPC__get_rtn_action_dir(Obj18c* o) asm("YS__NPC__get_rtn_action_dir");
 QW18c YS__NPC__get_rtn_action_dir(Obj18c* o) {
     QW18c dir;
@@ -1045,6 +1061,8 @@ void YS__NPC__rtn_action_set_reached(u32 rtn_action, u32 value, u32 a2, u32 a3) 
 // ---- 0018c490 from src/anon/batch_w54.cpp
 namespace n0018c490 {
 f32 YS__ZONE__get_box_ratio(void*) asm("YS__ZONE__get_box_ratio");
+// Returns nonzero when the NPC's timed routine action has reached its target in
+// its zone (box ratio check).
 s32 npc_rtn_action_motion_reached(YsNpcRtnAction* rtn_action) asm("npc_rtn_action_motion_reached");
 s32 npc_rtn_action_motion_reached(YsNpcRtnAction* rtn_action) {
     s32 reached = 1;
@@ -1137,6 +1155,9 @@ int YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 f32 kn__vrandf(f32) asm("kn__vrandf");
 f32 YS__ZONE__get_box_ratio(O318*, Q318) asm("YS__ZONE__get_box_ratio");
 f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
+// Picks a random routine action for an NPC from table `tab` (weighted by
+// percent), resolves its motion and any partner object, and fills in random
+// position/timing parameters using `fa`/`fb`. Returns the chosen index.
 int YS__NPC__RTN_ACTION__lot(R318c* rtn_action, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb) asm("YS__NPC__RTN_ACTION__lot");
 int YS__NPC__RTN_ACTION__lot(R318c* rtn_action, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb) {
     E318c* sel = 0;

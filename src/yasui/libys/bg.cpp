@@ -254,6 +254,8 @@ SEARCH::SEARCH(W1835Vec* center, f32 lo_, f32 hi, s32 n_) {
 
 extern "C" {
 
+// Picks a random free position around a point (random angle and radius),
+// checking the ground height. Returns the position found.
 V7b YS__BG__RANDOM_POS__search(O7b* o) {
     V7b ret;
     while (o->f14 >= o->f10) {
@@ -276,6 +278,8 @@ V7b YS__BG__RANDOM_POS__search(O7b* o) {
     return ret;
 }
 
+// Searches around a point at heights between `lo` and `hi` for a free, visible
+// position (sampling angles with sin/cos). Returns the found position.
 V1a7da8 bg_search_visible_pos(S1a7da8* s, f32 lo, f32 hi)
 {
     V1a7da8 dir;

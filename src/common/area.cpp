@@ -194,6 +194,8 @@ s32 area_is_skip_area(AREA* a, Jumper* j);
 void AREA__CreateAllocator(u32 size, u32 a1);
 }
 
+// Starts an area: enables the game mode, fades in, loads area tables,
+// initialises effects, shake, map and party/friend state and clears event state.
 void AREA::start() {
     area_running = 1;
     GAME_MODE__enable();
@@ -334,6 +336,8 @@ void AREA__Exit(void) {
 
 }
 
+// Task that performs a requested map jump: waits for the jump effect, exits the
+// area, loads continue data and starts the new area thread, then kills itself.
 void AREA::MapJumpTask(TASK* t) {
     MAPJUMP_TASK* self = (MAPJUMP_TASK*)t;
     s32 n = self->counter;
@@ -358,6 +362,8 @@ void AREA::MapJumpTask(TASK* t) {
 
 extern "C" {
 
+// Requests a jump to another map: starts the exit jump effect, runs recovery,
+// locks the pads and stores the destination and sound for the map jump task.
 void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
     if (area_jump_in_thread) {
         dk__JumpEffect__outByType(id | 0x80000000);

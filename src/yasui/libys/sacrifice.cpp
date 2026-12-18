@@ -133,6 +133,8 @@ u32 func_0016a070(u32) asm("func_0016a070");
 s32 YS__SACRIFICE__CheckForm(s32, u32) asm("YS__SACRIFICE__CheckForm");
 s32 YS__FRIEND__can_sacrifice(u32) asm("YS__FRIEND__can_sacrifice");
 static inline bool tooFar(s32 mode) { return 1.0f < mission_get_field_530(mode); }
+// Returns whether a drive form can be used for `mode`: checks the friends that
+// would be sacrificed exist and are near enough.
 s32 YS__SACRIFICE__GetFormStatus(s32 mode) asm("YS__SACRIFICE__GetFormStatus");
 s32 YS__SACRIFICE__GetFormStatus(s32 mode) {
     s32 cnt = 0;
@@ -231,6 +233,9 @@ s32 get_bits5_at(void*, s32) asm("get_bits5_at");
 YsSacData* get_data_1c7cc10(void) asm("get_data_1c7cc10");
 YsObj* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32) asm("YS__FRIEND__AppearNearPlayer");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
+// Brings back the friend in `friend_slot` after a drive/summon "sacrifice":
+// if it is gone and was in the party, re-spawns it near the player and fades it
+// in. Returns the friend object (probably null if none).
 YsObj* YS__SACRIFICE__Return(s32 friend_slot) asm("YS__SACRIFICE__Return");
 YsObj* YS__SACRIFICE__Return(s32 friend_slot) {
     void* m;

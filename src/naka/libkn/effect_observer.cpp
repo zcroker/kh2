@@ -81,6 +81,8 @@ void EffectObserver::clear() {
     }
 }
 
+// Per-frame update of the effect observer: checks whether the watched effect is
+// still alive and updates its state.
 void EffectObserver::update() {
     EffectEntry tmp[32];
     s32 n = 0;

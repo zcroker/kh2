@@ -100,6 +100,8 @@ void dk__Map__hideAll(void)
     }
 }
 
+// Shows the whole map again: releases the sky hide, shows background object
+// groups and map effect groups.
 void dk__Map__drawAll(void)
 {
     s32 i;
@@ -120,6 +122,8 @@ void dk__Map__drawAll(void)
     }
 }
 
+// Hides the whole map: forces the sky hidden, hides all background object groups
+// and the map effect groups.
 void dk__Map__noDrawAll(void)
 {
     s32 i;

@@ -37,6 +37,7 @@
 namespace n002530c8 {
 extern u32 tz_menu_priority asm("tz_menu_priority");
 u32 Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
+// Sets the default menu draw priority (30012) and resets the cursor priority.
 /*TARGET 002530c8*/
 u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Tz__CampMenu__InitPriorityjjjj");
 u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_state_30012
@@ -65,6 +66,8 @@ void Tz__MenuBase__Exit(void) asm("Tz__MenuBase__Exit");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 void func_00242790(void) asm("func_00242790");
 void func_0023d368(void) asm("func_0023d368");
+// Closes camp menu `a`: runs its exit handler, resets munny/time display, exits
+// the menu base and restores the saved menu and cursor priorities.
 /*TARGET 002530f0*/
 void Tz__CampMenu__Exit(s32 a) asm("Tz__CampMenu__Exit");
 void Tz__CampMenu__Exit(s32 a)
@@ -97,6 +100,9 @@ s32 func_00253380(u32) asm("func_00253380");
 void func_00253538(s32) asm("func_00253538");
 void MENU__startPauseTask(void) asm("MENU__startPauseTask");
 void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Tz__CampMenu__Startjjjj");
+// Opens the camp (pause) menu `menuId`: finds the menu entry, records the
+// request id and cursor, and starts the pause menu task according to the
+// reserved menu type.
 /*TARGET 00253180*/
 void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Tz__CampMenu__Startjjjj");
 void Tz__CampMenu__Start(u32 menuId, u32 cursorArg, u32 a2, u32 a3) {
@@ -154,6 +160,7 @@ Ent253330* campmenu_find_entry(s32 key) {
 // 00253380 (was src/anon/batch_w27.cpp)
 namespace n00253380 {
 extern s16 D_003726b8[] asm("D_003726b8");
+// Returns 1 if menu id `x` is in the D_003726b8 list, else 0.
 /*TARGET 00253380*/
 s32 func_00253380(s32 x) asm("func_00253380");
 s32 func_00253380(s32 x) {
@@ -193,6 +200,8 @@ void* func_002535d0(s32) asm("func_002535d0");
 void Tz__MenuSound__SetPause(void*) asm("Tz__MenuSound__SetPause");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 static inline u8 isOff253410(Obj253410* o) { return !o->active; }
+// Opens the selector menu (camp menu 8, e.g. retry/continue choices) for `o`
+// with option `a1`, setting the pause sound mode.
 /*TARGET 00253410*/
 void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1) asm("Tz__CampMenu__StartSelector");
 void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1) {
@@ -240,6 +249,8 @@ s32 func_00103550(void) asm("func_00103550");
 s32 func_00103b38(void) asm("func_00103b38");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 void set_pair_globals(void) asm("set_pair_globals");
+// Opens the help/tutorial graphics menu (camp menu 14) unless the current game
+// state forbids it.
 /*TARGET 002534e0*/
 void Tz__CampMenu__StartHelpGra(void) asm("Tz__CampMenu__StartHelpGra");
 void Tz__CampMenu__StartHelpGra(void) {
@@ -333,6 +344,8 @@ namespace n002535d0 {
 // ---- 002535d0
 extern s8 D_003726c8[] asm("D_003726c8");
 s32 title_has_b9dc(void) asm("title_has_b9dc");
+// Returns the pause sound mode for camp menu `a`: 2 if the menu is in the
+// D_003726c8 list or a title flag is set, else -1.
 /*TARGET 002535d0*/
 s32 func_002535d0(s32 a) asm("func_002535d0");
 s32 func_002535d0(s32 a) {
@@ -435,6 +448,7 @@ u32 func_002537c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u
 namespace n002537e0 {
 void cmdata_release_from_index(...) asm("cmdata_release_from_index");
 extern u8 cmdata_entries asm("cmdata_entries");
+// Releases camp menu data slot `slot` (and the slots after it) if it holds data.
 /*TARGET 002537e0*/
 void cmdata_release_slot(u32 a0) asm("_Z19cmdata_release_slotj");
 void cmdata_release_slot(u32 slot) {
@@ -449,6 +463,7 @@ void cmdata_release_slot(u32 slot) {
 
 // 00253818 (was src/anon/auto80_199_queue.cpp)
 namespace n00253818 {
+// Frees all camp menu data slots except `keepIdx`.
 /*TARGET 00253818*/
 void Tz__CMData__FreeDataIdx(s32 a0) asm("_Z23Tz__CMData__FreeDataIdxi");
 void Tz__CMData__FreeDataIdx(s32 keepIdx) {  // entry16_find_free
@@ -481,6 +496,7 @@ extern E2538 cmdata_entries[7] asm("cmdata_entries");
 extern u8 cmdata_buffer[] asm("cmdata_buffer");
 extern s32 cmdata_used_size asm("cmdata_used_size");
 extern s32 cmdata_next_id asm("cmdata_next_id");
+// Releases camp menu data slots from index `a` to the end of the table.
 /*TARGET 00253888*/
 void cmdata_release_from_index(s32 a) asm("cmdata_release_from_index");
 void cmdata_release_from_index(s32 a) {
@@ -560,6 +576,9 @@ s32 round_up_64(s32 x) {
 
 // 00253978 (was src/anon/auto80_199_queue.cpp)
 namespace n00253978 {
+// Completion callback for a camp menu background read: stores the loaded size
+// `value` in entry `ent`, marks it loaded, adds the 64-byte-rounded size to the
+// used total and clears the read-in-progress flag.
 /*TARGET 00253978*/
 void Tz__CMData__ReadCallback(u32 a0, u32 a1, Entry00253978* a2) asm("_Z24Tz__CMData__ReadCallbackjjP13Entry00253978");
 void Tz__CMData__ReadCallback(u32 a0, u32 value, Entry00253978* ent) {
@@ -649,6 +668,8 @@ u32 get_global_ptr_1dae6c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 00253b18 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00253b18 {
 extern u32 cmdata_used_size asm("cmdata_used_size");
+// Returns the free space left in the camp menu data buffer (0x73800 bytes minus
+// the used size).
 /*TARGET 00253b18*/
 u32 Tz__CMData__GetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23Tz__CMData__GetFreeSizejjjj");
 u32 Tz__CMData__GetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -663,6 +684,8 @@ u32 Tz__CMData__GetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00253b30 (was src/anon/auto80_199_queue.cpp)
 namespace n00253b30 {
+// Builds the camp menu data file name for `fileArg` into `buf`, using a
+// language/region folder. Returns `buf`.
 /*TARGET 00253b30*/
 u32 func_00253b30(u32 a0, u32 a1) asm("_Z13func_00253b30jj");
 u32 func_00253b30(u32 buf, u32 fileArg) {

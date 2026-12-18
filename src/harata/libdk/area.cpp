@@ -88,6 +88,8 @@ void Area::init(void) {
     func_0013dd28();
 }
 
+// Starts the area systems: 2D field and object init, pause, glow, camera tasks,
+// collision and map layers.
 void Area::start(void) {
     dk__Field2DD__initArea();
     func_00103bb0(-1);
@@ -118,6 +120,8 @@ void Area::exit(void) {
     D_0034b278 = 0;
 }
 
+// Frees area-specific resource caches (by priority) when leaving an area and
+// enables or disables world map pack reading.
 void Area::cacheBuffDestroy(AREA* a) {
     u8* p = (u8*)a;
     if (func_00242ea8()) return;

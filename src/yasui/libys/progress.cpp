@@ -294,6 +294,8 @@ s32 func_001a3570(s32) asm("func_001a3570");
 void func_00181178(s32) asm("_ZN2YS8PROGRESS7SetFlagEi");
 extern u8 D_0032f05a asm("D_0032f05a");
 
+// Story progress check for a chain of flags (11302..11309): sets the next flag
+// once its prerequisite flag is set and an item/count threshold is met.
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void YS__PROGRESS__CheckLM(void) {
     if (!func_00181500(11302)) {
@@ -320,6 +322,8 @@ u32 func_00181550(void) asm("_ZN2YS8PROGRESS8IsSecondEv");
 u32 func_00181500(...) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 void func_00181178(u32 a0) asm("_ZN2YS8PROGRESS7SetFlagEi");
 
+// Story progress check that runs only on the second pass of a world: depending
+// on progress flags 6151/6153/6178/6245 it sets one of the follow-up flags.
 void func_00181778(void) asm("func_00181778");
 void func_00181778(void) {
     if (func_00181550() == 0) {

@@ -41,6 +41,7 @@ MapFile::MapFile() {
     clear();
 }
 
+// Resets the map file tables: clears the model, texture and motion set entries.
 void MapFile::clear(void) {
     bar = 0;
     model = 0;

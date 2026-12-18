@@ -165,6 +165,8 @@ s32 YS__MOTIONSET__is_raw(Obj *) asm("YS__MOTIONSET__is_raw");
 s32 YS__OBJ__is_battle_mode(Chr *) asm("YS__OBJ__is_battle_mode");
 s32 YS__PARTY__have_weapon(Chr *) asm("YS__PARTY__have_weapon");
 s32 func_001a97b8(void *, s32) asm("_ZNK2YS9MOTIONSET9is_playerEv");
+// Translates a logical motion id to the motion number in the object's motion
+// set, adjusting for battle mode and whether the party member holds a weapon.
 s32 YS__MOTION__id_to_num(Obj *o, s32 id) asm("YS__MOTION__id_to_num");
 s32 YS__MOTION__id_to_num(Obj *o, s32 id)
 {
@@ -219,6 +221,8 @@ namespace g10 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 YS__MOTIONSET__is_raw(...) asm("YS__MOTIONSET__is_raw");
 
+// For raw motion sets, returns the sub-index of motion `id` within its group of
+// four (id mod 4); otherwise returns -1.
 u32 func_0017eda8(u32 motion, u32 id) {
     u32 id_copy = id;
     u32 is_raw = YS__MOTIONSET__is_raw(motion, id);
@@ -344,6 +348,9 @@ void YS__MOTION__start_blend(O6*, f32, f32) asm("YS__MOTION__start_blend");
 void YS__MOTION__exec(O6*) asm("YS__MOTION__exec");
 void func_001807a0(O6*, f32, f32) asm("func_001807a0");
 
+// Starts motion `r` on an object: ends stop states, releases the old motion,
+// resets animation attributes and either blends (`a`, `b`) or starts directly,
+// then runs one exec step. Returns a status.
 s32 YS__MOTION__start_motion(O6* o, void* r, f32 a, f32 b) {
     if (YS__OBJ__is_stop(o->p8)) YS__STOP__end_all(YS_PARTY(o->p8)->stop);
     if (o->ref) {
@@ -431,6 +438,8 @@ u32 mo_start_num_w256(M256*, s32) asm("_ZN2YS6MOTION9start_numEiff");
 s32 mo_is_exist_w256(M256*, s32) asm("_ZN2YS6MOTION8is_existEi");
 s32 mo_push_w256(M256*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 
+// Starts the motion with logical id `a1` (converted to the motion set number),
+// with blend values `x`/`y`. Returns a status.
 s32 YS__MOTION__start_by_id(M256* m, s32 a1, f32 x, f32 y) {
   s32 k = YS__MOTION__id_to_num(m, a1);
   if (YS__MOTIONSET__is_raw(m) && !a1) {
@@ -910,6 +919,9 @@ void kn__ModelObj__calcWithMatrix(u32, u8*, W1638Anim*, u32, W1638Node*, u32, f3
 void motion_update_se(W1638Motion*) asm("motion_update_se");
 void YS__MOTION__exec_effect(W1638Motion*) asm("YS__MOTION__exec_effect");
 
+// Per-frame motion update: advances the animation, builds skeleton matrices with
+// IK and look-at adjustments, updates the bounding box, applies root movement
+// and fires motion sound and effect triggers.
 void YS__MOTION__exec(W1638Motion* m) {
     u32 model = YS_PARTY(m->obj)->model;
     if (m->fstop) {
@@ -969,6 +981,9 @@ s32 YS__LOOKAT__make_to_face(void*) asm("YS__LOOKAT__make_to_face");
 void kn__ModelObj__calcMotion(f32, void*, s32, s32, s32, s32, E1941*, s32) asm("kn__ModelObj__calcMotion");
 void kn__ModelObj__calcWithMatrix(f32, void*, s32, s32, s32, E1941*, s32) asm("kn__ModelObj__calcWithMatrix");
 
+// Computes the model's pose for the current motion frame: applies IK and
+// look-at adjustments, then calculates bone matrices (with or without a parent
+// matrix).
 void YS__MOTION__calc(Obj1941* self, s32 a) {
     void* h = self->sub->p1648;
     self->flags32 &= ~0x80;
@@ -1074,6 +1089,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Removes motion `motion` from the sync list of `other` (motions that play in
+// lockstep), fixing the list head/tail.
 void YS__MOTION__unsync(u32 motion, u32 other) {
     YsMotion* target = YS_MOTION(other);
     YsMotion* node = YS_MOTION(motion)->sync.head;
@@ -1348,6 +1365,8 @@ u8* bar_find_named(u32, s32, s32, s32) asm("bar_find_named");  // find_entry16_b
 void YS__MOTION__start_motion(u8*, u32, f32, f32) asm("YS__MOTION__start_motion");
 void func_00180800(u8*, s32) asm("func_00180800");
 
+// Starts a "capture" motion `id` (a motion borrowed from another motion set)
+// on the object, storing the set and reference.
 void YS__MOTION___capture(u8* p, u32 res, s8* id, u32 a, u32 b, s32* ref, f32 s)
 {
     s32 i;
@@ -1381,6 +1400,8 @@ u32 func_0016a080(u8*) asm("func_0016a080");
 s32 sprintf(char*, const char*, ...) asm("sprintf");
 void YS__MOTION___capture(u8*, u32, char*, u32, u32, u32, f32) asm("YS__MOTION___capture");
 
+// Builds the name of a capture motion for party member `o` and starts it via
+// YS__MOTION___capture. Returns a status.
 s32 YS__MOTION___Capture(u32 a, u32 b, u32 c, u8* o, u32 d, f32 k) {
     char name[16];
     u8** m;

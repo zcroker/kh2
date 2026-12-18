@@ -97,6 +97,8 @@ void func_001364b8(u32 p, s32 id, u32 slot) {
     dk::BGSE::free((void*)d);
 }
 
+// Loads the wave data for background sound effects: reads the wave file on the
+// file thread, transfers it to sound memory and frees the buffer.
 void dk__BGSE__loadWave(u32 self) {
     SeInfo* se_info = get_global_1c9408c(self);
     if (se_info->r[0] != dk_bgse_loaded_info.r[0]) {

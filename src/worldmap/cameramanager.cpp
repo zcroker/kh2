@@ -69,6 +69,8 @@ void CameraManager::remove(s32 i) {
     }
 }
 
+// Per-frame update of the world map camera manager: removes finished cameras
+// and clears their flag. Returns a status.
 s32 CameraManager::update() {
     s32 found = 0;
     s32 i;

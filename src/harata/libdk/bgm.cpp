@@ -158,6 +158,9 @@ void dk__BGM__fadeOutPending(void) {
     }
 }
 
+// Handles a request to load the area's BGM: gets the BGM file name, reads it on
+// the sound thread, then starts playback in the chosen slot with fade and
+// volume settings, or fades out pending music.
 void dk__BGM__areaRead(W1618Req* r) {
     s32 id;
     if (D_00347d30_bgm[0].flags & 1) {
@@ -223,6 +226,8 @@ void dk__BGM__areaStart() { FIELD_CreateTask(1, 300000, func_00137250); }
 void dk__BGM__typeHold(Pair36fd0*);
 void dk__BGM__typeChange(Pair36fd0*);
 
+// Sets up area BGM on area entry: gets the area's BGM ids and either keeps the
+// current music or changes type.
 void dk__BGM__areaInit(void) {
     Half36fd0* v = (Half36fd0*)ys_area_bgm_get();
     union { u32 w[2]; u16 h; } s;
@@ -279,6 +284,8 @@ void dk__BGM__typeHold(Pair36fd0* arg) {
     D_00347d44 = 0;
 }
 
+// Switches between BGM types (e.g. field and battle music): fades out the old
+// one and sets slot volumes for the new one.
 void dk__BGM__typeChange(Pair36fd0* arg) {
     u32* in = (u32*)arg;
     P137180* p;

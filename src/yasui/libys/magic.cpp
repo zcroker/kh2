@@ -219,6 +219,8 @@ void MAGIC::ClearAll(void) {
     }
 }
 
+// Task finaliser for the magic system: clears all magic entries and releases
+// their effect resources.
 void MAGIC::Finalizer(TASK*) {
     ClearAll();
     s32 i = 5;
@@ -246,6 +248,8 @@ void MAGIC::Finalizer(TASK*) {
 
 extern "C" {
 
+// Initialises the magic system: creates the magic task, loads the magic table
+// and allocates the resource cache for each magic entry.
 void YS__MAGIC__Init(void)
 {
     t1a5f50_CreateTask(1, 0x5014, func_001a5db8)->fin = YS::MAGIC::Finalizer;
@@ -289,6 +293,10 @@ MAGIC* YS__MAGIC__Start(u32 pool, u32 entry, u32 args, u32 argCount) {
     return new MAGIC((void*)vm, 0);
 }
 
+// Casts magic `id` for an object: checks the ability, handles lock-on, picks the
+// ground or air cast motion, allocates the magic task and starts its script.
+// `alt` probably selects the alternate (finisher/blend) motion. Returns the new
+// magic task or null.
 W1626Task* YS__MAGIC__Cast(W1626VObj* obj, s32 id, u8 alt)
 {
     u32 args[4];
@@ -408,6 +416,8 @@ void MAGIC::SysInit(void* t) {
 
 extern "C" {
 
+// Returns the magic table entry for magic `id`, picking the level from the
+// player's magic level (probably). Null if not found.
 W261En* YS__MAGIC__GetTable(s32 id) {
     W261En* e = W261Find(id);
     W261En* best = e;

@@ -320,6 +320,8 @@ static inline void trans2cf(M2cf* m, V2cf* v) {
     asm volatile("lqc2 $vf1,48(%0)\n\tlqc2 $vf2,0(%1)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1,48(%0)" : : "r"(m), "r"(v) : "memory");
 }
 
+// Builds the world matrix of a minigame zone object and tests its bounding box
+// against the view; sets a visibility flag on `obj`.
 void wt_002cf058(u8* self, MGObj* obj) asm("_Z27Ti__MiniGame___prepare_zonejjjj");
 void wt_002cf058(u8* self, MGObj* obj) {
     T2cf* t = obj->zone;

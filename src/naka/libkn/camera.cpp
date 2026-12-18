@@ -292,6 +292,9 @@ void kn__Projection__makePerspective(ProjCam* c, f32* m, f32 w, f32 h)
 namespace n00106c08 {
 void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 void kn__Projection__makePerspective(f32*, f32*, f32, f32) asm("kn__Projection__makePerspective");
+// Builds the projection matrix: makes the perspective matrix and multiplies it
+// with the view matrix using VU0 inline assembly. `p` holds the projection
+// parameters and result.
 void kn__Projection__calcMatrix(f32* p) asm("kn__Projection__calcMatrix");
 void kn__Projection__calcMatrix(f32* p) {
     f32 a[16] __attribute__((aligned(16)));
@@ -331,6 +334,8 @@ namespace n00106d40 {
 struct P106d40 { u8 pad[0x4c]; f32 f4c, f50, f54, f58, f5c, f60, f64, f68, f6c, f70, f74, f78; };
 void kn__Projection__setScreenZ(P106d40*, f32) asm("kn__Projection__setScreenZ");
 void kn__Projection__calcMatrix(P106d40*) asm("kn__Projection__calcMatrix");
+// Sets the projection parameters (screen size, field of view, near/far clip,
+// offsets), the screen Z range, and rebuilds the projection matrix.
 void kn__Projection__set(P106d40* o, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 a, f32 b, f32 c, f32 p8, f32 p9, f32 p10) asm("kn__Projection__set");
 void kn__Projection__set(P106d40* o, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 a, f32 b, f32 c, f32 p8, f32 p9, f32 p10) {
     // Stores as `*(f32*)&o->field`: plain `o->field` stores get a struct alias set and gcc
@@ -722,6 +727,8 @@ static inline QWord MulV(const QMat& m, const QWord& v)
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 QMat fmatrix_from_axis_angle(const QWord*) asm("fmatrix_from_axis_angle");
+// Rotates the camera position around its reference (look-at) point by `ang`;
+// `mode` picks the axis (around up, or around the side axis).
 void kn__Camera__rotateAroundReference(kn::CameraLayout* o, s32 mode, f32 ang) asm("kn__Camera__rotateAroundReference");
 void kn__Camera__rotateAroundReference(kn::CameraLayout* o, s32 mode, f32 ang)
 {
@@ -960,6 +967,9 @@ extern W1633Virt w1633_003a83b0[2] asm("kn_camera_saved");
 void w1633_00106ab8(W1633Big*) asm("kn__Projection__Projection");
 void w1633_00106ac8(W1633Big*) asm("func_00106ac8");
 void w1633_001070c8(W1633Virt*) asm("kn__Camera__Camera");
+// Compiler-style static initialiser/destructor for the camera module: when
+// `init` is set and `prio` is 0xffff it sets up the static camera objects,
+// otherwise it tears them down.
 void camera_static_init_destruct(int init, int prio) asm("camera_static_init_destruct");
 void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 1) {

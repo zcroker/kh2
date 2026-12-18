@@ -115,6 +115,8 @@ void func_0022beb0(u8* self) {
 
 void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* a2);
 
+// Event command that sets up a countdown display: checks the event can start,
+// allocates the countdown layout and creates the round number widget.
 void sa__EVENT__set_bin_countdown(Arg8* arg) {
     s32 n;
     Obj8* p;
@@ -171,6 +173,7 @@ static inline u8* alloc_obj(s32 size) {
     return (**(AllocFn**)a)(a, size, 0);
 }
 
+// Creates the final countdown display object for an event.
 void sa__EVENT__last_countdown(void) {
     s32 m = sa_event_countdown_pending;
     s32 mode;
@@ -192,6 +195,8 @@ void sa__EVENT__last_countdown(void) {
     func_0022bda0(obj, mode, 0);
 }
 
+// Creates the "round N" number display for an event countdown: allocates the
+// sprites, links them to `parent_obj` and sets up their animation state.
 void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* parent_obj) {
     s32 buf[3];
     s32 x, y;

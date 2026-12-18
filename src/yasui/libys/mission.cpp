@@ -113,6 +113,9 @@ u32 func_001bb288(s32 id, const char* name) {
     return r;
 }
 
+// Interpreter for one opcode of a mission script: starts timers, counters, combo
+// and watch missions, opens the score display and adds drive gauge. Returns
+// nonzero to continue parsing (probably).
 s32 YS__MISSION__CodeParser(C1bb2c8* c, YsMission* x) {
     switch (c->type) {
     case 1:
@@ -187,6 +190,8 @@ u32 YS__MISSION__is_exec_flag4_clear(void) {
     return r;
 }
 
+// Marks a mission complete with result `id`/`arg`: plays the success sound,
+// finishes the score display, fires the end hook and starts the mission camera.
 void YS__MISSION__complete(YsMission* o, u32 id, u32 arg) {
     u8 snd = o->info->snd;
     if (snd) func_001c0890(snd);
@@ -214,6 +219,8 @@ void YS__MISSION__complete(YsMission* o, u32 id, u32 arg) {
     }
 }
 
+// Handles a mission failure/end signal: shows the retry selector of the camp
+// menu or calls the signal hook, else ends with game over.
 void func_001bb630(u32 signalArg, u32 paramArg) {
     u32 signal = signalArg;
     u32 param = paramArg;
@@ -239,6 +246,8 @@ L001bb684:
 }
 
 struct MissionSignalHook { u8 pad_0x0[8]; u32 progress_flag; };  // record returned by YS__SIGNAL_HOOK__Search
+// Mission signal handler: if the signal hook or progress flag allows it, marks
+// the mission complete.
 void func_001bb6d0(u32 signalArg) {
     u32 signal = signalArg;
     u32 hookKey = signal;

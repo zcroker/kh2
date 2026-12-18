@@ -136,6 +136,9 @@ s32 cameraconfig_is_pitch_dec(Pad14e8b8*);
 f32 func_0017ce10(f32);
 f32 fabsf(f32);
 
+// Fills a GS packet that copies the frame buffer into a texture (Z buffer, frame,
+// TEX0, scissor, offset and a textured sprite); used by the first-person
+// camera, probably for a screen capture or blur effect.
 void dbuf_build_copy_packet(CopyPkt* p)
 {
     Env* env = &p->env;
@@ -236,6 +239,9 @@ void dk__FPSCamera__clamp(Cam14e8b8* c) {
     else if (c->pitch < s_pitchMin) c->pitch = s_pitchMin;
 }
 
+// Per-frame update of the first-person camera: reads stick/config input to turn
+// yaw and pitch, clamps the angles and sets the eye and look-at point from the
+// target object's position.
 void dk__FPSCamera__update(Cam14e8b8* c)
 {
     if (!c14e8b8_19ba60((void*)dk_fps_camera_target)) {

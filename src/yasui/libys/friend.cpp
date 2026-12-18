@@ -92,6 +92,8 @@ u8* func_001a1540(u32) asm("func_001a1540");
 u32 func_0016f6a0(u32, s32) asm("func_0016f6a0");
 void YS__PARTY__set_weapon(u8*, u32, s32) asm("YS__PARTY__set_weapon");
 
+// Constructor for a friend (party AI ally) object: builds the party base, then
+// initialises stun timer, effect, follow angle and the weapon.
 void YS__FRIEND__FRIEND(u8* p, u32 a, u32 b)
 {
     s32 i = 0;
@@ -232,6 +234,8 @@ static inline bool l287_idle(u8* o) {
     return !b;
 }
 
+// Per-frame stun handling for a friend: while the stun timer runs it plays the
+// stun motion and effect, then restores control.
 void YS__FRIEND__exec_stun(u8* o) {
     R287 res;
     if (YS_FRIEND(o)->flags_7f8 & 4) {
@@ -521,6 +525,9 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Called when a friend is knocked out: if possible it swaps in another party
+// member or uses a sacrifice item, otherwise runs the normal dead handling and
+// sets the stun timer.
 void func_0017e0b0(u32 obj) {
     u32 self = obj;
 
@@ -627,6 +634,7 @@ typedef void (*FnMgr)(u32, u32);
 
 // View of YsFriendObj from 0xaf0: weapon[i] is at +8 from (0xaf0 + 4 * i).
 struct YsFriendWeaponSlot { u8 pad_0x0[8]; u32 weapon; };
+// Override that destroys a friend at once: removes its weapon and then the object.
 void YS__FRIEND___OVR_force_destroy(u32 self) {
     u32 weapon_slot = self + 2800;
     s32 slots_left = 1;
@@ -781,6 +789,9 @@ s32 func_001050d8(s32) asm("func_001050d8");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 void kn__Friend__Friend(f32, s32, s32, V1893*) asm("kn__Friend__Friend");
 
+// Spawns a friend near the player: finds a free spot at offset `x`/`y` and
+// height `h` around target `t` and creates the friend object there. Returns
+// nonzero on success.
 s32 YS__FRIEND__AppearNearPlayer(void* a, V1893* t, f32 h, f32 x, f32 y) {
     V1893 p;
     V1893 q;
@@ -820,6 +831,7 @@ typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
 typedef u32 (*Method1)(u32);
 
+// Returns the friend object (slot 0 or 1) whose entry id is `entry_id`, or 0.
 u32 func_0017e668(u32 entry_id) {
     u32 slot = 0;
     u32 wanted_id = entry_id;

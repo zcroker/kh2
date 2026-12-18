@@ -43,6 +43,8 @@ static inline bool HasSub7(s32 k)
 {
     return k != 0 && k < 7;
 }
+// Second copy of the player constructor (same body as YS__PLAYER__PLAYER):
+// builds the party base and initialises the player-only fields and weapon.
 void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 a3, u32 t0) asm("YS__PLAYER__ctor_b");
 void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 b38, u32 partyArg)
 {
@@ -99,6 +101,9 @@ static inline bool HasSub7(s32 k)
 {
     return k != 0 && k < 7;
 }
+// Constructor for the player object: builds the party base, then initialises
+// command menu, lock-on, barrier and dash effects, sets the weapon and attaches
+// the player to its owner.
 void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 a3, u32 t0) asm("YS__PLAYER__PLAYER");
 void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 b38, u32 partyArg)
 {
@@ -314,6 +319,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Picks the movement routine for the player this frame: the magic carpet
+// version, special control modes, or the normal movement override.
 void YS__PLAYER__make_movement_dispatch(u32 player) {
     u32 ctl = (u32)YS_PLAYER(player)->ctl_player;
     u32 ctlFlags = ((YsPlayerC*)ctl)->flags_8;
@@ -383,6 +390,8 @@ struct CamBase { u8 pad[16]; };
 struct Cam : CamBase, Mtx {};
 Cam* kn__getCamera(s32) asm("kn__getCamera");
 
+// Converts the left stick vector `in` into a world movement direction relative
+// to the camera; writes it to `out` and returns it.
 QWord* YS__PLAYER__PadToMovement(QWord* out, const QWord* in) asm("_Z25YS__PLAYER__PadToMovementjjjj");
 QWord* YS__PLAYER__PadToMovement(QWord* out, const QWord* in) {
     if (in->f[3] > 0.0f) {
@@ -529,6 +538,8 @@ void YS__PLAYER__exec_lkdash_effect(u8*) asm("YS__PLAYER__exec_lkdash_effect");
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
 void player_arrive_area(u8*) asm("player_arrive_area");
 void YS__PLAYER__check_command_start(u8*) asm("YS__PLAYER__check_command_start");
+// Player work done before the main update each frame: barrier and dash effects,
+// drive form timer, area arrival checks and command start checks.
 void YS__PLAYER___OVR_pre_exec(u8* p) asm("YS__PLAYER___OVR_pre_exec");
 void YS__PLAYER___OVR_pre_exec(u8* p)
 {
@@ -684,6 +695,8 @@ void YS__SYSRC__check(s32, A*, void*) asm("YS__SYSRC__check");
 void YS__SYSRC__talk(s32, A*, void*) asm("YS__SYSRC__talk");
 void YS__TREASURE_BOX__open(s32, A*) asm("YS__TREASURE_BOX__open");
 
+// Runs a field command chosen by the player from the command menu: talk, check,
+// signal call, save menu, opening a treasure chest or a reaction command.
 void YS__PLAYER___OVR_exec_command_player(A* a, S2* m) {
     switch (m->id) {
     case 0x1f:
@@ -722,6 +735,8 @@ void YS__PARTY__reset_combo(u8*) asm("YS__PARTY__reset_combo");  // set_bytes_28
 void func_0016bae8(u32, u8*, u16, u8*) asm("func_0016bae8");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 
+// Runs a reaction command `rcmd` for the player: counts it in save data, resets
+// the combo, stops movement and starts the reaction's action.
 void YS__PLAYER__exec_reaction_command(u8* player, u8* rcmd)
 {
     YsPlayerCommand* t;
@@ -962,6 +977,8 @@ void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_00176a60(u8*, f32) asm("func_00176a60");
 
+// Starts the Aerial Dodge / air slide ability: velocity scales with the ability
+// level, starts the motion and effect. Returns nonzero if it started.
 s32 YS__PLAYER__ability_airslide_sub(u8* o, V1791* v) asm("YS__PLAYER__ability_airslide_sub");
 s32 YS__PLAYER__ability_airslide_sub(u8* o, V1791* v)
 {
@@ -1208,6 +1225,9 @@ W279Vq YS__MATH__VectorToAngle(const W279Vq&) asm("YS__MATH__VectorToAngle");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 typedef void (*W279VFn1)(u8*, s32);
 
+// Per-frame update of the player's barrier effect: when the barrier id changes
+// it kills the old effect and starts the matching map PAX effect, then places it
+// on the ground normal at the barrier position until its timer runs out.
 void YS__PLAYER__exec_barrier_effect(u8* o) {
     if (!map_is_pax_exist()) return;
     if (YS_PLAYER(o)->barrier_effect) {
@@ -1283,6 +1303,8 @@ void func_0016cce8__67414(u32, s32, u32*, s32, s32) asm("func_0016cce8");
 void YS__PLAYER__add_drive(u8*, f32) asm("YS__PLAYER__add_drive");
 void func_001a1b68__67414(Sub37*, f32) asm("YS__SHEET__add_drive_time");
 void YS__PARTY___OVR_attack_callback(u8*, u8*, u32, Arg37*) asm("YS__PARTY___OVR_attack_callback");
+// Override called when the player's attack hits `t`: adds drive gauge depending
+// on the hit and player state, then runs the generic party attack callback.
 void YS__PLAYER___OVR_attack_callback(u8* o, u8* t, u32 v, Arg37* a) asm("YS__PLAYER___OVR_attack_callback");
 void YS__PLAYER___OVR_attack_callback(u8* o, u8* t, u32 v, Arg37* a)
 {
@@ -1462,6 +1484,8 @@ Vec4* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 Vec4* func_001dc648(u32) asm("func_001dc648");
 void YS__MATH__VectorToAngle(Vec4*, Vec4*) asm("YS__MATH__VectorToAngle");
 
+// Per-frame update of the lock-on dash effect: starts the PAX effect when a dash
+// motion begins and keeps it at the player's position and facing.
 void YS__PLAYER__exec_lkdash_effect(u8* p)
 {
     if (YS__PLAYER__is_lkdash_motion(p)) {
@@ -2029,6 +2053,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Override of HP gain/loss for the player: adds drive gauge when in certain drive
+// forms, then calls the party version.
 void YS__PLAYER___OVR_add_hp(u32 obj, u32 amount, u32 hpArg2, u32 hpArg3) {
     u32 savedObj = obj;
     u32 hpDelta = amount;

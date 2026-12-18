@@ -134,6 +134,7 @@ void func_002cb740(void) {
 
 // ---- 002cb748 from src/anon/auto80_199_queue.cpp
 namespace n002cb748 {
+// Deletes every path object in the global path list.
 void Ti__Path__delete_all() asm("_Z20Ti__Path__delete_allv");
 void Ti__Path__delete_all() {
     u32 path = ti_path_list;
@@ -356,6 +357,8 @@ struct W2023Q {
     }
 } __attribute__((aligned(16)));
 s32 Ti__Path__get_next_pos(void* a, W2023Q* out, W2023Q* p, f32 t) asm("Ti__Path__get_next_pos");
+// Returns the normalised direction along the path from `from`, using the point
+// a short distance ahead (step `t`, scale `k`).
 W2023Q Ti__Path__get_dir(void* a, const W2023Q& from, const W2023Q& other, f32 t, f32 k) asm("Ti__Path__get_dir");
 W2023Q Ti__Path__get_dir(void* a, const W2023Q& from, const W2023Q& other, f32 t, f32 k)
 {
@@ -429,6 +432,8 @@ static inline f32 vlen284(const QV284* v) {
 void split_float_call(QV284*, u8*, f32) asm("split_float_call");
 f32 fabsf(f32) asm("fabsf");
 s32 get_sum_fields_minus1(u8*) asm("get_sum_fields_minus1");
+// Moves the path parameter `t` forward by distance `dist` along the straight
+// segments; returns nonzero when the end is passed (probably).
 s32 Ti__Path__forward_pointer(u8*, f32*, f32) asm("_Z25Ti__Path__forward_pointerjjjj");
 s32 Ti__Path__forward_pointer(u8* obj, f32* t, f32 dist) {
     QV284 a;
@@ -549,6 +554,10 @@ f32 Ti__Path__calc_current_condition(Path2cbf70*, V2cbf70*) asm("Ti__Path__calc_
 void Ti__Path__reverse_way(Path2cbf70*, V2cbf70*) asm("Ti__Path__reverse_way");
 void Ti__Path__reset_current(Path2cbf70*, V2cbf70*, f32) asm("Ti__Path__reset_current");
 f32 fabsf(f32) asm("fabsf");
+// Advances a position along the path by `dist` from `pos` and writes the new
+// point to `out`. Walks segment by segment (hermite curve), handling the path
+// end by resetting or reversing direction depending on the path mode.
+// Returns a status code for the step (probably whether the end was reached).
 s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist) asm("Ti__Path__get_next_pos");
 s32 Ti__Path__get_next_pos(Path2cbf70* const p, V2cbf70* const out, V2cbf70* const pos, const f32 dist)
 {
@@ -793,6 +802,9 @@ struct V2cc7d0 {
 } __attribute__((aligned(16)));
 struct Pt2cc7d0 { V2cc7d0 pos; V2cc7d0 tan; };
 struct Path2cc7d0 { u8 pad0[8]; s32 count; u8 pad1[4]; u8 loop; u8 pad2[15]; f32 tension; u8 pad3[128 - 36]; Pt2cc7d0* pts; };
+// Computes the tangent at every control point of a path from its neighbours
+// (looping paths wrap around), scaled by the path tension; used by the hermite
+// curve evaluation.
 void ti_path_calc_tangents(Path2cc7d0* p) asm("ti_path_calc_tangents");
 void ti_path_calc_tangents(Path2cc7d0* p)
 {
@@ -950,6 +962,9 @@ struct W290Dat { u16 h0; u16 n; u8 b4; u8 p5[3]; W290Ent e[1]; };
 struct W290Cd {  u8 p0[12]; u32 n; u8 b16; u8 p17[15]; f32 f32_; u8 p36[92]; u32 buf; u8 p132; u8 b133; u8 b134; u8 p135[9]; W290Dat* dat; };
 struct W290Act { u8 pad_0x0[0x588]; u32 field_588; };
 typedef char check_w290act_588[((u32)&((W290Act*)0)->field_588 == 0x588) ? 1 : -1];
+// Creates a path object from path data `d`: allocates and constructs it, loads
+// the points, computes curve speed and tangents and the starting condition, then
+// probably randomises the start position.
 W290Cd* Ti__Path__Create(W290Act* act, W290Dat* d, void* a2, f32 f) asm("Ti__Path__Create");
 W290Cd* Ti__Path__Create(W290Act* act, W290Dat* d, void* a2, f32 f) {
     s32 has_flag3 = 0;
@@ -1062,6 +1077,8 @@ struct O2cd { u8 pad[4]; u32 f4; u32 f8; u8 pad2[12]; u32 f24; f32 f28; u8 pad3[
 QW2cd* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void ti_path_add_obj_pos(O2cd*, u8*) asm("ti_path_add_obj_pos");
 void ti_path_add_point(O2cd*, QW2cd*) asm("ti_path_add_point");
+// Rebuilds an active path between objects `from` and `to`: adds their positions
+// (and an offset point within range) as path points.
 void Ti__Path__reset_active_path(O2cd* o, u8* from, u8* to) asm("Ti__Path__reset_active_path");
 void Ti__Path__reset_active_path(O2cd* o, u8* from, u8* to) {
     if (!o->on) return;
@@ -1242,6 +1259,8 @@ struct Cam323 {
     Cam323(const Cam323& o) : m(o.m), a((vt = (u32)&kn_camera_vtable, o.a)), b(o.b), c(o.c), d(o.d) {}
     ~Cam323() { func_001070e8(this); }
 } __attribute__((aligned(16)));
+// Returns the distance from point `a` to the segment `b`-`c` and writes the
+// nearest-point parameter (0..1) to `out`.
 f32 ti_path_point_segment_dist(u32, f32* out, const QV323* a, const QV323* b, const QV323* c) asm("ti_path_point_segment_dist");
 f32 ti_path_point_segment_dist(u32, f32* out, const QV323* a, const QV323* b, const QV323* c) {
     QV323 d1 = *c - *b;
@@ -1524,6 +1543,9 @@ struct V165ad8 {
         return *this;
     }
 } __attribute__((aligned(16)));
+// Finds the point on the path curve nearest to `pos`, searching around the
+// current segment up to `maxDist`. Writes the segment index and curve parameter
+// to `idx`/`t` and returns the distance.
 f32 Ti__Path__find_nearest_on_curve(Path2cdcd8* p, s32* idx, f32* t, V2cdcd8* pos, f32 maxDist) asm("Ti__Path__find_nearest_on_curve");
 f32 Ti__Path__find_nearest_on_curve(Path2cdcd8* p, s32* idx, f32* t, V2cdcd8* pos, f32 maxDist)
 {
@@ -1590,6 +1612,9 @@ typedef struct Path2cdfb0 { u8 pad0[8]; s32 count; u8 pad1[4]; u8 loop; u8 pad1b
 V2cdfb0* Ti__Path__calc_curve_pos(Path2cdfb0*, s32) asm("Ti__Path__calc_curve_pos");
 f32 ti_path_bisect_nearest_t(Path2cdfb0*, f32*, V2cdfb0*, V2cdfb0*, V2cdfb0*, f32, f32) asm("ti_path_bisect_nearest_t");
 f32 Ti__Path__find_nearest_on_curve(Path2cdfb0*, s32*, f32*, V2cdfb0*, f32) asm("Ti__Path__find_nearest_on_curve");
+// Like Ti__Path__search_near_point, but starts from the previous result in
+// `idx`/`t` and only looks within `maxDist`, falling back to neighbouring
+// segments. Returns the distance found.
 f32 Ti__Path__search_near_point_from_pre_point(Path2cdfb0* p, s32* idx, f32* t, V2cdfb0* pos, f32 maxDist) asm("Ti__Path__search_near_point_from_pre_point");
 f32 Ti__Path__search_near_point_from_pre_point(Path2cdfb0* p, s32* idx, f32* t, V2cdfb0* pos, f32 maxDist)
 {
@@ -1661,6 +1686,9 @@ struct Path2ce2a0 { u8 pad0[8]; s32 count; u8 pad1[4]; u8 loop; };
 V2ce2a0* Ti__Path__calc_curve_pos(Path2ce2a0*, s32) asm("Ti__Path__calc_curve_pos");
 f32 ti_path_point_segment_dist(Path2ce2a0*, f32*, V2ce2a0*, V2ce2a0*, V2ce2a0*) asm("ti_path_point_segment_dist");
 void hermite_interp(V2ce2a0*, Path2ce2a0*, V2ce2a0*, V2ce2a0*, f32) asm("hermite_interp");
+// Searches the whole path for the point nearest to `pos` (coarse sampling then
+// refinement on hermite segments). Writes segment index and parameter, returns
+// the distance.
 f32 Ti__Path__search_near_point(Path2ce2a0* p, s32* outIdx, f32* outT, V2ce2a0* pos) asm("Ti__Path__search_near_point");
 f32 Ti__Path__search_near_point(Path2ce2a0* const p, s32* const outIdx, f32* const outT, V2ce2a0* const pos)
 {
@@ -1814,6 +1842,8 @@ f32 Ti__Path__reset_current(W1952Path* p, W1952Vec* out, f32 lim) {
 // ---- 002ce870 from src/anon/auto80_199_queue.cpp
 namespace n002ce870 {
 void ti_path_curve_lerp(void*, u32, s32, f32) asm("_Z18ti_path_curve_lerpPvjif");
+// Places a path follower at a random position/direction on the path (random
+// segment and parameter, probably random way), interpolating the curve point.
 void func_002ce870(Ti::Path* a0, u32 a1) asm("_Z13func_002ce870Phj");
 void func_002ce870(Ti::Path* a0, u32 a1) {
     Ti::Path* s0 = a0;

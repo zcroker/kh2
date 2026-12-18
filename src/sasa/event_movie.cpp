@@ -69,6 +69,8 @@ void func_0022ba08(u32 a0, u32 a1) {
     dk__Octree__setSkipAll();
 }
 
+// Per-frame task for an event movie: sends the decoded movie frame to the GS by
+// DMA and kills the task when the movie has finished.
 void func_0022ba88(u32 task) {
     if (func_002ef7b8() == 0) {
         TASK__kill(task, 0);
@@ -114,6 +116,8 @@ void func_0022bbc8() {
 
 void sa__EVENT__initSecretMovie(void);
 
+// Event command that plays a movie file ("zmovie/<dir>/<name>.pss"); handles
+// the secret movies and fades in when done.
 void sa__EVENT__set_bin_seq_movie(Obj48* o, u32 w) {
     if (sa__EVENT__checkStart(o->id)) return;
     if (sa__EVENT__isJumpMode(o->id)) return;

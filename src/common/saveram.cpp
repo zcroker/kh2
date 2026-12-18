@@ -37,6 +37,8 @@ void SAVERAM__SetGameLevel(void*, s32) asm("SAVERAM__SetGameLevel");
 void YS__VMCOMMON__NewGame(void) asm("YS__VMCOMMON__NewGame");
 void Tz__MenuCommon__NewGame(void) asm("Tz__MenuCommon__NewGame");
 struct Q { u32 w[4]; u8 b; };
+// Clears the whole save data block `p` and sets up all sections for a new game:
+// battle data, gummi data, edit save, clock, game level and VM/menu defaults.
 void SAVERAM__Init(u8* p) asm("SAVERAM__Init");
 void SAVERAM__Init(u8* p) {
     u8* a = p + 9456;

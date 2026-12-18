@@ -186,6 +186,9 @@ void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type);
 
 s32 D_0035e1f8[14] = { 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x79, 0x7a, 0x7b, 0x70, -1, 0 };
 
+// Per-frame task for a combo note in the rhythm minigame: checks hit timing and
+// rates it Bad/Good/Excellent, adds the matching score, shows the result sprite
+// at the target bone and updates the pending combo.
 void sa__MUSICAL_COMBO__printTask(W1636Task* t)
 {
     if (func_00225e48()) goto done;
@@ -245,6 +248,8 @@ done:
     TASK__kill(t);
 }
 
+// Creates the circle mask graphic for a rhythm input with `rings_active` rings:
+// sets GS primitive and test modes, size and centre for each ring.
 void sa__CIRCLE_MASK_INPUT__create(W1636Group* p, s32 a1, s32 rings_active, s32 a3) {
     c_create(p, a1, a3);
     p->rings_active = rings_active;
@@ -301,6 +306,8 @@ void* musical_input_new(s32 type) {
 
 extern const f32 D_003710d0 = 4.0f;
 
+// Computes the sizes and offsets of the parts of timing ring `n` at x position
+// `x`; writes them to the output pointers.
 s32 sa__MUSICAL_INPUT__createCircleSize(s32 n, f32 x, s32* a, s32* b, s32* c, s32* d, s32* e, s32* f, s32* g, s32* h, f32* out)
 {
     f32 r = (f32)n / D_003710d0;
@@ -348,6 +355,8 @@ inline void W1636Group::rect(void* o, void* r, s32 x, s32 y, s32 w, s32 h)
     W2023_setWH(r, w, h);
 }
 
+// Sets up the circle (timing ring) widget `i` of a rhythm input at x position
+// `x` with z orders `z1`/`z2`, sizing and rotating its parts, then shows it.
 void sa__MUSICAL_INPUT__createCircle(W1636Score* s, s32 i, u32 z1, u32 z2, f32 x)
 {
     s32 h;
@@ -404,6 +413,9 @@ inline static void W1636_attach(W1636Group* g, W1636Score* s)
     g->owner = s;
 }
 
+// Creates the on-screen widgets for a rhythm-minigame input prompt of the given
+// `type`: the circle mask, the gauge and the button-face sprites, and attaches
+// them to the score layout.
 void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type)
 {
     s32 a = 0;
@@ -529,6 +541,7 @@ static inline void call20(u8* a0) {
     (*(void (**)(u8*))(*(u8**)a0 + 20))(a0);
 }
 
+// Closes a rhythm input prompt: releases its bar, group and face widgets.
 void sa__MUSICAL_INPUT__close(u8* a0) {
     // One pointer walks both arrays, as in the original loop shape.
     u8* s = a0;
@@ -549,6 +562,8 @@ void sa__MUSICAL_INPUT__close(u8* a0) {
     func_00139510(&((W1636Score*)a0)->face);
 }
 
+// Shows the score popup `n` for a rhythm input: allocates the layout and creates
+// the score digits.
 void sa__MUSICAL_INPUT__scorePrint(s32 n, u32 b) {
     if (n <= 0) return;
     if (sa__MUSICAL__getStage() != 5) return;
@@ -651,6 +666,10 @@ void func_002248c0_v(void) asm("sa__MUSICAL__clearCombo");
 s32 func_0022afa0_r(s32) asm("sa__MUSICAL_INPUT__ExcellentScore");
 s32 func_0022afe8_r(s32) asm("sa__MUSICAL_INPUT__GoodScore");
 }
+// Per-frame task for one note of the rhythm (musical) minigame input: tracks the
+// note's timing window against the button state, follows the target bone, and
+// prints Good/Bad results, adds score and combo. Probably also hides the marker
+// when the note expires.
 void func_0022b108(W1636Task* t) asm("func_0022b108");
 void func_0022b108(W1636Task* t)
 {

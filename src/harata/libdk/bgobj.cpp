@@ -280,6 +280,9 @@ void dk__BgObj__ctor_a(Obj* o, u32 bop, u32 kind, QWord pos, QWord rot, QWord sc
     dk__BgObj__startTask(o, task_prio);
 }
 
+// Builds a background (map) object: copies position/rotation/scale, loads its
+// model from the map file, sets up motion and texture animation, computes the
+// matrix and bounding box, registers it in the octree and sets its light colour.
 void dk__BgObj__ctor_b(Obj* o, u32 bop, u32 kind, QWord pos, QWord rot, QWord scale, u32 task_prio, s32 motion_id, s32 motion_frame, u32 group_id, u32 init_flags)
 {
     *(u32*)o = (u32)dk_bg_obj_vtable;

@@ -69,6 +69,8 @@ void YS__LOOKAT__set_pos_limit_can_look(u32 a0, void* a1) asm("YS__LOOKAT__set_p
 
 // 1b04d8
 namespace src2 {
+// Updates the look-at controller: fades the look weight and, when the target
+// object exists, aims at its aim position within the allowed head range.
 void func_001b04d8(u32 look_arg) asm("func_001b04d8");
 void func_001b04d8(u32 look_arg) {
     u32 look = look_arg;
@@ -132,6 +134,8 @@ f32 cosf(f32) asm("cosf");
 
 // 1b0580
 namespace src3 {
+// Builds the look-at rotation applied to the face/head bone from the look-at
+// state in `s`; returns the result entry (probably null when not active).
 Res278* YS__LOOKAT__make_to_face(Src278* s) asm("YS__LOOKAT__make_to_face");
 Res278* YS__LOOKAT__make_to_face(Src278* s) {
     if (!D_01c940c0) {
@@ -236,6 +240,8 @@ void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 
 // 1b0798
 namespace src6 {
+// Starts looking toward a direction (`a`, `b`) over time `t`: sets the look
+// state and starts the weight fade.
 void YS__LOOKAT__start_2(OBv* o, s32 a, s32 b, f32 t) asm("YS__LOOKAT__start_2");
 void YS__LOOKAT__start_2(OBv* o, s32 a, s32 b, f32 t) {
     VB* v;
@@ -405,6 +411,9 @@ f32 dotr(const V09&, const V09&) asm("YS__MATH__VectorAngle");
 
 // 1b0940
 namespace src9 {
+// Clamps a look-at target so the actor only turns its head within the allowed
+// yaw/pitch range. Reads the actor direction and look collision, measures the
+// angle to `target`, and limits the stored yaw and pitch.
 void YS__LOOKAT__set_pos_limit_can_look(Obj09* o, V09* target) asm("YS__LOOKAT__set_pos_limit_can_look");
 void YS__LOOKAT__set_pos_limit_can_look(Obj09* o, V09* target)
 {
@@ -546,6 +555,8 @@ bool t1b1100(Obj1b1100*, V1b1100*) asm("_Z19YS__OBJ__can_look_2jjjj");
 
 // 1b1100
 namespace src10 {
+// Returns true if `target` is within the object's look range (angle limit
+// from its facing and collision range).
 bool t1b1100(Obj1b1100* o, V1b1100* target)
 {
     V1b1100 d;

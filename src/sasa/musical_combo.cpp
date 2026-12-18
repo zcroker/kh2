@@ -82,6 +82,8 @@ void* sa::MUSICAL_COMBO::start(int mode) {
     return o;
 }
 
+// Creates the combo widgets for the rhythm minigame for `mode`: ring mask,
+// gauge, face sprites and rectangles, hidden until used.
 void sa__MUSICAL_COMBO__create(W1635Combo* c, s32 mode) {
     s32 faceNo = 111;
     s32 ringNo = 96;
@@ -161,6 +163,8 @@ struct W2023Self {
 typedef char check_W2023Self_b98[(((u32)&((W2023Self*)0)->b98) == 0xb98) ? 1 : -1];
 typedef char check_W2023Self_gauge[(((u32)&((W2023Self*)0)->gauge) == 0xb9c) ? 1 : -1];
 
+// Sets up the timing ring widget `i` of a combo prompt at x position `x` with
+// z orders `z1`/`z2`, then shows it.
 void sa__MUSICAL_COMBO__createCircle(W2023Self* s, s32 i, u32 z1, u32 z2, f32 x)
 {
     s32 h;

@@ -60,6 +60,9 @@ u32 func_00143318(u32);
 void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32) asm("_Z36kn__ModelObj__setAnimationSpeedRatiojjjj");
 void dk__BgObj__setAnimationSpeedRatioAll(u32, f32);
 
+// Creates the map for an area: enables colour changes, initialises background
+// objects, builds the octree and sky, creates the object entry table and starts
+// the map's PAX effect groups.
 void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
 {
     dk__Map__changeColorEnable();
@@ -191,6 +194,9 @@ inline void Fog::update() {
     ryj__EFFECT__SetFogRange(near, far);
     ryj__EFFECT__SetFogColor(r, g, b);
 }
+// Sets the map light colour to r/g/b unless colour changes are disabled: updates
+// the clear and fog colours, then recolours the octree, all background objects
+// and effect groups.
 void dk__Map__setColor(u8 r, u8 g, u8 b) asm("dk__Map__setColor");
 void dk__Map__setColor(u8 r, u8 g, u8 b)
 {

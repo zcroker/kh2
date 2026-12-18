@@ -270,6 +270,10 @@ void W1639_ParseIndex(void*, s32*, W1639Code*) asm("_ZNK2YS8AREADATA8SETINDEX5pa
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
 s32 area_lottery_visit(u8*) asm("area_lottery_visit");
 
+// Interpreter for one opcode of an area "set index" script: spawns units and
+// scripts, sets area BGM, checks/sets story flags, runs recovery and area visit
+// lottery. Takes the parser state and the decoded code; returns nonzero to
+// keep parsing (probably 0 to stop).
 s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code) asm("YS__AREADATA__SETINDEX__parse_code");
 s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
 {
@@ -412,6 +416,8 @@ void event_slot_set_se(T182280*, s32) asm("event_slot_set_se");
 void event_slot_set_bgm(T182280*, s32) asm("event_slot_set_bgm");
 void event_slot_set_resources(T182280*, s32, u8*) asm("event_slot_set_resources");
 
+// Registers an event signal hook from area data: finds or adds a hook slot and
+// stores its flag, sound effect, BGM and resource settings.
 void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) asm("YS__AREADATA__SETINDEX__signal_hook");
 void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) {
     u8* end = p + ((AreaUnitSetCode*)p)->n * 4 + 4;
@@ -495,6 +501,8 @@ void chunk_find(u32, u16) asm("chunk_find");
 void YS__HISTORY__next(void*, s32) asm("YS__HISTORY__next");
 void func_001c0a00(s32) asm("func_001c0a00");
 #define FCC_3d0(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
+// Initialises the area "set" data on area entry: clears the player unit, finds
+// the area data chunks and applies the set ids in `set_ids`, advancing history.
 void YS__AREADATA__InitSet(u16* set_ids) asm("YS__AREADATA__InitSet");
 void YS__AREADATA__InitSet(u16* set_ids)
 {

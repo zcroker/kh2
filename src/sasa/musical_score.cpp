@@ -121,6 +121,8 @@ void sa__MUSICAL_SCORE1__init(u8* p) {
 }
 
 
+// Per-frame update of the rhythm minigame score display: reads success/failure
+// counts and creates or updates the digit sprites.
 void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
     m->vt->fn(m);
     s32 success_count = sa__MUSICAL__getSuccessNg();
@@ -203,6 +205,8 @@ static inline void setParent_2294c8(Nd94* n, Nd94* p) {
     }
 }
 
+// Creates the rhythm minigame score layout with `n` elements: digit sprites,
+// parent links and the score base widget.
 void sa__MUSICAL_SCORE__create(Ow94* o, s32 n, s32 b, Desc94* d) {
     s32 i = 0;
     s32 r1 = func_0022b9e0();
@@ -254,6 +258,7 @@ void sa__MUSICAL_SCORE__destroy(u8* p) {
     }
 }
 
+// Per-frame update of the rhythm score layout elements.
 void sa__MUSICAL_SCORE__update(u8* o) {
     u32 buf[6];
     s32 i;

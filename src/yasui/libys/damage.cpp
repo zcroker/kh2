@@ -146,6 +146,9 @@ DamageRec* YS__DAMAGE__Alloc(DmgSrc* src, u8* prm, u32 target, u32 attr) {
 
 void YS__DAMAGE__set_dir(DamageRec* o);
 
+// Fills damage record `d` for an attack from `src` with parameters `prm` against
+// `target`: stores the attack type/attribute, combo info and direction, and
+// calculates the damage from the target's status sheet.
 void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     d->src = src;
     d->prm = prm;

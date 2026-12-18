@@ -205,6 +205,9 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c) {
     c->v96.y = c->v128.y - -220.0f - h;
 }
 
+// Per-frame update of the "dangle" camera variant: follows the target's aim
+// point, handles control input and collision with the map, and computes the eye
+// and look-at point.
 void dk__DangleCamera__update(BcCam* c) {
     BcPad* mode = (BcPad*)func_00167f18(0);
     if (!c->target->vt->IsValid(c->target)) return;

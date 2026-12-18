@@ -258,6 +258,9 @@ void YS__MESSAGE__STYLE__reset(MsgStyle*);
 f32 YS__MESSAGE__STYLE__get_h_scale(MsgStyle*);
 }
 
+// Measures one page of message text starting at `p` with the given font and
+// style: sums glyph widths, line heights and scale changes from control codes,
+// and writes the size to `out`. Returns the pointer to the next page.
 u8* message_measure_page(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) asm("_Z20message_measure_pagePv");
 u8* message_measure_page(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
     out->w = 0;
@@ -448,6 +451,8 @@ int MESSAGE::dup(char* out) const {
 }  // namespace YS
 
 extern "C" {
+// sprintf for message text: formats with vsprintf into `buf` and probably
+// converts the result into the game's message character encoding. Returns `buf`.
 char* YS__MESSAGE__Sprintf(char* buf, const char* fmt, ...) {
     va_list ap;
     va_start(ap, fmt);

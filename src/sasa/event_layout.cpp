@@ -124,6 +124,8 @@ void sa__EVENT__set_bin_seq_layout_noname(u8* a0) {
 
 s32 event_mission_effect_is_alive(void);
 
+// Event command that starts a mission effect (PAX) at a set position/rotation,
+// unless one is already running.
 void sa__EVENT__set_bin_seq_mission_effect(W291S22* s) {
     if (sa__EVENT__checkStart(s->a)) return;
     if (sa__EVENT__isJumpMode(s->a)) return;
@@ -159,6 +161,8 @@ s32 event_mission_effect_is_alive(void) {
 
 void sa__EVENT__callTag(s32 a);
 
+// Event command that calls an event tag when its start time is reached
+// (skipped in jump mode).
 void func_0022c7c0(u8* cmd) {
     EvCmdH* c = (EvCmdH*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
@@ -218,6 +222,8 @@ void func_0022c998(u8* cmd) {
 
 void sa__EVENT__set_bin_light(u32 light_table) { sa_event_light_table = (Tbl*)light_table; }
 
+// Per-frame event light control: for each light entry whose time window is
+// active, applies its settings to the target object.
 void sa__EVENT__light_ctrl(void) {
     Tbl* t = sa_event_light_table;
     if (!t) return;
