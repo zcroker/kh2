@@ -73,20 +73,20 @@ typedef char check_odfs_size[(sizeof(DkOctSlot) == 0x30) ? 1 : -1];
 
 // One draw-list entry (8 bytes). bit0 of flags is set by dk__OctDrawFile__drawRequestOneObject.
 struct DkOctDrawEntry {
-    DkOctDrawObj* node;     // 0x0
-    u32 flags;              // 0x4
+    DkOctDrawObj* node;     // 0x0 draw object
+    u32 flags;              // 0x4 bit 0 set by drawRequestOneObject
 };
 
 // dk::OctDrawFile: allocated with 0x5380 bytes by dk__Octree__create.
 struct DkOctDrawFile {
     u8 pad_0x0[0x4];
-    DkOctSlot* slots;       // 0x0004
+    DkOctSlot* slots;       // 0x0004 slot array (n_slots entries)
     u8* ents28;             // 0x0008 array of 28-byte entries
     u8 pad_0xc[0x10 - 0xc];
-    s32 n_slots;            // 0x0010
-    s32 n_ents28;           // 0x0014
+    s32 n_slots;            // 0x0010 number of slots
+    s32 n_ents28;           // 0x0014 number of ents28 entries
     u8 pad_0x18[0x1c - 0x18];
-    u16* idx_list;          // 0x001c
+    u16* idx_list;          // 0x001c draw index list (bit 15 set on case-2 entries)
     u8 pad_0x20[0x1b0 - 0x20];
     u8 camera[0xc0];     // 0x01b0 address passed to drawWithDisplayFlag (drawSkyObject)
     u8 frustums[0x500];     // 0x0270 80-byte occlusion frustums
@@ -94,14 +94,14 @@ struct DkOctDrawFile {
     f32 field_774;          // 0x0774
     u8 field_778;           // 0x0778
     u8 pad_0x779[0x790 - 0x779];
-    u8* vtbl_790;           // 0x0790
+    u8* vtbl_790;           // 0x0790 vtable of the embedded object at 0x790
     u8 pad_0x794[0x820 - 0x794];
-    u8* vtbl_820;           // 0x0820
+    u8* vtbl_820;           // 0x0820 vtable of the embedded object at 0x820
     u8 pad_0x824[0x4360 - 0x824];
     DkOctDrawEntry draw_list[512]; // 0x4360 indexed by DkOctDrawObj::draw_index
-    s32 n_draw;             // 0x5360
-    s32 hit_table_address;  // 0x5364
-    s32 draw_map_model;     // 0x5368
+    s32 n_draw;             // 0x5360 used entries of draw_list
+    s32 hit_table_address;  // 0x5364 hit table address (sethitTableAddress)
+    s32 draw_map_model;     // 0x5368 nonzero: draw the map model (setDrawMapModel)
     s32 idx;                // 0x536c selects DkOctDrawObj::state[]
     DkOctDrawObj* sky_obj; // 0x5370 sky object (dk_octdrawfile_set_sky_object, a2 == 0)
     DkOctDrawObj* sky_obj_alt; // 0x5374 sky object (a2 != 0)

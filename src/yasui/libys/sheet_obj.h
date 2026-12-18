@@ -48,8 +48,8 @@ struct YsSheetOwner;  // owner object view, unit_0019fb70_structs.hpp
 struct YsPartyParamRaw;  // the partram row as read byte by byte by YS__SHEET__load (unit_0019fb70.cpp)
 // HP gauge triple at 0x0; YS__SHEET__calc_damage indexes it as an array (stride 0xc).
 struct YsSheetGauge {
-    s32 cur;
-    s32 max;
+    s32 cur;  // current value
+    s32 max;  // maximum value
     s32 field_8;
 };
 
@@ -74,15 +74,15 @@ struct YsSheet {
     YsSheetSub12c* field_12c;   // 0x12c read by SHEET::mpdrive
     u8 pad_0x130[0x180 - 0x130];
     s32 mp;                     // 0x180 (BTLOBJ::add_mp checks mp + n < 0)
-    s32 max_mp;                 // 0x184
+    s32 max_mp;                 // 0x184 maximum MP
     u16 attack;                 // 0x188 YS__SHEET__add_attack
     u16 wisdom;                 // 0x18a YS__SHEET__add_wisdom
     u16 defence;                // 0x18c YS__SHEET__add_defence
     u16 ap;                     // 0x18e YS__SHEET__add_ap
     u16 attack2;                // 0x190 second copy, also raised by add_attack
-    u16 wisdom2;                // 0x192
-    u16 defence2;               // 0x194
-    u16 ap2;                    // 0x196
+    u16 wisdom2;                // 0x192 second copy of wisdom (set together with wisdom)
+    u16 defence2;               // 0x194 second copy of defence
+    u16 ap2;                    // 0x196 second copy of ap (set together with ap)
     s32 damage_max;             // 0x198 attacker side: upper clamp of the damage (YS__SHEET__calc_damage)
     s32 damage_min;             // 0x19c attacker side: lower clamp
     s32 taken_max;              // 0x1a0 target side: upper clamp of the damage taken
@@ -90,16 +90,16 @@ struct YsSheet {
     u8 element_rate[7];         // 0x1a8 YS__SHEET__set_element_rate (percent, scaled by the 0x264 record)
     u8 drive_form;              // 0x1af start_drive arg 1; state code switched on (0..4)
     u8 drive_gauge;             // 0x1b0 add_drive, 0..100 (passed to dk__GAUGE_PLAYER__createDriveCircle)
-    u8 drive_count;             // 0x1b1
+    u8 drive_count;             // 0x1b1 drive bars filled, compared with drive_count_max
     u8 drive_count_max;         // 0x1b2 drive is full when drive_count >= drive_count_max
     u8 drive_bars;               // 0x1b3 start_drive arg 2 + 3; gauge bar count (gauge_player_calc_drive_bar_fill: drive_time_max / n per bar)
-    f32 drive_time;             // 0x1b4
-    f32 drive_time_max;         // 0x1b8
-    f32 mpdrive_time;           // 0x1bc
+    f32 drive_time;             // 0x1b4 drive form time left, in frames
+    f32 drive_time_max;         // 0x1b8 drive form time at start, in frames
+    f32 mpdrive_time;           // 0x1bc MP charge time, in frames (seconds * 60)
     f32 mpdrive_time_max;       // 0x1c0 is_mpdrive: > 0
     f32 prize_radius_add;        // 0x1c4 added to the prize pick-up radius
     f32 hitback_add;             // 0x1c8 added to the hitback strength (BTLOBJ::set_hitback)
-    YsPartyAbility ability;     // 0x1cc
+    YsPartyAbility ability;     // 0x1cc equipped ability state
     u8 pad_0x1e4[0x1fc - 0x1e4];
     u8 damage_reduce;               // 0x1fc subtracted from the damage when count_div4_compare(sheet) is set
     u8 pad_0x1fd[0x240 - 0x1fd];
@@ -111,7 +111,7 @@ struct YsSheet {
     };
     u16* extra_item;            // 0x248 optional extra item applied by YS__SHEET__load
     u8 pad_0x24c[0x250 - 0x24c];
-    u32 flags;                  // 0x250
+    u32 flags;                  // 0x250 sheet state bits
     s32 part_id;                // 0x254 key for get_partram / AllocParty
     s32 ref_count;              // 0x258 AllocParty ++, Free --
     union {

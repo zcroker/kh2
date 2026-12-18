@@ -21,9 +21,9 @@
 // One entry of the motion request queue (YS::MOTION::push_queue returns a pointer to one).
 struct YsMotionReq {
     s32 id;          // 0x00
-    f32 blend;       // 0x04
-    f32 start;       // 0x08
-    void* fn;        // 0x0c
+    f32 blend;       // 0x04 blend time when starting the motion
+    f32 start;       // 0x08 start time (frame) in the motion
+    void* fn;        // 0x0c callback run when the request is taken
     u32 flags;       // 0x10 bit 0 set by cont_push
 };
 YS_MOTION_CHECK(YsMotionReq, flags, 0x10);
@@ -34,13 +34,13 @@ struct YsMotion;
 // One entry of the sound table filled by YS::MOTION::play_se.
 struct YsMotionSe {
     u32 obj;                    // 0x0 handle from YS__STDOBJ__call_se, 0 = free
-    u32 key;                    // 0x4
+    u32 key;                    // 0x4 sound key of the playing entry
 };
 
 // List of synced motions (YS::MOTION::sync / unsync), linked through YsMotion::sync_next.
 struct YsMotionList {
     YsMotion* head;  // 0x00
-    YsMotion* tail;  // 0x04
+    YsMotion* tail;  // 0x04 last motion in the list
 };
 
 struct YsMotion {
@@ -48,15 +48,15 @@ struct YsMotion {
     u8* hook;                   // 0x004 YS__MOTION__set_hook; set from func_001a97b8(mset, id_to_num())
     u8* obj;                    // 0x008 owning object
     u8* anim;                   // 0x00c animation object with a vtable, 0 = no motion
-    u32 anmatr;                 // 0x010
+    u32 anmatr;                 // 0x010 animation attribute flags, probably from the motion file
     s32 cur;                    // 0x014 current motion number
     u8 pad_0x18[8];
     u32 anmatr_20;              // 0x020 masked by reset_anmatr_flag
     u32 flags_24;               // 0x024 bits 0/1 cleared by reset_anmatr_flag
     u32 anmatr_28;              // 0x028 cleared by reset_anmatr_flag
     f32 length;                 // 0x02c returned by get_length for the current motion
-    f32 time;                   // 0x030
-    f32 hold;                   // 0x034
+    f32 time;                   // 0x030 current playback time in frames (advanced by dt * speed)
+    f32 hold;                   // 0x034 loop end time; when time >= hold it wraps back to the loop start (0 = no loop)
     u8 pad_0x38[4];
     u8 queue_3c[0x58];          // 0x03c request queue (4 YsMotionReq + head/tail)
     YsMotionList sync;          // 0x094 list of synced motions (sync / unsync)
@@ -75,7 +75,7 @@ struct YsMotion {
     s32* ref;                   // 0x148 counter incremented by _capture, dropped by motion_release
     s32 disable_effect[16];     // 0x14c effect ids, -1 = free
     u8* effect_head;            // 0x18c list of linked effects (next at +0x2c)
-    u8* effect_tail;            // 0x190
+    u8* effect_tail;            // 0x190 last linked effect
     void (*on_end)(void*);      // 0x194 called with obj by motion_release, then cleared
 };
 YS_MOTION_CHECK(YsMotion, hook, 0x4);

@@ -17,10 +17,10 @@
 
 // Word 0xc of every mission 2d part: bit 0 = part in use.
 union YsMissionPartFlags {
-    u32 word;
+    u32 word;  // whole flags word
     struct {
-        u32 on : 1;
-        u32 rest : 31;
+        u32 on : 1;  // 1 = part in use
+        u32 rest : 31;  // remaining flag bits
     } bits;
 };
 
@@ -30,7 +30,7 @@ union YsMissionPartFlags {
 // YsMission2dHead (unit_001d7458). Members that views typed differently are unions.
 struct YsMission2D {
     union {                             // 0x00
-        void* vt;
+        void* vt;  // vtable pointer (ys_mission2d_vtable family)
         u32 vtbl;                       // stored as a plain word (old Mission2D320::vt_word, YsMission2dHead::vtbl)
     };
     union {                             // 0x04 nonzero: the on-screen part exists; set_image output
@@ -43,7 +43,7 @@ struct YsMission2D {
         u8 sub_c[0x20];                 // 0x0c sub-object built by func_00320400
         struct {
             union {                     // 0x0c 1: in use, 4: shown, 8: warning, 0x10: disabled / do not activate
-                YsMissionPartFlags flags;
+                YsMissionPartFlags flags;  // bit-field view of the flags word
                 u32 flags_w;            // plain word (old Mission2D::flags, YsLimitGauge::field_c)
             };
             s32 field_10;               // 0x10 -1 = none
@@ -120,7 +120,7 @@ typedef char check_YsMissionSub_size[(sizeof(YsMissionSub) == 0x1c) ? 1 : -1];
 struct YsMission {
     u32 id;                  // 0x000 current mission id (GetCurrentId)
     u32 flags;               // 0x004 (0x4 ended, 0x10 post-end)
-    YsMissionInfo* info;     // 0x008
+    YsMissionInfo* info;     // 0x008 mission info record of the current mission
     u8 field_c[0x3c];        // 0x00c passed to the mission camera
     u32 bar;                 // 0x048 image data bar handle
     YsMissionSub field_4c;   // 0x04c
@@ -139,12 +139,12 @@ struct YsMission {
     u32 complete_id;         // 0x2dc id passed to complete
     u32 complete_arg;        // 0x2e0 arg passed to complete
     u32 score;               // 0x2e4 YS::MISSION_SCORE starts here
-    u32 score_bar[2];        // 0x2e8
-    u32 score_flags;         // 0x2f0
+    u32 score_bar[2];        // 0x2e8 score image handles (passed with bar to the score draw)
+    u32 score_flags;         // 0x2f0 score state bits (bit 2 tested)
     u8 pad_0x2f4[0x234];
     u32 mission_flags;           // 0x528 bits set/cleared by YS__MISSION__set_flags528/YS__MISSION__clear_flags528
-    u32 count_warning_se;    // 0x52c
-    f32 drive_rate;           // 0x530
+    u32 count_warning_se;    // 0x52c sound id played as the count warning, 0 = none (set by mission script)
+    f32 drive_rate;           // 0x530 drive gauge rate for this mission (set by mission script)
 };
 YS_CHECK_OFFSET(YsMission, info, 0x8);
 YS_CHECK_OFFSET(YsMission, bar, 0x48);

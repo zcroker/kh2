@@ -19,33 +19,33 @@ struct YsNpcVObj { void** vt; };
 struct YsNpcRtnAction {
     s32 kind;           // 0x00 kind (3, 4, 5, 7 seen)
     u32 field_4;           // 0x04
-    u32 motion_id;           // 0x08
+    u32 motion_id;           // 0x08 motion number played during the action
     u8* target;           // 0x0c target object
     f32 field_10[4];       // 0x10
-    void* zone;        // 0x20
+    void* zone;        // 0x20 zone record the action targets
     u8 change_dir;           // 0x24 rtn_change_dir (see npc.hpp)
     u8 pad_0x25[3];
-    f32 box_ratio;          // 0x28
+    f32 box_ratio;          // 0x28 ratio compared with the target box to decide reached
     f32 field_2c;          // 0x2c
-    u8 reached;           // 0x30
-    u8 timed;           // 0x31
+    u8 reached;           // 0x30 1 once the target was reached
+    u8 timed;           // 0x31 1 = action ends on timer
     u8 pad_0x32[0x50 - 0x32];
-    f32 timer;          // 0x50
+    f32 timer;          // 0x50 action time
     u8 pad_0x54[0x60 - 0x54];
 };
 
 
 struct YsNpc : YsObj {
     u8 pad_0x9b4[0x4c];
-    u8 lookat_after_fade;          // 0xa00
+    u8 lookat_after_fade;          // 0xa00 nonzero: run look-at once the turn fade ends
     u8 pad_0xa01[0x3];
-    f32 turn_base;         // 0xa04
-    f32 turn_delta;         // 0xa08
+    f32 turn_base;         // 0xa04 start yaw of the fade turn (yaw = turn_base + turn_delta * fade)
+    f32 turn_delta;         // 0xa08 yaw change over the fade turn
     u8 pad_0xa0c[0x4];
-    f32 lookat_target[4];      // 0xa10
+    f32 lookat_target[4];      // 0xa10 look-at target position
     YsFade npc_fade;   // 0xa20 YS::FADE
     u8 pad_0xa28[0x8];
-    s32 appeal_zone_id;         // 0xa30
+    s32 appeal_zone_id;         // 0xa30 current appeal zone id, 0 = none
     u8 pad_0xa34[0xc];
     YsNpcRtnAction rtn_action;   // 0xa40 (YS::NPC::get_rtn_action)
     YsNpcRtnAction saved_rtn_action;    // 0xaa0 saved copy of rtn_action
@@ -88,7 +88,7 @@ YSNPC_CHECK(YsUnitGroupData, entry_count, 0xa);
 struct YsUnitGroup {
     u32 field_0;           // 0x00
     u32 flags;             // 0x04 bit 3 tested by func_0018ae30
-    YsUnitGroupData* data; // 0x08
+    YsUnitGroupData* data; // 0x08 group data (entries)
 };
 YSNPC_CHECK(YsUnitGroup, flags, 0x4);
 YSNPC_CHECK(YsUnitGroup, data, 0x8);

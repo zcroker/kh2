@@ -29,10 +29,10 @@ typedef YsCommandSlot YsCmdSlot;  // YS::COMMAND_SLOT (commandelem_obj.h)
 // YS::COMMAND_MENU, 116 bytes.
 struct YsCmdMenu {
     s32 index;              // 0x0 menu number inside the PLAYER_COMMAND
-    YsPlayerCommand* owner; // 0x4
-    s32 count;              // 0x8
-    YsCmdSlot slot[8];      // 0xc
-    s32 cursor;             // 0x6c
+    YsPlayerCommand* owner; // 0x4 PLAYER_COMMAND that owns this menu
+    s32 count;              // 0x8 number of slots in use, 0..8
+    YsCmdSlot slot[8];      // 0xc menu entries
+    s32 cursor;             // 0x6c selected slot index
     u32 cursor_id;          // 0x70 id of the slot under the cursor
 };
 YPC_CHECK(YsCmdMenu, slot, 0xc);
@@ -47,9 +47,9 @@ struct YsCmdPad {
 
 // Override entry of a PLAYER_COMMAND, 36 bytes.
 struct YsCmdOverride {
-    YsCmdSlot slot;     // 0x0
-    u32 data[5];        // 0xc
-    u8 level;           // 0x20
+    YsCmdSlot slot;     // 0x0 replacement command slot
+    u32 data[5];        // 0xc override parameters
+    u8 level;           // 0x20 override level / priority, probably
     u8 pad_21[3];
 };
 YPC_CHECK(YsCmdOverride, data, 0xc);
@@ -67,7 +67,7 @@ YPC_CHECK(WmCmdSlot, field_2c, 0x2c);
 
 // YS::PLAYER_COMMAND, 0xab4 bytes.
 struct YsPlayerCommand {
-    void** vtbl;                // 0x0
+    void** vtbl;                // 0x0 vtable pointer
     u16 field_4;                // 0x4 YS::COMMAND
     u16 field_6;                // 0x6
     union {
@@ -86,7 +86,7 @@ struct YsPlayerCommand {
         YsCmdMenu** sp;         // 0x8c0 top of the open-menu stack (0 when empty)
         u32** sp_u32;           // 0x8c0 COMMAND_DRAW view: points into stack_u32[]
     };
-    YsCmdOverride over[7];      // 0x8c4
+    YsCmdOverride over[7];      // 0x8c4 command override entries
     u8 special[0x20];           // 0x9c0 YS::SPECIAL_COMMAND
     union {
         YsCmdObj* obj;          // 0x9e0 player object (set by func_00179f10)
@@ -111,7 +111,7 @@ struct YsPlayerCommand {
     };
     u8 pad_a28[0xa30 - 0xa28];
     f32 move_vec[4];         // 0xa30 vector copied into the obj movement (unit_001cf0b0); [0] compared against 0
-    f32 alpha;              // 0xa40
+    f32 alpha;              // 0xa40 menu draw alpha
     u16 magic_list[7];         // 0xa44 magic list (FIELD_COMMAND::has_magic, COMMAND_MENU::make for menu[1])
     u8 summon_list[0xa5c - 0xa52]; // 0xa52 summon list (SUMMON_TABLE::MakeList)
     u32 target[3];              // 0xa5c target object per slot of menu[4]

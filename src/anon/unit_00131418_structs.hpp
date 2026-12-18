@@ -18,24 +18,24 @@
 
 // Any kn:: object: the first word is the vtable pointer.
 struct U131418_VObj {
-    u32 vtbl;
+    u32 vtbl;  // vtable pointer
 };
 
 // kn::Chunk header (getTag reads +0, getSize reads +4).
 struct U131418_Chunk {
-    u32 tag;
-    u32 size;
+    u32 tag;  // chunk tag (getTag)
+    u32 size;  // chunk size in bytes (getSize)
 };
 U131418_CHECK(U131418_Chunk, size, 0x4);
 
 // kn::AnimationWork (base of TEXAnmWork and UVScrollWork).
 struct U131418_AnimationWork {
-    u32 vtbl;                       // 0x00
+    u32 vtbl;                       // 0x00 vtable pointer
     u32 owner;                      // 0x04 compared with the owner argument of getActiveTEXAnmWork
     u32 type;                       // 0x08 getType: 1 = TEXAnmWork, 2 = UVScrollWork
     u32 field_c;                    // 0x0c
     u32 chunk;                      // 0x10 passed to kn::Chunk::getData
-    u32 flags;                      // 0x14
+    u32 flags;                      // 0x14 work state bits
     f32 ratio;                      // 0x18 setRatio
     U131418_AnimationWork* next;    // 0x1c list link
     s32 field_20;                   // 0x20
@@ -50,9 +50,9 @@ U131418_CHECK(U131418_AnimationWork, field_20, 0x20);
 
 // kn::TEXAnmWork: four 144-byte members at +0x30, then the tail fields.
 struct U131418_TEXAnmWork {
-    U131418_AnimationWork base;     // 0x000
+    U131418_AnimationWork base;     // 0x000 kn::AnimationWork head
     u8 pad_24[0x30 - 0x24];
-    u8 members[4][144];             // 0x030
+    u8 members[4][144];             // 0x030 four texture animation members (member_index selects one)
     u32 member_index;               // 0x270 selects members[]
     u8* default_seq;                // 0x274 set by setDefaultSequence
     u32 field_278;                  // 0x278
@@ -87,7 +87,7 @@ U131418_CHECK(U131418_TexAnmData, field_24, 0x24);
 
 // kn::UVScrollWork.
 struct U131418_UVScrollWork {
-    U131418_AnimationWork base;     // 0x00
+    U131418_AnimationWork base;     // 0x00 kn::AnimationWork head
     u32 field_24;                   // 0x24
     u32 field_28;                   // 0x28
 };
@@ -96,11 +96,11 @@ U131418_CHECK(U131418_UVScrollWork, field_28, 0x28);
 
 // kn::Vif1PacketBuffer: double buffer, buf_sel picks buf0 or buf1.
 struct U131418_Vif1PacketBuffer {
-    u8 buf_sel;                     // 0x00
+    u8 buf_sel;                     // 0x00 0 = buf0, 1 = buf1 is the current buffer
     u8 pad_1[3];
     u32 field_4;                    // 0x04
-    u32 buf0;                       // 0x08
-    u32 buf1;                       // 0x0c
+    u32 buf0;                       // 0x08 address of the first packet buffer
+    u32 buf1;                       // 0x0c address of the second packet buffer
     u32 buf_size;                   // 0x10 size of one buffer
     u32 field_14;                   // 0x14
     u32 cur;                        // 0x18 write pointer (getCurrent)
@@ -119,12 +119,12 @@ U131418_SIZE(U131418_Vif1PacketBuffer, 0x24);
 
 // One 16-byte DMA tag with two VIF codes.
 struct U131418_DmaTag {
-    u16 qwc;                        // 0x0
+    u16 qwc;                        // 0x0 quadword count of the transfer
     u8 field_2;                     // 0x2
     u8 id;                          // 0x3 tag id bits
-    u32 addr;                       // 0x4
-    u32 vif0;                       // 0x8
-    u32 vif1;                       // 0xc
+    u32 addr;                       // 0x4 DMA address
+    u32 vif0;                       // 0x8 first VIF code
+    u32 vif1;                       // 0xc second VIF code
 };
 U131418_CHECK(U131418_DmaTag, id, 0x3);
 U131418_CHECK(U131418_DmaTag, addr, 0x4);
@@ -133,8 +133,8 @@ U131418_SIZE(U131418_DmaTag, 0x10);
 
 // GS register write (data, register number).
 struct U131418_GsReg {
-    u64 data;
-    u64 reg;
+    u64 data;  // value written to the register
+    u64 reg;  // GS register number
 };
 U131418_CHECK(U131418_GsReg, reg, 0x8);
 // kn::MotionRAW: +4 points at its motion data.
@@ -149,8 +149,8 @@ U131418_CHECK(U131418_MotionRawData, matrix_count, 0x10);
 U131418_CHECK(U131418_MotionRawData, matrix_off, 0x28);
 U131418_CHECK(U131418_MotionRawData, position_off, 0x2c);
 struct U131418_MotionRAW {
-    u32 vtbl;
-    U131418_MotionRawData* data;    // 0x4
+    u32 vtbl;  // vtable pointer
+    U131418_MotionRawData* data;    // 0x4 motion data (frame matrices)
 };
 U131418_CHECK(U131418_MotionRAW, data, 0x4);
 
@@ -174,7 +174,7 @@ U131418_CHECK(U131418_ChunkNode, field_20, 0x20);
 // 144-byte entry of a type-0 chunk node; ptr at +116 is rebased.
 struct U131418_ChunkEntry {
     u8 pad_0[0x74];
-    u32 ptr;                        // 0x74
+    u32 ptr;                        // 0x74 pointer stored as an offset, rebased on load
     u8 pad_78[0x90 - 0x78];
 };
 U131418_CHECK(U131418_ChunkEntry, ptr, 0x74);

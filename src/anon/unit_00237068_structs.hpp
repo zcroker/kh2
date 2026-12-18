@@ -16,8 +16,8 @@
 
 // One 20-byte group rectangle entry (SetGroupX/Y/W/H/WH).
 struct YiSprGroupEnt {
-    s32 x;   // +0x00
-    s32 y;   // +0x04
+    s32 x;   // +0x00 left edge
+    s32 y;   // +0x04 top edge
     s32 x2;  // +0x08  x + width
     s32 y2;  // +0x0c  y + height
     u32 field_10;
@@ -25,51 +25,51 @@ struct YiSprGroupEnt {
 
 // Group index entry: first entry index and entry count.
 struct YiSprGroupIdx {
-    u16 base;
-    u16 count;
+    u16 base;  // index of the group's first YiSprGroupEnt
+    u16 count;  // number of entries in the group
 };
 
 struct YiSprite {
-    u32 vt;                   // +0x00
+    u32 vt;                   // +0x00 vtable word
     void* field_4;            // +0x04
-    YiSprGroupEnt* ents;      // +0x08
-    YiSprGroupIdx* groups;    // +0x0c
-    u32 flags;                // +0x10
+    YiSprGroupEnt* ents;      // +0x08 group rectangle entries
+    YiSprGroupIdx* groups;    // +0x0c group index table (group_count entries)
+    u32 flags;                // +0x10 sprite draw bits
     YiSprGroupEnt* cur_ents;  // +0x14  ents + groups[cur_group].base
     u32 cur_count;            // +0x18  groups[cur_group].count
-    f32 rot_m00;              // +0x1c
-    f32 rot_m01;              // +0x20
-    f32 rot_m10;              // +0x24
-    f32 rot_m11;              // +0x28
+    f32 rot_m00;              // +0x1c 2x2 rotation matrix element [0][0]
+    f32 rot_m01;              // +0x20 2x2 rotation matrix element [0][1]
+    f32 rot_m10;              // +0x24 2x2 rotation matrix element [1][0]
+    f32 rot_m11;              // +0x28 2x2 rotation matrix element [1][1]
     f32 scale_xy;             // +0x2c  scale.x * scale.y
     f32 scale_xz;             // +0x30  scale.x * scale.z
     s32 field_34;             // +0x34
     s32 field_38;             // +0x38
-    s32 group_count;          // +0x3c
+    s32 group_count;          // +0x3c number of groups
     s32 field_40;             // +0x40
-    f32 speed;                // +0x44
-    f32 time;                 // +0x48
+    f32 speed;                // +0x44 playback speed, multiplies dk_vsync_frame_time
+    f32 time;                 // +0x48 elapsed time, advanced by frame time * speed
     u8 pad_4c[4];             // +0x4c
-    s32 fade_state;           // +0x50
-    f32 fade_t;               // +0x54
-    f32 fade_dur;             // +0x58
-    f32 fade_wait;            // +0x5c
-    s32 fade_dur_init;        // +0x60
-    s32 fade_wait_init;       // +0x64
-    s32 cur_group;            // +0x68
-    f32 fade_out;             // +0x6c
-    f32 rot_x;                // +0x70
-    f32 rot_y;                // +0x74
-    f32 rot_z;                // +0x78
-    f32 scale_x;              // +0x7c
-    f32 scale_y;              // +0x80
-    f32 scale_z;              // +0x84
-    u32 color;                // +0x88
+    s32 fade_state;           // +0x50 0/1 normal, 2/3 fade out, 4/5 fade in, 6/7 third fade mode (YI__SPRITE__Control)
+    f32 fade_t;               // +0x54 time spent in the current fade, 0..fade_dur
+    f32 fade_dur;             // +0x58 fade duration in frames
+    f32 fade_wait;            // +0x5c delay left before the fade starts, in frames
+    s32 fade_dur_init;        // +0x60 duration to load when the fade starts, -1 = keep
+    s32 fade_wait_init;       // +0x64 delay to load when the fade starts, -1 = keep
+    s32 cur_group;            // +0x68 current group index
+    f32 fade_out;             // +0x6c fade value 0.0..1.0 (1 = fully shown)
+    f32 rot_x;                // +0x70 rotation angle about x, radians
+    f32 rot_y;                // +0x74 rotation angle about y, radians
+    f32 rot_z;                // +0x78 rotation angle about z, radians
+    f32 scale_x;              // +0x7c x scale, 1.0 = normal
+    f32 scale_y;              // +0x80 y scale, 1.0 = normal
+    f32 scale_z;              // +0x84 z scale, 1.0 = normal
+    u32 color;                // +0x88 RGBA colour word
     u32 field_8c;             // +0x8c
     u32 field_90;             // +0x90
     u32 field_94;             // +0x94
     u32 field_98;             // +0x98
-    u32 draw_z;               // +0x9c
+    u32 draw_z;               // +0x9c draw depth (YI__SPRITE__SetDrawZ)
 };
 
 U237068_CHECK(YiSprite, ents, 0x8);
