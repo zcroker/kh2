@@ -99,7 +99,7 @@ extern s32 D_0034ece8;
 u32 YS__AREAINFO__IsIndoor(void);
 void func_00140d38(u32, s32);
 void func_001586b8(void);
-void func_00159700(void);
+void dk__LightCycleCamera__start(void);
 // 00178100: moved to src/yasui/libys/player.cpp
 // ---- 00187a18
 u8* YS__ACT__TABLE__search(u32, u32);

@@ -118,7 +118,7 @@ void cmability_leave_list(u32 a0) {
 // 0027a908 (was src/anon/batch_w55.cpp)
 namespace n0027a908 {
 bool cmtop_any_sub_obj_exists(void) asm("cmtop_any_sub_obj_exists");
-bool func_0027b528(void) asm("func_0027b528");
+bool cmability_any_list_obj_exists(void) asm("cmability_any_list_obj_exists");
 s32 func_0028be58(void*) asm("func_0028be58");
 extern void* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u8* camp_menu_list_sel asm("camp_menu_list_sel");
@@ -132,7 +132,7 @@ bool cmability_any_open(u8 a) asm("cmability_any_open");
 bool cmability_any_open(u8 a) {
     bool r = cmtop_any_sub_obj_exists();
     if (r) return r;
-    if (a) r = func_0027b528();
+    if (a) r = cmability_any_list_obj_exists();
     if (r) return r;
     if (camp_menu_scroll_bar) r = func_0028be58(camp_menu_scroll_bar) != 0;
     if (r) return r;
@@ -609,8 +609,8 @@ void cmability_leave_list_sub_win(BD_VALUE* bd) { Tz__CmTop__LeaveListSubWin(bd)
 namespace n0027b528 {
 u32 cmtop_any_list_obj_exists(u32, u32, u32, u32) asm("_Z25cmtop_any_list_obj_existsjjjj");
 /*TARGET 0027b528*/
-u32 func_0027b528(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0027b528jjjj");
-u32 func_0027b528(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 cmability_any_list_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29cmability_any_list_obj_existsjjjj");
+u32 cmability_any_list_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_00257910)(u32, u32, u32, u32) = cmtop_any_list_obj_exists;
     r2 = fp_call4_00257910(r4, r5, r6, r7);

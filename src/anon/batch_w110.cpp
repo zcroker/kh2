@@ -70,7 +70,7 @@ extern u8 dk_sprite_message_vtable[];
 }
 extern "C" {
 // Constructs the member objects (vtable chain A -> B -> C) of a 6.5 KB container.
-void func_00323fd8(u8* p);  // 0x00323fd8: definition moved into src/anon/unit_00323978.cpp
+void jm_dic_chara_info_ctor(u8* p);  // 0x00323fd8: definition moved into src/anon/unit_00323978.cpp
 }
 
 typedef unsigned int u128 __attribute__((mode(TI)));

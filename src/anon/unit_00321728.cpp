@@ -937,8 +937,8 @@ void func_0031a838(void*) asm("func_0031a838");
 void dk__Ft4__Ft4_2(void*) asm("dk__Ft4__Ft4_2");
 void rect_ctor_base(void*) asm("rect_ctor_base");
 /*TARGET 00322418*/
-void func_00322418(u8* t) asm("func_00322418");
-void func_00322418(u8* t) {
+void sa__MUSICAL_COMBO__MUSICAL_COMBO(u8* t) asm("sa__MUSICAL_COMBO__MUSICAL_COMBO");
+void sa__MUSICAL_COMBO__MUSICAL_COMBO(u8* t) {
   ((VObj321*)t)->vt = (u32)dk_obj2d_vtable; func_0031a838(t + 12);
   ((VObj321*)t)->vt = (u32)dk_sprite_vtable; func_00239700(t + 24);
   ((MusicalBase321*)t)->field_1b0 = 0; ((MusicalBase321*)t)->field_1b4 = 0; ((VObj321*)t)->vt = (u32)sa_musical_combo_vtable;
@@ -1513,8 +1513,8 @@ extern void* dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern void*** dk_obj2d_heap asm("dk_obj2d_heap");
 typedef void (*VFn2)(void*, void*);
 /*TARGET 00322e18*/
-void func_00322e18(u8* p) asm("func_00322e18");
-void func_00322e18(u8* p) {
+void dk__Obj2D__dtor_delete_2(u8* p) asm("dk__Obj2D__dtor_delete_2");
+void dk__Obj2D__dtor_delete_2(u8* p) {
     *(void***)p = dk_obj2d_vtable;
     void** o = (void**)dk_obj2d_heap[5];
     ((VFn2)((void**)*o)[1])(o, p);

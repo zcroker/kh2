@@ -1285,8 +1285,8 @@ u32 func_002c0688(u32 a0, u32 a1) {
 namespace n002c0700 {
 u32 func_002c6218() asm("func_002c6218");
 void worldmap__CameraManager__remove(u32, u32) asm("worldmap__CameraManager__remove");
-void func_002c0700() asm("func_002c0700");
-void func_002c0700() { worldmap__CameraManager__remove(func_002c6218(), 1); }
+void worldmap__LockOnCamera__end() asm("worldmap__LockOnCamera__end");
+void worldmap__LockOnCamera__end() { worldmap__CameraManager__remove(func_002c6218(), 1); }
 }  // namespace n002c0700
 
 // ---- 002c0728 gap

@@ -156,7 +156,7 @@ void dk__LightCycleCamera__update(Cam159368* c)
 
 
 struct CameraCtlV { u8 pad_0[0x40]; u32 f_40; };
-void func_00159700(void) {
+void dk__LightCycleCamera__start(void) {
     D_0034aa08 = 0;
     ((CameraCtlV*)func_00140df0())->f_40 = 5;
 }

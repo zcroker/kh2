@@ -20,7 +20,7 @@ void YS__OBJ__OBJ(void*, u32, u32*, s32, s32);
 void* bar_find_nth(s32, s32, s32);
 u8* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
 s32 obj_get_payload(s32);
-void func_0017ebe8(void*, s32);
+void YS__MOTION__set_mset(void*, s32);
 void func_00195858(void*, u32);
 void YS__OBJOCC__init(void*, s32, u32);
 void YS__SINGLETON_SE__SINGLETON_SE(void*);
@@ -54,7 +54,7 @@ s32 bitset_test(u8*, u32);  // test_bit_by_index
 s32 bitset_test_after_count(u8*, u32);  // test_bit_addressable
 void YS__COLLISION_FLAG__enable(u8*, u32);
 
-void func_00197fe0(u8* o, u32* a, u32 b, u32 c) {
+void YS__OBJENTRY__actor_obj_ctor(u8* o, u32* a, u32 b, u32 c) {
     YS__OBJ__OBJ(o, *a | 0x40000000, a, b, c);
     *(void**)o = &D_00350388;
     ((StdObj*)o)->flags_588 |= 0x20;
@@ -131,7 +131,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
         }
     }
     if (s2->bar_14 != 0) {
-        func_0017ebe8(((StdObj*)p)->motion, s2->bar_14);
+        YS__MOTION__set_mset(((StdObj*)p)->motion, s2->bar_14);
     }
     u16 h = ((StdObj*)p)->entry->field_4e;
     if (h != 0) {

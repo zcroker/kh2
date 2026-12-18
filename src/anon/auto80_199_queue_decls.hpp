@@ -1152,7 +1152,7 @@ u32 YS__ATTACK__is_exist(u32 a0);
 
 void YS__ATTACK_MAGIC__set_size(u32 a0, f32 a1, f32 a2);
 
-void func_001a4d70(u32 a0, u32 a1);
+void YS__ATTACK_MAGIC__set_effect(u32 a0, u32 a1);
 
 void YS__ATTACK_MAGIC__set_time(u32 a0, f32 a1, f32 a2, f32 a3);
 
@@ -2347,7 +2347,7 @@ extern u8 D_0035e168;
 
 u32 sa__MUSICAL_SCORE1__init(u32);
 
-u32 func_00322418(u32);
+u32 sa__MUSICAL_COMBO__MUSICAL_COMBO(u32);
 
 u32 sa__MUSICAL_COMBO__create(u32, u32);
 

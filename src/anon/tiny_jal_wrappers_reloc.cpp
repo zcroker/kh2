@@ -195,6 +195,6 @@ u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323b50: definition
 
 u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323bf0: definition moved into src/anon/unit_00323978.cpp
 
-u32 func_00323c90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323c90: definition moved into src/anon/unit_00323978.cpp
+u32 dk__Sprite__dtor_4(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323c90: definition moved into src/anon/unit_00323978.cpp
 
 u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00323d30: definition moved into src/anon/unit_00323978.cpp

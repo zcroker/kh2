@@ -482,7 +482,7 @@ u32 YS__VOICE__GetPartyNum(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__VOICE__dtor_base(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__VOICE__stop(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__DATABUFF__Read(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_001b1be0(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 YS__LIGHT__fadein(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__ZAKO__ZAKO_base(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__ITEMPIC__ReadImage(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 path_buffer_free_all(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -7027,7 +7027,7 @@ u32 duplicate_unplaced_001b1bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     *(volatile u8*)((u32)r15 + (s32)(3)) = (u8)r8;
     *(volatile u8*)((u32)r15 + (s32)(1)) = (u8)r6;
     *(volatile u8*)((u32)r15 + (s32)(2)) = (u8)r7;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001b1be0)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__LIGHT__fadein)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 // 001b2050: moved to src/anon/unit_001b1d20.cpp

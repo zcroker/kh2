@@ -730,8 +730,8 @@ void func_00320fa0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00320fa8 (was src/anon/auto80_199_queue.cpp)
 namespace n00320fa8 {
 /*TARGET 00320fa8*/
-void func_00320fa8(u32 self) asm("_Z13func_00320fa8j");
-void func_00320fa8(u32 self) {
+void YS__PARTY__dtor_2(u32 self) asm("_Z17YS__PARTY__dtor_2j");
+void YS__PARTY__dtor_2(u32 self) {
     u32 c0 = addr_D_0034e8b8();
     u32 c2824 = addr_D_00350e60();
     ((Obj34e8b8_320*)self)->sub_vt = c2824;

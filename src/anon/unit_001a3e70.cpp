@@ -593,8 +593,8 @@ void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 a3, u32 
 
 // 001a4d70 (from anon/batch_w1664.cpp)
 namespace n001a4d70 {
-void func_001a4d70(u8* p, u32 v) asm("func_001a4d70");
-void func_001a4d70(u8* p, u32 v) { ((YsAttackMagic*)p)->effect = (void*)v; }
+void YS__ATTACK_MAGIC__set_effect(u8* p, u32 v) asm("YS__ATTACK_MAGIC__set_effect");
+void YS__ATTACK_MAGIC__set_effect(u8* p, u32 v) { ((YsAttackMagic*)p)->effect = (void*)v; }
 }  // namespace n001a4d70
 
 // 001a4d78 (from anon/tiny_auto80_queue.cpp)

@@ -525,17 +525,17 @@ u32 func_00253b18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00253b18: definition mo
 
 u32 func_002595b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002595b8: definition moved into src/anon/unit_002588e8.cpp
 
-u32 func_002631d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002631d8: definition moved into src/anon/unit_0025f6b8.cpp
+u32 cmitem_any_list_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002631d8: definition moved into src/anon/unit_0025f6b8.cpp
 
 u32 func_00266c70(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00266c70: definition moved into src/anon/unit_00265580.cpp
 
 u32 cmequip_item_can_get(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026aaf8: definition moved into src/anon/unit_0026a900.cpp
 
-u32 func_00271ec8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00271ec8: definition moved into src/anon/unit_00271e08.cpp
+u32 cmcustom_any_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00271ec8: definition moved into src/anon/unit_00271e08.cpp
 
 u32 func_00276c18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00276c18: definition moved into src/anon/unit_002748a0.cpp
 
-u32 func_0027b528(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0027b528: definition moved into src/anon/unit_0027a6d8.cpp
+u32 cmability_any_list_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0027b528: definition moved into src/anon/unit_0027a6d8.cpp
 
 u32 func_00281c30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00281c30: definition moved into src/anon/unit_0027f2b0.cpp
 

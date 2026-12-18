@@ -2283,7 +2283,7 @@ void func_00174b78(BD_VALUE* bd) { ((YsTrapUnk174b48*)bd[0].p)->field_24 = bd[1]
 
 // ---- 00174b88 from src/anon/batch_w4.cpp
 namespace n00174b88 {
-void func_001b1be0(u32, f32) asm("func_001b1be0");
+void YS__LIGHT__fadein(u32, f32) asm("YS__LIGHT__fadein");
 struct ArgsUF {
     u32 a;
     f32 f;
@@ -2291,7 +2291,7 @@ struct ArgsUF {
 void YS__trap_light_fadein(ArgsUF* p) asm("YS__trap_light_fadein");
 void YS__trap_light_fadein(ArgsUF* p) {
     u32 a = p->a;
-    func_001b1be0(a, p->f);
+    YS__LIGHT__fadein(a, p->f);
 }
 }  // namespace n00174b88
 

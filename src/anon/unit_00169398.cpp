@@ -169,7 +169,7 @@ void YS__OBJ__show_shadow(W1637Obj*);
 void YS__OBJ__set_clsn(W1637Obj*, s32);
 void YS__LOOKAT__set_bone(void*, W1637Obj*);
 void func_0016aeb8(W1637Obj*, f32);
-void func_0016adc8(W1637Obj*, W1637V);
+void YS__OBJ__reset_pos(W1637Obj*, W1637V);
 void YS__OBJ__make_matrix(W1637Obj*);
 void clear_15_words_at1976(W1637Obj*);
 void YS__OBJDATA__start_model_effect(void*, W1637Obj*, void*, void*);
@@ -227,7 +227,7 @@ W1637Obj::W1637Obj(u32 id, W1637Param* prm, s32 a3, const W1637V& pos, f32 rot)
     t860.v890 = pos;
     t860.v890.w = rot;
     func_0016aeb8(this, rot);
-    func_0016adc8(this, pos);
+    YS__OBJ__reset_pos(this, pos);
     YS__OBJ__make_matrix(this);
     clear_15_words_at1976(this);
     s7a0.Attach(this, &o09c, s7a0.o18);

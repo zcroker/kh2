@@ -40,7 +40,7 @@ extern u8 D_00351ec0;
 void kn__Friend__Friend_2(void*);
 void func_001e02a0(u8*, u8*);
 void kn__Friend___OVR_initialize(void*);
-void func_00320fa8(void*);
+void YS__PARTY__dtor_2(void*);
 void func_00105110(void*);
 void YS__SHEET__add_drive_time(u32, f32);
 u8 YS__SUMMON_TABLE__find_index(s32);
@@ -144,7 +144,7 @@ void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang)
 // Destructor chain: summon object -> 0x345c08 class (6 vectors at +3184) -> 0x34ebc8 base.
 struct SumBase0 { u32 vt; };
 struct SumBase1 : SumBase0 {
-    ~SumBase1() { vt = (u32)ys_friend_vtable; func_00320fa8(this); }
+    ~SumBase1() { vt = (u32)ys_friend_vtable; YS__PARTY__dtor_2(this); }
 };
 struct SumVec { u8 d[16]; ~SumVec() {} };
 struct SumBase2 : SumBase1 {

@@ -833,8 +833,8 @@ namespace n0016adc8 {
 
 void func_0016ace0(u8*) asm("func_0016ace0");
 /*TARGET 0016adc8*/
-void func_0016adc8(u8* p) asm("func_0016adc8");
-void func_0016adc8(u8* p) {
+void YS__OBJ__reset_pos(u8* p) asm("YS__OBJ__reset_pos");
+void YS__OBJ__reset_pos(u8* p) {
     ((U169Obj*)p)->flags_108 |= 0x200000;
     func_0016ace0(p);
     if (((U169Obj*)p)->flags_588 & 2) {
@@ -849,14 +849,14 @@ namespace n0016ae18 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 // 00167b60: moved to src/anon/unit_00167358.cpp
 
-void func_0016adc8(void*, Vec4*) asm("func_0016adc8");
+void YS__OBJ__reset_pos(void*, Vec4*) asm("YS__OBJ__reset_pos");
 void func_0016aeb8(void*, f32) asm("func_0016aeb8");
 /*TARGET 0016ae18*/
 void YS__OBJ__reset_first_pos(u8* p) asm("YS__OBJ__reset_first_pos");
 void YS__OBJ__reset_first_pos(u8* p) {
     Vec4 v;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&v), "r"(p + 2192) : "$8", "memory");
-    func_0016adc8(p, &v);
+    YS__OBJ__reset_pos(p, &v);
     func_0016aeb8(p, ((U169Obj*)p)->first_pos[3]);
 }
 }  // namespace n0016ae18

@@ -295,7 +295,7 @@ extern "C" const s32 D_0036a548 = 3;
 // 00111060 (was src/anon/batch_w60.cpp)
 namespace n00111060 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-void func_0016adc8(void*, void*) asm("func_0016adc8");
+void YS__OBJ__reset_pos(void*, void*) asm("YS__OBJ__reset_pos");
 void func_00176a60(void*, f32) asm("func_00176a60");
 /*TARGET 00111060*/
 // Is `id` in the -1-terminated id table?
@@ -308,7 +308,7 @@ void kn__Friend__warpCntrl(u8* p, void* v) asm("kn__Friend__warpCntrl");
 void kn__Friend__warpCntrl(u8* p, void* v) {
     u32 tmp[4] __attribute__((aligned(16)));
     QCOPY(tmp, v);
-    func_0016adc8(p, tmp);
+    YS__OBJ__reset_pos(p, tmp);
     ((kn::FriendLayout*)p)->flags_b7c |= 1;
     u8* o = (u8*)((kn::FriendLayout*)p)->personality;
     (*(void (**)(void*))(*(u32*)o + 48))(o);

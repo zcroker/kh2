@@ -54,7 +54,7 @@ static inline void W1635_setParent(W1635Sel* p, void* parent) {
 
 typedef u8* (*AllocFn)(u8*, u32, u32);
 extern u8 D_00340000[];
-void func_00322418(void*);
+void sa__MUSICAL_COMBO__MUSICAL_COMBO(void*);
 void dk__Sprite3D__update(void*);
 void dk_Obj2D_leave(void*) asm("_ZN2dk5Obj2D5leaveEv");
 void dk_Obj2D_show(void*) asm("_ZN2dk5Obj2D4showEv");
@@ -66,7 +66,7 @@ namespace sa { struct MUSICAL_COMBO { static void* start(int); void showFace(); 
 void* sa::MUSICAL_COMBO::start(int mode) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 2992, 0);
-    func_00322418(o);
+    sa__MUSICAL_COMBO__MUSICAL_COMBO(o);
     sa__MUSICAL_COMBO__create((W1635Combo*)o, mode);
     return o;
 }

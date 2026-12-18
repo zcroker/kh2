@@ -1271,7 +1271,7 @@ dk__BookCamera__static_init	00159030
 _ZN2dk16LightCycleCamera6createEv	001591a0
 dk__LightCycleCamera__static_init_and_destroy	001591e8
 dk__LightCycleCamera__static_init	00159220
-func_00159700	00159700
+dk__LightCycleCamera__start	00159700
 unit_00159240__static_init_and_destroy	00159728
 unit_00159240__static_init	00159770
 _ZN2dk10TalkCamera6updateEPNS_9ObjCameraE	00159b00
@@ -1310,8 +1310,8 @@ mapcolor_apply_clear_color	0015c4b8
 mapcolor_get_saved_rgba	0015cb18
 mapcolor_get_current_rgba	0015cb48
 _ZN2dk8MapColor15getOnColorTableEPhi	0015cb78
-func_0015cc50	0015cc50
-func_0015cc60	0015cc60
+dk__MapColor__getFog	0015cc50
+dk__MapColor__getFogBase	0015cc60
 _ZN2dk8MapColor13getFogDefaultEv	0015cc70
 dk__MapColor__static_init_and_destroy	0015ccf0
 dk__MapColor__static_init	0015cd90
@@ -1569,7 +1569,7 @@ _ZNK2YS8OBJENTRY16get_weapon_entryEi	0016f6a0
 YS__OBJENTRY__IsActor	0016f6f8
 YS__OBJENTRY__AllocFriendPriority	0016f770
 get_bit28	0016f7a0
-func_0016f7b0	0016f7b0
+YS__OBJENTRY__reset_request_ids	0016f7b0
 YS__OBJENTRY__GetCacheBuffStatus	0016f7d0
 set_table_word	0016fa98
 YS__CACHE_BUFF__SetPlayerBlockSize	0016fab0
@@ -1842,7 +1842,7 @@ YS__FRIEND__static_init	0017e838
 YS__MOTION__release_dtor	0017eb68
 YS__MOTION__release_dtor2	0017eb98
 YS__MOTIONSET__is_raw	0017ebc8
-_Z13func_0017ebe8Pvi	0017ebe8
+YS__MOTION__set_mset	0017ebe8
 YS__MOTION__free_mset	0017ebf0
 YS__MOTION__set_hook	0017ec28
 YS__MOTION__hook	0017ec30
@@ -2184,7 +2184,7 @@ unitscript_signal_callback	00196b28
 YS__UNITSCRIPT__damage_event6	00196b58
 YS__EVENT__set_phase	00196e88
 _ZN2YS5EVENT13phase_prepareEv	00197280
-func_00197568	00197568
+YS__EVENT__phase_after_fadein	00197568
 _ZN2YS5EVENT12PrepareSceneEv	00197738
 _ZN2YS5EVENT10ControlOffEv	00197760
 _ZN2YS5EVENT9ControlOnEv	00197780
@@ -4196,7 +4196,7 @@ Tz::CmItem::LeaveHelp()	00262ff8
 is_field796_eq300	00263160
 cmitem_set_use_list_seq_300	00263188
 cmitem_set_seq_307	002631b0
-func_002631d8	002631d8
+cmitem_any_list_obj_exists	002631d8
 cmitem_leave_list_sub_win	002631f8
 Tz__CmItem__isSoraOnly	002632d0
 cmitem_on_select_change	00263340
@@ -4288,9 +4288,9 @@ _Z17ttarget0_002713c8v	002713c8
 cmcustom_copy_table_message	00271828
 func_00271b58	00271b58
 cmcustom_leave_top_list	00271e80
-func_00271ec8	00271ec8
+cmcustom_any_obj_exists	00271ec8
 cmcustom_leave_list_all	002723e0
-func_00272428	00272428
+cmcustom_any_obj_or_scroll_busy	00272428
 _ZN2Tz8CmCustom10GetItemTblEi	00273140
 cmcustom_cycle_selected	00273c40
 _ZN2Tz6Jiminy4InitEv	00273de0
@@ -4354,7 +4354,7 @@ _ZN2Tz9CmAbility9isWorldLKEv	0027aa78
 Tz__CmAbility__Cur2AbiltyType	0027af58
 cmability_fade_out_sub_win	0027b4e8
 cmability_leave_list_sub_win	0027b510
-func_0027b528	0027b528
+cmability_any_list_obj_exists	0027b528
 _ZN2Tz7CmEquip16SetupFromAbilityEii	0027b548
 cmability_get_item_entry	0027bba0
 _ZN2Tz9CmAbility10GetItemTblEi	0027c3b8
@@ -5046,7 +5046,7 @@ worldmap__Event__isActive	002bfdf8
 _ZN8worldmap11EventCamera5startERKN2kn7FVectorES4_f	002c0130
 worldmap__LockOnCamera__dtor_delete	002c0448
 _ZN8worldmap12LockOnCamera5startEPN2YS6PLAYERERNS1_6TARGETE	002c0688
-func_002c0700	002c0700
+worldmap__LockOnCamera__end	002c0700
 unit_002bebd0__static_init_body	002c0738
 unit_002bebd0__static_init	002c0820
 dk__WM_TOTAL_INFO__WM_TOTAL_INFO	002c0ca0
@@ -5991,8 +5991,8 @@ YS__ZAKO__dtor_delete	00320118
 func_00320198	00320198
 list_unlink_off24	003201e8
 YS__BTLNPC__dtor_delete	00320290
-func_003202d8	003202d8
-func_00320368	00320368
+YS__PIERROT__dtor	003202d8
+YS__PIERROT__dtor_delete	00320368
 _ZNK2YS11LIMIT_TABLE9is_summonEv	00320400
 index_pool_init8	00320418
 list_unlink_off2232	00320468
@@ -6018,7 +6018,7 @@ YS__CROWD_M_EX760__dtor	00320da8
 YS__CROWD_M_EX760__dtor_delete	00320e20
 YS__MASSEFFECT__MANAGER__dtor_complete	00320e98
 YS__MASSEFFECT__MANAGER__dtor_delete	00320f18
-func_00320fa8	00320fa8
+YS__PARTY__dtor_2	00320fa8
 zero_3_words	00321198
 YS__CROWD_EVENT__dtor	003211c0
 YS__CROWD_EVENT__dtor_delete	00321240
@@ -6056,7 +6056,7 @@ sa__MUSICAL_SCORE1__dtor	00322008
 sa__MUSICAL_SCORE1__dtor_delete	00322080
 sa__MUSICAL_SCORE__dtor_delete	00322118
 sa__MUSICAL_SCORE__dtor	003221b0
-func_00322418	00322418
+sa__MUSICAL_COMBO__MUSICAL_COMBO	00322418
 sa__MUSICAL_INPUT__ctor	00322790
 sa__MUSICAL_TARGET__dtor	003228c8
 sa__MUSICAL_TARGET__dtor_delete	00322908
@@ -6071,8 +6071,8 @@ Tz__LaySeq__dtor	00323b50
 Tz__LaySeq__dtor_delete	00323b90
 Tz__LaySeqMess__dtor	00323bf0
 Tz__LaySeqMess__dtor_delete	00323c30
-func_00323c90	00323c90
-func_00323cd0	00323cd0
+dk__Sprite__dtor_4	00323c90
+dk__Sprite__dtor_delete_3	00323cd0
 Tz__LightCur__dtor	00323d30
 Tz__LightCur__dtor_delete	00323d70
 Tz__HelpGra__dtor	00323dd0
@@ -6738,7 +6738,7 @@ FIELD__CreateThread	00102c48
 dk__OctDrawFile__deactivateId	00145c28
 dk__ObjOcc__setMatrix	00165830
 YS__WEAPON__force_destroy	00185a28
-func_001973f0	001973f0
+YS__EVENT__phase_start_fadein	001973f0
 YS__MESSAGE__get_max_size	001aa940
 YS__WORLDFLAG__Get	001b8800
 YS__MISSION__info_flag_bit12	001bbf00
@@ -6968,7 +6968,7 @@ YS__OBJ__start_effect_at	0016ac80
 YS__trap_vector_rotx	0016d640
 YS__trap_obj_get_move_to_space_pos	00171640
 YS__STOP_TABLE__Get	00191f20
-func_00197fe0	00197fe0
+YS__OBJENTRY__actor_obj_ctor	00197fe0
 YS__UNIT_GROUP__get_path_by_id	0019b380
 YS__MISSION__ShowHelp	001bba30
 YS__MISSION__allows_control	001bc0e0
@@ -7079,7 +7079,7 @@ kn__FMatrix__determinant33	0011bd70
 dk__BGSE__init	00136968
 ys_cache_get_priority	0016ffc8
 YS__ATTACK__Init	0018d738
-func_00197390	00197390
+YS__EVENT__phase_wait_fadeout	00197390
 func_0019ab30	0019ab30
 recom_can_rc	0019d748
 YS__COMMAND_MENU__is_shortcut_menu	001bcf38
@@ -7255,7 +7255,7 @@ worldmap__Player___OVR_touch_barrier	002c5ff8
 Ti__Tim2__Tim2	002e5f70
 YS__LANDING__Init	002f1808
 dk__FACE__dtor	0031cec0
-func_00322e18	00322e18
+dk__Obj2D__dtor_delete_2	00322e18
 dk__COMMAND_DRAW__isMenuSwap0And6	0013b9e0
 dk__Area__initMap	00149c40
 pointlight_calc_attenuation	00153610
@@ -7687,7 +7687,7 @@ Panel_draw	0015d828
 YS__func_screen_whitein	0016df70
 YS__PLAYER__savemenu	00179648
 func_001967f0	001967f0
-func_00196d78	00196d78
+YS__EVENT__dtor_2	00196d78
 YS__UNIT_GROUP__RandomPos	0019b0e8
 YS__ITEM_TABLE__get_param	001a8190
 YS__WINDOW_CHECK__WINDOW_CHECK	001ad228
@@ -7822,7 +7822,7 @@ kn__ObjObserver__addEntry	00135bd0
 dk__ObjCamera__calcDefaultView	00140f78
 gs_store_image_sync	0014dec0
 YS__FILE__ReadThread	001685f0
-func_0016adc8	0016adc8
+YS__OBJ__reset_pos	0016adc8
 YS__OBJ__get_bone_pos	0016b478
 trap_obj_bone_pos	00173ce8
 YS__PARTY___OVR_check_leave	001759f0
@@ -9217,7 +9217,7 @@ Tz__JmTreasure__GetNaviList	002a2c40
 Ti__ACTION_PO_OARASHI__calc_movement	002d6b30
 __multiply	00303ff8
 extract_cie_info	00317140
-func_00323fd8	00323fd8
+jm_dic_chara_info_ctor	00323fd8
 add_fdes	00101050
 _Unwind_Find_FDE	00101698
 MENU__pauseExecTask	001037f8
@@ -9813,7 +9813,7 @@ YS__MESSAGE__Sprintf	00192cc0
 YS__EVENT__exec	00197028
 func_0019ef90	0019ef90
 YS__RECOV__Exec	001ada38
-func_001b1be0	001b1be0
+YS__LIGHT__fadein	001b1be0
 YS__LIBRETTO__CodeParser	001b8520
 YS__MISSION__CodeParser	001bb2c8
 YS__MASSOBJ__Create	001c25e8
@@ -10555,7 +10555,7 @@ kn__Friend__getFieldBf0	0010f338
 kn__Friend__getEmergencyTarget	0010fb08
 func_00112568	00112568
 dk__Obj2D__draw	001391f8
-func_001a4d70	001a4d70
+YS__ATTACK_MAGIC__set_effect	001a4d70
 func_001ae4b8	001ae4b8
 func_00104200	00104200
 kn__Friend__getFieldBe0	001127a0

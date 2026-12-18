@@ -445,10 +445,10 @@ s32 area_is_skip_area(AREA* a, Jumper* j) {
     return r;
 }
 
-void AREA__CreateAllocator(u32 size, u32 a1) {
+void AREA__CreateAllocator(u32 size, u32 drawBufSize) {
     void* h = func_00106178(YS__CACHE_BUFF__FixAlloc(size), size);
     area_allocator = (Allocator*)h;
-    draw_buffers_alloc(h, 256, a1);
+    draw_buffers_alloc(h, 256, drawBufSize);
 }
 
 }

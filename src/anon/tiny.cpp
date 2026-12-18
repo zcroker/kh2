@@ -823,9 +823,9 @@ void func_0014ce20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ce20: definition m
 
 // 0014e648: moved to src/harata/libdk/fpscamera.cpp
 
-u32 func_0015cc50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0015cc50: definition moved into src/anon/unit_0015cb18.cpp
+u32 dk__MapColor__getFog(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0015cc50: definition moved into src/anon/unit_0015cb18.cpp
 
-u32 func_0015cc60(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0015cc60: definition moved into src/anon/unit_0015cb18.cpp
+u32 dk__MapColor__getFogBase(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0015cc60: definition moved into src/anon/unit_0015cb18.cpp
 
 // 001688b8: moved to src/yasui/libys/file.cpp
 

@@ -595,7 +595,7 @@ void func_0018f9f8(u32 a0) {
     u32 s1 = a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        func_001a4d70(s0, ((BD_VALUE*)s1)[1].u);
+        YS__ATTACK_MAGIC__set_effect(s0, ((BD_VALUE*)s1)[1].u);
     }
 }
 }  // namespace n0018f9f8

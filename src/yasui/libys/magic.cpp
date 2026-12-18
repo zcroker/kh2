@@ -284,8 +284,8 @@ void YS__MAGIC__Reset(void)
     YS__FIELD_COMMAND__InitShortcut();
 }
 
-MAGIC* YS__MAGIC__Start(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 vm = func_0016cf00(a0, 0, a1, a2, a3);
+MAGIC* YS__MAGIC__Start(u32 pool, u32 entry, u32 args, u32 argCount) {
+    u32 vm = func_0016cf00(pool, 0, entry, args, argCount);
     return new MAGIC((void*)vm, 0);
 }
 

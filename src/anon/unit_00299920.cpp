@@ -603,7 +603,7 @@ s32 Tz__JmCollection__SelCheck(s32 a)
 namespace n0029a820 {
 s32 func_00103570(void) asm("func_00103570");
 s32 func_001063c0(s32, s32) asm("func_001063c0");
-void func_00323fd8(s32) asm("func_00323fd8");
+void jm_dic_chara_info_ctor(s32) asm("jm_dic_chara_info_ctor");
 void menubase_construct_work(s32, u32) asm("menubase_construct_work");
 typedef s32 (*VFn)(u32, s32, s32);
 extern s32 jm_dic_work asm("jm_dic_work");
@@ -626,7 +626,7 @@ void func_0029a820(void) {
     // constructor call is ready as soon as the call returns.
     s32* info = &jm_dic_chara_info;
     s32 p = func_001063c0(0x1b3c, func_00103570());
-    func_00323fd8(p);
+    jm_dic_chara_info_ctor(p);
     *info = p;
     u32 obj = ((Obj2dHeapV*)dk_obj2d_heap)->f_14;
     s32 q = ((VFn)**(u32**)obj)(obj, 0x14f0, 0);

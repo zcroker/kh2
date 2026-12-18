@@ -81,7 +81,7 @@ typedef char check_YsObjNode_size[(sizeof(YsObjNode) == 0xf0) ? 1 : -1];
 struct YsObjRes {
     u8 pad_0x0[0x10];
     s32 bar;               // 0x10 bar archive searched by bar_find_nth / bar_find_named
-    s32 bar_14;            // 0x14 passed to func_0017ebe8
+    s32 bar_14;            // 0x14 passed to YS__MOTION__set_mset
 };
 typedef char check_YsObjRes_size[(sizeof(YsObjRes) == 0x18) ? 1 : -1];
 

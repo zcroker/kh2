@@ -142,10 +142,10 @@ namespace n00271ec8 {
 u32 cmtop_any_obj_exists(u32, u32, u32, u32) asm("_Z20cmtop_any_obj_existsjjjj");
 /*TARGET 00271ec8*/
 /*NOSYM*/
-u32 func_00271ec8(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 cmcustom_any_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3);
 // 0x0026aaf8: definition moved into src/anon/unit_0026a900.cpp
 
-u32 func_00271ec8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 cmcustom_any_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_00257780)(u32, u32, u32, u32) = cmtop_any_obj_exists;
     r2 = fp_call4_00257780(r4, r5, r6, r7);
@@ -297,12 +297,12 @@ void cmcustom_leave_list_all() {
 // 00272428 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00272428 {
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
-u32 func_00271ec8(...) asm("func_00271ec8");
+u32 cmcustom_any_obj_exists(...) asm("cmcustom_any_obj_exists");
 u32 func_0028be58(...) asm("func_0028be58");
 /*TARGET 00272428*/
-/*NOSYM*/ u32 func_00272428();
-u32 func_00272428() {
-    u32 v0 = func_00271ec8();
+/*NOSYM*/ u32 cmcustom_any_obj_or_scroll_busy();
+u32 cmcustom_any_obj_or_scroll_busy() {
+    u32 v0 = cmcustom_any_obj_exists();
     if (v0 == 0u) {
         u32 a0 = *(u32*)(u32)&camp_menu_scroll_bar;
         if (a0 != 0u) {

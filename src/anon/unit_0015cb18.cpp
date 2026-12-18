@@ -87,8 +87,8 @@ void dk__MapColor__setOnColorTable(s32 i, u8 r, u8 g, u8 b, u8 a) {
 // ---- 0x0015cc50 (src/anon/tiny.cpp)
 namespace n0015cc50 {
 extern u32 D_004f3744 asm("D_004f3744");
-u32 func_0015cc50(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0015cc50");
-u32 func_0015cc50(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__MapColor__getFog(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__MapColor__getFog");
+u32 dk__MapColor__getFog(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -100,8 +100,8 @@ u32 func_0015cc50(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0x0015cc60 (src/anon/tiny.cpp)
 namespace n0015cc60 {
 extern u32 D_004f36ec asm("D_004f36ec");
-u32 func_0015cc60(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0015cc60");
-u32 func_0015cc60(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__MapColor__getFogBase(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__MapColor__getFogBase");
+u32 dk__MapColor__getFogBase(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;

@@ -245,14 +245,14 @@ void dk__BGM__areaInit(void) {
 
 // Push the two requested numbers to the slots when they changed.
 void dk__BGM__typeHold(Pair36fd0* arg) {
-    s32* arg0 = (s32*)arg;
+    s32* nums = (s32*)arg;
     if (ssl_bgm_play_pending_count(1) != 0) {
         SOUND__bgmFadeOut(0xF0, 1);
     }
     D_00347d54 = 0;
     PadState* d = D_00347d30_pad;
     s32 i = 0;
-    s32* p = arg0;
+    s32* p = nums;
     PadState* e = d;
     do {
         s32 v = *p;
@@ -261,10 +261,10 @@ void dk__BGM__typeHold(Pair36fd0* arg) {
             e->a = v;
             SOUND__bgmFadeOut(0xF0, i);
             if (i == 0) {
-                if (*arg0 != 0) {
+                if (*nums != 0) {
                     d->f |= 2;
-                    if (d->b != *arg0 || d->b != sound_global_pair_get_second()) {
-                        d->b = *arg0;
+                    if (d->b != *nums || d->b != sound_global_pair_get_second()) {
+                        d->b = *nums;
                         d->f |= 1;
                     }
                 } else {

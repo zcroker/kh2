@@ -326,7 +326,7 @@ void YS__FILE__Init(u32) asm("YS__FILE__Init");
 s32 func_001688b8(void) asm("func_001688b8");
 void func_00102448(u32, s32) asm("func_00102448");
 void ys_area_init_clear_work(u32) asm("ys_area_init_clear_work");
-void func_0016f7b0(void) asm("func_0016f7b0");
+void YS__OBJENTRY__reset_request_ids(void) asm("YS__OBJENTRY__reset_request_ids");
 void YS__AREADATA__Init(Area169*) asm("YS__AREADATA__Init");
 void func_00170320(s32) asm("func_00170320");
 void YS__SELECTOR__AreaInit(void) asm("YS__SELECTOR__AreaInit");
@@ -351,7 +351,7 @@ void YS__AreaInit(u32 a) {
         ys_area_init_clear_work(ar->id);
         D_004f6280 = ar->id;
     }
-    func_0016f7b0();
+    YS__OBJENTRY__reset_request_ids();
     YS__AREADATA__Init(ar);
     while (func_001688b8()) func_00102448(a, 0);
     func_00170320(-200);

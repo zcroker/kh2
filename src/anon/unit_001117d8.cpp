@@ -180,14 +180,14 @@ namespace n00111d18 {
 struct Q { u32 v[4]; } __attribute__((aligned(16)));
 extern Q D_00341720[] asm("D_00341720");
 extern u32 kn_friend_party_chara[] asm("kn_friend_party_chara");
-void func_0016adc8(u8*, Q*) asm("func_0016adc8");
+void YS__OBJ__reset_pos(u8*, Q*) asm("YS__OBJ__reset_pos");
 void func_00111d18(u8* p) asm("func_00111d18");
 void func_00111d18(u8* p) {
     ((FdObj*)p)->field_cd8 = 0;
     ((FdObj*)p)->field_cd0 = -1;
     Q t;
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&t), "r"(&D_00341720[(u32)((FdObj*)p)->party_slot]) : "$8", "memory");
-    func_0016adc8(p, &t);
+    YS__OBJ__reset_pos(p, &t);
 }
 s32 func_00111d60() asm("func_00111d60");
 s32 func_00111d60() {

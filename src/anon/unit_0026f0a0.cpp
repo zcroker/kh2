@@ -25,7 +25,7 @@ extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
-s32 func_00271ec8(void) asm("func_00271ec8");
+s32 cmcustom_any_obj_exists(void) asm("cmcustom_any_obj_exists");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 func_00257970(void) asm("func_00257970");
 s32 func_00289310(s32) asm("func_00289310");
@@ -64,7 +64,7 @@ void Tz__CmCustom__CtrlTop(void) {
     s32 st = func_00287cd0();
     if (st == 2) {
         v = func_00287c10();
-        if (func_00271ec8() || (v == 0 && Tz__SelHist__isExist(0)) || func_00257970()) {
+        if (cmcustom_any_obj_exists() || (v == 0 && Tz__SelHist__isExist(0)) || func_00257970()) {
             if (r != -1 || func_00289310(camp_menu_list_sel)) {
                 menu_pad_mask_add(0);
                 cmcustom_leave_top_list();
@@ -307,7 +307,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
-s32 func_00272428(void) asm("func_00272428");
+s32 cmcustom_any_obj_or_scroll_busy(void) asm("cmcustom_any_obj_or_scroll_busy");
 s32 func_00257970(void) asm("func_00257970");
 s32 func_00289310(s32) asm("func_00289310");
 void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
@@ -369,7 +369,7 @@ void Tz__CmCustom__CtrlCustomList(void)
         s32 next = func_00287c10();
         if (next >= 25 && next <= 27) flag = Tz__SelHist__isExist(1);
         if (next != 26 && next != 27) flag = flag || cmtop_list_obj_exists();
-        if (func_00272428() || flag || func_00257970()) {
+        if (cmcustom_any_obj_or_scroll_busy() || flag || func_00257970()) {
             if (sel != -1 || func_00289310(camp_menu_list_sel)) {
                 menu_pad_mask_add(0);
                 cmcustom_leave_list_all();
@@ -833,7 +833,7 @@ void Tz__CmCustom__SetupAutoConfirm(void) asm("Tz__CmCustom__SetupAutoConfirm");
 void func_00270c70(s32) asm("func_00270c70");
 void Tz__CmCustom__FadeOutAll(void) asm("Tz__CmCustom__FadeOutAll");
 void cmcustom_leave_list_all(void) asm("cmcustom_leave_list_all");
-s32 func_00272428(void) asm("func_00272428");
+s32 cmcustom_any_obj_or_scroll_busy(void) asm("cmcustom_any_obj_or_scroll_busy");
 void Tz__CmCustom__SetLoopList(void) asm("Tz__CmCustom__SetLoopList");
 s32 func_00272538(void) asm("func_00272538");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
@@ -873,7 +873,7 @@ void Tz__CmCustom__CtrlCustom(void)
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00272428() || Tz__SelHist__isExist(2) || cmtop_list_obj_exists()) {
+        if (cmcustom_any_obj_or_scroll_busy() || Tz__SelHist__isExist(2) || cmtop_list_obj_exists()) {
             if (sel != -1 || func_00289310(camp_menu_list_sel)) {
                 menu_pad_mask_add(0);
                 cmcustom_leave_list_all();

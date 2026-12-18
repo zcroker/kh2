@@ -171,8 +171,8 @@ u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 00323c90*/
-u32 func_00323c90(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00323c90jjjj");
-u32 func_00323c90(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Sprite__dtor_4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__Sprite__dtor_4jjjj");
+u32 dk__Sprite__dtor_4(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
@@ -188,8 +188,8 @@ u32 func_00323c90(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00323cd0 (was src/anon/auto80_199_queue.cpp)
 namespace n00323cd0 {
 /*TARGET 00323cd0*/
-void func_00323cd0(u32 self) asm("_Z13func_00323cd0j");
-void func_00323cd0(u32 self) {
+void dk__Sprite__dtor_delete_3(u32 self) asm("_Z25dk__Sprite__dtor_delete_3j");
+void dk__Sprite__dtor_delete_3(u32 self) {
     u32 s0 = self;
     *(u32*)s0 = addr_D_00347e60();
     func_00239870(s0 + 24);
@@ -342,9 +342,9 @@ static inline void CtorC2(u8* q) {
 }
 /*TARGET 00323fd8*/
 // Constructs the member objects (vtable chain A -> B -> C) of a 6.5 KB container.
-void func_00323fd8(u8* p) asm("func_00323fd8");
+void jm_dic_chara_info_ctor(u8* p) asm("jm_dic_chara_info_ctor");
 // Constructs the member objects (vtable chain A -> B -> C) of a 6.5 KB container.
-void func_00323fd8(u8* p) {
+void jm_dic_chara_info_ctor(u8* p) {
     CtorC(p);
     CtorC(p + 436);
     CtorC(p + 872);

@@ -1634,7 +1634,7 @@ s32 sa__EVENT__checkStart(u16) asm("sa__EVENT__checkStart");
 void YS__OBJ__is_valid(void*) asm("YS__OBJ__is_valid");
 // list_contains_ptr
 f32 func_00227c78(u8*) asm("func_00227c78");
-void func_0016adc8(void*, V22f) asm("func_0016adc8");
+void YS__OBJ__reset_pos(void*, V22f) asm("YS__OBJ__reset_pos");
 void sa__EVENT__set_rot(void*, V22f*) asm("sa__EVENT__set_rot");
 extern E22f* sa_event_entry_pool asm("sa_event_entry_pool");
 /*TARGET 0022f7c0*/
@@ -1659,7 +1659,7 @@ void sa__EVENT__set_bin_seq_posi(u8* s) {
         b.y = func_00227c78(s + 24);
         b.z = func_00227c78(s + 28);
         b.w = one;
-        func_0016adc8(o, a);
+        YS__OBJ__reset_pos(o, a);
         sa__EVENT__set_rot(o, &b);
         return;
     }

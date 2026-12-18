@@ -232,7 +232,7 @@ s32 W1634_AREADATA_CanAddCost(f32) asm("_ZN2YS8AREADATA10CanAddCostEf");
 s32 YS__OBJENTRY__IsActor(u32) asm("YS__OBJENTRY__IsActor");
 s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriority");
 s32 get_bit28(u32) asm("get_bit28");
-void func_00197fe0(void*, W1634CharaData*, s32, void*, f32) asm("func_00197fe0");
+void YS__OBJENTRY__actor_obj_ctor(void*, W1634CharaData*, s32, void*, f32) asm("YS__OBJENTRY__actor_obj_ctor");
 void* YS__PLAYER__Appear(W1634CharaData*, s32, void*, f32) asm("YS__PLAYER__Appear");
 void* YS__FRIEND__Appear(W1634CharaData*, void*, f32) asm("YS__FRIEND__Appear");
 void func_001aea00(void*, W1634CharaData*, void*, f32) asm("func_001aea00");
@@ -313,7 +313,7 @@ void* YS__OBJENTRY__Appear(u32 id, void* pos, f32 rot) {
     if (YS__OBJENTRY__IsActor(id)) {
         cd = W1634_GetCharaData(id);
         id = (u32)W1634_AREA_Alloc(0x9c0);
-        func_00197fe0((void*)id, cd, 6, pos, rot);
+        YS__OBJENTRY__actor_obj_ctor((void*)id, cd, 6, pos, rot);
     } else if (YS__OBJENTRY__AllocFriendPriority(id)) {
         id = 0;
     } else if (get_bit28(id)) {
@@ -511,8 +511,8 @@ u32 get_bit28(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0016f7b0 {
 extern u32 D_004f63a8[2] asm("D_004f63a8");
 extern u32 D_004f63a0 asm("D_004f63a0");
-void func_0016f7b0(void) asm("func_0016f7b0");
-void func_0016f7b0(void) {
+void YS__OBJENTRY__reset_request_ids(void) asm("YS__OBJENTRY__reset_request_ids");
+void YS__OBJENTRY__reset_request_ids(void) {
     D_004f63a8[0] = 0;
     D_004f63a0 = 0;
     D_004f63a8[1] = 0;

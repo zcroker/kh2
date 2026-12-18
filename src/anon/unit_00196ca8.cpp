@@ -125,8 +125,8 @@ void func_001384a0(s32) asm("func_001384a0");
 void func_002bc798(void) asm("func_002bc798");
 void sound_event_mode_off(void) asm("sound_event_mode_off");
 extern u32 ys_event_current asm("ys_event_current");
-void func_00196d78(u8* p) asm("func_00196d78");
-void func_00196d78(u8* p) {
+void YS__EVENT__dtor_2(u8* p) asm("YS__EVENT__dtor_2");
+void YS__EVENT__dtor_2(u8* p) {
     func_00226da8(p);
     func_0014c9f0(4);
     func_001c11a8(12);
@@ -266,10 +266,10 @@ s32 func_002ee530(T197028*) asm("func_002ee530");
 void YS__EVENT__phase_fadeout(T197028*) asm("YS__EVENT__phase_fadeout");
 void func_00197280(T197028*) asm("func_00197280");
 void func_00197318_x8314(T197028*) asm("YS__EVENT__phase_clear_cache");
-void func_00197390(T197028*) asm("func_00197390");
-void func_001973f0(T197028*) asm("func_001973f0");
+void YS__EVENT__phase_wait_fadeout(T197028*) asm("YS__EVENT__phase_wait_fadeout");
+void YS__EVENT__phase_start_fadein(T197028*) asm("YS__EVENT__phase_start_fadein");
 void func_00197430_x8317(T197028*) asm("YS__EVENT__phase_fadein");
-void func_00197568(T197028*) asm("func_00197568");
+void YS__EVENT__phase_after_fadein(T197028*) asm("YS__EVENT__phase_after_fadein");
 void YS__EVENT__phase_end(T197028*) asm("YS__EVENT__phase_end");
 s32 YS__EVENT__exec(T197028* p) asm("YS__EVENT__exec");
 s32 YS__EVENT__exec(T197028* p) {
@@ -287,10 +287,10 @@ s32 YS__EVENT__exec(T197028* p) {
         case 0: YS__EVENT__phase_fadeout(p); break;
         case 1: func_00197280(p); break;
         case 2: func_00197318_x8314(p); break;
-        case 3: func_00197390(p); break;
-        case 5: func_001973f0(p); break;
+        case 3: YS__EVENT__phase_wait_fadeout(p); break;
+        case 5: YS__EVENT__phase_start_fadein(p); break;
         case 6: func_00197430_x8317(p); break;
-        case 7: func_00197568(p); break;
+        case 7: YS__EVENT__phase_after_fadein(p); break;
         case 9: YS__EVENT__phase_end(p); return 0;
         default: return 1;
         }
@@ -394,8 +394,8 @@ void YS__EVENT__phase_clear_cache(u32* p) {
 namespace n00197390 {
 s32 YS__EVENT__phase_wait_fade(u32*) asm("YS__EVENT__phase_wait_fade");
 void YS__EVENT__set_phase(u32*, s32, s32, f32) asm("YS__EVENT__set_phase");
-void func_00197390(u32* p) asm("func_00197390");
-void func_00197390(u32* p) {
+void YS__EVENT__phase_wait_fadeout(u32* p) asm("YS__EVENT__phase_wait_fadeout");
+void YS__EVENT__phase_wait_fadeout(u32* p) {
     if (YS__EVENT__phase_wait_fade(p)) {
         p[13] = 1;
         return;
@@ -413,8 +413,8 @@ struct Flags2 {
     u16 on : 1;
 };
 static inline u8 is_on(u8* p) { return ((Flags2*)((YsEvent*)p)->info)->on; }
-void func_001973f0(u8* p) asm("func_001973f0");
-void func_001973f0(u8* p) {
+void YS__EVENT__phase_start_fadein(u8* p) asm("YS__EVENT__phase_start_fadein");
+void YS__EVENT__phase_start_fadein(u8* p) {
     if (is_on(p)) YS__EVENT__set_phase(p, 6, 2, 0.0f);
     else YS__EVENT__set_phase(p, 6, 0, 0.0f);
 }
@@ -476,8 +476,8 @@ void YS__EVENT__phase_fadein(Obj15* p)
 namespace n00197568 {
 void YS__EVENT__set_phase(u32, u32, u32, f32) asm("_Z20YS__EVENT__set_phasejjjf");
 extern "C" u32 func_002bc788(...) asm("_ZN5SOUND11SE3DDisableEv");
-void func_00197568(u32 a0) asm("_Z13func_00197568j");
-void func_00197568(u32 a0) {
+void YS__EVENT__phase_after_fadein(u32 a0) asm("_Z29YS__EVENT__phase_after_fadeinj");
+void YS__EVENT__phase_after_fadein(u32 a0) {
     u32 s0 = a0;
     func_002bc788(a0);
     YS__EVENT__set_phase(s0, 8u, 0u, 0.0f);

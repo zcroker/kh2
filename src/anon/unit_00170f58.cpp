@@ -297,12 +297,12 @@ void trap_obj_set_pos(BD_VALUE* bd) {
 
 // ---- 00171480 from src/anon/batch_w10.cpp
 namespace n00171480 {
-void func_0016adc8(void*, void*) asm("func_0016adc8");
+void YS__OBJ__reset_pos(void*, void*) asm("YS__OBJ__reset_pos");
 void YS__trap_obj_reset_pos(u8* p) asm("YS__trap_obj_reset_pos");
 void YS__trap_obj_reset_pos(u8* p) {
     u32 tmp[4] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(tmp), "r"(*(void**)(p + 4)) : "$8", "memory");
-    func_0016adc8(U170(*(u8**)p)->field_4, tmp);
+    YS__OBJ__reset_pos(U170(*(u8**)p)->field_4, tmp);
 }
 }  // namespace n00171480
 

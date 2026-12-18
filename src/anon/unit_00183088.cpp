@@ -1565,7 +1565,7 @@ void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, Vq*, f32) asm("YS__STDOBJ__STDOBJ_ba
 void YS__OBJDATA__reset(u8*, u32) asm("YS__OBJDATA__reset");
 u32 YS__WEAPON_MSET__GetFilename(u32, u32, s32) asm("YS__WEAPON_MSET__GetFilename");
 u32 func_001708f8(u32, s32) asm("func_001708f8");
-void func_0017ebe8(u8*, u32) asm("func_0017ebe8");
+void YS__MOTION__set_mset(u8*, u32) asm("YS__MOTION__set_mset");
 void func_0017fd30(u8*, u8*) asm("func_0017fd30");
 u32 func_001762c0(u8*, u32) asm("func_001762c0");
 void YS__OBJ__attach(u8*, u8*, u32, s32) asm("YS__OBJ__attach");
@@ -1586,7 +1586,7 @@ void ys_weapon_obj_ctor(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     YS__OBJDATA__reset(o->objdata, a5);
     u32 v = YS__WEAPON_MSET__GetFilename(a3, a4, 0);
     if (v) {
-        func_0017ebe8(o->motion, func_001708f8(v, -1));
+        YS__MOTION__set_mset(o->motion, func_001708f8(v, -1));
         func_0017fd30(((YsMoveObj*)owner)->motion, o->motion);
         YS__OBJ__attach(p, owner, func_001762c0(owner, a4), 0);
     }
@@ -1601,7 +1601,7 @@ void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, V185*, f32) asm("YS__STDOBJ__STDOBJ_
 void YS__OBJDATA__reset(u8*, u32) asm("YS__OBJDATA__reset");
 u8* YS__WEAPON_MSET__GetFilename(u32, u32, s32) asm("YS__WEAPON_MSET__GetFilename");
 u32 func_001708f8(u8*, s32) asm("func_001708f8");
-void func_0017ebe8(u8*, u32) asm("func_0017ebe8");
+void YS__MOTION__set_mset(u8*, u32) asm("YS__MOTION__set_mset");
 void func_0017fd30(u8*, u8*) asm("func_0017fd30");
 u32 func_001762c0(u8*, u32) asm("func_001762c0");
 void YS__OBJ__attach(u8*, u8*, u32, s32) asm("YS__OBJ__attach");
@@ -1624,7 +1624,7 @@ void YS__WEAPON__WEAPON(u8* p, u32 a1, u8* owner, u32 a3, u32 t0, u32 t1) {
     YS__OBJDATA__reset(o->objdata, t1);
     u8* r = YS__WEAPON_MSET__GetFilename(a3, t0, 0);
     if (r) {
-        func_0017ebe8(o->motion, func_001708f8(r, -1));
+        YS__MOTION__set_mset(o->motion, func_001708f8(r, -1));
         func_0017fd30(((YsMoveObj*)owner)->motion, o->motion);
         YS__OBJ__attach(p, owner, func_001762c0(owner, t0), 0);
     }

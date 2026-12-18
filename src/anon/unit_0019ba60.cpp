@@ -1254,11 +1254,11 @@ void lockon_start_camera(u8* p) {
 namespace n0019d480 {
 u32 dk__TargetCamera__destroy(...) asm("dk__TargetCamera__destroy");
 u32 func_0019d4a8(...) asm("func_0019d4a8");
-u32 func_002c0700(...) asm("func_002c0700");
+u32 worldmap__LockOnCamera__end(...) asm("worldmap__LockOnCamera__end");
 void func_0019d480(void) asm("_Z13func_0019d480v");
 void func_0019d480(void) {
     if (func_0019d4a8() != 0u) {
-        func_002c0700();
+        worldmap__LockOnCamera__end();
         return;
     }
     dk__TargetCamera__destroy();

@@ -157,12 +157,12 @@ void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     d->type = v;
     d->kind = v;
     YS__DAMAGE__set_dir(d);
-    u32 s1 = ((DmgObj*)d->target)->sheet;
-    if (s1 != 0) {
-        d->combo = YS__SHEET__calc_damage(s1, d->src, d->prm, d->attr);
-        u32 t2 = ((DmgSheet*)s1)->field_1ae;
-        u32 t4 = ((DmgSheet*)(((DmgRange*)d->prm)->field_9 + s1))->field_1a8[0];  // field_1a8[field_9]
-        if (t4 * t2 == 0) {
+    u32 sheet = ((DmgObj*)d->target)->sheet;
+    if (sheet != 0) {
+        d->combo = YS__SHEET__calc_damage(sheet, d->src, d->prm, d->attr);
+        u32 sheetFlag = ((DmgSheet*)sheet)->field_1ae;
+        u32 rangeFlag = ((DmgSheet*)(((DmgRange*)d->prm)->field_9 + sheet))->field_1a8[0];  // field_1a8[field_9]
+        if (rangeFlag * sheetFlag == 0) {
             d->kind = 0;
             d->flags |= 4;
         }
@@ -278,17 +278,17 @@ void YS__DAMAGE__get_blow(DamageRec* d, f32* x, f32* y) {
 namespace YS {
 
 u32 DAMAGE::is_count_combo() const {
-    u32 v0 = 0u;
-    u32 t7 = ((const DamageRec*)this)->flags;
-    t7 = (u32)(t7 & 0x4u);
-    if (t7 != 0u) goto Lret;
+    u32 result = 0u;
+    u32 flags = ((const DamageRec*)this)->flags;
+    flags = (u32)(flags & 0x4u);
+    if (flags != 0u) goto Lret;
     if (((const DamageRec*)this)->kind != (u8)5u) goto Lset;
     if (((const DamageRec*)this)->combo != 0u) goto Lset;
     goto Lret;
 Lset:
-    v0 = 1u;
+    result = 1u;
 Lret:
-    return v0;
+    return result;
 }
 
 }  // namespace YS

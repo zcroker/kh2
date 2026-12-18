@@ -3296,10 +3296,10 @@ s32 func_002ee530(T197028*);
 void YS__EVENT__phase_fadeout(T197028*);
 void func_00197280(T197028*);
 void func_00197318_x8314(T197028*) asm("YS__EVENT__phase_clear_cache");
-void func_00197390(T197028*);
-void func_001973f0(T197028*);
+void YS__EVENT__phase_wait_fadeout(T197028*);
+void YS__EVENT__phase_start_fadein(T197028*);
 void func_00197430_x8317(T197028*) asm("YS__EVENT__phase_fadein");
-void func_00197568(T197028*);
+void YS__EVENT__phase_after_fadein(T197028*);
 void YS__EVENT__phase_end(T197028*);
 s32 YS__EVENT__exec(T197028* p);  // 0x00197028: definition moved into src/anon/unit_00195d00.cpp
 
@@ -4467,10 +4467,10 @@ extern u8 ys_friend_vtable[];
 extern void* ys_summon_objs[2];
 extern u32 summon_mode;
 struct L0_1c8118;
-void func_00320fa8__1c8118(L0_1c8118*) asm("func_00320fa8");
+void YS__PARTY__dtor_2__1c8118(L0_1c8118*) asm("YS__PARTY__dtor_2");
 struct L0_1c8118 { u32 vt; };
 struct L1_1c8118 : L0_1c8118 {
-    ~L1_1c8118() { *(u32*)this = (u32)ys_friend_vtable; func_00320fa8__1c8118(this); }
+    ~L1_1c8118() { *(u32*)this = (u32)ys_friend_vtable; YS__PARTY__dtor_2__1c8118(this); }
 };
 struct M1c8118 { u8 d[16]; ~M1c8118() {} };
 struct L2_1c8118 : L1_1c8118 {

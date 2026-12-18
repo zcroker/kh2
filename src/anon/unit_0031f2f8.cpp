@@ -1136,8 +1136,8 @@ void YS__BTLNPC__dtor_delete(u8* p) {
 // 003202d8 (was src/anon/auto80_199_queue.cpp)
 namespace n003202d8 {
 /*TARGET 003202d8*/
-void func_003202d8(u32 self) asm("_Z13func_003202d8j");
-void func_003202d8(u32 self) {
+void YS__PIERROT__dtor(u32 self) asm("_Z17YS__PIERROT__dtorj");
+void YS__PIERROT__dtor(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
@@ -1166,8 +1166,8 @@ void func_003202d8(u32 self) {
 // 00320368 (was src/anon/auto80_199_queue.cpp)
 namespace n00320368 {
 /*TARGET 00320368*/
-void func_00320368(u32 self) asm("_Z13func_00320368j");
-void func_00320368(u32 self) {
+void YS__PIERROT__dtor_delete(u32 self) asm("_Z24YS__PIERROT__dtor_deletej");
+void YS__PIERROT__dtor_delete(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots

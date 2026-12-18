@@ -229,19 +229,19 @@ u8 func_001b1b98(u8* p) {
 }
 
 // 0x1b1bb8: sets the effect's colour and fades it in.
-void func_001b1be0(u8*);
+void YS__LIGHT__fadein(u8*);
 void YS__LIGHT__set_color(u8* p, u32 r, u32 g, u32 b, u32 a) {
     u8* c = p + 20;
     p[20] = r;
     c[1] = g;
     c[2] = b;
     c[3] = a;
-    func_001b1be0(p);
+    YS__LIGHT__fadein(p);
 }
 
 // 0x1b1be0: fades the effect in over x.
 void YS__FADE__start(u8*, f32, f32, f32);
-void func_001b1be0_f(u8* p, f32 x) asm("func_001b1be0");
+void func_001b1be0_f(u8* p, f32 x) asm("YS__LIGHT__fadein");
 void func_001b1be0_f(u8* p, f32 x) {
     YS__FADE__start(p + 8, 0.0f, 1.0f, x);
 }

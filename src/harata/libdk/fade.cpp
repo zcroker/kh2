@@ -90,10 +90,10 @@ public:
 extern "C" void func_0014a9a0_f(Fade*, u32) asm("dk__Fade__fadeSetup");
 
 // 0x14aa58: dk::Fade::fadeOut
-void Fade::fadeOut(u32 a0, bool a1) {
-    f_f4 = a1;
+void Fade::fadeOut(u32 frames, bool white) {
+    f_f4 = white;
     f_fc = 3;
-    func_0014a9a0_f(this, a0);
+    func_0014a9a0_f(this, frames);
 }
 }  // namespace n0014aa58
 

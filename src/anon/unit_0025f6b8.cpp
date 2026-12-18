@@ -777,7 +777,7 @@ void func_0028af18(void*, s32) asm("func_0028af18");
 extern void* camp_menu_list_sel asm("camp_menu_list_sel");
 extern void* D_0035f018 asm("D_0035f018");
 s32 func_00287c10() asm("func_00287c10");
-s32 func_002631d8() asm("func_002631d8");
+s32 cmitem_any_list_obj_exists() asm("cmitem_any_list_obj_exists");
 s32 cmitem_is_any_part_exist() asm("cmitem_is_any_part_exist");
 s32 func_00281c30() asm("func_00281c30");
 s32 Tz__ItemStat__isExist(void*) asm("Tz__ItemStat__isExist");
@@ -832,7 +832,7 @@ void Tz__CmItem__CtrlItemUse(void) {
         func_00257718(1);
         return;
     L1:
-        f = func_002631d8();
+        f = cmitem_any_list_obj_exists();
         goto L2;
     }
     if ((sel != -1 || func_00289310(camp_menu_list_sel)) && !is_state_0x129_or_0x132()) {
@@ -2175,10 +2175,10 @@ u32 cmtop_any_list_obj_exists(u32, u32, u32, u32) asm("_Z25cmtop_any_list_obj_ex
 /*TARGET 002631d8*/
 // 0x002595b8: definition moved into src/anon/unit_002588e8.cpp
 
-u32 func_002631d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002631d8jjjj");
+u32 cmitem_any_list_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26cmitem_any_list_obj_existsjjjj");
 // 0x002595b8: definition moved into src/anon/unit_002588e8.cpp
 
-u32 func_002631d8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 cmitem_any_list_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_00257910)(u32, u32, u32, u32) = cmtop_any_list_obj_exists;
     r2 = fp_call4_00257910(r4, r5, r6, r7);

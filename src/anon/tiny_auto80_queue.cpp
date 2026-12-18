@@ -513,7 +513,7 @@ extern "C" void cmstat_leave_list_all(...);
 extern "C" void Tz__Selector__Init(...);
 extern "C" void cmcustom_fade_out_top_list(...);
 extern "C" void cmcustom_leave_top_list(...);
-extern "C" u32 func_00271ec8(...);
+extern "C" u32 cmcustom_any_obj_exists(...);
 extern "C" void Tz__CmCustom__FadeOutAll(...);
 extern "C" void cmcustom_leave_list_all(...);
 extern "C" void Tz__Jiminy__SetParentSeqNum(...);
@@ -9601,7 +9601,7 @@ void YS__EVENT__set_phase(u32 a0, u32 a1, u32 a2, f32 a3);  // 0x00196e88: defin
 extern "C" u32 YS__EVENT__set_phase(...);
 extern "C" u32 func_002bc788(...) asm("_ZN5SOUND11SE3DDisableEv");
 
-void func_00197568(u32 a0);  // 0x00197568: definition moved into src/anon/unit_00195d00.cpp
+void YS__EVENT__phase_after_fadein(u32 a0);  // 0x00197568: definition moved into src/anon/unit_00195d00.cpp
 
 extern "C" u32 YS__EVENT__set_phase(...);
 extern "C" u32 YS__SELECTOR__SetPauseMode(...);  // copy_record_block_to_table
@@ -9702,7 +9702,7 @@ void YS__LOCKON__Cure(u32 a0, u32 a1, u32 a2);  // 0x0019d3f8: definition moved 
 
 extern "C" u32 dk__TargetCamera__destroy(...);
 extern "C" u32 func_0019d4a8(...);
-extern "C" u32 func_002c0700(...);
+extern "C" u32 worldmap__LockOnCamera__end(...);
 
 void func_0019d480(void);  // 0x0019d480: definition moved into src/anon/unit_0019ba60.cpp
 
@@ -10761,7 +10761,7 @@ void cmcustom_fade_out_windows();  // 0x0026ede0: definition moved into src/anon
 
 extern "C" void func_0026ee30() asm("_ZN2Tz8CmCustom8LeaveAllEv");
 
-u32 func_00272428();  // 0x00272428: definition moved into src/anon/unit_00271e08.cpp
+u32 cmcustom_any_obj_or_scroll_busy();  // 0x00272428: definition moved into src/anon/unit_00271e08.cpp
 
 void func_00274db8();  // 0x00274db8: definition moved into src/anon/unit_002748a0.cpp
 

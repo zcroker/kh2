@@ -71,7 +71,7 @@ u32 YS__MOTIONSET__is_raw(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0017ebe8 (src/anon/misc_1.cpp)
 namespace g4 {
 
-void func_0017ebe8(void* self, s32 v) { *(s32*)self = v; }
+void YS__MOTION__set_mset(void* self, s32 v) { *(s32*)self = v; }
 }  // namespace g4
 
 // 0017ebf0 (src/anon/tiny_auto80_queue.cpp)

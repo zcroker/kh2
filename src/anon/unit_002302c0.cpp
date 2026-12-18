@@ -371,7 +371,7 @@ W2024c_P3* W2024c_tz_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
 s32 sa__EVENT__checkStart(u16) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__isJumpMode(u16) asm("sa__EVENT__isJumpMode");
 void YS__OBJ__is_valid(s32) asm("YS__OBJ__is_valid");
-void func_0016adc8(s32, W2024c_V4) asm("func_0016adc8");
+void YS__OBJ__reset_pos(s32, W2024c_V4) asm("YS__OBJ__reset_pos");
 void sa__EVENT__set_rot(s32, W2024c_V4*) asm("sa__EVENT__set_rot");
 s32 sa__EVENT__getEventPriority(void) asm("sa__EVENT__getEventPriority");
 void sa__EVENT__objMoveTask(void*) asm("sa__EVENT__objMoveTask");
@@ -397,7 +397,7 @@ void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e) {
     a.y = W2024c_ev_get_float(e->v0 + 4);
     a.z = W2024c_ev_get_float(e->v0 + 8);
     a.w = one;
-    func_0016adc8(en->h, a);
+    YS__OBJ__reset_pos(en->h, a);
     b.x = W2024c_ev_get_float(e->v0 + 0x18);
     b.y = W2024c_ev_get_float(e->v0 + 0x1c);
     b.z = W2024c_ev_get_float(e->v0 + 0x20);

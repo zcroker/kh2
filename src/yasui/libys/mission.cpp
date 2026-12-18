@@ -214,48 +214,48 @@ void YS__MISSION__complete(YsMission* o, u32 id, u32 arg) {
     }
 }
 
-void func_001bb630(u32 a0, u32 a1) {
-    u32 s0 = a0;
-    u32 s1 = a1;
+void func_001bb630(u32 signalArg, u32 paramArg) {
+    u32 signal = signalArg;
+    u32 param = paramArg;
     if (type_is_2_or_25() == 0) {  // type_is_2_or_25
-        if (s0 != 156) {
+        if (signal != 156) {
             goto L001bb684;
         }
     }
 L001bb660:
     {
-        u32 v0 = request_pool_block64(26);  // request_pool_block64
-        return Tz__CampMenu__StartSelector(v0, 0);
+        u32 block = request_pool_block64(26);  // request_pool_block64
+        return Tz__CampMenu__StartSelector(block, 0);
     }
 
 L001bb684:
-    if (YS__SIGNAL__Call(s0, s1) != 0) {
+    if (YS__SIGNAL__Call(signal, param) != 0) {
         return func_001bb468();
     }
-    if (s0 == 8) {
+    if (signal == 8) {
         return mission_end_gameover();
     }
-    (void)s1;
+    (void)param;
 }
 
 struct MissionSignalHook { u8 pad_0x0[8]; u32 f_8; };  // record returned by YS__SIGNAL_HOOK__Search
-void func_001bb6d0(u32 a0) {
-    u32 s0 = a0;
-    u32 a1_live = s0;
-    u32 v0 = func_001bc090(a0);
-    if (v0 != 0) {
-        v0 = YS__SIGNAL_HOOK__Search(7, a1_live);
-        if (v0 != 0) {
-            u32 t6 = ((MissionSignalHook*)v0)->f_8;
-            if (t6 != 0xffff) {
-                if (func_00181500(t6) != 0) {
-                    return YS__MISSION__complete(ys_mission_current, 156, s0);
+void func_001bb6d0(u32 signalArg) {
+    u32 signal = signalArg;
+    u32 hookKey = signal;
+    u32 hook = func_001bc090(signalArg);
+    if (hook != 0) {
+        hook = YS__SIGNAL_HOOK__Search(7, hookKey);
+        if (hook != 0) {
+            u32 flagId = ((MissionSignalHook*)hook)->f_8;
+            if (flagId != 0xffff) {
+                if (func_00181500(flagId) != 0) {
+                    return YS__MISSION__complete(ys_mission_current, 156, signal);
                 }
             }
         }
     }
 
-    return YS__MISSION__complete(ys_mission_current, 7, s0);
+    return YS__MISSION__complete(ys_mission_current, 7, signal);
 }
 
 void func_001bb740(s32 a) {
@@ -425,70 +425,70 @@ s32 mission_get_info_field_e(void) {
     return 1;
 }
 
-void YS__MISSION__score_on_exec(u32 a0) {
-    u32 s0 = a0;
+void YS__MISSION__score_on_exec(u32 execArg) {
+    u32 execId = execArg;
     if (func_001bb4a0() == 0) {
         return;
     }
 
-    YsMission* v0 = func_001bbcb0();
-    if ((v0->score_flags & 4) == 0) {
+    YsMission* mission = func_001bbcb0();
+    if ((mission->score_flags & 4) == 0) {
         return;
     }
 
-    v0 = func_001bbcb0();
-    return YS__MISSION_SCORE__on_exec((u8*)&v0->score, s0);
+    mission = func_001bbcb0();
+    return YS__MISSION_SCORE__on_exec((u8*)&mission->score, execId);
 }
 
-void YS__MISSION__score_on_attack(u32 a0) {
-    u32 s0 = a0;
+void YS__MISSION__score_on_attack(u32 attackArg) {
+    u32 attackId = attackArg;
     if (func_001bb4a0() == 0) {
         return;
     }
 
-    YsMission* v0 = func_001bbcb0();
-    if ((v0->score_flags & 4) == 0) {
+    YsMission* mission = func_001bbcb0();
+    if ((mission->score_flags & 4) == 0) {
         return;
     }
 
-    v0 = func_001bbcb0();
-    return YS__MISSION_SCORE__on_attack((u8*)&v0->score, s0);
+    mission = func_001bbcb0();
+    return YS__MISSION_SCORE__on_attack((u8*)&mission->score, attackId);
 }
 
-s32 YS__MISSION__score_add_steps(u32 a0) {
+s32 YS__MISSION__score_add_steps(u32 steps) {
     if (func_001bb4a0()) {
         if (func_001bbcb0()->score_flags & 4) {
-            YS__MISSION_COUNT__set_steps((u8*)&func_001bbcb0()->score, a0);
+            YS__MISSION_COUNT__set_steps((u8*)&func_001bbcb0()->score, steps);
             return 1;
         }
     }
     return 0;
 }
 
-void YS__MISSION__play_se_if(void* a0) {
-    if (a0 != 0) {
+void YS__MISSION__play_se_if(void* se) {
+    if (se != 0) {
         SOUND__createSe();
     }
 }
 
-void YS__MISSION__set_flags528(u32 a0) {
-    u32 s0 = a0;
+void YS__MISSION__set_flags528(u32 mask) {
+    u32 bits = mask;
     if (func_001bb4a0() != 0) {
-        YsMission* v0 = func_001bbcb0();
-        u32 t7 = v0->mission_flags;
-        t7 |= s0;
-        v0->mission_flags = t7;
+        YsMission* mission = func_001bbcb0();
+        u32 flags = mission->mission_flags;
+        flags |= bits;
+        mission->mission_flags = flags;
     }
 }
 
-void YS__MISSION__clear_flags528(u32 a0) {
-    u32 s0 = a0;
+void YS__MISSION__clear_flags528(u32 mask) {
+    u32 bits = mask;
     if (func_001bb4a0() != 0) {
-        YsMission* v0 = func_001bbcb0();
-        u32 t7 = v0->mission_flags;
-        u32 t6 = ~s0;
-        t7 &= t6;
-        v0->mission_flags = t7;
+        YsMission* mission = func_001bbcb0();
+        u32 flags = mission->mission_flags;
+        u32 keep = ~bits;
+        flags &= keep;
+        mission->mission_flags = flags;
     }
 }
 
@@ -517,15 +517,15 @@ u32 YS__MISSION__info_flag_bit1(void) {
     return r;
 }
 
-u32 YS__MISSION__get_count_warning_se(u32 a0) {
-    u32 s0 = a0;
+u32 YS__MISSION__get_count_warning_se(u32 defaultSe) {
+    u32 se = defaultSe;
     if (func_001bb4a0() != 0) {
         YsMission* p = func_001bbcb0();
         if (p->count_warning_se != 0) {
             return func_001bbcb0()->count_warning_se;
         }
     }
-    return s0;
+    return se;
 }
 
 f32 mission_get_field_530(void) {
