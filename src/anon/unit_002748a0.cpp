@@ -1214,17 +1214,16 @@ void Tz__Jiminy__SetMainFrameLRMess(s32 a, s32 b) {
 }
 }  // namespace n00275f68
 
-// 00276088 (was src/anon/batch_w3827_nosched.c)
+// 00276088 (was src/anon/batch_w3827_nosched.c; plain C since 2026-12-18)
 namespace n00276088 {
-extern u16 D_00373d70[3] asm("D_00373d70");
+extern const u16 D_00373d70[3] asm("D_00373d70");
 extern u8* jiminy_menu_info asm("jiminy_menu_info");
 /*TARGET 00276088*/
-/* Picks the previous/next entries of a 3-slot ring (index from mode a) out of the u16 table D_00373d70. */
+/* Picks the previous/next entries of a 3-slot ring (index from mode a) out of the const u16 table D_00373d70.
+   The table is const (.rodata), so its loads do not depend on the *l store; that sets the retail schedule. */
 void Tz__Jiminy__GetMainFrameLRMess(s32 a, s32* l, s32* r) asm("Tz__Jiminy__GetMainFrameLRMess");
-/* Picks the previous/next entries of a 3-slot ring (index from mode a) out of the u16 table D_00373d70. */
 void Tz__Jiminy__GetMainFrameLRMess(s32 a, s32* l, s32* r) {
-    s32 next, prev, c;
-    u16* T;
+    s32 next, prev;
     s32 i = 0;
     if (a < 3) {
         if (a > 0) goto one;
@@ -1237,26 +1236,17 @@ two_:
     i = 2;
 done:;
     if (i == 0) prev = 2; else prev = i - 1;
-    T = D_00373d70;
-    c = i < 2;
     {
-        s32 t = i + 1;
-        s32 po = prev * 2;
-        /* no code: keeps t and c live at the shift so prev*2 gets t6 (local-alloc order) */
-        asm("" : "+r"(po) : "r"(t), "r"(c));
-        next = c ? t : 0;
-        {
-            u16* A = (u16*)((u8*)T + po);
-            u16* C = &T[next];
-            *l = *A;
-            *r = *C;
-        }
+        const u16* A = &D_00373d70[prev];
+        next = i < 2 ? i + 1 : 0;
+        *l = *A;
     }
+    *r = D_00373d70[next];
     if (*jiminy_menu_info >= 15) {
         s32 k;
         if (i != 2) k = 2; else k = 0;
-        if (prev == 1) *l = T[k];
-        if (next == 1) *r = T[k];
+        if (prev == 1) *l = D_00373d70[k];
+        if (next == 1) *r = D_00373d70[k];
     }
 }
 }  // namespace n00276088
