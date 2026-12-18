@@ -302,9 +302,9 @@ static inline void cmd_set(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = 
 static inline void cmd_def(Cmd* o, void** vt, u32 id) { o->id = (CmdId)id; o->f.v = 0x100; *(u32*)&o->vt = (u32)vt; }
 static inline void cmd_base(Cmd* o, u32 id) { o->vt = D_0034eb00; o->id = (CmdId)id; store_zero_u32(&o->f); }
 
-// Sets up the command table for an object at the given priority: registers its
-// commands and their default actions (jump, ball blow and similar). `init`
-// picks whether the table is first built.
+// Static constructor for the shared action objects: when called for init (priority 0xffff),
+// constructs the global action table entries one by one (ids 0 and up, each with its vtable and
+// flags), plus the Pooh jump player, two float-initialised objects and the TT ball blow action.
 void wt17aad0(u32 init, u32 prio, u32, u32) asm("_Z32YS__ACTION__static_init_destructjjjj");
 void wt17aad0(u32 init, u32 prio, u32, u32)
 {

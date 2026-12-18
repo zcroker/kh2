@@ -747,8 +747,8 @@ u32 cd_get_last_error(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001ae9a0 {
 void YS__ENEMY__ENEMY_base(void*) asm("YS__ENEMY__ENEMY_base");
 extern u8 D_00350ce0[] asm("D_00350ce0");
-// Enemy constructor for a game over related object: sets the enemy base, vtable and
-// flags and a range of 2000.
+// Enemy-derived object constructor: builds the enemy base, sets its vtable, flag 0x400, a range of
+// 2000 (field 0x104 of the attach block) and flags 0x8404.
 void ctarget_001ae9a0(U1ada38Obj* p) asm("_Z16ctarget_001ae9a0jjjj");
 void ctarget_001ae9a0(U1ada38Obj* p) {
     YS__ENEMY__ENEMY_base(p);
@@ -785,8 +785,8 @@ extern u32 D_00350cc8 asm("D_00350cc8");
 extern u32 D_00350ccc asm("D_00350ccc");
 extern u32 D_00350cd0 asm("D_00350cd0");
 struct Pax { u32 field_0; u32 field_4; };
-// Enemy death that triggers game over: runs the enemy death handler, remembers the
-// object and its id, starts its pax effect (type 3) and calls signal 4.
+// Enemy death handler that probably leads to the game over: runs the normal enemy death, stores
+// the object and its id, starts its pax effect (field 4 set to 3) and calls signal 4 with the id.
 u32 func_001aea60(u32 objArg) asm("_Z13func_001aea60j");
 u32 func_001aea60(u32 objArg) {
     u32 obj = objArg;

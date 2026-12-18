@@ -712,9 +712,8 @@ u32 func_00287bc0(void) asm("func_00287bc0");
 extern u32 jiminy_layout asm("jiminy_layout");
 extern u32 D_0035f140 asm("D_0035f140");
 extern u8 D_0035f222 asm("D_0035f222");
-// Per-frame control of Jiminy's Journal: runs the open page, handles leaving
-// and closing back to the pause menu. Returns a status (probably non-zero
-// while open).
+// Per-frame control of Jiminy's Journal: when closing, waits for its parts to go, leaves all pages
+// and exits the pause menu, returning 1 once done; otherwise runs the open page and returns 0.
 /*TARGET 00275180*/
 s32 Tz__Jiminy__Control(void) asm("Tz__Jiminy__Control");
 s32 Tz__Jiminy__Control(void) {

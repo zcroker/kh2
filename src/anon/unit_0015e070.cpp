@@ -225,9 +225,8 @@ void func_0014b220(u32, u32, u32, u32, u32) asm("func_0014b220");
 extern u8 dk_spot_blend_vtable[] asm("dk_spot_blend_vtable");
 extern u8 dk_model_sprite_vtable[] asm("dk_model_sprite_vtable");
 extern u8 D_004f3820[] asm("D_004f3820");
-// Constructor-like setup of the spot blend overlay: sets the vtable and builds its two
-// rect sprites (registers, blend modes, 512x416 screen texture) used to draw a 3D model
-// as a sprite.
+// Sets up a spot blend overlay object (works like a constructor despite the name): sets its vtable
+// and builds its two rect sprites with GS registers, blend settings and a 512x416 screen texture.
 void gm__SPRITEFROM3D__draw_common(u32 p) asm("gm__SPRITEFROM3D__draw_common");
 void gm__SPRITEFROM3D__draw_common(u32 p) {
     u32 s1, s2;
