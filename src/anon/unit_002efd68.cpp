@@ -106,12 +106,12 @@ static inline void W1634Cross(W1634Vec* r, const W1634Vec* a, const W1634Vec* b)
                  : : "r"(r), "r"(a), "r"(b) : "memory");
 }
 
-// t[2] is pinned to t6: the original keeps the stop-motion entry in t6 at every compare
-// (register pin, no code; the closest plain C put it in t7 and changed the delay-slot fills).
-static inline bool W1634InTable(s32 id, const s32* t) {
-    register s32 stop asm("$14");
-    if (id == t[0] || id == t[1] || id == (stop = t[2]) || id == t[3] || id == t[4]) return true;
-    return false;
+// One s32 local holds both the stop entry t[2] (while it is compared) and the 0/1 result, returned
+// as u8: that shares one register (t6) for both, as in the original; bool or separate locals give t7.
+static inline u8 W1634InTable(s32 id, const s32* t) {
+    s32 r;
+    if (id == t[0] || id == t[1] || id == (r = t[2]) || id == t[3] || id == t[4]) r = 1; else r = 0;
+    return r;
 }
 
 // True unless the change is idle -> stop or stop -> none (those cut without blending when flag 2 is set).
