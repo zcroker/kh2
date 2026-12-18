@@ -23,8 +23,8 @@ typedef struct Ent233e70 { s32 a; s32 b; u8 pad[24]; } Ent233e70;
 extern Ent233e70 yi_mcard_queue[64];
 extern s32 yi_mcard_queue_head;
 extern s32 yi_mcard_queue_tail;
-extern s32 D_0035e36c;
-extern s32 D_0035e370;
+extern s32 yi_mcard_cmd_id;
+extern s32 yi_mcard_cmd_type;
 
 s32 YI__MCARD__Sync(s32 id);  // 0x00233e70: definition moved into src/anon/unit_002335e8.cpp
 

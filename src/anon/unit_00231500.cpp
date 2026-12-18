@@ -65,7 +65,7 @@ void dk__EventCamera__lookAt(W1695Vec eye, W1695Vec target, f32 roll, f32 fov, s
 void* W1695_GetPlayer(void) asm("_ZN2YS3OBJ9GetPlayerEv");
 void W1695_setCameraNumber(s32) asm("_ZN2kn15setCameraNumberEi");
 extern void** D_0035dce0 asm("D_0035dce0");
-extern W1695Track* D_0035dce4 asm("D_0035dce4");
+extern W1695Track* sa_event_camera_wk asm("sa_event_camera_wk");
 extern s32 sa_event_frame asm("sa_event_frame");
 extern f32 D_0035de1c asm("D_0035de1c");
 extern u8 D_0035de0a asm("D_0035de0a");
@@ -93,7 +93,7 @@ void sa__EVENT__camera_ctrl(void) {
     if (dk__Camera__isMultiCrossFade() == 1) {
         s32 j;
         for (j = 0; j < 128; j++) {
-            W1695Track* tr = &D_0035dce4[j];
+            W1695Track* tr = &sa_event_camera_wk[j];
             if (tr->id != -1) {
                 start = tr->start;
                 end = tr->end;
@@ -103,10 +103,10 @@ void sa__EVENT__camera_ctrl(void) {
     }
     for (i = 0; i < 128; i++) {
         W1695Camera* cam = &D_0035db20;
-        s32 id = D_0035dce4[i].id;
+        s32 id = sa_event_camera_wk[i].id;
         if (id == -1) continue;
-        start = D_0035dce4[i].start;
-        end = D_0035dce4[i].end;
+        start = sa_event_camera_wk[i].start;
+        end = sa_event_camera_wk[i].end;
         if (sa__EVENT__isSceneEventExec_thunk()) end--;
         if (sa_event_frame < start || end < sa_event_frame) continue;
         f32 t = 0.0f;

@@ -1,3 +1,14 @@
+/*
+ * System overview: linkonce (inline and template) copies of HUD code that the linker placed after
+ * the toolchain libraries, one namespace per old matched source.
+ * What it holds: constructors, destructors and small virtual methods of the dk HUD classes:
+ * Obj2D, Sprite, SpriteImage, SpriteMessage and ScisSpriteMessage (with its draw), the party,
+ * player, friend and enemy gauges, NEXT_EXP, GET_MUNNY, COUNTER, TIMER, MISSION_GAUGE,
+ * INFORMATION_WINDOW, LEVELUP_INFO, EXP, FACE, RADAR, SKY, FT4 and the billboard place object.
+ * Globals: the dk vtables it fills in, dk_obj2d_heap and dk_bgobj_allocator.
+ * Connections: the main code of these classes is in harata/libdk; field layouts in
+ * harata/libdk/sprite_obj.h and info_obj.h.
+ */
 // Linked unit 0x0031b9e0: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"

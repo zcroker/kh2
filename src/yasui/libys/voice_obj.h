@@ -1,3 +1,9 @@
+/*
+ * System overview: the voice player (YS::VOICE, 0x20 bytes), field layout only.
+ * What it models: a character voice channel: vtable (EE or IOP version), active state, request id
+ * and priority. Embedded in YS::STDOBJ (0x9bc), YS::LIMIT and the party object.
+ * Main struct: YsVoice.
+ */
 #pragma once
 // YS::VOICE field layout (0x20 bytes): the one shared definition of the voice object.
 // Replaces the views StdObjVoice (unit_00197fe0_obj.h), U1ada38Voice (unit_001ada38_structs.hpp),

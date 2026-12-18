@@ -112,8 +112,8 @@ extern Work65b* ppp_cur_pobj;
 extern Bank65b* ppp_data_header;
 extern State65b* ppp_part_mng;
 extern s32 ppp_stop;
-extern u8* D_01d9eaa4;
-extern FMTX65b D_01d9e730;
+extern u8* ppp_model_packet_last;
+extern FMTX65b ppp_camera_matrix;
 extern FMTX65b ppp_proj_matrix;
 void sceVu0ApplyMatrix(f32* out, f32 (*m)[4], f32* in);
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]);
@@ -154,7 +154,7 @@ void draw_shape(List65b* list) {
         ppp_cur_pobj->view[2][2] = e->scale[2];
         sceVu0CopyMatrix(ppp_cur_pobj->world, ppp_cur_pobj->view);
         sceVu0CopyVector(ppp_cur_pobj->world[3], s->pos);
-        { f32 (*m)[4] = D_01d9e730; sceVu0ApplyMatrix(ppp_cur_pobj->view[3], m, s->pos); }
+        { f32 (*m)[4] = ppp_camera_matrix; sceVu0ApplyMatrix(ppp_cur_pobj->view[3], m, s->pos); }
         if (e->hasOffset) {
             sceVu0CopyMatrix(local, ppp_cur_pobj->view);
             local[3][0] += e->offset[0];
@@ -164,8 +164,8 @@ void draw_shape(List65b* list) {
             p.localMtx = local;
         }
         sceVu0MulMatrix(ppp_cur_pobj->view, ppp_proj_matrix, ppp_cur_pobj->view);
-        p.packet = D_01d9eaa4;
-        D_01d9eaa4 = func_0021d048(data, &p, ref->x4);
+        p.packet = ppp_model_packet_last;
+        ppp_model_packet_last = func_0021d048(data, &p, ref->x4);
         if (ppp_stop != 0) continue;
         if (ppp_part_mng->flags & 0xff0000ff00ULL) continue;
         s->time += e->speed;
@@ -242,11 +242,11 @@ static inline void scaleRow206(f32* row, f32 s) {
 }
 extern Work206* D_e6e8_206 asm("ppp_cur_pobj");
 extern ModelTab206* D_e6e4_206 asm("ppp_data_header");
-extern u8* D_01d9eaa4;
+extern u8* ppp_model_packet_last;
 extern u8 D_01d9eac0[];
-extern FMTX206 D_01d9e730;
+extern FMTX206 ppp_camera_matrix;
 extern FMTX206 ppp_proj_matrix;
-extern FMTX206 D_01d9ea00;
+extern FMTX206 ppp_proj_camera_matrix;
 void pppGetRotMatrixXYZ(f32 (*m)[4], f32* rot);
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]); // sceVu0MulMatrix
 void sceVu0CopyVector(f32* out, f32* in);                  // sceVu0CopyVector
@@ -279,7 +279,7 @@ void draw_model(List206* list) {
         scaleRow206(D_e6e8_206->world[2], e->scale[2]);
         sceVu0CopyVector(D_e6e8_206->world[3], slot->pos);
         if (e->hasOffset) {
-            sceVu0MulMatrix(local, D_01d9e730, D_e6e8_206->world);
+            sceVu0MulMatrix(local, ppp_camera_matrix, D_e6e8_206->world);
             m8 = ppp_proj_matrix;
             local[3][0] += e->offset[0];
             local[3][1] += e->offset[1];
@@ -289,7 +289,7 @@ void draw_model(List206* list) {
         } else {
             p.localMtx = 0;
         }
-        sceVu0MulMatrix(D_e6e8_206->view, D_01d9ea00, D_e6e8_206->world);
+        sceVu0MulMatrix(D_e6e8_206->view, ppp_proj_camera_matrix, D_e6e8_206->world);
         ModelEnt206* me = &D_e6e4_206->ents[e->model];
         Model206* mdl = me->model;
         p.flags = 0;
@@ -310,7 +310,7 @@ void draw_model(List206* list) {
         p.rgba[3] = e->rgba[3];
         p.x4c = e->x10;
         p.x4d = e->x48;
-        p.packet = D_01d9eaa4;
-        D_01d9eaa4 = ppp_model_make_packet(mdl, &p, me->x20);
+        p.packet = ppp_model_packet_last;
+        ppp_model_packet_last = ppp_model_make_packet(mdl, &p, me->x20);
     }
 }

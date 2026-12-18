@@ -1475,7 +1475,7 @@ u32 YS__MISSION_GAUGE__is_open(void* a0);
 
 typedef void (*FnA0)(u32);
 
-extern u32 D_01d48cb0;
+extern u32 ys_limit_instance;
 
 u32 func_0017df70(u32 a0);
 
@@ -3619,7 +3619,7 @@ extern s16 D_0035f2a2;
 
 extern s16 D_0035f280;
 
-extern u32 D_0035f290;
+extern u32 item_pic_draw_sprite;
 
 extern s16 D_0035f2aa;
 
@@ -3950,7 +3950,7 @@ u32 field56;
 
 };
 
-extern u32 D_0035f480;
+extern u32 sel_hist_entries;
 
 u32 record884_type_index(u32);
 

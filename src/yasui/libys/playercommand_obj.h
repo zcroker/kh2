@@ -1,3 +1,11 @@
+/*
+ * System overview: the command menu object (YS::PLAYER_COMMAND / YS::FIELD_COMMAND), layout only.
+ * What it models: the battle command menu that the player points at from +0xb44: its menus
+ * (YsCmdMenu: up to 8 command slots and a cursor), the pad state (YsCmdPad button bits), command
+ * overrides (YsCmdOverride) and the world map slots (WmCmdSlot).
+ * Main struct: YsPlayerCommand. Connections: slots hold COMMAND_ELEM ids (commandelem_obj.h); drawn
+ * by dk::COMMAND_DRAW (harata/libdk/command_draw_obj.h).
+ */
 #pragma once
 
 #include "../../common/types.h"

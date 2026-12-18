@@ -31,8 +31,8 @@ extern TexMgr* ppp_data_header;
 extern u128 D_01da8be0;
 extern Mq ppp_view_matrix;
 extern Mq ppp_proj_matrix;
-extern s32 D_00359780;
-extern u8* D_00359788[];
+extern s32 ppp_work_stack_depth;
+extern u8* ppp_work_stack[];
 float sqrtf(float);
 void func_002f3d08(Mq*, Mq*, Mq*);
 void func_002f3cd8(Vq*, Mq*, Vq*);
@@ -192,10 +192,10 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
     }
     { TexEnt* te = &ppp_data_header->ents[s->tex]; h = te->hdr; }
     ts = (TexSub*)((u8*)h + h->sub);
-    slot = D_00359780;
-    pk = (Pkt*)D_00359788[slot++];
-    D_00359780 = slot;
-    D_00359788[slot] = (u8*)pk + 0x800;
+    slot = ppp_work_stack_depth;
+    pk = (Pkt*)ppp_work_stack[slot++];
+    ppp_work_stack_depth = slot;
+    ppp_work_stack[slot] = (u8*)pk + 0x800;
     w = pk->data;
     up = ((u32)pk & 0x0fffffff) | 0x80000000;
     tg = pk->tag;
@@ -243,5 +243,5 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
     func_003058a0(0);
     sceDmaSend(sceDmaGetChan(2), up);
     func_002f25a0(0, 0);
-    D_00359780--;
+    ppp_work_stack_depth--;
 }

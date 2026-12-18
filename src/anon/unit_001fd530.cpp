@@ -42,7 +42,7 @@ extern M1fd368 ppp_view_matrix asm("ppp_view_matrix");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 ppp_model_make_packet(Mdl1fd368*, Req1fd368*, s32) asm("ppp_model_make_packet");
 void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c) asm("pppDrawMdlTs2Draw");
 void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
@@ -88,10 +88,10 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
     r.p36 = D_01d9e9c0;
     r.p40 = D_01d9e980;
     r.p44 = &g->m16;
-    r.p52 = D_01d9eaa4;
+    r.p52 = ppp_model_packet_last;
     r.b76 = 0;
     r.b77 = e->b33;
-    D_01d9eaa4 = ppp_model_make_packet(m, &r, ((PppSet8ac8*)set)->field_20);
+    ppp_model_packet_last = ppp_model_make_packet(m, &r, ((PppSet8ac8*)set)->field_20);
 }
 }  // namespace n001fd368
 
@@ -122,9 +122,9 @@ struct Mtx { f32 m[4][4]; } __attribute__((aligned(16)));
 
 namespace n001fd530 {
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
-extern f32 D_00354be0[] asm("D_00354be0");
-extern u8 D_01d9e6f0[] asm("D_01d9e6f0");
-extern u8 D_01d9e730[] asm("D_01d9e730");
+extern f32 ppp_part_scale[] asm("ppp_part_scale");
+extern u8 ppp_part_matrix[] asm("ppp_part_matrix");
+extern u8 ppp_camera_matrix[] asm("ppp_camera_matrix");
 extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 D_01d9e880[] asm("D_01d9e880");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
@@ -154,11 +154,11 @@ void func_001fd530(u8* o, In* in, u8* t)
         m.m[3][2] += in->z;
         break;
     case 2:
-        sceVu0MulMatrix(&m, D_01d9e6f0, &m);
-        m.m[3][0] += in->x * D_00354be0[0];
-        m.m[3][1] += in->y * D_00354be0[1];
-        m.m[3][2] += in->z * D_00354be0[2];
-        sceVu0MulMatrix(&m, D_01d9e730, &m);
+        sceVu0MulMatrix(&m, ppp_part_matrix, &m);
+        m.m[3][0] += in->x * ppp_part_scale[0];
+        m.m[3][1] += in->y * ppp_part_scale[1];
+        m.m[3][2] += in->z * ppp_part_scale[2];
+        sceVu0MulMatrix(&m, ppp_camera_matrix, &m);
         break;
     case 3:
         sceVu0MulMatrix(&m, D_01d9e880, &m);
@@ -175,9 +175,9 @@ void func_001fd530(u8* o, In* in, u8* t)
 namespace n001fd728 {
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
-extern f32 D_00354be0[] asm("D_00354be0");
-extern u8 D_01d9e6f0[] asm("D_01d9e6f0");
-extern u8 D_01d9e730[] asm("D_01d9e730");
+extern f32 ppp_part_scale[] asm("ppp_part_scale");
+extern u8 ppp_part_matrix[] asm("ppp_part_matrix");
+extern u8 ppp_camera_matrix[] asm("ppp_camera_matrix");
 extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
@@ -190,9 +190,9 @@ void func_001fd728(u8* o, In* in, u8* t)
     M m;
     V v;
     u8* p = ((PppPObj*)(o + ((PppCmd*)t)->offs[0]))->work;
-    sceVu0ScaleVector(m.m[0], ppp_cur_pobj + 16, D_00354be0[0]);
-    sceVu0ScaleVector(m.m[1], ppp_cur_pobj + 32, D_00354be0[1]);
-    sceVu0ScaleVector(m.m[2], ppp_cur_pobj + 48, D_00354be0[2]);
+    sceVu0ScaleVector(m.m[0], ppp_cur_pobj + 16, ppp_part_scale[0]);
+    sceVu0ScaleVector(m.m[1], ppp_cur_pobj + 32, ppp_part_scale[1]);
+    sceVu0ScaleVector(m.m[2], ppp_cur_pobj + 48, ppp_part_scale[2]);
     sceVu0CopyVector(&v, ppp_cur_pobj + 64);
     v.x *= in->sx;
     v.y *= in->sy;
@@ -211,11 +211,11 @@ void func_001fd728(u8* o, In* in, u8* t)
         m.m[3][2] += in->z;
         break;
     case 2:
-        sceVu0ApplyMatrix(m.m[3], D_01d9e6f0, &v);
-        m.m[3][0] += in->x * D_00354be0[0];
-        m.m[3][1] += in->y * D_00354be0[1];
-        m.m[3][2] += in->z * D_00354be0[2];
-        sceVu0ApplyMatrix(m.m[3], D_01d9e730, m.m[3]);
+        sceVu0ApplyMatrix(m.m[3], ppp_part_matrix, &v);
+        m.m[3][0] += in->x * ppp_part_scale[0];
+        m.m[3][1] += in->y * ppp_part_scale[1];
+        m.m[3][2] += in->z * ppp_part_scale[2];
+        sceVu0ApplyMatrix(m.m[3], ppp_camera_matrix, m.m[3]);
         break;
     }
     sceVu0MulMatrix(p, ppp_proj_matrix, &m);
@@ -227,7 +227,7 @@ namespace n001fd948 {
 struct Arg1 { s32 w0; s32 idx; u8 b8, b9, b10, b11, b12, b13, b14; };
 extern Sys* ppp_data_header asm("ppp_data_header");
 extern Sys2* ppp_cur_pobj asm("ppp_cur_pobj");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
@@ -273,10 +273,10 @@ void func_001fd948(u8* base, Arg1* a, Arg2* b) {
     prm.p36 = D_01d9e9c0;
     prm.p40 = D_01d9e980;
     prm.p44 = g->a16;
-    prm.w52 = D_01d9eaa4;
+    prm.w52 = ppp_model_packet_last;
     prm.b76 = a->b13;
     prm.b77 = a->b14;
-    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
+    ppp_model_packet_last = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001fd948
 
@@ -285,7 +285,7 @@ namespace n001fdb90 {
 struct Arg1 { s32 w0; s32 idx; u16 h8; u8 b10, b11, b12, b13, b14; };
 extern Sys* ppp_data_header asm("ppp_data_header");
 extern Sys2* ppp_cur_pobj asm("ppp_cur_pobj");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
@@ -332,8 +332,8 @@ void func_001fdb90(u8* base, Arg1* a, Arg2* b) {
     prm.p36 = D_01d9e9c0;
     prm.p40 = D_01d9e980;
     prm.p44 = g->a16;
-    prm.w52 = D_01d9eaa4;
-    D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
+    prm.w52 = ppp_model_packet_last;
+    ppp_model_packet_last = ppp_model_make_packet(h, &prm, s->w32);
 }
 }  // namespace n001fdb90
 
@@ -417,7 +417,7 @@ extern M1fded0 ppp_view_matrix asm("ppp_view_matrix");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 void sceVu0MulMatrix(M1fded0*, M1fded0*, M1fded0*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(Mdl1fded0*, Req1fded0*, s32) asm("ppp_model_make_packet");
 void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c) asm("pppDrawMdlTs3Draw");
@@ -473,9 +473,9 @@ void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
     r.p36 = D_01d9e9c0;
     r.p40 = D_01d9e980;
     r.p44 = &g->m16;
-    r.p52 = D_01d9eaa4;
+    r.p52 = ppp_model_packet_last;
     r.b76 = 0;
     r.b77 = e->b37;
-    D_01d9eaa4 = ppp_model_make_packet(m, &r, ((PppSet8ac8*)set)->field_20);
+    ppp_model_packet_last = ppp_model_make_packet(m, &r, ((PppSet8ac8*)set)->field_20);
 }
 }  // namespace n001fded0

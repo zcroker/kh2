@@ -26,9 +26,9 @@ typedef struct PCtx PCtx; struct PCtx { u8 pad0[12]; PC2* c; };
 typedef struct PD PD; struct PD { u8 pad0[20]; u8** tbl; };
 extern PD* ppp_data_header;
 extern u8* ppp_cur_pobj;
-extern u8 D_01d9e730[];
+extern u8 ppp_camera_matrix[];
 extern u8 ppp_proj_matrix[];
-extern u8 D_00354be0[];
+extern u8 ppp_part_scale[];
 extern char D_003704d0[], D_003704e8[];
 s32 megabirth_can_emit(PS*);
 s32* pppAlloc(PD*, u32);
@@ -85,10 +85,10 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
     r2 = ppp_spr_buffer_b();
     o = spr_alloc(480);
     o->cnt = s->n;
-    u4_f3f98(o->m80, D_01d9e730);
+    u4_f3f98(o->m80, ppp_camera_matrix);
     u4_f3f98(o->mc0, ppp_proj_matrix);
     u4_f3f98(o->m100, ppp_cur_pobj + 16);
-    sceVu0CopyVector(o->v1b0, D_00354be0);
+    sceVu0CopyVector(o->v1b0, ppp_part_scale);
     megabirth_mul_work_matrices(base, o, ent, s);
     te = &ppp_data_header->tbl[ent->id * 2];
     {

@@ -2,7 +2,7 @@
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Replace with C/C++ after 100%.
 #   func_0021d048: GS packet builder around six hand-written VU0 transform/clip loops (vclipw/cfc2
-#     flag tests, vdiv/vwaitq perspective, vftoi4 output), GIF tags built in place, D_00359780 ring.
+#     flag tests, vdiv/vwaitq perspective, vftoi4 output), GIF tags built in place, ppp_work_stack_depth ring.
 #     Closest C: ~/re/kh2/tmp.w3961/best_0021d048.c (= best/0021d048_nsa.c, 310 lines off by
 #     difflib under _nsa): gcse/PRE of hi(ppp_perf_counters) and the (flags&0x80) tests, GIF-tag scheduling,
 #     movz clamps, loop counter register.
@@ -40,8 +40,8 @@ func_0021d048:
 	lui	$4,%hi(D_00370b10)
 	jal	printf
 	addiu	$4,$4,%lo(D_00370b10)
-	lui	$15,%hi(D_01d9eaa4)
-	lw	$2,%lo(D_01d9eaa4)($15)
+	lui	$15,%hi(ppp_model_packet_last)
+	lw	$2,%lo(ppp_model_packet_last)($15)
 .L0021d0a8:
 	ld	$16,0($29)
 	ld	$17,8($29)
@@ -366,9 +366,9 @@ func_0021d048:
 	andi	$15,$11,0x80
 .L0021d574:
 	beqz	$15,.L0021d59c
-	lui	$15,%hi(D_01d9eaa4)
+	lui	$15,%hi(ppp_model_packet_last)
 	lui	$13,%hi(D_01d9eaa8)
-	lw	$14,%lo(D_01d9eaa4)($15)
+	lw	$14,%lo(ppp_model_packet_last)($15)
 	move	$2,$24
 	lw	$15,%lo(D_01d9eaa8)($13)
 	subu	$14,$24,$14
@@ -376,10 +376,10 @@ func_0021d048:
 	b	.L0021d0a8
 	sw	$15,%lo(D_01d9eaa8)($13)
 .L0021d59c:
-	lui	$14,%hi(D_00359780)
-	lw	$15,%lo(D_00359780)($14)
+	lui	$14,%hi(ppp_work_stack_depth)
+	lw	$15,%lo(ppp_work_stack_depth)($14)
 	addiu	$15,$15,-1
-	sw	$15,%lo(D_00359780)($14)
+	sw	$15,%lo(ppp_work_stack_depth)($14)
 	b	.L0021d0a8
 	lw	$2,20($16)
 .L0021d5b4:
@@ -1681,17 +1681,17 @@ func_0021d048:
 	b	.L0021d184
 	lui	$18,%hi(ppp_perf_counters)
 .L0021e948:
-	lui	$10,%hi(D_00359780)
-	lui	$13,%hi(D_00359788)
-	lw	$12,%lo(D_00359780)($10)
-	addiu	$13,$13,%lo(D_00359788)
+	lui	$10,%hi(ppp_work_stack_depth)
+	lui	$13,%hi(ppp_work_stack)
+	lw	$12,%lo(ppp_work_stack_depth)($10)
+	addiu	$13,$13,%lo(ppp_work_stack)
 	sll	$15,$12,0x2
 	addu	$15,$15,$13
 	addiu	$12,$12,1
 	lw	$11,0($15)
 	sll	$14,$12,0x2
 	addu	$14,$14,$13
-	sw	$12,%lo(D_00359780)($10)
+	sw	$12,%lo(ppp_work_stack_depth)($10)
 	addiu	$15,$11,8192
 	move	$24,$11
 	b	.L0021d150

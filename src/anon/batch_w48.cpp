@@ -43,7 +43,7 @@ void dk__Octree__buildOcclusionFrustum(void);  // 0x00144060: definition moved i
 s32 func_00150bc0(void*);
 s32 func_00150be0(void*);
 void func_00150b68(void*);
-extern void* D_0034a42c;
+extern void* dk_information_window;
 void dk__INFORMATION__closeInformationWindow(s32 id);  // 0x0014f5d0: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern u8* dk_bgobj_list;
@@ -123,7 +123,7 @@ u8* YS__FORM_LEVEL__find_entry(s32, s32);
 s32 YS__FORM_LEVEL__GetSummonExp(void);  // 0x001d5d20: definition moved into src/anon/unit_001d4f40.cpp
 
 extern u8 D_01d9e370[];
-extern u8 D_01d9e6f0[];
+extern u8 ppp_part_matrix[];
 void sceVu0ApplyMatrix(void*, void*, void*);
 u8* ppp_transform_box_corners(u8* o);  // 0x001e3468: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -148,7 +148,7 @@ extern U232 D_0035dcf8;
 /* release the slot owned by id */
 void sa__EVENT__clearMotionCtrlWk(s32 id);  // 0x00232db0: definition moved into src/anon/unit_00231500.cpp
 
-extern void* D_0035ee0c;
+extern void* ttmy_lay_msg;
 extern u32 D_003723a0[];
 void Tz__LayMsg__setMsg_2(void*, u32, s32);
 void ttmy_set_msg_by_index(s32 i);  // 0x0024eff8: definition moved into src/anon/unit_0024e7e8.cpp

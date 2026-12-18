@@ -222,9 +222,9 @@ func_001ffd70:
 	lbu	$15,83($17)
 	beqz	$15,.L00200530
 	lh	$30,6($23)
-	lui	$15,%hi(D_01d9e730)
+	lui	$15,%hi(ppp_camera_matrix)
 	lw	$13,288($29)
-	lq	$14,%lo(D_01d9e730)($15)
+	lq	$14,%lo(ppp_camera_matrix)($15)
 	sq	$14,0($13)
 	lui	$15,%hi(D_01d9e740)
 	lq	$14,%lo(D_01d9e740)($15)
@@ -239,9 +239,9 @@ func_001ffd70:
 .L002000d4:
 	lw	$13,288($29)
 	lui	$15,%hi(ppp_proj_matrix)
-	lui	$12,%hi(D_00354be0)
+	lui	$12,%hi(ppp_part_scale)
 	sq	$14,48($13)
-	addiu	$12,$12,%lo(D_00354be0)
+	addiu	$12,$12,%lo(ppp_part_scale)
 	lq	$14,%lo(ppp_proj_matrix)($15)
 	lw	$13,288($29)
 	lui	$15,%hi(D_01d9e8d0)
@@ -395,8 +395,8 @@ func_001ffd70:
 	vmadday.wxyz	ACC,$vf15,vf5y
 	vmaddaz.wxyz	ACC,$vf16,vf5z
 	vmaddw.wxyz	$vf5,$vf17,vf5w
-	lui	$15,%hi(D_01d9eaa4)
-	lw	$14,%lo(D_01d9eaa4)($15)
+	lui	$15,%hi(ppp_model_packet_last)
+	lw	$14,%lo(ppp_model_packet_last)($15)
 	sw	$14,260($29)
 	sqc2	$vf2,192($12)
 	sqc2	$vf3,208($12)
@@ -409,8 +409,8 @@ func_001ffd70:
 	addiu	$5,$29,240
 	jal	func_0021d048
 	lw	$6,4($13)
-	lui	$15,%hi(D_01d9eaa4)
-	sw	$2,%lo(D_01d9eaa4)($15)
+	lui	$15,%hi(ppp_model_packet_last)
+	sw	$2,%lo(ppp_model_packet_last)($15)
 	lw	$12,288($29)
 	lqc2	$vf10,0($12)
 	lqc2	$vf11,16($12)

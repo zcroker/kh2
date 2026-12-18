@@ -1852,14 +1852,14 @@ struct PoolI {
     ~PoolI() {}
 } __attribute__((aligned(16)));
 extern PoolA* D_0035dce0 asm("D_0035dce0");
-extern PoolB* D_0035dce4 asm("D_0035dce4");
+extern PoolB* sa_event_camera_wk asm("sa_event_camera_wk");
 extern PoolC* D_0035dce8 asm("D_0035dce8");
-extern PoolD* D_0035dcec asm("D_0035dcec");
+extern PoolD* sa_event_spline_wk asm("sa_event_spline_wk");
 extern u8 D_0035db00[] asm("D_0035db00");
 extern void* D_0035db14 asm("D_0035db14");
 extern s32 D_0035db18 asm("D_0035db18");
-extern PoolF* D_0035dcf0 asm("D_0035dcf0");
-extern PoolE* D_0035dcf4 asm("D_0035dcf4");
+extern PoolF* sa_event_read_wk asm("sa_event_read_wk");
+extern PoolE* sa_event_effect_wk asm("sa_event_effect_wk");
 extern PoolG* D_0035dcf8 asm("D_0035dcf8");
 extern PoolH* sa_event_entry_pool asm("sa_event_entry_pool");
 extern PoolI* D_0035dd00 asm("D_0035dd00");
@@ -1870,13 +1870,13 @@ void sa__EVENT__fixAlloc(void) asm("sa__EVENT__fixAlloc");
 void sa__EVENT__fixAlloc(void) {
     HeapE* heap = GetAllocatorE();
     if (!D_0035dce0) D_0035dce0 = new (heap) PoolA[128];
-    if (!D_0035dce4) D_0035dce4 = new (heap) PoolB[128];
+    if (!sa_event_camera_wk) sa_event_camera_wk = new (heap) PoolB[128];
     if (!D_0035dce8) D_0035dce8 = new (heap) PoolC[64];
-    if (!D_0035dcec) D_0035dcec = new (heap) PoolD[64];
+    if (!sa_event_spline_wk) sa_event_spline_wk = new (heap) PoolD[64];
     if (!D_0035db18) {
         D_0035db14 = 0;
-        D_0035dcf4 = 0;
-        D_0035dcf0 = 0;
+        sa_event_effect_wk = 0;
+        sa_event_read_wk = 0;
         D_0035dcf8 = 0;
         sa_event_entry_pool = 0;
         D_0035dd00 = 0;
@@ -1885,8 +1885,8 @@ void sa__EVENT__fixAlloc(void) {
     void* buf = YS__CACHE_BUFF__FixAlloc(D_0035db18);  // alloc_align128
     EvAllocInitE(D_0035db00, buf, D_0035db18);
     D_0035db14 = buf;
-    D_0035dcf4 = new PoolE[96];
-    D_0035dcf0 = new PoolF[128];
+    sa_event_effect_wk = new PoolE[96];
+    sa_event_read_wk = new PoolF[128];
     D_0035dcf8 = new PoolG[64];
     sa_event_entry_pool = new PoolH[96];
     D_0035dd00 = new (heap) PoolI[96];
@@ -1917,11 +1917,11 @@ struct E112 {
     static void operator delete[](void*) asm("func_00106450");
 } __attribute__((aligned(16)));
 extern void* D_0035dce0 asm("D_0035dce0");
-extern void* D_0035dce4 asm("D_0035dce4");
+extern void* sa_event_camera_wk asm("sa_event_camera_wk");
 extern void* D_0035dce8 asm("D_0035dce8");
-extern void* D_0035dcec asm("D_0035dcec");
-extern void* D_0035dcf0 asm("D_0035dcf0");
-extern E52* D_0035dcf4 asm("D_0035dcf4");
+extern void* sa_event_spline_wk asm("sa_event_spline_wk");
+extern void* sa_event_read_wk asm("sa_event_read_wk");
+extern E52* sa_event_effect_wk asm("sa_event_effect_wk");
 extern E64* D_0035dcf8 asm("D_0035dcf8");
 extern void* sa_event_entry_pool asm("sa_event_entry_pool");
 extern E112* D_0035dd00 asm("D_0035dd00");
@@ -1933,11 +1933,11 @@ void sa__EVENT__fixFree(void) asm("sa__EVENT__fixFree");
 void sa__EVENT__fixFree(void) {
     func_002255f0();
     if (D_0035dce0) { func_00106450(D_0035dce0); D_0035dce0 = 0; }
-    if (D_0035dce4) { func_00106450(D_0035dce4); D_0035dce4 = 0; }
+    if (sa_event_camera_wk) { func_00106450(sa_event_camera_wk); sa_event_camera_wk = 0; }
     if (D_0035dce8) { func_00106450(D_0035dce8); D_0035dce8 = 0; }
-    if (D_0035dcec) { func_00106450(D_0035dcec); D_0035dcec = 0; }
-    if (D_0035dcf4) { delete[] D_0035dcf4; D_0035dcf4 = 0; }
-    if (D_0035dcf0) { func_00105110(D_0035dcf0); D_0035dcf0 = 0; }
+    if (sa_event_spline_wk) { func_00106450(sa_event_spline_wk); sa_event_spline_wk = 0; }
+    if (sa_event_effect_wk) { delete[] sa_event_effect_wk; sa_event_effect_wk = 0; }
+    if (sa_event_read_wk) { func_00105110(sa_event_read_wk); sa_event_read_wk = 0; }
     if (D_0035dcf8) { delete[] D_0035dcf8; D_0035dcf8 = 0; }
     if (sa_event_entry_pool) { func_00105110(sa_event_entry_pool); sa_event_entry_pool = 0; }
     if (D_0035dd00) { delete[] D_0035dd00; D_0035dd00 = 0; }
@@ -2416,15 +2416,15 @@ void sa__EVENT__Init(void)
 
 // 00227078 (was src/anon/batch_w52.cpp)
 namespace n00227078 {
-extern u8* D_0035dcf0 asm("D_0035dcf0");
+extern u8* sa_event_read_wk asm("sa_event_read_wk");
 void event_read_wk_free(u8*) asm("event_read_wk_free");
 /*TARGET 00227078*/
 void read_wk_free_all_state2(void) asm("read_wk_free_all_state2");
 void read_wk_free_all_state2(void) {
     s32 i;
-    if (!D_0035dcf0) return;
+    if (!sa_event_read_wk) return;
     for (i = 0; i < 128; i++) {
-        u8* e = (u8*)(i * 84 + (u32)D_0035dcf0);
+        u8* e = (u8*)(i * 84 + (u32)sa_event_read_wk);
         u32 st = ((ReadWk*)e)->state;
         if (st == 0) continue;
         if (st == 2) event_read_wk_free(e);
@@ -2772,14 +2772,14 @@ u32 func_00227870(u32 a0, u32 a1, u32 a2) {
 
 // 002278e0 (was src/anon/batch_w62.cpp)
 namespace n002278e0 {
-extern s32 D_0035dcf0 asm("D_0035dcf0");
+extern s32 sa_event_read_wk asm("sa_event_read_wk");
 extern u8 D_0035db00[] asm("D_0035db00");
 void event_heap_free(u8*, u32) asm("event_heap_free");
 void read_wk_clear(u8*) asm("read_wk_clear");
 /*TARGET 002278e0*/
 void event_read_wk_free(u8* p) asm("event_read_wk_free");
 void event_read_wk_free(u8* p) {
-    if (D_0035dcf0 == 0) return;
+    if (sa_event_read_wk == 0) return;
     event_heap_free(D_0035db00, ((ReadWk*)p)->id);
     read_wk_clear(p);
 }
@@ -2805,7 +2805,7 @@ void read_wk_clear(u32 readWkArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 namespace n00227950 {
 /* ---- 00227950 ---- */
 struct E11 { s32 kind; s32 sub; u8 off; u8 pad[3]; s32 key; u8 rest[68]; };
-extern E11* D_0035dcf0 asm("D_0035dcf0");
+extern E11* sa_event_read_wk asm("sa_event_read_wk");
 void event_read_wk_free(E11*) asm("event_read_wk_free");
 void TASK__kill(void*) asm("TASK__kill");
 /*TARGET 00227950*/
@@ -2814,7 +2814,7 @@ void event_free_read_wk_task(u8* p) {
     s32 key = ((SaTask*)p)->work;
     s32 i;
     for (i = 0; i < 128; i++) {
-        E11* e = (E11*)(i * sizeof(E11) + (u32)D_0035dcf0);
+        E11* e = (E11*)(i * sizeof(E11) + (u32)sa_event_read_wk);
         if (e->key == key && e->kind == 1 && e->sub == 4 && e->off == 0) event_read_wk_free(e);
     }
     TASK__kill(p);
@@ -2835,11 +2835,11 @@ u32 sa__EVENT__setDeleteMarkTask(u32 task, u32 a1, u32 a2, u32 a3) {
 // 00227a28 (was src/anon/batch_w22.cpp)
 namespace n00227a28 {
 // --- 00227a28
-extern u8* D_0035dcf0 asm("D_0035dcf0");
+extern u8* sa_event_read_wk asm("sa_event_read_wk");
 /*TARGET 00227a28*/
 u8* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 u8* sa__EVENT__get_free_read_wk(void) {
-    u8* p = D_0035dcf0;
+    u8* p = sa_event_read_wk;
     for (s32 i = 0; i < 128; i++) {
         if (((ReadWk*)p)->state == 0) return p;
         p += 84;
@@ -2853,7 +2853,7 @@ namespace n00227a60 {
 s32 strcmp(u8*, u32) asm("strcmp");
 // strcmp
 struct E84 { s32 id; u32 used; u8 pad[40]; u8 name[36]; };
-extern E84* D_0035dcf0b asm("D_0035dcf0");
+extern E84* D_0035dcf0b asm("sa_event_read_wk");
 /*TARGET 00227a60*/
 E84* sa__EVENT__get_read_wk_by_name(u32 name, s32 id) asm("sa__EVENT__get_read_wk_by_name");
 E84* sa__EVENT__get_read_wk_by_name(u32 name, s32 id)
@@ -2868,7 +2868,7 @@ E84* sa__EVENT__get_read_wk_by_name(u32 name, s32 id)
 // 00227b00 (was src/anon/batch_w77.cpp)
 namespace n00227b00 {
 struct Ent { u32 type; s32 state; u8 pad[24]; char name[16]; char sub[16]; u8 pad2[20]; };
-extern Ent* D_0035dcf0 asm("D_0035dcf0");
+extern Ent* sa_event_read_wk asm("sa_event_read_wk");
 s32 strcmp(const char*, const char*) asm("strcmp");
 /*TARGET 00227b00*/
 // strcmp
@@ -2877,11 +2877,11 @@ Ent* sa__EVENT__get_read_wk_by_name_sub(const char* name, u32 type, const char* 
 Ent* sa__EVENT__get_read_wk_by_name_sub(const char* name, u32 type, const char* sub)
 {
     for (s32 i = 0; i < 128; i++) {
-        if (D_0035dcf0[i].type != type) continue;
-        if (D_0035dcf0[i].state != 3) continue;
-        if (strcmp(D_0035dcf0[i].name, name)) continue;
-        if (strcmp(D_0035dcf0[i].sub, sub)) continue;
-        return &D_0035dcf0[i];
+        if (sa_event_read_wk[i].type != type) continue;
+        if (sa_event_read_wk[i].state != 3) continue;
+        if (strcmp(sa_event_read_wk[i].name, name)) continue;
+        if (strcmp(sa_event_read_wk[i].sub, sub)) continue;
+        return &sa_event_read_wk[i];
     }
     return 0;
 }
@@ -2919,12 +2919,12 @@ u8* find_loaded_read_wk(u32 a0, u32 a1) {
 
 // 00227c28: gap (unwritten before): find the entry whose id (+24) matches, return its first word
 namespace n00227c28 {
-extern u32 D_0035dcf0 asm("D_0035dcf0");
+extern u32 sa_event_read_wk asm("sa_event_read_wk");
 s32 func_00227c28(s32 id) asm("func_00227c28");
 s32 func_00227c28(s32 id) {
-    if (D_0035dcf0 == 0) return -1;
+    if (sa_event_read_wk == 0) return -1;
     for (s32 i = 0; i < 128; i++) {
-        u32 e = D_0035dcf0 + i * 84;
+        u32 e = sa_event_read_wk + i * 84;
         if (((ReadWk*)e)->id == id) return ((ReadWk*)e)->kind;
     }
     return -1;

@@ -1,3 +1,10 @@
+/*
+ * System overview: 2D sprites (dk::Sprite family), field layout only.
+ * What it models: dk::Sprite (0x198 bytes: Obj2D list links and flags, its TASK, a YiSequence
+ * layout sequence, position and offset), dk::SpriteMessage (0x1b4, a sprite with text) and
+ * dk::Sprite3D (probably a sprite placed in 3D). Used by many HUD and menu units.
+ * Main struct: DkSprite.
+ */
 #pragma once
 // dk::Sprite family field layouts: the one shared definition of each class.
 // dk::Sprite (0x198 bytes, the stride of sprite arrays), dk::SpriteMessage (0x1b4) and dk::Sprite3D.

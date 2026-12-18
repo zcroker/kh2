@@ -87,8 +87,8 @@ typedef struct SprWork {
     APtr fogBase;   /* 0x39c */
 } SprWork;
 #define QCOPY(d, s) asm volatile("lq $2, 0(%1)\n\tsq $2, 0(%0)" : : "r"(d), "r"(s) : "$2", "memory")
-extern A32 D_00359780 asm("D_00359780");
-extern SprWork* D_00359788[] asm("D_00359788");
+extern A32 ppp_work_stack_depth asm("ppp_work_stack_depth");
+extern SprWork* ppp_work_stack[] asm("ppp_work_stack");
 extern A32 D_00352c38 asm("D_00352c38");
 extern u8 D_00359110[] asm("D_00359110");
 extern u8 D_00359180[] asm("D_00359180");
@@ -102,9 +102,9 @@ static inline u8* posOf(DrawParam* h, MdlHdr* o) { if (h->pos.p != 0) return h->
 u32 func_0021aee8(MdlHdr* obj, u128* param)
 {
     asm volatile("");
-    SprWork* spr = D_00359788[D_00359780.s++];
+    SprWork* spr = ppp_work_stack[ppp_work_stack_depth.s++];
     register DrawParam* h asm("$22") = &spr->dp;
-    D_00359788[D_00359780.s] = (SprWork*)((u8*)spr + 0x1800);
+    ppp_work_stack[ppp_work_stack_depth.s] = (SprWork*)((u8*)spr + 0x1800);
     QCOPY(h, param);
     QCOPY((u8*)spr + 0x310, param + 1);
     QCOPY((u8*)spr + 0x320, param + 2);
@@ -1793,7 +1793,7 @@ done:
     ppp_perf_counters[5].s += spr->cnt.w[0];
     ppp_perf_counters[4].s += spr->cnt.w[1];
     while (*(volatile u32*)0x1000a000 & 0x100) ;
-    D_00359780.s--;
+    ppp_work_stack_depth.s--;
     return spr->dp.pktEnd.v;
 }
 }  // namespace n0021aee8

@@ -1,3 +1,13 @@
+/*
+ * System overview: trap objects and system objects (YS::trap_obj_*, YS::trap_sysobj_*).
+ * What it does in the game: helpers for gimmick objects: attach to another object, move to a
+ * point in space, reset position, set cannon parameters, use MP, blow away, capture a command,
+ * enable/disable collision (occ), and appear, fade in/out and start motions for system objects.
+ * Main functions: YS::trap_obj_attach, trap_obj_move_to_space/get_move_to_space_pos,
+ * trap_obj_reset_pos, trap_obj_set_cannon_param, trap_obj_use_mp, trap_obj_act_* (action queue),
+ * trap_obj_enable_occ/disable_occ, YS::trap_sysobj_appear/fadein/fadeout/motion_start.
+ * Connections: YS::ACT, YS::OBJ, YS::BTLOBJ, YS::COMMAND_ELEM, YS::OBJENTRY::Appear.
+ */
 // YS script traps, first part of the file 0x170f58-0x175590 (object/actor traps of the VM trap
 // table at 0x34dd00). The file is linked as two units: unit_00170f58.cpp (up to and including the
 // gap trap 0x171e00, whose flags word is for the reload after the call) and unit_00171e58.cpp.

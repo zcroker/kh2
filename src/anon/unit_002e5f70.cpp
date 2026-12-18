@@ -1,3 +1,14 @@
+/*
+ * System overview: Ti::Afp animation data, Ti::IntervalVoice and Ti::Tim2.
+ * What it does in the game: evaluates AFP node animations (keys, path direction, node world
+ * matrices) used by minigame objects and cameras; plays a random voice line at intervals; loads a
+ * TIM2 texture and makes its GS packet.
+ * Main functions: Ti::Afp (constructor, calc_all_matrix, calc_node_world_matrix,
+ * find_data_index, getData, free_elems), Ti::Afp::Data (find_key, calc_matrix, path_direction),
+ * Ti::IntervalVoice (start, reset_timer, clear_all), Ti::play_voice_rand, Ti::Tim2 (init,
+ * make_packet). Old source: taito/afp.cpp.
+ * Connections: used by the minigames in unit_002e1908.cpp and unit_002cf260.cpp.
+ */
 // Linked unit 0x002e5f28-0x002e7658 (0x2e5f28 is a twin of 0x2e5f70).
 #include "../common/types.h"
 #include "../taito/afp.hpp"

@@ -25,7 +25,7 @@
 // 00283eb8 (was src/anon/batch_w3827_nsi.cpp)
 namespace n00283eb8 {
 struct E1 { u32 p; u8 b[3]; u8 f; };
-extern E1 D_003742c8[] asm("D_003742c8");
+extern E1 cm_tutorial_table[] asm("cm_tutorial_table");
 extern s8 D_00374268[] asm("D_00374268");
 extern char D_00374270[] asm("D_00374270");
 u32 func_00283a58(void) asm("func_00283a58");
@@ -39,11 +39,11 @@ static inline s32 gra_lang(u8 f) {
     return 2;
 }
 /*TARGET 00283eb8*/
-// Formats entry a1 of the D_003742c8 table into a0.
+// Formats entry a1 of the cm_tutorial_table table into a0.
 void cmtutorial_make_gra_name(char* a0, s32 a1) asm("cmtutorial_make_gra_name");
-// Formats entry a1 of the D_003742c8 table into a0.
+// Formats entry a1 of the cm_tutorial_table table into a0.
 void cmtutorial_make_gra_name(char* a0, s32 a1) {
-    s32 v = gra_lang(D_003742c8[a1].f);
-    sprintf(a0, D_00374270, D_003742c8[a1].p, D_00374268[v]);
+    s32 v = gra_lang(cm_tutorial_table[a1].f);
+    sprintf(a0, D_00374270, cm_tutorial_table[a1].p, D_00374268[v]);
 }
 }  // namespace n00283eb8

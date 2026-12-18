@@ -1,3 +1,13 @@
+/*
+ * System overview: the "new" marks of the camp menu (Tz::CmNewFlg) and ending windows (Tz::Ending).
+ * What it does in the game: remembers which items, magic and stats the player has already seen
+ * (bits kept in the save data) so menus can show a "new" mark; also creates, controls and fades
+ * the ending selection windows.
+ * Main functions: Tz::CmNewFlg (Init, GetSram, isItemNew/isItemHist, isMagicNew/isMagicHist,
+ * isStatNew, MarkFresh/MarkSeen, commit temp flags, set save bits), Tz::Ending (CreateWin,
+ * SelCtrl, FadeOutWin, isExistWin).
+ * Connections: ability marks are in unit_00286d28.cpp; YS::ITEM_TABLE, YS::SHEET; Tz::JmInfo.
+ */
 // Linked unit 0x002853b8-0x00286d28 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

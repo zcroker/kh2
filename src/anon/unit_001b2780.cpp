@@ -1273,7 +1273,7 @@ namespace n001b4300 {
 void* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 void YS__LIMIT__ExecTask(void) asm("YS__LIMIT__ExecTask");
 void YS__LIMIT__Finalizer(void) asm("YS__LIMIT__Finalizer");
-extern void* D_01d48cb0 asm("D_01d48cb0");
+extern void* ys_limit_instance asm("ys_limit_instance");
 /*TARGET 001b4300*/
 // 0x001a0678: definition moved into src/anon/unit_0019fb70.cpp
 
@@ -1281,7 +1281,7 @@ void YS__LIMIT__Init(void) asm("YS__LIMIT__Init");
 // 0x001a0678: definition moved into src/anon/unit_0019fb70.cpp
 
 void YS__LIMIT__Init(void) {
-    D_01d48cb0 = 0;
+    ys_limit_instance = 0;
     u8* p = (u8*)func_00102c18(1, 0x5078, YS__LIMIT__ExecTask);
     ((TASK*)p)->finalizer_fn = (void (*)())YS__LIMIT__Finalizer;
 }
@@ -1293,7 +1293,7 @@ struct W1778Obj;
 struct W1778ObjVt { void* f[16]; s32 (*isOk)(W1778Obj*); };
 struct W1778Obj { W1778ObjVt* vt; };
 extern W1778Obj* ys_player asm("ys_player");
-extern s32 D_01d48cb0 asm("D_01d48cb0");
+extern s32 ys_limit_instance asm("ys_limit_instance");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 s32 YS__OBJ__is_exist(W1778Obj*) asm("YS__OBJ__is_exist");
 void YS__LIMIT__exec(s32, s32) asm("YS__LIMIT__exec");
@@ -1303,13 +1303,13 @@ void YS__LIMIT_TABLE__CheckRead(void) asm("YS__LIMIT_TABLE__CheckRead");
 void YS__LIMIT__ExecTask(void) asm("YS__LIMIT__ExecTask");
 void YS__LIMIT__ExecTask(void) {
     W1778Obj* o = ys_player;
-    if (D_01d48cb0 == 0) {
+    if (ys_limit_instance == 0) {
         if (YS__OBJ__is_exist(o) && o->vt->isOk(o)) {
             bool b = !YS__MUTEX__is_lock(D_00351eb8, 0);
             if (b) YS__LIMIT_TABLE__CheckRead();
         }
     } else {
-        YS__LIMIT__exec(D_01d48cb0, 0);
+        YS__LIMIT__exec(ys_limit_instance, 0);
     }
 }
 }  // namespace n001b4340
@@ -1318,18 +1318,18 @@ void YS__LIMIT__ExecTask(void) {
 namespace n001b43e0 {
 // 0x001af778: definition moved into src/anon/unit_001ada38.cpp
 
-extern Obj1b4* D_01d48cb0 asm("D_01d48cb0");
+extern Obj1b4* ys_limit_instance asm("ys_limit_instance");
 void YS__LIMIT__destroy(Obj1b4*) asm("YS__LIMIT__destroy");
 void YS__LIMIT__dtor2(Obj1b4*) asm("YS__LIMIT__dtor2");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 001b43e0*/
-// Destroy and free the singleton at D_01d48cb0.
+// Destroy and free the singleton at ys_limit_instance.
 void YS__LIMIT__Finalizer(void) asm("YS__LIMIT__Finalizer");
-// Destroy and free the singleton at D_01d48cb0.
+// Destroy and free the singleton at ys_limit_instance.
 void YS__LIMIT__Finalizer(void) {
-    if (D_01d48cb0) {
-        YS__LIMIT__destroy(D_01d48cb0);
-        Obj1b4* p = D_01d48cb0;
+    if (ys_limit_instance) {
+        YS__LIMIT__destroy(ys_limit_instance);
+        Obj1b4* p = ys_limit_instance;
         if (p) {
             NoTail g; // keeps the free a plain call (no sibcall)
             YS__LIMIT__dtor2(p);
@@ -1347,7 +1347,7 @@ struct Rec91 { u16 id; u8 pad[26]; u8 b28; u8 pad2[3]; u16 h32; };
 struct Dat91 { u8 pad; u8 kind; };
 struct Wk91 { u8 pad[52]; u32 snd; };
 union U91 { Wk91* p; u8 c; };
-extern U91 D_01d48cb0_106899 asm("D_01d48cb0");
+extern U91 D_01d48cb0_106899 asm("ys_limit_instance");
 Rec91* YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 Dat91* YS__LIMIT_TABLE__Get(u16) asm("YS__LIMIT_TABLE__Get");
 Wk91* func_001050d8_106899(s32) asm("func_001050d8");
@@ -1773,7 +1773,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern u32 D_01d48cb0 asm("D_01d48cb0");
+extern u32 ys_limit_instance asm("ys_limit_instance");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 ys_mission_gauge_vtable[] asm("ys_mission_gauge_vtable");
 extern u8 ys_voice_ee_vtable[] asm("ys_voice_ee_vtable");
@@ -1818,7 +1818,7 @@ void YS__LIMIT__dtor(u8* p)
     YS__OBJ__StopEndAll(1);
     YS__LIMIT_TABLE__update_score((u32)U1B_LIMIT(p)->data, ((YsLimitCount*)w)->score);
     if (U1B_LIMIT(p)->bar) func_00170950(U1B_LIMIT(p)->bar);
-    D_01d48cb0 = 0;
+    ys_limit_instance = 0;
     if (!YS__LIMIT__get_cost(p) && !func_001b5cb8(p)) func_001c8d98(D_00351eb8, 0);
     U1B_LIMIT(p)->gauge.vt = ys_mission_gauge_vtable;
     YS__MISSION_GAUGE__destroy((u8*)&U1B_LIMIT(p)->gauge);
@@ -2043,7 +2043,7 @@ void limit_gauge_drain(u8* o, f32 x) {
 namespace n001b5400 {
 // 0x001af778: definition moved into src/anon/unit_001ada38.cpp
 
-extern Obj1b4* D_01d48cb0 asm("D_01d48cb0");
+extern Obj1b4* ys_limit_instance asm("ys_limit_instance");
 void YS__LIMIT__destroy(Obj1b4*) asm("YS__LIMIT__destroy");
 void YS__LIMIT__dtor2(Obj1b4*) asm("YS__LIMIT__dtor2");
 void func_00105110(void*) asm("func_00105110");
@@ -2051,11 +2051,11 @@ void u_call0_001b5400(void) asm("_Z16u_call0_001b5400v");
 /*TARGET 001b5400*/
 void u_call0_001b5400(void) asm("_Z16u_call0_001b5400v");
 void u_call0_001b5400(void) {
-    if (D_01d48cb0) {
-        D_01d48cb0->flags |= 0x10;
+    if (ys_limit_instance) {
+        ys_limit_instance->flags |= 0x10;
          // the original reloads the global after the flag store
-        YS__LIMIT__destroy(D_01d48cb0);
-        Obj1b4* p = D_01d48cb0;
+        YS__LIMIT__destroy(ys_limit_instance);
+        Obj1b4* p = ys_limit_instance;
         if (p) {
             NoTail g;
             YS__LIMIT__dtor2(p);
@@ -2081,7 +2081,7 @@ void func_001d1c70(u8*) asm("func_001d1c70");
 void YS__MISSION_GAUGE__destroy(u8*) asm("YS__MISSION_GAUGE__destroy");
 void YS__LIMIT__reset_special_command(u8*) asm("YS__LIMIT__reset_special_command");
 void func_001b5588(u32) asm("func_001b5588");
-extern u32 D_01d48cb0 asm("D_01d48cb0");
+extern u32 ys_limit_instance asm("ys_limit_instance");
 /*TARGET 001b5460*/
 // Shutdown: releases owned resources and hands off to the next stage.
 void YS__LIMIT__destroy(u8* o) asm("YS__LIMIT__destroy");
@@ -2108,7 +2108,7 @@ void YS__LIMIT__destroy(u8* o) {
     func_001d1c70((u8*)&U1B_LIMIT(o)->count);
     YS__MISSION_GAUGE__destroy((u8*)&U1B_LIMIT(o)->gauge);
     YS__LIMIT__reset_special_command(o);
-    func_001b5588(D_01d48cb0);
+    func_001b5588(ys_limit_instance);
 }
 }  // namespace n001b5460
 
@@ -2255,7 +2255,7 @@ void YS_LIMIT_close_gauge(u8* a) { u32 f = U1B_LIMIT(a)->gauge.flags_w & 4; u8* 
 
 // 001b58a8 (was src/anon/tiny.cpp)
 namespace n001b58a8 {
-extern u32 D_01d48cb0 asm("D_01d48cb0");
+extern u32 ys_limit_instance asm("ys_limit_instance");
 /*TARGET 001b58a8*/
 // 0x001b0320: definition moved into src/anon/unit_001ada38.cpp
 
@@ -2271,18 +2271,18 @@ u32 func_001b58a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (D_01d48cb0 != 0);
+    return (ys_limit_instance != 0);
 }
 }  // namespace n001b58a8
 
 // 001b58b8 (was src/anon/batch_w14.cpp)
 namespace n001b58b8 {
 void obj_list_insert(void*, s32, void*, void*, void*) asm("obj_list_insert");
-extern void* D_01d48cb0 asm("D_01d48cb0");
+extern void* ys_limit_instance asm("ys_limit_instance");
 /*TARGET 001b58b8*/
 void func_001b58b8(void* a, void* b, void* c) asm("func_001b58b8");
 void func_001b58b8(void* a, void* b, void* c) {
-    obj_list_insert(U1B_LIMIT(D_01d48cb0)->vm, 0, a, b, c);
+    obj_list_insert(U1B_LIMIT(ys_limit_instance)->vm, 0, a, b, c);
 }
 }  // namespace n001b58b8
 
@@ -2306,7 +2306,7 @@ namespace n001b5918 {
 u32 YS__LIMIT__AnmatrEffect(u32 target, u32 a1, u32 a2, u32 a3) asm("_Z23YS__LIMIT__AnmatrEffectjjjj");
 u32 YS__LIMIT__AnmatrEffect(u32 target, u32 a1, u32 a2, u32 a3) {
     u32 result;
-    u32 limit = D_01d48cb0;
+    u32 limit = ys_limit_instance;
     u32 pax;
     if (limit == 0) {
         goto ret0;
@@ -2337,10 +2337,10 @@ done:
 namespace n001b5970 {
 u32 func_0016cce8(...) asm("func_0016cce8");
 /*TARGET 001b5970*/
-extern u32 D_01d48cb0 asm("D_01d48cb0");
+extern u32 ys_limit_instance asm("ys_limit_instance");
 void func_001b5970(u32 objArg, u32 a1) asm("_Z13func_001b5970jj");
 void func_001b5970(u32 objArg, u32 a1) {
-    u32* d = (u32*)D_01d48cb0;
+    u32* d = (u32*)ys_limit_instance;
     if (d == 0) {
         return;
     }
@@ -2357,12 +2357,12 @@ void func_001b5970(u32 objArg, u32 a1) {
 namespace n001b59c0 {
 u32 func_0016cce8(...) asm("func_0016cce8");
 /*TARGET 001b59c0*/
-extern u32 D_01d48cb0 asm("D_01d48cb0");
+extern u32 ys_limit_instance asm("ys_limit_instance");
 void func_001b59c0(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b59c0jjj");
 void func_001b59c0(u32 a0, u32 a1, u32 a2) {
     u32 t1 = a1;
     u32 t2 = a2;
-    u32* p = (u32*)D_01d48cb0;
+    u32* p = (u32*)ys_limit_instance;
     if (p != 0) {
         u32 args[3];
         args[0] = a0;
@@ -2376,7 +2376,7 @@ void func_001b59c0(u32 a0, u32 a1, u32 a2) {
 // 001b5a10 (was src/anon/batch_w34.cpp)
 namespace n001b5a10 {
 s32 func_001b5cb8(u8*) asm("func_001b5cb8");
-extern u8* D_01d48cb0 asm("D_01d48cb0");
+extern u8* ys_limit_instance asm("ys_limit_instance");
 /*TARGET 001b5a10*/
 // 0x001a8c78: definition moved into src/anon/unit_001a8618.cpp
 
@@ -2392,9 +2392,9 @@ void* YS__LIMIT__GetPax(void) asm("YS__LIMIT__GetPax");
 // 001b1448: moved to src/yasui/libys/databuff.cpp
 
 void* YS__LIMIT__GetPax(void) {
-    if (!D_01d48cb0) return 0;
-    if (func_001b5cb8(D_01d48cb0)) return U1B_OBJ(U1B_LIMIT(D_01d48cb0)->owner)->pax_80;
-    return &U1B_LIMIT(D_01d48cb0)->pax;
+    if (!ys_limit_instance) return 0;
+    if (func_001b5cb8(ys_limit_instance)) return U1B_OBJ(U1B_LIMIT(ys_limit_instance)->owner)->pax_80;
+    return &U1B_LIMIT(ys_limit_instance)->pax;
 }
 }  // namespace n001b5a10
 
@@ -2402,12 +2402,12 @@ void* YS__LIMIT__GetPax(void) {
 namespace n001b5a60 {
 void YS__VOICE__request(...) asm("YS__VOICE__request");
 /*TARGET 001b5a60*/
-extern u32 D_01d48cb0 asm("D_01d48cb0");
+extern u32 ys_limit_instance asm("ys_limit_instance");
 void YS__LIMIT__PlayVoice(u32 a0, u32 a1, u32 a2) asm("_Z20YS__LIMIT__PlayVoicejjj");
 void YS__LIMIT__PlayVoice(u32 a0, u32 a1, u32 a2) {
     u32 t1 = a0;
     u32 t2 = a1;
-    u32* p = (u32*)D_01d48cb0;
+    u32* p = (u32*)ys_limit_instance;
     u32 t3 = a2;
     if (p == 0) {
         return;
@@ -2428,14 +2428,14 @@ void mission2d_add_count(...) asm("mission2d_add_count");
 void YS__LIMIT__ComboHit() asm("_Z19YS__LIMIT__ComboHitv");
 void YS__LIMIT__ComboHit() {
     if (func_001b58a8() != 0) {
-        ((void(*)(u32, u32, f32))mission2d_add_count)((u32)&U1B_LIMIT(D_01d48cb0)->count, 1, 0.0f);
+        ((void(*)(u32, u32, f32))mission2d_add_count)((u32)&U1B_LIMIT(ys_limit_instance)->count, 1, 0.0f);
     }
 }
 }  // namespace n001b5ab0
 
 // 001b5af0 (was src/anon/batch_w9.cpp)
 namespace n001b5af0 {
-extern u8* D_01d48cb0 asm("D_01d48cb0");
+extern u8* ys_limit_instance asm("ys_limit_instance");
 /*TARGET 001b5af0*/
 // 0x001a1db8: definition moved into src/anon/unit_0019fb70.cpp
 
@@ -2447,7 +2447,7 @@ u16 YS__LIMIT__GetExecCommand(void) asm("YS__LIMIT__GetExecCommand");
 // 001b1fc8: moved to src/anon/unit_001b1d20.cpp
 
 u16 YS__LIMIT__GetExecCommand(void) {
-    u8* p = D_01d48cb0;
+    u8* p = ys_limit_instance;
     if (p == 0 || (U1B_LIMIT(p)->flags_40 & 4)) return 0;
     return U1B_LIMIT(p)->data->command_id;
 }

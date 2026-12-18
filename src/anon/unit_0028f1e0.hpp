@@ -7,7 +7,7 @@
 // Raw data layouts seen through unit_0028f1e0.cpp. Field names are offsets
 // unless the use is clear from the code.
 
-// Tz::SelHist entry: 884 bytes, array of 4 at D_0035f480.
+// Tz::SelHist entry: 884 bytes, array of 4 at sel_hist_entries.
 struct SelHistEntry {
     DkSpriteMessage spr;    // 0x000
     u8 light_cur[444];    // 0x1b4 (Tz::LightCur)

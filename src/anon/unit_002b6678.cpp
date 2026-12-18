@@ -7,7 +7,7 @@
 namespace n002b6678 {
 void func_003058a0(u32) asm("func_003058a0");
 struct E64 { u32 used; u8 pad[60]; };
-extern E64 D_01e22080[512] asm("D_01e22080");
+extern E64 ssl_cmd_slots[512] asm("ssl_cmd_slots");
 /*TARGET 002b6678*/
 // Returns the index of the first free 64-byte slot, or -1.
 s32 ssl_find_free_command_slot(void) asm("ssl_find_free_command_slot");
@@ -15,7 +15,7 @@ s32 ssl_find_free_command_slot(void) asm("ssl_find_free_command_slot");
 s32 ssl_find_free_command_slot(void) {
     func_003058a0(0);
     for (s32 i = 0; i < 512; i++) {
-        if (D_01e22080[i].used == 0) return i;
+        if (ssl_cmd_slots[i].used == 0) return i;
     }
     return -1;
 }
@@ -37,12 +37,12 @@ u32 sceSifSetDma(void*, s32) asm("sifcmd_set_dma");
 void w_002fde18(void*, u32, u32) asm("_Z6memsetjjjj");
 struct DmaT { void* src; void* dst; s32 size; s32 attr; };
 extern DmaT D_0035f6e0[] asm("D_0035f6e0");
-extern s32 D_01e22080[] asm("D_01e22080");
+extern s32 ssl_cmd_slots[] asm("ssl_cmd_slots");
 extern s32 D_0032b920[] asm("D_0032b920");  // unsized: stays lui-addressed under -G8
 struct RpcCd { u8 pad[0x24]; void* serve; };
-extern RpcCd D_01e22040 asm("D_01e22040");
+extern RpcCd ssl_rpc_client asm("ssl_rpc_client");
 struct SndBuf { s32 a; void* b; void* c; void* d; u8 pad[240]; };
-extern SndBuf D_01e21f40 asm("D_01e21f40");
+extern SndBuf ssl_rpc_buf asm("ssl_rpc_buf");
 extern u8 D_01e2a080[] asm("D_01e2a080");
 extern u8 D_01e2a3c0[] asm("D_01e2a3c0");
 extern s32 D_00378ad8 asm("D_00378ad8");  // IOP command buffer address
@@ -62,10 +62,10 @@ s32 ssl_send_command(s32 n, ...) {
     if (id < 0) return -1;
     va_start(ap, n);
     for (i = 0; i < n; i++) {
-        D_01e22080[id * 16 + i] = va_arg(ap, s32);
+        ssl_cmd_slots[id * 16 + i] = va_arg(ap, s32);
     }
-    D_01e22080[id * 16 + 15] = 1;
-    (&D_0035f6e0[id])[0].src = &D_01e22080[id * 16];
+    ssl_cmd_slots[id * 16 + 15] = 1;
+    (&D_0035f6e0[id])[0].src = &ssl_cmd_slots[id * 16];
     (&D_0035f6e0[id])[0].dst = (void*)(D_00378ad8 + id * 64);
     (&D_0035f6e0[id])[0].size = 64;
     (&D_0035f6e0[id])[0].attr = 0;
@@ -88,27 +88,27 @@ s32 SslInit(u32 a0) asm("_Z7SslInitjjjj");
 s32 SslInit(u32 a0) {
     s32 cnt;
     s32 r;
-    w_002fde18(D_01e22080, 0, 0x8000);
-    w_002fde18(&D_01e21f40, 0, 256);
+    w_002fde18(ssl_cmd_slots, 0, 0x8000);
+    w_002fde18(&ssl_rpc_buf, 0, 256);
     while (1) {
-        if (sceSifBindRpc(&D_01e22040, 17, 0) < 0) {
+        if (sceSifBindRpc(&ssl_rpc_client, 17, 0) < 0) {
             printf("\x1b[44m%06d:\x1b[0m", D_0032b920[0]);
             printf("SslInit Bind Error\n");
             return -1;
         }
-        if (D_01e22040.serve != 0) break;
+        if (ssl_rpc_client.serve != 0) break;
         cnt = 0x10000;
         while (--cnt != -1);
     }
-    D_01e21f40.a = a0;
-    D_01e21f40.b = D_01e2a080;
-    D_01e21f40.c = D_01e22080;
-    D_01e21f40.d = D_01e2a3c0;
+    ssl_rpc_buf.a = a0;
+    ssl_rpc_buf.b = D_01e2a080;
+    ssl_rpc_buf.c = ssl_cmd_slots;
+    ssl_rpc_buf.d = D_01e2a3c0;
     do {
-        r = sceSifCallRpc(&D_01e22040, 0, 0, &D_01e21f40, 256, &D_01e21f40, 256, 0, 0);
+        r = sceSifCallRpc(&ssl_rpc_client, 0, 0, &ssl_rpc_buf, 256, &ssl_rpc_buf, 256, 0, 0);
     } while (r != 0);
-    D_00378ad8 = D_01e21f40.a;
-    D_00378adc = (s32)D_01e21f40.b;
+    D_00378ad8 = ssl_rpc_buf.a;
+    D_00378adc = (s32)ssl_rpc_buf.b;
     return 0;
 }
 }  // namespace n002b6708

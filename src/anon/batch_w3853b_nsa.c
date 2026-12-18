@@ -261,14 +261,14 @@ typedef struct { u8 pad0[28]; Model* model; s32 f32; } Ent;
 typedef struct { u8 pad0[16]; Ent* ents; } Bank;
 typedef struct { u8 pad0[4]; s32 id; u8 b8, b9, b10, b11, b12; u8 pad13[8]; u8 b21; u8 pad22[3]; u8 b25; } Par;
 extern u8* ppp_cur_pobj;
-extern s32 D_01d9eaa4;
+extern s32 ppp_model_packet_last;
 extern u8 D_01d9eac0[];
 extern u8 D_01d9e9c0[];
 extern u8 D_01d9e980[];
 extern u8 D_01d9e900[];
 
 extern f32 ppp_view_matrix[4][4];
-extern f32 D_01d9ea00[4][4];
+extern f32 ppp_proj_camera_matrix[4][4];
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void sceVu0UnitMatrix(f32 (*)[4]);
 s32 ppp_model_make_packet(Model*, Pk*, s32);
@@ -310,7 +310,7 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     if (d->b21) {
         sceVu0UnitMatrix(((PppPObjC*)ppp_cur_pobj)->mtx_50);
         vec3_copy(((PppPObjC*)ppp_cur_pobj)->mtx_50[3], &D_00354bc0.x);
-        sceVu0MulMatrix(((PppPObjC*)ppp_cur_pobj)->mtx_50, D_01d9ea00, ((PppPObjC*)ppp_cur_pobj)->mtx_50);
+        sceVu0MulMatrix(((PppPObjC*)ppp_cur_pobj)->mtx_50, ppp_proj_camera_matrix, ((PppPObjC*)ppp_cur_pobj)->mtx_50);
         p.mtx = ((PppPObjC*)ppp_cur_pobj)->mtx_50;
     } else {
         p.mtx = D_01d9e900;
@@ -322,8 +322,8 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     p.p24 = D_01d9e9c0;
     p.p28 = D_01d9e980;
     p.p2c = ((PppPObjC*)ppp_cur_pobj)->mtx_10;
-    p.prev = D_01d9eaa4;
+    p.prev = ppp_model_packet_last;
     p.b4c = d->b12;
     p.b4d = d->b25;
-    D_01d9eaa4 = ppp_model_make_packet(md, &p, ent->f32);
+    ppp_model_packet_last = ppp_model_make_packet(md, &p, ent->f32);
 }

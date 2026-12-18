@@ -19,7 +19,7 @@ void megabirth_model_filter_emit(void*, void*, void*, u8*) asm("megabirth_model_
 struct V20bdb0 { f32 x, y, z, w; };
 struct I20bdb0 { V20bdb0 pos; V20bdb0 q; };
 struct M20bdb0 { u8 pad[0xb8]; f32 x, y, z; u8 pad2[0xd8 - 0xc4]; f32 r0, r1; };
-extern u8 D_01d9e7b0[] asm("D_01d9e7b0");
+extern u8 ppp_camera_inv_matrix[] asm("ppp_camera_inv_matrix");
 f32 vu0_rand01_b() asm("vu0_rand01_b");
 void birth_2(M20bdb0*, I20bdb0*, u8*) asm("birth_2");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
@@ -56,7 +56,7 @@ void megabirth_model_filter_emit(void* self, void* mv, void* itv, u8* buf) {
             "qmfc2 %0,$vf10\n" : "=r"(len) : "r"(it));
     } while (r < len);
     it->pos.w = 1.0f;
-    sceVu0ApplyMatrix(it, D_01d9e7b0, it);
+    sceVu0ApplyMatrix(it, ppp_camera_inv_matrix, it);
     birth_2(m, it, buf);
 }
 }  // namespace n0020bdb0

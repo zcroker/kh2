@@ -74,7 +74,7 @@ f32 hermite_key_interp(f32* a, f32* b, f32 x)
 namespace n0028f280 {
 // ---- c4.cpp
 union UG_0028f280 { u8* p; u32 i; };
-extern UG_0028f280 D_0035f480 asm("D_0035f480");
+extern UG_0028f280 sel_hist_entries asm("sel_hist_entries");
 extern u32 sel_hist_image asm("sel_hist_image");
 extern u32 sel_hist_seq asm("sel_hist_seq");
 extern u32 sel_hist_layout asm("sel_hist_layout");
@@ -110,8 +110,8 @@ void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e)
     sel_hist_image = a;
     sel_hist_seq = b;
     sel_hist_layout = c;
-    D_0035f480.p = (u8*)new (func_00103570()) Rec0028f280[4];
-    for (k = 0; k < 4; k++) ((Rec0028f280*)D_0035f480.p)[k].f880 = 0;
+    sel_hist_entries.p = (u8*)new (func_00103570()) Rec0028f280[4];
+    for (k = 0; k < 4; k++) ((Rec0028f280*)sel_hist_entries.p)[k].f880 = 0;
     for (k = 0; k < 3; k++) {
         D_0035f468[k] = d[k];
         D_0035f470[k] = d[k];
@@ -134,17 +134,17 @@ struct M18_28f3e8 { u8 d[0x1b4 - 0x18]; ~M18_28f3e8() { yi_sequence_dtor_28f3e8(
 struct B0_28f3e8 : A0_28f3e8 { void* vt; u8 pad[20]; M18_28f3e8 m; ~B0_28f3e8() { vt = dk_sprite_vtable; } };
 struct M1b4_28f3e8 { u8 d[884 - 436]; ~M1b4_28f3e8() { Tz__LightCur__dtor(this); } };
 struct C0_28f3e8 : B0_28f3e8 { M1b4_28f3e8 m2; ~C0_28f3e8() {} };
-extern "C" C0_28f3e8* D_0035f480;
-extern C0_28f3e8* D_0035f480_b asm("D_0035f480");
+extern "C" C0_28f3e8* sel_hist_entries;
+extern C0_28f3e8* D_0035f480_b asm("sel_hist_entries");
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
 void Tz__SelHist__Exit(void) {
     sel_hist_image = -1;
     sel_hist_seq = -1;
     sel_hist_layout = 0;
-    if (D_0035f480) {
-        C0_28f3e8* p = D_0035f480 + ((s32*)D_0035f480)[-1];
+    if (sel_hist_entries) {
+        C0_28f3e8* p = sel_hist_entries + ((s32*)sel_hist_entries)[-1];
         for (;;) {
-            if (D_0035f480 == p) break;
+            if (sel_hist_entries == p) break;
             --p;
             p->~C0_28f3e8();
         }
@@ -167,8 +167,8 @@ void Tz__SelHist__SetSeqList2(u16* src) {
 namespace n0028f4d8 {
 // --- 0028f4d8
 struct Lay { u8 p[40]; void* f28; };
-extern u32 D_0035f480 asm("D_0035f480");
-#define BASE ((u8*)D_0035f480)
+extern u32 sel_hist_entries asm("sel_hist_entries");
+#define BASE ((u8*)sel_hist_entries)
 extern u32 sel_hist_layout asm("sel_hist_layout");
 extern s32 sel_hist_seq asm("sel_hist_seq");
 extern s32 sel_hist_image asm("sel_hist_image");
@@ -203,7 +203,7 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     ((SelHistEntry*)e)->spr.font_type = 1;
     if (msg >= 0) tz_SetMsgId(idx, msg);
     s32 off = idx * 884;
-    *(u32*)&((SelHistEntry*)e)->spr.text = ((SelHistEntry*)D_0035f480)[idx].msg;
+    *(u32*)&((SelHistEntry*)e)->spr.text = ((SelHistEntry*)sel_hist_entries)[idx].msg;
     Tz__LightCur__Create(BASE + off + 436, tz_menu_priority + 1, sel_hist_seq, sel_hist_image, (void*)sel_hist_layout, D_0035f478, 0);
     Tz__LightCur__setParent(BASE + off + 436, e);  // record_set_value_refresh
 }
@@ -211,14 +211,14 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
 
 // 0028f690 (from src/anon/batch_w43.cpp)
 namespace n0028f690 {
-extern u8* D_0035f480 asm("D_0035f480");
+extern u8* sel_hist_entries asm("sel_hist_entries");
 struct Ent8 { s16 ids[3]; s16 pad; };
 extern Ent8 D_0035f468[] asm("D_0035f468");
 // 0028e5e0: moved to src/anon/unit_0028c878.cpp
 
 Ent8* record884_type_index(s32 i) asm("record884_type_index");
 Ent8* record884_type_index(s32 i) {  // record884_type_index
-    u8* q = D_0035f480;
+    u8* q = sel_hist_entries;
     q += i * 884;
     s32 v = ((SelHistEntry*)q)->spr.sprite.anim;
     Ent8* r = 0;
@@ -232,21 +232,21 @@ Ent8* record884_type_index(s32 i) {  // record884_type_index
 // 0028f6f0 (from src/anon/batch_wcx2.cpp)
 namespace n0028f6f0 {
 union UG_0028f6f0 { u8* p; u32 i; };
-extern UG_0028f6f0 D_0035f480 asm("D_0035f480");
+extern UG_0028f6f0 sel_hist_entries asm("sel_hist_entries");
 s32 func_00139d78_f6f0(u8*) asm("dk_obj2d_is_registered");
 s16* record884_type_index(s32) asm("record884_type_index");
 void func_00138c10_f6f0(u8*, s32) asm("func_00138c10");
 void func_0028d5d0(u8*) asm("func_0028d5d0");
 void Tz__SelHist__FadeOut(s32 i) asm("Tz__SelHist__FadeOut");
 void Tz__SelHist__FadeOut(s32 i) {  // record884_refresh_by_index
-    if (!D_0035f480.p) return;
+    if (!sel_hist_entries.p) return;
     s32 off = i * 884;
-    if (!func_00139d78_f6f0(D_0035f480.p + off)) return;
+    if (!func_00139d78_f6f0(sel_hist_entries.p + off)) return;
     s16* v = record884_type_index(i);  // record884_type_index
-    if (((SelHistEntry*)(D_0035f480.p + off))->spr.sprite.anim == v[1]) return;
-    func_00138c10_f6f0(D_0035f480.p + off, v[1]);
-    ((SelHistEntry*)(D_0035f480.p + off))->spr.sprite.sq_num = -1;
-    func_0028d5d0(((SelHistEntry*)(D_0035f480.p + off))->light_cur);
+    if (((SelHistEntry*)(sel_hist_entries.p + off))->spr.sprite.anim == v[1]) return;
+    func_00138c10_f6f0(sel_hist_entries.p + off, v[1]);
+    ((SelHistEntry*)(sel_hist_entries.p + off))->spr.sprite.sq_num = -1;
+    func_0028d5d0(((SelHistEntry*)(sel_hist_entries.p + off))->light_cur);
 }
 }  // namespace n0028f6f0
 
@@ -256,7 +256,7 @@ extern "C" void Tz__SelHist__FadeOut(...) asm("Tz__SelHist__FadeOut");
 // 0028eb38: moved to src/anon/unit_0028c878.cpp
 
 void func_0028f7a0() asm("_ZN2Tz7SelHist10FadeOutAllEv");
-extern s32 D_0035f480_g asm("D_0035f480");
+extern s32 D_0035f480_g asm("sel_hist_entries");
 void func_0028f7a0() {
     s32 s0 = 0;
     if (D_0035f480_g != 0) {
@@ -273,25 +273,25 @@ void func_0028f7a0() {
 namespace n0028f7e8 {
 extern void (*D_0032ba34)(void) asm("void");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
-extern u8* D_0035f480 asm("D_0035f480");
+extern u8* sel_hist_entries asm("sel_hist_entries");
 void func_00139510(void*) asm("func_00139510");
 s32 func_0028d6e8(void*) asm("func_0028d6e8");
 // Tz::JmStory::LeaveAllPost(...)
 void JmStory_LeaveAllPost(s32 i) asm("_ZN2Tz7JmStory12LeaveAllPostEz");
 void JmStory_LeaveAllPost(s32 i) {
-    if (!D_0035f480) return;
+    if (!sel_hist_entries) return;
     s32 off = i * 884;
-    if (dk_obj2d_is_registered(D_0035f480 + off)) func_00139510(D_0035f480 + off);
-    if (func_0028d6e8(((SelHistEntry*)(D_0035f480 + off))->light_cur)) func_00139510(((SelHistEntry*)(D_0035f480 + off))->light_cur);
+    if (dk_obj2d_is_registered(sel_hist_entries + off)) func_00139510(sel_hist_entries + off);
+    if (func_0028d6e8(((SelHistEntry*)(sel_hist_entries + off))->light_cur)) func_00139510(((SelHistEntry*)(sel_hist_entries + off))->light_cur);
 }
 }  // namespace n0028f7e8
 
 
 // 0028f878 (from src/anon/batch_w8004.cpp)
 namespace n0028f878 {
-extern "C" u8* D_0035f480;
+extern "C" u8* sel_hist_entries;
 union GPi_w8004 { u8* p; s32 i; };
-extern GPi_w8004 D_0035f480u_w8004 asm("D_0035f480");
+extern GPi_w8004 D_0035f480u_w8004 asm("sel_hist_entries");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 s32 func_0028d6e8(void*) asm("func_0028d6e8");
@@ -299,10 +299,10 @@ s32 func_0028d6e8(void*) asm("func_0028d6e8");
 void Tz__SelHist__LeaveAll(void*) asm("Tz__SelHist__LeaveAll");
 void Tz__SelHist__LeaveAll(void*) {
     s32 i;
-    if (D_0035f480) {
+    if (sel_hist_entries) {
         for (i = 0;;) {
-            if (dk_obj2d_is_registered(D_0035f480 + i * 884)) func_00139510(D_0035f480 + i * 884);
-            ((SelHistEntry*)D_0035f480)[i].msg = 0;
+            if (dk_obj2d_is_registered(sel_hist_entries + i * 884)) func_00139510(sel_hist_entries + i * 884);
+            ((SelHistEntry*)sel_hist_entries)[i].msg = 0;
             if (func_0028d6e8(D_0035f480u_w8004.p + i * 884 + 436)) func_00139510(D_0035f480u_w8004.p + i * 884 + 436);
             i++;
             if (i >= 4) break;
@@ -319,7 +319,7 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
-extern u8* D_0035f480 asm("D_0035f480");
+extern u8* sel_hist_entries asm("sel_hist_entries");
 s32 func_0028d6e8(u8*) asm("func_0028d6e8");
 s32 Tz__SelHist__isExist(s32 k) asm("Tz__SelHist__isExist");
 s32 Tz__SelHist__isExist(s32 k)
@@ -327,7 +327,7 @@ s32 Tz__SelHist__isExist(s32 k)
     s32 r = 0;
     for (s32 i = 0; i < 4; i++) {
         if (k >= 0 && k != i) continue;
-        if (dk_obj2d_is_registered(D_0035f480 + i * 884) || func_0028d6e8(D_0035f480 + i * 884 + 436)) { r = 1; break; }
+        if (dk_obj2d_is_registered(sel_hist_entries + i * 884) || func_0028d6e8(sel_hist_entries + i * 884 + 436)) { r = 1; break; }
     }
     return r;
 }
@@ -335,7 +335,7 @@ s32 Tz__SelHist__isExist(s32 k)
 
 // 0028f9d8 (gap: unwritten in the old code)
 namespace n0028f9d8 {
-extern u8* D_0035f480 asm("D_0035f480");
+extern u8* sel_hist_entries asm("sel_hist_entries");
 s32 f_139d78(u8*) asm("dk_obj2d_is_registered");
 u8* f_28f690(s32) asm("record884_type_index");
 u32 f_28d6e8(u8*) asm("_ZN2Tz8LightCur7isExistEv");
@@ -344,9 +344,9 @@ s32 func_0028f9d8(s32 idx) {
     s32 off = 0;
     for (s32 i = 0; i < 4; i++, off += 884) {
         if (idx >= 0 && idx != i) continue;
-        if (!f_139d78(D_0035f480 + off)) continue;
+        if (!f_139d78(sel_hist_entries + off)) continue;
         u8* e = f_28f690(i);
-        u8* o = D_0035f480 + off;
+        u8* o = sel_hist_entries + off;
         if (((SelHistEntry*)o)->spr.sprite.anim != ((TzSelType*)e)->ids[2]) { r = 0; break; }
         f_28d6e8(((SelHistEntry*)o)->light_cur);
     }
@@ -358,7 +358,7 @@ s32 func_0028f9d8(s32 idx) {
 namespace n0028fa98 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0028da70(...) asm("func_0028da70");
-extern u32 D_0035f480 asm("D_0035f480");
+extern u32 sel_hist_entries asm("sel_hist_entries");
 u32 record884_type_index(u32) asm("record884_type_index");
 // 0028ea30: moved to src/anon/unit_0028c878.cpp
 
@@ -368,9 +368,9 @@ void func_0028fa98(s32 which) {
     u32 off = 0;
     do {
         if (which < 0 || which == (s32)i) {
-            if (dk_obj2d_is_registered(D_0035f480 + off) != 0) {
+            if (dk_obj2d_is_registered(sel_hist_entries + off) != 0) {
                 u32 p = record884_type_index(i);  // record884_type_index
-                func_0028da70(D_0035f480 + off, (u32)((TzSelType*)p)->ids[2]);
+                func_0028da70(sel_hist_entries + off, (u32)((TzSelType*)p)->ids[2]);
             }
         }
         i += 1;
@@ -395,11 +395,11 @@ void SetMsgId_impl(void* self, int id, int) {
 // 0028fb68 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028fb68 {
 void func_0028fb68(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0028fb68");
-extern u32 D_0035f480 asm("D_0035f480");
+extern u32 sel_hist_entries asm("sel_hist_entries");
 void func_0028fb68(u32 a0, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2Tz7SelHist6SetMsgEiPKN2YS7MESSAGEE");
 void func_0028fb68(u32 a0, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 stride = 884u;
-    u32 base = D_0035f480;
+    u32 base = sel_hist_entries;
     u32 p = (u32)(a0 * stride + base);
     ((SelHistEntry*)p)->msg = msg;
 }

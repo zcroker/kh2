@@ -1,3 +1,10 @@
+/*
+ * System overview: the townsperson object (YS::NPC), field layout only.
+ * What it models: an NPC as npc.cpp uses it: its own fade, appeal zone id, the current and saved
+ * routine action (YsNpcRtnAction, 0x60 bytes), option flag bits, the talk partner, a fade wait
+ * counter and time parameters.
+ * Also here: YsUnitGroup/YsUnitGroupData (NPC groups) and YsNpcFriendRtnParam.
+ */
 #pragma once
 // YS::NPC object layout as seen through raw offsets in npc.cpp.
 // Only fields that npc.cpp touches are named; everything else is padding.

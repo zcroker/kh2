@@ -1,3 +1,14 @@
+/*
+ * System overview: Jiminy's Journal battle report page (Tz::JmBattle) and synthesis page
+ * (Tz::JmSynthe).
+ * What it does in the game: builds the list of battle records the player has unlocked, moves the
+ * page and cursor, shows the info for the selected entry and fades the page out; sets up and
+ * leaves the synthesis notes page.
+ * Main functions: Tz::JmBattle (SetupTop, UpdateTopList, CtrlInfo, SetupInfo, DrawMess,
+ * DrawUpdate, MovePage, SelCheck, GetEnableCnt/GetEnableLimit, isEnableBattleReport,
+ * FadeOutAll), Tz::JmSynthe (Init, Setup, LeaveAll).
+ * Connections: Tz::Jiminy main frame (unit_002748a0.cpp) and the other Journal pages.
+ */
 // Linked unit 0x002a5a90-0x002a6e50.
 #include "../common/types.h"
 #include <stdarg.h>

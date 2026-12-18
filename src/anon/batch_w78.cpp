@@ -260,7 +260,7 @@ struct W78Prm {
 };
 extern u8* ppp_data_header;
 extern u8* ppp_cur_pobj;
-extern u32 D_01d9eaa4;
+extern u32 ppp_model_packet_last;
 u32 func_0021d048(u8*, W78Prm*, u32);
 
 extern u8* volatile D_01d9e6e8v asm("ppp_cur_pobj");
@@ -273,7 +273,7 @@ void sceVu0UnitMatrix(W78Vec*);  // vu_store_w_splat
 void sceVu0MulMatrix(W78Vec*, void*, W78Vec*);
 void sceVu0ScaleVector(u8*, u8*, f32);  // vec_scale_by_f12
 void sceVu0ApplyMatrix(u8*, W78Vec*, u8*);
-extern u8 D_01d9e730[];
+extern u8 ppp_camera_matrix[];
 extern u8 ppp_proj_matrix[];
 void pppRyjDrawDrawMatrixWorldFront(u8* o, u32 a1, u8* a2);  // 0x00200700: definition moved into src/anon/unit_00200578.cpp
 

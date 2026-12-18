@@ -1,3 +1,10 @@
+/*
+ * System overview: the command menu drawing objects, field layout only.
+ * What it models: dk::COMMAND_DRAW (0x2b8 bytes, one instance) that draws the battle command
+ * menu: Obj2D links, the current menu type, the last game mode, a sprite and the
+ * YS::PLAYER_COMMAND it shows; and dk::COMMAND_ONE (0x310 bytes, pool of 36), one menu line.
+ * Connections: methods in command_draw.hpp/command_one.hpp; data from playercommand_obj.h.
+ */
 #pragma once
 // Field layouts of dk::COMMAND_DRAW (0x2b8 bytes, allocated in func_0013b348, global
 // dk_command_draw_instance) and dk::COMMAND_ONE (0x310 bytes, pool of 36 made by

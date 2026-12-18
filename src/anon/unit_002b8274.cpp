@@ -16,8 +16,8 @@
 
 // 002b8274 (was src/anon/batch_w62_O0.cpp)
 namespace n002b8274 {
-extern s32 D_01e21f40 asm("D_01e21f40");
-extern u8 D_01e22040[] asm("D_01e22040");
+extern s32 ssl_rpc_buf asm("ssl_rpc_buf");
+extern u8 ssl_rpc_client[] asm("ssl_rpc_client");
 s32 sceSifCallRpc(u8*, s32, s32, s32*, s32, s32*, s32, s32, s32) asm("sceSifCallRpc");
 /*TARGET 002b8274*/
 // Retries the request until it is accepted; returns the value sent.
@@ -25,9 +25,9 @@ s32 ssl_rpc_func1(s32 x) asm("_Z13ssl_rpc_func1i");
 // Retries the request until it is accepted; returns the value sent.
 s32 ssl_rpc_func1(s32 x) {
     s32 r;
-    D_01e21f40 = x;
+    ssl_rpc_buf = x;
     do {
-        r = sceSifCallRpc(D_01e22040, 1, 0, &D_01e21f40, 256, &D_01e21f40, 256, 0, 0);
+        r = sceSifCallRpc(ssl_rpc_client, 1, 0, &ssl_rpc_buf, 256, &ssl_rpc_buf, 256, 0, 0);
     } while (r);
     return x;
 }
@@ -37,8 +37,8 @@ s32 ssl_rpc_func1(s32 x) {
 namespace n002b82f8 {
 u32 ssl_rpc_func2(void) asm("_Z13ssl_rpc_func2Pv");
 s32 sceSifCallRpc(void*, s32, s32, void*, s32, void*, s32, s32, s32) asm("sceSifCallRpc");
-extern u8 D_01e22040[] asm("D_01e22040");
-extern u32 D_01e21f40[] asm("D_01e21f40");
+extern u8 ssl_rpc_client[] asm("ssl_rpc_client");
+extern u32 ssl_rpc_buf[] asm("ssl_rpc_buf");
 /*TARGET 002b82f8*/
 // Retry until the call succeeds (returns 0), then read the first result word.
 u32 ssl_rpc_func2(void) asm("_Z13ssl_rpc_func2Pv");
@@ -47,9 +47,9 @@ u32 ssl_rpc_func2(void) {
     s32 r;
     ;
     do {
-        r = sceSifCallRpc(D_01e22040, 2, 0, D_01e21f40, 256, D_01e21f40, 256, 0, 0);
+        r = sceSifCallRpc(ssl_rpc_client, 2, 0, ssl_rpc_buf, 256, ssl_rpc_buf, 256, 0, 0);
     } while (r != 0);
-    return D_01e21f40[0];
+    return ssl_rpc_buf[0];
 }
 }  // namespace n002b82f8
 
@@ -83,17 +83,17 @@ s32 ssl_cmd38(s32 a, s32 b) {
 // 002b8434 (was src/anon/batch_w63_O0.cpp)
 namespace n002b8434 {
 s32 sceSifCallRpc(void*, s32, s32, void*, s32, void*, s32, s32, s32) asm("sceSifCallRpc");
-extern u8 D_01e22040 asm("D_01e22040");
-extern u32 D_01e21f40[64] asm("D_01e21f40");
+extern u8 ssl_rpc_client asm("ssl_rpc_client");
+extern u32 ssl_rpc_buf[64] asm("ssl_rpc_buf");
 /*TARGET 002b8434*/
 // Retries an RPC call (send/receive through the same 256-byte buffer) until it succeeds.
 u32 ssl_rpc_set_pause(u32 a) asm("ssl_rpc_set_pause");
 // Retries an RPC call (send/receive through the same 256-byte buffer) until it succeeds.
 u32 ssl_rpc_set_pause(u32 a) {
     s32 r;
-    D_01e21f40[0] = a;
+    ssl_rpc_buf[0] = a;
     do {
-        r = sceSifCallRpc(&D_01e22040, 3, 0, D_01e21f40, 256, D_01e21f40, 256, 0, 0);
+        r = sceSifCallRpc(&ssl_rpc_client, 3, 0, ssl_rpc_buf, 256, ssl_rpc_buf, 256, 0, 0);
     } while (r != 0);
     return a;
 }
@@ -102,16 +102,16 @@ u32 ssl_rpc_set_pause(u32 a) {
 // 002b84b8 (was src/anon/batch_w54_O0.cpp)
 namespace n002b84b8 {
 s32 sceSifCallRpc(void*, s32, s32, void*, s32, void*, s32, s32, s32) asm("sceSifCallRpc");
-extern u8 D_01e22040[] asm("D_01e22040");
-extern s32 D_01e21f40 asm("D_01e21f40");
+extern u8 ssl_rpc_client[] asm("ssl_rpc_client");
+extern s32 ssl_rpc_buf asm("ssl_rpc_buf");
 /*TARGET 002b84b8*/
 s32 ssl_rpc_func4(void) asm("ssl_rpc_func4");
 s32 ssl_rpc_func4(void) {
     s32 r;
     do {
-        r = sceSifCallRpc(D_01e22040, 4, 0, &D_01e21f40, 256, &D_01e21f40, 256, 0, 0);
+        r = sceSifCallRpc(ssl_rpc_client, 4, 0, &ssl_rpc_buf, 256, &ssl_rpc_buf, 256, 0, 0);
     } while (r != 0);
-    return D_01e21f40;
+    return ssl_rpc_buf;
 }
 }  // namespace n002b84b8
 

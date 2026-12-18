@@ -45,7 +45,7 @@ extern M1f0a38 ppp_view_matrix asm("ppp_view_matrix");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 void sceVu0MulMatrix(M1f0a38*, M1f0a38*, M1f0a38*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(Mdl1f0a38*, Req1f0a38*, s32) asm("ppp_model_make_packet");
 //@a
@@ -94,13 +94,13 @@ void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
     r.p36 = D_01d9e9c0;
     r.p40 = D_01d9e980;
     r.p44 = &ov->m16;
-    r.p52 = D_01d9eaa4;
+    r.p52 = ppp_model_packet_last;
     r.p56 = ov->p144;
     r.p60 = ov->p148;
     r.w64 = 0;
     r.b76 = 0;
     r.b77 = 0;
-    D_01d9eaa4 = ppp_model_make_packet(m, &r, ppp_data_header->sets[e->set].p32);
+    ppp_model_packet_last = ppp_model_make_packet(m, &r, ppp_data_header->sets[e->set].p32);
 }
 }  // namespace n001f0a38
 
@@ -461,8 +461,8 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V1f1488;
 typedef struct { V1f1488 r[4]; } M1f1488;
 typedef struct { u8 pad0[17]; u8 mode; } Ob1f1488;
 typedef struct { u8 pad0[64]; M1f1488 m; } Cam1f1488;
-extern M1f1488 D_01d9e6f0 asm("D_01d9e6f0");
-extern M1f1488 D_01d9e7b0 asm("D_01d9e7b0");
+extern M1f1488 ppp_part_matrix asm("ppp_part_matrix");
+extern M1f1488 ppp_camera_inv_matrix asm("ppp_camera_inv_matrix");
 extern Cam1f1488* D_00354688 asm("D_00354688");
 /* libvu0 sceVu0ApplyMatrix (VU0 macro code) */
 static inline void apply1f1488(V1f1488* d, M1f1488* m, V1f1488* v)
@@ -487,22 +487,22 @@ void shipoly_line_ends(Ob1f1488* o, u8* mdl, V1f1488* a, V1f1488* b, f32 h)
     case 0:
         break;
     case 1:
-        apply1f1488(a, &D_01d9e6f0, a);
-        apply1f1488(b, &D_01d9e6f0, b);
+        apply1f1488(a, &ppp_part_matrix, a);
+        apply1f1488(b, &ppp_part_matrix, b);
         break;
     case 2:
         if (D_00354688) {
-            apply1f1488(a, &D_01d9e6f0, a);
+            apply1f1488(a, &ppp_part_matrix, a);
             apply1f1488(a, &D_00354688->m, a);
-            apply1f1488(b, &D_01d9e6f0, b);
+            apply1f1488(b, &ppp_part_matrix, b);
             apply1f1488(b, &D_00354688->m, b);
         }
         break;
     case 3:
-        apply1f1488(a, &D_01d9e6f0, a);
-        apply1f1488(a, &D_01d9e7b0, a);
-        apply1f1488(b, &D_01d9e6f0, b);
-        apply1f1488(b, &D_01d9e7b0, b);
+        apply1f1488(a, &ppp_part_matrix, a);
+        apply1f1488(a, &ppp_camera_inv_matrix, a);
+        apply1f1488(b, &ppp_part_matrix, b);
+        apply1f1488(b, &ppp_camera_inv_matrix, b);
         break;
     }
 }
@@ -513,8 +513,8 @@ namespace n001f1728 {
 typedef unsigned int u128_1f1728 __attribute__((mode(TI)));
 struct A1f1728 { u8 pad[0x11]; u8 mode; };
 struct B1f1728 { u8 pad[0x60]; u128_1f1728 v; };
-extern u8 D_01d9e6f0[] asm("D_01d9e6f0");
-extern u8 D_01d9e7b0[] asm("D_01d9e7b0");
+extern u8 ppp_part_matrix[] asm("ppp_part_matrix");
+extern u8 ppp_camera_inv_matrix[] asm("ppp_camera_inv_matrix");
 extern u8* D_00354688 asm("D_00354688");
 #define MULMAT(v, m) asm volatile( \
         ".set noreorder\n" \
@@ -539,17 +539,17 @@ void shipoly_transform_by_mode(struct A1f1728* a, struct B1f1728* b, u128_1f1728
     case 0:
         break;
     case 1:
-        MULMAT(out, D_01d9e6f0);
+        MULMAT(out, ppp_part_matrix);
         break;
     case 2:
         if (D_00354688) {
-            MULMAT(out, D_01d9e6f0);
+            MULMAT(out, ppp_part_matrix);
             MULMAT(out, D_00354688 + 64);
         }
         break;
     case 3:
-        MULMAT(out, D_01d9e6f0);
-        MULMAT(out, D_01d9e7b0);
+        MULMAT(out, ppp_part_matrix);
+        MULMAT(out, ppp_camera_inv_matrix);
         break;
     }
 }

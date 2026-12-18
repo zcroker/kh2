@@ -77,7 +77,7 @@ typedef struct {
     union { struct { s8 a; s8 b; } c; u16 h; } u;
 } Part20f1e0;
 extern char D_003707d0[] asm("D_003707d0");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 /* packet write pointer */
 extern s32 D_01d9eaa8 asm("D_01d9eaa8");
 /* bytes used */
@@ -108,14 +108,14 @@ s32 ppp_model_make_packet(s32 h, Part20f1e0* p, s32 n)
     }
     if (D_01d9eaa8 + n >= D_01d9eab0) {
         printf(D_003707d0, n);
-        return D_01d9eaa4;
+        return ppp_model_packet_last;
     }
     if (p->flags & 0x80) {
-        if (p->flags & 0x300) { r = func_00212338(h, p); (&D_01d9eaa4)[1] += r - D_01d9eaa4; }
-        else { r = func_0020f338(h, p); (&D_01d9eaa4)[1] += r - D_01d9eaa4; }
+        if (p->flags & 0x300) { r = func_00212338(h, p); (&ppp_model_packet_last)[1] += r - ppp_model_packet_last; }
+        else { r = func_0020f338(h, p); (&ppp_model_packet_last)[1] += r - ppp_model_packet_last; }
     } else {
-        if (p->flags & 0x300) { r = func_00215f28(h, p); (&D_01d9eaa4)[1] += r - D_01d9eaa4; }
-        else { r = func_00213ea8(h, p); (&D_01d9eaa4)[1] += r - D_01d9eaa4; }
+        if (p->flags & 0x300) { r = func_00215f28(h, p); (&ppp_model_packet_last)[1] += r - ppp_model_packet_last; }
+        else { r = func_00213ea8(h, p); (&ppp_model_packet_last)[1] += r - ppp_model_packet_last; }
     }
     return r;
 }
@@ -203,8 +203,8 @@ typedef struct MdlWorkC {
     u8* vtxOut;     /* 0x394 */
 } MdlWorkC;
 typedef struct MdlCounters { s32 c[6]; } MdlCounters;
-extern s32 D_00359780 asm("D_00359780");
-extern u8* D_00359788[] asm("D_00359788");
+extern s32 ppp_work_stack_depth asm("ppp_work_stack_depth");
+extern u8* ppp_work_stack[] asm("ppp_work_stack");
 extern s32 D_00352c38 asm("D_00352c38");
 extern u32 D_00359180[] asm("D_00359180");
 extern u128 D_00359970[] asm("D_00359970");
@@ -243,10 +243,10 @@ u32 func_0020f338(Mdl* const m, u128* const src) {
     u32 fl;         /* 0x40-path output pointer, then the header flags */
 
     asm volatile("");
-    i = D_00359780;
-    w = (MdlWorkC*)D_00359788[i++];
-    D_00359780 = i;
-    D_00359788[i] = (u8*)w + 0x2800;
+    i = ppp_work_stack_depth;
+    w = (MdlWorkC*)ppp_work_stack[i++];
+    ppp_work_stack_depth = i;
+    ppp_work_stack[i] = (u8*)w + 0x2800;
     h = &w->hdr;
     QCOPY((u128*)h, src);
     QCOPY((u128*)h + 1, src + 1);
@@ -3513,7 +3513,7 @@ common:
 done:
     ppp_perf_counters.c[5] += w->cnt.w[0];
     ppp_perf_counters.c[4] += w->cnt.w[1];
-    D_00359780--;
+    ppp_work_stack_depth--;
     return w->hdr.ret;
 }
 }  // namespace n0020f338

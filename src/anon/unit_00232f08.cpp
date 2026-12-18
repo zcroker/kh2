@@ -100,7 +100,7 @@ void sa__EVENT__motionCallback(BD_VALUE* bd) { read_wk_loaded_cb(bd); }
 
 // 002330c8 (was src/anon/batch_w86.cpp)
 namespace n002330c8 {
-extern char D_01dadbd8[] asm("D_01dadbd8");
+extern char sa_event_motion_file_name[] asm("sa_event_motion_file_name");
 extern char D_00371370[] asm("D_00371370");
 extern char D_00371378[] asm("D_00371378");
 extern char D_00371380[] asm("D_00371380");
@@ -113,8 +113,8 @@ char* sa__EVENT__getMotionFileName(const char* path, const char* name) asm("sa__
 char* sa__EVENT__getMotionFileName(const char* path, const char* name)
 {
     char buf[48];
-    D_01dadbd8[0] = 0;
-    strcat(D_01dadbd8, D_00371370);
+    sa_event_motion_file_name[0] = 0;
+    strcat(sa_event_motion_file_name, D_00371370);
     s32 i = 0;
     const char* p;
     char* q;
@@ -127,14 +127,14 @@ char* sa__EVENT__getMotionFileName(const char* path, const char* name)
         *q = c;
     } while (c != '/');
     *q = 0;
-    strcat(D_01dadbd8, buf + 4);
-    strcat(D_01dadbd8, D_00371378);
-    strcat(D_01dadbd8, name);
-    strcat(D_01dadbd8, p);
-    strcat(D_01dadbd8, D_00371380);
-    strlen(D_01dadbd8);  // strlen
+    strcat(sa_event_motion_file_name, buf + 4);
+    strcat(sa_event_motion_file_name, D_00371378);
+    strcat(sa_event_motion_file_name, name);
+    strcat(sa_event_motion_file_name, p);
+    strcat(sa_event_motion_file_name, D_00371380);
+    strlen(sa_event_motion_file_name);  // strlen
     strlen(buf);  // strlen
-    return D_01dadbd8;
+    return sa_event_motion_file_name;
 }
 }  // namespace n002330c8
 

@@ -115,15 +115,15 @@ void func_0020eab8(void) {}
 // 0020eac0 (was src/anon/batch_w9.cpp)
 namespace n0020eac0 {
 extern u32 D_00359810 asm("D_00359810");
-extern u32 D_00359788 asm("D_00359788");
+extern u32 ppp_work_stack asm("ppp_work_stack");
 extern u32 D_00359808 asm("D_00359808");
-extern u32 D_00359780 asm("D_00359780");
+extern u32 ppp_work_stack_depth asm("ppp_work_stack_depth");
 /*TARGET 0020eac0*/
 void spr_alloc_reset(void) asm("spr_alloc_reset");
 void spr_alloc_reset(void) {
-    D_00359788 = 0x70000000;
+    ppp_work_stack = 0x70000000;
     D_00359810 = 0x70004000;
-    D_00359780 = 0;
+    ppp_work_stack_depth = 0;
     D_00359808 = 0;
 }
 }  // namespace n0020eac0
@@ -136,8 +136,8 @@ void func_0020eaf0(void) {}
 
 // 0020eaf8 (was src/anon/batch_w40.cpp)
 namespace n0020eaf8 {
-extern s32 D_00359780 asm("D_00359780");
-extern s32 D_00359788[] asm("D_00359788");
+extern s32 ppp_work_stack_depth asm("ppp_work_stack_depth");
+extern s32 ppp_work_stack[] asm("ppp_work_stack");
 extern s32 D_00359808 asm("D_00359808");
 extern s32 D_00359810[] asm("D_00359810");
 /*TARGET 0020eaf8*/
@@ -145,13 +145,13 @@ extern s32 D_00359810[] asm("D_00359810");
 s32 spr_alloc(s32 size) asm("spr_alloc");
 // Stack allocator push: returns the current top and records top + size.
 s32 spr_alloc(s32 size) {
-    s32 i = D_00359780;
+    s32 i = ppp_work_stack_depth;
     if (i < 31) {
-        s32 cur = D_00359788[i];
+        s32 cur = ppp_work_stack[i];
         s32 end = cur + size;
         if (!(D_00359810[D_00359808] < end)) {
-            D_00359780 = ++i;
-            D_00359788[i] = end;
+            ppp_work_stack_depth = ++i;
+            ppp_work_stack[i] = end;
             return cur;
         }
     }
@@ -162,7 +162,7 @@ s32 spr_alloc(s32 size) {
 
 // 0020eb70 (was gap)
 namespace n0020eb70 {
-extern s32 D_00359788[] asm("D_00359788");
+extern s32 ppp_work_stack[] asm("ppp_work_stack");
 extern s32 D_00359808 asm("D_00359808");
 extern s32 D_00359810[] asm("D_00359810");
 // Stack allocator push from the top end: returns top - size and records the old top.
@@ -172,7 +172,7 @@ s32 func_0020eb70(s32 size) {
     if (i < 31) {
         s32 cur = D_00359810[i];
         s32 p = cur - size;
-        if (!(p < D_00359788[i])) {
+        if (!(p < ppp_work_stack[i])) {
             D_00359808 = ++i;
             D_00359810[i] = cur;
             return p;
@@ -187,14 +187,14 @@ s32 func_0020eb70(s32 size) {
 namespace n0020ebd8 {
 // 0x001d9c68: definition moved into src/anon/unit_001d7458.cpp
 
-extern s32 D_00359780 asm("D_00359780");
-extern s32 D_00359788[] asm("D_00359788");
+extern s32 ppp_work_stack_depth asm("ppp_work_stack_depth");
+extern s32 ppp_work_stack[] asm("ppp_work_stack");
 /*TARGET 0020ebd8*/
 void spr_free(s32 v) asm("spr_free");
 void spr_free(s32 v) {
-    s32 n = D_00359780;
-    if (n > 0 && D_00359788[n] - D_00359788[n - 1] == v) {
-        D_00359780 = n - 1;
+    s32 n = ppp_work_stack_depth;
+    if (n > 0 && ppp_work_stack[n] - ppp_work_stack[n - 1] == v) {
+        ppp_work_stack_depth = n - 1;
         return;
     }
     *(u32*)0 = 0;
@@ -222,23 +222,23 @@ void func_0020ec18(s32 v) {
 
 // 0020ec58 (was gap)
 namespace n0020ec58 {
-extern u8 D_00359788[] asm("D_00359788");
+extern u8 ppp_work_stack[] asm("ppp_work_stack");
 extern s32 D_00359808 asm("D_00359808");
 extern s32 D_00359810[] asm("D_00359810");
 s32 func_0020ec58(s32 size) asm("func_0020ec58");
 s32 func_0020ec58(s32 size) {
-    return (D_00359810[D_00359808 + 1] < (s32)(D_00359788 + size)) ? -1 : 0;
+    return (D_00359810[D_00359808 + 1] < (s32)(ppp_work_stack + size)) ? -1 : 0;
 }
 }  // namespace n0020ec58
 
 // 0020ec90 (was gap)
 namespace n0020ec90 {
-extern s32 D_00359780 asm("D_00359780");
-extern s32 D_00359788[] asm("D_00359788");
+extern s32 ppp_work_stack_depth asm("ppp_work_stack_depth");
+extern s32 ppp_work_stack[] asm("ppp_work_stack");
 extern u8 D_00359810[] asm("D_00359810");
 s32 func_0020ec90(s32 size) asm("func_0020ec90");
 s32 func_0020ec90(s32 size) {
-    return ((s32)(D_00359810 - size) < D_00359788[D_00359780 + 1]) ? -1 : 0;
+    return ((s32)(D_00359810 - size) < ppp_work_stack[ppp_work_stack_depth + 1]) ? -1 : 0;
 }
 }  // namespace n0020ec90
 

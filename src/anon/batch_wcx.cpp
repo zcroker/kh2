@@ -441,7 +441,7 @@ void YS__MISSION__init_mission2d(u32, u32, u32, u32) asm("_Z27YS__MISSION__init_
 extern u32 rand_state;
 u64 __udivdi3(u64, u64);
 
-extern u8* D_0035dcf0;
+extern u8* sa_event_read_wk;
 s32 strcmp(u8*, u32);  // strcmp
 }
 
@@ -455,10 +455,10 @@ void func_001d16e8(u8*, u8, s32);
 struct Ow { u8 pad[72]; u32 k; u8 pad2[600]; u8* arr[9]; s32 n; };
 void YS__MISSION__init_mission2d(u32, u32, u32, u32) asm("_Z27YS__MISSION__init_mission2djjjj");
 void YS__MISSION__init_mission2d(u32 a, u32 b, u32 c, u32);  // 0x001d8190: definition moved into src/anon/unit_001d7458.cpp
-extern u8* D_0035dcf0;
+extern u8* sa_event_read_wk;
 s32 strcmp(u8*, u32);  // strcmp
 struct E84 { s32 id; u32 used; u8 pad[40]; u8 name[36]; };
-extern E84* D_0035dcf0b asm("D_0035dcf0");
+extern E84* D_0035dcf0b asm("sa_event_read_wk");
 E84* sa__EVENT__get_read_wk_by_name(u32 name, s32 id);  // 0x00227a60: definition moved into src/anon/unit_00224780.cpp
 }
 
@@ -716,8 +716,8 @@ struct R32 { u32 a; u32 id; u8 pad[24]; };
 extern R32 yi_mcard_queue[64];
 extern s32 yi_mcard_queue_tail;
 extern s32 yi_mcard_queue_head;
-extern u32 D_0035e370;
-extern u32 D_0035e36c;
+extern u32 yi_mcard_cmd_type;
+extern u32 yi_mcard_cmd_id;
 }
 
 }
@@ -752,7 +752,7 @@ void Tz__GumiPause__CreateAdviceGra(void);  // 0x002805d0: definition moved into
 extern u8 D_0035f299;
 extern u32 D_0035f274;
 extern u8* D_0035f28c;
-extern u8* D_0035f290;
+extern u8* item_pic_draw_sprite;
 extern s16 D_0035f2a2;
 extern s16 D_0035f2aa;
 extern s16 D_0035f280;
@@ -1161,13 +1161,13 @@ void Tz__MultiSeq__create(u8*, s32);
 void multiseq_init(u8*, s32);
 void func_0028e3b8(u8*, s32, u32, u32, s16);
 void multiseq_create_list(u8* p, u32 a1, u32 a2, u32 a3, s16* list, s32 n, u32 t2);  // 0028e0d8: moved to src/anon/unit_0028c878.cpp
-extern u8* D_0035f480;
+extern u8* sel_hist_entries;
 s16* record884_type_index(s32);  // record884_type_index
 void func_00138c10(u8*, s32);
 void func_0028d5d0(u8*);
 s32 func_0028d6e8(u8*);
 union GPi { u8* p; s32 i; };
-extern GPi D_0035f480u asm("D_0035f480");
+extern GPi D_0035f480u asm("sel_hist_entries");
 s32 Tz__SelHist__isExist(s32 k);  // 0028f930: moved to src/anon/unit_0028f1e0.cpp
 struct E16c { s8 id; u8 pad[3]; u16 a, b; u8 pad2[2]; u16 c, d; u8 pad3[2]; };
 u8* func_00294000(s32);
@@ -1355,7 +1355,7 @@ u8* func_00104190(void);
 void GAME_MODE__getExecMode(u8**);
 void store_global_object(s32);
 void ryj__PAX__create_tasks(u32, s32, s32, s32);
-extern f32 D_00354be0[3];
+extern f32 ppp_part_scale[3];
 extern u8* ppp_cur_pobj;
 extern u8 D_01d9e940[];
 extern u8 D_01d9e900[];
@@ -1377,7 +1377,7 @@ s32 func_0028acc8(u8*);
 void select_clear_items(u8*);
 void heft_clear_select_items(void);  // 0x00244888: definition moved into src/anon/unit_00242478.cpp
 extern s32 D_0035ee2c;
-extern u8* D_0035ee10;
+extern u8* ttmy_sel_item;
 extern E6 D_00372390[];
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 word_table_372368(s32);  // word_table_372368
@@ -1624,7 +1624,7 @@ f32 func_0016afe0(u8*);
 void YS__SUMMON__SUMMON(u8*, u32, V4*, f32);
 void func_001880b0(u8*, u8*);
 void dk__BGM__Continue(void);
-extern u32 D_01d48cb0;
+extern u32 ys_limit_instance;
 extern u8 D_00351eb8[];
 typedef s32 (*Fn64)(u8*);
 void YS__LIMIT__exec(u32, s32);

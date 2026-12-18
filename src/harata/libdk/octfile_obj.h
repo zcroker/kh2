@@ -1,3 +1,10 @@
+/*
+ * System overview: the octree draw file (dk::OctDrawFile), field layout only.
+ * What it models: map geometry split into drawable objects (DkOctDrawObj: bounding box, flags,
+ * LOD level and ranges, slot and draw list index) that are linked into slot lists (DkOctSlot),
+ * for culling and level-of-detail when drawing the map.
+ * Connections: dk__Octree and dk__Aabbox do the culling.
+ */
 #pragma once
 // dk::OctDrawFile field layouts: the one shared definition of the class and its draw objects.
 // Replaces the views OctDrawFile / OdfNode / OdfSlot / OdfDrawEntry (unit_00145600_obj.hpp) and

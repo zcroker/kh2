@@ -35,14 +35,14 @@ void func_00209db8(void) {}
 // 00209dc0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00209dc0 {
 u32 sceVu0CopyMatrix(u32, u32, u32, u32) asm("_Z16sceVu0CopyMatrixjjjj");
-extern u8 D_01d9e6f0 asm("D_01d9e6f0");
+extern u8 ppp_part_matrix asm("ppp_part_matrix");
 /*TARGET 00209dc0*/
 u32 pppRyjDrawMatrixWorldDttCon(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27pppRyjDrawMatrixWorldDttConjjjj");
 u32 pppRyjDrawMatrixWorldDttCon(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r15 = *(u32*)((u32)r5 + (s32)(12));
     r14 = *(u32*)((u32)r15 + (s32)(4));
-    r5 = (u32)&D_01d9e6f0;
+    r5 = (u32)&ppp_part_matrix;
     r4 = (u32)(r4 + r14);
     r4 = (u32)((s32)r4 + (224));
     u32 (*fp_call4_002f3f98)(u32, u32, u32, u32) = sceVu0CopyMatrix;
@@ -61,7 +61,7 @@ struct NoTail { ~NoTail() {} };
 namespace n00209df0 {
 // ---------------------------------------------------------------------------
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
-extern char D_01d9e730[] asm("D_01d9e730");
+extern char ppp_camera_matrix[] asm("ppp_camera_matrix");
 extern char ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
@@ -71,7 +71,7 @@ void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) {
     NoTail nt;
     u8* b = p + ((PppCmd*)r)->offs[1];
     sceVu0MulMatrix(ppp_cur_pobj + 80, b + 224, ppp_cur_pobj + 16);
-    sceVu0MulMatrix(ppp_cur_pobj + 80, D_01d9e730, ppp_cur_pobj + 80);
+    sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_camera_matrix, ppp_cur_pobj + 80);
     sceVu0CopyMatrix(b + 160, ppp_cur_pobj + 80);
     sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_proj_matrix, ppp_cur_pobj + 80);
 }
@@ -82,21 +82,21 @@ namespace n00209e80 {
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 // memcpy16
 extern u32 D_00354bc0 asm("D_00354bc0");
-extern u32 D_00354be0 asm("D_00354be0");
+extern u32 ppp_part_scale asm("ppp_part_scale");
 /*TARGET 00209e80*/
 void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) asm("pppRyjDrawMatrixWorldDttFrCon");
 void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) {
     NoTail g;
     u8* s = a + ((PppCmd*)b)->offs[1];
     sceVu0CopyVector(s + 224, &D_00354bc0);  // memcpy16
-    sceVu0CopyVector(s + 240, &D_00354be0);  // memcpy16
+    sceVu0CopyVector(s + 240, &ppp_part_scale);  // memcpy16
 }
 }  // namespace n00209e80
 
 // 00209ed0 (was src/anon/batch_w84.cpp)
 namespace n00209ed0 {
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
-extern u8 D_01d9e730[] asm("D_01d9e730");
+extern u8 ppp_camera_matrix[] asm("ppp_camera_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
@@ -115,7 +115,7 @@ void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, u8* c) {
     m[12] = v[16];
     m[13] = v[17];
     m[14] = v[18];
-    sceVu0MulMatrix(m, D_01d9e730, m);
+    sceVu0MulMatrix(m, ppp_camera_matrix, m);
     sceVu0ScaleVector(ppp_cur_pobj + 80, ppp_cur_pobj + 16, v[20]);  // vec_scale_by_f12
     sceVu0ScaleVector(ppp_cur_pobj + 96, ppp_cur_pobj + 32, v[21]);  // vec_scale_by_f12
     sceVu0ScaleVector(ppp_cur_pobj + 112, ppp_cur_pobj + 48, v[22]);  // vec_scale_by_f12

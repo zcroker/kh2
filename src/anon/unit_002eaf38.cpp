@@ -1,3 +1,13 @@
+/*
+ * System overview: skateboard actions (Ts::ACTION_SKATEBOARD and friends).
+ * What it does in the game: lets Sora ride a skateboard: movement, motion changes, jumps and
+ * landings, riding along edges, tricks with their motions, and the trick score counter.
+ * Main functions: Ts::ACTION_SKATEBOARD (Ride, Trick, TrickMotionPush, calc_movement,
+ * change_motion), Ts::ACTION_SKATEBOARDJUMP (start, jump, fall, land), Ts::ACTION_SKATEBOARDEDGE
+ * (Start, jump, land), Ts::ACTION_SKATEBOARDRIDEEDGE (control, calc_movement),
+ * Ts::SKATEBOARDSCORE (Start, add_count), Ts::CheckEdge/CheckCancel.
+ * Connections: YS::ACTION_JUMP and YS::ACTION_IDLE, YS::MOTION, Ti::Path for edge direction.
+ */
 #include "../common/types.h"
 #include "unit_002eaf38_structs.hpp"
 

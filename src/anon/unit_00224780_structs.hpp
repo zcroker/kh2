@@ -9,7 +9,7 @@
 #define U224780_CHECK(T, f, off) typedef char check_##T##_##f[(U224780_OFS(T, f) == (off)) ? 1 : -1]
 #define U224780_SIZE(T, n) typedef char check_size_##T[(sizeof(T) == (n)) ? 1 : -1]
 
-// One read-work entry (sa__EVENT__get_free_read_wk). The table at D_0035dcf0 holds 128 of them.
+// One read-work entry (sa__EVENT__get_free_read_wk). The table at sa_event_read_wk holds 128 of them.
 struct ReadWk {
     s32 kind;           // 0x00, -1 when reset; file kind (5, 6, ...)
     u32 state;          // 0x04, 0 free, 2, 3 loaded, 4 delete mark
@@ -92,7 +92,7 @@ extern u32 sa_g_dae8 asm("D_0035dae8");  // freed with func_00170c00
 extern s32 sa_g_daf0 asm("D_0035daf0");
 extern u32 sa_g_db0c asm("D_0035db0c");
 extern u32 sa_g_db10 asm("D_0035db10");
-extern u8* sa_read_wk asm("D_0035dcf0");  // ReadWk table
+extern u8* sa_read_wk asm("sa_event_read_wk");  // ReadWk table
 extern u8* sa_idx_tbl asm("D_0035dcfc");  // IdxEntry table
 extern u8* sa_idx_data asm("D_0035dd00");  // data for the index entries
 extern u8 sa_g_de08 asm("D_0035de08");

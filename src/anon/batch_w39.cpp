@@ -168,7 +168,7 @@ void YS__ENEMYPARAM__Get(int id);  // 0x001db5a8: definition moved into src/anon
 
 // --- 00200638
 extern u8* ppp_cur_pobj;
-extern u8 D_01d9e730[];
+extern u8 ppp_camera_matrix[];
 extern u8 ppp_proj_matrix[];
 void sceVu0MulMatrix(u8*, u8*, u8*);
 void pppRyjDrawMatrixWorld(u8* a, u32 unused, u8* c);  // 0x00200638: definition moved into src/anon/unit_00200578.cpp
@@ -282,7 +282,7 @@ void global_cleanup(void);  // 0x002bd7d8: definition moved into src/anon/unit_0
 // --- 002cf8c0
 union U2cf { u32 w; u16 h[2]; };
 struct S2cf { u32 a; u32 b; u32 c; u32 d; U2cf* e; u32 f; u32 pad[3]; u32 g; };
-extern S2cf* D_00361fa4;
+extern S2cf* ti_mg_obj_members;
 void Ti__LFlag__set(u32*, int, int);
 S2cf* Ti__MGObj__append_member_from_zone(int idx, u32 a, u32 b, U2cf* c);  // 0x002cf8c0: definition moved into src/anon/unit_002cf260.cpp
 

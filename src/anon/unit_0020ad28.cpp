@@ -24,7 +24,7 @@ struct EmG { u8* parts; u8* work; s32 count; f32 f12; u16 timer; u8 on; };
 namespace n0020ad28 {
 struct CtxG { u8 pad0[12]; s32* off; };
 extern u8* ppp_data_header asm("ppp_data_header");
-extern VG D_01d9e7f0 asm("D_01d9e7f0");
+extern VG ppp_camera_pos asm("ppp_camera_pos");
 extern VG D_00354bc0 asm("D_00354bc0");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
@@ -49,7 +49,7 @@ void func_0020ad28(u8* base, PppMbBirthDef* d, CtxG* c) {
     if (d->dist_check) {
         VG v;
         f32 len;
-        sceVu0SubVector(&v, &D_01d9e7f0, &D_00354bc0);
+        sceVu0SubVector(&v, &ppp_camera_pos, &D_00354bc0);
         asm volatile(
             "lqc2 $vf10,0(%1)\n"
             "vmul.xyz $vf10,$vf10,$vf10\n"
@@ -82,8 +82,8 @@ void megabirth_filter_nop(void* self) {}
 namespace n0020aec8 {
 // 0x001d9b40: definition moved into src/anon/unit_001d7458.cpp
 
-extern f32 D_00354be0[3] asm("D_00354be0");
-extern u8 D_01d9e730[] asm("D_01d9e730");
+extern f32 ppp_part_scale[3] asm("ppp_part_scale");
+extern u8 ppp_camera_matrix[] asm("ppp_camera_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0UnitMatrix(f32 (*)[4]) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
@@ -97,12 +97,12 @@ f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], PppMbBirthDef* a2, u32 a3, 
 f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], PppMbBirthDef* a2, u32 a3, PppMbPart* s)
 {
     sceVu0UnitMatrix(m);  // vu_store_w_splat
-    m[0][0] = s->scale_x * D_00354be0[0];
-    m[1][1] = s->scale_y * D_00354be0[1];
-    m[2][2] = s->scale_x * D_00354be0[0];
+    m[0][0] = s->scale_x * ppp_part_scale[0];
+    m[1][1] = s->scale_y * ppp_part_scale[1];
+    m[2][2] = s->scale_x * ppp_part_scale[0];
     if (s->rot_z != 0.0f) sceVu0RotMatrixZ(m, m, s->rot_z * 3.14159274f / 180.0f);
     sceVu0CopyVector(m[3], (u8*)s);  // memcpy16
-    sceVu0ApplyMatrix(m[3], D_01d9e730, m[3]);
+    sceVu0ApplyMatrix(m[3], ppp_camera_matrix, m[3]);
     f32 z = m[3][2];
     m[3][1] *= a2->field_a4;
     m[3][1] += a2->field_a8;
@@ -124,7 +124,7 @@ typedef struct W2418D { u8 p0[16]; s16 f_10; } W2418D;
 typedef struct W2418E { u8* data; s32 x; } W2418E;
 typedef struct W2418O { u8 p0[0x14]; W2418E* f14; } W2418O;
 extern W2418O* ppp_data_header asm("ppp_data_header");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 func_0021d048(u8*, W2418Pk*, s32) asm("func_0021d048");
 s32 megabirth_filter_can_emit(W2418Q*, W2418A1*) asm("megabirth_filter_can_emit");
 void megabirth_filter_nop(void*, W2418A1*, W2418Q*) asm("megabirth_filter_nop");
@@ -193,8 +193,8 @@ void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {
                     p.c[2] = b;
                     p.c[3] = (s32)((f32)p.c[3] * it->f54 * q->scale);
                     if (p.c[3]) {
-                        p.f14 = D_01d9eaa4;
-                        D_01d9eaa4 = func_0021d048(a, &p, e->x);
+                        p.f14 = ppp_model_packet_last;
+                        ppp_model_packet_last = func_0021d048(a, &p, e->x);
                     }
                 }
                 it++;
@@ -207,14 +207,14 @@ void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {
 
 // 0020b300 (was gap, written for the unit)
 namespace n0020b300 {
-extern VG D_01d9e7f0 asm("D_01d9e7f0");
-extern VG D_01d9e800 asm("D_01d9e800");
+extern VG ppp_camera_pos asm("ppp_camera_pos");
+extern VG ppp_camera_ref asm("ppp_camera_ref");
 extern VG D_01da8b90 asm("D_01da8b90");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
 void sceVu0Normalize(VG*, VG*) asm("sceVu0Normalize");
 void func_0020b300(void) asm("func_0020b300");
 void func_0020b300(void) {
-    sceVu0SubVector(&D_01da8b90, &D_01d9e800, &D_01d9e7f0);
+    sceVu0SubVector(&D_01da8b90, &ppp_camera_ref, &ppp_camera_pos);
     sceVu0Normalize(&D_01da8b90, &D_01da8b90);
     D_01da8b90.w = 1.0f;
 }

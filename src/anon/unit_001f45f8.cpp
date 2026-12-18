@@ -345,17 +345,17 @@ void pppKeTh(O46* owner, P46* prm, X46* ctx)
 // 001f4d90 (gap, written for the unit)
 namespace n001f4d90 {
 struct UV { f32 u, v; };
-extern UV D_00354be0 asm("D_00354be0");
+extern UV ppp_part_scale asm("ppp_part_scale");
 extern u8 D_01d9e900[] asm("D_01d9e900");
-extern u8 D_01d9eaa4[] asm("D_01d9eaa4");
+extern u8 ppp_model_packet_last[] asm("ppp_model_packet_last");
 typedef PppCmd Ctx;
 void KeThCp_Draw(u8* p, u8* list, UV* uv, u8* q, u8* pp, u64 tag, u64 mode) asm("KeThCp_Draw");
 void func_001f4d90(u8* obj, u8* in, Ctx* ctx) asm("func_001f4d90");
 void func_001f4d90(u8* obj, u8* in, Ctx* ctx) {
     u8* p = ((PppPObj*)obj)->work + *ctx->offs;
     UV uv;
-    uv.u = D_00354be0.u;
-    uv.v = D_00354be0.v;
+    uv.u = ppp_part_scale.u;
+    uv.v = ppp_part_scale.v;
     u64 tag = 72;
     u64 mode = 0x51801;
     switch (in[84]) {
@@ -369,7 +369,7 @@ void func_001f4d90(u8* obj, u8* in, Ctx* ctx) {
         mode = 0x70000;
         break;
     }
-    KeThCp_Draw(p, D_01d9e900, &uv, p + 16, D_01d9eaa4, tag, mode);
+    KeThCp_Draw(p, D_01d9e900, &uv, p + 16, ppp_model_packet_last, tag, mode);
 }
 }  // namespace n001f4d90
 

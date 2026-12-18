@@ -1,3 +1,11 @@
+/*
+ * System overview: Jiminy's Journal character diagram page (Tz::JmDiagram).
+ * What it does in the game: loads the diagram files, creates the cursor, moves between the
+ * characters on the diagram, shows each character's name and new/seen info.
+ * Main functions: Tz::JmDiagram (Setup, CreateCursor, CreateActive, MoveCursor, CtrlSel,
+ * CalcSelIdx, GetCharaIdx, SetCharaName, GetNewInfo, LeaveAll), LayFile_free.
+ * Connections: Tz::Jiminy main frame; old sources tozawa/jm_diagram.cpp and layfile.cpp.
+ */
 // Linked unit 0x002a0908-0x002a1d38 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

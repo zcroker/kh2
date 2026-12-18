@@ -1,3 +1,10 @@
+/*
+ * System overview: command records, field layout only.
+ * What it models: YS::COMMAND_ELEM, one row of the command table (YS__COMMAND_ELEM__Get): the
+ * submenu it opens, the name message id and use-restriction flags; and YS::COMMAND_SLOT, one
+ * entry of a command menu (linked flag, command id, usable state).
+ * Main structs: YsCommandElem, YsCommandSlot. Connections: used by playercommand_obj.h.
+ */
 #pragma once
 // YS::COMMAND_ELEM and YS::COMMAND_SLOT field layouts: the one shared definition of each record.
 // Replaces the views CmdElem (unit_0013a8b8_structs.hpp), U1b87a0CommandElem (unit_001b87a0_obj.h),

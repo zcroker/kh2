@@ -1,3 +1,9 @@
+/*
+ * System overview: the target record (YS::TARGET, 0x14 bytes), field layout only.
+ * What it models: who an object is aiming at: the target object and its extra words. The class
+ * with its methods is in target.hpp. Embedded in battle objects (btlobj_obj.h, 0x9f4).
+ * Main structs: YsTarget, YsTargetTail.
+ */
 #pragma once
 // YS::TARGET field layout (0x14 bytes): the one shared definition of the record.
 // The class with its methods is YS::TARGET in target.hpp (m_obj, m_4, m_8, m_id, m_10).

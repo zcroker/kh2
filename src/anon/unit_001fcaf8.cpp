@@ -48,7 +48,7 @@ void pppKeDMat(u8* p, u32, u8* const q) {
 
 // 001fcb90 (was src/anon/batch_w82.cpp)
 namespace n001fcb90 {
-extern f32 D_00354be0[3] asm("D_00354be0");
+extern f32 ppp_part_scale[3] asm("ppp_part_scale");
 extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
@@ -62,9 +62,9 @@ void pppKeDMatFr(u8* a0, u32, u8* a2) asm("pppKeDMatFr");
 void pppKeDMatFr(u8* a0, u32, u8* a2)
 {
     u8* p = a0 + ((PppPrgOffV*)*(u8**)(a2 + 12))->f_4 + 160;
-    sceVu0ScaleVector(ppp_cur_pobj + 80, ppp_cur_pobj + 16, D_00354be0[0]);  // vec_scale_by_f12
-    sceVu0ScaleVector(ppp_cur_pobj + 96, ppp_cur_pobj + 32, D_00354be0[1]);  // vec_scale_by_f12
-    sceVu0ScaleVector(ppp_cur_pobj + 112, ppp_cur_pobj + 48, D_00354be0[2]);  // vec_scale_by_f12
+    sceVu0ScaleVector(ppp_cur_pobj + 80, ppp_cur_pobj + 16, ppp_part_scale[0]);  // vec_scale_by_f12
+    sceVu0ScaleVector(ppp_cur_pobj + 96, ppp_cur_pobj + 32, ppp_part_scale[1]);  // vec_scale_by_f12
+    sceVu0ScaleVector(ppp_cur_pobj + 112, ppp_cur_pobj + 48, ppp_part_scale[2]);  // vec_scale_by_f12
     sceVu0ApplyMatrix(ppp_cur_pobj + 128, ppp_view_matrix, ppp_cur_pobj + 64);
     sceVu0CopyMatrix(p, ppp_cur_pobj + 80);
     sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_proj_matrix, ppp_cur_pobj + 80);

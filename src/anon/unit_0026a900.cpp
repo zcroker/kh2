@@ -1,3 +1,13 @@
+/*
+ * System overview: the camp menu Equipment and Party pages (Tz::CmEquip, Tz::CmParty).
+ * What it does in the game: equips weapons, armor, accessories and items on a party member,
+ * sorts and packs item slots, shows stock counts, checks AP and auto-replenish settings, and
+ * sets up the Party page with its party member objects.
+ * Main functions: Tz::CmEquip (SortEquip/SortItem, DrawStockNum, isApFull, GetItemTbl,
+ * CheckAutoReplenishment, CtrlAutoConfirm, CurPos2FormType) and the cmequip_set_* helpers,
+ * Tz::CmParty (Init, Setup, SetupPartyObj, Exit).
+ * Connections: Tz::CmNewFlg (new item marks), Tz::ItemInfo, Tz::PartyInfo, Tz::Select.
+ */
 // Linked unit 0x0026a900-0x0026c140 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

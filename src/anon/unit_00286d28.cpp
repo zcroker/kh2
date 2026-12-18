@@ -1,3 +1,14 @@
+/*
+ * System overview: the menu base class (Tz::MenuBase) plus ability "new" flags.
+ * What it does in the game: common logic for menu screens: mode changes, pad sounds and saved
+ * pad state, press-any-key, exit, load images; tracks which abilities are new or already seen
+ * per member and per Drive form.
+ * Main functions: Tz::MenuBase (Init, Exit, PadSE, SavePadInit/Exit, SaveMode, isPressAnyKey,
+ * SetLoadImage, NextMode2Mode), Tz::CmNewFlg ability flags, Tz::Mg2DTron (constructor, Leave,
+ * CreateSeq), Tz::MenuItem::init, Tz::MenuPad::Push.
+ * Connections: the selector list base is in unit_002b3ac8.cpp; old sources tozawa/cmenu_slbase.cpp,
+ * cmenu_selector.cpp and cmenu_item.cpp.
+ */
 // Linked unit 0x00286d28-0x002880b8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

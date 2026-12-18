@@ -1,3 +1,13 @@
+/*
+ * System overview: the game-side sound system (SOUND).
+ * What it does in the game: loads and clears the sound effect banks per world, area, field and
+ * Gummi Ship mode, plays and stops BGM (with fades), plays sound effects (including 3D and
+ * alert sounds), transfers voice data to the IOP and resets after a soft reset.
+ * Main functions: SOUND (worldInit/worldClear, areaInit, fieldInit, gumiInit, softResetInit,
+ * bgmPlay/bgmStop/bgmFadeOut, setSe, setSeEventBank, sebTransfer, iopVoiceTransfer, calcSe3D),
+ * SE_BANK (background, footstep, object and weapon banks), SE3D::init.
+ * Connections: dk::BGM and dk::BGSE sit on top of it; the old source was ohori/sound.cpp.
+ */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

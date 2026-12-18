@@ -1,3 +1,11 @@
+/*
+ * System overview: Jiminy's Journal treasure page (Tz::JmTreasure).
+ * What it does in the game: builds the lists of treasures, puzzle pieces and navigation entries
+ * found per world, marks new entries, shows piece info and help text, and moves the cursor.
+ * Main functions: Tz::JmTreasure (Init, Setup, Control, Exit, GetTreasureList, GetPieceList,
+ * GetNaviList, SetupPieceInfo, CtrlPieceInfo, AdjustCurPos), Tz::JmDiagram::UpdateGra.
+ * Connections: Tz::JmNewInfo (new/seen marks), Tz::Jiminy::AreaWorld2JmWorld, Tz::JmPuzzle.
+ */
 // Linked unit 0x002a1d38-0x002a3318 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

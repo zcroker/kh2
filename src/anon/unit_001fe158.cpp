@@ -15,7 +15,7 @@ struct Tex { u8 pad[16]; u32 bits; u8 pad2[16]; };
 extern s32 ppp_stop asm("ppp_stop");
 extern Gs* ppp_part_mng asm("ppp_part_mng");
 extern Gs* ppp_data_header asm("ppp_data_header");
-extern u8* D_01d9eaa4 asm("D_01d9eaa4");
+extern u8* ppp_model_packet_last asm("ppp_model_packet_last");
 union IdU { s32 v; u8 c; };
 union TagU { u64 v; u8 c; };
 union PkU { u8* p; u8 c; };
@@ -40,15 +40,15 @@ void func_001fe158(u8* o, Req* r, Ctx* c)
     {
         s32 off = r->tex * 36;
         u32 frame = r->frame * 4;
-        u8* p = D_01d9eaa4 + 16;
+        u8* p = ppp_model_packet_last + 16;
         u32 bits = ((Tex*)(ppp_data_header->ent + off))->bits;
         u8* q;
         sceGsSetDefLoadImage(p, ((bits >> 5) & 0x3fff) + frame, 4, (bits >> 19) & 0xf, 0, 0, 16, 16);
         ((TagU*)(p + 80))->v = 0x0800000000008100ULL;
-        q = ((PkU*)&D_01d9eaa4)->p;
+        q = ((PkU*)&ppp_model_packet_last)->p;
         clut256_fill_gradient(r->sx, r->sy, q + 112, m->x);
-        dma_pri_list_add(D_01d9eaa4, 263, 0, 0);
-        ((PkU*)&D_01d9eaa4)->p = q + 4208;
+        dma_pri_list_add(ppp_model_packet_last, 263, 0, 0);
+        ((PkU*)&ppp_model_packet_last)->p = q + 4208;
         ppp_draw_model_with_flags(r->tex, o + c->idx->f0 + 160, frame, 0, 0, (r->b29 | r->b33) | (r->b31 | r->b30) | r->b32, o + c->idx->f12 + 160);
     }
 }
@@ -82,7 +82,7 @@ struct Tex1fe398 { u8 pad[16]; u32 bits; u8 pad2[16]; };
 extern s32 ppp_stop asm("ppp_stop");
 extern Gs1fe398* D_01d9e6e0_x14106 asm("ppp_part_mng");
 extern Gs1fe398* D_01d9e6e4_x14107 asm("ppp_data_header");
-extern u8* D_01d9eaa4 asm("D_01d9eaa4");
+extern u8* ppp_model_packet_last asm("ppp_model_packet_last");
 union IdU1fe398 { s32 v; u8 c; };
 union TagU1fe398 { u64 v; u8 c; };
 union PkU1fe398 { u8* p; u8 c; };
@@ -118,15 +118,15 @@ void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c)
     {
         s32 off = r->tex * 36;
         u32 frame = r->frame * 4;
-        u8* p = D_01d9eaa4 + 16;
+        u8* p = ppp_model_packet_last + 16;
         u32 bits = ((Tex1fe398*)(D_01d9e6e4_x14107->ent + off))->bits;
         u8* q;
         sceGsSetDefLoadImage(p, ((bits >> 5) & 0x3fff) + frame, 4, (bits >> 19) & 0xf, 0, 0, 16, 16);
         ((TagU1fe398*)(p + 80))->v = 0x0800000000008100ULL;
-        q = ((PkU1fe398*)&D_01d9eaa4)->p;
+        q = ((PkU1fe398*)&ppp_model_packet_last)->p;
         clut256_fill_gradient(r->sx, r->sy, q + 112, m->x);
-        dma_pri_list_add(D_01d9eaa4, 263, 0, 0);
-        ((PkU1fe398*)&D_01d9eaa4)->p = q + 4208;
+        dma_pri_list_add(ppp_model_packet_last, 263, 0, 0);
+        ((PkU1fe398*)&ppp_model_packet_last)->p = q + 4208;
         func_00222d40_x14115(r->tex, o + c->idx->f0 + 160, frame, (s32)m->y, (s32)m->z, (r->b56 | r->b60) | (r->b58 | r->b57) | r->b59, o + c->idx->f12 + 160);
     }
 }
@@ -202,7 +202,7 @@ struct Arg1 { u8 pad[4]; s32 id; u8 pad8[4]; u8 bc, bd, be, bf, b10; };
 struct Arg2 { u8 pad[0xc]; s32* offs; };
 extern Tbl* ppp_data_header asm("ppp_data_header");
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 func_0021d048(u8*, Prm*, s32) asm("func_0021d048");
 /*TARGET 001fe798*/
 void pppDrawShapeXDraw(u8* base, Arg1* a, Arg2* b) asm("pppDrawShapeXDraw");
@@ -230,10 +230,10 @@ void pppDrawShapeXDraw(u8* base, Arg1* a, Arg2* b) {
     u32 kk = n0->idx * 8;
     Rec* q = (Rec*)(d + kk);
     s32 of = q->off;
-    p.v14 = D_01d9eaa4;
+    p.v14 = ppp_model_packet_last;
     s32 eb = e->b;
     u8* aa = d + of;
-    D_01d9eaa4 = func_0021d048(aa, &p, eb);
+    ppp_model_packet_last = func_0021d048(aa, &p, eb);
 }
 }  // namespace n001fe798
 

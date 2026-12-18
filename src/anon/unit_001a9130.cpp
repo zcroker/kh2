@@ -1,3 +1,13 @@
+/*
+ * System overview: drawing message text (YS::MESSAGEDRAW) plus object data and save flag helpers.
+ * What it does in the game: lays out and draws dialogue text in a window: font size, line space,
+ * alignment, pages, italic letters and space widths; checks if the window is open.
+ * Main functions: YS::MESSAGEDRAW (Draw, draw_line, draw_letter, AlignDrawPos, set_window,
+ * set_font_size, set_line_space, set_page), YS::FONT width helpers and italic packets,
+ * YS::MESSAGE style and page size, YS::OBJDATA (set, clear, reset, start_model_effect) and
+ * YS::SAVEFLAG Set/Check.
+ * Connections: part of the YS file 0x1a8618-0x1abad8; windows in yasui/libys/window_obj.h.
+ */
 // Linked unit 0x1a9130-0x1aa980 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

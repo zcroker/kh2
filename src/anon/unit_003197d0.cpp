@@ -1,3 +1,14 @@
+/*
+ * System overview: linkonce (inline and template) copies gathered by the linker after the toolchain
+ * libraries, one namespace per old matched source.
+ * What it holds: constructors, destructors and small helpers of dk sprites, gauges (party, player,
+ * friend, enemy, gauge one), FACE, LockOn, COMMAND_ONE and COMMAND_DRAW, the treasure box and
+ * treasure event info panels (TREASURE_INFO_BASE assignment), plus party/battle object helpers
+ * (YS__PARTY__create_attack_obj, YS__STDOBJ__attack_combo_start, YS::VOICE vtables, kn::Friend).
+ * Also: small bar archive helpers (bar_find_nth, bar_count_type, bar_collect_type25_entries).
+ * Connections: layouts in harata/libdk/command_draw_obj.h, lockon_obj.h and the yasui/libys object
+ * headers.
+ */
 // Linked unit 0x003197d0: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"

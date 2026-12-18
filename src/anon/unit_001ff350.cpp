@@ -21,11 +21,11 @@ struct Ctx { u8 p[12]; s32* ofs; };
 struct Draw { u16 f0; u16 flags; u8 rgba[4]; u16 f8, fa, fc, fe; M* mtx; s32 f14; u8 f18; u8 p19[3]; s32 f1c; u8 pad[16]; };
 extern G4* ppp_data_header asm("ppp_data_header");
 extern G8* ppp_cur_pobj asm("ppp_cur_pobj");
-extern M D_01d9e730 asm("D_01d9e730");
+extern M ppp_camera_matrix asm("ppp_camera_matrix");
 extern M ppp_view_matrix asm("ppp_view_matrix");
 extern M ppp_proj_matrix asm("ppp_proj_matrix");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
-extern f32 D_00354be0[] asm("D_00354be0");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
+extern f32 ppp_part_scale[] asm("ppp_part_scale");
 void sceVu0SubVector(V*, V*, V*) asm("sceVu0SubVector");
 void sceVu0DivVector(V*, V*, f32) asm("sceVu0DivVector");
 void sceVu0CopyMatrix(M*, M*) asm("sceVu0CopyMatrix");
@@ -153,12 +153,12 @@ void func_001ff350(u8* o, Prm* p, Ctx* c)
     if (!p->draw) goto next;
     for (;;) {
         vftoi_rgba(dr.rgba, &col);
-        vscale_xyz(&pm->r[0], &mc.r[0], w * D_00354be0[0]);
-        vscale_xyz(&mw.r[1], &mc.r[1], w * D_00354be0[1]);
-        if (p->world) vapply(&mw.r[3], &D_01d9e730, &pos); else vapply(&mw.r[3], &ppp_view_matrix, &pos);
+        vscale_xyz(&pm->r[0], &mc.r[0], w * ppp_part_scale[0]);
+        vscale_xyz(&mw.r[1], &mc.r[1], w * ppp_part_scale[1]);
+        if (p->world) vapply(&mw.r[3], &ppp_camera_matrix, &pos); else vapply(&mw.r[3], &ppp_view_matrix, &pos);
         vmulmat(pm, &ppp_proj_matrix, pm);
-        dr.f14 = D_01d9eaa4;
-        D_01d9eaa4 = func_0021d048(spr, &dr, e->f4);
+        dr.f14 = ppp_model_packet_last;
+        ppp_model_packet_last = func_0021d048(spr, &dr, e->f4);
     next:
         if (cnt == 0) return;
         vsub(&col, &col, &step);

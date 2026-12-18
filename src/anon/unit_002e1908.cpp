@@ -1,3 +1,14 @@
+/*
+ * System overview: path-driven minigames (Ti::MG_EHSidecar and Ti::MG_ALEscape).
+ * What it does in the game: moves the player along a map path (next/previous point, correct the
+ * position, play/start a path), updates the path matrix and the minigame camera, and controls the
+ * magic carpet escape action (Ti::ACTION_AL_ESCAPE / ACTION_AL_ESCAPE_CARPET), probably the
+ * Agrabah carpet escape.
+ * Main classes: Ti::MG_EHSidecar, Ti::MG_ALEscape (AFP matrix steps), Ti::Afp (node world
+ * matrices), Ti::MapPathOpt (course count and info), Ti::MiniGame (base, create_task).
+ * Connections: the vtables and task tables at 0x362e80-0x362f48 and the rest of the code are
+ * in unit_002e2d18.cpp; minigame base in unit_002cf260.cpp.
+ */
 #include "../common/types.h"
 #include "unit_002e1908_structs.hpp"  // TiEHSidecar, TiCourseInfo
 #include "../yasui/libys/party_obj.h"  // YsPartyObj (flags_108, flags_588 of YS::OBJ)

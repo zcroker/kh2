@@ -1,3 +1,11 @@
+/*
+ * System overview: the status sheet (YS::SHEET), field layout only.
+ * What it models: the 0x268-byte stats record of a party member or enemy (YS::OBJ+0x48c): HP and
+ * max HP, MP and max MP, attack/wisdom/defence/AP (two copies), element rates, the Drive form,
+ * gauge and counts, plus the party parameters (YsPartyParam: combo limits, MP drive rate, damage
+ * to MP rate) and ability bits (YsPartyAbility).
+ * Main struct: YsSheet. Connections: read by party.cpp, friend.cpp, player.cpp and the HUD gauges.
+ */
 #pragma once
 // YS::SHEET (status sheet, 0x268 bytes = the pool element size; YS::OBJ+0x48c points at one):
 // the one shared field layout.

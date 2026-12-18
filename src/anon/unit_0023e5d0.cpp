@@ -1,3 +1,13 @@
+/*
+ * System overview: menu 3D objects (Tz::MenuObj) and layout playback (Tz::Layout).
+ * What it does in the game: places and animates 3D models inside menus (rotation, scale,
+ * colour, hidden parts, sync with a sprite or layout message, bone matrices) and steps menu
+ * layouts to their next sequence number.
+ * Main functions: Tz::MenuObj (SetAction, SetRotX/Y, GetRot, SetScale, SetColor, SetHidePart/
+ * SetHidePartAll, SetSyncPos/SetSyncSprite/SetSyncLayMsg, SwapObj, isActive), Tz::Layout
+ * (update, End, setNextNum, isChgNext), Tz::DrawObj::GetBoneMatrix.
+ * Connections: YI::LAYOUT draws the layouts; old sources tozawa/menu_obj.cpp and layout.cpp.
+ */
 // Linked unit 0x0023e5d0-0x0023f5b8: Tz::MenuObj, Tz::Layout, Tz::LayMsg update/draw (gap functions written here).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

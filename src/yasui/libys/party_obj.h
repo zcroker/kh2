@@ -1,3 +1,11 @@
+/*
+ * System overview: the party member object (YS::PARTY), field layout only.
+ * What it models: the shared part of Sora and the allies, as party.cpp uses it: voice handle,
+ * star (invincible) time, combo count, an embedded YS::VOICE, and the item used by ITEM_EFFECT.
+ * Main structs: YsPartyObj (a YsObj), YsPlayerC (the controller object at +0x00c), YsPartyRec130,
+ * YsPartyPref.
+ * Connections: player_obj.h and friend_obj.h extend it; stats live in the YS::SHEET (sheet_obj.h).
+ */
 #pragma once
 
 #include "../../common/types.h"

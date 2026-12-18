@@ -176,7 +176,7 @@ u64 gs_alpha_for_blend_mode(u32 blendMode, u32 flag, u8 alpha) {
 namespace n00109fe8 {
 extern u8 D_00340ed0[3] asm("D_00340ed0");
 extern u32 D_00340ed4 asm("D_00340ed4");
-extern u64 D_00340ed8[] asm("D_00340ed8");
+extern u64 kn_vu1draw_context[] asm("kn_vu1draw_context");
 struct N7;
 typedef void (*CB7)(N7*, s32);
 struct N7 { u32* w0; u32 w4; u32 w8; u32 w12; N7* next; u8 pad20[4]; u32 w24; u8 b28, b29, b30, b31, b32, b33, b34; u8 pad35[5]; u64 d40; u64 d48; u8 pad56[24]; CB7 cb80; CB7 cb84; };
@@ -193,7 +193,7 @@ void vu1draw_draw_model_list(N7* n) {
       if ((s8)n->b31 < 0) {
         s32 a = gs_alpha_for_blend_mode(D_00340ed4, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->field_4, n->b31);
         s32 b = gs_test_for_blend_mode(D_00340ed4, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->field_4, n->b31);
-        kn__VU1DrawContext__setPacket(D_00340ed8, 63, n->d40, n->d48 & ~(1ull << 32), b, a,
+        kn__VU1DrawContext__setPacket(kn_vu1draw_context, 63, n->d40, n->d48 & ~(1ull << 32), b, a,
           ((u64)n->b32 << 0) | ((u64)n->b33 << 8) | ((u64)n->b34 << 16),
           ((u64)n->b28 << 0) | ((u64)n->b29 << 8) | ((u64)n->b30 << 16) | ((u64)n->b31 << 24) | ((u64)0x3f800000 << 32));
         u32* s = n->w0;
@@ -254,7 +254,7 @@ struct E10a1d0 {
     Cb10a1d0 post;
 };
 extern s32 D_00340ed4 asm("D_00340ed4");
-extern u8 D_00340ed8[] asm("D_00340ed8");
+extern u8 kn_vu1draw_context[] asm("kn_vu1draw_context");
 u32 f10a1d0_w(s32, s32, u8) asm("gs_alpha_for_blend_mode");
 u32 f10a1d0_h(s32, s32, u8) asm("gs_test_for_blend_mode");
 void kn__VU1DrawContext__setPacket(u8*, s32, u64, u64, u32, u32, u64, u64) asm("kn__VU1DrawContext__setPacket");
@@ -268,7 +268,7 @@ void vu1draw_draw_image_list(E10a1d0* e)
             if ((s8)e->a >= 0) {
                 u32 w = f10a1d0_w(D_00340ed4, e->img->l3->l4->id, e->a);
                 u32 h = f10a1d0_h(D_00340ed4, e->img->l3->l4->id, e->a);
-                kn__VU1DrawContext__setPacket(D_00340ed8, 63, e->alpha, e->test & ~((u64)1 << 32), h, w,
+                kn__VU1DrawContext__setPacket(kn_vu1draw_context, 63, e->alpha, e->test & ~((u64)1 << 32), h, w,
                               GS_SET_FOGCOL(e->fr, e->fg, e->fb), GS_SET_RGBAQ(e->r, e->g, e->b, e->a, 0x3f800000));
                 Img10a1d0* img = e->img;
                 if (e->pre) e->pre(e, 0);
@@ -282,7 +282,7 @@ void vu1draw_draw_image_list(E10a1d0* e)
                 if ((s8)e->a >= 0) kn__Vif1__addFlushTag();
                 u32 w = f10a1d0_w(D_00340ed4, e->img->l3->l4->id, e->a);
                 u32 h = f10a1d0_h(D_00340ed4, e->img->l3->l4->id, e->a);
-                kn__VU1DrawContext__setPacket(D_00340ed8, 63, e->alpha | ((u64)0xff << 56), e->test | ((u64)1 << 32), h, w,
+                kn__VU1DrawContext__setPacket(kn_vu1draw_context, 63, e->alpha | ((u64)0xff << 56), e->test | ((u64)1 << 32), h, w,
                               GS_SET_FOGCOL(e->fr, e->fg, e->fb), GS_SET_RGBAQ(e->r, e->g, e->b, e->a, 0x3f800000));
                 if (e->pre) e->pre(e, 1);
                 f10a1d0_draw(e->img, &e->f24, 1, e->f4, e->f8, e->f12);
@@ -396,23 +396,23 @@ void draw_buffers_reset(void) asm("draw_buffers_reset");
 extern void* D_0033cc78[5] asm("D_0033cc78");
 extern u8 D_00340ed0[3] asm("D_00340ed0");
 extern s32 D_00340ed4 asm("D_00340ed4");
-extern u8 D_00340ed8[] asm("D_00340ed8");
+extern u8 kn_vu1draw_context[] asm("kn_vu1draw_context");
 // Runs the scene passes over the four draw lists (pass id in D_00340ed4).
 void ctarget0_0010a618(void) asm("_Z17ctarget0_0010a618v");
 void ctarget0_0010a618(void) {
     draw_reset_bound_texture();  // set_global_3756_return
     to_109450_zero();  // to_109450_zero
     kn__Vif1__setDoubleBuffer(64);
-    kn__VU1DrawContext__setVU1DrawDefaultEnv(D_00340ed8);
-    kn__VU1DrawContext__setFogcol(D_00340ed8, (u64)D_00340ed0[0] | ((u64)D_00340ed0[1] << 8) | ((u64)D_00340ed0[2] << 16));
-    kn__VU1DrawContext__flush(D_00340ed8);
+    kn__VU1DrawContext__setVU1DrawDefaultEnv(kn_vu1draw_context);
+    kn__VU1DrawContext__setFogcol(kn_vu1draw_context, (u64)D_00340ed0[0] | ((u64)D_00340ed0[1] << 8) | ((u64)D_00340ed0[2] << 16));
+    kn__VU1DrawContext__flush(kn_vu1draw_context);
     if (D_0033cc78[0]) {
         D_00340ed4 = 1;
         vu1draw_draw_model_list(D_0033cc78[0]);
         D_00340ed4 = 2;
         vu1draw_draw_image_list(D_0033cc78[0]);
         register_static_buffer();
-        kn__VU1DrawContext__setPacketForce(D_00340ed8, 4, 0, 0, kn__VU1DrawContext__getTest(D_00340ed8), 0, 0, 0);
+        kn__VU1DrawContext__setPacketForce(kn_vu1draw_context, 4, 0, 0, kn__VU1DrawContext__getTest(kn_vu1draw_context), 0, 0, 0);
     }
     if (D_0033cc78[1]) {
         D_00340ed4 = 3;
@@ -420,7 +420,7 @@ void ctarget0_0010a618(void) {
         D_00340ed4 = 4;
         vu1draw_draw_image_list(D_0033cc78[1]);
         register_static_buffer();
-        kn__VU1DrawContext__setPacketForce(D_00340ed8, 4, 0, 0, kn__VU1DrawContext__getTest(D_00340ed8), 0, 0, 0);
+        kn__VU1DrawContext__setPacketForce(kn_vu1draw_context, 4, 0, 0, kn__VU1DrawContext__getTest(kn_vu1draw_context), 0, 0, 0);
     }
     D_00340ed4 = 5;
     vu1draw_draw_model_list(D_0033cc78[2]);
@@ -434,7 +434,7 @@ void ctarget0_0010a618(void) {
     vu1draw_flush_shadow_queue();
     D_00340ed4 = 11;
     vu1draw_draw_image_list(D_0033cc78[4]);
-    kn__VU1DrawContext__setSystemDefaultEnv(D_00340ed8);
+    kn__VU1DrawContext__setSystemDefaultEnv(kn_vu1draw_context);
     D_00340ed4 = 0;
     draw_buffers_reset();
 }

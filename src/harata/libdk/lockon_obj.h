@@ -1,3 +1,8 @@
+/*
+ * System overview: the lock-on marker (dk::LockOn), field layout only.
+ * What it models: one 0x380-byte marker from a pool of 9: a dk::Sprite3D base (its scale is the
+ * lock-on scale) and a second sprite. Class in lockon.hpp.
+ */
 #pragma once
 // Field layout of dk::LockOn (0x380 bytes, the stride of the pool of 9 made by dk::LockOn::init;
 // vtable dk_lock_on_vtable): a dk::Sprite3D base (0x000 to 0x1bf) and a second sprite at 0x1c0.

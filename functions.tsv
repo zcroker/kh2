@@ -6147,7 +6147,7 @@ D_00340000	00340000
 D_00340eac	00340eac
 D_00340ed0	00340ed0
 D_00340ed4	00340ed4
-D_00340ed8	00340ed8
+kn_vu1draw_context	00340ed8
 D_00340f30	00340f30
 D_00341698	00341698
 kn_friend_party_chara	00341708
@@ -6275,7 +6275,7 @@ D_0035e168	0035e168
 sa_musical_target_image	0035e298
 sa_musical_target_vtable	0035e2a8
 sa_musical_2d_work	0035e2e8
-D_0035e370	0035e370
+yi_mcard_cmd_type	0035e370
 yi_image_vtable	0035ead8
 yi_sprite_vtable	0035eae8
 yi_vibration_active	0035eb28
@@ -6444,7 +6444,7 @@ D_01c6cc60	01c6cc60
 D_01c6cd20	01c6cd20
 D_01d48c40	01d48c40
 D_01d48c44	01d48c44
-D_01d48cb0	01d48cb0
+ys_limit_instance	01d48cb0
 D_01d48dc0	01d48dc0
 ys_mission_work	01d48de8
 ys_mission_current	01d49320

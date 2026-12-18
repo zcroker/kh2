@@ -47,7 +47,7 @@ extern u8 D_0035de5c;
 extern u8 D_0035de54;
 extern u8 D_003710d0;
 extern u8 D_0035de2c;
-extern u8 D_0035e370;
+extern u8 yi_mcard_cmd_type;
 extern u8 yi_mcard_command_table;
 extern u8 D_00351604;
 extern u8 D_00351608;
@@ -208,7 +208,7 @@ extern u32 hbte_top_sel;
 extern u32 ttpt_top_sel;
 extern u32 D_0035edf4;
 extern u32 ttmy_sel;
-extern u32 D_0035ee10;
+extern u32 ttmy_sel_item;
 extern u32 cana_top_sel;
 extern u32 cana_layout;
 extern u32 D_0035ee7c;
@@ -10287,7 +10287,7 @@ void sa__EVENT__set_bin_seq_bgse(u8* a0);  // 0x00232d60: definition moved into 
 u32 event_motion_wk_find(u32 a0);  // 0x00232e18: definition moved into src/anon/unit_00231500.cpp
 
 void duplicate_unplaced_00236148() {
-    u32 idx = *(u32*)&D_0035e370;
+    u32 idx = *(u32*)&yi_mcard_cmd_type;
     void (*fn)() = *(void (**)())(((u8*)&yi_mcard_command_table) + (idx << 2));
     fn();
 }

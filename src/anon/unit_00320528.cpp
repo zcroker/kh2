@@ -1,3 +1,12 @@
+/*
+ * System overview: linkonce (inline and template) copies gathered by the linker after the toolchain
+ * libraries, one namespace per old matched source.
+ * What it holds: a constructor that clears fields and builds sub-objects at +0xbc, +0xe8, +0x190
+ * (x3), +0x22c and +0x260 (probably YS::MISSION, whose layout has those members), and
+ * constructors/destructors using the mission 2D, mission gauge, prize box, player command,
+ * party, enemy base and trplayer (probably the Tron player) vtables.
+ * Connections: layouts in yasui/libys/mission_obj.h, prizebox_obj.h and playercommand_obj.h.
+ */
 // Linked unit 0x00320528: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"

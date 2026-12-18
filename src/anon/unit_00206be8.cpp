@@ -70,8 +70,8 @@ extern Work206b* ppp_cur_pobj asm("ppp_cur_pobj");
 extern Bank206b* ppp_data_header asm("ppp_data_header");
 extern State206b* ppp_part_mng asm("ppp_part_mng");
 extern s32 ppp_stop asm("ppp_stop");
-extern u8* D_01d9eaa4 asm("D_01d9eaa4");
-extern FMTX206 D_01d9e730 asm("D_01d9e730");
+extern u8* ppp_model_packet_last asm("ppp_model_packet_last");
+extern FMTX206 ppp_camera_matrix asm("ppp_camera_matrix");
 extern FMTX206 ppp_proj_matrix asm("ppp_proj_matrix");
 extern f32 ppp_sin_table[] asm("ppp_sin_table");
 void sceVu0ApplyMatrix(f32* out, f32 (*m)[4], f32* in) asm("sceVu0ApplyMatrix");
@@ -136,7 +136,7 @@ void draw_lamp(List206b* list) {
         ppp_cur_pobj->view[2][2] = e->scale[2];
         sceVu0CopyMatrix(ppp_cur_pobj->world, ppp_cur_pobj->view);
         sceVu0CopyVector(ppp_cur_pobj->world[3], s->pos);
-        sceVu0ApplyMatrix(ppp_cur_pobj->view[3], D_01d9e730, s->pos);
+        sceVu0ApplyMatrix(ppp_cur_pobj->view[3], ppp_camera_matrix, s->pos);
         if (e->hasOffset) {
             sceVu0CopyMatrix(local, ppp_cur_pobj->view);
             local[3][0] += e->offset[0];
@@ -146,8 +146,8 @@ void draw_lamp(List206b* list) {
             p.localMtx = local;
         }
         sceVu0MulMatrix(ppp_cur_pobj->view, ppp_proj_matrix, ppp_cur_pobj->view);
-        p.packet = D_01d9eaa4;
-        D_01d9eaa4 = func_0021d048(data, &p, ref->x4);
+        p.packet = ppp_model_packet_last;
+        ppp_model_packet_last = func_0021d048(data, &p, ref->x4);
         if (ppp_stop != 0) continue;
         if (ppp_part_mng->flags & 0xff0000ff00ULL) continue;
         s->time += e->speed;

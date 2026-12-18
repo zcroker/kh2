@@ -109,18 +109,18 @@ s32 func_001050c8(void) asm("func_001050c8");
 void func_002cf268(void*, s32) asm("func_002cf268");
 struct SubQ_w8024 { s32 x; SubQ_w8024() { func_002cf268(this, 0); } };
 struct ElemQ_w8024 { s32 a; SubQ_w8024 b; s32 c[8]; ElemQ_w8024() : a(0) { c[0]=0; c[1]=0; c[2]=0; c[3]=0; c[4]=0; c[5]=0; c[6]=0; c[7]=0; } };
-extern s32 D_00361fa0 asm("D_00361fa0");
-extern ElemQ_w8024* D_00361fa4 asm("D_00361fa4");
+extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
+extern ElemQ_w8024* ti_mg_obj_members asm("ti_mg_obj_members");
 extern s32 D_00361fa8 asm("D_00361fa8");
 /*TARGET 002cf320*/
 void Ti__MGObj__alloc_work(s32 n) asm("Ti__MGObj__alloc_work");
 void Ti__MGObj__alloc_work(s32 n)
 {
-    D_00361fa0 = n;
+    ti_mg_obj_member_count = n;
     D_00361fa8 = 0;
-    D_00361fa4 = 0;
-    if (n > 0) D_00361fa4 = new (func_001050c8()) ElemQ_w8024[n];
-    else D_00361fa4 = 0;
+    ti_mg_obj_members = 0;
+    if (n > 0) ti_mg_obj_members = new (func_001050c8()) ElemQ_w8024[n];
+    else ti_mg_obj_members = 0;
 }
 }  // namespace n002cf320
 
@@ -128,8 +128,8 @@ void Ti__MGObj__alloc_work(s32 n)
 namespace n002cf3f8 {
 void Ti__MGObj__release_work(void) asm("_Z23Ti__MGObj__release_workjjjj");
 void func_00106450(u32) asm("func_00106450");
-extern u32 D_00361fa4 asm("D_00361fa4");
-extern u32 D_00361fa0 asm("D_00361fa0");
+extern u32 ti_mg_obj_members asm("ti_mg_obj_members");
+extern u32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
 /*TARGET 002cf3f8*/
 // 0x002bfd48: definition moved into src/anon/unit_002bebd0.cpp
 
@@ -137,9 +137,9 @@ void Ti__MGObj__release_work(void) asm("_Z23Ti__MGObj__release_workjjjj");
 // 0x002bfd48: definition moved into src/anon/unit_002bebd0.cpp
 
 void Ti__MGObj__release_work(void) {
-    if (D_00361fa4) func_00106450(D_00361fa4);
-    D_00361fa4 = 0;
-    D_00361fa0 = 0;
+    if (ti_mg_obj_members) func_00106450(ti_mg_obj_members);
+    ti_mg_obj_members = 0;
+    ti_mg_obj_member_count = 0;
 }
 }  // namespace n002cf3f8
 
@@ -245,8 +245,8 @@ u8* Ti__MGObj__appear(Params2cf* p)
 // 002cf638 (was src/anon/batch_w99.cpp)
 namespace n002cf638 {
 struct E2cf6 { u32 used; u8 obj[8]; u32 w12; u32 w16; u8 pad[16]; s32 w36; };
-extern s32 D_00361fa0 asm("D_00361fa0");
-extern E2cf6* D_00361fa4 asm("D_00361fa4");
+extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
+extern E2cf6* ti_mg_obj_members asm("ti_mg_obj_members");
 s32 func_002cf270(void*, s32) asm("func_002cf270");
 /*TARGET 002cf638*/
 // Scans the slot table; returns the index just past the last busy slot once n free slots were seen, or -1.
@@ -257,8 +257,8 @@ s32 Ti__MGObj__find_free_member_buffer(s32 n)
     s32 i;
     s32 cnt = 0;
     s32 last = 0;
-    for (i = 0; i < D_00361fa0; i++) {
-        E2cf6* e = &D_00361fa4[i];
+    for (i = 0; i < ti_mg_obj_member_count; i++) {
+        E2cf6* e = &ti_mg_obj_members[i];
         s32 ok = 0;
         if (!e->used || (e->w12 && func_002cf270(e->obj, 2))) ok = 1;
         else if (e->w16) ok = e->w36 < 1;
@@ -290,7 +290,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 struct Ref99 { u8 pad[36]; s32 ref; };
 struct Hdr99 { u32 type; u8 pad; u8 kind; };
 struct Node99 { u32 a; u8 sub[4]; s32 cat; u32* p; u32 f16; u32 b; Ref99* r0; Ref99* r1; u32 pad; s32 f36; };
-extern Node99* D_00361fa4 asm("D_00361fa4");
+extern Node99* ti_mg_obj_members asm("ti_mg_obj_members");
 extern s32 D_00361fb0[] asm("D_00361fb0");
 Hdr99* func_0016e920(u32) asm("func_0016e920");
 s32 Ti__MGObj__IsInitAppear(Hdr99*) asm("Ti__MGObj__IsInitAppear");
@@ -304,7 +304,7 @@ Node99* Ti__MGObj__append_member(u32 a, u32 b, u32* p, Ref99* r0, Ref99* r1)
     Hdr99* h = func_0016e920(*p);
     if (Ti__MGObj__IsInitAppear(h)) return 0;
     s32 idx = func_002cf638_115228(1);
-    Node99* n = D_00361fa4 + idx;
+    Node99* n = ti_mg_obj_members + idx;
     n->a = a;
     n->b = b;
     n->p = p;
@@ -336,12 +336,12 @@ namespace n002cf8c0 {
 // --- 002cf8c0
 union U2cf { u32 w; u16 h[2]; };
 struct S2cf { u32 a; u32 b; u32 c; u32 d; U2cf* e; u32 f; u32 pad[3]; u32 g; };
-extern S2cf* D_00361fa4 asm("D_00361fa4");
+extern S2cf* ti_mg_obj_members asm("ti_mg_obj_members");
 void Ti__LFlag__set(u32*, int, int) asm("Ti__LFlag__set");
 /*TARGET 002cf8c0*/
 S2cf* Ti__MGObj__append_member_from_zone(int idx, u32 a, u32 b, U2cf* c) asm("Ti__MGObj__append_member_from_zone");
 S2cf* Ti__MGObj__append_member_from_zone(int idx, u32 a, u32 b, U2cf* c) {
-    S2cf* e = &D_00361fa4[idx];
+    S2cf* e = &ti_mg_obj_members[idx];
     e->a = a;
     e->f = b;
     e->c = 0;
@@ -358,13 +358,13 @@ namespace n002cf938 {
 void YS__UNIT__InitMinigame(void) asm("YS__UNIT__InitMinigame");
 // 0x002c2168: definition moved into src/anon/unit_002c1e80.cpp
 
-extern s32 D_00361fa0 asm("D_00361fa0");
-extern u8* D_00361fa4 asm("D_00361fa4");
+extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
+extern u8* ti_mg_obj_members asm("ti_mg_obj_members");
 /*TARGET 002cf938*/
 void Ti__MGObj__reset_all_members(u8 on) asm("Ti__MGObj__reset_all_members");
 void Ti__MGObj__reset_all_members(u8 on) {  // count_entries_masked
-    if (on && D_00361fa4) {
-        for (s32 i = 0; i < D_00361fa0; i++) *(u32*)(D_00361fa4 + i * 40) = 0;
+    if (on && ti_mg_obj_members) {
+        for (s32 i = 0; i < ti_mg_obj_member_count; i++) *(u32*)(ti_mg_obj_members + i * 40) = 0;
     }
     YS__UNIT__InitMinigame();
 }
@@ -387,8 +387,8 @@ void Ti__LFlag__set(void*, s32, s32) asm("Ti__LFlag__set");
 void func_002cf2b0(void*, s32) asm("func_002cf2b0");
 void func_001444c8(void*, V4_2cf998*, V4_2cf998*) asm("func_001444c8");
 s32 func_002cec20(s32, void*) asm("func_002cec20");
-extern s32 D_00361fa0 asm("D_00361fa0");
-extern E2cf998* D_00361fa4 asm("D_00361fa4");
+extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
+extern E2cf998* ti_mg_obj_members asm("ti_mg_obj_members");
 extern s32 ti_mini_game_current asm("ti_mini_game_current");
 /*TARGET 002cf998*/
 void Ti__MGObj__exec_prepare(void) asm("Ti__MGObj__exec_prepare");
@@ -406,9 +406,9 @@ void Ti__MGObj__exec_prepare(void) {
     if (!func_002ceb28()) return;
     if (func_00197920()) return;
     i = 0;
-    if (D_00361fa0 <= 0) return;
+    if (ti_mg_obj_member_count <= 0) return;
     do {
-        e = &D_00361fa4[i];
+        e = &ti_mg_obj_members[i];
         if (e->on == 0) goto next;
         if (e->pos == 0) goto next;
         if (!func_002cf270(e->flags, 16)) goto next;
@@ -424,7 +424,7 @@ void Ti__MGObj__exec_prepare(void) {
         else func_002cf2b0(e->flags, 32);
     next:
         i++;
-    } while (i < D_00361fa0);
+    } while (i < ti_mg_obj_member_count);
 }
 }  // namespace n002cf998
 
@@ -453,8 +453,8 @@ struct Game2cfb30;
 struct Game2cfb30Vt { void* f[6]; s32 (*check)(Game2cfb30*, Ent2cfb30*); };
 struct Game2cfb30 { Game2cfb30Vt* vt; u8 pad[88]; s32 table; };
 struct Rec2cfb30 { u8 pad[16]; s16 time; };
-extern s32 D_00361fa0 asm("D_00361fa0");
-extern Ent2cfb30* D_00361fa4 asm("D_00361fa4");
+extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
+extern Ent2cfb30* ti_mg_obj_members asm("ti_mg_obj_members");
 extern s32 D_00361fa8 asm("D_00361fa8");
 extern Game2cfb30* ti_mini_game_current asm("ti_mini_game_current");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
@@ -482,8 +482,8 @@ void Ti__MGObj__exec_appear(void)
             if (o->balloons > 0) o->balloons--;
         }
     }
-    for (s32 i = 0; i < D_00361fa0; i++) {
-        Ent2cfb30* e = &D_00361fa4[i];
+    for (s32 i = 0; i < ti_mg_obj_member_count; i++) {
+        Ent2cfb30* e = &ti_mg_obj_members[i];
         if (!e->id) continue;
         if (!e->item) continue;
         if (g2cfb30_check(e->lflag, 2)) continue;

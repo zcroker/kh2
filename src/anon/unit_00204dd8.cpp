@@ -19,9 +19,9 @@ namespace n00204dd8 {
 struct EmG { f32 m[4][4]; f32 v[4]; u8* parts; u8* p84; u8* p88; s32 count; };
 struct CtxG { u8 pad0[12]; s32* off; };
 extern u8* ppp_data_header asm("ppp_data_header");
-extern f32 D_00354be0[3] asm("D_00354be0");
+extern f32 ppp_part_scale[3] asm("ppp_part_scale");
 extern f32 D_01d9e720[4] asm("D_01d9e720");
-extern f32 D_01d9e6f0[4][4] asm("D_01d9e6f0");
+extern f32 ppp_part_matrix[4][4] asm("ppp_part_matrix");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void fill_words(void*, s32, s32) asm("fill_words");
 void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
@@ -57,15 +57,15 @@ void func_00204dd8(u8* base, PppMbMtxDef* d, CtxG* c) {
         switch (d->birth_type) {
         case 1: case 3: case 5: case 7: case 9:
             sceVu0UnitMatrix(e->m);
-            vec3_scale_by_f12(D_00354be0[0], e->m[0], e->m[0]);
-            vec3_scale_by_f12(D_00354be0[1], e->m[1], e->m[1]);
-            vec3_scale_by_f12(D_00354be0[2], e->m[2], e->m[2]);
+            vec3_scale_by_f12(ppp_part_scale[0], e->m[0], e->m[0]);
+            vec3_scale_by_f12(ppp_part_scale[1], e->m[1], e->m[1]);
+            vec3_scale_by_f12(ppp_part_scale[2], e->m[2], e->m[2]);
             sceVu0CopyVector(e->m[3], D_01d9e720);
             e->m[3][3] = 1.0f;
             break;
         case 0: case 2: case 4: case 6: case 8:
         default:
-            sceVu0CopyMatrix(e->m, D_01d9e6f0);
+            sceVu0CopyMatrix(e->m, ppp_part_matrix);
             break;
         }
         void (*f)(u8*, EmG*, u8*, u8*) = megabirth_update;

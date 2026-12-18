@@ -8,7 +8,7 @@ struct PppMbMtxDef {
     u8 pad_0x0[0x1c];
     u16 count;         // 0x1c number of particles to allocate
     u8 pad_0x1e[8];
-    u8 birth_type;     // 0x26 odd: unit matrix scaled by D_00354be0, even: copy D_01d9e6f0
+    u8 birth_type;     // 0x26 odd: unit matrix scaled by ppp_part_scale, even: copy ppp_part_matrix
     u8 pad_0x27[0x71];
     f32 dir[3];        // 0x98 direction, normalised into the emitter's v[]
     u8 pad_0xa4[0x25];

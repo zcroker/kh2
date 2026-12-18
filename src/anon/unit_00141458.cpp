@@ -1,3 +1,13 @@
+/*
+ * System overview: the map collision file, dk::OctCollFile.
+ * What it does in the game: answers collision queries against the map: which polygon is under a
+ * point (getOnPolygon, probeFloor), line intersection and line-crosses-polygon, select polygons
+ * in a box, normals, planes and attributes, group masks and a transform matrix.
+ * Main functions: dk::OctCollFile::createPolygon/createPolygonSe, getPolygon, getNormal,
+ * getPlane, getBoundingBox, intersectLine, selectPolygon/selectDownAllPolygon, isExistPolygon,
+ * setGroupMask, setMatrix, plus bounding box quantize/dequantize and MtxCopy/MtxInverse.
+ * Connections: the draw side of the octree is dk::OctDrawFile (harata/libdk/octfile_obj.h).
+ */
 // Linked unit 0x141458-0x142c90 (dk octree collision file: model ctor pair, dk::OctCollFile, queries).
 // Starts at the unwritten C2 ctor 0x141458, after the previous file's D stub at 0x141438; ends with __tcf_0
 // (0x142c88) of the local static in 0x142208. Flags: -G0 -fno-strict-aliasing -fmove-all-movables.

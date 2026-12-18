@@ -1,3 +1,10 @@
+/*
+ * System overview: the ally object (YS::FRIEND: Donald, Goofy, guest members), field layout only.
+ * What it models: a YS::PARTY with friend fields after it, as friend.cpp uses them: weapons,
+ * follow angle offset and stun timer; plus the records it reads (YsFriendRec stun time,
+ * YsFriendCfg auto-heal interval, YsFriendEntry party part, YsFriendInfo, YsFriendSub flags).
+ * Main struct: YsFriendObj.
+ */
 #pragma once
 
 #include "../../common/types.h"

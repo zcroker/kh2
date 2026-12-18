@@ -296,7 +296,7 @@ struct W291Q28 { u8 pad[8]; u64 flags; };
 // 0x0025b050: definition moved into src/anon/unit_002588e8.cpp
 
 extern W291P28* D_0035f2b4 asm("D_0035f2b4");
-extern W291T28 D_003742c8[] asm("D_003742c8");
+extern W291T28 cm_tutorial_table[] asm("cm_tutorial_table");
 W291Q28* func_00167f18(s32) asm("func_00167f18");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 entry416_by_masked_index(s32) asm("entry416_by_masked_index");
@@ -328,7 +328,7 @@ void Tz__CmTutorial__Ctrl()
         if (i + 1 >= p->b13)
             r = func_00283618();
         else
-            r = entry416_by_masked_index(D_003742c8[p->a[i]].f6 != D_003742c8[p->a[i + 1]].f6);  // entry416_by_masked_index
+            r = entry416_by_masked_index(cm_tutorial_table[p->a[i]].f6 != cm_tutorial_table[p->a[i + 1]].f6);  // entry416_by_masked_index
         if (r) return;
         func_00284048();
         D_0035f2b4->b14++;
@@ -381,7 +381,7 @@ extern s32 D_0035ef68 asm("D_0035ef68");
 extern s32 D_0035ef64 asm("D_0035ef64");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern char D_00374250[] asm("D_00374250");
-extern Ent283 D_003742c8[] asm("D_003742c8");
+extern Ent283 cm_tutorial_table[] asm("cm_tutorial_table");
 extern u16 D_00374318[] asm("D_00374318");
 /*TARGET 002833f8*/
 void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
@@ -403,7 +403,7 @@ void Tz__CmTutorial__CreateList(void) {
         ((CmTutorialWork*)cm_tutorial_work)->page.align_type = 2;
     }
     u8* o = cm_tutorial_work + 416;
-    ((DkSpriteMessage*)o)->text = u_tail4_00192048_283(D_00374318[D_003742c8[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
+    ((DkSpriteMessage*)o)->text = u_tail4_00192048_283(D_00374318[cm_tutorial_table[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
 }
 }  // namespace n002833f8
 
@@ -501,7 +501,7 @@ struct St283790 { u8 pad[4]; s8 list[9]; s8 n; s8 cur; };
 extern u8* cm_tutorial_work asm("cm_tutorial_work");
 extern St283790* D_0035f2b4 asm("D_0035f2b4");
 extern u32 camp_menu_lay asm("camp_menu_lay");
-extern Ent283790 D_003742c8[] asm("D_003742c8");
+extern Ent283790 cm_tutorial_table[] asm("cm_tutorial_table");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 static inline void SetFlag283790(u8* p) { ((Sub283790*)p)->flags |= 8; }
 u32 func_0023f1b0(u32) asm("func_0023f1b0");
@@ -523,7 +523,7 @@ void Tz__CmTutorial__CreateGra(void)
         SetFlag283790(b + 1312);
     }
     St283790* s = D_0035f2b4;
-    if (s->cur + 1 < s->n) same = D_003742c8[s->list[s->cur]].g == D_003742c8[s->list[s->cur + 1]].g;
+    if (s->cur + 1 < s->n) same = cm_tutorial_table[s->list[s->cur]].g == cm_tutorial_table[s->list[s->cur + 1]].g;
     if (!dk_obj2d_is_registered(cm_tutorial_work + 1696) && same) {
         u32 v = func_0023c4b8(func_0023f1b0(camp_menu_lay), 0);
         b = cm_tutorial_work;
@@ -623,16 +623,16 @@ Lend:
 namespace n00283ab8 {
 // ---- unit 16 (i.cpp)
 struct U16_ShopEnt { u8 pad[4]; u16 id; u8 type; u8 pad2; };
-extern U16_ShopEnt D_003742c8[] asm("D_003742c8");
+extern U16_ShopEnt cm_tutorial_table[] asm("cm_tutorial_table");
 s32 func_00181500(u32) asm("func_00181500");
 /*TARGET 00283ab8*/
 s32 Tz__CmTutorial__isDrawType(s32 type) asm("Tz__CmTutorial__isDrawType");
 s32 Tz__CmTutorial__isDrawType(s32 type) {
     s32 i;
     s32 found = 0;
-    for (i = 0; D_003742c8[i].id != 0; i++) {
-        if (type == -1 || D_003742c8[i].type == type) {
-            if (func_00181500(D_003742c8[i].id)) { found = 1; break; }
+    for (i = 0; cm_tutorial_table[i].id != 0; i++) {
+        if (type == -1 || cm_tutorial_table[i].type == type) {
+            if (func_00181500(cm_tutorial_table[i].id)) { found = 1; break; }
         }
     }
     return found;
@@ -646,15 +646,15 @@ s32 func_00258048() asm("func_00258048");
 s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 s32 func_00181500(u16) asm("func_00181500");
 struct W1595Rec { s32 a; u16 id; u16 b; };
-extern W1595Rec D_003742c8[] asm("D_003742c8");
+extern W1595Rec cm_tutorial_table[] asm("cm_tutorial_table");
 /*TARGET 00283b78*/
 s32 Tz__CmTutorial__isNewGet(void) asm("Tz__CmTutorial__isNewGet");
 s32 Tz__CmTutorial__isNewGet(void) {
     s32 r = 0;
     u8* st = (u8*)func_00258048();
     if (!Tz__CmTutorial__isDrawType(-1)) return 0;
-    for (u32 i = 0; D_003742c8[i].id != 0; i++) {
-        if (func_00181500(D_003742c8[i].id) && !w1595_TestBit((u32*)(st + 200), i)) { r = 1; break; }
+    for (u32 i = 0; cm_tutorial_table[i].id != 0; i++) {
+        if (func_00181500(cm_tutorial_table[i].id) && !w1595_TestBit((u32*)(st + 200), i)) { r = 1; break; }
     }
     return r;
 }
@@ -664,7 +664,7 @@ s32 Tz__CmTutorial__isNewGet(void) {
 namespace n00283c50 {
 /* 00283c50 */
 struct E8b283c50 { u32 a; u16 id; u16 b; };
-extern E8b283c50 D_003742c8[] asm("D_003742c8");
+extern E8b283c50 cm_tutorial_table[] asm("cm_tutorial_table");
 s32 func_00181500(u16) asm("func_00181500");
 struct Sv283c50 { u8 pad[200]; u32 bits[1]; };
 Sv283c50* func_00258048() asm("func_00258048");
@@ -673,8 +673,8 @@ void Tz__CmTutorial__UpdateSram(void) asm("Tz__CmTutorial__UpdateSram");
 void Tz__CmTutorial__UpdateSram(void) {
     u32 i = 0;
     Sv283c50* sv = func_00258048();
-    while (D_003742c8[i].id) {
-        if (func_00181500(D_003742c8[i].id)) {
+    while (cm_tutorial_table[i].id) {
+        if (func_00181500(cm_tutorial_table[i].id)) {
             u32 m = 1 << (i & 31);
             u32* w = (u32*)((i >> 5) * 4 + (u32)sv->bits);
             if (!(*w & m)) *w |= m;
@@ -697,7 +697,7 @@ struct T446
   u8 kind;
   u8 pad;
 };
-extern T446 D_003742c8[] asm("D_003742c8");
+extern T446 cm_tutorial_table[] asm("cm_tutorial_table");
 extern u8 *D_0035f2b4 asm("D_0035f2b4");
 u8* func_00258048(void) asm("func_00258048");
 void memset(void *, s32, s32) asm("memset");
@@ -714,13 +714,13 @@ void Tz__CmTutorial__GetDrawList(s32 kind)
   s32 n = 0;
   u8 *save = func_00258048();
   memset(D_0035f2b4 + 4, 0, 9);
-  for (; (&D_003742c8[i])->id != 0; i++)
+  for (; (&cm_tutorial_table[i])->id != 0; i++)
   {
-    if ((kind != (-1)) && (D_003742c8[i].kind != kind))
+    if ((kind != (-1)) && (cm_tutorial_table[i].kind != kind))
     {
       continue;
     }
-    if (!func_00181500_c(D_003742c8[i].id))
+    if (!func_00181500_c(cm_tutorial_table[i].id))
     {
       continue;
     }
@@ -740,7 +740,7 @@ void Tz__CmTutorial__GetDrawList(s32 kind)
 // 00283e48 (was src/anon/batch_w37.cpp)
 namespace n00283e48 {
 struct E283 { u8 _0[6]; u8 kind; u8 _7; };
-extern E283 D_003742c8[] asm("D_003742c8");
+extern E283 cm_tutorial_table[] asm("cm_tutorial_table");
 extern s8* D_0035f2b4 asm("D_0035f2b4");
 void cmtutorial_fade_out_list(void) asm("cmtutorial_fade_out_list");
 void cmtutorial_fade_out_page(u32) asm("cmtutorial_fade_out_page");
@@ -753,7 +753,7 @@ void cmtutorial_next_page(void) {
         cmtutorial_fade_out_list();
         return;
     }
-    cmtutorial_fade_out_page(D_003742c8[p[i + 4]].kind != D_003742c8[p[i + 5]].kind);
+    cmtutorial_fade_out_page(cm_tutorial_table[p[i + 4]].kind != cm_tutorial_table[p[i + 5]].kind);
 }
 }  // namespace n00283e48
 

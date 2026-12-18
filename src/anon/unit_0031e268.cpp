@@ -1,3 +1,12 @@
+/*
+ * System overview: linkonce (inline and template) copies gathered by the linker after the toolchain
+ * libraries, one namespace per old matched source.
+ * What it holds: YS::TUTORIAL_PAUSE::update, menu::TutorialWidget::isClose, menu::Widget::unlink,
+ * object init and shadow flag helpers, entry pools and list unlinks, and destructors of the
+ * party, standard and battle objects, YS::VOICE, the magic attack object and the tutorial and
+ * base windows.
+ * Connections: window layouts in yasui/libys/window_obj.h; objects in yasui/libys/obj_obj.h.
+ */
 // Linked unit 0x0031e268: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"

@@ -219,11 +219,11 @@ struct E112 {
 } __attribute__((aligned(16)));
 extern "C" {
 extern void* D_0035dce0;
-extern void* D_0035dce4;
+extern void* sa_event_camera_wk;
 extern void* D_0035dce8;
-extern void* D_0035dcec;
-extern void* D_0035dcf0;
-extern E52* D_0035dcf4;
+extern void* sa_event_spline_wk;
+extern void* sa_event_read_wk;
+extern E52* sa_event_effect_wk;
 extern E64* D_0035dcf8;
 extern void* sa_event_entry_pool;
 extern E112* D_0035dd00;

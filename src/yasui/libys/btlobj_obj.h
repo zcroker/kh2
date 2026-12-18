@@ -1,3 +1,11 @@
+/*
+ * System overview: the battle object (YS::BTLOBJ), field layout only.
+ * What it models: enemies and other fighters, built on YS::STDOBJ. Main fields: the YS::TARGET
+ * record (0x9f4), YS::OBJ_ATTACK (0xa08), prizes carried and presents dropped on defeat, the
+ * hitback vector, the hit mark effect and the YS::LOCKON pointer (0xb40).
+ * Main struct: YsBtlObj; subclasses add fields past 0xb44.
+ * Connections: prize drops go through YS::PRIZE_CA and YS::PRIZEBOX (prizebox_obj.h).
+ */
 #pragma once
 // YS::BTLOBJ field layout (battle object: enemies and other fighters), on top of YS::STDOBJ.
 // The one shared definition; replaces YsBtlObj (unit_00185d10_obj.h), YsBtlObjAf4 (unit_0018f140_structs.hpp)

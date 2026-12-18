@@ -151,7 +151,7 @@ struct Obj { u8 pad[6]; u16 start; u16 end; };
 struct Ent { Obj* o; ClipRef* r; s32 w; };
 struct V4 { f32 x, y, z, w; };
 struct S2 { f32 a, b; };
-extern Ent* D_0035dcec asm("D_0035dcec");
+extern Ent* sa_event_spline_wk asm("sa_event_spline_wk");
 extern s32 sa_event_frame asm("sa_event_frame");
 extern f32 D_0035de1c asm("D_0035de1c");
 void YS__OBJ__is_valid(s32) asm("YS__OBJ__is_valid");
@@ -163,23 +163,23 @@ f32 sa__EVENT__calcValue_2(f32, void*, u32, s32) asm("sa__EVENT__calcValue_2");
 void sa__EVENT__spline_ctrl(void) asm("sa__EVENT__spline_ctrl");
 void sa__EVENT__spline_ctrl(void) {
     s32 i;
-    if (D_0035dcec != 0) {
+    if (sa_event_spline_wk != 0) {
         for (i = 0; i < 64; i++) {
-            Obj* o = D_0035dcec[i].o;
+            Obj* o = sa_event_spline_wk[i].o;
             if (o != 0) {
                 if (o->end < sa_event_frame) {
-                    D_0035dcec[i].o = 0;
-                    D_0035dcec[i].r = 0;
+                    sa_event_spline_wk[i].o = 0;
+                    sa_event_spline_wk[i].r = 0;
                 } else if (sa_event_frame >= o->start) {
                     V4 v; S2 s;
-                    Clip* c = D_0035dcec[i].r->clip;
+                    Clip* c = sa_event_spline_wk[i].r->clip;
                     if (event_spline_path_eval(sa__EVENT__calcValue_2(D_0035de1c * 0.5f - (f32)o->start, c->data, c->n, 0),
-                                      D_0035dcec[i].r->b, &v, &s) == 1) {
+                                      sa_event_spline_wk[i].r->b, &v, &s) == 1) {
                         s32 w;
                         v.w = 1.0f;
                         v.y = -v.y;
                         v.z = -v.z;
-                        w = D_0035dcec[i].w;
+                        w = sa_event_spline_wk[i].w;
                         YS__OBJ__is_valid(w);
                         func_0016ace0(w, &v);
                         func_0016aeb8(w, s.b);
@@ -274,22 +274,22 @@ struct E23a { A23* a; void* b; s32 c; };
 struct E23b { s32 f0; s32 f4; s32 f8; u8 pc[28]; };
 struct T23 { u32 p0; s16 s4; };
 struct E23c { T23* p; u32 x; };
-extern E23a* D_0035dcec asm("D_0035dcec");
+extern E23a* sa_event_spline_wk asm("sa_event_spline_wk");
 extern E23b* sa_event_entry_pool asm("sa_event_entry_pool");
 extern E23c* D_0035dce8 asm("D_0035dce8");
 /*TARGET 002308c8*/
 void sa__EVENT__set_bin_spline_seq(A23* a) asm("sa__EVENT__set_bin_spline_seq");
 void sa__EVENT__set_bin_spline_seq(A23* a) {
     for (s32 i = 0; i < 64; i++) {
-        if (D_0035dcec[i].a == 0) {
-            D_0035dcec[i].c = 0;
+        if (sa_event_spline_wk[i].a == 0) {
+            sa_event_spline_wk[i].c = 0;
             for (s32 j = 0; j < 96; j++) {
-                if (sa_event_entry_pool[j].f0 >= 0 && a->s4 == sa_event_entry_pool[j].f4) D_0035dcec[i].c = sa_event_entry_pool[j].f8;
+                if (sa_event_entry_pool[j].f0 >= 0 && a->s4 == sa_event_entry_pool[j].f4) sa_event_spline_wk[i].c = sa_event_entry_pool[j].f8;
             }
             for (s32 k = 0; k < 64; k++) {
                 if (D_0035dce8[k].p && D_0035dce8[k].p->s4 == a->u10) {
-                    D_0035dcec[i].a = a;
-                    D_0035dcec[i].b = &D_0035dce8[k];
+                    sa_event_spline_wk[i].a = a;
+                    sa_event_spline_wk[i].b = &D_0035dce8[k];
                     return;
                 }
             }
@@ -448,16 +448,16 @@ union GU230 { u32 v; u8 c; };
 union SH230 { s16 s; u16 h; u8 c; };
 struct S230 { u8 pad[4]; SH230 id; SH230 a; SH230 b; };
 struct E230 { s32 id; u16 a; u16 b; };
-extern GU230 D_0035dce4 asm("D_0035dce4");
+extern GU230 sa_event_camera_wk asm("sa_event_camera_wk");
 /*TARGET 00230d78*/
 void sa__EVENT__set_camera_seq(S230* s) asm("sa__EVENT__set_camera_seq");
 void sa__EVENT__set_camera_seq(S230* s) {
     for (s32 i = 0; i < 128; i++) {
-        E230* e = (E230*)(i * 8 + D_0035dce4.v);
+        E230* e = (E230*)(i * 8 + sa_event_camera_wk.v);
         if (e->id == -1) {
             e->id = s->id.s;
-            ((E230*)(i * 8 + D_0035dce4.v))->a = s->a.h;
-            ((E230*)(i * 8 + D_0035dce4.v))->b = s->b.h;
+            ((E230*)(i * 8 + sa_event_camera_wk.v))->a = s->a.h;
+            ((E230*)(i * 8 + sa_event_camera_wk.v))->b = s->b.h;
             return;
         }
     }

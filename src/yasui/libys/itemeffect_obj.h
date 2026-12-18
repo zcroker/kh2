@@ -1,3 +1,8 @@
+/*
+ * System overview: the item table entry as YS::ITEM_EFFECT reads it.
+ * What it models: YsItemEffectEntry (from YS__ITEM_TABLE__Get), mainly the effect started on the
+ * target when an item is used. Code in itemeffect.cpp.
+ */
 #pragma once
 // Data layouts used by itemeffect.cpp (YS::ITEM_EFFECT).
 #include "../../common/types.h"

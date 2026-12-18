@@ -449,8 +449,8 @@ func_001f2f78:
 	sq	$15,80($29)
 	mul.s	$f0,$f0,$f2
 	por	$14,$0,$0
-	lui	$15,%hi(D_00354be0)
-	lwc1	$f1,%lo(D_00354be0)($15)
+	lui	$15,%hi(ppp_part_scale)
+	lwc1	$f1,%lo(ppp_part_scale)($15)
 	mul.s	$f0,$f0,$f1
 	sq	$14,64($29)
 	beqz	$11,.L001f31b4
@@ -550,8 +550,8 @@ func_001f2f78:
 	lwc1	$f2,0($15)
 	sq	$14,160($29)
 	mul.s	$f0,$f0,$f2
-	lui	$15,%hi(D_00354be0)
-	lwc1	$f1,%lo(D_00354be0)($15)
+	lui	$15,%hi(ppp_part_scale)
+	lwc1	$f1,%lo(ppp_part_scale)($15)
 	mul.s	$f0,$f0,$f1
 	sq	$14,144($29)
 	beqz	$11,.L001f31b4
@@ -670,8 +670,8 @@ func_001f2f78:
 	li	$15,3
 	bnel	$14,$15,.L001f3054
 	lbu	$15,9($30)
-	lui	$15,%hi(D_01d9e730)
-	addiu	$15,$15,%lo(D_01d9e730)
+	lui	$15,%hi(ppp_camera_matrix)
+	addiu	$15,$15,%lo(ppp_camera_matrix)
 	lq	$8,0($15)
 	lq	$9,16($15)
 	lq	$10,32($15)
@@ -723,8 +723,8 @@ func_001f2f78:
 	sq	$9,16($29)
 	sq	$10,32($29)
 	sq	$11,48($29)
-	lui	$15,%hi(D_01d9e730)
-	addiu	$15,$15,%lo(D_01d9e730)
+	lui	$15,%hi(ppp_camera_matrix)
+	addiu	$15,$15,%lo(ppp_camera_matrix)
 	lqc2	$vf28,0($15)
 	lqc2	$vf29,16($15)
 	lqc2	$vf30,32($15)
@@ -756,8 +756,8 @@ func_001f2f78:
 	b	.L001f3054
 	lbu	$15,9($30)
 .L001f3a84:
-	lui	$15,%hi(D_01d9e730)
-	addiu	$15,$15,%lo(D_01d9e730)
+	lui	$15,%hi(ppp_camera_matrix)
+	addiu	$15,$15,%lo(ppp_camera_matrix)
 	lq	$8,0($15)
 	lq	$9,16($15)
 	lq	$10,32($15)

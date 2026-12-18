@@ -1,3 +1,14 @@
+/*
+ * System overview: model helpers in libkn, kn::ModelSKL (skinned models) and kn::ModelBG (map
+ * models).
+ * What it does in the game: shows and hides model parts, sets display flags, textures and
+ * texture fades, turns "stealth" (see-through) mode on and off, gives the bone hierarchy and DMA
+ * tag buffer size, and draws a BG model on a shadow.
+ * Main functions: kn::ModelSKL (showPart/hidePart, setDisplayFlag, setTexture, setTexfade,
+ * setStealth/resetStealth, getHrc, getDMATagBufferSize/setDMATagBuffer, getShadowData),
+ * kn::ModelBG (drawOnShadow, drawCommon), GS alpha/test setup per blend mode.
+ * Connections: called by YS::OBJ drawing code; the rest of kn::Model is in the other libkn units.
+ */
 // Linked unit 0x00120520-0x00121cc8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

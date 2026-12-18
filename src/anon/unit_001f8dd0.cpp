@@ -18,7 +18,7 @@ extern s32 ppp_stop asm("ppp_stop");
 extern G0* ppp_part_mng asm("ppp_part_mng");
 extern G4b* ppp_data_header asm("ppp_data_header");
 extern G8* ppp_cur_pobj asm("ppp_cur_pobj");
-extern V16 D_01d9e6f0 asm("D_01d9e6f0");
+extern V16 ppp_part_matrix asm("ppp_part_matrix");
 void sceVu0ApplyMatrix(V16*, V16*, V16*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyVector(V16*, V16*) asm("sceVu0CopyVector");
 // memcpy16
@@ -40,14 +40,14 @@ void pppKeShpTail2(A0* a, A1* b, A2* c)
     if (ppp_part_mng->f168 & 0xff0000ff00LL) return;
     e = (E2*)((u8*)a + *c->fc + 160);
     if (a->fc == 0 && a->f157 == 0) {
-        if (b->f35 != 0) { sceVu0ApplyMatrix(&tmp, &D_01d9e6f0, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
+        if (b->f35 != 0) { sceVu0ApplyMatrix(&tmp, &ppp_part_matrix, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
         else { sceVu0CopyVector(&tmp, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
         for (i = e->n, p = e->arr; i > 0; i--, p++) sceVu0CopyVector(p, &tmp);  // memcpy16
     }
     if (e->cur == 0) e->cur = e->n;
     e->cur--;
     if (b->f35 != 0) {
-        sceVu0ApplyMatrix(&e->arr[e->cur], &D_01d9e6f0, &ppp_cur_pobj->f64);
+        sceVu0ApplyMatrix(&e->arr[e->cur], &ppp_part_matrix, &ppp_cur_pobj->f64);
         e->arr[e->cur].w = 1.0f;
     } else {
         KeVu0CopyVecXYZ(&e->arr[e->cur], &ppp_cur_pobj->f64);  // vec3_copy

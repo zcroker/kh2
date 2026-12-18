@@ -54,7 +54,7 @@ struct ParD { u8 pad0[4]; s32 id; u8 b8, b9, b10, b11, b12, b13; u8 pad14[2]; f3
 struct CtxD { u8 pad0[12]; s32* off; };
 extern BankD* ppp_data_header asm("ppp_data_header");
 extern ViewD* ppp_cur_pobj asm("ppp_cur_pobj");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern f32 ppp_proj_matrix[4][4] asm("ppp_proj_matrix");
 s32 megabirth_model_can_update(EmD*, ParD*) asm("megabirth_model_can_update");
@@ -140,8 +140,8 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
             p.c[3] = a;
             *(s32*)&p.pos = (s32)(pt->x * 65536.0f);
             *((s32*)&p.pos + 1) = (s32)(pt->y * 65536.0f);
-            p.prev = D_01d9eaa4;
-            D_01d9eaa4 = ppp_model_make_packet(md, &p, ent->f32);
+            p.prev = ppp_model_packet_last;
+            ppp_model_packet_last = ppp_model_make_packet(md, &p, ent->f32);
         }
         if (w) w += 64;
         if (cl) cl++;

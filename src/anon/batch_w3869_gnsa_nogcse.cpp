@@ -32,7 +32,7 @@ extern s32 ppp_stop;
 extern Bank20d1d0* ppp_data_header;
 extern View20d1d0* ppp_cur_pobj;
 extern Blk20d1d0 ppp_proj_matrix;
-extern f32 D_00354be0[];
+extern f32 ppp_part_scale[];
 extern s32 D_00352be4, D_00352be8, D_00352bec, D_00352bf0, D_00352bf8, D_00352bfc;
 extern u64 D_00352c18;
 extern "C" {
@@ -81,7 +81,7 @@ void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
     id = e->id;
     r.p28 = ppp_data_header->tab[id].p28;
     fl.v = e->b22;
-    if (fl.v) r.f32_ = pos[0] * D_00354be0[0];
+    if (fl.v) r.f32_ = pos[0] * ppp_part_scale[0];
     else r.f32_ = pos[0];
     r.w36 = e->b21;
     r.w56 = ppp_cur_pobj->w144;

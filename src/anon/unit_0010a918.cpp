@@ -25,7 +25,7 @@ void kn__Vif1__addGsDirectPacket(void*, s32, s32) asm("kn__Vif1__addGsDirectPack
 extern u8 D_00340fd0 asm("D_00340fd0");
 extern u8 D_00341000 asm("D_00341000");
 extern u8 D_00341030 asm("D_00341030");
-extern u64 D_00340ed8[4] asm("D_00340ed8");
+extern u64 kn_vu1draw_context[4] asm("kn_vu1draw_context");
 void kn__VU1Draw__shadowEnv(s32 mode) asm("kn__VU1Draw__shadowEnv");
 void kn__VU1Draw__shadowEnv(s32 mode) {
     u64 scis = 0;
@@ -64,10 +64,10 @@ void kn__VU1Draw__shadowEnv(s32 mode) {
     kn__Vif1__setGsRegisterPacket(0x42, (1ULL << 39) | 0x44);
     kn__Vif1__setGsRegisterPacket(0x40, cl2);
     kn__Vif1__closeGsRegisterPacket(1);
-    D_00340ed8[0] = frame;
-    D_00340ed8[1] = zbuf;
-    D_00340ed8[2] = 0x5000d;
-    D_00340ed8[3] = (1ULL << 39) | 0x44;
+    kn_vu1draw_context[0] = frame;
+    kn_vu1draw_context[1] = zbuf;
+    kn_vu1draw_context[2] = 0x5000d;
+    kn_vu1draw_context[3] = (1ULL << 39) | 0x44;
 }
 }  // namespace n0010a918
 
@@ -262,7 +262,7 @@ void func_0010abf0(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx
 
 // 0010ae90 (from src/anon/tiny.cpp)
 namespace n0010ae90 {
-extern u32 D_00340ed8 asm("D_00340ed8");
+extern u32 kn_vu1draw_context asm("kn_vu1draw_context");
 // 001070c8: moved to src/naka/libkn/camera.cpp
 
 u32 kn__VU1Draw__getContext(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1Draw__getContext");
@@ -271,7 +271,7 @@ u32 kn__VU1Draw__getContext(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_34ed
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)&D_00340ed8;
+    return (u32)&kn_vu1draw_context;
 }
 }  // namespace n0010ae90
 

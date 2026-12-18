@@ -1,3 +1,10 @@
+/*
+ * System overview: the motion (animation) player embedded in every object, field layout only.
+ * What it models: YS::MOTION, 0x198 bytes at YS::OBJ+0x140: the current motion, queued motion
+ * requests (YsMotionReq: id, blend time, start frame, callback), sound effects started by motions
+ * (YsMotionSe) and the list links (YsMotionList).
+ * Connections: code is in motion.cpp and unit_00180408.cpp; included by obj_obj.h.
+ */
 #pragma once
 
 #include "../../common/types.h"

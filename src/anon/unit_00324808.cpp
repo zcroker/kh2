@@ -1,3 +1,13 @@
+/*
+ * System overview: linkonce (inline and template) copies gathered by the linker after the toolchain
+ * libraries, one namespace per old matched source.
+ * What it holds: constructors and destructors that set the vtables of the minigame players
+ * (Oarashi, jump and Hachimitsu (honey) players, the jump actions (probably Pooh) for the player,
+ * Roo and
+ * Tigger), the world map player, object widget and cameras, menu widgets and layout widgets,
+ * plus Tz::CmTutorial::Exit and list helpers.
+ * Connections: minigames in the ti units (unit_002cf260.cpp), world map in the worldmap units.
+ */
 // Linked unit 0x00324808: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"

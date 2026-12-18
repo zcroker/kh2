@@ -259,8 +259,8 @@ extern s32 D_01dae588[2] asm("D_01dae588");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_tail asm("yi_mcard_queue_tail");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
-extern s32 D_0035e36c asm("D_0035e36c");
-extern s32 D_0035e370 asm("D_0035e370");
+extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
+extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
 extern W8022_S420 D_01dae420 asm("D_01dae420");
 typedef struct W8022_438 { void* p; s32 a[12]; } W8022_438;
@@ -276,7 +276,7 @@ void YI__MCARD__Init(void) {
         D_01dae580[i] = 1;
         D_01dae588[i] = sceMcGetSlotMax(i);
     }
-    D_0035e370 = 0;
+    yi_mcard_cmd_type = 0;
     yi_mcard_cmd_step = 0;
     D_01dae420.x4 = 300;
     yi_mcard_queue_head = 0;
@@ -284,7 +284,7 @@ void YI__MCARD__Init(void) {
     yi_mcard_queue_serial = 1;
     D_01dae420.b = 0;
     mcard_port = 0;
-    D_0035e36c = 1;
+    yi_mcard_cmd_id = 1;
     mcard_slot = 0;
     D_01dae420.xc = 0;
     D_01dae420.x8 = 300;
@@ -321,10 +321,10 @@ void YI__MCARD__End(void* self) {}
 
 // 00233e60 (was src/ishi/mcard.cpp)
 namespace YI { // method 00233e60
-extern u32 D_0035e370 asm("D_0035e370");
+extern u32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 /*TARGET 00233e60*/
 u32 MCARD::isIdle() {
-    u32 v = D_0035e370;
+    u32 v = yi_mcard_cmd_type;
     return (v < 1u);
 }
 }  // YI
@@ -337,8 +337,8 @@ typedef struct Ent233e70 { s32 a; s32 b; u8 pad[24]; } Ent233e70;
 extern Ent233e70 yi_mcard_queue[64] asm("yi_mcard_queue");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_tail asm("yi_mcard_queue_tail");
-extern s32 D_0035e36c asm("D_0035e36c");
-extern s32 D_0035e370 asm("D_0035e370");
+extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
+extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 /*TARGET 00233e70*/
 s32 YI__MCARD__Sync(s32 id) asm("YI__MCARD__Sync");
 s32 YI__MCARD__Sync(s32 id) {
@@ -353,13 +353,13 @@ s32 YI__MCARD__Sync(s32 id) {
             if (yi_mcard_queue[c].b == id) goto F;
         }
     }
-    if (D_0035e370 != 0) {
-        if (D_0035e36c == id) { r = 1; goto RET; }
+    if (yi_mcard_cmd_type != 0) {
+        if (yi_mcard_cmd_id == id) { r = 1; goto RET; }
     }
     goto R0;
 Z:
     if (yi_mcard_queue_head != yi_mcard_queue_tail) goto F;
-    if (D_0035e370 == 0) goto R0;
+    if (yi_mcard_cmd_type == 0) goto R0;
 F:
     r = 1;
     goto RET;
@@ -376,8 +376,8 @@ struct Ent233f18 { s32 a; s32 b; u8 pad[24]; };
 extern Ent233f18 yi_mcard_queue[64] asm("yi_mcard_queue");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_tail asm("yi_mcard_queue_tail");
-extern s32 D_0035e36c asm("D_0035e36c");
-extern s32 D_0035e370 asm("D_0035e370");
+extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
+extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 void YI__MCARD__Control(void) asm("YI__MCARD__Control");
 void func_002f2508(s32) asm("func_002f2508");
 void func_00233f18(s32 id) asm("func_00233f18");
@@ -394,14 +394,14 @@ void func_00233f18(s32 id) {
                 goto retry;
             }
         }
-        if (D_0035e370 != 0 && D_0035e36c == id) {
+        if (yi_mcard_cmd_type != 0 && yi_mcard_cmd_id == id) {
             do {
                 YI__MCARD__Control();
                 func_002f2508(0);
-            } while (D_0035e370 != 0);
+            } while (yi_mcard_cmd_type != 0);
         }
     } else {
-        while (yi_mcard_queue_head != yi_mcard_queue_tail || D_0035e370 != 0) {
+        while (yi_mcard_queue_head != yi_mcard_queue_tail || yi_mcard_cmd_type != 0) {
             YI__MCARD__Control();
             func_002f2508(0);
         }
@@ -1162,16 +1162,16 @@ u32 MCARD::GetFileTableMax(s32 a0, s32 a1) {
 
 // 002349e8 (was src/anon/batch_w26.cpp)
 namespace n002349e8 {
-extern u32 D_0035e370 asm("D_0035e370");
+extern u32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 extern u32 D_01dae420[3] asm("D_01dae420");
 extern void (*D_01dae41c)(u32) asm("D_01dae41c");
-extern u32 D_0035e36c asm("D_0035e36c");
+extern u32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 /*TARGET 002349e8*/
 void func_002349e8(void) asm("func_002349e8");
 void func_002349e8(void) {
-    D_0035e370 = 0;
+    yi_mcard_cmd_type = 0;
     D_01dae420[2] = D_01dae420[1];
-    if (D_01dae41c) D_01dae41c(D_0035e36c);
+    if (D_01dae41c) D_01dae41c(yi_mcard_cmd_id);
 }
 }  // namespace n002349e8
 
@@ -1182,14 +1182,14 @@ extern "C" const s32 D_003713c0 = 42;
 // 00234a30 (was gap, then src/anon/asm_00234a30.s)
 namespace n00234a30 {
 /* Memory card request dispatcher: pops the next request from the 64-entry ring into the work globals
-   (D_0035e370 = request type, yi_mcard_cmd_step = step, D_0035e36c = request id); with an empty ring it runs the
+   (yi_mcard_cmd_type = request type, yi_mcard_cmd_step = step, yi_mcard_cmd_id = request id); with an empty ring it runs the
    periodic connection poll. Case 1 clears the step itself and returns (the stores are then scheduled in
    its own block; the shared `yi_mcard_cmd_step = 0` after the switch is only for the other cases). */
-extern s32 D_0035e36c asm("D_0035e36c");
+extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
 extern s32 D_01dae400 asm("D_01dae400");
 extern s32 D_01dae404 asm("D_01dae404");
-extern s32 D_01dae408 asm("D_01dae408");
+extern s32 yi_mcard_cmd_path asm("yi_mcard_cmd_path");
 extern s32 D_01dae40c asm("D_01dae40c");
 extern s32 D_01dae410 asm("D_01dae410");
 extern s32 D_01dae414 asm("D_01dae414");
@@ -1203,7 +1203,7 @@ struct McPoll { u8 on; s32 interval; s32 timer; s32 port; s32 slot; };
 extern McEnt yi_mcard_queue[64] asm("yi_mcard_queue");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_tail asm("yi_mcard_queue_tail");
-extern s32 D_0035e370 asm("D_0035e370");
+extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 extern McPoll D_01dae420 asm("D_01dae420");
 extern s32 D_01dae588[2] asm("D_01dae588");
 void func_00234a30(void) asm("func_00234a30");
@@ -1213,50 +1213,50 @@ void func_00234a30(void) {
         case 1: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 1;
+            yi_mcard_cmd_type = 1;
             yi_mcard_cmd_step = 0;
             D_01dae400 = 3;
             D_01dae404 = 0;
             mcard_port = e->a;
             mcard_slot = e->b;
             D_01dae41c = e->c;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             return; }
         case 2: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 2;
+            yi_mcard_cmd_type = 2;
             mcard_port = e->a;
             mcard_slot = e->b;
             D_01dae46c = e->c;
             D_01dae418 = e->d;
-            D_01dae408 = e->e;
+            yi_mcard_cmd_path = e->e;
             D_01dae41c = e->f;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 3: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 3;
+            yi_mcard_cmd_type = 3;
             mcard_port = e->a;
             mcard_slot = e->b;
-            D_01dae408 = e->c;
+            yi_mcard_cmd_path = e->c;
             D_01dae46c = e->d;
             D_01dae418 = e->e;
             D_01dae41c = e->f;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 4: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 4;
+            yi_mcard_cmd_type = 4;
             mcard_port = e->a;
             mcard_slot = e->b;
             D_01dae41c = e->c;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_cmd_step = 0;
             D_01dae400 = 0;
             D_01dae404 = 0;
@@ -1265,11 +1265,11 @@ void func_00234a30(void) {
         case 5: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 5;
+            yi_mcard_cmd_type = 5;
             mcard_port = e->a;
             mcard_slot = e->b;
             D_01dae41c = e->c;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_cmd_step = 0;
             D_01dae400 = 0;
             D_01dae404 = 0;
@@ -1278,93 +1278,93 @@ void func_00234a30(void) {
         case 6: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 6;
+            yi_mcard_cmd_type = 6;
             mcard_port = e->a;
             mcard_slot = e->b;
-            D_01dae408 = e->c;
+            yi_mcard_cmd_path = e->c;
             D_01dae41c = e->d;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 7: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 7;
+            yi_mcard_cmd_type = 7;
             mcard_port = e->a;
             mcard_slot = e->b;
-            D_01dae408 = e->c;
+            yi_mcard_cmd_path = e->c;
             D_01dae41c = e->d;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 8: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 8;
+            yi_mcard_cmd_type = 8;
             mcard_port = e->a;
             mcard_slot = e->b;
-            D_01dae408 = e->c;
+            yi_mcard_cmd_path = e->c;
             D_01dae410 = e->d;
             D_01dae414 = e->e;
             D_01dae41c = e->f;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 9: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 9;
+            yi_mcard_cmd_type = 9;
             mcard_port = e->a;
             mcard_slot = e->b;
-            D_01dae408 = e->c;
+            yi_mcard_cmd_path = e->c;
             D_01dae41c = e->d;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 10: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 10;
+            yi_mcard_cmd_type = 10;
             mcard_port = e->a;
             mcard_slot = e->b;
-            D_01dae408 = e->c;
+            yi_mcard_cmd_path = e->c;
             D_01dae410 = e->d;
             D_01dae414 = e->e;
             D_01dae41c = e->f;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 11: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 11;
+            yi_mcard_cmd_type = 11;
             mcard_port = e->a;
             mcard_slot = e->b;
-            D_01dae408 = e->c;
+            yi_mcard_cmd_path = e->c;
             D_01dae410 = e->d;
             D_01dae414 = e->e;
             D_01dae41c = e->f;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 12: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 12;
+            yi_mcard_cmd_type = 12;
             mcard_port = e->a;
             mcard_slot = e->b;
-            D_01dae408 = e->c;
+            yi_mcard_cmd_path = e->c;
             D_01dae40c = e->d;
             D_01dae41c = e->e;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             break; }
         case 13: {
             s32 t = yi_mcard_queue_tail;
             McEnt* e = &yi_mcard_queue[t];
-            D_0035e370 = 13;
+            yi_mcard_cmd_type = 13;
             D_01dae41c = e->a;
-            D_0035e36c = e->id;
+            yi_mcard_cmd_id = e->id;
             yi_mcard_queue_tail = (t + 1) & 63;
             return; }
         default: return;
@@ -1377,7 +1377,7 @@ void func_00234a30(void) {
         }
         s32 port = D_01dae420.port;
         s32 slot = D_01dae420.slot;
-        D_0035e370 = 1;
+        yi_mcard_cmd_type = 1;
         D_01dae420.timer = D_01dae420.interval;
         yi_mcard_cmd_step = 0;
         D_01dae400 = 0;

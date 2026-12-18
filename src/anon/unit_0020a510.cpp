@@ -15,7 +15,7 @@
 
 // 0020a510 (was src/anon/batch_w1673.cpp)
 namespace n0020a510 {
-extern u8 D_01d9e7b0[] asm("D_01d9e7b0");
+extern u8 ppp_camera_inv_matrix[] asm("ppp_camera_inv_matrix");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
 void memset(void*, s32, u32) asm("memset");
@@ -55,7 +55,7 @@ void megabirth_filter_emit(void* self, void* mv, void* itv, u8* buf) {
             "qmfc2 %0,$vf10\n" : "=r"(len) : "r"(it));
     } while (r < len);
     it->pos.w = 1.0f;
-    sceVu0ApplyMatrix(it, D_01d9e7b0, it);
+    sceVu0ApplyMatrix(it, ppp_camera_inv_matrix, it);
     birth(m, it, buf);
 }
 }  // namespace n0020a510

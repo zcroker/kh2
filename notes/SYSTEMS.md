@@ -150,3 +150,61 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | ti (anon unit) | `src/anon/unit_002d6f70.cpp` | Honey minigame (Ti::MGHachimitsu, 100 Acre Wood): course, camera, demo, collisions |
 | ts (anon unit) | `src/anon/unit_002e7b10.cpp` | More script trap functions (was ys/traps.cpp): target searcher, skateboard, Larxene, prizes |
 | ts (anon unit) | `src/anon/unit_002ecdb0.cpp` | Limit and special actions: Trinity shot, hover and Peter Pan limits, skateboard score |
+| harata/libdk (anon unit) | `src/anon/unit_0031b9e0.cpp` | Linkonce copies: HUD sprite/gauge/panel constructors, destructors and draw helpers |
+| harata/libdk (anon unit) | `src/anon/unit_003197d0.cpp` | Linkonce copies: HUD, command menu, lock-on and treasure info constructors/destructors |
+| sasa (anon unit) | `src/anon/unit_00321728.cpp` | Linkonce copies: musical combo/target, menu objects, Jiminy dictionary init, cache lookup |
+| yasui/libys (anon unit) | `src/anon/unit_0031f2f8.cpp` | Linkonce copies: message/tutorial window helpers, window object draw and destroy |
+| ti (anon unit) | `src/anon/unit_00324808.cpp` | Linkonce copies: minigame players, world map widgets/cameras, menu widget and tutorial exit |
+| yasui/libys (anon unit) | `src/anon/unit_0031e268.cpp` | Linkonce copies: tutorial pause, tutorial widget, party/battle object destructors |
+| yasui/libys (anon unit) | `src/anon/unit_00320528.cpp` | Linkonce copies: YS::MISSION constructor, mission 2D parts, prize box and command objects |
+| ti (anon unit) | `src/anon/unit_002e1908.cpp` | Aladdin carpet escape and sidecar path minigames: path following, cameras, AFP matrices |
+| harata/libdk (anon unit) | `src/anon/unit_00141458.cpp` | Octree collision file (dk::OctCollFile): polygons, floor probes, line hits, bounding boxes |
+| tz (anon unit) | `src/anon/unit_0026a900.cpp` | Camp menu Equipment page (weapons, armor, accessories, items) and Party page setup |
+| yasui/libys (anon unit) | `src/anon/unit_001a9130.cpp` | Message text drawing (YS::MESSAGEDRAW, fonts), object data and save flags |
+| tz (anon unit) | `src/anon/unit_00299920.cpp` | Jiminy's Journal collection pages and dictionary setup |
+| ohori (anon unit) | `src/anon/unit_002b9ab8.cpp` | Sound system: BGM, sound effect banks, voices, world/area/field/Gummi init |
+| tz (anon unit) | `src/anon/unit_00286d28.cpp` | Menu base class (modes, pad, exit), new ability marks, 2D Tron minigame menu |
+| ppp (anon unit) | `src/anon/unit_00200578.cpp` | Effect draw matrices (pppRyj): world, no-rotation, front and wood matrices |
+| ryj (anon unit) | `src/anon/unit_001dbfd8.cpp` | Effect handles (ryj::EFFECT): start, free, fade out, colour, fog, effect data and lists |
+| tz (anon unit) | `src/anon/unit_002a5a90.cpp` | Jiminy's Journal battle report (records list) and synthesis page setup |
+| yi (anon unit) | `src/anon/unit_002384f8.cpp` | 2D sprite drawing (YI::SPRITE) and layout sequence base, GIF/DMA packets |
+| ti (anon unit) | `src/anon/unit_002e5f70.cpp` | AFP node animation (Ti::Afp), interval voices and TIM2 textures for minigames |
+| ohori (anon unit) | `src/anon/unit_002bc978.cpp` | Sound effect bank slots, BGM file names and BGM read thread, menu sound pause |
+| naka/libkn (anon unit) | `src/anon/unit_00120520.cpp` | Skeletal and BG model helpers (kn::ModelSKL, kn::ModelBG): parts, stealth, textures, shadow |
+| tz (anon unit) | `src/anon/unit_0023e5d0.cpp` | Menu 3D objects (Tz::MenuObj) and layout sequences (Tz::Layout) |
+| yasui/libys (anon unit) | `src/anon/unit_00194790.cpp` | Area info flags and BGM, battle camera data, ledge hang check, id sets |
+| naka/libkn (anon unit) | `src/anon/unit_001085a8.cpp` | VU1 draw context and draw parameters (kn::VU1DrawContext, kn::DrawParam) |
+| tz (anon unit) | `src/anon/unit_0024e7e8.cpp` | LMMU and TTMY menus: setup, control, draw, cursor marks, pause threads |
+| draw (anon unit) | `src/anon/unit_0021e988.cpp` | Shape effect parts (Ke*): Lns, Crn, Clm, Fls parts, random bones, shape animation |
+| tz (anon unit) | `src/anon/unit_002a1d38.cpp` | Jiminy's Journal treasure, puzzle piece and navigation lists |
+| yasui/libys (anon unit) | `src/anon/unit_001d4f40.cpp` | Drive form levels, Anti form checks, event skip flags, area skip lists |
+| ts (anon unit) | `src/anon/unit_002eaf38.cpp` | Skateboard actions: ride, jump, edge grind, tricks, score |
+| yasui/libys (anon unit) | `src/anon/unit_00170f58.cpp` | Trap and system objects: attach, move to space, cannon params, MP use, fades |
+| tz (anon unit) | `src/anon/unit_002853b8.cpp` | New/seen marks for items, magic and stats (Tz::CmNewFlg), ending windows |
+| yasui/libys (anon unit) | `src/anon/unit_00180408.cpp` | Motion queries and effects: length, loops, IK adjust, motion sounds, capture |
+| tz (anon unit) | `src/anon/unit_002a0908.cpp` | Jiminy's Journal character diagram page (cursor, names, new marks) |
+| yasui/libys (header) | `src/yasui/libys/obj_obj.h` | The base game object (YS::OBJ), field layout only |
+| yasui/libys (header) | `src/yasui/libys/objentry_obj.h` | The object entry record (one 0x60-byte row of the object table) |
+| yasui/libys (header) | `src/yasui/libys/motion_obj.h` | The motion (animation) player embedded in every object, field layout only |
+| yasui/libys (header) | `src/yasui/libys/stdobj_obj.h` | The standard object (YS::STDOBJ), field layout only |
+| yasui/libys (header) | `src/yasui/libys/btlobj_obj.h` | The battle object (YS::BTLOBJ), field layout only |
+| yasui/libys (header) | `src/yasui/libys/party_obj.h` | The party member object (YS::PARTY), field layout only |
+| yasui/libys (header) | `src/yasui/libys/player_obj.h` | Sora's object (YS::PLAYER), field layout only |
+| yasui/libys (header) | `src/yasui/libys/friend_obj.h` | The ally object (YS::FRIEND: Donald, Goofy, guest members), field layout only |
+| yasui/libys (header) | `src/yasui/libys/npc_obj.h` | The townsperson object (YS::NPC), field layout only |
+| yasui/libys (header) | `src/yasui/libys/prizebox_obj.h` | The prize object (YS::PRIZEBOX, probably orbs, munny and item drops) |
+| yasui/libys (header) | `src/yasui/libys/sheet_obj.h` | The status sheet (YS::SHEET), field layout only |
+| yasui/libys (header) | `src/yasui/libys/summon_obj.h` | Summons as summon.cpp sees them, field layout only |
+| yasui/libys (header) | `src/yasui/libys/playercommand_obj.h` | The command menu object (YS::PLAYER_COMMAND / YS::FIELD_COMMAND), layout only |
+| yasui/libys (header) | `src/yasui/libys/commandelem_obj.h` | Command records, field layout only |
+| yasui/libys (header) | `src/yasui/libys/itemeffect_obj.h` | The item table entry as YS::ITEM_EFFECT reads it |
+| yasui/libys (header) | `src/yasui/libys/target_obj.h` | The target record (YS::TARGET, 0x14 bytes), field layout only |
+| yasui/libys (header) | `src/yasui/libys/voice_obj.h` | The voice player (YS::VOICE, 0x20 bytes), field layout only |
+| yasui/libys (header) | `src/yasui/libys/mission_obj.h` | Missions and their on-screen parts, field layout only |
+| yasui/libys (header) | `src/yasui/libys/window_obj.h` | Message and tutorial windows, field layout only |
+| harata/libdk (header) | `src/harata/libdk/command_draw_obj.h` | The command menu drawing objects, field layout only |
+| harata/libdk (header) | `src/harata/libdk/fade_obj.h` | The screen fade object (dk::Fade), field layout only |
+| harata/libdk (header) | `src/harata/libdk/info_obj.h` | The HUD info panels, field layout only |
+| harata/libdk (header) | `src/harata/libdk/lockon_obj.h` | The lock-on marker (dk::LockOn), field layout only |
+| harata/libdk (header) | `src/harata/libdk/octfile_obj.h` | The octree draw file (dk::OctDrawFile), field layout only |
+| harata/libdk (header) | `src/harata/libdk/sprite_obj.h` | 2D sprites (dk::Sprite family), field layout only |

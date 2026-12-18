@@ -1,3 +1,13 @@
+/*
+ * System overview: sound effect bank slots and BGM loading helpers (second part of the sound code).
+ * What it does in the game: assigns and clears the slots of the sound effect banks (field,
+ * Gummi, background, footstep, object and weapon banks), switches field/Gummi mode, gives the
+ * BGM file name and reads BGM data in a thread, and pauses menu sounds.
+ * Main functions: SE_BANK (setFieldMode, setGumiMode, clearField/clearGumi, the Clear and Destroy
+ * pairs, getBackGroundBank), se_bank_assign_slot/clear_slot, SOUND::getBgmFileName,
+ * SOUND::readBgmThread, Tz::MenuSound::SetPauseImpl.
+ * Connections: the main SOUND code is in unit_002b9ab8.cpp; files via YS::FILE and YS::LIBRETTO.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "tiny_auto80_queue_structs.hpp"

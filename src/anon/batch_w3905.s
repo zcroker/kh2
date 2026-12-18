@@ -19,10 +19,10 @@ func_00212338:
 	sd	$20,72($29)
 	sd	$21,80($29)
 	sd	$22,88($29)
-	lui	$11,%hi(D_00359780)
-	lui	$13,%hi(D_00359788)
-	lw	$12,%lo(D_00359780)($11)
-	addiu	$13,$13,%lo(D_00359788)
+	lui	$11,%hi(ppp_work_stack_depth)
+	lui	$13,%hi(ppp_work_stack)
+	lw	$12,%lo(ppp_work_stack_depth)($11)
+	addiu	$13,$13,%lo(ppp_work_stack)
 	sll	$15,$12,0x2
 	addu	$15,$15,$13
 	addiu	$12,$12,1
@@ -345,10 +345,10 @@ func_00212338:
 	addiu	$13,$13,%lo(ppp_perf_counters)
 	lq	$16,16($29)
 	lw	$15,20($13)
-	lui	$10,%hi(D_00359780)
+	lui	$10,%hi(ppp_work_stack_depth)
 	lw	$12,16($13)
 	addu	$15,$15,$11
-	lw	$14,%lo(D_00359780)($10)
+	lw	$14,%lo(ppp_work_stack_depth)($10)
 	sw	$15,20($13)
 	addiu	$14,$14,-1
 	lq	$17,32($29)

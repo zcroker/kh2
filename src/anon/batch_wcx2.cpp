@@ -369,8 +369,8 @@ s32 all5_equal_one(u8*);
 void area_lottery_reset_global(s32);
 bool area_lottery_visit(void);  // 0x001d9b40: definition moved into src/anon/unit_001d7458.cpp
 
-extern f32 D_00354be0[3];
-extern u8 D_01d9e730[];
+extern f32 ppp_part_scale[3];
+extern u8 ppp_camera_matrix[];
 extern u8 ppp_proj_matrix[];
 void sceVu0UnitMatrix(f32 (*)[4]);  // vu_store_w_splat
 void sceVu0RotMatrixZ(f32 (*)[4], f32 (*)[4], f32);
@@ -691,7 +691,7 @@ void YS__EVENT__start(u8*);
 #define ID4(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
 void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake);  // 0x001b50e0: definition moved into src/anon/unit_001b2780.cpp
 
-extern u32 D_01d48cb0;
+extern u32 ys_limit_instance;
 extern u8 D_00351eb8[];
 extern u8 ys_mission_gauge_vtable[];
 extern u8 ys_voice_ee_vtable[];
@@ -997,8 +997,8 @@ extern U49 D_0035eb10;
 extern s32 D_0035eb20[2];
 extern s32 D_0035eb18[2];
 extern s32 yi_vibration_active;
-extern s32 D_0035eb2c;
-extern s32 D_0035eb30;
+extern s32 yi_vibration_timer;
+extern s32 yi_vibration_length;
 extern s32 D_01dae680;
 s32 func_00102c80(void);
 Th49* func_00104190(void);
@@ -1418,7 +1418,7 @@ struct Rec91 { u16 id; u8 pad[26]; u8 b28; u8 pad2[3]; u16 h32; };
 struct Dat91 { u8 pad; u8 kind; };
 struct Wk91 { u8 pad[52]; u32 snd; };
 union U91 { Wk91* p; u8 c; };
-extern U91 D_01d48cb0_106899 asm("D_01d48cb0");
+extern U91 D_01d48cb0_106899 asm("ys_limit_instance");
 Rec91* YS__COMMAND_ELEM__Get(u32);
 Dat91* YS__LIMIT_TABLE__Get(u16);
 Wk91* func_001050d8_106899(s32) asm("func_001050d8");
@@ -1524,7 +1524,7 @@ void Tz__JmDiagram__CreateActive(void);  // 0x002a1220: definition moved into sr
 struct Ref99 { u8 pad[36]; s32 ref; };
 struct Hdr99 { u32 type; u8 pad; u8 kind; };
 struct Node99 { u32 a; u8 sub[4]; s32 cat; u32* p; u32 f16; u32 b; Ref99* r0; Ref99* r1; u32 pad; s32 f36; };
-extern Node99* D_00361fa4;
+extern Node99* ti_mg_obj_members;
 extern s32 D_00361fb0[];
 Hdr99* func_0016e920(u32);
 s32 Ti__MGObj__IsInitAppear(Hdr99*);
@@ -1586,14 +1586,14 @@ struct PoolI {
 } __attribute__((aligned(16)));
 
 extern PoolA* D_0035dce0;
-extern PoolB* D_0035dce4;
+extern PoolB* sa_event_camera_wk;
 extern PoolC* D_0035dce8;
-extern PoolD* D_0035dcec;
+extern PoolD* sa_event_spline_wk;
 extern u8 D_0035db00[];
 extern void* D_0035db14;
 extern s32 D_0035db18;
-extern PoolF* D_0035dcf0;
-extern PoolE* D_0035dcf4;
+extern PoolF* sa_event_read_wk;
+extern PoolE* sa_event_effect_wk;
 extern PoolG* D_0035dcf8;
 extern PoolH* sa_event_entry_pool;
 extern PoolI* D_0035dd00;
@@ -2938,7 +2938,7 @@ void ryj__PAX__MANAGER__update_all(u8* p);  // 0x001de590: definition moved into
 union UA_0022e368 { s32 i; s16 s; u16 h; };
 struct E_0022e368 { UA_0022e368 a; UA_0022e368 b; UA_0022e368 c; UA_0022e368 d; u8 pad2[30]; u16 e; u8 pad3[4]; };
 union UG_0022e368 { E_0022e368* p; s32 i; u16 h; };
-extern UG_0022e368 D_0035dcf4_e368 asm("D_0035dcf4");
+extern UG_0022e368 D_0035dcf4_e368 asm("sa_event_effect_wk");
 void sa__EVENT__set_effect_wk(UA_0022e368* a0);  // 0x0022e368: definition moved into src/anon/unit_0022d358.cpp
 
 // ---- 002aaa38
@@ -3092,7 +3092,7 @@ void Tz__ALCA__Init();  // 0x00252760: definition moved into src/anon/unit_00250
 
 // ---- 0028f6f0
 union UG_0028f6f0 { u8* p; u32 i; };
-extern UG_0028f6f0 D_0035f480;
+extern UG_0028f6f0 sel_hist_entries;
 s32 func_00139d78_f6f0(u8*) asm("dk_obj2d_is_registered");
 s16* record884_type_index(s32);  // record884_type_index
 void func_00138c10_f6f0(u8*, s32) asm("func_00138c10");
@@ -3744,7 +3744,7 @@ void Tz__TRTE__CtrlTop();  // 0x0024a348: definition moved into src/anon/unit_00
 
 // --------------------
 extern u32 ttmy_sel;
-extern u32 D_0035ee08;
+extern u32 ttmy_layout;
 s32 func_00289380_x9516(s32) asm("select_update_input");
 void func_00287bc0_x9517() asm("func_00287bc0");
 s32 func_00287cd0();
@@ -5483,7 +5483,7 @@ struct Tex1f7398 { u8 pad[16]; u32 bits; u8 pad2[16]; };
 extern s32 ppp_stop;
 extern Gs1f7398* D_01d9e6e0_x13984 asm("ppp_part_mng");
 extern Gs1f7398* ppp_data_header;
-extern u8* D_01d9eaa4;
+extern u8* ppp_model_packet_last;
 union IdU1f7398 { s32 v; u8 c; };
 union TagU1f7398 { u64 v; u8 c; };
 union PkU1f7398 { u8* p; u8 c; };
@@ -5507,7 +5507,7 @@ struct Tex1f7878 { u8 pad[16]; u32 bits; u8 pad2[16]; };
 extern s32 ppp_stop;
 extern Gs1f7878* D_01d9e6e0_x14045 asm("ppp_part_mng");
 extern Gs1f7878* D_01d9e6e4_x14046 asm("ppp_data_header");
-extern u8* D_01d9eaa4;
+extern u8* ppp_model_packet_last;
 union IdU1f7878 { s32 v; u8 c; };
 union TagU1f7878 { u64 v; u8 c; };
 union PkU1f7878 { u8* p; u8 c; };
@@ -5531,7 +5531,7 @@ struct Tex1fe398 { u8 pad[16]; u32 bits; u8 pad2[16]; };
 extern s32 ppp_stop;
 extern Gs1fe398* D_01d9e6e0_x14106 asm("ppp_part_mng");
 extern Gs1fe398* D_01d9e6e4_x14107 asm("ppp_data_header");
-extern u8* D_01d9eaa4;
+extern u8* ppp_model_packet_last;
 union IdU1fe398 { s32 v; u8 c; };
 union TagU1fe398 { u64 v; u8 c; };
 union PkU1fe398 { u8* p; u8 c; };
@@ -6044,7 +6044,7 @@ void Tz__LMMU__Exit(void);  // 0x0024f528: definition moved into src/anon/unit_0
 struct Src20c860 { f32 pos[4]; u8 pad16[24]; union { u64 xy; s32 r[2]; } rot; s32 rz; u8 pad52[32]; f32 scl[3]; };
 struct Par20c860 { u8 pad[224]; f32 hs; f32 ho; };
 extern u8 D_01d9ea40[];
-extern u8 D_01d9e730[];
+extern u8 ppp_camera_matrix[];
 extern u8 ppp_proj_matrix[];
 void func_002f4000_x15402(f32* m) asm("sceVu0UnitMatrix");
 void sceVu0RotMatrix(f32* o, void* a, f32* v);
@@ -7212,7 +7212,7 @@ struct E10a1d0 {
     Cb10a1d0 post;
 };
 extern s32 D_00340ed4;
-extern u8 D_00340ed8[];
+extern u8 kn_vu1draw_context[];
 u32 f10a1d0_w(s32, s32, u8) asm("gs_alpha_for_blend_mode");
 u32 f10a1d0_h(s32, s32, u8) asm("gs_test_for_blend_mode");
 void kn__VU1DrawContext__setPacket(u8*, s32, u64, u64, u32, u32, u64, u64);

@@ -16,7 +16,7 @@ typedef f32 FVEC208[4] __attribute__((aligned(16)));
 typedef f32 FMTX208[4][4] __attribute__((aligned(16)));
 typedef struct Obj208 { u8 pad0[0x26]; u8 mode; u8 pad27[0xde]; u8 useMatrix; } Obj208;
 typedef struct Xform208 { FMTX208 m; u8 pad40[8]; s32 rot[3]; u8 pad54[0x18]; f32 scale[3]; } Xform208;
-extern FMTX208 D_01d9e730;
+extern FMTX208 ppp_camera_matrix;
 extern FMTX208 ppp_view_matrix;
 extern FMTX208 D_01d9e880;
 extern FMTX208 ppp_proj_matrix;
@@ -67,7 +67,7 @@ void megabirth_model_set_matrix(f32 (*view)[4], f32 (*m)[4], Obj208* o, Xform208
         } else {
             { register f32 (*w5)[4] asm("$5") = parent; register f32 (*w4)[4] asm("$4") = tmp; register f32 (*w6)[4] asm("$6") = (f32 (*)[4])(ppp_cur_pobj + 16);
             sceVu0MulMatrix(w4, w5, w6); }
-            sceVu0MulMatrix(tmp, D_01d9e730, tmp);
+            sceVu0MulMatrix(tmp, ppp_camera_matrix, tmp);
             sceVu0CopyVector(v, m[3]);
             sceVu0MulMatrix(m, ppp_view_matrix, m);
             sceVu0ApplyMatrix(m[3], tmp, v);

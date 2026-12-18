@@ -118,7 +118,7 @@ extern Ctx* ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(u32*, Param*, s32) asm("ppp_model_make_packet");
@@ -169,11 +169,11 @@ void ppp_draw_model_with_flags(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s3
     p.p24 = D_01d9e9c0;
     p.p28 = D_01d9e980;
     p.p2c = ppp_cur_pobj->a;
-    p.prev = D_01d9eaa4;
+    p.prev = ppp_model_packet_last;
     p.h0c = 0;
     p.f40 = 0;
     p.b0a = 0;
-    D_01d9eaa4 = ppp_model_make_packet(d, &p, e->f20);
+    ppp_model_packet_last = ppp_model_make_packet(d, &p, e->f20);
 }
 }  // namespace n00222d40
 
@@ -512,7 +512,7 @@ extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
 extern PrtBank* ppp_data_header asm("ppp_data_header");
 extern PrtState* ppp_part_mng asm("ppp_part_mng");
 extern s32 ppp_stop asm("ppp_stop");
-extern FMTX D_01d9e730 asm("D_01d9e730");
+extern FMTX ppp_camera_matrix asm("ppp_camera_matrix");
 extern FMTX ppp_proj_matrix asm("ppp_proj_matrix");
 extern PrtMtx D_01d9ea40 asm("D_01d9ea40");
 extern f32 ppp_sin_table[] asm("ppp_sin_table");
@@ -594,7 +594,7 @@ void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) {
             "vmulax.wxyz ACC, $vf13, $vf3x\n\tvmadday.wxyz ACC, $vf14, $vf3y\n\tvmaddaz.wxyz ACC, $vf15, $vf3z\n\tvmaddw.wxyz $vf3, $vf16, $vf3w\n\t"
             "vmulax.wxyz ACC, $vf13, $vf4x\n\tvmadday.wxyz ACC, $vf14, $vf4y\n\tvmaddaz.wxyz ACC, $vf15, $vf4z\n\tvmaddw.wxyz $vf4, $vf16, $vf4w\n\t"
             "sqc2 $vf1, 0(%5)\n\tsqc2 $vf2, 16(%5)\n\tsqc2 $vf3, 32(%5)\n\tsqc2 $vf4, 48(%5)"
-            : : "r"(&m), "r"(sc), "r"(&D_00354680[i]), "r"(D_01d9e730), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) : "memory");
+            : : "r"(&m), "r"(sc), "r"(&D_00354680[i]), "r"(ppp_camera_matrix), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) : "memory");
         // An empty one-trip loop: the original has a basic-block boundary here
         // (the view-pointer lui after the VU0 block is not shared with the copies).
         for (s32 k = 0; k < 1; k++) ;
@@ -627,7 +627,7 @@ extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
 extern PrtBank* ppp_data_header asm("ppp_data_header");
 extern PrtState* ppp_part_mng asm("ppp_part_mng");
 extern s32 ppp_stop asm("ppp_stop");
-extern FMTX D_01d9e730 asm("D_01d9e730");
+extern FMTX ppp_camera_matrix asm("ppp_camera_matrix");
 extern FMTX ppp_proj_matrix asm("ppp_proj_matrix");
 struct PrtEnt64 { u8 pad0[48]; f32 pos[3]; f32 w; } __attribute__((aligned(16)));
 extern PrtEnt64* D_00354688 asm("D_00354688");
@@ -689,7 +689,7 @@ void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
             "vmulax.wxyz ACC, $vf13, $vf3x\n\tvmadday.wxyz ACC, $vf14, $vf3y\n\tvmaddaz.wxyz ACC, $vf15, $vf3z\n\tvmaddw.wxyz $vf3, $vf16, $vf3w\n\t"
             "vmulax.wxyz ACC, $vf13, $vf4x\n\tvmadday.wxyz ACC, $vf14, $vf4y\n\tvmaddaz.wxyz ACC, $vf15, $vf4z\n\tvmaddw.wxyz $vf4, $vf16, $vf4w\n\t"
             "sqc2 $vf1, 0(%4)\n\tsqc2 $vf2, 16(%4)\n\tsqc2 $vf3, 32(%4)\n\tsqc2 $vf4, 48(%4)"
-            : : "r"(D_01d9e730), "r"(sc), "r"(eo), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) : "memory");
+            : : "r"(ppp_camera_matrix), "r"(sc), "r"(eo), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) : "memory");
         for (s32 k = 0; k < 1; k++) ;
         r->mtx[0] = ppp_cur_pobj->view[0];
         r->mtx[1] = ppp_cur_pobj->view[1];
@@ -721,7 +721,7 @@ extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
 extern PrtBank* ppp_data_header asm("ppp_data_header");
 extern PrtState* ppp_part_mng asm("ppp_part_mng");
 extern s32 ppp_stop asm("ppp_stop");
-extern FMTX D_01d9e730 asm("D_01d9e730");
+extern FMTX ppp_camera_matrix asm("ppp_camera_matrix");
 extern FMTX ppp_proj_matrix asm("ppp_proj_matrix");
 extern PrtMtx* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
@@ -782,7 +782,7 @@ u8* ctl = 0; f32 sc = 1.0f; f32 off = -(n * 0.5f * step); u32 frame = 0;
             "vmulax.wxyz ACC, $vf13, $vf3x\n\tvmadday.wxyz ACC, $vf14, $vf3y\n\tvmaddaz.wxyz ACC, $vf15, $vf3z\n\tvmaddw.wxyz $vf3, $vf16, $vf3w\n\t"
             "vmulax.wxyz ACC, $vf13, $vf4x\n\tvmadday.wxyz ACC, $vf14, $vf4y\n\tvmaddaz.wxyz ACC, $vf15, $vf4z\n\tvmaddw.wxyz $vf4, $vf16, $vf4w\n\t"
             "sqc2 $vf1, 0(%5)\n\tsqc2 $vf2, 16(%5)\n\tsqc2 $vf3, 32(%5)\n\tsqc2 $vf4, 48(%5)"
-            : : "r"(sc), "r"(&D_00354688[i]), "r"(off), "r"(D_01d9e730), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) );
+            : : "r"(sc), "r"(&D_00354688[i]), "r"(off), "r"(ppp_camera_matrix), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) );
             r->mtx[0] = ppp_cur_pobj->view[0];
             r->mtx[1] = ppp_cur_pobj->view[1];
             r->mtx[2] = ppp_cur_pobj->view[2];
@@ -821,9 +821,9 @@ struct Sys2224358 { u8 pad[16]; u8 a16[64]; u8 a80[64]; s32 w144; s32 w148; };
 struct Mtx224358 { f32 m[15]; f32 w; } __attribute__((aligned(16)));
 extern Sys224358* ppp_data_header asm("ppp_data_header");
 extern Sys2224358* ppp_cur_pobj asm("ppp_cur_pobj");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
-extern Mtx224358 D_01d9ea00 asm("D_01d9ea00");
+extern Mtx224358 ppp_proj_camera_matrix asm("ppp_proj_camera_matrix");
 extern Mtx224358* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
 s32 ppp_model_make_packet(Hdr224358*, Prm224358*, s32) asm("ppp_model_make_packet");
@@ -878,9 +878,9 @@ void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) {
                      "vmulax.wxyz ACC, $vf5, $vf3x\n\tvmadday.wxyz ACC, $vf6, $vf3y\n\tvmaddaz.wxyz ACC, $vf7, $vf3z\n\tvmaddw.wxyz $vf3, $vf8, $vf3w\n\t"
                      "vmulax.wxyz ACC, $vf5, $vf4x\n\tvmadday.wxyz ACC, $vf6, $vf4y\n\tvmaddaz.wxyz ACC, $vf7, $vf4z\n\tvmaddw.wxyz $vf4, $vf8, $vf4w\n\t"
                      "sqc2 $vf1, 0(%2)\n\tsqc2 $vf2, 16(%2)\n\tsqc2 $vf3, 32(%2)\n\tsqc2 $vf4, 48(%2)"
-                     : : "r"(e), "r"(&D_01d9ea00), "r"(ppp_cur_pobj->a80), "r"(sc) : "memory");
-        prm.w52 = D_01d9eaa4;
-        D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
+                     : : "r"(e), "r"(&ppp_proj_camera_matrix), "r"(ppp_cur_pobj->a80), "r"(sc) : "memory");
+        prm.w52 = ppp_model_packet_last;
+        ppp_model_packet_last = ppp_model_make_packet(h, &prm, s->w32);
     }
 }
 }  // namespace n00224358

@@ -19,7 +19,7 @@ void draw_buffers_reset(void);
 extern void* D_0033cc78[5];
 extern u8 D_00340ed0[3];
 extern s32 D_00340ed4;
-extern u8 D_00340ed8[];
+extern u8 kn_vu1draw_context[];
 // Runs the scene passes over the four draw lists (pass id in D_00340ed4).
 void ctarget0_0010a618(void);  // 0010a618: moved to src/anon/unit_00109c30.cpp
 

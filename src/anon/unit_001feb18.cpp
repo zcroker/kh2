@@ -22,11 +22,11 @@ struct Info { u8 p0[4]; s32 f4; u8 p8[4]; s16 v[4]; f32 f20; f32 f24; u16 f28; u
 struct Offs { u8 p[12]; s32* fc; };
 extern Work* ppp_cur_pobj asm("ppp_cur_pobj");
 extern Bank* ppp_data_header asm("ppp_data_header");
-extern u8* D_01d9eaa4 asm("D_01d9eaa4");
-extern FMTX D_01d9e730 asm("D_01d9e730");
+extern u8* ppp_model_packet_last asm("ppp_model_packet_last");
+extern FMTX ppp_camera_matrix asm("ppp_camera_matrix");
 extern FMTX ppp_view_matrix asm("ppp_view_matrix");
 extern FMTX ppp_proj_matrix asm("ppp_proj_matrix");
-extern f32 D_00354be0[] asm("D_00354be0");
+extern f32 ppp_part_scale[] asm("ppp_part_scale");
 void sceVu0SubVector(f32*, f32*, f32*) asm("sceVu0SubVector");
 void sceVu0DivVector(f32*, f32*, f32) asm("sceVu0DivVector");
 void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
@@ -140,13 +140,13 @@ void func_001feb18(u8* a, Info* b, Offs* c)
     t = seg;
     for (;;) {
         packCol(p.rgba, &colA.x);
-        scaleXYZ(&Nm[0][0], &M[0][0], prog * D_00354be0[0]);
-        scaleXYZ(&Nm[1][0], &M[1][0], prog * D_00354be0[1]);
-        if (b->f33) applyMat(&Nm[3][0], D_01d9e730, &P.x);
+        scaleXYZ(&Nm[0][0], &M[0][0], prog * ppp_part_scale[0]);
+        scaleXYZ(&Nm[1][0], &M[1][0], prog * ppp_part_scale[1]);
+        if (b->f33) applyMat(&Nm[3][0], ppp_camera_matrix, &P.x);
         else applyMat(&Nm[3][0], ppp_view_matrix, &P.x);
         mulMat(Nm, ppp_proj_matrix, Nm);
-        p.packet = D_01d9eaa4;
-        D_01d9eaa4 = func_0021d048(data, &p, ref->x4);
+        p.packet = ppp_model_packet_last;
+        ppp_model_packet_last = func_0021d048(data, &p, ref->x4);
         if (cnt == 0) return;
         subV(&colA.x, &colA.x, &dCol.x);
         step -= ds;

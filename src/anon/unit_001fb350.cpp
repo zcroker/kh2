@@ -147,7 +147,7 @@ extern u8* ppp_part_mng asm("ppp_part_mng");
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 // memcpy16
 void ke_lns_arnd_draw_work(void*, s32, s32) asm("ke_lns_arnd_draw_work");
-extern u8 D_00354be0[] asm("D_00354be0");
+extern u8 ppp_part_scale[] asm("ppp_part_scale");
 /*TARGET 001fb5b8*/
 void pppKeLnsArndTDraw(u8* base, u8* c, u8* pppCmd) asm("pppKeLnsArndTDraw");
 void pppKeLnsArndTDraw(u8* base, u8* c, u8* pppCmd)
@@ -159,7 +159,7 @@ void pppKeLnsArndTDraw(u8* base, u8* c, u8* pppCmd)
     p->rgba[1] = (s32)(in->rgba[1] * ((PppMng*)ppp_part_mng)->col_scale[1]);
     p->rgba[2] = (s32)(in->rgba[2] * ((PppMng*)ppp_part_mng)->col_scale[2]);
     p->rgba[3] = (s32)(in->rgba[3] * ((PppMng*)ppp_part_mng)->col_scale[3]);
-    sceVu0CopyVector(p->sub, D_00354be0);  // memcpy16
+    sceVu0CopyVector(p->sub, ppp_part_scale);  // memcpy16
     ke_lns_arnd_draw_work(p, 0, 0);
 }
 }  // namespace n001fb5b8
@@ -233,7 +233,7 @@ extern u8* ppp_part_mng asm("ppp_part_mng");
 
 // --- 001fb790
 // Sets the RGBA bytes of a node from 0..255 inputs scaled by the global colour.
-extern f32 D_00354be0[] asm("D_00354be0");
+extern f32 ppp_part_scale[] asm("ppp_part_scale");
 void sceVu0CopyVector(u8*, f32*) asm("sceVu0CopyVector");
 // memcpy16
 void ke_lns_clm_draw_work(u8*, u32, u32) asm("ke_lns_clm_draw_work");
@@ -246,7 +246,7 @@ void pppKeLnsClmTDraw(u8* base, u8* c, u8* pppCmd) {
     s->rgba[1] = (s32)(in->rgba[1] * ((PppMng*)ppp_part_mng)->col_scale[1]);
     s->rgba[2] = (s32)(in->rgba[2] * ((PppMng*)ppp_part_mng)->col_scale[2]);
     s->rgba[3] = (s32)(in->rgba[3] * ((PppMng*)ppp_part_mng)->col_scale[3]);
-    sceVu0CopyVector(s->vec, D_00354be0);  // memcpy16
+    sceVu0CopyVector(s->vec, ppp_part_scale);  // memcpy16
     ke_lns_clm_draw_work((u8*)s, 0, 0);
 }
 }  // namespace n001fb790
@@ -324,7 +324,7 @@ namespace n001fb9a8 {
 extern u8* ppp_part_mng asm("ppp_part_mng");
 // 0x001f6b68: definition moved into src/anon/unit_001f6b68.cpp
 
-extern u8 D_00354be0[] asm("D_00354be0");
+extern u8 ppp_part_scale[] asm("ppp_part_scale");
 void sceVu0CopyVector(u8*, void*) asm("sceVu0CopyVector");
 // memcpy16
 void ke_lns_crn_draw_work(u8*, s32, s32) asm("ke_lns_crn_draw_work");
@@ -339,7 +339,7 @@ void pppKeLnsCrnTDraw(u8* base, u8* in, u8* desc)
     q->rgba[1] = (s32)(c->rgba[1] * ((PppMng*)ppp_part_mng)->col_scale[1]);
     q->rgba[2] = (s32)(c->rgba[2] * ((PppMng*)ppp_part_mng)->col_scale[2]);
     q->rgba[3] = (s32)(c->rgba[3] * ((PppMng*)ppp_part_mng)->col_scale[3]);
-    sceVu0CopyVector(q->sub, D_00354be0);  // memcpy16
+    sceVu0CopyVector(q->sub, ppp_part_scale);  // memcpy16
     ke_lns_crn_draw_work((u8*)q, 0, 0);
 }
 }  // namespace n001fb9a8
@@ -404,7 +404,7 @@ void pppKeLnsFlsT(u8* p, In1fbb20* q, u8* r) {
 // 001fbb98 (was src/anon/batch_w77.cpp)
 namespace n001fbb98 {
 extern u8* ppp_part_mng asm("ppp_part_mng");
-extern u8 D_00354be0 asm("D_00354be0");
+extern u8 ppp_part_scale asm("ppp_part_scale");
 void sceVu0CopyVector(u8*, void*) asm("sceVu0CopyVector");
 // memcpy16
 void ke_lns_fls_draw_work(u8*, s32, s32) asm("ke_lns_fls_draw_work");
@@ -419,7 +419,7 @@ void pppKeLnsFlsTDraw(u8* a, u8* col, u8* c)
     s->rgba[1] = (s32)(in->rgba[1] * ((PppMng*)ppp_part_mng)->col_scale[1]);
     s->rgba[2] = (s32)(in->rgba[2] * ((PppMng*)ppp_part_mng)->col_scale[2]);
     s->rgba[3] = (s32)(in->rgba[3] * ((PppMng*)ppp_part_mng)->col_scale[3]);
-    sceVu0CopyVector(s->sub, &D_00354be0);  // memcpy16
+    sceVu0CopyVector(s->sub, &ppp_part_scale);  // memcpy16
     ke_lns_fls_draw_work((u8*)s, 0, 0);
 }
 }  // namespace n001fbb98

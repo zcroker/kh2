@@ -1,3 +1,13 @@
+/*
+ * System overview: area info (YS::AREAINFO), battle camera data and the hang (ledge) action check.
+ * What it does in the game: reads the per-area info flags (indoor, glow, monochrome, no shadow,
+ * known, show the navigation map) and sets the area BGM; gives the battle camera data; tests
+ * whether an object can grab and hang from a ledge; keeps small id sets and an id history.
+ * Main functions: YS::AREAINFO (Init, Get, IsIndoor, IsGlow, IsMonochrome, IsNoShadow,
+ * IsKnown, IsShowNavimap, SetBgm), YS::BATTLE::GetCameraData, YS::ACTION_HANG (Check, end),
+ * YS::HISTORY (set, next), YS::SPEC constructor, idset256_* helpers.
+ * Connections: system init calls (YS::PREF, YS::MAGIC, YS::BATTLE, YS::PRIZETABLE SysInit).
+ */
 // Linked unit 0x194790-0x195c80 (YS, after the previous file's I/D stubs at 0x194750/0x194770):
 // area info, battle camera data, queue/solver wrappers, the climb/ledge test (0x1958d0).
 // Gap functions written: 0x1949f8, 0x195318, 0x195778 (C2 copy of the 0x1957e8 ctor),

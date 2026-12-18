@@ -1,3 +1,13 @@
+/*
+ * System overview: linkonce (inline and template) copies gathered by the linker after the toolchain
+ * libraries, one namespace per old matched source.
+ * What it holds: YS::WINDOW_BASE::set_select, YS::WINDOW_OBJ2D draw and destroy,
+ * YS::WINDOW_SYSTEM_TUTORIAL::page_end, helpers that set a window tail and tutorial part,
+ * index pools and a list insert; destructors that touch the window base, tutorial and credit
+ * windows, battle/enemy objects and YS::VOICE.
+ * Connections: window layouts in yasui/libys/window_obj.h; the window code is in
+ * unit_001abb28.cpp.
+ */
 // Linked unit 0x0031f2f8: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"

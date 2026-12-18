@@ -1,3 +1,10 @@
+/*
+ * System overview: the HUD info panels, field layout only.
+ * What it models: dk::INFO_BASE (0x30: table row and column, screen position) and the panels on
+ * it: dk::COUNTER, dk::TIMER, dk::INFORMATION_WINDOW, dk::GET_MUNNY / dk::NEXT_EXP and
+ * dk::MISSION_GAUGE; plus the extended sprite layout they draw with.
+ * Connections: mission panels are driven from YS::MISSION (yasui/libys/mission_obj.h).
+ */
 #pragma once
 // dk info panels: the one shared definition of dk::INFO_BASE (0x30) and of the panels built on it:
 // dk::COUNTER (0x1824), dk::TIMER (0x19b0), dk::INFORMATION_WINDOW (0x3e0), dk::GET_MUNNY /

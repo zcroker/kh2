@@ -106,11 +106,11 @@ void YI__MCARD__command_get_info(void) {
 // 002351f8 (was gap)
 namespace n002351f8 {
 struct McSlotS { s32 state, b, c, mode, f10, f14, f18, f1c; };
-extern s32 D_0035e36c asm("D_0035e36c");
+extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
 extern s32 D_01dae400 asm("D_01dae400");
 extern s32 D_01dae404 asm("D_01dae404");
-extern s32 D_01dae408 asm("D_01dae408");
+extern s32 yi_mcard_cmd_path asm("yi_mcard_cmd_path");
 extern s32 D_01dae40c asm("D_01dae40c");
 extern s32 D_01dae410 asm("D_01dae410");
 extern s32 D_01dae414 asm("D_01dae414");
@@ -152,7 +152,7 @@ void func_002351f8(void) asm("func_002351f8");
 void func_002351f8(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcGetDir(mcard_port, mcard_slot, D_01dae408, 0, D_01dae418, D_01dae46c);
+        sceMcGetDir(mcard_port, mcard_slot, yi_mcard_cmd_path, 0, D_01dae418, D_01dae46c);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -180,7 +180,7 @@ void func_00235398(void) asm("func_00235398");
 void func_00235398(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcGetDir(mcard_port, mcard_slot, D_01dae408, 0, D_01dae418, D_01dae46c);
+        sceMcGetDir(mcard_port, mcard_slot, yi_mcard_cmd_path, 0, D_01dae418, D_01dae46c);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -270,7 +270,7 @@ void func_00235748(void) asm("func_00235748");
 void func_00235748(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcChdir(mcard_port, mcard_slot, D_01dae408, 0);
+        sceMcChdir(mcard_port, mcard_slot, yi_mcard_cmd_path, 0);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -292,7 +292,7 @@ void func_00235850(void) asm("func_00235850");
 void func_00235850(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcMkdir(mcard_port, mcard_slot, D_01dae408);
+        sceMcMkdir(mcard_port, mcard_slot, yi_mcard_cmd_path);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -314,7 +314,7 @@ void func_00235958(void) asm("func_00235958");
 void func_00235958(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcOpen(mcard_port, mcard_slot, D_01dae408, 515);
+        sceMcOpen(mcard_port, mcard_slot, yi_mcard_cmd_path, 515);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -366,7 +366,7 @@ void func_00235b40(void) asm("func_00235b40");
 void func_00235b40(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcDelete(mcard_port, mcard_slot, D_01dae408);
+        sceMcDelete(mcard_port, mcard_slot, yi_mcard_cmd_path);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -389,7 +389,7 @@ void func_00235c50(void) asm("func_00235c50");
 void func_00235c50(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcOpen(mcard_port, mcard_slot, D_01dae408, 1);
+        sceMcOpen(mcard_port, mcard_slot, yi_mcard_cmd_path, 1);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -440,7 +440,7 @@ void func_00235e28(void) asm("func_00235e28");
 void func_00235e28(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcOpen(mcard_port, mcard_slot, D_01dae408, 2);
+        sceMcOpen(mcard_port, mcard_slot, yi_mcard_cmd_path, 2);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -492,7 +492,7 @@ void func_00236010(void) asm("func_00236010");
 void func_00236010(void) {
     switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcRename(mcard_port, mcard_slot, D_01dae408, D_01dae40c);
+        sceMcRename(mcard_port, mcard_slot, yi_mcard_cmd_path, D_01dae40c);
         yi_mcard_cmd_step++;
         break;
     case 1:
@@ -511,14 +511,14 @@ void func_00236010(void) {
 }
 void func_00236110(void) asm("func_00236110");
 void func_00236110(void) {
-    D_01dae438.a[11] = ((s32 (*)(s32))D_01dae41c)(D_0035e36c) == 0;
+    D_01dae438.a[11] = ((s32 (*)(s32))D_01dae41c)(yi_mcard_cmd_id) == 0;
     func_002349e8();
 }
 }  // namespace n002351f8
 
 // 00236148 (was src/anon/batch_w13.cpp)
 namespace n00236148 {
-extern s32 D_0035e370 asm("D_0035e370");
+extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 00236148*/
 // 0x00232e60: definition moved into src/anon/unit_00231500.cpp
@@ -527,7 +527,7 @@ void YI__MCARD__Control(void) asm("YI__MCARD__Control");
 // 0x00232e60: definition moved into src/anon/unit_00231500.cpp
 
 void YI__MCARD__Control(void) {
-    yi_mcard_command_table[D_0035e370]();
+    yi_mcard_command_table[yi_mcard_cmd_type]();
 }
 }  // namespace n00236148
 

@@ -1,3 +1,10 @@
+/*
+ * System overview: the prize object (YS::PRIZEBOX, probably orbs, munny and item drops).
+ * What it models: a 0x9f0-byte YS::OBJ made by YS__PRIZEBOX__Appear: item id, scale, the
+ * fly-to-getter time, the offset at pickup, state bits (landed, taken), bounce count and the
+ * object that picks it up.
+ * Main struct: YsPrizeBox.
+ */
 #pragma once
 // YS::PRIZEBOX field layout: the one shared definition (moved from unit_001bc568_obj.h).
 #include "../../common/types.h"

@@ -1,3 +1,15 @@
+/*
+ * System overview: the base game object (YS::OBJ), field layout only.
+ * What it models: every object in the field (Sora, party, enemies, NPCs, prize boxes, gimmicks)
+ * starts with this 0x9b4-byte block; each class view derives from YsObj and adds its own fields.
+ * Main struct: YsObj. Main fields: vtable (0x000), entry record (0x008, YsObjEntry), controller
+ * object (0x00c), movement/vel, draw matrix (0x040), jump and move speed values, YS::MOTION
+ * (0x140),
+ * YS::ACT action queue (0x300), collision and attack bits, YS::SHEET pointer (0x48c), pos/xyzrot
+ * (0x540), the attach node and child list (0x670/0x760), effect handles, YS::FADE (0x82c).
+ * Also here: YsAct/YsActEnt (action queue), YsObjNode lists, YsObjRes, YsObjOcc, YsFade.
+ * Connections: objentry_obj.h and motion_obj.h are embedded; stdobj_obj.h builds on it.
+ */
 #pragma once
 // YS::OBJ base part (0x000 to 0x9b3): the one shared field layout. YS::STDOBJ and YS::PRIZEBOX name
 // their own fields from 0x9b4, so the base ends there; every object view derives from YsObj

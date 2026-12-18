@@ -1,3 +1,10 @@
+/*
+ * System overview: the standard object (YS::STDOBJ), field layout only.
+ * What it models: YS::OBJ plus sound: a voice handle and embedded YS::VOICE object (0x9b8/0x9bc)
+ * and two "singleton" sound effect slots (YsSingletonSe, se id = bank * 1000 + number).
+ * It is the base of battle objects (btlobj_obj.h) and the world map object.
+ * Main structs: YsStdObj, YsSingletonSe.
+ */
 #pragma once
 // YS::STDOBJ field layout (0x9f4 bytes): YS::OBJ plus the sound members. The one shared definition.
 // Size: the worldmap object built on STDOBJ (WmObj, unit_002c53c8_obj.h) has its own field at 0x9f4,

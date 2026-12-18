@@ -126,7 +126,7 @@ void eff_mulvec(void*, void*, void*) asm("_Z17sceVu0ApplyMatrixjjjj");
 void eff_f3f98(void*, void*) asm("_Z16sceVu0CopyMatrixjjjj");
 extern EffData* ppp_data_header;
 extern EffCtx* ppp_cur_pobj;
-extern u8 D_01d9e6f0[];
+extern u8 ppp_part_matrix[];
 
 void megabirth_model_birth(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, EffColor* pcol) {
     f32 t[8];
@@ -423,7 +423,7 @@ void megabirth_model_birth(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void
     if (!desc->id) out->id = 0xffff;
     else out->id = desc->id;
     out->bac = 0;
-    if (p40) eff_f3f98(p40, D_01d9e6f0);
+    if (p40) eff_f3f98(p40, ppp_part_matrix);
     if (pcol) {
         pcol->col[0] = desc->col[0];
         pcol->col[1] = desc->col[1];

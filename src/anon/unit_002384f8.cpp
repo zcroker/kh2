@@ -1,3 +1,12 @@
+/*
+ * System overview: low-level 2D sprite drawing, YI::SPRITE, and the YI::SEQUENCE base.
+ * What it does in the game: builds GS packets for 2D sprites (UVs, scroll mode, colour
+ * modulation and alpha scaling) and sends them by DMA; the sequence base constructor is used by
+ * menu and HUD layout sequences.
+ * Main functions: YI::SPRITE (Init, SetDirextUV, _Draw/_Draw2, _GetScrollMode, draw_offset),
+ * YI::SEQUENCE constructor, rgba_modulate/rgba_scale_alpha, gif_packet_close, qwbuf_alloc.
+ * Connections: dk::Sprite (harata/libdk/sprite_obj.h) and the tz layouts draw through it.
+ */
 // Linked unit 0x00237d38-0x00239988: YI::SPRITE draw tail, YI::SEQUENCE ctor/dtor and the GS packet setup.
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

@@ -1,3 +1,10 @@
+/*
+ * System overview: message and tutorial windows, field layout only.
+ * What it models: YS::WINDOW (0x84), YS::WINDOW_BASE (0xb6c), YS::WINDOW_TUTORIAL (0x1230) and
+ * YS::WINDOW_OBJ2D (0x1c), plus their parts: the cursor (YsCursor), the page turner
+ * (YsTurnPage), the message drawer (YsMessageDraw) and tutorial parts.
+ * Connections: drawn with YiSequence layout sequences.
+ */
 #pragma once
 // YS::WINDOW and its parts: the one shared definition of YS::WINDOW (0x84), YS::WINDOW_BASE (0xb6c),
 // YS::WINDOW_TUTORIAL (0x1230) and YS::WINDOW_OBJ2D (0x1c).

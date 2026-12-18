@@ -13,7 +13,7 @@ typedef struct { Cols95d8 h; Vec95d8 hist[28]; u8 pad[10]; u8 cur; } Trail95d8;
 extern s32 ppp_stop;
 extern Mgr95d8* ppp_part_mng;
 extern Cam95d8* ppp_cur_pobj;
-extern u8 D_01d9e6f0[];
+extern u8 ppp_part_matrix[];
 void sceVu0ApplyMatrix(Vec95d8*, void*, Vec95d8*);
 void sceVu0CopyVector(Vec95d8*, Vec95d8*);
 
@@ -30,7 +30,7 @@ void pppKeShpTail3(Own95d8* o, Prm95d8* p, Ctx95d8* c)
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     t = (Trail95d8*)((u8*)o + *c->ofs + 160);
     if (o->id == 0 && o->hide == 0) {
-        if (p->world) { sceVu0ApplyMatrix(&v, D_01d9e6f0, &ppp_cur_pobj->pos); v.w = 1.0f; }
+        if (p->world) { sceVu0ApplyMatrix(&v, ppp_part_matrix, &ppp_cur_pobj->pos); v.w = 1.0f; }
         else { sceVu0CopyVector(&v, &ppp_cur_pobj->pos); v.w = 1.0f; }
         q = t->hist;
         for (i = 28; i > 0; i--) { sceVu0CopyVector(q, &v); q++; }
@@ -38,7 +38,7 @@ void pppKeShpTail3(Own95d8* o, Prm95d8* p, Ctx95d8* c)
     if (t->cur == 0) t->cur = 28;
     t->cur--;
     if (p->world) {
-        sceVu0ApplyMatrix(&t->hist[t->cur], D_01d9e6f0, &ppp_cur_pobj->pos);
+        sceVu0ApplyMatrix(&t->hist[t->cur], ppp_part_matrix, &ppp_cur_pobj->pos);
         ((f32*)&t->hist[t->cur])[3] = 1.0f;
     } else {
         sceVu0CopyVector(&t->hist[t->cur], &ppp_cur_pobj->pos);

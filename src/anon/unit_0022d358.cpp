@@ -534,21 +534,21 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
 namespace n0022dc30 {
 struct E52 { s32 a; s32 id; u8 pad[44]; };
 struct E84 { s32 state; u8 pad[8]; s32 id; u8 pad2[68]; };
-extern E52* D_0035dcf4 asm("D_0035dcf4");
-extern E84* D_0035dcf0 asm("D_0035dcf0");
+extern E52* sa_event_effect_wk asm("sa_event_effect_wk");
+extern E84* sa_event_read_wk asm("sa_event_read_wk");
 u32 delChk(E52*) asm("func_0022e110");
 void event_read_wk_free(E84*) asm("event_read_wk_free");
 void TASK__kill(u8*) asm("TASK__kill");
 void func_0022dc30(u8* t) asm("func_0022dc30");
 void func_0022dc30(u8* t) {
-    if (D_0035dcf4 == 0) return;
+    if (sa_event_effect_wk == 0) return;
     for (s32 i = 0; i < 96; i++) {
-        if (D_0035dcf4[i].id != -1) {
-            if (delChk(&D_0035dcf4[i])) return;
+        if (sa_event_effect_wk[i].id != -1) {
+            if (delChk(&sa_event_effect_wk[i])) return;
         }
     }
     for (s32 i = 0; i < 128; i++) {
-        if (D_0035dcf0[i].id != -1 && D_0035dcf0[i].state == 2) event_read_wk_free(&D_0035dcf0[i]);
+        if (sa_event_read_wk[i].id != -1 && sa_event_read_wk[i].state == 2) event_read_wk_free(&sa_event_read_wk[i]);
     }
     TASK__kill(t);
 }
@@ -780,18 +780,18 @@ void ryj__PAX__ensure(LNode* n) asm("ryj__PAX__ensure");
 /* ---- 0022e288 ---- */
 struct E12 { u32 f0; s32 id; u32 f8; u32 fc; u8 node[36]; };
 union U12 { E12* p; s32 i; };
-extern U12 D_0035dcf4 asm("D_0035dcf4");
+extern U12 sa_event_effect_wk asm("sa_event_effect_wk");
 s32 func_001de568(void*) asm("func_001de568");
 /*TARGET 0022e288*/
 void sa__EVENT__leaveAllEffect(void) asm("sa__EVENT__leaveAllEffect");
 void sa__EVENT__leaveAllEffect(void) {
     s32 i;
-    if (!D_0035dcf4.p) return;
+    if (!sa_event_effect_wk.p) return;
     for (i = 0; i < 96; i++) {
-        if (D_0035dcf4.p[i].id == -1) continue;
-        if (func_001de568(D_0035dcf4.p[i].node)) ryj__PAX__ensure((LNode*)D_0035dcf4.p[i].node);
-        D_0035dcf4.p[i].fc = 0;
-        D_0035dcf4.p[i].id = -1;
+        if (sa_event_effect_wk.p[i].id == -1) continue;
+        if (func_001de568(sa_event_effect_wk.p[i].node)) ryj__PAX__ensure((LNode*)sa_event_effect_wk.p[i].node);
+        sa_event_effect_wk.p[i].fc = 0;
+        sa_event_effect_wk.p[i].id = -1;
     }
 }
 }  // namespace n0022e288
@@ -799,11 +799,11 @@ void sa__EVENT__leaveAllEffect(void) {
 // 0022e330 (was src/anon/batch_w11.cpp)
 namespace n0022e330 {
 struct E22e { u32 a; s32 key; u8 pad[44]; };
-extern E22e* D_0035dcf4 asm("D_0035dcf4");
+extern E22e* sa_event_effect_wk asm("sa_event_effect_wk");
 /*TARGET 0022e330*/
 E22e* event_effect_wk_find(s32 key) asm("event_effect_wk_find");
 E22e* event_effect_wk_find(s32 key) {
-    E22e* e = D_0035dcf4;
+    E22e* e = sa_event_effect_wk;
     s32 i;
     for (i = 0; i < 96; i++, e++) {
         if (e->key == key) return e;
@@ -831,7 +831,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 union UA_0022e368 { s32 i; s16 s; u16 h; };
 struct E_0022e368 { UA_0022e368 a; UA_0022e368 b; UA_0022e368 c; UA_0022e368 d; u8 pad2[30]; u16 e; u8 pad3[4]; };
 union UG_0022e368 { E_0022e368* p; s32 i; u16 h; };
-extern UG_0022e368 D_0035dcf4_e368 asm("D_0035dcf4");
+extern UG_0022e368 D_0035dcf4_e368 asm("sa_event_effect_wk");
 /*TARGET 0022e368*/
 void sa__EVENT__set_effect_wk(UA_0022e368* a0) asm("sa__EVENT__set_effect_wk");
 void sa__EVENT__set_effect_wk(UA_0022e368* a0) {
@@ -1366,7 +1366,7 @@ namespace n0022f018 {
 struct T40 { s32 w0; s32 w4; u32 w8; u8 pad[28]; };
 struct T52 { s32 w0; s32 w4; u8 pad[38]; s16 h46; s16 h48; u8 pad2[2]; };
 extern T40* sa_event_entry_pool asm("sa_event_entry_pool");
-extern T52* D_0035dcf4 asm("D_0035dcf4");
+extern T52* sa_event_effect_wk asm("sa_event_effect_wk");
 extern s32 sa_event_frame asm("sa_event_frame");
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 void ut_1c0d38(u32, u32, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
@@ -1388,7 +1388,7 @@ void sa__EVENT__set_attach_seq(S* s) {
     T40* e = sa_event_entry_pool;
     for (i = 0; i < 96; i++, e++) { if (e->w0 != -1 && e->w4 == s->h8) { b = i; break; } }
     s32 d = sa_event_frame;
-    T52* f = D_0035dcf4;
+    T52* f = sa_event_effect_wk;
     for (i = 0; i < 96; i++, f++) {
       if (f->w4 != -1 && f->w4 == s->h10 && f->w0 == s->h14 && !(d < f->h46)) { a = i; break; }
     }
@@ -1397,7 +1397,7 @@ void sa__EVENT__set_attach_seq(S* s) {
   if (b < 0) return;
   if (a < 0) return;
   switch (s->h16) {
-  case 0: D_0035dcf4[a].h48 = b; break;
+  case 0: sa_event_effect_wk[a].h48 = b; break;
   case 1: ut_1c0d38(sa_event_entry_pool[a].w8, sa_event_entry_pool[b].w8, s->h12, 0); break;
   }
 }

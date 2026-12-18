@@ -16,7 +16,7 @@ s32 ssl_iop_voice_transfer(u32 a0, u32 a1, u32 a2) {
 namespace n002b6f78 {
 void func_003058a0(s32) asm("func_003058a0");
 struct Ent64 { s32 kind; u8 pad[60]; };
-extern Ent64 D_01e22080[] asm("D_01e22080");
+extern Ent64 ssl_cmd_slots[] asm("ssl_cmd_slots");
 /*TARGET 002b6f78*/
 // Counts table entries of kind 11..14.
 s32 ssl_transfer_pending_count(void) asm("ssl_transfer_pending_count");
@@ -26,7 +26,7 @@ s32 ssl_transfer_pending_count(void) {
     s32 n = 0;
     func_003058a0(0);
     for (i = 0; i < 512; i++) {
-        switch (D_01e22080[i].kind) { case 11: case 12: case 13: case 14: n++; }
+        switch (ssl_cmd_slots[i].kind) { case 11: case 12: case 13: case 14: n++; }
     }
     return n;
 }
@@ -77,7 +77,7 @@ void* ssl_bgm_cmd18(void* a) { return ssl_send_command(2, 18, a); }
 // 002b7148 (was src/anon/batch_w96_O0.cpp)
 namespace n002b7148 {
 struct Slot64_w96 { s32 state; s32 owner; u8 pad[56]; };
-extern Slot64_w96 D_01e22080[] asm("D_01e22080");
+extern Slot64_w96 ssl_cmd_slots[] asm("ssl_cmd_slots");
 extern Slot64_w96 D_01e22084[] asm("D_01e22084");
 void func_003058a0(u32) asm("func_003058a0");
 /*TARGET 002b7148*/
@@ -90,11 +90,11 @@ s32 ssl_bgm_play_pending_count(s32 who) {
     func_003058a0(0);
     if (who < 0) {
         for (i = 0; i < 512; i++) {
-            if (D_01e22080[i].state == 15) n++;
+            if (ssl_cmd_slots[i].state == 15) n++;
         }
     } else {
         for (i = 0; i < 512; i++) {
-            if (D_01e22080[i].state == 15 && D_01e22084[i].state == who) n++;
+            if (ssl_cmd_slots[i].state == 15 && D_01e22084[i].state == who) n++;
         }
     }
     return n;
@@ -155,7 +155,7 @@ u32 return_zero_4args(u32 a, u32 b, u32 c, u32 d) { return 0; }
 namespace n002b7440 {
 // ---- 002b7440
 struct Ent2b7 { s32 type; s32 a; s32 b; s32 c; u8 pad[48]; };
-extern Ent2b7 D_01e22080[] asm("D_01e22080");
+extern Ent2b7 ssl_cmd_slots[] asm("ssl_cmd_slots");
 /*AMBIG-MULTI*/ // The same table viewed from its a/b/c fields (how the original addresses them).
 extern Ent2b7 D_01e22084[] asm("D_01e22084"), D_01e22088[] asm("D_01e22088"), D_01e2208c[] asm("D_01e2208c");
 s32 func_003058a0(s32 a) asm("func_003058a0");
@@ -169,23 +169,23 @@ s32 ssl_se_play_pending_count(s32 a, s32 b, s32 c) {
     func_003058a0(0);
     if (a < -99) {
         for (i = 0; i < 512; i++) {
-            if (D_01e22080[i].type == 19) n++;
-            if (D_01e22080[i].type == 43) n++;
+            if (ssl_cmd_slots[i].type == 19) n++;
+            if (ssl_cmd_slots[i].type == 43) n++;
         }
     } else if (b < 0) {
         for (i = 0; i < 512; i++) {
-            if (D_01e22080[i].type == 19 && D_01e22084[i].type == a) n++;
-            if (D_01e22080[i].type == 43 && D_01e22084[i].type == a) n++;
+            if (ssl_cmd_slots[i].type == 19 && D_01e22084[i].type == a) n++;
+            if (ssl_cmd_slots[i].type == 43 && D_01e22084[i].type == a) n++;
         }
     } else if (c < 0) {
         for (i = 0; i < 512; i++) {
-            if (D_01e22080[i].type == 19 && D_01e22084[i].type == a && D_01e22088[i].type == b) n++;
-            if (D_01e22080[i].type == 43 && D_01e22084[i].type == a && D_01e22088[i].type == b) n++;
+            if (ssl_cmd_slots[i].type == 19 && D_01e22084[i].type == a && D_01e22088[i].type == b) n++;
+            if (ssl_cmd_slots[i].type == 43 && D_01e22084[i].type == a && D_01e22088[i].type == b) n++;
         }
     } else {
         for (i = 0; i < 512; i++) {
-            if (D_01e22080[i].type == 19 && D_01e22084[i].type == a && D_01e22088[i].type == b && D_01e2208c[i].type == c) n++;
-            if (D_01e22080[i].type == 43 && D_01e22084[i].type == a && D_01e22088[i].type == b && D_01e2208c[i].type == c) n++;
+            if (ssl_cmd_slots[i].type == 19 && D_01e22084[i].type == a && D_01e22088[i].type == b && D_01e2208c[i].type == c) n++;
+            if (ssl_cmd_slots[i].type == 43 && D_01e22084[i].type == a && D_01e22088[i].type == b && D_01e2208c[i].type == c) n++;
         }
     }
     return n;
@@ -236,7 +236,7 @@ s32 ssl_voice_fade(s32 a, s32 b, s32 c) {
 // 002b79cc (was src/anon/batch_w120_O0.cpp)
 namespace n002b79cc {
 struct Ent64 { s32 h[3]; u8 pad[52]; };
-extern Ent64 D_01e22080[512] asm("D_01e22080");
+extern Ent64 ssl_cmd_slots[512] asm("ssl_cmd_slots");
 void func_003058a0(s32) asm("func_003058a0");
 s32 ssl_voice_pending_count(s32 a, s32 b, s32 c) asm("_Z23ssl_voice_pending_countjjjj");
 /*TARGET 002b79cc*/
@@ -249,17 +249,17 @@ s32 ssl_voice_pending_count(s32 a, s32 b, s32 c)
     if (c == 0) {
         if (b < 0) {
             for (i = 0; i < 512; i++)
-                if (D_01e22080[i].h[0] == 29 && D_01e22080[i].h[1] == a) cnt++;
+                if (ssl_cmd_slots[i].h[0] == 29 && ssl_cmd_slots[i].h[1] == a) cnt++;
         } else {
             for (i = 0; i < 512; i++)
-                if (D_01e22080[i].h[0] == 29 && D_01e22080[i].h[1] == a && D_01e22080[i].h[2] == b) cnt++;
+                if (ssl_cmd_slots[i].h[0] == 29 && ssl_cmd_slots[i].h[1] == a && ssl_cmd_slots[i].h[2] == b) cnt++;
         }
     } else if (c < 0) {
         for (i = 0; i < 512; i++)
-            if (D_01e22080[i].h[0] == 25) cnt++;
+            if (ssl_cmd_slots[i].h[0] == 25) cnt++;
     } else {
         for (i = 0; i < 512; i++)
-            if (D_01e22080[i].h[0] == 25 && D_01e22080[i].h[1] == c) cnt++;
+            if (ssl_cmd_slots[i].h[0] == 25 && ssl_cmd_slots[i].h[1] == c) cnt++;
     }
     return cnt;
 }
@@ -401,7 +401,7 @@ s32 ssl_cmd52(s32 a) { return ssl_send_command(2, 52, a); }
 namespace n002b807c {
 u32 printf(const char*, ...) asm("printf");
 s32 ssl_cmd52(s32 a) asm("ssl_cmd52");
-extern s32 D_01e22080[512][16] asm("D_01e22080");
+extern s32 ssl_cmd_slots[512][16] asm("ssl_cmd_slots");
 /*TARGET 002b807c*/
 // sound play slots, 64 bytes each
 
@@ -417,9 +417,9 @@ void ssl_print_play_list(s32 a)
     } else {
         printf("--- sound play list ---\n");
         for (s32 i = 0; i < 512; i++) {
-            if (D_01e22080[i][0]) {
-                printf("%03d com%2d bank%2d no%6d id%6d %x %x\n", i, D_01e22080[i][0], D_01e22080[i][1],
-                              D_01e22080[i][2], D_01e22080[i][3], D_01e22080[i][4], D_01e22080[i][5]);
+            if (ssl_cmd_slots[i][0]) {
+                printf("%03d com%2d bank%2d no%6d id%6d %x %x\n", i, ssl_cmd_slots[i][0], ssl_cmd_slots[i][1],
+                              ssl_cmd_slots[i][2], ssl_cmd_slots[i][3], ssl_cmd_slots[i][4], ssl_cmd_slots[i][5]);
             }
         }
     }

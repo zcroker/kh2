@@ -1,3 +1,13 @@
+/*
+ * System overview: shape effect parts from draw/shape.c (the Ke* functions).
+ * What it does in the game: init and draw functions for several effect part types (KeLnsArnd,
+ * KeLnsClm, KeLnsCrn, KeLnsFls, KeLnsLp; probably lens-style light effects), random bone
+ * placement (KeBornRnd2), oscillators and shape animation steps.
+ * Main functions: KeLns*_Init/_Draw, KeLnsCrn_SetShp, KeLnsLp_Update, KeBornRnd2,
+ * ke_shp_anim_init/step, ke_osc_set_init, ppp_rot_matrix_* (rotation in each axis order).
+ * Connections: runs inside the ppp effect system (ppp_part_mng, ppp_proj_matrix); the rest of
+ * shape.c is the whole-asm block at 0x21d048.
+ */
 // Linked unit 0x0021e988-0x002200c0: draw/shape.c after whole-asm 0x21d048 (rodata from 0x370b48).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
@@ -291,7 +301,7 @@ namespace n0021f060 {
 struct W1765E0 { u8 pad[0x10]; s16 h; };
 struct W1765Hd { u8* base; };
 struct W1765S3 { W1765Hd* a; u8* b; u8 pad8[8]; u8 p10[2]; u16 f12; u8 p14[4]; s32 f18; s16 f1c; u8 p1e[6]; s32 f24; u8 f28; };
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 func_0021d048(u8*, void*, s32) asm("func_0021d048");
 /*TARGET 0021f060*/
 void func_0021f060(W1765S3* p) asm("func_0021f060");
@@ -300,10 +310,10 @@ void func_0021f060(W1765S3* p) {
     W1765E0* e = (W1765E0*)(a->base + p->b[2] * 8);
     p->f18 = 0;
     p->f28 = 0;
-    p->f24 = D_01d9eaa4;
+    p->f24 = ppp_model_packet_last;
     p->f1c = 0x12;
     p->f12 |= 0x30;
-    D_01d9eaa4 = func_0021d048(a->base + e->h, &p->p10, 0);
+    ppp_model_packet_last = func_0021d048(a->base + e->h, &p->p10, 0);
 }
 }  // namespace n0021f060
 

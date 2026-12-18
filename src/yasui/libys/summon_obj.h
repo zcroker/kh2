@@ -1,3 +1,10 @@
+/*
+ * System overview: summons as summon.cpp sees them, field layout only.
+ * What it models: the summon object (YsSumObj, shared with the player layout) and its effect
+ * handle, the summon parameter record (appear waits with and without the event), the summon
+ * table entry (model id) and the global summon id and form (YsSumGlobal).
+ * Connections: code in summon.cpp.
+ */
 #pragma once
 
 #include "../../global/task.h"

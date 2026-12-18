@@ -40,9 +40,9 @@ extern Cur1f7b40* ppp_part_mng asm("ppp_part_mng");
 extern Res1f7b40* ppp_data_header asm("ppp_data_header");
 extern Ovr1f7b40* ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 extern s32 D_01d9eaa8 asm("D_01d9eaa8");
-extern f32 D_00354be0[] asm("D_00354be0");
+extern f32 ppp_part_scale[] asm("ppp_part_scale");
 extern "C" s32 D_00352be4, D_00352be8, D_00352bec, D_00352bf0, D_00352bf8, D_00352bfc;
 extern u64 D_00352c18 asm("D_00352c18");
 void sceVu0ScaleVector(V1f7b40*, V1f7b40*, f32) asm("sceVu0ScaleVector");
@@ -89,11 +89,11 @@ void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)
   sceVu0ScaleVector(&v, &v, 0.00392156839f);
   r.p16 = ppp_proj_matrix;
   r.p20 = p2;
-  r.w24 = D_01d9eaa4;
+  r.w24 = ppp_model_packet_last;
   r.p48 = &v;
   r.p52 = &v;
   r.w28 = *((s32 *) ((ppp_data_header->sets + (e->set * 36)) + 28));
-  *((f32 *) (&r.w32)) = pos[0] * D_00354be0[0];
+  *((f32 *) (&r.w32)) = pos[0] * ppp_part_scale[0];
   r.w36 = e->b21;
   r.w68 = ppp_cur_pobj->p144;
   if ((e->b20 >= 4) && ((*((s32 **) (pos + 2))) != 0))
@@ -118,8 +118,8 @@ void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)
   }
   r.q40 = D_00352c18;
   op_shape_draw(&r);
-  D_01d9eaa8 += r.w24 - D_01d9eaa4;
-  D_01d9eaa4 = r.w24;
+  D_01d9eaa8 += r.w24 - ppp_model_packet_last;
+  ppp_model_packet_last = r.w24;
   if ((e->b20 >= 4) && ((*((s32 **) (pos + 2))) != 0))
   {
     *(*((s32 **) (pos + 2))) = r.w56;
@@ -566,7 +566,7 @@ extern s32 ppp_stop asm("ppp_stop");
 extern G0* ppp_part_mng asm("ppp_part_mng");
 extern G4b* ppp_data_header asm("ppp_data_header");
 extern G8* ppp_cur_pobj asm("ppp_cur_pobj");
-extern V16 D_01d9e6f0 asm("D_01d9e6f0");
+extern V16 ppp_part_matrix asm("ppp_part_matrix");
 void sceVu0ApplyMatrix(V16*, V16*, V16*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyVector(V16*, V16*) asm("sceVu0CopyVector");
 // memcpy16
@@ -588,14 +588,14 @@ void pppKeShpTail(A0* a, A1* b, A2* c)
     if (ppp_part_mng->f168 & 0xff0000ff00LL) return;
     e = (E2*)((u8*)a + *c->fc + 160);
     if (a->fc == 0 && a->f157 == 0) {
-        if (b->f30 != 0) { sceVu0ApplyMatrix(&tmp, &D_01d9e6f0, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
+        if (b->f30 != 0) { sceVu0ApplyMatrix(&tmp, &ppp_part_matrix, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
         else { sceVu0CopyVector(&tmp, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
         for (i = e->n, p = e->arr; i > 0; i--, p++) sceVu0CopyVector(p, &tmp);  // memcpy16
     }
     if (e->cur == 0) e->cur = e->n;
     e->cur--;
     if (b->f30 != 0) {
-        sceVu0ApplyMatrix(&e->arr[e->cur], &D_01d9e6f0, &ppp_cur_pobj->f64);
+        sceVu0ApplyMatrix(&e->arr[e->cur], &ppp_part_matrix, &ppp_cur_pobj->f64);
         e->arr[e->cur].w = 1.0f;
     } else {
         KeVu0CopyVecXYZ(&e->arr[e->cur], &ppp_cur_pobj->f64);  // vec3_copy

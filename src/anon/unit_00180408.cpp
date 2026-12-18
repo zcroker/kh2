@@ -1,3 +1,14 @@
+/*
+ * System overview: the second part of the motion code (YS::MOTION), after motion.cpp.
+ * What it does in the game: answers questions about the current animation (length, loop top,
+ * is it looping, is there a motion), captures a pose, adjusts feet with IK, starts and stops the
+ * effects and sounds tied to motion events, and switches walk to run.
+ * Main functions: YS::MOTION (get_length, get_loop_top, is_loop_motion, is_in_loop,
+ * get_motion, get_first_motion_data, capture, check_ik, make_ik_adjust, exec_effect,
+ * disable_effect_add/is_disable_effect, play_se, walk_to_run), motion_update_se.
+ * Connections: YS::ANMATR range/trigger events, YS::MOTIONSET, YS::CHANGEFORM; layout in
+ * yasui/libys/motion_obj.h.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/motion_obj.h"
 #include "../yasui/libys/obj_obj.h"

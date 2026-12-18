@@ -1,3 +1,8 @@
+/*
+ * System overview: the screen fade object (dk::Fade), field layout only.
+ * What it models: the object returned by dk::getAllFade; mainly its state word (0 idle, 1 after
+ * fadeOut), which the map jump effect tasks wait on. Code in fade.cpp.
+ */
 #pragma once
 // Field layout of dk::Fade (object returned by func_0014aba8 / dk::getAllFade).
 // Only fields seen in fade.cpp and the jump-effect tasks are named.

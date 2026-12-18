@@ -1,3 +1,15 @@
+/*
+ * System overview: Drive form levels (YS::FORM_LEVEL), Anti form (YS::ANTI_FORM), event skip and
+ * area skip checks.
+ * What it does in the game: levels up Drive forms and checks form conditions (Brave,
+ * Limit, Wisdom and Final), gives summon experience tables, decides when the Anti form appears,
+ * remembers which events can be skipped, and checks areas in a skip list (YS::CA_SHIP).
+ * Main functions: YS::FORM_LEVEL (LevelUp, CheckBrave, CheckLimit, CheckWisdomAndFinal,
+ * GetSummonExp, GetSummonTable), YS::ANTI_FORM (CheckForm, IsAnti, IsFinal), YS::EVENT_SKIP
+ * (FieldInit, IsSkip, SetSkipFlag, ResetSkipFlag), YS::CA_SHIP (IsSkipArea, ArriveArea,
+ * ProgressCallback).
+ * Connections: YS::DATABUFF reads the tables; YS::ENEMY::GetLastAttacker; YS::EVENT.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "auto80_199_queue_decls.hpp"

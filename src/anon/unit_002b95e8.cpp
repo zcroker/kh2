@@ -85,7 +85,7 @@ s32 vsb_voice_fade(s32 a, s32 b, s32 c, s32 d) {
 // 002b986c (was src/anon/batch_w83_O0.cpp)
 namespace n002b986c {
 struct Ent64 { s32 hdr[2]; u8 pad[56]; };
-extern Ent64 D_01e22080[512] asm("D_01e22080");
+extern Ent64 ssl_cmd_slots[512] asm("ssl_cmd_slots");
 s32 vsb_find_voice(s32, s32, s32*, s32*) asm("vsb_find_voice");
 void func_003058a0(s32) asm("func_003058a0");
 /*TARGET 002b986c*/
@@ -102,7 +102,7 @@ s32 vsb_voice_pending_count(s32 a, s32 b) {
     if (r < 0) return 0;
     func_003058a0(0);
     for (i = 0; i < 512; i++) {
-        if (D_01e22080[i].hdr[0] == 25 && D_01e22080[i].hdr[1] == r) cnt++;
+        if (ssl_cmd_slots[i].hdr[0] == 25 && ssl_cmd_slots[i].hdr[1] == r) cnt++;
     }
     return cnt;
 }

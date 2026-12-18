@@ -494,7 +494,7 @@ struct HeapVT { void* (*alloc)(Heap*, u32, s32); };
 struct Heap { HeapVT* vt; };
 struct Sys { u8 pad[0x14]; Heap* heap; };
 extern void* D_0034a428 asm("D_0034a428");
-extern void* D_0034a42c asm("D_0034a42c");
+extern void* dk_information_window asm("dk_information_window");
 extern void* D_0034a430 asm("D_0034a430");
 extern void* D_0034a434 asm("D_0034a434");
 extern u8 dk_information_window_vtable[] asm("dk_information_window_vtable");
@@ -526,7 +526,7 @@ void dk__INFORMATION__init(void* a0) {
     *(void**)&((DkInfoWindow*)q)->cursor = dk_sprite_vtable;
     func_00239700(q + 0x248);
     ((DkInfoWindow*)q)->flags = 0;
-    D_0034a42c = q;
+    dk_information_window = q;
     p = halloc(0xb54);
     dk__NEXT_EXP__ctor(p);
     g2 = p;
@@ -541,7 +541,7 @@ namespace n0014f428 {
 typedef void (*VFn)(void*);
 extern void* D_0034a434 asm("D_0034a434");
 extern void* D_0034a430 asm("D_0034a430");
-extern void* D_0034a42c asm("D_0034a42c");
+extern void* dk_information_window asm("dk_information_window");
 extern void* D_0034a428 asm("D_0034a428");
 #define RELEASE_GLOBAL(g) if (g) { (*(VFn*)(*(u8**)g + 16))(g); g = 0; }
 /*TARGET 0014f428*/
@@ -552,7 +552,7 @@ void dk__INFORMATION__exit(void*)
 {
     RELEASE_GLOBAL(D_0034a434);
     RELEASE_GLOBAL(D_0034a430);
-    RELEASE_GLOBAL(D_0034a42c);
+    RELEASE_GLOBAL(dk_information_window);
     RELEASE_GLOBAL(D_0034a428);
 }
 }  // namespace n0014f428
@@ -595,7 +595,7 @@ void dk__INFORMATION__off(void) {
 
 // 0014f578 (was src/anon/batch_w31.cpp)
 namespace n0014f578 {
-extern void* D_0034a42c asm("D_0034a42c");
+extern void* dk_information_window asm("dk_information_window");
 int func_00150bc0(void*) asm("func_00150bc0");
 void dk__INFORMATION_WINDOW__setMessage(void*, u32) asm("dk__INFORMATION_WINDOW__setMessage");
 void dk__INFORMATION_WINDOW__create(void*, u32) asm("dk__INFORMATION_WINDOW__create");
@@ -606,10 +606,10 @@ void dk__INFORMATION__openInformationWindow(u32 a) asm("dk__INFORMATION__openInf
 // 0014a138: moved to src/anon/unit_00149fa8.cpp
 
 void dk__INFORMATION__openInformationWindow(u32 a) {
-    if (func_00150bc0(D_0034a42c)) {
-        dk__INFORMATION_WINDOW__setMessage(D_0034a42c, a);
+    if (func_00150bc0(dk_information_window)) {
+        dk__INFORMATION_WINDOW__setMessage(dk_information_window, a);
     } else {
-        dk__INFORMATION_WINDOW__create(D_0034a42c, a);
+        dk__INFORMATION_WINDOW__create(dk_information_window, a);
     }
 }
 }  // namespace n0014f578
@@ -623,14 +623,14 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00150bc0(void*) asm("func_00150bc0");
 s32 func_00150be0(void*) asm("func_00150be0");
 void func_00150b68(void*) asm("func_00150b68");
-extern void* D_0034a42c asm("D_0034a42c");
+extern void* dk_information_window asm("dk_information_window");
 /*TARGET 0014f5d0*/
 void dk__INFORMATION__closeInformationWindow(s32 id) asm("dk__INFORMATION__closeInformationWindow");
 void dk__INFORMATION__closeInformationWindow(s32 id) {
-    if (!func_00150bc0(D_0034a42c)) return;
-    if (id != 0 && func_00150be0(D_0034a42c) != id) return;
-    if (!dk_obj2d_is_registered(D_0034a42c)) return;
-    func_00150b68(D_0034a42c);
+    if (!func_00150bc0(dk_information_window)) return;
+    if (id != 0 && func_00150be0(dk_information_window) != id) return;
+    if (!dk_obj2d_is_registered(dk_information_window)) return;
+    func_00150b68(dk_information_window);
 }
 }  // namespace n0014f5d0
 

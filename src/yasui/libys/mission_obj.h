@@ -1,3 +1,11 @@
+/*
+ * System overview: missions and their on-screen parts, field layout only.
+ * What it models: YS::MISSION (current mission id, flags, the mission info record, image bar,
+ * camera blocks, the unit script, state, completion id and the score), the mission info table
+ * row (YsMissionInfo: option bits, information window, type, help bar, sound), and the HUD parts
+ * built on YS::MISSION2D (timer, counter, gauge, watch, combo counter, Limit gauge).
+ * Main structs: YsMission, YsMissionInfo, YsMission2D, YsMissionGauge. Code in mission.cpp.
+ */
 #pragma once
 
 #include "../../common/types.h"

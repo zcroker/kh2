@@ -983,10 +983,10 @@ void ttpt_mark_current_seen() {
 namespace n0024e678 {
 // ---- unit 13 (good24e.cpp)
 extern void* ttmy_sel asm("ttmy_sel");
-extern s32 D_0035ee08 asm("D_0035ee08");
-extern s32 D_0035ee0c asm("D_0035ee0c");
+extern s32 ttmy_layout asm("ttmy_layout");
+extern s32 ttmy_lay_msg asm("ttmy_lay_msg");
 extern s32 D_0035ee2c asm("D_0035ee2c");
-extern s32 D_0035ee10 asm("D_0035ee10");
+extern s32 ttmy_sel_item asm("ttmy_sel_item");
 extern s32 D_0035ee18[5] asm("D_0035ee18");
 struct U13_SysInfo { u32 f0; u32 f4; };
 void func_00287b18(u32, u32) asm("func_00287b18");
@@ -1013,9 +1013,9 @@ void Tz__TTMY__Init(void) {
     select_init_with_tables(o, 5, 1);
     ttmy_sel = o;
     func_00288f48(o, 64, 128, 0, 0);
-    D_0035ee08 = 0;
-    D_0035ee0c = 0;
-    D_0035ee10 = 0;
+    ttmy_layout = 0;
+    ttmy_lay_msg = 0;
+    ttmy_sel_item = 0;
     D_0035ee2c = -1;
     for (i = 0; i < 5; i++) D_0035ee18[i] = 0;
     func_00287bd0(0, 0);
@@ -1028,8 +1028,8 @@ namespace n0024e758 {
 struct DV { void* a[4]; void (*del)(void*); };
 struct DO { DV* vt; };
 extern void* ttmy_sel asm("ttmy_sel");
-extern DO* D_0035ee08 asm("D_0035ee08");
-extern DO* D_0035ee0c asm("D_0035ee0c");
+extern DO* ttmy_layout asm("ttmy_layout");
+extern DO* ttmy_lay_msg asm("ttmy_lay_msg");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void func_0024e758(void) asm("func_0024e758");
@@ -1037,8 +1037,8 @@ void func_0024e758(void) {
     void* p;
     DO* o;
     if ((p = ttmy_sel) != 0) { func_00288b00(p); Tz__Select__Free(p); ttmy_sel = 0; }
-    if ((o = D_0035ee08) != 0) { o->vt->del(o); D_0035ee08 = 0; }
-    if ((o = D_0035ee0c) != 0) { o->vt->del(o); D_0035ee0c = 0; }
+    if ((o = ttmy_layout) != 0) { o->vt->del(o); ttmy_layout = 0; }
+    if ((o = ttmy_lay_msg) != 0) { o->vt->del(o); ttmy_lay_msg = 0; }
 }
 }  // namespace n0024e758
 

@@ -14,7 +14,7 @@ typedef struct {
     union { u64 all; u8 cnt; } f;
 } Dst20bef8;
 typedef struct { f32 x, y, z, w, vx, vy, vz, vw; } Cf20bef8;
-extern V20bef8 D_01d9e7f0;
+extern V20bef8 ppp_camera_pos;
 extern V20bef8 D_01da8ba0;
 extern M20bef8 D_01d9ea40;
 void vec3_scale_by_f12(V20bef8*, V20bef8*, f32);
@@ -77,7 +77,7 @@ void megabirth_model_filter_calc(void* unused, Src20bef8* s, Dst20bef8* d, void*
     vec3_scale_by_f12(&n, &d->vel, d->speed);
     sceVu0AddVector(&d->pos, &d->pos, &n);
     d->pos.w = 1.0f;
-    sceVu0SubVector(&v, &d->pos, &D_01d9e7f0);
+    sceVu0SubVector(&v, &d->pos, &ppp_camera_pos);
     sceVu0Normalize(&n, &v);
     n.w = 1.0f;
     {
@@ -128,7 +128,7 @@ void megabirth_model_filter_calc(void* unused, Src20bef8* s, Dst20bef8* d, void*
             sceVu0RotMatrix(&m, &D_01d9ea40, &t);
             sceVu0ApplyMatrix(&t, &m, &n);
             sceVu0ScaleVector(&t, &t, -far);
-            sceVu0AddVector(&d->pos, &D_01d9e7f0, &t);
+            sceVu0AddVector(&d->pos, &ppp_camera_pos, &t);
             d->pos.w = 1.0f;
             birth_2(s, d, (f32*)cf);
         }

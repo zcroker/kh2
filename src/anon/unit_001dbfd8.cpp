@@ -1,3 +1,15 @@
+/*
+ * System overview: the effect handle layer, ryj::EFFECT and ryj::EFFECT_DATA.
+ * What it does in the game: creates and frees the visual effects that objects attach (hits,
+ * magic, auras): starts a ppp part manager, sets position, angle, colour and scale, checks if an
+ * effect is alive, looping or waiting, kills or fades it out, and sets fog colour/clamp and
+ * monochrome mode for all effects.
+ * Main functions: ryj::EFFECT (constructor, Init, free_all, fadeout_free, find_data,
+ * get_relative_id, Monochrome, SetFogColor/SetFogClamp, TexCommonLoaded), EFFECT_kill/free/
+ * color, ryj::EFFECT_DATA (Setup, Shift), EFFLIST::Remove.
+ * Connections: the ppp part managers (pppStartPartMng, pppDeleteMng, pppPartMngGet*) do the
+ * drawing; data files are read with YS::FILE::ReadBack.
+ */
 #include "../common/types.h"
 #include "../ryj/effect.hpp"
 #include "../ryj/effect_data.hpp"

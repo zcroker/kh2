@@ -708,7 +708,7 @@ void pppDrawMdlLoop(u8* self, u8* ent, u8* desc) {
 }  // namespace n001f04a8
 
 // 001f0600 (was whole asm, src/anon/batch_w3883.s): model render request. *& stores for w12/w28 keep
-// the ppp_cur_pobj/D_01d9eaa4 loads after them (a field store lets sched1 hoist the loads).
+// the ppp_cur_pobj/ppp_model_packet_last loads after them (a field store lets sched1 hoist the loads).
 namespace n001f0600 {
 typedef struct { f32 m[4][4]; } __attribute__((aligned(16))) M1f0600;
 typedef struct {
@@ -748,7 +748,7 @@ extern M1f0600 ppp_view_matrix asm("ppp_view_matrix");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-extern s32 D_01d9eaa4 asm("D_01d9eaa4");
+extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 void sceVu0MulMatrix(M1f0600*, M1f0600*, M1f0600*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(Mdl1f0600*, Req1f0600*, s32) asm("ppp_model_make_packet");
 void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c) asm("pppDrawMdlLoopDraw");
@@ -796,12 +796,12 @@ void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c)
     g = ppp_cur_pobj;
     r.p32 = g->m80;
     r.p44 = &g->m16;
-    r.p52 = D_01d9eaa4;
+    r.p52 = ppp_model_packet_last;
     r.p56 = g->p144;
     r.p60 = g->p148;
     r.w64 = 0;
     r.b76 = 0;
     r.b77 = 0;
-    D_01d9eaa4 = ppp_model_make_packet(m, &r, ((PppSet8ac8*)ppp_data_header->sets)[e->set].field_20);
+    ppp_model_packet_last = ppp_model_make_packet(m, &r, ((PppSet8ac8*)ppp_data_header->sets)[e->set].field_20);
 }
 }  // namespace n001f0600

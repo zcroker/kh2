@@ -1,3 +1,10 @@
+/*
+ * System overview: the object entry record (one 0x60-byte row of the object table).
+ * What it models: the static description of an object kind that YS::OBJ+0x08 points at: id, type
+ * and sub type, skeleton count, model name and motion set name (used to build file paths), part
+ * number and weight. Read by the YS::OBJ::get_* methods and by YS::CACHE_BUFF when loading.
+ * Main struct: YsObjEntry.
+ */
 #pragma once
 // YS::OBJ entry record (0x60 bytes, the entry table stride; YS::OBJ+0x08 points at one; read by the
 // YS::OBJ::get_* methods): the one shared field layout.

@@ -19,7 +19,7 @@ void kn_gsenv_init_packet_2(void*) asm("kn_gsenv_init_packet_2");
 void func_00108990(void*) asm("func_00108990");
 extern u8 D_003a8cd0[] asm("D_003a8cd0");
 extern u8 D_003a8db0[] asm("D_003a8db0");
-extern u8 D_00340ed8[] asm("D_00340ed8");
+extern u8 kn_vu1draw_context[] asm("kn_vu1draw_context");
 extern u8 D_00325c00[] asm("D_00325c00"); extern u8 D_003273a0[] asm("D_003273a0"); extern u8 D_00327400[] asm("D_00327400"); extern u8 D_00329790[] asm("D_00329790");
 extern u8 D_00329800[] asm("D_00329800"); extern u8 D_00329b40[] asm("D_00329b40"); extern u8 D_00329b80[] asm("D_00329b80"); extern u8 D_0032a720[] asm("D_0032a720");
 extern u32 D_003a8e90 asm("D_003a8e90"); extern u32 D_003a8e94 asm("D_003a8e94"); extern u32 D_003a8e98 asm("D_003a8e98"); extern u32 D_003a8e9c asm("D_003a8e9c");
@@ -76,7 +76,7 @@ void unit_0010aef0__static_init_and_destroy(int a0, int a1) {
             "sw $14, 32($13)"
             : : : "$11", "$12", "$13", "$14", "$15", "memory");
     }
-    if (a1 == 0xffff && a0 == 1) func_00108990(D_00340ed8);
+    if (a1 == 0xffff && a0 == 1) func_00108990(kn_vu1draw_context);
     if (a1 == 0xffff && a0 == 1) D_003a8ec8 = 1 << D_00341690;
     if (a1 == 0xffff && a0 == 1) D_003a8ecc = 1 << D_00341694;
     if (a1 == 0xffff && a0 == 1) {

@@ -1,3 +1,13 @@
+/*
+ * System overview: the VU1 draw context and draw parameters in libkn.
+ * What it does in the game: holds the GS state used when drawing models with VU1: frame and
+ * Z buffer, alpha, fog colour, RGBAQ, and writes it into packets; builds draw parameters with
+ * parts colours; manages the draw buffers and the bound texture.
+ * Main functions: kn::VU1DrawContext (get/set Frame, Zbuf, Alpha, Fogcol, Rgbaq, setPacket/
+ * setPacketForce, flush), kn::DrawParam (constructors, getPartsColor, setPacket),
+ * kn::PartsColor::setPacket, draw_buffers_alloc/free/reset, draw_bind_texture.
+ * Connections: used by the kn model code (unit_00120520.cpp) and kn::Projection.
+ */
 #include "../common/types.h"
 
 // GS packet / sprite helpers (0x1085a8-0x109788), incl. the never-written 0x108988 (empty) and 0x108a88 (masked A+D register setter). D_0036a194 is an unused .rodata word. Old _nsa copies decided -fno-strict-aliasing.

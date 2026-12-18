@@ -1,3 +1,11 @@
+/*
+ * System overview: Jiminy's Journal collection pages (Tz::JmCollection) and dictionary (Tz::JmDic).
+ * What it does in the game: loads and draws the collection lists, maps the cursor to an entry,
+ * shows each entry's message, and sets up and fades out the dictionary pages.
+ * Main functions: Tz::JmCollection (Control, CreateGra, Cur2SelNum, SelCheck, SetupSelMess,
+ * UpdateLoad, FileAlloc, DrawUpdate, LeaveAll), Tz::JmDic (Setup, Exit, FadeOutAll).
+ * Connections: Tz::Jiminy main frame (unit_002748a0.cpp), Ansem report and battle report pages.
+ */
 // Linked unit 0x00299920-0x0029af20 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"
