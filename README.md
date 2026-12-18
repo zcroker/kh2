@@ -43,8 +43,8 @@ Run `python3 tools/progress.py` to print progress from the files in this reposit
 game data). It reads `linked_units.tsv`, `layout.tsv` and `functions.tsv` and scans `src/`, and
 prints, for each source folder and in total: bytes and functions built from C/C++ and from `.s`
 files, functions with a real name, register pins, empty `asm` barriers, other inline `asm`,
-placeholder names (`func_`, `FUN_`, `u_call4_` style) and `field_XXX` names. On 18 December 2026 it
-printed 97.48% of code bytes (11,365 of 11,506 functions) built from C/C++, 124 `.s` files,
+placeholder names (`func_`, `FUN_`, `u_call4_` style) and `field_XXX` names. On 19 December 2026 it
+printed 97.54% of code bytes (11,371 of 11,506 functions) built from C/C++, 118 `.s` files,
 221 register pins and 109 empty `asm` barriers. `--json` prints the same numbers as JSON, and
 `--badge out.json` also writes a shields.io endpoint file.
 
@@ -59,7 +59,7 @@ whole.
 
 Small jobs that are still open in this step:
 
-* Convert the last 124 assembly files (141 functions) to C/C++. Some of these are Sony library code that needs
+* Convert the last 118 assembly files (135 functions) to C/C++. Some of these are Sony library code that needs
   the older compiler it was built with.
 * Remove the remaining compiler tricks. Some functions still use register pins, empty `asm`
   statements or extra `volatile` words to make the compiler produce the original order. See
@@ -75,12 +75,13 @@ the original executable. If you add one instruction, everything after it moves a
 break. This step makes the linker place everything and fix every address, so that code and data
 can grow or shrink. Steps 1 and 2 must both be done before anybody can safely change the game.
 
-**3. Names and types.** Make the code easy to read for people and for AI agents. About 94% of
-functions have real names now. The roughly 300 that are left have little or no evidence for a name
-(empty stubs, thin wrappers, compiler-made code). The larger job left is types: much of the code still
-reads fields as raw offsets (`*(u32*)(p + 2904)`) instead of named struct members. This means writing
-the game's real structs and classes, merging classes that have more than one view
-(`notes/structs.md`), and naming variables, fields and data.
+**3. Names and types.** Make the code easy to read for people and for AI agents. About 98% of
+functions have real names now. The roughly 230 that are left have little or no evidence for a name
+(empty stubs, thin wrappers, compiler-made code). No code reads fields through raw offsets any more,
+and the local variables of most files have real names. What is left is types and names: about 400
+struct fields are still called `field_XXX`, many global data symbols are still `D_XXXXXXXX`, and some
+classes still have more than one view (`notes/structs.md`). `notes/SYSTEMS.md` lists the main game
+systems and their source files.
 
 * `notes/function_names.tsv` records where each name comes from and how sure it is.
 * `notes/e3/` holds name mappings from the E3 2014 PS3 debug build. They were used as evidence,
