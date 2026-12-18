@@ -27,6 +27,13 @@ extern "C" const s16 D_003757f0[20] = {
 };
 
 // ---- 002c87f8: C2 copy of the ctor at 0x2c90c8 (never written before; same body)
+// shared by the functions below (was copied into each namespace)
+struct W2c90c8;
+struct W2c90c8 {
+    u32 vt; u8 pad0[8]; s32 f12; u8 pad1[8]; u8 seq[368];
+    s32 f392; W2c90c8* parent; s32 f400; u8 pad2[4];
+};
+
 namespace n002c87f8 {
 void LayFile2c90c8_ctor(void*) asm("_ZN2Tz7LayFileC1Ev");
 void LayFile2c90c8_dtor(void*) asm("_ZN2Tz7LayFileD1Ev");
@@ -36,10 +43,6 @@ struct LayFile2c90c8 {
     ~LayFile2c90c8() { LayFile2c90c8_dtor(this); }
 };
 // 2D-object widget, 408 bytes; member at +24 is its sequence.
-struct W2c90c8 {
-    u32 vt; u8 pad0[8]; s32 f12; u8 pad1[8]; u8 seq[368];
-    s32 f392; W2c90c8* parent; s32 f400; u8 pad2[4];
-};
 struct WP2c90c8 { W2c90c8 w; s32 f408; s32 f412; s32 f416; u8 pad[12]; s32 f432; };
 struct Rec2c90c8 { u8 pad[27]; u8 icon; u8 pad1[2]; u8 flag; u8 pad2; f32 f32_; };
 struct M2c90c8 {
@@ -247,10 +250,6 @@ struct LayFile2c90c8 {
     ~LayFile2c90c8() { LayFile2c90c8_dtor(this); }
 };
 // 2D-object widget, 408 bytes; member at +24 is its sequence.
-struct W2c90c8 {
-    u32 vt; u8 pad0[8]; s32 f12; u8 pad1[8]; u8 seq[368];
-    s32 f392; W2c90c8* parent; s32 f400; u8 pad2[4];
-};
 struct WP2c90c8 { W2c90c8 w; s32 f408; s32 f412; s32 f416; u8 pad[12]; s32 f432; };
 struct Rec2c90c8 { u8 pad[27]; u8 icon; u8 pad1[2]; u8 flag; u8 pad2; f32 f32_; };
 struct M2c90c8 {

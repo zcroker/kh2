@@ -1098,24 +1098,40 @@ u32 func_001a11b0(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n001a11b0
 
 // ---- 001a11e0 from src/anon/batch_w1635.cpp
-namespace n001a11e0 {
+// shared by the functions below (was copied into each namespace)
+struct W1635Gauge;
+struct W1635Drive;
 struct W1635SheetData;
 struct W1635Obj;
+struct W1635Sheet;
 struct W1635Gauge {
     s32 cur;                    
     s32 max;                    
     s32 x8;                     
-};
-struct W1635FormInfo {
-    u8 pad0[4];
-    u8 str, mag, def;                 
 };
 struct W1635Drive {
     u8 pad0[0x1038];
     u8 c[4];                        
     f32 f0, f1;                     
 };
-union W1635Int { s32 v; f32 f; };
+struct W1635SheetData {
+    u16 ability[2];               
+    u8 b4, b5, b6, b7;            
+    u8 b8, b9, b10, b11;          
+    u8 b12, b13, b14, b15;        
+    u8 n10, n11;                  
+    u8 pad12[2];
+    u16 list10[8];                
+    u16 list11[8];                
+};
+struct W1635Obj {
+    u8 pad0[0x48c];
+    W1635Sheet* sheet;             
+    u8 pad490[0x588 - 0x490];
+    u32 flags;                     
+    u8 pad58c[0xb50 - 0x58c];
+    s32 xb50;                      
+};
 struct W1635Sheet {
     W1635Gauge g[1];                                                                   
     u8 pad0c[0x180 - 0xc];
@@ -1145,24 +1161,13 @@ struct W1635Sheet {
     W1635Obj* owner;               
     W1635Drive* drive;             
 };
-struct W1635SheetData {
-    u16 ability[2];               
-    u8 b4, b5, b6, b7;            
-    u8 b8, b9, b10, b11;          
-    u8 b12, b13, b14, b15;        
-    u8 n10, n11;                  
-    u8 pad12[2];
-    u16 list10[8];                
-    u16 list11[8];                
+
+namespace n001a11e0 {
+struct W1635FormInfo {
+    u8 pad0[4];
+    u8 str, mag, def;                 
 };
-struct W1635Obj {
-    u8 pad0[0x48c];
-    W1635Sheet* sheet;             
-    u8 pad490[0x588 - 0x490];
-    u32 flags;                     
-    u8 pad58c[0xb50 - 0x58c];
-    s32 xb50;                      
-};
+union W1635Int { s32 v; f32 f; };
 W1635FormInfo* YS__LEVELUP__Get(s32, u8) asm("YS__LEVELUP__Get");
 s32 YS__LEVELUP__get_ap(W1635FormInfo*, s32) asm("YS__LEVELUP__get_ap");
 void YS__ABILITY__init(void*, W1635Sheet*) asm("YS__ABILITY__init");
@@ -1665,65 +1670,6 @@ f32 YS__SHEET__mpdrive_ratio(u32 a0) {
 
 // ---- 001a1e20 from src/anon/batch_w1635.cpp
 namespace n001a1e20 {
-struct W1635SheetData;
-struct W1635Obj;
-struct W1635Gauge {
-    s32 cur;                    
-    s32 max;                    
-    s32 x8;                     
-};
-struct W1635Drive {
-    u8 pad0[0x1038];
-    u8 c[4];                        
-    f32 f0, f1;                     
-};
-struct W1635Sheet {
-    W1635Gauge g[1];                                                                   
-    u8 pad0c[0x180 - 0xc];
-    s32 x180;                      
-    s32 x184;                      
-    u16 stat[4];                   
-    u16 stat2[4];                  
-    s32 lo;                                           
-    s32 hi;                                           
-    s32 x1a0;                      
-    s32 x1a4;                      
-    u8 rate[7];                                               
-    u8 pad1af;
-    u8 c[4];                       
-    f32 f1b4, f1b8;                
-    f32 f1bc, f1c0;                
-    u8 pad1c4[0x1cc - 0x1c4];
-    u8 sub[0x1fc - 0x1cc];         
-    u8 b1fc;                       
-    u8 pad1fd[0x240 - 0x1fd];
-    f32 f240;                      
-    W1635SheetData* data;          
-    u16* extra;                    
-    u8 pad24c[0x254 - 0x24c];
-    s32 form;                      
-    u8 pad258[0x25c - 0x258];
-    W1635Obj* owner;               
-    W1635Drive* drive;             
-};
-struct W1635SheetData {
-    u16 ability[2];               
-    u8 b4, b5, b6, b7;            
-    u8 b8, b9, b10, b11;          
-    u8 b12, b13, b14, b15;        
-    u8 n10, n11;                  
-    u8 pad12[2];
-    u16 list10[8];                
-    u16 list11[8];                
-};
-struct W1635Obj {
-    u8 pad0[0x48c];
-    W1635Sheet* sheet;             
-    u8 pad490[0x588 - 0x490];
-    u32 flags;                     
-    u8 pad58c[0xb50 - 0x58c];
-    s32 xb50;                      
-};
 struct W1635Attack {
     u8 pad0[8];
     s32 x8;                      

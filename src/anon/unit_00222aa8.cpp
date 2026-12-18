@@ -471,6 +471,10 @@ void func_00223698(const char* name, s32* v) {
 }  // namespace n00223698
 
 // 002236d0 (was src/anon/batch_w2357_nsa.cpp)
+// shared by the functions below (was copied into each namespace)
+struct PrtReq;
+struct PrtReq { s32 type; s32 w4; f32 f8; s32 w12; s32 rgba[4]; u8 pad32[16]; u128 mtx[4]; };
+
 namespace n002236d0 {
 // Shared render-work types (same layout as batch_w1674_nsa.cpp).
 struct PrtMtx { f32 m[4][4]; } __attribute__((aligned(16)));
@@ -481,7 +485,6 @@ struct PrtAnim { u8 pad0[6]; s16 count; u8 pad8[8]; PrtFrame frames[1]; };
 struct PrtAnimRef { PrtAnim* anim; s32 x4; };
 struct PrtBank { u8 pad0[0x14]; PrtAnimRef* anims; };
 // Draw request (scratchpad packet header).
-struct PrtReq { s32 type; s32 w4; f32 f8; s32 w12; s32 rgba[4]; u8 pad32[16]; u128 mtx[4]; };
 // Shadow/marker entry: position; w is either 1.0f or 4 control bytes
 // (alpha, frame, angle, scale).
 struct PrtEnt { f32 pos[3]; f32 w; } __attribute__((aligned(16)));
@@ -606,7 +609,6 @@ struct PrtAnim { u8 pad0[6]; s16 count; u8 pad8[8]; PrtFrame frames[1]; };
 struct PrtAnimRef { PrtAnim* anim; s32 x4; };
 struct PrtBank { u8 pad0[0x14]; PrtAnimRef* anims; };
 // Draw request (scratchpad packet header).
-struct PrtReq { s32 type; s32 w4; f32 f8; s32 w12; s32 rgba[4]; u8 pad32[16]; u128 mtx[4]; };
 extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
 extern PrtBank* ppp_data_header asm("ppp_data_header");
 extern PrtState* ppp_part_mng asm("ppp_part_mng");
@@ -709,7 +711,6 @@ struct PrtAnim { u8 pad0[6]; s16 count; u8 pad8[8]; PrtFrame frames[1]; };
 struct PrtAnimRef { PrtAnim* anim; s32 x4; };
 struct PrtBank { u8 pad0[0x14]; PrtAnimRef* anims; };
 // Draw request (scratchpad packet header).
-struct PrtReq { s32 type; s32 w4; f32 f8; s32 w12; s32 rgba[4]; u8 pad32[16]; u128 mtx[4]; };
 extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
 extern PrtBank* ppp_data_header asm("ppp_data_header");
 extern PrtState* ppp_part_mng asm("ppp_part_mng");

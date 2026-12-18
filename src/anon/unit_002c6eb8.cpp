@@ -90,7 +90,12 @@ void worldmap__Warp__exec(W1781Obj* self, void* obj) {
 }  // namespace n002c7060
 
 // ---- 002c7108: C2 copy of the ctor at 0x2c77b8 (never written before; same body)
-namespace n002c7108 {
+// shared by the functions below (was copied into each namespace)
+struct W1722LayFile;
+struct W1722Sprite;
+struct W1722SpriteMsg;
+struct W1722Lay;
+struct W1722Menu;
 struct W1722LayFile { u8 pad[0x1c]; };
 struct W1722Sprite {
     void* vptr;          /* 0x000 */
@@ -136,6 +141,8 @@ struct W1722Menu {
     s32 image;               /* 0x1730 */
     s32 unit;                /* 0x1734 */
 };
+
+namespace n002c7108 {
 extern u8 dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
@@ -336,51 +343,6 @@ void func_002c7108(W1722Menu* self, s32 kind) {
 }  // namespace n002c7108
 // ---- 002c77b8 (from batch_w3686_nsa.cpp)
 namespace n002c77b8 {
-struct W1722LayFile { u8 pad[0x1c]; };
-struct W1722Sprite {
-    void* vptr;          /* 0x000 */
-    u8 pad04[0x8];
-    s32 m0c;             /* 0x00c */
-    u8 pad10[0x8];
-    u8 seq[0x170];       /* 0x018 */
-    s32 m188;            /* 0x188 */
-    W1722Sprite* parent; /* 0x18c */
-    s32 m190;            /* 0x190 */
-    u8 pad194[0x4];
-};
-struct W1722SpriteMsg {
-    W1722Sprite s;
-    s32 m198;            /* 0x198 */
-    u8 pad19c[0x14];
-    s32 m1b0;            /* 0x1b0 */
-};
-struct W1722Lay {
-    void* vptr;          /* 0x00 */
-    u8 pad04[0x8];
-    u8 m0c[0xc];         /* 0x0c */
-    u8 m18[0x18];        /* 0x18 */
-    u8 m30[0x70];        /* 0x30 */
-};
-struct W1722Menu {
-    void* vptr;              /* 0x000 */
-    u8 pad04[0x8];
-    s32 m0c;                 /* 0x00c */
-    u8 pad10[0x8];
-    s32 m18;                 /* 0x018 */
-    W1722Lay lay;            /* 0x01c */
-    s32 cache;               /* 0x0bc */
-    s32 kind;                /* 0x0c0 */
-    W1722SpriteMsg title;    /* 0x0c4 */
-    W1722Sprite icons[3];    /* 0x278 */
-    W1722Sprite frame;       /* 0x740 */
-    W1722Sprite base;        /* 0x8d8 */
-    W1722Sprite numA[2];     /* 0xa70 */
-    W1722Sprite numB[3];     /* 0xda0 */
-    W1722Sprite sep;         /* 0x1268 */
-    W1722Sprite numC[2];     /* 0x1400 */
-    s32 image;               /* 0x1730 */
-    s32 unit;                /* 0x1734 */
-};
 extern u8 dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");

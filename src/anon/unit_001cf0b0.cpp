@@ -761,11 +761,15 @@ void mickey_leave_req(void* o) {
 }  // namespace n001d0200
 
 // ---- 001d0228 from src/anon/batch_w8008.cpp
-namespace n001d0228 {
+// shared by the functions below (was copied into each namespace)
+struct W8008Vt;
+struct W8008Sub;
 struct W8008Obj;
 struct W8008Vt { u8 pad[0x20]; void (*f20)(W8008Obj*); u8 pad2[0x78 - 0x24]; s32 (*f78)(W8008Obj*, s32, s32, s32); };
 struct W8008Sub { s32 pad; s32 v; };
 struct W8008Obj { W8008Vt* vt; u8 pad[0x140 - 4]; u8 mot[0x48c - 0x140]; W8008Sub* sub; };
+
+namespace n001d0228 {
 W8008Obj* w8008_StunEnd(void) asm("_ZN2YS6PLAYER7StunEndEv");
 void w8008_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void w8008_wt1987a8(W8008Obj*, char*, W8008Obj*) asm("_Z24YS__STDOBJ__start_camerajjjj");
@@ -787,10 +791,6 @@ void w8008_recov_holylight(W8008Obj* m)
 
 // ---- 001d02c8 from src/anon/batch_w8008.cpp
 namespace n001d02c8 {
-struct W8008Obj;
-struct W8008Vt { u8 pad[0x20]; void (*f20)(W8008Obj*); u8 pad2[0x78 - 0x24]; s32 (*f78)(W8008Obj*, s32, s32, s32); };
-struct W8008Sub { s32 pad; s32 v; };
-struct W8008Obj { W8008Vt* vt; u8 pad[0x140 - 4]; u8 mot[0x48c - 0x140]; W8008Sub* sub; };
 struct W8008Sys { u8 pad[0x54]; f32 scale; };
 extern W8008Sys* ys_pref_player asm("ys_pref_player");
 W8008Obj* w8008_StunEnd(void) asm("_ZN2YS6PLAYER7StunEndEv");

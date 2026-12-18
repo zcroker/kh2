@@ -19,9 +19,12 @@ extern "C" float fabsf(float);
 #include "tiny_auto80_solver_structs.hpp"
 
 // 0010ef48 (was src/anon/batch_w3726_gnsa_nogcse.cpp)
+// shared by the functions below (was copied into each namespace)
+struct E1882;
+struct E1882 { u32 flags; u32 ptr; s32 delta; u8 pad[24]; };
+
 namespace n0010ef48 {
 struct C1882 { void* vt; };
-struct E1882 { u32 flags; u32 ptr; s32 delta; u8 pad[24]; };
 typedef s32 (*Fn1882)(C1882*, E1882*, void*, void*, s32);
 struct L1882 { u8 b[32]; };
 struct M1882 { u8 b[16]; };
@@ -64,7 +67,6 @@ s32 kn_friend_choose_action(S1882* self) {
 // 0010f098 (was gap): same as 0x10ef48, for actions with flag 0x10
 namespace g0010f098 {
 struct C1882 { void* vt; };
-struct E1882 { u32 flags; u32 ptr; s32 delta; u8 pad[24]; };
 typedef s32 (*Fn1882)(C1882*, E1882*, void*, void*, s32);
 struct L1882 { u8 b[32]; };
 struct M1882 { u8 b[16]; };
@@ -105,7 +107,6 @@ s32 func_0010f098(S1882* self) {
 // 0010f1e8 (was gap): same as 0x10ef48, for actions with flag 0x20
 namespace g0010f1e8 {
 struct C1882 { void* vt; };
-struct E1882 { u32 flags; u32 ptr; s32 delta; u8 pad[24]; };
 typedef s32 (*Fn1882)(C1882*, E1882*, void*, void*, s32);
 struct L1882 { u8 b[32]; };
 struct M1882 { u8 b[16]; };

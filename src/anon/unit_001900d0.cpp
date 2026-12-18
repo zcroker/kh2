@@ -590,8 +590,14 @@ void YS__TARGET__search_lockon(s32* self, W1967Obj* obj) {
 }  // namespace n00190b30
 
 // ---- 00190d10 from src/anon/batch_w1655.cpp
-namespace n00190d10 {
-void func_00190128(void*) asm("func_00190128");
+// shared by the functions below (was copied into each namespace)
+struct W1655QW;
+struct W1655Prm;
+struct W1655ObjVt;
+struct W1655Obj;
+struct W1655Tgt;
+struct W1655Elem;
+struct W1655Hit;
 struct W1655QW {
     f32 x, y, z, w;
     W1655QW() {}
@@ -601,6 +607,20 @@ struct W1655QW {
         return *this;
     }
 } __attribute__((aligned(16)));
+struct W1655Prm { u8 p0[0x60]; f32 low; f32 high; u8 p68[4]; f32 yscale; f32 dirmin; };
+struct W1655ObjVt { void* f[39]; W1655QW (*getPos)(W1655Obj*); };
+struct W1655Obj { W1655ObjVt* vt; u8 p4[0x130 - 4]; W1655Prm* prm; u8 p134[0x588 - 0x134]; u32 flags; };
+struct W1655Tgt {
+    W1655Obj* obj;
+    s32 id;
+    s32 c, d, e;
+    W1655Tgt() { func_00190128(this); }
+};
+struct W1655Elem { u8 id; u8 p1; u16 flags; };
+struct W1655Hit { s32 p0; f32 radius; f32 height; s32 pc; W1655QW centre; };
+
+namespace n00190d10 {
+void func_00190128(void*) asm("func_00190128");
 static inline void w1655_vsub(W1655QW* d, const W1655QW* a, const W1655QW* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
         : : "r"(d), "r"(a), "r"(b) : "memory");
@@ -611,18 +631,6 @@ static inline f32 w1655_vnorm(W1655QW* v) {
         : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
-struct W1655Obj;
-struct W1655Tgt {
-    W1655Obj* obj;
-    s32 id;
-    s32 c, d, e;
-    W1655Tgt() { func_00190128(this); }
-};
-struct W1655Elem { u8 id; u8 p1; u16 flags; };
-struct W1655Hit { s32 p0; f32 radius; f32 height; s32 pc; W1655QW centre; };
-struct W1655Prm { u8 p0[0x60]; f32 low; f32 high; u8 p68[4]; f32 yscale; f32 dirmin; };
-struct W1655ObjVt { void* f[39]; W1655QW (*getPos)(W1655Obj*); };
-struct W1655Obj { W1655ObjVt* vt; u8 p4[0x130 - 4]; W1655Prm* prm; u8 p134[0x588 - 0x134]; u32 flags; };
 struct W1655Sys { u8 p0[0x4c]; f32 lockRange; };
 extern W1655Sys* ys_pref_player asm("ys_pref_player");
 f32 W1655_GetLockOnRatio() asm("_ZN2YS6STATUS14GetLockOnRatioEv");
@@ -673,15 +681,6 @@ W1655Tgt YS__TARGET__change(W1655Tgt* cur, W1655Obj* self, f32 scale) {
 // ---- 00190f80 from src/anon/batch_w1655.cpp
 namespace n00190f80 {
 void func_00190128(void*) asm("func_00190128");
-struct W1655QW {
-    f32 x, y, z, w;
-    W1655QW() {}
-    W1655QW(const W1655QW& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    W1655QW& operator=(const W1655QW& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 static inline void w1655_vsub(W1655QW* d, const W1655QW* a, const W1655QW* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
         : : "r"(d), "r"(a), "r"(b) : "memory");
@@ -698,18 +697,6 @@ static inline f32 w1655_vdot(const W1655QW* a, const W1655QW* b) {
         : "=f"(d) : "r"(a), "r"(b) : "$8", "memory");
     return d;
 }
-struct W1655Obj;
-struct W1655Tgt {
-    W1655Obj* obj;
-    s32 id;
-    s32 c, d, e;
-    W1655Tgt() { func_00190128(this); }
-};
-struct W1655Elem { u8 id; u8 p1; u16 flags; };
-struct W1655Hit { s32 p0; f32 radius; f32 height; s32 pc; W1655QW centre; };
-struct W1655Prm { u8 p0[0x60]; f32 low; f32 high; u8 p68[4]; f32 yscale; f32 dirmin; };
-struct W1655ObjVt { void* f[39]; W1655QW (*getPos)(W1655Obj*); };
-struct W1655Obj { W1655ObjVt* vt; u8 p4[0x130 - 4]; W1655Prm* prm; u8 p134[0x588 - 0x134]; u32 flags; };
 f32 W1655_GetLockOnRatio() asm("_ZN2YS6STATUS14GetLockOnRatioEv");
 W1655Obj* W1655_ctarget(W1655Obj*) asm("_Z13YS__OBJ__Eachjjjj");
 W1655Elem* W1655_each_collision(W1655Obj*, s32, W1655Elem*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
@@ -851,15 +838,6 @@ u32 func_001913b8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001913d8 from src/anon/batch_w1655.cpp
 namespace n001913d8 {
 void func_00190128(void*) asm("func_00190128");
-struct W1655QW {
-    f32 x, y, z, w;
-    W1655QW() {}
-    W1655QW(const W1655QW& o) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory"); }
-    W1655QW& operator=(const W1655QW& o) {
-        if (this != &o) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&o) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 static inline void w1655_vsub(W1655QW* d, const W1655QW* a, const W1655QW* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
         : : "r"(d), "r"(a), "r"(b) : "memory");
@@ -882,18 +860,6 @@ static inline f32 w1655_vdot(const W1655QW* a, const W1655QW* b) {
         : "=f"(d) : "r"(a), "r"(b) : "$8", "memory");
     return d;
 }
-struct W1655Obj;
-struct W1655Tgt {
-    W1655Obj* obj;
-    s32 id;
-    s32 c, d, e;
-    W1655Tgt() { func_00190128(this); }
-};
-struct W1655Elem { u8 id; u8 p1; u16 flags; };
-struct W1655Hit { s32 p0; f32 radius; f32 height; s32 pc; W1655QW centre; };
-struct W1655Prm { u8 p0[0x60]; f32 low; f32 high; u8 p68[4]; f32 yscale; f32 dirmin; };
-struct W1655ObjVt { void* f[39]; W1655QW (*getPos)(W1655Obj*); };
-struct W1655Obj { W1655ObjVt* vt; u8 p4[0x130 - 4]; W1655Prm* prm; u8 p134[0x588 - 0x134]; u32 flags; };
 struct W1655Sys { u8 p0[0x4c]; f32 lockRange; };
 extern W1655Sys* ys_pref_player asm("ys_pref_player");
 f32 W1655_GetLockOnRatio() asm("_ZN2YS6STATUS14GetLockOnRatioEv");

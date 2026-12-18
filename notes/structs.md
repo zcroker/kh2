@@ -1218,3 +1218,25 @@ Type conflicts and how they were settled (all checked by the match):
 - YsTarget 0x4 is a union: `tail` (`YsTargetTail`, unit_002c53c8 copies it as one struct) / `field_4`, `field_8`, `id` (0xc, old `YsTarget18f::field_c`), `field_10`.
 - YsCommandElem 0xc `flags` is `s32` (unit_001b87a0 had `u32 flags_c`, only tested with masks; no unit changed); 0x2 is `kind`. YsCommandSlot takes the `YsCmdSlot` layout and names (`flags`, `id`, `state`, `u32 field_8`), so it is now 4-aligned (unit_0019ba60's view was 2-aligned); no unit changed.
 - YsVoice 0x1c is a union `data` (`void*`, unit_00197fe0 needs a pointer store) / `bank` (`s32`, party). 0x4 is `active`, 0x18 `field_18` (from U1ada38Voice).
+
+### 3f. Per-function namespace copies folded (18 Dec 2026)
+
+A unit split into one namespace per function often had the same view struct copied into each namespace. Where every copy
+was textually identical (checked by script; layouts from `-fdump-record-layouts`), the copies were deleted and one
+definition was put at file scope above the first of those namespaces (plus forward declarations); the namespaces now find it by
+normal lookup. Layouts and sizes are unchanged; full build MATCHED! and `cmp kh2.elf SLPM_666.75` clean.
+The full list of duplicate groups found that day is in the coordination repo (`experiments/struct_dups_1218.md`).
+
+| Unit | Structs (copies removed) | Probably |
+|---|---|---|
+| unit_002c6eb8.cpp | `W1722LayFile`, `W1722Sprite`, `W1722SpriteMsg`, `W1722Lay`, `W1722Menu` (2 each) | dk::Sprite (0x198) / SpriteMessage / Tz::Layout (0xa0) views; not yet folded into `DkSprite`/`TzLayout` (vt and parent field types differ) |
+| unit_002c87f8.cpp | `W2c90c8` (2) | dk::Sprite view (0x198, `parent` typed `W2c90c8*`) |
+| unit_001900d0.cpp | `W1655QW`, `W1655Prm`, `W1655ObjVt`, `W1655Obj` (0x58c), `W1655Tgt`, `W1655Elem`, `W1655Hit` (3 each, plus 3 forward declarations) | |
+| unit_0019fb70.cpp | `W1635Gauge`, `W1635Drive`, `W1635SheetData`, `W1635Obj`, `W1635Sheet` (2-4 each) | `W1635Sheet` (0x264) is a short YS::SHEET view (data@0x244 = `YsSheet::partram`, owner@0x25c); not folded into `YsSheet` because of the size |
+| unit_00222aa8.cpp | `PrtReq` (3) | |
+| unit_001cf0b0.cpp | `W8008Vt`, `W8008Sub`, `W8008Obj` (2-4 each) | |
+| unit_0010ef48.cpp | `E1882` (3) | |
+
+Tried and left alone: `MotHeader`/`MotPose`/`MotCtx`/`MotVec` in unit_00128480 (one of the 3 copies differs), `Node139` (unit_001391c8),
+`W1633Sprite` (unit_00153ea0) (copies differ); `W8009Pool` (unit_001d9d00) uses the namespace-local `W8009Al`.
+Cross-name candidates still open (YS::PLAYER views `Ys1cfPlayer`/`LmPlayer`/`YsU1bObj` vs `YsPlayerObj`; dk::Sprite local views) are listed in that experiment file.
