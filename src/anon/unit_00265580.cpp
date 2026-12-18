@@ -1,3 +1,15 @@
+/*
+ * System overview: camp menu Status and Equipment top lists.
+ * What it does in the game: the Status page of the pause menu (character sheet, top list with
+ * "new" marks, help text, Ansem report mask, changing the selected character) and the top list
+ * of the Equipment page (set up per mode, item info, fade out/leave).
+ * Main classes: Tz::CmStat (AllocPlayerSheet/FreePlayerSheet, UpdateTopList/UpdateTopListNum/
+ * UpdateTopNew/UpdateNew, UpdateHelpList/UpdateHelpMess, GetSelMsg, GetTopSelector, DrawUpdate,
+ * FadeOutTopList); Tz::CmEquip (Init, SetupTop, UpdateTopList, FadeOutList/LeaveList).
+ * Globals: the camp menu work at 0x373370/0x373380, camp_menu_lay/list_sel/scroll_bar.
+ * Connections: Tz::CmTop (pad help, selector enable), Tz::CmNewFlg, Tz::CMenuHelp,
+ * Tz::ItemInfo/ItemPicDraw, Tz::PartyInfo, Tz::CmTutorial, Tz::MenuCursor.
+ */
 // Linked unit 0x00265580-0x00267e00 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
@@ -495,12 +507,12 @@ void Tz__CmStat__UpdateHelpList(void) {
         }
         for (j = 0; j < 10; j++) {
             if (!(((TzCmStatWork*)cm_stat_work)->mask & (1 << (i * 10 + j)))) {
-                u32 p1 = base + (i * 10 + j) * 0x1B4 + 0x5EF0;
+                u32 spriteMessage = base + (i * 10 + j) * 0x1B4 + 0x5EF0;
                 u32 p2 = base + (i * 10 + j) * 0x198 + 0x87D0;
-                func_00138c10(p1, D_0035ef6c);
-                ((DkSpriteMessage*)p1)->text = 0;
+                func_00138c10(spriteMessage, D_0035ef6c);
+                ((DkSpriteMessage*)spriteMessage)->text = 0;
                 u32 item = func_002891b8(sel, j);
-                func_0028dcc0(p1, item);
+                func_0028dcc0(spriteMessage, item);
                 func_0028dcc0(p2, item);
             }
         }
@@ -807,16 +819,16 @@ extern const u16 D_00373470_def[4] asm("D_00373470") __attribute__((aligned(4)))
 u32 cmstat_ansem_report_mask(void) asm("_Z24cmstat_ansem_report_maskv");
 u32 cmstat_ansem_report_mask(void) {
     s32 s0 = 0;
-    u32 s2 = 0;
+    u32 result = 0;
 
     while (s0 < 4) {
         if (func_001a3570((u32)D_00373470[s0]) != 0) {
-            s2 |= (1u << s0);
+            result |= (1u << s0);
         }
         s0 += 1;
     }
 
-    return s2;
+    return result;
 }
 }  // namespace n00266c00
 
@@ -1167,18 +1179,18 @@ extern u32 cm_stat_work asm("cm_stat_work");
 /*TARGET 002674b8*/
 u32 cmstat_mask_count_bits() asm("_Z22cmstat_mask_count_bitsv");
 u32 cmstat_mask_count_bits() {
-    u32 v0 = 0u;
+    u32 result = 0u;
     u32 c = 0u;
     s32 bits = *(u16*)((*(u32*)(u32)&cm_stat_work) + 28u);
     do {
-        u32 next = v0 + 1u;
+        u32 next = result + 1u;
         u32 t = (((bits >> c) ^ 1u) & 1u);
         c += 1u;
         if (t == 0u) {
-            v0 = next;
+            result = next;
         }
     } while ((s32)c < 10);
-    return v0;
+    return result;
 }
 }  // namespace n002674b8
 

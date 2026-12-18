@@ -115,18 +115,18 @@ u32 pop_free_node(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00221fb8 (was src/anon/auto80_199_queue.cpp)
 namespace n00221fb8 {
 /*TARGET 00221fb8*/
-void KeThResHd_Init(u32 a0, u32 a1, u32 a2) asm("_Z14KeThResHd_Initjjj");
-void KeThResHd_Init(u32 a0, u32 a1, u32 a2) {
+void KeThResHd_Init(u32 keThResHd, u32 a1, u32 a2) asm("_Z14KeThResHd_Initjjj");
+void KeThResHd_Init(u32 keThResHd, u32 a1, u32 a2) {
     a2 = a2 & 0xff;
     a1 = a1 & 0xff;
 
-    ((KeThResHd*)a0)->item_count = (u8)a2;
+    ((KeThResHd*)keThResHd)->item_count = (u8)a2;
     u32 t7 = a2 - 1;
-    u32 t6 = a0 + 16;
-    ((KeThResHd*)a0)->node_count = (u8)a1;
+    u32 t6 = keThResHd + 16;
+    ((KeThResHd*)keThResHd)->node_count = (u8)a1;
 
     a2 = t7 & 0xff;
-    ((KeThResHd*)a0)->free_list = (KeThBpNode*)t6;
+    ((KeThResHd*)keThResHd)->free_list = (KeThBpNode*)t6;
 
     t7 = 48;
     a1 = a1 - 1;
@@ -134,7 +134,7 @@ void KeThResHd_Init(u32 a0, u32 a1, u32 a2) {
     t7 = t7 + 128;
     a2 = t7 & 0xffff;
 
-    ((KeThResHd*)a0)->stride = (u16)a2;
+    ((KeThResHd*)keThResHd)->stride = (u16)a2;
     if ((s32)a1 > 0) {
         do {
             u32 t7p = t6;
@@ -151,20 +151,20 @@ void KeThResHd_Init(u32 a0, u32 a1, u32 a2) {
 // 00222018 (was src/anon/auto80_199_queue.cpp)
 namespace n00222018 {
 /*TARGET 00222018*/
-void ke_thbp_list_quit_all(u32 a0, u32 a1) asm("_Z21ke_thbp_list_quit_alljj");
-void ke_thbp_list_quit_all(u32 a0, u32 a1) {
-    u32 s2 = a1;
-    u32 s3 = a0;
-    u32 s1 = (u32)((KeThCp*)a0)->head;
+void ke_thbp_list_quit_all(u32 keThCp, u32 keThResHdArg) asm("_Z21ke_thbp_list_quit_alljj");
+void ke_thbp_list_quit_all(u32 keThCp, u32 keThResHdArg) {
+    u32 keThResHd = keThResHdArg;
+    u32 s3 = keThCp;
+    u32 s1 = (u32)((KeThCp*)keThCp)->head;
 
     if (s1 != 0) {
         do {
-            u32 s0 = s1;
+            u32 keThBpNode = s1;
             s1 = (u32)((KeThBpNode*)s1)->next;
-            KeThBP_Quit(s0);
-            u32 t7 = (u32)((KeThResHd*)s2)->free_list;
-            ((KeThBpNode*)s0)->next = (KeThBpNode*)t7;
-            ((KeThResHd*)s2)->free_list = (KeThBpNode*)s0;
+            KeThBP_Quit(keThBpNode);
+            u32 free_list = (u32)((KeThResHd*)keThResHd)->free_list;
+            ((KeThBpNode*)keThBpNode)->next = (KeThBpNode*)free_list;
+            ((KeThResHd*)keThResHd)->free_list = (KeThBpNode*)keThBpNode;
         } while (s1 != 0);
     }
 
@@ -185,12 +185,12 @@ void KeVu0CopyVecXYZ(void*, s32) asm("KeVu0CopyVecXYZ");
 // vec3_copy
 void KeThCp_AddBp(u8* list, u8* a1, s32 a2, s32 a3) asm("KeThCp_AddBp");
 // vec3_copy
-void KeThCp_AddBp(u8* list, u8* a1, s32 a2, s32 a3) {
-    u8* n = pop_free_node(a1);
+void KeThCp_AddBp(u8* list, u8* keThResHd, s32 a2, s32 a3) {
+    u8* n = pop_free_node(keThResHd);
     if (!n) return;
     Key k;
     k.p = n;
-    k.b = ((KeThResHd*)a1)->item_count;
+    k.b = ((KeThResHd*)keThResHd)->item_count;
     u32 fl = 256;
     KeThBP_Init(&k);
     ((KeThBpNode*)n)->field_5c = 0;
@@ -338,10 +338,10 @@ void KeThCp_Draw(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64
 // 002223e0 (was src/anon/tiny_auto80.cpp)
 namespace n002223e0 {
 /*TARGET 002223e0*/
-void KeThCp_Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z11KeThCp_Initjjjj");
-void KeThCp_Init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((KeThCp*)a0)->head = 0;
-    ((KeThCp*)a0)->flags = 0;
+void KeThCp_Init(u32 keThCp, u32 a1, u32 a2, u32 a3) asm("_Z11KeThCp_Initjjjj");
+void KeThCp_Init(u32 keThCp, u32 a1, u32 a2, u32 a3) {
+    ((KeThCp*)keThCp)->head = 0;
+    ((KeThCp*)keThCp)->flags = 0;
 }
 }  // namespace n002223e0
 

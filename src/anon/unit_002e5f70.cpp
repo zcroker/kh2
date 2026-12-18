@@ -224,15 +224,15 @@ namespace n002e64b8 {
 /*TARGET 002e64b8*/
 u32 Ti__Afp__getData(s32 a0, u32 a1) asm("_Z16Ti__Afp__getDataij");
 u32 Ti__Afp__getData(s32 a0, u32 a1) {  // list_advance_count
-    u32 v0 = a1 + 16;
+    u32 result = a1 + 16;
     if (a0 > 0) {
         do {
-            u32 t = ((Ti::AfpEntry*)v0)->size;
+            u32 t = ((Ti::AfpEntry*)result)->size;
             a0 -= 1;
-            v0 = v0 + t;
+            result = result + t;
         } while (a0 != 0);
     }
-    return v0;
+    return result;
 }
 }  // namespace n002e64b8
 
@@ -345,7 +345,7 @@ zero:
 struct KV;
 struct PathKey;
 struct KV { f32 x, y, z, w; } __attribute__((aligned(16)));
-struct PathKey { KV pos; KV pad; };
+struct PathKey { KV pos; KV rot; };
 
 namespace n002e67e8 {
 struct QV {
@@ -513,7 +513,6 @@ struct Quat {
 } __attribute__((aligned(16)));
 Quat quat_slerp(const Quat&, const Quat&, f32) asm("quat_slerp");
 Mtx quat_to_mtx(const Quat&) asm("quat_to_matrix");
-struct PathKey { KV pos; KV rot; };
 struct Path { u8 pad0[3]; u8 flags; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }
 void path_seek(Path* p, s32* idx, f32* frac, f32 t) asm("Ti__Afp__Data__find_key");
@@ -779,13 +778,13 @@ void timer_decrement(u32 a0) {  // timer_decrement
     f32 t = v->timer - dk_vsync_func_frame_time;
     v->timer = t;
     if (t <= 0.0f) {
-        u32 v0 = kn__vrand(v->count);  // int_to_float_scaled
+        u32 count = kn__vrand(v->count);  // int_to_float_scaled
         u32 obj = v->obj;
-        u32 t7 = v->table + v0;
+        u32 t7 = v->table + count;
         u32 vt = *(u32*)obj;
-        u32 a2 = v->arg;
+        u32 arg = v->arg;
         VFn73d8 fn = ((VFn73d8*)vt)[21];  // vtable +0x54
-        fn(obj, *(u8*)t7, a2);
+        fn(obj, *(u8*)t7, arg);
         Ti__IntervalVoice__reset_timer(a0);
     }
 }

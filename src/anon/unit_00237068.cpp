@@ -76,21 +76,21 @@ void func_00237150(Obj237* o)
 namespace n00237238 {
 extern u32 yi_sprite_vtable asm("yi_sprite_vtable");
 /*TARGET 00237238*/
-void func_00237238(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00237238jjjj");
-void func_00237238(u32 a0, u32 a1, u32 a2, u32 a3) {
+void func_00237238(u32 sprite, u32 a1, u32 a2, u32 a3) asm("_Z13func_00237238jjjj");
+void func_00237238(u32 sprite, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((YiSprite*)a0)->vt = (u32)&yi_sprite_vtable;
+    ((YiSprite*)sprite)->vt = (u32)&yi_sprite_vtable;
 }
 }  // namespace n00237238
 
 // 00237248 (was gap)
 namespace n00237248 {
 extern u32 yi_sprite_vtable asm("yi_sprite_vtable");
-void func_00237248(u32 a0) asm("func_00237248");
-void func_00237248(u32 a0) {
-    ((YiSprite*)a0)->vt = (u32)&yi_sprite_vtable;
+void func_00237248(u32 sprite) asm("func_00237248");
+void func_00237248(u32 sprite) {
+    ((YiSprite*)sprite)->vt = (u32)&yi_sprite_vtable;
 }
 }  // namespace n00237248
 
@@ -522,14 +522,14 @@ void func_00237a48(YiSprite* p, f32* x, f32* y, f32* z) {
 // 00237a68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00237a68 {
 /*TARGET 00237a68*/
-void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 a2, f32 a3) asm("_Z20YI__SPRITE__SetScalePhfff");
-void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 a2, f32 a3) {  // set_float124_128
-    f32 f0 = a1 * a2;
+void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 scale_y, f32 scale_z) asm("_Z20YI__SPRITE__SetScalePhfff");
+void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 scale_y, f32 scale_z) {  // set_float124_128
+    f32 scale_xy = a1 * scale_y;
     a0->scale_x = a1;
-    a0->scale_y = a2;
-    a0->scale_z = a3;
-    a1 = a1 * a3;
-    a0->scale_xy = f0;
+    a0->scale_y = scale_y;
+    a0->scale_z = scale_z;
+    a1 = a1 * scale_z;
+    a0->scale_xy = scale_xy;
     a0->scale_xz = a1;
 }
 }  // namespace n00237a68
@@ -562,8 +562,8 @@ namespace n00237ad8 {
 void YI__SPRITE__SetDrawZ(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YI__SPRITE__SetDrawZjjjj");
 // 0x002347e8: definition moved into src/anon/unit_002335e8.cpp
 
-void YI__SPRITE__SetDrawZ(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((YiSprite*)a0)->draw_z = (u32)a1;
+void YI__SPRITE__SetDrawZ(u32 sprite, u32 draw_z, u32 a2, u32 a3) {
+    ((YiSprite*)sprite)->draw_z = (u32)draw_z;
 }
 }  // namespace n00237ad8
 

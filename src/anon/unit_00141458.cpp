@@ -698,14 +698,14 @@ Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) {
 namespace dk {
 u32 OctCollFile::getAttr(u16 idx) {
     OctCollObj* o = (OctCollObj*)this;
-    u32 r14 = o->polys;
+    u32 polys = o->polys;
     u32 r5 = ((u32)idx & 0xffffu) << 4;
-    u32 r2 = o->attrs;
-    r14 = r14 + r5;
-    u32 r15 = (u32)(((OctCollPoly*)r14)->attr);
-    r15 = r15 << 2;
-    r2 = r2 + r15;
-    return r2;
+    u32 attrs = o->attrs;
+    polys = polys + r5;
+    u32 attr = (u32)(((OctCollPoly*)polys)->attr);
+    attr = attr << 2;
+    attrs = attrs + attr;
+    return attrs;
 }
 }  // namespace dk
 

@@ -1,3 +1,14 @@
+/*
+ * System overview: the field camera (dk::ObjCamera).
+ * What it does in the game: the normal game camera that follows Sora: auto camera, aiming at the
+ * target, the first-person ("subjective") view, camera presets, returning to the home position,
+ * copying from the event camera, and player camera settings (pitch/yaw direction).
+ * Main class: dk::ObjCamera (update, auto_camera, objective_control, subjective_control,
+ * calcAtTarget, calcDefaultView, calcSubjective/cancelSubjective, loadPreset0/1, reloadPreset,
+ * setHome/resetToHome/checkHomeRequest, copyFromEventCamera, initRadius/initLockRadius, destroy).
+ * Connections: the special cameras dk::BookCamera, CannonCamera, DangleCamera, FPSCamera,
+ * LightCycleCamera and EventCamera; YS::OBJ subjective position; camera config flags.
+ */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"

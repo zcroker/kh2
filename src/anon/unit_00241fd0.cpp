@@ -142,11 +142,11 @@ namespace n00242110 {
 void Tz__McSys__Update(u32 a0) asm("_Z17Tz__McSys__Updatej");
 void Tz__McSys__Update(u32 a0) {
     u32 s18 = Tz__McSys__isGameClearKH2(a0);
-    u32 s17 = ((TzMcSysKH2*)a0)->sys_data;
-    save_header_kh2s_update(s17);
+    u32 sys_data = ((TzMcSysKH2*)a0)->sys_data;
+    save_header_kh2s_update(sys_data);
     Tz__McSys__randomize_tail(a0);
     if (s18 != 0) {
-        SysDataKH2__SetGameClear(s17);
+        SysDataKH2__SetGameClear(sys_data);
     }
 }
 }  // namespace n00242110
@@ -226,8 +226,8 @@ u32 kn__vrand(...) asm("kn__vrand");
 void Tz__McSys__randomize_tail(u32 a0) asm("_Z25Tz__McSys__randomize_tailj");
 void Tz__McSys__randomize_tail(u32 a0) {
     s32 s1 = 98;
-    u32 t7 = ((TzMcSysKH2*)a0)->sys_data;
-    u32 s0 = t7 + 628;
+    u32 sys_data = ((TzMcSysKH2*)a0)->sys_data;
+    u32 s0 = sys_data + 628;
     do {
         *(u32*)s0 = kn__vrand((u32)-1);
         s1 -= 1;

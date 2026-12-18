@@ -1,3 +1,14 @@
+/*
+ * System overview: Jiminy's Journal completion and "new entry" tracking.
+ * What it does in the game: works out how complete each Journal category is (worlds, characters,
+ * Ansem reports, album, battle records, minigames, puzzles, synthesis, treasures, quests, story,
+ * diagrams, navigation) and which entries should show a "new" mark.
+ * Main classes: Tz::JmComplete (Init, CheckAll and one Check* and is*Comp pair per category) and
+ * Tz::JmNewInfo (Init, CheckAll, Set*Flg, is*New/is*Hist, GetSram); Tz::JmPuzzle::Init.
+ * Globals: the completion flags at 0x35f628/0x35f62c and the new-info flags near 0x35f610.
+ * Connections: Tz::Jiminy::AreaWorld2JmWorld for world ids, Tz::ItemPicDraw; the Journal screens
+ * (unit_002748a0.cpp, unit_0029d008.cpp) read these results.
+ */
 // Linked unit 0x002a99c8-0x002aeb28 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

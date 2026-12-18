@@ -1,3 +1,14 @@
+/*
+ * System overview: the MUMI and TRTE world-specific pause screens.
+ * What it does in the game: small menus run in their own pause thread; the names start with KH2
+ * world codes (probably "mu" = Land of Dragons, "tr" = Space Paranoids). MUMI shows a top list
+ * with selection, "new" marks and a remembered cursor position. TRTE setup is here; its
+ * control is in unit_00249ef0.cpp.
+ * Main classes: Tz::MUMI (PauseThread, Setup, SetupSel, Control, CtrlTop, SelCheck, Draw, LoopAll,
+ * CreateNewMark) and Tz::TRTE (PauseThread, Setup).
+ * Connections: TASK_MANAGER::create_thread, MENU::pauseExit, Tz::MenuBase (PadSE, SaveMode),
+ * Tz::MenuCursor, Tz::Layout; similar screens: unit_00250fb8.cpp, unit_0024e7e8.cpp.
+ */
 // Linked unit 0x00247ff0-0x00249ef0.
 #include "../tozawa/smenu_mu.hpp"
 #include "../common/types.h"

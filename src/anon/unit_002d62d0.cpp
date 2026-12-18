@@ -467,12 +467,12 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(...) asm("Ti__MGOarashiPlayer__sto
 
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 /*TARGET 002d6d88*/
-void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) asm("_Z40Ti__ACTION_PO_OARASHI_TORNADO_S__controljj");
-void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) {
+void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 action, u32 a1) asm("_Z40Ti__ACTION_PO_OARASHI_TORNADO_S__controljj");
+void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 action, u32 a1) {
     f32 zero = 0.0f;
     f32 dec = dk_vsync_func_frame_time;
-    u32 self = a0;
-    f32 v = ((U2D62D0_Action*)a0)->timer - dec;
+    u32 self = action;
+    f32 v = ((U2D62D0_Action*)action)->timer - dec;
     ((U2D62D0_Action*)self)->timer = v;
     if (v <= zero) {
         Ti__MGOarashiPlayer__stop_tornado_attack(a1);
@@ -484,10 +484,10 @@ void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) {
 namespace n002d6dd0 {
 u32 func_002d1878(...) asm("func_002d1878");
 /*TARGET 002d6dd0*/
-void ti_oarashi_timed_action_start(u32 a0) asm("_Z29ti_oarashi_timed_action_startj");
-void ti_oarashi_timed_action_start(u32 a0) {
+void ti_oarashi_timed_action_start(u32 action) asm("_Z29ti_oarashi_timed_action_startj");
+void ti_oarashi_timed_action_start(u32 action) {
     u32 p = func_002d1878(D_00361f60_g);
-    ((U2D62D0_Action*)a0)->timer = ((MGOConfig*)p)->field_b0;
+    ((U2D62D0_Action*)action)->timer = ((MGOConfig*)p)->field_b0;
 }
 }  // namespace n002d6dd0
 
@@ -516,12 +516,12 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(...) asm("Ti__MGOarashiPlayer__sto
 
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 /*TARGET 002d6e60*/
-void ti_oarashi_timed_action_control(u32 a0, u32 a1) asm("_Z31ti_oarashi_timed_action_controljj");
-void ti_oarashi_timed_action_control(u32 a0, u32 a1) {
+void ti_oarashi_timed_action_control(u32 action, u32 a1) asm("_Z31ti_oarashi_timed_action_controljj");
+void ti_oarashi_timed_action_control(u32 action, u32 a1) {
     f32 zero = 0.0f;
     f32 dec = dk_vsync_func_frame_time;
-    u32 self = a0;
-    f32 v = ((U2D62D0_Action*)a0)->timer - dec;
+    u32 self = action;
+    f32 v = ((U2D62D0_Action*)action)->timer - dec;
     ((U2D62D0_Action*)self)->timer = v;
     if (v <= zero) {
         Ti__MGOarashiPlayer__stop_tornado_attack(a1);

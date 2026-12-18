@@ -1,3 +1,13 @@
+/*
+ * System overview: the Load menu (Tz::CmLoad).
+ * What it does in the game: the screen to load a saved game: checks the memory card slot, shows
+ * the save list, loads the chosen data, and shows confirm and error messages.
+ * Main class: Tz::CmLoad (Setup, Control, CtrlSlot/CtrlSlotCheck, CtrlList/CtrlLoadList,
+ * CtrlDataLoad, CtrlErrorConfirm, Draw, UpdateHelpMess).
+ * Connections: Tz::CmComm (DataLoad/DataLoadWait/InitConfirmMess), Tz::CMData, Tz::CMenuHelp,
+ * TASK_MANAGER::create_thread, MENU::pauseExit; the save menus are in unit_002588e8.cpp, the
+ * memory card layer in unit_002335e8.cpp.
+ */
 // Linked unit 0x0025da20-0x0025f6b8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_pause.hpp"

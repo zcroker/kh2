@@ -1,3 +1,14 @@
+/*
+ * System overview: map drawing from the octree draw file (dk::OctDrawFile).
+ * What it does in the game: draws the room: picks the level of detail by camera distance, sorts
+ * draw objects, draws map models, the sky object and object shadows in a box, keeps a draw request
+ * slot table and sets the screen offset.
+ * Main class: dk::OctDrawFile (drawModel/drawModelBase, drawObjectAll, drawRequestOneObject,
+ * drawSkyObject, showSky/hideSky, drawShadowModel/drawShadowObject, calcLODLevel/calcPartsLOD,
+ * calcCameraRelative, calcObjZ, quickSort, findDrawObject/cacheFindDrawObject);
+ * dk::set_screen_offset/set_default_screen_offset; dk::Aabbox fitsInBox/intersectInBox.
+ * Connections: the octree queries in unit_00142c90.cpp (dk::Octree).
+ */
 // Linked unit 0x00147140-0x00148c50 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

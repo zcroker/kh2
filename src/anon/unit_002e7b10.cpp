@@ -1,3 +1,17 @@
+/*
+ * System overview: script trap functions in the Ts namespace.
+ * What it does in the game: built-in calls for object scripts: a target searcher (init, search,
+ * count, old target), distance to target, object hop/stop/party attack, prize appear, skateboard
+ * tricks and score count, the Twilight Town ball blow, dice/card action specs, bg hit normal,
+ * and Larxene's death.
+ * Main functions: Ts::trap_target_searcher_init/search_obj/get_target_num/get_old,
+ * Ts::trap_target_dist, Ts::trap_obj_hop_direct/stop/party_attack/tt_ball_blow,
+ * Ts::trap_prize_appear,
+ * Ts::trap_skateboard_trick, Ts::trap_skateboardscore_add_count, Ts::trap_dice_set_spec,
+ * Ts::trap_bghit_get_normal, Ts::trap_larxene_dead.
+ * Connections: Ts::TARGET_SEARCHER, Ts::ACTION_CARD/ACTION_DICE, Ts::ACTION_SKATEBOARDEDGE,
+ * Ts::SKATEBOARDSCORE (unit_002ecdb0.cpp).
+ */
 // Linked unit 0x002e7ae0-0x002e8b50 (one namespace per old matched source; 26 gap functions written).
 #include "../common/types.h"
 #include <stdarg.h>

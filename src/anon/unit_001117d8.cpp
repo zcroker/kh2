@@ -1,3 +1,16 @@
+/*
+ * System overview: kn::Friend, the ally-side helpers in libkn.
+ * What it does in the game: helper layer for party members: picks attack targets, checks if an
+ * enemy is still a valid target, makes an ally strike a target, finds the other party member,
+ * reacts to calls from event scripts and can stop allies from following enemies.
+ * Main class: kn::Friend (Init, resetGlobals, setTarget/setAttackTarget, strike/strikeTarget,
+ * is_active_enemy_obj/is_active_enemy_target, getOtherPartyMember, getPartyChara,
+ * callFromScript/setCallFromScript, disableFollowEnemy, pre_friend_proc, effect_observer_proc).
+ * Globals: the friend work at 0x341720-0x3417d0 and a small object list.
+ * Connections: YS::ATTACK (strike), YS::TARGET, YS::DAMAGE, YS::HITMARK, YS::MOTION, YS::OBJ;
+ * the personalities per ally are in unit_00114a90.cpp, the game-side ally logic in
+ * yasui/libys/friend.cpp.
+ */
 // Linked unit 0x001117d8-0x001135b0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

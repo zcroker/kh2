@@ -1,3 +1,13 @@
+/*
+ * System overview: 2D layout animation sequences (YI::SEQUENCE).
+ * What it does in the game: menus, HUD parts and windows are drawn from animated sequences of
+ * sprites; this code steps a sequence through its frames, changes the shown number, and sets
+ * scale and X/Y/Z rotation; it also reports play mode, total time, last frame and active position.
+ * Main class: YI::SEQUENCE (Init, Calc, UpdateActive, SetNumber/ChangeNumber, SetScale/SetScaleX/
+ * SetScaleY/SetScaleZ, SetXRotate/SetYRotate/SetZRotate, GetPlayMode, GetAllFrame).
+ * Connections: YI::SPRITE (Control, SetGroup, SetRotate); used by YS windows (unit_001abb28.cpp),
+ * the HUD (dk::) and the Tz menus.
+ */
 // Linked unit 0x00239988-0x0023bc58: YI::SEQUENCE (gap functions written here).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

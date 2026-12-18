@@ -1,3 +1,17 @@
+/*
+ * System overview: MGOarashi minigame player, Piglet and the "Po" objects.
+ * What it does in the game: the player of the Oarashi minigame (code "po_06", probably the
+ * windstorm
+ * game in 100 Acre Wood) and its attacks (tornado attack, attack direction and type, combining
+ * with Piglet), Piglet himself (game_end) and the "Po" object that can combine and separate.
+ * Main classes: Ti::MGOarashiPlayer (ctor, _OVR_initialize/pre_exec/attack/make_movement/
+ * exec_command_player/exec_damage, get_attack_dir, get_current_attack_type, is_combine_ready,
+ * is_contact_piglet_ready, stop_tornado_attack); Ti::MGOarashiPiglet; Ti::MGOarashiPo (combine,
+ * get_separate_speed); Ti::IntervalVoice for repeated voices.
+ * Globals: minigame work near 0x362380-0x362390.
+ * Connections: the minigame base and camera are in unit_002cf260.cpp, the gimmick objects in
+ * unit_002d2498.cpp; built on YS::BTLOBJ/YS::OBJ.
+ */
 // Linked unit: Ti::MGOarashi minigame objects (tornado, gimmicks, player). Built from the old per-function sources;
 // functions marked "gap function" were never written before.
 #include "../common/types.h"
@@ -822,19 +836,19 @@ void YS__OBJ__get_target_pos(W1809V2d5*, void*) asm("YS__OBJ__get_target_pos");
 // VU0 macro code: d = a - b, then the xyz length of d.
 s32 Ti__MGOarashiPlayer__is_combine_ready(u8* a0) asm("Ti__MGOarashiPlayer__is_combine_ready");
 // VU0 macro code: d = a - b, then the xyz length of d.
-s32 Ti__MGOarashiPlayer__is_combine_ready(u8* a0) {
+s32 Ti__MGOarashiPlayer__is_combine_ready(u8* mgoPlayer) {
     s32 r = 0;
     if (ti_mini_game_current != 0) {
-        void* t = ((MGOPlayer*)a0)->target_obj;
+        void* t = ((MGOPlayer*)mgoPlayer)->target_obj;
         if (t != 0) {
             if (func_001c0cd8(t) != 0) goto no;
             {
             W1809V2d5 d, a, b;
             W1809V2d5* pd = &d;
             f32 len;
-            f32 range = YS__OBJ__search_collision(((MGOPlayer*)a0)->target_obj, 5, -1)->h10;
-            YS__OBJ__get_target_pos(&a, a0);
-            YS__OBJ__get_target_pos(&b, ((MGOPlayer*)a0)->target_obj);
+            f32 range = YS__OBJ__search_collision(((MGOPlayer*)mgoPlayer)->target_obj, 5, -1)->h10;
+            YS__OBJ__get_target_pos(&a, mgoPlayer);
+            YS__OBJ__get_target_pos(&b, ((MGOPlayer*)mgoPlayer)->target_obj);
             asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(pd), "r"(&a), "r"(&b) : "memory");
             pd->z = 0.0f;
             asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0\n\t.set reorder" : "=f"(len) : "r"(pd) : "$8", "memory");
@@ -1055,11 +1069,11 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) {
     u8* s0 = (u8*)a0;
     s32 t7 = -1;
     MGOPlayer* s = (MGOPlayer*)s0;
-    u32 v0 = s->tornado_obj;
-    if (v0 != 0) {
+    u32 tornado_obj = s->tornado_obj;
+    if (tornado_obj != 0) {
         if (s->field_c3c >= 0) {
-            u32* vtbl = *(u32**)v0;
-            ((void (*)(u32))vtbl[8])(v0);
+            u32* vtbl = *(u32**)tornado_obj;
+            ((void (*)(u32))vtbl[8])(tornado_obj);
             t7 = -1;
         }
     }
@@ -1118,23 +1132,23 @@ namespace n002d5c40 {
 /*TARGET 002d5c40*/
 u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) asm("_Z44Ti__MGOarashiPlayer__get_current_attack_typej");
 u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) {
-    u32 s0 = a0;
-    u32 t4;
+    u32 mgoPlayer = a0;
+    u32 result;
     if (Ti__MGOarashiPlayer__is_attack_move(a0) != 0) {  // is_field340_eq151
-        t4 = 1;
+        result = 1;
     } else {
-        u32 t6 = ((MGOPlayer*)s0)->ctl_mgo->kind;
-        t4 = 2;
-        if ((t6 ^ 0x37) != 0) {
-            u32 a0v = t6 ^ 0x38;
+        u32 kind = ((MGOPlayer*)mgoPlayer)->ctl_mgo->kind;
+        result = 2;
+        if ((kind ^ 0x37) != 0) {
+            u32 a0v = kind ^ 0x38;
             u32 t7 = 3;
-            t4 = 0;
+            result = 0;
             if (a0v == 0) {
-                t4 = t7;
+                result = t7;
             }
         }
     }
-    return t4;
+    return result;
 }
 }  // namespace n002d5c40
 
@@ -1160,17 +1174,17 @@ u32 func_002d5c98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n002d5cc8 {
 u32 Ti__MGOarashiPlayer__is_attack_move(...) asm("Ti__MGOarashiPlayer__is_attack_move");
 /*TARGET 002d5cc8*/
-u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 a0) asm("_Z40Ti__MGOarashiPlayer__is_attack_move_bit0j");
-u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 a0) {
-    u32 s1 = 0;
+u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 mgoPlayer) asm("_Z40Ti__MGOarashiPlayer__is_attack_move_bit0j");
+u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 mgoPlayer) {
+    u32 result = 0;
 
-    if (Ti__MGOarashiPlayer__is_attack_move(a0) != 0) {  // is_field340_eq151
-        u32 t7 = ((MGOPlayer*)a0)->flags_238;
+    if (Ti__MGOarashiPlayer__is_attack_move(mgoPlayer) != 0) {  // is_field340_eq151
+        u32 t7 = ((MGOPlayer*)mgoPlayer)->flags_238;
         t7 &= 1u;
-        s1 = (0u < t7) ? 1u : 0u;
+        result = (0u < t7) ? 1u : 0u;
     }
 
-    return s1;
+    return result;
 }
 }  // namespace n002d5cc8
 

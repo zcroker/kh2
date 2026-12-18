@@ -1510,15 +1510,15 @@ u32 cmtop_any_obj_exists(...) asm("cmtop_any_obj_exists");
 /*TARGET 00262160*/
 u32 Tz__CmItem__isExistTop() asm("_Z22Tz__CmItem__isExistTopv");
 u32 Tz__CmItem__isExistTop() {
-    u32 v0 = cmtop_any_obj_exists();
-    if (v0 == 0) {
+    u32 result = cmtop_any_obj_exists();
+    if (result == 0) {
         u32 t6 = camp_menu_list_sel;
         if (t6 != 0) {
-            v0 = func_0028acc8(t6);
-            v0 = (u32)(0 < v0);
+            result = func_0028acc8(t6);
+            result = (u32)(0 < result);
         }
     }
-    return v0;
+    return result;
 }
 }  // namespace n00262160
 
@@ -1591,16 +1591,16 @@ u32 cmitem_is_base_seq_294(void) asm("_Z22cmitem_is_base_seq_294v");
 // 0x0025f588: definition moved into src/anon/unit_0025da20.cpp
 
 u32 cmitem_is_base_seq_294(void) {
-    u32 s1 = 0;
+    u32 result = 0;
     S_00262300* s0 = func_00256b68(1);
 
     if (s0 != 0) {
         if (dk_obj2d_is_registered((void*)s0) != 0) {
-            s1 = (((u32)s0->v388 ^ 0x126) < 1);
+            result = (((u32)s0->v388 ^ 0x126) < 1);
         }
     }
 
-    return s1;
+    return result;
 }
 }  // namespace n00262300
 

@@ -634,15 +634,15 @@ namespace n0026d560 {
 /*TARGET 0026d560*/
 u32 cmparty_is_base_seq_313() asm("_Z23cmparty_is_base_seq_313v");
 u32 cmparty_is_base_seq_313() {
-    u32 s1 = 0;
-    u32 s0 = func_00256b68(1);
-    if (s0 != 0) {
-        if (dk_obj2d_is_registered(s0) != 0) {
-            u32 v = ((DkSprite*)s0)->anim;
-            s1 = ((v ^ 0x139) < 1);
+    u32 result = 0;
+    u32 sprite = func_00256b68(1);
+    if (sprite != 0) {
+        if (dk_obj2d_is_registered(sprite) != 0) {
+            u32 v = ((DkSprite*)sprite)->anim;
+            result = ((v ^ 0x139) < 1);
         }
     }
-    return s1;
+    return result;
 }
 }  // namespace n0026d560
 
@@ -651,12 +651,12 @@ namespace n0026d5c0 {
 /*TARGET 0026d5c0*/
 void cmparty_set_base_seq_313() asm("_Z24cmparty_set_base_seq_313v");
 void cmparty_set_base_seq_313() {
-    u32 s0 = func_00256b68(1);
-    if (s0 != 0) {
-        if (dk_obj2d_is_registered(s0) != 0) {
-            if (((DkSprite*)s0)->anim != 313) {
-                func_00138c10(s0, 313);
-                ((DkSprite*)s0)->sq_num = 0xFFFFFFFF;
+    u32 sprite = func_00256b68(1);
+    if (sprite != 0) {
+        if (dk_obj2d_is_registered(sprite) != 0) {
+            if (((DkSprite*)sprite)->anim != 313) {
+                func_00138c10(sprite, 313);
+                ((DkSprite*)sprite)->sq_num = 0xFFFFFFFF;
             }
         }
     }
@@ -1357,7 +1357,7 @@ void func_0028dac8(...) asm("func_0028dac8");
 /*TARGET 0026e8a0*/
 void Tz_Selector_Control(TASK*) asm("_ZN2Tz8Selector7ControlEP4TASK");
 void Tz_Selector_Control(TASK*) {
-    u32 s0 = MenuCursor::GetInputState(0);
+    u32 inputState = MenuCursor::GetInputState(0);
     u32 v = Selector::GetState();
     if (v == 2) {
         if (Selector::HelpGraDone(D_0035f124) == 0) {
@@ -1366,7 +1366,7 @@ void Tz_Selector_Control(TASK*) {
         }
         return;
     }
-    u64 f = ((TzInputState*)s0)->field_8;
+    u64 f = ((TzInputState*)inputState)->field_8;
     if ((f & 0xC) == 0) {
         return;
     }

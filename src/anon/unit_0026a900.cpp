@@ -166,9 +166,9 @@ u32 cmequip_set_weapon(u32 a0) {
     u32 s1 = a0;
     u32 s2 = func_00257070(1);
     u32 v0 = func_00281180(cm_top_party_info, s2);
-    u16* s0 = (u16*)((CmPartyInfo27*)v0)->member_rec;
+    u16* member_rec = (u16*)((CmPartyInfo27*)v0)->member_rec;
 
-    u32 cur = s0[0];
+    u32 cur = member_rec[0];
     u32 r = 0;
     if (cur == s1) {
         return r;
@@ -177,7 +177,7 @@ u32 cmequip_set_weapon(u32 a0) {
     u32 z = 0;
     u32 hundred = 100;
     YS__ITEM__Get(cur, hundred, z);
-    s0[0] = (u16)s1;
+    member_rec[0] = (u16)s1;
     func_001a3458(s1, hundred);
 
     u32 h = func_002811b0(cm_top_party_info, s2);

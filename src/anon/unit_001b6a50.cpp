@@ -1,3 +1,14 @@
+/*
+ * System overview: level ups, form change hooks, fly-jump and object collision.
+ * What it does in the game: adds EXP and checks for level ups (AP, new abilities, the level up
+ * effect and message, also for Drive levels and summons); Drive form change capture/end/death
+ * hooks; the fly-jump action; and the object-to-object collision that pushes characters apart.
+ * Main classes: YS::LEVELUP (AddExp, CanAddExp, Check, Get, get_ap, exec, ShowEffect,
+ * ShowEffectDrive) and YS::LEVELUP::INFO; YS::CHANGEFORM (Capture, CaptureEnd, Dead, End);
+ * YS::ACTION_FLYJUMP (start, control, calc_movement, land); YS::OBJCLSN (set, check_collision,
+ * push_out, avoid); YS::OBJPART message/command lookups.
+ * Connections: YS::ITEM, YS::CACHE_BUFF, YS::COLLISION, TASK::kill.
+ */
 // Linked unit 0x001b6a50-0x001b82d8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
@@ -157,9 +168,9 @@ void YS__CHANGEFORM__Dead(u8* p) {
 namespace n001b6ca8 {
 u32 YS__CHANGEFORM__exec(u32, u32, u32, u32) asm("_Z20YS__CHANGEFORM__execjjjj");
 /*TARGET 001b6ca8*/
-u32 func_001b6ca8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b6ca8jjjj");
-u32 func_001b6ca8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__CHANGEFORM__exec(((u32)(((YsChangeFormHolder*)a0)->form)), a0, a2, a3);
+u32 func_001b6ca8(u32 changeFormHolder, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b6ca8jjjj");
+u32 func_001b6ca8(u32 changeFormHolder, u32 a1, u32 a2, u32 a3) {
+    return YS__CHANGEFORM__exec(((u32)(((YsChangeFormHolder*)changeFormHolder)->form)), changeFormHolder, a2, a3);
 }
 }  // namespace n001b6ca8
 
@@ -272,11 +283,11 @@ void YS__OBJ__prepare_flyjump(u8* p, u128* v) {
 // 001b6e08 (was src/anon/auto80_199_queue.cpp)
 namespace n001b6e08 {
 /*TARGET 001b6e08*/
-void YS__ACTION_FLYJUMP__start(u32 a0, u32 a1) asm("_Z25YS__ACTION_FLYJUMP__startjj");
-void YS__ACTION_FLYJUMP__start(u32 a0, u32 a1) {
+void YS__ACTION_FLYJUMP__start(u32 a0, u32 jumpObj) asm("_Z25YS__ACTION_FLYJUMP__startjj");
+void YS__ACTION_FLYJUMP__start(u32 a0, u32 jumpObj) {
     (void)a0;
-    u32 s0 = a1;
-    ((YsJumpObj*)a1)->field_f0 = ((YsJumpObj*)a1)->ctl->field_4;
+    u32 s0 = jumpObj;
+    ((YsJumpObj*)jumpObj)->field_f0 = ((YsJumpObj*)jumpObj)->ctl->field_4;
     YS__ACTION_JUMP__start();
 
     f32 f20 = func_00184a90(s0);
@@ -297,30 +308,30 @@ void YS__ACTION_FLYJUMP__start(u32 a0, u32 a1) {
 // 001b6e90 (was src/anon/auto80_199_queue.cpp)
 namespace n001b6e90 {
 /*TARGET 001b6e90*/
-void YS__ACTION_FLYJUMP__control(u32 a0, u32 a1) asm("_Z27YS__ACTION_FLYJUMP__controljj");
-void YS__ACTION_FLYJUMP__control(u32 a0, u32 a1) {
-    u32 s1 = a0;
-    u32 s0 = a1;
+void YS__ACTION_FLYJUMP__control(u32 vtObjArg, u32 jumpObjArg) asm("_Z27YS__ACTION_FLYJUMP__controljj");
+void YS__ACTION_FLYJUMP__control(u32 vtObjArg, u32 jumpObjArg) {
+    u32 vtObj = vtObjArg;
+    u32 jumpObj = jumpObjArg;
 
-    YS__ACTION_JUMP__control(s1);
+    YS__ACTION_JUMP__control(vtObj);
 
-    f32 f1cmp = ((YsJumpObj*)s0)->field_d0;
-    f32 f0cmp = ((YsJumpObj*)s0)->field_d4;
+    f32 f1cmp = ((YsJumpObj*)jumpObj)->field_d0;
+    f32 f0cmp = ((YsJumpObj*)jumpObj)->field_d4;
     if (f0cmp <= f1cmp) {
-        f32 f20 = func_00184a90(s0);
-        f32 f1 = ((YsPos4*)YS__OBJ__get_pos(s0))->y;  // obj_get_attach_or_alt
+        f32 f20 = func_00184a90(jumpObj);
+        f32 f1 = ((YsPos4*)YS__OBJ__get_pos(jumpObj))->y;  // obj_get_attach_or_alt
         f20 = f20 - f1;
 
         if (0.0f < f20) {
-            f20 = func_00184a90(s0);
-            f1 = f20 - ((YsPos4*)YS__OBJ__get_pos(s0))->y;  // obj_get_attach_or_alt
+            f20 = func_00184a90(jumpObj);
+            f1 = f20 - ((YsPos4*)YS__OBJ__get_pos(jumpObj))->y;  // obj_get_attach_or_alt
         } else {
             f1 = 0.0f;
         }
 
-        if (f1 <= ((YsJumpObj*)s0)->field_e0) {
-            VirtCall2 fn = (VirtCall2)(((YsVtObj*)s1)->vt[5]);
-            fn(s1, s0);
+        if (f1 <= ((YsJumpObj*)jumpObj)->field_e0) {
+            VirtCall2 fn = (VirtCall2)(((YsVtObj*)vtObj)->vt[5]);
+            fn(vtObj, jumpObj);
         }
     }
 }
@@ -341,9 +352,9 @@ u32 YS__ACTION_FLYJUMP__calc_movement(u32 a) {
 namespace n001b6f88 {
 u32 YS__ACTION_JUMP___land(u32, u32, u32, u32) asm("_Z22YS__ACTION_JUMP___landjjjj");
 /*TARGET 001b6f88*/
-u32 YS__ACTION_FLYJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__ACTION_FLYJUMP__landjjjj");
-u32 YS__ACTION_FLYJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__ACTION_JUMP___land(a0, a1, ((YsJumpObj*)a1)->field_f0, a3);
+u32 YS__ACTION_FLYJUMP__land(u32 a0, u32 jumpObj, u32 a2, u32 a3) asm("_Z24YS__ACTION_FLYJUMP__landjjjj");
+u32 YS__ACTION_FLYJUMP__land(u32 a0, u32 jumpObj, u32 a2, u32 a3) {
+    return YS__ACTION_JUMP___land(a0, jumpObj, ((YsJumpObj*)jumpObj)->field_f0, a3);
 }
 }  // namespace n001b6f88
 
@@ -392,24 +403,24 @@ namespace n001b7038 {
 /*TARGET 001b7038*/
 u32 YS__LEVELUP__CanAddExp() asm("_Z22YS__LEVELUP__CanAddExpv");
 u32 YS__LEVELUP__CanAddExp() {
-    u32 t7 = 0;
+    u32 result = 0;
     if (YS__MISSION__IsNoExp() != 0) {
-        return t7;
+        return result;
     }
 
-    u32 s2 = 0;
+    u32 flagClear = 0;
     u32 s1 = func_001a8b68(0);
-    u32 s0 = ys_player;
-    if (YS__OBJ__is_exist(s0) != 0) {
-        if (func_0016a070(s0) == s1) {
-            u32 v0 = func_00177860(s0);
-            u32 masked = ((Ys177860Obj*)v0)->flags_c & 0x00100000;
-            s2 = (masked < 1);
+    u32 player = ys_player;
+    if (YS__OBJ__is_exist(player) != 0) {
+        if (func_0016a070(player) == s1) {
+            u32 playerObj = func_00177860(player);
+            u32 masked = ((Ys177860Obj*)playerObj)->flags_c & 0x00100000;
+            flagClear = (masked < 1);
         }
     }
 
-    t7 = s2;
-    return t7;
+    result = flagClear;
+    return result;
 }
 }  // namespace n001b7038
 
@@ -575,16 +586,16 @@ u32 func_00192048(...) asm("func_00192048");
 /*TARGET 001b74c8*/
 u32 func_001b74c8(u32 a0, u32 a1) asm("_Z13func_001b74c8jj");
 u32 func_001b74c8(u32 a0, u32 a1) {
-    u32* t6 = (u32*)a0;
-    u32 t7 = t6[2];
-    u32 s0 = t7 << 2;
-    t7 = t7 + 1;
-    s0 = s0 + (u32)t6;
+    u32* list = (u32*)a0;
+    u32 count = list[2];
+    u32 slot = count << 2;
+    count = count + 1;
+    slot = slot + (u32)list;
     u32 arg = a1;
-    t6[2] = t7;
-    u32 v0 = func_00192048(arg);
-    *(u32*)s0 = v0;
-    return v0;
+    list[2] = count;
+    u32 result = func_00192048(arg);
+    *(u32*)slot = result;
+    return result;
 }
 }  // namespace n001b74c8
 
@@ -612,9 +623,9 @@ void func_001b7538(u32 a0, u32 a1) {
         YS__ITEM__MakeMessage(stack_buf, a1, -1);
         u32 v0 = func_00192048(0x8ae8);
 
-        u32 s0 = ((YS::LEVELUP::INFO_Layout*)s1)->count;
-        u32 base = s1 + (s0 << 5) + 12;
-        u32 out_index = (s0 << 2) + s1;
+        u32 count = ((YS::LEVELUP::INFO_Layout*)s1)->count;
+        u32 base = s1 + (count << 5) + 12;
+        u32 out_index = (count << 2) + s1;
         v0 = message_format(v0, base, 32, (u32)stack_buf);
 
         u32 next = ((YS::LEVELUP::INFO_Layout*)s1)->count;
@@ -794,20 +805,20 @@ s32 func_001b7818(s32 a0) {
 // 001b7850 (was src/anon/auto80_199_queue.cpp)
 namespace n001b7850 {
 /*TARGET 001b7850*/
-u32 func_001b7850(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b7850jjj");
-u32 func_001b7850(u32 a0, u32 a1, u32 a2) {
-    u32 s1 = a0;
+u32 func_001b7850(u32 objArg, u32 a1, u32 a2) asm("_Z13func_001b7850jjj");
+u32 func_001b7850(u32 objArg, u32 a1, u32 a2) {
+    u32 obj = objArg;
     u32 s0 = a2;
     u32 v0 = func_0018a218(a1, a2);
-    u32 t6 = 0;
+    u32 result = 0;
     if (v0 != 0) {
         u32 p = func_001050d8((v0 << 5) + 16);
-        ((YsObjClsn*)p)->obj = (YsClsnOwner*)s1;
-        t6 = p;
+        ((YsObjClsn*)p)->obj = (YsClsnOwner*)obj;
+        result = p;
         ((YsObjClsn*)p)->field_8 = s0;
         ((YsObjClsn*)p)->field_0 = 0;
     }
-    return t6;
+    return result;
 }
 }  // namespace n001b7850
 

@@ -1,3 +1,15 @@
+/*
+ * System overview: attack objects and hit checking.
+ * What it does in the game: every hit box of a swing, spell or enemy attack is a YS::ATTACK; this
+ * code creates and replaces them, moves them, checks hits against objects and the map, handles
+ * guard and reflect, adds hit marks and assigns attack ids so one attack hits a target only once.
+ * Main classes: YS::ATTACK (Init, ExecTask, Each/EachMagic, Replace, strike/force_strike, is_guard,
+ * check_bg_hit/hit_bg, SetHitmarkPos, get_pos/get_dir, set_team); YS::ATTACK_CHECK (NewAttackId/
+ * FreeAttackId, hit/unhit/is_hit, Exec); YS::ATTACK_WORK and YS::ATTACK_WORK_MANAGER (add, check,
+ * check_reflect, hitmark, draw_refmark); YS::ATTACK_OBJ::Exec.
+ * Globals: the attack lists near 0x34eef0/0x34ef00.
+ * Connections: YS::BTLOBJ targets, trap callbacks, YS::COLLISION; damage is handled by YS::DAMAGE.
+ */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
@@ -1096,34 +1108,34 @@ void YS__ATTACK_WORK_MANAGER__check(List18e* l) {
 // 0018ee10 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018ee10 {
 extern u32 ys_attack_list asm("ys_attack_list");
-u32 YS__ATTACK__Each(u32 a0) asm("YS__ATTACK__Each");
-u32 YS__ATTACK__Each(u32 a0) {
-    if (a0 == 0u) {
+u32 YS__ATTACK__Each(u32 attack) asm("YS__ATTACK__Each");
+u32 YS__ATTACK__Each(u32 attack) {
+    if (attack == 0u) {
         return ys_attack_list;
     }
-    return (u32)((YsAttack*)a0)->next;
+    return (u32)((YsAttack*)attack)->next;
 }
 } // n0018ee10
 
 // 0018ee28 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018ee28 {
 extern u32 ys_attack_list asm("ys_attack_list");
-u32 YS__ATTACK__EachMagic(u32 a0) asm("YS__ATTACK__EachMagic");
-u32 YS__ATTACK__EachMagic(u32 a0) {
+u32 YS__ATTACK__EachMagic(u32 attack) asm("YS__ATTACK__EachMagic");
+u32 YS__ATTACK__EachMagic(u32 attack) {
     u32 t6 = ys_attack_list;
 L0:
-    u32 v0 = t6;
-    if (a0 != 0u) {
-        v0 = (u32)((YsAttack*)a0)->next;
+    u32 result = t6;
+    if (attack != 0u) {
+        result = (u32)((YsAttack*)attack)->next;
     }
-    if ((a0 = v0) == 0u) goto L2;
+    if ((attack = result) == 0u) goto L2;
     {
-        u32 t7b = ((YsAttack*)a0)->flags;
+        u32 t7b = ((YsAttack*)attack)->flags;
         t7b = (u32)(t7b & 0x100u);
         if (t7b == 0u) goto L0;
     }
 L2:
-    return v0;
+    return result;
 }
 } // n0018ee28
 
@@ -1192,20 +1204,20 @@ void YS__ATTACK__Replace(s32 key, s32 val) {
 
 // 0018efe8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018efe8 {
-void set_flag_80_when_ne2(u32 a0) asm("set_flag_80_when_ne2");
-void set_flag_80_when_ne2(u32 a0) {
-    if (((YsAttack*)a0)->info->field_13 == (u8)2u) return;
-    u32 t7 = ((YsAttack*)a0)->flags;
-    t7 = (u32)(t7 | 0x80u);
-    ((YsAttack*)a0)->flags = t7;
+void set_flag_80_when_ne2(u32 attack) asm("set_flag_80_when_ne2");
+void set_flag_80_when_ne2(u32 attack) {
+    if (((YsAttack*)attack)->info->field_13 == (u8)2u) return;
+    u32 flags = ((YsAttack*)attack)->flags;
+    flags = (u32)(flags | 0x80u);
+    ((YsAttack*)attack)->flags = flags;
 }
 } // n0018efe8
 
 // 0018f010 (from src/anon/auto200_999.cpp)
 namespace n0018f010 {
-u32 YS__ATTACK__is_guard(u32 a0) asm("YS__ATTACK__is_guard");
-u32 YS__ATTACK__is_guard(u32 a0) {
-    u32 p = (u32)((YsAttack*)a0)->info;
+u32 YS__ATTACK__is_guard(u32 attack) asm("YS__ATTACK__is_guard");
+u32 YS__ATTACK__is_guard(u32 attack) {
+    u32 p = (u32)((YsAttack*)attack)->info;
     u32 v = ((YsAtkInfo*)p)->kind;
     v -= 2;
     v = v < 2;
@@ -1218,9 +1230,9 @@ u32 YS__ATTACK__is_guard(u32 a0) {
 namespace n0018f028 {
 extern u8 D_01c60ce0 asm("D_01c60ce0");
 u32 YS__ATTACK__is_exist(...) asm("YS__ATTACK__is_exist");
-void func_0018f028(u32 a0) asm("func_0018f028");
-void func_0018f028(u32 a0) {
-    u32 s0 = a0;
+void func_0018f028(u32 attackArg) asm("func_0018f028");
+void func_0018f028(u32 attackArg) {
+    u32 attack = attackArg;
     u32 t6 = D_01c60ce0;
     if (t6 == 0u) {
         return;
@@ -1228,9 +1240,9 @@ void func_0018f028(u32 a0) {
     if (YS__ATTACK__is_exist() == 0u) {
         return;
     }
-    u32 t7v = ((YsAttack*)s0)->flags;
+    u32 t7v = ((YsAttack*)attack)->flags;
     t7v = (u32)(t7v | 0x800u);
-    ((YsAttack*)s0)->flags = t7v;
+    ((YsAttack*)attack)->flags = t7v;
 }
 } // n0018f028
 

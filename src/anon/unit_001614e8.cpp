@@ -244,15 +244,15 @@ void dk__Motion__addTime(u8* a0, f32 a1) {
         return;
     }
 
-    f32 f0 = m->time + a1;
-    m->time = f0;
-    dk__Motion__get_anim_matrix((u32)a0, f0);
+    f32 time = m->time + a1;
+    m->time = time;
+    dk__Motion__get_anim_matrix((u32)a0, time);
 
-    f32 f2 = m->length;
+    f32 length = m->length;
     f32 f1 = m->time;
-    if (f2 < f1) {
-        m->time = f1 - f2;
-        return dk__Motion__get_anim_matrix((u32)a0, f2);
+    if (length < f1) {
+        m->time = f1 - length;
+        return dk__Motion__get_anim_matrix((u32)a0, length);
     }
 }
 }  // namespace n00161668

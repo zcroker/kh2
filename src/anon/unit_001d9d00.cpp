@@ -1,3 +1,14 @@
+/*
+ * System overview: crowd objects, jigsaw puzzle pieces and zones.
+ * What it does in the game: crowd objects that spawn and track a group of child objects; the
+ * collectable puzzle pieces (jigsaw table, "is got" checks, the piece object and its prize); and
+ * zones, invisible boxes or cylinders used to test if something is inside and to trigger jumps.
+ * Main classes: YS::CROWDOBJ (Create, Search, inc_child/dec_child, LeaveSomebody, _OVR_exec);
+ * YS::JIGSAW (Init, GetTable, get, is_get, Each) and YS::JIGSAWPIECE; YS::PRIZE_KIND16 (Appear);
+ * YS::ZONE (Create, is_jump, check_jump_kind, get_box_ratio), YS::ZONE_BOX/ZONE_CYLINDER::is_in.
+ * Connections: YS::ENEMYPARAM, YS::ENEMY::Each, YS::DATABUFF::Read, YS::CROWDEFFECT, BdExecVM
+ * (object scripts).
+ */
 // Linked unit 0x001d9d00-0x001dbbe0.
 #include "../common/types.h"
 #include "unit_001d9d00_structs.hpp"

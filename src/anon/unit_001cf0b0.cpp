@@ -1,3 +1,15 @@
+/*
+ * System overview: special playable characters Mickey and NMPLAYER.
+ * What it does in the game: Mickey as a temporary player (appear request, start, commands, the
+ * Elixir-style recovery) and NMPLAYER, a player type with a lamp and a gun action (probably used
+ * in special missions, with mission checks deciding which actions are allowed).
+ * Main classes: YS::MICKEY (ctor, ReadRequest, Start, IsExist, _OVR_pre_exec,
+ * _OVR_exec_command_player, recov_elixir); YS::NMPLAYER (ctor, set_param, set_lamp,
+ * _OVR_exec_command_player); YS::ACTION_NMGUN::control; YS::SORA ctor.
+ * Globals: player work at 0x351eb8/0x351ec0.
+ * Connections: YS::COMMAND_MENU, YS::INTERVAL_INFO, YS::LOCKON, YS::DAMAGE (hitback),
+ * YS::ACTION_LIGHTCYCLE (light cycle checks), game over screen.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "tiny_auto80_solver_structs.hpp"
@@ -47,9 +59,9 @@ s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m)
 namespace n001cf0b0 {
 u32 float2608_negative(u8* a0) asm("_Z18float2608_negativePh");
 u32 float2608_negative(u8* a0) {
-    Ys1cfCommand* t7 = U1CF_PL(a0)->command;
+    Ys1cfCommand* command = U1CF_PL(a0)->command;
     f32 f0 = 0.0f;
-    f32 f1 = t7->move_vec[0];
+    f32 f1 = command->move_vec[0];
     if (f1 < f0) {
         return 1;
     }
@@ -999,15 +1011,15 @@ extern u8 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 u32 YS__MICKEY__IsExist() asm("_Z19YS__MICKEY__IsExistv");
 u32 YS__MICKEY__IsExist() {
-    u32 s1 = 0;
+    u32 result = 0;
     u8* s0 = *(u8**)&ys_player;
     if (YS__OBJ__is_exist(s0) != 0) {
         u32 t6 = U1CF_PL(s0)->flags_588;
         u32 t7 = 0x02000000;
         t6 = t6 & t7;
-        s1 = (t6 != 0);
+        result = (t6 != 0);
     }
-    return s1;
+    return result;
 }
 }  // namespace n001d0820
 

@@ -71,15 +71,15 @@ void func_0014b208(u8*, s32, s32) asm("func_0014b208");
 void func_0013ede0(u8*, s32, s32) asm("func_0013ede0");
 void func_0014b5e0(u8*, u32) asm("func_0014b5e0");
 void func_0014b618(u8*, u32) asm("func_0014b618");
-void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 a2, u32 a3) asm("dk__CIRCLE_MASK__create");
-void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 a2, u32 a3) {
+void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 mode, u32 a3) asm("dk__CIRCLE_MASK__create");
+void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 mode, u32 a3) {
     func_001391c8(o, a1, a3);
-    ((CircleMaskFields*)o)->mode = a2;
+    ((CircleMaskFields*)o)->mode = mode;
     u8* s = o + 32;
     func_0013ee38(s, 4);
     func_0013edd0(s, 0.0f);
     func_0013ee18(s, 0x32001);
-    if (!a2) { func_0014b208(s, 100, 100); return; }
+    if (!mode) { func_0014b208(s, 100, 100); return; }
     func_0014b208(s, 64, 64);
     func_0013ede0(s, -32, -32);
     func_0014b5e0(o + 320, 6);
@@ -395,13 +395,13 @@ void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj
 extern u8 D_003486f0 asm("D_003486f0");
 u32 dk__Ft4Base__Ft4Base_2(u32 a0) asm("_Z22dk__Ft4Base__Ft4Base_2j");
 u32 dk__Ft4Base__Ft4Base_2(u32 a0) {
-    u32 s0 = a0;
+    u32 ft4Fields = a0;
     ((u32 (*)(u32))obj_init_fields_14b150)(a0);
-    ((Ft4Fields*)s0)->rot = 0;
-    ((Ft4Fields*)s0)->center_x = 0;
-    ((Ft4Fields*)s0)->vtbl = &D_003486f0;
-    ((Ft4Fields*)s0)->center_y = 0;
-    return ((u32 (*)(u32))dk__Ft4Base__createPacket)(s0);
+    ((Ft4Fields*)ft4Fields)->rot = 0;
+    ((Ft4Fields*)ft4Fields)->center_x = 0;
+    ((Ft4Fields*)ft4Fields)->vtbl = &D_003486f0;
+    ((Ft4Fields*)ft4Fields)->center_y = 0;
+    return ((u32 (*)(u32))dk__Ft4Base__createPacket)(ft4Fields);
 }
 }  // namespace n0013e900
 

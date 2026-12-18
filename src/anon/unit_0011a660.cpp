@@ -23,13 +23,13 @@ extern u8 D_00347880 asm("D_00347880");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0011a660");
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
+    u32 chickenLittle = a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    ((KnChickenLittle*)s0)->lockon = 0;
-    *(volatile u32*)&((KnChickenLittle*)s0)->vtbl = (u32)&kn_chicken_little_vtable;
-    ((KnChickenLittle*)s0)->flags = 0;
-    ((KnChickenLittle*)s0)->action_tbl_size = 1;
-    *(volatile u32*)&((KnChickenLittle*)s0)->action_tbl = (u32)&D_00347880;
+    ((KnChickenLittle*)chickenLittle)->lockon = 0;
+    *(volatile u32*)&((KnChickenLittle*)chickenLittle)->vtbl = (u32)&kn_chicken_little_vtable;
+    ((KnChickenLittle*)chickenLittle)->flags = 0;
+    ((KnChickenLittle*)chickenLittle)->action_tbl_size = 1;
+    *(volatile u32*)&((KnChickenLittle*)chickenLittle)->action_tbl = (u32)&D_00347880;
     return r;
 }
 }  // namespace n0011a660
@@ -108,15 +108,15 @@ u32 func_00105110(...) asm("func_00105110");
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
-u32 func_0011a7a0(u32 a0) asm("_Z13func_0011a7a0j");
-u32 func_0011a7a0(u32 a0) {
+u32 func_0011a7a0(u32 chickenLittle) asm("_Z13func_0011a7a0j");
+u32 func_0011a7a0(u32 chickenLittle) {
     u32 tmp;
     u32 vt = (u32)&kn_chicken_little_vtable;
-    ((u32*)(u32)a0)[0] = vt;
-    u32 s0 = a0;
-    u32 t6 = (u32)((KnChickenLittle*)a0)->lockon;
-    if (t6 != 0u) {
-        dk__LockOn__end(t6);
+    ((u32*)(u32)chickenLittle)[0] = vt;
+    u32 s0 = chickenLittle;
+    u32 lockon = (u32)((KnChickenLittle*)chickenLittle)->lockon;
+    if (lockon != 0u) {
+        dk__LockOn__end(lockon);
         ((KnChickenLittle*)s0)->lockon = 0;
     }
     kn__FriendPersonality__dtor_base(s0);
@@ -127,20 +127,20 @@ u32 func_0011a7a0(u32 a0) {
 // ---- 0011a7f0 from src/anon/auto80_199_queue.cpp
 namespace n0011a7f0 {
 struct ScriptArg { u8 pad_0[0x20]; u32 f_20; };
-u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) asm("_Z35kn__ChickenLittle__execScriptAttackPhS_PjS0_j");
-u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
+u32 kn__ChickenLittle__execScriptAttack(u8* chickenLittle, u8* a1, u32* a2, u32* a3, u32 a4) asm("_Z35kn__ChickenLittle__execScriptAttackPhS_PjS0_j");
+u32 kn__ChickenLittle__execScriptAttack(u8* chickenLittle, u8* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
         *a3 = 0;
-        YsPartyObj* t5 = YS_PARTY(((KnChickenLittle*)a0)->obj);
-        a2[0] = t5->rec_9f4[0];
-        a2[1] = t5->rec_9f4[1];
-        a2[2] = t5->rec_9f4[2];
-        a2[3] = t5->rec_9f4[3];
-        a2[4] = t5->rec_9f4[4];
+        YsPartyObj* obj = YS_PARTY(((KnChickenLittle*)chickenLittle)->obj);
+        a2[0] = obj->rec_9f4[0];
+        a2[1] = obj->rec_9f4[1];
+        a2[2] = obj->rec_9f4[2];
+        a2[3] = obj->rec_9f4[3];
+        a2[4] = obj->rec_9f4[4];
         return 1;
     }
 
-    u32 p = ((KnChickenLittle*)a0)->obj;
+    u32 p = ((KnChickenLittle*)chickenLittle)->obj;
     func_00188170(p + 0x300, ((ScriptArg*)a1)->f_20);
     return 1;
 }

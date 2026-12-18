@@ -439,8 +439,8 @@ extern "C" u32 YI__LAYOUT__GetAllFrame(...) asm("YI__LAYOUT__GetAllFrame");
 f32 layout_get_all_frame_scaled(u32 a0) asm("_Z27layout_get_all_frame_scaledj");
 f32 layout_get_all_frame_scaled(u32 a0) {
     u32 s0 = a0;
-    s32 v0 = (s32)YI__LAYOUT__GetAllFrame(s0);
-    return (f32)v0 * dk_vsync_frame_time * ((U23C968_Layout*)s0)->field_48;
+    s32 allFrame = (s32)YI__LAYOUT__GetAllFrame(s0);
+    return (f32)allFrame * dk_vsync_frame_time * ((U23C968_Layout*)s0)->field_48;
 }
 }  // namespace n0023c6b8
 

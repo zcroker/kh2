@@ -318,14 +318,14 @@ void func_002ca5b8(WMGlanding* a0) {
     WMGlanding* s0 = a0;
 
     u32 v0 = func_002ca3d0((u32)a0, 1);
-    TzLightCur* s1 = &s0->light_cur;
+    TzLightCur* light_cur = &s0->light_cur;
 
     func_0023f070(&s0->layout, v0, -1);
     func_0028aa40(s0->select);
     func_0028ce38();
 
-    if (func_0028d6e8(s1) != 0) {
-        func_00139510(s1);
+    if (func_0028d6e8(light_cur) != 0) {
+        func_00139510(light_cur);
     }
 }
 }  // namespace n002ca5b8
@@ -338,24 +338,24 @@ void func_002ca630(WMGlanding* a0) asm("func_002ca630");
 void func_002ca630(WMGlanding* a0) {
     WMGlanding* s0 = a0;
     YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
-    TzLayout* s1 = &s0->layout;
+    TzLayout* layout = &s0->layout;
 
-    if (dk_obj2d_is_registered(s1) != 0) {
-        if (func_00139538(s1) != 0) {
+    if (dk_obj2d_is_registered(layout) != 0) {
+        if (func_00139538(layout) != 0) {
             if (func_0028acc8(s0->select) != 0) {
                 func_0028abe0(s0->select);
             }
         }
     }
 
-    if (dk_obj2d_is_registered(s1) == 0) {
+    if (dk_obj2d_is_registered(layout) == 0) {
         u32* vt = *(u32**)s0;
         ((VCall20)vt[5])(s0);
         return;
     }
 
     dk__WM_GLANDING_INFO__start((u32)s0->menu_no);
-    u32 s2 = func_0023f0c0(s1);
+    u32 s2 = func_0023f0c0(layout);
     u32 v0 = func_002ca3d0((u32)s0, 2);
     if (s2 != v0) {
         return;
@@ -375,20 +375,20 @@ void func_002890e0(Obj_002890e0* self, u32 a1, s32 a2, u32 a3, s32 a4) asm("func
 
 void dk__WM_GLANDING__drawSelectDeparture(WMGlanding* a0) asm("dk__WM_GLANDING__drawSelectDeparture");
 void dk__WM_GLANDING__drawSelectDeparture(WMGlanding* a0) {
-    TzLightCur* s2 = &a0->light_cur;
-    u32 s1 = a0->select;
+    TzLightCur* light_cur = &a0->light_cur;
+    u32 select = a0->select;
 
-    if (((Tz::Select*)s1)->isCursorMove() == 0) {
+    if (((Tz::Select*)select)->isCursorMove() == 0) {
         return;
     }
 
-    u32 s0 = func_002891e8(s1);
-    func_002890e0(s1, 1, 2, 0, -1);
-    Tz__Select__SetSeqNum(s1, s0, 1, 1, 2, 0, -1);
+    u32 s0 = func_002891e8(select);
+    func_002890e0(select, 1, 2, 0, -1);
+    Tz__Select__SetSeqNum(select, s0, 1, 1, 2, 0, -1);
 
-    u32 v0 = func_002891d0(s1);
-    Tz__LightCur__setParent(s2, v0);  // record_set_value_refresh
-    dk__Obj2D__DoubleSuicideOn(s2);
+    u32 v0 = func_002891d0(select);
+    Tz__LightCur__setParent(light_cur, v0);  // record_set_value_refresh
+    dk__Obj2D__DoubleSuicideOn(light_cur);
 }
 }  // namespace n002ca6f8
 
@@ -401,11 +401,11 @@ void dk__WM_GLANDING__drawSelectDeparture(u8* a0) asm("dk__WM_GLANDING__drawSele
 
 void dk__WM_GLANDING__draw(WMGlanding* a0) asm("dk__WM_GLANDING__draw");
 void dk__WM_GLANDING__draw(WMGlanding* a0) {
-    TzLayout* s0 = &a0->layout;
+    TzLayout* layout = &a0->layout;
     WMGlanding* s1 = a0;
 
-    if (func_00139538(s0) == 0) {
-        u32 v1 = func_0023f0c0(s0);
+    if (func_00139538(layout) == 0) {
+        u32 v1 = func_0023f0c0(layout);
         u32 v0 = func_002ca3d0((u32)s1, 2);
         if (v1 == v0) {
             dk__WM_GLANDING__drawSelectDeparture((u32)s1);
@@ -453,13 +453,13 @@ struct LayoutV { u8 p0[40]; u32 f_28; };
 void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
     u8 buf[352];
     s32 i;
-    u32 s2;
+    u32 select;
     u32 s7;
     u32 s6;
     tz_menu_priority = 30020;
-    s2 = Tz__Select__Alloc(56);
-    ((W319C*)s2)->f(2, 1);
-    p->select = s2;
+    select = Tz__Select__Alloc(56);
+    ((W319C*)select)->f(2, 1);
+    p->select = select;
     s7 = func_0023c4b8(func_0023f1b0(&p->layout), 1);
     s6 = func_00236ca8(((LayoutV*)func_0023f1b0(&p->layout))->f_28, 1);
     for (i = 0; i < 2; i++) {
@@ -476,16 +476,16 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
         b = -func_0023aa38(buf);
         v->text_off_x = a;
         v->text_off_y = b;
-        Tz__Select__Set(s2, v, i, D_00375840, D_00375848);
+        Tz__Select__Set(select, v, i, D_00375840, D_00375848);
         func_00239870(buf);
     }
-    Tz__Select__SetCurrent(s2, 0, 1, 0, 2);
-    obj_setup_from_args(s2, 1, 2);  // obj_setup_from_args
-    Tz__Select__SetSelectMax(s2, 2);  // obj_set_field22_from_arg
-    func_00288f48(s2, 16, 32, 64, 128);
+    Tz__Select__SetCurrent(select, 0, 1, 0, 2);
+    obj_setup_from_args(select, 1, 2);  // obj_setup_from_args
+    Tz__Select__SetSelectMax(select, 2);  // obj_set_field22_from_arg
+    func_00288f48(select, 16, 32, 64, 128);
     Tz__MenuCursor__SetPri(30040, -1);
     Tz__LightCur__Create(&p->light_cur, 30050, 1, 1, &p->layout, D_00375838, 0);
-    Tz__LightCur__setParent((u8*)&p->light_cur, func_002891d0(s2));  // record_set_value_refresh
+    Tz__LightCur__setParent((u8*)&p->light_cur, func_002891d0(select));  // record_set_value_refresh
     dk__Obj2D__DoubleSuicideOn((u8*)&p->light_cur);
 }
 }  // namespace n002ca828
@@ -569,8 +569,8 @@ void func_002cab98(u32 a0) {
     func_00138480(0);
     func_0014f2d8();
 
-    u32 t6 = dk_obj2d_heap;
-    u32 obj = (u32)((SysRoot*)t6)->alloc;
+    u32 sysRoot = dk_obj2d_heap;
+    u32 obj = (u32)((SysRoot*)sysRoot)->alloc;
     u32* vt = *(u32**)obj;
     u32 s0 = ((FnAlloc)vt[0])(obj, 652, 0);
 

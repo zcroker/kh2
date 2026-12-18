@@ -1,3 +1,13 @@
+/*
+ * System overview: the HBTE pause screen and the TRTE screen control.
+ * What it does in the game: small menus run in their own pause thread; the names start with KH2
+ * world codes (probably "hb" = Hollow Bastion, "tr" = Space Paranoids). Each shows a list with
+ * item info, cleared state, scores and "new" marks.
+ * Main classes: Tz::HBTE (PauseThread, Init, Setup, Control, Draw, LoopAll, Exit) and Tz::TRTE
+ * (Control, CtrlTop, Draw, CreateScore, GetSeqInfo).
+ * Connections: TASK_MANAGER::create_thread, MENU::pauseExit, Tz::MenuCursor, Tz::MenuUtil;
+ * TRTE setup is in unit_00247ff0.cpp.
+ */
 // Linked unit 0x00249ef0-0x0024b588.
 #include "../common/types.h"
 #include <stdarg.h>

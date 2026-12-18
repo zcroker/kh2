@@ -522,24 +522,26 @@ u32 YS__MISSION_WATCH__deactivate(u32 a0) {
 } // n001d7c90
 
 // 001d7cd0 (from src/anon/batch_w65.cpp)
+// shared by the functions below (copies differed only in field names)
+struct Bits1536;
+struct Bits1536 { u32 lo : 3; u32 kind : 4; u32 hi : 25; };
+
 namespace n001d7cd0 {
 extern u8 ys_enemybase_vtable[] asm("ys_enemybase_vtable");
 void func_001b3b70(void*, void*, s32, u32) asm("func_001b3b70");
 s32 YS__OBJ__is_kinoko(void*) asm("YS__OBJ__is_kinoko");
-struct Bits1536 { u32 lo:3; u32 v:4; u32 hi:25; };
 void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) asm("YS__ENEMYBASE__ENEMYBASE_base");
 void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) {
     func_001b3b70(p, q, 3, c);
     ((YsU1bObj*)p)->vt = (u32)ys_enemybase_vtable;
     ((YsU1bObj*)p)->flags_588 |= 0x20000;
     if (!YS__OBJ__is_kinoko(p)) ((YsU1bObj*)p)->field_3b0_u = 2;
-    ((Bits1536*)&((YsU1bObj*)p)->flags_600)->v = (((YsObjEntry*)q)->flags16 >> 3 & 1) ? 2 : 1;
+    ((Bits1536*)&((YsU1bObj*)p)->flags_600)->kind = (((YsObjEntry*)q)->flags16 >> 3 & 1) ? 2 : 1;
 }
 } // n001d7cd0
 
 // 001d7d68 (from src/anon/batch_w50.cpp)
 namespace n001d7d68 {
-struct Bits1536 { u32 lo : 3; u32 kind : 4; u32 hi : 25; };
 void func_001b3b70(void*, void*, s32, u32) asm("func_001b3b70");
 s32 YS__OBJ__is_kinoko(void*) asm("YS__OBJ__is_kinoko");
 extern u8 ys_enemybase_vtable[] asm("ys_enemybase_vtable");

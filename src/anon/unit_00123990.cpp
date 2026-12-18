@@ -1,3 +1,14 @@
+/*
+ * System overview: multi-part models (kn::ModelMulti).
+ * What it does in the game: a character or object model made of several model groups sharing one
+ * skeleton; this code calculates the bone matrices, draws it (normal, on shadow, silhouette),
+ * gives the bounding box and distance from the skeleton, and finds part matrices by name.
+ * Main class: kn::ModelMulti (createModelObj, calc, draw, drawOnShadow, drawSilhouette,
+ * getBoundingBox, getDistanceFromSkeleton, getGroupNum/getGroupNumOffset, getHrc/getHrcNum,
+ * partName2matrixNo, hidePart, setDisplayFlag, resetStealth, getModel).
+ * Globals: kn_model_multi_vtable, kn_motion_vtable.
+ * Connections: kn motions (motion entry lookup), the model objects in unit_0011c128.cpp.
+ */
 // Linked unit 0x00123990-0x00125f78 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

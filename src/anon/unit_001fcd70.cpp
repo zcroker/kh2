@@ -178,19 +178,21 @@ void func_001fd0d8(u8* base, Arg1* a, Arg2* b) {
 }  // namespace n001fd0d8
 
 // 001fd260 (was gap)
+// shared by the functions below (copies differed only in field names)
+struct V;
+struct V { f32 x, vx, ax, y, vy, ay; };
+
 namespace n001fd260 {
-struct V { f32 a, b, c, d, e, f; };
 void func_001fd260(u8* a0, u8* t) asm("func_001fd260");
 void func_001fd260(u8* a0, u8* t) {
     V* v = (V*)(a0 + (*(s32**)(t + 12))[2] + 160);
-    v->b = v->c = v->d = v->e = v->f = 0.0f;
-    v->a = 0.0f;
+    v->vx = v->ax = v->y = v->vy = v->ay = 0.0f;
+    v->x = 0.0f;
 }
 }  // namespace n001fd260
 
 // 001fd290 (was gap)
 namespace n001fd290 {
-struct V { f32 x, vx, ax, y, vy, ay; };
 struct In { s32 id; s32 pad; f32 x, vx, ax, y, vy, ay; };
 struct Obj { u8 pad_0x0[12]; s32 id; };
 struct PartMng { u8 pad_0x0[168]; u64 flags; };

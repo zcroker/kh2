@@ -1,3 +1,16 @@
+/*
+ * System overview: script trap functions (part).
+ * What it does in the game: "trap" functions are the built-in calls that object and event
+ * scripts make into the game; this group fades or white-outs the screen, sets effect colour,
+ * direction and rotation, checks progress flags (also the secret movie flags), adds abilities and
+ * items, counts timers down, reads pad buttons and random numbers.
+ * Main functions: YS::trap_effect_set_color/set_dir/set_rot, YS::trap_screen_fadein,
+ * YS::func_screen_whitein/whiteout, trap_progress_check_flag, trap_progress_is_secret_movie,
+ * trap_partram_add_ability, trap_saveram_set_form_ability, trap_timer_count_down,
+ * trap_pad_check_button, trap_random_int, trap_screen_cross_fade.
+ * Connections: YS::SAVEFLAG/WORLDFLAG/MENUFLAG, YS::ITEM, YS::PARTRAM, YS::BATTLE_REPORT,
+ * SOUND (silent bg SE), YS::BLUR; more trap functions are in unit_0018f140.cpp.
+ */
 // YS script traps (0x16d2e0-0x16e8f8): vector math, progress/flag, fade, form RAM, effect, timer,
 // sound and item traps of the VM trap table at 0x34d8b0, ending with the file's static init (random
 // seed 0x34d8a8 = 1), the empty atexit destructors of its function-local statics and the I/D stubs.

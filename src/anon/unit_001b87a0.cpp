@@ -1,3 +1,15 @@
+/*
+ * System overview: world flags, command elements and object task loop.
+ * What it does in the game: world flags hold the per-world story state; this code parses flag
+ * codes, runs progress callbacks and updated-flag actions, and clears Gummi stages. It also
+ * checks whether a command (attack, magic, item) can be used or chosen, and runs all object
+ * tasks each frame (exec, hide, destroy, finalizers).
+ * Main classes: YS::WORLDFLAG (Get, GetUpdateFlag, CodeParser, ProgressCallback, exec,
+ * exec_updated, set_state_list, ClearGumiStage); YS::COMMAND_ELEM (Get, can_use, can_decide,
+ * is_invalid); YS::OBJ (ExecAllTask, ExecAllTaskFinalizer, DestroyTask, Hide, link, sys_exec).
+ * Connections: TASK_MANAGER, YS::MOTION/CalcMotion, YS::EFFECT, YS::CHANGEFORM/CHANGEIN,
+ * YS::MAGIC, YS::FRIEND::AutoHeal, YS::DARKNESS, YS::ITEM_TABLE.
+ */
 // Linked unit 0x001b87a0-0x001ba138: YS world flags + command queue, object list helpers, the object update task,
 // YS object lists (update, sweep, control-off bits) and their static init (one namespace per old matched source).
 #include "../common/types.h"

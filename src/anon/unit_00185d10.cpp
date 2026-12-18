@@ -235,9 +235,9 @@ void YS__BTLOBJ___OVR_leave_req(u32 a0) {
     u32 s0 = a0;
     if ((YS_BTL(s0)->flags_108 & 0x10000000) == 0) {
         YS__OBJ_ATTACK__clear((u32)YS_BTL(s0)->attack);  // array8_free_slots
-        u32 t7 = (u32)YS_BTL(s0)->hitmark;
-        if (t7 != 0) {
-            _ZN3ryj6EFFECT4killEv(t7);
+        u32 hitmark = (u32)YS_BTL(s0)->hitmark;
+        if (hitmark != 0) {
+            _ZN3ryj6EFFECT4killEv(hitmark);
             *(u32*)&YS_BTL(s0)->hitmark = 0;
         }
     }
@@ -613,11 +613,11 @@ namespace src16 {
 // 186590
 namespace src16 {
 using namespace w254_v2;
-void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* a1, u32 a2) asm("YS__BTLOBJ___exec_damage_small_air");
-void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* a1, u32 a2) {
+void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* damageMsg, u32 a2) asm("YS__BTLOBJ___exec_damage_small_air");
+void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* damageMsg, u32 a2) {
     Vec v;
     s32 i;
-    v = *a1;
+    v = *damageMsg;
     if (btlobj_dir_opposes()) {
         i = 0;
         VecScale(&v, -1.0f);
@@ -629,7 +629,7 @@ void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* a1, u32 a2) {
     if (!YS__MOTION__is_change(a0, D_0036c970[i])) i ^= 1;
     YS__MOTION__start_2(a0, D_0036c970[i], 0.0f, 0.0f);
     _ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE(a0, a2, 0, 0.0f, 0.0f);
-    ((YsDamageMsg*)a1)->flags |= 1;
+    ((YsDamageMsg*)damageMsg)->flags |= 1;
 }
 }
 
@@ -1296,12 +1296,12 @@ namespace src15 {
 void YS__BTLOBJ___OVR_exec_reflect_bg(u32 a0, u32 a1) asm("YS__BTLOBJ___OVR_exec_reflect_bg");
 void YS__BTLOBJ___OVR_exec_reflect_bg(u32 a0, u32 a1) {
     u32 t6 = a1;
-    u32 t7 = (u32)YS_BTL(a0)->vm_p;
-    if (t7 != 0u) {
+    u32 vm_p = (u32)YS_BTL(a0)->vm_p;
+    if (vm_p != 0u) {
         struct { u32 w0; u32 w1; } sp;
         sp.w0 = t6;
         sp.w1 = 0u;
-        _ZN2YS2VM8callbackEiP8BD_VALUEiPS0_(t7, (u32)19, (u32)&sp, (u32)2, 0u);
+        _ZN2YS2VM8callbackEiP8BD_VALUEiPS0_(vm_p, (u32)19, (u32)&sp, (u32)2, 0u);
     }
 }
 }
@@ -1605,18 +1605,18 @@ void YS::SHEET::mpdrive(f32 ratio) {
     f32 f0 = ratio;
     u32 t7 = (u32)YS_SHEET(this)->field_12c;
     f32 f12 = ((YsSheetSub12c*)t7)->field_1c;
-    u32 a0 = ((YsSheetMpdrive*)this)->sheet;
+    u32 sheet = ((YsSheetMpdrive*)this)->sheet;
     f12 = (f32)(f12 * f0);
-    YS__SHEET__set_mpdrive_time(a0, f12);
+    YS__SHEET__set_mpdrive_time(sheet, f12);
 }
 // 187750
 namespace src15 {
 void _ZN2YS6BTLOBJ13_OVR_pre_execEv(u32 a0) asm("_ZN2YS6BTLOBJ13_OVR_pre_execEv");
 void _ZN2YS6BTLOBJ13_OVR_pre_execEv(u32 a0) {
     u32 s0 = a0;
-    u32 t7 = (u32)YS_BTL(a0)->hitmark;
-    if (t7 != 0u) {
-        a0 = t7;
+    u32 hitmark = (u32)YS_BTL(a0)->hitmark;
+    if (hitmark != 0u) {
+        a0 = hitmark;
         if (_ZN3ryj6EFFECT9is_activeEv(a0) != 0u) goto L1;
         _ZN3ryj6EFFECT4killEv((u32)YS_BTL(s0)->hitmark);
         *(u32*)&YS_BTL(s0)->hitmark = 0u;
@@ -1675,8 +1675,8 @@ void _ZN2YS6BTLOBJ8sys_deadEv(u32 a0) asm("_ZN2YS6BTLOBJ8sys_deadEv");
 void _ZN2YS6BTLOBJ8sys_deadEv(u32 a0) {
     u32 s0 = a0;
     if ((YS_BTL(a0)->flags_7f8 & 4) != 0) return;
-    u32 t7 = YS_BTL(a0)->unit_group_u;
-    if (t7 != 0) YS__UNIT_GROUP__dead_enemy(t7, s0);
+    u32 unit_group_u = YS_BTL(a0)->unit_group_u;
+    if (unit_group_u != 0) YS__UNIT_GROUP__dead_enemy(unit_group_u, s0);
     btlobj_dead_stop_all(s0);
 }
 }
@@ -2253,10 +2253,10 @@ u32 YS__ACT__callback(u8* p, s32 i, u32* a2, u32 a3) {
     u8* t = YS_ACT(p)->desc;
     if (!t) return 0;
     if (YS_ACT(p)->flags_9c & 4) return 0;
-    u32 tmp;
+    u32 owner;
     if (!a2) {
-        tmp = (u32)YS_ACT(p)->owner;
-        a2 = &tmp;
+        owner = (u32)YS_ACT(p)->owner;
+        a2 = &owner;
         a3 = 1;
     }
     return act_owner_vm_syscallback(p, (&((YsActDesc*)t)->field_a)[i], a2, a3);

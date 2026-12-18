@@ -735,17 +735,17 @@ typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
-void YS__OBJ___OVR_fall(u32 a0) {
+void YS__OBJ___OVR_fall(u32 ctl_move) {
     f32 f12 = 0.0f;
-    u32 s0 = a0;
-    a0 = (u32)((YsMoveObj*)s0)->ctl_move;
-    u32 t7 = (u32)((YsMoveCtl*)a0)->vt;
+    u32 moveObj = ctl_move;
+    ctl_move = (u32)((YsMoveObj*)moveObj)->ctl_move;
+    u32 t7 = (u32)((YsMoveCtl*)ctl_move)->vt;
     u32 t6 = ((u32*)t7)[3];
-    ((void(*)(u32,u32,f32))(u32)t6)(a0, s0, f12);
-    u32 t7b = ((YsMoveObj*)s0)->flags_108;
+    ((void(*)(u32,u32,f32))(u32)t6)(ctl_move, moveObj, f12);
+    u32 t7b = ((YsMoveObj*)moveObj)->flags_108;
     u32 t6b = (u32)(0x0400u << 16);
     t7b = (u32)(t7b | t6b);
-    ((YsMoveObj*)s0)->flags_108 = t7b;
+    ((YsMoveObj*)moveObj)->flags_108 = t7b;
 }
 }  // namespace o9
 
@@ -830,21 +830,21 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
-u32 YS__OBJ__is_moved_xyz(u32 a0) {
-    u32 s0 = a0;
-    u32 s1 = 0;
-    if (YS__OBJ__is_moved_xz(s0) != 0) {
-        s1 = 1;
+u32 YS__OBJ__is_moved_xyz(u32 moveObjArg) {
+    u32 moveObj = moveObjArg;
+    u32 result = 0;
+    if (YS__OBJ__is_moved_xz(moveObj) != 0) {
+        result = 1;
     } else {
-        volatile float *p1 = &((YsMoveObj*)s0)->pos[1];
+        volatile float *p1 = &((YsMoveObj*)moveObj)->pos[1];
         float f1 = *p1;
-        volatile float *p0 = &((YsMoveObj*)s0)->prev_pos[1];
+        volatile float *p0 = &((YsMoveObj*)moveObj)->prev_pos[1];
         float f0 = *p0;
         if (!(f0 == f1)) {
-            s1 = 1;
+            result = 1;
         }
     }
-    return s1;
+    return result;
 }
 }  // namespace o13
 
@@ -1008,14 +1008,14 @@ s32 YS__OBJ__check_step(W2042Obj* o, W2042Vec* dir, f32 s, f32 d, f32 e) {
 namespace o_49b8 {
 u32 OBJ_get_ground(u8* self) asm("_ZN2YS3OBJ10get_groundEv");
 u32 OBJ_get_ground(u8* self) {
-    u32 r14 = (u32)((YsMoveObj*)self)->ctl_move;
-    u32 r15 = ((YsMoveCtl*)r14)->flags_8;
+    u32 moveCtl = (u32)((YsMoveObj*)self)->ctl_move;
+    u32 r15 = ((YsMoveCtl*)moveCtl)->flags_8;
     r15 = (u32)(r15 & 0x0020u);
-    u32 r2 = (u32)((s32)0u + 18);
+    u32 result = (u32)((s32)0u + 18);
     if (r15 == 0u) {
-        r2 = ((YsMoveObj*)self)->field_648;
+        result = ((YsMoveObj*)self)->field_648;
     }
-    return r2;
+    return result;
 }
 }  // namespace o_49b8
 
@@ -1049,17 +1049,17 @@ namespace o20 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 f32 YS__OBJ__get_shadow_height(u32) asm("YS__OBJ__get_shadow_height");
 
-f32 func_00184a90(u32 a0) {
-    u32 t7 = (u32)((YsMoveObj*)a0)->ctl_move;
-    u32 t6 = ((YsMoveCtl*)t7)->flags_8;
+f32 func_00184a90(u32 moveObj) {
+    u32 moveCtl = (u32)((YsMoveObj*)moveObj)->ctl_move;
+    u32 t6 = ((YsMoveCtl*)moveCtl)->flags_8;
     u32 t5 = (u32)(t6 & 1u);
     t6 = (u32)(t6 & 0x20u);
     if (t6 != 0u) {
         if ((u32)(t5 & 0xffu) != 0u) {
-            return ((YsMoveObj*)a0)->jump_start_y;
+            return ((YsMoveObj*)moveObj)->jump_start_y;
         }
     }
-    return YS__OBJ__get_shadow_height(a0);
+    return YS__OBJ__get_shadow_height(moveObj);
 }
 }  // namespace o20
 
@@ -1414,14 +1414,14 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern u8 D_0034ed0c asm("D_0034ed0c");
 
-void func_00185118(u32 a0) {
-    u32 t7 = ((YsMoveObj*)a0)->field_810;
+void func_00185118(u32 moveObj) {
+    u32 t7 = ((YsMoveObj*)moveObj)->field_810;
     if (t7 != 0u) {
         f32 f0 = *(f32*)((u32)&D_0034ed0c + (s32)(0));
-        ((YsMoveObj*)a0)->field_610 = f0;
+        ((YsMoveObj*)moveObj)->field_610 = f0;
         return;
     }
-    ((YsMoveObj*)a0)->field_610_u = 0u;
+    ((YsMoveObj*)moveObj)->field_610_u = 0u;
 }
 }  // namespace o27
 
@@ -1510,8 +1510,8 @@ void func_00185278(u32 a0, u32 a1) {
     } sp;
     u32 a2 = (u32)(a1 & 0x00ffu);
     u32 s0 = a0;
-    u32 v0 = YS__OBJ__get_move_to_space_pos(a0, (u32)&sp, a2);
-    if (v0 != 0u) {
+    u32 move_to_space_pos = YS__OBJ__get_move_to_space_pos(a0, (u32)&sp, a2);
+    if (move_to_space_pos != 0u) {
         func_0016ad38(s0, (u32)&sp);
     }
 }

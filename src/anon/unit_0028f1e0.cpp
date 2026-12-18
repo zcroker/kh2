@@ -1,3 +1,15 @@
+/*
+ * System overview: shared camp menu widgets.
+ * What it does in the game: small parts used by many menu screens: the munny counter and play
+ * time display, the selection history (SelHist), help pictures (HelpGra), menu file loading, and
+ * the Journal story page cleanup.
+ * Main classes: Tz::MunnyDraw (Create/Leave), Tz::TimeDraw (Create/Leave), Tz::SelHist (Create,
+ * SetSeqList2, FadeOut, LeaveAll, Exit), Tz::HelpGra (ctor, update), Tz::MenuFile (alloc,
+ * buildData, read request), Tz::JmInfo::IsLoaded.
+ * Globals: the menu widget work at 0x35f468-0x35f480.
+ * Connections: Tz::CmComm::SetDrawMunnies/SetDrawTime, Tz::MultiSeq, Tz::LightCur, dk::Obj2D
+ * sprites.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "../yasui/libys/areadata.hpp"

@@ -1,3 +1,14 @@
+/*
+ * System overview: targets (YS::TARGET).
+ * What it does in the game: each object can have a target; this code searches targets (lock-on,
+ * auto lock-on, revenge, by kind), changes target and direction, gives position and distance,
+ * and builds the camera collision positions used for normal and talk cameras.
+ * Main class: YS::TARGET (static_init, Init, Replace, SetBeforePlayer, change, change_dir, each,
+ * get_pos, get_dist, search_lockon, search_auto_lockon, search_revenge, search_by_kind,
+ * make_camera_collision, make_talk_camera_collision, get_camera_collision_pos).
+ * Connections: YS::PRIORITYTARGET, YS::BTLOBJ/ENEMY/OBJ::Each, YS::COLLISION, YS::OBJ::can_lockon;
+ * the lock-on itself is in unit_0019ba60.cpp.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "tiny_auto80_queue_structs.hpp"

@@ -1382,3 +1382,21 @@ Folded structs, by unit (file-scope block starts with `// shared by the function
 - party.cpp: VObj Obj Arg W1621Rec20
 - player.cpp: VObj Obj Arg
 - progress.cpp: E1815d0 E1817
+
+**Batch 3 (19 Dec 2026): copies that differ only in field names.** Script `mn.py` (team scratch; same fold as batch 2): a group
+qualifies when its copies have the same token sequence except for field names (and method parameter names), so types, order,
+array sizes, attributes and methods all match. One copy is kept at file scope (or the existing file-scope copy from batch 2 is
+reused); for each field the most descriptive name among the copies wins (a real name beats `field_XX`/`unk_XX`/`pad`; single
+letters `a`..`h` lose to `x`/`y`/`z`/`w` and two-letter names); uses through the dropped copies were renamed (`->`/`.` accesses in
+that namespace, checked by compiling each file and comparing its disassembly with the HEAD build). Full build MATCHED!, `cmp` clean.
+- unit_001fcd70.cpp, unit_001fd530.cpp: `V` (f32 x6) `a b c d e f` -> `x vx ax y vy ay` (in 001fd530 a third copy with other types stays local)
+- unit_001c7148.cpp: `Vq` (copies differed only in the `operator=` parameter name)
+- unit_001d7458.cpp: `Bits1536` bitfields -> `lo kind hi` (`v` -> `kind`)
+- unit_002e5f70.cpp: `PathKey` -> `pos rot` (the batch-2 file-scope copy called the second key `pad`)
+- unit_00145600.cpp: `Ent28` -> `active id pad`; name conflict `flag` vs `active` (one use each), kept `active`
+- bgobj.cpp: `Box` (QWord x2) -> `mn mx` (no field accesses; the other copy used `a b`)
+Left apart: `VObj` (unit_0011c128 4 copies, unit_001deb58 2: `vt`/`vtbl`) and `V4` (unit_00171e58: `a b c d`/`x y z w`): a
+file-scope copy would clash with `VObj` (`u32* vtbl`) and `V4` (`u32 x..`) in auto80_199_queue_decls.hpp, whose types differ.
+`MotCtx` (unit_00128480, `scl`/`workScale`): uses the namespace-local `MotHeader`/`MotMtx`. Only these 11 groups in the tree differ
+by names alone; the rest of the ~190 differing groups differ in field types, field count, methods (copy constructors, QCOPY macro
+variants) or are different views that share a name, so they need a type decision rather than a rename.

@@ -1,3 +1,16 @@
+/*
+ * System overview: lock-on, reaction-command search and object state queries.
+ * What it does in the game: the L1/R1 target lock (auto lock, retarget, release, lock mark,
+ * "libra" scan display), searching nearby objects for a Reaction Command, and the many yes/no
+ * tests on game objects that battle code asks (in battle mode, can land, can be locked on,
+ * is jumping, is falling, is heavy, hit by an attack, ...).
+ * Main classes: YS::LOCKON (LOCKON/exec/check_lockon/retarget/release/reset/update_mark/libra/
+ * auto_lock/Damage/Cure); YS::RC_SEARCHER (set/check_set/check_obj/get_command_elem); YS::RECOM
+ * (init/release); YS::OBJ is_* and can_* queries and check_battle_to_relax.
+ * Globals: the lock-on state at 0x350444.
+ * Connections: YS::COMMAND_ELEM/COMMAND_SLOT for the reaction command, YS::ATTACK::EachMagic,
+ * YS::COLLISION, YS::BG::IsCulling, YS::ITEM_TABLE, YS::OBJ::Each/SearchByEntry.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "tiny_auto80_queue_structs.hpp"

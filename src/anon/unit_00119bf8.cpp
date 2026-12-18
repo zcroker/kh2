@@ -36,14 +36,14 @@ void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a
 u32 func_00119bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00119bf8");
 u32 func_00119bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r16 = a0;
-    u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
+    u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_00347728;
     u32 r14 = (u32)&D_00340000;
     ((volatile KnGenie*)r16)->vt2 = r15;
     r14 = (u32)&kn_genie_vtable;
     *(u32*)r16 = r14;
     ((volatile KnGenie*)r16)->field_c = 2;
-    return r2;
+    return result;
 }
 }  // namespace n00119bf8
 

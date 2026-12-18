@@ -1,3 +1,16 @@
+/*
+ * System overview: the "Hachimitsu" (honey) minigame.
+ * What it does in the game: runs a 100 Acre Wood minigame named after honey (probably Pooh's
+ * honey-hunt game): resets and shows the course bg groups, moves the player along the course,
+ * updates the camera, plays the intro/outro demo, checks collisions and lets objects appear/leave.
+ * Main classes: Ti::MGHachimitsu (ctor/dtor, reset_course, run_command, update_camera,
+ * task_update_camera, calc_player_matrix, get_current_center_matrix, check_collision, play_demo,
+ * demo_is_end, obj_appear_ok/obj_leave_ok, stop) and Ti::MGHachimitsuPlayer (reset,
+ * start_special_motion, player_pod_se).
+ * Globals: the minigame work at 0x362570.
+ * Connections: Ti::Afp for course path matrices, Ti::LFlag, Ti::MGObj prize counters, AREA::MapJump
+ * to leave; also has small debug helpers (was taito/debug.cpp).
+ */
 // Linked unit: Ti::MGHachimitsu minigame (honey hunt: gophers, balloons, player). Built from the old per-function sources;
 // functions marked "gap function" were never written before.
 #include "../common/types.h"

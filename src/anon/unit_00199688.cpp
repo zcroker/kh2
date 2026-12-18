@@ -1,3 +1,17 @@
+/*
+ * System overview: unit groups (who appears in a room).
+ * What it does in the game: each area has groups of enemies or NPCs; this code reads the group
+ * data, picks random spawn positions (also near the player), makes the units appear, counts dead
+ * or leaving enemies, levels enemies up, runs signal actions and battle state, and cleans up on a
+ * map jump.
+ * Main class: YS::UNIT_GROUP (static_init, read_request, init_appear, activate, exec/exec_battle,
+ * appear_npc, dead_enemy, leave_enemy, levelup, get_level_cost, RandomPos/RandomPosPlayer, Search,
+ * get_path/get_path_by_id, jump_area, run_signal_action); YS::SOUNDINFO::Init.
+ * Globals: the group table at 0x34f250 and the state at 0x350440.
+ * Connections: YS::OBJENTRY (Appear/ReadRequest), YS::UNIT_DATA_OBJ, YS::DATABUFF::ReadBar,
+ * YS::SIGNAL, YS::BG::RandomPosAir, YS::LIGHTCYCLE, YS::HISTORY, Ti::MiniGame/Ti::MGObj,
+ * AREA::MapJump.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"

@@ -1,3 +1,15 @@
+/*
+ * System overview: mission gauges and counters, and the Atlantica (LM) player.
+ * What it does in the game: the data side of mission displays: mission gauges with warnings,
+ * mission counters with limits, "2D" missions with signals and peak values, the combo counter
+ * timer; plus the Atlantica swimming player (YS::LMPLAYER, swim, ACTION_LM).
+ * Main classes: YS::MISSION_GAUGE (init, destroy, deactivate, is_open, is_past_warning),
+ * YS::MISSION_COUNT (set, set_param, deactivate, limit_deactivate, reset_warning, is_open),
+ * YS::MISSION2D (init, set_param, set_warning, send_signal, update_peak, disable),
+ * YS::COMBOCOUNTER (reset, tick_timer), YS::LMPLAYER (ctor, swim), YS::ACTION_LM::control.
+ * Connections: YS::INTERVAL_INFO, YS::FIELD_COMMAND::set_minigame, SOUND::createSe; the gauge
+ * graphics are dk::MISSION_GAUGE.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "tiny_auto80_solver_structs.hpp"

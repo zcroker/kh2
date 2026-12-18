@@ -1,3 +1,15 @@
+/*
+ * System overview: camp menu Customize page (Tz::CmCustom), part 1.
+ * What it does in the game: the Customize page of the pause menu where each party member's
+ * settings are changed: the top list, the custom list per member, changing abilities, MP/Drive
+ * use, auto-replenishment of items, AI level display and the confirm prompt.
+ * Main class: Tz::CmCustom (SetupCustom/SetupCustomList/SetupAutoConfirm, CtrlTop/CtrlCustom/
+ * CtrlCustomList/CtrlAutoConfirm, ChageAbility, ChageMpDrive, ChangeAutoReplenishment,
+ * Command2Item, CurPos2CustomType, DrawItemAILv, GetFriendInfo, SetIndiCustomDefaultPos,
+ * FadeOutAll).
+ * Globals: cm_custom_work and the camp menu work near 0x35ef64-0x35f128.
+ * Connections: Tz::CMenuHelp; the rest of the page is in unit_00271e08.cpp.
+ */
 // Linked unit 0x0026f0a0-0x002713c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/menu_sound.hpp"

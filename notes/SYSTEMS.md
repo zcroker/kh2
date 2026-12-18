@@ -105,3 +105,48 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | tz (anon unit) | `src/anon/unit_00292e60.cpp` | Menu background loading, weapon/party member change, Journal data and world select |
 | tz (anon unit) | `src/anon/unit_002b3ac8.cpp` | Selector list base (CmSLBase) with warnings; puzzle checks; small help messages |
 | ti (anon unit) | `src/anon/unit_002cf260.cpp` | Minigame object queue, minigame player and the Oarashi ("po_06") minigame camera |
+| naka/libkn (anon unit) | `src/anon/unit_001117d8.cpp` | kn::Friend: ally targeting and attack helpers shared by party AI, script calls |
+| naka/libkn (anon unit) | `src/anon/unit_00123990.cpp` | Multi-part models (kn::ModelMulti): calc, draw, shadows, silhouette, part lookup |
+| harata/libdk (anon unit) | `src/anon/unit_001391c8.cpp` | 2D object manager (dk::Obj2D): update, pause groups, show/hide, destroy with task |
+| harata/libdk (anon unit) | `src/anon/unit_0013fca8.cpp` | Field camera (dk::ObjCamera): follow/auto camera, first-person view, presets, home |
+| harata/libdk (anon unit) | `src/anon/unit_00142c90.cpp` | Map octree: map polygon queries, line/sphere collision, culling, sky show/hide |
+| harata/libdk (anon unit) | `src/anon/unit_00145600.cpp` | Map drawing setup: octree draw file, visible nodes, occlusion culling, draw lists |
+| harata/libdk (anon unit) | `src/anon/unit_00147140.cpp` | Map drawing (dk::OctDrawFile): LOD, sort, map models, sky, object shadows |
+| yasui/libys (anon unit) | `src/anon/unit_0016d2e0.cpp` | Script "trap" functions: screen fades, effects, progress flags, items, timers |
+| yasui/libys (anon unit) | `src/anon/unit_0017c400.cpp` | Jump action (YS::ACTION_JUMP) and jump/rotation math helpers (YS::MATH) |
+| yasui/libys (anon unit) | `src/anon/unit_0018d050.cpp` | Attacks: attack objects, hit checks against targets and the map, reflect, hit marks |
+| yasui/libys (anon unit) | `src/anon/unit_0018f140.cpp` | Script trap functions for attacks, enemy damage, reflect, limits and magic cost |
+| yasui/libys (anon unit) | `src/anon/unit_001900d0.cpp` | Targets (YS::TARGET): target search for lock-on, revenge, kind; camera collision |
+| yasui/libys (anon unit) | `src/anon/unit_00196ca8.cpp` | Event start/run phases (YS::EVENT): fades, cache clear, camera, layers, skip |
+| yasui/libys (anon unit) | `src/anon/unit_00199688.cpp` | Unit groups: spawning and despawning enemy/NPC groups per area, levels, signals |
+| yasui/libys (anon unit) | `src/anon/unit_0019ba60.cpp` | Lock-on targeting, Scan (libra), reaction-command search and object state tests |
+| yasui/libys (anon unit) | `src/anon/unit_001abb28.cpp` | Message windows: talk balloons, tutorials, check/system windows, credits, cursor |
+| yasui/libys (anon unit) | `src/anon/unit_001b6a50.cpp` | Level up and EXP, Drive form change hooks, fly-jump action, object push-out collision |
+| yasui/libys (anon unit) | `src/anon/unit_001b87a0.cpp` | World flags (progress parser/callbacks), command elements, object task execution |
+| yasui/libys (anon unit) | `src/anon/unit_001ca8e0.cpp` | Minigame prizes (YS::PRIZE_PO) and their pick-up effects for the 100 Acre Wood games |
+| yasui/libys (anon unit) | `src/anon/unit_001cf0b0.cpp` | Playable Mickey (YS::MICKEY) and the NM/gun player type (YS::NMPLAYER) |
+| yasui/libys (anon unit) | `src/anon/unit_001d14e0.cpp` | Mission HUD logic: mission gauges, counters, 2D missions, combo counter; Atlantica player |
+| yasui/libys (anon unit) | `src/anon/unit_001d9d00.cpp` | Crowd objects, puzzle (jigsaw) pieces, zones (box/cylinder), puzzle-piece prize |
+| ryj (anon unit) | `src/anon/unit_001deb58.cpp` | PAX effect manager: bind effects to objects, colours, fades, sound positions |
+| ppp (anon unit) | `src/anon/unit_00222aa8.cpp` | Particle programs: "megabirth" user draw controls for shapes and models, asserts |
+| sasa (anon unit) | `src/anon/unit_00231500.cpp` | Event audio, voices and camera commands (sa::EVENT): voice language, BGSE, crossfades |
+| ishi (anon unit) | `src/anon/unit_002335e8.cpp` | Memory card layer (YI::MCARD, was ishi/mcard.cpp): queued read/write/dir/format requests |
+| ishi (anon unit) | `src/anon/unit_00239988.cpp` | 2D animation sequences (YI::SEQUENCE, was ishi/sequence.cpp): frames, scale, rotation |
+| tz (anon unit) | `src/anon/unit_00247ff0.cpp` | World-specific pause screens MUMI and TRTE (was smenu_mu/smenu_tr) |
+| tz (anon unit) | `src/anon/unit_00249ef0.cpp` | World-specific pause screens HBTE (was smenu_hb) and TRTE control, scores |
+| tz (anon unit) | `src/anon/unit_0024cda8.cpp` | World-specific pause screen TTPT (was smenu_ttpt): item list, minigame scores |
+| tz (anon unit) | `src/anon/unit_00250fb8.cpp` | World-specific pause screens CANA and ALCA (was smenu_cana): item select, layouts, messages |
+| tz (anon unit) | `src/anon/unit_0025da20.cpp` | Load game menu (Tz::CmLoad): memory card slot check, save list, load, error prompts |
+| tz (anon unit) | `src/anon/unit_00265580.cpp` | Camp menu Status page (Tz::CmStat) and Equipment page top list (Tz::CmEquip) |
+| tz (anon unit) | `src/anon/unit_0026f0a0.cpp` | Camp menu Customize page, part 1: top list, ability/MP-drive/auto-replenish settings |
+| tz (anon unit) | `src/anon/unit_0028f1e0.cpp` | Menu widgets: munny and play-time displays, selection history, help pictures, menu files |
+| tz (anon unit) | `src/anon/unit_00295d28.cpp` | Jiminy's Journal Story and Report pages (incl. Roxas part), Journal top menu glue |
+| tz (anon unit) | `src/anon/unit_002982f0.cpp` | Jiminy's Journal Album (photos) and Collection pages |
+| tz (anon unit) | `src/anon/unit_0029d008.cpp` | Jiminy's Journal character dictionary and Ansem reports pages; menu glow |
+| tz | `src/anon/unit_002a99c8.cpp` | Jiminy's Journal completion checks and "new" marks for each Journal category |
+| worldmap (anon unit) | `src/anon/unit_002bebd0.cpp` | World map: Gummi ship movement, lock-on camera, symbols, events, message windows |
+| ti (anon unit) | `src/anon/unit_002d2498.cpp` | Oarashi minigame objects, part 1: gimmick objects, prizes, vacuum and tornado |
+| ti (anon unit) | `src/anon/unit_002d4548.cpp` | Oarashi minigame objects, part 2: the player (tornado attack), Piglet and the "Po" object |
+| ti (anon unit) | `src/anon/unit_002d6f70.cpp` | Honey minigame (Ti::MGHachimitsu, 100 Acre Wood): course, camera, demo, collisions |
+| ts (anon unit) | `src/anon/unit_002e7b10.cpp` | More script trap functions (was ys/traps.cpp): target searcher, skateboard, Larxene, prizes |
+| ts (anon unit) | `src/anon/unit_002ecdb0.cpp` | Limit and special actions: Trinity shot, hover and Peter Pan limits, skateboard score |

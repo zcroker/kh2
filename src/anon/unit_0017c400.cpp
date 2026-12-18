@@ -1,3 +1,14 @@
+/*
+ * System overview: the jump action and game math helpers.
+ * What it does in the game: how characters jump: preparing a jump (to a height or a target),
+ * vertical movement, landing, ending, switching to the fall motion, ledge grab checks; and math
+ * helpers it uses (jump height to rise time, turning by a radian step, Bezier curves, matrices).
+ * Main classes: YS::ACTION_JUMP (calc_movement_y, _land, end, CanHold, change_fall_motion),
+ * YS::OBJ::prepare_jump/prepare_jump_height/set_prepare_jump; YS::MATH (JumpHeightToUpTime,
+ * TurnRadian, Bezier4, MakeMatrix).
+ * Connections: YS::ACTION_HANG::Check, YS::BGHIT::check_line, YS::MOTION, YS::ABILITY::get_level
+ * (jump abilities), YS::SAVERAM_BATTLE, YS::PRIZE::Appear.
+ */
 #include "../common/types.h"
 #include "unit_0017c400_obj.h"
 
@@ -357,7 +368,7 @@ namespace x16 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 
 u32 YS__ACTION_JUMP__is_change_fall_motion(u32 a0, u32 a1) {  // can_run_when_268_bit0
-    u32 v0 = 0u;
+    u32 result = 0u;
     u32 t7 = ((YsObj17c400*)a1)->flags_10c;
     t7 = (u32)(t7 & 1u);
     if (t7 != 0u) {
@@ -365,10 +376,10 @@ u32 YS__ACTION_JUMP__is_change_fall_motion(u32 a0, u32 a1) {  // can_run_when_26
         if ((s32)t7 >= 0) {
             t7 = ((YsObj17c400*)a1)->flags_168;
             t7 = (u32)(t7 & 0x10u);
-            v0 = (u32)(t7 < 1u);
+            result = (u32)(t7 < 1u);
         }
     }
-    return v0;
+    return result;
 }
 }  // namespace x16
 
@@ -644,9 +655,9 @@ struct Dir4 { f32 x; u32 y; f32 z; f32 angle; };  // x = sin(angle), y = 0, z = 
 
 u32 func_0017d0e8(u32 a0) {
     u32 s0 = a0;
-    f32 f12 = ((f32(*)(u32))func_0017ce10)(a0);
-    ((Dir4*)s0)->angle = f12;
-    f32 f0 = ((f32(*)(f32))sinf)(f12);
+    f32 angle = ((f32(*)(u32))func_0017ce10)(a0);
+    ((Dir4*)s0)->angle = angle;
+    f32 f0 = ((f32(*)(f32))sinf)(angle);
     ((Dir4*)s0)->x = f0;
     ((Dir4*)s0)->y = 0u;
     f0 = ((f32(*)(f32))cosf)(((Dir4*)s0)->angle);

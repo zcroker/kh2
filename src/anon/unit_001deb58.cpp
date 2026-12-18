@@ -1,3 +1,14 @@
+/*
+ * System overview: the PAX effect manager (ryj::PAX).
+ * What it does in the game: PAX is the effect system (sparks, magic, auras); this part manages
+ * effect instances that follow an object: binding and rebinding to a bone, watching the target,
+ * object and background colour and fade, and keeping effect sound positions updated.
+ * Main classes: ryj::PAX::MANAGER (static_init, system_delete, replace_bind, bind_effect_off,
+ * set_bg_color, set_obj_color, set_obj_fade) and ryj::PAX (Rebind, watch, update_se_pos); a
+ * small PAX heap and a pushed "global object" stack.
+ * Connections: YS::OBJ bone matrix/position, kn::ModelObj::getPartMatrix, Tz::DrawObj,
+ * dk::Octree::getColorInfo, SOUND (setPosSe, destroySe), GAME_MODE.
+ */
 // Linked unit 0x001deb58-0x001e0398 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

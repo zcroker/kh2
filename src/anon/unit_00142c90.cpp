@@ -1,3 +1,17 @@
+/*
+ * System overview: the map octree (dk::Octree).
+ * What it does in the game: the room geometry is stored in an octree; this code builds it from the
+ * map file, answers polygon, plane, vertex and attribute queries, intersects lines (camera, map
+ * kinds, foot prints), culls objects with the occlusion frustum, hides or shows the sky and
+ * enables or disables map groups.
+ * Main class: dk::Octree (create, static_init, getPolygon/getPlane/getVertex/getAttr,
+ * getOnPolygonInfo, intersectLine/intersectLineCamera/intersectLineMapKind/intersectFootPrint,
+ * collisionToMap, buildOcclusionFrustum, isCulled, insertDrawObject/findDrawObject,
+ * enable/disableGroup, show/hide/forceHideSky, setColor/getColorInfo, getDanglePoint).
+ * Globals: dk_octree_coll_file and dk_octree_draw_file (near 0x348808-0x348818).
+ * Connections: dk::MapFile (map model, texture, occlusion, light addresses), dk::MapColor,
+ * dk::ObjOcc and dk::OctCollFile collision, LIGHTSET.
+ */
 // Linked unit 0x142c90-0x144450 (dk::Octree side: globals at 0x348800, array 0x348830 with its static
 // init 0x1443c0 and I/D stubs). Flags: -G0 -fno-strict-aliasing.
 #include "../common/types.h"
@@ -212,24 +226,24 @@ void dk__Octree__destroy(void)
 namespace n00143060 {
 void dk__Octree__disableGroup(u32 a0) asm("_Z24dk__Octree__disableGroupj");
 void dk__Octree__disableGroup(u32 a0) {
-    u32 s0 = a0 & 0xFF;
+    u32 groupId = a0 & 0xFF;
 
-    dk__OctDrawFile__deactivateId(dk_octree_draw_file, s0);
+    dk__OctDrawFile__deactivateId(dk_octree_draw_file, groupId);
 
     if (D_00348814 != 0) {
-        clear_records_by_index(D_00348814, s0);                           
+        clear_records_by_index(D_00348814, groupId);                           
     }
     if (dk_octree_coll_file != 0) {
-        clear_records_by_index(dk_octree_coll_file, s0);                           
+        clear_records_by_index(dk_octree_coll_file, groupId);                           
     }
     if (D_00348810 != 0) {
-        clear_records_by_index(D_00348810, s0);                           
+        clear_records_by_index(D_00348810, groupId);                           
     }
     if (D_0034880c != 0) {
-        clear_records_by_index(D_0034880c, s0);                           
+        clear_records_by_index(D_0034880c, groupId);                           
     }
     if (D_00348808 != 0) {
-        clear_records_by_index(D_00348808, s0);                           
+        clear_records_by_index(D_00348808, groupId);                           
     }
 }
 }  // namespace n00143060
@@ -238,24 +252,24 @@ void dk__Octree__disableGroup(u32 a0) {
 namespace n00143110 {
 void dk__Octree__enableGroup(u32 a0) asm("_Z23dk__Octree__enableGroupj");
 void dk__Octree__enableGroup(u32 a0) {
-    u32 s0 = a0 & 0xFF;
+    u32 groupId = a0 & 0xFF;
 
-    array_find_byte(dk_octree_draw_file, s0);
+    array_find_byte(dk_octree_draw_file, groupId);
 
     if (D_00348814 != 0) {
-        mark_records_by_index(D_00348814, s0);                          
+        mark_records_by_index(D_00348814, groupId);                          
     }
     if (dk_octree_coll_file != 0) {
-        mark_records_by_index(dk_octree_coll_file, s0);                          
+        mark_records_by_index(dk_octree_coll_file, groupId);                          
     }
     if (D_00348810 != 0) {
-        mark_records_by_index(D_00348810, s0);                          
+        mark_records_by_index(D_00348810, groupId);                          
     }
     if (D_0034880c != 0) {
-        mark_records_by_index(D_0034880c, s0);                          
+        mark_records_by_index(D_0034880c, groupId);                          
     }
     if (D_00348808 != 0) {
-        mark_records_by_index(D_00348808, s0);                          
+        mark_records_by_index(D_00348808, groupId);                          
     }
 }
 }  // namespace n00143110
@@ -470,14 +484,14 @@ namespace n001433e8 {
 void func_001433e8(void) asm("_Z13func_001433e8v");
 void func_001433e8(void) {
     dk__OctDrawFile__clearObjDrawList(dk_octree_draw_file);
-    W1677Model* s0 = (W1677Model*)D_00348818;
-    kn__ModelObj__calc(s0->handle);
+    W1677Model* model = (W1677Model*)D_00348818;
+    kn__ModelObj__calc(model->handle);
 
-    if (s0->flag != 0) {
+    if (model->flag != 0) {
         return;
     }
 
-    kn__ModelObj__playAnimation(s0->handle, dk_vsync_func_frame_time);
+    kn__ModelObj__playAnimation(model->handle, dk_vsync_func_frame_time);
 }
 }  // namespace n001433e8
 
@@ -897,23 +911,23 @@ void dk__Octree__intersectLineMapKind(u32 a, u32 b, u32 c, u32 d, u32 e) {
 
 // ---- 00143e50 from src/anon/auto80_199_queue.cpp
 namespace n00143e50 {
-u32 func_00143e50(u32 a0, u32 a1, u32 a2) asm("_Z13func_00143e50jjj");
-u32 func_00143e50(u32 a0, u32 a1, u32 a2) {
-    u32 t5 = a1 & 0xFFFF;
-    u32 t7 = a2 & 0xFF;
-    u32 a2v = t5;
-    u32 s0 = a0;
+u32 func_00143e50(u32 resultArg, u32 a1, u32 a2) asm("_Z13func_00143e50jjj");
+u32 func_00143e50(u32 resultArg, u32 a1, u32 a2) {
+    u32 index = a1 & 0xFFFF;
+    u32 useAltFile = a2 & 0xFF;
+    u32 a2v = index;
+    u32 result = resultArg;
 
-    if (t7 != 0) {
-        u32 t6 = D_00348808;
-        if (t6 != 0) {
-            dk__OctCollFile__getNormal(s0, t6, a2v);                           
-            return s0;
+    if (useAltFile != 0) {
+        u32 altFile = D_00348808;
+        if (altFile != 0) {
+            dk__OctCollFile__getNormal(result, altFile, a2v);                           
+            return result;
         }
     }
 
-    dk__OctCollFile__getNormal(s0, dk_octree_coll_file, a2v);                           
-    return s0;
+    dk__OctCollFile__getNormal(result, dk_octree_coll_file, a2v);                           
+    return result;
 }
 }  // namespace n00143e50
 

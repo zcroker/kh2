@@ -168,8 +168,8 @@ u32 newgame_clear_save_area(void) {
 // 0023d438 (was src/anon/auto80_199_queue.cpp)
 namespace n0023d438 {
 /*TARGET 0023d438*/
-u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) asm("_Z20Tz__MenuObj__MenuObjPvj");
-u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
+u32 Tz__MenuObj__MenuObj(void* a0, u32 count) asm("_Z20Tz__MenuObj__MenuObjPvj");
+u32 Tz__MenuObj__MenuObj(void* a0, u32 count) {
     u8* s2;
     u8* s0;
     s32 i;
@@ -195,7 +195,7 @@ u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
     rect_sprite_create_packet_2(s2 + 0xe90);
     rect_sprite_create_packet_2(s2 + 0x11a0);
 
-    ((Tz::MenuObjLayout*)s2)->count = a1;
+    ((Tz::MenuObjLayout*)s2)->count = count;
     return Tz__MenuObj__Init(s2);
 }
 }  // namespace n0023d438
@@ -203,8 +203,8 @@ u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
 // 0023d4f8 (was src/anon/auto80_199_queue.cpp)
 namespace n0023d4f8 {
 /*TARGET 0023d4f8*/
-u32 menubase_construct_work(void* a0, u32 a1) asm("_Z23menubase_construct_workPvj");
-u32 menubase_construct_work(void* a0, u32 a1) {
+u32 menubase_construct_work(void* a0, u32 count) asm("_Z23menubase_construct_workPvj");
+u32 menubase_construct_work(void* a0, u32 count) {
     u8* s2;
     u8* s0;
     s32 i;
@@ -230,7 +230,7 @@ u32 menubase_construct_work(void* a0, u32 a1) {
     rect_sprite_create_packet_2(s2 + 0xe90);
     rect_sprite_create_packet_2(s2 + 0x11a0);
 
-    ((Tz::MenuObjLayout*)s2)->count = a1;
+    ((Tz::MenuObjLayout*)s2)->count = count;
     return Tz__MenuObj__Init(s2);
 }
 }  // namespace n0023d4f8

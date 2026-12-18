@@ -396,19 +396,19 @@ u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 u32 YS__PRIZEEFFECT__can_get(...) asm("YS__PRIZEEFFECT__can_get");
 u32 YS__PRIZEEFFECT__get(...) asm("YS__PRIZEEFFECT__get");
 void YS__MISSION__AddGauge(u32 a0, f32 a1) asm("YS__MISSION__AddGauge");
-void YS__PRIZE__CheckGetGauge(u32 a0, u32 a1, f32 a2) asm("YS__PRIZE__CheckGetGauge");
-void YS__PRIZE__CheckGetGauge(u32 a0, u32 a1, f32 a2) {
+void YS__PRIZE__CheckGetGauge(u32 prizeEffect, u32 a1, f32 a2) asm("YS__PRIZE__CheckGetGauge");
+void YS__PRIZE__CheckGetGauge(u32 prizeEffect, u32 a1, f32 a2) {
     u32 s0 = ys_player;
     if (YS__OBJ__is_exist(s0) == 0) {
         return;
     }
-    if ((((YsPrizeEffect*)a0)->flags & 1) == 0) {
+    if ((((YsPrizeEffect*)prizeEffect)->flags & 1) == 0) {
         return;
     }
-    if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)(a0, s0, 0.0f, 0.0f) == 0) {
+    if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)(prizeEffect, s0, 0.0f, 0.0f) == 0) {
         return;
     }
-    YS__PRIZEEFFECT__get(a0, s0, 0);
+    YS__PRIZEEFFECT__get(prizeEffect, s0, 0);
     YS__MISSION__AddGauge(a1, a2);
 }
 }  // namespace n001a5990

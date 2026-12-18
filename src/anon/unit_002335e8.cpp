@@ -1,3 +1,15 @@
+/*
+ * System overview: the memory card layer (YI::MCARD).
+ * What it does in the game: the low level memory card access used by save and load: it queues
+ * requests (read, write, make file, delete, change dir, get dir, get info, format/unformat) and
+ * runs them one at a time, and reports card type, format state and results.
+ * Main class: YI::MCARD (Init, Control, Sync, Entry* request functions, queue_* helpers,
+ * GetCardType, GetFormat/GetResultFormat, GetConnectionStatus, GetFileTableMax, isIdle,
+ * GetResultChangeDir/GetResultInfoRoot).
+ * Globals: mcard_port and the request queue.
+ * Connections: the PS2 memory card library (sdk), used by Tz::MCard and the save/load menus
+ * (unit_0023f5b8.cpp, unit_002588e8.cpp, unit_0025da20.cpp).
+ */
 // Linked unit 0x002335e8-0x00234f60 (one namespace per old matched source; gap functions written here).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

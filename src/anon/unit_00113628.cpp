@@ -59,11 +59,11 @@ extern u32 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 void kn__FriendPersonality__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 // 0x0010fa58: definition moved into src/anon/unit_0010f338.cpp
 
-void kn__FriendPersonality__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__FriendPersonality__dtor_base(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((KnFriendPersonality*)a0)->vtbl = (u32)&kn_friend_personality_vtable;
+    ((KnFriendPersonality*)friendPersonality)->vtbl = (u32)&kn_friend_personality_vtable;
 }
 }  // namespace n00113668
 
@@ -76,11 +76,11 @@ extern u32 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 void func_00113678(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00113678");
 // 0x0010fa58: definition moved into src/anon/unit_0010f338.cpp
 
-void func_00113678(u32 a0, u32 a1, u32 a2, u32 a3) {
+void func_00113678(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((KnFriendPersonality*)a0)->vtbl = (u32)&kn_friend_personality_vtable;
+    ((KnFriendPersonality*)friendPersonality)->vtbl = (u32)&kn_friend_personality_vtable;
 }
 }  // namespace g00113678
 
@@ -94,9 +94,9 @@ extern u8 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 u32 kn__FriendPersonality__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35kn__FriendPersonality__deletingDtorjjjj");
 // 0x00111020: definition moved into src/anon/unit_00110b00.cpp
 
-u32 kn__FriendPersonality__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((KnFriendPersonality*)a0)->vtbl = (u32)&kn_friend_personality_vtable;
-    return func_00105110(a0, a1, a2, a3);
+u32 kn__FriendPersonality__deletingDtor(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {
+    ((KnFriendPersonality*)friendPersonality)->vtbl = (u32)&kn_friend_personality_vtable;
+    return func_00105110(friendPersonality, a1, a2, a3);
 }
 }  // namespace n00113688
 

@@ -28,9 +28,9 @@ u32 Tz__CmItem__isSoraOnly(u32 a0) {
     u32 s1 = a0;
     u8* s0 = func_00281f20(func_00257130());
 
-    u32 v0 = func_00281f18(func_00257130());
-    if (v0 == 0) {
-        return v0;
+    u32 result = func_00281f18(func_00257130());
+    if (result == 0) {
+        return result;
     }
 
     u8* p = (u8*)((s1 * 6) + (u32)s0);
@@ -427,12 +427,12 @@ union UP { u8* p; u32 u; };
 extern UP D_0035f0dc asm("D_0035f0dc");
 #define G D_0035f0dc.p
 /*TARGET 00263a90*/
-void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) asm("Tz__CMenuHelp__Create_2");
-void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) {
+void Tz__CMenuHelp__Create_2(u32 text, u8 a1) asm("Tz__CMenuHelp__Create_2");
+void Tz__CMenuHelp__Create_2(u32 text, u8 a1) {
     if (Tz__CMenuHelp__isExist() == 0) {
         u32 p1 = tz_menu_priority;
         Tz__LaySeqMess__create(G, p1, cmenu_help_seq, cmenu_help_image, cmenu_help_layout, &D_0035f0c8, &D_0035f0d0, D_0035f0d0.d, -1, 0);
-        ((DkSpriteMessage*)G)->text = a0;
+        ((DkSpriteMessage*)G)->text = text;
         if (a1) {
             u32 h = ((DkSpriteMessage*)G)->sprite.parent_seq;
             u32 x = func_0023aa18(h);
@@ -441,7 +441,7 @@ void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) {
         func_001395f8(G);
         return;
     }
-    ((DkSpriteMessage*)G)->text = a0;
+    ((DkSpriteMessage*)G)->text = text;
     if (((DkSpriteMessage*)G)->sprite.anim != D_0035f0d0.d) {
         func_00138c10(G, D_0035f0d0.d);
         ((DkSpriteMessage*)G)->sprite.sq_num = -1;
@@ -666,13 +666,13 @@ u32 get_global_36f1d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f1d0
 // 00263eb8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00263eb8 {
 /*TARGET 00263eb8*/
-u32 Tz__IShopInfo__ChkData(void* a0) asm("_Z22Tz__IShopInfo__ChkDataPv");
-u32 Tz__IShopInfo__ChkData(void* a0) {
-    u32 v0 = 0u;
-    if (((IShopInfoHeader*)a0)->magic == 0x48535a54u) {
-        v0 = (u32)(((IShopInfoHeader*)a0)->version == 7);
+u32 Tz__IShopInfo__ChkData(void* iShopInfoHeader) asm("_Z22Tz__IShopInfo__ChkDataPv");
+u32 Tz__IShopInfo__ChkData(void* iShopInfoHeader) {
+    u32 result = 0u;
+    if (((IShopInfoHeader*)iShopInfoHeader)->magic == 0x48535a54u) {
+        result = (u32)(((IShopInfoHeader*)iShopInfoHeader)->version == 7);
     }
-    return v0;
+    return result;
 }
 }  // namespace n00263eb8
 

@@ -1,3 +1,15 @@
+/*
+ * System overview: the 2D object manager (dk::Obj2D).
+ * What it does in the game: all 2D on-screen objects (HUD parts, menu sprites) are dk::Obj2D;
+ * this code initialises the manager, updates objects each frame, pauses or resumes them (also by
+ * group or locally), shows/hides groups, and destroys objects with their task, safely against
+ * double creation.
+ * Main class: dk::Obj2D (init, static_init_and_destroy, update, setPause/resetPause,
+ * setPauseGroup, setLocalPause(Group)/resetLocalPause(Group), localShowGroup, localHideByOwner,
+ * setLeaveHide, destroyWithTask, destroyLoopExec, DoubleSuicideOn, popManager).
+ * Connections: TASK_MANAGER, GAME_MODE, and the menu/shop/title/Gummi menu tasks
+ * (MENU/SHOP/TITLE/GUMIMENU::CreateTask).
+ */
 #include "../common/types.h"
 #include <stdarg.h>
 #include "../kn/fvector.hpp"

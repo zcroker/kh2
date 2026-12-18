@@ -1,3 +1,16 @@
+/*
+ * System overview: event audio, voice and camera commands (sa::EVENT).
+ * What it does in the game: during cutscenes, reads the event sound data and audio file names,
+ * plays voices (by voice language), handles BGSE and voice fade out, sets up motion control work,
+ * and runs camera commands (start camera, object camera, camera collision, crossfade, player
+ * offset camera).
+ * Main class: sa::EVENT (audio_read_set, set_audio_data, read_se_data, getAudioFileName,
+ * getVoiceLanguage, set_bin_seq_bgse/start_camera/objcamera/cameraCollision/crossfade,
+ * set_bin_voice_all_fadeout, camera_ctrl, set_player_offset_camera/playerOffsetCameraTask,
+ * clearMotionCtrlWk, isTTPacheVoicePlay).
+ * Connections: SOUND (voicePlay, setSeEventBank, silentBgSe), YS::FILE::ReadBack, dk::EventCamera,
+ * dk::ObjCamera, dk::Camera; the event core is in unit_00224780.cpp.
+ */
 // Linked unit 0x00231500-0x00232f08 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_00231500_structs.hpp"
@@ -156,14 +169,14 @@ void sa_event_register_cmd(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00231948 (was src/anon/auto80_199_queue.cpp)
 namespace n00231948 {
 /*TARGET 00231948*/
-void sa__EVENT__set_bin_seq_crossfade(u32 a0) asm("_Z32sa__EVENT__set_bin_seq_crossfadej");
-void sa__EVENT__set_bin_seq_crossfade(u32 a0) {
-    u32 s16v = a0;
+void sa__EVENT__set_bin_seq_crossfade(u32 evCmd) asm("_Z32sa__EVENT__set_bin_seq_crossfadej");
+void sa__EVENT__set_bin_seq_crossfade(u32 evCmd) {
+    u32 s16v = evCmd;
     s32 t14;
     s32 a4;
     f32 f12;
 
-    if (sa__EVENT__checkStart(((EvCmd*)a0)->start_id) != 0) {
+    if (sa__EVENT__checkStart(((EvCmd*)evCmd)->start_id) != 0) {
         return;
     }
     if (sa__EVENT__isJumpMode(((EvCmd*)s16v)->start_id) != 0) {  // flag_query_by_index
@@ -629,11 +642,11 @@ void SOUND__voicePlay(...) asm("SOUND__voicePlay");
 /*TARGET 002326d0*/
 void event_voice_play(u32* a0) asm("_Z16event_voice_playPj");
 void event_voice_play(u32* a0) {
-    u32 s0 = (u32)a0;
+    u32 evCmdVoice = (u32)a0;
     if (sa__EVENT__isTTPacheVoicePlay((u32)a0) != 0) {
         return;
     }
-    SOUND__voicePlay(((EvCmdVoice*)s0)->voice_a, ((EvCmdVoice*)s0)->voice_b, 16383, 64);
+    SOUND__voicePlay(((EvCmdVoice*)evCmdVoice)->voice_a, ((EvCmdVoice*)evCmdVoice)->voice_b, 16383, 64);
 }
 }  // namespace n002326d0
 
@@ -700,11 +713,11 @@ void sa__EVENT__audio_ctrl(void)
             Obj_w* o = e->obj;
             if (func_00225e48() != 0) {
                 if (func_002baa20(o->h) == 1) {
-                    s8 t1 = 2;
+                    s8 state = 2;
                     func_002baa48(o->h);
                     decrement_global_clamped();
                     event_read_wk_free(o);
-                    e->state = t1;
+                    e->state = state;
                 }
             } else {
                 if (func_002baa20(o->h) == 0) {
@@ -889,10 +902,10 @@ u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
 void SOUND__silentBgSeOn(...) asm("SOUND__silentBgSeOn");
 void SOUND__silentBgSeOff(...) asm("SOUND__silentBgSeOff");
 /*TARGET 00232d60*/
-void sa__EVENT__set_bin_seq_bgse(u8* a0) asm("_Z27sa__EVENT__set_bin_seq_bgsePh");
-void sa__EVENT__set_bin_seq_bgse(u8* a0) {
-    u8* s0 = a0;
-    if (sa__EVENT__checkStart((u32)((EvCmdBU*)a0)->start_id) != 0) {
+void sa__EVENT__set_bin_seq_bgse(u8* evCmdBU) asm("_Z27sa__EVENT__set_bin_seq_bgsePh");
+void sa__EVENT__set_bin_seq_bgse(u8* evCmdBU) {
+    u8* s0 = evCmdBU;
+    if (sa__EVENT__checkStart((u32)((EvCmdBU*)evCmdBU)->start_id) != 0) {
         return;
     }
     if (((EvCmdBU*)s0)->arg_6 == 0) {
@@ -931,16 +944,16 @@ extern u8 D_0035dcf8 asm("D_0035dcf8");
 u32 event_motion_wk_find(u32 a0) asm("_Z20event_motion_wk_findj");
 u32 event_motion_wk_find(u32 a0) {
     s32 i = 0;
-    u8* t6 = *(u8**)((u8*)&D_0035dcf8);
+    u8* result = *(u8**)((u8*)&D_0035dcf8);
     while (true) {
-        if (((EvMotionWk*)t6)->kind != -1) {
-            if (((EvMotionWk*)t6)->id == a0) {
-                return (u32)t6;
+        if (((EvMotionWk*)result)->kind != -1) {
+            if (((EvMotionWk*)result)->id == a0) {
+                return (u32)result;
             }
         }
         i += 1;
         if (i < 64) {
-            t6 += 64;
+            result += 64;
             continue;
         }
         return 0;

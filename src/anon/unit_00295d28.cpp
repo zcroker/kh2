@@ -1,3 +1,14 @@
+/*
+ * System overview: Journal Story page (Tz::JmStory) and Report page (Tz::JmReport).
+ * What it does in the game: the Story section of Jiminy's Journal (story text per world, help)
+ * and the report pages, with a special control path for the Roxas prologue; also some glue of the
+ * Journal top menu (cmenu_jiminy).
+ * Main classes: Tz::JmStory (Init, Control, GetStoryInfo, LeaveAll, Exit) and Tz::JmReport
+ * (Control,
+ * ControlRoxas, CreateGra, DrawUpdate, LeaveAll).
+ * Connections: Tz::Jiminy (LoadData, CreateCover, main frame L/R, help), Tz::JmComplete is*Comp
+ * checks (unit_002a99c8.cpp), Tz::JmAlbum/JmCollection setup.
+ */
 // Linked unit 0x00295d28-0x002978f0 (Tz Jiminy journal: world select, report, story).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
@@ -714,10 +725,10 @@ u32 LoadDataAlloc(u32, u32) asm("_ZN2Tz13LoadDataAllocEjj");
 extern u32 jm_story_work asm("jm_story_work");
 /*TARGET 00296fa0*/
 u32 JmStory::Init() {
-    u32 r2 = LoadDataGetSystem();
-    r2 = LoadDataAlloc(520, r2);
-    jm_story_work = r2;
-    return r2;
+    u32 result = LoadDataGetSystem();
+    result = LoadDataAlloc(520, result);
+    jm_story_work = result;
+    return result;
 }
 }  // Tz
 

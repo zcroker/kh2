@@ -88,6 +88,10 @@ void func_0015f9c0(void) {}
 }
 
 // ---- dk::BgObj ctor (C2 0x15f9c8, C1 0x15fe18)
+// shared by the functions below (copies differed only in field names)
+struct Box;
+struct Box { QWord mn, mx; };
+
 namespace w3841 {
 struct Mtx {
     QWord r[4];
@@ -111,7 +115,6 @@ struct Light {
 
 #define LIGHT_INIT(l) do { asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&(l).dir) : "memory"); \
     asm volatile("lqc2 $vf4, 0(%1)\n\tvsub.xyz $vf5, $vf0, $vf4\n\tsqc2 $vf5, 0(%0)" : : "r"(&(l).neg), "r"(&(l).dir) : "memory"); } while (0)
-struct Box { QWord a, b; };
 struct Ent { u32 mask; u8 c[4]; };
 struct Model;
 struct ModelVt { void* f[16]; };
@@ -559,7 +562,6 @@ static inline void MulIn(QMat& a, QMat& b) {
         "vmulax.wxyz ACC, $vf1, $vf8x\n\tvmadday.wxyz ACC, $vf2, $vf8y\n\tvmaddaz.wxyz ACC, $vf3, $vf8z\n\tvmaddw.wxyz $vf8, $vf4, $vf8w\n\t"
         "sqc2 $vf5, 0(%0)\n\tsqc2 $vf6, 16(%0)\n\tsqc2 $vf7, 32(%0)\n\tsqc2 $vf8, 48(%0)" : : "r"(&a), "r"(&b) : "memory");
 }
-struct Box { QWord mn, mx; };
 struct Src;
 typedef f32 (*SF)(Src*);
 struct Src { SF* vt; };

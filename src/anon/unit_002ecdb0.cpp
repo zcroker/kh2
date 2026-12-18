@@ -1,3 +1,15 @@
+/*
+ * System overview: limit actions, the Trinity shot effect and the skateboard score.
+ * What it does in the game: movement for some Limit attacks (a hover limit and the Peter Pan
+ * limit start/move/end), the Trinity shot object and its effect, the skateboard trick score
+ * (start, add count, finish), summon enemy lookup and object attachment; plus a small menu widget
+ * list.
+ * Main classes: Ts::ACTION_LIMIT_HOVER (Start, calc_movement), Ts::ACTION_LIMIT_PETERPAN (start,
+ * calc_movement, end), Ts::ACTION_LIB::HeightFromFloor, Ts::TRINITY_SHOT_OBJ (Start, Ensure),
+ * Ts::TRINITY_SHOT_EFFECT (init, setup, exec_move), Ts::SKATEBOARDSCORE (Start, ExecTask,
+ * ExecFinalize, add_count), Ts::SUMMON_ENEMY::Get, Ts::OBJATTACH::Replace; menu::Widget::updateAll.
+ * Connections: YS::MASSOBJ, YS::OBJENTRY cache buffer status, YS::OBJ::Each, TASK::kill.
+ */
 // Linked unit 0x002ecd98-0x002ee588 (0x2ecd98 is a gap action method before 0x2ecdb0) (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "./unit_002ecdb0_structs.hpp"

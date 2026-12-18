@@ -214,10 +214,10 @@ void func_001fa5f8(u8* self, PppPrgCtx* t) {
 // 001fa610 (was src/anon/batch_w1671.cpp)
 namespace n001fa610 {
 /*TARGET 001fa610*/
-void pppKeLnsLp(u8* a0, PppPrmLnsLp* a1, PppPrgCtx* a2) asm("pppKeLnsLp");
-void pppKeLnsLp(u8* a0, PppPrmLnsLp* a1, PppPrgCtx* a2) {
-    PppWorkLnsLp* p = (PppWorkLnsLp*)(a0 + *a2->off + 160);
-    if (a1->id == ((PppPObj*)a0)->id) {
+void pppKeLnsLp(u8* pppPObj, PppPrmLnsLp* a1, PppPrgCtx* a2) asm("pppKeLnsLp");
+void pppKeLnsLp(u8* pppPObj, PppPrmLnsLp* a1, PppPrgCtx* a2) {
+    PppWorkLnsLp* p = (PppWorkLnsLp*)(pppPObj + *a2->off + 160);
+    if (a1->id == ((PppPObj*)pppPObj)->id) {
         p->field_a8 += a1->field_8;
         p->field_8e = a1->field_c;
         p->field_9c += a1->field_4;
@@ -295,9 +295,9 @@ extern u32 ppp_data_header asm("ppp_data_header");
 /*TARGET 001fa7b0*/
 void ke_lns_arnd_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z24ke_lns_arnd_update_shapejjj");
 void ke_lns_arnd_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
-    s32* t3 = a2->off;
+    s32* off = a2->off;
     u32 t5 = a1->id;
-    u32 t7 = t3[0];
+    u32 t7 = off[0];
     u32 t6 = a0->id;
     u32 t4 = (u32)a0 + t7;
     PppWorkLnsShp* t2 = (PppWorkLnsShp*)(t4 + 160);
@@ -306,7 +306,7 @@ void ke_lns_arnd_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
         return;
     }
 
-    u32 t7b = t3[1];
+    u32 t7b = off[1];
     u32 t7p = (u32)a0 + t7b + 160;
     ((PppWorkLnsShp*)(t4 + 160))->link = t7p;
 
@@ -384,15 +384,15 @@ extern u32 ppp_data_header asm("ppp_data_header");
 void pppKeLnsClm(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z11pppKeLnsClmjjj");
 void pppKeLnsClm(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
     PppPrmLnsShp* s0 = a1;
-    s32* t3 = a2->off;
+    s32* off = a2->off;
     u32 t5 = a1->id;
-    u32 t7 = t3[0];
+    u32 t7 = off[0];
     u32 t6 = a0->id;
     u32 t4 = (u32)a0 + t7;
     PppWorkLnsShp2* s1 = (PppWorkLnsShp2*)(t4 + 160);
 
     if (t5 == t6) {
-        u32 t7b = t3[1];
+        u32 t7b = off[1];
         u32 t7p = (u32)a0 + t7b + 160;
         ((PppWorkLnsShp*)(t4 + 160))->link = t7p;
 
@@ -540,9 +540,9 @@ extern u32 ppp_data_header asm("ppp_data_header");
 /*TARGET 001facf8*/
 void ke_lns_fls_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z23ke_lns_fls_update_shapejjj");
 void ke_lns_fls_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
-    s32* t3 = a2->off;
+    s32* off = a2->off;
     u32 t5 = a1->id;
-    u32 t7 = t3[0];
+    u32 t7 = off[0];
     u32 t6 = a0->id;
     u32 t4 = (u32)a0 + t7;
     PppWorkLnsShp* t2 = (PppWorkLnsShp*)(t4 + 160);
@@ -551,7 +551,7 @@ void ke_lns_fls_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
         return;
     }
 
-    u32 t7b = t3[1];
+    u32 t7b = off[1];
     u32 t7p = (u32)a0 + t7b + 160;
     ((PppWorkLnsShp*)(t4 + 160))->link = t7p;
 

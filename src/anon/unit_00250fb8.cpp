@@ -1,3 +1,16 @@
+/*
+ * System overview: the CANA and ALCA world-specific pause screens (old source smenu_cana.cpp).
+ * What it does in the game: two small full-screen menus that run in their own pause thread. The
+ * names start with KH2 world codes (probably "ca" = Port Royal, "al" = Agrabah). CANA shows a
+ * selectable item list with messages, a "new" mark and a map/"Black Pearl" picture
+ * (CreateMapBlackPerl); ALCA steps through a list of layouts with messages.
+ * Main classes: Tz::CANA (PauseThread, Setup, SetupSel, Control/ControlMenu/ControlSel, Draw,
+ * UpdateGra, SetNewFlag, CreateNewMark, isExistAll) and Tz::ALCA (Init, PauseThread, Control,
+ * ChgMode, SetLayList, SetNextLay, SetMess, Exit).
+ * Globals: the screen work at 0x35ee9c-0x35eea8.
+ * Connections: TASK_MANAGER::create_thread, MENU::pauseExit, Tz::Layout/Select/MenuCursor;
+ * screens of the same kind: unit_0024e7e8.cpp (TTMY, LMMU), unit_00247ff0.cpp (MUMI, TRTE).
+ */
 // Linked unit 0x00250fb8-0x00252fe8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

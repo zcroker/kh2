@@ -1,3 +1,15 @@
+/*
+ * System overview: battle trap functions (script calls for attacks and limits).
+ * What it does in the game: built-in functions that object scripts call during battle: create or
+ * copy an attack, set its line, position, hit mark and reaction command, strike; make an enemy
+ * take small or blow damage or reflect; start limit cameras and limit effects; set magic MP cost;
+ * allocate teamwork state; set hitback.
+ * Main functions: YS::trap_attack_dup/set_line/set_rc/strike, YS::trap_enemy_exec_damage_small/
+ * exec_damage_blow/exec_reflect/count_damager, YS::trap_limit_camera_start,
+ * YS::trap_limit_effect_start(_bind/_pos), YS::trap_magic_set_cost, YS::trap_teamwork_alloc.
+ * Connections: YS::ATTACK and YS::ATTACK_MAGIC, YS::BTLOBJ damage, YS::DAMAGE, YS::LIMIT,
+ * YS::ENEMY::Each; other trap functions are in unit_0016d2e0.cpp.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/attack.hpp"
 #include "../yasui/libys/battlereport.hpp"

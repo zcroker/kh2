@@ -8,7 +8,8 @@
 struct NoTail { ~NoTail() {} };
 
 // 001c7148 (from src/anon/batch_w49.cpp)
-namespace n001c7148 {
+// shared by the functions below (copies differed only in field names)
+struct Vq;
 struct Vq {
     f32 x, y, z, w;
     Vq& operator=(const Vq& o) {
@@ -16,6 +17,8 @@ struct Vq {
         return *this;
     }
 } __attribute__((aligned(16)));
+
+namespace n001c7148 {
 struct M1c7148 { Vq a, b; };
 extern M1c7148 D_01d498d0 asm("D_01d498d0");
 void dk__Octree__collisionToMap(M1c7148*) asm("dk__Octree__collisionToMap");
@@ -34,16 +37,16 @@ void collision_to_map_from_obj(u8* p) {
 // 001c71b8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001c71b8 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-s32 YS__PRIZEEFFECT__tick_timer(u8* a0) asm("YS__PRIZEEFFECT__tick_timer");
-s32 YS__PRIZEEFFECT__tick_timer(u8* a0) {
-    if ((((YsPrizeEffect*)a0)->flags & 4) != 0) {
+s32 YS__PRIZEEFFECT__tick_timer(u8* prizeEffect) asm("YS__PRIZEEFFECT__tick_timer");
+s32 YS__PRIZEEFFECT__tick_timer(u8* prizeEffect) {
+    if ((((YsPrizeEffect*)prizeEffect)->flags & 4) != 0) {
         return 1;
     }
 
-    f32 f1 = ((YsPrizeEffect*)a0)->timer - dk_vsync_func_frame_time;
-    ((YsPrizeEffect*)a0)->timer = f1;
+    f32 timer = ((YsPrizeEffect*)prizeEffect)->timer - dk_vsync_func_frame_time;
+    ((YsPrizeEffect*)prizeEffect)->timer = timer;
 
-    if (0.0f < f1) {
+    if (0.0f < timer) {
         return 1;
     }
     return 0;
@@ -345,11 +348,11 @@ u32 func_001c78e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001c7900 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001c7900 {
-u32 YS__PRIZEEFFECT__call_owner_slot22(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZEEFFECT__call_owner_slot22");
-u32 YS__PRIZEEFFECT__call_owner_slot22(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 obj = (u32)((YsPrizeEffect*)a0)->owner;
+u32 YS__PRIZEEFFECT__call_owner_slot22(u32 prizeEffect, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZEEFFECT__call_owner_slot22");
+u32 YS__PRIZEEFFECT__call_owner_slot22(u32 prizeEffect, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 obj = (u32)((YsPrizeEffect*)prizeEffect)->owner;
     void (**vt)() = *(void (***)())obj;
-    ((void (*)(u32, u32, u32, u32, u32, u32, u32, u32))vt[22])(obj, a0, a2, a3, a4, a5, a6, a7);
+    ((void (*)(u32, u32, u32, u32, u32, u32, u32, u32))vt[22])(obj, prizeEffect, a2, a3, a4, a5, a6, a7);
     return 1;
 }
 } // n001c7900
@@ -385,13 +388,6 @@ s32 YS__PRIZEEFFECT__can_get(u8* p, void* o) {  // copy_quad_if_flag
 
 // 001c79a0 (from src/anon/batch_w95.cpp)
 namespace n001c79a0 {
-struct Vq {
-    f32 x, y, z, w;
-    Vq& operator=(const Vq& s) {
-        if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory");
-        return *this;
-    }
-} __attribute__((aligned(16)));
 static inline Vq operator-(const Vq& a, const Vq& b) {
     Vq r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(&a), "r"(&b) : "memory");

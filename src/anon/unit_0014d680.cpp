@@ -371,22 +371,22 @@ void drawbuf_get_clear_color(u8* p, u8* a, u8* b, u8* c) {
 
 // --- 0014dda0
 namespace n0014dda0 {
-void store_byte_473(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14store_byte_473jjjj");
-void store_byte_473(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_byte_473
+void store_byte_473(u32 drawBuf, u32 a1, u32 a2, u32 a3) asm("_Z14store_byte_473jjjj");
+void store_byte_473(u32 drawBuf, u32 a1, u32 a2, u32 a3) {  // store_byte_473
     (void)a2;
     (void)a3;
     u32 v = a1 & 0x00ffu;
-    ((DrawBuf*)a0)->clear_on = (u8)v;
+    ((DrawBuf*)drawBuf)->clear_on = (u8)v;
 }
 }  // namespace n0014dda0
 
 // --- 0014ddb0
 namespace n0014ddb0 {
 void gif_dma_send_sync(u32) asm("gif_dma_send_sync");
-void drawbuf_send(u32 a0) asm("_Z12drawbuf_sendj");
-void drawbuf_send(u32 a0) {
-    u32 s0 = a0;
-    gif_dma_send_sync((u32)((DrawBuf*)a0)->env_pk);
+void drawbuf_send(u32 drawBuf) asm("_Z12drawbuf_sendj");
+void drawbuf_send(u32 drawBuf) {
+    u32 s0 = drawBuf;
+    gif_dma_send_sync((u32)((DrawBuf*)drawBuf)->env_pk);
     u32 p = (u32)((DrawBuf*)s0)->clear_pk;
     if (((DrawBuf*)s0)->clear_on != 1) {
         return;

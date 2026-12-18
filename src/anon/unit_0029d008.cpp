@@ -1,3 +1,16 @@
+/*
+ * System overview: Journal character pages (Tz::JmDic) and Ansem reports (Tz::JmAnsem).
+ * What it does in the game: the Characters section of Jiminy's Journal: the list per world,
+ * loading each character picture, the 3D character model with zoom and Y rotation, info text,
+ * help text and "new" marks; also the Ansem Reports list. Has the glow effect used by menus.
+ * Main classes: Tz::JmDic (SetupCharaInfo, CreateCharaObj/CrearCharaObj, RequestGraLoad/ChkGraLoad,
+ * UpdateGra, UpdateCharaSel, SelCheck, ZoomYrot, UpdateNewMark, UpdateHelpMess, DrawMess);
+ * Tz::JmAnsem (Init, SetupTop, UpdateTopList, GetHaveReport, LeaveAll); dk::Glow menu
+ * create/destroy.
+ * Globals: the dictionary work at 0x35f5b6-0x35f5c0.
+ * Connections: Tz::JMData::MakeFname, Tz::Jiminy::CreateCover, the new-info flags in
+ * unit_002a99c8.cpp.
+ */
 // Linked unit 0x0029d008-0x0029f220 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>
@@ -545,13 +558,13 @@ void unitload_add_ids(void*, u32) asm("unitload_add_ids");
 extern u32 jm_dic_work asm("jm_dic_work");
 /*TARGET 0029dd60*/
 void JmDic::RequestGraLoad() {
-    s16 tmp;
+    s16 load_unit;
     u32 v0 = func_00276638(15);
     v0 = v0 << 1;
     v0 = v0 + jm_dic_work;
     v0 = jmdic_info3_entry((u32)(s16)*(u16*)((JmDicWork*)v0)->ids);
-    tmp = ((JmInfo3Entry*)v0)->load_unit;
-    unitload_add_ids(&tmp, 1);
+    load_unit = ((JmInfo3Entry*)v0)->load_unit;
+    unitload_add_ids(&load_unit, 1);
 }
 }  // Tz
 
@@ -715,12 +728,12 @@ u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 0029e0f8*/
 u32 jmdic_is_base_win_loop() asm("_Z22jmdic_is_base_win_loopv");
 u32 jmdic_is_base_win_loop() {
-    u32 s1 = 0;
+    u32 result = 0;
     u32 s0 = func_002766d0() + 18528;
     if (dk_obj2d_is_registered((void*)s0) != 0) {
-        s1 = ((u32)((DkSprite*)s0)->anim == 5);
+        result = ((u32)((DkSprite*)s0)->anim == 5);
     }
-    return s1;
+    return result;
 }
 }  // namespace n0029e0f8
 
@@ -827,15 +840,15 @@ namespace n0029e338 {
 u32 jmdic_row_obj_is_state8(u32 a0) asm("_Z23jmdic_row_obj_is_state8j");
 u32 jmdic_row_obj_is_state8(u32 a0) {
     a0 += 1;
-    u32 s1 = 0;
+    u32 result = 0;
     u32 v0 = func_002766d0();
     u32 s0 = v0 + a0 * 408u + 17304u;
 
     if (dk_obj2d_is_registered(s0) != 0) {
-        s1 = (*(u32*)(s0 + 388u) == 8u);
+        result = (*(u32*)(s0 + 388u) == 8u);
     }
 
-    return s1;
+    return result;
 }
 }  // namespace n0029e338
 

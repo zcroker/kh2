@@ -1,3 +1,15 @@
+/*
+ * System overview: world map ship, camera and symbols.
+ * What it does in the game: on the world map (where the Gummi Ship flies between worlds) it moves
+ * and controls the ship, runs the lock-on camera, updates world symbols and their states, runs
+ * world map events ("libretto"), and the root window and message widgets.
+ * Main classes: worldmap::ActionShip (control, calc_movement), worldmap::LockOnCamera (update,
+ * getEyeAt), worldmap::Symbol (setState, _OVR_checkState/_OVR_applyState), worldmap::Event
+ * (execLibretto, isActive), worldmap::RootWindow (execTask, get), MessageWidget.
+ * Globals: world map work at 0x361980-0x361a70.
+ * Connections: FIELD::CreateThread, LIGHTSET, YS::MATH::Bezier4, YS::WORLDFLAG, YS::EVENT::LayerOn,
+ * YS::WINDOW_TUTORIAL, YS::SELECTOR, YI::LAYOUT/IMAGE_CACHE.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "tiny_auto80_queue_structs.hpp"

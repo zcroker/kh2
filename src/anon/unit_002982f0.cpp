@@ -1,3 +1,13 @@
+/*
+ * System overview: Journal Album page (Tz::JmAlbum) and Collection page.
+ * What it does in the game: the photo Album in Jiminy's Journal: builds the list of owned photos,
+ * loads the photo pictures, turns pages, shows the selected photo with its text and "new" marks;
+ * plus setup and exit of the Collection page.
+ * Main classes: Tz::JmAlbum (Setup, Control, PhotoSetup/PhotoControl, MovePage, RequestGraLoad,
+ * FileAlloc, DrawUpdate, UpdateMess, UpdateNewMark, FadeOutAll/LeaveAll) and Tz::JmCollection
+ * (Setup, LeaveAll, Exit).
+ * Connections: Tz::Jiminy (LoadData, CreateCover, main frame L/R messages, help).
+ */
 // Linked unit 0x00297e68-0x00299920 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

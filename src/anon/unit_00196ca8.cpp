@@ -1,3 +1,14 @@
+/*
+ * System overview: event (cutscene) control on the game side (YS::EVENT).
+ * What it does in the game: decides if an event can start, then runs it through phases (fade out,
+ * wait, clear cache, start fade in, after fade in, end), turns player control off and on, runs the
+ * event camera task, layer-on tasks and the skip flag, and gives the area to jump to afterwards.
+ * Main class: YS::EVENT (static_init, start/Start, StartMainEvent, CanStart, exec/ExecTask,
+ * ExecCameraTask, phase_* functions, set_phase, LayerOn/StartLayerOnTask, SetSkipFlag,
+ * GetJumpArea, IsScene, IsExecPreEvent, Replace, set_camera_target).
+ * Connections: YS::EVENT_CAMERA, SINGLETON_TASK, LIGHTSET, TASK::kill; the event player itself is
+ * sa::EVENT (unit_00224780.cpp, unit_0022d358.cpp).
+ */
 // Linked unit 0x196bf0-0x197fe0: a record init (gap 0x196bf0), YS::EVENT and its helpers, up to the file's static initialiser
 // (0x197ea8, three event tasks at 0x1c61b10, written as a plain function like its I stub 0x197f60),
 // then the YS::STDOBJ C2 ctor copy 0x197f80 (its C1 0x197fe0 is unit_00197fe0.cpp).

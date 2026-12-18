@@ -1,3 +1,14 @@
+/*
+ * System overview: particle program user draw controls ("megabirth").
+ * What it does in the game: draw callbacks used by particle effects that spawn many particles
+ * at once ("megabirth"): they build GS packets for shapes and models with given flags, fill CLUT
+ * gradients and resend cached GS register pairs; plus the particle assert/print helpers.
+ * Main functions: megabirth_user_ctrl_draw_shapes, megabirth_user_ctrl2_draw_shapes/draw_models,
+ * megabirth_user_ctrl3_draw_shapes, ppp_assert_fail(_msg), ppp_print_matrix.
+ * Globals: ppp_part_mng, ppp_cur_pobj, ppp_data_header, ppp_proj_matrix, ppp_sin_table.
+ * Connections: the particle program core (unit_001e8ac8.cpp, unit_001ec098.cpp) and
+ * ppp_draw_model_with_flags/ppp_model_make_packet.
+ */
 // Linked unit 0x00222aa8-0x00224780.
 #include "../common/types.h"
 #include <stdarg.h>

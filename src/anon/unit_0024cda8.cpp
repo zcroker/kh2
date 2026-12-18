@@ -1,3 +1,13 @@
+/*
+ * System overview: the TTPT world-specific pause screen.
+ * What it does in the game: a small menu run in its own pause thread; the name starts with the
+ * Twilight Town world code "tt". It lists items with info and "new" marks, has a score cursor and
+ * checks whether any minigame was cleared (probably the Twilight Town job/minigame list).
+ * Main class: Tz::TTPT (PauseThread, Setup, CtrlTop, Draw, LoopAll) with helpers for item count/
+ * info, score cursor and remembered cursor position; Tz::TTMY::Init.
+ * Connections: TASK_MANAGER::create_thread, MENU::pauseExit, Tz::Select, Tz::MenuCursor,
+ * Tz::MenuUtil, Tz::MenuBasic; TTMY itself is in unit_0024e7e8.cpp.
+ */
 // Linked unit 0x0024cda8-0x0024e7e8 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/smenu_ttpt.hpp"
 #include "../common/types.h"

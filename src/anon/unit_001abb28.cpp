@@ -1,3 +1,15 @@
+/*
+ * System overview: message windows (YS::WINDOW family).
+ * What it does in the game: the windows that show text: talk windows and speech balloons with a
+ * tail, tutorial and system tutorial windows, the yes/no check window, the staff credits window,
+ * page turning and the blinking cursor.
+ * Main classes: YS::WINDOW (Init, close, destroy, draw), YS::WINDOW_BASE (draw, page_end,
+ * set_tail, set_type), YS::WINDOW_TALK, YS::WINDOW_BALLOON (open_window), YS::WINDOW_TUTORIAL,
+ * YS::WINDOW_SYSTEM_TUTORIAL, YS::WINDOW_CHECK, YS::WINDOW_CREDIT (update), YS::TURNPAGE (set,
+ * exec, get_play_mode), YS::CURSOR (start, set_pos, draw).
+ * Connections: YS::MESSAGEDRAW (text layout), YS::FONT, YI::SEQUENCE and YI::WIN_SEQ (window
+ * graphics), YS::SELECTOR pause mode.
+ */
 // YS windows (0x1abad8-0x1ad990): the small window parts (text line, cursor, page arrow, icon,
 // position helpers), the window base (YS::WINDOW: ctor C2/C1, dtor D2/D0, on a priority-sorted
 // list at 0x1c6ced0), YS::WINDOW_OBJ2D, the menu/tutorial windows built on them, and the list's

@@ -96,10 +96,10 @@ namespace n001d6a80 {
 u32 YS__LOCKON__release(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__LOCKON__release");
 u32 func_001d6a28(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d6a28");
 u32 YS__INDICATION__release_lockon(u32) asm("YS__INDICATION__release_lockon");
-u32 YS__INDICATION__release_lockon(u32 a0) asm("YS__INDICATION__release_lockon");
-u32 YS__INDICATION__release_lockon(u32 a0) {
-    u32 s0 = a0;
-    ((u32(*)(u32))YS__LOCKON__release)((u32)((YsIndication*)a0)->lockon);
+u32 YS__INDICATION__release_lockon(u32 indication) asm("YS__INDICATION__release_lockon");
+u32 YS__INDICATION__release_lockon(u32 indication) {
+    u32 s0 = indication;
+    ((u32(*)(u32))YS__LOCKON__release)((u32)((YsIndication*)indication)->lockon);
     return ((u32(*)(u32))func_001d6a28)(s0);
 }
 } // n001d6a80
@@ -133,10 +133,10 @@ void func_001d6ae0(u32 a0) {
     if ((s16->flags & 0x2u) == 0) {
         func_0013b348();
         func_001bdc48((u32)s16);
-        YsIndPlayer* t7 = s16->player;
-        u32 t6 = t7->sheet;
-        if (t6 != 0) {
-            func_001a26b8(t6);
+        YsIndPlayer* player = s16->player;
+        u32 sheet = player->sheet;
+        if (sheet != 0) {
+            func_001a26b8(sheet);
         }
         s16->flags = s16->flags | 0x2u;
     }
@@ -150,10 +150,10 @@ void YS__INDICATION__hide(u32 a0) {
     YsIndication* s16 = (YsIndication*)a0;
     if ((s16->flags & 0x2u) != 0) {
         YS__PLAYER_COMMAND__hide();
-        YsIndPlayer* t7 = s16->player;
-        u32 t6 = t7->sheet;
-        if (t6 != 0) {
-            YS__SHEET__hide(t6);
+        YsIndPlayer* player = s16->player;
+        u32 sheet = player->sheet;
+        if (sheet != 0) {
+            YS__SHEET__hide(sheet);
         }
         s16->flags = s16->flags & ~2u;
     }
@@ -369,24 +369,24 @@ void YS__SUMMON_LEVEL__add_exp(s32 n) {
 // 001d7000 (from src/anon/auto80_199_queue.cpp)
 namespace n001d7000 {
 void func_001b7538(u32 a0, u32 a1) asm("func_001b7538");
-void func_001d7000(u32 a0, u32 a1) asm("func_001d7000");
-void func_001d7000(u32 a0, u32 a1) {
+void func_001d7000(u32 a0, u32 summonLevelEntArg) asm("func_001d7000");
+void func_001d7000(u32 a0, u32 summonLevelEntArg) {
     u8 buf[80];
-    u32 s16 = a1;
+    u32 summonLevelEnt = summonLevelEntArg;
     u32 s17 = a0;
-    u32 s18 = ys_player;
+    u32 indPlayer = ys_player;
 
     func_001b74b8((u32)buf);
     func_001b74c8((u32)buf, 0xc5bd);
 
-    u32 t7 = ((YsSummonLevelEnt*)s16)->item;
-    if (t7 != 0) {
-        YS__ITEM__Get(t7, 1, 0);
-        func_001b7538((u32)buf, ((YsSummonLevelEnt*)s16)->item);
+    u32 item = ((YsSummonLevelEnt*)summonLevelEnt)->item;
+    if (item != 0) {
+        YS__ITEM__Get(item, 1, 0);
+        func_001b7538((u32)buf, ((YsSummonLevelEnt*)summonLevelEnt)->item);
     }
 
     YS__LEVELUP__INFO__show_summon((u32)buf, s17);
-    func_001a1460(((YsIndPlayer*)s18)->sheet);
+    func_001a1460(((YsIndPlayer*)indPlayer)->sheet);
     func_001d7778();
 }
 } // n001d7000

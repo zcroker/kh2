@@ -178,9 +178,9 @@ namespace n001efb18 {
 
 struct Vec3f { f32 x, y, z; };
 /*TARGET 001efb18*/
-void pppMoveLoopCon(u32 a0, u32 a1, u32, u32) asm("_Z14pppMoveLoopConjjjj");
-void pppMoveLoopCon(u32 a0, u32 a1, u32, u32) {
-    Vec3f* v = (Vec3f*)(a0 + (u32)((PppCmd*)a1)->offs[1] + 160);
+void pppMoveLoopCon(u32 a0, u32 pppCmd, u32, u32) asm("_Z14pppMoveLoopConjjjj");
+void pppMoveLoopCon(u32 a0, u32 pppCmd, u32, u32) {
+    Vec3f* v = (Vec3f*)(a0 + (u32)((PppCmd*)pppCmd)->offs[1] + 160);
     f32 z = 0.0f;
     v->x = z;
     v->z = z;
@@ -290,9 +290,9 @@ struct Vec3 {
     f32 x, y, z;
 };
 /*TARGET 001efd38*/
-void pppSclMoveLoopCon(u32 a0, u32 a1, u32, u32) asm("_Z17pppSclMoveLoopConjjjj");
-void pppSclMoveLoopCon(u32 a0, u32 a1, u32, u32) {
-    a0 += (u32)((PppCmd*)a1)->offs[1];
+void pppSclMoveLoopCon(u32 a0, u32 pppCmd, u32, u32) asm("_Z17pppSclMoveLoopConjjjj");
+void pppSclMoveLoopCon(u32 a0, u32 pppCmd, u32, u32) {
+    a0 += (u32)((PppCmd*)pppCmd)->offs[1];
     Vec3* v = (Vec3*)(a0 + 160);
     v->x = v->y = v->z = 0.0f;
 }
@@ -377,12 +377,12 @@ namespace n001eff30 {
 void ppp_point_loop_init(u32 a0, u8* a1) asm("_Z19ppp_point_loop_initjPh");
 // 0x001ef578: definition moved into src/anon/unit_001ec098.cpp
 
-void ppp_point_loop_init(u32 a0, u8* a1) {
+void ppp_point_loop_init(u32 prm, u8* pppLoopWork) {
     f32 z = 0.0f;
-    ((PppLoopWork*)a1)->prm = a0;
-    ((PppLoopWork*)a1)->v[2] = z;
-    ((PppLoopWork*)a1)->v[1] = z;
-    ((PppLoopWork*)a1)->v[0] = z;
+    ((PppLoopWork*)pppLoopWork)->prm = prm;
+    ((PppLoopWork*)pppLoopWork)->v[2] = z;
+    ((PppLoopWork*)pppLoopWork)->v[1] = z;
+    ((PppLoopWork*)pppLoopWork)->v[0] = z;
 }
 }  // namespace n001eff30
 
@@ -561,13 +561,13 @@ void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d)
 // 001f02b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001f02b0 {
 /*TARGET 001f02b0*/
-void ppp_scale_loop_init(u32 a0, u8* a1) asm("_Z19ppp_scale_loop_initjPh");
-void ppp_scale_loop_init(u32 a0, u8* a1) {
+void ppp_scale_loop_init(u32 prm, u8* pppLoopWork) asm("_Z19ppp_scale_loop_initjPh");
+void ppp_scale_loop_init(u32 prm, u8* pppLoopWork) {
     f32 z = 0.0f;
-    ((PppLoopWork*)a1)->prm = a0;
-    ((PppLoopWork*)a1)->v[2] = z;
-    ((PppLoopWork*)a1)->v[1] = z;
-    ((PppLoopWork*)a1)->v[0] = z;
+    ((PppLoopWork*)pppLoopWork)->prm = prm;
+    ((PppLoopWork*)pppLoopWork)->v[2] = z;
+    ((PppLoopWork*)pppLoopWork)->v[1] = z;
+    ((PppLoopWork*)pppLoopWork)->v[0] = z;
 }
 }  // namespace n001f02b0
 

@@ -1,3 +1,14 @@
+/*
+ * System overview: "PO" prizes and prize effects for minigames.
+ * What it does in the game: prizes that appear in the 100 Acre Wood minigames ("po_06" and
+ * "po_08" variants: falling or spinning prizes) and the effect when they are picked up: move,
+ * fly toward the player, stop, play a sound.
+ * Main classes: YS::PRIZE_PO (ctor, Appear, AppearForPO06, AppearForPO08, appear, check_get) and
+ * YS::PRIZEEFFECT_PO (phase_move/phase_move_po08, PhaseMovePO06Fall/PhaseMovePO06Rot,
+ * PhaseGetPO06Fall/phase_get_po06_rot/phase_get_po08, phase_stop, set_get_param, play_se).
+ * Connections: the Oarashi minigame (Ti::MGOarashi::pre_camera_movement, unit_002d2498.cpp),
+ * YS::PRIZEEFFECT base, YS::OBJ positions.
+ */
 // Linked unit 0x1ca8e0-0x1cc008: effect file with globals 0x351fd8.., vtable 0x351ff0, the static
 // init 0x1cbf20 and its _GLOBAL__I_ stub 0x1cbfe8 (written here, with 8 small gap wrappers).
 // .rodata at 0x36e140. -fno-strict-aliasing (from the _nsa old copies). 0x1cc008 is the C2 copy of

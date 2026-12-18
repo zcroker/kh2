@@ -1,3 +1,17 @@
+/*
+ * System overview: MGOarashi minigame gimmick objects.
+ * What it does in the game: the breakable objects of the Oarashi minigame (probably the windstorm
+ * game in 100 Acre Wood): they take damage, get pulled in by the tornado ("vacuum" movement),
+ * drop or spin out prizes, and are force-destroyed when the game ends; plus Piglet's constructor.
+ * Main classes: Ti::MGOarashiGimObj (ctor/dtor, _OVR_initialize/exec/exec_damage, exec_damage_self,
+ * vacuum_movement, start_tornado_attack, appear_fall_prize/appear_rot_prize/reserve_fall_prize,
+ * get_appear_przie_pos, force_destroy); Ti::MGOarashiPiglet ctor; Ti::MGOarashi helpers
+ * (get_vacuum_movement, obj_calc_inertia, on_get_prize, set_current_tornado, task_pre_exec).
+ * Globals: minigame work near 0x362188 and 0x375a40.
+ * Connections: unit_002cf260.cpp (MGOarashi base, camera, clamp_to_view), unit_002d4548.cpp
+ * (player,
+ * Piglet, Po), Ti::IntervalVoice, Ti::LFlag.
+ */
 // Linked unit: Ti::MGOarashi minigame objects (gimmicks, tornado, player). Built from the old per-function sources;
 // functions marked "gap function" were never written before.
 #include "../common/types.h"
