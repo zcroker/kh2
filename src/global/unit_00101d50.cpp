@@ -162,6 +162,8 @@ void func_00101d68(void) {
     }
 }
 
+// Runs one task of the task manager: calls init, exec or end by its state, kills its
+// children and removes it when finished (probably).
 void func_00101ea8(TASK* t) {
     PROC* self = t->owner;
     for (;;) {

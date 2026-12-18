@@ -286,6 +286,8 @@ extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
+// Builds the Journal treasure page: gets the treasure and navigation lists, creates the
+// selector history and cover and fills the selector.
 /*TARGET 002a21b0*/
 void Tz__JmTreasure__Setup(void) asm("Tz__JmTreasure__Setup");
 void Tz__JmTreasure__Setup(void) {
@@ -445,6 +447,8 @@ extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 s32 mb_mode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 void Tz__JmTreasure__GetPieceList(void) asm("Tz__JmTreasure__GetPieceList");
 s32 halfword_table_374cb0(s32) asm("halfword_table_374cb0");
+// Builds the puzzle piece list of the Journal treasure page: creates the selector
+// history and cover, then adds each owned piece with its image and position.
 /*TARGET 002a2600*/
 void Tz__JmTreasure__SetupPieceInfo(void) asm("Tz__JmTreasure__SetupPieceInfo");
 void Tz__JmTreasure__SetupPieceInfo(void) {

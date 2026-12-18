@@ -46,6 +46,7 @@ void tz_heap_free_if_set(void* p) {
     }
 }
 
+// Builds the CRC lookup table (polynomial 0x04C11DB7) used by the save data checksum.
 void Tz__Crc__MakeTable(void) {
     u32 t2 = 0x04C10000u;
     u32 t1 = 0;

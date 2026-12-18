@@ -505,6 +505,8 @@ void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32) asm("YS__PLAYER___OVR_add_hp");
 void func_001a1a50(YsSheet*, s32) asm("func_001a1a50");
 void YS__INTERVAL_INFO__start(u8*, s32, f32) asm("YS__INTERVAL_INFO__start");
 void func_001c8d80(u8*, s32) asm("func_001c8d80");
+// Base constructor of Mickey as a temporary player: sets up the player base, HP and
+// Drive values and his interval info.
 void YS__MICKEY__MICKEY_base(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__MICKEY__MICKEY_base");
 void YS__MICKEY__MICKEY_base(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 11, a2, a3);
@@ -965,6 +967,8 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, f32, f32, void*) asm("func_0017f5e0");
 void func_001d07e0(u8*) asm("func_001d07e0");
 void func_001d0870(u8*) asm("func_001d0870");
+// Handles a command message for Mickey as the player: on some commands starts a motion
+// and an end timer, other ones go to the normal player command handler.
 void YS__MICKEY___OVR_exec_command_player(u8* p, u8* msg) asm("YS__MICKEY___OVR_exec_command_player");
 void YS__MICKEY___OVR_exec_command_player(u8* p, u8* msg) {
     switch (((Ys1cfMsg*)msg)->id) {
@@ -1082,6 +1086,8 @@ s32 func_001d6d88() asm("func_001d6d88");
 extern u32 ys_status_flags asm("ys_status_flags");
 extern void* ys_sora asm("ys_sora");
 extern u8 ys_sora_vtable[] asm("ys_sora_vtable");
+// Constructor of Sora as the player: builds the player base, sets his Drive form and
+// skateboard mode, the selector pause mode and messages.
 void YS__SORA__SORA(u8* p, s32 a1, s32 a2) asm("YS__SORA__SORA");
 void YS__SORA__SORA(u8* p, s32 a1, s32 a2) {
     YS__PLAYER__ctor_b(p, a1, a2);

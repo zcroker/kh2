@@ -112,6 +112,7 @@ void dk__Aabbox__set_3(f32* out, BBSrc* s) asm("_Z17dk__Aabbox__set_3jjjj");
 #define UPDI(j) \
     if (AT(s->v[j]) < AI(mn)) AI(mn) = AT(s->v[j]); \
     else if (AI(mx) < AT(s->v[j])) AI(mx) = AT(s->v[j]);
+// Sets bounding box `out` from the points in source `s` (min and max of each axis).
 /*TARGET 00144630*/
 void dk__Aabbox__set_3(f32* out, BBSrc* s) asm("_Z17dk__Aabbox__set_3jjjj");
 void dk__Aabbox__set_3(f32* out, BBSrc* s) {

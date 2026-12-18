@@ -1497,6 +1497,8 @@ void func_00287da0() asm("func_00287da0");
 void Tz__HEFT__SetupSel() asm("Tz__HEFT__SetupSel");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Top-level control of the HEFT menu: handles the cursor and selection, runs all its
+// parts, creates the new marks and saves the cursor position.
 /*TARGET 00244148*/
 void Tz__HEFT__CtrlTop() asm("Tz__HEFT__CtrlTop");
 void Tz__HEFT__CtrlTop() {
@@ -2744,6 +2746,7 @@ void heco_leave_new_marks(void) asm("heco_leave_new_marks");
 void heco_clear_select_items(void) asm("heco_clear_select_items");
 void Tz__HECO__DrawSelector(s32, s32, s32) asm("Tz__HECO__DrawSelector");
 struct NoTail246328 { ~NoTail246328() {} };
+// Draws the HECO pause screen: its selector, items and info.
 /*TARGET 00246328*/
 void Tz__HECO__Draw(void) asm("Tz__HECO__Draw");
 void Tz__HECO__Draw(void)
@@ -2995,6 +2998,7 @@ u32 heco_nth_enabled_index(u32 a0) {
 
 // 00246a08 (was src/anon/auto80_199_queue.cpp)
 namespace n00246a08 {
+// Returns a value for the current entry of a world pause screen (probably its id).
 /*TARGET 00246a08*/
 u32 func_00246a08(void) asm("_Z13func_00246a08v");
 u32 func_00246a08(void) {

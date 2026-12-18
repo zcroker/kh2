@@ -252,6 +252,8 @@ void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 s32 func_0016a020(void*) asm("func_0016a020");
 s32 YS__CROWDEFFECT__appear_obj(void*, QWord*) asm("YS__CROWDEFFECT__appear_obj");
 struct Ob { QWord pos; u8 pad[72]; s32 x58; };
+// Makes an object appear for a crowd spawner: frees a slot if needed, places the new
+// object near the target and plays its appear effect. Returns nonzero on success.
 s32 YS__CROWD_M_EX760__AppearObj(Ob* o) asm("YS__CROWD_M_EX760__AppearObj");
 s32 YS__CROWD_M_EX760__AppearObj(Ob* o) {
     void* ret = 0;

@@ -394,6 +394,8 @@ namespace n0013b088 {
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_command_draw_vtable[] asm("dk_command_draw_vtable");
 void func_00239700(void*) asm("func_00239700");
+// Constructor of the battle command menu display: sets up its image and clears its alpha
+// and state fields.
 void dk__COMMAND_DRAW__COMMAND_DRAW(u8* p) asm("dk__COMMAND_DRAW__COMMAND_DRAW");
 void dk__COMMAND_DRAW__COMMAND_DRAW(u8* p) {
     DkCommandDraw* d = (DkCommandDraw*)p;
@@ -1086,6 +1088,8 @@ u8* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u8* dk__COMMAND_DRAW__open(void*, s32, s32, void*, u8, s32, s32, u32, f32, u32, s32) asm("dk__COMMAND_DRAW__open");
 void dk__COMMAND_DRAW__drawCurrentIcon(void*, void*, s32, s32, u8, u32, u8*, u8*) asm("dk__COMMAND_DRAW__drawCurrentIcon");
+// Draws the current page of the battle command menu: each slot's name, colour and the
+// override and swap states.
 void dk__COMMAND_DRAW__drawCurrent(u8* p, u8* a1, s32 a2, s32 a3, u8 t0, s32 t1, s32 t2, s32 t3, u8* s6) asm("dk__COMMAND_DRAW__drawCurrent");
 void dk__COMMAND_DRAW__drawCurrent(u8* p, u8* cmdMenu, s32 slot, s32 a3, u8 t0, s32 t1, s32 t2, s32 t3, u8* s6) {
     u8 flag;
@@ -1490,6 +1494,8 @@ void dk__COMMAND_DRAW__open(u8*, s32, s32, void*, u32, s32, s32, u32, f32, u32, 
 void dk__COMMAND_DRAW__openHidden(u8*, s32) asm("dk__COMMAND_DRAW__openHidden");
 void dk__COMMAND_DRAW__recom(u8*, s32) asm("dk__COMMAND_DRAW__recom");
 extern s32 D_00348520[][5] asm("D_00348520");
+// Opens the shortcut page of the battle command menu display: fills in each shortcut
+// entry's name and colour, hiding unused ones.
 void dk__COMMAND_DRAW__shortCut(u8* self, W317H* h, u8 a2) asm("dk__COMMAND_DRAW__shortCut");
 void dk__COMMAND_DRAW__shortCut(u8* self, W317H* h, u8 a2) {
     self[255] = 1;

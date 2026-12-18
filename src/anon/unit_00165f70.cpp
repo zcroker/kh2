@@ -37,6 +37,9 @@ static inline __attribute__((always_inline)) f32 dot(const P5* a, const P5* b) {
         : "=f"(r) : "r"(a), "r"(b) : "$8", "memory");
     return r;
 }
+// Collects the collision polygons that fall inside an occlusion frustum: for each
+// candidate triangle builds a prism and its planes and writes hits to `out`, counting
+// them in `cnt`.
 void dk__OctCollFile__selectOcclusionFrustum(O5* o, P5* p, u8* out, s32* cnt, void* a4) asm("dk__OctCollFile__selectOcclusionFrustum");
 void dk__OctCollFile__selectOcclusionFrustum(O5* o, P5* p, u8* out, s32* cnt, void* a4) {
     V5 poly[8];

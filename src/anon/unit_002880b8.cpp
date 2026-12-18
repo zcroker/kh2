@@ -464,6 +464,8 @@ void func_0028af18(void*, s32) asm("func_0028af18");
 void func_0028b1b0(void*, s32) asm("func_0028b1b0");
 union S16Ptr { s16* p; s16 h; };
 struct Grid { s16 h0, h2, h4, pad6, pad8, pad10, pad12, h14, h16, h18, h20, h22, h24, h26, h28, pad30, pad32, pad34; u8 b36, b37, b38, b39; u32 pad40; S16Ptr f44; S16Ptr f48; };
+// Initialises the fields of a selector grid of `n` entries of `kind`: allocates the
+// tables and sets the item layout values.
 /*TARGET 002888f8*/
 void select_init_fields(Grid* g, s32 n, u8 kind) asm("select_init_fields");
 void select_init_fields(Grid* g, s32 n, u8 kind) {
@@ -511,6 +513,8 @@ struct Tbl {
     PU a;
     PU b;
 };
+// Initialises a selector from `n` entries of table `p`: allocates the tables and sets
+// the item layout values.
 /*TARGET 002889f0*/
 void select_init_with_tables(Tbl* p, s32 n, u8 c) asm("select_init_with_tables");
 void select_init_with_tables(Tbl* p, s32 n, u8 c) {

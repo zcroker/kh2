@@ -332,6 +332,8 @@ namespace n00284738 {
 // 0x0016fba0: definition moved into src/anon/unit_0016e8f8.cpp
 
 void func_00170888(u32 a0) asm("_Z13func_00170888j");
+// Thread of the ending screen: waits for the cache, loads the data, sets up the ending
+// and its sound, then runs its control loop.
 /*TARGET 00284738*/
 void func_00284738(u32 a0) asm("_Z13func_00284738j");
 void func_00284738(u32 a0) {

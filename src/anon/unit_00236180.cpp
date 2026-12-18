@@ -149,6 +149,8 @@ namespace n002362b0 {
 // 0x00112ab8: definition moved into src/anon/unit_001117d8.cpp
 
 void tex_upload_build_packet(W1886GDst*) asm("tex_upload_build_packet");
+// Initialises an image from source data `s`: sets its texture size and format fields and
+// builds its upload packet.
 /*TARGET 002362b0*/
 void YI__IMAGE__Init(W1886GDst* d, W1886GSrc* s) asm("YI__IMAGE__Init");
 void YI__IMAGE__Init(W1886GDst* d, W1886GSrc* s)
@@ -279,6 +281,7 @@ u32 YI__IMAGE__GetTexSize(void* imageRaw) {
 
 // 002364f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002364f8 {
+// Returns the palette (CLUT) size in bytes of an image from its header.
 /*TARGET 002364f8*/
 u32 YI__IMAGE__GetClutSize(void* imageRaw) asm("_Z22YI__IMAGE__GetClutSizePv");
 u32 YI__IMAGE__GetClutSize(void* imageRaw) {

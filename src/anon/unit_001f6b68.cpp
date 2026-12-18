@@ -21,6 +21,7 @@ Obj* pppCreatePObject(Mgr*, El*) asm("pppCreatePObject");
 void KeVu0CopyVecXYZ(void*, V4*) asm("KeVu0CopyVecXYZ");
 s32 ke_born_rnd_vec2_angle(V4*, f32*) asm("ke_born_rnd_vec2_angle");
 f32 vu_sqrt_f12(f32) asm("vu_sqrt_f12");
+// Particle step: creates child particles at random directions around a point.
 void func_001f69c0(s32 a, X* x, s16* v) asm("func_001f69c0");
 void func_001f69c0(s32 a, X* x, s16* v) {
     Mgr* m = ppp_part_mng;

@@ -158,6 +158,8 @@ extern u8 ys_attack_vtable[] asm("ys_attack_vtable");
 void YS__ATTACK__refresh(Node18d*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
+// Base destructor of an attack: refreshes it, frees its attack id and destroys its hit
+// check.
 void YS__ATTACK__dtor_base(Node18d* o) asm("YS__ATTACK__dtor_base");
 void YS__ATTACK__dtor_base(Node18d* o) {
     NoTail81 nt;
@@ -504,6 +506,8 @@ struct Obj1337 {
 };
 s32 dk__Octree__intersectLine(Seg1337*, Hit1337*, u16*, s32*, s32) asm("dk__Octree__intersectLine");
 void YS__ATTACK__hit_bg(Obj1337*, u16, Hit1337*, s32*) asm("YS__ATTACK__hit_bg");
+// Checks whether an attack's line from `from` to `to` hits the map. On a hit runs the
+// background hit handling. Returns nonzero on a hit.
 s32 YS__ATTACK__check_bg_hit(Obj1337* self, const QV1337* from, const QV1337* to) asm("YS__ATTACK__check_bg_hit");
 s32 YS__ATTACK__check_bg_hit(Obj1337* self, const QV1337* from, const QV1337* to) {
     Seg1337 seg;
@@ -559,6 +563,8 @@ void* YS__EFFECT__CategoryStart(W1962Cnt*, u64, W1962QVb*, s32, s32, s32) asm("Y
 W1962QVb YS__MATH__VectorToAngle(const W1962QVb&) asm("YS__MATH__VectorToAngle");
 void YS__HITMARK__Add(void*) asm("YS__HITMARK__Add");
 void YS__STDOBJ__call_se(W1962Pl*, s32) asm("YS__STDOBJ__call_se");
+// Handles an attack hitting the background at `pos`: reads the polygon normal and
+// attribute, plays the matching hit effect and adds a hit mark.
 void YS__ATTACK__hit_bg(W1962Ob* o, u16 id, W1962QVb* pos, W1962Hit* h) asm("YS__ATTACK__hit_bg");
 void YS__ATTACK__hit_bg(W1962Ob* o, u16 id, W1962QVb* pos, W1962Hit* h) {
     W1962QVb n;
@@ -907,6 +913,8 @@ struct W1833Arg { s32 a; W1833Obj* o; W1833B* b; };
 s32 YS__ATTACK__is_guard(W1833B*) asm("YS__ATTACK__is_guard");
 void YS__ATTACK_CHECK__hit(void*, W1833B*, void*) asm("YS__ATTACK_CHECK__hit");
 void ys_trap_ref_syscallback(void*, W1833Arg*, s32) asm("ys_trap_ref_syscallback");
+// Handles an attack being reflected (guarded or trapped): runs the hit check and calls
+// the reflect callback.
 void YS__ATTACK_WORK__reflect(W1833Obj** pp, W1833B** pb) asm("YS__ATTACK_WORK__reflect");
 void YS__ATTACK_WORK__reflect(W1833Obj** pp, W1833B** pb) {
     u8 buf[16];

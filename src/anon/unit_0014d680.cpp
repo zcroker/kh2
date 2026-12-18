@@ -222,6 +222,7 @@ struct S14da40 {
     Pk14da40 pk; u64 tag[2]; u64 prim[2]; u64 tag2[2]; XY14da40 xy[0x10]; u8 pad1d0[6]; u8 r, g, b;
 };
 extern "C" {
+// Builds the GS packet that clears a draw buffer: GIF tag, colour and rectangle corners.
 void drawbuf_build_clear_packet(S14da40* s) {
     int n = s->w >> 5;
     s->tag[0] = GIF_TAG(1, 0, 0, 0, 1, 2);

@@ -349,6 +349,9 @@ static inline __attribute__((always_inline)) void Fix2da670(Pr2da670& a, Pr2da67
         if (a.x < b.x + w) b.x = a.x - w;
     }
 }
+// Places the player in the honey hunt next to Pooh: when attached to the pot, works out
+// the horizontal position from Pooh's position, clamps it to the allowed range and sets
+// the player matrix.
 /*TARGET 002da670*/
 void Ti__MGHachimitsuPlayer__decide_pos_with_pooh(O2da670* o) asm("Ti__MGHachimitsuPlayer__decide_pos_with_pooh");
 void Ti__MGHachimitsuPlayer__decide_pos_with_pooh(O2da670* o)
@@ -1033,6 +1036,8 @@ Cfg2db210* o2db210_002d73f0(void*) asm("func_002d73f0");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
 void o2db210_002d9208(void*, s32) asm("_Z36Ti__MGHachimitsuGopher__set_field476Pvi");
+// Separates a gopher from its holder in the honey hunt minigame: detaches it, sets a
+// random throw direction and speed and changes its motion.
 /*TARGET 002db210*/
 void Ti__MGHachimitsuGopher__separate(O2db210* o) asm("Ti__MGHachimitsuGopher__separate");
 void Ti__MGHachimitsuGopher__separate(O2db210* o)
@@ -1723,6 +1728,8 @@ s32 func_001c0cd8(void) asm("func_001c0cd8");
 V287* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 HmCfg* func_002d73f0(u8*) asm("func_002d73f0");
+// Returns Pooh's horizontal position along the honey hunt path, working from his
+// position relative to the path (and the blow/hit state).
 /*TARGET 002dbf50*/
 f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) asm("Ti__MGHachimitsuPo__get_horizontal_pos");
 f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) {

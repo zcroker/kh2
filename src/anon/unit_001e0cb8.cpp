@@ -170,6 +170,7 @@ inline static M *get(Obj *o)
 {
   return &ryj_last_xemnus_laser_instance->arr[o->idx];
 }
+// Points a laser's matrix `m` along direction `v`.
 /*TARGET 001e0d68*/
 void ryj_laser_set_matrix_dir(Obj *o, f32 *v) asm("ryj_laser_set_matrix_dir");
 void ryj_laser_set_matrix_dir(Obj *o, f32 *v)
@@ -1906,6 +1907,8 @@ extern W1836Vec D_01d9e8b0 asm("D_01d9e8b0");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 D_01d9e900[] asm("D_01d9e900");
 extern u8 D_01d9e940[] asm("D_01d9e940");
+// Sets up the particle system's view matrices for the frame (camera, normal and cross
+// product vectors).
 /*TARGET 001e3330*/
 void pppSetUp(void) asm("pppSetUp");
 void pppSetUp(void)
@@ -2361,6 +2364,8 @@ extern T331 D_00354248[] asm("D_00354248");
 static inline void rb331(const char* f, s32 l) { printf(str_assert_file_line, f, l); asm volatile("break"); }
 #define ASSERTD331(c, e, l) if (!(c)) { printf(str_ryj_assertion_failed, e); rb331(str_part_mng_c, l); }
 #define ASSERT331(c, e, l) if (!(c)) { printf(str_ryj_assertion_failed, e); printf(str_assert_file_line, str_part_mng_c, l); asm volatile("break"); }
+// Writes VSF (probably vertex shader format) data from `bits` into packet `p`. Returns
+// the end of the written data.
 /*TARGET 001e4028*/
 u32* dpd_set_vsf_data(u32* p, u8* bits) asm("dpd_set_vsf_data");
 u32* dpd_set_vsf_data(u32* p, u8* bits) {
@@ -4751,6 +4756,7 @@ void pppInitPdt(u8* p, u8* base) {
 namespace n001e8288 {
 typedef union W { s32 w; u8 c; } W;
 typedef struct E { s32 x, y; W a; W b; } E;
+// Advances the particle data list by `d` entries (probably).
 /*TARGET 001e8288*/
 void pppMovePdt(u8* p, s32 d) asm("pppMovePdt");
 void pppMovePdt(u8* p, s32 d) {

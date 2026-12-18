@@ -149,6 +149,8 @@ bool YS__SHEET__is_attack_max(u8*) asm("YS__SHEET__is_attack_max");
 bool YS__SHEET__is_wisdom_max(u8*) asm("YS__SHEET__is_wisdom_max");
 bool YS__SHEET__is_defence_max(u8*) asm("YS__SHEET__is_defence_max");
 bool YS__SHEET__is_ap_max(u8*) asm("YS__SHEET__is_ap_max");
+// Tests whether item `id` can be used on the target in `req`: HP/MP not full, stats not
+// at their max (for stat-up items). Returns true if it can be used.
 bool YS__ITEM__CanUseSub(u16* req, s32 id) asm("YS__ITEM__CanUseSub");
 bool YS__ITEM__CanUseSub(u16* req, s32 id) {
     bool r = false;
@@ -247,6 +249,8 @@ s32 YS__ITEM__WhereGet(void*, s32, s32) asm("_Z18YS__ITEM__WhereGetjjjj");
 void YS__ITEM__GetBackyard(void*, s32) asm("YS__ITEM__GetBackyard");
 void item_command_list_add(void*) asm("item_command_list_add");
 R3188* YS__ITEM_TABLE__Get(void*, s32) asm("YS__ITEM_TABLE__Get");
+// Gives item `a1` to the player (`a2` flags): adds it to the party RAM or the backyard
+// and adds it to the item command list. Returns the count added (probably).
 s32 YS__ITEM__Get(void* a0, s32 a1, u8 a2) asm("YS__ITEM__Get");
 s32 YS__ITEM__Get(void* a0, s32 a1, u8 a2) {
     R3188* r = YS__ITEM_TABLE__Get(a0, a1);  // table24_find_by_id
@@ -403,6 +407,8 @@ extern u8 saveram_battle[] asm("saveram_battle");
 W248Tbl* YS__SAVERAM_BATTLE__get_partram(void*) asm("YS__SAVERAM_BATTLE__get_partram");
 s32 func_001a3570(u32) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
+// Returns how many of item `id` the player has; `mode` picks whether party-member
+// equipped items are counted too (probably). Capped at the item's maximum.
 s32 YS__ITEM__GetNum(u32 id, s32 mode) asm("YS__ITEM__GetNum");
 s32 YS__ITEM__GetNum(u32 id, s32 mode) {
     s32 cnt = 0;

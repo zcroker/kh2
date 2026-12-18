@@ -108,6 +108,7 @@ void record408_alloc_init(s32) asm("record408_alloc_init");
 // record408_alloc_init
 void DelArr278(void*) asm("_ZdaPv");
 void LoadDataFree278(...) asm("_ZdlPv");
+// Exits a menu screen: frees its arrays and loaded data.
 void Exit278() asm("_ZN2Tz10MenuCursor4ExitEv");
 void Exit278() {
     s32 i;

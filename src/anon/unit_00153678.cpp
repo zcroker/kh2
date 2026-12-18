@@ -55,6 +55,7 @@ extern OutEnt1941* pointlight_work asm("pointlight_work");
 void pointlight_set_attenuation(f32, f32, f32) asm("pointlight_set_attenuation");
 void pointlight_set_color_index(OutEnt1941*, s32) asm("pointlight_set_color_index");
 void pointlight_apply_mask(void*) asm("pointlight_apply_mask");
+// Initialises a point light from header `h`: position, attenuation, colour and mask.
 /*TARGET 00153678*/
 void pointlight_init(InHdr1941* h, void* p, Al1941* al) asm("pointlight_init");
 void pointlight_init(InHdr1941* h, void* p, Al1941* al) {

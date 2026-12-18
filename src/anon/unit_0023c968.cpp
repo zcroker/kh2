@@ -195,6 +195,8 @@ void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 void func_00236830(s32) asm("func_00236830");
 void YI__SEQUENCE__Draw(O265*) asm("YI__SEQUENCE__Draw");
 void YI__IMAGE__ResetGS(void) asm("YI__IMAGE__ResetGS");
+// Draws a layout: clears the image cache, then draws each of its sequence objects at the
+// layout offset, and resets the GS state.
 /*TARGET 0023cc18*/
 void YI__LAYOUT__Draw(P265* p) asm("YI__LAYOUT__Draw");
 void YI__LAYOUT__Draw(P265* p) {
@@ -344,6 +346,8 @@ Thr49* func_00102c18__79184(s32, s32, void*) asm("func_00102c18");
 Thr49* func_00102788(u32, s32, s32, void*) asm("func_00102788");
 void func_0023cf60(void) asm("func_0023cf60");
 void func_0023cdd8(void) asm("func_0023cdd8");
+// Creates a pad vibration from header `h`: picks a free slot, copies its pattern and
+// starts it unless the game mode blocks vibration. Returns the slot id.
 /*TARGET 0023cde8*/
 s32 YI__VIBRATION__Create(Hdr49* h) asm("YI__VIBRATION__Create");
 s32 YI__VIBRATION__Create(Hdr49* h)

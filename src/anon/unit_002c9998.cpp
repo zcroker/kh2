@@ -270,6 +270,8 @@ void func_002c9f20(u32 a0) {
 namespace n002c9f60 {
 
 
+// Per-frame update of the world map landing info panel: when its 2D objects are no
+// longer registered, clears the image cache and resets its flags.
 void dk__WM_GLANDING_INFO__update(u8* wmGlandingInfo) asm("dk__WM_GLANDING_INFO__update");
 void dk__WM_GLANDING_INFO__update(u8* wmGlandingInfo) {
     u8* s1 = wmGlandingInfo;

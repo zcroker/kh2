@@ -1097,6 +1097,7 @@ L_c4:
 
 // 002edfd8 (was src/anon/auto80_199_queue.cpp)
 namespace n002edfd8 {
+// Unlinks menu widget `menuWidget` from its parent's child list and clears its links.
 /*TARGET 002edfd8*/
 void menu__Widget__unlink(MenuWidget* menuWidget, u32 a1) asm("_Z20menu__Widget__unlinkjj");
 void menu__Widget__unlink(MenuWidget* menuWidget, u32 a1) {  // list_unlink_and_clear

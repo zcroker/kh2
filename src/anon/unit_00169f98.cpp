@@ -695,6 +695,8 @@ static inline bool isC(W2044Obj* o) { return t352a(o) || t352b(o); }
 static inline bool isB(W2044Obj* o) { return isC(o) || t352c(o); }
 static inline bool qbit(W2044Obj* o) { return o->q->bit; }
 static inline bool notB(W2044Obj* o) { return !isB(o); }
+// Post-update of every object: applies turns and movement results, and special per-
+// object flags after its main update.
 /*TARGET 0016a9b8*/
 void YS__OBJ___OVR_post_exec(W2044Obj* o) asm("YS__OBJ___OVR_post_exec");
 void YS__OBJ___OVR_post_exec(W2044Obj* o) {
@@ -1427,6 +1429,8 @@ Cam16b* kn__getCamera(s32) asm("kn__getCamera");
 Obj16b* YS__OBJ__Each(Obj16b*) asm("YS__OBJ__Each");
 s32 func_0016a020(Obj16b*) asm("func_0016a020");
 QV16b* YS__OBJ__get_pos(Obj16b*) asm("YS__OBJ__get_pos");
+// Finds the object of `kind` closest to the camera's view direction from `pos` (probably
+// for targeting). Returns the object or 0.
 /*TARGET 0016b8b8*/
 Obj16b* YS__OBJ__SearchByCamera(s32 kind, const QV16b* pos) asm("YS__OBJ__SearchByCamera");
 Obj16b* YS__OBJ__SearchByCamera(s32 kind, const QV16b* pos) {

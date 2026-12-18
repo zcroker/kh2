@@ -828,6 +828,8 @@ extern s32 D_003417d0 asm("D_003417d0");
 s32 kn__Friend__is_active_enemy_target(W1886Arg*) asm("kn__Friend__is_active_enemy_target");
 f32 YS__MOTION__get_length(void*, s32) asm("YS__MOTION__get_length");
 void friend_obj_list_push(s32) asm("friend_obj_list_push");
+// Notifies the player of a party member event `mode`: pushes the member to the object
+// list and works out motion lengths.
 /*TARGET 00112ab8*/
 void kn__Friend__notify_player(s32 mode, W1886Arg* arg) asm("kn__Friend__notify_player");
 void kn__Friend__notify_player(s32 mode, W1886Arg* arg)
@@ -1010,6 +1012,8 @@ void W283_set_obj(W283_Tgt*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi")
 void* YS__TARGET__each(W283_Tgt*, void*) asm("YS__TARGET__each");
 s32 W283_can_attack(W283_Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 void YS__COLLISION__set(W283_TI*, void*, void*) asm("YS__COLLISION__set");
+// Sets a party member's attack target to the nearest attackable enemy from `from` that
+// is closer than `best`; writes it to `out`.
 /*TARGET 00112df0*/
 void kn__Friend__setAttackTarget(void* obj, W283_Tgt* out, W283_Q* from, f32 best) asm("kn__Friend__setAttackTarget");
 void kn__Friend__setAttackTarget(void* obj, W283_Tgt* out, W283_Q* from, f32 best) {

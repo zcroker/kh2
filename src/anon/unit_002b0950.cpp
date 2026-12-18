@@ -221,6 +221,8 @@ void Tz__JmPuzzle__UpdatePiece(s32) asm("Tz__JmPuzzle__UpdatePiece");
 void Tz__JmPuzzle__HideCursor(s32) asm("Tz__JmPuzzle__HideCursor");
 // 0x00281fe0: definition moved into src/anon/unit_00281cf0.cpp
 static inline void w322_setbit(u32* p, u32 n) { p += n >> 5; *p |= 1 << (n & 31); }
+// Handles choosing a piece on the Journal puzzle page: shows or hides the cursor and
+// updates the piece and its bits by the flags `fl`.
 /*TARGET 002b0fc8*/
 void Tz__JmPuzzle__PieceSel(u32 fl) asm("Tz__JmPuzzle__PieceSel");
 void Tz__JmPuzzle__PieceSel(u32 fl) {
@@ -512,6 +514,8 @@ extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern Ent2b1* jm_puzzle_image_info asm("jm_puzzle_image_info");
 extern s32 D_00374c9c asm("D_00374c9c");
 extern s32 D_00374ca0 asm("D_00374ca0");
+// Refreshes the puzzle list on the Journal puzzle page with each puzzle's name and
+// new/seen state.
 /*TARGET 002b1850*/
 void Tz__JmPuzzle__UpdateSelList(void) asm("Tz__JmPuzzle__UpdateSelList");
 void Tz__JmPuzzle__UpdateSelList(void) {

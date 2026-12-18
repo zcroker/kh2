@@ -178,6 +178,8 @@ void YS__LIGHTCYCLE__create_seq_sides(S1ce*, s32) asm("YS__LIGHTCYCLE__create_se
 s32 YS__BTLOBJ__is_damage_motion(u8*) asm("YS__BTLOBJ__is_damage_motion");
 void YS__LIGHTCYCLE__check_turn(S1ce*, u8*, u32) asm("YS__LIGHTCYCLE__check_turn");
 extern u8* ys_player asm("ys_player");
+// Light cycle state step: builds the side sequence, handles damage motions and checks
+// for turns.
 void wt_001ce930(S1ce*) asm("_Z20YS__LIGHTCYCLE__execjjjj");
 void wt_001ce930(S1ce* s) {
     s32 on = 2;
@@ -319,6 +321,7 @@ void func_001cec28() {
 
 // ---- 001cec70 from src/anon/auto80_199_queue.cpp
 namespace n001cec70 {
+// Queues a light cycle request with the given side flags `sides` and values `a0`/`a2`.
 void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) asm("_Z23YS__LIGHTCYCLE__requestjjj");
 void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) {
     u32 p = ys_lightcycle_instance;

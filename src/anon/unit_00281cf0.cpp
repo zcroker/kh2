@@ -250,6 +250,8 @@ extern W322Pr D_003741b0[] asm("D_003741b0");
 s32 find_halfword_index(u32, s32) asm("find_halfword_index");
 // find_halfword_index
 s32 func_002811b0(u32, s32) asm("func_002811b0");
+// Returns the item type mask for item `a1` of party member `m`: which equipment kinds
+// (weapon, armor, accessory, item) it can go in.
 /*TARGET 00281fe0*/
 u32 Tz__ItemInfo__GetItemTypeMask(u8* o, s32 a1, s32 m) asm("Tz__ItemInfo__GetItemTypeMask");
 u32 Tz__ItemInfo__GetItemTypeMask(u8* o, s32 a1, s32 m) {

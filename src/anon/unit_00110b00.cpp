@@ -457,6 +457,8 @@ void kn__Friend__battleAction(Fr1112a8*) asm("kn__Friend__battleAction");
 void kn__Friend__followPlayer(Fr1112a8*) asm("kn__Friend__followPlayer");
 void kn__Friend__adjustSpeed(Fr1112a8*) asm("kn__Friend__adjustSpeed");
 void func_00140dc0(void) asm("func_00140dc0");
+// Normal per-frame update of a party member: updates its target and emergency target,
+// rolls whether to use magic and sets its state and facing.
 /*TARGET 001112a8*/
 void kn__Friend__normal_exec(Fr1112a8* o) asm("kn__Friend__normal_exec");
 void kn__Friend__normal_exec(Fr1112a8* o)

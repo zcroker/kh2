@@ -160,6 +160,8 @@ void YS__UNIT__Activate(s8* k) {
         if (ys_unit_pool[i].key == key) ys_unit_pool[i].activate();
 }
 
+// Runs the unit task for each battle object that exists: copies its position and draws
+// it.
 void YS__UNIT__ExecTask(void) {
     u8* n = 0;
     while ((n = YS__BTLOBJ__Each(n)) != 0) {

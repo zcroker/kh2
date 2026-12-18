@@ -39,6 +39,7 @@ namespace n0023e5d0 {
 // 0x0011ea98: definition moved into src/anon/unit_0011c128.cpp
 
 void kn__ModelObj__setDefaultTexanm(u32 a0, u32 a1) asm("_Z30kn__ModelObj__setDefaultTexanmjj");
+// Sets up a menu model slot: random idle frame time and its default texture animation.
 /*TARGET 0023e5d0*/
 void func_0023e5d0(void* a0, u32 a1, void* a2) asm("_Z13func_0023e5d0PvjS_");
 void func_0023e5d0(void* a0, u32 a1, void* a2) {
@@ -845,6 +846,8 @@ void entry_set_field68(Snd23*, u32) asm("entry_set_field68");
 void func_001395e8(Snd23*) asm("func_001395e8");
 void func_00139610(Snd23*) asm("func_00139610");
 void func_00139638(Snd23*) asm("func_00139638");
+// Creates a layout message: sets its layout and sequence numbers, text, colour and voice
+// bank.
 /*TARGET 0023f1e0*/
 void Tz__LayMsg__create(Snd23* p, u32 a1, u32 bank, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3) asm("Tz__LayMsg__create");
 void Tz__LayMsg__create(Snd23* p, u32 a1, u32 bank, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3)

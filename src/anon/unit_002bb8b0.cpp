@@ -45,6 +45,8 @@ s32 SE3D__checkVolume(u8* p) {
 
 // 002bb950 (from src/anon/auto80_199_queue.cpp)
 namespace n002bb950 {
+// Works out the volume of a polygon sound source from the listener's distance to its
+// polygon.
 void se3d_polygon_se_calc(u32 se3dNodeArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("se3d_polygon_se_calc");
 void se3d_polygon_se_calc(u32 se3dNodeArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a1;

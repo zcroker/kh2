@@ -728,6 +728,7 @@ static inline void nrm(V4b* v) {
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 
+// Builds rotation matrix `m` around axis `a` by angle `ang`. Returns `m`.
 f32* ys_math_axis_angle_matrix(f32* m, f32* a, f32 ang) {
     V4b v;
     v.x = a[0]; v.y = a[1]; v.z = a[2];

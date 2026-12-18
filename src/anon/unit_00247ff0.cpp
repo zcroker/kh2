@@ -383,6 +383,8 @@ s32 Tz__MenuSound__is_current_se(s32) asm("Tz__MenuSound__is_current_se");
 void Tz__MUMI__SetupSel() asm("Tz__MUMI__SetupSel");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Top-level control of the MUMI pause screen: handles the cursor and selection, runs all
+// its parts and creates the new marks.
 /*TARGET 002489d8*/
 void Tz__MUMI__CtrlTop() asm("Tz__MUMI__CtrlTop");
 void Tz__MUMI__CtrlTop() {

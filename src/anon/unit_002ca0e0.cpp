@@ -293,6 +293,8 @@ void func_002cac40(s32) asm("func_002cac40");
 void func_002ca5b8(WMGlanding*) asm("func_002ca5b8");
 void func_002ca0a8(void) asm("func_002ca0a8");
 
+// Handles input on the world map gummi landing menu: plays the pad sound and moves to
+// the chosen landing point.
 void dk__WM_GLANDING__select(WMGlanding* p) asm("dk__WM_GLANDING__select");
 void dk__WM_GLANDING__select(WMGlanding* p) {
     s32 a = select_update_input((void*)p->select);
@@ -348,6 +350,8 @@ void func_002ca5b8(WMGlanding* a0) {
 namespace n002ca630 {
 
 
+// Opens the world map gummi landing menu: clears the image cache, sets up the layout and
+// selector and starts the info panel.
 void func_002ca630(WMGlanding* a0) asm("func_002ca630");
 void func_002ca630(WMGlanding* a0) {
     WMGlanding* s0 = a0;

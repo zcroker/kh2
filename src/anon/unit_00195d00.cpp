@@ -179,6 +179,8 @@ void func_001a1a50(Obj196*, s32) asm("func_001a1a50");
 s32 YS__SHEET__is_mpdrive(Obj196*) asm("YS__SHEET__is_mpdrive");
 s32 func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8c10(s32, s32) asm("func_001a8c10");
+// Recovers the party at a save point: fills HP and MP (or the Drive gauge) for each
+// member.
 void YS__SAVEPOINT__recover(Self* self) asm("YS__SAVEPOINT__recover");
 void YS__SAVEPOINT__recover(Self* self) {
     s32 g = func_001a8bd0(-1);

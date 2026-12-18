@@ -741,6 +741,8 @@ extern "C" s32 Ts__CheckCancel(u8*);
 s32 h_0017cb48(void*, void*) asm("YS__ACTION_JUMP__is_change_fall_motion");
 extern f32* ys_pref_player asm("ys_pref_player");
 
+// Skateboard rail step: checks for the end of the rail edge and cancel input; when
+// leaving the rail, starts the jump timers and stops the trick score.
 void rail_2ec248(void** c, u8* o) {
     Ts__CheckEdge(o);
     if (Ts__CheckCancel(o)) return;

@@ -1522,6 +1522,8 @@ struct Obj
 };
 void func_00138c10(Sub *, s32) asm("_ZN2dk6Sprite6setNumEi");
 void dk__INFORMATION_WINDOW__init(Obj *, s32) asm("dk__INFORMATION_WINDOW__init");
+// Sets the text of an information window to message `x` (probably re-inits the window if
+// needed).
 /*TARGET 00150940*/
 void dk__INFORMATION_WINDOW__setMessage(Obj *o, s32 x) asm("dk__INFORMATION_WINDOW__setMessage");
 void dk__INFORMATION_WINDOW__setMessage(Obj *o, s32 x)
@@ -1570,6 +1572,8 @@ void func_00150b68(u8*) asm("func_00150b68");
 struct NoTail7 { ~NoTail7() {} };
 struct Fl7 { u32 busy : 1; u32 alt : 1; u32 rest : 30; };
 struct Obj7 { u8 pad[972]; Fl7 fl; };
+// Per-frame update of an information window: runs the base update, scrolls the text,
+// clips it and handles the wait timer.
 /*TARGET 00150a18*/
 void dk__INFORMATION_WINDOW__update(u8* p) asm("dk__INFORMATION_WINDOW__update");
 void dk__INFORMATION_WINDOW__update(u8* p)
@@ -2432,6 +2436,8 @@ void YI__SEQUENCE__SetNumber(u8*, u32) asm("YI__SEQUENCE__SetNumber");
 void dk__GET_MUNNY__initNumber(u8*) asm("dk__GET_MUNNY__initNumber");
 u32 func_0023aa78(u8*) asm("func_0023aa78");
 void dk__INFO_BASE__create(u8*, u32, u32, u32, u32, u32) asm("dk__INFO_BASE__create");
+// Creates the "munny got" counter display, or adds the amount to the one already shown:
+// creates its sprite and sequence under the HUD parent.
 /*TARGET 00151df0*/
 void dk__GET_MUNNY__create(u32 a, u32 b, u32, u32) asm("_Z21dk__GET_MUNNY__createjjjj");
 void dk__GET_MUNNY__create(u32 a, u32 b, u32, u32) {

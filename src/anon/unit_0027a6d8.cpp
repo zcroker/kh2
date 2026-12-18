@@ -456,6 +456,8 @@ I27* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__CmAbility__UpdateGauge(s32) asm("Tz__CmAbility__UpdateGauge");
+// Puts the camp menu Abilities page cursor back on its default ability for the current
+// party member and updates the AP gauge.
 /*TARGET 0027afe0*/
 void Tz__CmAbility__SetIndiAbilityDefaultPos(void) asm("Tz__CmAbility__SetIndiAbilityDefaultPos");
 void Tz__CmAbility__SetIndiAbilityDefaultPos(void) {
@@ -1022,6 +1024,8 @@ void sp_sop(void*, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 s32 jm_gd(u32) asm("_ZN2Tz8JmReport7GetDataEj");
 void cm_csci(void*) asm("_ZN2Tz5CmTop18CreateShortCutInfoEPN2dk6SpriteE");
 void cm_lsci(void) asm("_ZN2Tz5CmTop17LeaveShortCutInfoEv");
+// Updates which entries of the camp menu Abilities top list are active and shown for the
+// current party member; `flag` probably forces the update.
 /*TARGET 0027bd40*/
 void Tz__CmAbility__UpdateTopSelActive(void* p, u8 flag) asm("Tz__CmAbility__UpdateTopSelActive");
 void Tz__CmAbility__UpdateTopSelActive(void* p, u8 flag) {

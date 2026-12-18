@@ -102,6 +102,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 struct E2b3b78 { s32 flags; u8 pad[32]; };
 extern E2b3b78* jm_puzzle_image_info asm("jm_puzzle_image_info");
 s32 func_00287bc0() asm("func_00287bc0");
+// Tests whether puzzle entry `a` may be chosen on the Journal puzzle page (its completed
+// flag). Returns nonzero if it can be selected.
 /*TARGET 002b3b78*/
 s32 Tz__JmPuzzle__SelCheck(s32 a) asm("Tz__JmPuzzle__SelCheck");
 s32 Tz__JmPuzzle__SelCheck(s32 a) {
@@ -1233,6 +1235,7 @@ u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 u32 func_0028acc8(u32) asm("func_0028acc8");
 u32 func_0028be58(u32) asm("func_0028be58");
 void func_002b5a20() asm("func_002b5a20");
+// Tests whether the selector/list base still has a live list.
 /*TARGET 002b55e0*/
 void CmSLBase_isExistList() asm("_ZN2Tz8CmSLBase11isExistListEv");
 void CmSLBase_isExistList() {

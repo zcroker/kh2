@@ -226,6 +226,8 @@ struct Obj128b38 { u32 x; Hdr128b38* h; };
 struct Out128b38 { u8 pad[0x1c]; V4w1992* a; V4w1992* b; V4w1992* c; };
 void kn__MotionPrototype0__getTimeIndex(Obj128b38*, s32*, s32*) asm("kn__MotionPrototype0__getTimeIndex");
 f32 kn__MotionPrototype0__calcFcurveValue(Obj128b38*, Key128b38*, s32, s32, f32) asm("kn__MotionPrototype0__calcFcurveValue");
+// Evaluates each curve of a prototype motion at time `t` and writes the values into the
+// channels of `out`.
 /*TARGET 00128b38*/
 void kn__MotionPrototype0__setFcurveValue(Obj128b38* o, Out128b38* out, f32 t) asm("kn__MotionPrototype0__setFcurveValue");
 void kn__MotionPrototype0__setFcurveValue(Obj128b38* o, Out128b38* out, f32 t) {

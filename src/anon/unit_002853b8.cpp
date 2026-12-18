@@ -137,6 +137,8 @@ void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void func_00288f48(void*, s32, s32, s32, s32) asm("func_00288f48");
 void func_0028af28(void*, s32) asm("func_0028af28");
+// Creates an ending confirm window with its message text and selector; `flag` picks the
+// variant (probably).
 /*TARGET 002854d8*/
 void Tz__Ending__CreateWin(void* p, u8 flag) asm("Tz__Ending__CreateWin");
 void Tz__Ending__CreateWin(void* p, u8 flag) {

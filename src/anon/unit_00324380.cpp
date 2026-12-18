@@ -27,6 +27,7 @@
 
 // 00324380 (was src/anon/auto80_199_queue.cpp)
 namespace n00324380 {
+// Constructor of a 4x2 grid of sprite message text cells.
 /*TARGET 00324380*/
 void sprite_message_grid_4x2_ctor(u32 self) asm("_Z28sprite_message_grid_4x2_ctorj");
 void sprite_message_grid_4x2_ctor(u32 self) {
@@ -57,6 +58,7 @@ void sprite_message_grid_4x2_ctor(u32 self) {
 
 // 00324448 (was src/anon/auto80_199_queue.cpp)
 namespace n00324448 {
+// Constructor of a 10x2 grid of sprite message text cells.
 /*TARGET 00324448*/
 void sprite_message_grid_10x2_ctor(u32 self) asm("_Z29sprite_message_grid_10x2_ctorj");
 void sprite_message_grid_10x2_ctor(u32 self) {

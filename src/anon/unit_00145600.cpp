@@ -65,6 +65,9 @@ void zero_one_word(void*) asm("zero_one_word");
 void func_001447c0(u8*, f32, f32, f32, f32, f32, f32) asm("func_001447c0");
 void dk__OctDrawFile__setGroupMask(Ob_5680*, s32) asm("dk__OctDrawFile__setGroupMask");
 void dk__OctDrawFile__clearNodeObjDrawList(Ob_5680*) asm("dk__OctDrawFile__clearNodeObjDrawList");
+// Constructor of the map draw file: sets up its projection, camera and model sprite,
+// reads the octree header `h`, sets the group mask and clears the draw caches. `flag`
+// and `a3` are probably load options.
 /*TARGET 00145680*/
 void dk__OctDrawFile__OctDrawFile_2(Ob_5680* o, Hd_5680* h, u8 flag, s32 a3) asm("dk__OctDrawFile__OctDrawFile_2");
 void dk__OctDrawFile__OctDrawFile_2(Ob_5680* o, Hd_5680* h, u8 flag, s32 a3) {
@@ -211,6 +214,8 @@ static inline void el5(u8* e) {
         goto top3;
     }
 }
+// Destructor of a map draw-list helper: restores the vtables of its two embedded sprite
+// members and destroys them.
 void func_001459e0(u8* t) {
     NoTail nt;
     if (t + 3168 != 0) {
@@ -1110,6 +1115,7 @@ void dk_octdrawfile_push_draw_entry(Tree6*, Node6*) asm("dk_octdrawfile_push_dra
 void dk__OctDrawFile__insertDrawObject(Tree6* t, Node6* n, u8 flag) asm("_Z33dk__OctDrawFile__insertDrawObjectjjjj");
 static inline __attribute__((always_inline)) u32* StP6(Tree6* t, s32 i) { return &t->st[i].f; }
 #define ST6(t) (*StP6((t), (t)->cur))
+// Adds an octree node and its children to the draw list when visible (recursive).
 /*TARGET 00146f28*/
 void dk__OctDrawFile__insertDrawObject(Tree6* t, Node6* n, u8 flag) asm("_Z33dk__OctDrawFile__insertDrawObjectjjjj");
 void dk__OctDrawFile__insertDrawObject(Tree6* t, Node6* n, u8 flag)

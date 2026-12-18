@@ -209,6 +209,8 @@ void Ti__MGOarashiGimObj__force_destroy(Act2d6*) asm("Ti__MGOarashiGimObj__force
 f32 fabsf(f32) asm("fabsf");
 // fabsf
 static inline u8 pos2d6(Act2d6* t) { return 0.0f < t->f2780; }
+// Handles damage to Pooh in the Oarashi minigame: separates him from the gimmick and
+// sends him flying, destroying the gimmick when needed.
 /*TARGET 002d6750*/
 void Ti__MGOarashiPo___OVR_exec_damage(Act2d6* a, Ctx2d6* c) asm("Ti__MGOarashiPo___OVR_exec_damage");
 void Ti__MGOarashiPo___OVR_exec_damage(Act2d6* a, Ctx2d6* c) {

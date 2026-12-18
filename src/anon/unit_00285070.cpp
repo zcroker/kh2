@@ -106,6 +106,8 @@ void func_0028d5d0(s32) asm("func_0028d5d0");
 extern s32 ending_layout asm("ending_layout");
 extern s32 D_0035f2e0 asm("D_0035f2e0");
 extern u8 D_00374380[] asm("D_00374380");
+// Draws the ending screen: creates the menu cursor and light cursor and attaches them to
+// their parent.
 /*TARGET 002851e0*/
 void Tz__Ending__Draw(void) asm("Tz__Ending__Draw");
 void Tz__Ending__Draw(void) {

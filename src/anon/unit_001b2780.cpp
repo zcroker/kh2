@@ -755,6 +755,8 @@ void func_002fd188(void (*)(void)) asm("func_002fd188");
 W1651Vec* YS__OBJ__get_pos(W1651Actor*) asm("YS__OBJ__get_pos");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 void YS__OBJ__add_rot(W1651Actor*, f32) asm("YS__OBJ__add_rot");
+// Returns how much a rider object moves with the object it stands on (ride movement):
+// the change in the ride's matrix since last frame.
 /*TARGET 001b3428*/
 W1651Vec YS__OBJOCC__RIDE__get_movement(W1651Ref* ref, W1651Actor* act) asm("YS__OBJOCC__RIDE__get_movement");
 W1651Vec YS__OBJOCC__RIDE__get_movement(W1651Ref* ref, W1651Actor* act)
@@ -1075,6 +1077,8 @@ void YS__PATTERN__Convert(u32, Hit11*, Chr11*) asm("YS__PATTERN__Convert");
 void YS__ACT__damage(u8*, Hit11*) asm("YS__ACT__damage");
 void func_0016cce8(u32, s32, Hit11**, s32, s32) asm("func_0016cce8");
 void func_00186148(Chr11*, Hit11*) asm("func_00186148");
+// Handles damage to a Pierrot (Limit partner object, probably): adds combo hits, plays
+// the damage sound, sets the attacker and applies damage.
 /*TARGET 001b3d00*/
 void YS__PIERROT___OVR_exec_damage(Chr11* p, Hit11* h) asm("YS__PIERROT___OVR_exec_damage");
 void YS__PIERROT___OVR_exec_damage(Chr11* p, Hit11* h)
@@ -1242,6 +1246,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 YS__LEVELUP__AddExp(s32) asm("YS__LEVELUP__AddExp");
 void dk__Exp__print(V62*, s32, s32) asm("dk__Exp__print");
 void func_001c0890(u16) asm("func_001c0890");
+// Gives EXP from a defeated enemy `e` at `pos` (Pierrot partner case): adds it if
+// allowed, prints the EXP number and plays the sound.
 /*TARGET 001b4198*/
 void YS__PIERROT__AddExp(Obj62* o, u8* e, const V62* pos) asm("YS__PIERROT__AddExp");
 void YS__PIERROT__AddExp(Obj62* o, u8* e, const V62* pos)
@@ -1366,6 +1372,8 @@ void func_001c9780(u8*, f32) asm("func_001c9780");
 void YS__LIMIT__exec(Wk91*, s32) asm("YS__LIMIT__exec");
 void YS__FORM_LEVEL__CheckLimit(u8*, u32) asm("YS__FORM_LEVEL__CheckLimit");
 void func_0016cce8_106899(u32, s32, u32*, s32, s32) asm("func_0016cce8");
+// Starts Limit attack `id` from command element `e`: builds the Limit object, takes its
+// cost (Drive/MP) and plays its start sound.
 /*TARGET 001b4430*/
 void YS__LIMIT__Start(u32 id, u8* e) asm("YS__LIMIT__Start");
 void YS__LIMIT__Start(u32 id, u8* e)
@@ -1856,6 +1864,8 @@ void YS__MISSION_GAUGE__destroy(void*) asm("YS__MISSION_GAUGE__destroy");
 void YS__COMBOCOUNTER__dtor(void*) asm("YS__COMBOCOUNTER__dtor");
 void YS__VOICE__dtor_base(void*) asm("YS__VOICE__dtor_base");
 void func_001ddd88(void*) asm("func_001ddd88");
+// Destructor of a Limit attack: stops its effects and voice, updates the Limit score
+// table, releases the PAX effects and VM, and frees the gauge bar data.
 /*TARGET 001b4f40*/
 void YS__LIMIT__dtor2(u8* p) asm("YS__LIMIT__dtor2");
 void YS__LIMIT__dtor2(u8* p) {
@@ -1941,6 +1951,8 @@ void YS__EVENT__set_camera_target(u8*, u32) asm("YS__EVENT__set_camera_target");
 void YS__EVENT__start(u8*) asm("YS__EVENT__start");
 #define ID4(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
 static inline bool Valid13(u8* r) { return r && ((BarEntry*)r)->data; }
+// Starts the camera of a Limit attack: looks up the camera data named by `id` in the
+// Limit's bar file and starts it with the given flag and shake strength.
 /*TARGET 001b50e0*/
 void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake) asm("YS__LIMIT__camera_start");
 void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake)
@@ -2158,6 +2170,8 @@ u32 YS__LIMIT__can_end(u8* p) {
 
 // 001b5680 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5680 {
+// Tests whether a Limit attack may add time to its gauge (the mission gauge is not open
+// and its flag is set). Returns nonzero if so.
 /*TARGET 001b5680*/
 u32 YS__LIMIT__is_add_time(u32 limitArg) asm("_Z22YS__LIMIT__is_add_timej");
 u32 YS__LIMIT__is_add_time(u32 limitArg) {
@@ -2306,6 +2320,7 @@ void YS__LIMIT__start_effect(u8* p, u32 a1, u32 a2, u32 a3) {
 
 // 001b5918 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5918 {
+// Starts an animated effect of a Limit attack on `target` via its PAX effect.
 /*TARGET 001b5918*/
 u32 YS__LIMIT__AnmatrEffect(u32 target, u32 a1, u32 a2, u32 a3) asm("_Z23YS__LIMIT__AnmatrEffectjjjj");
 u32 YS__LIMIT__AnmatrEffect(u32 target, u32 a1, u32 a2, u32 a3) {
@@ -2471,6 +2486,8 @@ void* func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 s32 YS__FRIEND__can_sacrifice_leave(void*) asm("YS__FRIEND__can_sacrifice_leave");
 extern u8 D_00351ec0 asm("D_00351ec0");
+// Returns the status of a Limit command `ev` (usable, locked, no MP, party member not
+// available).
 /*TARGET 001b5b20*/
 s32 YS__LIMIT__GetCommandStatus(u8* self, u16* ev, s32 r) asm("YS__LIMIT__GetCommandStatus");
 s32 YS__LIMIT__GetCommandStatus(u8* self, u16* ev, s32 r) {
@@ -2778,6 +2795,8 @@ static inline __attribute__((always_inline)) bool isB(u32 f) {
 yes: r = true;
 no: return r;
 }
+// Constructor of a Drive form change for owner `o` to form `id`: allocates the form's
+// sheet parts, sets the flags and creates the form change thread.
 /*TARGET 001b60e0*/
 void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("YS__CHANGEFORM__CHANGEFORM");
 void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) {
@@ -2844,6 +2863,8 @@ yes: r = true;
 no: return r;
 }
 void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("_Z21YS__CHANGEFORM__beginjjjj");
+// Starts a Drive form change for owner `o` to form `id`: allocates the form's sheet
+// parts, sets the flags (also when jumping) and creates the form change thread.
 /*TARGET 001b6298*/
 void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("_Z21YS__CHANGEFORM__beginjjjj");
 void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) {
@@ -2879,6 +2900,8 @@ out:
 
 // 001b6450 (was src/anon/auto80_199_queue.cpp)
 namespace n001b6450 {
+// Ends a Drive form change: removes the form's light and blur, returns sacrificed party
+// members and destroys the change-form object `changeForm`.
 /*TARGET 001b6450*/
 void YS__CHANGEFORM__release(u32 a0) asm("_Z23YS__CHANGEFORM__releasej");
 void YS__CHANGEFORM__release(u32 changeForm) {

@@ -513,6 +513,8 @@ W1985Pl* func_002d1260(void) asm("func_002d1260");
 void YS__PRIZEEFFECT_PO__play_se(W1985Self*) asm("YS__PRIZEEFFECT_PO__play_se");
 bool minigame_current_call_slot32_thunk(W1985Self*) asm("minigame_current_call_slot32_thunk");
 void func_001caee0(void*) asm("func_001caee0");
+// Moves a rotating "po_06" minigame prize: turns and moves it toward the player, checks
+// for pickup and plays the sound.
 u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_move_po06_rotjjjj");
 u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
 {
@@ -800,6 +802,8 @@ static inline __attribute__((always_inline)) f32 nrm(V4* v) {
         : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
+// Moves a "po_08" minigame prize: flies it in an arc toward the player, checks for
+// pickup and plays the pickup sound.
 s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) asm("YS__PRIZEEFFECT_PO__phase_move_po08");
 s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
     if (o->t >= o->f60) {

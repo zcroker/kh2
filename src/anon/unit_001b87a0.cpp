@@ -82,6 +82,7 @@ extern Q18 ys_worldflag_bits asm("ys_worldflag_bits");
 s32 func_001b8958(s32) asm("func_001b8958");
 u8* YS__WORLDFLAG__Get(s32) asm("YS__WORLDFLAG__Get");
 s32 func_00181550(void) asm("func_00181550");
+// Sets world flag `code` (queues the change if the flag is not set yet).
 void YS__WORLDFLAG__Set(s32 code) asm("YS__WORLDFLAG__Set");
 void YS__WORLDFLAG__Set(s32 code)
 {
@@ -576,6 +577,7 @@ struct O1b9 { u8 pad[2228]; O1b9* next; u8 pad2[245]; u8 prio; };
 struct List1b9 { O1b9* head; O1b9* tail; };
 extern List1b9 ys_obj_list asm("ys_obj_list");
 static inline O1b9* Next1b9(O1b9* n) { if (!n) return ys_obj_list.head; return n->next; }
+// Links an object into the object task list, sorted by priority.
 void YS__OBJ__link(O1b9* o) asm("YS__OBJ__link");
 void YS__OBJ__link(O1b9* o) {
     O1b9* prev = 0;

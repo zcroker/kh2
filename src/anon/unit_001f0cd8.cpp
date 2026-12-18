@@ -429,6 +429,8 @@ namespace n001f1408 {
 
 /* hand-written VU0 spline interpolation */
 extern f32 D_003590a0[4] asm("D_003590a0");
+// Evaluates a spline segment at `t` with VU0 code and writes the point to `out`; `a` and
+// `b` are the control points.
 /*TARGET 001f1408*/
 void shipoly_spline_eval(f32* out, u8* a, u8* b, f32 t) asm("shipoly_spline_eval");
 void shipoly_spline_eval(f32* out, u8* a, u8* b, f32 t) {

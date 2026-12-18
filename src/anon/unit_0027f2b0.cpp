@@ -884,6 +884,8 @@ u32 gumipause_is_exist_advice_gra() asm("gumipause_is_exist_advice_gra");
 void clear_global_call6() asm("clear_global_call6");
 void format_gumi_advice_path(void*, s32) asm("format_gumi_advice_path");
 void Tz__CMData__BackRead(u32, void*) asm("Tz__CMData__BackRead");
+// Checks for pending load requests of the Gummi Ship pause menu: when an advice image is
+// needed and not loaded yet, builds its path and starts reading it.
 /*TARGET 00280458*/
 void GumiPause::ChkLoadRequest() {
     u8 buf[64];

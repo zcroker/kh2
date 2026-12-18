@@ -283,6 +283,8 @@ s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void cmparty_fade_out_warning_win(void) asm("cmparty_fade_out_warning_win");
 void func_00287c00(s32) asm("func_00287c00");
+// Handles the info window of the camp menu Party page: runs the control, the warning
+// window and the second selection.
 /*TARGET 0026c9f0*/
 void Tz__CmParty__CtrlInfo(void) asm("Tz__CmParty__CtrlInfo");
 void Tz__CmParty__CtrlInfo(void) {
@@ -1421,6 +1423,8 @@ void record408_alloc_init(s32) asm("record408_alloc_init");
 // record408_alloc_init
 void func_0028d5d0(void*) asm("func_0028d5d0");
 void PauseTaskUpdate_impl(void) asm("_ZN2Tz15PauseTaskUpdateEv");
+// Per-frame update of the camp menu Party page: runs the selector, creates the cursor
+// and leaves the page when done.
 /*TARGET 0026e940*/
 void PauseTaskUpdate_impl(void) asm("_ZN2Tz15PauseTaskUpdateEv");
 void PauseTaskUpdate_impl(void) {

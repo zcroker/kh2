@@ -334,6 +334,8 @@ void func_0028dcc0(u8*, Sc*) asm("func_0028dcc0");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_0028af28(void*, s32) asm("func_0028af28");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Builds the selector of the CANA pause screen: adds its items, offsets and current
+// position.
 /*TARGET 002515a0*/
 void Tz__CANA__SetupSel(void) asm("Tz__CANA__SetupSel");
 void Tz__CANA__SetupSel(void) {
@@ -1322,6 +1324,8 @@ u32 func_0023aa98(u8*) asm("func_0023aa98");
 u32 Tz__MenuUtil__GetAlignType(u32) asm("Tz__MenuUtil__GetAlignType");
 // mod10_classify_012
 s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
+// Sets the message text of the ALCA pause screen: gets the message string and its
+// alignment and puts it into the text sequence.
 /*TARGET 00252e50*/
 void Tz__ALCA__SetMess(void) asm("Tz__ALCA__SetMess");
 void Tz__ALCA__SetMess(void)

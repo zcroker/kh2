@@ -800,6 +800,8 @@ void Ti__Afp__calc_all_matrix(s32, f32) asm("Ti__Afp__calc_all_matrix");
 W291Mtx2d Ti__Afp__calc_node_world_matrix(s32, u8, s32) asm("Ti__Afp__calc_node_world_matrix");
 void Ti__MGHachimitsu__calc_player_center_matrix(W291O2d*) asm("Ti__MGHachimitsu__calc_player_center_matrix");
 void func_002d84a8_w(W291O2d* o) asm("_Z22Ti__MGHachimitsu__execi");
+// Per-frame update of the honey hunt minigame: runs object appearance, minigame
+// commands, player special motions and the path animation.
 /*TARGET 002d84a8*/
 void func_002d84a8_w(W291O2d* o) asm("_Z22Ti__MGHachimitsu__execi");
 void func_002d84a8_w(W291O2d* o)
@@ -863,6 +865,8 @@ s32 Ti__MGHachimitsu__demo_is_end(P2d86*) asm("Ti__MGHachimitsu__demo_is_end");
 void Ti__MGHachimitsu__reset_course(P2d86*, s32, s32) asm("Ti__MGHachimitsu__reset_course");
 void func_001991a8_2d8670(s32, s32) asm("YS__SIGNAL__Call");
 void func_002d8670_(s32) asm("_Z27Ti__MGHachimitsu__post_execi");
+// Honey hunt minigame step: when the demo ends, resets the course and updates the played
+// frames.
 /*TARGET 002d8670*/
 void func_002d8670_(s32 a) asm("_Z27Ti__MGHachimitsu__post_execi");
 void func_002d8670_(s32 a)

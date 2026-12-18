@@ -684,6 +684,8 @@ extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
+// Builds the synthesis page of Jiminy's Journal: creates the selector history and cover
+// and fills the selector with the synthesis entries.
 /*TARGET 002a6a50*/
 void Tz__JmSynthe__Setup(void) asm("Tz__JmSynthe__Setup");
 void Tz__JmSynthe__Setup(void) {

@@ -289,6 +289,7 @@ void YS__COLLISION__set(B32*, u8*, u32) asm("YS__COLLISION__set");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 u8* func_0016bba8(u8*, s32, u8*) asm("func_0016bba8");
 struct Find30 { s32 idx; VB30* target; };
+// Script trap: finds the target object's part that is nearest to a point.
 /*TARGET 002e7d20*/
 void Ts__trap_obj_near_parts(Find30* f) asm("Ts__trap_obj_near_parts");
 void Ts__trap_obj_near_parts(Find30* f)

@@ -38,6 +38,8 @@ u8* wlds_find(s32) asm("wlds_find");
 void func_002c3da0(u8*) asm("func_002c3da0");
 void func_002c8648(void) asm("func_002c8648");
 struct W254S10 { s16 h[5]; };
+// Handles input on the world map landing menu: on a choice, works out the exit kind and
+// target and moves to the chosen world or story point.
 void dk__WM_LANDING__select(u8* wmLanding) asm("dk__WM_LANDING__select");
 void dk__WM_LANDING__select(u8* wmLanding) {
     s32 r = select_update_input((void*)((WmLanding*)wmLanding)->select);

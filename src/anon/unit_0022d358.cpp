@@ -881,6 +881,7 @@ void sa__EVENT__set_kage_seq(u32 evCmd) {
 
 // 0022e468 (was src/anon/auto80_199_queue.cpp)
 namespace n0022e468 {
+// Event command: turns IK on or off for an event object for the command's frame range.
 /*TARGET 0022e468*/
 void sa__EVENT__set_ik_seq(u32 evCmd) asm("_Z21sa__EVENT__set_ik_seqj");
 void sa__EVENT__set_ik_seq(u32 evCmd) {
@@ -1053,6 +1054,8 @@ void sa__EVENT__objScaleTaskFinalizer(void*) asm("sa__EVENT__objScaleTaskFinaliz
 void func_0022e728(void*) asm("func_0022e728");
 union W279H { s16 h; u8 c; };
 union W279P { f32* p; u8 c; };
+// Event command: scales an event object over time from its start frame, using a task to
+// interpolate.
 /*TARGET 0022e818*/
 void sa__EVENT__set_scale_seq(u8* s) asm("sa__EVENT__set_scale_seq");
 void sa__EVENT__set_scale_seq(u8* s) {
@@ -1375,6 +1378,8 @@ extern s32 sa_event_frame asm("sa_event_frame");
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 void ut_1c0d38(u32, u32, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
 struct S { u8 pad[4]; s16 h4; u8 p6[2]; s16 h8; s16 h10; s16 h12; s16 h14; s16 h16; };
+// Event command: attaches one object to another for a range of frames (the attach
+// sequence), once the start frame is reached.
 /*TARGET 0022f018*/
 void sa__EVENT__set_attach_seq(S* s) asm("sa__EVENT__set_attach_seq");
 void sa__EVENT__set_attach_seq(S* s) {
@@ -1409,6 +1414,8 @@ void sa__EVENT__set_attach_seq(S* s) {
 
 // 0022f200 (was src/anon/auto80_199_queue.cpp)
 namespace n0022f200 {
+// Event command: changes the background colour of an event object over the command's
+// frame range.
 /*TARGET 0022f200*/
 void sa__EVENT__set_bgcol_seq(u32 evCmd) asm("_Z24sa__EVENT__set_bgcol_seqj");
 void sa__EVENT__set_bgcol_seq(u32 evCmd) {
@@ -1654,6 +1661,8 @@ f32 func_00227c78(u8*) asm("func_00227c78");
 void YS__OBJ__reset_pos(void*, V22f) asm("YS__OBJ__reset_pos");
 void sa__EVENT__set_rot(void*, V22f*) asm("sa__EVENT__set_rot");
 extern E22f* sa_event_entry_pool asm("sa_event_entry_pool");
+// Event command: places a binary-set object at its start position and rotation when the
+// start frame is reached.
 /*TARGET 0022f7c0*/
 void sa__EVENT__set_bin_seq_posi(u8* s) asm("sa__EVENT__set_bin_seq_posi");
 void sa__EVENT__set_bin_seq_posi(u8* s) {

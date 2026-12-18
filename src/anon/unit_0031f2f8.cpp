@@ -682,6 +682,8 @@ void func_00239870(void*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(void*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
+// Full destructor of the tutorial window: tears down the page-turn sequence, frame and
+// parts, then the base window.
 /*TARGET 0031fc78*/
 void YS__WINDOW_TUTORIAL__dtor_complete(u8* p) asm("YS__WINDOW_TUTORIAL__dtor_complete");
 void YS__WINDOW_TUTORIAL__dtor_complete(u8* p) {
@@ -828,6 +830,8 @@ void func_0031fe88(void** p) {
 
 // 0031fec0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031fec0 {
+// Deleting destructor of a battle object (linkonce copy): destroys its attack, sound
+// effect and voice members.
 /*TARGET 0031fec0*/
 void func_0031fec0(u32 self) asm("_Z13func_0031fec0j");
 void func_0031fec0(u32 self) {
@@ -891,6 +895,8 @@ void func_0031ff88(void** p) {
 
 // 0031ffc0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ffc0 {
+// Destructor of a battle object (linkonce copy): destroys its attack, sound effect and
+// voice members, then the base object.
 /*TARGET 0031ffc0*/
 void func_0031ffc0(u32 self) asm("_Z13func_0031ffc0j");
 void func_0031ffc0(u32 self) {
@@ -1144,6 +1150,8 @@ void YS__BTLNPC__dtor_delete(u8* p) {
 
 // 003202d8 (was src/anon/auto80_199_queue.cpp)
 namespace n003202d8 {
+// Destructor of the Pierrot object: destroys its attack, sound effect and voice members,
+// then the base object.
 /*TARGET 003202d8*/
 void YS__PIERROT__dtor(u32 self) asm("_Z17YS__PIERROT__dtorj");
 void YS__PIERROT__dtor(u32 self) {
@@ -1174,6 +1182,8 @@ void YS__PIERROT__dtor(u32 self) {
 
 // 00320368 (was src/anon/auto80_199_queue.cpp)
 namespace n00320368 {
+// Deleting destructor of the Pierrot object: destroys its attack, sound effect and voice
+// members.
 /*TARGET 00320368*/
 void YS__PIERROT__dtor_delete(u32 self) asm("_Z24YS__PIERROT__dtor_deletej");
 void YS__PIERROT__dtor_delete(u32 self) {

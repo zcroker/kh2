@@ -177,6 +177,8 @@ u32 newgame_clear_save_area(void) {
 
 // 0023d438 (was src/anon/auto80_199_queue.cpp)
 namespace n0023d438 {
+// Constructor of the menu object array: sets up the projection, camera and sprite
+// packets for `count` menu objects. Returns the object pointer.
 /*TARGET 0023d438*/
 u32 Tz__MenuObj__MenuObj(void* a0, u32 count) asm("_Z20Tz__MenuObj__MenuObjPvj");
 u32 Tz__MenuObj__MenuObj(void* a0, u32 count) {
@@ -212,6 +214,8 @@ u32 Tz__MenuObj__MenuObj(void* a0, u32 count) {
 
 // 0023d4f8 (was src/anon/auto80_199_queue.cpp)
 namespace n0023d4f8 {
+// Constructs the shared menu work area: sets up the projection, camera and sprite
+// packets for `count` menu objects. Returns the work pointer.
 /*TARGET 0023d4f8*/
 u32 menubase_construct_work(void* a0, u32 count) asm("_Z23menubase_construct_workPvj");
 u32 menubase_construct_work(void* a0, u32 count) {

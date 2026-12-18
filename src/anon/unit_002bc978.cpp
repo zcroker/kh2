@@ -157,6 +157,8 @@ s32 se_bank_alloc_slots(u8* o, void* a, void* b, s32* out, u32* out2)
 
 // ---- 002bcb60 from src/anon/auto80_199_queue.cpp
 namespace n002bcb60 {
+// Assigns a sound effect bank to a free slot, looking it up by a two-word key. Returns
+// the slot.
 u32 se_bank_assign_slot_pair_key(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z28se_bank_assign_slot_pair_keyjjjjjjjj");
 u32 se_bank_assign_slot_pair_key(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a3;
@@ -227,6 +229,8 @@ void se_bank_reset_objects_to_slot30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
 
 // ---- 002bccd8 from src/anon/auto80_199_queue.cpp
 namespace n002bccd8 {
+// Assigns a sound effect bank to a free slot: looks up the bank id and sets the slot's
+// entry. Returns the slot.
 u32 se_bank_assign_slot(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19se_bank_assign_slotjjjjjjjj");
 u32 se_bank_assign_slot(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a3;
@@ -695,6 +699,9 @@ void transfer_request(void*, s32, void*, s32, s32, s32) asm("transfer_request");
 s32 func_002ba200(void) asm("func_002ba200");
 void* sound_get_bgm_wave_filename_from_header(void*, s32*) asm("sound_get_bgm_wave_filename_from_header");
 s32 store_global_pair_bool(s32, u32) asm("store_global_pair_bool");
+// Thread that loads a BGM: stops the current music, reads the BGM and wave files into a
+// heap buffer, waits for the cache, transfers them to the sound processor and frees the
+// buffer.
 void SOUND__readBgmThread(Ctx2bd310* c) asm("SOUND__readBgmThread");
 void SOUND__readBgmThread(Ctx2bd310* c)
 {

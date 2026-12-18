@@ -1365,6 +1365,7 @@ struct Elem19 { u32 x0; Sub19 s; u8 pad[36]; ~Elem19(); };
 void unit_group_delete_objs(Elem19*) asm("unit_group_delete_objs");
 inline Elem19::~Elem19() { unit_group_delete_objs(this); }
 extern Elem19 D_01c62198[64] asm("D_01c62198");
+// Deletes the objects of a unit group (probably by priority).
 void wt19(u32 init, u32 prio, u32, u32) asm("_Z36YS__UNIT_GROUP__static_init_destructjjjj");
 void wt19(u32 init, u32 prio, u32, u32)
 {

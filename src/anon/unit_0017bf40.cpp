@@ -264,6 +264,7 @@ void YS__OBJ__footstep(W1834Obj*, s32) asm("YS__OBJ__footstep");
 void YS__ACTION_IDLE__change_motion(void*, W1834Obj*, s32) asm("YS__ACTION_IDLE__change_motion");
 void YS__OBJ__footprint(W1834Obj*, s32) asm("YS__OBJ__footprint");
 
+// Controls the idle action: footprints and footsteps, and changes the idle motion.
 void YS__ACTION_IDLE__control(void* self, W1834Obj* o) {
     s32 r = 0;
     f32 v = o->v;

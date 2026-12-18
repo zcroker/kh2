@@ -202,6 +202,8 @@ void YS__MOTION__get_trans(QV*, QV*) asm("YS__MOTION__get_trans");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 void func_0011b720(QM*, f32) asm("func_0011b720");
 
+// Returns the movement that the current motion's root translation gives an object,
+// turned into world space.
 QV YS__OBJ__calc_motion_movement(O2* o) {
     QV r;
     if (func_001c0cd8(o)) { r.zero(); return r; }

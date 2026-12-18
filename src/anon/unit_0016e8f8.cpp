@@ -52,6 +52,8 @@ u32 func_0016eb18(u32, s32) asm("func_0016eb18");
 JmSrc* get_data_1c7cc10(void) asm("get_data_1c7cc10");
 u32 YS__FRIEND__GetMenuEntryId(s32) asm("YS__FRIEND__GetMenuEntryId");
 void* registry96_bsearch(u32) asm("registry96_bsearch");
+// Looks up the character data for object id `id`: tries the party, the friend menu entry
+// and the area tables in turn. Returns the data pointer or 0.
 void* GetCharaData_0016e920(u32 id) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 void* GetCharaData_0016e920(u32 id) {
     u32 r = id;
@@ -324,6 +326,8 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     }
     return 0;
 }
+// Makes the object with entry `id` appear at `pos` with rotation `rot`: allocates it in
+// the area, builds the actor or friend object. Returns the new object.
 void* YS__OBJENTRY__Appear(u32 id, void* pos, f32 rot) asm("YS__OBJENTRY__Appear");
 void* YS__OBJENTRY__Appear(u32 id, void* pos, f32 rot) {                 
     W1634CharaData* cd;
@@ -1049,6 +1053,9 @@ void w2383_header_ctor(YsCacheHeader*, u32, u32, u32) asm("_ZN2YS10CACHE_BUFF6HE
 void list_unlink_off60(void*, YsCacheHeader*) asm("list_unlink_off60");
 YsCacheHeader* YS__CACHE_BUFF__heap_alloc(u32) asm("YS__CACHE_BUFF__heap_alloc");
 void YS__CACHE_BUFF__Link(YsCacheHeader*) asm("YS__CACHE_BUFF__Link");
+// Starts reading a file into the cache buffer: reuses an existing entry for `name`/`id`
+// if present, otherwise allocates heap of `size`, builds a header and links it. Returns
+// the cache header.
 YsCacheHeader* YS__CACHE_BUFF__ReadRequestSub(u32 name, u32 id, u32 size, u32 d) asm("_Z30YS__CACHE_BUFF__ReadRequestSubjjjj");
 YsCacheHeader* YS__CACHE_BUFF__ReadRequestSub(u32 name, u32 id, u32 size, u32 d)
 {
@@ -1132,6 +1139,7 @@ static inline YsCacheHeader* Step0017(YsCacheHeader* c)
     YS__CACHE_BUFF__Link(c);
     return n;
 }
+// Removes expired entries from the cache buffer link list.
 void YS__CACHE_BUFF__clearLink(void) asm("YS__CACHE_BUFF__clearLink");
 void YS__CACHE_BUFF__clearLink(void)
 {
@@ -1320,6 +1328,7 @@ u32 func_00170978(u32 a0) {
 
 // 001709d0 (from src/anon/auto80_199_queue.cpp)
 namespace n001709d0 {
+// Removes cache buffer entry `a0`: unlinks its header and fixes the priority chain.
 void YS__CACHE_BUFF__Destroy(s32 a0) asm("YS__CACHE_BUFF__Destroy");
 void YS__CACHE_BUFF__Destroy(s32 a0) {
     s32 s0 = a0;

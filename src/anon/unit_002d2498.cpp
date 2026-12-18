@@ -806,6 +806,8 @@ union FU { f32 f; s32 i; };
 struct P1 { s32 n0; s32 n1; f32 f8; f32 f12; f32 f16; f32 f20; };
 QWord Ti__MGOarashiGimObj__get_appear_przie_pos(u32) asm("Ti__MGOarashiGimObj__get_appear_przie_pos");
 u8* YS__PRIZE_PO__AppearForPO06(QWord*, u32, s32) asm("YS__PRIZE_PO__AppearForPO06");
+// Makes the prizes of a broken Oarashi minigame object appear, spread around its
+// position in a turning pattern.
 /*TARGET 002d3568*/
 void Ti__MGOarashiGimObj__appear_rot_prize(u32 a, P1* p, u32 c) asm("Ti__MGOarashiGimObj__appear_rot_prize");
 void Ti__MGOarashiGimObj__appear_rot_prize(u32 a, P1* p, u32 c)
@@ -879,6 +881,8 @@ W1986Cfg* func_002d1878(void*) asm("func_002d1878");
 W1986Obj* YS__PRIZE_PO__AppearForPO06(W1986Tmp*, s32, s32) asm("YS__PRIZE_PO__AppearForPO06");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
+// Makes the prizes of a broken Oarashi minigame object fall, spread on a circle around
+// it.
 /*TARGET 002d36f0*/
 void Ti__MGOarashiGimObj__appear_fall_prize(void* a) asm("Ti__MGOarashiGimObj__appear_fall_prize");
 void Ti__MGOarashiGimObj__appear_fall_prize(void* a)
@@ -981,6 +985,8 @@ f32 fabsf(f32) asm("fabsf");
 void Ti__MGOarashiGimObj__exec_damage_self(Act2d3* a, Hit2d3* h) asm("Ti__MGOarashiGimObj__exec_damage_self");
 // get_target_pos wrapper that hands back its output pointer: the returned copies keep &pa in s0, &pb in s1
 static inline QW2d3* TP2d3(QW2d3* p, Act2d3* o) { YS__OBJ__get_target_pos(p, o); return p; }
+// Handles damage to an Oarashi minigame object itself: fades, plays its effect and sets
+// the hit-back from the hit direction.
 void Ti__MGOarashiGimObj__exec_damage_self(Act2d3* a, Hit2d3* h) {
     QW2d3 d, pa, pb;
     Act2d3* b = h->other;

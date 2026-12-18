@@ -58,6 +58,8 @@ extern struct O2c10e0* D_00361a90 asm("D_00361a90");
 void func_00170950(u32) asm("func_00170950");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
+// Destructor of the world map total info panel: releases its layout, frozen image and
+// parts.
 void dk__WM_TOTAL_INFO__dtor_2(O2c10e0* o) asm("dk__WM_TOTAL_INFO__dtor_2");
 void dk__WM_TOTAL_INFO__dtor_2(O2c10e0* o)
 {
@@ -628,6 +630,8 @@ void worldmap__BG__hideObj(u32) asm("worldmap__BG__hideObj");
 void worldmap__BG__hideGroup(u32) asm("worldmap__BG__hideGroup");
 void worldmap__BG__showObj(u32) asm("worldmap__BG__showObj");
 void worldmap__BG__showGroup(u32) asm("worldmap__BG__showGroup");
+// Applies the state of all world map courses: shows or hides their background objects
+// and groups.
 void worldmap__Course__applyStateAll() asm("_Z31worldmap__Course__applyStateAllv");
 void worldmap__Course__applyStateAll() {
     u8* s0 = &D_00361ba8;

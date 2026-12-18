@@ -134,6 +134,8 @@ V94c8 kn__MotionPrototype0__calcLimitValue(u8*, f32, f32) asm("kn__MotionPrototy
 u32 id_in_201_204(void*, u8*) asm("_Z13id_in_201_204jjjj");
 void func_0017f540(u8*, s32, f32, f32) asm("_ZN2YS6MOTION6changeEiff");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
+// Returns the movement speed values for an object (dash speed and limits), using the
+// motion's limit value.
 V94c8 func_001c94c8(void* self, u8* o) asm("func_001c94c8");
 V94c8 func_001c94c8(void* self, u8* o) {
     V94c8 unused;

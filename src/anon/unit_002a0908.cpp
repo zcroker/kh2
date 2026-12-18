@@ -383,6 +383,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 void func_0028d8c0_113723(u8*, s32, u32, u32, u32, u32, s32, s32) asm("func_0028d8c0");
 void func_0028dcc0_113723(u8*, u8*) asm("func_0028dcc0");
 static inline void Flag96(u8* e) { Sub96* sb = (Sub96*)(e + 24); sb->fl |= 8; }
+// Creates the active marks of the Journal character diagram page.
 /*TARGET 002a1220*/
 void Tz__JmDiagram__CreateActive(void) asm("Tz__JmDiagram__CreateActive");
 void Tz__JmDiagram__CreateActive(void)

@@ -31,6 +31,8 @@
 
 // ---- 002be020 from src/anon/auto80_199_queue.cpp
 namespace n002be020 {
+// Creates a world map object widget: leaves the old script object, hides the map and
+// builds the widget.
 u32 func_002be020(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002be020jjjjjjjj");
 u32 func_002be020(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a3;
@@ -471,6 +473,8 @@ void worldmap__Symbol__ctor(u8*, u8*, u32, f32) asm("worldmap__Symbol__ctor");
 void worldmap__Gumi__ctor(u8*, u8*, u32, f32) asm("worldmap__Gumi__ctor");
 void dk__WM_EXIT__WM_EXIT(u8*, u8*, u32, f32) asm("dk__WM_EXIT__WM_EXIT");
 u8* func_002c5ed8(u8*, u32, f32) asm("func_002c5ed8");
+// Makes a world map object appear from data `d`: builds a symbol, Gummi Ship or exit
+// object by type. Returns the object.
 u8* worldmap__Obj__appear(u8* d, u32 a, f32 f) asm("worldmap__Obj__appear");
 u8* worldmap__Obj__appear(u8* d, u32 a, f32 f) {
     switch (d[5]) {

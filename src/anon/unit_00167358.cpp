@@ -288,6 +288,8 @@ static inline f32 Normalize(QWord* v)
     return r;
 }
 extern f32 D_004f5268 asm("D_004f5268");
+// Reads an analog stick value from the hardware pad input `in`, normalised (with dead
+// zone). Returns the value.
 u32 YS__HARDPAD__get_stick_value(u8* self, u8* in) {
     QWord* out = (QWord*)(self + 0x20);
     u32 mask = 0;

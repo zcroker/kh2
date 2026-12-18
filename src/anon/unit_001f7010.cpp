@@ -74,6 +74,8 @@ void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g
 void clut256_fill_gradient(s32 a, s32 b, u8* p, f32 x) asm("clut256_fill_gradient");
 void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c) asm("dma_pri_list_add");
 void ppp_draw_model_with_flags(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b) asm("ppp_draw_model_with_flags");
+// Particle program "KeMdlTfd" draw step: builds the gradient palette and texture upload
+// packets and queues the model draw.
 /*TARGET 001f7180*/
 void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c) asm("pppKeMdlTfdDraw");
 void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c)
@@ -224,6 +226,8 @@ void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g
 void clut256_fill_gradient(s32 a, s32 b, u8* p, f32 x) asm("clut256_fill_gradient");
 void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c) asm("dma_pri_list_add");
 void ppp_draw_model_with_flags(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b) asm("ppp_draw_model_with_flags");
+// Particle program "KeMdlTfd2" draw step: builds the gradient palette and texture upload
+// packets and queues the model draw.
 /*TARGET 001f7660*/
 void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c) asm("pppKeMdlTfd2Draw");
 void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c)

@@ -521,6 +521,8 @@ static inline void SetFlag283790(u8* p) { ((Sub283790*)p)->flags |= 8; }
 u32 func_0023f1b0(u32) asm("func_0023f1b0");
 u32 func_0023c4b8(u32, s32) asm("func_0023c4b8");
 void dk__Sprite__create(void*, s32, u32, u8*, s32, s32) asm("dk__Sprite__create");
+// Creates the tutorial image sprite on the camp menu tutorial page for the current
+// entry.
 /*TARGET 00283790*/
 void Tz__CmTutorial__CreateGra(void) asm("Tz__CmTutorial__CreateGra");
 void Tz__CmTutorial__CreateGra(void)
@@ -720,6 +722,7 @@ inline u8 *inline_fn(u8 *arg0)
 {
   return arg0 + 200;
 }
+// Builds the list of tutorials shown on the camp menu tutorial page for `kind`.
 /*TARGET 00283d00*/
 void Tz__CmTutorial__GetDrawList(s32 kind) asm("Tz__CmTutorial__GetDrawList");
 void Tz__CmTutorial__GetDrawList(s32 kind)

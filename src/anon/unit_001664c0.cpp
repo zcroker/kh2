@@ -21,6 +21,7 @@ void sceGsSetDefStoreImage(void*, s32, s16, s32, s32, s32, s16, s16) asm("sceGsS
 void FlushCache(s32) asm("FlushCache");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void sceGsExecStoreImage(void*, u8*) asm("sceGsExecStoreImage");
+// Loads a TIM2 image into GS memory and reads it back (store image) into main memory.
 void tim2_load_and_store_back(u8* p) asm("tim2_load_and_store_back");
 void tim2_load_and_store_back(u8* p) {
     ImgHdr166* h = &((ImgFile166*)p)->hdr;

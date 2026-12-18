@@ -15,6 +15,10 @@ extern const char debug_frame_prefix_fmt[]; /* "\x1b[44m%06d:\x1b[0m", in unit_0
 s32 strcmp(const void*, const char*);
 void printf(const char*, ...);
 void hex_dump(void*, s32);
+// Searches a voice bank (`data`) for voice entry `idx`: checks the "IopVoice" header,
+// then writes the entry's byte size to `size` and its kind to `kind`. Prints a debug
+// dump on a bad header. Returns the entry offset, or a negative value on failure
+// (probably).
 s32 vsb_find_voice(void* data, s32 idx, u32* size, u16* kind)
 {
     Pak* h;

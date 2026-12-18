@@ -278,6 +278,8 @@ void YS__EVENT__start(W93Ef*) asm("YS__EVENT__start");
 void store_pair(void*, s32, s32) asm("store_pair");
 u32 YS__ENEMY__GetLastAttacker(void) asm("YS__ENEMY__GetLastAttacker");
 extern u32 D_00350438 asm("D_00350438");
+// Starts a mission camera event: builds an event aimed at the last attacker or a named
+// object and starts it.
 void YS__MISSION_CAMERA__start(W93Spec* s, u32 a, u8 flag) asm("YS__MISSION_CAMERA__start");
 void YS__MISSION_CAMERA__start(W93Spec* s, u32 a, u8 flag)
 {

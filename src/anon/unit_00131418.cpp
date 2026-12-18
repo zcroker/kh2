@@ -62,6 +62,9 @@ static inline void W2043c_m_trans(W2043c_Mat* m, W2043c_Vq* v) {
 static inline void W2043c_m_scale(W2043c_Mat* m, W2043c_Vq* v) {
     asm volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tvmulx.wxyz $vf1, $vf1, $vf4x\n\tvmuly.wxyz $vf2, $vf2, $vf4y\n\tvmulz.wxyz $vf3, $vf3, $vf4z\n\tsqc2 $vf1, 0(%0)\n\tsqc2 $vf2, 16(%0)\n\tsqc2 $vf3, 32(%0)" : : "r"(m), "r"(v) : "memory");
 }
+// Computes the transform of a prototype motion at time `t` into matrix `m`: evaluates
+// the translation, rotation and scale curves and builds the matrix. Returns 0 (probably
+// success).
 /*TARGET 00131450*/
 s32 kn__MotionPrototype0__getPosition(W2043c_Obj* o, W2043c_Mat* m, f32 t) asm("kn__MotionPrototype0__getPosition");
 s32 kn__MotionPrototype0__getPosition(W2043c_Obj* o, W2043c_Mat* m, f32 t) {
@@ -1185,6 +1188,8 @@ struct W1575Obj { u8 pad[8]; s32 f8; };
 // Compare two resources: same header fields and the same set of valid table entries.
 s32 kn__AnimationWork__getType(W1575Obj*) asm("kn__AnimationWork__getType");
 W1575Hdr* kn__TEXAnmWork__getChunkData(W1575Obj*) asm("kn__TEXAnmWork__getChunkData");
+// Tests whether two texture animation works `a` and `b` animate the same target: same
+// animation type and matching chunk data fields. Returns 1 if they match, else 0.
 /*TARGET 00132ab0*/
 s32 kn__TEXAnmWork__isSameTarget(W1575Obj* a, W1575Obj* b) asm("kn__TEXAnmWork__isSameTarget");
 s32 kn__TEXAnmWork__isSameTarget(W1575Obj* a, W1575Obj* b) {
@@ -1700,6 +1705,8 @@ void func_00133590(void) {}
 
 // 00133598 (was src/anon/auto80_199_queue.cpp)
 namespace n00133598 {
+// Sets up the double VIF1 packet buffer from `a1` and size `a2`, then swaps to the first
+// buffer.
 /*TARGET 00133598*/
 void kn__Vif1PacketBuffer__setPacketBuffer(u32 vif1PacketBuffer, u32 a1, u32 a2) asm("_Z37kn__Vif1PacketBuffer__setPacketBufferjjj");
 void kn__Vif1PacketBuffer__setPacketBuffer(u32 vif1PacketBuffer, u32 a1, u32 a2) {

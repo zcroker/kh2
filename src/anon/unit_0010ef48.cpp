@@ -44,6 +44,8 @@ s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");
 E1882* kn_friend_get_repeated_action(S1882*) asm("kn_friend_get_repeated_action");
+// Chooses a party member's next action from its personality action table, avoiding
+// repeats. Returns the action index.
 /*TARGET 0010ef48*/
 s32 kn_friend_choose_action(S1882* self) asm("kn_friend_choose_action");
 s32 kn_friend_choose_action(S1882* self) {
@@ -82,6 +84,8 @@ s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");
 E1882* kn_friend_get_repeated_action(S1882*) asm("kn_friend_get_repeated_action");
+// Chooses a party member's next action from its personality action table (another
+// variant). Returns the action index.
 s32 func_0010f098(S1882* self) asm("func_0010f098");
 s32 func_0010f098(S1882* self) {
     s32 i = 0;
@@ -118,6 +122,8 @@ s32 kn__FriendPersonality__getActionTblSize(C1882*) asm("kn__FriendPersonality__
 E1882* kn__FriendPersonality__getActionTable(C1882*) asm("kn__FriendPersonality__getActionTable");
 void func_00190128(L1882*) asm("func_00190128");
 E1882* kn_friend_get_repeated_action(S1882*) asm("kn_friend_get_repeated_action");
+// Chooses a party member's next action from its personality action table (variant).
+// Returns the action index.
 s32 func_0010f1e8(S1882* self) asm("func_0010f1e8");
 s32 func_0010f1e8(S1882* self) {
     s32 i = 0;

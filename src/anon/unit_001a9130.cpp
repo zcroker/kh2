@@ -152,6 +152,8 @@ typedef struct B1
   s32 f4;
   s32 f8;
 } B1;
+// Sets object data `p` to character `a` (with variant `b`): looks up the character data
+// and loads or links its model data.
 void YS__OBJDATA__set(B1 *p, s32 a, s32 b) asm("YS__OBJDATA__set");
 void YS__OBJDATA__set(B1 *p, s32 a, s32 b)
 {
@@ -553,6 +555,8 @@ void font_packet_alloc(T1a9*, u32) asm("font_packet_alloc");
 u8* YS__MESSAGEDRAW__draw_line(S1a9*, T1a9*, u8*) asm("YS__MESSAGEDRAW__draw_line");
 void func_001aa980(T1a9*) asm("func_001aa980");
 void cache_buff_handle_release(void*) asm("cache_buff_handle_release");
+// Draws a message text at (`x`, `y`): sets up the draw environment and alignment,
+// allocates the font packet and draws each line.
 void wt_001a9ae8(S1a9*, s32, s32, u32) asm("_Z21YS__MESSAGEDRAW__drawjjjj");
 void wt_001a9ae8(S1a9* self, s32 x, s32 y, u32 z) {
     u8* it = self->f12;
@@ -804,6 +808,8 @@ s32 font_packet_put_glyph(Ctx1aa0a8*, s32, u32, u32, s32) asm("font_packet_put_g
 u32 YS__FONT__get_width(Font1aa0a8*, s32) asm("YS__FONT__get_width");
 f32 a0a8_00192fb8(Style1aa0a8*) asm("YS__MESSAGE__STYLE__get_h_scale");
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
+// Draws one letter `ch` of message text at (`x`, `y`): handles ruby text, italics,
+// colour, shadow and fade. Returns the letter width.
 s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20* w_, Ctx1a9c20* c_, s32 x, u32 y, s32 ch) asm("YS__MESSAGEDRAW__draw_letter");
 s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20* w_, Ctx1a9c20* c_, s32 x, u32 y, s32 ch)
 {
@@ -915,6 +921,7 @@ namespace n001aa558 {
 s32 YS__MESSAGE__is_control_code(u8*, s32) asm("YS__MESSAGE__is_control_code");
 u32 YS__MESSAGE__get_short(u8*, s32) asm("YS__MESSAGE__get_short");
 u8* YS__MESSAGE__each(u8*) asm("YS__MESSAGE__each");
+// Checks a message for control codes that open a window and sets the window state.
 void YS__MESSAGEDRAW__check_open_window(u8* o) asm("YS__MESSAGEDRAW__check_open_window");
 void YS__MESSAGEDRAW__check_open_window(u8* o) {
     u8* n = *(u8**)(o + 12);

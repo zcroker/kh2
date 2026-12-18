@@ -218,6 +218,8 @@ s32 func_001585a0(In13*) asm("func_001585a0");
 s32 cameraconfig_is_yaw_dec(In13*) asm("cameraconfig_is_yaw_dec");
 s32 cameraconfig_is_yaw_inc(In13*) asm("cameraconfig_is_yaw_inc");
 f32 func_0017ce10(f32) asm("func_0017ce10");
+// Controls the field camera in normal (objective) mode for time step `dt`: reset to
+// home, yaw input, fade and following. Returns a state value.
 s32 dk__ObjCamera__objective_control(Ob13* o, In13* in, f32 dt) asm("dk__ObjCamera__objective_control");
 s32 dk__ObjCamera__objective_control(Ob13* o, In13* in, f32 dt) {
   s32 r = 0;

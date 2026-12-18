@@ -162,6 +162,8 @@ namespace n001c9110 {
 // Player vtable view: only slot 0x40 (called by LKDASH::check_cancel) is used.
 struct Vt1c9110 { u32 slot[16]; u32 slot_40; };
 typedef char check_Vt1c9110_slot_40[(offsetof(Vt1c9110, slot_40) == 0x40) ? 1 : -1];
+// Checks whether the Lion King dash action may be cancelled (by magic or a command).
+// Returns nonzero if so.
 u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 playerObjArg) asm("_Z31YS__ACTION_LKDASH__check_canceljj");
 u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 playerObjArg) {
     u32 playerObj = playerObjArg;

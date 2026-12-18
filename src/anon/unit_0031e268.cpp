@@ -390,6 +390,8 @@ void YS__PARTY__dtor(u32 self) {
 
 // 0031e740 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e740 {
+// Deleting destructor of the party object: destroys its voice handles, attack checks and
+// singleton sound effect members, then frees the object.
 /*TARGET 0031e740*/
 void YS__PARTY__dtor_delete(u32 self) asm("_Z22YS__PARTY__dtor_deletej");
 void YS__PARTY__dtor_delete(u32 self) {
@@ -789,6 +791,8 @@ void YS__ENEMY__dtor_delete(u8* o) {
 
 // 0031ebf8 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ebf8 {
+// Destructor of a battle object: destroys its attack, sound effect and voice members,
+// then the base object.
 /*TARGET 0031ebf8*/
 void YS__BTLOBJ__dtor(u32 self) asm("_Z16YS__BTLOBJ__dtorj");
 void YS__BTLOBJ__dtor(u32 self) {
@@ -820,6 +824,8 @@ void YS__BTLOBJ__dtor(u32 self) {
 
 // 0031ec98 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ec98 {
+// Deleting destructor of a battle object: destroys its attack, sound effect and voice
+// members, then frees it.
 /*TARGET 0031ec98*/
 void YS__BTLOBJ__dtor_delete(u32 self) asm("_Z23YS__BTLOBJ__dtor_deletej");
 void YS__BTLOBJ__dtor_delete(u32 self) {

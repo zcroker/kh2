@@ -870,6 +870,8 @@ extern s32 D_0035f010_x8910 asm("cm_top_party_info");
 s32 func_00281100_x8911(s32) asm("func_00281100");
 s32 func_00281340(s32) asm("func_00281340");
 s8 cmstat_ansem_report_mask() asm("cmstat_ansem_report_mask");
+// Builds the camp menu Status page top selector entries from the available pages (Ansem
+// reports and others).
 /*TARGET 00266c90*/
 void Tz__CmStat__GetTopSelector() asm("Tz__CmStat__GetTopSelector");
 void Tz__CmStat__GetTopSelector() {
@@ -1216,6 +1218,8 @@ u32 cmstat_mask_nth_set_bit(...) asm("cmstat_mask_nth_set_bit");
 u32 Tz__CmStat__GetSelMsg(...) asm("Tz__CmStat__GetSelMsg");
 u32 func_0028fb28(...) asm("func_0028fb28");
 u32 Tz__CmStat__UpdateTopNew(...) asm("Tz__CmStat__UpdateTopNew");
+// Switches the selected character on the camp menu Status page forward or back among the
+// shown party members. Returns the new selection.
 /*TARGET 002674f8*/
 u32 CmStat_ChgSelChara(bool forward) asm("_ZN2Tz6CmStat11ChgSelCharaEb");
 u32 CmStat_ChgSelChara(bool forward) {

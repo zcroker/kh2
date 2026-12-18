@@ -173,6 +173,8 @@ u8* func_00281180(s32, s32) asm("func_00281180");
 u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 s32 kn__FriendSaveRam__item2index(u16) asm("kn__FriendSaveRam__item2index");
 struct FriendSaveV { u8 p0[0xf5]; u8 f_f5; };
+// Builds the list of AI abilities of the selected party member on the camp menu
+// Abilities page from its item table.
 /*TARGET 00279860*/
 void Tz__CmAbility__GetFriendAbilityAI(void) asm("Tz__CmAbility__GetFriendAbilityAI");
 void Tz__CmAbility__GetFriendAbilityAI(void) {

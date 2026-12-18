@@ -1143,6 +1143,8 @@ namespace src26 {
 // 186d48
 namespace src26 {
 using namespace w1937_a;
+// Adds damage `a` to a battle object: applies the damage values to its health, with
+// special handling for normal and player attacks.
 void YS__BTLOBJ__add_damage(W1937Obj* self, W1937Arg* a) asm("YS__BTLOBJ__add_damage");
 void YS__BTLOBJ__add_damage(W1937Obj* self, W1937Arg* a) {
     if (a->flags & 2) return;

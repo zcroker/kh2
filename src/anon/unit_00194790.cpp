@@ -517,6 +517,8 @@ struct Entry1832 { s32 id; s32 time; u8 pad[0x200]; };
 struct Cache1832 { Entry1832 e[4]; Entry1832* cur; s32 counter; };
 extern u8 D_0032bae1 asm("D_0032bae1");
 void _Z13idset256_initjjjj(Entry1832*) asm("_Z13idset256_initjjjj");
+// Advances the history cache by `range`: moves the current entry and updates the timed
+// ids.
 void YS__HISTORY__next(Cache1832* c, s32 range) asm("YS__HISTORY__next");
 void YS__HISTORY__next(Cache1832* c, s32 range) {
     Entry1832* e = c->e;

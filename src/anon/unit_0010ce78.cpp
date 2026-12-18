@@ -261,6 +261,8 @@ s32 YS__TARGET__each(Tgt10d*, s32) asm("YS__TARGET__each");
 s32 kn__Friend__is_active_enemy_target(Tgt10d*) asm("kn__Friend__is_active_enemy_target");
 void YS__COLLISION__set(Hit10d*, s32, s32) asm("YS__COLLISION__set");
 void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z28kn__Friend__searchEnemy_freePv");
+// Picks an enemy target for a party member within its search range and sets it as the
+// attack target; writes it to `out`.
 /*TARGET 0010d2b8*/
 void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) asm("_Z28kn__Friend__searchEnemy_freePv");
 void func_0010d2b8_impl(Act10d* self, void* unused, Tgt10d* out) {
@@ -342,6 +344,8 @@ void func_0010d468(Act* self, s32 a1, Tgt* out) {
         kn__Friend__setAttackTarget(id, out, &pos, r);
     }
 }
+// Picks an enemy target for a party member within its personality's search range and
+// stay distance; writes it to `out`.
 void func_0010d570(Act* self, s32, Tgt* out) asm("func_0010d570");
 void func_0010d570(Act* self, s32, Tgt* out) {
     Hit hit;

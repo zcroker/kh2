@@ -1606,6 +1606,8 @@ struct V2404g {
 } __attribute__((aligned(16)));
 struct Sphere2404g { V2404g c; f32 r; };
 struct Seg2404g { V2404g a, b; };
+// Tests sphere `s` against line segment `l`; writes the hit point to `out`. Returns
+// nonzero on a hit.
 /*TARGET 001632c0*/
 s32 sphere_segment_collide(Sphere2404g* s, Seg2404g* l, V2404g* out) asm("sphere_segment_collide");
 s32 sphere_segment_collide(Sphere2404g* s, Seg2404g* l, V2404g* out)

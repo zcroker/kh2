@@ -358,6 +358,7 @@ struct L1de328 { N1de328* head; N1de328* tail; };
 struct O1de328 { u8 pad[0xc]; L1de328 list; };
 void func_001dc920(u32) asm("func_001dc920");
 void ryj__PAX__watch(N1de328*) asm("ryj__PAX__watch");
+// Removes effect `id` from a PAX effect list and unwatches it.
 /*TARGET 001de328*/
 void effect_list_remove_by_id(O1de328* o, u32 id) asm("effect_list_remove_by_id");
 void effect_list_remove_by_id(O1de328* o, u32 id)

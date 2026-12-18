@@ -24,6 +24,7 @@ s32 func_001d87b8(s32);
 void func_001d86a0_x8559(s32, s32) asm("func_001d86a0");
 void YS__OBJ__get_center_pos(V1cd078*, u8*);
 void YS__PRIZE_TT__Scatter(V1cd078*, s32, s32);
+// Handles damage to a Twilight Town prize object: scatters prizes from its centre.
 void YS__PRIZE_TT__ExecDamage(u8* p) {
     V1cd078 v;
     s32 n, a, b;

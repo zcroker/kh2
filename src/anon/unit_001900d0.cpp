@@ -809,6 +809,8 @@ Node38* func_0016bba8__68827(u8*, s32, Node38*) asm("func_0016bba8");
 void func_0018a818__68827(Hit38*, u8*, Node38*) asm("YS__COLLISION__set");
 V38* func_0016c028__68827(u32) asm("YS__OBJ__get_pos");
 s32 func_00190140(Out38*) asm("func_00190140");
+// Searches the battle NPC targets the player can lock on to within `range` of the camera
+// `cam`; writes the closest to `out`.
 void YS__TARGET__search_btlnpc(Out38* out, u32 cam, f32 range) asm("YS__TARGET__search_btlnpc");
 void YS__TARGET__search_btlnpc(Out38* out, u32 cam, f32 range)
 {

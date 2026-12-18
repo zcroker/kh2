@@ -307,6 +307,7 @@ void YS__ACTION_FLYJUMP__start(u32 a0, u32 jumpObj) {
 
 // 001b6e90 (was src/anon/auto80_199_queue.cpp)
 namespace n001b6e90 {
+// Controls the fly-jump action: runs the normal jump and keeps the start height.
 /*TARGET 001b6e90*/
 void YS__ACTION_FLYJUMP__control(u32 vtObjArg, u32 jumpObjArg) asm("_Z27YS__ACTION_FLYJUMP__controljj");
 void YS__ACTION_FLYJUMP__control(u32 vtObjArg, u32 jumpObjArg) {

@@ -372,6 +372,8 @@ u8 body_ellipsoid_overlap(Shape18a*, Shape18a*) asm("body_ellipsoid_overlap");
 u8 body_cylinder_overlap(Shape18a*, Shape18a*) asm("body_cylinder_overlap");
 u8 collision_cylinder_hit(Shape18a*, Shape18a*) asm("collision_cylinder_hit");
 u8 collision_sphere_hit(Shape18a*, Shape18a*) asm("collision_sphere_hit");
+// Tests whether two collision shapes `a` and `b` overlap, by their types (sphere,
+// cylinder, ellipsoid). Returns nonzero on overlap.
 s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) asm("state_dispatch_0_1_3");
 s32 state_dispatch_0_1_3(Shape18a* a, Shape18a* b) {
     switch (a->type) {

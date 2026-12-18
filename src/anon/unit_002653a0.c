@@ -28,6 +28,8 @@ extern s32 cm_stat_work;
 extern s16 D_00373500;
 
 typedef struct CampStatEntV { u8 p0[24712]; s32 f_6088; u8 p608c[20]; s32 f_60a0; } CampStatEntV;
+// Builds the top list of the camp menu Status page: gets the list buffer, creates the
+// fade and the cursor, and places one entry per line from the layout parameters.
 void Tz__CmStat__CreateTopList(void) {
     u8* base = w1967_GetListBuffer();
     s32 i;

@@ -372,6 +372,8 @@ s32 func_00119000(Who119000* w, void* e, void* t, s32* score, u8 check)
     return 1;
 }
 
+// Runs Stitch's chosen action: positions him on screen and starts or continues his
+// motions. Returns a status.
 s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check) asm("func_00119108");
 s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check)
 {
@@ -419,6 +421,8 @@ s32 func_001192b0(Who119000* w, void* e, void* t, s32* score, u8 check)
     return 1;
 }
 
+// Per-frame display update for Stitch as a summon: places him on screen relative to the
+// camera, hides or shows his model and starts or captures his motions.
 void func_001193f0(Who119000* w) asm("func_001193f0");
 void func_001193f0(Who119000* w)
 {

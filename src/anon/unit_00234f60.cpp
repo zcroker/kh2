@@ -159,6 +159,8 @@ void sceMcOpen(s32, s32, s32, s32) asm("sceMcOpen");
 void sceMcWrite(s32, s32, s32) asm("sceMcWrite");
 void sceMcClose(s32) asm("sceMcClose");
 void sceMcRead(s32, s32, s32) asm("sceMcRead");
+// Memory card request step: reads a directory listing (sceMcGetDir), waits for it and
+// finishes the request (second variant).
 void func_002351f8(void) asm("func_002351f8");
 void func_002351f8(void) {
     switch (yi_mcard_cmd_step) {
@@ -187,6 +189,8 @@ void func_002351f8(void) {
         break;
     }
 }
+// Memory card request step: reads a directory listing (sceMcGetDir), waits for it and
+// finishes the request.
 void func_00235398(void) asm("func_00235398");
 void func_00235398(void) {
     switch (yi_mcard_cmd_step) {
@@ -215,6 +219,8 @@ void func_00235398(void) {
         break;
     }
 }
+// Memory card request step: formats the card (sceMcFormat), waits for it to finish and
+// passes the result to the request finish handler.
 void func_00235528(void) asm("func_00235528");
 void func_00235528(void) {
     switch (yi_mcard_cmd_step) {
@@ -246,6 +252,8 @@ void func_00235528(void) {
         break;
     }
 }
+// Memory card request step: unformats the card (sceMcUnformat), waits for it to finish
+// and passes the result to the request finish handler.
 void func_00235638(void) asm("func_00235638");
 void func_00235638(void) {
     switch (yi_mcard_cmd_step) {

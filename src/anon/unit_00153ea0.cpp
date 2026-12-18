@@ -238,6 +238,8 @@ void dk_face_calc_image_buffer_addrs(u8* p, s32* a, s32* b) {
 
 // 1541d8
 namespace src0 {
+// Loads the face icon image for HUD face `face` into its image buffers (texture and
+// palette addresses). Returns nonzero if the face has an image.
 u32 func_001541d8(u32 a0, u32 a1, u32 a2) asm("func_001541d8");
 u32 func_001541d8(u32 face, u32 a1, u32 a2) {
     ((DkFace*)face)->has_image = 0;
@@ -1083,6 +1085,7 @@ void dk__GAUGE_FRIEND__create(W1632Party* self, u32 a1, u32 a2) {
 
 // 155300
 namespace src0 {
+// Binds a party member gauge to its owner: reloads the face and sets the HP values.
 void gauge_friend_bind_owner(u32 a0) asm("gauge_friend_bind_owner");
 void gauge_friend_bind_owner(u32 gaugeFriendArg) {
     u32 gaugeFriend = gaugeFriendArg;
@@ -1250,6 +1253,7 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 
 // 155568
 namespace src24 {
+// Moves a party member gauge up or down (face up/down) by changing its sequence number.
 void dk__GAUGE_FRIEND__upDown(u8* p) asm("dk__GAUGE_FRIEND__upDown");
 void dk__GAUGE_FRIEND__upDown(u8* p)
 {
@@ -1403,6 +1407,8 @@ void func_00138d30(u32, f32) asm("func_00138d30");
 
 // 1558b8
 namespace src29 {
+// Creates one ring piece `idx` of the player's HP/MP circle gauge from the ring
+// parameters.
 void dk__GAUGE_PLAYER__createCircle(u32 self, u32 a1, s32 idx) asm("dk__GAUGE_PLAYER__createCircle");
 void dk__GAUGE_PLAYER__createCircle(u32 self, u32 a1, s32 idx) {  // entry592_process
     u32 e = self + idx * 592;
@@ -2503,6 +2509,7 @@ void wt_001572e8(u8* p, u32 a, u32 b, u32) asm("_Z31dk__GAUGE_PLAYER__setSummonF
 
 // 1572e8
 namespace src41 {
+// Creates the summon gauge face on the HUD: sprite, face and sequence number.
 void wt_001572e8(u8* p, u32 a, u32 b, u32) asm("_Z31dk__GAUGE_PLAYER__setSummonFacejjjj");
 void wt_001572e8(u8* p, u32 a, u32 b, u32) {
     u32 h = func_00158290(p);

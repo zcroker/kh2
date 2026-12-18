@@ -382,6 +382,8 @@ f32 kn__FMatrix__determinant33(f32* m) {
 
 // ---- 0011bdc0 from src/anon/auto80_199_queue.cpp
 namespace n0011bdc0 {
+// Returns the cofactor of element (row `a1`, column `a2`) of the 4x4 matrix `a0`, using
+// the 3x3 determinant of the remaining entries.
 f32 kn__FMatrix__cofactor(f32* a0, u32 a1, u32 a2) asm("_Z21kn__FMatrix__cofactorPfjj");
 f32 kn__FMatrix__cofactor(f32* a0, u32 a1, u32 a2) {
     f32 m[9];

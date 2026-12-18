@@ -169,6 +169,8 @@ u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void YS__MESSAGE__Sprintf(char*, char*) asm("YS__MESSAGE__Sprintf");
 u32 func_00259618(u32, char*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
+// Builds the command list message for an item (`start`, `n` rows) for the item info
+// display: command names and icons.
 /*TARGET 00282940*/
 void Tz__ItemInfo__MakeCommandMsg(GObj* obj, s32 start, s32 n) asm("Tz__ItemInfo__MakeCommandMsg");
 void Tz__ItemInfo__MakeCommandMsg(GObj* obj, s32 start, s32 n) {

@@ -208,6 +208,8 @@ extern s32* D_01c6cfb4 asm("D_01c6cfb4");
 extern u32 D_01c6cfb8 asm("D_01c6cfb8");
 extern s32 D_01c6cfc0[] asm("D_01c6cfc0");
 extern u8 D_01c94000[] asm("D_01c94000");
+// Loads the disc file index (IDX): finds and reads the index file from the disc with
+// retries and fixes up the entry offsets.
 void idx_load(s32 arg0) asm("idx_load");
 void idx_load(s32 arg0) {
     union { Info1ad info; char buf[48]; } u;
@@ -452,6 +454,8 @@ struct Ent13 { u32 key; union { s32 v; u16 sub; }; u32 a, b; };
 struct Tbl13 { s32 n; Ent13 e[1]; };
 u32 idx_name_crc32(u32) asm("idx_name_crc32");
 u16 idx_name_crc16(u32) asm("idx_name_crc16");
+// Finds the entry for file name `name` in a disc file index table by its CRC32 and CRC16
+// hashes. Returns the entry or 0.
 Ent13* idx_table_find(Tbl13* t, u32 name) asm("idx_table_find");
 Ent13* idx_table_find(Tbl13* t, u32 name)
 {
@@ -1581,6 +1585,8 @@ void YS__FILE__ReadBack(char*, void*, void (*)(void), s32) asm("YS__FILE__ReadBa
 void func_001afdd0(void) asm("func_001afdd0");
 void func_00102448(U1ada38VoiceWait*, s32) asm("func_00102448");
 static inline bool same(Slot* e, u32 id, u32 sub) { return e->id == id && e->sub == sub; }
+// Reads the voice entry file for the current area: builds the file name from the area
+// info and reads it into `b` (probably skipped when the same id is already loaded).
 void YS__VOICE__ReadEntryId(u32 a, void* b) asm("YS__VOICE__ReadEntryId");
 void YS__VOICE__ReadEntryId(u32 a, void* b)
 {
@@ -1706,6 +1712,8 @@ static inline u32 rnd273(void) {
   rand_state = rand_state * 0x10dcd;
   return rand_state;
 }
+// Picks a random voice entry from voice table `t` for speakers `a1`/`a2`. Returns the
+// entry index.
 s32 voice_table_pick_random(Tbl273* t, s32 a1, s32 a2) asm("voice_table_pick_random");
 s32 voice_table_pick_random(Tbl273* t, s32 a1, s32 a2) {
   s32 out[5];

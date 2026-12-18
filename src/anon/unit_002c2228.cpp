@@ -119,6 +119,7 @@ s32 worldmap__Key__getOpenNum(u8* wmKey) {
 
 // ---- 002c2358 from src/anon/auto80_199_queue.cpp
 namespace n002c2358 {
+// Counts the world map keys whose two flags are both set. Returns the count.
 u32 worldmap__Key__countBothFlagsSet(u8* a0) asm("_Z32worldmap__Key__countBothFlagsSetPh");
 u32 worldmap__Key__countBothFlagsSet(u8* a0) {
     u8* s0 = a0;

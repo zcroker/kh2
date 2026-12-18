@@ -73,6 +73,8 @@ s32 YS__SHEET__is_mpdrive(u32) asm("_Z21YS__SHEET__is_mpdrivejjjj");
 void dk__Obj2D__localHideByOwner(u32) asm("dk__Obj2D__localHideByOwner");
 void dk__Obj2D__localShowGroup(u32) asm("dk__Obj2D__localShowGroup");
 
+// Sets up a party gauge slot for battle object `btlObj`: stores the slot, group base,
+// sheet and the HP/MP states.
 u32 func_00158138(u32 a0, u32 btlObj, u32 slot, u32 groupBase) asm("_ZN2dk11GAUGE_PARTY6createEPN2YS3OBJEii");
 u32 func_00158138(u32 a0, u32 btlObj, u32 slot, u32 groupBase) {
     u32 s0 = a0;
@@ -180,6 +182,8 @@ void func_001582a8(Menu158*) asm("_ZN2dk11GAUGE_PARTY8checkObjEv");
 s32 gauge_global_check_flag(u32, s32) asm("gauge_global_check_flag");
 void gauge_global_reset_flag(u32, s32) asm("gauge_global_reset_flag");
 
+// Processes pending events of the party gauge: checks the global gauge flags, runs the
+// matching handler and clears each flag.
 void dk_gauge_party_process_events(Menu158* m) asm("dk_gauge_party_process_events");
 void dk_gauge_party_process_events(Menu158* m) {
     u32 in = m->f44 + m->f48;

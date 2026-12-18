@@ -81,6 +81,8 @@ void func_001d3108(Cmd1d3108* c, const M1d3148* m) {
     c->m = *m;
 }
 
+// Builds the matrix of an event camera from its target object's position (when the
+// object exists).
 void YS__EVENT_CAMERA__make_matrix(O1d3148* o) {
     switch (o->state) {
     case 2:

@@ -399,6 +399,8 @@ void func_002f1990(u8*) asm("func_002f1990");
 Vq YS__TARGET__get_pos(const void*) asm("YS__TARGET__get_pos");
 const Vq* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 void worldmap__Warp__start(u8*, u8*, Rec2c5*) asm("worldmap__Warp__start");
+// Handles a command message for the world map player (Gummi Ship): lands on a world or
+// Gummi route, or starts a warp to the target.
 void worldmap__Player___OVR_exec_command_player(u8* o, Msg2c5* m) asm("worldmap__Player___OVR_exec_command_player");
 void worldmap__Player___OVR_exec_command_player(u8* o, Msg2c5* m) {
     switch (m->id) {
@@ -452,6 +454,8 @@ void YS__TARGET__get_pos(Q16*, void*) asm("YS__TARGET__get_pos");
 void func_0016aef0(void*, Q16*) asm("func_0016aef0");
 void func_002c5190(void*) asm("func_002c5190");
 void func_002c17a0(void) asm("func_002c17a0");
+// Lands the world map Gummi Ship on world `b`: works out the target point and starts the
+// landing menu.
 void worldmap__Player__landingWorld(void* a, u32* b) asm("worldmap__Player__landingWorld");
 void worldmap__Player__landingWorld(void* a, u32* b) {
     func_00178cf8_1(a);

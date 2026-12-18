@@ -142,6 +142,8 @@ extern void* ti_mini_game_current asm("ti_mini_game_current");
 W283_JCfg* W283_MGJump_config(void*) asm("_ZN2Ti6MGJump6configEv");
 W283_JTbl* Ti__MGJump__get_prize_data(void*) asm("Ti__MGJump__get_prize_data");
 W283_JObj* YS__PRIZE_PO__AppearForPO08(W283_V4*, u32) asm("YS__PRIZE_PO__AppearForPO08");
+// Makes a prize appear from an object in the Pooh jumping minigame: spreads the prize
+// items in a circle around `pos`.
 /*TARGET 002de500*/
 void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos) asm("Ti__MGJumpGimObj__appear_prize");
 void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos) {
@@ -2471,6 +2473,8 @@ struct S2e0 {
   u32 f108;
   void* f112;
 };
+// Constructor of the Atlantica escape minigame (Ti::MG_ALEscape): sets up the minigame
+// base, the map path from the "al_14" bar and its work fields.
 /*TARGET 002e0be0*/
 void Ti__MG_ALEscape__MG_ALEscape_2(S2e0* p, u32 a1) asm("Ti__MG_ALEscape__MG_ALEscape_2");
 void Ti__MG_ALEscape__MG_ALEscape_2(S2e0* p, u32 a1) {
@@ -2534,6 +2538,8 @@ void Ti__MG_ALEscape__init_control_params(u8*) asm("Ti__MG_ALEscape__init_contro
 void Ti__MiniGame__create_task(s32, void*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
+// Constructor of the Atlantica escape minigame (Ti::MG_ALEscape): sets up the minigame
+// base, the map path from the "al_14" bar and its Afp data.
 /*TARGET 002e0d28*/
 void Ti__MG_ALEscape__MG_ALEscape(u8* p, u32 a) asm("Ti__MG_ALEscape__MG_ALEscape");
 void Ti__MG_ALEscape__MG_ALEscape(u8* p, u32 a)

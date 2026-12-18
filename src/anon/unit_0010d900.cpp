@@ -92,6 +92,8 @@ static inline f32 vlen10da40(const Vec10da40* a) {
     return len;
 }
 static inline bool valid10da40(Hnd10da40* h) { return func_00190140(h) && h->id != 0; }
+// Picks the player's current target as a party member's target when it is valid and in
+// range; writes it to `out`.
 /*TARGET 0010da40*/
 void kn__Friend__searchEnemy_playerTarget(void* self, s32 unused, Hnd10da40* out) asm("kn__Friend__searchEnemy_playerTarget");
 void kn__Friend__searchEnemy_playerTarget(void* self, s32 unused, Hnd10da40* out) {
@@ -136,6 +138,8 @@ s32 YS__BTLOBJ__is_damage_motion(u32) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj"
 s32 YS__BTLOBJ__is_reflect_motion(u32) asm("YS__BTLOBJ__is_reflect_motion");
 void YS__COLLISION__set(TI*, u32, u32) asm("YS__COLLISION__set");
 Q* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
+// Picks an enemy target for a party member, skipping enemies in damage or reflect
+// motions; writes it to `out`.
 void func_0010dc08(u8* self, u32, Tgt* out) asm("func_0010dc08");
 void func_0010dc08(u8* self, u32, Tgt* out)
 {
@@ -162,6 +166,8 @@ void func_0010dc08(u8* self, u32, Tgt* out)
         }
     }
 }
+// Picks an enemy target for a party member: keeps the closest live, attackable enemy and
+// writes it to `out`.
 void func_0010dd80(u8* self, u32, Tgt* out) asm("func_0010dd80");
 void func_0010dd80(u8* self, u32, Tgt* out)
 {

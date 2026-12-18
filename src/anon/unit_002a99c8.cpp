@@ -465,6 +465,7 @@ T2aa4a8* func_00294000_2aa4a8(s32) asm("func_00294000");
 s32 func_00294268_2aa4a8(E2aa4a8*) asm("func_00294348");
 extern JmSram* D_0035f610_2aa4a8 asm("jm_new_info_flags");
 JmSram* func_002a9d68_2aa4a8() asm("func_002a9d68");
+// Checks the Journal album entries for new photos and sets their new bits.
 void Tz__JmNewInfo__CheckAlbum() asm("Tz__JmNewInfo__CheckAlbum");
 void Tz__JmNewInfo__CheckAlbum()
 {
@@ -932,6 +933,8 @@ namespace n002ab180 {
 // --------------------
 JmSram* func_002a9d68_2ab180() asm("func_002a9d68");
 extern JmSram* D_0035f610_2ab180 asm("jm_new_info_flags");
+// Tests whether minigame `id` has a history entry in Jiminy's Journal. Returns nonzero
+// if so.
 s32 Tz__JmNewInfo__isMiniGameHist(s32 id) asm("Tz__JmNewInfo__isMiniGameHist");
 s32 Tz__JmNewInfo__isMiniGameHist(s32 id)
 {
@@ -979,6 +982,8 @@ void* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isMiniGameNew(s32) asm("Tz__JmNewInfo__isMiniGameNew");
 // test_bit_global_c
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
+// Tests whether the minigames of world `id` have any new Journal entry. Returns nonzero
+// if so.
 s32 Tz__JmNewInfo__isWorldMiniGameNew(s32 id) asm("Tz__JmNewInfo__isWorldMiniGameNew");
 s32 Tz__JmNewInfo__isWorldMiniGameNew(s32 id) {
     s32 r = 0;
@@ -1402,6 +1407,7 @@ T2abe28* func_00294000_2abe28(s32) asm("func_00294000");
 s32 func_00294268_2abe28(E2abe28*) asm("func_00294268");
 extern JmSram* D_0035f610_2abe28 asm("jm_new_info_flags");
 JmSram* func_002a9d68_2abe28() asm("func_002a9d68");
+// Checks Jiminy's Journal story entries for new pages and sets their new bits.
 void Tz__JmNewInfo__CheckStory() asm("Tz__JmNewInfo__CheckStory");
 void Tz__JmNewInfo__CheckStory()
 {
@@ -1780,6 +1786,8 @@ s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 s32 Tz__JmNewInfo__isAlbumNew(s32, s32) asm("Tz__JmNewInfo__isAlbumNew");
 s32 Tz__JmNewInfo__isStoryNew(s32, s32) asm("Tz__JmNewInfo__isStoryNew");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
+// Tests whether world `a` has any new entry in Jiminy's Journal (characters, Ansem
+// reports, battles, quests, minigames, treasures). Returns nonzero if so.
 s32 Tz__JmNewInfo__isWorldNew(s32 a) asm("Tz__JmNewInfo__isWorldNew");
 s32 Tz__JmNewInfo__isWorldNew(s32 a)
 {
@@ -1836,6 +1844,8 @@ s32 Tz__JmNewInfo__isPuzzleInfoHist(s32) asm("Tz__JmNewInfo__isPuzzleInfoHist");
 s32 Tz__JmNewInfo__isAlbumHist(s32, s32) asm("Tz__JmNewInfo__isAlbumHist");
 s32 Tz__JmNewInfo__isStoryHist(s32, s32) asm("Tz__JmNewInfo__isStoryHist");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
+// Tests whether world `a` has any history entry in Jiminy's Journal (characters, Ansem
+// reports, battles, quests, minigames, treasures). Returns nonzero if so.
 s32 Tz__JmNewInfo__isWorldHist(s32 a) asm("Tz__JmNewInfo__isWorldHist");
 s32 Tz__JmNewInfo__isWorldHist(s32 a)
 {
@@ -1974,6 +1984,7 @@ void func_00106420(void*) asm("func_00106420");
 void func_00106450(void*) asm("func_00106450");
 void func_00293eb0() asm("func_00293eb0");
 void func_00170c00(void*) asm("func_00170c00");
+// Exits the Journal completion screen: frees its data.
 void JmComplete::Exit() {
     void* t7 = jm_complete_flags;
     if (t7 != 0) {
@@ -2178,6 +2189,7 @@ extern JmSram* D_0035f620_2ad390 asm("jm_complete_flags");
 union C2ad390 { s32 i; u32 u; };
 extern C2ad390 D_0035f628_2ad390 asm("jm_complete_total");
 extern s32 D_0035f62c_2ad390 asm("jm_complete_done");
+// Counts the completed album entries for the Journal completion screen.
 void Tz__JmComplete__CheckAlbum() asm("Tz__JmComplete__CheckAlbum");
 void Tz__JmComplete__CheckAlbum()
 {
@@ -2567,6 +2579,7 @@ struct T2adfd0 { u8 pad[8]; s32 n; u8 pad2[4]; E2adfd0 e[1]; };
 T2adfd0* func_00294000_2adfd0(s32) asm("func_00294000");
 s32 func_00294268_2adfd0(E2adfd0*) asm("func_00294268");
 extern JmSram* D_0035f620_2adfd0 asm("jm_complete_flags");
+// Counts the completed story entries for the Journal completion screen.
 void Tz__JmComplete__CheckStory() asm("Tz__JmComplete__CheckStory");
 void Tz__JmComplete__CheckStory()
 {

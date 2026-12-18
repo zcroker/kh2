@@ -411,6 +411,8 @@ void Tz__ChgWeapon__LoadWeaponThread(void) asm("Tz__ChgWeapon__LoadWeaponThread"
 u32* func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_001a8c10(u32*, s32) asm("func_001a8c10");
 void chgweapon_start_load_thread(s16, s16, s16) asm("chgweapon_start_load_thread");
+// Per-frame update of a weapon change in the menu: when the old load task is done,
+// starts loading the new weapon model.
 /*TARGET 00293520*/
 void Tz__ChgWeapon__Update(void) asm("Tz__ChgWeapon__Update");
 void Tz__ChgWeapon__Update(void) {
@@ -1446,6 +1448,7 @@ inline int inline_fn(s32 arg0, int arg1)
 {
   return arg0 + arg1;
 }
+// Adjusts the selector position of the Journal world select page to the current entry.
 /*TARGET 00294998*/
 void Tz__JmWorldSel__AdjustSelectorPos(void) asm("Tz__JmWorldSel__AdjustSelectorPos");
 void Tz__JmWorldSel__AdjustSelectorPos(void)

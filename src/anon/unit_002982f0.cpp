@@ -523,6 +523,8 @@ s32 func_00294348(u32) asm("func_00294348");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 static inline s32 usable12(s32 i) { return func_00294348(func_002983d8(D_0035f598->items[i])); }
 void Tz__JmAlbum__MovePage(s32 dir) asm("Tz__JmAlbum__MovePage");
+// Moves the Journal Album page by `dir` pages, skipping unusable pages, then refreshes
+// the new marks.
 /*TARGET 00298c60*/
 void Tz__JmAlbum__MovePage(s32 dir) asm("Tz__JmAlbum__MovePage");
 void Tz__JmAlbum__MovePage(s32 dir) {
@@ -826,6 +828,8 @@ s32 func_002983d8(s32) asm("func_002983d8");
 s32 func_002a9d68() asm("func_002a9d68");
 u32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
 void Tz__JmNewInfo__SetAlbumFlg(s32, s32) asm("Tz__JmNewInfo__SetAlbumFlg");
+// Refreshes the "new" marks on the Journal Album page: checks each world's photos and
+// clears the album new flag for worlds whose photos have been seen.
 /*TARGET 00299290*/
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 void Tz__JmAlbum__UpdateNewMark(void) {
@@ -867,6 +871,8 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 void* func_002983d8(s32) asm("func_002983d8");
 s32 func_00294348(void*) asm("func_00294348");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
+// Moves the Journal Album page to the page that holds entry `a0` (probably) and
+// refreshes the new marks. Returns the page index.
 s32 func_00299408(s32 a0) asm("func_00299408");
 s32 func_00299408(s32 a0) {
     s32 result;

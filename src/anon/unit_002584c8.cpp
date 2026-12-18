@@ -53,6 +53,8 @@ void field_init_sound(void) asm("field_init_sound");
 void func_001384a0(s32) asm("func_001384a0");
 void movie_sound_pause_request(s32) asm("movie_sound_pause_request");
 extern "C" u8 D_0035f06a;
+// Opens the camp (pause) menu: finds the entry for the reserved menu type, sets the
+// selector data and pauses field and movie sound.
 void func_002582f8(void) asm("func_002582f8");
 void func_002582f8(void) {
     if (D_0035f06a_b) campmenu_find_entry(D_0035f06c)->fn();

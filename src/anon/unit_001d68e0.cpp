@@ -409,6 +409,8 @@ void func_00188bf8(void*, s32) asm("func_00188bf8");
 void YS__SAVERAM_BATTLE__set_partram(void*, s32, s32, s32) asm("YS__SAVERAM_BATTLE__set_partram");
 extern s32 D_0034ece8 asm("D_0034ece8");
 extern u8 saveram_battle asm("saveram_battle");
+// Initialises a mission's options for mission `id`: recovers the party, reads the world
+// map pack and sets the party RAM.
 void YS__MISSION__OptionInit(s32 id) asm("YS__MISSION__OptionInit");
 void YS__MISSION__OptionInit(s32 id) {
     switch (id) {

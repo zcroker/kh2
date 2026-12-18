@@ -196,6 +196,8 @@ s32 gs_test_for_blend_mode(u32, u32, u8) asm("gs_test_for_blend_mode");
 void kn__VU1DrawContext__setPacket(u64*, u32, u64, u64, s32, s32, u64, u64) asm("kn__VU1DrawContext__setPacket");
 s32 kn__ModelObj__draw_(u32*, u32*, s32, u32, u32, u32) asm("kn__ModelObj__draw_");
 void kn__Vif1__addFlushTag(void) asm("kn__Vif1__addFlushTag");
+// Draws a list of VU1 models: sets each one's blend alpha and test state, builds its
+// packet and adds a flush tag.
 void vu1draw_draw_model_list(N7* n) asm("vu1draw_draw_model_list");
 void vu1draw_draw_model_list(N7* n) {
   while (n) {

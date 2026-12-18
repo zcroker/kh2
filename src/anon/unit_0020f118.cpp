@@ -93,6 +93,8 @@ s32 func_00212338(s32, Part20f1e0*) asm("func_00212338");
 s32 func_0020f338(s32, Part20f1e0*) asm("func_0020f338");
 s32 func_00215f28(s32, Part20f1e0*) asm("func_00215f28");
 s32 func_00213ea8(s32, Part20f1e0*) asm("func_00213ea8");
+// Builds the GS packet for a model part `p` (`n` entries): sets alpha and Z test and the
+// part's texture and vertex data. Returns the packet size.
 /*TARGET 0020f1e0*/
 s32 ppp_model_make_packet(s32 h, Part20f1e0* p, s32 n) asm("ppp_model_make_packet");
 s32 ppp_model_make_packet(s32 h, Part20f1e0* p, s32 n)

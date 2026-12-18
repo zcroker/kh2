@@ -383,6 +383,8 @@ void kn__Friend___OVR__destroy(u8* a0) asm("_Z25kn__Friend___OVR__destroyPh");
 
 // The observers' vtables: slot 1 (+4) is called on destroy.
 struct ObsVt10b978 { u32 slot_0; u32 slot_4; };
+// Destroys a party member's overlay data: releases its effect and object observers and
+// its extra slot, then calls the shared friend overlay destroy.
 void kn__Friend___OVR__destroy(u8* a0) {
     u8* s0 = a0;
     FriendObj10b978* f = (FriendObj10b978*)s0;

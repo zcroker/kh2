@@ -227,6 +227,8 @@ void func_0011f3b8_x8152(u32) asm("kn__modelDestroy");
 void func_00131f40(u32) asm("func_00131f40");
 void call_vtable_slot0(u32) asm("call_vtable_slot0");
 void SOUND__destroyVsbVoiceBank(u32) asm("SOUND__destroyVsbVoiceBank");
+// Releases a bar archive `h`: walks its entries, releases nested bars, models and sound
+// banks.
 /*TARGET 00168e30*/
 void bar_release(Rel168eHdr* h) asm("bar_release");
 void bar_release(Rel168eHdr* h) {
@@ -352,6 +354,8 @@ void YS__EVENT__Init(void) asm("YS__EVENT__Init");
 void YS__TREASURE__Init(void) asm("YS__TREASURE__Init");
 void YS__MUTEX__Init(void) asm("YS__MUTEX__Init");
 void YS__RECOV__Exec(u32) asm("YS__RECOV__Exec");
+// Initialises the game state for entering area `a`: files, object entries, area data,
+// selector and status.
 /*TARGET 00169030*/
 void YS__AreaInit(u32 a) asm("YS__AreaInit");
 void YS__AreaInit(u32 a) {

@@ -1291,6 +1291,8 @@ struct Cam11de88 {
     Cam11de88() { LIGHT__LIGHT(this); }
     ~Cam11de88() { cam11de88_dtor(this); }
 };
+// Draws a model's shadow: merges its bounding box, places the light, builds the shadow
+// model and its inverse matrix.
 /*TARGET 0011de88*/
 void kn__ModelObj__drawShadow(Self11de88* s, Desc11de88* d, void* a2, void* a3, void* e) asm("kn__ModelObj__drawShadow");
 void kn__ModelObj__drawShadow(Self11de88* s, Desc11de88* d, void* a2, void* a3, void* e)

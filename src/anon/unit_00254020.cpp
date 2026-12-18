@@ -581,6 +581,8 @@ void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 void Tz__ChgWeapon__Update(void) asm("Tz__ChgWeapon__Update");
 s32 Tz__CmTop__Control(void) asm("Tz__CmTop__Control");
 void Tz__CmTop__Draw(void) asm("Tz__CmTop__Draw");
+// Thread that runs the camp (pause) menu: waits for data loading, sets the lead text,
+// checks the Journal for new entries and runs the menu loop.
 /*TARGET 00254648*/
 void Tz__CmTop__PauseThread(u32 a) asm("Tz__CmTop__PauseThread");
 void Tz__CmTop__PauseThread(u32 a)
@@ -938,6 +940,8 @@ void func_0027c570(void) asm("func_0027c570");
 void Tz__CmTutorial__FadeOutAll(void) asm("Tz__CmTutorial__FadeOutAll");
 void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
 void Tz__CmStat__LeaveAll(void) asm("Tz__CmStat__LeaveAll");
+// Hides all parts of the camp menu top page: the top and base sprites, the selector
+// history, the lists and the side windows.
 /*TARGET 00254f80*/
 void Tz__CmTop__LeaveAll(void) asm("Tz__CmTop__LeaveAll");
 void Tz__CmTop__LeaveAll(void)
@@ -1666,6 +1670,8 @@ s32 Tz__MenuCursor__isExist(s32) asm("Tz__MenuCursor__isExist");
 void Tz__LightCur__setParent(s32, void*) asm("Tz__LightCur__setParent");
 s32 func_0028d6e8(s32) asm("func_0028d6e8");
 extern s32 cm_top_light_cur asm("cm_top_light_cur");
+// Draws the selector of the camp menu top page: sets the selector state and attaches the
+// cursor to it.
 /*TARGET 002566f0*/
 void Tz__CmTop__DrawSelector(s32 a0, s32 a1, s32 a2) asm("Tz__CmTop__DrawSelector");
 void Tz__CmTop__DrawSelector(s32 a0, s32 a1, s32 a2) {
@@ -2600,6 +2606,8 @@ u8* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 get_bits5_at(u8*, s32) asm("get_bits5_at");
 // get_bits5_at
 void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
+// Checks the camp menu top page cursor: resets it when the entry it points at is no
+// longer available.
 /*TARGET 00257c78*/
 void Tz__CmTop__ChkCurPos(void) asm("Tz__CmTop__ChkCurPos");
 void Tz__CmTop__ChkCurPos(void)

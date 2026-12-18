@@ -363,6 +363,8 @@ void YS__TARGET__make_collision(void*, S1d2e68*) asm("YS__TARGET__make_collision
 V1d2e68 YS__OBJ__get_target_pos(O1d2e68*) asm("_Z23YS__OBJ__get_target_posjjjj");
 V1d2e68 YS__MATH__VectorRotY(V1d2e68*, f32) asm("YS__MATH__VectorRotY");
 V1d2e68 YS__OBJ__get_dir(O1d2e68*) asm("YS__OBJ__get_dir");
+// Returns a vector toward the nearest target for the Atlantica dolphin action, rotated
+// into the object's facing.
 V1d2e68 YS__ACTION_LM_DOLPHIN__GetNearVector(void* self, O1d2e68* o) asm("YS__ACTION_LM_DOLPHIN__GetNearVector");
 V1d2e68 YS__ACTION_LM_DOLPHIN__GetNearVector(void* self, O1d2e68* o) {
     V1d2e68 r;

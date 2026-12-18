@@ -564,6 +564,8 @@ void func_0016bd60(void*, s32) asm("func_0016bd60");
 void kn__ChickenLittle__end_limit(KnChickenLittle* p) asm("kn__ChickenLittle__end_limit");
 // Object at YsPartyObj+0x0c: vtable, then an id (0x3f checked here); slot 3 (+0x0c) is called.
 struct Ctl11b250 { void (**vt)(void*, void*, f32); s32 id; };
+// Ends Chicken Little's Limit attack: resets the special command, ends the lock-on,
+// fades out and clears his flags.
 void kn__ChickenLittle__end_limit(KnChickenLittle* p) {
     u8* c;
     func_00135aa0(func_0010c778((void*)p->obj));

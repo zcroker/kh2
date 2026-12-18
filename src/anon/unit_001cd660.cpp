@@ -74,6 +74,8 @@ static inline u8 W1572_Invalid(s32 id) {
     if (id == 0 || YS__OBJ__is_exist(id) == 0) r = 1;
     return r;
 }
+// Adds a priority lock-on target candidate `arg` if it is valid and not already set.
+// Returns nonzero on success.
 s32 YS__PRIORITYTARGET__set(W1572_Cand* arg) asm("YS__PRIORITYTARGET__set");
 s32 YS__PRIORITYTARGET__set(W1572_Cand* arg) {
     s32 n = 0;

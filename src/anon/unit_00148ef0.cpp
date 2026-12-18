@@ -105,6 +105,7 @@ struct W1654Proj {
     inline W1654Proj(const W1654Proj& o) __attribute__((always_inline));
     ~W1654Proj() { W1654_projDtor(this); }
 };
+// Copy constructor of the map draw projection data (view, field of view and matrices).
 inline W1654Proj::W1654Proj(const W1654Proj& o)
         : view(o.view), f64(o.f64), fov(o.fov), i76(o.i76), d88(o.d88), i96(o.i96),
           f100(o.f100), f104(o.f104), f108(o.f108), f112(o.f112), f116(o.f116), f120(o.f120), m128(o.m128), m192(o.m192) {}

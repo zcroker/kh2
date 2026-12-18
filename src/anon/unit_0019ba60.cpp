@@ -934,6 +934,8 @@ void YS__LOCKON__release(s32* p) {
 // ---- 0019cc88 from src/anon/auto80_199_queue.cpp
 namespace n0019cc88 {
 void func_0019ca90(u32 a0, u32 a1, u32 a2) asm("_Z13func_0019ca90jjj");
+// Moves the lock-on to the next target and starts the lock-on change effect (and the
+// Scan display).
 void YS__LOCKON__retarget(u32 a0, u32 a1) asm("_Z20YS__LOCKON__retargetjj");
 void YS__LOCKON__retarget(u32 a0, u32 a1) {
     u32 s0 = a0 + 4;
@@ -975,6 +977,8 @@ f32 func_00191c20(void) asm("func_00191c20");
 f32 func_00191c40(void) asm("func_00191c40");
 f32 YS__TARGET__get_dist(void*, JV*) asm("YS__TARGET__get_dist");
 void YS__LOCKON__release(JA*) asm("YS__LOCKON__release");
+// Checks whether the lock-on must be released (target gone, too far or not lockable) and
+// releases it.
 void YS__LOCKON__check_release(JA* a) asm("YS__LOCKON__check_release");
 void YS__LOCKON__check_release(JA* a)
 {
@@ -1164,6 +1168,8 @@ Obj* lockon_pool_start(s32) asm("lockon_pool_start");
 void YS__TARGET__get_pos(void*, Q**) asm("YS__TARGET__get_pos");
 void func_0013e520(Obj*, s32) asm("func_0013e520");
 void lockon_release_mark(P*) asm("lockon_release_mark");
+// Updates the lock-on mark: releases or starts the mark effect and moves it to the
+// locked target's position.
 void YS__LOCKON__update_mark(P* p) asm("YS__LOCKON__update_mark");
 void YS__LOCKON__update_mark(P* p) {
   u32 m = p->x2c & 1;
@@ -1621,6 +1627,8 @@ s32 YS__SELECTOR__GetCurrent(void) asm("YS__SELECTOR__GetCurrent");
 s32 func_00190140(u32*) asm("func_00190140");
 s32 YS__OBJ__is_disable_rc(u32) asm("YS__OBJ__is_disable_rc");
 void YS__RC_SEARCHER__set(u8*, u16*, u32*, s32, s32) asm("YS__RC_SEARCHER__set");
+// Sets a reaction command for the searcher when its command element can be used and has
+// the higher priority. Returns nonzero if set.
 s32 YS__RC_SEARCHER__check_set(u8* a0, s32 a1, u32* a2, s32 a3, s32 a4) asm("YS__RC_SEARCHER__check_set");
 s32 YS__RC_SEARCHER__check_set(u8* a0, s32 a1, u32* a2, s32 a3, s32 a4) {
     if (a3 >= YS_RCS(a0)->priority) {
@@ -1753,6 +1761,9 @@ W1721V4 YS__TARGET__get_pos(W1721Target*) asm("YS__TARGET__get_pos");
 void YS__OBJ__get_dir(W1721V4*, W1721Obj*) asm("YS__OBJ__get_dir");
 W1721V4 YS__MATH__VectorRotY(f32, s32) asm("YS__MATH__VectorRotY");
 s32 YS__OBJ__is_jump(W1721Obj*) asm("YS__OBJ__is_jump");
+// Returns the distance score of reaction-command target `tgt` from the searcher's owner:
+// checks the range and view cone (and jumping state). Returns a large value if out of
+// range.
 s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt, s32 a3, s32 dmg) asm("YS__RC_SEARCHER__get_dist");
 s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt, s32 a3, s32 dmg)
 {
@@ -1934,6 +1945,8 @@ E4V YS__TARGET__get_pos(E4Tgt*) asm("YS__TARGET__get_pos");
 s32 e4_draw(E4Self*, E4Prm*) asm("_ZN2YS9COLLISION4drawEji");
 s32 YS__RC_SEARCHER__get_dist(E4Self*, E4Prm*, E4Tgt*, const E4V&, s32) asm("YS__RC_SEARCHER__get_dist");
 s32 YS__RC_SEARCHER__check_set(E4Self*, s32, E4Tgt*, s32, s32) asm("YS__RC_SEARCHER__check_set");
+// Searches spells that can trigger a reaction command: walks the active magic, makes and
+// draws reaction entries for valid targets.
 void YS__RC_SEARCHER__check_magic(E4Self* self) asm("YS__RC_SEARCHER__check_magic");
 void YS__RC_SEARCHER__check_magic(E4Self* self)
 {

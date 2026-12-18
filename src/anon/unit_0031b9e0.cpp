@@ -398,6 +398,7 @@ void func_00239700(void*) asm("func_00239700");
 extern void* dk_timer_vtable[] asm("dk_timer_vtable");
 extern void* dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 void func_002361a0(void*) asm("func_002361a0");
+// Constructor of the HUD timer: sets up its image, sequences and digit sprites.
 /*TARGET 0031bd98*/
 void dk__TIMER__ctor(DkTimer* p) asm("dk__TIMER__ctor");
 void dk__TIMER__ctor(DkTimer* p) {
@@ -724,6 +725,8 @@ extern u32 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00239870(void*) asm("func_00239870");
 void func_002361d0(void*) asm("func_002361d0");
+// Deleting destructor of the HUD timer: releases its digit sprites and image, then frees
+// it.
 /*TARGET 0031c368*/
 void dk__TIMER__dtor_delete(DkTimer* p) asm("dk__TIMER__dtor_delete");
 void dk__TIMER__dtor_delete(DkTimer* p) {
@@ -1924,6 +1927,7 @@ void dk__Exp__dtor_delete(u8* o)
 
 // 0031daf0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031daf0 {
+// Constructor of the HUD radar map: its scissor rectangle and flat sprite parts.
 /*TARGET 0031daf0*/
 void dk__RadarMap__ctor(u32 self) asm("_Z18dk__RadarMap__ctorj");
 void dk__RadarMap__ctor(u32 self) {
@@ -2058,6 +2062,7 @@ void dk__Radar__dtor(u8* o) {
 
 // 0031dd50 (was src/anon/auto80_199_queue.cpp)
 namespace n0031dd50 {
+// Constructor of the HUD glow panel: sets the vtable and creates its sprite packets.
 /*TARGET 0031dd50*/
 void dk__GlowPanel__ctor(u32 self) asm("_Z19dk__GlowPanel__ctorj");
 void dk__GlowPanel__ctor(u32 self) {
@@ -2134,6 +2139,7 @@ extern u32 D_0034b268 asm("D_0034b268");
 extern u32 D_0034b278 asm("D_0034b278");
 struct VObj { void (**vt)(...); };
 typedef void (*DtorFn)(u8*);
+// Deleting destructor of a HUD panel: restores the vtables and frees the object.
 /*TARGET 0031dee8*/
 void Panel_dtor_delete(u8* self) asm("Panel_dtor_delete");
 void Panel_dtor_delete(u8* self) {
@@ -2287,6 +2293,8 @@ namespace n0031e158 {
 void kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 void func_00144450(void*) asm("func_00144450");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
+// Constructor of a large HUD object: builds its draw parameters, a matrix set to
+// identity and clears its fields.
 /*TARGET 0031e158*/
 void obj_init_large(Obj0031e158* s) asm("obj_init_large");
 void obj_init_large(Obj0031e158* s) {  // obj_init_large

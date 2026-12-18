@@ -297,6 +297,8 @@ s32 Ti__MGObj__IsInitAppear(Hdr99*) asm("Ti__MGObj__IsInitAppear");
 s32 func_002cf638_115228(s32) asm("Ti__MGObj__find_free_member_buffer");
 void func_002cf2d0(u8*) asm("func_002cf2d0");
 void Ti__LFlag__set(u8*, s32, s32) asm("Ti__LFlag__set");
+// Adds a member object to a minigame object list: gets its character data, sets its kind
+// and links it under `r0`/`r1`. Returns the new node.
 /*TARGET 002cf750*/
 Node99* Ti__MGObj__append_member(u32 a, u32 b, u32* p, Ref99* r0, Ref99* r1) asm("Ti__MGObj__append_member");
 Node99* Ti__MGObj__append_member(u32 a, u32 b, u32* p, Ref99* r0, Ref99* r1)
@@ -931,6 +933,8 @@ void YS__OBJDATA__set(ObjData1337*, s32, s32) asm("YS__OBJDATA__set");
 Model1337* ObjData_get_knm(ObjData1337*) asm("_ZN2YS7OBJDATA7get_knmEv");
 void ObjData_free(ObjData1337*) asm("_ZN2YS7OBJDATA4freeEv");
 void Aabbox_ctor(Box1337*, const BoxVec1337*, const BoxVec1337*) asm("_ZN2dk6AabboxC1ERKN2kn7FVectorES4_");
+// Gets the bounding box used to test whether minigame character `chara` may appear:
+// loads its object data, reads the model bounds and writes them to `out`. Returns `out`.
 /*TARGET 002d0718*/
 Box1337* Ti__MGObj__get_bbox_for_appear_check(Box1337* out, s32* chara) asm("Ti__MGObj__get_bbox_for_appear_check");
 Box1337* Ti__MGObj__get_bbox_for_appear_check(Box1337* out, s32* chara) {
@@ -981,6 +985,8 @@ static inline void wrap3(V3_1577& o, const V3_1577& i) {
     o.y = float_bucket_index_b(i.y);
     o.z = float_bucket_index_b(i.z);
 }
+// Converts rotation matrix `m` into Euler angles (x, y, z) written to `out`, wrapping
+// each angle into range.
 /*TARGET 002d08b8*/
 void matrix_to_euler(Vec3_1577* out, f32* m) asm("matrix_to_euler");
 void matrix_to_euler(Vec3_1577* out, f32* m) {
@@ -2269,6 +2275,8 @@ void func_001444c8(void*, void*, void*) asm("func_001444c8");
 V2c YS__OBJ__get_target_pos(u8*) asm("YS__OBJ__get_target_pos");
 u32 bbox_is_visible(u8* self, const void* box) asm("_ZN2Ti8MiniGame15bbox_is_visibleERKN2dk6AabboxE");
 u32 Ti__MiniGame__obj_is_visible_2(u8* self, u8* o) asm("Ti__MiniGame__obj_is_visible_2");
+// Per-frame visibility check of a minigame object `o`: tests its bounding box against
+// the view and sets the invisible flag and timer.
 u32 func_002d21a0(u8* self, u8* o) asm("func_002d21a0");
 u32 func_002d21a0(u8* self, u8* o)
 {

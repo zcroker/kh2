@@ -341,6 +341,7 @@ extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_tail asm("yi_mcard_queue_tail");
 extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
+// Waits for or checks the memory card request `id`. Returns its status.
 /*TARGET 00233e70*/
 s32 YI__MCARD__Sync(s32 id) asm("YI__MCARD__Sync");
 s32 YI__MCARD__Sync(s32 id) {
@@ -382,6 +383,7 @@ extern s32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 void YI__MCARD__Control(void) asm("YI__MCARD__Control");
 void func_002f2508(s32) asm("func_002f2508");
+// Runs the memory card control for request `id`.
 void func_00233f18(s32 id) asm("func_00233f18");
 void func_00233f18(s32 id) {
     if (id != 0) {

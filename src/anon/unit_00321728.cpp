@@ -788,6 +788,8 @@ extern u8 sa_musical_combo_vtable[] asm("sa_musical_combo_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void func_00239870(void*) asm("func_00239870");
 void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
+// Destructor of the Atlantica musical combo display: resets the vtable, releases its
+// sprite parts and runs the base 2D object destructor.
 /*TARGET 00322228*/
 void sa__MUSICAL_COMBO__dtor(u8* self) asm("sa__MUSICAL_COMBO__dtor");
 void sa__MUSICAL_COMBO__dtor(u8* self)

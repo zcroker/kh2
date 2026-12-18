@@ -30,6 +30,8 @@
 
 // 00324808 (was src/anon/auto80_199_queue.cpp)
 namespace n00324808 {
+// Destructor of a world map object: destroys its attack, sound effect and voice members,
+// then the base object.
 /*TARGET 00324808*/
 void worldmap__Obj__dtor(u32 self) asm("_Z19worldmap__Obj__dtorj");
 void worldmap__Obj__dtor(u32 self) {

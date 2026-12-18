@@ -109,6 +109,8 @@ struct V41987 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern Mgr1987* ppp_part_mng asm("ppp_part_mng");
 extern Body1987 ke_lns_default_head asm("ke_lns_default_head");
 f32 sceVu0InnerProduct(Body1987*, V41987*) asm("sceVu0InnerProduct");
+// Particle program "EiWfacc": accelerates particles toward or along a direction taken
+// from two table entries (probably wind).
 /*TARGET 001ef8e0*/
 void pppEiWfacc(u8* base, Ent1987* e, Ent21987* e2) asm("pppEiWfacc");
 void pppEiWfacc(u8* base, Ent1987* e, Ent21987* e2)

@@ -284,6 +284,8 @@ void YS__EVENT__phase_start_fadein(T197028*) asm("YS__EVENT__phase_start_fadein"
 void func_00197430_x8317(T197028*) asm("YS__EVENT__phase_fadein");
 void YS__EVENT__phase_after_fadein(T197028*) asm("YS__EVENT__phase_after_fadein");
 void YS__EVENT__phase_end(T197028*) asm("YS__EVENT__phase_end");
+// Runs the current phase of a game event (fade out, wait, start, fade in, run, end).
+// Returns nonzero while running.
 s32 YS__EVENT__exec(T197028* p) asm("YS__EVENT__exec");
 s32 YS__EVENT__exec(T197028* p) {
     if (func_002ee530(p)) return 1;
@@ -521,6 +523,8 @@ void func_0014a138(u8) asm("func_0014a138");
 static inline bool B4(Cfg* c) { return c->b4; }
 static inline bool B2(Cfg* c) { return c->b2; }
 static inline u8 U0(Cfg* c) { return c->b0; }
+// Last phase of a game event: restores the game speed, fades in, turns layers back on
+// and clears the event state.
 void YS__EVENT__phase_end(Obj* o) asm("YS__EVENT__phase_end");
 void YS__EVENT__phase_end(Obj* o) {
     dk__Vsync__initGameSpeed();

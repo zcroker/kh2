@@ -1207,6 +1207,7 @@ void YS__MASSEFFECT__link_zsort_list(FV* v, ZList* list, ZNode* n, M44* m)
 // 001c1a30 (from src/anon/batch_w88.cpp)
 namespace n001c1a30 {
 union U1c1a30 { f32 f; u8* p; u8 b; };
+// Fills a reference to mass effect `p` into `out` (type, owner and position).
 void YS__MASSEFFECT__make_reference(u8* p, U1c1a30** out) asm("YS__MASSEFFECT__make_reference");
 void YS__MASSEFFECT__make_reference(u8* p, U1c1a30** out) {
     YsMassEffectElemU1c0* e = (YsMassEffectElemU1c0*)p;
@@ -1513,6 +1514,8 @@ s32 YS__OBJ__is_jump(void*) asm("YS__OBJ__is_jump");
 static inline bool chk2(Y* y) { bool r = false; if ((y->c->f & 2) || (y->fl & 0x40)) r = true; return r; }
 static inline bool chk(Y* y) { bool r = false; if (YS__OBJ__is_jump(y) || chk2(y)) r = true; return r; }
 static inline bool nchk(Y* y) { return !chk(y); }
+// Converts the pattern bits in `mask` into the attack/action entries of `x` and writes
+// the result to `y` (probably the enemy action pattern table).
 void YS__PATTERN__Convert(u32 mask, X* x, Y* y) asm("YS__PATTERN__Convert");
 void YS__PATTERN__Convert(u32 mask, X* x, Y* y) {
     if (x->fl & 4) return;

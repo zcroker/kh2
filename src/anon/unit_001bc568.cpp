@@ -151,6 +151,8 @@ void YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 Src1c* func_001bd570(Owner1c*, s32) asm("func_001bd570");
 void YS__COMMAND_SLOT__set(Ent1c*, Data1c*, void*, void*, u32) asm("YS__COMMAND_SLOT__set");
 s32 ys_command_list_any_low(Slot1c*) asm("ys_command_list_any_low");
+// Adds command `id` with data `body` to the command menu `o`: finds a free slot and sets
+// its entry. Returns the new entry.
 Ent1c* YS__COMMAND_MENU__add(Mgr1c* o, u32 id, void* body, u32 b) asm("YS__COMMAND_MENU__add");
 Ent1c* YS__COMMAND_MENU__add(Mgr1c* o, u32 id, void* body, u32 b)
 {
@@ -1770,6 +1772,8 @@ void func_001bc778(void*) asm("func_001bc778");
 W1835Res* YS__COMMAND_MENU__add(void*, u16, s32, s32) asm("YS__COMMAND_MENU__add");
 W1835Ent* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
 W1835Ctx* func_00177850(W1835Mode*) asm("func_00177850");
+// Builds the field command shortcut list: adds the commands set on the shortcut keys to
+// the command menu.
 void YS__FIELD_COMMAND__make_shortcut(W1835Self* self) asm("YS__FIELD_COMMAND__make_shortcut");
 void YS__FIELD_COMMAND__make_shortcut(W1835Self* self) {
     void* sub = self->sub;
@@ -2202,6 +2206,8 @@ void func_0016ace0(u8*, QWord*) asm("func_0016ace0");
 u32 item_make_message_static(u32, s32) asm("item_make_message_static");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
 typedef void (*VF8)(u8*);
+// Controls the "got prize box" action: scales the prize at the object, then opens the
+// prize info message with the item name.
 void YS__ACTION_PRIZEBOX_GET__control(u8* a0, u8* p) asm("YS__ACTION_PRIZEBOX_GET__control");
 void YS__ACTION_PRIZEBOX_GET__control(u8* a0, u8* p)
 {

@@ -62,6 +62,8 @@ void menu__Motion__push(Seq2ee8a8* s, u32 id, f32 len);
 void menu__Motion___start(Seq2ee8a8* s, f32 from, f32 to);
 void menu__Motion__update(Seq2ee8a8* s, f32 dt);
 
+// Initialises a model view object: widget, object data, projection, draw parameters and
+// motion.
 static inline void ViewInit(u8* p, u32 a, u32 b) {
     menu__Widget__ctor(p);
     MenuObjWidget* w = (MenuObjWidget*)p;

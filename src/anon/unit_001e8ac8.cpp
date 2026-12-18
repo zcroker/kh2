@@ -957,6 +957,8 @@ static __inline__ f32 VRand(void)
     asm volatile("addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvitof0.x $vf2, $vf2\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(u) : : "$8");
     return u;
 }
+// Particle program "VertexApAt": every few frames creates child particles at model
+// vertex positions, picking a vertex in order or at random.
 /*TARGET 001ea4d8*/
 void pppVertexApAt(s32 base, Obj4d8* o, Arg4d8* arg) asm("pppVertexApAt");
 void pppVertexApAt(s32 base, Obj4d8* o, Arg4d8* arg)
@@ -1914,6 +1916,9 @@ struct W1836V3c { f32 x, y, z; };
 PppPObj* pppCreatePObject(W1836Ebc*, u8*) asm("pppCreatePObject");
 extern s32 ppp_stop asm("ppp_stop");
 extern W1836Ebc* ppp_part_mng asm("ppp_part_mng");
+// Particle program "PointAp": every few frames creates new particle objects at points
+// taken from a table of positions, advancing the table index. `a0` is the particle base,
+// `a1` the part and `a2` its work data.
 /*TARGET 001ebcf0*/
 void pppPointAp(u8* a0, W1836EbArg1* a1, W1836EbArg2* a2) asm("pppPointAp");
 void pppPointAp(u8* a0, W1836EbArg1* a1, W1836EbArg2* a2)

@@ -553,6 +553,8 @@ static inline f32 Dist2_6(const VB6& b, const VB6& a)
                  : "=f"(r) : "r"(&b), "r"(&a) : "$2", "memory");
     return r;
 }
+// Finds the crossing point of line `ray` with the `n` candidate map polygons; writes the
+// nearest to `out`. Returns the polygon index.
 u32 dk__OctCollFile__getLineCrossPolygon(Mesh6* m, VB6* ray, s32 n, VB6* out) asm("dk__OctCollFile__getLineCrossPolygon");
 u32 dk__OctCollFile__getLineCrossPolygon(Mesh6* m, VB6* ray, s32 n, VB6* out)
 {
@@ -616,6 +618,9 @@ void aabbox_quantize(V4n*, BoxN*, u32) asm("aabbox_quantize");
 void func_00141980(ObjN*, u8*) asm("func_00141980");
 void dk__OctCollFile__selectPolygon(ObjN*, s32, V4n*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
 u16 dk__OctCollFile__getLineCrossPolygon(ObjN*, SegN*, s32, V4n*) asm("dk__OctCollFile__getLineCrossPolygon");
+// Intersects line segment `ray` with the map collision: finds the polygons in the ray's
+// box and returns the nearest crossing point in `out` and polygon id in `id`. Returns
+// nonzero on a hit.
 s32 dk__OctCollFile__intersectLine(ObjN* o, SegN* ray, V4n* out, u16* id, s32 mask) asm("dk__OctCollFile__intersectLine");
 s32 dk__OctCollFile__intersectLine(ObjN* o, SegN* ray, V4n* out, u16* id, s32 mask) {
     SegN s = *ray;
@@ -864,6 +869,9 @@ static inline f32 w1957_dot(const W1957V& a, const W1957V& b) {
         : "=f"(r) : "r"(&a), "r"(&b) : "$8", "memory");
     return r;
 }
+// Finds the map polygon under object `who` from the `n` candidate faces: tests each one
+// in XZ and picks the nearest height, written to `out`. Returns the polygon index or -1
+// (probably).
 s32 dk__OctCollFile__getOnPolygon(W1957Map* map, f32* out, s32 n, W1957Who* who) asm("dk__OctCollFile__getOnPolygon");
 s32 dk__OctCollFile__getOnPolygon(W1957Map* map, f32* out, s32 n, W1957Who* who) {
     f32 best = 10000000.0f;

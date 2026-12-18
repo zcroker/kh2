@@ -255,6 +255,8 @@ void YI__SPRITE__SetDirextUV(u8* p, s16* a, s16* b) asm("YI__SPRITE__SetDirextUV
 // Getter wrapper; the call has to go through an inline for the
 // register allocation of q to match.
 static inline GS3U* GetCur(s32 i) { return Tz__JmPuzzle__GetImageInfo(i); }
+// Updates the cursor on the Journal puzzle page: moves it to the current grid cell and
+// sets its UV.
 /*TARGET 002b3050*/
 void Tz__JmPuzzle__UpdateCursor(u8 a0) asm("Tz__JmPuzzle__UpdateCursor");
 void Tz__JmPuzzle__UpdateCursor(u8 a0)

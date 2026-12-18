@@ -200,6 +200,7 @@ void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 void func_0031ac78(u8*, s32) asm("func_0031ac78");
 void dk__Sprite__initWork(u8*) asm("dk__Sprite__initWork");
+// Initialises the work fields of a 2D sprite: parent, position, offset and scale.
 void dk__Sprite__initWork(u8* p) asm("dk__Sprite__initWork");
 void dk__Sprite__initWork(u8* p)
 {
@@ -294,6 +295,8 @@ static inline void Idle3(Obj3* p)
     if (p->flags & 0x80) func_00139570(p);
     else ((void (*)(Obj3*))p->vt[5])(p);
 }
+// Per-frame update of a 2D sprite: advances its animation sequence with its speed and
+// wait times.
 void dk__Sprite__update(Obj3* p) asm("_Z18dk__Sprite__updatePv");
 void dk__Sprite__update(Obj3* p)
 {

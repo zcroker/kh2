@@ -113,6 +113,7 @@ void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
 s32 dk__Exp__getSeqNumber(void*, u32, s32*) asm("dk__Exp__getSeqNumber");
 s32 func_0023aa98(u32) asm("func_0023aa98");
 extern u8 D_0034ab50[] asm("D_0034ab50");
+// Creates the EXP number display: sprite, sequence and digits.
 void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3) asm("dk__Exp__create");
 void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3) {
     s32 ids[8];

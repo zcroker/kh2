@@ -171,6 +171,8 @@ void func_0016ace0(s32, V4*) asm("func_0016ace0");
 void func_0016aeb8(s32, f32) asm("func_0016aeb8");
 s32 event_spline_path_eval(f32, s32, V4*, S2*) asm("event_spline_path_eval");
 f32 sa__EVENT__calcValue_2(f32, void*, u32, s32) asm("sa__EVENT__calcValue_2");
+// Event spline step: evaluates the spline path for the current frame and moves the
+// attached object along it, between the start and end frames.
 /*TARGET 002306a8*/
 void sa__EVENT__spline_ctrl(void) asm("sa__EVENT__spline_ctrl");
 void sa__EVENT__spline_ctrl(void) {

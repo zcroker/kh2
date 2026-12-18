@@ -602,6 +602,7 @@ void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void vec3_dst_add(void*, void*, void*) asm("vec3_dst_add");
+// Particle program "KeGrvEff": pulls particles toward a gravity point by distance.
 /*TARGET 001fbfd8*/
 void pppKeGrvEff(u8* a, K* k, X* x) asm("pppKeGrvEff");
 void pppKeGrvEff(u8* a, K* k, X* x) {

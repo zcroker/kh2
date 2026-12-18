@@ -328,6 +328,9 @@ s32 Ti__MGHachimitsu__is_reverse_control(HachiGame*) asm("Ti__MGHachimitsu__is_r
 f32* func_002d73f0(HachiGame*) asm("func_002d73f0");
 
 
+// Per-frame update of the player in the honey hunt minigame: runs the normal player
+// update, then handles the pot and Pooh link, the movement and the hit effects on the
+// target.
 void func_002d9c10(HachiPlayer* o) asm("func_002d9c10");
 void func_002d9c10(HachiPlayer* o)
 {

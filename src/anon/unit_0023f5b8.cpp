@@ -597,6 +597,8 @@ struct SaveStackEnt {
     u32 size;         // 0x4 bytes copied
 };
 typedef char check_SaveStackEnt_size[(sizeof(SaveStackEnt) == 8) ? 1 : -1];
+// Pushes `sizeArg` bytes from `a0` onto the save stack. Returns the new stack pointer
+// (probably).
 /*TARGET 0023fc40*/
 u32 save_stack_push(u32 a0, u32 a1) asm("_Z15save_stack_pushjj");
 u32 save_stack_push(u32 a0, u32 sizeArg) {
@@ -1373,6 +1375,8 @@ void memset(void*, s32, u32) asm("_Z6memsetjjjj");
 s32 strcmp(const char*, const char*) asm("strcmp");
 s32 strlen(const char*) asm("strlen");
 static inline s32 num2(u8 a, u8 b) { return (a - '0') * 10 + (b - '0'); }
+// Refreshes the memory card directory info: reads the file table and records which save
+// files and system file are present. Returns a status.
 /*TARGET 00240e50*/
 s32 Tz__MCard__UpdateDirInfo(void) asm("Tz__MCard__UpdateDirInfo");
 s32 Tz__MCard__UpdateDirInfo(void) {

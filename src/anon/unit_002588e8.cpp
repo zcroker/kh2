@@ -930,6 +930,8 @@ void func_002597c0() {
 
 // 002597f0 (was src/anon/auto80_199_queue.cpp)
 namespace n002597f0 {
+// Leaves (closes) all parts of the Save/Load menu: selector, warning window, munny
+// display and other parts. Returns a status.
 /*TARGET 002597f0*/
 u32 func_002597f0(void) asm("_Z13func_002597f0v");
 u32 func_002597f0(void) {

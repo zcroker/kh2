@@ -197,6 +197,8 @@ void func_00287df0_x8767(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_00287da0() asm("func_00287da0");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Top-level control of the HBTE menu: handles the cursor and selection, runs all its
+// parts and creates the new marks.
 /*TARGET 0024be68*/
 void Tz__HBTE__CtrlTop() asm("Tz__HBTE__CtrlTop");
 void Tz__HBTE__CtrlTop() {

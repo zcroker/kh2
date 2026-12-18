@@ -107,6 +107,8 @@ void collision_to_map_from_obj(W1972Ent*) asm("collision_to_map_from_obj");
 void sound_create_se_at_pos(s32, W1972Ent*) asm("sound_create_se_at_pos");
 f32 fabsf(f32) asm("fabsf");
 
+// Makes a flying effect object bounce on the ground: on map contact reflects and damps
+// its velocity by `k` and plays a landing sound.
 void obj_bounce_on_ground(W1972Ent* o, f32 k) asm("obj_bounce_on_ground");
 void obj_bounce_on_ground(W1972Ent* o, f32 k) {
     collision_to_map_from_obj(o);

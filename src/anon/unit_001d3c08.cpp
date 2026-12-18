@@ -614,6 +614,8 @@ s32 YS__SPECIAL_COMMAND__make_skateboard_menu(void*, void*, void*) asm("YS__SPEC
 s32 func_001d4bd8(void*, void*, void*) asm("func_001d4bd8");
 struct S { u32 type; s32 id; s32 pad; char buf[1]; };
 struct NoTail { ~NoTail(){} };
+// Checks the special (situation) commands: builds the command menu from the table for
+// skateboards and other special cases. Returns nonzero if a menu was made.
 s32 YS__SPECIAL_COMMAND___check(S* p, void* a1, void* a2) asm("YS__SPECIAL_COMMAND___check");
 s32 YS__SPECIAL_COMMAND___check(S* p, void* a1, void* a2) {
     NoTail nt;
@@ -680,6 +682,8 @@ void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, 
 
 // 001d4bd8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d4bd8 {
+// Adds a command for the object with entry `a1` to the command menu when it exists.
+// Returns the new entry.
 u32 func_001d4bd8(u32 a0, u32 a1, u32 a2) asm("func_001d4bd8");
 u32 func_001d4bd8(u32 a0, u32 a1, u32 a2) {
     u32 s17 = a0 + 12;

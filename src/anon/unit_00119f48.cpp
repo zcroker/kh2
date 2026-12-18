@@ -68,6 +68,9 @@ W1648QW* YS__OBJ__get_pos(W1648Act*) asm("YS__OBJ__get_pos");
 s32 func_00119f48(u32) asm("func_00119f48");
 void kn__Friend__searchEnemy_playerTarget(W1648Act*, W1648Tgt*, W1648Tgt*) asm("kn__Friend__searchEnemy_playerTarget");
 static inline bool W1648_valid(W1648Tgt* t) { return W1648_is_exist(t) && t->a != 0; }
+// Picks an enemy target for Peter Pan as a party member: walks the target list, keeps
+// attackable live enemies in range of `src` and writes the best one to `out`; falls back
+// to the player's search.
 void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* out) asm("kn__Friend__searchEnemy_peterpan");
 void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* out) {
     W1648Tgt cur;

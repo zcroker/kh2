@@ -429,6 +429,8 @@ struct W1820Gs {
     u64 g2[2];
 };
 void dk__Ft4Base__calcXYZ(W1820Gs*) asm("dk__Ft4Base__calcXYZ");
+// Builds the GS packet of a flat textured sprite (Ft4): GIF tag, colours and the corner
+// XYZ positions.
 void dk__Ft4Base__createPacket(W1820Gs* p) asm("dk__Ft4Base__createPacket");
 void dk__Ft4Base__createPacket(W1820Gs* p)
 {
@@ -508,6 +510,8 @@ struct W1624Ft4 {
 void fmatrix_set_identity(W1624Mat*) asm("fmatrix_set_identity");
 void sceVu0RotMatrixZ(f32, W1624Mat*, W1624Mat*) asm("sceVu0RotMatrixZ");
 void dk__Ft4Base__calcRot(W1624Ft4*, W1624Mat*, W1624Vec, s32*, s32*) asm("dk__Ft4Base__calcRot");
+// Computes the four corner XYZ positions of a flat textured sprite (Ft4) from its
+// centre, width, height, rotation and depth.
 void dk__Ft4Base__calcXYZ(W1624Ft4* p) asm("dk__Ft4Base__calcXYZ");
 void dk__Ft4Base__calcXYZ(W1624Ft4* p)
 {

@@ -143,6 +143,8 @@ namespace k3 {
 #define RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 struct Rect14b { u8 pad0[4]; u16 w; u16 h; s16 x; s16 y; u8 pad1[4]; u8 r, g, b, a; u8 pad2[12]; u64 pk[26]; };
+// Fills in the GS packet of a filled rectangle: GIF tag, colour and corner XYZ positions
+// from its position, size and RGBA.
 void rectbase_init_packet(Rect14b* p) asm("rectbase_init_packet");
 void rectbase_init_packet(Rect14b* p) {
     p->pk[0] = 0x8000000000000001ULL;

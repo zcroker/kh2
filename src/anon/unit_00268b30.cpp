@@ -86,6 +86,8 @@ void Tz__ScrollBar__SetPos(u32, s32) asm("Tz__ScrollBar__SetPos");
 extern u32 cm_equip_work asm("cm_equip_work");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
+// Puts the camp menu Equipment page cursor and scroll bar back on their default entry
+// for the current party member.
 /*TARGET 00268c68*/
 void Tz__CmEquip__SetEquipDefaultPos(void) asm("Tz__CmEquip__SetEquipDefaultPos");
 void Tz__CmEquip__SetEquipDefaultPos(void) {
@@ -424,6 +426,8 @@ s32 func_00242848(s32) asm("func_00242848");
 void func_00257530(s32) asm("func_00257530");
 void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void func_00281e20(void) asm("func_00281e20");
+// Handles the ability warning window on the camp menu Equipment page: waits for the
+// player's choice and closes or keeps the window.
 /*TARGET 002693a8*/
 void Tz__CmEquip__CtrlAbilityWarning(void) asm("Tz__CmEquip__CtrlAbilityWarning");
 void Tz__CmEquip__CtrlAbilityWarning(void) {

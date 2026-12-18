@@ -1430,6 +1430,8 @@ u32 YI__LAYOUT__SearchSequence(u8*, s16, u32) asm("YI__LAYOUT__SearchSequence");
 void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
 void func_0031ac78(u8*, u32) asm("func_0031ac78");
 void dk__Sprite__update(u8*) asm("dk__Sprite__update");
+// Per-frame update of a layout sequence sprite: follows the layout's current sequence
+// and updates the sprite.
 /*TARGET 0028b3c0*/
 void Tz__LaySeq__update(u8* o) asm("Tz__LaySeq__update");
 void Tz__LaySeq__update(u8* o) {

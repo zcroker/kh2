@@ -47,6 +47,7 @@ State2e76c8::State2e76c8() {
     init();
 }
 
+// Initialises a state block (clears its fields).
 void State2e76c8::init() {
     u8* p = (u8*)this;
     p[0] = 1;

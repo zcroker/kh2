@@ -29,6 +29,8 @@ void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g
 void clut256_fill_gradient(s32 a, s32 b, u8* p, f32 x) asm("clut256_fill_gradient");
 void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c) asm("dma_pri_list_add");
 void ppp_draw_model_with_flags(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, u8* b) asm("ppp_draw_model_with_flags");
+// Particle draw step for a textured model with a gradient palette: builds the CLUT and
+// texture upload packets and queues the model draw.
 void func_001fe158(u8* o, Req* r, Ctx* c) asm("func_001fe158");
 void func_001fe158(u8* o, Req* r, Ctx* c)
 {
@@ -212,6 +214,8 @@ extern Tbl* ppp_data_header asm("ppp_data_header");
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 func_0021d048(u8*, Prm*, s32) asm("func_0021d048");
+// Particle program draw step for shape type X: walks the entries of the shape and draws
+// each with its texture and flags.
 /*TARGET 001fe798*/
 void pppDrawShapeXDraw(u8* base, Arg1* a, Arg2* b) asm("pppDrawShapeXDraw");
 void pppDrawShapeXDraw(u8* base, Arg1* a, Arg2* b) {

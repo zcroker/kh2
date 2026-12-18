@@ -160,6 +160,8 @@ void func_002f3d08_x15404(f32* o, void* a, void* b) asm("sceVu0MulMatrix");
 void sceVu0ScaleVector(f32* o, f32* a, f32 s) asm("sceVu0ScaleVector");
 void func_002f3f88_x15406(f32* o, Src20c860* a) asm("sceVu0CopyVector");
 void func_002f3cd8_x15407(f32* o, void* a, f32* b) asm("sceVu0ApplyMatrix");
+// Sets the matrix of a particle model filter from its rotation and scale. Returns a
+// scale value (probably).
 /*TARGET 0020c860*/
 f32 megabirth_model_filter_set_matrix(void* self, f32* m, Par20c860* par, void* a3, Src20c860* src) asm("megabirth_model_filter_set_matrix");
 f32 megabirth_model_filter_set_matrix(void* self, f32* m, Par20c860* par, void* a3, Src20c860* src)

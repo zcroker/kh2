@@ -34,6 +34,7 @@ struct W1530_V4 {
 struct W1530_H;
 struct W1530_HC { virtual void f0(); virtual void f1(); virtual void f2(W1530_H*, W1530_V4*); };
 struct W1530_H { u8 pad[0xc]; W1530_HC* xc; u8 pad2[0x860 - 0x10]; W1530_V4 v; };
+// Normalises a vector in place with VU0 code (probably).
 void func_00195c80(W1530_H* p) asm("func_00195c80");
 void func_00195c80(W1530_H* p) {
     W1530_V4 v;

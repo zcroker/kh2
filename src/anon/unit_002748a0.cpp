@@ -937,6 +937,8 @@ void Tz__JmBattle__DrawUpdate(s32, u32, s32) asm("Tz__JmBattle__DrawUpdate");
 void Tz__JmMiniGame__DrawUpdate(s32, u32, s32) asm("Tz__JmMiniGame__DrawUpdate");
 void Tz__JmQuest__DrawUpdate(s32, u32, s32) asm("Tz__JmQuest__DrawUpdate");
 extern s32 jiminy_light_cur asm("jiminy_light_cur");
+// Draws the selector of a list page: sets its state and attaches the cursor and light
+// cursor to it.
 /*TARGET 002756f8*/
 void OvlShop__ItemShop__DrawSelector(s32 a0, u32 a1, s32 a2) asm("OvlShop__ItemShop__DrawSelector");
 void OvlShop__ItemShop__DrawSelector(s32 a0, u32 a1, s32 a2) {
@@ -1209,6 +1211,8 @@ void CmComm_FontIcon(s32, char*, bool) asm("_ZN2Tz6CmComm8FontIconEiPcb");
 s32 CmComm_GetIconMsgSize(void) asm("_ZN2Tz6CmComm14GetIconMsgSizeEv");
 u8* CmComm_CopyMessage(char*, u8*) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 s32 MESSAGE_get_size(u8*) asm("_ZNK2YS7MESSAGE8get_sizeEv");
+// Sets the left and right button hint texts on the Journal main frame, with the pad
+// icons for messages `a` and `b`.
 /*TARGET 00275f68*/
 void Tz__Jiminy__SetMainFrameLRMess(s32 a, s32 b) asm("Tz__Jiminy__SetMainFrameLRMess");
 void Tz__Jiminy__SetMainFrameLRMess(s32 a, s32 b) {
@@ -1677,6 +1681,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
+// Leaves (hides) all Journal sequence table entries and list rows.
 /*TARGET 002766e0*/
 void Tz__Jiminy__LeaveSeqTbl(void) asm("Tz__Jiminy__LeaveSeqTbl");
 void Tz__Jiminy__LeaveSeqTbl(void)
@@ -1714,6 +1719,8 @@ s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 s32 jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
+// Tests whether the Journal's sequence table still has live entries (its list rows are
+// registered). Returns nonzero if any exist.
 /*TARGET 00276888*/
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 s32 Tz__Jiminy__isExistSeqTbl(void) {

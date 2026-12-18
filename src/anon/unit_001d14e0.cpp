@@ -112,6 +112,7 @@ void YS__MISSION2D__init(s32* p, s32 signalParam) {
 
 // ---- 001d1698 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1698 {
+// Sets the parameters of a 2D mission display: value, max and its flag bits.
 void YS__MISSION2D__set_param(u8* missionArg, u32 a1, u32 maxAndFlag, u32 a3) asm("_Z24YS__MISSION2D__set_paramPhjjj");
 void YS__MISSION2D__set_param(u8* missionArg, u32 a1, u32 maxAndFlag, u32 a3) {
     Mission2D* m = (Mission2D*)missionArg;
@@ -216,6 +217,7 @@ end:
 
 // ---- 001d17b0 from src/anon/auto80_199_queue.cpp
 namespace n001d17b0 {
+// Updates a mission gauge's warning flag when it is past the warning level.
 void func_001d17b0(u32 missionArg, s32) asm("func_001d17b0");
 void func_001d17b0(u32 missionArg) {
     u32 mission = missionArg;
@@ -814,6 +816,7 @@ inline u8 *inline_fn(void *ptr)
 {
   return (u8 *) ptr;
 }
+// Sets the index of a counter `p` to `n`, clamped to its max.
 void obj_set_clamped_index(void *p, s32 n) asm("obj_set_clamped_index");
 void obj_set_clamped_index(void *p, s32 n)
 {

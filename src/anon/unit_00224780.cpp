@@ -914,6 +914,8 @@ void bgm_slot_set_volume(u8, s32) asm("bgm_slot_set_volume");
 // entry16_set_field8
 extern s32 D_00370d88[] asm("D_00370d88");
 extern s32 D_00370d78[] asm("D_00370d78");
+// Event command: changes the BGM when its start frame is reached: waits for sound, then
+// plays the BGM with the given volume.
 /*TARGET 002253a0*/
 void sa__EVENT__set_bgm_seq(u8* p, s32 arg) asm("sa__EVENT__set_bgm_seq");
 void sa__EVENT__set_bgm_seq(u8* p, s32 arg) {
@@ -2397,6 +2399,8 @@ void sa__EVENT__waitSoundOff(void) asm("sa__EVENT__waitSoundOff");
 // zero_global_byte_e
 void sa__EVENT__waitMessageOff(void) asm("sa__EVENT__waitMessageOff");
 void sa__EVENT__initMessage(void) asm("sa__EVENT__initMessage");
+// Initialises the event (cutscene) player: wide screen, sound and message waits and the
+// message state.
 /*TARGET 00226fc8*/
 void sa__EVENT__Init(void) asm("sa__EVENT__Init");
 void sa__EVENT__Init(void)
@@ -2901,6 +2905,7 @@ Ent* sa__EVENT__get_read_wk_by_name_sub(const char* name, u32 type, const char* 
 
 // 00227bd8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00227bd8 {
+// Finds a loaded event read work for owner `a0` and kind `a1`. Returns it or 0.
 /*TARGET 00227bd8*/
 u8* find_loaded_read_wk(u32 a0, u32 a1) asm("_Z19find_loaded_read_wkjj");
 u8* find_loaded_read_wk(u32 a0, u32 a1) {

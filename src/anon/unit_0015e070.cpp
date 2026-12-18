@@ -136,6 +136,8 @@ struct Owner15e070 {
     s16 y; u8 pad4[2];
     u16 size;
 };
+// Draws the spot blend overlay: copies the frame buffer, sets up a rectangle and draws
+// the queued models blended over it.
 void dk__SpotBlend__draw(Owner15e070* o) asm("dk__SpotBlend__draw");
 void dk__SpotBlend__draw(Owner15e070* o)
 {

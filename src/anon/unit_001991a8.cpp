@@ -100,6 +100,8 @@ s32 YS__SIGNAL__Call(s32 n, s32 a) {
     return r;
 }
 
+// Runs the pending event watches: when a watched object meets its condition, fires the
+// event's signal.
 void func_00199280(void) {
     WATCH* e = 0;
     while ((e = s_list.next(e)) != 0) {

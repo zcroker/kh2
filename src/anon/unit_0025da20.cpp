@@ -53,6 +53,8 @@ s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 func_002b55e0(void) asm("func_002b55e0");
 void func_002b5af0(void) asm("func_002b5af0");
 void Tz__CmSLBase__DeleteSelectorItem(void) asm("Tz__CmSLBase__DeleteSelectorItem");
+// Per-frame control of the Load menu: runs the memory card checks and selector and
+// returns its state.
 /*TARGET 0025da20*/
 s32 Tz__CmLoad__Control(void) asm("Tz__CmLoad__Control");
 s32 Tz__CmLoad__Control(void) {

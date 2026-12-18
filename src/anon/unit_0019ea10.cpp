@@ -191,6 +191,7 @@ struct Blur {
     f32 fade;              // 0x1c YS::FADE, its first word is the current value
 };
 typedef char check_Blur_fade[((u32)&((Blur*)0)->fade == 0x1c) ? 1 : -1];
+// Per-frame update of the screen blur: runs its fade and stops it when done.
 void YS__BLUR__exec(u32 blurArg) asm("_Z14YS__BLUR__execj");
 void YS__BLUR__exec(u32 blurArg) {
     u32 *blur = (u32 *)blurArg;

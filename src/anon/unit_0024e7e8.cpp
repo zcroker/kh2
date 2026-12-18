@@ -85,6 +85,8 @@ void ttmy_pop_cursor_pos(void) asm("ttmy_pop_cursor_pos");
 void Tz__LayMsg__create(u8 *, s32, u8 *, void *, void *, s32, s32, s32) asm("Tz__LayMsg__create");
 void laybase_set_field48(u8 *, s32) asm("laybase_set_field48");
 void func_00287cc0(s32) asm("_ZN2Tz8Selector8SetStateEi");
+// Builds the TTMY menu: allocates the heap, frozen background image, layout and
+// selector, and restores the saved cursor position.
 /*TARGET 0024e850*/
 void Tz__TTMY__Setup(void) asm("Tz__TTMY__Setup");
 void Tz__TTMY__Setup(void)

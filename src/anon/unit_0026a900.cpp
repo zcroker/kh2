@@ -239,6 +239,8 @@ typedef char check_CmEquipSlots26a_armor[(offsetof(CmEquipSlots26a, armor) == 0x
 typedef char check_CmEquipSlots26a_accessory[(offsetof(CmEquipSlots26a, accessory) == 0x24) ? 1 : -1];
 
 namespace n0026ae20 {
+// Equips armor `a1` on party member `a0`: puts the old armor back in the stock and takes
+// the new one. Returns the old armor id (probably).
 /*TARGET 0026ae20*/
 u32 cmequip_set_armor(u32 a0, u32 a1) asm("_Z17cmequip_set_armorjj");
 u32 cmequip_set_armor(u32 a0, u32 a1) {
@@ -271,6 +273,8 @@ u32 cmequip_set_armor(u32 a0, u32 a1) {
 
 // 0026aea8 (was src/anon/auto80_199_queue.cpp)
 namespace n0026aea8 {
+// Equips accessory `a1` on party member `a0`: puts the old accessory back in the stock
+// and takes the new one. Returns the old accessory id (probably).
 /*TARGET 0026aea8*/
 u32 cmequip_set_accessory(u32 a0, u32 a1) asm("_Z21cmequip_set_accessoryjj");
 u32 cmequip_set_accessory(u32 a0, u32 a1) {
@@ -518,6 +522,9 @@ static inline u8 w279_stat(u16 id) {
     if (id == 0) return 0;
     return YS__ITEM_TABLE__get_param(YS__ITEM_TABLE__Get(id))[7];
 }
+// Tests whether the selected party member's AP is full on the camp menu Equipment page:
+// adds up the AP cost of the abilities given by the item tables. Returns nonzero if the
+// AP is at its max.
 /*TARGET 0026b2c0*/
 s32 Tz__CmEquip__isApFull(void) asm("Tz__CmEquip__isApFull");
 s32 Tz__CmEquip__isApFull(void) {

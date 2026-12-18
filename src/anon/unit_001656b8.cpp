@@ -335,6 +335,8 @@ void obj_reset_state_vectors(Hit165ad8*) asm("obj_reset_state_vectors");
 Ent165ad8* dk__ObjOcc__each(Ent165ad8*) asm("dk__ObjOcc__each");
 s32 dk__OctCollFile__isSmallMatrix(void*) asm("dk__OctCollFile__isSmallMatrix");
 s32 dk__OctCollFile__probeFloor(void*, Hit165ad8*) asm("dk__OctCollFile__probeFloor");
+// Casts down from a collision body to find the floor below an object (object occlusion):
+// writes the closest distance to `minDist`. Returns nonzero if a floor was found.
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist) asm("dk__ObjOcc__collisionDown");
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist)
 {

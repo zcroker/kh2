@@ -282,6 +282,8 @@ void YI__VIBRATION__Enable() asm("YI__VIBRATION__Enable");
 void YI__VIBRATION__Disable() asm("YI__VIBRATION__Disable");
 // zero_global_d
 void ssl_set_output_mode(s32) asm("ssl_set_output_mode");
+// Changes the current Config option by one step in direction `dir`: toggles values such
+// as vibration and the sound output mode.
 /*TARGET 0027d868*/
 void Tz__CmConfig__ChgConfig(u8 dir) asm("Tz__CmConfig__ChgConfig");
 void Tz__CmConfig__ChgConfig(u8 dir) {

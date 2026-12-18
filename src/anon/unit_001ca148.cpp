@@ -64,6 +64,8 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 W1719Vec YS__OBJ__get_dir(W1719Obj*) asm("YS__OBJ__get_dir");
 W1719Vec* YS__OBJ__get_pos(W1719Obj*) asm("YS__OBJ__get_pos");
 W1719Vec YS__MATH__VectorRotY(f32, const W1719Vec&) asm("YS__MATH__VectorRotY");
+// Works out the movement vector for a light cycle `a` relative to `b` with lane `width`:
+// rotates and scales the direction, then normalises it. Returns the vector.
 W1719Vec YS__OBJ__get_lightcycle_movement(f32 width, W1719Obj* a, W1719Obj* b) asm("YS__OBJ__get_lightcycle_movement");
 W1719Vec YS__OBJ__get_lightcycle_movement(f32 width, W1719Obj* a, W1719Obj* b) {
     W1719Vec dirA = YS__OBJ__get_dir(a);
@@ -145,6 +147,8 @@ void func_001880b0(void*, const char*) asm("func_001880b0");
 s32 obj_action_is_31_or_32(E_w1568_ca*) asm("obj_action_is_31_or_32");
 s32 YS__BTLOBJ__is_reflect_motion(E_w1568_ca*) asm("YS__BTLOBJ__is_reflect_motion");
 void func_00187818(E_w1568_ca*) asm("func_00187818");
+// Checks whether a light cycle crashes: tests its speed against the wall direction and
+// strikes it with the "dead_crash" attack.
 void YS__ACTION_LIGHTCYCLE__CheckCrash(E_w1568_ca* e) asm("YS__ACTION_LIGHTCYCLE__CheckCrash");
 void YS__ACTION_LIGHTCYCLE__CheckCrash(E_w1568_ca* e)
 {

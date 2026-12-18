@@ -1277,6 +1277,7 @@ void YS__MISSION__SetGaugeParam(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d8c70 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8c70 {
+// Sets the fill of the mission gauge to `a1` when the mission display `a0` is running.
 void YS__MISSION__SetGauge(u32 a0, f32 a1) asm("YS__MISSION__SetGauge");
 void YS__MISSION__SetGauge(u32 a0, f32 a1) {
     f32 s20 = a1;
@@ -1327,6 +1328,8 @@ void YS__MISSION__AddGauge(s32 i, f32 v) {
 // 001d8da0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8da0 {
 void YS__MISSION__SetGauge(u32 a0, f32 a1) asm("YS__MISSION__SetGauge");
+// Sets the mission gauge to `a1` (scaled to its max, probably) when the mission display
+// is running.
 void func_001d8da0(u32 a0, f32 a1) asm("func_001d8da0");
 void func_001d8da0(u32 a0, f32 a1) {
     f32 s20 = a1;
@@ -1357,6 +1360,7 @@ void func_001d8da0(u32 a0, f32 a1) {
 
 // 001d8e38 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8e38 {
+// Returns the mission gauge's current value as a fraction of its max (probably).
 f32 func_001d8e38(u32 a0) asm("func_001d8e38");
 f32 func_001d8e38(u32 a0) {
     u32 s16 = a0;
@@ -1387,6 +1391,7 @@ f32 func_001d8e38(u32 a0) {
 
 // 001d8eb8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8eb8 {
+// Returns the mission gauge's fill as a fraction of its max (probably).
 f32 func_001d8eb8(u32 a0) asm("func_001d8eb8");
 f32 func_001d8eb8(u32 a0) {
     u32 s16 = a0;
@@ -1577,6 +1582,7 @@ u32 YS__MISSION__GetComboCounter(s32 i) {
 
 // 001d9288 (from src/anon/auto80_199_queue.cpp)
 namespace n001d9288 {
+// Sets the combo counter parameters of the mission display when it is running.
 void YS__MISSION__SetComboCounterParam(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MISSION__SetComboCounterParam");
 void YS__MISSION__SetComboCounterParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s16 = a3 << 6;

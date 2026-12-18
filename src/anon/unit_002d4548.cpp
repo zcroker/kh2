@@ -486,6 +486,8 @@ u32 func_001dc9d0(u32) asm("func_001dc9d0");
 V* func_001dc5f8(u32) asm("func_001dc5f8");
 void func_001dc920(u32) asm("func_001dc920");
 V YS__OBJ__get_target_pos(u8*) asm("YS__OBJ__get_target_pos");
+// Per-frame update of the Oarashi minigame player: runs the player update and starts
+// attack motions and effects.
 void func_002d4e30(u8* o) asm("func_002d4e30");
 void func_002d4e30(u8* o)
 {

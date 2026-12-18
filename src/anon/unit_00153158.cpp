@@ -186,6 +186,7 @@ struct Mgr
 extern Mgr *dk_levelup_info_instance asm("dk_levelup_info_instance");
 void func_00192c90(s32, M64 *) asm("_ZNK2YS7MESSAGE3dupEPc");
 void func_00192b30(s32) asm("_ZNK2YS7MESSAGE8get_sizeEv");
+// Queues a level-up info message with its values.
 /*TARGET 00153350*/
 void dk__LEVELUP_INFO__pushRequest(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) asm("dk__LEVELUP_INFO__pushRequest");
 void dk__LEVELUP_INFO__pushRequest(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)

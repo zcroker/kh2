@@ -99,6 +99,8 @@ void YI__SEQUENCE__SetNumber(u8*, s32) asm("YI__SEQUENCE__SetNumber");
 s32 func_00239d10(u8*) asm("func_00239d10");
 void YS__SIGNAL__Call(u32, s32) asm("YS__SIGNAL__Call");
 void func_001ac728(u8*) asm("func_001ac728");
+// Per-frame update of a message window cursor: moves it with the pad, sets its sequence
+// number and signals the choice.
 void YS__CURSOR__exec(YsCursor* s, u8* q, Pad1abb* pad) asm("YS__CURSOR__exec");
 void YS__CURSOR__exec(YsCursor* s, u8* q, Pad1abb* pad)
 {
@@ -711,6 +713,8 @@ void YS__MESSAGEDRAW__set_window(u8*, u8*) asm("YS__MESSAGEDRAW__set_window");
 extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
 extern u8 yi_win_seq_vtable[] asm("yi_win_seq_vtable");
 extern u8 D_00350a38[][3] asm("D_00350a38");
+// Constructor of a message window: builds the window, its sequences, the page-turn mark
+// and tail, and the font sequence for `kind`.
 void YS__WINDOW_BASE__WINDOW_BASE(u8* p, u32 a1, u32 a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 kind) asm("YS__WINDOW_BASE__WINDOW_BASE");
 void YS__WINDOW_BASE__WINDOW_BASE(YsWindowBase* p, u32 a1, u32 a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 kind) {
     YS__WINDOW__WINDOW((u8*)p, a1, a2, a3, a4, a5, a6);
@@ -856,6 +860,7 @@ void ys_window_tail_draw(u8*, u32, u32, u32, u32) asm("ys_window_tail_draw");
 void YS__WINDOW__draw(YsWindowBase*) asm("YS__WINDOW__draw");
 void YS__TURNPAGE__draw(u8*, u32, u32) asm("YS__TURNPAGE__draw");
 void YI__SEQUENCE__SetNumber(u8*, s32) asm("YI__SEQUENCE__SetNumber");
+// Draws a message window: its frame, tail, page-turn mark and animation.
 void YS__WINDOW_BASE___draw(YsWindowBase* o, u32 a, u32 b, u32 c, u32 d, u32 e) asm("YS__WINDOW_BASE___draw");
 void YS__WINDOW_BASE___draw(YsWindowBase* o, u32 a, u32 b, u32 c, u32 d, u32 e)
 {
@@ -1168,6 +1173,8 @@ void func_0014c9f0(s32) asm("func_0014c9f0");
 void func_00239870(void*) asm("func_00239870");
 void YI__WIN_SEQ__dtor(void*) asm("YI__WIN_SEQ__dtor");
 void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
+// Destructor of the system tutorial window: releases its items and sequences, then the
+// base window.
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor(YsWindowTutorial* o) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor(YsWindowTutorial* o) {
     NoTail g;

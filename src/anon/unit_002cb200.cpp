@@ -45,6 +45,8 @@ W1938Info YS__WORLDPOINT__GetArea(u8) asm("YS__WORLDPOINT__GetArea");
 s32 func_0019f880(u8, s32) asm("func_0019f880");
 s32 func_002f18c8(W1938Entry*) asm("func_002f18c8");
 s32 func_001964d8(u8) asm("func_001964d8");
+// Builds the list of landing points for the world map: walks the landing table of the
+// given `type` and writes the ids of the reachable points to `out`. Returns the count.
 s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) asm("dk__WM_LANDING_LIST__createLandingList");
 s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) {
     s32 n;
@@ -126,6 +128,8 @@ void func_002cb478(u8* p) {
 
 // ---- 002cb4a0 from src/anon/auto80_199_queue.cpp
 namespace n002cb4a0 {
+// Shows or hides the Gummi Ship symbol on the world map depending on its table entry
+// state.
 void dk__WM_GUMI__showCheck(u32 a0) asm("_Z22dk__WM_GUMI__showCheckj");
 void dk__WM_GUMI__showCheck(u32 a0) {
     u32 s0 = a0;

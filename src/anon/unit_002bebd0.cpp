@@ -71,6 +71,8 @@ void YS__WINDOW_BALLOON__ctor_dup(u8*, u32, s32) asm("YS__WINDOW_BALLOON__ctor_d
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*, u32) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
 extern u8 D_00361980[] asm("D_00361980");
 union PtrS { u8* p; s32 i; };
+// Constructor of a world map message widget (second copy): makes a balloon or tutorial
+// window depending on `kind`.
 void worldmap__MessageWidget__MessageWidget_2(u8* o, s32 kind, u32 arg) asm("worldmap__MessageWidget__MessageWidget_2");
 void worldmap__MessageWidget__MessageWidget_2(u8* o, s32 kind, u32 arg)
 {
@@ -106,6 +108,8 @@ void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
 u8* func_001050d8(s32) asm("func_001050d8");
 void YS__WINDOW_BALLOON__ctor_dup(u8*, u32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*, u32) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
+// Constructor of a world map message widget: makes a balloon or tutorial window
+// depending on `kind`.
 void worldmap__MessageWidget__MessageWidget(u8* p, s32 kind, u32 c) asm("worldmap__MessageWidget__MessageWidget");
 void worldmap__MessageWidget__MessageWidget(u8* p, s32 kind, u32 c)
 {
@@ -826,6 +830,8 @@ Ent81* func_001b8800_101452(u8) asm("YS__WORLDFLAG__Get");
 void YS__WORLDFLAG__exec(Ent81*, s32) asm("YS__WORLDFLAG__exec");
 void qsort(void*, s32, s32, void*) asm("qsort");
 s32 func_002bfcf8(const void*, const void*) asm("func_002bfcf8");
+// Per-frame update of world map events: runs the event script, applies world flag
+// changes, sorts events and removes cameras that are no longer used.
 void worldmap__Event__exec(Obj81* o) asm("worldmap__Event__exec");
 void worldmap__Event__exec(Obj81* o)
 {

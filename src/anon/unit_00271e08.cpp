@@ -435,6 +435,8 @@ void* func_00282d58(s32) asm("func_00282d58");
 u8* func_00281f30(s32) asm("func_00281f30");
 Item272* func_00281f20(s32) asm("func_00281f20");
 s32 Tz__CmTop__GetItemFontColor(s32, s32, s32) asm("Tz__CmTop__GetItemFontColor");
+// Redraws the item list of the camp menu Customize page with each item's name and font
+// colour.
 /*TARGET 00272758*/
 void func_00272758(void) asm("func_00272758");
 void func_00272758(void) {
@@ -982,6 +984,8 @@ void Tz__CmCustom__ChangeAutoReplenishment() asm("Tz__CmCustom__ChangeAutoReplen
 void cmcustom_cycle_selected(s32) asm("cmcustom_cycle_selected");
 void Tz__CmCustom__ChageAbility(s32) asm("Tz__CmCustom__ChageAbility");
 void func_00270c70(s32) asm("func_00270c70");
+// Applies a change to the selected option on the camp menu Customize page: the customize
+// info, MP/Drive setting or auto replenishment, depending on the cursor.
 /*TARGET 00273530*/
 void cmcustom_change_selected() asm("cmcustom_change_selected");
 void cmcustom_change_selected() {
@@ -1387,6 +1391,8 @@ s32 GetPartyMax(u32) asm("_ZN2Tz9PartyInfo11GetPartyMaxEv");
 s32 GetSelectPos(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
 s32 GetData(u32) asm("func_0028b040");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
+// Returns the customize data value for entry `k` of the camp menu Customize page for the
+// selected party member.
 s32 func_00273e88(s32 k) asm("func_00273e88");
 s32 func_00273e88(s32 k)
 {

@@ -843,6 +843,7 @@ void dk__Clock__vCountToHMSMS(u32, s32*, s32*, s32*, s32*) asm("dk__Clock__vCoun
 char* YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(char*) asm("func_00192b30");
 void func_00192c90(u32, char*) asm("func_00192c90");
+// Updates the TTPT pause screen score text (times and counts) from the minigame records.
 /*TARGET 0024e228*/
 void Tz__TTPT__UpdateScore(void) asm("Tz__TTPT__UpdateScore");
 void Tz__TTPT__UpdateScore(void)

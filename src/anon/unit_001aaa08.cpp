@@ -48,6 +48,8 @@ W1963Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 W1963Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
 s32 func_00105c30(void) asm("func_00105c30");
 static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
+// Loads the game font: reads the font file, finds its texture and data entries in the
+// bar and sets up the textures.
 void YS__FONT__Init(void) asm("YS__FONT__Init");
 void YS__FONT__Init(void)
 {

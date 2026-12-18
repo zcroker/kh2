@@ -684,6 +684,8 @@ struct Rec { u8 p0[2]; u8 kind; };
 u8* find_or_default_offset(u8*, u32) asm("find_or_default_offset");
 Rec* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 void int_compare_lt2_eq1_gt0(u8*, s32, s32) asm("int_compare_lt2_eq1_gt0");
+// Works out the elemental resistance values of item `id` (or `alt`) for the item stats
+// display and writes them to `out`.
 void Tz__ItemStat__CalcElem(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o) asm("Tz__ItemStat__CalcElem");
 void Tz__ItemStat__CalcElem(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
 {

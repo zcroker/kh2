@@ -412,6 +412,8 @@ struct W1622Mgr {
 void dk__TREASURE_BOX_INFO__init(W1622Item1*, u32, u32) asm("dk__TREASURE_BOX_INFO__init");
 void dk_treasure_box_info_init(W1622Item2*, u32*) asm("dk_treasure_box_info_init");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
+// Per-frame update of the treasure info display: pops the next queued treasure box info
+// and shows it.
 void dk__TREASURE_INFO__update(W1622Mgr* m) asm("dk__TREASURE_INFO__update");
 void dk__TREASURE_INFO__update(W1622Mgr* m) {
     if (!m->q1.empty()) {
