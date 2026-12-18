@@ -348,8 +348,9 @@ Thr49* func_00102c18__79184(s32, s32, void*) asm("func_00102c18");
 Thr49* func_00102788(u32, s32, s32, void*) asm("func_00102788");
 void func_0023cf60(void) asm("func_0023cf60");
 void func_0023cdd8(void) asm("func_0023cdd8");
-// Creates a pad vibration from header `h`: picks a free slot, copies its pattern and
-// starts it unless the game mode blocks vibration. Returns the slot id.
+// Starts pad vibration data `h`: stores its two pattern tables, finds the longest step time and,
+// if the vibration task is not running yet, creates it in the current game mode's thread. Always
+// returns 1.
 /*TARGET 0023cde8*/
 s32 YI__VIBRATION__Create(Hdr49* h) asm("YI__VIBRATION__Create");
 s32 YI__VIBRATION__Create(Hdr49* h)

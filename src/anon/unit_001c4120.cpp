@@ -139,8 +139,8 @@ extern Q1882V4 D_00352a60 asm("D_00352a60");
 extern Q1882Ent D_01d49658[] asm("D_01d49658");
 s32 global_pair_diff(void) asm("global_pair_diff");
 void func_001c4ff0(void) asm("func_001c4ff0");
-// Handles the next queued death request: moves the object by its velocity and calls its
-// handler.
+// Takes the first death request not yet handled, marks it, sets the object's launch velocity (zero
+// when global_pair_diff() is over 100) and its update function.
 void YS__DEADREQUEST__process_next(void) asm("YS__DEADREQUEST__process_next");
 void YS__DEADREQUEST__process_next(void) {
     s32 i;

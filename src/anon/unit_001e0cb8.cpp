@@ -4861,7 +4861,8 @@ void pppInitPdt(u8* p, u8* base) {
 namespace n001e8288 {
 typedef union W { s32 w; u8 c; } W;
 typedef struct E { s32 x, y; W a; W b; } E;
-// Advances the particle data list by `d` entries (probably).
+// Relocates a particle data (PDT) block by `d`: adds `d` to the pointers of every node in its
+// linked list and to each entry of its offset table.
 /*TARGET 001e8288*/
 void pppMovePdt(u8* p, s32 d) asm("pppMovePdt");
 void pppMovePdt(u8* p, s32 d) {

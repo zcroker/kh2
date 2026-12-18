@@ -878,8 +878,9 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 void* func_002983d8(s32) asm("func_002983d8");
 s32 func_00294348(void*) asm("func_00294348");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
-// Moves the Journal Album page to the page that holds entry `a0` (probably) and
-// refreshes the new marks. Returns the page index.
+// Tests whether Journal Album entry `a0` can be chosen: in mode 4 whether its page is usable (and
+// refreshes the new marks), in mode 5 for the page arrows (-11/-10) whether at least two pages are
+// usable; otherwise returns 1.
 s32 func_00299408(s32 a0) asm("func_00299408");
 s32 func_00299408(s32 a0) {
     s32 result;

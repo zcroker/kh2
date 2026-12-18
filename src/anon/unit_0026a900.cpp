@@ -249,8 +249,8 @@ typedef char check_CmEquipSlots26a_armor[(offsetof(CmEquipSlots26a, armor) == 0x
 typedef char check_CmEquipSlots26a_accessory[(offsetof(CmEquipSlots26a, accessory) == 0x24) ? 1 : -1];
 
 namespace n0026ae20 {
-// Equips armor `a1` on party member `a0`: puts the old armor back in the stock and takes
-// the new one. Returns the old armor id (probably).
+// Equips armor `a1` in armor slot `a0` of the current party member: puts the old armor back in the
+// stock and takes the new one from it. Returns 0 if it was already equipped, else 1.
 /*TARGET 0026ae20*/
 u32 cmequip_set_armor(u32 a0, u32 a1) asm("_Z17cmequip_set_armorjj");
 u32 cmequip_set_armor(u32 a0, u32 a1) {
@@ -283,8 +283,8 @@ u32 cmequip_set_armor(u32 a0, u32 a1) {
 
 // 0026aea8 (was src/anon/auto80_199_queue.cpp)
 namespace n0026aea8 {
-// Equips accessory `a1` on party member `a0`: puts the old accessory back in the stock
-// and takes the new one. Returns the old accessory id (probably).
+// Equips accessory `a1` in accessory slot `a0` of the current party member: puts the old accessory
+// back in the stock and takes the new one from it. Returns 0 if it was already equipped, else 1.
 /*TARGET 0026aea8*/
 u32 cmequip_set_accessory(u32 a0, u32 a1) asm("_Z21cmequip_set_accessoryjj");
 u32 cmequip_set_accessory(u32 a0, u32 a1) {

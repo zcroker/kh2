@@ -1262,7 +1262,8 @@ u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 u32 func_0028acc8(u32) asm("func_0028acc8");
 u32 func_0028be58(u32) asm("func_0028be58");
 void func_002b5a20() asm("func_002b5a20");
-// Tests whether the selector/list base still has a live list.
+// When the save/load list layout, its selector and the confirm object are all gone, calls
+// func_002b5a20 (probably to finish leaving the list). Returns nothing.
 /*TARGET 002b55e0*/
 void CmSLBase_isExistList() asm("_ZN2Tz8CmSLBase11isExistListEv");
 void CmSLBase_isExistList() {

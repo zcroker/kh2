@@ -661,8 +661,8 @@ void YS__OBJ_ATTACK__clear(u8* o) {
 
 // ---- 0019fa08 from src/anon/tiny_auto80_queue.cpp
 namespace n0019fa08 {
-// Finds the slot of attack `a1` in an object's attack list and stores `a2` in it
-// (probably). Returns the slot or 0.
+// Looks through an object's 8 attack slots for one holding the attack with id `a1` and value `a2`
+// and returns that slot; otherwise returns an empty slot (the last one found), or 0.
 u32 func_0019fa08(u8* objAttack, u32 a1, u32 a2) asm("_Z13func_0019fa08Phjj");
 u32 func_0019fa08(u8* objAttack, u32 a1, u32 a2) {
     u32 c = 0;

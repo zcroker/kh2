@@ -150,8 +150,9 @@ void* YS__SAVERAM_BATTLE__get_partram(void*, u8) asm("YS__SAVERAM_BATTLE__get_pa
 void YS__PARTRAM__set_item_max(void*, u8) asm("YS__PARTRAM__set_item_max");
 void func_001891b8(void*, u16) asm("func_001891b8");
 void YS__ITEM__Get(u32, u8, u32) asm("YS__ITEM__Get");
-// Applies player parameters: copies the form and party RAM values into the item maximum
-// counts.
+// Applies player parameter record `p`: for a party member copies stat bytes from the record into
+// its party RAM and sets its item max; then adds up to 32 listed items (or, for a Drive form when
+// bit 7 of p[2] is set, adds them to the form RAM).
 void YS__PLAYERPARAM__apply(u8* p) asm("YS__PLAYERPARAM__apply");
 void YS__PLAYERPARAM__apply(u8* p) {
     u8* s1;

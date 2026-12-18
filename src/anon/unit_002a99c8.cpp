@@ -970,8 +970,8 @@ namespace n002ab180 {
 // --------------------
 JmSram* func_002a9d68_2ab180() asm("func_002a9d68");
 extern JmSram* D_0035f610_2ab180 asm("jm_new_info_flags");
-// Tests whether minigame `id` has a history entry in Jiminy's Journal. Returns nonzero
-// if so.
+// Tests whether minigame `id` is recorded in the Journal save bits (0 if it is not a known entry).
+// With `id` < 0, returns 1 only if every known minigame is recorded.
 s32 Tz__JmNewInfo__isMiniGameHist(s32 id) asm("Tz__JmNewInfo__isMiniGameHist");
 s32 Tz__JmNewInfo__isMiniGameHist(s32 id)
 {
@@ -1915,8 +1915,9 @@ s32 Tz__JmNewInfo__isPuzzleInfoHist(s32) asm("Tz__JmNewInfo__isPuzzleInfoHist");
 s32 Tz__JmNewInfo__isAlbumHist(s32, s32) asm("Tz__JmNewInfo__isAlbumHist");
 s32 Tz__JmNewInfo__isStoryHist(s32, s32) asm("Tz__JmNewInfo__isStoryHist");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
-// Tests whether world `a` has any history entry in Jiminy's Journal (characters, Ansem
-// reports, battles, quests, minigames, treasures). Returns nonzero if so.
+// Tests whether world `a` (15 = every world) has history in all of its Journal categories
+// (characters, Ansem reports, battles, quests, minigames, treasures and more). Returns 0 as soon
+// as one check fails, else 1.
 s32 Tz__JmNewInfo__isWorldHist(s32 a) asm("Tz__JmNewInfo__isWorldHist");
 s32 Tz__JmNewInfo__isWorldHist(s32 a)
 {

@@ -145,8 +145,8 @@ void yi_sprite_select_group_thunk(W22Obj*, s32) asm("yi_sprite_select_group_thun
 void YI__SPRITE__SetRotate(W22Obj*, f32, f32, f32) asm("YI__SPRITE__SetRotate");
 void YI__SPRITE__SetScale(W22Obj*, f32, f32, f32) asm("YI__SPRITE__SetScale");
 void YI__SPRITE__SetDrawZ(W22Obj*, s32) asm("YI__SPRITE__SetDrawZ");
-// Attaches sprite data `h` to sprite `o`: sets normal mode, group, rotation, scale and
-// draw depth from the header. Returns 0 (probably).
+// Attaches sprite data `h` to sprite `o`: sets normal mode, group, rotation, scale and draw depth
+// from the header. Returns 1.
 /*TARGET 00237280*/
 s32 yi_sprite_attach_data(W22Obj* o, W22Hdr* h, s32 a) asm("yi_sprite_attach_data");
 s32 yi_sprite_attach_data(W22Obj* o, W22Hdr* h, s32 a)

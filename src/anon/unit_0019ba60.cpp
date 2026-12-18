@@ -1832,9 +1832,9 @@ W1721V4 YS__TARGET__get_pos(W1721Target*) asm("YS__TARGET__get_pos");
 void YS__OBJ__get_dir(W1721V4*, W1721Obj*) asm("YS__OBJ__get_dir");
 W1721V4 YS__MATH__VectorRotY(f32, s32) asm("YS__MATH__VectorRotY");
 s32 YS__OBJ__is_jump(W1721Obj*) asm("YS__OBJ__is_jump");
-// Returns the distance score of reaction-command target `tgt` from the searcher's owner:
-// checks the range and view cone (and jumping state). Returns a large value if out of
-// range.
+// Adjusts the score `dmg` (probably a distance) of reaction-command target `tgt`: scales it down
+// for preferred targets, caps it, and sets bit 30 when the target is outside the view angle or
+// cone, or (by flag) while the owner jumps. Returns the score.
 s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt, s32 a3, s32 dmg) asm("YS__RC_SEARCHER__get_dist");
 s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt, s32 a3, s32 dmg)
 {

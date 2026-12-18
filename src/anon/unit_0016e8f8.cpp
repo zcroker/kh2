@@ -52,8 +52,9 @@ u32 func_0016eb18(u32, s32) asm("func_0016eb18");
 JmSrc* get_data_1c7cc10(void) asm("get_data_1c7cc10");
 u32 YS__FRIEND__GetMenuEntryId(s32) asm("YS__FRIEND__GetMenuEntryId");
 void* registry96_bsearch(u32) asm("registry96_bsearch");
-// Looks up the character data for object id `id`: tries the party, the friend menu entry
-// and the area tables in turn. Returns the data pointer or 0.
+// Looks up the character data for object id `id`: a few special ids are first mapped to a real id
+// (party member, friend menu entry, story-dependent choices), then the id is searched in the
+// registry. Returns the data pointer or 0.
 void* GetCharaData_0016e920(u32 id) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 void* GetCharaData_0016e920(u32 id) {
     u32 r = id;
@@ -1179,7 +1180,8 @@ static inline YsCacheHeader* Step0017(YsCacheHeader* c)
     YS__CACHE_BUFF__Link(c);
     return n;
 }
-// Removes expired entries from the cache buffer link list.
+// Moves the expired entries of the cache buffer list onto a separate list, then processes each of
+// them.
 void YS__CACHE_BUFF__clearLink(void) asm("YS__CACHE_BUFF__clearLink");
 void YS__CACHE_BUFF__clearLink(void)
 {

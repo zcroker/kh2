@@ -121,8 +121,8 @@ void Tz__HECO__UpdateScore(void) {
 // 002474e0 (was src/anon/auto80_199_queue.cpp)
 namespace n002474e0 {
 u32 heco_nth_enabled_index(u32 a0) asm("_Z22heco_nth_enabled_indexj");
-// Returns a value for the `a0`-th enabled entry of the HECO pause screen (probably its
-// id).
+// Tests the `a0`-th enabled entry of the HECO pause screen: returns 1 if its entry state is 3, or
+// (entry 7 only) state 2 with a count of at least 10; else 0.
 /*TARGET 002474e0*/
 u32 func_002474e0(u32 a0) asm("_Z13func_002474e0j");
 u32 func_002474e0(u32 a0) {

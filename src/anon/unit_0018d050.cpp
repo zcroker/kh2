@@ -158,8 +158,8 @@ extern u8 ys_attack_vtable[] asm("ys_attack_vtable");
 void YS__ATTACK__refresh(Node18d*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
-// Base destructor of an attack: refreshes it, frees its attack id and destroys its hit
-// check.
+// Base destructor of an attack: drops the owner references, unlinks it from the attack list,
+// refreshes it and frees its attack id (unless flag 0x400 is set) and destroys its hit check.
 void YS__ATTACK__dtor_base(Node18d* o) asm("YS__ATTACK__dtor_base");
 void YS__ATTACK__dtor_base(Node18d* o) {
     NoTail81 nt;

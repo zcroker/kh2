@@ -614,8 +614,8 @@ struct SaveStackEnt {
     u32 size;         // 0x4 bytes copied
 };
 typedef char check_SaveStackEnt_size[(sizeof(SaveStackEnt) == 8) ? 1 : -1];
-// Pushes `sizeArg` bytes from `a0` onto the save stack. Returns the new stack pointer
-// (probably).
+// Pushes `sizeArg` bytes from `a0` onto the save stack and records their address and size. Returns
+// the copy's address (the old stack top).
 /*TARGET 0023fc40*/
 u32 save_stack_push(u32 a0, u32 a1) asm("_Z15save_stack_pushjj");
 u32 save_stack_push(u32 a0, u32 sizeArg) {

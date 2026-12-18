@@ -2223,8 +2223,8 @@ u32 YS__LIMIT__can_end(u8* p) {
 
 // 001b5680 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5680 {
-// Tests whether a Limit attack may add time to its gauge (the mission gauge is not open
-// and its flag is set). Returns nonzero if so.
+// Tests whether a Limit attack may add time: only while its mission gauge is open and neither the
+// owner nor any Limit member has bit 0 of flags_168 set. Returns 1 if so, else 0.
 /*TARGET 001b5680*/
 u32 YS__LIMIT__is_add_time(u32 limitArg) asm("_Z22YS__LIMIT__is_add_timej");
 u32 YS__LIMIT__is_add_time(u32 limitArg) {

@@ -1658,8 +1658,9 @@ void YS__FILE__ReadBack(char*, void*, void (*)(void), s32) asm("YS__FILE__ReadBa
 void func_001afdd0(void) asm("func_001afdd0");
 void func_00102448(U1ada38VoiceWait*, s32) asm("func_00102448");
 static inline bool same(Slot* e, u32 id, u32 sub) { return e->id == id && e->sub == sub; }
-// Reads the voice entry file for the current area: builds the file name from the area
-// info and reads it into `b` (probably skipped when the same id is already loaded).
+// Loads the battle voice bank of voice set `a` for the current area into one of three slots
+// (buffer `b`): if already loaded just marks that slot used, otherwise builds the file name, reads
+// it and waits for the read to finish.
 void YS__VOICE__ReadEntryId(u32 a, void* b) asm("YS__VOICE__ReadEntryId");
 void YS__VOICE__ReadEntryId(u32 a, void* b)
 {

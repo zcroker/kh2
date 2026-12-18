@@ -715,8 +715,8 @@ void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, 
 
 // 001d4bd8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d4bd8 {
-// Adds a command for the object with entry `a1` to the command menu when it exists.
-// Returns the new entry.
+// When the object with entry 2113 exists, targets it and adds three commands (ids 1, 617 and 618)
+// to command menu `a2`. Returns 1 if added, else 0.
 u32 func_001d4bd8(u32 a0, u32 a1, u32 a2) asm("func_001d4bd8");
 u32 func_001d4bd8(u32 a0, u32 a1, u32 a2) {
     u32 s17 = a0 + 12;

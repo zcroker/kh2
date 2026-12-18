@@ -43,8 +43,8 @@ typedef struct VifPkt_w2370 {
 } VifPkt_w2370;
 typedef struct { u8 d[48]; } VifItem_w2370;
 typedef struct { VifPkt_w2370* pkt; u8 count; } VifOwner_w2370;
-// Initialises a debug break-point drawer: fills in its VIF and GIF packet headers and
-// scale.
+// Initialises a KeThBP drawer (probably a debug drawer): fills in its VIF and GIF packet headers
+// and scale.
 /*TARGET 00221e28*/
 void KeThBP_Init(VifOwner_w2370* o) asm("KeThBP_Init");
 void KeThBP_Init(VifOwner_w2370* o) {
@@ -325,7 +325,8 @@ void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 s32 sceDmaGetChan(s32) asm("sceDmaGetChan");
 void sceDmaSend(s32, u8*) asm("sceDmaSend");
 void func_003058a0(s32) asm("func_003058a0");
-// Sends a debug break-point draw list over DMA after waiting for the GS path.
+// Sends draw list `list` over DMA channel 2 after waiting for the GS path (probably a debug
+// drawer).
 /*TARGET 002222b8*/
 void KeThCp_Draw(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f) asm("KeThCp_Draw");
 void KeThCp_Draw(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u64 f) {

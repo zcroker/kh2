@@ -144,8 +144,8 @@ extern void* ti_mini_game_current asm("ti_mini_game_current");
 W283_JCfg* W283_MGJump_config(void*) asm("_ZN2Ti6MGJump6configEv");
 W283_JTbl* Ti__MGJump__get_prize_data(void*) asm("Ti__MGJump__get_prize_data");
 W283_JObj* YS__PRIZE_PO__AppearForPO08(W283_V4*, u32) asm("YS__PRIZE_PO__AppearForPO08");
-// Makes a prize appear from an object in the Pooh jumping minigame: spreads the prize
-// items in a circle around `pos`.
+// Spawns the jump minigame prizes at `pos`: for each prize table entry creates its count of prize
+// objects of that kind, spread evenly around a circle, with the configured speeds.
 /*TARGET 002de500*/
 void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos) asm("Ti__MGJumpGimObj__appear_prize");
 void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos) {

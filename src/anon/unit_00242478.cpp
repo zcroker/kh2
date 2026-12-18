@@ -3087,7 +3087,8 @@ u32 heco_nth_enabled_index(u32 a0) {
 
 // 00246a08 (was src/anon/auto80_199_queue.cpp)
 namespace n00246a08 {
-// Returns a value for the current entry of a world pause screen (probably its id).
+// Returns 1 if func_00276c18() is set or any of the 4 entries listed for the current world pause
+// screen has state 2 or more; else 0.
 /*TARGET 00246a08*/
 u32 func_00246a08(void) asm("_Z13func_00246a08v");
 u32 func_00246a08(void) {

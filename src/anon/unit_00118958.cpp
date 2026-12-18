@@ -377,8 +377,9 @@ s32 func_00119000(Who119000* w, void* e, void* t, s32* score, u8 check)
     return 1;
 }
 
-// Runs Stitch's chosen action: positions him on screen and starts or continues his
-// motions. Returns a status.
+// Stitch's ukulele action step: with `check` set returns 0 unless the action is continuing in
+// motion 205 (otherwise also calls YS__ENEMY__StopStartAll(17)); without it, starts the ukulele
+// motion, capture and effects if not already running. Then plays the strike and returns 1.
 s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check) asm("func_00119108");
 s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check)
 {

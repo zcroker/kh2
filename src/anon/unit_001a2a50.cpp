@@ -258,8 +258,9 @@ s32 YS__ITEM__WhereGet(void*, s32, s32) asm("_Z18YS__ITEM__WhereGetjjjj");
 void YS__ITEM__GetBackyard(void*, s32) asm("YS__ITEM__GetBackyard");
 void item_command_list_add(void*) asm("item_command_list_add");
 R3188* YS__ITEM_TABLE__Get(void*, s32) asm("YS__ITEM_TABLE__Get");
-// Gives item `a1` to the player (`a2` flags): adds it to the party RAM or the backyard
-// and adds it to the item command list. Returns the count added (probably).
+// Gives item `a1` to the player: puts it in the backyard (stock) or in the party member's RAM
+// (also adding it to the item command list for members 1 and 14) and marks it obtained. Returns 0
+// if there is nowhere to put it, else 1.
 s32 YS__ITEM__Get(void* a0, s32 a1, u8 a2) asm("YS__ITEM__Get");
 s32 YS__ITEM__Get(void* a0, s32 a1, u8 a2) {
     R3188* r = YS__ITEM_TABLE__Get(a0, a1);  // table24_find_by_id

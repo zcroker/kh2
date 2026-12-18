@@ -527,8 +527,9 @@ s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check)
     return 1;
 }
 
-// Chooses Stitch's next action against target `t`: checks the action conditions,
-// distance and moves; writes a score to `score`. Returns the action id (probably).
+// Stitch's action step for target `t`: with `check` set, tests whether action `a1` may start
+// (returns 0 when busy, already running it or near the target, else 1); otherwise starts moving
+// toward the move target with capped speed and returns 1.
 s32 func_00118108(Who117f60* w, s32 a1, Tgt117f60* t, s32* score, u8 check) asm("func_00118108");
 s32 func_00118108(Who117f60* w, s32 a1, Tgt117f60* t, s32* score, u8 check)
 {
