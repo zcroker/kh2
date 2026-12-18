@@ -184,7 +184,7 @@ src/sdk/libkernl_00306600.c	00306600	00306698	-	-G0
 src/sdk/libkernl_003086b8.c	003086b8	00308730	-	-G0
 src/sdk/sdk_asm_00308938.s	00308938	00308a80	-	-
 src/sdk/sdk_asm_00308a80.s	00308a80	00308b2c	-	-
-src/sdk/sdk_asm_00308e30.s	00308e30	00308f00	-	-
+src/sdk/libkernl_00308e30.c	00308e30	00308efc	-	-G0
 src/sdk/libkernl_003094b8.c	003094b8	003096b8	.rodata@003780f0	-G0
 src/sdk/sdk_asm_0030a3b0.s	0030a3b0	0030a3f8	-	-
 src/sdk/filestub.c	0030a3f8	0030d820	.rodata@003781a0	-G0
@@ -670,7 +670,7 @@ src/sdk/libkernl_00310f38.c	00310f38	00310fe0	-	-G0
 src/libkernl/asm_00311300.s	00311300	00311310	-	-
 src/libkernl/asm_00311348.s	00311348	00311368	-	-
 src/libkernl/syscall_wrappers.s	00311450	00311460	-	-
-src/sdk/sdk_asm_00311530.s	00311530	00311724	-	-
+src/sdk/libkernl_00311530.c	00311530	00311724	-	-G0
 src/libgcc/_divdi3.c	00311dd0	003125c0	-	-G0 -fnon-call-exceptions
 src/libgcc/_moddi3.c	003125c0	00312db8	-	-G0 -fnon-call-exceptions
 src/libgcc/_udivdi3.c	00312db8	00313498	-	-G0 -fnon-call-exceptions
