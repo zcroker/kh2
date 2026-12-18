@@ -306,7 +306,7 @@ u32 YS__OBJ__SearchByPart(u32, u32, u32, u32);
 u32 func_0016bd10(u32, u32, u32, u32);
 u32 func_0016bd60(u32, u32, u32, u32);
 extern "C" u32 func_0016bff0(u32, u32, u32, u32) asm("_ZN2YS3OBJ10get_serialEv");
-u32 func_0016c358(u32, u32, u32, u32);
+u32 obj_release_part_8b0(u32, u32, u32, u32);
 u32 YS__OBJ__collect_collisions18(u32, u32, u32, u32);
 u32 YS__OBJ__StopAllByType(u32, u32, u32, u32);
 u32 YS__OBJ__StopEndAll(u32, u32, u32, u32);
@@ -1107,7 +1107,7 @@ void zero_fields_0_4_6_8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001666a0: defini
 
 void YS__CACHE_BUFF__SetPlayerBlockSize(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016fab0: definition moved into src/anon/unit_0016e8f8.cpp
 
-u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170c38: definition moved into src/anon/unit_0016e8f8.cpp
+u32 ys_cache_flush_is_requested(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170c38: definition moved into src/anon/unit_0016e8f8.cpp
 
 u32 func_001740b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001740b8: definition moved into src/anon/unit_00171e58.cpp
 

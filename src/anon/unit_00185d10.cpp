@@ -296,8 +296,8 @@ namespace src9 {
 namespace src9 {
 // Returns 1 for damage kinds 0 and 2-5, else 0 (probably which reactions face the
 // attacker).
-s32 func_00186110(void*, u8* p) asm("func_00186110");
-s32 func_00186110(void*, u8* p) {
+s32 damage_kind_is_0_or_2_to_5(void*, u8* p) asm("damage_kind_is_0_or_2_to_5");
+s32 damage_kind_is_0_or_2_to_5(void*, u8* p) {
     switch (p[36]) {
     case 0: case 2: case 3: case 4: case 5:
         return 1;
@@ -487,7 +487,7 @@ void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) {
 // ==== from src/anon/batch_w2376.cpp
 namespace src14 {
 s32 btlobj_dir_opposes(u8*, u8*) asm("btlobj_dir_opposes");
-s32 func_00186110(u8*, u8*) asm("func_00186110");
+s32 damage_kind_is_0_or_2_to_5(u8*, u8*) asm("damage_kind_is_0_or_2_to_5");
 s32 YS__MOTION__is_change(u8*, u16) asm("YS__MOTION__is_change");
 void YS__MOTION__start_2(u8*, u16, f32, f32) asm("YS__MOTION__start_2");
 void _ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE(u8*, u32, s32, f32, f32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
@@ -503,7 +503,7 @@ void YS__BTLOBJ__exec_damage_small_spot(u8* a, u8* b) asm("YS__BTLOBJ__exec_dama
 void YS__BTLOBJ__exec_damage_small_spot(u8* a, u8* b) {
     s32 i;
     if (btlobj_dir_opposes(a, b)) i = 0; else i = 2;
-    if (!func_00186110(a, b)) i++;
+    if (!damage_kind_is_0_or_2_to_5(a, b)) i++;
     if (!YS__MOTION__is_change(a + 320, ys_btlobj_damage_small_motions[i])) i ^= 1;
     YS__MOTION__start_2(a + 320, ys_btlobj_damage_small_motions[i], 0.0f, 0.0f);
     _ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE(a + 320, 0, 0, 0.0f, 0.0f);

@@ -26,7 +26,7 @@ void area_start_by_entrance(u8, u8, u8);
 extern u8 save_data[];
 extern s8 area_last_arrived;
 void func_00226a70(void);
-void func_0013ef70(void);
+void jump_effect_out_set_exist(void);
 void dk__JumpEffect__outByType(s32);
 
 // 0x102a70 (not in the layout): field set-up.
@@ -46,7 +46,7 @@ void func_00102a70(TASK* t) {
         area_start_by_entrance(save_data[12], save_data[13], save_data[14]);
     }
     func_00226a70();
-    func_0013ef70();
+    jump_effect_out_set_exist();
     dk__JumpEffect__outByType(1);
     area_last_arrived = -1;
 }

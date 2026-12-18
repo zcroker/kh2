@@ -113,14 +113,14 @@ void save_data_set_area_pair(u32, u32, u32) asm("save_data_set_area_pair");
 void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
 void worldpoint_entry_mark_unset(u32) asm("worldpoint_entry_mark_unset");
 void worldpoint_entry_clear(u32) asm("worldpoint_entry_clear");
-void func_001a9140(s32, u32) asm("func_001a9140");
+void save_set_world_bgm_index(s32, u32) asm("save_set_world_bgm_index");
 void progress_clear_flag(u32) asm("progress_clear_flag");
 void YS__MENUFLAG__Set(u32) asm("YS__MENUFLAG__Set");
 u8* table_entry_ptr_b(s32) asm("table_entry_ptr_b");
 void YS__PROGRESS__CheckPooh(s32) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void progress_set_flags_for_id(s32) asm("progress_set_flags_for_id");
-void func_00181778(void) asm("func_00181778");
+void progress_second_pass_set_6151_or_6153(void) asm("progress_second_pass_set_6151_or_6153");
 void YS__LINK_FLAG__Check(void) asm("YS__LINK_FLAG__Check");
 void YS__CA_SHIP__ProgressCallback(s32) asm("YS__CA_SHIP__ProgressCallback");
 void YS__WORLDFLAG__ProgressCallback(s32) asm("YS__WORLDFLAG__ProgressCallback");
@@ -157,7 +157,7 @@ void W3721_SetFlag(s32 flag) {
             worldpoint_entry_clear(a[0]);
             break;
         case 6:
-            func_001a9140(world, a[0]);
+            save_set_world_bgm_index(world, a[0]);
             break;
         case 7:
             for (i = 0; i < c->n; i++) progress_clear_flag(a[i]);
@@ -184,7 +184,7 @@ void W3721_SetFlag(s32 flag) {
     YS__PROGRESS__CheckPooh(flag);
     YS__PROGRESS__CheckLM();
     progress_set_flags_for_id(flag);
-    func_00181778();
+    progress_second_pass_set_6151_or_6153();
     YS__LINK_FLAG__Check();
     YS__CA_SHIP__ProgressCallback(flag);
     YS__WORLDFLAG__ProgressCallback(flag);
@@ -330,8 +330,8 @@ void func_00181178(u32 a0) asm("_ZN2YS8PROGRESS7SetFlagEi");
 
 // Story progress check that runs only on the second pass of a world: depending
 // on progress flags 6151/6153/6178/6245 it sets one of the follow-up flags.
-void func_00181778(void) asm("func_00181778");
-void func_00181778(void) {
+void progress_second_pass_set_6151_or_6153(void) asm("progress_second_pass_set_6151_or_6153");
+void progress_second_pass_set_6151_or_6153(void) {
     if (func_00181550() == 0) {
         return;
     }

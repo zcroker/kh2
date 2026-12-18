@@ -1123,7 +1123,7 @@ void dk__Obj2D__resetLocalPause(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00139718:
 
 void dk__COMMAND_DRAW__setBGskip(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013d7c0: definition moved into src/anon/unit_0013a8b8.cpp
 
-void func_0013ef70(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013ef70: definition moved into src/anon/unit_0013ef70.cpp
+void jump_effect_out_set_exist(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013ef70: definition moved into src/anon/unit_0013ef70.cpp
 
 void func_0013f020(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013f020: definition moved into src/anon/unit_0013ef70.cpp
 

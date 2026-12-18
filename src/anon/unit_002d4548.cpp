@@ -312,8 +312,8 @@ struct Vec4 {
 void func_0016aef0(u8*, f32*) asm("func_0016aef0");
 // Oarashi player: faces it forward and moves it to a position at its fixed depth.
 /*TARGET 002d4a30*/
-void func_002d4a30(u8* p, Vec4* v) asm("func_002d4a30");
-void func_002d4a30(u8* p, Vec4* v) {
+void oarashi_player_face_front_set_pos(u8* p, Vec4* v) asm("oarashi_player_face_front_set_pos");
+void oarashi_player_face_front_set_pos(u8* p, Vec4* v) {
     f32 t[4];
     t[0] = 1.0f;
     t[3] = t[2] = t[1] = 0.0f;

@@ -225,7 +225,7 @@ void find_entry12_set_field(void*, s32, s32);  // find_entry12_set_field
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0);  // 0x002bcbf0: definition moved into src/anon/unit_002bc978.cpp
 
 struct VObj { s32 (**vt)(VObj*); };
-s32 func_002df0d8(VObj* o, u8* b);  // 0x002df0d8: definition moved into src/anon/unit_002de3c8.cpp
+s32 mgpooh_motion_off_action_time_ge_8(VObj* o, u8* b);  // 0x002df0d8: definition moved into src/anon/unit_002de3c8.cpp
 
 Vq copy_vec4_result(u32, u32);
 extern Vq D_01e2be20;

@@ -1081,7 +1081,7 @@ s32 YS__OBJ__can_lockon(s32) asm("YS__OBJ__can_lockon");
 void func_0019ca90(W1720Obj*, s32, W1720Rec*) asm("func_0019ca90");
 void YS__LOCKON__release(W1720Obj*) asm("YS__LOCKON__release");
 void YS__LOCKON__retarget(W1720Obj*, W1720Rec*) asm("YS__LOCKON__retarget");
-s32 func_0019d4a8(W1720Obj*) asm("func_0019d4a8");
+s32 link28_obj_has_flag_20000000(W1720Obj*) asm("link28_obj_has_flag_20000000");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_002c0688(W1720Owner*, W1720Rec*) asm("func_002c0688");
 void func_0015a6c8(W1720Rec*) asm("func_0015a6c8");
@@ -1101,7 +1101,7 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
         if (f->flags & 0x800) {
             next = 4;
             state = 2;
-        } else if (func_0019d4a8(self) == 0) {
+        } else if (link28_obj_has_flag_20000000(self) == 0) {
             next = 6;
             state = 1;
         }
@@ -1126,7 +1126,7 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
         if (YS__OBJ__can_lockon(cur->w[0]) == 0 || (f->flags & 0x800)) {
             func_002ba2e8(8, 0);
             YS__LOCKON__release(self);
-        } else if (func_0019d4a8(self) != 0) {
+        } else if (link28_obj_has_flag_20000000(self) != 0) {
             if (ent->flags & 0xf0000) {
                 rec = YS__TARGET__change_dir(cur, self->owner, ent->x20);
                 if (func_00190140(&rec) != 0) {
@@ -1317,13 +1317,13 @@ void YS__LOCKON__Cure(u32 a0, u32 a1, u32 a2) {
 
 // ---- 0019d438 from src/anon/batch_w27.cpp
 namespace n0019d438 {
-s32 func_0019d4a8(void*) asm("func_0019d4a8");
+s32 link28_obj_has_flag_20000000(void*) asm("link28_obj_has_flag_20000000");
 void func_002c0688(u32, void*) asm("func_002c0688");
 void dk__TargetCamera__create(void*, void*) asm("dk__TargetCamera__create");
 // Starts the lock-on camera: the world map one on the world map, else the target camera.
 void lockon_start_camera(u8* p) asm("lockon_start_camera");
 void lockon_start_camera(u8* p) {
-    if (func_0019d4a8(p)) {
+    if (link28_obj_has_flag_20000000(p)) {
         func_002c0688((u32)YS_LOCKON(p)->player, YS_LOCKON(p)->target);
     } else {
         dk__TargetCamera__create(YS_LOCKON(p)->target, YS_LOCKON(p)->target);
@@ -1334,12 +1334,12 @@ void lockon_start_camera(u8* p) {
 // ---- 0019d480 from src/anon/tiny_auto80_queue.cpp
 namespace n0019d480 {
 u32 dk__TargetCamera__destroy(...) asm("dk__TargetCamera__destroy");
-u32 func_0019d4a8(...) asm("func_0019d4a8");
+u32 link28_obj_has_flag_20000000(...) asm("link28_obj_has_flag_20000000");
 u32 worldmap__LockOnCamera__end(...) asm("worldmap__LockOnCamera__end");
 // Ends the lock-on camera: the world map one when on the world map, else the target camera.
 void func_0019d480(void) asm("_Z13func_0019d480v");
 void func_0019d480(void) {
-    if (func_0019d4a8() != 0u) {
+    if (link28_obj_has_flag_20000000() != 0u) {
         worldmap__LockOnCamera__end();
         return;
     }
@@ -1350,11 +1350,11 @@ void func_0019d480(void) {
 // ---- 0019d4a8 from src/anon/tiny_auto80_queue.cpp
 namespace n0019d4a8 {
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
-u32 func_0019d4a8(...) asm("func_0019d4a8");
+u32 link28_obj_has_flag_20000000(...) asm("link28_obj_has_flag_20000000");
 // Returns 1 if the object linked at offset 0x28 still exists and has flag 0x20000000 set
 // in its word at 0x588, otherwise 0.
-u32 func_0019d4a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0019d4a8");
-u32 func_0019d4a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 link28_obj_has_flag_20000000(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("link28_obj_has_flag_20000000");
+u32 link28_obj_has_flag_20000000(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15, r16, r17;
     r16 = r4;
     r17 = 0u;

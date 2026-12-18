@@ -217,7 +217,7 @@ s32 select_update_input(void* s) asm("select_update_input");
 s32 func_00289310_fb48(void* s) asm("func_00289310");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__CmItem__isExistTop(void) asm("Tz__CmItem__isExistTop");
-s32 func_00257970(void) asm("func_00257970");
+s32 cmtop_list_find_registered(void) asm("cmtop_list_find_registered");
 s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
 s32 Tz__SelHist__isExist(s32 a) asm("Tz__SelHist__isExist");
 void menu_pad_mask_add(s32 a) asm("menu_pad_mask_add");
@@ -270,7 +270,7 @@ void Tz__CmItem__CtrlTop(void) {
     if (st == 2) {
         s32 busy = 0;
         s32 next = func_00287c10();
-        if (Tz__CmItem__isExistTop() || func_00257970()) busy = 1;
+        if (Tz__CmItem__isExistTop() || cmtop_list_find_registered()) busy = 1;
         if (next != 2) busy = busy || cmtop_list_obj_exists();
         if (busy || ((next == 0 || next == 15) && Tz__SelHist__isExist(0))) {
             if (cur == -1 && !func_00289310_fb48(D_0035f01c_fb48)) return;
@@ -508,7 +508,7 @@ s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__CmItem__isExistStock(void) asm("Tz__CmItem__isExistStock");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 Tz__CmItem__isExistCategory(void) asm("Tz__CmItem__isExistCategory");
-s32 func_00257970(void) asm("func_00257970");
+s32 cmtop_list_find_registered(void) asm("cmtop_list_find_registered");
 s32 func_00281c30(void) asm("func_00281c30");
 s32 func_00289310(s32) asm("func_00289310");
 void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
@@ -562,7 +562,7 @@ void Tz__CmItem__CtrlStock(void)
             x = Tz__CmItem__isExistStock();
             if (st == 1) x = x || Tz__SelHist__isExist(1);
         }
-        if (Tz__CmItem__isExistCategory() || x || func_00257970() || func_00281c30()) {
+        if (Tz__CmItem__isExistCategory() || x || cmtop_list_find_registered() || func_00281c30()) {
             if (r != -1 || func_00289310(camp_menu_list_sel)) {
                 menu_pad_mask_add(0);
                 func_00262208();

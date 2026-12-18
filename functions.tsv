@@ -812,7 +812,7 @@ _ZN2dk7Ft4Base9setGsPrimEy	0013ee38
 _ZN2dk7Ft4Base7setGsUVEyyyy	0013ee40
 dk__Ft4__Ft4	0013ee58
 dk__Ft4__Ft4_2	0013ee88
-func_0013ef70	0013ef70
+jump_effect_out_set_exist	0013ef70
 dk__JumpEffect__outIsExist	0013ef80
 _ZN2dk10JumpEffect12outInit_taskEP4TASK	0013ef90
 _ZN2dk10JumpEffect8outFinalEv	0013f020
@@ -1484,7 +1484,7 @@ _ZN2YS3OBJ10get_serialEv	0016bff0
 _ZN2YS3OBJ12get_unit_argEi	0016c008
 _ZN2YS3OBJ12set_unit_argEii	0016c018
 YS__OBJ__get_face	0016c060
-func_0016c358	0016c358
+obj_release_part_8b0	0016c358
 _ZN2YS3OBJ15get_jump_heightEv	0016c4e8
 YS__OBJ__stop	0016c568
 YS__OBJ__stop_end	0016c5a0
@@ -1591,7 +1591,7 @@ YS__CACHE_BUFF__Destroy	001709d0
 _ZN2YS10CACHE_BUFF10DestroyAllEv	00170a50
 YS__CACHE_BUFF__FixAlloc	00170b30
 _ZN2YS10CACHE_BUFF7FixFreeEPv	00170c00
-func_00170c38	00170c38
+ys_cache_flush_is_requested	00170c38
 YS__CACHE_BUFF__IsFlushing	00170cd0
 obj_get_payload	00170d18
 YS__CACHE_BUFF__GetPriority	00170db0
@@ -1878,7 +1878,7 @@ _ZN2YS6MOTION11link_effectEPN3ryj6EFFECTE	00180df8
 _ZN2YS8PROGRESS7SetFlagEi	00181178
 YS::PROGRESS::CheckFlag(int)	00181500
 YS::PROGRESS::IsSecond()	00181550
-func_00181778	00181778
+progress_second_pass_set_6151_or_6153	00181778
 YS__PROGRESS__CanRc	00181858
 _ZN2YS8PROGRESS9CanBattleEv	001818a0
 _ZN2YS8PROGRESS17CanCommandControlEv	001818e8
@@ -2287,7 +2287,7 @@ _ZN2YS6LOCKON9auto_lockEv	0019d358
 YS__LOCKON__Damage	0019d3b8
 YS__LOCKON__Cure	0019d3f8
 _ZN8worldmap12LockOnCamera3endEv	0019d480
-func_0019d4a8	0019d4a8
+link28_obj_has_flag_20000000	0019d4a8
 recom_end_effect	0019d548
 recom_release_and_init	0019d720
 YS__RECOM__release	0019da20
@@ -2502,7 +2502,7 @@ _ZNK2YS6MEMBER8is_existEi	001a9080
 _ZNK2YS6MEMBER11is_fix_partEi	001a90a8
 sysdata_get_member_part_entry	001a90f0
 ys_area_bgm_get	001a9130
-func_001a9140	001a9140
+save_set_world_bgm_index	001a9140
 _ZN2YS8SAVEFLAG5ResetEj	001a9190
 _ZN2YS8SAVEFLAG5CheckEj	001a91c8
 YS__OBJDATA___set	001a9218
@@ -6618,7 +6618,7 @@ ryj__EFFECT__load_texcommon	001dcd88
 ryj__PAX__Ensure	001de910
 vu0_rand_seed	0020e138
 global_zero_4dwords	00288018
-func_002b16d8	002b16d8
+jm_puzzle_cursor_is_126_81	002b16d8
 Ts__trap_obj_stop	002e7c78
 kn__trap_obj_set_stop_timer	002f0948
 atoi	002fd220
@@ -6786,7 +6786,7 @@ Tz__Mg2DTron__dtor_base	00287720
 unitload_clear_table	00292a58
 Ts__FLARE__Free	002e98b0
 gxx_read_uleb128	00314b00
-func_0031e008	0031e008
+dk_glow_panel_base_dtor_delete	0031e008
 MENU__CreateThread	00103b78
 kn__VU1Draw__linkDrawQueue	00109cc0
 dk__JumpEffect__outInit	0013efe8
@@ -6888,7 +6888,7 @@ YS__OBJ__set_fog	001940b8
 cd_sync_wait	001ae620
 YS__OBJ__prepare_flyjump	001b6dd0
 YS__FIELD_COMMAND__rebuild_sub_menu	001be900
-func_001c13a8	001c13a8
+YS__MASSEFFECT__MANAGER__dtor_b	001c13a8
 index_pool_reset	001db850
 gumibattle_records_init_ids	001e0958
 YI__IMAGE_CACHE__Clear	00236d60
@@ -7183,7 +7183,7 @@ vu0_rand01	00207260
 KeLnsLp_Init	0021f5d8
 trte_get_item_info	0024b1a0
 cmability_count_type_bits	0027ae20
-func_00283618	00283618
+cmtutorial_reshow_part_416	00283618
 ssl_cmd30	002b7ca4
 SOUND__getLinkNum	002bc7a8
 worldmap__Obj__applyStateAll	002be9b0
@@ -7417,7 +7417,7 @@ obj_set_floats_pair	0028eb88
 SOUND__destroyEventSe	002bc518
 global_cleanup	002bd7d8
 Ti__MGObj__append_member_from_zone	002cf8c0
-func_002d4a30	002d4a30
+oarashi_player_face_front_set_pos	002d4a30
 kn__trap_friend_follow_enemy	002f0b60
 findfp_std	00302c28
 __sread	00304de8
@@ -7578,7 +7578,7 @@ Tz__JmWorldSel__GetId2Info	002953c8
 Tz__JmAnsem__DrawUpdate	002a0168
 jmdiagram_fade_out_list	002a1ec8
 SE_BANK__getBackGroundBank	002bcbf0
-func_002df0d8	002df0d8
+mgpooh_motion_off_action_time_ge_8	002df0d8
 Ti__trap_get_path_point_pos	002e3b88
 Ts__trap_target_seracher_search	002e7c18
 __mcmp	00304468
@@ -7734,7 +7734,7 @@ ppp_part_dec_timers	001e6038
 ppp_mng_run_handlers_slot16	001e7810
 ppp_mng_exec_and_draw	001e8bb8
 ttmy_sel_item_anim_is_current	0024f240
-func_00257970	00257970
+cmtop_list_find_registered	00257970
 cmitem_id_in_list	002636b0
 cmability_nth_type_bit	0027ae78
 jmdic_set_gra_fname	0029dd00
@@ -9808,7 +9808,7 @@ bar_release	00168e30
 YS__OBJ__footstep	0016c168
 YS__PROGRESS__CheckPooh	001815d0
 YS__AREADATA__SETINDEX__signal_hook	00182280
-func_00186110	00186110
+damage_kind_is_0_or_2_to_5	00186110
 YS__MESSAGE__Sprintf	00192cc0
 YS__EVENT__exec	00197028
 script_place_desc_fill	0019ef90

@@ -1091,7 +1091,7 @@ void func_00287c30(void);
 void func_00287cc0(s32);
 void Tz__JmPuzzle__UpdateHelpMess(void);
 void func_00281e20(void);
-s32 func_002b16d8(void);
+s32 jm_puzzle_cursor_is_126_81(void);
 void func_00287c90(s32);
 void func_00242618(s32, s32);
 void func_0028dac8(u8*, s32);
@@ -1761,7 +1761,7 @@ s32 func_00289310_48b8(void* s) asm("func_00289310");
 s32 func_00287c10(void);
 s32 Tz__SelHist__isExist(s32 a);
 s32 Tz__CmStat__isExistTopList(void);
-s32 func_00257970(void);
+s32 cmtop_list_find_registered(void);
 void menu_pad_mask_add(s32 a);
 void Tz__CmStat__LeaveTopList(void);
 void func_0028f7e8(s32 a);
@@ -1808,7 +1808,7 @@ s32 Tz__CmEquip__isExistList(void);
 s32 Tz__ItemStat__isExist(void* p);
 s32 Tz__SelHist__isExist(s32 a);
 s32 cmtop_list_obj_exists(void);
-s32 func_00257970(void);
+s32 cmtop_list_find_registered(void);
 void menu_pad_mask_add(s32 a);
 void func_00256c40(void);
 void Tz__CmEquip__LeaveList(void);
@@ -1924,7 +1924,7 @@ s32 select_update_input(void* s);
 s32 func_00289310_fb48(void* s) asm("func_00289310");
 s32 func_00287c10(void);
 s32 Tz__CmItem__isExistTop(void);
-s32 func_00257970(void);
+s32 cmtop_list_find_registered(void);
 s32 cmtop_list_obj_exists(void);
 s32 Tz__SelHist__isExist(s32 a);
 void menu_pad_mask_add(s32 a);
@@ -4316,7 +4316,7 @@ void Ti__Path__clear_active_path(u8* p);  // 0x002cd260: definition moved into s
 
 // --------------------
 // 00186110: moved to src/anon/unit_00185d10.cpp
-s32 func_00186110(void*, u8* p);
+s32 damage_kind_is_0_or_2_to_5(void*, u8* p);
 
 // --------------------
 struct E256a58 { u8 pad[20]; u16 id; u8 pad2[14]; };

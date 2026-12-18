@@ -338,7 +338,7 @@ void YS__OBJ__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 // 0016a328 (was src/anon/batch_w7.cpp)
 namespace n0016a328 {
 void func_001a9350(u32) asm("func_001a9350");
-void func_0016c358(u32) asm("func_0016c358");
+void obj_release_part_8b0(u32) asm("obj_release_part_8b0");
 /*TARGET 0016a328*/
 // 0x0013b1a0: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -351,7 +351,7 @@ void YS__OBJ___OVR__destroy(u32 a0) asm("YS__OBJ___OVR__destroy");
 
 void YS__OBJ___OVR__destroy(u32 obj) {
     func_001a9350(obj + 1952);
-    func_0016c358(obj);
+    obj_release_part_8b0(obj);
 }
 }  // namespace n0016a328
 
@@ -2014,8 +2014,8 @@ u32 func_001050c8(void) asm("func_001050c8");
 // Probably releases the object's attached part: if set, calls its vtable slot 10 with
 // func_001050c8() and the model, then clears the pointer.
 /*TARGET 0016c358*/
-void func_0016c358(u8* p) asm("func_0016c358");
-void func_0016c358(u8* p) {
+void obj_release_part_8b0(u8* p) asm("obj_release_part_8b0");
+void obj_release_part_8b0(u8* p) {
     if (((U169Obj*)p)->field_8b0) {
         u32 v = func_001050c8();
         u32 o = ((U169Obj*)p)->field_8b0;

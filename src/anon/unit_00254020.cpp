@@ -1260,7 +1260,7 @@ void Tz__MenuObj__DestroyObj(void*) asm("Tz__MenuObj__DestroyObj");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 Tz__SimpleStat__isExist(void) asm("Tz__SimpleStat__isExist");
-s32 func_00257970(void) asm("func_00257970");
+s32 cmtop_list_find_registered(void) asm("cmtop_list_find_registered");
 s32 func_00289310(void*) asm("func_00289310");
 void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void func_0028abe0(void*) asm("func_0028abe0");
@@ -1323,7 +1323,7 @@ void Tz__CmTop__CtrlTop(void) {
     if (D_0035f057) return;
     obj = func_00287dc0();
     if (mode == 2) {
-        if (func_0028acc8(camp_menu_list_sel) || dk_obj2d_is_registered(obj) || Tz__SimpleStat__isExist() || func_00257970()) {
+        if (func_0028acc8(camp_menu_list_sel) || dk_obj2d_is_registered(obj) || Tz__SimpleStat__isExist() || cmtop_list_find_registered()) {
             if (r != -1 || func_00289310(camp_menu_list_sel)) {
                 menu_pad_mask_add(0);
                 func_0028abe0(camp_menu_list_sel);
@@ -2542,8 +2542,8 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 
 extern u8* cm_top_list_buffer asm("cm_top_list_buffer");
 /*TARGET 00257970*/
-void func_00257970(void) asm("func_00257970");
-void func_00257970(void) {
+void cmtop_list_find_registered(void) asm("cmtop_list_find_registered");
+void cmtop_list_find_registered(void) {
     for (s32 i = 0; i < 24; i++)
         if (dk_obj2d_is_registered(cm_top_list_buffer + i * 408 + 0x87d0)) break;
 }

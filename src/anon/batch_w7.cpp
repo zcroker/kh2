@@ -15,7 +15,7 @@ void dk__COMMAND_DRAW__clearSlots(u32);
 u32 func_00140df0(u32);
 void dk__ObjCamera__loadPreset(u32, u32);
 void func_001a9350(u32);
-void func_0016c358(u32);
+void obj_release_part_8b0(u32);
 f32 func_002f8ad0(f32, f32);
 u32 YS__OBJ__SearchByEntry(u32);
 void ys_act_add_shout(u32, u32, f32);

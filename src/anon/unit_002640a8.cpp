@@ -441,7 +441,7 @@ s32 func_00289310_48b8(void* s) asm("func_00289310");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__SelHist__isExist(s32 a) asm("Tz__SelHist__isExist");
 s32 Tz__CmStat__isExistTopList(void) asm("Tz__CmStat__isExistTopList");
-s32 func_00257970(void) asm("func_00257970");
+s32 cmtop_list_find_registered(void) asm("cmtop_list_find_registered");
 void menu_pad_mask_add(s32 a) asm("menu_pad_mask_add");
 void Tz__CmStat__LeaveTopList(void) asm("Tz__CmStat__LeaveTopList");
 void func_0028f7e8(s32 a) asm("func_0028f7e8");
@@ -488,7 +488,7 @@ void Tz__CmStat__CtrlTop(void) {
         s32 r = 0;
         s32 next = func_00287c10();
         if (next == 0) r = Tz__SelHist__isExist(0);
-        if (Tz__CmStat__isExistTopList() || r || func_00257970()) {
+        if (Tz__CmStat__isExistTopList() || r || cmtop_list_find_registered()) {
             if (cur == -1 && !func_00289310_48b8(D_0035f01c_48b8)) return;
             menu_pad_mask_add(0);
             Tz__CmStat__LeaveTopList();

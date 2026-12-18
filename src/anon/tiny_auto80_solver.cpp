@@ -304,7 +304,7 @@ u32 func_0016bd10(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_0016bd60(u32, u32);
 extern "C" u32 func_0016bff0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_ZN2YS3OBJ10get_serialEv");
 u32 func_0016c008(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_0016c358(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 obj_release_part_8b0(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__OBJ__collect_collisions18(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__OBJ__stop_end(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__OBJ__StopAllByType(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -4714,7 +4714,7 @@ u32 duplicate_unplaced_0016a328(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r4 = (u32)((s32)r4 + (1952));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001a9350)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0016c358)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))obj_release_part_8b0)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_0016b0a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -6680,7 +6680,7 @@ u32 duplicate_unplaced_001a90f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sysdata_get_u16_entry)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
-void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001a9140: definition moved into src/anon/unit_001a9130.cpp
+void save_set_world_bgm_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001a9140: definition moved into src/anon/unit_001a9130.cpp
 
 void func_001a9190(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001a9190: definition moved into src/anon/unit_001a9130.cpp
 

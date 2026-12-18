@@ -918,8 +918,8 @@ void func_001dc920(u32) asm("func_001dc920");
 void YS__SIZEBLOCK__dtor(void*) asm("YS__SIZEBLOCK__dtor");
 struct Member20Dtor { u32* self; ~Member20Dtor() { YS__SIZEBLOCK__dtor(self + 5); } };
 // Mass effect manager destructor: frees its effect and buffer.
-void func_001c13a8(u32* p) asm("func_001c13a8");
-void func_001c13a8(u32* p) {
+void YS__MASSEFFECT__MANAGER__dtor_b(u32* p) asm("YS__MASSEFFECT__MANAGER__dtor_b");
+void YS__MASSEFFECT__MANAGER__dtor_b(u32* p) {
     Member20Dtor g = { p };
     func_001dc920(p[0]);
     func_00105110((void*)p[12]);

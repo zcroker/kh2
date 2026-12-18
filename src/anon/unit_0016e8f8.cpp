@@ -1501,10 +1501,10 @@ void func_00170c00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // 00170c38 (from src/anon/tiny_auto80.cpp)
 namespace n00170c38 {
-u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00170c38");
+u32 ys_cache_flush_is_requested(u32 a0, u32 a1, u32 a2, u32 a3) asm("ys_cache_flush_is_requested");
 extern volatile u8 D_0034dcac_g asm("ys_cache_buff_flush_request");
 // Returns 1 if a cache global is not 1.
-u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 ys_cache_flush_is_requested(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r2 = (u32)D_0034dcac_g;
 
@@ -1517,7 +1517,7 @@ u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00170c50 (from src/anon/batch_w64.cpp)
 namespace n00170c50 {
-s32 func_00170c38(void) asm("func_00170c38");
+s32 ys_cache_flush_is_requested(void) asm("ys_cache_flush_is_requested");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 static inline YsCacheHeader* next_70c50(YsCacheHeader* n) {
     if (!n) return ys_cache_buff_list;
@@ -1526,7 +1526,7 @@ static inline YsCacheHeader* next_70c50(YsCacheHeader* n) {
 // Returns 1 while the object cache buffer is still flushing (or loading) files, else 0.
 s32 YS__CACHE_BUFF__IsFlushingList(void) asm("YS__CACHE_BUFF__IsFlushingList");
 s32 YS__CACHE_BUFF__IsFlushingList(void) {
-    if (func_00170c38()) return 1;
+    if (ys_cache_flush_is_requested()) return 1;
     YsCacheHeader* n = 0;
     while ((n = next_70c50(n))) {
         bool dead = !(n->priority < 10000);

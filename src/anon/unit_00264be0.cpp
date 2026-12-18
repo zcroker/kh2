@@ -176,7 +176,7 @@ u32 global_ptr_by_flag32() asm("global_ptr_by_flag32");
 s32 func_00287c10() asm("func_00287c10");
 s32 cmstat_is_exist_list_all() asm("cmstat_is_exist_list_all");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
-s32 func_00257970() asm("func_00257970");
+s32 cmtop_list_find_registered() asm("cmtop_list_find_registered");
 s32 cmtop_list_obj_exists() asm("cmtop_list_obj_exists");
 void cmstat_leave_list_all() asm("cmstat_leave_list_all");
 void func_00256ea8() asm("func_00256ea8");
@@ -212,7 +212,7 @@ void Tz__CmStat__CtrlHelp(void) {
     if (mode == 2) {
         s32 f = 0;
         s32 cur = func_00287c10();
-        if (cmstat_is_exist_list_all() || Tz__SelHist__isExist(1) || func_00257970()) f = 1;
+        if (cmstat_is_exist_list_all() || Tz__SelHist__isExist(1) || cmtop_list_find_registered()) f = 1;
         if (cur == 23) f = f || cmtop_list_obj_exists();
         if (f) {
             if (st != -1 || func_00289310(sel)) {

@@ -1302,7 +1302,7 @@ void lockon_release_mark(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 extern "C" u32 YS__OBJ__is_exist(...);
 
-u32 func_0019d4a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0019d4a8: definition moved into src/anon/unit_0019ba60.cpp
+u32 link28_obj_has_flag_20000000(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0019d4a8: definition moved into src/anon/unit_0019ba60.cpp
 
 extern "C" u32 dk__LockOn__end(...);
 
@@ -6021,7 +6021,7 @@ u32 duplicate_unplaced_00169308(u32 a0) {
     return ((u32(*)())func_00197be8)();
 }
 
-extern "C" u32 func_0016c358(...);
+extern "C" u32 obj_release_part_8b0(...);
 extern "C" u32 func_001a9350(...);
 
 u32 duplicate_unplaced_0016a328(u32 a0) {
@@ -6030,7 +6030,7 @@ u32 duplicate_unplaced_0016a328(u32 a0) {
     r4 = (u32)((s32)r4 + (1952));
     r2 = ((u32(*)(u32))func_001a9350)(r4);
     r4 = r16;
-    return ((u32(*)(u32))func_0016c358)(r4);
+    return ((u32(*)(u32))obj_release_part_8b0)(r4);
 }
 
 extern "C" u32 func_0016bf20(u32, u32, u32, u32, u32, u32, u32, u32) asm("_ZN2YS3OBJ14get_appear_wayEv");
@@ -9708,7 +9708,7 @@ extern "C" u32 match_global_entry(...);
 void YS__LOCKON__Cure(u32 a0, u32 a1, u32 a2);  // 0x0019d3f8: definition moved into src/anon/unit_0019ba60.cpp
 
 extern "C" u32 dk__TargetCamera__destroy(...);
-extern "C" u32 func_0019d4a8(...);
+extern "C" u32 link28_obj_has_flag_20000000(...);
 extern "C" u32 worldmap__LockOnCamera__end(...);
 
 void func_0019d480(void);  // 0x0019d480: definition moved into src/anon/unit_0019ba60.cpp

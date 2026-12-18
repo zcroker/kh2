@@ -47,8 +47,8 @@ u32 ys_area_bgm_get(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001a9140 {
 extern u8 save_data asm("save_data");
 // Stores (value - 1) as a byte in the save data table at offset 9196 plus the given index.
-void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a9140");
-void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void save_set_world_bgm_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("save_set_world_bgm_index");
+void save_set_world_bgm_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&save_data;
     r5 = (u32)((s32)r5 + (-1));    r4 = (u32)(r4 + r15);

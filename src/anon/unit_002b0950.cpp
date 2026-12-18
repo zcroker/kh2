@@ -383,7 +383,7 @@ void func_00287c30(void) asm("func_00287c30");
 void func_00287cc0(s32) asm("func_00287cc0");
 void Tz__JmPuzzle__UpdateHelpMess(void) asm("Tz__JmPuzzle__UpdateHelpMess");
 void func_00281e20(void) asm("func_00281e20");
-s32 func_002b16d8(void) asm("func_002b16d8");
+s32 jm_puzzle_cursor_is_126_81(void) asm("jm_puzzle_cursor_is_126_81");
 void func_00287c90(s32) asm("func_00287c90");
 void func_00242618(s32, s32) asm("func_00242618");
 void func_0028dac8(u8*, s32) asm("func_0028dac8");
@@ -412,7 +412,7 @@ void Tz__JmPuzzle__CtrlItemGet(void)
         return;
     }
     func_00281e20();
-    if (!st && func_002b16d8()) func_00287c90(1);
+    if (!st && jm_puzzle_cursor_is_126_81()) func_00287c90(1);
     if (st != 1) return;
     if (!(pad->trg & 4)) return;
     func_00242618(2, 1);
@@ -456,8 +456,8 @@ struct S16d8 { u8 pad[22012]; s32 a; u8 pad2[23292 - 22016]; s32 b; };
 extern S16d8* jm_puzzle_cursor asm("jm_puzzle_cursor");
 // Probably returns whether the puzzle cursor is on a special entry.
 /*TARGET 002b16d8*/
-u32 func_002b16d8(void) asm("func_002b16d8");
-u32 func_002b16d8(void) {
+u32 jm_puzzle_cursor_is_126_81(void) asm("jm_puzzle_cursor_is_126_81");
+u32 jm_puzzle_cursor_is_126_81(void) {
     S16d8* p = jm_puzzle_cursor;
     s32 a = p->a;
     s32 b = p->b;

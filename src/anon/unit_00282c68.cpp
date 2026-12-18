@@ -324,7 +324,7 @@ extern W291T28 cm_tutorial_table[] asm("cm_tutorial_table");
 W291Q28* func_00167f18(s32) asm("func_00167f18");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 entry416_by_masked_index(s32) asm("entry416_by_masked_index");
-s32 func_00283618() asm("func_00283618");
+s32 cmtutorial_reshow_part_416() asm("cmtutorial_reshow_part_416");
 void func_00284048() asm("func_00284048");
 void Tz__CmTutorial__Setup() asm("Tz__CmTutorial__Setup");
 void Tz__CmTutorial__CreateList() asm("Tz__CmTutorial__CreateList");
@@ -352,7 +352,7 @@ void Tz__CmTutorial__Ctrl()
         s32 i = p->b14;
         s32 r;
         if (i + 1 >= p->b13)
-            r = func_00283618();
+            r = cmtutorial_reshow_part_416();
         else
             r = entry416_by_masked_index(cm_tutorial_table[p->a[i]].f6 != cm_tutorial_table[p->a[i + 1]].f6);  // entry416_by_masked_index
         if (r) return;
@@ -478,8 +478,8 @@ struct NoTail {
 };
 // Probably brings back the tutorial page parts that are no longer shown, unless the list is still registered.
 /*TARGET 00283618*/
-void func_00283618(void) asm("func_00283618");
-void func_00283618(void) {
+void cmtutorial_reshow_part_416(void) asm("cmtutorial_reshow_part_416");
+void cmtutorial_reshow_part_416(void) {
     NoTail g;
     if (dk_obj2d_is_registered(cm_tutorial_work + 852)) return;
     if (!dk_obj2d_is_registered(cm_tutorial_work + 416)) entry416_by_masked_index(1);

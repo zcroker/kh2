@@ -95,7 +95,7 @@ s32 func_00287c10(void) asm("func_00287c10");
 s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
 s32 Tz__CmAbility__isExistSelList(void) asm("Tz__CmAbility__isExistSelList");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
-s32 func_00257970(void) asm("func_00257970");
+s32 cmtop_list_find_registered(void) asm("cmtop_list_find_registered");
 s32 func_00289310(s32) asm("func_00289310");
 void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void Tz__CmAbility__LeaveSelList(void) asm("Tz__CmAbility__LeaveSelList");
@@ -149,7 +149,7 @@ void Tz__CmAbility__CtrlSel(void)
         s32 h2 = 0;
         s32 m = func_00287c10();
         if (m == 0) h2 = cmtop_list_obj_exists();
-        if (Tz__CmAbility__isExistSelList() || h2 || (m < 2u && Tz__SelHist__isExist(0)) || func_00257970()) {
+        if (Tz__CmAbility__isExistSelList() || h2 || (m < 2u && Tz__SelHist__isExist(0)) || cmtop_list_find_registered()) {
             if (r != -1 || func_00289310(camp_menu_list_sel)) {
                 menu_pad_mask_add(0);
                 Tz__CmAbility__LeaveSelList();
@@ -451,7 +451,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
-s32 func_00257970(void) asm("func_00257970");
+s32 cmtop_list_find_registered(void) asm("cmtop_list_find_registered");
 s32 cmability_any_open(s32) asm("cmability_any_open");
 s32 func_00289310(s32) asm("func_00289310");
 void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
@@ -527,7 +527,7 @@ void Tz__CmAbility__CtrlTop(void) {
             c = Tz__SelHist__isExist(k);
         } while (0);
         if (m >= 17 && m <= 19) c = c || cmtop_list_obj_exists();
-        s32 ok = c || func_00257970();
+        s32 ok = c || cmtop_list_find_registered();
         if (ok || cmability_any_open(notA) || (m == 15 && Tz__SelHist__isExist(1)) || (m == 2 && Tz__SelHist__isExist(-1))) {
             if (r != -1 || func_00289310(camp_menu_list_sel)) {
                 menu_pad_mask_add(0);

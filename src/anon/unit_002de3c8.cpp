@@ -1088,8 +1088,8 @@ struct VObj { s32 (**vt)(VObj*); };
 // Pooh minigame: returns 1 if the object is not in the action's motion yet and its
 // motion time is at least 8.
 /*TARGET 002df0d8*/
-s32 func_002df0d8(VObj* o, u8* b) asm("func_002df0d8");
-s32 func_002df0d8(VObj* o, u8* b) {
+s32 mgpooh_motion_off_action_time_ge_8(VObj* o, u8* b) asm("mgpooh_motion_off_action_time_ge_8");
+s32 mgpooh_motion_off_action_time_ge_8(VObj* o, u8* b) {
     YsMotion* s = (YsMotion*)((MgYsObj*)b)->motion;
     s32 x = s->cur;
     s32 r = 0;

@@ -38,8 +38,8 @@
 // ---- 0013ef70 from src/anon/tiny.cpp
 namespace n0013ef70 {
 extern u32 D_00348700 asm("D_00348700");
-void func_0013ef70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0013ef70jjjj");
-void func_0013ef70(u32 a0, u32 a1, u32 a2, u32 a3) {
+void jump_effect_out_set_exist(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25jump_effect_out_set_existjjjj");
+void jump_effect_out_set_exist(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;

@@ -2225,10 +2225,10 @@ extern void** dk_glow_panel_allocator asm("dk_glow_panel_allocator");
 /*TARGET 0031e008*/
 // 0x00314b00: definition moved into src/libsupc++/eh_personality.cpp
 
-void func_0031e008(u8* p) asm("func_0031e008");
+void dk_glow_panel_base_dtor_delete(u8* p) asm("dk_glow_panel_base_dtor_delete");
 // 0x00314b00: definition moved into src/libsupc++/eh_personality.cpp
 
-void func_0031e008(u8* p) {
+void dk_glow_panel_base_dtor_delete(u8* p) {
     *(u8**)p = D_0034b268;
     void** o = dk_glow_panel_allocator;
     (*(void (**)(void*, void*))(*(u8**)o + 4))(o, p);

@@ -158,7 +158,7 @@ s32 Tz__CmEquip__isExistList(void) asm("Tz__CmEquip__isExistList");
 s32 Tz__ItemStat__isExist(void* p) asm("Tz__ItemStat__isExist");
 s32 Tz__SelHist__isExist(s32 a) asm("Tz__SelHist__isExist");
 s32 cmtop_list_obj_exists(void) asm("cmtop_list_obj_exists");
-s32 func_00257970(void) asm("func_00257970");
+s32 cmtop_list_find_registered(void) asm("cmtop_list_find_registered");
 void menu_pad_mask_add(s32 a) asm("menu_pad_mask_add");
 void func_00256c40(void) asm("func_00256c40");
 void Tz__CmEquip__LeaveList(void) asm("Tz__CmEquip__LeaveList");
@@ -220,7 +220,7 @@ void Tz__CmEquip__CtrlEquip(void) {
     s32 mode = func_00287bc0();
     if (st == 2) {
         if (Tz__CmEquip__isExistList() || Tz__ItemStat__isExist(D_0035f018_8db8) || Tz__SelHist__isExist(2) || cmtop_list_obj_exists()) busy = 1;
-        if (busy || func_00257970()) {
+        if (busy || cmtop_list_find_registered()) {
             if (cur == -1 && !func_00289310_8db8(D_0035f01c_8db8)) return;
             menu_pad_mask_add(0);
             func_00256c40();

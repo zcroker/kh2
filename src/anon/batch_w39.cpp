@@ -295,7 +295,7 @@ S2cf* Ti__MGObj__append_member_from_zone(int idx, u32 a, u32 b, U2cf* c);  // 0x
 
 // --- 002d4a30
 void func_0016aef0(u8*, f32*);
-void func_002d4a30(u8* p, Vec4* v);  // 0x002d4a30: definition moved into src/anon/unit_002d4548.cpp
+void oarashi_player_face_front_set_pos(u8* p, Vec4* v);  // 0x002d4a30: definition moved into src/anon/unit_002d4548.cpp
 
 // --- 002f0b60
 struct S2f0 { u8 pad[16]; Vec4 a; Vec4 b; };
