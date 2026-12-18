@@ -29,29 +29,30 @@ void spr_free(s32);
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32);
 void sceGsSyncPath(s32, s32);
 
-/* Hand-written DMA tag macros: clear the quadword, then write the tag word (and the address word). */
-#define DMA_TAG(T, id) do { u32 _k; asm volatile("sq $0, %0\n\tli %2, %3\n\tsw %2, %1" : "=m"((T).q), "=m"((T).w[0]), "=r"(_k) : "i"(id)); } while (0)
-#define DMA_TAG2(T, id, a) do { register u32 _k asm("$15"); asm volatile("sq $0, %0\n\tli %3, %4\n\tsw %3, %1\n\tsw %5, %2" : "=m"((T).q), "=m"((T).w[0]), "=m"((T).w[1]), "=r"(_k) : "i"(id), "r"(a)); } while (0)
+/* Hand-written DMA tag macros: clear the quadword, then write the tag word (and the address word) via scratch register r. */
+#define DMA_TAG(T, id, r) asm volatile("sq $0, %0\n\tli %2, %3\n\tsw %2, %1" : "=m"((T).q), "=m"((T).w[0]), "=r"(r) : "i"(id))
+#define DMA_TAG2(T, id, a, r) asm volatile("sq $0, %0\n\tli %3, %4\n\tsw %3, %1\n\tsw %5, %2" : "=m"((T).q), "=m"((T).w[0]), "=m"((T).w[1]), "=r"(r) : "i"(id), "r"(a))
 
-/* Partial asm (w3766, w4180): register pins for the chunk pointer (t6) and the countdown (t5). */
+/* Partial asm (w3766, w4180, w4330): register pins for the chunk pointer (t6) and the countdown (t5); one scratch r shared by all tag macros. */
 static inline __attribute__((always_inline)) void fill_0020e2e8(u32 addr0, u16 dbp0, LoadImage* li, s32 n)
 {
+    u32 r;
     u16 dbp = dbp0;
     u32 addr = addr0;
     register Chunk* c asm("$14") = (Chunk*)((u8*)li + 272);
     if (n > 0) { register s32 k asm("$13") = n; do {
-        DMA_TAG(c->cnt, 0x10000003);
+        DMA_TAG(c->cnt, 0x10000003, r);
         c->tag[0] = (1UL << 60) | 0x8001;
         c->tag[1] = 14;
         c->bitblt.q = li->bitblt.q;
         c->bitblt.f.dbp = dbp;
         c->giftag = li->giftag1;
-        DMA_TAG2(c->ref, 0x30000040, addr);
+        DMA_TAG2(c->ref, 0x30000040, addr, r);
         addr += 1024;
         dbp += 4;
         c++;
     } while (--k != 0); }
-    DMA_TAG(c->cnt, 0x70000000);
+    DMA_TAG(c->cnt, 0x70000000, r);
 }
 /* Uploads up to 16 1 KB image blocks to GS memory: builds a DMA REF chain of LoadImage packets and kicks DMA channel 2. */
 void gs_upload_image_blocks(u32 addr, s32 n, u16 dbp, s32 sync)
