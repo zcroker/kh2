@@ -36,12 +36,12 @@
 namespace n0018aac0 {
 void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
 void npc_trap_rtn_action_clear(void*) asm("npc_trap_rtn_action_clear");
-extern void* D_0034ee90[] asm("D_0034ee90");
+extern void* ys_npc_vtable[] asm("ys_npc_vtable");
 // Second copy of the NPC constructor (same body as YS__NPC__NPC).
 void func_0018aac0(YsNpc* p) asm("func_0018aac0");
 void func_0018aac0(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
-    p->vtable = D_0034ee90;
+    p->vtable = ys_npc_vtable;
     p->npc_fade.field_4 = p->npc_fade.field_0 = 0.0f;
     p->appeal_zone_id = 0;
     npc_trap_rtn_action_clear(&p->rtn_action);
@@ -68,13 +68,13 @@ void func_0018aac0(YsNpc* p) {
 namespace n0018aba0 {
 void YS__STDOBJ__STDOBJ_base(void*) asm("YS__STDOBJ__STDOBJ_base");
 void npc_trap_rtn_action_clear(void*) asm("npc_trap_rtn_action_clear");
-extern void* D_0034ee90[] asm("D_0034ee90");
+extern void* ys_npc_vtable[] asm("ys_npc_vtable");
 // Constructor for an NPC object: builds the standard object base and sets the
 // default routine action, fade and talk fields and timing parameters.
 void YS__NPC__NPC(YsNpc* p) asm("YS__NPC__NPC");
 void YS__NPC__NPC(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
-    p->vtable = D_0034ee90;
+    p->vtable = ys_npc_vtable;
     p->npc_fade.field_4 = p->npc_fade.field_0 = 0.0f;
     p->appeal_zone_id = 0;
     npc_trap_rtn_action_clear(&p->rtn_action);

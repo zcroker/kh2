@@ -981,7 +981,7 @@ u32 YS__OBJ__is_exist(...);
 
 void ys_trap_player_detach(u32);
 
-extern u32 D_0034e94c;
+extern u32 ys_player_saved;
 
 void YS__PLAYER__reraise_attach(u32);
 
@@ -1376,7 +1376,7 @@ void func_001a7108(void);
 
 void func_001a7440(void);
 
-extern u8 D_003509c0;
+extern u8 ys_treasure_box_vtable;
 
 extern u32 D_003509b0;
 

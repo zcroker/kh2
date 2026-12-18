@@ -45,7 +45,7 @@ extern int cdvd_ncmd_sema;
 int sceCdGetReadPos(void);  // 0x002f7118: definition moved into src/sdk/libcdvd_002f6870.c
 
 extern char cdvd_scmd_rpc_client[];
-extern char D_00364f80[];
+extern char cdvd_scmd_recv_buf[];
 extern int cdvd_scmd_sema;
 int sceCdGetError(void);  // 0x002f7dc8: definition moved into src/sdk/libcdvd_002f77b0.c
 

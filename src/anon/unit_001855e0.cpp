@@ -245,7 +245,7 @@ void atexit(void*) asm("atexit");  // pool_alloc_block
 void func_00142c88(void) asm("func_00142c88");
 void dk__OctCollFile__createPolygon(u8*, u32, u8*) asm("dk__OctCollFile__createPolygon");  // collect_entry_ptrs_by_halves
 void YS__ENEMYBASE__ENEMYBASE_base(u8*) asm("YS__ENEMYBASE__ENEMYBASE_base");
-extern u8 D_0034ed78[] asm("D_0034ed78");
+extern u8 ys_enemy_vtable[] asm("ys_enemy_vtable");
 s32 get_byte74(u8*) asm("get_byte74");  // get_byte74
 u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) asm("dk__OctCollFile__getPolygon");
 
@@ -253,7 +253,7 @@ void YS__ENEMY__ENEMY_base(u32 a0, u32, u32, u32) {
     u8* p = (u8*)a0;
     YS__ENEMYBASE__ENEMYBASE_base(p);
     ((YsEnemy*)p)->timer_u = 0;
-    *(void**)p = D_0034ed78;
+    *(void**)p = ys_enemy_vtable;
     ((YsEnemy*)p)->flags_588 |= 0x10;
     ((YsEnemy*)p)->field_af4 = 100.0f;
     if (get_byte74(p) == 2) ((YsEnemy*)p)->flags_abc |= 0x8000;
@@ -267,12 +267,12 @@ typedef s32 (*VFn)(void*);
 typedef void (*VFn0)(void*);
 void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 s32 get_byte74(void*) asm("get_byte74");  // get_byte74
-extern u8 D_0034ed78[] asm("D_0034ed78");
+extern u8 ys_enemy_vtable[] asm("ys_enemy_vtable");
 
 void YS__ENEMY__ENEMY(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
     ((YsEnemy*)p)->timer_u = 0;
-    *(void**)p = D_0034ed78;
+    *(void**)p = ys_enemy_vtable;
     ((YsEnemy*)p)->flags_588 |= 0x10;
     ((YsEnemy*)p)->field_af4 = 100.0f;
     if (get_byte74(p) == 2) ((YsEnemy*)p)->flags_abc |= 0x8000;

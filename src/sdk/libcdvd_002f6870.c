@@ -36,16 +36,16 @@ extern int cdvd_end_command_callback(void *);
 
 extern int cdvd_debug_level;
 extern int cdvd_callback_thread_id;
-extern int D_00363d98;
-extern int D_00363d9c;
-extern int D_00363da4;
+extern int cdvd_scmd_keep_cmd;
+extern int cdvd_ncmd_keep_cmd;
+extern int cdvd_callback_registering;
 extern int cdvd_ncmd_sema;
 extern int cdvd_scmd_sema;
 extern int cdvd_ncmd_num;
-extern int D_00363dbc;
-extern int D_00363dc8;
-extern int D_00363dcc;
-extern int D_00363dd4;
+extern int cdvd_ncmd_bind_state;
+extern int cdvd_callback_handler_state;
+extern int cdvd_search_bind_state;
+extern int cdvd_scmd_bind_state;
 extern int D_00363de0;
 extern int cdvd_sif_cb_func;
 extern int cdvd_sif_cb_gp;
@@ -153,7 +153,7 @@ extern void func_002f6c28_v(void) asm("cdvd_register_callback_handler");
 int cdvd_set_user_callback(int a, int b)
 {
     int old, s;
-    if (D_00363dc8 < 0)
+    if (cdvd_callback_handler_state < 0)
         func_002f6c28_v();
     s = DIntr();
     old = cdvd_sif_cb_func;
@@ -169,7 +169,7 @@ int cdvd_set_user_callback(int a, int b)
 void cdvd_run_user_callback(void)
 {
     void (*cb)(int) = (void (*)(int))cdvd_sif_cb_func;
-    if (cb && !D_00363da4) {
+    if (cb && !cdvd_callback_registering) {
         int old;
         /* switch to the callback's $gp; C has no way to read or set it */
         asm volatile("move %0,$28\n\tlw $28,%1" : "=r"(old) : "m"(cdvd_sif_cb_gp));
@@ -184,13 +184,13 @@ extern void EIntr_v(void) asm("EIntr");
 int cdvd_register_callback_handler(void)
 {
     int st;
-    D_00363da4 = 1;
+    cdvd_callback_registering = 1;
     st = DIntr();
     sceSifAddCmdHandler(0x80000012, cdvd_run_user_callback, 0);
     if (st)
         EIntr_v();
-    D_00363da4 = 0;
-    D_00363dc8 = 1;
+    cdvd_callback_registering = 0;
+    cdvd_callback_handler_state = 1;
     return 1;
 }
 
@@ -202,7 +202,7 @@ extern void func_002f69c8_v(void) asm("cdvd_create_semaphores");
 extern int sceCdSync(int m);
 extern volatile int D_00363da8_s asm("cdvd_ncmd_sema");
 extern SearchArg cdvd_search_file_buf;
-extern int D_01e33380[4];
+extern int cdvd_search_rpc_recv[4];
 extern CdClient cdvd_search_rpc_client;
 int sceCdSearchFile(CdlFILE *fp, const char *name, int x) asm("_Z15sceCdSearchFilejjjj");
 int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
@@ -213,13 +213,13 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
     func_002f69c8_v();
     if (D_00363da8_s != func_00305670(D_00363da8_s))
         return 0;
-    D_00363d9c = 1;
+    cdvd_ncmd_keep_cmd = 1;
     if (sceCdSync(1)) {
         func_00305640(D_00363da8_s);
         return 0;
     }
     sceSifInitRpc(0);
-    if (D_00363dcc < 0) {
+    if (cdvd_search_bind_state < 0) {
         while (1) {
             if (sceSifBindRpc(&cdvd_search_rpc_client, 0x80000597, 0) < 0) {
                 if (cdvd_debug_level > 0)
@@ -230,7 +230,7 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
                 continue;
             }
             if (cdvd_search_rpc_client.serve != 0) {
-                D_00363dcc = 0;
+                cdvd_search_bind_state = 0;
                 break;
             }
             j = 0x100000;
@@ -248,7 +248,7 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
     cdvd_search_file_buf.x128 = x;
     cdvd_search_file_buf.buf = &cdvd_search_file_buf;
     sceSifWriteBackDCache(&cdvd_search_file_buf, 300);
-    if (sceSifCallRpc(&cdvd_search_rpc_client, 0, 0, &cdvd_search_file_buf, 300, D_01e33380, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&cdvd_search_rpc_client, 0, 0, &cdvd_search_file_buf, 300, cdvd_search_rpc_recv, 4, 0, 0) < 0) {
         func_00305640(D_00363da8_s);
         return 0;
     }
@@ -259,7 +259,7 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
         scePrintf_v("search size %d\n", fp->size);
     if (cdvd_debug_level > 0)
         scePrintf_v("search loc lbn %d\n", fp->lsn);
-    r = *(int *)((unsigned int)D_01e33380 | 0x20000000);
+    r = *(int *)((unsigned int)cdvd_search_rpc_recv | 0x20000000);
     func_00305640(D_00363da8_s);
     return r;
 }
@@ -278,16 +278,16 @@ int cdvd_check_ncmd(int cmd)
     func_002f69c8_v();
     if (D_00363da8_n != func_00305670(D_00363da8_n)) {
         if (cdvd_debug_level > 0)
-            scePrintf("Ncmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, D_00363d9c);
+            scePrintf("Ncmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, cdvd_ncmd_keep_cmd);
         return 0;
     }
-    D_00363d9c = cmd;
+    cdvd_ncmd_keep_cmd = cmd;
     if (sceCdSync(1)) {
         func_00305640_v(D_00363da8_n);
         return 0;
     }
     sceSifInitRpc(0);
-    if (D_00363dbc < 0) {
+    if (cdvd_ncmd_bind_state < 0) {
         while (1) {
             if (sceSifBindRpc(&D_00364f50_r, 0x80000595, 0) < 0) {
                 if (cdvd_debug_level > 0) scePrintf("Libcdvd bind err N CMD\n");
@@ -297,7 +297,7 @@ int cdvd_check_ncmd(int cmd)
             if (D_00364f50_r.serve != 0) break;
             i = 0x100000; while (i--) ;
         }
-        D_00363dbc = 0;
+        cdvd_ncmd_bind_state = 0;
     }
     return 1;
 }
@@ -359,16 +359,16 @@ int cdvd_check_scmd(int cmd)
     func_002f69c8_v();
     if (D_00363dac_n != func_00305670(D_00363dac_n)) {
         if (cdvd_debug_level > 0)
-            scePrintf("Scmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, D_00363d98);
+            scePrintf("Scmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, cdvd_scmd_keep_cmd);
         return 0;
     }
-    D_00363d98 = cmd;
+    cdvd_scmd_keep_cmd = cmd;
     if (sceCdSyncS(1)) {
         func_00305640_v(D_00363dac_n);
         return 0;
     }
     sceSifInitRpc(0);
-    if (D_00363dd4 < 0) {
+    if (cdvd_scmd_bind_state < 0) {
         while (1) {
             if (sceSifBindRpc(&D_00365900_r, 0x80000593, 0) < 0) {
                 if (cdvd_debug_level > 0) scePrintf("Libcdvd bind err S cmd\n");
@@ -378,7 +378,7 @@ int cdvd_check_scmd(int cmd)
             if (D_00365900_r.serve != 0) break;
             i = 0x100000; while (i--) ;
         }
-        D_00363dd4 = 0;
+        cdvd_scmd_bind_state = 0;
     }
     return 1;
 }
@@ -387,9 +387,9 @@ int cdvd_check_scmd(int cmd)
 extern int D_00363da8_p asm("cdvd_ncmd_sema");
 extern volatile int D_00363dac_p asm("cdvd_scmd_sema");
 extern char D_00363e00_p[] asm("D_00363e00");
-extern char D_00363e80_p[] asm("D_00363e80");
+extern char D_00363e80_p[] asm("cdvd_read_arg");
 extern char D_00364f50_p[] asm("cdvd_ncmd_rpc_client");
-extern char D_00364f80_p[] asm("D_00364f80");
+extern char D_00364f80_p[] asm("cdvd_scmd_recv_buf");
 extern char D_003653c0_p[] asm("D_003653c0");
 extern char D_00365900_p[] asm("cdvd_scmd_rpc_client");
 int func_002f7418(int fno, void **out)
@@ -410,21 +410,21 @@ int func_002f7418(int fno, void **out)
  * address gets v0; the 0x363dd8 store written before it keeps its address register live to the end, so it is stored
  * last. Log: experiments/F41_002f74c8.md in the ledger. */
 extern volatile int D_00363da0_ci asm("cdvd_callback_sema");
-extern volatile int D_00363da4_ci asm("D_00363da4");
+extern volatile int D_00363da4_ci asm("cdvd_callback_registering");
 extern volatile int D_00363da8_ci asm("cdvd_ncmd_sema");
 extern volatile int D_00363dac_ci asm("cdvd_scmd_sema");
 extern volatile int D_00363db8_ci asm("D_00363db8");
-extern int D_00363dbc_ci asm("D_00363dbc");
+extern int D_00363dbc_ci asm("cdvd_ncmd_bind_state");
 extern int D_00363dc4_ci asm("D_00363dc4");
-extern int D_00363dc8_ci asm("D_00363dc8");
-extern int D_00363dcc_ci asm("D_00363dcc");
-extern int D_00363dd0_ci asm("D_00363dd0");
-extern int D_00363dd4_ci asm("D_00363dd4");
+extern int D_00363dc8_ci asm("cdvd_callback_handler_state");
+extern int D_00363dcc_ci asm("cdvd_search_bind_state");
+extern int D_00363dd0_ci asm("cdvd_disk_ready_bind_state");
+extern int D_00363dd4_ci asm("cdvd_scmd_bind_state");
 extern int D_00363dd8_ci asm("D_00363dd8");
 extern int D_00363ddc_ci asm("D_00363ddc");
 extern CdClient D_01e333e8_ci asm("cdvd_init_rpc_client");
 extern int D_01e33440_ci[4] asm("D_01e33440");
-extern int D_00364f80_ci[4] asm("D_00364f80");
+extern int D_00364f80_ci[4] asm("cdvd_scmd_recv_buf");
 int sceCdInit(int mode)
 {
     int i;

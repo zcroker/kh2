@@ -567,14 +567,14 @@ u32 YS__PREF__Magic(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0x1ce378
 namespace n001ce378 {
 void YS__STDOBJ__STDOBJ_base(u8*, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
-extern u8 D_00352140[] asm("D_00352140");
+extern u8 ys_crowd_event_vtable[] asm("ys_crowd_event_vtable");
 extern u8 D_01d5b9e0[] asm("D_01d5b9e0");
 void YS__CROWDOBJ__inc_child(u32) asm("YS__CROWDOBJ__inc_child");
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p, u32 a, u32 b) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, b, 4);
     *(u32*)&((YsCrowdEvent*)p)->crowd = a;
-    *(void**)p = D_00352140;
+    *(void**)p = ys_crowd_event_vtable;
     YS__CROWDOBJ__inc_child(a);
     YS_PARTY(p)->flags_588 |= 0x800000;
     ((YsCrowdEvent*)p)->effect_param = D_01d5b9e0;
@@ -585,13 +585,13 @@ void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p, u32 a, u32 b) {
 namespace n001ce3e8 {
 void YS__STDOBJ__STDOBJ_base(void*, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 void YS__CROWDOBJ__inc_child(void*) asm("YS__CROWDOBJ__inc_child");
-extern u8 D_00352140[] asm("D_00352140");
+extern u8 ys_crowd_event_vtable[] asm("ys_crowd_event_vtable");
 extern u8 D_01d5b9e0[] asm("D_01d5b9e0");
 void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) asm("YS__CROWD_EVENT__CROWD_EVENT");
 void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, b, 4);
     ((YsCrowdEvent*)p)->crowd = (u8*)a;
-    *(void**)p = D_00352140;
+    *(void**)p = ys_crowd_event_vtable;
     YS__CROWDOBJ__inc_child(a);
     YS_PARTY(p)->flags_588 |= 0x800000;
     ((YsCrowdEvent*)p)->effect_param = D_01d5b9e0;

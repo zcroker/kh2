@@ -173,12 +173,12 @@ struct E16f { u8 pad[12]; f32 v; };
 
 namespace n001c4410 {
 void YS__CROWDOBJ__CROWDOBJ_base(void*, u32, s32, s32) asm("YS__CROWDOBJ__CROWDOBJ_base");
-extern u8 D_00351618[] asm("D_00351618");
+extern u8 ys_crowd_m_ex660_vtable[] asm("ys_crowd_m_ex660_vtable");
 extern E16f D_01d49590[] asm("D_01d49590");
 void func_001c4410(u8* p, u32 a1) asm("func_001c4410");
 void func_001c4410(u8* p, u32 a1) {
     YS__CROWDOBJ__CROWDOBJ_base(p, a1, 0, 1500);
-    *(void**)p = D_00351618;
+    *(void**)p = ys_crowd_m_ex660_vtable;
     for (s32 i = 0; i < 8; i++) D_01d49590[i].v = (f32)i * 0.125f * 6.2831855f;
 }
 }  // namespace n001c4410
@@ -186,12 +186,12 @@ void func_001c4410(u8* p, u32 a1) {
 // ---- 001c4498 from src/anon/batch_w58.cpp
 namespace n001c4498 {
 void YS__CROWDOBJ__CROWDOBJ_base(void*, u32, s32, s32) asm("YS__CROWDOBJ__CROWDOBJ_base");
-extern u8 D_00351618[] asm("D_00351618");
+extern u8 ys_crowd_m_ex660_vtable[] asm("ys_crowd_m_ex660_vtable");
 extern E16f D_01d49590[] asm("D_01d49590");
 void YS__CROWD_M_EX660__CROWD_M_EX660(u8* p, u32 a1) asm("YS__CROWD_M_EX660__CROWD_M_EX660");
 void YS__CROWD_M_EX660__CROWD_M_EX660(u8* p, u32 a1) {
     YS__CROWDOBJ__CROWDOBJ_base(p, a1, 0, 1500);
-    *(void**)p = D_00351618;
+    *(void**)p = ys_crowd_m_ex660_vtable;
     for (s32 i = 0; i < 8; i++) D_01d49590[i].v = (f32)i * 0.125f * 6.2831855f;
 }
 }  // namespace n001c4498

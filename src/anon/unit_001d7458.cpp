@@ -34,7 +34,7 @@
 
 // 001d7418 (gap: C2 twin of 001d7458)
 namespace n001d7418 {
-extern u32 D_003527e4 asm("D_003527e4");
+extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("YS__PRIZE__PRIZE");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7418");
@@ -45,7 +45,7 @@ u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&ys_prize_colosseum_vtable;
-    r14 = (u32)&D_003527e4;
+    r14 = (u32)&ys_prize_colosseum_instance;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)r14 = r16;
     return r2;
@@ -54,7 +54,7 @@ u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d7458 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n001d7458 {
-extern u32 D_003527e4 asm("D_003527e4");
+extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("YS__PRIZE__PRIZE");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM");
@@ -65,7 +65,7 @@ u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&ys_prize_colosseum_vtable;
-    r14 = (u32)&D_003527e4;
+    r14 = (u32)&ys_prize_colosseum_instance;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)r14 = r16;
     return r2;
@@ -74,7 +74,7 @@ u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d7498 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001d7498 {
-extern u32 D_003527e4 asm("D_003527e4");
+extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor_base");
@@ -82,7 +82,7 @@ u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_colosseum_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    r13 = (u32)&D_003527e4;
+    r13 = (u32)&ys_prize_colosseum_instance;
     *(u32*)r13 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
@@ -92,7 +92,7 @@ u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d74c8 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001d74c8 {
-extern u32 D_003527e4 asm("D_003527e4");
+extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor");
@@ -100,7 +100,7 @@ u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_colosseum_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    r13 = (u32)&D_003527e4;
+    r13 = (u32)&ys_prize_colosseum_instance;
     *(u32*)r13 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
@@ -113,11 +113,11 @@ namespace n001d74f8 {
 void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
 extern u32 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
-extern void* D_003527e4 asm("D_003527e4");
+extern void* ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) asm("YS__PRIZE_COLOSSEUM__dtor_delete");
 void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) {
     *p = &ys_prize_colosseum_vtable;
-    D_003527e4 = 0;
+    ys_prize_colosseum_instance = 0;
     func_001a4e30(p);
     func_00105110(p);
 }
@@ -126,14 +126,14 @@ void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) {
 // 001d7538 (from src/anon/batch_w91.cpp)
 namespace n001d7538 {
 u32* func_001ba158(void) asm("func_001ba158");
-extern u32 D_003527e4 asm("D_003527e4");
+extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 f32 func_00191b70(void) asm("func_00191b70");
 s32 func_001a5bd0(u8*, s32, f32) asm("func_001a5bd0");
 void colosseum_prize_appear(u8*, s32) asm("colosseum_prize_appear");
 s32 YS__MISSION__GetComboCounter(s32) asm("YS__MISSION__GetComboCounter");
 void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q) asm("YS__PRIZE_COLOSSEUM__AppearTable");
 void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q) {
-    if (!D_003527e4) return;
+    if (!ys_prize_colosseum_instance) return;
     f32 x = func_00191b70();
     if ((s32)func_001ba158()[5] > 0) x += x;
     for (s32 k = 0; k < 9; k++)
@@ -150,14 +150,14 @@ s32 func_001bb4a0(void) asm("func_001bb4a0");
 struct E16b { u8 pad[16]; };
 extern E16b D_0036e600[] asm("D_0036e600");
 extern u32 D_0036e620[] asm("D_0036e620");
-extern u32 D_003527e4 asm("D_003527e4");
+extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u8* prize_appear_scattered(u32, void*, u32) asm("prize_appear_scattered");
 void prize_colosseum_phase_move_step(void) asm("prize_colosseum_phase_move_step");
 void YS__MISSION__AddCountForce(u32, s32) asm("YS__MISSION__AddCountForce");
 u8* func_001ba158(void) asm("func_001ba158");
 void colosseum_prize_appear(u32 a0, s32 i) asm("colosseum_prize_appear");
 void colosseum_prize_appear(u32 a0, s32 i) {
-    u8* r = prize_appear_scattered(D_003527e4, &D_0036e600[i], a0);
+    u8* r = prize_appear_scattered(ys_prize_colosseum_instance, &D_0036e600[i], a0);
     if (!r) return;
     u32 v = D_0036e620[i];
     *(void**)&((YsPrizeEffect*)r)->phase_fn = (void*)prize_colosseum_phase_move_step;

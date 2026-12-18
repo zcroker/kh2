@@ -133,10 +133,10 @@ struct SObj14 { void** vt; u8 pad[268]; };
 extern "C" {
 extern SObj14 dk_fade_all;
 extern SObj14 dk_fade_3d;
-extern SObj14 D_003495c0;
-extern SObj14 D_003496d0;
-extern SObj14 D_003497e0;
-extern SObj14 D_003498f0;
+extern SObj14 dk_fade_wide_bar_top_1;
+extern SObj14 dk_fade_wide_bar_bottom_1;
+extern SObj14 dk_fade_wide_bar_top_2;
+extern SObj14 dk_fade_wide_bar_bottom_2;
 extern SObj14 dk_fade_wide_mask_before;
 extern void* D_00349b40[];
 void dk__Fade__Fade(SObj14*);

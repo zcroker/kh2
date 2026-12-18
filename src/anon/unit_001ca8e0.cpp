@@ -19,7 +19,7 @@
 #include "unit_001ca8e0_structs.hpp"
 
 // ---- 001ca8e0 from src/anon/tiny_auto80_queue.cpp
-extern u32 D_00351fe4_g asm("D_00351fe4");
+extern u32 D_00351fe4_g asm("ys_prize_po_instance");
 namespace n001ca8e0 {
 extern u8* D_0036e180 asm("D_0036e180");
 f32 YS__PRIZE_PO__table_field4(u32 a0) asm("_Z26YS__PRIZE_PO__table_field4j");
@@ -958,11 +958,11 @@ namespace n001cbbf8 {
 void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
 extern void* ys_prize_po_vtable[] asm("ys_prize_po_vtable");
-extern void* D_00351fe4 asm("D_00351fe4");
+extern void* ys_prize_po_instance asm("ys_prize_po_instance");
 void YS__PRIZE_PO__dtor_delete(u8* p) asm("YS__PRIZE_PO__dtor_delete");
 void YS__PRIZE_PO__dtor_delete(u8* p) {
     *(void**)p = ys_prize_po_vtable;
-    D_00351fe4 = 0;
+    ys_prize_po_instance = 0;
     func_001a4e30(p);
     func_00105110(p);
 }
@@ -1015,7 +1015,7 @@ static inline QWord* SetV(QWord* d, f32 x, f32 y, f32 z, f32 w)
     d->x = x; d->y = y; d->z = z; d->w = w;
     return d;
 }
-extern s32 D_00351fe4 asm("D_00351fe4");
+extern s32 ys_prize_po_instance asm("ys_prize_po_instance");
 extern s32 ti_mini_game_current asm("ti_mini_game_current");
 extern QWord D_0036e180[] asm("D_0036e180");
 void D_001cab08(void) asm("D_001cab08");
@@ -1029,7 +1029,7 @@ s32 func_002ceb08(void) asm("func_002ceb08");
 Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) asm("YS__PRIZE_PO__Appear");
 Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) {
     Obj* r = 0;
-    if (D_00351fe4) {
+    if (ys_prize_po_instance) {
         Mtx m;
         fmatrix_set_identity(&m);
         func_0011b7b0(&m, rot);
@@ -1037,7 +1037,7 @@ Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) {
         QWord v;
         MulMV(&m, SetV(&v, 0.0f, -YS__PRIZE_PO__table_field4(i), 0.0f, 0.0f), &t);
         VAdd(&v, p, &t);
-        Obj* o = YS__PRIZE_PO__appear(D_00351fe4, &D_0036e180[i], &v, 0);
+        Obj* o = YS__PRIZE_PO__appear(ys_prize_po_instance, &D_0036e180[i], &v, 0);
         o->fn = (void*)D_001cab08;
         o->flags |= 1;
         if (ti_mini_game_current && func_002ceb08() == 2) o->flags |= 2;
@@ -1052,7 +1052,7 @@ namespace n001cbe30 {
 u8* YS__PRIZE_PO__appear(s32, void*, s32, s32) asm("YS__PRIZE_PO__appear");
 u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Rot(u32, u32, u32, u32) asm("YS__PRIZEEFFECT_PO__PhaseMovePO06Rot");
 u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Fall(u32, u32, u32, u32) asm("YS__PRIZEEFFECT_PO__PhaseMovePO06Fall");
-extern s32 D_00351fe4 asm("D_00351fe4");
+extern s32 ys_prize_po_instance asm("ys_prize_po_instance");
 extern u8 D_0036e180[] asm("D_0036e180");
 typedef struct W2433_O { u8 pad[0x10]; void* fn; u8 pad2[0x28 - 0x14]; u32 fl; } W2433_O;
 // Spawns a po06 minigame prize of type `a1` at `a0` with the spinning (`a2` 0) or
@@ -1060,8 +1060,8 @@ typedef struct W2433_O { u8 pad[0x10]; void* fn; u8 pad2[0x28 - 0x14]; u32 fl; }
 W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) asm("YS__PRIZE_PO__AppearForPO06");
 W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) {
     W2433_O* r = 0;
-    if (D_00351fe4 != 0) {
-        W2433_O* o = (W2433_O*)YS__PRIZE_PO__appear(D_00351fe4, D_0036e180 + a1 * 16, a0, 0);
+    if (ys_prize_po_instance != 0) {
+        W2433_O* o = (W2433_O*)YS__PRIZE_PO__appear(ys_prize_po_instance, D_0036e180 + a1 * 16, a0, 0);
         switch (a2) {
         case 0:
         default:
@@ -1080,14 +1080,14 @@ W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) {
 
 // ---- 001cbeb8 from src/anon/batch_w37.cpp
 namespace n001cbeb8 {
-extern void* D_00351fe4 asm("D_00351fe4");
+extern void* ys_prize_po_instance asm("ys_prize_po_instance");
 extern u8 D_0036e180[] asm("D_0036e180");
 u8* YS__PRIZE_PO__appear(void*, void*, void*, u32) asm("YS__PRIZE_PO__appear");
 void func_001cba90(void) asm("func_001cba90");
 u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i) asm("YS__PRIZE_PO__AppearForPO08");
 u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i) {
     u8* r = 0;
-    void* m = D_00351fe4;
+    void* m = ys_prize_po_instance;
     if (m) {
         u8* v = YS__PRIZE_PO__appear(m, (YsPoTableEntry*)D_0036e180 + i, a, 0);
         ((YsPrizeEffect*)v)->phase_fn = (u32)func_001cba90;

@@ -2570,11 +2570,11 @@ extern s32 D_0034ecd8;
 extern s32 D_0034ece8;
 extern s32 D_0034ece0;
 extern u32 ys_areadata_buffer;
-extern f32 D_01c6053c;
-extern s32 D_01c60540;
-extern s64 D_01c60548;
-extern s64 D_01c60550;
-extern s32 D_01c60558;
+extern f32 ys_areadata_cost_max;
+extern s32 ys_areadata_cost;
+extern s64 ys_areadata_flags_on;
+extern s64 ys_areadata_flags_off;
+extern s32 ys_areadata_light;
 extern const char str_areadata_chunk_map[];
 extern const char str_areadata_chunk_btl[];
 extern const char str_areadata_chunk_evt[];
@@ -5334,11 +5334,11 @@ void func_002fdf30__302e90(void*) asm("__malloc_unlock");
     FD->bk = BK->fd = P; \
   } \
 }
-extern u64 D_00366058;
-extern u64 D_00366060;
+extern u64 __malloc_trim_threshold;
+extern u64 __malloc_top_pad;
 s32 func_00303170__302e90(void*, u32) asm("_malloc_trim_r");
-#define trim_threshold D_00366058
-#define top_pad D_00366060
+#define trim_threshold __malloc_trim_threshold
+#define top_pad __malloc_top_pad
 void _free_r(void* reent_ptr, void* mem) asm("_Z7_free_rjjjj");
 void _free_r(void* reent_ptr, void* mem);  // 0x00302e90: definition moved into src/newlib/libc/freer.c
 #undef trim_threshold
@@ -5626,18 +5626,19 @@ void func_002fdf30__2fd428(void*) asm("__malloc_unlock");
     FD->bk = BK->fd = P; \
   } \
 }
-extern u64 D_00366060;
-extern char* D_00366068;
-extern u64 D_00366070;
-extern u64 D_00366078;
-extern s32 D_00366080;
+extern u64 __malloc_top_pad;
+extern char* __malloc_sbrk_base;
+extern u64 __malloc_max_sbrked_mem;
+extern u64 __malloc_max_total_mem;
+struct mallinfo { int arena, ordblks, smblks, hblks, hblkhd, usmblks, fsmblks, uordblks, fordblks, keepcost; };
+extern struct mallinfo __malloc_current_mallinfo;
 char* _sbrk_r(void* reent, s32 size);
 void _free_r(void* reent_ptr, void* mem) asm("_Z7_free_rjjjj");
-#define top_pad D_00366060
-#define sbrk_base D_00366068
-#define max_sbrked_mem D_00366070
-#define max_total_mem D_00366078
-#define sbrked_mem D_00366080
+#define top_pad __malloc_top_pad
+#define sbrk_base __malloc_sbrk_base
+#define max_sbrked_mem __malloc_max_sbrked_mem
+#define max_total_mem __malloc_max_total_mem
+#define sbrked_mem (__malloc_current_mallinfo.arena)
 #define initial_top ((mchunkptr2fd428)(bin_at(0)))
 void malloc_extend_top(void* reent_ptr, u32 nb);  // 0x002fd428: definition moved into src/newlib/libc/mallocr.c
 #undef top_pad

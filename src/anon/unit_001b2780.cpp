@@ -897,13 +897,13 @@ extern "C" const char str_tag_gage[8] __attribute__((aligned(4))) = "gage";
 namespace n001b3a10 {
 u32 func_0016a070(void*) asm("func_0016a070");
 void func_001b3b70(void*, u32, u32, u32) asm("_Z13func_001b3b70jjjjjjjj");
-extern u8 D_00351078[] asm("D_00351078");
+extern u8 ys_btlnpc_vtable[] asm("ys_btlnpc_vtable");
 extern void* D_00351068 asm("D_00351068");
 void func_001b3a10(u8* p, u32 a1, u32 a2) asm("func_001b3a10");
 void func_001b3a10(u8* p, u32 a1, u32 a2) {
     func_001b3b70(p, a1, 2, a2);
     U1B_OBJ(p)->flags_588 |= 0x10000;
-    *(void**)p = D_00351078;
+    *(void**)p = ys_btlnpc_vtable;
     U1B_OBJ(p)->flags_600 &= ~0x78;
     U1B_OBJ(p)->field_3b0_u = 1;
     if (func_0016a070(p) == 5008) D_00351068 = p;
@@ -917,14 +917,14 @@ u32 func_0016a070(void*) asm("func_0016a070");
 // 001a5e38: moved to src/yasui/libys/magic.cpp
 
 void func_001b3b70(void*, u32, u32, u32) asm("func_001b3b70");
-extern u8 D_00351078[] asm("D_00351078");
+extern u8 ys_btlnpc_vtable[] asm("ys_btlnpc_vtable");
 extern void* D_00351068 asm("D_00351068");
 /*TARGET 001b3a90*/
 void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2) asm("YS__BTLNPC__BTLNPC");
 void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2) {
     func_001b3b70(p, a1, 2, a2);
     U1B_OBJ(p)->flags_588 |= 0x10000;
-    *(void**)p = D_00351078;
+    *(void**)p = ys_btlnpc_vtable;
     U1B_OBJ(p)->flags_600 &= ~0x78;
     U1B_OBJ(p)->field_3b0_u = 1;
     if (func_0016a070(p) == 5008) D_00351068 = p;
@@ -953,14 +953,14 @@ u32 func_001b3b10(u32 objArg) {
 namespace n001b3b70 {
 u32 YS__BTLOBJ__ctor_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z21YS__BTLOBJ__ctor_basejjjjjjjj");
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001b3b70jjjjjjjj");
-extern u8 D_00351100 asm("D_00351100");
+extern u8 ys_pierrot_vtable asm("ys_pierrot_vtable");
 /*TARGET 001b3b70*/
 u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b3b70jjjjjjjj");
 u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 obj = objArg;
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__BTLOBJ__ctor_base)(objArg, a1, a2, a3, a4, a5, a6, a7);
     u32 mask = U1B_OBJ(obj)->flags_58c;
-    u32 vtbl = (u32)&D_00351100;
+    u32 vtbl = (u32)&ys_pierrot_vtable;
     U1B_OBJ(obj)->attacker = 0;
     mask |= 2;
     U1B_OBJ(obj)->vt = vtbl;
@@ -974,7 +974,7 @@ u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 namespace n001b3bb8 {
 // store_global_35ed04
 u32 YS__BTLOBJ__ctor_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z21YS__BTLOBJ__ctor_basejjjjjjjj");
-extern u8 D_00351100 asm("D_00351100");
+extern u8 ys_pierrot_vtable asm("ys_pierrot_vtable");
 /*TARGET 001b3bb8*/
 // 0x001a98e8: definition moved into src/anon/unit_001a9130.cpp
 
@@ -992,7 +992,7 @@ u32 YS__PIERROT__PIERROT(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
     u32 result = ((u32 (*)(u32, u32, u32, u32, u32, u32, u32, u32))YS__BTLOBJ__ctor_base)(
         objArg, a1, a2, a3, a4, a5, a6, a7);
     u32 mask = U1B_OBJ(obj)->flags_58c;
-    u32 vtbl = (u32)&D_00351100;
+    u32 vtbl = (u32)&ys_pierrot_vtable;
     U1B_OBJ(obj)->attacker = 0;
     mask |= 2;
     U1B_OBJ(obj)->vt = vtbl;

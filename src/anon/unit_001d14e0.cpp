@@ -32,14 +32,14 @@
 
 // ---- 001d14e0 from src/anon/batch_w25.cpp
 namespace n001d14e0 {
-extern u8 D_003524b8 asm("D_003524b8");
+extern u8 ys_lmplayer_vtable asm("ys_lmplayer_vtable");
 extern u8 D_0036e3a8 asm("D_0036e3a8");
 void YS__PLAYER__ctor_b(u8*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(u32, void*, u32) asm("YS__FIELD_COMMAND__set_minigame");
 void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) asm("YS__LMPLAYER__LMPLAYER_base");
 void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
-    *(void**)o = &D_003524b8;
+    *(void**)o = &ys_lmplayer_vtable;
     ((LmPlayer*)o)->flags_588 |= 0x4000000;
     YS__FIELD_COMMAND__set_minigame((u32)((LmPlayer*)o)->command, &D_0036e3a8, 2);
 }
@@ -50,12 +50,12 @@ namespace n001d1540 {
 inline void* operator new(unsigned int, void* p) { return p; }
 void YS__PLAYER__ctor_b(void*, void*, s32, void*, void*) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(void*, void*, s32) asm("YS__FIELD_COMMAND__set_minigame");
-extern u8 D_003524b8[] asm("D_003524b8");
+extern u8 ys_lmplayer_vtable[] asm("ys_lmplayer_vtable");
 extern u8 D_0036e3a8[] asm("D_0036e3a8");
 void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) asm("YS__LMPLAYER__LMPLAYER");
 void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
-    *(u8**)o = D_003524b8;
+    *(u8**)o = ys_lmplayer_vtable;
     ((LmPlayer*)o)->flags_588 |= 0x4000000;
     YS__FIELD_COMMAND__set_minigame(((LmPlayer*)o)->command, D_0036e3a8, 2);
 }

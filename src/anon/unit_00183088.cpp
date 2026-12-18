@@ -1568,7 +1568,7 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 struct Menu158;
 typedef void (*Menu158Fn)(Menu158*);
 struct Menu158 { Menu158Fn* vt; u8 pad[40]; u32 f44; u32 f48; u32 f52; };
-extern u8 D_0034ed18[] asm("D_0034ed18");
+extern u8 ys_weapon_vtable[] asm("ys_weapon_vtable");
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, Vq*, f32) asm("YS__STDOBJ__STDOBJ_base");
 void YS__OBJDATA__reset(u8*, u32) asm("YS__OBJDATA__reset");
 u32 YS__WEAPON_MSET__GetFilename(u32, u32, s32) asm("YS__WEAPON_MSET__GetFilename");
@@ -1585,7 +1585,7 @@ void ys_weapon_obj_ctor(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     Vq z;
     z.w = z.z = z.y = z.x = 0.0f;
     YS__STDOBJ__STDOBJ_base(p, a1, 12, &z, 3.1415927f);
-    *(u32*)p = (u32)D_0034ed18;
+    *(u32*)p = (u32)ys_weapon_vtable;
     YsMoveObj* o = (YsMoveObj*)p;
     o->flags_588 |= 0x40;
     o->flags_108 |= 2;
@@ -1616,14 +1616,14 @@ void YS__MOTION__set_mset(u8*, u32) asm("YS__MOTION__set_mset");
 void func_0017fd30(u8*, u8*) asm("func_0017fd30");
 u32 func_001762c0(u8*, u32) asm("func_001762c0");
 void YS__OBJ__attach(u8*, u8*, u32, s32) asm("YS__OBJ__attach");
-extern u32 D_0034ed18[] asm("D_0034ed18");
+extern u32 ys_weapon_vtable[] asm("ys_weapon_vtable");
 
 // Constructor: base init, owner link and initial effect attachment.
 void YS__WEAPON__WEAPON(u8* p, u32 a1, u8* owner, u32 a3, u32 t0, u32 t1) {
     V185 v;
     v.w = v.z = v.y = v.x = 0.0f;
     YS__STDOBJ__STDOBJ_base(p, a1, 12, &v, 3.1415927f);
-    *(u32*)p = (u32)D_0034ed18;
+    *(u32*)p = (u32)ys_weapon_vtable;
     YsMoveObj* o = (YsMoveObj*)p;
     o->flags_588 |= 0x40;
     o->flags_108 |= 2;

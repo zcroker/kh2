@@ -51,11 +51,11 @@ struct AREA_ID {
     AREA_ID() { AreaIdReset(0xffff); }
 };
 static AREA_ID s_area asm("ys_areadata_area");
-static f32 s_costMax asm("D_01c6053c");
-static f32 s_cost asm("D_01c60540");
-static u64 s_flagsOn asm("D_01c60548");
-static u64 s_flagsOff asm("D_01c60550");
-static s32 s_light asm("D_01c60558");
+static f32 s_costMax asm("ys_areadata_cost_max");
+static f32 s_cost asm("ys_areadata_cost");
+static u64 s_flagsOn asm("ys_areadata_flags_on");
+static u64 s_flagsOff asm("ys_areadata_flags_off");
+static s32 s_light asm("ys_areadata_light");
 static char s_path[40] asm("ys_areadata_path");
 
 // ---- .rodata
@@ -242,11 +242,11 @@ extern s32 ys_areadata_buffer asm("ys_areadata_buffer");
 extern char* ys_areadata_menu_prefix asm("ys_areadata_menu_prefix");
 extern u32 ys_status_flags asm("ys_status_flags");
 extern u32 rand_state asm("rand_state");
-extern f32 D_01c6053c asm("D_01c6053c");
+extern f32 ys_areadata_cost_max asm("ys_areadata_cost_max");
 union W1639Bits { u64 v; s16 h; u8 c; };
-extern W1639Bits D_01c60548 asm("D_01c60548");
-extern W1639Bits D_01c60550 asm("D_01c60550");
-extern s32 D_01c60558 asm("D_01c60558");
+extern W1639Bits ys_areadata_flags_on asm("ys_areadata_flags_on");
+extern W1639Bits ys_areadata_flags_off asm("ys_areadata_flags_off");
+extern s32 ys_areadata_light asm("ys_areadata_light");
 extern char ys_areadata_path[] asm("ys_areadata_path");
 extern char* region_language asm("region_language");
 extern char* region_data_language asm("region_data_language");
@@ -302,7 +302,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         break;
     }
     case 4:
-        D_01c6053c = (f32)(u32)code->arg[0];
+        ys_areadata_cost_max = (f32)(u32)code->arg[0];
         break;
     case 5:
         D_0034ecd0 = code->arg[0];
@@ -376,13 +376,13 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
     case 26:
         for (i = 0; i < code->n; i++) {
             code = (W1639Code*)((s32*)code + 1);
-            D_01c60548.v |= (u64)1 << *(s32*)code;
+            ys_areadata_flags_on.v |= (u64)1 << *(s32*)code;
         }
         break;
     case 27:
         for (i = 0; i < code->n; i++) {
             code = (W1639Code*)((s32*)code + 1);
-            D_01c60550.v |= (u64)1 << *(s32*)code;
+            ys_areadata_flags_off.v |= (u64)1 << *(s32*)code;
         }
         break;
     case 28:
@@ -393,7 +393,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         for (i = 0; i < code->n; i++) YS__RECOV__Exec(code->arg[i]);
         break;
     case 30:
-        D_01c60558 = code->arg[0];
+        ys_areadata_light = code->arg[0];
         break;
     case 31:
         if (area_lottery_visit(area_current)) {
@@ -487,11 +487,11 @@ extern s32 D_0034ecd8 asm("D_0034ecd8");
 extern s32 D_0034ece8 asm("D_0034ece8");
 extern s32 D_0034ece0 asm("D_0034ece0");
 extern u32 ys_areadata_buffer asm("ys_areadata_buffer");
-extern f32 D_01c6053c asm("D_01c6053c");
-extern s32 D_01c60540 asm("D_01c60540");
-extern s64 D_01c60548 asm("D_01c60548");
-extern s64 D_01c60550 asm("D_01c60550");
-extern s32 D_01c60558 asm("D_01c60558");
+extern f32 ys_areadata_cost_max asm("ys_areadata_cost_max");
+extern s32 ys_areadata_cost asm("ys_areadata_cost");
+extern s64 ys_areadata_flags_on asm("ys_areadata_flags_on");
+extern s64 ys_areadata_flags_off asm("ys_areadata_flags_off");
+extern s32 ys_areadata_light asm("ys_areadata_light");
 extern const char str_areadata_chunk_map[] asm("str_areadata_chunk_map");
 extern const char str_areadata_chunk_btl[] asm("str_areadata_chunk_btl");
 extern const char str_areadata_chunk_evt[] asm("str_areadata_chunk_evt");
@@ -510,21 +510,21 @@ void YS__AREADATA__InitSet(u16* set_ids)
 {
     BarEntry* e;
     D_0034ecd0 = 0;
-    D_01c6053c = 10000.0f;
+    ys_areadata_cost_max = 10000.0f;
     D_0034ecd4 = 0;
     D_0034ecec = 0;
     D_0034ecf0 = 0;
     D_0034ece4 = -1;
     D_0034ecc0 = -1;
     D_0034ecc8 = 0;
-    D_01c60540 = 0;
+    ys_areadata_cost = 0;
     D_0034ecd8 = 3;
     D_0034ecdc = 4;
     D_0034ece0 = 0;
     D_0034ece8 = 0;
-    D_01c60548 = 0;
-    D_01c60550 = 0;
-    D_01c60558 = 0;
+    ys_areadata_flags_on = 0;
+    ys_areadata_flags_off = 0;
+    ys_areadata_light = 0;
     YS__UNIT__ClearPlayer();
     if ((e = bar_find_named(ys_areadata_buffer, 13, FCC_3d0(str_areadata_chunk_map), 0)) != 0) { u32 chunk = e->data; chunk_find(chunk, set_ids[0]); }
     if ((e = bar_find_named(ys_areadata_buffer, 13, FCC_3d0(str_areadata_chunk_btl), 0)) != 0) { u32 chunk = e->data; chunk_find(chunk, set_ids[1]); }
@@ -540,8 +540,8 @@ void YS__AREADATA__InitSet(u16* set_ids)
     }
     YS__HISTORY__next(D_0034f250, D_0034ecd8);
     YS__HISTORY__next(D_0034fa78, D_0034ecdc);
-    func_001c0a00(D_01c60558);
-    D_0034ecc0 = (D_0034ecc0 | D_01c60548) & ~D_01c60550;
+    func_001c0a00(ys_areadata_light);
+    D_0034ecc0 = (D_0034ecc0 | ys_areadata_flags_on) & ~ys_areadata_flags_off;
 }
 #undef FCC_3d0
 }  // namespace g8
@@ -562,29 +562,29 @@ u32 func_00182690(f32 f12) {
 
 // 1826c8 YS::AREADATA::AddCost
 namespace g10 {
-extern f32 D_01c60540 asm("D_01c60540");
+extern f32 ys_areadata_cost asm("ys_areadata_cost");
 
 void func_001826c8(f32 f12) asm("_ZN2YS8AREADATA7AddCostEf");
 void func_001826c8(f32 f12) {
-    f32 f0 = D_01c60540;
+    f32 f0 = ys_areadata_cost;
     f0 = (f32)(f0 + f12);
-    D_01c60540 = f0;
+    ys_areadata_cost = f0;
 }
 }  // namespace g10
 
 // 1826e0: cost left
 namespace g11 {
-extern f32 D_01c6053c asm("D_01c6053c");
-extern f32 D_01c60540 asm("D_01c60540");
+extern f32 ys_areadata_cost_max asm("ys_areadata_cost_max");
+extern f32 ys_areadata_cost asm("ys_areadata_cost");
 
 f32 YS__AREADATA__GetCostRest() asm("YS__AREADATA__GetCostRest");
 f32 YS__AREADATA__GetCostRest() {  // global_float_diff
-    return D_01c6053c - D_01c60540;
+    return ys_areadata_cost_max - ys_areadata_cost;
 }
 
 // 1826f8: cost used / cost max
 f32 YS__AREADATA__GetCostRatio(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__AREADATA__GetCostRatio");
 f32 YS__AREADATA__GetCostRatio(u32, u32, u32, u32, u32, u32, u32, u32) {
-    return D_01c60540 / D_01c6053c;
+    return ys_areadata_cost / ys_areadata_cost_max;
 }
 }  // namespace g11

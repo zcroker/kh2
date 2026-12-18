@@ -1244,10 +1244,10 @@ void kn__EffectObserver__removeEntry(u8*, u32);
 void kn__EffectObserver__update(u8*);
 u32 ryj__EFFECT__get_data(u32);
 // 00136158: moved to src/naka/libkn/effect_observer.cpp
-extern u8 D_003495c0[];
-extern u8 D_003496d0[];
-extern u8 D_003497e0[];
-extern u8 D_003498f0[];
+extern u8 dk_fade_wide_bar_top_1[];
+extern u8 dk_fade_wide_bar_bottom_1[];
+extern u8 dk_fade_wide_bar_top_2[];
+extern u8 dk_fade_wide_bar_bottom_2[];
 void func_0014b1e0(u8*, s32, s32);
 void func_0014b208(u8*, s32, s32);
 void dk__initWide(void);  // 0x0014ad58: definition moved into src/harata/libdk/fade.cpp

@@ -18,7 +18,7 @@ namespace n001ca638 {
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001ca638");
-extern u32 D_00351f68 asm("D_00351f68");
+extern u32 ys_prize_kind7_instance asm("ys_prize_kind7_instance");
 u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
@@ -27,7 +27,7 @@ u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&ys_prize_kind7_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    D_00351f68 = r16;
+    ys_prize_kind7_instance = r16;
     return r2;
 }
 }  // namespace n001ca638
@@ -37,7 +37,7 @@ namespace n001ca678 {
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 u32 YS__PRIZE_KIND7__PRIZE_KIND7(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__PRIZE_KIND7__PRIZE_KIND7jjjj");
-extern u32 D_00351f68 asm("D_00351f68");
+extern u32 ys_prize_kind7_instance asm("ys_prize_kind7_instance");
 u32 YS__PRIZE_KIND7__PRIZE_KIND7(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
@@ -46,7 +46,7 @@ u32 YS__PRIZE_KIND7__PRIZE_KIND7(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&ys_prize_kind7_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    D_00351f68 = r16;
+    ys_prize_kind7_instance = r16;
     return r2;
 }
 }  // namespace n001ca678
@@ -56,12 +56,12 @@ namespace n001ca6b8 {
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 u32 YS__PRIZE_KIND7__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__PRIZE_KIND7__dtor_basejjjj");
-extern u32 D_00351f68 asm("D_00351f68");
+extern u32 ys_prize_kind7_instance asm("ys_prize_kind7_instance");
 u32 YS__PRIZE_KIND7__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_kind7_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    D_00351f68 = 0u;
+    ys_prize_kind7_instance = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -73,12 +73,12 @@ namespace n001ca6e8 {
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 u32 YS__PRIZE_KIND7__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__PRIZE_KIND7__dtorjjjj");
-extern u32 D_00351f68 asm("D_00351f68");
+extern u32 ys_prize_kind7_instance asm("ys_prize_kind7_instance");
 u32 YS__PRIZE_KIND7__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_kind7_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
-    D_00351f68 = 0u;
+    ys_prize_kind7_instance = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -90,11 +90,11 @@ namespace n001ca718 {
 void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
-extern void* D_00351f68 asm("D_00351f68");
+extern void* ys_prize_kind7_instance asm("ys_prize_kind7_instance");
 void YS__PRIZE_KIND7__dtor_delete(void** p) asm("YS__PRIZE_KIND7__dtor_delete");
 void YS__PRIZE_KIND7__dtor_delete(void** p) {
     *p = &ys_prize_kind7_vtable;
-    D_00351f68 = 0;
+    ys_prize_kind7_instance = 0;
     func_001a4e30(p);
     func_00105110(p);
 }
@@ -102,17 +102,17 @@ void YS__PRIZE_KIND7__dtor_delete(void** p) {
 
 // ---- 001ca758 from src/anon/batch_w90.cpp
 namespace n001ca758 {
-extern void* D_00351f68 asm("D_00351f68");
+extern void* ys_prize_kind7_instance asm("ys_prize_kind7_instance");
 extern const u8 D_0036e0f8[] asm("D_0036e0f8");
 extern const u8 D_0036e108[][16] asm("D_0036e108");
 void prize_appear_scattered(void*, const void*, u32) asm("prize_appear_scattered");
 void prize_drop_by_counts(u32 a0, u8* cnt) asm("prize_drop_by_counts");
 void prize_drop_by_counts(u32 a0, u8* cnt)
 {
-    if (!D_00351f68) return;
+    if (!ys_prize_kind7_instance) return;
     for (s32 i = 0; i < 9; i++)
         for (s32 j = 0; j < cnt[i + 2]; j++)
-            prize_appear_scattered(D_00351f68, D_0036e108[D_0036e0f8[i]], a0);
+            prize_appear_scattered(ys_prize_kind7_instance, D_0036e108[D_0036e0f8[i]], a0);
 }
 }  // namespace n001ca758
 

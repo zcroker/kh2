@@ -1570,7 +1570,7 @@ typedef void (*VCall4)(Obj*, u32);
 extern u32 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 void ys_trap_player_detach(u32) asm("ys_trap_player_detach");
-extern u32 D_0034e94c asm("D_0034e94c");
+extern u32 ys_player_saved asm("ys_player_saved");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
@@ -1615,7 +1615,7 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 u32 func_00179e48() {
-    if (D_0034e94c == 0) {
+    if (ys_player_saved == 0) {
         YS__OBJ__is_exist(ys_player);
     }
 
@@ -1623,7 +1623,7 @@ u32 func_00179e48() {
 
     u32 prevPlayer = ys_player;
     ys_player = 0;
-    D_0034e94c = prevPlayer;
+    ys_player_saved = prevPlayer;
     return prevPlayer;
 }
 }  // namespace q43
@@ -1646,7 +1646,7 @@ typedef u32 (*VCall48)(VObj*);
 typedef void (*VCall4)(Obj*, u32);
 extern u32 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
-extern u32 D_0034e94c asm("D_0034e94c");
+extern u32 ys_player_saved asm("ys_player_saved");
 void YS__PLAYER__reraise_attach(u32) asm("YS__PLAYER__reraise_attach");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
@@ -1693,11 +1693,11 @@ typedef void (*FnMgr)(u32, u32);
 
 u32 func_00179eb8() {
     if (ys_player == 0) {
-        YS__OBJ__is_exist(D_0034e94c);
+        YS__OBJ__is_exist(ys_player_saved);
     }
 
-    u32 savedPlayer = D_0034e94c;
-    D_0034e94c = 0;
+    u32 savedPlayer = ys_player_saved;
+    ys_player_saved = 0;
     ys_player = savedPlayer;
 
     YS__PLAYER__reraise_attach(savedPlayer);

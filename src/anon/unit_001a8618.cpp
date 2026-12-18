@@ -45,7 +45,7 @@ namespace n001a85b8 {
 void func_001a85b8(u32 treasureBox, u32 a1, u32 a2) asm("func_001a85b8");
 void func_001a85b8(u32 treasureBox, u32 a1, u32 a2) {
     YS__STDOBJ__STDOBJ_base(treasureBox, a1, 8, a2);
-    *(u32*)treasureBox = (u32)&D_003509c0;
+    *(u32*)treasureBox = (u32)&ys_treasure_box_vtable;
     u32 ok = YS__STDOBJ__get_camera_data(treasureBox, D_003509b0);
     ((YsTreasureBox*)treasureBox)->has_camera = (ok != 0);
     ((YsTreasureBox*)treasureBox)->field_9f8 = 0;
@@ -58,7 +58,7 @@ namespace n001a8618 {
 void YS__TREASURE_BOX__TREASURE_BOX(u32 treasureBox, u32 a1, u32 a2) asm("YS__TREASURE_BOX__TREASURE_BOX");
 void YS__TREASURE_BOX__TREASURE_BOX(u32 treasureBox, u32 a1, u32 a2) {
     YS__STDOBJ__STDOBJ_base(treasureBox, a1, 8, a2);
-    *(u32*)treasureBox = (u32)&D_003509c0;
+    *(u32*)treasureBox = (u32)&ys_treasure_box_vtable;
     u32 ok = YS__STDOBJ__get_camera_data(treasureBox, D_003509b0);
     ((YsTreasureBox*)treasureBox)->has_camera = (ok != 0);
     ((YsTreasureBox*)treasureBox)->field_9f8 = 0;

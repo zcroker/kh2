@@ -22,7 +22,7 @@ extern u8 yi_vibration_vtable;
 extern u8 ti_action_po_jump_vtable;
 extern u8 D_00363410;
 extern u8 menu_widget_vtable;
-extern u8 D_00367878;
+extern u8 std_type_info_vtable;
 
 // 001022c0: moved to src/global/unit_001022c0.cpp
 

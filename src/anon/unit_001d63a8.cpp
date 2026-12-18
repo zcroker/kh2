@@ -86,11 +86,11 @@ s32 YS__ANTI_FORM__IsFinal(u8 *a0)
 namespace n001d64f8 {
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 extern u8 D_01d5ba78[] asm("D_01d5ba78");
-extern u8 D_00352780[] asm("D_00352780");
+extern u8 ys_crowd_n_mu060_vtable[] asm("ys_crowd_n_mu060_vtable");
 void func_001d64f8(u8* p) asm("func_001d64f8");
 void func_001d64f8(u8* p) {
     YS__CROWD_EVENT__CROWD_EVENT_base(p);
-    *(u8**)p = D_00352780;
+    *(u8**)p = ys_crowd_n_mu060_vtable;
     *(u8**)(p + 2552) = D_01d5ba78;
 }
 } // n001d64f8
@@ -99,11 +99,11 @@ void func_001d64f8(u8* p) {
 namespace n001d6538 {
 void YS__CROWD_EVENT__CROWD_EVENT_base(void*) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 extern void* D_01d5ba78[] asm("D_01d5ba78");
-extern void* D_00352780[] asm("D_00352780");
+extern void* ys_crowd_n_mu060_vtable[] asm("ys_crowd_n_mu060_vtable");
 void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) asm("YS__CROWD_N_MU060__CROWD_N_MU060");
 void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) {
     YS__CROWD_EVENT__CROWD_EVENT_base(p);
-    *p = D_00352780;
+    *p = ys_crowd_n_mu060_vtable;
     *(void**)((u8*)p + 0x9f8) = D_01d5ba78;
 }
 } // n001d6538

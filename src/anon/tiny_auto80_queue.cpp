@@ -273,8 +273,8 @@ extern u32 ti_mg_player_vtable;
 extern u32 D_00365c48;
 extern f32 D_0036e030[];
 extern u8* D_0036e180;
-extern u8 D_01c6053c;
-extern u8 D_01c60540;
+extern u8 ys_areadata_cost_max;
+extern u8 ys_areadata_cost;
 extern u8  ys_limit_filename_fmt;
 extern u8 D_0036e648;
 extern u8  D_003717e8;
@@ -3734,7 +3734,7 @@ u32 duplicate_unplaced_003158c8(u32 a0) {
 }
 
 extern "C" u32 func_00106420(...);
-extern u8 D_00367910;
+extern u8 std_exception_vtable;
 
 
 extern "C" u32 std__exception__base_dtor(...);  // set_vtbl_367910
@@ -4063,11 +4063,11 @@ u32 duplicate_unplaced_0031f4b8(u32 a0) {
 
 extern "C" u32 func_00105110(...);
 extern "C" u32 func_0031fec0(...);
-extern u8 D_00351100;
+extern u8 ys_pierrot_vtable;
 
 u32 duplicate_unplaced_0031fe88(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
-    r15 = (u32)&D_00351100;
+    r15 = (u32)&ys_pierrot_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32))func_0031fec0)(r4);
@@ -4105,11 +4105,11 @@ u32 duplicate_unplaced_00320050(u32 a0) {
 
 extern "C" u32 func_00105110(...);
 extern "C" u32 func_0031fec0(...);
-extern u8 D_00351100;
+extern u8 ys_pierrot_vtable;
 
 u32 duplicate_unplaced_00320118(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
-    r15 = (u32)&D_00351100;
+    r15 = (u32)&ys_pierrot_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32))func_0031fec0)(r4);
@@ -8208,7 +8208,7 @@ u32 duplicate_unplaced_0014aa58(u32 a0, u32 a1, u32 a2) {
 
 extern "C" u32 dk__Fade__update(...);
 extern u8 dk_fade_all;
-extern u8 D_00349b10;
+extern u8 dk_fade_all_disabled;
 
 void fade_update_all_screen();  // 0x0014ac18: definition moved into src/harata/libdk/fade.cpp
 
@@ -9242,7 +9242,7 @@ f32 YS__AREADATA__GetCostRest();  // global_float_diff
 
 // 00182690: moved to src/yasui/libys/areadata.cpp
 
-extern u8 D_01c60540;
+extern u8 ys_areadata_cost;
 
 // 001826c8: moved to src/yasui/libys/areadata.cpp
 
@@ -12226,7 +12226,7 @@ void duplicate_unplaced_001b3bb8(u8* a0) {
     u8* s0 = a0;
     YS__BTLOBJ__ctor_base((u32)s0);
     u32 v = ((Ta80YsObj*)s0)->flags_58c;
-    u32 p = (u32)((u8*)&D_00351100);
+    u32 p = (u32)((u8*)&ys_pierrot_vtable);
     ((Ta80YsObj*)s0)->field_aec = 0;
     v |= 2;
     ((Ta80YsObj*)s0)->vtbl = p;
@@ -12551,7 +12551,7 @@ u32 dk_command_draw_top_menu_is_14(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013cb
 namespace YS {
 
 f32 AREADATA::GetCostRest() {
-    return *(f32*)&D_01c6053c - *(f32*)&D_01c60540;
+    return *(f32*)&ys_areadata_cost_max - *(f32*)&ys_areadata_cost;
 }
 }  // namespace YS
 

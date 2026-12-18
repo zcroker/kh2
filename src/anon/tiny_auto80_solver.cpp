@@ -1148,7 +1148,7 @@ extern u8 ys_window_vtable;
 extern u8 ys_voice_ee_vtable;
 extern u8 ys_voice_iop_vtable;
 extern u8 ys_voice_vtable;
-extern u8 D_00351100;
+extern u8 ys_pierrot_vtable;
 extern u8 ys_player_command_vtable;
 extern u8 D_00351248;
 extern u8 ys_prizebox_vtable;
@@ -1214,7 +1214,7 @@ extern u8 class_type_info_vtable;
 extern u8 std_bad_typeid_vtable;
 extern u8 std_bad_cast_vtable;
 extern u8 std_bad_exception_vtable;
-extern u8 D_00367910;
+extern u8 std_exception_vtable;
 extern u8 D_0036a070;
 extern u8 str_mg_lm_mu_2ld_fmt;
 extern u8 D_00360000;
@@ -7088,7 +7088,7 @@ u32 duplicate_unplaced_001b3bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__BTLOBJ__ctor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     r14 = *(volatile u32*)((u32)r16 + (s32)(1420));
-    r15 = (u32)&D_00351100;
+    r15 = (u32)&ys_pierrot_vtable;
     *(volatile u32*)((u32)r16 + (s32)(2788)) = 0u;
     r14 = (u32)(r14 | 0x0002u);
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
@@ -15511,7 +15511,7 @@ u32 duplicate_unplaced_0031fd78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031fe88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00351100;
+    r15 = (u32)&ys_pierrot_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0031fec0)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15541,7 +15541,7 @@ u32 duplicate_unplaced_00320050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00320118(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00351100;
+    r15 = (u32)&ys_pierrot_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0031fec0)(r4, r5, r6, r7, r8, r9, r10, r11);

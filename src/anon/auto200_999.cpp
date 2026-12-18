@@ -77,7 +77,7 @@ extern u32 ys_stdobj_vtable;
 extern u8 D_00350000;
 extern u32 ys_voice_ee_vtable;
 extern u32 ys_voice_iop_vtable;
-extern u8 D_00351100;
+extern u8 ys_pierrot_vtable;
 extern u32 ys_prize_mu_instance;
 extern u32 sys_ptya;
 extern u32 tz_help_gra_vtable;

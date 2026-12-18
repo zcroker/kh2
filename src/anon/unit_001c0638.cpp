@@ -1572,11 +1572,11 @@ void YS__PATTERN__Convert(u32 mask, X* x, Y* y) {
 namespace n001c22c8 {
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 s32 func_0016a020(u8*) asm("func_0016a020");
-extern u8 D_003513a8[] asm("D_003513a8");
+extern u8 ys_shoppoint_vtable[] asm("ys_shoppoint_vtable");
 void func_001c22c8(u8* p, u32 a, u32 b) asm("func_001c22c8");
 void func_001c22c8(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, a, 9, b);
-    *(u32*)p = (u32)D_003513a8;
+    *(u32*)p = (u32)ys_shoppoint_vtable;
     ((YsObjU1c0*)p)->flags_588 |= 0x80000;
     ((YsObjU1c0*)p)->field_3af = 64;
     if (func_0016a020(p) == 1185) ((YsObjU1c0*)p)->flags_768 |= 0x10;
@@ -1587,11 +1587,11 @@ void func_001c22c8(u8* p, u32 a, u32 b) {
 namespace n001c2338 {
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 s32 func_0016a020(u8*) asm("func_0016a020");
-extern u8 D_003513a8[] asm("D_003513a8");
+extern u8 ys_shoppoint_vtable[] asm("ys_shoppoint_vtable");
 void YS__SHOPPOINT__SHOPPOINT(u8* p, u32 a, u32 b) asm("YS__SHOPPOINT__SHOPPOINT");
 void YS__SHOPPOINT__SHOPPOINT(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, a, 9, b);
-    *(u32*)p = (u32)D_003513a8;
+    *(u32*)p = (u32)ys_shoppoint_vtable;
     ((YsObjU1c0*)p)->flags_588 |= 0x80000;
     ((YsObjU1c0*)p)->field_3af = 64;
     if (func_0016a020(p) == 1185) ((YsObjU1c0*)p)->flags_768 |= 0x10;
@@ -1601,7 +1601,7 @@ void YS__SHOPPOINT__SHOPPOINT(u8* p, u32 a, u32 b) {
 // 001c23a8 (from src/anon/batch_w83.cpp)
 namespace n001c23a8 {
 extern u8 D_01d49520[] asm("D_01d49520");
-extern u32 D_00351408[] asm("D_00351408");
+extern u32 ys_massobj_vtable[] asm("ys_massobj_vtable");
 void YS__STDOBJ__STDOBJ_base(void*, void*, s32, void*, f32) asm("YS__STDOBJ__STDOBJ_base");
 void* func_001de168b(void*, void*, s32, s32, s32, s32) asm("ryj__PAX__start");
 void to_1e34e0_field28(void*, void*) asm("to_1e34e0_field28");
@@ -1610,7 +1610,7 @@ void YS__MASSEFFECT__MANAGER__MANAGER(void*, void*, void*, void*, void*) asm("YS
 void YS__MASSOBJ__MASSOBJ_base(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2) asm("YS__MASSOBJ__MASSOBJ_base");
 void YS__MASSOBJ__MASSOBJ_base(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2) {
     YS__STDOBJ__STDOBJ_base(p, a1, 4, D_01d49520, 0.0f);
-    *(u32*)p = (u32)D_00351408;
+    *(u32*)p = (u32)ys_massobj_vtable;
     ((YsObjU1c0*)p)->flags_588 |= 0x100000;
     void* h = func_001de168b(((YsObjU1c0*)p)->field_9c, a2, 0, 1, 0, 0);
     to_1e34e0_field28(h, a3);  // to_1e34e0_field28
@@ -1625,7 +1625,7 @@ namespace n001c2490 {
 void* func_001050d8(u32) asm("func_001050d8");
 void func_001980d0x(void*, u32, s32, void*, f32) asm("YS__STDOBJ__STDOBJ_base");
 extern u8 D_01d49520[] asm("D_01d49520");
-extern void* D_00351408[] asm("D_00351408");
+extern void* ys_massobj_vtable[] asm("ys_massobj_vtable");
 u32 ryj__PAX__start(void*, u32, s32, s32, s32, s32) asm("ryj__PAX__start");
 void to_1e34e0_field28(u32, u32) asm("to_1e34e0_field28");
 void* func_001050d8(u32) asm("func_001050d8");
@@ -1633,7 +1633,7 @@ void YS__MASSEFFECT__MANAGER__MANAGER(void*, u32, u32, u32, u32) asm("YS__MASSEF
 void YS__MASSOBJ__MASSOBJ(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("YS__MASSOBJ__MASSOBJ");
 void YS__MASSOBJ__MASSOBJ(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     func_001980d0x(p, a1, 4, D_01d49520, 0.0f);
-    *(void**)p = D_00351408;
+    *(void**)p = ys_massobj_vtable;
     ((YsObjU1c0*)p)->flags_588 |= 0x100000;
     u32 h = ryj__PAX__start(((YsObjU1c0*)p)->field_9c, a2, 0, 1, 0, 0);  // scan_list_by_half
     to_1e34e0_field28(h, a3);  // to_1e34e0_field28

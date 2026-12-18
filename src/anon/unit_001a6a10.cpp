@@ -55,7 +55,7 @@ static YS::TARGET s_job_tgt asm("D_01c6cb7c") __attribute__((aligned(4)));
 extern u32 menuflag_bits[] asm("menuflag_bits");
 extern u32 ys_status_flags asm("ys_status_flags");
 extern u8 D_0034fa78 asm("D_0034fa78");
-extern void* D_00350910[] asm("D_00350910");
+extern void* ys_fieldobj_vtable[] asm("ys_fieldobj_vtable");
 
 void* f_alloc(u32) asm("func_001050d8");
 void f_free(u32) asm("func_00105110");
@@ -117,7 +117,7 @@ struct B600 { u32 lo : 3; u32 m : 4; u32 rest : 25; };
 void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) asm("YS__FIELDOBJ__ctor_base");
 void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) {
     f_btlobj_ctor(p, a, 4, b);
-    *(void**)p = D_00350910;
+    *(void**)p = ys_fieldobj_vtable;
     ((YsBtlObj*)p)->flags_588 |= 0x100;
     ((YsBtlObj*)p)->field_3b0 = 3;
     ((B600*)&((YsBtlObj*)p)->flags_600)->m = 1;
@@ -127,7 +127,7 @@ void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) {
 void YS__FIELDOBJ__FIELDOBJ(u8* p, u32 a, u32 b) asm("YS__FIELDOBJ__FIELDOBJ");
 void YS__FIELDOBJ__FIELDOBJ(u8* p, u32 a, u32 b) {
     f_btlobj_ctor(p, a, 4, b);
-    *(void**)p = D_00350910;
+    *(void**)p = ys_fieldobj_vtable;
     ((YsBtlObj*)p)->flags_588 |= 0x100;
     ((YsBtlObj*)p)->field_3b0 = 3;
     ((B600*)&((YsBtlObj*)p)->flags_600)->m = 1;

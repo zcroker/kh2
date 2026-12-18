@@ -96,7 +96,7 @@ extern u8 worldmap_camera_vtable;
 extern u8 ti_action_po_jump_vtable;
 extern u8 D_00363410;
 extern u8 menu_widget_vtable;
-extern u8 D_00367878;
+extern u8 std_type_info_vtable;
 extern u8 str_gumibattle_advice_imz_fmt;
 extern u8 str_minigame_bar_fmt;
 extern u8 D_0039ea50;

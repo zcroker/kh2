@@ -985,7 +985,7 @@ extern u8 ys_window_credit_vtable;
 extern u8 ys_window_vtable;
 extern u8 ys_voice_iop_vtable;
 extern u8 ys_voice_vtable;
-extern u8 D_00351100;
+extern u8 ys_pierrot_vtable;
 extern u8 ys_player_command_vtable;
 extern u8 D_00351248;
 extern u8 ys_prizebox_vtable;

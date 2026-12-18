@@ -817,12 +817,12 @@ void list_unlink_off124(u32 a0, u32 a1) { UNLINK_BODY(124) }
 // 0031fe60 (gap; copy of 0x003200f0, was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0031fe60 {
 u32 func_0031fec0(u32, u32, u32, u32) asm("func_0031fec0");
-extern u8 D_00351100 asm("D_00351100");
+extern u8 ys_pierrot_vtable asm("ys_pierrot_vtable");
 /*TARGET 0031fe60*/
 u32 func_0031fe60(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0031fe60");
 u32 func_0031fe60(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00351100;
+    r15 = (u32)&ys_pierrot_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_0031fec0)(u32, u32, u32, u32) = func_0031fec0;
     r2 = fp_call4_0031fec0(r4, r5, r6, r7);
@@ -833,12 +833,12 @@ u32 func_0031fe60(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0031fe88 (was src/anon/batch_w11.cpp)
 namespace n0031fe88 {
 void func_00105110(void*) asm("func_00105110");
-extern u32 D_00351100 asm("D_00351100");
+extern u32 ys_pierrot_vtable asm("ys_pierrot_vtable");
 void func_0031fec0(void*) asm("func_0031fec0");
 /*TARGET 0031fe88*/
 void func_0031fe88(void** p) asm("func_0031fe88");
 void func_0031fe88(void** p) {
-    *p = &D_00351100;
+    *p = &ys_pierrot_vtable;
     func_0031fec0(p);
     func_00105110(p);
 }
@@ -995,12 +995,12 @@ void index_pool_init16(u32* a0) {
 // 003200f0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n003200f0 {
 u32 func_0031fec0(u32, u32, u32, u32) asm("_Z13func_0031fec0jjjj");
-extern u8 D_00351100 asm("D_00351100");
+extern u8 ys_pierrot_vtable asm("ys_pierrot_vtable");
 /*TARGET 003200f0*/
 u32 YS__ZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14YS__ZAKO__dtorjjjj");
 u32 YS__ZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00351100;
+    r15 = (u32)&ys_pierrot_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_0031fec0)(u32, u32, u32, u32) = func_0031fec0;
     r2 = fp_call4_0031fec0(r4, r5, r6, r7);
@@ -1012,11 +1012,11 @@ u32 YS__ZAKO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00320118 {
 void func_00105110(void*) asm("func_00105110");
 void func_0031fec0(void*) asm("func_0031fec0");
-extern u8 D_00351100[] asm("D_00351100");
+extern u8 ys_pierrot_vtable[] asm("ys_pierrot_vtable");
 /*TARGET 00320118*/
 void YS__ZAKO__dtor_delete(u8* p) asm("YS__ZAKO__dtor_delete");
 void YS__ZAKO__dtor_delete(u8* p) {
-    *(u8**)p = D_00351100;
+    *(u8**)p = ys_pierrot_vtable;
     func_0031fec0(p);
     func_00105110(p);
 }

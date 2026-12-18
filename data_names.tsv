@@ -130,7 +130,12 @@ dk_blur_ft4	00349270	dk::Blur::init: f14a500_setGsUV / setGsTex0 / dk__Ft4Base__
 dk_blur_type	0034939d	sure: dk::Blur::setBlurType stores it
 dk_fade_all	003493a0	sure: getAllFade returns it
 dk_fade_3d	003494b0	sure: get3DFade returns it
+dk_fade_wide_bar_top_1	003495c0	dk fade object: dk__initWide places it at (0,0) size 512x35 (letterbox top bar, first pair updated with dk_fade_wide_bar_bottom_1 by the 80000 task func_0014ac68)
+dk_fade_wide_bar_bottom_1	003496d0	dk fade object: dk__initWide places it at (0,381) size 512x35 (letterbox bottom bar, first pair, task func_0014ac68)
+dk_fade_wide_bar_top_2	003497e0	dk fade object: dk__initWide places it at (0,0) size 512x35 (letterbox top bar, second pair, task func_0014acb0 at 0x19a28 after the wide-mask task)
+dk_fade_wide_bar_bottom_2	003498f0	dk fade object: dk__initWide places it at (0,381) size 512x35 (letterbox bottom bar, second pair, task func_0014acb0)
 dk_fade_wide_mask_before	00349a00	sure: getWideMaskBeforeFade returns it
+dk_fade_all_disabled	00349b10	dk fade: dk__allFadeDisable sets 1, dk__allFadeEnable sets 0; fade_update_all_screen updates dk_fade_all only while it is 0
 dk_rect_vtable	00349b28	sure: vtable: deleting dtor dk__Rect__dtor_delete (slot 1); 8 uses
 dk_timer_frames	00349de8	timer_tick: X++ each frame when not paused; dk::Timer::start copies X to dk_timer_start_frame; update counts X - dk_timer_start_frame
 dk_timer_pause_flags	00349dec	sure: Timer_pauseOn / Timer_pauseOff set/clear bits
@@ -216,6 +221,7 @@ ys_tutorial_pause_vtable	0034e888	sure: vtable: deleting dtor YS__TUTORIAL_PAUSE
 yi_win_seq_vtable	0034e8a8	sure: vtable: dtor YI__WIN_SEQ__dtor (slot 0); 56 uses
 ys_party_vtable	0034e8b8	sure: vtable: dtor YS__PARTY__dtor (slot 0); 45 uses
 ys_player	0034e948	sure: player object pointer: getters OBJ_GetPlayer and player return it
+ys_player_saved	0034e94c	YS player: func_00179e48 detaches ys_player, stores it here and clears ys_player; func_00179eb8 moves it back to ys_player and calls YS__PLAYER__reraise_attach
 ys_player_vtable	0034e958	sure: vtable: dtor YS__PLAYER__dtor (slot 0); 7 uses
 ys_friend_vtable	0034ebc8	sure: vtable: dtor YS__FRIEND__dtor (slot 0); 10 uses
 ys_progress_filename	0034ec68	yasui/libys/progress.cpp: void* X = "00progress.bin"; YS__PROGRESS__Read: YS__DATABUFF__ReadBar(X)
@@ -223,7 +229,10 @@ ys_areadata_buffer	0034ecf4	yasui/libys/areadata.cpp YS::AREADATA::Init: frees t
 ys_areadata_menu_prefix	0034ecf8	yasui/libys/areadata.cpp: char* X = "menu/"; strncmp(s, X, strlen(X)) path prefix test
 ys_unit_count	0034ed00	YS::UNIT: comment "units in use"; new returns &ys_unit_pool[X++]; delete X--; loops i < X
 ys_unit_player	0034ed04	sure: YS::UNIT::SetPlayer stores its argument here
+ys_weapon_vtable	0034ed18	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__WEAPON__dtor_delete (slot 1), the only .data table holding it
+ys_enemy_vtable	0034ed78	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__ENEMY__dtor (slot 0), the only .data table holding it
 ys_btlobj_vtable	0034ee08	sure: vtable: dtor YS__BTLOBJ__dtor (slot 0); 143 uses
+ys_npc_vtable	0034ee90	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__NPC__dtor (slot 0), the only .data table holding it
 ys_attack_vtable	0034ef18	sure: vtable: dtor YS__ATTACK__dtor (slot 1); 15 uses
 bd_trap_table_2	0034ef30	likely: ntraptable::TRAP[98] (src/anon/unit_0018f140.cpp); entry 2 of D_0034dbf8
 ys_status_flags	0034f240	likely: bit field: YS::STATUS::StopStart sets 0x20; YS::STATUS::CheckEnemy, trap_pax_start test bits
@@ -237,7 +246,9 @@ ys_attack_obj_vtable	00350758	sure: vtable: dtor YS__ATTACK_OBJ__dtor (slot 1); 
 ys_attack_magic_vtable	00350778	sure: vtable: deleting dtor YS__ATTACK_MAGIC__dtor_delete (slot 1); 15 uses
 ys_prize_instance	00350790	unit_001a4db0 overview: "constructors that register the single instance (D_00350790)"; YS__PRIZE__ctor / YS__PRIZE__PRIZE set X; ClearAll / drop_items read it
 ys_magic_entries	00350800	yasui/libys/magic.cpp: MAGIC_ENT X[6]; MAGIC::ClearAll calls ryj__PAX__kill_all(&X[i].pax); YS__MAGIC__Init / Reset / Cast / GetCommand index X
+ys_fieldobj_vtable	00350910	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__FIELDOBJ__dtor_delete (slot 1), the only .data table holding it
 ys_bg_next_search_dir	003509a0	yasui/libys/bg.cpp: comment "next search direction"; angle from X bits, X = (X + 1) % 8
+ys_treasure_box_vtable	003509c0	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__TREASURE_BOX__dtor (slot 0), the only .data table holding it
 ys_window_system_tutorial_vtable	00350a70	sure: vtable: dtor YS__WINDOW_SYSTEM_TUTORIAL__dtor (slot 1); 18 uses
 ys_window_tutorial_vtable	00350ab0	likely: vtable: YS::WINDOW_TUTORIAL::draw over YS::WINDOW_BASE methods
 ys_window_check_vtable	00350af0	sure: vtable: deleting dtor YS__WINDOW_CHECK::dtor_delete
@@ -260,6 +271,8 @@ ys_voice_iop_vtable	00350e60	sure: vtable: deleting dtor YS__VOICE_IOP::dtor_del
 ys_voice_vtable	00350e78	sure: vtable: deleting dtor YS__VOICE::dtor_delete
 ys_databuff_next	00350e88	yasui/libys/databuff.cpp YS::DATABUFF: next free byte of the data buffer (0 while closed)
 ys_zako_vtable	00350e98	sure: vtable: dtor YS__ZAKO__dtor (slot 0); 7 uses
+ys_btlnpc_vtable	00351078	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__BTLNPC__dtor_delete (slot 1), the only .data table holding it
+ys_pierrot_vtable	00351100	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__PIERROT__dtor (slot 0), the only .data table holding it
 ys_changeform_instance	00351184	YS__CHANGEFORM__CHANGEFORM: if X then YS__CHANGEFORM__End(); X = this; End / release / cleanup / begin use X
 qwbuf_base	003511b8	qwbuf: RAM setup X = D_003a99f0, scratchpad setup X = 0x70000000; qwbuf_cur is reset to X
 qwbuf_end	003511bc	qwbuf: RAM setup X = base + 16384, scratchpad setup X = 0x70004000; qwbuf_alloc compares X < qwbuf_cur + n * 16
@@ -268,14 +281,19 @@ ys_libretto_filename_fmt_ptr	003511c4	YS::LIBRETTO (unit_001b82d8): extern const
 ys_player_command_vtable	00351228	sure: vtable: deleting dtor YS__PLAYER_COMMAND::dtor_delete
 ys_field_command_vtable	00351260	sure: vtable: deleting dtor YS__FIELD_COMMAND::dtor_delete
 ys_prizebox_vtable	003512e8	sure: vtable: dtor YS__PRIZEBOX__dtor (slot 0); 18 uses
+ys_shoppoint_vtable	003513a8	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__SHOPPOINT__dtor (slot 0), the only .data table holding it
+ys_massobj_vtable	00351408	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__MASSOBJ__dtor_delete (slot 1), the only .data table holding it
 ys_largezako_vtable	00351580	sure: vtable: dtor YS__LARGEZAKO__dtor (slot 0); 10 uses
+ys_crowd_m_ex660_vtable	00351618	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__CROWD_M_EX660__dtor_delete (slot 1), the only .data table holding it
 ys_crowd_m_ex760_vtable	00351cd8	sure: vtable: dtor YS__CROWD_M_EX760__dtor (slot 0); 7 uses
 ys_masseffect_manager_vtable	00351d38	sure: vtable: dtor YS__MASSEFFECT__MANAGER__dtor_complete (slot 0); 7 uses
 ys_prize_mu_instance	00351d98	unit_001c7bc8 overview: "One instance lives at a time; its pointer is D_00351d98 and its vtable ys_prize_mu_vtable"; ctor sets X = p
 ys_prize_mu_vtable	00351da8	sure: vtable: dtor YS__PRIZE_MU__dtor (slot 0); 16 uses
 ys_summon_vtable	00351e18	sure: vtable: dtor summon_obj_dtor (slot 0), summon_obj_delete (slot 1); summon.cpp overview "vtable D_00351e18"
 ys_lightcycle_pref	00351f34	YS::ACTION_LIGHTCYCLE unit overview: "the cached parameter pointer D_00351f34"; func_001c9ea0: if !X then X = YS__PREF__Party(54); reads X->f_4 / reach / b
+ys_prize_kind7_instance	00351f68	YS::PRIZE_KIND7: ctor (func_001ca638 and copy) stores X = this after ys_prize_kind7_vtable; dtors set X = 0 (unit_001ca638 overview: instance pointer 0x351f68)
 ys_prize_kind7_vtable	00351f78	sure: vtable: dtor YS__PRIZE_KIND7__dtor (slot 0); 24 uses
+ys_prize_po_instance	00351fe4	YS::PRIZE_PO: YS__PRIZE_PO__PRIZE_PO_base and ctor store X = this after ys_prize_po_vtable; dtors set X = 0
 ys_prize_po_vtable	00351ff0	sure: vtable: dtor YS__PRIZE_PO__dtor (slot 0); 26 uses
 ys_prize_ca_instance	00352050	YS::PRIZE_CA: ctor stores X = this after ys_prize_ca_vtable; dtor_base / dtor_delete set X = 0; InitAppear / VacuumRange read X
 ys_prize_ca_vtable	00352060	sure: obj method table: YS::OBJ::VTABLE<PRIZE_CA> methods
@@ -283,12 +301,14 @@ ys_prize_tt_effect	003520c0	unit_001cc868 comment "the second effect set (vtable
 ys_prize_tt_vtable	003520d0	sure: vtable: dtor YS__PRIZE_TT__dtor (slot 0); 18 uses
 ys_pref_player	00352130	likely: pref record (->range, ->lockRange) read by YS::TARGET::search_lockon; set from YS::PREF::Get(2, ...)
 ys_pref_table	00352134	sure: YS::PREF::Get searches D_00352134 by kind
+ys_crowd_event_vtable	00352140	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__CROWD_EVENT__dtor (slot 0), the only .data table holding it
 ys_lightcycle_instance	003521d0	YS::LIGHTCYCLE::Init: X = new W2365_Obj; YS__LIGHTCYCLE__request / get_request_arg read X; exit deletes it and sets X = 0
 ys_trplayer_vtable	003521e0	sure: obj method table: YS::OBJ::VTABLE<TRPLAYER>::initialize, YS::TRPLAYER::_OVR_exec
 ys_nmplayer_vtable	00352288	sure: vtable: dtor YS__NMPLAYER__dtor (slot 0); 7 uses
 ys_mickey_vtable	00352360	sure: obj method table: YS::OBJ::VTABLE<MICKEY>::initialize/_delete, YS::MICKEY::_OVR_pre_exec
 ys_sora	00352400	sure: getter SORA_Get returns it
 ys_sora_vtable	00352410	likely: obj method table: YS::SORA::_OVR_exec over YS::PLAYER methods
+ys_lmplayer_vtable	003524b8	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__LMPLAYER__dtor_delete (slot 1), the only .data table holding it
 ys_mission_gauge_vtable	00352560	likely: vtable: YS::MISSION_GAUGE::init/deactivate/reset_warning
 ys_mission2d_vtable	003525c8	likely: vtable: YS::MISSION2D::init/set_warning
 ys_combocounter_vtable	003525e8	sure: vtable: deleting dtor YS__COMBOCOUNTER::dtor_delete
@@ -296,15 +316,19 @@ ys_prize_tr_instance	00352668	YS::PRIZE_TR: ctor (PRIZE_TR / PRIZE_TR_base) stor
 ys_prize_tr_vtable	00352678	sure: vtable: dtor YS__PRIZE_TR__dtor (slot 0); 26 uses
 sys_vbrt	00352768	sys_table_set_vbrt(a) sets X = a (sys_table_set_* family); the vbrt bar
 ys_event_skip_skip_flag	00352770	sure: YS::EVENT_SKIP::ResetSkipFlag clears it
+ys_crowd_n_mu060_vtable	00352780	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__CROWD_N_MU060__dtor (slot 0), the only .data table holding it
+ys_prize_colosseum_instance	003527e4	YS::PRIZE_COLOSSEUM: ctor stores X = this; YS__PRIZE_COLOSSEUM__dtor_delete sets X = 0 after ys_prize_colosseum_vtable
 ys_prize_colosseum_vtable	003527f0	sure: vtable: dtor YS__PRIZE_COLOSSEUM__dtor (slot 0); 24 uses
 ys_enemybase_vtable	00352878	sure: vtable: dtor YS__ENEMYBASE__dtor (slot 0); 27 uses
 sys_ptya	003528f8	sure: sys_table_set_ptya stores the 03system ptya table pointer
 ys_jigsawpiece_vtable	00352908	sure: vtable: dtor YS__JIGSAWPIECE__dtor (slot 0); 9 uses
+ys_prize_kind16_instance	00352960	YS::PRIZE_KIND16: ctor stores X = this after ys_prize_kind16_vtable; YS__PRIZE_KIND16__dtor_delete sets X = 0; users check X != 0
 ys_prize_kind16_vtable	00352970	sure: vtable: dtor YS__PRIZE_KIND16__dtor (slot 0); 24 uses
 ys_zone_cylinder_vtable	003529d8	sure: vtable: dtor YS__ZONE_CYLINDER::dtor
 ys_zone_infinity_vtable	003529f0	sure: vtable: dtor YS__ZONE_INFINITY::dtor
 ys_zone_box_vtable	00352a08	sure: vtable: dtor YS__ZONE_BOX::dtor
 ys_sizeblock_vtable	00352a38	sure: vtable: deleting dtor YS__SIZEBLOCK::dtor_delete
+ys_crowdobj_vtable	00352a78	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__CROWDOBJ__dtor (slot 0), the only .data table holding it
 ryj_effect_list	00352ae0	likely: list walked by ryj::EFFECT::SortEffect/DrawTask/CalcTask
 ryj_effect_count	00352ae8	ryj::EFFECT::SortEffect: returns when X < 2; allocates X node / key slots from ryj_effect_allocator and ryj__qsort_effect(nodes, keys, 0, X - 1)
 ryj_effect_vtable	00352b48	sure: vtable: dtor ryj__EFFECT__dtor (slot 1); 14 uses
@@ -682,12 +706,26 @@ pad2_initialized	00363d28	libpad2: the socket-table reset sets X = 1; scePad2End
 pad2_state_names	00363d38	contents { "NOLINK", "STABLE", "EXECCMD", "ERROR" }; scePad2StateIntToStr copies X[state]
 cdvd_debug_level	00363d90	libcdvd: every scePrintf ("Libcdvd bind err CdSearchFile", "ee call cmd search") is guarded by X > 0
 cdvd_callback_thread_id	00363d94	sceCdInitEeCB: X = CreateThread(...); StartThread(X); cdvd_end_command_callback checks it
+cdvd_scmd_keep_cmd	00363d98	libcdvd S-command check stores the S-command id here and prints it as keep_cmd in "Scmd fail sema cur_cmd:%d keep_cmd:%d"
+cdvd_ncmd_keep_cmd	00363d9c	libcdvd cdvd_check_ncmd stores the N-command id here after taking the semaphore and prints it as keep_cmd in "Ncmd fail sema cur_cmd:%d keep_cmd:%d"
 cdvd_callback_sema	00363da0	cdvd_create_semaphores creates it with option "SceCdCallbackSema"; cdvd_end_command_callback signals it, the callback thread waits on it
+cdvd_callback_registering	00363da4	libcdvd cdvd_register_callback_handler sets it to 1 around sceSifAddCmdHandler(0x80000012) and back to 0; cdvd_run_user_callback skips the callback while it is set
 cdvd_ncmd_sema	00363da8	cdvd_create_semaphores creates it; cdvd_check_ncmd / sceCdSearchFile poll and signal it (N-command lock)
 cdvd_scmd_sema	00363dac	cdvd_create_semaphores creates it; cdvd_check_scmd polls and signals it (S-command lock)
 cdvd_disk_ready_sema	00363db0	cdvd_create_semaphores creates the third semaphore; sceCdDiskReady is its only other user
 cdvd_ncmd_num	00363db4	sceCdSync waits while X != 0 or the ncmd RPC is busy; cleared by cdvd_end_command_callback
+cdvd_ncmd_bind_state	00363dbc	libcdvd cdvd_check_ncmd: < 0 until sceSifBindRpc(0x80000595, N cmd server) succeeds ("Libcdvd bind err N CMD"), then set to 0
+cdvd_disk_ready_old_mode	00363dc0	libcdvd: set to 1 under DIntr by the "OLD DiskReady Call" path, set to 0 by the "NEW DiskReady Call" path once its server is bound
+cdvd_callback_handler_state	00363dc8	libcdvd: cdvd_set_user_callback calls cdvd_register_callback_handler while it is < 0; that function sets it to 1
+cdvd_search_bind_state	00363dcc	libcdvd sceCdSearchFile: < 0 until sceSifBindRpc(cdvd_search_rpc_client, 0x80000597) succeeds ("Libcdvd bind err CdSearchFile"), then set to 0
+cdvd_disk_ready_bind_state	00363dd0	libcdvd cdvd_disk_ready_old / new: < 0 until sceSifBindRpc(cdvd_disk_ready_rpc_client, 0x8000059a / 0x8000059c) succeeds ("Libcdvd bind err CdDiskReady"), then set to 0
+cdvd_scmd_bind_state	00363dd4	libcdvd S-command check: < 0 until sceSifBindRpc(0x80000593, S cmd server) succeeds ("Libcdvd bind err S cmd"), then set to 0
+cdvd_read_arg	00363e80	libcdvd sceCdRead: the 24-byte RPC argument block p (lsn, sec, buf, trycount, spindlctrl, datapattern, ee, rd) sent to cdvd_ncmd_rpc_client function 1
+cdvd_read_ee_buf	00364e80	libcdvd sceCdRead: p->ee, a 144-byte buffer written back before the read RPC and passed as the callback argument
+cdvd_read_rd_word	00364f40	libcdvd sceCdRead: p->rd, a word cleared and written back before the read RPC
 cdvd_ncmd_rpc_client	00364f50	libcdvd: sceSifBindRpc(&X, 0x80000595) (N-command server); sceCdGetReadPos calls sceSifCallRpc(X, 14, ...)
+cdvd_scmd_recv_buf	00364f80	libcdvd: receive buffer of the S-command sceSifCallRpc(cdvd_scmd_rpc_client, 4 / 22 / n) calls and of the old DiskReady RPC; result word read uncached from it
+cdvd_disk_ready_recv_buf	00365800	libcdvd new DiskReady: receive buffer of sceSifCallRpc(&cdvd_disk_ready_rpc_client, ...); result word read uncached from it
 cdvd_scmd_rpc_client	00365900	libcdvd: sceSifBindRpc(&X, 0x80000593) (S-command server)
 mc_cur_cmd	00365948	libmc: each sceMc* call stores its command number (20, 2, 11, 3...); sceMcSync returns it in *cmd and clears it
 mc_sema_regs	0036594c	sceMcInit creates it with SemaParam option string "sceMc_sema_regs"; sceMcEnd deletes it
@@ -706,7 +744,9 @@ si_class_type_info_vtable	003677e8	sure: vtable: dtor __si_class_type_info__dtor
 class_type_info_vtable	00367818	sure: vtable: dtor __class_type_info__dtor (slot 0); 10 uses
 std_bad_typeid_vtable	00367848	sure: vtable: dtor std__bad_typeid__dtor (slot 0); 10 uses
 std_bad_cast_vtable	00367860	sure: vtable: dtor std__bad_cast__dtor (slot 0); 10 uses
+std_type_info_vtable	00367878	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor std__type_info__deleting_dtor (slot 1), the only .data table holding it
 std_bad_exception_vtable	003678f8	sure: vtable: dtor std__bad_exception__dtor (slot 0); 10 uses
+std_exception_vtable	00367910	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor std__exception__deleting_dtor (slot 1), the only .data table holding it
 str_ovl_shop_x	00369f50	retail ELF string 'ovl_shop.x' at the label (string start); used as the string in batch_w66
 str_bgm_music118_vsb	0036ac80	retail ELF string "bgm/music118.vsb"; dk__BGM__transferWaveFile YS_FILE_GetSize(X) / YS__FILE__ReadBack(X, buf)
 str_field2d_zz0command_fmt	0036acb0	retail ELF string "field2d/%s/zz0command.2dd" (extern char array, field 2D command file format)
@@ -1031,6 +1071,11 @@ ys_vm_allocator	004f6288	YS__VM__Init(a): X = a; comment "The heap object at D_0
 ys_player_res	01c5f530	yasui/libys/player.cpp: static PlayerRes s_res asm("D_01c5f530"); YS::PLAYER FieldInit/AreaInit point command / indication at X and lockon at X + 0xac0
 friend_table	01c60528	sure: FRIEND_Get(index) returns word index of this table
 ys_areadata_area	01c60530	yasui/libys/areadata.cpp: static AREA_ID s_area asm(X); load skips if func_001051a0(&X, name), then X = *name (current area id)
+ys_areadata_cost_max	01c6053c	YS::AREADATA magic cost pool (source static s_costMax): area set-up sets 10000.0, event code 4 sets it; GetCostRest returns X - ys_areadata_cost, GetCostRatio cost / X
+ys_areadata_cost	01c60540	YS::AREADATA magic cost pool (source static s_cost): YS::AREADATA::AddCost adds its argument; area set-up clears it; GetCostRest = cost_max - X
+ys_areadata_flags_on	01c60548	YS::AREADATA (source static s_flagsOn): event code sets bit n; area set-up ORs it into the area flag word D_0034ecc0
+ys_areadata_flags_off	01c60550	YS::AREADATA (source static s_flagsOff): event code sets bit n; area set-up clears its bits from the area flag word D_0034ecc0
+ys_areadata_light	01c60558	YS::AREADATA (source static s_light): set by an event code, passed to func_001c0a00 at area set-up, cleared at reset
 ys_areadata_path	01c60560	yasui/libys/areadata.cpp: static char s_path[40] asm(X)
 ys_unit_pool	01c60588	YS::UNIT: static YS::UNIT X[64]; new returns &X[ys_unit_count++]; ActivateAll / ExecTask / DeleteAll loop X[0..ys_unit_count)
 ys_weapon_entry_table	01c60888	sure: YS::WEAPON_ENTRY::SysInit stores its argument
@@ -1171,6 +1216,7 @@ cdvd_sif_cb_gp	01e331cc	cdvd_set_user_callback saves the caller's $gp here; cdvd
 cdvd_sif_cb_arg	01e331d0	cdvd_set_user_callback stores the argument here; cdvd_run_user_callback passes it to the callback
 cdvd_callback_thread_param	01e331d8	cdvd thread setup: X.func/stack/size/prio, option "SceCdCallbackThread"; cdvd_callback_thread_id = CreateThread(&X)
 cdvd_search_file_buf	01e33240	sceCdSearchFile: copies the name into X.name[256], sends X (300 bytes) and copies the CdlFILE result out of X | 0x20000000
+cdvd_search_rpc_recv	01e33380	libcdvd sceCdSearchFile: receive buffer of sceSifCallRpc(&cdvd_search_rpc_client, ...); the result word is read uncached from it
 cdvd_search_rpc_client	01e333c0	sceCdSearchFile: sceSifBindRpc(&X, 0x80000597); sceSifCallRpc(&X, 0, ...)
 cdvd_init_rpc_client	01e333e8	sceCdInit: sceSifBindRpc(&X, 0x80000592) (libcdvd init server); sceSifCallRpc(&X, 0, ...)
 cdvd_disk_ready_rpc_client	01e33410	sceCdDiskReady / cdvd_disk_ready_old: sceSifBindRpc(&X, 0x8000059c / 0x8000059a)

@@ -36,17 +36,17 @@ extern volatile int cdvd_scmd_sema;
 extern volatile int cdvd_disk_ready_sema;
 extern int cdvd_ncmd_num;
 extern int D_00363db8;
-extern int D_00363dc0;
-extern int D_00363dd0;
+extern int cdvd_disk_ready_old_mode;
+extern int cdvd_disk_ready_bind_state;
 extern int D_00363de0;
 extern volatile int D_00363de0_v asm("D_00363de0");
-extern RArg D_00363e80;
-extern char D_00364e80[];
-extern int D_00364f40;
+extern RArg cdvd_read_arg;
+extern char cdvd_read_ee_buf[];
+extern int cdvd_read_rd_word;
 extern char cdvd_ncmd_rpc_client[];
-extern int D_00364f80[4];
+extern int cdvd_scmd_recv_buf[4];
 extern int D_003653c0[];
-extern int D_00365800[4];
+extern int cdvd_disk_ready_recv_buf[4];
 extern char cdvd_scmd_rpc_client[];
 extern int D_00365928;
 extern int D_0036592c;
@@ -61,7 +61,7 @@ int cdvd_disk_ready_old(int mode)
     if (cdvd_debug_level > 0)
         scePrintf("OLD DiskReady Call\n");
     i = DIntr();
-    D_00363dc0 = 1;
+    cdvd_disk_ready_old_mode = 1;
     if (i)
         EIntr();
     cdvd_create_semaphores();
@@ -74,7 +74,7 @@ int cdvd_disk_ready_old(int mode)
         return 6;
     }
     sceSifInitRpc(0);
-    if (D_00363dd0 < 0) {
+    if (cdvd_disk_ready_bind_state < 0) {
         while (1) {
             if (sceSifBindRpc(&cdvd_disk_ready_rpc_client, 0x8000059a, 0) < 0) {
                 if (cdvd_debug_level > 0)
@@ -85,7 +85,7 @@ int cdvd_disk_ready_old(int mode)
                 continue;
             }
             if (cdvd_disk_ready_rpc_client.serve != 0) {
-                D_00363dd0 = 0;
+                cdvd_disk_ready_bind_state = 0;
                 break;
             }
             i = 0x100000;
@@ -95,7 +95,7 @@ int cdvd_disk_ready_old(int mode)
     }
     cdvd_disk_ready_send_buf[0] = mode;
     sceSifWriteBackDCache(cdvd_disk_ready_send_buf, 4);
-    if (sceSifCallRpc(&cdvd_disk_ready_rpc_client, 0, 0, cdvd_disk_ready_send_buf, 4, D_00364f80, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&cdvd_disk_ready_rpc_client, 0, 0, cdvd_disk_ready_send_buf, 4, cdvd_scmd_recv_buf, 4, 0, 0) < 0) {
         func_00305640(cdvd_scmd_sema);
         if (mode == 8)
             return -1;
@@ -103,7 +103,7 @@ int cdvd_disk_ready_old(int mode)
     }
     if (cdvd_debug_level > 0)
         scePrintf("DiskReady ended\n");
-    r = *(int *)((unsigned int)D_00364f80 | 0x20000000);
+    r = *(int *)((unsigned int)cdvd_scmd_recv_buf | 0x20000000);
     func_00305640(cdvd_scmd_sema);
     return r;
 }
@@ -124,7 +124,7 @@ int sceCdDiskReady(int mode)
     }
     sceSifInitRpc(0);
     cnt = 0;
-    if (D_00363dd0 < 0) {
+    if (cdvd_disk_ready_bind_state < 0) {
         while (1) {
             if (sceSifBindRpc(&cdvd_disk_ready_rpc_client, 0x8000059c, 0) < 0) {
                 if (cdvd_debug_level > 0)
@@ -135,7 +135,7 @@ int sceCdDiskReady(int mode)
                 continue;
             }
             if (cdvd_disk_ready_rpc_client.serve != 0) {
-                D_00363dd0 = 0;
+                cdvd_disk_ready_bind_state = 0;
                 break;
             }
             if (cnt >= 17) {
@@ -149,12 +149,12 @@ int sceCdDiskReady(int mode)
         }
     }
     i = DIntr();
-    D_00363dc0 = 0;
+    cdvd_disk_ready_old_mode = 0;
     if (i)
         EIntr();
     cdvd_disk_ready_send_buf[0] = mode;
     sceSifWriteBackDCache(cdvd_disk_ready_send_buf, 4);
-    if (sceSifCallRpc(&cdvd_disk_ready_rpc_client, 0, 0, cdvd_disk_ready_send_buf, 4, D_00365800, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(&cdvd_disk_ready_rpc_client, 0, 0, cdvd_disk_ready_send_buf, 4, cdvd_disk_ready_recv_buf, 4, 0, 0) < 0) {
         func_00305640(cdvd_disk_ready_sema);
         if (mode == 8)
             return -1;
@@ -162,7 +162,7 @@ int sceCdDiskReady(int mode)
     }
     if (cdvd_debug_level > 0)
         scePrintf("DiskReady ended\n");
-    r = *(int *)((unsigned int)D_00365800 | 0x20000000);
+    r = *(int *)((unsigned int)cdvd_disk_ready_recv_buf | 0x20000000);
     func_00305640(cdvd_disk_ready_sema);
     return r;
 }
@@ -172,7 +172,7 @@ int sceCdDiskReady(int mode)
 int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
 {
     int size;
-    RArg *p = &D_00363e80;
+    RArg *p = &cdvd_read_arg;
     if (!((*(int*)&D_00363db8) & 1) && sceCdGetReadPos() == 6)
         return 0;
     if (!cdvd_check_ncmd(4))
@@ -183,24 +183,24 @@ int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
     p->t = mode->trycount;
     p->s = mode->spindlctrl;
     p->d = mode->datapattern;
-    p->ee = D_00364e80;
-    p->rd = &D_00364f40;
+    p->ee = cdvd_read_ee_buf;
+    p->rd = &cdvd_read_rd_word;
     switch (mode->datapattern) {
     case 1: size = sec * 2328; break;
     case 2: size = sec * 2340; break;
     case 0: default: size = sec << 11; break;
     }
-    D_00364f40 = 0;
+    cdvd_read_rd_word = 0;
     if (!((*(volatile int*)&D_00363db8) & 2))
         sceSifWriteBackDCache(buf, size);
-    sceSifWriteBackDCache(D_00364e80, 144);
+    sceSifWriteBackDCache(cdvd_read_ee_buf, 144);
     sceSifWriteBackDCache(p, 24);
-    sceSifWriteBackDCache(&D_00364f40, 4);
+    sceSifWriteBackDCache(&cdvd_read_rd_word, 4);
     if (cdvd_debug_level > 0)
         scePrintf("call cdread cmd\n");
     (*(volatile int*)&D_00363de0) = 1;
     (*(volatile int*)&cdvd_ncmd_num) = 1;
-    if (sceSifCallRpc(cdvd_ncmd_rpc_client, 1, 1, p, 24, 0, 0, func_002f6910, D_00364e80) < 0) {
+    if (sceSifCallRpc(cdvd_ncmd_rpc_client, 1, 1, p, 24, 0, 0, func_002f6910, cdvd_read_ee_buf) < 0) {
         (*(volatile int*)&D_00363de0) = 0;
         (*(volatile int*)&cdvd_ncmd_num) = 0;
         func_00305640(cdvd_ncmd_sema);
@@ -219,11 +219,11 @@ int sceCdGetError(void)
 {
     int r;
     if (!cdvd_check_scmd(3)) return -1;
-    if (sceSifCallRpc(cdvd_scmd_rpc_client, 4, 0, 0, 0, D_00364f80, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(cdvd_scmd_rpc_client, 4, 0, 0, 0, cdvd_scmd_recv_buf, 4, 0, 0) < 0) {
         func_00305640_v(D_00363dac_nv);
         return -1;
     }
-    r = *(int *)((u32)D_00364f80 | 0x20000000);
+    r = *(int *)((u32)cdvd_scmd_recv_buf | 0x20000000);
     func_00305640_v(D_00363dac_nv);
     return r;
 }
@@ -234,13 +234,13 @@ int sceCdBreak(void)
     if (!cdvd_check_scmd(30))
         return 0;
     D_00363de0_v = 8;
-    if (sceSifCallRpc(cdvd_scmd_rpc_client, 22, 0, 0, 0, D_00364f80, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(cdvd_scmd_rpc_client, 22, 0, 0, 0, cdvd_scmd_recv_buf, 4, 0, 0) < 0) {
         func_00305640(cdvd_scmd_sema);
         D_00363de0_v = 0;
         return 0;
     }
     D_00363de0_v = 0;
-    r = *(int *)((int)D_00364f80 | 0x20000000);
+    r = *(int *)((int)cdvd_scmd_recv_buf | 0x20000000);
     func_00305640(cdvd_scmd_sema);
     return r;
 }
@@ -252,11 +252,11 @@ int cdvd_scmd34_call(int a)
     if (!cdvd_check_scmd(34)) return 0;
     *p = a;
     sceSifWriteBackDCache(p, 4);
-    if (sceSifCallRpc(cdvd_scmd_rpc_client, D_00365928, 0, p, D_0036592c, D_00364f80, D_00365930, 0, 0) < 0) {
+    if (sceSifCallRpc(cdvd_scmd_rpc_client, D_00365928, 0, p, D_0036592c, cdvd_scmd_recv_buf, D_00365930, 0, 0) < 0) {
         func_00305640(D_00363dac_nv);
         return 0;
     }
-    r = *(int *)((u32)D_00364f80 | 0x20000000);
+    r = *(int *)((u32)cdvd_scmd_recv_buf | 0x20000000);
     func_00305640(D_00363dac_nv);
     return r;
 }
