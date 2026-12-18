@@ -930,8 +930,8 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 extern u32 cm_top_party_info asm("cm_top_party_info");
 extern u32 camp_menu_lay asm("camp_menu_lay");
-extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035ef64 asm("D_0035ef64");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0037382c asm("D_0037382c");
 extern s32 D_00373830 asm("D_00373830");
@@ -980,7 +980,7 @@ void Tz__CmParty__Setup(void)
     func_00288f48(camp_menu_confirm_sel, 64, 128, 0, 0);
     Tz__SelHist__Create(0, -1, 0);
     s32 h = func_00256b68(1);
-    func_0028d8c0(h, 0x753d, D_0035ef68, D_0035ef64, camp_menu_lay, 312, 313, 0);
+    func_0028d8c0(h, 0x753d, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 312, 313, 0);
     for (i = 0; i < func_00281100(cm_top_party_info); i++) {
         for (s32 k = 0; k < 4; k++) cm_party_work->arr[i][k].h = (i != 3) ? 315 : 316;
     }
@@ -989,7 +989,7 @@ void Tz__CmParty__Setup(void)
     tz_menu_priority = 0x753e;
     for (i = 0; i < 4; i++) {
         if (func_00281180(cm_top_party_info, i)) {
-            Tz__Select__SetItem(camp_menu_list_sel, n, D_0035ef68, D_0035ef64, camp_menu_lay, -1, cm_party_work->arr[n], cm_party_work->arr[n]);
+            Tz__Select__SetItem(camp_menu_list_sel, n, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, -1, cm_party_work->arr[n], cm_party_work->arr[n]);
             func_00138c10(func_002891b8(camp_menu_list_sel, n), cm_party_work->arr[n][2].h);
             ((DkSprite*)func_002891b8(camp_menu_list_sel, n))->sq_num = -1;
             Tz__Select__SetExOffset(camp_menu_list_sel, n, -1, 0);
@@ -998,7 +998,7 @@ void Tz__CmParty__Setup(void)
         }
     }
     for (i = 0; i < n; i++) {
-        func_0028d980(&D_f0f4u.p->e[i], 0x753e, D_0035ef68, D_0035ef64, camp_menu_lay,
+        func_0028d980(&D_f0f4u.p->e[i], 0x753e, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay,
                       (i == 0 || YS__MEMBER__is_fix(st, i)) ? D_0037382c : D_00373830, -1, -1, 0);
         func_00138c68(&D_f0f4u.p->e[i], func_0023aa98(D_f0f4u.p->e[i].f18) * i, 0);
         func_0028dcc0(&D_f0f4u.p->e[i], h);

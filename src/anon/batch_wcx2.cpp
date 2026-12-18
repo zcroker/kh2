@@ -151,7 +151,7 @@ void set_special_command(u8* self, s32 cmd) asm("_ZN2YS6STDOBJ19set_special_comm
 
 extern u8 D_00350ca8[];
 extern u8 D_00350ca0[];
-extern s32 D_00350c88;
+extern s32 idx_cd_error;
 u8* idx_find_entry(u32);
 s32 filename_is_stream(u32);
 s32 sceCdDiskReady(s32);
@@ -326,7 +326,7 @@ u32 idx_name_crc32(u32);
 u16 idx_name_crc16(u32);
 Ent13* idx_table_find(Tbl13* t, u32 name);  // 0x001ae308: definition moved into src/anon/unit_001ada38.cpp
 
-extern u8 D_003511c2;
+extern u8 qwbuf_on_spr;
 extern u8 D_003511c0;
 struct Pkt15 { u64* start; u32 pad; u8* cur; };
 s32 check_two_globals(Pkt15*);
@@ -450,8 +450,8 @@ void func_002b4388(u32, Opt28*, s32);
 void Tz__LMMU__SetupSel(void);  // 0x0024fbd0: definition moved into src/anon/unit_0024fbd0.cpp
 
 extern u32 alca_layout;
-extern s16 D_0035eea0;
-extern s16* D_0035ee9c;
+extern s16 alca_lay_list_count;
+extern s16* alca_lay_list;
 extern u8* D_0035eea8;
 s16 func_0023f0c0(u32);
 s32 dk_obj2d_is_registered(void*);
@@ -464,8 +464,8 @@ s32 YS__MESSAGE__Get(s32);
 void Tz__ALCA__SetMess(void);  // 0x00252e50: definition moved into src/anon/unit_00250fb8.cpp
 
 extern u8* cm_party_work;
-extern u32 D_0035ef68;
-extern u32 D_0035ef64;
+extern u32 camp_menu_lay_unit_image;
+extern u32 camp_menu_lay_unit_seq;
 extern u32 camp_menu_lay;
 s32 dk_obj2d_is_registered(void*);
 u32 func_00256b68(s32);
@@ -540,11 +540,11 @@ void TASK_MANAGER__execTasks(Mgr2* m, u32 mask, u32 val) asm("_Z23TASK_MANAGER__
 
 struct VObj5 { void** vt; };
 struct Snd5 { u32 a; VObj5* dev; u8 pad[128]; u32 h; };
-extern void* D_00348814;
-extern void* D_00348810;
-extern void* D_0034880c;
-extern void* D_00348808;
-extern Snd5* D_00348818;
+extern void* dk_octree_mon_file;
+extern void* dk_octree_owa_file;
+extern void* dk_octree_ocl_file;
+extern void* dk_octree_och_file;
+extern Snd5* dk_octree_model;
 extern void* dk_octree_coll_file;
 extern u8* dk_octree_draw_file;
 void dk__POLYGONSE__destroy(void);
@@ -633,7 +633,7 @@ static inline f32 Dist2_6(const VB6& b, const VB6& a)
 u32 dk__OctCollFile__getLineCrossPolygon(Mesh6* m, VB6* ray, s32 n, VB6* out);  // 0x00141e78: definition moved into src/anon/unit_00141458.cpp
 
 extern u8 ys_player_vtable[];
-extern u8 D_01c5f530[];
+extern u8 ys_player_res[];
 extern u32 D_0034e948__48451 asm("ys_player");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32);
 s32 func_0016a070__48451(u8*) asm("func_0016a070");
@@ -1007,7 +1007,7 @@ extern s32 D_0035eb18[2];
 extern s32 yi_vibration_active;
 extern s32 yi_vibration_timer;
 extern s32 yi_vibration_length;
-extern s32 D_01dae680;
+extern s32 yi_vibration_task_state;
 s32 func_00102c80(void);
 Th49* func_00104190(void);
 void GAME_MODE__getExecMode(s32*);
@@ -1618,8 +1618,8 @@ extern u8* g_menuObj254 asm("camp_menu_lay");
 extern u8* D_0035f040;
 extern void* g_sel0_254 asm("D_0035f044");
 extern void* g_sel1_254 asm("cm_top_time_draw");
-extern u32 D_0035ef68;
-extern u32 D_0035ef64;
+extern u32 camp_menu_lay_unit_image;
+extern u32 camp_menu_lay_unit_seq;
 extern s32 tz_menu_priority;
 extern u32 D_0035f018;
 extern Holder254* dk_obj2d_heap;
@@ -1885,8 +1885,8 @@ struct List254 { ListVt254* vt; };
 extern u8* D_0035f02c;
 extern u8* D_0035f030_4ab8 asm("D_0035f030");
 extern void* D_0035f010_4ab8 asm("cm_top_party_info");
-extern u32 D_0035ef68;
-extern u32 D_0035ef64;
+extern u32 camp_menu_lay_unit_image;
+extern u32 camp_menu_lay_unit_seq;
 extern u32 camp_menu_lay;
 extern u8 D_0035f056;
 extern u8 D_0035ef60;
@@ -1971,7 +1971,7 @@ struct Pad2a0 { u64 trig; u64 rep; };
 struct Ent2a0 { u16 a; u16 b; u16 c; u16 d; };
 struct Win2a0 { u8 pad0; s8 idx; u8 pad1[70]; s16 x; s16 w; s16 y; s16 h; Ent2a0 ent[1]; };
 extern u8 D_0035f5e1;
-extern u8 D_0035f5e0;
+extern u8 jm_diagram_file_requested;
 // Read through a union: the original reloads it after every halfword store (no strict aliasing).
 extern union { Win2a0* p; s16 h; } D_0035f5d4_0cb8 asm("jm_diagram_work");
 extern union { u8* p; s16 h; } D_0035f5d8_0cb8 asm("jm_diagram_layout");
@@ -2877,14 +2877,14 @@ union UH_001fb720 { u16 h; f32 f; };
 void pppKeLnsClmT(u8* a0, u8* a1, u8* a2);  // 0x001fb720: definition moved into src/anon/unit_001fb350.cpp
 
 // ---- 00294f00
-extern bool D_0035f580;
+extern bool jm_world_sel_file_requested;
 extern bool D_0035f581;
 void Tz__JmWorldSel__FileAlloc();
 void Tz__JmWorldSel__CreateGra(u32);
 void Tz__JmWorldSel__UpdateLoad();  // 0x00294f00: definition moved into src/anon/unit_00292e60.cpp
 
 // ---- 0029a368
-extern bool D_0035f5a8;
+extern bool jm_collection_file_requested;
 extern bool D_0035f5a9;
 void func_0029a2a0();
 void Tz__JmCollection__CreateGra(u32);
@@ -3084,8 +3084,8 @@ void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz);  // 001091c8: moved to s
 // ---- 00252760
 void func_00287b18(u32, u32);
 union UG_00252760 { u32 i; u16 h; u8* p; };
-extern UG_00252760 D_0035ee9c_2760 asm("D_0035ee9c");
-extern UG_00252760 D_0035eea0_2760 asm("D_0035eea0");
+extern UG_00252760 D_0035ee9c_2760 asm("alca_lay_list");
+extern UG_00252760 D_0035eea0_2760 asm("alca_lay_list_count");
 extern UG_00252760 D_0035eea4_2760 asm("alca_layout");
 extern UG_00252760 D_0035eea8_2760 asm("D_0035eea8");
 extern u8* D_00347f80_2760 asm("dk_obj2d_heap");
@@ -4469,7 +4469,7 @@ void YS__UNIT__static_init_destruct(s32 init, s32 prio, u32, u32) asm("_Z30YS__U
 // 00182fa0: static initialiser, now made by gcc in src/anon/unit_00182780.cpp
 
 // --------------------
-extern u8 D_00351e18[];
+extern u8 ys_summon_vtable[];
 extern u8 kn_friend_vtable[];
 extern u8 ys_friend_vtable[];
 extern void* ys_summon_objs[2];
@@ -4490,7 +4490,7 @@ struct L3_1c8118 : L2_1c8118 {
     __attribute__((always_inline)) ~L3_1c8118()
     {
         s32 i, n;
-        *(u32*)this = (u32)D_00351e18;
+        *(u32*)this = (u32)ys_summon_vtable;
         n = 0;
         for (i = 0; i < 2; i++) {
             if (ys_summon_objs[i]) {

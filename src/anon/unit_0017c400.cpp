@@ -262,7 +262,7 @@ typedef void (*VFn0)(void);
 void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32) asm("_Z36kn__ModelObj__setAnimationSpeedRatiojjjj");
 void unit_0014d680__static_init_and_destroy(s32, s32) asm("_Z38unit_0014d680__static_init_and_destroyii");
 void ctarget0_00187b90(u8*) asm("_Z17ctarget0_00187b90v");
-extern S349 D_00349f00 asm("D_00349f00");
+extern S349 dk_dbuf_instance asm("dk_dbuf_instance");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void* kn__ModelObj__findAnimation(u32, void*, u32, u32, u32) asm("kn__ModelObj__findAnimation");
 void kn__AnimationWork__setRatio(void*, f32) asm("kn__AnimationWork__setRatio");

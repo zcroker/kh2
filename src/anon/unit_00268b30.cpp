@@ -31,8 +31,8 @@ u32 func_0023aa18(u8*) asm("func_0023aa18");
 u32 func_0023aa38(u8*) asm("func_0023aa38");
 u32 func_0023aa98(u8*) asm("func_0023aa98");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
-extern u32 D_0035ef64 asm("D_0035ef64");
-extern u32 D_0035ef68 asm("D_0035ef68");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 // Layout item at w + 2504 (set up by func_0028d980).
 struct CmTitleItem {
@@ -57,7 +57,7 @@ void Tz__CmEquip__SetupTitleAbility(s32 idx) {
     u8* o = w + 2504;
     id = YS__ITEM_TABLE__Get(id)[4];
     u8* m = w + 1656;
-    func_0028d980(o, idx + 1, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(2), -1, -1, 0);
+    func_0028d980(o, idx + 1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, func_00257140(2), -1, -1, 0);
     ((CmTitleItem*)o)->msg = YS__MESSAGE__Get(id);
     func_0028dcc0(o, w + 1632);
     func_00139620(o);

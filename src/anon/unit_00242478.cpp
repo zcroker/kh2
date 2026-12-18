@@ -2018,7 +2018,7 @@ extern void* heco_new_marks asm("heco_new_marks");
 extern s32 heco_help_msg asm("heco_help_msg");
 extern s8 D_0035ed3c asm("D_0035ed3c");
 extern s32 heco_sel_info asm("heco_sel_info");
-extern s8 D_0035ed44 asm("D_0035ed44");
+extern s8 heco_new_mark_bits asm("heco_new_mark_bits");
 void func_00287b18(s32, s32) asm("func_00287b18");
 s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void select_init_with_tables(s32, s32, s32) asm("select_init_with_tables");
@@ -2075,7 +2075,7 @@ void Tz__HECO__Init(void) {
         } while (i != -1);
         heco_new_marks = base;
     }
-    D_0035ed44 = 0;
+    heco_new_mark_bits = 0;
     TASK_MANAGER__create_thread(func_00103eb0()[1], 0, 2000, (void*)PauseThread_, 0x1000);
 }
 }  // namespace n00244f10
@@ -2238,7 +2238,7 @@ extern u8* heco_item_info_layout asm("heco_item_info_layout");
 extern void* heco_help_msg asm("heco_help_msg");
 extern u8 D_0035ed3c asm("D_0035ed3c");
 extern u8* heco_sel_info asm("heco_sel_info");
-extern u8 D_0035ed44 asm("D_0035ed44");
+extern u8 heco_new_mark_bits asm("heco_new_mark_bits");
 extern u8 D_00371ad0[] asm("D_00371ad0");
 extern u8 D_00371b08[] asm("D_00371b08");
 extern u8 D_00371b10[] asm("D_00371b10");
@@ -2280,7 +2280,7 @@ void Tz__HECO__Setup(void) {
     Tz__Layout__SetImageCache(heco_layout);
     for (i = 0; i < 4; i++) {
         if (func_00246968(i)) {
-            if (Tz__SubMenu__isSetNew(4, func_00246840() ? i + 4 : i) == 0) D_0035ed44 |= 1 << i;
+            if (Tz__SubMenu__isSetNew(4, func_00246840() ? i + 4 : i) == 0) heco_new_mark_bits |= 1 << i;
             if (tbl[i].f10) sel = i;
             func_00288d80_b(heco_top_sel, k, 0, 0, heco_layout, tbl[i].f12, &tbl[i], tbl[i].name);
             o = func_002891b8_b(heco_top_sel, k++);

@@ -35,8 +35,8 @@ void func_00271b78(void);
 extern s32 cm_top_party_info;
 extern s32 camp_menu_list_sel;
 extern s32 camp_menu_lay;
-extern s32 D_0035ef64;
-extern s32 D_0035ef68;
+extern s32 camp_menu_lay_unit_seq;
+extern s32 camp_menu_lay_unit_image;
 extern s32 tz_menu_priority;
 extern s32 D_003739ec;
 extern s32 D_003739f0;
@@ -56,7 +56,7 @@ void Tz__CmCustom__SetupTop(void)
         if (func_00281180(cm_top_party_info, i)) {
             s32 a = func_00257100(0);
             s32 b = func_00257100(1);
-            func_00288d80(camp_menu_list_sel, n, D_0035ef68, D_0035ef64, camp_menu_lay, -1, a, b);
+            func_00288d80(camp_menu_list_sel, n, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, -1, a, b);
             u8* o = func_002891b8(camp_menu_list_sel, n);
             func_00288e08(camp_menu_list_sel, n, 0, -1);
             n++;
@@ -73,7 +73,7 @@ void Tz__CmCustom__SetupTop(void)
                     off += (s32)w;
                     p = (u8*)off;
                     s32 c = r ? D_003739f0 : D_003739ec;
-                    func_0028d8c0(p, id, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
+                    func_0028d8c0(p, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, c, -1, 0);
                     func_0028dcc0(p, o);
                     s32 x = func_0023aa18(o + 0x18);
                     func_00138c68(p, x, func_0023aa38(o + 0x18));

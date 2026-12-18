@@ -105,7 +105,7 @@ void YS__trap_bg_get_normal(void* p);  // 0x00173348: definition moved into src/
 
 // --- 00188670
 struct S188 { u32 a; u32 b; u32 c; };
-extern S188 D_01c608c0[];
+extern S188 ys_act_shout_list[];
 extern u32 D_01c60bc0;
 extern u32 D_00351214;
 void YS__ACT__ExecTask(void);

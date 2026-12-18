@@ -891,8 +891,8 @@ void Tz__CmCustom__DrawUpdate(s32 a0, s32 a1)
 // 00273368 (was src/anon/batch_w114.cpp)
 namespace n00273368 {
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035ef64 asm("D_0035ef64");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s16 D_00373a60[] asm("D_00373a60");
@@ -925,7 +925,7 @@ void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) {
             s32 id = tz_menu_priority + 2;
             s32 c = 249;
             if ((u32)(mode - 26) >= 2) c = D_00373a60[Tz__CmCustom__CurPos2CustomType(func_002570a0(26)) + 5];
-            func_0028d8c0(e, id, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
+            func_0028d8c0(e, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, c, -1, 0);
             func_0028dcc0(e, m);
             func_00138c78(((DkSprite*)func_0028d0e0(p))->parent, &x, &y);
             func_00138c68(e, x, y);

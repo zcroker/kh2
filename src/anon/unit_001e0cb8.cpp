@@ -43,7 +43,7 @@ OBJ::~OBJ() {}
 #include "./unit_001e0cb8_obj.h"
 
 // Globals reached by address (symbols for the shiftable build).
-extern u32 SR_00352bd0 asm("D_00352bd0");
+extern u32 SR_00352bd0 asm("ryj_last_xemnus_laser_instance");
 extern u32 SR_00352c38 asm("D_00352c38");
 extern u32 SR_00354648 asm("D_00354648");
 
@@ -109,7 +109,7 @@ struct G
   u8 pad[0xdc4];
   M *arr;
 };
-extern G *D_00352bd0 asm("D_00352bd0");
+extern G *ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 struct Obj
 {
   u8 pad[0x20];
@@ -117,7 +117,7 @@ struct Obj
 };
 inline static M *get(Obj *o)
 {
-  return &D_00352bd0->arr[o->idx];
+  return &ryj_last_xemnus_laser_instance->arr[o->idx];
 }
 /*TARGET 001e0d08*/
 void ryj_laser_set_matrix_pos(Obj *o, f32 *v) asm("ryj_laser_set_matrix_pos");
@@ -160,7 +160,7 @@ struct G
   u8 pad[0xdc4];
   M *arr;
 };
-extern G *D_00352bd0 asm("D_00352bd0");
+extern G *ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 struct Obj
 {
   u8 pad[0x20];
@@ -168,7 +168,7 @@ struct Obj
 };
 inline static M *get(Obj *o)
 {
-  return &D_00352bd0->arr[o->idx];
+  return &ryj_last_xemnus_laser_instance->arr[o->idx];
 }
 /*TARGET 001e0d68*/
 void ryj_laser_set_matrix_dir(Obj *o, f32 *v) asm("ryj_laser_set_matrix_dir");
@@ -203,7 +203,7 @@ void ryj_laser_set_matrix_dir(Obj *o, f32 *v)
 
 // 001e0dc8 (was src/anon/auto200_999.cpp)
 namespace n001e0dc8 {
-extern u32 D_00352bd0 asm("D_00352bd0");
+extern u32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 /*TARGET 001e0dc8*/
 // 0x001c6c60: definition moved into src/anon/unit_001c6c60.cpp
 
@@ -212,7 +212,7 @@ void clear_entry_field60(u32 a0) asm("_Z19clear_entry_field60j");
 
 void clear_entry_field60(u32 a0) {
     u32 idx = ((RyjLaser*)a0)->slot;
-    u32 base = D_00352bd0;
+    u32 base = ryj_last_xemnus_laser_instance;
     idx <<= 6;
     u32 p = (u32)((RyjXLaserMng*)base)->slots;
     p += idx;
@@ -324,14 +324,14 @@ namespace n001e0f90 {
 // 0x001d9688: definition moved into src/anon/unit_001d7458.cpp
 
 // --- 001e0f90
-extern u32 D_00352bd0 asm("D_00352bd0");
+extern u32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 u32 entry64_by_field32(void*) asm("entry64_by_field32");
 // entry64_by_field32
 void ryj_xlaser_parts_add(u32, u32) asm("ryj_xlaser_parts_add");
 /*TARGET 001e0f90*/
 void ryj_laser_add_part_set_state5(u8* p) asm("ryj_laser_add_part_set_state5");
 void ryj_laser_add_part_set_state5(u8* p) {
-    ryj_xlaser_parts_add(D_00352bd0, entry64_by_field32(p));
+    ryj_xlaser_parts_add(ryj_last_xemnus_laser_instance, entry64_by_field32(p));
     ((RyjLaser*)p)->state = 5;
     ((RyjLaser*)p)->timer_u = 0;
 }
@@ -353,12 +353,12 @@ void ryj_laser_state0_idle(void) {}
 
 // 001e0fe8 (was src/anon/batch_w1766.cpp)
 namespace n001e0fe8 {
-extern s32 D_00352bd0 asm("D_00352bd0");
+extern s32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 void* ryj_xlaser_slot_byte60_ptr(s32, s32) asm("ryj_xlaser_slot_byte60_ptr");
 /*TARGET 001e0fe8*/
 void ryj_laser_state1_ramp_up(u8* p) asm("ryj_laser_state1_ramp_up");
 void ryj_laser_state1_ramp_up(u8* p) {
-    u8* r = (u8*)ryj_xlaser_slot_byte60_ptr(D_00352bd0, ((RyjLaser*)p)->slot);
+    u8* r = (u8*)ryj_xlaser_slot_byte60_ptr(ryj_last_xemnus_laser_instance, ((RyjLaser*)p)->slot);
     if ((s8)r[0] < 0) { ((RyjLaser*)p)->state = 2; return; }
     r[0] += 10;
     r[0] = (s8)r[0] < 0 ? 0x80 : r[0];
@@ -391,7 +391,7 @@ UF91* YS__ATTACK__force_strike(u8*, u8*, u32, u32) asm("YS__ATTACK__force_strike
 void YS__DAMAGE__Free(UF91*) asm("YS__DAMAGE__Free");
 // alloc_from_pool_magic
 void func_0018f028(u8*) asm("func_0018f028");
-extern u8* D_00352bd0 asm("D_00352bd0");
+extern u8* ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 // Unused 16-byte local with trivial ctor/dtor: reserves the frame slot and blocks the tail call.
 struct NT16 { u32 x[4]; NT16() {} ~NT16() {} };
 struct AttackF28V { u8 pad_0[0x28]; u32 f_28; };
@@ -400,7 +400,7 @@ void ryj__LASER__strike(u32, u8* a) asm("ryj__LASER__strike");
 void ryj__LASER__strike(u32, u8* a) {
     NT16 nt;
     u8* o = func_001050d8(208);
-    YS__ATTACK__ATTACK_2(o, (u32)((RyjXLaserMng*)D_00352bd0)->obj, 0, 1143, 0, -1, -1);
+    YS__ATTACK__ATTACK_2(o, (u32)((RyjXLaserMng*)ryj_last_xemnus_laser_instance)->obj, 0, 1143, 0, -1, -1);
     UF91* m = YS__ATTACK__force_strike(o, a, ((AttackF28V*)o)->f_28, 0);
     if (m) {
         m[3].f = m[2].f = m[0].f = 0.0f;
@@ -408,7 +408,7 @@ void ryj__LASER__strike(u32, u8* a) {
         (*(void (**)(u8*, UF91*))(*(u32*)a + 100))(a, m);
         YS__DAMAGE__Free(m);  // alloc_from_pool_magic
     }
-    u8* x = ((RyjXLaserMng*)D_00352bd0)->obj;
+    u8* x = ((RyjXLaserMng*)ryj_last_xemnus_laser_instance)->obj;
     (*(void (**)(u8*, u8*, u8*, u32))(*(u8**)x + 116))(x, a, o, m[8].u);
     func_0018f028(o);
 }
@@ -505,7 +505,7 @@ struct HitShape { u8 pad[32]; };
 struct ActSub { u8 pad[20]; s32 state; };
 struct Actor { u8 pad[320]; ActSub sub; u8 pad344[1072]; u32 flags; };
 struct HitCtx { u8 pad[36]; s32 mode; };
-extern u32 D_00352bd0 asm("D_00352bd0");
+extern u32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 s32 YS__OBJ__is_exist(Actor*) asm("YS__OBJ__is_exist");
 const QP& entry64_by_field32(HitCtx*) asm("entry64_by_field32");
 // entry64_by_field32
@@ -537,7 +537,7 @@ s32 ryj__LASER__check_obj_hit(HitCtx* c, Actor* o) {
             if (q->state != 256) goto skip;
         down:
             if (!YS__MOTION__is_in_loop(q)) {
-                ryj_xlaser_pos_list_b_add(D_00352bd0, &pos);
+                ryj_xlaser_pos_list_b_add(ryj_last_xemnus_laser_instance, &pos);
                 if (o->flags & 0x80) sound_create_se_at_pos(0x5b531, &pos);
                 else sound_create_se_at_pos(0x5b532, &pos);
                 c->mode = 6;
@@ -547,7 +547,7 @@ s32 ryj__LASER__check_obj_hit(HitCtx* c, Actor* o) {
     skip:
         if (state_dispatch_0_1_3(&near, &sh)) {  // state_dispatch_0_1_3
             ryj__LASER__strike(c, o);
-            ryj_xlaser_pos_list_a_add(D_00352bd0, &pos);
+            ryj_xlaser_pos_list_a_add(ryj_last_xemnus_laser_instance, &pos);
             sound_create_se_at_pos(0x5b51f, &pos);
             c->mode = 6;
             return 1;
@@ -1409,7 +1409,7 @@ void ryj__LAST_XEMNUS_LASER__ExecTask(u32 a0) {
 
 // 001e2998 (was src/anon/batch_w31.cpp)
 namespace n001e2998 {
-extern void* D_00352bd0 asm("D_00352bd0");
+extern void* ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 void ryj__LAST_XEMNUS_LASER__dtor(void*) asm("ryj__LAST_XEMNUS_LASER__dtor");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 001e2998*/
@@ -1419,12 +1419,12 @@ void ryj__LAST_XEMNUS_LASER__destroy_instance(void) asm("ryj__LAST_XEMNUS_LASER_
 // 0x001dc018: definition moved into src/anon/unit_001dbfd8.cpp
 
 void ryj__LAST_XEMNUS_LASER__destroy_instance(void) {
-    void* o = D_00352bd0;
+    void* o = ryj_last_xemnus_laser_instance;
     if (o) {
         ryj__LAST_XEMNUS_LASER__dtor(o);
         func_00105110(o);
     }
-    D_00352bd0 = 0;
+    ryj_last_xemnus_laser_instance = 0;
 }
 }  // namespace n001e2998
 
@@ -1438,7 +1438,7 @@ char* area_alloc_(int) asm("_ZN4AREA5AllocEj");
 void ryj__LAST_XEMNUS_LASER__clear(void*) asm("ryj__LAST_XEMNUS_LASER__clear");
 void ryj__LAST_XEMNUS_LASER__ExecTask(void) asm("ryj__LAST_XEMNUS_LASER__ExecTask");
 void ryj__LAST_XEMNUS_LASER__destroy_instance(void) asm("ryj__LAST_XEMNUS_LASER__destroy_instance");
-extern int D_00352bd0 asm("D_00352bd0");
+extern int ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 /*TARGET 001e29e0*/
 void ryj__LAST_XEMNUS_LASER__Start(int a) asm("ryj__LAST_XEMNUS_LASER__Start");
 void ryj__LAST_XEMNUS_LASER__Start(int a) {
@@ -1447,7 +1447,7 @@ void ryj__LAST_XEMNUS_LASER__Start(int a) {
     *(void**)(x + 48) = (void*)ryj__LAST_XEMNUS_LASER__destroy_instance;
     char* s = area_alloc_(3600);
     ryj__LAST_XEMNUS_LASER__clear(s);
-    D_00352bd0 = (int)s;
+    ryj_last_xemnus_laser_instance = (int)s;
     ((RyjXLaserMng*)s)->obj = (u8*)a;
 }
 }  // namespace n001e29e0
@@ -1488,7 +1488,7 @@ void ryj__LAST_XEMNUS_LASER__OptimizeEnd(void) { dkMap_setVisibleGroup(0); dk__M
 
 // 001e2aa0 (was src/anon/batch_w1667.cpp)
 namespace n001e2aa0 {
-extern u32 D_00352bd0 asm("D_00352bd0");
+extern u32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 /*TARGET 001e2aa0*/
 // 002ef5c8: moved to src/anon/unit_002ef1f8.cpp
 
@@ -1500,21 +1500,21 @@ void ryj_xlaser_set_state3(void) asm("ryj_xlaser_set_state3");
 // 0014dd80: moved to src/anon/unit_0014d680.cpp
 
 void ryj_xlaser_set_state3(void) {
-    ((RyjXLaserMng*)D_00352bd0)->state = 3;
-    ((RyjXLaserMng*)D_00352bd0)->step_time_i = 0;
+    ((RyjXLaserMng*)ryj_last_xemnus_laser_instance)->state = 3;
+    ((RyjXLaserMng*)ryj_last_xemnus_laser_instance)->step_time_i = 0;
 }
 }  // namespace n001e2aa0
 
 // 001e2ac0 (was src/anon/batch_w1667.cpp)
 namespace n001e2ac0 {
-extern u32 D_00352bd0 asm("D_00352bd0");
+extern u32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 /*TARGET 001e2ac0*/
 // 00198a90: moved to src/anon/unit_00197fe0.cpp
 
 void ryj_xlaser_set_state7(void) asm("ryj_xlaser_set_state7");
 // 00198a90: moved to src/anon/unit_00197fe0.cpp
 
-void ryj_xlaser_set_state7(void) { ((RyjXLaserMng*)D_00352bd0)->state = 7; }
+void ryj_xlaser_set_state7(void) { ((RyjXLaserMng*)ryj_last_xemnus_laser_instance)->state = 7; }
 }  // namespace n001e2ac0
 
 // 001e2ad8 (was src/anon/batch_w47.cpp)

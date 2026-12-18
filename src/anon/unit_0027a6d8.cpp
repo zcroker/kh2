@@ -489,8 +489,8 @@ namespace n0027b0f8 {
 struct H1881 { u16 a; s16 h2; s16 h4; u8 pad[646]; u8 body[1]; };
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 camp_menu_lay asm("camp_menu_lay");
-extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035ef64 asm("D_0035ef64");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern H1881* cm_ability_work asm("cm_ability_work");
 extern u8 D_00373de8[] asm("D_00373de8");
 u8* func_00257770(void) asm("func_00257770");
@@ -507,15 +507,15 @@ void Tz__CmAbility__CreateGauge(void) {
     u8* w = base + 0xb350;
     if (!dk_obj2d_is_registered(w)) {
         s32 id = tz_menu_priority;
-        func_0028d980(w, id, D_0035ef68, D_0035ef64, camp_menu_lay, 272, 273, -1, 0);
+        func_0028d980(w, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 272, 273, -1, 0);
         H1881* h = cm_ability_work;
         s32 a2 = h->h4; s32 a3 = h->h2; ((DkSpriteMessage*)w)->text = YS__MESSAGE__Sprintf(h->body, D_00373de8, a2, a3);
         ((DkSpriteMessage*)w)->align_type = 1;
         u8* w2 = base + 0xb504;
-        func_0028d8c0(w2, id + 1, D_0035ef68, D_0035ef64, camp_menu_lay, 269, -1, 100);
+        func_0028d8c0(w2, id + 1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 269, -1, 100);
         func_0028dcc0(w2, w);
         u8* w3 = base + 0xb6b8;
-        func_0028d8c0(w3, id + 2, D_0035ef68, D_0035ef64, camp_menu_lay, 270, -1, 0);
+        func_0028d8c0(w3, id + 2, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 270, -1, 0);
         func_0028dcc0(w3, w);
     }
     Tz__CmAbility__UpdateGauge(1);
@@ -995,7 +995,7 @@ void lv_139510(void*) asm("_ZN2dk5Obj2D5leaveEv");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 struct T373 { u8 pad[8]; s16 t[1]; };
 extern T373 D_00373e50 asm("D_00373e50");
-extern u32 D_0035ef64 asm("D_0035ef64"); extern u32 D_0035ef68 asm("D_0035ef68"); extern u32 camp_menu_lay asm("camp_menu_lay"); extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq"); extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image"); extern u32 camp_menu_lay asm("camp_menu_lay"); extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s8* cm_ability_work asm("cm_ability_work");
 u8* cm_glb(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
 s32 mb_gm(void) asm("_ZN2Tz8MenuBase7GetModeEv");
@@ -1026,7 +1026,7 @@ void Tz__CmAbility__UpdateTopSelActive(void* p, u8 flag) {
     s32 c = 249;
     s32 s = tz_menu_priority + 2;
     if (m != 16) c = D_00373e50.t[Tz__CmAbility__Cur2AbiltyType()];
-    pz_cfo(o, s, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
+    pz_cfo(o, s, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, c, -1, 0);
     mc_as(o, w);
     sp_gop(((DkSprite*)mc_gs(p))->parent, &v[2], &v[3]);
     sp_sop(o, v[2], v[3]);
@@ -1354,8 +1354,8 @@ void func_00287cc0(s32) asm("func_00287cc0");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
-extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035ef64 asm("D_0035ef64");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern u32 tz_menu_priority asm("tz_menu_priority");
 /*TARGET 0027c5a0*/
 void Tz__CmConfig__Setup(void) asm("Tz__CmConfig__Setup");
@@ -1369,8 +1369,8 @@ void Tz__CmConfig__Setup(void) {
     Tz__Select__SetSelectMax(camp_menu_list_sel, 10);  // obj_set_field22_from_arg
     Tz__Select__SetPageMode(camp_menu_list_sel, 1);  // obj_set_flag39_bits3000
     set_field28_half(camp_menu_list_sel, 9);  // set_field28_half
-    u32 b = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    u32 c = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->image_freeze, D_0035ef64);
+    u32 b = func_0023c4b8(func_0023f1b0(camp_menu_lay), camp_menu_lay_unit_image);
+    u32 c = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->image_freeze, camp_menu_lay_unit_seq);
     u32 d = tz_menu_priority;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, d, b, c, func_002570f0(), 10, 9, a, 0);
     func_0028af28(camp_menu_list_sel, 16);

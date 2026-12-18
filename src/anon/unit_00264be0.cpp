@@ -55,8 +55,8 @@ void Tz__CmStat__UpdateTopListNum(void) asm("Tz__CmStat__UpdateTopListNum");
 void Tz__CmStat__UpdateHelpMess(void) asm("Tz__CmStat__UpdateHelpMess");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_00287cc0(s32) asm("func_00287cc0");
-extern u32 D_0035ef64 asm("D_0035ef64");
-extern u32 D_0035ef68 asm("D_0035ef68");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
@@ -91,7 +91,7 @@ void Tz__CmStat__SetupHelp(void) {
     func_00266df8(func_00257070(0x17));
     { s16* p = &nums[0].n; while (i >= 0) { *p++ = D_0035ef6c_h; i--; } }
     s32 top = tz_menu_priority;
-    func_0028d8c0(base, top - 1, D_0035ef68, D_0035ef64, camp_menu_lay, 320, 321, 0);
+    func_0028d8c0(base, top - 1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 320, 321, 0);
     curId = top + 1;
     fadeId = top + 2;
     ((CmStatWork264*)cm_stat_work)->field_20 = 0;
@@ -103,7 +103,7 @@ void Tz__CmStat__SetupHelp(void) {
         i10 = i * 10;
         s32 j;
         for (j = 0; j < 10; j++) {
-            Tz__Select__SetItem(sel, j, D_0035ef68, D_0035ef64, camp_menu_lay, -1, &nums[0].n, &nums[0].n);
+            Tz__Select__SetItem(sel, j, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, -1, &nums[0].n, &nums[0].n);
             s32 idx = i10 + j;
             u32 item = func_002891b8(sel, j);
             func_0028dcc0(item, base);
@@ -115,7 +115,7 @@ void Tz__CmStat__SetupHelp(void) {
             s32 py = func_0023aa38(item + 0x18);
             func_00138c10(item, nums[0].n);
             ((DkSpriteMessage*)item)->text = 0;
-            func_0028d980(cur, curId, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(2), -1, -1, 0);
+            func_0028d980(cur, curId, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, func_00257140(2), -1, -1, 0);
             func_0028dcc0(cur, item);
             func_00139620(cur);
             func_001395f8(cur);
@@ -123,7 +123,7 @@ void Tz__CmStat__SetupHelp(void) {
             func_00138c68(cur, px, py);
             *(void**)(cur + 0x198) = (void*)(cm_stat_work + idx * 32 + 0x524);
             u32 fade = base + idx * 0x198 + 0x87D0;
-            func_0028d8c0(fade, fadeId, D_0035ef68, D_0035ef64, camp_menu_lay, D_0035ef6c, -1, 0);
+            func_0028d8c0(fade, fadeId, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_0035ef6c, -1, 0);
             func_0028dcc0(fade, item);
             func_00138c68(fade, px, py);
             if (((CmStatWork264*)cm_stat_work)->selectable_bits & (1 << idx)) cnt++;

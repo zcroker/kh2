@@ -387,8 +387,8 @@ void Tz__JmCollection__Control(void)
 
 // 0029a2a0 (was src/tozawa/jm_collection.cpp)
 namespace Tz { // method 0029a2a0
-extern u32 D_0035f5a4 asm("D_0035f5a4");
-extern u8 D_0035f5a8 asm("D_0035f5a8");
+extern u32 jm_collection_layfile asm("jm_collection_layfile");
+extern u8 jm_collection_file_requested asm("jm_collection_file_requested");
 u32 func_0023f900(u32) asm("func_0023f900");
 u32 func_00292630() asm("func_00292630");
 u32 Tz__JmWorldSel__GetId2Info(u32) asm("Tz__JmWorldSel__GetId2Info");
@@ -396,15 +396,15 @@ u32 func_00293db8(u32, u32) asm("func_00293db8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
 /*TARGET 0029a2a0*/
 void JmCollection::FileAlloc() {
-    func_0023f900(D_0035f5a4);
+    func_0023f900(jm_collection_layfile);
     if (func_00292630() == 0) {
         u8* p = (u8*)Tz__JmWorldSel__GetId2Info(15);
         u32 v = func_00293db8(2, (u32)(p + 1));
-        func_0023fa08(D_0035f5a4, v);
-        D_0035f5a8 = 1;
+        func_0023fa08(jm_collection_layfile, v);
+        jm_collection_file_requested = 1;
         return;
     }
-    D_0035f5a8 = 0;
+    jm_collection_file_requested = 0;
 }
 }  // Tz
 
@@ -413,13 +413,13 @@ namespace n0029a310 {
 /*TARGET 0029a310*/
 void jmcollection_file_free(void) asm("_Z22jmcollection_file_freev");
 void jmcollection_file_free(void) {
-    if (D_0035f5a8 != 0) {
-        if (func_0023f900(D_0035f5a4) != 0) {
-            layfile_free_data(D_0035f5a4);
+    if (jm_collection_file_requested != 0) {
+        if (func_0023f900(jm_collection_layfile) != 0) {
+            layfile_free_data(jm_collection_layfile);
         }
     }
     func_00293d80(5101);
-    D_0035f5a8 = 0;
+    jm_collection_file_requested = 0;
 }
 }  // namespace n0029a310
 
@@ -428,16 +428,16 @@ namespace n0029a368 {
 // 0x00294f00: definition moved into src/anon/unit_00292e60.cpp
 
 // ---- 0029a368
-extern bool D_0035f5a8 asm("D_0035f5a8");
+extern bool jm_collection_file_requested asm("jm_collection_file_requested");
 extern bool D_0035f5a9 asm("D_0035f5a9");
 void func_0029a2a0() asm("func_0029a2a0");
 void Tz__JmCollection__CreateGra(u32) asm("Tz__JmCollection__CreateGra");
 /*TARGET 0029a368*/
 void Tz__JmCollection__UpdateLoad() asm("Tz__JmCollection__UpdateLoad");
 void Tz__JmCollection__UpdateLoad() {
-    if (D_0035f5a8 && D_0035f5a9) return;
-    if (!D_0035f5a8) func_0029a2a0();
-    if (D_0035f5a8 && !D_0035f5a9) Tz__JmCollection__CreateGra(1);
+    if (jm_collection_file_requested && D_0035f5a9) return;
+    if (!jm_collection_file_requested) func_0029a2a0();
+    if (jm_collection_file_requested && !D_0035f5a9) Tz__JmCollection__CreateGra(1);
 }
 }  // namespace n0029a368
 
@@ -460,10 +460,10 @@ void dk__Sprite__create(Spr3e0*, u8*, s32, Obj3e0*, u32, s32) asm("dk__Sprite__c
 void func_00139620(Spr3e0*) asm("func_00139620");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
-extern u8 D_0035f5a8 asm("D_0035f5a8");
+extern u8 jm_collection_file_requested asm("jm_collection_file_requested");
 extern u8 D_0035f5a9 asm("D_0035f5a9");
 extern u8* tz_menu_priority asm("tz_menu_priority");
-extern u32 D_0035f5a4 asm("D_0035f5a4");
+extern u32 jm_collection_layfile asm("jm_collection_layfile");
 extern u32 D_003748f0 asm("D_003748f0");
 extern u32 D_003748f4 asm("D_003748f4");
 extern u32 D_003748f8 asm("D_003748f8");
@@ -481,7 +481,7 @@ void Tz__JmCollection__CreateGra(u8 flag) asm("Tz__JmCollection__CreateGra");
 // set twice, it is allocated across both blocks and takes t6 (t7 is busy at the second store).
 void Tz__JmCollection__CreateGra(u8 flag) {
     Big3e0* b = func_002766d0();
-    if (D_0035f5a8 && !D_0035f5a9) {
+    if (jm_collection_file_requested && !D_0035f5a9) {
     s32 i;
     u8* base = tz_menu_priority + 4;
     s32 x = func_0023aa18((u8*)b + 24);
@@ -490,7 +490,7 @@ void Tz__JmCollection__CreateGra(u8 flag) {
     for (i = 0; i < 2; i++, o++) {
         u32 k1 = rd(&D_003748f4); u32 k0 = rd(&D_003748f0); if (i != 0) k1 = k0; u32 g = rd(&jiminy_layout); u32 k = k1;
         s32 sh = func_0023c4b8(func_0023f1b0(g), k);
-        YI__IMAGE__Init(o, func_0023f988(D_0035f5a4, i));
+        YI__IMAGE__Init(o, func_0023f988(jm_collection_layfile, i));
         u8 on;
         on = 1;
         o->b400 = on;

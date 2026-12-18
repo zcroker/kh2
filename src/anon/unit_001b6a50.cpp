@@ -32,18 +32,18 @@
 
 // 001b6a50 (was gap, never written)
 namespace n001b6a50 {
-extern YsChangeForm* D_00351184 asm("D_00351184");
+extern YsChangeForm* ys_changeform_instance asm("ys_changeform_instance");
 void ys_printf(const char*) asm("TASK__kill");
 void YS__SHEET__add_hp(u8*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__add_mp(u8*, s32, s32) asm("YS__SHEET__add_mp");
 void func_001b6a50(const char* m) asm("func_001b6a50");
 void func_001b6a50(const char* m) {
-    if (D_00351184 == 0 || D_00351184->sheet == 0) {
+    if (ys_changeform_instance == 0 || ys_changeform_instance->sheet == 0) {
         ys_printf(m);
         return;
     }
-    YS__SHEET__add_hp(D_00351184->sheet, 6, 0, 0);
-    YS__SHEET__add_mp(D_00351184->sheet, 6, 0);
+    YS__SHEET__add_hp(ys_changeform_instance->sheet, 6, 0, 0);
+    YS__SHEET__add_mp(ys_changeform_instance->sheet, 6, 0);
 }
 }
 
@@ -194,7 +194,7 @@ namespace n001b6d00 {
 // 0x001af328: definition moved into src/anon/unit_001ada38.cpp
 
 // --- 001b6d00
-extern YsChangeForm* D_00351184 asm("D_00351184");
+extern YsChangeForm* ys_changeform_instance asm("ys_changeform_instance");
 extern u32 D_00351214 asm("D_00351214");
 void to_1025f8(u32, u32) asm("to_1025f8");
 /*TARGET 001b6d00*/
@@ -202,16 +202,16 @@ void to_1025f8(u32, u32) asm("to_1025f8");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 // to_1025f8
 void YS__CHANGEFORM__End(void) {
-    if (D_00351184) {
-        to_1025f8(D_00351214, D_00351184->task);  // to_1025f8
-        D_00351184 = 0;
+    if (ys_changeform_instance) {
+        to_1025f8(D_00351214, ys_changeform_instance->task);  // to_1025f8
+        ys_changeform_instance = 0;
     }
 }
 }  // namespace n001b6d00
 
 // 001b6d40 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b6d40 {
-extern u8 D_00351184 asm("D_00351184");
+extern u8 ys_changeform_instance asm("ys_changeform_instance");
 // is_halfword42_zero
 
 
@@ -220,7 +220,7 @@ extern "C" u32 func_001c8ab0(...) asm("func_001c8ab0");
 u32 func_001b6d40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b6d40jjjjjjjj");
 u32 func_001b6d40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r14 = (*(u32*)&D_00351184);
+    r14 = (*(u32*)&ys_changeform_instance);
     r2 = 0u;
     if (r14 == 0u) {
         r2 = ((u32(*)())func_001c8ab0)();
@@ -1052,9 +1052,9 @@ namespace n001b7e68 {
 s32 YS__CACHE_BUFF__FixAlloc(s32) asm("YS__CACHE_BUFF__FixAlloc");
 void cache_buff_handle_release(void) asm("cache_buff_handle_release");
 void qwbuf_sync_reset(s32) asm("qwbuf_sync_reset");
-extern u32 D_003511bc asm("D_003511bc");
+extern u32 qwbuf_end asm("qwbuf_end");
 extern u8 D_003511c3 asm("D_003511c3");
-extern u32 D_01d48cb8 asm("D_01d48cb8");
+extern u32 qwbuf_cur asm("qwbuf_cur");
 typedef struct { u32 start; u32 end; u32 data; } Buf;
 /*TARGET 001b7e68*/
 void qwbuf_alloc(Buf* b, s32 n) asm("qwbuf_alloc");
@@ -1064,9 +1064,9 @@ void qwbuf_alloc(Buf* b, s32 n) {
         n++;
         if ((u32)n < 1024) {
             D_003511c3 = 0;
-            if (D_003511bc < D_01d48cb8 + n * 16) qwbuf_sync_reset(n * 16);
-            b->start = D_01d48cb8;
-            D_01d48cb8 += n * 16;
+            if (qwbuf_end < qwbuf_cur + n * 16) qwbuf_sync_reset(n * 16);
+            b->start = qwbuf_cur;
+            qwbuf_cur += n * 16;
         } else {
             b->start = YS__CACHE_BUFF__FixAlloc(n * 16);
             D_003511c3 = 1;
@@ -1105,15 +1105,15 @@ namespace n001b7f88 {
 
 // ---------------------------------------------------------------------------
 extern u8 D_003511c0 asm("D_003511c0");
-extern u32 D_003511b8 asm("D_003511b8");
-extern u32 D_01d48cb8 asm("D_01d48cb8");
+extern u32 qwbuf_base asm("qwbuf_base");
+extern u32 qwbuf_cur asm("qwbuf_cur");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 /*TARGET 001b7f88*/
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void qwbuf_sync_reset(void) {
     if (D_003511c0) {
         sceGsSyncPath(0, 0);
-        D_01d48cb8 = D_003511b8;
+        qwbuf_cur = qwbuf_base;
     }
     D_003511c0 = 0;
 }
@@ -1122,12 +1122,12 @@ void qwbuf_sync_reset(void) {
 // 001b7fd0 (was src/anon/batch_w6.cpp)
 namespace n001b7fd0 {
 extern u8 D_003511c3 asm("D_003511c3");
-extern u8 D_003511c2 asm("D_003511c2");
+extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
 /*TARGET 001b7fd0*/
 u32 check_two_globals(void) asm("check_two_globals");
 u32 check_two_globals(void) {
     if (D_003511c3 != 0) return 0;
-    return D_003511c2 == 1;
+    return qwbuf_on_spr == 1;
 }
 }  // namespace n001b7fd0
 
@@ -1176,7 +1176,7 @@ void gif_packet_add_ad_regs(W1795Pkt* p, s32 eop, ...) {
 namespace n001b80d8 {
 // 0x001ae308: definition moved into src/anon/unit_001ada38.cpp
 
-extern u8 D_003511c2 asm("D_003511c2");
+extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
 extern u8 D_003511c0 asm("D_003511c0");
 struct Pkt15 { u64* start; u32 pad; u8* cur; };
 s32 check_two_globals(Pkt15*) asm("check_two_globals");
@@ -1196,7 +1196,7 @@ void gif_packet_close(Pkt15* p)
     if (!s) return;
     u8* e = p->cur;
     if (!((u8*)s + 16 < e)) return;
-    if (D_003511c2 == 1) {
+    if (qwbuf_on_spr == 1) {
         *s = Tag15(((e - (u8*)s) >> 4) - 1, check_two_globals(p) != 0);
     } else {
         *s = Tag15(((e - (u8*)s) >> 4) - 1, 0);
@@ -1215,7 +1215,7 @@ void gif_packet_close(Pkt15* p)
 // 001b81e8 (was src/anon/batch_w10.cpp)
 namespace n001b81e8 {
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
-extern s32 D_003511b8 asm("D_003511b8");
+extern s32 qwbuf_base asm("qwbuf_base");
 extern u8 D_003511c1 asm("D_003511c1");
 /*TARGET 001b81e8*/
 // 0x001a1a20: definition moved into src/anon/unit_0019fb70.cpp
@@ -1234,7 +1234,7 @@ s32 func_001b81e8(void) asm("func_001b81e8");
 s32 func_001b81e8(void) {
     qwbuf_sync_reset();
     D_003511c1 = 1;
-    return D_003511b8;
+    return qwbuf_base;
 }
 }  // namespace n001b81e8
 
@@ -1252,34 +1252,34 @@ void zero_global_byte_f(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte_f
 namespace n001b8228 {
 // --- 001b8228
 extern u8 D_003a99f0[] asm("D_003a99f0");
-extern u8* D_01d48cb8 asm("D_01d48cb8");
-extern u8* D_003511bc asm("D_003511bc");
-extern u8* D_003511b8 asm("D_003511b8");
-extern u8 D_003511c2 asm("D_003511c2");
+extern u8* qwbuf_cur asm("qwbuf_cur");
+extern u8* qwbuf_end asm("qwbuf_end");
+extern u8* qwbuf_base asm("qwbuf_base");
+extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
 /*TARGET 001b8228*/
 void qwbuf_use_ram(void) asm("qwbuf_use_ram");
 void qwbuf_use_ram(void) {
     u8* p = D_003a99f0;
-    D_003511c2 = 0;
-    D_003511bc = p + 16384;
-    D_003511b8 = p;
-    D_01d48cb8 = p;
+    qwbuf_on_spr = 0;
+    qwbuf_end = p + 16384;
+    qwbuf_base = p;
+    qwbuf_cur = p;
 }
 }  // namespace n001b8228
 
 // 001b8258 (was src/anon/batch_w15.cpp)
 namespace n001b8258 {
-extern u32 D_003511bc asm("D_003511bc");
-extern u8 D_003511c2 asm("D_003511c2");
-extern u32 D_003511b8 asm("D_003511b8");
-extern u32 D_01d48cb8 asm("D_01d48cb8");
+extern u32 qwbuf_end asm("qwbuf_end");
+extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
+extern u32 qwbuf_base asm("qwbuf_base");
+extern u32 qwbuf_cur asm("qwbuf_cur");
 /*TARGET 001b8258*/
 void qwbuf_use_scratchpad(void) asm("qwbuf_use_scratchpad");
 void qwbuf_use_scratchpad(void) {
-    D_003511c2 = 1;
-    D_003511bc = 0x70004000;
-    D_003511b8 = 0x70000000;
-    D_01d48cb8 = 0x70000000;
+    qwbuf_on_spr = 1;
+    qwbuf_end = 0x70004000;
+    qwbuf_base = 0x70000000;
+    qwbuf_cur = 0x70000000;
 }
 }  // namespace n001b8258
 
@@ -1287,12 +1287,12 @@ void qwbuf_use_scratchpad(void) {
 namespace n001b8290 {
 // 001d3bc0 (static init): moved to src/anon/unit_001d35e0.cpp
 
-extern u32 D_003511b8 asm("D_003511b8");
-extern u32 D_01d48cb8 asm("D_01d48cb8");
+extern u32 qwbuf_base asm("qwbuf_base");
+extern u32 qwbuf_cur asm("qwbuf_cur");
 void w1b8290(u32, u32, u32, u32) asm("_Z35unit_001b6a50__static_init_destructjjjj");
 /*TARGET 001b8290*/
 void w1b8290(u32 a, u32 b, u32, u32) asm("_Z35unit_001b6a50__static_init_destructjjjj");
-void w1b8290(u32 a, u32 b, u32, u32) { if (b == 0xffff && a == 1) D_01d48cb8 = D_003511b8; }
+void w1b8290(u32 a, u32 b, u32, u32) { if (b == 0xffff && a == 1) qwbuf_cur = qwbuf_base; }
 }  // namespace n001b8290
 
 // 001b82b8 (was src/anon/tiny_wrappers_more.cpp)

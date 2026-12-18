@@ -17,7 +17,7 @@ namespace w100_a11 {
 struct E11 { u32 a; u32 b; f32 t; }; }
 namespace src0 {
 }
-namespace w100_a11 { extern E11 D_01c608c0[64] asm("D_01c608c0"); }
+namespace w100_a11 { extern E11 ys_act_shout_list[64] asm("ys_act_shout_list"); }
 namespace src0 {
 }
 namespace w100_a11 { extern u32 rand_state asm("rand_state"); }
@@ -36,7 +36,7 @@ namespace src0 {
 using namespace w100_a11;
 void YS__ACT__ExecTask(void) asm("YS__ACT__ExecTask");
 void YS__ACT__ExecTask(void) {
-    E11* e = D_01c608c0;
+    E11* e = ys_act_shout_list;
     s32 i;
     for (i = 0; i < 64; i++, e++) {
         u8* p;
@@ -65,7 +65,7 @@ void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 
                
 struct S188 { u32 a; u32 b; u32 c; };
-extern S188 D_01c608c0[] asm("D_01c608c0");
+extern S188 ys_act_shout_list[] asm("ys_act_shout_list");
 extern u32 D_01c60bc0 asm("D_01c60bc0");
 extern u32 D_00351214 asm("D_00351214");
 void YS__ACT__ExecTask(void) asm("YS__ACT__ExecTask");
@@ -76,7 +76,7 @@ void YS__ACT__ExecTask(void) asm("YS__ACT__ExecTask");
 namespace src1 {
 void YS__ACT__Init(void) asm("YS__ACT__Init");
 void YS__ACT__Init(void) {
-    for (int i = 0; i < 64; i++) D_01c608c0[i].a = 0;
+    for (int i = 0; i < 64; i++) ys_act_shout_list[i].a = 0;
     D_01c60bc0 = 0;
     func_00102788(D_00351214, 0, 0, YS__ACT__ExecTask);
 }
@@ -148,7 +148,7 @@ u32 YS__ACT__can_control(B156* t) {
 
 // ==== from src/anon/tiny_auto80_queue.cpp
 namespace src5 {
-extern u8 D_01c608c0 asm("D_01c608c0");
+extern u8 ys_act_shout_list asm("ys_act_shout_list");
 
 }
 
@@ -158,7 +158,7 @@ void YS__ACT__static_init_destruct(u32 a0, u32 a1) asm("YS__ACT__static_init_des
 void YS__ACT__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffffu) {
         if (a0 == (u32)1u) {
-            u32* p = (u32*)(u32)&D_01c608c0;
+            u32* p = (u32*)(u32)&ys_act_shout_list;
             for (s32 i = (s32)63; i != -1; i = i - 1) {
                 *p = 0u;
                 p = (u32*)((u32)p + (s32)12);

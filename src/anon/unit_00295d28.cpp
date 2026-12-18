@@ -464,7 +464,7 @@ void Tz__JmReport__ControlRoxas(void) {
 // 002969e0 (was src/anon/batch_w77.cpp)
 namespace n002969e0 {
 extern u32 jm_report_layfile asm("jm_report_layfile");
-extern u8 D_0035f590 asm("D_0035f590");
+extern u8 jm_report_file_requested asm("jm_report_file_requested");
 void func_0023f900(u32) asm("func_0023f900");
 s32 func_00292630(void) asm("func_00292630");
 s8* func_00276568(void) asm("func_00276568");
@@ -492,9 +492,9 @@ void Tz__JmReport__FileAlloc(void)
             v = get_global_36f594();  // get_global_36f594
         }
         func_0023fa08(jm_report_layfile, func_00293db8(2, v));
-        D_0035f590 = 1;
+        jm_report_file_requested = 1;
     } else {
-        D_0035f590 = 0;
+        jm_report_file_requested = 0;
     }
 }
 }  // namespace n002969e0
@@ -504,20 +504,20 @@ namespace n00296ab0 {
 /*TARGET 00296ab0*/
 void Tz__JmReport__LeaveAll(void) asm("_Z22Tz__JmReport__LeaveAllv");
 void Tz__JmReport__LeaveAll(void) {
-    if (D_0035f590 != 0) {
+    if (jm_report_file_requested != 0) {
         if (func_0023f900(jm_report_layfile) != 0) {
             layfile_free_data(jm_report_layfile);
         }
     }
     func_00293d80(5101);
-    D_0035f590 = 0;
+    jm_report_file_requested = 0;
 }
 }  // namespace n00296ab0
 
 // 00296b08 (was src/anon/batch_w42.cpp)
 namespace n00296b08 {
 // 00296b08
-extern u8 D_0035f590 asm("D_0035f590");
+extern u8 jm_report_file_requested asm("jm_report_file_requested");
 extern u8 D_0035f591 asm("D_0035f591");
 void Tz__JmReport__FileAlloc(void) asm("Tz__JmReport__FileAlloc");
 void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
@@ -525,9 +525,9 @@ void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
 void Tz__JmReport__UpdateLoad(void) asm("Tz__JmReport__UpdateLoad");
 void Tz__JmReport__UpdateLoad(void)
 {
-    if (!(D_0035f590 && D_0035f591)) {
-        if (!D_0035f590) Tz__JmReport__FileAlloc();
-        if (D_0035f590 && !D_0035f591) Tz__JmReport__CreateGra(1);
+    if (!(jm_report_file_requested && D_0035f591)) {
+        if (!jm_report_file_requested) Tz__JmReport__FileAlloc();
+        if (jm_report_file_requested && !D_0035f591) Tz__JmReport__CreateGra(1);
     }
 }
 }  // namespace n00296b08
@@ -545,7 +545,7 @@ void dk__Sprite__create(u8*, s32, s32, u8*, s32, s32) asm("dk__Sprite__create");
 void func_00139620(u8*) asm("func_00139620");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
-extern u8 D_0035f590 asm("D_0035f590");
+extern u8 jm_report_file_requested asm("jm_report_file_requested");
 extern u8 D_0035f591 asm("D_0035f591");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -568,7 +568,7 @@ void Tz__JmReport__CreateGra(u8 flag) asm("Tz__JmReport__CreateGra");
 // register and are loaded again at each use. p is set inside the i == 0 arm; the loop pass moves it out too (s7).
 void Tz__JmReport__CreateGra(u8 flag) {
     u8* w = func_002766d0();
-    if (D_0035f590 == 0) return;
+    if (jm_report_file_requested == 0) return;
     if (D_0035f591 != 0) return;
     u8* q0 = w + 0x18;
     s32 i = 0;

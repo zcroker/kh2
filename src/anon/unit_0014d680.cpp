@@ -13,7 +13,7 @@
 
 // Display set-up file (0x14d680-0x14e2c0): GS reset and init packet, the draw-environment and
 // sprite-strip packet objects (464-byte base + zbuf/colour fields), the frame-capture
-// load/store helpers on the buffer D_00457580, and the static init of the global D_00349f00
+// load/store helpers on the buffer D_00457580, and the static init of the global dk_dbuf_instance
 // (members at +0x2e0 and +0x2f0, flag byte at +0x4d0).
 // Each function keeps the declarations of the old file it was matched in.
 
@@ -445,13 +445,13 @@ void gs_store_image_sync(s16* a, u32 b) {
 
 // --- 0014df48 (gap: frame task callback registered by 0x14dfa8)
 namespace n0014df48 {
-extern u8 D_00349f00[] asm("D_00349f00");
+extern u8 dk_dbuf_instance[] asm("dk_dbuf_instance");
 extern u8 D_0034a3e0 asm("D_0034a3e0");
 void dk__Dbuf__clearDrawFrame(void*) asm("dk__Dbuf__clearDrawFrame");
 void func_0014e098(u32) asm("_Z13func_0014e098j");
 void func_0014df48(void) asm("func_0014df48");
 void func_0014df48(void) {
-    dk__Dbuf__clearDrawFrame(D_00349f00);
+    dk__Dbuf__clearDrawFrame(dk_dbuf_instance);
     if (D_0034a3e0 == 1) {
         func_0014e098(216);
     }
@@ -493,53 +493,53 @@ void drawbuf_build_packets(void*) asm("_Z21drawbuf_build_packetsj");
 void dbuf_build_copy_packet(void*);
 void func_00102788(u32, s32, s32, void (*)(void));
 void func_0014df48(void);
-extern u8 D_00349f00[];
+extern u8 dk_dbuf_instance[];
 extern u32 D_0032b91c;
 }
 void dk_boot_init_frame_task() asm("_Z23dk_boot_init_frame_taskv");
 void dk_boot_init_frame_task() {
-    void* a = ptr_add736(D_00349f00);
-    void* b = ptr_add752(D_00349f00);  // ptr_add752
+    void* a = ptr_add736(dk_dbuf_instance);
+    void* b = ptr_add752(dk_dbuf_instance);  // ptr_add752
     frame_set_with_offset_3(a, 1, 1, 0, 512, 448, 0, 0);
     drawbuf_set(b, 0, 216, 512, 416, 49, 112);
     store_3bytes_470(b, 0, 0, 0);  // store_3bytes_470
     store_byte_473(b, 1);  // store_byte_473
     drawbuf_build_packets(b);
-    dbuf_build_copy_packet(D_00349f00);
+    dbuf_build_copy_packet(dk_dbuf_instance);
     func_00102788(D_0032b91c, 0, 100000, func_0014df48);
 }
 }  // namespace n0014dfa8
 
 // --- 0014e088
 namespace n0014e088 {
-extern u8 D_00349f00 asm("D_00349f00");
+extern u8 dk_dbuf_instance asm("dk_dbuf_instance");
 u32 dbuf_get_instance(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17dbuf_get_instancejjjj");
 u32 dbuf_get_instance(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)&D_00349f00;
+    return (u32)&dk_dbuf_instance;
 }
 }  // namespace n0014e088
 
 // --- 0014e098, 0014e0d8
 namespace n0014e098 {
 extern u8 D_00457580 asm("D_00457580");
-extern u8 D_00349f00 asm("D_00349f00");
+extern u8 dk_dbuf_instance asm("dk_dbuf_instance");
 u32 dbuf_load_frame_fields(u32, u32, u32, u32, u32, u32, u32, u32) asm("dbuf_load_frame_fields");
 u32 gs_store_image_sync(u32, u32, u32, u32, u32, u32, u32, u32) asm("gs_store_image_sync");
 u32 ptr_add752(u32, u32, u32, u32, u32, u32, u32, u32) asm("ptr_add752");  // ptr_add752
 u32 func_0014e098(u32 a0) asm("_Z13func_0014e098j");
 u32 func_0014e098(u32 a0) {
     u32 s0 = a0;
-    u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&D_00349f00);
+    u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&dk_dbuf_instance);
     return ((u32(*)(u32, u32, u32))dbuf_load_frame_fields)(v0, (u32)&D_00457580, s0);
 }
 
 u32 func_0014e0d8(void) asm("_Z13func_0014e0d8v");
 u32 func_0014e0d8(void) {
-    u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&D_00349f00);
+    u32 v0 = ((u32(*)(u32))ptr_add752)((u32)&dk_dbuf_instance);
     return ((u32(*)(u32, u32))gs_store_image_sync)(v0, (u32)&D_00457580);
 }
 }  // namespace n0014e098
@@ -564,23 +564,23 @@ u32 dbuf_clear_image_buffer(u32 a0, u32 a1, u32 a2, u32 a3) {
 // --- 0014e140
 namespace n0014e140 {
 extern "C" {
-extern u8 D_00349f00[];
+extern u8 dk_dbuf_instance[];
 void* ptr_add752(void*);  // ptr_add752
 void store_3bytes_470(void*, u8, u8, u8) asm("_Z16store_3bytes_470jjjj");  // store_3bytes_470
 void dbuf_set_clear_color(u8 a, u8 b, u8 c) {
-    store_3bytes_470(ptr_add752(D_00349f00), a, b, c);  // store_3bytes_470
+    store_3bytes_470(ptr_add752(dk_dbuf_instance), a, b, c);  // store_3bytes_470
 }
 }
 }  // namespace n0014e140
 
 // --- 0014e198 (gap: read back the three colour bytes)
 namespace n0014e198 {
-extern u8 D_00349f00[] asm("D_00349f00");
+extern u8 dk_dbuf_instance[] asm("dk_dbuf_instance");
 void* ptr_add752(void*) asm("ptr_add752");
 void drawbuf_get_clear_color(void*, u8*, u8*, u8*) asm("drawbuf_get_clear_color");
 void func_0014e198(u8* a, u8* b, u8* c) asm("func_0014e198");
 void func_0014e198(u8* a, u8* b, u8* c) {
-    drawbuf_get_clear_color(ptr_add752(D_00349f00), a, b, c);
+    drawbuf_get_clear_color(ptr_add752(dk_dbuf_instance), a, b, c);
 }
 }  // namespace n0014e198
 
@@ -588,7 +588,7 @@ void func_0014e198(u8* a, u8* b, u8* c) {
 namespace n0014e1f0 {
 struct NoTail { ~NoTail() {} };
 struct S349 { u8 pad[736]; u8 a[16]; u8 b[480]; u8 c; };
-extern S349 D_00349f00 asm("D_00349f00");
+extern S349 dk_dbuf_instance asm("dk_dbuf_instance");
 void gsrect_init_direct_u16(u8*) asm("gsrect_init_direct_u16");
 void drawbuf_reset(u8*) asm("drawbuf_reset");
 void drawbuf_dtor(u8*) asm("_Z12drawbuf_dtorPv");
@@ -596,13 +596,13 @@ void unit_0014d680__static_init_and_destroy(s32 a, s32 b) asm("_Z38unit_0014d680
 void unit_0014d680__static_init_and_destroy(s32 a, s32 b) {
     NoTail g;
     if (b == 0xffff && a == 1) {
-        S349* s = &D_00349f00;
+        S349* s = &dk_dbuf_instance;
         gsrect_init_direct_u16(s->a);
         drawbuf_reset(s->b);
         s->c = 0x80;
     }
     if (b == 0xffff && a == 0) {
-        S349* s = &D_00349f00;
+        S349* s = &dk_dbuf_instance;
         drawbuf_dtor(s->b);
     }
 }

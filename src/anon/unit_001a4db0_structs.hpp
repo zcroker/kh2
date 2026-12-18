@@ -29,7 +29,7 @@ struct YsMassEffectMgr {
 };
 YS_CHECK_OFFSET(YsMassEffectMgr, appear_num, 0x34);
 
-// YS::PRIZE manager (global D_00350790).
+// YS::PRIZE manager (global ys_prize_instance).
 struct YsPrizeMgr {
     u8 pad_0x0[0x9f4];
     YsMassEffectMgr* mass;  // 0x9f4 walked with YS::MASSEFFECT::MANAGER::each

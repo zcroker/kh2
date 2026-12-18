@@ -255,7 +255,7 @@ void idx_load_gumi() {
 namespace n001adf00 {
 struct Ent17 { u32 f0; union { u32 flags; struct { u16 lo; u16 h6; }; }; u32 id; u32 dst; };
 extern u8 D_00350ca0[] asm("D_00350ca0");
-extern u32 D_00350c88 asm("D_00350c88");
+extern u32 idx_cd_error asm("idx_cd_error");
 Ent17* idx_find_entry(u32) asm("idx_find_entry");
 s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, s32, u32, u8*) asm("sceCdRead");
@@ -275,7 +275,7 @@ u32 idx_read_file(u32 key, u32 buf) {
             continue;
         }
         cd_sync_wait();
-        if (!(D_00350c88 = sceCdGetError())) break;
+        if (!(idx_cd_error = sceCdGetError())) break;
         cd_break_and_sync();
     }
     if (e->flags & 0x40000000) {
@@ -323,7 +323,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 extern u8 D_00350ca8[] asm("D_00350ca8");
 extern u8 D_00350ca0[] asm("D_00350ca0");
-extern s32 D_00350c88 asm("D_00350c88");
+extern s32 idx_cd_error asm("idx_cd_error");
 U1ada38IdxEntry* idx_find_entry(u32) asm("idx_find_entry");
 s32 filename_is_stream(u32) asm("filename_is_stream");
 s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
@@ -343,7 +343,7 @@ u32 idx_read_sectors(u32 fileId, u32 buf, u32 sectorOfs, u16 sectorCount)
             to_306698_arg10();
         } else {
             cd_sync_wait();
-            if ((D_00350c88 = sceCdGetError()) == 0) return sectorCount << 11;
+            if ((idx_cd_error = sceCdGetError()) == 0) return sectorCount << 11;
             cd_break_and_sync();
         }
     }
@@ -513,7 +513,7 @@ void cd_sync_wait(void) asm("cd_sync_wait");
 s32 sceCdGetError(void) asm("sceCdGetError");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
 extern u8 D_00350ca0[] asm("D_00350ca0");
-extern s32 D_00350c88 asm("D_00350c88");
+extern s32 idx_cd_error asm("idx_cd_error");
 void cd_read_retry(u32 a, u32 b, void* c) asm("cd_read_retry");
 void cd_read_retry(u32 a, u32 b, void* c) {
     for (;;) {
@@ -522,7 +522,7 @@ void cd_read_retry(u32 a, u32 b, void* c) {
             continue;
         }
         cd_sync_wait();
-        if ((D_00350c88 = sceCdGetError()) == 0) break;
+        if ((idx_cd_error = sceCdGetError()) == 0) break;
         cd_break_and_sync();
     }
 }
@@ -530,7 +530,7 @@ void cd_read_retry(u32 a, u32 b, void* c) {
 
 // ---- 001ae590 from src/anon/auto80_199_queue.cpp
 namespace n001ae590 {
-extern u32 D_00350c88 asm("D_00350c88");
+extern u32 idx_cd_error asm("idx_cd_error");
 void cd_search_file_retry(u32 fileInfoArg, u32 nameArg) asm("_Z20cd_search_file_retryjj");
 void cd_search_file_retry(u32 fileInfoArg, u32 nameArg) {
     u32 name = nameArg;
@@ -543,7 +543,7 @@ void cd_search_file_retry(u32 fileInfoArg, u32 nameArg) {
             if (cdvd_search_file_layer0(fileInfo, name) == searchOk) {
                 return;
             }
-            D_00350c88 = sceCdGetError();
+            idx_cd_error = sceCdGetError();
         }
         bd_gs_sync_v();
     }
@@ -644,7 +644,7 @@ void cd_sync_wait(void) asm("cd_sync_wait");
 s32 sceCdGetError(void) asm("sceCdGetError");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
 extern u8 D_00350ca8 asm("D_00350ca8");
-extern s32 D_00350c88 asm("D_00350c88");
+extern s32 idx_cd_error asm("idx_cd_error");
 u32 idx_read_sync(S1ae* s, u8* buf, u32 size) asm("idx_read_sync");
 u32 idx_read_sync(S1ae* s, u8* buf, u32 size) {
     u32 n = (size + 2047) >> 11;
@@ -655,8 +655,8 @@ u32 idx_read_sync(S1ae* s, u8* buf, u32 size) {
             continue;
         }
         cd_sync_wait();
-        D_00350c88 = sceCdGetError();
-        if (!D_00350c88) break;
+        idx_cd_error = sceCdGetError();
+        if (!idx_cd_error) break;
         cd_break_and_sync();
     }
     s->pos += n << 11;
@@ -693,13 +693,13 @@ void idx_read_async(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e)
 // ---- 001ae990 from src/anon/tiny.cpp
 namespace n001ae990 {
 u32 cd_get_last_error(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17cd_get_last_errorjjjj");
-extern u32 D_00350c88 asm("D_00350c88");
+extern u32 idx_cd_error asm("idx_cd_error");
 u32 cd_get_last_error(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return D_00350c88;
+    return idx_cd_error;
 }
 }  // namespace n001ae990
 

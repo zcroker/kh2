@@ -44,7 +44,7 @@ extern s32 D_00351ec8;
 extern s32 sa_event_heap_size;
 extern s32 D_0035eb34;
 extern s32 yi_vibration_active;
-extern s32 D_01dae680;
+extern s32 yi_vibration_task_state;
 extern s32 D_0035f118;
 extern s32 selector_data;
 extern u8 D_0035f120;

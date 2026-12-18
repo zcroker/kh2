@@ -684,7 +684,7 @@ struct Pair { Q a; Q b; };
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 namespace g00161c88 {
-extern u32 D_0034c774 asm("D_0034c774");
+extern u32 dk_camera_crossfade_task asm("dk_camera_crossfade_task");
 extern u32 D_0034c778 asm("D_0034c778");
 extern u8 D_0034c771 asm("D_0034c771");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
@@ -702,7 +702,7 @@ void f(Fade* o) {
         dk__Camera__createSingleCameraTask();
         TASK__kill(o);
         D_0034c778 = 0;
-        D_0034c774 = 0;
+        dk_camera_crossfade_task = 0;
         return;
     }
     s32 a = (s32)(t * o->k);
@@ -717,7 +717,7 @@ void f(Fade* o) {
 
 // 00161d48 (was gap)
 namespace g00161d48 {
-extern u32 D_0034c774 asm("D_0034c774");
+extern u32 dk_camera_crossfade_task asm("dk_camera_crossfade_task");
 extern u8 D_0034c770 asm("D_0034c770");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void TASK__kill(void*) asm("TASK__kill");
@@ -734,16 +734,16 @@ void f(Fade* o) {
     if (o->t <= 0.0f) {
         D_0034c770 = 0;
         TASK__kill(o);
-        D_0034c774 = 0;
+        dk_camera_crossfade_task = 0;
     }
 }
 }  // namespace g00161d48
 
 // 00161de0 (was gap)
 namespace g00161de0 {
-extern u32 D_0034c774 asm("D_0034c774");
+extern u32 dk_camera_crossfade_task asm("dk_camera_crossfade_task");
 void f(void) asm("func_00161de0");
-void f(void) { D_0034c774 = 0; }
+void f(void) { dk_camera_crossfade_task = 0; }
 }  // namespace g00161de0
 
 // 00161df0 (was src/anon/batch_w1814_nsa.cpp)
@@ -751,7 +751,7 @@ namespace n00161df0 {
 struct W1814Obj { u32 pad0; f32 f4; f32 f8; f32 fc; s32 m10; u8 pad[0x1c]; void* cb30; };
 struct W1814Arg { u32 pad0; f32 f4; u32 pad8; u32 padc; s32 m10; };
 struct W1814Cur { u32 pad0; s32 id; };
-extern W1814Obj* D_0034c774 asm("D_0034c774");
+extern W1814Obj* dk_camera_crossfade_task asm("dk_camera_crossfade_task");
 void TASK__kill(void*) asm("TASK__kill");
 void to_1025f8(s32, W1814Obj*) asm("to_1025f8");
 W1814Obj* func_00102c18(s32, s32, void*) asm("func_00102c18");
@@ -765,8 +765,8 @@ void func_00161de0(void) asm("func_00161de0");
 /*TARGET 00161df0*/
 void dk__Camera__crossFadeStartTask(W1814Arg* a) asm("dk__Camera__crossFadeStartTask");
 void dk__Camera__crossFadeStartTask(W1814Arg* a) {
-    if (D_0034c774 != 0) {
-        to_1025f8(func_00102c80()->id, D_0034c774);
+    if (dk_camera_crossfade_task != 0) {
+        to_1025f8(func_00102c80()->id, dk_camera_crossfade_task);
         task_kill_group5();
     }
     if (a->m10 == 0) {
@@ -774,9 +774,9 @@ void dk__Camera__crossFadeStartTask(W1814Arg* a) {
         dk__Camera__createMultiCameraTask();
     }
     W1814Obj* o;
-    if (a->m10 == 1) D_0034c774 = o = func_00102c18(1, 0x16007, (void*)func_00161d48);
-    else D_0034c774 = o = func_00102c18(1, 0x16007, (void*)func_00161c88);
-    D_0034c774->cb30 = (void*)func_00161de0;
+    if (a->m10 == 1) dk_camera_crossfade_task = o = func_00102c18(1, 0x16007, (void*)func_00161d48);
+    else dk_camera_crossfade_task = o = func_00102c18(1, 0x16007, (void*)func_00161c88);
+    dk_camera_crossfade_task->cb30 = (void*)func_00161de0;
     f32 f = a->f4;
     o->f4 = f;
     o->f8 = f;
@@ -790,14 +790,14 @@ void dk__Camera__crossFadeStartTask(W1814Arg* a) {
 namespace n00161ee8 {
 extern u8 D_0034c770 asm("D_0034c770");
 extern u8 D_0034c771 asm("D_0034c771");
-extern u32 D_0034c774 asm("D_0034c774");
+extern u32 dk_camera_crossfade_task asm("dk_camera_crossfade_task");
 extern u32 D_0034c778 asm("D_0034c778");
 /*TARGET 00161ee8*/
 void dk__Camera__crossFadeInit(void) asm("dk__Camera__crossFadeInit");
 void dk__Camera__crossFadeInit(void) {
     D_0034c770 = 0;
     D_0034c771 = 0;
-    D_0034c774 = 0;
+    dk_camera_crossfade_task = 0;
     D_0034c778 = 0;
 }
 }  // namespace n00161ee8

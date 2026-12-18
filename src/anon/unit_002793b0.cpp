@@ -285,8 +285,8 @@ void Tz__CmAbility__SortAbilityInfo(void)
 namespace n00279cd8 {
 typedef unsigned char u8;
 typedef signed int s32;
-extern s32 D_0035ef64 asm("D_0035ef64");
-extern s32 D_0035ef68 asm("D_0035ef68");
+extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
+extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern s32 D_0035ef6c asm("D_0035ef6c");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 u8 *func_00257770(void) asm("func_00257770");
@@ -314,14 +314,14 @@ void Tz__CmAbility__CreateTopList(void)
   u8 *base = func_00257770();
   dk_obj2d_is_registered(base);
   u8 *p = base;
-  func_0028d8c0(base, 30013, D_0035ef68, D_0035ef64, camp_menu_lay, 140, 141, 100);
+  func_0028d8c0(base, 30013, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 140, 141, 100);
   do
   {
     u8 *a = p + 13840;
     u8 *q = p + 13864;
     u8 *b = p + 3376;
     new_var = 1;
-    func_0028d980(a, 30014, D_0035ef68, D_0035ef64, camp_menu_lay, 150, -new_var, -new_var, 100);
+    func_0028d980(a, 30014, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 150, -new_var, -new_var, 100);
     s32 w = func_0023aa98(q);
     s32 h = func_0023aa78(q);
     s32 x = func_0023aa18(q);
@@ -332,7 +332,7 @@ void Tz__CmAbility__CreateTopList(void)
     func_0028dcc0(a, base);
     func_00139688(a);
     func_00139620(a);
-    func_0028d980(b, 30015, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(0), -new_var, -new_var, 100);
+    func_0028d980(b, 30015, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, func_00257140(0), -new_var, -new_var, 100);
     func_0028dcc0(b, a);
     func_00138c68(b, x, y);
     func_00139620(b);

@@ -962,7 +962,7 @@ void ryj__PAX__update_se_pos(RyjPaxObj* p) {
 
 // 001e0128 (was src/anon/batch_w10.cpp)
 namespace n001e0128 {
-extern void** D_01d9e340 asm("D_01d9e340");
+extern void** pax_heap asm("pax_heap");
 /*TARGET 001e0128*/
 // 0x001dc7e8: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -970,7 +970,7 @@ void* pax_heap_alloc_2(void* a) asm("pax_heap_alloc_2");
 // 0x001dc7e8: definition moved into src/anon/unit_001dbfd8.cpp
 
 void* pax_heap_alloc_2(void* a) {
-    void** o = D_01d9e340;
+    void** o = pax_heap;
     return (*(void* (**)(void*, void*, s32))*o)(o, a, 0);
 }
 }  // namespace n001e0128
@@ -980,14 +980,14 @@ namespace n001e0158 {
 typedef void (*VFnP)(void*, void*);
 // Heap object whose first word is its vtable (slot 1 = free).
 struct VHeap { VFnP* vt; };
-extern VHeap* D_01d9e340 asm("D_01d9e340");
+extern VHeap* pax_heap asm("pax_heap");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 // 0x001dcfb0: definition moved into src/anon/unit_001dbfd8.cpp
 
 /*TARGET 001e0158*/
 void pax_heap_free_1(void* a) asm("pax_heap_free_1");
 void pax_heap_free_1(void* a) {
-    VHeap* o = D_01d9e340;
+    VHeap* o = pax_heap;
     o->vt[1](o, a);
 }
 }  // namespace n001e0158
@@ -998,23 +998,23 @@ namespace n001e0188 {
 
 // Object whose first word is a vtable pointer.
 struct VObj { void** vt; };
-extern VObj* D_01d9e340 asm("D_01d9e340");
+extern VObj* pax_heap asm("pax_heap");
 /*TARGET 001e0188*/
 u32 pax_heap_alloc_3(u32 a) asm("pax_heap_alloc_3");
 u32 pax_heap_alloc_3(u32 a) {
-    VObj* o = D_01d9e340;
+    VObj* o = pax_heap;
     return ((u32 (*)(VObj*, u32, u32))o->vt[0])(o, a, 0);
 }
 }  // namespace n001e0188
 
 // 001e01b8 (was src/anon/batch_w7.cpp)
 namespace n001e01b8 {
-extern u32 D_01d9e340 asm("D_01d9e340");
+extern u32 pax_heap asm("pax_heap");
 struct VObj { void** vtbl; };
 /*TARGET 001e01b8*/
 void pax_heap_free_2(u32 a0) asm("pax_heap_free_2");
 void pax_heap_free_2(u32 a0) {
-    VObj* o = (VObj*)D_01d9e340;
+    VObj* o = (VObj*)pax_heap;
     ((void (*)(VObj*, u32))o->vtbl[1])(o, a0);
 }
 }  // namespace n001e01b8

@@ -285,7 +285,7 @@ u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 namespace n0023cdb8 {
 extern s32 D_0035eb34 asm("D_0035eb34");
 extern s32 yi_vibration_active asm("yi_vibration_active");
-extern s32 D_01dae680 asm("D_01dae680");
+extern s32 yi_vibration_task_state asm("yi_vibration_task_state");
 /*TARGET 0023cdb8*/
 // 0x002282d8: definition moved into src/anon/unit_00224780.cpp
 
@@ -295,15 +295,15 @@ void YI__VIBRATION__Reset(void) asm("YI__VIBRATION__Reset");
 void YI__VIBRATION__Reset(void) {
     D_0035eb34 = 1;
     yi_vibration_active = 0;
-    D_01dae680 = 0;
+    yi_vibration_task_state = 0;
 }
 }  // namespace n0023cdb8
 
 // 0023cdd8 (was gap)
 namespace n0023cdd8 {
-extern s32 D_01dae680 asm("D_01dae680");
+extern s32 yi_vibration_task_state asm("yi_vibration_task_state");
 void func_0023cdd8(void) asm("func_0023cdd8");
-void func_0023cdd8(void) { D_01dae680 = 0; }
+void func_0023cdd8(void) { yi_vibration_task_state = 0; }
 }  // namespace n0023cdd8
 
 // 0023cde8 (was src/anon/batch_wcx2.cpp)
@@ -333,7 +333,7 @@ extern s32 D_0035eb18[2] asm("D_0035eb18");
 extern s32 yi_vibration_active asm("yi_vibration_active");
 extern s32 yi_vibration_timer asm("yi_vibration_timer");
 extern s32 yi_vibration_length asm("yi_vibration_length");
-extern s32 D_01dae680 asm("D_01dae680");
+extern s32 yi_vibration_task_state asm("yi_vibration_task_state");
 s32 func_00102c80(void) asm("func_00102c80");
 Th49* func_00104190(void) asm("func_00104190");
 void GAME_MODE__getExecMode(s32*) asm("GAME_MODE__getExecMode");
@@ -359,12 +359,12 @@ s32 YI__VIBRATION__Create(Hdr49* h)
             if (yi_vibration_length < *p) yi_vibration_length = *p;
         }
     }
-    if (D_01dae680) return 1;
+    if (yi_vibration_task_state) return 1;
     Thr49* t = 0;
     s32 cur[4];
     s32 a = func_00102c80();
     Th49* b = func_00104190();
-    D_01dae680 = 1;
+    yi_vibration_task_state = 1;
     GAME_MODE__getExecMode(cur);
     if (cur[0] == a) t = func_00102c18__79184(0, 15000, (void*)func_0023cf60);
     else if (cur[0] == (s32)b) t = func_00102788(b->id, 0, 15000, (void*)func_0023cf60);
@@ -375,14 +375,14 @@ s32 YI__VIBRATION__Create(Hdr49* h)
 
 // 0023cf60 (was gap)
 namespace n0023cf60 {
-extern s32 D_01dae680 asm("D_01dae680");
+extern s32 yi_vibration_task_state asm("yi_vibration_task_state");
 extern s32 yi_vibration_active asm("yi_vibration_active");
 void YI__VIBRATION__Management(void*) asm("YI__VIBRATION__Management");
 void TASK__kill(void*) asm("TASK__kill");
 void func_0023cf60(void* p) asm("func_0023cf60");
 void func_0023cf60(void* p) {
     YI__VIBRATION__Management(p);
-    if (D_01dae680 == 2 || yi_vibration_active == 0) TASK__kill(p);
+    if (yi_vibration_task_state == 2 || yi_vibration_active == 0) TASK__kill(p);
 }
 }  // namespace n0023cf60
 

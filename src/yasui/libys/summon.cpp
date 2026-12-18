@@ -3,11 +3,11 @@
  * What it does in the game: creates the summon object, runs the start / appear / leave threads
  * (the party members step out, the summon appears, then everyone returns), counts summons for
  * the battle report and adds Drive time, and handles the Tinker Bell and Genie special cases.
- * Main class: the summon object (YS__SUMMON__SUMMON ctor, summon_obj_dtor/delete; vtable D_00351e18
+ * Main class: the summon object (YS__SUMMON__SUMMON ctor, summon_obj_dtor/delete; vtable ys_summon_vtable
  * in .data), YS__BTLOBJ__VTABLE_SUMMON__add_hp. Key functions: summon_begin, YS__SUMMON__Start/
  * Appear/Stop/EndThread/Init/IsPlayEvent, SUMMON_Read, SUMMON::IsTinkExist/LeaveTink/
  * MakeGenieFormList, YS__SUMMON__get_tink_msg/pick_rand.
- * Globals: ys_summon_objs (the two summon objects), summon_mode, D_01d49970 (seen flags).
+ * Globals: ys_summon_objs (the two summon objects), summon_mode, ys_summon_seen_flags (seen flags).
  * Connections: YS::SACRIFICE (allies leave and return, sacrifice.cpp), YS::SUMMON_TABLE and
  * YS::LIMIT_TABLE (data), YS::MISSION flags, YS::SHEET (Drive time), YS::BATTLE_REPORT,
  * Tz::Config (summon effect option), YS::MOTION, the task manager for the threads.
@@ -16,8 +16,8 @@
 #include "summon_obj.h"
 
 // YS::SUMMON (0x1c7f10-0x1c8d80): the summon object (C2/C1 ctor, D2/D1/D0 dtors; its vtable
-// D_00351e18 stays retail .data), the summon start / appear / leave threads and the summon
-// state: ys_summon_objs (the two summon objects), summon_mode (mode), D_01d49970 (seen flags).
+// ys_summon_vtable stays retail .data), the summon start / appear / leave threads and the summon
+// state: ys_summon_objs (the two summon objects), summon_mode (mode), ys_summon_seen_flags (seen flags).
 // The data stays where it is (no definitions here); the static initialiser 0x1c8d40 and its
 // _GLOBAL__I_ stub 0x1c8d60 are plain functions, so the retail .ctors entry stays.
 
@@ -35,12 +35,12 @@ struct Vq {
 } __attribute__((aligned(16)));
 
 extern "C" {
-extern u8 D_00351e18[];
+extern u8 ys_summon_vtable[];
 extern u8 kn_friend_vtable[];
 extern u8 ys_friend_vtable[];
 extern YsSumObj* ys_summon_objs[2];
 extern s32 summon_mode;
-extern u32 D_01d49970[];
+extern u32 ys_summon_seen_flags[];
 extern YsSumGlobal save_data;
 extern u32 D_00351214;
 extern u8* D_00351e08;
@@ -126,7 +126,7 @@ extern "C" {
 void summon_obj_ctor(YsSumObj* o, u32 model, void* pos, f32 ang)
 {
     kn__Friend__Friend_2(o);
-    o->vt = (u32)D_00351e18;
+    o->vt = (u32)ys_summon_vtable;
     o->flags_588 |= 0x400000;
     o->flags_768 &= ~0x10;
     s32 i;
@@ -141,7 +141,7 @@ void summon_obj_ctor(YsSumObj* o, u32 model, void* pos, f32 ang)
 void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang)
 {
     kn__Friend__Friend_2(o);
-    o->vt = (u32)D_00351e18;
+    o->vt = (u32)ys_summon_vtable;
     o->flags_588 |= 0x400000;
     o->flags_768 &= ~0x10;
     s32 i;
@@ -170,7 +170,7 @@ struct SumObj : SumBase2 {
     __attribute__((always_inline)) ~SumObj()
     {
         s32 i, n;
-        vt = (u32)D_00351e18;
+        vt = (u32)ys_summon_vtable;
         n = 0;
         for (i = 0; i < 2; i++) {
             if (ys_summon_objs[i]) {
@@ -317,9 +317,9 @@ s32 YS__SUMMON__IsPlayEvent(u32 id, YsSumObj* o)
     s32 play = 0;
     switch (Tz__Config__GetSummonEffect(id)) {
     case 1: play = 1; break;
-    case 2: play = (D_01d49970[id >> 5] & (1 << (id & 31))) == 0; break;
+    case 2: play = (ys_summon_seen_flags[id >> 5] & (1 << (id & 31))) == 0; break;
     }
-    if (play) D_01d49970[id >> 5] |= 1 << (id & 31);
+    if (play) ys_summon_seen_flags[id >> 5] |= 1 << (id & 31);
     return play;
 }
 
@@ -409,7 +409,7 @@ u32 func_001c8ac0(void)
 // 0x1c8ac8: clear the seen flags.
 void func_001c8ac8(void)
 {
-    D_01d49970[0] = 0;
+    ys_summon_seen_flags[0] = 0;
 }
 
 }  // extern "C"
@@ -492,7 +492,7 @@ void YS__SUMMON__Stop(void)
 void w1c8d40(u32 a, u32 b, u32, u32) asm("_Z32YS__SUMMON__static_init_destructjjjj");
 void w1c8d40(u32 a, u32 b, u32, u32)
 {
-    if (b == 0xffff && a == 1) D_01d49970[0] = 0;
+    if (b == 0xffff && a == 1) ys_summon_seen_flags[0] = 0;
 }
 
 u32 w1c8d40_r(u32, u32, u32, u32) asm("_Z32YS__SUMMON__static_init_destructjjjj");

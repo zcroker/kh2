@@ -450,8 +450,8 @@ struct Big26c { u8 p0[0xee8]; Item26c items[5]; u8 a[0x80]; u8 b[0x80]; };
 extern "C" Big26c* cm_party_work;
 extern Big26c* D_f0f4b asm("cm_party_work");
 extern u8* cm_top_seq asm("cm_top_seq");
-extern s32 D_0035ef68 asm("D_0035ef68");
-extern s32 D_0035ef64 asm("D_0035ef64");
+extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern const s16 D_00373848[] asm("D_00373848");
 extern s32 D_0037383c asm("D_0037383c");
@@ -483,7 +483,7 @@ void cmparty_setup_member_change_confirm(void)
     o = cm_top_seq;
     n = func_0023aa78(o + 24);
     for (i = 0; i < 3; i++) {
-        func_0028d980(&cm_party_work->items[i], 30023, D_0035ef68, D_0035ef64, camp_menu_lay, D_00373848[i], -1, -1, 0);
+        func_0028d980(&cm_party_work->items[i], 30023, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_00373848[i], -1, -1, 0);
         func_00138c68(&cm_party_work->items[i], 0, n);
         setState26c(&cm_party_work->items[i]);
         func_0028dcc0(&cm_party_work->items[i], o);
@@ -493,7 +493,7 @@ void cmparty_setup_member_change_confirm(void)
     i = 3;
     do {
         s32 a = D_0037383c, c = D_00373840; s32 v = i != 3 ? c : a;
-        func_0028d980(&cm_party_work->items[i], 30023, D_0035ef68, D_0035ef64, camp_menu_lay, D_00373848[i], -1, v, 0);
+        func_0028d980(&cm_party_work->items[i], 30023, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_00373848[i], -1, v, 0);
         func_0028dcc0(&cm_party_work->items[i], &cm_party_work->items[j]);
         setState26c(&cm_party_work->items[i]);
         i++; j++;
@@ -679,8 +679,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
     return r;
 }
 extern u8* cm_party_work asm("cm_party_work");
-extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035ef64 asm("D_0035ef64");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 u32 func_00256b68(s32) asm("func_00256b68");
@@ -702,7 +702,7 @@ void Tz__CmParty__UpdateTopSelActive(u32 w, u8 sync)
     u32 a, b;
     if (Tz__MenuCursor__isExist(w)) {
         if (!busy) {
-            func_0028d8c0(cm_party_work, 30015, D_0035ef68, D_0035ef64, camp_menu_lay, 317, -1, 0);
+            func_0028d8c0(cm_party_work, 30015, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 317, -1, 0);
             func_0028dcc0(cm_party_work, snd);
             func_00138c78(((DkSprite*)func_0028d0e0(w))->parent, &a, &b);
             func_00138c68(cm_party_work, a, b);

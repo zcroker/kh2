@@ -528,7 +528,7 @@ void _ZN2YS3ACT5clearEv(u32 a0) asm("_ZN2YS3ACT5clearEv");
  u32 _ZN2YS3ACT4pushEPc(...) asm("_ZN2YS3ACT4pushEPc");
  u32 _ZN2YS3ACT8is_existEPKc(...) asm("_ZN2YS3ACT8is_existEPKc");
 void _ZN2YS3ACT7requestEPKc(u32 a0, u32 a1) asm("_ZN2YS3ACT7requestEPKc");
-extern u8 D_01c608c0 asm("D_01c608c0");
+extern u8 ys_act_shout_list asm("ys_act_shout_list");
 
 }
 
@@ -2346,7 +2346,7 @@ void ys_act_add_shout(void* a, void* b) { act_shout_list_add(b, (void*)YS_ACT(a)
 namespace src54 {
 
 struct E12_1c608c0 { s32 a; s32 b; f32 c; };
-extern E12_1c608c0 D_01c608c0[64] asm("D_01c608c0");
+extern E12_1c608c0 ys_act_shout_list[64] asm("ys_act_shout_list");
 
 }
 
@@ -2355,7 +2355,7 @@ namespace src54 {
 void act_shout_list_add(s32 a, s32 b, f32 c) asm("act_shout_list_add");
 void act_shout_list_add(s32 a, s32 b, f32 c) {
     s32 i = 0;
-    E12_1c608c0* e = D_01c608c0;
+    E12_1c608c0* e = ys_act_shout_list;
     do {
         if (e->a == 0) { e->a = a; e->b = b; e->c = c; return; }
         i++; e++;
@@ -2397,7 +2397,7 @@ namespace w100_a11 {
 struct E11 { u32 a; u32 b; f32 t; }; }
 namespace src56 {
 }
-namespace w100_a11 { extern E11 D_01c608c0[64] asm("D_01c608c0"); }
+namespace w100_a11 { extern E11 ys_act_shout_list[64] asm("ys_act_shout_list"); }
 namespace src56 {
 }
 namespace w100_a11 { extern u32 rand_state asm("rand_state"); }

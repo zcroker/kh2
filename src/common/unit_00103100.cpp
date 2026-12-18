@@ -5,7 +5,7 @@
 
 namespace g00103100 {
 extern "C" {
-extern s32 D_003a6a50 asm("D_003a6a50");
+extern s32 menu_current_id asm("menu_current_id");
 extern u8 D_0032ba30 asm("D_0032ba30");
 extern void* menu_allocator asm("menu_allocator");
 struct MODE { u32 f0; u32 task; };
@@ -33,7 +33,7 @@ void func_00103100(void)
         MENU__CreateAllocator(0, 0);
     }
     D_0032b9e8.task = func_001031b0();
-    cur = D_003a6a50;
+    cur = menu_current_id;
     if ((u32)(cur - 100) >= 800) {
         Tz__CampMenu__Init(menu_lookup_table_id(cur));
     } else {

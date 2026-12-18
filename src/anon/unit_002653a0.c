@@ -20,8 +20,8 @@ void w1967_getSeqXYOff(void*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void w1967_resetSeqAlpha(void*) asm("_ZN2dk5Obj2D17resetSeqAlphaOnlyEv");
 s32 w1967_GetFontColor(s32) asm("_ZN2Tz5CmTop18GetFontColorSeqNumEi");
 void w1967_setOffsetPos(void*, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
-extern s32 D_0035ef64;
-extern s32 D_0035ef68;
+extern s32 camp_menu_lay_unit_seq;
+extern s32 camp_menu_lay_unit_image;
 extern s32 D_0035ef6c;
 extern s32 camp_menu_lay;
 extern s32 cm_stat_work;
@@ -34,12 +34,12 @@ void Tz__CmStat__CreateTopList(void) {
     s16 c;
     u8* p;
     w1967_call4(base);
-    w1967_CreateFade(base, 30013, D_0035ef68, D_0035ef64, camp_menu_lay, 140, 141, 0);
+    w1967_CreateFade(base, 30013, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 140, 141, 0);
     c = D_00373500;
     p = base;
     for (i = 0; i < 20; i++, p += 436) {
         s32 x, y;
-        w1967_CurCreate(p + 13840, 30014, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, -1, 0);
+        w1967_CurCreate(p + 13840, 30014, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, c, -1, -1, 0);
         w1967_GetParamEx(p + 13864);
         w1967_GetParamCr(p + 13864);
         x = w1967_GetParamX(p + 13864);
@@ -49,7 +49,7 @@ void Tz__CmStat__CreateTopList(void) {
         w1967_getParentSeqAlpha(p + 13840);
         w1967_getSeqXYOff(p + 13840);
         w1967_resetSeqAlpha(p + 13840);
-        w1967_CurCreate(p + 24304, 30015, D_0035ef68, D_0035ef64, camp_menu_lay, w1967_GetFontColor(2), -1, -1, 0);
+        w1967_CurCreate(p + 24304, 30015, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, w1967_GetFontColor(2), -1, -1, 0);
         w1967_Attach(p + 24304, p + 13840);
         w1967_getSeqXYOff(p + 24304);
         w1967_resetSeqAlpha(p + 24304);

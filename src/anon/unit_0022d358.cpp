@@ -65,10 +65,10 @@ void sa__EVENT__system_start(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; 
 
 // 0022d3b8 (was src/anon/tiny_more2.cpp)
 namespace n0022d3b8 {
-extern u32 D_0035de28 asm("D_0035de28");
+extern u32 sa_event_end_frame asm("sa_event_end_frame");
 /*TARGET 0022d3b8*/
 void sa__EVENT__seq_event_end_frame(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z30sa__EVENT__seq_event_end_framejjjj");
-void sa__EVENT__seq_event_end_frame(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; s32 v=((EvCmd*)a0)->start_id; D_0035de28=(u32)v; }
+void sa__EVENT__seq_event_end_frame(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; s32 v=((EvCmd*)a0)->start_id; sa_event_end_frame=(u32)v; }
 }  // namespace n0022d3b8
 
 // 0022d3c8 (was src/anon/auto80_199_queue.cpp)

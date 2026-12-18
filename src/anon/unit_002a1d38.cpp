@@ -44,15 +44,15 @@ extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern T2a1d38* jm_diagram_work asm("jm_diagram_work");
 struct G1 { s32 dc; u8 e0; };
-extern G1 D_0035f5dc asm("D_0035f5dc");
-extern u8 D_0035f5e0 asm("D_0035f5e0");
+extern G1 jm_diagram_layfile asm("jm_diagram_layfile");
+extern u8 jm_diagram_file_requested asm("jm_diagram_file_requested");
 extern S2a1d38 D_00374b60[] asm("D_00374b60");
 /*TARGET 002a1d38*/
 void Tz__JmDiagram__UpdateGra(void) asm("Tz__JmDiagram__UpdateGra");
 // Per-entry setup loop: plain for loop with indexed p/q (loop strength reduction builds the pointers).
 void Tz__JmDiagram__UpdateGra(void) {
     u8* w = func_002766d0();
-    if (D_0035f5e0 == 0) return;
+    if (jm_diagram_file_requested == 0) return;
     if (dk_obj2d_is_registered(w + 0x4398)) return;
     s32 k = tz_menu_priority + 3;
     s32 m = func_0023c4b8(func_0023f1b0(jiminy_layout), 0);
@@ -61,7 +61,7 @@ void Tz__JmDiagram__UpdateGra(void) {
         u8* p = w + i * 0x198;
         u8* q = w + 0xdca0 + i * 0x1a0;
         u8* o = p + 0x4398;
-        YI__IMAGE__Init(q, func_0023f988(D_0035f5dc.dc, jmdiagram_info3_entry(jm_diagram_work->e[i].id)[1]));
+        YI__IMAGE__Init(q, func_0023f988(jm_diagram_layfile.dc, jmdiagram_info3_entry(jm_diagram_work->e[i].id)[1]));
         bool on = 1; *(bool*)(q + 400) = on;
         dk__Sprite__create(o, k, m, q, D_00374b60[idx].a, 0);
         ((DkSprite*)(p + 0x4398))->sq_num = D_00374b60[idx].c;

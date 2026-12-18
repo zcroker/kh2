@@ -1004,8 +1004,8 @@ namespace n00252760 {
 // ---- 00252760
 void func_00287b18(u32, u32) asm("func_00287b18");
 union UG_00252760 { u32 i; u16 h; u8* p; };
-extern UG_00252760 D_0035ee9c_2760 asm("D_0035ee9c");
-extern UG_00252760 D_0035eea0_2760 asm("D_0035eea0");
+extern UG_00252760 D_0035ee9c_2760 asm("alca_lay_list");
+extern UG_00252760 D_0035eea0_2760 asm("alca_lay_list_count");
 extern UG_00252760 D_0035eea4_2760 asm("alca_layout");
 extern UG_00252760 D_0035eea8_2760 asm("D_0035eea8");
 extern u8* D_00347f80_2760 asm("dk_obj2d_heap");
@@ -1040,10 +1040,10 @@ namespace n00252810 {
 /*TARGET 00252810*/
 void Tz__ALCA__Exit(void) asm("_Z14Tz__ALCA__Exitv");
 void Tz__ALCA__Exit(void) {
-    u32 p = D_0035ee9c;
+    u32 p = alca_lay_list;
     if (p != 0) {
         func_00106450(p);
-        D_0035ee9c = 0;
+        alca_lay_list = 0;
     }
 
     p = D_0035eea8;
@@ -1089,7 +1089,7 @@ namespace n00252900 {
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u32* alca_layout asm("alca_layout");
-extern s16* D_0035ee9c asm("D_0035ee9c");
+extern s16* alca_lay_list asm("alca_lay_list");
 void Tz__ALCA__SetLayList() asm("Tz__ALCA__SetLayList");
 u32* menu_alloc_caller(u32) asm("menu_alloc_caller");
 void func_0031a838(u32*) asm("func_0031a838");
@@ -1111,7 +1111,7 @@ void Tz__ALCA__PauseThread() {
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p + 6);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(p + 12);  // obj_ctor_36eae8
     alca_layout = p;
-    Tz__MenuUtil__CreateLay(p, 30002, 0, 0, D_0035ee9c[0], D_0035ee9c[1], 0, 0, 0);
+    Tz__MenuUtil__CreateLay(p, 30002, 0, 0, alca_lay_list[0], alca_lay_list[1], 0, 0, 0);
     Tz__Layout__SetImageCache(alca_layout);
     Tz__ALCA__ChgMode();
 }
@@ -1123,28 +1123,28 @@ u32 func_00103570(void) asm("func_00103570");
 s16* func_001063f0(u32, u32) asm("func_001063f0");
 s32 func_001a6d08(s16) asm("func_001a6d08");
 union P252 { s16* p; u32 u; s16 h; };
-extern P252 D_0035ee9c asm("D_0035ee9c");
-extern s16 D_0035eea0 asm("D_0035eea0");
+extern P252 alca_lay_list asm("alca_lay_list");
+extern s16 alca_lay_list_count asm("alca_lay_list_count");
 extern u16* alca_table[] asm("alca_table");
 extern s16 D_003726a8[] asm("D_003726a8");
 /*TARGET 002529a8*/
 void Tz__ALCA__SetLayList(void) asm("Tz__ALCA__SetLayList");
 void Tz__ALCA__SetLayList(void) {
     s32 i;
-    D_0035ee9c.p = func_001063f0(24, func_00103570());
-    for (i = 0; i < 12; i++) D_0035ee9c.p[i] = -1;
-    D_0035ee9c.p[0] = 0;
+    alca_lay_list.p = func_001063f0(24, func_00103570());
+    for (i = 0; i < 12; i++) alca_lay_list.p[i] = -1;
+    alca_lay_list.p[0] = 0;
     s32 n = 1;
     for (i = 0; i < 3; i++) {
         if (func_001a6d08(D_003726a8[i])) {
             u16* t = alca_table[i];
-            D_0035ee9c.p[n++] = t[0];
-            D_0035ee9c.p[n++] = t[2];
-            D_0035ee9c.p[n++] = t[1];
+            alca_lay_list.p[n++] = t[0];
+            alca_lay_list.p[n++] = t[2];
+            alca_lay_list.p[n++] = t[1];
         }
     }
-    D_0035ee9c.p[n++] = 1;
-    D_0035eea0 = n;
+    alca_lay_list.p[n++] = 1;
+    alca_lay_list_count = n;
 }
 }  // namespace n002529a8
 
@@ -1251,8 +1251,8 @@ void Tz__ALCA__Control(void) {
 // 00252ce0 (was src/anon/batch_wcx.cpp)
 namespace n00252ce0 {
 extern u8* alca_layout asm("alca_layout");
-extern s16 D_0035eea0 asm("D_0035eea0");
-extern s16* D_0035ee9c asm("D_0035ee9c");
+extern s16 alca_lay_list_count asm("alca_lay_list_count");
+extern s16* alca_lay_list asm("alca_lay_list");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 func_0023f100(u8*) asm("func_0023f100");
 s32 func_0023f0c0(u8*) asm("func_0023f0c0");
@@ -1265,8 +1265,8 @@ void Tz__ALCA__SetNextLay(void)
     if (func_0023f100(alca_layout) != -1) return;
     s32 v = func_0023f0c0(alca_layout);
     s32 r = -1;
-    for (s32 i = 0; i < D_0035eea0; i++) {
-        if (v == D_0035ee9c[i]) { r = D_0035ee9c[i + 1]; break; }
+    for (s32 i = 0; i < alca_lay_list_count; i++) {
+        if (v == alca_lay_list[i]) { r = alca_lay_list[i + 1]; break; }
     }
     if (r >= 0) Tz__Layout__setNextNum(alca_layout, r);
 }
@@ -1306,8 +1306,8 @@ void Tz__ALCA__ChgMode(void) {
 // 00252e50 (was src/anon/batch_wcx2.cpp)
 namespace n00252e50 {
 extern u32 alca_layout asm("alca_layout");
-extern s16 D_0035eea0 asm("D_0035eea0");
-extern s16* D_0035ee9c asm("D_0035ee9c");
+extern s16 alca_lay_list_count asm("alca_lay_list_count");
+extern s16* alca_lay_list asm("alca_lay_list");
 extern u8* D_0035eea8 asm("D_0035eea8");
 s16 func_0023f0c0(u32) asm("func_0023f0c0");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -1324,19 +1324,19 @@ void Tz__ALCA__SetMess(void)
 {
     s16 v = func_0023f0c0(alca_layout);
     s32 idx = -1;
-    for (s32 i = 0; i < D_0035eea0; i++) {
-        if (v == D_0035ee9c[i]) {
+    for (s32 i = 0; i < alca_lay_list_count; i++) {
+        if (v == alca_lay_list[i]) {
             idx = i;
             break;
         }
     }
-    if (idx == D_0035eea0 - 2) {
+    if (idx == alca_lay_list_count - 2) {
         dk_obj2d_is_registered(D_0035eea8);
         func_00138c10((Obj3*)D_0035eea8, 15);
         ((DkSprite*)D_0035eea8)->sq_num = -1;
         return;
     }
-    s32 code = idx >= D_0035eea0 - 4 ? 4101 : 4100;
+    s32 code = idx >= alca_lay_list_count - 4 ? 4101 : 4100;
     if (!dk_obj2d_is_registered(D_0035eea8)) {
         func_0028d980(D_0035eea8, 30012, 0, 0, alca_layout, 13, 14, code, 0);
         u32 x = func_0023aa98(D_0035eea8 + 24);

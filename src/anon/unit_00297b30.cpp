@@ -117,7 +117,7 @@ u32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, u32) asm("func_001063c0");
 void func_0023f800(void*) asm("func_0023f800");
 extern void* D_0035f598 asm("D_0035f598");
-extern void* D_0035f59c asm("D_0035f59c");
+extern void* jm_album_layfile asm("jm_album_layfile");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
 extern s8 D_0035f5a1 asm("D_0035f5a1");
 extern s8 D_0035f5a2 asm("D_0035f5a2");
@@ -129,7 +129,7 @@ void Tz__JmAlbum__Init(void) {
     D_0035f598 = func_001063c0(0x14, func_00103570());
     p = func_001063c0(0x1c, func_00103570());
     func_0023f800(p);
-    D_0035f59c = p;
+    jm_album_layfile = p;
     D_0035f5a0 = -1;
     D_0035f5a1 = -1;
     D_0035f5a3 = 0;
@@ -147,10 +147,10 @@ void Tz__JmAlbum__Exit(void) {
         func_00106420(D_0035f598);
         D_0035f598 = 0;
     }
-    if (D_0035f59c != 0) {
-        u32 p = D_0035f59c;
+    if (jm_album_layfile != 0) {
+        u32 p = jm_album_layfile;
         ((void (*)(u32))(((VtblV*)*(u32*)p)->f_4))(p);
-        D_0035f59c = 0;
+        jm_album_layfile = 0;
     }
     D_0035f5a0 = -1;
     D_0035f5a1 = -1;

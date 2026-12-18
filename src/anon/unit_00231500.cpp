@@ -259,7 +259,7 @@ struct W1696Key {
 struct W1696Chan { W1696Key key[2]; };
 struct W1696Player { u8 pad[0x40]; W1696Mtx mtx; };
 extern W1696Chan sa_event_channels[8] asm("sa_event_channels");
-extern s32 D_0035de28 asm("D_0035de28");
+extern s32 sa_event_end_frame asm("sa_event_end_frame");
 void dk__ObjCamera__calcDefaultView(W1696Vec* eye, W1696Vec* at) asm("dk__ObjCamera__calcDefaultView");
 W1696Proj* kn__getProjection(s32) asm("kn__getProjection");
 void* kn__getCamera(s32) asm("kn__getCamera");
@@ -296,7 +296,7 @@ void sa__EVENT__set_objcamera_event_in(s32 frame) {
         sa_event_channels[6].key[0].time = sa_event_channels[7].key[0].time = (frame << 9) / 30;
     sa_event_channels[0].key[1].time = sa_event_channels[1].key[1].time = sa_event_channels[2].key[1].time =
         sa_event_channels[3].key[1].time = sa_event_channels[4].key[1].time = sa_event_channels[5].key[1].time =
-        sa_event_channels[6].key[1].time = sa_event_channels[7].key[1].time = (D_0035de28 << 9) / 30;
+        sa_event_channels[6].key[1].time = sa_event_channels[7].key[1].time = (sa_event_end_frame << 9) / 30;
     sa_event_channels[0].key[1].value = eye.x;
     sa_event_channels[1].key[1].value = -eye.y;
     sa_event_channels[2].key[1].value = -eye.z;

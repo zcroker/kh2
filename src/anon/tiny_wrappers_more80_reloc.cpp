@@ -103,7 +103,7 @@ extern u8 D_0039ea50;
 extern u8 D_003a8ed0;
 extern u8 kn_friend_warp_points;
 extern u8 D_00457580;
-extern u8 D_01c5f530;
+extern u8 ys_player_res;
 extern u8 D_01c60d10;
 extern u8 D_01d48dc0;
 extern u8 ys_attack_check_list;

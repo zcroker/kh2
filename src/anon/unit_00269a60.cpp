@@ -444,8 +444,8 @@ void Tz__CmEquip__DrawUpdate(u32 p, s32 k)
 
 // 0026a3b8 (was src/anon/batch_w108.cpp)
 namespace n0026a3b8 {
-extern u32 D_0035ef64 asm("D_0035ef64");
-extern u32 D_0035ef68 asm("D_0035ef68");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
@@ -485,7 +485,7 @@ void Tz__CmEquip__UpdateTopSelActive(void* target, u8 follow)
                 kind = func_00269508(func_002570a0(2));
                 id = D_003737e8[kind + 5];
             }
-            func_0028d8c0(obj, n, D_0035ef68, D_0035ef64, camp_menu_lay, id, -1, 0);
+            func_0028d8c0(obj, n, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, id, -1, 0);
             func_0028dcc0(obj, work);
             func_00138c78(((DkSprite*)func_0028d0e0(target))->parent, &x, &y);
             func_00138c68(obj, x, y);

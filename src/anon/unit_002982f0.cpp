@@ -586,7 +586,7 @@ void Tz__JmAlbum__UpdateMess(void) {
 // 00298ee0 (was src/anon/batch_wcx.cpp)
 namespace n00298ee0 {
 // 0x00295710: definition moved into src/anon/unit_00292e60.cpp
-extern u32 D_0035f59c asm("D_0035f59c");
+extern u32 jm_album_layfile asm("jm_album_layfile");
 extern s16* D_0035f598 asm("D_0035f598");
 extern s8 D_0035f5a1 asm("D_0035f5a1");
 extern u8 D_0035f5a2 asm("D_0035f5a2");
@@ -603,12 +603,12 @@ void Tz__JmAlbum__FileAlloc(void) asm("Tz__JmAlbum__FileAlloc");
 void Tz__JmAlbum__FileAlloc(void)
 {
     char buf[32];
-    func_0023f900(D_0035f59c);
+    func_0023f900(jm_album_layfile);
     if (func_00292630()) return;
     s8* s = func_002983d8(D_0035f598[D_0035f5a1 + 2]);
     strcpy(buf, func_00293de8(s[0]));
     strcat(buf, (char*)s + 1);
-    func_0023fa08(D_0035f59c, func_00293db8(3, buf));
+    func_0023fa08(jm_album_layfile, func_00293db8(3, buf));
     D_0035f5a2 = 1;
 }
 }  // namespace n00298ee0
@@ -619,7 +619,7 @@ void LayFileReset(void) asm("_ZN2Tz12LayFileResetEv");
 // 0x00294480: definition moved into src/anon/unit_00292e60.cpp
 
 extern u8 D_0035f5a2 asm("D_0035f5a2");
-extern u32 D_0035f59c asm("D_0035f59c");
+extern u32 jm_album_layfile asm("jm_album_layfile");
 s32 func_0023f900(u32) asm("func_0023f900");
 void layfile_free_data(u32) asm("layfile_free_data");
 void func_00293d80(u32) asm("func_00293d80");
@@ -627,7 +627,7 @@ void func_00293d80(u32) asm("func_00293d80");
 void LayFileReset(void) asm("_ZN2Tz12LayFileResetEv");
 void LayFileReset(void) {
     if (D_0035f5a2) {
-        if (func_0023f900(D_0035f59c)) layfile_free_data(D_0035f59c);
+        if (func_0023f900(jm_album_layfile)) layfile_free_data(jm_album_layfile);
     }
     func_00293d80(5101);
     D_0035f5a2 = 0;
@@ -721,7 +721,7 @@ s32 func_0023aa38(void *) asm("_ZN2YI8SEQUENCE9GetParamYEv");
 void func_00138c68(Ctl2990 *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f59c asm("D_0035f59c");
+extern s32 jm_album_layfile asm("jm_album_layfile");
 extern s8 D_0035f5a1 asm("D_0035f5a1");
 extern u8 D_0035f5a3 asm("D_0035f5a3");
 /*TARGET 00299090*/
@@ -750,7 +750,7 @@ void Tz__JmAlbum__UpdateGra(void)
   s32 x = tz_menu_priority;
   void *s = base->s18;
   s32 r = func_0023c4b8(func_0023f1b0(f), 1);
-  YI__IMAGE__Init(q, func_0023f988(D_0035f59c, 0));
+  YI__IMAGE__Init(q, func_0023f988(jm_album_layfile, 0));
   q->b190 = 1;
   dk__Sprite__create(c, x, r, q, 1, 0);
   c->mode = 2;
@@ -890,9 +890,9 @@ namespace n002994f8 {
 s32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, s32) asm("func_001063c0");
 void func_0023f800(void*) asm("func_0023f800");
-extern u8 D_0035f5a8 asm("D_0035f5a8");
+extern u8 jm_collection_file_requested asm("jm_collection_file_requested");
 extern u8 D_0035f5a9 asm("D_0035f5a9");
-extern void* D_0035f5a4 asm("D_0035f5a4");
+extern void* jm_collection_layfile asm("jm_collection_layfile");
 /*TARGET 002994f8*/
 // 0x002957b8: definition moved into src/anon/unit_00292e60.cpp
 
@@ -902,19 +902,19 @@ void Tz__JmCollection__Init(void) asm("Tz__JmCollection__Init");
 void Tz__JmCollection__Init(void)
 {
     void* o;
-    D_0035f5a8 = 0;
+    jm_collection_file_requested = 0;
     D_0035f5a9 = 0;
     o = func_001063c0(28, func_00103570());
     func_0023f800(o);
-    D_0035f5a4 = o;
+    jm_collection_layfile = o;
 }
 }  // namespace n002994f8
 
 // 00299550 (was src/anon/batch_w28.cpp)
 namespace n00299550 {
-extern u8 D_0035f5a8 asm("D_0035f5a8");
+extern u8 jm_collection_file_requested asm("jm_collection_file_requested");
 extern u8 D_0035f5a9 asm("D_0035f5a9");
-extern u8* D_0035f5a4 asm("D_0035f5a4");
+extern u8* jm_collection_layfile asm("jm_collection_layfile");
 /*TARGET 00299550*/
 // 002924d0: moved to src/anon/unit_00290f78.cpp
 
@@ -922,12 +922,12 @@ void Tz__JmCollection__Exit(void) asm("Tz__JmCollection__Exit");
 // 002924d0: moved to src/anon/unit_00290f78.cpp
 
 void Tz__JmCollection__Exit(void) {
-    D_0035f5a8 = 0;
+    jm_collection_file_requested = 0;
     D_0035f5a9 = 0;
-    if (D_0035f5a4) {
-        u8* o = D_0035f5a4;
+    if (jm_collection_layfile) {
+        u8* o = jm_collection_layfile;
         (*(void (**)(void*))(*(u8**)o + 4))(o);
-        D_0035f5a4 = 0;
+        jm_collection_layfile = 0;
     }
 }
 }  // namespace n00299550

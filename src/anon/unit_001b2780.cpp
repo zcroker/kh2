@@ -2742,7 +2742,7 @@ s32 YS__CHANGEIN__CanExec(void) {
 
 // 001b60e0 (was src/anon/batch_w8021_nsa.cpp)
 namespace n001b60e0 {
-extern W8021T* D_00351184 asm("D_00351184");
+extern W8021T* ys_changeform_instance asm("ys_changeform_instance");
 extern u32 D_00351214 asm("D_00351214");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
@@ -2782,8 +2782,8 @@ void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     t->f10 = 0;
     t->f14 = 0;
     t->f1c = 0;
-    if (D_00351184) YS__CHANGEFORM__End();
-    D_00351184 = t;
+    if (ys_changeform_instance) YS__CHANGEFORM__End();
+    ys_changeform_instance = t;
     if (ok(id)) t->f14 = YS__SHEET__AllocPart(1, -1);
     if (t->x == 0) t->x = func_001d1438(t->id);
     if (YS__OBJ__is_jump(t->owner)) {
@@ -2807,7 +2807,7 @@ out:
 
 // 001b6298 (was src/anon/batch_w8021_nsa.cpp)
 namespace n001b6298 {
-extern W8021T* D_00351184 asm("D_00351184");
+extern W8021T* ys_changeform_instance asm("ys_changeform_instance");
 extern u32 D_00351214 asm("D_00351214");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
@@ -2848,8 +2848,8 @@ void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     t->f10 = 0;
     t->f14 = 0;
     t->f1c = 0;
-    if (D_00351184) YS__CHANGEFORM__End();
-    D_00351184 = t;
+    if (ys_changeform_instance) YS__CHANGEFORM__End();
+    ys_changeform_instance = t;
     if (ok(id)) t->f14 = YS__SHEET__AllocPart(1, -1);
     if (t->x == 0) t->x = func_001d1438(t->id);
     if (YS__OBJ__is_jump(t->owner)) {
@@ -2899,11 +2899,11 @@ void YS__CHANGEFORM__release(u32 changeForm) {
         }
     }
 
-    u32 t6 = D_00351184;
+    u32 t6 = ys_changeform_instance;
     if ((t6 ^ self) == 0) {
         t6 = 0;
     }
-    D_00351184 = t6;
+    ys_changeform_instance = t6;
 }
 }  // namespace n001b6450
 
@@ -2935,11 +2935,11 @@ void YS__CHANGEFORM__cleanup(u32 changeForm) {
         }
     }
 
-    u32 t6 = D_00351184;
+    u32 t6 = ys_changeform_instance;
     if ((t6 ^ s0) == 0) {
         t6 = 0;
     }
-    D_00351184 = t6;
+    ys_changeform_instance = t6;
 }
 }  // namespace n001b6518
 

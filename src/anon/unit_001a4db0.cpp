@@ -1,6 +1,6 @@
 /*
  * System overview: YS prize/attack-effect manager (0x1a4db0-0x1a5b58, vtable 0x350798): C2/C1
- *   constructors that register the single instance (D_00350790), D2/D1/D0, the hit test, the prize
+ *   constructors that register the single instance (ys_prize_instance), D2/D1/D0, the hit test, the prize
  *   drops and the static init that sets the 30-degree (and more).
  * Classes: YS::PRIZE (12).
  * Functions: YS::PRIZE::AladdinDrain, YS::PRIZE::Appear, YS::PRIZE::CanGet,
@@ -14,19 +14,19 @@
 #include "unit_001a4db0_structs.hpp"
 
 // YS prize/attack-effect manager (0x1a4db0-0x1a5b58, vtable 0x350798): C2/C1 constructors that
-// register the single instance (D_00350790), D2/D1/D0, the hit test, the prize drops and the
+// register the single instance (ys_prize_instance), D2/D1/D0, the hit test, the prize drops and the
 // static init that sets the 30-degree angle (0x1c6cb18). Each function keeps the declarations of
 // the source it was matched in (namespace nADDR); every external symbol is bound by asm label.
 // The vtable and the two tables after 0x36d4e8 stay retail data.
 
-void* D_00350790 = 0;
+void* ys_prize_instance = 0;
 
 // 001a4db0 (from anon/tiny_auto80_fptr4.cpp)
 namespace n001a4db0 {
 u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32) asm("YS__PRIZEOBJ__PRIZEOBJ");
 extern u8 D_003507a0 asm("D_003507a0");
 u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__PRIZE");
-extern u32 D_00350790 asm("D_00350790");
+extern u32 ys_prize_instance asm("ys_prize_instance");
 u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
@@ -34,9 +34,9 @@ u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call4_001c6e58(r4, r5, r6, r7);
     r14 = (u32)&D_003507a0;
     *(u32*)((u32)r16 + (s32)(0)) = r14;
-    r15 = D_00350790;
+    r15 = ys_prize_instance;
     if (r15 == 0u) r15 = r16;
-    D_00350790 = r15;
+    ys_prize_instance = r15;
     return r2;
 }
 }  // namespace n001a4db0
@@ -46,7 +46,7 @@ namespace n001a4df0 {
 u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32) asm("YS__PRIZEOBJ__PRIZEOBJ");
 extern u8 D_003507a0 asm("D_003507a0");
 u32 YS__PRIZE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__ctor");
-extern u32 D_00350790 asm("D_00350790");
+extern u32 ys_prize_instance asm("ys_prize_instance");
 u32 YS__PRIZE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
@@ -54,9 +54,9 @@ u32 YS__PRIZE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call4_001c6e58(r4, r5, r6, r7);
     r14 = (u32)&D_003507a0;
     *(u32*)((u32)r16 + (s32)(0)) = r14;
-    r15 = D_00350790;
+    r15 = ys_prize_instance;
     if (r15 == 0u) r15 = r16;
-    D_00350790 = r15;
+    ys_prize_instance = r15;
     return r2;
 }
 }  // namespace n001a4df0
@@ -68,7 +68,7 @@ void YS__VOICE_EE__dtor(void*) asm("YS__VOICE_EE__dtor");
 void YS__OBJ__dtor_base(void*) asm("_Z18YS__OBJ__dtor_basejjjj");
 extern u8 D_003507a0 asm("D_003507a0");
 extern u8 ys_stdobj_vtable asm("ys_stdobj_vtable");
-extern union DU { void* p; u8 c; } D_00350790 asm("D_00350790");
+extern union DU { void* p; u8 c; } ys_prize_instance asm("ys_prize_instance");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 struct Base4 { void* vt; ~Base4() { YS__OBJ__dtor_base(this); } };
 struct M2492 { u8 d[32]; ~M2492() { YS__VOICE_EE__dtor(this); } };
@@ -77,7 +77,7 @@ struct C4 : Base4 {
     u8 p[2492 - 4]; M2492 m; E12 arr[2];
     ~C4() {
         vt = &D_003507a0;
-        if (D_00350790.p == this) D_00350790.p = 0;
+        if (ys_prize_instance.p == this) ys_prize_instance.p = 0;
         vt = &ys_stdobj_vtable;
     }
     static void operator delete(void* p) { func_00105110(p); }
@@ -280,7 +280,7 @@ void YS__PRIZEBOX__Appear(u32, u32) asm("YS__PRIZEBOX__Appear");
 void YS__PRIZE_MU__AppearTable(u32, W1687PrizeTable*) asm("YS__PRIZE_MU__AppearTable");
 void prize_drop_by_counts(u32, W1687PrizeTable*) asm("prize_drop_by_counts");
 void YS__PRIZE_COLOSSEUM__AppearTable(u32, W1687PrizeTable*) asm("YS__PRIZE_COLOSSEUM__AppearTable");
-extern s32 D_00350790 asm("D_00350790");
+extern s32 ys_prize_instance asm("ys_prize_instance");
 extern u32 ys_status_flags asm("ys_status_flags");
 extern u32 rand_state asm("rand_state");
 static inline f32 party_prize_rate() {
@@ -320,7 +320,7 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
     W1687PrizeTable* t;
     f32 k = func_00191b70();
     s32 flag = YS__MICKEY__IsExist();
-    if (D_00350790) {
+    if (ys_prize_instance) {
         t = prizetable_Get(id);
         if (!(ys_status_flags & 0x200) || flag) {
             f32 r = party_prize_rate();
@@ -351,13 +351,13 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
 
 // 001a5880 (from anon/batch_w36.cpp)
 namespace n001a5880 {
-extern u32 D_00350790 asm("D_00350790");
+extern u32 ys_prize_instance asm("ys_prize_instance");
 extern u8 D_0036d4e8[] asm("D_0036d4e8");
 void prize_appear_scattered(u32, u8*, u32) asm("prize_appear_scattered");
 void prize_appear_scattered_n(u32 a, s32 k, s32 n) asm("prize_appear_scattered_n");
 void prize_appear_scattered_n(u32 a, s32 k, s32 n) {
     s32 i;
-    for (i = 0; i < n; i++) prize_appear_scattered(D_00350790, D_0036d4e8 + k * 16, a);
+    for (i = 0; i < n; i++) prize_appear_scattered(ys_prize_instance, D_0036d4e8 + k * 16, a);
 }
 }  // namespace n001a5880
 
@@ -366,10 +366,10 @@ namespace n001a58f8 {
 extern u32 YS__MASSEFFECT__MANAGER__clear(...) asm("YS__MASSEFFECT__MANAGER__clear");
 extern u32 YS__PRIZE_MU__ClearAll(...) asm("YS__PRIZE_MU__ClearAll");
 u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZE__ClearAll");
-extern u32 D_00350790 asm("D_00350790");
+extern u32 ys_prize_instance asm("ys_prize_instance");
 u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = D_00350790;
+    r15 = ys_prize_instance;
     if (r15 != 0u) {
         r4 = ((u32*)(u32)r15)[637];
         r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__MASSEFFECT__MANAGER__clear)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -431,27 +431,27 @@ void YS__PRIZE__aladdin_drain_all(void) asm("_Z28YS__PRIZE__aladdin_drain_allv")
 struct Ent { u8 pad[40]; u32 on : 1; };
 Ent* func_001c16f0(void*, Ent*) asm("_ZN2YS10MASSEFFECT7MANAGER4eachEPS0_");
 void YS__PRIZE__AladdinDrain(void*, u32, Ent*) asm("YS__PRIZE__AladdinDrain");
-extern u8* D_00350790 asm("D_00350790");
+extern u8* ys_prize_instance asm("ys_prize_instance");
 extern u32 ys_player asm("ys_player");
 void YS__PRIZE__aladdin_drain_all(void) asm("_Z28YS__PRIZE__aladdin_drain_allv");
 void YS__PRIZE__aladdin_drain_all(void) {
     Ent* p = 0;
     Ent* q;
-    while ((q = func_001c16f0(((YsPrizeMgr*)D_00350790)->mass, p)) != 0) {
+    while ((q = func_001c16f0(((YsPrizeMgr*)ys_prize_instance)->mass, p)) != 0) {
         p = q;
         if (!q->on) continue;
         u32 k = ys_player;
-        YS__PRIZE__AladdinDrain(D_00350790, k, q);
+        YS__PRIZE__AladdinDrain(ys_prize_instance, k, q);
     }
 }
 }  // namespace n001a5a48
 
 // 001a5ac8 (from anon/tiny_auto80_queue.cpp)
 namespace n001a5ac8 {
-extern u32 D_00350790 asm("D_00350790");
+extern u32 ys_prize_instance asm("ys_prize_instance");
 u32 func_001a5ac8(void) asm("_ZN2YS5PRIZE12GetAppearNumEv");
 u32 func_001a5ac8(void) {
-    u32 p = D_00350790;
+    u32 p = ys_prize_instance;
     if (p != 0u) {
         return ((YsPrizeMgr*)p)->mass->appear_num;
     }

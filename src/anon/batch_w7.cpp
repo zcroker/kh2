@@ -60,7 +60,7 @@ extern u32 D_01d48db8[];
 extern s32 D_01d4934c;
 struct Blob10 { u16 h[5]; };
 extern Blob10 D_01d5a970;
-extern u32 D_01d9e340;
+extern u32 pax_heap;
 struct ZeroPair { u32 a, b; };
 extern ZeroPair ryj_pax_list;
 extern char D_0035e3f0[];

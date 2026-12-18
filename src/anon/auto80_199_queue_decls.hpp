@@ -28,7 +28,7 @@ typedef void (*Fn0)(void);
 
 typedef void (*Fn2)(u32, u32);
 
-extern u32 D_0032ba24;
+extern u32 menu_game_mode;
 
 u32 func_00102c80(void);
 
@@ -499,13 +499,13 @@ extern u32 dk_octree_draw_file;
 
 extern u32 dk_octree_coll_file;
 
-extern u32 D_00348808;
+extern u32 dk_octree_och_file;
 
-extern u32 D_0034880c;
+extern u32 dk_octree_ocl_file;
 
-extern u32 D_00348810;
+extern u32 dk_octree_owa_file;
 
-extern u32 D_00348814;
+extern u32 dk_octree_mon_file;
 
 u32 dk__OctDrawFile__deactivateId(u32, u32);
 
@@ -515,7 +515,7 @@ u32 array_find_byte(u32, u32);
 
 u32 mark_records_by_index(u32, u32);
 
-extern u32 D_00348818;
+extern u32 dk_octree_model;
 
 extern f32 dk_vsync_func_frame_time;
 
@@ -1512,7 +1512,7 @@ extern u32 D_00350448;
 
 extern u8 D_00351eb8;
 
-extern u32 D_00351184;
+extern u32 ys_changeform_instance;
 
 u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1);
 
@@ -2244,7 +2244,7 @@ u32 sa__EVENT__last_countdown();
 
 u32 dk__Map__changeColorEnable();
 
-extern u32 D_0035db10;
+extern u32 sa_event_state;
 
 extern u8 D_0035de27;
 
@@ -2316,11 +2316,11 @@ void func_00224bd0();
 
 void sa__EVENT__fixFree();
 
-extern u32 D_0035de3c;
+extern u32 sa_event_task_mgr;
 
-extern u32 D_0035de30;
+extern u32 sa_event_file_thread;
 
-extern u32 D_0035de34;
+extern u32 sa_event_ctrl_thread;
 
 extern u32 D_0035de38;
 
@@ -2569,7 +2569,7 @@ extern u32 save_stack_count;
 
 extern u32 save_stack_table;
 
-extern u32 D_0035ec84;
+extern u32 mcard_allocator;
 
 void func_002422b8(u32 a0);
 
@@ -2769,7 +2769,7 @@ u32 func_00252098(u32 a0);
 
 void Tz__LaySeq__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8);
 
-extern u32 D_0035ee9c;
+extern u32 alca_lay_list;
 
 extern u32 D_0035eea8;
 
@@ -2914,9 +2914,9 @@ u32 func_0028d0c8(u32);
 
 u32 func_0028dcc0(...);
 
-extern u32 D_0035ef68;
+extern u32 camp_menu_lay_unit_image;
 
-extern u32 D_0035ef64;
+extern u32 camp_menu_lay_unit_seq;
 
 u32 func_0028dac8(...);
 
@@ -4118,11 +4118,11 @@ u32 func_0023f900(...);
 
 extern "C" u32 func_00293d80(...) asm("_ZN2Tz6JMData5ClearEi");
 
-extern u8 D_0035f580;
+extern u8 jm_world_sel_file_requested;
 
 extern u32 jm_world_sel_layfile;
 
-extern u8 D_0035f590;
+extern u8 jm_report_file_requested;
 
 extern u32 jm_report_layfile;
 
@@ -4134,7 +4134,7 @@ extern u16 D_00374770[];
 
 extern u32 D_0035f598;
 
-extern u32 D_0035f59c;
+extern u32 jm_album_layfile;
 
 extern s8 D_0035f5a0;
 
@@ -4161,9 +4161,9 @@ u32 Tz__JmWorldSel__GetId2Info(s32);
 
 u32 func_00293db8(...);
 
-extern u32 D_0035f5a4;
+extern u32 jm_collection_layfile;
 
-extern u8 D_0035f5a8;
+extern u8 jm_collection_file_requested;
 
 u32 func_002766d0(void);
 
@@ -4187,11 +4187,11 @@ void jmdiagram_file_free(void);
 
 void Tz__JmDic__LeaveDicSeq(void);
 
-extern u32 D_0035f5dc;
+extern u32 jm_diagram_layfile;
 
 extern u8* jm_diagram_work;
 
-extern u8 D_0035f5e0;
+extern u8 jm_diagram_file_requested;
 
 extern u8 D_0035f5e1;
 

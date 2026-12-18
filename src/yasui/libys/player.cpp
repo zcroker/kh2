@@ -30,7 +30,7 @@
 // 00177dc8 (src/anon/batch_wcx2.cpp)
 namespace q_7dc8 {
 extern u8 ys_player_vtable[] asm("ys_player_vtable");
-extern u8 D_01c5f530[] asm("D_01c5f530");
+extern u8 ys_player_res[] asm("ys_player_res");
 extern u32 D_0034e948__48451 asm("ys_player");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32) asm("YS__PARTY__ctor_b");
 s32 func_0016a070__48451(u8*) asm("func_0016a070");
@@ -50,10 +50,10 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 b38, u32 partyArg)
     YS_PLAYER(p)->field_b38 = (u64*)b38;
     YS_PLAYER(p)->vt_bytes = ys_player_vtable;
     YS_PLAYER(p)->kind = kind;
-    YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
+    YS_PLAYER(p)->command = (YsPlayerCommand*)ys_player_res;
     YS_PLAYER(p)->field_b4c = -1;
-    YS_PLAYER(p)->indication = (u32)D_01c5f530;
-    YS_PLAYER(p)->lockon = D_01c5f530 + 2752;
+    YS_PLAYER(p)->indication = (u32)ys_player_res;
+    YS_PLAYER(p)->lockon = ys_player_res + 2752;
     YS_PLAYER(p)->applied_barrier_id = 0xffff;
     YS_PLAYER(p)->flags_588 |= 0x80;
     YS_PLAYER(p)->field_b48 = 0;
@@ -86,7 +86,7 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 b38, u32 partyArg)
 // 00177f50 (src/anon/batch_wcx2.cpp)
 namespace q_7f50 {
 extern u8 ys_player_vtable[] asm("ys_player_vtable");
-extern u8 D_01c5f530[] asm("D_01c5f530");
+extern u8 ys_player_res[] asm("ys_player_res");
 extern u32 D_0034e948__48451 asm("ys_player");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32) asm("YS__PARTY__ctor_b");
 s32 func_0016a070__48451(u8*) asm("func_0016a070");
@@ -106,10 +106,10 @@ void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 b38, u32 partyArg)
     YS_PLAYER(p)->field_b38 = (u64*)b38;
     YS_PLAYER(p)->vt_bytes = ys_player_vtable;
     YS_PLAYER(p)->kind = kind;
-    YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
+    YS_PLAYER(p)->command = (YsPlayerCommand*)ys_player_res;
     YS_PLAYER(p)->field_b4c = -1;
-    YS_PLAYER(p)->indication = (u32)D_01c5f530;
-    YS_PLAYER(p)->lockon = D_01c5f530 + 2752;
+    YS_PLAYER(p)->indication = (u32)ys_player_res;
+    YS_PLAYER(p)->lockon = ys_player_res + 2752;
     YS_PLAYER(p)->applied_barrier_id = 0xffff;
     YS_PLAYER(p)->flags_588 |= 0x80;
     YS_PLAYER(p)->field_b48 = 0;
@@ -176,13 +176,13 @@ u32 YS__PLAYER__start_player_camera(u32, u32, u32, u32, u32, u32, u32, u32) asm(
 u32 YS__PLAYER__attach(u32) asm("YS__PLAYER__attach");
 u32 YS__UNIT__SetPlayer(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__UNIT__SetPlayer");  // store_global_35ed04
 u32 YS__INDICATION__start(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__INDICATION__start");
-extern u8 D_01c5f530 asm("D_01c5f530");
+extern u8 ys_player_res asm("ys_player_res");
 
 u32 YS__PLAYER__attach(u32 player) {
     u32 savedPlayer = player;
     ((u32(*)(u32))YS__PLAYER__start_player_camera)(player);
     ((u32(*)(u32))YS__UNIT__SetPlayer)(savedPlayer);
-    u32 tex = (u32)&D_01c5f530;
+    u32 tex = (u32)&ys_player_res;
     YS_PLAYER(savedPlayer)->indication = tex;
     return ((u32(*)(u32, u32))YS__INDICATION__start)(tex, savedPlayer);
 }
@@ -1375,20 +1375,20 @@ s32 YS__PLAYER___OVR_is_star(u32 a) {
 // 00179bc8 (src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace q36 {
 u32 YS__INDICATION__init_field(u32, u32, u32, u32) asm("YS__INDICATION__init_field");
-extern u8 D_01c5f530 asm("D_01c5f530");
+extern u8 ys_player_res asm("ys_player_res");
 
 u32 YS__PLAYER__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__INDICATION__init_field((u32)&D_01c5f530, a1, a2, a3);
+    return YS__INDICATION__init_field((u32)&ys_player_res, a1, a2, a3);
 }
 }  // namespace q36
 
 // 00179be8 (src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace q37 {
 u32 YS__INDICATION__init_area(u32, u32, u32, u32) asm("YS__INDICATION__init_area");
-extern u8 D_01c5f530 asm("D_01c5f530");
+extern u8 ys_player_res asm("ys_player_res");
 
 u32 YS__PLAYER__AreaInit(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__INDICATION__init_area((u32)&D_01c5f530, a1, a2, a3);
+    return YS__INDICATION__init_area((u32)&ys_player_res, a1, a2, a3);
 }
 }  // namespace q37
 
@@ -2295,5 +2295,5 @@ struct PlayerRes {
         d(body + 2496);
     }
 } __attribute__((aligned(16)));
-static PlayerRes s_res asm("D_01c5f530");
+static PlayerRes s_res asm("ys_player_res");
 }  // namespace q_a7e0

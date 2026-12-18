@@ -387,8 +387,8 @@ s32 msgcopy_283(u32, s8*) asm("_ZNK2YS7MESSAGE4copyEPc");
 void YS__MESSAGE__Sprintf(s8*, const char*, s32, s32) asm("YS__MESSAGE__Sprintf");
 extern u8* cm_tutorial_work asm("cm_tutorial_work");
 extern s8* D_0035f2b4 asm("D_0035f2b4");
-extern s32 D_0035ef68 asm("D_0035ef68");
-extern s32 D_0035ef64 asm("D_0035ef64");
+extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern char D_00374250[] asm("D_00374250");
 extern Ent283 cm_tutorial_table[] asm("cm_tutorial_table");
@@ -397,7 +397,7 @@ extern u16 D_00374318[] asm("D_00374318");
 void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
 void Tz__CmTutorial__CreateList(void) {
     if (!u_call4_00139d78_283(cm_tutorial_work + 852)) {
-        func_0028d980(cm_tutorial_work + 852, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, 18, 19, -1, 0);
+        func_0028d980(cm_tutorial_work + 852, 30022, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 18, 19, -1, 0);
         ((CmTutorialWork*)cm_tutorial_work)->list.text = (u32)(D_0035f2b4 + 15);
         getXY_283(cm_tutorial_work + 852);
         resetA_283(cm_tutorial_work + 852);
@@ -407,7 +407,7 @@ void Tz__CmTutorial__CreateList(void) {
     s += msgcopy_283(u_tail4_00192048_283(0xcbd8), s);
     YS__MESSAGE__Sprintf(s, D_00374250, D_0035f2b4[14] + 1, D_0035f2b4[13]);
     if (!u_call4_00139d78_283(cm_tutorial_work + 416)) {
-        func_0028d980(cm_tutorial_work + 416, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, 15, 16, -1, 0);
+        func_0028d980(cm_tutorial_work + 416, 30022, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 15, 16, -1, 0);
         getXY_283(cm_tutorial_work + 416);
         resetA_283(cm_tutorial_work + 416);
         ((CmTutorialWork*)cm_tutorial_work)->page.align_type = 2;

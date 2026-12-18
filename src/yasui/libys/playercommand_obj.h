@@ -12,7 +12,7 @@
 #include "commandelem_obj.h"
 
 // YS::PLAYER_COMMAND / YS::FIELD_COMMAND: the command object a player points at from +0xb44
-// (YS::PLAYER's constructor points it at D_01c5f530). One definition for every unit; the old
+// (YS::PLAYER's constructor points it at ys_player_res). One definition for every unit; the old
 // unit views (YsObjCommand, YsCmdPlayer, Ys1cfCommand, YsTrapCommand, WmFieldCommand,
 // CmdDrawPlayerCmd) are typedefs of YsPlayerCommand. Where two units read one offset with
 // different types, the offset is a union with suffixed names (see obj_obj.h).

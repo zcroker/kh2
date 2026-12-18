@@ -15,7 +15,7 @@
 #define U1B6A50_OFF(T, f) ((u32)&((T*)0)->f)
 #define U1B6A50_CHECK(T, f, off) typedef char check_##T##_##f[(U1B6A50_OFF(T, f) == (off)) ? 1 : -1]
 
-// Current change-form object (D_00351184).
+// Current change-form object (ys_changeform_instance).
 struct YsChangeForm {
     u8 pad_0x0[0x14];
     u8* sheet;       // 0x14 YS::SHEET (YS__SHEET__add_hp / add_mp)

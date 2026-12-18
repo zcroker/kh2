@@ -22,8 +22,8 @@
 
 // 00271900 (was src/anon/batch_w3794_mam.cpp)
 namespace n00271900 {
-extern s32 D_0035ef68 asm("D_0035ef68");
-extern s32 D_0035ef64 asm("D_0035ef64");
+extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern s32 D_0035ef6c asm("D_0035ef6c");
 u8* func_00257770(void) asm("func_00257770");
@@ -53,7 +53,7 @@ void Tz__CmCustom__CreateTopList(void) {
     u8* g = func_00257770();
     u8* e;
     dk_obj2d_is_registered(g);
-    func_0028d8c0(g, 30013, D_0035ef68, D_0035ef64, camp_menu_lay, 140, 141, 100);
+    func_0028d8c0(g, 30013, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 140, 141, 100);
     i = 0;
     e = g;
     do {
@@ -62,7 +62,7 @@ void Tz__CmCustom__CreateTopList(void) {
         u8* q = e + 24304;
         u8* r = e + 3376;
         s32 w, h, x, y, id;
-        func_0028d980(p, 30014, D_0035ef68, D_0035ef64, camp_menu_lay, 150, -1, -1, 100);
+        func_0028d980(p, 30014, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 150, -1, -1, 100);
         w = func_0023aa98(b);
         h = func_0023aa78(b);
         x = func_0023aa18(b);
@@ -73,11 +73,11 @@ void Tz__CmCustom__CreateTopList(void) {
         func_00139688(p);
         func_00139620(p);
         id = func_00257140(0);
-        func_0028d980(q, 30015, D_0035ef68, D_0035ef64, camp_menu_lay, id, -1, -1, 100);
+        func_0028d980(q, 30015, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, id, -1, -1, 100);
         func_0028dcc0(q, p);
         func_00139620(q);
         func_001395f8(q);
-        func_0028d980(r, 30015, D_0035ef68, D_0035ef64, camp_menu_lay, id, -1, -1, 100);
+        func_0028d980(r, 30015, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, id, -1, -1, 100);
         func_0028dcc0(r, p);
         func_00138c68(r, x, y);
         func_00139620(r);

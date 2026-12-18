@@ -153,7 +153,7 @@ struct Node { u8 pad[392]; s32 f392; u8 pad2[40]; void (*cb)(void); };
 struct Cfg { u8 pad[4]; s8 count; };
 extern u8 D_0035f128 asm("D_0035f128");
 extern s8 D_0035f129 asm("D_0035f129");
-extern "C" u32 D_0035ef64, D_0035ef68, D_0035ef6c, camp_menu_lay;
+extern "C" u32 camp_menu_lay_unit_seq, camp_menu_lay_unit_image, D_0035ef6c, camp_menu_lay;
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u16 D_01e21ec0[2][4] asm("D_01e21ec0");
 extern void* camp_menu_list_sel asm("camp_menu_list_sel");
@@ -214,8 +214,8 @@ void Tz__CmCustom__SetupCustomList(void) {
     for (i = 0; i < 2; i++)
         for (j = 0; j < 4; j++) D_01e21ec0[i][j] = D_0035ef6c;
     Tz__SelHist__Create(1, -1, 0);
-    u32 va = D_0035ef68;
-    u32 vb = D_0035ef64;
+    u32 va = camp_menu_lay_unit_image;
+    u32 vb = camp_menu_lay_unit_seq;
     u32 vc = camp_menu_lay;
     id = tz_menu_priority;
     func_0028d8c0(w, id++, va, vb, vc, 227, 228, 0);
@@ -224,8 +224,8 @@ void Tz__CmCustom__SetupCustomList(void) {
     s32 id2 = id + 2;
     u8* lab = w + 24304;
     for (i = 0; i < 9;) {
-        u32& r64 = D_0035ef64;
-        Tz__Select__SetItem(camp_menu_list_sel, i, D_0035ef68, r64, camp_menu_lay, -1, D_01e21ec0[0], D_01e21ec0[1]);
+        u32& r64 = camp_menu_lay_unit_seq;
+        Tz__Select__SetItem(camp_menu_list_sel, i, camp_menu_lay_unit_image, r64, camp_menu_lay, -1, D_01e21ec0[0], D_01e21ec0[1]);
         Node* n = func_002891b8(camp_menu_list_sel, i);
         func_00138c10(n, 264);
         h = func_0023aa78((u8*)n + 24);
@@ -239,11 +239,11 @@ void Tz__CmCustom__SetupCustomList(void) {
         n->f392 = -1;
         n->cb = func_00272f48;
         func_0028dcc0(n, w);
-        func_0028d980(lab, id1, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(0), -1, -1, 0);
+        func_0028d980(lab, id1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, func_00257140(0), -1, -1, 0);
         func_0028dcc0(lab, n);
         func_00139620(lab);
         func_001395f8(lab);
-        func_0028d8c0(box, id2, D_0035ef68, D_0035ef64, camp_menu_lay, D_0035ef6c, -1, 0);
+        func_0028d8c0(box, id2, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_0035ef6c, -1, 0);
         lab += 436;
         func_0028dcc0(box, n);
         func_00138c68(box, x, y);
@@ -253,7 +253,7 @@ void Tz__CmCustom__SetupCustomList(void) {
     register s32 ph asm("$19"); asm("" : "=r"(ph));
     for (i = 0; i < 9;) {
         u8* e = p + 3376;
-        func_0028d980(e, id, D_0035ef68, D_0035ef64, camp_menu_lay, 282, -1, -1, 0);
+        func_0028d980(e, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 282, -1, -1, 0);
         func_00138c68(e, 0, func_0023aa78(p + 3400) * i);
         func_00138c10(e, D_0035ef6c);
         func_001395f8(e);
@@ -264,8 +264,8 @@ void Tz__CmCustom__SetupCustomList(void) {
     }
     s32 cnt = cm_custom_work->count;
     if (func_00257070(25)) cnt++;
-    s32 a = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    s32 b = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->image_freeze, D_0035ef64);
+    s32 a = func_0023c4b8(func_0023f1b0(camp_menu_lay), camp_menu_lay_unit_image);
+    s32 b = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->image_freeze, camp_menu_lay_unit_seq);
     s32 vis = cnt < 10 ? cnt : 9;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, id, a, b, func_002570f0(), cnt, vis, w, 0);
     Tz__Select__SetSelectMax(camp_menu_list_sel, cnt);
@@ -645,8 +645,8 @@ extern s16 D_00373a50[] asm("D_00373a50");
 extern u8* cm_custom_work asm("cm_custom_work");
 extern s32 D_0035f014 asm("D_0035f014");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035ef68 asm("D_0035ef68");
-extern s32 D_0035ef64 asm("D_0035ef64");
+extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
@@ -695,15 +695,15 @@ void Tz__CmCustom__SetupCustom(void) {
     b = m + 24304;
     n = 8;
     id = tz_menu_priority;
-    func_0028d8c0(m, id, D_0035ef68, D_0035ef64, camp_menu_lay, D_00373a30[t][0], D_00373a30[t][2], 0);
+    func_0028d8c0(m, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_00373a30[t][0], D_00373a30[t][2], 0);
     id++;
     id1 = id + 1;
-    func_0028d980(a, id, D_0035ef68, D_0035ef64, camp_menu_lay, D_00373a50[t], -1, -1, 0);
+    func_0028d980(a, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_00373a50[t], -1, -1, 0);
     func_00139620(a);
     func_0028dcc0(a, m);
     if (big) n = cnt;
     r = func_00257140(Tz__CmTop__GetItemFontColor(((CmCustomWork*)cm_custom_work)->e[k].id, 1, t == 1));
-    func_0028d980(b, id1, D_0035ef68, D_0035ef64, camp_menu_lay, r, -1, -1, 0);
+    func_0028d980(b, id1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, r, -1, -1, 0);
     *(u8**)(b + 408) = m + k * 32 + 0xae10;
     func_0028dcc0(b, a);
     func_00139620(b);
@@ -711,7 +711,7 @@ void Tz__CmCustom__SetupCustom(void) {
     r = func_00257140(0);
     for (i = 0; i < n; i++) {
         q = m + 24740 + i * 436;
-        Tz__Select__SetItem(camp_menu_list_sel, i, D_0035ef68, D_0035ef64, camp_menu_lay, -1, D_01e21ec0[0], D_01e21ec0[1]);
+        Tz__Select__SetItem(camp_menu_list_sel, i, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, -1, D_01e21ec0[0], D_01e21ec0[1]);
         o = func_002891b8(camp_menu_list_sel, i);
         Tz__Select__SetExOffset(camp_menu_list_sel, i, 0, func_0023aa78(o + 24));
         func_00139620(o);
@@ -719,15 +719,15 @@ void Tz__CmCustom__SetupCustom(void) {
             *(void (**)(void))(func_002891b8(camp_menu_list_sel, i) + 436) = Tz__CmCustom__DrawItemAILv;
         }
         func_0028dcc0(o, m);
-        func_0028d980(q, id1, D_0035ef68, D_0035ef64, camp_menu_lay, r, -1, -1, 0);
+        func_0028d980(q, id1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, r, -1, -1, 0);
         func_0028dcc0(q, o);
         func_00139620(q);
         func_001395f8(q);
     }
     big = cnt < 9;
     n = 8; if (big) n = cnt;
-    Tz__ScrollBar__Create(camp_menu_scroll_bar, id, func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68),
-                  func_00236ca8(((JmLayoutHead*)func_0023f1b0(camp_menu_lay))->image_freeze, D_0035ef64),
+    Tz__ScrollBar__Create(camp_menu_scroll_bar, id, func_0023c4b8(func_0023f1b0(camp_menu_lay), camp_menu_lay_unit_image),
+                  func_00236ca8(((JmLayoutHead*)func_0023f1b0(camp_menu_lay))->image_freeze, camp_menu_lay_unit_seq),
                   func_002570f0(), cnt, n, m, 0);
     Tz__Select__SetPageMode(camp_menu_list_sel, 1);
     set_field28_half(camp_menu_list_sel, n);

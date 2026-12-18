@@ -87,7 +87,7 @@ void dk__TREASURE_EVENT_INFO__destroy(u8* p);  // 0x00137930: definition moved i
 // Looks up an entry's 2-bit attribute (bits 14-15) in the current table.
 struct E143 { u8 pad[14]; u16 h14; };
 struct T143 { u8 pad[12]; E143* f12; u8 pad2[4]; u32* f20; };
-extern T143* D_00348814;
+extern T143* dk_octree_mon_file;
 void func_00141980(T143*, u8*);
 u32 dk__OctCollFile__selectDownAllPolygon(T143*, u32);
 u32 dk__OctCollFile__getOnPolygon(T143*, u32*, u32, u32);
@@ -139,7 +139,7 @@ u8* YS__MESSAGE__each(u8*);  // skip_control_codes
 // 00192a80: moved to src/yasui/libys/message.cpp
 // ---- 00196908
 struct E196 { u32 f0; u8* f4; };
-extern E196 D_00350338[8];
+extern E196 ys_unitscript_slots[8];
 u8* func_0016d080(u32, s32);
 void func_0016cce8(u8*, s32, s32, s32, s32);
 void func_0016cbc8(u8*, s32, s32, s32);

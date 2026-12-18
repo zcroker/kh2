@@ -33,7 +33,7 @@ void func_0013fcd8(void*, Vq);
 void kn__Camera__getPosition(void*, void*);  // vec_copy_at80_if_diff
 void dk__OctCollFile__selectOcclusionFrustum(void*, void*, void*, void*, void*);
 extern u8* dk_octree_draw_file;
-extern u32 D_00348810;
+extern u32 dk_octree_owa_file;
 extern u8 D_0034881f;
 
 /* wrap a signed index into [0, n) and fetch that slot */

@@ -160,7 +160,7 @@ struct Pad2a0 { u64 trig; u64 rep; };
 struct Ent2a0 { u16 a; u16 b; u16 c; u16 d; };
 struct Win2a0 { u8 pad0; s8 idx; u8 pad1[70]; s16 x; s16 w; s16 y; s16 h; Ent2a0 ent[1]; };
 extern u8 D_0035f5e1 asm("D_0035f5e1");
-extern u8 D_0035f5e0 asm("D_0035f5e0");
+extern u8 jm_diagram_file_requested asm("jm_diagram_file_requested");
 // Read through a union: the original reloads it after every halfword store (no strict aliasing).
 extern union { Win2a0* p; s16 h; } D_0035f5d4_0cb8 asm("jm_diagram_work");
 extern union { u8* p; s16 h; } D_0035f5d8_0cb8 asm("jm_diagram_layout");
@@ -224,8 +224,8 @@ void Tz__JmDiagram__CtrlSel(void) {
     s32 mode = func_00287bc0();
     if (st != 2) {
         if (!D_0035f5e1) func_002a1cd8();
-        if (!D_0035f5e0) func_002a1bf8();
-        if (D_0035f5e0) Tz__JmDiagram__UpdateGra();
+        if (!jm_diagram_file_requested) func_002a1bf8();
+        if (jm_diagram_file_requested) Tz__JmDiagram__UpdateGra();
     }
     if (st == 2) {
         if (Tz__Jiminy__isExistParent() || Tz__Jiminy__isExistSeqTbl()) {
@@ -664,9 +664,9 @@ u32 jmdiagram_info3_entry(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 
 // 002a1bf8 (was src/tozawa/jm_diagram.cpp)
 namespace Tz { // method 002a1bf8
-extern u32 D_0035f5dc asm("D_0035f5dc");
+extern u32 jm_diagram_layfile asm("jm_diagram_layfile");
 extern u8* jm_diagram_work asm("jm_diagram_work");
-extern u8 D_0035f5e0 asm("D_0035f5e0");
+extern u8 jm_diagram_file_requested asm("jm_diagram_file_requested");
 u32 func_0023f900(u32) asm("func_0023f900");
 u32 func_00292630() asm("func_00292630");
 u32 func_00293de8(u32) asm("func_00293de8");
@@ -675,7 +675,7 @@ void func_0023fa08(u32, u32) asm("func_0023fa08");
 /*TARGET 002a1bf8*/
 void JmDiagram_FileAlloc(void) asm("_ZN2Tz9JmDiagram9FileAllocEv");
 void JmDiagram_FileAlloc(void) {
-    u32* s0 = &D_0035f5dc;
+    u32* s0 = &jm_diagram_layfile;
     func_0023f900(*s0);
     if (func_00292630() != 0) {
         return;
@@ -685,7 +685,7 @@ void JmDiagram_FileAlloc(void) {
     u32 r = func_00293de8((s8)t6[2]);
     u32 r2 = func_00293db8(4, r);
     func_0023fa08(*s0, r2);
-    D_0035f5e0 = 1;
+    jm_diagram_file_requested = 1;
 }
 }  // Tz
 
@@ -697,16 +697,16 @@ void layfile_free_data(void*) asm("layfile_free_data");
 void func_00293d80(s32) asm("func_00293d80");
 // 0x00293668: definition moved into src/anon/unit_00292e60.cpp
 
-extern u8 D_0035f5e0 asm("D_0035f5e0");
+extern u8 jm_diagram_file_requested asm("jm_diagram_file_requested");
 extern u8 D_0035f5e1 asm("D_0035f5e1");
-extern void* D_0035f5dc asm("D_0035f5dc");
+extern void* jm_diagram_layfile asm("jm_diagram_layfile");
 /*TARGET 002a1c68*/
 void jmdiagram_file_free(void) asm("jmdiagram_file_free");
 void jmdiagram_file_free(void) {
     if (LoadDataIsFlushing_at()) return;
-    if (D_0035f5e0 && func_0023f900(D_0035f5dc)) layfile_free_data(D_0035f5dc);
+    if (jm_diagram_file_requested && func_0023f900(jm_diagram_layfile)) layfile_free_data(jm_diagram_layfile);
     func_00293d80(5101);
-    D_0035f5e0 = 0;
+    jm_diagram_file_requested = 0;
     D_0035f5e1 = 0;
 }
 }  // namespace n002a1c68

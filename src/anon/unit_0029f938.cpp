@@ -533,8 +533,8 @@ extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern void *jm_diagram_work asm("jm_diagram_work");
 extern void *jm_diagram_layout asm("jm_diagram_layout");
-extern void *D_0035f5dc asm("D_0035f5dc");
-extern u8 D_0035f5e0 asm("D_0035f5e0");
+extern void *jm_diagram_layfile asm("jm_diagram_layfile");
+extern u8 jm_diagram_file_requested asm("jm_diagram_file_requested");
 extern u8 D_0035f5e1 asm("D_0035f5e1");
 s32 func_00103570(void) asm("_ZN2Tz17LoadDataGetSystemEv");
 void *func_001063c0(s32, s32) asm("_ZN2Tz13LoadDataAllocEjj");
@@ -572,8 +572,8 @@ void Tz__JmDiagram__Init(void)
   void *q = func_001063c0(0x1c, func_00103570());
   func_0023f800(q);
   void *h = jm_diagram_work;
-  D_0035f5dc = q;
-  D_0035f5e0 = 0;
+  jm_diagram_layfile = q;
+  jm_diagram_file_requested = 0;
   D_0035f5e1 = 0;
   memset(h, 0, 0x150);
 }
@@ -592,8 +592,8 @@ extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 extern void* jm_diagram_work asm("jm_diagram_work");
 extern u8* jm_diagram_layout asm("jm_diagram_layout");
-extern V2a** D_0035f5dc asm("D_0035f5dc");
-extern u8 D_0035f5e0 asm("D_0035f5e0");
+extern V2a** jm_diagram_layfile asm("jm_diagram_layfile");
+extern u8 jm_diagram_file_requested asm("jm_diagram_file_requested");
 extern u8 D_0035f5e1 asm("D_0035f5e1");
 /*TARGET 002a06b8*/
 // Frees the three globals and clears two flags; the middle object's destructor is inlined.
@@ -615,11 +615,11 @@ void Tz__JmDiagram__Exit(void) {
         func_00106420(p);
         jm_diagram_layout = 0;
     }
-    if (D_0035f5dc) {
-        (*D_0035f5dc)->f(D_0035f5dc);
-        D_0035f5dc = 0;
+    if (jm_diagram_layfile) {
+        (*jm_diagram_layfile)->f(jm_diagram_layfile);
+        jm_diagram_layfile = 0;
     }
-    D_0035f5e0 = 0;
+    jm_diagram_file_requested = 0;
     D_0035f5e1 = 0;
 }
 }  // namespace n002a06b8

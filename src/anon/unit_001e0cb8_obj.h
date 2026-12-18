@@ -39,7 +39,7 @@ struct RyjXLaserPart {
 };
 
 // ryj::LAST_XEMNUS_LASER (0xe10 bytes, AREA_Alloc(3600) in ryj__LAST_XEMNUS_LASER__Start;
-// the live one is pointed to by D_00352bd0).
+// the live one is pointed to by ryj_last_xemnus_laser_instance).
 struct RyjXLaserMng {
     u8 field_0[160];       // 0x000
     u8 field_a0[160];      // 0x0a0

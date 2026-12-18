@@ -281,8 +281,8 @@ extern "C" {
 extern u32 cm_top_seq;
 extern Pt8 D_00372a00;
 extern Pt8 D_00372a08;
-extern u32 D_0035ef68;
-extern u32 D_0035ef64;
+extern u32 camp_menu_lay_unit_image;
+extern u32 camp_menu_lay_unit_seq;
 extern u32 camp_menu_lay;
 s32 dk_obj2d_is_registered(void*);
 void func_0028d980(u32, u32, u32, u32, u32, s32, s32, u32, u32);

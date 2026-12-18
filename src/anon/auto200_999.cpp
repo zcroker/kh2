@@ -69,7 +69,7 @@ extern u8 D_003486f0;
 extern u8 dk_sprite_vtable;
 extern u8 dk_obj2d_vtable;
 extern u32 ys_cache_buff_list;
-extern u32 D_00352bd0;
+extern u32 ryj_last_xemnus_laser_instance;
 extern u32 ys_party_vtable;
 extern u32 ys_btlobj_vtable;
 extern u32 ys_event_current;

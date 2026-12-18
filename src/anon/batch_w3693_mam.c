@@ -12,7 +12,7 @@ typedef struct Rec { u8 pad[16]; s32 val; u8 pad2[12]; char name[32]; } Rec;
 typedef struct Ent { char* name; s32 val; } Ent;
 typedef struct Cur { s8 a, b; } Cur;
 extern Cur* m_card_info;
-extern Rec* D_0035ec9c;
+extern Rec* mcard_dir_entries;
 extern char* mcard_fname_buf;
 extern char D_003716e0[];
 extern char D_003716e8[];
@@ -27,7 +27,7 @@ s32 Tz__MCard__ChkFileSize(s32 mode)
 {
     s32 cnt = 0;
     s32 sum = 0;
-    Rec* r = D_0035ec9c;
+    Rec* r = mcard_dir_entries;
     s32 i, n, j;
     Tz__MCard__MakeFname(m_card_info->b);
     n = mcard_gftmax_w8017(m_card_info->a, 0);

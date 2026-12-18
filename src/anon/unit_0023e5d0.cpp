@@ -554,16 +554,16 @@ void func_0023eda0(void) { D_0035eb81 = 0; }
 namespace n0023edb0 {
 // 0x002374c8: definition moved into src/anon/unit_00237068.cpp
 
-extern u32 D_0035eb88 asm("D_0035eb88");
+extern u32 tz_menu_allocator asm("tz_menu_allocator");
 extern u32 D_0035eb8c asm("D_0035eb8c");
 extern u8 D_0035eb84 asm("D_0035eb84");
 /*TARGET 0023edb0*/
 void menu_set_allocator(u32 x) asm("menu_set_allocator");
 void menu_set_allocator(u32 x) {
-    u32 cur = D_0035eb88;
+    u32 cur = tz_menu_allocator;
     if (cur != x) {
         if (cur) D_0035eb8c = cur;
-        D_0035eb88 = x;
+        tz_menu_allocator = x;
         return;
     }
     D_0035eb84++;
@@ -573,7 +573,7 @@ void menu_set_allocator(u32 x) {
 // 0023ede8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023ede8 {
 extern u8  D_0035eb84 asm("D_0035eb84");
-extern u32 D_0035eb88 asm("D_0035eb88");
+extern u32 tz_menu_allocator asm("tz_menu_allocator");
 extern u32 D_0035eb8c asm("D_0035eb8c");
 /*TARGET 0023ede8*/
 void Tz__Layout__End() asm("_Z15Tz__Layout__Endv");
@@ -588,9 +588,9 @@ void Tz__Layout__End() {
 
     u32 v = D_0035eb8c;
     if (v != 0) {
-        D_0035eb88 = v;
+        tz_menu_allocator = v;
     } else {
-        D_0035eb88 = 0;
+        tz_menu_allocator = 0;
     }
     D_0035eb8c = 0;
 }
@@ -598,13 +598,13 @@ void Tz__Layout__End() {
 
 // 0023ee30 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023ee30 {
-extern u32 D_0035eb88 asm("D_0035eb88");
+extern u32 tz_menu_allocator asm("tz_menu_allocator");
 /*TARGET 0023ee30*/
 u32 menu_alloc_caller(u32 a0) asm("_Z17menu_alloc_callerj");
 u32 menu_alloc_caller(u32 a0) {
     u32 a1 = a0;
     u32 a2 = (u32)__builtin_return_address(0);
-    a0 = D_0035eb88;
+    a0 = tz_menu_allocator;
     u32 t7 = *(u32*)a0;
     u32 v0 = *(u32*)t7;
     return ((u32(*)(u32, u32, u32))v0)(a0, a1, a2);
@@ -616,7 +616,7 @@ namespace n0023ee68 {
 void menu_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16menu_free_if_setjjjjjjjj");
 /*TARGET 0023ee68*/
 void menu_free_if_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16menu_free_if_setjjjjjjjj");
-extern u32 D_0035eb88_ee68 asm("D_0035eb88");
+extern u32 D_0035eb88_ee68 asm("tz_menu_allocator");
 void menu_free_if_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     if (a0 != 0) {
         u32 obj = D_0035eb88_ee68;
@@ -629,7 +629,7 @@ void menu_free_if_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 // 0023eea0 (was src/anon/batch_wcx.cpp)
 namespace n0023eea0 {
 // 0x0022f308: definition moved into src/anon/unit_0022d358.cpp
-extern u32 D_0035eb88 asm("D_0035eb88");
+extern u32 tz_menu_allocator asm("tz_menu_allocator");
 void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 void func_00236a58(u8*, u32, u32) asm("func_00236a58");
 void func_0023c100(u8*, u32, u8*, u32) asm("func_0023c100");
@@ -641,8 +641,8 @@ void Tz__Layout__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e)
 {
     func_001391c8(p, a, e);
     u8* q = p + 24;
-    func_00236a58(q, c, D_0035eb88);
-    func_0023c100(p + 48, b, q, D_0035eb88);
+    func_00236a58(q, c, tz_menu_allocator);
+    func_0023c100(p + 48, b, q, tz_menu_allocator);
     ((TzLayout*)p)->shown_num = -10;
     ((TzLayout*)p)->field_9c = -10;
     func_0023f070(p, d, -1);

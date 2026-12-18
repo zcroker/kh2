@@ -44,12 +44,12 @@ namespace YS {
 extern u8 D_0035dadc;
 extern u8 D_0035dae0;
 extern u8 D_0035dae4;
-extern u8 D_0035db10;
+extern u8 sa_event_state;
 extern u8 D_0035de27;
-extern u8 D_0035de30;
-extern u8 D_0035de34;
+extern u8 sa_event_file_thread;
+extern u8 sa_event_ctrl_thread;
 extern u8 D_0035de38;
-extern u8 D_0035de3c;
+extern u8 sa_event_task_mgr;
 extern u8 D_0035de5c;
 extern u8 D_0035de54;
 extern u8 D_003710d0;
@@ -152,8 +152,8 @@ extern u8 ability_item_table;
 extern u32 D_00347e08;
 extern u32 dk_obj2d_heap;
 extern u32 dk_octree_coll_file;
-extern u32 D_00348808;
-extern u32 D_00348810;
+extern u32 dk_octree_och_file;
+extern u32 dk_octree_owa_file;
 extern u8  D_0034881f;
 extern u32 D_00348820;
 extern u32 D_00348830;
@@ -173,11 +173,11 @@ extern u32 D_0034a78c;
 extern u32 pointlight_work;
 extern u8  D_0034c770;
 extern u8  D_0034c771;
-extern u32 D_0034c774;
+extern u32 dk_camera_crossfade_task;
 extern u32 D_0034c778;
 extern u32 D_00350470;
 extern u32 D_00350748;
-extern u32 D_00350790;
+extern u32 ys_prize_instance;
 extern u8  ys_magic_entries;
 extern u8  D_00350990;
 extern u8  ys_window_system_tutorial_vtable;
@@ -185,7 +185,7 @@ extern u8  ys_window_vtable;
 extern u32 ys_pref_player;
 extern u32 D_00352768;
 extern u8  ys_jigsawpiece_vtable;
-extern u8* D_00352bd0;
+extern u8* ryj_last_xemnus_laser_instance;
 extern u32 yi_vibration_active;
 extern u32 D_0035eb34;
 extern u8  D_0035eb50;
@@ -193,15 +193,15 @@ extern u32 D_0035eb54;
 extern u8  D_0035eb80;
 extern u8  D_0035eb81;
 extern u8  D_0035eb84;
-extern u32 D_0035eb88;
+extern u32 tz_menu_allocator;
 extern u32 D_0035eb8c;
 extern u32 D_0035ebe0;
 extern u32 save_stack_count;
-extern u32 D_0035ec84;
+extern u32 mcard_allocator;
 extern u32 mcard_fname_buf;
 extern u32 mcard_save_buf;
 extern u32 m_card_info;
-extern u32 D_0035ec9c;
+extern u32 mcard_dir_entries;
 extern u32 D_0035ec98;
 extern u32 D_0035ecb8;
 extern u32 D_0035ecbc;
@@ -309,7 +309,7 @@ extern u32 ryj_pax_list;
 extern u32 ppp_data_header;
 extern u8* sa_musical_2d_file_name;
 extern u8* sa_event_layout_file_name;
-extern u32 D_01dae680;
+extern u32 yi_vibration_task_state;
 extern u8  D_01e2bda0;
 
 // D_0034b244 is a pointer to Obj0015de58
@@ -1208,7 +1208,7 @@ extern "C" u32 func_0023f070(...);
 
 
 extern "C" u32 YS__INDICATION__init_area(...);
-extern u8 D_01c5f530;
+extern u8 ys_player_res;
 
 
 extern "C" u32 YS__PARTY___OVR_is_wish_dir(...);
@@ -1274,7 +1274,7 @@ extern u8 save_data;
 
 
 extern "C" u32 YS__VM__list_append(...);
-extern u8 D_00350338;
+extern u8 ys_unitscript_slots;
 
 void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001969c0: definition moved into src/anon/unit_00195d00.cpp
 
@@ -9377,7 +9377,7 @@ void duplicate_unplaced_00188430(u32 a0, u32 a1, u32 a2) {
     YS__ACT__callback(a0, (u32)7, t7, (u32)3);
 }
 
-extern u8 D_01c608c0;
+extern u8 ys_act_shout_list;
 
 // 001887d8: moved to src/anon/unit_00188550.cpp
 void YS__ACT__static_init_destruct(u32 a0, u32 a1);
@@ -9876,31 +9876,31 @@ void duplicate_unplaced_001dc4b8(u32 a0) {
     ((void(*)(u32,u32))t7)(a0x, a1);
 }
 
-extern u8 D_01d9e340;
+extern u8 pax_heap;
 
 void duplicate_unplaced_001de978(u32 a0) {
     u32 a1 = a0;
-    u32 a0x = *(u32*)((u32)&D_01d9e340 + (s32)(0));
+    u32 a0x = *(u32*)((u32)&pax_heap + (s32)(0));
     u32 t6 = *(u32*)((u32)a0x + (s32)(0));
     u32 t7 = *(u32*)((u32)t6 + (s32)(4));
     ((void(*)(u32,u32))t7)(a0x, a1);
 }
 
-extern u8 D_01d9e340;
+extern u8 pax_heap;
 
 void duplicate_unplaced_001e0158(u32 a0) {
     u32 a1 = a0;
-    u32 a0x = *(u32*)((u32)&D_01d9e340 + (s32)(0));
+    u32 a0x = *(u32*)((u32)&pax_heap + (s32)(0));
     u32 t6 = *(u32*)((u32)a0x + (s32)(0));
     u32 t7 = *(u32*)((u32)t6 + (s32)(4));
     ((void(*)(u32,u32))t7)(a0x, a1);
 }
 
-extern u8 D_01d9e340;
+extern u8 pax_heap;
 
 void duplicate_unplaced_001e01b8(u32 a0) {
     u32 a1 = a0;
-    u32 a0x = *(u32*)((u32)&D_01d9e340 + (s32)(0));
+    u32 a0x = *(u32*)((u32)&pax_heap + (s32)(0));
     u32 t6 = *(u32*)((u32)a0x + (s32)(0));
     u32 t7 = *(u32*)((u32)t6 + (s32)(4));
     ((void(*)(u32,u32))t7)(a0x, a1);
@@ -9949,7 +9949,7 @@ u32 ryj__PAX__ReadRequest(u32 a0);  // 0x001de7b0: definition moved into src/ano
 
 u32 duplicate_unplaced_001de948(u32 a0) {
     u32 a1 = a0;
-    u32 r4 = D_01d9e340;
+    u32 r4 = pax_heap;
     u32 t7 = (u32)((Ta80VObj*)r4)->vt;
     u32 slot_00 = ((Ta80Vtbl*)t7)->slot_00;
     return ((u32(*)(u32, u32, u32))(u32)slot_00)(r4, a1, 0u);
@@ -9957,7 +9957,7 @@ u32 duplicate_unplaced_001de948(u32 a0) {
 
 u32 duplicate_unplaced_001e0128(u32 a0) {
     u32 a1 = a0;
-    u32 r4 = D_01d9e340;
+    u32 r4 = pax_heap;
     u32 t7 = (u32)((Ta80VObj*)r4)->vt;
     u32 slot_00 = ((Ta80Vtbl*)t7)->slot_00;
     return ((u32(*)(u32, u32, u32))(u32)slot_00)(r4, a1, 0u);
@@ -9965,7 +9965,7 @@ u32 duplicate_unplaced_001e0128(u32 a0) {
 
 u32 duplicate_unplaced_001e0188(u32 a0) {
     u32 a1 = a0;
-    u32 r4 = D_01d9e340;
+    u32 r4 = pax_heap;
     u32 t7 = (u32)((Ta80VObj*)r4)->vt;
     u32 slot_00 = ((Ta80Vtbl*)t7)->slot_00;
     return ((u32(*)(u32, u32, u32))(u32)slot_00)(r4, a1, 0u);
@@ -9977,7 +9977,7 @@ u32 duplicate_unplaced_001e0188(u32 a0) {
 
 void duplicate_unplaced_001e0dc8(u32 a0) {
     u32 t7 = *(u32*)((u32)a0 + (s32)(32));
-    u32 t5 = *(u32*)((u32)D_00352bd0 + (s32)(3524));
+    u32 t5 = *(u32*)((u32)ryj_last_xemnus_laser_instance + (s32)(3524));
     t7 = (u32)(t7 << 6);
     t5 = (u32)(t5 + t7);
     *(u32*)((u32)t5 + (s32)(60)) = 0u;
@@ -10161,12 +10161,12 @@ s32 sa__EVENT__is_waiting_cache_flush();  // 0x00225a68: definition moved into s
 void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2);  // 0x00226030: definition moved into src/anon/unit_00224780.cpp
 
 void duplicate_unplaced_00226a78() {
-    *(u32*)&D_0035db10 = 0;
+    *(u32*)&sa_event_state = 0;
     *(u8*)&D_0035de27 = 0;
-    *(u32*)&D_0035de30 = 0;
-    *(u32*)&D_0035de34 = 0;
+    *(u32*)&sa_event_file_thread = 0;
+    *(u32*)&sa_event_ctrl_thread = 0;
     *(u32*)&D_0035de38 = 0;
-    *(u32*)&D_0035de3c = 0;
+    *(u32*)&sa_event_task_mgr = 0;
 }
 
 void duplicate_unplaced_00226f78(u32 a0) {
@@ -10331,7 +10331,7 @@ u32 YI__LAYOUT__isPlaying(u32 a0);  // 0x0023c900: definition moved into src/ano
 void duplicate_unplaced_0023cdb8() {
     D_0035eb34 = 1;
     yi_vibration_active = 0;
-    D_01dae680 = 0;
+    yi_vibration_task_state = 0;
 }
 
 void duplicate_unplaced_0023d260() {
@@ -10400,7 +10400,7 @@ u32 tz_mcard_alloc_caller(u32 a0);  // 0x0023fdf0: definition moved into src/ano
 void duplicate_unplaced_0023fe28(u32 a0) {
     if (a0 != 0) {
         u32 a1 = a0;
-        a0 = D_0035ec84;
+        a0 = mcard_allocator;
         u32 t6 = *(u32*)a0;
         u32 slot_04 = ((Ta80Vtbl*)t6)->slot_04;
         ((void(*)(u32, u32))slot_04)(a0, a1);
@@ -10430,7 +10430,7 @@ void duplicate_unplaced_00240e10() {
     Tz__MCard__MakeFname();
 
     u32 t5 = m_card_info;
-    u32 a1 = D_0035ec9c;
+    u32 a1 = mcard_dir_entries;
     u32 a3 = mcard_fname_buf;
     u32 a0 = (u32)*(s8*)t5;
     YI__MCARD__EntryInfoRoot(a0, a1, 99, a3, 0);
@@ -11936,7 +11936,7 @@ void dk__Camera__singleAfter2CameraTask(u32 a0);  // 0x00161c20: definition move
 void duplicate_unplaced_00161ee8() {
     D_0034c770 = 0;
     D_0034c771 = 0;
-    D_0034c774 = 0;
+    dk_camera_crossfade_task = 0;
     D_0034c778 = 0;
 }
 

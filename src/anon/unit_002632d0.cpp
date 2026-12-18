@@ -81,8 +81,8 @@ void cmitem_on_select_change(u32 a0, u32 a1) {
 namespace n002633a8 {
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u32 tz_menu_priority asm("tz_menu_priority");
-extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035ef64 asm("D_0035ef64");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 u8* func_00257770(u32) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -102,7 +102,7 @@ void Tz__CmItem__UpdateTopSelActive(u32 id, u8 show) {
     s32 busy = dk_obj2d_is_registered(m);
     if (Tz__MenuCursor__isExist(id)) {
         if (!busy) {
-            func_0028d8c0(m, tz_menu_priority + 2, D_0035ef68, D_0035ef64, camp_menu_lay, 290, -1, 0);
+            func_0028d8c0(m, tz_menu_priority + 2, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 290, -1, 0);
             func_0028dcc0(m, ((DkSprite*)func_0028d0e0(id))->parent);
         }
         if (show) func_0028dcc0(m, ((DkSprite*)func_0028d0e0(id))->parent);

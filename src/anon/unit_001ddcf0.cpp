@@ -667,7 +667,7 @@ u32 ryj__PAX__ReadRequest(u32 a0) {
 namespace n001de7d8 {
 void ryj__EFFECT__Init(void) asm("ryj__EFFECT__Init");
 void ryj__PAX__TaskStart(void) asm("ryj__PAX__TaskStart");
-extern u32 D_01d9e340 asm("D_01d9e340");
+extern u32 pax_heap asm("pax_heap");
 struct ZeroPair { u32 a, b; };
 extern ZeroPair ryj_pax_list asm("ryj_pax_list");
 /*TARGET 001de7d8*/
@@ -677,7 +677,7 @@ void ryj__PAX__Init(u32 a0) asm("ryj__PAX__Init");
 // 0x001dc5f8: definition moved into src/anon/unit_001dbfd8.cpp
 
 void ryj__PAX__Init(u32 a0) {
-    D_01d9e340 = a0;
+    pax_heap = a0;
     ryj__EFFECT__Init();
     ryj_pax_list.a = 0;
     ryj_pax_list.b = 0;
@@ -759,18 +759,18 @@ namespace n001de948 {
 typedef u32 (*VR3)(void*, u32, u32);
 // 0x001dc620: definition moved into src/anon/unit_001dbfd8.cpp
 
-extern void** D_01d9e340 asm("D_01d9e340");
+extern void** pax_heap asm("pax_heap");
 /*TARGET 001de948*/
 u32 pax_heap_alloc_1(u32 x) asm("pax_heap_alloc_1");
 u32 pax_heap_alloc_1(u32 x) {
-    void** o = D_01d9e340;
+    void** o = pax_heap;
     return ((VR3)(*(void***)o)[0])(o, x, 0);
 }
 }  // namespace n001de948
 
 // 001de978 (was src/anon/batch_w9.cpp)
 namespace n001de978 {
-extern void* D_01d9e340 asm("D_01d9e340");
+extern void* pax_heap asm("pax_heap");
 /*TARGET 001de978*/
 // 0x001dc648: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -778,7 +778,7 @@ void pax_heap_free(u32 a) asm("pax_heap_free");
 // 0x001dc648: definition moved into src/anon/unit_001dbfd8.cpp
 
 void pax_heap_free(u32 a) {
-    void* o = D_01d9e340;
+    void* o = pax_heap;
     (*(void (**)(void*, u32))(*(u8**)o + 4))(o, a);
 }
 }  // namespace n001de978

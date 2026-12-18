@@ -563,12 +563,12 @@ void YS__VM__list_delete_all(void) asm("YS__VM__list_delete_all");
 u32 YS__VM__exec(u32, s32) asm("YS__VM__exec");
 extern u32 ys_status_flags asm("ys_status_flags");
 struct P8 { u32 a; u32 b; };
-extern P8 D_00350338[8] asm("D_00350338");
+extern P8 ys_unitscript_slots[8] asm("ys_unitscript_slots");
 void YS__UNITSCRIPT__ExecTask(void) asm("YS__UNITSCRIPT__ExecTask");
 void YS__UNITSCRIPT__ExecTask(void) {
     YS__VM__list_delete_all();
     if (ys_status_flags & 0x20) return;
-    P8* e = D_00350338;
+    P8* e = ys_unitscript_slots;
     for (s32 i = 7; i >= 0; i--, e++) {
         if (e->b && !e->a) e->a = YS__VM__exec(e->b, 0);
     }
@@ -578,7 +578,7 @@ void YS__UNITSCRIPT__ExecTask(void) {
 // ---- 00196908 from src/anon/batch_w66.cpp
 namespace n00196908 {
 struct E196 { u32 f0; u8* f4; };
-extern E196 D_00350338[8] asm("D_00350338");
+extern E196 ys_unitscript_slots[8] asm("ys_unitscript_slots");
 u8* func_0016d080(u32, s32) asm("func_0016d080");
 void func_0016cce8(u8*, s32, s32, s32, s32) asm("func_0016cce8");
 void func_0016cbc8(u8*, s32, s32, s32) asm("func_0016cbc8");
@@ -586,8 +586,8 @@ u32 func_0016cb88(u8*, s32) asm("func_0016cb88");
 s32 YS__UNITSCRIPT__Start(u32 a) asm("YS__UNITSCRIPT__Start");
 s32 YS__UNITSCRIPT__Start(u32 a) {
     s32 i;
-    for (i = 0; i < 8; i++) if (!D_00350338[i].f4) break;
-    E196* e = &D_00350338[i];
+    for (i = 0; i < 8; i++) if (!ys_unitscript_slots[i].f4) break;
+    E196* e = &ys_unitscript_slots[i];
     u8* v = func_0016d080(a, 0);
     e->f4 = v;
     func_0016cce8(v, 2, 0, 0, 0);
@@ -601,12 +601,12 @@ s32 YS__UNITSCRIPT__Start(u32 a) {
 // ---- 001969c0 from src/anon/tiny_auto80_queue.cpp
 namespace n001969c0 {
 u32 YS__VM__list_append(...) asm("YS__VM__list_append");
-extern u8 D_00350338 asm("D_00350338");
+extern u8 ys_unitscript_slots asm("ys_unitscript_slots");
 u32 YS__UNITSCRIPT__Stop(...) asm("YS__UNITSCRIPT__Stop");
 void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__UNITSCRIPT__Stop");
 void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15, r16;
-    r15 = (u32)&D_00350338;
+    r15 = (u32)&ys_unitscript_slots;
     r4 = (u32)(r4 << 3);
     r16 = (u32)(r4 + r15);
     r14 = *(u32*)((u32)r16 + (s32)(4));
@@ -641,10 +641,10 @@ void* func_00102c18(u32, u32, void*) asm("func_00102c18");
 void YS__UNITSCRIPT__ExecTask(void) asm("YS__UNITSCRIPT__ExecTask");
 void YS__UNITSCRIPT__Finalizer(void) asm("YS__UNITSCRIPT__Finalizer");
 struct Pair { u32 a, b; };
-extern Pair D_00350338[8] asm("D_00350338");
+extern Pair ys_unitscript_slots[8] asm("ys_unitscript_slots");
 void YS__UNITSCRIPT__Init(void) asm("YS__UNITSCRIPT__Init");
 void YS__UNITSCRIPT__Init(void) {
-    for (s32 i = 0; i < 8; i++) D_00350338[i].b = 0;
+    for (s32 i = 0; i < 8; i++) ys_unitscript_slots[i].b = 0;
     u8* t = (u8*)func_00102c18(1, 14002, (void*)YS__UNITSCRIPT__ExecTask);
     ((TASK*)t)->finalizer_p = (void*)YS__UNITSCRIPT__Finalizer;
 }
@@ -656,13 +656,13 @@ struct Pair8 {
     u32 a;
     void* p;
 };
-extern Pair8 D_00350338[8] asm("D_00350338");
+extern Pair8 ys_unitscript_slots[8] asm("ys_unitscript_slots");
 void func_0016cce8(void*, void*, s32, s32, s32) asm("func_0016cce8");
 void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2) asm("YS__UNITSCRIPT__DamageCallback");
 void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        void* o = D_00350338[i].p;
+        void* o = ys_unitscript_slots[i].p;
         if (o) func_0016cce8(o, a0, a1, a2, 0);
     }
 }

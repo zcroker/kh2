@@ -1226,14 +1226,14 @@ s32 func_00103570(void) asm("func_00103570");
 s32 func_001063c0(s32, s32) asm("func_001063c0");
 void func_0023f800(s32) asm("func_0023f800");
 extern s32 jm_world_sel_layfile asm("jm_world_sel_layfile");
-extern u8 D_0035f580 asm("D_0035f580");
+extern u8 jm_world_sel_file_requested asm("jm_world_sel_file_requested");
 extern u8 D_0035f581 asm("D_0035f581");
 /*TARGET 002944f8*/
 // 0x0027d450: definition moved into src/anon/unit_0027d2e8.cpp
 void Tz__JmWorldSel__Init(void) asm("Tz__JmWorldSel__Init");
 // 0x0027d450: definition moved into src/anon/unit_0027d2e8.cpp
 void Tz__JmWorldSel__Init(void) {
-    D_0035f580 = 0;
+    jm_world_sel_file_requested = 0;
     D_0035f581 = 0;
     s32 r = func_001063c0(0x1C, func_00103570());
     func_0023f800(r);
@@ -1243,7 +1243,7 @@ void Tz__JmWorldSel__Init(void) {
 
 // 00294550 (was src/anon/batch_w26.cpp)
 namespace n00294550 {
-extern u8 D_0035f580 asm("D_0035f580");
+extern u8 jm_world_sel_file_requested asm("jm_world_sel_file_requested");
 extern u8 D_0035f581 asm("D_0035f581");
 extern void* jm_world_sel_layfile asm("jm_world_sel_layfile");
 struct Obj { void (**vt)(Obj*); };
@@ -1254,7 +1254,7 @@ void Tz__JmWorldSel__Exit(void) asm("Tz__JmWorldSel__Exit");
 // 0028e6c0: moved to src/anon/unit_0028c878.cpp
 
 void Tz__JmWorldSel__Exit(void) {
-    D_0035f580 = 0;
+    jm_world_sel_file_requested = 0;
     D_0035f581 = 0;
     Obj* o = (Obj*)jm_world_sel_layfile;
     if (o) {
@@ -1597,7 +1597,7 @@ void Tz__JmWorldSel__Control(void) {
 // 00294e48 (was src/anon/batch_w47.cpp)
 namespace n00294e48 {
 extern u32 jm_world_sel_layfile asm("jm_world_sel_layfile");
-extern u8 D_0035f580 asm("D_0035f580");
+extern u8 jm_world_sel_file_requested asm("jm_world_sel_file_requested");
 void func_0023f900(u32) asm("func_0023f900");
 s32 func_00292630(void) asm("func_00292630");
 u32 func_00293db8(s32, s32) asm("func_00293db8");
@@ -1608,7 +1608,7 @@ void Tz__JmWorldSel__FileAlloc(void) {
     func_0023f900(jm_world_sel_layfile);
     if (func_00292630()) return;
     func_0023fa08(jm_world_sel_layfile, func_00293db8(1, 0));
-    D_0035f580 = 1;
+    jm_world_sel_file_requested = 1;
 }
 }  // namespace n00294e48
 
@@ -1617,35 +1617,35 @@ namespace n00294ea8 {
 /*TARGET 00294ea8*/
 void Tz__JmWorldSel__LeaveAll(void) asm("_Z24Tz__JmWorldSel__LeaveAllv");
 void Tz__JmWorldSel__LeaveAll(void) {
-    if (D_0035f580 != 0) {
+    if (jm_world_sel_file_requested != 0) {
         if (func_0023f900(jm_world_sel_layfile) != 0) {
             layfile_free_data(jm_world_sel_layfile);
         }
     }
     func_00293d80(5101);
-    D_0035f580 = 0;
+    jm_world_sel_file_requested = 0;
 }
 }  // namespace n00294ea8
 
 // 00294f00 (was src/anon/batch_wcx2.cpp)
 namespace n00294f00 {
 // ---- 00294f00
-extern bool D_0035f580 asm("D_0035f580");
+extern bool jm_world_sel_file_requested asm("jm_world_sel_file_requested");
 extern bool D_0035f581 asm("D_0035f581");
 void Tz__JmWorldSel__FileAlloc() asm("Tz__JmWorldSel__FileAlloc");
 void Tz__JmWorldSel__CreateGra(u32) asm("Tz__JmWorldSel__CreateGra");
 /*TARGET 00294f00*/
 void Tz__JmWorldSel__UpdateLoad() asm("Tz__JmWorldSel__UpdateLoad");
 void Tz__JmWorldSel__UpdateLoad() {
-    if (D_0035f580 && D_0035f581) return;
-    if (!D_0035f580) Tz__JmWorldSel__FileAlloc();
-    if (D_0035f580 && !D_0035f581) Tz__JmWorldSel__CreateGra(1);
+    if (jm_world_sel_file_requested && D_0035f581) return;
+    if (!jm_world_sel_file_requested) Tz__JmWorldSel__FileAlloc();
+    if (jm_world_sel_file_requested && !D_0035f581) Tz__JmWorldSel__CreateGra(1);
 }
 }  // namespace n00294f00
 
 // 00294f78 (was src/anon/batch_w3875_nsamam.cpp)
 namespace n00294f78 {
-extern u8 D_0035f580 asm("D_0035f580");
+extern u8 jm_world_sel_file_requested asm("jm_world_sel_file_requested");
 extern u8 D_0035f581 asm("D_0035f581");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -1667,7 +1667,7 @@ void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void Tz__JmWorldSel__CreateGra(u8 flag) asm("Tz__JmWorldSel__CreateGra");
 void Tz__JmWorldSel__CreateGra(u8 flag) {
     u8* w = func_002766d0();
-    if (!D_0035f580) return;
+    if (!jm_world_sel_file_requested) return;
     if (D_0035f581) return;
     s32 v;
     s32 cnt = 0;
@@ -2010,7 +2010,7 @@ namespace n002957b8 {
 s32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, s32) asm("func_001063c0");
 void func_0023f800(void*) asm("func_0023f800");
-extern u8 D_0035f590 asm("D_0035f590");
+extern u8 jm_report_file_requested asm("jm_report_file_requested");
 extern u8 D_0035f591 asm("D_0035f591");
 extern void* jm_report_layfile asm("jm_report_layfile");
 /*TARGET 002957b8*/
@@ -2018,7 +2018,7 @@ void Tz__JmReport__Init(void) asm("Tz__JmReport__Init");
 void Tz__JmReport__Init(void)
 {
     void* o;
-    D_0035f590 = 0;
+    jm_report_file_requested = 0;
     D_0035f591 = 0;
     o = func_001063c0(28, func_00103570());
     func_0023f800(o);
@@ -2030,13 +2030,13 @@ void Tz__JmReport__Init(void)
 namespace n00295810 {
 // 002908f0: moved to src/anon/unit_0028f1e0.cpp
 
-extern u8 D_0035f590 asm("D_0035f590");
+extern u8 jm_report_file_requested asm("jm_report_file_requested");
 extern u8 D_0035f591 asm("D_0035f591");
 extern void** jm_report_layfile asm("jm_report_layfile");
 /*TARGET 00295810*/
 void Tz__JmReport__Exit(void) asm("Tz__JmReport__Exit");
 void Tz__JmReport__Exit(void) {
-    D_0035f590 = 0;
+    jm_report_file_requested = 0;
     D_0035f591 = 0;
     if (jm_report_layfile) {
         (*(void (**)(void*))(*(u8**)jm_report_layfile + 4))(jm_report_layfile);

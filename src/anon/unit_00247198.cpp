@@ -293,7 +293,7 @@ bool Tz__HECO__MoveMaker(u8 down)
 namespace n00247a20 {
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
-extern s8 D_0035ed44 asm("D_0035ed44");
+extern s8 heco_new_mark_bits asm("heco_new_mark_bits");
 extern u8* heco_new_marks asm("heco_new_marks");
 extern void* heco_top_sel asm("heco_top_sel");
 extern u32 heco_layout asm("heco_layout");
@@ -308,18 +308,18 @@ s32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void heco_mark_current_seen(void) asm("heco_mark_current_seen");
 /*TARGET 00247a20*/
-// Re-creates the enabled entry widgets of the list (bit per entry in D_0035ed44).
+// Re-creates the enabled entry widgets of the list (bit per entry in heco_new_mark_bits).
 void Tz__HECO__CreateNewMark(void) asm("Tz__HECO__CreateNewMark");
-// Re-creates the enabled entry widgets of the list (bit per entry in D_0035ed44).
+// Re-creates the enabled entry widgets of the list (bit per entry in heco_new_mark_bits).
 void Tz__HECO__CreateNewMark(void) {
-    if (!D_0035ed44) return;
+    if (!heco_new_mark_bits) return;
     if (dk_obj2d_is_registered(heco_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(heco_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* nd = func_002891b8(heco_top_sel, i);
         u8* sub = nd + 24;
-        s32 m = D_0035ed44;
+        s32 m = heco_new_mark_bits;
         u8 on = (m >> heco_nth_enabled_index(i)) & 1;
         if (on) {
             func_0028d8c0(heco_new_marks + i * 408, id, 0, 0, heco_layout, 83, -1, 0);
@@ -360,7 +360,7 @@ namespace n00247c20 {
 void func_00138c10(void*, s32) asm("func_00138c10");
 // ---- 0x247c20 ----
 extern void* heco_top_sel asm("heco_top_sel");
-extern s8 D_0035ed44 asm("D_0035ed44");
+extern s8 heco_new_mark_bits asm("heco_new_mark_bits");
 struct E408 { u8 pad[388]; s32 st; u8 pad2[16]; };
 extern E408* heco_new_marks asm("heco_new_marks");
 s32 func_002891e8(void*) asm("func_002891e8");
@@ -373,7 +373,7 @@ void heco_mark_current_seen(void) asm("heco_mark_current_seen");
 void heco_mark_current_seen(void) {
     s32 a = func_002891e8(heco_top_sel);
     s32 b = heco_nth_enabled_index(a);
-    bool off = !((D_0035ed44 >> b) & 1);
+    bool off = !((heco_new_mark_bits >> b) & 1);
     if (off) return;
     if (dk_obj2d_is_registered(&heco_new_marks[a])) {
         E408* e = &heco_new_marks[a];

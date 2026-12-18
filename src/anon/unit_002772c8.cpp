@@ -29,8 +29,8 @@ namespace n002772c8 {
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 cm_top_party_info asm("cm_top_party_info");
 extern u32 camp_menu_lay asm("camp_menu_lay");
-extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035ef64 asm("D_0035ef64");
+extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 D_0035ef6c asm("D_0035ef6c");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u8* cm_ability_work asm("cm_ability_work");
@@ -94,7 +94,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
     tz_menu_priority = 0x7541;
     s32 a = func_00257100(0);
     s32 b = func_00257100(1);
-    Tz__Select__SetItem(camp_menu_list_sel, 0, D_0035ef68, D_0035ef64, camp_menu_lay, -1, a, b);
+    Tz__Select__SetItem(camp_menu_list_sel, 0, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, -1, a, b);
     Tz__Select__SetExOffset(camp_menu_list_sel, 0, 0, -1);
     u8* p = func_002891b8(camp_menu_list_sel, 0);
     func_00139620(p);
@@ -110,7 +110,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
         if (func_00281180(cm_top_party_info, i)) {
             m = func_00257100(0);
             s32 b2 = func_00257100(1);
-            Tz__Select__SetItem(camp_menu_list_sel, n, D_0035ef68, D_0035ef64, camp_menu_lay, -1, m, b2);
+            Tz__Select__SetItem(camp_menu_list_sel, n, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, -1, m, b2);
             p = func_002891b8(camp_menu_list_sel, n++);
             w = func_0023aa98(p + 0x18);
             func_00138c68(p, 0, x);
@@ -151,7 +151,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
             }
             c = r ? D_00373e00 : D_00373dfc;
         skip:
-            func_0028d8c0(p, 0x7541, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
+            func_0028d8c0(p, 0x7541, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, c, -1, 0);
             u8* p3 = func_002891b8(camp_menu_list_sel, i++);
             func_0028dcc0(p, p3);
             u8* f = p3 + 0x18;

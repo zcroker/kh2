@@ -285,7 +285,7 @@ s32 func_0023aa38(u8*);
 void YI__SEQUENCE__Draw(u8*);
 
 extern u8* dk_command_draw_instance;
-extern u32 D_00348050;
+extern u32 dk_command_special_image;
 struct P2 { u32 a, b; };
 extern P2 D_00348578;
 void func_0013b348(s32);
@@ -298,7 +298,7 @@ void dk__COMMAND_DRAW__setCommandImage(u32 a, u32 b);  // 0x0013d6b0: definition
 
 void sceVu0ApplyMatrix(f32*);
 
-extern u8* D_00348808;
+extern u8* dk_octree_och_file;
 void func_00141c18(u8*, s32, s32, s32, s32);
 s32 dk__OctCollFile__intersectLine(u8*, u32, u32, u16*, s32);
 
@@ -908,7 +908,7 @@ void event_free_read_wk_task(void);
 u8* func_00102c18(s32, s32, void (*)(void));
 union HP { s16 h[4]; u8* q; };
 void sa__EVENT__set_bin_seq_mem(HP* hp);  // 0x0022f308: definition moved into src/anon/unit_0022d358.cpp
-extern u32 D_0035eb88;
+extern u32 tz_menu_allocator;
 void func_001391c8(u8*, u32, u32);
 void func_00236a58(u8*, u32, u32);
 void func_0023c100(u8*, u32, u8*, u32);
@@ -1147,8 +1147,8 @@ void Tz__SubMenu__InitPriority(void);
 typedef void (*KFn)(s32);
 u8* submenu_find_entry_by_id(void);
 extern u8* alca_layout;
-extern s16 D_0035eea0;
-extern s16* D_0035ee9c;
+extern s16 alca_lay_list_count;
+extern s16* alca_lay_list;
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 func_0023f100(u8*);
 s32 func_0023f0c0(u8*);
@@ -1421,7 +1421,7 @@ void Tz__Jiminy__GetMainFrameLRMode(u32, s32*, s32*);
 s32 func_00276568(void);
 s32 func_002956c0(s32);
 s32 func_00295710(s32 a);  // 0x00295710: definition moved into src/anon/unit_00292e60.cpp
-extern u32 D_0035f59c;
+extern u32 jm_album_layfile;
 extern s16* D_0035f598;
 extern s8 D_0035f5a1;
 extern u8 D_0035f5a2;
@@ -1668,7 +1668,7 @@ static inline f32 VRand(void)
 f32 ppp_srand_up_fv_vrand2(u8 two);  // 0x001ee7a8: definition moved into src/anon/unit_001ec098.cpp
 f32 ppp_srand_down_fv_vrand2(u8 two);  // 0x001ee988: definition moved into src/anon/unit_001ec098.cpp
 extern u8 D_0035de24, D_0035de25, D_0035de56;
-extern s32 D_0035de28, D_0035dd04;
+extern s32 sa_event_end_frame, D_0035dd04;
 extern u32 D_0035de4c, sa_event_light_table, D_0035de2c;
 extern u32 D_0035dd08[64];
 extern V4 D_0035de70;

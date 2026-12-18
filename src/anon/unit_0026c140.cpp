@@ -34,8 +34,8 @@ struct O26c { V26c* vt; };
 extern u8* cm_party_work asm("cm_party_work");
 extern s32 cm_top_party_info asm("cm_top_party_info");
 extern u8 D_0035f0f0 asm("D_0035f0f0");
-extern s32 D_0035ef68 asm("D_0035ef68");
-extern s32 D_0035ef64 asm("D_0035ef64");
+extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
+extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 O26c* func_00287dc0(void) asm("func_00287dc0");
 s32 dk_obj2d_is_registered(O26c*) asm("dk_obj2d_is_registered");
@@ -100,7 +100,7 @@ void Tz__CmParty__SetupPartyObj(void) {
         store_byte_2912(o, id, c);
         Tz__MenuObj__SetColor(o, id, 96, 96, 96, -1);
         if (D_0035f0f0) {
-            func_0028d8c0(cm_party_work + id * 0x198 + 0x198, c, D_0035ef68, D_0035ef64, camp_menu_lay, 125, -1, 0);
+            func_0028d8c0(cm_party_work + id * 0x198 + 0x198, c, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 125, -1, 0);
             Tz__MenuObj__SetDelaySprite(o, id, cm_party_work + id * 0x198 + 0x198);
         }
     }

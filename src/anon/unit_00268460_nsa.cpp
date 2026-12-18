@@ -8,8 +8,8 @@ struct Res268460 { u8 pad0[0x28]; s32 field_28; };
 extern s32 D_0035f010;
 extern s32 D_0035f0ec;
 extern s32 tz_menu_priority;
-extern s32 D_0035ef68;
-extern s32 D_0035ef64;
+extern s32 camp_menu_lay_unit_image;
+extern s32 camp_menu_lay_unit_seq;
 extern s32 D_0035f03c;
 extern s32 D_0035ef6c;
 extern s32 D_0035f01c;
@@ -110,10 +110,10 @@ void func_00268460(void) {
     six = 6;
     n = 8;
     id = tz_menu_priority;
-    func_0028d8c0(base, id, D_0035ef68, D_0035ef64, D_0035f03c, D_00373798[idx][0], D_00373798[idx][2], 0);
+    func_0028d8c0(base, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, D_00373798[idx][0], D_00373798[idx][2], 0);
     u8* title = base + 0x660;
     id++;
-    func_0028d980(title, id, D_0035ef68, D_0035ef64, D_0035f03c, D_003737b8[idx], -1, -1, 0);
+    func_0028d980(title, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, D_003737b8[idx], -1, -1, 0);
     u8* info = base + 0x5ef0;
     nine = 9;
     func_00139620(title);
@@ -126,14 +126,14 @@ void func_00268460(void) {
     six = slot * six;
     six += (s32)ep;
 #define ent ((u8*)six)
-    func_0028d980(info, id + 1, D_0035ef68, D_0035ef64, D_0035f03c, func_00257140(func_00257158(*(u16*)ent, ent[2], ent[3] != 0)), -1, -1, 0);
+    func_0028d980(info, id + 1, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, func_00257140(func_00257158(*(u16*)ent, ent[2], ent[3] != 0)), -1, -1, 0);
     ((Lay268460*)info)->field_198 = tab + slot * 80 + 16;
     func_0028dcc0(info, title);
     func_00139620(info);
     func_001395f8(info);
     func_00268b30(id);
     for (i = 0; i < n; i++) {
-        func_00288d80(D_0035f01c, i, D_0035ef68, D_0035ef64, D_0035f03c, -1, cols[0], cols[1]);
+        func_00288d80(D_0035f01c, i, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, -1, cols[0], cols[1]);
         u8* row = base + 0x87d0 + i * 408;
         u8* o = func_002891b8(D_0035f01c, i);
         u8* q = o + 24;
@@ -144,7 +144,7 @@ void func_00268460(void) {
         func_00139620(o);
         ((Lay268460*)o)->field_1b4 = (void*)func_0026a9f8;
         func_0028dcc0(func_002891b8(D_0035f01c, i), base);
-        func_0028d8c0(row, id + 2, D_0035ef68, D_0035ef64, D_0035f03c, D_0035ef6c, -1, 0);
+        func_0028d8c0(row, id + 2, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, D_0035ef6c, -1, 0);
         func_0028dcc0(row, o);
         func_00138c68(row, r2, r0);
     }
@@ -153,7 +153,7 @@ void func_00268460(void) {
         for (i = 0; i < n; i++) {
             u8* p = base + i * 436;
             u8* w = p + 0xd30;
-            func_0028d980(w, id, D_0035ef68, D_0035ef64, D_0035f03c, ofs, -1, -1, 0);
+            func_0028d980(w, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, ofs, -1, -1, 0);
             h = func_0023aa78(p + 0xd48);
             func_00138c10(w, D_0035ef6c);
             func_00138c68(w, 0, h * i);
@@ -164,16 +164,16 @@ void func_00268460(void) {
         }
     }
     n = 8;
-    s32 a = func_0023c4b8(func_0023f1b0(D_0035f03c), D_0035ef68);
+    s32 a = func_0023c4b8(func_0023f1b0(D_0035f03c), camp_menu_lay_unit_image);
     if (lt9) n = cnt;
     Res268460* t = (Res268460*)func_0023f1b0(D_0035f03c);
-    s32 y = D_0035ef64;
+    s32 y = camp_menu_lay_unit_seq;
     s32 b = func_00236ca8(t->field_28, y);
     func_0028bae0(D_0035f04c, id, a, b, func_002570f0(), cnt, n, base, 0);
     id = tz_menu_priority;
     u8* help = base + 0xb350;
-    func_0028d980(help, id, D_0035ef68, D_0035ef64, D_0035f03c, D_003737c8[idx][0], D_003737c8[idx][2], -1, 0);
-    func_002817d8(30015, D_0035ef68, D_0035ef64, D_0035f03c, 0, 0, 0);
+    func_0028d980(help, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, D_003737c8[idx][0], D_003737c8[idx][2], -1, 0);
+    func_002817d8(30015, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, 0, 0, 0);
     func_00281e70(help);
     func_002677d8();
     if (!lt9) func_0028af90(D_0035f01c, cnt);

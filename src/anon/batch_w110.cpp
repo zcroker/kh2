@@ -275,7 +275,7 @@ void Tz__JmDic__MovePage(s32 dir);  // 0x0029cb28: definition moved into src/ano
 }
 
 extern "C" {
-extern u32 D_0035ef64, D_0035ef68, D_0035ef6c, camp_menu_lay;
+extern u32 camp_menu_lay_unit_seq, camp_menu_lay_unit_image, D_0035ef6c, camp_menu_lay;
 u8* func_00257770(void);
 s32 dk_obj2d_is_registered(u8*);
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32);
@@ -294,7 +294,7 @@ void Tz__CmItem__CreateEquipList(void);  // 0x00261b30: definition moved into sr
 }
 
 extern "C" {
-extern s8 D_0035ed44;
+extern s8 heco_new_mark_bits;
 extern u8* heco_new_marks;
 extern void* heco_top_sel;
 extern u32 heco_layout;
@@ -310,7 +310,7 @@ void func_00138c68(u8*, s32, s32);
 void heco_mark_current_seen(void);
 }
 extern "C" {
-// Re-creates the enabled entry widgets of the list (bit per entry in D_0035ed44).
+// Re-creates the enabled entry widgets of the list (bit per entry in heco_new_mark_bits).
 void Tz__HECO__CreateNewMark(void);  // 0x00247a20: definition moved into src/anon/unit_00242478.cpp
 }
 
@@ -378,7 +378,7 @@ struct ActSub { u8 pad[20]; s32 state; };
 struct Actor { u8 pad[320]; ActSub sub; u8 pad344[1072]; u32 flags; };
 struct HitCtx { u8 pad[36]; s32 mode; };
 extern "C" {
-extern u32 D_00352bd0;
+extern u32 ryj_last_xemnus_laser_instance;
 s32 YS__OBJ__is_exist(Actor*);
 const QP& entry64_by_field32(HitCtx*);  // entry64_by_field32
 u32 YS__OBJ__search_collision(Actor*, s32, s32);

@@ -97,14 +97,14 @@ extern u32 sa_g_dae4 asm("D_0035dae4");  // freed with func_00106420
 extern u32 sa_g_dae8 asm("D_0035dae8");  // freed with func_00170c00
 extern s32 sa_g_daf0 asm("D_0035daf0");
 extern u32 sa_g_db0c asm("D_0035db0c");
-extern u32 sa_g_db10 asm("D_0035db10");
+extern u32 sa_g_db10 asm("sa_event_state");
 extern u8* sa_read_wk asm("sa_event_read_wk");  // ReadWk table
 extern u8* sa_idx_tbl asm("D_0035dcfc");  // IdxEntry table
 extern u8* sa_idx_data asm("D_0035dd00");  // data for the index entries
 extern u8 sa_g_de08 asm("D_0035de08");
 extern s32 sa_frame asm("sa_event_frame");  // current event frame
 extern u8 sa_g_de27 asm("D_0035de27");
-extern s32 sa_end_frame asm("D_0035de28");  // -1 when none
+extern s32 sa_end_frame asm("sa_event_end_frame");  // -1 when none
 
 // Task object fields used here (TASK__kill / func_00102788 results).
 struct SaTask {

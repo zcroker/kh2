@@ -33,8 +33,8 @@ struct YsPlayerObj : YsObj {
     u8 pad_0xb2c[0xc];
     u64* field_b38;             // 0xb38 constructor argument a3
     u32 indication;             // 0xb3c YS::INDICATION (start/exec/hide/end)
-    u8* lockon;              // 0xb40 YS::LOCKON (D_01c5f530 + 0xac0; LOCKON::start/auto_lock)
-    YsPlayerCommand* command;   // 0xb44 YS::PLAYER_COMMAND (D_01c5f530)
+    u8* lockon;              // 0xb40 YS::LOCKON (ys_player_res + 0xac0; LOCKON::start/auto_lock)
+    YsPlayerCommand* command;   // 0xb44 YS::PLAYER_COMMAND (ys_player_res)
     u32 field_b48;              // 0xb48
     s32 field_b4c;              // 0xb4c
     s32 kind;                   // 0xb50 constructor argument
