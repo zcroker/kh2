@@ -89,10 +89,11 @@ extern u128 D_01da8c40[] asm("D_01da8c40");
 extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 /*TARGET 0021aee8*/
 u32 func_0021aee8(MdlHdr* obj, u128* param) asm("func_0021aee8");
+static inline u8* posOf(DrawParam* h, MdlHdr* o) { if (h->pos.p != 0) return h->pos.p; return (u8*)o + o->posOfs; }
 u32 func_0021aee8(MdlHdr* obj, u128* param)
 {
     asm volatile("");
-    register SprWork* spr asm("$24") = D_00359788[D_00359780.s++];
+    SprWork* spr = D_00359788[D_00359780.s++];
     register DrawParam* h asm("$22") = &spr->dp;
     D_00359788[D_00359780.s] = (SprWork*)((u8*)spr + 0x1800);
     QCOPY(h, param);
@@ -102,11 +103,8 @@ u32 func_0021aee8(MdlHdr* obj, u128* param)
     QCOPY((u8*)spr + 0x340, param + 4);
     asm volatile("sq $0, %0" : "=m"(spr->cnt.q));
     {
-        u8* p1 = h->pos.p;
-        u8* pos;
+        u8* pos = posOf(h, obj);
         u8* nrm;
-        if (p1 == 0) pos = (u8*)obj + obj->posOfs;
-        else pos = p1;
         nrm = h->nrm.p;
         if (nrm == 0) nrm = (u8*)obj + obj->nrmOfs;
         h->nrm.p = nrm;
