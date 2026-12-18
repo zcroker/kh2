@@ -291,8 +291,8 @@ struct Blk64 {
 };
 struct VObj6 { s32 (**vt)(VObj6*, Blk64*); };
 void fmatrix_identity_thunk(Blk64*) asm("fmatrix_identity_thunk");
-// Motion: gets the current animation matrix, or identity when it has none or the call
-// fails.
+// Motion: copies the current animation matrix into `p`; uses identity when the animation's matrix
+// call fails, and leaves `p` unchanged when there is no animation.
 /*TARGET 001616f0*/
 void dk__Motion__get_anim_matrix(Blk64* p) asm("dk__Motion__get_anim_matrix");
 void dk__Motion__get_anim_matrix(Blk64* p) {

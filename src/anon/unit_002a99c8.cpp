@@ -1730,7 +1730,8 @@ struct W2441Rec { u8 pad[324]; W2441Bits b[1]; };
 W2441Hdr* func_00294000(s32) asm("func_00294000");
 s32 func_002b3ac8(s8) asm("func_002b3ac8");
 extern W2441Rec* jm_new_info_flags asm("jm_new_info_flags");
-// Marks the Journal puzzle piece flags for a puzzle entry as new.
+// For puzzle entry idx, copies every piece bit set in jm_new_info_flags into the record returned
+// by func_002a9d68.
 void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx) asm("Tz__JmNewInfo__SetPuzzlePieceFlg");
 void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx) {
     W2441Rec* base = (W2441Rec*)func_002a9d68();

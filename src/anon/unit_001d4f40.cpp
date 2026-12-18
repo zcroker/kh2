@@ -477,7 +477,7 @@ namespace n001d5868 {
 u8 func_00181500(u16) asm("func_00181500");
 u8 func_001b8958(u16) asm("func_001b8958");
 u8 func_001a6d08(u16) asm("func_001a6d08");
-// Checks a link condition: an area flag, a world flag or another kind of flag, by type.
+// Checks a link condition: types 1, 2 and 3 use three different flag tests; any other type fails.
 u8 YS__LINK_FLAG__is_ok(u16* p) asm("YS__LINK_FLAG__is_ok");
 u8 YS__LINK_FLAG__is_ok(u16* p) {
     switch (p[0]) {

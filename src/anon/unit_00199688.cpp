@@ -825,8 +825,9 @@ u32 func_0016bff0(u8*) asm("func_0016bff0");
 void idset_group_remove(u8*, u32) asm("idset_group_remove");
 s32 func_0016bf20(u8*) asm("func_0016bf20");
 void unit_group_dec_count(u8*) asm("unit_group_dec_count");
-// Removes a defeated enemy from its unit group (updating the counts and the level cost
-// record).
+// Removes an enemy from its unit group's id table (a dead one only when byte48_ge100 says so); a
+// live one of kind 0, 1 or 3 with flag 0x800 also lowers the group count. Then resets field_14
+// from the group definition.
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) asm("YS__UNIT_GROUP__leave_enemy");
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
     if (e->flags_7f8 & 4) {

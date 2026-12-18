@@ -1629,8 +1629,8 @@ void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
 union GPV { u8* p; V4 v; PppPObj* o; };
 extern GPV D_01d9e6e8u asm("ppp_cur_pobj");
-// Particle program: scales the part matrix by the part scale (wood model variant) and
-// draws it.
+// Particle program (wood model variant): builds the part's draw matrix by scaling the rows by the
+// part scale and transforming it by two global matrices; it does not draw.
 /*TARGET 001eb460*/
 void pppDrawMatrixWood(void) asm("pppDrawMatrixWood");
 void pppDrawMatrixWood(void)

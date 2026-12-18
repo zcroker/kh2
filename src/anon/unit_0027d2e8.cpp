@@ -36,7 +36,8 @@
 
 // 0027d2e8 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d2e8 {
-// Config menu: fades out all parts and hides the scroll bar if it is shown.
+// Config menu: only when the menu mode is 36, starts closing the config parts and hides the scroll
+// bar if it is shown.
 /*TARGET 0027d2e8*/
 void Tz__CmConfig__FadeOutAll(void) asm("_Z24Tz__CmConfig__FadeOutAllv");
 void Tz__CmConfig__FadeOutAll(void) {
@@ -153,8 +154,8 @@ extern u8  D_00373ef8 asm("D_00373ef8");
 extern u8  D_00373f00 asm("D_00373f00");
 extern u8  D_00373f08 asm("D_00373f08");
 extern u8  D_00373f10 asm("D_00373f10");
-// Config menu: returns the value table for an option by its kind (two-choice, three-
-// choice or other).
+// Config menu: returns one of three value tables for an option, picked by the option's kind (1, 2
+// or anything else).
 /*TARGET 0027d4f0*/
 u32 cmconfig_get_option_table(u32 option) asm("_Z25cmconfig_get_option_tablej");
 u32 cmconfig_get_option_table(u32 option) {

@@ -545,7 +545,7 @@ void func_00237a48(YiSprite* p, f32* x, f32* y, f32* z) {
 
 // 00237a68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00237a68 {
-// Sprite: sets its x, y and z scale and the cross products used for drawing.
+// Sprite: sets its x, y and z scale and the products x*y and x*z used for drawing.
 /*TARGET 00237a68*/
 void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 scale_y, f32 scale_z) asm("_Z20YI__SPRITE__SetScalePhfff");
 void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 scale_y, f32 scale_z) {  // set_float124_128

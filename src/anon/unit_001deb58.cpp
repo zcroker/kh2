@@ -918,7 +918,8 @@ namespace n001dffd8 {
 
 extern s32 D_00352b50 asm("D_00352b50");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
-// Returns whether a bound effect should turn off because its owner is gone or hidden.
+// Returns 1 when D_00352b50 is 1 and the bound owner no longer exists or has flag 0x20000000
+// (flags_160) or 0x400 (flags_10c) set.
 /*TARGET 001dffd8*/
 s32 ryj__PAX__MANAGER__bind_effect_off(RyjPaxObj* p) asm("ryj__PAX__MANAGER__bind_effect_off");
 s32 ryj__PAX__MANAGER__bind_effect_off(RyjPaxObj* p) {
@@ -938,8 +939,8 @@ namespace n001e0058 {
 void SOUND__destroySe(s32, s32) asm("SOUND__destroySe");
 void ryj__PAX__free_buffer(RyjPaxObj*) asm("ryj__PAX__free_buffer");
 void pax_heap_free(RyjPaxObj*) asm("pax_heap_free");
-// Frees a finished effect: stops its sound with a fade, frees its buffer and gives its
-// memory back.
+// Stops the effect's sound (120 fade) if it has one, then frees its buffer and gives its memory
+// back.
 /*TARGET 001e0058*/
 void ryj__PAX__watch(RyjPaxObj* p) asm("ryj__PAX__watch");
 void ryj__PAX__watch(RyjPaxObj* p) {
@@ -1158,7 +1159,7 @@ namespace n001e0348 {
 void wtarget_impl(u32, u32, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 struct W2 { u32 a; u32 b; };
 extern W2 ryj_pax_list asm("ryj_pax_list");
-// Clears the effect target list when it is called with the "all" key.
+// Static init: clears the effect (PAX) list head and tail at startup.
 /*TARGET 001e0348*/
 void wtarget_impl(u32 a, u32 b, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 void wtarget_impl(u32 a, u32 b, u32, u32) {

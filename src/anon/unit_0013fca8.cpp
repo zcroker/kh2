@@ -78,7 +78,8 @@ struct Vq {
 } __attribute__((aligned(16)));
 Vq YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
 void func_0013fcd8(void*, Vq) asm("func_0013fcd8");
-// Game camera: turns to the direction the target is facing.
+// Game camera: passes the facing direction of the camera target to func_0013fcd8 (probably sets
+// the target yaw from it).
 void dk__ObjCamera__getTargetYaw(u8* o) asm("dk__ObjCamera__getTargetYaw");
 void dk__ObjCamera__getTargetYaw(u8* o) {
     Vq v;

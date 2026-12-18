@@ -464,7 +464,7 @@ u16 MAGIC::GetCommand(s32 i) {
     return d->id;
 }
 
-// Deletes a spell if it is in the spell list.
+// Deletes a spell; the walk over the spell list first has no effect, so it is deleted either way.
 void MAGIC::Delete(MAGIC* n) {
     if (!n) return;
     MAGIC* it = 0;

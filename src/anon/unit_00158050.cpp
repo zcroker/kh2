@@ -166,8 +166,8 @@ u32 getGroup(u8* p) {
     return (u32)((s32)v + 3);
 }
 
-// Party gauge layout: hides it when it has no object, otherwise shows the group for its
-// current state.
+// Party gauge layout: hides it when it has no object, otherwise shows the group for its current
+// state unless that state is 3.
 void func_001582a8(u32 gaugePartyLayoutArg) asm("_ZN2dk11GAUGE_PARTY8checkObjEv");
 void func_001582a8(u32 gaugePartyLayoutArg) {
     u32 gaugePartyLayout = gaugePartyLayoutArg;

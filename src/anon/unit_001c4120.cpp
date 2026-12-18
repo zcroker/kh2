@@ -283,7 +283,8 @@ void YS__OBJ___OVR_set_unit_data(void*) asm("YS__OBJ___OVR_set_unit_data");
 s32 func_0016c008(void*, s32) asm("func_0016c008");
 extern s32 D_01d49650 asm("D_01d49650");
 extern u8 D_0035160c asm("D_0035160c");
-// Reads unit data and sets two globals from its arguments.
+// Reads its unit data, stores unit arg 1 in D_01d49650 when it is nonzero, and sets D_0035160c to
+// 1 when arg 2 is 100.
 void func_001c48a8(void* p) asm("func_001c48a8");
 void func_001c48a8(void* p) {
     YS__OBJ___OVR_set_unit_data(p);

@@ -36,7 +36,8 @@ extern u8 ys_lmplayer_vtable asm("ys_lmplayer_vtable");
 extern u8 D_0036e3a8 asm("D_0036e3a8");
 void YS__PLAYER__ctor_b(u8*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(u32, void*, u32) asm("YS__FIELD_COMMAND__set_minigame");
-// Builds the Lion Sora / minigame player (probably the Pride Lands one) and gives it its minigame command set.
+// LM player base constructor (probably Lion Sora): builds a player of kind 8, sets flag 0x4000000
+// and gives it a two-entry minigame command set.
 void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) asm("YS__LMPLAYER__LMPLAYER_base");
 void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
@@ -787,7 +788,8 @@ void obj_ctor_3525c8(u8* p) {
 namespace n001d2020 {
 u32 func_001d2210(u32, u32, u32, u32) asm("_Z13func_001d2210jjjj");
 extern u8 ys_combocounter_vtable asm("ys_combocounter_vtable");
-// Combo counter destructor body: puts back its vtable and frees it.
+// Combo counter destructor body: puts back its vtable and calls func_001d2210 (probably the base
+// destructor).
 u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__COMBOCOUNTER__dtor_basejjjj");
 u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -803,7 +805,8 @@ u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d2048 {
 u32 func_001d2210(u32, u32, u32, u32) asm("_Z13func_001d2210jjjj");
 extern u8 ys_combocounter_vtable asm("ys_combocounter_vtable");
-// Combo counter destructor body: puts back its vtable and frees it.
+// Combo counter destructor body: puts back its vtable and calls func_001d2210 (probably the base
+// destructor).
 u32 YS__COMBOCOUNTER__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__COMBOCOUNTER__dtorjjjj");
 u32 YS__COMBOCOUNTER__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;

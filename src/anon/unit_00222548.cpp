@@ -405,7 +405,7 @@ f32 vec2_length(void* v) {
 namespace n00222a00 {
 void vec3_length(...) asm("vec3_length");
 void sceVu0SubVector(...) asm("sceVu0SubVector");
-// Returns the distance between two vectors.
+// Computes the distance between two vectors but drops the result (returns nothing).
 /*TARGET 00222a00*/
 void vec4_sub_length(u32 a0, u32 a1) asm("_Z15vec4_sub_lengthjj");
 void vec4_sub_length(u32 a0, u32 a1) {

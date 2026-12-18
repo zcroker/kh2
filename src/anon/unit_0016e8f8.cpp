@@ -588,7 +588,8 @@ namespace n0016f8d0 {
 s32 objentry_find_friend_priority(s32) asm("objentry_find_friend_priority");
 extern void* D_004f63a8 asm("D_004f63a8");
 extern void* D_004f63ac asm("D_004f63ac");
-// Sets the cache priority of the ally files from the current ally.
+// Looks up the ally priority for p (falling back to entry 0 when it is 2400) and stores p in the
+// 2410 or 2420 slot.
 void objentry_set_friend_priority(void* p) asm("objentry_set_friend_priority");
 void objentry_set_friend_priority(void* p) {
     s32 v = objentry_find_friend_priority((s32)p);
@@ -899,7 +900,8 @@ void YS__CACHE_BUFF__HEADER__transfer(CObj* o) {
 
 // 0016ffc8 (from src/anon/batch_w24.cpp)
 namespace n0016ffc8 {
-// Returns the keep priority of a cached file; some ally files get a special one.
+// Returns a cached file's keep priority; when that is negative for a type-0 file with id
+// 2300-2399, 2410-2419 or 2420-2429, returns the id instead.
 s32 ys_cache_get_priority(YsCacheHeader* p) asm("ys_cache_get_priority");
 s32 ys_cache_get_priority(YsCacheHeader* p) {
     s32 v = p->priority;

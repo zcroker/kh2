@@ -793,8 +793,8 @@ void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
         if (((MGOPlayer*)o)->field_c18) { f32 z = 0.0f; \
             YS__MOTION__start_2(((MGOPlayer*)((MGOPlayer*)o)->field_c18)->motion, 151, z, z); \
             func_0017f5e0(((MGOPlayer*)((MGOPlayer*)o)->field_c18)->motion, 0, 0, z, z); }
-// Oarashi player attack: when moving to attack, sets a facing direction from the turn if
-// it has none.
+// Oarashi player attack: when it is not in its attack move (or flag 0x10 is set) and has no facing
+// direction yet, sets the facing x to +1 or -1 from the sign of its x rotation.
 /*TARGET 002d54a8*/
 void Ti__MGOarashiPlayer___OVR_attack(u8* o) asm("Ti__MGOarashiPlayer___OVR_attack");
 void Ti__MGOarashiPlayer___OVR_attack(u8* o) {

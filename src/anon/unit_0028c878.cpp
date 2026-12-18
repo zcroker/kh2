@@ -260,7 +260,7 @@ void Tz__MenuCursor__SetType(s32 i, u32 v) {  // slot_set_and_refresh
 // 0028cf10 (from src/anon/tiny_leaf.cpp)
 namespace n0028cf10 {
 extern u8 menu_cursor_type asm("menu_cursor_type");
-// Returns the table entry of the current menu cursor type.
+// Returns word a0 of the table that menu_cursor_type points to.
 u32 get_table_entry(u32 a0, u32 a1, u32 a2, u32 a3) asm("get_table_entry");
 u32 get_table_entry(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_entry
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
@@ -1041,7 +1041,8 @@ namespace n0028e040 {
 u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32) asm("Tz__MultiSeq__DeleteSeqArray");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 extern u8 tz_multi_seq_vtable asm("tz_multi_seq_vtable");
-// Multi-sequence menu part destructor: frees its sequence array (and the object).
+// Multi-sequence menu part destructor: frees its sequence array and resets the vtable to the 2D
+// object one; it does not free the object itself.
 u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__dtor_complete");
 u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;

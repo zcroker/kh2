@@ -196,7 +196,8 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 
 // ---- 0024eb50
 extern VObj* ttmy_cmark_items[5] asm("ttmy_cmark_items");
-// Closes the 5 completion marks.
+// Closes the 5 completion marks that are still registered and clears the pointers of the ones that
+// are not.
 /*TARGET 0024eb50*/
 void ttmy_leave_cmarks(void) asm("ttmy_leave_cmarks");
 void ttmy_leave_cmarks(void) {

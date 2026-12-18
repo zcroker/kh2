@@ -49,7 +49,8 @@ struct Ref0498 { u8* o; u32 x; bool f; };
 
 // 1b0498
 namespace src1 {
-// Returns whether the look-at is active (object exists and its look flag is set).
+// Returns true when the look-at has an object and either its field f is 0 or the object's flag
+// 0x4000000 is set.
 bool YS__LOOKAT__is_exec(Ref0498* p) asm("YS__LOOKAT__is_exec");
 bool YS__LOOKAT__is_exec(Ref0498* p) {  // obj_check_ready_flags
     u8* o = p->o;

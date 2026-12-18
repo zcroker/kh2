@@ -64,8 +64,9 @@ void sceVu0ScaleVector(u8*, u8*, f32) asm("sceVu0ScaleVector");
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
-// Particle program: scales the part matrix by the part scale and applies it to the frame
-// offset.
+// Particle program: scales the part matrix rows by the part scale, transforms its position by the
+// view matrix, copies the scaled matrix into the frame data at `a0`, then multiplies it by the
+// projection matrix.
 /*TARGET 001fcb90*/
 void pppKeDMatFr(u8* a0, u32, u8* a2) asm("pppKeDMatFr");
 void pppKeDMatFr(u8* a0, u32, u8* a2)

@@ -1159,7 +1159,8 @@ extern Vec4 D_01c5f4e0 asm("D_01c5f4e0");
 void func_00175538(void) asm("func_00175538");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 Vec4 func_00143e50(u16, int) asm("func_00143e50");
-// Debug trap: shows the normal of a map polygon.
+// Probably a debug watch: on first use registers func_00175538 with func_002fd188, then replaces
+// *p with a pointer to the normal of map polygon *p.
 void YS__trap_bg_get_normal(void* p) asm("YS__trap_bg_get_normal");
 void YS__trap_bg_get_normal(void* p) {
     if (!D_01c5f4d0) {
@@ -1875,7 +1876,8 @@ void YS__trap_obj_set_movement(Args00174168* p) {
 namespace n00174190 {
 u32 func_001796e8(...) asm("func_001796e8");
 extern u8 D_01c5f480 asm("D_01c5f480");
-// Script built-in: returns the player's movement from pad input.
+// Script built-in: returns the vector func_001796e8 gives for the object (probably its movement
+// from pad input) in the shared result buffer.
 void func_00174190(u32 a0) asm("_Z13func_00174190j");
 void func_00174190(u32 a0) {
     u32 s0 = a0;
@@ -2006,7 +2008,7 @@ void func_001743e0(BD_VALUE* bd) { ((YsTrapObj*)ys_player)->command->flags &= ~0
 namespace n00174400 {
 extern u32 ys_player asm("ys_player");
 u32 func_001d6ab0(u32, u32, u32, u32) asm("_Z13func_001d6ab0jjjj");
-// Probably clears the status shown on Sora's indicator (calls the indicator reset on Sora's object).
+// Runs the indication reset (func_001d6ab0) on the player's indication object.
 u32 func_00174400(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00174400jjjj");
 u32 func_00174400(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -2177,7 +2179,8 @@ void func_001746c0(BD_VALUE* bd) {}
 // ---- 001746c8 from src/anon/tiny_auto80_queue.cpp
 namespace n001746c8 {
 void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
-// Script built-in: sets an object's fade to a fixed value.
+// Script built-in: sets an object's fade to the given value at once (same start and end value,
+// time 0).
 void func_001746c8(u32 a0) asm("_Z13func_001746c8j");
 void func_001746c8(u32 a0) {
     f32 f12 = *(f32*)((u32)a0 + (s32)(4));

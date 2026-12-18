@@ -839,7 +839,7 @@ namespace n002edaf8 {
 // 0x0019ac30: definition moved into src/anon/unit_00199688.cpp
 
 extern "C" u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
-// Probably clamps a timer at zero and sends script signal 151 when it runs out.
+// If the value is above zero, sets it to 0 and sends script signal 151.
 /*TARGET 002edaf8*/
 void func_002edaf8(f32* a0) asm("_Z13func_002edaf8Pf");
 void func_002edaf8(f32* a0) {
@@ -914,8 +914,8 @@ u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 func_0016a070(u8*) asm("func_0016a070");
 s32 func_0016c008(u8*, s32) asm("func_0016c008");
 u8* Ts__XEMNAS__Get(u32, u32, u32, u32) asm("_Z15Ts__XEMNAS__Getjjjj");
-// Finds a Xemnas object (id 4007) in the level: with `want` 0 returns the one not in
-// mode 1, otherwise the one in mode 1.
+// Finds an object with id 4007 (probably Xemnas): with `want` 0 returns the first one in mode 1
+// (func_0016c008(n, 1) == 1), otherwise the first one not in mode 1; 0 if none.
 /*TARGET 002edbf8*/
 u8* Ts__XEMNAS__Get(u32 want, u32, u32, u32) asm("_Z15Ts__XEMNAS__Getjjjj");
 u8* Ts__XEMNAS__Get(u32 want, u32, u32, u32)

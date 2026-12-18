@@ -546,7 +546,7 @@ extern const char R_00370ce8[16] asm("str_lm_event_902") __attribute__((aligned(
 extern const char R_00370cf8[16] asm("str_lm_event_903") __attribute__((aligned(4))) = "lm_event_903";
 extern const char R_00370d08[16] asm("str_lm_event_904") __attribute__((aligned(4))) = "lm_event_904";
 extern const char R_00370d18[16] asm("str_lm_event_905") __attribute__((aligned(4))) = "lm_event_905";
-// Returns which Musical Memory event (1, 2, 3...) the current event project is, or 0.
+// Returns which Musical Memory event (1 to 5) the current event project is, or -1.
 /*TARGET 00224c20*/
 s32 sa__EVENT__checkMusicalMemory(void) asm("sa__EVENT__checkMusicalMemory");
 s32 sa__EVENT__checkMusicalMemory(void) {
@@ -1279,7 +1279,7 @@ namespace n00225aa8 {
 extern u8 D_0035daec asm("D_0035daec");
 extern u8 D_0035daed asm("D_0035daed");
 s32 sa__EVENT__is_waiting_cache_flush(void) asm("sa__EVENT__is_waiting_cache_flush");
-// Returns 1 if the event is waiting for sound, a message or the cache.
+// Returns 1 if either of two event wait flags is set or the event is waiting for a cache flush.
 /*TARGET 00225aa8*/
 s32 event_is_waiting(void) asm("event_is_waiting");
 s32 event_is_waiting(void) {
@@ -2278,7 +2278,7 @@ void sa__EVENT__padDisable(void) {
 namespace n00226da8 {
 u32 dk__SoftReset__enable(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z21dk__SoftReset__enablejjjjjjjj");
 void func_001384a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001384a0jjjjjjjj");
-// Probably the soft reset script call: clears a pause setting, then turns soft reset back on.
+// Clears 2D pause-group bit 0 (unpauses that group) and turns soft reset back on.
 /*TARGET 00226da8*/
 u32 func_00226da8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00226da8jjjjjjjj");
 u32 func_00226da8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -2809,7 +2809,8 @@ void sa__EVENT__event_ctrl(void* th) {
 namespace n00227818 {
 u32 func_001688c8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001688c8jjjjjjjj");
 u32 func_00227818(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00227818jjjjjjjj");
-// Cutscene read: gets a file's size (at least 2048) and rounds it up to whole sectors.
+// Cutscene read: stores a file's size (2048 when it reports 0) and returns it rounded up to whole
+// 2048-byte sectors.
 /*TARGET 00227818*/
 u32 func_00227818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00227818jjjjjjjj");
 u32 func_00227818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -3014,7 +3015,8 @@ u8* find_loaded_read_wk(u32 a0, u32 a1) {
 // 00227c28: gap (unwritten before): find the entry whose id (+24) matches, return its first word
 namespace n00227c28 {
 extern u32 sa_event_read_wk asm("sa_event_read_wk");
-// Returns the index of the event read work with an id, or -1.
+// Returns the kind of the event read work with a given id, or -1 (also when there is no read
+// work).
 s32 func_00227c28(s32 id) asm("func_00227c28");
 s32 func_00227c28(s32 id) {
     if (sa_event_read_wk == 0) return -1;

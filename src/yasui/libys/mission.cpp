@@ -305,8 +305,8 @@ void func_001bb858(s32 a) {
     YS__SIGNAL__Call(15, a);
 }
 
-// Mission end cleanup: sets the mission end flags, stops the timer, restores pause and
-// camera states and aborts any game over.
+// Mission end cleanup: sets mission flags 4 and 0x10, ends the timer, sets status flag 2, sets
+// pause mode 5 and aborts any game over (plus two unnamed calls, probably camera related).
 void YS__MISSION__PostEnd(void) {
     *(u32*)&MISSION_W->flags |= 4;
     *(u32*)&MISSION_W->flags |= 0x10;

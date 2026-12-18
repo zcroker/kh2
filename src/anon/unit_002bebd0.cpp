@@ -800,7 +800,8 @@ void func_001c11a8(u32) asm("func_001c11a8");
 void func_00197780(void) asm("func_00197780");
 void YS__EVENT__LayerOn(void) asm("YS__EVENT__LayerOn");
 void func_00139858(u32) asm("func_00139858");
-// World map event end: restores pause, camera, layers and the HUD group.
+// World map event end: clears the current event, calls func_001c11a8(12), clears the player's
+// layer flag, turns event layers back on and shows HUD group 201.
 void worldmap__Event__dtor(void) asm("worldmap__Event__dtor");
 void worldmap__Event__dtor(void) {
     D_00361a50 = 0;
@@ -821,7 +822,8 @@ void YS__EVENT__LayerOn(void) asm("YS__EVENT__LayerOn");
 void func_00139858(u32) asm("func_00139858");
 extern u32 D_00361a50 asm("D_00361a50");
 extern u8* ys_player asm("ys_player");
-// World map event end: restores pause, camera, layers and the HUD group.
+// World map event end: clears the current event, calls func_001c11a8(12), clears the player's
+// layer flag, turns event layers back on and shows HUD group 201.
 void worldmap__Event__dtor_2(void) asm("worldmap__Event__dtor_2");
 void worldmap__Event__dtor_2(void) {
     D_00361a50 = 0;

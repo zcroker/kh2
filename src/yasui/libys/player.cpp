@@ -185,8 +185,8 @@ u32 YS__UNIT__SetPlayer(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__UNIT__S
 u32 YS__INDICATION__start(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__INDICATION__start");
 extern u8 ys_player_res asm("ys_player_res");
 
-// Attaches the player: starts his camera, registers him as the unit player and sets his
-// resources.
+// Attaches the player: starts his camera, registers him as the unit player and starts his
+// indication marker with the player resource.
 u32 YS__PLAYER__attach(u32 player) {
     u32 savedPlayer = player;
     ((u32(*)(u32))YS__PLAYER__start_player_camera)(player);
@@ -665,7 +665,8 @@ void YS__PARTY___OVR_post_exec(u32) asm("YS__PARTY___OVR_post_exec");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 typedef void (*VFn3)(void*, void*, void*);
 
-// Player post-update: in first-person view, turns him with the camera when allowed.
+// Player post-update: in first-person view, when he can be controlled, turns him left or right by
+// input flags 0x100000/0x200000, then runs the party post-update.
 void YS__PLAYER___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__PLAYER___OVR_post_execjjjj");
 void YS__PLAYER___OVR_post_exec(u32 player, u32, u32, u32) {
     if (dk__ObjCamera__isSubjective(player) && YS__OBJ__can_control(player)) {
@@ -1781,8 +1782,8 @@ void func_00179f10(void*) asm("func_00179f10");
 void func_001d6ab0(u32) asm("func_001d6ab0");
 typedef int (*VFn4)(void*, u32, int, int);
 
-// Revive with full HP (probably the Second Chance / Once More style reraise): clears status, then heals to max
-// HP.
+// Revives the player with full HP: runs two reset calls (player state and indication), then its
+// virtual heal with the max HP.
 int YS__PLAYER__reraise_full_hp(u8* p) {
     func_00179f10(p);
     func_001d6ab0(YS_PLAYER(p)->indication);

@@ -323,8 +323,7 @@ u32 func_002859f0() asm("_Z13func_002859f0v");
 u32 func_00285fa0() asm("_Z13func_00285fa0v");
 u32 func_00286298() asm("_Z13func_00286298v");
 u32 func_00286628() asm("_Z13func_00286628v");
-// Camp menu "new" flags setup: runs the init functions for each item, magic and stat
-// category.
+// Camp menu "new" flags setup: runs four init functions in turn (probably one per menu category).
 /*TARGET 002859c0*/
 u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18Tz__CmNewFlg__Initjjjj");
 u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3) {

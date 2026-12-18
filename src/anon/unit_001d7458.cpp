@@ -101,7 +101,8 @@ namespace n001d74c8 {
 extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
-// Coliseum prize manager destructor: clears the instance pointer and frees the manager.
+// Coliseum prize manager destructor: clears the instance pointer and runs the base destructor
+// (same body as the _base variant).
 u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor");
 u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
@@ -1104,7 +1105,8 @@ namespace n001d8718 {
 s32 func_001bb4a0(void) asm("func_001bb4a0");
 u8* func_001bbcb0(void) asm("func_001bbcb0");
 void YS__MISSION_COUNT__set(u8*, s32) asm("YS__MISSION_COUNT__set");
-// Mission: forces count display `i` to the given value when it is shown.
+// Mission: adds `base` to count display `i` (only when a mission is active and that display is
+// on).
 void YS__MISSION__AddCountForce(s32 base, s32 i) asm("YS__MISSION__AddCountForce");
 void YS__MISSION__AddCountForce(s32 base, s32 i)
 {

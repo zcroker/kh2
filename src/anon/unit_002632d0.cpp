@@ -242,7 +242,8 @@ namespace n002636b0 {
 // Returns 1 if the current id is in the -1-terminated list.
 u16* Tz__CmItem__isSoraOnly(void) asm("Tz__CmItem__isSoraOnly");
 extern s16 D_00373270[] asm("D_00373270");
-// Item menu: returns 1 if the selected item is in the "Sora only" item list.
+// Item menu: returns 1 if the item id read through Tz__CmItem__isSoraOnly is in the -1-terminated
+// id list D_00373270, else 0.
 /*TARGET 002636b0*/
 s32 cmitem_id_in_list(void) asm("cmitem_id_in_list");
 s32 cmitem_id_in_list(void) {
@@ -303,7 +304,8 @@ namespace n002637e8 {
 u32 func_002570a0(u32) asm("func_002570a0");
 s32 func_002635d8(u32) asm("func_002635d8");
 s32 is_halfword14_set(u32) asm("is_halfword14_set");
-// Item menu: returns whether an item can be used (or -1 when it cannot be).
+// Item menu: returns 1 when the item is usable, 0 when func_002635d8 reports a problem (only
+// checked when `a` is 0), and -1 instead of 1 when the item's halfword-14 flag is not set.
 /*TARGET 002637e8*/
 s32 func_002637e8(s32 a) asm("func_002637e8");
 s32 func_002637e8(s32 a) {

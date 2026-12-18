@@ -328,7 +328,8 @@ struct O18d { void** vt; u8 pad[188]; O18d* next; };
 extern O18d* ys_attack_list asm("ys_attack_list");
 extern u8 ys_attack_initialized asm("ys_attack_initialized");
 static inline O18d* Next18d(O18d* n) { if (!n) return ys_attack_list; return n->next; }
-// Destroys every attack hit box in the list and clears the list head.
+// Destroys every attack hit box in the list (calls each one's virtual destructor) and clears the
+// attack-initialized flag.
 void YS__ATTACK__Exit(void) {
     O18d* o = Next18d(0);
     O18d* it = o;

@@ -228,7 +228,7 @@ extern u8 ys_changeform_instance asm("ys_changeform_instance");
 
 
 extern "C" u32 func_001c8ab0(...) asm("func_001c8ab0");
-// Returns 1 if no form change is active and another check passes.
+// Returns 1 when no form change is active and func_001c8ab0 returns 0, else 0.
 /*TARGET 001b6d40*/
 u32 func_001b6d40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b6d40jjjjjjjj");
 u32 func_001b6d40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

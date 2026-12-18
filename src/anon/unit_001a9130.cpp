@@ -371,7 +371,7 @@ void YS__OBJDATA__start_model_effect(u8* self, s32 a1, s32 a2, s32* out) {
 // 001a9758 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n001a9758 {
 u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32, u32, u32) asm("YS__OBJENTRY__GetCacheBuffStatus");
-// Probably returns the cache status of an object entry with two status bits masked off.
+// Returns whether the object entry's cache status is 0 once bits 2 and 3 are ignored.
 u32 func_001a9758(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a9758");
 u32 func_001a9758(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;

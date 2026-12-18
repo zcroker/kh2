@@ -1985,7 +1985,8 @@ void Tz__ScrollBar__Create(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 tot
 
 // 0028bd60 (was src/anon/auto80_199_queue.cpp)
 namespace n0028bd60 {
-// Updates a list's scroll bar and its number display when the value changed.
+// Probably updates a list's number display: calls func_0028be58, then rewrites the 4-digit number
+// when entry 1's value differs from field26.
 /*TARGET 0028bd60*/
 void func_0028bd60(Obj_0028bd60* self) asm("_Z13func_0028bd60P12Obj_0028bd60");
 void func_0028bd60(Obj_0028bd60* self) {

@@ -258,7 +258,8 @@ void sys_table_set_atkp(u32 atkp, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0019fe90 from src/anon/auto80_199_queue.cpp
 namespace n0019fe90 {
-// Looks up a 48-byte entry by two byte keys.
+// Binary-searches the 48-byte attack table for two byte keys; when the found entry's field_25 is
+// 2, returns the entry before it.
 u32 func_0019fe90(u32 a0, u32 a1, u32, u32, u32, u32, u32, u32) asm("_Z13func_0019fe90jjjjjjjj");
 u32 func_0019fe90(u32 a0, u32 a1, u32, u32, u32, u32, u32, u32) {
     u32* base = *(u32**)(&D_01c60000[0x2fb4]);
@@ -311,7 +312,8 @@ u8* YS__ATTACKPARAM__get_combo_param(u8* a0, s32 a1, u32, u32, u32, u32, u32, u3
 
 // ---- 0019ff78 from src/anon/tiny_leaf_more.cpp
 namespace n0019ff78 {
-// Returns the reflect action of an attack parameter entry.
+// Returns the reflect action data of an attack parameter entry (the entry plus the offset at byte
+// 24), or 0 when that offset is 0.
 u32 YS__ATTACKPARAM__get_reflect_act(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32YS__ATTACKPARAM__get_reflect_actjjjj");
 u32 YS__ATTACKPARAM__get_reflect_act(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
@@ -662,7 +664,7 @@ void trap_mission_start_combo_counter(BD_VALUE* bd) {
 // ---- 001a0558 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001a0558 {
 u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32) asm("_Z31YS__MISSION__GetMaxComboCounterjjjj");
-// Returns the highest combo count.
+// Gets the highest combo count, stores it in *a0 and returns it.
 u32 func_001a0558(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a0558jjjj");
 u32 func_001a0558(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -677,7 +679,7 @@ u32 func_001a0558(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001a0588 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001a0588 {
 u32 YS__MISSION__GetComboCounter(u32, u32, u32, u32) asm("_Z28YS__MISSION__GetComboCounterjjjj");
-// Returns the current combo count.
+// Gets the current combo count, stores it in *a0 and returns it.
 u32 func_001a0588(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a0588jjjj");
 u32 func_001a0588(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -1126,7 +1128,8 @@ W447E1a1* enemy_sheet_find_or_alloc(u32 a0)
 namespace n001a11b0 {
 u32 YS__SAVERAM_BATTLE__get_formram(u32, u32, u32, u32) asm("_Z31YS__SAVERAM_BATTLE__get_formramjjjj");
 extern u8 saveram_battle asm("saveram_battle");
-// Returns the saved battle data of a Drive Form.
+// Gets the Drive Form data from the battle save area, stores it at offset 584 of the object and
+// returns it.
 u32 func_001a11b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a11b0jjjj");
 u32 func_001a11b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -1326,7 +1329,8 @@ void* func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_001a8c10(void*, s32) asm("func_001a8c10");
 u32 func_001a1540(u32) asm("_Z13func_001a1540j");
 u32 func_001a15d0(u32, s32) asm("_Z13func_001a15d0ji");
-// Returns a party member's data of a kind.
+// Looks up entry kind for the current party member; for kind 0 returns func_001a15d0(entry, n),
+// else func_001a1540(entry); 0 when there is no entry.
 u32 func_001a16b0(s32 kind, s32 n) asm("func_001a16b0");
 u32 func_001a16b0(s32 kind, s32 n) {
     u32 r = func_001a8c10(func_001a8bd0(-1), kind);
@@ -1612,7 +1616,8 @@ void YS__SHEET__max_drive(u32 sheet) {
 // ---- 001a1c90 from src/yasui/libys/sheet.cpp
 namespace YS {
 extern u32 ys_pref_player asm("ys_pref_player");
-// Starts a Drive Form: stores the form and its bars, and sets the drive time.
+// Starts a Drive Form: stores the form and bars+3, and sets the drive time and its maximum to that
+// many bars.
 void SHEET::start_drive(s32 drive_form, s32 drive_bars) {
     drive_bars += 3;
     ((YsSheet*)this)->drive_form = (u8)drive_form;

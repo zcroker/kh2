@@ -701,7 +701,8 @@ void* YS__MOTION__id_to_num(void*) asm("YS__MOTION__id_to_num");
 void* YS__MOTION__start_id(void*, void*) asm("YS__MOTION__start_id");
 u8* bar_find_nth(void*, u32, u32) asm("bar_find_nth");  // entry_array_find_nth
 
-// Returns whether the current motion has a change point in its data.
+// Probably returns whether the motion's current animation differs from the type-9 archive entry
+// for its current motion id.
 s32 YS__MOTION__is_change(u8* motion) {
     void* anim = YS__MOTION__start_id(motion, YS__MOTION__id_to_num(motion));
     if (anim) {
@@ -1256,7 +1257,8 @@ f32 to_2f9a38(f32, f32) asm("to_2f9a38");  // to_2f9a38
 struct Obj17f { u8 pad[160]; Vq pos; Vq rot; };
 Vq motion_get_root_trans(Obj17f*) asm("motion_get_root_trans");
 
-// Applies the root bone movement of the motion to the object position.
+// Sets the object's position to the motion's root translation and adds the change to its rot
+// vector (w wrapped as an angle).
 void motion_apply_root_delta(Obj17f* p) {
     Vq t = motion_get_root_trans(p);
     Vq* rot = &p->rot;

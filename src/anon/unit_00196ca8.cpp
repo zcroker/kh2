@@ -145,8 +145,9 @@ void func_001384a0(s32) asm("func_001384a0");
 void func_002bc798(void) asm("func_002bc798");
 void sound_event_mode_off(void) asm("sound_event_mode_off");
 extern u32 ys_event_current asm("ys_event_current");
-// Event teardown copy: restores the camera, sound and pad states the event changed and
-// clears the current event.
+// Event teardown (copy): calls several restore functions (probably camera, sound and pad), calls
+// func_002bc798 unless info bit 5 is set, turns event sound mode off when bit 0 is set, and clears
+// the current event.
 void YS__EVENT__dtor_2(u8* p) asm("YS__EVENT__dtor_2");
 void YS__EVENT__dtor_2(u8* p) {
     func_00226da8(p);
@@ -173,8 +174,9 @@ void func_001384a0(s32) asm("func_001384a0");
 void func_002bc798(void) asm("func_002bc798");
 void sound_event_mode_off(void) asm("sound_event_mode_off");
 extern u32 ys_event_current asm("ys_event_current");
-// Event teardown: restores the camera, sound and pad states the event changed, turns
-// event sound mode off if needed, and clears the current event.
+// Event teardown: calls several restore functions (probably camera, sound and pad), calls
+// func_002bc798 unless flag bit 5 is set, turns event sound mode off when bit 0 is set, and clears
+// the current event.
 void YS__EVENT__dtor(O196* a) asm("YS__EVENT__dtor");
 void YS__EVENT__dtor(O196* a)
 {
@@ -513,7 +515,7 @@ void YS__EVENT__phase_fadein(Obj15* p)
 namespace n00197568 {
 void YS__EVENT__set_phase(u32, u32, u32, f32) asm("_Z20YS__EVENT__set_phasejjjf");
 extern "C" u32 func_002bc788(...) asm("_ZN5SOUND11SE3DDisableEv");
-// Event phase after fade in: starts the event, then moves to phase 8.
+// Event phase after fade-in: calls func_002bc788 on the event, then moves to phase 8.
 void YS__EVENT__phase_after_fadein(u32 a0) asm("_Z29YS__EVENT__phase_after_fadeinj");
 void YS__EVENT__phase_after_fadein(u32 a0) {
     u32 s0 = a0;

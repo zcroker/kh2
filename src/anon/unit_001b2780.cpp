@@ -2207,8 +2207,8 @@ u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32) asm("YS__OBJENTRY__GetCacheBuffSt
 u32 YS__MISSION_COUNT__is_open(u8*) asm("YS__MISSION_COUNT__is_open");
 u32 YS__MISSION_GAUGE__is_open(u8*) asm("YS__MISSION_GAUGE__is_open");
 u32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
-// Returns whether a Limit attack may end (its files are free and its mission counter is
-// closed).
+// Returns whether a Limit may end: its file is not loading (status bit 8), its mission counter and
+// gauge are closed, no ally is leaving, and its effect and special command counts are 0.
 /*TARGET 001b55e8*/
 u32 YS__LIMIT__can_end(u8* p) asm("YS__LIMIT__can_end");
 u32 YS__LIMIT__can_end(u8* p) {

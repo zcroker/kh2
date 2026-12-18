@@ -303,7 +303,7 @@ u32 func_001a8b68(u32 a0) {
 
 // 001a8ba0 (gap: twin of 0x001a8bb8)
 namespace n001a8ba0 {
-// Sets a small color/setting record to default values (0 then 18, 18, 18).
+// Resets a 4-byte record: byte 0 to 0 and bytes 1-3 to 18 (18 looks like the empty-slot value).
 void func_001a8ba0(u8* p) asm("func_001a8ba0");
 void func_001a8ba0(u8* p) {
     p[0] = 0;

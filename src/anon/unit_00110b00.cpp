@@ -290,7 +290,8 @@ u32 kn__Friend__addWarpPoint(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00111040 (was src/anon/tiny_leaf.cpp)
 namespace n00111040 {
-// Ally: forces a warp next to the player.
+// Ally: requests a forced warp (sets flag 0x8000, stores 1000 and clears a timer); probably warps
+// it next to the player.
 /*TARGET 00111040*/
 void kn__Friend__forceWarp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21kn__Friend__forceWarpjjjj");
 void kn__Friend__forceWarp(u32 a0, u32 a1, u32 a2, u32 a3) {

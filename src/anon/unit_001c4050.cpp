@@ -22,7 +22,7 @@ namespace n001c4080 {
 void unit_001c4050__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001c4050__static_init_destructjjjj");
 struct Flags3 { u8 a[3]; u8 pad; u16 h[3]; };
 extern Flags3 wlds_find_result asm("wlds_find_result");
-// File static init: clears the world search result.
+// File static init: sets the world search result's three bytes and three halfwords to all ones.
 void unit_001c4050__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         u16* h = wlds_find_result.h;

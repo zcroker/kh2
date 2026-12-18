@@ -49,7 +49,7 @@ u32 YS__VM__alloc(u32 a) {
 namespace v2 {
 
 extern u8 ys_vm_allocator asm("ys_vm_allocator");
-// Allocates memory from the script VM allocator.
+// Frees a block through the script VM allocator (its second virtual function, the free slot).
 u32 func_0016c7d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 obj = *(u32*)((u32)&ys_vm_allocator);
     void (**vt)() = *(void (***)())obj;

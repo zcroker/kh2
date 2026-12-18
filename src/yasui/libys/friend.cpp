@@ -391,8 +391,8 @@ s32 func_0017df70(void) asm("func_0017df70");
 u8* func_0016e920(s32) asm("func_0016e920");
 u32 YS__OBJENTRY__GetCacheBuffStatus(s32, u8*) asm("YS__OBJENTRY__GetCacheBuffStatus");
 
-// Returns the menu entry id of the ally, or 0 when it is a part-8 entry whose files have
-// not finished loading.
+// Returns the menu entry id of the ally; for a part-8 entry whose files have not finished loading
+// it returns 2077 instead.
 s32 YS__FRIEND__GetMenuEntryId(void) {
     s32 entry_id = func_0017df70();
     if (entry_id) {
@@ -676,8 +676,8 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_stop(void*) asm("YS__OBJ__is_stop");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 
-// Returns whether an ally may leave to protect Sora (checks it exists, flags, and no
-// other object is blocking).
+// Returns whether an ally may leave: it exists, flag 0x4000 is clear, it is not stopped, and no
+// object without flag 0x40 has it as its parent.
 s32 YS__FRIEND__can_sacrifice_leave(u8* self) {
     if (!YS__OBJ__is_exist(self) || (YS_FRIEND(self)->flags_160 & 0x4000) || YS__OBJ__is_stop(self)) return 0;
     u8* other = 0;
@@ -713,8 +713,8 @@ u32 func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_0016a070(u32) asm("func_0016a070");
 s32 func_001a90a8(u32, u32) asm("func_001a90a8");
 
-// Returns whether an ally may be sent off for a Drive or Summon at the current story
-// point.
+// Probably returns whether an ally may be sent off: func_0017e310(obj) must be set and
+// func_001a90a8 must return 0 for the current progress and the ally's id.
 s32 YS__FRIEND__can_sacrifice(u32 obj) {
     s32 result = 0;
     if (func_0017e310(obj)) {

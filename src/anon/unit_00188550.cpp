@@ -94,7 +94,8 @@ s32 YS__OBJ__is_jump(void*) asm("YS__OBJ__is_jump");
 
 // 1886d0
 namespace src2 {
-// Probably returns whether the owner's parent is jumping or in a special state.
+// Returns 1 when the owner's parent has flag 0x200 clear and either func_001c0cd8 is set for it or
+// it is not jumping.
 s32 func_001886d0(u8* o) asm("func_001886d0");
 s32 func_001886d0(u8* o) {
     s32 r = 0;

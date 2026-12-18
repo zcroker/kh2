@@ -608,8 +608,8 @@ namespace w60 {
 void dk__Aabbox__getCenter(void*, void*) asm("dk__Aabbox__getCenter");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 f32* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-// Draws a background object: centres its position on its bounding box, moving the height
-// to the player's height when the player stands inside the box.
+// Draw step: sets the object's position to the centre of its bounding box; when the player's
+// height is inside the box's height range, uses the player's height instead.
 void dk__BgObj__draw(BgObjData* bgobj) asm("dk__BgObj__draw");
 void dk__BgObj__draw(BgObjData* bgobj) {
     u32 tmp[4] __attribute__((aligned(16)));

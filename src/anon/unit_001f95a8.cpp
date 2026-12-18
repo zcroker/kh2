@@ -8,7 +8,7 @@
 #include "../common/types.h"
 namespace n001f95a8 {
 struct S { u8 a, b; u16 c, d, e; };
-// Effect part init: clears its work.
+// Effect part init: sets the first field of its work to 31 and the rest to 0.
 void func_001f95a8(u8* o, u8* t) asm("func_001f95a8");
 void func_001f95a8(u8* o, u8* t) {
     S* s = (S*)(o + (*(s32**)(t + 12))[0] + 160);

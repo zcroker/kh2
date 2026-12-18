@@ -506,8 +506,8 @@ s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(void*, f32) asm("YI__IMAGE__ClutGray");
 void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
 extern u8* dk_command_special_image asm("dk_command_special_image");
-// Creates the special command picture of the command menu and, when needed, its extra
-// parts.
+// Creates the special command picture of the command menu; when func_00242c70() is 0 and
+// func_0013a9d0() is set, greys its palette to 0.8 and reloads the image.
 void dk__COMMAND_DRAW__create(void) asm("dk__COMMAND_DRAW__create");
 void dk__COMMAND_DRAW__create(void) {
     dk__SpriteImage__create(dk_command_special_image, 5200, dk_field2dd_get_imd_command(), 1);

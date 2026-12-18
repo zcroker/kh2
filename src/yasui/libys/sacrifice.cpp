@@ -48,7 +48,8 @@ void func_001c9770(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c9780 {
 void YS__SACRIFICE__StartPart(void*, f32) asm("_Z24YS__SACRIFICE__StartPartPvf");
 void* func_0016a070(f32) asm("func_0016a070");
-// Starts the leave effect on a party member when Sora starts a Drive or Summon.
+// Starts the sacrifice fade for an object's part (YS__SACRIFICE__StartPart with its part number);
+// used on the allies when a Drive or Summon starts.
 void func_001c9780(f32 fade_time) asm("_Z13func_001c9780f");
 void func_001c9780(f32 fade_time) {
     f32 saved_time = fade_time;
@@ -65,8 +66,8 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void* YS__MEMBER__PartToMemberPart(void*) asm("YS__MEMBER__PartToMemberPart");
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
-// Starts fading out an ally part for a Drive or Summon (once per player) and records the
-// part so it can come back later.
+// Starts fading the player out (only once, tracked by flag 0x10) and appends the member part for
+// `part` to the sacrifice list so it can be restored later; probably used for Drives and Summons.
 void YS__SACRIFICE__StartPart(void* part, f32 fade_time) asm("_Z24YS__SACRIFICE__StartPartPvf");
 void YS__SACRIFICE__StartPart(void* part, f32 fade_time) {
     YsObj* player = (YsObj*)func_0017e668();
@@ -299,7 +300,7 @@ namespace n001c9df8 {
 inline void* operator new(unsigned int, void* p) { return p; }
 void* friend_get(s32) asm("_ZN2YS6FRIEND3GetEi");
 s32 obj_is_leave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
-// Returns 1 when an ally is currently leaving the field for a Drive or Summon.
+// Returns 1 when either of the two allies exists and is leaving the field, else 0.
 s32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
 s32 YS__SACRIFICE__IsExec(void) {
     s32 i;

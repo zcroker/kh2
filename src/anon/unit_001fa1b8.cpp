@@ -100,7 +100,7 @@ void func_001fa270(void) {}
 // 001fa278 (gap, written for the unit)
 namespace n001fa278 {
 struct S { u8 a, b; s16 c, d; u8 p[2]; u8 e; };
-// Effect part init: clears its work.
+// Effect part init: sets the first field of its work to 31 and the rest to 0.
 void func_001fa278(u8* self, PppPrgCtx* t) asm("func_001fa278");
 void func_001fa278(u8* self, PppPrgCtx* t) {
     S* s = (S*)(self + *t->off + 0xa0);
@@ -230,7 +230,8 @@ void func_001fa5f8(u8* self, PppPrgCtx* t) {
 
 // 001fa610 (was src/anon/batch_w1671.cpp)
 namespace n001fa610 {
-// Particle program (lens loop): adds the values passed in for this part.
+// Particle program (lens loop): when the input is for this part, adds two input values to its work
+// and copies two others.
 /*TARGET 001fa610*/
 void pppKeLnsLp(u8* pppPObj, PppPrmLnsLp* a1, PppPrgCtx* a2) asm("pppKeLnsLp");
 void pppKeLnsLp(u8* pppPObj, PppPrmLnsLp* a1, PppPrgCtx* a2) {

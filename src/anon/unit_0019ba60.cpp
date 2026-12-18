@@ -1254,7 +1254,7 @@ void YS__LOCKON__update_mark(P* p) {
 
 // ---- 0019d358 from src/yasui/libys/lockon.cpp
 namespace YS {  // n0019d358
-// Auto lock: in mode 1, locks the best target near the player.
+// Auto lock: in mode 1, copies field_68 of the player's field_130 object into the lock value.
 void LOCKON::auto_lock() {
     if (reinterpret_cast<LOCKONLayout*>(this)->mode != 1) {
         return;
@@ -1375,7 +1375,7 @@ u32 func_0019d4a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 0019d4f8 from src/anon/batch_w1725.cpp
 namespace n0019d4f8 {
 void recom_clear(void* p) asm("recom_clear");
-// Clears the recommend (probably the lock-on recommend) state.
+// Reaction command entry init: clears two fields and then the rest of the entry (recom_clear).
 void YS__RECOM__init(u8* p) asm("YS__RECOM__init");
 void YS__RECOM__init(u8* p) {
     YS_RECOM(p)->field_4 = 0;
@@ -1423,7 +1423,8 @@ struct W41S19 { u32 f0; s32 id; u32 res; };
 void recom_end_effect(W41S19*) asm("recom_end_effect");
 u32 lockon_pool_start(u32) asm("lockon_pool_start");
 extern u32 D_0036d3b8[] asm("D_0036d3b8");
-// Sets the lock-on recommend id, ending the old effect and starting the new one.
+// Reaction command: sets its id, ending the old effect when the id changes and starting the effect
+// for a nonzero id when none is running.
 void recom_set_id(W41S19* p, s32 id) asm("recom_set_id");
 void recom_set_id(W41S19* p, s32 id) {
     if (id != p->id) recom_end_effect(p);

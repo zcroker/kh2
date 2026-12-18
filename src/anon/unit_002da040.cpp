@@ -656,7 +656,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
-// Destroys a honey minigame object right away, with an effect.
+// Removes a honey minigame object: requests its leave, first playing an effect and clearing flag
+// 256 when that flag is set.
 void func_002dabe8(u8* p) asm("func_002dabe8");
 void func_002dabe8(u8* p) {
     u8* q = p + 2800;
@@ -1263,7 +1264,8 @@ u32 Ti__MGHachimitsuPod__MGHachimitsuPod_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002db6b0 {
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32, u32, u32, u32) asm("_Z46Ti__MGHachimitsuYukidama__MGHachimitsuYukidamajjjj");
 extern u8 ti_mg_hachimitsu_pod_vtable asm("ti_mg_hachimitsu_pod_vtable");
-// Snowball minigame object constructor body: builds the base and sets its vtable.
+// Probably the honey pot (Pooh minigame) object constructor body: builds the snowball object base
+// and sets its own vtable.
 /*TARGET 002db6b0*/
 u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14obj_ctor_basicjjjj");
 u32 obj_ctor_basic(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_basic

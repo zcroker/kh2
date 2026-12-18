@@ -1610,7 +1610,8 @@ void event_idx_add(void*) asm("event_idx_add");
 // 0x001904f0: definition moved into src/anon/unit_001900d0.cpp
 
 struct K_w225 { s32 a, b, c, d, e; u8 f0, f1, f2, f3; u8 g[24]; };
-// Event command: places a character for the event using its name and start frame.
+// Event command: adds an event index entry with the command's start id and arg_6; the name at
+// offset 8 is only copied into an unused temporary.
 /*TARGET 0022f528*/
 void sa__EVENT__set_chara(u8* o) asm("sa__EVENT__set_chara");
 void sa__EVENT__set_chara(u8* o) {

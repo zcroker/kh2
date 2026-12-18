@@ -192,7 +192,8 @@ void dk__LockOn__setPos(u8* o, Vq* v) {
 
 // ---- 0013e410 gap
 namespace n0013e410 {
-// Sets the lock-on mark size from the target's distance, kept between 0.5 and 1.0.
+// Sets the lock-on mark sprite scale to field_1b0 * 1e-5 + 0.4, clamped to 0.5-1.0 (field_1b0 is
+// probably the target distance).
 void func_0013e410(DkLockOn* o) asm("func_0013e410");
 void func_0013e410(DkLockOn* o) {
     f32 v = (f32)o->field_1b0 * 1e-05f + 0.4f;

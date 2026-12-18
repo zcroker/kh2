@@ -277,7 +277,7 @@ void func_0018f4b0(BD_VALUE* bd) {
 // ---- 0018f4c0 from src/anon/tiny_auto80_queue.cpp
 namespace n0018f4c0 {
 u32 func_0018ca48(...) asm("func_0018ca48");
-// Script built-in: returns 0 or 1 depending on a lookup of the object's value.
+// Script built-in: writes 0 if func_0018ca48 of the object's field_26 is below 2, else 1.
 void func_0018f4c0(u32 a0) asm("_Z13func_0018f4c0j");
 void func_0018f4c0(u32 a0) {
     u32 s0 = a0;
@@ -582,7 +582,8 @@ extern Vq D_01c60d00 asm("D_01c60d00");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 void func_001900c8(void) asm("func_001900c8");
 Vq YS__ATTACK_MAGIC__get_reflect_vector(u32) asm("YS__ATTACK_MAGIC__get_reflect_vector");
-// Debug trap: shows the reflect vector of a magic attack.
+// Probably a debug watch: on first use registers func_001900c8 with func_002fd188, then replaces
+// *p with a pointer to the magic attack's reflect vector.
 void YS__trap_attack_get_reflect_vector(u32* p) asm("YS__trap_attack_get_reflect_vector");
 void YS__trap_attack_get_reflect_vector(u32* p) {
     if (!D_01c60cf0) {

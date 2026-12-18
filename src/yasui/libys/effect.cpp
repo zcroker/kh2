@@ -75,7 +75,8 @@ void EFFECT::Init(void) {
     s_dead.Clear();
 }
 
-// Kills all shared effects and reloads them.
+// Effect shutdown: kills all shared PAX effects, ensures they have ended and frees the shared
+// effect file.
 void EFFECT::Ensure(void) {
     ryj__PAX__kill_all(&s_pax);
     ryj__PAX__ensure(&s_pax);

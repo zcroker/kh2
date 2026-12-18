@@ -1785,7 +1785,8 @@ static inline bool Bit187920(u32 x, u32 m) { return (x & m) != 0; }
 
 // 187920
 namespace src37 {
-// Returns whether a battle object is invincible now (by any of its flags).
+// Returns whether a battle object is invincible now: any of several flags, its stop state, a
+// running map jump or a locked ys_mutex_2.
 s32 YS__BTLOBJ___OVR_is_star(u8* p) asm("YS__BTLOBJ___OVR_is_star");
 s32 YS__BTLOBJ___OVR_is_star(u8* p) {
     s32 r = 0;

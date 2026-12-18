@@ -1289,7 +1289,7 @@ void YS__OBJ___OVR_leave_req(u8* obj) {
 // 0016b638 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0016b638 {
 u32 YS__OBJ__exec_vm(u32, u32, u32, u32) asm("_Z16YS__OBJ__exec_vmjjjj");
-// Checks whether an object should leave: runs its script, then the base check.
+// Runs the object's script, then returns whether its special command count is 0.
 /*TARGET 0016b638*/
 u32 YS__OBJ___OVR_check_leave(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YS__OBJ___OVR_check_leavejjjj");
 u32 YS__OBJ___OVR_check_leave(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2011,7 +2011,8 @@ void func_0016c330(u8* o) { YS__CACHE_BUFF__GetPriority(YS__OBJENTRY__make_mdlx_
 namespace n0016c358 {
 typedef void (*Fn3)(u32, u32, u32);
 u32 func_001050c8(void) asm("func_001050c8");
-// Probably updates the object's attached model part with the current frame and model.
+// Probably releases the object's attached part: if set, calls its vtable slot 10 with
+// func_001050c8() and the model, then clears the pointer.
 /*TARGET 0016c358*/
 void func_0016c358(u8* p) asm("func_0016c358");
 void func_0016c358(u8* p) {

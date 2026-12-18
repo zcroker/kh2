@@ -1218,7 +1218,8 @@ u32 savedata_calc_crc(u8*) asm("savedata_calc_crc");
 struct B240 { u64 lo : 32; u64 b : 8; u64 f : 1; u64 rest : 23; };
 extern u8* mcard_save_buf asm("mcard_save_buf");
 extern McBlk84 D_0035ec30 asm("D_0035ec30");
-// Copies the live save data into a memory card buffer and adds a random value.
+// Copies the live save data into a memory card buffer (the default one when 0), fills in a few
+// extra fields and recomputes its CRC.
 /*TARGET 00240a70*/
 void Tz__MCard__CopySaveRam2DataBuff(McSaveBuf* p) asm("Tz__MCard__CopySaveRam2DataBuff");
 void Tz__MCard__CopySaveRam2DataBuff(McSaveBuf* p) {

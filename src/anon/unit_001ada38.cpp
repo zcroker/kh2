@@ -106,7 +106,8 @@ namespace n001adb80 {
 struct S1adb80 { s32 a; s32 b; };
 u8 ys_max_mp_1adb80(void*, bool) asm("_ZN2YS5SHEET6max_mpEb");
 u8 func_001a1910_u8(void*, s32, s32) asm("YS__SHEET___add_hp");
-// Probably the game over MP refill: gives back MP and HP when the player is revived.
+// Calls ys_max_mp_1adb80 on the sheet, then func_001a1910 with its field b (probably refills MP
+// and then HP).
 u8 func_001adb80(void* a0, S1adb80* a1) asm("func_001adb80");
 u8 func_001adb80(void* a0, S1adb80* a1) {
     ys_max_mp_1adb80(a1, 0);
@@ -764,7 +765,8 @@ void ctarget_001ae9a0(U1ada38Obj* p) {
 namespace n001aea00 {
 extern void* D_00350ce0[] asm("D_00350ce0");
 void YS__ENEMY__ENEMY_base(U1ada38Obj*) asm("YS__ENEMY__ENEMY_base");
-// Enemy constructor (a game over related object): sets the base enemy, vtable and flags.
+// Enemy constructor for one unnamed enemy kind: runs the enemy base constructor, sets its vtable,
+// flags (0x400 and 0x8404) and two attach-node defaults.
 void func_001aea00(U1ada38Obj* p) asm("func_001aea00");
 void func_001aea00(U1ada38Obj* p) {
     YS__ENEMY__ENEMY_base(p);

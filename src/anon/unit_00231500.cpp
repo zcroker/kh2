@@ -466,7 +466,8 @@ extern u8 D_0035de26 asm("D_0035de26");
 extern u8 D_00232150[] asm("D_00232150");
 void func_00102c18(s32, s32, void*) asm("func_00102c18");
 s32 func_002282f0u(u16) asm("sa__EVENT__checkStart");
-// Event command: moves the camera to an offset from the player.
+// Event command: when arg_6 is 0, starts the player offset camera task once (guarded by
+// D_0035de26); otherwise clears that guard.
 /*TARGET 002322b8*/
 void sa__EVENT__set_player_offset_camera(u8* p) asm("sa__EVENT__set_player_offset_camera");
 void sa__EVENT__set_player_offset_camera(u8* p) {

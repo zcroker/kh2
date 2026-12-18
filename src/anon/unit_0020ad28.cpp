@@ -312,8 +312,8 @@ f32 vu0_rand01_b(void) {  // vu0_rand01_b
 
 // 0020b458 (was src/anon/auto80_199_queue.cpp)
 namespace n0020b458 {
-// Model particle filter: returns a random signed byte spread around 0 by the given
-// width.
+// Model particle filter: with w the low byte of `a0`, returns rand * 2w - w/2 as a signed byte (a
+// random value between -w/2 and 3w/2).
 /*TARGET 0020b458*/
 s32 megabirth_model_filter_rand_spread_s8(u32 a0) asm("_Z37megabirth_model_filter_rand_spread_s8j");
 s32 megabirth_model_filter_rand_spread_s8(u32 a0) {

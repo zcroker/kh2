@@ -336,7 +336,8 @@ s32 func_00181550(s32) asm("func_00181550");
 s32 func_001b8958(s32) asm("func_001b8958");
 void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
 extern s16 D_0036dbb0[][2] asm("D_0036dbb0");
-// Clears the world flag of a Gummi stage (normal or alternate version).
+// Marks a Gummi stage as cleared: sets its world flag (the alternate one when func_00181550(i) is
+// set) if it is not set yet.
 void YS__WORLDFLAG__ClearGumiStage(s32 i) asm("YS__WORLDFLAG__ClearGumiStage");
 void YS__WORLDFLAG__ClearGumiStage(s32 i) {
     s32 v;
@@ -1182,7 +1183,7 @@ static inline U1b87a0Obj* Next1b9(U1b87a0Obj* o) {
     if (!o) return (U1b87a0Obj*)ys_obj_list;
     return o->next;
 }
-// Hides every object whose draw level is at or above the limit.
+// Hides every object (skipping those with flag 0x20) whose draw level is below lim.
 void YS__OBJ__Hide(s32 lim) asm("YS__OBJ__Hide");
 void YS__OBJ__Hide(s32 lim) {
     U1b87a0Obj* o = 0;

@@ -447,7 +447,7 @@ namespace n0014f288 {
 u32 dk_command_draw_shutdown() asm("_Z24dk_command_draw_shutdownv");
 u32 dk_gauge_draw_destroy_all() asm("_Z25dk_gauge_draw_destroy_allv");
 u32 dk_radar_destroy() asm("_Z16dk_radar_destroyv");
-// HUD common layer end: destroys all gauges and their parts.
+// HUD common layer end: destroys all gauges, the command menu and the radar.
 /*TARGET 0014f288*/
 u32 dk__LAYER_COMMON__finalizer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__LAYER_COMMON__finalizerjjjj");
 u32 dk__LAYER_COMMON__finalizer(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -466,7 +466,7 @@ u32 dk__COMMAND_DRAW__on() asm("_Z20dk__COMMAND_DRAW__onv");
 u32 dk__GAUGE_DRAW__on() asm("_Z18dk__GAUGE_DRAW__onv");
 u32 func_0014f2b0() asm("_Z13func_0014f2b0jjjj");
 u32 dk_radar_enable() asm("_Z15dk_radar_enablev");
-// Turns the HP gauge and the command menu back on.
+// Turns the HP gauge, the command menu and the radar back on.
 /*TARGET 0014f2b0*/
 u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f2b0jjjj");
 u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -485,7 +485,7 @@ u32 dk__COMMAND_DRAW__off() asm("_Z21dk__COMMAND_DRAW__offv");
 u32 dk__GAUGE_DRAW__off() asm("_Z19dk__GAUGE_DRAW__offv");
 u32 func_0014f2d8() asm("_Z13func_0014f2d8jjjj");
 u32 dk_radar_disable() asm("_Z16dk_radar_disablev");
-// Turns off the HP gauge and the command menu.
+// Turns off the HP gauge, the command menu and the radar.
 /*TARGET 0014f2d8*/
 u32 func_0014f2d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0014f2d8jjjj");
 u32 func_0014f2d8(u32 a0, u32 a1, u32 a2, u32 a3) {

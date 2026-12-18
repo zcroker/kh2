@@ -22,7 +22,8 @@ void YS__OBJ___OVR_set_unit_data(u8*) asm("YS__OBJ___OVR_set_unit_data");
 s32 get_unit_arg(u8*, s32) asm("_ZN2YS3OBJ12get_unit_argEi");
 extern s32 D_00351670 asm("D_00351670");
 extern s32 D_00351674 asm("D_00351674");
-// Spawner node: reads its unit data and probably stores two settings from it.
+// Spawner node: reads its unit data, stores unit arg 1 in D_00351670 when it is nonzero, and when
+// arg 2 is nonzero stores arg 1 again in D_00351674 (the second store reads arg 1, not arg 2).
 void func_001c5b90(u8* o) asm("func_001c5b90");
 void func_001c5b90(u8* o) {
     YS__OBJ___OVR_set_unit_data(o);

@@ -82,7 +82,7 @@ void find_entry12_set_field(s32 seBankEntry, u32 a1, u32 data_id) {
 // ---- 002bc9d8 from src/anon/batch_w11.cpp
 namespace n002bc9d8 {
 struct E2bc { s32 v; s32 key; u32 c; };
-// Finds the slot of a sound bank by key, or -1.
+// Returns the value stored with a key in the sound bank table, or -1.
 s32 se_bank_find_slot(u8* p, s32 key) asm("se_bank_find_slot");
 s32 se_bank_find_slot(u8* p, s32 key) {
     E2bc* e = (E2bc*)(p + 132);

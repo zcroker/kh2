@@ -580,7 +580,7 @@ void worldmap__Gumi___OVR_applyState(void* p) {
 namespace n002c1c88 {
 u32 YS__MESSAGE__Get(u32, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
 extern u8 worldmap_gumi_course_name_msg_ids asm("worldmap_gumi_course_name_msg_ids");
-// Returns the message id of a Gummi course name.
+// Returns the message text for Gummi course a0 (1-based index into the course name id table).
 u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c1c88jjjj");
 u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;

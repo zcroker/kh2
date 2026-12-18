@@ -152,7 +152,7 @@ struct FadeEnt { u32 pad[3]; u32 count; f32 alpha; };
 extern FadeEnt dk_fog_default asm("dk_fog_default");
 extern FadeEnt D_004f36ec asm("D_004f36ec");
 extern FadeEnt D_004f3744 asm("D_004f3744");
-// Static init: resets both fog settings to their defaults.
+// Static init: resets the three fog settings (count 0, alpha 255).
 void dk__MapColor__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) asm("_Z37dk__MapColor__static_init_and_destroyjjjj");
 void dk__MapColor__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) {
     if (b == 0xffff && a == 1) { dk_fog_default.count = 0; dk_fog_default.alpha = 255.0f; }

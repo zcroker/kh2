@@ -1326,7 +1326,7 @@ void ryj_xlaser_parts_add(u8* a, Vq* src) {
 
 // 001e2760 (was src/anon/tiny_leaf.cpp)
 namespace n001e2760 {
-// Returns slot n of the laser manager (64 bytes per slot).
+// Returns the address of byte 60 of laser slot n (64-byte slots).
 /*TARGET 001e2760*/
 u32 ryj_xlaser_slot_byte60_ptr(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26ryj_xlaser_slot_byte60_ptrjjjj");
 u32 ryj_xlaser_slot_byte60_ptr(u32 a0, u32 a1, u32 a2, u32 a3) {

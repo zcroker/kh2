@@ -2187,7 +2187,8 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 extern u32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 void Tz__SimpleStat__isExist(void) asm("Tz__SimpleStat__isExist");
-// Item menu: returns early while any part of the use list is still shown or busy.
+// Item menu: void "is exist" check: returns at the first use-list part that is still shown or
+// busy, otherwise calls Tz__SimpleStat__isExist (its result is dropped).
 /*TARGET 002630d8*/
 void Tz__CmItem__isExistUseList(void) asm("Tz__CmItem__isExistUseList");
 void Tz__CmItem__isExistUseList(void) {

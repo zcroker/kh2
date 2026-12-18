@@ -68,7 +68,7 @@ s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) {
 // ---- 001bc688 from src/yasui/libys/commandmenu.cpp
 namespace n001bc688 {
 struct COMMAND_SLOT { u16 h0; u16 h2; u8 b4; u8 b5; u8 b6; u8 pad7; u32 w8; };
-// Clears a command menu slot.
+// Clears a command menu slot: byte 5 is set to 5, the other fields to 0.
 void slot_clear(COMMAND_SLOT* self) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void slot_clear(COMMAND_SLOT* self) {
     self->h0 = 0;

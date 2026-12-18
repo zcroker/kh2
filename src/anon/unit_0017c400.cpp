@@ -400,7 +400,8 @@ namespace x17 {
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void motion_start_or_capture(u8*, s32, f32) asm("motion_start_or_capture");
 
-// Starts the falling motion of a jump; motion 4 gets a longer blend.
+// Starts the jump's fall motion (motion 4 through YS__MOTION__start_2, other non-negative ids with
+// an 8-frame blend) and clears flag bit 0.
 void YS__ACTION_JUMP__change_fall_motion(void* unused, u8* p_)
 {
     YsObj17c400* p = (YsObj17c400*)p_;

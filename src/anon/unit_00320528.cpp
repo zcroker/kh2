@@ -84,8 +84,8 @@ namespace n003206c0 {
 // is_halfword42_zero
 u32 YS__SPECIAL_COMMAND__reset(u32, u32, u32, u32) asm("_Z26YS__SPECIAL_COMMAND__resetjjjj");
 extern u8 ys_player_command_vtable asm("ys_player_command_vtable");
-// Player command destructor: resets the special command part and runs the base
-// destructor.
+// Player command destructor: sets the player command vtable and resets the special command part
+// (no other base destructor call here).
 /*TARGET 003206c0*/
 u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__PLAYER_COMMAND__dtorjjjj");
 u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -143,8 +143,8 @@ namespace n00320738 {
 // is_halfword42_zero
 u32 YS__SPECIAL_COMMAND__reset(u32, u32, u32, u32) asm("_Z26YS__SPECIAL_COMMAND__resetjjjj");
 extern u8 ys_player_command_vtable asm("ys_player_command_vtable");
-// Field command destructor: resets the special command part and runs the base
-// destructor.
+// Field command destructor: sets the player command vtable and resets the special command part (no
+// other base destructor call here).
 /*TARGET 00320738*/
 u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__FIELD_COMMAND__dtorjjjj");
 u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {

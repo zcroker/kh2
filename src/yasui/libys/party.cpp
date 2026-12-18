@@ -444,7 +444,8 @@ void YS__OBJ__stop_end(void*, u32) asm("YS__OBJ__stop_end");
 void YS__OBJ__set_wish_dir(void*, void*) asm("YS__OBJ__set_wish_dir");  // obj_set_float1644_from_pair
 void YS__STDOBJ___OVR_post_exec(void*) asm("YS__STDOBJ___OVR_post_exec");
 
-// Party member post-update: when visible, keeps attached parts at its position.
+// Party member post-update: when its vtable slot 33 returns true, sets its wish direction from the
+// vector at offset 16, then runs the standard object post-update.
 void YS__PARTY___OVR_post_exec(void** o) {
     u32 t[4] __attribute__((aligned(16)));
     if ((*(s32 (**)(void*))(*(u8**)o + 132))(o)) {

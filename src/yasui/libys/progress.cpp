@@ -450,7 +450,7 @@ L0:
 namespace g11 {
 s32 func_00181500(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
-// Returns whether a story check passes, from several progress flags.
+// Returns 1 unless story flag 2071 is set while flags 5163 and 8193 are both clear.
 s32 func_001819c0(void) asm("func_001819c0");
 s32 func_001819c0(void) {
     s32 allowed = 0;

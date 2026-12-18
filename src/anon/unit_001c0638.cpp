@@ -561,7 +561,8 @@ u32 OBJ::is_attach() {
 // 001c0ce8 (from src/anon/batch_w26.cpp)
 namespace n001c0ce8 {
 s32 obj_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
-// Returns whether the object is attached to a player-type parent.
+// Returns whether the object is attached and its parent has flag 0x80 (probably a player-type
+// object).
 s32 YS__OBJ__attach_parent_is_player(u8* o) asm("YS__OBJ__attach_parent_is_player");
 s32 YS__OBJ__attach_parent_is_player(u8* o) {
     s32 r = 0;

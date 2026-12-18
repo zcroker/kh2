@@ -1179,7 +1179,8 @@ void trap_menuflag_check(BD_VALUE* bd) { bd->i = YS_MENUFLAG_Check(bd->i); }
 // 0016e800 (from anon/tiny_auto80_solver.cpp)
 namespace n0016e800 {
 u32 YS__ITEM__Get(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__ITEM__Get");
-// Script call: returns an item from the item table.
+// Script call: gives an item through YS__ITEM__Get (id and count from the arguments) and returns
+// its result.
 u32 func_0016e800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2YS13trap_item_getEP8BD_VALUE");
 u32 func_0016e800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     BD_VALUE* values = (BD_VALUE*)a0;

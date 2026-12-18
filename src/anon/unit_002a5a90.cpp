@@ -516,7 +516,8 @@ u32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
 extern u8* D_0035f5f0 asm("D_0035f5f0");
-// Journal battle records: returns early while any part of the screen is still shown.
+// Journal battle records: leftover "is exist" check with no result: it only calls the existence
+// checks of its parts and returns nothing.
 /*TARGET 002a6718*/
 void func_002a6718(void) asm("func_002a6718");
 void func_002a6718(void) {

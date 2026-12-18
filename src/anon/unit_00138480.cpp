@@ -144,7 +144,7 @@ u32 func_0014a4f0() asm("_Z13func_0014a4f0v");
 u32 dk__createFadeTask() asm("_Z18dk__createFadeTaskv");
 u32 dk_boot_init_frame_task() asm("_Z23dk_boot_init_frame_taskv");
 u32 softreset_task_start() asm("_Z20softreset_task_startv");
-// Boot: starts the frame task, the fade task and one more system task.
+// Boot: starts the frame task, the fade task, one unnamed system task and the soft reset task.
 u32 dk_boot_start_tasks(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk_boot_start_tasksjjjj");
 u32 dk_boot_start_tasks(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
