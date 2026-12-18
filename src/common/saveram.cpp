@@ -72,8 +72,8 @@ void SAVERAM__Init(u8* p) {
 
 // 00105860
 namespace n00105860 {
-void SAVERAM__SetGameLevel(void* self, s32 v) asm("_Z21SAVERAM__SetGameLevelPvi");
-void SAVERAM__SetGameLevel(void* self, s32 v) { ((SAVERAM::Layout*)self)->gameLevel = v; }
+void SAVERAM__SetGameLevel(void* self, s32 level) asm("_Z21SAVERAM__SetGameLevelPvi");
+void SAVERAM__SetGameLevel(void* self, s32 level) { ((SAVERAM::Layout*)self)->gameLevel = level; }
 }  // namespace n00105860
 
 // 00105868
@@ -86,31 +86,31 @@ namespace n00105870 {
 s32 func_00105c30() asm("func_00105c30");
 u32 saveram_get_save_magic() asm("_Z22saveram_get_save_magicv");
 u32 saveram_get_save_magic() {
-    s32 v = func_00105c30();
-    s32 c;
-    switch (v) {
+    s32 region = func_00105c30();
+    s32 magic_char;
+    switch (region) {
     case 2:
-        c = 85;
+        magic_char = 85;
         break;
     case 1:
     case 8:
-        c = 74;
+        magic_char = 74;
         break;
     default:
-        c = 69;
+        magic_char = 69;
         break;
     }
-    return ((u32)c << 24) | 0x0032484b;
+    return ((u32)magic_char << 24) | 0x0032484b;
 }
 }  // namespace n00105870
 
 // 001058d8: SAVERAM::isGameComplete
 namespace n001058d8 {
-u32 func_001058d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001058d8jjjj");
-u32 func_001058d8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 v = *(u32*)((u32)a0 + (7896));
-    v &= 0x0100u;
-    return (v != 0);
+u32 func_001058d8(u32 save, u32 a1, u32 a2, u32 a3) asm("_Z13func_001058d8jjjj");
+u32 func_001058d8(u32 save, u32 a1, u32 a2, u32 a3) {
+    u32 flags = *(u32*)((u32)save + (7896));
+    flags &= 0x0100u;
+    return (flags != 0);
 }
 }  // namespace n001058d8
 

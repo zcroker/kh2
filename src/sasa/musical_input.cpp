@@ -245,13 +245,13 @@ done:
     TASK__kill(t);
 }
 
-void sa__CIRCLE_MASK_INPUT__create(W1636Group* p, s32 a1, s32 a2, s32 a3) {
+void sa__CIRCLE_MASK_INPUT__create(W1636Group* p, s32 a1, s32 rings_active, s32 a3) {
     c_create(p, a1, a3);
-    p->rings_active = a2;
+    p->rings_active = rings_active;
     c_ftGsPrim(&p->r0, 4);
     c_setRot(&p->r0, 0.0f);
     c_ftGsTest(&p->r0, 0x32001);
-    if (a2 == 0) {
+    if (rings_active == 0) {
         c_setWH(&p->r0, 100, 100);
         return;
     }
@@ -266,8 +266,8 @@ void sa__CIRCLE_MASK_INPUT__create(W1636Group* p, s32 a1, s32 a2, s32 a3) {
 }
 
 // Signatures that take u8* keep the mangled names the data tables (data_0035e020) link against.
-void func_0022a200(u8* a0) {
-    W1636Group* g = (W1636Group*)a0;
+void func_0022a200(u8* group_ptr) {
+    W1636Group* g = (W1636Group*)group_ptr;
     W1636Score* owner = g->owner;
     if (owner != 0) {
         s32 x, y, ox, oy;
@@ -482,42 +482,42 @@ void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type)
     s->base.alpha = 1.0f;
 }
 
-s32 musical_score_is_type4(W1636Score* a0) { return a0->type == 4; }
+s32 musical_score_is_type4(W1636Score* score) { return score->type == 4; }
 
-void sa__MUSICAL_INPUT__initFace(W1636Score* a0) {
-    s32 v = musical_score_is_type4(a0);
-    if (v != 0) {
-        func_00138c10(&a0->face, 98);
+void sa__MUSICAL_INPUT__initFace(W1636Score* score) {
+    s32 is_type4 = musical_score_is_type4(score);
+    if (is_type4 != 0) {
+        func_00138c10(&score->face, 98);
     }
 }
 
-void sa__MUSICAL_INPUT__setFace(u8* p, u32 a1) {
-    W1636Score* a0 = (W1636Score*)p;
-    if (musical_score_is_type4(a0) == 0) {
+void sa__MUSICAL_INPUT__setFace(u8* p, u32 show) {
+    W1636Score* score = (W1636Score*)p;
+    if (musical_score_is_type4(score) == 0) {
         return;
     }
-    if (a1 != 0) {
+    if (show != 0) {
         return;
     }
-    W1636Spr* s = &a0->face;
+    W1636Spr* s = &score->face;
     func_00138c10(s, 100);
     s->field_188 = 97;
 }
 
-void func_0022ac30(u8* a0, s32 v) { ((W1636Score*)a0)->face.field_198 = v; }
-void func_0022ac38(u8* a0, s32 v) { ((W1636Score*)a0)->field_156c = v; }
-void func_0022ac40(u8* a0, s32 v) { ((W1636Score*)a0)->field_1574 = v; }
+void func_0022ac30(u8* score, s32 v) { ((W1636Score*)score)->face.field_198 = v; }
+void func_0022ac38(u8* score, s32 v) { ((W1636Score*)score)->field_156c = v; }
+void func_0022ac40(u8* score, s32 v) { ((W1636Score*)score)->field_1574 = v; }
 void func_0022ac48(u8* p, s32 v) {
-    W1636Score* a0 = (W1636Score*)p;
-    s32 d = a0->face.field_198 - v;
+    W1636Score* score = (W1636Score*)p;
+    s32 d = score->face.field_198 - v;
     if (d < 0) d = 0;
-    a0->count = d;
+    score->count = d;
 }
 
-void sa__MUSICAL_INPUT__updateGauge(W1636Score* a0) {
-    sa__MUSICAL_INPUT__createCircle(a0, 3, 200, 0, (f32)a0->count);
-    sa__MUSICAL_INPUT__createCircle(a0, 2, 600, 0, (f32)a0->field_156c);
-    sa__MUSICAL_INPUT__createCircle(a0, 1, 800, 0, (f32)a0->field_1574);
+void sa__MUSICAL_INPUT__updateGauge(W1636Score* score) {
+    sa__MUSICAL_INPUT__createCircle(score, 3, 200, 0, (f32)score->count);
+    sa__MUSICAL_INPUT__createCircle(score, 2, 600, 0, (f32)score->field_156c);
+    sa__MUSICAL_INPUT__createCircle(score, 1, 800, 0, (f32)score->field_1574);
 }
 
 void sa__MUSICAL_INPUT__update(void* p) {

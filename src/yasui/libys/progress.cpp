@@ -63,20 +63,20 @@ static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | 
 void YS__PROGRESS__Read(void) asm("YS__PROGRESS__Read");
 void YS__PROGRESS__Read(void)
 {
-    void* h = YS__DATABUFF__ReadBar(D_0034ec68);
+    void* bar = YS__DATABUFF__ReadBar(D_0034ec68);
     s32 i;
     for (i = 0; i < 19; i++) {
-        Res* r = bar_find_nth(h, 2, i);  // entry_array_find_nth
-        if (!r) D_0034ec70[i] = 0;
-        else D_0034ec70[i] = r->data;
+        Res* entry = bar_find_nth(bar, 2, i);  // entry_array_find_nth
+        if (!entry) D_0034ec70[i] = 0;
+        else D_0034ec70[i] = entry->data;
     }
-    worldpoint_set_table(bar_find_named(h, 2, TAG(D_0036c600), 0)->data);
-    progress_table_set_wldf(bar_find_named(h, 2, TAG(D_0036c608), 0)->data);
-    progress_table_set_epsd(bar_find_named(h, 2, TAG(D_0036c610), 0)->data);
-    progress_table_set_wlds(bar_find_named(h, 2, TAG(D_0036c618), 0)->data);
-    sys_table_set_darkness(bar_find_nth(h, 44, 0)->data);
-    progress_table_set_link(bar_find_named(h, 2, TAG(D_0036c620), 0)->data);
-    worldmap__Key__setTable(bar_find_named(h, 2, TAG(D_0036c628), 0)->data);
+    worldpoint_set_table(bar_find_named(bar, 2, TAG(D_0036c600), 0)->data);
+    progress_table_set_wldf(bar_find_named(bar, 2, TAG(D_0036c608), 0)->data);
+    progress_table_set_epsd(bar_find_named(bar, 2, TAG(D_0036c610), 0)->data);
+    progress_table_set_wlds(bar_find_named(bar, 2, TAG(D_0036c618), 0)->data);
+    sys_table_set_darkness(bar_find_nth(bar, 44, 0)->data);
+    progress_table_set_link(bar_find_named(bar, 2, TAG(D_0036c620), 0)->data);
+    worldmap__Key__setTable(bar_find_named(bar, 2, TAG(D_0036c628), 0)->data);
 }
 }  // namespace g0
 
@@ -206,10 +206,10 @@ extern u32 D_0032d7c0[][8] asm("D_0032d7c0");
 // Clears flag bit `id` (1024 bits per row).
 void progress_clear_flag(s32 id) asm("progress_clear_flag");
 void progress_clear_flag(s32 id) {
-    u32* r = (u32*)((u8*)D_0032d7c0 + (id >> 10) * 32);
+    u32* word = (u32*)((u8*)D_0032d7c0 + (id >> 10) * 32);
     id &= 0x3ff;
-    r += (u32)id >> 5;
-    *r &= ~(1 << (id & 31));
+    word += (u32)id >> 5;
+    *word &= ~(1 << (id & 31));
 }
 }  // namespace g2
 
@@ -218,15 +218,15 @@ namespace g3 {
 extern u32 D_0032d7c0[][8] asm("D_0032d7c0");
 
 // Story progress flag test (0xffff = none).
-u32 progress_CheckFlag(s32 f) asm("_ZN2YS8PROGRESS9CheckFlagEi");
-u32 progress_CheckFlag(s32 f) {
-    u32 r = 0;
-    if (f != 0xffff) {
-        u32* row = D_0032d7c0[f >> 10];
-        f &= 0x3ff;
-        r = (row[(u32)f >> 5] & (1 << (f & 31))) != 0;
+u32 progress_CheckFlag(s32 flag) asm("_ZN2YS8PROGRESS9CheckFlagEi");
+u32 progress_CheckFlag(s32 flag) {
+    u32 is_set = 0;
+    if (flag != 0xffff) {
+        u32* row = D_0032d7c0[flag >> 10];
+        flag &= 0x3ff;
+        is_set = (row[(u32)flag >> 5] & (1 << (flag & 31))) != 0;
     }
-    return r;
+    return is_set;
 }
 }  // namespace g3
 
@@ -236,11 +236,11 @@ u32 func_00181500(u32, u32, u32, u32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
 u32 func_00181550(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS8PROGRESS8IsSecondEv");
 u32 func_00181550(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result;
     r4 = (u32)((s32)0u + (4139));
     u32 (*fp_call4_00181500)(u32, u32, u32, u32) = func_00181500;
-    r2 = fp_call4_00181500(r4, r5, r6, r7);
-    return r2;
+    result = fp_call4_00181500(r4, r5, r6, r7);
+    return result;
 }
 }  // namespace g4
 
@@ -366,35 +366,35 @@ u32 func_00181500(...) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
 u32 YS__PROGRESS__CanRc(void) asm("YS__PROGRESS__CanRc");
 u32 YS__PROGRESS__CanRc(void) {
-    s32 s0 = (u32)0u;
+    s32 allowed = (u32)0u;
     if (func_00181500(2071u) == 0u) goto L1;
     if (func_00181500(2076u) == 0u) goto L0;
 L1:
-    s0 = 1u;
+    allowed = 1u;
 L0:
-    return (u32)s0;
+    return (u32)allowed;
 }
 
 u32 func_001818a0(void) asm("_ZN2YS8PROGRESS9CanBattleEv");
 u32 func_001818a0(void) {
-    s32 s0 = (u32)0u;
+    s32 allowed = (u32)0u;
     if (func_00181500(2071u) == 0u) goto L1;
     if (func_00181500(2081u) == 0u) goto L0;
 L1:
-    s0 = 1u;
+    allowed = 1u;
 L0:
-    return (u32)s0;
+    return (u32)allowed;
 }
 
 u32 func_001818e8(void) asm("_ZN2YS8PROGRESS17CanCommandControlEv");
 u32 func_001818e8(void) {
-    s32 s0 = (u32)0u;
+    s32 allowed = (u32)0u;
     if (func_00181500(2071u) == 0u) goto L1;
     if (func_00181500(2121u) == 0u) goto L0;
 L1:
-    s0 = 1u;
+    allowed = 1u;
 L0:
-    return (u32)s0;
+    return (u32)allowed;
 }
 }  // namespace g10
 
@@ -408,23 +408,23 @@ public:
 };
 
 u32 PROGRESS::CanOpenCampMenu() {
-    s32 s0 = 0u;
+    s32 allowed = 0u;
     if (func_00181500(2071u) == 0u) goto L1;
     if (func_00181500(2100u) == 0u) goto L0;
 L1:
-    s0 = 1u;
+    allowed = 1u;
 L0:
-    return (u32)s0;
+    return (u32)allowed;
 }
 
 u32 PROGRESS::CanDrive() {
-    s32 s0 = 0u;
+    s32 allowed = 0u;
     if (func_00181500(2071u) == 0u) goto L1;
     if (func_00181500(2218u) == 0u) goto L0;
 L1:
-    s0 = 1u;
+    allowed = 1u;
 L0:
-    return (u32)s0;
+    return (u32)allowed;
 }
 }  // namespace YS
 
@@ -434,17 +434,17 @@ s32 func_00181500(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
 s32 func_001819c0(void) asm("func_001819c0");
 s32 func_001819c0(void) {
-    s32 r = 0;
-    if (func_00181500(2071) == 0 || func_00181500(5163) != 0 || func_00181500(8193) != 0) r = 1;
-    return r;
+    s32 allowed = 0;
+    if (func_00181500(2071) == 0 || func_00181500(5163) != 0 || func_00181500(8193) != 0) allowed = 1;
+    return allowed;
 }
 
 // 181a18
 s32 func_00181a18(void) asm("func_00181a18");
 s32 func_00181a18(void) {
-    s32 r = 0;
-    if (!func_00181500(2071) || func_00181500(5163) || func_00181500(8216)) r = 1;
-    return r;
+    s32 allowed = 0;
+    if (!func_00181500(2071) || func_00181500(5163) || func_00181500(8216)) allowed = 1;
+    return allowed;
 }
 }  // namespace g11
 
@@ -454,11 +454,11 @@ u32 func_00181500(u32, u32, u32, u32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
 u32 func_00181a70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS8PROGRESS13IsChapterSoraEv");
 u32 func_00181a70(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result;
     r4 = (u32)((s32)0u + (2256));
     u32 (*fp_call4_00181500)(u32, u32, u32, u32) = func_00181500;
-    r2 = fp_call4_00181500(r4, r5, r6, r7);
-    return r2;
+    result = fp_call4_00181500(r4, r5, r6, r7);
+    return result;
 }
 }  // namespace g12
 

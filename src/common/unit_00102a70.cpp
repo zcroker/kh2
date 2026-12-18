@@ -63,8 +63,8 @@ void field_request_cache_destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = (u32)((s32)1);
-    *(u8*)&D_0032b998 = (u8)v;
+    u32 one = (u32)((s32)1);
+    *(u8*)&D_0032b998 = (u8)one;
 }
 }
 

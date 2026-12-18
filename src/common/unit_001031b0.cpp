@@ -156,16 +156,16 @@ void func_00103398(BD_VALUE* bd) { menu_lookup_table_id(bd); }
 
 
 // 0x1033b0: Tz::MenuBase::Reset(): id range 0..99 / 100..899 / 900+.
-u32 func_001033b0(s32 a0) asm("_ZN2Tz8MenuBase5ResetEv");
-u32 func_001033b0(s32 a0) {
-    u32 v0 = 0;
-    if (a0 >= 100) {
-        v0 = 1;
-        if (a0 >= 900) {
-            v0 = 2;
+u32 func_001033b0(s32 value) asm("_ZN2Tz8MenuBase5ResetEv");
+u32 func_001033b0(s32 value) {
+    u32 digits_class = 0;
+    if (value >= 100) {
+        digits_class = 1;
+        if (value >= 900) {
+            digits_class = 2;
         }
     }
-    return v0;
+    return digits_class;
 }
 
 extern "C" {
@@ -173,12 +173,12 @@ struct KeyVal { s16 key; s16 val; };
 extern KeyVal D_00369da8__b4[] asm("D_00369da8");
 #define D_00369da8 D_00369da8__b4
 // 0x1033d8: map id -> menu name id.
-s32 lookup_001033d8(void* k) asm("_Z20menu_lookup_table_idPv");
-s32 lookup_001033d8(void* k) {
-    s32 r = -1;
+s32 lookup_001033d8(void* key) asm("_Z20menu_lookup_table_idPv");
+s32 lookup_001033d8(void* key) {
+    s32 val = -1;
     for (s32 i = 0; D_00369da8[i].key >= 0; i++)
-        if (D_00369da8[i].key == (s32)k) r = D_00369da8[i].val;
-    return r;
+        if (D_00369da8[i].key == (s32)key) val = D_00369da8[i].val;
+    return val;
 }
 }
 #undef D_00369da8
@@ -189,14 +189,14 @@ extern s16 D_00369d98__b5[] asm("D_00369d98");
 // 0x103428: is `id` in the -1-terminated id table?
 s32 MENU__isPauseMenu(s32 id) {
     s32 i;
-    s32 r = 0;
+    s32 is_pause = 0;
     for (i = 0; D_00369d98[i] >= 0; i++) {
         if (id == D_00369d98[i]) {
-            r = 1;
+            is_pause = 1;
             break;
         }
     }
-    return r;
+    return is_pause;
 }
 }
 #undef D_00369d98
@@ -527,7 +527,7 @@ static inline bool Is984Two() { return D_0032b984 == 2; }
 static inline bool Is9bcTwo() { return D_0032b9bc == 2; }
 static inline bool Isa64Two() { return D_0032ba64 == 2; }
 // 0x1037f8: the menu exit task: mode-dependent clean-up, then back to the previous mode.
-void MENU__pauseExecTask(void* a0)
+void MENU__pauseExecTask(void* task)
 {
     s32 skip = 0;
     MENU__SetPauseExitCallBack(0);  // set_hook_ptr
@@ -535,7 +535,7 @@ void MENU__pauseExecTask(void* a0)
     else if (D_0032ba24 == 4 && Is9bcTwo()) skip = 1;
     else if (D_0032ba24 == 2) skip = Isa64Two();
     if (!skip) {
-        s32 r;
+        s32 allocator;
         func_0014c9d8(1);
         if (IsMode156(D_0032ba24)) {
             if (D_003a6a50 != 10) { func_0014df88(); func_0014e0d8(); }
@@ -545,17 +545,17 @@ void MENU__pauseExecTask(void* a0)
             if (gumi_battle_mode.f28) gumi_battle_mode.f28 = 2;
         }
         set_global_byte1();  // set_global_byte1
-        if (IsMode156(D_0032ba24)) r = func_001050c8();
-        else if (D_0032ba24 == 2) r = gumibattle_get_allocator();
-        else if (D_0032ba24 == 3) r = gumimenu_get_allocator();
-        else r = TITLE__GetAllocator();
-        save_stack_open(r);
+        if (IsMode156(D_0032ba24)) allocator = func_001050c8();
+        else if (D_0032ba24 == 2) allocator = gumibattle_get_allocator();
+        else if (D_0032ba24 == 3) allocator = gumimenu_get_allocator();
+        else allocator = TITLE__GetAllocator();
+        save_stack_open(allocator);
         MENU__ClearMapJump();  // clear_hook_ptr
         menu_clear_ba38();
     }
     PROC__start(D_0032b9e8);
     pad_lock_all();
-    TASK__kill(a0);
+    TASK__kill(task);
 }
 #undef IsMode156
 }
@@ -637,7 +637,7 @@ extern u32 D_0032ba48__b15 asm("gumi_battle_mode");
 // 0x103a40: MENU::finalize().
 void func_00103a40(void) asm("_ZN4MENU8finalizeEv");
 void func_00103a40(void) {
-    St32* s0;
+    St32* mode;
 
     if (func_00105300() == 0) {
         if (MENU__IsMapJump() == 0) {  // get_hook_ptr
@@ -660,17 +660,17 @@ void func_00103a40(void) {
         pad_lock_all();
     }
 
-    s0 = (St32*)&D_0032b968;
-    if (s0->f28 == 0) {
-        s0 = (St32*)&gumi_battle_mode;
-        if (s0->f28 == 0) {
+    mode = (St32*)&D_0032b968;
+    if (mode->f28 == 0) {
+        mode = (St32*)&gumi_battle_mode;
+        if (mode->f28 == 0) {
             return;
         }
     }
 
     func_0023d368();
     pad_lock_all();
-    s0->f28 = 1;
+    mode->f28 = 1;
 }
 #undef func_00105300
 #undef MENU__IsMapJump
@@ -733,8 +733,8 @@ void GAME_MODE__getExecMode__b18(void*) asm("GAME_MODE__getExecMode");
 #define func_001045f0 func_001045f0__b18
 #define GAME_MODE__getExecMode GAME_MODE__getExecMode__b18
 // 0x103bb0: MENU::SetGameMode(int): an explicit mode, or the one of the current game mode object.
-void func_00103bb0(s32 a0) asm("_ZN4MENU11SetGameModeEi");
-void func_00103bb0(s32 a0) {
+void func_00103bb0(s32 mode) asm("_ZN4MENU11SetGameModeEi");
+void func_00103bb0(s32 mode) {
     u32 v20 = func_00102c80();
     u32 v19 = func_00103070();
     u32 v18 = func_00104190();
@@ -743,8 +743,8 @@ void func_00103bb0(s32 a0) {
     u32 out;
     GAME_MODE__getExecMode((void*)&out);
 
-    if (a0 != -1) {
-        D_0032ba24 = (u32)a0;
+    if (mode != -1) {
+        D_0032ba24 = (u32)mode;
         return;
     }
 
@@ -785,9 +785,9 @@ void MENU__ClearMapJump(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_hook_ptr
 }
 
 // 0x103c80: MENU::SetMapJump(int).
-void func_00103c80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN4MENU10SetMapJumpEi");
-void func_00103c80(u32 a0, u32 a1, u32 a2, u32 a3) {
-    SR_0032ba2c = (u32)a0;
+void func_00103c80(u32 hook, u32 a1, u32 a2, u32 a3) asm("_ZN4MENU10SetMapJumpEi");
+void func_00103c80(u32 hook, u32 a1, u32 a2, u32 a3) {
+    SR_0032ba2c = (u32)hook;
 }
 
 u32 MENU__IsMapJump(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_hook_ptr
@@ -913,8 +913,8 @@ u32 menu_clear_ba38(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 extern u32 D_0032b9e8__b22 asm("D_0032b9e8");
 #define D_0032b9e8 D_0032b9e8__b22
-void MENU__SetPauseExitCallBack(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_hook_ptr
-    SR_0032ba34 = (u32)a0;
+void MENU__SetPauseExitCallBack(u32 callback, u32 a1, u32 a2, u32 a3) {  // set_hook_ptr
+    SR_0032ba34 = (u32)callback;
 }
 
 // 0x103eb0: getMenuMode().

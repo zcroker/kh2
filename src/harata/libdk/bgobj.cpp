@@ -50,33 +50,33 @@ void dk__BgObj__ctor_a(BgObjData*, u32, u32, QWord, QWord, QWord, u32, s32, u32,
 void state_set_slot(void*, u32) asm("state_set_slot");
 void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f7f0");
 void dk__Sky__Sky(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("dk__Sky__Sky");
-void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
-    dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
+void func_0015f7f0(BgObjData* o, u32 bop, const QWord& a, const QWord& b, const QWord& c, u32 task_prio, u32 gfx_slot) {
+    dk__BgObj__ctor_a(o, 0, bop, a, b, c, task_prio, -1, 0, 0, 0);
     o->vt = dk_sky_vtable;
-    if (!t2) {
+    if (!gfx_slot) {
         o->field_1c8 |= 2;
         o->field_1d0[2] = 0x80;
         o->field_1d0[1] = 0x80;
         o->field_1d0[0] = 0x80;
         o->field_1d0[3] = 0xff;
     }
-    state_set_slot(&o->gfx, t2);
+    state_set_slot(&o->gfx, gfx_slot);
     o->ents = 0;
     o->field_1b0 = 1;
     o->flags &= ~0x80;
     o->flags &= ~0x100;
 }
-void dk__Sky__Sky(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
-    dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
+void dk__Sky__Sky(BgObjData* o, u32 bop, const QWord& a, const QWord& b, const QWord& c, u32 task_prio, u32 gfx_slot) {
+    dk__BgObj__ctor_a(o, 0, bop, a, b, c, task_prio, -1, 0, 0, 0);
     o->vt = dk_sky_vtable;
-    if (!t2) {
+    if (!gfx_slot) {
         o->field_1c8 |= 2;
         o->field_1d0[2] = 0x80;
         o->field_1d0[1] = 0x80;
         o->field_1d0[0] = 0x80;
         o->field_1d0[3] = 0xff;
     }
-    state_set_slot(&o->gfx, t2);
+    state_set_slot(&o->gfx, gfx_slot);
     o->ents = 0;
     o->field_1b0 = 1;
     o->flags &= ~0x80;
@@ -187,7 +187,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
 
 // Model-object constructor (vtable dk_bg_obj_vtable): copies pos/rot/scale, binds the model of `kind`, sets up
 // bounds, colour, optional light and effect, then appends the object to the list at dk_bgobj_list.
-void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
+void dk__BgObj__ctor_a(Obj* o, u32 bop, u32 kind, QWord pos, QWord rot, QWord scale, u32 task_prio, s32 motion_id, s32 motion_frame, u32 group_id, u32 init_flags)
 {
     *(u32*)o = (u32)dk_bg_obj_vtable;
     QCOPY(&o->pos, &pos);
@@ -197,13 +197,13 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->state = 0;
     {
         // One local holds the colour, then the group: cse cannot tie this 128 to the light alpha below.
-        u32 v = 128;
+        u32 value = 128;
         Obj::Col& k = o->color;
-        k.r = v; k.g = v; k.b = v; k.a = v;
-        v = a9;
-        o->group = v;
+        k.r = value; k.g = value; k.b = value; k.a = value;
+        value = group_id;
+        o->group = value;
     }
-    o->field_1ac = a10;
+    o->field_1ac = init_flags;
     o->field_1b0 = 0;
     obj_init_large(&o->gfx);
     o->model = dk__MapFile__getBgObjModelAddress(dk_bgobj_map_file, kind);
@@ -226,33 +226,33 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->flags = (o->flags & ~8) | 0x20;
     kn__ModelObj__setDefaultTexanm(o->gfx, 0);
     kn__ModelObj__startAnimation(o->gfx, 2, 0, 0);
-    if ((u8)(a10 & 1)) {
+    if ((u8)(init_flags & 1)) {
         o->flags |= 1;
         dk__BgObj__draw(o);
     }
-    if ((a10 & 2)) {
+    if ((init_flags & 2)) {
         Light l; LIGHT_INIT(l);
         dk__Octree__getOnPolygonInfo_2(&o->pos, &l);
         SetColor(o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         dk__BgObj__setColor(o, 128, 128, 128);
     }
     if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
-    if (t3 != -1) {
+    if (motion_id != -1) {
         void* e = entry_get_80(dk_bgobj_map_file, kind);
         if (e) {
             o->state |= 2;
             dk__Motion__set_field40(o->sub, e);
-            dk__Motion__start(o->sub, t3, (f32)a8 * 2.0f);
+            dk__Motion__start(o->sub, motion_id, (f32)motion_frame * 2.0f);
         }
     }
     Model* m = o->model;
     if (*m->p4 == -1) {
-        o->bop = a1;
+        o->bop = bop;
         o->flags |= 0x80;
     }
     o->ents = 0;
     if (((u32 (*)(Model*))m->vt->f[14])(m) & ~1) {
-        o->bop = a1;
+        o->bop = bop;
         o->flags |= 0x100;
         o->ents = o->ent;
         for (s32 i = 0; i < 4; i++) {
@@ -274,10 +274,10 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
         o->next = 0;
         L->tail = o;
     }
-    dk__BgObj__startTask(o, t2);
+    dk__BgObj__startTask(o, task_prio);
 }
 
-void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
+void dk__BgObj__ctor_b(Obj* o, u32 bop, u32 kind, QWord pos, QWord rot, QWord scale, u32 task_prio, s32 motion_id, s32 motion_frame, u32 group_id, u32 init_flags)
 {
     *(u32*)o = (u32)dk_bg_obj_vtable;
     QCOPY(&o->pos, &pos);
@@ -287,13 +287,13 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->state = 0;
     {
         // One local holds the colour, then the group: cse cannot tie this 128 to the light alpha below.
-        u32 v = 128;
+        u32 value = 128;
         Obj::Col& k = o->color;
-        k.r = v; k.g = v; k.b = v; k.a = v;
-        v = a9;
-        o->group = v;
+        k.r = value; k.g = value; k.b = value; k.a = value;
+        value = group_id;
+        o->group = value;
     }
-    o->field_1ac = a10;
+    o->field_1ac = init_flags;
     o->field_1b0 = 0;
     obj_init_large(&o->gfx);
     o->model = dk__MapFile__getBgObjModelAddress(dk_bgobj_map_file, kind);
@@ -316,33 +316,33 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->flags = (o->flags & ~8) | 0x20;
     kn__ModelObj__setDefaultTexanm(o->gfx, 0);
     kn__ModelObj__startAnimation(o->gfx, 2, 0, 0);
-    if ((u8)(a10 & 1)) {
+    if ((u8)(init_flags & 1)) {
         o->flags |= 1;
         dk__BgObj__draw(o);
     }
-    if ((a10 & 2)) {
+    if ((init_flags & 2)) {
         Light l; LIGHT_INIT(l);
         dk__Octree__getOnPolygonInfo_2(&o->pos, &l);
         SetColor(o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         dk__BgObj__setColor(o, 128, 128, 128);
     }
     if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
-    if (t3 != -1) {
+    if (motion_id != -1) {
         void* e = entry_get_80(dk_bgobj_map_file, kind);
         if (e) {
             o->state |= 2;
             dk__Motion__set_field40(o->sub, e);
-            dk__Motion__start(o->sub, t3, (f32)a8 * 2.0f);
+            dk__Motion__start(o->sub, motion_id, (f32)motion_frame * 2.0f);
         }
     }
     Model* m = o->model;
     if (*m->p4 == -1) {
-        o->bop = a1;
+        o->bop = bop;
         o->flags |= 0x80;
     }
     o->ents = 0;
     if (((u32 (*)(Model*))m->vt->f[14])(m) & ~1) {
-        o->bop = a1;
+        o->bop = bop;
         o->flags |= 0x100;
         o->ents = o->ent;
         for (s32 i = 0; i < 4; i++) {
@@ -364,7 +364,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
         o->next = 0;
         L->tail = o;
     }
-    dk__BgObj__startTask(o, t2);
+    dk__BgObj__startTask(o, task_prio);
 }
 }
 
@@ -463,9 +463,9 @@ void dk__BgObj__setColor(BgObjData* p, u8 r, u8 g, u8 b) {
 namespace tw {
 u32 dk__Motion__initMotionTime(u32, u32, u32, u32) asm("dk__Motion__initMotionTime");
 u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
-u32 dk__BgObj__initMotionTime(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__initMotionTime");
-u32 dk__BgObj__initMotionTime(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
-    return dk__Motion__initMotionTime((u32)a0->motion, a1, a2, a3);
+u32 dk__BgObj__initMotionTime(BgObjData* bgobj, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__initMotionTime");
+u32 dk__BgObj__initMotionTime(BgObjData* bgobj, u32 a1, u32 a2, u32 a3) {
+    return dk__Motion__initMotionTime((u32)bgobj->motion, a1, a2, a3);
 }
 void dk__BgObj__move(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__move");
 void dk__BgObj__move(u32 a0, u32 a1, u32 a2, u32 a3) {}
@@ -593,24 +593,24 @@ namespace w60 {
 void dk__Aabbox__getCenter(void*, void*) asm("dk__Aabbox__getCenter");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 f32* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-void dk__BgObj__draw(BgObjData* p) asm("dk__BgObj__draw");
-void dk__BgObj__draw(BgObjData* p) {
+void dk__BgObj__draw(BgObjData* bgobj) asm("dk__BgObj__draw");
+void dk__BgObj__draw(BgObjData* bgobj) {
     u32 tmp[4] __attribute__((aligned(16)));
-    dk__Aabbox__getCenter(p->box, tmp);
-    if ((u8*)p->pos2 != (u8*)tmp) QCOPY(p->pos2, tmp);
-    void* r = func_0016b0d0();
-    if (r) {
-        f32 y = YS__OBJ__get_pos(r)[1];
-        if (p->box[1] <= y && y <= p->box[4]) p->pos2[1] = y;
+    dk__Aabbox__getCenter(bgobj->box, tmp);
+    if ((u8*)bgobj->pos2 != (u8*)tmp) QCOPY(bgobj->pos2, tmp);
+    void* player = func_0016b0d0();
+    if (player) {
+        f32 y = YS__OBJ__get_pos(player)[1];
+        if (bgobj->box[1] <= y && y <= bgobj->box[4]) bgobj->pos2[1] = y;
     }
 }
 }
 
 namespace tw2 {
 u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
-u32 dk__BgObj__setAnimationSpeedRatio(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__setAnimationSpeedRatio");
-u32 dk__BgObj__setAnimationSpeedRatio(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__setAnimationSpeedRatio(a0->gfx, a1, 0x00000000u, 0x00000000u);
+u32 dk__BgObj__setAnimationSpeedRatio(BgObjData* bgobj, u32 ratio, u32 a2, u32 a3) asm("dk__BgObj__setAnimationSpeedRatio");
+u32 dk__BgObj__setAnimationSpeedRatio(BgObjData* bgobj, u32 ratio, u32 a2, u32 a3) {
+    return kn__ModelObj__setAnimationSpeedRatio(bgobj->gfx, ratio, 0x00000000u, 0x00000000u);
 }
 }
 
@@ -619,22 +619,22 @@ void dk__BgObj__calcMotionBoundingBox(void*) asm("dk__BgObj__calcMotionBoundingB
 void dk__BgObj__draw(void*) asm("dk__BgObj__draw");
 void dk__Octree__insertDrawObject(void*) asm("dk__Octree__insertDrawObject");
 void dk_octree_request_draw_object(void*) asm("dk_octree_request_draw_object");
-void dk__BgObj__update(BgObjData* a0) asm("dk__BgObj__update");
-void dk__BgObj__update(BgObjData* a0) {
-    if ((a0->state & 2u) != 0u) {
-        dk__BgObj__calcMotionBoundingBox(a0);
-        u32 t = a0->flags & 1u;
-        if (t != 0u) {
-            dk__BgObj__draw(a0);
+void dk__BgObj__update(BgObjData* bgobj) asm("dk__BgObj__update");
+void dk__BgObj__update(BgObjData* bgobj) {
+    if ((bgobj->state & 2u) != 0u) {
+        dk__BgObj__calcMotionBoundingBox(bgobj);
+        u32 visible = bgobj->flags & 1u;
+        if (visible != 0u) {
+            dk__BgObj__draw(bgobj);
         }
-        return dk__Octree__insertDrawObject(&a0->gfx);
+        return dk__Octree__insertDrawObject(&bgobj->gfx);
     }
 
-    u32 t = a0->flags & 1u;
-    if (t != 0u) {
-        dk__BgObj__draw(a0);
+    u32 visible = bgobj->flags & 1u;
+    if (visible != 0u) {
+        dk__BgObj__draw(bgobj);
     }
-    return dk_octree_request_draw_object(&a0->gfx);
+    return dk_octree_request_draw_object(&bgobj->gfx);
 }
 }
 
@@ -692,11 +692,11 @@ extern void* dk_bgobj_task_manager asm("dk_bgobj_task_manager");
 // The task made by func_00102788: the object at +4, the finalizer at +0x30.
 struct TaskData { u8 pad_0x0[4]; u32 obj; u8 pad_0x8[40]; void* fin; };
 typedef char check_TaskData_fin[((u32)&((TaskData*)0)->fin == 0x30) ? 1 : -1];
-void dk__BgObj__startTask(u32 a, u32 b) asm("dk__BgObj__startTask");
-void dk__BgObj__startTask(u32 a, u32 b) {
-    TaskData* v = (TaskData*)func_00102788(dk_bgobj_task_manager, 0, b, (void*)func_001609e0);
-    v->obj = a;
-    v->fin = (void*)func_00160a90;
+void dk__BgObj__startTask(u32 bgobj, u32 task_prio) asm("dk__BgObj__startTask");
+void dk__BgObj__startTask(u32 bgobj, u32 task_prio) {
+    TaskData* task = (TaskData*)func_00102788(dk_bgobj_task_manager, 0, task_prio, (void*)func_001609e0);
+    task->obj = bgobj;
+    task->fin = (void*)func_00160a90;
 }
 }
 
@@ -793,23 +793,23 @@ void func_00160cf0(void* t) {
 }
 
 namespace tiny {
-void dk__BgObj__stop(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__stop");
-void dk__BgObj__stop(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = a0->state;
-    t |= 0x0001u;
-    a0->state = t;
+void dk__BgObj__stop(BgObjData* bgobj, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__stop");
+void dk__BgObj__stop(BgObjData* bgobj, u32 a1, u32 a2, u32 a3) {
+    u32 state = bgobj->state;
+    state |= 0x0001u;
+    bgobj->state = state;
 }
-void dk__BgObj__hide(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__hide");
-void dk__BgObj__hide(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = a0->state;
-    t |= 0x0004u;
-    a0->state = t;
+void dk__BgObj__hide(BgObjData* bgobj, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__hide");
+void dk__BgObj__hide(BgObjData* bgobj, u32 a1, u32 a2, u32 a3) {
+    u32 state = bgobj->state;
+    state |= 0x0004u;
+    bgobj->state = state;
 }
-void dk__BgObj__show(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__show");
-void dk__BgObj__show(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
-    u32 v = a0->state;
-    v &= (u32)((s32)-5);
-    a0->state = v;
+void dk__BgObj__show(BgObjData* bgobj, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__show");
+void dk__BgObj__show(BgObjData* bgobj, u32 a1, u32 a2, u32 a3) {
+    u32 state = bgobj->state;
+    state &= (u32)((s32)-5);
+    bgobj->state = state;
 }
 bool isModelLod(BgObjData* p) asm("_ZN2dk5BgObj10isModelLodEv");
 bool isModelLod(BgObjData* p) { u32 f = p->flags & 0x80; return f; }
@@ -906,19 +906,19 @@ u32 dk__BgObj__hide(u32) asm("dk__BgObj__hide");
 u32 dk__BgObj__getNth(void) asm("dk__BgObj__getNth");
 void dk__BgObj__showNth() asm("dk__BgObj__showNth");
 void dk__BgObj__showNth() {
-    u32 v0 = dk__BgObj__getNth();
-    if (v0 == 0u) {
+    u32 bgobj = dk__BgObj__getNth();
+    if (bgobj == 0u) {
         return;
     }
-    dk__BgObj__show(v0);
+    dk__BgObj__show(bgobj);
 }
 void dk__BgObj__hideNth() asm("dk__BgObj__hideNth");
 void dk__BgObj__hideNth() {
-    u32 v0 = dk__BgObj__getNth();
-    if (v0 == 0u) {
+    u32 bgobj = dk__BgObj__getNth();
+    if (bgobj == 0u) {
         return;
     }
-    dk__BgObj__hide(v0);
+    dk__BgObj__hide(bgobj);
 }
 }
 

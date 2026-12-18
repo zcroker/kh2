@@ -20,10 +20,10 @@ extern R16* YS__OBJ__search_collision(u32, u32, s32) asm("YS__OBJ__search_collis
 
 // 1b0448
 namespace src0 {
-void YS__LOOKAT__set_bone(S1b0* a0, u32 a1) asm("YS__LOOKAT__set_bone");
-void YS__LOOKAT__set_bone(S1b0* a0, u32 a1) {
-    R16* v = YS__OBJ__search_collision(a1, 12, -1);
-    if (v) { a0->a = a1;  a0->b = v->h; }
+void YS__LOOKAT__set_bone(S1b0* look, u32 obj) asm("YS__LOOKAT__set_bone");
+void YS__LOOKAT__set_bone(S1b0* look, u32 obj) {
+    R16* collision = YS__OBJ__search_collision(obj, 12, -1);
+    if (collision) { look->a = obj;  look->b = collision->h; }
 }
 }
 
@@ -57,40 +57,40 @@ void YS__LOOKAT__set_pos_limit_can_look(u32 a0, void* a1) asm("YS__LOOKAT__set_p
 
 // 1b04d8
 namespace src2 {
-void func_001b04d8(u32 a0) asm("func_001b04d8");
-void func_001b04d8(u32 a0) {
-    u32 s0 = a0;
+void func_001b04d8(u32 look_arg) asm("func_001b04d8");
+void func_001b04d8(u32 look_arg) {
+    u32 look = look_arg;
 
-    if (YS__LOOKAT__is_exec(s0) == 0) {  // obj_check_ready_flags
+    if (YS__LOOKAT__is_exec(look) == 0) {  // obj_check_ready_flags
         const f32 z = 0.0f;
-        u32 t7 = 1;
-        if (((YsLookAt*)s0)->fade_10[1] == z) {
-            t7 = 0;
+        u32 fade_active = 1;
+        if (((YsLookAt*)look)->fade_10[1] == z) {
+            fade_active = 0;
         }
-        u32 t6 = t7 & 0xff;
-        if (t6 != 0) {
-            ((YsLookAt*)s0)->fade_10[0] = z;
+        u32 fade_flag = fade_active & 0xff;
+        if (fade_flag != 0) {
+            ((YsLookAt*)look)->fade_10[0] = z;
         }
         return;
     }
 
-    YS__FADE__exec(s0 + 16);  // float_accumulate_clamped
+    YS__FADE__exec(look + 16);  // float_accumulate_clamped
 
-    if (((YsLookAt*)s0)->fade_10[0] == 0.0f) {
-        ((YsLookAt*)s0)->mode = 0;
+    if (((YsLookAt*)look)->fade_10[0] == 0.0f) {
+        ((YsLookAt*)look)->mode = 0;
     }
 
-    if ((u32)((YsLookAt*)s0)->mode != 2) {
+    if ((u32)((YsLookAt*)look)->mode != 2) {
         return;
     }
 
-    u32 v0 = YS__OBJ__is_exist(((YsLookAt*)s0)->target_30);
-    if (v0 != 0) {
+    u32 target_exists = YS__OBJ__is_exist(((YsLookAt*)look)->target_30);
+    if (target_exists != 0) {
         u8 tmp[16];
-        ys_obj_get_aim_pos(tmp, ((YsLookAt*)s0)->target_30);
-        YS__LOOKAT__set_pos_limit_can_look(s0, tmp);
+        ys_obj_get_aim_pos(tmp, ((YsLookAt*)look)->target_30);
+        YS__LOOKAT__set_pos_limit_can_look(look, tmp);
     } else {
-        ((YsLookAt*)s0)->mode = 0;
+        ((YsLookAt*)look)->mode = 0;
     }
 }
 }
@@ -160,9 +160,9 @@ void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
 
 // 1b0700
 namespace src4 {
-void func_001b0700(u8* a0, f32 a1) asm("func_001b0700");
-void func_001b0700(u8* a0, f32 a1) {
-    YS__FADE__start((u32)(a0 + 16), ((YsLookAt*)a0)->fade_10[0], 0.0f, a1);
+void func_001b0700(u8* look, f32 duration) asm("func_001b0700");
+void func_001b0700(u8* look, f32 duration) {
+    YS__FADE__start((u32)(look + 16), ((YsLookAt*)look)->fade_10[0], 0.0f, duration);
 }
 }
 
@@ -251,13 +251,13 @@ void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 
 // 1b0858
 namespace src7 {
-void YS__LOOKAT__start_dir(u8* a0, f32 f, u32 a1, u32 a2) asm("YS__LOOKAT__start_dir");
-void YS__LOOKAT__start_dir(u8* a0, f32 f, u32 a1, u32 a2) {
-    if (((YsLookAt*)a0)->field_c >= 0) {
-        ((YsLookAt*)a0)->mode = 3;
-        lookat_set_dir(a0, a1);
-        YS__FADE__start(a0 + 16, 0.0f, 1.0f, f);
-        ((YsLookAt*)a0)->field_8 = a2;
+void YS__LOOKAT__start_dir(u8* look, f32 duration, u32 dir, u32 field8_value) asm("YS__LOOKAT__start_dir");
+void YS__LOOKAT__start_dir(u8* look, f32 duration, u32 dir, u32 field8_value) {
+    if (((YsLookAt*)look)->field_c >= 0) {
+        ((YsLookAt*)look)->mode = 3;
+        lookat_set_dir(look, dir);
+        YS__FADE__start(look + 16, 0.0f, 1.0f, duration);
+        ((YsLookAt*)look)->field_8 = field8_value;
     }
 }
 }

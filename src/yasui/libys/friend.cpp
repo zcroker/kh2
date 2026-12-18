@@ -68,14 +68,14 @@ void YS__FRIEND__ctor_base(u8* p, u32 a, u32 b) {
     YS_FRIEND(p)->slot = i;
     friend_table[i] = (u32)p;
     YS_FRIEND(p)->flags_588 |= 0x4000;
-    u8* r = func_001a1540(func_0016a070(p));
-    YS_FRIEND(p)->sheet_p = r;
-    if (r) ((YsSheet*)r)->owner = p;
+    u8* sheet = func_001a1540(func_0016a070(p));
+    YS_FRIEND(p)->sheet_p = sheet;
+    if (sheet) ((YsSheet*)sheet)->owner = p;
     f32 w = D_01c60520;
     YS_FRIEND(p)->follow_angle = (w + w) * i - w;
     for (i = 0; i < 2; i++) {
-        u8* e = func_0016f6a0(a, i);
-        if (e) YS__PARTY__set_weapon(p, e, i);
+        u8* weapon = func_0016f6a0(a, i);
+        if (weapon) YS__PARTY__set_weapon(p, weapon, i);
     }
     YS_FRIEND(p)->flags_768 |= 0x10;
 }
@@ -107,14 +107,14 @@ void YS__FRIEND__FRIEND(u8* p, u32 a, u32 b)
     YS_FRIEND(p)->slot = i;
     friend_table[i] = (u32)p;
     YS_FRIEND(p)->flags_588 |= 0x4000;
-    u8* r = func_001a1540(func_0016a070(p));
-    YS_FRIEND(p)->sheet_p = r;
-    if (r) ((YsSheet*)r)->owner = p;
+    u8* sheet = func_001a1540(func_0016a070(p));
+    YS_FRIEND(p)->sheet_p = sheet;
+    if (sheet) ((YsSheet*)sheet)->owner = p;
     f32 c = D_01c60520;
     YS_FRIEND(p)->follow_angle = (c + c) * (f32)i - c;
     for (i = 0; i < 2; i++) {
-        u32 v = func_0016f6a0(a, i);
-        if (v) YS__PARTY__set_weapon(p, v, i);
+        u32 weapon = func_0016f6a0(a, i);
+        if (weapon) YS__PARTY__set_weapon(p, weapon, i);
     }
     YS_FRIEND(p)->flags_768 |= 0x10;
 }
@@ -128,8 +128,8 @@ void func_00102c18(u32, u32, void (*)(void)) asm("func_00102c18");
 
 void YS__FRIEND___OVR_initialize(u8* p) {
     if (!(YS_FRIEND(p)->flags_588 & 0x400000)) {
-        s32 t = YS_FRIEND(p)->slot;
-        if (t < 2) dk__GAUGE__create(t + 1, p);
+        s32 slot = YS_FRIEND(p)->slot;
+        if (slot < 2) dk__GAUGE__create(slot + 1, p);
     }
     func_001758b0(p);
 }
@@ -140,13 +140,13 @@ namespace f3 {
 u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32) asm("YS__BTLOBJ___OVR__destroy");
 extern u8 friend_table asm("friend_table");
 
-u32 YS__FRIEND___OVR__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
-    r15 = (u32)&friend_table;
-    r14 = YS_FRIEND(r4)->slot;
-    r14 = (u32)(r14 << 2);
-    r14 = (u32)(r14 + r15);
-    *(u32*)((u32)r14 + (s32)(0)) = 0u;
+u32 YS__FRIEND___OVR__destroy(u32 self, u32 a1, u32 a2, u32 a3) {
+    u32 r4 = self, r5 = a1, r6 = a2, r7 = a3, slot_entry, table;
+    table = (u32)&friend_table;
+    slot_entry = YS_FRIEND(r4)->slot;
+    slot_entry = (u32)(slot_entry << 2);
+    slot_entry = (u32)(slot_entry + table);
+    *(u32*)((u32)slot_entry + (s32)(0)) = 0u;
     return YS__BTLOBJ___OVR__destroy(r4, r5, r6, r7);
 }
 }  // namespace f3
@@ -162,9 +162,9 @@ void func_0017dc38(u8* o) asm("func_0017dc38");
 void func_0017dc38(u8* o) {
     gauge_global_clear_obj(YS_FRIEND(o)->slot + 1);
     if (YS_FRIEND(o)->flags_7f8 & 4) func_0017de70(o);
-    void* p = (void*)YS_FRIEND(o)->pax;
-    if (p) {
-        func_001dc818(p);
+    void* pax = (void*)YS_FRIEND(o)->pax;
+    if (pax) {
+        func_001dc818(pax);
         YS_FRIEND(o)->pax = 0;
     }
     YS__PARTY___OVR_leave_req(o);
@@ -311,12 +311,12 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
-u32 YS__FRIEND__attack_(u32 a0) {
-    u32 s0 = a0 + 320;
-    f32 f20 = 0.0f;
+u32 YS__FRIEND__attack_(u32 self) {
+    u32 motion = self + 320;
+    f32 zero = 0.0f;
 
-    ((u32(*)(u32, u32, f32, f32))YS__MOTION__start_2)(s0, 151, f20, f20);
-    return ((u32(*)(u32, u32, u32, f32, f32))func_0017f5e0)(s0, 0, 0, f20, f20);
+    ((u32(*)(u32, u32, f32, f32))YS__MOTION__start_2)(motion, 151, zero, zero);
+    return ((u32(*)(u32, u32, u32, f32, f32))func_0017f5e0)(motion, 0, 0, zero, zero);
 }
 }  // namespace f8
 
@@ -368,16 +368,16 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
-u32 func_0017df70(u32 a0) {
-    u32 s0 = a0;
+u32 func_0017df70(u32 index) {
+    u32 index_copy = index;
 
-    u32 v0 = func_001a8bd0((u32)-1);
-    v0 = get_bits5_at(v0, s0);  // get_bits5_at
+    u32 entry_id = func_001a8bd0((u32)-1);
+    entry_id = get_bits5_at(entry_id, index_copy);  // get_bits5_at
 
-    u32 t6 = v0;
+    u32 entry_check = entry_id;
     u32 out = 0;
-    if (t6 != 18) {
-        return func_001a8b38(v0);
+    if (entry_check != 18) {
+        return func_001a8b38(entry_id);
     }
 
     return out;
@@ -391,14 +391,14 @@ u8* func_0016e920(s32) asm("func_0016e920");
 u32 YS__OBJENTRY__GetCacheBuffStatus(s32, u8*) asm("YS__OBJENTRY__GetCacheBuffStatus");
 
 s32 YS__FRIEND__GetMenuEntryId(void) {
-    s32 r = func_0017df70();
-    if (r) {
-        u8* o = func_0016e920(r);
-        if (((YsFriendEntry*)o)->part == 8) {
-            if (YS__OBJENTRY__GetCacheBuffStatus(r, o) < 2) r = 2077;
+    s32 entry_id = func_0017df70();
+    if (entry_id) {
+        u8* entry = func_0016e920(entry_id);
+        if (((YsFriendEntry*)entry)->part == 8) {
+            if (YS__OBJENTRY__GetCacheBuffStatus(entry_id, entry) < 2) entry_id = 2077;
         }
     }
-    return r;
+    return entry_id;
 }
 }  // namespace f11
 
@@ -470,19 +470,19 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
-void YS__FRIEND___OVR_exec_damage(u32 a0, u32 a1) {
-    u32 s2 = a0;
-    u32 s1 = a1;
+void YS__FRIEND___OVR_exec_damage(u32 obj, u32 damage) {
+    u32 self = obj;
+    u32 damage_copy = damage;
 
-    u32 s0 = count_div4_compare((u32)YS_FRIEND(a0)->sheet);  // count_div4_compare
-    YS__PARTY___OVR_exec_damage(s2, s1);
+    u32 was_flagged = count_div4_compare((u32)YS_FRIEND(obj)->sheet);  // count_div4_compare
+    YS__PARTY___OVR_exec_damage(self, damage_copy);
 
-    if (s0 == 0) {
-        u32 v0 = count_div4_compare((u32)YS_FRIEND(s2)->sheet);  // count_div4_compare
-        if (v0 != 0) {
-            u32 t7 = YS_FRIEND(s2)->vt;
-            u32 fn = ((YsFriendVt*)t7)->slot_54;
-            ((void(*)(u32, u32, u32))fn)(s2, 9, 0);
+    if (was_flagged == 0) {
+        u32 now_flagged = count_div4_compare((u32)YS_FRIEND(self)->sheet);  // count_div4_compare
+        if (now_flagged != 0) {
+            u32 vtable = YS_FRIEND(self)->vt;
+            u32 fn = ((YsFriendVt*)vtable)->slot_54;
+            ((void(*)(u32, u32, u32))fn)(self, 9, 0);
         }
     }
 }
@@ -558,29 +558,29 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
-void func_0017e0b0(u32 a0) {
-    u32 s1 = a0;
+void func_0017e0b0(u32 obj) {
+    u32 self = obj;
 
-    u32 v0 = func_00177860(a0);
-    u32 t7 = ((YsFriendInfo*)v0)->flags_10;
-    t7 &= 0x4;
-    if (t7 != 0) {
+    u32 info = func_00177860(obj);
+    u32 info_flags = ((YsFriendInfo*)info)->flags_10;
+    info_flags &= 0x4;
+    if (info_flags != 0) {
         if (YS__CHANGEIN__CanExec() != 0) {
-            if (YS__FRIEND__can_sacrifice(s1) != 0) {
-                YS__CHANGEIN__Start(s1);
+            if (YS__FRIEND__can_sacrifice(self) != 0) {
+                YS__CHANGEIN__Start(self);
             }
         }
     }
 
-    YS__PARTY___OVR__dead(s1);
+    YS__PARTY___OVR__dead(self);
 
-    u32 s0 = (u32)YS_FRIEND(s1)->param_friend;
-    v0 = func_00177860(s1);
+    u32 friend_rec = (u32)YS_FRIEND(self)->param_friend;
+    info = func_00177860(self);
 
-    f32 f0 = ((YsFriendRec*)s0)->stun_time;
-    f32 f1 = ((YsFriendInfo*)v0)->field_5c;
-    f0 = f0 * f1;
-    YS_FRIEND(s1)->stun_timer = f0;
+    f32 stun_time = ((YsFriendRec*)friend_rec)->stun_time;
+    f32 stun_scale = ((YsFriendInfo*)info)->field_5c;
+    stun_time = stun_time * stun_scale;
+    YS_FRIEND(self)->stun_timer = stun_time;
 }
 }  // namespace f13
 
@@ -678,26 +678,26 @@ typedef void (*FnMgr)(u32, u32);
 
 // View of YsFriendObj from 0xaf0: weapon[i] is at +8 from (0xaf0 + 4 * i).
 struct YsFriendWeaponSlot { u8 pad_0x0[8]; u32 weapon; };
-void YS__FRIEND___OVR_force_destroy(u32 a0) {
-    u32 s0 = a0 + 2800;
-    s32 s1 = 1;
-    u32 s2 = a0;
+void YS__FRIEND___OVR_force_destroy(u32 self) {
+    u32 weapon_slot = self + 2800;
+    s32 slots_left = 1;
+    u32 self_copy = self;
 
     do {
-        u32 t7 = ((YsFriendWeaponSlot*)s0)->weapon;
-        if (t7 != 0) {
-            YS__WEAPON__force_destroy(t7);
-            ((YsFriendWeaponSlot*)s0)->weapon = 0;
+        u32 weapon = ((YsFriendWeaponSlot*)weapon_slot)->weapon;
+        if (weapon != 0) {
+            YS__WEAPON__force_destroy(weapon);
+            ((YsFriendWeaponSlot*)weapon_slot)->weapon = 0;
         }
-        s1 -= 1;
-        s0 += 4;
-    } while (s1 >= 0);
+        slots_left -= 1;
+        weapon_slot += 4;
+    } while (slots_left >= 0);
 
-    u32 t6 = YS_FRIEND(s2)->vt;
-    u32 fn = ((YsFriendVt*)t6)->slot_28;
-    ((void(*)(u32))fn)(s2);
+    u32 vtable = YS_FRIEND(self_copy)->vt;
+    u32 fn = ((YsFriendVt*)vtable)->slot_28;
+    ((void(*)(u32))fn)(self_copy);
 
-    YS__OBJ__destroy(s2);
+    YS__OBJ__destroy(self_copy);
 }
 }  // namespace f15
 
@@ -707,11 +707,11 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_stop(void*) asm("YS__OBJ__is_stop");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 
-s32 YS__FRIEND__can_sacrifice_leave(u8* a0) {
-    if (!YS__OBJ__is_exist(a0) || (YS_FRIEND(a0)->flags_160 & 0x4000) || YS__OBJ__is_stop(a0)) return 0;
-    u8* n = 0;
-    while ((n = YS__OBJ__Each(n))) {
-        if (!(YS_FRIEND(n)->flags_588 & 0x40) && YS_FRIEND(n)->parent == a0) return 0;
+s32 YS__FRIEND__can_sacrifice_leave(u8* self) {
+    if (!YS__OBJ__is_exist(self) || (YS_FRIEND(self)->flags_160 & 0x4000) || YS__OBJ__is_stop(self)) return 0;
+    u8* other = 0;
+    while ((other = YS__OBJ__Each(other))) {
+        if (!(YS_FRIEND(other)->flags_588 & 0x40) && YS_FRIEND(other)->parent == self) return 0;
     }
     return 1;
 }
@@ -722,15 +722,15 @@ namespace f17 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 YS__FRIEND__can_sacrifice_leave(...) asm("YS__FRIEND__can_sacrifice_leave");
 
-u32 func_0017e310(u32 a0) {
-    u32 s0 = a0;
-    u32 s1 = 0u;
-    if (YS__FRIEND__can_sacrifice_leave(a0) != 0u) {
-        u32 t7 = YS_FRIEND(s0)->flags_7f8;
-        t7 = (u32)(t7 & 4u);
-        s1 = (u32)(t7 < 1u);
+u32 func_0017e310(u32 obj) {
+    u32 self = obj;
+    u32 can_leave = 0u;
+    if (YS__FRIEND__can_sacrifice_leave(obj) != 0u) {
+        u32 flags = YS_FRIEND(self)->flags_7f8;
+        flags = (u32)(flags & 4u);
+        can_leave = (u32)(flags < 1u);
     }
-    return s1;
+    return can_leave;
 }
 }  // namespace f17
 
@@ -741,13 +741,13 @@ u32 func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_0016a070(u32) asm("func_0016a070");
 s32 func_001a90a8(u32, u32) asm("func_001a90a8");
 
-s32 YS__FRIEND__can_sacrifice(u32 a) {
-    s32 r = 0;
-    if (func_0017e310(a)) {
-        u32 x = func_001a8bd0(-1);
-        r = func_001a90a8(x, func_0016a070(a)) == 0;
+s32 YS__FRIEND__can_sacrifice(u32 obj) {
+    s32 result = 0;
+    if (func_0017e310(obj)) {
+        u32 progress = func_001a8bd0(-1);
+        result = func_001a90a8(progress, func_0016a070(obj)) == 0;
     }
-    return r;
+    return result;
 }
 }  // namespace f18
 
@@ -779,19 +779,19 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
-u32 func_0017e3b8(u32 a0) {
-    u32 s1 = a0;
-    u32 s0 = 0;
+u32 func_0017e3b8(u32 obj) {
+    u32 self = obj;
+    u32 result = 0;
 
-    if (YS__FRIEND__can_sacrifice_leave(s1) != 0) {
-        u32 v0 = func_001a8bd0((u32)-1);
-        s0 = v0;
-        v0 = func_0016a070(s1);
-        v0 = func_001a90a8(s0, v0);
-        s0 = (u32)(v0 < 1);
+    if (YS__FRIEND__can_sacrifice_leave(self) != 0) {
+        u32 value = func_001a8bd0((u32)-1);
+        result = value;
+        value = func_0016a070(self);
+        value = func_001a90a8(result, value);
+        result = (u32)(value < 1);
     }
 
-    return s0;
+    return result;
 }
 }  // namespace f19
 
@@ -804,20 +804,20 @@ s32 YS__SACRIFICE__CheckForm(u8, u16) asm("YS__SACRIFICE__CheckForm");  // state
 void* func_001050d8(u32) asm("func_001050d8");
 void kn__Friend__Friend(void*, u8*, u32, f32) asm("kn__Friend__Friend");
 
-u32 YS__FRIEND__Appear(u8* a0, u32 a1, f32 f)
+u32 YS__FRIEND__Appear(u8* entry, u32 entry_id, f32 f)
 {
-    void* p;
+    void* friend_obj;
     if (save_data[13605]) {
-        YS__SACRIFICE__StartPart(((YsFriendEntry*)a0)->part, 15.0f);
-        return YS__SUMMON__Appear(a1, f);
+        YS__SACRIFICE__StartPart(((YsFriendEntry*)entry)->part, 15.0f);
+        return YS__SUMMON__Appear(entry_id, f);
     }
-    if (YS__SACRIFICE__CheckForm(save_data[13604], ((YsFriendEntry*)a0)->part)) {  // state_pair_check
-        YS__SACRIFICE__StartPart(((YsFriendEntry*)a0)->part, 15.0f);
+    if (YS__SACRIFICE__CheckForm(save_data[13604], ((YsFriendEntry*)entry)->part)) {  // state_pair_check
+        YS__SACRIFICE__StartPart(((YsFriendEntry*)entry)->part, 15.0f);
         return 0;
     }
-    p = func_001050d8(3328);
-    kn__Friend__Friend(p, a0, a1, f);
-    return (u32)p;
+    friend_obj = func_001050d8(3328);
+    kn__Friend__Friend(friend_obj, entry, entry_id, f);
+    return (u32)friend_obj;
 }
 }  // namespace f20
 
@@ -899,21 +899,21 @@ typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
 typedef u32 (*Method1)(u32);
 
-u32 func_0017e668(u32 a0) {
-    u32 s1 = 0;
-    u32 s2 = a0;
+u32 func_0017e668(u32 entry_id) {
+    u32 slot = 0;
+    u32 wanted_id = entry_id;
 
     do {
-        u32 v0 = func_0017df58(s1);
-        s1 += 1;
-        u32 s0 = v0;
+        u32 friend_obj = func_0017df58(slot);
+        slot += 1;
+        u32 found = friend_obj;
 
-        if (v0 != 0) {
-            if (func_0016a070(v0) == s2) {
-                return s0;
+        if (friend_obj != 0) {
+            if (func_0016a070(friend_obj) == wanted_id) {
+                return found;
             }
         }
-    } while ((s32)s1 < 2);
+    } while ((s32)slot < 2);
 
     return 0;
 }
@@ -925,18 +925,18 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 
 u32 friend_exists_any() {
-    u32 s0 = 0u;
-    u32 t6;
+    u32 slot = 0u;
+    u32 found;
     do {
-        u32 v0 = func_0017df58(s0);
-        s0 = (u32)((s32)s0 + 1);
-        if (v0 != 0u) {
-            t6 = 1u;
+        u32 friend_obj = func_0017df58(slot);
+        slot = (u32)((s32)slot + 1);
+        if (friend_obj != 0u) {
+            found = 1u;
             break;
         }
-        t6 = 0u;
-    } while ((s32)s0 < 2);
-    return t6;
+        found = 0u;
+    } while ((s32)slot < 2);
+    return found;
 }
 }  // namespace f23
 
