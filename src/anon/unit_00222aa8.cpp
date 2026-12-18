@@ -638,25 +638,25 @@ void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
     r0->rgba[3] = r1->rgba[3] = rgba[3];
     if (idx == 0xffff) return;
     for (s32 i = 0; i < D_0035468c; i++) {
-        u8* ctl = 0;
+        rgba = 0; // the rgba parameter is reused as the per-entry control pointer (gives it s1 like retail)
         f32 tenth = 0.1f;
         u32 fv = 0;
         f32 sc = 1.0f;
         u32 av = i * 64;
         PrtEnt64* e = (PrtEnt64*)(av + (u32)D_00354688);
         u8* w = (u8*)&e->w;
-        if (e->w != sc) ctl = w;
-        if (ctl && !ctl[0]) continue;
+        if (e->w != sc) rgba = w;
+        if (rgba && !rgba[0]) continue;
         PrtReq* r = ppp_spr_buffer_flip();
-        if (ctl) {
-            r->rgba[3] = ctl[0];
-            sc = ctl[3];
-            fv = ctl[1];
+        if (rgba) {
+            r->rgba[3] = rgba[0];
+            sc = rgba[3];
+            fv = rgba[1];
             sc *= tenth;
         }
         u32 ofs = idx * 8;
         u32 eo = (u32)&D_00354688[i];
-        { register u8* ab asm("$14") = (u8*)ppp_data_header->anims + ofs; av = (u32)((PrtAnimRef*)ab)->anim; }
+        r0 = (PrtReq*)((u8*)ppp_data_header->anims + ofs); av = (u32)((PrtAnimRef*)r0)->anim;
 #define anim ((PrtAnim*)av)
         fv = (u32)&anim->frames[fv];
         u8* data = (u8*)anim + ((PrtFrame*)fv)->dataOfs;
@@ -680,15 +680,14 @@ void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
         r->mtx[2] = ppp_cur_pobj->view[2];
         r->mtx[3] = ppp_cur_pobj->view[3];
         shape_build_sprite_packet(data, r);
-        asm("" :: "r"(ctl)); // extra use of ctl: it takes s1 like the original
         r->type = 10;
-        if (ctl && ppp_stop == 0 && (ppp_part_mng->flags & 0xff0000ff00ULL) == 0) {
-            if (++ctl[1] >= anim->count) {
+        if (rgba && ppp_stop == 0 && (ppp_part_mng->flags & 0xff0000ff00ULL) == 0) {
+            if (++rgba[1] >= anim->count) {
                 if (((PrtFrame*)fv)->flags & 0x80) {
-                    ctl[1] = 0;
+                    rgba[1] = 0;
                 } else {
-                    ctl[0] = 0;
-                    ctl[1] = 0;
+                    rgba[0] = 0;
+                    rgba[1] = 0;
                 }
             }
         }
