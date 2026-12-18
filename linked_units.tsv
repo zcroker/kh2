@@ -176,11 +176,11 @@ src/libkernl/asm_00305990.s	00305990	003059a0	-	-
 src/libkernl/asm_003059c0.s	003059c0	003059d0	-	-
 src/libkernl/asm_003059e0.s	003059e0	00305a60	-	-
 src/libkernl/asm_00305a80.s	00305a80	00305aa0	-	-
-src/sdk/sdk_asm_00305b40.s	00305b40	00305be8	-	-
+src/sdk/libkernl_00305b40.c	00305b40	00305be4	-	-G0
 src/sdk/sdk_asm_00305e70.s	00305e70	00305f18	-	-
 src/sdk/sdk_asm_00305fb0.s	00305fb0	00306058	-	-
-src/sdk/sdk_asm_003064e8.s	003064e8	00306580	-	-
-src/sdk/sdk_asm_00306600.s	00306600	00306698	-	-
+src/sdk/libkernl_003064e8.c	003064e8	0030657c	-	-G0
+src/sdk/libkernl_00306600.c	00306600	00306698	-	-G0
 src/sdk/sdk_asm_003086b8.s	003086b8	00308730	-	-
 src/sdk/sdk_asm_00308938.s	00308938	00308a80	-	-
 src/sdk/sdk_asm_00308a80.s	00308a80	00308b2c	-	-
