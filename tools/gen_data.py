@@ -47,6 +47,13 @@ DATA_UNITS_LOCAL_TSV = ROOT / "data_units.local.tsv"   # git-ignored list of the
 # Data words that are pointers into the middle of a linked unit's .data (see forced_ptr in main()):
 # 0x36e640 D_0036e640 = save_data + 0x3fc4, the battle report counters (battle_report_counter_get).
 FORCED_PTR_WORDS = {0x36E640}
+# Data words that only look like pointers (they equal a label address) but are numbers: pairs of s16
+# whose high half happens to be 0x0010-0x0037. Relocating them changes the numbers in a grown build.
+# 0x3727a0: the id of a Tz::CampMenu entry in D_003726d0 ({s16 id, s16 menu id, init, exit, ...}),
+#           0x0034000c = id 12, menu 52 (the other two bad ids there, 8 and 13, are caught by the
+#           general rules below: a place inside a function, an unaligned label).
+# 0x372e80, 0x373108, 0x3755e0, 0x3755e8: UTF-16 digit pairs ("46", "44") in s16 tables.
+NOT_PTR_WORDS = {0x3727A0, 0x372E80, 0x373108, 0x3755E0, 0x3755E8}
 
 
 # ---------------------------------------------------------------- inputs
@@ -402,13 +409,44 @@ def main() -> int:
     def forced_ptr(a: int, v: int) -> str | None:
         return names.inside(v, any_data=True) if a in FORCED_PTR_WORDS else None
 
+    # A word that points inside a function (not at its start) is a jump table entry only if the
+    # instruction two before the target ends a block (jr, j, b): case labels follow such a jump. A
+    # word next to it must be one too. Otherwise it is a number (sound command words 0x00201e0c,
+    # s16 pairs such as the camp menu id 0x00320008, bit masks) and must not be relocated.
+    def ends_block(w: int) -> bool:
+        op = w >> 26
+        return ((op == 0 and w & 0x3F == 8) or op == 2
+                or (op in (4, 0x14) and (w >> 16) & 0x3FF == 0))
+
+    def case_label(v: int) -> bool:
+        f = function_at(names.funcs, v)
+        return f is not None and v & 3 == 0 and v - 8 >= f and ends_block(img.word(v - 8))
+
+    def inside_func(v: int) -> bool:
+        f = function_at(names.funcs, v)
+        return f is not None and v != f and not in_pieces(v)
+
+    def number_word(a: int, v: int) -> bool:
+        if a in NOT_PTR_WORDS:
+            return True
+        # An unaligned label (a byte inside a string or a u8 table) as a whole data word: an s16 pair.
+        if v & 3 and in_pieces(v) and v < IMAGE_END:
+            return True
+        if a in FORCED_PTR_WORDS or not inside_func(v):
+            return False
+        if not case_label(v):
+            return True
+        return not any(inside_func(n) and case_label(n) and function_at(names.funcs, n) == function_at(names.funcs, v)
+                       for n in (data_ptr_words.get(a - 4, 0), data_ptr_words.get(a + 4, 0)))
+
     # Pointer words (a relocation each) must stay whole words. A label at an unaligned address inside
     # one comes from a number that only looks like an address (a string, a lui pair that builds an
     # offset): drop it, or the word would be cut into bytes and lose its relocation. Then the words
     # that pointed at a dropped label are numbers again, so repeat until nothing changes.
     piece_starts = {p[0] for p in pieces}
     while True:
-        ptr_words = {a: e for a, v in data_ptr_words.items() if (e := ptr_expr(v) or forced_ptr(a, v))}
+        ptr_words = {a: e for a, v in data_ptr_words.items()
+                     if not number_word(a, v) and (e := ptr_expr(v) or forced_ptr(a, v))}
         drop = {l for l in labels if l & 3 and (l & ~3) in ptr_words and l not in piece_starts}
         if not drop:
             break
