@@ -37,6 +37,17 @@ It builds the current executable:
 
 Every commit keeps the rebuilt `kh2.elf` byte-identical to the retail executable.
 
+### Progress
+
+Run `python3 tools/progress.py` to print progress from the files in this repository (it needs no
+game data). It reads `linked_units.tsv`, `layout.tsv` and `functions.tsv` and scans `src/`, and
+prints, for each source folder and in total: bytes and functions built from C/C++ and from `.s`
+files, functions with a real name, register pins, empty `asm` barriers, other inline `asm`,
+placeholder names (`func_`, `FUN_`, `u_call4_` style) and `field_XXX` names. On 18 December 2026 it
+printed 97.48% of code bytes (11,365 of 11,506 functions) built from C/C++, 124 `.s` files,
+221 register pins and 109 empty `asm` barriers. `--json` prints the same numbers as JSON, and
+`--badge out.json` also writes a shields.io endpoint file.
+
 All code now compiles back to the original. But the project is not finished. The steps below are
 what is left, in order.
 
@@ -48,7 +59,7 @@ whole.
 
 Small jobs that are still open in this step:
 
-* Convert the last 141 assembly files to C/C++. Some of these are Sony library code that needs
+* Convert the last 124 assembly files (141 functions) to C/C++. Some of these are Sony library code that needs
   the older compiler it was built with.
 * Remove the remaining compiler tricks. Some functions still use register pins, empty `asm`
   statements or extra `volatile` words to make the compiler produce the original order. See
