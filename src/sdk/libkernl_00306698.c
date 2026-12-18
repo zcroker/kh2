@@ -135,10 +135,10 @@ typedef struct { int p0, p4, p8, pc; unsigned int flags; int p14; int p18; } Sem
 
 
 typedef struct { int a; int b; int *c; int *d; int buf[1]; } Hdr;
-extern Hdr D_01e352c0;
+extern Hdr deci2_tty_ringbuf;
 Hdr* ringbuf_init(int x)
 {
-    Hdr *h = &D_01e352c0;
+    Hdr *h = &deci2_tty_ringbuf;
     h->a = x;
     h->b = 0;
     h->d = h->buf;
@@ -290,7 +290,7 @@ struct H1324 { unsigned short a; unsigned short b; unsigned short size; unsigned
 struct D1324 { volatile int id; volatile int a; volatile int b; volatile int c; struct H1324 *h; void *buf; int x; };
 extern struct D1324 D_01e353d0_d asm("D_01e353d0");
 extern char D_01e35400[];
-extern char D_01e35540[];
+extern char deci2_tty_buf[];
 extern void func_003058a0(int);
 extern int sceDeci2Open(int, void *, void *);
 
@@ -306,7 +306,7 @@ int deci2_tty_open(void)
     d->c = 0;
     d->a = 0;
     d->b = 0;
-    d->buf = (void *)((int)D_01e35540 | 0x20000000);
+    d->buf = (void *)((int)deci2_tty_buf | 0x20000000);
     h = (struct H1324 *)((int)D_01e35400 | 0x20000000);
     d->h = h;
     h->size = 0x210;

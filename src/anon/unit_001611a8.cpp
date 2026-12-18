@@ -19,7 +19,7 @@ static s32 dk_bgobj_task_manager asm("dk_bgobj_task_manager");     // the draw t
 static BgList dk_bgobj_list asm("dk_bgobj_list");  // all objects (link at +128)
 static BgList dk_bgobj_draw_list asm("dk_bgobj_draw_list");  // the draw list (link at +132)
 static BgList dk_bgobj_destroy_list asm("dk_bgobj_destroy_list");  // objects to destroy (link at +128)
-extern u8 D_0034c740 asm("D_0034c740");
+extern u8 bgobj_global_flag asm("bgobj_global_flag");
 
 // ---- 001610c0 gap: re-light every object flagged 2 (light colour at its position, alpha 128)
 namespace g001610c0 {
@@ -95,9 +95,9 @@ void dk__BgObj__setColorAll(u8 a, u8 b, u8 c) {
 
 namespace flag {
 void bgobj_global_flag_clear(u32 a0, u32 a1, u32 a2, u32 a3) asm("bgobj_global_flag_clear");
-void bgobj_global_flag_clear(u32 a0, u32 a1, u32 a2, u32 a3) { D_0034c740 = 0; }
+void bgobj_global_flag_clear(u32 a0, u32 a1, u32 a2, u32 a3) { bgobj_global_flag = 0; }
 void bgobj_global_flag_set(void) asm("bgobj_global_flag_set");
-void bgobj_global_flag_set(void) { D_0034c740 = 1; }
+void bgobj_global_flag_set(void) { bgobj_global_flag = 1; }
 }
 
 namespace w49 {

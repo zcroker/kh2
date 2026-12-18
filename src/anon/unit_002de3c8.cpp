@@ -2501,7 +2501,7 @@ void Ti__MG_ALEscape__init(u32 a) {
 namespace n002e0be0 {
 extern char ti_mg_al_escape_vtable[] asm("ti_mg_al_escape_vtable");
 extern char str_al_14[] asm("str_al_14");
-extern char D_00362d90[] asm("D_00362d90");
+extern char ti_mg_alescape_task_table[] asm("ti_mg_alescape_task_table");
 extern u8* ys_player asm("ys_player");
 void Ti__MiniGame__MiniGame(void*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(void*) asm("Ti__MapPathOpt__MapPathOpt");
@@ -2549,7 +2549,7 @@ void Ti__MG_ALEscape__MG_ALEscape_2(S2e0* p, u32 a1) {
   p->f112 = n;
   func_00102c80();
   Ti__MG_ALEscape__init_control_params(p);
-  Ti__MiniGame__create_task(3, D_00362d90);
+  Ti__MiniGame__create_task(3, ti_mg_alescape_task_table);
   o = ys_player;
   func_0016bd60(o, 24);
   ((HmObj*)o)->flags_108 |= 1;
@@ -2574,7 +2574,7 @@ static inline Vec2cd operator+(const Vec2cd& a, const Vec2cd& b)
 struct Buf2e0d { u8 b[64]; };
 extern u8 ti_mg_al_escape_vtable[] asm("ti_mg_al_escape_vtable");
 extern u8 str_al_14[] asm("str_al_14");
-extern u8 D_00362d90[] asm("D_00362d90");
+extern u8 ti_mg_alescape_task_table[] asm("ti_mg_alescape_task_table");
 extern u8* ys_player asm("ys_player");
 void Ti__MiniGame__MiniGame(u8*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
@@ -2612,7 +2612,7 @@ void Ti__MG_ALEscape__MG_ALEscape(u8* p, u32 a)
     ((MgALEscape*)p)->afp = x;
     func_00102c80();
     Ti__MG_ALEscape__init_control_params(p);
-    Ti__MiniGame__create_task(3, D_00362d90);
+    Ti__MiniGame__create_task(3, ti_mg_alescape_task_table);
     u8* o = ys_player;
     func_0016bd60(o, 24);
     ((HmObj*)o)->flags_108 |= 1;

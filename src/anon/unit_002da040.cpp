@@ -1932,7 +1932,7 @@ void Ti__MGJump__reset(void*) asm("Ti__MGJump__reset");
 void Ti__Cord__Cord(void*) asm("Ti__Cord__Cord");
 void Ti__Tim2__Tim2(void*) asm("Ti__Tim2__Tim2");
 void Ti__Tim2__init(void*, s32) asm("Ti__Tim2__init");
-extern u8 D_00362990[] asm("D_00362990");
+extern u8 ti_mg_jump_task_table[] asm("ti_mg_jump_task_table");
 extern u8 ti_mg_jump_vtable[] asm("ti_mg_jump_vtable");
 extern char str_po_08[] asm("str_po_08");
 // Second constructor copy of the Pooh jump minigame; does the same as Ti__MGJump__MGJump
@@ -1979,7 +1979,7 @@ void Ti__MGJump__MGJump_2(W2040Obj* self, s32 x, s32 y) {
     }
     Ti__Tim2__init(m, t);
     Ti__MGJump__reset(self);
-    Ti__MiniGame__create_task(5, D_00362990);
+    Ti__MiniGame__create_task(5, ti_mg_jump_task_table);
     self->f8060 = 0;
     func_0016bd60(get_global_35e958(self), 30);
     r = YS__OBJ__SearchByEntry(0x6a2);
@@ -2005,7 +2005,7 @@ void Ti__MGJump__reset(void*) asm("Ti__MGJump__reset");
 void Ti__Cord__Cord(void*) asm("Ti__Cord__Cord");
 void Ti__Tim2__Tim2(void*) asm("Ti__Tim2__Tim2");
 void Ti__Tim2__init(void*, s32) asm("Ti__Tim2__init");
-extern u8 D_00362990[] asm("D_00362990");
+extern u8 ti_mg_jump_task_table[] asm("ti_mg_jump_task_table");
 extern u8 ti_mg_jump_vtable[] asm("ti_mg_jump_vtable");
 extern char str_po_08[] asm("str_po_08");
 // Constructor of the Pooh jump minigame (Ti::MGJump): builds the minigame base, cord and
@@ -2053,7 +2053,7 @@ void Ti__MGJump__MGJump(W2040Obj* self, s32 x, s32 y) {
     }
     Ti__Tim2__init(m, t);
     Ti__MGJump__reset(self);
-    Ti__MiniGame__create_task(5, D_00362990);
+    Ti__MiniGame__create_task(5, ti_mg_jump_task_table);
     self->f8060 = 0;
     func_0016bd60(get_global_35e958(self), 30);
     r = YS__OBJ__SearchByEntry(0x6a2);

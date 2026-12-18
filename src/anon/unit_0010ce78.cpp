@@ -220,7 +220,7 @@ typedef int (W261A::*W261Pmf)();
 struct W261A { int pad; };
 struct W261E { W261Pmf f; } __attribute__((aligned(8)));
 struct W261R { u32 pfn; int d; } __attribute__((aligned(8)));
-extern W261E D_00345ad0[] asm("D_00345ad0");
+extern W261E kn_friend_lost_target_funcs[] asm("kn_friend_lost_target_funcs");
 typedef int (*W261Fn)(void*);
 int kn_friend_can_attack_target(void*) asm("kn_friend_can_attack_target");
 int func_001b58a8(void) asm("func_001b58a8");
@@ -235,10 +235,10 @@ int kn_friend_check_lost_target(W261A* p) {
     if (!kn_friend_can_attack_target(p)) return 1;
     if (func_001b58a8()) return 1;
     if (check_2924_lt14(p)) {  // check_2924_lt14
-        return (p->*D_00345ad0[((kn::FriendLayout*)p)->state - 8].f)();
+        return (p->*kn_friend_lost_target_funcs[((kn::FriendLayout*)p)->state - 8].f)();
     }
     int i = (*(int (**)(void*))(*(u32*)p + 152))(p);
-    W261E ee = D_00345ad0[i];
+    W261E ee = kn_friend_lost_target_funcs[i];
     W261R& e = *(W261R*)&ee;
     int d = e.d;
     char* q = (char*)p + (d >> 1);

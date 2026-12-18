@@ -35,8 +35,8 @@ static FVec dk_event_camera_angle_goal;  // angle goal
 static FVec dk_event_camera_angle_vel;  // angle velocity
 static FVec dk_event_camera_saved_target;  // saved target
 static FVec dk_event_camera_saved_pos;  // saved position
-static f32 D_004f3810 __attribute__((aligned(4)));
-static f32 D_004f3814 __attribute__((aligned(4)));
+static f32 eventcamera_saved_fov __attribute__((aligned(4)));
+static f32 eventcamera_saved_roll __attribute__((aligned(4)));
 
 extern "C" {
 void kn__pushCameraNumber(u32);  // swap_global_word
@@ -88,8 +88,8 @@ void dk__EventCamera__end(u8 a) {
         void* v = kn__getCamera(1);
         kn__Camera__getPosition(v, &dk_event_camera_saved_pos);
         kn__Camera__getReference(v, &dk_event_camera_saved_target);
-        D_004f3814 = func_001074b8(v);
-        D_004f3810 = func_00106f30(kn__getProjection(1), 0);
+        eventcamera_saved_roll = func_001074b8(v);
+        eventcamera_saved_fov = func_00106f30(kn__getProjection(1), 0);
     }
 }
 
@@ -97,8 +97,8 @@ u8 eventcamera_is_interpolating(void) { return D_0034af38; }
 void dk__EventCamera__resetEventInterpolation(void) { D_0034af38 = 0; }
 FVec eventcamera_get_saved_position(void) { return dk_event_camera_saved_pos; }
 FVec eventcamera_get_saved_reference(void) { return dk_event_camera_saved_target; }
-f32 eventcamera_get_saved_fov(void) { return D_004f3810; }
-f32 eventcamera_get_saved_roll(void) { return D_004f3814; }
+f32 eventcamera_get_saved_fov(void) { return eventcamera_saved_fov; }
+f32 eventcamera_get_saved_roll(void) { return eventcamera_saved_roll; }
 
 // Starts the event camera's smoothing from the current game camera: position, target and angle all begin at rest
 // there.

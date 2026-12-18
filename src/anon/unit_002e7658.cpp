@@ -134,12 +134,12 @@ static inline f32 half_pi() { return 1.5707963f; }
 
 // Axis vectors (0x1e2bf10-0x1e2bf6f) and +-pi/2 (0x1e2bf70-0x1e2bf7f). gcc gives a dynamically
 // initialised float 8-byte alignment; aligned(4) keeps the original 4-byte spacing.
-Vec4f D_01e2bf10(0.0f, 1.0f, 0.0f, 0.0f);
-Vec4f D_01e2bf20(0.0f, -1.0f, 0.0f, 0.0f);
-Vec4f D_01e2bf30(-1.0f, 0.0f, 0.0f, 0.0f);
-Vec4f D_01e2bf40(1.0f, 0.0f, 0.0f, 0.0f);
-Vec4f D_01e2bf50(0.0f, 0.0f, 1.0f, 0.0f);
-Vec4f D_01e2bf60(0.0f, 0.0f, -1.0f, 0.0f);
+Vec4f ts_axis_pos_y(0.0f, 1.0f, 0.0f, 0.0f);
+Vec4f ts_axis_neg_y(0.0f, -1.0f, 0.0f, 0.0f);
+Vec4f ts_axis_neg_x(-1.0f, 0.0f, 0.0f, 0.0f);
+Vec4f ts_axis_pos_x(1.0f, 0.0f, 0.0f, 0.0f);
+Vec4f ts_axis_pos_z(0.0f, 0.0f, 1.0f, 0.0f);
+Vec4f ts_axis_neg_z(0.0f, 0.0f, -1.0f, 0.0f);
 f32 D_01e2bf70 __attribute__((aligned(4))) = half_pi();
 f32 D_01e2bf74 __attribute__((aligned(4))) = -half_pi();
 f32 D_01e2bf78 __attribute__((aligned(4))) = -half_pi();

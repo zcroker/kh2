@@ -1128,7 +1128,7 @@ void qwbuf_alloc(Buf* b, s32 n) {
 
 // 001b7f30 (was src/anon/batch_w57.cpp)
 namespace n001b7f30 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void func_00170c00(void*) asm("func_00170c00");
 extern u8 qwbuf_from_cache_buff asm("qwbuf_from_cache_buff");

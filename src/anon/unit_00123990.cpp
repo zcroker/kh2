@@ -531,7 +531,7 @@ u8* kn__ModelMulti__getModel(KnModelMulti* a, s32 n) {  // list_nth_node_rel
 
 // 00124788 (was src/anon/batch_w57.cpp)
 namespace n00124788 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 // Sum a virtual query over the objects referenced by an offset table.
 u32 kn__ModelMulti__getModel(void*) asm("kn__ModelMulti__getModel");
 // list_nth_node_rel

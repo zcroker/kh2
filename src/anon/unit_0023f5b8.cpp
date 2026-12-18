@@ -1018,10 +1018,10 @@ extern char* mcard_icon_name asm("mcard_icon_name");
 extern Cfg84 D_0035ec30 asm("D_0035ec30");
 extern Cfg84 D_0032df74 asm("D_0032df74");
 extern u8 str_ps2d[] asm("str_ps2d");
-extern u8 D_003716f8[] asm("D_003716f8");
-extern u8 D_00371738[] asm("D_00371738");
-extern u8 D_00371768[] asm("D_00371768");
-extern u8 D_00371798[] asm("D_00371798");
+extern u8 mcard_icon_bg_color[] asm("mcard_icon_bg_color");
+extern u8 mcard_icon_light_dir[] asm("mcard_icon_light_dir");
+extern u8 mcard_icon_light_color[] asm("mcard_icon_light_color");
+extern u8 mcard_icon_ambient[] asm("mcard_icon_ambient");
 void memset(void*, s32, u32) asm("memset");
 void memcpy(void*, const void*, u32) asm("memcpy");
 void Tz__MCard__MakeTitle(u8*, s32) asm("Tz__MCard__MakeTitle");
@@ -1039,10 +1039,10 @@ void Tz__MCard__MakeIconsys(McIconSys* p, s32 n) {
     memcpy(p->magic, str_ps2d, 4);
     p->title_line_offset = 32;
     p->bg_alpha = 96;
-    memcpy(p->bg_color, D_003716f8, 64);
-    memcpy(p->light_dir, D_00371738, 48);
-    memcpy(p->light_color, D_00371768, 48);
-    memcpy(p->ambient, D_00371798, 16);
+    memcpy(p->bg_color, mcard_icon_bg_color, 64);
+    memcpy(p->light_dir, mcard_icon_light_dir, 48);
+    memcpy(p->light_color, mcard_icon_light_color, 48);
+    memcpy(p->ambient, mcard_icon_ambient, 16);
     Tz__MCard__MakeTitle(p->title, n + 1);
     char* s = Tz__MCard__GetSystemMode() ? mcard_sys_icon_name : mcard_icon_name;
     strcpy(p->icon_file, s);
@@ -1079,9 +1079,9 @@ s32 W3800_isGameComplete(W3800_SaveRam*) asm("_ZN7SAVERAM14isGameCompleteEv");
 W3800_Item* W3800_ctarget(void*, u32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjj");
 void W3800_getPlayTime(u32*, u32*, u32*, u32*) asm("_ZN2dk5Clock18getPlayTimeToHMSMSERjS1_S1_S1_");
 extern W3800_SaveRam save_data asm("save_data");
-extern const char* D_0035ec0c asm("D_0035ec0c");
-extern const char* D_0035ec10 asm("D_0035ec10");
-extern const char* D_0035ec14 asm("D_0035ec14");
+extern const char* mcard_title_game_name asm("mcard_title_game_name");
+extern const char* mcard_title_status_template asm("mcard_title_status_template");
+extern const char* mcard_title_system_file asm("mcard_title_system_file");
 extern const char* D_0035ec18[] asm("D_0035ec18");
 extern const char* D_0035ec28 asm("D_0035ec28");
 extern const char* D_0035ec2c asm("D_0035ec2c");
@@ -1093,8 +1093,8 @@ void Tz__MCard__MakeTitle(char* buf, s32 slot)
 {
     W3800_SaveRam* save = &save_data;
     W3800_memset(buf, 0, 0x40);
-    s32 len = strlen(D_0035ec0c);
-    memcpy(buf, D_0035ec0c, len);
+    s32 len = strlen(mcard_title_game_name);
+    memcpy(buf, mcard_title_game_name, len);
     if (Tz__MCard__GetSystemMode() == 0) {
         memcpy(buf + len - 4, D_0035ec18[W3800_GetGameLevel(save)], 2);
         if (W3800_isGameComplete(W3800_getSaveRam())) {
@@ -1102,11 +1102,11 @@ void Tz__MCard__MakeTitle(char* buf, s32 slot)
         }
     }
     if (Tz__MCard__GetSystemMode()) {
-        memcpy(buf + len, D_0035ec14, len);
+        memcpy(buf + len, mcard_title_system_file, len);
         return;
     }
     char* line = buf + len;
-    memcpy(line, D_0035ec10, len);
+    memcpy(line, mcard_title_status_template, len);
     buf = line;
     buf += 3;
     s32 v;
@@ -2041,7 +2041,7 @@ extern W283_FE* mcard_dir_entries asm("mcard_dir_entries");
 extern McWork* m_card_info asm("m_card_info");
 extern char* mcard_icon_sys_name asm("mcard_icon_sys_name");
 extern char* mcard_sys_icon_name asm("mcard_sys_icon_name");
-extern char* D_0035ec08 asm("D_0035ec08");
+extern char* mcard_frec_sys_icon_name asm("mcard_frec_sys_icon_name");
 extern char str_mcard_dotdot[] asm("str_mcard_dotdot");
 extern char str_mcard_dot[] asm("str_mcard_dot");
 s32 strcmp(const char*, const char*) asm("strcmp");
@@ -2066,7 +2066,7 @@ s32 Tz__MCard__CheckSystem(u8 a) {
             if (e->size == 1024) got |= 4;
         } else if (strcmp(e->name, mcard_icon_sys_name) == 0) {  // strcmp
             if (e->size == 964) got |= 1;
-        } else if (strcmp(e->name, !a ? D_0035ec08 : mcard_sys_icon_name) == 0) {  // strcmp
+        } else if (strcmp(e->name, !a ? mcard_frec_sys_icon_name : mcard_sys_icon_name) == 0) {  // strcmp
             if (e->size == 0x8a58) got |= 2;
         }
     }

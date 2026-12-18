@@ -265,7 +265,7 @@ u32 YS__MOTION__start_id(u32* motion_sets, s32 id) {
 
 // 0017ee68 (src/anon/batch_w57.cpp)
 namespace g12 {
-extern void (**D_0032b914)();
+extern void (**crt_dtors_ptr)();
 void* func_001050c8(void) asm("func_001050c8");
 void kn__Motion__destroyMotionContext(u32, void*, u32) asm("kn__Motion__destroyMotionContext");
 

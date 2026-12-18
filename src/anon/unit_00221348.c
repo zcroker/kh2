@@ -96,7 +96,7 @@ struct TW { f32 step, len, s, bend, near_, dist, base, mode; };
 typedef void (*TRot)(TM*, TM*, f32);
 
 
-extern TRot D_0035da20[];
+extern TRot vu0_rot_matrix_axis_funcs[];
 void func_00220088(TItem*, u32);
 void func_002f3f88(TV*, void*);
 void func_002226b8(void*, TV*);
@@ -235,7 +235,7 @@ void KeThBP_Update(TObj* obj) {
         func_002f3ed0(w.s, &dir, &d, &dir);
         if (norm) func_002f3d98(&dir, &dir);
         r = func_00222568();
-        D_0035da20[r % 3](&rm, &obj->mtx, obj->param->jitter * (f32)(r % 1001 - 500) / 500.0f);
+        vu0_rot_matrix_axis_funcs[r % 3](&rm, &obj->mtx, obj->param->jitter * (f32)(r % 1001 - 500) / 500.0f);
         func_002f3cd8(&dir, &rm, &dir);
         func_002f3ed0(obj->param->follow, &dir, &dir, &it->dir);
         if (norm) func_002f3d98(&dir, &dir);
@@ -296,7 +296,7 @@ void KeThBP_Update(TObj* obj) {
         func_002f3ed0(w.s, &dir, &d, &dir);
         if (norm) func_002f3d98(&dir, &dir);
         r = func_00222568();
-        D_0035da20[r % 3](&rm, &obj->mtx, obj->param->jitter * (f32)(r % 1001 - 500) / 500.0f);
+        vu0_rot_matrix_axis_funcs[r % 3](&rm, &obj->mtx, obj->param->jitter * (f32)(r % 1001 - 500) / 500.0f);
         func_002f3cd8(&dir, &rm, &dir);
         if (!(head < i)) {
             func_002f3ed0(obj->param->follow, &dir, &dir, &it->dir);

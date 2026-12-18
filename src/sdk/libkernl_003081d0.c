@@ -104,9 +104,9 @@ int isifcmd_set_dma(int a, int b)
 typedef struct { unsigned int size; unsigned int dest; int cid; unsigned int opt; void *buf; } CaPkt;
 extern SysCmd sif_cmd_sys_table[];
 extern char D_01e35700[];
-extern char D_01e35780[];
+extern char sif_cmd_buf[];
 extern CaPkt D_01e357c0;
-extern int D_01e357d4;
+extern int sif_cmd_dmac_handler_id;
 extern int sifcmd_dmac_handler(int);
 extern void func_003058a0(int);
 extern void func_00305a00(void);
@@ -126,7 +126,7 @@ void sceSifInitCmd(void)
     }
     sif_cmd_initialized = 1;
     sif_cmd_data.pktbuf = (unsigned int)D_01e35700 | 0x20000000;
-    sif_cmd_data.cmdbuf = (void *)((unsigned int)D_01e35780 | 0x20000000);
+    sif_cmd_data.cmdbuf = (void *)((unsigned int)sif_cmd_buf | 0x20000000);
     sif_cmd_data.iopbuf = 0;
     sif_cmd_data.sys = sif_cmd_sys_table;
     sif_cmd_data.nsys = 32;
@@ -149,7 +149,7 @@ void sceSifInitCmd(void)
         *(volatile unsigned int *)0x1000e010 = 0x20;
     if (!(*(volatile unsigned int *)0x1000c000 & 0x100))
         func_00305a00();
-    D_01e357d4 = func_00305330(5, sifcmd_dmac_handler, 0);
+    sif_cmd_dmac_handler_id = func_00305330(5, sifcmd_dmac_handler, 0);
     EnableDmac(5);
     r = func_00305a30(0x80000000);
     sif_cmd_data.iopbuf = (void *)r;
@@ -179,7 +179,7 @@ extern int func_00305350(int, int);
 void sceSifExitCmd(void)
 {
     DisableDmac(5);
-    func_00305350(5, D_01e357d4);
+    func_00305350(5, sif_cmd_dmac_handler_id);
     sif_cmd_initialized = 0;
 }
 

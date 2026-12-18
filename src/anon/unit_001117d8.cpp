@@ -125,8 +125,8 @@ struct Fr1118a8 {
     u8 pad1[1712 - 128];
     M1118a8 mtx;
 };
-extern s8 D_003a99a0 asm("D_003a99a0");
-extern V1118a8 D_003a99b0[2] asm("D_003a99b0");
+extern s8 kn_friend_formation_dirs_guard asm("kn_friend_formation_dirs_guard");
+extern V1118a8 kn_friend_formation_dirs[2] asm("kn_friend_formation_dirs");
 extern Fr1118a8* kn_friend_party_chara[3] asm("kn_friend_party_chara");
 extern V1118a8 D_00341720[3] asm("D_00341720");
 extern V1118a8 D_00341750[3] asm("D_00341750");
@@ -140,10 +140,10 @@ f32 obj_update_sprite_floats(Fr1118a8*) asm("obj_update_sprite_floats");
 void kn__Friend__calc_formation(void) asm("kn__Friend__calc_formation");
 void kn__Friend__calc_formation(void)
 {
-    if (!D_003a99a0) {
-        new (&D_003a99b0[0]) V1118a8(0.86f, 0.0f, 0.51f, 1.0f);
-        new (&D_003a99b0[1]) V1118a8(-0.86f, 0.0f, 0.51f, 1.0f);
-        D_003a99a0 = 1;
+    if (!kn_friend_formation_dirs_guard) {
+        new (&kn_friend_formation_dirs[0]) V1118a8(0.86f, 0.0f, 0.51f, 1.0f);
+        new (&kn_friend_formation_dirs[1]) V1118a8(-0.86f, 0.0f, 0.51f, 1.0f);
+        kn_friend_formation_dirs_guard = 1;
         atexit(func_001135b0);
     }
     s32 i;
@@ -163,7 +163,7 @@ void kn__Friend__calc_formation(void)
         Fr1118a8* f = kn_friend_party_chara[k + 1];
         if (!f) continue;
         for (i = 0; i < 2; i++) {
-            t = obj_update_sprite_floats(f) * D_003a99b0[i];
+            t = obj_update_sprite_floats(f) * kn_friend_formation_dirs[i];
             m.xfpt(&p, t);
             d = p - *f1118a8_attach(f);
             f32 dist = d.dot(d);
@@ -179,13 +179,13 @@ void kn__Friend__calc_formation(void)
         if (best[0] != best[1]) return;
         best[0] ^= 1;
         f32 sc = obj_update_sprite_floats(kn_friend_party_chara[1]);
-        t = sc * D_003a99b0[best[0]];
+        t = sc * kn_friend_formation_dirs[best[0]];
         m.xfpt(&D_00341720[1], t);
     } else {
         if (best[1] != best[0]) return;
         best[1] ^= 1;
         f32 sc = obj_update_sprite_floats(kn_friend_party_chara[2]);
-        t = sc * D_003a99b0[best[1]];
+        t = sc * kn_friend_formation_dirs[best[1]];
         m.xfpt(&D_00341720[2], t);
     }
 }
@@ -1347,19 +1347,19 @@ void kn__Friend__static_init_and_destroy(int a, int b) {
 }  // namespace n00113470
 
 
-// 001135b0: __tcf_0, the atexit destructor of 0x1118a8's two local static vectors (D_003a99b0),
+// 001135b0: __tcf_0, the atexit destructor of 0x1118a8's two local static vectors (kn_friend_formation_dirs),
 // then this file's _GLOBAL__I_ (0x1135e8) and _GLOBAL__D_ (0x113608) stubs.
 namespace n001135b0 {
 struct E1135b0 { u8 v[16]; ~E1135b0() {} };
-extern E1135b0 D_003a99b0[2] asm("D_003a99b0");
+extern E1135b0 kn_friend_formation_dirs[2] asm("kn_friend_formation_dirs");
 void kn__Friend__static_init_and_destroy(int a, int b) asm("_Z35kn__Friend__static_init_and_destroyii");
 // Destroys the 3 entries of the ally data array.
 void func_001135b0(void) asm("func_001135b0");
 void func_001135b0(void)
 {
-    if (D_003a99b0) {
-        E1135b0* e = D_003a99b0 + 2;
-        for (;;) { e->~E1135b0(); if (e == D_003a99b0) break; --e; }
+    if (kn_friend_formation_dirs) {
+        E1135b0* e = kn_friend_formation_dirs + 2;
+        for (;;) { e->~E1135b0(); if (e == kn_friend_formation_dirs) break; --e; }
     }
 }
 void kn__Friend__static_init(void) asm("kn__Friend__static_init");

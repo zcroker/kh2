@@ -181,7 +181,7 @@ extern int thread_top_id;
 extern char D_0037a800[];
 extern int thread_top_sema;
 extern int thread_top_arg[2];
-extern char D_01e34a80[];
+extern char init_thread_stack[];
 int InitThread(void)
 {
     struct ThreadParam tp;
@@ -195,7 +195,7 @@ int InitThread(void)
     if (thread_top_sema < 0)
         return -1;
     tp.entry = func_00306320_v;
-    tp.stack = D_01e34a80;
+    tp.stack = init_thread_stack;
     tp.stackSize = 0x400;
     tp.gpReg = D_0037a800;
     tp.option = (unsigned int)"SceKerneltopThread";

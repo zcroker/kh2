@@ -38,13 +38,13 @@ extern u32 SR_00350440 asm("ys_unit_group_state");
 namespace n00199688 {
 u8* bar_find_nth(void*, u32, s32) asm("bar_find_nth");
 u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
-extern u32 D_0035043c asm("D_0035043c");
+extern u32 ys_localset_file_name asm("ys_localset_file_name");
 extern u32 D_01c62148[19] asm("D_01c62148");
 static inline bool hasValue8(u8* r) { return r && ((BarEntry*)r)->data; }
 // Area sound info init: reads the 19 sound info entries of the area data into a table.
 void YS__SOUNDINFO__Init(void) asm("YS__SOUNDINFO__Init");
 void YS__SOUNDINFO__Init(void) {
-    u32 o = YS__DATABUFF__ReadBar(D_0035043c);
+    u32 o = YS__DATABUFF__ReadBar(ys_localset_file_name);
     for (s32 i = 0; i < 19; i++) {
         u8* r = bar_find_nth((void*)o, 2, i);
         bool ok = hasValue8(r);

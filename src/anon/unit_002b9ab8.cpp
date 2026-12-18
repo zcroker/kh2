@@ -447,7 +447,7 @@ void sound_bgm_transfer(BD_VALUE* bd) { ssl_bgm_transfer(bd); }
 
 // 002ba1b8 (was src/anon/batch_w57.cpp)
 namespace n002ba1b8 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 // 0028d660: moved to src/anon/unit_0028c878.cpp
 
 void SOUND__destroySeBank(u32) asm("SOUND__destroySeBank");

@@ -6386,8 +6386,8 @@ D_00371134	00371134
 menu_sound_se_id_table	003717c8
 D_00372368	00372368
 cm_top_font_color_seq_table	00372978
-D_003729c8	003729c8
-D_003729e0	003729e0
+cm_top_scroll_bar_seq_table	003729c8
+cm_top_top_plate_seq_table	003729e0
 cm_top_plate2_seq_table	003729f0
 cm_top_sel_seq_table	00372a28
 D_00373788	00373788
@@ -6419,8 +6419,8 @@ dk_fog_default	004f3694
 dk_map_color_fog_base	004f36ec
 dk_map_color_loaded	004f3700
 dk_map_color_fog	004f3744
-D_004f3810	004f3810
-D_004f3814	004f3814
+eventcamera_saved_fov	004f3810
+eventcamera_saved_roll	004f3814
 ys_vm_list	004f6290
 D_01c5f460	01c5f460
 ys_player_res	01c5f530

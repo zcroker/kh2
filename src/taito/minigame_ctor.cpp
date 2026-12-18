@@ -20,7 +20,7 @@ void Ti__IntervalVoice__clear_all(void);
 void Ti__MiniGame__create_task(s32 n, E16* e);
 
 extern u8 ti_mini_game_vtable[];
-extern u8 D_00361f40[];
+extern u8 ti_minigame_task_table[];
 extern MG* ti_mini_game_current;
 
 // Minigame constructor: sets the minigame vtable, makes it the current minigame, creates
@@ -32,7 +32,7 @@ MG::MG(s32 kind_, s32 arg_, s32 heap) : kind(kind_), arg(arg_) {
     f60 = 0;
     ti_mini_game_current = this;
     active = 0;
-    Ti__MiniGame__create_task(2, (E16*)D_00361f40);
+    Ti__MiniGame__create_task(2, (E16*)ti_minigame_task_table);
     Ti__MGObj__alloc_work(heap);
     Ti__IntervalVoice__clear_all();
 }

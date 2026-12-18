@@ -2056,19 +2056,19 @@ u16* CmTop_GetTopSelSeqTbl() { return (u16*)&cm_top_sel_seq_table; }
 
 // 002570f0 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { namespace n002570f0 { // method (was CmTop::GetScrBarSeqTbl)
-extern u32 D_003729c8 asm("D_003729c8");
+extern u32 cm_top_scroll_bar_seq_table asm("cm_top_scroll_bar_seq_table");
 /*TARGET 002570f0*/
 void* CmTop_GetScrBarSeqTbl() asm("_ZN2Tz5CmTop15GetScrBarSeqTblEv");
-void* CmTop_GetScrBarSeqTbl() { return &D_003729c8; }
+void* CmTop_GetScrBarSeqTbl() { return &cm_top_scroll_bar_seq_table; }
 } }  // Tz
 
 // 00257100 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { namespace n00257100 { // method (was CmTop::GetTopPlateSeqTbl)
-extern u32 D_003729e0 asm("D_003729e0");
+extern u32 cm_top_top_plate_seq_table asm("cm_top_top_plate_seq_table");
 /*TARGET 00257100*/
 void* CmTop_GetTopPlateSeqTbl(s32 index) asm("_ZN2Tz5CmTop17GetTopPlateSeqTblEi");
 void* CmTop_GetTopPlateSeqTbl(s32 index) {
-    return reinterpret_cast<void*>((u32)&D_003729e0 + ((u32)index << 3));
+    return reinterpret_cast<void*>((u32)&cm_top_top_plate_seq_table + ((u32)index << 3));
 }
 } }  // Tz
 

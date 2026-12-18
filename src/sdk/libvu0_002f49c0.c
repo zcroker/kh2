@@ -7,7 +7,7 @@
  * System overview: Sony PS2 SDK rebuild, libvu0: sceVpu0Reset.
  */
 typedef int u128 __attribute__((mode(TI)));
-extern u128 D_00363ce0[2];
+extern u128 vpu0_reset_qwords[2];
 
 /* ---- 0x2f49c0: VIF0 MARK/ERR cleared, FBRST reset, VU0 FBRST (vi28) bit 1 via cfc2/ctc2 (partial asm:
  * the COP2 control-register access; .set noreorder keeps gas from adding a hazard nop), then the two
@@ -19,6 +19,6 @@ void sceVpu0Reset(void)
     *(volatile int *)0x10003820 = 0;
     *(volatile int *)0x10003810 = 1;
     __asm__ __volatile__(".set noreorder\n\tcfc2.ni $8, $vi28\n\tori $8, $8, 2\n\tctc2.ni $8, $vi28\n\tsync.p\n\t.set reorder" : : : "$8");
-    *(volatile u128 *)0x10004000 = D_00363ce0[0];
-    *(u128 *)0x10004000 = D_00363ce0[1];
+    *(volatile u128 *)0x10004000 = vpu0_reset_qwords[0];
+    *(u128 *)0x10004000 = vpu0_reset_qwords[1];
 }

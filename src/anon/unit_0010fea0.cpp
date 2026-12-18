@@ -102,8 +102,8 @@ struct Cam10ff08 {
     u8 pad4[3304 - 3176];
     s32 count;
 };
-extern s8 D_003a9618 asm("D_003a9618");
-extern Cand10ff08 D_003a9620[32] asm("D_003a9620");
+extern s8 kn_friend_battle_cands_guard asm("kn_friend_battle_cands_guard");
+extern Cand10ff08 kn_friend_battle_cands[32] asm("kn_friend_battle_cands");
 s32 kn__Friend__emergencyAction(Cam10ff08*) asm("kn__Friend__emergencyAction");
 s32 is_field912_set(Cam10ff08*) asm("is_field912_set");
 s32 kn__FriendPersonality__getActionTblSize(Who10ff08*) asm("kn__FriendPersonality__getActionTblSize");
@@ -134,13 +134,13 @@ void kn__Friend__battleAction(Cam10ff08* c)
     if (is_field912_set(c)) return;
     s32 n = kn__FriendPersonality__getActionTblSize(c->who);
     Ent10ff08* ents = kn__FriendPersonality__getActionTable(c->who);
-    if (!D_003a9618) {
-        Cand10ff08* p = D_003a9620;
+    if (!kn_friend_battle_cands_guard) {
+        Cand10ff08* p = kn_friend_battle_cands;
         for (s32 k = 31; k != -1; k--) {
             func_00190128(&p->t);
             p++;
         }
-        D_003a9618 = 1;
+        kn_friend_battle_cands_guard = 1;
     }
     s32 cnt; // one counter for both random picks (point count here, candidate count in the loop below)
     Tgt10ff08 t;
@@ -200,14 +200,14 @@ void kn__Friend__battleAction(Cam10ff08* c)
             if (skip) continue;
             func_00190128(&t);
             if ((c->who->*ents[i].pick)(&ents[i], &t, &score, 1) && cnt < 32) {
-                D_003a9620[cnt].e = &ents[i];
-                D_003a9620[cnt].t = t;
-                D_003a9620[cnt].score = score;
+                kn_friend_battle_cands[cnt].e = &ents[i];
+                kn_friend_battle_cands[cnt].t = t;
+                kn_friend_battle_cands[cnt].score = score;
                 cnt++;
             }
         }
         if (cnt > 0) {
-            pick = &D_003a9620[func_0010f648(cnt)];
+            pick = &kn_friend_battle_cands[func_0010f648(cnt)];
             if (pick->e == prev) {
                 pick = 0;
                 refused = 1;

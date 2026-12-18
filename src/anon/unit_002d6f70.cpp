@@ -38,7 +38,7 @@ struct G {
     u8 pad2[24]; u8 m188[16]; s32 f204; u8 pad3[256]; u8 f464; u8 f465; u8 f466; u8 pad4[9]; s32 f476;
 };
 extern u8 ti_mg_hachimitsu_vtable[] asm("ti_mg_hachimitsu_vtable");
-extern u8 D_00362570[] asm("D_00362570");
+extern u8 ti_mg_hachimitsu_task_table[] asm("ti_mg_hachimitsu_task_table");
 void Ti__MiniGame__MiniGame(G*, s32, s32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
 void Ti__MapPathOpt__set(u8*, s32) asm("Ti__MapPathOpt__set");
@@ -90,7 +90,7 @@ void func_002d6f70(G* g, s32 id, s32 arg, s32 a3)
     func_00102c80();
     clear_obj_fields(g);
     g->f466 = 0;
-    Ti__MiniGame__create_task(3, D_00362570);
+    Ti__MiniGame__create_task(3, ti_mg_hachimitsu_task_table);
 }
 }  // namespace n002d6f70
 
@@ -99,7 +99,7 @@ namespace n002d7128 {
 struct Blk_d7128 { u32 a; u32 b; u32 data; };
 extern char ti_mg_hachimitsu_vtable[] asm("ti_mg_hachimitsu_vtable");
 extern char str_po_07[] asm("str_po_07");
-extern char D_00362570[] asm("D_00362570");
+extern char ti_mg_hachimitsu_task_table[] asm("ti_mg_hachimitsu_task_table");
 void Ti__MiniGame__MiniGame(void*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void f2e34b8(void*) asm("_Z26Ti__MapPathOpt__MapPathOptPv");
 void mg_make_data_path(void*, char*, char*) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
@@ -152,7 +152,7 @@ void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) {
     getFieldMode_();
     clear_obj_fields(p);
     p->f1d2 = 0;
-    Ti__MiniGame__create_task(3, D_00362570);
+    Ti__MiniGame__create_task(3, ti_mg_hachimitsu_task_table);
 }
 }  // namespace n002d7128
 

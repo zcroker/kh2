@@ -199,11 +199,11 @@ extern void* D_00352640[];
 extern void* D_003526e0[];
 extern void* D_00352710[];
 extern void* D_00361950[];
-extern void* D_00361ac0[];
-extern void* D_00361af0[];
+extern void* worldmap_action_warp_vtable[];
+extern void* worldmap_action_dash_vtable[];
 extern void* D_003624b8[];
 extern void* D_003624e8[];
-extern void* D_00362518[];
+extern void* ti_action_po_oarashi_tornado_s_vtable[];
 extern void* D_00362548[];
 extern void* ti_action_po_jump_player_vtable[];
 extern void* ti_action_po_jump_roo_vtable[];
@@ -214,23 +214,23 @@ extern void* D_00362ef0[];
 extern void* D_00362f20[];
 extern void* D_003633d8[];
 extern void* D_00363410[];
-extern void* D_00363460[];
-extern void* D_00363490[];
+extern void* ts_action_diceblow_vtable[];
+extern void* ts_action_dicejump_vtable[];
 extern void* D_003634c0[];
 extern void* D_00363510[];
-extern void* D_00363578[];
-extern void* D_003635a8[];
-extern void* D_003635d8[];
-extern void* D_00363608[];
+extern void* ts_action_skateboardrideedge_vtable[];
+extern void* ts_action_skateboardedge_vtable[];
+extern void* ts_action_skateboardjump_vtable[];
+extern void* ts_action_skateboard_vtable[];
 extern void* D_00363660[];
-extern void* D_00363690[];
+extern void* ts_action_limit_peterpan_vtable[];
 extern void* D_003636c0[];
 extern void* D_003636f0[];
 extern void* D_00363928[];
 extern void* D_00363958[];
 extern void* D_00363988[];
 extern void* D_003639b8[];
-extern void* D_003639e8[];
+extern void* kn_action_chickenlittle_fps_jump_vtable[];
 extern void* D_00363a18[];
 extern Cmd D_01c60030;
 extern Cmd D_01c60040;
@@ -489,12 +489,12 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c603c0, 44);
-        *(u32*)&D_01c603c0.vt = (u32)D_00363490;
+        *(u32*)&D_01c603c0.vt = (u32)ts_action_dicejump_vtable;
         D_01c603c0.f.v |= 0x1901;
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c603d0, 45);
-        *(u32*)&D_01c603d0.vt = (u32)D_00363460;
+        *(u32*)&D_01c603d0.vt = (u32)ts_action_diceblow_vtable;
         D_01c603d0.f.v |= 0x1941;
     }
     if (prio == 0xffff && init == 1) cmd_set(&D_01c603e0, D_00363510, 46, 0x902);
@@ -503,10 +503,10 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         *(u32*)&D_01c603f0.vt = (u32)D_00361950;
         D_01c603f0.f.v |= 0x900;
     }
-    if (prio == 0xffff && init == 1) cmd_def(&D_01c60400, D_00363608, 48);
+    if (prio == 0xffff && init == 1) cmd_def(&D_01c60400, ts_action_skateboard_vtable, 48);
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c60410, 49);
-        *(u32*)&D_01c60410.vt = (u32)D_003635d8;
+        *(u32*)&D_01c60410.vt = (u32)ts_action_skateboardjump_vtable;
         D_01c60410.f.v |= 0x101;
     }
     if (prio == 0xffff && init == 1) {
@@ -514,10 +514,10 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         *(u32*)&D_01c60420.vt = (u32)D_003636f0;
         D_01c60420.f.v |= 0x10a;
     }
-    if (prio == 0xffff && init == 1) cmd_set(&D_01c60430, D_003635a8, 51, 0x101);
+    if (prio == 0xffff && init == 1) cmd_set(&D_01c60430, ts_action_skateboardedge_vtable, 51, 0x101);
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c60440, 52);
-        *(u32*)&D_01c60440.vt = (u32)D_00363690;
+        *(u32*)&D_01c60440.vt = (u32)ts_action_limit_peterpan_vtable;
         D_01c60440.f.v |= 0x10a;
     }
     if (prio == 0xffff && init == 1) {
@@ -531,7 +531,7 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         *(u32*)&D_01c60460.vt = (u32)D_00362ef0;
         D_01c60460.f.v |= 0x102;
     }
-    if (prio == 0xffff && init == 1) cmd_set(&D_01c60470, D_00362518, 55, 0x102);
+    if (prio == 0xffff && init == 1) cmd_set(&D_01c60470, ti_action_po_oarashi_tornado_s_vtable, 55, 0x102);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60480, D_003624e8, 56, 0x102);
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c60490, 57);
@@ -540,17 +540,17 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c604a0, 58);
-        *(u32*)&D_01c604a0.vt = (u32)D_00361ac0;
+        *(u32*)&D_01c604a0.vt = (u32)worldmap_action_warp_vtable;
         D_01c604a0.f.v |= 0x902;
         D_01c604a0.f.v &= ~0x100;
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c604b0, 59);
-        *(u32*)&D_01c604b0.vt = (u32)D_00361af0;
+        *(u32*)&D_01c604b0.vt = (u32)worldmap_action_dash_vtable;
         D_01c604b0.f.v |= 0x8900;
     }
     if (prio == 0xffff && init == 1) cmd_set(&D_01c604c0, D_003639b8, 60, 0x900);
-    if (prio == 0xffff && init == 1) cmd_set(&D_01c604d0, D_00363578, 61, 0x2101);
+    if (prio == 0xffff && init == 1) cmd_set(&D_01c604d0, ts_action_skateboardrideedge_vtable, 61, 0x2101);
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c604e0, 62);
         *(u32*)&D_01c604e0.vt = (u32)D_00363a18;
@@ -558,7 +558,7 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c604f0, 63);
-        *(u32*)&D_01c604f0.vt = (u32)D_003639e8;
+        *(u32*)&D_01c604f0.vt = (u32)kn_action_chickenlittle_fps_jump_vtable;
         D_01c604f0.f.v |= 0x901;
     }
     if (prio == 0xffff && init == 0) D_01c60340.vt = D_00363410;

@@ -618,7 +618,7 @@ void LightCur::Leave() {
 
 // 0028d660 (from src/anon/batch_w57.cpp)
 namespace n0028d660 {
-extern void (**D_0032b914)() asm("void");
+extern void (**crt_dtors_ptr)() asm("void");
 void func_0028d6e8(void*) asm("func_0028d6e8");
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(void*, u32) asm("dk_sprite_set_parent");

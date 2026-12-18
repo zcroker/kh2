@@ -12,4 +12,4 @@
 struct Ent { char* name; s32 size; };
 extern char* mcard_icon_sys_name;
 extern char* mcard_icon_name;
-static Ent D_01dae688[3] = { {mcard_icon_sys_name, 964}, {mcard_icon_name, 0x8a58}, {0, 0x10fc0} };
+static Ent mcard_file_size_table[3] = { {mcard_icon_sys_name, 964}, {mcard_icon_name, 0x8a58}, {0, 0x10fc0} };

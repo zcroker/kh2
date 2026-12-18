@@ -13,7 +13,7 @@ extern int EIntr(void);
 /* ---- 0x308b30: sceSifInitRpc */
 typedef struct { int pid; void *pkt; int pktlen; int u0c; int u10; void *rdata; int rdlen; void *client; int cllen; int u24; } RD;
 extern RD sif_rpc_data;
-extern char D_01e35a00[], D_01e36200[], D_01e36a00[];
+extern char sif_rpc_pkt_buf[], sif_rpc_rdata_buf[], sif_rpc_client_buf[];
 extern char D_00308e30[], D_00309208[], D_00309428[], D_00308f40[];
 extern int sif_rpc_initialized;
 extern void sceSifInitCmd(void);
@@ -35,13 +35,13 @@ void sceSifInitRpc(void)
     EIntr();
     sceSifInitCmd();
     DIntr();
-    sif_rpc_data.pkt = UC(D_01e35a00);
+    sif_rpc_data.pkt = UC(sif_rpc_pkt_buf);
     sif_rpc_data.pktlen = 32;
     sif_rpc_data.u0c = 0;
     sif_rpc_data.u10 = 0;
-    sif_rpc_data.rdata = UC(D_01e36200);
+    sif_rpc_data.rdata = UC(sif_rpc_rdata_buf);
     sif_rpc_data.rdlen = 32;
-    sif_rpc_data.client = UC(D_01e36a00);
+    sif_rpc_data.client = UC(sif_rpc_client_buf);
     sif_rpc_data.cllen = 32;
     sif_rpc_data.u24 = 0;
     sif_rpc_data.pid = 1;
@@ -52,7 +52,7 @@ void sceSifInitRpc(void)
     EIntr();
     if (func_00305a30(0x80000002))
         return;
-    cmd = (int *)(D_01e35a00 + 64);
+    cmd = (int *)(sif_rpc_pkt_buf + 64);
     cmd[3] = 1;
     sceSifSendCmd(0x80000002, cmd, 16, 0, 0, 0);
     while (!sceSifGetSreg(0))

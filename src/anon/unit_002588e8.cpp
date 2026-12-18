@@ -3670,8 +3670,8 @@ u32 Tz__CmSave__Init(void) asm("_Z16Tz__CmSave__Initv");
 u32 Tz__CmSave__Init(void) {
     Tz__CmSLBase__InitLayUnit(0, 0);  // store_globals_two_b
     Tz__CmSLBase__InitDummySeq(19);  // store_global_word_b
-    Tz__CmSLBase__InitSeqNumTbl((u32)&D_00373148);  // store_global_word
-    Tz__CmComm__InitConfirmMess((u32)&D_00373128);
+    Tz__CmSLBase__InitSeqNumTbl((u32)&cm_save_seq_num_table);  // store_global_word
+    Tz__CmComm__InitConfirmMess((u32)&cm_save_confirm_mess);
     Tz__CmSLBase__Init();
 
     D_0035f0b3 = 1;

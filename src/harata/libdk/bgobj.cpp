@@ -29,7 +29,7 @@
 
 s32 dk_bgobj_allocator asm("dk_bgobj_allocator");     // the allocator (dk::BgObj::init)
 s32 dk_bgobj_map_file asm("dk_bgobj_map_file");     // the map file
-u8 D_0034c740 asm("D_0034c740");
+u8 bgobj_global_flag asm("bgobj_global_flag");
 // The object lists (static, .bss 0x4f3b30) are defined in unit_001611a8.cpp with the static init.
 
 // ---- 16-byte vector with a qword copy
@@ -666,7 +666,7 @@ struct TASK { u8 p0[4]; Obj* obj; };
 struct List { Obj* head; Obj* tail; };
 extern List dk_bgobj_draw_list asm("dk_bgobj_draw_list");
 extern u32 ys_status_flags asm("ys_status_flags");
-extern u8 D_0034c740 asm("D_0034c740");
+extern u8 bgobj_global_flag asm("bgobj_global_flag");
 void TASK__kill(TASK*) asm("TASK__kill");
 void dk__BgObj__stop(Obj*) asm("dk__BgObj__stop");
 
@@ -679,7 +679,7 @@ void func_001609e0(TASK* t) {
         TASK__kill(t);
         return;
     }
-    if (!(ys_status_flags & 0x20) && !D_0034c740) {
+    if (!(ys_status_flags & 0x20) && !bgobj_global_flag) {
         o->vt->f0(o);
         o->vt->f1(o);
     }

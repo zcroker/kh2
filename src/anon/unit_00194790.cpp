@@ -286,9 +286,9 @@ void* func_001b1490__194a30(void*) asm("YS__DATABUFF__ReadBar");
 BarEnt194a30* bar_find_named__194a30(void*, s32, s32, s32) asm("bar_find_named");
 BarEnt194a30* bar_find_nth__194a30(void*, s32, s32) asm("bar_find_nth");
 void Tz__IShopInfo__SetDataPtr__194a30(void*) asm("Tz__IShopInfo__SetDataPtr");
-extern void* D_0034f248 asm("D_0034f248");
-extern void* D_0034f24c asm("D_0034f24c");
-extern void* D_01c61af8 asm("D_01c61af8");
+extern void* ys_system_data_file_name asm("ys_system_data_file_name");
+extern void* ys_battle_data_file_name asm("ys_battle_data_file_name");
+extern void* ys_system_data_file asm("ys_system_data_file");
 extern void* ys_battle_data_file asm("ys_battle_data_file");
 void YS__WEAPON_ENTRY__SysInit__194a30(void*) asm("YS__WEAPON_ENTRY__SysInit");
 void YS__WEAPON_MSET__SysInit__194a30(void*) asm("YS__WEAPON_MSET__SysInit");
@@ -322,7 +322,7 @@ void sys_table_set_ptya__194a30(void*) asm("sys_table_set_ptya");
 void sys_table_set_enmp__194a30(void*) asm("sys_table_set_enmp");
 extern char str_tag_pref[] asm("str_tag_pref");
 extern char str_tag_rcct[] asm("str_tag_rcct");
-extern char D_0036cf38[] asm("D_0036cf38");
+extern char str_tag_cmd[] asm("str_tag_cmd");
 extern char str_tag_went[] asm("str_tag_went");
 extern char str_tag_wmst[] asm("str_tag_wmst");
 extern char str_tag_arif[] asm("str_tag_arif");
@@ -358,10 +358,10 @@ void YS__BATTLE__SysInit(void)
 {
     void* b;
     BarEnt194a30* e;
-    D_01c61af8 = b = func_001b1490__194a30(D_0034f248);
+    ys_system_data_file = b = func_001b1490__194a30(ys_system_data_file_name);
     func_001ce1a0__194a30(bar_find_named__194a30(b, 1, Tag194a30(str_tag_pref), 0)->data);
     sys_table_set_rcct__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_rcct), 0)->data);
-    sys_table_set_cmd__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036cf38), 0)->data);
+    sys_table_set_cmd__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_cmd), 0)->data);
     YS__WEAPON_ENTRY__SysInit__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_went), 0)->data);
     YS__WEAPON_MSET__SysInit__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_wmst), 0)->data);
     sys_table_set_arif__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_arif), 0)->data);
@@ -374,7 +374,7 @@ void YS__BATTLE__SysInit(void)
     if (e && e->data) Tz__IShopInfo__SetDataPtr__194a30(e->data);
     sys_table_set_sklt__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_sklt), 0)->data);
     sys_table_set_evtp__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_evtp), 0)->data);
-    ys_battle_data_file = b = func_001b1490__194a30(D_0034f24c);
+    ys_battle_data_file = b = func_001b1490__194a30(ys_battle_data_file_name);
     sys_table_set_atkp__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_atkp), 0)->data);
     sys_table_set_ptya__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_ptya), 0)->data);
     sys_table_set_enmp__194a30(bar_find_named__194a30(b, 2, Tag194a30(str_tag_enmp), 0)->data);
@@ -397,9 +397,9 @@ void YS__BATTLE__SysInit(void)
 
 // ---- 00195318 gap: read word 0x1c61af8
 namespace n00195318 {
-extern u32 D_01c61af8 asm("D_01c61af8");
+extern u32 ys_system_data_file asm("ys_system_data_file");
 u32 func_00195318() asm("func_00195318");
-u32 func_00195318() { return D_01c61af8; }
+u32 func_00195318() { return ys_system_data_file; }
 }  // namespace n00195318
 
 // ---- 00195328 from src/anon/tiny_auto80_queue.cpp

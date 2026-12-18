@@ -72,7 +72,7 @@ int sceDmaGetChan(unsigned int a)
 }
 
 /* channels with tag address/save registers */
-const int D_003767e8[10] = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
+const int dma_chan_reset_mask[10] = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
 
 /* 0x2f3610 sceDmaReset */
 typedef struct { int x0; int p0[3]; int x10; int p1[7]; int x30; int p2[3]; int x40; int p3[3]; int x50; int p4[11]; int x80; } Ch_3610;
@@ -85,7 +85,7 @@ int sceDmaReset(int mode)
     int i;
     r = *(volatile u_int *)0x1000e000 & 1;
     for (i = 0; i < 10; i++) {
-        if (D_003767e8[i]) {
+        if (dma_chan_reset_mask[i]) {
             D_00363c90_c[i]->x0 = 0;
             D_00363c90_c[i]->x30 = 0;
             D_00363c90_c[i]->x10 = 0;
@@ -112,9 +112,9 @@ typedef struct {
     unsigned int rbsz;
 } DmaEnv;
 
-const unsigned char D_00376810[10] = { 0, 0, 0, 3, 0, 1, 0, 0, 2, 0 };
-const unsigned char D_00376820[10] = { 0, 1, 2, 0, 0, 0, 3, 0, 0, 0 };
-const unsigned char D_00376830[10] = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
+const unsigned char dma_sts_ctrl_bits[10] = { 0, 0, 0, 3, 0, 1, 0, 0, 2, 0 };
+const unsigned char dma_std_ctrl_bits[10] = { 0, 1, 2, 0, 0, 0, 3, 0, 0, 0 };
+const unsigned char dma_mfd_ctrl_bits[10] = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
 extern DmaEnv dma_current_env;
 
 int sceDmaPutEnv(DmaEnv *env)
@@ -129,9 +129,9 @@ int sceDmaPutEnv(DmaEnv *env)
     if (env->std >= 10) return -2;
     if (env->mfd >= 10) return -3;
     if (env->rcyc >= 7) return -4;
-    ctrl = (ctrl & ~0x30) | (D_00376810[env->sts] << 4);
-    ctrl = (ctrl & ~0xc0) | (D_00376820[env->std] << 6);
-    ctrl = (ctrl & ~0x0c) | (D_00376830[env->mfd] << 2);
+    ctrl = (ctrl & ~0x30) | (dma_sts_ctrl_bits[env->sts] << 4);
+    ctrl = (ctrl & ~0xc0) | (dma_std_ctrl_bits[env->std] << 6);
+    ctrl = (ctrl & ~0x0c) | (dma_mfd_ctrl_bits[env->mfd] << 2);
     if (env->rcyc) {
         ctrl |= 2;
         ctrl = (ctrl & ~0x300) | ((env->rcyc - 1) << 8);

@@ -1805,7 +1805,7 @@ void jiminy_leave_list_rows() {
 
 // 00276a90 (was src/anon/batch_w57.cpp)
 namespace n00276a90 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 // 0x00263e18: definition moved into src/anon/unit_002632d0.cpp
 
 // Does any of the 32 records satisfy the predicate?

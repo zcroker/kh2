@@ -179,8 +179,8 @@ void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
 void dk__Field__WorldMapStart(s32, u32) asm("dk__Field__WorldMapStart");
 void func_0014a138(s32) asm("func_0014a138");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
-extern s8 D_01c62fa0 asm("D_01c62fa0");
-extern Mem D_01c62fa8 asm("D_01c62fa8") __attribute__((aligned(4)));
+extern s8 ys_jumper_member_guard asm("ys_jumper_member_guard");
+extern Mem ys_jumper_member asm("ys_jumper_member") __attribute__((aligned(4)));
 extern s32 D_01c62f98 asm("D_01c62f98");
 // Runs a jump point (area exit): moves to the target area, opens the world map
 // or the camp menu, and resets party members and magic as needed.
@@ -191,9 +191,9 @@ void YS__JUMPER__exec(Cmd* o, u32 a1) {
     s.a = ff; s.b = ff; s.c = ff;
     s.d = ff; s.e = ff; s.f = ff;
     s32 mode = 0;
-    if (D_01c62fa0 == 0) {
-        YS__MEMBER__MEMBER(&D_01c62fa8);
-        D_01c62fa0 = 1;
+    if (ys_jumper_member_guard == 0) {
+        YS__MEMBER__MEMBER(&ys_jumper_member);
+        ys_jumper_member_guard = 1;
     }
     u32 fl = 0;
     s32 t = o->f10;
@@ -225,16 +225,16 @@ void YS__JUMPER__exec(Cmd* o, u32 a1) {
     }
     if (o->f14 >= 0) {
         Mem* m = func_001a8bd0(v ? s.a : -1);
-        D_01c62fa8 = *m;
+        ys_jumper_member = *m;
         party_slot_get_member_info(m, o->f14);
-        Mem* ps = &D_01c62fa8;
+        Mem* ps = &ys_jumper_member;
         s32 k = o->f1c;
         if (k != 0) {
             s32 a = 0;
             if (k == 1) goto blk;
             if (k == 2) {
                 a = 2;
-                party_remove_members_in(D_01c62fa8, m);
+                party_remove_members_in(ys_jumper_member, m);
             blk:
                 YS__MAGIC__Reset();
                 func_002533e0(a, ps);
@@ -532,7 +532,7 @@ s32 has_entry12_flag_clear(E19f740* e, u32 a, s32 b) {
 // ---- 0019f790 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f790 {
 extern u32 region_data_language asm("region_data_language");
-extern u32 D_00350470 asm("D_00350470");
+extern u32 msg_place_path_fmt asm("msg_place_path_fmt");
 extern u32 D_01c62fb0 asm("D_01c62fb0");
 u32 YS__DATABUFF__ReadBar(...) asm("YS__DATABUFF__ReadBar");
 u32 sprintf(...) asm("sprintf");
@@ -540,7 +540,7 @@ u32 sprintf(...) asm("sprintf");
 void func_0019f790() asm("_Z13func_0019f790v");
 void func_0019f790() {
     u8 sp[48];
-    sprintf(sp, D_00350470, region_data_language);
+    sprintf(sp, msg_place_path_fmt, region_data_language);
     D_01c62fb0 = YS__DATABUFF__ReadBar(sp);
 }
 }  // namespace n0019f790

@@ -1521,7 +1521,7 @@ struct W1656Oarashi {
     u32 f328;
 };
 extern u8 ti_mg_oarashi_vtable[] asm("ti_mg_oarashi_vtable");
-extern u8 D_00362110[] asm("D_00362110");
+extern u8 ti_mg_oarashi_task_table[] asm("ti_mg_oarashi_task_table");
 void Ti__MiniGame__MiniGame(W1656Oarashi* p, s32 a, s32 b, s32 c) asm("Ti__MiniGame__MiniGame");
 void MiniGame_make_data_path_W1656(W1656Oarashi* p, char* out, const char* name) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
 s32 CACHE_BUFF_Alloc_W1656(const char* path, s32 n) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
@@ -1591,7 +1591,7 @@ void Ti__MGOarashi__init_fields(W1656Oarashi* p, s32 id, s32 b)
     p->f324 = 0;
     p->f328 = 0;
     kn__pushCameraNumber(2);
-    Ti__MiniGame__create_task(4, D_00362110);
+    Ti__MiniGame__create_task(4, ti_mg_oarashi_task_table);
     Ti__MGObj__reset_all_members(1);
 }
 }  // namespace n002d12b0
@@ -1664,7 +1664,7 @@ struct G2d1550 {
     s32 f328;
 };
 extern u8 ti_mg_oarashi_vtable[] asm("ti_mg_oarashi_vtable");
-extern u8 D_00362110[] asm("D_00362110");
+extern u8 ti_mg_oarashi_task_table[] asm("ti_mg_oarashi_task_table");
 void Ti__MiniGame__MiniGame(G2d1550*, s32, s32, s32) asm("Ti__MiniGame__MiniGame");
 void g2d1550_make_data_path(G2d1550*, char*, const char*) asm("_ZN2Ti8MiniGame14make_data_pathEPcS1_");
 s32 g2d1550_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
@@ -1727,7 +1727,7 @@ void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg)
     g->f324 = 0;
     g->f328 = 0;
     kn__pushCameraNumber(2);
-    Ti__MiniGame__create_task(4, D_00362110);
+    Ti__MiniGame__create_task(4, ti_mg_oarashi_task_table);
     Ti__MGObj__reset_all_members(1);
 }
 }  // namespace n002d1550

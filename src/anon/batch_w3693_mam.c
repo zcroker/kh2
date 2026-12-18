@@ -16,8 +16,8 @@ extern Rec* mcard_dir_entries;
 extern char* mcard_fname_buf;
 extern char str_mcard_dotdot[];
 extern char str_mcard_dot[];
-extern Ent D_01dae688[];
-extern Ent D2_01dae688[] asm("D_01dae688");
+extern Ent mcard_file_size_table[];
+extern Ent D2_01dae688[] asm("mcard_file_size_table");
 void Tz__MCard__MakeFname(s32);
 s32 mcard_gftmax_w8017(s32, s32) asm("_ZN2YI5MCARD15GetFileTableMaxEii");
 s32 strcmp(const char*, const char*);
@@ -33,7 +33,7 @@ s32 Tz__MCard__ChkFileSize(s32 mode)
     n = mcard_gftmax_w8017(m_card_info->a, 0);
     for (i = 0; i < n; i++, r++) {
         if (strcmp(r->name, str_mcard_dotdot) && strcmp(r->name, str_mcard_dot)) {
-            Ent* e = D_01dae688;
+            Ent* e = mcard_file_size_table;
             sum += round_up_1024(r->val);
             if (strcmp(r->name, mcard_fname_buf) == 0) {
                 if (mode == 0) {

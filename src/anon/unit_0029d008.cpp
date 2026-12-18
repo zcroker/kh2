@@ -1120,7 +1120,7 @@ void glow_menu_create(void) {
 
     u32 t = dk_glow_panel_allocator;
     dk_glow_panel_allocator = v1;
-    D_0034b27c = t;
+    dk_glow_panel_saved_allocator = t;
 
     Panel_createSecondActive();
 }
@@ -1130,7 +1130,7 @@ void glow_menu_create(void) {
 namespace dk { // method 0029e9d0
 extern u32 D_0035f5c0 asm("D_0035f5c0");
 extern u32 dk_glow_panel_allocator asm("dk_glow_panel_allocator");
-extern u32 D_0034b27c asm("D_0034b27c");
+extern u32 dk_glow_panel_saved_allocator asm("dk_glow_panel_saved_allocator");
 u32 func_00103eb0() asm("func_00103eb0");
 void to_1025f8(u32, u32) asm("to_1025f8");
 // to_1025f8
@@ -1147,7 +1147,7 @@ void Glow::menuDestroy() {
     glow_destroy_panel();
 
     D_0035f5c0 = 0;
-    dk_glow_panel_allocator = D_0034b27c;
+    dk_glow_panel_allocator = dk_glow_panel_saved_allocator;
 }
 }  // dk
 

@@ -337,7 +337,7 @@ void sa__EVENT__initMessage(void) {
 
 // 0022d820 (was src/anon/batch_w57.cpp)
 namespace n0022d820 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 // 001a4e30: moved to src/anon/unit_001a4db0.cpp
 
 // Release every live entry of the 32-slot table.

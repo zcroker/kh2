@@ -629,7 +629,7 @@ void OBJOCC::disable(int id) {
 
 // 001b3270 (was src/anon/batch_w57.cpp)
 namespace n001b3270 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 // 0x001aaf98: definition moved into src/anon/unit_001aaea8.cpp
 
 // OBJOCC::disable_all(): flag every occupant entry as disabled.

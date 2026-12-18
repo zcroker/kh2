@@ -903,7 +903,7 @@ typedef s32 (*CountFn)(VObj*);
 struct VObj { void** vt; };
 typedef void (*VFn)(void*);
 typedef void (*RelFn)(VObj*, u32);
-extern f32 D_0034ebb8 asm("D_0034ebb8");
+extern f32 ys_friend_auto_heal_timer asm("ys_friend_auto_heal_timer");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
 u32 func_001a8bd0(s32) asm("func_001a8bd0");
@@ -917,7 +917,7 @@ void YS__SHEET__Free(u8*) asm("YS__SHEET__Free");
 // heal ability.
 void YS__FRIEND__AutoHeal(void)
 {
-    if ((D_0034ebb8 -= dk_vsync_func_frame_time) <= 0.0f) {
+    if ((ys_friend_auto_heal_timer -= dk_vsync_func_frame_time) <= 0.0f) {
         u32 h = func_001a8bd0(-1);
         for (s32 i = 1; i < 4; i++) {
             u32 o = func_001a8c10(h, i);
@@ -927,7 +927,7 @@ void YS__FRIEND__AutoHeal(void)
                 YS__SHEET__Free((u8*)q);
             }
         }
-        D_0034ebb8 = ys_pref_player->heal_interval;
+        ys_friend_auto_heal_timer = ys_pref_player->heal_interval;
     }
 }
 }  // namespace f24

@@ -653,7 +653,7 @@ void func_00263e10(void* self) {}
 
 // 00263e18 (was src/anon/batch_w57.cpp)
 namespace n00263e18 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 u32 func_00138470(void) asm("func_00138470");
 u32 func_00138440(void) asm("func_00138440");
 void dk__TREASURE_INFO__createEventInfo(void) asm("dk__TREASURE_INFO__createEventInfo");

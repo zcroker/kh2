@@ -2232,8 +2232,8 @@ void Tz__HECO__Exit(void) {
 
 // 00245400 (was src/tozawa/smenu_heco.cpp)
 namespace Tz { // method 00245400
-extern u32 D_0035ed18 asm("D_0035ed18");
-extern u32 D_0035ed1c asm("D_0035ed1c");
+extern u32 heco_layout_file_name asm("heco_layout_file_name");
+extern u32 heco_layout2_file_name asm("heco_layout2_file_name");
 u32 func_00246840(u32) asm("func_00246840");
 void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
@@ -2247,9 +2247,9 @@ void Tz__HECO__Draw() asm("Tz__HECO__Draw");
 void HECO::PauseThread(TASK* a0) {
     u32 task = (u32)a0;
     if (func_00246840((u32)a0) != 0) {
-        func_002430d8(D_0035ed1c);
+        func_002430d8(heco_layout2_file_name);
     } else {
-        func_002430d8(D_0035ed18);
+        func_002430d8(heco_layout_file_name);
     }
 
     func_00102448(task, 1);

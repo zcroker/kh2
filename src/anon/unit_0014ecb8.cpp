@@ -3135,9 +3135,9 @@ namespace n00152f40 {
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_levelup_info_vtable[] asm("dk_levelup_info_vtable");
-extern u8 D_0034a760[] asm("D_0034a760");
-extern u8 D_0034a740[] asm("D_0034a740");
-extern u8 D_0034a720[] asm("D_0034a720");
+extern u8 levelup_info_vtable[] asm("levelup_info_vtable");
+extern u8 levelup_info_opt_summon_vtable[] asm("levelup_info_opt_summon_vtable");
+extern u8 levelup_info_no_sub_vtable[] asm("levelup_info_no_sub_vtable");
 void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
 void func_0031cc28(void*) asm("func_0031cc28");
@@ -3158,9 +3158,9 @@ struct EB1577 : EBv1577 {
     EB1577() { f408 = 0; }
 };
 template <int K> struct EC1577 : EB1577 { EC1577(); };
-template <> inline EC1577<0>::EC1577() { vt = (u32)D_0034a760; }
-template <> inline EC1577<1>::EC1577() { vt = (u32)D_0034a740; }
-template <> inline EC1577<2>::EC1577() { vt = (u32)D_0034a720; }
+template <> inline EC1577<0>::EC1577() { vt = (u32)levelup_info_vtable; }
+template <> inline EC1577<1>::EC1577() { vt = (u32)levelup_info_opt_summon_vtable; }
+template <> inline EC1577<2>::EC1577() { vt = (u32)levelup_info_no_sub_vtable; }
 struct P1577 { u32 a, b; void clr() { a = 0; b = 0; } };
 static inline void clrP(P1577& r) { r.b = 0; r.a = 0; }
 template <int K, int N> struct In1577 {

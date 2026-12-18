@@ -384,7 +384,7 @@ void func_00319d60(u8* p) { ((DkWord10*)p)->field_10 = 0; }
 
 // 00319d68 (was src/anon/batch_w57.cpp)
 namespace n00319d68 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 struct E16 { u8 d[16]; ~E16() {} };
 // 0x002bd788: definition moved into src/anon/unit_002bc978.cpp
 
@@ -930,7 +930,7 @@ void dk__TREASURE_PRIZE_INFO__dtor_delete(u8* p) {
 // 0031a5a0 (was src/anon/batch_w57.cpp)
 namespace n0031a5a0 {
 struct NoTail { ~NoTail() {} };
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 void func_00239870(void*) asm("func_00239870");
 void func_002361d0(void*) asm("func_002361d0");
 void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");

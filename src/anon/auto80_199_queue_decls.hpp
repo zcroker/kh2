@@ -11,11 +11,11 @@
 
 void abort(void) __attribute__((noreturn));
 
-extern u8 D_00378ae8;
+extern u8 crt_eh_frame_begin;
 
-extern u8 D_0037aa08;
+extern u8 crt_frame_object;
 
-extern u8 D_0037a4b0;
+extern u8 crt_jcr_list;
 
 void __register_frame_info(void*, u32);
 
@@ -2644,9 +2644,9 @@ u32 Tz__HEFT__Control(void);
 
 void Tz__HEFT__Draw(void);
 
-extern u32 D_0035ed1c;
+extern u32 heco_layout2_file_name;
 
-extern u32 D_0035ed18;
+extern u32 heco_layout_file_name;
 
 u32 func_00246840(...) asm("_ZN2Tz7SubMenu13GetCallSignalEv");
 
@@ -3089,9 +3089,9 @@ extern u8 D_0035f0b3;
 
 extern u8 D_0035f0b4;
 
-extern u8 D_00373128;
+extern u8 cm_save_confirm_mess;
 
-extern u8 D_00373148;
+extern u8 cm_save_seq_num_table;
 
 
 
@@ -4172,7 +4172,7 @@ extern u32 D_0035f5c0;
 
 extern u32 dk_glow_panel_allocator;
 
-extern u32 D_0034b27c;
+extern u32 dk_glow_panel_saved_allocator;
 
 extern u8 D_0015de58;
 

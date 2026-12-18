@@ -561,7 +561,7 @@ void ryj__PAX__MANAGER__update_all(u8* p) {
 
 // 001de610 (was src/anon/batch_w57.cpp)
 namespace n001de610 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 // 0x001d8070: definition moved into src/anon/unit_001d7458.cpp
 
 // Drop every list entry whose owner is still valid.

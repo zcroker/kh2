@@ -21,26 +21,26 @@ namespace n001002b0 {
 // 0x1008d0 is __deregister_frame_info (src/libgcc/unwind-dw2-fde.c); crtbegin references it weakly.
 void __deregister_frame_info(BD_VALUE*) asm("__deregister_frame_info") __attribute__((weak));
 // Run the static constructors once (crt-style).
-extern u8 D_0037aa00 asm("D_0037aa00");
-extern void (**D_0032b914)() asm("D_0032b914");
-extern BD_VALUE D_00378ae8 asm("D_00378ae8");
+extern u8 crt_dtors_completed asm("crt_dtors_completed");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
+extern BD_VALUE crt_eh_frame_begin asm("crt_eh_frame_begin");
 // C runtime: runs the global destructors once at exit and removes the exception frame
 // info.
 /*TARGET 001002b0*/
 void __do_global_dtors_aux(void) asm("__do_global_dtors_aux");
 void __do_global_dtors_aux(void) {
-    if (!D_0037aa00) {
+    if (!crt_dtors_completed) {
         void (**p)();
         void (*f)();
-        while ((f = *(p = D_0032b914)) != 0) {
-            D_0032b914 = p + 1;
+        while ((f = *(p = crt_dtors_ptr)) != 0) {
+            crt_dtors_ptr = p + 1;
             f();
         }
         u32 r = 1;
         if (__deregister_frame_info) {
-            __deregister_frame_info(&D_00378ae8);
+            __deregister_frame_info(&crt_eh_frame_begin);
         }
-        D_0037aa00 = r;
+        crt_dtors_completed = r;
     }
 }
 }  // namespace n001002b0
@@ -66,12 +66,12 @@ void frame_dummy(void) asm("_Z11frame_dummyv");
 
 void frame_dummy(void) {
     if (__register_frame_info != 0) {
-        __register_frame_info(&D_00378ae8, (u32)&D_0037aa08);
+        __register_frame_info(&crt_eh_frame_begin, (u32)&crt_frame_object);
     }
 
-    if (*(u32*)&D_0037a4b0 != 0) {
+    if (*(u32*)&crt_jcr_list != 0) {
         if (func_00000000 != 0) {
-            func_00000000(&D_0037a4b0);
+            func_00000000(&crt_jcr_list);
         }
     }
 }

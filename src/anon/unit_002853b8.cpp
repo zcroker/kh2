@@ -275,7 +275,7 @@ void cmnewflg_create_work() {
 
 // 00285910 (was src/anon/batch_w57.cpp)
 namespace n00285910 {
-extern void (**D_0032b914)() asm("D_0032b914");
+extern void (**crt_dtors_ptr)() asm("crt_dtors_ptr");
 // 0x001c6850: definition moved into src/anon/unit_001c5b90.cpp
 
 // OR the pending bitset (640 bits) into the destination set, then free it.

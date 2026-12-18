@@ -175,7 +175,7 @@ extern u8  D_0034c770;
 extern u8  D_0034c771;
 extern u32 dk_camera_crossfade_task;
 extern u32 D_0034c778;
-extern u32 D_00350470;
+extern u32 msg_place_path_fmt;
 extern u32 ys_effect_bar_file_name;
 extern u32 ys_prize_instance;
 extern u8  ys_magic_entries;

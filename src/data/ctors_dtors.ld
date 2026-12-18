@@ -169,7 +169,7 @@
 
   /* .dtors follows .ctors directly (retail 0x37a6e8). */
   .dtors : {
-    __DTOR_LIST__ = .;  /* D_0032b914, the exit-time destructor cursor, starts at __DTOR_LIST__ + 4 */
+    __DTOR_LIST__ = .;  /* crt_dtors_ptr, the exit-time destructor cursor, starts at __DTOR_LIST__ + 4 */
     LONG(0xFFFFFFFF)  /* list head (crtbegin; no unit) */
     KEEP(out/build/src/common/gumimenu.o(.dtors))  /* _GLOBAL__D_D_0032ba90 */
     KEEP(out/build/src/common/saveram.o(.dtors))  /* _GLOBAL__D_func_00105748 */

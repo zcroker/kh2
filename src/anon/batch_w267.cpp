@@ -42,7 +42,7 @@ void func_00138c68(u32, s32, s32);
 void Tz__CmSLBase__SetupWarningConfirm(void* p);  // 0x002b4c88: definition moved into src/anon/unit_002b3ac8.cpp
 extern char ti_mg_al_escape_vtable[];
 extern char str_al_14[];
-extern char D_00362d90[];
+extern char ti_mg_alescape_task_table[];
 extern u8* ys_player;
 void Ti__MiniGame__MiniGame(void*, s32, u32, s32);
 void Ti__MapPathOpt__MapPathOpt(void*);
