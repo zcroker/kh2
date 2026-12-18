@@ -153,7 +153,7 @@ void func_00195fb8(u8* o) {
 
 // ---- 00196028 from src/anon/batch_w3823.cpp
 namespace n00196028 {
-struct Obj196 { s32 a0; s32 a4; u8 pad[0x178]; s32 c180; s32 c184; u8 pad2[0xd4]; s32 c25c;
+struct Obj196 { s32 a0; s32 a4; u8 pad[0x178]; s32 c180; s32 c184; u8 pad2[0xd4]; void* c25c;
   s32 ilt2() { return c180 < c184; } bool full() { return a0 >= a4; }
 };
 struct Self { u8 pad[0x9fc]; u8 f9fc; u8 f9fd; };
@@ -163,20 +163,21 @@ void YS__SHEET___add_hp(Obj196*, s32, s32) asm("YS__SHEET___add_hp");
 void YS__SHEET__add_hp(Obj196*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__add_mp(Obj196*, s32, s32) asm("YS__SHEET__add_mp");
 void func_001a1a50(Obj196*, s32) asm("func_001a1a50");
-s32 YS__SHEET__is_mpdrive(Obj196*, s32) asm("YS__SHEET__is_mpdrive");
+// is_mpdrive (001a1de0) reads only a0: one argument.
+s32 YS__SHEET__is_mpdrive(Obj196*) asm("YS__SHEET__is_mpdrive");
 s32 func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8c10(s32, s32) asm("func_001a8c10");
 void YS__SAVEPOINT__recover(Self* self) asm("YS__SAVEPOINT__recover");
 void YS__SAVEPOINT__recover(Self* self) {
-    register s32 g asm("$20") = func_001a8bd0(-1);
+    s32 g = func_001a8bd0(-1);
     for (s32 i = 0; i < 4; i++) {
         s32 h = func_001a8c10(g, i);
         if (h == 0) continue;
         Obj196* o = YS__SHEET__AllocPart(h, -1);
-        if (o->c25c != 0) {
-            register s32 r asm("$5") = 1;
-            if (o->full()) { s32 b = 0; if (!YS__SHEET__is_mpdrive(o, r)) b = !o->ilt2(); u8 c = b; asm volatile(""); r = 1; if (c) goto done; }
-            YS__SHEET__add_hp(o, r, 0, 0);
+        void* p = o->c25c;
+        if (p != 0) {
+            if (o->full()) { s32 b = 0; if (!YS__SHEET__is_mpdrive(o)) b = !o->ilt2(); if ((u8)b) goto done; }
+            YS__SHEET__add_hp(o, 1, 0, 0);
             YS__SHEET__add_mp(o, 1, 0);
             self->f9fc = 1;
         } else {
