@@ -314,6 +314,8 @@ void YS__MISSION__OptionStart(s32);
 void* createtask_1971(s32, s32, void (*)(void*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 void YS__MISSION__ShowInformation(s32);
 
+// Starts a mission: runs its unit script, sets up its codes, gauges and flags and
+// probably recovers the party.
 void YS__MISSION__activate(u1baa58_start::Obj838* o)
 {
     using namespace u1baa58_start;

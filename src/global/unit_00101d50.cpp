@@ -124,6 +124,9 @@ void func_00101d50(void) {
     sound_system_init();
 }
 
+// Boot setup of the game: resets DMA and VU0, starts the cache buffer heap and thread,
+// seeds the random generator, reboots the IOP and loads its modules, and sets up the
+// display buffers.
 void func_00101d68(void) {
     func_00105a10();
     D_0032b91c = func_00102508(s_heap, sizeof(s_heap));

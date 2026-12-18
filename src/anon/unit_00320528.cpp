@@ -738,6 +738,8 @@ void func_00320fa0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00320fa8 (was src/anon/auto80_199_queue.cpp)
 namespace n00320fa8 {
+// Destructor of the party object: destroys its voice, attack, sound and other sub-
+// objects.
 /*TARGET 00320fa8*/
 void YS__PARTY__dtor_2(u32 self) asm("_Z17YS__PARTY__dtor_2j");
 void YS__PARTY__dtor_2(u32 self) {

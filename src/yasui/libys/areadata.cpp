@@ -38,7 +38,7 @@ void* ys_areadata_buffer = 0;
 
 // ---- .bss (0x1c60530)
 struct Flags3 { u8 a[3]; u8 pad; u16 h[3]; };
-extern Flags3 D_01c60530_init asm("D_01c60530");
+extern Flags3 D_01c60530_init asm("ys_areadata_area");
 static inline void AreaIdReset(u16 b) {
     u16* h = D_01c60530_init.h;
     u8* c = D_01c60530_init.a;
@@ -50,13 +50,13 @@ struct AREA_ID {
     u16 h[3];
     AREA_ID() { AreaIdReset(0xffff); }
 };
-static AREA_ID s_area asm("D_01c60530");
+static AREA_ID s_area asm("ys_areadata_area");
 static f32 s_costMax asm("D_01c6053c");
 static f32 s_cost asm("D_01c60540");
 static u64 s_flagsOn asm("D_01c60548");
 static u64 s_flagsOff asm("D_01c60550");
 static s32 s_light asm("D_01c60558");
-static char s_path[40] asm("D_01c60560");
+static char s_path[40] asm("ys_areadata_path");
 
 // ---- .rodata
 extern "C" const char str_ard_fmt[] = "ard/%s.ard";
@@ -64,7 +64,7 @@ extern "C" const char str_ard_fmt[] = "ard/%s.ard";
 // 181ad0
 namespace g0 {
 struct Name10 { u16 c[5]; };
-extern Name10 D_01c60530 asm("D_01c60530");
+extern Name10 ys_areadata_area asm("ys_areadata_area");
 extern void* ys_areadata_buffer asm("ys_areadata_buffer");
 extern char str_ard_fmt[] asm("str_ard_fmt");
 s32 func_001051a0(void*, const char*) asm("func_001051a0");
@@ -79,17 +79,17 @@ void YS__FILE__ReadBarBack(const char*, void*, s32, s32) asm("YS__FILE__ReadBarB
 void YS__AREADATA__Init(const char* name) asm("YS__AREADATA__Init");
 void YS__AREADATA__Init(const char* name) {
     char buf[48];
-    if (func_001051a0(&D_01c60530, name)) return;
+    if (func_001051a0(&ys_areadata_area, name)) return;
     if (ys_areadata_buffer) func_00170c00(ys_areadata_buffer);
     sprintf(buf, str_ard_fmt, func_00105140(name, 0));
     ys_areadata_buffer = YS__CACHE_BUFF__FixAlloc((func_001688c8(buf) + 2047) & ~2047);  // alloc_align128
     YS__FILE__ReadBarBack(buf, ys_areadata_buffer, 0, 0);
-    D_01c60530 = *(const Name10*)name;
+    ys_areadata_area = *(const Name10*)name;
 }
 }  // namespace g0
 
 extern "C" {
-char* D_0034ecf8 = "menu/";
+char* ys_areadata_menu_prefix = "menu/";
 }
 
 // 181ba0
@@ -237,7 +237,7 @@ extern s32 D_0034ece8 asm("D_0034ece8");
 extern s32 D_0034ecec asm("D_0034ecec");
 extern s32 D_0034ecf0 asm("D_0034ecf0");
 extern s32 ys_areadata_buffer asm("ys_areadata_buffer");
-extern char* D_0034ecf8 asm("D_0034ecf8");
+extern char* ys_areadata_menu_prefix asm("ys_areadata_menu_prefix");
 extern u32 ys_status_flags asm("ys_status_flags");
 extern u32 rand_state asm("rand_state");
 extern f32 D_01c6053c asm("D_01c6053c");
@@ -245,7 +245,7 @@ union W1639Bits { u64 v; s16 h; u8 c; };
 extern W1639Bits D_01c60548 asm("D_01c60548");
 extern W1639Bits D_01c60550 asm("D_01c60550");
 extern s32 D_01c60558 asm("D_01c60558");
-extern char D_01c60560[] asm("D_01c60560");
+extern char ys_areadata_path[] asm("ys_areadata_path");
 extern char* region_language asm("region_language");
 extern char* D_0033caf4 asm("D_0033caf4");
 extern u8 area_current[] asm("area_current");
@@ -351,11 +351,11 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         break;
     case 22: {
         const char* s = (const char*)code->arg;
-        if (strncmp(s, D_0034ecf8, strlen(D_0034ecf8)) == 0)
-            sprintf(D_01c60560, s, region_language);
+        if (strncmp(s, ys_areadata_menu_prefix, strlen(ys_areadata_menu_prefix)) == 0)
+            sprintf(ys_areadata_path, s, region_language);
         else
-            sprintf(D_01c60560, s, D_0033caf4);
-        func_00170518(D_01c60560, 950, 0);
+            sprintf(ys_areadata_path, s, D_0033caf4);
+        func_00170518(ys_areadata_path, 950, 0);
         break;
     }
     case 23:

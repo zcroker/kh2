@@ -140,6 +140,8 @@ extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
+// Particle program: builds a scale matrix from the program's scale values (mode chooses
+// which axes) and multiplies it into the particle's matrix.
 void func_001fd530(u8* o, In* in, u8* t) asm("func_001fd530");
 void func_001fd530(u8* o, In* in, u8* t)
 {
@@ -193,6 +195,8 @@ void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
+// Particle program: builds a scale matrix (mode picks the axes), applies the particle's
+// matrix to its offset and multiplies the scale in.
 void func_001fd728(u8* o, In* in, u8* t) asm("func_001fd728");
 void func_001fd728(u8* o, In* in, u8* t)
 {

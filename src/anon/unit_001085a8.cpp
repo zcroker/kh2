@@ -703,6 +703,7 @@ extern u32 D_0033cc70 asm("D_0033cc70");
 extern u32 D_0033cc68 asm("D_0033cc68");
 extern u32 D_00340ea8 asm("D_00340ea8");
 u32 fn(...) asm("fn");
+// Frees the VIF1 packet buffers of a draw context.
 void draw_buffers_free(void* a0) asm("draw_buffers_free");
 void draw_buffers_free(void* a0) {
     void* s0 = a0;

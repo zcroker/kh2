@@ -197,6 +197,8 @@ extern u8* jm_battle_work asm("jm_battle_work");
 extern u32 D_00374ba8 asm("D_00374ba8");
 extern s32 D_00374bd8 asm("D_00374bd8");
 extern s32 D_00374bdc asm("D_00374bdc");
+// Refreshes the top list of the Journal battle report page: fills each row's text and
+// values from the battle records and moves the scroll bar.
 /*TARGET 002a5df0*/
 void Tz__JmBattle__UpdateTopList(void) asm("Tz__JmBattle__UpdateTopList");
 void Tz__JmBattle__UpdateTopList(void) {
@@ -374,6 +376,8 @@ s32 YS__MESSAGE__Get(u16 id) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void *t, s32 a, s32 b, s32 c, s32 d) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void *t, s32 w) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void *t, s32 x, s32 y, s32 z) asm("YS__MESSAGEDRAW__draw");
+// Draws the description text on the Journal battle report page inside a clipping
+// rectangle at (`x`, `y`, `z`), with the line spacing set.
 /*TARGET 002a63a0*/
 void Tz__JmBattle__DrawMess(s32 x, s32 y, s32 z) asm("Tz__JmBattle__DrawMess");
 void Tz__JmBattle__DrawMess(s32 x, s32 y, s32 z)

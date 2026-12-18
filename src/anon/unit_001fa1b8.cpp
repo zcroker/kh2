@@ -301,6 +301,7 @@ void func_001fa790(u8* self, PppPrgCtx* t) {
 // 001fa7b0 (was src/anon/auto80_199_queue.cpp)
 namespace n001fa7b0 {
 extern u32 ppp_data_header asm("ppp_data_header");
+// Updates a line shape for the "around" line effect from the shape table.
 /*TARGET 001fa7b0*/
 void ke_lns_arnd_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z24ke_lns_arnd_update_shapejjj");
 void ke_lns_arnd_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
@@ -389,6 +390,8 @@ void pppKeLnsArndCon(u8* p, PppPrgCtx* q) {
 // 001fa950 (was src/anon/auto80_199_queue.cpp)
 namespace n001fa950 {
 extern u32 ppp_data_header asm("ppp_data_header");
+// Particle program: sets up a line shape for the column effect, filling its oscillator
+// start values from the shape table.
 /*TARGET 001fa950*/
 void pppKeLnsClm(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z11pppKeLnsClmjjj");
 void pppKeLnsClm(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {
@@ -546,6 +549,7 @@ void pppKeLnsCrnCon(u8* base, PppPrgCtx* o) {
 // 001facf8 (was src/anon/auto80_199_queue.cpp)
 namespace n001facf8 {
 extern u32 ppp_data_header asm("ppp_data_header");
+// Updates a line shape for the flash line effect from the shape table.
 /*TARGET 001facf8*/
 void ke_lns_fls_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) asm("_Z23ke_lns_fls_update_shapejjj");
 void ke_lns_fls_update_shape(PppPObj* a0, PppPrmLnsShp* a1, PppPrgCtx* a2) {

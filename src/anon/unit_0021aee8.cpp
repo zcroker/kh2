@@ -1835,6 +1835,8 @@ Q128* gif_init_sprite_templates(Q128* p, s32 a, s32 b) {
 namespace n0021c8c8 {
 // ---- 0021c8c8: DMA header + 8 GIF packets (tag, TEX0, A+D, 4 x ST/RGBAQ/XYZ)
 union W1807Q { w1807_u128 q; struct { f32 x, y, z; u32 w; } f; u32 w[4]; u64 d[2]; };
+// Fills GIF quad packet templates at `p` with the default tags and registers for shape
+// drawing. Returns the pointer past them.
 /*TARGET 0021c8c8*/
 W1807Q* gif_init_quad_templates(W1807Q* p, s32 a1, s32 a2) asm("gif_init_quad_templates");
 W1807Q* gif_init_quad_templates(W1807Q* p, s32 a1, s32 a2) {
@@ -2023,7 +2025,7 @@ void vif1_kick_preset_list(s32 a) {
 // .rodata 0x370aa0-0x370b00: shape.c assertion strings (in place)
 extern const u32 R_00370aa0[6] asm("D_00370aa0") __attribute__((aligned(4))) = { 0x65737341, 0x6f697472, 0x6166206e, 0x64656c69, 0x7325203a, 0xa };
 extern const u32 R_00370ab8[8] asm("D_00370ab8") __attribute__((aligned(4))) = { 0x3e2d6873, 0x6e756f63, 0x20726574, 0x4d203d3c, 0x535f5841, 0x535f5048, 0x54495250, 0x45 };
-extern const u32 R_00370ad8[4] asm("D_00370ad8") __attribute__((aligned(4))) = { 0x77617264, 0x6168732f, 0x632e6570, 0x0 };
+extern const u32 R_00370ad8[4] asm("str_draw_shape_c") __attribute__((aligned(4))) = { 0x77617264, 0x6168732f, 0x632e6570, 0x0 };
 extern const u32 R_00370ae8[6] asm("D_00370ae8") __attribute__((aligned(4))) = { 0x46202020, 0x20656c69, 0x202c7325, 0x656e694c, 0xa752520, 0x0 };
 
 // 0021cdd0 (was src/anon/batch_w2406_nsa.c)
@@ -2045,7 +2047,7 @@ extern s32 D_00352c38 asm("D_00352c38");
 extern ShpStat21cdd0 ppp_perf_counters asm("ppp_perf_counters");
 extern char D_00370aa0[] asm("D_00370aa0");
 extern char D_00370ab8[] asm("D_00370ab8");
-extern char D_00370ad8[] asm("D_00370ad8");
+extern char str_draw_shape_c[] asm("str_draw_shape_c");
 extern char D_00370ae8[] asm("D_00370ae8");
 void printf(const char*, ...) asm("printf");
 void vif1_dma_kick_chain(u32) asm("vif1_dma_kick_chain");
@@ -2067,7 +2069,7 @@ void shape_build_sprite_packet(Shape21cdd0* sh, ShpWork21cdd0* w)
     Tag21cdd0* t;
     Tag21cdd0* p;
     if (!(sh->counter <= 8)) {
-        shpAssert(D_00370ab8, D_00370ad8, 338);
+        shpAssert(D_00370ab8, str_draw_shape_c, 338);
     }
     if (D_00352c38) {
         w->b = w->g = w->r = (s32)((f32)w->r * 0.30000001192092896f + (f32)w->g * 0.5899999737739563f + (f32)w->b * 0.10999999940395355f);

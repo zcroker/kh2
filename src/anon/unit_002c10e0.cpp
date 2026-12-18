@@ -101,6 +101,8 @@ void SEQUENCE_dtor(u8*) asm("_ZN2YI8SEQUENCED1Ev");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF12)(u8*);
+// Destructor of the world map total info window: frees its digits, sequences, layout and
+// frozen image and its cache memory.
 void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) asm("dk__WM_TOTAL_INFO__dtor");
 void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
     DkSprite* e;

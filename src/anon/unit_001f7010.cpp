@@ -155,6 +155,8 @@ void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g
 void clut256_fill_gradient(s32 a, s32 b, u8* p, f32 x) asm("clut256_fill_gradient");
 void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c) asm("dma_pri_list_add");
 void ppp_draw_model_with_flags(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b) asm("ppp_draw_model_with_flags");
+// Particle program: draws a textured model whose UVs scroll, building the CLUT gradient
+// and the draw packet.
 /*TARGET 001f7398*/
 void pppKeMdlTfdUvDraw(u8* o, Req1f7398* r, Ctx1f7398* c) asm("pppKeMdlTfdUvDraw");
 void pppKeMdlTfdUvDraw(u8* o, Req1f7398* r, Ctx1f7398* c)
@@ -301,6 +303,8 @@ void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g
 void clut256_fill_gradient(s32 a, s32 b, u8* p, f32 x) asm("clut256_fill_gradient");
 void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c) asm("dma_pri_list_add");
 void ppp_draw_model_with_flags(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b) asm("ppp_draw_model_with_flags");
+// Particle program: draws a textured model whose UVs scroll (version 2), building the
+// CLUT gradient and the draw packet.
 /*TARGET 001f7878*/
 void pppKeMdlTfdUv2Draw(u8* o, Req1f7878* r, Ctx1f7878* c) asm("pppKeMdlTfdUv2Draw");
 void pppKeMdlTfdUv2Draw(u8* o, Req1f7878* r, Ctx1f7878* c)

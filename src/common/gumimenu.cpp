@@ -65,11 +65,11 @@ static u8 s_buf0[0x800] __attribute__((aligned(64)));
 static u8 s_buf[2][0x400] __attribute__((aligned(64)));
 
 GumiMenuMode gumimenu_mode;
-void* D_0032babc = 0;
-void* D_0032bac0 = 0;
-void* D_0032bac4 = 0;
-void* D_0032bac8 = 0;
-u8 D_0032bad0[3] = {0, 0, 0};
+void* gumimenu_allocator0 = 0;
+void* gumimenu_allocator1 = 0;
+void* gumimenu_allocator2 = 0;
+void* gumimenu_allocator3 = 0;
+u8 gumimenu_buf_flags[3] = {0, 0, 0};
 
 extern "C" {
 void pad_set_button_map(s32);
@@ -93,11 +93,11 @@ u8* func_00104318(s32 i) {
 }
 
 u8 gumimenu_get_flag(s32 i) {
-    return D_0032bad0[i];
+    return gumimenu_buf_flags[i];
 }
 
 void func_00104358(s32 i, u8 flag) {
-    D_0032bad0[i] = flag;
+    gumimenu_buf_flags[i] = flag;
 }
 
 u8* gumimenu_get_buf0(void) {
@@ -119,14 +119,14 @@ void D_001043e8(TASK* task) {
     func_003058a0(2);
     YS__FILE__LoadGumiIndex();
     func_00170888(task);
-    D_0032babc = func_00106178(YS__CACHE_BUFF__FixAlloc(0xb00000), 0xb00000);
+    gumimenu_allocator0 = func_00106178(YS__CACHE_BUFF__FixAlloc(0xb00000), 0xb00000);
     u8* p = YS__CACHE_BUFF__FixAlloc(0x1e0000);
-    D_0032bac0 = func_00106178(p, 0x40000);
+    gumimenu_allocator1 = func_00106178(p, 0x40000);
     p += 0x40000;
-    D_0032bac4 = func_00106178(p, 0x180000);
+    gumimenu_allocator2 = func_00106178(p, 0x180000);
     p += 0x180000;
-    D_0032bac8 = func_00106178(p, 0x20000);
-    for (s32 i = 0; i < 3; i++) D_0032bad0[i] = 0;
+    gumimenu_allocator3 = func_00106178(p, 0x20000);
+    for (s32 i = 0; i < 3; i++) gumimenu_buf_flags[i] = 0;
     func_01f18014(0, &gumimenu_mode);
 }
 
@@ -134,12 +134,12 @@ void D_001044f0(void) {
     YS__CACHE_BUFF__WaitFlush();
     func_003058a0(2);
     func_01f18014(1, &gumimenu_mode);
-    func_00170c00(D_0032bac0);
-    func_00170c00(D_0032babc);
+    func_00170c00(gumimenu_allocator1);
+    func_00170c00(gumimenu_allocator0);
     func_00170320(0);
-    D_0032bac4 = 0;
-    D_0032bac0 = 0;
-    D_0032babc = 0;
+    gumimenu_allocator2 = 0;
+    gumimenu_allocator1 = 0;
+    gumimenu_allocator0 = 0;
 }
 
 void GUMIMENU__Init(void) {
@@ -161,8 +161,8 @@ GumiMenuMode* getGumiMenuMode(void) {
 }
 
 extern "C" {
-void* gumimenu_get_allocator(void) { return D_0032babc; }
-void* func_00104610(void) { return D_0032bac0; }
-void* func_00104620(void) { return D_0032bac4; }
-void* func_00104630(void) { return D_0032bac8; }
+void* gumimenu_get_allocator(void) { return gumimenu_allocator0; }
+void* func_00104610(void) { return gumimenu_allocator1; }
+void* func_00104620(void) { return gumimenu_allocator2; }
+void* func_00104630(void) { return gumimenu_allocator3; }
 }

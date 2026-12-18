@@ -110,10 +110,10 @@ struct TcSpeed {
 };
 
 s32 dk_target_camera_screen_box[4] = {32, 480, 8, 408};  // on-screen box (x0, x1, y0, y1)
-ChangeFlag D_0034aa40 = {1};
+ChangeFlag dk_target_camera_change = {1};
 f32 dk_target_camera_yaw_offset = 0.0f;                  // yaw offset
 TcPoint dk_target_camera_points[2];                  // target and player
-static TcSpeed D_004f3604 __attribute__((aligned(4))) = TcSpeed(0.0523598753f);  // 3 degrees
+static TcSpeed dk_target_camera_yaw_speed __attribute__((aligned(4))) = TcSpeed(0.0523598753f);  // 3 degrees
 YS::TARGET dk_target_camera_lock_target;                  // locked-on target
 f32 dk_target_camera_height = 0.0f;                  // camera height
 f32 D_0034aa88 = 10000.0f;
@@ -215,7 +215,7 @@ void targetcamera_pad_control(TcCam* b, TcPad* in, f32 dt) {
         dk_target_camera_height = b->f72 += in->speed * 8.0f * dt;
         obj_clamp_max(b);
     } else return;
-    D_0034aa40.changed = 0;
+    dk_target_camera_change.changed = 0;
 }
 
 }
@@ -254,10 +254,10 @@ void targetcamera_apply_saved_yaw(TcCam* c) {
 void dk::TargetCamera::control(TcPad* p, TcCam* o) {
     f32 k = dk_vsync_func_frame_time;
     if (cameraconfig_is_yaw_dec(p)) {
-        o->f76 += D_004f3604.v * p->speed * k;
+        o->f76 += dk_target_camera_yaw_speed.v * p->speed * k;
         o->f80 = o->f76 = func_0017ce10(o->f76);
     } else if (cameraconfig_is_yaw_inc(p)) {
-        o->f76 -= D_004f3604.v * p->speed * k;
+        o->f76 -= dk_target_camera_yaw_speed.v * p->speed * k;
         o->f80 = o->f76 = func_0017ce10(o->f76);
     }
     if (!func_0019c4d0(o->target)) targetcamera_pad_control(o, p, k);
@@ -366,7 +366,7 @@ namespace dk {
 
 void TargetCamera::change(YS::TARGET* t) {
     dk_target_camera_lock_target = *t;
-    D_0034aa40.changed = 1;
+    dk_target_camera_change.changed = 1;
 }
 
 }  // namespace dk

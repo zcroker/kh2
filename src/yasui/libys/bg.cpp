@@ -169,8 +169,8 @@ struct ZVEC {
     ~ZVEC() {}
 } __attribute__((aligned(16)));
 ZVEC D_00350990;
-extern "C" s32 D_003509a0;   // next search direction
-s32 D_003509a0;
+extern "C" s32 ys_bg_next_search_dir;   // next search direction
+s32 ys_bg_next_search_dir;
 
 extern "C" {
 
@@ -248,8 +248,8 @@ SEARCH::SEARCH(W1835Vec* center, f32 lo_, f32 hi, s32 n_) {
     n = n_;
     zero = 0;
     f32 k = 0.78539818525f;
-    ang = (f32)(((D_003509a0 & 4) >> 2) | (D_003509a0 << 1)) * k + W1835RandF(k);
-    D_003509a0 = (D_003509a0 + 1) % 8;
+    ang = (f32)(((ys_bg_next_search_dir & 4) >> 2) | (ys_bg_next_search_dir << 1)) * k + W1835RandF(k);
+    ys_bg_next_search_dir = (ys_bg_next_search_dir + 1) % 8;
 }
 
 extern "C" {

@@ -45,6 +45,8 @@ void func_00290f78_is(...) asm("_ZN2Tz8ItemStat8ClearSeqEv");
 u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");
 void func_00291510_is(...) asm("Tz__ItemStat__Update");
 void func_00291ba8_is(...) asm("func_00291ba8");
+// Clears the text sequences of the item stat window (sets the font sequences and numbers
+// back to empty).
 void* ItemStat::ClearSeq() {
     s32 self = (s32)this;
     s32 row;
@@ -131,6 +133,7 @@ void Tz__ItemStat__CreateEquip(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) 
 // 002911f8 (from src/anon/auto80_199_queue.cpp)
 namespace n002911f8 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Checks whether the item stat window's sprites still exist (are registered).
 void Tz__ItemStat__isExist(u32 self) asm("Tz__ItemStat__isExist");
 void Tz__ItemStat__isExist(u32 self) {
     u32 row = self;
@@ -571,6 +574,9 @@ s32 itemstat_calc_strength_change(u8*, s32*, s32, s32, s32) asm("itemstat_calc_s
 s32 itemstat_calc_magic_change(u8*, s32*, s32, s32, s32) asm("itemstat_calc_magic_change");
 s32 itemstat_calc_defense_change(u8*, s32*, s32, s32, s32) asm("itemstat_calc_defense_change");
 s32 Tz__ItemStat__CalcElem(u8*, s32*, s32, s32, s32, s32) asm("Tz__ItemStat__CalcElem");
+// Works out the stat changes shown when an item is equipped on the Items/Equip screen
+// (AP, strength, magic, defence and so on) for the item and mode given, and writes them
+// into the work record `w`.
 void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p5, s32 mask) asm("Tz__ItemStat__UpdateNextStat");
 void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p5, s32 mask) {
     s32 h = func_001a1728(p4, p5);

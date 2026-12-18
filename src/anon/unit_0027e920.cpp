@@ -114,6 +114,8 @@ extern u8 D_0035f24d asm("D_0035f24d");
 extern s8 D_0035f24e asm("D_0035f24e");
 extern char D_00373fd8[] asm("D_00373fd8");
 extern char D_00373fe0[] asm("D_00373fe0");
+// Updates the numbers in the simple stat window (level, HP, MP and their maximums) and
+// scales the bars.
 /*TARGET 0027eb10*/
 void Tz__SimpleStat__UpdateNum(void) asm("Tz__SimpleStat__UpdateNum");
 void Tz__SimpleStat__UpdateNum(void) {

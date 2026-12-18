@@ -171,6 +171,8 @@ extern unsigned short dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 *D_0035f2b0 asm("D_0035f2b0");
 extern u8 *D_0035f2b4 asm("D_0035f2b4");
 extern u8 *cm_tutorial_work asm("cm_tutorial_work");
+// Initializes the camp menu tutorial screen: allocates its work memory, clears it and
+// sets up the layout, sequences and help message.
 /*TARGET 00282f68*/
 void Tz__CmTutorial__Init(void) asm("Tz__CmTutorial__Init");
 void Tz__CmTutorial__Init(void)

@@ -100,11 +100,11 @@ f32 dk_book_camera_saved_radius = 0.0f;     // saved radius
 f32 dk_book_camera_saved_out = 0.0f;     // saved out
 u8 dk_book_camera_first_update = 0;         // first update pending
 
-static u8* D_004f35a0 __attribute__((aligned(4)));                     // book data
+static u8* dk_book_camera_data __attribute__((aligned(4)));                     // book data
 static inline f32 Radians(f32 deg) { return deg * 0.0174532925f; }
 
-static f32 D_004f35a4 __attribute__((aligned(4))) = Radians(3.0f);    // turn speed
-static f32 D_004f35a8 __attribute__((aligned(4))) = Radians(10.0f);   // tilt speed
+static f32 dk_book_camera_turn_speed __attribute__((aligned(4))) = Radians(3.0f);    // turn speed
+static f32 dk_book_camera_tilt_speed __attribute__((aligned(4))) = Radians(10.0f);   // tilt speed
 
 extern "C" {
 extern f32 dk_vsync_func_frame_time;  // frame time
@@ -129,9 +129,9 @@ BcVec* YS__OBJ__get_pos(BcTarget*);
 s32 dk__Octree__intersectLineCamera(BcSeg*, BcVec*, f32*, s32*);
 
 void dk__BookCamera__update(u8* p) {
-    M4* m = &((BcBook*)D_004f35a0)->m;
-    ApplyTo(&((BcCam*)p)->v96, m, &((BcBook*)D_004f35a0)->field_b70);
-    ApplyTo(&((BcCam*)p)->v128, m, &((BcBook*)D_004f35a0)->field_b80);
+    M4* m = &((BcBook*)dk_book_camera_data)->m;
+    ApplyTo(&((BcCam*)p)->v96, m, &((BcBook*)dk_book_camera_data)->field_b70);
+    ApplyTo(&((BcCam*)p)->v128, m, &((BcBook*)dk_book_camera_data)->field_b80);
     VAssign(&((BcCam*)p)->cur, &((BcCam*)p)->v96);
     VAssign(&((BcCam*)p)->v0, &((BcCam*)p)->v128);
 }
@@ -147,7 +147,7 @@ public:
 u8* BookCamera::create(u8* book) {
     u8* cam = func_00140df0();
     ((BcCam*)cam)->mode = 10;
-    D_004f35a0 = book;
+    dk_book_camera_data = book;
     return cam;
 }
 }  // namespace dk
@@ -178,10 +178,10 @@ void dk__DangleCamera__control(BcPad* a, BcCam* b) {
         func_0013fd78(b);
         VAssign(&b->cur, &b->v96);
     } else if (cameraconfig_is_yaw_dec(a)) {
-        b->val += D_004f35a4 * a->speed * k;
+        b->val += dk_book_camera_turn_speed * a->speed * k;
         b->out = b->val = func_0017ce10(b->val);
     } else if (cameraconfig_is_yaw_inc(a)) {
-        b->val -= D_004f35a4 * a->speed * k;
+        b->val -= dk_book_camera_turn_speed * a->speed * k;
         b->out = b->val = func_0017ce10(b->val);
     }
     if (!func_0019c4d0(b->target)) dk__ObjCamera__objectiveUpDown(b, a, k);
@@ -193,7 +193,7 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c) {
     f32 d = c->radius - c->field_d0;
     f32 dt = dk_vsync_func_frame_time;
     f32 h = c->field_d8 * (d * d);
-    c->val = YS__MATH__TurnRadian(c->val, c->out, D_004f35a8 * dt);
+    c->val = YS__MATH__TurnRadian(c->val, c->out, dk_book_camera_tilt_speed * dt);
     V4 offset;
     offset.w = offset.y = offset.x = 0.0f;
     offset.z = c->radius;

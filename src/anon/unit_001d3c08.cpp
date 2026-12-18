@@ -172,6 +172,8 @@ s32 YS__LIMIT_TABLE__is_enable(u8 *p)
 // 001d3de0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d3de0 {
 u32 func_00170978(u32 a0) asm("func_00170978");
+// Returns the cache buffer status of a limit attack's files (probably whether they are
+// loaded).
 u32 func_001d3de0(u32 limitDataArg) asm("func_001d3de0");
 u32 func_001d3de0(u32 limitDataArg) {
     u32 limitData = limitDataArg;
@@ -493,6 +495,8 @@ V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 Z* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
 s32 YS__COMMAND_SLOT__GetStatus(Z*, void*, s32) asm("YS__COMMAND_SLOT__GetStatus");
 static inline bool Near(Z* z, void* a) { return YS__COMMAND_SLOT__GetStatus(z, a, 0) < 4; }
+// Finds the limit command an ally can use automatically right now (from the limit table,
+// range and target checks). Returns the command, or 0.
 Z* YS__LIMIT_TABLE__GetAutoCommand(void* self, u32 id) asm("YS__LIMIT_TABLE__GetAutoCommand");
 Z* YS__LIMIT_TABLE__GetAutoCommand(void* self, u32 id) {
     if (!YS__LIMIT_TABLE__CanExec()) return 0;

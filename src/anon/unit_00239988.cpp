@@ -866,6 +866,8 @@ namespace n0023acd8 {
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 void YI__SEQUENCE__Calc(u8*) asm("YI__SEQUENCE__Calc");
 void func_00237ae8_x421(u8*) asm("YI__SPRITE__Control");
+// Advances one 2D layout sequence by a frame: moves its time by the speed, handles the
+// loop and end modes and calls the end callback when the sequence finishes.
 /*TARGET 0023acd8*/
 void YI__SEQUENCE__Control(u8* p) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Control(u8* p)
@@ -1168,6 +1170,8 @@ struct Seq {
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 void YI__SEQUENCE__Calc(Seq*) asm("YI__SEQUENCE__Calc");
 void yi_sprite_advance_time(Seq*) asm("yi_sprite_advance_time");
+// Advances a layout sequence by one frame: steps the time by its speed, handles loops
+// and calls the callbacks when the end is reached.
 void func_0023b798(Seq* o) asm("func_0023b798");
 void func_0023b798(Seq* o) {
     f32 dt = dk_vsync_frame_time * o->speed;

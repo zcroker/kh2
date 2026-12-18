@@ -122,6 +122,8 @@ u32 pop_free_node(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 00221fb8 (was src/anon/auto80_199_queue.cpp)
 namespace n00221fb8 {
+// Initializes a thread resource header: links its nodes into a free list with the given
+// count and stride.
 /*TARGET 00221fb8*/
 void KeThResHd_Init(u32 keThResHd, u32 a1, u32 a2) asm("_Z14KeThResHd_Initjjj");
 void KeThResHd_Init(u32 keThResHd, u32 a1, u32 a2) {
@@ -263,6 +265,8 @@ void KeVu0CopyVecXYZ(void*, u32) asm("KeVu0CopyVecXYZ");
 // vec3_copy
 void KeThBP_Update(W2221*) asm("KeThBP_Update");
 void KeThBP_Quit(N2221*) asm("KeThBP_Quit");
+// Updates a thread copy effect (the trail): updates each blend part in its list and
+// frees parts that are done.
 /*TARGET 00222170*/
 void KeThCp_Update(C2221* c) asm("KeThCp_Update");
 void KeThCp_Update(C2221* c)

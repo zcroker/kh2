@@ -1430,7 +1430,7 @@ extern u8 ys_prize_ca_vtable;
 
 
 extern "C" u32 prize_appear_scattered(...);
-extern u8 D_0036e228;
+extern u8 ys_prize_effect_params;
 
 // 001cc128: moved to src/anon/unit_001cc048.cpp
 
@@ -8513,7 +8513,7 @@ extern "C" u32 dk__TargetCamera__getTargetPos(...);
 
 // 0015a4e0: moved to src/harata/libdk/targetcamera.cpp
 
-extern u8 D_0034aa40;
+extern u8 dk_target_camera_change;
 extern u8 dk_target_camera_lock_target;
 
 void duplicate_unplaced_0015a6c8(u32 a0) {
@@ -8528,7 +8528,7 @@ void duplicate_unplaced_0015a6c8(u32 a0) {
     u32 one = 1u;
     *(volatile u32*)((u32)t4 + (s32)(12)) = t7b;
     u32 t5b = *(volatile u32*)((u32)a0 + (s32)(16));
-    *(volatile u8*)(u32)&D_0034aa40 = (u8)one;
+    *(volatile u8*)(u32)&dk_target_camera_change = (u8)one;
     *(volatile u32*)((u32)t4 + (s32)(16)) = t5b;
 }
 

@@ -108,6 +108,8 @@ void YS__CACHE_BUFF__ReadRequestApdx(u32, s32, s32, s32) asm("YS__CACHE_BUFF__Re
 void func_0016ef58(u16, s32, u32, s32, s32) asm("func_0016ef58");
 extern s32 D_0036c278[] asm("D_0036c278");
 static inline s32 w1992_off2(YsObjEntry* p) { return !(p->flags & 1); }
+// Requests the files of an object entry: works out its model path and priority (for
+// party members) and asks the cache buffer to read them.
 void w1992_tail4_16eb48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__OBJENTRY__ReadRequestSubjjjj");
 void w1992_tail4_16eb48(u32 a0, u32 a1, u32 a2, u32 a3) {
     YsObjEntry* p = func_0016e920(a0);
@@ -155,6 +157,8 @@ s32 YS__OBJENTRY__IsActor(u32) asm("YS__OBJENTRY__IsActor");
 s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriority");
 u32 YS__OBJENTRY__ReadRequestSub(u32, u32, u32, s32) asm("YS__OBJENTRY__ReadRequestSub");
 u32 func_0016ef28(u8) asm("func_0016ef28");
+// Requests the files for object entry `id`: finds its character data and reads its model
+// and motions. Returns nonzero if the request was made.
 u32 YS__OBJENTRY__ReadRequest(u32 id, u32 kind, u32 mode, u32) asm("YS__OBJENTRY__ReadRequest");
 u32 YS__OBJENTRY__ReadRequest(u32 id, u32 kind, u32 mode, u32) {
     switch (id) {
@@ -747,6 +751,8 @@ static inline u8 ovl16fc10(YsCacheHeader* o, YsCacheHeader* a) {
     if (o->field_34 < a->addr + a->size) ov = a->addr < o->field_34 + o->size;
     return ov;
 }
+// Flushes a cache buffer header: moves or reloads its file data, rebases the archive,
+// and recurses into linked headers.
 void YS__CACHE_BUFF__HEADER__flush(YsCacheHeader* a) asm("YS__CACHE_BUFF__HEADER__flush");
 void YS__CACHE_BUFF__HEADER__flush(YsCacheHeader* a) {
     YsCacheHeader* o;
@@ -1166,6 +1172,8 @@ extern u8 D_004fa440[] asm("D_004fa440");
 void YS__CACHE_BUFF__clearLink(void) asm("YS__CACHE_BUFF__clearLink");
 s32 cache_priority_get_category(s32) asm("cache_priority_get_category");
 void YS__CACHE_BUFF__remove_header(YsCacheHeader*, s32) asm("YS__CACHE_BUFF__remove_header");
+// Compacts the cache buffer: walks the loaded file headers and removes the ones whose
+// priority category allows freeing.
 void YS__CACHE_BUFF__FlushCompaction(void) asm("YS__CACHE_BUFF__FlushCompaction");
 void YS__CACHE_BUFF__FlushCompaction(void) {
   u32 a[7];

@@ -1553,9 +1553,9 @@ extern u8 D_003511c3;
 
 void YS__LIBRETTO__make_filename(void* a0);
 
-extern u32 D_01d48cc0;
+extern u32 ys_libretto_table_handle;
 
-extern u32 D_01d48cc4;
+extern u32 ys_libretto_table_data;
 
 extern u32 D_01d48cc8;
 

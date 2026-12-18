@@ -261,6 +261,8 @@ u32 func_0019fe90(u32 a0, u32 a1, u32, u32, u32, u32, u32, u32) {
 
 // ---- 0019fee8 from src/anon/auto80_199_queue.cpp
 namespace n0019fee8 {
+// Returns the combo parameters of attack parameter entry `a1` (the combo table in the
+// attack data).
 u8* YS__ATTACKPARAM__get_combo_param(u8* a0, s32 a1, u32, u32, u32, u32, u32, u32) asm("_Z32YS__ATTACKPARAM__get_combo_paramPhijjjjjj");
 u8* YS__ATTACKPARAM__get_combo_param(u8* a0, s32 a1, u32, u32, u32, u32, u32, u32) {
     u8* base = (u8*)*(u32**)(&D_01c60000[0x2fb4]);
@@ -1381,6 +1383,7 @@ s32 YS__SHEET__add_hp(void* sheet, s32 a1, s32 a2, u8 a3) {
 
 // ---- 001a1990 from src/anon/auto80_199_queue.cpp
 namespace n001a1990 {
+// Adds MP drive time to a sheet when in MP charge. Returns the result.
 u32 func_001a1990(u32 a0, s32 a1) asm("_Z13func_001a1990ji");
 u32 func_001a1990(u32 a0, s32 a1) {
     u32 sheet = a0;

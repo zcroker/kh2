@@ -752,6 +752,8 @@ void func_00138c10(u32, s32) asm("func_00138c10");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 D_003734f8 asm("D_003734f8");
 extern s32 D_003734fc asm("D_003734fc");
+// Updates the "new" marks on the camp menu Status page: checks each party member's stat
+// flags and sets the new bits that were not seen yet.
 /*TARGET 00266988*/
 void Tz__CmStat__UpdateNew(void) asm("Tz__CmStat__UpdateNew");
 void Tz__CmStat__UpdateNew(void) {

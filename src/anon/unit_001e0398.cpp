@@ -79,6 +79,8 @@ extern "C" void ryj__SHAKE__Start(f32 t, f32 per1, f32 per2, f32 a1, f32 a2, f32
     D_00352b60.set(t, per1, per2, a1, a2, v1, v2);
 }
 
+// Per-frame update of a pad vibration wave: works out the motor strength from a sine
+// wave and its phase settings, clamped to the allowed range.
 void PadWave::update() {
     f32 p1, p2, a, b;
     if (t <= 0.0f) {

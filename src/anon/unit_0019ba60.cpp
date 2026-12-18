@@ -580,6 +580,8 @@ s32 func_0019c590(Sum* s) {
 
 // ---- 0019c5d0 from src/anon/auto80_199_queue.cpp
 namespace n0019c5d0 {
+// Returns an object's state check result (probably whether it can be targeted), from its
+// flags and helper checks.
 u32 func_0019c5d0(u32 a0) asm("_Z13func_0019c5d0j");
 u32 func_0019c5d0(u32 a0) {
     u32 uVar1;
@@ -830,6 +832,8 @@ void lockon_set_target(u8* p, u32* s) {
 
 // ---- 0019ca90 from src/anon/auto80_199_queue.cpp
 namespace n0019ca90 {
+// Locks on to a target: releases the old lock, sets the new target, starts the lock-on
+// camera and marks, and probably shows the Scan info.
 void func_0019ca90(u32 a0, u32 a1, u32 a2) asm("_Z13func_0019ca90jjj");
 void func_0019ca90(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a0;
@@ -1845,6 +1849,8 @@ s32 W2397Coll_draw(W2397Coll*, u16*) asm("_ZN2YS9COLLISION4drawEji");
 void YS__OBJ__get_dir(W2397X*, W2397Obj*) asm("YS__OBJ__get_dir");
 s32 YS__RC_SEARCHER__get_dist(W2397Coll*, u16*, W2397Tgt*, W2397X*, s32) asm("YS__RC_SEARCHER__get_dist");
 void YS__RC_SEARCHER__check_set(W2397Coll*, u32, W2397Tgt*, s32, s32) asm("YS__RC_SEARCHER__check_set");
+// Checks one object for the reaction command search: if it has a reaction command that
+// is enabled and in range of the player, it is set as the candidate.
 void YS__RC_SEARCHER__check_obj(W2397Coll* self, W2397Obj* obj) asm("YS__RC_SEARCHER__check_obj");
 void YS__RC_SEARCHER__check_obj(W2397Coll* self, W2397Obj* obj) {
     if (YS__OBJ__is_disable_rc(obj)) return;

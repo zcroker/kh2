@@ -28,6 +28,8 @@ void sceVu0ApplyMatrix(V16*, V16*, V16*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyVector(V16*, V16*) asm("sceVu0CopyVector");
 // memcpy16
 void KeVu0CopyVecXYZ(V16*, V16*) asm("KeVu0CopyVecXYZ");
+// Particle program: updates a tail shape (version 2X), moving each point toward the
+// previous one and applying the matrix.
 /*TARGET 001ff110*/
 void pppKeShpTail2X(A0* a, A1* b, A2* c) asm("pppKeShpTail2X");
 void pppKeShpTail2X(A0* a, A1* b, A2* c)

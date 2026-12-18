@@ -28,6 +28,8 @@ extern V3i1c6c78 D_01d497d0 asm("D_01d497d0");
 extern V3i1c6c78 D_01d497e0 asm("D_01d497e0");
 struct E1680 { u8 v[16]; u32 a10, a14; u32 pad; u8 m[4]; ~E1680() {  } };
 extern E1680 D_00351680[50] asm("D_00351680");
+// Static constructor/destructor of the spawner file: builds or destroys its global
+// objects, depending on the arguments.
 void unit_001c6c60__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35unit_001c6c60__static_init_destructjjjj");
 void unit_001c6c60__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff && a0 == 1) {

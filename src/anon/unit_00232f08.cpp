@@ -58,6 +58,8 @@ W1573_Q* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void motion_start(void*, void*, f32, f32) asm("_ZN2YS6MOTION5startEPNS_6BINARCEff");
 s32 obj_is_attach(u8*) asm("_ZN2YS3OBJ9is_attachEv");
 void obj_set_pos(u8*, W1573_Q*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
+// Controls an object's motion during an event (cutscene): starts its motion and moves it
+// along an arc or to a position over a timer.
 /*TARGET 00232f08*/
 void sa__EVENT__motion_ctrl(void) asm("sa__EVENT__motion_ctrl");
 void sa__EVENT__motion_ctrl(void)

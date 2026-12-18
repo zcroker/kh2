@@ -1138,6 +1138,8 @@ void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
 void dk__Ft4__Ft4_2(void*) asm("dk__Ft4__Ft4_2");
 void rect_ctor_base(void*) asm("rect_ctor_base");
+// Constructor of the Atlantica musical input object: sets up its vtables, the sprite
+// rectangle and the input fields.
 /*TARGET 00322790*/
 void sa__MUSICAL_INPUT__ctor(u8* t) asm("sa__MUSICAL_INPUT__ctor");
 void sa__MUSICAL_INPUT__ctor(u8* t) {

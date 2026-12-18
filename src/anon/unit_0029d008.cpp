@@ -488,6 +488,8 @@ s32 YS__MESSAGE__Get(s16 id) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void *t, s32 a, s32 b, s32 c, s32 d) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void *t, s32 w) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void *t, s32 x, s32 y, s32 z) asm("YS__MESSAGEDRAW__draw");
+// Draws the description text on a Journal character page inside a clipping rectangle at
+// (`x`, `y`, `z`), with the line spacing set.
 /*TARGET 0029dba0*/
 void Tz__JmDic__DrawMess(s32 x, s32 y, s32 z) asm("Tz__JmDic__DrawMess");
 void Tz__JmDic__DrawMess(s32 x, s32 y, s32 z)
@@ -1165,6 +1167,8 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 struct S5ac { u8 pad[5]; s8 b5; u8 pad2[2]; s16 ids[1]; };
 extern S5ac* jm_dic_work asm("jm_dic_work");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
+// Updates the new marks on the Journal character pages: checks each character's seen
+// flags and sets the marks.
 /*TARGET 0029eaa8*/
 void Tz__JmDic__UpdateNewMark(void) asm("Tz__JmDic__UpdateNewMark");
 void Tz__JmDic__UpdateNewMark(void) {

@@ -390,6 +390,8 @@ s32 func_002cec20(s32, void*) asm("func_002cec20");
 extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
 extern E2cf998* ti_mg_obj_members asm("ti_mg_obj_members");
 extern s32 ti_mini_game_current asm("ti_mini_game_current");
+// Prepare step of the minigame objects before their exec: updates positions and flags of
+// each object.
 /*TARGET 002cf998*/
 void Ti__MGObj__exec_prepare(void) asm("Ti__MGObj__exec_prepare");
 void Ti__MGObj__exec_prepare(void) {
@@ -1873,6 +1875,8 @@ void Ti__Afp__Data__path_direction(f32, s32, V2d1550*) asm("Ti__Afp__Data__path_
 f32* g2d1908_config(G2d1550*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 g2d1908_fabsf(f32) asm("fabsf");
 void g2d1908(G2d1550*) asm("_Z21Ti__MGOarashi__updatejjjj");
+// Per-frame update of a minigame object that follows an AFP path: runs its exec, moves
+// it along the path direction by distance and updates its position.
 /*TARGET 002d1908*/
 void g2d1908(G2d1550* g) asm("_Z21Ti__MGOarashi__updatejjjj");
 void g2d1908(G2d1550* g)

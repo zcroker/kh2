@@ -488,6 +488,7 @@ static inline void W1632_setParent(W1632Sprite* obj, W1632Sprite* parent) {
 
 // 154558
 namespace src7 {
+// Creates the HUD enemy gauge (the boss HP bar): its sprites and grid parts.
 void dk__GAUGE_ENEMY__create(W1632Menu* self) asm("dk__GAUGE_ENEMY__create");
 void dk__GAUGE_ENEMY__create(W1632Menu* self) {
     u32 tex, img;
@@ -1342,7 +1343,7 @@ void func_00154408(u32, u32) asm("func_00154408");
 s32 func_001581d0(u32) asm("func_001581d0");
 s32 func_002ba358(void) asm("func_002ba358");
 void func_002ba390(void) asm("func_002ba390");
-extern f32 D_004f3588 asm("D_004f3588");
+extern f32 dk_gauge_player_turn_step asm("dk_gauge_player_turn_step");
 s32 gauge_player_calc_ring_params(s32 n, f32* a, s32* b, s32* c, s32* d, f32* ang) asm("gauge_player_calc_ring_params");
 
 
@@ -1355,7 +1356,7 @@ s32 gauge_player_calc_ring_params(s32 n, f32* a, s32* b, s32* c, s32* d, f32* an
 s32 gauge_player_calc_ring_params(s32 n, f32* a, s32* b, s32* c, s32* d, f32* ang) {
     if (n >= 60) return 1;
     *a = 0.0f;
-    *ang = (f32)n * D_004f3588;
+    *ang = (f32)n * dk_gauge_player_turn_step;
     *ang = func_0017ce10(*ang);
     if (n < 20) { *c = 64; *d = 100; *b = -50; }
     else if (n < 40) { *c = 64; *d = 50; *b = 0; }
@@ -1777,6 +1778,8 @@ u8 gauge_player_calc_drive_bar_fill(u8* o, s32* outA, s32* outB) {
 
 // 156130
 namespace src20 {
+// Creates the Drive part of the HUD player gauge: the drive gauge bar, the counter icon
+// and frame sprites.
 void dk__GAUGE_PLAYER__createDrive(W1632Panel* self, u32 tex, u32 img, u32 grp) asm("dk__GAUGE_PLAYER__createDrive");
 void dk__GAUGE_PLAYER__createDrive(W1632Panel* self, u32 tex, u32 img, u32 grp) {
     s32 i;
@@ -1966,6 +1969,8 @@ void func_00139598(void*) asm("func_00139598");
 
 // 1565c0
 namespace src34 {
+// Creates the HP part of the HUD player gauge: the circle mask and the HP gauge bar
+// sprites.
 void dk__GAUGE_PLAYER__createHP(W1633Hud* self, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_PLAYER__createHP");
 void dk__GAUGE_PLAYER__createHP(W1633Hud* self, u32 a1, u32 a2, u32 a3) {
     dk__CIRCLE_MASK__create(&self->gauge[1], 7000, 1, a3);

@@ -735,6 +735,8 @@ extern s32 ppp_stop asm("ppp_stop");
 extern Mgr* ppp_part_mng asm("ppp_part_mng");
 Obj* pppCreatePObject(Mgr*, El*) asm("pppCreatePObject");
 void KeVu0CopyVecXYZ(void*, void*) asm("KeVu0CopyVecXYZ");
+// Particle program: creates the child particle objects listed in the program work and
+// copies their start positions.
 void func_001f5460(O* o, P* p, C* c) asm("func_001f5460");
 void func_001f5460(O* o, P* p, C* c) {
     u8* w;

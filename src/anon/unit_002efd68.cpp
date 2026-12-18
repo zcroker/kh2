@@ -58,7 +58,7 @@ struct O2efe18 { u8 pad0[320]; M2efe18 mot; };
 extern "C" {
 extern f32 dk_vsync_func_frame_time;
 extern W1634Pref* ys_pref_player;
-extern s32 D_003638d8[3][6];   // motion id tables: idle, idle2, stop, turn right, turn left
+extern s32 friend_motion_id_tables[3][6];   // motion id tables: idle, idle2, stop, turn right, turn left
 s32 func_0016a070(W1634MotObj*);   // YS::OBJ::get_part_num
 f32 fabsf(f32);
 s32 check_halfwindow(W1634MotObj*);
@@ -185,9 +185,9 @@ void kn__ACTION_FRIEND_FLY__control(void* self, W1634MotObj* obj) {
     s32 stop;
 
     switch (func_0016a070(obj)) {
-    case 202: tbl = D_003638d8[1]; break;
-    case 201: tbl = D_003638d8[2]; break;
-    case 200: default: tbl = D_003638d8[0]; break;
+    case 202: tbl = friend_motion_id_tables[1]; break;
+    case 201: tbl = friend_motion_id_tables[2]; break;
+    case 200: default: tbl = friend_motion_id_tables[0]; break;
     }
     mot = &obj->motion;
     cur = mot->id;

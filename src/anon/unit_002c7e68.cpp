@@ -203,6 +203,8 @@ u32 halfword_375540_b(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_375540_b
 namespace n002c83c0 {
 
 
+// Per-frame update of the world map landing info window: updates its sprites and clears
+// the image cache when it closes.
 void dk__WM_LANDING_INFO__update(u8* wmLandingInfo) asm("dk__WM_LANDING_INFO__update");
 void dk__WM_LANDING_INFO__update(u8* wmLandingInfo) {
     u8* s1 = wmLandingInfo;
@@ -373,6 +375,8 @@ void dk__WM_LANDING_INFO__setupKey(Self* self, s32 arg) asm("dk__WM_LANDING_INFO
 // Every use goes through this accessor (no pointer variable in the loop): loop.c then makes the
 // pointer a reduced giv whose start value is set after the hoisted 150, as in the original.
 static inline Sub* SubAt(Self* self, s32 i) { return &self->subs[i]; }
+// Sets up the key display in the world map landing info window: counts the opened keys
+// (keyholes) and creates their sprites.
 void dk__WM_LANDING_INFO__setupKey(Self* self, s32 arg) {
     s32 n = worldmap__Key__getOpenNum(arg);
     if (n != 0) {

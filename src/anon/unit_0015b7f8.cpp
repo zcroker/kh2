@@ -38,6 +38,7 @@ struct RadarWin {
     u32 id;
     void init() asm("dk__RadarRect__createRect");
 };
+// Sets up the radar window sprites: textures, sizes, colours, UVs, flips and scale.
 void RadarWin::init() {
     u32 w, h, a, b, c, d;
     back.setTex(262);

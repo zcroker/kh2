@@ -449,11 +449,11 @@ E1ce0a8* YS__CHOOSE_ATTACK__select_entry(u8* p) {
 }  // namespace n001ce0a8
 
 // 4-char resource tags (.rodata 0x36e2c0)
-extern "C" const char D_0036e2c0[8] = "plyr";
-extern "C" const char D_0036e2c8[8] = "fmab";
-extern "C" const char D_0036e2d0[8] = "prty";
-extern "C" const char D_0036e2d8[8] = "magi";
-extern "C" const char D_0036e2e0[8] = "sstm";
+extern "C" const char str_tag_plyr[8] = "plyr";
+extern "C" const char str_tag_fmab[8] = "fmab";
+extern "C" const char str_tag_prty[8] = "prty";
+extern "C" const char str_tag_magi[8] = "magi";
+extern "C" const char str_tag_sstm[8] = "sstm";
 
 // ---- 0x1ce1a0
 namespace n001ce1a0 {
@@ -463,21 +463,21 @@ extern u32 D_01d5b9d0 asm("D_01d5b9d0");
 extern u32 D_01d5b9d4 asm("D_01d5b9d4");
 extern u32 D_01d5b9d8 asm("D_01d5b9d8");
 extern u32 D_01d5b9dc asm("D_01d5b9dc");
-extern char D_0036e2c0[] asm("D_0036e2c0");
-extern char D_0036e2c8[] asm("D_0036e2c8");
-extern char D_0036e2d0[] asm("D_0036e2d0");
-extern char D_0036e2d8[] asm("D_0036e2d8");
-extern char D_0036e2e0[] asm("D_0036e2e0");
+extern char str_tag_plyr[] asm("str_tag_plyr");
+extern char str_tag_fmab[] asm("str_tag_fmab");
+extern char str_tag_prty[] asm("str_tag_prty");
+extern char str_tag_magi[] asm("str_tag_magi");
+extern char str_tag_sstm[] asm("str_tag_sstm");
 u32 YS__PREF__Get(u32, const char*) asm("YS__PREF__Get");
 u32 offset_table_get_or_default(u32, u32, u32) asm("offset_table_get_or_default");
 void YS__PREF__Init(u32 a) asm("YS__PREF__Init");
 void YS__PREF__Init(u32 a) {
     ys_pref_table = a;
-    D_01d5b9d0 = YS__PREF__Get(2, D_0036e2c0);
-    D_01d5b9d4 = YS__PREF__Get(2, D_0036e2c8);
-    D_01d5b9d8 = YS__PREF__Get(2, D_0036e2d0);
-    D_01d5b9dc = YS__PREF__Get(2, D_0036e2d8);
-    ys_pref_player = offset_table_get_or_default(YS__PREF__Get(2, D_0036e2e0), 0, 0);
+    D_01d5b9d0 = YS__PREF__Get(2, str_tag_plyr);
+    D_01d5b9d4 = YS__PREF__Get(2, str_tag_fmab);
+    D_01d5b9d8 = YS__PREF__Get(2, str_tag_prty);
+    D_01d5b9dc = YS__PREF__Get(2, str_tag_magi);
+    ys_pref_player = offset_table_get_or_default(YS__PREF__Get(2, str_tag_sstm), 0, 0);
 }
 }  // namespace n001ce1a0
 

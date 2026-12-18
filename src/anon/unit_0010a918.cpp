@@ -236,6 +236,8 @@ struct Ent10abf0 {
 extern u32 D_0033cc68_x13907 asm("D_0033cc68");
 extern Ent10abf0* D_0033cc70_x13908 asm("D_0033cc70");
 void* draw_bump_alloc(u32 size) asm("draw_bump_alloc");
+// Adds a draw block for model drawing: allocates it from the draw bump allocator and
+// fills in the matrices, ids and key.
 void func_0010abf0(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx10abf0* m2, Mtx10abf0* m3, u32* list, u32 v) asm("func_0010abf0");
 void func_0010abf0(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx10abf0* m2, Mtx10abf0* m3, u32* list, u32 v)
 {

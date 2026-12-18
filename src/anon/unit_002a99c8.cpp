@@ -1499,6 +1499,8 @@ s32 Jm_GetSram_w8028(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
 s32 Jm_GetData_w8028(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
 u32 Tz__JmNewInfo__GetStoryWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetStoryWorldIdx");
 extern s32 jm_new_info_flags asm("jm_new_info_flags");
+// Returns nonzero if story entry `id` of world group `a` is unlocked in the Journal
+// story history (bits in the save data).
 s32 Tz__JmNewInfo__isStoryHist(s32 a, s32 id) asm("Tz__JmNewInfo__isStoryHist");
 s32 Tz__JmNewInfo__isStoryHist(s32 a, s32 id) {
     s32 base = Jm_GetSram_w8028();
@@ -1921,6 +1923,8 @@ extern u32 D_0035f61c asm("D_0035f61c");
 extern u8* jm_complete_flags asm("jm_complete_flags");
 extern u8* D_0035f624 asm("D_0035f624");
 struct Pair_w96 { u32 a; u32 b; };
+// Initializes the Journal completion data: allocates its buffer from the cache and fills
+// in the per-category info.
 void Tz__JmComplete__Init(void) asm("Tz__JmComplete__Init");
 void Tz__JmComplete__Init(void) {
     Pair_w96* q;
@@ -2813,6 +2817,7 @@ u32 YS__JIGSAW__Each(u32) asm("YS__JIGSAW__Each");
 // record_range_check_or_first
 extern "C" s32 Tz__Jiminy__AreaWorld2JmWorld(u32) asm("Tz__Jiminy__AreaWorld2JmWorld");
 u32 YS__JIGSAW__is_get(void*) asm("YS__JIGSAW__is_get");
+// Returns nonzero if all jigsaw puzzle pieces of Journal world `a0` have been found.
 u32 JmComplete::isPuzzleInfoComp(s32 a0) {
     u32 s0 = 0;
     s32 s1 = a0;

@@ -101,6 +101,7 @@ extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
+// Particle program: draws a model particle with colour and scale from its work slots.
 void func_001fcf48(u8* base, Arg1* a, Arg2* b) asm("func_001fcf48");
 void func_001fcf48(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
@@ -148,6 +149,7 @@ extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
+// Particle program: draws a model particle with colour and scale from its work slots.
 void func_001fd0d8(u8* base, Arg1* a, Arg2* b) asm("func_001fd0d8");
 void func_001fd0d8(u8* base, Arg1* a, Arg2* b) {
     Prm prm;

@@ -272,6 +272,8 @@ Mdl123e30* kn__ModelMulti__getModel(Mdl123e30*, s32) asm("kn__ModelMulti__getMod
 void obj_clear_16_onwards(Obj123e30*) asm("obj_clear_16_onwards");
 u8* kn__ModelSKL__setDMATagBuffer(Mdl123e30*, Obj123e30*, u8*, u8*, s32) asm("kn__ModelSKL__setDMATagBuffer");
 void obj_init_and_call(Mdl123e30*, Obj123e30*) asm("obj_init_and_call");
+// Creates the model object of a multi-part model: allocates it with `al`, sets up each
+// part and its DMA tag buffer. Returns the new object.
 /*TARGET 00123e30*/
 Obj123e30* kn__ModelMulti__createModelObj(Mdl123e30* mdl, Alloc123e30* al) asm("kn__ModelMulti__createModelObj");
 Obj123e30* kn__ModelMulti__createModelObj(Mdl123e30* mdl, Alloc123e30* al)

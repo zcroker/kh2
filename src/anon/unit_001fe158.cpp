@@ -96,6 +96,8 @@ void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g
 void clut256_fill_gradient(s32 a, s32 b, u8* p, f32 x) asm("clut256_fill_gradient");
 void dma_pri_list_add(u8* p, s32 a, s32 b, s32 c) asm("dma_pri_list_add");
 void func_00222d40_x14115(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, u8* b) asm("ppp_draw_model_with_flags");
+// Particle program: draws a textured model whose UVs scroll (version 3), building the
+// CLUT gradient and adding the draw packet to the priority list.
 /*TARGET 001fe398*/
 void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c) asm("pppKeMdlTfdUv3Draw");
 void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c)

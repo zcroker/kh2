@@ -66,7 +66,7 @@ struct Pair36fd0 { u32 a; u32 b; };
 union Half36fd0 { u16 h[2]; u32 w; };
 
 extern "C" {
-extern char D_0036ac80[];
+extern char str_bgm_music118_vsb[];
 u32 func_002ba848(u32);
 void SOUND__bgmPlay(s32, s32, s32, s32, s32, s32);
 void SOUND__bgmFadeOut(s32, s32);
@@ -135,10 +135,10 @@ s32 bgm_slot_get_volume(s32 i) { return dk_bgse_bgm_slots[i].vol; }
 // Load the music118 sound data into a temporary 64-byte aligned buffer, send it, free it.
 void dk__BGM__transferWaveFile(u32 a) {
     Heap* h = AREA_GetAllocator();
-    u32 size = YS_FILE_GetSize(D_0036ac80);
+    u32 size = YS_FILE_GetSize(str_bgm_music118_vsb);
     void* mem = h->vt->alloc(h, (size + 0x83f) & ~0x7ff, 0);
     u32 buf = ((u32)mem + 63) & ~63;
-    YS__FILE__ReadBack(D_0036ac80, buf, 0, 0);
+    YS__FILE__ReadBack(str_bgm_music118_vsb, buf, 0, 0);
     while (YS__CACHE_BUFF__IsFlushing()) TaskYield(a, 0);
     sound_request_iop_voice_transfer(1, buf, size, 0, 0);
     while (func_002ba200()) TaskYield(a, 0);

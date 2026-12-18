@@ -63,6 +63,8 @@ static inline f32 normE(VecE* v) {
     return len;
 }
 
+// Constructor of the world map close-up camera (second copy): sets up the camera,
+// collision, projection and start position and angle.
 void func_002cac58(ObjE* self, s32* a1, VecE* a2, f32 f) asm("func_002cac58");
 void func_002cac58(ObjE* self, s32* a1, VecE* a2, f32 f) {
     PairE pr;
@@ -139,6 +141,8 @@ static inline f32 normE(VecE* v) {
     return len;
 }
 
+// Constructor of the world map close-up camera: sets up its camera, collision,
+// projection and the start position and angle.
 void worldmap__CloseUpCamera__CloseUpCamera(ObjE* self, s32* a1, VecE* a2, f32 f) asm("worldmap__CloseUpCamera__CloseUpCamera");
 void worldmap__CloseUpCamera__CloseUpCamera(ObjE* self, s32* a1, VecE* a2, f32 f) {
     PairE pr;

@@ -1845,6 +1845,8 @@ s32 func_00192c90(u32, u8*) asm("func_00192c90");
 void memcpy(u8*, u8*, s32) asm("memcpy");
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_0028d980(u8*, u32, u32, u32, u32, s32, s32, s32, s32) asm("func_0028d980");
+// Creates the pad help text on the camp menu top page (button hints) from message 0xb290
+// and its arguments.
 /*TARGET 00256cc0*/
 void Tz__CmTop__CreatePadHelp(s32 a, s32 b, s32 c) asm("Tz__CmTop__CreatePadHelp");
 void Tz__CmTop__CreatePadHelp(s32 a, s32 b, s32 c)
@@ -2138,6 +2140,8 @@ extern s32 camp_menu_lay asm("camp_menu_lay");
 extern void *camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 extern W1950Mgr *cm_top_seq asm("cm_top_seq");
 extern u8 D_00372a10[] asm("D_00372a10");
+// Opens the warning confirm window on the camp menu top page (the yes/no box for message
+// 0x7549 and similar), creating the selector and its sprites.
 /*TARGET 002571e0*/
 void Tz__CmTop__SetupWarningConfirm(s32 arg0) asm("Tz__CmTop__SetupWarningConfirm");
 void Tz__CmTop__SetupWarningConfirm(s32 arg0)
@@ -2637,6 +2641,8 @@ s32 func_001a6d08(s32) asm("func_001a6d08");
 s32 func_00281100(void*) asm("func_00281100");
 Obj2* func_00281180(void*, s32) asm("func_00281180");
 s32 func_00181500(s32) asm("func_00181500");
+// Returns which entries of the camp menu top page can be chosen right now (bit mask),
+// from story flags and the party state.
 /*TARGET 00257e00*/
 s32 Tz__CmTop__GetEnbableSelector(void) asm("Tz__CmTop__GetEnbableSelector");
 s32 Tz__CmTop__GetEnbableSelector(void) {

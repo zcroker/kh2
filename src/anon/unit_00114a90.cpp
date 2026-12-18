@@ -1454,6 +1454,8 @@ f32 func_001070a0(s32) asm("func_001070a0");
 u8* kn__getCamera(u8) asm("kn__getCamera");
 void f115c08_euler(W115c08Mtx*, W115c08Vec*) asm("fmatrix_to_euler_nearest");
 f32 func_0017ce10(f32) asm("func_0017ce10");
+// Works out Stitch's world scale, rotation and position from his model node matrix `m`
+// (optionally in camera space when `cam` is set). Writes the three vectors out.
 /*TARGET 00115c08*/
 void kn__Stitch__stitch2world(O115c08* o, W115c08Mtx* m, W115c08Vec* scaleOut, W115c08Vec* rotOut, W115c08Vec* posOut, u8 cam) asm("kn__Stitch__stitch2world");
 void kn__Stitch__stitch2world(O115c08* o, W115c08Mtx* m, W115c08Vec* scaleOut, W115c08Vec* rotOut, W115c08Vec* posOut, u8 cam)
@@ -1603,6 +1605,9 @@ struct O1161c8 { u8 pad0[1792]; W1161c8Mtx view; };
 void* func_00111e38(s32) asm("func_00111e38");
 void f1161c8_node(void*, s32, W1161c8Mtx*) asm("YS__OBJ__get_bone_matrix");
 void f1161c8_euler(W1161c8Mtx*, W1161c8Vec*) asm("fmatrix_to_euler_nearest");
+// Works out Sora's world scale, rotation and position from his model node matrix `m`,
+// probably so Stitch can match them (optionally in camera space when `cam` is set).
+// Writes the three vectors out.
 /*TARGET 001161c8*/
 void kn__Stitch__player2world(O1161c8* o, W1161c8Mtx* m, W1161c8Vec* scaleOut, W1161c8Vec* rotOut, W1161c8Vec* posOut, u8 cam) asm("kn__Stitch__player2world");
 void kn__Stitch__player2world(O1161c8* o, W1161c8Mtx* m, W1161c8Vec* scaleOut, W1161c8Vec* rotOut, W1161c8Vec* posOut, u8 cam)

@@ -81,7 +81,7 @@ struct Cam159368 {
 
 static inline f32 deg2rad(f32 d) { return d * 3.1415927f / 180.0f; }
 
-static f32 D_004f35b0 = deg2rad(60.0f);  // view angle
+static f32 dk_lightcycle_camera_view_angle = deg2rad(60.0f);  // view angle
 
 extern "C" {
 u32 D_0034aa08;  // 1: fixed view
@@ -153,7 +153,7 @@ void dk__LightCycleCamera__update(Cam159368* c)
         d *= l / 200.0f;
         a = a + d;
         b = a + s_ofs;
-        c->f48 = D_004f35b0;
+        c->f48 = dk_lightcycle_camera_view_angle;
     }
     c->f52 = 0.0f;
     c->f128 = a;

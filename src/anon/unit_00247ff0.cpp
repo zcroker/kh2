@@ -444,6 +444,8 @@ void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_0028aa40(s32) asm("func_0028aa40");
 void func_00287b08(s32) asm("func_00287b08");
 void func_00287da0(void) asm("func_00287da0");
+// Control step of the MUMI world pause menu: moves the cursor, handles choosing an entry
+// or leaving.
 /*TARGET 00248b38*/
 void mumi_ctrl_sel(void) asm("mumi_ctrl_sel");
 void mumi_ctrl_sel(void)

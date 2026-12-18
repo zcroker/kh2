@@ -353,6 +353,8 @@ void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) {
 // ---- 001cecc8 from src/anon/tiny_auto80_queue.cpp
 namespace n001cecc8 {
 extern u8 ys_lightcycle_instance asm("ys_lightcycle_instance");
+// Returns the request argument of the light cycle (the Space Paranoids bike), depending
+// on its state.
 u32 YS__LIGHTCYCLE__get_request_arg() asm("_Z31YS__LIGHTCYCLE__get_request_argv");
 u32 YS__LIGHTCYCLE__get_request_arg() {
     LightCycle* v0 = *(LightCycle**)&ys_lightcycle_instance;

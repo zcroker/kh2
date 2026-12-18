@@ -511,6 +511,8 @@ void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 extern char ke_lns_default_head[] asm("ke_lns_default_head");
 extern G_w1983* ppp_part_mng asm("ppp_part_mng");
 extern s32 ppp_stop asm("ppp_stop");
+// Particle program: homing effect. Each particle steers toward its target position, with
+// some random spread, at a speed set by the program parameters.
 /*TARGET 001fbd78*/
 void pppKeHmgEff(A0_w1983* a0, A1_w1983* a1, A2_w1983* a2) asm("pppKeHmgEff");
 void pppKeHmgEff(A0_w1983* a0, A1_w1983* a1, A2_w1983* a2) {
@@ -733,6 +735,8 @@ void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 void sceVu0AddVector(void*, void*, void*) asm("sceVu0AddVector");
 // vec4_add
 void KeVu0SubVecXYZ(void*, void*, void*) asm("KeVu0SubVecXYZ");
+// Particle program: hit check of a particle against a ball or line shape; when a
+// particle hits, it is pushed out along the hit normal and its flags are updated.
 /*TARGET 001fc320*/
 void pppKeHitChkPxB(u8* self, W317P* p, W317Q* q) asm("pppKeHitChkPxB");
 void pppKeHitChkPxB(u8* self, W317P* p, W317Q* q) {

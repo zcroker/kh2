@@ -26,17 +26,17 @@ struct FVec {
 
 u8 D_0034af38 = 0;  // event camera active
 
-static FVec D_004f3760;  // position (smoothed)
-static FVec D_004f3770;  // target (smoothed)
-static FVec D_004f3780;  // target goal
-static FVec D_004f3790;  // target velocity
-static FVec D_004f37a0;  // position goal
-static FVec D_004f37b0;  // position velocity
-static FVec D_004f37c0;  // angles (smoothed)
-static FVec D_004f37d0;  // angle goal
-static FVec D_004f37e0;  // angle velocity
-static FVec D_004f37f0;  // saved target
-static FVec D_004f3800;  // saved position
+static FVec dk_event_camera_pos;  // position (smoothed)
+static FVec dk_event_camera_target;  // target (smoothed)
+static FVec dk_event_camera_target_goal;  // target goal
+static FVec dk_event_camera_target_vel;  // target velocity
+static FVec dk_event_camera_pos_goal;  // position goal
+static FVec dk_event_camera_pos_vel;  // position velocity
+static FVec dk_event_camera_angles;  // angles (smoothed)
+static FVec dk_event_camera_angle_goal;  // angle goal
+static FVec dk_event_camera_angle_vel;  // angle velocity
+static FVec dk_event_camera_saved_target;  // saved target
+static FVec dk_event_camera_saved_pos;  // saved position
 static f32 D_004f3810 __attribute__((aligned(4)));
 static f32 D_004f3814 __attribute__((aligned(4)));
 
@@ -85,8 +85,8 @@ void dk__EventCamera__end(u8 a) {
     if (a == 1) {
         D_0034af38 = a;
         void* v = kn__getCamera(1);
-        kn__Camera__getPosition(v, &D_004f3800);
-        kn__Camera__getReference(v, &D_004f37f0);
+        kn__Camera__getPosition(v, &dk_event_camera_saved_pos);
+        kn__Camera__getReference(v, &dk_event_camera_saved_target);
         D_004f3814 = func_001074b8(v);
         D_004f3810 = func_00106f30(kn__getProjection(1), 0);
     }
@@ -94,41 +94,41 @@ void dk__EventCamera__end(u8 a) {
 
 u8 eventcamera_is_interpolating(void) { return D_0034af38; }
 void dk__EventCamera__resetEventInterpolation(void) { D_0034af38 = 0; }
-FVec eventcamera_get_saved_position(void) { return D_004f3800; }
-FVec eventcamera_get_saved_reference(void) { return D_004f37f0; }
+FVec eventcamera_get_saved_position(void) { return dk_event_camera_saved_pos; }
+FVec eventcamera_get_saved_reference(void) { return dk_event_camera_saved_target; }
 f32 eventcamera_get_saved_fov(void) { return D_004f3810; }
 f32 eventcamera_get_saved_roll(void) { return D_004f3814; }
 
 void eventcamera_init_interpolation(void) {
     FVec* v = func_00140df0();
-    D_004f37b0 = D_004f37a0 = D_004f3760 = v[0];
-    D_004f3790 = D_004f3780 = D_004f3770 = v[1];
-    D_004f37e0 = D_004f37d0 = D_004f37c0 = v[2];
+    dk_event_camera_pos_vel = dk_event_camera_pos_goal = dk_event_camera_pos = v[0];
+    dk_event_camera_target_vel = dk_event_camera_target_goal = dk_event_camera_target = v[1];
+    dk_event_camera_angle_vel = dk_event_camera_angle_goal = dk_event_camera_angles = v[2];
 }
 
 void eventcamera_sync_interpolation(void) {
-    D_004f37b0 = D_004f37a0;
-    D_004f3790 = D_004f3780;
-    D_004f37e0 = D_004f37d0;
+    dk_event_camera_pos_vel = dk_event_camera_pos_goal;
+    dk_event_camera_target_vel = dk_event_camera_target_goal;
+    dk_event_camera_angle_vel = dk_event_camera_angle_goal;
 }
 
 static inline void Spring(FVec& cur, FVec& goal, FVec& vel, f32 dt) { cur = vec_spring_damper_step(cur, goal, vel, dt, 2.5f, 0.5f, 1.0f); }
 
 void eventcamera_interpolate_eye_target(FVec* a, FVec* b) {
-    D_004f37a0 = *b;
-    D_004f3780 = *a;
-    D_004f3760 = vec_spring_damper_step(D_004f3760, D_004f37a0, D_004f37b0, 0.099999994f, 2.5f, 0.5f, 1.0f);
-    *b = D_004f3760;
-    Spring(D_004f3770, D_004f3780, D_004f3790, 0.07f);
-    *a = D_004f3770;
+    dk_event_camera_pos_goal = *b;
+    dk_event_camera_target_goal = *a;
+    dk_event_camera_pos = vec_spring_damper_step(dk_event_camera_pos, dk_event_camera_pos_goal, dk_event_camera_pos_vel, 0.099999994f, 2.5f, 0.5f, 1.0f);
+    *b = dk_event_camera_pos;
+    Spring(dk_event_camera_target, dk_event_camera_target_goal, dk_event_camera_target_vel, 0.07f);
+    *a = dk_event_camera_target;
 }
 
 void eventcamera_interpolate_xy(f32* a, f32* b) {
-    D_004f37d0.x = *a;
-    D_004f37d0.y = *b;
-    D_004f37c0 = vec_spring_damper_step(D_004f37c0, D_004f37d0, D_004f37e0, 0.07f, 2.5f, 0.5f, 0.001f);
-    *a = D_004f37c0.x;
-    *b = D_004f37c0.y;
+    dk_event_camera_angle_goal.x = *a;
+    dk_event_camera_angle_goal.y = *b;
+    dk_event_camera_angles = vec_spring_damper_step(dk_event_camera_angles, dk_event_camera_angle_goal, dk_event_camera_angle_vel, 0.07f, 2.5f, 0.5f, 0.001f);
+    *a = dk_event_camera_angles.x;
+    *b = dk_event_camera_angles.y;
 }
 
 // Camera mode 1 update: fix the radian, smooth if asked, then apply to the camera.

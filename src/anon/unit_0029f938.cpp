@@ -392,6 +392,8 @@ s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void *, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void *, s32) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void *, s32, s32, s32) asm("YS__MESSAGEDRAW__draw");
+// Draws the text of an Ansem report page in the Journal inside a clipping rectangle at
+// (`a0`, `a1`, `a2`).
 /*TARGET 002a0200*/
 void Tz__JmAnsem__DrawMess(s32 a0, s32 a1, s32 a2) asm("Tz__JmAnsem__DrawMess");
 void Tz__JmAnsem__DrawMess(s32 a0, s32 a1, s32 a2)
@@ -546,6 +548,8 @@ void func_00239700(void *) asm("func_00239700");
 void func_0031a838(void *) asm("_Z10ErrorRaisePv");
 void func_0023f800(void *) asm("_ZN2Tz7LayFileC1Ev");
 void memset(void *, s32, s32) asm("_Z6memsetjjjj");
+// Initializes the Journal diagram page: allocates its work memory, clears it and sets up
+// its layout and sequences.
 /*TARGET 002a0588*/
 void Tz__JmDiagram__Init(void) asm("Tz__JmDiagram__Init");
 void Tz__JmDiagram__Init(void)

@@ -41,7 +41,7 @@ struct O1cc220 { u8 pad[0x588]; u32 flags; u8 pad2[0x7f8 - 0x58c]; u32 flags2; }
 extern "C" {
 extern u8 ys_prize_ca_vtable;
 extern void* ys_prize_ca_instance;
-extern f32 D_0036e228[];   // prize effect parameters ([1]: height above the ground)
+extern f32 ys_prize_effect_params[];   // prize effect parameters ([1]: height above the ground)
 extern u32 rand_state;
 extern f32 D_0036d4a8;
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
@@ -115,7 +115,7 @@ void YS__PRIZE_CA__dtor_delete(void** self) {
 u8* PrizeSetAppear(void* self, void* pos) asm("_ZN2YS5PRIZE6appearEPKNS_11PRIZEEFFECT5PARAMERKN2kn7FVectorE");
 u8* PrizeSetAppear(void* self, void* pos)
 {
-    u8* p = prize_appear_scattered(self, (u8*)D_0036e228, pos);
+    u8* p = prize_appear_scattered(self, (u8*)ys_prize_effect_params, pos);
     if (p) ((Prize1cc5c8*)p)->flags |= 4;
     return p;
 }
@@ -205,15 +205,15 @@ void YS__PRIZE_CA__InitAppear(Vn1cc0* pos, s32 n)
         off.z = func_002f87c0(a) * r;
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&p), "r"(pos), "r"(&off) : "memory");
         YS__BG__GetGroundPos(&p, &g, 4, 1000.0f, 200.0f);
-        g.y -= D_0036e228[1];
+        g.y -= ys_prize_effect_params[1];
         Prize1cc3b8* fx = (Prize1cc3b8*)PrizeSetAppear(ys_prize_ca_instance, &g);
         fx->func = func_001c7520;
         asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&fx->vel) : "memory");
     }
 }
 
-extern s8 D_01d49990;      // guard of the function-static offset below
-extern Vn1cc0 D_01d499a0;  // static FVector(0, -100, -80, 1)
+extern s8 ys_prize_ca_return_offset_guard;      // guard of the function-static offset below
+extern Vn1cc0 ys_prize_ca_return_offset;  // static FVector(0, -100, -80, 1)
 void func_001ccdf0(void);
 void func_001cc868(void);
 void func_002fd188(void (*)(void));
@@ -234,13 +234,13 @@ static inline void*& PrizeSet1cc5c8() { return ys_prize_ca_instance; }
 // Returns 1 when the source runs out or no prize could be made.
 s32 YS__PRIZE_CA__Return(u8* from, u8* to, s32 n)
 {
-    if (D_01d49990 == 0) {
-        D_01d49990 = 1;
-        D_01d499a0.set(0.0f, -100.0f, -80.0f, 1.0f);
+    if (ys_prize_ca_return_offset_guard == 0) {
+        ys_prize_ca_return_offset_guard = 1;
+        ys_prize_ca_return_offset.set(0.0f, -100.0f, -80.0f, 1.0f);
         func_002fd188(func_001ccdf0);
     }
     Vn1cc0 ofs;
-    asm volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\tvmulax.wxyz ACC, $vf1, $vf5x\n\tvmadday.wxyz ACC, $vf2, $vf5y\n\tvmaddaz.wxyz ACC, $vf3, $vf5z\n\tvmaddw.wxyz $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%0)" : : "r"(&ofs), "r"(from + 64), "r"(&D_01d499a0) : "memory");
+    asm volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\tvmulax.wxyz ACC, $vf1, $vf5x\n\tvmadday.wxyz ACC, $vf2, $vf5y\n\tvmaddaz.wxyz ACC, $vf3, $vf5z\n\tvmaddw.wxyz $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%0)" : : "r"(&ofs), "r"(from + 64), "r"(&ys_prize_ca_return_offset) : "memory");
     const Vn1cc0 pos = YS__OBJ__get_target_pos(to);
     for (s32 i = 0; i < n; i++) {
         if (((YsBtlObj*)from)->prize_count == 0) return 1;

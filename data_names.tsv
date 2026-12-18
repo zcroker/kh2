@@ -15,6 +15,11 @@ gumi_battle_ovl_allocator	0032ba74	common/gumibattle.cpp: overlay memory allocat
 pause_param	0032ba78	sure: GetPauseParam returns it
 gumi_battle_stage_no	0032ba7c	sure: getGumiBattleStageNo / setGumiBattleStageNo
 gumimenu_mode	0032ba90	sure: getGumiMenuMode returns &D_0032ba90; GUMIMENU::CreateTask uses .manager
+gumimenu_allocator0	0032babc	common/gumimenu.cpp (Gummi menu loader): X = kn::MemoryAllocator::createMemoryAllocator(FixAlloc(0xb00000), 0xb00000); freed at exit
+gumimenu_allocator1	0032bac0	common/gumimenu.cpp: X = createMemoryAllocator(p, 0x40000) (first part of a 0x1e0000 FixAlloc)
+gumimenu_allocator2	0032bac4	common/gumimenu.cpp: X = createMemoryAllocator(p, 0x180000)
+gumimenu_allocator3	0032bac8	common/gumimenu.cpp: X = createMemoryAllocator(p, 0x20000)
+gumimenu_buf_flags	0032bad0	common/gumimenu.cpp: u8 X[3]; gumimenu_get_flag(i) returns X[i], gumimenu_get_buf0 / get_buf return the work buffer only if its flag is set; cleared at load
 area_running	0032bad8	common/area.cpp: area thread sets X = 1 at start and 0 at exit (1 while an area runs)
 area_current	0032bae0	likely: u8 world + u8 area (D_0032bae1) of the current map: compared with 2056/781, passed to YS::AREAINFO::Get, AREA::setCurrent writes it
 area_next	0032baf0	AREA__MapJump copies *pos into X; area_start_thread(&X); dk::Area finalizer/Monochrome exit take &X
@@ -78,6 +83,7 @@ kn_animation_work_vtable	00347c00	sure: vtable: deleting dtor kn__AnimationWork:
 kn_tex_anm_work_vtable	00347c30	sure: vtable: deleting dtor kn__TEXAnmWork::dtor_delete
 kn_uv_scroll_work_vtable	00347c60	sure: vtable: deleting dtor kn__UVScrollWork::dtor_delete
 kn_vif1_packet_buffer	00347c88	sure: kn::Vif1::addGsDirectPacket/closeGsRegisterPacket pass &D_00347c88 to kn::Vif1PacketBuffer
+g_ambient_color	00347ce0	Lights unit_00134668: FVector(0.3,0.3,0.3,1), comment "ambient colour"; overview "the global ambient colour"; getter *g = X
 dk_bgse_bgm_slots	00347d30	sure: bgm_slot_get_volume/set_volume/set_id/set_cur index D_00347d30[i]
 dk_treasure_info_manager	00347d64	comment "dk::TREASURE_INFO manager (18320 bytes, pointer in D_00347d64)"; X = p; dk__TREASURE_INFO__create(X)
 dk_treasure_event_info_vtable	00347d90	sure: vtable: deleting dtor dk__TREASURE_EVENT_INFO::dtor_delete
@@ -163,6 +169,8 @@ dk_gauge_friend_vtable	0034a848	likely: vtable: dk::GAUGE_FRIEND::update
 dk_gauge_player_vtable	0034a920	likely: vtable: dk::GAUGE_PLAYER::reload/damageMiddle...
 dk_gauge_one_vtable	0034a958	sure: vtable: deleting dtor dk__GAUGE_ONE::dtor_delete
 dk_camera_config_button_masks	0034a970	harata/libdk/cameraconfig.cpp: u64[4] {0x40000,0x80000,0x100000,0x200000} pad masks (zoom in/out, left, right) tested by dk::CameraConfig
+dk_scope_camera_target	0034a990	dk scope camera (scopecamera.cpp): extern u8*, comment "target object"; YS__OBJ__get_pos(X) for the eye
+dk_scope_camera_eye_height	0034a994	dk scope camera (scopecamera.cpp): extern f32, comment "eye height offset"
 dk_light_fadeout	0034a998	sure: LIGHT::fadeout stores its value
 dk_light_fadein	0034a99c	sure: LIGHT::fadein stores its value
 dk_book_camera_center	0034a9b0	harata/libdk/bookcamera.cpp: orbit centre; set from octree hit or aim pos, copied into c->v128
@@ -175,6 +183,7 @@ dk_talk_camera_active	0034aa10	dk__TalkCamera__create sets X = 1; the update cle
 dk_talk_camera_mode	0034aa11	dk__TalkCamera__create sets X = mode; calcCamera tests X == 1
 dk_talk_camera_target	0034aa18	dk__TalkCamera__create copies the YS::TARGET *t into X
 dk_target_camera_screen_box	0034aa30	harata/libdk/targetcamera.cpp: {32,480,8,408} on-screen box passed to checkVisibleObject
+dk_target_camera_change	0034aa40	dk::TargetCamera (targetcamera.cpp): ChangeFlag; TargetCamera::change(t) sets lock target and X.changed = 1; update clears X.changed
 dk_target_camera_yaw_offset	0034aa44	targetcamera.cpp: 0 or +-20 degrees from clip flags; added to the saved yaw
 dk_target_camera_points	0034aa50	targetcamera.cpp: TcPoint[2] target and player positions
 dk_target_camera_lock_target	0034aa70	targetcamera.cpp: locked-on YS::TARGET; YS__TARGET__get_camera_collision_pos(buf, &X)
@@ -208,7 +217,9 @@ ys_party_vtable	0034e8b8	sure: vtable: dtor YS__PARTY__dtor (slot 0); 45 uses
 ys_player	0034e948	sure: player object pointer: getters OBJ_GetPlayer and player return it
 ys_player_vtable	0034e958	sure: vtable: dtor YS__PLAYER__dtor (slot 0); 7 uses
 ys_friend_vtable	0034ebc8	sure: vtable: dtor YS__FRIEND__dtor (slot 0); 10 uses
+ys_progress_filename	0034ec68	yasui/libys/progress.cpp: void* X = "00progress.bin"; YS__PROGRESS__Read: YS__DATABUFF__ReadBar(X)
 ys_areadata_buffer	0034ecf4	yasui/libys/areadata.cpp YS::AREADATA::Init: frees the old X, X = YS__CACHE_BUFF__FixAlloc(size), YS__FILE__ReadBarBack(buf, X, 0, 0); GetUnitData / find_* read X
+ys_areadata_menu_prefix	0034ecf8	yasui/libys/areadata.cpp: char* X = "menu/"; strncmp(s, X, strlen(X)) path prefix test
 ys_unit_count	0034ed00	YS::UNIT: comment "units in use"; new returns &ys_unit_pool[X++]; delete X--; loops i < X
 ys_unit_player	0034ed04	sure: YS::UNIT::SetPlayer stores its argument here
 ys_btlobj_vtable	0034ee08	sure: vtable: dtor YS__BTLOBJ__dtor (slot 0); 143 uses
@@ -225,6 +236,7 @@ ys_attack_obj_vtable	00350758	sure: vtable: dtor YS__ATTACK_OBJ__dtor (slot 1); 
 ys_attack_magic_vtable	00350778	sure: vtable: deleting dtor YS__ATTACK_MAGIC__dtor_delete (slot 1); 15 uses
 ys_prize_instance	00350790	unit_001a4db0 overview: "constructors that register the single instance (D_00350790)"; YS__PRIZE__ctor / YS__PRIZE__PRIZE set X; ClearAll / drop_items read it
 ys_magic_entries	00350800	yasui/libys/magic.cpp: MAGIC_ENT X[6]; MAGIC::ClearAll calls ryj__PAX__kill_all(&X[i].pax); YS__MAGIC__Init / Reset / Cast / GetCommand index X
+ys_bg_next_search_dir	003509a0	yasui/libys/bg.cpp: comment "next search direction"; angle from X bits, X = (X + 1) % 8
 ys_window_system_tutorial_vtable	00350a70	sure: vtable: dtor YS__WINDOW_SYSTEM_TUTORIAL__dtor (slot 1); 18 uses
 ys_window_tutorial_vtable	00350ab0	likely: vtable: YS::WINDOW_TUTORIAL::draw over YS::WINDOW_BASE methods
 ys_window_check_vtable	00350af0	sure: vtable: deleting dtor YS__WINDOW_CHECK::dtor_delete
@@ -251,6 +263,7 @@ ys_changeform_instance	00351184	YS__CHANGEFORM__CHANGEFORM: if X then YS__CHANGE
 qwbuf_base	003511b8	qwbuf: RAM setup X = D_003a99f0, scratchpad setup X = 0x70000000; qwbuf_cur is reset to X
 qwbuf_end	003511bc	qwbuf: RAM setup X = base + 16384, scratchpad setup X = 0x70004000; qwbuf_alloc compares X < qwbuf_cur + n * 16
 qwbuf_on_spr	003511c2	qwbuf: scratchpad setup (base 0x70000000) sets X = 1, RAM setup sets X = 0
+ys_libretto_filename_fmt_ptr	003511c4	YS::LIBRETTO (unit_001b82d8): extern const char*, comment "libretto file name format"; sprintf(buf, X, area name)
 ys_player_command_vtable	00351228	sure: vtable: deleting dtor YS__PLAYER_COMMAND::dtor_delete
 ys_field_command_vtable	00351260	sure: vtable: deleting dtor YS__FIELD_COMMAND::dtor_delete
 ys_prizebox_vtable	003512e8	sure: vtable: dtor YS__PRIZEBOX__dtor (slot 0); 18 uses
@@ -319,10 +332,13 @@ sa_event_ctrl_thread	0035de34	sa::EVENT::event_task_create: if (!X) X = TASK_MAN
 sa_event_task_mgr	0035de3c	sa::EVENT::event_task_create: X = ((TaskMgrHolder*)func_00102c80())->task_mgr; event_file / event_ctrl threads are created with TASK_MANAGER__create_thread(X, ...); event_free_heap_buffers clears it
 sa_event_light_table	0035de50	sa__EVENT__set_bin_light(a0) stores the table in X; sa__EVENT__light_ctrl walks X->e[0..n)
 sa_event_countdown_pending	0035de64	sa__EVENT__set_bin_countdown sets X = 1 or 2; sa__EVENT__last_countdown reads it (mode) and clears it
+sa_event_countdown_mode	0035de68	sa__EVENT__event_run stores arg f in X; sa__EVENT__set_bin_countdown switch (X) picks the countdown count / pending mode
+sa_event_round_number	0035de6c	sa__EVENT__event_run stores arg g in X; event_countdown.cpp: if X != -1, sa__ROUND_NUMBER__create(q, X, p)
 sa_event_mission_effect_pax	0035de84	sa__EVENT__set_bin_seq_mission_effect: PAX data w = X; ryj__PAX__start(w, ...) / ryj__PAX__each_group(X, ...)
 sa_event_mission_effect	0035de88	sa__EVENT__set_bin_seq_mission_effect: X = ryj__PAX__start(...) (case 0); later cases stop it
 sa_event_channels	0035de90	likely: [8][32] W1696Chan; sa::EVENT::set_objcamera_event_in
 sa_musical_clear_vtable	0035df98	sure: vtable: dtor sa__MUSICAL_CLEAR::dtor
+sa_musical_score_counter_desc	0035e070	sasa/musical_score.cpp: s32[14] counter description table ("the s32 tables D_0035e070 etc.: x0 = digit sprite"); passed as Desc94* to sa__MUSICAL_SCORE__create
 sa_musical_score_vtable	0035e190	sure: vtable: sa::MUSICAL_SCORE::destroy/update
 sa_musical_combo_vtable	0035e1b8	sure: vtable: deleting dtor sa__MUSICAL_COMBO::dtor_delete
 sa_musical_target_image	0035e298	sa::MUSICAL_TARGET::init creates the dk sprite image object into X; getImage returns X + 32
@@ -644,6 +660,7 @@ ti_mg_al_escape_vtable	00362dc8	sure: vtable: deleting dtor Ti__MG_ALEscape::dto
 ti_mg_eh_sidecar_vtable	00362eb8	sure: vtable: deleting dtor Ti__MG_EHSidecar::dtor_delete
 bd_trap_table_6	00363060	sure: void*[48] {func, nargs} pairs: Ts::trap_prize_appear, Ts::trap_target_searcher_init, Ts::trap_obj_stop; entry 6 of D_0034dbf8
 bd_trap_table_7	003632a0	likely: struct PK: Ts::trap_attack_hit_mark_pos ...; entry 7 of D_0034dbf8
+flare_task	003633c8	flares (sugi/flare.cpp): extern u8*, comment "the task"; created once if X == 0, cleared to 0 at shutdown
 ts_trinity_shot_obj_vtable	00363758	sure: vtable: dtor Ts__TRINITY_SHOT_OBJ__dtor (slot 0); 7 uses
 menu_widget_vtable	003637e0	sure: vtable: deleting dtor menu__Widget__dtor_delete (slot 1); 86 uses
 menu_window_vtable	00363808	sure: vtable: deleting dtor menu__Window::dtor_delete
@@ -652,6 +669,7 @@ menu_obj_widget_vtable	00363860	sure: vtable: deleting dtor menu__ObjWidget::dto
 menu_layout_widget_vtable	00363880	sure: vtable: dtor menu__LayoutWidget__dtor (slot 0); 25 uses
 menu_sound_pause_active	003638c0	sure: MenuSound::isPauseActive returns it
 rand_state	003638d0	sure: int: Rand/rnd do seed *= 69069 (0x10dcd) and return it
+friend_motion_id_tables	003638d8	unit_002efd68 (friend/party motion controllers): s32[3][6], comment "motion id tables: idle, idle2, stop, turn right, turn left"; overview "The motion tables (0x3638d8)"
 ys_landing_list	00363c24	sure: YS::LANDING::GetList returns it
 sce_gs_gparam	00363c40	sure: sceGsGetGParam returns &D_00363c40 (libgraph)
 dbc_initialized	00363d10	sceDbcInit returns early if X == 1 and sets it to 1 at the end; sceDbcEnd checks it
@@ -684,32 +702,85 @@ class_type_info_vtable	00367818	sure: vtable: dtor __class_type_info__dtor (slot
 std_bad_typeid_vtable	00367848	sure: vtable: dtor std__bad_typeid__dtor (slot 0); 10 uses
 std_bad_cast_vtable	00367860	sure: vtable: dtor std__bad_cast__dtor (slot 0); 10 uses
 std_bad_exception_vtable	003678f8	sure: vtable: dtor std__bad_exception__dtor (slot 0); 10 uses
+str_bgm_music118_vsb	0036ac80	retail ELF string "bgm/music118.vsb"; dk__BGM__transferWaveFile YS_FILE_GetSize(X) / YS__FILE__ReadBack(X, buf)
 str_field2d_zz0command_fmt	0036acb0	retail ELF string "field2d/%s/zz0command.2dd" (extern char array, field 2D command file format)
 str_field2d_command_fmt	0036acd0	retail ELF string "field2d/%s/%s%1dcommand.2dd"
 str_cdrom0_root	0036b600	retail ELF string "cdrom0:\\"
 str_obj_mdlx_fmt	0036c440	retail ELF string "obj/%s.mdlx"
 str_obj_memo_mset_fmt	0036c478	retail ELF string "obj/%s_MEMO.mset"
+str_tag_dsa	0036c600	retail ELF string "dsa" (yasui/libys/progress.cpp: extern const s8 X[8] = "dsa"); YS__PROGRESS__Read: worldpoint_set_table(bar_find_named(bar, 2, TAG(X))->data)
+str_tag_wldf	0036c608	retail ELF string "wldf" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_epsd	0036c610	retail ELF string "epsd" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_wlds	0036c618	retail ELF string "wlds" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_link	0036c620	retail ELF string "link" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_wmky	0036c628	retail ELF string "wmky" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_ard_fmt	0036c7b8	retail ELF string "ard/%s.ard"
 str_obj_mset_fmt	0036c8f0	retail ELF string "obj/%s.mset"
+str_tag_pref	0036cf28	retail ELF string "pref" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_rcct	0036cf30	retail ELF string "rcct" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_went	0036cf40	retail ELF string "went" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_wmst	0036cf48	retail ELF string "wmst" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_arif	0036cf50	retail ELF string "arif" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_item	0036cf58	retail ELF string "item" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_trsr	0036cf60	retail ELF string "trsr" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_memt	0036cf68	retail ELF string "memt" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_ftst	0036cf70	retail ELF string "ftst" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_ipic	0036cf78	retail ELF string "ipic" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_sklt	0036cf80	retail ELF string "sklt" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_evtp	0036cf88	retail ELF string "evtp" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_atkp	0036cf90	retail ELF string "atkp" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_ptya	0036cf98	retail ELF string "ptya" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_enmp	0036cfa0	retail ELF string "enmp" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_przt	0036cfa8	retail ELF string "przt" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_vtbl	0036cfb0	retail ELF string "vtbl" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_lvup	0036cfb8	retail ELF string "lvup" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_bons	0036cfc0	retail ELF string "bons" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_btlv	0036cfc8	retail ELF string "btlv" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_lvpm	0036cfd0	retail ELF string "lvpm" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_patn	0036cfd8	retail ELF string "patn" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_plrp	0036cfe0	retail ELF string "plrp" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_limt	0036cfe8	retail ELF string "limt" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_sumn	0036cff0	retail ELF string "sumn" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_magc	0036cff8	retail ELF string "magc" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_vbrt	0036d000	retail ELF string "vbrt" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_fmlv	0036d008	retail ELF string "fmlv" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_stop	0036d010	retail ELF string "stop" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 ys_item_magic_to_item	0036d468	sure: YS::ITEM::MagicToItem returns D_0036d468[a0]
 str_voice_battle_vsb_fmt	0036d940	retail ELF string "voice/%s/battle/%s%d_%s.vsb"
 str_itempic_imd_fmt	0036d9a8	retail ELF string "itempic/item-%03d.imd"
+str_tag_dead	0036da70	retail ELF string "dead" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_comb	0036da78	retail ELF string "comb" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_gage	0036da80	retail ELF string "gage" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_comd	0036da98	retail ELF string "comd" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_msn_bar_fmt	0036dbf0	retail ELF string "msn/%s/%s.bar"
+ys_prize_effect_params	0036e228	YS::PRIZE_CA (unit_001cc048): extern f32[], comment "prize effect parameters ([1]: height above the ground)"
+str_tag_plyr	0036e2c0	retail ELF string "plyr" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_fmab	0036e2c8	retail ELF string "fmab" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_prty	0036e2d0	retail ELF string "prty" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_magi	0036e2d8	retail ELF string "magi" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_tag_sstm	0036e2e0	retail ELF string "sstm" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 ys_limit_filename_fmt	0036e448	retail ELF string "limit/%s/%s"; YS__LIMIT_TABLE__get_filename sprintf format
 str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; printf'd by ryj_assert_fail_msg, pppLoopEnd
 str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978
 str_part_mng_c	0036e9d0	sure: rodata "partMng.c": file name passed to the ryj assert helper in ppp part code
+str_ppp_alloc_error_fmt	0036ef40	retail string "pppAlloc error size=%d\n" (unit_001e0cb8 comment and R_ word dump); printf(X, size)
+str_ppp_ryj_draw_shipoly_bone_c	00370398	retail ELF string "ryjProg/pppRyjDrawShipolyBone.c"; file argument of ppp_assert_fail(cond, X, line)
+str_ppp_ryj_mega_birth_c	003704e8	retail ELF string "ryjProg/pppRyjMegaBirth.c" (assert file name)
+str_draw_shape_c	00370ad8	retail ELF string "draw/shape.c" (assert file name)
 sa_event_voice_dir_fmt	003712d8	retail ELF string "voice/%s/event/"; sa__EVENT__getAudioFileName sprintf format
 sa_event_vag_ext	003712e8	retail ELF string ".vag"; sa__EVENT__getAudioFileName strcat suffix
 submenu_table	00371840	submenu_find_entry_by_id: loops X[i].id >= 0 and returns &X[i] when id matches (comment "12-byte entry of the sub-menu table")
+camp_menu_pause_sound_list	003726c8	unit_002530c8 func_002535d0: "Returns the pause sound mode for camp menu a: 2 if the menu is in the X list"; s8 list ended by negative
 simple_stat_table	00374050	comment "Tz::SimpleStat table at D_00374050 (6-byte entries, indexed by D_0035f24c)"; func_0028da70(simple_stat_sprite, X[simple_stat_index].v)
 cm_tutorial_table	003742c8	Tz::CmTutorial: table of tutorial entries ended by id 0; GetDrawList filters X[i].type == type; Ctrl / CreateGra / next_page compare X[list[cur]].g and read X[...].idx for the text
 tr_cy_2ld_filename_fmt	003743f8	retail ELF string "file/%s/tr_cy.2ld"
 debug_frame_prefix_fmt	00374dd8	vsb_owner1025_O0.cpp: const char X[] = "\x1b[44m%06d:\x1b[0m" (shared .rodata string), printf(X, main_frame_counter) before debug messages
 sound_seb_filename_fmt	00374f70	retail ELF string "se/se%03d.seb"; sound_get_seb_filename sprintf format
 sound_wave_filename_fmt	00374f80	retail ELF string "se/wave%04d.wd"; sound_get_wave_filename sprintf format
+str_libretto_wm_bar_fmt	00374fe8	retail ELF string "libretto/%s/wm%d.bar"; unit_002be020 sprintf(p + 16, X, s, p[0])
 rem_pio2f_two_over_pi	003772b0	fdlibm __ieee754_rem_pio2f (batch_wcx2.cpp): comment "two_over_pi is D_003772b0"
 rem_pio2f_npio2_hw	003775c8	fdlibm __ieee754_rem_pio2f (batch_wcx2.cpp): comment "npio2_hw is D_003775c8"; extern const s32 table read by the rem_pio2f port
+str_libkernl_internal_error	00377e28	sdk libkernl_00306058.c: comment "## internel error in libkernl.a!\n" (retail string)
 clz_tab	003784b0	libgcc udivmoddi4.h: count_leading_zeros reads X[__xr >> __a] (declared as __clz_tab)
 ssl_esc_red	00378ac8	unit_002b6678 comment: the short string "\x1b[41m" (D_00378ac8), printf'd before SSL error messages
 ssl_esc_reset	00378ad0	unit_002b6678 comment: the short string "\x1b[0m" (D_00378ad0), printf'd after SSL error messages
@@ -728,10 +799,32 @@ kn_camera_saved	003a83b0	kn__saveCameraState copies kn_camera_multi into X; kn__
 kn_friend_warp_points	003a9040	sure: kn::Friend::addWarpPoint / invalidateWarpPoint pass &D_003a9040 to kn::PositionBuffer
 dk_bgse_loaded_info	003b8b20	harata/libdk/bgse.cpp: dk::BGSE load functions return early when the new SE info equals X, then copy it into X
 dk_bgse_back_ground_se_bank	003b8b38	sure: dk::BGSE::getBackGroundSeBank returns it
+dk_field2dd_field_filename	003b8b80	field2dd.cpp: comment "field file name"; sprintf(X, "field2d/%s/%s0field.2dd", ...) then YS__FILE__ReadBarBack(X, field buf)
+dk_field2dd_command_filename	003b8ba0	field2dd.cpp: comment "command file name"; sprintf(X, "field2d/%s/zz0command.2dd" / "%s%1dcommand.2dd") then ReadBarBack(X, command buf)
+dk_field2dd_field_buf	003b8bc0	field2dd.cpp: comment "field file buffer"; ReadBarBack target; dk_field2dd_files.res = X
+dk_field2dd_command_buf	004193c0	field2dd.cpp: comment "command file buffer"; ReadBarBack target; dk_field2dd_command_files.res = X
+dk_gauge_player_turn_step	004f3588	Dk::GAUGE_PLAYER (unit_00157688): static f32 = Radians(4.5), comment "gauge turn step"; *ang = n * X
+dk_book_camera_data	004f35a0	dk book camera (bookcamera.cpp): static u8*, comment "book data"
+dk_book_camera_turn_speed	004f35a4	dk book camera (bookcamera.cpp): static f32 = Radians(3), comment "turn speed"
+dk_book_camera_tilt_speed	004f35a8	dk book camera (bookcamera.cpp): static f32 = Radians(10), comment "tilt speed"
+dk_lightcycle_camera_view_angle	004f35b0	dk::LightCycleCamera (unit_00159240): static f32 = deg2rad(60), comment "view angle"
+dk_talk_camera_view_angle	004f3600	dk talk camera (talkcamera.cpp): static f32 = deg2rad(60), comment "view angle"
+dk_target_camera_yaw_speed	004f3604	dk::TargetCamera (targetcamera.cpp): static TcSpeed(3 degrees); f76 (yaw) += / -= X.v * speed when cameraconfig yaw inc/dec
 dk_map_color_current	004f3650	dk::MapColor: init / setup copy dk_map_color_default into X; the fog setters (setRange + SetRgba + apply) write X.fog and apply it
 dk_fog_default	004f3694	sure: getFogDefault returns &D_004f3694
 dk_map_color_default	004f36a8	dk::MapColor: dk__MapColor__setDefaultFog writes X.fog (near, far, min, max, rgba); init and setup copy X into dk_map_color_current
 dk_map_color_loaded	004f3700	dk::MapColor: init fills X.fog with the default range 1000..1000000 and rgba 128; dk__MapColor__setup(src) copies *src into X (fog max 0 fixed to 255)
+dk_event_camera_pos	004f3760	dk::EventCamera (unit_0015cdb0): static FVec, comment "position (smoothed)"; getter returns it as the camera position
+dk_event_camera_target	004f3770	dk::EventCamera (unit_0015cdb0): static FVec, comment "target (smoothed)"
+dk_event_camera_target_goal	004f3780	dk::EventCamera (unit_0015cdb0): static FVec, comment "target goal"
+dk_event_camera_target_vel	004f3790	dk::EventCamera (unit_0015cdb0): static FVec, comment "target velocity" (spring smoothing)
+dk_event_camera_pos_goal	004f37a0	dk::EventCamera (unit_0015cdb0): static FVec, comment "position goal"
+dk_event_camera_pos_vel	004f37b0	dk::EventCamera (unit_0015cdb0): static FVec, comment "position velocity"
+dk_event_camera_angles	004f37c0	dk::EventCamera (unit_0015cdb0): static FVec, comment "angles (smoothed)"; getter returns .x/.y
+dk_event_camera_angle_goal	004f37d0	dk::EventCamera (unit_0015cdb0): static FVec, comment "angle goal"
+dk_event_camera_angle_vel	004f37e0	dk::EventCamera (unit_0015cdb0): static FVec, comment "angle velocity"
+dk_event_camera_saved_target	004f37f0	dk::EventCamera (unit_0015cdb0): static FVec, comment "saved target" (saveState)
+dk_event_camera_saved_pos	004f3800	dk::EventCamera (unit_0015cdb0): static FVec, comment "saved position" (saveState)
 dk_bgobj_task_manager	004f3b30	dk__BgObj__startTask: func_00102788(X, ...) creates the task; TASK_MANAGER__execAllTasks(X) / TASK_MANAGER__destroy(X)
 dk_bgobj_list	004f3b38	harata/libdk/bgobj.cpp: head/tail list; dk::BgObj create appends objects; YS motion walks it to hide BgObj
 dk_bgobj_draw_list	004f3b40	dk__BgObj__drawList walks then clears X.head/X.tail
@@ -740,6 +833,8 @@ screen_fade_state	004f4240	unit_001664c0 comment "the screen fade (D_004f4240)" 
 ys_vm_allocator	004f6288	YS__VM__Init(a): X = a; comment "The heap object at D_004f6288: vtable slot 0 = alloc, slot 1 = free"; unit_0016c770 allocates through X's vtable
 ys_player_res	01c5f530	yasui/libys/player.cpp: static PlayerRes s_res asm("D_01c5f530"); YS::PLAYER FieldInit/AreaInit point command / indication at X and lockon at X + 0xac0
 friend_table	01c60528	sure: FRIEND_Get(index) returns word index of this table
+ys_areadata_area	01c60530	yasui/libys/areadata.cpp: static AREA_ID s_area asm(X); load skips if func_001051a0(&X, name), then X = *name (current area id)
+ys_areadata_path	01c60560	yasui/libys/areadata.cpp: static char s_path[40] asm(X)
 ys_unit_pool	01c60588	YS::UNIT: static YS::UNIT X[64]; new returns &X[ys_unit_count++]; ActivateAll / ExecTask / DeleteAll loop X[0..ys_unit_count)
 ys_weapon_entry_table	01c60888	sure: YS::WEAPON_ENTRY::SysInit stores its argument
 ys_weapon_mset_table	01c6088c	sure: YS::WEAPON_MSET::SysInit stores its argument
@@ -769,6 +864,8 @@ ys_path_buffer_list	01d48c80	path buffers: {head, tail} list; path_buffer_ctor a
 ys_limit_instance	01d48cb0	YS::LIMIT singleton: ExecTask YS__LIMIT__exec(X, 0) when X != 0 (else checks the limit table read); YS__LIMIT__Finalizer destroys and frees X (comment "singleton at D_01d48cb0"); Init / GetPax / dtor use it
 sys_lvup	01d48cb4	sure: sys_table_set_lvup
 qwbuf_cur	01d48cb8	qwbuf: RAM / scratchpad setup set X = base; qwbuf_alloc b->start = X, X += n * 16, sync-resets when qwbuf_end < X + n * 16
+ys_libretto_table_handle	01d48cc0	YS::LIBRETTO (unit_001b82d8): comment "table handle"; X = func_001708f8(buf, -1) (file load), freed by func_00170950(X)
+ys_libretto_table_data	01d48cc4	YS::LIBRETTO (unit_001b82d8): comment "table data"; X = bar entry 2 data; bsearch(key, X + 8, X->count, 8)
 progress_wldf	01d48d90	sure: progress_table_set_wldf
 sys_cmd	01d48d98	sure: sys_table_set_cmd
 ys_obj_list	01d48da0	YS::OBJ::link / ExecAllTask / DestroyTask: head/tail list of all YS::OBJ objects
@@ -790,6 +887,8 @@ ys_summon_objs	01d49960	yasui/libys/summon.cpp: the two summon objects; YS::SUMM
 summon_mode	01d49968	sure: SUMMON_GetMode returns it
 ys_summon_seen_flags	01d49970	yasui/libys/summon.cpp overview: "Globals: ys_summon_objs, summon_mode, D_01d49970 (seen flags)"
 ys_darkness_table	01d49978	YS::DARKNESS: sys_table_set_darkness(a0) sets X = a0; YS__DARKNESS__Set bsearches the 24-byte on/off bit entries at X + 8 (count at X + 4); comment "Darkness table (D_01d49978)"
+ys_prize_ca_return_offset_guard	01d49990	YS::PRIZE_CA::Return (unit_001cc048): comment "guard of the function-static offset below"; if X == 0 { X = 1; offset.set(...) }
+ys_prize_ca_return_offset	01d499a0	YS::PRIZE_CA::Return (unit_001cc048): comment "static FVector(0, -100, -80, 1)", the fixed source-local appear offset
 item_stat_table	01d5ba00	sys_table_set_item_stat(value): X = value; comment "Table at D_01d5ba00 searched by item_stat_find: a count, then 16-byte entries"; item_stat_find bsearches X
 sys_rcct	01d5ba04	sure: sys_table_set_rcct
 sys_evtp	01d5ba0c	sure: sys_table_set_evtp

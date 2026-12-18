@@ -327,6 +327,8 @@ static inline f32 W1649Dot(const W1649Vec* a, const W1649Vec* b)
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0" : "=f"(r) : "r"(a), "r"(b) : "$8");
     return r;
 }
+// Converts a rotation matrix to Euler angles, choosing the solution nearest to the
+// previous angles `prev` (to avoid flips). Writes the angles into `prev`.
 void fmatrix_to_euler_nearest(W1649Mtx* m, W1649Vec* prev) asm("fmatrix_to_euler_nearest");
 void fmatrix_to_euler_nearest(W1649Mtx* m, W1649Vec* prev)
 {

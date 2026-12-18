@@ -604,6 +604,8 @@ void* func_002d1260(void) asm("func_002d1260");
 QV* Ti__MGOarashi__pre_camera_movement(void*) asm("Ti__MGOarashi__pre_camera_movement");
 typedef void* (*CB470Fa0)(void*);
 typedef void (*CB470F28)(void*, s32, s32);
+// Exec step of a "PO" prize in the Oarashi minigame: moves it with speed and
+// acceleration, checks if the player got it and plays its sound.
 s32 u_call4_001cb470(CB470* o) asm("_Z16u_call4_001cb470jjjj");
 s32 u_call4_001cb470(CB470* o) {
     if (o->t >= o->f60) {

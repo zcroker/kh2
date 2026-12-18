@@ -20,7 +20,7 @@
 
 static inline f32 Radians(f32 deg) { return deg * 0.0174532925f; }
 
-static f32 D_004f3588 __attribute__((aligned(4))) = Radians(4.5f);  // gauge turn step
+static f32 dk_gauge_player_turn_step __attribute__((aligned(4))) = Radians(4.5f);  // gauge turn step
 
 // 157688 .. 1576d0: vtable entries that forward to the shared handlers with a message number
 namespace g0 {
@@ -94,6 +94,8 @@ void dk__GAUGE_PARTY__updateAction(u32 gaugeParty) {
     return dk__GAUGE_PLAYER__setFace(s0);
 }
 
+// Plays or stops the low-HP alert sound for the HUD player gauge, depending on whether
+// the party member is in danger or dead, and sets the gauge face to match.
 void gauge_player_update_alert_se(u32 gaugePartyArg) asm("gauge_player_update_alert_se");
 void gauge_player_update_alert_se(u32 gaugePartyArg) {
     u32 gaugeParty = gaugePartyArg;
@@ -264,6 +266,8 @@ void gauge_player_set_bar_scale(u8*, u32, u32) asm("gauge_player_set_bar_scale")
 void gauge_player_set_bar_scale_f(u8*, u32, f32) asm("gauge_player_set_bar_scale_f");
 void func_001395a8(u8*) asm("func_001395a8");
 
+// Updates the MP bar of the HUD player gauge: bar scale, MP charge and drive loop
+// animation.
 void dk__GAUGE_PLAYER__updateMP(u8* o) asm("dk__GAUGE_PLAYER__updateMP");
 void dk__GAUGE_PLAYER__updateMP(u8* o) {
     if (YS__SHEET__is_mpdrive(DKG_SHEET(((DkGaugeParty*)o)->owner)) == 0) {

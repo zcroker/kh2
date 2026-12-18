@@ -35,6 +35,8 @@ u32 func_001a6d08(s32) asm("func_001a6d08");
 void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
 void Tz__IShopInfo__AddItemData(Out14*, u8*, u32, u32) asm("Tz__IShopInfo__AddItemData");
 void ishopinfo_add_other_shop_items(s32 a0, u16 a1, Out14* a2) asm("ishopinfo_add_other_shop_items");
+// Builds the item list of shop `a0` into `o`: checks each item's data and unlock flags,
+// then adds the extra shop items.
 /*TARGET 00263ee0*/
 void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) asm("Tz__IShopInfo__GetShopTbl");
 void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) {

@@ -41,6 +41,9 @@ struct Tree83 {
 };
 s32 dk__Aabbox__intersectInBox(Box83*, void*) asm("dk__Aabbox__intersectInBox");
 s32 aabbox_transform_vertices(Sys83*, Box83*) asm("aabbox_transform_vertices");
+// Picks the triangles of an octree draw file that fall in a shadow volume: walks the
+// tree from `node`, tests each child box and adds the matching groups to the list
+// (recursive).
 /*TARGET 00148c50*/
 void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) asm("dk__OctDrawFile__selectShadowGroup");
 void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) {

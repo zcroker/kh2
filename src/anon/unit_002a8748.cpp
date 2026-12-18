@@ -144,6 +144,7 @@ void Tz__JmQuest__Init(void)
 
 // 002a8a00 (was src/anon/auto80_199_queue.cpp)
 namespace n002a8a00 {
+// Closes the Journal quest page and frees its work memory.
 /*TARGET 002a8a00*/
 void Tz__JmQuest__Exit(void) asm("_Z17Tz__JmQuest__Exitv");
 void Tz__JmQuest__Exit(void) {

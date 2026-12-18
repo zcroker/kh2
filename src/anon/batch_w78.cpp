@@ -62,7 +62,7 @@ s32 func_001581d0(u32);
 s32 func_002ba358(void);
 void func_002ba390(void);
 extern u8* dk_octree_ocl_file;
-extern f32 D_004f3588;
+extern f32 dk_gauge_player_turn_step;
 extern u32 D_0032b984;
 extern u8 area_current[];
 

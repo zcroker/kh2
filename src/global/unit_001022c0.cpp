@@ -67,6 +67,8 @@ s32 setjmp_qregs__102350(u8*) asm("setjmp_qregs");
 void u32_stack_pop__102350(void) asm("u32_stack_pop");
 void longjmp_qregs__102350(C102350*) asm("_Z13longjmp_qregsPv");
 C102350* u32_stack_top__102350(void) asm("u32_stack_top");
+// Runs a task (coroutine): switches to its own stack and resumes it where it stopped, or
+// starts it, then returns to the caller when it waits.
 void TASK__exec(T102350* t)
 {
     C102350* c;
@@ -152,6 +154,7 @@ struct LNode { u8 p0[44]; s32 key; u8 p48[8]; LNode* link[2]; };  // link[0]=nex
 struct LHead { LNode* head; LNode* tail; };
 struct LList { u8 p0[8]; LHead ls; u8 p16[256]; LNode* cur; };
 static inline LNode* LNext(LHead* l, LNode* n) { if (!n) return l->head; return n->link[0]; }
+// Inserts task node `n` into the task list `l`, keeping the list sorted by key.
 extern "C" void TASK_MANAGER__insertTask(LList* l, LNode* n);
 void TASK_MANAGER__insertTask(LList* l, LNode* n)
 {

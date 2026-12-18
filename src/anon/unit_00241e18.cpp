@@ -30,6 +30,8 @@
 
 // 00241e18 (was src/anon/auto80_199_queue.cpp)
 namespace n00241e18 {
+// Picks a random available entry for the memory card screen (probably a hint or
+// picture), seeded from the play time. Returns its index.
 /*TARGET 00241e18*/
 u32 mcard_pick_random_available_entry(void) asm("_Z33mcard_pick_random_available_entryv");
 u32 mcard_pick_random_available_entry(void) {

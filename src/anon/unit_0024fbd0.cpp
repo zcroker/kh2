@@ -280,6 +280,8 @@ void func_0028aa40(s32) asm("func_0028aa40");
 void func_00287b08(s32) asm("func_00287b08");
 void func_00287da0() asm("func_00287da0");
 void func_00250748() asm("func_00250748");
+// Control step of the LMMU (Atlantica) pause menu: moves the cursor, handles choosing an
+// entry or leaving.
 /*TARGET 00250130*/
 void lmmu_ctrl_sel() asm("lmmu_ctrl_sel");
 void lmmu_ctrl_sel() {

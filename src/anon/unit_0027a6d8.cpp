@@ -233,6 +233,8 @@ extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u8* cm_ability_work asm("cm_ability_work");
 extern u8 D_00373de0 asm("D_00373de0");
 extern u16 D_00373e60[] asm("D_00373e60");
+// Refreshes the list of one party member's abilities on the camp menu Abilities page:
+// names, AP cost and on/off state, plus the scroll bar.
 /*TARGET 0027aaa0*/
 void Tz__CmAbility__UpdateIndiAbilityList(void) asm("Tz__CmAbility__UpdateIndiAbilityList");
 void Tz__CmAbility__UpdateIndiAbilityList(void) {
@@ -952,6 +954,8 @@ s32 Tz__CmTop__isEnableSelector(s32) asm("Tz__CmTop__isEnableSelector");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_0028af18(s32, u32) asm("func_0028af18");
 void Tz__CmAbility__UpdateIndiAbilityList(void) asm("Tz__CmAbility__UpdateIndiAbilityList");
+// Per-frame draw update of the camp menu Abilities page: refreshes the top list, the
+// selected list, the AP gauge and the new marks depending on the page state.
 /*TARGET 0027bbe0*/
 void Tz__CmAbility__DrawUpdate(s32 a0, s32 a1) asm("Tz__CmAbility__DrawUpdate");
 void Tz__CmAbility__DrawUpdate(s32 a0, s32 a1) {
@@ -1087,6 +1091,8 @@ u8* kn__FriendSaveRam__item2index(u16) asm("kn__FriendSaveRam__item2index");
 u8* func_00281180(s32, s32) asm("func_00281180");
 void Tz__CmAbility__SetEquip(s32, s32) asm("Tz__CmAbility__SetEquip");
 #define CM_ENT(i) (((Tz::CmAbilityData*)cm_ability_work)->entry[i])
+// Equips or unequips the selected ability for the current party member on the camp menu
+// Abilities page, updating the AP use.
 /*TARGET 0027bf68*/
 void Tz__CmAbility__ChgEquip(void) asm("Tz__CmAbility__ChgEquip");
 void Tz__CmAbility__ChgEquip(void) {
@@ -1527,6 +1533,8 @@ s32 config_get_sound_mode() asm("config_get_sound_mode");
 s32 func_00242c70() asm("func_00242c70");
 s32 func_001058e8_x9950() asm("func_001058e8");
 s8 func_00105868(s32) asm("func_00105868");
+// Reads the current game config into the camp menu Config page's work (camera, right
+// stick, invert axes, summon effects, sound and so on).
 /*TARGET 0027c9a8*/
 void Tz__CmConfig__GetConfig() asm("Tz__CmConfig__GetConfig");
 void Tz__CmConfig__GetConfig() {
@@ -1577,6 +1585,8 @@ void Tz__Config__SetNaviMode(s32) asm("Tz__Config__SetNaviMode");
 void Tz__Config__SetVibration(s32) asm("Tz__Config__SetVibration");
 void config_set_sound_mode(s32) asm("config_set_sound_mode");
 void Tz__Config__SetCommandKH2(s32) asm("Tz__Config__SetCommandKH2");
+// Applies the settings chosen on the camp menu Config page to the game config (camera,
+// right stick, invert axes, summon effects, navigation, vibration, sound and so on).
 /*TARGET 0027cb48*/
 void Tz__CmConfig__SetConfig() asm("Tz__CmConfig__SetConfig");
 void Tz__CmConfig__SetConfig() {

@@ -326,6 +326,8 @@ void func_0016ce90(W268Vm*) asm("func_0016ce90");
 void YS__VM__dtor(W268Vm*) asm("YS__VM__dtor");
 void func_0016c7d8(W268Vm*) asm("func_0016c7d8");
 
+// Runs a script VM object and its child VMs in a list; children that have finished are
+// destroyed. Returns nonzero while the VM is still running.
 s32 YS__VM__exec(W268Vm* vm, W268Vm* parent)
 {
     if (!(vm->flags & 2)) {

@@ -244,6 +244,8 @@ s16* func_002ca3f8(WMGlanding* p) { return &D_00375818[p->field_288 * 4]; }
 namespace n002ca410 {
 
 
+// Closes the world map gummi landing menu: removes its cameras, frees the selector and
+// file buffer and jumps to the gummi menu if needed.
 void func_002ca410(WMGlanding* a0) asm("func_002ca410");
 void func_002ca410(WMGlanding* a0) {
     WMGlanding* s1 = a0;
@@ -462,6 +464,8 @@ struct W319C { void f(s32, s32) asm("select_init_with_tables"); };
 
 void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) asm("dk__WM_GLANDING__createSelectDeparture");
 struct LayoutV { u8 p0[40]; u32 image_freeze; };
+// Builds the "select departure" list on the world map gummi landing menu: one selector
+// item per place you can leave from, with layout, image and text positions.
 void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
     u8 buf[352];
     s32 i;

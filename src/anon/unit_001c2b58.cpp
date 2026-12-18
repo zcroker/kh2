@@ -219,6 +219,7 @@ struct S1c2 {
     f32 f108, f112;
     u32 f116;
 };
+// Initializes an ability record: clears its fields and sets the start values from `a`.
 void YS__ABILITY__init(struct S1c2* p, u32 a) asm("YS__ABILITY__init");
 void YS__ABILITY__init(struct S1c2* p, u32 a) {
     s32 i;

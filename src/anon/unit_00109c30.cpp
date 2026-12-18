@@ -271,6 +271,8 @@ u32 f10a1d0_h(s32, s32, u8) asm("gs_test_for_blend_mode");
 void kn__VU1DrawContext__setPacket(u8*, s32, u64, u64, u32, u32, u64, u64) asm("kn__VU1DrawContext__setPacket");
 s32 f10a1d0_draw(Img10a1d0*, s32*, s32, s32, s32, s32) asm("kn__ModelObj__draw_");
 void kn__Vif1__addFlushTag(void) asm("kn__Vif1__addFlushTag");
+// Draws a list of images with VU1: for each image sets the fog colour and RGBA, runs the
+// pre and post hooks and adds a flush tag.
 void vu1draw_draw_image_list(E10a1d0* e) asm("vu1draw_draw_image_list");
 void vu1draw_draw_image_list(E10a1d0* e)
 {

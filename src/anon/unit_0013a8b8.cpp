@@ -424,6 +424,8 @@ void dk__COMMAND_DRAW__COMMAND_DRAW(u8* p) {
 
 // 0013b128 (from src/anon/auto80_199_queue.cpp)
 namespace n0013b128 {
+// Clears the slots of the battle command menu display (resets the page count, selected
+// page and last mode).
 void dk__COMMAND_DRAW__clearSlots(u32 a0) asm("dk__COMMAND_DRAW__clearSlots");
 void dk__COMMAND_DRAW__clearSlots(u32 commandDraw) {
     s32 t15 = -1;
@@ -744,6 +746,8 @@ void func_001395d0(Spr*) asm("func_001395d0");
 void func_001395e8(Spr*) asm("func_001395e8");
 s32 __fixunssfsi(f32) asm("__fixunssfsi");
 void func_00138d48(Spr*, f32, f32, f32, f32) asm("func_00138d48");
+// Opens one slot of the battle command menu display: creates or reuses its sprite with
+// the given position, colour, scale and mode. Returns the sprite.
 Spr* dk__COMMAND_DRAW__open(u8* self, s32 idx, s32 c, SprInfo* info, u8 changed, s32 x, s32 y, s32 tag, f32 scale, u32 col, s32 mode) asm("dk__COMMAND_DRAW__open");
 Spr* dk__COMMAND_DRAW__open(u8* self, s32 idx, s32 c, SprInfo* info, u8 changed, s32 x, s32 y, s32 tag, f32 scale, u32 col, s32 mode) {
     u8 flag;
@@ -793,6 +797,8 @@ u32 entry168_by_index(u32 commandDraw, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 
 // 0013b838 (from src/anon/auto80_199_queue.cpp)
 namespace n0013b838 {
+// Releases the sprites of each row of the battle command menu display, starting from the
+// first row.
 void dk__COMMAND_DRAW__releaseSlotsFromStart(u32 a0) asm("dk__COMMAND_DRAW__releaseSlotsFromStart");
 void dk__COMMAND_DRAW__releaseSlotsFromStart(u32 a0) {
     s32 rowIndex = 0;
@@ -835,6 +841,7 @@ L0013b884:
 
 // 0013b8e8 (from src/anon/auto80_199_queue.cpp)
 namespace n0013b8e8 {
+// Releases the sprites of rows `a1` to `a2` of the battle command menu display.
 void dk__COMMAND_DRAW__releaseRows(u32 a0, s32 a1, s32 a2) asm("dk__COMMAND_DRAW__releaseRows");
 void dk__COMMAND_DRAW__releaseRows(u32 a0, s32 a1, s32 a2) {
     s32 rowIndex = a1;
@@ -1388,6 +1395,8 @@ u32 dk__COMMAND_DRAW__isFfClear(P*) asm("dk__COMMAND_DRAW__isFfClear");
 void dk__COMMAND_DRAW__shortCut(P*, u32*, u32) asm("dk__COMMAND_DRAW__shortCut");
 u32 dk__COMMAND_DRAW__isModeChanged(P*, u32) asm("dk__COMMAND_DRAW__isModeChanged");
 void dk__COMMAND_DRAW__drawCommandPage(P*, u32*, s32, u32, u32) asm("dk__COMMAND_DRAW__drawCommandPage");
+// Per-frame update of the battle command menu display: draws the background, handles the
+// reaction command and redraws rows when the menu changes.
 void dk__COMMAND_DRAW__update(P* p) asm("dk__COMMAND_DRAW__update");
 void dk__COMMAND_DRAW__update(P* p)
 {
@@ -2008,6 +2017,8 @@ void dk__GAUGE_FRIEND__create(void*, s32, s32) asm("dk__GAUGE_FRIEND__create");
 void dk__GAUGE_PLAYER__create(void*, s32) asm("dk__GAUGE_PLAYER__create");
 void dk__GAUGE_ENEMY__create(void*) asm("dk__GAUGE_ENEMY__create");
 void dk__GAUGE_DRAW__off(void) asm("dk__GAUGE_DRAW__off");
+// Creates all HUD gauges: allocates their heap and builds the player, friend and enemy
+// gauges and their sprite images.
 void dk_gauge_draw_create_all(void) asm("_Z24dk_gauge_draw_create_allv");
 void dk_gauge_draw_create_all(void) {
     Heap1956* h;

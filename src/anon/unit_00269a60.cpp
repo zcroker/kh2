@@ -412,6 +412,8 @@ s32 Tz__CmTop__isEnableSelector(s32) asm("Tz__CmTop__isEnableSelector");
 // get_global_bit
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_0028af18(u32, u32) asm("func_0028af18");
+// Per-frame draw update of the camp menu Equipment page: refreshes the top list, equip
+// list and help text depending on the page state.
 /*TARGET 0026a238*/
 void Tz__CmEquip__DrawUpdate(u32 p, s32 k) asm("Tz__CmEquip__DrawUpdate");
 void Tz__CmEquip__DrawUpdate(u32 p, s32 k)

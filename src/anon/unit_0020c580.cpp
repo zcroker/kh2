@@ -80,6 +80,9 @@ void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
 s32 megabirth_filter_can_emit(EmG*, u8*) asm("_Z31megabirth_model_filter_can_emitPhS_");
 void megabirth_model_filter_update(EmG*, u8*, u8*) asm("megabirth_model_filter_update");
+// Particle program: sets up a "mega birth" emitter that spawns model particles,
+// allocating its work and deciding if it can emit (range and distance check against the
+// camera).
 void func_0020c6c0(u8* base, u8* d, CtxG* c) asm("func_0020c6c0");
 void func_0020c6c0(u8* base, u8* d, CtxG* c) {
     u8* b = base + c->off[2];

@@ -29,6 +29,8 @@ struct I20a510 { V20a510 pos; V20a510 q; };
 struct M20a510 { u8 pad[0x7c]; f32 x, y, z; u8 pad2[0x9c - 0x88]; f32 r0, r1; };
 f32 vu0_rand01_c() asm("vu0_rand01_c");
 void birth(M20a510*, I20a510*, u8*) asm("birth");
+// Particle program: emits one particle from a "mega birth" emitter with a random
+// direction around the emitter matrix.
 /*TARGET 0020a510*/
 void megabirth_filter_emit(void* self, void* mv, void* itv, u8* buf) asm("megabirth_filter_emit");
 void megabirth_filter_emit(void* self, void* mv, void* itv, u8* buf) {

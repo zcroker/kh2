@@ -46,8 +46,8 @@ static inline V4 operator+(const V4& a, const V4& b) {
 }
 struct C8708 { V4 p0; u8 pad[80]; V4 p96; u8 pad2[16]; V4 p128; };
 
-extern u8* D_0034a990;  // target object
-extern f32 D_0034a994;  // eye height offset
+extern u8* dk_scope_camera_target;  // target object
+extern f32 dk_scope_camera_eye_height;  // eye height offset
 
 extern f32 dk_light_fadeout;  // blend factor
 extern f32 dk_light_fadein;  // look distance
@@ -61,8 +61,8 @@ u8* func_00140df0(void) asm("_ZN2dk9ObjCamera11getInstanceEv");
 void dk__ScopeCamera__update(C8708* o) {
     V4 a;
     V4 d;
-    a = *YS__OBJ__get_pos(D_0034a990);  // obj_get_attach_or_alt
-    a.y -= D_0034a994;
+    a = *YS__OBJ__get_pos(dk_scope_camera_target);  // obj_get_attach_or_alt
+    a.y -= dk_scope_camera_eye_height;
     d = a - D_0034a9a0;
     Normalize(&d);
     MulS(&d, dk_light_fadein);
@@ -75,8 +75,8 @@ void dk__ScopeCamera__update(C8708* o) {
 void dk__ScopeCamera__start(u8* obj, f32 f) {
     dk__ObjCamera__cancelSubjective(30.0f);
     ((dk::ObjCameraLayout*)func_00140df0())->cam_mode = 7;
-    D_0034a990 = obj;
-    D_0034a994 = f;
+    dk_scope_camera_target = obj;
+    dk_scope_camera_eye_height = f;
     dk_light_fadeout = 0.5f;
     dk_light_fadein = 10.0f;
     asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&D_0034a9a0) : "memory");
@@ -84,5 +84,5 @@ void dk__ScopeCamera__start(u8* obj, f32 f) {
 
 }  // extern "C"
 
-u8* D_0034a990 = 0;
-f32 D_0034a994 = 0.0f;
+u8* dk_scope_camera_target = 0;
+f32 dk_scope_camera_eye_height = 0.0f;

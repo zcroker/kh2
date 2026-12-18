@@ -562,6 +562,8 @@ void func_00287c00(s32) asm("func_00287c00");
 extern u32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 extern u8 D_0035f128 asm("D_0035f128");
 extern u8 D_0035f130 asm("D_0035f130");
+// Control step of the Customize page's auto-equip confirm window: reads the yes/no input
+// and applies or cancels the auto setting.
 /*TARGET 0026ff78*/
 void Tz__CmCustom__CtrlAutoConfirm(void) asm("Tz__CmCustom__CtrlAutoConfirm");
 void Tz__CmCustom__CtrlAutoConfirm(void) {

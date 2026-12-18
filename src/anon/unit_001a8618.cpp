@@ -397,6 +397,8 @@ void YS__MEMBER__MEMBER(T4*) asm("YS__MEMBER__MEMBER");
 s32 get_bits5_at(T4*, s32) asm("get_bits5_at");
 void masked_byte_store(T4*, s32, s32) asm("masked_byte_store");
 s32 bits5_find_slot(T4*, s32) asm("bits5_find_slot");
+// Fills `out` with the party member info for slot `idx`, from the 5-bit fields packed in
+// the save data.
 void func_001a8d40(T4* out, s32 idx) asm("func_001a8d40");
 void func_001a8d40(T4* out, s32 idx)
 {

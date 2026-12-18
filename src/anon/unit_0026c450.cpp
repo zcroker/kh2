@@ -1023,6 +1023,7 @@ extern u8* D_0035f118 asm("D_0035f118");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 void PauseTaskBegin_impl(void) asm("_ZN2Tz14PauseTaskBeginEv");
+// Begin step of the camp menu Party page: frozen background, layout and selector.
 /*TARGET 0026dda0*/
 void PauseTaskBegin_impl(void) asm("_ZN2Tz14PauseTaskBeginEv");
 void PauseTaskBegin_impl(void) {
@@ -1075,6 +1076,8 @@ void SetDisableButton_x(void*, u32) asm("_ZN2Tz6Select16SetDisableButtonEj");
 u8* Tz__MenuItem__start(s32, s32, s32, u32, u32, u32) asm("Tz__MenuItem__start");
 void Tz__Select__Set(void*, void*, s32, s16*, s16*) asm("Tz__Select__Set");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
+// Sets up the selector of the camp menu Party page: creates the item sequences,
+// positions and the current item.
 /*TARGET 0026df30*/
 void Tz__Selector__SetupSelector(void) asm("Tz__Selector__SetupSelector");
 void Tz__Selector__SetupSelector(void) {
@@ -1194,6 +1197,8 @@ s32 u_call4_00139d78_x(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 GetParamEx_x(void*) asm("_ZN2YI8SEQUENCE10GetParamExEv");
 u8* GetItemPtr_x(void*, s32) asm("_ZN2Tz6Select10GetItemPtrEi");
 s32 GetItemMax_x(void*) asm("_ZN2Tz6Select10GetItemMaxEv");
+// Moves the sequence positions of each selector item to its offset position, so the list
+// items line up.
 /*TARGET 0026e3b0*/
 void Tz__Selector__AdjustSeqPos(void) asm("Tz__Selector__AdjustSeqPos");
 void Tz__Selector__AdjustSeqPos(void) {

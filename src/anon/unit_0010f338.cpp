@@ -493,6 +493,8 @@ u32 kn__Friend__getInertia(u32 frObj, u32 a1, u32 a2, u32 a3) {
 
 // 0010fa68 (was src/anon/auto80_199_queue.cpp)
 namespace n0010fa68 {
+// Updates an ally's emergency target (the enemy it should deal with first), probably
+// from the danger counts in its sheet.
 /*TARGET 0010fa68*/
 void kn__Friend__updateEmergencyTarget(u8* frObjArg) asm("_Z33kn__Friend__updateEmergencyTargetPh");
 void kn__Friend__updateEmergencyTarget(u8* frObjArg) {

@@ -185,6 +185,8 @@ typedef struct { u8 pad[0x12]; u8 n; u8 pad2[0x21]; u16 a[8]; u16 b[8]; } Q3018;
 extern G3018 saveram_battle asm("saveram_battle");
 Q3018* YS__SAVERAM_BATTLE__get_partram(G3018*, u32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjj");
 P3018* YS__ITEM_TABLE__Get(void) asm("YS__ITEM_TABLE__Get");
+// Finds where item `arg0` is: in the stock or equipped on a party member. Returns a code
+// for the place.
 s32 YS__ITEM__WhereGet(u32 arg0, u32 arg1, u32 arg2, u32 arg3) asm("_Z18YS__ITEM__WhereGetjjjj");
 s32 YS__ITEM__WhereGet(u32 arg0, u32 arg1, u32 arg2, u32 arg3)
 {
@@ -289,6 +291,8 @@ void func_001a3168(s32, s32, s32) asm("_ZN2YS4ITEM6CanGetEiii");
 void YS__ITEM__GetForm(W1925_It*) asm("YS__ITEM__GetForm");
 void item_command_list_add(s32) asm("item_command_list_add");
 W1925_It* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
+// Gives item `id` (count `n`) to the player in the background: adds it to the stock, the
+// item command list, drive forms or special progress (Pooh, Atlantica).
 void YS__ITEM__GetBackyard(s32 id, s32 n) asm("YS__ITEM__GetBackyard");
 void YS__ITEM__GetBackyard(s32 id, s32 n)
 {
@@ -603,6 +607,8 @@ typedef struct SA
 } SA;
 extern SA saveram_battle asm("saveram_battle");
 u16 YS__ITEM__GetCommand(void) asm("YS__ITEM__GetCommand");
+// Adds the command of item `v` to the item command list (the Items entries in the battle
+// command menu), unless it is already there.
 void item_command_list_add(s32 v) asm("item_command_list_add");
 void item_command_list_add(s32 v)
 {

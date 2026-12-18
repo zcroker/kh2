@@ -128,6 +128,8 @@ void kn__Friend__searchEnemy(W2043a_Obj*) asm("kn__Friend__searchEnemy");
 s32 kn_friend_check_lost_target(W2043a_Obj*) asm("kn_friend_check_lost_target");
 extern u32 kn_friend_party_chara asm("kn_friend_party_chara");
 s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) asm("_Z24kn__Friend__updateTargetjjjj");
+// Checks an ally's current target: updates its position and drops it if lost. Returns
+// nonzero if the ally still has a target.
 /*TARGET 0010e130*/
 s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) asm("_Z24kn__Friend__updateTargetjjjj");
 s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {

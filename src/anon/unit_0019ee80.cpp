@@ -254,6 +254,8 @@ static inline void W1965dv3set(W1965dV3* p, s32 v) { p->x = v; p->y = v; p->z = 
 extern W1965dItem D_0032bb00 asm("D_0032bb00");
 s32 func_00181500(s32) asm("func_00181500");
 W1965dItem func_00199718(s32, s32) asm("func_00199718");
+// Finds the jump area (where a jump action leads) for the given source: checks the jump
+// type ids and fills `out` with the target position. Returns nonzero if one is found.
 s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out) asm("YS__JUMPER__get_jump_area");
 s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out)
 {

@@ -406,6 +406,8 @@ void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, s32, s32, s32) asm("YS__MESSAGEDRA
 s32 func_001a9808(s32, s32) asm("func_001a9808");
 void slist_insert_after(List*, Node*, Node*) asm("slist_insert_after");
 static inline Node* nextOf(Node* p) { return p ? p->next : ys_window_list.head; }
+// Constructor of a message window: sets up its message drawer, the message text, the
+// priority and its place in the window list.
 void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) asm("YS__WINDOW__WINDOW");
 void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) {
     self->f4 = b4;
@@ -1117,6 +1119,8 @@ void func_0014c9f0(s32) asm("func_0014c9f0");
 void func_00239870(void*) asm("func_00239870");
 void YI__WIN_SEQ__dtor(void*) asm("YI__WIN_SEQ__dtor");
 void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
+// Base destructor of the tutorial system window: frees its items and parts, then runs
+// the window destructor.
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor_base");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) {
     NoTail keep_frame;

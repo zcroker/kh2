@@ -407,6 +407,8 @@ P26b0f8 *func_00281180(u32, s32) asm("_ZN2Tz9PartyInfo8GetSheetEi");
 s32 func_00281198(u32, s32) asm("_ZN2Tz9PartyInfo8GetPartyEi");
 void iteminfo_build(s32, s32, s32) asm("iteminfo_build");
 void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32) asm("Tz__ItemInfo__MakeMsgTbl");
+// Auto-equip confirm step on the camp menu Equipment page: builds the item info and
+// message table for the chosen item.
 /*TARGET 0026b0f8*/
 void Tz__CmEquip__CtrlAutoConfirm() asm("Tz__CmEquip__CtrlAutoConfirm");
 void Tz__CmEquip__CtrlAutoConfirm()
@@ -456,6 +458,8 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 cm_top_party_info asm("cm_top_party_info");
 struct E26b200 { u16 id; u8 pad; u8 on; u16 x; };
 struct S26b200 { u8 pad[18]; u8 n; u8 pad2[33]; u16 a[8]; u16 b[8]; };
+// Returns how many items of the current equip category the selected party member can
+// equip (counts entries that pass the checks).
 /*TARGET 0026b200*/
 s32 func_0026b200(void) asm("func_0026b200");
 s32 func_0026b200(void) {
@@ -736,6 +740,8 @@ u8* func_00281f20(u32) asm("func_00281f20");
 s32 func_002570a0(s32) asm("func_002570a0");
 s32 func_00281f18(u32) asm("func_00281f18");
 s32 cmequip_item_can_get(u32) asm("_Z20cmequip_item_can_getjjjj");
+// Returns how many items of equip kind `k` the selected party member has or can get, for
+// the equip lists.
 s32 func_0026b8f0(s32 k) asm("func_0026b8f0");
 s32 func_0026b8f0(s32 k) {
     s32 r = 0;

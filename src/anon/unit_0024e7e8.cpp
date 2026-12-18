@@ -278,6 +278,8 @@ void func_0024f1a0() asm("func_0024f1a0");
 void Tz__TTMY__CreateHelpWin(s32) asm("Tz__TTMY__CreateHelpWin");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Control step of the TTMY world pause menu: moves the cursor through its entries,
+// updates the new marks and handles choosing or leaving.
 /*TARGET 0024ec50*/
 void Tz__TTMY__CtrlMenu() asm("Tz__TTMY__CtrlMenu");
 void Tz__TTMY__CtrlMenu() {
@@ -345,6 +347,7 @@ void func_0028cf98(s32, s32) asm("func_0028cf98");
 s32 func_00289310(u8*) asm("func_00289310");
 void ttmy_set_msg_by_index(s32) asm("ttmy_set_msg_by_index");
 typedef void (*VFn)(u8*);
+// Draw step of the TTMY world pause menu: refreshes its selector items and help window.
 /*TARGET 0024edd8*/
 void Tz__TTMY__Draw(void) asm("Tz__TTMY__Draw");
 void Tz__TTMY__Draw(void) {

@@ -1273,6 +1273,8 @@ void func_00150260(void*, u32, s32, s32*) asm("func_00150260");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void func_001395a8(void*) asm("func_001395a8");
 void func_00139598(void*) asm("func_00139598");
+// Per-frame update of the counter HUD window: shows the current value against the
+// target, updates the digits and leaves when done.
 /*TARGET 00150328*/
 void dk__COUNTER__update(u8* self) asm("dk__COUNTER__update");
 void dk__COUNTER__update(u8* self) {
@@ -1660,6 +1662,8 @@ static inline void settle(u8* m) {
     }
 }
 void dk__TIMER__init(u8* p) asm("dk__TIMER__init");
+// Initializes the on-screen timer HUD window: creates its digit sprites and places them
+// under the parent.
 /*TARGET 00150be8*/
 void dk__TIMER__init(u8* p) asm("dk__TIMER__init");
 void dk__TIMER__init(u8* p) {

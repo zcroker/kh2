@@ -206,6 +206,8 @@ void func_00287da0() asm("func_00287da0");
 void Tz__TRTE__SetupSel() asm("Tz__TRTE__SetupSel");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Control step of the top page of the TRTE world pause menu: moves the cursor, updates
+// the new marks and opens the chosen entry.
 /*TARGET 0024a348*/
 void Tz__TRTE__CtrlTop() asm("Tz__TRTE__CtrlTop");
 void Tz__TRTE__CtrlTop() {
@@ -426,6 +428,8 @@ void func_002b4388(u32, void*, s32) asm("func_002b4388");
 s32 func_001a6d08(s32) asm("func_001a6d08");
 void func_00139858(s32) asm("func_00139858");
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
+// Draws the selector of the TRTE world pause menu: sets each item's sequence number,
+// marks the current one as seen and shows the cursor.
 /*TARGET 0024a948*/
 void Tz__TRTE__DrawSelector(void* obj, s32 quiet, void* target) asm("Tz__TRTE__DrawSelector");
 void Tz__TRTE__DrawSelector(void* obj, s32 quiet, void* target)

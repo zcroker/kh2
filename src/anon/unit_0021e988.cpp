@@ -617,6 +617,8 @@ void ke_shp_anim_step(W1652S21fa28*) asm("ke_shp_anim_step");
 void func_0021f060(W1652S21fa28*) asm("func_0021f060");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
 extern W1652M21fa28 ppp_view_matrix asm("ppp_view_matrix");
+// Draws the "line around" shape effect: builds the matrix from its scale and rotation,
+// steps the shape animation and draws it.
 /*TARGET 0021fa28*/
 void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) asm("KeLnsArnd_Draw");
 void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) {

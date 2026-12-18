@@ -120,6 +120,9 @@ void dk_monochrome_apply(u32) asm("dk_monochrome_apply");
 void ryj__EFFECT_DATA__Setup(u32) asm("ryj__EFFECT_DATA__Setup");
 void kn_motion_construct_by_type(u32) asm("kn_motion_construct_by_type");
 void ryj__PAX__Setup(u32) asm("ryj__PAX__Setup");
+// Relocates a BAR archive after loading: fixes up the offsets of each entry and runs the
+// setup for each entry type (models, motions, effects, PAX and so on). Recursive for
+// nested archives.
 /*TARGET 00168be8*/
 void bar_relocate(Rel168Hdr* h) asm("bar_relocate");
 void bar_relocate(Rel168Hdr* h) {

@@ -963,6 +963,8 @@ void YS__MASSEFFECT__link_zsort_list(ONode*, LList*, u8*, QM*) asm("YS__MASSEFFE
 void YS__MASSEFFECT__ELEM__unlink_free(ONode*) asm("YS__MASSEFFECT__ELEM__unlink_free");
 void YS__MASSEFFECT__make_reference(s32, s32*) asm("YS__MASSEFFECT__make_reference");
 void masseffect_set_reference_pos(Mgr*, s32) asm("masseffect_set_reference_pos");
+// Runs the mass effects (many small effects at once): updates each, sorts them by camera
+// depth and frees the finished ones.
 void YS__MASSEFFECT__MANAGER__exec_zsort(Mgr* g) asm("YS__MASSEFFECT__MANAGER__exec_zsort");
 void YS__MASSEFFECT__MANAGER__exec_zsort(Mgr* g) {
     LList l;
@@ -1167,6 +1169,7 @@ static inline ZNode* NextZ(ZList* l, ZNode* n)
     if (!n) return l->head;
     return n->next;
 }
+// Inserts a mass effect node into its depth-sorted list, using its camera depth.
 void YS__MASSEFFECT__link_zsort_list(FV* v, ZList* list, ZNode* n, M44* m) asm("YS__MASSEFFECT__link_zsort_list");
 void YS__MASSEFFECT__link_zsort_list(FV* v, ZList* list, ZNode* n, M44* m)
 {

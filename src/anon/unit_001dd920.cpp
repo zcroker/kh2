@@ -46,6 +46,8 @@ void pppDeleteMng(u32) asm("pppDeleteMng");
 void func_001e6af8(void) asm("func_001e6af8");
 void zero_global_byte_f(void) asm("zero_global_byte_f");
 struct W93NoTail { ~W93NoTail() {} };
+// Draws all effects: sorts them, prepares the particle drawing and draws each visible
+// effect's particle parts.
 void ryj__EFFECT__DrawTask(void) asm("ryj__EFFECT__DrawTask");
 void ryj__EFFECT__DrawTask(void)
 {

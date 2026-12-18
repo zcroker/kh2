@@ -408,6 +408,8 @@ s32 func_00225260() asm("func_00225260");
 void sa__MUSICAL_CLEAR__startClear() asm("sa__MUSICAL_CLEAR__startClear");
 void sa__MUSICAL_CLEAR__startFailed() asm("sa__MUSICAL_CLEAR__startFailed");
 extern s32 D_0035dac8 asm("D_0035dac8");
+// Shows the result of an Atlantica musical stage: checks the stage and success flags,
+// sets the result flags and pauses the selector.
 /*TARGET 002249f8*/
 void sa__MUSICAL__result(void) asm("sa__MUSICAL__result");
 void sa__MUSICAL__result(void) {
@@ -1751,6 +1753,8 @@ void sa__EVENT__readNextMapFile(void)
 
 // 002263f0 (was src/anon/auto80_199_queue.cpp)
 namespace n002263f0 {
+// Returns the next jump point (skip position) in an event after frame `a1`, from the
+// event's jump table `a0`.
 /*TARGET 002263f0*/
 u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) asm("_Z26sa__EVENT__next_jump_pointjj");
 u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) {
@@ -1984,6 +1988,8 @@ void sa__EVENT__reset_read_wait(s32) asm("sa__EVENT__reset_read_wait");
 void zero_global_block(void) asm("zero_global_block");
 void clear_and_call(void) asm("clear_and_call");
 void sa__EVENT__Init(void) asm("sa__EVENT__Init");
+// Boot-time setup of the event (cutscene) player: clears its global blocks and read wait
+// state, then runs the normal init.
 /*TARGET 00226978*/
 void sa__EVENT__BootInit(void) asm("sa__EVENT__BootInit");
 void sa__EVENT__BootInit(void)
@@ -2070,8 +2076,8 @@ void event_set_state_ready(void) asm("event_set_state_ready");
 extern u32 D_0035de8c asm("D_0035de8c");
 extern u32 D_0035de18 asm("D_0035de18");
 extern u32 D_0035de80 asm("D_0035de80");
-extern u32 D_0035de68 asm("D_0035de68");
-extern u32 D_0035de6c asm("D_0035de6c");
+extern u32 sa_event_countdown_mode asm("sa_event_countdown_mode");
+extern u32 sa_event_round_number asm("sa_event_round_number");
 extern u32 sa_event_mission_effect_pax asm("sa_event_mission_effect_pax");
 extern u8 D_0035de14 asm("D_0035de14");
 extern f32 D_0035de48 asm("D_0035de48");
@@ -2086,8 +2092,8 @@ s32 sa__EVENT__event_run(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
     D_0035de8c = e;
     D_0035de18 = b;
     D_0035de80 = c;
-    D_0035de68 = f;
-    D_0035de6c = g;
+    sa_event_countdown_mode = f;
+    sa_event_round_number = g;
     sa_event_mission_effect_pax = d;
     D_0035de14 = 0;
     D_0035de48 = 1.0f;
@@ -2159,6 +2165,8 @@ void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) {
 
 // 00226ce8 (was src/anon/auto80_199_queue.cpp)
 namespace n00226ce8 {
+// Finishes an event (cutscene): waits for the movie and cache flush, frees the event
+// heap buffers and runs the last countdown. Returns nonzero when done.
 /*TARGET 00226ce8*/
 u32 event_end_finish(u32 a0) asm("_Z16event_end_finishj");
 u32 event_end_finish(u32 a0) {

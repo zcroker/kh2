@@ -313,6 +313,8 @@ namespace n001a9560 {
 s32 func_001a9528(u8*) asm("func_001a9528");
 void ryj__PAX__init(s32, s32) asm("ryj__PAX__init");
 s32 ryj__PAX__start(s32, s32, s32, s32, s32, s32) asm("ryj__PAX__start");
+// Starts the model effect (PAX) of an object from its object data; writes the effect
+// handle to `out`.
 void YS__OBJDATA__start_model_effect(u8* self, s32 a1, s32 a2, s32* out) asm("YS__OBJDATA__start_model_effect");
 void YS__OBJDATA__start_model_effect(u8* self, s32 a1, s32 a2, s32* out) {
     s32 v = func_001a9528(self);

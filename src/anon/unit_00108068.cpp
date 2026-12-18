@@ -51,6 +51,8 @@ struct W1897GifTag {
 } __attribute__((aligned(16)));
 struct W1897AD { u64 data; u64 addr; };
 struct W1897Pkt { W1897GifTag tag; W1897AD ad[13]; };
+// Fills a GS packet that sets the default GS drawing environment (frame, test, alpha and
+// colour registers).
 void kn_gsenv_init_packet(W1897Pkt* p) asm("kn_gsenv_init_packet");
 void kn_gsenv_init_packet(W1897Pkt* p) {
     *(u128*)&p->tag = 0;
@@ -97,6 +99,8 @@ struct W1833GifTag {
 } __attribute__((aligned(16)));
 struct W1833AD { u64 data; u64 addr; };
 struct W1833Pkt { W1833GifTag tag; W1833AD ad[13]; };
+// Fills a GS packet that sets the default GS drawing environment (frame, test, alpha and
+// colour registers), second copy.
 void kn_gsenv_init_packet_2(W1833Pkt* p) asm("kn_gsenv_init_packet_2");
 void kn_gsenv_init_packet_2(W1833Pkt* p) {
     *(u128*)&p->tag = 0;

@@ -22,6 +22,7 @@
 namespace Tz { // method 002aeb28
 extern JmPuzzleWork* jm_puzzle_work asm("jm_puzzle_work");
 void memset(void*, u32, u32) asm("memset");
+// Resets the Journal puzzle info: clears the work and sets the starting flags.
 void JmPuzzle::InitInfo() {
     u32 s0 = 0x00360000;
     (void)s0;

@@ -76,8 +76,8 @@ extern u8 dk_obj2d_vtable[];
 extern u8 D_0035e320[];
 extern u8 sa_countdown_vtable[];
 extern s32 sa_event_countdown_pending;
-extern u32 D_0035de68;
-extern s32 D_0035de6c;
+extern u32 sa_event_countdown_mode;
+extern s32 sa_event_round_number;
 
 s32 D_0035e2f0[10] = { 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 };
 
@@ -124,7 +124,7 @@ void sa__EVENT__set_bin_countdown(Arg8* arg) {
     if (sa__EVENT__isJumpMode(arg->id)) return;
     n = 1;
     sa_event_countdown_pending = 1;
-    switch (D_0035de68) {
+    switch (sa_event_countdown_mode) {
     case 0: break;
     case 1: n = 1; break;
     case 2: n = 2; sa_event_countdown_pending = 2; break;
@@ -148,7 +148,7 @@ void sa__EVENT__set_bin_countdown(Arg8* arg) {
     p->vt2 = dk_sprite_image_vtable;
     func_002361a0(p->img);
     func_0022bda0((u8*)p, n, 1);
-    if (D_0035de6c != -1) {
+    if (sa_event_round_number != -1) {
         Alloc8* a = dk_obj2d_heap->a;
         Big8* q = (Big8*)a->vt->alloc(a, 0x4e4, 0);
         Elem8* e;
@@ -164,7 +164,7 @@ void sa__EVENT__set_bin_countdown(Arg8* arg) {
             func_00239700(e->m);
             e++;
         }
-        sa__ROUND_NUMBER__create((Obj*)q, (void*)D_0035de6c, (u8*)p);
+        sa__ROUND_NUMBER__create((Obj*)q, (void*)sa_event_round_number, (u8*)p);
     }
 }
 

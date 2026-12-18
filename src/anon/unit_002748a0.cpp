@@ -385,6 +385,8 @@ void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 s32 Tz__Jiminy__Control(void) asm("Tz__Jiminy__Control");
 void Tz__Jiminy__Draw(void) asm("Tz__Jiminy__Draw");
 void jiminy_message_exit(void) asm("jiminy_message_exit");
+// Background thread of Jiminy's Journal: waits for the data to load, sets the lead text,
+// reads the synthesis data and messages, then waits for the cache to flush.
 /*TARGET 00274b40*/
 void Tz__Jiminy__PauseThread(s32 a0) asm("Tz__Jiminy__PauseThread");
 void Tz__Jiminy__PauseThread(s32 a0) {

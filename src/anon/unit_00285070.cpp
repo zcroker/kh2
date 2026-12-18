@@ -48,6 +48,8 @@ void func_00287c00(s32) asm("func_00287c00");
 void Tz__Ending__FadeOutWin(void) asm("Tz__Ending__FadeOutWin");
 extern s32 D_0035f2d4 asm("D_0035f2d4");
 extern s32 ending_sel asm("ending_sel");
+// Control step of the ending info screen: waits for the window, fades out and stops the
+// streamed sound.
 /*TARGET 00285070*/
 void Tz__Ending__CtrlInfo(void) asm("Tz__Ending__CtrlInfo");
 void Tz__Ending__CtrlInfo(void) {

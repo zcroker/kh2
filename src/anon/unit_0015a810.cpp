@@ -92,6 +92,8 @@ extern W1959Item* dk_blind_collision_buf asm("dk_blind_collision_buf");
 extern s32 D_0034aa94 asm("D_0034aa94");
 s32 vec3_distance(W1959Sphere*, W1959V*, f32*) asm("vec3_distance");
 s32 sphere_segment_collide(W1959Sphere*, W1959V*, W1959V*) asm("sphere_segment_collide");
+// Tests segment `seg` against the blind (view-blocking) collision spheres. Returns
+// nonzero and writes the hit to `out` on a hit.
 s32 blind_collision_test_segment(W1959V* seg, W1959V* out) asm("blind_collision_test_segment");
 s32 blind_collision_test_segment(W1959V* seg, W1959V* out) {
     W1959V a = seg[0];

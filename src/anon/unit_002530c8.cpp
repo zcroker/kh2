@@ -342,16 +342,16 @@ s32 Tz__CampMenu__GetJmStartMenu(void) { return camp_menu_jm_start_menu; }
 // 002535d0 (was src/anon/batch_w46.cpp)
 namespace n002535d0 {
 // ---- 002535d0
-extern s8 D_003726c8[] asm("D_003726c8");
+extern s8 camp_menu_pause_sound_list[] asm("camp_menu_pause_sound_list");
 s32 title_has_b9dc(void) asm("title_has_b9dc");
 // Returns the pause sound mode for camp menu `a`: 2 if the menu is in the
-// D_003726c8 list or a title flag is set, else -1.
+// camp_menu_pause_sound_list list or a title flag is set, else -1.
 /*TARGET 002535d0*/
 s32 func_002535d0(s32 a) asm("func_002535d0");
 s32 func_002535d0(s32 a) {
     s32 result = -1;
-    for (s32 i = 0; D_003726c8[i] >= 0; i++) {
-        if (a == D_003726c8[i]) { result = 2; break; }
+    for (s32 i = 0; camp_menu_pause_sound_list[i] >= 0; i++) {
+        if (a == camp_menu_pause_sound_list[i]) { result = 2; break; }
     }
     if (title_has_b9dc()) result = 2;
     return result;

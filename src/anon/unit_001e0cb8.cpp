@@ -729,6 +729,8 @@ void ryj__LAST_XEMNUS_LASER__init(O17* p) {
 
 // 001e18d8 (was src/anon/auto80_199_queue.cpp)
 namespace n001e18d8 {
+// Clean-up step for Xemnas's final laser attack: stops the particle effects of each live
+// laser slot and clears the laser and slot fields.
 /*TARGET 001e18d8*/
 void ryj__LAST_XEMNUS_LASER__ExecTaskFinalizer(u32 a0) asm("_Z41ryj__LAST_XEMNUS_LASER__ExecTaskFinalizerj");
 void ryj__LAST_XEMNUS_LASER__ExecTaskFinalizer(u32 a0) {
@@ -978,6 +980,8 @@ static inline s32 W333Rand(u32 m) {
     rand_state[0] *= 0x10dcd;
     return (u64)rand_state[0] / ((0x100000000ull + (m - 1)) / m);
 }
+// Attack step of Xemnas's final lasers: plays the sound, picks lasers at random and
+// starts their attack and part set states.
 /*TARGET 001e1e40*/
 void ryj__LAST_XEMNUS_LASER__exec_attack(W333O* o) asm("ryj__LAST_XEMNUS_LASER__exec_attack");
 void ryj__LAST_XEMNUS_LASER__exec_attack(W333O* o) {
@@ -1162,6 +1166,7 @@ static inline __attribute__((always_inline)) void apply(E2* d, const M2* m, cons
         : : "r"(d), "r"(m), "r"(s) : "memory");
 }
 void ryj__LAST_XEMNUS_LASER__sort_pos_list(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z37ryj__LAST_XEMNUS_LASER__sort_pos_listjjjj");
+// Sorts the positions of Xemnas's final lasers by depth from the camera.
 /*TARGET 001e2450*/
 void ryj__LAST_XEMNUS_LASER__sort_pos_list(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z37ryj__LAST_XEMNUS_LASER__sort_pos_listjjjj");
 void ryj__LAST_XEMNUS_LASER__sort_pos_list(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2085,6 +2090,7 @@ static inline void assert_fail_1e3690(const char* e, const char* f, s32 l) {
     printf(str_assert_file_line, f, l);  // device_vprintf_va
     asm volatile("break");
 }
+// Returns the part data index of a particle object (asserts on a bad index).
 /*TARGET 001e3690*/
 s32 pppGetPdata(u8* o) asm("pppGetPdata");
 s32 pppGetPdata(u8* o) {
@@ -2300,6 +2306,8 @@ void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_as
 typedef union { s32 a; u8* p; u8 c; } U;
 typedef struct { U a, b, c, d, e; U f; U g; U h; U k; } T;
 extern T D_00352c48[] asm("D_00352c48");
+// Reads RSD data for a particle and fills the record (colours, sizes, offsets) from the
+// bits given. Returns a pointer past the read data.
 /*TARGET 001e3e48*/
 u32* dpd_set_rsd_data(s32* p, u8* bits) asm("dpd_set_rsd_data");
 u32* dpd_set_rsd_data(s32* p, u8* bits) {
@@ -4257,9 +4265,11 @@ namespace n001e7698 {
    last allocation; splits the block from its tail when the remainder is at least one header. */
 typedef struct W2381Blk { struct W2381Blk* next; struct W2381Blk* prev; s32 used; s32 pad; } W2381Blk;
 typedef struct { W2381Blk* cur; W2381Blk* first; W2381Blk* last; s32 total; } W2381Heap;
-extern "C" char D_0036ef40[]; /* "pppAlloc error size=%d\n" */
+extern "C" char str_ppp_alloc_error_fmt[]; /* "pppAlloc error size=%d\n" */
 extern "C" void (*D_00352c3c)(void);
 extern "C" void printf(const char*, ...);
+// Allocates `size` bytes from a particle-manager heap (first-fit free list). Returns the
+// block, or prints an error and returns 0 if the heap is full.
 void* w2381_pppAlloc(W2381Heap* h, s32 size) asm("_Z8pppAllocPv");
 void* w2381_pppAlloc(W2381Heap* h, s32 size)
 {
@@ -4275,7 +4285,7 @@ void* w2381_pppAlloc(W2381Heap* h, s32 size)
         W2381Blk* p = b->prev;
         if (p == 0) {
             if (h->cur == 0) {
-                printf(D_0036ef40, size);
+                printf(str_ppp_alloc_error_fmt, size);
                 if (D_00352c3c) D_00352c3c();
                 return 0;
             }
@@ -4539,7 +4549,7 @@ void ppp_part_mng_free_all(u8* p) {
 }  // namespace n001e7cc0
 
 // .rodata 0x36ef40-0x36efb0 (strings the code reads as extern D_)
-extern const u32 R_0036ef40[6] asm("D_0036ef40") __attribute__((aligned(4))) = { 0x41707070, 0x636f6c6c, 0x72726520, 0x7320726f, 0x3d657a69, 0xa6425 };
+extern const u32 R_0036ef40[6] asm("str_ppp_alloc_error_fmt") __attribute__((aligned(4))) = { 0x41707070, 0x636f6c6c, 0x72726520, 0x7320726f, 0x3d657a69, 0xa6425 };
 extern const u32 R_0036ef58[6] asm("D_0036ef58") __attribute__((aligned(4))) = { 0x65737341, 0x6f697472, 0x6166206e, 0x64656c69, 0x7325203a, 0xa };
 extern const u32 R_0036ef70[6] asm("D_0036ef70") __attribute__((aligned(4))) = { 0x6e692828, 0x70612974, 0x206a626f, 0x78302026, 0x3d202966, 0x30203d };
 extern const u32 R_0036ef88[4] asm("D_0036ef88") __attribute__((aligned(4))) = { 0x50707070, 0x2e747261, 0x63, 0x0 };
@@ -4674,6 +4684,8 @@ extern Obj* ppp_part_mng asm("ppp_part_mng");
 extern s32 ppp_data_header asm("ppp_data_header");
 Ent* pppAlloc(s32, s32) asm("pppAlloc");
 void ppp_mng_run_handlers_slot16(Obj*) asm("ppp_mng_run_handlers_slot16");
+// Starts the parts of a particle effect: allocates their work, links them into the
+// manager's list and runs the start handlers.
 /*TARGET 001e8048*/
 void pppStartPart(Obj* o, s32* d, s32 go) asm("pppStartPart");
 void pppStartPart(Obj* o, s32* d, s32 go) {

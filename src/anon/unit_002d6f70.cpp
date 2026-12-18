@@ -52,6 +52,8 @@ void Ti__Afp__Afp(u8*, s32) asm("Ti__Afp__Afp");
 void func_00102c80(void) asm("func_00102c80");
 void clear_obj_fields(G*) asm("clear_obj_fields");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
+// Constructor of the honey minigame (100 Acre Wood): sets up the minigame base, reads
+// the course path data ("po_07") and its archive and allocates the game work.
 void func_002d6f70(G* g, s32 id, s32 arg, s32 a3) asm("func_002d6f70");
 void func_002d6f70(G* g, s32 id, s32 arg, s32 a3)
 {
@@ -118,6 +120,8 @@ struct MG_d7128 {
     u8 p2[24]; u32 fbc; u8 p3[12]; u32 fcc; u8 p4[256]; u8 f1d0; u8 f1d1; u8 f1d2; u8 p5[9]; u32 f1dc;
 };
 void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30Ti__MGHachimitsu__MGHachimitsujjjj");
+// Constructor of the honey minigame: sets up the minigame base, loads its data and
+// course path and creates the AFP animation data.
 /*TARGET 002d7128*/
 void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30Ti__MGHachimitsu__MGHachimitsujjjj");
 void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -250,6 +254,8 @@ u32 Ti__MGHachimitsu__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002d7420 (was src/anon/auto80_199_queue.cpp)
 namespace n002d7420 {
+// Shows the background group for the current course in the honey minigame, starting its
+// motion and setting the fog colour.
 /*TARGET 002d7420*/
 void Ti__MGHachimitsu__show_course_bg_group(u32 a0) asm("_Z38Ti__MGHachimitsu__show_course_bg_groupj");
 void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
@@ -309,6 +315,8 @@ s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
 void Ti__MGHachimitsu__play_demo(O2d_w8024*, s32) asm("Ti__MGHachimitsu__play_demo");
 P2d_w8024* func_002d73f0(O2d_w8024*) asm("func_002d73f0");
 void YS__PRIZEEFFECT_PO__set_get_param(f32, f32) asm("YS__PRIZEEFFECT_PO__set_get_param");
+// Resets a course in the honey minigame: removes the course objects and prizes, shows
+// the background group and resets the player.
 /*TARGET 002d74c8*/
 void Ti__MGHachimitsu__reset_course(O2d_w8024* o, s32 a1, u8 a2) asm("Ti__MGHachimitsu__reset_course");
 void Ti__MGHachimitsu__reset_course(O2d_w8024* o, s32 a1, u8 a2)
@@ -1364,6 +1372,8 @@ void YS__MOTION__capture(void*, void*, s32, f32) asm("YS__MOTION__capture");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void o2d9220_texanm_stop(Obj2d9220*, s32) asm("_ZN2YS3OBJ11texanm_stopEi");
 struct Names2d9220 { const char* n[2]; };
+// Plays a cut-in demo in the honey minigame (100 Acre Wood): sets up the actor, its
+// position and voice and starts its motion for the given `mode`.
 /*TARGET 002d9220*/
 void Ti__MGHachimitsu__play_demo(O2d9220* o, s32 mode) asm("Ti__MGHachimitsu__play_demo");
 void Ti__MGHachimitsu__play_demo(O2d9220* o, s32 mode)

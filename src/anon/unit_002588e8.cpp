@@ -1163,6 +1163,9 @@ s32 timedraw_is_exist(s32) asm("timedraw_is_exist");
 s32 func_002b55e0(void) asm("func_002b55e0");
 void func_002b5af0(void) asm("func_002b5af0");
 void Tz__CmSLBase__DeleteSelectorItem(void) asm("Tz__CmSLBase__DeleteSelectorItem");
+// Main control step of the save screen: runs the current save state (slot list,
+// overwrite confirm, writing to the card) and returns nonzero when the menu should
+// close.
 /*TARGET 00259c60*/
 s32 Tz__CmSave__Control(void) asm("Tz__CmSave__Control");
 s32 Tz__CmSave__Control(void) {
@@ -2211,6 +2214,8 @@ void func_002b4ee0(void) asm("func_002b4ee0");
 s32 Tz__CmSLBase__isExistWarningWin(void) asm("Tz__CmSLBase__isExistWarningWin");
 void Tz__CmSLBase__SetWarningMess(s32, s32) asm("Tz__CmSLBase__SetWarningMess");
 void Tz__CmSLBase__SetupList(void*, s32) asm("Tz__CmSLBase__SetupList");
+// Control step of the save screen while it checks free space on the memory card: shows
+// the "not enough space" warning or goes on to the slot list.
 /*TARGET 0025b5e0*/
 void Tz__CmSave__CtrlChkFreeSize(void) asm("Tz__CmSave__CtrlChkFreeSize");
 void Tz__CmSave__CtrlChkFreeSize(void) {
@@ -3150,6 +3155,8 @@ void func_0028aa40(s32) asm("func_0028aa40");
 void func_00287c00(s32) asm("func_00287c00");
 void cmsave_start_fade_out(void) asm("cmsave_start_fade_out");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
+// Control step of the save screen's world map save confirm window: reads the yes/no
+// input and goes on or back.
 /*TARGET 0025caf0*/
 void Tz__CmSave__CtrlWMapConfirm(void) asm("Tz__CmSave__CtrlWMapConfirm");
 void Tz__CmSave__CtrlWMapConfirm(void)
@@ -3703,6 +3710,8 @@ E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
 
+// Background step of the save/load screen: waits for the cache flush, loads or frees the
+// menu data and runs the memory card control.
 void func_0025d7f8(u32 key) {
     if (YS__CACHE_BUFF__IsFlushing()) func_00170888(key);
     Tz__CMData__FreeDataIdx(1);

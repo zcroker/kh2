@@ -196,6 +196,8 @@ struct P199 { u32 f0; u32 flag : 1; u32 rest : 31; u32 f8; u8* o; u32 f16; };
 
 namespace n001999b0 {
 void unit_group_register_signal_hooks(W2380Blk*) asm("unit_group_register_signal_hooks");
+// Constructor of a unit group from its header (second copy): copies counts, options and
+// entry tables and registers the signal hooks.
 void func_001999b0(W2380Blk* b, int a, W2380Hdr* h) asm("func_001999b0");
 void func_001999b0(W2380Blk* b, int a, W2380Hdr* h)
 {
@@ -233,6 +235,8 @@ void func_001999b0(W2380Blk* b, int a, W2380Hdr* h)
 // 00199aa0 (from src/anon/batch_w2380_nsa.cpp)
 namespace n00199aa0 {
 void unit_group_register_signal_hooks(W2380Blk*) asm("unit_group_register_signal_hooks");
+// Constructor of a unit group from its header `h`: copies its counts, options and entry
+// tables and registers its signal hooks.
 void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h) asm("YS__UNIT_GROUP__UNIT_GROUP");
 void YS__UNIT_GROUP__UNIT_GROUP(W2380Blk* b, int a, W2380Hdr* h)
 {
@@ -587,6 +591,8 @@ s32 worldpoint_lookup_state(u8, u8) asm("worldpoint_lookup_state");
 void unit_group_map_jump(Obj_w1568_9a*, Key_w1568*, s32) asm("unit_group_map_jump");
 s32 YS__UNIT_GROUP__jump_area(Obj_w1568_9a*, Key_w1568*, Sub_w1568*, s32, s32) asm("YS__UNIT_GROUP__jump_area");
 s32 YS__ZONE__check_jump_kind(Ctx_w1568*, u8) asm("YS__ZONE__check_jump_kind");
+// Checks whether a unit group should jump the player to another area (zone exits and
+// world points). Returns nonzero and starts the jump if so.
 s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c) asm("YS__UNIT_GROUP__check_area_jump");
 s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c)
 {
@@ -701,6 +707,9 @@ s32 func_00199938(W1965cEnt*, W1965cObj*) asm("func_00199938");
 s32 unit_group_levelup_to_entry(W1965cObj*) asm("unit_group_levelup_to_entry");
 W1965cV YS__UNIT_GROUP__RandomPosPlayer(s32) asm("YS__UNIT_GROUP__RandomPosPlayer");
 W1965cV YS__UNIT_GROUP__RandomPos(s32, W1965cV*, f32, f32) asm("YS__UNIT_GROUP__RandomPos");
+// Spawns the units (enemies or NPCs) of a unit group: walks the group's table, picks a
+// position (fixed or random around the player), raises the level if needed and makes
+// each unit appear.
 void YS__UNIT_GROUP__spawn_units(W1965cObj* o) asm("YS__UNIT_GROUP__spawn_units");
 void YS__UNIT_GROUP__spawn_units(W1965cObj* o)
 {

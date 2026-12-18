@@ -334,6 +334,8 @@ extern u32 D_0035169c[] asm("D_0035169c");
 extern V D_00352a60 asm("D_00352a60");
 extern M D_01d497f0 asm("D_01d497f0");
 extern f32 D_01d498a0 asm("D_01d498a0");
+// Crowd node state: checks for leave requests and attacks, culls far particles and makes
+// the crowd object appear.
 void func_001c6108(N* o) asm("func_001c6108");
 void func_001c6108(N* o) {
     if (YS__CROWD_M_EX760__leave_if_requested(o)) return;
@@ -523,6 +525,8 @@ s32 YS__CROWDEFFECT__is_culling(N1c6460*) asm("YS__CROWDEFFECT__is_culling");
 void YS__CROWD_M_EX760__AppearObj(N1c6460*) asm("YS__CROWD_M_EX760__AppearObj");
 double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
+// Appear action of a crowd node: culls far particles, and when the timer allows makes
+// the crowd object appear near its home position.
 void YS__CROWD_M_EX760__ActionAppear(N1c6460* n) asm("YS__CROWD_M_EX760__ActionAppear");
 void YS__CROWD_M_EX760__ActionAppear(N1c6460* n)
 {

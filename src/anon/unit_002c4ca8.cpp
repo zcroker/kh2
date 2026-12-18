@@ -59,6 +59,8 @@ void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32) asm("Tz__Ligh
 s32 func_002891d0(void*) asm("func_002891d0");
 void Tz__LightCur__setParent(void*, s32) asm("Tz__LightCur__setParent");
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
+// Builds the "select departure" list on the world map landing menu: one selector item
+// per place, with image, layout and text positions.
 void dk__WM_LANDING__createSelectDeparture(u8* p) asm("dk__WM_LANDING__createSelectDeparture");
 void dk__WM_LANDING__createSelectDeparture(u8* p) {
     tz_menu_priority = 30020;

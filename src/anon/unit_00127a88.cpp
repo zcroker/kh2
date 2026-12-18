@@ -61,6 +61,8 @@ void memcpy(void*, void*, s32) asm("memcpy");
 Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap) asm("_Z34kn__Motion__duplicateMotionContextPv");
 typedef s32 (*CountFn12)(Src12Sub*);
 typedef s32 (*SubFn12)(Src12Sub*, Src12*, Heap12*);
+// Copies a motion context into a new block from `heap`: copies the motion data, matrices
+// and tables and marks the skeleton matrices as needing an update. Returns the copy.
 /*TARGET 00127a88*/
 Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap) asm("_Z34kn__Motion__duplicateMotionContextPv");
 Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap)

@@ -80,6 +80,9 @@ void YS__ACTION_LKDASH__check_cancel(void*, Ob*) asm("YS__ACTION_LKDASH__check_c
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 void func_0016bd60(Ob*, s32) asm("func_0016bd60");
+// Control step of the Lock-on dash action: steers the dash toward the target (normalize,
+// cross and dot products), checks for cancel and ends the action when it arrives or is
+// cancelled.
 void YS__ACTION_LKDASH__control(void* x, Ob* o) asm("YS__ACTION_LKDASH__control");
 void YS__ACTION_LKDASH__control(void* x, Ob* o)
 {

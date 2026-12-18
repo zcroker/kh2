@@ -173,6 +173,8 @@ void func_00106420(void*) asm("func_00106420");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void func_002427c0(void) asm("func_002427c0");
+// Frees the Gummi Ship pause menu: destroys its sprites, sequences, frozen image and
+// selector and frees its heap.
 void func_0027f110(void) asm("func_0027f110");
 void func_0027f110(void) {
     clear_global_call6();
@@ -411,6 +413,8 @@ bool func_00242a00(void) asm("func_00242a00");
 void Tz__Config__SetVibration(u8) asm("Tz__Config__SetVibration");
 void Tz__GumiPause__SetupAdvice(void) asm("Tz__GumiPause__SetupAdvice");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
+// Control step of the Gummi Ship pause menu's top page: moves the cursor, toggles
+// vibration and opens the chosen entry.
 /*TARGET 0027f7f0*/
 void Tz__GumiPause__CtrlTop(void) asm("Tz__GumiPause__CtrlTop");
 void Tz__GumiPause__CtrlTop(void) {
@@ -618,6 +622,8 @@ extern s32 D_0035f25c asm("D_0035f25c");
 extern s32 D_003740f0 asm("D_003740f0");
 extern s32 D_003740f4 asm("D_003740f4");
 extern s8 D_00374168[] asm("D_00374168");
+// Updates the sub selector of the Gummi Ship pause menu (the option values such as
+// vibration).
 /*TARGET 0027fd38*/
 void Tz__GumiPause__UpdateSubSelector(void) asm("Tz__GumiPause__UpdateSubSelector");
 void Tz__GumiPause__UpdateSubSelector(void) {
@@ -675,6 +681,8 @@ void memset(void*, s32, s32) asm("memset");
 s32 gumi_advice_count(void) asm("gumi_advice_count");
 Ent27ff00* entry_ptr(s32) asm("entry_ptr");
 s32 bitmask_test(s32) asm("bitmask_test");
+// Collects the advice entries for the Gummi Ship pause menu (hints the player has
+// unlocked) into the work list.
 /*TARGET 0027ff00*/
 void Tz__GumiPause__GetAdviceInfo(void) asm("Tz__GumiPause__GetAdviceInfo");
 void Tz__GumiPause__GetAdviceInfo(void) {
@@ -1341,6 +1349,8 @@ s32 func_001b77a8(s32) asm("func_001b77a8");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 s32 get_bits5_at(s32, s32) asm("get_bits5_at");
 void partyinfo_setup(W1597Obj* o, s32 key) asm("_Z15partyinfo_setupjjjj");
+// Fills the party info for one member (`key`): character data, sheet and stats from the
+// save data.
 /*TARGET 00280ef8*/
 void partyinfo_setup(W1597Obj* o, s32 key) asm("_Z15partyinfo_setupjjjj");
 void partyinfo_setup(W1597Obj* o, s32 key)

@@ -114,6 +114,7 @@ void worldmap__Libretto__startMotion(u8* o, s32 idx, u32* list, s32 n) {
 
 // ---- 002be258 from src/anon/auto80_199_queue.cpp
 namespace n002be258 {
+// Pushes a motion onto a world map libretto widget, from the motion file in the archive.
 void worldmap__Libretto__pushMotion(u32 a0, u32 a1, u32 a2, s32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30worldmap__Libretto__pushMotionjjjijjjj");
 void worldmap__Libretto__pushMotion(u32 a0, u32 a1, u32 a2, s32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a4;
@@ -263,7 +264,7 @@ extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 bool Libretto::isExec() { return worldmap_libretto_current != 0; }
 }  // namespace worldmap
 
-extern "C" const char D_00374fe8[] = "libretto/%s/wm%d.bar";
+extern "C" const char str_libretto_wm_bar_fmt[] = "libretto/%s/wm%d.bar";
 extern "C" const char D_00375000[] = "us";
 
 // ---- 002be4b0 from src/anon/batch_w40.cpp
@@ -273,12 +274,12 @@ void sprintf(u32*, const char*, const char*, u32) asm("sprintf");
 void func_00170518(u32*, s32, u32) asm("func_00170518");
 void func_00170888(u32) asm("func_00170888");
 extern char D_00375000[] asm("D_00375000");
-extern char D_00374fe8[] asm("D_00374fe8");
+extern char str_libretto_wm_bar_fmt[] asm("str_libretto_wm_bar_fmt");
 extern const char* D_0033caf4 asm("D_0033caf4");
 void worldmap__Libretto__flush(u32* p) asm("worldmap__Libretto__flush");
 void worldmap__Libretto__flush(u32* p) {
     const char* s = func_00105c30() == 8 ? D_00375000 : D_0033caf4;
-    sprintf(p + 16, D_00374fe8, s, p[0]);
+    sprintf(p + 16, str_libretto_wm_bar_fmt, s, p[0]);
     func_00170518(p + 16, -200, 0);
     func_00170888(0);
 }

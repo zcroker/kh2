@@ -262,6 +262,7 @@ s32 v1(MB1987* self, u8* res, s32 img, u32 heap)
 
 // 0023c300 (was src/anon/auto80_199_queue.cpp)
 namespace n0023c300 {
+// Frees the animation sequences owned by a 2D layout.
 /*TARGET 0023c300*/
 void YI__LAYOUT__free_sequences(void* a0) asm("_Z26YI__LAYOUT__free_sequencesPv");
 void YI__LAYOUT__free_sequences(void* a0) {

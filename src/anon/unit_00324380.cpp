@@ -112,6 +112,8 @@ static inline __attribute__((always_inline)) void H436b(u8* e, u32 a, u32 b)
     *(u32*)e = b; func_00239700(e + 24);
     *(u32*)e = (u32)dk_sprite_message_vtable; ((DkSpriteMessage*)e)->text = 0;
 }
+// Initializes the Atlantica musical score object (type 5): constructs its sequences and
+// sets the flags.
 /*TARGET 00324510*/
 void sa__MUSICAL_SCORE5__init(u8* t) asm("sa__MUSICAL_SCORE5__init");
 void sa__MUSICAL_SCORE5__init(u8* t)

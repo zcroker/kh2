@@ -478,6 +478,8 @@ static inline void apply1f1488(V1f1488* d, M1f1488* m, V1f1488* v)
                  "vmulax.wxyz ACC, $vf28, $vf27x\n\tvmadday.wxyz ACC, $vf29, $vf27y\n\tvmaddaz.wxyz ACC, $vf30, $vf27z\n\tvmaddw.wxyz $vf26, $vf31, $vf0w\n\tsqc2 $vf26, 0(%0)\n\t.set reorder"
                  : : "r"(d), "r"(m), "r"(v) : "memory");
 }
+// Works out the two end points of a line for a shining polygon model (from its matrix
+// and height `h`). Writes them to `a` and `b`.
 /*TARGET 001f1488*/
 void shipoly_line_ends(Ob1f1488* o, u8* mdl, V1f1488* a, V1f1488* b, f32 h) asm("shipoly_line_ends");
 void shipoly_line_ends(Ob1f1488* o, u8* mdl, V1f1488* a, V1f1488* b, f32 h)

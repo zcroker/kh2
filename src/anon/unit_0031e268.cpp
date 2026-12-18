@@ -105,6 +105,7 @@ void list_unlink_off40_b(ListHead* listHead, u32 a1) {
 
 // 0031e328 (was src/anon/auto200_999.cpp)
 namespace n0031e328 {
+// Unlinks node `a1` from a doubly linked list whose link field is at offset 60.
 /*TARGET 0031e328*/
 void list_unlink_off60(u32 a0, u32 a1) asm("_Z17list_unlink_off60jj");
 void list_unlink_off60(u32 listHead, u32 a1) {
@@ -350,6 +351,8 @@ static inline u32 addr_D_0034e8b8() { return (u32)&ys_party_vtable; }
 static inline u32 addr_D_0034ee08() { return (u32)&ys_btlobj_vtable; }
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e60() { return (u32)&ys_voice_iop_vtable; }
+// Destructor of the party object: destroys its voice, attack, sound and other sub-
+// objects (second copy).
 /*TARGET 0031e690*/
 void YS__PARTY__dtor(u32 self) asm("_Z15YS__PARTY__dtorj");
 void YS__PARTY__dtor(u32 self) {

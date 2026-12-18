@@ -6122,7 +6122,7 @@ D_0032ba2c	0032ba2c
 D_0032ba38	0032ba38
 gumi_battle_mode	0032ba48
 gumimenu_mode	0032ba90
-D_0032bad0	0032bad0
+gumimenu_buf_flags	0032bad0
 area_current	0032bae0
 area_map_jump_exec	0032bb20
 D_0032bb28	0032bb28

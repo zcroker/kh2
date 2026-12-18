@@ -569,6 +569,8 @@ void W1637_detach(W1637Obj2*) asm("_ZN2YS3OBJ6detachEv");
 s32 W1637_ctarget_0019ba60(W1637Obj2*) asm("_Z17YS__OBJ__is_existjjjj");
 W1637Vec* W1637_get_pos(W1637Obj2*) asm("YS__OBJ__get_pos");
 W1637Cam* kn__getCamera(s32) asm("kn__getCamera");
+// Pre-exec step of a game object: handles attach and detach to a parent, and updates its
+// position and camera-relative values before the main exec.
 /*TARGET 0016a5b0*/
 void YS__OBJ___OVR_pre_exec(W1637Obj2* o) asm("YS__OBJ___OVR_pre_exec");
 void YS__OBJ___OVR_pre_exec(W1637Obj2* o)
@@ -1881,6 +1883,8 @@ T16c168* get_global_1c9408c() asm("get_global_1c9408c");
 s32 func_0016a070_x8187(u8*) asm("func_0016a070");
 void* func_0016c028_x8188(u8*) asm("YS__OBJ__get_pos");
 void sound_create_se_at_pos(s32, void*) asm("sound_create_se_at_pos");
+// Plays a footstep sound for an object at its position, from the ground material under
+// foot `n`.
 /*TARGET 0016c168*/
 void YS__OBJ__footstep(u8* obj, s32 n) asm("YS__OBJ__footstep");
 void YS__OBJ__footstep(u8* obj, s32 n) {

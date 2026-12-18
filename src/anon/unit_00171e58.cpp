@@ -1160,6 +1160,7 @@ void YS__trap_bg_set_belt_conveyor_task(W1757Timer* o) {
 
 // ---- 00173450 from src/anon/auto80_199_queue.cpp
 namespace n00173450 {
+// Script trap: creates a task with the given values. Returns its result.
 u32 func_00173450(u32 a0) asm("_Z13func_00173450j");
 u32 func_00173450(u32 a0) {
     u32 s0 = a0;

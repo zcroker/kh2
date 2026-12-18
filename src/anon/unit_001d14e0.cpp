@@ -381,6 +381,8 @@ u32 YS__MISSION_COUNT__set_param(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d1a50 from src/anon/auto80_199_queue.cpp
 namespace n001d1a50 {
+// Opens the mission counter on the HUD: works out the number of digits from the maximum
+// and opens the counter window.
 void func_001d1a50(u32 missionArg) asm("_Z13func_001d1a50j");
 void func_001d1a50(u32 missionArg) {
     u32 mission = missionArg;

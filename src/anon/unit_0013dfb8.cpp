@@ -300,6 +300,8 @@ extern u32 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 extern u8* D_003486a0 asm("D_003486a0");
 extern u8* D_003486a4 asm("D_003486a4");
 extern Sys* dk_obj2d_heap asm("dk_obj2d_heap");
+// Initializes the lock-on cursor display: allocates its heap and creates the lock-on
+// sprite images.
 void dk__LockOn__init(void) asm("_Z16dk__LockOn__initv");
 void dk__LockOn__init(void) {
     u8* p = func_001063c0(8112, func_001050c8());

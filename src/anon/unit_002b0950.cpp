@@ -379,6 +379,8 @@ void func_00242618(s32, s32) asm("func_00242618");
 void func_0028dac8(u8*, s32) asm("func_0028dac8");
 void func_00281b30__83558(void) asm("func_00281b30");
 void func_00287c00(s32) asm("func_00287c00");
+// Control step of the Journal puzzle item get window: loads the piece picture and shows
+// its help text.
 /*TARGET 002b14f0*/
 void Tz__JmPuzzle__CtrlItemGet(void) asm("Tz__JmPuzzle__CtrlItemGet");
 void Tz__JmPuzzle__CtrlItemGet(void)

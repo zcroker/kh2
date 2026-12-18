@@ -61,14 +61,14 @@ void func_0014aa58(s32, s32, s32);
 void dk__Fade__fadeIn(s32, s32, s32);
 }
 extern u8 area_current;           // language
-extern const char* D_003511c4;  // libretto file name format
+extern const char* ys_libretto_filename_fmt_ptr;  // libretto file name format
 
-static u32 D_01d48cc0 __attribute__((aligned(4)));  // table handle
-static u8* D_01d48cc4 __attribute__((aligned(4)));  // table data
+static u32 ys_libretto_table_handle __attribute__((aligned(4)));  // table handle
+static u8* ys_libretto_table_data __attribute__((aligned(4)));  // table data
 static LibrettoPool D_01d48cc8;
 
 void YS__LIBRETTO__make_filename(char* buf) {
-    sprintf(buf, D_003511c4, func_00105ee8(area_current));
+    sprintf(buf, ys_libretto_filename_fmt_ptr, func_00105ee8(area_current));
 }
 
 void YS__LIBRETTO__Read(void) {
@@ -83,14 +83,14 @@ namespace LIBRETTO {
 void Init() {
     char buf[48];
     YS__LIBRETTO__make_filename(buf);
-    D_01d48cc0 = func_001708f8(buf, -1);
-    D_01d48cc4 = *(u8**)(bar_find_nth(D_01d48cc0, 2, 0) + 8);
+    ys_libretto_table_handle = func_001708f8(buf, -1);
+    ys_libretto_table_data = *(u8**)(bar_find_nth(ys_libretto_table_handle, 2, 0) + 8);
     for (s32 i = 0; i < 8; i++) D_01d48cc8.free[i] = i;
     D_01d48cc8.nfree = 8;
 }
 
 void Ensure() {
-    func_00170950(D_01d48cc0);
+    func_00170950(ys_libretto_table_handle);
 }
 
 }  // namespace LIBRETTO
@@ -99,12 +99,12 @@ void Ensure() {
 extern "C" {
 
 u8* YS__LIBRETTO__init(u32 key) {
-    return bsearch(key, D_01d48cc4 + 8, ((LibrettoTable*)D_01d48cc4)->count, 8, func_00320408);
+    return bsearch(key, ys_libretto_table_data + 8, ((LibrettoTable*)ys_libretto_table_data)->count, 8, func_00320408);
 }
 
 u32 YS__LIBRETTO__get_entry_data(u32 key) {
     LibrettoEntry* e = (LibrettoEntry*)YS__LIBRETTO__init(key);
-    return (u32)(D_01d48cc4 + e->data_off);
+    return (u32)(ys_libretto_table_data + e->data_off);
 }
 
 void libretto_slot_init(LibrettoSlot* s, u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
@@ -133,6 +133,8 @@ u32 YS__LIBRETTO__exec(LibrettoSlot* p, s32 id) {
 
 extern "C" {
 
+// Runs one libretto (story script) command: sleeps, sends a signal, starts a fade-in or
+// calls its function, by command type. Returns the result.
 s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x) {
     s32 t;
     switch (c->type) {

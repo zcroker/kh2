@@ -318,7 +318,7 @@ void LIGHT__LIGHT(void*);
 void LIGHT__dtor(void*);
 extern u8 D_00347cc0[];
 struct V4 { f32 x, y, z, w; };
-extern V4 D_00347ce0;
+extern V4 g_ambient_color;
 void ryj__LAST_XEMNUS_LASER__ExecTaskFinalizer(void*);
 void menu_obj_destroy_once(void*);
 void func_001ddd88(void*);

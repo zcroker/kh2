@@ -201,6 +201,8 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__OBJ__get_dir(QWord*) asm("YS__OBJ__get_dir");
 s32 YS__ACTION_CARPET__calc_movement(Ob*) asm("YS__ACTION_CARPET__calc_movement");
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
+// Control step of the magic carpet ride action: turns toward the stick direction and
+// works out the carpet's movement.
 /*TARGET 001b2860*/
 void YS__ACTION_CARPET__control(void* self, Ob* o) asm("YS__ACTION_CARPET__control");
 void YS__ACTION_CARPET__control(void* self, Ob* o)
@@ -882,9 +884,9 @@ void YS__OBJ__footprint(W1623Obj* obj, u32 type)
 
 // 4-char ids (retail 0x36da6c-0x36da87)
 extern "C" const u32 D_0036da6c = 0;
-extern "C" const char D_0036da70[8] __attribute__((aligned(4))) = "dead";
-extern "C" const char D_0036da78[8] __attribute__((aligned(4))) = "comb";
-extern "C" const char D_0036da80[8] __attribute__((aligned(4))) = "gage";
+extern "C" const char str_tag_dead[8] __attribute__((aligned(4))) = "dead";
+extern "C" const char str_tag_comb[8] __attribute__((aligned(4))) = "comb";
+extern "C" const char str_tag_gage[8] __attribute__((aligned(4))) = "gage";
 
 // 001b3a10 (was gap, never written) (C2 copy of 0x1b3a90)
 namespace n001b3a10 {
@@ -1191,7 +1193,7 @@ void YS__PIERROT___OVR_attack_callback(u8* a0, u32 a1, u32 a2) {
 
 // 001b40e0 (was src/anon/batch_wcx.cpp)
 namespace n001b40e0 {
-extern u8 D_0036da70[] asm("D_0036da70");
+extern u8 str_tag_dead[] asm("str_tag_dead");
 s32 func_001883d8(u8*, u8*) asm("func_001883d8");
 void func_001880b0(u8*, u8*) asm("func_001880b0");
 struct Tmp48 { u8 d[16]; };
@@ -1204,7 +1206,7 @@ void YS__PIERROT___OVR__dead(u8* p) asm("YS__PIERROT___OVR__dead");
 void YS__PIERROT___OVR__dead(u8* p)
 {
     u8* q = U1B_OBJ(p)->act_bytes;
-    if (func_001883d8(q, D_0036da70)) func_001880b0(q, D_0036da70);
+    if (func_001883d8(q, str_tag_dead)) func_001880b0(q, str_tag_dead);
     YsSheet* t = (YsSheet*)U1B_OBJ(p)->sheet_p;
     if (t && t->field_264) {
         Tmp48 tmp;
@@ -1620,8 +1622,8 @@ struct Obj {
     u8 sac[4];      /* 0xac */
 };
 extern u8 ys_voice_ee_vtable[] asm("ys_voice_ee_vtable");
-extern u8 D_0036da78[] asm("D_0036da78");
-extern u8 D_0036da80[] asm("D_0036da80");
+extern u8 str_tag_comb[] asm("str_tag_comb");
+extern u8 str_tag_gage[] asm("str_tag_gage");
 Res* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
 void func_0016cbc8(s32, s32, void*, s32) asm("func_0016cbc8");
 s32 func_0016d080(s32, s32) asm("func_0016d080");
@@ -1678,13 +1680,13 @@ void YS__LIMIT__setup(Obj* self, f32 f)
         *(s32*)&s->f4 = 2;
         self->psub = s;
     }
-    YS__LIMIT__set_image(self, self->s6c, D_0036da78);
+    YS__LIMIT__set_image(self, self->s6c, str_tag_comb);
     YS__MISSION_COUNT__set_param(self->s68, 0, 999, 0);
     YS__MISSION2D__update_peak(self->s68, func_001d4550(self->ent));
     if (self->ent->id != 0x1e4 && self->ent->id != 0x26c) {
         func_001d20a8(self->s68);
     }
-    YS__LIMIT__set_image(self, self->sac, D_0036da80);
+    YS__LIMIT__set_image(self, self->sac, str_tag_gage);
     func_001d16e8(self->sa8, 1, 12);
     {
         s32 i = (s32)f;
@@ -1793,6 +1795,8 @@ void YS__COMBOCOUNTER__dtor(u8*) asm("YS__COMBOCOUNTER__dtor");
 void YS__VOICE__dtor_base(u8*) asm("YS__VOICE__dtor_base");
 void func_001ddd88(u8*) asm("func_001ddd88");
 struct NoTail14 { ~NoTail14() {} };
+// Destructor of a Limit attack: stops its script, effects and voice, updates the limit
+// score and frees its data.
 /*TARGET 001b4dd0*/
 void YS__LIMIT__dtor(u8* p) asm("YS__LIMIT__dtor");
 void YS__LIMIT__dtor(u8* p)
@@ -2189,7 +2193,7 @@ namespace n001b5708 {
 // 0x001a0a48: definition moved into src/anon/unit_0019fb70.cpp
 
 struct Rgba8 { s8 r, g, b, a; };
-extern Rgba8 D_0036da98 asm("D_0036da98");
+extern Rgba8 str_tag_comd asm("str_tag_comd");
 void* bar_find_named(void*, s32, u32, s32) asm("bar_find_named");
 // find_entry16_by_half_word
 void YS__PLAYER_COMMAND__set_special_command(void*, void*, void*, void*, s32) asm("YS__PLAYER_COMMAND__set_special_command");
@@ -2199,9 +2203,9 @@ struct Obj1b5708 { u32 pad; void* d; };
 /*TARGET 001b5708*/
 void YS__LIMIT__set_special_command(Obj1b5708* p, void* a) asm("YS__LIMIT__set_special_command");
 void YS__LIMIT__set_special_command(Obj1b5708* p, void* a) {
-    R8* r0 = (R8*)bar_find_named(p->d, 24, packRgba(D_0036da98), 0);  // find_entry16_by_half_word
+    R8* r0 = (R8*)bar_find_named(p->d, 24, packRgba(str_tag_comd), 0);  // find_entry16_by_half_word
     void* d = p->d;
-    u32 c = packRgba(D_0036da98);
+    u32 c = packRgba(str_tag_comd);
     void* v0 = r0->p;
     R8* r1 = (R8*)bar_find_named(d, 25, c, 0);  // find_entry16_by_half_word
     YS__PLAYER_COMMAND__set_special_command(U1B_OBJ(U1B_LIMIT(p)->owner)->command, a, v0, r1->p, 0);
@@ -2573,7 +2577,7 @@ void YS__CHANGEIN__CHANGEIN(u32 changeInArg, u32 a1, u32 a2, u32 a3) {
 
 // 4-char id (retail 0x36da94-0x36da9f)
 extern "C" const u32 D_0036da94 = 0;
-extern "C" const char D_0036da98[8] __attribute__((aligned(4))) = "comd";
+extern "C" const char str_tag_comd[8] __attribute__((aligned(4))) = "comd";
 
 // 001b5cf8 (was src/anon/batch_w298.cpp)
 namespace n001b5cf8 {
@@ -2601,6 +2605,8 @@ void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 s32 YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 // list_contains_ptr
 void func_00102448(void*, s32) asm("func_00102448");
+// Runs the form change (drive) in step: fades, swaps the player's model files through
+// the cache buffer and starts the new form. Returns nonzero when done.
 /*TARGET 001b5cf8*/
 s32 YS__CHANGEIN__exec(O5cf8* o, void* a1) asm("YS__CHANGEIN__exec");
 s32 YS__CHANGEIN__exec(O5cf8* o, void* a1)
@@ -2909,6 +2915,8 @@ void YS__CHANGEFORM__release(u32 changeForm) {
 
 // 001b6518 (was src/anon/auto80_199_queue.cpp)
 namespace n001b6518 {
+// Cleans up after a form change: destroys its light and blur, returns sacrificed members
+// and frees the form change object.
 /*TARGET 001b6518*/
 void YS__CHANGEFORM__cleanup(u32 a0) asm("_Z23YS__CHANGEFORM__cleanupj");
 void YS__CHANGEFORM__cleanup(u32 changeForm) {

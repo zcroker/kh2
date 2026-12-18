@@ -1241,6 +1241,8 @@ void dk__Octree__getVertex(u16, W1676Pt*) asm("dk__Octree__getVertex");
 W1676Vec W1676_GetNormal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 void W1676_MtxUnit(W1676Mtx*) asm("_Z20fmatrix_set_identityPv");
 
+// Returns the movement a belt conveyor floor gives to an object standing on it, from the
+// ground polygon's normal and edge direction.
 W1676Vec YS__OBJ__get_belt_conveyor_movement(W1676Obj* self)
 {
     W1676Pt pts[4];

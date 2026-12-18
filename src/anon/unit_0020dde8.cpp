@@ -245,6 +245,8 @@ void sceGsSetDefLoadImage(B1882*, s32, s32, u8, s32, s32, s32, s32) asm("sceGsSe
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void func_003058a0(s32) asm("func_003058a0");
 void sceGsExecLoadImage(B1882*, u8*) asm("sceGsExecLoadImage");
+// Uploads a texture image and its CLUT to GS memory with image transfers, waiting for
+// the GIF path.
 /*TARGET 0020e198*/
 void gs_load_texture_image_and_clut(O1882* o) asm("gs_load_texture_image_and_clut");
 void gs_load_texture_image_and_clut(O1882* o) {

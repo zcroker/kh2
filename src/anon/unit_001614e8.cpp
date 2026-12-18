@@ -600,6 +600,8 @@ void func_0014b220(u8* s, u8 r, u8 g, u8 b, u8 a) asm("func_0014b220");
 void rect_sprite_draw_packet_2(u8* s) asm("rect_sprite_draw_packet_2");
 void func_0014e098(s32 a) asm("func_0014e098");
 void draw2Camera_161aa8(void) asm("_ZN2dk6Camera11draw2CameraEv");
+// Draws the split-screen view for the second camera: builds and draws the rectangle
+// sprite packets that frame it.
 /*TARGET 00161aa8*/
 void draw2Camera_161aa8(void) asm("_ZN2dk6Camera11draw2CameraEv");
 void draw2Camera_161aa8(void)
@@ -928,6 +930,8 @@ void ryj__EFFECT__CalcTask(void) asm("ryj__EFFECT__CalcTask");
 void ryj__EFFECT__DrawTask(void) asm("ryj__EFFECT__DrawTask");
 void func_00106998(s32) asm("func_00106998");
 u8* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
+// Creates the task that runs the split (multi) camera, probably used when several camera
+// views are shown at once.
 /*TARGET 001620a8*/
 void dk__Camera__createMultiCameraTask(void) asm("dk__Camera__createMultiCameraTask");
 void dk__Camera__createMultiCameraTask(void)

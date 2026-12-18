@@ -20,6 +20,8 @@ namespace g0017e858 {
 void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
 void func_00144490(f32, f32, f32, f32, f32, f32, void*) asm("func_00144490");
 void clear_vec_at160(void*) asm("clear_vec_at160");
+// Constructor (second kind) of a motion object: sets up its fields and clears its
+// vectors.
 /*TARGET 0017e9d0*/
 void func_0017e858(P7e9d0* p, s32 a1) asm("func_0017e858");
 void func_0017e858(P7e9d0* p, s32 a1) {
@@ -63,6 +65,8 @@ namespace n0017e9d0 {
 void func_0031cc28(void*) asm("_Z13func_0031cc28Pv");
 void func_00144490(f32, f32, f32, f32, f32, f32, void*) asm("func_00144490");
 void clear_vec_at160(void*) asm("clear_vec_at160");
+// Constructor (first kind) of a motion object: sets up its fields, clears its vectors
+// and links it to the model.
 /*TARGET 0017e9d0*/
 void YS__MOTION__MOTION_C1(P7e9d0* p, s32 a1) asm("YS__MOTION__MOTION_C1");
 void YS__MOTION__MOTION_C1(P7e9d0* p, s32 a1) {

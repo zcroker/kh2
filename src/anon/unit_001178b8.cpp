@@ -115,6 +115,9 @@ struct W3831Slot { W3831SlotH h; W3831SlotP p; f32 v0[4]; f32 v1[4]; };
 struct W3831SlotMgr { s32 pad0; s32 owner; u8 pad8[24]; W3831Slot slot[24]; };
 s32 kn__Stitch__allocEffectSlot(W3831SlotMgr*) asm("kn__Stitch__allocEffectSlot");
 s32 func_00111e38(s32) asm("func_00111e38");
+// Starts an effect for Stitch (the summon friend): takes a free effect slot and fills it
+// with the effect ids, position and flags given. Returns the slot index, or -1 if none
+// is free.
 /*TARGET 00117970*/
 s32 kn__Stitch__startEffect(W3831SlotMgr* m, s32 a, s32 y, s32 z, s32 w, u8 b, s32 c, s32 d) asm("kn__Stitch__startEffect");
 s32 kn__Stitch__startEffect(W3831SlotMgr* m, s32 a, s32 y, s32 z, s32 w, u8 b, s32 c, s32 d)
@@ -478,6 +481,9 @@ s32 kn__Stitch__isNearTarget(Who117f60*) asm("kn__Stitch__isNearTarget");
 void kn__Stitch__calc_move_target(Who117f60*, s32) asm("kn__Stitch__calc_move_target");
 void kn__Stitch__updateYawFromDir(Who117f60*) asm("kn__Stitch__updateYawFromDir");
 
+// Stitch's action choice (the summon friend): checks whether an action can run toward
+// target `t`, writes a priority into `score` and starts it unless `check` is set.
+// Returns nonzero if chosen or running.
 s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check) asm("func_00117f60");
 s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check)
 {

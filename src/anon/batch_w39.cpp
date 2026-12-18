@@ -58,7 +58,7 @@ void func_00154408(u8*, u32);
 // 001576e8: moved to src/anon/unit_00157688.cpp
 
 // --- 0015a768
-extern f32 D_004f3604;
+extern f32 dk_target_camera_yaw_speed;
 extern u8 dk_target_camera_lock_target[];
 void func_00190128(void*);
 void dk__TargetCamera__static_init_and_destroy(int a, int b) asm("_Z41dk__TargetCamera__static_init_and_destroyii");

@@ -145,6 +145,8 @@ s32 cana_sel_to_item_index(s32) asm("cana_sel_to_item_index");
 void Tz__CANA__SetNewFlag(s32) asm("Tz__CANA__SetNewFlag");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Builds the CANA/ALCA world pause screen: allocates its heap, the frozen background
+// image, the layout and the selector, and sets the first menu state.
 /*TARGET 00251148*/
 void Tz__CANA__Setup(void) asm("Tz__CANA__Setup");
 void Tz__CANA__Setup(void)

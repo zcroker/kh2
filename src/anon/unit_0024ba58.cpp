@@ -273,6 +273,8 @@ void func_00287df0_x10218(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_0028aa40(s32) asm("func_0028aa40");
 void func_00287b08(s32) asm("func_00287b08");
 void func_00287da0() asm("func_00287da0");
+// Control step of the HBTE world pause menu: moves the cursor, handles choosing an entry
+// or leaving.
 /*TARGET 0024bfb8*/
 void Tz__HBTE__CtrlSel() asm("Tz__HBTE__CtrlSel");
 void Tz__HBTE__CtrlSel() {

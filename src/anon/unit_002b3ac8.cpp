@@ -330,6 +330,8 @@ s32 func_0028ddd8(s32) asm("func_0028ddd8");
 void laybase_set_field48(W2418M2b4*, s32) asm("laybase_set_field48");
 void laybase_set_field28(W2418M2b4*, s32) asm("laybase_set_field28");
 void func_001395f8(W2418M2b4*) asm("func_001395f8");
+// Creates a help message window for a menu: sets up the layout message with up to five
+// text entries, its position, alignment and colour.
 /*TARGET 002b4070*/
 void Tz__SmHelpMsg__Create(W2418O2b4* o, s32 a1, s32 a2, s32 a3, void* e0, void* e1, void* e2, void* e3, void* e4, s32 c0, W2418P2b4* p, s32 x, s32 y) asm("Tz__SmHelpMsg__Create");
 void Tz__SmHelpMsg__Create(W2418O2b4* o, s32 a1, s32 a2, s32 a3, void* e0, void* e1, void* e2, void* e3, void* e4, s32 c0, W2418P2b4* p, s32 x, s32 y) {
@@ -479,6 +481,8 @@ extern void* D_0035f6c4 asm("D_0035f6c4");
 extern void* cm_sl_warning_mess_buf asm("cm_sl_warning_mess_buf");
 extern u8 cm_sl_warning_win_wait asm("cm_sl_warning_win_wait");
 extern s32 tz_menu_priority asm("tz_menu_priority");
+// Initializes the shared base of the Save/Load menus: resets the memory card code, the
+// cursor, the slot list and the work memory.
 /*TARGET 002b4440*/
 void Tz__CmSLBase__Init(void) asm("Tz__CmSLBase__Init");
 void Tz__CmSLBase__Init(void)
@@ -1428,6 +1432,7 @@ void Tz__CmSLBase__SetupListGra(void)
 
 // 002b5978 (was src/anon/auto80_199_queue.cpp)
 namespace n002b5978 {
+// Sets the message text for the save/load list rows. Returns the result.
 /*TARGET 002b5978*/
 u32 Tz__CmSLBase__SetListMess(void) asm("_Z25Tz__CmSLBase__SetListMessv");
 u32 Tz__CmSLBase__SetListMess(void) {

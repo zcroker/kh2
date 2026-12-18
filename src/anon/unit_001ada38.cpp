@@ -62,6 +62,8 @@ void sheet_apply_max_drive() asm("sheet_apply_max_drive");
 s32 func_001a1658_x8414(s32, s32) asm("YS__SHEET__AllocPart");
 void func_001adb80(s32, s32) asm("func_001adb80");
 void func_001a17c8_x8416(s32) asm("YS__SHEET__Free");
+// Recovery (probably the full restore after a save point or event): refills HP, MP and
+// the drive gauge of the party.
 void YS__RECOV__Exec(s32 n) asm("YS__RECOV__Exec");
 void YS__RECOV__Exec(s32 n) {
     s32 i;

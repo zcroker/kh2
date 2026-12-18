@@ -313,6 +313,8 @@ static inline void drop_items(u32 obj, W1687PrizeTable* t, f32 luck) {
     }
 }
 struct W1687NoTail { ~W1687NoTail() {} } __attribute__((aligned(16)));
+// Makes the prizes (HP and MP orbs, munny, drive orbs, items) drop from a defeated
+// object, using the prize table entry `id`, the party's luck and prize ratios.
 void YS__PRIZE__Appear(u32 obj, s32 id) asm("YS__PRIZE__Appear");
 void YS__PRIZE__Appear(u32 obj, s32 id)
 {

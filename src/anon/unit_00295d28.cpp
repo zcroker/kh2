@@ -909,6 +909,7 @@ s32 func_0023aa58(s32) asm("func_0023aa58");
 Lim* func_001aae68(s32) asm("func_001aae68");
 s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s16 YS__MESSAGE__count_lines(s32) asm("YS__MESSAGE__count_lines");
+// Collects the story entries for a Journal Story page: text, line counts and positions.
 /*TARGET 00297478*/
 void Tz__JmStory__GetStoryInfo(void) asm("Tz__JmStory__GetStoryInfo");
 void Tz__JmStory__GetStoryInfo(void) {

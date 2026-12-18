@@ -114,6 +114,9 @@ static inline void addEnt(s32 n, s32 id) {
     cm_ability_work.p->ent[n].d = 0;
     cm_ability_work.p->ent[n].f = -1;
 }
+// Collects the abilities that come with the currently selected weapon (keyblade or
+// staff/shield) and adds them as entries to the ability list on the camp menu Abilities
+// page.
 /*TARGET 00279620*/
 void Tz__CmAbility__GetWeaponAbilityInfo(void) asm("Tz__CmAbility__GetWeaponAbilityInfo");
 void Tz__CmAbility__GetWeaponAbilityInfo(void) {

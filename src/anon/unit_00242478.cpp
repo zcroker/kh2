@@ -1561,6 +1561,8 @@ extern u32 heft_top_sel asm("heft_top_sel");
 extern u32 heft_help_msg asm("heft_help_msg");
 extern W1934S36 D_003719a0[] asm("D_003719a0");
 extern s16 D_00371938[] asm("D_00371938");
+// Control step of a Config menu page: reads the selector input, moves between options
+// and changes or confirms a setting, opening or closing the sub-windows as needed.
 /*TARGET 002442b8*/
 void func_002442b8(void) asm("func_002442b8");
 void func_002442b8(void) {
@@ -2584,6 +2586,8 @@ void func_00287da0() asm("func_00287da0");
 void Tz__HECO__SetupSel() asm("Tz__HECO__SetupSel");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Control step of the top page of the HECO (Hercules Colosseum) menu: moves the cursor,
+// updates the new marks and opens the chosen entry.
 /*TARGET 00245eb8*/
 void Tz__HECO__CtrlTop() asm("Tz__HECO__CtrlTop");
 void Tz__HECO__CtrlTop() {
@@ -2793,6 +2797,8 @@ s32 func_002474e0(s32) asm("func_002474e0");
 s32 func_00246840(void) asm("func_00246840");
 void func_002b4388(s32, void*, s32) asm("func_002b4388");
 static inline u8 w2406_menuFlag(s32 k) { if (func_00246840()) return D_00371cb0[k]; return D_00371ca8[k]; }
+// Draws the selector of the HECO (Hercules Colosseum) menu: sets each item's sequence
+// number, its marker and the cursor.
 /*TARGET 00246490*/
 void Tz__HECO__DrawSelector(s32 a, s32 b) asm("Tz__HECO__DrawSelector");
 void Tz__HECO__DrawSelector(s32 a, s32 b) {

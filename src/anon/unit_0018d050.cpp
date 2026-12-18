@@ -735,6 +735,8 @@ YsAtkDamage* YS__ATTACK__strike(void*, void*, u32, u32) asm("YS__ATTACK__strike"
 void YS__ATTACK_WORK__hitmark(void*, void*, void*, void*, s32) asm("YS__ATTACK_WORK__hitmark");
 void ys_trap_ref_syscallback(void*, void*, s32) asm("ys_trap_ref_syscallback");
 void YS__DAMAGE__Free(void*) asm("YS__DAMAGE__Free");
+// Hit step of an attack work: checks if the attack hits the object, then strikes it,
+// shows the hit mark and frees the damage record.
 void YS__ATTACK_WORK__hit(YsAttack** a0, YsAtkBtlObj* a1, YsAtkHit* a2) asm("YS__ATTACK_WORK__hit");
 void YS__ATTACK_WORK__hit(YsAttack** a0, YsAtkBtlObj* a1, YsAtkHit* a2)
 {
@@ -982,6 +984,7 @@ void YS__ATTACK_WORK__draw_refmark(W93Act* a, u32 x, u32 y, W93Act* b)
 
 // 0018ea40 (from src/anon/auto80_199_queue.cpp)
 namespace n0018ea40 {
+// Draws the hit marks of an attack work (the effect shown where a hit lands).
 void func_0018ea40(u32 a0, u32 a1) asm("func_0018ea40");
 void func_0018ea40(u32 a0, u32 a1) {
     YsAttack* o0 = (YsAttack*)(*(u32*)a0);

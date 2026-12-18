@@ -848,6 +848,8 @@ void YS__PLAYER_COMMAND__force_override(u32, u32, u32, Iter*, u32, u32) asm("YS_
 s32 func_00197920(void) asm("func_00197920");
 void YS__INTERVAL_INFO__exec(u8*) asm("YS__INTERVAL_INFO__exec");
 static inline bool IsFull(Lv* l) { return l->cur >= l->max; }
+// Pre-exec step of Mickey as the player: runs the player pre-exec, adds drive gauge,
+// handles his motions and timed effects.
 void YS__MICKEY___OVR_pre_exec(Ch* o) asm("YS__MICKEY___OVR_pre_exec");
 void YS__MICKEY___OVR_pre_exec(Ch* o) {
     Iter it;

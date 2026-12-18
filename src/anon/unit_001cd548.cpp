@@ -25,6 +25,8 @@ void clear_19_words(void*);
 void Ts__EDITSAVE__ctor_b(void*);
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*);
 void f_002e77a0(void*) asm("_Z13func_002e77a0Pv");
+// Static constructor/destructor of the prize file: builds or clears the battle save
+// data, Gummi battle data and edit-save objects.
 void wt_001cd548(u32 init, u32 prio, u32, u32) asm("_Z35unit_001cd548__static_init_destructjjjj");
 void wt_001cd548(u32 init, u32 prio, u32, u32)
 {

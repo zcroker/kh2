@@ -131,7 +131,7 @@ int iDisableDmac(int n)
 /* Sony PS2 Runtime Library: libkernl request-queue service thread (00306320). Built with ee-gcc 2.9-991111 -O2 -G0. */
 typedef struct { unsigned int count; int pad; unsigned char type[1]; unsigned char arg[1]; } Queue_w3754;
 extern int thread_top_sema;
-extern char D_00377e28[]; /* "## internel error in libkernl.a!\n" */
+extern char str_libkernl_internal_error[]; /* "## internel error in libkernl.a!\n" */
 extern void func_00305660(int);
 extern void func_003054d0(int);
 extern void func_00305550(int);
@@ -160,7 +160,7 @@ void top_thread(Queue_w3754 *s)
         case 0: func_00305550(a[i]); break;
         case 1: func_003054d0(a[i]); break;
         case 2: func_00305590(a[i]); break;
-        default: sio_printf(D_00377e28); break;
+        default: sio_printf(str_libkernl_internal_error); break;
         }
     }
 }

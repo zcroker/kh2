@@ -81,6 +81,8 @@ struct O1deb58
   u32 f92;
 };
 N1deb58 *pax_heap_alloc_3(s32) asm("pax_heap_alloc_3");
+// Base constructor of a PAX effect manager: allocates its work from the PAX heap and
+// sets the counts, sizes and start values from `d`.
 /*TARGET 001deb58*/
 void ryj__PAX__MANAGER__MANAGER_2_base(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d) asm("ryj__PAX__MANAGER__MANAGER_2_base");
 void ryj__PAX__MANAGER__MANAGER_2_base(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d)
@@ -171,6 +173,8 @@ struct O1dec78
   u32 f92;
 };
 N1dec78 *pax_heap_alloc_3(s32) asm("pax_heap_alloc_3");
+// Constructor of a PAX effect manager: allocates its work from the PAX heap and sets the
+// counts, sizes and start values from the data `d`.
 /*TARGET 001dec78*/
 void ryj__PAX__MANAGER__MANAGER_2(O1dec78 *o, u32 a, u32 b, f32 f, D1dec78 *d) asm("ryj__PAX__MANAGER__MANAGER_2");
 void ryj__PAX__MANAGER__MANAGER_2(O1dec78 *o, u32 a, u32 b, f32 f, D1dec78 *d)
@@ -760,6 +764,8 @@ void* f1dfa38_pos(H1dfa38*) asm("func_001dc5f8");
 s32 f1dfa38_effect(s32, void*) asm("sound_create_se_at_pos");
 s32 ryj__PAX__MANAGER__bind_effect_off(O1dfa38*) asm("ryj__PAX__MANAGER__bind_effect_off");
 void ryj__PAX__MANAGER__system_delete(O1dfa38*) asm("ryj__PAX__MANAGER__system_delete");
+// Per-frame update of a PAX effect manager: binds it to the camera or object, sets its
+// object and background colours and runs the effect after any delay.
 /*TARGET 001dfa38*/
 void ryj__PAX__MANAGER__exec(O1dfa38* o) asm("ryj__PAX__MANAGER__exec");
 void ryj__PAX__MANAGER__exec(O1dfa38* o)

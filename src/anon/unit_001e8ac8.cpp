@@ -1593,6 +1593,7 @@ extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
+// Particle program: draws a model particle with colour and scale from its work slots.
 /*TARGET 001eb528*/
 void pppDrawMdlDraw(PppPObj* base, Arg1* a, Arg2* b) asm("pppDrawMdlDraw");
 void pppDrawMdlDraw(PppPObj* base, Arg1* a, Arg2* b) {
@@ -1652,6 +1653,8 @@ extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 s32 ppp_model_make_packet(u32*, Prm1eb668*, s32) asm("ppp_model_make_packet");
+// Particle program: draws a semi-transparent model particle with colour and scale from
+// its work slots.
 /*TARGET 001eb668*/
 void pppDrawMdlSemiDraw(PppPObj* base, Arg11eb668* a, Arg21eb668* b) asm("pppDrawMdlSemiDraw");
 void pppDrawMdlSemiDraw(PppPObj* base, Arg11eb668* a, Arg21eb668* b) {
@@ -1735,6 +1738,8 @@ extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
+// Particle program: draws a model particle with a colour and scale taken from its work
+// slots.
 /*TARGET 001eb8a8*/
 void pppDrawMdlTsDraw(PppPObj* base, Arg1* a, Arg2* b) asm("pppDrawMdlTsDraw");
 void pppDrawMdlTsDraw(PppPObj* base, Arg1* a, Arg2* b) {

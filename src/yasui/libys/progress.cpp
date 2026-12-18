@@ -22,31 +22,31 @@
 
 // ---- .data (0x34ec68)
 extern "C" {
-void* D_0034ec68 = (void*)"00progress.bin";
+void* ys_progress_filename = (void*)"00progress.bin";
 u32 D_0034ec70[19] = { 0 };
 }
 
 // ---- .rodata: chunk ids in 00progress.bin
 extern "C" {
-extern const s8 D_0036c600[8] = "dsa";
-extern const s8 D_0036c608[8] = "wldf";
-extern const s8 D_0036c610[8] = "epsd";
-extern const s8 D_0036c618[8] = "wlds";
-extern const s8 D_0036c620[8] = "link";
-extern const s8 D_0036c628[8] = "wmky";
+extern const s8 str_tag_dsa[8] = "dsa";
+extern const s8 str_tag_wldf[8] = "wldf";
+extern const s8 str_tag_epsd[8] = "epsd";
+extern const s8 str_tag_wlds[8] = "wlds";
+extern const s8 str_tag_link[8] = "link";
+extern const s8 str_tag_wmky[8] = "wmky";
 }
 
 // 180f28: load 00progress.bin
 namespace g0 {
 struct Res { u32 f0; u32 f4; u32 data; };
-extern void* D_0034ec68 asm("D_0034ec68");
+extern void* ys_progress_filename asm("ys_progress_filename");
 extern u32 D_0034ec70[19] asm("D_0034ec70");
-extern s8 D_0036c600[8] asm("D_0036c600");
-extern s8 D_0036c608[8] asm("D_0036c608");
-extern s8 D_0036c610[8] asm("D_0036c610");
-extern s8 D_0036c618[8] asm("D_0036c618");
-extern s8 D_0036c620[8] asm("D_0036c620");
-extern s8 D_0036c628[8] asm("D_0036c628");
+extern s8 str_tag_dsa[8] asm("str_tag_dsa");
+extern s8 str_tag_wldf[8] asm("str_tag_wldf");
+extern s8 str_tag_epsd[8] asm("str_tag_epsd");
+extern s8 str_tag_wlds[8] asm("str_tag_wlds");
+extern s8 str_tag_link[8] asm("str_tag_link");
+extern s8 str_tag_wmky[8] asm("str_tag_wmky");
 void* YS__DATABUFF__ReadBar(void*) asm("YS__DATABUFF__ReadBar");
 Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");  // entry_array_find_nth
 Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");  // find_entry16_by_half_word
@@ -63,20 +63,20 @@ static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | 
 void YS__PROGRESS__Read(void) asm("YS__PROGRESS__Read");
 void YS__PROGRESS__Read(void)
 {
-    void* bar = YS__DATABUFF__ReadBar(D_0034ec68);
+    void* bar = YS__DATABUFF__ReadBar(ys_progress_filename);
     s32 i;
     for (i = 0; i < 19; i++) {
         Res* entry = bar_find_nth(bar, 2, i);  // entry_array_find_nth
         if (!entry) D_0034ec70[i] = 0;
         else D_0034ec70[i] = entry->data;
     }
-    worldpoint_set_table(bar_find_named(bar, 2, TAG(D_0036c600), 0)->data);
-    progress_table_set_wldf(bar_find_named(bar, 2, TAG(D_0036c608), 0)->data);
-    progress_table_set_epsd(bar_find_named(bar, 2, TAG(D_0036c610), 0)->data);
-    progress_table_set_wlds(bar_find_named(bar, 2, TAG(D_0036c618), 0)->data);
+    worldpoint_set_table(bar_find_named(bar, 2, TAG(str_tag_dsa), 0)->data);
+    progress_table_set_wldf(bar_find_named(bar, 2, TAG(str_tag_wldf), 0)->data);
+    progress_table_set_epsd(bar_find_named(bar, 2, TAG(str_tag_epsd), 0)->data);
+    progress_table_set_wlds(bar_find_named(bar, 2, TAG(str_tag_wlds), 0)->data);
     sys_table_set_darkness(bar_find_nth(bar, 44, 0)->data);
-    progress_table_set_link(bar_find_named(bar, 2, TAG(D_0036c620), 0)->data);
-    worldmap__Key__setTable(bar_find_named(bar, 2, TAG(D_0036c628), 0)->data);
+    progress_table_set_link(bar_find_named(bar, 2, TAG(str_tag_link), 0)->data);
+    worldmap__Key__setTable(bar_find_named(bar, 2, TAG(str_tag_wmky), 0)->data);
 }
 }  // namespace g0
 

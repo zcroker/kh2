@@ -938,6 +938,8 @@ void func_00288f48(s32, s32, s32, s32, s32) asm("func_00288f48");
 u8* func_00281f20(s32) asm("func_00281f20");
 s32 copy_static_data(u16) asm("copy_static_data");
 void Tz__SimpleStat__Create(s32, s32, s32) asm("Tz__SimpleStat__Create");
+// Sets up the party member list for using an item on the camp menu Items page (who can
+// receive it, with names and sprites).
 /*TARGET 00261000*/
 void Tz__CmItem__SetupItemUseParty(void) asm("Tz__CmItem__SetupItemUseParty");
 void Tz__CmItem__SetupItemUseParty(void)
@@ -1149,6 +1151,8 @@ s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00257530(s32) asm("func_00257530");
 void func_00287c00(s32) asm("func_00287c00");
+// Control step of the item use warning window on the camp menu Items page: reads the
+// yes/no input and uses the item or goes back.
 /*TARGET 00261668*/
 void Tz__CmItem__CtrlItemUseWarning() asm("Tz__CmItem__CtrlItemUseWarning");
 void Tz__CmItem__CtrlItemUseWarning() {
@@ -1659,6 +1663,8 @@ void func_00139620(u8 *) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void func_00138c68(u8 *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 s32 YS__MESSAGE__Get(s32) asm("_Z16YS__MESSAGE__Getjjjj");
 void func_00262768(void) asm("_ZN2Tz6CmItem11ChgCategoryEi");
+// Builds the category list on the camp menu Items page: one entry per item category,
+// with its name text, icon and new-mark, from the item stock.
 /*TARGET 002623c8*/
 void Tz__CmItem__CreateCategory(void) asm("Tz__CmItem__CreateCategory");
 void Tz__CmItem__CreateCategory(void)
@@ -1842,6 +1848,7 @@ E262820* func_00281f20(s32) asm("func_00281f20");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
 s32 Tz__CmNewFlg__isItemNew(u16) asm("Tz__CmNewFlg__isItemNew");
 s32 Tz__CmNewFlg__isItemHist(u16) asm("Tz__CmNewFlg__isItemHist");
+// Refreshes the help text for the item under the cursor on the camp menu Items page.
 /*TARGET 00262820*/
 void Tz__CmItem__UpdateListMess(void) asm("Tz__CmItem__UpdateListMess");
 void Tz__CmItem__UpdateListMess(void) {

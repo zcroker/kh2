@@ -173,6 +173,7 @@ void clear_20words_blocks(u32 block) {
 
 // 003199d0 (was src/anon/auto80_199_queue.cpp)
 namespace n003199d0 {
+// Clears the fields and the trailing blocks of a work record.
 /*TARGET 003199d0*/
 void clear_fields_and_blocks(u32 block) asm("_Z23clear_fields_and_blocksj");
 void clear_fields_and_blocks(u32 block) {
@@ -1748,6 +1749,8 @@ extern u8 dk_face_vtable[] asm("dk_face_vtable");
 extern u8 dk_gauge_friend_vtable[] asm("dk_gauge_friend_vtable");
 extern u8 dk_gauge_one_vtable[] asm("dk_gauge_one_vtable");
 extern u8 D_00348658[] asm("D_00348658");
+// Constructor of a HUD friend (ally) gauge: sets up its vtables, sprite rectangles and
+// sub-objects.
 /*TARGET 0031b3b8*/
 void dk__GAUGE_FRIEND__ctor(u8* s) asm("dk__GAUGE_FRIEND__ctor");
 void dk__GAUGE_FRIEND__ctor(u8* s) {

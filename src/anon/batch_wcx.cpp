@@ -408,7 +408,7 @@ u32 gauge_enemy_set_hp(u32, u32);
 }
 namespace w70_u {
 extern "C" {
-extern u8 D_0036da70[];
+extern u8 str_tag_dead[];
 s32 func_001883d8(u8*, u8*);
 void func_001880b0(u8*, u8*);
 struct Tmp48 { u8 d[16]; };

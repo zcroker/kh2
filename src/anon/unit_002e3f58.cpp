@@ -184,6 +184,7 @@ namespace n002e4100 {
 typedef signed int s32;
 typedef float f32;
 void obj_init_floats_a(f32 *q) asm("obj_init_floats_a");
+// Converts a 4x4 rotation matrix `m` into a quaternion `q` (trace method).
 /*TARGET 002e4100*/
 void quat_from_matrix(f32 *q, f32 (*m)[4]) asm("quat_from_matrix");
 void quat_from_matrix(f32 *q, f32 (*m)[4])
@@ -230,6 +231,7 @@ namespace n002e42d8 {
 typedef signed int s32;
 typedef float f32;
 void obj_init_floats_a(f32 *q) asm("obj_init_floats_a");
+// Converts a 4x4 rotation matrix `m` into a quaternion `q` (trace method, second copy).
 /*TARGET 002e42d8*/
 void quat_from_matrix_2(f32 *q, f32 (*m)[4]) asm("quat_from_matrix_2");
 void quat_from_matrix_2(f32 *q, f32 (*m)[4])
@@ -535,6 +537,8 @@ struct W2044Node { W2044QV pos, v1, v2, v3, v4; u8 flag; u8 pad[15]; };
 struct W2044Seg { f32 a; s32 b; f32 len; };
 struct W2044Rope { f32 len; u8 pad[12]; W2044Node n[41]; W2044Seg s[40]; f32 tbl[11]; };
 f32 to_2f97c8(f32) asm("to_2f97c8");
+// Resets the nodes of a cord (rope): spaces them evenly between the two ends and clears
+// their speeds.
 /*TARGET 002e4af8*/
 void Ti__Cord__reset_nodes(W2044Rope* r) asm("Ti__Cord__reset_nodes");
 void Ti__Cord__reset_nodes(W2044Rope* r) {
@@ -620,6 +624,8 @@ struct V2e4d30 {
 struct Node2e4d30 { V2e4d30 pos; V2e4d30 vel; u8 pad[32]; V2e4d30 force; u8 fixed; u8 pad2[15]; };
 struct Spring2e4d30 { f32 k, damp, rest; };
 struct Rope2e4d30 { u8 hdr[16]; Node2e4d30 n[41]; Spring2e4d30 s[40]; };
+// Applies spring and damping forces to each node of a cord (rope) toward its rest
+// length.
 /*TARGET 002e4d30*/
 void Ti__Cord__apply_forces(Rope2e4d30* r) asm("Ti__Cord__apply_forces");
 void Ti__Cord__apply_forces(Rope2e4d30* r)
@@ -671,6 +677,8 @@ struct O2e5010
   u8 pad[12];
   E2e5010 e[41];
 };
+// Adds a vertical force (`a`, `b`) to the points of a cord (the springy rope in the 100
+// Acre Wood jump game).
 /*TARGET 002e5010*/
 void Ti__Cord__add_vertical_force(O2e5010 *o, f32 a, f32 b) asm("Ti__Cord__add_vertical_force");
 void Ti__Cord__add_vertical_force(O2e5010 *o, f32 a, f32 b)

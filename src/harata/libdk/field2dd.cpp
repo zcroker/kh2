@@ -42,10 +42,10 @@ s32 dk_field2d_loaded_chapter = -1;        // chapter of the loaded command file
 u8 dk_field2dd_read_config_command = 0;          // command demo pending
 
 extern "C" {
-extern u8 D_003b8b80[];  // field file name
-extern char D_003b8ba0[];  // command file name
-extern u8 D_003b8bc0[];  // field file buffer
-extern u8 D_004193c0[];  // command file buffer
+extern u8 dk_field2dd_field_filename[];  // field file name
+extern char dk_field2dd_command_filename[];  // command file name
+extern u8 dk_field2dd_field_buf[];  // field file buffer
+extern u8 dk_field2dd_command_buf[];  // command file buffer
 extern char* D_0033caf4;
 extern u8 area_current;
 u32 bar_count_type(void*, s32);
@@ -71,8 +71,8 @@ void dk_field2dd_reset_command_ids(void);
 // Builds the command demo table from the (25, 24) resource entries of the command file.
 void dk__Field2DD__restartCommand(void) {
     s32 i;
-    dk_field2dd_command_files.res = (u32)D_004193c0;
-    dk_field2dd_command_files.count = bar_count_type(D_004193c0, 25);
+    dk_field2dd_command_files.res = (u32)dk_field2dd_command_buf;
+    dk_field2dd_command_files.count = bar_count_type(dk_field2dd_command_buf, 25);
     for (i = 0; i < dk_field2dd_command_files.count; i++) {
         dk_field2dd_command_files.e[i].sqd = ((BarEntry*)bar_find_nth((void*)dk_field2dd_command_files.res, 25, i))->data;
         if (bar_find_nth((void*)dk_field2dd_command_files.res, 24, 0))
@@ -113,18 +113,18 @@ s32 dk__Field2DD__readCommand(void) {
         if (!dk_field2d_loaded_room) return 0;
         dk_field2d_loaded_room = 0;
         dk_field2d_loaded_chapter = -1;
-        sprintf(D_003b8ba0, "field2d/%s/zz0command.2dd", D_0033caf4);
+        sprintf(dk_field2dd_command_filename, "field2d/%s/zz0command.2dd", D_0033caf4);
     } else {
         u32 room = area_current;
         s32 n = ys_areainfo_current_byte52();
         if (room == dk_field2d_loaded_room && n == dk_field2d_loaded_chapter) return 0;
         dk_field2d_loaded_chapter = n;
         dk_field2d_loaded_room = room;
-        sprintf(D_003b8ba0, "field2d/%s/%s%1dcommand.2dd", D_0033caf4, func_00105ee8(room), n);
+        sprintf(dk_field2dd_command_filename, "field2d/%s/%s%1dcommand.2dd", D_0033caf4, func_00105ee8(room), n);
     }
-    strlen(D_003b8ba0);
-    func_001688c8(D_003b8ba0);
-    YS__FILE__ReadBarBack(D_003b8ba0, D_004193c0, 0, 0);
+    strlen(dk_field2dd_command_filename);
+    func_001688c8(dk_field2dd_command_filename);
+    YS__FILE__ReadBarBack(dk_field2dd_command_filename, dk_field2dd_command_buf, 0, 0);
     return 1;
 }
 
@@ -133,9 +133,9 @@ void dk__Field2DD__read(void) {
     u32 area = area_current;
     if (area == dk_field2d_loaded_lang) return;
     dk_field2d_loaded_lang = area;
-    sprintf((char*)D_003b8b80, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(area));
-    func_001688c8(D_003b8b80);
-    YS__FILE__ReadBarBack(D_003b8b80, D_003b8bc0, 0, 0);
+    sprintf((char*)dk_field2dd_field_filename, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(area));
+    func_001688c8(dk_field2dd_field_filename);
+    YS__FILE__ReadBarBack(dk_field2dd_field_filename, dk_field2dd_field_buf, 0, 0);
 }
 
 }
@@ -163,8 +163,8 @@ void dk__Field2DD__initField(void) {
 
 // Builds the field demo table from the (25, 24) resource entries of the field file.
 void dk__Field2DD__initArea(void) {
-    dk_field2dd_files.res = (u32)D_003b8bc0;
-    dk_field2dd_files.count = bar_count_type(D_003b8bc0, 25);
+    dk_field2dd_files.res = (u32)dk_field2dd_field_buf;
+    dk_field2dd_files.count = bar_count_type(dk_field2dd_field_buf, 25);
     for (s32 i = 0; i < dk_field2dd_files.count; i++) {
         dk_field2dd_files.e[i].sqd = ((BarEntry*)bar_find_nth((void*)dk_field2dd_files.res, 25, i))->data;
         if (bar_find_nth((void*)dk_field2dd_files.res, 24, 0))
@@ -172,7 +172,7 @@ void dk__Field2DD__initArea(void) {
         else
             dk_field2dd_files.e[i].imd = 0;
     }
-    bar_collect_type25_entries(&dk_field2dd_command_files, D_004193c0);
+    bar_collect_type25_entries(&dk_field2dd_command_files, dk_field2dd_command_buf);
 }
 
 }

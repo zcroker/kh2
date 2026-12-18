@@ -223,6 +223,8 @@ static inline __attribute__((always_inline)) void c8bd8_setflag(C8BD8Sel* s, voi
     }
 }
 
+// Moves the cursor on the Atlantica musical gauge (type 3): springs the cursor toward
+// the current score position and creates or updates the cursor sprites.
 void sa__MUSICAL_GAUGE3__calcCursorPos(C8BD8O* o) {
     s32 v = ((s32 (*)(C8BD8O*))sa__MUSICAL__getScore)(o);
     s32 c = v < -10000 ? -10000 : (v > 10000 ? 10000 : v);

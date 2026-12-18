@@ -448,6 +448,8 @@ W1717Pad* get_global_36f7d4(void) asm("get_global_36f7d4");
 s32 select_move_list(W1717Obj*, W1717Pad*) asm("select_move_list");
 s32 select_move_grid(W1717Obj*, W1717Pad*) asm("select_move_grid");
 s32 obj_test_flag_mask(W1717Obj*, s32) asm("obj_test_flag_mask");
+// Reads the pad for a menu selection list and moves the cursor (grid or list mode).
+// Returns the input bits that were handled (decide, cancel and so on).
 /*TARGET 00289380*/
 s16 select_update_input(W1717Obj* o) asm("select_update_input");
 s16 select_update_input(W1717Obj* o) {
@@ -496,6 +498,8 @@ s32 obj_test_flag_mask(S2899*, s32) asm("obj_test_flag_mask");
 s32 select_cursor_prev_enabled(S2899*, u16*, u16*) asm("select_cursor_prev_enabled");
 s32 select_cursor_next_enabled(S2899*, u16*, u16*) asm("select_cursor_next_enabled");
 s32 select_move_page(S2899*, M2899*) asm("select_move_page");
+// Moves the cursor of a list-style selection by one item (or a page), skipping disabled
+// items. Returns nonzero if it moved.
 /*TARGET 002899e0*/
 s32 select_move_list(S2899* a0, M2899* a1) asm("select_move_list");
 s32 select_move_list(S2899* a0, M2899* a1)
@@ -535,6 +539,8 @@ done:
 // 00289b30 (was src/anon/match_00289b30_mam.cpp)
 namespace n00289b30 {
 s32 test_bit_field32(ListCur*, s32) asm("test_bit_field32");
+// Moves a list cursor to the next enabled row, wrapping if allowed. Returns nonzero if
+// it moved.
 /*TARGET 00289b30*/
 s32 select_cursor_next_enabled(ListCur* o, s16* cur, s16* top) asm("select_cursor_next_enabled");
 s32 select_cursor_next_enabled(ListCur* o, s16* cur, s16* top) {

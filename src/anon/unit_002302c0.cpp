@@ -321,6 +321,8 @@ s32 value_approach_step_frame(f32*) asm("value_approach_step_frame");
 void func_0016ace0(u32, f32*) asm("func_0016ace0");
 void func_00106420(f32*) asm("func_00106420");
 void TASK__kill(Obj230*) asm("TASK__kill");
+// Event task that moves an object to a point over time; kills itself when done or when
+// the object is gone.
 /*TARGET 002309c8*/
 void sa__EVENT__objMoveTask(Obj230* o) asm("sa__EVENT__objMoveTask");
 void sa__EVENT__objMoveTask(Obj230* o) {
@@ -481,6 +483,8 @@ void sa__EVENT__set_camera_seq(S230* s) {
 // 00230de0 (was src/anon/batch_w262.cpp)
 namespace n00230de0 {
 struct W262Key { s32 t : 29; u32 type : 3; f32 v; f32 m1; f32 m0; };
+// Evaluates an event animation curve at time `t`: finds the keys around `t` and
+// interpolates (linear or curve) between them. Returns the value.
 /*TARGET 00230de0*/
 f32 sa__EVENT__calcValue(s32 i, W262Key* keys, W262Key* out, f32 t) asm("sa__EVENT__calcValue");
 f32 sa__EVENT__calcValue(s32 i, W262Key* keys, W262Key* out, f32 t) {

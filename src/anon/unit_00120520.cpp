@@ -452,6 +452,8 @@ struct Obj {
 void obj_clear_16_onwards(Obj*) asm("obj_clear_16_onwards");
 void kn_modelskl_setup_dma_tag_buffers(Mdl*, Obj*, u8*) asm("kn_modelskl_setup_dma_tag_buffers");
 void obj_init_and_call(Mdl*, Obj*) asm("obj_init_and_call");
+// Creates the model object of a skinned model: allocates it with `al`, sets up the parts
+// and the DMA tag buffers. Returns the new object.
 Obj* func_00120d90(Mdl* mdl, Alloc* al) asm("func_00120d90");
 Obj* func_00120d90(Mdl* mdl, Alloc* al)
 {
@@ -750,6 +752,8 @@ s32 kn__TEXAnmWork__getH(s32) asm("kn__TEXAnmWork__getH");
 void kn__VU1Draw__makeSendImagePacket(s32, s32, s32, s32, s32, s32, s32, s32, s32) asm("kn__VU1Draw__makeSendImagePacket");
 void forward_sub24_to_133980(void*, void*, s32, s32, s32) asm("forward_sub24_to_133980");
 void kn__VU1Draw__checkVRAM(void*, s32) asm("kn__VU1Draw__checkVRAM");
+// Sets up the textures of a skinned model for drawing: registers each texture image with
+// VU1 draw and applies texture animation frames.
 /*TARGET 001217a0*/
 void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_Hdr* h) asm("kn__ModelSKL__setTexture");
 void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_Hdr* h) {

@@ -276,6 +276,8 @@ W1680QW YS__TARGET__get_pos(W1680Tgt*) asm("YS__TARGET__get_pos");
 f32 fabsf(f32) asm("fabsf");
 // The camera's matrix (null camera reads address 0, as retail does).
 static inline W1680Mtx& W1680_camMtx(W1680Cam* c) { return c ? c->m : *(W1680Mtx*)0; }
+// Finds the enemy nearest to screen point (`fx`, `fy`) that Chicken Little can attack
+// (not culled). Writes it to `out`.
 void kn__ChickenLittle__get_nearest_target(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) asm("kn__ChickenLittle__get_nearest_target");
 void kn__ChickenLittle__get_nearest_target(W1680Self2* self, W1680Tgt* out, f32 fx, f32 fy) {
     out->clear();

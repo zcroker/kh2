@@ -929,6 +929,8 @@ struct SPR { u8 b[96]; };
 void YS__MESSAGEDRAW__MESSAGEDRAW(SPR*, u32, u32, s32, u32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(SPR*, u32) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(SPR*, s32, s32, u32) asm("YS__MESSAGEDRAW__draw");
+// Updates a menu layout message object: finds its sequence, sets the text colour and
+// message and plays the voice if any.
 void func_0023f418(LM* p) asm("func_0023f418");
 void func_0023f418(LM* p) {
     u32 m = 0;

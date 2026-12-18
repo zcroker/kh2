@@ -47,7 +47,7 @@ struct LIGHTSET { FVector dir[3]; FVector col[3]; FVector amb; };
 
 extern "C" {
 LIGHT D_00347cc0;                                   // shadow light
-FVector D_00347ce0(0.3f, 0.3f, 0.3f, 1.0f);         // ambient colour
+FVector g_ambient_color(0.3f, 0.3f, 0.3f, 1.0f);         // ambient colour
 
 // 0x1345c0: byte-identical twin of LIGHTSET__init (the C2/C1 pair of the LIGHTSET constructor; own 1.0f literal)
 void func_001345c0(LIGHTSET* o) {
@@ -61,7 +61,7 @@ void func_001345c0(LIGHTSET* o) {
     *f = FVector(1.0f, 1.0f, 1.0f, 1.0f);
     *e = *f;
     *d = *e;
-    *g = D_00347ce0;
+    *g = g_ambient_color;
 }
 
 void LIGHTSET__init(LIGHTSET* o) {
@@ -75,7 +75,7 @@ void LIGHTSET__init(LIGHTSET* o) {
     *f = FVector(1.0f, 1.0f, 1.0f, 1.0f);
     *e = *f;
     *d = *e;
-    *g = D_00347ce0;
+    *g = g_ambient_color;
 }
 
 void func_00134710(LIGHTSET* o, const FVector* v) {
@@ -121,6 +121,8 @@ void LIGHT__getPos(LIGHT*, FVector*);
 void LIGHT__getColor(LIGHT*, FVector*);
 void light_get_ambient(FVector*);
 
+// Builds a 3-light set from three lights in the space of matrix `src`: works out each
+// light's direction and colour and the ambient colour.
 void LIGHTSET__build(LIGHTSET* self, const FMatrixC& src, LIGHT* a, LIGHT* b, LIGHT* c)
 {
     FMatrixC m(src);
@@ -461,6 +463,6 @@ void gm__CONVERT__CreateModel(V* pos, V* pts, M* view, M* tex, s32 mode) {
 }
 
 LIGHT* light_get_default(void) { return &D_00347cc0; }
-void func_00135650(const FVector* v) { D_00347ce0 = *v; }
-void light_get_ambient(FVector* v) { *v = D_00347ce0; }
+void func_00135650(const FVector* v) { g_ambient_color = *v; }
+void light_get_ambient(FVector* v) { *v = g_ambient_color; }
 }

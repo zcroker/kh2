@@ -73,7 +73,7 @@ public:
 
 static inline f32 deg2rad(f32 d) { return d * 3.1415927f / 180.0f; }
 
-static f32 D_004f3600 = deg2rad(60.0f);   // view angle
+static f32 dk_talk_camera_view_angle = deg2rad(60.0f);   // view angle
 
 extern "C" {
 u8 dk_talk_camera_active;            // active
@@ -143,7 +143,7 @@ extern "C" void dk__TalkCamera__calcCamera(C159790* c)
         p.y -= s.height;
         c->v96 = m1 * p;
     }
-    c->f48 = D_004f3600;
+    c->f48 = dk_talk_camera_view_angle;
     c->x52 = 0;
     dk__ObjCamera__resetVectors(c);
 }

@@ -912,6 +912,8 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 u32 func_0028b040(u32) asm("func_0028b040");
 void func_00256bb0(u8*) asm("func_00256bb0");
 void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) asm("Tz__CmCustom__UpdateTopSelActive");
+// Shows the top selector of the camp menu Customize page as active or inactive (`flag`),
+// moving the cursor and colour.
 /*TARGET 00273368*/
 void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) asm("Tz__CmCustom__UpdateTopSelActive");
 void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) {

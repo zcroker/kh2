@@ -1352,6 +1352,8 @@ void itemstat_dtor_b(u32 self) {
 // 00290cf0 (from src/anon/auto80_199_queue.cpp)
 namespace n00290cf0 {
 u32 memset(...) asm("memset");
+// Sets up a shared camp menu widget (probably the munny or play time display) on
+// `layout` with the given values.
 void func_00290cf0(u32 self, u32 layout, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("_ZN2Tz8ItemStat4InitEPNS_6LayoutEiiiPKsS4_");
 void func_00290cf0(u32 self, u32 layout, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     s32 i;

@@ -225,6 +225,8 @@ extern s16 menu_basic_next_menu asm("menu_basic_next_menu");
 extern s16 menu_basic_next_menu2 asm("menu_basic_next_menu2");
 extern u8 D_0035f330 asm("D_0035f330");
 extern u8 lead_data_layfile asm("lead_data_layfile");
+// Main menu thread: starts the camp menu or a sub menu, sets their priorities and pause
+// state and runs them until closed.
 /*TARGET 00288478*/
 void Tz__MenuBasic__MenuThread(void* ctx) asm("Tz__MenuBasic__MenuThread");
 void Tz__MenuBasic__MenuThread(void* ctx) {

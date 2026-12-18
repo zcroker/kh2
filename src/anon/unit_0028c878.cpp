@@ -1623,6 +1623,8 @@ void YI__SEQUENCE__Control(Ent*) asm("YI__SEQUENCE__Control");
 s32 func_00239d30(Ent*, s32) asm("func_00239d30");
 s32 func_00239d10e(Ent*) asm("func_00239d10");
 void Tz__MultiSeq__setNum(Obj*, s32, s32, s32) asm("Tz__MultiSeq__setNum");
+// Per-frame update of a multi-sequence menu object: runs each sequence and applies its
+// X, Y and Z scale.
 void Tz__MultiSeq__update(Obj* o) asm("Tz__MultiSeq__update");
 void Tz__MultiSeq__update(Obj* o)
 {

@@ -35,7 +35,7 @@ extern u8* ppp_cur_pobj;
 extern u8 ppp_camera_matrix[];
 extern u8 ppp_proj_matrix[];
 extern u8 ppp_part_scale[];
-extern char D_003704d0[], D_003704e8[];
+extern char D_003704d0[], str_ppp_ryj_mega_birth_c[];
 s32 megabirth_can_emit(PS*);
 s32* pppAlloc(PD*, u32);
 void pppFree(PD*, void*);
@@ -134,7 +134,7 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
         t = (PT*)(tbl + ((PE*)(16 + (p->x36 << 3) + tbl))->off);
         if (t->x2 >= 9) {
             char* e = D_003704d0;
-            char* f = D_003704e8;
+            char* f = str_ppp_ryj_mega_birth_c;
             {
                 s32 l = 1710;
                 ppp_assert_fail(e, f, l);

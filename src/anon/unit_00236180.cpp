@@ -328,6 +328,8 @@ struct TexUpload2351 {
     u64 g[0x20];
 };
 void tex_upload_build_packet(TexUpload2351* p) asm("_Z23tex_upload_build_packetv");
+// Builds the GS packet that uploads a texture and its CLUT to video memory, from the
+// sizes, formats and addresses in `p`.
 /*TARGET 00236560*/
 void tex_upload_build_packet(TexUpload2351* p) asm("_Z23tex_upload_build_packetv");
 void tex_upload_build_packet(TexUpload2351* p) {

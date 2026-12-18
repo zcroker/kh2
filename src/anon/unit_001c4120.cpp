@@ -230,6 +230,8 @@ static inline s32 irand_1c4520(s32 n) {
     rand_state = rand_state * 0x10dcd;
     return ((u64)rand_state * n) >> 32;
 }
+// Creates an EX660 crowd manager around point `centre`: places random crowd objects on
+// the ground and sets up the crowd effect. Returns the manager.
 Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre) asm("YS__CROWD_M_EX660__Create");
 Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre)
 {
@@ -361,6 +363,8 @@ static inline f32 frange(f32 lo, f32 hi) {
     return lo + (f32)rand_state * 2.3283064e-10f * (hi - lo);
 }
 
+// Exec step of the EX660 crowd manager: updates the crowd effect against the camera and
+// handles deaths of its objects.
 void YS__CROWD_M_EX660___OVR_exec(void* obj) asm("YS__CROWD_M_EX660___OVR_exec");
 void YS__CROWD_M_EX660___OVR_exec(void* obj) {
     if (get_global_byte_35d60c()) YS__DEADREQUEST__Clear();

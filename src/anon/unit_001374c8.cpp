@@ -137,6 +137,8 @@ void dk_sprite_set_parent(Sub4*, s32) asm("dk_sprite_set_parent");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_001395a8(u8*) asm("func_001395a8");
 void func_00138840__43679(u8*) asm("dk__Sprite__update");
+// Per-frame update of the treasure chest info window: loads the item picture when ready,
+// creates its sprite and counts down the display timer.
 void dk__TREASURE_BOX_INFO__update(u8* p) asm("dk__TREASURE_BOX_INFO__update");
 void dk__TREASURE_BOX_INFO__update(u8* p)
 {
@@ -265,6 +267,8 @@ PadState* func_00167f18(s32) asm("func_00167f18");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_00138c10(u8*, u32) asm("func_00138c10");
 void dk__TREASURE_EVENT_INFO__update(u8* p) asm("dk__TREASURE_EVENT_INFO__update");
+// Per-frame update of the window shown when an event gives an item: loads the item
+// picture when ready, creates its sprite and counts down the display timer.
 void dk__TREASURE_EVENT_INFO__update(u8* p) asm("dk__TREASURE_EVENT_INFO__update");
 void dk__TREASURE_EVENT_INFO__update(u8* p) {
     if (((TreasureObj*)p)->item_id != -1) {
@@ -451,6 +455,8 @@ extern u32 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u32 dk_treasure_prize_info_vtable[] asm("dk_treasure_prize_info_vtable");
 extern u8* volatile dk_treasure_info_manager asm("dk_treasure_info_manager");
 typedef u8* (*AllocFn)(void*, u32, u32);
+// Creates the treasure info manager: builds the treasure box info windows and the prize
+// list.
 void dk_treasure_info_create_manager(void) asm("_Z31dk_treasure_info_create_managerv");
 void dk_treasure_info_create_manager(void) {
     void** a = *(void***)(dk_obj2d_heap + 20);
@@ -631,6 +637,8 @@ void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 
 static inline u8* Alloc1382n(u32 n) { Alloc1382* h = dk_obj2d_heap->heap; return h->vt->alloc(h, n, 0); }
 
+// Creates the window shown when an event gives an item: reads the item picture and
+// creates its sprites.
 void dk__TREASURE_INFO__createEventInfo(void) asm("dk__TREASURE_INFO__createEventInfo");
 void dk__TREASURE_INFO__createEventInfo(void)
 {

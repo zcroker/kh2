@@ -42,6 +42,8 @@ void func_00139620(u8*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
 s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 s32 func_0027aa78(void) asm("func_0027aa78");
+// Sets up the drive form selector on the camp menu Abilities page (one item per form the
+// player has), starting at `start`. Returns the number of items.
 /*TARGET 00277708*/
 s32 Tz__CmAbility__SetupFormSelector(s32 start) asm("Tz__CmAbility__SetupFormSelector");
 s32 Tz__CmAbility__SetupFormSelector(s32 start)

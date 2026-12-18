@@ -51,7 +51,7 @@ void func_001395a8(u8*);
 }
 u32 dk_Obj2D_create(void*, s32, s32) asm("_ZN2dk5Obj2D6createEii");
 
-s32 D_0035e070[14] = { 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x3e, 0x3f, 0 };
+s32 sa_musical_score_counter_desc[14] = { 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4a, 0x3e, 0x3f, 0 };
 s32 D_0035e0a8[14] = { 0x4f, 0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x4c, 0x4d, 0 };
 s32 D_0035e0e0[13] = { 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x3c, 0x30, 0x31 };
 s32 D_0035e114[1] __attribute__((aligned(4))) = { 5 };
@@ -61,7 +61,7 @@ s32 D_0035e148[6] = { 3, 7, 11, 15, 19, 0 };
 
 // 408-byte dk::Sprite element.
 struct Nd94 { u8 p0[0x188]; s32 x188; struct Nd94* parent; s32 x190; u8 p194[4]; };
-// Counter description (the s32 tables D_0035e070 etc.): x0 = digit sprite, x28 = blank digit.
+// Counter description (the s32 tables sa_musical_score_counter_desc etc.): x0 = digit sprite, x28 = blank digit.
 struct Desc94 { s32 x0; u8 p4[0x24]; s32 x28; s32 x2c; s32 x30; };
 // sa::MUSICAL_SCORE counter: xb40 points at the shown value (or at xb50), xb44 = last shown value,
 // xb48 = digit count, xb4c = Desc94*.
@@ -91,7 +91,7 @@ struct Outer0228f18 : B0228f18 { Sub228f18 subs[7]; u8 tail[20];
 
 void musical_score_create_counters() {
     Outer0228f18* a = new Outer0228f18;
-    sa__MUSICAL_SCORE__create((Ow94*)a, 3, (s32)musical_combo_ptr(), (Desc94*)D_0035e070);
+    sa__MUSICAL_SCORE__create((Ow94*)a, 3, (s32)musical_combo_ptr(), (Desc94*)sa_musical_score_counter_desc);
     Outer228f18* b = new Outer228f18;
     sa__MUSICAL_SCORE__create((Ow94*)b, 3, (s32)musical_max_combo_ptr(), (Desc94*)D_0035e0a8);
     Outer228f18* c = new Outer228f18;

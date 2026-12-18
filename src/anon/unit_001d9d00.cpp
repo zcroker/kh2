@@ -1108,6 +1108,8 @@ void YS__ENEMYPARAM__Get(int id) {
 namespace n001db610 {
 // Code list entry: a u16 code (0 ends the list) and the entry's size in words.
 struct CodeEnt { u16 code; u16 nwords; };
+// Walks a list of script codes `a0` and calls `a1` on each code with `a2`. Returns the
+// result of the walk.
 /*TARGET 001db610*/
 u32 ys_code_list_each(u32 a0, Func_001db610_cb a1, u32 a2) asm("_Z17ys_code_list_eachjPFjjjEj");
 u32 ys_code_list_each(u32 a0, Func_001db610_cb a1, u32 a2) {

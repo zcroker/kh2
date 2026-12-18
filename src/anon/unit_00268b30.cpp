@@ -350,6 +350,8 @@ void func_00257530(s32) asm("func_00257530");
 void func_00287c00(s32) asm("func_00287c00");
 void Tz__ItemPicDraw__ChkLoadEntry() asm("Tz__ItemPicDraw__ChkLoadEntry");
 void func_00281e20() asm("func_00281e20");
+// Control step of the camp menu Equipment page's top list: moves the cursor between
+// party members and slots and opens the chosen equip list.
 /*TARGET 002691f8*/
 void func_002691f8() asm("func_002691f8");
 void func_002691f8() {

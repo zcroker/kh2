@@ -383,6 +383,8 @@ void func_00287da0() asm("func_00287da0");
 void Tz__TTPT__SetupSel() asm("Tz__TTPT__SetupSel");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Control step of the top page of the TTPT world pause menu: moves the cursor, updates
+// the new marks and opens the chosen entry.
 /*TARGET 0024d7a0*/
 void Tz__TTPT__CtrlTop() asm("Tz__TTPT__CtrlTop");
 void Tz__TTPT__CtrlTop() {
@@ -460,6 +462,8 @@ void func_00287df0_x10276(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_0028aa40(s32) asm("func_0028aa40");
 void func_00287b08(s32) asm("func_00287b08");
 void func_00287da0() asm("func_00287da0");
+// Control step of the TTPT world pause menu: moves the cursor, handles choosing an entry
+// or leaving.
 /*TARGET 0024d910*/
 void ttpt_ctrl_sel() asm("ttpt_ctrl_sel");
 void ttpt_ctrl_sel() {
@@ -598,6 +602,8 @@ void Tz__MenuCursor__SetParent(s32, s32) asm("Tz__MenuCursor__SetParent");
 u8* ttpt_get_pos_table(void) asm("ttpt_get_pos_table");
 void func_002b4388(s32, void *, s32) asm("func_002b4388");
 void Tz__TTPT__UpdateScore(void) asm("Tz__TTPT__UpdateScore");
+// Draws the selector of the TTPT world pause menu: sets each item's sequence number,
+// marks the current one as seen and shows the cursor.
 /*TARGET 0024dd68*/
 void Tz__TTPT__DrawSelector(s32 a0, s32 a1, s32 a2) asm("Tz__TTPT__DrawSelector");
 void Tz__TTPT__DrawSelector(s32 a0, s32 a1, s32 a2)

@@ -70,6 +70,8 @@ void dk__OctCollFile__setGroupMask(Mdl5*, u32) asm("dk__OctCollFile__setGroupMas
 void fmatrix_set_identity(Mtx5*) asm("fmatrix_set_identity");
 void dk__OctCollFile__setMatrix(Mdl5*, Mtx5*) asm("dk__OctCollFile__setMatrix");
 void dk__OctCollFile__checkAttrKind5(Mdl5*) asm("dk__OctCollFile__checkAttrKind5");
+// Sets up a map collision file after loading (copy of the setup): fixes up the table
+// offsets, sets the group mask and matrix and checks the attribute kinds.
 void func_00141458(Mdl5* m, u32 hp, u32 a2) asm("func_00141458");
 void func_00141458(Mdl5* m, u32 hp, u32 a2)
 {
@@ -149,6 +151,8 @@ void dk__OctCollFile__setGroupMask(Mdl5*, u32) asm("dk__OctCollFile__setGroupMas
 void fmatrix_set_identity(Mtx5*) asm("fmatrix_set_identity");
 void dk__OctCollFile__setMatrix(Mdl5*, Mtx5*) asm("dk__OctCollFile__setMatrix");
 void dk__OctCollFile__checkAttrKind5(Mdl5*) asm("dk__OctCollFile__checkAttrKind5");
+// Sets up a map collision file after loading: fixes up its table offsets, sets the group
+// mask and an identity matrix and checks the attribute kinds.
 void dk__OctCollFile__setup(Mdl5* m, u32 hp, u32 a2) asm("dk__OctCollFile__setup");
 void dk__OctCollFile__setup(Mdl5* m, u32 hp, u32 a2)
 {
@@ -206,6 +210,7 @@ typedef struct T
   u8 pad2[0x18];
   s32 n;
 } T;
+// Returns nonzero if the map collision file has a polygon of kind `v`.
 s32 dk__OctCollFile__isExistPolygon(T *t, u16 v) asm("dk__OctCollFile__isExistPolygon");
 s32 dk__OctCollFile__isExistPolygon(T *t, u16 v)
 {
@@ -474,6 +479,8 @@ static inline bool skf(Tree* t, s32* f) {
   if (t->b211 && t->b210) sk = (*f & 0xf) == 5;
   return sk;
 }
+// Collects the map collision polygons inside `box`: walks the octree from node `n`,
+// tests each child box and adds the polygons of the matching kind (recursive).
 void dk__OctCollFile__selectPolygon(Tree* t, s32 n, void* box, u16* cnt, s32 arg) asm("dk__OctCollFile__selectPolygon");
 void dk__OctCollFile__selectPolygon(Tree* t, s32 n, void* box, u16* cnt, s32 arg) {
   TNode* nd = &t->nodes[n];

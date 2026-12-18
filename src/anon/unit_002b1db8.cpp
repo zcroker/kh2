@@ -51,6 +51,8 @@ s32 func_00276c18(void) asm("func_00276c18");
 void* YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void func_00192c90(void*, char*) asm("func_00192c90");
 void Tz__MenuUtil__MakeQuestionStr(u32, char*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
+// Checks which Journal puzzle pieces the player has: counts the found pieces and builds
+// the "???" text for missing ones.
 /*TARGET 002b1db8*/
 void Tz__JmPuzzle__ChkImageInfo(void) asm("Tz__JmPuzzle__ChkImageInfo");
 void Tz__JmPuzzle__ChkImageInfo(void) {

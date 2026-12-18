@@ -103,6 +103,8 @@ u32 func_001901c0(u32 a0) {
 // ---- 00190208 from src/anon/auto80_199_queue.cpp
 namespace n00190208 {
 u32 func_0016bba8(u8* a0, u32 a1, u32 a2) asm("func_0016bba8");
+// Probably checks whether object `a1` is touching object `a0`'s collision: both must
+// exist and have collision enabled. Returns the hit result.
 u32 func_00190208(u32 a0, u32 a1) asm("_Z13func_00190208jj");
 u32 func_00190208(u32 a0, u32 a1) {
     u32 s0 = a0;
@@ -567,6 +569,8 @@ s32 YS__OBJ__can_lockon(W1967Act*) asm("YS__OBJ__can_lockon");
 W1967Part* w1967_each_collision(W1967Act*, s32, W1967Part*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
 void YS__COLLISION__set(W1967Info*, W1967Act*, W1967Part*) asm("YS__COLLISION__set");
 void w1967_set_obj(s32*, W1967Act*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
+// Searches the objects that can be locked on in range and picks the best one for the
+// lock-on.
 void YS__TARGET__search_lockon(s32* self, W1967Obj* obj) asm("YS__TARGET__search_lockon");
 void YS__TARGET__search_lockon(s32* self, W1967Obj* obj) {
     W1967Act* a = 0;
@@ -656,6 +660,8 @@ f32 f_atan2f(f32, f32) asm("f_atan2f");
 s32 YS__OBJ__can_lockon(W1655Obj*) asm("YS__OBJ__can_lockon");
 void YS__COLLISION__set(W1655Hit*, W1655Obj*, W1655Elem*) asm("YS__COLLISION__set");
 W1655QW YS__TARGET__get_pos(W1655Tgt*) asm("YS__TARGET__get_pos");
+// Changes the lock-on target: looks for the next target in range and direction (by angle
+// around the player) that can be locked on. Returns the new target.
 W1655Tgt YS__TARGET__change(W1655Tgt* cur, W1655Obj* self, f32 scale) asm("YS__TARGET__change");
 W1655Tgt YS__TARGET__change(W1655Tgt* cur, W1655Obj* self, f32 scale) {
     f32 ratio = W1655_GetLockOnRatio();
@@ -885,6 +891,8 @@ void W1655_set_obj(W1655Tgt*, W1655Obj*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OB
 s32 YS__OBJ__can_lockon(W1655Obj*) asm("YS__OBJ__can_lockon");
 void YS__COLLISION__set(W1655Hit*, W1655Obj*, W1655Elem*) asm("YS__COLLISION__set");
 W1655QW YS__TARGET__get_pos(W1655Tgt*) asm("YS__TARGET__get_pos");
+// Changes the lock-on target toward direction `dir` (the stick direction). Returns the
+// new target.
 W1655Tgt YS__TARGET__change_dir(W1655Tgt* cur, W1655Obj* self, const W1655QW* dir) asm("YS__TARGET__change_dir");
 W1655Tgt YS__TARGET__change_dir(W1655Tgt* cur, W1655Obj* self, const W1655QW* dir) {
     f32 ratio = W1655_GetLockOnRatio();

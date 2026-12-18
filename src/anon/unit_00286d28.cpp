@@ -40,6 +40,8 @@ extern W1949_Flags* cm_new_flg_bits asm("cm_new_flg_bits");
 s32 func_00258108(void) asm("func_00258108");
 s32 func_002811b0(s32, s32) asm("func_002811b0");
 s32 func_001b7818(s32) asm("func_001b7818");
+// Returns nonzero if party member `a` has a newly learned ability `b` that the player
+// has not seen yet (used for the "new" mark on the Abilities page).
 /*TARGET 00286d28*/
 s32 Tz__CmNewFlg__isAbilityNewMember(s32 a, s32 b) asm("Tz__CmNewFlg__isAbilityNewMember");
 s32 Tz__CmNewFlg__isAbilityNewMember(s32 a, s32 b) {

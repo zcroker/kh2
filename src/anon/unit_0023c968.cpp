@@ -41,6 +41,7 @@ u32 func_0023c968(u8* p) { return (u32)(((U23C968_Layout*)p)->state - 2) < 2; }
 
 // 0023c978 (was src/anon/auto80_199_queue.cpp)
 namespace n0023c978 {
+// Returns the loop mode of the current animation of a 2D layout.
 /*TARGET 0023c978*/
 u32 YI__LAYOUT__GetLoopMode(void* a0) asm("_Z23YI__LAYOUT__GetLoopModePv");
 u32 YI__LAYOUT__GetLoopMode(void* a0) {
@@ -143,6 +144,8 @@ void func_0023c598(void*) asm("_Z13func_0023c598Pv");
 void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 s32 W283_GetPlayMode(void*) asm("_ZN2YI8SEQUENCE11GetPlayModeEv");
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) asm("_Z19YI__LAYOUT__Controljjjj");
+// Advances all sequences of a 2D layout by one frame, handling the play mode (loop or
+// one-shot) and calling the end callback.
 /*TARGET 0023ca80*/
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) asm("_Z19YI__LAYOUT__Controljjjj");
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) {

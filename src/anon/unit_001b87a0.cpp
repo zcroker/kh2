@@ -700,6 +700,8 @@ void YS__OBJ__draw(U1b87a0Obj*) asm("YS__OBJ__draw");
 void YS__FRIEND__AutoHeal(void) asm("YS__FRIEND__AutoHeal");
 Cam* kn__getCamera(s32) asm("kn__getCamera");
 static inline U1b87a0Obj* Next(U1b87a0Obj* n) { if (!n) return (U1b87a0Obj*)ys_obj_list; return n->next; }
+// Main per-frame object task loop: updates the battle mode, runs every object's exec,
+// motion and draw steps, the party auto-heal and the camera.
 void func_001b9670(void) asm("func_001b9670");
 void func_001b9670(void) {
     U1b87a0Obj* o = 0;
@@ -750,6 +752,7 @@ extern L1b9880 ys_obj_list asm("ys_obj_list");
 extern L1b9880 D_01d48da8 asm("D_01d48da8");
 void YS__OBJ__destroy(O1b9880*) asm("YS__OBJ__destroy");
 static inline O1b9880* Next1b9880(O1b9880* o) { if (!o) return ys_obj_list.head; return o->next; }
+// Destroys every object marked for deletion in the object task list.
 void YS__OBJ__DestroyTask() asm("YS__OBJ__DestroyTask");
 void YS__OBJ__DestroyTask() {
     O1b9880* p = D_01d48da8.head;
@@ -827,6 +830,8 @@ void YS__OBJ__CalcMotion(void) asm("YS__OBJ__CalcMotion");
 // the first beqz. Plain C (while ((h = ys_obj_exec_list.head) != 0)) gives lui t6 + move s5,t6
 // (5 diffs, permuter did not fix it); an asm lui is never put in a delay slot (2 diffs).
 #if 0
+// Runs the motion update for all objects in the active list, removing dead ones from the
+// list.
 void YS__OBJ__CalcMotion(void)
 {
     register Nd2* p asm("$17");

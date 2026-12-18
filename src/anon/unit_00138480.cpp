@@ -355,6 +355,8 @@ u32 W1622_getActiveRGBA(W1622Seq*) asm("_ZN2YI8SEQUENCE13GetActiveRGBAEv");
 void W1622_setRGBA(W1622Seq*, f32, f32, f32, f32) asm("_Z21yi_sequence_set_colorjjjj");
 void YI__SEQUENCE__Draw(W1622Seq*) asm("YI__SEQUENCE__Draw");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
+// Draws a 2D sprite: works out its position with its parent's offset, sets its colour
+// and draws its layout sequence when it is active.
 void dk__Sprite__draw(W1622Sprite* s) asm("dk__Sprite__draw");
 void dk__Sprite__draw(W1622Sprite* s) {
     if (s->flags & 0x800) {

@@ -1176,6 +1176,8 @@ void vu1draw_model_shadow(Self11d740* s, s32 a1, Desc11d740* desc, s32 a3, M11d7
 namespace n0011dd08 {
 struct W1938Obj { u8 pad[0xd0]; f32 mn[3]; f32 mx[3]; };
 struct W1938V4 { f32 x, y, z, w; };
+// Merges the bounding boxes of the models in `list` into one box `out` (minimum and
+// maximum corners).
 /*TARGET 0011dd08*/
 void kn__mergeBoundingBox(W1938V4* out, W1938Obj** list) asm("kn__mergeBoundingBox");
 void kn__mergeBoundingBox(W1938V4* out, W1938Obj** list) {

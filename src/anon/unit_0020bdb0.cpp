@@ -30,6 +30,8 @@ void birth_2(M20bdb0*, I20bdb0*, u8*) asm("birth_2");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
 void memset(void*, s32, u32) asm("memset");
+// Particle program: emits one model particle from a "mega birth" emitter, with a random
+// direction around the emitter matrix.
 /*TARGET 0020bdb0*/
 void megabirth_model_filter_emit(void* self, void* mv, void* itv, u8* buf) asm("megabirth_model_filter_emit");
 void megabirth_model_filter_emit(void* self, void* mv, void* itv, u8* buf) {

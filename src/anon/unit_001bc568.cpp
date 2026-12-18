@@ -238,6 +238,9 @@ static inline bool w2045_entry_busy(void* e) {
     return b;
 }
 static inline bool w2045_kind_ok(YsCommandSlot* e) { return e->state < 4; }
+// Per-frame update of Sora's command menu: handles closing, the shortcut menu, cursor
+// moves from the pad and choosing an entry, which is passed on to the player command
+// code. Returns nonzero while the menu stays active.
 s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) asm("YS__COMMAND_MENU__exec");
 s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) {
     YsCmdPad* s1 = p->owner->pad;
@@ -829,6 +832,8 @@ void YS__PLAYER_COMMAND__check_alpha(W1975Self*) asm("YS__PLAYER_COMMAND__check_
 void player_command_clear_overrides(W1975Self*) asm("player_command_clear_overrides");
 s32 YS__PLAYER_COMMAND__decide_command(W1975Self*, s32, s32) asm("YS__PLAYER_COMMAND__decide_command");
 void command_draw_global_set_fe(void) asm("command_draw_global_set_fe");
+// Runs the player's command for this frame: clears the old command, runs the reaction
+// command, and applies the chosen slot's command.
 void YS__PLAYER_COMMAND__exec(W1975Self* self) asm("YS__PLAYER_COMMAND__exec");
 void YS__PLAYER_COMMAND__exec(W1975Self* self) {
     if (self->ai == 0) return;
@@ -1440,6 +1445,8 @@ s32 YS__PLAYER_COMMAND__is_disable_item(Obj63*) asm("YS__PLAYER_COMMAND__is_disa
 s32 YS__PLAYER__is_changing(YsCmdObj*) asm("YS__PLAYER__is_changing");
 s32 func_001917c0(void) asm("func_001917c0");
 static inline bool Is63(YsCmdObj* p) { return p->field_b50 == 6; }
+// Builds the top level of the field command menu (Attack, Magic, Items, Drive and so
+// on), with override menus when needed.
 void YS__FIELD_COMMAND__make_top_a(Obj63* o) asm("YS__FIELD_COMMAND__make_top_a");
 void YS__FIELD_COMMAND__make_top_a(Obj63* o)
 {

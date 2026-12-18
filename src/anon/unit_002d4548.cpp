@@ -729,6 +729,8 @@ void Ti__MGOarashiGimObj__force_destroy(O2d5200*) asm("Ti__MGOarashiGimObj__forc
 Cfg2d5200* o2d5200_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 void o2d5200_00186a90(O2d5200*, V2d5200*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 f32 fabsf(f32) asm("fabsf");
+// Damage handler of the player in the Oarashi (blustery) minigame: knocks the player
+// back, starts the damage motion and effect and probably lets go of the carried Po.
 /*TARGET 002d5200*/
 void Ti__MGOarashiPlayer___OVR_exec_damage(O2d5200* o, Hit2d5200* h) asm("Ti__MGOarashiPlayer___OVR_exec_damage");
 void Ti__MGOarashiPlayer___OVR_exec_damage(O2d5200* o, Hit2d5200* h)

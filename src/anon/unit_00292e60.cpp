@@ -329,6 +329,8 @@ extern P6* chg_weapon_req_table asm("chg_weapon_req_table");
 union UP6 { P6* p; s16 h; };
 extern UP6 D_0035f4ec_ asm("chg_weapon_org_table");
 #define chg_weapon_org_table D_0035f4ec_.p
+// Looks up a weapon change entry by the key pair (`a0`, `a1`) in a table and fills `a3`;
+// probably used when a party member's weapon is changed in the menu.
 /*TARGET 002933d8*/
 void Tz__ChgWeapon__Set(s32 a0, s32 a1, s32 a2, P6* a3) asm("Tz__ChgWeapon__Set");
 void Tz__ChgWeapon__Set(s32 a0, s32 a1, s32 a2, P6* a3) {  // table_find_pair
@@ -981,6 +983,7 @@ T_w* func_00294000(s32) asm("func_00294000");
 s32 func_00294368(R3_w*) asm("func_00294368");
 s32 Tz__JmInfo__isEnableDiagramChara(R5_w*) asm("Tz__JmInfo__isEnableDiagramChara");
 extern u32* D_0035f578 asm("D_0035f578");
+// Fills the bits of the Journal diagram characters that are enabled into `bits`.
 /*TARGET 00294020*/
 void func_00294020(u32* bits) asm("func_00294020");
 void func_00294020(u32* bits)

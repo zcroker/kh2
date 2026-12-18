@@ -32,6 +32,7 @@ extern u32 dk_timer_state asm("dk_timer_state");
 extern u8 dk_timer_is_down asm("dk_timer_is_down");
 u32 func_0014ca10_7f0() asm("_Z17get_global_359e0cjjjj");
 void func_001991a8_7f0(s32, s32) asm("YS__SIGNAL__Call");
+// Gap function of the clock file; probably updates the clock or vsync state at start-up.
 void gap_0014c7f0() asm("gap_0014c7f0");
 void gap_0014c7f0() {
     if (func_0014ca10_7f0()) return;

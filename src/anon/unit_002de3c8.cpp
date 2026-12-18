@@ -1257,6 +1257,9 @@ void set_float24_scaled(O*, f32, f32) asm("set_float24_scaled");
 void Ti__ACTION_PO_JUMP__start(O*, P*) asm("Ti__ACTION_PO_JUMP__start");
 
 struct Q { u8 pad[52]; s32 f52; };
+// Jump physics step of Pooh in the 100 Acre Wood jump game: from the cord height works
+// out the jump speed, applies gravity and switches between wait, ready, jump and land
+// states.
 void func_002df1c8(O* o, P* p, f32 x) asm("func_002df1c8");
 void func_002df1c8(O* o, P* p, f32 x)
 {
@@ -1837,6 +1840,8 @@ void Ti__ACTION_PO_JUMP_PLAYER__check_collision(u8*, u8*) asm("Ti__ACTION_PO_JUM
 void func_002deda8(u8*, u8*) asm("func_002deda8");
 f32 Ti__MGJumpGimObj__get_top_pos(u32) asm("Ti__MGJumpGimObj__get_top_pos");
 f32 const_minus_field112(u8*) asm("const_minus_field112");
+// Control step of Pooh's jump action in the 100 Acre Wood jump game: moves him, checks
+// collision, and handles landing on a balloon or a friend's head.
 /*TARGET 002dfcb0*/
 void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b) asm("Ti__ACTION_PO_JUMP_PLAYER__control");
 void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b)

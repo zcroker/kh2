@@ -582,6 +582,8 @@ u8* kn__getProjection(s32) asm("kn__getProjection");
 void kn__Projection__setFOV(u8*, s32, f32) asm("kn__Projection__setFOV");
 u8* kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__lookAtRoll(u8*, W1625V4*, W1625Cam*, f32) asm("kn__Camera__lookAtRoll");
+// Sets the field camera for this frame: springs the eye and target toward their goals,
+// checks camera collision and sets the projection and look-at.
 void dk__ObjCamera__setCamera(W1625Cam* c, u8 noUpdate) asm("dk__ObjCamera__setCamera");
 void dk__ObjCamera__setCamera(W1625Cam* c, u8 noUpdate)
 {

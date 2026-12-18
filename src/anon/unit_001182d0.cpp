@@ -106,6 +106,8 @@ void YS__COLLISION__set(W2043b_Res*, W2043b_Tg*, void*) asm("YS__COLLISION__set"
 W2043b_Ent* YS__ATTACK__strike(void*, W2043b_Tg*, u32, u32) asm("YS__ATTACK__strike");
 void YS__DAMAGE__Free(W2043b_Ent*) asm("YS__DAMAGE__Free");
 void YS__PRIZE__Appear(W2043b_Vq*, s32) asm("YS__PRIZE__Appear");
+// Stitch's ukulele attack (the summon friend): makes the attack at Stitch's position and
+// hits each enemy target in range.
 /*TARGET 00118378*/
 void kn__Stitch__ukulele_strike(W2043b_Obj* o, s32 a1) asm("kn__Stitch__ukulele_strike");
 void kn__Stitch__ukulele_strike(W2043b_Obj* o, s32 a1) {

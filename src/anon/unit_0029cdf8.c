@@ -33,6 +33,8 @@ extern u32 jiminy_scroll_bar;
 extern Lst9cd* jm_dic_work;
 extern u32 D_00374ad0;
 extern u32 D_00374ad4;
+// Refreshes the world select list on the Journal character pages: fills the world names,
+// sprites and the scroll bar position.
 void Tz__JmDic__UpdateWorldSel(void) {
     Big9cd* b = func_002766d0();
     s32 n = func_0028b038(jiminy_list_sel);

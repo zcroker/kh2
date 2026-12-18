@@ -1483,6 +1483,9 @@ extern char* mcard_icon_name asm("mcard_icon_name");
 extern char* mcard_sys_icon_name asm("mcard_sys_icon_name");
 extern char* mcard_fname_buf asm("mcard_fname_buf");
 extern Tbl* D_0035ec98 asm("D_0035ec98");
+// Checks the memory card's local info: compares the stored game id and file names
+// against what the current system mode expects and checks there is room for the save
+// data. Returns a status code (0 when the card is usable).
 /*TARGET 00241160*/
 s32 Tz__MCard__ChkLocalInfo(void) asm("Tz__MCard__ChkLocalInfo");
 s32 Tz__MCard__ChkLocalInfo(void) {

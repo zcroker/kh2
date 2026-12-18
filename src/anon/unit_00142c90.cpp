@@ -1129,6 +1129,8 @@ u8* kn__getCamera(s32) asm("kn__getCamera");
 u8* kn__getProjection(s32) asm("kn__getProjection");
 void kn__ModelObj__drawWithDisplayFlag(u32, u8*, u8*, u8*, s16*, u32) asm("kn__ModelObj__drawWithDisplayFlag");
 void dk__OctDrawFile__drawObjectAll(u8*) asm("dk__OctDrawFile__drawObjectAll");
+// Prepares map drawing for this frame: builds the view frustum and occlusion data,
+// clears the draw list flags and works out which octree parts are visible.
 void func_00144250(void) asm("func_00144250");
 void func_00144250(void) {
     s16 list[2048];

@@ -772,6 +772,7 @@ u32 YS__MISSION__start_timer(u32 a0, u32 missionPartParam) {
 
 // 001d8270 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8270 {
+// Sets the timer parameters of the running mission.
 void YS__MISSION__SetTimerParam(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MISSION__SetTimerParam");
 void YS__MISSION__SetTimerParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 slot = a3;
@@ -957,6 +958,7 @@ u32 mission_init_count_part(u32 a0, u32 missionPartParam) {
 
 // 001d8578 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8578 {
+// Sets the counter parameters of the running mission.
 void YS__MISSION__SetCountParam(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MISSION__SetCountParam");
 void YS__MISSION__SetCountParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s16 = a3;
@@ -1239,6 +1241,7 @@ void func_001d8b68(u32 a0, u32 missionPartParamArg) {
 
 // 001d8bd0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8bd0 {
+// Sets the gauge parameters of the running mission.
 void YS__MISSION__SetGaugeParam(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MISSION__SetGaugeParam");
 void YS__MISSION__SetGaugeParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s16 = a3;

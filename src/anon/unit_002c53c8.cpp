@@ -483,6 +483,7 @@ void worldmap__Player__landingWorld(void* a, u32* b) {
 namespace n002c5d38 {
 u32 func_001b8958(u32) asm("func_001b8958");
 void worldmap__Event__create(u32) asm("worldmap__Event__create");
+// Creates a world map event for id `a1`. Returns the result.
 u32 func_002c5d38(u32 a0, u32 a1) asm("func_002c5d38");
 u32 func_002c5d38(u32 a0, u32 a1) {
     (void)a0;

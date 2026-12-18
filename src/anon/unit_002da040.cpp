@@ -878,6 +878,8 @@ void func_0016ace0(u8*, QV*) asm("func_0016ace0");
 void YS__OBJ__set_xyzrot(u8*, u8*) asm("YS__OBJ__set_xyzrot");
 void Ti__MGHachimitsu__calc_player_matrix(f32, QM*, u8*, u8*) asm("Ti__MGHachimitsu__calc_player_matrix");
 void Ti__MGObj__set_matrix(u8*, QM*) asm("Ti__MGObj__set_matrix");
+// Exec step of the gopher object in the honey minigame: places it on the current course
+// centre with its offset and rotation.
 /*TARGET 002dafd0*/
 void Ti__MGHachimitsuGopher___OVR_exec(u8* o) asm("Ti__MGHachimitsuGopher___OVR_exec");
 void Ti__MGHachimitsuGopher___OVR_exec(u8* o) {

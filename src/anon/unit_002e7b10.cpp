@@ -957,6 +957,8 @@ struct A2e87e0 { V2e87e0* dir; V2e87e0* up; };
 extern V2e87e0 D_01e2bf80 asm("D_01e2bf80");
 void func_0011b6a8_2e87e0(M2e87e0*) asm("fmatrix_set_identity");
 void fmatrix_to_euler_nearest(M2e87e0*, V2e87e0*) asm("fmatrix_to_euler_nearest");
+// Script trap helper: builds an orientation from a direction and up vector and turns it
+// into Euler angles.
 /*TARGET 002e87e0*/
 void func_002e87e0(A2e87e0* a) asm("func_002e87e0");
 void func_002e87e0(A2e87e0* a)

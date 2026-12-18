@@ -436,6 +436,7 @@ struct Obj
   T9 m140;
 };
 extern u8 yi_sprite_vtable asm("yi_sprite_vtable");
+// Copy constructor of a YI sprite: copies all fields from `s` into `d`.
 /*TARGET 00324d50*/
 void YI__SPRITE__copy_ctor(Obj *d, const Obj *s) asm("YI__SPRITE__copy_ctor");
 void YI__SPRITE__copy_ctor(Obj *d, const Obj *s)
@@ -732,6 +733,7 @@ u32 dk__WM_GUMI__dtor_delete(u32 self) {
 
 // 00325320 (was src/anon/auto80_199_queue.cpp)
 namespace n00325320 {
+// Removes node `a1` from a doubly linked list by pointer.
 /*TARGET 00325320*/
 void list_remove_by_ptr(u32 a0, u32 a1) asm("_Z18list_remove_by_ptrjj");
 void list_remove_by_ptr(u32 list, u32 a1) {  // list_remove_by_ptr
@@ -1292,6 +1294,7 @@ int func_00325838(int fd) { return 1; }
 
 // 00325840 (was src/anon/auto80_199_queue.cpp)
 namespace n00325840 {
+// Unlinks node `a1` from a doubly linked list whose link field is at offset 32.
 /*TARGET 00325840*/
 void list_unlink_off32(U324808List* list, u32 a1) asm("_Z17list_unlink_off32jj");
 void list_unlink_off32(U324808List* list, u32 a1) {

@@ -351,6 +351,8 @@ u32 dk__Aabbox__intersectInBox(f32* a0, f32* a1) {
 
 // 00144d90 (was src/anon/auto80_199_queue.cpp)
 namespace n00144d90 {
+// Tests whether one axis-aligned box `a0` lies inside or overlaps box `a1` (min/max
+// float arrays). Returns 1 if it fits, else 0.
 /*TARGET 00144d90*/
 u32 dk__Aabbox__fitsInBox(f32* a0, f32* a1) asm("_Z21dk__Aabbox__fitsInBoxPfS_");
 u32 dk__Aabbox__fitsInBox(f32* a0, f32* a1) {  // aabb_overlap

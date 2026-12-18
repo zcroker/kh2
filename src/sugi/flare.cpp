@@ -93,7 +93,7 @@ struct FIELD_COLS {
 };
 
 extern "C" {
-extern u8* D_003633c8;          // the task
+extern u8* flare_task;          // the task
 extern void* ys_player;
 FLARE_POOL* flare_pool;
 s32 D_01e2bfa4;
@@ -138,7 +138,7 @@ void func_002e92e8(void*) {
 void Ts__ExecAllFlareFinalizer(void*) {
     delete flare_pool;
     flare_pool = 0;
-    D_003633c8 = 0;
+    flare_task = 0;
 }
 
 }  // extern "C"
@@ -190,9 +190,9 @@ void Ts__FLARE__set_pos(FLARE_OBJ* a, const VEC& b) {
 namespace Ts {
 
 void FLARE::Init() {
-    if (D_003633c8 == 0) {
+    if (flare_task == 0) {
         u8* t = CreateTask(1, 0x501e, func_002e92e8);
-        D_003633c8 = t;
+        flare_task = t;
         *(void (**)(void*))(t + 0x30) = Ts__ExecAllFlareFinalizer;
         FLARE_POOL** pp = &flare_pool;
         FLARE_POOL* p = new FLARE_POOL;
