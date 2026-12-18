@@ -22,7 +22,7 @@ struct DrawBuf {
     u8 pad_a[6];
     u8 env_pk[0x80];    // 0x10, draw-environment packet (sent by drawbuf_send)
     u8 clear_pk[0x28];  // 0x90, clear packet (sent when clear_on == 1)
-    u64 field_b8;       // 0xb8, built from clear_r/g/b by drawbuf_send
+    u64 clear_color;       // 0xb8, built from clear_r/g/b by drawbuf_send
     u8 pad_c0[0x110];
     u32 zbp;            // 0x1d0 Z buffer base pointer (GS)
     u16 zpsm;           // 0x1d4 Z buffer pixel storage mode
@@ -34,7 +34,7 @@ struct DrawBuf {
 };
 U14D680_CHECK(DrawBuf, env_pk, 0x10);
 U14D680_CHECK(DrawBuf, clear_pk, 0x90);
-U14D680_CHECK(DrawBuf, field_b8, 0xb8);
+U14D680_CHECK(DrawBuf, clear_color, 0xb8);
 U14D680_CHECK(DrawBuf, zbp, 0x1d0);
 U14D680_CHECK(DrawBuf, zpsm, 0x1d4);
 U14D680_CHECK(DrawBuf, clear_r, 0x1d6);

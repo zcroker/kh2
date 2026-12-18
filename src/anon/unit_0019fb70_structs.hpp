@@ -129,7 +129,7 @@ struct YsComboArg {
 };
 typedef char check_YsComboArg_field_4[(offsetof(YsComboArg, field_4) == 0x4) ? 1 : -1];
 
-// Record at YsSheet::field_264 (YS__SHEET__set_element_rate reads its u16 table at 0x48).
+// Record at YsSheet::enemy_param (YS__SHEET__set_element_rate reads its u16 table at 0x48).
 struct YsSheetRec264 {
     u8 pad_0x0[0x48];
     u16 element_rate[7];    // 0x48 per-element rate table copied into the sheet (percent, 7 elements)

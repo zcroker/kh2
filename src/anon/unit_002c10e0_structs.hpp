@@ -62,9 +62,9 @@ typedef YsPlayerCommand WmActCmd;  // YS::FIELD_COMMAND (playercommand_obj.h)
 // worldmap::Warp at worldmap::Player +0xb70 (run by worldmap__Warp__exec).
 struct WmActWarp {
     u8 pad_0x0[0x54];
-    f32 field_54;               // 0x54: ActionWarp::control changes action to 47 when it is <= 0
+    f32 time_left;               // 0x54: ActionWarp::control changes action to 47 when it is <= 0
 };
-U2C10E0_CHECK(WmActWarp, field_54, 0x54);
+U2C10E0_CHECK(WmActWarp, time_left, 0x54);
 
 // worldmap::Player as seen by the ActionWarp / ActionDash handlers (vtables 0x361ab8 / 0x361ae8).
 struct WmActor {

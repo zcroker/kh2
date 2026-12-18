@@ -26,7 +26,7 @@ U2E1908_CHECK(TiCourseInfo, node, 0x8);
 struct TiEHSidecar {
     u32 vt;                         // 0x000 vtable (ti_mg_eh_sidecar_vtable)
     u8 pad_0x4[0x58 - 0x4];
-    u8 field_58;                    // 0x058 (collision checks run only when set)
+    u8 collision_on;                    // 0x058 (collision checks run only when set)
     u8 pad_0x59[0x60 - 0x59];
     u32 field_60;                   // 0x060
     TiCourseInfo* course;           // 0x064 current course
@@ -44,7 +44,7 @@ struct TiEHSidecar {
     s32 next_path;                  // 0x114 path to play on the next exec, -1 none
     u8 next_path_arg;               // 0x118 third argument of play_path
 };
-U2E1908_CHECK(TiEHSidecar, field_58, 0x58);
+U2E1908_CHECK(TiEHSidecar, collision_on, 0x58);
 U2E1908_CHECK(TiEHSidecar, course, 0x64);
 U2E1908_CHECK(TiEHSidecar, afp, 0x6c);
 U2E1908_CHECK(TiEHSidecar, pre_camera_matrix, 0x70);

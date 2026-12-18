@@ -41,7 +41,7 @@ struct PppPrmLnsLp {
     f32 field_4;           // 0x04 added to work +0x9c
     f32 field_8;           // 0x08 added to work +0xa8
     u8 field_c;            // 0x0c copied to work +0x8e
-    u8 field_d;            // 0x0d copied to work +0x8f
+    u8 refresh_vec;            // 0x0d copied to work +0x8f
 };
 
 // Work area of pppKeLnsLp (obj + off[0] + 0xa0).
@@ -52,7 +52,7 @@ struct PppWorkLnsLp {
     f32 field_88;          // 0x88 /
     u8 pad_0x8c[2];
     u8 field_8e;           // 0x8e
-    u8 field_8f;           // 0x8f nonzero: refresh the vector at +0x90
+    u8 refresh_vec;           // 0x8f nonzero: refresh the vector at +0x90
     u8 pad_0x90[0xc];
     f32 field_9c;          // 0x9c
     u8 pad_0xa0[8];
@@ -114,7 +114,7 @@ struct PppMtxBlk {
 #define PPP1FA_CHECK(T, f, o) typedef char check1fa_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
 PPP1FA_CHECK(PppPrgCtx, off, 0xc);
 PPP1FA_CHECK(PppWork1fa5f8, field_8, 0x8);
-PPP1FA_CHECK(PppPrmLnsLp, field_d, 0xd);
+PPP1FA_CHECK(PppPrmLnsLp, refresh_vec, 0xd);
 PPP1FA_CHECK(PppWorkLnsLp, field_80, 0x80);
 PPP1FA_CHECK(PppWorkLnsLp, field_8e, 0x8e);
 PPP1FA_CHECK(PppWorkLnsLp, field_9c, 0x9c);

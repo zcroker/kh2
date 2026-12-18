@@ -150,7 +150,7 @@ struct YsU1bObjData {
 };
 U1B_CHECK(YsU1bObjData, kind, 0x4);
 
-// Record behind YsSheet::field_264 (passed to YS__PIERROT__AddExp).
+// Record behind YsSheet::enemy_param (passed to YS__PIERROT__AddExp).
 struct YsU1bExpData {
     u8 pad_0x00[0x58];
     u16 field_58;            // 0x58 passed to func_0016be00 when non-zero

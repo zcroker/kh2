@@ -1771,7 +1771,7 @@ void dpd_relocate_rsd_texp_clutp(u8* base, PartCur1e2c90* cur, s16 shTexpNew, s1
     s16 shTexpDif = 0;
     s16 shClutpDif = 0;
     s32 first = 0;
-    PartRec1e2c90* p = (PartRec1e2c90*)(base + ((PppPartDataHdr*)base)->field_4);
+    PartRec1e2c90* p = (PartRec1e2c90*)(base + ((PppPartDataHdr*)base)->first_offset);
     if (cur->texp == 0) {
         first = 1;
         cur->texp = 11264;
@@ -4851,7 +4851,7 @@ void pppInitPdt(u8* p, u8* base) {
     node = p + 16;
     na = *A++;
     nb = *B++;
-    if (((PppPdtHdr*)p)->field_10 == 0) return;
+    if (((PppPdtHdr*)p)->first_node == 0) return;
     for (;;) { ((U331*)node)->p = p + ((U331*)node)->w; for (i = 0; i < ((U331*)(node + 36))->h[1]; i++) { U331* e = (U331*)(node + 40 + i * 16); e[0].w = (s32)(base + e[0].w * 72); e[2].w = (s32)(p + e[2].w); e[3].w = (s32)(p + e[3].w); } next = ((U331*)node)->p; if (((U331*)next)->w == 0) { ((U331*)node)->w = 0; break; } node = next; }
     for (j = 0; j < na; j++) A[j] = (s32)(base + A[j] * 72);
     for (k = 0; k < nb; k++) B[k] = B[k] + (s32)p;

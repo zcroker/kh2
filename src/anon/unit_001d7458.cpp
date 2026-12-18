@@ -802,7 +802,7 @@ void YS__MISSION__init_mission2d(u32 a, u32 b, u32 c, u32)
 {
     YsMissionParts* p = (YsMissionParts*)a; YsMissionPartParam* d = (YsMissionPartParam*)b; u8* o = (u8*)c;
     (**(VF0**)o)(o, d->slot);
-    (*(VF5**)o)[5](o, d->field_4, d->field_8, d->field_c);
+    (*(VF5**)o)[5](o, d->init_gauge, d->field_8, d->field_c);
     if (p->bar) {
         u16 k = d->image;
         if (k) {
@@ -1306,7 +1306,7 @@ void func_001d8b68(u32 a0, u32 missionPartParamArg) {
     YS__MISSION__init_mission2d(s16, missionPartParam, a2 + 400);
 
     u32 slot = ((YsMissionPartParam*)missionPartParam)->slot;
-    f32 f12 = (f32)(s32)((YsMissionPartParam*)missionPartParam)->field_4;
+    f32 f12 = (f32)(s32)((YsMissionPartParam*)missionPartParam)->init_gauge;
     slot = slot * s18;
     s16 = s16 + slot;
     s16 = s16 + 400;

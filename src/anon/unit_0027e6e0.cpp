@@ -47,7 +47,7 @@ void SimpleStat_FadeOut() {
     }
     s32 i = (s32)simple_stat_index;
     SimpleStatEnt* ptab = (SimpleStatEnt*)((u32)&simple_stat_table + i * 6);
-    s16 target = ptab->field_2;
+    s16 target = ptab->fade_out_seq;
     if (dk_obj2d_is_registered(simple_stat_sprite) == 0) {
         return;
     }

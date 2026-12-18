@@ -108,7 +108,7 @@ u32 func_001058e8(...) asm("func_001058e8");
 /*TARGET 002a7490*/
 u32 Tz__JmSynthe__isEnableRecipe() asm("_Z28Tz__JmSynthe__isEnableRecipev");
 u32 Tz__JmSynthe__isEnableRecipe() {
-    u32 saveFlags = ((McSaveBuf*)func_001058e8())->field_4a28;
+    u32 saveFlags = ((McSaveBuf*)func_001058e8())->recipe_flags;
     u32 result = saveFlags & 1;
     if (result == 0) {
         u32 flag400 = saveFlags & 0x400;

@@ -97,7 +97,7 @@ void dk__Pause__pause_thread(u32 a)
     for (;;) {
         if (!dk__Pause__isDisable() && area_running && !func_00103b38()
             && func_0014aba8()->pause_lock == 0 && !func_002ee530()
-            && (func_00167f18(0)->field_8 & 2)) {
+            && (func_00167f18(0)->buttons & 2)) {
             u32 v = func_001c1218();
             if (!v) { if (!func_001688b8()) Tz__CampMenu__Start(0, -1); }
             else Tz__CampMenu__StartSelector(v, 0);

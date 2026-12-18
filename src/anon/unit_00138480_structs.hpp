@@ -19,8 +19,8 @@ typedef char check_U138480Obj14aba8_field_fc[(((u32)&((U138480Obj14aba8*)0)->pau
 // Object returned by func_00167f18(0) (only the 64-bit word at 0x08 is used here).
 struct U138480Obj167f18 {
     u8 pad_0x0[0x8];
-    u64 field_8;      // 0x08 bit 2 opens the camp menu
+    u64 buttons;      // 0x08 bit 2 opens the camp menu
 };
-typedef char check_U138480Obj167f18_field_8[(((u32)&((U138480Obj167f18*)0)->field_8) == 0x8) ? 1 : -1];
+typedef char check_U138480Obj167f18_field_8[(((u32)&((U138480Obj167f18*)0)->buttons) == 0x8) ? 1 : -1];
 
 #endif

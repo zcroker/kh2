@@ -906,10 +906,10 @@ s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p) asm("Ti__MGOarashiPlayer
 s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p) {
     MGOPlayer* s = (MGOPlayer*)p;
     Vq* pos = (Vq*)s->pos;
-    if (!s->field_c1c) return 0;
-    CollV* v = (CollV*)func_0016bc20p(s->field_c1c, 5, -1);
+    if (!s->piglet_obj) return 0;
+    CollV* v = (CollV*)func_0016bc20p(s->piglet_obj, 5, -1);
     f32 rad = v->f_10;
-    Vq* q = func_0016c028v(s->field_c1c);
+    Vq* q = func_0016c028v(s->piglet_obj);
     f32 l = vlen(vsub(*pos, *q));
     return l < rad ? 1 : 0;
 }
@@ -1010,7 +1010,7 @@ namespace n002d5950 {
 void Ti__MGOarashiPiglet__set_field3100(void* self, s32 v) asm("_Z34Ti__MGOarashiPiglet__set_field3100Pvi");
 // 0x002d00d8: definition moved into src/anon/unit_002cf260.cpp
 
-void Ti__MGOarashiPiglet__set_field3100(void* self, s32 v) { ((MGOPlayer*)self)->field_c1c = v; }
+void Ti__MGOarashiPiglet__set_field3100(void* self, s32 v) { ((MGOPlayer*)self)->piglet_obj = v; }
 }  // namespace n002d5950
 
 // 002d5958 (was src/anon/batch_w112.cpp)

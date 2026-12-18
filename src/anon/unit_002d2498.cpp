@@ -61,7 +61,7 @@ void Ti__MGOarashi__clamp_to_view(u8*, V*, V*, V*) asm("Ti__MGOarashi__clamp_to_
 void func_002d2330(u8* self, u8* o, const V& off, V& out) asm("func_002d2330");
 void func_002d2330(u8* self, u8* o, const V& off, V& out)
 {
-    if (!((MGOArashi*)self)->field_58) return;
+    if (!((MGOArashi*)self)->clamp_to_view) return;
     if (!(((MGOAnyObj*)o)->flags_588 & 0x80) && *((MGOAnyObj*)o)->entry_words != 1565) return;
     V u = (*YS__OBJ__get_pos(o) + off) + out;
     V t = u;
@@ -645,9 +645,9 @@ extern u32 ti_mini_game_current asm("ti_mini_game_current");
 void Ti__MGOarashiGimObj__reserve_fall_prize(u8* p, s32 n) asm("Ti__MGOarashiGimObj__reserve_fall_prize");
 void Ti__MGOarashiGimObj__reserve_fall_prize(u8* p, s32 n)
 {
-    f32 s = ((MGOConfig*)func_002d1878(ti_mini_game_current))->field_50;
+    f32 s = ((MGOConfig*)func_002d1878(ti_mini_game_current))->prize_fall_interval;
     for (s32 i = 0; i < 64 && n > 0; i++) {
-        f32* a = ((MGOGimObj*)p)->field_b80 + i;
+        f32* a = ((MGOGimObj*)p)->prize_fall_times + i;
         if (a[1] < 0.0f) { n--; a[1] = s * (f32)n; }
     }
 }
@@ -1422,7 +1422,7 @@ void func_002d42d0(u8* o)
     m->angle = angle_wrap_pi_b(t);
     f32 c = cos_(m->angle);
     V u(c, sin_(m->angle), 0.0f, 0.0f);
-    u *= m->field_b54;
+    u *= m->offset_scale;
     *p = d + u;
     *q = *p - d;
     m->pos[2] = 0.0f;

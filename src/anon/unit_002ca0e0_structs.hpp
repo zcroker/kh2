@@ -30,7 +30,7 @@ struct WMGlanding {
     u32 file_buf;              // 0x27c (from func_001708f8, passed to func_00170950)
     s32 menu_no;              // 0x280 (create arg; 1-based table index, jumpGumiMenu(v - 1))
     s32 jump_on_exit;              // 0x284 (0 or 1; 1 calls jumpGumiMenu on exit)
-    s32 field_288;              // 0x288 (row of the D_00375818 table)
+    s32 table_row;              // 0x288 (row of the D_00375818 table)
 };
 
 U2CA0E0_CHECK(WMGlanding, field_c, 0xc);
@@ -41,6 +41,6 @@ U2CA0E0_CHECK(WMGlanding, light_cur, 0xc0);
 U2CA0E0_CHECK(WMGlanding, file_buf, 0x27c);
 U2CA0E0_CHECK(WMGlanding, menu_no, 0x280);
 U2CA0E0_CHECK(WMGlanding, jump_on_exit, 0x284);
-U2CA0E0_CHECK(WMGlanding, field_288, 0x288);
+U2CA0E0_CHECK(WMGlanding, table_row, 0x288);
 typedef char check_WMGlanding_size[(sizeof(WMGlanding) == 0x28c) ? 1 : -1];
 

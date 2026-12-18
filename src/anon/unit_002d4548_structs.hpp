@@ -27,7 +27,7 @@ struct MGOPlayer : YsObj {
     u8 pad_0xbf4[0x20];
     u8* target_obj;          // 0xc14 (object: target pos, collision)
     u8* field_c18;          // 0xc18 (object: its +0x140 gets a motion)
-    u32 field_c1c;          // 0xc1c (object handle; set by Ti__MGOarashiPiglet__set_field3100)
+    u32 piglet_obj;          // 0xc1c (object handle; set by Ti__MGOarashiPiglet__set_field3100)
     f32 face_dir[4];       // 0xc20 (direction; [0] set to +-1, [3] flag)
     u32 self_effect;          // 0xc30 (effect handle)
     u32 target_effect;          // 0xc34 (effect handle)
@@ -37,7 +37,7 @@ struct MGOPlayer : YsObj {
 U2D4548_CHECK(MGOPlayer, field_9f4, 0x9f4);
 U2D4548_CHECK(MGOPlayer, field_bf0, 0xbf0);
 U2D4548_CHECK(MGOPlayer, target_obj, 0xc14);
-U2D4548_CHECK(MGOPlayer, field_c1c, 0xc1c);
+U2D4548_CHECK(MGOPlayer, piglet_obj, 0xc1c);
 U2D4548_CHECK(MGOPlayer, face_dir, 0xc20);
 U2D4548_CHECK(MGOPlayer, self_effect, 0xc30);
 U2D4548_CHECK(MGOPlayer, tornado_obj, 0xc38);
@@ -74,7 +74,7 @@ struct MGOConfig {
     f32 field_1c;           // 0x01c
     f32 field_20;           // 0x020
     u8 pad_0x24[0x50 - 0x24];
-    f32 field_50;           // 0x050 (prize fall interval, see reserve_fall_prize)
+    f32 prize_fall_interval;           // 0x050 (prize fall interval, see reserve_fall_prize)
     u8 pad_0x54[0x9c - 0x54];
     f32 field_9c;           // 0x09c
     f32 field_a0;           // 0x0a0
@@ -93,7 +93,7 @@ struct MGOConfig {
 U2D4548_CHECK(MGOConfig, field_4, 0x4);
 U2D4548_CHECK(MGOConfig, field_1c, 0x1c);
 U2D4548_CHECK(MGOConfig, field_20, 0x20);
-U2D4548_CHECK(MGOConfig, field_50, 0x50);
+U2D4548_CHECK(MGOConfig, prize_fall_interval, 0x50);
 U2D4548_CHECK(MGOConfig, field_9c, 0x9c);
 U2D4548_CHECK(MGOConfig, field_a8, 0xa8);
 U2D4548_CHECK(MGOConfig, tornado_start_time, 0xac);
@@ -115,11 +115,11 @@ U2D4548_CHECK(MGOAnyObj, field_af0, 0xaf0);
 // Ti::MGOarashi (the minigame manager, ti_mini_game_current). Only the fields used in unit_002d2498.cpp.
 struct MGOArashi {
     u8 pad_0x0[0x58];
-    u8 field_58;            // 0x058 (clamp to view when set)
+    u8 clamp_to_view;            // 0x058 (clamp to view when set)
     u8 pad_0x59[0x140 - 0x59];
     u32 slot_140[3];        // 0x140 ([1] and [2]: current tornado for ids 2031 and 2032)
 };
-U2D4548_CHECK(MGOArashi, field_58, 0x58);
+U2D4548_CHECK(MGOArashi, clamp_to_view, 0x58);
 U2D4548_CHECK(MGOArashi, slot_140, 0x140);
 
 // Collision record returned by YS::OBJ::search_collision. Only the field used here.
@@ -181,13 +181,13 @@ struct MGOGimObj {
     u32 field_b3c;          // 0xb3c (cleared by start_tornado_attack)
     f32 field_b40[4];       // 0xb40
     f32 angle;              // 0xb50 (wrapped to -pi..pi, fed to cos/sin)
-    f32 field_b54;          // 0xb54 (scales the cos/sin offset)
+    f32 offset_scale;          // 0xb54 (scales the cos/sin offset)
     f32 angle_speed;          // 0xb58 (added to angle each frame)
     u8 pad_0xb5c[0xb6c - 0xb5c];
     s32 field_b6c;          // 0xb6c
     u8 pad_0xb70[0xb7c - 0xb70];
     f32 timer;              // 0xb7c (counted down in post_exec; vtable slot 8 called at zero)
-    f32 field_b80[65];      // 0xb80 (prize fall times, see reserve_fall_prize)
+    f32 prize_fall_times[65];      // 0xb80 (prize fall times, see reserve_fall_prize)
     u8 seen_on_screen;           // 0xc84 (Piglet)
     u8 pad_0xc85[0xc88 - 0xc85];
     u8 voice[4];            // 0xc88 Ti::IntervalVoice (Piglet, size unknown)
@@ -209,6 +209,6 @@ U2D4548_CHECK(MGOGimObj, angle, 0xb50);
 U2D4548_CHECK(MGOGimObj, angle_speed, 0xb58);
 U2D4548_CHECK(MGOGimObj, field_b6c, 0xb6c);
 U2D4548_CHECK(MGOGimObj, timer, 0xb7c);
-U2D4548_CHECK(MGOGimObj, field_b80, 0xb80);
+U2D4548_CHECK(MGOGimObj, prize_fall_times, 0xb80);
 U2D4548_CHECK(MGOGimObj, seen_on_screen, 0xc84);
 U2D4548_CHECK(MGOGimObj, voice, 0xc88);

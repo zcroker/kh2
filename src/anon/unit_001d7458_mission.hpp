@@ -117,7 +117,7 @@ YS_CHECK_OFFSET(YsMissionParts, part2d_count, 0x2c8);
 // Parameter block passed to the init functions (a1 of YS__MISSION__start_timer and friends).
 struct YsMissionPartParam {
     u32 field_0;               // 0x00
-    u32 field_4;               // 0x04 initial gauge value; first set_param argument
+    u32 init_gauge;               // 0x04 initial gauge value; first set_param argument
     u32 field_8;               // 0x08
     u32 field_c;               // 0x0c
     u16 image;                 // 0x10 image index + 1 in the mission bar, 0 = none
@@ -125,7 +125,7 @@ struct YsMissionPartParam {
     u8 slot;                   // 0x13 index of the part to set up
 };
 YS_CHECK_OFFSET(YsMissionPartParam, image, 0x10);
-YS_CHECK_OFFSET(YsMissionPartParam, field_4, 0x4);
+YS_CHECK_OFFSET(YsMissionPartParam, init_gauge, 0x4);
 YS_CHECK_OFFSET(YsMissionPartParam, slot, 0x13);
 
 // YS::STOP data (this of YS::STOP): flag word built from up to four active stop kinds.

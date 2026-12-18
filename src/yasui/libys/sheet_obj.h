@@ -119,7 +119,7 @@ struct YsSheet {
         YsSheetOwner* owner_obj; // 0x25c the same, typed (unit_0019fb70_structs.hpp)
     };
     u8* saveram;                // 0x260 &saveram_battle
-    u8* field_264;              // 0x264 (u16 at +0x58 is checked after AddExp)
+    u8* enemy_param;              // 0x264 (u16 at +0x58 is checked after AddExp)
 };
 typedef char check_YsSheet_max_hp[(offsetof(YsSheet, max_hp) == 0x4) ? 1 : -1];
 typedef char check_YsSheet_field_12c[(offsetof(YsSheet, field_12c) == 0x12c) ? 1 : -1];
@@ -138,5 +138,5 @@ typedef char check_YsSheet_partram[(offsetof(YsSheet, partram) == 0x244) ? 1 : -
 typedef char check_YsSheet_flags[(offsetof(YsSheet, flags) == 0x250) ? 1 : -1];
 typedef char check_YsSheet_owner[(offsetof(YsSheet, owner) == 0x25c) ? 1 : -1];
 typedef char check_YsSheet_element_rate[(offsetof(YsSheet, element_rate) == 0x1a8) ? 1 : -1];
-typedef char check_YsSheet_field_264[(offsetof(YsSheet, field_264) == 0x264) ? 1 : -1];
+typedef char check_YsSheet_field_264[(offsetof(YsSheet, enemy_param) == 0x264) ? 1 : -1];
 typedef char check_YsSheet_size[(sizeof(YsSheet) == 0x268) ? 1 : -1];

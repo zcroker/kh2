@@ -178,7 +178,7 @@ void YS__OBJ__make_draw_matrix(u8* o)
     pm->r[3].f[1] = -v.f[1];
     pm->r[3].f[2] = -v.f[2];
     *(QMat*)YS_PARTY(o)->mtx_6b0 = Mul(*(QMat*)YS_PARTY(o)->mtx_40, *func_0011b720(pm, -v.f[3]));
-    *(QWord*)YS_PARTY(o)->field_730 = *(QWord*)&YS_PARTY(o)->mtx_40[12];
+    *(QWord*)YS_PARTY(o)->mtx_pos_copy = *(QWord*)&YS_PARTY(o)->mtx_40[12];
     if (YS_PARTY(o)->flags_588 & 0x8000000)
         ((VF2)((*(void***)o)[32]))(o, (QMat*)YS_PARTY(o)->mtx_6b0);
 }

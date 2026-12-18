@@ -15,14 +15,14 @@
 // dk::Motion data (this pointer of dk__Motion__*).
 struct DkMotion1614 {
     f32 mtx[16];                // 0x00 matrix, reset by fmatrix_identity_thunk (fmatrix_set_identity)
-    s32 field_40;               // 0x40 set by dk__Motion__set_field40, indexes the motion table
+    s32 motion_index;               // 0x40 set by dk__Motion__set_field40, indexes the motion table
     u8* owner;                  // 0x44 object passed to the constructor
     u8* anim;                   // 0x48 current motion object (vtable), 0 = none
     f32 time;                   // 0x4c current time, advanced by addTime
     f32 length;                 // 0x50 motion length (vtable slot 2 of anim)
     u8 field_54[4];             // 0x54 sub-object, init by func_00144450
 };
-M1614_CHECK(DkMotion1614, field_40, 0x40);
+M1614_CHECK(DkMotion1614, motion_index, 0x40);
 M1614_CHECK(DkMotion1614, owner, 0x44);
 M1614_CHECK(DkMotion1614, anim, 0x48);
 M1614_CHECK(DkMotion1614, time, 0x4c);

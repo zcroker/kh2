@@ -1253,11 +1253,11 @@ void YS__PIERROT___OVR__dead(u8* p)
     u8* q = U1B_OBJ(p)->act_bytes;
     if (func_001883d8(q, str_tag_dead)) func_001880b0(q, str_tag_dead);
     YsSheet* t = (YsSheet*)U1B_OBJ(p)->sheet_p;
-    if (t && t->field_264) {
+    if (t && t->enemy_param) {
         Tmp48 tmp;
         ys_obj_get_aim_pos(&tmp, p);
-        YS__PIERROT__AddExp(((YsSheet*)U1B_OBJ(p)->sheet_p)->field_264, U1B_OBJ(p)->attacker, &tmp);
-        u16 v = ((YsU1bExpData*)((YsSheet*)U1B_OBJ(p)->sheet_p)->field_264)->field_58;
+        YS__PIERROT__AddExp(((YsSheet*)U1B_OBJ(p)->sheet_p)->enemy_param, U1B_OBJ(p)->attacker, &tmp);
+        u16 v = ((YsU1bExpData*)((YsSheet*)U1B_OBJ(p)->sheet_p)->enemy_param)->field_58;
         if (v) func_0016be00(p, v);
     }
     YS__BTLOBJ___OVR__dead(p);

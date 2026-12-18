@@ -113,9 +113,9 @@ s32 kn__Friend__canWarp(u8* o, Vec4* pos, u32 a2) {
     if (0.0f < d.y * k) return 0;
     d.y = 0.0f;
     if (fabsf(k) < 1000.0f) {  // fabsf
-        if (0.0f < vdot((Vec4*)((kn::FriendLayout*)o)->field_ba0, &d)) return 0;
+        if (0.0f < vdot((Vec4*)((kn::FriendLayout*)o)->front_dir, &d)) return 0;
     } else {
-        if (-0.5f < vdot((Vec4*)((kn::FriendLayout*)o)->field_ba0, &d)) return 0;
+        if (-0.5f < vdot((Vec4*)((kn::FriendLayout*)o)->front_dir, &d)) return 0;
     }
     {
         RayQ ray;

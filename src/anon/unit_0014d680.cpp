@@ -426,7 +426,7 @@ void drawbuf_send(u32 drawBuf) {
     u64 t = (((u64)b2) << 16) | (1ULL << 31);
     v |= t;
     v |= ((u64)b1) << 8;
-    s0->field_b8 = v;
+    s0->clear_color = v;
     gif_dma_send_sync(p);
 }
 }  // namespace n0014ddb0

@@ -70,7 +70,7 @@ void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) {
     p->file_buf = 0;
     p->menu_no = 0;
     p->jump_on_exit = 0;
-    p->field_288 = 0;
+    p->table_row = 0;
     *(u32*)&dk_wm_glanding_instance = (u32)p;
     pad_set_button_map(3);
     func_002c5f48();
@@ -113,7 +113,7 @@ void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
     p->file_buf = 0;
     p->menu_no = 0;
     p->jump_on_exit = 0;
-    p->field_288 = 0;
+    p->table_row = 0;
     dk_wm_glanding_instance.v = p;
     pad_set_button_map(3);
     func_002c5f48();
@@ -229,7 +229,7 @@ extern u8 D_00375818 asm("D_00375818");
 u32 func_002ca3d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002ca3d0");
 u32 func_002ca3d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
-    r15 = (u32)((WMGlanding*)r4)->field_288;
+    r15 = (u32)((WMGlanding*)r4)->table_row;
     r14 = (u32)&D_00375818;
     r15 = (u32)(r15 << 2);
     r15 = (u32)(r15 + r5);
@@ -244,7 +244,7 @@ u32 func_002ca3d0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002ca3f8 {
 extern s16 D_00375818[] asm("D_00375818");
 s16* func_002ca3f8(WMGlanding* p) asm("func_002ca3f8");
-s16* func_002ca3f8(WMGlanding* p) { return &D_00375818[p->field_288 * 4]; }
+s16* func_002ca3f8(WMGlanding* p) { return &D_00375818[p->table_row * 4]; }
 }  // namespace n002ca3f8
 
 // ---- 002ca410 (from auto80_199_queue.cpp)
@@ -545,7 +545,7 @@ void func_0023f848(T2caa50*) asm("func_0023f848");
 void dk__WM_GLANDING__create(WMGlanding* p, u32 a, u32 b) asm("dk__WM_GLANDING__create");
 void dk__WM_GLANDING__create(WMGlanding* p, u32 a, u32 b) {
     p->menu_no = b;
-    p->field_288 = 0;
+    p->table_row = 0;
     T2caa50 t;
     func_0023f800(&t);
     u32 r = func_001708f8(a, -1);

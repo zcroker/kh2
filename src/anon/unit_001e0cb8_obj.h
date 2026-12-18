@@ -160,9 +160,9 @@ struct PppPdtHdr {
     u8 pad_0x0[8];
     s32 off_a;             // 0x08 offset of a counted s32 list
     s32 off_b;             // 0x0c offset of a counted s32 list
-    s32 field_10;          // 0x10 first node (0 = none)
+    s32 first_node;          // 0x10 first node (0 = none)
 };
-RYJ_CHECK(PppPdtHdr, field_10, 0x10);
+RYJ_CHECK(PppPdtHdr, first_node, 0x10);
 // PDT node (linked through field 0).
 struct PppPdtNode {
     u32 next;              // 0x00
@@ -181,7 +181,7 @@ RYJ_CHECK(PppHandler, fn, 0x10);
 // Header of the part data walked by dpd_relocate_rsd_texp_clutp.
 struct PppPartDataHdr {
     u32 field_0;
-    s32 field_4;           // 0x04 offset of the first record from this header
+    s32 first_offset;           // 0x04 offset of the first record from this header
 };
 // Global at D_01d9eab4 (func_001e2b68 clears field_4).
 struct PppGlobal1d9eab4 {

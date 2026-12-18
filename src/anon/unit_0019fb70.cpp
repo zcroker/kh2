@@ -1911,7 +1911,7 @@ namespace n001a2438 {
 void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) asm("_Z27YS__SHEET__set_element_ratejji");
 void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) {
     YsSheet* s = (YsSheet*)a0;
-    u16 v = ((YsSheetRec264*)s->field_264)->element_rate[a1];
+    u16 v = ((YsSheetRec264*)s->enemy_param)->element_rate[a1];
     s32 n = (s32)((u32)v * (u32)a2 + 99u);
     s->element_rate[a1] = (u8)(n / 100);
 }

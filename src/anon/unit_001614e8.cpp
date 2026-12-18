@@ -46,7 +46,7 @@ void func_001614a8(u8* p, u32 v) asm("func_001614a8");
 void func_001614a8(u8* p, u32 v) {
     DkMotion1614* m = (DkMotion1614*)p;
     *(u32*)&m->owner = v;
-    m->field_40 = 0;
+    m->motion_index = 0;
     *(u32*)&m->anim = 0;
     *(u32*)&m->time = 0;
     *(u32*)&m->length = 0;
@@ -67,7 +67,7 @@ void dk__Motion__Motion(u8* p, u32 v) asm("dk__Motion__Motion");
 void dk__Motion__Motion(u8* p, u32 v) {
     DkMotion1614* m = (DkMotion1614*)p;
     *(u32*)&m->owner = v;
-    m->field_40 = 0;
+    m->motion_index = 0;
     *(u32*)&m->anim = 0;
     *(u32*)&m->time = 0;
     *(u32*)&m->length = 0;
@@ -144,7 +144,7 @@ namespace n00161540 {
 void dk__Motion__set_field40(void* self, s32 v) asm("_Z23dk__Motion__set_field40Pvi");
 // 0x0014f200: definition moved into src/anon/unit_0014ecb8.cpp
 
-void dk__Motion__set_field40(void* self, s32 v) { ((DkMotion1614*)self)->field_40 = v; }
+void dk__Motion__set_field40(void* self, s32 v) { ((DkMotion1614*)self)->motion_index = v; }
 }  // namespace n00161540
 
 // 00161548 (was src/anon/batch_w2362.cpp)

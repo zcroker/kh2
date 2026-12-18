@@ -354,7 +354,7 @@ struct YsObj {
             u8 pad_0x69c[0x14];
             f32 mtx_6b0[16];        // 0x6b0 draw matrix (YS__OBJ__make_draw_matrix)
             u8 pad_0x6f0[0x40];
-            f32 field_730[4];       // 0x730 copy of row 3 of mtx_40
+            f32 mtx_pos_copy[4];       // 0x730 copy of row 3 of mtx_40
             u8 aabb[0x20];          // 0x740
         };
     };

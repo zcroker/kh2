@@ -240,7 +240,7 @@ void pppKeLnsLp(u8* pppPObj, PppPrmLnsLp* a1, PppPrgCtx* a2) {
         p->field_a8 += a1->field_8;
         p->field_8e = a1->field_c;
         p->field_9c += a1->field_4;
-        p->field_8f = a1->field_d;
+        p->refresh_vec = a1->refresh_vec;
     }
 }
 }  // namespace n001fa610
@@ -266,7 +266,7 @@ void pppKeLnsLpDraw(u8* a, u32 a1, PppPrgCtx* c) {
     u8* d = a + (u32)*c->off;
     PppWorkLnsLp* s = (PppWorkLnsLp*)(d + 160);
     W1807V4 v;
-    if (s->field_8f) {
+    if (s->refresh_vec) {
         *(w1807_u128*)&v = 0;
         v.w = v.z = 1.0f;
         sceVu0ApplyMatrix(&v, ppp_cur_pobj->mtx, &v);

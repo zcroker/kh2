@@ -389,7 +389,7 @@ void worldmap__ActionWarp__control(u32, WmActor* obj)
 {
     WmActWarp* s = &obj->warp;
     worldmap__Warp__exec(s);
-    if (!positive(s->field_54)) change_action(obj, 47);
+    if (!positive(s->time_left)) change_action(obj, 47);
 }
 }  // namespace n002c1860
 
