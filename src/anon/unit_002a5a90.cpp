@@ -182,7 +182,7 @@ W2408Rec* jmbattle_get_entry(s32) asm("jmbattle_get_entry");
 s32 func_002944d0(W2408Rec*) asm("func_002944d0");
 s32 func_001d44d8(u16) asm("func_001d44d8");
 s32 func_001d4550(s32) asm("func_001d4550");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void func_00192c90(s32, u8*) asm("func_00192c90");
 void Tz__MenuUtil__MakeQuestionStr(u16, u8*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
@@ -218,14 +218,14 @@ void Tz__JmBattle__UpdateTopList(void) {
         s32 v;
         if (ok) {
             v = func_001d4550(func_001d44d8(r->h0));
-            func_00192c90(func_00192048(id), w + k * 64 + 0x110a0);
+            func_00192c90(YS__MESSAGE__Get(id), w + k * 64 + 0x110a0);
         } else {
             v = 0;
             Tz__MenuUtil__MakeQuestionStr(id, w + k * 64 + 0x110a0, 64);
         }
         *(u8**)&((DkSpriteMessage*)func_002891b8(jiminy_list_sel, k))->text = w + k * 64 + 0x110a0;
         s32 len = func_00192b30(YS__MESSAGE__Sprintf(((W2408Name*)(jm_battle_work + 0x1f))[k].c, &D_00374ba8, v));
-        func_00192c90(func_00192048(19206), &((W2408Name*)(jm_battle_work + 0x1f))[k].c[len]);
+        func_00192c90(YS__MESSAGE__Get(19206), &((W2408Name*)(jm_battle_work + 0x1f))[k].c[len]);
         if (ok && Tz__JmNewInfo__isBattleNew(((s8*)jm_battle_work)[i + 6])) {
             v = Tz__JmNewInfo__isBattleHist(((s8*)jm_battle_work)[i + 6]) ? D_00374bdc : D_00374bd8;
             func_00138c10(w + k * 408 + 0xa998, v);
@@ -368,7 +368,7 @@ void gif_send_2qw(void *p) asm("gif_send_2qw");
 s32 func_0023aa58(void *p) asm("func_0023aa58");
 s32 func_0023aa78(void *p) asm("func_0023aa78");
 Rc2a63a0 *func_001aae68(s32 a) asm("func_001aae68");
-s32 func_00192048(u16 id) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16 id) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void *t, s32 a, s32 b, s32 c, s32 d) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void *t, s32 w) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void *t, s32 x, s32 y, s32 z) asm("YS__MESSAGEDRAW__draw");
@@ -404,7 +404,7 @@ void Tz__JmBattle__DrawMess(s32 x, s32 y, s32 z)
   {
     b = 0;
   }
-  YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, func_00192048(jm_battle_work->id), lo, 0);
+  YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, YS__MESSAGE__Get(jm_battle_work->id), lo, 0);
   YS__MESSAGEDRAW__set_line_space(buf, b);
   YS__MESSAGEDRAW__draw(buf, x, *(new_var = &y), z);
   gif_send_2qw(D_0035f224);
@@ -832,7 +832,7 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_00192c40(s32, u8*) asm("func_00192c40");
 s32 YS__MESSAGE__Sprintf(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
 void fmtv_00192cc0(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
@@ -902,9 +902,9 @@ void Tz__JmSynthe__CreateList(void)
                 if (i == 0) {
                     p = D_0035f5f4 + row * 32 + 0xda0;
                     ((DkSpriteMessage*)o)->text = (u32)p;
-                    YS__MESSAGE__Sprintf(p + func_00192c40(func_00192048(D_00374bf8[0]), p), D_00374be0, sv[576] + 1);
+                    YS__MESSAGE__Sprintf(p + func_00192c40(YS__MESSAGE__Get(D_00374bf8[0]), p), D_00374be0, sv[576] + 1);
                 } else {
-                    ((DkSpriteMessage*)o)->text = func_00192048(D_00374bf8[i]);
+                    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(D_00374bf8[i]);
                 }
                 s32 off = row * 872;
                 o = D_0035f5f4 + off + 436;
@@ -916,7 +916,7 @@ void Tz__JmSynthe__CreateList(void)
                 ((DkSpriteMessage*)o)->font_type = 3;
                 ((DkSpriteMessage*)o)->color = 0x60000008;
                 if (i == 0) {
-                    ((DkSpriteMessage*)o)->text = func_00192048(D_00374c00[sv[576]]);
+                    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(D_00374c00[sv[576]]);
                 } else {
                     s32 v;
                     s32 m;
@@ -936,7 +936,7 @@ void Tz__JmSynthe__CreateList(void)
                     else YS__MESSAGE__Sprintf(p, D_00374be0, v, m);
                 }
             } else if (full) {
-                ((DkSpriteMessage*)o)->text = func_00192048(0x36f8);
+                ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(0x36f8);
             }
             p = seq + row * 408 + 0xa998;
             func_0028d8c0(p, n + 2, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);

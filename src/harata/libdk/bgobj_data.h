@@ -27,9 +27,9 @@ struct BgObjData {
     u8 pad_0x1b4[12];
     u32 gfx;                   // 0x1c0 model object (first word of the draw object at 0x1c0)
     u8 pad_0x1c4[4];
-    u32 field_1c8;             // 0x1c8
+    u32 gfx_flags;             // 0x1c8
     u8 pad_0x1cc[4];
-    u8 field_1d0[4];           // 0x1d0
+    u8 gfx_color[4];           // 0x1d0
     u8 pad_0x1d4[24];
     u32 field_1ec;             // 0x1ec
     u8 pad_0x1f0[4];
@@ -63,8 +63,8 @@ BGOBJ_CHECK(color, 0x1a4);
 BGOBJ_CHECK(group, 0x1a8);
 BGOBJ_CHECK(field_1b0, 0x1b0);
 BGOBJ_CHECK(gfx, 0x1c0);
-BGOBJ_CHECK(field_1c8, 0x1c8);
-BGOBJ_CHECK(field_1d0, 0x1d0);
+BGOBJ_CHECK(gfx_flags, 0x1c8);
+BGOBJ_CHECK(gfx_color, 0x1d0);
 BGOBJ_CHECK(field_1ec, 0x1ec);
 BGOBJ_CHECK(ents, 0x1f4);
 BGOBJ_CHECK(mtx2, 0x200);

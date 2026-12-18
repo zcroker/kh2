@@ -1456,7 +1456,7 @@ void ryj__LAST_XEMNUS_LASER__Start(int a) {
 namespace n001e2a50 {
 u32 dk__Map__hideSky() asm("_Z16dk__Map__hideSkyv");
 u32 func_0015ee10(u32, u32, u32, u32) asm("_Z13func_0015ee10jjjj");
-u32 func_0015e038() asm("_Z13func_0015e038v");
+u32 dk__Glow__off() asm("_Z13dk__Glow__offv");
 /*TARGET 001e2a50*/
 // 0x00188fc0: definition moved into src/anon/unit_00188848.cpp
 
@@ -1472,7 +1472,7 @@ u32 ryj__LAST_XEMNUS_LASER__Optimize(u32 a0, u32 a1, u32 a2, u32 a3) {
     r4 = 0u;
     r2 = func_0015ee10(r4, r5, r6, r7);
     r2 = dk__Map__hideSky();
-    return func_0015e038();
+    return dk__Glow__off();
 }
 }  // namespace n001e2a50
 

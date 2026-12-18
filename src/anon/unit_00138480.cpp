@@ -109,7 +109,7 @@ void dk__Pause__init(void) {
 namespace n001385f8 {
 u32 func_0014d680() asm("_Z13func_0014d680v");
 u32 dbuf_get_gif_dma_chan() asm("_Z21dbuf_get_gif_dma_chanv");
-u32 func_0014d008() asm("_Z13func_0014d008v");
+u32 dk__Vsync__init() asm("_Z15dk__Vsync__initv");
 u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17dk_boot_init_dbufjjjj");
 u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -117,7 +117,7 @@ u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_0014d8a8();
     u32 (*fp_call0_0014d680)() = func_0014d680;
     r2 = fp_call0_0014d680();
-    return func_0014d008();
+    return dk__Vsync__init();
 }
 }  // namespace n001385f8
 

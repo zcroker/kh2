@@ -382,7 +382,7 @@ void func_0028fa98(s32 which) {
 // 0028fb28 (from src/anon/batch_w15.cpp)
 namespace n0028fb28 {
 void SetMsgId_impl(void* self, int id, int) asm("_ZN2Tz7SelHist8SetMsgIdEii");
-u32 get_msg_00192048(int) asm("_Z16u_tail4_00192048jjjj");
+u32 get_msg_00192048(int) asm("_Z16YS__MESSAGE__Getjjjj");
 void set_msg_0028fb68(void*, u32) asm("_ZN2Tz7SelHist6SetMsgEiPKN2YS7MESSAGEE");
 void SetMsgId_impl(void* self, int id, int) {
     u32 m = 0;
@@ -1052,14 +1052,14 @@ void func_002907c0(u32 self, u32 base, u32 count) {
 
 // 00290820 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n00290820 {
-u32 func_002908f0(u32, u32, u32, u32) asm("func_002908f0");
+u32 Tz__MenuFile__free(u32, u32, u32, u32) asm("Tz__MenuFile__free");
 extern u8 tz_menu_file_vtable asm("tz_menu_file_vtable");
 u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("wordarray_destruct");
 u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&tz_menu_file_vtable;
     ((TzMenuFile*)r4)->vtbl = r15;
-    u32 (*fp_call4_002908f0)(u32, u32, u32, u32) = func_002908f0;
+    u32 (*fp_call4_002908f0)(u32, u32, u32, u32) = Tz__MenuFile__free;
     r2 = fp_call4_002908f0(r4, r5, r6, r7);
     return r2;
 }
@@ -1067,14 +1067,14 @@ u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00290848 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n00290848 {
-u32 func_002908f0(u32, u32, u32, u32) asm("func_002908f0");
+u32 Tz__MenuFile__free(u32, u32, u32, u32) asm("Tz__MenuFile__free");
 extern u8 tz_menu_file_vtable asm("tz_menu_file_vtable");
 u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MenuFile__dtor");
 u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&tz_menu_file_vtable;
     ((TzMenuFile*)r4)->vtbl = r15;
-    u32 (*fp_call4_002908f0)(u32, u32, u32, u32) = func_002908f0;
+    u32 (*fp_call4_002908f0)(u32, u32, u32, u32) = Tz__MenuFile__free;
     r2 = fp_call4_002908f0(r4, r5, r6, r7);
     return r2;
 }
@@ -1083,12 +1083,12 @@ u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00290870 (from src/anon/batch_w16.cpp)
 namespace n00290870 {
 u8 func_00106420(void*) asm("func_00106420");
-void func_002908f0(void*) asm("func_002908f0");
+void Tz__MenuFile__free(void*) asm("Tz__MenuFile__free");
 extern u8 tz_menu_file_vtable asm("tz_menu_file_vtable");
 void Tz__MenuFile__dtor_delete(void* p) asm("Tz__MenuFile__dtor_delete");
 void Tz__MenuFile__dtor_delete(void* p) {
     *(void**)p = &tz_menu_file_vtable;
-    func_002908f0(p);
+    Tz__MenuFile__free(p);
     func_00106420(p);
 }
 }  // namespace n00290870
@@ -1109,11 +1109,11 @@ void wordarray_clear(u8* p) {
 
 // 002908f0 (from src/anon/batch_w27.cpp)
 namespace n002908f0 {
-void u_call4_002908f0(u32, u32, u32, u32) asm("_Z16u_call4_002908f0jjjj");
+void Tz__MenuFile__free(u32, u32, u32, u32) asm("_Z18Tz__MenuFile__freejjjj");
 void func_00290a60(void*) asm("func_00290a60");
 void func_00106450(void*) asm("func_00106450");
-void u_call4_002908f0(u32 a, u32, u32, u32) asm("_Z16u_call4_002908f0jjjj");
-void u_call4_002908f0(u32 a, u32, u32, u32) {
+void Tz__MenuFile__free(u32 a, u32, u32, u32) asm("_Z18Tz__MenuFile__freejjjj");
+void Tz__MenuFile__free(u32 a, u32, u32, u32) {
     u8* p = (u8*)a;
     TzMenuFile* m = (TzMenuFile*)p;
     if (m->loaded) func_00290a60(p);

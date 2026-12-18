@@ -300,7 +300,7 @@ struct YsObj {
     u8 stop[0x28];                  // 0x518 YS::STOP (passed to YS__STOP__end_all)
     f32 pos[4];                     // 0x540
     f32 xyzrot[3];                  // 0x550
-    f32 field_55c;                  // 0x55c
+    f32 yaw;                  // 0x55c
     u8 pad_0x560[0x10];
     union {
         u8* parent;                 // 0x570 attach parent
@@ -309,10 +309,10 @@ struct YsObj {
     };
     u16 attach_arg;                 // 0x574
     u16 attach_flags;               // 0x576
-    s32 field_578;                  // 0x578
-    s32 field_57c;                  // 0x57c
-    s32 field_580;                  // 0x580
-    s32 field_584;                  // 0x584
+    s32 detach_state;                  // 0x578
+    s32 detach_vm;                  // 0x57c
+    s32 detach_cb;                  // 0x580
+    s32 detach_arg;                  // 0x584
     u32 flags_588;                  // 0x588
     u32 flags_58c;                  // 0x58c
     union {
@@ -371,8 +371,8 @@ struct YsObj {
         struct {
             u8 objdata[0xc];        // 0x7a0
             union {
-                u32 field_7ac;      // 0x7ac
-                s32 field_7ac_s;
+                u32 objdata_bar;      // 0x7ac
+                s32 objdata_bar_s;
             };
         };
     };
@@ -480,7 +480,7 @@ YS_OBJ_CHECK(YsObj, path, 0x508);
 YS_OBJ_CHECK(YsObj, field_514, 0x514);
 YS_OBJ_CHECK(YsObj, stop, 0x518);
 YS_OBJ_CHECK(YsObj, pos, 0x540);
-YS_OBJ_CHECK(YsObj, field_55c, 0x55c);
+YS_OBJ_CHECK(YsObj, yaw, 0x55c);
 YS_OBJ_CHECK(YsObj, parent, 0x570);
 YS_OBJ_CHECK(YsObj, flags_588, 0x588);
 YS_OBJ_CHECK(YsObj, field_5b0, 0x5b0);
@@ -497,7 +497,7 @@ YS_OBJ_CHECK(YsObj, aabb, 0x740);
 YS_OBJ_CHECK(YsObj, children, 0x760);
 YS_OBJ_CHECK(YsObj, field_774, 0x774);
 YS_OBJ_CHECK(YsObj, res, 0x7a0);
-YS_OBJ_CHECK(YsObj, field_7ac, 0x7ac);
+YS_OBJ_CHECK(YsObj, objdata_bar, 0x7ac);
 YS_OBJ_CHECK(YsObj, flags_768, 0x768);
 YS_OBJ_CHECK(YsObj, camera_790, 0x790);
 YS_OBJ_CHECK(YsObj, objdata, 0x7a0);

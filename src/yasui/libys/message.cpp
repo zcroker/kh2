@@ -112,8 +112,8 @@ void YS__MESSAGE__format_six_numbers(u8* msg);
 }
 
 struct NoTail { ~NoTail() {} };
-void u_tail4_00192048(u32 id, u32, u32, u32) asm("_Z16u_tail4_00192048jjjj");
-void u_tail4_00192048(u32 id, u32, u32, u32)
+void YS__MESSAGE__Get(u32 id, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
+void YS__MESSAGE__Get(u32 id, u32, u32, u32)
 {
     NoTail g;
     u8* stop_entry = 0;

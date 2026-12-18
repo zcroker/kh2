@@ -19,13 +19,13 @@ u32 func_00293bd0(u32, u32, u32, u32);
 u32 SslInit(u32, u32, u32, u32);
 u32 ssl_se_stop(u32, u32, u32, u32);
 u32 dk__SoftReset__enable();
-u32 func_0014d060();
-u32 func_0015e038();
+u32 dk__Vsync__update_frame_time();
+u32 dk__Glow__off();
 u32 YS__STATUS__update_battle_mode();
 u32 func_001b87b0();
 u32 sa__MUSICAL_2D__read();
 u32 ssl_pcm_stop();
-u32 func_002b9ad0();
+u32 SOUND__resetState();
 u32 func_002c23d8();
 
 
@@ -240,7 +240,7 @@ u32 func_0014ce20(u32, u32, u32, u32);
 u32 func_0014ce30(u32, u32, u32, u32);
 u32 dk__Vsync__initGameSpeed(u32, u32, u32, u32);
 u32 func_0014cf80(u32, u32, u32, u32);
-u32 func_0014d060(u32, u32, u32, u32);
+u32 dk__Vsync__update_frame_time(u32, u32, u32, u32);
 void worker_clear_slot(u32, u32, u32, u32);
 u32 worker_start(u32, u32, u32, u32);
 u32 gif_dma_send_sync(u32, u32, u32, u32);
@@ -288,7 +288,7 @@ u32 bar_find_nth(u32, u32, u32, u32);  // entry_array_find_nth
 u32 func_0016a070(u32, u32, u32, u32);
 u32 func_0016a080(u32, u32, u32, u32);
 u32 YS__OBJ__destroy(u32, u32, u32, u32);
-u32 func_0016a358(u32, u32, u32, u32);
+u32 YS__OBJ__dtor_base(u32, u32, u32, u32);
 u32 YS__OBJ___OVR_exec(u32, u32, u32, u32);  // to_16a950
 u32 YS__OBJ__start_pax(u32, u32, u32, u32);
 u32 YS__OBJ__start_effect_at(u32, u32, u32, u32);
@@ -365,7 +365,7 @@ u32 YS__ATTACK__SetHitmarkPos(u32, u32, u32, u32);
 void func_00190128(u32, u32, u32, u32);
 u32 YS__TARGET__search_by_kind(u32, u32, u32, u32);
 u32 YS__MESSAGE__Set(u32, u32, u32, u32);
-u32 func_00192048(u32, u32, u32, u32);
+u32 YS__MESSAGE__Get(u32, u32, u32, u32);
 u32 YS__MESSAGE__GetFilename(u32, u32, u32, u32);
 u32 YS__MESSAGE__Exit(u32, u32, u32, u32);
 u32 func_00192b30(u32, u32, u32, u32);
@@ -462,7 +462,7 @@ u32 YS__ITEMPIC__ReadImage(u32, u32, u32, u32);
 u32 path_buffer_free_all(u32, u32, u32, u32);
 u32 func_001b3b70(u32, u32, u32, u32);
 u32 YS__LIMIT__start_effect(u32, u32, u32, u32);
-u32 func_001b6298(u32, u32, u32, u32);
+u32 YS__CHANGEFORM__begin(u32, u32, u32, u32);
 u32 YS__CHANGEFORM__Capture(u32, u32, u32, u32);
 u32 table_entry_ptr_b(u32, u32, u32, u32);  // table_entry_ptr_b
 u32 func_001b77a8(u32, u32, u32, u32);
@@ -528,7 +528,7 @@ u32 registry96_on_add_nop(u32, u32, u32, u32);
 u32 registry96_add(u32, u32, u32, u32);
 u32 func_001d44d8(u32, u32, u32, u32);
 u32 func_001d4550(u32, u32, u32, u32);
-u32 func_001d48b0(u32, u32, u32, u32);
+u32 YS__SPECIAL_COMMAND__reset(u32, u32, u32, u32);
 u32 YS__MISSION_COUNT__add_decayed(u32, u32, u32, u32);
 u32 func_001d56c8(u32, u32, u32, u32);
 u32 YS__LINK_FLAG__Check(u32, u32, u32, u32);
@@ -605,7 +605,7 @@ u32 YI__IMAGE__Init(u32, u32, u32, u32);
 u32 tex_upload_build_packet(u32, u32, u32, u32);
 u32 YI__IMAGE__InitLoadImage(u32, u32, u32, u32);  // obj_dispatch_bitfield64
 u32 YI__IMAGE_FREEZE__dtor(u32, u32, u32, u32);  // set_vtbl_36eac8_then_call
-u32 func_00236c38(u32, u32, u32, u32);
+u32 YI__IMAGE_FREEZE__free_images(u32, u32, u32, u32);
 u32 func_00237238(u32, u32, u32, u32);
 u32 func_00239700(u32, u32, u32, u32);
 u32 YI__SEQUENCE__dtor_base(u32, u32, u32, u32);  // set_vtbl_36eb28_then_call
@@ -619,7 +619,7 @@ u32 func_0023aa38(u32, u32, u32, u32);
 u32 YI__SEQUENCE__Control(u32, u32, u32, u32);
 u32 YI__SEQUENCE__Draw(u32, u32, u32, u32);
 u32 YI__LAYOUT__dtor(u32, u32, u32, u32);  // set_vtbl_36eae8_then_call
-u32 func_0023c300(u32, u32, u32, u32);
+u32 YI__LAYOUT__free_sequences(u32, u32, u32, u32);
 u32 func_0023c598(u32, u32, u32, u32);
 u32 YI__LAYOUT__ChangeNumber(u32, u32, u32, u32);
 u32 YI__LAYOUT__Draw(u32, u32, u32, u32);
@@ -737,7 +737,7 @@ u32 func_0028dac8(u32, u32, u32, u32);
 u32 Tz__MenuUtil__GetLaySeq(u32, u32, u32, u32);
 u32 Tz__SelHist__Create(u32, u32, u32, u32);
 void func_0028fb68(u32, u32, u32, u32);
-u32 func_002908f0(u32, u32, u32, u32);
+u32 Tz__MenuFile__free(u32, u32, u32, u32);
 u32 func_00290940(u32, u32, u32, u32);
 u32 Tz__MenuFile__buildData(u32, u32, u32, u32);
 u32 func_002925c0(u32, u32, u32, u32);
@@ -1079,7 +1079,7 @@ extern u8 D_01e38e68;
 
 // 00106420: moved to src/naka/libkn/memoryallocator.cpp
 
-void func_00113450(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00113450: definition moved into src/anon/unit_001117d8.cpp
+void friend_obj_set_warp_point(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00113450: definition moved into src/anon/unit_001117d8.cpp
 
 void func_0011d440(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0011d440: definition moved into src/anon/unit_0011c128.cpp
 

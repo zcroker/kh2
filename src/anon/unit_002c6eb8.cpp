@@ -170,7 +170,7 @@ s32 func_0023c4b8(void*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 s32 func_00181500(s32) asm("func_00181500");
 s32 WORLD__GetName(s32) asm("WORLD__GetName");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_00138d60(W1722Sprite*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(W1722Sprite*) asm("func_00139620");
 s32 worldmap__Key__get(s32) asm("worldmap__Key__get");
@@ -274,7 +274,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     } else {
         msg = WORLD__GetName(kind);
     }
-    msg = func_00192048(msg);
+    msg = YS__MESSAGE__Get(msg);
     W1722CreateMsg(&title->s, 0x7585, self->unit, self->image, 0x98, msg, 0xc9);
     title->m1b0 = 2;
     func_00139620(&title->s);
@@ -370,7 +370,7 @@ s32 func_0023c4b8(void*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 s32 func_00181500(s32) asm("func_00181500");
 s32 WORLD__GetName(s32) asm("WORLD__GetName");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_00138d60(W1722Sprite*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(W1722Sprite*) asm("func_00139620");
 s32 worldmap__Key__get(s32) asm("worldmap__Key__get");
@@ -474,7 +474,7 @@ void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) {
     } else {
         msg = WORLD__GetName(kind);
     }
-    msg = func_00192048(msg);
+    msg = YS__MESSAGE__Get(msg);
     W1722CreateMsg(&title->s, 0x7585, self->unit, self->image, 0x98, msg, 0xc9);
     title->m1b0 = 2;
     func_00139620(&title->s);

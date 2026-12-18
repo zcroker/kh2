@@ -1167,8 +1167,8 @@ extern u32 D_01dae420[3] asm("D_01dae420");
 extern void (*D_01dae41c)(u32) asm("D_01dae41c");
 extern u32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
 /*TARGET 002349e8*/
-void func_002349e8(void) asm("func_002349e8");
-void func_002349e8(void) {
+void YI__MCARD__command_finish(void) asm("YI__MCARD__command_finish");
+void YI__MCARD__command_finish(void) {
     yi_mcard_cmd_type = 0;
     D_01dae420[2] = D_01dae420[1];
     if (D_01dae41c) D_01dae41c(yi_mcard_cmd_id);

@@ -24,7 +24,7 @@ u16 save_region_code(void) {
     return r;
 }
 
-s32 func_002efc10(SaveHeader2efbb8* h) {
+s32 SysDataCOM__isValidHeader(SaveHeader2efbb8* h) {
     s32 r = 0;
     if (h->magic == 0x004d4f43 && h->region == save_region_code())
         r = h->version == 1;
@@ -33,7 +33,7 @@ s32 func_002efc10(SaveHeader2efbb8* h) {
 
 s32 func_002efc70(SaveHeader2efbb8* h) {
     s32 r = 0;
-    if (func_002efc10(h))
+    if (SysDataCOM__isValidHeader(h))
         r = (h->flags & 3) == 3;
     return r;
 }

@@ -181,7 +181,7 @@ void FadeOutCategory2621a0(void) asm("_ZN2Tz6CmItem15FadeOutCategoryEv");
 void FadeOutCategory2621a0(void);  // 0x002621a0: definition moved into src/anon/unit_0025f6b8.cpp
 
 extern u8* jiminy_main_frame;
-s32 func_00192048(s32);
+s32 YS__MESSAGE__Get(s32);
 struct S275 { u8 pad[408]; s32 v; };
 static inline S275* sub275() { return (S275*)(jiminy_main_frame + 1308); }
 void func_00275f08(s32 i);  // 0x00275f08: definition moved into src/anon/unit_002748a0.cpp

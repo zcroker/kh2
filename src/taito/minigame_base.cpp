@@ -352,8 +352,8 @@ void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
     }
 }
 
-u32 func_002cf1b8(u32 a0) asm("_Z16u_call4_002cf1b8jjjj");
-u32 func_002cf1b8(u32 a0) {
+u32 Ti__MiniGame__current_vcall20(u32 a0) asm("_Z29Ti__MiniGame__current_vcall20jjjj");
+u32 Ti__MiniGame__current_vcall20(u32 a0) {
     MG* o = ti_mini_game_current;
     if (o != 0) {
         return o->vt->slot_20(o, a0);

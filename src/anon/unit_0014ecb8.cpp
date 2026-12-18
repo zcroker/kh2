@@ -1488,7 +1488,7 @@ void dk__INFORMATION_WINDOW__init(u8* p, u32 a)
     T96 t;
     YS__MESSAGEDRAW__MESSAGEDRAW(&t, 0, a, 0, 0);
     s32 v = func_0023aa18(p + 72);
-    w->field_3c8 = v - t.v;
+    w->scroll_end = v - t.v;
     ((DkSpriteExLayout*)q)->field_19c = v;
     ((DkSpriteExLayout*)q)->field_1a0 = 0;
     w->wait = 180.0f;
@@ -1589,7 +1589,7 @@ void dk__INFORMATION_WINDOW__update(u8* p)
         if (0.0f < ((DkInfoWindow*)p)->wait) {
             ((DkInfoWindow*)p)->wait -= dk_vsync_frame_time;
         } else {
-            if (--((DkSpriteExLayout*)m)->field_19c < ((DkInfoWindow*)p)->field_3c8) func_00150b68(p);
+            if (--((DkSpriteExLayout*)m)->field_19c < ((DkInfoWindow*)p)->scroll_end) func_00150b68(p);
         }
     }
     func_00138c40(m, 0, ((DkInfoBase*)p)->pos_y);
@@ -1704,7 +1704,7 @@ u32 dk__TIMER__create(u32, u32, u32, u32) asm("_Z17dk__TIMER__createjjjj");
 /*TARGET 00150dc0*/
 u32 func_00150dc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00150dc0jjjj");
 u32 func_00150dc0(u32 timer, u32 a1, u32 a2, u32 a3) {
-    ((DkTimer*)timer)->field_19a0 = -1;
+    ((DkTimer*)timer)->self_delete = -1;
     return dk__TIMER__create(timer, a1, a2, a3);
 }
 }  // namespace n00150dc0
@@ -1719,7 +1719,7 @@ void dk_timer_create_with_param(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) a
 // 0x00143b60: definition moved into src/anon/unit_00142c90.cpp
 
 void dk_timer_create_with_param(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
-    ((DkTimer*)p)->field_19a0 = a5;
+    ((DkTimer*)p)->self_delete = a5;
     dk__TIMER__create(p, a1, a2, a3, a4, -1);
 }
 }  // namespace n00150de0
@@ -1834,7 +1834,7 @@ void dk__INFO_BASE__destroy(u8*) asm("_Z22dk__INFO_BASE__destroyjjjjjjjj");
 void func_001510b0(u8* p) asm("func_001510b0");
 void func_001510b0(u8* p) {
     dk__INFO_BASE__destroy(p);
-    if (((DkTimer*)p)->field_19a0 != -1 && p != 0) ((void (*)(u8*))(*(void***)p)[4])(p);
+    if (((DkTimer*)p)->self_delete != -1 && p != 0) ((void (*)(u8*))(*(void***)p)[4])(p);
 }
 }  // namespace
 

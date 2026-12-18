@@ -139,7 +139,7 @@ void func_001382b8(s32);
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void TASK_MANAGER__killTasks(u32, s32, s32);
 void ryj__PAX__Ensure(void);
-void func_00182d80(void);
+void YS__UNIT__DeleteAll(void);
 s32 func_002283b0(void);
 void SOUND__areaInit(s32);
 void func_00149ca0(void);
@@ -246,7 +246,7 @@ void AREA__mainThread(TASK* task) {
         ryj__PAX__Ensure();
         AREA::DestroyAllocator();
         set_table_word(6, 0xc0000);
-        func_00182d80();
+        YS__UNIT__DeleteAll();
         AREA__setCurrent(&area_jump_in_thread_pos);
     }
     AREA__CreateAllocator(D_0034ecd0 + D_0034ecd4, D_0034ecd4);

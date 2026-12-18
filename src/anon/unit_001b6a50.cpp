@@ -79,7 +79,7 @@ void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 // 001b6b10
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 u8* func_001050d8(s32) asm("func_001050d8");
-void func_001b6298(void*, void*, s32, s32) asm("func_001b6298");
+void YS__CHANGEFORM__begin(void*, void*, s32, s32) asm("YS__CHANGEFORM__begin");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 void YS__SACRIFICE__StartForm(s32) asm("YS__SACRIFICE__StartForm");
 extern u8 D_0032f054 asm("D_0032f054");
@@ -91,7 +91,7 @@ void YS__CHANGEFORM__Start(u8* self, s32 id)
     YS__OBJ__is_exist(self);
     if (id == D_0032f054) return;
     u8* o = func_001050d8(32);
-    func_001b6298(o, self, id, 0);
+    YS__CHANGEFORM__begin(o, self, id, 0);
     if (id) {
         func_0016bd60(self, 0);
         YS__MOTION__start_2(self + 320, 52, 0.0f, 0.0f);
@@ -108,7 +108,7 @@ void YS__CHANGEFORM__Start(u8* self, s32 id)
 // 001b6bd8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001b6bd8 {
 u32 func_001050d8(u32, u32, u32, u32) asm("_Z13func_001050d8jjjj");
-u32 func_001b6298(u32, u32, u32, u32) asm("_Z13func_001b6298jjjj");
+u32 YS__CHANGEFORM__begin(u32, u32, u32, u32) asm("_Z21YS__CHANGEFORM__beginjjjj");
 /*TARGET 001b6bd8*/
 u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__CHANGEFORM__Capturejjjj");
 u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -122,7 +122,7 @@ u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = r17;
     r4 = r2;
     r6 = (u32)((s32)0u + (12));
-    return func_001b6298(r4, r5, r6, r7);
+    return YS__CHANGEFORM__begin(r4, r5, r6, r7);
 }
 }  // namespace n001b6bd8
 
@@ -130,7 +130,7 @@ u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001b6c20 {
 extern u8 D_0032f054 asm("D_0032f054");
 u32 func_001050d8(u32, u32, u32, u32) asm("_Z13func_001050d8jjjj");
-u32 func_001b6298(u32, u32, u32, u32) asm("_Z13func_001b6298jjjj");
+u32 YS__CHANGEFORM__begin(u32, u32, u32, u32) asm("_Z21YS__CHANGEFORM__beginjjjj");
 /*TARGET 001b6c20*/
 u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__CHANGEFORM__CaptureEndjjjj");
 u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -143,7 +143,7 @@ u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)(*(u8*)((u32)&D_0032f054));
     r4 = r2;
     r7 = 0u;
-    return func_001b6298(r4, r5, r6, r7);
+    return YS__CHANGEFORM__begin(r4, r5, r6, r7);
 }
 }  // namespace n001b6c20
 
@@ -153,14 +153,14 @@ namespace n001b6c60 {
 
 void YS__VOICE__stop(u32) asm("YS__VOICE__stop");
 void* func_001050d8(u32) asm("func_001050d8");
-void func_001b6298(void*, u8*, u32, u32) asm("func_001b6298");
+void YS__CHANGEFORM__begin(void*, u8*, u32, u32) asm("YS__CHANGEFORM__begin");
 extern u8 D_0032f054 asm("D_0032f054");
 /*TARGET 001b6c60*/
 void YS__CHANGEFORM__Dead(u8* p) asm("YS__CHANGEFORM__Dead");
 void YS__CHANGEFORM__Dead(u8* p) {
     YS__VOICE__stop((u32)YS_PARTY(p)->voice);
     D_0032f054 = 0;
-    func_001b6298(func_001050d8(32), p, 0, 0);
+    YS__CHANGEFORM__begin(func_001050d8(32), p, 0, 0);
 }
 }  // namespace n001b6c60
 
@@ -582,7 +582,7 @@ INFO::INFO() {
 
 // 001b74c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b74c8 {
-u32 func_00192048(...) asm("func_00192048");
+u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
 /*TARGET 001b74c8*/
 u32 func_001b74c8(u32 a0, u32 a1) asm("_Z13func_001b74c8jj");
 u32 func_001b74c8(u32 a0, u32 a1) {
@@ -593,7 +593,7 @@ u32 func_001b74c8(u32 a0, u32 a1) {
     slot = slot + (u32)list;
     u32 arg = a1;
     list[2] = count;
-    u32 result = func_00192048(arg);
+    u32 result = YS__MESSAGE__Get(arg);
     *(u32*)slot = result;
     return result;
 }
@@ -621,7 +621,7 @@ void func_001b7538(u32 a0, u32 a1) {
 
     if (a1 != 0) {
         YS__ITEM__MakeMessage(stack_buf, a1, -1);
-        u32 v0 = func_00192048(0x8ae8);
+        u32 v0 = YS__MESSAGE__Get(0x8ae8);
 
         u32 count = ((YS::LEVELUP::INFO_Layout*)s1)->count;
         u32 base = s1 + (count << 5) + 12;
@@ -701,7 +701,7 @@ void func_001b76c8(u32 a0, u32 a1, u32 a2) {
     } else {
         u32 v0 = func_001a36e0(s1);
         v0 = YS__ITEM_TABLE__Get(v0);  // table24_find_by_id
-        out = func_00192048(((U1b87a0ItemEntry*)v0)->message_id);
+        out = YS__MESSAGE__Get(((U1b87a0ItemEntry*)v0)->message_id);
     }
 
     dk__LEVELUP_INFO__pushRequest(out, ((YS::LEVELUP::INFO_Layout*)s0)->msg[0], ((YS::LEVELUP::INFO_Layout*)s0)->msg[1], s2, s1);
@@ -729,7 +729,7 @@ extern "C" const u8 D_0036db10[32] __attribute__((aligned(4))) = { 0x00, 0x00, 0
 
 // 001b77a8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001b77a8 {
-u32 func_00192048(u32, u32, u32, u32) asm("_Z13func_00192048jjjj");
+u32 YS__MESSAGE__Get(u32, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
 extern u8 D_0036dad0 asm("D_0036dad0");
 /*TARGET 001b77a8*/
 u32 func_001b77a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b77a8jjjj");
@@ -739,7 +739,7 @@ u32 func_001b77a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     r4 = (u32)(r4 << 1);
     r4 = (u32)(r4 + r15);
     r4 = (u32)(*(u16*)((u32)r4 + (s32)(0)));
-    return func_00192048(r4, r5, r6, r7);
+    return YS__MESSAGE__Get(r4, r5, r6, r7);
 }
 }  // namespace n001b77a8
 

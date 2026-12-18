@@ -282,7 +282,7 @@ s32 Tz__CmStat__GetSelMsg(s32) asm("Tz__CmStat__GetSelMsg");
 s32 cmstat_mask_nth_set_bit(s32) asm("cmstat_mask_nth_set_bit");
 s32 Tz__CmNewFlg__isStatNew(s32) asm("Tz__CmNewFlg__isStatNew");
 s32 func_002864f8(s32) asm("func_002864f8");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 func_00257070(s32) asm("func_00257070");
 s32 mask_bit_rank(s32) asm("mask_bit_rank");
@@ -379,7 +379,7 @@ void Tz__CmStat__SetupTop(u8 flag)
         case 9:
             break;
         }
-        ((DkSpriteMessage*)o)->text = func_00192048(id);
+        ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(id);
         if (r >= 0) func_00138c10(base + i * 408 + 0x87d0, r);
     }
     s32 v = mask_bit_rank(func_00257070(23));

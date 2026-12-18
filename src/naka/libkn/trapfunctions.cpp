@@ -59,7 +59,7 @@ void kn__Friend__disableFollowEnemy(void*);
 void kn__Friend__enableFollowEnemy(void*);
 void kn__Friend__setFlag20000(void*);
 void kn__Friend__clearFlag20000(void*);
-void func_00113450(void*, s32, s32);
+void friend_obj_set_warp_point(void*, s32, s32);
 s32 kn__FriendPersonality__getActionParam(void*, s32);
 void kn__EffectObserver__addEntry(void*, s32);
 s32 kn__EffectObserver__getIndex(void*, s32);
@@ -399,7 +399,7 @@ static void trap_2f11f0(BD_VALUE* bd) {
 
 void trap_friend_add_warp_point(BD_VALUE* bd) {
     u8* o = OBJ(bd);
-    func_00113450(o, bd[1].i, bd[2].i);
+    friend_obj_set_warp_point(o, bd[1].i, bd[2].i);
 }
 
 void trap_chickenlittle_set_shoot_target(BD_VALUE* bd) {

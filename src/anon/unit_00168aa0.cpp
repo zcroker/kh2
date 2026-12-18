@@ -527,25 +527,25 @@ void AreaExit(void) {
 // 00169350 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00169350 {
 u32 func_0016c770() asm("_Z13func_0016c770v");
-u32 func_00182d80() asm("_Z13func_00182d80v");
-u32 func_0018d790() asm("_Z13func_0018d790v");
+u32 YS__UNIT__DeleteAll() asm("_Z19YS__UNIT__DeleteAllv");
+u32 YS__ATTACK__Exit() asm("_Z16YS__ATTACK__Exitv");
 u32 func_001a3b08() asm("_Z13func_001a3b08v");
-u32 func_001b5400() asm("_Z13func_001b5400v");
+u32 YS__LIMIT__DestroyGlobal() asm("_Z24YS__LIMIT__DestroyGlobalv");
 u32 ATTRACT_delete_all() asm("_Z18ATTRACT_delete_allv");
 u32 func_001a6ae8() asm("_Z13func_001a6ae8v");
 /*TARGET 00169350*/
 u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00169350jjjj");
 u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call0_001b5400)() = func_001b5400;
+    u32 (*fp_call0_001b5400)() = YS__LIMIT__DestroyGlobal;
     r2 = fp_call0_001b5400();
     u32 (*fp_call0_001a3b08)() = func_001a3b08;
     r2 = fp_call0_001a3b08();
-    u32 (*fp_call0_0018d790)() = func_0018d790;
+    u32 (*fp_call0_0018d790)() = YS__ATTACK__Exit;
     r2 = fp_call0_0018d790();
     u32 (*fp_call0_0016c770)() = func_0016c770;
     r2 = fp_call0_0016c770();
-    u32 (*fp_call0_00182d80)() = func_00182d80;
+    u32 (*fp_call0_00182d80)() = YS__UNIT__DeleteAll;
     r2 = fp_call0_00182d80();
     u32 (*fp_call0_001d3b68)() = ATTRACT_delete_all;
     r2 = fp_call0_001d3b68();

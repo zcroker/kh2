@@ -1003,11 +1003,11 @@ void YS__PLAYER_COMMAND__set_special_command(u8* p, u32 a, u32 b, u32 c, u32 d)
 
 // ---- 001bdc18 from src/anon/batch_w9.cpp
 namespace n001bdc18 {
-void func_001d48b0(void*) asm("func_001d48b0");
+void YS__SPECIAL_COMMAND__reset(void*) asm("YS__SPECIAL_COMMAND__reset");
 void YS__PLAYER_COMMAND__close_all(void*) asm("YS__PLAYER_COMMAND__close_all");
 void reset_special_command(u8* c) asm("_ZN2YS14PLAYER_COMMAND21reset_special_commandEv");
 void reset_special_command(u8* c) {
-    func_001d48b0(c + 2496);
+    YS__SPECIAL_COMMAND__reset(c + 2496);
     YS__PLAYER_COMMAND__close_all(c);
 }
 }  // namespace n001bdc18

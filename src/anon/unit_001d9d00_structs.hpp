@@ -65,7 +65,7 @@ U1D9D00_CHECK(YsZoneCylinder1d9, ez, 0x58);
 // YS::JIGSAW table (D_01d5baa8): a count followed by 10-byte entries.
 struct YsJigsawEntry1d9 {
     u16 field_0;                 // 0x0
-    u16 message_id;              // 0x2 passed to u_tail4_00192048 (prize info text)
+    u16 message_id;              // 0x2 passed to YS__MESSAGE__Get (prize info text)
     u8 field_4[6];               // 0x4
 };
 struct YsJigsawTable1d9 {

@@ -1187,13 +1187,13 @@ void info_win_user_open(u8* winArg, u32 infoId, f32 a2) {
 namespace n001d2690 {
 struct RingEW55 { u32 v; f32 f; };
 struct RingW55 { s32 idx; s32 pad; RingEW55 e[3]; };
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void YS__INTERVAL_INFO__push(RingW55* r, u32 b, f32 f) asm("YS__INTERVAL_INFO__push");
 void YS__INTERVAL_INFO__push(RingW55* r, u32 b, f32 f) {
     s32 i = r->idx;
     r->idx = (i + 1) % 3;
     RingEW55* e = &r->e[i];
-    e->v = func_00192048(b);
+    e->v = YS__MESSAGE__Get(b);
     e->f = f * 60.0f;
 }
 }  // namespace n001d2690

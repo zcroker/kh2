@@ -1826,7 +1826,7 @@ extern u32 camp_menu_lay asm("camp_menu_lay");
 u8* func_00257770(void) asm("func_00257770");
 u32 YS__MESSAGE__Sprintf(u8*, u8*) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_00192c90(u32, u8*) asm("func_00192c90");
 void memcpy(u8*, u8*, s32) asm("memcpy");
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
@@ -1841,21 +1841,21 @@ void Tz__CmTop__CreatePadHelp(s32 a, s32 b, s32 c)
     s32 seplen = func_00192b30(YS__MESSAGE__Sprintf(sep, D_00372940));
     u8* buf = base + 0xb290;
     if (c >= 0) {
-        len = func_00192c90(func_00192048(c), buf) - 1;
+        len = func_00192c90(YS__MESSAGE__Get(c), buf) - 1;
     }
     if (b >= 0) {
         if (len != 0) {
             memcpy(buf + len, sep, seplen);
             len += seplen;
         }
-        len = len + func_00192c90(func_00192048(b), buf + len) - 1;
+        len = len + func_00192c90(YS__MESSAGE__Get(b), buf + len) - 1;
     }
     if (a >= 0) {
         if (len != 0) {
             memcpy(buf + len, sep, seplen);
             len += seplen;
         }
-        func_00192c90(func_00192048(a), buf + len);
+        func_00192c90(YS__MESSAGE__Get(a), buf + len);
     }
     u8* o = base + 2940;
     if (!dk_obj2d_is_registered(o)) {

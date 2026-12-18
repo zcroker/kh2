@@ -71,7 +71,7 @@ s32 func_0028b040(s32);
 void Tz__ScrollBar__SetPos(void*, s32);
 u32 landing_nth_entry_name(u32, s32);
 u8 landing_nth_entry_flag(u32, s32);
-s32 m2c3638_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
+s32 m2c3638_00192048(s32) asm("_Z16YS__MESSAGE__Getjjjj");
 void m2c3638_msgCreate(void*, s32, s32, s32, s32, s32, s32) asm("_ZN2dk13SpriteMessage6createEiPvPN2YI5IMAGEEiPKN2YS7MESSAGEEii");
 void m2c3638_getSeqColorOn(void*) asm("_ZN2dk5Obj2D13getSeqColorOnEv");
 void m2c3638_resetSeqAlphaOnly(void*) asm("_ZN2dk5Obj2D17resetSeqAlphaOnlyEv");

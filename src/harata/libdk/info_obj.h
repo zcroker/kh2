@@ -82,7 +82,7 @@ struct DkTimer {
     YiSequence seq_1840;    // 0x1840
     u32 field_1998;         // 0x1998
     u8 pad_199c[0x4];
-    s32 field_19a0;         // 0x19a0
+    s32 self_delete;         // 0x19a0
     s32 field_19a4;         // 0x19a4
     u32 closing;            // 0x19a8, set by close
     u8 pad_19ac[0x4];
@@ -92,7 +92,7 @@ DK_INFO_CHECK(DkTimer, digits, 0x1f0);
 DK_INFO_CHECK(DkTimer, sprites_b, 0x11e0);
 DK_INFO_CHECK(DkTimer, seq_1840, 0x1840);
 DK_INFO_CHECK(DkTimer, field_1998, 0x1998);
-DK_INFO_CHECK(DkTimer, field_19a0, 0x19a0);
+DK_INFO_CHECK(DkTimer, self_delete, 0x19a0);
 DK_INFO_CHECK(DkTimer, closing, 0x19a8);
 DK_INFO_SIZE(DkTimer, 0x19b0);
 
@@ -126,14 +126,14 @@ struct DkInfoWindow {
     DkSpriteExLayout window; // 0x30 (old DkInfoWindow::obj_30, torn down with dk__Obj2D__dtor_base)
     u8 pad_1f4[0x3c];
     DkSprite cursor;        // 0x230 (old DkInfoWindow::sprite_230)
-    s32 field_3c8;          // 0x3c8
+    s32 scroll_end;          // 0x3c8
     u32 flags;              // 0x3cc
     f32 wait;               // 0x3d0, counts down by dk_vsync_frame_time
     u8 pad_3d4[0xc];
 };
 DK_INFO_CHECK(DkInfoWindow, window, 0x30);
 DK_INFO_CHECK(DkInfoWindow, cursor, 0x230);
-DK_INFO_CHECK(DkInfoWindow, field_3c8, 0x3c8);
+DK_INFO_CHECK(DkInfoWindow, scroll_end, 0x3c8);
 DK_INFO_CHECK(DkInfoWindow, wait, 0x3d0);
 DK_INFO_SIZE(DkInfoWindow, 0x3e0);
 

@@ -134,7 +134,7 @@ s32 ssl_get_1e2a3c0(void) asm("ssl_get_1e2a3c0");
 s32 cd_get_last_error(void) asm("cd_get_last_error");
 s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 void pad_ports_send_tag_all(s32) asm("pad_ports_send_tag_all");
-void func_0014d060(void) asm("func_0014d060");
+void dk__Vsync__update_frame_time(void) asm("dk__Vsync__update_frame_time");
 
 // 0014a268: reset buttons held
 bool softreset_should_pause(void) asm("softreset_should_pause");
@@ -156,7 +156,7 @@ bool cd_disk_is_ready(void) { return sceCdDiskReady(1) == 2; }
 void softreset_wait_frame(void) asm("softreset_wait_frame");
 void softreset_wait_frame(void) {
     pad_ports_send_tag_all(0);
-    func_0014d060();
+    dk__Vsync__update_frame_time();
 }
 
 s32 get_global_359e0c(void) asm("get_global_359e0c");
@@ -336,8 +336,8 @@ void dk__Blur__setBlurType(u8 t) asm("dk__Blur__setBlurType");
 void dk__Blur__setBlurType(u8 t) { dk_blur_type = t; }
 
 // 0014a7f8: dk::Blur::setBlurFlag
-void func_0014a7f8(u8 f) asm("_Z16u_tail4_0014a7f8jjjj");
-void func_0014a7f8(u8 f) {
+void dk__Blur__setEnable(u8 f) asm("_Z19dk__Blur__setEnablejjjj");
+void dk__Blur__setEnable(u8 f) {
     D_0034939c = f;
     if (f == 0) dk__Blur__setBlurRot(1, 0.0f);
 }

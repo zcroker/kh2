@@ -379,7 +379,7 @@ namespace n002be6f0 {
 extern u8 dk_wm_common_world_map asm("dk_wm_common_world_map");
 u32 func_002ba390() asm("_Z13func_002ba390v");
 u32 YS__LANDING__Init() asm("_Z17YS__LANDING__Initv");
-u32 func_002c23f0() asm("_Z13func_002c23f0v");
+u32 menu_alloc_and_init() asm("_Z19menu_alloc_and_initv");
 u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002be6f0jjjj");
 u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
@@ -389,7 +389,7 @@ u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_002ba390();
     u32 (*fp_call0_002f1808)() = YS__LANDING__Init;
     r2 = fp_call0_002f1808();
-    return func_002c23f0();
+    return menu_alloc_and_init();
 }
 }  // namespace n002be6f0
 

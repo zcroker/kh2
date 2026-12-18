@@ -36,7 +36,7 @@ void memset(void*, s32, s32) asm("memset");
 void func_00138c10(void*, s32) asm("func_00138c10");
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 s32 func_002954e0(s32) asm("func_002954e0");
-void* func_00192048(u32) asm("func_00192048");
+void* YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void* Tz__MenuUtil__MakeQuestionStr(u32, void*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 void Tz__JmTreasure__UpdateGraList(void) asm("Tz__JmTreasure__UpdateGraList");
@@ -75,11 +75,11 @@ void Tz__JmTreasure__UpdateList(void) {
         o = jm_treasure_list + i * 0x1b4 + 0x7974;
         func_00138c10(o, 72);
         t = Tz__JmWorldSel__GetId2WorldName(k, 1);
-        if (func_002954e0(k)) *(void**)(o + 0x198) = func_00192048(t);
+        if (func_002954e0(k)) *(void**)(o + 0x198) = YS__MESSAGE__Get(t);
         else *(void**)(o + 0x198) = Tz__MenuUtil__MakeQuestionStr(t, base + i * 64 + 0x110a0, 64);
         if (!jm_treasure_work->ent[k].b0) {
             t = (u32)(jm_treasure_list + i * 0x1b4 + 0x88c8);
-            *(void**)((u8*)t + 0x198) = func_00192048(menu_mode_is_7_or_26() ? D_00374ba0 : D_00374ba4);
+            *(void**)((u8*)t + 0x198) = YS__MESSAGE__Get(menu_mode_is_7_or_26() ? D_00374ba0 : D_00374ba4);
         }
         if (func_002954e0(k)) {
             if (jm_treasure_work->ent[k].b2) {

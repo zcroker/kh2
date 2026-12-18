@@ -439,7 +439,7 @@ void YS__PLAYER___OVR_make_movement(Ob_784* o) {
 // 00178570 (src/anon/batch_w210.cpp)
 namespace q11 {
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
-u32 u_tail4_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
+u32 YS__MESSAGE__Get(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 u32 CopyMessage(u32, u32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 
 void func_00178570(char* a) {
@@ -1875,7 +1875,7 @@ void dk_gauge_draw_destroy_all(void) asm("dk_gauge_draw_destroy_all");
 extern u32 D_0034ece4 asm("D_0034ece4");
 void func_00143e50(Vq81*, u16, u32) asm("func_00143e50");
 s32 YS__OBJ__is_jump_area(u8*, Vq81*) asm("YS__OBJ__is_jump_area");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void billboard_show_disable_reason(u32, f32) asm("billboard_show_disable_reason");
 
 void YS__PLAYER__check_message_wall(u8* o) {
@@ -1887,7 +1887,7 @@ void YS__PLAYER__check_message_wall(u8* o) {
     wallDir.y = 0;
     vnorm81(wallDir);
     Vq81 d = vscale81(wallDir, -1.0f);
-    if (YS__OBJ__is_jump_area(o, &d)) billboard_show_disable_reason(func_00192048(D_0034ece4), 60.0f);
+    if (YS__OBJ__is_jump_area(o, &d)) billboard_show_disable_reason(YS__MESSAGE__Get(D_0034ece4), 60.0f);
 }
 }  // namespace q53
 
@@ -2265,7 +2265,7 @@ void TARGET_ctor(void*) asm("_ZN2YS6TARGETC1Ev");
 void YS__LOCKON__reset(void*) asm("YS__LOCKON__reset");
 void LOCKON_dtor(void*) asm("_ZN2YS6LOCKOND1Ev");
 void func_0031e2b8(void*) asm("_Z13func_0031e2b8Pv");
-void func_001d48b0(void*) asm("_Z16u_call4_001d48b0jjjj");
+void YS__SPECIAL_COMMAND__reset(void*) asm("_Z26YS__SPECIAL_COMMAND__resetjjjj");
 extern u8 ys_field_command_vtable[] asm("ys_field_command_vtable");
 extern u8 ys_player_command_vtable[] asm("ys_player_command_vtable");
 struct PlayerRes {
@@ -2291,7 +2291,7 @@ struct PlayerRes {
     {
         LOCKON_dtor(lock);
         *(u8**)this = ys_player_command_vtable;
-        void (*d)(void*) = func_001d48b0;  // called, not tail-jumped, as in retail
+        void (*d)(void*) = YS__SPECIAL_COMMAND__reset;  // called, not tail-jumped, as in retail
         d(body + 2496);
     }
 } __attribute__((aligned(16)));

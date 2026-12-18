@@ -44,7 +44,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 void func_00138d60(void *, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 /*TARGET 0028c0a0*/
 void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("Tz__MenuItem__start_2");
@@ -56,7 +56,7 @@ void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1)
   new_var = 1;
   if (t0 >= 0)
   {
-    *((s32 *) (p + 0x198)) = func_00192048(t0);
+    *((s32 *) (p + 0x198)) = YS__MESSAGE__Get(t0);
   }
   *((u32 *) (p + 0x1a4)) = 0x80e5e5e5;
   *((s32 *) (p + 0x1ac)) = new_var;

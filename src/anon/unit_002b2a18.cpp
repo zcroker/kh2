@@ -295,7 +295,7 @@ s32 func_0023aa78(u8 *) asm("func_0023aa78");
 struct JmMsgRect { u8 pad_0x0[0x14]; s32 field_14; };
 typedef char check_JmMsgRect_14[(offsetof(JmMsgRect, field_14) == 0x14) ? 1 : -1];
 u8 *func_001aae68(s32) asm("func_001aae68");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void *, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void *, s32) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void *, s32, s32, s32) asm("YS__MESSAGEDRAW__draw");
@@ -326,7 +326,7 @@ void Tz__JmPuzzle__DrawMess(s32 a0, s32 a1, s32 a2)
   q = func_001aae68(3);
   y = (y - h) - ((JmMsgRect*)q)->field_14;
   y = (y < 0) ? 0 : y;
-  YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, func_00192048(20298), h, 0);
+  YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, YS__MESSAGE__Get(20298), h, 0);
   new_var = &a1;
   YS__MESSAGEDRAW__set_line_space(buf, y);
   YS__MESSAGEDRAW__draw(buf, a0, *new_var, a2);

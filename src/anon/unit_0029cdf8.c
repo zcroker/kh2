@@ -13,7 +13,7 @@ void memset(void*, s32, s32);
 s32 func_0028afa8(u32);
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 s32 func_002954e0(s32);
-s32 func_00192048(s32);
+s32 YS__MESSAGE__Get(s32);
 void func_00192c90(s32, char*);
 void Tz__MenuUtil__MakeQuestionStr(s32, char*, s32);
 Ent9cd* func_002891b8(u32, s32);
@@ -44,7 +44,7 @@ void Tz__JmDic__UpdateWorldSel(void) {
             s32 id = i ? i - 1 : 16;
             s32 h = Tz__JmWorldSel__GetId2WorldName(id, 1);
             v = func_002954e0(id);
-            if (v) func_00192c90(func_00192048(h), jm_dic_work->names[k]);
+            if (v) func_00192c90(YS__MESSAGE__Get(h), jm_dic_work->names[k]);
             else Tz__MenuUtil__MakeQuestionStr(h, jm_dic_work->names[k], 64);
             func_002891b8(jiminy_list_sel, k)->name = jm_dic_work->names[k];
             if (v && Tz__JmNewInfo__isWorldCharaNew(id)) {

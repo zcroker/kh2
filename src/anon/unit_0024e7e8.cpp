@@ -436,7 +436,7 @@ s32 word_table_372368(void) asm("word_table_372368");
 s32 dk_obj2d_is_registered(W93Mdl*) asm("dk_obj2d_is_registered");
 W93Mdl* Tz__MenuItem__start(s32, s32, s32, u32, u32, u32) asm("Tz__MenuItem__start");
 void func_00138c10(W93Mdl*, s32) asm("func_00138c10");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 /*TARGET 0024f070*/
 // Switches the displayed model slot and reloads/rebinds the model for it.
 void Tz__TTMY__CreateHelpWin(s32 idx) asm("Tz__TTMY__CreateHelpWin");
@@ -456,7 +456,7 @@ void Tz__TTMY__CreateHelpWin(s32 idx)
         W93Six* e = &D_00372390[r];
         func_00138c10(ttmy_sel_item.p, e->id);
         ttmy_sel_item.p->f392 = e->val;
-        ttmy_sel_item.p->f408 = func_00192048(res);
+        ttmy_sel_item.p->f408 = YS__MESSAGE__Get(res);
     }
 }
 }  // namespace n0024f070

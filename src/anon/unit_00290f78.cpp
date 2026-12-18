@@ -308,7 +308,7 @@ s32 func_0023aa38(u8*) asm("func_0023aa38");
 s32 func_0023aa78(u8*) asm("func_0023aa78");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_00291370(u8*, s32) asm("func_00291370");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
@@ -355,7 +355,7 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
         if (mode != 0) t = D_00374560[i];
         else t = D_00374548[i];
         if (t == 0) t = D_00374548[i];
-        ((SprMsg*)e)->text = func_00192048(t);
+        ((SprMsg*)e)->text = YS__MESSAGE__Get(t);
         if (mode - 2u < 2) {
             e = obj + k * 436 + 2184;
             if (mode == 2) t = w->font_seq[11];
@@ -397,7 +397,7 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
         if (i == 8) {
             u8* it = YS__ITEM_TABLE__Get(t);
             if (mode == 1) ((SprMsg*)e)->align_type = 2;
-            ((SprMsg*)e)->text = func_00192048(((U290ItemEntry*)it)->field_8);
+            ((SprMsg*)e)->text = YS__MESSAGE__Get(((U290ItemEntry*)it)->field_8);
         } else {
             if (i - 4 < 4) YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_00374498, 100 - t);
             else YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_003744a0, t);

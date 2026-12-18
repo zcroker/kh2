@@ -79,7 +79,7 @@ void func_001bbac0(void);
 void func_002bc798(void);
 void func_001c8d98(u8*, s32);
 s32 w1758_ys_mission_isexec(void) asm("func_001bb4a0");
-u32 w1758_tail4_192048(s32) asm("_Z16u_tail4_00192048jjjj");
+u32 w1758_tail4_192048(s32) asm("_Z16YS__MESSAGE__Getjjjj");
 void dk__INFORMATION__openInformationWindow(u32);
 void YS__IMAGE_DATA__set_by_bar(u32*, u32, s32);
 void Tz__CampMenu__StartHelpGra(u32, u32);
@@ -149,7 +149,7 @@ s32 YS__MISSION__CodeParser(C1bb2c8* c, YsMission* x) {
         x->count_warning_se = c->a.i;
         break;
     case 11:
-        x->field_530 = c->a.f;
+        x->drive_rate = c->a.f;
         break;
     case 12: {
         YsPartyObj* o = ys_player;
@@ -529,7 +529,7 @@ u32 YS__MISSION__get_count_warning_se(u32 defaultSe) {
 }
 
 f32 mission_get_field_530(void) {
-    if (func_001bb4a0()) return func_001bbcb0()->field_530;
+    if (func_001bb4a0()) return func_001bbcb0()->drive_rate;
     return 1.0f;
 }
 

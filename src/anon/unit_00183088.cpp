@@ -1374,7 +1374,7 @@ void YS__OBJ__create_active_path(u32 a, u32 b, u32, u32) {
 namespace o26 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void vif1_static_init_destruct(s32, s32) asm("_Z25vif1_static_init_destructii");
-void u_call0_0018d790(void) asm("_Z16u_call0_0018d790v");
+void YS__ATTACK__Exit(void) asm("_Z16YS__ATTACK__Exitv");
 void YS__STDOBJ___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
 u32 YS__LIBRETTO__exec(u32, u32, u32, u32) asm("_Z18YS__LIBRETTO__execjjjj");
 void pppMemClear(u32, u32, u32, u32) asm("_Z11pppMemClearjjjj");

@@ -828,7 +828,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void memset(void*, s32, s32) asm("memset");
 s32 func_002891e8(u32) asm("func_002891e8");
 It70* func_001d56c8(u8) asm("func_001d56c8");
-u32 func_00192048__94859(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get__94859(s32) asm("YS__MESSAGE__Get");
 s32 func_00192c40(u32, char*) asm("func_00192c40");
 void dk__Clock__vCountToHMSMS(u32, s32*, s32*, s32*, s32*) asm("dk__Clock__vCountToHMSMS");
 char* YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
@@ -845,20 +845,20 @@ void Tz__TTPT__UpdateScore(void)
     s32 i = func_002891e8(ttpt_top_sel);
     It70* it = func_001d56c8((!D_0035edf4 ? D_003722e0 : D_003722e8)[i]);
     if (it->type == 4) {
-        n = func_00192c40(func_00192048__94859(0xcb99), buf);
+        n = func_00192c40(YS__MESSAGE__Get__94859(0xcb99), buf);
         s32 a, b, c, d;
         dk__Clock__vCountToHMSMS(it->v, &a, &b, &c, &d);
         YS__MESSAGE__Sprintf(buf + n, D_00372140, b, c, d);
     } else if (it->type == 3) {
         n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00372150, it->v));
-        u32 msg = func_00192048__94859(0xcb98);
+        u32 msg = YS__MESSAGE__Get__94859(0xcb98);
         func_00192c90(msg, buf + n);
     } else if (it->type == 6) {
         n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00372150, it->v));
-        u32 msg = func_00192048__94859(0xcc90);
+        u32 msg = YS__MESSAGE__Get__94859(0xcc90);
         func_00192c90(msg, buf + n);
     } else {
-        func_00192c90(func_00192048__94859(0xcb9b), buf);
+        func_00192c90(YS__MESSAGE__Get__94859(0xcb9b), buf);
     }
 }
 }  // namespace n0024e228

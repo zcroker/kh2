@@ -58,11 +58,11 @@ struct YsPartyObj : YsObj {
         u32 rec_9f4[5];         // 0x9f4 the 20-byte record (script attack values; passed to func_00190128)
     };
     u8 pad_0xa08[0xdc];
-    s32 field_ae4;              // 0xae4
-    f32 field_ae8;              // 0xae8
-    u32 field_aec;              // 0xaec
+    s32 prize_recov_effect;              // 0xae4
+    f32 prize_recov_time;              // 0xae8
+    u32 hook_vm;              // 0xaec
     u32 field_af0;              // 0xaf0
-    u8 field_af4;               // 0xaf4
+    u8 pending_mp_cost;               // 0xaf4
     u8 pad_0xaf5[0x3];
     u8* field_af8[2];           // 0xaf8 two optional child objects with vtables
     f32 star_time;              // 0xb00
@@ -79,7 +79,7 @@ struct YsPartyObj : YsObj {
 };
 YS_CHECK_OFFSET(YsPartyObj, voice, 0x9b8);
 YS_CHECK_OFFSET(YsPartyObj, field_9f4, 0x9f4);
-YS_CHECK_OFFSET(YsPartyObj, field_ae4, 0xae4);
+YS_CHECK_OFFSET(YsPartyObj, prize_recov_effect, 0xae4);
 YS_CHECK_OFFSET(YsPartyObj, field_af8, 0xaf8);
 YS_CHECK_OFFSET(YsPartyObj, star_time, 0xb00);
 YS_CHECK_OFFSET(YsPartyObj, voice_b08, 0xb08);

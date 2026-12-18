@@ -148,7 +148,7 @@ void func_00138c10(Elem*, s32) asm("func_00138c10");
 void func_00138c68(Elem*, s32, s32) asm("func_00138c68");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 s32 func_0023aa78(void*) asm("func_0023aa78");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s32 func_0028b040(s32) asm("func_0028b040");
 u32 cmstat_mask_nth_set_bit(s32) asm("cmstat_mask_nth_set_bit");
 void func_00266df8(u32) asm("func_00266df8");
@@ -197,7 +197,7 @@ void Tz__CmStat__UpdateTopList(void) {
                 s32 a = func_0023aa98(o->sub);
                 func_00138c68(o, i * a, cnt * func_0023aa78(o->sub));
                 cnt++;
-                o->v = func_00192048((*tp)->r[j].id);
+                o->v = YS__MESSAGE__Get((*tp)->r[j].id);
             }
         }
     }
@@ -416,7 +416,7 @@ namespace n00266248 {
 u32 func_00257770() asm("func_00257770");
 u32 func_00257070(s32) asm("func_00257070");
 u32 func_002891b8(u32, s32) asm("func_002891b8");
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void anim_copy4(u32, s32, s16*, s16*) asm("anim_copy4");
 void func_00138c10(u32, s32) asm("func_00138c10");
 void func_00138c68(u32, s32, s32) asm("func_00138c68");
@@ -474,7 +474,7 @@ void Tz__CmStat__UpdateHelpList(void) {
             if (((TzCmStatWork*)cm_stat_work)->mask & (1 << idx)) {
                 u32 t;   // one scratch variable: first the item's sub-object, later the stat slot
                 u32 item = func_002891b8(sel, n);
-                ((Tex*)&((DkSpriteMessage*)item)->text)->v = func_00192048(((Item6*)*pt)[j].id);
+                ((Tex*)&((DkSpriteMessage*)item)->text)->v = YS__MESSAGE__Get(((Item6*)*pt)[j].id);
                 s32 k;
                 for (k = 0; k < 4; k++) cols[k] = D_00373500[((Item6*)*pt)[j].c].v;
                 anim_copy4(sel, n, cols, cols);
@@ -570,7 +570,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 void memset(void *, s32, s32) asm("memset");
 s32 func_0028b040(s32) asm("func_0028b040");
 u32 cmstat_mask_nth_set_bit(s32) asm("cmstat_mask_nth_set_bit");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s32 func_00281140(s32, s32) asm("func_00281140");
 s32 message_format(s32, void *, s32, s32) asm("message_format");
 void func_00192b30(s32) asm("func_00192b30");
@@ -598,7 +598,7 @@ void Tz__CmStat__UpdateHelpMess(void)
       case 0:
       {
         ;
-        func_00192b30(message_format(func_00192048(id), cm_stat_work->buf, 160, func_00281140(cm_top_party_info, 0)));
+        func_00192b30(message_format(YS__MESSAGE__Get(id), cm_stat_work->buf, 160, func_00281140(cm_top_party_info, 0)));
         break;
       }
 
@@ -613,7 +613,7 @@ void Tz__CmStat__UpdateHelpMess(void)
       case 5:
 
       case 6:
-        func_00192c90(func_00192048(id), cm_stat_work->buf);
+        func_00192c90(YS__MESSAGE__Get(id), cm_stat_work->buf);
         break;
 
       case 7:
@@ -623,7 +623,7 @@ void Tz__CmStat__UpdateHelpMess(void)
       case 9:
       {
         obj = v - 6;
-        st = func_00192048(id);
+        st = YS__MESSAGE__Get(id);
         func_00192b30(message_format(st, cm_stat_work->buf, 160, func_00281140(cm_top_party_info, obj)));
         break;
       }

@@ -526,7 +526,7 @@ void Tz__JmDiagram__CalcSelIdx(void) {
 // 002a17e8 (was src/anon/batch_w91.cpp)
 namespace n002a17e8 {
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 // 0x0029ad40: definition moved into src/anon/unit_00299920.cpp
 
 // --- 002a17e8
@@ -548,11 +548,11 @@ void Tz__JmDiagram__SetCharaName(void) {
     }
     u8* it = jmdiagram_info3_entry(((JmDiagramWork*)jm_diagram_work)->it[k].id);
     if (((JmInfo3Entry*)it)->flags & 0x400) {
-        u32 m = func_00192048(((JmInfo3Entry*)it)->field_6);
-        u32 m2 = func_00192048(Tz__JmWorldSel__GetId2WorldName(((s8*)jm_diagram_work)[2], 1));
+        u32 m = YS__MESSAGE__Get(((JmInfo3Entry*)it)->field_6);
+        u32 m2 = YS__MESSAGE__Get(Tz__JmWorldSel__GetId2WorldName(((s8*)jm_diagram_work)[2], 1));
         message_format(m, (u8*)((JmDiagramWork*)jm_diagram_work)->name, 64, m2);
     } else {
-        func_002595e8((u8*)((JmDiagramWork*)jm_diagram_work)->name, func_00192048(((JmInfo3Entry*)it)->field_6));
+        func_002595e8((u8*)((JmDiagramWork*)jm_diagram_work)->name, YS__MESSAGE__Get(((JmInfo3Entry*)it)->field_6));
     }
     ((JmDiagramLayout*)jm_diagram_layout)->name_sprite.field_198 = (u32)((JmDiagramWork*)jm_diagram_work)->name;
 }

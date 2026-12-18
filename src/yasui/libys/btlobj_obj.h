@@ -26,7 +26,7 @@ struct YsBtlObj : YsStdObj {
         s32 field_aa8;
         u32 group_id;      // YS::UNIT_GROUP id (old UgBtlObj::group_id)
     };
-    s32 field_aac;         // 0xaac (reset_tornado)
+    s32 tornado_obj;         // 0xaac (reset_tornado)
     u8 pad_0xab0[0x8];
     u32 field_ab8;         // 0xab8
     union {                // 0xabc

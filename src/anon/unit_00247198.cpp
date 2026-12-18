@@ -49,7 +49,7 @@ s32 func_00246968(s32) asm("func_00246968");
 s32 func_00246840(void) asm("func_00246840");
 Inf* func_001d56c8(u8) asm("func_001d56c8");
 void YI__SEQUENCE__SetScaleY(f32, void*) asm("YI__SEQUENCE__SetScaleY");
-void* func_00192048(s32) asm("func_00192048");
+void* YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_00192c90(void*, void*) asm("func_00192c90");
 s32 func_00192c40(void*, void*) asm("func_00192c40");
 void* YS__MESSAGE__Sprintf(void*, char*, u32) asm("YS__MESSAGE__Sprintf");
@@ -74,7 +74,7 @@ void Tz__HECO__UpdateScore(void) {
             if (inf->kind < 2) {
                 YI__SEQUENCE__SetScaleY(0.0f, (u8*)&heco_sel_info->f[k] + 24);
                 s2 = (u8*)&heco_sel_info->t[k];
-                func_00192c90(func_00192048(0xcb9b), s2);
+                func_00192c90(YS__MESSAGE__Get(0xcb9b), s2);
             } else if (inf->kind == 2) {
                 e = (u8*)&heco_sel_info->f[k];
                 d = (func_00246840() ? D_00371cc0 : D_00371cb8)[i];
@@ -82,17 +82,17 @@ void Tz__HECO__UpdateScore(void) {
                 YI__SEQUENCE__SetScaleY((f32)inf->n / (f32)d, e + 24);
                 flag = 0;
                 Ek* ck = &heco_sel_info->c[k];
-                ck->f408 = (s32)func_00192048(0xcc0b);
+                ck->f408 = (s32)YS__MESSAGE__Get(0xcc0b);
                 s2 = (u8*)&heco_sel_info->u[k];
                 if (func_00105c30() == 1 || func_00105c30() == 8) flag = 1;
                 if ((u8)flag) {
                     e = (u8*)func_00192b30(fmt247198(s2, D_00371ab8, inf->n));
-                    func_00192c90(func_00192048(0xcb9a), s2 + (s32)e);
+                    func_00192c90(YS__MESSAGE__Get(0xcb9a), s2 + (s32)e);
                 } else {
-                    YS__MESSAGE__Sprintf(s2 + func_00192c40(func_00192048(0xcb9a), s2), D_00371ab8, inf->n);
+                    YS__MESSAGE__Sprintf(s2 + func_00192c40(YS__MESSAGE__Get(0xcb9a), s2), D_00371ab8, inf->n);
                 }
                 s2 = (u8*)&heco_sel_info->t[k];
-                func_00192c90(func_00192048(0xcb9b), s2);
+                func_00192c90(YS__MESSAGE__Get(0xcb9b), s2);
             } else if (inf->kind == 3) {
                 YI__SEQUENCE__SetScaleY(1.0f, (u8*)&heco_sel_info->f[k] + 24);
                 s2 = (u8*)&heco_sel_info->t[k];
@@ -144,7 +144,7 @@ struct Ent1d56V { u8 f_0; u8 p1[3]; u32 f_4; };
 namespace n00247580 {
 s32 func_002892f8(s32) asm("func_002892f8");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 // 0x00271ee8: definition moved into src/anon/unit_00271e08.cpp
 
 extern s32 heco_top_sel asm("heco_top_sel");
@@ -200,9 +200,9 @@ void Tz__HECO__UpdateMaker(u8 flag) {
         c = ((s8*)(sel + (u32)heco_sel_info))[14664];
         if (isjp()) {
             k = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371ab8, c + 1));
-            func_00192c90(func_00192048(19468), buf + k);
+            func_00192c90(YS__MESSAGE__Get(19468), buf + k);
         } else {
-            YS__MESSAGE__Sprintf(buf + func_00192c40(func_00192048(19468), buf), D_00371ac0, c + 1);
+            YS__MESSAGE__Sprintf(buf + func_00192c40(YS__MESSAGE__Get(19468), buf), D_00371ac0, c + 1);
         }
         s32 v = func_0023aa98(heco_sel_info + sel * 408 + 7872);
         k = heco_nth_enabled_index(sel);

@@ -52,7 +52,7 @@ void worldmap__Obj__dtor(u32 self) {
     }
 
     YS__VOICE_EE__dtor(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     u32 t = s2;
     (void)t;
 }
@@ -82,7 +82,7 @@ u32 worldmap__Obj__dtor_delete(u32 self) {
     }
 
     YS__VOICE_EE__dtor(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     return func_00105110(s2);
 }
 }  // namespace n00324898
@@ -491,7 +491,7 @@ void dk__WM_EXIT__dtor(u32 self) {
 
     ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     u32 t = s2;
     (void)t;
 }
@@ -519,7 +519,7 @@ u32 dk__WM_EXIT__dtor_delete(u32 self) {
 
     ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     return func_00105110(s2);
 }
 }  // namespace n00324f38
@@ -528,7 +528,7 @@ u32 dk__WM_EXIT__dtor_delete(u32 self) {
 namespace n00324fc0 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
-void func_0016a358(u32) asm("_Z13func_0016a358j");
+void YS__OBJ__dtor_base(u32) asm("_Z18YS__OBJ__dtor_basej");
 extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
@@ -553,7 +553,7 @@ void func_00324fc0(u32 self) {  // big_obj_dtor
 
     ((StdObj*)s18)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
 }
@@ -581,7 +581,7 @@ u32 dk__WM_OBJ__dtor_delete(u32 self) {
 
     ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     return func_00105110(s2);
 }
 }  // namespace n00325040
@@ -695,7 +695,7 @@ void dk__WM_GUMI__dtor(u32 self) {
 
     ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     u32 t = s2;
     (void)t;
 }
@@ -723,7 +723,7 @@ u32 dk__WM_GUMI__dtor_delete(u32 self) {
 
     ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     return func_00105110(s2);
 }
 }  // namespace n00325298
@@ -1216,7 +1216,7 @@ void Ts__TRINITY_SHOT_OBJ__dtor(u32 self) {
 
     ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     u32 t = s2;
     (void)t;
 }
@@ -1244,7 +1244,7 @@ u32 Ts__TRINITY_SHOT_OBJ__dtor_delete(u32 self) {
 
     ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
-    func_0016a358(s2);
+    YS__OBJ__dtor_base(s2);
     return func_00105110(s2);
 }
 }  // namespace n00325780

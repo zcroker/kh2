@@ -35,9 +35,9 @@ struct DkCommandDraw {
     s32 field_f4;              // 0x0f4
     u32 last_mode;             // 0x0f8 YS::STATUS::GetMode() of the last update
     u8 field_fc;               // 0x0fc
-    u8 field_fd;               // 0x0fd
+    u8 bg_shown;               // 0x0fd
     u8 field_fe;               // 0x0fe
-    u8 field_ff;               // 0x0ff
+    u8 mode_changed;               // 0x0ff
     u32 field_100;             // 0x100
     DkSprite sprite;           // 0x104 (its sequence at 0x11c)
     YsPlayerCommand* player_cmd; // 0x29c set by dk_command_draw_set_player_cmd
@@ -46,8 +46,8 @@ struct DkCommandDraw {
     u8 on;                     // 0x2a8 1 after on(), 0 after off()
     u8 field_2a9;              // 0x2a9
     u8 pad_2aa[2];
-    f32 field_2ac;             // 0x2ac
-    f32 field_2b0;             // 0x2b0
+    f32 bg_alpha;             // 0x2ac
+    f32 elem_alpha;             // 0x2b0
     f32 scale;             // 0x2b4
 };
 typedef char check_DkCommandDraw_flags[(offsetof(DkCommandDraw, flags) == 0xc) ? 1 : -1];
@@ -61,7 +61,7 @@ typedef char check_DkCommandDraw_fc[(offsetof(DkCommandDraw, field_fc) == 0xfc) 
 typedef char check_DkCommandDraw_sprite[(offsetof(DkCommandDraw, sprite) == 0x104) ? 1 : -1];
 typedef char check_DkCommandDraw_29c[(offsetof(DkCommandDraw, player_cmd) == 0x29c) ? 1 : -1];
 typedef char check_DkCommandDraw_2a8[(offsetof(DkCommandDraw, on) == 0x2a8) ? 1 : -1];
-typedef char check_DkCommandDraw_2ac[(offsetof(DkCommandDraw, field_2ac) == 0x2ac) ? 1 : -1];
+typedef char check_DkCommandDraw_2ac[(offsetof(DkCommandDraw, bg_alpha) == 0x2ac) ? 1 : -1];
 typedef char check_DkCommandDraw_2b4[(offsetof(DkCommandDraw, scale) == 0x2b4) ? 1 : -1];
 typedef char check_DkCommandDraw_size[(sizeof(DkCommandDraw) == 0x2b8) ? 1 : -1];
 

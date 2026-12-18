@@ -401,7 +401,7 @@ struct Node { void* vt; s32 f4; s32 f8; u8 sub[0x58]; s32 f64; s32 pad68; s32 f6
 struct List { Node* head; Node* tail; };
 extern u8 ys_window_vtable[] asm("ys_window_vtable");
 extern List ys_window_list asm("ys_window_list");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 s32 func_001a9808(s32, s32) asm("func_001a9808");
 void slist_insert_after(List*, Node*, Node*) asm("slist_insert_after");
@@ -411,7 +411,7 @@ void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32
     self->f4 = b4;
     self->f8 = b8;
     self->vt = ys_window_vtable;
-    YS__MESSAGEDRAW__MESSAGEDRAW(self->sub, a1, func_00192048(a3), 0, 0);
+    YS__MESSAGEDRAW__MESSAGEDRAW(self->sub, a1, YS__MESSAGE__Get(a3), 0, 0);
     self->f6c = func_001a9808(a2, -1);
     self->f64 = 3;
     self->f80 = a3;
@@ -446,7 +446,7 @@ void func_001ac4c0(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) 
     self->f4 = b4;
     self->f8 = b8;
     self->vt = ys_window_vtable;
-    YS__MESSAGEDRAW__MESSAGEDRAW(self->sub, a1, func_00192048(a3), 0, 0);
+    YS__MESSAGEDRAW__MESSAGEDRAW(self->sub, a1, YS__MESSAGE__Get(a3), 0, 0);
     self->f6c = func_001a9808(a2, -1);
     self->f64 = 3;
     self->f80 = a3;

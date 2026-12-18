@@ -534,14 +534,14 @@ struct S1967 { u8 pad[7928]; u16 t[1]; };
 extern u8 save_data[] asm("save_data");
 s32 find_record_by_pair(u32, u32, s32) asm("find_record_by_pair");
 u32 YS__CA_SHIP__lookup_area(u32, u32) asm("YS__CA_SHIP__lookup_area");
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 s32 func_001967f0(u32 a, u32 b, s32 c) asm("func_001967f0");
 s32 func_001967f0(u32 a, u32 b, s32 c) {
     s32 i = find_record_by_pair(a, b, c);
     if (i < 0) return 0;
     u32 v = ((S1967*)save_data)->t[i * 2 + c];
     if (!v) v = YS__CA_SHIP__lookup_area(a, b);
-    return func_00192048(v);
+    return YS__MESSAGE__Get(v);
 }
 }  // namespace n001967f0
 

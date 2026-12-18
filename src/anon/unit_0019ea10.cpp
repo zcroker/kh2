@@ -131,7 +131,7 @@ void dk__Blur__setBlurType(s32) asm("dk__Blur__setBlurType");
 void func_0014a768(u8) asm("func_0014a768");
 void func_0014a788(u16, u16) asm("func_0014a788");
 void dk__Blur__setBlurRot(f32, u32) asm("dk__Blur__setBlurRot");
-void func_0014a7f8(s32) asm("func_0014a7f8");
+void dk__Blur__setEnable(s32) asm("dk__Blur__setEnable");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 struct BlurState { u32 started : 1; u32 rest : 31; void* on; u8 b8; u8 p9[3]; u16 x; u16 p0e; u16 y; u16 p12; f32 f20; u32 i24; u8 tail[4]; };
 void blur_start(BlurState* self, f32 t) asm("_ZN2YS4BLUR5startEf");
@@ -142,14 +142,14 @@ void blur_start(BlurState* self, f32 t)
     func_0014a768(self->b8);
     func_0014a788(self->x + 256, self->y + 208);
     dk__Blur__setBlurRot(self->f20, self->i24);
-    func_0014a7f8(1);
+    dk__Blur__setEnable(1);
     YS__FADE__start((u8*)self + 28, 0.0f, 1.0f, t);
 }
 }  // namespace n0019ecb0
 
 // ---- 0019ed48 from src/anon/tiny_auto80_fptr4.cpp
 namespace n0019ed48 {
-u32 func_0014a7f8(u32, u32, u32, u32) asm("_Z13func_0014a7f8jjjj");
+u32 dk__Blur__setEnable(u32, u32, u32, u32) asm("_Z19dk__Blur__setEnablejjjj");
 u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14YS__BLUR__stopjjjj");
 u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13, r14, r15;
@@ -159,7 +159,7 @@ u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     r14 = (u32)(r14 & r13);
     r4 = 0u;
     *(u32*)((u32)r15 + (s32)(0)) = r14;
-    return func_0014a7f8(r4, r5, r6, r7);
+    return dk__Blur__setEnable(r4, r5, r6, r7);
 }
 }  // namespace n0019ed48
 

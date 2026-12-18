@@ -118,7 +118,7 @@ void func_002595b8(s32, s32, s32) asm("func_002595b8");
 s32 YS__ITEM__GetCommand(u16) asm("YS__ITEM__GetCommand");
 W1597Rec* YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
 s32 func_002595e0() asm("func_002595e0");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 func_002595e8(u32, u32) asm("func_002595e8");
 /*TARGET 00271710*/
 s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0) asm("Tz__CmCustom__MakeItemMess");
@@ -139,7 +139,7 @@ s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0)
     }
     u32 x;
     if (t0 < 0 && !p) x = a1; else x = a1 + func_002595e0();
-    func_002595e8(x, func_00192048(v));
+    func_002595e8(x, YS__MESSAGE__Get(v));
     return a1;
 }
 }  // namespace n00271710
@@ -147,7 +147,7 @@ s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0)
 // 00271828 (was src/anon/batch_w210.cpp)
 namespace n00271828 {
 extern u32 D_00373970[] asm("D_00373970");
-u32 u_tail4_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
+u32 YS__MESSAGE__Get(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 u32 CopyMessage(u32, u32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 /*TARGET 00271828*/
 // 0x001712b0: definition moved into src/anon/unit_00170f58.cpp
@@ -161,7 +161,7 @@ u32 cmcustom_copy_table_message(u32 i, u32 b) asm("cmcustom_copy_table_message")
 
 u32 cmcustom_copy_table_message(u32 i, u32 b) {
     u32 s = b;
-    CopyMessage(s, u_tail4_00192048(D_00373970[i]));
+    CopyMessage(s, YS__MESSAGE__Get(D_00373970[i]));
     return s;
 }
 }  // namespace n00271828

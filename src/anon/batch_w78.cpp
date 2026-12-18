@@ -170,7 +170,7 @@ u32 func_0016c008(u8*, s32);
 u8* YS__TREASURE__TABLE__Get(u8, u8, u32);
 s32 func_001a8450(u8*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
-void func_001a8678(u8*);
+void YS__TREASURE_BOX__set_opened(u8*);
 void YS__TREASURE_BOX___OVR_initialize(u8* o);  // 0x001a86b8: definition moved into src/anon/unit_001a8618.cpp
 
 s32 get_flag_bit0(u32);

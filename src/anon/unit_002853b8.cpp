@@ -127,7 +127,7 @@ extern u8 D_00374378[] asm("D_00374378");
 void dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 void func_00139620(void*) asm("func_00139620");
-s32 func_00192048(void*) asm("func_00192048");
+s32 YS__MESSAGE__Get(void*) asm("YS__MESSAGE__Get");
 s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa38(void*) asm("func_0023aa38");
 s32 func_0023aa78(void*) asm("func_0023aa78");
@@ -147,7 +147,7 @@ void Tz__Ending__CreateWin(void* p, u8 flag) {
     ending_win_msg.p[405] = 1;
     ((Sub297*)(ending_win_msg.p + 24))->Set8();
     u8* q = ending_win_msg.p;
-    ((DkSpriteMessage*)q)->text = func_00192048(p);
+    ((DkSpriteMessage*)q)->text = YS__MESSAGE__Get(p);
     s32 x = func_0023aa18(ending_win_msg.p + 24);
     s32 y = func_0023aa38(ending_win_msg.p + 24);
     s32 n, m;

@@ -107,7 +107,7 @@ void Tz__Select__SetExOffset(void*, s32, s32, s32) asm("Tz__Select__SetExOffset"
 E* func_002891b8(void*, s32) asm("func_002891b8");
 void func_00139620(void*) asm("func_00139620");
 void func_001395f8(void*) asm("func_001395f8");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 Tz__CmNewFlg__isItemNew(s32) asm("Tz__CmNewFlg__isItemNew");
 s32 Tz__CmNewFlg__isItemHist(s32) asm("Tz__CmNewFlg__isItemHist");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
@@ -154,7 +154,7 @@ void cmitem_setup_top(s32 sel) {
     Tz__Select__SetExOffset(camp_menu_list_sel, k, 0, -1);
     p = func_002891b8(camp_menu_list_sel, k);
     func_00139620(p);
-    p->f408 = func_00192048(0x8455);
+    p->f408 = YS__MESSAGE__Get(0x8455);
     func_001395f8(p);
     i = tz_menu_priority + 1;
     if (Tz__CmNewFlg__isItemNew(-1)) {
@@ -660,7 +660,7 @@ void Tz__Select__SetItem(void*, s32, s32, s32, s32, s32, s16*, s16*) asm("Tz__Se
 u8* func_002891b8(void*, s32) asm("func_002891b8");
 s32 is_halfword14_set(s32) asm("is_halfword14_set");
 s32 func_002637e8(s32) asm("func_002637e8");
-u32 func_00192048(u16) asm("func_00192048");
+u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 u16* Tz__CmItem__isSoraOnly(s32) asm("Tz__CmItem__isSoraOnly");
 void func_00291068(void*, s32, u16, void*, s32, s32) asm("func_00291068");
@@ -761,7 +761,7 @@ void Tz__CmItem__SetupItemUse(void) {
             n = i;
             n++;
             if (!func_002635d8(h)) i = n;
-            ((DkSpriteMessage*)o)->text = func_00192048(D_00373298[i]);
+            ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(D_00373298[i]);
             i = n;
             o += 436;
         } while (i < r2); }
@@ -899,7 +899,7 @@ void Tz__CmItem__CtrlItemUse(void) {
 
 // 00261000 (was src/anon/batch_w1609.cpp)
 namespace n00261000 {
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void func_00287cc0(s32) asm("func_00287cc0");
 // 0x00259998: definition moved into src/anon/unit_002588e8.cpp
 extern s32 tz_menu_priority asm("tz_menu_priority");
@@ -948,7 +948,7 @@ void Tz__CmItem__SetupItemUseParty(void)
     func_00281f30(func_00257130());
     func_00139620(b);
     func_0028dcc0(b, a);
-    ((DkSpriteMessage*)b)->text = func_00192048(0xb943);
+    ((DkSpriteMessage*)b)->text = YS__MESSAGE__Get(0xb943);
     k = func_002570a0(10);
     if (func_00263688(k) || cmitem_id_in_list(k)) cnt = 1;
     else cnt = func_00281100(cm_top_party_info);
@@ -959,7 +959,7 @@ void Tz__CmItem__SetupItemUseParty(void)
         func_00138c68(p, 0, func_0023aa78(p + 24) * i);
         func_00139620(p);
         func_0028dcc0(p, a);
-        ((DkSpriteMessage*)p)->text = func_00263688(k) ? func_00192048(0xb944) : func_00281140(cm_top_party_info, i);
+        ((DkSpriteMessage*)p)->text = func_00263688(k) ? YS__MESSAGE__Get(0xb944) : func_00281140(cm_top_party_info, i);
     }
     func_0028b1e8(camp_menu_sub_sel, 1);
     Tz__Select__SetCurrent(camp_menu_sub_sel, 0, 1, 0, 2);
@@ -1078,7 +1078,7 @@ void Tz__CmItem__CtrlItemUseParty(void) {
 
 // 002615b0 (was src/anon/batch_w1580_g.cpp)
 namespace n002615b0 {
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void message_format(s32, s32, s32, s32, s32) asm("message_format");
 s32 func_002570a0(s32) asm("func_002570a0");
 void Tz__CmTop__SetupWarningConfirm(s32) asm("Tz__CmTop__SetupWarningConfirm");
@@ -1092,9 +1092,9 @@ void Tz__CmItem__SetupItemUseWarning(void) asm("Tz__CmItem__SetupItemUseWarning"
 void Tz__CmItem__SetupItemUseWarning(void) {
     s32 base = (s32)func_00257770();
     u8* p = Tz__CmItem__isSoraOnly(func_002570a0(10));
-    s32 a = func_00192048(0xBB90);
-    s32 b = func_00192048(Tz__CmComm__GetItemIconMsgId(p[2]));
-    s32 c = func_00192048(((YsItemEntry24*)p)->message_id);
+    s32 a = YS__MESSAGE__Get(0xBB90);
+    s32 b = YS__MESSAGE__Get(Tz__CmComm__GetItemIconMsgId(p[2]));
+    s32 c = YS__MESSAGE__Get(((YsItemEntry24*)p)->message_id);
     base += 0xB290;
     message_format(a, base, 0xC0, b, c);
     Tz__CmTop__SetupWarningWin_2(base, 0);
@@ -1178,7 +1178,7 @@ void Tz__CmItem__CtrlItemUseWarning() {
 
 // 00261820 (was src/anon/batch_w1580_g.cpp)
 namespace n00261820 {
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void message_format(s32, s32, s32, s32, s32) asm("message_format");
 s32 func_002570a0(s32) asm("func_002570a0");
 void Tz__CmTop__SetupWarningConfirm(s32) asm("Tz__CmTop__SetupWarningConfirm");
@@ -1192,9 +1192,9 @@ void Tz__CmItem__SetupItemDumpConfirm(void) asm("Tz__CmItem__SetupItemDumpConfir
 void Tz__CmItem__SetupItemDumpConfirm(void) {
     s32 base = (s32)func_00257770();
     u8* p = Tz__CmItem__isSoraOnly(func_002570a0(10));
-    s32 a = func_00192048(0xB94F);
-    s32 b = func_00192048(Tz__CmComm__GetItemIconMsgId(p[2]));
-    s32 c = func_00192048(((YsItemEntry24*)p)->message_id);
+    s32 a = YS__MESSAGE__Get(0xB94F);
+    s32 b = YS__MESSAGE__Get(Tz__CmComm__GetItemIconMsgId(p[2]));
+    s32 c = YS__MESSAGE__Get(((YsItemEntry24*)p)->message_id);
     base += 0xB290;
     message_format(a, base, 0xC0, b, c);
     Tz__CmTop__SetupWarningWin_2(base, 0);
@@ -1643,7 +1643,7 @@ s32 func_00257140(s32) asm("_ZN2Tz5CmTop18GetFontColorSeqNumEi");
 void func_0028dcc0(u8 *, u8 *) asm("_ZN2Tz10MenuCursor12AttachSpriteEz");
 void func_00139620(u8 *) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void func_00138c68(u8 *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
-s32 func_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
+s32 YS__MESSAGE__Get(s32) asm("_Z16YS__MESSAGE__Getjjjj");
 void func_00262768(void) asm("_ZN2Tz6CmItem11ChgCategoryEi");
 /*TARGET 002623c8*/
 void Tz__CmItem__CreateCategory(void) asm("Tz__CmItem__CreateCategory");
@@ -1678,7 +1678,7 @@ void Tz__CmItem__CreateCategory(void)
     new_var = e;
     func_00138c68(new_var, y, 0);
     y += step;
-    *((s32 *) (e + 408)) = func_00192048(*(t++));
+    *((s32 *) (e + 408)) = YS__MESSAGE__Get(*(t++));
     *((s32 *) (e + 424)) = w;
     i--;
     e += 436;
@@ -1818,7 +1818,7 @@ s32 func_00281f18(s32) asm("func_00281f18");
 s32 func_002892f8(s32) asm("func_002892f8");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void Tz__CmItem__UpdateHelpMess(void) asm("Tz__CmItem__UpdateHelpMess");
 s32 func_0028b038(s32) asm("func_0028b038");
 void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32) asm("Tz__ItemInfo__MakeMsgTbl");
@@ -1842,7 +1842,7 @@ void Tz__CmItem__UpdateListMess(void) {
     if (cnt == 0) {
         func_00138c10(func_002891b8(camp_menu_list_sel, 0), 302);
         u8* p = func_002891b8(camp_menu_list_sel, 0);
-        ((DkSpriteMessage*)p)->text = func_00192048(0x845a);
+        ((DkSpriteMessage*)p)->text = YS__MESSAGE__Get(0x845a);
         ((DkSpriteMessage*)func_002891b8(camp_menu_list_sel, 0))->align_type = 2;
     } else {
         s32 sel = func_0028b038(camp_menu_list_sel);

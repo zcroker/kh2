@@ -478,7 +478,7 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void kn__Friend__startHop(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e) asm("kn__Friend__startHop");
 void kn__Friend__startHop(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e) {
     FriendObj10b978* f = (FriendObj10b978*)p;
-    a = f->field_55c + a * 0.017453292f;
+    a = f->yaw + a * 0.017453292f;
     Vc v;
     v.x = sinf(a);
     v.z = cosf(a);

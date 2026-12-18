@@ -15,7 +15,7 @@
 extern "C" {
 u32 SOUND__silentBgSeOn(u32);
 void func_0014a4b0(void);
-void func_0015e038(void);
+void dk__Glow__off(void);
 void MOVIE__init(void);
 void movie_overlay_load(void);
 s32 func_002ef7b8(void);
@@ -54,7 +54,7 @@ struct Obj48 { u8 pad[4]; s16 id; char name[1]; };
 void func_0022ba08(u32 a0, u32 a1) {
     SOUND__silentBgSeOn(a0);
     func_0014a4b0();
-    func_0015e038();
+    dk__Glow__off();
     MOVIE__init();
     movie_overlay_load();
     while (1) {

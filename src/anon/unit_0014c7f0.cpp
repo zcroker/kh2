@@ -582,7 +582,7 @@ namespace n0014cf88 {
 void func_0014cf80(void) asm("func_0014cf80");
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void qwbuf_select_by_pause(void) asm("qwbuf_select_by_pause");
-void func_0014d060(void) asm("func_0014d060");
+void dk__Vsync__update_frame_time(void) asm("dk__Vsync__update_frame_time");
 u32 dbuf_get_instance(void) asm("dbuf_get_instance");
 void dbuf_send_copy_packet(u32) asm("dbuf_send_copy_packet");
 /*TARGET 0014cf88*/
@@ -591,7 +591,7 @@ void dk__Vsync__vsync_task(void) {
     func_0014cf80();
     qwbuf_sync_reset();
     qwbuf_select_by_pause();
-    func_0014d060();
+    dk__Vsync__update_frame_time();
     dbuf_send_copy_packet(dbuf_get_instance());
 }
 }  // namespace n0014cf88
@@ -621,7 +621,7 @@ void vsync_init_defaults(void) {
 
 // 0014d008 (was src/anon/batch_w34.cpp)
 namespace n0014d008 {
-void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
+void dk__Vsync__init(void) asm("_Z15dk__Vsync__initv");
 void vsync_init_defaults(void) asm("vsync_init_defaults");
 void dk__Timer__init(void) asm("dk__Timer__init");
 void sceGsSyncVCallback(void*) asm("sceGsSyncVCallback");
@@ -631,8 +631,8 @@ void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
 extern u32 D_0032b91c asm("D_0032b91c");
 /*TARGET 0014d008*/
-void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
-void u_tail0_0014d008(void) {
+void dk__Vsync__init(void) asm("_Z15dk__Vsync__initv");
+void dk__Vsync__init(void) {
     vsync_init_defaults();
     dk__Timer__init();
     sceGsSyncVCallback((void*)dk__Vsync__vSyncCallback);
@@ -651,12 +651,12 @@ extern f32 dk_vsync_game_speed asm("dk_vsync_game_speed");
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 extern f32 dk_vsync_inv_func_frame_time asm("dk_vsync_inv_func_frame_time");
 void worker_signal_all(void) asm("worker_signal_all");
-void u_tail0_0014d060(void) asm("_Z16u_tail0_0014d060v");
+void dk__Vsync__update_frame_time(void) asm("_Z28dk__Vsync__update_frame_timev");
 /*TARGET 0014d060*/
 // Per-frame timing step: catch up on missed ticks, then derive the clamped frame delta and its rate.
-void u_tail0_0014d060(void) asm("_Z16u_tail0_0014d060v");
+void dk__Vsync__update_frame_time(void) asm("_Z28dk__Vsync__update_frame_timev");
 // Per-frame timing step: catch up on missed ticks, then derive the clamped frame delta and its rate.
-void u_tail0_0014d060(void)
+void dk__Vsync__update_frame_time(void)
 {
     worker_signal_all();
     if (!D_00349e20) {

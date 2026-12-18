@@ -59,8 +59,8 @@ void YS__TREASURE_BOX__TREASURE_BOX(u32 treasureBox, u32 a1, u32 a2) {
 // 001a8678 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n001a8678 {
 u32 pair_flag_table_set_off(u32, u32, u32, u32) asm("pair_flag_table_set_off");
-u32 func_001a8678(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a8678");
-u32 func_001a8678(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__TREASURE_BOX__set_opened(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__TREASURE_BOX__set_opened");
+u32 YS__TREASURE_BOX__set_opened(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r5 = (u32)((s32)0u + (32));
     r6 = (u32)((s32)0u + (-1));
@@ -93,7 +93,7 @@ u32 func_0016c008(u8*, s32) asm("func_0016c008");
 u8* YS__TREASURE__TABLE__Get(u8, u8, u32) asm("YS__TREASURE__TABLE__Get");
 s32 func_001a8450(u8*) asm("func_001a8450");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-void func_001a8678(u8*) asm("func_001a8678");
+void YS__TREASURE_BOX__set_opened(u8*) asm("YS__TREASURE_BOX__set_opened");
 void YS__TREASURE_BOX___OVR_initialize(u8* o) asm("YS__TREASURE_BOX___OVR_initialize");
 void YS__TREASURE_BOX___OVR_initialize(u8* o) {
     YS__STDOBJ___OVR_initialize(o);
@@ -107,7 +107,7 @@ void YS__TREASURE_BOX___OVR_initialize(u8* o) {
     }
     if (func_001a8450(r)) {
         YS__MOTION__start_2(o + 320, 152, 0.0f, 0.0f);
-        func_001a8678(o);
+        YS__TREASURE_BOX__set_opened(o);
     } else {
         YS__MOTION__start_2(o + 320, 151, 0.0f, 0.0f);
     }
@@ -131,7 +131,7 @@ void wt_1c0d38(Ob1a8778*, Ob1a8778*, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
 void wt_1987a8(Ob1a8778*, char*, Ob1a8778*) asm("_Z24YS__STDOBJ__start_camerajjjj");
 s32 YS__TREASURE__TABLE__Get(s32, s32, s32) asm("YS__TREASURE__TABLE__Get");
 void func_001a8418(s32) asm("func_001a8418");
-void func_001a8678(Ob1a8778*) asm("func_001a8678");
+void YS__TREASURE_BOX__set_opened(Ob1a8778*) asm("YS__TREASURE_BOX__set_opened");
 void YS__TREASURE__ShowInfo(void) asm("YS__TREASURE__ShowInfo");
 void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) asm("YS__TREASURE_BOX__open");
 void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) {
@@ -148,7 +148,7 @@ void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) {
     }
     if (a->p) {
         func_001a8418(a->p);
-        func_001a8678(a);
+        YS__TREASURE_BOX__set_opened(a);
     } else {
         func_001a8418(YS__TREASURE__TABLE__Get(8, 0, 0));
         func_0017f5e0(a->sub, 151, 0, 0.0f, 0.0f);

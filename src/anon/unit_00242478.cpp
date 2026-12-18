@@ -1864,7 +1864,7 @@ void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 u8* func_001d56c8(s32) asm("func_001d56c8");
 u32 YS__MESSAGE__Sprintf(u8*, void*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
-u32 func_00192048(u16) asm("func_00192048");
+u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void func_00192c90(u32, u8*) asm("func_00192c90");
 extern u8 D_00371958[] asm("D_00371958");
 /*TARGET 00244b38*/
@@ -1883,10 +1883,10 @@ void Tz__HEFT__UpdateScore(void) {
     buf = D_0035ed10;
     p = func_001d56c8(8);
     if (((TzRec1d56c8*)p)->kind != 3) {
-        func_00192c90(func_00192048(0xcb9b), buf);
+        func_00192c90(YS__MESSAGE__Get(0xcb9b), buf);
     } else {
         s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371958, ((TzRec1d56c8*)p)->value));
-        func_00192c90(func_00192048(0xcb98), buf + n);
+        func_00192c90(YS__MESSAGE__Get(0xcb98), buf + n);
     }
 }
 }  // namespace n00244b38
@@ -3041,7 +3041,7 @@ void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00139620(void*) asm("func_00139620");
 void func_001395f8(void*) asm("func_001395f8");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa38(void*) asm("func_0023aa38");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
@@ -3082,7 +3082,7 @@ void Tz__HECO__CleateSelInfo(void) {
             func_0028dcc0(o, obj);
             func_00139620(o);
             func_001395f8(o);
-            o->f198 = func_00192048(0xcc0a);
+            o->f198 = YS__MESSAGE__Get(0xcc0a);
             x = func_0023aa18(o->sub);
             y = func_0023aa38(o->sub);
             o = &heco_sel_info.p->o[6 + j];

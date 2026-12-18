@@ -85,7 +85,7 @@ s32 func_002892f8(void*) asm("func_002892f8");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
 void func_00138c10(void*, s32) asm("func_00138c10");
 s32 func_00257140(s32) asm("func_00257140");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_0028b038(void*) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(void*, s32) asm("Tz__ScrollBar__SetPos");
 s32 func_002570a0(s32) asm("func_002570a0");
@@ -149,7 +149,7 @@ void Tz__CmAbility__UpdateSelList(void) {
         func_00138c10(func_002891b8(camp_menu_list_sel, 0), 236);
         func_00138c10(o, func_00257140(0));
         ((DkSpriteMessage*)o)->align_type = 2;
-        ((DkSpriteMessage*)o)->text = func_00192048(0xb372);
+        ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(0xb372);
         return;
     }
     k = func_0028b038(camp_menu_list_sel);
@@ -164,7 +164,7 @@ void Tz__CmAbility__UpdateSelList(void) {
         if (cur != c) {
             u8* p1 = base + i * 436 + 3376;
             func_00138c10(p1, D_00373e20[c]);
-            ((DkSpriteMessage*)p1)->text = func_00192048(D_00373e28[c]);
+            ((DkSpriteMessage*)p1)->text = YS__MESSAGE__Get(D_00373e28[c]);
         }
         cur = cm_ability_work->e[k + 1].b0;
         func_00138c10(func_002891b8(camp_menu_list_sel, i), v = D_00373e18[cur]);

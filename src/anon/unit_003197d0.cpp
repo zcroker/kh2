@@ -550,7 +550,7 @@ u32 YS__VOICE_IOP__dtor(u32 vtObjArg, u32 a1, u32 a2, u32 a3) {
 namespace n00319fb0 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
-void func_0016a358(u32) asm("_Z13func_0016a358j");
+void YS__OBJ__dtor_base(u32) asm("_Z18YS__OBJ__dtor_basej");
 extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
@@ -575,7 +575,7 @@ void big_obj_dtor(u32 self) {  // big_obj_dtor
 
     ((YsVoiceOwner*)voiceOwner)->vt_9bc = addr_D_00350e48();
     YS__VOICE__dtor_base(voiceOwner + 2492);
-    func_0016a358(voiceOwner);
+    YS__OBJ__dtor_base(voiceOwner);
     u32 t = voiceOwner;
     (void)t;
 }

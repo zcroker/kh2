@@ -1145,13 +1145,13 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x00259350: definition moved into src/anon/unit_002588e8.cpp
 
 extern u8* jiminy_main_frame asm("jiminy_main_frame");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 /*TARGET 00275e68*/
 void jm_set_part_message(s32 a) asm("jm_set_part_message");
 void jm_set_part_message(s32 a) {
     dk_obj2d_is_registered(jiminy_main_frame + offsetof(TzJmFrame, item[2]));
     if (a < 0) ((TzJmFrame*)jiminy_main_frame)->item[2].text = 0;
-    else { u8* o = jiminy_main_frame + offsetof(TzJmFrame, item[2]); ((DkSpriteMessage*)o)->text = func_00192048(a); }
+    else { u8* o = jiminy_main_frame + offsetof(TzJmFrame, item[2]); ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(a); }
 }
 }  // namespace n00275e68
 
@@ -1174,7 +1174,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x002621a0: definition moved into src/anon/unit_0025f6b8.cpp
 
 extern u8* jiminy_main_frame asm("jiminy_main_frame");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 struct S275 { u8 pad[408]; s32 v; };
 static inline S275* sub275() { return (S275*)(jiminy_main_frame + offsetof(TzJmFrame, item[3])); }
 /*TARGET 00275f08*/
@@ -1185,7 +1185,7 @@ void func_00275f08(s32 i) {
         ((TzJmFrame*)jiminy_main_frame)->item[3].text = 0;
         return;
     }
-    sub275()->v = func_00192048(i);
+    sub275()->v = YS__MESSAGE__Get(i);
 }
 }  // namespace n00275f08
 
@@ -1194,7 +1194,7 @@ namespace n00275f68 {
 extern u8* jiminy_main_frame asm("jiminy_main_frame");
 void dk_obj2d_is_registered(u8*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 Tz__CmComm__GetPadIcon(s32) asm("Tz__CmComm__GetPadIcon");
-u8* u_tail4_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
+u8* YS__MESSAGE__Get(s32) asm("_Z16YS__MESSAGE__Getjjjj");
 void CmComm_FontIcon(s32, char*, bool) asm("_ZN2Tz6CmComm8FontIconEiPcb");
 s32 CmComm_GetIconMsgSize(void) asm("_ZN2Tz6CmComm14GetIconMsgSizeEv");
 u8* CmComm_CopyMessage(char*, u8*) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
@@ -1212,7 +1212,7 @@ void Tz__Jiminy__SetMainFrameLRMess(s32 a, s32 b) {
         s = ((TzJmFrame*)jiminy_main_frame)->mess_l;
         CmComm_FontIcon(m, s, 1);
         s += CmComm_GetIconMsgSize();
-        CmComm_CopyMessage(s, u_tail4_00192048(a));
+        CmComm_CopyMessage(s, YS__MESSAGE__Get(a));
         ((TzJmFrame*)jiminy_main_frame)->item[0].text = (u32)((TzJmFrame*)jiminy_main_frame)->mess_l;
     }
     if (b < 0) {
@@ -1220,7 +1220,7 @@ void Tz__Jiminy__SetMainFrameLRMess(s32 a, s32 b) {
     } else {
         m = Tz__CmComm__GetPadIcon(2048);
         s = ((TzJmFrame*)jiminy_main_frame)->mess_r;
-        s += MESSAGE_get_size(CmComm_CopyMessage(s, u_tail4_00192048(b)));
+        s += MESSAGE_get_size(CmComm_CopyMessage(s, YS__MESSAGE__Get(b)));
         CmComm_FontIcon(m, s, 1);
         ((TzJmFrame*)jiminy_main_frame)->item[1].text = (u32)((TzJmFrame*)jiminy_main_frame)->mess_r;
     }
@@ -1845,14 +1845,14 @@ s32 Tz_Jiminy_GetFontColorSeqNum(s32 index) {
 namespace n00276c50 {
 // --- 00276c50
 // Tz JmReport DrawMessage
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 Tz__Jiminy__CreateHelp(u32, u8) asm("Tz__Jiminy__CreateHelp");
 u32 JmReport_DrawMessage(s32, u8) asm("_ZN2Tz8JmReport11DrawMessageEjj");
 /*TARGET 00276c50*/
 u32 JmReport_DrawMessage(s32 a, u8 b) asm("_ZN2Tz8JmReport11DrawMessageEjj");
 u32 JmReport_DrawMessage(s32 a, u8 b) {
     u32 p = 0;
-    if (a >= 0) p = func_00192048(a);
+    if (a >= 0) p = YS__MESSAGE__Get(a);
     return Tz__Jiminy__CreateHelp(p, b);
 }
 }  // namespace n00276c50

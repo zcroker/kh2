@@ -14,7 +14,7 @@ struct Tree {
 };
 extern "C" {
 s32 cmp_halfword_triples(void*, void*);
-s32 func_0031b940(Tree*, s32, s32*);
+s32 dk__OctCollFile__matchPolygonKind(Tree*, s32, s32*);
 static inline bool okf(Tree* t, s32* f) {
   if (t->mode == 1) return (*f & t->mask) != t->val;
   return (*f & t->mask) == t->val;

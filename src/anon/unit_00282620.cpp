@@ -157,7 +157,7 @@ s32 func_001a6598(u32) asm("func_001a6598");
 void cmcomm_item_font_icon(u32, char*, s32, s32) asm("cmcomm_item_font_icon");
 s32 func_002595e0(void) asm("func_002595e0");
 void func_002595e8(char*, u32) asm("func_002595e8");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void YS__MESSAGE__Sprintf(char*, char*) asm("YS__MESSAGE__Sprintf");
 u32 func_00259618(u32, char*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
@@ -178,7 +178,7 @@ void Tz__ItemInfo__MakeCommandMsg(GObj* obj, s32 start, s32 n) {
             else arg = func_001a6598(info->h4) == 0;
             cmcomm_item_font_icon(info->b2, p, arg, 1);
             p += func_002595e0();
-            func_002595e8(p, func_00192048(msg));
+            func_002595e8(p, YS__MESSAGE__Get(msg));
         } else {
             func_00192b30(func_00259618(obj->e[idx].id, obj->rows[i].buf, obj->e[idx].b3 != 0));
         }

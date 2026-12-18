@@ -105,7 +105,7 @@ void Tz__UnitLoad__Exit(void)
 // 00292870 (from src/anon/batch_w65.cpp)
 namespace n00292870 {
 s32 get_global_ptr_1dae6c0(void) asm("get_global_ptr_1dae6c0");
-s32 func_00253b18(void) asm("func_00253b18");
+s32 Tz__CMData__GetFreeSize(void) asm("Tz__CMData__GetFreeSize");
 void unitload_clear_table(void) asm("unitload_clear_table");
 extern s32 D_0035f4c8 asm("D_0035f4c8");
 extern s32 D_0035f4cc asm("D_0035f4cc");
@@ -118,7 +118,7 @@ extern s32 D_0035f4d0 asm("D_0035f4d0");
 void unitload_init_buffers(void) asm("unitload_init_buffers");
 void unitload_init_buffers(void) {
     D_0035f4c8 = get_global_ptr_1dae6c0();  // get_global_ptr_1dae6c0
-    D_0035f4cc = func_00253b18();
+    D_0035f4cc = Tz__CMData__GetFreeSize();
     D_0035f4d0 = D_0035f4cc / D_0035f4c0;
     if (D_0035f4d0 > D_0035f4bc) D_0035f4d0 = D_0035f4bc;
     D_0035f4cc = 0;

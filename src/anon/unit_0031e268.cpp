@@ -339,7 +339,7 @@ namespace n0031e690 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__ATTACK_CHECK__dtor(u32) asm("_Z22YS__ATTACK_CHECK__dtorj");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
-void func_0016a358(u32) asm("_Z13func_0016a358j");
+void YS__OBJ__dtor_base(u32) asm("_Z18YS__OBJ__dtor_basej");
 void YS__OBJ_ATTACK__clear(u32) asm("_Z21YS__OBJ_ATTACK__clearj");
 void YS__VOICE_EE__dtor(u32) asm("_Z18YS__VOICE_EE__dtorj");
 extern u32 ys_party_vtable asm("ys_party_vtable");
@@ -379,7 +379,7 @@ void YS__PARTY__dtor(u32 self) {
     }
 
     YS__VOICE_EE__dtor(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -416,7 +416,7 @@ void YS__PARTY__dtor_delete(u32 self) {
     }
 
     YS__VOICE_EE__dtor(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     func_00105110(seOwner);
 }
 }  // namespace n0031e740
@@ -647,7 +647,7 @@ void YS__FRIEND__dtor_delete(u32 self) {
 namespace n0031ea00 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
-void func_0016a358(u32) asm("_Z13func_0016a358j");
+void YS__OBJ__dtor_base(u32) asm("_Z18YS__OBJ__dtor_basej");
 extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
@@ -672,7 +672,7 @@ void func_0031ea00(u32 self) {  // big_obj_dtor
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -700,7 +700,7 @@ void YS__WEAPON__dtor_delete(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
     func_00105110(seOwner);
@@ -809,7 +809,7 @@ void YS__BTLOBJ__dtor(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -840,7 +840,7 @@ void YS__BTLOBJ__dtor_delete(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
     func_00105110(seOwner);
@@ -893,7 +893,7 @@ void YS__NPC__dtor(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -921,7 +921,7 @@ void YS__NPC__dtor_delete(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
     func_00105110(seOwner);
@@ -1029,7 +1029,7 @@ void YS__SAVEPOINT__dtor(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -1057,7 +1057,7 @@ void YS__SAVEPOINT__dtor_delete(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
     func_00105110(seOwner);
@@ -1066,7 +1066,7 @@ void YS__SAVEPOINT__dtor_delete(u32 self) {
 
 // 0031efe0 (gap; copy of 0x003207a0, was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0031efe0 {
-u32 func_0016a358(u32, u32, u32, u32) asm("_Z13func_0016a358jjjj");
+u32 YS__OBJ__dtor_base(u32, u32, u32, u32) asm("_Z18YS__OBJ__dtor_basejjjj");
 extern u8 D_00350388 asm("D_00350388");
 /*TARGET 0031efe0*/
 u32 func_0031efe0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0031efe0");
@@ -1074,7 +1074,7 @@ u32 func_0031efe0(u32 vtWordArg, u32 a1, u32 a2, u32 a3) {
     u32 vtWord = vtWordArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00350388;
     ((VtWord*)vtWord)->vt = r15;
-    u32 (*fp_call4_0016a358)(u32, u32, u32, u32) = func_0016a358;
+    u32 (*fp_call4_0016a358)(u32, u32, u32, u32) = YS__OBJ__dtor_base;
     r2 = fp_call4_0016a358(vtWord, r5, r6, r7);
     return r2;
 }
@@ -1083,7 +1083,7 @@ u32 func_0031efe0(u32 vtWordArg, u32 a1, u32 a2, u32 a3) {
 // 0031f008 (was src/anon/batch_w20.cpp)
 namespace n0031f008 {
 void func_00105110(void*) asm("func_00105110");
-void func_0016a358(void*) asm("func_0016a358");
+void YS__OBJ__dtor_base(void*) asm("YS__OBJ__dtor_base");
 extern void* D_00350388[] asm("D_00350388");
 /*TARGET 0031f008*/
 // 0x002db8a8: definition moved into src/anon/unit_002da040.cpp
@@ -1105,7 +1105,7 @@ void YS__OBJ__dtor_delete(void** p) asm("YS__OBJ__dtor_delete");
 
 void YS__OBJ__dtor_delete(void** p) {
     *p = D_00350388;
-    func_0016a358(p);
+    YS__OBJ__dtor_base(p);
     func_00105110(p);
 }
 }  // namespace n0031f008
@@ -1114,7 +1114,7 @@ void YS__OBJ__dtor_delete(void** p) {
 namespace n0031f040 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
-void func_0016a358(u32) asm("_Z13func_0016a358j");
+void YS__OBJ__dtor_base(u32) asm("_Z18YS__OBJ__dtor_basej");
 extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
@@ -1139,7 +1139,7 @@ void func_0031f040(u32 self) {  // big_obj_dtor
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -1167,7 +1167,7 @@ void YS__STDOBJ__dtor_delete(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
     func_00105110(seOwner);

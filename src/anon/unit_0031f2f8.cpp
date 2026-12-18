@@ -96,7 +96,7 @@ void YS__TREASURE_BOX__dtor(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -124,7 +124,7 @@ void YS__TREASURE_BOX__dtor_delete(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
     func_00105110(seOwner);
@@ -851,7 +851,7 @@ void func_0031fec0(u32 self) {
 
     ((SeOwner*)seOwner)->voice_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -913,7 +913,7 @@ void func_0031ffc0(u32 self) {
     }
 
     YS__VOICE_EE__dtor(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -1166,7 +1166,7 @@ void YS__PIERROT__dtor(u32 self) {
     }
 
     YS__VOICE_EE__dtor(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
 }
@@ -1196,7 +1196,7 @@ void YS__PIERROT__dtor_delete(u32 self) {
     }
 
     YS__VOICE_EE__dtor(seOwner + offsetof(SeOwner, voice_vt));
-    func_0016a358(seOwner);
+    YS__OBJ__dtor_base(seOwner);
     u32 t = seOwner;
     (void)t;
     func_00105110(seOwner);

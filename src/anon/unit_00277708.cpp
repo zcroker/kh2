@@ -33,7 +33,7 @@ void Tz__Select__SetExOffset(u32, s32, s32, s32) asm("Tz__Select__SetExOffset");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
 void func_00139620(u8*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 s32 func_0027aa78(void) asm("func_0027aa78");
 /*TARGET 00277708*/
 s32 Tz__CmAbility__SetupFormSelector(s32 start) asm("Tz__CmAbility__SetupFormSelector");
@@ -56,7 +56,7 @@ s32 Tz__CmAbility__SetupFormSelector(s32 start)
         Tz__Select__SetExOffset(camp_menu_list_sel, j, 0, -1);
         func_00139620(func_002891b8(camp_menu_list_sel, j));
         u8* nd = func_002891b8(camp_menu_list_sel, j);
-        ((DkSpriteMessage*)nd)->text = func_00192048(*tbl);
+        ((DkSpriteMessage*)nd)->text = YS__MESSAGE__Get(*tbl);
         func_001395f8(func_002891b8(camp_menu_list_sel, j++));
     }
     if (!func_0027aa78()) return n;
@@ -67,7 +67,7 @@ s32 Tz__CmAbility__SetupFormSelector(s32 start)
     Tz__Select__SetExOffset(camp_menu_list_sel, j, 0, -1);
     func_00139620(func_002891b8(camp_menu_list_sel, j));
     u8* nd = func_002891b8(camp_menu_list_sel, j);
-    ((DkSpriteMessage*)nd)->text = func_00192048(0xb2ec);
+    ((DkSpriteMessage*)nd)->text = YS__MESSAGE__Get(0xb2ec);
     func_001395f8(func_002891b8(camp_menu_list_sel, j));
     *cm_ability_work |= 0x80;
     return n;

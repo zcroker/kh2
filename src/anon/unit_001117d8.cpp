@@ -1248,12 +1248,12 @@ namespace n00113450 {
 
 // 00106420: moved to src/naka/libkn/memoryallocator.cpp
 
-void func_00113450(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00113450jjjj");
+void friend_obj_set_warp_point(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25friend_obj_set_warp_pointjjjj");
 // 00106108: moved to src/naka/libkn/memoryallocator.cpp
 
 // 00106420: moved to src/naka/libkn/memoryallocator.cpp
 
-void func_00113450(u32 a0, u32 a1, u32 a2, u32 a3) {
+void friend_obj_set_warp_point(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
     r14 = *(u32*)((u32)r5 + (s32)(0));
     r15 = *(u32*)((u32)r14 + (s32)(28));

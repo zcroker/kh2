@@ -675,7 +675,7 @@ void func_00180c38(u32 a0) {
 
 // 00180c88 (src/anon/batch_w34.cpp)
 namespace g59 {
-void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
+void dk__Vsync__init(void) asm("_Z15dk__Vsync__initv");
 void f17f488(s32, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void MISSION_Activate2d(void*) asm("_ZN2YS7MISSION10Activate2dEv");
 void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");

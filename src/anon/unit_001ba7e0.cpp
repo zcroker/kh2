@@ -290,7 +290,7 @@ u1baa58_start::Prm838* bar_find_nth(s32, s32, s32);
 s32 YS__UNITSCRIPT__Start(s32);
 void eff_1dddd0_1971(void*, s32) asm("_Z14ryj__PAX__initjjjj");
 u1baa58_start::Unit838* YS__SELECTOR__SetPauseMode(u8);
-s32 tail4_192048_1971(u16) asm("_Z16u_tail4_00192048jjjj");
+s32 tail4_192048_1971(u16) asm("_Z16YS__MESSAGE__Getjjjj");
 s32 type_is_2_or_25(void);
 void YS__RECOV__Exec(s32);
 u64 iscol_1971(void) asm("_ZNK2YS13MISSION_TABLE12is_colosseumEv");

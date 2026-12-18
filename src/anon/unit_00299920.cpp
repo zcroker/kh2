@@ -32,7 +32,7 @@ namespace n00299920 {
 u8* func_002766d0(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 s32 sel_GetSelectMax(s32) asm("_ZN2Tz6Select12GetSelectMaxEv");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 s32 jm_isFullOpen(void) asm("_ZN2Tz6Jiminy10isFullOpenEv");
@@ -216,7 +216,7 @@ void Tz__JmCollection__SetupSelMess(void) {
         }
         }
         u8* item = func_002891b8(jiminy_list_sel, n);
-        ((DkSpriteMessage*)item)->text = func_00192048(D_00374910[i]);
+        ((DkSpriteMessage*)item)->text = YS__MESSAGE__Get(D_00374910[i]);
         if (show && a) {
             s32 v = b ? D_0037490c : D_00374908;
             func_00138c10(seq + n * 408 + 0xa998, v);

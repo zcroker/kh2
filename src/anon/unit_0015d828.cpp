@@ -39,7 +39,7 @@ void rp_setUVRect(u8*, s32, s32, s32, s32) asm("rectbase_set_uv_rect");
 u32 tbp_alloc(s32) asm("ceil_log2");
 void rect_draw(u8*) asm("rect_sprite_draw_packet_3");
 void rect_draw2(u8*) asm("rect_sprite_draw_packet_2");
-void Panel_ctor(Panel*) asm("func_0031dd50");
+void Panel_ctor(Panel*) asm("dk__GlowPanel__ctor");
 u32 func_00194908_d(void) asm("YS__AREAINFO__IsGlow");
 
 extern "C" {
@@ -47,7 +47,7 @@ void Panel_draw(u8* p);
 void func_0015d8b0(u8* p);
 void dk__Glow__create(void);
 void dk__Glow__on(void);
-void func_0015e038(void);
+void dk__Glow__off(void);
 }
 
 extern "C" {
@@ -179,7 +179,7 @@ void dk__Glow__createArea(void) {
         dk__Glow__on();
         return;
     }
-    func_0015e038();
+    dk__Glow__off();
 }
 
 // 0x15df98 / 0x15dfd8: delete a panel.
@@ -200,7 +200,7 @@ void dk__Glow__on(void) {
     if (o) o->active = 1;
 }
 
-void func_0015e038(void) {
+void dk__Glow__off(void) {
     Panel* o = (Panel*)D_0034b240;
     if (o) o->active = 0;
 }

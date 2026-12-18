@@ -14,7 +14,7 @@ u16* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 u32 func_00257140(s32) asm("func_00257140");
 void func_0028d980(u8*, s32, u32, u32, u32, u32, s32, s32, s32) asm("func_0028d980");
-u32 func_00192048(u16) asm("func_00192048");
+u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00139620(u8*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
@@ -49,7 +49,7 @@ void Tz__CmEquip__SetupTitleAbility(s32 idx) {
     id = YS__ITEM_TABLE__Get(id)[4];
     u8* m = w + 1656;
     func_0028d980(o, idx + 1, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(2), -1, -1, 0);
-    ((CmTitleItem*)o)->field_198 = func_00192048(id);
+    ((CmTitleItem*)o)->field_198 = YS__MESSAGE__Get(id);
     func_0028dcc0(o, w + 1632);
     func_00139620(o);
     func_001395f8(o);

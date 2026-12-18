@@ -37,7 +37,7 @@ namespace n00169f98 {
 void YS__OBJ___OVR_initialize(u8* a0) asm("_Z24YS__OBJ___OVR_initializePh");
 void YS__OBJ___OVR_initialize(u8* a0) {
     if ((((U169Obj*)a0)->flags_588 & 0x20u) == 0) {
-        u32 t2 = bar_find_nth(((U169Obj*)a0)->field_7ac, 3, 0);  // entry_array_find_nth
+        u32 t2 = bar_find_nth(((U169Obj*)a0)->objdata_bar, 3, 0);  // entry_array_find_nth
         D_004f6284 = t2;
         if (t2 != 0) {
             u32 vm_program = ((U169BarEntry*)t2)->vm_program;
@@ -54,7 +54,7 @@ void YS__OBJ___OVR_initialize(u8* a0) {
     }
 
     u32 t7v = ((U169Obj*)a0)->flags_7f8;
-    f32 f0 = ((U169Obj*)a0)->field_55c;
+    f32 f0 = ((U169Obj*)a0)->yaw;
     ((U169Obj*)a0)->first_pos[3] = f0;
     ((U169Obj*)a0)->flags_7f8 = t7v | 0x80u;
 }
@@ -165,7 +165,7 @@ u32 YS__OBJ__get_model_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r5 = (u32)((s32)0u + (4));
     r6 = 0u;
-    r4 = ((U169Obj*)r4)->field_7ac;
+    r4 = ((U169Obj*)r4)->objdata_bar;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
@@ -189,7 +189,7 @@ u32 YS__OBJ__get_texture_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r5 = (u32)((s32)0u + (7));
     r6 = 0u;
-    r4 = ((U169Obj*)r4)->field_7ac;
+    r4 = ((U169Obj*)r4)->objdata_bar;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
@@ -375,10 +375,10 @@ void func_001ddd88(void*) asm("func_001ddd88");
 
 // 00178bf0: moved to src/yasui/libys/player.cpp
 
-void u_call4_0016a358(u32, u32, u32, u32) asm("_Z16u_call4_0016a358jjjj");
+void YS__OBJ__dtor_base(u32, u32, u32, u32) asm("_Z18YS__OBJ__dtor_basejjjj");
 /*TARGET 0016a358*/
-void u_call4_0016a358(u32 objAddr, u32, u32, u32) asm("_Z16u_call4_0016a358jjjj");
-void u_call4_0016a358(u32 objAddr, u32, u32, u32)
+void YS__OBJ__dtor_base(u32 objAddr, u32, u32, u32) asm("_Z18YS__OBJ__dtor_basejjjj");
+void YS__OBJ__dtor_base(u32 objAddr, u32, u32, u32)
 {
     NoTail82 nt;
     u8* o = (u8*)objAddr;
@@ -895,7 +895,7 @@ f32 func_0016ae58(u8* objArg, f32 dirArg) {
         *xyzrot = sp0;
     }
 
-    return ((U169Obj*)obj)->field_55c;
+    return ((U169Obj*)obj)->yaw;
 }
 }  // namespace n0016ae58
 
@@ -1017,7 +1017,7 @@ void YS__OBJ__set_xyzrot(u32 objAddr, u32 src, u32, u32) {
     u8* p = (u8*)objAddr;
     u8* d = (u8*)((U169Obj*)p)->xyzrot;
     if (d != (u8*)src) QCOPY(d, src);
-    ((U169Obj*)p)->field_55c = ((f32*)src)[1];
+    ((U169Obj*)p)->yaw = ((f32*)src)[1];
     ((U169Obj*)p)->flags_7f8 |= 8;
 }
 }  // namespace n0016b070
@@ -1197,7 +1197,7 @@ Vec4* YS__OBJ__get_bone_pos(Vec4* out, f32 s, u32 a, u32 b) {
 // 0016b518 (was src/anon/batch_w13.cpp)
 namespace n0016b518 {
 u8 YS__PARTY__get_bone_matrix_weapon(void*, u32) asm("YS__PARTY__get_bone_matrix_weapon");
-u8 func_0016b558(void*, u32) asm("func_0016b558");
+u8 YS__OBJ__get_collision15_bone_matrix(void*, u32) asm("YS__OBJ__get_collision15_bone_matrix");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 0016b518*/
 // 0x00165ef0: definition moved into src/anon/unit_00165db8.cpp
@@ -1209,15 +1209,15 @@ u8 YS__OBJ__get_bone_matrix_weapon(u8* p, u32 a1, u32 a2) {
     if (((U169Obj*)p)->flags_588 & 4) {
         return YS__PARTY__get_bone_matrix_weapon(p, a1);
     }
-    return func_0016b558(p, a2);
+    return YS__OBJ__get_collision15_bone_matrix(p, a2);
 }
 }  // namespace n0016b518
 
 // 0016b558 (was src/anon/auto80_199_queue.cpp)
 namespace n0016b558 {
 /*TARGET 0016b558*/
-f32 func_0016b558(u32 objArg, u32 outArg) asm("_Z13func_0016b558jj");
-f32 func_0016b558(u32 objArg, u32 outArg) {
+f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) asm("_Z36YS__OBJ__get_collision15_bone_matrixjj");
+f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) {
     u32 outMtx = outArg;
     u32 obj = objArg;
     u8* collision = YS__OBJ__search_collision(objArg, 15, 0xFFFFFFFFu);

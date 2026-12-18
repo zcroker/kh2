@@ -26,10 +26,10 @@ namespace Ti {
         f32 tension;                      // 0x24
         u8 pad_0x28[0x80 - 0x28];
         u8* points;                       // 0x80 32-byte entries
-        u8 field_84;                      // 0x84
+        u8 way;                      // 0x84
         u8 field_85;                      // 0x85
-        u8 field_86;                      // 0x86
-        u8 field_87;                      // 0x87
+        u8 way_locked;                      // 0x86
+        u8 active_path;                      // 0x87
         u32 target;                       // 0x88 object checked by YS__OBJ__is_exist
         s32 field_8c;                     // 0x8c
         const YS::UNIT_DATA_PATH* data;   // 0x90 compared by check_data
@@ -47,9 +47,9 @@ namespace Ti {
     TI_PATH_CHECK(field_1c, 0x1c);
     TI_PATH_CHECK(tension, 0x24);
     TI_PATH_CHECK(points, 0x80);
-    TI_PATH_CHECK(field_84, 0x84);
-    TI_PATH_CHECK(field_86, 0x86);
-    TI_PATH_CHECK(field_87, 0x87);
+    TI_PATH_CHECK(way, 0x84);
+    TI_PATH_CHECK(way_locked, 0x86);
+    TI_PATH_CHECK(active_path, 0x87);
     TI_PATH_CHECK(target, 0x88);
     TI_PATH_CHECK(data, 0x90);
     TI_PATH_CHECK(next, 0x94);

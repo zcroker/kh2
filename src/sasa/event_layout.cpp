@@ -82,11 +82,11 @@ void func_0014a788(u16, u16);
 f32 func_00227c78(u8*);
 void dk__Blur__setBlurRot(s16, f32);
 void dk__Blur__setBlurType(s32);
-void func_0014a7f8(s32);
+void dk__Blur__setEnable(s32);
 void YS__STATUS__StopStart(void);
 void YS__STATUS__StopEnd(void);
 void dk__Glow__on(void);
-void func_0015e038(void);
+void dk__Glow__off(void);
 void screen_effect_start(s32, s32);
 void screen_effect_stop(void);
 }
@@ -300,7 +300,7 @@ void sa__EVENT__set_bin_seq_blur(u8* o) {
         dk__Blur__setBlurType(1);
         a = 1;
     } else a = 0;
-    func_0014a7f8(a);
+    dk__Blur__setEnable(a);
 }
 
 void sa__EVENT__set_bin_seq_obj_pause(u8* cmd) {
@@ -323,7 +323,7 @@ void sa__EVENT__set_bin_seq_glow(u8* cmd) {
     if (c->field_6 == 0) {
         dk__Glow__on();
     } else {
-        func_0015e038();
+        dk__Glow__off();
     }
 }
 

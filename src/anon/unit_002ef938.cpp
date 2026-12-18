@@ -38,7 +38,7 @@ u16 get_region_code(void) {
     return r;
 }
 
-s32 func_002ef9e0(SaveHeader2ef938* h) {
+s32 SysDataKH2__isValidHeader(SaveHeader2ef938* h) {
     s32 r = 0;
     if (h->magic == 0x5332484b && h->region == get_region_code())
         r = h->version == 1;
@@ -47,7 +47,7 @@ s32 func_002ef9e0(SaveHeader2ef938* h) {
 
 s32 SysDataKH2__isGameClear(SaveHeader2ef938* h) {
     s32 r = 0;
-    if (func_002ef9e0(h))
+    if (SysDataKH2__isValidHeader(h))
     {
         u32 t = h->flags & 1;
         r = t != 0;

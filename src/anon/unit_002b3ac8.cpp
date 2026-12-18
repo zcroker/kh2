@@ -826,7 +826,7 @@ struct Obj3;
 void func_00138c10(Obj3*, s32) asm("func_00138c10");
 void func_0028d980(u8*, s32, s32, s32, u32, s32, s32, s32, s32) asm("func_0028d980");
 // mod10_classify_012
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void Tz__CmSLBase__SetupWarningWin(s32 a) asm("Tz__CmSLBase__SetupWarningWin");
 // 0x002aa4a8: definition moved into src/anon/unit_002a99c8.cpp
@@ -858,7 +858,7 @@ void Tz__CmSLBase__SetupWarningWin(s32 code)
             ((DkSprite*)D_0035f654_2b4dd0.p)->sq_num = D_0035f6cc_2b4dd0->t->h4;
         }
         u8* p = D_0035f654_2b4dd0.p;
-        ((DkSpriteMessage*)p)->text = func_00192048(code);
+        ((DkSpriteMessage*)p)->text = YS__MESSAGE__Get(code);
     }
     func_00139620(D_0035f654_2b4dd0.p);
     ((DkSpriteMessage*)D_0035f654_2b4dd0.p)->align_type = 2;
@@ -1026,7 +1026,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 struct S1b5108 { u8 pad[0x198]; void* x198; };
 extern S1b5108* cm_sl_warning_win asm("cm_sl_warning_win");
 extern void* D_0035f6c8 asm("D_0035f6c8");
-char* func_00192048(s32) asm("func_00192048");
+char* YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void hash_with_seed_choice(void*, s32, s32, s32) asm("hash_with_seed_choice");
 /*TARGET 002b5108*/
 // Sets the current message: a non-negative b loads it into D_0035f6c8, otherwise a message string by id.
@@ -1038,7 +1038,7 @@ void Tz__CmSLBase__SetWarningMess(s32 a, s32 b) {
         hash_with_seed_choice(D_0035f6c8, 0x200, a, b);
         cm_sl_warning_win->x198 = D_0035f6c8;
     } else {
-        cm_sl_warning_win->x198 = func_00192048(a);
+        cm_sl_warning_win->x198 = YS__MESSAGE__Get(a);
     }
 }
 }  // namespace n002b5108
@@ -1577,7 +1577,7 @@ struct Line { char f0[8]; char f8[8]; char f10[8]; char f18[32]; };
 s32 func_00105c30(void) asm("func_00105c30");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void dk__Clock__vCountToHMSMS(s32, s32*, s32*, s32*, s32*) asm("dk__Clock__vCountToHMSMS");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_00192b30(s32) asm("func_00192b30");
 s32 func_00192c40(s32, char*) asm("func_00192c40");
 s32 YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
@@ -1626,21 +1626,21 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
         s32 n = r->info.flags;
         Info* info = &r->info;
         if (n == 0) {
-            slot8_store_pair(i, 0, 5, func_00192048(arg0 ? 0x8a9f : 0x8a9d));
+            slot8_store_pair(i, 0, 5, YS__MESSAGE__Get(arg0 ? 0x8a9f : 0x8a9d));
         } else if (n & 0x10) {
             s32 a, b, c, d;
             j = 2;
-            s32 len = func_00192c40(func_00192048(0xcd96), D_0035f65c[i].f8);
+            s32 len = func_00192c40(YS__MESSAGE__Get(0xcd96), D_0035f65c[i].f8);
             Print(D_0035f65c[i].f8 + len, D_00374cf8, r->info.f19);
             slot8_store_pair(i, 0, 0, (s32)D_0035f65c[i].f8);
             len = func_00192b30(YS__MESSAGE__Sprintf(D_0035f65c[i].f18, D_00374d00, r->info.f14));
-            func_002595e8(D_0035f65c[i].f18 + len, func_00192048(0xb7db));
+            func_002595e8(D_0035f65c[i].f18 + len, YS__MESSAGE__Get(0xb7db));
             slot8_store_pair(i, 1, 1, (s32)D_0035f65c[i].f18);
             if (IsLang(one)) {
                 n = D_00374db8[recs[idx].info.f18];
                 if (n > 0) {
                     j = 3;
-                    slot8_store_pair(i, 2, 2, func_00192048(n));
+                    slot8_store_pair(i, 2, 2, YS__MESSAGE__Get(n));
                 }
             }
             if (recs[idx].info.fC) slot8_store_pair(i, j++, 3, recs[idx].info.fC);
@@ -1648,9 +1648,9 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
             s32 ty = IsLang(one) ? 4 : 2;
             slot8_store_pair(i, j++, ty, Print2(D_0035f65c[i].f10, D_00374d08, a, b));
         } else if (n & 0x40) {
-            slot8_store_pair(i, 0, 5, func_00192048(arg0 ? 0x8a9f : 0x8a9e));
+            slot8_store_pair(i, 0, 5, YS__MESSAGE__Get(arg0 ? 0x8a9f : 0x8a9e));
         } else {
-            slot8_store_pair(i, 0, 5, func_00192048(0x8a9a));
+            slot8_store_pair(i, 0, 5, YS__MESSAGE__Get(0x8a9a));
         }
         if (info->flags & 0x10) {
             s32 v;

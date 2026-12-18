@@ -713,7 +713,7 @@ struct U11_SprInfo { u8 pad[40]; u32 f40; };
 U11_SprInfo* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 func_0023c4b8(U11_SprInfo*, u32) asm("func_0023c4b8");
 u32 func_00236ca8(u32, u32) asm("func_00236ca8");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_00138d60(U11_CurObj*, u32, u32, u32, u32, u32, u32) asm("func_00138d60");
 void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
 // Tz::MenuCursor::Create
@@ -722,7 +722,7 @@ void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 spriteNo, u32 sequenceNo, 
     u32 x = func_0023c4b8(func_0023f1b0(sprA), spriteNo);
     u32 y = func_00236ca8(func_0023f1b0(sprA)->f40, sequenceNo);
     u32 z = 0;
-    if (msgId >= 0) z = func_00192048(msgId);
+    if (msgId >= 0) z = YS__MESSAGE__Get(msgId);
     func_00138d60(c, a1, x, y, t1, z, st);
     c->f392 = t2;
     c->f428 = 1;
@@ -905,7 +905,7 @@ u32 MenuUtil::GetFontType(s32 value) {
 
 // 0028de08 (from src/anon/batch_w76.cpp)
 namespace n0028de08 {
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 YS__MESSAGE__get_line_length(u32) asm("YS__MESSAGE__get_line_length");
 s32 func_00105c30(void) asm("func_00105c30");
 extern char D_00374470[] asm("D_00374470");
@@ -918,7 +918,7 @@ u8* Tz__MenuUtil__MakeQuestionStr(u32 id, u8* buf)
     char tmp[32];
     s32 flag = 0;
     u8* p = buf;
-    s32 n = YS__MESSAGE__get_line_length(func_00192048(id));
+    s32 n = YS__MESSAGE__get_line_length(YS__MESSAGE__Get(id));
     if (func_00105c30() == 1 || func_00105c30() == 8) flag = 1;
     if (!flag) n = 5;
     s32 len = func_00192b30(YS__MESSAGE__Sprintf(tmp, D_00374470));

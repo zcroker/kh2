@@ -221,7 +221,7 @@ s32 func_002570a0(s32) asm("func_002570a0");
 s32 func_00257140(s32) asm("func_00257140");
 void func_00138c10(void*, s32) asm("func_00138c10");
 u8* cmability_get_item_entry(s32) asm("cmability_get_item_entry");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s32 YS__MESSAGE__Sprintf(void*, void*, s32) asm("YS__MESSAGE__Sprintf");
 void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 s32 Tz__CmAbility__Cur2AbiltyType(void) asm("Tz__CmAbility__Cur2AbiltyType");
@@ -242,7 +242,7 @@ void Tz__CmAbility__UpdateIndiAbilityList(void) {
     Tz__ScrollBar__SetPos(camp_menu_scroll_bar, func_0028b038(camp_menu_list_sel));
     s32 k = func_002570a0(16);
     func_00138c10(o, func_00257140(0));
-    ((DkSpriteMessage*)o)->text = func_00192048(((CmItemEntry27*)cmability_get_item_entry(k))->field_8);
+    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(((CmItemEntry27*)cmability_get_item_entry(k))->field_8);
     o = w + 2068;
     ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf(w + 0xb170, &D_00373de0, ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_5);
     cmability_split_type_index(func_002570a0(15), &a, &b);
@@ -262,7 +262,7 @@ two:
 go:
     for (k = 0; k < n; k++) {
         func_00138c10(&(((TzCmStatMenu*)w)->list_b + 1)[k], func_00257140(0));
-        (((TzCmStatMenu*)w)->list_b + 1)[k].text = func_00192048(D_00373e60[k != 0]);
+        (((TzCmStatMenu*)w)->list_b + 1)[k].text = YS__MESSAGE__Get(D_00373e60[k != 0]);
     }
 }
 }  // namespace n0027aaa0
@@ -662,7 +662,7 @@ extern u32 cm_top_party_info asm("cm_top_party_info");
 u16* func_0026b850(void) asm("func_0026b850");
 void cmability_split_type_index(u32, s32*, s32*) asm("cmability_split_type_index");
 u32 func_00281140(u32, s32) asm("func_00281140");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 extern s16* cm_ability_work asm("cm_ability_work");
 /*TARGET 0027b5d0*/
 u32 Tz__CmAbility__GetTopSelMessage(void) asm("Tz__CmAbility__GetTopSelMessage");
@@ -678,7 +678,7 @@ u32 Tz__CmAbility__GetTopSelMessage(void) {
         for (s32 i = 0; i < 16; i++) {
             if (i == 6) continue;
             if ((u8)(((*cm_ability_work >> i) ^ 1) & 1)) continue;
-            if (ob == n) { r = func_00192048(i == 7 ? 0xb2ec : v[i]); break; }
+            if (ob == n) { r = YS__MESSAGE__Get(i == 7 ? 0xb2ec : v[i]); break; }
             n++;
         }
     }
@@ -701,7 +701,7 @@ void cmability_split_type_index(s32, s32 *, s32 *) asm("cmability_split_type_ind
 void func_00263a58(s32, s32) asm("_ZN2Tz9CMenuHelp6CreateEib");
 short Tz__CMenuHelp__Create_2(s32, s32) asm("Tz__CMenuHelp__Create_2");
 u8 *cmability_get_item_entry(s32) asm("_Z24cmability_get_item_entryjjjj");
-s32 func_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
+s32 YS__MESSAGE__Get(s32) asm("_Z16YS__MESSAGE__Getjjjj");
 s32 func_00192b30(s32) asm("_ZNK2YS7MESSAGE8get_sizeEv");
 void func_00192c90(s32, s32) asm("_ZNK2YS7MESSAGE3dupEPc");
 s32 Tz__CmAbility__Cur2AbiltyType(void) asm("Tz__CmAbility__Cur2AbiltyType");
@@ -766,8 +766,8 @@ void Tz__CmAbility__UpdateHelpMess(void)
     }
     s2 = func_0028b040(camp_menu_list_sel);
     s0 = ((CmItemEntry27*)cmability_get_item_entry(s2))->field_a;
-    s5 = func_00192b30(func_00192048(s0));
-    s32 h = func_00192048(s0);
+    s5 = func_00192b30(YS__MESSAGE__Get(s0));
+    s32 h = YS__MESSAGE__Get(s0);
     func_00192c90(h, buf);
     Tz__CMenuHelp__Create_2(buf, 1);
   }
@@ -775,8 +775,8 @@ void Tz__CmAbility__UpdateHelpMess(void)
   {
     s2 = func_0028b040(camp_menu_list_sel);
     s0 = D_00373e68[(s2 == 0) ? (0) : (1)];
-    s5 = func_00192b30(func_00192048(s0));
-    func_00192c90(func_00192048(s0), buf);
+    s5 = func_00192b30(YS__MESSAGE__Get(s0));
+    func_00192c90(YS__MESSAGE__Get(s0), buf);
     Tz__CMenuHelp__Create_2(buf, 1);
     if (s2 == 0)
     {
@@ -836,7 +836,7 @@ void Tz__CmAbility__UpdateHelpMess(void)
     j = s2 - 1;
   }
   s0 = *((u16 *) ((t + (j * 8)) + 2));
-  func_002595e8((b + s5) + 0xB1D0, func_00192048(s0));
+  func_002595e8((b + s5) + 0xB1D0, YS__MESSAGE__Get(s0));
 }
 }  // namespace n0027b6b8
 
@@ -851,7 +851,7 @@ s32 Tz__CmAbility__Cur2AbiltyType(void) asm("Tz__CmAbility__Cur2AbiltyType");
 void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index");
 u32 GetItemTbl(s32) asm("_ZN2Tz9CmAbility10GetItemTblEi");
 u8* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
-u8* func_00192048(u16) asm("_Z16u_tail4_00192048jjjj");
+u8* YS__MESSAGE__Get(u16) asm("_Z16YS__MESSAGE__Getjjjj");
 void YS__MESSAGEDRAW__MESSAGEDRAW(u8*, s32, u8*, u32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__draw(u8*, s32, s32, s32) asm("_Z21YS__MESSAGEDRAW__drawjjjj");
 void dk__Sprite__getPosAddOffset(u8*, s32*, s32*) asm("dk__Sprite__getPosAddOffset");
@@ -901,7 +901,7 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
             u8* t = Tz__CmCustom__GetFriendInfo(4, -1);
             u8* seq = o + 24;
             u32 m = ((DkSpriteMessage*)o)->font_size;
-            YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, func_00192048(*(u16*)(t + v * 8 - 8)), m, 1);
+            YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, YS__MESSAGE__Get(*(u16*)(t + v * 8 - 8)), m, 1);
             dk__Sprite__getPosAddOffset(o, &x, &y);
             getSeqActiveXY(o, &w, &h);
             w += GetParamX(seq) + x;

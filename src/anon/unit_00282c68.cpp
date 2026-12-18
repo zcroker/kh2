@@ -51,20 +51,20 @@ void* func_002811b0(u32, u32) asm("func_002811b0");
 s32 item_info_lookup_msg(void*) asm("item_info_lookup_msg");
 void cmcomm_item_font_icon(s32, void*, u32, u32) asm("cmcomm_item_font_icon");
 s32 func_002595e0(void) asm("func_002595e0");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void func_002595e8(void*, u32) asm("func_002595e8");
 /*TARGET 00282cb8*/
 void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n) asm("Tz__ItemInfo__MakeEmptyMsg");
 void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n) {
     if (n < 0) {
-        func_002595e8(p + 4132, func_00192048(0x8448));
+        func_002595e8(p + 4132, YS__MESSAGE__Get(0x8448));
         return;
     }
     s32 idx;
     if (n == 0) idx = item_info_lookup_msg(func_002811b0(((TzItemInfo283*)p)->field_1004, ((TzItemInfo283*)p)->field_100c));
     else idx = D_00374240[n];
     cmcomm_item_font_icon(idx, p + 4132, 0, 1);
-    func_002595e8(p + func_002595e0() + 4132, func_00192048(0x8448));
+    func_002595e8(p + func_002595e0() + 4132, YS__MESSAGE__Get(0x8448));
 }
 }  // namespace n00282cb8
 
@@ -372,7 +372,7 @@ s32 u_call4_00139d78_283(u8*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 void getXY_283(u8*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void resetA_283(u8*) asm("_ZN2dk5Obj2D17resetSeqAlphaOnlyEv");
-u32 u_tail4_00192048_283(u32) asm("_Z16u_tail4_00192048jjjj");
+u32 u_tail4_00192048_283(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 s32 msgcopy_283(u32, s8*) asm("_ZNK2YS7MESSAGE4copyEPc");
 void YS__MESSAGE__Sprintf(s8*, const char*, s32, s32) asm("YS__MESSAGE__Sprintf");
 extern u8* cm_tutorial_work asm("cm_tutorial_work");

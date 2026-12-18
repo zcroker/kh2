@@ -149,8 +149,8 @@ u32 func_002c23d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c23f0 {
 extern "C" void func_00274ee8(u32) asm("_ZN2Tz6Jiminy6WMInitEP9ALLOCATOR");
 void func_00288b18(u32 a0) asm("_Z13func_00288b18j");
-void func_002c23f0() asm("_Z13func_002c23f0v");
-void func_002c23f0() {
+void menu_alloc_and_init() asm("_Z19menu_alloc_and_initv");
+void menu_alloc_and_init() {
     u32 v0 = YS__CACHE_BUFF__FixAlloc(0x00100000u);
     D_00361c08 = v0;
     MENU__CreateAllocator_2(v0, 0x00100000u);
@@ -202,14 +202,14 @@ void Menu_toJiminy(s32 index) {
 namespace n002c24e0 {
 u32 Tz__Jiminy__AreaWorld2JmWorld(...) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void jminfo_get_story_msg_ids(...) asm("jminfo_get_story_msg_ids");
-u32 func_00192048(...) asm("func_00192048");
+u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
 void wm_story_msg_lookup_first(u32 a0) asm("_Z25wm_story_msg_lookup_firstj");
 void wm_story_msg_lookup_first(u32 a0) {
     u32 out0;
     u32 out1;
     u32 v0 = Tz__Jiminy__AreaWorld2JmWorld(a0);
     jminfo_get_story_msg_ids(v0, (u32)&out0, (u32)&out1);
-    func_00192048(out0);
+    YS__MESSAGE__Get(out0);
 }
 }  // namespace n002c24e0
 
@@ -217,14 +217,14 @@ void wm_story_msg_lookup_first(u32 a0) {
 namespace n002c2518 {
 u32 Tz__Jiminy__AreaWorld2JmWorld(...) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void jminfo_get_story_msg_ids(...) asm("jminfo_get_story_msg_ids");
-u32 func_00192048(...) asm("func_00192048");
+u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
 void wm_story_msg_lookup_second(u32 a0) asm("_Z26wm_story_msg_lookup_secondj");
 void wm_story_msg_lookup_second(u32 a0) {
     u32 out0;
     u32 out1;
     u32 v0 = Tz__Jiminy__AreaWorld2JmWorld(a0);
     jminfo_get_story_msg_ids(v0, (u32)&out0, (u32)&out1);
-    func_00192048(out1);
+    YS__MESSAGE__Get(out1);
 }
 }  // namespace n002c2518
 
@@ -246,14 +246,14 @@ u32 landing_entry_count(u32 a0) {
 
 // ---- 002c2598 from src/anon/batch_w36.cpp
 namespace n002c2598 {
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u8* landing_find_entry_by_kind(u32, u8*) asm("landing_find_entry_by_kind");
 u32 landing_nth_entry_name(u32 a, s32 n) asm("landing_nth_entry_name");
 u32 landing_nth_entry_name(u32 a, s32 n) {
     s32 i = 0;
     u8* v = 0;
     while ((v = landing_find_entry_by_kind(a, v)) != 0) {
-        if (i == n) return func_00192048(((WmLandingEntryRec*)v)->field_4);
+        if (i == n) return YS__MESSAGE__Get(((WmLandingEntryRec*)v)->field_4);
         i++;
     }
     return 0;
@@ -263,7 +263,7 @@ u32 landing_nth_entry_name(u32 a, s32 n) {
 // ---- 002c2610 from src/anon/batch_w3724.cpp
 namespace n002c2610 {
 void* landing_find_entry_by_kind(s32, void*) asm("landing_find_entry_by_kind");
-s32 u_tail4(u32) asm("_Z16u_tail4_00192048jjjj");
+s32 u_tail4(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 s32 dk__get_episode_content(s32 a0, s32 n) asm("dk__get_episode_content");
 s32 dk__get_episode_content(s32 a0, s32 n) {
     s32 i = 0;

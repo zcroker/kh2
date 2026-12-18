@@ -178,8 +178,8 @@ void YS__UNIT__ExecTask(void) {
 }
 
 // Deletes every unit, newest first.
-void u_call0_00182d80(void) asm("_Z16u_call0_00182d80v");
-void u_call0_00182d80(void) {
+void YS__UNIT__DeleteAll(void) asm("_Z19YS__UNIT__DeleteAllv");
+void YS__UNIT__DeleteAll(void) {
     for (s32 i = D_0034ed00 - 1; i >= 0; i--) delete &D_01c60588[i];
 }
 

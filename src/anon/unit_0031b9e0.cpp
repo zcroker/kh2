@@ -1925,8 +1925,8 @@ void dk__Exp__dtor_delete(u8* o)
 // 0031daf0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031daf0 {
 /*TARGET 0031daf0*/
-void func_0031daf0(u32 self) asm("_Z13func_0031daf0j");
-void func_0031daf0(u32 self) {
+void dk__RadarMap__ctor(u32 self) asm("_Z18dk__RadarMap__ctorj");
+void dk__RadarMap__ctor(u32 self) {
     u32 s18 = self;
     u32 rect = s18 + 880;
     s32 remaining = 3;
@@ -2059,8 +2059,8 @@ void dk__Radar__dtor(u8* o) {
 // 0031dd50 (was src/anon/auto80_199_queue.cpp)
 namespace n0031dd50 {
 /*TARGET 0031dd50*/
-void func_0031dd50(u32 self) asm("_Z13func_0031dd50j");
-void func_0031dd50(u32 self) {
+void dk__GlowPanel__ctor(u32 self) asm("_Z19dk__GlowPanel__ctorj");
+void dk__GlowPanel__ctor(u32 self) {
     ((DkObj0034b250*)self)->field_4 = 0;
     *(u32*)self = addr_D_0034b250();
 

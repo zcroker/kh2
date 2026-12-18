@@ -40,9 +40,9 @@
 // 0023f5b8 (was src/anon/batch_w3699.cpp)
 namespace n0023f5b8 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 struct O24 { u8 pad[0x20]; u32 v; s32 id;
-  void set(s32 n) { if (n >= 0 && n != id) { u32 r = func_00192048(n); id = n; v = r; } }
+  void set(s32 n) { if (n >= 0 && n != id) { u32 r = YS__MESSAGE__Get(n); id = n; v = r; } }
 };
 void Tz__LayMsg__setMsg_2(O24* o, s32 id) asm("_Z20Tz__LayMsg__setMsg_2i");
 /*TARGET 0023f5b8*/

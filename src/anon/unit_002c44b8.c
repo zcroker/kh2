@@ -52,7 +52,7 @@ void Tz__LightCur__setParent(u8*, s32);
 s32 landing_entry_count(s32);
 s32 func_0023f1b0(u8*);
 s32 func_0023c4b8(s32, s32);
-s32 func_00192048(s32);
+s32 YS__MESSAGE__Get(s32);
 void func_00138d60(u8*, s32, s32, s32, s32, s32, s32);
 void func_001395e8(u8*);
 void func_001395f8(u8*);
@@ -217,7 +217,7 @@ done:
     p->pages = k;
     p->shown = k < 4 ? k : 3;
     s32 res = func_0023c4b8(func_0023f1b0(lay), 1);
-    func_00138d60(pg, 30032, res, p->f13644, 94, func_00192048(19478), 0);
+    func_00138d60(pg, 30032, res, p->f13644, 94, YS__MESSAGE__Get(19478), 0);
     func_001395e8(pg);
     func_001395f8(pg);
     ((DkSpriteMsg44b8*)pg)->field_1b0 = 2;

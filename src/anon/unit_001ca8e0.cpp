@@ -80,11 +80,11 @@ void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u
 
 // ---- 001ca9c0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001ca9c0 {
-u32 func_002cf1b8(u32, u32, u32, u32) asm("_Z13func_002cf1b8jjjj");
+u32 Ti__MiniGame__current_vcall20(u32, u32, u32, u32) asm("_Z29Ti__MiniGame__current_vcall20jjjj");
 u32 minigame_current_call_slot32_thunk(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34minigame_current_call_slot32_thunkjjjj");
 u32 minigame_current_call_slot32_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_002cf1b8)(u32, u32, u32, u32) = func_002cf1b8;
+    u32 (*fp_call4_002cf1b8)(u32, u32, u32, u32) = Ti__MiniGame__current_vcall20;
     r2 = fp_call4_002cf1b8(r4, r5, r6, r7);
     return r2;
 }

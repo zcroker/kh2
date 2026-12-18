@@ -612,8 +612,8 @@ struct Node2e4d30 { V2e4d30 pos; V2e4d30 vel; u8 pad[32]; V2e4d30 force; u8 fixe
 struct Spring2e4d30 { f32 k, damp, rest; };
 struct Rope2e4d30 { u8 hdr[16]; Node2e4d30 n[41]; Spring2e4d30 s[40]; };
 /*TARGET 002e4d30*/
-void func_002e4d30(Rope2e4d30* r) asm("func_002e4d30");
-void func_002e4d30(Rope2e4d30* r)
+void Ti__Cord__apply_forces(Rope2e4d30* r) asm("Ti__Cord__apply_forces");
+void Ti__Cord__apply_forces(Rope2e4d30* r)
 {
     for (s32 i = 0; i < 41; i++) {
         Node2e4d30* n = &r->n[i];
@@ -798,7 +798,7 @@ struct W1962QV {
 struct W1962Pt { W1962QV v0, pos, vel, acc, frc, imp; };
 struct W1962Sys { W1962Pt p[41]; };
 // ---- Ti__Cord__step
-void func_002e4d30(W1962Sys*) asm("func_002e4d30");
+void Ti__Cord__apply_forces(W1962Sys*) asm("Ti__Cord__apply_forces");
 /*TARGET 002e5350*/
 void Ti__Cord__step(W1962Sys* s, f32 t, s32 n) asm("Ti__Cord__step");
 void Ti__Cord__step(W1962Sys* s, f32 t, s32 n) {
@@ -807,7 +807,7 @@ void Ti__Cord__step(W1962Sys* s, f32 t, s32 n) {
     s32 i, j, k2, m;
     for (i = 0; i < n; i++) {
         for (k2 = 0; k2 < 41; k2++) s->p[k2].imp = s->p[k2].frc * k;
-        func_002e4d30(s);
+        Ti__Cord__apply_forces(s);
         for (j = 0; j < 41; j++) {
             W1962Pt* e = &s->p[j]; W1962QV& f = e->imp; W1962QV& p = e->pos; W1962QV& a = e->acc; a = f * 100.0f; e->vel += a * h; p += e->vel * h;
         }

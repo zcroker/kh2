@@ -10,7 +10,7 @@
 // Item table record returned by cmability_get_item_entry.
 struct CmItemEntry27 {
     u8 pad_0x0[8];
-    u16 field_8;            // 0x08 message id (func_00192048)
+    u16 field_8;            // 0x08 message id (YS__MESSAGE__Get)
     u16 field_a;            // 0x0a
 };
 U27A6D8_CHECK(CmItemEntry27, field_8, 0x8);

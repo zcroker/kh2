@@ -549,8 +549,8 @@ void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) {
 namespace n001d48b0 {
 struct Obj { u32 f0; u32 f4; };
 void dk__COMMAND_DRAW__resetSpecialCommandImage(Obj*) asm("dk__COMMAND_DRAW__resetSpecialCommandImage");
-void func_001d48b0(Obj* o) asm("func_001d48b0");
-void func_001d48b0(Obj* o) {
+void YS__SPECIAL_COMMAND__reset(Obj* o) asm("YS__SPECIAL_COMMAND__reset");
+void YS__SPECIAL_COMMAND__reset(Obj* o) {
     if (o->f0 != 0) {
         dk__COMMAND_DRAW__resetSpecialCommandImage(o);
         o->f0 = 0;

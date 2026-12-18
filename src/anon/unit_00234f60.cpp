@@ -26,7 +26,7 @@ extern s32 mcard_slot asm("mcard_slot");
 extern W1697Slot yi_mcard_slot_info[][4] asm("yi_mcard_slot_info");
 extern s32 D_01dae580[2] asm("D_01dae580");
 extern s32 D_01dae588[2] asm("D_01dae588");
-void func_002349e8(void) asm("func_002349e8");
+void YI__MCARD__command_finish(void) asm("YI__MCARD__command_finish");
 s32 sceMcGetSlotMax(s32) asm("sceMcGetSlotMax");
 s32 sceMcSync(s32, s32, s32*) asm("sceMcSync");
 void sceMcGetInfo(s32, s32, s32*, s32*, s32*) asm("sceMcGetInfo");
@@ -89,7 +89,7 @@ void YI__MCARD__command_get_info(void) {
                 }
                 }
             }
-            func_002349e8();
+            YI__MCARD__command_finish();
         }
         break;
     case 3:
@@ -133,7 +133,7 @@ extern s32 D_01dae474 asm("D_01dae474");
 extern s32 mcard_port asm("mcard_port");
 extern s32 mcard_slot asm("mcard_slot");
 extern McSlotS yi_mcard_slot_info[][4] asm("yi_mcard_slot_info");
-void func_002349e8(void) asm("func_002349e8");
+void YI__MCARD__command_finish(void) asm("YI__MCARD__command_finish");
 s32 sceMcSync(s32, s32, s32*) asm("sceMcSync");
 void sceMcGetDir(s32, s32, s32, s32, s32, s32) asm("sceMcGetDir");
 void sceMcFormat(s32, s32) asm("sceMcFormat");
@@ -172,7 +172,7 @@ void func_002351f8(void) {
             mcard_result_info_root = 2;
             yi_mcard_slot_info[mcard_port][mcard_slot].f1c = -1;
         }
-        func_002349e8();
+        YI__MCARD__command_finish();
         break;
     }
 }
@@ -200,7 +200,7 @@ void func_00235398(void) {
             D_01dae440 = 3;
             yi_mcard_slot_info[mcard_port][mcard_slot].f1c = -1;
         }
-        func_002349e8();
+        YI__MCARD__command_finish();
         break;
     }
 }
@@ -222,11 +222,11 @@ void func_00235528(void) {
                 yi_mcard_cmd_step = 3;
             } else {
                 D_01dae444 = 1;
-                func_002349e8();
+                YI__MCARD__command_finish();
             }
         } else {
             D_01dae444 = 0;
-            func_002349e8();
+            YI__MCARD__command_finish();
         }
         break;
     case 3:
@@ -253,11 +253,11 @@ void func_00235638(void) {
                 yi_mcard_cmd_step = 3;
             } else {
                 D_01dae448 = 1;
-                func_002349e8();
+                YI__MCARD__command_finish();
             }
         } else {
             D_01dae448 = 0;
-            func_002349e8();
+            YI__MCARD__command_finish();
         }
         break;
     case 3:
@@ -284,7 +284,7 @@ void func_00235748(void) {
         case -6: mcard_result_change_dir = 3; break;
         default: mcard_result_change_dir = 2; break;
         }
-        func_002349e8();
+        YI__MCARD__command_finish();
         break;
     }
 }
@@ -306,7 +306,7 @@ void func_00235850(void) {
         case -4: D_01dae450 = 2; break;
         default: D_01dae450 = 3; break;
         }
-        func_002349e8();
+        YI__MCARD__command_finish();
         break;
     }
 }
@@ -332,7 +332,7 @@ void func_00235958(void) {
             else if (yi_mcard_sync_result == -5) D_01dae454 = 3;
             else if (yi_mcard_sync_result == -7) D_01dae454 = 7;
             else D_01dae454 = 5;
-            func_002349e8();
+            YI__MCARD__command_finish();
         }
         break;
     case 3:
@@ -358,7 +358,7 @@ void func_00235958(void) {
         yi_mcard_cmd_step++;
         break;
     case 7:
-        if (sceMcSync(1, 0, &yi_mcard_sync_result)) func_002349e8();
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) YI__MCARD__command_finish();
         break;
     }
 }
@@ -381,7 +381,7 @@ void func_00235b40(void) {
         case -6: D_01dae458 = 2; break;
         default: D_01dae458 = 3; break;
         }
-        func_002349e8();
+        YI__MCARD__command_finish();
         break;
     }
 }
@@ -407,7 +407,7 @@ void func_00235c50(void) {
             else if (yi_mcard_sync_result == -5) D_01dae45c = 2;
             else if (yi_mcard_sync_result == -7) D_01dae45c = 7;
             else D_01dae45c = 4;
-            func_002349e8();
+            YI__MCARD__command_finish();
         }
         break;
     case 3:
@@ -432,7 +432,7 @@ void func_00235c50(void) {
         yi_mcard_cmd_step++;
         break;
     case 7:
-        if (sceMcSync(1, 0, &yi_mcard_sync_result)) func_002349e8();
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) YI__MCARD__command_finish();
         break;
     }
 }
@@ -458,7 +458,7 @@ void func_00235e28(void) {
             else if (yi_mcard_sync_result == -5) D_01dae460 = 3;
             else if (yi_mcard_sync_result == -7) D_01dae460 = 4;
             else D_01dae460 = 6;
-            func_002349e8();
+            YI__MCARD__command_finish();
         }
         break;
     case 3:
@@ -484,7 +484,7 @@ void func_00235e28(void) {
         yi_mcard_cmd_step++;
         break;
     case 7:
-        if (sceMcSync(1, 0, &yi_mcard_sync_result)) func_002349e8();
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) YI__MCARD__command_finish();
         break;
     }
 }
@@ -505,14 +505,14 @@ void func_00236010(void) {
         case -4: D_01dae464 = 1; break;
         default: D_01dae464 = 2; break;
         }
-        func_002349e8();
+        YI__MCARD__command_finish();
         break;
     }
 }
 void func_00236110(void) asm("func_00236110");
 void func_00236110(void) {
     D_01dae438.a[11] = ((s32 (*)(s32))D_01dae41c)(yi_mcard_cmd_id) == 0;
-    func_002349e8();
+    YI__MCARD__command_finish();
 }
 }  // namespace n002351f8
 

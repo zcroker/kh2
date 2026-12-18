@@ -179,7 +179,7 @@ u32 func_001a0558(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a0558: definition mo
 
 u32 func_001a0588(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a0588: definition moved into src/anon/unit_0019fb70.cpp
 
-u32 func_001a8678(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a8678: definition moved into src/anon/unit_001a8618.cpp
+u32 YS__TREASURE_BOX__set_opened(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a8678: definition moved into src/anon/unit_001a8618.cpp
 
 u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a8b38: definition moved into src/anon/unit_001a8618.cpp
 

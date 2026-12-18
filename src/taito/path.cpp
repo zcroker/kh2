@@ -159,10 +159,10 @@ void Ti__Path__delete_all() {
 namespace n002cb7a0 {
 void func_002cb7a0(Ti::Path* path, u32 way) asm("_Z13func_002cb7a0jj");
 void func_002cb7a0(Ti::Path* path, u32 way) {
-    if (path->field_86 == 0) {
+    if (path->way_locked == 0) {
         u8 way_u8 = (u8)way;
-        if (path->field_84 != way_u8) {
-            path->field_84 = way_u8;
+        if (path->way != way_u8) {
+            path->way = way_u8;
         }
     }
 }
@@ -192,12 +192,12 @@ Q128* copy_vec4_result(Q128* out, void* a, void* b) {
 namespace n002cb800 {
 u32 Ti__Path__reverse_way(Ti::Path* path) asm("_Z21Ti__Path__reverse_wayj");
 u32 Ti__Path__reverse_way(Ti::Path* path) {
-    if (path->field_86 != 0) {
-        return path->field_84;
+    if (path->way_locked != 0) {
+        return path->way;
     }
 
-    u8 way = (u8)(path->field_84 ^ 1);
-    path->field_84 = way;
+    u8 way = (u8)(path->way ^ 1);
+    path->way = way;
     return way;
 }
 }  // namespace n002cb800
@@ -874,7 +874,7 @@ void func_002ccf98(u32 path) asm("_Z13func_002ccf98j");
 void func_002ccf98(u32 path) {
     u32 path_copy = path;
 
-    if (((Ti::Path*)path)->field_87 == 0) {
+    if (((Ti::Path*)path)->active_path == 0) {
         return;
     }
 
@@ -996,10 +996,10 @@ u8* Ti__Path__CreateActivePath(u32 a, u32 b) asm("Ti__Path__CreateActivePath");
 u8* Ti__Path__CreateActivePath(u32 a, u32 b) {
     Ti::Path* o = (Ti::Path*)func_001050d8(160);
     Ti__Path__ctor((u8*)o, 8.0f);
-    o->field_86 = 0;
+    o->way_locked = 0;
     o->capacity = 32;
     o->points = func_001050d8(1024);
-    o->field_87 = 1;
+    o->active_path = 1;
     Ti__Path__reset_active_path((u8*)o, a, b);
     return (u8*)o;
 }
@@ -1030,7 +1030,7 @@ struct PoolI {
 void Ti__Path__clear_active_path(u8* p) asm("Ti__Path__clear_active_path");
 void Ti__Path__clear_active_path(u8* p) {
     Ti::Path* q = (Ti::Path*)p;
-    if (q->field_87) {
+    if (q->active_path) {
         q->target = 0;
         q->head = 0;
         q->field_1c = -2.0f;
@@ -1832,7 +1832,7 @@ void func_002ce870(Ti::Path* a0, u32 a1) {
     u32 v0 = kn__vrand(2);                        
 
     s32 t6 = (s32)f20;
-    s0->field_84 = (v0 != 0);
+    s0->way = (v0 != 0);
 
     f32 ftmp = (f32)t6;
     f32 frac = f20 - ftmp;

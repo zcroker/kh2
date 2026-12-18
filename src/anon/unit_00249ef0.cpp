@@ -604,7 +604,7 @@ struct MgScore249 { u8 type; u8 pad_0x1[3]; u32 value; };
 MgScore249* func_001d56c8(s32) asm("func_001d56c8");
 u32 YS__MESSAGE__Sprintf(u8*, char*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void func_00192c90(u32, u8*) asm("func_00192c90");
 s32 func_002891e8(u32) asm("func_002891e8");
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
@@ -624,10 +624,10 @@ void Tz__TRTE__CreateScore(void) {
     u8* buf = D_0035ed98.p;
     MgScore249* v = func_001d56c8(10);
     if (v->type != 3) {
-        func_00192c90(func_00192048(0xcb9b), buf);
+        func_00192c90(YS__MESSAGE__Get(0xcb9b), buf);
     } else {
         s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371e98, v->value));
-        func_00192c90(func_00192048(0xcb98), buf + n);
+        func_00192c90(YS__MESSAGE__Get(0xcb98), buf + n);
     }
     if (func_002891e8(trte_top_sel)) return;
     dk__Obj2D__hideGroup(100);

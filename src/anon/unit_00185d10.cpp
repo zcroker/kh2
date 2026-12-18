@@ -168,7 +168,7 @@ void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__OBJ_ATTACK__OBJ_ATTACK(p + 2568, p);
     YS_BTL(p)->field_aa4 = 0;
     YS_BTL(p)->field_aa8 = -1;
-    YS_BTL(p)->field_aac = 0;
+    YS_BTL(p)->tornado_obj = 0;
     new (YS_BTL(p)->field_abc) V3_w1772;
     YS_BTL(p)->prize_count = 0;
     YS_BTL(p)->present_count = 0;
@@ -188,7 +188,7 @@ void YS__BTLOBJ__BTLOBJ(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__OBJ_ATTACK__OBJ_ATTACK(p + 2568, p);
     YS_BTL(p)->field_aa4 = 0;
     YS_BTL(p)->field_aa8 = -1;
-    YS_BTL(p)->field_aac = 0;
+    YS_BTL(p)->tornado_obj = 0;
     new (YS_BTL(p)->field_abc) V3_w1772;
     YS_BTL(p)->prize_count = 0;
     YS_BTL(p)->present_count = 0;
@@ -1692,7 +1692,7 @@ void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32);
 namespace src36 {
 void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32) asm("_Z25YS__BTLOBJ__reset_tornadojjjj");
 void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32) {
-    u32 v = (u32)YS_BTL(a0)->field_aac;
+    u32 v = (u32)YS_BTL(a0)->tornado_obj;
     if (v == 0) return;
     YS__ATTACK_CHECK__unhit(a0 + 2640, v);
 }

@@ -12,7 +12,7 @@ struct YsItemEntry24 {
     u8 flags;               // 0x03 bit 0: flag bit in D_0032f1f0
     u16 field_4;            // 0x04 passed to func_001a67b0
     u8 pad_0x6[2];
-    u16 message_id;         // 0x08 passed to func_00192048
+    u16 message_id;         // 0x08 passed to YS__MESSAGE__Get
     u8 pad_0xa[6];
     u16 command_id;         // 0x10 passed to YS::COMMAND_ELEM::Get
     u16 slot;           // 0x12 index into the flag bits / save_data bytes

@@ -39,7 +39,7 @@ T2b1* func_00294000(s32) asm("func_00294000");
 W2b1* func_002a9d68(void) asm("func_002a9d68");
 void memset(void*, s32, s32) asm("memset");
 s32 func_00276c18(void) asm("func_00276c18");
-void* func_00192048(u32) asm("func_00192048");
+void* YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void func_00192c90(void*, char*) asm("func_00192c90");
 void Tz__MenuUtil__MakeQuestionStr(u32, char*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 /*TARGET 002b1db8*/
@@ -72,7 +72,7 @@ void Tz__JmPuzzle__ChkImageInfo(void) {
         { s32 m = 1 << (i & 15); jm_puzzle_image_info[i].c = (bits[i >> 4] & m) != 0; }
         jm_puzzle_image_info[i].d = (e->b1 & 0xf) != 0;
         jm_puzzle_image_info[i].e = (e->b1 & 0xf0) != 0;
-        if (jm_puzzle_image_info[i].b) func_00192c90(func_00192048(e->id), jm_puzzle_image_info[i].name);
+        if (jm_puzzle_image_info[i].b) func_00192c90(YS__MESSAGE__Get(e->id), jm_puzzle_image_info[i].name);
         else Tz__MenuUtil__MakeQuestionStr(e->id, jm_puzzle_image_info[i].name, 32);
         jm_puzzle_image_info[i].kind = e->b0;
         jm_puzzle_image_info[i].id = e->w4;

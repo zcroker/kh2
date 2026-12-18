@@ -2047,10 +2047,10 @@ extern Obj1b4* ys_limit_instance asm("ys_limit_instance");
 void YS__LIMIT__destroy(Obj1b4*) asm("YS__LIMIT__destroy");
 void YS__LIMIT__dtor2(Obj1b4*) asm("YS__LIMIT__dtor2");
 void func_00105110(void*) asm("func_00105110");
-void u_call0_001b5400(void) asm("_Z16u_call0_001b5400v");
+void YS__LIMIT__DestroyGlobal(void) asm("_Z24YS__LIMIT__DestroyGlobalv");
 /*TARGET 001b5400*/
-void u_call0_001b5400(void) asm("_Z16u_call0_001b5400v");
-void u_call0_001b5400(void) {
+void YS__LIMIT__DestroyGlobal(void) asm("_Z24YS__LIMIT__DestroyGlobalv");
+void YS__LIMIT__DestroyGlobal(void) {
     if (ys_limit_instance) {
         ys_limit_instance->flags |= 0x10;
          // the original reloads the global after the flag store
@@ -2608,7 +2608,7 @@ s32 YS__CHANGEIN__exec(O5cf8* o, void* a1)
     s32 s5 = -1;
     s32 s6 = func_0016a070(o->p4);
     s32 id = ((s32 (*)(u8*))(*(void***)o->p4)[15])(o->p4);
-    s32 s4 = U1B_OBJ(o->p4)->field_7ac_s;
+    s32 s4 = U1B_OBJ(o->p4)->objdata_bar_s;
     switch (id) {
     case 2410: s5 = 5; break;
     case 2420: s5 = 6; break;
@@ -2837,10 +2837,10 @@ static inline __attribute__((always_inline)) bool isB(u32 f) {
 yes: r = true;
 no: return r;
 }
-void u_tail4_001b6298(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("_Z16u_tail4_001b6298jjjj");
+void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("_Z21YS__CHANGEFORM__beginjjjj");
 /*TARGET 001b6298*/
-void u_tail4_001b6298(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("_Z16u_tail4_001b6298jjjj");
-void u_tail4_001b6298(W8021T* t, W8021Owner* o, s32 id, s32 x) {
+void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("_Z21YS__CHANGEFORM__beginjjjj");
+void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     t->owner = o;
     t->id = id;
     t->x = x;

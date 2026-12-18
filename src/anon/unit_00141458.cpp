@@ -462,7 +462,7 @@ struct Tree {
   u8 pad72[208-72]; u8 mode; u8 pad209; u8 b210; u8 b211;
 };
 s32 cmp_halfword_triples(void*, void*) asm("cmp_halfword_triples");
-s32 func_0031b940(Tree*, s32, s32*) asm("func_0031b940");
+s32 dk__OctCollFile__matchPolygonKind(Tree*, s32, s32*) asm("dk__OctCollFile__matchPolygonKind");
 static inline bool okf(Tree* t, s32* f) {
   if (t->mode == 1) return (*f & t->mask) != t->val;
   return (*f & t->mask) == t->val;
@@ -488,7 +488,7 @@ void dk__OctCollFile__selectPolygon(Tree* t, s32 n, void* box, u16* cnt, s32 arg
         TLeaf* lf = &t->leafs[j];
         s32* f = &t->flags[lf->idx];
         if (okf(t, f)) {
-          if (skf(t, f) || func_0031b940(t, arg, f)) {
+          if (skf(t, f) || dk__OctCollFile__matchPolygonKind(t, arg, f)) {
             if (lf->c == 0xffff || cmp_halfword_triples(&t->boxes[lf->c], box)) {
               if (*cnt >= 1023) return;
               t->out[*cnt] = j;
@@ -1016,5 +1016,5 @@ void dk__OctCollFile__createPolygonSe(u8* p) {
 }  // namespace n00142bf8
 
 
-// 0x36aefc: the jump table of func_0031b940's switch is that function's own .rodata now
+// 0x36aefc: the jump table of dk__OctCollFile__matchPolygonKind's switch is that function's own .rodata now
 // (src/anon/batch_w2436.c, a linked unit).

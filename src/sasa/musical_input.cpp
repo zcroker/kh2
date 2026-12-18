@@ -64,7 +64,7 @@ struct W1636Spr {
     struct W1636Score* parent; // 0x18c
     u32 settled;        // 0x190
     u32 field_194;      // 0x194
-    s32 field_198;      // 0x198 (face: gauge size, used by createCircleSize)
+    s32 gauge_max;      // 0x198 (face: gauge size, used by createCircleSize)
 };
 struct W1636Rect { u8 pad[256]; };
 // sa::CIRCLE_MASK_INPUT (0x350 bytes): dk::Obj2D base, a Ft4 and two Rects.
@@ -89,7 +89,7 @@ struct W1636Score {
     W1636Group grp[4];
     W1636Spr face;
     s32 field_156c;     // 0x156c, gauge value
-    s32 count;          // 0x1570, gauge value (field_198 of face minus input, clamped at 0)
+    s32 count;          // 0x1570, gauge value (gauge_max of face minus input, clamped at 0)
     s32 field_1574;     // 0x1574, gauge value
     s32 type;           // 0x1578
     u8 pad157c[4];
@@ -97,7 +97,7 @@ struct W1636Score {
 #define W1636_CHECK(T, f, o) typedef char check_##T##_##f[((unsigned int)&((T*)0)->f == (o)) ? 1 : -1]
 W1636_CHECK(W1636Spr, field_188, 0x188);
 W1636_CHECK(W1636Spr, parent, 0x18c);
-W1636_CHECK(W1636Spr, field_198, 0x198);
+W1636_CHECK(W1636Spr, gauge_max, 0x198);
 W1636_CHECK(W1636Group, r1, 0x140);
 W1636_CHECK(W1636Group, owner, 0x340);
 W1636_CHECK(W1636Group, rings_active, 0x344);
@@ -354,7 +354,7 @@ void sa__MUSICAL_INPUT__createCircle(W1636Score* s, s32 i, u32 z1, u32 z2, f32 x
     f32 rot;
     s32 a, b, c, d, e, f, g;
     W2023_hide(s->grp[i].obj);
-    switch (sa__MUSICAL_INPUT__createCircleSize(s->face.field_198, x, &a, &b, &c, &d, &e, &f, &g, &h, &rot)) {
+    switch (sa__MUSICAL_INPUT__createCircleSize(s->face.gauge_max, x, &a, &b, &c, &d, &e, &f, &g, &h, &rot)) {
     case 0:
         break;
     case 1:
@@ -504,12 +504,12 @@ void sa__MUSICAL_INPUT__setFace(u8* p, u32 show) {
     s->field_188 = 97;
 }
 
-void func_0022ac30(u8* score, s32 v) { ((W1636Score*)score)->face.field_198 = v; }
+void func_0022ac30(u8* score, s32 v) { ((W1636Score*)score)->face.gauge_max = v; }
 void func_0022ac38(u8* score, s32 v) { ((W1636Score*)score)->field_156c = v; }
 void func_0022ac40(u8* score, s32 v) { ((W1636Score*)score)->field_1574 = v; }
 void func_0022ac48(u8* p, s32 v) {
     W1636Score* score = (W1636Score*)p;
-    s32 d = score->face.field_198 - v;
+    s32 d = score->face.gauge_max - v;
     if (d < 0) d = 0;
     score->count = d;
 }

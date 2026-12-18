@@ -393,14 +393,14 @@ void Tz__CMenuHelp__Exit(void) {
 
 // 00263a58 (was src/anon/batch_w21.cpp)
 namespace n00263a58 {
-void* func_00192048(s32) asm("func_00192048");
+void* YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void Tz__CMenuHelp__Create_2(void*, u8) asm("Tz__CMenuHelp__Create_2");
 void Tz_CMenuHelp_Create(s32, bool) asm("_ZN2Tz9CMenuHelp6CreateEib");
 /*TARGET 00263a58*/
 void Tz_CMenuHelp_Create(s32 i, bool b) asm("_ZN2Tz9CMenuHelp6CreateEib");
 void Tz_CMenuHelp_Create(s32 i, bool b) {
     void* p = 0;
-    if (i >= 0) p = func_00192048(i);
+    if (i >= 0) p = YS__MESSAGE__Get(i);
     Tz__CMenuHelp__Create_2(p, b);
 }
 }  // namespace n00263a58

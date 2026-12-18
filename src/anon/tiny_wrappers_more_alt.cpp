@@ -1,6 +1,6 @@
 #include "../common/types.h"
 
-u32 func_00113450(u32, u32, u32, u32);
+u32 friend_obj_set_warp_point(u32, u32, u32, u32);
 u32 YS__TARGET__search_by_kind(u32, u32, u32, u32);
 u32 YS__STDOBJ__start_camera(u32, u32, u32, u32);
 

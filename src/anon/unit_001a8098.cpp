@@ -67,7 +67,7 @@ extern void* ys_player;
 extern u32 D_0032dedc[];
 void sys_table_set_item_stat(void*);
 s32 item_stat_find(u32);
-u32 func_00192048(u32);
+u32 YS__MESSAGE__Get(u32);
 u32 func_0016a070(void*);
 s32 YS__ITEM__WhereGet(u32, u32, u32);
 void YS__ITEM__Get(u32, s32, u32);

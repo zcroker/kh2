@@ -309,12 +309,12 @@ void YS__ATTACK__Init(void) {
 
 // 0018d790 (from src/anon/batch_w47.cpp)
 namespace n0018d790 {
-void u_call0_0018d790(void) asm("_Z16u_call0_0018d790v");
+void YS__ATTACK__Exit(void) asm("_Z16YS__ATTACK__Exitv");
 struct O18d { void** vt; u8 pad[188]; O18d* next; };
 extern O18d* ys_attack_list asm("ys_attack_list");
 extern u8 D_01c60ce0 asm("D_01c60ce0");
 static inline O18d* Next18d(O18d* n) { if (!n) return ys_attack_list; return n->next; }
-void u_call0_0018d790(void) {
+void YS__ATTACK__Exit(void) {
     O18d* o = Next18d(0);
     O18d* it = o;
     while (o) {

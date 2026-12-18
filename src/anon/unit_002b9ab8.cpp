@@ -49,10 +49,10 @@ void SE_BANK__setFieldMode(u8*) asm("SE_BANK__setFieldMode");
 void SE_BANK__clearField(u8*) asm("SE_BANK__clearField");
 void se_bank_reset_slots_2_3(void) asm("se_bank_reset_slots_2_3");
 void sound_global_pair_clear(void) asm("sound_global_pair_clear");
-void u_tail0_002b9ad0(void) asm("_Z16u_tail0_002b9ad0v");
+void SOUND__resetState(void) asm("_Z17SOUND__resetStatev");
 /*TARGET 002b9ad0*/
-void u_tail0_002b9ad0(void) asm("_Z16u_tail0_002b9ad0v");
-void u_tail0_002b9ad0(void)
+void SOUND__resetState(void) asm("_Z17SOUND__resetStatev");
+void SOUND__resetState(void)
 {
     ssl_cmd50(0);
     ssl_set_output_mode(1);
@@ -101,7 +101,7 @@ namespace n002b9bd0 {
 void SslInit(u32) asm("SslInit");
 void SE3D__init(void) asm("SE3D__init");
 void TRANSFER__init(void) asm("TRANSFER__init");
-void func_002b9ad0(void) asm("func_002b9ad0");
+void SOUND__resetState(void) asm("SOUND__resetState");
 void SOUND__initCommonSe(void) asm("SOUND__initCommonSe");
 void sound_iop_buffer_init(void) asm("sound_iop_buffer_init");
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
@@ -113,7 +113,7 @@ void sound_system_init(u32, u32, u32, u32) {
     SslInit(0);
     SE3D__init();
     TRANSFER__init();
-    func_002b9ad0();
+    SOUND__resetState();
     SOUND__initCommonSe();
     sound_iop_buffer_init();
     func_00102788(D_0032b91c, 0, 0x7a12a, func_002b9c60);
@@ -125,7 +125,7 @@ namespace n002b9c30 {
 u32 SE3D__init() asm("_Z10SE3D__initv");
 u32 func_002bbe30() asm("_Z13func_002bbe30v");
 u32 SslInit(u32, u32, u32, u32) asm("_Z7SslInitjjjj");
-u32 func_002b9ad0() asm("_Z13func_002b9ad0v");
+u32 SOUND__resetState() asm("_Z17SOUND__resetStatev");
 /*TARGET 002b9c30*/
 // 0x00224b60: definition moved into src/anon/unit_00224780.cpp
 
@@ -138,7 +138,7 @@ u32 SOUND__softResetInit(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = SslInit(r4, r5, r6, r7);
     r2 = func_002bbe30();
     r2 = SE3D__init();
-    return func_002b9ad0();
+    return SOUND__resetState();
 }
 }  // namespace n002b9c30
 

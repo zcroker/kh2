@@ -8,7 +8,7 @@ u32 kn__Motion__dtor_base(u32, u32, u32, u32);  // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32);  // set_vtbl_347c00
 u32 vif1_packet_buffer_get_current(u32, u32, u32, u32);
 u32 dk_obj2d_is_registered(u32, u32, u32, u32);
-u32 func_0016a358(u32, u32, u32, u32);
+u32 YS__OBJ__dtor_base(u32, u32, u32, u32);
 u32 func_0016cb88(u32, u32, u32, u32);
 u32 func_00181500(u32, u32, u32, u32);
 u32 pool_alloc(u32, u32, u32, u32);
@@ -40,14 +40,14 @@ u32 YS__MISSION_GAUGE__destroy(u32, u32, u32, u32);
 u32 func_001d2210(u32, u32, u32, u32);
 u32 func_001d3f80(u32, u32, u32, u32);
 u32 is_halfword42_zero(u32, u32, u32, u32);  // is_halfword42_zero
-u32 func_001d48b0(u32, u32, u32, u32);
+u32 YS__SPECIAL_COMMAND__reset(u32, u32, u32, u32);
 u32 YS__JIGSAW__is_get(u32, u32, u32, u32);
 extern "C" u32 func_00228378(u32, u32, u32, u32) asm("_ZN2sa5EVENT16isSceneEventExecEv");
-u32 func_00236c38(u32, u32, u32, u32);
+u32 YI__IMAGE_FREEZE__free_images(u32, u32, u32, u32);
 u32 func_00237238(u32, u32, u32, u32);
 u32 YI__SEQUENCE__dtor_base(u32, u32, u32, u32);  // set_vtbl_36eb28_then_call
 u32 func_0023aa98(u32, u32, u32, u32);
-u32 func_0023c300(u32, u32, u32, u32);
+u32 YI__LAYOUT__free_sequences(u32, u32, u32, u32);
 u32 layfile_release(u32, u32, u32, u32);
 u32 func_00242708(u32, u32, u32, u32);
 u32 func_00242ea8(u32, u32, u32, u32);
@@ -56,10 +56,10 @@ u32 cmtop_any_obj_exists(u32, u32, u32, u32);
 u32 cmtop_any_list_obj_exists(u32, u32, u32, u32);
 u32 func_00281340(u32, u32, u32, u32);
 u32 Tz__Mg2DTron__dtor(u32, u32, u32, u32);
-u32 func_002908f0(u32, u32, u32, u32);
+u32 Tz__MenuFile__free(u32, u32, u32, u32);
 u32 transfer_is_busy(u32, u32, u32, u32);
 u32 Ti__MiniGame__dtor_base(u32, u32, u32, u32);
-u32 func_002cf1b8(u32, u32, u32, u32);
+u32 Ti__MiniGame__current_vcall20(u32, u32, u32, u32);
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32);
 u32 func_002d0f38(u32, u32, u32, u32);
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32, u32, u32, u32);
@@ -67,8 +67,8 @@ u32 set_vtbl_362d20(u32, u32, u32, u32);  // set_vtbl_362d20
 u32 Ts__TRINITY_SHOT_EFFECT__main(u32, u32, u32, u32);
 u32 func_002ed830(u32, u32, u32, u32);
 u32 func_002eec58(u32, u32, u32, u32);
-u32 func_002ef9e0(u32, u32, u32, u32);
-u32 func_002efc10(u32, u32, u32, u32);
+u32 SysDataKH2__isValidHeader(u32, u32, u32, u32);
+u32 SysDataCOM__isValidHeader(u32, u32, u32, u32);
 u32 func_002efc70(u32, u32, u32, u32);
 u32 sceVu0CopyMatrix(u32, u32, u32, u32);
 u32 sceCdSearchFile(u32, u32, u32, u32);
@@ -86,15 +86,15 @@ u32 func_0031ffc0(u32, u32, u32, u32);
 u32 func_003216c8(u32, u32, u32, u32);
 u32 func_00321cb0(u32, u32, u32, u32);
 u32 func_001128d0(u32, u32, u32, u32);
-u32 func_0014a7f8(u32, u32, u32, u32);
-u32 func_0016b558(u32, u32, u32, u32);
+u32 dk__Blur__setEnable(u32, u32, u32, u32);
+u32 YS__OBJ__get_collision15_bone_matrix(u32, u32, u32, u32);
 u32 YS__VM__call_pc(u32, u32, u32, u32);
 u32 YS__OBJENTRY__ReadRequestSub(u32, u32, u32, u32);
 u32 YS__UNIT__UNIT(u32, u32, u32, u32);
 u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32);
-u32 func_00192048(u32, u32, u32, u32);
+u32 YS__MESSAGE__Get(u32, u32, u32, u32);
 u32 YS__OBJ__show_shadow(u32, u32, u32, u32);
-u32 func_001b6298(u32, u32, u32, u32);
+u32 YS__CHANGEFORM__begin(u32, u32, u32, u32);
 u32 YS__OBJ__attach(u32, u32, u32, u32);
 u32 YS__MISSION__init_mission2d(u32, u32, u32, u32);
 u32 func_00290a60(u32, u32, u32, u32);
@@ -521,7 +521,7 @@ u32 cana_msg_cursor_exists(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00252000: defi
 
 u32 func_002520f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002520f0: definition moved into src/anon/unit_00250fb8.cpp
 
-u32 func_00253b18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00253b18: definition moved into src/anon/unit_002530c8.cpp
+u32 Tz__CMData__GetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00253b18: definition moved into src/anon/unit_002530c8.cpp
 
 u32 func_002595b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002595b8: definition moved into src/anon/unit_002588e8.cpp
 

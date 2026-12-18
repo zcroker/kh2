@@ -465,7 +465,7 @@ void func_0028d980(Item26c*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0
 void func_00138c68(Item26c*, s32, s32) asm("func_00138c68");
 void func_0028dcc0(Item26c*, void*) asm("func_0028dcc0");
 void Tz__CmParty__MakeInOutMemberName(void) asm("Tz__CmParty__MakeInOutMemberName");
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 s32 func_00293bc0(void) asm("func_00293bc0");
 s32 YS__MEMBER__is_fix(s32, s32) asm("YS__MEMBER__is_fix");
 s32 func_001a8c10(s32, s32) asm("func_001a8c10");
@@ -503,7 +503,7 @@ void cmparty_setup_member_change_confirm(void)
     cm_party_work->items[1].f198.b = (Big26c*)cm_party_work->b;
     if (D_0035eeb8 == 2) {
         Item26c* p = &cm_party_work->items[2];
-        p->f198.v = func_00192048(0xcc69);
+        p->f198.v = YS__MESSAGE__Get(0xcc69);
     } else {
         s32 h = func_00293bc0();
         for (i = 0; i < 4; i++) {
@@ -512,7 +512,7 @@ void cmparty_setup_member_change_confirm(void)
                 u16 id = D_00373858[k];
                 if (k == 15) id = YS__SUMMON_TABLE__has_any() ? 0xcc9f : id;
                 Item26c* p = &D_f0f4b->items[2];
-                p->f198.v = func_00192048(id);
+                p->f198.v = YS__MESSAGE__Get(id);
             }
         }
     }
@@ -1115,7 +1115,7 @@ extern u8* D_0035f104 asm("D_0035f104");
 extern u32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f100 asm("D_0035f100");
 void func_0028d980(u8*, u32, s32, s32, u32, u32, s32, s32, s32) asm("func_0028d980");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 /*TARGET 0026e140*/
 void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) asm("Tz__Selector__CreateSeq");
 void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) {
@@ -1123,7 +1123,7 @@ void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) {
     func_0028d980(D_0035f104 + i * 436, tz_menu_priority, 0, 0, D_0035f100, b, -1, -1, 0);
     if (c >= 0) {
         u8* e = D_0035f104 + i * 436;
-        ((DkSpriteMessage*)e)->text = func_00192048(c);
+        ((DkSpriteMessage*)e)->text = YS__MESSAGE__Get(c);
     }
 }
 }  // namespace n0026e140

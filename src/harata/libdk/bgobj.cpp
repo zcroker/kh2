@@ -54,11 +54,11 @@ void func_0015f7f0(BgObjData* o, u32 bop, const QWord& a, const QWord& b, const 
     dk__BgObj__ctor_a(o, 0, bop, a, b, c, task_prio, -1, 0, 0, 0);
     o->vt = dk_sky_vtable;
     if (!gfx_slot) {
-        o->field_1c8 |= 2;
-        o->field_1d0[2] = 0x80;
-        o->field_1d0[1] = 0x80;
-        o->field_1d0[0] = 0x80;
-        o->field_1d0[3] = 0xff;
+        o->gfx_flags |= 2;
+        o->gfx_color[2] = 0x80;
+        o->gfx_color[1] = 0x80;
+        o->gfx_color[0] = 0x80;
+        o->gfx_color[3] = 0xff;
     }
     state_set_slot(&o->gfx, gfx_slot);
     o->ents = 0;
@@ -70,11 +70,11 @@ void dk__Sky__Sky(BgObjData* o, u32 bop, const QWord& a, const QWord& b, const Q
     dk__BgObj__ctor_a(o, 0, bop, a, b, c, task_prio, -1, 0, 0, 0);
     o->vt = dk_sky_vtable;
     if (!gfx_slot) {
-        o->field_1c8 |= 2;
-        o->field_1d0[2] = 0x80;
-        o->field_1d0[1] = 0x80;
-        o->field_1d0[0] = 0x80;
-        o->field_1d0[3] = 0xff;
+        o->gfx_flags |= 2;
+        o->gfx_color[2] = 0x80;
+        o->gfx_color[1] = 0x80;
+        o->gfx_color[0] = 0x80;
+        o->gfx_color[3] = 0xff;
     }
     state_set_slot(&o->gfx, gfx_slot);
     o->ents = 0;
@@ -143,7 +143,7 @@ struct Obj {
     u8 pad436[12];
     void* gfx;              // 448
     u8 pad452[4];
-    u32 field_1c8;               // 456
+    u32 gfx_flags;               // 456
     u8 pad460[32];
     u32 field_1ec;               // 492
     u8 pad496[4];
@@ -239,7 +239,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 bop, u32 kind, QWord pos, QWord rot, QWord sc
         SetColor(o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         dk__BgObj__setColor(o, 128, 128, 128);
     }
-    if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
+    if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->gfx_flags |= 8;
     if (motion_id != -1) {
         void* e = entry_get_80(dk_bgobj_map_file, kind);
         if (e) {
@@ -329,7 +329,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 bop, u32 kind, QWord pos, QWord rot, QWord sc
         SetColor(o->color, l.rgb[0], l.rgb[1], l.rgb[2], 128);
         dk__BgObj__setColor(o, 128, 128, 128);
     }
-    if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
+    if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->gfx_flags |= 8;
     if (motion_id != -1) {
         void* e = entry_get_80(dk_bgobj_map_file, kind);
         if (e) {

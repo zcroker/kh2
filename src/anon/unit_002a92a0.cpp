@@ -173,7 +173,7 @@ void memset(void *, s32, s32) asm("_Z6memsetjjjj");
 void func_00138c10(void *, s32) asm("_ZN2dk6Sprite6setNumEi");
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 s32 func_002954e0(s32) asm("_ZN2Tz10JmWorldSel11isWorldOpenEi");
-s32 func_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
+s32 YS__MESSAGE__Get(s32) asm("_Z16YS__MESSAGE__Getjjjj");
 s32 Tz__MenuUtil__MakeQuestionStr(s32, void *, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 s32 jmquest_is_quest_active(s32) asm("jmquest_is_quest_active");
 W1610Rec *obj_type8_entry(s32) asm("obj_type8_entry");
@@ -215,7 +215,7 @@ void Tz__JmQuest__UpdateList(void)
       h = (new_var = Tz__JmWorldSel__GetId2WorldName(a, 1));
       if (func_002954e0(a))
       {
-        s->h = func_00192048(h);
+        s->h = YS__MESSAGE__Get(h);
       }
       else
       {
@@ -229,7 +229,7 @@ void Tz__JmQuest__UpdateList(void)
       h = jm_quest_work->e[idx + i].c;
       if (jmquest_is_quest_active(h))
       {
-        s->h = func_00192048(h);
+        s->h = YS__MESSAGE__Get(h);
       }
       else
       {
@@ -252,12 +252,12 @@ void Tz__JmQuest__UpdateList(void)
       {
         if (s)
         {
-          a = func_00192048(h);
+          a = YS__MESSAGE__Get(h);
           s->h = a;
         }
         else
         {
-          a = func_00192048(h);
+          a = YS__MESSAGE__Get(h);
           s->h = a;
         }
       }

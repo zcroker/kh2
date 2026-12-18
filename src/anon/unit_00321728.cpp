@@ -85,7 +85,7 @@ void YS__CROWD_N_MU060__dtor(u32 self) {
 
     ((Obj3503e0*)obj)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(obj + 2492);
-    func_0016a358(obj);
+    YS__OBJ__dtor_base(obj);
     u32 t = obj;
     (void)t;
 }
@@ -113,7 +113,7 @@ void YS__CROWD_N_MU060__dtor_delete(u32 self) {
 
     ((Obj3503e0*)obj)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(obj + 2492);
-    func_0016a358(obj);
+    YS__OBJ__dtor_base(obj);
     u32 t = obj;
     (void)t;
     func_00105110(obj);
@@ -190,7 +190,7 @@ void YS__JIGSAWPIECE__dtor(u32 self) {
 
     ((Obj3503e0*)obj)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(obj + 2492);
-    func_0016a358(obj);
+    YS__OBJ__dtor_base(obj);
     u32 t = obj;
     (void)t;
 }
@@ -218,7 +218,7 @@ void YS__JIGSAWPIECE__dtor_delete(u32 self) {
 
     ((Obj3503e0*)obj)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(obj + 2492);
-    func_0016a358(obj);
+    YS__OBJ__dtor_base(obj);
     u32 t = obj;
     (void)t;
     func_00105110(obj);
@@ -385,7 +385,7 @@ void YS__CROWDOBJ__dtor(u32 self) {
 
     ((Obj3503e0*)obj)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(obj + 2492);
-    func_0016a358(obj);
+    YS__OBJ__dtor_base(obj);
     u32 t = obj;
     (void)t;
 }
@@ -413,7 +413,7 @@ void YS__CROWDOBJ__dtor_delete(u32 self) {
 
     ((Obj3503e0*)obj)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(obj + 2492);
-    func_0016a358(obj);
+    YS__OBJ__dtor_base(obj);
     u32 t = obj;
     (void)t;
     func_00105110(obj);

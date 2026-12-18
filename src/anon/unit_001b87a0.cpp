@@ -548,7 +548,7 @@ u32 YS__OBJ__ExecAllTask(void) {
 namespace n001b92f8 {
 typedef void (*VFn)(void*);
 void YS__OBJ__DetachAll(void) asm("YS__OBJ__DetachAll");
-void func_001b5400(void) asm("func_001b5400");
+void YS__LIMIT__DestroyGlobal(void) asm("YS__LIMIT__DestroyGlobal");
 void TASK_MANAGER__destroy(u32) asm("TASK_MANAGER__destroy");
 extern u8* ys_obj_list asm("ys_obj_list");
 extern u32 D_00351214 asm("D_00351214");
@@ -559,7 +559,7 @@ static inline U1b87a0Obj* b9next(U1b87a0Obj* n) {
 void YS__OBJ__ExecAllTaskFinalizer(void) asm("YS__OBJ__ExecAllTaskFinalizer");
 void YS__OBJ__ExecAllTaskFinalizer(void) {
     YS__OBJ__DetachAll();
-    func_001b5400();
+    YS__LIMIT__DestroyGlobal();
     U1b87a0Obj* n = 0;
     while ((n = b9next(n))) {
         if (!(n->flags_108 & 0x80000)) (*(VFn*)(n->vt_bytes + 40))(n);
@@ -1103,13 +1103,13 @@ struct W93Ob { W93ObVt* vt; u8 pad[264 - 4]; u32 flags; u8 p2[768 - 268]; u8 f76
 void YS__PRIZE__ClearAll(void) asm("YS__PRIZE__ClearAll");
 void YS__PRIZEBOX__ClearAll(void) asm("YS__PRIZEBOX__ClearAll");
 void YS__OBJ__DetachAll(void) asm("YS__OBJ__DetachAll");
-void func_001b5400(void) asm("func_001b5400");
+void YS__LIMIT__DestroyGlobal(void) asm("YS__LIMIT__DestroyGlobal");
 void YS__CHANGEIN__Stop(void) asm("YS__CHANGEIN__Stop");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 void YS__SUMMON__Stop(void) asm("YS__SUMMON__Stop");
 void YS__MAGIC__ClearAll(void) asm("YS__MAGIC__ClearAll");
 void func_001ba740(void) asm("func_001ba740");
-void func_0018d790(void) asm("func_0018d790");
+void YS__ATTACK__Exit(void) asm("YS__ATTACK__Exit");
 void func_001d6c58(void) asm("func_001d6c58");
 extern W93Ob* ys_obj_list asm("ys_obj_list");
 extern u8 D_0036dbd8[] asm("D_0036dbd8");
@@ -1123,9 +1123,9 @@ void YS__OBJ__LeaveAll(s32 lim) asm("YS__OBJ__LeaveAll");
 void YS__OBJ__LeaveAll(s32 lim)
 {
     W93Ob* o = 0;
-    YS__PRIZE__ClearAll(); YS__PRIZEBOX__ClearAll(); YS__OBJ__DetachAll(); func_001b5400();
+    YS__PRIZE__ClearAll(); YS__PRIZEBOX__ClearAll(); YS__OBJ__DetachAll(); YS__LIMIT__DestroyGlobal();
     YS__CHANGEIN__Stop(); YS__CHANGEFORM__End(); YS__SUMMON__Stop(); YS__MAGIC__ClearAll();
-    func_001ba740(); func_0018d790(); func_001d6c58();
+    func_001ba740(); YS__ATTACK__Exit(); func_001d6c58();
     while ((o = W93Next(o))) {
         if (o->flags & 0x80000) continue;
         if (o->vt->prio(o) >= lim) {

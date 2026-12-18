@@ -1039,7 +1039,7 @@ extern u32 ys_status_flags asm("ys_status_flags");
 void func_001a1c90(u8*, s32, s32) asm("func_001a1c90");
 s32 func_001d6d88(void) asm("func_001d6d88");
 u8* YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_001c11a8(s32) asm("func_001c11a8");
 void skateboard_player_ctor(u8* o, u32 a, s32 kind) asm("skateboard_player_ctor");
 void skateboard_player_ctor(u8* o, u32 a, s32 kind)
@@ -1059,7 +1059,7 @@ void skateboard_player_ctor(u8* o, u32 a, s32 kind)
     }
     if (kind == 6) {
         u8* r = YS__SELECTOR__SetPauseMode(29);                               
-        ((Ys1cfPause*)r)->field_18 = func_00192048(0xc44f);
+        ((Ys1cfPause*)r)->field_18 = YS__MESSAGE__Get(0xc44f);
     } else {
         func_001c11a8(29);
     }
@@ -1070,7 +1070,7 @@ void skateboard_player_ctor(u8* o, u32 a, s32 kind)
 namespace n001d0980 {
 void YS__PLAYER__ctor_b(void*, s32, s32) asm("YS__PLAYER__ctor_b");
 s32 func_00181978() asm("func_00181978");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_001a1c90(void*, s32, s32) asm("func_001a1c90");
 u8* YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 void func_001c11a8(s32) asm("func_001c11a8");
@@ -1100,7 +1100,7 @@ void YS__SORA__SORA(u8* p, s32 a1, s32 a2) {
     }
     if (a2 == 6) {
         u8* q = YS__SELECTOR__SetPauseMode(0x1D);
-        ((Ys1cfPause*)q)->field_18 = func_00192048(0xC44F);
+        ((Ys1cfPause*)q)->field_18 = YS__MESSAGE__Get(0xC44F);
         return;
     }
     func_001c11a8(0x1D);

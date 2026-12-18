@@ -17,7 +17,7 @@ W1610Bs* func_00257770(void);
 s32 func_0028b038(s32);
 void func_0028be78(s32, s32);
 void func_00138c10(void*, s32);
-s32 func_00192048(u16);
+s32 YS__MESSAGE__Get(u16);
 s32 func_0023aa78(void*);
 s32 func_0023aa98(void*);
 void func_00138c78(void*, s32*, s32*);
@@ -46,7 +46,7 @@ void Tz__CmConfig__UpdateList(void) {
         }
     }
     for (j = 0; j < count; j++) {
-        b->lb[j].v = func_00192048(D_00373f10[idx + j].id);
+        b->lb[j].v = YS__MESSAGE__Get(D_00373f10[idx + j].id);
     }
     for (j = 0; j < count; j++) {
         s32 r = idx + j;
@@ -63,7 +63,7 @@ void Tz__CmConfig__UpdateList(void) {
             func_00138c68(c, w * k, y);
             u16 id;
             if (r != count) id = D_00373f10[r].ids[k]; else id = D_00373f10[r].ids[cm_config_work[r]];
-            c->txt = func_00192048(id);
+            c->txt = YS__MESSAGE__Get(id);
             c->h = h;
             c->z = 0;
         }

@@ -334,7 +334,7 @@ void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void func_001395f8(void*) asm("func_001395f8");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void func_0028af28(void*, s32) asm("func_0028af28");
 s32 func_001041c0(void) asm("func_001041c0");
 void func_0028b1b0(void*, s32) asm("func_0028b1b0");
@@ -376,7 +376,7 @@ void func_0027f4a8(void) {
             x += h;
             func_001395f8((E*)((u8*)D_0035f25c.p + off));
             e = (E*)((u8*)D_0035f25c.p + off);
-            e->f408 = func_00192048(D_00374158[c / 2][j]);
+            e->f408 = YS__MESSAGE__Get(D_00374158[c / 2][j]);
             ((E*)((u8*)D_0035f25c.p + off))->f432 = 2;
             c++;
             off += 436;
@@ -713,14 +713,14 @@ namespace Tz { // method 002800d0
 extern u32 D_0035f264 asm("D_0035f264");
 extern u32 gumi_pause_work asm("gumi_pause_work");
 extern u32 D_003740c0 asm("D_003740c0");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 func_00192c40(u32, u32) asm("func_00192c40");
 void YS__MESSAGE__Sprintf(u32, u32, s32) asm("YS__MESSAGE__Sprintf");
 void gumipause_fade_out_advice_gra() asm("gumipause_fade_out_advice_gra");
 /*TARGET 002800d0*/
 void GumiPause::UpdateAdvice() {
     u32 s0 = D_0035f264;
-    u32 r = func_00192048(18694);
+    u32 r = YS__MESSAGE__Get(18694);
     s0 += 1304;
     s0 += func_00192c40(r, s0);
 
@@ -742,7 +742,7 @@ extern u32 gumi_game_over_layout asm("gumi_game_over_layout");
 void func_0028d980(u8*, s32, s32, s32, u32, s32, s32, s32, s32) asm("func_0028d980");
 void func_00139620(u8*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void wt82(u8*, u32, u32) asm("_Z6memsetjjjj");
 /*TARGET 00280148*/
 // 0x0026a178: definition moved into src/anon/unit_00269a60.cpp
@@ -757,7 +757,7 @@ void Tz__GumiPause__CreateAdvice(void)
     func_00139620(p);
     func_001395f8(p);
     ((DkSpriteMessage*)p)->align_type = 2;
-    ((DkSpriteMessage*)p)->text = func_00192048(18691);
+    ((DkSpriteMessage*)p)->text = YS__MESSAGE__Get(18691);
     p = (u8*)D_0035f264 + 460;
     func_0028d980(p, 30046, 0, 0, gumi_game_over_layout, 10, 11, -1, 0);
     wt82((u8*)D_0035f264 + 1304, 0, 8);
@@ -928,7 +928,7 @@ s32 func_00103570(void) asm("func_00103570");
 
 s32 func_00253918(void) asm("func_00253918");
 s32 func_002537c8(s32) asm("func_002537c8");
-void func_00236c38(u32) asm("func_00236c38");
+void YI__IMAGE_FREEZE__free_images(u32) asm("YI__IMAGE_FREEZE__free_images");
 void func_00236a58(u32, s32, s32) asm("func_00236a58");
 void Tz__GumiPause__CreateAdviceGra(void) asm("Tz__GumiPause__CreateAdviceGra");
 struct State280 { s32 v; s8 pad[2]; s8 b6; s8 b7; };
@@ -946,7 +946,7 @@ void Tz__GumiPause__UpdateAdviceGra(void)
     gumi_pause_work.p->b7 = -1;
     gumi_pause_work.p->v = func_002537c8(6);
     if (gumi_pause_work.p->b6 >= 0) return;
-    func_00236c38(D_0035f264);
+    YI__IMAGE_FREEZE__free_images(D_0035f264);
     func_00236a58(D_0035f264, gumi_pause_work.p->v, func_00103570());
     Tz__GumiPause__CreateAdviceGra();
 }

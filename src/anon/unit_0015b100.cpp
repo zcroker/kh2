@@ -34,7 +34,7 @@ extern char D_004f3608[] asm("D_004f3608");
 extern void* D_0034aaa0 asm("D_0034aaa0");
 s32 ys_area_is_known_or_flagged(void*, void*) asm("ys_area_is_known_or_flagged");
 char* func_0019f880(void*, void*) asm("func_0019f880");
-char* func_00192048(s32) asm("func_00192048");
+char* YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_00192c40(char*, char*) asm("func_00192c40");
 void dk__BILLBOARD_BASE__create(void*, char*, s32, f32) asm("dk__BILLBOARD_BASE__create");
 void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) asm("dk__BILLBOARD__DrawGuide");
@@ -43,10 +43,10 @@ void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) {
     if (ys_area_is_known_or_flagged(b, a)) {
         n = func_00192c40(func_0019f880(a, b), D_004f3608);
     } else {
-        n = func_00192c40(func_00192048(0x82b8), D_004f3608);
+        n = func_00192c40(YS__MESSAGE__Get(0x82b8), D_004f3608);
     }
     if (c) {
-        n += func_00192c40(func_00192048(0x8add), D_004f3608 + n);
+        n += func_00192c40(YS__MESSAGE__Get(0x8add), D_004f3608 + n);
     }
     D_004f3608[n] = 0;
     dk__BILLBOARD_BASE__create(D_0034aaa0, D_004f3608, 16, 0.0f);

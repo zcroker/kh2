@@ -32,7 +32,7 @@ u32 func_0028acc8(u32);
 u32 func_0028be58(u32);
 u32 func_002cf268(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 Ti__MGObj__clear_fields(u32, u32, u32, u32, u32, u32, u32, u32);
-void func_0016a358(u32);
+void YS__OBJ__dtor_base(u32);
 void YS__OBJ_ATTACK__clear(u32);  // array8_free_slots
 void abort(void) __attribute__((noreturn));
 u32 func_00290738(...);

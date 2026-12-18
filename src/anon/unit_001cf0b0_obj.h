@@ -89,7 +89,7 @@ U1CF_CHECK(Ys1cfMsg, field_1c, 0x1c);
 // Object returned by YS__SELECTOR__SetPauseMode.
 struct Ys1cfPause {
     u8 pad_0x0[0x18];
-    u32 field_18;            // 0x18 set from func_00192048(0xc44f)
+    u32 field_18;            // 0x18 set from YS__MESSAGE__Get(0xc44f)
 };
 U1CF_CHECK(Ys1cfPause, field_18, 0x18);
 

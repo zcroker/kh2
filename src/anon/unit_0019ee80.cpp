@@ -536,7 +536,7 @@ u32* YS__PLACE__GetElem(s32 idx, s32 id)
 // ---- 0019f880 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f880 {
 u32 YS__PLACE__GetElem(...) asm("YS__PLACE__GetElem");
-u32 func_00192048(...) asm("func_00192048");
+u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
 u32 func_0019f880() asm("_Z13func_0019f880v");
 u32 func_0019f880() {
     u32 elem = YS__PLACE__GetElem();
@@ -547,7 +547,7 @@ u32 func_0019f880() {
     if (a0 == 0) {
         return 0;
     }
-    return func_00192048(a0);
+    return YS__MESSAGE__Get(a0);
 }
 }  // namespace n0019f880
 

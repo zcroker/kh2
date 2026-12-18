@@ -42,7 +42,7 @@ typedef char check_WmLandingImgView_size[(sizeof(WmLandingImgView) == 448) ? 1 :
 // Landing entry record returned by landing_find_entry_by_kind.
 struct WmLandingEntryRec {
     u8 pad0[4];
-    u16 field_4;        // 0x4 message id (func_00192048)
+    u16 field_4;        // 0x4 message id (YS__MESSAGE__Get)
     u16 field_6;        // 0x6 episode content id
 };
 U2C2228_CHECK(WmLandingEntryRec, field_4, 0x4);

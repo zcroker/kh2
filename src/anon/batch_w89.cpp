@@ -193,9 +193,9 @@ u8* YS__SAVERAM_BATTLE__get_formram(u8*, s32);
 extern u16 D_0036e628[];
 extern u8 saveram_battle;
 extern u8 D_0032f056;
-void u_tail0_001d7880(void) asm("_Z16u_tail0_001d7880v");
+void YS__HE_COLOSSEUM__check_unlock_104(void) asm("_Z34YS__HE_COLOSSEUM__check_unlock_104v");
 // Sets flag 104 once all listed conditions are met.
-void u_tail0_001d7880(void);  // 0x001d7880: definition moved into src/anon/unit_001d7458.cpp
+void YS__HE_COLOSSEUM__check_unlock_104(void);  // 0x001d7880: definition moved into src/anon/unit_001d7458.cpp
 }
 }
 

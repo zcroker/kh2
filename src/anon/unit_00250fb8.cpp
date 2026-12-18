@@ -669,7 +669,7 @@ void cana_create_msg_cursor(void) {
 
         u32 spriteMessage = cana_msg_cursor;
         // Stores through u32 casts: the plain field form lets gcc keep cana_msg_cursor in a register.
-        *(u32*)&((DkSpriteMessage*)spriteMessage)->text = func_00192048(18405);
+        *(u32*)&((DkSpriteMessage*)spriteMessage)->text = YS__MESSAGE__Get(18405);
 
         *(u32*)&((DkSpriteMessage*)cana_msg_cursor)->align_type = 2;
 
@@ -1317,7 +1317,7 @@ void func_0028d980(u8*, s32, s32, s32, u32, s32, s32, s32, s32) asm("func_0028d9
 u32 func_0023aa98(u8*) asm("func_0023aa98");
 u32 Tz__MenuUtil__GetAlignType(u32) asm("Tz__MenuUtil__GetAlignType");
 // mod10_classify_012
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 /*TARGET 00252e50*/
 void Tz__ALCA__SetMess(void) asm("Tz__ALCA__SetMess");
 void Tz__ALCA__SetMess(void)
@@ -1343,7 +1343,7 @@ void Tz__ALCA__SetMess(void)
         u8* o = D_0035eea8;
         ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(x);
     } else if (dk_obj2d_is_registered(D_0035eea8)) {
-        s32 r = func_00192048(code);
+        s32 r = YS__MESSAGE__Get(code);
         if ((s32)((DkSpriteMessage*)D_0035eea8)->text != r) ((DkSpriteMessage*)D_0035eea8)->text = r;
     }
 }

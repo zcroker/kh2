@@ -543,7 +543,7 @@ void worldmap__Gumi___OVR_applyState(void* p) {
 
 // ---- 002c1c88 from src/anon/tiny_auto80_fptr4.cpp
 namespace n002c1c88 {
-u32 func_00192048(u32, u32, u32, u32) asm("_Z13func_00192048jjjj");
+u32 YS__MESSAGE__Get(u32, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
 extern u8 D_003754f0 asm("D_003754f0");
 u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c1c88jjjj");
 u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -552,7 +552,7 @@ u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) {
     r4 = (u32)(r4 << 2);
     r4 = (u32)(r4 + r15);
     r4 = *(u32*)((u32)r4 + (s32)(-4));
-    return func_00192048(r4, r5, r6, r7);
+    return YS__MESSAGE__Get(r4, r5, r6, r7);
 }
 }  // namespace n002c1c88
 

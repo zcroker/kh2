@@ -195,7 +195,7 @@ s32 func_002892f8(s32) asm("func_002892f8");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 u8* obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 func_002943e8(u8*) asm("func_002943e8");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_00192c90(s32, E*) asm("func_00192c90");
 void Tz__MenuUtil__MakeQuestionStr(s32, E*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
@@ -229,7 +229,7 @@ void Tz__JmAnsem__UpdateTopList(void) {
         u16 id = ((JmReportEnt*)obj4_entry_by_index(jm_ansem_work->id[i]))->id;
         s32 f = func_002943e8(obj4_entry_by_index(jm_ansem_work->id[i]));
         if (f) {
-            func_00192c90(func_00192048(id), &w->e[n]);
+            func_00192c90(YS__MESSAGE__Get(id), &w->e[n]);
         } else {
             Tz__MenuUtil__MakeQuestionStr(id, &w->e[n], 64);
         }
@@ -375,7 +375,7 @@ void gif_send_2qw(u8 *) asm("gif_send_2qw");
 s32 func_0023aa58(u8 *) asm("func_0023aa58");
 s32 func_0023aa78(u8 *) asm("func_0023aa78");
 u8 *func_001aae68(s32) asm("func_001aae68");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void *, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void *, s32) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void *, s32, s32, s32) asm("YS__MESSAGEDRAW__draw");
@@ -407,7 +407,7 @@ void Tz__JmAnsem__DrawMess(s32 a0, s32 a1, s32 a2)
   q = func_001aae68(3);
   y = (y - h) - (*((s32 *) (q + 20)));
   y = (y < 0) ? 0 : y;
-  YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, func_00192048(*((u16 *) (jm_ansem_work + 4))), h, 0);
+  YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, YS__MESSAGE__Get(*((u16 *) (jm_ansem_work + 4))), h, 0);
   new_var = &a1;
   YS__MESSAGEDRAW__set_line_space(buf, y);
   YS__MESSAGEDRAW__draw(buf, a0, *new_var, a2);

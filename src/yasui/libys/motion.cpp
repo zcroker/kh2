@@ -646,7 +646,7 @@ void func_0017f430(u32 motion, u32 anim, f32 blend_time, f32 start_frame) {
 
 // 0017f488 (src/anon/batch_w34.cpp)
 namespace g20 {
-void u_tail0_0014d008(void) asm("_Z16u_tail0_0014d008v");
+void dk__Vsync__init(void) asm("_Z15dk__Vsync__initv");
 void f17f488(s32, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void MISSION_Activate2d(void*) asm("_ZN2YS7MISSION10Activate2dEv");
 void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");

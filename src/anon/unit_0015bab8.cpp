@@ -188,7 +188,7 @@ extern Holder1* dk_obj2d_heap asm("dk_obj2d_heap");
 extern void* dk_radar_vtable asm("dk_radar_vtable");
 extern void* D_0034ae80 asm("D_0034ae80");
 extern s32 D_0034ece0 asm("D_0034ece0");
-void func_0031daf0(void*) asm("func_0031daf0");
+void dk__RadarMap__ctor(void*) asm("dk__RadarMap__ctor");
 void* mapfile_get_radar_data(void*, s32) asm("mapfile_get_radar_data");
 void dk__Radar__init(void*, void*) asm("dk__Radar__init");
 void dk_radar_create(void* p) asm("_Z15dk_radar_createv");
@@ -198,7 +198,7 @@ void dk_radar_create(void* p) {
     u8* o = (u8*)a->vt[0](a, 3040, 0);
     ((DkRadar*)o)->base.field_c = 0;
     ((DkRadar*)o)->base.vtbl = &dk_radar_vtable;
-    func_0031daf0(&((DkRadar*)o)->map);
+    dk__RadarMap__ctor(&((DkRadar*)o)->map);
     D_0034ae80 = o;
     s32 id = D_0034ece0;
     if (id == 99) return;

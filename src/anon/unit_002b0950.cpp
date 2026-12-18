@@ -282,7 +282,7 @@ void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32) asm("func_0028d9
 void func_00139620(u8*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
 void func_00139688(u8*) asm("func_00139688");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 item_make_message_static(u32, s32) asm("item_make_message_static");
 void func_00192c90(u32, u8*) asm("func_00192c90");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
@@ -310,7 +310,7 @@ void Tz__JmPuzzle__SetupItemGet(void)
     func_0028d980(o, 30061, jiminy_item_seq, jiminy_item_image, jiminy_layout, 122, 123, -1, 0);
     func_00139620(o);
     ((DkSpriteMessage*)o)->align_type = 2;
-    ((DkSpriteMessage*)o)->text = func_00192048(20689);
+    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(20689);
     o = (u8*)jm_puzzle_cursor + 22904;
     u8* sub = o + 24;
     func_0028d980(o, 30061, jiminy_item_seq, jiminy_item_image, jiminy_layout, 128, 129, -1, 0);
@@ -328,7 +328,7 @@ void Tz__JmPuzzle__SetupItemGet(void)
     func_00139620(o);
     func_00138c68(o, x, y);
     func_00139688(o);
-    ((DkSpriteMessage*)o)->text = func_00192048(((JmItemEntry*)info)->msg_id);
+    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(((JmItemEntry*)info)->msg_id);
     Tz__ItemPicDraw__SetData(30062, jiminy_item_seq, jiminy_item_image, jiminy_layout, 0, 0, D_00374ce8);  // store_globals_quad
     store_global_and_clear_flag((u8*)jm_puzzle_cursor + 21624);  // store_global_and_clear_flag
     func_00281e20();
@@ -351,7 +351,7 @@ u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 void YS__ITEM__Get(u16, s32, s32) asm("YS__ITEM__Get");
 u32 jmpuzzle_get_image_help_msg(void) asm("jmpuzzle_get_image_help_msg");
-u32 func_00192048__83558(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get__83558(u32) asm("YS__MESSAGE__Get");
 void func_002b1af0(void) asm("func_002b1af0");
 void func_00139580(u8*) asm("func_00139580");
 void itempicdraw_reset_state(void) asm("itempicdraw_reset_state");
@@ -376,7 +376,7 @@ void Tz__JmPuzzle__CtrlItemGet(void)
         if (check_global_blocks()) return;
         YS__ITEM__Get(*Tz__JmPuzzle__GetImageInfo(-1), 100, 0);
         u8* o = D_0035f634__83558 + 22468;
-        ((DkSpriteMessage*)o)->text = func_00192048__83558(jmpuzzle_get_image_help_msg());
+        ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get__83558(jmpuzzle_get_image_help_msg());
         func_002b1af0();
         func_00139580(D_0035f634__83558 + 24212);
         itempicdraw_reset_state();
@@ -450,7 +450,7 @@ extern u32 D_00374c9c asm("D_00374c9c");
 extern u32 D_00374ca0 asm("D_00374ca0");
 u8* func_002766d0(void) asm("func_002766d0");
 s32 func_002892f8(u8*) asm("func_002892f8");
-u32 func_00192048(u16) asm("func_00192048");
+u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s32 Tz__JmNewInfo__isPuzzlePieceNew(s32) asm("Tz__JmNewInfo__isPuzzlePieceNew");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 s32 Tz__JmNewInfo__isPuzzlePieceHist(s32) asm("Tz__JmNewInfo__isPuzzlePieceHist");
@@ -467,7 +467,7 @@ void Tz__JmPuzzle__UpdateTopList(void) {
     u8* w = base + 0xa998;
     for (i = 0; i < 3; w += 408, i++) {
         u8* it = func_002891b8(jiminy_list_sel, i);
-        ((DkSpriteMessage*)it)->text = func_00192048(D_00374cb0[i][0]);
+        ((DkSpriteMessage*)it)->text = YS__MESSAGE__Get(D_00374cb0[i][0]);
         if (i == 2) continue;
         s32 a, b;
         if (i == 0) a = Tz__JmNewInfo__isPuzzlePieceNew(-1);
@@ -585,7 +585,7 @@ u32 func_002766d0(void) asm("func_002766d0");
 void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32) asm("func_0028d980");
 void func_00139620(u8*) asm("func_00139620");
 void func_0028dcc0(u8*, u32) asm("func_0028dcc0");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 u32 item_make_message_static(u16, s32) asm("item_make_message_static");
@@ -601,7 +601,7 @@ void func_002b1af0(void)
     func_00139620(o);
     func_0028dcc0(o, r);
     ((DkSpriteMessage*)o)->align_type = 2;
-    u32 x = func_00192048(20688);
+    u32 x = YS__MESSAGE__Get(20688);
     message_format(x, jm_puzzle_work + 88, 64, item_make_message_static(*Tz__JmPuzzle__GetImageInfo(-1), -1));
     ((DkSpriteMessage*)o)->text = (u32)(jm_puzzle_work + 88);
 }

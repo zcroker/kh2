@@ -181,7 +181,7 @@ void func_0028b040(s32) asm("func_0028b040");
 s32 Tz__CmTop__GetItemFontColor(s32, s32, s32) asm("Tz__CmTop__GetItemFontColor");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 cmcustom_index_to_type(s32) asm("cmcustom_index_to_type");
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 s32 Tz__CmNewFlg__isMagicNew(s32) asm("Tz__CmNewFlg__isMagicNew");
 s32 Tz__CmNewFlg__isMagicHist(s32) asm("Tz__CmNewFlg__isMagicHist");
 extern s32 D_0035ef6c asm("D_0035ef6c");
@@ -239,7 +239,7 @@ void Tz__CmCustom__UpdateCustomList(void) {
                 // lbl is reused for the colour id below (an a1 argument), so it is allocated to a1
                 lbl = D_00373a18[t];
                 if (!t) lbl = D_00373a28[idx];
-                ((DkSpriteMessage*)e)->text = func_00192048(lbl);
+                ((DkSpriteMessage*)e)->text = YS__MESSAGE__Get(lbl);
             }
             v = D_003739f8[D_01e21ed8[i]];
             func_00138c10(func_002891b8(camp_menu_list_sel, k), v);
@@ -472,7 +472,7 @@ namespace n002728c8 {
 u8* func_00257770() asm("func_00257770");
 s32 func_00257140(s32) asm("func_00257140");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 extern u16 D_00373a78[] asm("D_00373a78");
 /*TARGET 002728c8*/
 void cmcustom_fill_indi_fixed() asm("cmcustom_fill_indi_fixed");
@@ -482,7 +482,7 @@ void cmcustom_fill_indi_fixed()
     u16* id = D_00373a78;
     for (s32 i = 0; i < 2; i++) {
         func_00138c10(p, func_00257140(0));
-        ((DkSpriteMessage*)p)->text = func_00192048(*id++);
+        ((DkSpriteMessage*)p)->text = YS__MESSAGE__Get(*id++);
         p += 436;
     }
 }
@@ -494,7 +494,7 @@ namespace n00272938 {
 void func_00138c10(void*, s32) asm("func_00138c10");
 u8* func_00257770(void) asm("func_00257770");
 u32 func_00257140(s32) asm("func_00257140");
-u32 func_00192048(u16) asm("func_00192048");
+u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s32 func_00257070(s32) asm("func_00257070");
 extern u16 D_00373a88[] asm("D_00373a88");
 /*TARGET 00272938*/
@@ -507,14 +507,14 @@ void Tz__CmCustom__UpdateItemList(void) {
     s = b + 24740;
     for (i = 0; i < 2; i++) {
         func_00138c10(s, func_00257140(0));
-        ((DkSpriteMessage*)s)->text = func_00192048(D_00373a88[i]);
+        ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(D_00373a88[i]);
         s += 436;
     }
     if (func_00257070(25)) {
         s = b + 25612;
         for (i = 0; i < 2; i++) {
             func_00138c10(s, func_00257140(0));
-            ((DkSpriteMessage*)s)->text = func_00192048(D_00373a88[i]);
+            ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(D_00373a88[i]);
             s += 436;
         }
     }
@@ -532,14 +532,14 @@ u8* func_00257770(void) asm("func_00257770");
 u32 func_00257140(int) asm("func_00257140");
 u16* Tz__CmCustom__GetFriendInfo(int, int) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
-u32 func_00192048(u16) asm("func_00192048");
+u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 /*TARGET 00272a00*/
 void cmcustom_fill_indi_friend3(void) asm("cmcustom_fill_indi_friend3");
 void cmcustom_fill_indi_friend3(void) {
     u8* p = func_00257770() + 24740;
     for (int i = 0; i < 6; i++, p += 436) {
         func_00138c10(p, func_00257140(0));
-        ((DkSpriteMessage*)p)->text = func_00192048(*Tz__CmCustom__GetFriendInfo(3, i));
+        ((DkSpriteMessage*)p)->text = YS__MESSAGE__Get(*Tz__CmCustom__GetFriendInfo(3, i));
     }
 }
 }  // namespace n00272a00
@@ -551,14 +551,14 @@ u32 func_00257140(u32) asm("func_00257140");
 void func_00138c10(u8*, u32) asm("func_00138c10");
 u16* Tz__CmCustom__GetFriendInfo(u32, s32) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
-u32 func_00192048(u16) asm("func_00192048");
+u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 /*TARGET 00272a70*/
 void cmcustom_fill_indi_friend4(void) asm("cmcustom_fill_indi_friend4");
 void cmcustom_fill_indi_friend4(void) {
     u8* s = (u8*)func_00257770() + 24740;
     for (s32 i = 0; i < 3; i++, s += 436) {
         func_00138c10(s, func_00257140(0));
-        ((DkSpriteMessage*)s)->text = func_00192048(*Tz__CmCustom__GetFriendInfo(4, i));
+        ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(*Tz__CmCustom__GetFriendInfo(4, i));
     }
 }
 }  // namespace n00272a70
@@ -666,7 +666,7 @@ Rec272* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo")
 u8* func_00273140(s32) asm("func_00273140");
 u8* func_00281f20(s32) asm("func_00281f20");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_00192c90(u32, u8*) asm("func_00192c90");
 void Tz__CMenuHelp__Create_2(u8*, s32) asm("Tz__CMenuHelp__Create_2");
 /*TARGET 00272c90*/
@@ -723,10 +723,10 @@ void Tz__CmCustom__UpdateHelpMess(void)
         id = Tz__CmCustom__GetFriendInfo(4, v)->id;
     }
     r = 0;
-    if (id > 0) r = func_00192c90(func_00192048(id), base + 0xb1d0);
+    if (id > 0) r = func_00192c90(YS__MESSAGE__Get(id), base + 0xb1d0);
     if (id2 > 0) {
         s32 t = r - (r != 0);
-        r = t + func_00192c90(func_00192048(id2), base + t + 0xb1d0);
+        r = t + func_00192c90(YS__MESSAGE__Get(id2), base + t + 0xb1d0);
     }
     Tz__CMenuHelp__Create_2(r ? base + 0xb1d0 : 0, 1);
 }
@@ -773,7 +773,7 @@ extern Ent273 D_00373af8[] asm("D_00373af8");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 Tz__Select__GetPtr2Idx(void*, u8*) asm("Tz__Select__GetPtr2Idx");
 // find_index_in_array
-u32 func_00192048(u16) asm("func_00192048");
+u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, u32, u32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 u32 func_0023a918(void*) asm("func_0023a918");
@@ -787,7 +787,7 @@ void Tz__CmCustom__DrawItemAILv(u8* base, u32 a1, u32 a2, u32 a3, u8* p) {
     if (func_00287bc0() != 31) return;
     v = Tz__Select__GetPtr2Idx(camp_menu_list_sel, p);  // find_index_in_array
     x = ((DkSpriteMessage*)p)->font_size;
-    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, func_00192048(D_00373af8[v / 2].id), x, 0);
+    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, YS__MESSAGE__Get(D_00373af8[v / 2].id), x, 0);
     YS__MESSAGEDRAW__draw(buf, base + func_0023aa98(p + 24), a1, func_0023a918(p + 24));
 }
 }  // namespace n00273078

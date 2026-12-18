@@ -53,12 +53,12 @@ u32 YS__PRIZE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001a4e30 {
 void YS__SINGLETON_SE__dtor(void*) asm("YS__SINGLETON_SE__dtor");
 void YS__VOICE_EE__dtor(void*) asm("YS__VOICE_EE__dtor");
-void func_0016a358(void*) asm("_Z16u_call4_0016a358jjjj");
+void YS__OBJ__dtor_base(void*) asm("_Z18YS__OBJ__dtor_basejjjj");
 extern u8 D_003507a0 asm("D_003507a0");
 extern u8 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern union DU { void* p; u8 c; } D_00350790 asm("D_00350790");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
-struct Base4 { void* vt; ~Base4() { func_0016a358(this); } };
+struct Base4 { void* vt; ~Base4() { YS__OBJ__dtor_base(this); } };
 struct M2492 { u8 d[32]; ~M2492() { YS__VOICE_EE__dtor(this); } };
 struct E12 { u8 d[12]; ~E12() { YS__SINGLETON_SE__dtor(this); } };
 struct C4 : Base4 {

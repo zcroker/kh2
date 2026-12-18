@@ -211,7 +211,7 @@ namespace n001d9fd8 {
 typedef void (*VFn9fd8)(u8*);
 s32 player_is_near_obj(void*) asm("player_is_near_obj");
 u32 func_001d9d28_fd8(u32) asm("_Z15YS__JIGSAW__getjjjj");
-u32 u_tail4_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
+u32 YS__MESSAGE__Get(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
 void fadeout_kill_9fd8(u32, f32) asm("_ZN3ryj6EFFECT12fadeout_killEf");
 u32 YS__OBJ__start_pax(void*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
@@ -222,7 +222,7 @@ void gap_001d9fd8(u8* p) {
     u32 t = o->jigsaw_entry;
     if (t) {
         func_001d9d28_fd8(t);
-        dk__TREASURE_INFO__openPrizeInfo(u_tail4_00192048(((YsJigsawEntry1d9*)o->jigsaw_entry)->message_id));
+        dk__TREASURE_INFO__openPrizeInfo(YS__MESSAGE__Get(((YsJigsawEntry1d9*)o->jigsaw_entry)->message_id));
     }
     fadeout_kill_9fd8(o->effect, 8.0f);
     o->effect = 0;

@@ -34,7 +34,7 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 YS__MESSAGE__Sprintf(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
 struct Obj { u8 pad[408]; u8* x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; };
 extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
@@ -115,7 +115,7 @@ void Tz__JmTreasure__CreateList(void)
         func_0028dcc0(o, seq);
         u8* q = p + 0x7470;
         func_001395f8(o);
-        ((Obj*)o)->x198 = (u8*) func_00192048(menu_mode_is_7_or_26() ? 0x4a11 : 0x4a13);
+        ((Obj*)o)->x198 = (u8*) YS__MESSAGE__Get(menu_mode_is_7_or_26() ? 0x4a11 : 0x4a13);
         x = func_0023aa18(q);
         y = func_0023aa38(q);
         s32 col = func_00276c38(2);

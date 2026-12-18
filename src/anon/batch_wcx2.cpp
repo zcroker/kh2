@@ -452,7 +452,7 @@ void func_00138c10(Obj3*, s32);
 void func_0028d980(u8*, s32, s32, s32, u32, s32, s32, s32, s32);
 u32 func_0023aa98(u8*);
 u32 Tz__MenuUtil__GetAlignType(u32);  // mod10_classify_012
-s32 func_00192048(s32);
+s32 YS__MESSAGE__Get(s32);
 void Tz__ALCA__SetMess(void);  // 0x00252e50: definition moved into src/anon/unit_00250fb8.cpp
 
 extern u8* cm_party_work;
@@ -1075,7 +1075,7 @@ s32 check_global_blocks(void);
 u16* Tz__JmPuzzle__GetImageInfo(s32);  // list_entry_by_index_checked
 void YS__ITEM__Get(u16, s32, s32);
 u32 jmpuzzle_get_image_help_msg(void);
-u32 func_00192048__83558(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get__83558(u32) asm("YS__MESSAGE__Get");
 void func_002b1af0(void);
 void func_00139580(u8*);
 void itempicdraw_reset_state(void);
@@ -1246,7 +1246,7 @@ s32 dk_obj2d_is_registered(void*);
 void memset(void*, s32, s32);
 s32 func_002891e8(u32);
 It70* func_001d56c8(u8);
-u32 func_00192048__94859(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get__94859(s32) asm("YS__MESSAGE__Get");
 s32 func_00192c40(u32, char*);
 void dk__Clock__vCountToHMSMS(u32, s32*, s32*, s32*, s32*);
 char* YS__MESSAGE__Sprintf(char*, const char*, ...);

@@ -123,7 +123,7 @@ void YI__LAYOUT__LAYOUT(u32* p) {  // obj_ctor_36eae8
 
 // 0023c070 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023c070 {
-u32 func_0023c300(u32, u32, u32, u32) asm("_Z13func_0023c300jjjj");
+u32 YI__LAYOUT__free_sequences(u32, u32, u32, u32) asm("_Z26YI__LAYOUT__free_sequencesjjjj");
 extern u8 yi_layout_vtable asm("yi_layout_vtable");
 /*TARGET 0023c070*/
 // 0x00239870: definition moved into src/anon/unit_002384f8.cpp
@@ -135,7 +135,7 @@ u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&yi_layout_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_0023c300)(u32, u32, u32, u32) = func_0023c300;
+    u32 (*fp_call4_0023c300)(u32, u32, u32, u32) = YI__LAYOUT__free_sequences;
     r2 = fp_call4_0023c300(r4, r5, r6, r7);
     return r2;
 }
@@ -143,7 +143,7 @@ u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023c098 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023c098 {
-u32 func_0023c300(u32, u32, u32, u32) asm("_Z13func_0023c300jjjj");
+u32 YI__LAYOUT__free_sequences(u32, u32, u32, u32) asm("_Z26YI__LAYOUT__free_sequencesjjjj");
 extern u8 yi_layout_vtable asm("yi_layout_vtable");
 /*TARGET 0023c098*/
 u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16YI__LAYOUT__dtorjjjj");
@@ -151,7 +151,7 @@ u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eae8_then_
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&yi_layout_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
-    u32 (*fp_call4_0023c300)(u32, u32, u32, u32) = func_0023c300;
+    u32 (*fp_call4_0023c300)(u32, u32, u32, u32) = YI__LAYOUT__free_sequences;
     r2 = fp_call4_0023c300(r4, r5, r6, r7);
     return r2;
 }
@@ -161,7 +161,7 @@ u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eae8_then_
 namespace n0023c0c0 {
 // set_vtbl_347b88
 void func_00106420(void*) asm("func_00106420");
-void func_0023c300(void*) asm("func_0023c300");
+void YI__LAYOUT__free_sequences(void*) asm("YI__LAYOUT__free_sequences");
 extern u8 yi_layout_vtable[] asm("yi_layout_vtable");
 /*TARGET 0023c0c0*/
 // 0x00237458: definition moved into src/anon/unit_00237068.cpp
@@ -171,7 +171,7 @@ void YI__LAYOUT__dtor_delete(u8* p) asm("YI__LAYOUT__dtor_delete");
 
 void YI__LAYOUT__dtor_delete(u8* p) {
     *(u8**)p = yi_layout_vtable;
-    func_0023c300(p);
+    YI__LAYOUT__free_sequences(p);
     func_00106420(p);
 }
 }  // namespace n0023c0c0
@@ -252,8 +252,8 @@ s32 v1(MB1987* self, u8* res, s32 img, u32 heap)
 // 0023c300 (was src/anon/auto80_199_queue.cpp)
 namespace n0023c300 {
 /*TARGET 0023c300*/
-void func_0023c300(void* a0) asm("_Z13func_0023c300Pv");
-void func_0023c300(void* a0) {
+void YI__LAYOUT__free_sequences(void* a0) asm("_Z26YI__LAYOUT__free_sequencesPv");
+void YI__LAYOUT__free_sequences(void* a0) {
     u8* s1;
     u8* a;
     u8* s0;

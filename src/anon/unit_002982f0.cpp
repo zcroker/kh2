@@ -74,7 +74,7 @@ void jmalbum_build_id_list(void) asm("jmalbum_build_id_list");
 void select_id_by_state_c(void) asm("select_id_by_state_c");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 void memset(void*, s32, s32) asm("memset");
-void* func_00192048(s32) asm("func_00192048");
+void* YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void Tz__MenuUtil__MakeQuestionStr(s32, void*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 s32 func_002983d8(s32) asm("func_002983d8");
 s32 Tz__JmNewInfo__isAlbumNew(s32, s32) asm("Tz__JmNewInfo__isAlbumNew");
@@ -130,7 +130,7 @@ void Tz__JmAlbum__Setup(void) {
     if (cnt == 0) {
         pg = 1;
         jm_hide(1);
-        sel_item(jiminy_list_sel, 0)->x198 = func_00192048(13021);
+        sel_item(jiminy_list_sel, 0)->x198 = YS__MESSAGE__Get(13021);
     } else {
         pg = cnt;
         Album* al = (Album*)(jmi_data(2) + 16);
@@ -140,7 +140,7 @@ void Tz__JmAlbum__Setup(void) {
             id = D_0035f598->ids[i];
             s32 m = al[id].msg;
             if (en == 0) Tz__MenuUtil__MakeQuestionStr(m, &seq->names[i], 64);
-            else msg_dup2(func_00192048(m), &seq->names[i]);
+            else msg_dup2(YS__MESSAGE__Get(m), &seq->names[i]);
             Obj* it = sel_item(jiminy_list_sel, i);
             it->x198 = &seq->names[i];
             Fade* cc = (Fade*)((u8*)seq + 0xa998) + i;
@@ -562,7 +562,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 u8* func_002766d0(void) asm("func_002766d0");
 u8* func_002983d8(s32) asm("func_002983d8");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
-u32 func_00192048(s32) asm("func_00192048");
+u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
 extern s16* D_0035f598 asm("D_0035f598");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
@@ -577,9 +577,9 @@ void Tz__JmAlbum__UpdateMess(void) {
     u8* v;
     u8* s = func_002766d0() + 3376;
     v = func_002983d8(D_0035f598[D_0035f5a0 + 2]);
-    ((DkSpriteMessage*)s)->text = func_00192048(((JmAlbumEntry*)v)->msg_id);
+    ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->msg_id);
     u8* spriteMessage = func_002891b8(jiminy_list_sel, 0);
-    ((DkSpriteMessage*)spriteMessage)->text = func_00192048(((JmAlbumEntry*)v)->field_a);
+    ((DkSpriteMessage*)spriteMessage)->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->field_a);
 }
 }  // namespace n00298e48
 

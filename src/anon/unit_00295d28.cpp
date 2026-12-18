@@ -39,7 +39,7 @@ u8* func_002766d0(void) asm("func_002766d0");
 s32 func_0028afa8(s32) asm("func_0028afa8");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s8* func_00276568(void) asm("func_00276568");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
@@ -140,7 +140,7 @@ void Tz__JmReport__SetupSelMess(void)
             break;
         }
         u8* o = func_002891b8(jiminy_list_sel, cnt);
-        ((DkSpriteMessage*)o)->text = func_00192048(D_00374758[i]);
+        ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(D_00374758[i]);
         if (a) { s32 v; if (b) v = D_00374754; else v = D_00374750; func_00138c10(base + cnt * 408 + 0xa998, v); }
         if (c) func_00138c10(base + cnt * 408 + 0x7698, 160);
         cnt++;
@@ -154,7 +154,7 @@ namespace n002960d0 {
 u8* GetSeqTbl_w1772(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 s8* GetMenuInfo_w1772(void) asm("_ZN2Tz6Jiminy11GetMenuInfoEv");
 void jminfo_get_story_msg_ids(s32, s32*, s32*) asm("jminfo_get_story_msg_ids");
-s32 tail4_w1772(s32) asm("_Z16u_tail4_00192048jjjj");
+s32 tail4_w1772(s32) asm("_Z16YS__MESSAGE__Getjjjj");
 /*TARGET 002960d0*/
 void jmreport_set_story_mess(void) asm("jmreport_set_story_mess");
 void jmreport_set_story_mess(void) {
@@ -901,7 +901,7 @@ s32 func_00294268(Src*) asm("func_00294268");
 u16 func_0023aa78(s32) asm("func_0023aa78");
 s32 func_0023aa58(s32) asm("func_0023aa58");
 Lim* func_001aae68(s32) asm("func_001aae68");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s16 YS__MESSAGE__count_lines(s32) asm("YS__MESSAGE__count_lines");
 /*TARGET 00297478*/
 void Tz__JmStory__GetStoryInfo(void) asm("Tz__JmStory__GetStoryInfo");
@@ -930,7 +930,7 @@ void Tz__JmStory__GetStoryInfo(void) {
     t = m - d - lim->v;
     if (t < 0) jm_story_work->m -= t;
     for (i = 0; i < jm_story_work->n; i++) {
-        jm_story_work->e[i].val = YS__MESSAGE__count_lines(func_00192048(jm_story_work->e[i].id));
+        jm_story_work->e[i].val = YS__MESSAGE__count_lines(YS__MESSAGE__Get(jm_story_work->e[i].id));
         jm_story_work->e[i].mul = (u16)jm_story_work->e[i].val * jm_story_work->m;
     }
     jm_story_work->z = 0;
@@ -1076,7 +1076,7 @@ void gif_send_2qw(void*) asm("gif_send_2qw");
 s32 func_0023aa58(void*) asm("func_0023aa58");
 s32 func_0023aa78(void*) asm("func_0023aa78");
 Rc* func_001aae68(s32) asm("func_001aae68");
-s32 func_00192048(u16) asm("func_00192048");
+s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void*, s32) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void*, s32, s32, s32) asm("YS__MESSAGEDRAW__draw");
@@ -1117,7 +1117,7 @@ void func_002978f0(s32 x, s32 y, s32 z) {
     }
     if (w < 0) w = 0;
     for (i = sel; i < jm_story_work->n; i++) {
-        YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, func_00192048(jm_story_work->e[i].id), lo, 0);
+        YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, YS__MESSAGE__Get(jm_story_work->e[i].id), lo, 0);
         YS__MESSAGEDRAW__set_line_space(buf, w);
         YS__MESSAGEDRAW__draw(buf, x, py, zz);
         py += jm_story_work->e[i].mul;

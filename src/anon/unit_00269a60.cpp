@@ -35,7 +35,7 @@ s32 func_00281420(void) asm("func_00281420");
 u8* func_00281f30(u32) asm("func_00281f30");
 u8* func_00281f20(u32) asm("func_00281f20");
 s32 func_0028afa8(u32) asm("func_0028afa8");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 Tz__CmTop__GetItemFontColor(u16, u8, s32) asm("Tz__CmTop__GetItemFontColor");
 static inline s16& A38(s32 k) { return D_00373738[k]; }
 /*TARGET 00269658*/
@@ -109,7 +109,7 @@ void Tz__CmEquip__UpdateTopList(void)
                 }
                 u8* o = base + slot * 436 + 3376;
                 func_00138c10(o, a);
-                ((DkSpriteMessage*)o)->text = func_00192048(b);
+                ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(b);
             }
             if (cat != 1) a = A38(cat); else a = D_00373748[i];
             b = (top + slot) % nwrap;
@@ -537,7 +537,7 @@ void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32) asm("Tz__ItemInfo__MakeMsgTbl");
 s32 func_002570a0(s32) asm("func_002570a0");
 s32 func_00269508(s32) asm("func_00269508");
 s32 func_00282d68(void) asm("func_00282d68");
-s32 func_00192048(s32) asm("func_00192048");
+s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_00281f30(s32) asm("func_00281f30");
 s32 func_00282d58(s32) asm("func_00282d58");
 u16* Tz__CmEquip__GetItemTbl(s32, s32) asm("Tz__CmEquip__GetItemTbl");
@@ -592,7 +592,7 @@ void Tz__CmEquip__UpdateEquipList(void) {
     else h = -1;
     if ((st == 5 || st == 6) && c0 == 0) {
         P* p = func_002891b8(Lst(), 0);
-        p->f408 = func_00192048(func_00282d68());
+        p->f408 = YS__MESSAGE__Get(func_00282d68());
         return;
     }
     i = sel;
@@ -621,7 +621,7 @@ void Tz__CmEquip__UpdateEquipList(void) {
                 s = YS__ITEM_TABLE__Get(x)->h8;
                 E1* e = &b->a[k];
                 func_00138c10(e, h);
-                e->f408 = func_00192048(s);
+                e->f408 = YS__MESSAGE__Get(s);
             }
         }
         if (Tz__CmNewFlg__isItemNew(*Tz__CmEquip__GetItemTbl(j, -1))) {

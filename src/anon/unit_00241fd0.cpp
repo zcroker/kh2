@@ -153,13 +153,13 @@ void Tz__McSys__Update(u32 a0) {
 
 // 00242180 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00242180 {
-u32 func_002ef9e0(u32, u32, u32, u32) asm("_Z13func_002ef9e0jjjj");
+u32 SysDataKH2__isValidHeader(u32, u32, u32, u32) asm("_Z25SysDataKH2__isValidHeaderjjjj");
 /*TARGET 00242180*/
 u32 Tz__McSys__isEnableDataKH2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Tz__McSys__isEnableDataKH2jjjj");
 u32 Tz__McSys__isEnableDataKH2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = *(u32*)((u32)r4 + (s32)(4));
-    u32 (*fp_call4_002ef9e0)(u32, u32, u32, u32) = func_002ef9e0;
+    u32 (*fp_call4_002ef9e0)(u32, u32, u32, u32) = SysDataKH2__isValidHeader;
     r2 = fp_call4_002ef9e0(r4, r5, r6, r7);
     return r2;
 }
@@ -167,13 +167,13 @@ u32 Tz__McSys__isEnableDataKH2(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002421a0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002421a0 {
-u32 func_002efc10(u32, u32, u32, u32) asm("_Z13func_002efc10jjjj");
+u32 SysDataCOM__isValidHeader(u32, u32, u32, u32) asm("_Z25SysDataCOM__isValidHeaderjjjj");
 /*TARGET 002421a0*/
 u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002421a0jjjj");
 u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = *(u32*)((u32)r4 + (s32)(4));
-    u32 (*fp_call4_002efc10)(u32, u32, u32, u32) = func_002efc10;
+    u32 (*fp_call4_002efc10)(u32, u32, u32, u32) = SysDataCOM__isValidHeader;
     r2 = fp_call4_002efc10(r4, r5, r6, r7);
     return r2;
 }

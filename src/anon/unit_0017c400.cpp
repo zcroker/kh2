@@ -209,7 +209,7 @@ extern f32 dk_vsync_game_speed asm("dk_vsync_game_speed");
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 extern f32 dk_vsync_inv_func_frame_time asm("dk_vsync_inv_func_frame_time");
 void worker_signal_all(void) asm("worker_signal_all");
-void u_tail0_0014d060(void) asm("_Z16u_tail0_0014d060v");
+void dk__Vsync__update_frame_time(void) asm("_Z28dk__Vsync__update_frame_timev");
 struct Motor17 { void** vt; };
 struct Info17 { u8 pad[4]; f32 f4; };
 struct Obj17 {

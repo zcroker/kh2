@@ -19,7 +19,7 @@ struct YsCommandElem {
     s16 field_4;            // 0x04
     s8 submenu;             // 0x06 menu opened by this command (< 0: none)
     u8 field_7;             // 0x07
-    u32 msg_id;             // 0x08 command name message id, passed to func_00192048 (message lookup)
+    u32 msg_id;             // 0x08 command name message id, passed to YS__MESSAGE__Get (message lookup)
     s32 flags;              // 0x0c use-restriction bits (YS__COMMAND_ELEM__can_use); bit 3 tested by the command row draw
     u8 pad_0x10[0x1c - 0x10];
     u8 field_1c;            // 0x1c copied to the PLAYER_COMMAND by decide_command

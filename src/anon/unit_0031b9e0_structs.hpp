@@ -144,7 +144,7 @@ typedef char check_DkObj0034a848_elems_394[(offsetof(DkObj0034a848, elems_394) =
 typedef char check_DkObj0034a848_elems_a10[(offsetof(DkObj0034a848, elems_a10) == 0xa10) ? 1 : -1];
 typedef char check_DkObj0034a848_size[(sizeof(DkObj0034a848) == 0x15a0) ? 1 : -1];
 
-// Object built by func_0031dd50 (vtable D_0034b250; destructors 0x31ddf0 / 0x31dee8).
+// Object built by dk__GlowPanel__ctor (vtable D_0034b250; destructors 0x31ddf0 / 0x31dee8).
 struct DkObj0034b250 {
     u32 vt;                         // 0x0 D_0034b250
     u8 field_4;                     // 0x4

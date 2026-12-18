@@ -598,7 +598,7 @@ void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void func_00139620(void*) asm("func_00139620");
 void func_001395f8(void*) asm("func_001395f8");
 s32 func_00257140(s32) asm("func_00257140");
-char* func_00192048(u32) asm("func_00192048");
+char* YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 extern s32 D_0035ef64 asm("D_0035ef64");
 extern s32 D_0035ef68 asm("D_0035ef68");
 extern s32 cm_top_party_info asm("cm_top_party_info");
@@ -714,7 +714,7 @@ void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) {
                 t = D_00374070[D_0035f24d];
             }
             y += py;
-            W1714SetText(&simple_stat_work[i].label[j], func_00192048(t));
+            W1714SetText(&simple_stat_work[i].label[j], YS__MESSAGE__Get(t));
             func_0028d980(&simple_stat_work[i].value[j], 0x753c, D_0035ef68, D_0035ef64, camp_menu_lay,
                           func_00257140(d), -1, -1, 0);
             func_00139620(&simple_stat_work[i].value[j]);

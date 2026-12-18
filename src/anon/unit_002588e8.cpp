@@ -1058,7 +1058,7 @@ void Tz__SelHist__Init(u32 a, u32 b, u8* c, u8* d, u8* e) asm("Tz__SelHist__Init
 void Tz__CMenuHelp__Init(u32 a, u32 b, u8* c, u8* d, u8* e) asm("Tz__CMenuHelp__Init");
 void func_002590b0(u8* a, u32 b, u8* c, u8* d, u8* e, s32 f, u32 g, u32 h) asm("func_002590b0");
 void func_0023f618(u8*, s32) asm("func_0023f618");
-s32 func_00192048(u32) asm("func_00192048");
+s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u8* GetLayout259(u8* p) asm("func_0023f1b0");
 u32 func_0023c4b8(u8* p, u32 a) asm("func_0023c4b8");
 u32 func_00236ca8(u32 p, u32 a) asm("func_00236ca8");
@@ -1096,7 +1096,7 @@ void Tz__CmSave__Setup(void)
     *(u8**)m = D_0035ebb8;
     D_0035f668 = m;
     func_002590b0(m, 30040, cm_sl_layout, D_00372e70, D_00372e78, -1, 0, 0);
-    if (D_0035f0b2) func_0023f618(D_0035f668, func_00192048(0xce7b));
+    if (D_0035f0b2) func_0023f618(D_0035f668, YS__MESSAGE__Get(0xce7b));
     u32 seq = func_0023c4b8(GetLayout259(cm_sl_layout), 0);
     u32 img = func_00236ca8(((YiLayout259*)GetLayout259(cm_sl_layout))->image_freeze, 0);
     void* p = Alloc259(20);

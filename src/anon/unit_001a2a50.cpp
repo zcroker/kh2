@@ -438,7 +438,7 @@ u32 func_001a8c10(...) asm("func_001a8c10");
 u32 YS__SAVERAM_BATTLE__get_partram(u32 a0, u32 a1) asm("YS__SAVERAM_BATTLE__get_partram");
 void YS__PARTRAM__recharge(u32 a0) asm("YS__PARTRAM__recharge");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
-u32 func_00192048(...) asm("func_00192048");
+u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
 u32 func_00192c90(u32 a0, u32 a1) asm("func_00192c90");
 
 void func_001a3710() asm("_ZN2YS4ITEM8RechargeEv");
@@ -465,7 +465,7 @@ u32 YS__ITEM__MakeMessage(u8* a0, u32 a1, s32 a2) {
     }
     s1[1] = (u8)s0;
     s1[0] = 9;
-    u32 r = func_00192048(((YsItemEntry24*)p)->message_id);
+    u32 r = YS__MESSAGE__Get(((YsItemEntry24*)p)->message_id);
     u32 r2 = func_00192c90(r, (u32)(s1 + 2));
     return r2 + 2;
 }

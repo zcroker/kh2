@@ -225,7 +225,7 @@ void Tz__CmStat__AllocPlayerSheet(void);  // 0x00267320: definition moved into s
 u8* func_00257770(void);
 u32 func_00257140(int);
 u16* Tz__CmCustom__GetFriendInfo(int, int);  // state_dispatch_2_3
-u32 func_00192048(u16);
+u32 YS__MESSAGE__Get(u16);
 void cmcustom_fill_indi_friend3(void);  // 0x00272a00: definition moved into src/anon/unit_00271e08.cpp
 
 // --- 00276438

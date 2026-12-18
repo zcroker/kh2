@@ -31,7 +31,7 @@ extern s16 D_00374240[] asm("D_00374240");
 void cmcomm_item_font_icon(s32, char*, s32, s32) asm("cmcomm_item_font_icon");
 s32 func_002595e0(void) asm("func_002595e0");
 void func_002595e8(char*, u32) asm("func_002595e8");
-u32 func_00192048(u32) asm("func_00192048");
+u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 func_00259618(u16, char*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
 /*TARGET 00282b00*/
@@ -48,7 +48,7 @@ void Tz__ItemInfo__MakeEquipMsg(Obj282b00* obj)
             if (obj->e[i].id == 0) {
                 cmcomm_item_font_icon(D_00374240[k], obj->rows[i].buf, 0, 1);
                 char* p = obj->rows[i].buf + func_002595e0();
-                func_002595e8(p, func_00192048(0x8448));
+                func_002595e8(p, YS__MESSAGE__Get(0x8448));
             } else {
                 func_00192b30(func_00259618(obj->e[i].id, obj->rows[i].buf, obj->e[i].b != 0));
             }

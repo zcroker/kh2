@@ -590,8 +590,8 @@ u8* YS__OBJ__attach(u32 self, u32 own, u32 a, u32 b) {
     P->attach_flags = b;
 
     u32 st = busy2(p) ? 5 : 0;
-    P->field_57c = 0;
-    P->field_578 = st;
+    P->detach_vm = 0;
+    P->detach_state = st;
     asm volatile("sqc2 $vf0, 0(%0)" : : "r"(P->pos) : "memory");
     if (!(b & 2)) {
         asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(P->xyzrot) : "memory");
@@ -658,8 +658,8 @@ void YS::OBJ::detach() {
     }
     if (node == l->tail) l->tail = prev;
     node->next = 0;
-    if (O->ctl_1c0->field_4 != O->field_578)
-        func_0016bd60(o, O->field_578);
+    if (O->ctl_1c0->field_4 != O->detach_state)
+        func_0016bd60(o, O->detach_state);
     p = *YS__OBJ__get_pos((u8*)O->parent_1c0);
     O->field_60c = O->field_80c;
     par = (YsObjU1c0*)(s32)O->parent_1c0;
@@ -687,9 +687,9 @@ void YS::OBJ::detach() {
     } else {
         func_0016ace0(o, pos);
     }
-    if (O->field_57c) {
-        s32 t = O->field_584;
-        YS__VM__syscallback(O->field_57c, O->field_580, &t, 1, 0);
+    if (O->detach_vm) {
+        s32 t = O->detach_arg;
+        YS__VM__syscallback(O->detach_vm, O->detach_cb, &t, 1, 0);
     }
     YS__OBJ__make_matrix(o);
 }

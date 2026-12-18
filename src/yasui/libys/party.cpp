@@ -35,12 +35,12 @@ extern u8 ys_voice_iop_vtable asm("ys_voice_iop_vtable");
 // original store order (v0 already holds v on every path).
 s32 YS__PARTY__ctor_b(u8* p, u32 res, u32 a2, u32 a3) {
     YS__BTLOBJ__ctor_base(p, res, a2, a3);
-    YS_PARTY(p)->field_ae4 = 0;
-    YS_PARTY(p)->field_aec = 0;
+    YS_PARTY(p)->prize_recov_effect = 0;
+    YS_PARTY(p)->hook_vm = 0;
     *(u32*)p = (u32)&ys_party_vtable;
     s32 v = offset_table_get_entry(YS_PARTY(p)->entry->field_4e);
     YS_PARTY(p)->field_af0 = v;
-    YS_PARTY(p)->field_af4 = 0;
+    YS_PARTY(p)->pending_mp_cost = 0;
     YS_PARTY(p)->star_time = 0;
     YS_PARTY(p)->combo_count = 0;
     YS_PARTY(p)->field_b05 = 0;
@@ -85,12 +85,12 @@ extern u8 ys_voice_iop_vtable asm("ys_voice_iop_vtable");
 
 s32 YS__PARTY__PARTY(u8* p, u32 res, u32 a2, u32 a3) {
     YS__BTLOBJ__ctor_base(p, res, a2, a3);
-    YS_PARTY(p)->field_ae4 = 0;
-    YS_PARTY(p)->field_aec = 0;
+    YS_PARTY(p)->prize_recov_effect = 0;
+    YS_PARTY(p)->hook_vm = 0;
     *(u32*)p = (u32)&ys_party_vtable;
     s32 v = offset_table_get_entry(YS_PARTY(p)->entry->field_4e);
     YS_PARTY(p)->field_af0 = v;
-    YS_PARTY(p)->field_af4 = 0;
+    YS_PARTY(p)->pending_mp_cost = 0;
     YS_PARTY(p)->star_time = 0;
     YS_PARTY(p)->combo_count = 0;
     YS_PARTY(p)->field_b05 = 0;
@@ -413,7 +413,7 @@ void field_static_init_destruct(u32, u32, u32, u32) asm("_Z26field_static_init_d
 void YS__OBJ__StopEndAll(u32, u32, u32, u32) asm("_Z19YS__OBJ__StopEndAlljjjj");
 void idset256_add(u32, u32, u32, u32) asm("_Z12idset256_addjjjj");
 void ATTRACT_delete_all(void) asm("_Z18ATTRACT_delete_allv");
-void u_call4_002908f0(u32, u32, u32, u32) asm("_Z16u_call4_002908f0jjjj");
+void Tz__MenuFile__free(u32, u32, u32, u32) asm("_Z18Tz__MenuFile__freejjjj");
 struct S102c90 {
     void* vt;
     u32 f4;
@@ -542,7 +542,7 @@ W1621Ent* YS__PARTY__exec_command(u8* p, W1621Msg* m)
     case 2:
         if (!YS__PARTY__check_combo_continue(p, 1)) return 0;
         YS_PARTY(p)->field_490 = m->arg;
-        YS_PARTY(p)->field_af4 = ((u8*)m)[5];
+        YS_PARTY(p)->pending_mp_cost = ((u8*)m)[5];
         YS__PLAYER__cast_magic(p, m->id);
         break;
     default:
@@ -1054,12 +1054,12 @@ void TASK_MANAGER__create_thread(u32, s32, u32, void (*)(), s32) asm("TASK_MANAG
 u8* func_00102788(u32, s32, u32, void (*)()) asm("func_00102788");
 
 void YS__PARTY__prize_recov(u8* p, f32 v) {
-    if (YS_PARTY(p)->field_ae4 == 0 && !(YS_PARTY(p)->flags_160 & 0x4000)) {
+    if (YS_PARTY(p)->prize_recov_effect == 0 && !(YS_PARTY(p)->flags_160 & 0x4000)) {
         s32 h = ryj__PAX__start(func_001a3a78(), 6, 0, 1, 10004, p);  // scan_list_by_half
-        YS_PARTY(p)->field_ae4 = h;
-        YS_PARTY(p)->field_ae8 = v;
-    } else if (YS_PARTY(p)->field_ae8 < v) {
-        YS_PARTY(p)->field_ae8 = v;
+        YS_PARTY(p)->prize_recov_effect = h;
+        YS_PARTY(p)->prize_recov_time = v;
+    } else if (YS_PARTY(p)->prize_recov_time < v) {
+        YS_PARTY(p)->prize_recov_time = v;
     }
 }
 }  // namespace p27
@@ -1073,13 +1073,13 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
 // count down a timer; release the handle when it expires (or when forced by flag 0x4000)
 void YS__PARTY__tick_handle_timer(u8* party) {
-    u32 h = (u32)YS_PARTY(party)->field_ae4;
+    u32 h = (u32)YS_PARTY(party)->prize_recov_effect;
     if (h) {
-        f32 t = YS_PARTY(party)->field_ae8 - dk_vsync_func_frame_time;
-        YS_PARTY(party)->field_ae8 = t;
+        f32 t = YS_PARTY(party)->prize_recov_time - dk_vsync_func_frame_time;
+        YS_PARTY(party)->prize_recov_time = t;
         if ((YS_PARTY(party)->flags_160 & 0x4000) || t <= 0.0f) {
             func_001dc840(h);
-            YS_PARTY(party)->field_ae4 = 0;
+            YS_PARTY(party)->prize_recov_effect = 0;
         }
     }
 }
@@ -1125,13 +1125,13 @@ void voice_part(void* self, int n) {
 
 // 00176db0 (src/anon/tiny_auto80_fptr4.cpp)
 namespace p31 {
-u32 func_0016b558(u32, u32, u32, u32) asm("func_0016b558");
+u32 YS__OBJ__get_collision15_bone_matrix(u32, u32, u32, u32) asm("YS__OBJ__get_collision15_bone_matrix");
 
 u32 YS__PARTY__get_bone_matrix_weapon(u32 party, u32 weaponIdx, u32 a2, u32 a3) {
     u32 callArg0 = party, callArg1 = weaponIdx, callArg2 = a2, callArg3 = a3;
     callArg0 = (u32)YS_PARTY(callArg0)->field_af8[callArg1];
     callArg1 = callArg2;
-    return func_0016b558(callArg0, callArg1, callArg2, callArg3);
+    return YS__OBJ__get_collision15_bone_matrix(callArg0, callArg1, callArg2, callArg3);
 }
 }  // namespace p31
 
@@ -1401,7 +1401,7 @@ void ScisSpriteMessage_draw(u8*) asm("_ZN2dk17ScisSpriteMessage4drawEv");
 
 void PARTY_hook(u8* self, void* vm) {
     func_00177498(self);
-    YS_PARTY(self)->field_aec = (u32)vm;
+    YS_PARTY(self)->hook_vm = (u32)vm;
 }
 }  // namespace p39
 
@@ -1424,13 +1424,13 @@ extern "C" u32 YS__VM__dtor(...) asm("YS__VM__dtor");
 void func_00177498(u32 party) {
     u32 arg = party, vm, savedParty;
     savedParty = arg;
-    vm = YS_PARTY(arg)->field_aec;
+    vm = YS_PARTY(arg)->hook_vm;
     arg = vm;
     if (vm != 0u) {
         ((void(*)(u32))YS__VM__dtor)(arg);
         arg = vm;
         ((void(*)(u32))func_0016c7d8)(arg);
-        YS_PARTY(savedParty)->field_aec = 0u;
+        YS_PARTY(savedParty)->hook_vm = 0u;
     }
 }
 }  // namespace p40
@@ -1490,7 +1490,7 @@ typedef void (*FnMgr)(u32, u32);
 
 u32 YS__PARTY__exec_hook(u32 party) {
     u32 savedParty = party;
-    u32 vm = YS_PARTY(party)->field_aec;
+    u32 vm = YS_PARTY(party)->hook_vm;
     if (vm == 0) {
         return 0;
     }
@@ -1799,10 +1799,10 @@ u32 func_00177998(u32 party, u32 a1, u32 a2, u32 a3) {
     u32 callArg0 = party, mpDelta = a1, callArg2 = a2, callArg3 = a3, result = 0u, savedParty = 0u;
     callArg2 = 0u;
     savedParty = callArg0;
-    mpDelta = (u32)YS_PARTY(callArg0)->field_af4;
+    mpDelta = (u32)YS_PARTY(callArg0)->pending_mp_cost;
     mpDelta = (u32)(0u - mpDelta);
     result = YS__BTLOBJ__add_mp(callArg0, mpDelta, callArg2, callArg3);
-    YS_PARTY(savedParty)->field_af4 = (u8)0u;
+    YS_PARTY(savedParty)->pending_mp_cost = (u8)0u;
     return result;
 }
 }  // namespace p54

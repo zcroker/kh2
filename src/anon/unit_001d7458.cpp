@@ -213,17 +213,17 @@ void prize_colosseum_phase_move(u32 a, u32, u32, u32) {
 
 // 001d7778 (from src/anon/tiny_auto80_fptr0.cpp)
 namespace n001d7778 {
-u32 func_001d77a0() asm("func_001d77a0");
-u32 func_001d7828() asm("func_001d7828");
-u32 func_001d7880() asm("func_001d7880");
+u32 YS__HE_COLOSSEUM__check_unlock_106() asm("YS__HE_COLOSSEUM__check_unlock_106");
+u32 YS__HE_COLOSSEUM__check_unlock_103() asm("YS__HE_COLOSSEUM__check_unlock_103");
+u32 YS__HE_COLOSSEUM__check_unlock_104() asm("YS__HE_COLOSSEUM__check_unlock_104");
 u32 func_001d7778(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7778");
 u32 func_001d7778(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call0_001d77a0)() = func_001d77a0;
+    u32 (*fp_call0_001d77a0)() = YS__HE_COLOSSEUM__check_unlock_106;
     r2 = fp_call0_001d77a0();
-    u32 (*fp_call0_001d7828)() = func_001d7828;
+    u32 (*fp_call0_001d7828)() = YS__HE_COLOSSEUM__check_unlock_103;
     r2 = fp_call0_001d7828();
-    return func_001d7880();
+    return YS__HE_COLOSSEUM__check_unlock_104();
 }
 } // n001d7778
 
@@ -233,8 +233,8 @@ s32 func_001a6d08(s32) asm("func_001a6d08");
 u8* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
 extern u8 saveram_battle[] asm("saveram_battle");
-void u_call0_001d77a0(void) asm("_Z16u_call0_001d77a0v");
-void u_call0_001d77a0(void)
+void YS__HE_COLOSSEUM__check_unlock_106(void) asm("_Z34YS__HE_COLOSSEUM__check_unlock_106v");
+void YS__HE_COLOSSEUM__check_unlock_106(void)
 {
     if (func_001a6d08(106)) return;
     if (!func_001a6d08(101)) return;
@@ -247,8 +247,8 @@ void u_call0_001d77a0(void)
 
 // 001d7828 (from src/anon/auto80_199_queue.cpp)
 namespace n001d7828 {
-void func_001d7828() asm("func_001d7828");
-void func_001d7828() {
+void YS__HE_COLOSSEUM__check_unlock_103() asm("YS__HE_COLOSSEUM__check_unlock_103");
+void YS__HE_COLOSSEUM__check_unlock_103() {
     if (func_001a6d08(103) != 0) {
         return;
     }
@@ -271,8 +271,8 @@ u8* YS__SAVERAM_BATTLE__get_formram(u8*, s32) asm("YS__SAVERAM_BATTLE__get_formr
 extern u16 D_0036e628[] asm("D_0036e628");
 extern u8 saveram_battle asm("saveram_battle");
 extern u8 D_0032f056 asm("D_0032f056");
-void u_tail0_001d7880(void) asm("_Z16u_tail0_001d7880v");
-void u_tail0_001d7880(void) {
+void YS__HE_COLOSSEUM__check_unlock_104(void) asm("_Z34YS__HE_COLOSSEUM__check_unlock_104v");
+void YS__HE_COLOSSEUM__check_unlock_104(void) {
     if (func_001a6d08(104)) return;
     u16* p = D_0036e628;
     for (u32 i = 0; i < 11; i++)

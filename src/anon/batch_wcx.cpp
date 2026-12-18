@@ -1063,7 +1063,7 @@ struct E8b { u32 a; u8* p; };
 extern E8b D_01c61970[];
 u32 YS__STOP_TABLE__Get(u8*, u32);
 void YS__MESSAGE__format_six_numbers(u32);
-void u_tail4_00192048(u32, u32, u32, u32) asm("_Z16u_tail4_00192048jjjj");
+void YS__MESSAGE__Get(u32, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
 // 00192048: moved to src/yasui/libys/message.cpp
 extern u8 ys_sheet_pool[];
 extern u8 saveram_battle[];
@@ -1150,7 +1150,7 @@ void Tz__ALCA__SetNextLay(void);  // 0x00252ce0: definition moved into src/anon/
 u8* func_00257770(void);
 s32 func_002570a0(s32);
 u8* Tz__CmItem__isSoraOnly(s32);
-u32 tail4_00192048(u32) asm("_Z16u_tail4_00192048jjjj");
+u32 tail4_00192048(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 u32 Tz__CmComm__GetItemIconMsgId(u8);
 void message_format(u32, u8*, s32, u32, u32);
 void Tz__CmTop__SetupWarningWin_2(u8*, s32);
@@ -1208,8 +1208,8 @@ void SE_BANK__setFieldMode(u8*);
 void SE_BANK__clearField(u8*);
 void se_bank_reset_slots_2_3(void);
 void sound_global_pair_clear(void);
-void u_tail0_002b9ad0(void) asm("_Z16u_tail0_002b9ad0v");
-void u_tail0_002b9ad0(void);  // 0x002b9ad0: definition moved into src/anon/unit_002b9ab8.cpp
+void SOUND__resetState(void) asm("_Z17SOUND__resetStatev");
+void SOUND__resetState(void);  // 0x002b9ad0: definition moved into src/anon/unit_002b9ab8.cpp
 extern f32 dk_vsync_func_frame_time;
 void func_00187750(u8*);
 f32 fabsf(f32);  // fabsf

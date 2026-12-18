@@ -1319,7 +1319,7 @@ u32 func_001a8c10(...);
 
 void YS__PARTRAM__recharge(u32 a0);
 
-u32 func_00192048(...);
+u32 YS__MESSAGE__Get(...);
 
 u32 func_00192c90(u32 a0, u32 a1);
 
@@ -2415,7 +2415,7 @@ u32 SOUND__silentBgSeOn(u32);
 
 u32 func_0014a4b0();
 
-u32 func_0015e038();
+u32 dk__Glow__off();
 
 u32 MOVIE__init();
 
@@ -4722,7 +4722,7 @@ void YS__SINGLETON_SE__dtor(u32);
 
 void YS__VOICE_EE__dtor(u32);
 
-void func_0016a358(u32);
+void YS__OBJ__dtor_base(u32);
 
 extern u32 ys_voice_iop_vtable;
 

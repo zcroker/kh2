@@ -30,7 +30,7 @@ void memset(void*, s32, s32);
 void func_00138c10(u8*, s32);
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32);
 s32 func_002954e0(s32);
-s32 func_00192048(s32);
+s32 YS__MESSAGE__Get(s32);
 s32 Tz__MenuUtil__MakeQuestionStr(s32, u8*, s32);
 It* jmminigame_get_entry(s32);
 Dat* func_001d56c8(u16);
@@ -76,7 +76,7 @@ void Tz__JmMiniGame__UpdateList(void)
         if (b < 0) {
             func_00138c10(o, 102);
             t = Tz__JmWorldSel__GetId2WorldName(a, 1);
-            if (func_002954e0(a)) ((JmRow*)o)->text = func_00192048(t);
+            if (func_002954e0(a)) ((JmRow*)o)->text = YS__MESSAGE__Get(t);
             else ((JmRow*)o)->text = Tz__MenuUtil__MakeQuestionStr(t, buf, 64);
             continue;
         }
@@ -85,13 +85,13 @@ void Tz__JmMiniGame__UpdateList(void)
         func_00138c10(o, 108);
         t = it->name;
         if (!Tz__JmMiniGame__isPlay(it->id)) ((JmRow*)o)->text = Tz__MenuUtil__MakeQuestionStr(t, buf, 64);
-        else ((JmRow*)o)->text = func_00192048(t);
+        else ((JmRow*)o)->text = YS__MESSAGE__Get(t);
         buf = jm_mini_game_grid + i * 32 + 8720;
         if (d->kind < 2) {
-            func_00192c90(func_00192048(19313), buf);
+            func_00192c90(YS__MESSAGE__Get(19313), buf);
             if (!d->kind) continue;
         } else if (d->kind == 4) {
-            w = func_00192c40(func_00192048(it->h4), buf);
+            w = func_00192c40(YS__MESSAGE__Get(it->h4), buf);
             s32 v[4];
             dk__Clock__vCountToHMSMS(d->v, &v[0], &v[1], &v[2], &v[3]);
             const char* fmt = "%02d'%02d\"%02d";
@@ -104,13 +104,13 @@ void Tz__JmMiniGame__UpdateList(void)
                 w = func_00192b30(YS__MESSAGE__Sprintf(buf, "%d", d->v));
                 t = 19328;
                 if (d->kind != 2) t = it->h4;
-                func_00192c90(func_00192048(t), buf + w);
+                func_00192c90(YS__MESSAGE__Get(t), buf + w);
             } else if (d->kind == 2) {
-                w = func_00192c40(func_00192048(19328), buf);
+                w = func_00192c40(YS__MESSAGE__Get(19328), buf);
                 YS__MESSAGE__Sprintf(buf + w, "%d", d->v);
             } else {
                 w = func_00192b30(YS__MESSAGE__Sprintf(buf, "%d", d->v));
-                func_00192c90(func_00192048(it->h4), buf + w);
+                func_00192c90(YS__MESSAGE__Get(it->h4), buf + w);
             }
         }
         w = Tz__JmNewInfo__isMiniGameNew(jm_mini_game_work->e[k].b);

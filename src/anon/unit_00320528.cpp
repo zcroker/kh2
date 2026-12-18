@@ -82,7 +82,7 @@ void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
 // 003206c0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n003206c0 {
 // is_halfword42_zero
-u32 func_001d48b0(u32, u32, u32, u32) asm("_Z13func_001d48b0jjjj");
+u32 YS__SPECIAL_COMMAND__reset(u32, u32, u32, u32) asm("_Z26YS__SPECIAL_COMMAND__resetjjjj");
 extern u8 ys_player_command_vtable asm("ys_player_command_vtable");
 /*TARGET 003206c0*/
 u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__PLAYER_COMMAND__dtorjjjj");
@@ -92,7 +92,7 @@ u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     ((VObj321*)r4)->vt = r15;
     r14 = (u32)((s32)r4 + (2496));
     r4 = r14;
-    u32 (*fp_call4_001d48b0)(u32, u32, u32, u32) = func_001d48b0;
+    u32 (*fp_call4_001d48b0)(u32, u32, u32, u32) = YS__SPECIAL_COMMAND__reset;
     r2 = fp_call4_001d48b0(r4, r5, r6, r7);
     return r2;
 }
@@ -104,12 +104,12 @@ void func_00106420(void*) asm("func_00106420");
 // 0x003158c8: definition moved into src/libsupc++/tinfo.cpp
 
 extern u32 ys_player_command_vtable asm("ys_player_command_vtable");
-void func_001d48b0(void*) asm("func_001d48b0");
+void YS__SPECIAL_COMMAND__reset(void*) asm("YS__SPECIAL_COMMAND__reset");
 /*TARGET 003206f0*/
 void YS__PLAYER_COMMAND__dtor_delete(u8* p) asm("YS__PLAYER_COMMAND__dtor_delete");
 void YS__PLAYER_COMMAND__dtor_delete(u8* p) {
     ((VObjP320*)p)->vt = &ys_player_command_vtable;
-    func_001d48b0(p + 2496);
+    YS__SPECIAL_COMMAND__reset(p + 2496);
     func_00106420(p);
 }
 }  // namespace n003206f0
@@ -139,7 +139,7 @@ void zero_halfword(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_halfword
 // 00320738 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00320738 {
 // is_halfword42_zero
-u32 func_001d48b0(u32, u32, u32, u32) asm("_Z13func_001d48b0jjjj");
+u32 YS__SPECIAL_COMMAND__reset(u32, u32, u32, u32) asm("_Z26YS__SPECIAL_COMMAND__resetjjjj");
 extern u8 ys_player_command_vtable asm("ys_player_command_vtable");
 /*TARGET 00320738*/
 u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__FIELD_COMMAND__dtorjjjj");
@@ -149,7 +149,7 @@ u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     ((VObj321*)r4)->vt = r15;
     r14 = (u32)((s32)r4 + (2496));
     r4 = r14;
-    u32 (*fp_call4_001d48b0)(u32, u32, u32, u32) = func_001d48b0;
+    u32 (*fp_call4_001d48b0)(u32, u32, u32, u32) = YS__SPECIAL_COMMAND__reset;
     r2 = fp_call4_001d48b0(r4, r5, r6, r7);
     return r2;
 }
@@ -159,20 +159,20 @@ u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00320768 {
 // set_vtbl_36eb28_then_call
 void func_00106420(void*) asm("func_00106420");
-void func_001d48b0(void*) asm("func_001d48b0");
+void YS__SPECIAL_COMMAND__reset(void*) asm("YS__SPECIAL_COMMAND__reset");
 extern u8 ys_player_command_vtable[] asm("ys_player_command_vtable");
 /*TARGET 00320768*/
 void YS__FIELD_COMMAND__dtor_delete(u8* p) asm("YS__FIELD_COMMAND__dtor_delete");
 void YS__FIELD_COMMAND__dtor_delete(u8* p) {
     ((VObjP320*)p)->vt = ys_player_command_vtable;
-    func_001d48b0(p + 0x9c0);
+    YS__SPECIAL_COMMAND__reset(p + 0x9c0);
     func_00106420(p);
 }
 }  // namespace n00320768
 
 // 003207a0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n003207a0 {
-u32 func_0016a358(u32, u32, u32, u32) asm("_Z13func_0016a358jjjj");
+u32 YS__OBJ__dtor_base(u32, u32, u32, u32) asm("_Z18YS__OBJ__dtor_basejjjj");
 extern u8 ys_prizebox_vtable asm("ys_prizebox_vtable");
 /*TARGET 003207a0*/
 u32 YS__PRIZEBOX__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__PRIZEBOX__dtorjjjj");
@@ -180,7 +180,7 @@ u32 YS__PRIZEBOX__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&ys_prizebox_vtable;
     ((VObj321*)r4)->vt = r15;
-    u32 (*fp_call4_0016a358)(u32, u32, u32, u32) = func_0016a358;
+    u32 (*fp_call4_0016a358)(u32, u32, u32, u32) = YS__OBJ__dtor_base;
     r2 = fp_call4_0016a358(r4, r5, r6, r7);
     return r2;
 }
@@ -192,12 +192,12 @@ void func_00105110(void*) asm("func_00105110");
 // 0x00315678: definition moved into src/libsupc++/tinfo.cpp
 
 extern u8 ys_prizebox_vtable asm("ys_prizebox_vtable");
-void func_0016a358(void*) asm("func_0016a358");
+void YS__OBJ__dtor_base(void*) asm("YS__OBJ__dtor_base");
 /*TARGET 003207c8*/
 void YS__PRIZEBOX__dtor_delete(void** self) asm("YS__PRIZEBOX__dtor_delete");
 void YS__PRIZEBOX__dtor_delete(void** self) {
     *self = &ys_prizebox_vtable;
-    func_0016a358(self);
+    YS__OBJ__dtor_base(self);
     func_00105110(self);
 }
 }  // namespace n003207c8
@@ -356,7 +356,7 @@ void YS__SHOPPOINT__dtor(u32 self) {
 
     ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
 }
@@ -384,7 +384,7 @@ void YS__SHOPPOINT__dtor_delete(u32 self) {
 
     ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
     func_00105110(s18);
@@ -395,7 +395,7 @@ void YS__SHOPPOINT__dtor_delete(u32 self) {
 namespace n00320a70 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
-void func_0016a358(u32) asm("_Z13func_0016a358j");
+void YS__OBJ__dtor_base(u32) asm("_Z18YS__OBJ__dtor_basej");
 extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
@@ -420,7 +420,7 @@ void func_00320a70(u32 self) {  // big_obj_dtor
 
     ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
 }
@@ -448,7 +448,7 @@ void YS__MASSOBJ__dtor_delete(u32 self) {
 
     ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
     func_00105110(s18);
@@ -578,7 +578,7 @@ void func_00320cb8(u32 self) {
     }
 
     YS__VOICE_EE__dtor(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
 }
@@ -605,7 +605,7 @@ void YS__CROWD_M_EX660__dtor_delete(u32 self) {
     }
 
     YS__VOICE_EE__dtor(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
     func_00105110(s18);
@@ -633,7 +633,7 @@ void YS__CROWD_M_EX760__dtor(u32 self) {
     }
 
     YS__VOICE_EE__dtor(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
 }
@@ -660,7 +660,7 @@ void YS__CROWD_M_EX760__dtor_delete(u32 self) {
     }
 
     YS__VOICE_EE__dtor(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
     func_00105110(s18);
@@ -689,7 +689,7 @@ void YS__MASSEFFECT__MANAGER__dtor_complete(u32 self) {
 
     ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
 }
@@ -717,7 +717,7 @@ void YS__MASSEFFECT__MANAGER__dtor_delete(u32 self) {
 
     ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
     func_00105110(s18);
@@ -767,7 +767,7 @@ void YS__PARTY__dtor_2(u32 self) {
     }
 
     YS__VOICE_EE__dtor(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
 }
@@ -864,7 +864,7 @@ void YS__CROWD_EVENT__dtor(u32 self) {
 
     ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
 }
@@ -892,7 +892,7 @@ void YS__CROWD_EVENT__dtor_delete(u32 self) {
 
     ((Obj3503e0*)s18)->sub_vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
-    func_0016a358(s18);
+    YS__OBJ__dtor_base(s18);
     u32 t = s18;
     (void)t;
     func_00105110(s18);

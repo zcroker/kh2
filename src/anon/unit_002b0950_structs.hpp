@@ -7,7 +7,7 @@
 // Item table entry (YS::ITEM_TABLE::Get); see also U1b87a0ItemEntry (unit_001b87a0_obj.h).
 struct JmItemEntry {
     u8 pad_0[0xa];
-    u16 msg_id;    // 0x0a message id passed to func_00192048
+    u16 msg_id;    // 0x0a message id passed to YS__MESSAGE__Get
     u8 pad_c[0x14 - 0xc];
     u16 help_msg_id;   // 0x14 passed to helpmess_set
 };

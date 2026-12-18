@@ -278,7 +278,7 @@ _ZN2kn6Friend8is_partyEPKN2YS6TARGETE	00112cc8
 kn__Friend__is_active_enemy_target	00112d90
 kn__Friend__strikeTarget	001132d8
 kn__Friend__disableFollowEnemy	001133f8
-func_00113450	00113450
+friend_obj_set_warp_point	00113450
 kn__Friend__static_init_and_destroy	00113470
 kn__Friend__static_init	001135e8
 kn__FriendPersonality__FriendPersonality_base	00113628
@@ -991,7 +991,7 @@ _ZN2dk4Blur12setBlurAlphaEh	0014a768
 _ZN2dk4Blur13setBlurXYSizeEtt	0014a788
 dk__Blur__setBlurRot	0014a7b8
 dk__Blur__setBlurType	0014a7e8
-_Z16u_tail4_0014a7f8jjjj	0014a7f8
+dk__Blur__setEnable	0014a7f8
 _ZN2dk4Blur9blur_taskEP4TASK	0014a830
 unit_00149fa8__static_init_and_destroy	0014a868
 unit_00149fa8__static_init	0014a8d8
@@ -1064,8 +1064,8 @@ vsync_update_frame_time	0014ce88
 _Z13func_0014cf80Pv	0014cf80
 dk__Vsync__vsync_task	0014cf88
 vsync_init_defaults	0014cfc8
-_Z16u_tail0_0014d008v	0014d008
-_Z16u_tail0_0014d060v	0014d060
+dk__Vsync__init	0014d008
+dk__Vsync__update_frame_time	0014d060
 unit_0014c7f0__static_init_and_destroy	0014d240
 unit_0014c7f0__static_init	0014d278
 worker_clear_slot	0014d2e8
@@ -1329,7 +1329,7 @@ dk__Glow__createArea	0015df68
 glow_destroy_panel	0015df98
 dk__Glow__destroy	0015dfd8
 dk__Glow__on	0015e018
-_Z16u_tail0_0015e038v	0015e038
+dk__Glow__off	0015e038
 unit_0015e070__static_init_and_destroy	0015eaf8
 unit_0015e070__static_init	0015eb68
 _ZN2dk3Map12setHideGroupEj	0015ee10
@@ -1454,7 +1454,7 @@ YS__OBJ__start_vm	0016a158
 clear_15_words_at1976	0016a2b0
 YS__OBJ__destroy	0016a2e0
 YS__OBJ___OVR__destroy	0016a328
-_Z16u_call4_0016a358jjjj	0016a358
+YS__OBJ__dtor_base	0016a358
 YS__OBJ__exec_vm	0016a950
 YS__OBJ___OVR_exec	0016a9a0
 _ZN2YS3OBJ12start_effectEiii	0016abf8
@@ -1468,7 +1468,7 @@ _ZN2dk9ObjCamera19getObjBackDirectionEv	0016afe0
 YS__OBJ__set_xyzrot	0016b070
 _ZN2YS3OBJ10get_xyzrotEv	0016b0a0
 _ZN2YS3OBJ9GetPlayerEv	0016b0d0
-_Z16u_tail4_0016b558jjjj	0016b558
+YS__OBJ__get_collision15_bone_matrix	0016b558
 YS__OBJ___OVR_leave_req	0016b5b8
 YS__OBJ___OVR_check_leave	0016b638
 _ZN2YS3OBJ17reaction_callbackEPS0_iPNS_6TARGETE	0016bae8
@@ -1908,7 +1908,7 @@ YS__UNIT__update	00182910
 _ZN2YS4UNIT8activateEv	00182940
 YS__UNIT__draw	00182980
 YS__UNIT__EntryScript	00182a78
-_Z16u_call0_00182d80v	00182d80
+YS__UNIT__DeleteAll	00182d80
 YS__UNIT__ClearPlayer	00182df0
 YS__UNIT__SetPlayer	00182f28
 YS__UNIT__static_init_destruct	00182fa0
@@ -2029,7 +2029,7 @@ _ZNK2YS6DAMAGE14is_count_comboEv	0018cdd0
 _ZNK2YS6DAMAGE16is_player_attackEv	0018cef8
 YS__DAMAGE__static_init_destruct	0018cf18
 YS__DAMAGE__static_init	0018d010
-_Z16u_call0_0018d790v	0018d790
+YS__ATTACK__Exit	0018d790
 YS__ATTACK__is_strike	0018d940
 _ZN2YS6ATTACK6is_hitEv	0018dbd8
 YS__ATTACK__refresh	0018e040
@@ -2113,7 +2113,7 @@ YS__STATUS__IsDisableCampMenu	00191e40
 YS__STATUS__static_init_destruct	00191ee0
 YS__STATUS__static_init	00191f00
 message_file_clear	00192028
-_Z16u_tail4_00192048jjjj	00192048
+YS__MESSAGE__Get	00192048
 _ZN2YS7MESSAGE4ReadEii	00192260
 _ZN2YS7MESSAGE4InitEii	00192290
 message_next_page	001923c8
@@ -2488,7 +2488,7 @@ YS__TREASURE__ShowInfo	001a8548
 treasure_table_static_init_destruct	001a8570
 treasure_table_static_init	001a8598
 YS__TREASURE_BOX__TREASURE_BOX	001a8618
-func_001a8678	001a8678
+YS__TREASURE_BOX__set_opened	001a8678
 sys_table_set_memt	001a8908
 get_data_1c7cc10	001a8b28
 func_001a8b38	001a8b38
@@ -2648,7 +2648,7 @@ YS__PIERROT___OVR_attack_callback	001b4098
 YS__LIMIT__dup_member_vm_func22	001b4d10
 YS__LIMIT__dup_vm_func22	001b4d70
 YS__LIMIT__motion_start	001b50b0
-_Z16u_call0_001b5400v	001b5400
+YS__LIMIT__DestroyGlobal	001b5400
 _ZN2YS5LIMIT3endEv	001b5588
 YS__LIMIT__is_add_time	001b5680
 YS__LIMIT__reset_special_command	001b57f8
@@ -2669,7 +2669,7 @@ YS__CHANGEIN__Thread	001b5f68
 _ZN2YS8CHANGEIN15ThreadFinalizerEP4TASK	001b5fe0
 YS__CHANGEIN__Stop	001b6038
 YS__CHANGEIN__CanExec	001b6070
-_Z16u_tail4_001b6298jjjj	001b6298
+YS__CHANGEFORM__begin	001b6298
 YS__CHANGEFORM__release	001b6450
 YS__CHANGEFORM__cleanup	001b6518
 YS__CHANGEFORM__exec	001b65e0
@@ -3073,7 +3073,7 @@ item_entry_is_owned	001d4528
 Tz::JmInfo::IsLimitEnabled(...)	001d4550
 YS__LIMIT_TABLE__update_score	001d4570
 is_halfword42_zero	001d4808
-_Z16u_call4_001d48b0jjjj	001d48b0
+YS__SPECIAL_COMMAND__reset	001d48b0
 _ZN2YS15SPECIAL_COMMAND5checkEPNS_3OBJEPNS_12COMMAND_MENUE	001d48e8
 YS__SPECIAL_COMMAND___check	001d4940
 YS__SPECIAL_COMMAND__set_entry_488	001d4bb8
@@ -3136,9 +3136,9 @@ prize_colosseum_phase_move_step	001d76c8
 YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get	001d76e8
 prize_colosseum_phase_move	001d7730
 _ZN2YS12HE_COLOSSEUM5CheckEv	001d7778
-_Z16u_call0_001d77a0v	001d77a0
-_Z16u_call0_001d7828v	001d7828
-_Z16u_tail0_001d7880v	001d7880
+YS__HE_COLOSSEUM__check_unlock_106	001d77a0
+YS__HE_COLOSSEUM__check_unlock_103	001d7828
+YS__HE_COLOSSEUM__check_unlock_104	001d7880
 sys_table_set_stop	001d7970
 YS__STOP__start	001d79b8
 YS__STOP__end	001d7a08
@@ -3767,7 +3767,7 @@ YI__IMAGE_FREEZE__dtor	002369f0
 YI__IMAGE_FREEZE__dtor_delete	00236a18
 YI__IMAGE_FREEZE__Reset	00236a50
 Tz::MenuBasic::SetGraRes(...)	00236a58
-_Z16u_call4_00236c38jjjj	00236c38
+YI__IMAGE_FREEZE__free_images	00236c38
 _ZN2YI12IMAGE_FREEZE8GetImageEi	00236ca8
 yi_image_freeze_entry_ptr	00236cc0
 trap_yi_image_cache_reset	00236ce0
@@ -3813,7 +3813,7 @@ YI__LAYOUT__dtor	0023c098
 YI__LAYOUT__dtor_delete	0023c0c0
 YI__LAYOUT__Reset	0023c0f8
 Tz::MenuBasic::SetMesRes(...)	0023c100
-_Z16u_call4_0023c300jjjj	0023c300
+YI__LAYOUT__free_sequences	0023c300
 _ZN2YI6LAYOUT15GetSequenceUnitEi	0023c4b8
 YI__LAYOUT__GetImageUnit	0023c4d8
 _Z13func_0023c598Pv	0023c598
@@ -4088,7 +4088,7 @@ entry16_get_bit1	00253928
 Tz__CMData__ReadCallback	00253978
 cmdata_bd_read_callback	002539d0
 get_global_ptr_1dae6c0	00253b00
-func_00253b18	00253b18
+Tz__CMData__GetFreeSize	00253b18
 _ZN2Tz5CmTop4InitEv	00253b30
 Tz::CmTop::ExitPartyImpl(...)	00254020
 _ZN2Tz5CmTop9ExitPartyEv	00254550
@@ -4667,7 +4667,7 @@ _ZN2Tz8MenuFileC1EP9ALLOCATORi	002907c0
 wordarray_destruct	00290820
 Tz__MenuFile__dtor	00290848
 Tz__MenuFile__dtor_delete	00290870
-_Z16u_call4_002908f0jjjj	002908f0
+Tz__MenuFile__free	002908f0
 Tz::JmInfo::IsLoaded(unsigned int)	00290940
 Tz::JmInfo::GetDataImpl(...)	00290948
 Tz::JmInfo::Unload(...)	00290a60
@@ -4892,7 +4892,7 @@ ssl_all_voice_stop	002b9968
 ssl_get_1e2a3c0	002b99a0
 ssl_cmd41	002b99c8
 SslSetReverbDepth	002b9ab8
-_Z16u_tail0_002b9ad0v	002b9ad0
+SOUND__resetState	002b9ad0
 sound_system_init	002b9bd0
 SOUND__softResetInit	002b9c30
 SOUND__fieldInit	002b9e80
@@ -5070,7 +5070,7 @@ worldmap__BG__hideObj	002c2288
 worldmap__Key__setTable	002c22a8
 worldmap__Key__countBothFlagsSet	002c2358
 _ZN8worldmap4Menu4readEv	002c23d8
-_Z16u_tail0_002c23f0v	002c23f0
+menu_alloc_and_init	002c23f0
 _ZN8worldmap4Menu4exitEv	002c2458
 _ZN8worldmap4Menu8toJiminyEi	002c24a8
 wm_story_msg_lookup_first	002c24e0
@@ -5184,7 +5184,7 @@ _ZN2Ti8MiniGame9task_lastEP4TASK	002cedb8
 _ZN2Ti8MiniGame15bbox_is_visibleERKN2dk6AabboxE	002cef58
 Ti__MiniGame___prepare_zone	002cf058
 minigame_current_call_slot20	002cf170
-_Z16u_call4_002cf1b8jjjj	002cf1b8
+Ti__MiniGame__current_vcall20	002cf1b8
 _ZN2Ti8MiniGame4execEv	002cf248
 _ZN2Ti5LFlagC1Ej	002cf268
 _ZN2Ti5LFlag5checkEj	002cf270
@@ -5597,14 +5597,14 @@ qwbuf_select_by_pause	002ef7c8
 movie_static_init	002ef890
 movie_global_ctors	002ef8b0
 SysDataKH2__Init	002ef938
-_Z16u_call4_002ef9e0jjjj	002ef9e0
+SysDataKH2__isValidHeader	002ef9e0
 SysDataKH2__isGameClear	002efa40
 SysDataKH2__SetGameClear	002efa88
 SysDataKH2__MergeProgress	002efa98
 SysDataKH2__Update	002efb08
 save_header_kh2s_update	002efb60
 save_header_kh2s_merge_words	002efb88
-_Z16u_call4_002efc10jjjj	002efc10
+SysDataCOM__isValidHeader	002efc10
 _Z16u_call4_002efc70jjjj	002efc70
 friend_fly_jump_toward	002f0598
 friend_fly_jump_up	002f05d8
@@ -5936,8 +5936,8 @@ dk__BILLBOARD_DISABLE_REASON__dtor	0031d800
 dk__BILLBOARD_DISABLE_REASON__dtor_delete	0031d840
 dk__BILLBOARD_PLACE__dtor_delete	0031d8f8
 dk__Exp__dtor	0031d9b8
-func_0031daf0	0031daf0
-func_0031dd50	0031dd50
+dk__RadarMap__ctor	0031daf0
+dk__GlowPanel__ctor	0031dd50
 _ZN9W1637TabBIvE5ClearEv	0031e2b8
 zero_one_word_b	0031e2c0
 list_unlink_off40_b	0031e2c8
@@ -7034,7 +7034,7 @@ YS__LMPLAYER__LMPLAYER	001d1540
 offset_table_get_entry	001d7ec8
 ryj__PAX__each_group	001de4b0
 pppRyjDrawMatrixWorldNoRotCon	002007e0
-func_002349e8	002349e8
+YI__MCARD__command_finish	002349e8
 trte_is_cleared	0024ad50
 gumipause_is_exist	0027f2b0
 Tz__MenuUtil__GetAlignType	0028dd90
@@ -11395,7 +11395,7 @@ Ti__Path__find_nearest_on_curve	002cdcd8
 Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon	002dff60
 select_move_page	0028a5a8
 dk__WM_LANDING__WM_LANDING	002c29d8
-func_002e4d30	002e4d30
+Ti__Cord__apply_forces	002e4d30
 Tz__JmPuzzle__ChkImageInfo	002b1db8
 sa__MUSICAL_SCORE2__init	00323110
 dk__MISSION_GAUGE__create	001516b0
@@ -11425,7 +11425,7 @@ cmcustom_reset_and_init	0026ec98
 YI__MCARD__queue_get_dir_root	002340f0
 YS__UNIT_GROUP__get_in_rtn_appeal_zone	0019b3d0
 YI__MCARD__Sync	00233e70
-func_0031b940	0031b940
+dk__OctCollFile__matchPolygonKind	0031b940
 kn__TEXAnmWork__getSequenceNo	001325c8
 ys_make_scale_pos_matrix	0016d968
 memcpy	002fdd68
