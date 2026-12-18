@@ -21,13 +21,13 @@ s32 SE3D__checkVolume(u8* p) asm("SE3D__checkVolume");
 s32 SE3D__checkVolume(u8* p) {
     Se3dNode* n = (Se3dNode*)p;
     if (n->type == 3) return n->volume;
-    return_zero_4args(n->bank, n->field_10, n->handle, 0);
+    return_zero_4args(n->bank, n->sound_no, n->handle, 0);
     u32 fl = n->flags;
     s32 v;
     if (fl & 4) v = (s32)((f32)n->volume * 0.8f);
     else v = n->volume;
     if (fl & 8) {
-        return_zero_4args(n->bank, n->field_10, n->handle, 1);
+        return_zero_4args(n->bank, n->sound_no, n->handle, 1);
         return 0;
     }
     return v;

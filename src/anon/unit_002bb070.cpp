@@ -98,7 +98,7 @@ void obj_init_with_temp_blocks(u32 a0, u32 a1) {
     u32 v0 = se_bank_lookup_loaded_default(out0);
     u32 t7 = out1;
 
-    ((Se3dNode*)s0)->field_10 = t7;
+    ((Se3dNode*)s0)->sound_no = t7;
     *&((Se3dNode*)s0)->bank = v0;
 }
 } // n002bb180
@@ -209,7 +209,7 @@ u32 se3d_node_init_iop_voice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
     next_global_id(s16, 1, 5);
     se3d_node_set_pos(s16, s17);
     ((Se3dNode*)s16)->bank = s18;
-    ((Se3dNode*)s16)->field_10 = s19;
+    ((Se3dNode*)s16)->sound_no = s19;
     ((Se3dNode*)s16)->field_2a = (u16)s20;
     return se3d_node_check_handle(s16);
 }
@@ -224,7 +224,7 @@ void se3d_node_init_vsb_voice(u8* p, u32 a, u32 b, u32 c, u32 d) {
     next_global_id(p, 1, 6);
     se3d_node_set_pos(p, c);
     ((Se3dNode*)p)->bank = a;
-    ((Se3dNode*)p)->field_10 = b;
+    ((Se3dNode*)p)->sound_no = b;
     ((Se3dNode*)p)->field_2a = d;
 }
 } // n002bb3f0
@@ -272,11 +272,11 @@ u32 se3d_node_is_playing(u8* p) {
     if (((Se3dNode*)p)->state == 1) return 1;
     switch (((Se3dNode*)p)->type) {
     case 5:
-        return ssl_voice_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->field_10, 0) != 0;
+        return ssl_voice_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->sound_no, 0) != 0;
     case 6:
-        return vsb_voice_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->field_10) != 0;
+        return vsb_voice_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->sound_no) != 0;
     default:
-        return ssl_se_play_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->field_10, ((Se3dNode*)p)->handle) != 0;
+        return ssl_se_play_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->sound_no, ((Se3dNode*)p)->handle) != 0;
     }
 }
 } // n002bb510

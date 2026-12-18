@@ -65,8 +65,8 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
         obj_ctor_copy(buf, o + 24);
         s32 w = -func_0023aa18(buf);
         s32 h = -func_0023aa38(buf);
-        ((DkSpriteMessage*)o)->field_19c = w;
-        ((DkSpriteMessage*)o)->field_1a0 = h;
+        ((DkSpriteMessage*)o)->text_off_x = w;
+        ((DkSpriteMessage*)o)->text_off_y = h;
         Tz__Select__Set(g, o, i, D_003755d0, D_003755d8);
         func_00239870(buf);
     }

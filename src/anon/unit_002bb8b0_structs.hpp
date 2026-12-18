@@ -10,7 +10,7 @@
 
 struct Se3dNode {
     u8 pad_0x00[0x10];
-    u32 field_10;        // 0x10
+    u32 sound_no;        // 0x10 se or voice number inside bank (second half of se_number_split)
     u32 handle;          // 0x14, returned by the SOUND__create* functions
     u32 bank;            // 0x18, matched by SOUND__destroy*Bank
     Se3dNode* next;      // 0x1c, next node of the active list
@@ -24,7 +24,7 @@ struct Se3dNode {
     u8 type;             // 0x31, 2: bg se, 3: fixed volume, 5: iop voice, 6: vsb voice
     u8 pad_0x32[0xe];
 };
-U2BB8B0_CHECK(Se3dNode, field_10, 0x10);
+U2BB8B0_CHECK(Se3dNode, sound_no, 0x10);
 U2BB8B0_CHECK(Se3dNode, handle, 0x14);
 U2BB8B0_CHECK(Se3dNode, bank, 0x18);
 U2BB8B0_CHECK(Se3dNode, next, 0x1c);

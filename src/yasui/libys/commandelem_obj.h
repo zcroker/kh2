@@ -12,7 +12,7 @@ struct YsCommandElem {
     s16 field_4;            // 0x04
     s8 submenu;             // 0x06 menu opened by this command (< 0: none)
     u8 field_7;             // 0x07
-    u32 field_8;            // 0x08 passed to func_00192048
+    u32 msg_id;             // 0x08 command name message id, passed to func_00192048 (message lookup)
     s32 flags;              // 0x0c use-restriction bits (YS__COMMAND_ELEM__can_use); bit 3 tested by the command row draw
     u8 pad_0x10[0x1c - 0x10];
     u8 field_1c;            // 0x1c copied to the PLAYER_COMMAND by decide_command
@@ -21,7 +21,7 @@ struct YsCommandElem {
 };
 typedef char check_yce_kind[(offsetof(YsCommandElem, kind) == 0x2) ? 1 : -1];
 typedef char check_yce_submenu[(offsetof(YsCommandElem, submenu) == 0x6) ? 1 : -1];
-typedef char check_yce_8[(offsetof(YsCommandElem, field_8) == 0x8) ? 1 : -1];
+typedef char check_yce_8[(offsetof(YsCommandElem, msg_id) == 0x8) ? 1 : -1];
 typedef char check_yce_flags[(offsetof(YsCommandElem, flags) == 0xc) ? 1 : -1];
 typedef char check_yce_1c[(offsetof(YsCommandElem, field_1c) == 0x1c) ? 1 : -1];
 typedef char check_yce_2c[(offsetof(YsCommandElem, bits_2c) == 0x2c) ? 1 : -1];

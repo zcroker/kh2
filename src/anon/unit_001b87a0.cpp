@@ -459,7 +459,7 @@ s32 func_0016a080(void*) asm("func_0016a080");
 s32 YS__COMMAND_ELEM__can_use(YsCommandElem* o, u8* p) asm("YS__COMMAND_ELEM__can_use");
 s32 YS__COMMAND_ELEM__can_use(YsCommandElem* o, u8* p) {
     U1b87a0Obj* q = (U1b87a0Obj*)p;
-    if (q->field_b50 == 12) return 0;
+    if (q->form_id == 12) return 0;
     if ((q->flags_588 & 0x1000000) && q->field_b70) {
         if (o->flags & 0x8000) return 0;
     } else {

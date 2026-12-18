@@ -43,7 +43,7 @@ void func_002ead98(u32, TsCardObj* o) {
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(o->vel) : "memory");
     *(f32*)&o->move_speed_1 = D_003634e8;
     *(f32*)&o->move_speed_2 = D_003634ec;
-    *(f32*)&o->field_11c = D_003634f0;
+    *(f32*)&o->turn_speed = D_003634f0;
 }
 
 /* ---- 002eadd8 (gap): action method, clears flag 0x1000, loads params from the table at +300 ---- */
@@ -53,7 +53,7 @@ void func_002eadd8(u32, TsCardObj* o) {
     f32* t = o->param_f;
     *(f32*)&o->move_speed_1 = t[0];
     *(f32*)&o->move_speed_2 = t[1];
-    *(f32*)&o->field_11c = t[3];
+    *(f32*)&o->turn_speed = t[3];
 }
 
 /* ---- 002eae08 ---- */

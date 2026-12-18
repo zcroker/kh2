@@ -34,14 +34,14 @@ struct YsLimitData {
     u8 field_0;              // 0x00 index of the limit's best score (save_data + 0x3d48)
     u8 party[3];             // 0x01 party parts that take part (YS__PARTY__GetByPart)
     u8 pad_0x4[0x20];
-    u32 field_24;            // 0x24 object entry checked with GetCacheBuffStatus
-    u16 field_28;            // 0x28 exec command
-    u16 field_2a;            // 0x2a item (YS__ITEM__GetNum), 0 = none
+    u32 objentry;            // 0x24 object entry: YS__OBJENTRY__ReadRequest, checked with GetCacheBuffStatus
+    u16 command_id;          // 0x28 exec command; key of YS__LIMIT_TABLE__Get
+    u16 item_id;             // 0x2a item (YS__ITEM__GetNum), 0 = none
 };
 U1B_CHECK(YsLimitData, party, 0x1);
-U1B_CHECK(YsLimitData, field_2a, 0x2a);
-U1B_CHECK(YsLimitData, field_24, 0x24);
-U1B_CHECK(YsLimitData, field_28, 0x28);
+U1B_CHECK(YsLimitData, item_id, 0x2a);
+U1B_CHECK(YsLimitData, objentry, 0x24);
+U1B_CHECK(YsLimitData, command_id, 0x28);
 
 // ryj::PAX handle at YS::LIMIT+0x18.
 struct YsLimitPax {

@@ -9,9 +9,9 @@ struct MgJumpPlayer {
     YsPlayerObj player;      // 0x000 YS::PLAYER
     u8 pad_0xb68[0x88];
     f32 field_bf0[4];        // 0xbf0 copy of player.field_540 (initialize / pre_exec)
-    f32 field_c00;           // 0xc00 eased toward 1.0 by exec, clamped to TiMgJumpConfig field_98..field_9c
+    f32 stick_scale;         // 0xc00 1.0 at start; moved by stick Y times stick_scale_step, eased back to 1.0 when idle, clamped
 };
 MJ_CHECK(MgJumpPlayer, field_bf0, 0xbf0);
-MJ_CHECK(MgJumpPlayer, field_c00, 0xc00);
+MJ_CHECK(MgJumpPlayer, stick_scale, 0xc00);
 
 #endif

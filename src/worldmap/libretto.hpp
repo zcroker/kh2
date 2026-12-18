@@ -25,15 +25,15 @@ namespace worldmap {
         u32 field_0c;        // 0x0c
         void* children;      // 0x10 child objects (vtable at +0, next at +0x20), deleted in the dtor
         u8 pad_14[0x2c - 0x14];
-        u32 field_2c[4];     // 0x2c cleared by the ctor
+        u32 widgets[4];       // 0x2c worldmap::ObjWidget pointers, cleared by the ctor
         u32 field_3c;        // 0x3c
-        u8 field_40;         // 0x40
+        u8 file_name;        // 0x40 first char of the file name given to YS_CACHE_BUFF_Alloc
         u8 pad_41[0x68 - 0x41];
-        u32 field_68;        // 0x68 passed to func_00170950 in the dtor
+        u32 file_buf;         // 0x68 YS_CACHE_BUFF_Alloc(file_name); freed by YS::CACHE_BUFF::Free in the dtor
     };
     typedef char check_libretto_children[(offsetof(Libretto, children) == 0x10) ? 1 : -1];
-    typedef char check_libretto_40[(offsetof(Libretto, field_40) == 0x40) ? 1 : -1];
-    typedef char check_libretto_68[(offsetof(Libretto, field_68) == 0x68) ? 1 : -1];
+    typedef char check_libretto_40[(offsetof(Libretto, file_name) == 0x40) ? 1 : -1];
+    typedef char check_libretto_68[(offsetof(Libretto, file_buf) == 0x68) ? 1 : -1];
 
 }  // namespace worldmap
 

@@ -95,7 +95,7 @@ void Ti__MGJumpPlayer___OVR_initialize(u8* p) {
     func_00198860(p, 8);
     *(Vq*)((MgJumpPlayer*)p)->field_bf0 = *(Vq*)((MgJumpPlayer*)p)->player.pos;
     func_0017a7d8(p);
-    ((MgJumpPlayer*)p)->field_c00 = 1.0f;
+    ((MgJumpPlayer*)p)->stick_scale = 1.0f;
 }
 }  // namespace n002dd730
 
@@ -142,19 +142,19 @@ void Ti__MGJumpPlayer___OVR_exec(u8* p) {
         ((MgJumpPlayer*)p)->player.flags_108 |= 0x10000;
     }
     TiMgJumpConfig* prm = func_002dc7c8(id);
-    f32* lo = &func_002dc7c8(id)->field_98;
-    f32* hi = &func_002dc7c8(id)->field_9c;
+    f32* lo = &func_002dc7c8(id)->stick_scale_min;
+    f32* hi = &func_002dc7c8(id)->stick_scale_max;
     if (fabsf(((MgJumpPlayer*)p)->player.command->move_vec[1]) < 0.1f) {
-        f32 d = 1.0f - ((MgJumpPlayer*)p)->field_c00;
-        f32 m = (fabsf(d) < prm->field_94) ? fabsf(d) : prm->field_94;
-        if (d < 0.0f) ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 - m;
-        else ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 + m;
+        f32 d = 1.0f - ((MgJumpPlayer*)p)->stick_scale;
+        f32 m = (fabsf(d) < prm->stick_scale_step) ? fabsf(d) : prm->stick_scale_step;
+        if (d < 0.0f) ((MgJumpPlayer*)p)->stick_scale = ((MgJumpPlayer*)p)->stick_scale - m;
+        else ((MgJumpPlayer*)p)->stick_scale = ((MgJumpPlayer*)p)->stick_scale + m;
     } else {
-        ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 + ((MgJumpPlayer*)p)->player.command->move_vec[1] * prm->field_94;
+        ((MgJumpPlayer*)p)->stick_scale = ((MgJumpPlayer*)p)->stick_scale + ((MgJumpPlayer*)p)->player.command->move_vec[1] * prm->stick_scale_step;
     }
-    f32 c = ((MgJumpPlayer*)p)->field_c00;
-    if (c < *lo) ((MgJumpPlayer*)p)->field_c00 = *lo;
-    else if (*hi < c) ((MgJumpPlayer*)p)->field_c00 = *hi;
+    f32 c = ((MgJumpPlayer*)p)->stick_scale;
+    if (c < *lo) ((MgJumpPlayer*)p)->stick_scale = *lo;
+    else if (*hi < c) ((MgJumpPlayer*)p)->stick_scale = *hi;
 }
 }  // namespace n002dd7d0
 
@@ -278,10 +278,10 @@ void Ti__MGJumpGimObj__MGJumpGimObj_2(u8* o, Word* p, s32 c)
     *(u8**)o = ti_mg_jump_gim_obj_vtable;
     ((MgJumpGimObj*)o)->field_b18 = 300.0f;
     switch (p->u) {
-    case 1637: ((MgJumpGimObj*)o)->field_b14 = 1; break;
-    case 1636: ((MgJumpGimObj*)o)->field_b14 = 2; break;
-    case 1638: ((MgJumpGimObj*)o)->field_b14 = 0; break;
-    case 1639: ((MgJumpGimObj*)o)->field_b14 = 3; break;
+    case 1637: ((MgJumpGimObj*)o)->gim_kind = 1; break;
+    case 1636: ((MgJumpGimObj*)o)->gim_kind = 2; break;
+    case 1638: ((MgJumpGimObj*)o)->gim_kind = 0; break;
+    case 1639: ((MgJumpGimObj*)o)->gim_kind = 3; break;
     }
 }
 }  // namespace n002dd9e0
@@ -300,10 +300,10 @@ void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) {
     *(u32*)o = (u32)&ti_mg_jump_gim_obj_vtable;
     ((MgJumpGimObj*)o)->field_b18 = 300.0f;
     switch (a1->id) {
-    case 1636: ((MgJumpGimObj*)o)->field_b14 = 2; break;
-    case 1637: ((MgJumpGimObj*)o)->field_b14 = 1; break;
-    case 1638: ((MgJumpGimObj*)o)->field_b14 = 0; break;
-    case 1639: ((MgJumpGimObj*)o)->field_b14 = 3; break;
+    case 1636: ((MgJumpGimObj*)o)->gim_kind = 2; break;
+    case 1637: ((MgJumpGimObj*)o)->gim_kind = 1; break;
+    case 1638: ((MgJumpGimObj*)o)->gim_kind = 0; break;
+    case 1639: ((MgJumpGimObj*)o)->gim_kind = 3; break;
     }
 }
 }  // namespace n002dda88

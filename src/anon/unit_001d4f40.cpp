@@ -795,7 +795,7 @@ void YS__FORM_LEVEL__AddExp(u8* self, s32 add) asm("YS__FORM_LEVEL__AddExp");
 void YS__FORM_LEVEL__AddExp(u8* self, s32 add)
 {
     if (YS__MISSION__IsNoExp(self)) return;
-    u32 k = ((U1b87a0Obj*)self)->field_b50;
+    u32 k = ((U1b87a0Obj*)self)->form_id;
     s32 up = 0;
     Level* e = YS__SAVERAM_BATTLE__get_formram(saveram_battle, k);
     e->v += add;
@@ -827,7 +827,7 @@ void YS__FORM_LEVEL__CheckBrave(u32 a0, u32 a1) {
     if (t == 0) {
         return;
     }
-    if (((U1b87a0Obj*)p)->field_b50 != 1) {
+    if (((U1b87a0Obj*)p)->form_id != 1) {
         return;
     }
     YS__FORM_LEVEL__AddExp(p, 1);
@@ -840,7 +840,7 @@ s32 func_0019c898(u32) asm("func_0019c898");
 void YS__FORM_LEVEL__AddExp(u8*, u32) asm("YS__FORM_LEVEL__AddExp");
 void YS__FORM_LEVEL__CheckWisdomAndFinal(u32 id, u8* o) asm("YS__FORM_LEVEL__CheckWisdomAndFinal");
 void YS__FORM_LEVEL__CheckWisdomAndFinal(u32 id, u8* o) {
-    switch (((U1b87a0Obj*)o)->field_b50) {
+    switch (((U1b87a0Obj*)o)->form_id) {
     case 2:
         if (id - 1000 >= 1012) return;
         if (func_0019c898(id)) return;
@@ -860,7 +860,7 @@ namespace n001d6110 {
 void YS__FORM_LEVEL__AddExp(...) asm("YS__FORM_LEVEL__AddExp");
 void func_001d6110(u32 a0, u8* a1) asm("func_001d6110");
 void func_001d6110(u32 a0, u8* a1) {
-    if (((U1b87a0Obj*)a1)->field_b50 != 4) {
+    if (((U1b87a0Obj*)a1)->form_id != 4) {
         return;
     }
     YS__FORM_LEVEL__AddExp((u32)a1, a0);
@@ -872,7 +872,7 @@ namespace n001d6148 {
 void YS__FORM_LEVEL__AddExp(u8*, u32) asm("YS__FORM_LEVEL__AddExp");
 void YS__FORM_LEVEL__CheckLimit(u8* p, s32 id) asm("YS__FORM_LEVEL__CheckLimit");
 void YS__FORM_LEVEL__CheckLimit(u8* p, s32 id) {
-    if (((U1b87a0Obj*)p)->field_b50 == 3) {
+    if (((U1b87a0Obj*)p)->form_id == 3) {
         switch (id) {
         case 686: case 700: case 703: case 706:
             YS__FORM_LEVEL__AddExp(p, 1);

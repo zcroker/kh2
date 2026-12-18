@@ -108,11 +108,11 @@ u32 func_0011a378(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
         *a3 = 0;
         FpFriend* t5 = (FpFriend*)((KnFriendPersonality*)a0)->obj;
-        a2[0] = t5->field_9f4[0];
-        a2[1] = t5->field_9f4[1];
-        a2[2] = t5->field_9f4[2];
-        a2[3] = t5->field_9f4[3];
-        a2[4] = t5->field_9f4[4];
+        a2[0] = t5->target[0];
+        a2[1] = t5->target[1];
+        a2[2] = t5->target[2];
+        a2[3] = t5->target[3];
+        a2[4] = t5->target[4];
         return 1;
     }
 

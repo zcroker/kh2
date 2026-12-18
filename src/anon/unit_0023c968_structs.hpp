@@ -37,8 +37,8 @@ struct U23C968_Layout {
     u32 seq_tab;            // 0x10 U23C968_SeqRec[]
     u32 anim_tab;           // 0x14 U23C968_AnimRec[]
     u8 pad_18[0x2c - 0x18];
-    u32 field_2c;           // 0x2c base of 344-byte sequences (GetLoopMode)
-    u32 field_30;           // 0x30 second 344-byte sequence array
+    u32 sequences;          // 0x2c new[] array of 344-byte YiSequence objects (GetLoopMode), destructed by the dtor
+    u32 sequences_2;        // 0x30 second new[] YiSequence array
     u8 pad_34[0x38 - 0x34];
     s32 state;              // 0x38 2 and 3 = playing
     u8 pad_3c[0x40 - 0x3c];
@@ -53,8 +53,8 @@ struct U23C968_Layout {
 };
 U23C968_CHECK(U23C968_Layout, seq_tab, 0x10);
 U23C968_CHECK(U23C968_Layout, anim_tab, 0x14);
-U23C968_CHECK(U23C968_Layout, field_2c, 0x2c);
-U23C968_CHECK(U23C968_Layout, field_30, 0x30);
+U23C968_CHECK(U23C968_Layout, sequences, 0x2c);
+U23C968_CHECK(U23C968_Layout, sequences_2, 0x30);
 U23C968_CHECK(U23C968_Layout, state, 0x38);
 U23C968_CHECK(U23C968_Layout, field_40, 0x40);
 U23C968_CHECK(U23C968_Layout, field_48, 0x48);

@@ -97,8 +97,8 @@ void YS__BTLOBJ___OVR_leave_req(u8*) asm("YS__BTLOBJ___OVR_leave_req");
 void func_001b1e00(u8* o) asm("func_001b1e00");
 void func_001b1e00(u8* o) {
     if (func_0019baa8(o) == 0 && (((YsBtlObj*)o)->flags_7f8 & 4)) {
-        func_001cc160(o, (u32)((YsBtlObj*)o)->field_ac8);
-        YS__PRIZEBOX__DropNmPresent(o, (u32)((YsBtlObj*)o)->field_acc);
+        func_001cc160(o, (u32)((YsBtlObj*)o)->prize_count);
+        YS__PRIZEBOX__DropNmPresent(o, (u32)((YsBtlObj*)o)->present_count);
     }
     YS__BTLOBJ___OVR_leave_req(o);
 }

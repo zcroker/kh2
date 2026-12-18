@@ -54,9 +54,9 @@ YS_FRIEND_CHECK(YsFriendCfg, field_168, 0x168);
 // An object whose u16 at 0x4c is read as a form/kind id (func_0016e920 result, YS__FRIEND__Appear arg).
 struct YsFriendEntry {
     u8 pad_0x0[0x4c];
-    u16 field_4c;  // 0x4c
+    u16 part;      // 0x4c party part, passed to YS__SACRIFICE__StartPart / CheckForm
 };
-YS_FRIEND_CHECK(YsFriendEntry, field_4c, 0x4c);
+YS_FRIEND_CHECK(YsFriendEntry, part, 0x4c);
 
 
 struct YsFriendObj : YsObj {

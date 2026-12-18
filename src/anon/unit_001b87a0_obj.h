@@ -12,11 +12,11 @@
 
 struct U1b87a0Obj : YsObj {
     u8 pad_0x9b4[0x19c];
-    s32 field_b50;            // 0xb50
+    s32 form_id;              // 0xb50 drive form: key for YS__SAVERAM_BATTLE__get_formram; 1 Brave check, 2/5 Wisdom/Final checks, 4 Master
     u8 pad_0xb54[0x1c];
     s32 field_b70;            // 0xb70
 };
-U1B87A0_CHECK(U1b87a0Obj, field_b50, 0xb50);
+U1B87A0_CHECK(U1b87a0Obj, form_id, 0xb50);
 U1B87A0_CHECK(U1b87a0Obj, field_b70, 0xb70);
 
 // YS::WORLDFLAG record passed to YS__WORLDFLAG__exec.

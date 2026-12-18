@@ -398,7 +398,7 @@ void func_001d1a50(u32 a0) {
         (u32)&m->max,
         m->field_24);
 
-    m->field_30 = v;
+    m->dk_counter = v;
 
     if ((m->flags_w & 8u) != 0) {
         func_00150610(v);
@@ -478,7 +478,7 @@ void dk__COUNTER__alert(u8*) asm("dk__COUNTER__alert");
 void YS__MISSION2D__set_warning(u8*) asm("YS__MISSION2D__set_warning");
 void func_001d1bf0(u8* p) asm("func_001d1bf0");
 void func_001d1bf0(u8* p) {
-    u8* t = ((u8*)((Mission2D*)p)->field_30);
+    u8* t = ((u8*)((Mission2D*)p)->dk_counter);
     if (t) dk__COUNTER__alert(t);
     YS__MISSION2D__set_warning(p);
 }
@@ -490,7 +490,7 @@ void dk__COUNTER__releaseAlert(...) asm("dk__COUNTER__releaseAlert");
 void YS__MISSION_COUNT__reset_warning(u8* a0) asm("_Z32YS__MISSION_COUNT__reset_warningPh");
 void YS__MISSION_COUNT__reset_warning(u8* a0) {
     u8* s0 = a0;
-    u8* t7 = ((u8*)((Mission2D*)a0)->field_30);
+    u8* t7 = ((u8*)((Mission2D*)a0)->dk_counter);
     if (t7 != 0) {
         dk__COUNTER__releaseAlert(t7);
     }
@@ -563,7 +563,7 @@ void func_001d1d00(u32 a0) {
         YS__MISSION_GAUGE__destroy(s0);
 
         f32 f = (f32)m->max;
-        m->field_30 = dk__INFORMATION__openMissionGauge(
+        m->dk_counter = dk__INFORMATION__openMissionGauge(
             m->field_4,
             m->field_8,
             m->field_20,
@@ -618,7 +618,7 @@ void dk__MISSION_GAUGE__alert(u8*) asm("dk__MISSION_GAUGE__alert");
 void YS__MISSION2D__set_warning(u8*) asm("YS__MISSION2D__set_warning");
 void func_001d1e50(u8* p) asm("func_001d1e50");
 void func_001d1e50(u8* p) {
-    u8* t = ((u8*)((Mission2D*)p)->field_30);
+    u8* t = ((u8*)((Mission2D*)p)->dk_counter);
     if (t) dk__MISSION_GAUGE__alert(t);
     YS__MISSION2D__set_warning(p);
 }
@@ -630,7 +630,7 @@ void dk__MISSION_GAUGE__releaseAlert(...) asm("dk__MISSION_GAUGE__releaseAlert")
 void YS__MISSION_GAUGE__reset_warning(u8* a0) asm("_Z32YS__MISSION_GAUGE__reset_warningPh");
 void YS__MISSION_GAUGE__reset_warning(u8* a0) {
     u8* s0 = a0;
-    u8* t7 = ((u8*)((Mission2D*)a0)->field_30);
+    u8* t7 = ((u8*)((Mission2D*)a0)->dk_counter);
     if (t7 != 0) {
         dk__MISSION_GAUGE__releaseAlert(t7);
     }
@@ -713,7 +713,7 @@ void obj_ctor_3525c8(u8* p) {
     m->field_8 = 0;
     func_00320400(p + 12);
     YS__MISSION2D__init(p, -1);
-    m->field_30 = 0;
+    m->dk_counter = 0;
     *(u32*)p = (u32)ys_combocounter_vtable;
     func_001d19e8(p, -1);
     m->count = 0;
@@ -788,7 +788,7 @@ void func_001d20a8(u32 a0) {
         (u32)&m->field_38,
         m->field_24);
 
-    m->field_30 = v;
+    m->dk_counter = v;
 }
 }  // namespace n001d20a8
 

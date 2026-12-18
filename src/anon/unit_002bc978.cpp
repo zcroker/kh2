@@ -1012,7 +1012,7 @@ void worldmap__Libretto__dtor_2(u8* p) {
         if (o) o->vt[1](o);
         o = n;
     }
-    if (((worldmap::Libretto*)p)->field_68) func_00170950(((worldmap::Libretto*)p)->field_68);
+    if (((worldmap::Libretto*)p)->file_buf) func_00170950(((worldmap::Libretto*)p)->file_buf);
     YS__LIBRETTO__Free(((worldmap::Libretto*)p)->slot);
     func_00170320(-200);
     worldmap_libretto_current = 0;
@@ -1039,7 +1039,7 @@ void worldmap__Libretto__dtor(u8* p) {
         if (o) ((worldmap::LibrettoChild*)o)->vt[1](o);
         o = next;
     }
-    if (((worldmap::Libretto*)p)->field_68) func_00170950(((worldmap::Libretto*)p)->field_68);
+    if (((worldmap::Libretto*)p)->file_buf) func_00170950(((worldmap::Libretto*)p)->file_buf);
     YS__LIBRETTO__Free(((worldmap::Libretto*)p)->slot);
     func_00170320(-200);
     worldmap_libretto_current.v = 0;

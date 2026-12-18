@@ -25,8 +25,8 @@ struct YsBtlObj : YsStdObj {
         s32 field_abc[3];
         u32 mask_abc[3];   // on, set, off (old YsU1bObj::mask_abc)
     };
-    s32 field_ac8;         // 0xac8
-    s32 field_acc;         // 0xacc
+    s32 prize_count;       // 0xac8 prizes carried: YS::PRIZE_CA::Appear spawns and decrements, on_get increments
+    s32 present_count;     // 0xacc count passed to YS__PRIZEBOX__DropNmPresent on defeat (other callers pass 1)
     f32 hitback[4];        // 0xad0 hitback vector; [3] is its speed
     u8* hitmark;           // 0xae0 ryj::EFFECT (bind_hitmark)
     union {                // 0xae4

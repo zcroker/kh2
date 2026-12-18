@@ -260,7 +260,7 @@ void func_0023c300(void* a0) {
 
     s1 = (u8*)a0;
 
-    a = (u8*)((U23C968_Layout*)s1)->field_2c;
+    a = (u8*)((U23C968_Layout*)s1)->sequences;
     if (a != 0) {
         s0 = a + (*(s32*)(a - 4) * 344);
         for (;;) {
@@ -269,13 +269,13 @@ void func_0023c300(void* a0) {
             }
             s0 -= 344;
             ((void(**)(void*))(*(u32*)s0))[0]((void*)s0);
-            a = (u8*)((U23C968_Layout*)s1)->field_2c;
+            a = (u8*)((U23C968_Layout*)s1)->sequences;
         }
         func_00106450((void*)(a - 4));
-        ((U23C968_Layout*)s1)->field_2c = 0;
+        ((U23C968_Layout*)s1)->sequences = 0;
     }
 
-    a = (u8*)((U23C968_Layout*)s1)->field_30;
+    a = (u8*)((U23C968_Layout*)s1)->sequences_2;
     if (a != 0) {
         s0 = a + (*(s32*)(a - 4) * 344);
         for (;;) {
@@ -284,10 +284,10 @@ void func_0023c300(void* a0) {
             }
             s0 -= 344;
             ((void(**)(void*))(*(u32*)s0))[0]((void*)s0);
-            a = (u8*)((U23C968_Layout*)s1)->field_30;
+            a = (u8*)((U23C968_Layout*)s1)->sequences_2;
         }
         func_00106450((void*)(a - 4));
-        ((U23C968_Layout*)s1)->field_30 = 0;
+        ((U23C968_Layout*)s1)->sequences_2 = 0;
     }
 }
 }  // namespace n0023c300
@@ -295,9 +295,9 @@ void func_0023c300(void* a0) {
 // 0023c3b0 (was gap)
 namespace n0023c3b0 {
 u8* func_0023c3b0(u8* p, s32 i) asm("func_0023c3b0");
-u8* func_0023c3b0(u8* p, s32 i) { return (u8*)((U23C968_Layout*)p)->field_2c + i * 344; }
+u8* func_0023c3b0(u8* p, s32 i) { return (u8*)((U23C968_Layout*)p)->sequences + i * 344; }
 u8* func_0023c3c8(u8* p, s32 i) asm("func_0023c3c8");
-u8* func_0023c3c8(u8* p, s32 i) { return (u8*)((U23C968_Layout*)p)->field_30 + i * 344; }
+u8* func_0023c3c8(u8* p, s32 i) { return (u8*)((U23C968_Layout*)p)->sequences_2 + i * 344; }
 }  // namespace n0023c3b0
 
 // 0023c3e0 (was src/anon/batch_w243.cpp)

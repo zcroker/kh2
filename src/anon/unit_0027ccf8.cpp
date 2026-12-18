@@ -61,8 +61,8 @@ void Tz__CmConfig__CreateList(void) {
             func_00138c68(e, w * c, i * h);
             func_00139620(e);
             func_00139688(e);
-            ((DkSpriteMessage*)e)->field_19c = hh;
-            ((DkSpriteMessage*)e)->field_1a0 = 0;
+            ((DkSpriteMessage*)e)->text_off_x = hh;
+            ((DkSpriteMessage*)e)->text_off_y = 0;
             ((DkSpriteMessage*)e)->align_type = 2;
         }
     }

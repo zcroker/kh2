@@ -32,7 +32,7 @@ void YS__LIMIT_TABLE__SummonRead(u32 a0) {
     u32 v0 = YS__LIMIT_TABLE__get_filename(s0);
     YS__CACHE_BUFF__ReadRequestApdx(v0, 5000, 7, 0);
 
-    u32 p = ((YsLimitData*)s0)->field_24;
+    u32 p = ((YsLimitData*)s0)->objentry;
     if (p != 0) {
         YS__OBJENTRY__ReadRequest(p, 5000, 7);
     }
@@ -171,7 +171,7 @@ u32 func_001d3de0(u32 a0) {
         goto end;
     }
 
-    t15 = ((YsLimitData*)s0)->field_24;
+    t15 = ((YsLimitData*)s0)->objentry;
     if (t15 == 0) {
         goto set1;
     }
@@ -206,7 +206,7 @@ s32 YS__LIMIT_TABLE__can_exec(u8* self) asm("YS__LIMIT_TABLE__can_exec");
 s32 YS__LIMIT_TABLE__can_exec(u8* self)
 {
     if (func_00170978(YS__LIMIT_TABLE__get_filename(self)) != 2) return 0;
-    if (((YsLimitData*)self)->field_24 && !func_001a9758(((YsLimitData*)self)->field_24, 0)) return 0;
+    if (((YsLimitData*)self)->objentry && !func_001a9758(((YsLimitData*)self)->objentry, 0)) return 0;
     for (s32 i = 0; i < 2; i++) {
         u32 o = func_0017df58(i);
         if (YS__OBJ__is_exist((void*)o) && !YS__FRIEND__can_sacrifice_leave(o)) return 0;
@@ -226,7 +226,7 @@ s32 YS__LIMIT_TABLE__can_exec(u8* self)
 namespace n001d3f38 {
 s32 YS__LIMIT_TABLE__is_change_idle(u8* p) asm("YS__LIMIT_TABLE__is_change_idle");
 s32 YS__LIMIT_TABLE__is_change_idle(u8* p) {
-    switch (((YsLimitData*)p)->field_28) {
+    switch (((YsLimitData*)p)->command_id) {
     case 282:
     case 344:
     case 484:
@@ -271,7 +271,7 @@ u8* YS__LIMIT_TABLE__Get(u32 id) asm("YS__LIMIT_TABLE__Get");
 u8* YS__LIMIT_TABLE__Get(u32 id) {
     for (s32 i = 0; i < sys_limt->count; i++) {
         u8* e = sys_limt->e[i];
-        if (YS__LIMIT_TABLE__is_enable(e) && ((YsLimitData*)e)->field_28 == id) return e;
+        if (YS__LIMIT_TABLE__is_enable(e) && ((YsLimitData*)e)->command_id == id) return e;
     }
     return 0;
 }
@@ -430,7 +430,7 @@ LimitEntry* GetLimitEntry(s32 id) {
 namespace n001d4528 {
 s32 YS__ITEM__GetNum(u16, u8) asm("YS__ITEM__GetNum");
 u32 item_entry_is_owned(u8* p) asm("item_entry_is_owned");
-u32 item_entry_is_owned(u8* p) { return YS__ITEM__GetNum(((YsLimitData*)p)->field_2a, p[1]) > 0; }
+u32 item_entry_is_owned(u8* p) { return YS__ITEM__GetNum(((YsLimitData*)p)->item_id, p[1]) > 0; }
 } // n001d4528
 
 // 001d4550 (from src/anon/tiny_auto80_fptr4.cpp)
@@ -522,7 +522,7 @@ namespace n001d4808 {
 u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) asm("is_halfword42_zero");
 u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = (u32)(((YsLimitData*)r4)->field_2a);
+    r2 = (u32)(((YsLimitData*)r4)->item_id);
     r2 = ((u32)r2 < 0x00000001u);
     return r2;
 }
@@ -705,7 +705,7 @@ void YS__MISSION_SCORE__MISSION_SCORE(u8* p) {
     m->field_8 = 0;
     m->flags_w = 0;
     YS__MISSION2D__init(p, -1);
-    m->field_30 = 0;
+    m->dk_counter = 0;
     *(u32*)p = (u32)D_00352750;
     u8* e = p + 57;
     for (s32 i = 127; i >= 0; i--) {
@@ -772,7 +772,7 @@ u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r11 = ((Mission2D*)s0)->field_24;
     u32 r8 = 4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__INFORMATION__openCounter)(r4, r5, r6, r7, r8, r9, r10, r11);
-    ((Mission2D*)s0)->field_30 = ret;
+    ((Mission2D*)s0)->dk_counter = ret;
     return ret;
 }
 } // n001d4e00

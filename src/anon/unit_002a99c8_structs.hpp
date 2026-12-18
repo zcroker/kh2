@@ -74,9 +74,9 @@ struct TreasureEnt {
     u8 field_4;
     u8 area_world;        // passed to Tz::Jiminy::AreaWorld2JmWorld
     u8 pad_6[2];
-    u16 field_8;
+    u16 progress_flag;    // YS::PROGRESS::CheckFlag id; 0 and 0x800 = none
 };
 typedef char check_TreasureEnt_item[(offsetof(TreasureEnt, item) == 2) ? 1 : -1];
-typedef char check_TreasureEnt_8[(offsetof(TreasureEnt, field_8) == 8) ? 1 : -1];
+typedef char check_TreasureEnt_8[(offsetof(TreasureEnt, progress_flag) == 8) ? 1 : -1];
 
 #endif

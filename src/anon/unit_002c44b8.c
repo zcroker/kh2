@@ -179,10 +179,10 @@ void dk__WM_LANDING__createSelect(P44b8* p)
                 YI__IMAGE__InitLoadImage(o);
                 ((YiImage44b8*)o)->field_190 = 1;
                 u8* v = menuitem_alloc_from_pool(h, (s32)o, 11, -1, 0);
-                ((DkSprite44b8*)v)->field_190 = box;
-                ((DkSprite44b8*)v)->field_188 = 11;
+                ((DkSprite44b8*)v)->parent_seq = box;
+                ((DkSprite44b8*)v)->sq_num = 11;
                 dk__Obj2D__DoubleSuicideOn(v);
-                if (((DkSprite44b8*)v)->field_190) {
+                if (((DkSprite44b8*)v)->parent_seq) {
                     ((DkSprite44b8*)v)->parent = 0;
                     dk__Obj2D__DoubleSuicideOn(v);
                     if (((DkSprite44b8*)v)->parent) func_0031ac78(v, 0);
@@ -238,13 +238,13 @@ done:
         s32 kind = 52;
         u8* v = menuitem_alloc_from_pool(res, p->f13644, kind, -1, 0);
         p->slots[i] = v;
-        ((DkSprite44b8*)v)->field_188 = kind;
+        ((DkSprite44b8*)v)->sq_num = kind;
         ((DkSprite44b8*)v)->parent = pg;
         dk__Obj2D__DoubleSuicideOn(v);
         if (((DkSprite44b8*)v)->parent) {
-            ((DkSprite44b8*)v)->field_190 = 0;
+            ((DkSprite44b8*)v)->parent_seq = 0;
             dk__Obj2D__DoubleSuicideOn(v);
-            if (((DkSprite44b8*)v)->field_190) dk_sprite_set_parent(v, 0);
+            if (((DkSprite44b8*)v)->parent_seq) dk_sprite_set_parent(v, 0);
         }
         func_00139660(v);
         func_001395f8(v);
@@ -259,9 +259,9 @@ done:
         ((DkSprite44b8*)b)->parent = v;
         dk__Obj2D__DoubleSuicideOn(b);
         if (((DkSprite44b8*)b)->parent) {
-            ((DkSprite44b8*)b)->field_190 = 0;
+            ((DkSprite44b8*)b)->parent_seq = 0;
             dk__Obj2D__DoubleSuicideOn(b);
-            if (((DkSprite44b8*)b)->field_190) dk_sprite_set_parent(b, 0);
+            if (((DkSprite44b8*)b)->parent_seq) dk_sprite_set_parent(b, 0);
         }
         dk__Obj2D__DoubleSuicideOn(p->btns[i].pad);
     }

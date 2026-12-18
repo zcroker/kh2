@@ -13,15 +13,15 @@ typedef struct DkSprite44b8 DkSprite44b8;
 struct DkSprite44b8 {
     u8 pad0[0x18];
     u8 seq[0x170];      // 0x018 YI::SEQUENCE
-    s32 field_188;      // 0x188 set to the menu item kind
+    s32 sq_num;         // 0x188 sequence number (DkSprite::sq_num), set to the menu item kind
     u8* parent;         // 0x18c sprite this one follows
-    u8* field_190;      // 0x190 cleared when parent is set (and the reverse)
+    u8* parent_seq;     // 0x190 parent sequence (DkSprite::parent_seq); cleared when parent is set (and the reverse)
     u8 pad194[4];
 };
 U2C44B8_CHECK(DkSprite44b8, seq, 0x18);
-U2C44B8_CHECK(DkSprite44b8, field_188, 0x188);
+U2C44B8_CHECK(DkSprite44b8, sq_num, 0x188);
 U2C44B8_CHECK(DkSprite44b8, parent, 0x18c);
-U2C44B8_CHECK(DkSprite44b8, field_190, 0x190);
+U2C44B8_CHECK(DkSprite44b8, parent_seq, 0x190);
 typedef char check_DkSprite44b8_size[(sizeof(DkSprite44b8) == 0x198) ? 1 : -1];
 
 // dk::SpriteMessage (0x1b4 bytes): a dk::Sprite followed by message fields.

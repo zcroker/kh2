@@ -474,8 +474,8 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
         obj_ctor_copy(buf, o);
         a = -func_0023aa18(buf);
         b = -func_0023aa38(buf);
-        v->field_19c = a;
-        v->field_1a0 = b;
+        v->text_off_x = a;
+        v->text_off_y = b;
         Tz__Select__Set(s2, v, i, D_00375840, D_00375848);
         func_00239870(buf);
     }

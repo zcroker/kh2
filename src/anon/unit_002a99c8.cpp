@@ -1037,7 +1037,7 @@ void Tz__JmNewInfo__CheckTreasure(void) {
         it = YS__TREASURE__TABLE__Each(it);
         if (!it) return;
         if (it[4]) continue;
-        u16 id = ((TreasureEnt*)it)->field_8;
+        u16 id = ((TreasureEnt*)it)->progress_flag;
         if (!id) continue;
         if (id == 2048) continue;
         if (!func_00181500(id)) continue;
@@ -1070,7 +1070,7 @@ u32 Tz__JmNewInfo__isTreasureNew(s32 who) {
         p = YS__TREASURE__TABLE__Each(p);
         if (!p) break;
         if (p[4]) continue;
-        u16 t = ((TreasureEnt*)p)->field_8;
+        u16 t = ((TreasureEnt*)p)->progress_flag;
         if (t == 0 || t == 2048) continue;
         s32 v = Tz__Jiminy__AreaWorld2JmWorld(p[5]);
         if (who >= 0 && v != who) continue;
@@ -1101,7 +1101,7 @@ s32 Tz__JmNewInfo__isTreasureHist(s32 key)
     for (;;) {
         e = YS__TREASURE__TABLE__Each(e);
         if (e == 0) break;
-        if (e[4] == 0 && ((TreasureEnt*)e)->field_8 != 0 && ((TreasureEnt*)e)->field_8 != 0x800
+        if (e[4] == 0 && ((TreasureEnt*)e)->progress_flag != 0 && ((TreasureEnt*)e)->progress_flag != 0x800
             && (key < 0 || Tz__Jiminy__AreaWorld2JmWorld(e[5]) == key)) {
             u32* gb = jm_new_info_flags->bits_ec;
             u32 m = 1 << (i & 31);
@@ -1132,8 +1132,8 @@ void Tz__JmNewInfo__SetTreasureFlg(s32 id) {
         e = YS__TREASURE__TABLE__Each(e);
         if (!e) break;
         if (e[4]) continue;
-        if (((TreasureEnt*)e)->field_8 == 0) continue;
-        if (((TreasureEnt*)e)->field_8 == 0x800) continue;
+        if (((TreasureEnt*)e)->progress_flag == 0) continue;
+        if (((TreasureEnt*)e)->progress_flag == 0x800) continue;
         if (Tz__Jiminy__AreaWorld2JmWorld(e[5]) != id) continue;
         u32 m = 1 << (i & 31);
         u32 w4 = (i >> 5) * 4;
@@ -2404,7 +2404,7 @@ bool Tz__JmComplete__isTreasureComp(s32 who)
         e = YS__TREASURE__TABLE__Each(e);
         if (!e) break;
         if (e[4] == 0) {
-            u16 k = ((TreasureEnt*)e)->field_8;
+            u16 k = ((TreasureEnt*)e)->progress_flag;
             if (k != 0 && k != 2048) {
                 if (who < 0 || Tz__Jiminy__AreaWorld2JmWorld(e[5]) == who) {
                     if (!TestBit(jm_complete_flags->bits_ec, idx)) { r = false; break; }

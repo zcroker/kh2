@@ -187,7 +187,7 @@ struct YsObj {
     };
     f32 move_speed_2;               // 0x114
     f32 jump_height;                  // 0x118
-    f32 field_11c;                  // 0x11c
+    f32 turn_speed;                 // 0x11c 4th param after move_speed_1/2, jump_height (skate s_turn_small/s_turn_big)
     f32 field_120;                  // 0x120
     u8 pad_0x124[8];
     union {                         // 0x12c parameter record (f32 at 0x24 and 0x28)

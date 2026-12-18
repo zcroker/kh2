@@ -70,13 +70,13 @@ extern f32 D_00363448 asm("D_00363448");
 extern f32 D_0036344c asm("D_0036344c");
 void func_002eab20(void*, u8* o) asm("func_002eab20");
 void func_002eab20(void*, u8* o) {
-    *(f32*)&YS_PARTY(o)->field_11c = D_00363448;
+    *(f32*)&YS_PARTY(o)->turn_speed = D_00363448;
     *(f32*)&YS_PARTY(o)->jump_height = D_0036344c;
 }
 void func_002eab40(void*, u8* o) asm("func_002eab40");
 void func_002eab40(void*, u8* o) {
     TsDiceParam* t = (TsDiceParam*)YS_PARTY(o)->param;
-    YS_PARTY(o)->field_11c = t->field_c;
+    YS_PARTY(o)->turn_speed = t->field_c;
     YS_PARTY(o)->jump_height = t->field_8;
 }
 void func_002eab58(void*, u8* o) asm("func_002eab58");

@@ -25,10 +25,10 @@ struct DkLayout {
     u8 pad_0x10[8];
     u8 image_freeze[0x18]; // 0x18 YI::IMAGE_FREEZE
     u8 layout[0x70];       // 0x30 YI::LAYOUT
-    u32 field_a0;          // 0xa0 data handle passed to func_00153cc8, freed by func_00170950
+    u32 text_data;         // 0xa0 text data given to Tz::LeadDataSetText (func_0023fa08), freed by YS::CACHE_BUFF::Free
 };
 typedef char check_DkLayout_field_c[((u32)&((DkLayout*)0)->field_c == 0xc) ? 1 : -1];
-typedef char check_DkLayout_field_a0[((u32)&((DkLayout*)0)->field_a0 == 0xa0) ? 1 : -1];
+typedef char check_DkLayout_field_a0[((u32)&((DkLayout*)0)->text_data == 0xa0) ? 1 : -1];
 typedef char check_DkLayout_size[(sizeof(DkLayout) == 164) ? 1 : -1];
 
 // 00153678 (was src/anon/batch_w1941_nsa.cpp)
@@ -282,10 +282,10 @@ void func_00153cc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s3 = a3;
     u32 s4 = a4;
 
-    ((DkLayout*)s0)->field_a0 = a1;
+    ((DkLayout*)s0)->text_data = a1;
 
     func_0023f800(ctx);
-    func_0023fa08(ctx, ((DkLayout*)s0)->field_a0);
+    func_0023fa08(ctx, ((DkLayout*)s0)->text_data);
 
     u32 s1 = func_0023f948(ctx, 0);
     u32 v = func_0023f908(ctx, 0);
@@ -343,7 +343,7 @@ void func_00170950(u32) asm("func_00170950");
 void dk__Layout__destroy(u8*) asm("dk__Layout__destroy");
 void func_00153e70(u8* p) asm("func_00153e70");
 void func_00153e70(u8* p) {
-    func_00170950(((DkLayout*)p)->field_a0);
+    func_00170950(((DkLayout*)p)->text_data);
     dk__Layout__destroy(p);
 }
 }  // namespace

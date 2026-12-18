@@ -24,7 +24,7 @@ struct U2BE020_BarEntry {
 };
 U2BE020_CHECK(U2BE020_BarEntry, field_8, 0x8);
 
-// worldmap::ObjWidget (560 bytes, stored in Libretto.field_2c[]).
+// worldmap::ObjWidget (560 bytes, stored in Libretto.widgets[]).
 struct U2BE020_ObjWidget {
     u8 pad_0[0x210];
     f32 vec[4];             // 0x210 set by entry_set_vec4

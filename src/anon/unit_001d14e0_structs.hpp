@@ -14,7 +14,7 @@ struct Mission2D : YsMission2D {
         s32 count;      //   MISSION_COUNT, COMBOCOUNTER
         f32 value;      //   MISSION_GAUGE
     };
-    u32 field_30;       // 0x30 dk-side object (handle returned by the create calls)
+    u32 dk_counter;     // 0x30 dk COUNTER handle from dk__INFORMATION__open*; dk__COUNTER__alert / releaseAlert target
     u32 figure;         // 0x34 digit count, from YS__MATH__GetFigure(max)
     u32 field_38;       // 0x38
     f32 timer;          // 0x3c COMBOCOUNTER countdown
@@ -27,7 +27,7 @@ M2D_CHECK(max, 0x18);
 M2D_CHECK(field_28, 0x28);
 M2D_CHECK(count, 0x2c);
 M2D_CHECK(value, 0x2c);
-M2D_CHECK(field_30, 0x30);
+M2D_CHECK(dk_counter, 0x30);
 M2D_CHECK(figure, 0x34);
 M2D_CHECK(timer, 0x3c);
 #undef M2D_CHECK

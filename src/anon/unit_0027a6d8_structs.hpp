@@ -21,7 +21,7 @@ struct CmPartyInfo27 {
     u8 pad_0x0[0x18e];
     u16 ap_max;          // 0x18e capacity read by Tz::CmEquip::isApFull
     u8 pad_0x190[0x244 - 0x190];
-    s32 field_244;          // 0x244 friend data (read as a pointer and as a byte offset)
+    s32 member_rec;         // 0x244 party member save record: weapon id at +0, armor slots at +0x14 (pointer and byte offset)
 };
 U27A6D8_CHECK(CmPartyInfo27, ap_max, 0x18e);
-U27A6D8_CHECK(CmPartyInfo27, field_244, 0x244);
+U27A6D8_CHECK(CmPartyInfo27, member_rec, 0x244);

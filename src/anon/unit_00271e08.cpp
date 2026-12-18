@@ -743,7 +743,7 @@ void func_00272f48(s32 a0, s32 a1, u32 a2, u32 a3, u8* o) {
     u8* p = func_00257770();
     s32 n = Tz__Select__GetPtr2Idx(camp_menu_list_sel, o);
     if ((u32)(m - 27) < 2 && n < func_0028afa8(camp_menu_list_sel) && Tz__CmCustom__CurPos2CustomType(n) != 3) {
-        YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((TzCmStatMenu*)p)->text_b110[n], ((DkSpriteMessage*)o)->field_1a8, 1);
+        YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((TzCmStatMenu*)p)->text_b110[n], ((DkSpriteMessage*)o)->font_size, 1);
         dk__Sprite__getPosAddOffset(o, &x, &y);
         func_00138cb8(o, &w, &h);
         w += func_0023aa18(o + 24) + x;
@@ -774,7 +774,7 @@ void Tz__CmCustom__DrawItemAILv(u8* base, u32 a1, u32 a2, u32 a3, u8* p) {
     u32 x;
     if (func_00287bc0() != 31) return;
     v = Tz__Select__GetPtr2Idx(camp_menu_list_sel, p);  // find_index_in_array
-    x = ((DkSpriteMessage*)p)->field_1a8;
+    x = ((DkSpriteMessage*)p)->font_size;
     YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, func_00192048(D_00373af8[v / 2].id), x, 0);
     YS__MESSAGEDRAW__draw(buf, base + func_0023aa98(p + 24), a1, func_0023a918(p + 24));
 }

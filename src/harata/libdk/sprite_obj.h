@@ -47,10 +47,10 @@ typedef char check_DkSprite_size[(sizeof(DkSprite) == 0x198) ? 1 : -1];
 struct DkSpriteMessage {
     DkSprite sprite;    // 0x000
     u32 text;           // 0x198 message address (set by Tz::CmCustom)
-    s32 field_19c;      // 0x19c y offset, set by the pause menu select setup
-    s32 field_1a0;      // 0x1a0
+    s32 text_off_x;     // 0x19c text offset: -GetParamX (or GetParamEx) of the item sequence
+    s32 text_off_y;     // 0x1a0 text offset: -GetParamY of the item sequence
     u32 color;          // 0x1a4 0x80E5E5E5 on create
-    u32 field_1a8;      // 0x1a8 passed to YS::MESSAGEDRAW by Tz::CmCustom
+    u32 font_size;      // 0x1a8 YI::SEQUENCE::GetParamSize (default 15); passed to YS::MESSAGEDRAW
     s32 font_type;      // 0x1ac Tz::MenuUtil::GetFontType (func_0028ddd8) of the item sequence
     s32 align_type;     // 0x1b0 Tz__MenuUtil__GetAlignType of the item's sequence
 };

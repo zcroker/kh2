@@ -2138,7 +2138,7 @@ u32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
 /*TARGET 001b55e8*/
 u32 YS__LIMIT__can_end(u8* p) asm("YS__LIMIT__can_end");
 u32 YS__LIMIT__can_end(u8* p) {
-    u32 o = U1B_LIMIT(p)->data->field_24;
+    u32 o = U1B_LIMIT(p)->data->objentry;
     if (o && (YS__OBJENTRY__GetCacheBuffStatus(o, 0) & 8)) return 0;
     if (YS__MISSION_COUNT__is_open((u8*)&U1B_LIMIT(p)->count)) return 0;
     if (YS__MISSION_GAUGE__is_open((u8*)&U1B_LIMIT(p)->gauge)) return 0;
@@ -2444,7 +2444,7 @@ u16 YS__LIMIT__GetExecCommand(void) asm("YS__LIMIT__GetExecCommand");
 u16 YS__LIMIT__GetExecCommand(void) {
     u8* p = D_01d48cb0;
     if (p == 0 || (U1B_LIMIT(p)->flags_40 & 4)) return 0;
-    return U1B_LIMIT(p)->data->field_28;
+    return U1B_LIMIT(p)->data->command_id;
 }
 }  // namespace n001b5af0
 

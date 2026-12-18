@@ -19,9 +19,9 @@ struct TiMgJumpConfig {
     f32 field_74;           // 0x74
     u8 pad_0x78[0x18];
     f32 field_90;           // 0x90, stored to K::f92 when the flag is clear
-    f32 field_94;           // 0x94, step size used by MGJumpPlayer::exec
-    f32 field_98;           // 0x98, lower clamp of MGJumpPlayer field_c00
-    f32 field_9c;           // 0x9c, upper clamp of MGJumpPlayer field_c00
+    f32 stick_scale_step;   // 0x94, per-frame step of MGJumpPlayer stick_scale
+    f32 stick_scale_min;    // 0x98, lower clamp of MGJumpPlayer stick_scale
+    f32 stick_scale_max;    // 0x9c, upper clamp of MGJumpPlayer stick_scale
     f32 field_a0;           // 0xa0, divisor of TiMgJump::field_8068
     f32 field_a4;           // 0xa4, camera angle end
     f32 field_a8;           // 0xa8, camera angle start
@@ -52,8 +52,8 @@ TI_MGJ_CHECK(TiMgJumpConfig, field_10, 0x10);
 TI_MGJ_CHECK(TiMgJumpConfig, field_40, 0x40);
 TI_MGJ_CHECK(TiMgJumpConfig, field_74, 0x74);
 TI_MGJ_CHECK(TiMgJumpConfig, field_90, 0x90);
-TI_MGJ_CHECK(TiMgJumpConfig, field_94, 0x94);
-TI_MGJ_CHECK(TiMgJumpConfig, field_9c, 0x9c);
+TI_MGJ_CHECK(TiMgJumpConfig, stick_scale_step, 0x94);
+TI_MGJ_CHECK(TiMgJumpConfig, stick_scale_max, 0x9c);
 TI_MGJ_CHECK(TiMgJumpConfig, field_a0, 0xa0);
 TI_MGJ_CHECK(TiMgJumpConfig, field_a4, 0xa4);
 TI_MGJ_CHECK(TiMgJumpConfig, field_a8, 0xa8);

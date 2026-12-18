@@ -9,7 +9,7 @@
 // The Friend object (only the fields used here).
 struct FpFriend : YsObj {
     u8 pad_0x9b4[0x40];
-    u32 field_9f4[5];
+    u32 target[5];          // 0x9f4 YS::TARGET (same offset as YsBtlObj::target), copied out whole by idle
 };
-typedef char check_FpFriend_9f4[(offsetof(FpFriend, field_9f4) == 0x9f4) ? 1 : -1];
+typedef char check_FpFriend_9f4[(offsetof(FpFriend, target) == 0x9f4) ? 1 : -1];
 

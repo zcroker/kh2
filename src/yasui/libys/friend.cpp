@@ -379,7 +379,7 @@ s32 YS__FRIEND__GetMenuEntryId(void) {
     s32 r = func_0017df70();
     if (r) {
         u8* o = func_0016e920(r);
-        if (((YsFriendEntry*)o)->field_4c == 8) {
+        if (((YsFriendEntry*)o)->part == 8) {
             if (YS__OBJENTRY__GetCacheBuffStatus(r, o) < 2) r = 2077;
         }
     }
@@ -793,11 +793,11 @@ u32 YS__FRIEND__Appear(u8* a0, u32 a1, f32 f)
 {
     void* p;
     if (save_data[13605]) {
-        YS__SACRIFICE__StartPart(((YsFriendEntry*)a0)->field_4c, 15.0f);
+        YS__SACRIFICE__StartPart(((YsFriendEntry*)a0)->part, 15.0f);
         return YS__SUMMON__Appear(a1, f);
     }
-    if (YS__SACRIFICE__CheckForm(save_data[13604], ((YsFriendEntry*)a0)->field_4c)) {  // state_pair_check
-        YS__SACRIFICE__StartPart(((YsFriendEntry*)a0)->field_4c, 15.0f);
+    if (YS__SACRIFICE__CheckForm(save_data[13604], ((YsFriendEntry*)a0)->part)) {  // state_pair_check
+        YS__SACRIFICE__StartPart(((YsFriendEntry*)a0)->part, 15.0f);
         return 0;
     }
     p = func_001050d8(3328);

@@ -501,9 +501,9 @@ void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     dk__Sprite__create(a0, a1, a2, a3, a4, a6);
 
     ((DkSpriteMessage*)a0)->text = a5;
-    ((DkSpriteMessage*)a0)->field_19c = 0;
+    ((DkSpriteMessage*)a0)->text_off_x = 0;
     ((DkSpriteMessage*)a0)->color = 0x80E5E5E5;
-    ((DkSpriteMessage*)a0)->field_1a0 = 0;
+    ((DkSpriteMessage*)a0)->text_off_y = 0;
     ((DkSpriteMessage*)a0)->align_type = 0;
 
     s32 v0 = func_0023aa58(a0 + 24);
@@ -514,7 +514,7 @@ void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
         v1 = (u32)v0;
     }
 
-    ((DkSpriteMessage*)a0)->field_1a8 = v1;
+    ((DkSpriteMessage*)a0)->font_size = v1;
     func_001395e8(a0);
     func_00139610(a0);
     func_00139638(a0);

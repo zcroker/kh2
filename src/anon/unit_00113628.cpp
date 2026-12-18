@@ -243,11 +243,11 @@ u8 kn__FriendPersonality__idle(u32 param_1, u32 param_2, Rec20* param_3, u32* pa
     if (param_5 != 0) {
         *param_4 = 0;
         u32 o = ((KnFriendPersonality*)param_1)->obj;
-        param_3->w[0] = ((FpFriend*)o)->field_9f4[0];
-        param_3->w[1] = ((FpFriend*)o)->field_9f4[1];
-        param_3->w[2] = ((FpFriend*)o)->field_9f4[2];
-        param_3->w[3] = ((FpFriend*)o)->field_9f4[3];
-        param_3->w[4] = ((FpFriend*)o)->field_9f4[4];
+        param_3->w[0] = ((FpFriend*)o)->target[0];
+        param_3->w[1] = ((FpFriend*)o)->target[1];
+        param_3->w[2] = ((FpFriend*)o)->target[2];
+        param_3->w[3] = ((FpFriend*)o)->target[3];
+        param_3->w[4] = ((FpFriend*)o)->target[4];
         if (kn__Friend__isContinueAction(((KnFriendPersonality*)param_1)->obj) != 0) {  // test_field2940_bit2
             if (get_bit3_of_field2940(((KnFriendPersonality*)param_1)->obj) != 0) {  // get_bit3_of_field2940
                 return 0;

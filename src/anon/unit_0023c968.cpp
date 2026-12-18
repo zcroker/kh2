@@ -51,7 +51,7 @@ u32 YI__LAYOUT__GetLoopMode(void* a0) {
             u32 v0;
 
             idx = ((U23C968_SeqRec*)s0)->seq_index;
-            v0 = func_00239d30((void*)(((U23C968_Layout*)s2)->field_2c + (idx * 344u)), ((U23C968_SeqRec*)s0)->field_8);
+            v0 = func_00239d30((void*)(((U23C968_Layout*)s2)->sequences + (idx * 344u)), ((U23C968_SeqRec*)s0)->field_8);
             s0 += 24;
             if (v0 != 0) {
                 return 1;

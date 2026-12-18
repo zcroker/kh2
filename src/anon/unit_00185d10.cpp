@@ -156,8 +156,8 @@ void YS__BTLOBJ__ctor_base(u8* p, u32 a1, u32 a2, u32 a3) {
     YS_BTL(p)->field_aa8 = -1;
     YS_BTL(p)->field_aac = 0;
     new (YS_BTL(p)->field_abc) V3_w1772;
-    YS_BTL(p)->field_ac8 = 0;
-    YS_BTL(p)->field_acc = 0;
+    YS_BTL(p)->prize_count = 0;
+    YS_BTL(p)->present_count = 0;
     new (YS_BTL(p)->hitback) F4_w1772;
     *(s32*)&YS_BTL(p)->hitmark = 0;
     YS_BTL(p)->flags_588 |= 2;
@@ -176,8 +176,8 @@ void YS__BTLOBJ__BTLOBJ(u8* p, u32 a1, u32 a2, u32 a3) {
     YS_BTL(p)->field_aa8 = -1;
     YS_BTL(p)->field_aac = 0;
     new (YS_BTL(p)->field_abc) V3_w1772;
-    YS_BTL(p)->field_ac8 = 0;
-    YS_BTL(p)->field_acc = 0;
+    YS_BTL(p)->prize_count = 0;
+    YS_BTL(p)->present_count = 0;
     new (YS_BTL(p)->hitback) F4_w1772;
     *(s32*)&YS_BTL(p)->hitmark = 0;
     YS_BTL(p)->flags_588 |= 2;

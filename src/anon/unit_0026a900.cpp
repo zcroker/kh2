@@ -88,7 +88,7 @@ void Tz__CmEquip__DrawStockNum(s32 x, s32 y, u32 a2, u32 a3, u8* o) {
         if (n == 0) return;
         n--;
     }
-    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, base + n * 80, ((DkSpriteMessage*)o)->field_1a8, 1);
+    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, base + n * 80, ((DkSpriteMessage*)o)->font_size, 1);
     s32 px = func_0023aa18(o + 24) + x;
     s32 py = func_0023aa38(o + 24) + y;
     YS__MESSAGEDRAW__draw(buf, px, py, func_0023a918(o + 24));
@@ -166,7 +166,7 @@ u32 cmequip_set_weapon(u32 a0) {
     u32 s1 = a0;
     u32 s2 = func_00257070(1);
     u32 v0 = func_00281180(cm_top_party_info, s2);
-    u16* s0 = (u16*)((CmPartyInfo27*)v0)->field_244;
+    u16* s0 = (u16*)((CmPartyInfo27*)v0)->member_rec;
 
     u32 cur = s0[0];
     u32 r = 0;
@@ -219,7 +219,7 @@ u32 func_0026ad68(u32 a0, u32 a1) {
 }  // namespace n0026ad68
 
 // 0026ae20 (was src/anon/auto80_199_queue.cpp)
-// Equipment slots of a party member record (CmPartyInfo27::field_244).
+// Equipment slots of a party member record (CmPartyInfo27::member_rec).
 struct CmEquipSlots26a {
     u8 pad_0x0[0x14];
     u16 armor[8];           // 0x14 cmequip_set_armor slots (item id, 0 = empty)
@@ -237,7 +237,7 @@ u32 cmequip_set_armor(u32 a0, u32 a1) {
     u32 t = func_00257070(1);
 
     u32 ptr = func_00281180(cm_top_party_info, t);
-    u32 base = ((CmPartyInfo27*)ptr)->field_244;
+    u32 base = ((CmPartyInfo27*)ptr)->member_rec;
 
     CmEquipSlots26a* m = (CmEquipSlots26a*)base;
 
@@ -269,7 +269,7 @@ u32 cmequip_set_accessory(u32 a0, u32 a1) {
     u32 t = func_00257070(1);
 
     u32 ptr = func_00281180(cm_top_party_info, t);
-    u32 base = ((CmPartyInfo27*)ptr)->field_244;
+    u32 base = ((CmPartyInfo27*)ptr)->member_rec;
 
     CmEquipSlots26a* m = (CmEquipSlots26a*)base;
 
@@ -309,7 +309,7 @@ struct Six { u8 b0, b1, b2, b3, b4, b5; };
 s32 cmequip_set_item(s32 idx, u32 id) asm("cmequip_set_item");
 s32 cmequip_set_item(s32 idx, u32 id) {
     u8* b = func_00281180(cm_top_party_info, func_00257070(1));
-    u16* e = (u16*)(idx * 2 + ((CmPartyInfo27*)b)->field_244);
+    u16* e = (u16*)(idx * 2 + ((CmPartyInfo27*)b)->member_rec);
     if (e[26]) YS__ITEM__Get(e[26], 100, 0);
     Six* t = (Six*)func_00281f20(cm_equip_work);
     u32 n = func_0028b040(camp_menu_list_sel) - 1;
@@ -463,11 +463,11 @@ s32 func_0026b200(void) {
         // Same lookup for every slot kind, as in the sibling CtrlAutoConfirm: the three arms are
         // merged by cross-jumping after register allocation, so no branch is left in the code.
         if (idx == 0) {
-            t = (S26b200*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->field_244;
+            t = (S26b200*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->member_rec;
         } else if (idx == 1) {
-            t = (S26b200*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->field_244;
+            t = (S26b200*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->member_rec;
         } else {
-            t = (S26b200*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->field_244;
+            t = (S26b200*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->member_rec;
         }
         n = t->n;
         for (i = 0; i < n; i++) {
@@ -522,7 +522,7 @@ s32 Tz__CmEquip__isApFull(void) {
     old = k ? *(u16*)(info + k * 6 - 6) : 0;
     sum = 0;
     s32 who = cmtop_get_cur_pos(1);
-    p = (W279Slot*)((u8*)((CmPartyInfo27*)party_get_sheet(cm_top_party_info, who))->field_244 + 84);
+    p = (W279Slot*)((u8*)((CmPartyInfo27*)party_get_sheet(cm_top_party_info, who))->member_rec + 84);
     for (i = 0; i < 80; i++) {
         W279Slot x = *p++;
         if (x.b.id && (x.raw >> 15)) sum += YS__ITEM_TABLE__Get(x.b.id)[7];
@@ -565,7 +565,7 @@ struct Slots26b { u8 pad[16]; u8 n; u8 pad2[3]; u16 a[1]; };
 /*TARGET 0026b470*/
 void cmequip_pack_item_slots(void) asm("cmequip_pack_item_slots");
 void cmequip_pack_item_slots(void) {
-    Slots26b* t = (Slots26b*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->field_244;
+    Slots26b* t = (Slots26b*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->member_rec;
     u8 n = t->n;
     s32 i, j;
     for (i = 0; i < n; i++) {
@@ -588,7 +588,7 @@ struct T26 { u8 pad[17]; u8 n; u8 pad2[18]; u16 a[1]; };
 /*TARGET 0026b508*/
 void Tz__CmEquip__SortEquip(void) asm("Tz__CmEquip__SortEquip");
 void Tz__CmEquip__SortEquip(void) {
-    T26* t = (T26*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->field_244;
+    T26* t = (T26*)((CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1)))->member_rec;
     s32 n = t->n;
     for (s32 i = 0; i < n; i++) {
         for (s32 j = i + 1; j < n; j++) {
@@ -627,7 +627,7 @@ void Tz__CmEquip__SortItem(s32 arg)
     s32 v;
     Obj26b* o;
     v = func_00257070(arg < 0 ? 1 : arg);
-    o = (Obj26b*)((CmPartyInfo27*)func_00281180(cm_top_party_info, v))->field_244;
+    o = (Obj26b*)((CmPartyInfo27*)func_00281180(cm_top_party_info, v))->member_rec;
     u8 n = o->n;
     memset(e, 0, sizeof(e));
     for (i = 0; i < n; i++) {

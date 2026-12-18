@@ -114,7 +114,7 @@ u8* PrizeSetAppear(void* self, void* pos)
 void PrizeAppear(u8* obj, s32 n) asm("_ZN2YS8PRIZE_CA6AppearEPNS_6BTLOBJEi");
 void PrizeAppear(u8* obj, s32 n)
 {
-    if (((YsBtlObj*)obj)->field_ac8 < n) n = ((YsBtlObj*)obj)->field_ac8;
+    if (((YsBtlObj*)obj)->prize_count < n) n = ((YsBtlObj*)obj)->prize_count;
     if (!D_00352050) return;
     if (n == 0) return;
     Vn1cc0 pos;
@@ -124,7 +124,7 @@ void PrizeAppear(u8* obj, s32 n)
         u8* p = PrizeSetAppear(D_00352050, &pos);
         if (!p) return;
         *(u32*)&((Prize1cc5c8*)p)->phase = (u32)func_001cc358;
-        ((YsBtlObj*)obj)->field_ac8--;
+        ((YsBtlObj*)obj)->prize_count--;
     }
 }
 
@@ -151,7 +151,7 @@ s32 YS__PRIZE_CA___OVR_check_get(void* self, void* target)
 s32 YS__PRIZE_CA__on_get(O1cc220* o, void* b)
 {
     YS__PRIZEEFFECT__get(b, o, 0);
-    ((YsBtlObj*)o)->field_ac8++;
+    ((YsBtlObj*)o)->prize_count++;
     return YS__SIGNAL__Call(0x11, 0);
 }
 
@@ -233,14 +233,14 @@ s32 YS__PRIZE_CA__Return(u8* from, u8* to, s32 n)
     asm volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\tvmulax.wxyz ACC, $vf1, $vf5x\n\tvmadday.wxyz ACC, $vf2, $vf5y\n\tvmaddaz.wxyz ACC, $vf3, $vf5z\n\tvmaddw.wxyz $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%0)" : : "r"(&ofs), "r"(from + 64), "r"(&D_01d499a0) : "memory");
     const Vn1cc0 pos = YS__OBJ__get_target_pos(to);
     for (s32 i = 0; i < n; i++) {
-        if (((YsBtlObj*)from)->field_ac8 == 0) return 1;
+        if (((YsBtlObj*)from)->prize_count == 0) return 1;
         Prize1cc5c8* p = (Prize1cc5c8*)PrizeSetAppear(PrizeSet1cc5c8(), &ofs);
         if (!p) return 1;
         p->target = to;
         p->phase = func_001cc868;
         p->pos.set(Addf(RandRange(-50.0f, 50.0f), pos.x), -4.0f, Addf(RandRange(-20.0f, 20.0f), pos.z), 0.0f);
-        ((YsBtlObj*)from)->field_ac8--;
-        ((YsBtlObj*)to)->field_ac8++;
+        ((YsBtlObj*)from)->prize_count--;
+        ((YsBtlObj*)to)->prize_count++;
     }
     return 0;
 }

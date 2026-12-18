@@ -868,7 +868,7 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
             if (cm_ability_work->e[v].kind < 0) return;
             if (cm_ability_work->e[v].on == 0) return;
             u8* seq = o + 24;
-            YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, b + k * 4 + 0xb110, ((DkSpriteMessage*)o)->field_1a8, 1);
+            YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, b + k * 4 + 0xb110, ((DkSpriteMessage*)o)->font_size, 1);
             dk__Sprite__getPosAddOffset(o, &x, &y);
             getSeqActiveXY(o, &w, &h);
             w += GetParamX(seq) + x;
@@ -889,7 +889,7 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
             if (GetItemTbl(p16)) return;
             u8* t = Tz__CmCustom__GetFriendInfo(4, -1);
             u8* seq = o + 24;
-            u32 m = ((DkSpriteMessage*)o)->field_1a8;
+            u32 m = ((DkSpriteMessage*)o)->font_size;
             YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, func_00192048(*(u16*)(t + v * 8 - 8)), m, 1);
             dk__Sprite__getPosAddOffset(o, &x, &y);
             getSeqActiveXY(o, &w, &h);
@@ -1096,7 +1096,7 @@ void Tz__CmAbility__ChgEquip(void) {
         CM_ENT(idx).field_6 = v[i + 1].key;
         sp_ = kn__FriendSaveRam__item2index(CM_ENT(idx).id);
         w = func_00281180(cm_top_party_info, b);
-        (sp_ + ((CmPartyInfo27*)w)->field_244)[245] = CM_ENT(idx).field_6;
+        (sp_ + ((CmPartyInfo27*)w)->member_rec)[245] = CM_ENT(idx).field_6;
         ok = 1;
     } else {
         CM_ENT(idx).field_6 = -1;
@@ -1127,7 +1127,7 @@ void Tz__CmAbility__SetEquip(s32 i, u8 f) {
     s32 a, b;
     cmability_split_type_index(func_002570a0(15), &a, &b);
     u8* v = func_00281180(cm_top_party_info, a ? 0 : b);
-    u8* t = (u8*)((CmPartyInfo27*)v)->field_244;
+    u8* t = (u8*)((CmPartyInfo27*)v)->member_rec;
     ((E27d*)((u8*)cm_ability_work + i * 8))->b14 = f;
     ((W27c*)(t + ((E27d*)((u8*)cm_ability_work + i * 8))->b15 * 2 + 80))->h.flag = f != 0;
 }
@@ -1172,7 +1172,7 @@ void Tz__CmAbility__ChgEquipAbility(void) {
     y = (u32)kn__FriendSaveRam__item2index(cm_ability_work->s[x].id);
     x = func_0028b040(camp_menu_list_sel);
     if (!x) return;
-    u32 off = ((CmPartyInfo27*)func_00281180(cm_top_party_info, o1))->field_244;
+    u32 off = ((CmPartyInfo27*)func_00281180(cm_top_party_info, o1))->member_rec;
     ((u8*)y)[off + 245] = ((ColEnt*)z)[x - 1].col;
     func_002570a0(16);
 }

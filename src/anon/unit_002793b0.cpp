@@ -179,7 +179,7 @@ void Tz__CmAbility__GetFriendAbilityAI(void) {
     k = 0;
     if (a == 0) k = b;
     if (k != 0) {
-        s32 base = ((CmPartyInfo27*)func_00281180(cm_top_party_info, k))->field_244;
+        s32 base = ((CmPartyInfo27*)func_00281180(cm_top_party_info, k))->member_rec;
         for (i = 0; i < (s8)cm_ability_work[7]; i++) {
             if (YS__ITEM_TABLE__Get(((n002793b0::Tbl*)cm_ability_work)->e[i].id)[6] == 2) {
                 v = kn__FriendSaveRam__item2index(((n002793b0::Tbl*)cm_ability_work)->e[i].id);
