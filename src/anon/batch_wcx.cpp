@@ -1,3 +1,10 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system (shared by the functions below (was copied into each namespace)).
+ * Not in the current build list (no object file is made from it); 83 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Classes touched: YS::OBJ (1), YS::IMAGE_DATA (1).
+ */
 #include "../common/types.h"
 
 // shared by the functions below (was copied into each namespace)

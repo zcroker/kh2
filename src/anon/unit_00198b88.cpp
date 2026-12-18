@@ -1,3 +1,11 @@
+/*
+ * System overview: Event slots, part 1 (0x198b88-0x198d50): reset, lookup and allocation of the 16
+ *   event slots.
+ * Classes: YS::SIGNAL_HOOK (1).
+ * Functions: YS::SIGNAL_HOOK::Search, signal_hook_call, signal_hook_exists, signal_hook_get_f14,
+ *   signal_hook_get_or_add, signal_hook_pool_init.
+ * Uses: YS::SIGNAL_HOOK, EVENT88.
+ */
 // Event slots, part 1 (0x198b88-0x198d50): reset, lookup and allocation of the 16 event slots.
 // The slot constructor (0x198d50 C2, 0x198dc0 C1) stays outside the units: its C1 copy calls an
 // out-of-line linkonce member constructor (0x31cc28). Part 2 is unit_00198e40.cpp.

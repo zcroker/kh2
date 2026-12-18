@@ -1,3 +1,9 @@
+/*
+ * System overview (header): dk::Exp (0xb40 bytes): a dk::Sprite3D with up to 7 YI::SEQUENCE digits,
+ *   as used by unit_0015b100.cpp.
+ * Used by: src/anon/unit_0015b100.cpp.
+ * Types: DkExpLayout.
+ */
 #pragma once
 // dk::Exp (0xb40 bytes): a dk::Sprite3D with up to 7 YI::SEQUENCE digits, as used by unit_0015b100.cpp.
 #include "../common/types.h"

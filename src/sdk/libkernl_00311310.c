@@ -3,6 +3,9 @@
  * functions around it are separate units). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: unnamed helpers (func_00311310).
+ */
 
 /* ---- 0x311310 (gap) */
 int func_00311310(unsigned int *dst, unsigned int *src, unsigned int size)

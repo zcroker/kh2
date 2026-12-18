@@ -1,3 +1,10 @@
+/*
+ * System overview: Tz Jiminy journal: story list.
+ * Classes: Tz::JmAlbum (4), Tz::JmStory (1).
+ * Functions: Tz::JmAlbum::Init, Tz::JmStory::UpdateNewMark, Tz::JmAlbum::Exit,
+ *   Tz::JmAlbum::LeaveAll, Tz::JmAlbum::FadeOutAll.
+ * Uses: Tz::JmNewInfo, Tz::Jiminy, jiminy_list_sel, jm_story_work.
+ */
 // Linked unit 0x00297b30-0x00297e68 (Tz Jiminy journal: story list).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

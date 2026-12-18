@@ -3,6 +3,9 @@
  * Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libvu0: sceVpu0Reset.
+ */
 typedef int u128 __attribute__((mode(TI)));
 extern u128 D_00363ce0[2];
 

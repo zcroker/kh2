@@ -5,6 +5,9 @@
  * as=ee-as only so that the object's .text is padded to 8 bytes and covers the trailing nop (0x36656c).
  * Both copy up to 128 bytes of the kernel's extended OSD config buffer (0x800747b0). The 64-bit kernel
  * config word at 0x80074700 is the one kernel_load_osd_config (src/sdk/sdk_w2374.c) fills in. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: GetOsdConfigParam2, SetOsdConfigParam2.
+ */
 extern unsigned long osd_config;
 extern unsigned char D_800747b0[128];
 

@@ -1,3 +1,9 @@
+/*
+ * System overview: YS::EFFECT file tail (0x1a3d70-0x1a3e70): the static initialiser / teardown of
+ *   the effect work (0x1c6cae0, a ryj::PAX, and the 4+1 words at 0x1c6cb00, all defined in
+ *   effect.cpp) and its _GLOBAL__I_ / _GLOBAL__D_ stubs (and more).
+ * Functions: func_001a3e50.
+ */
 #include "../common/types.h"
 
 // YS::EFFECT file tail (0x1a3d70-0x1a3e70): the static initialiser / teardown of the effect work

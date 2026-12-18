@@ -1,3 +1,10 @@
+/*
+ * System overview: Probably standalone helpers: ssl_get_1e2a3c0, ssl_all_voice_stop, ssl_cmd41,
+ *   ssl_cmd42 and 7 more.
+ * Functions: ssl_get_1e2a3c0, ssl_all_voice_stop, ssl_cmd41, ssl_cmd42, ssl_cmd53, ssl_cmd54,
+ *   vsb_voice_fade, vsb_voice_pending_count, vsb_voice_play, vsb_voice_set_volume and 1 more.
+ * Uses: ssl_cmd_slots, ssl_send_command, vsb_find_voice.
+ */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

@@ -1,3 +1,9 @@
+/*
+ * System overview: Ppp programs.
+ * Functions: op_shape_draw, pppKeMdlDttDraw, pppKeShpTail, func_001f7e60, func_001f7e78,
+ *   func_001f8598, func_001f85a0, func_001f85a8, func_001f85b0.
+ * Uses: KeVu0CopyVecXYZ, dma_pri_list256_add, ppp_cur_pobj, ppp_data_header.
+ */
 // Linked unit 0x001f7b40-0x001f87f0 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 #include <stdarg.h>

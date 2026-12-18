@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Layouts used by unit_00224780.cpp (sa::EVENT file reads, bgm commands,
+ *   small heap). Names are by use where clear, otherwise by offset.
+ * Used by: src/anon/unit_00224780.cpp.
+ * Types: ReadWk, EvState227118, HeapBlk, HeapDesc, EvCmdName, IdxEntry, SaTask, EvCmdS.
+ */
 // Layouts used by unit_00224780.cpp (sa::EVENT file reads, bgm commands, small heap).
 // Names are by use where clear, otherwise by offset.
 #ifndef UNIT_00224780_STRUCTS_HPP

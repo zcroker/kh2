@@ -1,3 +1,15 @@
+/*
+ * System overview: First part of the worldmap landing file (dk::WM_LANDING, vtable 0x361c20, kept
+ *   as retail data): menu helpers, the C2/C1 constructor pair, the D2/D1/D0 destructors (gap code,
+ *   written here) and the state setters.
+ * Classes: worldmap::BG (4), worldmap::Key (4), dk::WM_LANDING (4), worldmap::Menu (2), dk (1).
+ * Functions: landing_entry_count, menu_alloc_and_init, worldmap::BG::hideObj,
+ *   worldmap::BG::showObj, worldmap::BG::hideGroup, worldmap::BG::showGroup,
+ *   worldmap::Key::setTable, wm_story_msg_lookup_first, wm_story_msg_lookup_second,
+ *   worldmap::Key::countBothFlagsSet and 18 more.
+ * Uses: Tz::Jiminy, Tz::LayMsg, Tz::LaySeq, Tz::ScrollBar, Tz::Select, bsearch, dk_obj2d_heap,
+ *   dk_obj2d_is_registered, dk_obj2d_vtable.
+ */
 // Linked unit 0x2c2228-0x2c3638: first part of the worldmap landing file (dk::WM_LANDING,
 // vtable 0x361c20, kept as retail data): menu helpers, the C2/C1 constructor pair, the
 // D2/D1/D0 destructors (gap code, written here) and the state setters. It stops before the

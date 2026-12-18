@@ -1,3 +1,7 @@
+/*
+ * System overview: Functions of YS::PRIZEEFFECT.
+ * Functions: YS::PRIZEEFFECT::Init.
+ */
 // Linked unit 0x001c70e8-0x001c7148.
 #include "../common/types.h"
 

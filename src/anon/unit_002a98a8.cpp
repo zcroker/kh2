@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::JmQuest.
+ * Functions: Tz::JmQuest::UpdateNewMark.
+ * Uses: Tz::JmNewInfo, Tz::JmQuest, jiminy_list_sel, jm_quest_work, obj_type8_entry.
+ */
 // Linked unit 0x002a98a8-0x002a99c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

@@ -5,6 +5,11 @@
  * Linked unit (linked_units.tsv). No .rodata; globals (0x36617c, 0x1e38a80-0x1e38c40) stay retail data.
  * Each function keeps the declarations its old matched file used, with a _ADDR suffix and an asm
  * label to the real symbol, so their types do not clash. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: sceSifAllocIopHeap, sceSifAllocSysMemory,
+ *   sceSifFreeSysMemory, sceSifInitIopHeap, sceSifLoadIopHeap, sceSifQueryBlockSize,
+ *   sceSifQueryBlockTopAddress, sceSifQueryMaxFreeMemSize and 2 more.
+ */
 /* 0030d820 sceSifInitIopHeap (was src/sdk/sdk_w3698.c) */
 typedef struct { int pad[9]; int p24; } R0030d820_0d820;
 extern R0030d820_0d820 D_01e38a80_0d820 asm("iopheap_rpc_client");

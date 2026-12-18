@@ -1,4 +1,7 @@
 /* Sony PS2 Runtime Library 3.0.0: libkernl (kernel alarm-list patch, sceSifRebootIop). ee-gcc 2.9-991111 -O2 -G0. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: alarm_find_insert_slot.
+ */
 typedef struct { unsigned short id; short pad; int a, b, c, d; } E20;
 extern int alarm_count;
 extern E20 alarm_table[];

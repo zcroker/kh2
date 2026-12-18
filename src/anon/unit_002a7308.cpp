@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of Tz::JmMiniGame, Tz::JmSynthe.
+ * Functions: Tz::JmMiniGame::AdjustPos, Tz::JmMiniGame::ChkMGameInfo, Tz::JmMiniGame::Control,
+ *   Tz::JmMiniGame::CreateList, Tz::JmMiniGame::DrawUpdate, Tz::JmMiniGame::Exit,
+ *   Tz::JmMiniGame::Init, Tz::JmMiniGame::Setup, Tz::JmSynthe::GetMixData,
+ *   Tz::JmSynthe::ReadMixData and 11 more.
+ * Uses: Tz::Jiminy, Tz::Select, Tz::JmMiniGame, Tz::SelHist, Tz, dk_obj2d_is_registered,
+ *   global_zero_4dwords, jiminy_is_exist_list_rows, jiminy_is_exist_list_rows2.
+ * Struct layouts: src/anon/unit_002a7308_structs.hpp.
+ */
 // Linked unit 0x002a7308-0x002a8330.
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

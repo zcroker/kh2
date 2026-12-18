@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Structs for src/anon/unit_001abb28.cpp (YS windows and their parts).
+ * Used by: src/anon/unit_001abb28.cpp.
+ * Types: YsPadState.
+ */
 // Structs for src/anon/unit_001abb28.cpp (YS windows and their parts).
 #ifndef UNIT_001ABB28_STRUCTS_HPP
 #define UNIT_001ABB28_STRUCTS_HPP

@@ -1,3 +1,7 @@
+/*
+ * System overview: Probably standalone helpers: cmp_halfword_triples.
+ * Functions: cmp_halfword_triples, func_001451e0, func_00145390.
+ */
 // Linked unit 0x001451e0-0x00145600 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

@@ -1,3 +1,10 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system (libgcc unwind-dw2-fde.c (gcc 3.2, SN/EE build): FDE sorting and
+ *   lookup).
+ * Not in the current build list (no object file is made from it), so it is probably kept as a
+ *   record of the earlier split.
+ */
 #include "../common/types.h"
 // libgcc unwind-dw2-fde.c (gcc 3.2, SN/EE build): FDE sorting and lookup.
 extern "C" {

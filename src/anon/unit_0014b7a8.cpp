@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: rect_sprite_ctor, rect_sprite_ctor_base.
+ * Functions: rect_sprite_ctor, rect_sprite_ctor_base.
+ * Uses: dk::RectBase.
+ */
 // Linked unit 0x0014b7a8-0x0014b838 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

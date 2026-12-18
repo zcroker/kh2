@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of SE3D.
+ * Functions: SE3D::playPolygonSe, se3d_node_stop, next_global_id, obj_init_with_temp_blocks,
+ *   se3d_node_check_handle, se3d_node_init_bg_loop_se, se3d_node_init_event_se,
+ *   se3d_node_init_iop_voice, se3d_node_init_pos_se, se3d_node_init_se and 6 more.
+ * Uses: next_global_id, se3d_node_set_pos, se3d_node_check_handle, obj_init_with_temp_blocks.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"

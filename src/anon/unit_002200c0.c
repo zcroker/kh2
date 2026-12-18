@@ -1,3 +1,9 @@
+/*
+ * System overview: Strip builder 0x220da0 with its five GNU C nested functions (0x2200c0-0x220cf0).
+ *   The nested functions get the parent frame (sp) as static chain in v0.
+ * Functions: begin.0, end.2, first.3, second.4, strip.1, func_00220da0.
+ * Uses: KeVu0CopyVecXYZ, sceVu0CopyMatrix, mat4_transform_vec, ppp_part_mng.
+ */
 #include "../common/types.h"
 
 /* Strip builder 0x220da0 with its five GNU C nested functions (0x2200c0-0x220cf0).

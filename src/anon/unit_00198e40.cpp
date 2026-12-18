@@ -1,3 +1,12 @@
+/*
+ * System overview: Event slots, part 2 (0x198e40-0x1991a8): slot setters, running a slot, and the
+ *   slot array with its static initialiser. Part 1 is unit_00198b88.cpp.
+ * Classes: YS::SIGNAL_HOOK (3), EVENT88 (1).
+ * Functions: YS::SIGNAL_HOOK::GetJumper, YS::SIGNAL_HOOK::SignalCall, YS::SIGNAL_HOOK::exec,
+ *   event_slot_set_se, event_slot_set_bgm, EVENT88::EVENT88, event_slot_add_entry0,
+ *   event_slot_add_entry1, event_slot_set_flag, event_slot_set_resources and 1 more.
+ * Uses: YS::EVENT, YS::JUMPER, YS::MENUFLAG, YS::TREASURE::TABLE, YS::SIGNAL_HOOK.
+ */
 // Event slots, part 2 (0x198e40-0x1991a8): slot setters, running a slot, and the slot array
 // with its static initialiser. Part 1 is unit_00198b88.cpp.
 #include "../common/types.h"

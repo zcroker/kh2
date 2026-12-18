@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of kn::MotionPrototype0.
+ * Functions: kn::MotionPrototype0::dtor, kn::MotionPrototype0::dtor_base,
+ *   kn::MotionPrototype0::ctor, kn::MotionPrototype0::dtor_delete, func_00127ec8.
+ * Uses: kn::Motion, kn::ModelHRC, kn_motion_prototype0_vtable.
+ */
 // Linked unit 0x00127ec8-0x00128040.
 #include "../common/types.h"
 

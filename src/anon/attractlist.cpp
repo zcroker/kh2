@@ -1,3 +1,9 @@
+/*
+ * System overview: The out-of-line copy of LIST<ATTRACT>::Remove (0x3216c8), which ATTRACT's D1
+ *   destructor calls (its D2 copy inlines it). gcc emits it as a linkonce function; this file owns
+ *   it so the build places it at its address.
+ * Functions: LIST<ATTRACT>__Remove.
+ */
 #include "unit_001d35e0.hpp"
 
 // The out-of-line copy of LIST<ATTRACT>::Remove (0x3216c8), which ATTRACT's D1 destructor

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Small struct views used by unit_001c38c0 (YS::ACTION_AIRSLIDE / GLIDE /
+ *   GLIDEHOVER).
+ * Used by: src/anon/unit_001c38c0.cpp.
+ * Types: YsGlideEntry, YsPlayerParamRec.
+ */
 // Small struct views used by unit_001c38c0 (YS::ACTION_AIRSLIDE / GLIDE / GLIDEHOVER).
 #pragma once
 #include "../common/types.h"

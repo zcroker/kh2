@@ -1,3 +1,9 @@
+/*
+ * System overview (header): YS::OBJ (the player riding the skateboard) as seen through raw offsets
+ *   in unit_002eaf38.cpp. Only fields this unit touches are named; everything else is padding.
+ * Used by: src/anon/unit_002eaf38.cpp.
+ * Types: TsSkateAction, TsSkateObj.
+ */
 #ifndef UNIT_002EAF38_STRUCTS_HPP
 #define UNIT_002EAF38_STRUCTS_HPP
 // YS::OBJ (the player riding the skateboard) as seen through raw offsets in unit_002eaf38.cpp.

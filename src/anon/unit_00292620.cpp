@@ -1,3 +1,13 @@
+/*
+ * System overview: (gap: unwritten in the old code; the task end callback that LoadDataFlush
+ *   installs).
+ * Classes: Tz::UnitLoad (2), Tz::LoadData (2), Tz (1).
+ * Functions: Tz::UnitLoad::Exit, Tz::UnitLoad::Init, Tz::LoadDataIsFlushing,
+ *   Tz::LoadData::CacheAlloc, Tz::LoadData::Clear, unitload_init_buffers, func_00292620,
+ *   func_002928f0.
+ * Uses: YS::CACHE_BUFF, TASK_MANAGER, Tz::CMData, get_global_ptr_1dae6c0, memset, unit_load_cache,
+ *   unit_load_fname.
+ */
 #include "../common/types.h"
 #include "../tozawa/load_data.hpp"
 

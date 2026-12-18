@@ -1,3 +1,10 @@
+/*
+ * System overview: small file for ppp_data_relocate (relocation fixup for a block of six offset
+ *   tables: header at a1 (source) and a0 (destination)), probably kept apart from its neighbours
+ *   because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: ppp_data_relocate.
+ */
 #include "../common/types.h"
 
 // Relocation fixup for a block of six offset tables: header at a1 (source) and a0 (destination).

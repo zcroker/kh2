@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Field layouts for src/anon/unit_0027f2b0.cpp (gumi pause / game over
+ *   menus, advice window, Tz::PartyInfo accessors, item picture draw). Only offsets seen in that
+ *   file are named; names say how the code uses a field.
+ * Used by: src/anon/unit_0027f2b0.cpp.
+ * Types: GpBase, GpAdvice, PartyEntry, PartyInfoData, GpWork.
+ */
 #pragma once
 // Field layouts for src/anon/unit_0027f2b0.cpp (gumi pause / game over menus, advice window,
 // Tz::PartyInfo accessors, item picture draw). Only offsets seen in that file are named;

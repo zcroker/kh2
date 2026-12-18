@@ -1,6 +1,10 @@
 /* local.h: the parts of newlib's libc/stdio/local.h and stdio.h flags that the stdio objects use.
  * Third-party code notice: not covered by this project's MIT License. newlib, Copyright (c) 1990 The Regents
  * of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, shared header: declarations and macros used by the files
+ *   next to it.
+ */
 #ifndef KH2_NEWLIB_LOCAL_H
 #define KH2_NEWLIB_LOCAL_H
 #include "newlib.h"

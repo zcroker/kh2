@@ -1,3 +1,14 @@
+/*
+ * System overview: (was whole asm, never written in C): message handler. The result variable starts
+ *   as the message pointer (r = (s32)m): that copy is what puts m in v0 at entry, and `r = base;
+ *   return r;` keeps the base call a jal.
+ * Classes: YS::SORA (3), YS::STDOBJ::VTABLE_SORA (1).
+ * Functions: YS::STDOBJ::VTABLE_SORA::voice, YS::SORA::GetEntryId, YS::SORA::set_skateboard_mode,
+ *   YS::SORA::Get, changein_begin, summon_invoke, func_001d1408, func_001d1190.
+ * Uses: YS::PARTY, YS::MOTION, YS::MEMBER, YS::ANTI_FORM, YS::BATTLE_REPORT, get_bits5_at,
+ *   get_data_1c7cc10, summon_begin, ys_sora.
+ * Struct layouts: src/anon/unit_001d12e8_structs.hpp.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "tiny_auto80_solver_structs.hpp"

@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Data layouts used by unit_001d3c08.cpp (YS::LIMIT_TABLE,
+ *   YS::SPECIAL_COMMAND, YS::MISSION_SCORE). Reuses YsLimitData (unit_001b2780_obj.h), Mission2D
+ *   (unit_001d14e0_structs.hpp) and YsPartyObj (yasui/libys/party_obj.h).
+ * Used by: src/anon/unit_001d3c08.cpp.
+ * Types: U1d3c08SkateUser, U1d3c08CmdMenu, U1d3c08SpecialEntry, U1d3c08Attack.
+ */
 #ifndef UNIT_001D3C08_STRUCTS_HPP
 #define UNIT_001D3C08_STRUCTS_HPP
 // Data layouts used by unit_001d3c08.cpp (YS::LIMIT_TABLE, YS::SPECIAL_COMMAND, YS::MISSION_SCORE).

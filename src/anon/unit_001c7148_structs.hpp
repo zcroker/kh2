@@ -1,3 +1,9 @@
+/*
+ * System overview (header): YS::PRIZEEFFECT object as seen by unit_001c7148.cpp (W1972Obj in that
+ *   file is another view).
+ * Used by: src/anon/unit_001c7148.cpp.
+ * Types: YsPrizeEffect.
+ */
 #pragma once
 // YS::PRIZEEFFECT object as seen by unit_001c7148.cpp (W1972Obj in that file is another view).
 #include "../common/types.h"

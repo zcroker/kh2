@@ -1,3 +1,11 @@
+/*
+ * System overview: Fog reset, fog/colour setters, packet stack allocator, file size helpers
+ *   (.rodata 0x3707b0).
+ * Functions: ppp_fog_set_clamp, ppp_fog_set_range, host_file_read_all, ppp_fog_set_color,
+ *   spr_alloc, spr_alloc_reset, spr_free, u_call0_0020e960, func_0020eaa0, func_0020eaa8 and 8
+ *   more.
+ * Uses: sceOpen, sceRead, sceClose, sceLseek.
+ */
 // Linked unit 0x0020e960-0x0020edd0: fog reset, fog/colour setters, packet stack allocator, file size helpers (.rodata 0x3707b0).
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

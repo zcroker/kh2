@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_002be020.cpp (worldmap::Libretto,
+ *   worldmap::Obj). worldmap::Libretto itself is in src/worldmap/libretto.hpp.
+ * Used by: src/anon/unit_002be020.cpp.
+ * Types: U2BE020_LibrettoSlot, U2BE020_BarEntry, U2BE020_ObjWidget, U2BE020_Flag1ac, U2BE020_Obj,
+ *   U2BE020_VObj.
+ */
 // Struct layouts used by src/anon/unit_002be020.cpp (worldmap::Libretto, worldmap::Obj).
 // worldmap::Libretto itself is in src/worldmap/libretto.hpp.
 #ifndef UNIT_002BE020_STRUCTS_HPP

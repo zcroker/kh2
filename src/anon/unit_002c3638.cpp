@@ -1,3 +1,11 @@
+/*
+ * System overview: Dk::WM_LANDING update (entries[8] x448, Tz::Select lists, wrap search). Was
+ *   whole asm (src/anon/batch_w3953.s). Own row.
+ * Classes: dk::WM_LANDING (1).
+ * Functions: dk::WM_LANDING::selectList.
+ * Uses: Tz::Select, dk::WM_LANDING, dk::Obj2D, YS::MESSAGE, Tz::ScrollBar, select_update_input,
+ *   dk_obj2d_is_registered, landing_nth_entry_flag, landing_nth_entry_name.
+ */
 // 002c3638: dk::WM_LANDING update (entries[8] x448, Tz::Select lists, wrap search). Was whole asm
 // (src/anon/batch_w3953.s). Own row: needs -fno-strict-aliasing and owns three floats at 0x375564.
 // Notes on the shape (plain C++, no register pins, no asm):

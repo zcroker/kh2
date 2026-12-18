@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::JmPuzzle.
+ * Functions: Tz::JmPuzzle::CheckComplete, Tz::JmPuzzle::CreateCursor, Tz::JmPuzzle::DrawMess,
+ *   Tz::JmPuzzle::HideCursor, Tz::JmPuzzle::ShowCursor, Tz::JmPuzzle::UpdateCursor,
+ *   jmpuzzle_any_obj_exists, jmpuzzle_set_piece_flg_current, func_002b2c80.
+ * Uses: YS::MESSAGEDRAW, Tz::JmPuzzle, dk::Obj2D, dk::Sprite, Tz::JmNewInfo,
+ *   dk_obj2d_is_registered, gif_send_2qw, jiminy_item_image, jiminy_item_seq.
+ */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"
 #include <stdarg.h>

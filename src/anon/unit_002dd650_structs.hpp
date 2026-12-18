@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Ti::MGJumpPlayer as seen by unit_002dd650.cpp: a YS::PLAYER followed by
+ *   Ti::MG* player fields.
+ * Used by: src/anon/unit_002dd650.cpp.
+ * Types: MgJumpPlayer.
+ */
 #ifndef UNIT_002DD650_STRUCTS_HPP
 #define UNIT_002DD650_STRUCTS_HPP
 // Ti::MGJumpPlayer as seen by unit_002dd650.cpp: a YS::PLAYER followed by Ti::MG* player fields.

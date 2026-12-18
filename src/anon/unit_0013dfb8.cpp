@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of dk::Ft4Base, dk::LockOn, dk::Ft4.
+ * Functions: dk::Ft4::Ft4, dk::Ft4::Ft4_2, dk::LockOn::exit, dk::LockOn::hide, dk::LockOn::init,
+ *   dk::LockOn::update, dk::Ft4Base::getRot, dk::Ft4Base::Ft4Base, dk::Ft4Base::Ft4Base_2,
+ *   dk::Ft4Base::setGsTex1 and 29 more.
+ * Uses: dk::Obj2D, dk::Ft4Base, dk::RectParamBase, dk::Sprite, dk::Sprite3D,
+ *   dk_obj2d_is_registered, obj_init_fields_14b150, cache_buff_handle_release, dk_ft4_vtable.
+ * Struct layouts: src/anon/unit_0013dfb8_structs.hpp.
+ */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"

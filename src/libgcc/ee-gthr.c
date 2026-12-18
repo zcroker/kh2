@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, thread hooks used by the runtime:
+ *   __gthread_get_ee_key_use, __gthread_get_ee_key_value.
+ */
 /* libgcc ee-gthr.o (gcc 3.2-ee-040921, the EE port's thread hooks for gthr-ee.h), 0x316e00-0x316e20:
  * the key and mutex tables (.data 0x367928, all zero) and the accessors that libsupc++'s eh_globals
  * uses. Linked unit (linked_units.tsv). */

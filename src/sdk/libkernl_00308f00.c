@@ -3,6 +3,11 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: sceSifBindRpc, sceSifGetOtherData,
+ *   sifrpc_request_bind, sifrpc_request_rdata, sifrpc_retry_bind_alarm, sifrpc_retry_end_alarm,
+ *   sifrpc_search_server.
+ */
 extern int isceSifSendCmd(unsigned int, void *, int, int, int, int);
 extern int sceSifSendCmd(unsigned int, void *, int, void *, void *, int);
 typedef struct { int count; int max_count; int init_count; int wait_threads; unsigned int attr; unsigned int option; } SemaParam;

@@ -1,6 +1,10 @@
 /* locale.c: newlib libc (libc/locale/locale.c, "C" locale only), the copy the game links from the toolchain's
  * libc.a. Linked unit 0x303728-0x303808 (.data __mb_cur_max 0x3660b4, .rodata 0x377cb8). Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. newlib, Cygnus Support. */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _localeconv_r, _setlocale_r, localeconv, setlocale.
+ */
 #include "newlib.h"
 int strcmp(const char *, const char *);
 #define CHAR_MAX 127

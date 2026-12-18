@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of Tz::JmPuzzle.
+ * Functions: Tz::JmPuzzle::ChangeImage, Tz::JmPuzzle::CtrlItemGet, Tz::JmPuzzle::CtrlPad,
+ *   Tz::JmPuzzle::PieceRot, Tz::JmPuzzle::PieceSel, Tz::JmPuzzle::SetupItemGet,
+ *   Tz::JmPuzzle::UpdateHelpMess, Tz::JmPuzzle::UpdatePiece, Tz::JmPuzzle::UpdateSelList,
+ *   Tz::JmPuzzle::UpdateTopList and 5 more.
+ * Uses: Tz::JmPuzzle, Tz::JmNewInfo, Tz::ItemPicDraw, YI::SPRITE, YS::ITEM_TABLE,
+ *   cmitem_is_exist_help, dk_obj2d_is_registered, get_global_36f7d4, helpmess_set.
+ * Struct layouts: src/anon/unit_002b0950_structs.hpp.
+ */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"
 #include <stdarg.h>

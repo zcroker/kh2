@@ -1,3 +1,9 @@
+/*
+ * System overview: The "COM" save header (magic, region code, version, flags). Linked unit.
+ * Classes: SysDataCOM (1).
+ * Functions: SysDataCOM::isValidHeader, save_region_code, func_002efc70.
+ * Uses: REGION.
+ */
 #include "../common/types.h"
 
 // 0x2efbb8-0x2efcc0: the "COM" save header (magic, region code, version, flags). Linked unit.

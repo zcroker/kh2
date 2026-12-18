@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for kn::Stitch::set_screen_position, probably kept apart from its
+ *   neighbours because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Classes touched: kn::Stitch (1).
+ */
 #include "../common/types.h"
 // Built with -fno-sched-interblock (the _nsi rule).
 extern "C" {

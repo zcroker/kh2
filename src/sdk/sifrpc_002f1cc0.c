@@ -4,6 +4,9 @@
  * _gp is the game's gp (0x37a800 when nothing moved), so the GPREL16 relocation resolves to the original offset.
  * Third-party code notice: rebuilt to match Sony Computer Entertainment's PS2 SDK library code that
  * the game links. It is not covered by this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, SIF RPC client: rpc210_call_cmd2.
+ */
 typedef struct { int pad[9]; int serve; } ClientData;
 
 extern int WaitSema(int);

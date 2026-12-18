@@ -1,3 +1,9 @@
+/*
+ * System overview: Starts a task once and clears the handle when the task ends. Linked unit.
+ * Classes: SINGLETON_TASK (1).
+ * Functions: SINGLETON_TASK::start, on_task_end.
+ * Uses: TASK_MANAGER.
+ */
 #include "../common/types.h"
 
 // 0x2ef8d0-0x2ef938: starts a task once and clears the handle when the task ends. Linked unit.

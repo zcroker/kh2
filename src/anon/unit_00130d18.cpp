@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of kn::MotionPrototype0.
+ * Functions: kn::MotionPrototype0::calc, func_00130d18, func_00130ea0.
+ * Uses: kn::MotionPrototype0, kn::Model, kn::Motion, kn_motion_prototype0_eval_joints,
+ *   kn_motion_prototype0_eval_joints_2.
+ */
 // Linked unit 0x00130d18-0x00131418 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

@@ -1,4 +1,7 @@
 /* libkernl (sifcmd) and misc Sony PS2 Runtime Library 3.0.0 */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl.
+ */
 typedef struct { unsigned int src; unsigned int dest; int size; unsigned int attr; } Dma;
 typedef struct { unsigned int size; unsigned int dest; int cid; unsigned int opt; } Hdr;
 extern void sceSifWriteBackDCache(void *, int);

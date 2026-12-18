@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::JmPuzzle.
+ * Functions: Tz::JmPuzzle::SetPiece, func_002b3908.
+ * Uses: YS::JIGSAW, Tz::JmPuzzle, kn.
+ */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"
 #include <stdarg.h>

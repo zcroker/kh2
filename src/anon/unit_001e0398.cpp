@@ -1,3 +1,11 @@
+/*
+ * System overview: Pad vibration wave (0x1e0398-0x1e0808): two phases that drive the motors, and
+ *   the task that runs it while the field or gumi battle mode is active.
+ * Classes: PadWave (7), ryj::SHAKE (3).
+ * Functions: PadWave::set, PadWave::clear, PadWave::update, PadWave::PadWave, PadWave::~PadWave,
+ *   ryj::SHAKE::Exec, ryj::SHAKE::Init, ryj::SHAKE::Start, func_001e0690.
+ * Uses: GAME_MODE, getGumiBattleMode, disp_set_offset, dk_vsync_func_frame_time, fabsf.
+ */
 #include "../common/types.h"
 
 // Pad vibration wave (0x1e0398-0x1e0808): two phases that drive the motors, and the task that

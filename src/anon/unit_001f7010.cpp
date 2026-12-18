@@ -1,3 +1,9 @@
+/*
+ * System overview: Ppp programs.
+ * Functions: pppKeMdlTfd2Draw, pppKeMdlTfdDraw, pppKeMdlTfdUv2Draw, pppKeMdlTfdUvDraw,
+ *   func_001f7010, func_001f7378, func_001f7620, func_001f7858, func_001f7b00.
+ * Uses: clut256_fill_gradient, dma_pri_list_add, dpdiv, dptoli.
+ */
 // Linked unit 0x001f7010-0x001f7b40 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 #include <stdarg.h>

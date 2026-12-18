@@ -1,3 +1,10 @@
+/*
+ * System overview: Probably standalone helpers: pppRyjMegaBirthModelDes, get_st, pppRyjDrawKekoto.
+ * Functions: pppRyjMegaBirthModelDes, get_st, pppRyjDrawKekoto, func_00208cb0, func_002090c0.
+ * Uses: pppFree, megabirth_model_can_update, megabirth_model_reset_matrix,
+ *   megabirth_model_set_matrix.
+ * Struct layouts: src/anon/unit_002090c0_structs.hpp.
+ */
 // Linked unit 0x00208cb0-0x00209328 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

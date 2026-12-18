@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Auto-collected declarations for auto80_199_queue.cpp. Keep this file
+ *   generated-only.
+ * Used by: src/anon/unit_002c4ca8.cpp, src/anon/unit_0011a660.cpp, src/anon/unit_002588e8.cpp.
+ * Types: S00104e98, Pair00116938, Pair00116990, VObj, Obj, Obj_0014aba8, Vtbl_00180510,
+ *   Obj_00180510, Vtbl_001806f8, Obj_001806f8, Arg, U32U8_001d7c38 and 84 more.
+ */
 #pragma once
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

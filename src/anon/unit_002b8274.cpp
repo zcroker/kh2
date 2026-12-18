@@ -1,3 +1,10 @@
+/*
+ * System overview: Probably standalone helpers: ssl_pcm_stop, ssl_rpc_func1, ssl_rpc_func2,
+ *   voice_stream_fade and 11 more.
+ * Functions: ssl_pcm_stop, ssl_rpc_func1, ssl_rpc_func2, voice_stream_fade, bswap32, ssl_cmd36,
+ *   ssl_cmd38, ssl_rpc_func4, ssl_rpc_set_pause, voice_stream_check_refill and 7 more.
+ * Uses: memcpy, sceSifCallRpc, ssl_rpc_buf, ssl_rpc_client.
+ */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

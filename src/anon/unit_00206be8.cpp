@@ -1,3 +1,11 @@
+/*
+ * System overview: Probably standalone helpers: pppRyjMegaPlaceLamp, pppRyjMegaPlaceModel,
+ *   pppRyjMegaPlaceShape, draw_lamp and 4 more.
+ * Functions: pppRyjMegaPlaceLamp, pppRyjMegaPlaceModel, pppRyjMegaPlaceShape, draw_lamp,
+ *   megabirth_model_can_update, pppRyjMegaPlaceDes, rand_spread_s8, vu0_rand01, func_00206fd8,
+ *   func_00207020 and 3 more.
+ * Uses: entry_megaplace_lamp, ppp_entry_table_attach_src, ppp_entry_table_attach_src_b, draw_model.
+ */
 // Linked unit 0x00206be8-0x00207350 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_001fb350_obj.h"

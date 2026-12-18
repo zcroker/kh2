@@ -1,3 +1,8 @@
+/*
+ * System overview (header): ppp work areas used by unit_002039c0.cpp.
+ * Used by: src/anon/unit_002039c0.cpp.
+ * Types: PppShipolyWork, PppMbEmitMtx.
+ */
 #ifndef UNIT_002039C0_STRUCTS_HPP
 #define UNIT_002039C0_STRUCTS_HPP
 // ppp work areas used by unit_002039c0.cpp.

@@ -1,3 +1,15 @@
+/*
+ * System overview: (YS object helpers). Gap functions written: 0x195dc8, 0x195fb8, 0x196210.
+ *   .rodata 0x36d048-0x36d078. The unwritten gap function 0x196bf0 (record init, store order not
+ *   reproduced) stays outside. Flags: -G0 -fno-strict-aliasing.
+ * Classes: YS::UNITSCRIPT (7), YS::WORLDPOINT (4), YS::SAVEPOINT (3), YS::VMCOMMON (2),
+ *   YS::ACTION_HANG (1), YS::EVENT (1).
+ * Functions: YS::ACTION_HANG::control, YS::EVENT::Init, YS::SAVEPOINT::SAVEPOINT,
+ *   YS::SAVEPOINT::ctor_base, YS::SAVEPOINT::recover, YS::UNITSCRIPT::DamageCallback,
+ *   YS::UNITSCRIPT::ExecTask, YS::UNITSCRIPT::Init, YS::UNITSCRIPT::Start, YS::UNITSCRIPT::Stop and
+ *   26 more.
+ * Uses: YS::SHEET, YS::VM, YS::CA_SHIP, YS::OBJ, YS::DATABUFF, area_current, clear_table_entry_u16,
+ */
 // Linked unit 0x195d00-0x196bf0 (YS object helpers). Gap functions written: 0x195dc8, 0x195fb8,
 // 0x196210. .rodata 0x36d048-0x36d078.
 // The unwritten gap function 0x196bf0 (record init, store order not reproduced) stays outside.

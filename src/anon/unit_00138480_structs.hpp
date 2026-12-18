@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Objects returned by two getters used by dk__Pause__pause_thread
+ *   (unit_00138480.cpp).
+ * Used by: src/anon/unit_00138480.cpp.
+ * Types: U138480Obj14aba8, U138480Obj167f18.
+ */
 #ifndef UNIT_00138480_STRUCTS_HPP
 #define UNIT_00138480_STRUCTS_HPP
 // Objects returned by two getters used by dk__Pause__pause_thread (unit_00138480.cpp).

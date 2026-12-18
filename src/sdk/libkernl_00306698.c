@@ -3,6 +3,11 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: StartThread, DelayThread, deci2_tty_handler,
+ *   deci2_tty_open, deci2_tty_read, deci2_tty_write, delay_thread_alarm_handler,
+ *   ringbuf_advance_read and 2 more.
+ */
 extern int DIntr(void);
 extern int EIntr(void);
 typedef struct { int count, max_count, init_count, wait_threads; unsigned int attr; unsigned int option; } SemaParam;

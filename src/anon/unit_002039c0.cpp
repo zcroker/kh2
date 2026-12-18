@@ -1,3 +1,11 @@
+/*
+ * System overview: Probably standalone helpers: megabirth_rand_spread_s8, pppRyjDrawShipolyBoneDes,
+ *   megabirth_can_emit, vu0_rand01_a.
+ * Functions: megabirth_rand_spread_s8, pppRyjDrawShipolyBoneDes, megabirth_can_emit, vu0_rand01_a,
+ *   func_002039c0.
+ * Uses: vu0_rand01_a, pppFree, ppp_data_header, ppp_part_mng.
+ * Struct layouts: src/anon/unit_002039c0_structs.hpp.
+ */
 // Linked unit 0x002039c0-0x00203b48 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

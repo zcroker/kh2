@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Layouts of the YS::UNIT_GROUP object, its definition record and the
+ *   battle object fields used in unit_00199688.cpp. Names are by use where clear, otherwise by
+ *   offset.
+ * Used by: src/anon/unit_00199688.cpp.
+ * Types: UgDefEntry, UgDef, UgListObj, UgPath, UnitGroup.
+ */
 // Layouts of the YS::UNIT_GROUP object, its definition record and the battle object fields
 // used in unit_00199688.cpp. Names are by use where clear, otherwise by offset.
 #ifndef UNIT_00199688_STRUCTS_HPP

@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Raw data layouts seen through unit_0028f1e0.cpp. Field names are
+ *   offsets unless the use is clear from the code.
+ * Used by: src/anon/unit_0028f1e0.cpp.
+ * Types: SelHistEntry, ItemStatData, TzHeapHolder, TzDrawParts, TzHelpGraData, TzMenuFile,
+ *   TzSelType.
+ */
 #pragma once
 
 #include "../common/types.h"

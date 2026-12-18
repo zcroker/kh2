@@ -1,3 +1,15 @@
+/*
+ * System overview: (YS player helpers: flag bits, JUMPER, RECOM_FLAG, PLACE, OBJ_ATTACK; .rodata
+ *   0x36d40c holds the 0x19ef90 jump table). Built -G0 -g -fno-strict-aliasing (_g and _nsa old
+ *   copies).
+ * Classes: YS::JUMPER (5), YS::OBJ_ATTACK (5), YS::PLACE (2), YS::COLLISION_FLAG (2),
+ *   YS::RECOM_FLAG (1).
+ * Functions: YS::JUMPER::exec, YS::JUMPER::get_jump_area, YS::OBJ_ATTACK::OBJ_ATTACK,
+ *   YS::OBJ_ATTACK::OBJ_ATTACK_C2, YS::OBJ_ATTACK::clear, YS::PLACE::GetElem,
+ *   YS::PLACE::get_elem_data, bitset_test, set_bit_in_table, find_empty_entry12 and 23 more.
+ * Uses: YS::ATTACK_CHECK, AREA, Tz::CampMenu, YS::AREAINFO, YS::ATTACK_OBJ, find_entry12_pair,
+ *   area_current, bar_find_named, party_remove_members_in.
+ */
 // Linked unit 0x19ee80-0x19fb70 (YS player helpers: flag bits, JUMPER, RECOM_FLAG, PLACE, OBJ_ATTACK; .rodata 0x36d40c
 // holds the 0x19ef90 jump table). Built -G0 -g -fno-strict-aliasing (_g and _nsa old copies).
 // Each function keeps the declarations of the source it was matched in (namespace nADDR).

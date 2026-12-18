@@ -1,3 +1,7 @@
+/*
+ * System overview: One function from an old _gnsa file. It.
+ * Functions: func_00195c80.
+ */
 // Linked unit 0x195c80-0x195d00: one function from an old _gnsa file. It needs -g
 // (empty call delay slots), which breaks other functions of the neighbouring units.
 // Flags: -G0 -g -fno-strict-aliasing.

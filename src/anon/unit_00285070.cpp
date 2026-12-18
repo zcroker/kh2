@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::Ending.
+ * Functions: Tz::Ending::CtrlInfo, Tz::Ending::Draw.
+ * Uses: Tz::Ending, Tz::MenuCursor, Tz::LightCur, Tz::MenuBasic, Tz::Select, ending_layout,
+ *   ending_sel, sound_stream_fade.
+ */
 // Linked unit 0x00285070-0x002853b8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

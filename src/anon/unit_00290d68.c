@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::ItemStat.
+ * Functions: Tz::ItemStat::CreateSeq.
+ * Uses: dk_obj2d_is_registered.
+ */
 #include "../common/types.h"
 typedef struct Cur68 Cur68; typedef struct Own68 Own68;
 

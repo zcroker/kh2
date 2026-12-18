@@ -1,3 +1,12 @@
+/*
+ * System overview: YI::SEQUENCE keys, YI::LAYOUT (gap functions written here).
+ * Classes: YI::LAYOUT (12), YI::WIN_SEQ (1), Tz::MenuBasic (1).
+ * Functions: YI::LAYOUT::ChangeNumber, YI::LAYOUT::GetAllFrame, YI::LAYOUT::LAYOUT,
+ *   YI::LAYOUT::SearchSequence, YI::LAYOUT::SetNumber, YI::LAYOUT::dtor_delete,
+ *   YI::WIN_SEQ::SetSize, YI::LAYOUT::dtor, YI::LAYOUT::Reset, YI::LAYOUT::dtor_base and 15 more.
+ * Uses: YI::SPRITE, YI::LAYOUT, YI::SEQUENCE, YI::IMAGE_FREEZE, yi_image_freeze_entry_ptr, operator
+ *   delete[], operator new[], dk_vsync_frame_time.
+ */
 // Linked unit 0x0023bc58-0x0023c968: YI::SEQUENCE keys, YI::LAYOUT (gap functions written here).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

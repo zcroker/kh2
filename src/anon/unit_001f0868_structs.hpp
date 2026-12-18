@@ -1,3 +1,9 @@
+/*
+ * System overview (header): pppDrawMdlLoopZ: work area (at the particle object's work + offs[2])
+ *   and its parameter record.
+ * Used by: src/anon/unit_001f0868.cpp.
+ * Types: PppLoopZWork, PppLoopZParam.
+ */
 #pragma once
 #include "../common/types.h"
 #include <stddef.h>

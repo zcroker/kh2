@@ -1,3 +1,8 @@
+/*
+ * System overview: Backwards LZ-style decompressor, in place: the stream ends with a key byte
+ *   (after zero padding) and is read from the end towards buf.
+ * Functions: lz_decompress_backward.
+ */
 #include "../common/types.h"
 
 /* Backwards LZ-style decompressor, in place: the stream ends with a key byte

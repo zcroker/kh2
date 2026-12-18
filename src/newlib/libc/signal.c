@@ -1,6 +1,10 @@
 /* signal.c: newlib libc (libc/signal/signal.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x2feac0-0x2fed98. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. Simulated signals, written by Cygnus Support for newlib. */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   __sigtramp, __sigtramp_r, _init_signal, _init_signal_r, _raise_r, _signal_r, raise, signal.
+ */
 #include "newlib.h"
 #define NSIG 32
 #define EINVAL 22

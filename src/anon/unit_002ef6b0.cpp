@@ -1,3 +1,12 @@
+/*
+ * System overview: Movie playback (the movie overlay "ovl_movie.x", its heap, the pause flag and
+ *   the sound pause count). Linked unit; the globals are .data at 0x3638c0.
+ * Classes: MOVIE (3), Tz::MenuSound (1).
+ * Functions: MOVIE::ensure, MOVIE::init, Tz::MenuSound::isPauseActive, MOVIE::functionCall,
+ *   movie_overlay_load, movie_overlay_loaded, movie_sound_pause_request, qwbuf_select_by_pause.
+ * Uses: MENU, YS::CACHE_BUFF, YS::FILE, kn::MemoryAllocator, FlushCache, wtarget_01f18014,
+ *   qwbuf_use_ram, qwbuf_use_scratchpad.
+ */
 #include "../common/types.h"
 
 // 0x2ef6b0-0x2ef8d0: movie playback (the movie overlay "ovl_movie.x", its heap, the pause flag and

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Structs for src/anon/unit_001ada38.cpp (YS game-over flow).
+ * Used by: src/anon/unit_001ada38.cpp.
+ * Types: YsGameOverSub, YsGameOver, U1ada38IdxEntry, U1ada38CdFile, U1ada38VoiceWait, U1ada38Param,
+ *   U1ada38ObjSub670, U1ada38Obj.
+ */
 // Structs for src/anon/unit_001ada38.cpp (YS game-over flow).
 #ifndef UNIT_001ADA38_STRUCTS_HPP
 #define UNIT_001ADA38_STRUCTS_HPP

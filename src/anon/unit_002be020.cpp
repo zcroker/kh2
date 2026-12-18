@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of worldmap::Libretto, worldmap::Manager, worldmap::Obj.
+ * Functions: entry_set_vec4, dk::WM_COMMON::exit, worldmap::Manager::exit, worldmap::Manager::read,
+ *   worldmap::Manager::readPack, worldmap::Libretto::execThread, worldmap::Libretto::pushMotion,
+ *   worldmap::Manager::readPackEnable, worldmap::Manager::readPackDisable,
+ *   worldmap::Libretto::isExistObj and 28 more.
+ * Uses: worldmap::Libretto, YS::OBJ, YS::CACHE_BUFF, menu::ObjWidget, menu::Widget, bar_find_nth,
+ *   set_table_word, menu_alloc_and_init, dk_wm_common_world_map.
+ * Struct layouts: src/anon/unit_002be020_structs.hpp.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "tiny_auto80_queue_structs.hpp"

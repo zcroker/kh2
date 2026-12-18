@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Three sprite animation ids of one Tz::CmSLBase window.
+ * Used by: src/anon/unit_002b3ac8.cpp.
+ * Types: TzSLAnimSet, TzSLWork.
+ */
 #ifndef UNIT_002B3AC8_STRUCTS_HPP
 #define UNIT_002B3AC8_STRUCTS_HPP
 #include "../common/types.h"

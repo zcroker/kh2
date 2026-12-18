@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::JmQuest, Tz::JmMiniGame.
+ * Functions: Tz::JmMiniGame::UpdateNewMark, Tz::JmMiniGame::isEnable, Tz::JmMiniGame::isPlay,
+ *   Tz::JmQuest::Init, Tz::JmQuest::Exit, Tz::JmQuest::LeaveAll, Tz::JmQuest::FadeOutAll,
+ *   jmminigame_draw_help_mess.
+ * Uses: Tz::JmNewInfo, Tz::Jiminy, dk_sprite_message_vtable, dk_sprite_vtable, jiminy_list_sel,
+ *   jm_mini_game_work.
+ */
 // Linked unit 0x002a8748-0x002a8ac8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

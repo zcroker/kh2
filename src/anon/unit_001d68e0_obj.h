@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Player object as seen from YS::INDICATION (only the fields used here).
+ * Used by: src/anon/unit_001d68e0.cpp.
+ * Types: YsIndPlayer, YsIndication, YsSummonEnt, YsSummonTable, YsSummonLevelEnt, YsSaveData.
+ */
 #ifndef UNIT_001D68E0_OBJ_H
 #define UNIT_001D68E0_OBJ_H
 #include "../common/types.h"

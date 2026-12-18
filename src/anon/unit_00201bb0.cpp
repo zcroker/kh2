@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: ryj_shipoly_line_ends, ryj_shipoly_uv_rect.
+ * Functions: ryj_shipoly_line_ends, ryj_shipoly_uv_rect.
+ * Uses: ppp_cur_pobj, ppp_part_matrix, sceVu0ApplyMatrix.
+ */
 // Linked unit 0x00201bb0-0x00201d60 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

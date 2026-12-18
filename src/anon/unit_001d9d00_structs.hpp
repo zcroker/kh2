@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Structs for src/anon/unit_001d9d00.cpp (YS::JIGSAWPIECE, YS::CROWDOBJ
+ *   and helpers).
+ * Used by: src/anon/unit_001d9d00.cpp.
+ * Types: YsJigsawPiece1d9, YsCrowdObj1d9, IndexPool1d9, YsZoneCylinder1d9, YsJigsawEntry1d9,
+ *   YsJigsawTable1d9, YsZoneRot1d9, YsZone1d9.
+ */
 // Structs for src/anon/unit_001d9d00.cpp (YS::JIGSAWPIECE, YS::CROWDOBJ and helpers).
 #ifndef UNIT_001D9D00_STRUCTS_HPP
 #define UNIT_001D9D00_STRUCTS_HPP

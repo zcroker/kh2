@@ -1,3 +1,14 @@
+/*
+ * System overview: C2 copy of the ctor after it.
+ * Classes: kn::ChickenLittle (12).
+ * Functions: kn::ChickenLittle::dtor, kn::ChickenLittle::dtor_base,
+ *   kn::ChickenLittle::ChickenLittle, kn::ChickenLittle::execScriptAttack,
+ *   kn::ChickenLittle::calc_center, kn::ChickenLittle::end_limit, kn::ChickenLittle::exec_fps,
+ *   kn::ChickenLittle::get_nearest_target, kn::ChickenLittle::get_shoot_target,
+ *   kn::ChickenLittle::set_shoot_target and 5 more.
+ * Uses: YS::TARGET, kn::ObjObserver, kn::Friend, YS::LOCKON, YS::OBJ, fabsf,
+ *   kn_chicken_little_vtable, lockon_pool_start, ys_status_flags.
+ */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"
 #include "../kn/fvector.hpp"

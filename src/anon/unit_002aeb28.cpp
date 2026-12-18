@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::JmPuzzle.
+ * Functions: Tz::JmPuzzle::InitInfo.
+ * Uses: jm_puzzle_work, memset.
+ */
 // Linked unit 0x002aeb28-0x002aeba0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

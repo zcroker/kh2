@@ -1,3 +1,11 @@
+/*
+ * System overview (header): Memory layouts of the dk gauge objects (FACE, GAUGE_ENEMY,
+ *   GAUGE_FRIEND, GAUGE_PLAYER) as unit_00153ea0.cpp sees them. Only the fields that file touches
+ *   are named; the rest is padding.
+ * Used by: src/anon/unit_00153ea0.cpp.
+ * Types: DkGaugeOwner, DkFace, DkGaugeEnemy, DkGaugeParty, DkGaugeFriend, DkGaugePlayer,
+ *   DkGaugeTask.
+ */
 #pragma once
 
 #include "../common/types.h"

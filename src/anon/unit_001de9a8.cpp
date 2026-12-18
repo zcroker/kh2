@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of ryj::PAX::MANAGER.
+ * Functions: ryj::PAX::MANAGER::MANAGER, ryj::PAX::MANAGER::MANAGER_base.
+ * Uses: ryj::EFFECT, pax_heap_alloc_2, pax_ref_pos_init_nop.
+ */
 // Linked unit 0x001de9a8-0x001deb58 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

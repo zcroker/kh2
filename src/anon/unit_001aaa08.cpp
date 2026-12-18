@@ -1,3 +1,11 @@
+/*
+ * System overview: YS file 0x1a8618-0x1abad8, part.
+ * Classes: YS::FONT (5).
+ * Functions: YS::FONT::Init, YS::FONT::InitTexture, YS::FONT::SetImage, YS::FONT::get_width,
+ *   YS::FONT::FONT, get_byte_from_global, gs_load_image_sync, func_001aade8, func_001aae68.
+ * Uses: YI::IMAGE, YS::CACHE_BUFF, YS::DATABUFF, sceGsSyncPath, sceGsExecLoadImage,
+ *   sceGsSetDefLoadImage, bar_find_named.
+ */
 // Linked unit 0x1aaa08-0x1aaea8 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"
 #include "../yasui/libys/areadata.h"  // BarEntry

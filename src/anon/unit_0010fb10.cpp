@@ -1,3 +1,11 @@
+/*
+ * System overview: Kn__Friend__emergencyAction (camera target pick), was whole asm
+ *   (src/anon/asm_0010fb10.s). Byte-identical with -G0 -fno-strict-aliasing -fno-gcse.
+ * Classes: kn::Friend (1).
+ * Functions: kn::Friend::emergencyAction.
+ * Uses: kn::FriendPersonality, YS::SHEET, is_field912_set, kn_friend_clear_action_history,
+ *   kn_friend_push_action_history.
+ */
 // Linked unit 0x0010fb10-0x0010fea0: kn__Friend__emergencyAction (camera target pick), was whole asm (src/anon/asm_0010fb10.s).
 // Byte-identical with -G0 -fno-strict-aliasing -fno-gcse. No asm, pins or volatile, but the source is a reconstruction of
 // what loop.c / reload did, not the original text (the sibling 0x10ff08 in unit_0010fea0.cpp is plain ents[i] / D[cnt] code):

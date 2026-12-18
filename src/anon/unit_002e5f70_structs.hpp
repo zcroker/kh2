@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Ti::Tim2 as seen from its constructors in unit_002e5f70 (two quad
+ *   blocks, then four words and a u64).
+ * Used by: src/anon/unit_002e5f70.cpp.
+ * Types: TiTim2, TiIntervalVoice.
+ */
 #pragma once
 
 #include "../common/types.h"

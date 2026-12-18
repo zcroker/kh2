@@ -1,3 +1,13 @@
+/*
+ * System overview: YS file 0x1a8618-0x1abad8, part.
+ * Classes: YS::MEMBER (7), YS::TREASURE_BOX (4), YS::MEMBER::TABLE (2).
+ * Functions: YS::MEMBER::MEMBER, YS::MEMBER::PartToMemberPart, YS::MEMBER::TABLE::InitArea,
+ *   YS::MEMBER::TABLE::InitArea_2, YS::MEMBER::find_index, YS::MEMBER::is_fix, YS::MEMBER::swap,
+ *   YS::TREASURE_BOX::TREASURE_BOX, YS::TREASURE_BOX::_OVR_initialize, YS::TREASURE_BOX::open and
+ *   17 more.
+ * Uses: YS::STDOBJ, YS::MOTION, YS::AREAINFO, YS::CACHE_BUFF, YS::SACRIFICE, area_current,
+ *   pair_flag_table_set_off.
+ */
 // Linked unit 0x1a85b8-0x1a9110 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

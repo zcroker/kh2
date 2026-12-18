@@ -1,3 +1,9 @@
+/*
+ * System overview: Probably standalone helpers: megabirth_model_reset_matrix,
+ *   megabirth_model_update.
+ * Functions: megabirth_model_reset_matrix, megabirth_model_update, func_00208828.
+ * Uses: memset, megabirth_model_birth, megabirth_model_calc, megabirth_model_can_update.
+ */
 // Linked unit 0x002086e0-0x00208a30 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

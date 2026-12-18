@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Tz::CmCustom work area (pointer at cm_custom_work): an 8-byte header
+ *   followed by 8-byte entries. Code that indexes it by "slot" (slot 0 = header, slot n = e[n - 1])
+ *   reads slot bytes 2/3 as the entry's a/b bytes.
+ * Used by: src/anon/unit_002713c8.cpp, src/anon/unit_0026f0a0.cpp.
+ * Types: CmCustomEnt, CmCustomWork.
+ */
 #ifndef CM_CUSTOM_WORK_HPP
 #define CM_CUSTOM_WORK_HPP
 // Tz::CmCustom work area (pointer at cm_custom_work): an 8-byte header followed by 8-byte entries.

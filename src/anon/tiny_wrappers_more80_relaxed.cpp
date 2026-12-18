@@ -1,3 +1,9 @@
+/*
+ * System overview: auto-generated collection file of small wrapper functions (each mostly forwards
+ *   to one other function), grouped by build options.
+ * Not in the current build list (no object file is made from it); 4 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ */
 #include "../common/types.h"
 
 u32 func_00105110(u32, u32, u32, u32);

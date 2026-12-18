@@ -3,6 +3,9 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: iRotateThreadReadyQueue.
+ */
 typedef unsigned int u32;
 typedef char *va_list;
 #define va_start(v,l) (v = (va_list)__builtin_next_arg(l) - (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0))

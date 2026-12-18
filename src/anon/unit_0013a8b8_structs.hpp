@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Field layouts used by src/anon/unit_0013a8b8.cpp (dk::COMMAND_DRAW and
+ *   the objects it reaches). Names are by observed use only; unknowns are field_<hex>.
+ * Used by: src/anon/unit_0013a8b8.cpp.
+ * Types: CmdOnePool, CmdSpritePool, GaugeSlots, CmdMenuEntry, CmdMenu.
+ */
 #pragma once
 
 #include <stddef.h>

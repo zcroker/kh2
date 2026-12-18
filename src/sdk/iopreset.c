@@ -5,6 +5,10 @@
  * Linked unit (linked_units.tsv). .rodata 0x3783c0; the reset packet (0x1e38e80) stays retail data.
  * Each function keeps the declarations its old matched file used, with a _ADDR suffix and an asm
  * label to the real symbol, so their types do not clash. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: sceSifIsAliveIop, sceSifRebootIop,
+ *   sceSifResetIop, sceSifSyncIop.
+ */
 /* 0030ead0 sceSifResetIop (was src/sdk/sdk_w1331.c) */
 typedef struct { unsigned int src; unsigned int dest; int size; unsigned int attr; } Dma_0ead0;
 typedef struct { unsigned int psize:8; unsigned int dsize:24; unsigned int dest; unsigned int cid; unsigned int opt; } RHdr_0ead0;

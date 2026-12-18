@@ -1,3 +1,7 @@
+/*
+ * System overview (header): struct layouts used by src/anon/unit_001374c8.cpp.
+ * Types: TreasureSubImage, TreasureObj, TreasurePrizeEntry, TreasureInfoMgr.
+ */
 #pragma once
 
 #include "../common/types.h"

@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of dk::Sprite, dk::Pause, dk::SpriteMessage.
+ * Functions: dk_boot_init_dbuf, dk::Sprite::update, dk_boot_start_tasks, dk::Pause::isDisable,
+ *   dk::Sprite3D::update, dk::SpriteMessage::update, dk::Sprite::getPosAddOffset,
+ *   dk::SpriteImage::change, dk::SpriteMessage::draw, dk::Pause::disable and 23 more.
+ * Uses: YI::SEQUENCE, YS::MESSAGEDRAW, Tz::CampMenu, YI::IMAGE, dk::Sprite, softreset_task_start,
+ *   dbuf_get_gif_dma_chan, yi_sequence_set_color, dk_obj2d_is_registered.
+ * Struct layouts: src/anon/unit_00138480_structs.hpp.
+ */
 #include "../common/types.h"
 #include <stdarg.h>
 #include "../kn/fvector.hpp"

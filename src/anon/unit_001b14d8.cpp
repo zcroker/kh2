@@ -1,3 +1,13 @@
+/*
+ * System overview: Light/fog effects (0x1b14d8-0x1b1c38): a pool of 16 effects (40 bytes each) with
+ *   a free-index stack and an active list. Each frame the active effects are faded and folded into
+ *   the map's light colour and fog.
+ * Classes: YS::LIGHT (7).
+ * Functions: YS::LIGHT::Create, YS::LIGHT::Exec, YS::LIGHT::Init, YS::LIGHT::destroy,
+ *   YS::LIGHT::fadein, YS::LIGHT::set_color, fade_exec_is_active, fade_to_zero, func_001b18e8,
+ *   func_001b19a8 and 1 more.
+ * Uses: dk::Map, YS::FADE, dk::MapColor, zero_one_word, index_pool_init16.
+ */
 #include "../common/types.h"
 #include "unit_001b14d8_obj.h"  // YsLight
 

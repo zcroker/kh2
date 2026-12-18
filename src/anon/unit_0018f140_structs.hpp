@@ -1,3 +1,11 @@
+/*
+ * System overview (header): Object layouts seen through raw offsets in unit_0018f140.cpp (YS battle
+ *   traps). Only the fields this unit touches are named; the rest is padding. Reuses YsBtlObj
+ *   (unit_00185d10_obj.h) and YsLimit (unit_001b2780_obj.h).
+ * Used by: src/anon/unit_0018f140.cpp.
+ * Types: YsTrapRef, YsObj18f4a0Sub, YsObj18f4a0, YsAttackPos18f, YsAttackSub18f, YsAttack18f,
+ *   YsObj190038.
+ */
 #pragma once
 // Object layouts seen through raw offsets in unit_0018f140.cpp (YS battle traps).
 // Only the fields this unit touches are named; the rest is padding.

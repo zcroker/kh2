@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of dk::KeyHoleJumpEffect.
+ * Functions: dk::KeyHoleJumpEffect::jumpEffectOut_task, func_0015d4e8.
+ * Uses: YI::SEQUENCE, dk_keyhole_jump_effect_seq, to_236830.
+ */
 // Linked unit 0x0015d440-0x0015d540.
 #include "../common/types.h"
 

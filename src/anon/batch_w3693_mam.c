@@ -1,3 +1,10 @@
+/*
+ * System overview: small file for Tz::MCard::ChkFileSize (tz__MCard__ChkFileSize: counts
+ *   memory-card records that match the save table), probably kept apart from its neighbours because
+ *   it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Classes touched: Tz::MCard (1).
+ */
 #include "../common/types.h"
 
 /* Tz__MCard__ChkFileSize: counts memory-card records that match the save table. Built with -fmove-all-movables (_mam). */

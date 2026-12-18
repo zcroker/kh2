@@ -4,6 +4,10 @@
  * the game links. It is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv): a part of the object (it starts at 0x2f6698, after libvib), compiled as one
  * file; its .data stays outside, reached by name. Partial inline asm only for the $gp save and one empty scheduling barrier (asm_review.tsv). */
+/*
+ * System overview: Sony PS2 SDK rebuild, libcdvd: cdvd_callback_thread, cdvd_end_command_callback,
+ *   sceCdCallback.
+ */
 extern int DIntr(void);
 extern int EIntr(void);
 extern int func_00305650(int s);

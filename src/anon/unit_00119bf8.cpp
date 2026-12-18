@@ -1,3 +1,11 @@
+/*
+ * System overview: Kn::Genie (a kn::FriendPersonality with its own vtables).
+ * Classes: kn::Genie (6).
+ * Functions: kn::Genie::dtor, kn::Genie::Genie, kn::Genie::changeForm, kn::Genie::deletingDtor,
+ *   kn::Genie::getLimitCommand, kn::Genie::potion, kn_genie_change_form_by_summon, func_00119bf8,
+ *   func_00119cb8, func_00119d40.
+ * Uses: kn::FriendPersonality, kn::Friend, YS::SUMMON, kn_genie_vtable.
+ */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"
 #include "../kn/fvector.hpp"

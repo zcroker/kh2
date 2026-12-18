@@ -1,3 +1,8 @@
+/*
+ * System overview: (calls 001c3f58, then publishes the record pointer).
+ * Functions: func_001c4050.
+ * Uses: wlds_find.
+ */
 #include "../common/types.h"
 
 // ---- 001c4050 gap (calls 001c3f58, then publishes the record pointer)

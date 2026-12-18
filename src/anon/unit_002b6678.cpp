@@ -1,3 +1,10 @@
+/*
+ * System overview: Probably standalone helpers: ssl_bgm_transfer, ssl_wave_transfer,
+ *   ssl_set_reverb_depth, SslInit and 7 more.
+ * Functions: ssl_bgm_transfer, ssl_wave_transfer, ssl_set_reverb_depth, SslInit, ssl_clear_bank,
+ *   ssl_cmd10, ssl_cmd7, ssl_find_free_command_slot, ssl_se_transfer, ssl_send_command and 2 more.
+ * Uses: FlushCache, ssl_bgm_stop, memset, hex_dump.
+ */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

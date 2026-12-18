@@ -1,3 +1,15 @@
+/*
+ * System overview: The worldmap object file that holds the task starter 0x2c5418, two world-object
+ *   classes (vtables 0x361c40 / 0x361ca0, kept as retail data), their factory 0x2c5710 and
+ *   worldmap::Player (vtable 0x361d00).
+ * Classes: worldmap::Player (11), dk::WM_OBJ (6), dk::WM_EXIT (3), worldmap::ObjCamera (1), WObj3
+ *   (1), dk::WM_OBJ::_OVR (1).
+ * Functions: worldmap::ObjCamera::start, WObj3::WObj3, dk::WM_EXIT::WM_EXIT,
+ *   dk::WM_EXIT::jumpField, dk::WM_EXIT::jumpGumiMenu, dk::WM_OBJ::WM_OBJ, dk::WM_OBJ::WM_OBJ_base,
+ *   dk::WM_OBJ::_OVR::destroy, dk::WM_OBJ::_OVR_post_exec, dk::WM_OBJ::_OVR_pre_exec and 26 more.
+ * Uses: YS::OBJ, YS::PLAYER, YS::SINGLETON_EFFECT, ryj::EFFECT, AREA, getGumiMenuMode, atexit,
+ *   dk_wm_exit_vtable, dk_wm_obj_vtable.
+ */
 // Linked unit 0x2c53c8-0x2c6120: the worldmap object file that holds the task starter
 // 0x2c5418, two world-object classes (vtables 0x361c40 / 0x361ca0, kept as retail data),
 // their factory 0x2c5710 and worldmap::Player (vtable 0x361d00). The file ends with the

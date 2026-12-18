@@ -1,3 +1,13 @@
+/*
+ * System overview: YI::LAYOUT tail, YI::VIBRATION, menu state (gap functions written here).
+ * Classes: YI::VIBRATION (8), YI::LAYOUT (3).
+ * Functions: YI::LAYOUT::Draw, YI::VIBRATION::Create, YI::VIBRATION::Management,
+ *   YI::VIBRATION::Reset, YI::LAYOUT::Control, YI::VIBRATION::Stop, YI::VIBRATION::Enable,
+ *   YI::VIBRATION::IsBusy, YI::VIBRATION::Disable, YI::LAYOUT::GetLoopMode and 15 more.
+ * Uses: YI::SEQUENCE, GAME_MODE, TASK, YI::IMAGE_CACHE, YI::IMAGE, dk_vsync_frame_time,
+ *   entry384_get, yi_vibration_active, yi_vibration_length.
+ * Struct layouts: src/anon/unit_0023c968_structs.hpp.
+ */
 // Linked unit 0x0023c968-0x0023d260: YI::LAYOUT tail, YI::VIBRATION, menu state (gap functions written here).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

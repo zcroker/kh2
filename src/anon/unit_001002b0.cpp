@@ -1,3 +1,7 @@
+/*
+ * System overview: Functions of call_.
+ * Functions: frame_dummy, __do_global_dtors_aux, call_::do_global_dtors_aux, call_frame_dummy.
+ */
 // Linked unit 0x001002b0-0x001003c8.
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

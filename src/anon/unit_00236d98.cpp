@@ -1,3 +1,9 @@
+/*
+ * System overview: Texture slot allocator.
+ * Classes: YI::IMAGE_CACHE (1).
+ * Functions: YI::IMAGE_CACHE::Load.
+ * Uses: YI::IMAGE, yi_image_cache_slots, yi_image_exec_load, yi_image_set_vram.
+ */
 // Linked unit 0x00236d98-0x00237068 (texture slot allocator; was whole asm in src/anon/batch_w3875.s).
 #include "../common/types.h"
 

@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: pppKeShpTail2.
+ * Functions: pppKeShpTail2.
+ * Uses: KeVu0CopyVecXYZ, ppp_cur_pobj, ppp_data_header, ppp_part_matrix.
+ */
 // Linked unit 0x001f8dd0-0x001f9010.
 #include "../common/types.h"
 

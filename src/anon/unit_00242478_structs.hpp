@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Field layouts for the Tz sub-menus in unit_00242478.cpp (SubMenu table,
+ *   HEFT / HECO select items). Only offsets seen in that file are named; names say how the code
+ *   uses a field.
+ * Used by: src/anon/unit_00242478.cpp.
+ * Types: TzSubMenuEntry, TzSmHelpMsg, TzRec1d56c8, TzHecoPos, TzHecoWork.
+ */
 #pragma once
 // Field layouts for the Tz sub-menus in unit_00242478.cpp (SubMenu table, HEFT / HECO select items).
 // Only offsets seen in that file are named; names say how the code uses a field.

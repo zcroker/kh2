@@ -1,3 +1,12 @@
+/*
+ * System overview: small file for megabirth_model_birth (megabirth_model_birth: particle/effect
+ *   spawn. Fills a 0xb0-byte particle state (EffOut) from an emitter description (EffDesc): initial
+ *   direction/basis, velocity by emitter shape (cone, box, mesh vertices) (and more)), probably
+ *   kept apart from its neighbours because it needs its own compile options (see the file name
+ *   suffix).
+ * 1 function is built from this file.
+ * Functions: megabirth_model_birth.
+ */
 #include "../common/types.h"
 
 /* megabirth_model_birth: particle/effect spawn. Fills a 0xb0-byte particle state (EffOut) from an

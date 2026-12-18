@@ -1,3 +1,10 @@
+/*
+ * System overview: Dk__Tim2__loadImage: uploads a texture (two halves when size > 32767) and its
+ *   CLUT, returns the TEX0 value. Row.
+ * Classes: dk::Tim2 (1).
+ * Functions: dk::Tim2::loadImage.
+ * Uses: ceil_log2, sceGsExecLoadImage, sceGsSetDefLoadImage.
+ */
 /* dk__Tim2__loadImage: uploads a texture (two halves when size > 32767) and its CLUT, returns the TEX0 value. Row needs -fno-strict-aliasing: the texture parameters are plain locals that reload spills, and without strict aliasing their stack slots conflict with the header loads in sched2. cpsm is a named zero so the 1<<61 term stays outermost in the OR tree. */
 #include "../common/types.h"
 extern "C" {

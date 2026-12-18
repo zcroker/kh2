@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_00323978.cpp.
+ * Used by: src/anon/unit_00323978.cpp.
+ * Types: U323978_AllocHolder, U323978_AllocVt, U323978_VObj.
+ */
 // Struct layouts used by src/anon/unit_00323978.cpp.
 #ifndef UNIT_00323978_STRUCTS_HPP
 #define UNIT_00323978_STRUCTS_HPP

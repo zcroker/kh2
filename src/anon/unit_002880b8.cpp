@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of Tz::MenuBasic.
+ * Functions: Tz::MenuBasic::Exit, Tz::MenuBasic::Init, Tz::MenuBasic::MenuThread,
+ *   Tz::MenuBasic::StartFade, menubasic_set_menu_id, menubasic_leave_fade_obj,
+ *   menubasic_run_end_fade_callback, Tz::MenuBasic::SetNextMenu, Tz::MenuBasic::isExistFade,
+ *   Tz::MenuBasic::Setup and 11 more.
+ * Uses: MENU, YI::IMAGE_FREEZE, YI::LAYOUT, Tz::Pause, TASK_MANAGER, reset_globals_chain,
+ *   dk_obj2d_is_registered, campmenu_find_entry, dk_obj2d_heap.
+ */
 // Linked unit 0x002880b8-0x00288b00 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

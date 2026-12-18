@@ -1,3 +1,12 @@
+/*
+ * System overview: small file for func_00205798, func_00205d20 (builds the object's world matrix:
+ *   zeroed scale matrix (scale from p->x34/x38, optional VU0 fade scale), optional Z rotation from
+ *   the sine table, translation add, then one of four hand-written VU0 matrix products chosen (and
+ *   more)), probably kept apart from its neighbours because it needs its own compile options (see
+ *   the file name suffix).
+ * 2 functions are built from this file.
+ * Functions: func_00205798, func_00205d20.
+ */
 /* 00205798: builds the object's world matrix: zeroed scale matrix (scale from p->x34/x38, optional VU0 fade scale),
    optional Z rotation from the sine table, translation add, then one of four hand-written VU0 matrix products chosen by
    ent->mode. Compiled as C with -fno-strict-aliasing. Partial asm: the VU0 macro blocks (hand-written in the original),

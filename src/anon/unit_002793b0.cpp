@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of Tz::CmAbility.
+ * Functions: Tz::CmAbility::CalcEquipAp, Tz::CmAbility::CreateTopList,
+ *   Tz::CmAbility::GetFormAbilityInfo, Tz::CmAbility::GetFriendAbilityAI,
+ *   Tz::CmAbility::GetWeaponAbilityInfo, Tz::CmAbility::SortAbilityInfo,
+ *   Tz::CmAbility::UpdateTopList.
+ * Uses: YS::ITEM_TABLE, Tz::CmAbility, Tz::CmCustom, YS::SAVERAM_BATTLE, dk::Obj2D, camp_menu_lay,
+ *   camp_menu_list_sel, cm_ability_work, cm_top_party_info.
+ */
 // Linked unit 0x002793b0-0x00279ec8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

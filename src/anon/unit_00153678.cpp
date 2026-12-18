@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of dk::Layout.
+ * Functions: pointlight_exit, dk::Layout::exit, dk::Layout::init, dk::Layout::create,
+ *   dk::Layout::destroy, pointlight_apply_mask, pointlight_calc_color, pointlight_clear_flag_by_id,
+ *   pointlight_init, pointlight_set_flag_by_id and 4 more.
+ * Uses: Tz::Layout, YI::IMAGE_FREEZE, YI::LAYOUT, dk_layout_vtable, menu_alloc_caller,
+ *   menu_set_allocator, pointlight_calc_attenuation.
+ */
 // Linked unit 0x00153678-0x00153ea0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

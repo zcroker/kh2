@@ -1,3 +1,9 @@
+/*
+ * System overview: Probably standalone helpers: pppKeDMatPht.
+ * Functions: pppKeDMatPht, func_001fce30, func_001fcf48, func_001fd0d8, func_001fd260,
+ *   func_001fd290.
+ * Uses: ppp_cur_pobj, ppp_data_header, ppp_model_make_packet, ppp_model_packet_last.
+ */
 // Linked unit 0x001fcd70-0x001fd368 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

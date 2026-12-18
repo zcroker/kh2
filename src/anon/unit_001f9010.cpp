@@ -1,3 +1,10 @@
+/*
+ * System overview: Ppp trail draw. Walks the position ring of the trail work (owner + ofs[0] + 160)
+ *   from the newest entry and draws one sprite per step along the path, fading the colour from c0
+ *   to c1 and the size from w0 to w1.
+ * Functions: func_001f9010.
+ * Uses: ppp_camera_matrix, ppp_cur_pobj, ppp_data_header, ppp_model_packet_last.
+ */
 // Linked unit 0x001f9010-0x001f95a8: ppp trail draw. Walks the position ring of the trail work (owner + ofs[0] + 160) from the
 // newest entry and draws one sprite per step along the path, fading the colour from c0 to c1 and the size from w0 to w1.
 // The VU0 helpers are the original's inline VU0 code (fixed vf26-vf31 and v0). vcopy/vsub/vadd have no clobber list, as in the

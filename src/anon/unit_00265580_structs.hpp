@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Structs for src/anon/unit_00265580.cpp (Tz::CmStat / Tz::CmEquip status
+ *   menu). Only the fields this unit touches are named; unclear fields keep field_<hex offset>.
+ * Used by: src/anon/unit_00265580.cpp.
+ * Types: TzCmStatWork, TzCmStatMenu, YsSaveBattle, YsFormRam, YsFormLevelEntry, TzLayoutHead.
+ */
 // Structs for src/anon/unit_00265580.cpp (Tz::CmStat / Tz::CmEquip status menu).
 // Only the fields this unit touches are named; unclear fields keep field_<hex offset>.
 #pragma once

@@ -1,3 +1,10 @@
+/*
+ * System overview (header): ryj::LAST_XEMNUS_LASER layouts as seen through raw offsets in
+ *   unit_001e0cb8.cpp. Only fields that the unit touches are named; everything else is padding.
+ * Used by: src/anon/unit_001e0cb8.cpp.
+ * Types: RyjLaserSlot, RyjLaser, RyjXLaserPart, RyjXLaserMng, PppHeapBlk, PppHeap, PppDecTimer,
+ *   PppImageHdr, PppRec3e48, PppRecHdr, PppRec4028, PppPdtHdr and 4 more.
+ */
 #pragma once
 // ryj::LAST_XEMNUS_LASER layouts as seen through raw offsets in unit_001e0cb8.cpp.
 // Only fields that the unit touches are named; everything else is padding.

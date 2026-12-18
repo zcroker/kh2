@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for init_param, probably kept apart from its neighbours because it
+ *   needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: init_param.
+ */
 #include "../common/types.h"
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V20a658;
 typedef struct { V20a658 r[4]; } M20a658;

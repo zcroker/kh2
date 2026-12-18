@@ -3,6 +3,11 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libsupc++ (GCC C++ runtime) rebuild, exception handling and RTTI support:
+ *   read_sleb128, read_uleb128, get_ttype_entry, parse_lsda_header, check_exception_spec,
+ *   base_of_encoded_value, size_of_encoded_value, read_encoded_value_with_base and 2 more.
+ */
 /* libsupc++ eh_personality.cc (gcc 3.2-ee-040921), 0x3149e8-0x315418: the C++ personality routine
  * __gxx_personality_v0 and __cxa_call_unexpected. Linked unit (linked_units.tsv). */
 #include <bits/c++config.h>

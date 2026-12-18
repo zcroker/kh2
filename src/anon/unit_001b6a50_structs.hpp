@@ -1,3 +1,11 @@
+/*
+ * System overview (header): Field layouts used by unit_001b6a50.cpp (YS::CHANGEFORM,
+ *   YS::ACTION_FLYJUMP, YS::LEVELUP, YS::OBJCLSN). Offsets checked below; only the fields this unit
+ *   touches are named.
+ * Used by: src/anon/unit_001b6a50.cpp.
+ * Types: YsChangeForm, YsChangeFormHolder, YsVtObj, YsPos4, YsJumpCtl, YsJumpObj, Ys177860Obj,
+ *   YsLvupRec, YsClsnOwner, YsObjClsn.
+ */
 #ifndef UNIT_001B6A50_STRUCTS_HPP
 #define UNIT_001B6A50_STRUCTS_HPP
 // Field layouts used by unit_001b6a50.cpp (YS::CHANGEFORM, YS::ACTION_FLYJUMP, YS::LEVELUP, YS::OBJCLSN).

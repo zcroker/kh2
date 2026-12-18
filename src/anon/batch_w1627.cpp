@@ -1,3 +1,12 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system (libsupc++ eh_personality.cc (gcc 3.2-ee-040921):
+ *   __gxx_personality_v0, byte-identical to the toolchain's own libsupc++.a (eh_personality.o,
+ *   .text+0x500)).
+ * Not in the current build list (no object file is made from it), so it is probably kept as a
+ *   record of the earlier split.
+ * Functions: read_encoded_value.
+ */
 
 #include "../common/types.h"
 

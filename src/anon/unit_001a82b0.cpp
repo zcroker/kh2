@@ -1,3 +1,7 @@
+/*
+ * System overview: Functions of YS::TREASURE::TABLE.
+ * Functions: YS::TREASURE::TABLE::Each.
+ */
 // Linked unit 0x001a82b0-0x001a82f0.
 #include "../common/types.h"
 

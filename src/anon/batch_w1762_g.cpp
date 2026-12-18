@@ -1,3 +1,9 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system (c++ linkage: the build binds these to their absolute addresses).
+ * Not in the current build list (no object file is made from it); 1 unit file note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ */
 #include "../common/types.h"
 
 // C++ linkage: the build binds these to their absolute addresses.

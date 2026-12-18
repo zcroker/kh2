@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of Tz::CmEquip, Tz::ItemInfo.
+ * Functions: Tz::CmEquip::CtrlAbilityWarning, Tz::CmEquip::CtrlEquip, Tz::CmEquip::CurPos2FormType,
+ *   Tz::CmEquip::SetEquipDefaultPos, Tz::CmEquip::SetupAbilityWarning,
+ *   Tz::CmEquip::SetupTitleAbility, Tz::ItemInfo::GetEquipMax, cmequip_setup_yes_no_confirm,
+ *   func_002691f8.
+ * Uses: Tz::CmEquip, Tz::CmTop, Tz::SelHist, Tz::Select, YS::ITEM_TABLE, camp_menu_confirm_sel,
+ *   camp_menu_lay, camp_menu_list_sel, camp_menu_scroll_bar.
+ */
 // Linked unit 0x00268b30-0x00269658 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Small struct views used by unit_00232f08 (sa::EVENT sequence commands).
+ * Used by: src/anon/unit_00232f08.cpp.
+ * Types: EvObjEnt, EvReadWk.
+ */
 // Small struct views used by unit_00232f08 (sa::EVENT sequence commands).
 #pragma once
 #include "../common/types.h"

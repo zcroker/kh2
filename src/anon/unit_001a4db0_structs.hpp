@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_001a4db0.cpp (YS::PRIZE helpers).
+ * Used by: src/anon/unit_001a4db0.cpp.
+ * Types: YsPrizeEffect, YsMassEffectMgr, YsPrizeMgr.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_001a4db0.cpp (YS::PRIZE helpers).
 #include <stddef.h>

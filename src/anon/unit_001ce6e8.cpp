@@ -1,3 +1,15 @@
+/*
+ * System overview: (never-written function).
+ * Classes: YS::LIGHTCYCLE (11), YS::TRPLAYER (3), YS::ACTION_LKDASH_JUMP (2),
+ *   YS::OBJ::VTABLE_TRPLAYER (1).
+ * Functions: YS::LIGHTCYCLE::Init, YS::LIGHTCYCLE::check_turn,
+ *   YS::OBJ::VTABLE_TRPLAYER::initialize, YS::TRPLAYER::TRPLAYER, YS::TRPLAYER::TRPLAYER_base,
+ *   YS::TRPLAYER::_OVR_exec, YS::LIGHTCYCLE::Exec, YS::LIGHTCYCLE::dtor, YS::LIGHTCYCLE::exec,
+ *   YS::LIGHTCYCLE::request and 14 more.
+ * Uses: YS::OBJ, Tz::Mg2DTron, YS::ACTION_JUMP, YS::LIGHTCYCLE, YS::PLAYER,
+ *   action_jump_calc_movement_limit, ys_player, ys_trplayer_vtable.
+ * Struct layouts: src/anon/unit_001ce6e8_structs.hpp.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "tiny_auto80_solver_structs.hpp"

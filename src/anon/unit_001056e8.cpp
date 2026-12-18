@@ -1,3 +1,8 @@
+/*
+ * System overview: A stack of four jmpbuf pointers (grows down from index 4) used with the
+ *   hand-written setjmp/longjmp at 0x105550-0x1056e8 (task coroutines, see TASK__exec).
+ * Functions: u32_stack_pop, u32_stack_push, u32_stack_top.
+ */
 #include "../common/types.h"
 
 // 0x1056e8-0x105748: a stack of four jmpbuf pointers (grows down from index 4) used with the

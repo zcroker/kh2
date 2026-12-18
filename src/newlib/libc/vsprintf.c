@@ -1,5 +1,9 @@
 /* vsprintf.c: newlib libc (libc/stdio/vsprintf.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x301550-0x3015f8. Third-party code notice: rebuilt to match; not covered by this project's MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _vsprintf_r, vsprintf.
+ */
 #include "local.h"
 #include <stdarg.h>
 #define INT_MAX 0x7fffffff

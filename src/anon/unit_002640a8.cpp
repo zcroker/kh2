@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::CmStat, Tz::IShopInfo.
+ * Functions: Tz::CmStat::CtrlTop, Tz::CmStat::Init, Tz::CmStat::SetupTop,
+ *   Tz::IShopInfo::AddItemData, Tz::IShopInfo::GetItemStat, Tz::CmStat::Exit, Tz::CmStat::LeaveAll,
+ *   Tz::CmStat::FadeOutAll, Tz::IShopInfo::SetDataPtr, ishopinfo_add_other_shop_items and 1 more.
+ * Uses: Tz::CmStat, Tz::SelHist, Tz::CmTop, Tz::Select, Tz::CMenuHelp, camp_menu_lay,
+ *   camp_menu_list_sel, cm_stat_work, cmstat_fade_out_list_all.
+ */
 // Linked unit 0x002640a8-0x00264be0 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/cmenu_item.hpp"
 #include "../tozawa/cmenu_slbase.hpp"

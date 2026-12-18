@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of SOUND, SE3D.
+ * Functions: SE3D::calcSe, SE3D::checkVolume, SE3D::init, SOUND::allocSe, SOUND::calcSe3D,
+ *   SOUND::createBgLoopSe, SOUND::createIopVoice, SOUND::createPolygonSe, SOUND::createSe,
+ *   SOUND::destroyEventSe and 28 more.
+ * Uses: SE3D, SOUND, dk::POLYGONSE, ssl_se_stop, sound_alloc_se_node, se3d_node_init_iop_voice,
+ *   se3d_calc_distance_volume.
+ * Struct layouts: src/anon/unit_002bb8b0_structs.hpp.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "unit_002bb8b0_structs.hpp"

@@ -1,3 +1,9 @@
+/*
+ * System overview: A linked unit (-O0 -G8): its strings are its own .rodata (0x374ec0) and .sdata
+ *   (0x378ac8).
+ * Functions: vsb_find_voice.
+ * Uses: hex_dump, printf, strcmp.
+ */
 // 002b9404: a linked unit (-O0 -G8): its strings are its own .rodata (0x374ec0) and .sdata (0x378ac8).
 // The ESC[44m prefix string is shared with unit_002b6678.cpp's .rodata (one string pool in the original
 // object), so it is named here: D_00374dd8.

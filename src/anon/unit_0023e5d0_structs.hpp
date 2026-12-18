@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Field layouts for Tz::MenuObj and Tz::Layout as used in
+ *   src/anon/unit_0023e5d0.cpp.
+ * Used by: src/anon/unit_0023e5d0.cpp.
+ * Types: MenuObjSlot, MenuObjLayout.
+ */
 #pragma once
 // Field layouts for Tz::MenuObj and Tz::Layout as used in src/anon/unit_0023e5d0.cpp.
 #include "../common/types.h"

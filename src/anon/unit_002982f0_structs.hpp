@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by unit_002982f0.cpp (Tz::JmAlbum).
+ * Used by: src/anon/unit_002982f0.cpp.
+ * Types: JmAlbumEntry, JmNewInfoWork.
+ */
 #ifndef UNIT_002982F0_STRUCTS_HPP
 #define UNIT_002982F0_STRUCTS_HPP
 // Struct views used by unit_002982f0.cpp (Tz::JmAlbum).

@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::CmCustom.
+ * Functions: Tz::CmCustom::CreateTopList, func_00271b58.
+ * Uses: camp_menu_lay, dk_obj2d_is_registered.
+ */
 // Linked unit 0x00271900-0x00271b78 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/menu_sound.hpp"

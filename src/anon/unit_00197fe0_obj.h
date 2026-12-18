@@ -1,3 +1,9 @@
+/*
+ * System overview (header): YS::STDOBJ layout as seen through raw offsets in unit_00197fe0.cpp.
+ *   Only fields that unit_00197fe0.cpp touches are named; everything else is padding.
+ * Used by: src/anon/unit_00197fe0.cpp.
+ * Types: StdEvent, StdObj, StdGlobal34e948.
+ */
 #ifndef UNIT_00197FE0_OBJ_H
 #define UNIT_00197FE0_OBJ_H
 // YS::STDOBJ layout as seen through raw offsets in unit_00197fe0.cpp.

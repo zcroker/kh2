@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Layouts seen through raw offsets in unit_00113628.cpp.
+ *   kn::FriendPersonality and its parameter block are in naka/libkn/friend_personality_obj.h.
+ * Used by: src/anon/unit_00113628.cpp.
+ * Types: FpFriend.
+ */
 // Layouts seen through raw offsets in unit_00113628.cpp. kn::FriendPersonality and its parameter block
 // are in naka/libkn/friend_personality_obj.h.
 #pragma once

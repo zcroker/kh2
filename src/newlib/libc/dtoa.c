@@ -1,4 +1,8 @@
 /* Original license notice of newlib/libc/stdlib/dtoa.c, retained as it requires: */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _dtoa_r, quorem.
+ */
 /****************************************************************
  *
  * The author of this software is David M. Gay.

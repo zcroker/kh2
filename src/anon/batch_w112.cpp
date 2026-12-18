@@ -1,3 +1,11 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system.
+ * Not in the current build list (no object file is made from it); 10 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: func_00105110, func_00106450, vsub, vdot, QvCopy, MtxCopy, MtxInverse, B4, B2, U0 and
+ *   4 more.
+ */
 #include "../common/types.h"
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")

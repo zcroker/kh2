@@ -1,3 +1,12 @@
+/*
+ * System overview: YS::VM (0x16c770-0x16d2e0): the script VM objects
+ *   (start/stop/call/callback/dup/end), the BD function table lookup and a few traps; incl.
+ * Classes: YS::VM (1), v0 (1), v1::YS::VM (1), v2 (1), v3::YS::VM (1), v4::YS::VM (1).
+ * Functions: YS::VM::dtor, wtarget_0016d0d8, ttarget0_0016d110, v0::func_0016c770,
+ *   v1::YS::VM::alloc, v2::func_0016c7d8, v3::YS::VM::ctor_b, v4::YS::VM::ctor, v5::YS::VM::dtor_b,
+ *   v7::func_0016cb88 and 24 more.
+ * Uses: YS::VM, bd_trap_tables, dk_vsync_func_frame_time, keyval_table_find, list_unlink_off40_b.
+ */
 #include "../common/types.h"
 #include "unit_0016c770_vm.hpp"
 

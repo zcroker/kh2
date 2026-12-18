@@ -2,6 +2,9 @@
  * toolchain's libc.a. Linked unit 0x304d68-0x304db0. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. Copyright (C) 1993 by Sun Microsystems, Inc.
  * Permission to use, copy, modify, and distribute this software is freely granted, provided that this notice is preserved. */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: isinf.
+ */
 #include "../libm/fdlibm.h"
 
 int isinf(double x)

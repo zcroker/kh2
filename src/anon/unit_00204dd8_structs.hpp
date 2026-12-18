@@ -1,3 +1,9 @@
+/*
+ * System overview (header): ppp MegaBirth (matrix head) program input record used by
+ *   unit_00204dd8.cpp.
+ * Used by: src/anon/unit_00204dd8.cpp.
+ * Types: PppMbMtxDef.
+ */
 #ifndef UNIT_00204DD8_STRUCTS_HPP
 #define UNIT_00204DD8_STRUCTS_HPP
 // ppp MegaBirth (matrix head) program input record used by unit_00204dd8.cpp.

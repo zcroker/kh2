@@ -3,6 +3,10 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: isceSifSendCmd, sceSifRemoveCmdHandler,
+ *   sceSifSendCmd, sif_send_cmd_common.
+ */
 
 /* ---- 0x308730 */
 typedef struct { int a, b, c; } E;

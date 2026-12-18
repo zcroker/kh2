@@ -6,6 +6,9 @@
  * Permission to use, copy, modify, and distribute this software is freely granted,
  * provided that this notice is preserved.
  */
+/*
+ * System overview: newlib libm (fdlibm) rebuild, IEEE-754 core routine (float): __ieee754_fmodf.
+ */
 #include "fdlibm.h"
 
 static const float one = 1.0, Zero[] = {0.0, -0.0,};

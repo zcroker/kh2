@@ -1,3 +1,15 @@
+/*
+ * System overview: Rest of the file that src/anon/unit_001c6e58.cpp starts (effect objects that fly
+ *   out of D_01d498d0, their step callbacks, and the static init + I/D stubs).
+ * Classes: YS::PRIZEEFFECT (9).
+ * Functions: YS::PRIZEEFFECT::PhaseMove_thunk, YS::PRIZEEFFECT::call_owner_slot22,
+ *   YS::PRIZEEFFECT::call_owner_slot22_thunk, YS::PRIZEEFFECT::can_get, YS::PRIZEEFFECT::get,
+ *   YS::PRIZEEFFECT::phase_al_get, YS::PRIZEEFFECT::phase_get, YS::PRIZEEFFECT::phase_move,
+ *   YS::PRIZEEFFECT::tick_timer, collision_to_map_from_obj and 6 more.
+ * Uses: YS::OBJ, YS::PRIZE, dk::Octree, dk_vsync_func_frame_time, fabsf, fmatrix_set_identity,
+ *   obj_reset_state_vectors.
+ * Struct layouts: src/anon/unit_001c7148_structs.hpp.
+ */
 // Linked unit 0x1c7148-0x1c7b88: rest of the file that src/anon/unit_001c6e58.cpp starts (effect
 // objects that fly out of D_01d498d0, their step callbacks, and the static init + I/D stubs).
 // The .bss globals (D_01d498c0, D_01d498c4, D_01d498d0) stay extern (symbols.ld provides them);

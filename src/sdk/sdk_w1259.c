@@ -1,4 +1,7 @@
 /* Sony PS2 Runtime Library 3.0.0: libkernl (DMA/intc/thread lists), libpad2/libdbc helpers, libcdvd/sif rpc wrappers. ee-gcc 2.9-991111 -O2 -G0. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl.
+ */
 typedef unsigned int u32;
 extern int DIntr(void);
 extern void EIntr(void);

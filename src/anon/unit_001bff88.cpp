@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of YS::ATTACK_CHECK.
+ * Functions: YS::ATTACK_CHECK::ATTACK_CHECK, YS::ATTACK_CHECK::Exec, YS::ATTACK_CHECK::Init,
+ *   YS::ATTACK_CHECK::NewAttackId, YS::ATTACK_CHECK::exec, YS::ATTACK_CHECK::hit,
+ *   YS::ATTACK_CHECK::hit_interval_attack, YS::ATTACK_CHECK::is_hit, YS::ATTACK_CHECK::is_strike,
+ *   YS::ATTACK_CHECK::unhit and 5 more.
+ * Uses: YS::ATTACKPARAM, YS::BTLOBJ, list_unlink_off80, dk_vsync_func_frame_time.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/commandmenu.hpp"
 #include "unit_0018d050_structs.hpp"

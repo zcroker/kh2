@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layout behind dk::Obj2D (the class in harata/libdk/obj2d.hpp has
+ *   no fields).
+ * Used by: src/anon/unit_001391c8.cpp.
+ * Types: Obj2DData, Obj2DList, Obj2DManager, Obj2DTask.
+ */
 #pragma once
 
 #include "../common/types.h"

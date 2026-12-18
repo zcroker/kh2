@@ -1,3 +1,15 @@
+/*
+ * System overview: Ti path follow actions (vtables at 0x362ef0/0x362f20 stay retail data) and the
+ *   Ti path traps (0x2e2ed0-0x2e3f38, starting with an action method at 0x2e2ed0). Linked unit.
+ * Classes: Ti (35), Ti::MGUnitSeq (4), Ref2e34b0 (3), Ti::ACTION_EH_SIDECAR (2), Ti::MapPathOpt
+ *   (2), Ti::ACTION_EH_SIDECAR_MACHINE (1).
+ * Functions: Ti::ACTION_EH_SIDECAR_MACHINE::control, Ti::ACTION_EH_SIDECAR::calc_movement,
+ *   Ti::ACTION_EH_SIDECAR::control, Ti::MGUnitSeq::find_loop_end, Ti::MGUnitSeq::find_return_end,
+ *   Ti::MGUnitSeq::find_unit, Ti::MapPathOpt::get_course_count, Ti::MapPathOpt::get_course_info,
+ *   Ti::trap_get_obj_head_pos, Ti::trap_get_path_current_dir and 40 more.
+ * Uses: Ti::MG_EHSidecar, YS::NPC, YS::OBJ, Ti::Path, YS::UNIT_GROUP, copy_vec4_result,
+ *   ti_mini_game_current, ys_obj_get_aim_pos, ys_player.
+ */
 #include "../common/types.h"
 #include "unit_002e2f08_structs.hpp"
 

@@ -1,3 +1,12 @@
+/*
+ * System overview: small file for func_00202428, func_00202708, ryj_shipoly_build
+ *   (ryj_shipoly_build (w3853) + gap func_00202428 (trail update): C, -fno-strict-aliasing (_nsa).
+ *   Builds the trail strip: spline-sampled key points into obj->out, optional fade, then the
+ *   alpha/colour/vertex records), probably kept apart from its neighbours because it needs its own
+ *   compile options (see the file name suffix).
+ * 3 functions are built from this file.
+ * Functions: func_00202428, func_00202708, ryj_shipoly_build.
+ */
 // ryj_shipoly_build (w3853) + gap func_00202428 (trail update): C, -fno-strict-aliasing (_nsa). Builds the trail strip: spline-sampled key points
 // into obj->out, optional fade, then the alpha/colour/vertex records. i is reused as the count passed to
 // ryj_shipoly_spline_solve (gives i its s1 priority). One empty asm reader left (partial asm): it keeps the "step = c" register copy.

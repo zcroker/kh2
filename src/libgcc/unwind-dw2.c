@@ -3,6 +3,12 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, DWARF2 exception unwinder:
+ *   _Unwind_DeleteException, _Unwind_ForcedUnwind, _Unwind_ForcedUnwind_Phase2,
+ *   _Unwind_GetDataRelBase, _Unwind_GetGR, _Unwind_GetIP, _Unwind_GetLanguageSpecificData,
+ *   _Unwind_GetRegionStart and 21 more.
+ */
 /* libgcc unwind-dw2.o (gcc 3.2-ee-040921), 0x316e20-0x319788: the DWARF2 frame unwinder (CFA and
  * location-expression interpreters, context update/install, _Unwind_RaiseException and friends
  * from unwind.inc). The EE build unwinds 176 DWARF columns, its _Unwind_Word is 64 bits and the

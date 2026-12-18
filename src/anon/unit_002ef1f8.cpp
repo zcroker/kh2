@@ -1,3 +1,13 @@
+/*
+ * System overview: Menu::LayoutWidget (graphics/message resources at +40/+64) and a layout sequence
+ *   player (YI::SEQUENCE at +468 with a 4-entry request queue at +812). Linked unit.
+ * Classes: menu::LayoutWidget (4), menu::ImageWidget (1).
+ * Functions: menu::LayoutWidget::initialize, layout_seq_player_get_color,
+ *   layout_seq_player_get_pos, layout_seq_player_init, layout_seq_player_init_from_layout,
+ *   layout_seq_player_play, layout_seq_player_set_number, menu::ImageWidget::clearCache,
+ *   menu::LayoutWidget::draw, menu::LayoutWidget::setMessageRes and 4 more.
+ * Uses: YI::SEQUENCE, YI::IMAGE, YI::LAYOUT, to_236830, yi_sequence_set_color.
+ */
 #include "../common/types.h"
 
 // 0x2ef1f8-0x2ef6b0: menu::LayoutWidget (graphics/message resources at +40/+64) and a layout

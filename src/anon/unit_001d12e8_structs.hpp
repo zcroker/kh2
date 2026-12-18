@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct views used by src/anon/unit_001d12e8.cpp (YS::SORA command and
+ *   voice handlers).
+ * Used by: src/anon/unit_001d12e8.cpp.
+ * Types: YsSoraObj1d1.
+ */
 // Struct views used by src/anon/unit_001d12e8.cpp (YS::SORA command and voice handlers).
 #pragma once
 #include "../common/types.h"

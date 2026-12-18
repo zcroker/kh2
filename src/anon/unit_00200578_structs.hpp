@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Work areas of the pppRyj* matrix programs in unit_00200578.cpp. A
+ *   program's i-th work area is at (u8*)obj + PppCmd::offs[i] + 0xa0 (PppPObj::work). The current
+ *   particle object ppp_cur_pobj is a PppPObj (unit_001e8ac8_ppp.h).
+ * Used by: src/anon/unit_00200578.cpp.
+ * Types: PppWorkMtx200, PppWorkXf200.
+ */
 #pragma once
 // Work areas of the pppRyj* matrix programs in unit_00200578.cpp.
 // A program's i-th work area is at (u8*)obj + PppCmd::offs[i] + 0xa0 (PppPObj::work).

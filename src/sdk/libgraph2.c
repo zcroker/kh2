@@ -4,6 +4,10 @@
  * the game links. It is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv): compiled as one file. Its .rodata (the sceGsSyncPath messages and register
  * dump formats, the load/store image messages and the two psm jump tables) is at 0x376310. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libgraph: sceGsExecLoadImage, sceGsPutDispEnv,
+ *   sceGsSetDefLoadImage, sceGsSetDefStoreImage, sceGsSyncPath, sceGsSyncV.
+ */
 typedef unsigned long u_long;
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 

@@ -1,3 +1,12 @@
+/*
+ * System overview: Dk__BILLBOARD__init: allocates the target-system objects through the heap
+ *   allocator (a 0x24 list, a 0x1b8 object, then a 0x340 or 0x24 object depending on
+ *   mapfile_get_bar24_data / mapfile_get_bar25_data).
+ * Classes: dk::BILLBOARD (1).
+ * Functions: dk::BILLBOARD::init.
+ * Uses: dk_billboard_disable_reason_vtable, dk_billboard_place_vtable, dk_obj2d_heap,
+ *   dk_obj2d_vtable.
+ */
 // dk__BILLBOARD__init: allocates the target-system objects through the heap allocator (a 0x24 list, a 0x1b8 object,
 // then a 0x340 or 0x24 object depending on mapfile_get_bar24_data / mapfile_get_bar25_data).
 typedef unsigned char u8; typedef unsigned int u32; typedef int s32; typedef short s16; typedef float f32;

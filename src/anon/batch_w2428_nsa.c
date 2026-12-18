@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for pppKeTkFadeDraw, probably kept apart from its neighbours because
+ *   it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: pppKeTkFadeDraw.
+ */
 #include "../common/types.h"
 
 typedef struct { u32 w[4]; } __attribute__((aligned(16))) Q16_fc7;

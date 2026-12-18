@@ -1,3 +1,11 @@
+/*
+ * System overview: Probably standalone helpers: pppKeParMatR, pppKeLnsArndT, ke_lns_arnd_draw_work,
+ *   ke_lns_clm_draw_work and 20 more.
+ * Functions: pppKeParMatR, pppKeLnsArndT, ke_lns_arnd_draw_work, ke_lns_clm_draw_work,
+ *   ke_lns_crn_draw_work, ke_lns_fls_draw_work, pppKeGrvEff, pppKeHitBorn, pppKeHitChkPxB,
+ *   pppKeHmgEff and 34 more.
+ * Uses: KeLnsArnd_Draw, KeLnsArnd_Init, KeLnsClm_Draw, KeLnsClm_Init.
+ */
 // Linked unit 0x001fb350-0x001fc720 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

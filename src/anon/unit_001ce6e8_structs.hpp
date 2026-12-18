@@ -1,3 +1,9 @@
+/*
+ * System overview (header): YS OBJ (game object; player, TRPLAYER). Only the fields used in
+ *   unit_001ce6e8.cpp.
+ * Used by: src/anon/unit_001ce6e8.cpp.
+ * Types: YsObjParam, YsObj1ce6e8, LightCycle.
+ */
 #ifndef UNIT_001CE6E8_STRUCTS_HPP
 #define UNIT_001CE6E8_STRUCTS_HPP
 #include "../common/types.h"

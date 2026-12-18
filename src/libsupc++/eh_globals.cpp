@@ -3,6 +3,11 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libsupc++ (GCC C++ runtime) rebuild, exception handling and RTTI support:
+ *   get_globals_dtor, get_globals_init, __gthread_key_create, get_globals_init_once,
+ *   __cxa_get_globals, __cxa_get_globals_fast.
+ */
 /* libsupc++ eh_globals.cc (gcc 3.2-ee-040921), 0x3168d8-0x316d08: __cxa_get_globals(_fast) with the EE thread key. Linked unit (linked_units.tsv). */
 #include <exception>
 #include <cstdlib>

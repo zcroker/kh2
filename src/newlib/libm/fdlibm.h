@@ -9,6 +9,10 @@
  * Permission to use, copy, modify, and distribute this software is freely granted,
  * provided that this notice is preserved.
  */
+/*
+ * System overview: newlib libm rebuild, shared header: declarations and macros used by the files
+ *   next to it.
+ */
 typedef int __int32_t;
 typedef unsigned int __uint32_t;
 

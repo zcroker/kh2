@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: pppRyjMegaBirthDes.
+ * Functions: pppRyjMegaBirthDes, func_002056b8.
+ * Uses: pppFree, ppp_data_header, sceVu0UnitMatrix.
+ */
 // Linked unit 0x002056b8-0x00205798 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

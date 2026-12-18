@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::CmStat.
+ * Functions: Tz::CmStat::CtrlHelp, Tz::CmStat::SetupHelp.
+ * Uses: Tz::CmStat, Tz::Select, Tz::SelHist, Tz::CMenuHelp, Tz::CmTop, camp_menu_lay,
+ *   camp_menu_list_sel, camp_menu_sub_sel, cm_stat_work.
+ */
 // Linked unit 0x00264be0-0x002653a0 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/cmenu_item.hpp"
 #include "../tozawa/cmenu_slbase.hpp"

@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::CmAbility.
+ * Functions: Tz::CmAbility::SetupTop.
+ * Uses: Tz::CmNewFlg, Tz::CmAbility, Tz::Select, Tz::CmTop, Tz::SelHist, camp_menu_lay,
+ *   camp_menu_list_sel, cm_ability_work, cm_top_party_info.
+ */
 // Linked unit 0x002772c8-0x00277708 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"

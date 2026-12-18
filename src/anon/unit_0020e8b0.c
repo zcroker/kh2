@@ -1,3 +1,8 @@
+/*
+ * System overview: (C, -fno-schedule-insns): GS packet fill before whole-asm 0x20e960.
+ * Functions: ppp_add_color_rect_packet.
+ * Uses: dma_pri_list_add_b, ppp_perf_counters.
+ */
 // Linked unit 0x0020e8b0-0x0020e960 (C, -fno-schedule-insns): GS packet fill before whole-asm 0x20e960.
 #include "../common/types.h"
 

@@ -1,3 +1,10 @@
+/*
+ * System overview: S67 2026-11-27: MATCH (0 words). From S62 draft; fix = arg var x reused for
+ *   clamp_angle result, branch-3 split subtraction.
+ * Functions: func_002de028.
+ * Uses: YS::OBJ, Ti::LFlag, Ti::MGJump, clamp_angle, dk_vsync_func_frame_time, sinf,
+ *   ti_mini_game_current.
+ */
 // 002de028 S67 2026-11-27: MATCH (0 words). From S62 draft; fix = arg var x reused for clamp_angle result, branch-3 split subtraction.
 namespace n002de028 {
 

@@ -3,6 +3,11 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, DWARF2 exception unwinder: _Unwind_Find_FDE,
+ *   __deregister_frame, __deregister_frame_info, __deregister_frame_info_bases, __register_frame,
+ *   __register_frame_info, __register_frame_info_bases, __register_frame_info_table and 18 more.
+ */
 /* libgcc unwind-dw2-fde.o (gcc 3.2-ee-040921), 0x1003c8-0x101ce0: subroutines for exception
  * handling that find the FDE of a pc, with the static helpers of unwind-pe.h first. The EE build
  * guards the object lists with DIntr/EIntr. Linked unit (linked_units.tsv), C with -fexceptions

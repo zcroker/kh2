@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of ryj::EFFECT, ryj.
+ * Functions: ryj::EFFECT::Calc, ryj::EFFECT::CalcTask, ryj::qsort_effect.
+ * Uses: ryj::EFFECT, kn::Camera, kn, copy_quad4_if_diff, dk_vsync_func_frame_time, pppDeleteMng,
+ *   pppPartCalc.
+ */
 #include "../common/types.h"
 #include "../ryj/effect.hpp"
 #include "../ryj/effect_data.hpp"

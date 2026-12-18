@@ -6,6 +6,11 @@
  * defined here; the RPC buffers (0x1e38c40-0x1e38e80) stay retail data.
  * Each function keeps the declarations its old matched file used, with a _ADDR suffix and an asm
  * label to the real symbol, so their types do not clash. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: loadfile_bind, loadfile_check_version,
+ *   loadfile_iop_read, loadfile_iop_set_val, loadfile_load_module, sceSifLoadElfPart,
+ *   sceSifLoadFileReset, sceSifLoadModule and 7 more.
+ */
 int D_00366180 = -1;
 char *D_00366184 = "....";
 

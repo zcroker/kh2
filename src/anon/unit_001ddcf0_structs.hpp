@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_001ddcf0.cpp (ryj::PAX effect
+ *   sets, users and managers).
+ * Used by: src/anon/unit_001ddcf0.cpp.
+ * Types: U1DDCF0_PaxData, U1DDCF0_PaxHeader, U1DDCF0_PaxEntry, U1DDCF0_PaxSet, U1DDCF0_Effect,
+ *   U1DDCF0_PaxUser, U1DDCF0_PaxManager.
+ */
 // Struct layouts used by src/anon/unit_001ddcf0.cpp (ryj::PAX effect sets, users and managers).
 #ifndef UNIT_001DDCF0_STRUCTS_HPP
 #define UNIT_001DDCF0_STRUCTS_HPP

@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of dk::RectScis.
+ * Functions: dk::RectScis::setScis, dk::RectScis::RectScis, gap_0014b8f0, gap_0014c408,
+ *   gif_send_2qw, rect_sprite_create_packet, rect_sprite_create_packet_2,
+ *   rect_sprite_create_packet_3, rect_sprite_draw_packet, rect_sprite_draw_packet_2 and 5 more.
+ * Uses: dk::RectBase, cache_buff_handle_release, gif_dma_send_sync, gif_packet_close, qwbuf_alloc.
+ * Struct layouts: src/anon/unit_0014b838_structs.hpp.
+ */
 // Linked unit 0x0014b838-0x0014c7f0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

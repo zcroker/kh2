@@ -1,3 +1,11 @@
+/*
+ * System overview: Request queue (0x2bac78-0x2bb070): up to 32 requests, run one after another by a
+ *   task. Each request starts one of four kinds of job, waits until it is done, then calls back.
+ * Classes: TRANSFER (2).
+ * Functions: TRANSFER::init, TRANSFER::sendTask, transfer_enqueue, transfer_is_busy,
+ *   transfer_request, func_002bad18.
+ * Uses: SOUND, TASK_MANAGER, sound_bgm_transfer, sound_wave_transfer, ssl_transfer_pending_count.
+ */
 #include "../common/types.h"
 
 // Request queue (0x2bac78-0x2bb070): up to 32 requests, run one after another by a task.

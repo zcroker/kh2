@@ -4,6 +4,11 @@
  * Linked unit (linked_units.tsv): the whole object is compiled as one file. Its strings are .rodata
  * at 0x377820; its globals (0x365948-0x365950, 0x1e33480-0x1e34a50) stay retail data and are declared extern.
  * The rpc send buffers are seen with several struct types; those use asm-label aliases of the same symbol. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libmc: mc_chdir_end_callback, mc_getinfo_end_callback,
+ *   mc_read_end_callback, mc_rpc_end_callback, sceMcChangeThreadPriority, sceMcChdir, sceMcClose,
+ *   sceMcDelete and 18 more.
+ */
 typedef unsigned char u8;
 
 struct SemaParam { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; };

@@ -1,3 +1,14 @@
+/*
+ * System overview: Item parameter record (YS__ITEM_TABLE__get_param /
+ *   ItemStatLayout::default_param).
+ * Classes: Tz::ItemStat (11), Tz::LoadData (2), Tz (1).
+ * Functions: Tz::ItemStat::CalcElem, Tz::ItemStat::CheckParam, Tz::ItemStat::CreateEquip,
+ *   Tz::ItemStat::Update, Tz::ItemStat::UpdateNewItem, Tz::ItemStat::UpdateNextStat,
+ *   Tz::ItemStat::isExist, Tz::LoadDataFlush, Tz::ItemStat::GetFontSeq, Tz::ItemStat::UpdateNowStat
+ *   and 15 more.
+ * Uses: YS::CACHE_BUFF, YS::ITEM_TABLE, YS::MESSAGE, TASK_MANAGER, Tz::ItemStat,
+ *   dk_obj2d_is_registered, memset.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "../yasui/libys/areadata.hpp"

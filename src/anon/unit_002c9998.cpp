@@ -1,3 +1,15 @@
+/*
+ * System overview: Dk::WM_GLANDING_INFO, second part: D2/D1/D0 and the update/fade/exit methods.
+ *   The first part (ctors and .rodata tables) is unit_002c87f8.cpp.
+ * Classes: dk::WM_GLANDING_INFO (6).
+ * Functions: dk::WM_GLANDING_INFO::exit, dk::WM_GLANDING_INFO::dtor, dk::WM_GLANDING_INFO::dtor_2,
+ *   dk::WM_GLANDING_INFO::dtor_delete, dk::WM_GLANDING_INFO::start, dk::WM_GLANDING_INFO::update,
+ *   dk_wm_glanding_info_call_slot16_if_set, halfword_375540, func_002c9ed8, func_002c9f20 and 1
+ *   more.
+ * Uses: YI::IMAGE_FREEZE, YI::LAYOUT, YI::IMAGE_CACHE, dk::WM_GLANDING_INFO,
+ *   dk_obj2d_is_registered, dk_obj2d_heap, dk_obj2d_vtable, dk_sprite_vtable.
+ * Struct layouts: src/anon/unit_002c9998_structs.hpp.
+ */
 // Linked unit 0x2c9998-0x2ca0e0: dk::WM_GLANDING_INFO, second part: D2/D1/D0 and the update/fade/exit
 // methods. The first part (ctors and .rodata tables) is unit_002c87f8.cpp.
 #include "../common/types.h"

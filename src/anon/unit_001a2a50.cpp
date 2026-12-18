@@ -1,3 +1,14 @@
+/*
+ * System overview: YS::ITEM (0x1a2a50-0x1a3a50): item use, counts and the item command list. Each
+ *   function keeps the declarations of the source it was.
+ * Classes: YS::ITEM (18), Tz::JmInfo (1).
+ * Functions: YS::ITEM::CanUse, YS::ITEM::CanUseSub, YS::ITEM::Get, YS::ITEM::GetBackyard,
+ *   YS::ITEM::GetCommand, YS::ITEM::GetForm, YS::ITEM::GetNum, YS::ITEM::MagicToItem,
+ *   YS::ITEM::ReduceBackyard, YS::ITEM::Use and 13 more.
+ * Uses: YS::SHEET, YS::SAVERAM_BATTLE, YS::ITEM_TABLE, YS::PARTRAM, YS::PROGRESS, save_data,
+ *   saveram_battle.
+ * Struct layouts: src/anon/unit_001a2a50_structs.hpp.
+ */
 #include "../common/types.h"
 #include "unit_001a2a50_structs.hpp"
 

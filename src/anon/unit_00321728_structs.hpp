@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Structs for src/anon/unit_00321728.cpp (raw offsets turned into fields;
+ *   bytes unchanged).
+ * Used by: src/anon/unit_00321728.cpp.
+ * Types: VObj321, VObjVt321, Node12_321, Obj3503e0, MusicalBase321, Musical35e1b8_321,
+ *   Musical35e238_321, Countdown321, List321, Elem848_321.
+ */
 // Structs for src/anon/unit_00321728.cpp (raw offsets turned into fields; bytes unchanged).
 #ifndef UNIT_00321728_STRUCTS_HPP
 #define UNIT_00321728_STRUCTS_HPP

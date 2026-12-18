@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for gs_upload_image_blocks, probably kept apart from its neighbours
+ *   because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: gs_upload_image_blocks.
+ */
 #include "../common/types.h"
 typedef struct { u64 d0; u64 d1; } __attribute__((aligned(16))) Q;
 typedef struct {

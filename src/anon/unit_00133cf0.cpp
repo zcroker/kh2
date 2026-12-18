@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of kn::Vif1.
+ * Functions: kn::Vif1::sync, kn::Vif1::reset, kn::Vif1::isBusy, vif1_add_cnt_tag,
+ *   vif1_add_call_tag, vif1_add_next_tag, kn::Vif1::endAndFlip, kn::Vif1::getCurrent,
+ *   kn::Vif1::restoreTop, kn::Vif1::addFlushTag and 25 more.
+ * Uses: kn::Vif1PacketBuffer, kn::Vif1, FlushCache, sceDmaSend, sceDmaGetChan, sceGsSyncPath.
+ */
 // Linked unit 0x00133cf0-0x001345c0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

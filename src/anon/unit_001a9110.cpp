@@ -1,3 +1,7 @@
+/*
+ * System overview: YS file 0x1a8618-0x1abad8, part.
+ * Functions: ys_area_bgm_set.
+ */
 // Linked unit 0x1a9110-0x1a9130 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

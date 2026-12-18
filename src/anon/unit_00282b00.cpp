@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::ItemInfo.
+ * Functions: Tz::ItemInfo::MakeEquipMsg.
+ * Uses: YS::MESSAGE, cmcomm_item_font_icon.
+ */
 // Linked unit 0x00282b00-0x00282c68 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/gumi_pause.hpp"

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): YS::WEAPON and YS::ENEMY fields used by unit_001855e0.cpp (offsets from
+ *   the code; unknown parts are padding).
+ * Used by: src/anon/unit_001855e0.cpp.
+ * Types: YsWeaponInfo, YsWeapon570, YsWeapon, YsEnemy.
+ */
 // YS::WEAPON and YS::ENEMY fields used by unit_001855e0.cpp (offsets from the code; unknown parts are padding).
 #ifndef UNIT_001855E0_OBJ_H
 #define UNIT_001855E0_OBJ_H

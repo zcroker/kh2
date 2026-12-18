@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Ts::TARGET_SEARCHER and the YS::OBJ fields it reads
+ *   (unit_002e9a00.cpp).
+ * Used by: src/anon/unit_002e9a00.cpp.
+ * Types: TsTargetRec, TsTargetSearcher, TsObj.
+ */
 #pragma once
 // Ts::TARGET_SEARCHER and the YS::OBJ fields it reads (unit_002e9a00.cpp).
 #include "../common/types.h"

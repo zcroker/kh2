@@ -1,3 +1,14 @@
+/*
+ * System overview: Background-hit queries (line test, surface normal and attribute) and the
+ *   attractor fields (ATTRACT) that pull objects, kept in a file-wide list. VU0 macro code and
+ *   128-bit lq/sq copies are inline asm, as in the original.
+ * Classes: ATTRACT (4), YS::BGHIT (3), YS::VACUUM (2).
+ * Functions: YS::BGHIT::check_line, YS::BGHIT::get_kind, YS::VACUUM::add_movement,
+ *   YS::VACUUM::sum_movement, ATTRACT_delete_all, vacuum_area_init_nop, YS::BGHIT::get_normal,
+ *   LIST<ATTRACT>__Remove, ATTRACT::ATTRACT, ATTRACT::~ATTRACT.
+ * Uses: YS::OBJ, dk::Octree, YS::MATH, dk::OctCollFile, dk_vsync_func_frame_time.
+ * Struct layouts: src/anon/unit_001d35e0.hpp.
+ */
 #include "unit_001d35e0.hpp"
 
 // 0x1d35e0-0x1d3c08: background-hit queries (line test, surface normal and attribute) and the

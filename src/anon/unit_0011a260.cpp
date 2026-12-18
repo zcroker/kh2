@@ -1,3 +1,13 @@
+/*
+ * System overview: C2 copy of the ctor after it.
+ * Classes: kn::Tink (5), kn::Peterpan (5).
+ * Functions: kn::Tink::Tink, kn::Tink::dtor, kn::Tink::Tink_2, kn::Peterpan::dtor,
+ *   kn::Tink::dtor_base, kn::Peterpan::Peterpan, kn::Peterpan::dtor_base,
+ *   kn::Peterpan::acceptNotifyPlayerTarget, kn::Peterpan::deletingDtor, kn::Tink::deletingDtor and
+ *   5 more.
+ * Uses: kn::Friend, kn::FriendPersonality, YS::OBJ, YS::TARGET, kn::ChickenLittle,
+ *   kn_peterpan_vtable, kn_tink_vtable.
+ */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"
 #include "../kn/fvector.hpp"

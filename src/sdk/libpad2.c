@@ -5,6 +5,11 @@
  * at 0x376ae8 and its .data (version tag, init flag, state-name table) is at 0x363d18; the socket
  * table 0x1e2fe48 (16 x 820 bytes) stays retail data and is declared extern.
  * The socket table is seen with several struct types; those use asm-label aliases of the same symbol. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libpad2: scePad2CreateSocket, pad2_build_button_table,
+ *   pad2_clear_read_buffers, pad2_has_new_data, pad2_newer_read_buffer, pad2_newer_read_buffer_256,
+ *   pad2_update_dep_number, scePad2DeleteSocket and 7 more.
+ */
 typedef unsigned char u8;
 
 typedef union {

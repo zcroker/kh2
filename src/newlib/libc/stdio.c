@@ -2,6 +2,10 @@
  * the toolchain's libc.a. Linked unit 0x304de8-0x304f50. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. newlib, Copyright (c) 1990 The Regents of the
  * University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: __sclose, __sread, __sseek,
+ *   __swrite.
+ */
 #include "local.h"
 typedef long _ssize_t;
 _ssize_t _read_r(struct _reent *, int, void *, size_t);

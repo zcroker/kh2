@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of dk::MapColor.
+ * Functions: dk::MapColor::getFogDefault, dk::MapColor::getOnColorTable, dk::MapColor::getFog,
+ *   dk::MapColor::getFogBase, dk::MapColor::setOnColorTable, mapcolor_get_current_rgba,
+ *   mapcolor_get_saved_rgba, set_global_rgba, test_float12_zero_and_bits, func_0015cbe8.
+ * Uses: dk_fog_default, dk_map_color_default, dk_map_color_loaded.
+ */
 // Linked unit (extracted from the matched per-function sources).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

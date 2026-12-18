@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of dk::Rect.
+ * Functions: rect_ctor_base, rect_ctor, dk::Rect::drawPacket.
+ * Uses: dk::RectBase, cache_buff_handle_release, gif_packet_close, qwbuf_alloc.
+ */
 // Linked unit 0x0014b638-0x0014b7a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

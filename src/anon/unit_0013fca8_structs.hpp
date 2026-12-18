@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_0013fca8.cpp (dk::ObjCamera work
+ *   data at dk_obj_camera_instance).
+ * Used by: src/anon/unit_0013fca8.cpp.
+ * Types: ObjCamTarget, ObjCamData, ObjCamInput.
+ */
 // Struct layouts used by src/anon/unit_0013fca8.cpp (dk::ObjCamera work data at dk_obj_camera_instance).
 #ifndef UNIT_0013FCA8_STRUCTS_HPP
 #define UNIT_0013FCA8_STRUCTS_HPP

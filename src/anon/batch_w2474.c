@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for megabirth_model_filter_calc, probably kept apart from its
+ *   neighbours because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: megabirth_model_filter_calc.
+ */
 #include "../common/types.h"
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V20bef8;
 typedef struct { V20bef8 r[4]; } M20bef8;

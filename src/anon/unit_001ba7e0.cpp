@@ -1,3 +1,14 @@
+/*
+ * System overview: YS::MISSION, first part (0x1ba7e0-0x1bb270): the mission object's constructor
+ *   (C2 and C1 copies), map preparation, start/end of a mission and the per-frame task that waits
+ *   for the mission's exit.
+ * Classes: YS::MISSION (7).
+ * Functions: YS::MISSION::ReadRequest, YS::MISSION::activate, YS::MISSION::exec,
+ *   YS::MISSION::prepare, YS::MISSION::MISSION, YS::MISSION::end, YS::MISSION::Prepare,
+ *   func_001ba7e0, func_001bb220.
+ * Uses: YS::MISSION, YS::UNITSCRIPT, ryj::PAX, TASK, YS::COMBOCOUNTER, area_current, bar_find_nth,
+ *   mission_flag_set, mission_flag_test.
+ */
 #include "../common/types.h"
 #include "unit_001d7458_mission.hpp"   // YsMission, YsMissionCount, YsMissionGauge
 

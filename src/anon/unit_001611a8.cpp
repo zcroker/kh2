@@ -1,3 +1,13 @@
+/*
+ * System overview: Dk::BgObj, last part (0x1610c0-0x1614a8; bgobj.cpp has the first part up to
+ *   0x1610c0): the re-light loop over all objects (VU0 light set-up as in the ctor), colour, show
+ *   flag, animation speed for every object (and more).
+ * Classes: dk::BgObj (3).
+ * Functions: bgobj_global_flag_clear, bgobj_global_flag_set, dk::BgObj::init,
+ *   dk::BgObj::setAnimationSpeedRatioAll, dk::BgObj::setColorAll, func_001610c0.
+ * Uses: dk::BgObj, TASK_MANAGER, GAME_MODE, FIELD, dk::Octree, getFieldMode, getGumiBattleMode,
+ *   dk_bgobj_allocator, dk_bgobj_map_file.
+ */
 // dk::BgObj, last part (0x1610c0-0x1614a8; bgobj.cpp has the first part up to 0x1610c0): the re-light
 // loop over all objects (VU0 light set-up as in the ctor), colour, show flag, animation speed for every object, dk::BgObj::init (allocator, map file, the tasks), and
 // the object lists with the file's static init.

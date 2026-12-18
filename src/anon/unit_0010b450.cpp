@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of kn::PositionBuffer, kn::VecSet.
+ * Functions: kn::PositionBuffer::entry, kn::PositionBuffer::invalidate,
+ *   kn_position_buffer_reset_thunk, kn::VecSet::set, kn_position_buffer_reset, func_0010b438,
+ *   func_0010b6e8, func_0010b7e0.
+ * Uses: kn::PositionBuffer, kn_position_buffer_reset.
+ */
 // Linked unit 0x0010b450-0x0010b978 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

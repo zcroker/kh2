@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of dk::Aabbox.
+ * Functions: zero_6_halfwords, dk::Aabbox::set_3, dk::Aabbox::setMerge, dk::Aabbox::fitsInBox,
+ *   dk::Aabbox::set, dk::Aabbox::init, dk::Aabbox::Aabbox, aabbox_dequantize, aabbox_quantize,
+ *   dk::Aabbox::Aabbox_4 and 13 more.
+ * Uses: dk::Aabbox.
+ */
 // Linked unit 0x00144450-0x001451e0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

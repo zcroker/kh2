@@ -1,3 +1,14 @@
+/*
+ * System overview: File 0x189d38-0x18aac0: event key walkers, collision shape tests and placement
+ *   helpers. Old copies came from _nsa files: the unit.
+ * Classes: YS::ANMATR (4), YS::COLLISION_DATA (2), YS::COLLISION (1).
+ * Functions: YS::ANMATR::ReactionCommand, YS::ANMATR::TriggerEffect, YS::ANMATR::each_range,
+ *   YS::ANMATR::each_trigger, YS::COLLISION_DATA::next_elem, YS::COLLISION_DATA::select,
+ *   YS::COLLISION::set, body_pushout_if_round, body_cylinder_overlap, body_ellipsoid_overlap and 8
+ *   more.
+ * Uses: YS::OBJ, YS::PLAYER_COMMAND, YS::LIMIT, YS::MOTION, ryj::PAX, fabsf, ys_player.
+ * Struct layouts: src/anon/unit_00189d38_structs.hpp.
+ */
 // File 0x189d38-0x18aac0: event key walkers, collision shape tests and placement helpers.
 // Old copies came from _nsa files: the unit needs -fno-strict-aliasing.
 #include "../common/types.h"

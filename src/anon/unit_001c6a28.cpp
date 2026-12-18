@@ -1,3 +1,10 @@
+/*
+ * System overview: Spawner file, "drop at a random ground point" (state set by 0x1c6c60). Written
+ *   from the retail disassembly; the V/M helpers are the file's usual VU asm idiom (see
+ *   unit_001c5b90.cpp).
+ * Functions: func_001c6a28.
+ * Uses: YS::BGHIT, YS::CROWD_M_EX760, rand_state.
+ */
 // 0x1c6a28-0x1c6c60: spawner file, "drop at a random ground point" (state set by 0x1c6c60). Written from
 // the retail disassembly; the V/M helpers are the file's usual VU asm idiom (see unit_001c5b90.cpp).
 // `f32 one = 1.0f` declared first is what gives gcc the retail register/schedule order.

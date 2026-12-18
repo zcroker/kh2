@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: vec2_atan2.
+ * Functions: vec2_atan2.
+ * Uses: atan, dpadd, fptodp.
+ */
 /* 002223f0: diff 0 ONLY with -O2 -fno-schedule-insns (verified with tools/mv.sh); under default -O2 diff 15-17
    (zero constant gets $f0 and x*y gets $f1: sched1 moves the y>0 compare above r=pi/2, so r and the
    zero pseudo stop conflicting). Same body as 001f6868 / 001f6eb8 / 002223f0 (three copies, own

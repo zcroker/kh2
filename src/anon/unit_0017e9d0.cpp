@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of YS::MOTION.
+ * Functions: YS::MOTION::MOTION_C1, func_0017e858.
+ * Uses: clear_vec_at160.
+ */
 // Linked unit 0x0017e858-0x0017eb68.
 #include "../common/types.h"
 

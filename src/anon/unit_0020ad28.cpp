@@ -1,3 +1,12 @@
+/*
+ * System overview: Probably standalone helpers: megabirth_filter_nop, pppRyjMegaBirthFilterDes,
+ *   megabirth_model_filter_can_emit, megabirth_model_filter_rand_spread_s8 and 3 more.
+ * Functions: megabirth_filter_nop, pppRyjMegaBirthFilterDes, megabirth_model_filter_can_emit,
+ *   megabirth_model_filter_rand_spread_s8, megabirth_filter_set_matrix, pppRyjDrawMegaBirth,
+ *   vu0_rand01_b, func_0020ad28, func_0020b300, func_0020b358.
+ * Uses: vu0_rand01_b, megabirth_filter_can_emit, memset, pppFree.
+ * Struct layouts: src/anon/unit_0020ad28_structs.hpp.
+ */
 // Linked unit 0x0020ad28-0x0020b4e8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

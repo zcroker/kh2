@@ -1,3 +1,10 @@
+/*
+ * System overview: YS__OBJ__make_matrix (object world-matrix build), converted from whole asm. The
+ *   vector/matrix helpers are the VU0 inline math library, kept as inline asm (less-asm).
+ * Classes: YS::OBJ (1).
+ * Functions: YS::OBJ::make_matrix.
+ * Uses: YS::OBJ, YS::OBJCLSN, fmatrix_set_identity, motion_get_root_trans.
+ */
 // Linked unit 0x193608-0x193be8: YS__OBJ__make_matrix (object world-matrix build), converted from whole asm.
 // The vector/matrix helpers are the VU0 inline math library, kept as inline asm (less-asm).
 // The two skip tests are value-form "a || b" inlines (flag cleared before the call, set after), negated in a third inline.

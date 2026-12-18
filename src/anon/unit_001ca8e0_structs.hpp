@@ -1,3 +1,8 @@
+/*
+ * System overview (header): YS::PRIZEEFFECT_PO / YS::PRIZE_PO layouts as seen by unit_001ca8e0.cpp.
+ * Used by: src/anon/unit_001ca8e0.cpp.
+ * Types: YsPrizeEffectPo, YsPrizePoBlock, YsPrizePoPool, YsPrizePo, YsPoTableEntry, YsObjMatrix.
+ */
 #pragma once
 // YS::PRIZEEFFECT_PO / YS::PRIZE_PO layouts as seen by unit_001ca8e0.cpp.
 #include "../common/types.h"

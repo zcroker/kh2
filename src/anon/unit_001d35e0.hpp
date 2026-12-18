@@ -1,3 +1,7 @@
+/*
+ * System overview (header): struct layouts used by src/anon/unit_001d35e0.cpp.
+ * Types: ATTRACT_VEC, ATTRACT, BGHIT_OBJ.
+ */
 #pragma once
 
 #include "../common/types.h"

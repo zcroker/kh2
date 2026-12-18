@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts for the Hachimitsu (Pooh honey) minigame objects used by
+ *   unit_002da040.cpp.
+ * Used by: src/anon/unit_002da040.cpp.
+ * Types: HmEntry, HmObj, HmPod, HmPo, HmGopher, HmPlayer, HmCfg, HmGame, HmColl.
+ */
 #ifndef UNIT_002DA040_STRUCTS_HPP
 #define UNIT_002DA040_STRUCTS_HPP
 // Data layouts for the Hachimitsu (Pooh honey) minigame objects used by unit_002da040.cpp.

@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of Tz::JmPuzzle.
+ * Functions: Tz::JmPuzzle::CalcUV, Tz::JmPuzzle::ChkImageInfo, Tz::JmPuzzle::FileAlloc,
+ *   Tz::JmPuzzle::GetImageInfo, Tz::JmPuzzle::LeaveAll, Tz::JmPuzzle::LeaveSeqTbl,
+ *   Tz::JmPuzzle::RequestGraLoad, Tz::JmPuzzle::UpdateGra, jmpuzzle_grid_index,
+ *   jmpuzzle_nth_flagged_index and 1 more.
+ * Uses: Tz::JmPuzzle, Tz::MenuUtil, YI::IMAGE, YI::SPRITE, YS::MESSAGE, check_global_blocks,
+ *   cmitem_is_exist_help, dk_obj2d_is_registered, jiminy_layout.
+ */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"
 #include "jm_puzzle_work.hpp"

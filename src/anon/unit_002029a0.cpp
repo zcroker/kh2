@@ -1,3 +1,10 @@
+/*
+ * System overview: Probably standalone helpers: pppRyjDrawShipolyDes, ryj_shipoly_bone_spline_eval,
+ *   ryj_shipoly_bone_spline_solve, ryj_shipoly_bone_uv_rect.
+ * Functions: pppRyjDrawShipolyDes, ryj_shipoly_bone_spline_eval, ryj_shipoly_bone_spline_solve,
+ *   ryj_shipoly_bone_uv_rect, func_00202978.
+ * Uses: pppFree, ppp_data_header.
+ */
 // Linked unit 0x00202978-0x00202ce0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

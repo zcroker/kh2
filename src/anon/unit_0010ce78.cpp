@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of kn::Friend.
+ * Functions: kn::Friend::searchEnemy_free, kn::Friend::checkLostTarget_far,
+ *   kn::Friend::checkLostTarget_near, kn::Friend::checkLostTarget_together,
+ *   kn_friend_check_lost_target, func_0010cdd8, func_0010d178, func_0010d180, func_0010d468,
+ *   func_0010d570 and 2 more.
+ * Uses: YS::TARGET, kn::FriendPersonality, kn::Friend, YS::COLLISION, YS::OBJ, check_2924_lt14,
+ *   kn_friend_can_attack_target, kn_friend_party_chara.
+ */
 // Linked unit 0x0010cdd8-0x0010d900 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

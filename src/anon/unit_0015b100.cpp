@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of dk::Exp, dk::BILLBOARD, dk::Radar.
+ * Functions: dk::BILLBOARD::exit, dk::Exp::draw, dk::Exp::init, dk::Radar::create,
+ *   area_allocator_free, billboard_draw_place_from_map, billboard_show_disable_reason,
+ *   dk::BILLBOARD::DrawGuide, dk::Exp::create, dk::Exp::getSeqNumber and 5 more.
+ * Uses: YI::SEQUENCE, dk::Obj2D, dk::BILLBOARD, dk::RadarRect, dk::Sprite3D,
+ *   dk_billboard_disable_reason_set, dk_exp_vtable, dk_sprite_vtable, mapfile_get_bar24_data.
+ * Struct layouts: src/anon/unit_0015b100_structs.hpp.
+ */
 // Linked unit (extracted from the matched per-function sources).
 #include "../common/types.h"
 #include "../harata/libdk/ft4.hpp"

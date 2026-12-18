@@ -1,3 +1,10 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system (128-bit copy (lq/sq through t0)).
+ * Not in the current build list (no object file is made from it); 31 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: dk_obj2d_is_registered, next2bc.
+ */
 #include "../common/types.h"
 
 // 128-bit copy (lq/sq through t0).

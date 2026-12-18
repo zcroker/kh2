@@ -1,3 +1,13 @@
+/*
+ * System overview: Dk::WM_LANDING list page builder (C, -fno-strict-aliasing). Moved here as is
+ *   from src/anon/batch_w3796b_nsa.c. C, not C++ (C++ adds an extra andi 0xff on the flags & 1
+ *   test).
+ * Classes: dk::WM_LANDING (1).
+ * Functions: dk::WM_LANDING::createSelect.
+ * Uses: Tz::Select, Tz::LightCur, YI::IMAGE, Tz::LaySeq, Tz::MenuCursor, dk_sprite_set_parent,
+ *   landing_entry_count, landing_nth_entry_flag, landing_nth_entry_name.
+ * Struct layouts: src/anon/unit_002c44b8.h.
+ */
 #include "../common/types.h"
 #include "unit_002c44b8.h"
 // Linked unit 0x2c44b8-0x2c4ca8: dk::WM_LANDING list page builder (C, -fno-strict-aliasing).

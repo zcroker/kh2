@@ -3,6 +3,9 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, soft-float (fp-bit) conversion: litodp.
+ */
 /* libgcc _si_to_df (gcc 3.2-ee-040921), 0x314330-0x3143e0: si_to_float (litodp). Linked unit (linked_units.tsv). */
 #include "fp-bit.h"
 

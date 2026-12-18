@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Structs for src/anon/unit_00320528.cpp (raw offsets turned into fields;
+ *   bytes unchanged).
+ * Used by: src/anon/unit_00320528.cpp.
+ * Types: Mission38_320, MissionObj320, Obj34e8b8_320, Ent8_320, Table8_320, Half320, VObjP320.
+ */
 // Structs for src/anon/unit_00320528.cpp (raw offsets turned into fields; bytes unchanged).
 #ifndef UNIT_00320528_STRUCTS_HPP
 #define UNIT_00320528_STRUCTS_HPP

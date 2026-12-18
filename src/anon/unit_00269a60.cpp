@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of Tz::CmEquip.
+ * Functions: Tz::CmEquip::DrawUpdate, Tz::CmEquip::FadeOutList, Tz::CmEquip::GetItemTbl,
+ *   Tz::CmEquip::LeaveList, Tz::CmEquip::SetLoopList, Tz::CmEquip::UpdateEquipList,
+ *   Tz::CmEquip::UpdateHelpMess, Tz::CmEquip::UpdateTopList, Tz::CmEquip::UpdateTopSelActive,
+ *   Tz::CmEquip::isBaseLoop and 1 more.
+ * Uses: Tz::CmTop, Tz::CmNewFlg, YS::ITEM_TABLE, Tz::CmEquip, Tz::CmTutorial,
+ *   dk_obj2d_is_registered, camp_menu_lay, camp_menu_list_sel, camp_menu_scroll_bar.
+ */
 // Linked unit 0x00269658-0x0026a900 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

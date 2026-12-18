@@ -1,3 +1,12 @@
+/*
+ * System overview: First part of one original file (effect objects that fly out of D_01d498d0): the
+ *   ctor pair, the manager z-sort hook and the two object init functions. 0x1c70e8 partial asm.
+ * Classes: YS::PRIZEOBJ (4), YS::PRIZEEFFECT (2).
+ * Functions: YS::PRIZEEFFECT::PRIZEEFFECT, YS::PRIZEEFFECT::phase_land, YS::PRIZEOBJ::PRIZEOBJ,
+ *   YS::PRIZEOBJ::PRIZEOBJ_c1, YS::PRIZEOBJ::_OVR_exec, YS::PRIZEOBJ::appear.
+ * Uses: YS::MASSEFFECT::MANAGER, YS::MASSOBJ, YS::OBJ, YS::SIZEBLOCK, obj_init_from_src,
+ *   ys_masseffect_manager_vtable.
+ */
 // Linked unit 0x1c6e58-0x1c70e8: first part of one original file (effect objects that fly out of
 // D_01d498d0): the ctor pair, the manager z-sort hook and the two object init functions.
 // 0x1c70e8 (partial asm, needs -fno-schedule-insns) stays in src/anon/batch_w3719_nosched.cpp;

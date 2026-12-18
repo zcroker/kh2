@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of kn::Friend.
+ * Functions: kn::Friend::forceWarp, kn::Friend::addWarpPoint, kn::Friend::invalidateWarpPoint,
+ *   kn::Friend::canWarp, kn::Friend::normal_exec, kn::Friend::searchWarpPoint,
+ *   kn::Friend::warpCntrl, kn::Friend::warpCntrl_2, kn_friend_roll_magic_flag, func_001109c8 and 2
+ *   more.
+ * Uses: kn::Friend, YS::OBJ, YS::MOTION, YS::PARTY, kn::PositionBuffer, aabbox_transform_vertices,
+ *   dk_vsync_func_frame_time, dpcmp, fabsf.
+ */
 // Linked unit 0x001109c8-0x001117d8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

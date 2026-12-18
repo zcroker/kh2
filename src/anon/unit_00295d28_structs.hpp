@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by unit_00295d28.cpp (Tz::JmReport / Tz::JmStory).
+ * Used by: src/anon/unit_00295d28.cpp.
+ * Types: JmSpriteSeq, JmLayoutHead.
+ */
 #ifndef UNIT_00295D28_STRUCTS_HPP
 #define UNIT_00295D28_STRUCTS_HPP
 // Struct views used by unit_00295d28.cpp (Tz::JmReport / Tz::JmStory).

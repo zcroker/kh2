@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by unit_001900d0 (YS::TARGET helpers).
+ * Used by: src/anon/unit_001900d0.cpp.
+ * Types: YsTargetPoint, YsCollisionPos, YsObjParam130.
+ */
 // Struct views used by unit_001900d0 (YS::TARGET helpers).
 #pragma once
 #include "../common/types.h"

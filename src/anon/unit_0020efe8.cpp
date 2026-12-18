@@ -1,3 +1,8 @@
+/*
+ * System overview: Relocation wrappers, header table lookup and two VU0 random helpers.
+ * Functions: ppp_data_relocate_inplace, func_0020f008, func_0020f030, func_0020f088, func_0020f0d8.
+ * Uses: ppp_data_relocate.
+ */
 // Linked unit 0x0020efe8-0x0020f118: relocation wrappers, header table lookup and two VU0 random helpers.
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

@@ -1,3 +1,13 @@
+/*
+ * System overview: C2 constructor copy (same body as 0x1c4120).
+ * Classes: YS::CROWD_M_EX660 (3), YS::DEADREQUEST (3), YS::LARGEZAKO (1).
+ * Functions: YS::CROWD_M_EX660::CROWD_M_EX660, YS::CROWD_M_EX660::Create,
+ *   YS::CROWD_M_EX660::_OVR_exec, YS::DEADREQUEST::Add, YS::DEADREQUEST::process_next,
+ *   YS::DEADREQUEST::Clear, get_global_byte_35d60c, YS::LARGEZAKO::LARGEZAKO,
+ *   crowd_ex660_list_insert, global_pair_diff and 3 more.
+ * Uses: YS::CROWDOBJ, YS::BG, YS::OBJ, YS::CROWDEFFECT, YS::CROWD_M_EX660, get_global_byte_35d60c,
+ *   rand_state, ys_largezako_vtable.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "tiny_auto80_solver_structs.hpp"

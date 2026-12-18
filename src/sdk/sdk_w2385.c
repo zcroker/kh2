@@ -1,4 +1,7 @@
 /* Sony PS2 Runtime Library: libkernl kernel-mode TLB helper (0x367xxx). ee-gcc 2.9-991111 -O2 -G0. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kernel_set_wired_tlb_page.
+ */
 typedef struct {
     unsigned int mask;
     unsigned int lo0;

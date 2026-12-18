@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of ryj::EFFECT.
+ * Functions: ryj::EFFECT::SortEffect.
+ * Uses: kn, ryj::EFFECT, ryj, pppIsDrawFirst, pppIsDrawLast, ryj_effect_allocator, ryj_effect_list.
+ */
 #include "../common/types.h"
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Node {

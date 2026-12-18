@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::CmParty.
+ * Functions: Tz::CmParty::SetupPartyObj.
+ * Uses: Tz::MenuObj, camp_menu_lay, cm_party_work, cm_top_party_info, cmparty_find_old_member_slot.
+ */
 // Linked unit 0x0026c140-0x0026c450 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

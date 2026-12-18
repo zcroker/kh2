@@ -1,3 +1,9 @@
+/*
+ * System overview: Hachimitsu minigame: bump a gopher's hit counters, play the sound once all three
+ *   counts add up, never written in C before.
+ * Functions: func_002d9588.
+ * Uses: Ti::MGObj, YS::OBJ.
+ */
 // Linked unit 0x002d9588-0x002d96d8 (Hachimitsu minigame: bump a gopher's hit counters, play the sound once all three counts add up;
 // was whole asm in src/anon/asm_002d9588.s, never written in C before).
 #include "../common/types.h"

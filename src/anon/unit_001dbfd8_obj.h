@@ -1,3 +1,9 @@
+/*
+ * System overview (header): ryj::EFFECT and ryj::EFFECT_DATA layouts as seen through raw offsets in
+ *   unit_001dbfd8.cpp. Only fields that the unit touches are named; everything else is padding.
+ * Used by: src/anon/unit_001dbfd8.cpp.
+ * Types: RyjEffectObj, RyjEffectDataEntry, RyjEffectDataHdr.
+ */
 #pragma once
 // ryj::EFFECT and ryj::EFFECT_DATA layouts as seen through raw offsets in unit_001dbfd8.cpp.
 // Only fields that the unit touches are named; everything else is padding.

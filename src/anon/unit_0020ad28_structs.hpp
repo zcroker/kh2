@@ -1,3 +1,10 @@
+/*
+ * System overview (header): ppp MegaBirth filter records used by unit_0020ad28.cpp
+ *   (pppRyjMegaBirthFilter, pppRyjDrawMegaBirth). The emitter work area (PppMbEmit) and the
+ *   model-filter definition come from unit_0020c580_structs.hpp.
+ * Used by: src/anon/unit_0020ad28.cpp.
+ * Types: PppMbBirthDef, PppMbPart.
+ */
 #ifndef UNIT_0020AD28_STRUCTS_HPP
 #define UNIT_0020AD28_STRUCTS_HPP
 // ppp MegaBirth filter records used by unit_0020ad28.cpp (pppRyjMegaBirthFilter, pppRyjDrawMegaBirth).

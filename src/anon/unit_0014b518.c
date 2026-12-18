@@ -1,3 +1,9 @@
+/*
+ * System overview: Rect pair helper (0x14b518-0x14b5e0), between unit_0014b150.cpp and rect.cpp: a
+ *   C function.
+ * Classes: dk::RectBase (1).
+ * Functions: dk::RectBase::setMirror.
+ */
 #include "../common/types.h"
 
 /* Rect pair helper (0x14b518-0x14b5e0), between unit_0014b150.cpp and rect.cpp: a C function. */

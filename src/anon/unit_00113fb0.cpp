@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of kn::FriendPersonality, kn::Donald, kn::Goofy.
+ * Functions: kn::Goofy::dtor, kn::Donald::dtor, kn::Goofy::Goofy, kn::Donald::Donald,
+ *   kn::Goofy::dtor_base, kn::Donald::dtor_base, kn::Donald::Donald_base,
+ *   kn_ability_info_ability2index, kn::FriendSaveRam::FriendSaveRam,
+ *   kn_friend_save_ram_ability2index and 34 more.
+ * Uses: kn::FriendPersonality, kn::Friend, YS::ACT, kn_ability_info_ability2index,
+ *   kn_donald_vtable, kn_friend_check_action_conditions, kn_goofy_vtable.
+ * Struct layouts: src/anon/unit_00113fb0_structs.hpp.
+ */
 // Linked unit 0x00113fb0-0x001149a0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

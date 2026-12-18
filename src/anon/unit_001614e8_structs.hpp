@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Field layouts seen from src/anon/unit_001614e8.cpp (dk::Motion methods
+ *   and small vector helpers). Only offsets touched in that file are named.
+ * Used by: src/anon/unit_001614e8.cpp.
+ * Types: DkMotion1614, DkMotionOwner1614, Vec3Pair1614, Vec4Pair1614, Sphere1614.
+ */
 #pragma once
 // Field layouts seen from src/anon/unit_001614e8.cpp (dk::Motion methods and small vector helpers).
 // Only offsets touched in that file are named.

@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libsupc++ (GCC C++ runtime) rebuild, exception handling and RTTI support:
+ *   __cxa_allocate_exception, __cxa_free_exception.
+ */
 /* libsupc++ eh_alloc.cc (gcc 3.2-ee-040921), 0x316560-0x3166f0: __cxa_allocate_exception, __cxa_free_exception and the emergency pool. Linked unit (linked_units.tsv). */
 #include <exception>
 #include <cstdlib>

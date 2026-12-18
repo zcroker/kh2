@@ -1,3 +1,14 @@
+/*
+ * System overview: A full-screen 2D overlay panel (0x1340 bytes) built from dk rects: a clear rect
+ *   at +16, a texture rect at +544, two rows of six 256-byte cells (+1072, +2608) and a blend rect
+ *   at +4144. Two instances live at 0x34b240 and 0x34b244.
+ * Classes: dk::Glow (6).
+ * Functions: Panel_createSecondActive, Panel_draw, dk::Glow::create, dk::Glow::createArea,
+ *   dk::Glow::destroy, dk::Glow::draw, dk::Glow::off, dk::Glow::on, glow_destroy_panel,
+ *   func_0015d8b0 and 2 more.
+ * Uses: dk::RectBase, dk::RectParamBase, YS::AREAINFO, dk::GlowPanel, ceil_log2,
+ *   rect_sprite_draw_packet_2, rect_sprite_draw_packet_3, rectbase_set_uv_point.
+ */
 #include "../common/types.h"
 
 // 0x15d828-0x15e070: a full-screen 2D overlay panel (0x1340 bytes) built from dk rects: a clear rect at +16,

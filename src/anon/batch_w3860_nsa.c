@@ -1,3 +1,11 @@
+/*
+ * System overview: small file for pppKeShpTail3X (pppKeShpTail3X: trail colour/position history
+ *   update (sibling of 001f95d8 in batch_w3854_nsa.c). C, -fno-strict-aliasing. Plain u16 colour
+ *   rows; prm rows added in order 0,2,3,1,4,5 as in the sibling), probably kept apart from its
+ *   neighbours because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: pppKeShpTail3X.
+ */
 // pppKeShpTail3X: trail colour/position history update (sibling of 001f95d8 in batch_w3854_nsa.c).
 // C, -fno-strict-aliasing. Plain u16 colour rows; prm rows added in order 0,2,3,1,4,5 as in the sibling.
 #include "../common/types.h"

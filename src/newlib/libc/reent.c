@@ -2,6 +2,10 @@
  * Linked unit 0x304b60-0x304d68. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. newlib, Cygnus Support.
  * The object also has the common symbol errno (0x378ae4 in .bss); it is left to the other files' D_00378ae4. */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: _reclaim_reent, _wrapup_reent,
+ *   cleanup_glue.
+ */
 #include "newlib.h"
 void _free_r(struct _reent *, void *);
 struct _Bigint { struct _Bigint *_next; };

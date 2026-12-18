@@ -7,6 +7,11 @@
  * names, messages) is at 0x376b70; the object's .data and .bss stay outside, reached by name. The functions were
  * matched one by one with slightly different declarations of the shared names; each keeps its own (suffixed
  * aliases). Partial inline asm only for the $gp save/switch around the user callback (asm_review.tsv). */
+/*
+ * System overview: Sony PS2 SDK rebuild, libcdvd: sceCdSearchFile, cdvd_check_ncmd,
+ *   cdvd_check_scmd, cdvd_create_semaphores, cdvd_delete_semaphores,
+ *   cdvd_register_callback_handler, cdvd_run_user_callback, cdvd_search_file_layer0 and 6 more.
+ */
 typedef unsigned int u32;
 #define UC(p) ((void *)((unsigned int)(p) | 0x20000000))
 

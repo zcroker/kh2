@@ -1,3 +1,9 @@
+/*
+ * System overview (header): jm_diagram_work / jm_diagram_layout records (Jiminy journal character
+ *   diagram), unit_002a0908.cpp.
+ * Used by: src/anon/unit_002a0908.cpp.
+ * Types: JmDiagramItem, JmDiagramWork, JmDiagramLayout, JmInfo3Entry.
+ */
 #pragma once
 // jm_diagram_work / jm_diagram_layout records (Jiminy journal character diagram), unit_002a0908.cpp.
 #include "../common/types.h"

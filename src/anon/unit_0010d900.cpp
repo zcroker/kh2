@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of kn::Friend.
+ * Functions: kn::Friend::searchEnemy_lockon, kn::Friend::searchEnemy_playerAttacker,
+ *   kn::Friend::searchEnemy_playerTarget, func_0010dc08, func_0010dd80.
+ * Uses: YS::TARGET, kn::Friend, YS::BTLOBJ, YS::COLLISION, YS::OBJ.
+ */
 // Linked unit 0x0010d900-0x0010dee8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

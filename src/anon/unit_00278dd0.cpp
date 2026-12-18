@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::CmAbility.
+ * Functions: Tz::CmAbility::CtrlAbility, Tz::CmAbility::GetAbilityInfo.
+ * Uses: Tz::CmAbility, Tz::SelHist, Tz::CMenuHelp, Tz::MenuBase, YS::ITEM_TABLE,
+ *   camp_menu_list_sel, cm_ability_work, cm_top_party_info, cmability_set_list_sequence.
+ */
 // Linked unit 0x00278dd0-0x002793b0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

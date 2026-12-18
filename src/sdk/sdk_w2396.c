@@ -1,4 +1,7 @@
 /* Sony PS2 Runtime Library: libgraph sceGsSetDefLoadImage (002f28b8) and the libkernl kernel-mode ExecPS2 body (00366640). ee-gcc 2.9-991111 -O2 -G0. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libgraph: kernel_ExecPS2.
+ */
 typedef unsigned long u_long;
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 typedef struct {

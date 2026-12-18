@@ -1,3 +1,13 @@
+/*
+ * System overview: Dk::EventCamera (0x15cdb0-0x15d440): event camera state with spring-smoothed
+ *   position, target and angles.
+ * Classes: dk::EventCamera (4).
+ * Functions: dk::EventCamera::start, dk::EventCamera::end, dk::EventCamera::lookAt,
+ *   dk::EventCamera::resetEventInterpolation, eventcamera_get_saved_fov,
+ *   eventcamera_get_saved_position, eventcamera_get_saved_reference, eventcamera_get_saved_roll,
+ *   eventcamera_init_interpolation, eventcamera_interpolate_eye_target and 3 more.
+ * Uses: dk::ObjCamera, kn::Camera, kn, kn::Projection, vec_spring_damper_step.
+ */
 #include "../common/types.h"
 
 // dk::EventCamera (0x15cdb0-0x15d440): event camera state with spring-smoothed position,

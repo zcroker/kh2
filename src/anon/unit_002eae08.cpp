@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Ts::ACTION_CARD.
+ * Functions: Ts::ACTION_CARD::SetSpec, Ts::ACTION_CARD::calc_movement, func_002ead98,
+ *   func_002eadd8.
+ * Uses: kn::MotionPrototype0, action_adjust_height_to_floor.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

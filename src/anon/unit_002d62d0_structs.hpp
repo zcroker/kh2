@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_002d62d0.cpp (Ti::MGOarashi
+ *   actions and objects).
+ * Used by: src/anon/unit_002d62d0.cpp.
+ * Types: U2D62D0_Action, U2D62D0_Obj, U2D62D0_VObj, U2D62D0_Matrix, U2D62D0_Vec4.
+ */
 // Struct layouts used by src/anon/unit_002d62d0.cpp (Ti::MGOarashi actions and objects).
 #ifndef UNIT_002D62D0_STRUCTS_HPP
 #define UNIT_002D62D0_STRUCTS_HPP

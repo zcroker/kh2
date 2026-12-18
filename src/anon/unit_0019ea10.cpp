@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of YS::BLUR, YS::RC_SEARCHER, YS::UNIT.
+ * Functions: YS::BLUR::Init, YS::RC_SEARCHER::CheckAutoCommand,
+ *   YS::RC_SEARCHER::set_limit_auto_command, YS::BLUR::exec, YS::BLUR::stop, YS::BLUR::start,
+ *   YS::UNIT::Activate, ys_area_apply_hide_groups, func_0019ec88, func_0019ed78 and 1 more.
+ * Uses: dk::Blur, YS::FADE, YS::BLUR, YS::COMMAND_SLOT, YS::LIMIT_TABLE.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "tiny_auto80_queue_structs.hpp"

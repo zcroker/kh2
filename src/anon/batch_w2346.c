@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for birth_2 (plain C (partMng family)), probably kept apart from its
+ *   neighbours because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: birth_2.
+ */
 #include "../common/types.h"
 
 /* Plain C (partMng family). */

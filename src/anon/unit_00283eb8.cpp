@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: cmtutorial_make_gra_name.
+ * Functions: cmtutorial_make_gra_name.
+ * Uses: cm_tutorial_table, sprintf.
+ */
 // Linked unit 0x00283eb8-0x00283f50 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/gumi_pause.hpp"

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts for the Ti::MGJump (Pooh jump minigame) code in
+ *   unit_002de3c8.cpp.
+ * Used by: src/anon/unit_002de3c8.cpp.
+ * Types: MgALEscape, ActPoJump, MgJumpGimObj, MgYsObj, MgBarEnt.
+ */
 #ifndef UNIT_002DE3C8_STRUCTS_HPP
 #define UNIT_002DE3C8_STRUCTS_HPP
 // Data layouts for the Ti::MGJump (Pooh jump minigame) code in unit_002de3c8.cpp.

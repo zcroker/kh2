@@ -1,3 +1,8 @@
+/*
+ * System overview (header): dk::Radar (0xbe0 bytes allocated) as used by unit_0015bab8.cpp.
+ * Used by: src/anon/unit_0015bab8.cpp.
+ * Types: DkRadarSprVt, DkRadarSpr, DkRadarMap, DkRadar.
+ */
 #pragma once
 // dk::Radar (0xbe0 bytes allocated) as used by unit_0015bab8.cpp.
 #include "../common/types.h"

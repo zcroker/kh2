@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of YS::LIMIT_TABLE, YS::MISSION_SCORE, YS::SPECIAL_COMMAND.
+ * Functions: YS::LIMIT_TABLE::CanExec, YS::LIMIT_TABLE::CheckRead, YS::LIMIT_TABLE::Get,
+ *   YS::LIMIT_TABLE::GetAutoCommand, YS::LIMIT_TABLE::ReadById, YS::LIMIT_TABLE::SummonRead,
+ *   YS::LIMIT_TABLE::can_exec, YS::LIMIT_TABLE::get_filename, YS::LIMIT_TABLE::is_change_idle,
+ *   YS::LIMIT_TABLE::is_enable and 22 more.
+ * Uses: YS::OBJ, YS::COMMAND_MENU, YS::CACHE_BUFF, YS::PARTY, YS::OBJENTRY, area_current,
+ *   rand_state, region_language, save_data.
+ * Struct layouts: src/anon/unit_001d3c08_structs.hpp.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "auto80_199_queue_decls.hpp"

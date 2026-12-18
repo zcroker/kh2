@@ -1,3 +1,12 @@
+/*
+ * System overview: A work area with two parts (a flag and a state block), plus the axis vectors and
+ *   +-pi/2 constants that this file's static initialiser (0x2e7870) sets.
+ * Classes: Work2e7738 (7), Flag2e7688 (3), State2e76c8 (3), Ts::EDITSAVE (1).
+ * Functions: Ts::EDITSAVE::Get, Flag2e7688::init, Flag2e7688::Flag2e7688, Work2e7738::getX,
+ *   Work2e7738::getY, Work2e7738::init, Work2e7738::Work2e7738, Work2e7738::~Work2e7738,
+ *   State2e76c8::init, State2e76c8::State2e76c8.
+ * Uses: memset.
+ */
 #include "../common/types.h"
 
 // 0x2e7658-0x2e7ae0: a work area with two parts (a flag and a state block), plus the axis

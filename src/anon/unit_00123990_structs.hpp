@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Structs for src/anon/unit_00123990.cpp (kn::ModelMulti, kn::Motion and
+ *   a matrix-holding object).
+ * Used by: src/anon/unit_00123990.cpp.
+ * Types: KnModelMultiData, KnSubModel, KnModelMulti, KnMotion, Obj00124810.
+ */
 // Structs for src/anon/unit_00123990.cpp (kn::ModelMulti, kn::Motion and a matrix-holding object).
 #pragma once
 #include "../common/types.h"

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct views used by src/anon/unit_00282c68.cpp (Tz::ItemInfo,
+ *   Tz::CmTutorial).
+ * Used by: src/anon/unit_00282c68.cpp.
+ * Types: TzItemInfo283, CmTutorialWork.
+ */
 // Struct views used by src/anon/unit_00282c68.cpp (Tz::ItemInfo, Tz::CmTutorial).
 #pragma once
 #include "../common/types.h"

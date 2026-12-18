@@ -1,3 +1,13 @@
+/*
+ * System overview: Display set-up file (0x14d680-0x14e2c0): GS reset and init packet, the
+ *   draw-environment and sprite-strip packet objects (464-byte base + zbuf/colour fields), the
+ *   frame-capture load/store helpers on the buffer (and more).
+ * Functions: drawbuf_dtor, drawbuf_send, store_byte_473, store_3bytes_470, zero_global_byte,
+ *   dbuf_get_instance, dbuf_get_gif_dma_chan, drawbuf_build_packets, dbuf_clear_image_buffer,
+ *   dbuf_clear_both_frames and 23 more.
+ * Uses: dk::Dbuf, sceGsResetPath, dbuf_build_copy_packet, frame_set_with_offset_3, gs_load_image.
+ * Struct layouts: src/anon/unit_0014d680_structs.hpp.
+ */
 #include "../common/types.h"
 #include "unit_0014d680_structs.hpp"
 

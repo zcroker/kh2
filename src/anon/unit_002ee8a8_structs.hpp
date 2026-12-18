@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_002ee8a8.cpp (menu::ObjWidget and
+ *   its menu::Motion sequencer).
+ * Used by: src/anon/unit_002ee8a8.cpp.
+ * Types: VObjVt, VObj, QEnt2ee8a8, SeqQ2ee8a8, Seq2ee8a8, MenuObjWidget, AnmatrRangeEv,
+ *   AnmatrTriggerEv.
+ */
 // Struct layouts used by src/anon/unit_002ee8a8.cpp (menu::ObjWidget and its menu::Motion sequencer).
 #ifndef UNIT_002EE8A8_STRUCTS_HPP
 #define UNIT_002EE8A8_STRUCTS_HPP

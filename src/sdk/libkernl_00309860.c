@@ -3,6 +3,11 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: fileio_call_rpc_retry, fileio_init_sema,
+ *   fileio_lock, fileio_rpc_end_callback, fileio_unlock, iob_alloc, iob_count_used, iob_get and 6
+ *   more.
+ */
 extern int DIntr(void);
 extern int EIntr(void);
 

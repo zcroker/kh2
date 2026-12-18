@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Field layouts used by src/anon/unit_002c10e0.cpp (dk::WM_TOTAL_INFO,
+ *   the worldmap::Player view seen by the ActionWarp / ActionDash handlers, and worldmap::Gumi).
+ *   Only offsets seen in that file are named.
+ * Used by: src/anon/unit_002c10e0.cpp.
+ * Types: WmTiObj2D, WmTotalInfo, WmActParam, WmActWarp, WmActor, WmGumi.
+ */
 #pragma once
 // Field layouts used by src/anon/unit_002c10e0.cpp (dk::WM_TOTAL_INFO, the worldmap::Player view
 // seen by the ActionWarp / ActionDash handlers, and worldmap::Gumi).

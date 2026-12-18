@@ -1,3 +1,14 @@
+/*
+ * System overview: Dk Field / LoopDemo / SoftReset / Blur (0x149fa8-0x14a918): the field start
+ *   helpers (area id lookup, world-map and title start), the loop-demo and soft-reset flags, the
+ *   soft-reset task and the full-screen blur sprite.
+ * Classes: dk::Blur (8), dk::Field (4), dk::LoopDemo (3), dk::SoftReset (2).
+ * Functions: dk::Blur::setEnable, dk::Blur::setBlurAlpha, dk::Blur::setBlurXYSize,
+ *   dk::Blur::blur_task, dk::Field::TitleStart, dk::LoopDemo::isLoopDemo, dk::LoopDemo::set,
+ *   dk::SoftReset::disable, area_pair_lookup, cd_disk_is_ready and 21 more.
+ * Uses: dk::Ft4Base, dk, dk::Ft4, AREA, TASK_MANAGER, cd_get_last_error, dk_blur_type,
+ *   dk_loop_demo_flag, dk_rect_param_base_vtable.
+ */
 #include "../common/types.h"
 
 // dk Field / LoopDemo / SoftReset / Blur (0x149fa8-0x14a918): the field start helpers (area id lookup,

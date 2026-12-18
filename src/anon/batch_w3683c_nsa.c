@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for pppRyjMegaBirthDraw, probably kept apart from its neighbours
+ *   because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: pppRyjMegaBirthDraw.
+ */
 #include "../common/types.h"
 typedef struct P96 P96; struct P96 {
     u8 pad0[28]; f32 key; u8 pad20[4]; u16 x36; u16 x38;

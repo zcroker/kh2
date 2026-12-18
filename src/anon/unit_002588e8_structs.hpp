@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Small struct views used by unit_002588e8 (Tz pause / save-load menus).
+ * Used by: src/anon/unit_002588e8.cpp.
+ * Types: TzObj2DHead, YiLayout259, McFileEntry.
+ */
 // Small struct views used by unit_002588e8 (Tz pause / save-load menus).
 #pragma once
 #include "../common/types.h"

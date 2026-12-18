@@ -1,3 +1,12 @@
+/*
+ * System overview: Rest of the file that unit_001c9ea0.cpp starts ("dead_crash"). .rodata at
+ *   0x36e0d0.
+ * Classes: YS::ACTION_LIGHTCYCLE (2), YS::OBJ (1).
+ * Functions: YS::ACTION_LIGHTCYCLE::CheckCrash, YS::ACTION_LIGHTCYCLE::IsRun,
+ *   YS::OBJ::get_lightcycle_movement, obj_action_is_31_or_32.
+ * Uses: YS::OBJ, YS::ATTACK, YS::BTLOBJ, YS::MATH, dk_vsync_func_frame_time,
+ *   obj_action_is_31_or_32.
+ */
 // Linked unit 0x1ca148-0x1ca638: rest of the file that unit_001c9ea0.cpp starts ("dead_crash").
 // .rodata at 0x36e0d0. Built with -fno-strict-aliasing (old copy from a _nsa file).
 

@@ -1,3 +1,13 @@
+/*
+ * System overview: YI::IMAGE and texture upload helpers (gap functions written here).
+ * Classes: YI::IMAGE (10), YI::IMAGE_FREEZE (6), YI::IMAGE_CACHE (2), Tz::MenuBasic (1), W1886Gra
+ *   (1).
+ * Functions: YI::IMAGE_CACHE::Clear, YI::IMAGE_FREEZE::dtor_delete, YI::IMAGE::ClutGray,
+ *   YI::IMAGE::Init, YI::IMAGE::InitLoadImage, YI::IMAGE::ResetGS, yi_image_set_vram,
+ *   YI::IMAGE::SetTexBP, YI::IMAGE::SetClutBP, YI::IMAGE::GetTexSize and 27 more.
+ * Uses: YI::IMAGE_FREEZE, YI::IMAGE_CACHE, sceGsExecLoadImage, tex_upload_build_packet,
+ *   color_to_gray, sceDmaGetChan.
+ */
 // Linked unit 0x00236180-0x00236d98: YI::IMAGE and texture upload helpers (gap functions written here).
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

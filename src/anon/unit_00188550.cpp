@@ -1,3 +1,10 @@
+/*
+ * System overview: Yasui/libys battle objects, second part (0x188550-0x188848; plain -O2, unlike
+ *   the first part).
+ * Classes: YS::ACT (4).
+ * Functions: YS::ACT::ExecTask, YS::ACT::Init, YS::ACT::can_control, YS::ACT::end, func_001886d0.
+ * Uses: YS::ACT, YS::OBJ, rand_state.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 

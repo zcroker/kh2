@@ -1,3 +1,10 @@
+/*
+ * System overview: Ppp programs and sprite wrappers.
+ * Functions: pppKeLnsClm, pppKeLnsCrn, pppKeLnsFls, pppKeLnsArnd, ke_lns_crn_update_shape,
+ *   ke_lns_fls_update_shape, ke_lns_arnd_update_shape, pppKeLnsArndCon, pppKeLnsClmCon,
+ *   pppKeLnsCrnCon and 23 more.
+ * Uses: KeLnsArnd_Draw, KeLnsArnd_Init, KeLnsClm_Draw, KeLnsClm_Init.
+ */
 // Linked unit 0x001fa1b8-0x001fb350 (ppp programs and sprite wrappers; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 struct BD_VALUE;

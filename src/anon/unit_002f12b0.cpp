@@ -1,3 +1,13 @@
+/*
+ * System overview: Game file 0x2f12b0-0x2f17e0: a timed turn of an object towards an angle, a
+ *   random effect position around the camera, a fade progress helper and the task that watches a
+ *   pad flag.
+ * Classes: dk::Shake (2), dk::Turn (2).
+ * Functions: dk::Shake::calc, dk::Shake::exec, dk::Turn::exec, dk::Turn::start, func_002f1460,
+ *   func_002f1758, func_002f17a8.
+ * Uses: YS::OBJ, MENU, TASK_MANAGER, kn::Camera, kn, dk_vsync_func_frame_time,
+ *   fmatrix_set_identity, sceVu0RotMatrixZ.
+ */
 #include "../common/types.h"
 #include "unit_00250fb8_structs.hpp"
 

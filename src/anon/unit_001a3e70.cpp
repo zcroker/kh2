@@ -1,3 +1,15 @@
+/*
+ * System overview: YS attack objects (0x1a3e70-0x1a4db0): a track attack (vtable 0x350758: C2/C1,
+ *   D2/D1/D0 and make_work 0x1a40d0) and YS::ATTACK_MAGIC (vtable 0x350778). Each function keeps
+ *   the declarations of the source it was.
+ * Classes: YS::ATTACK_MAGIC (11), YS::ATTACK_OBJ (3), YS::ATTACK (1).
+ * Functions: YS::ATTACK_MAGIC::ATTACK_MAGIC, YS::ATTACK_MAGIC::get_dir,
+ *   YS::ATTACK_MAGIC::get_reflect_vector, YS::ATTACK_MAGIC::make_work,
+ *   YS::ATTACK_MAGIC::set_effect, YS::ATTACK_MAGIC::set_line, YS::ATTACK_MAGIC::set_pos,
+ *   YS::ATTACK_MAGIC::set_reaction_command, YS::ATTACK_MAGIC::set_size, YS::ATTACK_MAGIC::set_time
+ *   and 11 more.
+ * Uses: YS::OBJ, YS::ATTACK, YS::COLLISION, YS::TARGET, ryj::EFFECT, bitset_test_after_count,
+ */
 #include "../common/types.h"
 #include "unit_001a3e70_structs.hpp"
 

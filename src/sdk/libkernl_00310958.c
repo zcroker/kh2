@@ -3,6 +3,9 @@
  * Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: unnamed helpers (func_00310958).
+ */
 
 /* ---- 0x310958 (gap) */
 extern unsigned long __fixunssfdi(float);

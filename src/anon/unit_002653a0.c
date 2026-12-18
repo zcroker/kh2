@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::CmStat.
+ * Functions: Tz::CmStat::CreateTopList.
+ * Uses: YI::SEQUENCE, dk::Obj2D, Tz::MenuCursor, Tz::CmTop, dk::Sprite, dk_obj2d_is_registered,
+ *   camp_menu_lay, cm_stat_work.
+ */
 #include "../common/types.h"
 u8* w1967_GetListBuffer(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
 s32 w1967_call4(void*) asm("_Z22dk_obj2d_is_registeredjjjj");

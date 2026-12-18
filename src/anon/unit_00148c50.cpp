@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of dk::OctDrawFile.
+ * Functions: dk::OctDrawFile::drawShadowObject, dk::OctDrawFile::selectShadowGroup.
+ * Uses: dk::Aabbox, aabbox_transform_vertices.
+ */
 // Linked unit 0x00148c50-0x00148ef0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

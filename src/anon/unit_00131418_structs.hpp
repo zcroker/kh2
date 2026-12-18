@@ -1,3 +1,11 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_00131418.cpp (kn:: animation
+ *   works, chunks, Vif1 packet buffer).
+ * Used by: src/anon/unit_00131418.cpp.
+ * Types: U131418_VObj, U131418_Chunk, U131418_AnimationWork, U131418_TEXAnmWork,
+ *   U131418_TexAnmData, U131418_UVScrollWork, U131418_Vif1PacketBuffer, U131418_DmaTag,
+ *   U131418_GsReg, U131418_MotionRawData, U131418_MotionRAW, U131418_ChunkNode and 1 more.
+ */
 // Struct layouts used by src/anon/unit_00131418.cpp (kn:: animation works, chunks, Vif1 packet buffer).
 #ifndef UNIT_00131418_STRUCTS_HPP
 #define UNIT_00131418_STRUCTS_HPP

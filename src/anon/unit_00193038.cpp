@@ -1,3 +1,11 @@
+/*
+ * System overview: YS model object per-frame colour/shadow update and its helper 0x193330). The
+ *   whole-asm function 0x193608 (src/anon/batch_w3952.s) follows this unit; unit_00193be8.cpp
+ *   follows it.
+ * Classes: YS::OBJ (2).
+ * Functions: YS::OBJ::calc_bounding_box, YS::OBJ::draw.
+ * Uses: YS::OBJ, YS::OBJCLSN, YS::PARTS_COLOR, dk::Aabbox, dk::Octree.
+ */
 // Linked unit 0x193038-0x193608 (YS model object per-frame colour/shadow update and its helper 0x193330).
 // The whole-asm function 0x193608 (src/anon/batch_w3952.s) follows this unit; unit_00193be8.cpp follows it.
 // 0x193038 is plain C++ (was partial asm from batch_w3906_g.cpp).

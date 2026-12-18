@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of kn::Stitch.
+ * Functions: kn::Stitch::update_obj_pos, kn::Stitch::post_exec, func_00117790.
+ * Uses: YS::MOTION, YS::MATH, kn::FMatrix, fmatrix_set_identity, entry64_clear_fields,
+ *   get_bit20_of_field8.
+ */
 // Linked unit 0x00117588-0x00117808.
 #include "../naka/libkn/stitch.hpp"
 #include "../common/types.h"

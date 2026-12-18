@@ -1,3 +1,11 @@
+/*
+ * System overview: C2 (gap, 0x1c5168) and C1 (0x1c51a0) constructors of the spawner group (base
+ *   ctor 0x1db8f8, vtable 0x351cd8). The file starts here, after the previous file's _GLOBAL__D_
+ *   stub at 0x1c5148.
+ * Classes: YS::CROWD_M_EX760 (1).
+ * Functions: YS::CROWD_M_EX760::CROWD_M_EX760, func_001c5168.
+ * Uses: YS::CROWDOBJ, ys_crowd_m_ex760_vtable.
+ */
 // 0x1c5168-0x1c51d8: C2 (gap, 0x1c5168) and C1 (0x1c51a0) constructors of the spawner group
 // (base ctor 0x1db8f8, vtable 0x351cd8). The file starts here, after the previous file's
 // _GLOBAL__D_ stub at 0x1c5148. The whole-asm spawner 0x1c51d8 (src/anon/batch_w3933.s) follows; the rest of the

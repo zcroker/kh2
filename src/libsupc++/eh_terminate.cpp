@@ -3,6 +3,11 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libsupc++ (GCC C++ runtime) rebuild, exception handling and RTTI support:
+ *   __terminate, __unexpected, std::unexpected, std::set_terminate, std::set_unexpected,
+ *   std::terminate.
+ */
 /* libsupc++ eh_terminate.cc (gcc 3.2-ee-040921), 0x315418-0x3154a8: terminate/unexpected and their handlers (.data 0x3677a8). Linked unit (linked_units.tsv). */
 #include <typeinfo>
 #include <exception>

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): YS::PARTRAM, YS::SAVERAM_BATTLE and the object fields YS::ANMATR
+ *   touches (unit_00188848.cpp).
+ * Used by: src/anon/unit_00188848.cpp.
+ * Types: YsPartRam, YsAnmFlags, YsAnmObj, YsAnmatr, E18a, E18b, E18c, E18d, Obj18.
+ */
 #pragma once
 // YS::PARTRAM, YS::SAVERAM_BATTLE and the object fields YS::ANMATR touches (unit_00188848.cpp).
 #include "../common/types.h"

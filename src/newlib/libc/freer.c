@@ -2,6 +2,10 @@
  * malloc 2.6.4), the copy the game links from the toolchain's libc.a. Linked unit 0x302e90-0x3032d0. The malloc
  * state (__malloc_av_ and the statistics) is defined in mallocr.c. Third-party code notice: rebuilt to match; not
  * covered by this project's MIT License. malloc was written by Doug Lea and released to the public domain. */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _free_r, _malloc_trim_r.
+ */
 #include "newlib.h"
 void *_sbrk_r(struct _reent *, int);
 void __malloc_lock(struct _reent *);

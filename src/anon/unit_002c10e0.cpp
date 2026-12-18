@@ -1,3 +1,15 @@
+/*
+ * System overview: (starts after the whole-asm ctor 0x2c0ca0, src/anon/batch_w3940.s).
+ *   dk::WM_TOTAL_INFO (D2/D1/D0, update, task hooks).
+ * Classes: dk::WM_TOTAL_INFO (8), worldmap::Gumi (6), worldmap::ActionDash (4),
+ *   worldmap::ActionWarp (2), worldmap::Course (1), worldmap::Gumi::Table (1).
+ * Functions: dk::WM_TOTAL_INFO::start, worldmap::Course::applyStateAll,
+ *   worldmap::ActionDash::party_jump, dk_wm_total_info_call_slot16_if_set,
+ *   dk::WM_TOTAL_INFO::getBaseNum, dk::WM_TOTAL_INFO::exit, dk::WM_TOTAL_INFO::fadeout,
+ *   worldmap::Gumi::getCourse, dk::WM_TOTAL_INFO::dtor, dk::WM_TOTAL_INFO::dtor_2 and 20 more.
+ * Uses: YS::OBJ, worldmap::BG, YS::MOTION, dk::BgObj, YI::IMAGE_CACHE, dk_obj2d_heap,
+ *   dk_obj2d_is_registered, dk_obj2d_vtable, dk_sprite_vtable.
+ */
 // Linked unit 0x2c10e0-0x2c1e80 (starts after the whole-asm ctor 0x2c0ca0, src/anon/batch_w3940.s).
 // dk::WM_TOTAL_INFO (D2/D1/D0, update, task hooks; vtable 0x361a98), the worldmap object classes
 // with vtables 0x361ab8 / 0x361ae8, worldmap::Gumi (vtable 0x361b18) and the course flag loop

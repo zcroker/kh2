@@ -3,5 +3,8 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: SetTLBEntry.
+ */
 extern int func_00311450(int);
 int SetTLBEntry(int x) { if ((unsigned int)(x - 13) >= 35) return -1; return func_00311450(x); }

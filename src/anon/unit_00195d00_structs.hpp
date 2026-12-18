@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Small struct views used by unit_00195d00 (YS::SAVEPOINT and helpers).
+ * Used by: src/anon/unit_00195d00.cpp.
+ * Types: YsSavePoint.
+ */
 // Small struct views used by unit_00195d00 (YS::SAVEPOINT and helpers).
 #pragma once
 #include "../common/types.h"

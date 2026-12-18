@@ -1,3 +1,11 @@
+/*
+ * System overview: Globals reached by address (symbols for the shiftable build).
+ * Classes: YS::SORA (3), YS::SORA::_OVR (1).
+ * Functions: YS::SORA::_OVR::dead, YS::SORA::_OVR_exec, YS::SORA::try_item_command_override,
+ *   YS::SORA::set_dead_action, func_001d0ce8, func_001d0cb8, func_001d0d08.
+ * Uses: YS::CHANGEFORM, YS::PLAYER, YS::BTLOBJ::_OVR, YS::COMMAND_ELEM, YS::COMMAND_SLOT,
+ *   count_div4_compare, gameover_create, gameover_create_mode2, gameover_create_mode3.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "tiny_auto80_solver_structs.hpp"

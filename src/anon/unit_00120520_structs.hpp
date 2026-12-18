@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by unit_00120520 (kn::Model / kn::ModelSKL).
+ * Used by: src/anon/unit_00120520.cpp.
+ * Types: KnSklEntry, KnSklData, KnModelSKL, KnTexfadeParam.
+ */
 // Struct views used by unit_00120520 (kn::Model / kn::ModelSKL).
 #pragma once
 #include "../common/types.h"

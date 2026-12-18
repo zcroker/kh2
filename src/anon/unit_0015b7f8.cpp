@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of dk::RadarRect.
+ * Functions: dk::RadarRect::createRect.
+ * Uses: dk::RectBase, dk::Ft4Base, dk::Tim2, rectbase_set_uv_point.
+ */
 // Linked unit: 0x0015b7f8 (was whole asm). dk::Radar window set-up: back panel, four edges, four corners,
 // body sized from the texture, icon. Plain member function; the edges are indexed directly in every call
 // (no pointer or reference locals: where an address is first computed decides the argument order of the calls).

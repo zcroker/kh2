@@ -1,3 +1,10 @@
+/*
+ * System overview: Model render request, ppp matrix and spline programs.
+ * Functions: get_st_2, pppDrawMdlLoopZDraw, pppMatrixLoopXZY, pppMatrixLoopYXZ, pppMatrixLoopYZX,
+ *   pppMatrixLoopZXY, pppMatrixLoopZYX, shipoly_line_ends, shipoly_spline_eval,
+ *   shipoly_spline_solve and 2 more.
+ * Uses: pppGetRotMatrixXYZ, ppp_camera_inv_matrix, ppp_cur_pobj, ppp_data_header.
+ */
 // Linked unit 0x001f0a38-0x001f1978 (model render request, ppp matrix and spline programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 #include "unit_001e8ac8_ppp.h"  // PppPObj, PppCmd

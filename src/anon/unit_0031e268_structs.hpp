@@ -1,3 +1,8 @@
+/*
+ * System overview (header): struct layouts used by src/anon/unit_0031e268.cpp.
+ * Types: SeNode12, SeOwner, ListHead, LinkNode28, LinkNode3c, LinkNodeC0, Flags10cObj, Word_a00Obj,
+ *   VtWord, S32Word, U32Word, TutorialWidgetObj and 1 more.
+ */
 // Layouts seen by the linkonce copies in unit_0031e268.cpp. Names are by offset or by clear use only;
 // vtable words are written as u32 like the original code.
 #ifndef UNIT_0031E268_STRUCTS_HPP

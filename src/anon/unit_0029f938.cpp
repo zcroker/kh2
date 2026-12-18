@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of Tz::JmAnsem, Tz::JmDiagram, Tz::JmDic.
+ * Functions: D_002a0518, Tz::JmAnsem::CtrlInfo, Tz::JmAnsem::DrawMess, Tz::JmAnsem::DrawUpdate,
+ *   Tz::JmAnsem::GetEnableCnt, Tz::JmAnsem::GetHaveReport, Tz::JmAnsem::MovePage,
+ *   Tz::JmAnsem::UpdateNewMark, Tz::JmAnsem::UpdateTopList, Tz::JmAnsem::isEnableAnsemReport and 7
+ *   more.
+ * Uses: Tz::Jiminy, Tz::JmAnsem, Tz::JmNewInfo, YS::MESSAGEDRAW, Tz, ErrorRaise,
+ *   jmdiagram_file_free, dk_obj2d_is_registered, memset.
+ */
 // Linked unit 0x0029f938-0x002a0908 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stddef.h>

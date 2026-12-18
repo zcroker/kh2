@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::CmConfig.
+ * Functions: Tz::CmConfig::CreateList.
+ * Uses: camp_menu_lay, camp_menu_list_sel, cm_config_work, tz_menu_priority.
+ */
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"
 extern "C" {

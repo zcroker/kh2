@@ -1,3 +1,13 @@
+/*
+ * System overview: The small file after YS::PLAYER: base-class methods used by the vtables at
+ *   0x34eb58/ 0x34eb88 (0x17a8f8, 0x17a938) and helpers with a function-local static (guard
+ *   0x1c60500, object 0x1c60510, its __tcf_0 at 0x17bef8) (and more).
+ * Classes: YS::ACTION (2), b1::YS::ACTION (1), b3::YS::ACTION (1), b4 (1).
+ * Functions: YS::ACTION::jump, YS::ACTION::calc_movement, b1::YS::ACTION::jump_height,
+ *   b3::YS::ACTION::blow, b4::table_word_get, func_0017bef8, func_0017bf20.
+ * Uses: YS::OBJ, Ti::ACTION_PO_JUMP_PLAYER, Ts::ACTION_TT_BALL_BLOW, obj_init_with_floats,
+ *   set_vtbl_362d20, store_zero_u32, ti_action_po_jump_player_vtable.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 

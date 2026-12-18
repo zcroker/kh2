@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of YS, YS::BINARC.
+ * Functions: YS::AreaInit, YS::AreaReadRequest, YS::AreaStart, YS::BINARC::get_file_num,
+ *   YS::FieldInit, ys_area_init_clear_work, YS::AreaExit, YS::AreaRead, bar_count_type,
+ *   bar_find_named and 6 more.
+ * Uses: YS::UNIT, kn, YS::AREADATA, YS::ATTACK, YS::EFFECT, databuff_attach, databuff_detach,
+ *   pad_system_init, ATTRACT_delete_all.
+ */
 // Linked unit 0x00168aa0-0x00169398.
 #include "../common/types.h"
 #include <stdarg.h>

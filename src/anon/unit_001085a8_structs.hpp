@@ -1,3 +1,9 @@
+/*
+ * System overview (header): kn::VU1DrawContext: cached GS context registers (names from the set/get
+ *   methods and the GS register ids passed to Vif1::setGsRegisterPacket).
+ * Used by: src/anon/unit_001085a8.cpp.
+ * Types: KnVU1DrawContext, GsAdPair, KnPartsColorEntry, KnDrawParam, KnPacketWords, KnBufOwnerVtbl.
+ */
 #ifndef UNIT_001085A8_STRUCTS_HPP
 #define UNIT_001085A8_STRUCTS_HPP
 #include "../common/types.h"

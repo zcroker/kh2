@@ -1,3 +1,13 @@
+/*
+ * System overview: YS::ITEMPIC loader task.
+ * Classes: YS::ITEMPIC (7), YS::ACTION_HOP (2), YS::ZAKO (2), YS::OBJ (1), YS::ZAKO::_OVR (1).
+ * Functions: YS::ACTION_HOP::calc_movement, YS::ACTION_HOP::start, YS::ITEMPIC::CanGetImageData,
+ *   YS::ITEMPIC::FreeImageData, YS::ITEMPIC::GetImageData, YS::ITEMPIC::Init,
+ *   YS::ITEMPIC::ReadImage, YS::ITEMPIC::ReadImageThread, YS::OBJ::prepare_hop, YS::ZAKO::ZAKO and
+ *   16 more.
+ * Uses: YS::ACTION_JUMP, YS::OBJ, TASK_MANAGER, YS::BTLOBJ, YS::ENEMYBASE,
+ *   dk_vsync_func_frame_time, list_unlink_off24, sprintf, ys_path_buffer_list.
+ */
 #include "../common/types.h"
 #include <stddef.h>
 #include "unit_00185d10_obj.h"  // YsBtlObj (YS::BTLOBJ), YsBtlCtl

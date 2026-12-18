@@ -1,3 +1,11 @@
+/*
+ * System overview: Probably standalone helpers: ssl_se_stop, ssl_bgm_fade, ssl_bgm_stop,
+ *   ssl_bgm_cmd18 and 30 more.
+ * Functions: ssl_se_stop, ssl_bgm_fade, ssl_bgm_stop, ssl_bgm_cmd18, ssl_voice_play,
+ *   ssl_voice_stop, ssl_voice_pending_count, return_zero_4args, ssl_bgm_play,
+ *   ssl_bgm_play_pending_count and 26 more.
+ * Uses: printf, ssl_cmd_slots, ssl_send_command.
+ */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"
 

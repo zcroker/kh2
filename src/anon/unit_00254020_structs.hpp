@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by unit_00254020 (Tz::CmTop camp menu).
+ * Used by: src/anon/unit_00254020.cpp.
+ * Types: CmTopCurPos, CmItemEnt.
+ */
 #ifndef UNIT_00254020_STRUCTS_HPP
 #define UNIT_00254020_STRUCTS_HPP
 // Struct views used by unit_00254020 (Tz::CmTop camp menu).

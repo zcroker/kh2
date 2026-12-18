@@ -3,6 +3,9 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: InitOsd, osd_patch_is_needed.
+ */
 
 /* ---- 0x30f128 */
 extern void func_003056d0(unsigned int *);

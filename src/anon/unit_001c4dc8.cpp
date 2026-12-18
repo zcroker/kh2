@@ -1,3 +1,10 @@
+/*
+ * System overview: Message handler (75 = hit).
+ * Classes: YS::CROWD_M_EX660 (1).
+ * Functions: YS::CROWD_M_EX660::ActionIdle, func_001c4dc8, func_001c4ff0, func_001c5148.
+ * Uses: YS::DEADREQUEST, YS::SIGNAL, get_global_byte_35d60c, dk_vsync_func_frame_time,
+ *   global_pair_diff.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "tiny_auto80_solver_structs.hpp"

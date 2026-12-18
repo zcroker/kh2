@@ -1,3 +1,11 @@
+/*
+ * System overview: Game file 0x2f1a68-0x2f1b48: gumibattle/advice.bin (loaded into a static buffer;
+ *   64-byte entries after an 8-byte header) and a flag bitset test/set on the bit array at
+ *   0x33cae8.
+ * Functions: bitmask_test, entry_ptr, gumi_advice_count, gumi_advice_load, func_002f1a68,
+ *   func_002f1b10.
+ * Uses: YS::FILE.
+ */
 #include "../common/types.h"
 
 // Game file 0x2f1a68-0x2f1b48: gumibattle/advice.bin (loaded into a static buffer; 64-byte

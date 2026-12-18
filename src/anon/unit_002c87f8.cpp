@@ -1,3 +1,11 @@
+/*
+ * System overview: World map landing info window for the gummi route (dk::WM_GLANDING_INFO), first
+ *   part: the C2/C1 ctor pair and the file's .rodata tables at 0x3757d8.
+ * Classes: dk::WM_GLANDING_INFO (1).
+ * Functions: dk::WM_GLANDING_INFO::WM_GLANDING_INFO, func_002c87f8.
+ * Uses: Tz::Layout, Tz::LayFile, YI::IMAGE_FREEZE, YI::LAYOUT, dk::Obj2D, dk_obj2d_vtable,
+ *   dk_sprite_message_vtable, dk_sprite_set_parent, dk_sprite_vtable.
+ */
 // Linked unit 0x2c87f8-0x2c9998: world map landing info window for the gummi route (dk::WM_GLANDING_INFO),
 // first part: the C2/C1 ctor pair and the file's .rodata tables at 0x3757d8. The ctors need
 // -fno-strict-aliasing, the dtors after them strict aliasing, so the rest is unit_002c9998.cpp.

@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by unit_0019ee80 (YS::OBJ_ATTACK helpers).
+ * Used by: src/anon/unit_0019ee80.cpp.
+ * Types: ObjAttackTarget, ObjAttackSlot, ObjAttack.
+ */
 // Struct views used by unit_0019ee80 (YS::OBJ_ATTACK helpers).
 #pragma once
 #include "../common/types.h"

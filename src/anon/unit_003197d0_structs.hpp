@@ -1,3 +1,11 @@
+/*
+ * System overview (header): Layouts of the dk widget objects torn down by the linkonce destructors
+ *   in unit_003197d0.cpp. Names are by offset only; the vtable words are written as u32 like the
+ *   original code.
+ * Used by: src/anon/unit_003197d0.cpp.
+ * Types: DkObj412, DkObj848, DkObj592, DkObj336, DkWidgetHead, DkInformation, DkWidget3b8,
+ *   DkWidget4f0, Clear319930, Clear3199d0, Flags10c, DkObj448 and 9 more.
+ */
 // Layouts of the dk widget objects torn down by the linkonce destructors in unit_003197d0.cpp.
 // Names are by offset only; the vtable words are written as u32 like the original code.
 #ifndef UNIT_003197D0_STRUCTS_HPP

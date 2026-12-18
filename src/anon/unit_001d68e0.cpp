@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of YS::INDICATION, YS::SUMMON_TABLE, YS::MISSION.
+ * Functions: YS::INDICATION::end, YS::INDICATION::exec, YS::INDICATION::hide,
+ *   YS::INDICATION::init_area, YS::INDICATION::init_field, YS::INDICATION::release_lockon,
+ *   YS::INDICATION::start, YS::MISSION::OptionEnd, YS::MISSION::OptionInit, YS::MISSION::OptionRead
+ *   and 18 more.
+ * Uses: YS::FIELD_COMMAND, worldmap::Manager, YS::LOCKON, YS::PLAYER_COMMAND, YS::SAVERAM_BATTLE,
+ *   recom_release_and_init, gauge_global_clear_obj, saveram_battle, sys_sumn.
+ */
 #include "../yasui/libys/stop.hpp"
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

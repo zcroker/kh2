@@ -1,3 +1,10 @@
+/*
+ * System overview: Kn__ModelBG__drawCommon.
+ * Classes: kn::ModelBG (1).
+ * Functions: kn::ModelBG::drawCommon.
+ * Uses: kn::TEXAnmWork, kn::VU1Draw, kn::VU1DrawContext, kn::Vif1, kn::AnimationWork,
+ *   entry144_sub_ptr, forward_sub24_to_133848, forward_sub24_to_133980, draw_bind_texture.
+ */
 // 0011f7a8 kn__ModelBG__drawCommon: matched in C++ (w4189 team). Unit flags -G0 -fno-strict-aliasing (threading on).
 // Key: lastGrp first holds obj->mdl->w4 (copied into kk) before it becomes -1; this shortens its live length so
 // global alloc gives lastGrp s5 before x0. The lq/sq operator= asm is the repo idiom for 128-bit copies.

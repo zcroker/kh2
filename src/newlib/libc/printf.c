@@ -1,6 +1,10 @@
 /* printf.c: newlib libc (libc/stdio/printf.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x2fdf88-0x2fe018. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _printf_r, printf.
+ */
 #include "newlib.h"
 #include <stdarg.h>
 int _vfprintf_r(struct _reent *, FILE *, const char *, va_list);

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Raw layouts of YI::IMAGE (0x1a0 bytes) and YI::IMAGE_FREEZE (0x18
+ *   bytes) as used by src/anon/unit_00236180.cpp. Field names follow their use in that file only.
+ * Used by: src/anon/unit_00236180.cpp.
+ * Types: YiImageRaw, YiImageFreezeRaw.
+ */
 #pragma once
 // Raw layouts of YI::IMAGE (0x1a0 bytes) and YI::IMAGE_FREEZE (0x18 bytes) as used by
 // src/anon/unit_00236180.cpp. Field names follow their use in that file only.

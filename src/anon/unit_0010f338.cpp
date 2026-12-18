@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of kn::Friend.
+ * Functions: is_field912_set, get_bit3_of_field2940, kn::Friend::getInertia,
+ *   kn::Friend::getMovement, kn::Friend::isSameAction, kn::Friend::disableInertia,
+ *   kn::Friend::equipedAbility, kn::Friend::getActionTimer, kn::Friend::setActionTimer,
+ *   kn::Friend::isInActionRange and 20 more.
+ * Uses: kn, kn::Friend, YS::ITEM, YS::SAVERAM_BATTLE, YS::SHEET, check_2924_lt14,
+ *   count_div4_compare, fabsf, kn_friend_can_attack_target.
+ * Struct layouts: src/anon/unit_0010f338_structs.hpp.
+ */
 // Linked unit 0x0010f338-0x0010fb10 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

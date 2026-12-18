@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct views used by unit_0017bf40.cpp (YS::COMMAND, YS::COMMAND_ELEM,
+ *   YS::OBJ).
+ * Used by: src/anon/unit_0017bf40.cpp.
+ * Types: YsCommand17b, YsCommandElem17b, YsVec17b, YsObj17b.
+ */
 #ifndef UNIT_0017BF40_OBJ_H
 #define UNIT_0017BF40_OBJ_H
 // Struct views used by unit_0017bf40.cpp (YS::COMMAND, YS::COMMAND_ELEM, YS::OBJ).

@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Object layouts for the small functions in tiny_auto80_queue.cpp. Each
+ *   struct holds only the fields that this file touches; offsets are checked below.
+ * Used by: src/anon/unit_002588e8.cpp, src/anon/unit_00254020.cpp, src/anon/unit_002748a0.cpp.
+ * Types: Ta80Vtbl, Ta80VObj, Ta80YsObj, Ta80B40, Ta80ReadWk, Ta80Ent36, Ta80Obj239cf0,
+ *   Ta80MCardHdr, Ta80MCardEntry, Ta80MCardSlots, Ta80SaveFlags, Ta80Save and 27 more.
+ */
 // Object layouts for the small functions in tiny_auto80_queue.cpp.
 // Each struct holds only the fields that this file touches; offsets are checked below.
 #ifndef TINY_AUTO80_QUEUE_OBJS_HPP

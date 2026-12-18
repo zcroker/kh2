@@ -3,6 +3,13 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libsupc++ (GCC C++ runtime) rebuild, RTTI type_info classes:
+ *   __class_type_info::~__class_type_info, __si_class_type_info::~__si_class_type_info,
+ *   __vmi_class_type_info::~__vmi_class_type_info, __class_type_info::__do_catch,
+ *   __class_type_info::__do_upcast, __class_type_info::__do_dyncast,
+ *   __class_type_info::__do_find_public_src, __si_class_type_info::__do_upcast and 13 more.
+ */
 /* libsupc++ tinfo.cc (gcc 3.2-ee-040921), 0x3155e8-0x316560: type_info, the class type_info
  * classes (catch matching, upcasts) and __dynamic_cast. Linked unit (linked_units.tsv). */
 #include <bits/c++config.h>

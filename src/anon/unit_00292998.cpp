@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::UnitLoad.
+ * Functions: Tz::UnitLoad::isLoad, unitload_add_ids, unitload_clear_table, unitload_has_id,
+ *   unitload_reset_requests.
+ * Uses: Tz::UnitLoad, memset, unit_load_cache.
+ */
 #include "../common/types.h"
 #include "../tozawa/load_data.hpp"
 

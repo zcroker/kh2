@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: pppSnoScaleAllCon.
+ * Functions: pppSnoScaleAllCon, func_0020d1a0, func_0020d1b8.
+ * Uses: pppMemClear.
+ */
 // Linked unit 0x0020d178-0x0020d1d0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_001e8ac8_ppp.h"

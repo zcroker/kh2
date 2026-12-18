@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of ryj::EFFECT.
+ * Functions: ryj::EFFECT::StopTask, ryj::EFFECT::StartTask, ryj::EFFECT::DestroyTask,
+ *   ryj::EFFECT::DrawTask, ryj::EFFECT::clear_all_flag_4000000, ryj::EFFECT::create_tasks,
+ *   ryj::EFFECT::set_all_flag_4000000, func_001ddb30.
+ * Uses: ryj::EFFECT, pppDeleteMng, pppInitDraw, pppPartDraw, pppPartDrawReady.
+ */
 #include "../common/types.h"
 #include "../ryj/effect.hpp"
 #include "../ryj/effect_data.hpp"

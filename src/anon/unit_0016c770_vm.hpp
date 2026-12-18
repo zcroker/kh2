@@ -1,3 +1,9 @@
+/*
+ * System overview (header): YS::VM script VM object (64 bytes: YS__VM__alloc(64) + YS__VM__ctor).
+ *  
+ * Used by: src/anon/unit_0016c770.cpp.
+ * Types: YsVm, YsVmList, YsVmOwner, YsRefBlock, YsHeapVt, YsHeap.
+ */
 #ifndef UNIT_0016C770_VM_HPP
 #define UNIT_0016C770_VM_HPP
 

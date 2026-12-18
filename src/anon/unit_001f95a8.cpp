@@ -1,3 +1,8 @@
+/*
+ * System overview: A ppp init (never written as a separate match, no layout.tsv row), alone between
+ *   two files that are not linked yet. Stores rotated: gcc emits the last zero store first.
+ * Functions: func_001f95a8.
+ */
 // Linked unit 0x1f95a8-0x1f95d8: a ppp init (never written as a separate match, no layout.tsv row),
 // alone between two files that are not linked yet. Stores rotated: gcc emits the last zero store first.
 #include "../common/types.h"

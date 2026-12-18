@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of Tz::Pause.
+ * Functions: Tz::Pause::PauseThread, func_002582f8, func_00258468, func_002585a0, func_00258630,
+ *   func_002586e0.
+ * Uses: MENU, Tz::Layout, TASK_MANAGER, Tz::CampMenu, Tz::Pause, getMenuMode,
+ *   pause_run_end_fade_callback, campmenu_find_entry, dk_obj2d_vtable.
+ */
 // Linked unit 0x002582f8-0x002588e8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_pause.hpp"

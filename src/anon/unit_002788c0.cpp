@@ -1,3 +1,10 @@
+/*
+ * System overview: Menu sprite setup.
+ * Classes: Tz::CmAbility (1).
+ * Functions: Tz::CmAbility::SetupAbility.
+ * Uses: Tz::CmAbility, Tz::Select, Tz::CmTop, Tz::CmTutorial, Tz::ScrollBar, camp_menu_lay,
+ *   camp_menu_list_sel, camp_menu_scroll_bar, cm_ability_work.
+ */
 // Linked unit 0x002788c0-0x00278dd0 (menu sprite setup; was whole asm in src/anon/asm_002788c0.s).
 #include "../common/types.h"
 #include "../tozawa/cmenu_ability.hpp"

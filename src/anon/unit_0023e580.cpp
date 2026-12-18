@@ -1,3 +1,10 @@
+/*
+ * System overview: Motion change of one slot of the 4-slot model viewer (Mgr23da00 in
+ *   unit_0023d260), never written as a separate match (no layout.tsv row). The draw before it
+ *   (0x23e188) is not linked yet.
+ * Functions: func_0023e580.
+ * Uses: YS::OBJDATA.
+ */
 // Linked unit 0x23e580-0x23e5d0: motion change of one slot of the 4-slot model viewer (Mgr23da00 in
 // unit_0023d260), never written as a separate match (no layout.tsv row). The draw before it (0x23e188) is
 // not linked yet. Flags -G0 -fno-strict-aliasing like the neighbours.

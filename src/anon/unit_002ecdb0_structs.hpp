@@ -1,3 +1,10 @@
+/*
+ * System overview (header): menu widget tree node (menu__Widget__*): children in a singly linked
+ *   list (children.head .. children.tail through next), each child points back to its parent.
+ * Used by: src/anon/unit_002ecdb0.cpp.
+ * Types: MenuWidgetList, MenuWidget, ActObj2ecdb0, Effect2ed508, MenuMode, EffectSrc2ed508,
+ *   Obj2edca0, Obj2eda10.
+ */
 #pragma once
 
 #include "../global/task.h"

@@ -1,3 +1,9 @@
+/*
+ * System overview: Ppp trail draw with blend flags (sibling of 0x1f9010, same body plus the
+ *   0x800/0x400 flags and the optional second ring for f1c).
+ * Functions: func_001ff350.
+ * Uses: ppp_camera_matrix, ppp_cur_pobj, ppp_data_header, ppp_model_packet_last.
+ */
 // Linked unit 0x001ff350-0x001ff928: ppp trail draw with blend flags (sibling of 0x1f9010, same body plus the 0x800/0x400
 // flags and the optional second ring for f1c). Walks the position ring of the trail work (owner + ofs[0] + 160) from the newest
 // entry and draws one sprite per step along the path, fading the colour from c0 to c1 and the size from w0 to w1.

@@ -1,3 +1,9 @@
+/*
+ * System overview: A linked unit (-O0 -G8): its three format strings are its own .sdata at
+ *   0x378ab0, read gp-relative.
+ * Functions: hex_dump.
+ * Uses: printf.
+ */
 // 002b6550: a linked unit (-O0 -G8): its three format strings are its own .sdata at 0x378ab0, read gp-relative.
 #include "../common/types.h"
 void printf(const char*, ...);

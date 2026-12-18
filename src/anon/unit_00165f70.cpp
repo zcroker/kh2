@@ -1,3 +1,10 @@
+/*
+ * System overview: Unit 0x165f70-0x166148: polygon gather (one function). 0x166148 (whole asm,
+ *   batch_w3933.s) follows; the rest of the file is unit_001664c0.cpp.
+ * Classes: dk::OctCollFile (1).
+ * Functions: dk::OctCollFile::selectOcclusionFrustum.
+ * Uses: dk::OctCollFile, mat4_transform_vecs, poly_to_prism_vertices, pyramid_corners_to_planes.
+ */
 // Unit 0x165f70-0x166148: polygon gather (one function). 0x166148 (whole asm, batch_w3933.s) follows; the
 // rest of the file is unit_001664c0.cpp.
 #include "../common/types.h"

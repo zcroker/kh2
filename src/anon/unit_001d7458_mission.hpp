@@ -1,3 +1,12 @@
+/*
+ * System overview (header): Parts of the YS::MISSION object (YsMission, returned by func_001bbcb0)
+ *   as seen from unit_001d7458.cpp: the timer, count, gauge and combo objects at 0xbc..0x2a0.
+ *   YsMission keeps these as byte arrays.
+ * Used by: src/anon/unit_001d7458.cpp.
+ * Types: YsMissionTimer, YsMissionCount, YsMissionWatch, YsMissionCombo, YsMissionParts,
+ *   YsMissionPartParam, YsStopEntry, YsStopData, YsStopKind, YsStopKindTable, YsColosseumRecord,
+ *   YsEnemyBaseGroup.
+ */
 #pragma once
 
 #include "../common/types.h"

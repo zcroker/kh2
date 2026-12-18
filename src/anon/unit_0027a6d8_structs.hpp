@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Small struct views used by unit_0027a6d8 (Tz::CmAbility camp menu
+ *   page).
+ * Used by: src/anon/unit_0027a6d8.cpp.
+ * Types: CmItemEntry27, CmPartyInfo27.
+ */
 // Small struct views used by unit_0027a6d8 (Tz::CmAbility camp menu page).
 #pragma once
 #include "../common/types.h"

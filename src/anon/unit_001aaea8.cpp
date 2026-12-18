@@ -1,3 +1,8 @@
+/*
+ * System overview: YS file 0x1a8618-0x1abad8, part.
+ * Classes: YS::FONT (2).
+ * Functions: YS::FONT::is_clip, YS::FONT::make_packet_italic, font_make_tex0, font_put_glyph.
+ */
 // Linked unit 0x1aaea8-0x1ab598 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

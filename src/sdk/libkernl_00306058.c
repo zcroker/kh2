@@ -3,6 +3,10 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: DisableDmac, DisableIntc, EnableDmac,
+ *   EnableIntc, InitThread, InvalidDCache, ee_intr_disabled, iDisableDmac and 4 more.
+ */
 extern int DIntr(void);
 extern int EIntr(void);
 extern void _InvalidDCache(unsigned int, unsigned int);

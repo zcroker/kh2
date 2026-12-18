@@ -1,3 +1,15 @@
+/*
+ * System overview: YS::STDOBJ part (0x197fe0-0x198b88): the standard object's constructor,
+ *   think/command hooks, picture and special-command helpers. The event slots that follow are
+ *   unit_00198b88.cpp.
+ * Classes: YS::STDOBJ (14), STDOBJ (2), YS::OBJENTRY (1), YS::STDOBJ::_OVR (1).
+ * Functions: YS::OBJENTRY::actor_obj_ctor, YS::STDOBJ::_OVR::destroy, YS::STDOBJ::_OVR_check_leave,
+ *   YS::STDOBJ::_OVR_initialize, YS::STDOBJ::_OVR_voice, YS::STDOBJ::call_se,
+ *   YS::STDOBJ::get_camera_data, YS::STDOBJ::motion_attack_on, YS::STDOBJ::reset_command_image,
+ *   YS::STDOBJ::set_se and 10 more.
+ * Uses: YS::OBJ, YS::EVENT, YS::VOICE, ryj::PAX, YS::MOTION, bar_find_named, bar_find_nth,
+ *   bitset_test, bitset_test_after_count.
+ */
 // YS::STDOBJ part (0x197fe0-0x198b88): the standard object's constructor, think/command hooks,
 // picture and special-command helpers. The event slots that follow are unit_00198b88.cpp.
 #include "../common/types.h"

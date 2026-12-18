@@ -1,3 +1,7 @@
+/*
+ * System overview: Probably standalone helpers: swap_context_qregs, longjmp_qregs, setjmp_qregs.
+ * Functions: swap_context_qregs, longjmp_qregs, setjmp_qregs.
+ */
 // Linked unit 0x00105550-0x001056e8.
 #include "../common/types.h"
 #include <stdarg.h>

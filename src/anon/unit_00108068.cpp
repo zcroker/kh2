@@ -1,3 +1,12 @@
+/*
+ * System overview: GS packet helpers (0x108068-0x108438), incl. the never-written 0x1082f8 (copy of
+ *   the GIF tag set-up 0x108398). Left outside: the two never-written 7-register packet set-ups
+ *   0x108438/0x1084f0.
+ * Classes: kn::GSEnv (1).
+ * Functions: clear_quads_set_flags, kn::GSEnv::GSEnv, kn_friend_reset_globals_thunk,
+ *   kn_gsenv_init_packet, kn_gsenv_init_packet_2, func_001082f8, func_00108438, func_001084f0.
+ * Uses: kn::Friend.
+ */
 #include "../common/types.h"
 
 // GS packet helpers (0x108068-0x108438), incl. the never-written 0x1082f8 (copy of the GIF tag set-up 0x108398). Left outside: the two never-written 7-register packet set-ups 0x108438/0x1084f0.

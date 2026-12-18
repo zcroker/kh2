@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Layouts seen through raw offsets in unit_00113fb0.cpp.
+ *   kn::FriendPersonality and its parameter block come from naka/libkn/friend_personality_obj.h.
+ * Used by: src/anon/unit_00113fb0.cpp.
+ * Types: AbilityItemEntry, FrSaveRam.
+ */
 // Layouts seen through raw offsets in unit_00113fb0.cpp.
 // kn::FriendPersonality and its parameter block come from naka/libkn/friend_personality_obj.h.
 #pragma once

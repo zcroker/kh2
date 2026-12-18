@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of dk::Vsync, dk::Timer, dk::Clock.
+ * Functions: timer_tick, s64_identity, dk::Timer::init, dk::Vsync::init, timer_clear_all,
+ *   timer_get_count, get_global_359e0c, dk::Clock::newGame, dk::Timer::setCountUp,
+ *   dk::Clock::getPlayTime and 25 more.
+ * Uses: dk::Vsync, TASK, YS::SIGNAL, dk::Clock, dk::Timer, getSaveRam, timer_clear_all,
+ *   area_current, dbuf_get_instance.
+ */
 // Linked unit 0x0014c7f0-0x0014d298 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

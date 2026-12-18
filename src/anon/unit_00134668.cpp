@@ -1,3 +1,13 @@
+/*
+ * System overview: Lights (0x1345c0-0x1357c8): a directional light (position + colour), the 3-light
+ *   set that is sent to VU1 (transposed directions + colour matrix), the global shadow light and
+ *   the global ambient colour, and the shadow (and more).
+ * Classes: LIGHT (8), LIGHTSET (3), gm::CONVERT (1).
+ * Functions: LIGHTSET::addPacket, LIGHTSET::build, LIGHTSET::init, LIGHT::getColor, LIGHT::getPos,
+ *   LIGHT::makeLightSet, LIGHT::setPos, LIGHT::LIGHT, LIGHT::~LIGHT, gm::CONVERT::CreateModel and 7
+ *   more.
+ * Uses: atexit, fmatrix_set_identity, forward_sub24_to_133848.
+ */
 // Lights (0x1345c0-0x1357c8): a directional light (position + colour), the 3-light set that is
 // sent to VU1 (transposed directions + colour matrix), the global shadow light and the global
 // ambient colour, and the shadow camera that looks at a box of 8 points.

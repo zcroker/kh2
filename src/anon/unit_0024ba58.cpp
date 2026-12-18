@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::HBTE, Tz::TTPT.
+ * Functions: Tz::HBTE::Control, Tz::HBTE::CreateNewMark, Tz::HBTE::CtrlSel, Tz::HBTE::CtrlTop,
+ *   Tz::HBTE::Draw, Tz::HBTE::DrawSelector, Tz::HBTE::LoopAll, Tz::HBTE::SetupSel, Tz::TTPT::Init,
+ *   hbte_pop_cursor_pos and 7 more.
+ * Uses: Tz::Select, Tz::MenuCursor, Tz::MenuBase, Tz::SmHelpMsg, MENU, dk_obj2d_is_registered,
+ *   dk_obj2d_heap, dk_obj2d_vtable, dk_sprite_message_vtable.
+ */
 // Linked unit 0x0024ba58-0x0024cda8.
 #include "../common/types.h"
 #include <stdarg.h>

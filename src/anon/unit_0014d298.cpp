@@ -1,3 +1,10 @@
+/*
+ * System overview: Two worker threads (0x14d298-0x14d680). Each runs a callback, then waits on its
+ *   own semaphore; a shared semaphore lets the main thread wait for them.
+ * Functions: worker_clear_slot, worker_isignal_main, worker_signal_all, worker_start,
+ *   worker_system_init, worker_wait_all, func_0014d298.
+ * Uses: ChangeThreadPriority, CreateSema, CreateThread, GetThreadId.
+ */
 #include "../common/types.h"
 
 // Two worker threads (0x14d298-0x14d680). Each runs a callback, then waits on its own semaphore;

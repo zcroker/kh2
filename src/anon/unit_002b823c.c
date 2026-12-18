@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: ssl_get_iop_buffer.
+ * Functions: ssl_get_iop_buffer.
+ * Uses: ssl_send_command.
+ */
 // Linked unit (see linked_units.tsv); built with -G8 so the driver word is gp-relative.
 #include "../common/types.h"
 

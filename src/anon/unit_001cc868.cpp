@@ -1,3 +1,15 @@
+/*
+ * System overview: YS::PRIZE / PRIZE_CA, second part (0x1cc868-0x1cd078): prize motion callbacks
+ *   (fall, scatter, fly to the owner), the pick-up area check, a second effect set (ys_prize_tt_effect) and
+ *   the HP-orb drop on hit.
+ * Classes: YS::PRIZE_TT (7), YS::PRIZE_CA (4), YS::PRIZEEFFECT (2), YS::OBJ::VTABLE_PRIZE_CA (1).
+ * Functions: YS::OBJ::VTABLE_PRIZE_CA::exec, YS::PRIZEEFFECT::phase_ca_vacuum,
+ *   YS::PRIZEEFFECT::vacuum_ca, YS::PRIZE_CA::PhaseReturn, YS::PRIZE_CA::VacuumRange,
+ *   YS::PRIZE_TT::PRIZE_TT, YS::PRIZE_TT::PRIZE_TT_base, YS::PRIZE_TT::Scatter,
+ *   YS::PRIZE_TT::_OVR_check_get, YS::PRIZE_TT::dtor and 7 more.
+ * Uses: YS::BTLOBJ, YS::OBJ, YS::PRIZEEFFECT, YS::PRIZE, YS::PRIZEOBJ, dk_vsync_func_frame_time,
+ *   prize_appear_scattered, rand_state, ys_prize_tt_vtable.
+ */
 #include "../common/types.h"
 #include "unit_001cc868_obj.h"
 

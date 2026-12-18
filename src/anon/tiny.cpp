@@ -1,3 +1,10 @@
+/*
+ * System overview: auto-generated collection file of short functions from different systems,
+ *   grouped by build options rather than by system (merged from: jtraps_wrappers.cpp).
+ * Not in the current build list (no object file is made from it); 123 unit files note that code
+ *   came from here, so it is probably kept as a record of the earlier split.
+ * Functions: func_001395a8, func_001395f8, func_001396c0.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 

@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::JmPuzzle.
+ * Functions: Tz::JmPuzzle::CtrlTutorial.
+ * Uses: Tz::Jiminy, Tz::JmPuzzle, Tz::MenuBase, Tz::ScrollBar, global_zero_4dwords,
+ *   jiminy_list_sel, jiminy_scroll_bar, jmpuzzle_leave_on_puzzle_mode.
+ */
 // Linked unit 0x002b05f8-0x002b0950 (C, was src/anon/batch_w1910_nsa.c).
 #include "../common/types.h"
 struct Bf { u32 b0 : 1; u32 rest : 15; } __attribute__((packed,aligned(2)));

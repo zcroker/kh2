@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: drawDistShipoly.
+ * Functions: drawDistShipoly.
+ * Uses: dma_wait_and_send, gif_dma_wait, ppp_proj_matrix, ppp_project_point_on_screen.
+ */
 /* 001f25d0 drawDistShipoly, team w4339 2026-12-18. Row: src/anon/unit_001f25d0.c .rodata@00370178 -G0 -fno-strict-aliasing.
    Source model: offset.x/.y computed whole inside each mode arm from the globals; fade set in an if/else; one
    function-scope float `a` used for the fade frame count (a = c * ratio; a = (f32)(s32)a;) and again as the

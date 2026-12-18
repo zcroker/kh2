@@ -1,3 +1,12 @@
+/*
+ * System overview: (ray/box triangle query; whole asm -> C 2026-11-19).
+ * Classes: dk::ObjOcc (9), dk::OctCollFile (1).
+ * Functions: clear_3words, dk::ObjOcc::collisionDown, dk::ObjOcc::collisionSphere,
+ *   dk::ObjOcc::create, dk::ObjOcc::destroy, dk::ObjOcc::disableWall, dk::ObjOcc::exit,
+ *   dk::ObjOcc::init, dk::ObjOcc::setMatrix, dk::ObjOcc::setup and 3 more.
+ * Uses: dk::OctCollFile, Tz, dk::Aabbox, dk::ObjOcc, zero_one_word, operator delete,
+ *   aabbox_quantize, dk_obj_occ_list.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 

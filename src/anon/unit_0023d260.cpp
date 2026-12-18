@@ -1,3 +1,13 @@
+/*
+ * System overview: Tz::MenuCommon, Tz::MenuObj.
+ * Classes: Tz::MenuObj (6), Tz::MenuCommon (5).
+ * Functions: Tz::MenuCommon::BootInit, Tz::MenuCommon::GetLastAccessData,
+ *   Tz::MenuCommon::GetLastAccessSlot, Tz::MenuCommon::NewGame, Tz::MenuCommon::SetOneInter,
+ *   Tz::MenuObj::CreateObj, Tz::MenuObj::DestroyObj, Tz::MenuObj::Init,
+ *   Tz::MenuObj::SetProjectionPos, Tz::MenuObj::update and 8 more.
+ * Uses: YS::OBJDATA, kn::Projection, kn::ModelObj, Tz::MenuObj, kn::Camera, obj_ctor_parts,
+ *   dk_obj2d_is_registered, rect_sprite_create_packet_2, memset.
+ */
 // Linked unit 0x0023d260-0x0023e188: Tz::MenuCommon, Tz::MenuObj.
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

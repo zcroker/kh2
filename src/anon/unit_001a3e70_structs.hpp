@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Field layouts for the YS attack objects in unit_001a3e70.cpp: the track
+ *   attack (vtable 0x350758) and YS::ATTACK_MAGIC (vtable 0x350778, 0x140 bytes). Both start with
+ *   YS::ATTACK (YsAttack, 0xc4).
+ * Used by: src/anon/unit_001a3e70.cpp.
+ * Types: YsAttackTrack, YsAtkReaction, YsAttackMagic, YsColElem.
+ */
 #pragma once
 // Field layouts for the YS attack objects in unit_001a3e70.cpp: the track attack (vtable 0x350758)
 // and YS::ATTACK_MAGIC (vtable 0x350778, 0x140 bytes). Both start with YS::ATTACK (YsAttack, 0xc4).

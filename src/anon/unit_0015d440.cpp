@@ -1,3 +1,11 @@
+/*
+ * System overview: (unit: 0x15d540-0x15d828): the field 2D-demo sequence player. It owns a
+ *   YI::IMAGE (0x34af40) and a YI::SEQUENCE (0x34b0e0), and runs them from a field task.
+ * Classes: dk::KeyHoleJumpEffect (3).
+ * Functions: dk::KeyHoleJumpEffect::in, dk::KeyHoleJumpEffect::jumpEffectIn_task,
+ *   dk::KeyHoleJumpEffect::out.
+ * Uses: YI::SEQUENCE, YI::IMAGE, TASK_MANAGER, dk, dk::Field2DD, getFieldMode, to_236830.
+ */
 #include "../common/types.h"
 
 // 0x15d440-0x15d828 (unit: 0x15d540-0x15d828): the field 2D-demo sequence player. It owns a YI::IMAGE (0x34af40) and a

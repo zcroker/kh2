@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of dk::ObjOcc.
+ * Functions: dk::ObjOcc::each, dk::ObjOcc::intersectLine.
+ * Uses: dk::OctCollFile, dk_obj_occ_list.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 

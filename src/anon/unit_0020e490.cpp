@@ -1,3 +1,8 @@
+/*
+ * System overview: Texture/CLUT upload wrappers and the GS clear packet builder.
+ * Functions: op_oef2_clut_load, op_oef2_texture_load, func_0020e590.
+ * Uses: exit, gs_upload_image_blocks, puts, sceGsExecLoadImage.
+ */
 // Linked unit 0x0020e490-0x0020e758: texture/CLUT upload wrappers and the GS clear packet builder.
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Tz::SimpleStat table at simple_stat_table (6-byte entries, indexed by
+ *   simple_stat_index).
+ * Used by: src/anon/unit_0027e920.cpp, src/anon/unit_0027e6e0.cpp.
+ * Types: SimpleStatEnt.
+ */
 #pragma once
 // Tz::SimpleStat table at simple_stat_table (6-byte entries, indexed by simple_stat_index).
 #include "../common/types.h"

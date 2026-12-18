@@ -1,3 +1,14 @@
+/*
+ * System overview: Draw-state helpers (0x109c30-0x10a918), incl. the never-written getters 0x10a888
+ *   and 0x10a8c0. -g from the old _g copy of 0x109e30, -fno-strict-aliasing from 0x109d00. Each
+ *   function keeps the declarations of the source it was.
+ * Classes: kn::VU1Draw (11).
+ * Functions: ctarget0_0010a618, gs_alpha_for_blend_mode, gs_test_for_blend_mode,
+ *   kn::VU1Draw::close, kn::VU1Draw::draw, kn::VU1Draw::getDrawQueue, kn::VU1Draw::getFogColor,
+ *   kn::VU1Draw::getFogParam, kn::VU1Draw::kick, kn::VU1Draw::linkDrawQueue and 11 more.
+ * Uses: kn::VU1DrawContext, kn::Vif1, kn::ModelObj, draw_buffers_reset, draw_reset_bound_texture,
+ *   kn_vif1_add_end_packet, kn_vu1draw_context.
+ */
 #include "../common/types.h"
 #include "unit_0011c128_structs.hpp"
 

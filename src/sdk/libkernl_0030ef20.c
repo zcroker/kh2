@@ -3,6 +3,9 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kernel_find_patch_table, kernel_table_read_word.
+ */
 
 /* ---- 0x30ef20 */
 extern int *D_00366188_p asm("D_00366188");

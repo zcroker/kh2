@@ -1,3 +1,11 @@
+/*
+ * System overview: First part of the file with the vtable at 0x351f40 and the cached parameter
+ *   pointer D_00351f34 (gap method 0x1c9ea0 written here). .rodata at 0x36e0c8. 0x1ca060 (vtable
+ *   slot 7, 0.8f at 0x36e0cc) is the last function of the unit.
+ * Classes: YS::ACTION_LIGHTCYCLE (1).
+ * Functions: YS::ACTION_LIGHTCYCLE::control, func_001c9ea0, func_001ca060.
+ * Uses: YS::ACTION_LIGHTCYCLE, YS::MATH, YS::PREF, dk_vsync_func_frame_time.
+ */
 // Linked unit 0x1c9ea0-0x1ca060: first part of the file with the vtable at 0x351f40 and the cached
 // parameter pointer D_00351f34 (gap method 0x1c9ea0 written here). .rodata at 0x36e0c8.
 // 0x1ca060 (vtable slot 7, 0.8f at 0x36e0cc) is the last function of the unit.

@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of dk::JumpEffect, dk::ObjCamera, dk::FadeBlackJumpEffect.
+ * Functions: dk::JumpEffect::in, dk::JumpEffect::out, dk::ObjCamera::clearState,
+ *   dk::JumpEffect::outIsExist, dk::FadeBlackJumpEffect::in, dk::FadeBlackJumpEffect::out,
+ *   dk_jump_effect_wait_fade_task, dk::ObjCamera::setDefaultFovRoll,
+ *   dk::FadeBlackJumpEffect::jumpEffectIn_task, dk::FadeBlackJumpEffect::jumpEffectOut_task and 21
+ *   more.
+ * Uses: dk::JumpEffect, dk::FadeBlackJumpEffect, TASK, dk::Fade, dk, zero_global_byte,
+ *   dk_jump_effect_wait_fade_task, dk_vsync_func_frame_time, fmatrix_set_identity.
+ */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"

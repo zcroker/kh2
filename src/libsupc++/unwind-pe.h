@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libsupc++ (GCC C++ runtime) rebuild, shared header: declarations and macros used
+ *   by the files next to it.
+ */
 /* unwind-pe.h (gcc 3.2-ee-040921): reading DWARF EH pointer encodings. Used by the C++ linked
  * unit src/libsupc++/eh_personality.cc (unwind-dw2-fde.c carries its own C copy). */
 #ifndef LIBSUPCXX_UNWIND_PE_H

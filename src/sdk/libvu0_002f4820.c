@@ -3,6 +3,9 @@
  * Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libvu0: vec3_copy.
+ */
 
 /* ---- 0x2f4820 */
 void vec3_copy(float *v0, float *v1)

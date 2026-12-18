@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Structs for src/anon/unit_002e1908.cpp (Ti::MG_EHSidecar, the side-car
+ *   shooting minigame). Only the fields this unit touches are named; unclear fields keep field_<hex
+ *   offset>.
+ * Used by: src/anon/unit_002e1908.cpp.
+ * Types: TiCourseInfo, TiEHSidecar.
+ */
 // Structs for src/anon/unit_002e1908.cpp (Ti::MG_EHSidecar, the side-car shooting minigame).
 // Only the fields this unit touches are named; unclear fields keep field_<hex offset>.
 #pragma once

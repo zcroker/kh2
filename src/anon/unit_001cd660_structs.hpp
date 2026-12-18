@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_001cd660.cpp (YS::CHOOSE_ATTACK,
+ *   YS::CROWD_EVENT).
+ * Used by: src/anon/unit_001cd660.cpp.
+ * Types: YsChooseAttack, YsCrowdEvent, YsCrowdObj.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_001cd660.cpp (YS::CHOOSE_ATTACK, YS::CROWD_EVENT).
 #include <stddef.h>

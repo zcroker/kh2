@@ -1,3 +1,12 @@
+/*
+ * System overview: Tz__JmBattle__SetupInfo : Jiminy battle page setup: two fade objects, the list
+ *   item and the cursor objects, the limit entry text into jm_battle_work+31, then the list and
+ *   scroll bar.
+ * Classes: Tz::JmBattle (1).
+ * Functions: Tz::JmBattle::SetupInfo.
+ * Uses: Tz::Select, YS::MESSAGE, Tz::JmBattle, Tz::ScrollBar, Tz::Jiminy, jiminy_item_image,
+ *   jiminy_item_seq, jiminy_layout, jiminy_list_sel.
+ */
 // 002a5590 Tz__JmBattle__SetupInfo (was whole asm in src/anon/batch_w3950.s): Jiminy battle page setup: two fade
 // objects, the list item and the cursor objects, the limit entry text into jm_battle_work+31, then the list and
 // scroll bar. Same template as 0029f520 (unit_0029f220.cpp) and 002b01d8 (unit_002af748.cpp): one variable m holds

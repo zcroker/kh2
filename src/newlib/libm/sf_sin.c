@@ -6,6 +6,9 @@
  * Permission to use, copy, modify, and distribute this software is freely granted,
  * provided that this notice is preserved.
  */
+/*
+ * System overview: newlib libm (fdlibm) rebuild, basic routine (float): sinf.
+ */
 #include "fdlibm.h"
 
 float sinf(float x)

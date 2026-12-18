@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of kn::Friend.
+ * Functions: kn::Friend::getMoveSpeed, kn::Friend::updateTarget, kn::Friend::searchEnemy_limit,
+ *   kn_friend_push_action_history, kn_friend_clear_action_history, kn::Friend::followMove,
+ *   kn::Friend::restrictedMove, kn::Friend::searchEnemy, kn_friend_check_step_3_heights,
+ *   func_0010eed8.
+ * Uses: YS::OBJ, YS::TARGET, kn::FriendPersonality, dk::Octree, kn::Friend, check_2924_lt14,
+ *   is_field912_set, kn_friend_check_lost_target, kn_friend_party_chara.
+ */
 // Linked unit 0x0010dee8-0x0010ef48 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): pppPart layouts as seen through raw offsets in unit_001e8ac8.cpp. Only
+ *   fields that the unit touches are named; everything else is padding.
+ * Used by: src/anon/unit_001e8ac8.cpp.
+ * Types: PppPrmCreate8ac8, PppPrmHdr8ac8, PppWorkVtMime8ac8, PppPrmVtx8ac8, PppSet8ac8.
+ */
 #pragma once
 // pppPart layouts as seen through raw offsets in unit_001e8ac8.cpp.
 // Only fields that the unit touches are named; everything else is padding.

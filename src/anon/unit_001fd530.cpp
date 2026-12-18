@@ -1,3 +1,11 @@
+/*
+ * System overview: 0x1fd368 (was whole asm), then six ppp functions that were never written as
+ *   separate matches (no layout.tsv row), between whole-asm 0x1fd368 and the old whole-asm
+ *   0x1fded0, plus 0x1fded0 itself. Flags -G0 -fno-strict-aliasing.
+ * Functions: pppDrawMdlTs2Draw, pppDrawMdlTs3Draw, func_001fd530, func_001fd728, func_001fd948,
+ *   func_001fdb90, func_001fddc8, func_001fddf8.
+ * Uses: ppp_camera_matrix, ppp_cur_pobj, ppp_data_header, ppp_model_make_packet.
+ */
 // Linked unit 0x1fd368-0x1fe158: 0x1fd368 (was whole asm), then six ppp functions that were never written as separate matches (no
 // layout.tsv row), between whole-asm 0x1fd368 and the old whole-asm 0x1fded0, plus 0x1fded0 itself. Flags -G0 -fno-strict-aliasing.
 #include "../common/types.h"

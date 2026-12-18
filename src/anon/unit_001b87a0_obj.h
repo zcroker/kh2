@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Fields of a YS::OBJ (any object on the ys_obj_list list) as used in
+ *   unit_001b87a0.cpp. Only the fields this unit touches are named; the rest is padding.
+ * Used by: src/anon/unit_001b87a0.cpp.
+ * Types: U1b87a0Obj, U1b87a0WorldFlag, U1b87a0ItemEntry, U1b87a0Rec8fd8, U1b87a0Rec90a8.
+ */
 #ifndef UNIT_001B87A0_OBJ_H
 #define UNIT_001B87A0_OBJ_H
 // Fields of a YS::OBJ (any object on the ys_obj_list list) as used in unit_001b87a0.cpp.

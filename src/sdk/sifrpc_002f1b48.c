@@ -8,6 +8,9 @@
  * Its .rodata (the two error strings) is at 0x3762a0. The semaphore id rpc210_sema is a small-data variable, read
  * gp-relative (GPREL16 against kh2.ld's _gp, gp-0x1d20). The client data (0x1e2d900) and the send buffer
  * (0x1e2d940) by name. */
+/*
+ * System overview: Sony PS2 SDK rebuild, SIF RPC client: rpc210_call_cmd1, rpc210_client_bind.
+ */
 typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam;
 typedef struct { int pad[9]; int serve; } ClientData;
 

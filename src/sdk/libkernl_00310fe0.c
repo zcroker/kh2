@@ -3,6 +3,10 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: deci2_call_20, deci2_call_21, kputs,
+ *   sceDeci2Close, sceDeci2ExLock, sceDeci2ExRecv, sceDeci2ExSend, sceDeci2ExUnLock and 4 more.
+ */
 extern int func_00305a50(int, void *);
 
 /* ---- 0x310fe0 */

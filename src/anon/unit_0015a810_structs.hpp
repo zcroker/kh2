@@ -1,3 +1,8 @@
+/*
+ * System overview (header): dk::BILLBOARD objects used by unit_0015a810.cpp.
+ * Used by: src/anon/unit_0015a810.cpp.
+ * Types: DkBillboardBase, DkBillboardPlace, DkBillboardDisableReason.
+ */
 #pragma once
 // dk::BILLBOARD objects used by unit_0015a810.cpp.
 #include "../common/types.h"

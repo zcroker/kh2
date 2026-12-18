@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libsupc++ (GCC C++ runtime) rebuild, exception handling and RTTI support:
+ *   std::exception::what, std::bad_exception::~bad_exception, std::exception::~exception.
+ */
 /* libsupc++ eh_exception.cc (gcc 3.2-ee-040921), 0x3167f8-0x3168d8: std::exception, std::bad_exception. Linked unit (linked_units.tsv). */
 #include "typeinfo"
 #include "exception"

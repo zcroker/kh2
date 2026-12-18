@@ -1,3 +1,10 @@
+/*
+ * System overview: (drive form change task). Notes for the next reader: - YS__SACRIFICE__IsExec
+ *   takes no argument (see its definition in src/yasui/libys/sacrifice.cpp).
+ * Classes: YS::CHANGEFORM (1).
+ * Functions: YS::CHANGEFORM::exec.
+ * Uses: YS::OBJ, YS::MOTION, YS::SACRIFICE, TASK, Ts::OBJATTACH, fade_to_zero.
+ */
 // Linked unit 0x001b65e0-0x001b6a50 (drive form change task; was whole asm in src/anon/asm_001b65e0.s).
 // Notes for the next reader:
 //  - YS__SACRIFICE__IsExec takes no argument (see its definition in src/yasui/libys/sacrifice.cpp). Old drafts passed the task

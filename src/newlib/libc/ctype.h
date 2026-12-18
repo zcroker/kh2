@@ -1,6 +1,10 @@
 /* ctype.h: newlib's ctype macros over _ctype_ (libc/ctype/ctype_.c, 257 entries; the table is not linked as a
  * unit yet: _ctype_ + 1 is the game's D_00377b68). Third-party code notice: not covered by this project's MIT
  * License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, shared header: declarations and macros used by the files
+ *   next to it.
+ */
 #ifndef KH2_NEWLIB_CTYPE_H
 #define KH2_NEWLIB_CTYPE_H
 #define _U 01

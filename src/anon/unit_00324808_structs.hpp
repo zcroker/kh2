@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by unit_00324808.cpp (linkonce copies: destructors
+ *   and intrusive lists). YS::STDOBJ fields come from unit_00197fe0_obj.h (StdObj).
+ * Used by: src/anon/unit_00324808.cpp.
+ * Types: U324808VtObj, U324808List, U324808Node94, U324808Node20, U324808Obj325500.
+ */
 #ifndef UNIT_00324808_STRUCTS_HPP
 #define UNIT_00324808_STRUCTS_HPP
 // Data layouts used by unit_00324808.cpp (linkonce copies: destructors and intrusive lists).

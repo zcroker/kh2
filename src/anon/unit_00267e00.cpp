@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::CmEquip.
+ * Functions: Tz::CmEquip::SetupEquip.
+ * Uses: Tz::CmEquip, Tz::SelHist, Tz::CMenuHelp, Tz::CmAbility, Tz::CmItem, camp_menu_list_sel,
+ *   cmequip_pack_and_sort, cmequip_setup_yes_no_confirm, cmitem_setup_top.
+ */
 // Linked unit 0x00267e00-0x00268460 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

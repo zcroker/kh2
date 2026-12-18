@@ -1,3 +1,9 @@
+/*
+ * System overview: Jump table builder.
+ * Classes: Tz::JmQuest (1).
+ * Functions: Tz::JmQuest::ChkQuestInfo.
+ * Uses: Tz::JmQuest, Tz::JmInfo, memset, jm_quest_work.
+ */
 // Linked unit 0x002a9100-0x002a92a0 (jump table builder; was whole asm in src/anon/batch_w3874.s).
 #include "../common/types.h"
 

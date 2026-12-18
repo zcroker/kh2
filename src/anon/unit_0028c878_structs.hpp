@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_0028c878.cpp (Tz menu sprites,
+ *   LightCur, MultiSeq).
+ * Used by: src/anon/unit_0028c878.cpp.
+ * Types: Seq878, MultiSeq878, SprInfo878.
+ */
 // Struct layouts used by src/anon/unit_0028c878.cpp (Tz menu sprites, LightCur, MultiSeq).
 #ifndef UNIT_0028C878_STRUCTS_HPP
 #define UNIT_0028C878_STRUCTS_HPP

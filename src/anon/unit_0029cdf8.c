@@ -1,3 +1,12 @@
+/*
+ * System overview: Rebuilds a list of up to 10 names: for each set bit i >= n of the list mask,
+ *   looks up id (i-1, or 16 for bit 0), writes its name into names[k], links it to entry k and sets
+ *   sprite k from D_00374ad4/ad0.
+ * Classes: Tz::JmDic (1).
+ * Functions: Tz::JmDic::UpdateWorldSel.
+ * Uses: Tz::JmNewInfo, Tz::JmWorldSel, Tz::MenuUtil, Tz::ScrollBar, YS::MESSAGE, jiminy_list_sel,
+ *   jiminy_scroll_bar, jm_dic_work, memset.
+ */
 // 0029cdf8: rebuilds a list of up to 10 names: for each set bit i >= n of the list mask, looks up id (i-1, or 16 for bit 0),
 // writes its name into names[k], links it to entry k and sets sprite k from D_00374ad4/ad0. Built with -fmove-all-movables (_mam).
 #include "../common/types.h"

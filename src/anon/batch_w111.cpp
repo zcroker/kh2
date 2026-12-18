@@ -1,3 +1,10 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system.
+ * Not in the current build list (no object file is made from it); 11 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: Is984Two, Is9bcTwo, Isa64Two, VScale, DistSq14.
+ */
 #include "../common/types.h"
 extern "C" {
 struct EhFde { u32 length; s32 CIE_delta; u32 pc_begin[1]; };

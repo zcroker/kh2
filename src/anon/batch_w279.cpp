@@ -1,3 +1,10 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system.
+ * Not in the current build list (no object file is made from it); 3 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: w279_stat.
+ */
 #include "../common/types.h"
 struct W279Vq {
     f32 x, y, z, w;

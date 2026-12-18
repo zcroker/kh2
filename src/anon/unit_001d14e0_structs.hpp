@@ -1,3 +1,10 @@
+/*
+ * System overview (header): YS::MISSION2D and its subclasses (MISSION_TIMER, MISSION_COUNT,
+ *   MISSION_GAUGE, COMBOCOUNTER) as seen from the functions in unit_001d14e0.cpp. Only the fields
+ *   used there are named.
+ * Used by: src/anon/unit_001d14e0.cpp.
+ * Types: Mission2D, LmPlayerW5, LmPlayer, KnLimitParam, KnLimitObj, InfoWinUser, SearchTable.
+ */
 #ifndef UNIT_001D14E0_STRUCTS_HPP
 #define UNIT_001D14E0_STRUCTS_HPP
 #include "../common/types.h"

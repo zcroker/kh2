@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of dk::LEVELUP_INFO.
+ * Functions: dk::LEVELUP_INFO::off, pointlight_set_attenuation, dk::LEVELUP_INFO::openChara,
+ *   dk::LEVELUP_INFO::openSummon, dk::LEVELUP_INFO::pushRequest, levelup_info_push_ring_request,
+ *   pointlight_calc_attenuation, pointlight_set_color_index, rgba_to_vec4_normalized.
+ * Uses: YS::MESSAGE, dk::Obj2D, pointlight_src, ring16_push_matrices.
+ */
 // Linked unit 0x00153158-0x00153678 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

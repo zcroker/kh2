@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of kn::Friend.
+ * Functions: kn::Friend::_OVR_attack_callback, kn::Friend::followEnemy, kn::Friend::adjustSpeed,
+ *   kn::Friend::battleAction, kn::Friend::followPlayer, kn_friend_get_repeated_action,
+ *   func_00110630, func_001108f0.
+ * Uses: kn::Friend, kn::FriendPersonality, YS::FRIEND, YS::OBJ, YS::SHEET,
+ *   kn_friend_can_attack_target, check_2924_lt14, is_field912_set, kn_friend_can_attack_now.
+ */
 // Linked unit 0x0010fea0-0x001109c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_001117d8_structs.hpp"  // FdObj (kn::Friend)

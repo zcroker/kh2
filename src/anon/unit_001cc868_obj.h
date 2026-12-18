@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct views used by unit_001cc868.cpp (YS::PRIZE_CA / YS::PRIZEEFFECT
+ *   / YS::BTLOBJ).
+ * Used by: src/anon/unit_001cc868.cpp.
+ * Types: YsVtHead, YsPrizeList, YsPrizeHolder, YsPrizeEffect.
+ */
 #ifndef UNIT_001CC868_OBJ_H
 #define UNIT_001CC868_OBJ_H
 // Struct views used by unit_001cc868.cpp (YS::PRIZE_CA / YS::PRIZEEFFECT / YS::BTLOBJ).

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct views used by src/anon/unit_0015e070.cpp (dk::SpotBlend,
+ *   dk::ModelSprite constructors).
+ * Used by: src/anon/unit_0015e070.cpp.
+ * Types: DkSpotBlend, DkModelSprite.
+ */
 // Struct views used by src/anon/unit_0015e070.cpp (dk::SpotBlend, dk::ModelSprite constructors).
 #pragma once
 #include "../common/types.h"

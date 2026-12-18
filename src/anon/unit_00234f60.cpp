@@ -1,3 +1,12 @@
+/*
+ * System overview: Memory card request steps (one state machine per request type; gap functions
+ *   written here).
+ * Classes: YI::MCARD (2).
+ * Functions: YI::MCARD::Control, YI::MCARD::command_get_info, func_002351f8, func_00235398,
+ *   func_00235528, func_00235638, func_00235748, func_00235850, func_00235958, func_00235b40 and 4
+ *   more.
+ * Uses: YI::MCARD, mcard_port, mcard_result_change_dir, mcard_result_info_root, mcard_slot.
+ */
 // Linked unit 0x00234f60-0x00236180: memory card request steps (one state machine per request type; gap functions written here).
 #include "../common/types.h"
 

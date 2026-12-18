@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of Tz::JmDic.
+ * Functions: Tz::JmDic::CtrlCharaInfo, Tz::JmDic::CtrlCharaSel, Tz::JmDic::CtrlZoom,
+ *   Tz::JmDic::GetCharaIdx, Tz::JmDic::GetCur2World, Tz::JmDic::MovePage,
+ *   Tz::JmDic::SetupDiagramCharaInfo, Tz::JmDic::SetupZoom, jmdic_build_world_mask,
+ *   jmdic_on_select_change and 1 more.
+ * Uses: Tz::JmDic, Tz::Jiminy, Tz::Select, Tz::JmCollection, Tz::JmDiagram, global_zero_4dwords,
+ *   glow_menu_create, jiminy_item_image, jiminy_item_seq.
+ */
 // Linked unit 0x0029ba88-0x0029cdf8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

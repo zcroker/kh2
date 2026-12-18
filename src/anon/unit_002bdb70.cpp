@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of worldmap::Libretto.
+ * Functions: worldmap::Libretto::parse.
+ * Uses: worldmap::Libretto, worldmap::Obj, AREA, SOUND, TASK, entry_set_vec3, entry_set_vec4.
+ */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "tiny_auto80_queue_structs.hpp"

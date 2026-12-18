@@ -1,3 +1,14 @@
+/*
+ * System overview: Functions of Ti::MGJumpGimObj, Ti::MGJumpPlayer, Ti::MGJump.
+ * Functions: Ti::MGJumpGimObj::MGJumpGimObj, Ti::MGJumpGimObj::MGJumpGimObj_2,
+ *   Ti::MGJumpGimObj::dtor_delete, Ti::MGJumpGimObj::is_trigger, Ti::MGJumpPlayer::_OVR_exec,
+ *   Ti::MGJumpPlayer::_OVR_initialize, Ti::MGJump::get_prize_data,
+ *   YS::OBJ::VTABLE_MGJumpPlayer::pre_exec, Ti::MGJumpGimObj::dtor, Ti::MGJumpPlayer::ctor and 6
+ *   more.
+ * Uses: Ti::MGObj, Ti::MGPlayer, YS::OBJ, YS::PLAYER, YS::PLAYER_COMMAND, fabsf,
+ *   obj_init_field1416_bit800, ti_mg_jump_gim_obj_vtable, ti_mg_jump_player_vtable.
+ * Struct layouts: src/anon/unit_002dd650_structs.hpp.
+ */
 // Linked unit 0x002dd650-0x002ddbf0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_002dd650_structs.hpp"

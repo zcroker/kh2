@@ -1,3 +1,10 @@
+/*
+ * System overview: A musical (Atlantica) minigame object with vtable 0x35df98.
+ * Classes: sa::MUSICAL_CLEAR (4).
+ * Functions: sa::MUSICAL_CLEAR::create, sa::MUSICAL_CLEAR::destroy, sa::MUSICAL_CLEAR::startClear,
+ *   sa::MUSICAL_CLEAR::startFailed.
+ * Uses: dk::Sprite, dk_obj2d_vtable, dk_sprite_vtable, sa_musical_clear_vtable.
+ */
 // A musical (Atlantica) minigame object with vtable 0x35df98. Linked unit 0x228490-0x228618.
 #include "../common/types.h"
 

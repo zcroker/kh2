@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Layouts seen through raw offsets in unit_0021e988.cpp (KeLns*
+ *   lens-flare code, ppp rotations, a flagged node list). Only the fields this unit touches are
+ *   named; the rest is padding.
+ * Used by: src/anon/unit_0021e988.cpp.
+ * Types: KeLnsObj, KeLnsHead, PppRotAngles, KeShpHdr, KeShpState, FlagNode, FlagNodeOwner.
+ */
 #pragma once
 // Layouts seen through raw offsets in unit_0021e988.cpp (KeLns* lens-flare code, ppp rotations,
 // a flagged node list). Only the fields this unit touches are named; the rest is padding.

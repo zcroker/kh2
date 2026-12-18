@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Field layouts for objects used in unit_0031b9e0.cpp. Only offsets seen
+ *   in that file are named; names say how the code uses a field.
+ * Used by: src/anon/unit_0031b9e0.cpp.
+ * Types: F112, F116, Obj0031b9e0, Obj0031e158, DkElem350, DkElem19c, DkElem250, DkObj0034a920,
+ *   DkSprite0034a440, DkObj0034a848, DkObj0034b250, W1637TabView.
+ */
 #pragma once
 // Field layouts for objects used in unit_0031b9e0.cpp.
 // Only offsets seen in that file are named; names say how the code uses a field.

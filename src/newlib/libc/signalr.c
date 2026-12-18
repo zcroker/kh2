@@ -1,6 +1,10 @@
 /* signalr.c: newlib libc (libc/reent/signalr.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x2fed98-0x2fee08. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. Reentrant system call wrapper, written by Cygnus Support for newlib. */
+/*
+ * System overview: newlib libc rebuild, reentrant system-call wrappers (call the OS routine, store
+ *   errno in the reent struct): _getpid_r, _kill_r.
+ */
 #include "newlib.h"
 asm("errno = D_00378ae4");
 asm("kill = glue_kill");

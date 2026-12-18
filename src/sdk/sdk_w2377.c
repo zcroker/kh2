@@ -1,4 +1,7 @@
 /* Sony PS2 Runtime Library: libkernl kernel-mode helper (0x366xxx). ee-gcc 2.9-991111 -O2 -G0. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kernel_intc_ack_run_hooks.
+ */
 /* Kernel function table at 0x8007474c..0x80074764. */
 extern void (*D_80074760)(void);
 extern void (*D_80074764)(int, int, int);

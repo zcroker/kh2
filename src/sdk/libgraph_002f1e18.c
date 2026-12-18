@@ -6,6 +6,10 @@
  * Linked unit (linked_units.tsv): a part of the object, compiled as one file. Its .rodata (the ROM version
  * path) is at 0x3762c8; the GParam block (0x363c40) and the VIF1 init quadwords (0x363c50) stay with the
  * object's .data, reached by name. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libgraph: gs_romver_is_newer, sceGsGetGParam,
+ *   sceGsResetGraph, sceGsResetPath.
+ */
 typedef unsigned int u32;
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 

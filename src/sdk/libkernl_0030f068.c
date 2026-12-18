@@ -3,6 +3,9 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: _InitSys.
+ */
 extern void build_thread_param(void);
 extern void kernel_find_patch_table(void);
 extern void InitAlarm(void);

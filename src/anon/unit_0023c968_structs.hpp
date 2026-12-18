@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_0023c968.cpp (YI::LAYOUT,
+ *   YI::VIBRATION).
+ * Used by: src/anon/unit_0023c968.cpp.
+ * Types: U23C968_SeqRec, U23C968_AnimRec, U23C968_Layout, U23C968_VObj.
+ */
 // Struct layouts used by src/anon/unit_0023c968.cpp (YI::LAYOUT, YI::VIBRATION).
 #ifndef UNIT_0023C968_STRUCTS_HPP
 #define UNIT_0023C968_STRUCTS_HPP

@@ -3,6 +3,10 @@
  * Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libvu0: sceVu0CameraMatrix, sceVu0LightColorMatrix,
+ *   sceVu0NormalLightMatrix.
+ */
 typedef float V4[4] __attribute__((aligned(16)));
 extern void sceVu0UnitMatrix(V4 *);
 extern void sceVu0OuterProduct(float *, float *, float *);

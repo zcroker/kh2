@@ -1,3 +1,10 @@
+/*
+ * System overview (header): dk::WM_LANDING_INFO (vtable dk_wm_landing_info_vtable, 0x1738 bytes:
+ *   func_001050d8(5944) in start). Sprites (0x198 bytes each) sit at 0xc4, 0x740 and 0x8d8; see
+ *   dk__WM_LANDING_INFO__dtor_base.
+ * Used by: src/anon/unit_002c7e68.cpp.
+ * Types: WmLandingInfo.
+ */
 #pragma once
 #include "../common/types.h"
 #include <stddef.h>

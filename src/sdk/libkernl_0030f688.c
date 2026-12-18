@@ -3,6 +3,10 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: EndTimer, InitTimer, SetT2_COMP, SetT2_COUNT,
+ *   SetT2_MODE, StartTimerSystemTime, StopTimerSystemTime, timer_alarm_insert and 2 more.
+ */
 extern int DIntr(void);
 extern void EIntr(void);
 extern void memset(void *, int, int);

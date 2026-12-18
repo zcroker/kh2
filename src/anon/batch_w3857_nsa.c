@@ -1,3 +1,12 @@
+/*
+ * System overview: small file for func_00203400, ryj_shipoly_bone_build (ryj_shipoly_bone_build:
+ *   particle trail update (sibling of 00201d60 in batch_w3853b_nsa.c). C, -fno-strict-aliasing. i
+ *   is reused as the count passed to ryj_shipoly_bone_spline_solve (gives i its s1 priority, as in
+ *   the sibling)), probably kept apart from its neighbours because it needs its own compile options
+ *   (see the file name suffix).
+ * 2 functions are built from this file.
+ * Functions: func_00203400, ryj_shipoly_bone_build.
+ */
 // ryj_shipoly_bone_build: particle trail update (sibling of 00201d60 in batch_w3853b_nsa.c). C, -fno-strict-aliasing.
 // i is reused as the count passed to ryj_shipoly_bone_spline_solve (gives i its s1 priority, as in the sibling).
 // Partial asm: "+r" on c keeps the step = c register copy, as in the sibling (pure C: 1 line, move t1,zero).

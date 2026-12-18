@@ -1,6 +1,9 @@
 /* bsearch.c: newlib libc (libc/stdlib/bsearch.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x2fd248-0x2fd310. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. bsearch, Copyright (c) 1990 Jim Kingdon (public domain in newlib). */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: bsearch.
+ */
 #include "newlib.h"
 
 void *bsearch(const void *key, const void *base, size_t nmemb, size_t size,

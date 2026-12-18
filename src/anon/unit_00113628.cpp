@@ -1,3 +1,14 @@
+/*
+ * System overview: Functions of kn::FriendPersonality.
+ * Functions: kn::FriendPersonality::dtor_base, kn::FriendPersonality::deletingDtor,
+ *   kn::FriendPersonality::getActionTable, kn::FriendPersonality::getHopParamNum,
+ *   kn::FriendPersonality::getActionTblSize, kn::FriendPersonality::FriendPersonality,
+ *   kn::FriendPersonality::FriendPersonality_base, kn::FriendPersonality::setObj,
+ *   kn::FriendPersonality::getHopParam, kn::FriendPersonality::idle and 7 more.
+ * Uses: kn::Friend, YS::OBJ, kn::FriendSaveRam, get_bit3_of_field2940, kn_friend_choose_action,
+ *   kn_friend_can_attack_target, kn_friend_check_action_conditions.
+ * Struct layouts: src/anon/unit_00113628_structs.hpp.
+ */
 // Linked unit 0x00113628-0x00113fb0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

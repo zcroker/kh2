@@ -1,3 +1,14 @@
+/*
+ * System overview: Game file 0x2f17e0-0x2f1a68: the "70landing.bar" archive (loaded by name,
+ *   entries looked up by kind) and small helpers that start, check and stop ryj effects held in a
+ *   handle slot.
+ * Classes: YS::LANDING (4), YS::SINGLETON_EFFECT (3).
+ * Functions: YS::LANDING::GetList, YS::LANDING::GetSqd, YS::LANDING::Init,
+ *   YS::LANDING::ReadRequest, YS::SINGLETON_EFFECT::loop_end, YS::SINGLETON_EFFECT::loop_end_kill,
+ *   YS::SINGLETON_EFFECT::start_bind, ryj_effect_slot_clear_if_dead, func_002f1850, func_002f18c8
+ *   and 2 more.
+ * Uses: YS::OBJ, ryj::EFFECT, bar_find_nth.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/areadata.h"
 

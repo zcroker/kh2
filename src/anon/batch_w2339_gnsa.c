@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for megabirth_model_calc (plain C (partMng family)), probably kept
+ *   apart from its neighbours because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: megabirth_model_calc.
+ */
 #include "../common/types.h"
 
 /* Plain C (partMng family), built with -g and without strict aliasing (-g makes no difference here).

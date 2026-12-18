@@ -1,3 +1,14 @@
+/*
+ * System overview: Functions of Ti::MGHachimitsuPlayer.
+ * Functions: Ti::MGHachimitsuPlayer::MGHachimitsuPlayer,
+ *   Ti::MGHachimitsuPlayer::MGHachimitsuPlayer_2, Ti::MGHachimitsuPlayer::_OVR_pre_exec,
+ *   Ti::MGHachimitsuPlayer::_OVR_initialize, func_002d9ad8, func_002d9c10, func_002d9e00,
+ *   func_002d9f10.
+ * Uses: YS::OBJ, Ti::MGHachimitsuPlayer, Ti::MGHachimitsu, Ti::MGPlayer, Ti::MGHachimitsuGopher,
+ *   dk_vsync_func_frame_time, fmatrix_set_identity, is_field340_eq14,
+ *   ti_mg_hachimitsu_player_vtable.
+ * Struct layouts: src/anon/unit_002d96d8_structs.hpp.
+ */
 // Linked unit 0x002d96d8-0x002d9f10 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

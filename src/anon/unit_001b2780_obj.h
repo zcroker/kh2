@@ -1,3 +1,11 @@
+/*
+ * System overview (header): Object layouts seen through raw offsets in unit_001b2780.cpp (carpet
+ *   actions, BTLNPC/PIERROT, YS::LIMIT, CHANGEIN, CHANGEFORM). Only the fields this unit touches
+ *   are named; the rest is padding.
+ * Used by: src/anon/unit_001b2780.cpp.
+ * Types: YsU1bObj, YsLimitData, YsLimitPax, YsLimitCount, YsLimit, YsChangeIn, YsChangeForm,
+ *   YsOccEntry, YsOccHdr, YsU1bSeRef, YsU1bObjData, YsU1bExpData and 6 more.
+ */
 #pragma once
 // Object layouts seen through raw offsets in unit_001b2780.cpp (carpet actions, BTLNPC/PIERROT,
 // YS::LIMIT, CHANGEIN, CHANGEFORM). Only the fields this unit touches are named; the rest is padding.

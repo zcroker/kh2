@@ -1,3 +1,9 @@
+/*
+ * System overview: Was whole asm). Projected sprite/quad -> GIF packet: two edge widths from the
+ *   camera, 8 corners, colour scale + clamp, ST/RGBA/XYZ2 vertices, DMA kick. Plain C.
+ * Functions: pppRyjDrawDrawKekoto.
+ * Uses: ppp_cur_pobj, ppp_data_header, ppp_proj_matrix, ppp_view_matrix.
+ */
 // Linked unit 0x00209328-0x00209d68 (was whole asm). Projected sprite/quad -> GIF packet:
 // two edge widths from the camera, 8 corners, colour scale + clamp, ST/RGBA/XYZ2 vertices, DMA kick.
 // Plain C. The perspective path calls func_002f3f40 once per iw[] in an if/else; cross-jumping merges the

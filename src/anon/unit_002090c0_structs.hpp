@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_002090c0.cpp (pppRyjMegaBirthModel
+ *   work area).
+ * Used by: src/anon/unit_002090c0.cpp.
+ * Types: EmH.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_002090c0.cpp (pppRyjMegaBirthModel work area).
 #include <stddef.h>

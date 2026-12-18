@@ -1,3 +1,13 @@
+/*
+ * System overview: Worldmap::CloseUpCamera (C2/C1 ctor, update, D2/D1/D0, start, end), the static
+ *   init of its two angles and the _GLOBAL__I_ stub.
+ * Classes: worldmap::CloseUpCamera (3).
+ * Functions: worldmap::CloseUpCamera::end, worldmap::CloseUpCamera::CloseUpCamera,
+ *   worldmap::CloseUpCamera::dtor_delete, func_002cac58, func_002cb070, func_002cb090,
+ *   func_002cb0a8, func_002cb0e8.
+ * Uses: worldmap::CameraManager, worldmap::Camera, YS::TARGET, worldmap::CloseUpCamera, kn,
+ *   to_161f48_arg1, worldmap_camera_vtable, worldmap_close_up_camera_vtable.
+ */
 // Linked unit 0x2cac58-0x2cb200: worldmap::CloseUpCamera (C2/C1 ctor, update, D2/D1/D0, start, end),
 // the static init of its two angles and the _GLOBAL__I_ stub. The vtable (0x361e60), the instance
 // pointer (0x361e50) and the angles (.bss 0x1e2be10) stay retail data.

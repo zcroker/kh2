@@ -6,6 +6,9 @@
  * Linked unit (linked_units.tsv): a part of the object, compiled as one file. Its .data (0x3660c8, 0x3660cc)
  * stays outside with the whole-asm function, reached by name. Partial inline asm only where the original is
  * hand-written: sync after the INTC_STAT writes and the nop in the poll loop (asm_review.tsv). */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: tty_ready_flag_reset, vsync_wait_intc.
+ */
 typedef unsigned int u32;
 extern int DIntr(void);
 extern int EIntr(void);

@@ -6,6 +6,10 @@
  * Copyright (c) 1990 The Regents of the University of California. All rights reserved.
  * This code is derived from software contributed to Berkeley by Chris Torek. Redistribution and use in source
  * and binary forms, with or without modification, are permitted under the BSD license (see COPYING.NEWLIB). */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   __sbprintf, __sprint, _vfprintf_r, cvt, exponent, vfprintf.
+ */
 #include "local.h"
 #include <stdarg.h>
 asm("__mb_cur_max = D_003660b4");

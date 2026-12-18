@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Layouts seen through raw offsets in unit_001664c0.cpp. Unclear fields
+ *   are named by offset. The status object at +0x48c (hp/max_hp/mp/max_mp) and its flags at +0x7f8
+ *   reuse FrObj/YsSheet from unit_0010f338_structs.hpp.
+ * Used by: src/anon/unit_001664c0.cpp.
+ * Types: GsRect166, ImgHdr166, ImgFile166, Fade4240, Once167228.
+ */
 // Layouts seen through raw offsets in unit_001664c0.cpp. Unclear fields are named by offset.
 // The status object at +0x48c (hp/max_hp/mp/max_mp) and its flags at +0x7f8 reuse FrObj/YsSheet
 // from unit_0010f338_structs.hpp.

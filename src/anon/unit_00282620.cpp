@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::ItemInfo.
+ * Functions: Tz::ItemInfo::AddKnowItemInfo, Tz::ItemInfo::CalcEquipMax,
+ *   Tz::ItemInfo::MakeCommandMsg, Tz::ItemInfo::MakeMsgTbl, Tz::ItemInfo::MakeStockMsg,
+ *   get_indexed_word.
+ * Uses: YS::MESSAGE, Tz::ItemInfo, YS::COMMAND_ELEM, YS::ITEM_TABLE, YS::ITEM,
+ *   cmcomm_item_font_icon, item_info_clear_table.
+ */
 // Linked unit 0x00282620-0x00282b00 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_00282c68_structs.hpp"

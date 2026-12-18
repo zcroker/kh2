@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::CampMenu.
+ * Functions: Tz::CampMenu::Init.
+ * Uses: Tz::MenuSound, Tz::CampMenu, Tz::MenuBase, Tz::MenuCommon, Tz::MenuCursor,
+ *   campmenu_find_entry, campmenu_saved_priority, tz_menu_priority.
+ */
 // Linked unit 0x00252fe8-0x002530c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

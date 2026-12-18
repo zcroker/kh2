@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of Tz::CmCustom.
+ * Functions: Tz::CmCustom::Command2Item, Tz::CmCustom::MakeItemMess, ttarget0_002713c8,
+ *   cmcustom_copy_table_message.
+ * Uses: YS::MESSAGE, Tz::CmCustom, YS::COMMAND_ELEM, YS::ITEM_TABLE, YS::ITEM, camp_menu_list_sel,
+ *   cm_custom_work, cmcomm_item_font_icon, cmcustom_get_type_table.
+ */
 // Linked unit 0x002713c8-0x00271900 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/menu_sound.hpp"

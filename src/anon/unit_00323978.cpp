@@ -1,3 +1,13 @@
+/*
+ * System overview: Linkonce (template) copies of game code that the linker gathered after the
+ *   toolchain libraries.
+ * Classes: Tz::LaySeq (2), Tz::HelpGra (2), Tz::LightCur (2), dk::Sprite (2), Tz::LaySeqMess (2).
+ * Functions: Tz::LaySeq::dtor, Tz::HelpGra::dtor, Tz::LightCur::dtor, dk::Sprite::dtor_4,
+ *   Tz::LaySeqMess::dtor, Tz::LaySeq::dtor_delete, Tz::HelpGra::dtor_delete,
+ *   Tz::LightCur::dtor_delete, dk::Sprite::dtor_delete_3, Tz::LaySeqMess::dtor_delete and 6 more.
+ * Uses: ErrorRaise, dk_obj2d_heap, dk_obj2d_vtable, dk_sprite_message_vtable.
+ * Struct layouts: src/anon/unit_00323978_structs.hpp.
+ */
 // Linked unit 0x00323978: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"

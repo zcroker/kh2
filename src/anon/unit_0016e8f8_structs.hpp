@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_0016e8f8.cpp (YS::CACHE_BUFF
+ *   header list).
+ * Used by: src/anon/unit_0016e8f8.cpp.
+ * Types: YsCacheHeader.
+ */
 // Struct layouts used by src/anon/unit_0016e8f8.cpp (YS::CACHE_BUFF header list).
 #ifndef UNIT_0016E8F8_STRUCTS_HPP
 #define UNIT_0016E8F8_STRUCTS_HPP

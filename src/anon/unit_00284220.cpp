@@ -1,3 +1,12 @@
+/*
+ * System overview: 0x284088 was whole asm.
+ * Classes: Tz::Ending (7).
+ * Functions: Tz::Ending::Control, Tz::Ending::LeaveAll, Tz::Ending::LoopAll, Tz::Ending::Setup,
+ *   Tz::Ending::SoundBufferFree, Tz::Ending::SoundSetup, Tz::Ending::isExistAll,
+ *   ending_leave_all_if_exist, func_00284738, func_00284088 and 2 more.
+ * Uses: Tz::Ending, Tz::Select, YS::MESSAGE, MENU, TASK_MANAGER, dk_obj2d_heap,
+ *   dk_obj2d_is_registered, dk_obj2d_vtable, dk_sprite_message_vtable.
+ */
 // Linked unit 0x00284088-0x00285070 (0x284088 was whole asm; one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

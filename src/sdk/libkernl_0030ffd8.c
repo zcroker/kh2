@@ -3,6 +3,9 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: iAllocTimerCounter.
+ */
 typedef struct Blk_w30ffd8 {
     struct Blk_w30ffd8 *next;
     int x4;

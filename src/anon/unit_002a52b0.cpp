@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::JmBattle.
+ * Functions: Tz::JmBattle::CtrlTop.
+ * Uses: Tz::Jiminy, Tz::JmBattle, Tz::JmCollection, Tz::MenuBase, Tz::SelHist, global_zero_4dwords,
+ *   jiminy_list_sel, menu_pad_mask_add, select_update_input.
+ */
 // Linked unit 0x002a52b0-0x002a5590.
 #include "../common/types.h"
 

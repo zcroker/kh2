@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::McSys.
+ * Functions: Tz::McSys::InitKH2_2, Tz::McSys::McSys, Tz::McSys::isGameClearKH2,
+ *   Tz::McSys::randomize_buffer, Tz::McSys::dtor, Tz::McSys::Update, Tz::McSys::InitKH2,
+ *   Tz::McSys::SetGameClear, Tz::McSys::randomize_tail, Tz::McSys::isEnableDataKH2 and 5 more.
+ * Uses: SysDataKH2, SysDataCOM, Tz::McSys, kn, save_header_kh2s_update,
+ *   save_header_kh2s_merge_words.
+ */
 // Linked unit 0x00241f98-0x002422b8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

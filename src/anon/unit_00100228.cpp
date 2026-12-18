@@ -1,3 +1,7 @@
+/*
+ * System overview: Probably standalone helpers: align_and_zero_fill.
+ * Functions: align_and_zero_fill.
+ */
 // Linked unit 0x00100228-0x001002a0.
 #include "../common/types.h"
 

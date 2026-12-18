@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct views used by unit_002c9998 (dk::WM_GLANDING_INFO, 0x2590
+ *   bytes). Only the fields this unit touches are named; the rest is padding.
+ * Used by: src/anon/unit_002c9998.cpp.
+ * Types: DkWmGlandingInfo, DkObj2dHeap.
+ */
 #pragma once
 // Struct views used by unit_002c9998 (dk::WM_GLANDING_INFO, 0x2590 bytes).
 // Only the fields this unit touches are named; the rest is padding.

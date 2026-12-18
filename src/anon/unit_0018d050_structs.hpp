@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Battle object as seen by YS::ATTACK (attack owner / attack target).
+ * Used by: src/anon/unit_0018d050.cpp.
+ * Types: YsAtkBtlObj, YsAtkInfo, YsAtkDamage, YsAtkHitData, YsAtkHit, YsAttack, YsAttackCheckTimer,
+ *   YsAttackCheck, YsComboParam.
+ */
 #ifndef UNIT_0018D050_STRUCTS_HPP
 #define UNIT_0018D050_STRUCTS_HPP
 #include "../common/types.h"

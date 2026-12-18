@@ -5,6 +5,9 @@
  * this project's MIT License.
  * Each alarm callback runs with the $gp it was registered with: one inline hardware line loads it
  * (lw $28,gp), and the handler ends with sync; ei (owner ruling 2026-12-18, SDK only). */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: timer_intc_handler.
+ */
 typedef unsigned long u_long;
 typedef struct Alarm {
     struct Alarm *next;

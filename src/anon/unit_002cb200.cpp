@@ -1,3 +1,11 @@
+/*
+ * System overview: Dk::WM_GUMI (a YS::WORLDPOINT object on the world map).
+ * Classes: dk::WM_GUMI (2), dk::WM_LANDING_LIST (1).
+ * Functions: dk_wm_gumi_noop, dk::WM_GUMI::showCheck, dk::WM_GUMI::WM_GUMI,
+ *   dk::WM_LANDING_LIST::createLandingList, func_002cb378, func_002cb478, func_002cb528.
+ * Uses: dk::WM_OBJ, YS::LANDING, YS::WORLDPOINT, YS::OBJ, table_entry_ptr_b, dk_wm_gumi_vtable,
+ *   worldpoint_get_state.
+ */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"

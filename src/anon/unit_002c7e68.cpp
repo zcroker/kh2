@@ -1,3 +1,15 @@
+/*
+ * System overview: World map landing info window (dk::WM_LANDING_INFO), second part: D2/D1/D0 dtors
+ *   to the end of the file. The first part (unit_002c6eb8.cpp).
+ * Classes: dk::WM_LANDING_INFO (9).
+ * Functions: dk::WM_LANDING_INFO::exit, dk::WM_LANDING_INFO::destroy, dk::WM_LANDING_INFO::dtor,
+ *   dk::WM_LANDING_INFO::dtor_base, dk::WM_LANDING_INFO::dtor_delete,
+ *   dk::WM_LANDING_INFO::leave_req, dk::WM_LANDING_INFO::setupKey, dk::WM_LANDING_INFO::start,
+ *   dk::WM_LANDING_INFO::update, halfword_375540_b and 2 more.
+ * Uses: worldmap::Key, YI::IMAGE_FREEZE, YI::LAYOUT, YI::IMAGE_CACHE, dk::Obj2D,
+ *   dk_obj2d_is_registered, dk_obj2d_vtable, dk_sprite_set_parent, dk_sprite_vtable.
+ * Struct layouts: src/anon/unit_002c7e68_structs.hpp.
+ */
 // Linked unit 0x2c7e68-0x2c87f8: world map landing info window (dk::WM_LANDING_INFO), second part:
 // D2/D1/D0 dtors to the end of the file. The first part (unit_002c6eb8.cpp) needs -fno-strict-aliasing,
 // this part needs strict aliasing (vptr store before the handle load in the dtors).

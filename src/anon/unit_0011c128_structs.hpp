@@ -1,3 +1,11 @@
+/*
+ * System overview (header): Field layouts used by src/anon/unit_0011c128.cpp (kn::ModelObj,
+ *   kn::Model, kn::IKAdjust). Only the fields seen in that file are named; the rest is padding.
+ *   Sizes are the known minimum.
+ * Used by: src/anon/unit_0011c128.cpp.
+ * Types: KnModelObj, KnDataNode, KnModel, KnIKAdjust, KnHrcBone, KnModelPart, KnModelHeader,
+ *   KnDrawArg.
+ */
 // Field layouts used by src/anon/unit_0011c128.cpp (kn::ModelObj, kn::Model, kn::IKAdjust).
 // Only the fields seen in that file are named; the rest is padding. Sizes are the known minimum.
 #ifndef UNIT_0011C128_STRUCTS_HPP

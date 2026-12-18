@@ -1,3 +1,11 @@
+/*
+ * System overview: Probably standalone helpers: KeThBP_Init, KeThBP_Quit, KeThCp_AddBp, KeThCp_Draw
+ *   and 5 more.
+ * Functions: KeThBP_Init, KeThBP_Quit, KeThCp_AddBp, KeThCp_Draw, KeThCp_Update, KeThCp_Init,
+ *   pop_free_node, KeThResHd_Init, ke_thbp_list_quit_all.
+ * Uses: KeThBP_Update, KeVu0CopyVecXYZ, KeThBP_Quit, list_set_flag_clear.
+ * Struct layouts: src/anon/unit_00221e28_structs.hpp.
+ */
 // Linked unit 0x00221e28-0x002223f0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

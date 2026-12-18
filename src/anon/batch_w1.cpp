@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for func_00366db0, probably kept apart from its neighbours because it
+ *   needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: func_00366db0.
+ */
 #include "../common/types.h"
 
 extern "C" {

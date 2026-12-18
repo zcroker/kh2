@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_002eaa68.cpp (Ts::ACTION_DICE).
+ * Used by: src/anon/unit_002eaa68.cpp.
+ * Types: TsDiceParam.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_002eaa68.cpp (Ts::ACTION_DICE).
 #include "../common/types.h"

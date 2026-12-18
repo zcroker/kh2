@@ -1,6 +1,10 @@
 /* callocr.c: newlib libc (libc/stdlib/callocr.c = mallocr.c with DEFINE_CALLOC), the copy the game links from
  * the toolchain's libc.a. Linked unit 0x304fb0-0x305068. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. Doug Lea's malloc, public domain. */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _calloc_r.
+ */
 #include "newlib.h"
 void *_malloc_r(struct _reent *, size_t);
 void *memset(void *, int, size_t);

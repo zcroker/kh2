@@ -3,6 +3,10 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: isifcmd_set_dma, sceSifExitCmd, sceSifGetSreg,
+ *   sceSifInitCmd, sifcmd_set_dma, sifcmd_set_dma_with_tail.
+ */
 typedef unsigned int u_int;
 extern int DIntr(void);
 extern int EIntr(void);

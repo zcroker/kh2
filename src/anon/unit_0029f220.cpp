@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::JmAnsem.
+ * Functions: Tz::JmAnsem::CtrlTop, Tz::JmAnsem::SetupInfo.
+ * Uses: Tz::Jiminy, Tz::Select, Tz::JmAnsem, Tz::ScrollBar, YS::MESSAGE, global_zero_4dwords,
+ *   jiminy_item_image, jiminy_item_seq, jiminy_layout.
+ */
 // Linked unit 0x0029f220-0x0029f938.
 #include "../common/types.h"
 

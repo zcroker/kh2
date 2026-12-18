@@ -1,3 +1,9 @@
+/*
+ * System overview (header): struct layouts used by src/anon/unit_002c4ca8.cpp,
+ *   src/anon/unit_0011a660.cpp, src/anon/unit_002588e8.cpp.
+ * Types: Obj0015de58, Vt0015de58, Obj001537f8, Vt001537f8, ObjCommon_001050c8, VtCommon_001050c8,
+ *   Obj001502e8, Vt001502e8, Obj00152498, Vt_001a07b0, V4_222a00, VObj_00173270 and 11 more.
+ */
 #pragma once
 
 #include "../common/types.h"

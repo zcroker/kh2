@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by unit_002d96d8.cpp (Ti::MGHachimitsuPlayer, Pooh
+ *   honey minigame).
+ * Used by: src/anon/unit_002d96d8.cpp.
+ * Types: HachiGame, HachiPlayer.
+ */
 #ifndef UNIT_002D96D8_STRUCTS_HPP
 #define UNIT_002D96D8_STRUCTS_HPP
 // Data layouts used by unit_002d96d8.cpp (Ti::MGHachimitsuPlayer, Pooh honey minigame).

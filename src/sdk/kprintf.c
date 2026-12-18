@@ -4,6 +4,11 @@
  * PS2 runtime libraries that the game links. That code is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv). Output goes to the SIO port, the Deci2 console (a 128-byte line
  * buffer) or a string; kprintf_vformat is the formatter, kprintf_put_double its %e/%f helper. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kprintf_out_deci2, kprintf_out_sio,
+ *   kprintf_put_double, kprintf_sub_format, kprintf_vformat, scePrintf, sceSnprintf, sceVprintf and
+ *   2 more.
+ */
 typedef char *va_list;
 /* gcc 2.9 EABI va-mips.h va_start: register save area starts below the incoming args */
 #define va_start(v,l) (v = (va_list)__builtin_next_arg(l) - (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0))

@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::MenuItem, Tz::ScrollBar.
+ * Functions: Tz::MenuItem::init, Tz::MenuItem::start, Tz::MenuItem::start_2, Tz::ScrollBar::SetMax,
+ *   Tz::MenuItem::update, menuitem_alloc_from_pool, obj2d_leave_checked, func_0028c120,
+ *   func_0028c380, func_0028c5d8 and 2 more.
+ * Uses: Tz::MenuBase, dk::SpriteMessage, dk::Sprite, YI::IMAGE_CACHE, YS::MESSAGE,
+ *   dk_obj2d_is_registered, dk_sprite_vtable, dpcmp, fptodp.
+ */
 // Linked unit 0x0028bfc0-0x0028c878 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

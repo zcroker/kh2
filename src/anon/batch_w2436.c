@@ -1,3 +1,11 @@
+/*
+ * System overview: small file for dk::OctCollFile::matchPolygonKind (flag test by kind. A linked
+ *   unit: the switch's jump table is its .rodata at 0x36aefc (in the original it sits at the end of
+ *   unit_00141458's .rodata)), probably kept apart from its neighbours because it needs its own
+ *   compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Classes touched: dk::OctCollFile (1).
+ */
 #include "../common/types.h"
 
 /* 0031b940: flag test by kind. A linked unit: the switch's jump table is its .rodata at 0x36aefc (in

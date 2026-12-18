@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by unit_002b0950.cpp (Tz::JmPuzzle).
+ * Used by: src/anon/unit_002b0950.cpp.
+ * Types: JmItemEntry.
+ */
 #ifndef UNIT_002B0950_STRUCTS_HPP
 #define UNIT_002B0950_STRUCTS_HPP
 // Struct views used by unit_002b0950.cpp (Tz::JmPuzzle).

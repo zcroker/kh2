@@ -1,3 +1,10 @@
+/*
+ * System overview: auto-generated collection file of short functions from different systems,
+ *   grouped by build options rather than by system.
+ * Not in the current build list (no object file is made from it); 88 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Classes touched: dk::GAUGE (1), dk::Timer (1), sa::EVENT (1).
+ */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"
 

@@ -1,3 +1,11 @@
+/*
+ * System overview: auto-generated collection file of short functions from different systems,
+ *   grouped by build options rather than by system.
+ * Not in the current build list (no object file is made from it); 59 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: addr_D_00347e60, addr_D_00347f98, addr_D_0034e8b8, addr_D_0034ee08, addr_D_003503e0,
+ *   addr_D_00350e48, addr_D_00350e60.
+ */
 #include "../common/types.h"
 #include "../tozawa/menu_sound.hpp"
 

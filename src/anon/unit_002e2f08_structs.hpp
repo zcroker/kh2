@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_002e2f08.cpp (Ti::MGUnitSeq,
+ *   Ti::MapPathOpt, Ti path traps).
+ * Used by: src/anon/unit_002e2f08.cpp.
+ * Types: TiSeqFileHdr.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_002e2f08.cpp (Ti::MGUnitSeq, Ti::MapPathOpt, Ti path traps).
 #include <stddef.h>

@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of Tz::JmPuzzle.
+ * Functions: Tz::JmPuzzle::Control, Tz::JmPuzzle::CtrlTop, Tz::JmPuzzle::Exit,
+ *   Tz::JmPuzzle::SetupTop, Tz::JmPuzzle::FadeOutAll, jmpuzzle_leave_on_puzzle_mode.
+ * Uses: Tz::JmPuzzle, Tz::Jiminy, Tz::Select, Tz::SelHist, Tz::JmTreasure, dk_obj2d_vtable,
+ *   dk_sprite_vtable, global_zero_4dwords, jiminy_item_image.
+ */
 // Linked unit 0x002aeba0-0x002af418 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"

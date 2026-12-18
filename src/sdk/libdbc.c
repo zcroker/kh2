@@ -4,6 +4,11 @@
  * Linked unit (linked_units.tsv): the whole object is compiled as one file. Its strings are .rodata
  * at 0x376840; its globals (0x363d10, 0x1e2d980-0x1e2fe48) stay retail data and are declared extern.
  * Some globals are seen with several struct types; those use asm-label aliases of the same symbol. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libdbc: dbc_debug_printf, dbc_get_port_connection,
+ *   dbc_get_work_addr, dbc_rpc_131d_request, sceDbcCreateSocket, sceDbcDeleteSocket, sceDbcEnd,
+ *   sceDbcGetDepNumber and 11 more.
+ */
 typedef struct {
     int command;
     void *buff;

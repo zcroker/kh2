@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of Tz::CMenuHelp, Tz::CmItem, Tz::ItemGet.
+ * Functions: Tz::CMenuHelp::Create_2, Tz::CMenuHelp::FadeOut, Tz::CMenuHelp::Init,
+ *   Tz::CMenuHelp::isExist, Tz::CmItem::GetItemInfo, Tz::CmItem::SelCheck,
+ *   Tz::CmItem::UpdateTopSelActive, Tz::CmItem::UseItem, Tz::ItemGet::Init,
+ *   Tz::ItemGet::PauseThread and 23 more.
+ * Uses: Tz::CmItem, Tz::LaySeqMess, Tz::CMenuHelp, Tz::ItemGet, YS::ITEM, dk_obj2d_is_registered,
+ *   camp_menu_lay, cm_top_party_info, cmenu_help_image.
+ * Struct layouts: src/anon/unit_002632d0_structs.hpp.
+ */
 // Linked unit 0x002632d0-0x00263ee0 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/cmenu_item.hpp"
 #include "../tozawa/cmenu_slbase.hpp"

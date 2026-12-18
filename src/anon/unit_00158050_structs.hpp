@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Field layouts for the dk gauge parts in unit_00158050.cpp
+ *   (dk::GAUGE_ONE, dk::GAUGE_PARTY). Only offsets seen in that file are named; names say how the
+ *   code uses a field.
+ * Used by: src/anon/unit_00158050.cpp.
+ * Types: DkGaugeOneLayout, DkGaugePartyLayout.
+ */
 #pragma once
 // Field layouts for the dk gauge parts in unit_00158050.cpp (dk::GAUGE_ONE, dk::GAUGE_PARTY).
 // Only offsets seen in that file are named; names say how the code uses a field.

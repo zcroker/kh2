@@ -1,3 +1,8 @@
+/*
+ * System overview (header): struct layouts used by src/anon/unit_002c4ca8.cpp,
+ *   src/anon/unit_0011a660.cpp, src/anon/unit_002588e8.cpp.
+ * Types: Auto80_199QueueCopy.
+ */
 #pragma once
 
 #include "../common/types.h"

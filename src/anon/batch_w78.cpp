@@ -1,3 +1,11 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system.
+ * Not in the current build list (no object file is made from it); 19 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: ppp_cur_pobj, func_002a9d68, vsub, vadd, vnormalize, vlength, next, inRange,
+ *   w78_assert, w78_scale and 1 more.
+ */
 #include "../common/types.h"
 struct W78Vec {
     f32 x, y, z, w;

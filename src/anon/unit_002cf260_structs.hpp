@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Field layout of Ti::MGObj (minigame object, 0xb20 bytes = AllocR(2848))
+ *   as used in unit_002cf260.cpp.
+ * Used by: src/anon/unit_002cf260.cpp.
+ * Types: MGObjFields, MGOClampCam, MGOCamTask, MGOCamSrc, MGZoneObj, MGZoneEntry.
+ */
 #pragma once
 // Field layout of Ti::MGObj (minigame object, 0xb20 bytes = AllocR(2848)) as used in unit_002cf260.cpp.
 #include "../common/types.h"

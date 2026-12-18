@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of Tz::CmTutorial, Tz::ItemInfo, Tz::SelHist.
+ * Functions: Tz::CmTutorial::CreateGra, Tz::CmTutorial::CreateList, Tz::CmTutorial::Ctrl,
+ *   Tz::CmTutorial::GetDrawList, Tz::CmTutorial::Init, Tz::CmTutorial::UpdateSram,
+ *   Tz::CmTutorial::isDrawType, Tz::CmTutorial::isNewGet, Tz::ItemInfo::MakeEmptyMsg,
+ *   Tz::ItemInfo::SortItemInfo and 18 more.
+ * Uses: YS::MESSAGE, dk::Obj2D, dk::Sprite, Tz::CmTutorial, Tz, ErrorRaise, dk_obj2d_is_registered,
+ *   cmtutorial_fade_out_page, memset.
+ * Struct layouts: src/anon/unit_00282c68_structs.hpp.
+ */
 // Linked unit 0x00282c68-0x00283eb8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/gumi_pause.hpp"

@@ -4,6 +4,10 @@
  * built with ee-gcc 3.2 -O2 -G0 -fno-builtin. Callees outside these units are bound to their game addresses with
  * asm aliases (`asm("raise = raise");`), so the plain newlib names stay in the source.
  * Third-party code notice: newlib is not covered by this project's MIT License; see each file's notice. */
+/*
+ * System overview: newlib libc rebuild, shared header: declarations and macros used by the files
+ *   next to it.
+ */
 #ifndef KH2_NEWLIB_H
 #define KH2_NEWLIB_H
 typedef unsigned int size_t;

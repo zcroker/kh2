@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::ItemInfo.
+ * Functions: Tz::ItemInfo::SetEquip.
+ * Uses: Tz::ItemInfo, find_halfword_index.
+ */
 // Linked unit 0x002823b0-0x00282620 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/gumi_pause.hpp"

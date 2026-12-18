@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::SimpleStat.
+ * Functions: Tz::SimpleStat::Leave, func_0027e6e0.
+ * Uses: dk_obj2d_is_registered, simple_stat_sprite, simple_stat_work.
+ */
 // Linked unit 0x0027e6e0-0x0027e920 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"

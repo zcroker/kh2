@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for megabirth_filter_update, probably kept apart from its neighbours
+ *   because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: megabirth_filter_update.
+ */
 #include "../common/types.h"
 // Built with -fno-strict-aliasing -fmove-all-movables (_nsamam).
 

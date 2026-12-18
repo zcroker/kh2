@@ -1,5 +1,9 @@
 /* findfp.c: newlib libc (libc/stdio/findfp.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x302c28-0x302e90 (std, __sfmoreglue, __sfp, _cleanup_r, _cleanup, __sinit). Third-party code notice: rebuilt to match; not covered by this project's MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   __sfmoreglue, __sfp, __sinit, _cleanup, _cleanup_r, std.
+ */
 #define KH2_DEFINES_SINIT
 #include "local.h"
 asm("__swrite = func_00304e48");

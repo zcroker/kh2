@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by unit_002bb8b0.cpp (SE3D / SOUND sound-effect
+ *   nodes).
+ * Used by: src/anon/unit_002bb8b0.cpp.
+ * Types: Se3dNode.
+ */
 #ifndef UNIT_002BB8B0_STRUCTS_HPP
 #define UNIT_002BB8B0_STRUCTS_HPP
 // Data layouts used by unit_002bb8b0.cpp (SE3D / SOUND sound-effect nodes).

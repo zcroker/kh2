@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Layouts seen through raw offsets in unit_002d4548.cpp (Ti::MGOarashi
+ *   minigame objects).
+ * Used by: src/anon/unit_002d4548.cpp.
+ * Types: MGOPlayerInfo, MGOPlayer, MGOPiglet, MGOPo, MGOConfig, MGOAnyObj, MGOArashi, MGOCollision,
+ *   MGOPrize, MGOGimObj.
+ */
 #pragma once
 // Layouts seen through raw offsets in unit_002d4548.cpp (Ti::MGOarashi minigame objects).
 #include "../common/types.h"

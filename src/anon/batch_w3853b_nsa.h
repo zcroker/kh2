@@ -1,3 +1,9 @@
+/*
+ * System overview (header): C views for the ppp "shipoly" trail program (batch_w3853b_nsa.c). The
+ *   ppp particle object is the same object as PppPObj in ../ryj/ppp_obj.h (C++ only); the offsets
+ *   named here agree with it.
+ * Used by: src/anon/batch_w3853b_nsa.c, src/anon/unit_00203408.c.
+ */
 #ifndef BATCH_W3853B_NSA_H
 #define BATCH_W3853B_NSA_H
 /* C views for the ppp "shipoly" trail program (batch_w3853b_nsa.c). The ppp particle object is the

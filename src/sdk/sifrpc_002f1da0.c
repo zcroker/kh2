@@ -4,6 +4,9 @@
  * the game links. It is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv, cc=ee-gcc2.96 -G8). The semaphore id rpc210_sema is small data, read
  * gp-relative (gp-0x1d20), as in sifrpc_002f1b48.c. */
+/*
+ * System overview: Sony PS2 SDK rebuild, library: rpc210_end_callback, rpc210_sync.
+ */
 typedef struct { int pad[9]; int serve; } ClientData;
 
 extern int SignalSema(int);

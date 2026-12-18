@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::CmGra, Tz::CmConfig, Tz::SimpleStat.
+ * Functions: Tz::CmConfig::ChgConfig, Tz::CmConfig::UpdateActive, Tz::SimpleStat::Create,
+ *   Tz::SimpleStat::Exit, Tz::SimpleStat::Init, Tz::CmGra::Exit, Tz::CmGra::Setup,
+ *   set_pair_globals, Tz::CmGra::GetData, cmconfig_leave_list and 14 more.
+ * Uses: Tz::SimpleStat, YI::VIBRATION, dk, dk::Obj2D, MENU, cmgra_control, cmtop_any_obj_exists,
+ *   operator delete[], camp_menu_lay.
+ */
 // Linked unit 0x0027d2e8-0x0027dee8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

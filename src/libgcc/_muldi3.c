@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, 64-bit integer arithmetic for a 32-bit target:
+ *   __muldi3.
+ */
 /* libgcc2.c _muldi3.o (gcc 3.2-ee-040921), 0x311aa0-0x311af0: __muldi3. Linked unit (linked_units.tsv). */
 typedef int SItype __attribute__((mode(SI)));
 typedef unsigned int USItype __attribute__((mode(SI)));

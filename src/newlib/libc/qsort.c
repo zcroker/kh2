@@ -4,6 +4,9 @@
  * Copyright (c) 1992, 1993 The Regents of the University of California. All rights reserved.
  * Redistribution and use in source and binary forms, with or without modification, are permitted under the
  * terms of the BSD license (see newlib's COPYING.NEWLIB). */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: qsort.
+ */
 #include "newlib.h"
 
 typedef int cmp_t(const void *, const void *);

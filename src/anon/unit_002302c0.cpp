@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of sa::EVENT.
+ * Functions: copy_floats_to_global, event_spline_list_add, event_spline_path_eval,
+ *   sa::EVENT::calcValue, sa::EVENT::calcValue_2, sa::EVENT::calcValue_enc,
+ *   sa::EVENT::calcValue_objDefault, sa::EVENT::objMoveTask, sa::EVENT::set_bin_seq_pos_move,
+ *   sa::EVENT::set_bin_spline_seq and 6 more.
+ * Uses: sa::EVENT, YS::OBJ, TASK, Tz, AREA, calc_rot_y_toward, event_spline_eval_segment,
+ *   obj_set_lerp_params, sa_event_camera_wk.
+ */
 // Linked unit 0x002302c0-0x00231500 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

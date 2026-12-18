@@ -3,6 +3,11 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: AllocTimerCounter, FreeTimerCounter,
+ *   GetTimerBaseTime, GetTimerCount, GetTimerUsedUnusedCounters, SetTimerCount, SetTimerHandler,
+ *   StartTimerCounter and 11 more.
+ */
 extern int DIntr(void);
 extern void EIntr(void);
 extern long iGetTimerSystemTime(void);

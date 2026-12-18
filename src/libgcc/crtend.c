@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, end-of-sections runtime stub:
+ *   __do_global_ctors_aux, call___do_global_ctors_aux.
+ */
 /* crtend.o: the CRT_END part of crtstuff.c (0x101ce0-0x101d50), a linked unit. It runs the
  * static constructors from the end of .ctors backwards. CRT_CALL_STATIC_FUNCTION puts the call
  * stub's jal in .init (0x319798, inside _init in src/anon/gcc_crt_init.s), so only the stub's

@@ -1,3 +1,8 @@
+/*
+ * System overview: Joint limit clamp 0x128040 own unit: it.
+ * Functions: kn_motion_apply_joint_limit.
+ * Uses: to_2f97c8.
+ */
 // Joint limit clamp 0x128040 (own unit: it needs -fno-rerun-loop-opt, which its neighbours do not take).
 // With a signed loop counter the soft-edge loop counts up as in retail only when loop.c does not run its
 // second pass (the second pass reverses it: li s0,2 / bgez). VU0 vector helpers are inline asm as in

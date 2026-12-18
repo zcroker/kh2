@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, shared header: declarations and macros used by the
+ *   files next to it.
+ */
 /* libgcc fp-bit.c / dp-bit.c (gcc 3.2-ee-040921): software floating point, shared by the linked
  * units src/libgcc/_*_df.c and _*_sf.c (one per libgcc.a object, like the original fine-grained
  * build). The EE build is little-endian (FLOAT_BIT_ORDER_MISMATCH: bitfields), uses the GOFAST

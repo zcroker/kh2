@@ -1,3 +1,9 @@
+/*
+ * System overview (header): One world row of the Jiminy treasure list (8 bytes, 15 of them at
+ *   0x1000).
+ * Used by: src/anon/unit_002a40c8.cpp.
+ * Types: TzJmTreasureWorld, TzJmTreasureWork.
+ */
 #ifndef UNIT_002A40C8_STRUCTS_HPP
 #define UNIT_002A40C8_STRUCTS_HPP
 #include "../common/types.h"

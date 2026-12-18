@@ -1,3 +1,12 @@
+/*
+ * System overview: YS::LIBRETTO (0x1b82d8-0x1b87a0): loads the libretto table for the current
+ *   language and runs its commands through a pool of eight slots.
+ * Classes: YS::LIBRETTO (9).
+ * Functions: YS::LIBRETTO::CodeParser, YS::LIBRETTO::Free, YS::LIBRETTO::get_entry_data,
+ *   YS::LIBRETTO::init, YS::LIBRETTO::Read, YS::LIBRETTO::exec, YS::LIBRETTO::make_filename,
+ *   YS::LIBRETTO::Init, YS::LIBRETTO::Ensure, libretto_slot_alloc and 1 more.
+ * Uses: TASK, YS::SIGNAL, dk::Fade, area_current, bar_find_nth, bsearch, index_pool_init8.
+ */
 #include "../common/types.h"
 
 // YS::LIBRETTO (0x1b82d8-0x1b87a0): loads the libretto table for the current language and

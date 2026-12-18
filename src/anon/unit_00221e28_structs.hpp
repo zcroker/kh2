@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Views of the KeTh* bullet-pool records used by unit_00221e28.cpp.
+ * Used by: src/anon/unit_00221e28.cpp.
+ * Types: KeThBpNode, KeThResHd, KeThCp.
+ */
 #pragma once
 // Views of the KeTh* bullet-pool records used by unit_00221e28.cpp.
 #include "../common/types.h"

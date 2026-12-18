@@ -1,3 +1,14 @@
+/*
+ * System overview: Dk::RectParamBase and the filled rectangle (0x14b150-0x14b518): the rectangle
+ *   parameter constructor (both clones), its setters and getters, the filled rectangle constructor
+ *   and its GS packet, and two UV helpers.
+ * Classes: dk::RectParamBase (6), dk::RectBase (1).
+ * Functions: dk::RectBase::createPacket, dk::RectParamBase::setWidthHeight,
+ *   dk::RectParamBase::setZ, dk::RectParamBase::setXY, dk::RectParamBase::setAlpha,
+ *   dk::RectParamBase::setColor, dk::RectParamBase::getXY, obj_init_fields_14b150,
+ *   rectbase_ctor_default, rectbase_init_packet and 5 more.
+ * Uses: dk::RectBase, dk_rect_param_base_vtable.
+ */
 #include "../common/types.h"
 
 // dk::RectParamBase and the filled rectangle (0x14b150-0x14b518): the rectangle parameter

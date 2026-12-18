@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layout of kn::Stitch (a kn::FriendPersonality subclass) as used in
+ *   unit_001178b8.cpp. ../naka/libkn/stitch.hpp declares the class without data members.
+ * Used by: src/anon/unit_001178b8.cpp.
+ * Types: KnStitch.
+ */
 #pragma once
 // Data layout of kn::Stitch (a kn::FriendPersonality subclass) as used in unit_001178b8.cpp.
 // ../naka/libkn/stitch.hpp declares the class without data members.

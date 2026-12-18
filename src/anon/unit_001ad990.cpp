@@ -1,3 +1,10 @@
+/*
+ * System overview: Fade value helpers (set target, step toward 0 or 1). .rodata at 0x36d7a4 (1.0f
+ *   only, 4-aligned), so this file ends before 0x1ada38.
+ * Classes: YS::FADE (2).
+ * Functions: YS::FADE::exec, YS::FADE::start.
+ * Uses: dk_vsync_func_frame_time.
+ */
 // Linked unit 0x1ad990-0x1ada38: fade value helpers (set target, step toward 0 or 1).
 // .rodata at 0x36d7a4 (1.0f only, 4-aligned), so this file ends before 0x1ada38.
 #include "../common/types.h"

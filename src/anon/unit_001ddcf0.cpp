@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of ryj::PAX, ryj::PAX::MANAGER.
+ * Functions: ryj::PAX::init, ryj::PAX::Setup, ryj::PAX::Shift, ryj::PAX::ExecTask,
+ *   ryj::PAX::kill_group, ryj::PAX::ReadRequest, effect_groups_prune_all,
+ *   ryj::PAX::WatchTaskFinalizer, ryj::PAX::unbind, ryj::PAX::~PAX and 24 more.
+ * Uses: ryj::EFFECT, ryj::PAX, ryj::PAX::MANAGER, ryj::EFFECT_DATA, GAME_MODE, getFieldMode,
+ *   list_unlink_node, getGumiBattleMode, effect_groups_prune_all.
+ * Struct layouts: src/anon/unit_001ddcf0_structs.hpp.
+ */
 // Linked unit 0x001ddcf0-0x001de9a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

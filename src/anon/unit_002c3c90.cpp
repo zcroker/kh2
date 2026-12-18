@@ -1,3 +1,12 @@
+/*
+ * System overview: Worldmap landing file, after the whole-asm 0x2c3638 and before the C function
+ *   0x2c44b8 (its own unit, src/anon/unit_002c44b8.c).
+ * Classes: dk::WM_LANDING (3), dk (1).
+ * Functions: dk::WM_LANDING::drawList, dk::WM_LANDING::select, dk::WM_LANDING::update,
+ *   dk::mitem_draw, func_002c3da0, func_002c4240, func_002c42f8.
+ * Uses: Tz::Select, dk::WM_LANDING, Tz::LightCur, Tz::MenuCursor, dk::Obj2D,
+ *   dk_obj2d_is_registered, select_update_input, wlds_find.
+ */
 // Linked unit 0x2c3c90-0x2c44b8: worldmap landing file, after the whole-asm 0x2c3638 and before
 // the C function 0x2c44b8 (its own unit, src/anon/unit_002c44b8.c).
 #include "../common/types.h"

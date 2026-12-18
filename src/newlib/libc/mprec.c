@@ -1,4 +1,8 @@
 /* Original license notice of newlib/libc/stdlib/mprec.c, retained as it requires: */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: _Balloc, _Bfree, __mcmp,
+ *   __mdiff, _b2d, _d2b, _hi0bits, _i2b and 9 more.
+ */
 /****************************************************************
  *
  * The author of this software is David M. Gay.

@@ -4,6 +4,10 @@
  * Linked unit (linked_units.tsv): the whole object is compiled as one file. Its .rodata (the sync
  * timeout string and the channel/env tables) is at 0x3767d0; its globals (channel table 0x363c90,
  * saved env 0x1e2d960) stay retail data and are declared extern. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libdma: sceDmaGetChan, dma_bzero, dma_spr_addr,
+ *   dma_wait_channel_stop, dma_wait_qwc, sceDmaGetEnv, sceDmaPause, sceDmaPutEnv and 11 more.
+ */
 typedef unsigned int u32;
 typedef unsigned int u_int;
 

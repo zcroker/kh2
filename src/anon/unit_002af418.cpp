@@ -1,3 +1,11 @@
+/*
+ * System overview: Tz__JmPuzzle__SetupSel: builds the ten list rows (two labels each), then counts
+ *   the flagged entries. Row flags: -G0 -g -fno-strict-aliasing.
+ * Classes: Tz::JmPuzzle (1).
+ * Functions: Tz::JmPuzzle::SetupSel.
+ * Uses: Tz::JmPuzzle, Tz::SelHist, Tz::Select, halfword_table_374cb0, jiminy_item_image,
+ *   jiminy_item_seq, jiminy_layout.
+ */
 // Tz__JmPuzzle__SetupSel: builds the ten list rows (two labels each), then counts the flagged entries.
 // Row flags: -G0 -g -fno-strict-aliasing. What the match needed: one variable `n` for both loads of
 // tz_menu_priority (count - 1, then count), the row base as b + i * 0x198 at the loop top, the attribute

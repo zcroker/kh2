@@ -1,6 +1,9 @@
 /* atexit.c: newlib libc (libc/stdlib/atexit.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x2fd188-0x2fd220. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: atexit.
+ */
 #include "newlib.h"
 void *malloc(size_t);
 

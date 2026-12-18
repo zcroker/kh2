@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::JmTreasure.
+ * Functions: Tz::JmTreasure::UpdateList.
+ * Uses: Tz::JmTreasure, Tz::JmWorldSel, Tz::MenuUtil, Tz::ScrollBar, YS::MESSAGE,
+ *   jiminy_scroll_bar, jm_treasure_list, jm_treasure_work, memset.
+ */
 // Linked unit 0x002a3318-0x002a3648 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"

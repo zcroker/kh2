@@ -1,3 +1,10 @@
+/*
+ * System overview: One function between the whole-asm functions 0x109708 and 0x1097e8. Each
+ *   function keeps the declarations of the source it was.
+ * Classes: kn::VU1Draw (1).
+ * Functions: kn::VU1Draw::entryImage.
+ * Uses: kn::VU1Draw, forward_sub24_to_133980.
+ */
 #include "../common/types.h"
 
 // One function between the whole-asm functions 0x109708 and 0x1097e8.

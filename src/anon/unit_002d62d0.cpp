@@ -1,3 +1,15 @@
+/*
+ * System overview: Functions of Ti::MGOarashiBalloon, Ti::ACTION_PO_OARASHI_TORNADO_S,
+ *   Ti::MGOarashiPo.
+ * Functions: Ti::ACTION_PO_OARASHI_TORNADO_S::calc_movement, Ti::ACTION_PO_OARASHI::calc_movement,
+ *   Ti::MGOarashiBalloon::dtor_delete, Ti::MGOarashiPo::_OVR_exec_damage, Ti::MGOarashiPo::combine,
+ *   Ti::MGOarashiPo::separate, Ti::MGObj::VTABLE_MGOarashiPo::correct_draw_matrix,
+ *   Ti::Path::search_near_point_from_pre_point_nocycle,
+ *   YS::OBJ::VTABLE_MGOarashiBalloon::initialize, Ti::MGOarashiBalloon::dtor and 14 more.
+ * Uses: YS::OBJ, Ti::MGOarashiPlayer, Ti::MGOarashi, Ti::MGObj, Ti::IntervalVoice,
+ *   obj_init_field1416_bit800, dk_vsync_func_frame_time, fabsf, ti_mg_oarashi_balloon_vtable.
+ * Struct layouts: src/anon/unit_002d62d0_structs.hpp.
+ */
 // Linked unit: Ti::MGHachimitsu minigame (honey hunt: gophers, balloons, player). Built from the old per-function sources;
 // functions marked "gap function" were never written before.
 #include "../common/types.h"

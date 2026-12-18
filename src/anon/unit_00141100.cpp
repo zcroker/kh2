@@ -1,3 +1,8 @@
+/*
+ * System overview: Unnamed functions, probably helpers of dk::ObjCamera (they call into it).
+ * Functions: func_00141438.
+ * Uses: dk::ObjCamera, dk_obj_camera_instance.
+ */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"

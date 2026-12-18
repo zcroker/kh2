@@ -1,3 +1,14 @@
+/*
+ * System overview: Pad and IOP module start-up (0x167358-0x168218): IRX loading from cdrom0:, the
+ *   two DualShock2 pad slots (0x34d3c0, 384 B each) with their button-mapping filters (0x34d6c0, 96
+ *   B each), the mapping-table stack and the (and more).
+ * Classes: YS::PAD (1), YS::HARDPAD (1).
+ * Functions: YS::PAD::clear, pad_ports_send_tag_all, sif_load_module_from_path, iop_load_module,
+ *   iop_reboot_and_load_modules, pad_system_init, pad_alarm_update, pad_set_repeat_timing,
+ *   pad_update_button_state, pad_port_init and 24 more.
+ * Uses: YS::HARDPAD, YS::PAD, zero_one_word, cdvd_scmd34_call, dk_vsync_func_frame_time,
+ *   iop_load_module.
+ */
 #include "../common/types.h"
 
 // Pad and IOP module start-up (0x167358-0x168218): IRX loading from cdrom0:, the two DualShock2 pad

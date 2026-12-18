@@ -6,6 +6,10 @@
  * Permission to use, copy, modify, and distribute this software is freely granted,
  * provided that this notice is preserved.
  */
+/*
+ * System overview: newlib libm (fdlibm) rebuild, wrapper that adds the errno/matherr handling
+ *   (float): expf.
+ */
 #include "fdlibm.h"
 
 static const float

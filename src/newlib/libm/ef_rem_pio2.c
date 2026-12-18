@@ -6,6 +6,10 @@
  * Permission to use, copy, modify, and distribute this software is freely granted,
  * provided that this notice is preserved.
  */
+/*
+ * System overview: newlib libm (fdlibm) rebuild, IEEE-754 core routine (float):
+ *   __ieee754_rem_pio2f.
+ */
 #include "fdlibm.h"
 
 /*

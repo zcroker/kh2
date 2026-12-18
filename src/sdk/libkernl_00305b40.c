@@ -4,6 +4,9 @@
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License.
  * Inline asm only for the hardware sync after the INTC_STAT writes (owner ruling 2026-12-18). */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: vsync_wait_get_csr.
+ */
 typedef unsigned int u32;
 typedef unsigned long u64 __attribute__((mode(DI)));
 extern int DIntr(void);

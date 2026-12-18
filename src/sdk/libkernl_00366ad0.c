@@ -2,6 +2,9 @@
  * built with ee-gcc 2.9-991111 -O2 -G0. The field types of Alarm matter for scheduling: id/gp are int,
  * callback is a function pointer, common a data pointer (different alias sets in sched1/sched2).
  * Partial asm (one instruction): $gp is read through `move` as in libkernl_00310048.c. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kernel_SetAlarm.
+ */
 typedef void (*Fn)();
 typedef struct { unsigned short target; unsigned short time; int id; Fn callback; void *common; int gp; } Alarm;
 extern int alarm_count;

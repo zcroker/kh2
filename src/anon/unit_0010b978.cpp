@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of kn::Friend, kn::Friend::_OVR.
+ * Functions: set_bit_and_fields, kn::Friend::getEnemyVec, kn::Friend::_OVR::destroy,
+ *   kn_friend_can_attack_target, kn_friend_set_command_target, kn::Friend::getObjObserver,
+ *   kn::Friend::getPersonality, kn::Friend::Friend, kn::Friend::Friend_2,
+ *   kn::Friend::_OVR_initialize and 10 more.
+ * Uses: YS::OBJ, YS::FRIEND, kn::Friend, kn::FriendPersonality, YS::COMMAND, check_2924_lt14, cosf,
+ *   kn_friend_clear_action_history, kn_friend_vtable.
+ */
 // Linked unit 0x0010b978-0x0010cdc8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

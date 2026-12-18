@@ -1,3 +1,11 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system (16-byte vector with a qword copy constructor and a self-checking
+ *   assignment).
+ * Not in the current build list (no object file is made from it); 27 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: FindC, BitTest, Cross, Normalize, Dot.
+ */
 #include "../common/types.h"
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")

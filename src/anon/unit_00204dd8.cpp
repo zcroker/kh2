@@ -1,3 +1,9 @@
+/*
+ * System overview: Probably standalone helpers: megabirth_mul_work_matrices, qsort_desc_f32_idx.
+ * Functions: megabirth_mul_work_matrices, qsort_desc_f32_idx, func_00204dd8.
+ * Uses: sceVu0MulMatrix, fill_words, megabirth_can_emit, megabirth_update.
+ * Struct layouts: src/anon/unit_00204dd8_structs.hpp.
+ */
 // Linked unit 0x00204dd8-0x00205178 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

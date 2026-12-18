@@ -1,3 +1,14 @@
+/*
+ * System overview: (YS, after the whole-asm function 0x193608): object helpers, YS::OBJ
+ *   texanm/part/colour/camera members, fade alpha, and the file's static init 0x194710 with its
+ *   _GLOBAL__I_ stub 0x194750 and the gap _GLOBAL__D_ stub (and more).
+ * Classes: YS::OBJ (15).
+ * Functions: YS::OBJ::exec_fade, YS::OBJ::exec_pirate, YS::OBJ::is_mirror,
+ *   YS::OBJ::make_draw_matrix, YS::OBJ::make_matrix_lk, YS::OBJ::make_matrix_sub, YS::OBJ::set_fog,
+ *   YS::OBJ::set_parts_color, YS::OBJ::set_tex_fade, YS::OBJ::exec_fades and 13 more.
+ * Uses: kn::ModelObj, YS::FADE, YS::BG, YS::COLLISION, YS::PARTS_COLOR, obj_set_effect_colors,
+ *   fmatrix_set_identity, motion_get_root_trans.
+ */
 // Linked unit 0x193be8-0x194790 (YS, after the whole-asm function 0x193608): object helpers,
 // YS::OBJ texanm/part/colour/camera members, fade alpha, and the file's static init 0x194710
 // with its _GLOBAL__I_ stub 0x194750 and the gap _GLOBAL__D_ stub 0x194770 (written here).

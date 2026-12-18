@@ -1,3 +1,11 @@
+/*
+ * System overview: The light-cycle follow camera, second file (0x159240-0x159790): follows the bike
+ *   from behind, or from a fixed point when the pad button toggles it.
+ * Classes: dk::LightCycleCamera (2).
+ * Functions: camera_probe_vertical, dk::LightCycleCamera::start, dk::LightCycleCamera::update,
+ *   lightcyclecamera_toggle_view.
+ * Uses: YS::OBJ, dk::Camera, dk::ObjCamera, dk::Octree, atexit, to_161f48_arg1.
+ */
 #include "../common/types.h"
 
 // The light-cycle follow camera, second file (0x159240-0x159790): follows the bike from behind,

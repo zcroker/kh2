@@ -6,6 +6,10 @@
  * the gp-swapping callbacks 0x30a310 and 0x30a3b0) is not in this unit. Strings are .rodata at 0x3781a0;
  * globals stay retail data. Each function keeps the declarations its old matched file used, with a
  * _ADDR suffix and an asm label to the real symbol, so their types do not clash. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: fileio_check_version, fileio_init,
+ *   fileio_rpc_cmd_fd, fileio_rpc_cmd_fe, sceAddDrv, sceChdir, sceChstat, sceClose and 24 more.
+ */
 /* EABI varargs: ee-gcc 2.9 has no stdarg.h. */
 #define va_start(v,l) (v = (char *)__builtin_next_arg(l) - (__builtin_args_info(2) < 8 ? (8 - __builtin_args_info(2)) * 8 : 0))
 #define UC(p) ((void *)((unsigned int)(p) | 0x20000000))

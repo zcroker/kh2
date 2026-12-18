@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of Tz::SimpleStat.
+ * Functions: Tz::SimpleStat::Loop, Tz::SimpleStat::UpdateNum, Tz::SimpleStat::isExist,
+ *   copy_static_data, func_0027ea78.
+ * Uses: YI::SEQUENCE, YS::MESSAGE, dk_obj2d_is_registered, cm_top_party_info, simple_stat_sprite,
+ *   simple_stat_work.
+ */
 // Linked unit 0x0027e920-0x0027ee48 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"

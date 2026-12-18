@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of kn::Friend.
+ * Functions: kn::Friend::searchEnemy_peterpan, func_00119f48, func_00119fb8.
+ * Uses: YS::TARGET, kn::Friend, YS::COLLISION, YS::OBJ, friend_get_global_3417c8,
+ *   friend_get_global_3417cc, friend_get_global_3417d0, kn_friend_party_chara.
+ */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"
 #include "../kn/fvector.hpp"

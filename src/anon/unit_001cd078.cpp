@@ -1,3 +1,12 @@
+/*
+ * System overview: Last part of the PRIZE file before its static init (0x1cd078-0x1cd548): the
+ *   HP-orb drop on hit, and the snapshot/restore of the game-state blocks around a retry.
+ * Classes: YS::CONTINUE (1), YS::PRIZE_TT (1).
+ * Functions: YS::CONTINUE::Load, YS::PRIZE_TT::ExecDamage, continue_can_save, continue_save,
+ *   continue_save_if_allowed, copy_map_jump_info.
+ * Uses: YS, YS::MISSION, YS::OBJ, YS::PRIZE_TT, YS::RECOV, area_current,
+ *   config_apply_vibration_sound, idset_group_init, save_data.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 

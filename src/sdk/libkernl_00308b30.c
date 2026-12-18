@@ -3,6 +3,10 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: sceSifExitRpc, sceSifInitRpc,
+ *   sifrpc_free_packet, sifrpc_get_fpacket, sifrpc_get_fpacket2, sifrpc_get_packet.
+ */
 extern int DIntr(void);
 extern int EIntr(void);
 

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Field layouts used by src/anon/unit_002c53c8.cpp (worldmap objects and
+ *   worldmap::Player). Only the fields that file touches are named; the rest is padding.
+ * Used by: src/anon/unit_002c53c8.cpp.
+ * Types: WmExitTask, WmObj, WmTargetSrc, WmPlayer.
+ */
 // Field layouts used by src/anon/unit_002c53c8.cpp (worldmap objects and worldmap::Player).
 // Only the fields that file touches are named; the rest is padding.
 #ifndef UNIT_002C53C8_OBJ_H

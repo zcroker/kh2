@@ -1,3 +1,11 @@
+/*
+ * System overview: small file for dk::ObjCamera::collision_2 (segment collision probe; on a hit,
+ *   push the end point out along the surface normal. Linked unit; its .rodata is the float pool
+ *   1.0/30.0/5.0 at 0x36adc0), probably kept apart from its neighbours because it needs its own
+ *   compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Classes touched: dk::ObjCamera (1).
+ */
 // 0013f9e0: segment collision probe; on a hit, push the end point out along the surface normal.
 // Linked unit; its .rodata is the float pool 1.0/30.0/5.0 at 0x36adc0.
 #include "../common/types.h"

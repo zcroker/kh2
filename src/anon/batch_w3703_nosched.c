@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for megabirth_model_set_matrix, probably kept apart from its
+ *   neighbours because it needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: megabirth_model_set_matrix.
+ */
 // Built with -O2 -fno-schedule-insns (_nosched).
 #include "../common/types.h"
 

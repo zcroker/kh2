@@ -3,6 +3,9 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, soft-float (fp-bit) compare: __fpcmp_parts_d.
+ */
 /* libgcc _fpcmp_parts_df (gcc 3.2-ee-040921), 0x314830-0x314930: __fpcmp_parts_d. Linked unit (linked_units.tsv). */
 #include "fp-bit.h"
 

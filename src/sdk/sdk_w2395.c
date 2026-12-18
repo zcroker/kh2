@@ -1,4 +1,7 @@
 /* Sony PS2 Runtime Library: libkernl kernel-mode alarm interrupt handler (0x366xxx). ee-gcc 2.9-991111 -O2 -G0. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kernel_alarm_handler.
+ */
 typedef struct {
     unsigned short id;
     int bit;

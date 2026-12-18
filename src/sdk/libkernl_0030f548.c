@@ -3,6 +3,9 @@
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: InitAlarm.
+ */
 typedef struct { int a; int b; } G1328;
 extern G1328 D_003670d8[];
 extern char D_00366970[];

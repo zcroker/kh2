@@ -1,3 +1,10 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system.
+ * Not in the current build list (no object file is made from it); 1 unit file note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: vset.
+ */
 #include "../common/types.h"
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct O4s { u8 pad[8]; u32 fl; } O4s;

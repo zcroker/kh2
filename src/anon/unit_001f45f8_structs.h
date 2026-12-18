@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Work area layouts for unit_001f45f8 (ppp programs). Only touched fields
+ *   are named.
+ * Used by: src/anon/unit_001f45f8.cpp.
+ * Types: WorkShipolyDes, PppTblEnt.
+ */
 #pragma once
 // Work area layouts for unit_001f45f8 (ppp programs). Only touched fields are named.
 #include <stddef.h>

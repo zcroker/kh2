@@ -1,3 +1,14 @@
+/*
+ * System overview: Functions of dk::BlindCollision, dk::BILLBOARD_DISABLE_REASON,
+ *   dk::BILLBOARD_BASE.
+ * Functions: dk::BlindCollision::make, dk::BILLBOARD_PLACE_M::draw,
+ *   dk::BILLBOARD_DISABLE_REASON::draw, blind_collision_test_segment, dk::BILLBOARD_BASE::create,
+ *   dk::BILLBOARD_BASE::update, dk::BILLBOARD_DISABLE_REASON::update, dk::BILLBOARD_PLACE::update,
+ *   dk::BILLBOARD::DrawDisableReason, dk::BILLBOARD::DrawPlace and 6 more.
+ * Uses: dk::Sprite, YI::IMAGE, YS::MESSAGEDRAW, YS::OBJ, dk::SpriteMessage, area_current,
+ *   dk_vsync_frame_time, sphere_segment_collide, to_236830.
+ * Struct layouts: src/anon/unit_0015a810_structs.hpp.
+ */
 // Linked unit (extracted from the matched per-function sources).
 #include "../common/types.h"
 #include "../harata/libdk/ft4.hpp"

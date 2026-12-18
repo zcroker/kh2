@@ -1,3 +1,13 @@
+/*
+ * System overview: The class with the vtable at 0x351f08 (gap methods 0x1c9288, 0x1c94c8 and
+ *   0x1c9608 written here). .rodata at 0x36e098. YS::SACRIFICE (sacrifice.cpp) follows.
+ * Classes: YS::ACTION_LKDASH (3).
+ * Functions: YS::ACTION_LKDASH::control, YS::ACTION_LKDASH::party_jump, YS::ACTION_LKDASH::start,
+ *   func_001c9288, func_001c94c8, func_001c9608.
+ * Uses: YS::MOTION, YS::OBJ, YS::ACTION_IDLE, YS::ACTION_LKDASH, kn::MotionPrototype0,
+ *   id_in_201_204, dk_vsync_func_frame_time, ys_pref_player.
+ * Struct layouts: src/anon/unit_001c91c8_structs.hpp.
+ */
 // Linked unit 0x1c91c8-0x1c9770: the class with the vtable at 0x351f08 (gap methods 0x1c9288,
 // 0x1c94c8 and 0x1c9608 written here). .rodata at 0x36e098. YS::SACRIFICE (sacrifice.cpp) follows.
 

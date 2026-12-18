@@ -1,3 +1,9 @@
+/*
+ * System overview: Probably standalone helpers: pppDrawShapeXDraw, pppKeMdlTfdUv3Draw.
+ * Functions: pppDrawShapeXDraw, pppKeMdlTfdUv3Draw, func_001fe158, func_001fe378, func_001fe648,
+ *   func_001fe688, func_001fe6a8.
+ * Uses: clut256_fill_gradient, dma_pri_list_add, ppp_cur_pobj, ppp_data_header.
+ */
 // Linked unit 0x001fe158-0x001fe8d8.
 #include "../common/types.h"
 #include <stdarg.h>

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Layouts used by the sa::EVENT bin-command handlers in
+ *   unit_0022d358.cpp. Names are by use where clear, otherwise by offset.
+ * Used by: src/anon/unit_0022d358.cpp.
+ * Types: EvCmd, EvCmdU, EvCmdB, EvCmdPosi, EvCmdScale, EvEntryWork, EvActor, EvEffect.
+ */
 // Layouts used by the sa::EVENT bin-command handlers in unit_0022d358.cpp.
 // Names are by use where clear, otherwise by offset.
 #ifndef UNIT_0022D358_STRUCTS_HPP

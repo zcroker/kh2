@@ -1,3 +1,9 @@
+/*
+ * System overview: 0x1c5580 (gap function,): per-frame target/camera update. Unit flags: -G0
+ *   -fno-strict-aliasing -fmove-all-movables.
+ * Functions: func_001c5580.
+ * Uses: YS::OBJ, YS::ATTACK, YS::CROWDOBJ, YS::ENEMY, kn, dpcmp, fptodp, ys_player.
+ */
 // 0x1c5580 (gap function, was whole asm in asm_001c5580.s): per-frame target/camera update.
 // Unit flags: -G0 -fno-strict-aliasing -fmove-all-movables.
 // The player global is read through a reference accessor (player()): the load then has no decl of its own,

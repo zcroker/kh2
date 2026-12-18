@@ -1,3 +1,9 @@
+/*
+ * System overview: small file for pppKeShpTail3, probably kept apart from its neighbours because it
+ *   needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: pppKeShpTail3.
+ */
 #include "../common/types.h"
 
 typedef struct { f32 x, y, z, w; } Vec95d8;

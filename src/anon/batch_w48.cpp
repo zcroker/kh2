@@ -1,3 +1,10 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system.
+ * Not in the current build list (no object file is made from it); 25 unit files note that code came
+ *   from here, so it is probably kept as a record of the earlier split.
+ * Functions: next160, isOff253410, sub275.
+ */
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 

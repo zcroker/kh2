@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of Tz::JmQuest.
+ * Functions: Tz::JmQuest::CreateList, Tz::JmQuest::DrawUpdate, Tz::JmQuest::UpdateList,
+ *   jmquest_draw_help_mess, jmquest_rows_call_slot20, obj_type8_entry, func_002a9470.
+ * Uses: Tz::JmNewInfo, Tz::JmQuest, Tz::JmWorldSel, Tz::MenuUtil, Tz::ScrollBar, memset,
+ *   dk_obj2d_is_registered, jiminy_is_exist_list_rows, jiminy_is_exist_list_rows2.
+ */
 // Linked unit 0x002a92a0-0x002a98a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"

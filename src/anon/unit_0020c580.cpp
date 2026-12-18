@@ -1,3 +1,15 @@
+/*
+ * System overview: Probably standalone helpers: megabirth_model_filter_nop,
+ *   pppRyjDrawMegaBirthUserCtrl, pppRyjDrawMegaBirthUserCtrl2, pppRyjMegaBirthModelFilterDes and 4
+ *   more.
+ * Functions: megabirth_model_filter_nop, pppRyjDrawMegaBirthUserCtrl, pppRyjDrawMegaBirthUserCtrl2,
+ *   pppRyjMegaBirthModelFilterDes, megabirth_model_filter_set_matrix,
+ *   megabirth_model_filter_update, pppRyjDrawMegaBirthModelFilter, pppRyjDrawMegaBirthUserCtrl3,
+ *   func_0020c6c0, func_0020cd50 and 5 more.
+ * Uses: megabirth_model_filter_can_emit, megabirth_user_ctrl2_draw_models,
+ *   megabirth_user_ctrl2_draw_shapes, memset.
+ * Struct layouts: src/anon/unit_0020c580_structs.hpp.
+ */
 // Linked unit 0x0020c580-0x0020d178 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_0020c580_structs.hpp"

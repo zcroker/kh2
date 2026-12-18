@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of YS::CROWDEFFECT, Obj1dbc58.
+ * Functions: YS::CROWDEFFECT::PreExec, YS::CROWDEFFECT::appear_obj, YS::CROWDEFFECT::is_culling,
+ *   YS::CROWDEFFECT::run_callback, Obj1dbc58::Obj1dbc58.
+ * Uses: YS::OBJ, YS::BG, YS::OBJENTRY, dk::Aabbox, atexit, dk_vsync_func_frame_time,
+ *   obj_init_from_src, rand_state.
+ */
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 

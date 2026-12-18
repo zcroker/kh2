@@ -2,6 +2,10 @@
  * the copy the game links from the toolchain's libc.a. Linked unit 0x2fd428-0x2fdd68 with its .data at 0x365c50
  * (__malloc_av_ and the malloc statistics, defined here). Third-party code notice: rebuilt to match; not covered
  * by this project's MIT License. malloc was written by Doug Lea and released to the public domain. */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _malloc_r, malloc_extend_top.
+ */
 #include "newlib.h"
 void *_sbrk_r(struct _reent *, int);
 void _free_r(struct _reent *, void *);

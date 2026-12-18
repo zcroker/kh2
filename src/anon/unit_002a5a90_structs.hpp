@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by unit_002a5a90.cpp (Tz::JmBattle / Tz::JmSynthe).
+ * Used by: src/anon/unit_002a5a90.cpp.
+ * Types: JmEntryTable, JmVtbl, JmVObj.
+ */
 #ifndef UNIT_002A5A90_STRUCTS_HPP
 #define UNIT_002A5A90_STRUCTS_HPP
 // Struct views used by unit_002a5a90.cpp (Tz::JmBattle / Tz::JmSynthe).

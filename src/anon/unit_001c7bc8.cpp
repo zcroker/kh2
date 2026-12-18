@@ -1,3 +1,13 @@
+/*
+ * System overview: Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time;
+ *   its pointer is D_00351d98 and its vtable ys_prize_mu_vtable (both retail .data, left as data).
+ *   The base class ctor/dtor are 0x1a4db0 / 0x1a4e30.
+ * Classes: YS::PRIZE_MU (7), YS::PRIZEOBJ::VTABLE_PRIZE_MU (1).
+ * Functions: YS::PRIZEOBJ::VTABLE_PRIZE_MU::check_get, YS::PRIZE_MU::AppearTable,
+ *   YS::PRIZE_MU::ClearAll, YS::PRIZE_MU::PRIZE_MU, YS::PRIZE_MU::Scatter, YS::PRIZE_MU::dtor,
+ *   YS::PRIZE_MU::dtor_base, YS::PRIZE_MU::dtor_delete, func_001c7b88.
+ * Uses: YS::PRIZE, YS::MASSEFFECT::MANAGER, prize_appear_scattered, ys_prize_mu_vtable.
+ */
 #include "../common/types.h"
 
 // Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time; its pointer is

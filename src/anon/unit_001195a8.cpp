@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of kn::Stitch.
+ * Functions: kn::Stitch::end_limit, kn::Stitch::shotEffect, func_001196d0, func_00119bd8.
+ * Uses: kn::Friend, YS::OBJ, kn::Stitch, YS::STDOBJ, YS::TARGET, entry64_set_bit10.
+ */
 // Linked unit 0x00117778-0x00119bf8.
 #include "../naka/libkn/stitch.hpp"
 #include "../common/types.h"

@@ -5,6 +5,9 @@
  * this project's MIT License.
  * Each callback runs with the $gp it was registered with: Sony's library swaps $gp with one inline
  * hardware line (move old,$gp; move $gp,new), kept here as ChangeGP (owner ruling 2026-12-18, SDK only). */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: run_gp_callback_table.
+ */
 typedef struct { void (*func)(int, int); int arg; void *gp; int pad; } GpCb;
 extern GpCb D_01e3b308[];
 extern GpCb *D_00367138;

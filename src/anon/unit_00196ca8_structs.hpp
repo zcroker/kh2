@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_00196ca8.cpp (YS::EVENT).
+ * Used by: src/anon/unit_00196ca8.cpp.
+ * Types: YsEventInfo, YsEvent.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_00196ca8.cpp (YS::EVENT).
 #include <stddef.h>

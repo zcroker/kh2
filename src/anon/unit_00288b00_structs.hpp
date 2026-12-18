@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_00288b00.cpp (Tz::Select,
+ *   Tz::LaySeq, Tz::LaySeqMess and helpers). Field names follow their use in that file; unknown
+ *   uses keep field_<hex offset>.
+ * Used by: src/anon/unit_00288b00.cpp.
+ * Types: SelectSeqEntry, SelectData, LaySeqMessData, LayoutData4c, LayFileData, VCallObj.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_00288b00.cpp (Tz::Select, Tz::LaySeq, Tz::LaySeqMess and
 // helpers). Field names follow their use in that file; unknown uses keep field_<hex offset>.

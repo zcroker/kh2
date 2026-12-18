@@ -1,3 +1,9 @@
+/*
+ * System overview: W4025 (2026-12-06) best for 00221348 KeThBP_Update: 1 diff line vs retail (an
+ *   extra .p2align 3 nop before the "src = src->next" block, 0x2218dc). Built on w4009 (see
+ *   00221348_best_w4009.c for its header and change list).
+ * Functions: KeThBP_Update.
+ */
 /* w4025 (2026-12-06) best for 00221348 KeThBP_Update: 1 diff line vs retail (an extra .p2align 3 nop before the
    "src = src->next" block, 0x2218dc). Built on w4009 (see 00221348_best_w4009.c for its header and change list).
    Flags: C, -O2 -G0 -fno-strict-aliasing.

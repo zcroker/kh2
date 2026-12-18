@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of Ti::Cord.
+ * Functions: Ti::Cord::Cord, Ti::Cord::add_vertical_force, Ti::Cord::apply_forces,
+ *   Ti::Cord::get_vertical_pos, Ti::Cord::init, Ti::Cord::reset_nodes, Ti::Cord::step, vec4_dot_2,
+ *   vec4_scale, Ti::Cord::get_length and 22 more.
+ * Uses: Axa, cosf, sinf, fabsf, quat_copy.
+ */
 // Linked unit 0x002e3f38-0x002e5518.
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

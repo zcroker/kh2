@@ -1,3 +1,15 @@
+/*
+ * System overview: YS prize/attack-effect manager (0x1a4db0-0x1a5b58, vtable 0x350798): C2/C1
+ *   constructors that register the single instance (D_00350790), D2/D1/D0, the hit test, the prize
+ *   drops and the static init that sets the 30-degree (and more).
+ * Classes: YS::PRIZE (12).
+ * Functions: YS::PRIZE::AladdinDrain, YS::PRIZE::Appear, YS::PRIZE::CanGet,
+ *   YS::PRIZE::CheckGetGauge, YS::PRIZE::ClearAll, YS::PRIZE::Init, YS::PRIZE::PRIZE,
+ *   YS::PRIZE::Read, YS::PRIZE::_OVR_check_get, YS::PRIZE::ctor and 10 more.
+ * Uses: YS::OBJ, YS::PRIZEEFFECT, YS::PARTY, YS::STATUS, YS::MASSEFFECT::MANAGER, fabsf,
+ *   prize_drop_by_counts, rand_state, ys_player.
+ * Struct layouts: src/anon/unit_001a4db0_structs.hpp.
+ */
 #include "../common/types.h"
 #include "unit_001a4db0_structs.hpp"
 

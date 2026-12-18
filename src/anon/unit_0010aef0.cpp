@@ -1,3 +1,9 @@
+/*
+ * System overview: Static initialiser 0x10aef0 (partial asm, moved as is) and its _GLOBAL__I_ stub
+ *   0x10b418 as plain functions. 0x10b438 belongs to the next file. Each function keeps the
+ *   declarations of the source it was.
+ * Uses: kn_gsenv_init_packet_2, kn_vu1draw_context.
+ */
 #include "../common/types.h"
 
 // Static initialiser 0x10aef0 (partial asm, moved as is) and its _GLOBAL__I_ stub 0x10b418 as plain functions. 0x10b438 belongs to the next file.

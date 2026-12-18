@@ -1,3 +1,10 @@
+/*
+ * System overview: Parameter block behind ys_pref_player (fields seen in this unit).
+ * Classes: YS::ACTION_FLYBLOW (3).
+ * Functions: YS::ACTION_FLYBLOW::Break, YS::ACTION_FLYBLOW::control, YS::ACTION_FLYBLOW::end,
+ *   func_001a28b8, func_001a29f0.
+ * Uses: YS::ACTION_BLOW, YS::BTLOBJ, YS::MOTION, dk_vsync_func_frame_time, ys_pref_player.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 

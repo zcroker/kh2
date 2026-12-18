@@ -1,3 +1,11 @@
+/*
+ * System overview: small file for se3d_calc_distance_volume (one function, -G0 -g
+ *   -fno-strict-aliasing; .rodata at 0x374f90). VU0 vector / matrix helpers inline asm like the
+ *   game's vector library), probably kept apart from its neighbours because it needs its own
+ *   compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: se3d_calc_distance_volume.
+ */
 #include "../common/types.h"
 // Linked unit 0x2bb5f8-0x2bb8b0 (one function, -G0 -g -fno-strict-aliasing; .rodata at 0x374f90).
 // VU0 vector / matrix helpers (inline asm like the game's vector library).

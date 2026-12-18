@@ -1,3 +1,8 @@
+/*
+ * System overview (header): struct layouts used by src/anon/unit_0011a660.cpp,
+ *   src/anon/unit_001900d0.cpp, src/anon/unit_001117d8.cpp.
+ * Types: Obj_0014b150, Init_0019ec88.
+ */
 #pragma once
 
 #include "../common/types.h"

@@ -1,3 +1,9 @@
+/*
+ * System overview: (one C function built without sched1). 001aa980: writes a two-word GIF tag
+ *   header into the packet.
+ * Functions: func_001aa980.
+ * Uses: gif_packet_close.
+ */
 #include "../common/types.h"
 
 // Linked unit 0x1aa980-0x1aaa08 (one C function built without sched1).

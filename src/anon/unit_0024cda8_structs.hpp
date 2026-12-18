@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Small struct views used by unit_0024cda8 (Tz::TTPT minigame select
+ *   menu).
+ * Used by: src/anon/unit_0024cda8.cpp.
+ * Types: TtptItemInfo.
+ */
 // Small struct views used by unit_0024cda8 (Tz::TTPT minigame select menu).
 #pragma once
 #include "../common/types.h"

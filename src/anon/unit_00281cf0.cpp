@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::ItemInfo, Tz::ItemPicDraw.
+ * Functions: Tz::ItemInfo::GetItemTypeMask, Tz::ItemInfo::ItemInfo, Tz::ItemPicDraw::ChkLoadEntry,
+ *   bit_test_idx, item_info_dtor, item_info_clear_table, Tz::ItemInfo::SetItemInfo,
+ *   Tz::ItemInfo::GetInfoMax, Tz::ItemInfo::SetPartyInfo, Tz::ItemInfo::GetInfo and 10 more.
+ * Uses: Tz::ItemInfo, Tz::ItemPicDraw, Tz::UnitLoad, memset, bit_test_idx,
+ *   dk_vsync_func_frame_time, dpcmp.
+ */
 // Linked unit 0x00281cf0-0x002823b0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/gumi_pause.hpp"

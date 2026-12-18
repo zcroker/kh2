@@ -1,5 +1,8 @@
 /* wsetup.c: newlib libc (libc/stdio/wsetup.c), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x3015f8-0x301708 (this version has no __SSTR test). Third-party code notice: rebuilt to match; not covered by this project's MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: __swsetup.
+ */
 #include "local.h"
 void __smakebuf(FILE *);
 void _free_r(struct _reent *, void *);

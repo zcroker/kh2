@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Struct views used by src/anon/unit_002a7308.cpp (Tz::JmSynthe).
+ * Used by: src/anon/unit_002a7308.cpp.
+ * Types: JmMixEntry, JmMixTable.
+ */
 // Struct views used by src/anon/unit_002a7308.cpp (Tz::JmSynthe).
 #pragma once
 #include "../common/types.h"

@@ -1,3 +1,13 @@
+/*
+ * System overview: Musical (Atlantica) minigame gauges and selectors (vtables 0x35e028, 0x35e050).
+ * Classes: sa::MUSICAL_GAUGE3 (4), sa::MUSICAL_GAUGE4 (4).
+ * Functions: sa::MUSICAL_GAUGE3::init, sa::MUSICAL_GAUGE4::init, sa::MUSICAL_GAUGE3::create,
+ *   sa::MUSICAL_GAUGE3::update, sa::MUSICAL_GAUGE4::create, sa::MUSICAL_GAUGE4::update,
+ *   musical_create_score_displays, sa::MUSICAL_GAUGE3::calcCursorPos,
+ *   sa::MUSICAL_GAUGE4::call_slot7_and_update.
+ * Uses: sa::MUSICAL, YI::SEQUENCE, dk::Obj2D, dk::Sprite, sa::MUSICAL_SCORE_BASE, dk_obj2d_heap,
+ *   dk_obj2d_is_registered, dk_obj2d_vtable, dk_sprite_set_parent.
+ */
 // Musical (Atlantica) minigame gauges and selectors (vtables 0x35e028, 0x35e050). Linked unit 0x228618-0x228f18.
 #include "../common/types.h"
 #include "unit_001391c8_structs.hpp"

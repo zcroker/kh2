@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Full field view of dk::Ft4Base (see ../harata/libdk/ft4.hpp for the
+ *   class).
+ * Used by: src/anon/unit_0013dfb8.cpp.
+ * Types: Ft4Fields, CircleMaskFields, LockOnPoolFields, LockOnImageFields.
+ */
 #pragma once
 
 #include "../common/types.h"

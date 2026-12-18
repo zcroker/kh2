@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Field layouts for the Jiminy menu objects in unit_002748a0.cpp
+ *   (Tz::Jiminy). Only offsets seen in that file are named; names say how the code uses a field.
+ * Used by: src/anon/unit_002748a0.cpp.
+ * Types: TzJmFrame, TzJmMenu, TzJmMenuInfo, TzJmCurPos, TzJmSelPt.
+ */
 #pragma once
 // Field layouts for the Jiminy menu objects in unit_002748a0.cpp (Tz::Jiminy).
 // Only offsets seen in that file are named; names say how the code uses a field.

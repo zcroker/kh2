@@ -1,3 +1,14 @@
+/*
+ * System overview: Spawner nodes (vtable 0x351cd8 slots, node state functions). Part of the file
+ *   that starts at 0x1c5168 (C2/C1 ctor, whole-asm spawner 0x1c51d8).
+ * Classes: YS::CROWD_M_EX760 (6).
+ * Functions: YS::CROWD_M_EX760::ActionAppear, YS::CROWD_M_EX760::ActionLeave,
+ *   YS::CROWD_M_EX760::AppearObj, YS::CROWD_M_EX760::CheckAttack, YS::CROWD_M_EX760::_Blow,
+ *   YS::CROWD_M_EX760::leave_if_requested, is_field92_kind_5bd, crowd_particle_try_cull,
+ *   crowd_particle_launch, crowd_particle_step_drag and 8 more.
+ * Uses: YS::OBJ, YS::CROWDEFFECT, YS::CROWDOBJ, YS::ENEMYPARAM, YS::PIERROT, crowd_particle_hide,
+ *   crowd_particle_try_cull, dk_vsync_func_frame_time, dpcmp.
+ */
 // 0x1c5b90-0x1c6a28: spawner nodes (vtable 0x351cd8 slots, node state functions).
 // Part of the file that starts at 0x1c5168 (C2/C1 ctor, whole-asm spawner 0x1c51d8). The unwritten
 // gap fn 0x1c5580-0x1c5b90 (vtable slot 5) before this unit and 0x1c6a28 (drop at a random ground

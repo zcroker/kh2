@@ -1,3 +1,8 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_00189d38.cpp.
+ * Used by: src/anon/unit_00189d38.cpp.
+ * Types: AnmatrRange, BodyCylinder.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_00189d38.cpp.
 #include <stddef.h>

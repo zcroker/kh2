@@ -1,3 +1,10 @@
+/*
+ * System overview (header): YS::BTLOBJ and YS::ACT layouts as seen through raw offsets in
+ *   unit_00185d10.cpp. Only the fields that unit_00185d10.cpp touches are named; everything else is
+ *   padding.
+ * Used by: src/anon/unit_00185d10.cpp.
+ * Types: YsBtlCtl, YsSheetMpdrive, YsActOwner, YsActDesc, YsActTableEnt, YsDamageMsg, YsPrefPlayer.
+ */
 #ifndef UNIT_00185D10_OBJ_H
 #define UNIT_00185D10_OBJ_H
 // YS::BTLOBJ and YS::ACT layouts as seen through raw offsets in unit_00185d10.cpp.

@@ -1,3 +1,9 @@
+/*
+ * System overview: (after whole-asm 0x20d528): VU1/GS packet helpers and texture upload callers.
+ * Functions: gs_send_fogcol, ppp_gif_spr_init, gif_dma_chan_init, gs_load_texture_image_and_clut,
+ *   gs_resend_cached_ad_pairs, vu0_rand_seed, u_call0_0020de30, u_call0_0020df70, func_0020e160.
+ * Uses: FlushCache, sceDmaGetChan, spr_alloc_reset, gif_dma_chan_init.
+ */
 // Linked unit 0x0020dde8-0x0020e2e8 (after whole-asm 0x20d528): VU1/GS packet helpers and texture upload callers.
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

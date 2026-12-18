@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of YS::COMMAND_SLOT.
+ * Functions: YS::COMMAND_SLOT::GetStatus.
+ * Uses: YS::COMMAND_ELEM, YS::COMMAND_SLOT, YS::LIMIT, YS::MISSION, YS::MUTEX,
+ *   mission_info_flag_bit14.
+ */
 #include "../common/types.h"
 #include "../yasui/libys/commandmenu.hpp"
 #include "auto80_199_queue_decls.hpp"

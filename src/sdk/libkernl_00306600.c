@@ -4,6 +4,9 @@
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License.
  * Inline asm only for the kernel call iGetThreadId (li v1,-47; syscall) (owner ruling 2026-12-18). */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: iSuspendThread.
+ */
 typedef unsigned int u32;
 extern int thread_top_id;
 extern int thread_top_sema;

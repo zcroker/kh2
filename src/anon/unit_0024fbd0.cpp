@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::LMMU, Tz::CANA.
+ * Functions: Tz::CANA::Init, Tz::LMMU::Control, Tz::LMMU::CreateNewMark, Tz::LMMU::CtrlTop,
+ *   Tz::LMMU::Draw, Tz::LMMU::DrawSelector, Tz::LMMU::LoopAll, Tz::LMMU::SetupSel,
+ *   Tz::LMMU::CtrlSel, lmmu_clear_select_items and 6 more.
+ * Uses: Tz::Select, Tz::MenuCursor, Tz::MenuBase, YS::MENUFLAG, MENU, dk_obj2d_is_registered,
+ *   cana_layout, cana_msg_cursor, cana_sel.
+ */
 // Linked unit 0x0024fbd0-0x00250fb8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

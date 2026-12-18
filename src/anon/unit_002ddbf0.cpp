@@ -1,3 +1,9 @@
+/*
+ * System overview: Ti::MGJump jump set-up (vtable slot after YS::BTLOBJ; base 0x2d00d8), never
+ *   written as a separate match. The VU0 vector operators are inline asm (as in unit_002de3c8's V).
+ * Functions: func_002ddbf0.
+ * Uses: Ti::LFlag, Ti::MGObj, Ti::MGJump, YS::OBJ, cosf, sinf, ti_mini_game_current.
+ */
 // Linked unit 0x002ddbf0-0x002de010: Ti::MGJump jump set-up (vtable slot after YS::BTLOBJ; base 0x2d00d8), never
 // written as a separate match. The VU0 vector operators are inline asm (as in unit_002de3c8's V).
 #include "../common/types.h"

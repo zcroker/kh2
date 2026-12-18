@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct layouts used by src/anon/unit_00247ff0.cpp (Tz MUMI / TRTE
+ *   sub-menus). dk::Sprite and dk::SpriteMessage are in src/harata/libdk/sprite.hpp.
+ * Used by: src/anon/unit_00247ff0.cpp.
+ * Types: U247FF0_Seq, U247FF0_Ed60.
+ */
 // Struct layouts used by src/anon/unit_00247ff0.cpp (Tz MUMI / TRTE sub-menus).
 // dk::Sprite and dk::SpriteMessage are in src/harata/libdk/sprite.hpp.
 #ifndef UNIT_00247FF0_STRUCTS_HPP

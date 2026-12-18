@@ -1,3 +1,11 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system (128-bit copies (lq/sq) are hand-written asm in the original).
+ * Not in the current build list (no object file is made from it); 141 unit files note that code
+ *   came from here, so it is probably kept as a record of the earlier split.
+ * Classes touched: YS::OBJ (7), YS::SHEET (3), Tz::LayMsg (3), ryj::PAX (3), YS::EVENT (3), kn (3),
+ *   TASK (2), dk::Sprite (2).
+ */
 #include "../common/types.h"
 #include <stdarg.h>
 

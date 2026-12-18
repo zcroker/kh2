@@ -6,6 +6,10 @@
  * Permission to use, copy, modify, and distribute this software is freely granted,
  * provided that this notice is preserved.
  */
+/*
+ * System overview: newlib libm (fdlibm) rebuild, kernel helper for the trig routines (float):
+ *   __kernel_rem_pio2f.
+ */
 #include "fdlibm.h"
 
 /* In the float version, the input parameter x contains 8 bit

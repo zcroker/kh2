@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of kn::ModelSKL.
+ * Functions: kn::ModelSKL::drawOnShadow, kn::ModelSKL::drawSilhouette, func_00123138,
+ *   func_00123650.
+ * Uses: kn::VU1DrawContext, kn::DrawParam, kn::ModelSKL, kn::VU1Draw, kn::Vif1, draw_bind_texture,
+ *   forward_sub24_to_133848, forward_sub24_to_133980.
+ */
 // Linked unit 0x00123138-0x00123650 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

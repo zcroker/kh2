@@ -1,3 +1,12 @@
+/*
+ * System overview: YI::SPRITE (gap functions written here).
+ * Classes: YI::SPRITE (15).
+ * Functions: YI::SPRITE::Control, YI::SPRITE::GetGroupH, YI::SPRITE::GetGroupW, YI::SPRITE::Init,
+ *   YI::SPRITE::SetGroup, YI::SPRITE::SetGroupH, YI::SPRITE::SetGroupW, YI::SPRITE::SetGroupWH,
+ *   YI::SPRITE::SetGroupX, YI::SPRITE::SetGroupY and 31 more.
+ * Uses: YI::SPRITE, cosf, dk_vsync_frame_time, sinf, yi_sprite_vtable.
+ * Struct layouts: src/anon/unit_00237068_structs.hpp.
+ */
 // Linked unit 0x00237068-0x00237d38: YI::SPRITE (gap functions written here).
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"

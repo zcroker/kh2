@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_002632d0.cpp that no shared header
+ *   covers.
+ * Used by: src/anon/unit_002632d0.cpp.
+ * Types: IShopInfoHeader.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_002632d0.cpp that no shared header covers.
 #include "../common/types.h"

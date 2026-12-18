@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Layout of the YS::OBJ fields that src/anon/unit_001c0638.cpp touches.
+ *   Only fields seen in that file are named; the rest is padding.
+ * Used by: src/anon/unit_001c0638.cpp.
+ * Types: YsObjU1c0Info, YsMassEffectElemU1c0, YsMassEffectU1c0, YsObjU1c0, SysTableU1c0.
+ */
 #pragma once
 // Layout of the YS::OBJ fields that src/anon/unit_001c0638.cpp touches.
 // Only fields seen in that file are named; the rest is padding.

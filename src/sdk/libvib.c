@@ -3,6 +3,9 @@
  * the game links. It is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv): the whole object is compiled as one file. It has no strings; its
  * .data (version tag at 0x363d48) is not referenced and stays retail data. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libvib: sceVibGetProfile, sceVibSetActParam.
+ */
 typedef unsigned char u8;
 typedef unsigned long u64;
 /* libdbc command word, passed by value in one register */

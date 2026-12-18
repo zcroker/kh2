@@ -1,3 +1,8 @@
+/*
+ * System overview: End of the spawner file: state setter, static init (plain function), its
+ *   _GLOBAL__I_ stub and the _GLOBAL__D_ stub 0x1c6e38. The objects stay retail data.
+ * Functions: crowd_particle_hide, func_001c6e38.
+ */
 // 0x1c6c60-0x1c6e58: end of the spawner file: state setter, static init (plain function), its
 // _GLOBAL__I_ stub and the _GLOBAL__D_ stub 0x1c6e38. The objects stay retail data.
 #include "../common/types.h"

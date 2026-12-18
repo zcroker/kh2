@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of Tz::HECO, Tz::MUMI.
+ * Functions: Tz::HECO::CreateNewMark, Tz::HECO::MoveMaker, Tz::HECO::UpdateMaker,
+ *   Tz::HECO::UpdateScore, Tz::MUMI::Exit, Tz::MUMI::Init, heco_leave_new_marks,
+ *   heco_mark_current_seen, func_002474e0.
+ * Uses: Tz::Select, Tz::SmHelpMsg, Tz::SubMenu, YS::MESSAGE, TASK_MANAGER, dk_obj2d_is_registered,
+ *   heco_nth_enabled_index, dk_obj2d_heap, dk_sprite_vtable.
+ */
 // Linked unit 0x00247198-0x00247ff0
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

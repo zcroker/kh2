@@ -1,3 +1,15 @@
+/*
+ * System overview: World map camera target (a blend camera base with Init/Update, a derived target
+ *   class with ctor C2/C1, dtors D2/D1/D0 and a world-map Update, a factory, the instance getter
+ *   and the static init of five offset vectors) (and more).
+ * Classes: worldmap::ObjCamera (4), worldmap::Camera (3).
+ * Functions: vec3_toward_clamped_speed, worldmap::Camera::clear_flag0,
+ *   worldmap::Camera::initialize, worldmap::Camera::update, worldmap::ObjCamera::create,
+ *   worldmap::ObjCamera::ctor, worldmap::ObjCamera::ctor_2, worldmap::ObjCamera::update,
+ *   func_002c6850, func_002c6880 and 3 more.
+ * Uses: YS::OBJ, kn::Camera, kn, kn::Projection, worldmap::CameraManager, dk_vsync_func_frame_time,
+ *   dk_vsync_inv_func_frame_time, sinf, table_entry_ptr_b.
+ */
 // Linked unit 0x2c6420-0x2c6eb8: world map camera target (a blend camera base with Init/Update,
 // a derived target class with ctor C2/C1, dtors D2/D1/D0 and a world-map Update, a factory,
 // the instance getter and the static init of five offset vectors with its I/D stubs).

@@ -1,3 +1,8 @@
+/*
+ * System overview: Packet node list inserts.
+ * Functions: dma_pri_list_send, dma_pri_list256_add, dma_pri_list_add, dma_pri_list_add_b.
+ * Uses: sceDmaSend, sceGsSyncPath.
+ */
 // Linked unit 0x0020e758-0x0020e8b0: packet node list inserts.
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

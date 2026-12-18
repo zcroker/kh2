@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Memory card work area pointed to by m_card_info (allocated with 0xc68
+ *   bytes in Tz::MCard init).
+ * Used by: src/anon/unit_0023f5b8.cpp.
+ * Types: McFileRec, McWork, LayFileObj, LayBaseObj, McLocalRec, McLocalList, McIconSys, McBlk84,
+ *   McConfig, McSaveBuf.
+ */
 // Memory card work area pointed to by m_card_info (allocated with 0xc68 bytes in Tz::MCard init).
 #ifndef UNIT_0023F5B8_MCARD_HPP
 #define UNIT_0023F5B8_MCARD_HPP

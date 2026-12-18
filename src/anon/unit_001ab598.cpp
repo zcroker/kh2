@@ -1,3 +1,10 @@
+/*
+ * System overview: YS file 0x1a8618-0x1abad8, part.
+ * Classes: YS::FONT (2).
+ * Functions: YS::FONT::GetSequence, YS::FONT::get_space_width, font_packet_setup, font_put_cell24,
+ *   func_001ab800.
+ * Uses: YS::FONT, YI::IMAGE, font_make_tex0, gif_packet_add_ad_regs, gif_packet_close, qwbuf_alloc.
+ */
 // Linked unit 0x1ab598-0x1abad8 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

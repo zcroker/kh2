@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Layouts seen through raw offsets in unit_002bebd0.cpp.
+ * Used by: src/anon/unit_002bebd0.cpp.
+ * Types: WmMsgBox, WmMessageWidget, WmRootWindow, WmActionShip, WmSymbol, WmLayerObj, WmSys,
+ *   WmMotionLimitParam.
+ */
 #pragma once
 // Layouts seen through raw offsets in unit_002bebd0.cpp.
 #include "../common/types.h"

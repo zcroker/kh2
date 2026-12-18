@@ -1,3 +1,12 @@
+/*
+ * System overview: YS__CROWD_M_EX760__Create: spawner. Picks 3 distinct slots with the 0x10dcd LCG,
+ *   then spawns one node per point. Notes: loop 1 uses the global seed directly (the libcall
+ *   division lets loop.c keep it in a register).
+ * Classes: YS::CROWD_M_EX760 (1).
+ * Functions: YS::CROWD_M_EX760::Create.
+ * Uses: YS::BG, YS::CROWDEFFECT, YS::CROWDOBJ, YS::CROWD_M_EX760, YS::MASSOBJ::APPEAR_ITER,
+ *   copy_2quads_and_ratio, rand_state.
+ */
 // YS__CROWD_M_EX760__Create: spawner. Picks 3 distinct slots with the 0x10dcd LCG, then spawns one node per point.
 // Notes: loop 1 uses the global seed directly (the libcall division lets loop.c keep it in a register);
 // the in-loop locals (one, mul, inv, spread, base, e) are what loop.c hoists; lo is set before the

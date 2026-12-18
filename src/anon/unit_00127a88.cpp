@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of kn::Motion.
+ * Functions: wtarget_00127de0, kn_motion_construct_by_type, kn::Motion::clearIKAdjustResult,
+ *   kn::Motion::destroyMotionContext, kn_motion_construct_by_type_thunk,
+ *   kn::Motion::duplicateMotionContext, angle_wrap_pi_2, call_vtable_slot0, func_00127e80,
+ *   func_00127ea8.
+ * Uses: kn::MotionPrototype0, kn::MotionRAW, memcpy, motion_find_entry_by_id,
+ *   skeleton_matrices_invalidate.
+ */
 // Linked unit 0x00127a88-0x00127ec8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

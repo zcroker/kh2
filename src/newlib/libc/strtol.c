@@ -1,5 +1,9 @@
 /* strtol.c: newlib libc (libc/stdlib/strtol.c, from BSD), the copy the game links from the toolchain's libc.a.
  * Linked unit 0x2ff970-0x2ffbe0 (long is 64-bit on the EE). Third-party code notice: rebuilt to match; not covered by this project's MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _strtol_r, strtol.
+ */
 #include "newlib.h"
 #include "ctype.h"
 #define LONG_MAX 0x7fffffffffffffffL

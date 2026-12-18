@@ -1,3 +1,10 @@
+/*
+ * System overview: small file for pppSnoMdlDttNormDraw (draws one coloured render entry
+ *   (soft-double scale of ppp_proj_matrix.f56)), probably kept apart from its neighbours because it
+ *   needs its own compile options (see the file name suffix).
+ * 1 function is built from this file.
+ * Functions: pppSnoMdlDttNormDraw.
+ */
 /* 0020d1d0: draws one coloured render entry (soft-double scale of ppp_proj_matrix.f56). */
 #include "../common/types.h"
 /* soft-double libcalls bound to the game copies (symbol equates, no code) */

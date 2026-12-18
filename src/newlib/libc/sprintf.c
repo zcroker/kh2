@@ -1,6 +1,10 @@
 /* sprintf.c: newlib libc (libc/stdio/sprintf.c: _sprintf_r, sprintf), the copy the game links from the toolchain's
  * libc.a. Linked unit 0x2fee08-0x2feee8. Third-party code notice: rebuilt to match; not covered by this project's
  * MIT License. newlib, Copyright (c) 1990 The Regents of the University of California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _sprintf_r, sprintf.
+ */
 #include "local.h"
 #include <stdarg.h>
 #define INT_MAX 0x7fffffff

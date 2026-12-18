@@ -1,3 +1,11 @@
+/*
+ * System overview: collection file of short functions from different systems, grouped by build
+ *   options rather than by system (third-party code notice: this file contains functions rebuilt to
+ *   match the GNU Compiler Collection's runtime libraries (libgcc / libsupc++, GCC 3.2) that the
+ *   game links. Copyright (C) Free Software Foundation, Inc).
+ * Not in the current build list (no object file is made from it), so it is probably kept as a
+ *   record of the earlier split.
+ */
 /* Third-party code notice: this file contains functions rebuilt to match the GNU Compiler
  * Collection's runtime libraries (libgcc / libsupc++, GCC 3.2) that the game links.
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General

@@ -1,3 +1,11 @@
+/*
+ * System overview: Identity matrix address.
+ * Classes: kn::FMatrix (6).
+ * Functions: fmatrix_set_identity, kn::FMatrix::cofactor, fmatrix_rotate_xyz_wrapped,
+ *   kn::FMatrix::rotateX, kn::FMatrix::rotateY, kn::FMatrix::rotateZ, angle_wrap_pi,
+ *   fmatrix_from_axis_angle, fmatrix_from_axis_angle_2, fmatrix_rotate_axis_angle and 7 more.
+ * Uses: kn::FMatrix, angle_wrap_pi, sceVu0RotMatrix, sceVu0RotMatrixX, sceVu0RotMatrixY.
+ */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"
 #include "../kn/fvector.hpp"

@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Layout of the kn::Friend object (and helpers) used by the functions in
+ *   unit_0010f338.cpp. Names come from the kn__Friend__* getter/setter that uses each field;
+ *   unclear fields are named by offset.
+ * Used by: src/anon/unit_0010f338.cpp.
+ * Types: FrKind, FrActRange, FrRelPos, FrObj.
+ */
 // Layout of the kn::Friend object (and helpers) used by the functions in unit_0010f338.cpp.
 // Names come from the kn__Friend__* getter/setter that uses each field; unclear fields are named by offset.
 #ifndef UNIT_0010F338_STRUCTS_HPP

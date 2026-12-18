@@ -1,3 +1,8 @@
+/*
+ * System overview: Linkonce (template) copies of game code that the linker gathered after the
+ *   toolchain libraries.
+ * Functions: offset_table_get_u16.
+ */
 // Linked unit 0x00324750: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"

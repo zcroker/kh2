@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of kn::Stitch.
+ * Functions: kn_stitch_cond_hp_ratio_with_enemies, kn::Stitch::ukulele_strike,
+ *   kn_stitch_count_visible_enemies, func_001185b0.
+ * Uses: kn::Friend, kn::Stitch, YS::ATTACK, YS::TARGET, YS::COLLISION,
+ *   dk_vsync_inv_func_frame_time, entry64_set_bit10.
+ */
 // Linked unit 0x00117778-0x00119bf8.
 #include "../naka/libkn/stitch.hpp"
 #include "../common/types.h"

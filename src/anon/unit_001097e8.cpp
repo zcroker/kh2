@@ -1,3 +1,10 @@
+/*
+ * System overview: GS image upload.
+ * Classes: kn::VU1Draw (1).
+ * Functions: kn::VU1Draw::makeSendImagePacket.
+ * Uses: kn::Vif1PacketBuffer, clear_quads_set_flags, entry16_init_flag16, entry16_init_flag96,
+ *   kn_vif1_packet_add_direct.
+ */
 // Linked unit 0x001097e8-0x00109c30 (GS image upload; was whole asm in src/anon/asm_001097e8.s).
 #include "../common/types.h"
 

@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, shared header: declarations and macros used by the
+ *   files next to it.
+ */
 /* libgcc2.c (gcc 3.2-ee-040921) types and the __udivmoddi4 body (longlong.h macros), shared by the
  * linked units _divdi3.c, _moddi3.c, _udivdi3.c and _umoddi3.c. Each of those objects has its own
  * out-of-line copy of __udivmoddi4 after its public function. __clz_tab (0x3784b0) lives in _clz.o. */

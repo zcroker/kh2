@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by unit_001c91c8.cpp (YS::ACTION_LKDASH). The acting
+ *   object is a YS::OBJ seen through YsPartyObj (yasui/libys/party_obj.h).
+ * Used by: src/anon/unit_001c91c8.cpp.
+ * Types: U1c91c8Param, U1c91c8Cfg.
+ */
 #ifndef UNIT_001C91C8_STRUCTS_HPP
 #define UNIT_001C91C8_STRUCTS_HPP
 // Data layouts used by unit_001c91c8.cpp (YS::ACTION_LKDASH). The acting object is a YS::OBJ seen

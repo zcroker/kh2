@@ -2,6 +2,10 @@
  * Linked unit 0x2fe018-0x2fe0c0 with its .rodata ("\n") at 0x3778d8. Third-party code notice: rebuilt to match;
  * not covered by this project's MIT License. newlib, Copyright (c) 1990 The Regents of the University of
  * California (BSD license). */
+/*
+ * System overview: newlib libc rebuild, reentrant (_r) routines that take the reent struct:
+ *   _puts_r, puts.
+ */
 #include "newlib.h"
 size_t strlen(const char *);
 int __sfvwrite(FILE *, struct __suio *);

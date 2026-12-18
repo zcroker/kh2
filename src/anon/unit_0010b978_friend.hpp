@@ -1,3 +1,9 @@
+/*
+ * System overview (header): kn::Friend object fields used by unit 0x0010b978 (accessors
+ *   kn__Friend__*).
+ * Used by: src/anon/unit_0010b978.cpp.
+ * Types: FriendObj10b978.
+ */
 #ifndef UNIT_0010B978_FRIEND_HPP
 #define UNIT_0010B978_FRIEND_HPP
 #include "../common/types.h"

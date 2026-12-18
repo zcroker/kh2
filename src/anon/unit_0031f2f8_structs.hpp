@@ -1,3 +1,7 @@
+/*
+ * System overview (header): struct layouts used by src/anon/unit_0031f2f8.cpp.
+ * Types: WinChildVt, WinChild, Word70Obj, YsList2.
+ */
 // Layouts seen by the linkonce copies in unit_0031f2f8.cpp. Reuses the window and SE owner layouts
 // from unit_0031e268_structs.hpp (Win590, Win398Inner, SeOwner); names are by offset or clear use only.
 #ifndef UNIT_0031F2F8_STRUCTS_HPP

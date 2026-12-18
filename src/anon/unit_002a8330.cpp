@@ -1,3 +1,11 @@
+/*
+ * System overview: List page setup . Flags: -G0 -g -fno-strict-aliasing. .rodata@00374c18: the two
+ *   format strings.
+ * Classes: Tz::JmMiniGame (1).
+ * Functions: Tz::JmMiniGame::UpdateList.
+ * Uses: Tz::JmNewInfo, YS::MESSAGE, Tz::JmMiniGame, Tz::JmWorldSel, Tz::MenuUtil, jiminy_list_sel,
+ *   jiminy_scroll_bar, jm_mini_game_grid, jm_mini_game_work.
+ */
 // Linked unit 0x002a8330-0x002a8748: list page setup (was whole asm in src/anon/batch_w3880.s).
 // Flags: -G0 -g -fno-strict-aliasing. .rodata@00374c18: the two format strings.
 // Notes: (1) the format pointer is a local set before the v[] reads, so the %hi of the string lives 6 insns and

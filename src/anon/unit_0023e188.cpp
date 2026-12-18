@@ -1,3 +1,11 @@
+/*
+ * System overview: Draw of the 4-slot model viewer (Mgr23da00 in unit_0023d260): sorts the active
+ *   slots by kind, drops dead handles, then draws each slot (screen offset, camera matrix, effect
+ *   list, colour). L130 2026-11-19.
+ * Functions: func_0023e188.
+ * Uses: ryj::EFFECT, Tz::MenuObj, YI::IMAGE_CACHE, kn::ModelObj, ryj::PAX::MANAGER,
+ *   dk_obj2d_is_registered, rect_sprite_draw_packet_2.
+ */
 // Linked unit 0x23e188-0x23e580: draw of the 4-slot model viewer (Mgr23da00 in unit_0023d260): sorts the active slots by kind, drops dead
 // handles, then draws each slot (screen offset, camera matrix, effect list, colour). L130 2026-11-19: matched with two empty asm reads.
 // O16 2026-11-20: one left (less-asm, see asm_review.tsv): `asm("" :: "r"(idx))` before the screen-offset adds gives idx one more

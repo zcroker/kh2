@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of Tz::JmTreasure, Tz::JmBattle.
+ * Functions: Tz::JmBattle::Exit, Tz::JmBattle::Init, Tz::JmTreasure::AdjustCurPos,
+ *   Tz::JmTreasure::CreateCursor, Tz::JmTreasure::CreateList, Tz::JmTreasure::Cur2WorldId,
+ *   Tz::JmTreasure::GetCurXMax, Tz::JmTreasure::LeaveList, Tz::JmTreasure::MoveCurcor,
+ *   Tz::JmTreasure::isExistList and 10 more.
+ * Uses: Tz::Jiminy, YS::MESSAGE, Tz::LightCur, Tz::JmTreasure, YS::JIGSAW, record408_alloc_init,
+ *   dk_obj2d_is_registered, dk_obj2d_heap, dk_sprite_message_vtable.
+ * Struct layouts: src/anon/unit_002a40c8_structs.hpp.
+ */
 // Linked unit 0x002a3ba8-0x002a4e38.
 #include "../common/types.h"
 #include <stdarg.h>

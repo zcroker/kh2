@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of Tz::JmQuest.
+ * Functions: Tz::JmQuest::AdjustPos, Tz::JmQuest::Control, Tz::JmQuest::Setup.
+ * Uses: Tz::Jiminy, Tz::JmQuest, Tz::Select, Tz::SelHist, Tz::JmCollection, global_zero_4dwords,
+ *   jiminy_item_image, jiminy_item_seq, jiminy_layout.
+ */
 // Linked unit 0x002a8ac8-0x002a9100 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

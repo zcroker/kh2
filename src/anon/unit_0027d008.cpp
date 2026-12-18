@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::CmConfig.
+ * Functions: Tz::CmConfig::UpdateList.
+ * Uses: Tz::CmConfig, YS::MESSAGE, camp_menu_list_sel, camp_menu_scroll_bar, cm_config_work.
+ */
 #include "../common/types.h"
 struct W1610Cl { u8 pad[24]; u8 sub[384]; s32 txt; s32 h; s32 z; u8 pad2[436 - 420]; };
 struct W1610Lb { s32 v; u8 pad2[436 - 4]; };

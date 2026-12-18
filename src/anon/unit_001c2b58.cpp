@@ -1,3 +1,11 @@
+/*
+ * System overview: Functions of YS::ABILITY, YS::HITMARK, YS::OBJTYPE23.
+ * Functions: YS::ABILITY::check, YS::ABILITY::init, YS::ABILITY::set_item, YS::ABILITY::set_level,
+ *   YS::HITMARK::Add, YS::HITMARK::Exec, YS::HITMARK::Init, YS::OBJTYPE23::ctor,
+ *   YS::OBJTYPE23::ctor_base, YS::PLAYERPARAM::apply and 12 more.
+ * Uses: YS::SAVERAM_BATTLE, YS::ENEMYBASE, YS::ITEM_TABLE, YS::ITEM, YS::PARTRAM, table_find_short,
+ *   bsearch, landing_entry_flag_test, progress_epsd.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include <stdarg.h>

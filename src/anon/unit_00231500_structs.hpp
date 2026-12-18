@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Layouts used by the sa::EVENT handlers in unit_00231500.cpp. Names are
+ *   by use where clear, otherwise by offset.
+ * Used by: src/anon/unit_00231500.cpp.
+ * Types: EvCmdBU, EvCmdVoice, EvMotionWk.
+ */
 // Layouts used by the sa::EVENT handlers in unit_00231500.cpp.
 // Names are by use where clear, otherwise by offset.
 #ifndef UNIT_00231500_STRUCTS_HPP

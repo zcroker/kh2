@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Data layouts used by src/anon/unit_0029d008.cpp (Tz::JmDic, Jiminy
+ *   dictionary pages).
+ * Used by: src/anon/unit_0029d008.cpp.
+ * Types: JmDicWork, JmInfo3Entry.
+ */
 #pragma once
 // Data layouts used by src/anon/unit_0029d008.cpp (Tz::JmDic, Jiminy dictionary pages).
 #include <stddef.h>

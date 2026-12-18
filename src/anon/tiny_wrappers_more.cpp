@@ -1,3 +1,10 @@
+/*
+ * System overview: auto-generated collection file of small wrapper functions (each mostly forwards
+ *   to one other function), grouped by build options.
+ * Not in the current build list (no object file is made from it); 101 unit files note that code
+ *   came from here, so it is probably kept as a record of the earlier split.
+ * Functions: duplicate_unplaced_00276fd0.
+ */
 #include "../common/types.h"
 
 u32 __register_frame_info_bases(u32, u32, u32, u32);

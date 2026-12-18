@@ -3,6 +3,10 @@
  * Copyright (C) Free Software Foundation, Inc. That code is licensed under the GNU General
  * Public License, version 2 or later, with the GCC runtime library exception. It is not
  * covered by this project's MIT License. */
+/*
+ * System overview: libgcc (GCC runtime) rebuild, soft-float (fp-bit) helper that packs or unpacks
+ *   the float/double format: __make_fp.
+ */
 /* libgcc _make_sf (gcc 3.2-ee-040921), 0x314698-0x3146c8: __make_fp. Linked unit (linked_units.tsv). */
 #define FLOAT
 #include "fp-bit.h"

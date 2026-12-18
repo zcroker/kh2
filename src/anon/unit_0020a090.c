@@ -1,3 +1,8 @@
+/*
+ * System overview: Strip particle init; moved from src/anon/batch_wcx2_nsi.c.
+ * Functions: birth.
+ * Uses: dpcmp, fptodp, megabirth_filter_rand_spread_s8, ppp_data_header.
+ */
 // Linked unit 0x0020a090-0x0020a510 (strip particle init; moved from src/anon/batch_wcx2_nsi.c).
 #include "../common/types.h"
 

@@ -1,3 +1,7 @@
+/*
+ * System overview: Ring init (was part of the whole-asm blob at 0x1fe8d8).
+ * Functions: func_001ff0e0.
+ */
 // Linked unit 0x001ff0e0-0x001ff110: ring init (was part of the whole-asm blob at 0x1fe8d8).
 #include "../common/types.h"
 namespace n001ff080 {

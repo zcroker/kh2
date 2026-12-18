@@ -7,6 +7,10 @@
  * before a `jr ra` into its delay slot, as in the original (the volatile TX FIFO store in sio_putc, the
  * second half of the 64-to-32-bit truncation in kprintf_double_to_int), while the rest of kprintf.o needs the 2.9
  * toolchain's own assembler (it keeps the nop after c.eq.s). */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kprintf_deci2_putc, kprintf_double_to_int,
+ *   kprintf_sio_putc, sio_putc.
+ */
 
 extern void kputs(char *);
 

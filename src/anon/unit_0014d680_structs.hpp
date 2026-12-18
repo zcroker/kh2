@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Draw buffer object used by the drawbuf_* functions in unit_0014d680.cpp
+ *   (480 bytes). Names are by use where clear, otherwise by offset.
+ * Used by: src/anon/unit_0014d680.cpp.
+ * Types: DrawBuf.
+ */
 // Draw buffer object used by the drawbuf_* functions in unit_0014d680.cpp (480 bytes).
 // Names are by use where clear, otherwise by offset.
 #ifndef UNIT_0014D680_STRUCTS_HPP

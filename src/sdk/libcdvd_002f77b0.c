@@ -5,6 +5,10 @@
  * the game links. It is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv): a part of the object, compiled as one file. Its .rodata (the messages) is at
  * 0x376d10; the object's .data and .bss stay outside, reached by name. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libcdvd: sceCdDiskReady, cdvd_disk_ready_old,
+ *   cdvd_scmd34_call, sceCdBreak, sceCdChgSys, sceCdGetError, sceCdRead.
+ */
 typedef unsigned int u32;
 typedef struct { int pad[9]; void *serve; int pad2[6]; } CdClient;
 typedef struct { unsigned char trycount, spindlctrl, datapattern, pad; } RMode;

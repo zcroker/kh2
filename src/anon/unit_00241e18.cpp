@@ -1,3 +1,9 @@
+/*
+ * System overview: Tz::MCard tail.
+ * Classes: Tz::MCard (2).
+ * Functions: mcard_pick_random_available_entry, Tz::MCard::ChgWorldName, Tz::MCard::GetMCInfo.
+ * Uses: dk::Clock, m_card_info.
+ */
 // Linked unit 0x00241e18-0x00241f20: Tz::MCard tail.
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

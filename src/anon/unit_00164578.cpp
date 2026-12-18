@@ -1,3 +1,9 @@
+/*
+ * System overview: Functions of dk::OctCollFile.
+ * Functions: dk::OctCollFile::collisionSphere, dk::OctCollFile::collisionSphere_2,
+ *   poly_closest_edge_point, func_00164c70.
+ * Uses: dk::OctCollFile, dk::Aabbox, aabbox_quantize, vtable_get12, zero_6_halfwords.
+ */
 #include "../common/types.h"
 
 inline void* operator new(unsigned int, void* p) { return p; }

@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Jiminy journal flag block (0x968 bytes, allocated by
+ *   Tz::JmNewInfo::Init; pointer at jm_new_info_flags, a second block with the same layout at
+ *   jm_complete_flags). Each field is a bit array (bit n = word n>>5, mask 1<<(n&31)).
+ * Used by: src/anon/unit_002a99c8.cpp.
+ * Types: JmSram, JmDataHdr, JmInfoEnt, JigsawEnt, TreasureEnt.
+ */
 #ifndef UNIT_002A99C8_STRUCTS_HPP
 #define UNIT_002A99C8_STRUCTS_HPP
 #include "../common/types.h"

@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Layouts seen through raw offsets in unit_002ca0e0.cpp (dk::WM_GLANDING,
+ *   world map gummi landing menu).
+ * Used by: src/anon/unit_002ca0e0.cpp.
+ * Types: WMGlanding.
+ */
 #pragma once
 // Layouts seen through raw offsets in unit_002ca0e0.cpp (dk::WM_GLANDING, world map gummi landing menu).
 #include "../common/sysroot.h"

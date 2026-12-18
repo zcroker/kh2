@@ -3,6 +3,9 @@
  * the game links. It is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv, as=ee-as): the T3_COUNT read is a plain volatile load; the assembler
  * moves it into the jal delay slot, as in the original. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kernel_ReleaseAlarm.
+ */
 typedef struct { unsigned short target; unsigned short time; int id; void *callback; void *common; void *gp; } Alarm;
 extern int alarm_count;
 extern unsigned long alarm_id_bitmap;

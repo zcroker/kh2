@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Small records reached through BD_VALUE script arguments in
+ *   unit_0016d2e0.cpp.
+ * Used by: src/anon/unit_0016d2e0.cpp.
+ * Types: BdVec3f, GmThreadNode.
+ */
 #pragma once
 // Small records reached through BD_VALUE script arguments in unit_0016d2e0.cpp.
 #include "../common/types.h"

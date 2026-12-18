@@ -1,3 +1,9 @@
+/*
+ * System overview (header): YS::OBJ as seen by the Ts__trap_* script functions in unit_002e7b10
+ *   (any object kind). Only the fields this unit touches are named; the rest is padding.
+ * Used by: src/anon/unit_002e7b10.cpp.
+ * Types: TsTrapObj, TsTrapRef.
+ */
 #ifndef UNIT_002E7B10_STRUCTS_HPP
 #define UNIT_002E7B10_STRUCTS_HPP
 #include "../common/types.h"

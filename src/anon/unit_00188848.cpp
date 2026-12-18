@@ -1,3 +1,15 @@
+/*
+ * System overview: File 0x188848-0x189d38: party/form RAM helpers, the event-table setup and its
+ *   two command callbacks (0x1892d8, 0x189740). Functions marked "gap" were never written before.
+ *   One namespace per old source function.
+ * Classes: YS::SAVERAM_BATTLE (9), YS::PARTRAM (7), YS::ANMATR (4), YS::FORMRAM (2).
+ * Functions: YS::ANMATR::CheckRangeCallback, YS::PARTRAM::PARTRAM, YS::PARTRAM::add_item,
+ *   YS::PARTRAM::get_next_exp, YS::PARTRAM::recharge, YS::PARTRAM::set_item_max,
+ *   YS::SAVERAM_BATTLE::SAVERAM_BATTLE, YS::SAVERAM_BATTLE::SAVERAM_BATTLE_C1,
+ *   YS::SAVERAM_BATTLE::inc_kill_count, YS::SAVERAM_BATTLE::inc_rccount and 18 more.
+ * Uses: YS::OBJ, YS::ANMATR, YS::BTLOBJ, YS::SAVERAM_BATTLE, YS::COLLISION_FLAG,
+ *   pair_flag_table_set_off, bitset_set_bit_off4, pair_flag_table_set_on, save_data.
+ */
 // File 0x188848-0x189d38: party/form RAM helpers, the event-table setup and its two command
 // callbacks (0x1892d8, 0x189740). Functions marked "gap" were never written before.
 // One namespace per old source function.

@@ -1,3 +1,8 @@
+/*
+ * System overview: PartMng family: particle spawn, physics step, emitter update; plain C.
+ * Functions: megabirth_birth, megabirth_calc, megabirth_update.
+ * Uses: fill_words, fptodp, megabirth_rand_spread_s8, ppp_cur_pobj.
+ */
 // Linked unit 0x00203b48-0x00204dd8 (partMng family: particle spawn, physics step, emitter update; plain C).
 #include "../common/types.h"
 

@@ -1,3 +1,9 @@
+/*
+ * System overview: RyjProg/pppRyjMegaPlace.c part: item add, buffer set-up, two render lists; plain
+ *   C.
+ * Functions: draw_model, draw_shape, entry_megaplace_lamp, func_00206470.
+ * Uses: memset, pppAlloc, pppGetRotMatrixXYZ, ppp_assert_fail.
+ */
 // Linked unit 0x00206388-0x00206be8 (ryjProg/pppRyjMegaPlace.c part: item add, buffer set-up, two render lists; plain C).
 #include "../common/types.h"
 

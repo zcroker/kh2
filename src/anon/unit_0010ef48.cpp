@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: kn_friend_choose_action.
+ * Functions: kn_friend_choose_action, func_0010f098, func_0010f1e8.
+ * Uses: kn::FriendPersonality, kn_friend_get_repeated_action.
+ */
 // Linked unit 0x0010ef48-0x0010f338 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

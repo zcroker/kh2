@@ -1,3 +1,12 @@
+/*
+ * System overview: World map landing info window (dk::WM_LANDING_INFO), first part: two helpers and
+ *   the C2/C1 ctor pair. The rest of the file is unit_002c7e68.cpp.
+ * Classes: worldmap::Warp (2), dk::WM_LANDING_INFO (1).
+ * Functions: dk::WM_LANDING_INFO::WM_LANDING_INFO, worldmap::Warp::exec, worldmap::Warp::start,
+ *   func_002c7108.
+ * Uses: Tz::Layout, YS::OBJ, WORLD, YI::IMAGE_FREEZE, YI::LAYOUT, clock_get_record_time_hmsms,
+ *   dk_obj2d_vtable, dk_sprite_message_vtable, dk_sprite_set_parent.
+ */
 // Linked unit 0x2c6eb8-0x2c7e68: world map landing info window (dk::WM_LANDING_INFO), first part:
 // two helpers and the C2/C1 ctor pair. The rest of the file is unit_002c7e68.cpp.
 #include "../common/types.h"

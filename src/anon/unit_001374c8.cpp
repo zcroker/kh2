@@ -1,3 +1,13 @@
+/*
+ * System overview: Functions of dk::TREASURE_INFO, dk::TREASURE_BOX_INFO, dk::TREASURE_EVENT_INFO.
+ * Functions: dk::TREASURE_INFO::on, dk::TREASURE_INFO::exit, dk_treasure_box_info_init,
+ *   dk_treasure_info_create_manager, dk::TREASURE_INFO::openEventInfo,
+ *   dk::TREASURE_INFO::isEventInfoExist, dk::TREASURE_INFO::isEventInfoAllEnd,
+ *   dk::TREASURE_BOX_INFO::destroy, dk::TREASURE_BOX_INFO::init, dk::TREASURE_BOX_INFO::update and
+ *   12 more.
+ * Uses: YS::ITEMPIC, dk::Obj2D, dk::Sprite, YI::IMAGE, YI::SEQUENCE, dk_sprite_set_parent,
+ *   dk_obj2d_is_registered, dk_obj2d_heap, dk_obj2d_vtable.
+ */
 #include "../common/types.h"
 #include <stdarg.h>
 #include "../kn/fvector.hpp"

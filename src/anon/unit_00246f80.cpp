@@ -1,3 +1,8 @@
+/*
+ * System overview: Own flags: -fno-strength-reduce.
+ * Functions: func_00246f80.
+ * Uses: dk_obj2d_is_registered, heco_sel_info.
+ */
 // Linked unit 0x00246f80-0x00247198 (own flags: -fno-strength-reduce)
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

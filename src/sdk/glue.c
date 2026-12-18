@@ -3,6 +3,10 @@
  * Linked unit 0x305be8-0x305e70 (the object starts earlier: 0x305aa0, 0x305ab0 and whole-asm 0x305b40 stay outside).
  * Third-party code notice: this is a routine from Sony Computer Entertainment's PlayStation 2 Runtime Library that
  * the game links, rebuilt to match. It is not covered by this project's MIT License. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: glue_close, glue_fstat, glue_getpid,
+ *   glue_isatty, glue_kill, glue_lseek, glue_open, glue_read and 4 more.
+ */
 extern int deci2_tty_open(void);
 extern int deci2_tty_write(int a, int b);
 extern int deci2_tty_read(int a, int b);

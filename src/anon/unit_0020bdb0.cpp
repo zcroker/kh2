@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: megabirth_model_filter_emit.
+ * Functions: megabirth_model_filter_emit.
+ * Uses: birth_2, memset, ppp_camera_inv_matrix, sceVu0ApplyMatrix.
+ */
 // Linked unit 0x0020bdb0-0x0020bef8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

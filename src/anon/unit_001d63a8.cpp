@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of YS::CROWD_N_MU060, YS::ANTI_FORM.
+ * Functions: YS::ANTI_FORM::IsFinal, YS::CROWD_N_MU060::CROWD_N_MU060, YS::CROWD_N_MU060::Create,
+ *   YS::CROWD_N_MU060::MakeBow, YS::CROWD_N_MU060::_OVR_appear, func_001d64f8.
+ * Uses: YS::CROWDOBJ, YS::BG, YS::CROWDEFFECT, YS::CROWD_EVENT, YS::MASSOBJ::APPEAR_ITER,
+ *   copy_2quads_and_ratio, rand_state, saveram_battle, ys_pref_player.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "auto80_199_queue_decls.hpp"

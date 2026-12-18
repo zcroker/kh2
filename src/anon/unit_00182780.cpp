@@ -1,3 +1,11 @@
+/*
+ * System overview: The player as YS__UNIT__ExecTask sees it (YS::BTLOBJ plus one word).
+ * Classes: YS::UNIT (23).
+ * Functions: YS::UNIT::Activate, YS::UNIT::ActivateAll, YS::UNIT::ClearPlayer, YS::UNIT::Entry,
+ *   YS::UNIT::EntryScript, YS::UNIT::ExecTask, YS::UNIT::GetPath, YS::UNIT::GetPathByID,
+ *   YS::UNIT::InitMinigame, YS::UNIT::ReadRequest and 10 more.
+ * Uses: YS::UNIT_GROUP, YS::OBJ, YS::AREADATA, YS::BTLOBJ, YS::UNITSCRIPT, unit_group_delete_objs.
+ */
 #include "../common/types.h"
 #include "unit_00185d10_obj.h"
 

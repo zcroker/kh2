@@ -1,3 +1,13 @@
+/*
+ * System overview: Globals reached by address (symbols for the shiftable build).
+ * Classes: YS::PRIZE_CA (9), YS::PRIZE (1).
+ * Functions: YS::PRIZE_CA::InitAppear, YS::PRIZE_CA::PRIZE_CA, YS::PRIZE_CA::Return,
+ *   YS::PRIZE_CA::_OVR_check_get, YS::PRIZE_CA::dtor, YS::PRIZE_CA::dtor_base,
+ *   YS::PRIZE_CA::dtor_delete, YS::PRIZE_CA::on_get, YS::PRIZE::appear, YS::PRIZE_CA::Appear and 2
+ *   more.
+ * Uses: YS::BTLOBJ, YS::OBJ, YS::PRIZEEFFECT, YS::BG, YS::PRIZE, obj_bounce_on_ground,
+ *   prize_appear_scattered, rand_state, ys_prize_ca_vtable.
+ */
 #include "../common/types.h"
 #include "unit_00185d10_obj.h"
 

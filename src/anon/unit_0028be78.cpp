@@ -1,3 +1,9 @@
+/*
+ * System overview: Scroll bar position update.
+ * Classes: Tz::ScrollBar (1).
+ * Functions: Tz::ScrollBar::SetPos.
+ * Uses: multiseq_set_item_pair.
+ */
 // Linked unit 0x0028be78-0x0028bfc0 (scroll bar position update; was whole asm in src/anon/batch_w3884.s).
 #include "../common/types.h"
 

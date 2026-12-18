@@ -6,6 +6,9 @@
  * Permission to use, copy, modify, and distribute this software is freely granted,
  * provided that this notice is preserved.
  */
+/*
+ * System overview: newlib libm (fdlibm) rebuild, IEEE-754 core routine: __ieee754_sqrt.
+ */
 #include "fdlibm.h"
 
 /* Double arithmetic is soft-float: gcc calls dpadd/dpsub/dpmul/dpdiv/dpcmp, the game's libgcc copies. */

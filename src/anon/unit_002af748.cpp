@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of Tz::JmPuzzle.
+ * Functions: Tz::JmPuzzle::CtrlGame, Tz::JmPuzzle::CtrlSel, Tz::JmPuzzle::SetupGame,
+ *   Tz::JmPuzzle::SetupTutorial.
+ * Uses: Tz::JmPuzzle, Tz::Jiminy, Tz::Select, Tz::SelHist, YS::MESSAGE, global_zero_4dwords,
+ *   halfword_table_374cb0, jiminy_item_image, jiminy_item_seq.
+ */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"
 #include <stdarg.h>

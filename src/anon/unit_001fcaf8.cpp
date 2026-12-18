@@ -1,3 +1,8 @@
+/*
+ * System overview: Probably standalone helpers: pppKeDMat, pppKeDMatFr.
+ * Functions: pppKeDMat, pppKeDMatFr, func_001fcaf8, func_001fcc58.
+ * Uses: ppp_cur_pobj, ppp_part_scale, ppp_proj_matrix, ppp_rot_matrix_zyx.
+ */
 // Linked unit 0x001fcaf8-0x001fcd70 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Structs for src/anon/unit_0019fb70.cpp (YS::SHEET helpers). Field names
+ *   follow the YS__SHEET__* functions that use them; unclear fields keep field_<hex offset>.
+ * Used by: src/anon/unit_0019fb70.cpp.
+ * Types: YsSheetOwner, YsParam, YsObjAction, YsObj19fb70, YsAttackParam, YsAttackTable,
+ *   YsSheetPool, YsSysTables, YsWorldWork, YsItemParam, YsCountLimit, YsComboArg and 1 more.
+ */
 // Structs for src/anon/unit_0019fb70.cpp (YS::SHEET helpers). Field names follow the
 // YS__SHEET__* functions that use them; unclear fields keep field_<hex offset>.
 #pragma once

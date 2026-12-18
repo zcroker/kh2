@@ -1,3 +1,9 @@
+/*
+ * System overview: Ppp programs.
+ * Functions: pppKeBornRnd, pppKeBornRnd2, pppKeBornRnd2_Born, pppKeBornRnd3, pppKeBornRnd3_Born,
+ *   pppKeBornRnd4_Born, func_001f5978, func_001f5cb0, func_001f5ef8, func_001f6130.
+ * Uses: KeBornRnd2, KeVu0CopyVecXYZ, KeVu0RndI, KeVu0SubVecXYZ.
+ */
 // Linked unit 0x001f5978-0x001f6298 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 #include "unit_001fb350_obj.h"

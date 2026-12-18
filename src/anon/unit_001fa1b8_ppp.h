@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Structs for the ppp programs in unit_001fa1b8.cpp (KeShpDtt, KeLnsLp,
+ *   KeLnsArnd, KeLnsClm, KeLnsCrn, KeLnsFls).
+ * Used by: src/anon/unit_001fa1b8.cpp.
+ * Types: PppPrgCtx, PppWork1fa5f8, PppPrmHdr, PppPrmLnsLp, PppWorkLnsLp, PppPrmLnsShp,
+ *   PppWorkLnsShp, PppWorkLnsShp2, PppShpHdr, PppDataHdr, PppMtxBlk.
+ */
 // Structs for the ppp programs in unit_001fa1b8.cpp (KeShpDtt, KeLnsLp, KeLnsArnd, KeLnsClm, KeLnsCrn, KeLnsFls).
 // Every ppp program function gets (obj, prm, ctx): ctx->off[i] is the offset of the program's i-th work area,
 // found at (u8*)obj + ctx->off[i] + 0xa0.

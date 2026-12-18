@@ -1,4 +1,7 @@
 /* Sony PS2 Runtime Library: libkernl kernel-patch helper. ee-gcc 2.9-991111 -O2 -G0. */
+/*
+ * System overview: Sony PS2 SDK rebuild, libkernl: kernel_load_osd_config.
+ */
 /* 64-bit kernel config word at 0x80074700 (bitfields). */
 typedef struct {
     unsigned long f0 : 6;

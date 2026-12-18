@@ -1,3 +1,9 @@
+/*
+ * System overview: RyjProg/pppRyjDrawShipolyBone.c: trail/strip set-up and draw; set-up moved from
+ *   src/anon/batch_wcx2_nsi.c, draw 0x203740 was a gap.
+ * Functions: ryj_shipoly_bone_update_samples, func_00203740.
+ * Uses: pppAlloc, ppp_assert_fail, ppp_cur_pobj, ppp_data_header.
+ */
 // Linked unit 0x00203408-0x002039c0 (ryjProg/pppRyjDrawShipolyBone.c: trail/strip set-up and draw; set-up moved from src/anon/batch_wcx2_nsi.c, draw 0x203740 was a gap).
 #include "../common/types.h"
 #include "batch_w3853b_nsa.h"  /* PppPObjC, ShipolyDataHdr */

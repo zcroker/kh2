@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Layout of the YI::SPRITE object used by the functions in
+ *   unit_00237068.cpp. Names come from the setter/getter that uses each field; unclear fields are
+ *   named by offset.
+ * Used by: src/anon/unit_00237068.cpp.
+ * Types: YiSprGroupEnt, YiSprGroupIdx, YiSprite.
+ */
 // Layout of the YI::SPRITE object used by the functions in unit_00237068.cpp.
 // Names come from the setter/getter that uses each field; unclear fields are named by offset.
 #ifndef UNIT_00237068_STRUCTS_HPP

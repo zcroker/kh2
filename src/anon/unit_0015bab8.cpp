@@ -1,3 +1,12 @@
+/*
+ * System overview: Functions of dk::MapColor, dk::Radar, dk::ObjEntry.
+ * Functions: dk_radar_create, dk_radar_enable, dk_radar_destroy, dk_radar_disable,
+ *   dk::Radar::update, dk::MapColor::init, dk::MapColor::setDefaultFog, dk::MapColor::setFog,
+ *   dk::MapColor::setFogFar, dk::MapColor::setup and 11 more.
+ * Uses: dk::BgObj, kn::VU1Draw, ryj::EFFECT, YS::OBJ, dk::INFO_BASE, dbuf_set_clear_color,
+ *   dk_bgobj_allocator, dk_map_color_current, dk_map_color_default.
+ * Struct layouts: src/anon/unit_0015bab8_structs.hpp.
+ */
 // Linked unit (extracted from the matched per-function sources).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

@@ -1,3 +1,12 @@
+/*
+ * System overview: Ts lock-on helpers (0x2ea2b8-0x2eaa68): two small classes with vtable 0x363410
+ *   (C2/C1 ctor pairs).
+ * Classes: Ts::ACTION_TT_BALL_BLOW (1).
+ * Functions: Ts::ACTION_TT_BALL_BLOW::ctor, func_002ea2b8, func_002ea2f8, func_002ea318,
+ *   func_002ea338, func_002ea360, func_002ea450.
+ * Uses: dk::Octree, YS::OBJ, YS::BG, YS::MOTION, dk_vsync_func_frame_time,
+ *   dk_vsync_inv_func_frame_time, dpcmp, fptodp.
+ */
 #include "../common/types.h"
 
 // Ts lock-on helpers (0x2ea2b8-0x2eaa68): two small classes with vtable 0x363410 (C2/C1 ctor pairs;

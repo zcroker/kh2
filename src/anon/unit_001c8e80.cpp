@@ -1,3 +1,13 @@
+/*
+ * System overview: The file after mutex.cpp. Its vtable is at 0x351ed0 (gap methods 0x1c8f68 and
+ *   0x1c8fc0 written here). No .rodata; the next file (vtable 0x351f08) starts at 0x1c91c8.
+ * Classes: YS::ACTION_CARPETBLOW (2), YS::DARKNESS (2), YS::ACTION_LKDASH (1).
+ * Functions: YS::ACTION_CARPETBLOW::jump, YS::ACTION_CARPETBLOW::jump_height, YS::DARKNESS::Set,
+ *   id_in_201_204, is_field340_eq195, YS::DARKNESS::Init, sys_table_set_darkness,
+ *   YS::ACTION_LKDASH::check_cancel, carpet_jump_check_land, func_001c8f68 and 1 more.
+ * Uses: YS::OBJ, YS::ACTION_BLOW, YS::ACTION_CARPETJUMP, YS::MOTION, id_in_201_204,
+ *   is_field340_eq195, bsearch.
+ */
 // Linked unit 0x1c8e80-0x1c91c8: the file after mutex.cpp. Its vtable is at 0x351ed0 (gap methods
 // 0x1c8f68 and 0x1c8fc0 written here). No .rodata; the next file (vtable 0x351f08) starts at 0x1c91c8.
 

@@ -1,3 +1,13 @@
+/*
+ * System overview: Draw-state helpers (0x10a918-0x10aef0), incl. the never-written 0x10aea0 (log2
+ *   of a size). Split from unit_00109c30.cpp where .rodata becomes 8-aligned. Each function keeps
+ *   the declarations of the source it was.
+ * Classes: kn::VU1Draw (4).
+ * Functions: draw_bump_alloc, get_and_set_global_34ed4, get_global_34ed4,
+ *   kn::VU1Draw::frameBuffer2Texture, kn::VU1Draw::getContext, kn::VU1Draw::shadowEnv,
+ *   kn::VU1Draw::shadowTextureSoft, table_entry_word_34edc, func_0010abf0, func_0010aea0.
+ * Uses: kn::Vif1, kn_vu1draw_context.
+ */
 #include "../common/types.h"
 
 // Draw-state helpers (0x10a918-0x10aef0), incl. the never-written 0x10aea0 (log2 of a size). Split from unit_00109c30.cpp where .rodata becomes 8-aligned.

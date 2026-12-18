@@ -1,3 +1,10 @@
+/*
+ * System overview: Functions of Tz::JmTreasure.
+ * Functions: Tz::JmTreasure::UpdateGraList, Tz::JmTreasure::UpdateItemMess,
+ *   Tz::JmTreasure::UpdateNewMark, select_id_by_check, func_002a3908.
+ * Uses: Tz::JmNewInfo, Tz::JmTreasure, YS::MESSAGE, Tz::MenuUtil, YS::ITEM_TABLE, memset,
+ *   jm_treasure_list, jm_treasure_work, menu_mode_is_7_or_26.
+ */
 // Linked unit 0x002a3648-0x002a3ba8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

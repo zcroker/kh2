@@ -1,3 +1,10 @@
+/*
+ * System overview (header): Layouts used through raw offsets in unit_00114a90.cpp
+ *   (kn::FriendPersonality subclasses, kn::Stitch). Names are by use where clear, otherwise by
+ *   offset.
+ * Used by: src/anon/unit_00114a90.cpp.
+ * Types: Arg115128Sub, Arg115128, KnStitchView.
+ */
 // Layouts used through raw offsets in unit_00114a90.cpp (kn::FriendPersonality subclasses, kn::Stitch).
 // Names are by use where clear, otherwise by offset.
 #ifndef UNIT_00114A90_STRUCTS_HPP

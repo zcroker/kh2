@@ -1,3 +1,12 @@
+/*
+ * System overview: A registry of up to three 96-byte-entry tables (searched by key), plus a
+ *   camera-matrix follower and its command setter.
+ * Classes: YS::EVENT_CAMERA (2), Registry (2).
+ * Functions: YS::EVENT_CAMERA::make_matrix, YS::EVENT_CAMERA::replace, Registry::Registry,
+ *   event_table_bsearch, registry96_add, registry96_bsearch, registry96_find_slot,
+ *   registry96_next_entry, registry96_on_add_nop, registry96_remove and 6 more.
+ * Uses: YS::OBJ, bsearch.
+ */
 #include "../common/types.h"
 #include <stddef.h>
 

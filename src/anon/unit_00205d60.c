@@ -1,3 +1,10 @@
+/*
+ * System overview: 0x00205d60: particle/emitter draw. Per-entry scale matrices, then for each live
+ *   point: packet alloc, colour from the emitter entry, frame pick (VU0 random frame when frame ==
+ *   255 and the last frame is flagged), model (and more).
+ * Functions: pppRyjMegaBirthPrizeDraw.
+ * Uses: gs_resend_cached_ad_pairs, hw_regs_setup, ppp_camera_matrix, ppp_cur_pobj.
+ */
 /* 0x00205d60: particle/emitter draw. Per-entry scale matrices, then for each live point: packet alloc, colour from the
    emitter entry, frame pick (VU0 random frame when frame == 255 and the last frame is flagged), model matrix via VU0,
    packet submit, frame advance.

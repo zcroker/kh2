@@ -2,6 +2,10 @@
  * Linked unit 0x2fded8-0x2fdf88 with its .data at 0x3660a8. Malloc locking for the EE: interrupts are switched
  * off while the heap is in use, unless the caller is an interrupt handler. Third-party code notice: rebuilt to
  * match; not covered by this project's MIT License. */
+/*
+ * System overview: newlib libc rebuild, standard C library routines: __malloc_lock,
+ *   __malloc_unlock.
+ */
 #include "newlib.h"
 asm("QueryIntrContext = ee_intr_disabled");
 int QueryIntrContext(void);

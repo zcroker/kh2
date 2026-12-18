@@ -1,3 +1,9 @@
+/*
+ * System overview (header): Struct views used by src/anon/unit_001a2a50.cpp (YS::ITEM, YS::SHEET
+ *   helpers).
+ * Used by: src/anon/unit_001a2a50.cpp.
+ * Types: YsItemEntry24.
+ */
 // Struct views used by src/anon/unit_001a2a50.cpp (YS::ITEM, YS::SHEET helpers).
 #pragma once
 #include "../common/types.h"

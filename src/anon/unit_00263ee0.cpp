@@ -1,3 +1,8 @@
+/*
+ * System overview: Functions of Tz::IShopInfo.
+ * Functions: Tz::IShopInfo::GetShopTbl.
+ * Uses: Tz::IShopInfo, YS::MENUFLAG, get_global_36f1d0, ishopinfo_add_other_shop_items.
+ */
 // Linked unit 0x00263ee0-0x002640a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/cmenu_item.hpp"
 #include "../tozawa/cmenu_slbase.hpp"

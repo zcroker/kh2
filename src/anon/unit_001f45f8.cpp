@@ -1,3 +1,11 @@
+/*
+ * System overview: Ppp programs.
+ * Functions: pppKeThResCon, pppEiDrawShipolyDes, pppKeTh, pppKeThCon, pppKeThTp,
+ *   ppp_project_point_on_screen, func_001f4498, func_001f4520, func_001f4d90, func_001f4e78 and 29
+ *   more.
+ * Uses: KeThCp_AddBp, KeThCp_Draw, KeThCp_Init, KeThCp_Update.
+ * Struct layouts: src/anon/unit_001f45f8_structs.h.
+ */
 // Linked unit 0x001f4498-0x001f5670 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 #include "unit_001fb350_obj.h"  // PppPObj (work areas at 0xa0), PppCmd (offs[])
