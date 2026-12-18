@@ -27,7 +27,7 @@ struct MgALEscape {
     u32 afp_data;           // 0x6c, data passed to the Ti::Afp constructor
     u8* afp;                // 0x70, Ti::Afp, 12 bytes
     s32 course;             // 0x74, argument of Ti::MapPathOpt::get_course_info
-    f32 field_78;           // 0x78, passed to Ti::Afp::calc_all_matrix
+    f32 path_pos;           // 0x78, passed to Ti::Afp::calc_all_matrix
 };
 MJ_CHECK(MgALEscape, field_58, 0x58);
 MJ_CHECK(MgALEscape, field_60, 0x60);
@@ -36,7 +36,7 @@ MJ_CHECK(MgALEscape, path, 0x68);
 MJ_CHECK(MgALEscape, afp_data, 0x6c);
 MJ_CHECK(MgALEscape, afp, 0x70);
 MJ_CHECK(MgALEscape, course, 0x74);
-MJ_CHECK(MgALEscape, field_78, 0x78);
+MJ_CHECK(MgALEscape, path_pos, 0x78);
 
 // Ti::ACTION_PO_JUMP and its PLAYER/TIGGER/ROO variants (partial view with the fields used here).
 struct ActPoJump {

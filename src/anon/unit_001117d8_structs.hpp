@@ -51,7 +51,7 @@ struct FdObj {
     u8 pad_cd4[0xcd8 - 0xcd4];
     u32 field_cd8;                // +0xcd8
     u8 pad_cdc[0xcec - 0xcdc];
-    u32 field_cec;                // +0xcec  (set from the damage record's +0x10 object)
+    u32 last_attacker;                // +0xcec  (set from the damage record's +0x10 object)
     u8 pad_cf0[0xcf4 - 0xcf0];
     u32 field_cf4;                // +0xcf4
     u32 to_script;                // +0xcf8
@@ -71,7 +71,7 @@ U1117D8_CHECK(FdObj, flags, 0xb7c);
 U1117D8_CHECK(FdObj, field_be0, 0xbe0);
 U1117D8_CHECK(FdObj, field_cd0, 0xcd0);
 U1117D8_CHECK(FdObj, field_cd8, 0xcd8);
-U1117D8_CHECK(FdObj, field_cec, 0xcec);
+U1117D8_CHECK(FdObj, last_attacker, 0xcec);
 typedef char check_FdObj_movement[(offsetof(FdObj, be0.movement) == 0xc00) ? 1 : -1];
 typedef char check_FdObj_size[(sizeof(FdObj) == 0xd00) ? 1 : -1];
 U1117D8_CHECK(FdObj, field_cf4, 0xcf4);

@@ -18,18 +18,18 @@
 // Libretto slot (Libretto.slot): word 0x10 is passed to YS__CACHE_BUFF__WaitFlush.
 struct U2BE020_LibrettoSlot {
     u8 pad_0[0x10];
-    u32 field_10;           // 0x10
+    u32 cache_buf;           // 0x10
 };
-U2BE020_CHECK(U2BE020_LibrettoSlot, field_10, 0x10);
+U2BE020_CHECK(U2BE020_LibrettoSlot, cache_buf, 0x10);
 
 // BAR archive entry returned by bar_find_nth (16 bytes).
 struct U2BE020_BarEntry {
     u32 field_0;            // 0x0
     u32 field_4;            // 0x4
-    u32 field_8;            // 0x8 motion / voice argument
+    u32 motion_id;            // 0x8 motion / voice argument
     u32 field_c;            // 0xc
 };
-U2BE020_CHECK(U2BE020_BarEntry, field_8, 0x8);
+U2BE020_CHECK(U2BE020_BarEntry, motion_id, 0x8);
 
 // worldmap::ObjWidget (560 bytes, stored in Libretto.widgets[]).
 struct U2BE020_ObjWidget {

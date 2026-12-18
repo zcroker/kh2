@@ -1031,7 +1031,7 @@ void YS__BTLOBJ__exec_damage_hitback(u8* o, Q16* v, f32 s) {
     Q16 t;
     QCOPY(&t, v);
     VP* h = (VP*)YS_BTL(o)->ctl_btl;
-    t.w = s * ((YsPrefPlayer*)ys_pref_player)->field_38;
+    t.w = s * ((YsPrefPlayer*)ys_pref_player)->hitback_scale;
     t.y = 50.0f;
     (*(VFn3*)(h->vt + 8))(h, o, &t);
 }

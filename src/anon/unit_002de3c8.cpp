@@ -2968,7 +2968,7 @@ void Ti__Afp__calc_all_matrix(u32, f32) asm("_Z24Ti__Afp__calc_all_matrixjf");
 /*TARGET 002e13d8*/
 void Ti__MG_ALEscape__calc_afp_matrix(u32 a0) asm("_Z32Ti__MG_ALEscape__calc_afp_matrixj");
 void Ti__MG_ALEscape__calc_afp_matrix(u32 mgALEscape) {
-    Ti__Afp__calc_all_matrix((u32)((MgALEscape*)mgALEscape)->afp, ((MgALEscape*)mgALEscape)->field_78);
+    Ti__Afp__calc_all_matrix((u32)((MgALEscape*)mgALEscape)->afp, ((MgALEscape*)mgALEscape)->path_pos);
 }
 }  // namespace n002e13d8
 

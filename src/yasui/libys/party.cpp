@@ -924,7 +924,7 @@ s32 YS__PARTY__check_blow_recov(u8* p, p9::W1621Msg* msg)
         u8* q = func_00176fb0(p, 40);
         if (q) {
             if (YS__PARTYATTACK__is_active(q, p)) {
-                YS__PARTY__partyattack(p, q, YS_PARTY(p)->field_b40 + 4);
+                YS__PARTY__partyattack(p, q, YS_PARTY(p)->lockon + 4);
                 return 1;
             }
         }

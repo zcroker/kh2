@@ -21,11 +21,11 @@ struct MenuObjSlot {
     u8 pad_0x34[0x3c];
     u32 objdata;         // 0x070 passed to YS::OBJDATA::get_kna
     u32 field_74;        // 0x074 object with vtable (slot 7 returns f32)
-    u32 field_78;        // 0x078 kna from SetAction (first action)
-    u32 field_7c;        // 0x07c kna from SetAction (second action)
+    u32 mot;        // 0x078 kna from SetAction (first action)
+    u32 next_mot;        // 0x07c kna from SetAction (second action)
     f32 mtx[16];         // 0x080 matrix multiplied in Tz__DrawObj__GetBoneMatrix
     u8 pad_0xc0[0x64];
-    u32 field_124;       // 0x124 third arg of YS::OBJDATA::get_kna
+    u32 kna_variant;       // 0x124 third arg of YS::OBJDATA::get_kna
     u32 field_128;       // 0x128
     f32 field_12c;       // 0x12c
     f32 field_130;       // 0x130
@@ -60,7 +60,7 @@ typedef char check_MenuObjSlot_size[(sizeof(MenuObjSlot) == 0x140) ? 1 : -1];
 typedef char check_MenuObjSlot_model[(offsetof(MenuObjSlot, model) == 0x30) ? 1 : -1];
 typedef char check_MenuObjSlot_objdata[(offsetof(MenuObjSlot, objdata) == 0x70) ? 1 : -1];
 typedef char check_MenuObjSlot_mtx[(offsetof(MenuObjSlot, mtx) == 0x80) ? 1 : -1];
-typedef char check_MenuObjSlot_field_124[(offsetof(MenuObjSlot, field_124) == 0x124) ? 1 : -1];
+typedef char check_MenuObjSlot_field_124[(offsetof(MenuObjSlot, kna_variant) == 0x124) ? 1 : -1];
 typedef char check_MenuObjSlot_color[(offsetof(MenuObjSlot, color) == 0x138) ? 1 : -1];
 typedef char check_MenuObjSlot_active[(offsetof(MenuObjSlot, active) == 0x13c) ? 1 : -1];
 typedef char check_MenuObjLayout_field_c[(offsetof(MenuObjLayout, field_c) == 0xc) ? 1 : -1];

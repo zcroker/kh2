@@ -202,8 +202,8 @@ void vu1draw_draw_model_list(N7* n) {
     if (n->w0 != 0) {
       if (!(n->w24 & 2)) { n->b32 = kn_vu1draw_fog_color[0]; n->b33 = kn_vu1draw_fog_color[1]; n->b34 = kn_vu1draw_fog_color[2]; }
       if ((s8)n->b31 < 0) {
-        s32 a = gs_alpha_for_blend_mode(kn_vu1draw_pass_id, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->field_4, n->b31);
-        s32 b = gs_test_for_blend_mode(kn_vu1draw_pass_id, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->field_4, n->b31);
+        s32 a = gs_alpha_for_blend_mode(kn_vu1draw_pass_id, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->blend_mode, n->b31);
+        s32 b = gs_test_for_blend_mode(kn_vu1draw_pass_id, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->blend_mode, n->b31);
         kn__VU1DrawContext__setPacket(kn_vu1draw_context, 63, n->d40, n->d48 & ~(1ull << 32), b, a,
           ((u64)n->b32 << 0) | ((u64)n->b33 << 8) | ((u64)n->b34 << 16),
           ((u64)n->b28 << 0) | ((u64)n->b29 << 8) | ((u64)n->b30 << 16) | ((u64)n->b31 << 24) | ((u64)0x3f800000 << 32));

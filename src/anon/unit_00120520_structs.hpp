@@ -20,7 +20,7 @@ typedef char check_KnSklEntry_size[(sizeof(KnSklEntry) == 0x20) ? 1 : -1];
 // Model data a kn::ModelSKL points at (also the layout of its shadow data).
 struct KnSklData {
     u32 field_00;
-    u32 field_04;        // 0x04: passed to gs_alpha_for_blend_mode / gs_test_for_blend_mode
+    u32 blend_mode;        // 0x04: passed to gs_alpha_for_blend_mode / gs_test_for_blend_mode
     u32 field_08;
     u32 shadow_ofs;      // 0x0c: offset of the shadow data, 0 = none (getShadowData)
     u16 field_10;        // 0x10

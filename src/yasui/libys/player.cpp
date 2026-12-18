@@ -548,7 +548,7 @@ void YS__PLAYER___OVR_pre_exec(u8* p)
     if ((*(s32 (**)(u8*))(YS_PLAYER(p)->vt_bytes + 64))(p) && (u8*)YS_PLAYER(p)->sheet && !func_00197920()
         && (u32)(YS_PLAYER(p)->sheet->drive_form - 2) < 2) {
         f32 s = dk_vsync_func_frame_time;
-        if (!func_001917c0()) s *= ((YsPrefPlayer*)ys_pref_player)->field_6c;
+        if (!func_001917c0()) s *= ((YsPrefPlayer*)ys_pref_player)->time_scale;
         switch (YS_PLAYER(p)->sheet->drive_form) {
         case 2:
             s *= ((YsAbility*)func_00177860(p))->field_40;

@@ -1033,7 +1033,7 @@ void Tz__ALCA__Init() {
     ((DkSpriteMessage*)o)->text = 0;
     *(u32*)o = (u32)dk_sprite_message_vtable;
     D_0035eea8_2760.p = o;
-    func_00102818_2760(((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, func_00252890, 4096);
+    func_00102818_2760(((U250TaskInfo*)func_00103eb0())->heap, 0, 2000, func_00252890, 4096);
 }
 }  // namespace n00252760
 

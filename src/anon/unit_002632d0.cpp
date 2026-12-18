@@ -562,7 +562,7 @@ void Tz__ItemGet__Thread(void) asm("Tz__ItemGet__Thread");
 /*TARGET 00263d70*/
 void Tz__ItemGet__Init(void) asm("Tz__ItemGet__Init");
 void Tz__ItemGet__Init(void) {
-    TASK_MANAGER__create_thread((void*)((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, (u32)Tz__ItemGet__Thread, 4096);
+    TASK_MANAGER__create_thread((void*)((U250TaskInfo*)func_00103eb0())->heap, 0, 2000, (u32)Tz__ItemGet__Thread, 4096);
 }
 }  // namespace n00263d70
 

@@ -914,7 +914,7 @@ void func_001d05b8(u32 a0) {
     (void)pad;
 
     if (U1CF_PL(a0)->sheet->hp == 1) {
-        YS__INDICATION__release_lockon(U1CF_PL(a0)->field_b3c);
+        YS__INDICATION__release_lockon(U1CF_PL(a0)->indication);
 
         U1CF_PL(s1)->flags_108 = U1CF_PL(s1)->flags_108 | 0x100u;
 

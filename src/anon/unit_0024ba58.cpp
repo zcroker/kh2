@@ -686,7 +686,7 @@ void Tz__TTPT__Init(void) {
     *fa = arr;
     D_0035edfc = 0;
     Tz__MenuCursor__SetPri(30026, -1);
-    TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, &D_0024cda8, 4096);
+    TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->heap, 0, 2000, &D_0024cda8, 4096);
 }
 }  // namespace n0024c950
 

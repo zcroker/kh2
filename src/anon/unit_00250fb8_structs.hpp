@@ -23,9 +23,9 @@ U250FB8_CHECK(U250Root, alloc, 0x14);
 // Record returned by func_00103eb0.
 struct U250TaskInfo {
     u32 field_0;         // 0x0
-    u32 field_4;         // 0x4, first argument of TASK_MANAGER__create_thread
+    u32 heap;         // 0x4, first argument of TASK_MANAGER__create_thread
 };
-U250FB8_CHECK(U250TaskInfo, field_4, 0x4);
+U250FB8_CHECK(U250TaskInfo, heap, 0x4);
 
 // Pad state returned by func_00167f18.
 struct U250Pad {

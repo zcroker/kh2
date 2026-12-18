@@ -943,7 +943,7 @@ void YS__UNIT_GROUP__levelup(UnitGroup* p) {
     if (p->level < 200) {
         p->level++;
         UgDef* d = p->def;
-        if (d->field_23 && p->level >= d->field_23) YS__UNIT_GROUP__check_levelup(p, d->field_24);
+        if (d->levelup_at && p->level >= d->levelup_at) YS__UNIT_GROUP__check_levelup(p, d->levelup_lv);
     }
 }
 } // n0019ae60
@@ -976,7 +976,7 @@ void YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
 void unit_group_signal_end(UnitGroup* p) asm("unit_group_signal_end");
 void unit_group_signal_end(UnitGroup* p) {
     UgDef* t = p->def;
-    YS__SIGNAL__Call(t->field_1c, t->id);
+    YS__SIGNAL__Call(t->end_signal, t->id);
     p->flags |= 1;
 }
 } // n0019af98
@@ -1051,7 +1051,7 @@ void YS__UNIT_GROUP__exec_battle(UnitGroup* p) {
         while ((o = !o ? (VTest*)p->list : o->next)) {
             if (o->test(&v)) {
                 if ((((UgBtlObj*)it)->group_id & ~0x10000) != p->def->id) {
-                    YS__SIGNAL__Call((s32)p->def->field_1c, func_0016bff0(it));
+                    YS__SIGNAL__Call((s32)p->def->end_signal, func_0016bff0(it));
                 }
                 ((UgBtlObj*)it)->group_id = p->def->id;
                 break;

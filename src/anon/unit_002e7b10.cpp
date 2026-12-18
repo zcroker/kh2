@@ -900,7 +900,7 @@ void Ts__trap_obj_party_attack(u8** a) {
     NoTail g;
     YsPartyObj* o = (YsPartyObj*)a[0];
     if (o->flags_588 & 0x80) {
-        u8* q = (u8*)o->field_b40 + 4;
+        u8* q = (u8*)o->lockon + 4;
         func_00190140(q);
         YS__PARTY__partyattack((u8*)o, func_00176fb0((u8*)o, (u32)a[1]), q);
     }

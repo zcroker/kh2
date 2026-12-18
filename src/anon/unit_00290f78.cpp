@@ -31,7 +31,7 @@
 // Item parameter record (YS__ITEM_TABLE__get_param / ItemStatLayout::default_param).
 struct U290ItemParam { u8 field_0; u8 field_1; u16 field_2; u8 stat[4]; u8 field_8; u8 resist[4]; };
 // Item table entry (YS__ITEM_TABLE__Get).
-struct U290ItemEntry { u8 pad_0x0[8]; u16 field_8; };
+struct U290ItemEntry { u8 pad_0x0[8]; u16 msg_id; };
 #include "../harata/libdk/obj2d.hpp"
 #include "../tozawa/load_data.hpp"
 
@@ -412,7 +412,7 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
         if (i == 8) {
             u8* it = YS__ITEM_TABLE__Get(t);
             if (mode == 1) ((SprMsg*)e)->align_type = 2;
-            ((SprMsg*)e)->text = YS__MESSAGE__Get(((U290ItemEntry*)it)->field_8);
+            ((SprMsg*)e)->text = YS__MESSAGE__Get(((U290ItemEntry*)it)->msg_id);
         } else {
             if (i - 4 < 4) YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_00374498, 100 - t);
             else YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_003744a0, t);

@@ -1175,7 +1175,7 @@ u32 func_00173450(u32 a0) {
     {
         u32 t6 = vp[0];
         f0 = ((f32*)t6)[0];
-        ((YsTrapBeltTask*)trapBeltTask)->field_8 = f0;
+        ((YsTrapBeltTask*)trapBeltTask)->anim_speed = f0;
     }
 
     {
@@ -1210,7 +1210,7 @@ u32 YS__trap_bg_set_uvscroll_speed_task(u32 a0) {
     }
 
     u32 modelObj = dk__Map__getModelObj();
-    kn__ModelObj__setAnimationSpeedRatio(modelObj, 2, 0, 0, t->field_8);
+    kn__ModelObj__setAnimationSpeedRatio(modelObj, 2, 0, 0, t->anim_speed);
     return TASK__kill(s0);
 }
 }  // namespace n001734b0

@@ -104,10 +104,10 @@ void menu__ObjWidget__pushMotion(u32, u32, f32) asm("menu__ObjWidget__pushMotion
 void worldmap__Libretto__startMotion(u8* o, s32 idx, u32* list, s32 n) asm("worldmap__Libretto__startMotion");
 void worldmap__Libretto__startMotion(u8* o, s32 idx, u32* list, s32 n) {
     u32 t = ((worldmap::Libretto*)o)->widgets[idx];
-    menu__ObjWidget__startMotion(t, ((U2BE020_BarEntry*)bar_find_nth(((worldmap::Libretto*)o)->file_buf, -1, list[0]))->field_8, 0.0f);
+    menu__ObjWidget__startMotion(t, ((U2BE020_BarEntry*)bar_find_nth(((worldmap::Libretto*)o)->file_buf, -1, list[0]))->motion_id, 0.0f);
     s32 i;
     for (i = 1; i < n; i++) {
-        menu__ObjWidget__pushMotion(t, ((U2BE020_BarEntry*)bar_find_nth(((worldmap::Libretto*)o)->file_buf, -1, list[i]))->field_8, 0.0f);
+        menu__ObjWidget__pushMotion(t, ((U2BE020_BarEntry*)bar_find_nth(((worldmap::Libretto*)o)->file_buf, -1, list[i]))->motion_id, 0.0f);
     }
 }
 }  // namespace n002be190
@@ -139,7 +139,7 @@ L290:
     U2BE020_BarEntry* h = (U2BE020_BarEntry*)(bar_find_nth(((worldmap::Libretto*)s19)->file_buf, -1, a2v));
     s16 = s16 - 1;
     s17 = s17 + 4;
-    menu__ObjWidget__pushMotion(s18, h->field_8, 0.0f);
+    menu__ObjWidget__pushMotion(s18, h->motion_id, 0.0f);
     if (s16 != 0) {
         a2v = *(u32*)s17;
         goto L290;
@@ -291,7 +291,7 @@ namespace worldmap {
 void Libretto::waitFlush() {
     Libretto* libretto = (Libretto*)((u8*)this);
     U2BE020_LibrettoSlot* t7 = (U2BE020_LibrettoSlot*)(((Libretto*)libretto)->slot);
-    YS__CACHE_BUFF__WaitFlush(t7->field_10);
+    YS__CACHE_BUFF__WaitFlush(t7->cache_buf);
     s8 t = *(s8*)&libretto->file_name;
     if (t != 0) {
         u32 v = (u32)YS_CACHE_BUFF_Alloc((char const*)&libretto->file_name, -1);

@@ -76,8 +76,8 @@ YS_BTL_CHECK(YsDamageMsg, field_1c, 0x1c);
 // Player preference block behind ys_pref_player (partial view).
 struct YsPrefPlayer {
     u8 pad_0x0[0x38];
-    f32 field_38;          // 0x38 scales the hitback speed
+    f32 hitback_scale;          // 0x38 scales the hitback speed
 };
-YS_BTL_CHECK(YsPrefPlayer, field_38, 0x38);
+YS_BTL_CHECK(YsPrefPlayer, hitback_scale, 0x38);
 
 #endif

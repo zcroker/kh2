@@ -30,7 +30,7 @@ struct Ys1cfPlayer : YsObj {
     u8 pad_0xaf5[0x13];
     u8 voice_b08[0x30];      // 0xb08 YS::VOICE_IOP
     u32 field_b38;           // 0xb38
-    u32 field_b3c;           // 0xb3c
+    u32 indication;           // 0xb3c
     void* lockon;            // 0xb40 YS::LOCKON
     Ys1cfCommand* command;   // 0xb44
     u8 pad_0xb48[0x8];

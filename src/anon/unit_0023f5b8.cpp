@@ -1191,7 +1191,7 @@ void Tz__MCard__CopySaveRam2DataBuff(McSaveBuf* p) {
     p->field_419c.b = mcard_pick_random_available_entry();
     ((B240*)&p->field_4198)->f = func_00241ed8(p->field_0c) != 0;
     p->field_2444 = D_0035ec30;
-    p->field_08 = savedata_calc_crc((u8*)p);
+    p->crc = savedata_calc_crc((u8*)p);
 }
 }  // namespace n00240a70
 

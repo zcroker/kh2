@@ -200,7 +200,7 @@ void YS__MISSION__complete(YsMission* o, u32 id, u32 arg) {
         if (func_001d83c0(0) > 0) func_001d4fd0(q);
         func_001d4ff0(q);
     }
-    YS__MISSION__play_se_if(o->info->field_14);
+    YS__MISSION__play_se_if(o->info->complete_se);
     YS__MISSION__PostEnd();
     u32* m = &o->field_68.field_0;
     if (m[1]) {

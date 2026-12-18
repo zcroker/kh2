@@ -105,7 +105,7 @@ struct KnModelPart {
 // Model data at KnModel::header.
 struct KnModelHeader {
     u32 field_0;     // 0x00
-    u32 field_4;     // 0x04 blend mode given to gs_alpha_for_blend_mode / gs_test_for_blend_mode
+    u32 blend_mode;     // 0x04 blend mode given to gs_alpha_for_blend_mode / gs_test_for_blend_mode
     u8 pad_8[0x8];
     u16 part_count;  // 0x10
     u8 pad_12[0xe];

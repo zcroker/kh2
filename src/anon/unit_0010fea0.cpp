@@ -408,7 +408,7 @@ void func_001108f0(u8* p, u8* m) {
     C* c = (C*)((FdObj*)p)->personality;
     c->vt->f12(c);
     YS__FRIEND___OVR_exec_damage(p, m);
-    if (((Dmg1108f0*)m)->attacker && kn__Friend__is_active_enemy_obj(((Dmg1108f0*)m)->attacker)) ((FdObj*)p)->field_cec = ((Dmg1108f0*)m)->attacker;
+    if (((Dmg1108f0*)m)->attacker && kn__Friend__is_active_enemy_obj(((Dmg1108f0*)m)->attacker)) ((FdObj*)p)->last_attacker = ((Dmg1108f0*)m)->attacker;
 }
 }
 

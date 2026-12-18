@@ -581,7 +581,7 @@ void kn__ChickenLittle__end_limit(KnChickenLittle* p) {
     YS__FADE__start(YS_PARTY(p->obj)->fade_834, 0.0f, 1.0f, 0.0f);
     p->flags &= ~1;
     func_00190128(YS_PARTY(p->obj)->rec_9f4);
-    if ((void*)YS_PARTY(c)->field_b40) YS__LOCKON__release((void*)YS_PARTY(c)->field_b40);
+    if ((void*)YS_PARTY(c)->lockon) YS__LOCKON__release((void*)YS_PARTY(c)->lockon);
     if ((((Ctl11b250*)YS_PARTY(c)->ctl)->id ^ 0x3f) == 0) {
         func_0016bd60(c, 0);
         Ctl11b250* o = (Ctl11b250*)YS_PARTY(c)->ctl;

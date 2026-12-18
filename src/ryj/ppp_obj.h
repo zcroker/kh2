@@ -42,8 +42,8 @@ struct PppMng {
     u32 part_data;          // 0x88 data passed to pppStartPartMng
     union { u8* field_8c; s32 field_8c_i; };  // 0x8c part data (bit masks at +0xc0/+0xd0/+0xe0)
     u8 pad_0x90;
-    u8 field_91;           // 0x91 passed to ppp_vcache_alloc (ppp_vcache_alloc_tex)
-    u8 field_92;           // 0x92 passed to ppp_vcache_alloc (ppp_vcache_alloc_clut)
+    u8 tex_blocks;           // 0x91 passed to ppp_vcache_alloc (ppp_vcache_alloc_tex)
+    u8 clut_blocks;           // 0x92 passed to ppp_vcache_alloc (ppp_vcache_alloc_clut)
     u8 part_index;           // 0x93 index set by pppStartPartMng
     u32 field_94;          // 0x94
     u8 pad_0x98[4];
@@ -87,7 +87,7 @@ PPP_CHECK(PppMng, emit, 0x80);
 PPP_CHECK(PppMng, loop_end, 0x85);
 PPP_CHECK(PppMng, field_86, 0x86);
 PPP_CHECK(PppMng, field_8c, 0x8c);
-PPP_CHECK(PppMng, field_91, 0x91);
+PPP_CHECK(PppMng, tex_blocks, 0x91);
 PPP_CHECK(PppMng, field_94, 0x94);
 PPP_CHECK(PppMng, tex_tbp, 0x9c);
 PPP_CHECK(PppMng, wait_time, 0xa4);

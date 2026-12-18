@@ -3066,7 +3066,7 @@ s32 ppp_vcache_alloc(...) asm("ppp_vcache_alloc");
 void ppp_vcache_alloc_tex(u32 a0, u32 a1) asm("_Z20ppp_vcache_alloc_texjj");
 void ppp_vcache_alloc_tex(u32 a0, u32 a1) {
     u32 s0 = a1;
-    u32 a3 = (u32)(((PppMng*)a1)->field_91);
+    u32 a3 = (u32)(((PppMng*)a1)->tex_blocks);
     s32 v0 = ppp_vcache_alloc(a0, 34u, s0, a3);
     if (v0 < 0) {
         ((PppMng*)s0)->tex_tbp = (u16)0u;
@@ -3086,7 +3086,7 @@ void ppp_vcache_alloc_clut(u32 a0, u32 a1) asm("_Z21ppp_vcache_alloc_clutjj");
 void ppp_vcache_alloc_clut(u32 a0, u32 a1) {
     a0 = (u32)((s32)a0 + (816));
     u32 s0 = a1;
-    u32 a3 = (u32)(((PppMng*)a1)->field_92);
+    u32 a3 = (u32)(((PppMng*)a1)->clut_blocks);
     s32 v0 = ppp_vcache_alloc(a0, 20u, s0, a3);
     if (v0 < 0) {
         ((PppMng*)s0)->clut_cbp = (u16)0u;

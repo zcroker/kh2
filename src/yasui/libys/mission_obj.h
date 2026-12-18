@@ -90,7 +90,7 @@ struct YsMissionInfo {
     u8 snd;            // 0x0d sound played on complete, 0 = none
     u8 field_e;        // 0x0e
     u8 pad_0xf[5];
-    u32 field_14;      // 0x14 passed to YS__MISSION__play_se_if by complete
+    u32 complete_se;      // 0x14 passed to YS__MISSION__play_se_if by complete
     u32 field_18;      // 0x18 passed to YS__MISSION__play_se_if by func_001bb768
 };
 YS_CHECK_OFFSET(YsMissionInfo, flags, 0x4);
@@ -99,7 +99,7 @@ YS_CHECK_OFFSET(YsMissionInfo, type, 0x8);
 YS_CHECK_OFFSET(YsMissionInfo, help, 0xc);
 YS_CHECK_OFFSET(YsMissionInfo, snd, 0xd);
 YS_CHECK_OFFSET(YsMissionInfo, field_e, 0xe);
-YS_CHECK_OFFSET(YsMissionInfo, field_14, 0x14);
+YS_CHECK_OFFSET(YsMissionInfo, complete_se, 0x14);
 YS_CHECK_OFFSET(YsMissionInfo, field_18, 0x18);
 
 // 28-byte block at 0x4c, 0x68, 0x84 and 0xa0, filled by YS__MISSION_CAMERA__set from mission code.

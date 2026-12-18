@@ -42,11 +42,11 @@ struct UgDef {
     u16 field_6;
     u16 path_count;     // 0x08
     u8 pad_0x0a[0x12];
-    u32 field_1c;       // 0x1c
+    u32 end_signal;       // 0x1c
     u16 field_20;       // 0x20
     u8 field_22;        // 0x22
-    u8 field_23;        // 0x23 level threshold for check_levelup
-    u8 field_24;        // 0x24 level passed to check_levelup
+    u8 levelup_at;        // 0x23 level threshold for check_levelup
+    u8 levelup_lv;        // 0x24 level passed to check_levelup
     u8 pad_0x25[0x07];
     UgDefEntry e[1];    // 0x2c
 };
@@ -97,10 +97,10 @@ typedef char check199688_UgDefEntry_size[(sizeof(UgDefEntry) == 64) ? 1 : -1];
 U199688_CHECK(UgDef, id, 0x02);
 U199688_CHECK(UgDef, count, 0x04);
 U199688_CHECK(UgDef, path_count, 0x08);
-U199688_CHECK(UgDef, field_1c, 0x1c);
+U199688_CHECK(UgDef, end_signal, 0x1c);
 U199688_CHECK(UgDef, field_20, 0x20);
 U199688_CHECK(UgDef, field_22, 0x22);
-U199688_CHECK(UgDef, field_24, 0x24);
+U199688_CHECK(UgDef, levelup_lv, 0x24);
 U199688_CHECK(UgDef, e, 0x2c);
 U199688_CHECK(UnitGroup, flags, 0x04);
 U199688_CHECK(UnitGroup, def, 0x08);

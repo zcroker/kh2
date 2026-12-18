@@ -71,9 +71,9 @@ YS_CHECK_OFFSET(YsAbility, field_6c, 0x6c);
 // ys_pref_player tuning record; only the field read through a byte pointer here.
 struct YsPrefPlayer {
     u8 pad_0x0[0x6c];
-    f32 field_6c;    // 0x06c frame time scale
+    f32 time_scale;    // 0x06c frame time scale
 };
-YS_CHECK_OFFSET(YsPrefPlayer, field_6c, 0x6c);
+YS_CHECK_OFFSET(YsPrefPlayer, time_scale, 0x6c);
 
 // Row returned by to_1ce2a0_index_minus1 (one per ability level).
 struct YsAbilityLevel {

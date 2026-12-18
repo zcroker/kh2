@@ -121,7 +121,7 @@ typedef char check_McConfig_size[(sizeof(McConfig) == 8) ? 1 : -1];
 // Save data buffer (0x10fc0 bytes, copied from func_001058e8()).
 struct McSaveBuf {
     u8 pad_00[8];
-    u32 field_08;           // 0x0008: savedata_calc_crc(buffer)
+    u32 crc;           // 0x0008: savedata_calc_crc(buffer)
     u8 field_0c;            // 0x000c: passed to func_00241ed8
     u8 pad_0d[0x2440 - 0xd];
     u32 munny;              // 0x2440: Tz::Munny (capped at 999999)

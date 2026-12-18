@@ -192,5 +192,5 @@ void func_002f1758(void* t) {
 
 // --- 002f17a8: start that task (2000, 4 KB stack).
 void func_002f17a8(void) {
-    TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, func_002f1758, 0x1000);
+    TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->heap, 0, 2000, func_002f1758, 0x1000);
 }

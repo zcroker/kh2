@@ -242,7 +242,7 @@ void Tz__CmAbility__UpdateIndiAbilityList(void) {
     Tz__ScrollBar__SetPos(camp_menu_scroll_bar, func_0028b038(camp_menu_list_sel));
     s32 k = func_002570a0(16);
     func_00138c10(o, func_00257140(0));
-    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(((CmItemEntry27*)cmability_get_item_entry(k))->field_8);
+    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Get(((CmItemEntry27*)cmability_get_item_entry(k))->msg_id);
     o = w + 2068;
     ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf(w + 0xb170, &D_00373de0, ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_5);
     cmability_split_type_index(func_002570a0(15), &a, &b);

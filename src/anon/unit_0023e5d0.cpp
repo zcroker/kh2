@@ -92,9 +92,9 @@ void MenuObj::SetAction(s32 a1, s32 a2, s32 a3) {
     MenuObjLayout* o = (MenuObjLayout*)this;
     MenuObjSlot* s1 = &o->slots[o->slot_idx[a1]];
 
-    s1->field_78 = YS__OBJDATA__get_kna(s1->objdata, (u32)a2, s1->field_124);
+    s1->mot = YS__OBJDATA__get_kna(s1->objdata, (u32)a2, s1->kna_variant);
     if (a3 >= 0) {
-        s1->field_7c = YS__OBJDATA__get_kna(s1->objdata, (u32)a3, s1->field_124);
+        s1->next_mot = YS__OBJDATA__get_kna(s1->objdata, (u32)a3, s1->kna_variant);
     }
 }
 }  // Tz

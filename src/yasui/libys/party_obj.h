@@ -75,7 +75,7 @@ struct YsPartyObj : YsObj {
     u16 field_b2e;              // 0xb2e
     u32 field_b30;              // 0xb30 third ITEM_EFFECT constructor argument
     u8 pad_0xb34[0xc];
-    u32 field_b40;              // 0xb40
+    u32 lockon;              // 0xb40
 };
 YS_CHECK_OFFSET(YsPartyObj, voice, 0x9b8);
 YS_CHECK_OFFSET(YsPartyObj, field_9f4, 0x9f4);
@@ -86,4 +86,4 @@ YS_CHECK_OFFSET(YsPartyObj, voice_b08, 0xb08);
 YS_CHECK_OFFSET(YsPartyObj, item_b2c, 0xb2c);
 YS_CHECK_OFFSET(YsPartyObj, field_b30, 0xb30);
 YS_CHECK_OFFSET(YsPartyObj, field_b28, 0xb28);
-YS_CHECK_OFFSET(YsPartyObj, field_b40, 0xb40);
+YS_CHECK_OFFSET(YsPartyObj, lockon, 0xb40);

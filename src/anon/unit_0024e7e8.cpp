@@ -621,7 +621,7 @@ void Tz__LMMU__Init(void) {
     lmmu_new_marks = new ((W8022_Al*)((U250Root*)dk_obj2d_heap)->alloc) W8022_T[5];
     D_0035ee51 = 0;
     Tz__MenuCursor__SetPri(30026, -1);
-    TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, (void*)func_0024f698, 4096);
+    TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->heap, 0, 2000, (void*)func_0024f698, 4096);
 }
 }  // namespace n0024f398
 
