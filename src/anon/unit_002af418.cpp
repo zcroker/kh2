@@ -13,7 +13,7 @@ s32 halfword_table_374cb0(s32);
 void Tz__JmPuzzle__ChkImageInfo(void);
 void Tz__JmPuzzle__UpdateSelList(void);
 struct E { u32 flags; u8 pad[32]; };
-extern E* D_0035f630;
+extern E* jm_puzzle_image_info;
 void func_00276e78(void);
 void func_0028d8c0(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_00139620(s32);
@@ -77,7 +77,7 @@ void Tz__JmPuzzle__SetupSel(void) {
         func_0028dcc0(d, r);
     }
     cnt = 0;
-    e = D_0035f630;
+    e = jm_puzzle_image_info;
     for (i = 0; i < 10; i++, e++) {
         if (e->flags & 0x01000000) cnt++;
     }

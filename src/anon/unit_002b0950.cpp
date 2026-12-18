@@ -244,14 +244,14 @@ namespace n002b1208 {
 
 // Step the selection up/down (wrapping) among the entries flagged 0x2000000.
 struct Ent36 { u32 f; u32 r[8]; };
-extern u32* D_0035f630 asm("D_0035f630");
+extern u32* jm_puzzle_image_info asm("jm_puzzle_image_info");
 s32 func_00276608(s32) asm("func_00276608");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 /*TARGET 002b1208*/
 void Tz__JmPuzzle__ChangeImage(u32 a) asm("Tz__JmPuzzle__ChangeImage");
 void Tz__JmPuzzle__ChangeImage(u32 a) {
     s32 n = 0;
-    Ent36* e = (Ent36*)D_0035f630;
+    Ent36* e = (Ent36*)jm_puzzle_image_info;
     s32 i;
     for (i = 0; i < 10; i++, e++) {
         if (e->f & 0x2000000) n++;
@@ -493,7 +493,7 @@ void func_00138c10(Item2b1*, s32) asm("func_00138c10");
 s32 Tz__JmNewInfo__isPuzzlePieceNew(u8) asm("Tz__JmNewInfo__isPuzzlePieceNew");
 s32 Tz__JmNewInfo__isPuzzlePieceHist(u8) asm("Tz__JmNewInfo__isPuzzlePieceHist");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
-extern Ent2b1* D_0035f630 asm("D_0035f630");
+extern Ent2b1* jm_puzzle_image_info asm("jm_puzzle_image_info");
 extern s32 D_00374c9c asm("D_00374c9c");
 extern s32 D_00374ca0 asm("D_00374ca0");
 /*TARGET 002b1850*/
@@ -508,17 +508,17 @@ void Tz__JmPuzzle__UpdateSelList(void) {
     for (i = 0; i < n; i++) {
         s32 found = -1;
         for (; j < 10; j++) {
-            if (D_0035f630[j].flags & 0x1000000) {
+            if (jm_puzzle_image_info[j].flags & 0x1000000) {
                 found = j;
-                func_002891b8(jiminy_list_sel, i)->p = &D_0035f630[j].rest;
+                func_002891b8(jiminy_list_sel, i)->p = &jm_puzzle_image_info[j].rest;
                 j++;
                 break;
             }
         }
         if (found < 0) break;
-        if ((D_0035f630[found].flags & 0x3000000) == 0x3000000 && Tz__JmNewInfo__isPuzzlePieceNew(((u8*)&D_0035f630[found])[2])) {
+        if ((jm_puzzle_image_info[found].flags & 0x3000000) == 0x3000000 && Tz__JmNewInfo__isPuzzlePieceNew(((u8*)&jm_puzzle_image_info[found])[2])) {
             s32 a;
-            if (Tz__JmNewInfo__isPuzzlePieceHist(((u8*)&D_0035f630[found])[2])) a = D_00374ca0;
+            if (Tz__JmNewInfo__isPuzzlePieceHist(((u8*)&jm_puzzle_image_info[found])[2])) a = D_00374ca0;
             else a = D_00374c9c;
             func_00138c10(&base->items[i], a);
         }

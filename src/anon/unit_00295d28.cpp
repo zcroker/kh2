@@ -854,7 +854,7 @@ void Tz__JmStory__Setup(void)
     func_002891f0_m7050(jiminy_list_sel, 0, 0, -1, -1);
     Tz__Select__SetSelectTop(jiminy_list_sel, sum);
     s32 r1 = func_0023c4b8(func_0023f1b0(jiminy_layout), jiminy_item_seq);
-    s32 r2 = func_00236ca8(((JmLayoutHead*)func_0023f1b0(jiminy_layout))->field_28, jiminy_item_image);
+    s32 r2 = func_00236ca8(((JmLayoutHead*)func_0023f1b0(jiminy_layout))->image_freeze, jiminy_item_image);
     s32 last2 = jm_story_work->e[jm_story_work->n - 1].x;
     m = tz_menu_priority;
     s32 v = sum + 10;

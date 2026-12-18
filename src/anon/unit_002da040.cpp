@@ -390,10 +390,10 @@ namespace n002da8f0 {
 void func_002da8f0(u32 a0, u32 a1) asm("_Z13func_002da8f0jj");
 // 0x002d7630: definition moved into src/anon/unit_002d6f70.cpp
 
-void func_002da8f0(u32 a0, u32 a1) {
-    u32 s0 = a0;
+void func_002da8f0(u32 hmPlayer, u32 a1) {
+    u32 s0 = hmPlayer;
     u32 s1 = a1;
-    u32 t7 = (u32)((HmPlayer*)a0)->pod;
+    u32 t7 = (u32)((HmPlayer*)hmPlayer)->pod;
     if (t7 != 0) {
         Ti__MGHachimitsuPod__set_run_effect(t7);
     }
@@ -1757,14 +1757,14 @@ namespace n002dc100 {
 u32 func_001c0cd8(...) asm("func_001c0cd8");
 /*TARGET 002dc100*/
 f32 func_002dc100(u32 a0) asm("_Z13func_002dc100j");
-f32 func_002dc100(u32 a0) {
-    if (func_001c0cd8(a0) != 0) {
+f32 func_002dc100(u32 hmPo) {
+    if (func_001c0cd8(hmPo) != 0) {
         return 0.0f;
     }
-    if (((HmPo*)a0)->separate_blow == 0) {
+    if (((HmPo*)hmPo)->separate_blow == 0) {
         return 0.0f;
     }
-    return -((HmPo*)a0)->field_be4;
+    return -((HmPo*)hmPo)->field_be4;
 }
 }  // namespace n002dc100
 
@@ -2507,9 +2507,9 @@ void func_002dcf90_i(u8* self) {
     f32 y = v.y + 300.0f;
     ref.y = y - 80.0f;
     u8* p1 = func_002dc7c8(self);
-    u8* p0 = func_002dc7c8(self);
+    u8* tiMgJumpConfig = func_002dc7c8(self);
     f32 t = Ti__MGJump__get_clamped_ratio(self);
-    f32 lo = ((TiMgJumpConfig*)p0)->field_a8;
+    f32 lo = ((TiMgJumpConfig*)tiMgJumpConfig)->field_a8;
     f32 ang = (((TiMgJumpConfig*)p1)->field_a4 - lo) * t + lo;
     pos.y = y - sinf(ang) * ((TiMgJump*)self)->field_68;
     pos.z = -cosf(ang) * ((TiMgJump*)self)->field_68;
@@ -2803,12 +2803,12 @@ namespace n002dd4a8 {
 void YS__MISSION__AddComboCounter(u32, u32, f32) asm("_Z28YS__MISSION__AddComboCounterjjf");
 /*TARGET 002dd4a8*/
 void Ti__MGJump__add_combo_count(u32 a0, u32 a1) asm("_Z27Ti__MGJump__add_combo_countjj");
-void Ti__MGJump__add_combo_count(u32 a0, u32 a1) {
-    u32 s0 = a0;
+void Ti__MGJump__add_combo_count(u32 tiMgJumpArg, u32 a1) {
+    u32 tiMgJump = tiMgJumpArg;
     u32 s1 = a1;
     YS__MISSION__AddComboCounter(s1, 0, 0.0f);
 
-    ((TiMgJump*)s0)->combo_count += s1;
+    ((TiMgJump*)tiMgJump)->combo_count += s1;
 }
 }  // namespace n002dd4a8
 

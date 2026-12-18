@@ -332,14 +332,14 @@ void sa__EVENT__set_se_seq(W78Snd2* o);  // 0x00232c88: definition moved into sr
 void func_00106450(void*);
 void func_00106420(void*);
 void Tz__McSys__dtor(void*);
-extern void* D_0035ec88;
+extern void* mcard_fname_buf;
 extern void* D_0035ec8c;
-extern void* D_0035ec90;
+extern void* mcard_save_buf;
 extern void* m_card_info;
 extern void* D_0035ec98;
 extern u32 D_0035ec9c;
 extern void* D_0035eca0;
-extern void* D_0035eca4;
+extern void* mcard_mcsys;
 void Tz__MCard__End(void) asm("_Z14Tz__MCard__Endv");
 void Tz__MCard__End(void);  // 0x00240000: definition moved into src/anon/unit_0023f5b8.cpp
 
@@ -403,8 +403,8 @@ u8* YS__TREASURE__TABLE__Each(u8*);
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8);
 void Tz__JmNewInfo__SetTreasureFlg(s32 id);  // 0x002ab728: definition moved into src/anon/unit_002a99c8.cpp
 
-extern s32 D_0035f62c;
-extern s32 D_0035f628;
+extern s32 jm_complete_done;
+extern s32 jm_complete_total;
 void Tz__JmComplete__CheckChara(void);
 void Tz__JmComplete__CheckAnsem(void);
 void Tz__JmComplete__CheckAlbum(void);
@@ -424,8 +424,8 @@ void Tz__JmComplete__CheckAll(void);  // 0x002acf48: definition moved into src/a
 extern "C" {
 u8* func_00294000(s32);
 s32 func_002943e8(u8*);
-extern s32 D_0035f628;
-extern s32 D_0035f62c;
+extern s32 jm_complete_total;
+extern s32 jm_complete_done;
 extern u8* jm_complete_flags;
 
 u8* Tz__JmPuzzle__GetImageInfo(s32);  // list_entry_by_index_checked

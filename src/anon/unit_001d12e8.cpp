@@ -79,7 +79,7 @@ void summon_begin(u8*, u32) asm("summon_begin");
 void summon_invoke(u8* p, u8* q) asm("summon_invoke");
 void summon_invoke(u8* p, u8* q) {
     f17f488_w1672(p + 0x140, 0x8a, 8.0f, 0.0f);
-    ((YsSoraObj1d1*)p)->field_b68 = ryj__PAX__start(GetSystemPax_w1672(), 0x13, 0, 1, 0, p);
+    ((YsSoraObj1d1*)p)->summon_effect = ryj__PAX__start(GetSystemPax_w1672(), 0x13, 0, 1, 0, p);
     YS__SHEET__sub_drive_count((u32)((YsPlayerObj*)p)->sheet, q[0x1c]);
     summon_begin(p, *(u16*)q);
 }

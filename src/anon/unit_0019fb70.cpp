@@ -912,7 +912,7 @@ void func_001a0b40(void* self, u8* o) {
 namespace n001a0bc0 {
 void sheet_pool_init() asm("_Z15sheet_pool_initv");
 void sheet_pool_init() {
-    u8* base = D_01c62fb8;
+    u8* base = ys_sheet_pool;
     s32 i = 0;
     u32* p = (u32*)((YsSheetPool*)base)->free_list;
     do {
@@ -922,7 +922,7 @@ void sheet_pool_init() {
     } while (i < 64);
 
     u32 value = 64;
-    ((YsSheetPool*)D_01c62fb8)->nfree = value;
+    ((YsSheetPool*)ys_sheet_pool)->nfree = value;
     D_01c70000[-3409] = 0;
 }
 }  // namespace n001a0bc0
@@ -981,7 +981,7 @@ void YS__SHEET__SHEET_C1(W1834Big* o) {
 namespace n001a0e78 {
 void* YS__SHEET__alloc() asm("_Z16YS__SHEET__allocv");
 void* YS__SHEET__alloc() {
-    u8* base = D_01c62fb8;
+    u8* base = ys_sheet_pool;
     u32 n = ((YsSheetPool*)base)->nfree - 1;
     ((YsSheetPool*)base)->nfree = n;
     u32 idx = ((YsSheetPool*)base)->free_list[n];
@@ -1048,20 +1048,20 @@ void* YS__SHEET__AllocEnemy(void* a) {
 namespace n001a1060 {
 struct W447E1a1 { u8 p0[600]; s32 cnt; u8 p604[8]; s32 key; };
 struct W447P1a1 { W447E1a1 e[64]; s32 freel[64]; s32 nfree; };
-extern W447P1a1 D_01c62fb8 asm("D_01c62fb8");
+extern W447P1a1 ys_sheet_pool asm("ys_sheet_pool");
 s32 YS__ENEMYPARAM__Get(u32) asm("YS__ENEMYPARAM__Get");
 W447E1a1* YS__SHEET__AllocEnemy(u32) asm("YS__SHEET__AllocEnemy");
 static inline __attribute__((always_inline)) W447E1a1* w447_next1a1(W447E1a1* p)
 {
-    W447E1a1* q = D_01c62fb8.e;
+    W447E1a1* q = ys_sheet_pool.e;
     if (p) q = p + 1;
-    while (q < D_01c62fb8.e + 64) {
-        s32 idx = q - D_01c62fb8.e;
+    while (q < ys_sheet_pool.e + 64) {
+        s32 idx = q - ys_sheet_pool.e;
         s32 i;
-        for (i = 0; i < D_01c62fb8.nfree; i++) {
-            if (D_01c62fb8.freel[i] == idx) { q++; break; }
+        for (i = 0; i < ys_sheet_pool.nfree; i++) {
+            if (ys_sheet_pool.freel[i] == idx) { q++; break; }
         }
-        if (i == D_01c62fb8.nfree) return q;
+        if (i == ys_sheet_pool.nfree) return q;
     }
     return 0;
 }
@@ -1232,7 +1232,7 @@ void SHEET_reload(void* s) {
 
 // ---- 001a1490 from src/anon/batch_wcx.cpp
 namespace n001a1490 {
-extern u8 D_01c62fb8[] asm("D_01c62fb8");
+extern u8 ys_sheet_pool[] asm("ys_sheet_pool");
 extern u8 saveram_battle[] asm("saveram_battle");
 u8* entry_pool_next_unused(u8*, u8*) asm("entry_pool_next_unused");
 void YS__SHEET__save(u8*) asm("YS__SHEET__save");
@@ -1243,7 +1243,7 @@ u8* YS__SHEET__AllocParty(s32 k)
 {
     if ((u32)(k - 1) >= 15) return 0;
     u8* o = 0;
-    while ((o = entry_pool_next_unused(D_01c62fb8, o))) {
+    while ((o = entry_pool_next_unused(ys_sheet_pool, o))) {
         if (((YsSheet*)o)->part_id == k) {
             ((YsSheet*)o)->ref_count++;
             YS__SHEET__save(o);
@@ -1360,13 +1360,13 @@ u32 func_001a1728(u32 part_idArg, u32 a1) {
 namespace n001a17c8 {
 struct Pool1a1 { u8 d[600]; s32 timer; u8 _25c[12]; };
 struct PoolMgr1a1 { Pool1a1 items[64]; s32 free[64]; s32 nfree; };
-extern PoolMgr1a1 D_01c62fb8 asm("D_01c62fb8");
+extern PoolMgr1a1 ys_sheet_pool asm("ys_sheet_pool");
 void YS__SHEET__save(void*) asm("YS__SHEET__save");
 void YS__SHEET__Free(Pool1a1* p) asm("YS__SHEET__Free");
 void YS__SHEET__Free(Pool1a1* p) {
     YS__SHEET__save(p);
     if (--p->timer <= 0) {
-        D_01c62fb8.free[D_01c62fb8.nfree++] = p - D_01c62fb8.items;
+        ys_sheet_pool.free[ys_sheet_pool.nfree++] = p - ys_sheet_pool.items;
     }
 }
 }  // namespace n001a17c8
@@ -1562,7 +1562,7 @@ extern u32 ys_pref_player asm("ys_pref_player");
 s32 sheet_drive_gauge_level(u32 a0) asm("_Z23sheet_drive_gauge_levelj");
 s32 sheet_drive_gauge_level(u32 sheet) {
     f32 cur = ((YsSheet*)sheet)->drive_time;
-    s32 out = (s32)(cur / ((YsParam*)ys_pref_player)->field_68);
+    s32 out = (s32)(cur / ((YsParam*)ys_pref_player)->drive_time_per_bar);
     if (cur == ((YsSheet*)sheet)->drive_time_max) {
         out -= 1;
     }
@@ -1589,7 +1589,7 @@ void SHEET::start_drive(s32 drive_form, s32 drive_bars) {
     drive_bars += 3;
     ((YsSheet*)this)->drive_form = (u8)drive_form;
     ((YsSheet*)this)->drive_bars = (u8)drive_bars;
-    f32 v = ((YsParam*)ys_pref_player)->field_68 * (f32)drive_bars;
+    f32 v = ((YsParam*)ys_pref_player)->drive_time_per_bar * (f32)drive_bars;
     ((YsSheet*)this)->drive_time_max = v;
     ((YsSheet*)this)->drive_time = v;
 }
@@ -2075,7 +2075,7 @@ namespace n001a27f0 {
 void YS__SHEET__static_init_destruct(u32 a0, u32 a1) asm("_Z31YS__SHEET__static_init_destructjj");
 void YS__SHEET__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffff && a0 == 1) {
-        u8* p = D_01c62fb8;
+        u8* p = ys_sheet_pool;
         s32 i = 63;
         do {
             YS__SHEET__SHEET_C1((u32)p);
@@ -2083,7 +2083,7 @@ void YS__SHEET__static_init_destruct(u32 a0, u32 a1) {
             p = p + 616;
         } while (i != -1);
 
-        u8* base = D_01c62fb8;
+        u8* base = ys_sheet_pool;
         u32* t = (u32*)((YsSheetPool*)base)->free_list;
         s32 n = 0;
         do {

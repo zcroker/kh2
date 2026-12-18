@@ -28,7 +28,7 @@ void worldmap__ActionShip__control(void*, u8* o) {
     WmActionShip* s = (WmActionShip*)o;
     f32 f = s->field_1c;
     if (0.0f < f && !(f < (s->field_110 + s->field_114) * 0.5f)) c = 153;
-    func_0017f540(s->field_140, c, 8.0f, 0.0f);
+    func_0017f540(s->motion, c, 8.0f, 0.0f);
 }
 }  // namespace n002bebd0
 

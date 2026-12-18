@@ -15,7 +15,7 @@ struct U247FF0_Seq {
 };
 U247FF0_CHECK(U247FF0_Seq, flags, 0xb8);
 
-// Object at D_0035ed60: the word at 0x08 is passed to dk_obj2d_is_registered and func_0023e9b0.
+// Object at mumi_help_msg: the word at 0x08 is passed to dk_obj2d_is_registered and func_0023e9b0.
 struct U247FF0_Ed60 {
     u8 pad_0[8];
     s32 field_8;            // 0x08

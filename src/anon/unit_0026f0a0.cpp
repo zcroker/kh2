@@ -715,7 +715,7 @@ void Tz__CmCustom__SetupCustom(void) {
     big = cnt < 9;
     n = 8; if (big) n = cnt;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, id, func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68),
-                  func_00236ca8(((JmLayoutHead*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64),
+                  func_00236ca8(((JmLayoutHead*)func_0023f1b0(camp_menu_lay))->image_freeze, D_0035ef64),
                   func_002570f0(), cnt, n, m, 0);
     Tz__Select__SetPageMode(camp_menu_list_sel, 1);
     set_field28_half(camp_menu_list_sel, n);

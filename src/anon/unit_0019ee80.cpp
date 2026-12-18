@@ -445,9 +445,9 @@ namespace n0019f6c8 {
 u32 find_entry12_pair(...) asm("find_entry12_pair");
 void pair_flag_table_remove(void) asm("_Z22pair_flag_table_removev");
 void pair_flag_table_remove(void) {
-    u32 v0 = find_entry12_pair();
-    if (v0 != 0u) {
-        *(u32*)((u32)v0 + (s32)0) = 0u;
+    u32 entry = find_entry12_pair();
+    if (entry != 0u) {
+        *(u32*)((u32)entry + (s32)0) = 0u;
     }
 }
 }  // namespace n0019f6c8
@@ -539,11 +539,11 @@ u32 YS__PLACE__GetElem(...) asm("YS__PLACE__GetElem");
 u32 func_00192048(...) asm("func_00192048");
 u32 func_0019f880() asm("_Z13func_0019f880v");
 u32 func_0019f880() {
-    u32 t7 = YS__PLACE__GetElem();
-    if (t7 == 0) {
+    u32 elem = YS__PLACE__GetElem();
+    if (elem == 0) {
         return 0;
     }
-    u32 a0 = *(u16*)t7;
+    u32 a0 = *(u16*)elem;
     if (a0 == 0) {
         return 0;
     }
@@ -617,15 +617,15 @@ void YS__OBJ_ATTACK__clear(u8* o) {
 
 // ---- 0019fa08 from src/anon/tiny_auto80_queue.cpp
 namespace n0019fa08 {
-u32 func_0019fa08(u8* a0, u32 a1, u32 a2) asm("_Z13func_0019fa08Phjj");
-u32 func_0019fa08(u8* a0, u32 a1, u32 a2) {
+u32 func_0019fa08(u8* objAttack, u32 a1, u32 a2) asm("_Z13func_0019fa08Phjj");
+u32 func_0019fa08(u8* objAttack, u32 a1, u32 a2) {
     u32 c = 0;
     s32 d = 0;
     u32 e;
 loop:
-    e = (u32)((ObjAttack*)a0)->slot[0].obj;
+    e = (u32)((ObjAttack*)objAttack)->slot[0].obj;
     if (e == 0) {
-        c = (u32)&((ObjAttack*)a0)->slot[0];
+        c = (u32)&((ObjAttack*)objAttack)->slot[0];
         d = d + 1;
         goto check;
     }
@@ -634,12 +634,12 @@ loop:
         goto check;
     }
     if (((ObjAttackTarget*)e)->field_10 == a2) {
-        return (u32)&((ObjAttack*)a0)->slot[0];
+        return (u32)&((ObjAttack*)objAttack)->slot[0];
     }
     d = d + 1;
 check:
     if (d < 8) {
-        a0 = a0 + 8;
+        objAttack = objAttack + 8;
         goto loop;
     }
     return c;

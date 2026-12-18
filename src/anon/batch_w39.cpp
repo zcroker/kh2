@@ -209,7 +209,7 @@ void save_stack_pop(u32 x);  // 0x0023fcd0: definition moved into src/anon/unit_
 
 // --- 00240a08
 struct S240 { u32 a; u32 b; u32 c; };
-extern S240* D_0035ec90;
+extern S240* mcard_save_buf;
 u32 savedata_calc_crc(S240*);
 u32 saveram_get_save_magic(void);
 int savedata_is_valid(S240* p);  // 0x00240a08: definition moved into src/anon/unit_0023f5b8.cpp
@@ -255,7 +255,7 @@ void obj_set_floats_pair(S28e* p, int i, f32 a, f32 b);  // 0028eb88: moved to s
 
 // --- 002b5768
 struct VObj { void** vt; u8 pad[432]; VObj* f436; };
-extern VObj* D_0035f680[4];
+extern VObj* cm_sl_list_item_sprites[4];
 int func_00139d78_2b5(VObj*) asm("dk_obj2d_is_registered");
 void LeaveListItemImpl_impl(void) asm("_ZN2Tz8CmSLBase17LeaveListItemImplEv");
 void LeaveListItemImpl_impl(void);  // 0x002b5768: definition moved into src/anon/unit_002b3ac8.cpp

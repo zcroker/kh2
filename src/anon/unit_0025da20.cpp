@@ -1137,7 +1137,7 @@ extern u8 D_0035f070 asm("D_0035f070");
 extern u8 D_0035f0b0 asm("D_0035f0b0");
 extern u8 D_0035f0b1 asm("D_0035f0b1");
 extern u8 D_0035f0b2 asm("D_0035f0b2");
-extern u32 D_0035eca4 asm("D_0035eca4");
+extern u32 mcard_mcsys asm("mcard_mcsys");
 extern u32 cm_sl_list_sel asm("cm_sl_list_sel");
 extern u8 D_00372f20[] asm("D_00372f20");
 extern u8 D_00372eb8[] asm("D_00372eb8");

@@ -279,7 +279,7 @@ void Tz__Select__SetSelectTop(u32, s32);  // obj_set_signed18
 void Tz__JmMiniGame__AdjustPos(void);  // 0x002a7d10: definition moved into src/anon/unit_002a7308.cpp
 // ---- 002a8258
 struct VObj436 { void** vt; u8 pad[432]; };
-extern VObj436 (*D_0035f604)[2];
+extern VObj436 (*jm_mini_game_grid)[2];
 void jiminy_leave_list_rows(void);
 void jiminy_leave_list_rows2(void);
 void jmminigame_leave_list(void);  // 0x002a8258: definition moved into src/anon/unit_002a7308.cpp

@@ -59,11 +59,11 @@ U28C878_CHECK(MultiSeq878, seqs, 0x38);
 // Object returned by func_0023f1b0 (sprite bank / layout info).
 struct SprInfo878 {
     u8 pad_0x0[0x28];
-    u32 field_28;       // passed to func_00236ca8
+    u32 image_freeze;       // passed to func_00236ca8
     u8 pad_0x2c[0x4c - 0x2c];
     s32 field_4c;       // compared with GetLaySeq keys
 };
-U28C878_CHECK(SprInfo878, field_28, 0x28);
+U28C878_CHECK(SprInfo878, image_freeze, 0x28);
 U28C878_CHECK(SprInfo878, field_4c, 0x4c);
 
 #endif

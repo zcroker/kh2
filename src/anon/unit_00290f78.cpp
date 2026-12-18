@@ -35,41 +35,41 @@ u32 func_00291380_is(...) asm("Tz__ItemStat__CheckParam");
 void func_00291510_is(...) asm("Tz__ItemStat__Update");
 void func_00291ba8_is(...) asm("func_00291ba8");
 void* ItemStat::ClearSeq() {
-    s32 s4 = (s32)this;
-    s32 s1;
-    s32 s2;
-    s32 s3;
-    s32 s0;
+    s32 self = (s32)this;
+    s32 row;
+    s32 fontSeq;
+    s32 rowEnd;
+    s32 sprite;
 
-    s3 = s4 + 2180;
-    s1 = s4;
-    s2 = GetFontSeq(0);
+    rowEnd = self + 2180;
+    row = self;
+    fontSeq = GetFontSeq(0);
     do {
-        s0 = s1 + 4;
-        if (u_call4_00139d78_is(s0) != 0) {
-            dk_Sprite_setNum_raw_is(s0, s2);
-            ((DkSpriteMessage*)s0)->text = 0;
+        sprite = row + 4;
+        if (u_call4_00139d78_is(sprite) != 0) {
+            dk_Sprite_setNum_raw_is(sprite, fontSeq);
+            ((DkSpriteMessage*)sprite)->text = 0;
         }
-        s0 = s1 + 2184;
-        if (u_call4_00139d78_is(s0) != 0) {
-            dk_Sprite_setNum_raw_is(s0, s2);
-            ((DkSpriteMessage*)s0)->text = 0;
+        sprite = row + 2184;
+        if (u_call4_00139d78_is(sprite) != 0) {
+            dk_Sprite_setNum_raw_is(sprite, fontSeq);
+            ((DkSpriteMessage*)sprite)->text = 0;
         }
-        s1 += 436;
-    } while (s1 < s3);
+        row += 436;
+    } while (row < rowEnd);
 
-    s0 = s4 + 4364;
-    s1 = 14;
+    sprite = self + 4364;
+    row = 14;
     do {
-        if (u_call4_00139d78_is(s0) != 0) {
-            dk_Sprite_setNum_raw_is(s0, s2);
-            ((DkSpriteMessage*)s0)->text = 0;
+        if (u_call4_00139d78_is(sprite) != 0) {
+            dk_Sprite_setNum_raw_is(sprite, fontSeq);
+            ((DkSpriteMessage*)sprite)->text = 0;
         }
-        s1 -= 1;
-        s0 += 436;
-    } while ((s32)s1 >= 0);
+        row -= 1;
+        sprite += 436;
+    } while ((s32)row >= 0);
 
-    return (void*)wtarget_002fde18_is(s4 + 10904, 0, 120);
+    return (void*)wtarget_002fde18_is(self + 10904, 0, 120);
 }
 }  // namespace Tz
 
@@ -85,16 +85,16 @@ void func_00291510_is(...) asm("Tz__ItemStat__Update");
 void func_00291ba8_is(...) asm("func_00291ba8");
 void ItemStat::UpdateNowStat(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     u32 s19 = (u32)a1;
-    u32 s16 = (u32)this;
+    u32 self = (u32)this;
     u32 s17 = (u32)a2;
     u32 s20 = (u32)a4;
     u32 s21 = (u32)a5;
 
-    func_00290d68_is(s16, (u32)a3);
-    func_00290f78_is(s16);
-    u32 s18 = func_00291380_is(s16, s17);
-    func_00291510_is(s16, s19, s17, s18);
-    func_00291ba8_is(s16, s19, s17, s20, s21, s18);
+    func_00290d68_is(self, (u32)a3);
+    func_00290f78_is(self);
+    u32 checkResult = func_00291380_is(self, s17);
+    func_00291510_is(self, s19, s17, checkResult);
+    func_00291ba8_is(self, s19, s17, s20, s21, checkResult);
 }
 }  // namespace Tz
 
@@ -122,37 +122,37 @@ namespace n002911f8 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 void Tz__ItemStat__isExist(u32 self) asm("Tz__ItemStat__isExist");
 void Tz__ItemStat__isExist(u32 self) {
-    u32 s16 = self;
-    s32 s17 = 0;
+    u32 row = self;
+    s32 index = 0;
     u32 s18 = self;
 
     for (;;) {
-        if (dk_obj2d_is_registered(s16 + 4) != 0) {
+        if (dk_obj2d_is_registered(row + 4) != 0) {
             break;
         }
-        if (dk_obj2d_is_registered(s16 + 2184) != 0) {
+        if (dk_obj2d_is_registered(row + 2184) != 0) {
             break;
         }
-        s17 += 1;
-        u32 cont = (u32)(s17 < 5);
-        s16 += 436;
+        index += 1;
+        u32 cont = (u32)(index < 5);
+        row += 436;
         if (cont != 0) {
             continue;
         }
         {
-            s16 = s18 + 4364;
-            s17 = 0;
-            u32 arg = s16;
+            row = s18 + 4364;
+            index = 0;
+            u32 arg = row;
             for (;;) {
                 if (dk_obj2d_is_registered(arg) != 0) {
                     break;
                 }
-                s17 += 1;
-                if (s17 >= 15) {
+                index += 1;
+                if (index >= 15) {
                     break;
                 }
-                s16 += 436;
-                arg = s16;
+                row += 436;
+                arg = row;
             }
             break;
         }
@@ -596,11 +596,11 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
 namespace n002920c0 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
-void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_ap_change");
-void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
+void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) asm("itemstat_calc_ap_change");
+void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
-    s32 v = ((YsSheet*)t0)->ap;
+    s32 v = ((YsSheet*)sheet)->ap;
     *a1 = v - x[7] + y[7];
     int_compare_lt2_eq1_gt0(a0, x[7], y[7]);
 }
@@ -610,11 +610,11 @@ void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
 namespace n00292148 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
-void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_strength_change");
-void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
+void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) asm("itemstat_calc_strength_change");
+void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
-    s32 v = ((YsSheet*)t0)->attack;
+    s32 v = ((YsSheet*)sheet)->attack;
     *a1 = v - x[4] + y[4];
     int_compare_lt2_eq1_gt0(a0, x[4], y[4]);
 }
@@ -624,11 +624,11 @@ void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
 namespace n002921d0 {
 u8* find_or_default_offset(s32, s32) asm("find_or_default_offset");
 void int_compare_lt2_eq1_gt0(s32, u32, u32) asm("int_compare_lt2_eq1_gt0");
-void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("itemstat_calc_magic_change");
-void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
+void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) asm("itemstat_calc_magic_change");
+void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* sheet) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
-    s32 v = ((YsSheet*)t0)->wisdom;
+    s32 v = ((YsSheet*)sheet)->wisdom;
     *a1 = v - x[5] + y[5];
     int_compare_lt2_eq1_gt0(a0, x[5], y[5]);
 }

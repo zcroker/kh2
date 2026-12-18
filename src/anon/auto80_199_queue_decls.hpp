@@ -1277,7 +1277,7 @@ u32 bsearch(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
 extern u8 D_0031f158;
 
-extern u8 D_01c62fb8[];
+extern u8 ys_sheet_pool[];
 
 extern u32 D_01c70000[];
 
@@ -2574,7 +2574,7 @@ extern "C" u32 func_002414c0(void) asm("_ZN2Tz5MCard7MakeDirEv");
 
 extern "C" u32 func_00241ed8(u32 a0) asm("_ZN2Tz5MCard12ChgWorldNameEi");
 
-extern u32 D_0035ec88;
+extern u32 mcard_fname_buf;
 
 extern u32 D_0035ec8c;
 
@@ -2744,7 +2744,7 @@ u32 func_0028acc8(...);
 
 u32 func_0028abe0(...);
 
-extern u32 D_0035ee68;
+extern u32 cana_msg_cursor;
 
 extern u32 cana_layout;
 
@@ -2766,7 +2766,7 @@ extern u32 D_0035ee9c;
 
 extern u32 D_0035eea8;
 
-extern u32 D_0035eea4;
+extern u32 alca_layout;
 
 extern u32 D_0035ee88;
 
@@ -2947,7 +2947,7 @@ u32 func_0028d8c0(...);
 
 extern u32 D_0035f088;
 
-extern u32 D_0035f078;
+extern u32 pause_layout;
 
 extern u32 D_0035f08c;
 
@@ -3535,7 +3535,7 @@ void dk__allFadeDisable(void);
 
 void Tz__CmGra__PauseThread(u32);
 
-extern u32 D_0035f244;
+extern u32 simple_stat_sprite;
 
 extern s8 D_0035f24c;
 
@@ -3686,7 +3686,7 @@ extern "C" u32 func_00293fb0(void) asm("_ZN2Tz6JmInfo6isInitEv");
 
 void func_0023fa90(u32, u32);
 
-extern u32 D_0035f2d8;
+extern u32 ending_win_msg;
 
 extern u32 ending_sel;
 
@@ -3732,7 +3732,7 @@ void reset_globals_chain(void);
 
 void Tz__MenuBasic__MenuThread(u32);
 
-extern u32 D_0035f338;
+extern u32 menu_basic_fade_sprite;
 
 extern u32 D_0035f344;
 

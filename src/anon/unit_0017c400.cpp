@@ -10,7 +10,7 @@
 // 0017c400 (src/anon/auto200_999.cpp)
 namespace x6 {
 typedef void (*Fn_00322908)(u32, u32);
-extern u8 D_004f3700 asm("D_004f3700");
+extern u8 dk_map_color_loaded asm("dk_map_color_loaded");
 void dk_MapColor_getOnColorTable(u32, u32) asm(
     "_ZN2dk8MapColor15getOnColorTableEPhi");
 void dk_RectParamBase_setColor(u32, u32, u32, u32,
@@ -660,7 +660,7 @@ u32 func_0017d0e8(u32 a0) {
 namespace x25 {
 typedef void (*Fn_00322908)(u32, u32);
 extern u8 D_01c60d50 asm("D_01c60d50");
-extern u8 D_004f3700 asm("D_004f3700");
+extern u8 dk_map_color_loaded asm("dk_map_color_loaded");
 void dk_MapColor_getOnColorTable(u32, u32) asm(
     "_ZN2dk8MapColor15getOnColorTableEPhi");
 void dk_RectParamBase_setColor(u32, u32, u32, u32,

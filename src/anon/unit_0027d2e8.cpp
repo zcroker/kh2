@@ -469,7 +469,7 @@ struct VObj { VFn* vt; };
 struct Heap20 { u8 _0[20]; VObj* a; };
 extern Heap20* dk_obj2d_heap asm("dk_obj2d_heap");
 extern void* dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern void* D_0035f244 asm("D_0035f244");
+extern void* simple_stat_sprite asm("simple_stat_sprite");
 extern u8* simple_stat_work asm("simple_stat_work");
 extern u8 D_0035f24c asm("D_0035f24c");
 extern u8 D_0035f24d asm("D_0035f24d");
@@ -487,7 +487,7 @@ void Tz__SimpleStat__Init(void) {
     ((DkSprite*)(o))->flags = 0;
     *(void**)o = dk_sprite_vtable;
     func_00239700(((DkSprite*)(o))->seq);
-    D_0035f244 = o;
+    simple_stat_sprite = o;
     u8* m = func_001063f0(20468, func_00103570());
     *(u32*)m = 4;
     u8* arr = m + 4;
@@ -534,7 +534,7 @@ struct Group {
     X a3784[3];
     u8 tail[24];
 };
-extern Poly* D_0035f244 asm("D_0035f244");
+extern Poly* simple_stat_sprite asm("simple_stat_sprite");
 extern Group* simple_stat_work asm("simple_stat_work");
 extern s8 D_0035f24c asm("D_0035f24c");
 extern s8 D_0035f24d asm("D_0035f24d");
@@ -542,7 +542,7 @@ extern s8 D_0035f24e asm("D_0035f24e");
 /*TARGET 0027dd18*/
 void Tz__SimpleStat__Exit(void) asm("Tz__SimpleStat__Exit");
 void Tz__SimpleStat__Exit(void) {
-    if (D_0035f244) { delete D_0035f244; D_0035f244 = 0; }
+    if (simple_stat_sprite) { delete simple_stat_sprite; simple_stat_sprite = 0; }
     if (simple_stat_work) { delete[] simple_stat_work; simple_stat_work = 0; }
     D_0035f24c = -1;
     D_0035f24d = -1;
@@ -603,7 +603,7 @@ extern s32 D_0035ef64 asm("D_0035ef64");
 extern s32 D_0035ef68 asm("D_0035ef68");
 extern s32 cm_top_party_info asm("cm_top_party_info");
 extern s32 camp_menu_lay asm("camp_menu_lay");
-extern W1714Obj* D_0035f244 asm("D_0035f244");
+extern W1714Obj* simple_stat_sprite asm("simple_stat_sprite");
 extern W1714Panel* simple_stat_work asm("simple_stat_work");
 extern s8 D_0035f24c asm("D_0035f24c");
 extern s8 D_0035f24d asm("D_0035f24d");
@@ -646,10 +646,10 @@ void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) {
     } else {
         count = 1;
     }
-    func_0028d8c0(D_0035f244, 0x753b, D_0035ef68, D_0035ef64, camp_menu_lay,
+    func_0028d8c0(simple_stat_sprite, 0x753b, D_0035ef68, D_0035ef64, camp_menu_lay,
                   D_00374050[D_0035f24c].x, D_00374050[D_0035f24c].z, 0);
-    h = func_0023aa78(D_0035f244->seq);
-    w = func_0023aa98(D_0035f244->seq);
+    h = func_0023aa78(simple_stat_sprite->seq);
+    w = func_0023aa98(simple_stat_sprite->seq);
     for (i = 0; i < count; i++) {
         func_0028d980(&simple_stat_work[i], 0x753c, D_0035ef68, D_0035ef64, camp_menu_lay,
                       (D_0035f24d != 5) ? D_00374044 : D_00374048, -1, -1, 0);
@@ -662,7 +662,7 @@ void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) {
         }
         func_00138c68(&simple_stat_work[i], x, y);
         func_00139620(&simple_stat_work[i]);
-        func_0028dcc0(&simple_stat_work[i], D_0035f244);
+        func_0028dcc0(&simple_stat_work[i], simple_stat_sprite);
         if (type == 4) {
             t = i;
         } else {

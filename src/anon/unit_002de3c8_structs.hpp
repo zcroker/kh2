@@ -18,7 +18,7 @@ struct MgALEscape {
     u8* field_60;           // 0x60, file loaded by func_001708f8 ("al_14")
     u8* course_info;        // 0x64, result of Ti::MapPathOpt::get_course_info
     u8 path[4];             // 0x68, Ti::MapPathOpt (size unknown)
-    u32 field_6c;           // 0x6c, data passed to the Ti::Afp constructor
+    u32 afp_data;           // 0x6c, data passed to the Ti::Afp constructor
     u8* afp;                // 0x70, Ti::Afp, 12 bytes
     s32 course;             // 0x74, argument of Ti::MapPathOpt::get_course_info
     f32 field_78;           // 0x78, passed to Ti::Afp::calc_all_matrix
@@ -27,7 +27,7 @@ MJ_CHECK(MgALEscape, field_58, 0x58);
 MJ_CHECK(MgALEscape, field_60, 0x60);
 MJ_CHECK(MgALEscape, course_info, 0x64);
 MJ_CHECK(MgALEscape, path, 0x68);
-MJ_CHECK(MgALEscape, field_6c, 0x6c);
+MJ_CHECK(MgALEscape, afp_data, 0x6c);
 MJ_CHECK(MgALEscape, afp, 0x70);
 MJ_CHECK(MgALEscape, course, 0x74);
 MJ_CHECK(MgALEscape, field_78, 0x78);

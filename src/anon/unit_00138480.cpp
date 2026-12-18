@@ -496,28 +496,28 @@ u32 func_00138d48(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00138d60 from src/anon/auto80_199_queue.cpp
 namespace n00138d60 {
-void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("_Z13func_00138d60jjjjjjj");
-void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
-    dk__Sprite__create(a0, a1, a2, a3, a4, a6);
+void func_00138d60(u32 spriteMessage, u32 a1, u32 a2, u32 a3, u32 a4, u32 text, u32 a6) asm("_Z13func_00138d60jjjjjjj");
+void func_00138d60(u32 spriteMessage, u32 a1, u32 a2, u32 a3, u32 a4, u32 text, u32 a6) {
+    dk__Sprite__create(spriteMessage, a1, a2, a3, a4, a6);
 
-    ((DkSpriteMessage*)a0)->text = a5;
-    ((DkSpriteMessage*)a0)->text_off_x = 0;
-    ((DkSpriteMessage*)a0)->color = 0x80E5E5E5;
-    ((DkSpriteMessage*)a0)->text_off_y = 0;
-    ((DkSpriteMessage*)a0)->align_type = 0;
+    ((DkSpriteMessage*)spriteMessage)->text = text;
+    ((DkSpriteMessage*)spriteMessage)->text_off_x = 0;
+    ((DkSpriteMessage*)spriteMessage)->color = 0x80E5E5E5;
+    ((DkSpriteMessage*)spriteMessage)->text_off_y = 0;
+    ((DkSpriteMessage*)spriteMessage)->align_type = 0;
 
-    s32 v0 = func_0023aa58(a0 + 24);
-    ((DkSpriteMessage*)a0)->font_type = 0;
+    s32 v0 = func_0023aa58(spriteMessage + 24);
+    ((DkSpriteMessage*)spriteMessage)->font_type = 0;
 
     u32 v1 = 15;
     if (0 < v0) {
         v1 = (u32)v0;
     }
 
-    ((DkSpriteMessage*)a0)->font_size = v1;
-    func_001395e8(a0);
-    func_00139610(a0);
-    func_00139638(a0);
+    ((DkSpriteMessage*)spriteMessage)->font_size = v1;
+    func_001395e8(spriteMessage);
+    func_00139610(spriteMessage);
+    func_00139638(spriteMessage);
 }
 }  // namespace n00138d60
 

@@ -38,7 +38,7 @@ u32 entry_ptr_12(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7)
 namespace n002b6138 {
 struct Ent8 { u32 id; u32 v; };
 struct Rec40 { struct Ent8 e[5]; };
-extern s32 D_0035f680[] asm("D_0035f680");
+extern s32 cm_sl_list_item_sprites[] asm("cm_sl_list_item_sprites");
 extern struct Rec40* D_0035f660 asm("D_0035f660");
 u32* entry_ptr_12(u32) asm("entry_ptr_12");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, u32, s32, u32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
@@ -55,7 +55,7 @@ void Tz__CmSLBase__DrawListMess(s32 x, s32 y, s32 a2, s32 a3, s32 key) {
     s32 n = -1;
     struct Ent8* e;
     for (i = 0; i < 4; i++) {
-        if (D_0035f680[i] == key) {
+        if (cm_sl_list_item_sprites[i] == key) {
             n = i;
             break;
         }

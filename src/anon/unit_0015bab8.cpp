@@ -363,8 +363,8 @@ void mapcolor_apply_clear_color(void) {
 }
 }  // namespace n0015c4b8
 
-// ---- Fog state shared by 0x15c500..0x15ca40: three colour/fog sets (D_004f3650, D_004f36a8,
-// D_004f3700) and the fog flag. The colour is a base class set through a free inline (pointer
+// ---- Fog state shared by 0x15c500..0x15ca40: three colour/fog sets (dk_map_color_current, dk_map_color_default,
+// dk_map_color_loaded) and the fog flag. The colour is a base class set through a free inline (pointer
 // parameter); the draw calls are inline members called on the global object.
 namespace nfog {
 struct FogFlag { u8 on; };
@@ -377,9 +377,9 @@ struct Fog : Rgba {
 };
 struct MapColor { Rgba base; Rgba table[16]; Fog fog; };
 extern FogFlag D_00340eb0 asm("D_00340eb0");
-extern MapColor D_004f3650 asm("D_004f3650");
-extern MapColor D_004f36a8 asm("D_004f36a8");
-extern MapColor D_004f3700 asm("D_004f3700");
+extern MapColor dk_map_color_current asm("dk_map_color_current");
+extern MapColor dk_map_color_default asm("dk_map_color_default");
+extern MapColor dk_map_color_loaded asm("dk_map_color_loaded");
 void kn__VU1Draw__setFogLimiter(f32, f32) asm("kn__VU1Draw__setFogLimiter");
 void kn__VU1Draw__setFogRange(f32, f32) asm("kn__VU1Draw__setFogRange");
 void kn__VU1Draw__setFogColor(u8, u8, u8) asm("kn__VU1Draw__setFogColor");
@@ -425,11 +425,11 @@ void dk__MapColor__init(void) {
     set_global_rgba(0, 0, 0, 128);
     mapcolor_apply_clear_color();
     for (i = 0; i < 16; i++) dk__MapColor__setOnColorTable(i, 128, 128, 128, 128);
-    D_004f3700.fog.setRange(1000.0f, 1000000.0f, 0.0f, 255.0f);
-    SetRgba(&D_004f3700.fog, 128, 128, 128, 128);
-    D_004f3700.fog.update();
-    D_004f36a8 = D_004f3700;
-    D_004f3650 = D_004f36a8;
+    dk_map_color_loaded.fog.setRange(1000.0f, 1000000.0f, 0.0f, 255.0f);
+    SetRgba(&dk_map_color_loaded.fog, 128, 128, 128, 128);
+    dk_map_color_loaded.fog.update();
+    dk_map_color_default = dk_map_color_loaded;
+    dk_map_color_current = dk_map_color_default;
 }
 }  // namespace n0015c500
 
@@ -439,12 +439,12 @@ using namespace nfog;
 void mapcolor_apply_clear_color(void) asm("mapcolor_apply_clear_color");
 void dk__MapColor__setup(MapColor* src) asm("dk__MapColor__setup");
 void dk__MapColor__setup(MapColor* src) {
-    D_004f36a8 = *src;
-    D_004f3650 = D_004f36a8;
-    D_004f3700 = *src;
+    dk_map_color_default = *src;
+    dk_map_color_current = dk_map_color_default;
+    dk_map_color_loaded = *src;
     mapcolor_apply_clear_color();
-    if (D_004f3700.fog.max == 0.0f) D_004f3700.fog.max = 255.0f;
-    D_004f3700.fog.update();
+    if (dk_map_color_loaded.fog.max == 0.0f) dk_map_color_loaded.fog.max = 255.0f;
+    dk_map_color_loaded.fog.update();
 }
 }  // namespace n0015c6d0
 
@@ -454,9 +454,9 @@ using namespace nfog;
 void dk__MapColor__setFogFar(f32 far) asm("dk__MapColor__setFogFar");
 void dk__MapColor__setFogFar(f32 far) {
     D_00340eb0.on = 1;
-    D_004f3650.fog.setRange(0.0f, far, 0.0f, 255.0f);
-    SetRgba(&D_004f3650.fog, 0, 0, 0, 128);
-    D_004f3650.fog.apply();
+    dk_map_color_current.fog.setRange(0.0f, far, 0.0f, 255.0f);
+    SetRgba(&dk_map_color_current.fog, 0, 0, 0, 128);
+    dk_map_color_current.fog.apply();
 }
 }  // namespace n0015c880
 
@@ -466,11 +466,11 @@ using namespace nfog;
 void dk__MapColor__setFog(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) asm("dk__MapColor__setFog");
 void dk__MapColor__setFog(s32 near, u8 r, u8 g, u8 b, s32 min, s32 max) {
     D_00340eb0.on = 1;
-    D_004f3650.fog.min = min;
-    D_004f3650.fog.max = max;
-    D_004f3650.fog.near = near;
-    SetRgba(&D_004f3650.fog, r, g, b, 128);
-    D_004f3650.fog.apply();
+    dk_map_color_current.fog.min = min;
+    dk_map_color_current.fog.max = max;
+    dk_map_color_current.fog.near = near;
+    SetRgba(&dk_map_color_current.fog, r, g, b, 128);
+    dk_map_color_current.fog.apply();
 }
 }  // namespace n0015c958
 
@@ -480,11 +480,11 @@ namespace n0015ca40 {
 using namespace nfog;
 void dk__MapColor__setDefaultFog(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) asm("dk__MapColor__setDefaultFog");
 void dk__MapColor__setDefaultFog(u8 r, u8 g, u8 b, f32 near, f32 far, f32 min, f32 max) {
-    D_004f36a8.fog.far = far;
-    D_004f36a8.fog.near = near;
-    D_004f36a8.fog.min = min;
-    D_004f36a8.fog.max = max;
-    SetRgba(&D_004f36a8.fog, r, g, b, 128);
-    D_004f36a8.fog.update();
+    dk_map_color_default.fog.far = far;
+    dk_map_color_default.fog.near = near;
+    dk_map_color_default.fog.min = min;
+    dk_map_color_default.fog.max = max;
+    SetRgba(&dk_map_color_default.fog, r, g, b, 128);
+    dk_map_color_default.fog.update();
 }
 }  // namespace n0015ca40

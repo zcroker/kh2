@@ -697,13 +697,13 @@ namespace n00236d10 {
 // 0x00234298: definition moved into src/anon/unit_002335e8.cpp
 
 struct Slot236 { u8 used; u8 pad[3]; s32 a; s32 b; s32 pad2; s32 x; s32 y; };
-extern Slot236 D_0035e440[] asm("D_0035e440");
+extern Slot236 yi_image_cache_slots[] asm("yi_image_cache_slots");
 extern s32 D_0035ea40 asm("D_0035ea40");
 void init_00236d10(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 /*TARGET 00236d10*/
 void init_00236d10(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 void init_00236d10(void*) {
-    Slot236* s = D_0035e440;
+    Slot236* s = yi_image_cache_slots;
     s32 y = 0x3500, x = 0x3600;
     for (s32 i = 63; i >= 0; i--) {
         s->x = x;
@@ -722,14 +722,14 @@ void init_00236d10(void*) {
 // 00236d60 (was src/anon/batch_w21.cpp)
 namespace n00236d60 {
 struct E24 { u8 a; u32 b; u32 pad[4]; };
-extern E24 D_0035e440[64] asm("D_0035e440");
+extern E24 yi_image_cache_slots[64] asm("yi_image_cache_slots");
 /*TARGET 00236d60*/
-// Clear the 64-entry table at D_0035e440.
+// Clear the 64-entry table at yi_image_cache_slots.
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
-// Clear the 64-entry table at D_0035e440.
+// Clear the 64-entry table at yi_image_cache_slots.
 void YI__IMAGE_CACHE__Clear(void) {  // clear_64_entries_24
     E24* e;
-    for (e = D_0035e440; (s32)e < (s32)(D_0035e440 + 64); e++) {
+    for (e = yi_image_cache_slots; (s32)e < (s32)(yi_image_cache_slots + 64); e++) {
         e->a = 0;
         e->b = 0;
     }

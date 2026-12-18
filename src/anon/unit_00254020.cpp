@@ -1778,13 +1778,13 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 void CmTop_CreateShortCutInfo(dk::Sprite* sprite) asm("_ZN2Tz5CmTop18CreateShortCutInfoEPN2dk6SpriteE");
 void CmTop_CreateShortCutInfo(dk::Sprite* sprite) {
     u32 s1 = (u32)sprite;
-    u32 s0 = CmTop::GetTopBase() + 2504;
-    if (dk_obj2d_is_registered(s0) == 0) {
+    u32 spriteMessage = CmTop::GetTopBase() + 2504;
+    if (dk_obj2d_is_registered(spriteMessage) == 0) {
         u32 v0 = MenuCursor::GetPri(0);
-        MenuCursor::Create(s0, v0, D_0035ef68, D_0035ef64, camp_menu_lay, 24, -1, 0x8454, 0);
-        ((DkSpriteMessage*)s0)->align_type = 2;
+        MenuCursor::Create(spriteMessage, v0, D_0035ef68, D_0035ef64, camp_menu_lay, 24, -1, 0x8454, 0);
+        ((DkSpriteMessage*)spriteMessage)->align_type = 2;
     }
-    MenuCursor::AttachSprite(s0, s1);
+    MenuCursor::AttachSprite(spriteMessage, s1);
 }
 } }  // Tz
 
@@ -1797,18 +1797,18 @@ void dk_sprite_set_parent(...) asm("dk_sprite_set_parent");
 /*TARGET 00256c40*/
 void CmTop_LeaveShortCutInfo() asm("_ZN2Tz5CmTop17LeaveShortCutInfoEv");
 void CmTop_LeaveShortCutInfo() {
-    u32 s0 = CmTop::GetTopBase() + 2504;
-    if (dk_obj2d_is_registered(s0) != 0) {
-        ((DkSprite*)s0)->parent = 0;
-        dk__Obj2D__DoubleSuicideOn(s0);
-        if (((DkSprite*)s0)->parent != 0) {
-            ((DkSprite*)s0)->parent_seq = 0;
-            dk__Obj2D__DoubleSuicideOn(s0);
-            if (((DkSprite*)s0)->parent_seq != 0) {
-                dk_sprite_set_parent(s0, 0);
+    u32 sprite = CmTop::GetTopBase() + 2504;
+    if (dk_obj2d_is_registered(sprite) != 0) {
+        ((DkSprite*)sprite)->parent = 0;
+        dk__Obj2D__DoubleSuicideOn(sprite);
+        if (((DkSprite*)sprite)->parent != 0) {
+            ((DkSprite*)sprite)->parent_seq = 0;
+            dk__Obj2D__DoubleSuicideOn(sprite);
+            if (((DkSprite*)sprite)->parent_seq != 0) {
+                dk_sprite_set_parent(sprite, 0);
             }
         }
-        ((dk::Obj2D*)s0)->leave();
+        ((dk::Obj2D*)sprite)->leave();
     }
 }
 } }  // Tz
@@ -1875,10 +1875,10 @@ void func_0028da70(...) asm("func_0028da70");
 /*TARGET 00256e30*/
 void CmTop_LoopPadHelp() asm("_ZN2Tz5CmTop11LoopPadHelpEv");
 void CmTop_LoopPadHelp() {
-    u32 s0 = CmTop::GetTopBase() + 2940;
-    u32 v0 = dk_obj2d_is_registered(s0);
-    if (v0 != 0) {
-        func_0028da70(s0, 238);
+    u32 padHelp = CmTop::GetTopBase() + 2940;
+    u32 registered = dk_obj2d_is_registered(padHelp);
+    if (registered != 0) {
+        func_0028da70(padHelp, 238);
     }
 }
 } }  // Tz
@@ -1900,9 +1900,9 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 00256ea8*/
 void CmTop_LeavePadHelp() asm("_ZN2Tz5CmTop12LeavePadHelpEv");
 void CmTop_LeavePadHelp() {
-    u32 s0 = CmTop::GetTopBase() + 2940;
-    if (dk_obj2d_is_registered(s0) != 0) {
-        ((dk::Obj2D*)s0)->leave();
+    u32 padHelp = CmTop::GetTopBase() + 2940;
+    if (dk_obj2d_is_registered(padHelp) != 0) {
+        ((dk::Obj2D*)padHelp)->leave();
     }
 }
 } }  // Tz
@@ -2295,10 +2295,10 @@ nonzero:
 
 cont:
     s32 t4 = ((CmWarnPos*)p)->field_4;
-    u32 t5 = (u32)((DkSprite*)cm_top_seq)->anim;
-    u32 t7 = t5 ^ (u32)t4;
-    t7 = (t7 < 1) ? 1u : 0u;
-    return t7;
+    u32 anim = (u32)((DkSprite*)cm_top_seq)->anim;
+    u32 result = anim ^ (u32)t4;
+    result = (result < 1) ? 1u : 0u;
+    return result;
 }
 }  // namespace n00257610
 
@@ -2311,13 +2311,13 @@ void func_0028da70(...) asm("func_0028da70");
 /*TARGET 00257670*/
 void CmTop_LoopWarningWin(s32 which) asm("_ZN2Tz5CmTop14LoopWarningWinEi");
 void CmTop_LoopWarningWin(s32 which) {
-    u32 s0 = (u32)which;
-    if (CmTop::IsWarningEnabled(s0) == 0) {
+    u32 warnIndex = (u32)which;
+    if (CmTop::IsWarningEnabled(warnIndex) == 0) {
         return;
     }
 
     u8* p;
-    if (s0 != 0u) {
+    if (warnIndex != 0u) {
         goto nonzero;
     }
     p = &D_00372a00;
@@ -2465,19 +2465,19 @@ namespace n00257910 {
 /*TARGET 00257910*/
 u32 cmtop_any_list_obj_exists(void) asm("_Z25cmtop_any_list_obj_existsv");
 u32 cmtop_any_list_obj_exists(void) {
-    u32 v0 = dk_obj2d_is_registered(cm_top_list_buffer + 0xb350);
-    if (v0 != 0) {
-        return v0;
+    u32 result = dk_obj2d_is_registered(cm_top_list_buffer + 0xb350);
+    if (result != 0) {
+        return result;
     }
 
-    v0 = dk_obj2d_is_registered(cm_top_list_buffer + 0xb504);
-    if (v0 != 0) {
-        return v0;
+    result = dk_obj2d_is_registered(cm_top_list_buffer + 0xb504);
+    if (result != 0) {
+        return result;
     }
 
     u32 r3 = dk_obj2d_is_registered(cm_top_list_buffer + 0xb6b8);
-    v0 = r3;
-    return v0;
+    result = r3;
+    return result;
 }
 }  // namespace n00257910
 
@@ -2713,9 +2713,9 @@ u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 00258048*/
 u32 CmTop_GetSram() asm("_ZN2Tz5CmTop7GetSramEv");
 u32 CmTop_GetSram() {
-    u32 r2 = getSaveRam();
-    r2 = (u32)((s32)r2 + 16808);
-    return r2;
+    u32 result = getSaveRam();
+    result = (u32)((s32)result + 16808);
+    return result;
 }
 } }  // Tz
 
@@ -2855,8 +2855,8 @@ extern s8 D_0035f06b asm("D_0035f06b");
 extern s16 D_0035f06c asm("D_0035f06c");
 extern s16 D_0035f06e asm("D_0035f06e");
 extern void* D_0035f074 asm("D_0035f074");
-extern void* D_0035f078 asm("D_0035f078");
-extern void* D_0035f07c asm("D_0035f07c");
+extern void* pause_layout asm("pause_layout");
+extern void* pause_bg_sprite asm("pause_bg_sprite");
 extern void* D_0035f088 asm("D_0035f088");
 void movie_sound_pause_request(s32) asm("movie_sound_pause_request");
 u32 func_00103570(void) asm("func_00103570");
@@ -2873,8 +2873,8 @@ void func_002581b0(void) {
     D_0035f068 = 1;
     movie_sound_pause_request(1);
     D_0035f074 = new (func_00103570()) Tz::LayFile;
-    D_0035f078 = 0;
-    D_0035f07c = mk();
+    pause_layout = 0;
+    pause_bg_sprite = mk();
     D_0035f06c = 9;
     D_0035f088 = mk();
     D_0035f06e = -1;

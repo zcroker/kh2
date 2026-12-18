@@ -7,12 +7,12 @@
 
 // ---- 0x0015cb18 (src/anon/auto200_999.cpp)
 namespace n0015cb18 {
-extern u8 D_004f36a8 asm("D_004f36a8");
+extern u8 dk_map_color_default asm("dk_map_color_default");
 void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7) asm("mapcolor_get_saved_rgba");
 void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7) {
-    u8 *p = (u8 *)&D_004f36a8;
+    u8 *p = (u8 *)&dk_map_color_default;
     *(u8 *)a0 = p[0];
     *(u8 *)a1 = p[1];
     *(u8 *)a2 = p[2];
@@ -22,10 +22,10 @@ void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 
 // ---- 0x0015cb48 (src/anon/tiny_auto80_solver.cpp)
 namespace n0015cb48 {
-extern u8 D_004f3700 asm("D_004f3700");
+extern u8 dk_map_color_loaded asm("dk_map_color_loaded");
 void mapcolor_get_current_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("mapcolor_get_current_rgba");
 void mapcolor_get_current_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u8* p = (u8*)&D_004f3700;
+    u8* p = (u8*)&dk_map_color_loaded;
     *(u8*)a0 = p[0];
     *(u8*)a1 = p[1];
     *(u8*)a2 = p[2];
@@ -35,12 +35,12 @@ void mapcolor_get_current_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 
 // ---- 0x0015cb78 (src/anon/auto200_999.cpp)
 namespace n0015cb78 {
-extern u8 D_004f3700 asm("D_004f3700");
+extern u8 dk_map_color_loaded asm("dk_map_color_loaded");
 void dk_MapColor_getOnColorTable(u32, u32) asm(
     "_ZN2dk8MapColor15getOnColorTableEPhi");
 void dk_MapColor_getOnColorTable(u32 a0, u32 a1) asm("_ZN2dk8MapColor15getOnColorTableEPhi");
 void dk_MapColor_getOnColorTable(u32 a0, u32 a1) {
-    u8 *p = (u8 *)((u32)&D_004f3700 + (a1 << 2));
+    u8 *p = (u8 *)((u32)&dk_map_color_loaded + (a1 << 2));
     *(u8 *)a0 = p[4];
     a0 += 1;
     *(u8 *)a0 = p[5];
@@ -52,24 +52,24 @@ void dk_MapColor_getOnColorTable(u32 a0, u32 a1) {
 
 // ---- 0x0015cbb8 (src/anon/batch_w10.cpp)
 namespace n0015cbb8 {
-extern struct { u8 a, b, c, d; } D_004f3700 asm("D_004f3700");
+extern struct { u8 a, b, c, d; } dk_map_color_loaded asm("dk_map_color_loaded");
 void set_global_rgba(u8 a, u8 b, u8 c, u8 d) asm("set_global_rgba");
 void set_global_rgba(u8 a, u8 b, u8 c, u8 d) {  // set_global_rgba
-    D_004f3700.a = a;
-    D_004f3700.b = b;
-    D_004f3700.c = c;
-    D_004f3700.d = d;
+    dk_map_color_loaded.a = a;
+    dk_map_color_loaded.b = b;
+    dk_map_color_loaded.c = c;
+    dk_map_color_loaded.d = d;
 }
 }  // namespace n0015cbb8
 
 // ---- 0x0015cbe8 (gap, written here)
 namespace n0015cbe8 {
-extern struct { u8 a, b, c, d; } D_004f36a8 asm("D_004f36a8");
+extern struct { u8 a, b, c, d; } dk_map_color_default asm("dk_map_color_default");
 extern "C" void func_0015cbe8(u8 a, u8 b, u8 c, u8 d) {
-    D_004f36a8.a = a;
-    D_004f36a8.b = b;
-    D_004f36a8.c = c;
-    D_004f36a8.d = d;
+    dk_map_color_default.a = a;
+    dk_map_color_default.b = b;
+    dk_map_color_default.c = c;
+    dk_map_color_default.d = d;
 }
 }
 

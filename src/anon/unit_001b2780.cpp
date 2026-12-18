@@ -123,11 +123,11 @@ void YS__ACTION_CARPET__jump(void* a0, void* a1, Q16* a2) asm("YS__ACTION_CARPET
 
 // 001b1ff0: moved to src/anon/unit_001b1d20.cpp
 
-void YS__ACTION_CARPET__jump(void* a0, void* a1, Q16* a2) {
+void YS__ACTION_CARPET__jump(void* a0, void* obj, Q16* jumpVec) {
     Q16 t;
-    QCOPY(&t, a2);
-    YS__OBJ__prepare_jump(a1, &t);
-    func_0016bd60(a1, 20);
+    QCOPY(&t, jumpVec);
+    YS__OBJ__prepare_jump(obj, &t);
+    func_0016bd60(obj, 20);
 }
 }  // namespace n001b2780
 
@@ -293,8 +293,8 @@ u32 YS__ACTION_CARPET__calc_movement(u8* a0) asm("_Z32YS__ACTION_CARPET__calc_mo
 // 001b2028: moved to src/anon/unit_001b1d20.cpp
 
 extern u32 D_00352130_b2b58 asm("ys_pref_player");
-u32 YS__ACTION_CARPET__calc_movement(u8* a0) {
-    f32 f1 = U1B_OBJ(a0)->field_f0;
+u32 YS__ACTION_CARPET__calc_movement(u8* obj) {
+    f32 f1 = U1B_OBJ(obj)->field_f0;
     u32 p = D_00352130_b2b58;
     f32 f0 = ((YsU1bPrefPlayer*)p)->field_b0;
     if (f0 <= f1) {
@@ -320,16 +320,16 @@ u32 YS__ACTION_CARPETJUMP__start(u32 a0, u32 a1) asm("_Z28YS__ACTION_CARPETJUMP_
 
 // 001b1da0: moved to src/anon/unit_001b1d20.cpp
 
-u32 YS__ACTION_CARPETJUMP__start(u32 a0, u32 a1) {
-    u32 s1 = a0;
-    u32 s0 = a1;
+u32 YS__ACTION_CARPETJUMP__start(u32 actionArg, u32 objArg) {
+    u32 action = actionArg;
+    u32 obj = objArg;
 
-    if (YS__OBJ__is_jump(a1) == 0) {  // obj_is_enabled
-        u32 v0 = YS__OBJ__get_pos(s0);  // obj_get_attach_or_alt
-        U1B_OBJ(s0)->field_e0 = ((YsU1bPos*)v0)->y;
+    if (YS__OBJ__is_jump(objArg) == 0) {  // obj_is_enabled
+        u32 u1bPos = YS__OBJ__get_pos(obj);  // obj_get_attach_or_alt
+        U1B_OBJ(obj)->field_e0 = ((YsU1bPos*)u1bPos)->y;
     }
 
-    return YS__ACTION_JUMP__start(s1, s0);
+    return YS__ACTION_JUMP__start(action, obj);
 }
 }  // namespace n001b2b80
 
@@ -338,12 +338,12 @@ namespace n001b2bd8 {
 #define QCOPY_G(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void YS__OBJ__prepare_jump(void*, Q16*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
-void func_001b2bd8(void* a0, void* a1, Q16* a2) asm("func_001b2bd8");
-void func_001b2bd8(void* a0, void* a1, Q16* a2) {
+void func_001b2bd8(void* a0, void* obj, Q16* jumpVec) asm("func_001b2bd8");
+void func_001b2bd8(void* a0, void* obj, Q16* jumpVec) {
     Q16 t;
-    QCOPY_G(&t, a2);
-    YS__OBJ__prepare_jump(a1, &t);
-    func_0016bd60(a1, 20);
+    QCOPY_G(&t, jumpVec);
+    YS__OBJ__prepare_jump(obj, &t);
+    func_0016bd60(obj, 20);
 }
 #undef QCOPY_G
 }
@@ -359,9 +359,9 @@ void func_0016bd60(u32, u32) asm("func_0016bd60");
 void YS__ACTION_CARPETJUMP__jump_height(u32 a0, u32 a1) asm("YS__ACTION_CARPETJUMP__jump_height");
 // 0x001ae650: definition moved into src/anon/unit_001ada38.cpp
 
-void YS__ACTION_CARPETJUMP__jump_height(u32 a0, u32 a1) {
-    YS__OBJ__prepare_jump_height(a1);
-    func_0016bd60(a1, 20);
+void YS__ACTION_CARPETJUMP__jump_height(u32 a0, u32 obj) {
+    YS__OBJ__prepare_jump_height(obj);
+    func_0016bd60(obj, 20);
 }
 }  // namespace n001b2c18
 
@@ -575,13 +575,13 @@ void dk__ObjOcc__setMatrix(u32, Mat82*) asm("dk__ObjOcc__setMatrix");
 // Updates each bone matrix into the current double-buffer half, then flips halves.
 void YS__OBJOCC__set_matrix(Bones001b* b, u32 a1) asm("YS__OBJOCC__set_matrix");
 // Updates each bone matrix into the current double-buffer half, then flips halves.
-void YS__OBJOCC__set_matrix(Bones001b* b, u32 a1)
+void YS__OBJOCC__set_matrix(Bones001b* b, u32 obj)
 {
     s32 i;
     if (!b->t) return;
     for (i = 0; i < b->t->count; i++) {
         Mat82 m;
-        YS__OBJ__get_bone_matrix(a1, b->t->e[i].item, b->arr + i * 144 + b->idx * 64);
+        YS__OBJ__get_bone_matrix(obj, b->t->e[i].item, b->arr + i * 144 + b->idx * 64);
         Copy64_82(&m, b->arr + i * 144 + b->idx * 64);
         dk__ObjOcc__setMatrix(((YsOccEntry*)b->arr)[i].occ, &m);
     }
@@ -927,18 +927,18 @@ void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2) {
 // 001b3b10 (was src/anon/auto80_199_queue.cpp)
 namespace n001b3b10 {
 /*TARGET 001b3b10*/
-u32 func_001b3b10(u32 a0) asm("_Z13func_001b3b10j");
-u32 func_001b3b10(u32 a0) {
-    u32 s0 = a0;
-    YS__TARGET__search_by_kind((u32)U1B_OBJ(a0)->target, 3, s0);
-    YS__STDOBJ___OVR_initialize(s0);
-    u32 v0 = func_0016a070(s0);
+u32 func_001b3b10(u32 objArg) asm("_Z13func_001b3b10j");
+u32 func_001b3b10(u32 objArg) {
+    u32 obj = objArg;
+    YS__TARGET__search_by_kind((u32)U1B_OBJ(objArg)->target, 3, obj);
+    YS__STDOBJ___OVR_initialize(obj);
+    u32 entryId = func_0016a070(obj);
 
     u32 a1 = 19;
-    if (v0 != 5008) {
+    if (entryId != 5008) {
         return;
     }
-    return func_0016bd60(s0, a1);
+    return func_0016bd60(obj, a1);
 }
 }  // namespace n001b3b10
 
@@ -948,18 +948,18 @@ u32 YS__BTLOBJ__ctor_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z21YS__B
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001b3b70jjjjjjjj");
 extern u8 D_00351100 asm("D_00351100");
 /*TARGET 001b3b70*/
-u32 func_001b3b70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b3b70jjjjjjjj");
-u32 func_001b3b70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
-    u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__BTLOBJ__ctor_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 mask = U1B_OBJ(s0)->flags_58c;
+u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b3b70jjjjjjjj");
+u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 obj = objArg;
+    u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__BTLOBJ__ctor_base)(objArg, a1, a2, a3, a4, a5, a6, a7);
+    u32 mask = U1B_OBJ(obj)->flags_58c;
     u32 vtbl = (u32)&D_00351100;
-    U1B_OBJ(s0)->attacker = 0;
+    U1B_OBJ(obj)->attacker = 0;
     mask |= 2;
-    U1B_OBJ(s0)->vt = vtbl;
-    U1B_OBJ(s0)->field_aec = 0;
-    U1B_OBJ(s0)->flags_58c = mask;
-    return r;
+    U1B_OBJ(obj)->vt = vtbl;
+    U1B_OBJ(obj)->field_aec = 0;
+    U1B_OBJ(obj)->flags_58c = mask;
+    return result;
 }
 }  // namespace n001b3b70
 
@@ -979,39 +979,39 @@ u32 YS__PIERROT__PIERROT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // 001d3328: moved to src/anon/unit_001d30b0.cpp
 
-u32 YS__PIERROT__PIERROT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+u32 YS__PIERROT__PIERROT(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                   u32 a7) {
-    u32 s0 = a0;
-    u32 r = ((u32 (*)(u32, u32, u32, u32, u32, u32, u32, u32))YS__BTLOBJ__ctor_base)(
-        a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 mask = U1B_OBJ(s0)->flags_58c;
+    u32 obj = objArg;
+    u32 result = ((u32 (*)(u32, u32, u32, u32, u32, u32, u32, u32))YS__BTLOBJ__ctor_base)(
+        objArg, a1, a2, a3, a4, a5, a6, a7);
+    u32 mask = U1B_OBJ(obj)->flags_58c;
     u32 vtbl = (u32)&D_00351100;
-    U1B_OBJ(s0)->attacker = 0;
+    U1B_OBJ(obj)->attacker = 0;
     mask |= 2;
-    U1B_OBJ(s0)->vt = vtbl;
-    U1B_OBJ(s0)->field_aec = 0;
-    U1B_OBJ(s0)->flags_58c = mask;
-    return r;
+    U1B_OBJ(obj)->vt = vtbl;
+    U1B_OBJ(obj)->field_aec = 0;
+    U1B_OBJ(obj)->flags_58c = mask;
+    return result;
 }
 }  // namespace n001b3bb8
 
 // 001b3c00 (was src/anon/auto80_199_queue.cpp)
 namespace n001b3c00 {
 /*TARGET 001b3c00*/
-void func_001b3c00(u32 a0, u32 a1) asm("_Z13func_001b3c00jj");
-void func_001b3c00(u32 a0, u32 a1) {
-    u32 s0 = a0;
-    u32 s1 = a1;
+void func_001b3c00(u32 ownerArg, u32 enemyIdArg) asm("_Z13func_001b3c00jj");
+void func_001b3c00(u32 ownerArg, u32 enemyIdArg) {
+    u32 owner = ownerArg;
+    u32 enemyId = enemyIdArg;
 
-    u32 t7 = (u32)U1B_OBJ(a0)->sheet_p;
-    if (t7 != 0) {
-        YS__SHEET__Free(t7);
+    u32 sheet_p = (u32)U1B_OBJ(ownerArg)->sheet_p;
+    if (sheet_p != 0) {
+        YS__SHEET__Free(sheet_p);
     }
 
-    u32 v0 = YS__SHEET__AllocEnemy(s1);
-    U1B_OBJ(s0)->sheet_p = (u8*)v0;
-    if (v0 != 0) {
-        ((YsSheet*)v0)->owner = s0;
+    u32 sheet = YS__SHEET__AllocEnemy(enemyId);
+    U1B_OBJ(owner)->sheet_p = (u8*)sheet;
+    if (sheet != 0) {
+        ((YsSheet*)sheet)->owner = owner;
     }
 }
 }  // namespace n001b3c00
@@ -1019,20 +1019,20 @@ void func_001b3c00(u32 a0, u32 a1) {
 // 001b3c58 (was src/anon/auto80_199_queue.cpp)
 namespace n001b3c58 {
 /*TARGET 001b3c58*/
-void YS__PIERROT__dup_sheet(u32 a0, u32 a1) asm("_Z22YS__PIERROT__dup_sheetjj");
-void YS__PIERROT__dup_sheet(u32 a0, u32 a1) {
-    u32 s0 = a0;
-    u32 s1 = a1;
+void YS__PIERROT__dup_sheet(u32 ownerArg, u32 enemyIdArg) asm("_Z22YS__PIERROT__dup_sheetjj");
+void YS__PIERROT__dup_sheet(u32 ownerArg, u32 enemyIdArg) {
+    u32 owner = ownerArg;
+    u32 enemyId = enemyIdArg;
 
-    u32 t7 = (u32)U1B_OBJ(a0)->sheet_p;
-    if (t7 != 0) {
-        YS__SHEET__Free(t7);
+    u32 sheet_p = (u32)U1B_OBJ(ownerArg)->sheet_p;
+    if (sheet_p != 0) {
+        YS__SHEET__Free(sheet_p);
     }
 
-    u32 v0 = enemy_sheet_find_or_alloc(s1);
-    U1B_OBJ(s0)->sheet_p = (u8*)v0;
-    if (v0 != 0) {
-        ((YsSheet*)v0)->owner = s0;
+    u32 sheet = enemy_sheet_find_or_alloc(enemyId);
+    U1B_OBJ(owner)->sheet_p = (u8*)sheet;
+    if (sheet != 0) {
+        ((YsSheet*)sheet)->owner = owner;
     }
 }
 }  // namespace n001b3c58
@@ -1043,14 +1043,14 @@ namespace n001b3cb0 {
 
 extern "C" u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 /*TARGET 001b3cb0*/
-void YS__PIERROT__set_attacker(u8* a0, u32 a1) asm("_Z25YS__PIERROT__set_attackerPhj");
-void YS__PIERROT__set_attacker(u8* a0, u32 a1) {
-    u8* s1 = a0;
-    u32 s0 = a1;
-    U1B_OBJ(s1)->attacker = s0;
-    if (YS__OBJ__is_exist(s0) != 0) {
-        if (U1B_OBJ(s0)->field_3b0_u == 1) {
-            U1B_OBJ(s1)->field_aec = s0;
+void YS__PIERROT__set_attacker(u8* selfArg, u32 attackerArg) asm("_Z25YS__PIERROT__set_attackerPhj");
+void YS__PIERROT__set_attacker(u8* selfArg, u32 attackerArg) {
+    u8* self = selfArg;
+    u32 attacker = attackerArg;
+    U1B_OBJ(self)->attacker = attacker;
+    if (YS__OBJ__is_exist(attacker) != 0) {
+        if (U1B_OBJ(attacker)->field_3b0_u == 1) {
+            U1B_OBJ(self)->field_aec = attacker;
         }
     }
 }
@@ -1730,15 +1730,15 @@ void YS__LIMIT__set_image(u8* p, u32* out, s8* b) {
 // 001b4d10 (was src/anon/auto80_199_queue.cpp)
 namespace n001b4d10 {
 /*TARGET 001b4d10*/
-void YS__LIMIT__dup_member_vm_func22(u32 a0) asm("_Z31YS__LIMIT__dup_member_vm_func22j");
-void YS__LIMIT__dup_member_vm_func22(u32 a0) {
-    u32 s1 = a0;
-    u32 s0 = U1B_OBJ(U1B_LIMIT(a0)->member[0])->vm;
-    if (s0 != 0) {
-        u32 stack0 = s1;
-        u32 a2 = func_0016cb88(s0, 22);
-        u32 v0 = func_0016cf00(s0, 0, a2, &stack0, 1);
-        U1B_LIMIT(s1)->vm = (u8*)v0;
+void YS__LIMIT__dup_member_vm_func22(u32 limitArg) asm("_Z31YS__LIMIT__dup_member_vm_func22j");
+void YS__LIMIT__dup_member_vm_func22(u32 limitArg) {
+    u32 limit = limitArg;
+    u32 vm = U1B_OBJ(U1B_LIMIT(limitArg)->member[0])->vm;
+    if (vm != 0) {
+        u32 stack0 = limit;
+        u32 funcAddr = func_0016cb88(vm, 22);
+        u32 newVm = func_0016cf00(vm, 0, funcAddr, &stack0, 1);
+        U1B_LIMIT(limit)->vm = (u8*)newVm;
     }
 }
 }  // namespace n001b4d10
@@ -1746,15 +1746,15 @@ void YS__LIMIT__dup_member_vm_func22(u32 a0) {
 // 001b4d70 (was src/anon/auto80_199_queue.cpp)
 namespace n001b4d70 {
 /*TARGET 001b4d70*/
-void YS__LIMIT__dup_vm_func22(u32 a0) asm("_Z24YS__LIMIT__dup_vm_func22j");
-void YS__LIMIT__dup_vm_func22(u32 a0) {
-    u32 s1 = a0;
-    u32 s0 = U1B_OBJ(U1B_LIMIT(a0)->owner)->vm;
-    if (s0 != 0) {
-        u32 stack0 = s1;
-        u32 a2 = func_0016cb88(s0, 22);
-        u32 v0 = func_0016cf00(s0, 0, a2, &stack0, 1);
-        U1B_LIMIT(s1)->vm = (u8*)v0;
+void YS__LIMIT__dup_vm_func22(u32 limitArg) asm("_Z24YS__LIMIT__dup_vm_func22j");
+void YS__LIMIT__dup_vm_func22(u32 limitArg) {
+    u32 limit = limitArg;
+    u32 vm = U1B_OBJ(U1B_LIMIT(limitArg)->owner)->vm;
+    if (vm != 0) {
+        u32 stack0 = limit;
+        u32 funcAddr = func_0016cb88(vm, 22);
+        u32 newVm = func_0016cf00(vm, 0, funcAddr, &stack0, 1);
+        U1B_LIMIT(limit)->vm = (u8*)newVm;
     }
 }
 }  // namespace n001b4d70
@@ -2115,19 +2115,19 @@ void YS__LIMIT__destroy(u8* o) {
 // 001b5588 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5588 {
 /*TARGET 001b5588*/
-void func_001b5588(u32 a0) asm("_Z13func_001b5588j");
-void func_001b5588(u32 a0) {
-    u32 s0 = a0;
-    u32 t6 = U1B_LIMIT(s0)->flags_40;
-    u32 a0p = (u32)&U1B_LIMIT(a0)->count;
-    if ((t6 & 4) == 0) {
-        if ((U1B_LIMIT(s0)->count.flags_c & 4) != 0) {
+void func_001b5588(u32 limitArg) asm("_Z13func_001b5588j");
+void func_001b5588(u32 limitArg) {
+    u32 limit = limitArg;
+    u32 flags_40 = U1B_LIMIT(limit)->flags_40;
+    u32 a0p = (u32)&U1B_LIMIT(limitArg)->count;
+    if ((flags_40 & 4) == 0) {
+        if ((U1B_LIMIT(limit)->count.flags_c & 4) != 0) {
             YS__MISSION_COUNT__limit_deactivate((void*)a0p);
         }
-        func_001b5878(s0);
-        t6 = U1B_LIMIT(s0)->flags_40;
+        func_001b5878(limit);
+        flags_40 = U1B_LIMIT(limit)->flags_40;
     }
-    U1B_LIMIT(s0)->flags_40 = t6 | 4;
+    U1B_LIMIT(limit)->flags_40 = flags_40 | 4;
 }
 }  // namespace n001b5588
 
@@ -2155,32 +2155,32 @@ u32 YS__LIMIT__can_end(u8* p) {
 // 001b5680 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5680 {
 /*TARGET 001b5680*/
-u32 YS__LIMIT__is_add_time(u32 a0) asm("_Z22YS__LIMIT__is_add_timej");
-u32 YS__LIMIT__is_add_time(u32 a0) {
-    u32 s0 = a0;
-    u32 t5 = 0;
+u32 YS__LIMIT__is_add_time(u32 limitArg) asm("_Z22YS__LIMIT__is_add_timej");
+u32 YS__LIMIT__is_add_time(u32 limitArg) {
+    u32 limit = limitArg;
+    u32 result = 0;
 
-    if (YS__MISSION_GAUGE__is_open((void*)&U1B_LIMIT(a0)->gauge) == 0) {
-        return t5;
+    if (YS__MISSION_GAUGE__is_open((void*)&U1B_LIMIT(limitArg)->gauge) == 0) {
+        return result;
     }
 
-    if (((U1B_OBJ(U1B_LIMIT(s0)->owner)->flags_168 & 1) & 0xff) != 0) {
-        return t5;
+    if (((U1B_OBJ(U1B_LIMIT(limit)->owner)->flags_168 & 1) & 0xff) != 0) {
+        return result;
     }
 
-    u32* p = (u32*)U1B_LIMIT(s0)->member;
+    u32* p = (u32*)U1B_LIMIT(limit)->member;
     for (s32 i = 0; i < 2; i++) {
-        u32 v = *p;
+        u32 member = *p;
         p += 1;
-        if (v != 0) {
-            if (((U1B_OBJ(v)->flags_168 & 1) & 0xff) != 0) {
-                return t5;
+        if (member != 0) {
+            if (((U1B_OBJ(member)->flags_168 & 1) & 0xff) != 0) {
+                return result;
             }
         }
     }
 
-    t5 = 1;
-    return t5;
+    result = 1;
+    return result;
 }
 }  // namespace n001b5680
 
@@ -2213,15 +2213,15 @@ void YS__LIMIT__set_special_command(Obj1b5708* p, void* a) {
 // 001b57f8 (was src/anon/auto80_199_queue.cpp)
 namespace n001b57f8 {
 /*TARGET 001b57f8*/
-void YS__LIMIT__reset_special_command(u32 a0) asm("_Z32YS__LIMIT__reset_special_commandj");
-void YS__LIMIT__reset_special_command(u32 a0) {
-    if ((U1B_LIMIT(a0)->flags_40 & 8) != 0) {
-        u32 s0 = a0;
-        u32 obj = (u32)U1B_OBJ(U1B_LIMIT(a0)->owner)->command;
+void YS__LIMIT__reset_special_command(u32 limitArg) asm("_Z32YS__LIMIT__reset_special_commandj");
+void YS__LIMIT__reset_special_command(u32 limitArg) {
+    if ((U1B_LIMIT(limitArg)->flags_40 & 8) != 0) {
+        u32 limit = limitArg;
+        u32 obj = (u32)U1B_OBJ(U1B_LIMIT(limitArg)->owner)->command;
         FnA0 fn = (*(FnA0**)obj)[6];
         fn(obj);
-        U1B_LIMIT(s0)->special_command_count = U1B_LIMIT(s0)->special_command_count - 1;
-        U1B_LIMIT(s0)->flags_40 = U1B_LIMIT(s0)->flags_40 & (u32)-9;
+        U1B_LIMIT(limit)->special_command_count = U1B_LIMIT(limit)->special_command_count - 1;
+        U1B_LIMIT(limit)->flags_40 = U1B_LIMIT(limit)->flags_40 & (u32)-9;
     }
 }
 }  // namespace n001b57f8
@@ -2303,22 +2303,22 @@ void YS__LIMIT__start_effect(u8* p, u32 a1, u32 a2, u32 a3) {
 // 001b5918 (was src/anon/auto80_199_queue.cpp)
 namespace n001b5918 {
 /*TARGET 001b5918*/
-u32 YS__LIMIT__AnmatrEffect(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__LIMIT__AnmatrEffectjjjj");
-u32 YS__LIMIT__AnmatrEffect(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 v0;
-    u32 t6 = D_01d48cb0;
-    u32 t7;
-    if (t6 == 0) {
+u32 YS__LIMIT__AnmatrEffect(u32 target, u32 a1, u32 a2, u32 a3) asm("_Z23YS__LIMIT__AnmatrEffectjjjj");
+u32 YS__LIMIT__AnmatrEffect(u32 target, u32 a1, u32 a2, u32 a3) {
+    u32 result;
+    u32 limit = D_01d48cb0;
+    u32 pax;
+    if (limit == 0) {
         goto ret0;
     }
 
-    t7 = (u32)&U1B_LIMIT(t6)->pax;
-    if (a0 == t7) {
+    pax = (u32)&U1B_LIMIT(limit)->pax;
+    if (target == pax) {
         goto callpath;
     }
 
 ret0:
-    v0 = 0;
+    result = 0;
     goto done;
 
 callpath:
@@ -2326,10 +2326,10 @@ callpath:
     args[0] = a1;
     args[1] = a2;
     args[2] = a3;
-    func_0016cce8((u32)U1B_LIMIT(t6)->vm, 24, args, 3, 0);
-    v0 = 1;
+    func_0016cce8((u32)U1B_LIMIT(limit)->vm, 24, args, 3, 0);
+    result = 1;
 done:
-    return v0;
+    return result;
 }
 }  // namespace n001b5918
 
@@ -2338,18 +2338,18 @@ namespace n001b5970 {
 u32 func_0016cce8(...) asm("func_0016cce8");
 /*TARGET 001b5970*/
 extern u32 D_01d48cb0 asm("D_01d48cb0");
-void func_001b5970(u32 a0, u32 a1) asm("_Z13func_001b5970jj");
-void func_001b5970(u32 a0, u32 a1) {
+void func_001b5970(u32 objArg, u32 a1) asm("_Z13func_001b5970jj");
+void func_001b5970(u32 objArg, u32 a1) {
     u32* d = (u32*)D_01d48cb0;
     if (d == 0) {
         return;
     }
-    u32 a2 = a0;
-    u32* vtbl = *(u32**)a0;
+    u32 obj = objArg;
+    u32* vtbl = *(u32**)objArg;
     if ((U1B_OBJ(vtbl)->flags_588 & 4) == 0) {
         return;
     }
-    func_0016cce8((u32)U1B_LIMIT(d)->vm, 25, a2, a1, 0);
+    func_0016cce8((u32)U1B_LIMIT(d)->vm, 25, obj, a1, 0);
 }
 }  // namespace n001b5970
 
@@ -2500,8 +2500,8 @@ namespace n001b5c60 {
 u32 YS__MISSION__get_count_warning_se(u32, u32, u32, u32) asm("_Z33YS__MISSION__get_count_warning_sejjjj");
 /*TARGET 001b5c60*/
 u32 to_1bbf80_field28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17to_1bbf80_field28jjjj");
-u32 to_1bbf80_field28(u32 a0, u32 a1, u32 a2, u32 a3) {  // to_1bbf80_field28
-    return YS__MISSION__get_count_warning_se(((u32)((YsU1bWarn*)a0)->field_1c), a1, a2, a3);
+u32 to_1bbf80_field28(u32 u1bWarn, u32 a1, u32 a2, u32 a3) {  // to_1bbf80_field28
+    return YS__MISSION__get_count_warning_se(((u32)((YsU1bWarn*)u1bWarn)->field_1c), a1, a2, a3);
 }
 }  // namespace n001b5c60
 
@@ -2543,10 +2543,10 @@ u32 func_001b5cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001b5cd8 (was gap, never written) (C2 copy of 0x1b5ce8)
 namespace n001b5cd8 {
 void func_001b5cd8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001b5cd8");
-void func_001b5cd8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((YsChangeIn*)a0)->field_0 = a1;
-    ((YsChangeIn*)a0)->obj = a2;
-    ((YsChangeIn*)a0)->field_8 = a3;
+void func_001b5cd8(u32 changeIn, u32 a1, u32 obj, u32 a3) {
+    ((YsChangeIn*)changeIn)->field_0 = a1;
+    ((YsChangeIn*)changeIn)->obj = obj;
+    ((YsChangeIn*)changeIn)->field_8 = a3;
 }
 }
 
@@ -2563,11 +2563,11 @@ void YS__CHANGEIN__CHANGEIN(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__CHANGEI
 
 // 001ac6a0: moved to src/anon/unit_001abb28.cpp
 
-void YS__CHANGEIN__CHANGEIN(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    ((YsChangeIn*)r4)->field_0 = r5;
-    ((YsChangeIn*)r4)->obj = r6;
-    ((YsChangeIn*)r4)->field_8 = r7;
+void YS__CHANGEIN__CHANGEIN(u32 changeInArg, u32 a1, u32 a2, u32 a3) {
+    u32 changeIn = changeInArg, r5 = a1, r6 = a2, r7 = a3;
+    ((YsChangeIn*)changeIn)->field_0 = r5;
+    ((YsChangeIn*)changeIn)->obj = r6;
+    ((YsChangeIn*)changeIn)->field_8 = r7;
 }
 }  // namespace n001b5ce8
 
@@ -2670,19 +2670,19 @@ void YS__CHANGEIN__Start(u8* p) {
 namespace n001b5f68 {
 /*TARGET 001b5f68*/
 void YS__CHANGEIN__Thread(u32 a0) asm("_Z20YS__CHANGEIN__Threadj");
-void YS__CHANGEIN__Thread(u32 a0) {
-    u32 s0 = a0;
-    u32 s1 = (u32)((TASK*)a0)->arg;
+void YS__CHANGEIN__Thread(u32 task) {
+    u32 taskSaved = task;
+    u32 arg = (u32)((TASK*)task)->arg;
     u32 stack_buf[4];
 
     u32 a3 = func_0017df70(3);
-    YS__CHANGEIN__CHANGEIN(stack_buf, 0, s1, a3);
+    YS__CHANGEIN__CHANGEIN(stack_buf, 0, arg, a3);
 
-    ((TASK*)s0)->work = func_0016a070(s1);
+    ((TASK*)taskSaved)->work = func_0016a070(arg);
 
-    u32 v0 = YS__CHANGEIN__exec(stack_buf, s0);
-    VirtCall fn = (*(VirtCall**)v0)[21];
-    fn(v0, 17, 0);
+    u32 obj = YS__CHANGEIN__exec(stack_buf, taskSaved);
+    VirtCall fn = (*(VirtCall**)obj)[21];
+    fn(obj, 17, 0);
 }
 }  // namespace n001b5f68
 
@@ -2690,10 +2690,10 @@ void YS__CHANGEIN__Thread(u32 a0) {
 namespace n001b5fe0 {
 /*TARGET 001b5fe0*/
 void func_001b5fe0(u32 a0) asm("_Z13func_001b5fe0j");
-void func_001b5fe0(u32 a0) {
-    u32 s0 = a0;
+void func_001b5fe0(u32 taskArg) {
+    u32 task = taskArg;
     u32 v0 = func_001a8bd0(-1);
-    party_move_member_to_last(v0, ((TASK*)s0)->work);
+    party_move_member_to_last(v0, ((TASK*)task)->work);
     YS__VOICE__ReadEnd();
     func_001c8d98((u32)&D_00351ec0, 2);
     D_00351180 = 0;
@@ -2712,11 +2712,11 @@ void YS__CHANGEIN__Stop() asm("_Z18YS__CHANGEIN__Stopv");
 // 0x001d5698: definition moved into src/anon/unit_001d4f40.cpp
 
 void YS__CHANGEIN__Stop() {
-    u32 t6 = *(u32 *)&D_00351180;
-    if (t6 == 0) {
+    u32 handle = *(u32 *)&D_00351180;
+    if (handle == 0) {
         return;
     }
-    to_1025f8(*(u32 *)&D_00351214, t6);  // to_1025f8
+    to_1025f8(*(u32 *)&D_00351214, handle);  // to_1025f8
 }
 }  // namespace n001b6038
 
@@ -2875,32 +2875,32 @@ out:
 namespace n001b6450 {
 /*TARGET 001b6450*/
 void YS__CHANGEFORM__release(u32 a0) asm("_Z23YS__CHANGEFORM__releasej");
-void YS__CHANGEFORM__release(u32 a0) {
-    u32 s0 = a0;
-    u32 p = ((YsChangeForm*)a0)->light;
+void YS__CHANGEFORM__release(u32 changeForm) {
+    u32 self = changeForm;
+    u32 p = ((YsChangeForm*)changeForm)->light;
     if (p != 0) {
         YS__LIGHT__destroy(p);  // alloc_from_pool_magic_b
-        ((YsChangeForm*)s0)->light = 0;
+        ((YsChangeForm*)self)->light = 0;
     }
 
     YS__BLUR__stop((u32)&D_00350448);
-    YS__CHANGEFORM__dtor(s0);
+    YS__CHANGEFORM__dtor(self);
 
-    if (((YsChangeForm*)s0)->field_1c != 0) {
+    if (((YsChangeForm*)self)->field_1c != 0) {
         YS__SACRIFICE__return_all();
     }
     func_001c8d98((u32)&D_00351ec0, 1);
 
-    u32 s1 = (u32)&D_00351eb8;
-    if ((((YsChangeForm*)s0)->flags & 8) == 0) {
-        u32 v0 = YS__MUTEX__is_lock(s1, 0);
-        if (v0 != 0) {
-            func_001c8d98(s1, 0);
+    u32 mutex = (u32)&D_00351eb8;
+    if ((((YsChangeForm*)self)->flags & 8) == 0) {
+        u32 locked = YS__MUTEX__is_lock(mutex, 0);
+        if (locked != 0) {
+            func_001c8d98(mutex, 0);
         }
     }
 
     u32 t6 = D_00351184;
-    if ((t6 ^ s0) == 0) {
+    if ((t6 ^ self) == 0) {
         t6 = 0;
     }
     D_00351184 = t6;
@@ -2911,9 +2911,9 @@ void YS__CHANGEFORM__release(u32 a0) {
 namespace n001b6518 {
 /*TARGET 001b6518*/
 void YS__CHANGEFORM__cleanup(u32 a0) asm("_Z23YS__CHANGEFORM__cleanupj");
-void YS__CHANGEFORM__cleanup(u32 a0) {
-    u32 s0 = a0;
-    u32 p = ((YsChangeForm*)a0)->light;
+void YS__CHANGEFORM__cleanup(u32 changeForm) {
+    u32 s0 = changeForm;
+    u32 p = ((YsChangeForm*)changeForm)->light;
     if (p != 0) {
         YS__LIGHT__destroy(p);  // alloc_from_pool_magic_b
         ((YsChangeForm*)s0)->light = 0;

@@ -63,13 +63,13 @@ u32 target_is_exist(const u8* t) {
 namespace YS {
 extern "C" u32 YS__OBJ__is_exist(u32);
 u32 TARGET::is_valid() const {
-    register u32 s0 = 0u;
+    register u32 result = 0u;
     if (*(u32*)((u32)this + (s32)(8)) != 0u) goto Lset;
     if (YS__OBJ__is_exist(*(u32*)((u32)this + (s32)(0))) == 0u) goto Lret;
 Lset:
-    s0 = 1u;
+    result = 1u;
 Lret:
-    return s0;
+    return result;
 }
 }  // namespace YS
 
@@ -80,12 +80,12 @@ u32 YS__OBJ__can_lockon(...) asm("YS__OBJ__can_lockon");
 u32 func_001901c0(u32 a0) asm("_Z13func_001901c0j");
 u32 func_001901c0(u32 a0) {
     u32 s0 = a0;
-    u32 s1 = 0u;
+    u32 result = 0u;
     if (func_00190140(a0) != 0u) {
         u32 v0 = YS__OBJ__can_lockon(*(u32*)((u32)s0 + (s32)(0)));
-        s1 = (u32)(0u < v0);
+        result = (u32)(0u < v0);
     }
-    return s1;
+    return result;
 }
 }  // namespace n001901c0
 
@@ -96,14 +96,14 @@ u32 func_00190208(u32 a0, u32 a1) asm("_Z13func_00190208jj");
 u32 func_00190208(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1;
-    u32 s2;
+    u32 result;
     if (((YS::TARGET*)s0)->m_8 != 0) {
-        s2 = 0;
+        result = 0;
         goto out;
     }
 
     s1 = a1 & 0xff;
-    s2 = 0;
+    result = 0;
     if (YS__OBJ__is_exist(*(u32*)s0) == 0) {
         goto out;
     }
@@ -118,13 +118,13 @@ u32 func_00190208(u32 a0, u32 a1) {
         a2v = ((YS::TARGET*)s0)->m_4;
     }
 
-    s2 = YS__OBJ__search_collision(*(u32*)s0, 3, a2v);
-    if (s2 == 0) {
-        s2 = func_0016bba8(*(u32*)s0, 3, 0);
+    result = YS__OBJ__search_collision(*(u32*)s0, 3, a2v);
+    if (result == 0) {
+        result = func_0016bba8(*(u32*)s0, 3, 0);
     }
 
 out:
-    return s2;
+    return result;
 }
 }  // namespace n00190208
 
@@ -144,22 +144,22 @@ s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 u32 func_00190208(u8*, u32) asm("func_00190208");
 void YS__COLLISION__set(u8*, u32, u32) asm("YS__COLLISION__set");
 Vec82* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
-void YS__TARGET__make_collision(u8* a0, u8* a1) asm("YS__TARGET__make_collision");
-void YS__TARGET__make_collision(u8* a0, u8* a1)
+void YS__TARGET__make_collision(u8* a0, u8* collisionPos) asm("YS__TARGET__make_collision");
+void YS__TARGET__make_collision(u8* a0, u8* collisionPos)
 {
     u8* o = (u8*)((YS::TARGET*)a0)->m_8;
     if (o) {
-        func_0018a958(a1, 0, ((YsTargetPoint*)o)->field_100, ((YsTargetPoint*)o)->field_104);
-        *(Vec82*)((YsCollisionPos*)a1)->pos = *(Vec82*)((YsTargetPoint*)((YS::TARGET*)a0)->m_8)->pos;
+        func_0018a958(collisionPos, 0, ((YsTargetPoint*)o)->field_100, ((YsTargetPoint*)o)->field_104);
+        *(Vec82*)((YsCollisionPos*)collisionPos)->pos = *(Vec82*)((YsTargetPoint*)((YS::TARGET*)a0)->m_8)->pos;
     } else if (YS__OBJ__is_exist(*(u32*)a0)) {
         u32 v = func_00190208(a0, 1);
-        if (v) YS__COLLISION__set(a1, *(u32*)a0, v);
-        else *(Vec82*)((YsCollisionPos*)a1)->pos = *YS__OBJ__get_pos(*(u32*)a0);
+        if (v) YS__COLLISION__set(collisionPos, *(u32*)a0, v);
+        else *(Vec82*)((YsCollisionPos*)collisionPos)->pos = *YS__OBJ__get_pos(*(u32*)a0);
     } else {
 
-        asm volatile("sqc2 $vf0, 0(%0)" : : "r"(a1 + 16) : "memory");
+        asm volatile("sqc2 $vf0, 0(%0)" : : "r"(collisionPos + 16) : "memory");
     }
-    ((YsCollisionPos*)a1)->pos[3] = 1.0f;
+    ((YsCollisionPos*)collisionPos)->pos[3] = 1.0f;
 }
 }  // namespace n001902a8
 

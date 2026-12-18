@@ -1063,7 +1063,7 @@ extern u8 D_01c60bf0;
 extern u8 D_01c62198;
 extern u8 D_01c6cae0;
 extern u8 D_01c6cd20;
-extern u8 D_01d48c80;
+extern u8 ys_path_buffer_list;
 extern u8 D_01d48db8;
 extern u8 D_01d48de0;
 extern u8 D_01d49328;

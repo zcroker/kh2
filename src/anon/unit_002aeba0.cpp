@@ -18,7 +18,7 @@ namespace n002aeba0 {
 struct W268VObj { void (**vt)(W268VObj*); };
 extern void* jm_puzzle_work asm("jm_puzzle_work");
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
-extern void* D_0035f630 asm("D_0035f630");
+extern void* jm_puzzle_image_info asm("jm_puzzle_image_info");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void func_0023f848(void*) asm("func_0023f848");
@@ -73,9 +73,9 @@ void Tz__JmPuzzle__Exit(void)
         func_00106420(p);
         jm_puzzle_cursor = 0;
     }
-    if (D_0035f630) {
-        func_00106450(D_0035f630);
-        D_0035f630 = 0;
+    if (jm_puzzle_image_info) {
+        func_00106450(jm_puzzle_image_info);
+        jm_puzzle_image_info = 0;
     }
     Tz__ItemPicDraw__Exit();
 }

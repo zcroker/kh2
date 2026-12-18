@@ -917,17 +917,17 @@ u32 Tz__MenuBase__GetLoadImage(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_
 // 00287ed8 (was src/anon/batch_wcx2.cpp)
 namespace n00287ed8 {
 // --------------------
-extern void* D_0035f324 asm("D_0035f324");
+extern void* menu_base_save_pad asm("menu_base_save_pad");
 void YS__PAD__clear(void*, s32) asm("YS__PAD__clear");
 void global_zero_4dwords() asm("global_zero_4dwords");
 void* func_001063c0_x10951(s32, s32) asm("func_001063c0");
 /*TARGET 00287ed8*/
 void Tz__MenuBase__SavePadInit(s32 a) asm("Tz__MenuBase__SavePadInit");
 void Tz__MenuBase__SavePadInit(s32 a) {
-    if (!D_0035f324) {
+    if (!menu_base_save_pad) {
         void* p = func_001063c0_x10951(80, a);
         YS__PAD__clear(p, 0);
-        D_0035f324 = p;
+        menu_base_save_pad = p;
     }
     global_zero_4dwords();
 }
@@ -943,13 +943,13 @@ struct Obj287f30 {
     E16 arr[2];
     static void operator delete(void* p) { func_00106420(p); }
 };
-extern Obj287f30* D_0035f324 asm("D_0035f324");
+extern Obj287f30* menu_base_save_pad asm("menu_base_save_pad");
 /*TARGET 00287f30*/
 void Tz__MenuBase__SavePadExit(void) asm("Tz__MenuBase__SavePadExit");
 void Tz__MenuBase__SavePadExit(void) {
-    if (D_0035f324) {
-        delete D_0035f324;
-        D_0035f324 = 0;
+    if (menu_base_save_pad) {
+        delete menu_base_save_pad;
+        menu_base_save_pad = 0;
     }
 }
 }  // namespace n00287f30
@@ -959,7 +959,7 @@ namespace n00287f90 {
 typedef unsigned long long u64;
 typedef signed int s32;
 s32 func_00167f18(void) asm("_ZN2Tz10MenuCursor13GetInputStateEz");
-extern volatile long * volatile D_0035f324 asm("D_0035f324");
+extern volatile long * volatile menu_base_save_pad asm("menu_base_save_pad");
 /*TARGET 00287f90*/
 void menu_pad_mask_add(u64 *s) asm("menu_pad_mask_add");
 void menu_pad_mask_add(u64 *s)
@@ -976,10 +976,10 @@ void menu_pad_mask_add(u64 *s)
   b = s[1];
   c = s[2];
   d = s[3];
-  D_0035f324[0] |= a;
-  D_0035f324[1] |= b;
-  D_0035f324[2] |= c;
-  D_0035f324[3] |= d;
+  menu_base_save_pad[0] |= a;
+  menu_base_save_pad[1] |= b;
+  menu_base_save_pad[2] |= c;
+  menu_base_save_pad[3] |= d;
 }
 }  // namespace n00287f90
 
@@ -987,37 +987,37 @@ void menu_pad_mask_add(u64 *s)
 namespace n00288008 {
 /*TARGET 00288008*/
 u32 get_global_36f7d4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17get_global_36f7d4jjjj");
-extern u32 D_0035f324 asm("D_0035f324");
+extern u32 menu_base_save_pad asm("menu_base_save_pad");
 u32 get_global_36f7d4(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f7d4
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(D_0035f324);
+    return (u32)(menu_base_save_pad);
 }
 }  // namespace n00288008
 
 // 00288018 (was src/anon/batch_w6.cpp)
 namespace n00288018 {
 // Clear four doublewords of the buffer.
-extern volatile u64* volatile D_0035f324 asm("D_0035f324");
+extern volatile u64* volatile menu_base_save_pad asm("menu_base_save_pad");
 /*TARGET 00288018*/
 void global_zero_4dwords(void) asm("global_zero_4dwords");
 void global_zero_4dwords(void) {  // global_zero_4dwords
-    D_0035f324[0] = 0;
-    D_0035f324[1] = 0;
-    D_0035f324[2] = 0;
-    D_0035f324[3] = 0;
+    menu_base_save_pad[0] = 0;
+    menu_base_save_pad[1] = 0;
+    menu_base_save_pad[2] = 0;
+    menu_base_save_pad[3] = 0;
 }
 }  // namespace n00288018
 
 // 00288040 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00288040
-extern u64* D_0035f324 asm("D_0035f324");
+extern u64* menu_base_save_pad asm("menu_base_save_pad");
 /*TARGET 00288040*/
 u32 MenuBase::isSavePad() {
-    u64* p = D_0035f324;
-    u32 v0 = 0u;
+    u64* p = menu_base_save_pad;
+    u32 result = 0u;
     if (p == (u64*)0) {
         goto end;
     }
@@ -1035,9 +1035,9 @@ u32 MenuBase::isSavePad() {
     }
     goto end;
 one:
-    v0 = 1u;
+    result = 1u;
 end:
-    return v0;
+    return result;
 }
 }  // Tz
 

@@ -816,7 +816,7 @@ void func_00140f10(u32 objCamData, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    ((ObjCamData*)objCamData)->field_38 = (u8)v;
+    ((ObjCamData*)objCamData)->warp_request = (u8)v;
 }
 }  // namespace n00140f10
 
@@ -838,11 +838,11 @@ u32 dk__ObjCamera__setDefaultFovRoll(...) asm("dk__ObjCamera__setDefaultFovRoll"
 u32 dk__ObjCamera__resetVectors(...) asm("dk__ObjCamera__resetVectors");
 void func_00140f30(u32 objCamData) asm("_Z13func_00140f30j");
 void func_00140f30(u32 objCamData) {
-    if (((ObjCamData*)objCamData)->field_38 == (u8)0u) {
+    if (((ObjCamData*)objCamData)->warp_request == (u8)0u) {
         return;
     }
     u32 s0 = objCamData;
-    ((ObjCamData*)objCamData)->field_38 = (u8)0u;
+    ((ObjCamData*)objCamData)->warp_request = (u8)0u;
     dk__ObjCamera__setDefaultFovRoll(objCamData);                         
     dk__ObjCamera__resetVectors(s0);
 }

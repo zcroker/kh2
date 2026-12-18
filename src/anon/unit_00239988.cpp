@@ -97,25 +97,25 @@ u32 yi_sequence_get_last_frame(void* a0, u32 a1) asm("_Z26yi_sequence_get_last_f
 
 u32 yi_sequence_get_last_frame(void* a0, u32 a1) {
     u8* s0;
-    u8* s1;
-    s32 v0;
+    u8* sequence;
+    s32 result;
     s32 t6;
     s32 t7;
 
-    s1 = (u8*)a0;
-    v0 = (s32)YI__SEQUENCE__GetAllFrame(a0, a1);  // find_entry_in_group
+    sequence = (u8*)a0;
+    result = (s32)YI__SEQUENCE__GetAllFrame(a0, a1);  // find_entry_in_group
 
     s0 = (u8*)(a1 * 36u);
-    s0 = (u8*)((u32)s0 + (u32)((YiSequence*)s1)->ranges);
+    s0 = (u8*)((u32)s0 + (u32)((YiSequence*)sequence)->ranges);
     t6 = ((SeqRange*)s0)->field_c;
-    v0 -= 1;
+    result -= 1;
     if (t6 != 0) {
-        t7 = (t6 < v0) ? 1 : 0;
+        t7 = (t6 < result) ? 1 : 0;
         if (t7 != 0) {
-            v0 = t6;
+            result = t6;
         }
     }
-    return (u32)v0;
+    return (u32)result;
 }
 }  // namespace n00239af8
 
@@ -152,14 +152,14 @@ f32 yi_sequence_get_total_time(u8* a0) asm("_Z26yi_sequence_get_total_timePh");
 // 0x00237a68: definition moved into src/anon/unit_00237068.cpp
 
 f32 yi_sequence_get_total_time(u8* a0) {
-    u8* s0 = a0;
-    s32 v0 = YI__SEQUENCE__GetAllFrame((u32)a0);  // find_entry_in_group
-    f32 f0 = (f32)v0;
+    u8* sequence = a0;
+    s32 allFrame = YI__SEQUENCE__GetAllFrame((u32)a0);  // find_entry_in_group
+    f32 result = (f32)allFrame;
     f32 f1 = *(f32*)((u8*)&dk_vsync_frame_time);
-    f32 f2 = ((YiSequence*)s0)->speed;
-    f0 = f0 * f1;
-    f0 = f0 * f2;
-    return f0;
+    f32 f2 = ((YiSequence*)sequence)->speed;
+    result = result * f1;
+    result = result * f2;
+    return result;
 }
 }  // namespace n00239bb8
 
@@ -210,13 +210,13 @@ s32 yi_sequence_get_last_frame(YiSequence*, u32) asm("yi_sequence_get_last_frame
 void YI__SEQUENCE__ChangeNumber(YiSequence* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
 /*TARGET 00239c68*/
 void YI__SEQUENCE__ChangeNumber(YiSequence* p, u32 a1, u32 a2, u32 a3) asm("_Z26YI__SEQUENCE__ChangeNumberjjjj");
-void YI__SEQUENCE__ChangeNumber(YiSequence* p, u32 a1, u32 a2, u32 a3) {
+void YI__SEQUENCE__ChangeNumber(YiSequence* p, u32 number, u32 a2, u32 a3) {
     p->calced = 0;
-    SeqRange* e = &p->ranges[a1];
-    p->number = a1;
+    SeqRange* e = &p->ranges[number];
+    p->number = number;
     p->loops_left = e->loops;
     p->loop_start = e->loop_start;
-    f32 v = yi_sequence_get_last_frame(p, a1);
+    f32 v = yi_sequence_get_last_frame(p, number);
     p->end_time = v;
     if (v < p->time) p->time = v;
     p->calced = 0;
@@ -233,10 +233,10 @@ namespace n00239cf0 {
 u32 yi_sequence_is_empty(u32 a0) asm("_Z20yi_sequence_is_emptyj");
 // 002e9a00: moved to src/anon/unit_002e9a00.cpp
 
-u32 yi_sequence_is_empty(u32 a0) {
-    s32 idx = ((YiSequence*)a0)->number;
+u32 yi_sequence_is_empty(u32 sequence) {
+    s32 idx = ((YiSequence*)sequence)->number;
     s32 stride = 36;
-    u32 base = (u32)((YiSequence*)a0)->ranges;
+    u32 base = (u32)((YiSequence*)sequence)->ranges;
     idx = idx * stride;
     u32 p = idx + base;
     u32 v = ((SeqRange*)p)->count;
@@ -281,27 +281,27 @@ u32 func_00239d30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n00239d50 {
 /*TARGET 00239d50*/
 void YI__SEQUENCE__SetXRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetXRotatePhf");
-void YI__SEQUENCE__SetXRotate(u8* a0, f32 a1) {
+void YI__SEQUENCE__SetXRotate(u8* sequence, f32 a1) {
     u32 t5 = 0;
-    ((YiSequence*)a0)->rot[0] = a1;
+    ((YiSequence*)sequence)->rot[0] = a1;
     if (a1 != 0.0f) {
         goto set_one;
     }
-    if (((YiSequence*)a0)->rot[1] != 0.0f) {
+    if (((YiSequence*)sequence)->rot[1] != 0.0f) {
         t5 = 1;
         goto patch_flags;
     }
-    if (((YiSequence*)a0)->rot[2] == 0.0f) {
+    if (((YiSequence*)sequence)->rot[2] == 0.0f) {
         goto patch_flags;
     }
 set_one:
     t5 = 1;
 patch_flags:
-    u32 t7 = ((YiSequence*)a0)->flags.w;
+    u32 t7 = ((YiSequence*)sequence)->flags.w;
     u32 t6 = 0xfffffffe;
     t7 = t7 & t6;
     t7 = t7 | t5;
-    ((YiSequence*)a0)->flags.w = t7;
+    ((YiSequence*)sequence)->flags.w = t7;
 }
 }  // namespace n00239d50
 
@@ -309,10 +309,10 @@ patch_flags:
 namespace n00239da0 {
 /*TARGET 00239da0*/
 void YI__SEQUENCE__SetYRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetYRotatePhf");
-void YI__SEQUENCE__SetYRotate(u8* a0, f32 a1) {
+void YI__SEQUENCE__SetYRotate(u8* sequence, f32 a1) {
     u32 t5 = 0;
-    f32 f0 = ((YiSequence*)a0)->rot[0];
-    ((YiSequence*)a0)->rot[1] = a1;
+    f32 f0 = ((YiSequence*)sequence)->rot[0];
+    ((YiSequence*)sequence)->rot[1] = a1;
     if (f0 != 0.0f) {
         goto set_one;
     }
@@ -320,17 +320,17 @@ void YI__SEQUENCE__SetYRotate(u8* a0, f32 a1) {
         t5 = 1;
         goto patch_flags;
     }
-    if (((YiSequence*)a0)->rot[2] == 0.0f) {
+    if (((YiSequence*)sequence)->rot[2] == 0.0f) {
         goto patch_flags;
     }
 set_one:
     t5 = 1;
 patch_flags:
-    u32 t7 = ((YiSequence*)a0)->flags.w;
+    u32 t7 = ((YiSequence*)sequence)->flags.w;
     u32 t6 = 0xfffffffe;
     t7 = t7 & t6;
     t7 = t7 | t5;
-    ((YiSequence*)a0)->flags.w = t7;
+    ((YiSequence*)sequence)->flags.w = t7;
 }
 }  // namespace n00239da0
 
@@ -338,14 +338,14 @@ patch_flags:
 namespace n00239df0 {
 /*TARGET 00239df0*/
 void YI__SEQUENCE__SetZRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetZRotatePhf");
-void YI__SEQUENCE__SetZRotate(u8* a0, f32 a1) {
+void YI__SEQUENCE__SetZRotate(u8* sequence, f32 a1) {
     u32 t5 = 0;
-    f32 f0 = ((YiSequence*)a0)->rot[0];
-    ((YiSequence*)a0)->rot[2] = a1;
+    f32 f0 = ((YiSequence*)sequence)->rot[0];
+    ((YiSequence*)sequence)->rot[2] = a1;
     if (f0 != 0.0f) {
         goto set_one;
     }
-    f0 = ((YiSequence*)a0)->rot[1];
+    f0 = ((YiSequence*)sequence)->rot[1];
     if (f0 != 0.0f) {
         goto set_one;
     }
@@ -355,11 +355,11 @@ void YI__SEQUENCE__SetZRotate(u8* a0, f32 a1) {
 set_one:
     t5 = 1;
 patch_flags:
-    u32 t7 = ((YiSequence*)a0)->flags.w;
+    u32 t7 = ((YiSequence*)sequence)->flags.w;
     u32 t6 = 0xfffffffe;
     t7 = t7 & t6;
     t7 = t7 | t5;
-    ((YiSequence*)a0)->flags.w = t7;
+    ((YiSequence*)sequence)->flags.w = t7;
 }
 }  // namespace n00239df0
 
@@ -647,10 +647,10 @@ void YI__SEQUENCE__UpdateActive(W1702Seq* seq) {
 namespace n0023a8a8 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
 f32 func_0023a8a8(u8* a0) asm("func_0023a8a8");
-f32 func_0023a8a8(u8* a0) {
-    u8* s0 = a0;
-    if (((YiSequence*)a0)->active_valid == 0) {
-        YI__SEQUENCE__UpdateActive((u32)a0);
+f32 func_0023a8a8(u8* sequence) {
+    u8* s0 = sequence;
+    if (((YiSequence*)sequence)->active_valid == 0) {
+        YI__SEQUENCE__UpdateActive((u32)sequence);
     }
     return ((YiSequence*)s0)->active_scale_x;
 }
@@ -661,10 +661,10 @@ namespace n0023a8e0 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
 /*TARGET 0023a8e0*/
 f32 yi_sequence_get_active_scale_y(u8* a0) asm("_Z30yi_sequence_get_active_scale_yPh");
-f32 yi_sequence_get_active_scale_y(u8* a0) {
-    u8* s0 = a0;
-    if (((YiSequence*)a0)->active_valid == 0) {
-        YI__SEQUENCE__UpdateActive((u32)a0);
+f32 yi_sequence_get_active_scale_y(u8* sequence) {
+    u8* s0 = sequence;
+    if (((YiSequence*)sequence)->active_valid == 0) {
+        YI__SEQUENCE__UpdateActive((u32)sequence);
     }
     return ((YiSequence*)s0)->active_scale_y;
 }
@@ -675,12 +675,12 @@ namespace n0023a918 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
 /*TARGET 0023a918*/
 u32 func_0023a918(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023a918jjjjjjjj");
-u32 func_0023a918(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)((YiSequence*)r4)->active_valid;
-    r16 = r4;
+u32 func_0023a918(u32 sequenceArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 sequence = sequenceArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
+    r15 = (u32)((YiSequence*)sequence)->active_valid;
+    r16 = sequence;
     if (r15 == 0u) {
-        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__SEQUENCE__UpdateActive)(r4, r5, r6, r7, r8, r9, r10, r11);
+        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__SEQUENCE__UpdateActive)(sequence, r5, r6, r7, r8, r9, r10, r11);
     }
     r2 = ((YiSequence*)r16)->active_rgba;
     return r2;
@@ -692,12 +692,12 @@ namespace n0023a950 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
 /*TARGET 0023a950*/
 u32 func_0023a950(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023a950jjjjjjjj");
-u32 func_0023a950(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)((YiSequence*)r4)->active_valid;
-    r16 = r4;
+u32 func_0023a950(u32 sequenceArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 sequence = sequenceArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
+    r15 = (u32)((YiSequence*)sequence)->active_valid;
+    r16 = sequence;
     if (r15 == 0u) {
-        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__SEQUENCE__UpdateActive)(r4, r5, r6, r7, r8, r9, r10, r11);
+        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__SEQUENCE__UpdateActive)(sequence, r5, r6, r7, r8, r9, r10, r11);
     }
     r2 = (u32)((YiSequence*)r16)->active_x;
     return r2;
@@ -709,12 +709,12 @@ namespace n0023a988 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
 /*TARGET 0023a988*/
 u32 func_0023a988(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023a988jjjjjjjj");
-u32 func_0023a988(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)((YiSequence*)r4)->active_valid;
-    r16 = r4;
+u32 func_0023a988(u32 sequenceArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 sequence = sequenceArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
+    r15 = (u32)((YiSequence*)sequence)->active_valid;
+    r16 = sequence;
     if (r15 == 0u) {
-        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__SEQUENCE__UpdateActive)(r4, r5, r6, r7, r8, r9, r10, r11);
+        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__SEQUENCE__UpdateActive)(sequence, r5, r6, r7, r8, r9, r10, r11);
     }
     r2 = (u32)((YiSequence*)r16)->active_y;
     return r2;
@@ -741,9 +741,9 @@ namespace n0023aa18 {
 u32 func_0023aa18(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023aa18jjjjjjjj");
 /*TARGET 0023aa18*/
 u32 func_0023aa18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa18jjjjjjjj");
-u32 func_0023aa18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 idx = (u32)((YiSequence*)a0)->number;
-    SeqRange* base = ((YiSequence*)a0)->ranges;
+u32 func_0023aa18(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 idx = (u32)((YiSequence*)sequence)->number;
+    SeqRange* base = ((YiSequence*)sequence)->ranges;
     return base[idx].field_10;
 }
 }  // namespace n0023aa18
@@ -753,9 +753,9 @@ namespace n0023aa38 {
 u32 func_0023aa38(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023aa38jjjjjjjj");
 /*TARGET 0023aa38*/
 u32 func_0023aa38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa38jjjjjjjj");
-u32 func_0023aa38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 idx = (u32)((YiSequence*)a0)->number;
-    SeqRange* base = ((YiSequence*)a0)->ranges;
+u32 func_0023aa38(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 idx = (u32)((YiSequence*)sequence)->number;
+    SeqRange* base = ((YiSequence*)sequence)->ranges;
     return base[idx].field_14;
 }
 }  // namespace n0023aa38
@@ -764,9 +764,9 @@ u32 func_0023aa38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n0023aa58 {
 /*TARGET 0023aa58*/
 u32 func_0023aa58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa58jjjjjjjj");
-u32 func_0023aa58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 idx = (u32)((YiSequence*)a0)->number;
-    SeqRange* base = ((YiSequence*)a0)->ranges;
+u32 func_0023aa58(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 idx = (u32)((YiSequence*)sequence)->number;
+    SeqRange* base = ((YiSequence*)sequence)->ranges;
     return base[idx].field_18;
 }
 }  // namespace n0023aa58
@@ -775,9 +775,9 @@ u32 func_0023aa58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n0023aa78 {
 /*TARGET 0023aa78*/
 u32 func_0023aa78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa78jjjjjjjj");
-u32 func_0023aa78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 idx = (u32)((YiSequence*)a0)->number;
-    SeqRange* base = ((YiSequence*)a0)->ranges;
+u32 func_0023aa78(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 idx = (u32)((YiSequence*)sequence)->number;
+    SeqRange* base = ((YiSequence*)sequence)->ranges;
     return base[idx].field_1c;
 }
 }  // namespace n0023aa78
@@ -787,9 +787,9 @@ namespace n0023aa98 {
 u32 func_0023aa98(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023aa98jjjjjjjj");
 /*TARGET 0023aa98*/
 u32 func_0023aa98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa98jjjjjjjj");
-u32 func_0023aa98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 idx = (u32)((YiSequence*)a0)->number;
-    SeqRange* base = ((YiSequence*)a0)->ranges;
+u32 func_0023aa98(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 idx = (u32)((YiSequence*)sequence)->number;
+    SeqRange* base = ((YiSequence*)sequence)->ranges;
     return base[idx].field_20;
 }
 }  // namespace n0023aa98
@@ -806,7 +806,7 @@ void YI__SEQUENCE__Calc(u8* p) {
     if (q->calced == 0) {
         s32 idx = q->number;
         SeqRange* e;
-        SeqKey* s1;
+        SeqKey* first;
         s32 n;
         u32 s0;
         q->cur_number = idx;
@@ -816,18 +816,18 @@ void YI__SEQUENCE__Calc(u8* p) {
         q->cur_keys = q->keys + e->first;
         q->cur_key_count = e->count;
         n = e->count;
-        s1 = q->keys + e->first;
+        first = q->keys + e->first;
         if (n > 0) {
             do {
-                u32 f = s1->flags;
+                u32 f = first->flags;
                 if (f & 4) s0 |= 1;
-                if (s1->field_84) s0 |= 2;
+                if (first->field_84) s0 |= 2;
                 if (!(f & 0x20)) s0 |= 4;
                 if (!(f & 0x40)) s0 |= 8;
                 if (!(f & 0x400)) s0 |= 0x10;
-                if (YI__SPRITE___GetScrollMode(p, s1->image)) s0 |= 0x20;
-                if ((s1->flags & 0x1010) != 0x1010) s0 |= 0x40;
-                s1++;
+                if (YI__SPRITE___GetScrollMode(p, first->image)) s0 |= 0x20;
+                if ((first->flags & 0x1010) != 0x1010) s0 |= 0x40;
+                first++;
                 if (s0 == 127) break;
             } while (--n > 0);
         }

@@ -115,18 +115,18 @@ void ppp_rot_matrix_z(f32* m, u32 ang) {  // table_float_pair_lookup
 // 0021eb50 (was src/anon/auto80_199_queue.cpp)
 namespace n0021eb50 {
 /*TARGET 0021eb50*/
-void ppp_rot_matrix_xzy(void* a0, u32 a1) asm("_Z18ppp_rot_matrix_xzyPvj");
-void ppp_rot_matrix_xzy(void* a0, u32 a1) {
-    u32 s0 = a1;
+void ppp_rot_matrix_xzy(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_xzyPvj");
+void ppp_rot_matrix_xzy(void* a0, u32 pppRotAnglesArg) {
+    u32 pppRotAngles = pppRotAnglesArg;
     S64 b0;
     S64 b1;
     S64 b2;
     S64 b3;
 
-    ppp_rot_matrix_y(&b0, ((PppRotAngles*)s0)->y);  // table_float_pair_lookup_b
-    ppp_rot_matrix_z(&b1, ((PppRotAngles*)s0)->z);  // table_float_pair_lookup
+    ppp_rot_matrix_y(&b0, ((PppRotAngles*)pppRotAngles)->y);  // table_float_pair_lookup_b
+    ppp_rot_matrix_z(&b1, ((PppRotAngles*)pppRotAngles)->z);  // table_float_pair_lookup
     sceVu0MulMatrix((u32)&b2, (u32)&b0, (u32)&b1);
-    ppp_rot_matrix_x(&b3, ((PppRotAngles*)s0)->x);  // table_float_pair_lookup_c
+    ppp_rot_matrix_x(&b3, ((PppRotAngles*)pppRotAngles)->x);  // table_float_pair_lookup_c
     sceVu0MulMatrix((u32)a0, (u32)&b2, (u32)&b3);
 }
 }  // namespace n0021eb50
@@ -134,18 +134,18 @@ void ppp_rot_matrix_xzy(void* a0, u32 a1) {
 // 0021ebe8 (was src/anon/auto80_199_queue.cpp)
 namespace n0021ebe8 {
 /*TARGET 0021ebe8*/
-void ppp_rot_matrix_yzx(void* a0, u32 a1) asm("_Z18ppp_rot_matrix_yzxPvj");
-void ppp_rot_matrix_yzx(void* a0, u32 a1) {
-    u32 s0 = a1;
+void ppp_rot_matrix_yzx(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_yzxPvj");
+void ppp_rot_matrix_yzx(void* a0, u32 pppRotAnglesArg) {
+    u32 pppRotAngles = pppRotAnglesArg;
     S64 b0;
     S64 b1;
     S64 b2;
     S64 b3;
 
-    ppp_rot_matrix_x(&b0, ((PppRotAngles*)s0)->x);  // table_float_pair_lookup_c
-    ppp_rot_matrix_z(&b1, ((PppRotAngles*)s0)->z);  // table_float_pair_lookup
+    ppp_rot_matrix_x(&b0, ((PppRotAngles*)pppRotAngles)->x);  // table_float_pair_lookup_c
+    ppp_rot_matrix_z(&b1, ((PppRotAngles*)pppRotAngles)->z);  // table_float_pair_lookup
     sceVu0MulMatrix((u32)&b2, (u32)&b0, (u32)&b1);
-    ppp_rot_matrix_y(&b3, ((PppRotAngles*)s0)->y);  // table_float_pair_lookup_b
+    ppp_rot_matrix_y(&b3, ((PppRotAngles*)pppRotAngles)->y);  // table_float_pair_lookup_b
     sceVu0MulMatrix((u32)a0, (u32)&b2, (u32)&b3);
 }
 }  // namespace n0021ebe8
@@ -153,18 +153,18 @@ void ppp_rot_matrix_yzx(void* a0, u32 a1) {
 // 0021ec80 (was src/anon/auto80_199_queue.cpp)
 namespace n0021ec80 {
 /*TARGET 0021ec80*/
-void ppp_rot_matrix_yxz(void* a0, u32 a1) asm("_Z18ppp_rot_matrix_yxzPvj");
-void ppp_rot_matrix_yxz(void* a0, u32 a1) {
-    u32 s0 = a1;
+void ppp_rot_matrix_yxz(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_yxzPvj");
+void ppp_rot_matrix_yxz(void* a0, u32 pppRotAnglesArg) {
+    u32 pppRotAngles = pppRotAnglesArg;
     S64 b0;
     S64 b1;
     S64 b2;
     S64 b3;
 
-    ppp_rot_matrix_z(&b0, ((PppRotAngles*)s0)->z);  // table_float_pair_lookup
-    ppp_rot_matrix_x(&b1, ((PppRotAngles*)s0)->x);  // table_float_pair_lookup_c
+    ppp_rot_matrix_z(&b0, ((PppRotAngles*)pppRotAngles)->z);  // table_float_pair_lookup
+    ppp_rot_matrix_x(&b1, ((PppRotAngles*)pppRotAngles)->x);  // table_float_pair_lookup_c
     sceVu0MulMatrix((u32)&b2, (u32)&b0, (u32)&b1);
-    ppp_rot_matrix_y(&b3, ((PppRotAngles*)s0)->y);  // table_float_pair_lookup_b
+    ppp_rot_matrix_y(&b3, ((PppRotAngles*)pppRotAngles)->y);  // table_float_pair_lookup_b
     sceVu0MulMatrix((u32)a0, (u32)&b2, (u32)&b3);
 }
 }  // namespace n0021ec80
@@ -172,18 +172,18 @@ void ppp_rot_matrix_yxz(void* a0, u32 a1) {
 // 0021ed18 (was src/anon/auto80_199_queue.cpp)
 namespace n0021ed18 {
 /*TARGET 0021ed18*/
-void ppp_rot_matrix_zxy(void* a0, u32 a1) asm("_Z18ppp_rot_matrix_zxyPvj");
-void ppp_rot_matrix_zxy(void* a0, u32 a1) {
-    u32 s0 = a1;
+void ppp_rot_matrix_zxy(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_zxyPvj");
+void ppp_rot_matrix_zxy(void* a0, u32 pppRotAnglesArg) {
+    u32 pppRotAngles = pppRotAnglesArg;
     S64 b0;
     S64 b1;
     S64 b2;
     S64 b3;
 
-    ppp_rot_matrix_y(&b0, ((PppRotAngles*)s0)->y);  // table_float_pair_lookup_b
-    ppp_rot_matrix_x(&b1, ((PppRotAngles*)s0)->x);  // table_float_pair_lookup_c
+    ppp_rot_matrix_y(&b0, ((PppRotAngles*)pppRotAngles)->y);  // table_float_pair_lookup_b
+    ppp_rot_matrix_x(&b1, ((PppRotAngles*)pppRotAngles)->x);  // table_float_pair_lookup_c
     sceVu0MulMatrix((u32)&b2, (u32)&b0, (u32)&b1);
-    ppp_rot_matrix_z(&b3, ((PppRotAngles*)s0)->z);  // table_float_pair_lookup
+    ppp_rot_matrix_z(&b3, ((PppRotAngles*)pppRotAngles)->z);  // table_float_pair_lookup
     sceVu0MulMatrix((u32)a0, (u32)&b2, (u32)&b3);
 }
 }  // namespace n0021ed18
@@ -191,18 +191,18 @@ void ppp_rot_matrix_zxy(void* a0, u32 a1) {
 // 0021edb0 (was src/anon/auto80_199_queue.cpp)
 namespace n0021edb0 {
 /*TARGET 0021edb0*/
-void ppp_rot_matrix_zyx(void* a0, u32 a1) asm("_Z18ppp_rot_matrix_zyxPvj");
-void ppp_rot_matrix_zyx(void* a0, u32 a1) {
-    u32 s0 = a1;
+void ppp_rot_matrix_zyx(void* a0, u32 pppRotAnglesArg) asm("_Z18ppp_rot_matrix_zyxPvj");
+void ppp_rot_matrix_zyx(void* a0, u32 pppRotAnglesArg) {
+    u32 pppRotAngles = pppRotAnglesArg;
     S64 b0;
     S64 b1;
     S64 b2;
     S64 b3;
 
-    ppp_rot_matrix_x(&b0, ((PppRotAngles*)s0)->x);  // table_float_pair_lookup_c
-    ppp_rot_matrix_y(&b1, ((PppRotAngles*)s0)->y);  // table_float_pair_lookup_b
+    ppp_rot_matrix_x(&b0, ((PppRotAngles*)pppRotAngles)->x);  // table_float_pair_lookup_c
+    ppp_rot_matrix_y(&b1, ((PppRotAngles*)pppRotAngles)->y);  // table_float_pair_lookup_b
     sceVu0MulMatrix((u32)&b2, (u32)&b0, (u32)&b1);
-    ppp_rot_matrix_z(&b3, ((PppRotAngles*)s0)->z);  // table_float_pair_lookup
+    ppp_rot_matrix_z(&b3, ((PppRotAngles*)pppRotAngles)->z);  // table_float_pair_lookup
     sceVu0MulMatrix((u32)a0, (u32)&b2, (u32)&b3);
 }
 }  // namespace n0021edb0
@@ -756,10 +756,10 @@ void KeLnsCrn_Draw(DrawArg* a, u32 id) {
 namespace n0021fe08 {
 u32 ke_shp_anim_init(u32, u32, u32, u32) asm("_Z16ke_shp_anim_initjjjj");
 /*TARGET 0021fe08*/
-u32 KeLnsCrn_SetShp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15KeLnsCrn_SetShpjjjj");
-u32 KeLnsCrn_SetShp(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((KeLnsHead*)a0)->field_4 = (u32)(a1);
-    return ke_shp_anim_init(((u32)(a0) + 8u), a1, a2, a3);
+u32 KeLnsCrn_SetShp(u32 keLnsHead, u32 a1, u32 a2, u32 a3) asm("_Z15KeLnsCrn_SetShpjjjj");
+u32 KeLnsCrn_SetShp(u32 keLnsHead, u32 a1, u32 a2, u32 a3) {
+    ((KeLnsHead*)keLnsHead)->field_4 = (u32)(a1);
+    return ke_shp_anim_init(((u32)(keLnsHead) + 8u), a1, a2, a3);
 }
 }  // namespace n0021fe08
 
@@ -867,9 +867,9 @@ void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // 00220088 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00220088 {
 /*TARGET 00220088*/
-void list_set_flag_clear(u8* a0, u32 a1) asm("_Z19list_set_flag_clearPhj");
-void list_set_flag_clear(u8* a0, u32 a1) {  // list_set_flag_clear
-    FlagNode* n = ((FlagNodeOwner*)a0)->head;
+void list_set_flag_clear(u8* flagNodeOwner, u32 a1) asm("_Z19list_set_flag_clearPhj");
+void list_set_flag_clear(u8* flagNodeOwner, u32 a1) {  // list_set_flag_clear
+    FlagNode* n = ((FlagNodeOwner*)flagNodeOwner)->head;
     a1 |= 8;
     while (n != 0) {
         u32 f = n->flags;

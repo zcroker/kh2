@@ -19,13 +19,13 @@ typedef char check_YsSheetOwner_size[(sizeof(YsSheetOwner) == 0xb54) ? 1 : -1];
 // Global parameter block behind the ys_pref_player pointer (fields seen in this unit).
 struct YsParam {
     u8 pad_0x0[0x68];
-    f32 field_68;           // 0x68 (drive time per drive level, see start_drive)
+    f32 drive_time_per_bar;           // 0x68 (drive time per drive level, see start_drive)
     u8 pad_0x6c[0x7c - 0x6c];
     f32 field_7c;           // 0x7c
     u8 pad_0x80[0x8c - 0x80];
     s32 field_8c;           // 0x8c
 };
-typedef char check_YsParam_field_68[(offsetof(YsParam, field_68) == 0x68) ? 1 : -1];
+typedef char check_YsParam_field_68[(offsetof(YsParam, drive_time_per_bar) == 0x68) ? 1 : -1];
 typedef char check_YsParam_field_7c[(offsetof(YsParam, field_7c) == 0x7c) ? 1 : -1];
 typedef char check_YsParam_field_8c[(offsetof(YsParam, field_8c) == 0x8c) ? 1 : -1];
 
@@ -73,7 +73,7 @@ struct YsAttackTable {
 typedef char check_YsAttackParam_size[(sizeof(YsAttackParam) == 0x30) ? 1 : -1];
 typedef char check_YsAttackTable_entries[(offsetof(YsAttackTable, entries) == 0x8) ? 1 : -1];
 
-// Pool of 64 sheets at D_01c62fb8 (YS__SHEET__alloc allocates, YS__SHEET__Free releases).
+// Pool of 64 sheets at ys_sheet_pool (YS__SHEET__alloc allocates, YS__SHEET__Free releases).
 struct YsSheetPool {
     YsSheet items[64];      // 0x0
     s32 free_list[64];      // 0x9a00

@@ -360,7 +360,7 @@ u32 func_001a3570(u32 a0) {
     u32 f = p[3];
     f = f & 1;
     if (f != 0) {
-        u32 idx = ((YsItemEntry24*)p)->field_12;
+        u32 idx = ((YsItemEntry24*)p)->slot;
         u32 bit = 1u << (idx & 31);
         u32 w = idx >> 5;
         u32 v = *(u32*)((&D_0032f1f0) + (w << 2));
@@ -372,7 +372,7 @@ u32 func_001a3570(u32 a0) {
     if (t == 19) {
         return out;
     }
-    u32 idx = ((YsItemEntry24*)p)->field_12;
+    u32 idx = ((YsItemEntry24*)p)->slot;
     u8* b = (&save_data) + idx;
     out = b[13696];
     return out;

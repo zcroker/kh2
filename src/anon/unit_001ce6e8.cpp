@@ -236,15 +236,15 @@ void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad) {
 
 // ---- 001ceb40 from src/anon/auto80_199_queue.cpp
 namespace n001ceb40 {
-void YS__LIGHTCYCLE__create_seq_sides(u8* a0, u32 a1) asm("_Z32YS__LIGHTCYCLE__create_seq_sidesPhj");
-void YS__LIGHTCYCLE__create_seq_sides(u8* a0, u32 a1) {
+void YS__LIGHTCYCLE__create_seq_sides(u8* lightCycle, u32 a1) asm("_Z32YS__LIGHTCYCLE__create_seq_sidesPhj");
+void YS__LIGHTCYCLE__create_seq_sides(u8* lightCycle, u32 a1) {
     s32 i = 0;
     while (i < 2) {
-        s32 x = ((LightCycle*)a0)->sides;
+        s32 x = ((LightCycle*)lightCycle)->sides;
         s32 v = (x >> i) & 1;
         u8 b = (u8)v;
         if (b != 0) {
-            Tz__Mg2DTron__CreateSeq((u32)((LightCycle*)a0)->tron, (u32)i, a1);
+            Tz__Mg2DTron__CreateSeq((u32)((LightCycle*)lightCycle)->tron, (u32)i, a1);
         }
         i = i + 1;
     }
@@ -307,31 +307,31 @@ void func_001cec28() {
 
 // ---- 001cec70 from src/anon/auto80_199_queue.cpp
 namespace n001cec70 {
-void YS__LIGHTCYCLE__request(u32 a0, u32 a1, u32 a2) asm("_Z23YS__LIGHTCYCLE__requestjjj");
-void YS__LIGHTCYCLE__request(u32 a0, u32 a1, u32 a2) {
+void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) asm("_Z23YS__LIGHTCYCLE__requestjjj");
+void YS__LIGHTCYCLE__request(u32 a0, u32 sides, u32 a2) {
     u32 p = D_003521d0;
     if (p == 0) {
         return;
     }
 
     a2 = a2 & 0xffu;
-    ((LightCycle*)p)->sides = a1;
+    ((LightCycle*)p)->sides = sides;
 
     if (a2 != 0) {
-        u32 p1 = D_003521d0;
-        u32 t = ((LightCycle*)p1)->req;
+        u32 lightCycle = D_003521d0;
+        u32 t = ((LightCycle*)lightCycle)->req;
         t = t | 1u;
-        ((LightCycle*)p1)->req = t;
+        ((LightCycle*)lightCycle)->req = t;
 
         u32 p2 = D_003521d0;
         ((LightCycle*)p2)->field_34 = a0;
         return;
     }
 
-    u32 p1 = D_003521d0;
-    u32 t = ((LightCycle*)p1)->req;
+    u32 lightCycle = D_003521d0;
+    u32 t = ((LightCycle*)lightCycle)->req;
     t = t | 2u;
-    ((LightCycle*)p1)->req = t;
+    ((LightCycle*)lightCycle)->req = t;
 
     u32 p2 = D_003521d0;
     ((LightCycle*)p2)->field_38 = a0;
@@ -344,25 +344,25 @@ extern u8 D_003521d0 asm("D_003521d0");
 u32 YS__LIGHTCYCLE__get_request_arg() asm("_Z31YS__LIGHTCYCLE__get_request_argv");
 u32 YS__LIGHTCYCLE__get_request_arg() {
     LightCycle* v0 = *(LightCycle**)&D_003521d0;
-    s32 t6;
+    s32 state;
     s32 t7;
 
     if (v0 == 0) {
         goto ret0;
     }
 
-    t6 = v0->state;
-    if (t6 <= 0) {
+    state = v0->state;
+    if (state <= 0) {
         goto ret0;
     }
 
-    t7 = t6 < 3;
+    t7 = state < 3;
     if (t7 != 0) {
         goto ret52;
     }
 
     t7 = 3;
-    if (t6 == t7) {
+    if (state == t7) {
         goto ret56;
     }
 

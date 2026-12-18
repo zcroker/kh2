@@ -21,7 +21,7 @@ void Tz__MenuCursor__SetParent(void*, s32);  // record408_set_and_refresh
 void func_002b4388(void*, void*, s32);
 void Tz__HEFT__UpdateNewMark(void);
 void Tz__HEFT__UpdateScore(void);
-extern void* D_0035ecf8;
+extern void* heft_item_info_layout;
 extern void* heft_help_msg;
 struct W279S6 { s16 a; s16 b; s16 c; };
 extern W279S6 D_00371968[];

@@ -312,18 +312,18 @@ namespace n00196388 {
 extern u32 D_01c61b04 asm("D_01c61b04");
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1) asm("_Z25YS__WORLDPOINT__AreaToNumjj");
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1) {
-    u32 t5 = 0u;
+    u32 result = 0u;
     u32 t6 = D_01c61b04;
 L0:
     u32 t7v = *(u8*)((u32)t6 + (s32)(0));
     if (t7v == a0) {
         t7v = *(u8*)((u32)t6 + (s32)(1));
         if (t7v == a1) {
-            return t5;
+            return result;
         }
     }
-    t5 = (u32)(t5 + (1));
-    if ((s32)t5 < (s32)54) {
+    result = (u32)(result + (1));
+    if ((s32)result < (s32)54) {
         t6 = (u32)((s32)t6 + (4));
         goto L0;
     }

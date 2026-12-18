@@ -644,16 +644,16 @@ void pad_init_logical(void) {
 namespace p19 {
 u64 pad_map_buttons(u32 a0, u32 a1) {  // flag_test_table
     u64 t5 = *(u64*)((u32)*(u32*)((u32)a0 + (s32)(68)) + (s32)(0));
-    u64 v0 = 0ull;
+    u64 result = 0ull;
     u64 t6 = *(u64*)((u32)a1 + (s32)(0));
     while (t6 != 0ull) {
-        if ((t5 & t6) == t6) v0 |= *(u64*)((u32)a1 + (s32)(8));
+        if ((t5 & t6) == t6) result |= *(u64*)((u32)a1 + (s32)(8));
         a1 += 16;
         u64 t7 = *(u64*)((u32)a1 + (s32)(0));
         if (t7 == 0ull) break;
         t6 = t7;
     }
-    return v0;
+    return result;
 }
 }  // namespace p19
 

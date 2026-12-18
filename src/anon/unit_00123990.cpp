@@ -332,21 +332,21 @@ namespace n00124140 {
 u32 kn__ModelMulti__getGroupNum(KnModelMulti* a0) asm("_Z27kn__ModelMulti__getGroupNumPh");
 u32 kn__ModelMulti__getGroupNum(KnModelMulti* a0) {
     s32 s1 = 0;
-    u32 s2 = 0;
+    u32 result = 0;
 
-    s32 t7 = a0->model_num;
-    if (t7 > 0) {
+    s32 model_num = a0->model_num;
+    if (model_num > 0) {
         do {
             VObj* obj = kn__ModelMulti__getModel((u32)a0, (u32)s1);  // list_nth_node_rel
             VCall48 fn = (VCall48)obj->vtbl[12];
             u32 v = fn(obj);
             s1 = s1 + 1;
-            t7 = a0->model_num;
-            s2 = s2 + v;
-        } while (s1 < t7);
+            model_num = a0->model_num;
+            result = result + v;
+        } while (s1 < model_num);
     }
 
-    return s2;
+    return result;
 }
 }  // namespace n00124140
 
@@ -733,21 +733,21 @@ void func_00124be0(u32 a0, u32 a1) {
 namespace n00124c08 {
 extern u32 kn_motion_vtable asm("kn_motion_vtable");
 /*TARGET 00124c08*/
-void kn__Motion__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21kn__Motion__dtor_basejjjj");
-void kn__Motion__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347b88
+void kn__Motion__dtor_base(u32 motion, u32 a1, u32 a2, u32 a3) asm("_Z21kn__Motion__dtor_basejjjj");
+void kn__Motion__dtor_base(u32 motion, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347b88
     (void)a1;
     (void)a2;
     (void)a3;
-    ((KnMotion*)a0)->vtbl = (u32)&kn_motion_vtable;
+    ((KnMotion*)motion)->vtbl = (u32)&kn_motion_vtable;
 }
 }  // namespace n00124c08
 
 // 00124c18 (gap function, not written before)
 namespace g00124c18 {
 extern u32 kn_motion_vtable asm("kn_motion_vtable");
-void func_00124c18(u32 a0) asm("func_00124c18");
-void func_00124c18(u32 a0) {
-    ((KnMotion*)a0)->vtbl = (u32)&kn_motion_vtable;
+void func_00124c18(u32 motion) asm("func_00124c18");
+void func_00124c18(u32 motion) {
+    ((KnMotion*)motion)->vtbl = (u32)&kn_motion_vtable;
 }
 }  // namespace g00124c18
 

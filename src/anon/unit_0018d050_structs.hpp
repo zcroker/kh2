@@ -73,7 +73,7 @@ struct YsAtkHit {
     YsAtkHitData* field_c;      // 0x0c
 };
 
-// YS::ATTACK (size 0xc4, list D_01c60cd8 linked through next).
+// YS::ATTACK (size 0xc4, list ys_attack_list linked through next).
 struct YsAttack {
     void* vt;                   // 0x00
     u32 flags;                  // 0x04

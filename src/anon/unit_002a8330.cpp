@@ -1,7 +1,7 @@
 // Linked unit 0x002a8330-0x002a8748: list page setup (was whole asm in src/anon/batch_w3880.s).
 // Flags: -G0 -g -fno-strict-aliasing. .rodata@00374c18: the two format strings.
 // Notes: (1) the format pointer is a local set before the v[] reads, so the %hi of the string lives 6 insns and
-// loop.c hoists it (rematerialised by reload in t6); (2) RowOff() does the same for %hi(D_0035f604) at the loop head;
+// loop.c hoists it (rematerialised by reload in t6); (2) RowOff() does the same for %hi(jm_mini_game_grid) at the loop head;
 // (3) w reused for the Tz__JmNewInfo__isMiniGameNew result at the tail (raises its global-alloc priority: o in s1, a in s2).
 #include "../common/types.h"
 extern "C" {
@@ -9,7 +9,7 @@ struct LEnt { s16 a; s16 b; };
 struct LList { s32 n; LEnt e[1]; };
 struct It { u16 h0; u16 name; u16 h4; u16 id; };
 struct Dat { u8 kind; u8 pad[3]; u32 v; };
-// One 872-byte row of the list layout at D_0035f604 (set up by func_00138c10).
+// One 872-byte row of the list layout at jm_mini_game_grid (set up by func_00138c10).
 struct JmRow {
     u8 pad_0x0[0x198];
     s32 text;         // 0x198 message string of the row (DkSpriteMessage text)
@@ -19,7 +19,7 @@ typedef char check_JmRow_field_198[((u32)&((JmRow*)0)->text == 0x198) ? 1 : -1];
 typedef char check_JmRow_size[(sizeof(JmRow) == 872) ? 1 : -1];
 extern u32 jiminy_list_sel;
 extern u32 jiminy_scroll_bar;
-extern u8* D_0035f604;
+extern u8* jm_mini_game_grid;
 extern LList* jm_mini_game_work;
 extern const s32 D_00374c2c;
 extern s32 D_00374c30;
@@ -43,7 +43,7 @@ s32 func_00105c30(void);
 s32 func_00192b30(s32);
 s32 Tz__JmNewInfo__isMiniGameNew(s32);
 s32 Tz__JmNewInfo__isMiniGameHist(s32);
-// Row offset in the 872-byte row table. The inline call keeps %hi(D_0035f604) live long enough
+// Row offset in the 872-byte row table. The inline call keeps %hi(jm_mini_game_grid) live long enough
 // (loop.c counts the inline block notes) for loop.c to hoist it; reload then rematerialises it.
 static inline s32 RowOff(s32 i) { return i * 872; }
 /*TARGET 002a8330*/
@@ -56,10 +56,10 @@ void Tz__JmMiniGame__UpdateList(void)
     u8* base = func_002766d0();
     s32 top = func_0028b038(jiminy_list_sel);
     Tz__ScrollBar__SetPos(jiminy_scroll_bar, top);
-    memset(D_0035f604 + 8720, 0, 320);
+    memset(jm_mini_game_grid + 8720, 0, 320);
     memset(base + 0x110a0, 0, 640);
     for (i = 0; i < 10; i++) {
-        u8* p = D_0035f604 + i * 872;
+        u8* p = jm_mini_game_grid + i * 872;
         func_00138c10(p, 2);
         ((JmRow*)p)->text = 0;
         func_00138c10(base + i * 408 + 0xa998, 2);
@@ -70,7 +70,7 @@ void Tz__JmMiniGame__UpdateList(void)
         s32 k = top + i;
         s32 a = jm_mini_game_work->e[k].a;
         s32 b = jm_mini_game_work->e[k].b;
-        u8* o = D_0035f604 + RowOff(i);
+        u8* o = jm_mini_game_grid + RowOff(i);
         u8* buf = base + i * 64 + 0x110a0;
 #define it ((It*)a)
         if (b < 0) {
@@ -86,7 +86,7 @@ void Tz__JmMiniGame__UpdateList(void)
         t = it->name;
         if (!Tz__JmMiniGame__isPlay(it->id)) ((JmRow*)o)->text = Tz__MenuUtil__MakeQuestionStr(t, buf, 64);
         else ((JmRow*)o)->text = func_00192048(t);
-        buf = D_0035f604 + i * 32 + 8720;
+        buf = jm_mini_game_grid + i * 32 + 8720;
         if (d->kind < 2) {
             func_00192c90(func_00192048(19313), buf);
             if (!d->kind) continue;

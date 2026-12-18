@@ -18,7 +18,7 @@ YS_CHECK_OFFSET(YsEventInfo, bits, 0x2);
 struct YsEvent {
     u32 flags;            // 0x00
     u32 field_4;          // 0x04 passed to func_00227118
-    u8* field_8;          // 0x08 ryj::PAX (see StdEvent in unit_00197fe0_obj.h)
+    u8* pax;          // 0x08 ryj::PAX (see StdEvent in unit_00197fe0_obj.h)
     u32 start_arg[9];     // 0x0c copied from the YS::EVENT::Start argument
     u8 pad_0x30[4];
     u32 field_34;         // 0x34 set to 1 while the event waits (cache flush, fade)

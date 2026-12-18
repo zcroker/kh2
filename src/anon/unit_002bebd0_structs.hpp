@@ -62,12 +62,12 @@ struct WmActionShip {
     f32 field_110;          // 0x110
     f32 field_114;          // 0x114
     u8 pad_0x118[0x140 - 0x118];
-    u8 field_140[4];        // 0x140 (passed to func_0017f540)
+    u8 motion[4];        // 0x140 (passed to func_0017f540)
 };
 U2BEBD0_CHECK(WmActionShip, field_1c, 0x1c);
 U2BEBD0_CHECK(WmActionShip, flags, 0x108);
 U2BEBD0_CHECK(WmActionShip, field_110, 0x110);
-U2BEBD0_CHECK(WmActionShip, field_140, 0x140);
+U2BEBD0_CHECK(WmActionShip, motion, 0x140);
 
 // worldmap::Symbol (a YS::STDOBJ: its constructor calls YS__STDOBJ__STDOBJ_base)
 struct WmSymbol : YsStdObj {

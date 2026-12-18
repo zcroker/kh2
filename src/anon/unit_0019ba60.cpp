@@ -727,7 +727,7 @@ u32 YS__OBJ__is_kinoko() { return func_0019c898(func_0016a070()); }
 namespace n0019c8d0 {
 void func_00190128(void*) asm("func_00190128");
 void func_0019ca20(void*) asm("func_0019ca20");
-extern void* D_00350444 asm("D_00350444");
+extern void* ys_lockon_instance asm("ys_lockon_instance");
 void YS__LOCKON__LOCKON(u32* p) asm("YS__LOCKON__LOCKON");
 void YS__LOCKON__LOCKON(u32* p) {
     p[0] = 0;
@@ -736,7 +736,7 @@ void YS__LOCKON__LOCKON(u32* p) {
     p[8] = 0;
     p[11] = 0;
     func_0019ca20(p);
-    D_00350444 = D_00350444 ? D_00350444 : p;
+    ys_lockon_instance = ys_lockon_instance ? ys_lockon_instance : p;
 }
 }  // namespace n0019c8d0
 
@@ -744,7 +744,7 @@ void YS__LOCKON__LOCKON(u32* p) {
 namespace n0019c920 {
 void func_00190128(void*) asm("func_00190128");
 void func_0019ca20(void*) asm("func_0019ca20");
-extern void* D_00350444 asm("D_00350444");
+extern void* ys_lockon_instance asm("ys_lockon_instance");
 void YS__LOCKON__reset(u8* p) asm("YS__LOCKON__reset");
 void YS__LOCKON__reset(u8* p) {
     YS_LOCKON(p)->mode = 0;
@@ -753,29 +753,29 @@ void YS__LOCKON__reset(u8* p) {
     YS_LOCKON(p)->libra = 0;
     YS_LOCKON(p)->field_2c = 0;
     func_0019ca20(p);
-    D_00350444 = D_00350444 ? D_00350444 : p;
+    ys_lockon_instance = ys_lockon_instance ? ys_lockon_instance : p;
 }
 }  // namespace n0019c920
 
 // ---- 0019c970 from src/anon/batch_w13.cpp
 namespace n0019c970 {
 void YS__LOCKON__release(void*) asm("YS__LOCKON__release");
-extern void* D_00350444 asm("D_00350444");
+extern void* ys_lockon_instance asm("ys_lockon_instance");
 void lockon_unregister(void* p) asm("lockon_unregister");
 void lockon_unregister(void* p) {
     YS__LOCKON__release(p);
-    D_00350444 = (D_00350444 == p) ? 0 : D_00350444;
+    ys_lockon_instance = (ys_lockon_instance == p) ? 0 : ys_lockon_instance;
 }
 }  // namespace n0019c970
 
 // ---- 0019c9a8 from src/anon/batch_w14.cpp
 namespace n0019c9a8 {
 void YS__LOCKON__release(void*) asm("YS__LOCKON__release");
-extern void* D_00350444 asm("D_00350444");
+extern void* ys_lockon_instance asm("ys_lockon_instance");
 void LOCKON_dtor(void*) asm("_ZN2YS6LOCKOND1Ev");
 void LOCKON_dtor(void* l) {
     YS__LOCKON__release(l);
-    D_00350444 = D_00350444 == l ? 0 : D_00350444;
+    ys_lockon_instance = ys_lockon_instance == l ? 0 : ys_lockon_instance;
 }
 }  // namespace n0019c9a8
 
@@ -1191,10 +1191,10 @@ void LOCKON::auto_lock() {
 // ---- 0019d380 from src/anon/batch_w11.cpp
 namespace n0019d380 {
 struct G19d { u32 pad0; s32 a; u8 pad8[24]; s32 v; s32 b; };
-extern G19d* D_00350444 asm("D_00350444");
+extern G19d* ys_lockon_instance asm("ys_lockon_instance");
 s32 match_global_entry(s32 a, s32 b) asm("match_global_entry");
 s32 match_global_entry(s32 a, s32 b) {
-    G19d* g = D_00350444;
+    G19d* g = ys_lockon_instance;
     s32 v = g->v;
     if (v != 0 && g->a == a && g->b == b) return v;
     return 0;

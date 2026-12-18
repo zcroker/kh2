@@ -23,8 +23,8 @@ U114A90_CHECK(Arg115128, sub, 0x20);
 // kn::Stitch fields read by updateYawFromDir / isNearTarget.
 struct KnStitchView {
     u8 pad_0[0x628];
-    f32 field_628;      // 0x628, distance limit (scaled by the frame time)
-    f32 field_62c;      // 0x62c, angle limit (scaled by the frame time)
+    f32 move_speed;      // 0x628, distance limit (scaled by the frame time)
+    f32 turn_speed;      // 0x62c, angle limit (scaled by the frame time)
     u8 pad_630[0x10];
     f32 field_640[4];   // 0x640, quadword
     f32 move_target[3]; // 0x650, written by kn__Stitch__calc_move_target
@@ -32,7 +32,7 @@ struct KnStitchView {
     f32 field_660;      // 0x660
     f32 field_664;      // 0x664
 };
-U114A90_CHECK(KnStitchView, field_628, 0x628);
+U114A90_CHECK(KnStitchView, move_speed, 0x628);
 U114A90_CHECK(KnStitchView, field_640, 0x640);
 U114A90_CHECK(KnStitchView, move_target, 0x650);
 U114A90_CHECK(KnStitchView, field_65c, 0x65c);

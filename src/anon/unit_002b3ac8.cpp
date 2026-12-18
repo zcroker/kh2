@@ -100,7 +100,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 
 // --------------------
 struct E2b3b78 { s32 flags; u8 pad[32]; };
-extern E2b3b78* D_0035f630 asm("D_0035f630");
+extern E2b3b78* jm_puzzle_image_info asm("jm_puzzle_image_info");
 s32 func_00287bc0() asm("func_00287bc0");
 /*TARGET 002b3b78*/
 s32 Tz__JmPuzzle__SelCheck(s32 a) asm("Tz__JmPuzzle__SelCheck");
@@ -109,7 +109,7 @@ s32 Tz__JmPuzzle__SelCheck(s32 a) {
     if (a < 0) return 1;
     switch (func_00287bc0()) {
     case 28: {
-        E2b3b78* e = D_0035f630;
+        E2b3b78* e = jm_puzzle_image_info;
         s32 j = 0;
         s32 i;
         for (i = 0; i < 10; i++, e++) {
@@ -472,7 +472,7 @@ extern s32 D_0035f670 asm("D_0035f670");
 extern s32 D_0035f674 asm("D_0035f674");
 extern s32 D_0035f678 asm("D_0035f678");
 extern s32 cm_sl_light_cur asm("cm_sl_light_cur");
-extern s32 D_0035f680[4] asm("D_0035f680");
+extern s32 cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
 extern s32 D_0035f690[3][4] asm("D_0035f690");
 extern s32 D_0035f6c0 asm("D_0035f6c0");
 extern void* D_0035f6c4 asm("D_0035f6c4");
@@ -499,7 +499,7 @@ void Tz__CmSLBase__Init(void)
     cm_sl_light_cur = 0;
     cm_sl_warning_win_wait = 0;
     Tz__MenuCursor__SetPri(30065, -1);
-    for (i = 0; i < 4; i++) D_0035f680[i] = 0;
+    for (i = 0; i < 4; i++) cm_sl_list_item_sprites[i] = 0;
     for (i = 0; i < 3; i++)
         for (j = 0; j < 4; j++) D_0035f690[i][j] = 0;
     cm_sl_list_sel = new List(4, 1);
@@ -548,7 +548,7 @@ extern VObj2b4* cm_sl_warning_win asm("cm_sl_warning_win");
 extern VObj2b4* D_0035f658 asm("D_0035f658");
 extern void* D_0035f65c asm("D_0035f65c");
 extern void* D_0035f660 asm("D_0035f660");
-extern u32 D_0035f680[4] asm("D_0035f680");
+extern u32 cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
 extern u32 D_0035f690[3][4] asm("D_0035f690");
 extern VObj2b4* cm_sl_layout asm("cm_sl_layout");
 extern VObj2b4* D_0035f668 asm("D_0035f668");
@@ -612,7 +612,7 @@ void ttarget_2b47a0(void) {
         D_0035f660 = 0;
     }
     s32 i, j;
-    for (j = 0; j < 4; j++) D_0035f680[j] = 0;
+    for (j = 0; j < 4; j++) cm_sl_list_item_sprites[j] = 0;
     for (j = 0; j < 3; j++)
         for (i = 0; i < 4; i++) D_0035f690[j][i] = 0;
     if (cm_sl_layout) {
@@ -895,9 +895,9 @@ void func_0028dac8(u8*, s32) asm("func_0028dac8");
 
 void CmSLBase_FadeOutWarningWin() asm("_ZN2Tz8CmSLBase17FadeOutWarningWinEv");
 void CmSLBase_FadeOutWarningWin() {
-    u8* t5 = cm_sl_seq_num_tbl;
-    TzSLAnimSet* t6 = ((TzSLWork*)t5)->warn_anim;
-    func_0028dac8(cm_sl_warning_win, (s32)t6->field_2);
+    u8* slWork = cm_sl_seq_num_tbl;
+    TzSLAnimSet* warn_anim = ((TzSLWork*)slWork)->warn_anim;
+    func_0028dac8(cm_sl_warning_win, (s32)warn_anim->field_2);
 
     if (func_0028acc8(cm_sl_confirm_sel) != 0) {
         if (func_0028acb8(cm_sl_confirm_sel) == 0) {
@@ -963,20 +963,20 @@ u32 CmSLBase_isLoopWarningWin() asm("_ZN2Tz8CmSLBase16isLoopWarningWinEv");
 u32 CmSLBase_isLoopWarningWin() {
     dk_obj2d_is_registered((void*)cm_sl_warning_win);
 
-    u8* t3 = cm_sl_warning_win;
-    u8* t5 = cm_sl_seq_num_tbl;
-    u32 t6 = ((DkSprite*)t3)->anim;
-    TzSLAnimSet* t4 = ((TzSLWork*)t5)->warn_anim;
-    s32 t7 = (s32)t4->field_4;
+    u8* sprite = cm_sl_warning_win;
+    u8* slWork = cm_sl_seq_num_tbl;
+    u32 anim = ((DkSprite*)sprite)->anim;
+    TzSLAnimSet* warn_anim = ((TzSLWork*)slWork)->warn_anim;
+    s32 t7 = (s32)warn_anim->field_4;
 
-    u32 s0 = ((t6 ^ (u32)t7) < 1u);
+    u32 result = ((anim ^ (u32)t7) < 1u);
     if (func_0028acc8(cm_sl_confirm_sel) != 0) {
-        if (s0 != 0) {
-            s0 = func_0028ae28(cm_sl_confirm_sel, 0);
+        if (result != 0) {
+            result = func_0028ae28(cm_sl_confirm_sel, 0);
         }
     }
 
-    return s0;
+    return result;
 }
 }  // namespace n002b4ff8
 
@@ -1061,7 +1061,7 @@ extern s32 cm_sl_dummy_seq asm("cm_sl_dummy_seq");
 extern s32 cm_sl_list_sel asm("cm_sl_list_sel");
 extern s32 D_0035f678 asm("D_0035f678");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern O2b5* D_0035f680[4] asm("D_0035f680");
+extern O2b5* cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
 void Tz__CmSLBase__DrawListMess() asm("Tz__CmSLBase__DrawListMess");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 s32* func_0023f1b0(s32) asm("func_0023f1b0");
@@ -1112,11 +1112,11 @@ void Tz__CmSLBase__SetupList(s32 arg0, s32 arg1) {
     tz_menu_priority = 0x7560;
     for (i = 0; i < 4; i++) {
         O2b5* r = Tz__MenuItem__start(cm_sl_dummy_seq, D_0035f644, D_0035f640, cm_sl_layout, -1, 0);
-        D_0035f680[i] = r;
-        func_0028dcc0(D_0035f680[i], func_002891b8(cm_sl_list_sel, i));
-        func_001395f8(D_0035f680[i]);
-        func_00139620(D_0035f680[i]);
-        D_0035f680[i]->cb = (void*)Tz__CmSLBase__DrawListMess;
+        cm_sl_list_item_sprites[i] = r;
+        func_0028dcc0(cm_sl_list_item_sprites[i], func_002891b8(cm_sl_list_sel, i));
+        func_001395f8(cm_sl_list_item_sprites[i]);
+        func_00139620(cm_sl_list_item_sprites[i]);
+        cm_sl_list_item_sprites[i]->cb = (void*)Tz__CmSLBase__DrawListMess;
     }
     tz_menu_priority = saved;
     Tz__Select__SetSelectMax(cm_sl_list_sel, 99);
@@ -1147,16 +1147,16 @@ u32 CmSLBase_isLoopList() {
         t7 = D_0035f658;
     }
 
-    u32 t4 = ((DkSprite*)t7)->anim;
-    u8* t6 = cm_sl_seq_num_tbl;
-    TzSLAnimSet* t5 = ((TzSLWork*)t6)->list_anim;
-    s32 t7i = (s32)t5->field_4;
+    u32 anim = ((DkSprite*)t7)->anim;
+    u8* slWork = cm_sl_seq_num_tbl;
+    TzSLAnimSet* list_anim = ((TzSLWork*)slWork)->list_anim;
+    s32 t7i = (s32)list_anim->field_4;
 
-    u32 v0 = ((t4 ^ (u32)t7i) < 1u);
-    if (v0 != 0) {
-        v0 = func_0028ae28(cm_sl_list_sel, 0);
+    u32 result = ((anim ^ (u32)t7i) < 1u);
+    if (result != 0) {
+        result = func_0028ae28(cm_sl_list_sel, 0);
     }
-    return v0;
+    return result;
 }
 }  // namespace n002b5490
 
@@ -1178,9 +1178,9 @@ void CmSLBase_LoopList() {
         dk_obj2d_is_registered((void*)t7);
     }
 
-    u8* t6 = cm_sl_seq_num_tbl;
-    TzSLAnimSet* t5 = ((TzSLWork*)t6)->list_anim;
-    func_00138c10((void*)D_0035f658, (s32)t5->field_4);
+    u8* slWork = cm_sl_seq_num_tbl;
+    TzSLAnimSet* list_anim = ((TzSLWork*)slWork)->list_anim;
+    func_00138c10((void*)D_0035f658, (s32)list_anim->field_4);
 
     func_0028ab20(cm_sl_list_sel);
     func_0028bd60(D_0035f678);
@@ -1202,9 +1202,9 @@ void func_0028bdb8(u32) asm("func_0028bdb8");
 /*TARGET 002b5558*/
 void CmSLBase_FadeOutList() asm("_ZN2Tz8CmSLBase11FadeOutListEv");
 void CmSLBase_FadeOutList() {
-    u8* t5 = cm_sl_seq_num_tbl;
-    TzSLAnimSet* t6 = ((TzSLWork*)t5)->list_anim;
-    func_0028dac8(D_0035f658, (s32)t6->field_2);
+    u8* slWork = cm_sl_seq_num_tbl;
+    TzSLAnimSet* list_anim = ((TzSLWork*)slWork)->list_anim;
+    func_0028dac8(D_0035f658, (s32)list_anim->field_2);
 
     if (func_0028acc8(cm_sl_list_sel) != 0) {
         if (func_0028acb8(cm_sl_list_sel) == 0) {
@@ -1289,14 +1289,14 @@ namespace n002b56e8 {
 u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 // 0x002ad338: definition moved into src/anon/unit_002a99c8.cpp
 
-extern u8* D_0035f680[4] asm("D_0035f680");
+extern u8* cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
 /*TARGET 002b56e8*/
 u32 cmsl_any_obj_exists(void) asm("cmsl_any_obj_exists");
 u32 cmsl_any_obj_exists(void) {
     s32 i;
     u32 r = 0;
     for (i = 0; i < 4; i++) {
-        u8* o = D_0035f680[i];
+        u8* o = cm_sl_list_item_sprites[i];
         if (o && dk_obj2d_is_registered(o)) {
             r = 1;
             break;
@@ -1312,19 +1312,19 @@ namespace n002b5768 {
 
 // --- 002b5768
 struct VObj { void** vt; u8 pad[432]; VObj* f436; };
-extern VObj* D_0035f680[4] asm("D_0035f680");
+extern VObj* cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
 int func_00139d78_2b5(VObj*) asm("dk_obj2d_is_registered");
 void LeaveListItemImpl_impl(void) asm("_ZN2Tz8CmSLBase17LeaveListItemImplEv");
 /*TARGET 002b5768*/
 void LeaveListItemImpl_impl(void) asm("_ZN2Tz8CmSLBase17LeaveListItemImplEv");
 void LeaveListItemImpl_impl(void) {
     for (int i = 0; i < 4; i++) {
-        if (D_0035f680[i]) {
-            if (func_00139d78_2b5(D_0035f680[i])) {
-                D_0035f680[i]->f436 = 0;
-                (*(void (**)(VObj*))((*(u8**)D_0035f680[i]) + 20))(D_0035f680[i]);
+        if (cm_sl_list_item_sprites[i]) {
+            if (func_00139d78_2b5(cm_sl_list_item_sprites[i])) {
+                cm_sl_list_item_sprites[i]->f436 = 0;
+                (*(void (**)(VObj*))((*(u8**)cm_sl_list_item_sprites[i]) + 20))(cm_sl_list_item_sprites[i]);
             }
-            D_0035f680[i] = 0;
+            cm_sl_list_item_sprites[i] = 0;
         }
     }
 }
@@ -1428,7 +1428,7 @@ namespace n002b5978 {
 u32 Tz__CmSLBase__SetListMess(void) asm("_Z25Tz__CmSLBase__SetListMessv");
 u32 Tz__CmSLBase__SetListMess(void) {
     u32 s2 = 0;
-    u32 s4 = 0;
+    u32 result = 0;
 
     while (1) {
         u32 s1 = 0;
@@ -1441,7 +1441,7 @@ u32 Tz__CmSLBase__SetListMess(void) {
 
             if (t7 != 0) {
                 if (dk_obj2d_is_registered(t7) != 0) {
-                    s4 = 1;
+                    result = 1;
                     break;
                 }
             }
@@ -1457,7 +1457,7 @@ u32 Tz__CmSLBase__SetListMess(void) {
         if ((s32)s2 < 3) {
             continue;
         }
-        return s4;
+        return result;
     }
 }
 }  // namespace n002b5978

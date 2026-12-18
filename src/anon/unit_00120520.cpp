@@ -282,9 +282,9 @@ static inline __attribute__((always_inline)) s32 tableSize(u8* p) {
 // Total size of the object's main table plus its optional second table.
 s32 kn__ModelSKL__getDMATagBufferSize(void* a0) asm("kn__ModelSKL__getDMATagBufferSize");
 // Total size of the object's main table plus its optional second table.
-s32 kn__ModelSKL__getDMATagBufferSize(void* a0) {
-    u8* s = (u8*)((KnModelSKL*)a0)->data;
-    s32 o = kn__ModelSKL__getShadowData(a0);
+s32 kn__ModelSKL__getDMATagBufferSize(void* modelSKL) {
+    u8* s = (u8*)((KnModelSKL*)modelSKL)->data;
+    s32 o = kn__ModelSKL__getShadowData(modelSKL);
     s32 r = tableSize(s);
     if (o) r += tableSize((u8*)o);
     return r;
@@ -705,14 +705,14 @@ void kn__ModelSKL__resetStealth(Own216* o, u8* flags, s32 id) asm("kn__ModelSKL_
 // obj_get_sub_ptr_by12
 void kn__ModelSKL__resetStealth(Own216* o, u8* flags, s32 id) {
     Tbl216* t = o->t;
-    Tbl216* t2 = kn__ModelSKL__getShadowData(o);  // obj_get_sub_ptr_by12
+    Tbl216* shadowData = kn__ModelSKL__getShadowData(o);  // obj_get_sub_ptr_by12
     s32 i;
     for (i = 0; i < t->n; i++) {
         if (id == -1 || t->e[i].hi == id) flags[i] &= ~4;
     }
-    if (t2) {
-        for (i = 0; i < t2->n; i++) {
-            if (id == -1 || t2->e[i].lo == id) flags[t->n + i] &= ~4;
+    if (shadowData) {
+        for (i = 0; i < shadowData->n; i++) {
+            if (id == -1 || shadowData->e[i].lo == id) flags[t->n + i] &= ~4;
         }
     }
 }

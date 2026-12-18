@@ -26,7 +26,7 @@ extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
-extern u8* D_00361e00 asm("D_00361e00");
+extern u8* dk_wm_glanding_info_current asm("dk_wm_glanding_info_current");
 void func_00170950(u32) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -39,7 +39,7 @@ void dk__WM_GLANDING_INFO__dtor(u8* p) {
     *(void**)p = dk_wm_glanding_info_vtable;
     u32 x = ((DkWmGlandingInfo*)p)->file_buf;
     func_00170950(x);
-    D_00361e00 = (D_00361e00 == p) ? 0 : D_00361e00;
+    dk_wm_glanding_info_current = (dk_wm_glanding_info_current == p) ? 0 : dk_wm_glanding_info_current;
     ARR(8376, 9600)
     ARR(4704, 8376)
     ARR(3480, 4704)
@@ -67,7 +67,7 @@ extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
-extern u8* D_00361e00 asm("D_00361e00");
+extern u8* dk_wm_glanding_info_current asm("dk_wm_glanding_info_current");
 void func_00170950(u32) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -81,7 +81,7 @@ void dk__WM_GLANDING_INFO__dtor_2(u8* p) {
     *(void**)p = dk_wm_glanding_info_vtable;
     u32 x = ((DkWmGlandingInfo*)p)->file_buf;
     func_00170950(x);
-    D_00361e00 = (D_00361e00 == p) ? 0 : D_00361e00;
+    dk_wm_glanding_info_current = (dk_wm_glanding_info_current == p) ? 0 : dk_wm_glanding_info_current;
     ARR(8376, 9600)
     ARR(4704, 8376)
     ARR(3480, 4704)
@@ -112,7 +112,7 @@ extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable asm("tz_layout_vtable");
 extern u8 dk_wm_glanding_info_vtable asm("dk_wm_glanding_info_vtable");
-extern u8* D_00361e00 asm("D_00361e00");
+extern u8* dk_wm_glanding_info_current asm("dk_wm_glanding_info_current");
 void func_00170950(s32) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -123,7 +123,7 @@ void dk__WM_GLANDING_INFO__dtor_delete(u8* self) asm("dk__WM_GLANDING_INFO__dtor
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) {
     *(void**)self = &dk_wm_glanding_info_vtable;
     func_00170950((s32)((DkWmGlandingInfo*)self)->file_buf);
-    D_00361e00 = (D_00361e00 == self) ? 0 : D_00361e00;
+    dk_wm_glanding_info_current = (dk_wm_glanding_info_current == self) ? 0 : dk_wm_glanding_info_current;
     if (self + 0x20b8) {
         u8* p = self + 0x2580;
     top0x20b8:
@@ -299,7 +299,7 @@ void func_002c9ff8(u8* p) { to_236830(((DkWmGlandingInfo*)p)->handle_2580); }
 // ---- 002ca010 (from batch_w53.cpp)
 namespace n002ca010 {
 typedef void* (*AllocFn)(void*, u32, u32);
-extern u8* D_00361e00 asm("D_00361e00");
+extern u8* dk_wm_glanding_info_current asm("dk_wm_glanding_info_current");
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 u32 func_002cab58(u32) asm("func_002cab58");
 void func_002c9f20(u8*) asm("func_002c9f20");
@@ -309,11 +309,11 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(void*, u32) asm("dk__WM_GLANDING_INF
 void dk__WM_GLANDING_INFO__start(u32 a) asm("dk__WM_GLANDING_INFO__start");
 void dk__WM_GLANDING_INFO__start(u32 a) {
     if (func_002cab58(a)) return;
-    u8* c = D_00361e00;
+    u8* c = dk_wm_glanding_info_current;
     if (c) {
         if (((DkWmGlandingInfo*)c)->id_2588 == a) return;
         func_002c9f20(c);
-        D_00361e00 = 0;
+        dk_wm_glanding_info_current = 0;
     }
     u8* al = ((DkObj2dHeap*)dk_obj2d_heap)->al;
     void* m = (**(AllocFn**)al)(al, 9616, 0);
@@ -323,14 +323,14 @@ void dk__WM_GLANDING_INFO__start(u32 a) {
 
 // ---- 002ca0a8: dk::WM_GLANDING_INFO::exit (from src/worldmap/wm_glanding_info.cpp)
 namespace n002ca0a8 {
-extern u32 D_00361e00 asm("D_00361e00");
+extern u32 dk_wm_glanding_info_current asm("dk_wm_glanding_info_current");
 void WM_GLANDING_INFO_fadeout(u32) asm("func_002c9ed8");
 void WM_GLANDING_INFO_exit() asm("_ZN2dk16WM_GLANDING_INFO4exitEv");
 void WM_GLANDING_INFO_exit() {
-    u32 ptr = D_00361e00;
+    u32 ptr = dk_wm_glanding_info_current;
     if (ptr) {
         WM_GLANDING_INFO_fadeout(ptr);
-        D_00361e00 = 0;
+        dk_wm_glanding_info_current = 0;
     }
 }
 }  // namespace n002ca0a8

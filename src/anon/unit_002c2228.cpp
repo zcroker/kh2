@@ -92,10 +92,10 @@ u8 worldmap__Key__get(u32 a) {
 // ---- 002c22f0 from src/anon/batch_w45.cpp
 namespace n002c22f0 {
 s32 func_00181500(u32) asm("func_00181500");
-s32 worldmap__Key__getOpenNum(u8* a0) asm("worldmap__Key__getOpenNum");
-s32 worldmap__Key__getOpenNum(u8* a0) {
+s32 worldmap__Key__getOpenNum(u8* wmKey) asm("worldmap__Key__getOpenNum");
+s32 worldmap__Key__getOpenNum(u8* wmKey) {
     s32 n = 0;
-    u16* p = (u16*)((WmKey*)a0)->pair;
+    u16* p = (u16*)((WmKey*)wmKey)->pair;
     for (s32 i = 2; i >= 0; i--) {
         u16 h = *p;
         p += 2;
@@ -111,7 +111,7 @@ u32 worldmap__Key__countBothFlagsSet(u8* a0) asm("_Z32worldmap__Key__countBothFl
 u32 worldmap__Key__countBothFlagsSet(u8* a0) {
     u8* s0 = a0;
     s32 s1 = 2;
-    u32 s2 = 0;
+    u32 result = 0;
 loop:
     u16 t7 = ((WmKey*)s0)->pair[0].a;
     if (t7 != 0) {
@@ -120,9 +120,9 @@ loop:
             t7 = ((WmKey*)s0)->pair[0].b;
             if (t7 != 0) {
                 v0 = func_00181500(t7);
-                u32 t6 = s2 + 1;
+                u32 t6 = result + 1;
                 if (v0 != 0) {
-                    s2 = t6;
+                    result = t6;
                 }
             }
         }
@@ -132,7 +132,7 @@ loop:
         s0 = s0 + 4;
         goto loop;
     }
-    return s2;
+    return result;
 }
 }  // namespace n002c2358
 

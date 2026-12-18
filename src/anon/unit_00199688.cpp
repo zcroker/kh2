@@ -129,17 +129,17 @@ u8* YS__UNIT_DATA_OBJ__appear(UgDefEntry* p, u32 a, u32 b)
 // 00199938 (from src/anon/tiny_auto80_queue.cpp)
 namespace n00199938 {
 u32 YS__UNIT_DATA_OBJ__appear(...) asm("YS__UNIT_DATA_OBJ__appear");
-void func_00199938(u32 a0, u32 a1) asm("func_00199938");
-void func_00199938(u32 a0, u32 a1) {
+void func_00199938(u32 ugDefEntry, u32 a1) asm("func_00199938");
+void func_00199938(u32 ugDefEntry, u32 a1) {
     V4_00199938 v;
     v.w = 0;
-    f32 x = ((UgDefEntry*)a0)->x;
-    f32 y = ((UgDefEntry*)a0)->y;
-    f32 z = ((UgDefEntry*)a0)->z;
+    f32 x = ((UgDefEntry*)ugDefEntry)->x;
+    f32 y = ((UgDefEntry*)ugDefEntry)->y;
+    f32 z = ((UgDefEntry*)ugDefEntry)->z;
     v.x = x;
     v.y = y;
     v.z = z;
-    YS__UNIT_DATA_OBJ__appear(a0, a1, (u32)&v);
+    YS__UNIT_DATA_OBJ__appear(ugDefEntry, a1, (u32)&v);
 }
 } // n00199938
 
@@ -796,19 +796,19 @@ s32 func_0019ab30(s32* p) {
 
 // 0019ab80 (from src/anon/auto80_199_queue.cpp)
 namespace n0019ab80 {
-void unit_group_dec_count(u32 a0) asm("unit_group_dec_count");
-void unit_group_dec_count(u32 a0) {
-    u32 t7 = ((UnitGroup*)a0)->flags;
-    u8 t6 = (u8)(t7 & 1);
+void unit_group_dec_count(u32 unitGroup) asm("unit_group_dec_count");
+void unit_group_dec_count(u32 unitGroup) {
+    u32 flags = ((UnitGroup*)unitGroup)->flags;
+    u8 t6 = (u8)(flags & 1);
     if (t6 != 0) {
         return;
     }
 
-    t7 = ((UnitGroup*)a0)->field_18;
-    t7 = t7 - 1;
-    ((UnitGroup*)a0)->field_18 = t7;
-    if (t7 == 0) {
-        YS__SIGNAL__Call(3, ((UnitGroup*)a0)->def->id);
+    flags = ((UnitGroup*)unitGroup)->field_18;
+    flags = flags - 1;
+    ((UnitGroup*)unitGroup)->field_18 = flags;
+    if (flags == 0) {
+        YS__SIGNAL__Call(3, ((UnitGroup*)unitGroup)->def->id);
     }
 
     if (unit_group_sum_remaining() != 0) {
@@ -826,7 +826,7 @@ extern u8 D_01c62198 asm("D_01c62198");
 u32 unit_group_sum_remaining(void) asm("unit_group_sum_remaining");
 u32 unit_group_sum_remaining(void) {
     u32 t7 = *(u32*)((u32)&D_00350440 + (s32)(0));
-    u32 v0 = 0u;
+    u32 result = 0u;
     if ((s32)t7 > 0) {
         u32 t6 = t7;
         t7 = (u32)&D_01c62198;
@@ -834,11 +834,11 @@ u32 unit_group_sum_remaining(void) {
         do {
             t7 = *(u32*)((u32)t5 + (s32)(0));
             t6 = (u32)((s32)t6 + (-1));
-            v0 = (u32)(v0 + t7);
+            result = (u32)(result + t7);
             t5 = (u32)((s32)t5 + (56));
         } while (t6 != 0u);
     }
-    return v0;
+    return result;
 }
 } // n0019abe8
 
@@ -850,12 +850,12 @@ extern u8 D_0034f250 asm("D_0034f250");
 u32 func_0019ac30(u32 a0, u32 a1) asm("func_0019ac30");
 u32 func_0019ac30(u32 a0, u32 a1) {
     u32 s0 = a1;
-    u32 s1 = 0u;
+    u32 result = 0u;
     if (idset_group_contains((u32)&D_0034f250) != 0u) {
         u32 v0 = YS__OBJ__SearchBySerial(s0);
-        s1 = (u32)(v0 < 1u);
+        result = (u32)(v0 < 1u);
     }
-    return s1;
+    return result;
 }
 } // n0019ac30
 
@@ -1065,11 +1065,11 @@ namespace n0019b2b0 {
 u32 YS__UNIT_GROUP__Search(u32) asm("YS__UNIT_GROUP__Search");
 u32 UG_Disable(s32 group) asm("_ZN2YS10UNIT_GROUP7DisableEi");
 u32 UG_Disable(s32 group) {
-    u32 r2 = YS__UNIT_GROUP__Search((u32)group);
-    u32 r15 = ((UnitGroup*)r2)->flags;
-    r15 = (u32)(r15 | 0x0001u);
-    ((UnitGroup*)r2)->flags = r15;
-    return r2;
+    u32 unitGroup = YS__UNIT_GROUP__Search((u32)group);
+    u32 flags = ((UnitGroup*)unitGroup)->flags;
+    flags = (u32)(flags | 0x0001u);
+    ((UnitGroup*)unitGroup)->flags = flags;
+    return unitGroup;
 }
 } // n0019b2b0
 
@@ -1087,14 +1087,14 @@ void group_enable(void* g, s32 i) {
 namespace n0019b308 {
 u32 UG_get_rtn_param(UnitGroup* self) asm("_ZN2YS10UNIT_GROUP13get_rtn_paramEv");
 u32 UG_get_rtn_param(UnitGroup* self) {
-    UgDef* r15 = self->def;
+    UgDef* def = self->def;
     u32 r14 = 6u;
-    u32 r13 = (u32)r15->type;
-    u32 r2 = 0u;
-    if (r13 == r14) {
-        r2 = self->rtn_param;
+    u32 type = (u32)def->type;
+    u32 result = 0u;
+    if (type == r14) {
+        result = self->rtn_param;
     }
-    return r2;
+    return result;
 }
 } // n0019b308
 
@@ -1222,17 +1222,17 @@ struct Act19 { u8 pad_0x0[0x6c]; u32 info; };
 void YS__UNIT_GROUP__activate(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
-    u32 t6 = ((Act19*)a1)->info;
-    u32 t7 = ((Act19Info*)t6)->group_2e;
+    u32 act19Info = ((Act19*)a1)->info;
+    u32 t7 = ((Act19Info*)act19Info)->group_2e;
     if (t7 != 0) {
         if (dk__Map__isOnGroup(t7 - 1) == 0) {
             u32 t7b = ((Act19*)s0)->info;
             func_0015ee90(((Act19Info*)t7b)->group_2e - 1);
         }
-        t6 = ((Act19*)s0)->info;
+        act19Info = ((Act19*)s0)->info;
     }
 
-    t7 = ((Act19Info*)t6)->group_2f;
+    t7 = ((Act19Info*)act19Info)->group_2f;
     if (t7 != 0) {
         if (dk__Map__isOnGroup(t7 - 1) != 0) {
             u32 t7b = ((Act19*)s0)->info;

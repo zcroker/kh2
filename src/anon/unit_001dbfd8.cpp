@@ -122,7 +122,7 @@ extern void* ryj_effect_list[2] asm("ryj_effect_list");
 extern s32 D_00352ae8 asm("D_00352ae8");
 extern u8 ryj_effect_vtable asm("ryj_effect_vtable");
 void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) asm("func_001dc1f8");
-void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) {
+void func_001dc1f8(RyjEffectObj* p, s32 flags, s32 type) {
     p->relative = 0;
     p->priority = 0;
     p->vt = (u32)&ryj_effect_vtable;
@@ -140,8 +140,8 @@ void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) {
         p->next = 0;
         ryj_effect_list[1] = p;
     }
-    p->flags = a1;
-    p->type = a2;
+    p->flags = flags;
+    p->type = type;
     D_00352ae8++;
 }
 }  // namespace n001dc1f8
@@ -152,7 +152,7 @@ extern void* ryj_effect_list[2] asm("ryj_effect_list");
 extern s32 D_00352ae8 asm("D_00352ae8");
 extern u8 ryj_effect_vtable asm("ryj_effect_vtable");
 void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) asm("_Z19ryj__EFFECT__EFFECTPhii");
-void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) {
+void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 flags, s32 type) {
     p->relative = 0;
     p->priority = 0;
     p->vt = (u32)&ryj_effect_vtable;
@@ -170,8 +170,8 @@ void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) {
         p->next = 0;
         ryj_effect_list[1] = p;
     }
-    p->flags = a1;
-    p->type = a2;
+    p->flags = flags;
+    p->type = type;
     D_00352ae8++;
 }
 }  // namespace n001dc278
@@ -363,17 +363,17 @@ void EFFECT_color(void* e) {
 // ---- 001dc698 from src/anon/tiny_auto80_queue.cpp
 namespace n001dc698 {
 void set_flag_bit21(u8* a0, u32 a1) asm("_Z14set_flag_bit21Phj");
-void set_flag_bit21(u8* a0, u32 a1) {
+void set_flag_bit21(u8* ryjEffectObj, u32 a1) {
     a1 &= 0xFF;
     if (a1 != 0) {
-        u32 t15 = ((RyjEffectObj*)a0)->flags;
+        u32 t15 = ((RyjEffectObj*)ryjEffectObj)->flags;
         t15 |= 0x00200000;
-        ((RyjEffectObj*)a0)->flags = t15;
+        ((RyjEffectObj*)ryjEffectObj)->flags = t15;
         return;
     }
-    u32 t14 = ((RyjEffectObj*)a0)->flags;
-    t14 &= 0xFFDFFFFF;
-    ((RyjEffectObj*)a0)->flags = t14;
+    u32 flags = ((RyjEffectObj*)ryjEffectObj)->flags;
+    flags &= 0xFFDFFFFF;
+    ((RyjEffectObj*)ryjEffectObj)->flags = flags;
 }
 }  // namespace n001dc698
 
@@ -390,17 +390,17 @@ void func_001dc6d0(RyjEffectObj* o) {
 // ---- 001dc700 from src/anon/tiny_auto80_queue.cpp
 namespace n001dc700 {
 void set_flag_bit22(u8* a0, u32 a1) asm("_Z14set_flag_bit22Phj");
-void set_flag_bit22(u8* a0, u32 a1) {
+void set_flag_bit22(u8* ryjEffectObj, u32 a1) {
     a1 &= 0xFF;
     if (a1 != 0) {
-        u32 t15 = ((RyjEffectObj*)a0)->flags;
+        u32 t15 = ((RyjEffectObj*)ryjEffectObj)->flags;
         t15 |= 0x00400000;
-        ((RyjEffectObj*)a0)->flags = t15;
+        ((RyjEffectObj*)ryjEffectObj)->flags = t15;
         return;
     }
-    u32 t14 = ((RyjEffectObj*)a0)->flags;
-    t14 &= 0xFFBFFFFF;
-    ((RyjEffectObj*)a0)->flags = t14;
+    u32 flags = ((RyjEffectObj*)ryjEffectObj)->flags;
+    flags &= 0xFFBFFFFF;
+    ((RyjEffectObj*)ryjEffectObj)->flags = flags;
 }
 }  // namespace n001dc700
 
@@ -442,9 +442,9 @@ u32 func_001dc9e0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001dc9e0
 u32 pppLoopEnd(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10pppLoopEndjjjjjjjj");
 u32 func_001dc818(u32 a0) asm("_Z13func_001dc818j");
 u32 func_001dc818(u32 a0) {
-    u32 s0 = a0;
+    u32 ryjEffectObj = a0;
     ((u32(*)(u32))func_001dc9e0)(a0);
-    return ((u32(*)(u32))pppLoopEnd)(((RyjEffectObj*)s0)->mng);
+    return ((u32(*)(u32))pppLoopEnd)(((RyjEffectObj*)ryjEffectObj)->mng);
 }
 }  // namespace n001dc818
 
@@ -453,10 +453,10 @@ namespace n001dc840 {
 u32 func_001dc9e0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001dc9e0jjjjjjjj");
 u32 pppLoopEnd(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10pppLoopEndjjjjjjjj");
 u32 func_001dc840(u32 a0) asm("_Z13func_001dc840j");
-u32 func_001dc840(u32 a0) {
-    u32 s0 = a0;
-    ((RyjEffectObj*)a0)->flags |= 1;
-    ((u32(*)(u32))func_001dc9e0)(a0);
+u32 func_001dc840(u32 ryjEffectObj) {
+    u32 s0 = ryjEffectObj;
+    ((RyjEffectObj*)ryjEffectObj)->flags |= 1;
+    ((u32(*)(u32))func_001dc9e0)(ryjEffectObj);
     return ((u32(*)(u32))pppLoopEnd)(((RyjEffectObj*)s0)->mng);
 }
 }  // namespace n001dc840
@@ -480,18 +480,18 @@ void EFFECT_free(RyjEffectObj* e) {
 // ---- 001dc8c8 from src/anon/auto80_199_queue.cpp
 namespace n001dc8c8 {
 void ryj__EFFECT__fadeout_free(u32 a0, f32 a1) asm("_Z25ryj__EFFECT__fadeout_freejf");
-void ryj__EFFECT__fadeout_free(u32 a0, f32 a1) {
+void ryj__EFFECT__fadeout_free(u32 ryjEffectObj, f32 a1) {
     if (0.0f < a1) {
-        f32 f0 = ((RyjEffectObj*)a0)->alpha;
-        u32 t7 = ((RyjEffectObj*)a0)->flags;
+        f32 f0 = ((RyjEffectObj*)ryjEffectObj)->alpha;
+        u32 flags = ((RyjEffectObj*)ryjEffectObj)->flags;
         f0 = f0 / a1;
-        t7 = t7 | 0x00020000u;
-        ((RyjEffectObj*)a0)->flags = t7;
+        flags = flags | 0x00020000u;
+        ((RyjEffectObj*)ryjEffectObj)->flags = flags;
         f0 = -f0;
-        ((RyjEffectObj*)a0)->fade_speed = f0;
+        ((RyjEffectObj*)ryjEffectObj)->fade_speed = f0;
         return;
     }
-    ((void(*)(u32, f32))func_001dc878)(a0, a1);
+    ((void(*)(u32, f32))func_001dc878)(ryjEffectObj, a1);
 }
 }  // namespace n001dc8c8
 
@@ -514,41 +514,41 @@ void EFFECT_kill(void* e) {
 // ---- 001dc978 from src/anon/auto80_199_queue.cpp
 namespace n001dc978 {
 void func_001dc978(u32 a0, f32 a1) asm("_Z13func_001dc978jf");
-void func_001dc978(u32 a0, f32 a1) {
+void func_001dc978(u32 ryjEffectObj, f32 a1) {
     if (0.0f < a1) {
-        f32 f0 = ((RyjEffectObj*)a0)->alpha;
-        u32 t6 = ((RyjEffectObj*)a0)->flags;
+        f32 f0 = ((RyjEffectObj*)ryjEffectObj)->alpha;
+        u32 flags = ((RyjEffectObj*)ryjEffectObj)->flags;
         u32 t7 = 0x00020000u;
         t7 = t7 | 1u;
         f0 = f0 / a1;
-        t6 = t6 | t7;
-        ((RyjEffectObj*)a0)->flags = t6;
+        flags = flags | t7;
+        ((RyjEffectObj*)ryjEffectObj)->flags = flags;
         f0 = -f0;
-        ((RyjEffectObj*)a0)->fade_speed = f0;
+        ((RyjEffectObj*)ryjEffectObj)->fade_speed = f0;
         return;
     }
-    func_001dc920(a0);
+    func_001dc920(ryjEffectObj);
 }
 }  // namespace n001dc978
 
 // ---- 001dc9d0 manual
 namespace ryj {
 u32 EFFECT::is_alive() {
-    u32 r2 = (u32)(s32)(((RyjEffectObj*)this)->flags_hi);
-    r2 = (u32)(r2 ^ 0x0001u);
-    r2 = (u32)(r2 & 0x0001u);
-    return r2;
+    u32 flags_hi = (u32)(s32)(((RyjEffectObj*)this)->flags_hi);
+    flags_hi = (u32)(flags_hi ^ 0x0001u);
+    flags_hi = (u32)(flags_hi & 0x0001u);
+    return flags_hi;
 }
 }  // namespace ryj
 
 // ---- 001dc9e0 from src/anon/tiny.cpp
 namespace n001dc9e0 {
 u32 func_001dc9e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dc9e0jjjj");
-u32 func_001dc9e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 func_001dc9e0(u32 ryjEffectObj, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (((RyjEffectObj*)a0)->mng != 0);
+    return (((RyjEffectObj*)ryjEffectObj)->mng != 0);
 }
 }  // namespace n001dc9e0
 
@@ -566,9 +566,9 @@ bool EFFECT_is_waiting(u8* self) {
 // ---- 001dca20 from src/anon/tiny_leaf.cpp
 namespace n001dca20 {
 u32 get_bit20_of_field8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19get_bit20_of_field8jjjj");
-u32 get_bit20_of_field8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = ((RyjEffectObj*)r4)->flags;
+u32 get_bit20_of_field8(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 ryjEffectObj = ryjEffectObjArg, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
+    r2 = ((RyjEffectObj*)ryjEffectObj)->flags;
     r2 = (u32)((s32)r2 >> 20);
     r2 = (u32)(r2 & 0x0001u);
     return r2;
@@ -578,28 +578,28 @@ u32 get_bit20_of_field8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001dca30 from src/anon/tiny_leaf.cpp
 namespace n001dca30 {
 void ryj__EFFECT__set_reference_pos(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30ryj__EFFECT__set_reference_posjjjj");
-void ryj__EFFECT__set_reference_pos(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r14 = ((RyjEffectObj*)r4)->flags;
+void ryj__EFFECT__set_reference_pos(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 ryjEffectObj = ryjEffectObjArg, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
+    r14 = ((RyjEffectObj*)ryjEffectObj)->flags;
     r15 = (u32)(0x0004u << 16);
-    ((RyjEffectObj*)r4)->ref = r5;
+    ((RyjEffectObj*)ryjEffectObj)->ref = r5;
     r14 = (u32)(r14 | r15);
-    ((RyjEffectObj*)r4)->ref_arg = r6;
-    ((RyjEffectObj*)r4)->flags = r14;
+    ((RyjEffectObj*)ryjEffectObj)->ref_arg = r6;
+    ((RyjEffectObj*)ryjEffectObj)->flags = r14;
 }
 }  // namespace n001dca30
 
 // ---- 001dca50 from src/anon/tiny_leaf.cpp
 namespace n001dca50 {
 void ryj__EFFECT__set_reference_matrix(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33ryj__EFFECT__set_reference_matrixjjjj");
-void ryj__EFFECT__set_reference_matrix(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r14 = ((RyjEffectObj*)r4)->flags;
+void ryj__EFFECT__set_reference_matrix(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 ryjEffectObj = ryjEffectObjArg, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
+    r14 = ((RyjEffectObj*)ryjEffectObj)->flags;
     r15 = (u32)(0x0008u << 16);
-    ((RyjEffectObj*)r4)->ref = r5;
+    ((RyjEffectObj*)ryjEffectObj)->ref = r5;
     r14 = (u32)(r14 | r15);
-    ((RyjEffectObj*)r4)->ref_arg = r6;
-    ((RyjEffectObj*)r4)->flags = r14;
+    ((RyjEffectObj*)ryjEffectObj)->ref_arg = r6;
+    ((RyjEffectObj*)ryjEffectObj)->flags = r14;
 }
 }  // namespace n001dca50
 
@@ -658,8 +658,8 @@ void ryj__EFFECT__set_color(void* fx, u8* rgba)
 namespace n001dcc00 {
 u32 pppSetDrawFirst(u32, u32, u32, u32) asm("_Z15pppSetDrawFirstjjjj");
 u32 to_1e34e0_field28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17to_1e34e0_field28jjjj");
-u32 to_1e34e0_field28(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return pppSetDrawFirst(((RyjEffectObj*)a0)->mng, a1, a2, a3);
+u32 to_1e34e0_field28(u32 ryjEffectObj, u32 a1, u32 a2, u32 a3) {
+    return pppSetDrawFirst(((RyjEffectObj*)ryjEffectObj)->mng, a1, a2, a3);
 }
 }  // namespace n001dcc00
 
@@ -667,8 +667,8 @@ u32 to_1e34e0_field28(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001dcc18 {
 u32 pppSetDrawLast(u32, u32, u32, u32) asm("_Z14pppSetDrawLastjjjj");
 u32 ryj__EFFECT__set_draw_first(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27ryj__EFFECT__set_draw_firstjjjj");
-u32 ryj__EFFECT__set_draw_first(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return pppSetDrawLast(((RyjEffectObj*)a0)->mng, a1, a2, a3);
+u32 ryj__EFFECT__set_draw_first(u32 ryjEffectObj, u32 a1, u32 a2, u32 a3) {
+    return pppSetDrawLast(((RyjEffectObj*)ryjEffectObj)->mng, a1, a2, a3);
 }
 }  // namespace n001dcc18
 
@@ -685,13 +685,13 @@ void EFFECT::set_no_draw() {
 // ---- 001dcc48 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001dcc48 {
 void func_001dcc48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001dcc48jjjj");
-void func_001dcc48(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
-    r15 = ((RyjEffectObj*)r4)->flags;
+void func_001dcc48(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 ryjEffectObj = ryjEffectObjArg, r5 = a1, r6 = a2, r7 = a3, r14, r15;
+    r15 = ((RyjEffectObj*)ryjEffectObj)->flags;
     r14 = (u32)(0xff7fu << 16);
     r14 = (u32)(r14 | 0xffffu);
     r15 = (u32)(r15 & r14);
-    ((RyjEffectObj*)r4)->flags = r15;
+    ((RyjEffectObj*)ryjEffectObj)->flags = r15;
 }
 }  // namespace n001dcc48
 
@@ -735,8 +735,8 @@ void func_001dcd20(RyjEffectObj* o) { o->flags |= 0x1000000; }
 namespace n001dcd38 {
 u32 ryj__EFFECT__get_relative_id(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z28ryj__EFFECT__get_relative_idjjjjjjjj");
 u32 ryj__EFFECT__get_relative_id(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)((RyjEffectObj*)r4)->relative;
+    u32 ryjEffectObj = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
+    r15 = (u32)((RyjEffectObj*)ryjEffectObj)->relative;
     r2 = 0u;
     if (r15 != 0u) {
         r2 = ((RyjEffectObj*)r15)->id;
@@ -851,20 +851,20 @@ extern u8 ryj_effect_list asm("ryj_effect_list");
 void func_001dcf58(u32 a0) asm("_Z13func_001dcf58j");
 void func_001dcf58(u32 a0) {
     u32 s1 = a0;
-    u32 s0;
+    u32 next;
     u32 a0v = *(u32*)&ryj_effect_list;
     if (a0v == 0) {
         return;
     }
 
     while (1) {
-        u32 t7 = ((RyjEffectObj*)a0v)->type;
-        s0 = (u32)((RyjEffectObj*)a0v)->next;
-        if (t7 == s1) {
+        u32 type = ((RyjEffectObj*)a0v)->type;
+        next = (u32)((RyjEffectObj*)a0v)->next;
+        if (type == s1) {
             func_001dc878(a0v);
         }
-        if (s0 != 0) {
-            a0v = s0;
+        if (next != 0) {
+            a0v = next;
             continue;
         }
         return;
@@ -898,11 +898,11 @@ u32 func_001dcff0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5) {
     u32 s3 = a1;
     u32 s5 = a4;
 
-    u32 s0 = ryj__EFFECT__operator_new(56);
-    ryj__EFFECT__EFFECT(s0, s1, s2);
-    ryj__EFFECT__find_data(s0, s4, s3, s5);
-    ryj__EFFECT__start(s0, f20);
-    return s0;
+    u32 result = ryj__EFFECT__operator_new(56);
+    ryj__EFFECT__EFFECT(result, s1, s2);
+    ryj__EFFECT__find_data(result, s4, s3, s5);
+    ryj__EFFECT__start(result, f20);
+    return result;
 }
 }  // namespace n001dcff0
 
@@ -917,24 +917,24 @@ u32 func_001dd098(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5) {
     u32 s3 = a1;
     u32 s5 = a4;
 
-    u32 s0 = ryj__EFFECT__operator_new(56);
-    ryj__EFFECT__EFFECT(s0, s1, s2);
-    ryj__EFFECT__set_data(s0, s4, s3, s5);
-    ryj__EFFECT__start(s0, f20);
-    return s0;
+    u32 result = ryj__EFFECT__operator_new(56);
+    ryj__EFFECT__EFFECT(result, s1, s2);
+    ryj__EFFECT__set_data(result, s4, s3, s5);
+    ryj__EFFECT__start(result, f20);
+    return result;
 }
 }  // namespace n001dd098
 
 // ---- 001dd140 from src/anon/auto80_199_queue.cpp
 namespace n001dd140 {
 u32 func_001dd140(u32 a0) asm("_Z13func_001dd140j");
-u32 func_001dd140(u32 a0) {
-    u32 s1 = a0;
-    u32 s0 = ryj__EFFECT__operator_new(56);
-    ryj__EFFECT__EFFECT(s0, 1, 4);
-    ((RyjEffectObj*)s0)->data = s1;
-    ryj__EFFECT__start(s0, 0.0f);
-    return s0;
+u32 func_001dd140(u32 dataArg) {
+    u32 data = dataArg;
+    u32 ryjEffectObj = ryj__EFFECT__operator_new(56);
+    ryj__EFFECT__EFFECT(ryjEffectObj, 1, 4);
+    ((RyjEffectObj*)ryjEffectObj)->data = data;
+    ryj__EFFECT__start(ryjEffectObj, 0.0f);
+    return ryjEffectObj;
 }
 }  // namespace n001dd140
 

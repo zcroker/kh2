@@ -14,8 +14,8 @@ struct KnStitch {
     u8 slots[24][0x40];     // 0x020 24 slots of 64 bytes (entry64_clear_fields)
     void* handle_620;       // 0x620 released with func_0018f028
     u8 pad_624[4];
-    f32 field_628;          // 0x628 15.0 on construction
-    f32 field_62c;          // 0x62c pi/16 on construction
+    f32 move_speed;          // 0x628 15.0 on construction
+    f32 turn_speed;          // 0x62c pi/16 on construction
     u32 field_630;          // 0x630
     u8 pad_634[0xc];
     f32 vec_640[4];         // 0x640 cleared, z = 1024
@@ -33,7 +33,7 @@ KN_STITCH_CHECK(field_c, 0xc);
 KN_STITCH_CHECK(special_param, 0x14);
 KN_STITCH_CHECK(slots, 0x20);
 KN_STITCH_CHECK(handle_620, 0x620);
-KN_STITCH_CHECK(field_628, 0x628);
+KN_STITCH_CHECK(move_speed, 0x628);
 KN_STITCH_CHECK(field_630, 0x630);
 KN_STITCH_CHECK(vec_640, 0x640);
 KN_STITCH_CHECK(vec_650, 0x650);

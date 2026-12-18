@@ -207,9 +207,9 @@ u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 void func_0018f428(u32 a0) asm("_Z13func_0018f428j");
 void func_0018f428(u32 a0) {
     u32 s1 = a0;
-    u32 t7 = *(u32*)((u32)a0 + (s32)(0));
-    YsBtlObj* t6 = ((YsTrapRef*)t7)->obj;
-    u32 s0 = (u32)t6->field_ae4;
+    u32 trapRef = *(u32*)((u32)a0 + (s32)(0));
+    YsBtlObj* obj = ((YsTrapRef*)trapRef)->obj;
+    u32 s0 = (u32)obj->field_ae4;
     if (YS__OBJ__is_exist(s0) != 0u) {
         *(u32*)((u32)s1 + (s32)(0)) = s0;
         return;
@@ -393,10 +393,10 @@ void func_0018f6c0(u32 a0) {
 namespace n0018f718 {
 void func_0018f718(u32 a0) asm("_Z13func_0018f718j");
 void func_0018f718(u32 a0) {
-    u32 s1 = a0;
+    u32 bdValue = a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        YS__ATTACK_MAGIC__set_size(s0, ((BD_VALUE*)s1)[1].f, ((BD_VALUE*)s1)[2].f);
+        YS__ATTACK_MAGIC__set_size(s0, ((BD_VALUE*)bdValue)[1].f, ((BD_VALUE*)bdValue)[2].f);
     }
 }
 }  // namespace n0018f718
@@ -592,10 +592,10 @@ void func_0018f9e8(BD_VALUE* bd) {
 namespace n0018f9f8 {
 void func_0018f9f8(u32 a0) asm("_Z13func_0018f9f8j");
 void func_0018f9f8(u32 a0) {
-    u32 s1 = a0;
+    u32 bdValue = a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        YS__ATTACK_MAGIC__set_effect(s0, ((BD_VALUE*)s1)[1].u);
+        YS__ATTACK_MAGIC__set_effect(s0, ((BD_VALUE*)bdValue)[1].u);
     }
 }
 }  // namespace n0018f9f8
@@ -604,10 +604,10 @@ void func_0018f9f8(u32 a0) {
 namespace n0018fa50 {
 void func_0018fa50(u32 a0) asm("_Z13func_0018fa50j");
 void func_0018fa50(u32 a0) {
-    u32 s1 = a0;
+    u32 bdValue = a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        YS__ATTACK_MAGIC__set_time(s0, ((BD_VALUE*)s1)[1].f, ((BD_VALUE*)s1)[2].f, ((BD_VALUE*)s1)[3].f);
+        YS__ATTACK_MAGIC__set_time(s0, ((BD_VALUE*)bdValue)[1].f, ((BD_VALUE*)bdValue)[2].f, ((BD_VALUE*)bdValue)[3].f);
     }
 }
 }  // namespace n0018fa50

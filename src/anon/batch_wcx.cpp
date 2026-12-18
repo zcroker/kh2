@@ -86,7 +86,7 @@ void dk__BILLBOARD__exit(void*) asm("_Z19dk__BILLBOARD__exitPv");
 void dk__BILLBOARD__exit(void*);  // 0x0015b100: definition moved into src/anon/unit_0015b100.cpp
 
 extern u8 D_0034af40[];
-extern u8 D_0034b0e0[];
+extern u8 dk_keyhole_jump_effect_seq[];
 void func_002361a0(u8*);
 void func_00239700(u8*);
 void func_00239870(u8*);
@@ -1065,7 +1065,7 @@ u32 YS__STOP_TABLE__Get(u8*, u32);
 void YS__MESSAGE__format_six_numbers(u32);
 void u_tail4_00192048(u32, u32, u32, u32) asm("_Z16u_tail4_00192048jjjj");
 // 00192048: moved to src/yasui/libys/message.cpp
-extern u8 D_01c62fb8[];
+extern u8 ys_sheet_pool[];
 extern u8 saveram_battle[];
 u8* entry_pool_next_unused(u8*, u8*);
 void YS__SHEET__save(u8*);
@@ -1139,7 +1139,7 @@ void Tz__MenuSound__SetCommonSE(s32);
 void Tz__SubMenu__InitPriority(void);
 typedef void (*KFn)(s32);
 u8* submenu_find_entry_by_id(void);
-extern u8* D_0035eea4;
+extern u8* alca_layout;
 extern s16 D_0035eea0;
 extern s16* D_0035ee9c;
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -1258,7 +1258,7 @@ s32 func_0013a9d0(void);
 void yi_image_freeze_clut_gray_all(u8*, f32);
 u8* dk__Layout__create(u32 a, u32 b);  // 0x00153d70: definition moved into src/anon/unit_00153678.cpp
 extern u8 D_0034af40[];
-extern u8 D_0034b0e0[];
+extern u8 dk_keyhole_jump_effect_seq[];
 void to_236830(u8*);  // to_236830
 u8 func_00239d30(u8*, u32);
 s32 func_00239d10(u8*);
@@ -1480,7 +1480,7 @@ void func_0016aef0(u8*, V4*);
 void func_0016bd60(u8*, s32);
 void Ti__MGOarashiPlayer___OVR_initialize(u8* p);  // 0x002d4aa0: definition moved into src/anon/unit_002d4548.cpp
 struct HT { u8* head; u8* tail; };
-extern HT D_01e2c080;
+extern HT menu_window_list;
 extern u8 menu_window_vtable[];
 extern u32 D_003637f8;
 void menu__Widget__ctor(u8*);  // obj_ctor_3637e0
@@ -1712,7 +1712,7 @@ extern u8* D_0035f5f4;
 typedef void (*VFn)(u8*);
 void jiminy_leave_list_rows(void);
 void jiminy_leave_list_rows2(void);
-extern u8* D_0035f604;
+extern u8* jm_mini_game_grid;
 s32 jiminy_is_exist_list_rows(void);
 void jiminy_is_exist_list_rows2(void);
 extern u8* D_0035f5f8;
@@ -1771,7 +1771,7 @@ extern E436 (*D_0035f5f4b)[2] asm("D_0035f5f4");
 void jmsynthe_leave_list(void);  // 0x002a73d0: definition moved into src/anon/unit_002a7308.cpp
 }
 extern "C" {
-extern E436 (*D_0035f604b)[2] asm("D_0035f604");
+extern E436 (*D_0035f604b)[2] asm("jm_mini_game_grid");
 s32 jiminy_is_exist_list_rows(void);
 void jiminy_is_exist_list_rows2(void);
 s32 func_002a81a8(void);  // 0x002a81a8: definition moved into src/anon/unit_002a7308.cpp

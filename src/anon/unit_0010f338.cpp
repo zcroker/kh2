@@ -285,9 +285,9 @@ f32 kn__vrandf_range(u32,u32,u32,u32,u32,u32,u32,u32) asm("_Z16kn__vrandf_rangej
 /*TARGET 0010f880*/
 void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26kn__Friend__setActionTimerjjjjjjjj");
 void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
-    f32 f0 = kn__vrandf_range(a0, a1, a2, a3, a4, a5, a6, a7);
-    ((FrObj*)s0)->action_timer = f0;
+    u32 frObj = a0;
+    f32 action_timer = kn__vrandf_range(a0, a1, a2, a3, a4, a5, a6, a7);
+    ((FrObj*)frObj)->action_timer = action_timer;
 }
 }  // namespace n0010f880
 
@@ -303,7 +303,7 @@ f32 kn__Friend__getActionTimer(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z26kn__Friend_
 
 // 001070a8: moved to src/naka/libkn/camera.cpp
 
-f32 kn__Friend__getActionTimer(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return ((FrObj*)a0)->action_timer; }
+f32 kn__Friend__getActionTimer(u32 frObj,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return ((FrObj*)frObj)->action_timer; }
 }  // namespace n0010f8a8
 
 // 0010f8b0 (was gap, never written) / 0010f8b8
@@ -334,12 +334,12 @@ u32 kn__Friend__isContinueAction(u32 a0, u32 a1, u32 a2, u32 a3) {  // test_fiel
 // 0010f8d0 (was src/anon/tiny.cpp)
 namespace n0010f8d0 {
 /*TARGET 0010f8d0*/
-u32 is_field912_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15is_field912_setjjjj");
-u32 is_field912_set(u32 a0, u32 a1, u32 a2, u32 a3) {  // is_field912_set
+u32 is_field912_set(u32 frObj, u32 a1, u32 a2, u32 a3) asm("_Z15is_field912_setjjjj");
+u32 is_field912_set(u32 frObj, u32 a1, u32 a2, u32 a3) {  // is_field912_set
     (void)a1;
     (void)a2;
     (void)a3;
-    return (((FrObj*)a0)->field_390 != 0);
+    return (((FrObj*)frObj)->field_390 != 0);
 }
 }  // namespace n0010f8d0
 
@@ -364,13 +364,13 @@ namespace n0010f8f0 {
 void kn__Friend__disableSystemWishDir(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Friend__disableSystemWishDirjjjj");
 // 00109330: moved to src/anon/unit_001085a8.cpp
 
-void kn__Friend__disableSystemWishDir(u32 a0, u32 a1, u32 a2, u32 a3) {
+void kn__Friend__disableSystemWishDir(u32 frObj, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = ((FrObj*)a0)->flags;
+    u32 v = ((FrObj*)frObj)->flags;
     v &= (u32)((s32)-1025);
-    ((FrObj*)a0)->flags = v;
+    ((FrObj*)frObj)->flags = v;
 }
 }  // namespace n0010f8f0
 
@@ -430,8 +430,8 @@ u32 func_0010f9c0(u8* p) { u32* q = ((FrObj*)p)->action; if (!q) return 0; u32 t
 // 0010f9e0 (was src/anon/tiny_more.cpp)
 namespace n0010f9e0 {
 /*TARGET 0010f9e0*/
-u32 kn__Friend__isSameAction(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z24kn__Friend__isSameActionjjjj");
-u32 kn__Friend__isSameAction(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v = (u32)((FrObj*)a0)->action; v ^= a1; return (v < (u32)1); }
+u32 kn__Friend__isSameAction(u32 frObj,u32 a1,u32 a2,u32 a3) asm("_Z24kn__Friend__isSameActionjjjj");
+u32 kn__Friend__isSameAction(u32 frObj,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v = (u32)((FrObj*)frObj)->action; v ^= a1; return (v < (u32)1); }
 }  // namespace n0010f9e0
 
 // 0010f9f0 (was src/anon/batch_w22.cpp)
@@ -453,12 +453,12 @@ void kn__Friend__setMovement(u8* p, u8* src, u8 flag) {  // obj_set_vec_flag
 // 0010fa28 (was src/anon/tiny.cpp)
 namespace n0010fa28 {
 /*TARGET 0010fa28*/
-u32 kn__Friend__getMovement(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Friend__getMovementjjjj");
-u32 kn__Friend__getMovement(u32 a0, u32 a1, u32 a2, u32 a3) {  // ptr_add3072
+u32 kn__Friend__getMovement(u32 frObj, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Friend__getMovementjjjj");
+u32 kn__Friend__getMovement(u32 frObj, u32 a1, u32 a2, u32 a3) {  // ptr_add3072
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)((FrObj*)a0)->movement;
+    return (u32)((FrObj*)frObj)->movement;
 }
 }  // namespace n0010fa28
 
@@ -472,54 +472,54 @@ void func_0010fa38(u8* p, const Q* v) { *(Q*)((FrObj*)p)->inertia = *v; }
 // 0010fa58 (was src/anon/tiny.cpp)
 namespace n0010fa58 {
 /*TARGET 0010fa58*/
-u32 kn__Friend__getInertia(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__Friend__getInertiajjjj");
-u32 kn__Friend__getInertia(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__Friend__getInertia(u32 frObj, u32 a1, u32 a2, u32 a3) asm("_Z22kn__Friend__getInertiajjjj");
+u32 kn__Friend__getInertia(u32 frObj, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)((FrObj*)a0)->inertia;
+    return (u32)((FrObj*)frObj)->inertia;
 }
 }  // namespace n0010fa58
 
 // 0010fa68 (was src/anon/auto80_199_queue.cpp)
 namespace n0010fa68 {
 /*TARGET 0010fa68*/
-void kn__Friend__updateEmergencyTarget(u8* a0) asm("_Z33kn__Friend__updateEmergencyTargetPh");
-void kn__Friend__updateEmergencyTarget(u8* a0) {
-    u8* s0 = a0;
+void kn__Friend__updateEmergencyTarget(u8* frObjArg) asm("_Z33kn__Friend__updateEmergencyTargetPh");
+void kn__Friend__updateEmergencyTarget(u8* frObjArg) {
+    u8* frObj = frObjArg;
     u32 s1;
 
     u32 g = kn_friend_party_chara;
     if (g != 0) {
         if (count_div4_compare((u32)((FrObj*)g)->sheet) != 0) {  // count_div4_compare
             g = kn_friend_party_chara;
-            ((FrObj*)s0)->emergency_target = g;
+            ((FrObj*)frObj)->emergency_target = g;
             return;
         }
     }
 
-    if (check_2924_lt14(s0) != 0) {  // check_2924_lt14
-        ((FrObj*)s0)->emergency_target = 0;
+    if (check_2924_lt14(frObj) != 0) {  // check_2924_lt14
+        ((FrObj*)frObj)->emergency_target = 0;
         return;
     }
 
-    if (count_div4_compare((u32)((FrObj*)s0)->sheet) != 0) {  // count_div4_compare
-        ((FrObj*)s0)->emergency_target = (u32)s0;
+    if (count_div4_compare((u32)((FrObj*)frObj)->sheet) != 0) {  // count_div4_compare
+        ((FrObj*)frObj)->emergency_target = (u32)frObj;
         return;
     }
 
-    s1 = func_00111e20(s0);
+    s1 = func_00111e20(frObj);
     if (s1 == 0) {
         goto set_zero;
     }
     if (count_div4_compare((u32)((FrObj*)s1)->sheet) == 0) {  // count_div4_compare
         goto set_zero;
     }
-    ((FrObj*)s0)->emergency_target = s1;
+    ((FrObj*)frObj)->emergency_target = s1;
     return;
 
 set_zero:
-    ((FrObj*)s0)->emergency_target = 0;
+    ((FrObj*)frObj)->emergency_target = 0;
 }
 }  // namespace n0010fa68
 

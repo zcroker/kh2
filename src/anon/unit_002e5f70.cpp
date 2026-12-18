@@ -734,7 +734,7 @@ void to_2e7458(BD_VALUE* bd) { Ti__IntervalVoice__stop(bd); }
 namespace n002e7340 {
 struct Node1762 { Node1762* next; s32 a; s32 b; u8* p; f32 x; f32 y; s32 c; };
 struct List1762 { Node1762* head; Node1762* tail; };
-extern List1762 D_01e2bf00 asm("D_01e2bf00");
+extern List1762 ti_interval_voice_list asm("ti_interval_voice_list");
 void Ti__IntervalVoice__reset_timer(Node1762*) asm("Ti__IntervalVoice__reset_timer");
 /*TARGET 002e7340*/
 void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) asm("Ti__IntervalVoice__start");
@@ -745,14 +745,14 @@ void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) {
     n->x = x;
     n->y = y;
     n->c = *p;
-    if (D_01e2bf00.tail == 0) {
-        D_01e2bf00.tail = n;
-        D_01e2bf00.head = n;
+    if (ti_interval_voice_list.tail == 0) {
+        ti_interval_voice_list.tail = n;
+        ti_interval_voice_list.head = n;
         n->next = 0;
     } else {
-        D_01e2bf00.tail->next = n;
+        ti_interval_voice_list.tail->next = n;
         n->next = 0;
-        D_01e2bf00.tail = n;
+        ti_interval_voice_list.tail = n;
     }
     Ti__IntervalVoice__reset_timer(n);
 }
@@ -798,8 +798,8 @@ namespace n002e7458 {
 /* ---- 002e7458 ---- */
 struct N23 { N23* next; };
 struct L23 { N23* head; N23* tail; };
-extern L23 D_01e2bf00 asm("D_01e2bf00");
-static inline N23* Next23(N23* n) { if (!n) return D_01e2bf00.head; return n->next; }
+extern L23 ti_interval_voice_list asm("ti_interval_voice_list");
+static inline N23* Next23(N23* n) { if (!n) return ti_interval_voice_list.head; return n->next; }
 static inline bool has23(N23* x) {
     N23* n = 0;
     while ((n = Next23(n))) if (n == x) return true;
@@ -811,14 +811,14 @@ void f_002e7458(N23* n) asm("_Z23Ti__IntervalVoice__stopPv");
 void f_002e7458(N23* n) {
     N23* prev;
     if (!has23(n)) return;
-    if (n == D_01e2bf00.head) {
-        D_01e2bf00.head = n->next;
+    if (n == ti_interval_voice_list.head) {
+        ti_interval_voice_list.head = n->next;
         prev = 0;
     } else {
-        for (prev = D_01e2bf00.head; prev->next != n; prev = prev->next) ;
+        for (prev = ti_interval_voice_list.head; prev->next != n; prev = prev->next) ;
         prev->next = n->next;
     }
-    if (n == D_01e2bf00.tail) D_01e2bf00.tail = prev;
+    if (n == ti_interval_voice_list.tail) ti_interval_voice_list.tail = prev;
     n->next = 0;
 }
 }  // namespace n002e7458
@@ -828,12 +828,12 @@ namespace n002e7500 {
 // 0x002ddbb8: definition moved into src/anon/unit_002dd650.cpp
 
 struct Pair { u32 a, b; };
-extern Pair D_01e2bf00 asm("D_01e2bf00");
+extern Pair ti_interval_voice_list asm("ti_interval_voice_list");
 /*TARGET 002e7500*/
 void Ti__IntervalVoice__clear_all(void) asm("Ti__IntervalVoice__clear_all");
 void Ti__IntervalVoice__clear_all(void) {
-    D_01e2bf00.a = 0;
-    D_01e2bf00.b = 0;
+    ti_interval_voice_list.a = 0;
+    ti_interval_voice_list.b = 0;
 }
 }  // namespace n002e7500
 
@@ -843,9 +843,9 @@ namespace n002e7518 {
 
 // ---- 002e7518
 struct Nd_002e7518 { Nd_002e7518* next; };
-extern Nd_002e7518* D_01e2bf00 asm("D_01e2bf00");
+extern Nd_002e7518* ti_interval_voice_list asm("ti_interval_voice_list");
 void timer_decrement(Nd_002e7518*) asm("timer_decrement");
-static inline Nd_002e7518* Next_002e7518(Nd_002e7518* n) { if (!n) return D_01e2bf00; return n->next; }
+static inline Nd_002e7518* Next_002e7518(Nd_002e7518* n) { if (!n) return ti_interval_voice_list; return n->next; }
 void wt_002e7518() asm("_Z29Ti__IntervalVoice__update_alljjjj");
 /*TARGET 002e7518*/
 void wt_002e7518() asm("_Z29Ti__IntervalVoice__update_alljjjj");
@@ -882,13 +882,13 @@ s32 Ti__play_voice_rand(u8* obj, s32 n, u8* tbl, f32 x)
 // 002e7610 (was src/anon/batch_w1669.cpp)
 namespace n002e7610 {
 struct W1669Pair { u32 a, b; };
-extern W1669Pair D_01e2bf00 asm("D_01e2bf00");
+extern W1669Pair ti_interval_voice_list asm("ti_interval_voice_list");
 // 0x002ce910: definition moved into src/taito/path.cpp
 void unit_002e5f70__static_init_body(u32 a0, u32 a1, u32, u32) asm("_Z31unit_002e5f70__static_init_bodyjjjj");
 /*TARGET 002e7610*/
 void unit_002e5f70__static_init_body(u32 a0, u32 a1, u32, u32) asm("_Z31unit_002e5f70__static_init_bodyjjjj");
 void unit_002e5f70__static_init_body(u32 a0, u32 a1, u32, u32) {
-    if (a1 == 0xffff && a0 == 1) { D_01e2bf00.b = 0; D_01e2bf00.a = 0; }
+    if (a1 == 0xffff && a0 == 1) { ti_interval_voice_list.b = 0; ti_interval_voice_list.a = 0; }
 }
 }  // namespace n002e7610
 

@@ -14,8 +14,8 @@ typedef char check_JmSpriteSeq_flags_b8[(offsetof(JmSpriteSeq, flags_b8) == 0xb8
 // Layout object returned by func_0023f1b0 (see SprInfo878, TzLayoutHead).
 struct JmLayoutHead {
     u8 pad_0[0x28];
-    s32 field_28;   // 0x28 passed to func_00236ca8
+    s32 image_freeze;   // 0x28 passed to func_00236ca8
 };
-typedef char check_JmLayoutHead_field_28[(offsetof(JmLayoutHead, field_28) == 0x28) ? 1 : -1];
+typedef char check_JmLayoutHead_field_28[(offsetof(JmLayoutHead, image_freeze) == 0x28) ? 1 : -1];
 
 #endif

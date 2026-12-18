@@ -385,10 +385,10 @@ extern AllocObj7cf0* menu_allocator asm("menu_allocator");
 extern Holder7cf0* dk_obj2d_heap asm("dk_obj2d_heap");
 extern s32 mumi_top_sel asm("mumi_top_sel");
 extern s32 mumi_sel asm("mumi_sel");
-extern s32 D_0035ed54 asm("D_0035ed54");
+extern s32 mumi_layout asm("mumi_layout");
 extern s32 D_0035ed58 asm("D_0035ed58");
-extern s32 D_0035ed5c asm("D_0035ed5c");
-extern void* D_0035ed60 asm("D_0035ed60");
+extern s32 mumi_item_info_layout asm("mumi_item_info_layout");
+extern void* mumi_help_msg asm("mumi_help_msg");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 void func_00239700(void*) asm("func_00239700");
 struct Elem7cf0 {
@@ -422,12 +422,12 @@ void Tz__MUMI__Init(void) {
     select_init_with_tables(h, 2, 0);
     mumi_sel = h;
     func_00288f48(h, 64, 128, 0, 0);
-    D_0035ed54 = 0;
+    mumi_layout = 0;
     D_0035ed58 = 0;
-    D_0035ed5c = 0;
+    mumi_item_info_layout = 0;
     p = menu_allocator->vt->alloc(menu_allocator, 12, __builtin_return_address(0));
     Tz__SmHelpMsg__SmHelpMsg(p);
-    D_0035ed60 = p;
+    mumi_help_msg = p;
     D_0035ed68 = 0;
     D_0035ed64 = new (dk_obj2d_heap->al) Elem7cf0[3];
     D_0035ed69 = 0;
@@ -459,10 +459,10 @@ struct Alloc00247e80 { struct { void* f0; void (*free)(Alloc00247e80*, void*); }
 struct Heap00247e80 { u8 pad[20]; Alloc00247e80* a; };
 extern void* D_0035ed4c_x15274 asm("mumi_top_sel");
 extern void* mumi_sel asm("mumi_sel");
-extern VObj00247e80* D_0035ed54_x15276 asm("D_0035ed54");
+extern VObj00247e80* D_0035ed54_x15276 asm("mumi_layout");
 extern VObj00247e80* D_0035ed58 asm("D_0035ed58");
-extern VObj00247e80* D_0035ed5c asm("D_0035ed5c");
-extern void* D_0035ed60 asm("D_0035ed60");
+extern VObj00247e80* mumi_item_info_layout asm("mumi_item_info_layout");
+extern void* mumi_help_msg asm("mumi_help_msg");
 extern Panel00247e80* D_0035ed64_x15280 asm("D_0035ed64");
 extern Alloc00247e80* D_0032ba14_x15281 asm("menu_allocator");
 extern Heap00247e80* D_00347f80_x15282 asm("dk_obj2d_heap");
@@ -478,8 +478,8 @@ void Tz__MUMI__Exit(void)
     if ((w = mumi_sel) != 0) { func_00288b00(w); Tz__Select__Free(w); mumi_sel = 0; }
     if (D_0035ed54_x15276) { D_0035ed54_x15276->vt->del(D_0035ed54_x15276); D_0035ed54_x15276 = 0; }
     if (D_0035ed58) { D_0035ed58->vt->del(D_0035ed58); D_0035ed58 = 0; }
-    if (D_0035ed5c) { D_0035ed5c->vt->del(D_0035ed5c); D_0035ed5c = 0; }
-    if ((w = D_0035ed60) != 0) { Tz__SmHelpMsg__dtor(w); D_0032ba14_x15281->vt->free(D_0032ba14_x15281, w); D_0035ed60 = 0; }
+    if (mumi_item_info_layout) { mumi_item_info_layout->vt->del(mumi_item_info_layout); mumi_item_info_layout = 0; }
+    if ((w = mumi_help_msg) != 0) { Tz__SmHelpMsg__dtor(w); D_0032ba14_x15281->vt->free(D_0032ba14_x15281, w); mumi_help_msg = 0; }
     if (D_0035ed64_x15280) {
         Panel00247e80* e = D_0035ed64_x15280 + ((s32*)D_0035ed64_x15280)[-1];
         Panel00247e80* q;

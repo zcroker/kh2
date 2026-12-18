@@ -41,7 +41,7 @@ extern u8 D_00288308[] asm("D_00288308");
 extern s16 D_0035f32c asm("D_0035f32c");
 extern s16 D_0035f32e asm("D_0035f32e");
 extern u8 D_0035f328 asm("D_0035f328");
-extern void* D_0035f338 asm("D_0035f338");
+extern void* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern s32 D_0035f33c asm("D_0035f33c");
 extern s32 D_0035f340 asm("D_0035f340");
 extern s32 D_0035f334 asm("D_0035f334");
@@ -64,7 +64,7 @@ void Tz__MenuBasic__Init(void) {
     ((DkSprite*)p)->flags = 0;
     *(void**)p = dk_sprite_vtable;
     func_00239700(p + 0x18);
-    D_0035f338 = p;
+    menu_basic_fade_sprite = p;
     r = func_001063c0(0x18, func_00103570());
     YI__IMAGE_FREEZE__IMAGE_FREEZE(r);
     D_0035f33c = r;
@@ -85,7 +85,7 @@ extern s16 D_0035f32a asm("D_0035f32a");
 extern s16 D_0035f32c asm("D_0035f32c");
 extern s16 D_0035f32e asm("D_0035f32e");
 extern W268VObj* D_0035f334 asm("D_0035f334");
-extern W268VObj* D_0035f338 asm("D_0035f338");
+extern W268VObj* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern W268VObj* D_0035f33c asm("D_0035f33c");
 extern W268VObj* D_0035f340 asm("D_0035f340");
 extern s32 D_0035f344 asm("D_0035f344");
@@ -109,7 +109,7 @@ void Tz__MenuBasic__Exit(void)
         }
     }
     if (D_0035f334) { D_0035f334->vt[1](D_0035f334); D_0035f334 = 0; }
-    if (D_0035f338) { D_0035f338->vt[4](D_0035f338); D_0035f338 = 0; }
+    if (menu_basic_fade_sprite) { menu_basic_fade_sprite->vt[4](menu_basic_fade_sprite); menu_basic_fade_sprite = 0; }
     if (D_0035f33c) { D_0035f33c->vt[1](D_0035f33c); D_0035f33c = 0; }
     if (D_0035f340) { D_0035f340->vt[1](D_0035f340); D_0035f340 = 0; }
     D_0035f32a = -1;
@@ -252,13 +252,13 @@ void Tz__MenuBasic__MenuThread(void* ctx) {
 
 // 002885d0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002885d0 {
-extern void* D_0035f338 asm("D_0035f338");
+extern void* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 002885d0*/
 void menubasic_leave_fade_obj() asm("_Z24menubasic_leave_fade_objv");
 void menubasic_leave_fade_obj() {
-    if (dk_obj2d_is_registered(D_0035f338) != 0u) {
-        void* p = D_0035f338;
+    if (dk_obj2d_is_registered(menu_basic_fade_sprite) != 0u) {
+        void* p = menu_basic_fade_sprite;
         ((void (*)(void*))(*(u32*)(*(u32*)p + 20u)))(p);
     }
 }
@@ -317,7 +317,7 @@ void dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void* GetSequenceUnit(void*, s32) asm("_ZN2YI6LAYOUT15GetSequenceUnitEi");
 u8* GetImage(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
 void dk__Sprite__create(void*, s32, void*, void*, s32, s32) asm("dk__Sprite__create");
-extern W246UP D_0035f338 asm("D_0035f338");
+extern W246UP menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern void* D_0035f33c asm("D_0035f33c");
 extern void* D_0035f340 asm("D_0035f340");
 extern void (*D_0035f344)() asm("D_0035f344");
@@ -329,21 +329,21 @@ void Tz__MenuBasic__StartFade(void (*cb)()) {
         return;
     }
     s32 on = 1;
-    dk_obj2d_is_registered(D_0035f338.c);
+    dk_obj2d_is_registered(menu_basic_fade_sprite.c);
     void* seq = GetSequenceUnit(D_0035f340, 0);
     u8* img = GetImage(D_0035f33c, 0);
     img[400] = on;
-    dk__Sprite__create(D_0035f338.c, 30036, seq, img, 5, 0);
-    ((DkSprite*)D_0035f338.c)->sq_num = on;
-    D_0035f338.o->sub.set(8);
-    D_0035f338.c[405] = on;
+    dk__Sprite__create(menu_basic_fade_sprite.c, 30036, seq, img, 5, 0);
+    ((DkSprite*)menu_basic_fade_sprite.c)->sq_num = on;
+    menu_basic_fade_sprite.o->sub.set(8);
+    menu_basic_fade_sprite.c[405] = on;
     D_0035f344 = cb;
 }
 }  // namespace n00288670
 
 // 00288750 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00288750
-extern u32 D_0035f338 asm("D_0035f338");
+extern u32 menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern u32 D_0035f344 asm("D_0035f344");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
@@ -357,16 +357,16 @@ void MenuBasic::EndFade(void (*cb)()) {
         return;
     }
 
-    dk_obj2d_is_registered(D_0035f338);
-    func_00138c10(D_0035f338, 4);
-    ((DkSprite*)D_0035f338)->sq_num = 0xFFFFFFFFu;
+    dk_obj2d_is_registered(menu_basic_fade_sprite);
+    func_00138c10(menu_basic_fade_sprite, 4);
+    ((DkSprite*)menu_basic_fade_sprite)->sq_num = 0xFFFFFFFFu;
     D_0035f344 = s1;
 }
 }  // Tz
 
 // 002887c8 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 002887c8
-extern u32 D_0035f338 asm("D_0035f338");
+extern u32 menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 u32 func_00258cd8(...) asm("func_00258cd8");
 u32 func_00258c18(...) asm("func_00258c18");
@@ -380,7 +380,7 @@ u32 MenuBasic::isExistFade() {
     }
 
     {
-        u32 t7 = D_0035f338;
+        u32 t7 = menu_basic_fade_sprite;
         if (t7 != 0) {
             t5 = dk_obj2d_is_registered(t7);
         }
@@ -402,8 +402,8 @@ u32 MenuBasic::CheckFade() {
     if (func_00258cd8() != 0u) {
         v0 = func_00258c48();
     } else {
-        dk_obj2d_is_registered(*(u32*)((u8*)&D_0035f338));
-        u32 t6 = *(u32*)((u8*)&D_0035f338);
+        dk_obj2d_is_registered(*(u32*)((u8*)&menu_basic_fade_sprite));
+        u32 t6 = *(u32*)((u8*)&menu_basic_fade_sprite);
         v0 = (*(u32*)(t6 + 388u)) == 1u;
     }
     return v0;
@@ -419,7 +419,7 @@ void menubasic_run_end_fade_callback(void) {
         return;
     }
 
-    if (dk_obj2d_is_registered(D_0035f338) != 0) {
+    if (dk_obj2d_is_registered(menu_basic_fade_sprite) != 0) {
         if (func_00288820() == 0) {
             return;
         }

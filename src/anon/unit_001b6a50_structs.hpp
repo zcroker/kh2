@@ -11,10 +11,10 @@
 struct YsChangeForm {
     u8 pad_0x0[0x14];
     u8* sheet;       // 0x14 YS::SHEET (YS__SHEET__add_hp / add_mp)
-    u32 field_18;    // 0x18 passed to to_1025f8 on End
+    u32 task;    // 0x18 passed to to_1025f8 on End
 };
 U1B6A50_CHECK(YsChangeForm, sheet, 0x14);
-U1B6A50_CHECK(YsChangeForm, field_18, 0x18);
+U1B6A50_CHECK(YsChangeForm, task, 0x18);
 
 // Object whose word at +4 is a change-form object (func_001b6ca8 / func_001b6cc8).
 struct YsChangeFormHolder {

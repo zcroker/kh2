@@ -1041,7 +1041,7 @@ extern u8 D_00376210;
 extern u8 dk_bgse_loaded_info;
 extern u8 D_004573c0;
 extern u8 D_00457580;
-extern u8 D_004f3700;
+extern u8 dk_map_color_loaded;
 extern u8 D_01c5c440;
 extern u8 D_01c61970;
 extern u8 D_01d49658;
@@ -1233,7 +1233,7 @@ extern u8 D_01c60bf0;
 extern u8 D_01c62198;
 extern u8 D_01c6cae0;
 extern u8 D_01c6cd20;
-extern u8 D_01d48c80;
+extern u8 ys_path_buffer_list;
 extern u8 D_01d48db8;
 extern u8 D_01d48de0;
 extern u8 D_01d49328;
@@ -7040,7 +7040,7 @@ u32 duplicate_unplaced_001b2488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r4 = *(volatile u32*)((u32)r4 + (s32)(20));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00105110)(r4, r5, r6, r7, r8, r9, r10, r11);
     r5 = r16;
-    r4 = (u32)&D_01d48c80;
+    r4 = (u32)&ys_path_buffer_list;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))list_unlink_off24)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 

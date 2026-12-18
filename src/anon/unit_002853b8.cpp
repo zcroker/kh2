@@ -110,9 +110,9 @@ u32 func_002854c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002854d8 {
 struct Sub297 { u8 pad[184]; u32 f; void Set8() { f |= 8; } };
 union UP297 { u8* p; u32 u; u8 c; };
-extern UP297 D_0035f2d8 asm("D_0035f2d8");
+extern UP297 ending_win_msg asm("ending_win_msg");
 extern UP297 ending_sel asm("ending_sel");
-extern s32 D_0035f2c8 asm("D_0035f2c8");
+extern s32 ending_layout asm("ending_layout");
 extern u8 D_00374378[] asm("D_00374378");
 void dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0028d980(void*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
@@ -130,22 +130,22 @@ void func_0028af28(void*, s32) asm("func_0028af28");
 /*TARGET 002854d8*/
 void Tz__Ending__CreateWin(void* p, u8 flag) asm("Tz__Ending__CreateWin");
 void Tz__Ending__CreateWin(void* p, u8 flag) {
-    dk_obj2d_is_registered(D_0035f2d8.p);
-    func_0028d980(D_0035f2d8.p, 30013, 0, 0, D_0035f2c8, 4, 5, -1, 0);
-    func_00139620(D_0035f2d8.p);
-    ((DkSpriteMessage*)D_0035f2d8.p)->align_type = 2;
-    D_0035f2d8.p[405] = 1;
-    ((Sub297*)(D_0035f2d8.p + 24))->Set8();
-    u8* q = D_0035f2d8.p;
+    dk_obj2d_is_registered(ending_win_msg.p);
+    func_0028d980(ending_win_msg.p, 30013, 0, 0, ending_layout, 4, 5, -1, 0);
+    func_00139620(ending_win_msg.p);
+    ((DkSpriteMessage*)ending_win_msg.p)->align_type = 2;
+    ending_win_msg.p[405] = 1;
+    ((Sub297*)(ending_win_msg.p + 24))->Set8();
+    u8* q = ending_win_msg.p;
     ((DkSpriteMessage*)q)->text = func_00192048(p);
-    s32 x = func_0023aa18(D_0035f2d8.p + 24);
-    s32 y = func_0023aa38(D_0035f2d8.p + 24);
+    s32 x = func_0023aa18(ending_win_msg.p + 24);
+    s32 y = func_0023aa38(ending_win_msg.p + 24);
     s32 n, m;
     if (flag) { m = 1; n = 2; }
     else { m = 0; n = 1; }
-    Tz__CmComm__CreateConfirmSelector(ending_sel.p, 30013, 0, 0, D_0035f2c8, m, D_00374378);
+    Tz__CmComm__CreateConfirmSelector(ending_sel.p, 30013, 0, 0, ending_layout, m, D_00374378);
     for (s32 i = 0; i < n; i++) {
-        func_0028dcc0(func_002891b8(ending_sel.p, i), D_0035f2d8.p);
+        func_0028dcc0(func_002891b8(ending_sel.p, i), ending_win_msg.p);
         s32 w = func_0023aa78(func_002891b8(ending_sel.p, i) + 24);
         func_00138c68(func_002891b8(ending_sel.p, i), x + w * i, y);
         ((Sub297*)(func_002891b8(ending_sel.p, i) + 24))->Set8();
@@ -160,7 +160,7 @@ namespace n002856c8 {
 /*TARGET 002856c8*/
 void Tz__Ending__FadeOutWin(void) asm("_Z22Tz__Ending__FadeOutWinv");
 void Tz__Ending__FadeOutWin(void) {
-    func_0028dac8(D_0035f2d8, 6);
+    func_0028dac8(ending_win_msg, 6);
 
     if (func_0028acc8(ending_sel) == 0) {
         return;
@@ -176,14 +176,14 @@ void Tz__Ending__FadeOutWin(void) {
 
 // 00285728 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00285728 {
-extern u32 D_0035f2d8 asm("D_0035f2d8");
+extern u32 ending_win_msg asm("ending_win_msg");
 extern u32 ending_sel asm("ending_sel");
 u32 func_0028acc8(...) asm("func_0028acc8");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 00285728*/
 u32 Tz__Ending__isExistWin() asm("_Z22Tz__Ending__isExistWinv");
 u32 Tz__Ending__isExistWin() {
-    u32 v0 = dk_obj2d_is_registered((void*)(*(u32*)(u32)&D_0035f2d8));
+    u32 v0 = dk_obj2d_is_registered((void*)(*(u32*)(u32)&ending_win_msg));
     if (v0 == 0u) {
         v0 = func_0028acc8(*(u32*)(u32)&ending_sel);
     }
@@ -203,7 +203,7 @@ void func_00138c10(void*, s32) asm("func_00138c10");
 void func_0028ab20(void*) asm("func_0028ab20");
 void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 extern void* ending_sel asm("ending_sel");
-extern void* D_0035f2d8 asm("D_0035f2d8");
+extern void* ending_win_msg asm("ending_win_msg");
 /*TARGET 00285760*/
 s32 Tz__Ending__SelCtrl(void) asm("Tz__Ending__SelCtrl");
 s32 Tz__Ending__SelCtrl(void)
@@ -211,7 +211,7 @@ s32 Tz__Ending__SelCtrl(void)
     s32 r = select_update_input(ending_sel);
     if (r != -1 || func_00289310(ending_sel)) {
         if (!func_0028ae28(ending_sel, 0)) {
-            func_00138c10(D_0035f2d8, 5);
+            func_00138c10(ending_win_msg, 5);
             func_0028ab20(ending_sel);
         }
     }

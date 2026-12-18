@@ -189,16 +189,16 @@ s32 func_0023c4b8(Obj*, s32) asm("func_0023c4b8");
 u8* func_00236ca8(s32, s32) asm("func_00236ca8");
 void dk__Sprite__create(Ent*, s32, s32, u8*, s32, s32) asm("dk__Sprite__create");
 static inline void setf(Sub* s) { s->flags |= 8; }
-void Tz__MenuCursor__Create(s32 idx, s32 a1, s32 a2, u8* a3, s32 a4, s32 a5) asm("Tz__MenuCursor__Create");
-void Tz__MenuCursor__Create(s32 idx, s32 a1, s32 a2, u8* a3, s32 a4, s32 a5) {
-    s32 r1 = func_0023c4b8(func_0023f1b0(a3), a1);
-    u8* r2 = func_00236ca8(func_0023f1b0(a3)->x28, a2);
-    dk__Sprite__create(&D_0035f3fc.p[idx], menu_cursor_prio[idx], r1, r2, a4, 0);
+void Tz__MenuCursor__Create(s32 idx, s32 spriteNo, s32 sequenceNo, u8* sprInfoId, s32 a4, s32 a5) asm("Tz__MenuCursor__Create");
+void Tz__MenuCursor__Create(s32 idx, s32 spriteNo, s32 sequenceNo, u8* sprInfoId, s32 a4, s32 a5) {
+    s32 sprite = func_0023c4b8(func_0023f1b0(sprInfoId), spriteNo);
+    u8* sequence = func_00236ca8(func_0023f1b0(sprInfoId)->x28, sequenceNo);
+    dk__Sprite__create(&D_0035f3fc.p[idx], menu_cursor_prio[idx], sprite, sequence, a4, 0);
     D_0035f400.p[idx].a = a4;
     D_0035f400.p[idx].b = a5;
     D_0035f408.p[idx] = 0;
     D_0035f410 &= ~(1 << idx);
-    if (r2[400]) setf(&D_0035f3fc.p[idx].sub);
+    if (sequence[400]) setf(&D_0035f3fc.p[idx].sub);
 }
 }  // namespace n0028cc78
 
@@ -439,7 +439,7 @@ void Tz__LightCur__Create(O28d1c0* o, s32 id, u32 a, u32 b, u32 bank, s16* src)
 {
     func_0028d6e8(o);
     u32 h = func_0023c4b8(func_0023f1b0(bank), a);
-    u8* w = func_00236ca8_28d1c0(((SprInfo878*)func_0023f1b0(bank))->field_28, b);
+    u8* w = func_00236ca8_28d1c0(((SprInfo878*)func_0023f1b0(bank))->image_freeze, b);
     lightcur_init_fields(o);
     for (s32 i = 0; i < 3; i++) o->h[i] = src[i];
     func_001386e0_28d1c0(o, id, h, w, o->h[0], 0);
@@ -571,13 +571,13 @@ void Tz__LightCur__draw(Obj28d* o)
 namespace Tz {
 u32 func_00139d78_lc(...) asm("dk_obj2d_is_registered");
 void LightCur::FadeOut() {
-    u8* s0 = (u8*)this;
-    if (((LightCur*)s0)->isExist() != 0u) {
-        s32 t6 = (s32)((TzLightCur*)s0)->field_198;
-        s32 t7 = ((TzLightCur*)s0)->anim;
-        if (t7 != t6) {
-            u32 t6v = *(u32*)s0;
-            ((void (*)(void*))(*(u32*)(t6v + 20u)))(s0);
+    u8* lightCur = (u8*)this;
+    if (((LightCur*)lightCur)->isExist() != 0u) {
+        s32 field198 = (s32)((TzLightCur*)lightCur)->field_198;
+        s32 anim = ((TzLightCur*)lightCur)->anim;
+        if (anim != field198) {
+            u32 vtable = *(u32*)lightCur;
+            ((void (*)(void*))(*(u32*)(vtable + 20u)))(lightCur);
         }
     }
 }
@@ -587,10 +587,10 @@ void LightCur::FadeOut() {
 namespace Tz {
 u32 func_00139d78_lc(...) asm("dk_obj2d_is_registered");
 void LightCur::Leave() {
-    u8* s0 = (u8*)this;
-    if (((LightCur*)s0)->isExist() != 0u) {
-        u32 t7 = *(u32*)s0;
-        ((void (*)(void*))(*(u32*)(t7 + 20u)))(s0);
+    u8* lightCur = (u8*)this;
+    if (((LightCur*)lightCur)->isExist() != 0u) {
+        u32 vtable = *(u32*)lightCur;
+        ((void (*)(void*))(*(u32*)(vtable + 20u)))(lightCur);
     }
 }
 }  // namespace Tz
@@ -644,8 +644,8 @@ u32 func_002892f8(...) asm("func_002892f8");
 u32 func_002891b8(u32, u32) asm("func_002891b8");
 void sprite_set_color_rate_reset_alpha(u32, f32, f32, f32, f32) asm("sprite_set_color_rate_reset_alpha");
 typedef s32 (*Cb_0028d730)(u32);
-void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 a2, f32 a3, f32 a4, f32 a5) asm("select_set_items_color_rate_filtered");
-void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 a2, f32 a3, f32 a4, f32 a5) {
+void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 red, f32 green, f32 blue, f32 alpha) asm("select_set_items_color_rate_filtered");
+void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 red, f32 green, f32 blue, f32 alpha) {
     s32 count = (s32)func_002892f8(self);
     s32 i = 0;
     if (count <= 0) {
@@ -654,7 +654,7 @@ void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 a2, f32 
     do {
         if (cb((u32)i) == 0) {
             u32 obj = func_002891b8(self, (u32)i);
-            sprite_set_color_rate_reset_alpha(obj, a2, a3, a4, a5);
+            sprite_set_color_rate_reset_alpha(obj, red, green, blue, alpha);
         }
         i += 1;
     } while (i < count);
@@ -679,12 +679,12 @@ u32 func_0023f948(void*, u32) asm("func_0023f948");
 u32 func_0023f908(void*, u32) asm("func_0023f908");
 void Tz__Layout__create(u32, u32, u32, u32, u32, u32) asm("Tz__Layout__create");
 void Tz__Layout__setNextNum(u32, u32) asm("Tz__Layout__setNextNum");
-void Tz__MenuUtil__CreateLay(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 x, u32 y, u32 z) asm("Tz__MenuUtil__CreateLay");
-void Tz__MenuUtil__CreateLay(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 x, u32 y, u32 z) {
-    if (!x) x = func_0023f948(&D_0035f3a8, a2);
-    if (!y) y = func_0023f908(&D_0035f3a8, a3);
-    Tz__Layout__create(a0, a1, x, y, t0, z);
-    Tz__Layout__setNextNum(a0, t1);
+void Tz__MenuUtil__CreateLay(u32 layout, u32 a1, u32 spriteNo, u32 sequenceNo, u32 t0, u32 nextNum, u32 x, u32 y, u32 z) asm("Tz__MenuUtil__CreateLay");
+void Tz__MenuUtil__CreateLay(u32 layout, u32 a1, u32 spriteNo, u32 sequenceNo, u32 t0, u32 nextNum, u32 x, u32 y, u32 z) {
+    if (!x) x = func_0023f948(&D_0035f3a8, spriteNo);
+    if (!y) y = func_0023f908(&D_0035f3a8, sequenceNo);
+    Tz__Layout__create(layout, a1, x, y, t0, z);
+    Tz__Layout__setNextNum(layout, nextNum);
 }
 }  // namespace n0028d7f0
 
@@ -696,11 +696,11 @@ u8* func_00236ca8(void*, s32) asm("func_00236ca8");
 void dk__Sprite__create(void*, s32, void*, void*, s32, s32) asm("dk__Sprite__create");
 // Tz Pause CreateFadeObject
 void CreateFadeObject(u8*, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz5Pause16CreateFadeObjectEz");
-void CreateFadeObject(u8* p, s32 id, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2, s32 t3) {
-    void* h = func_0023c4b8(func_0023f1b0(t0), a2);
-    u8* v = func_00236ca8((void*)((SprInfo878*)func_0023f1b0(t0))->field_28, a3);
+void CreateFadeObject(u8* p, s32 id, s32 spriteNo, s32 sequenceNo, s32 sprInfoId, s32 t1, s32 sq_num, s32 t3) {
+    void* h = func_0023c4b8(func_0023f1b0(sprInfoId), spriteNo);
+    u8* v = func_00236ca8((void*)((SprInfo878*)func_0023f1b0(sprInfoId))->image_freeze, sequenceNo);
     dk__Sprite__create(p, id, h, v, t1, t3);
-    ((DkSprite*)p)->sq_num = t2;
+    ((DkSprite*)p)->sq_num = sq_num;
 }
 }  // namespace n0028d8c0
 
@@ -717,12 +717,12 @@ u32 func_00192048(s32) asm("func_00192048");
 void func_00138d60(U11_CurObj*, u32, u32, u32, u32, u32, u32) asm("func_00138d60");
 void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
 // Tz::MenuCursor::Create
-void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
-void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 a2, u32 a3, u32 sprA, u32 t1, u32 t2, s32 t3, u32 st) {
-    u32 x = func_0023c4b8(func_0023f1b0(sprA), a2);
-    u32 y = func_00236ca8(func_0023f1b0(sprA)->f40, a3);
+void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 spriteNo, u32 sequenceNo, u32 sprA, u32 t1, u32 t2, s32 msgId, u32 st) asm("_ZN2Tz10MenuCursor6CreateEz");
+void w80_MenuCursor_Create(U11_CurObj* c, u32 a1, u32 spriteNo, u32 sequenceNo, u32 sprA, u32 t1, u32 t2, s32 msgId, u32 st) {
+    u32 x = func_0023c4b8(func_0023f1b0(sprA), spriteNo);
+    u32 y = func_00236ca8(func_0023f1b0(sprA)->f40, sequenceNo);
     u32 z = 0;
-    if (t3 >= 0) z = func_00192048(t3);
+    if (msgId >= 0) z = func_00192048(msgId);
     func_00138d60(c, a1, x, y, t1, z, st);
     c->f392 = t2;
     c->f428 = 1;
@@ -892,10 +892,10 @@ s32 Tz__MenuUtil__GetAlignType(s32 x) {  // mod10_classify_012
 
 // 0028ddd8 (from src/tozawa/menu_util.cpp)
 namespace Tz {
-u32 MenuUtil::GetFontType(s32 a0) {
+u32 MenuUtil::GetFontType(s32 value) {
     s32 t6 = 100;
     s32 t7 = 10;
-    s32 v0 = a0 % t6;
+    s32 v0 = value % t6;
     s32 t6h = v0 % t7;
     v0 = v0 - t6h;
     v0 = v0 ^ 10;
@@ -1170,11 +1170,11 @@ u32 field56;
 };
 u32 YI__SEQUENCE__Init(...) asm("YI__SEQUENCE__Init");
 void Tz__MultiSeq__setNum(u32, u32, u32, s32) asm("Tz__MultiSeq__setNum");
-void func_0028e3b8(Obj_0028e3b8* self, u32 idx, u32 a2, u32 a3, u32 a4) asm("_ZN2Tz8MultiSeq7InitSqdEiPvPN2YI5IMAGEEi");
-void func_0028e3b8(Obj_0028e3b8* self, u32 idx, u32 a2, u32 a3, u32 a4) {
+void func_0028e3b8(Obj_0028e3b8* self, u32 idx, u32 a2, u32 a3, u32 num) asm("_ZN2Tz8MultiSeq7InitSqdEiPvPN2YI5IMAGEEi");
+void func_0028e3b8(Obj_0028e3b8* self, u32 idx, u32 a2, u32 a3, u32 num) {
     dk_obj2d_is_registered((u32)self);
     YI__SEQUENCE__Init(self->field56 + idx * 380, a2, a3);
-    Tz__MultiSeq__setNum((u32)self, idx, a4, -1);
+    Tz__MultiSeq__setNum((u32)self, idx, num, -1);
 }
 }  // namespace n0028e3b8
 
@@ -1490,12 +1490,12 @@ u8 pad1[12];
 u32 field56;
 
 };
-void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* p0, u32* p1) asm("multiseq_get_seq_active_xy_ofs");
-void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* p0, u32* p1) {
+void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* outX, u32* outY) asm("multiseq_get_seq_active_xy_ofs");
+void multiseq_get_seq_active_xy_ofs(Obj_0028ea30* self, u32 idx, u32* outX, u32* outY) {
     dk_obj2d_is_registered((u32)self);
-    func_0023a9c0(self->field56 + idx * 380, (u32)p0, (u32)p1);
-    *p0 += self->field36;
-    *p1 += self->field40;
+    func_0023a9c0(self->field56 + idx * 380, (u32)outX, (u32)outY);
+    *outX += self->field36;
+    *outY += self->field40;
 }
 }  // namespace n0028ea30
 
@@ -1537,12 +1537,12 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
-void multiseq_set_field2c(void* a0, f32 a1) asm("multiseq_set_field2c");
-void multiseq_set_field2c(void* a0, f32 a1) {
-    u8* s0 = (u8*)a0;
-    f32 f20 = a1;
-    dk_obj2d_is_registered(s0);
-    ((MultiSeq878*)s0)->field_2c = f20;
+void multiseq_set_field2c(void* multiSeqArg, f32 valueArg) asm("multiseq_set_field2c");
+void multiseq_set_field2c(void* multiSeqArg, f32 valueArg) {
+    u8* multiSeq = (u8*)multiSeqArg;
+    f32 value = valueArg;
+    dk_obj2d_is_registered(multiSeq);
+    ((MultiSeq878*)multiSeq)->field_2c = value;
 }
 }  // namespace n0028eb00
 
@@ -1572,15 +1572,15 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
-void multiseq_set_seq_field164(void* a0, s32 a1, f32 a2) asm("multiseq_set_seq_field164");
-void multiseq_set_seq_field164(void* a0, s32 a1, f32 a2) {
-    u8* s1 = (u8*)a0;
-    s32 s0 = a1;
-    f32 f20 = a2;
-    dk_obj2d_is_registered(s1);
-    s0 = s0 * 380;
-    s0 = s0 + (s32)((MultiSeq878*)s1)->seqs;
-    ((Seq878*)s0)->field_164 = f20;
+void multiseq_set_seq_field164(void* multiSeqArg, s32 index, f32 valueArg) asm("multiseq_set_seq_field164");
+void multiseq_set_seq_field164(void* multiSeqArg, s32 index, f32 valueArg) {
+    u8* multiSeq = (u8*)multiSeqArg;
+    s32 seq = index;
+    f32 value = valueArg;
+    dk_obj2d_is_registered(multiSeq);
+    seq = seq * 380;
+    seq = seq + (s32)((MultiSeq878*)multiSeq)->seqs;
+    ((Seq878*)seq)->field_164 = value;
 }
 }  // namespace n0028eb38
 

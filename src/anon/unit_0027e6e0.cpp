@@ -25,7 +25,7 @@
 
 // 0027e6e0 (was src/tozawa/simple_stat.cpp)
 namespace Tz { // method 0027e6e0
-extern u32 D_0035f244 asm("D_0035f244");
+extern u32 simple_stat_sprite asm("simple_stat_sprite");
 extern s8 D_0035f24c asm("D_0035f24c");
 extern u8 D_00374050 asm("D_00374050");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
@@ -33,16 +33,16 @@ u32 func_0028dac8(...) asm("func_0028dac8");
 /*TARGET 0027e6e0*/
 void SimpleStat_FadeOut() asm("_Z13func_0027e6e0v");
 void SimpleStat_FadeOut() {
-    if (dk_obj2d_is_registered(D_0035f244) == 0) {
+    if (dk_obj2d_is_registered(simple_stat_sprite) == 0) {
         return;
     }
     s32 i = (s32)D_0035f24c;
     u32 ptab = (u32)&D_00374050 + i * 6;
     s16 target = ((SimpleStatEnt*)ptab)->field_2;
-    if (dk_obj2d_is_registered(D_0035f244) == 0) {
+    if (dk_obj2d_is_registered(simple_stat_sprite) == 0) {
         return;
     }
-    u32 p = D_0035f244;
+    u32 p = simple_stat_sprite;
     if ((u32)((DkSprite*)p)->anim == (u32)(s32)target) {
         return;
     }
@@ -54,7 +54,7 @@ void SimpleStat_FadeOut() {
 namespace n0027e770 {
 // ---- 0027e770
 typedef void (*VFn10)(u8*);
-extern u8* D_0035f244 asm("D_0035f244");
+extern u8* simple_stat_sprite asm("simple_stat_sprite");
 extern u8* simple_stat_work asm("simple_stat_work");
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
@@ -64,7 +64,7 @@ void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
 void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
 void Tz__SimpleStat__Leave(void) {
     s32 g, j, off;
-    if (dk_obj2d_is_registered(D_0035f244)) vstop(D_0035f244);
+    if (dk_obj2d_is_registered(simple_stat_sprite)) vstop(simple_stat_sprite);
     for (g = 0; g < 4; g++) {
         if (dk_obj2d_is_registered(simple_stat_work + g * 5116)) func_00139510(simple_stat_work + g * 5116);
         if (dk_obj2d_is_registered(simple_stat_work + g * 5116 + 436)) func_00139510(simple_stat_work + g * 5116 + 436);

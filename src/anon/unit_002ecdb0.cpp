@@ -1182,7 +1182,7 @@ void menu__Widget__drawAll(Node2ee0* n, Pos2ee0 pos, Col2ee0 col)
 // 002ee220 (was src/anon/batch_wcx.cpp)
 namespace n002ee220 {
 typedef void (*VFn)(u8*);
-extern HT D_01e2c080 asm("D_01e2c080");
+extern HT menu_window_list asm("menu_window_list");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u32 D_003637f8 asm("D_003637f8");
 void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
@@ -1202,13 +1202,13 @@ void menu__Window__Window(u8* p)
         (**(VFn**)o)(o);
         D_003637f8 = func_00102788(((MenuMode*)o)->field_4, 0, 2000, func_002ee498);
     }
-    if (!D_01e2c080.head) {
-        D_01e2c080.tail = p;
-        D_01e2c080.head = p;
+    if (!menu_window_list.head) {
+        menu_window_list.tail = p;
+        menu_window_list.head = p;
         ((MenuWidget*)p)->next = 0;
     } else {
-        ((MenuWidget*)p)->next = (MenuWidget*)D_01e2c080.head;
-        D_01e2c080.head = p;
+        ((MenuWidget*)p)->next = (MenuWidget*)menu_window_list.head;
+        menu_window_list.head = p;
     }
 }
 }  // namespace n002ee220
@@ -1216,7 +1216,7 @@ void menu__Window__Window(u8* p)
 // 002ee2d0 (was gap)
 namespace n002ee2d0 {
 typedef void (*VFn)(u8*);
-extern HT D_01e2c080 asm("D_01e2c080");
+extern HT menu_window_list asm("menu_window_list");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u32 D_003637f8 asm("D_003637f8");
 void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
@@ -1236,13 +1236,13 @@ void gap_002ee2d0(u8* p)
         (**(VFn**)o)(o);
         D_003637f8 = func_00102788(((MenuMode*)o)->field_4, 0, 2000, func_002ee498);
     }
-    if (!D_01e2c080.head) {
-        D_01e2c080.tail = p;
-        D_01e2c080.head = p;
+    if (!menu_window_list.head) {
+        menu_window_list.tail = p;
+        menu_window_list.head = p;
         ((MenuWidget*)p)->next = 0;
     } else {
-        ((MenuWidget*)p)->next = (MenuWidget*)D_01e2c080.head;
-        D_01e2c080.head = p;
+        ((MenuWidget*)p)->next = (MenuWidget*)menu_window_list.head;
+        menu_window_list.head = p;
     }
 }
 }  // namespace n002ee2d0
@@ -1251,7 +1251,7 @@ void gap_002ee2d0(u8* p)
 namespace n002ee380 {
 typedef struct W1767Node { void* vt; u8 pad[0x1c]; struct W1767Node* next; } W1767Node;
 typedef struct W1767List { W1767Node* head; W1767Node* tail; } W1767List;
-extern W1767List D_01e2c080 asm("D_01e2c080");
+extern W1767List menu_window_list asm("menu_window_list");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 /*TARGET 002ee380*/
@@ -1264,16 +1264,16 @@ void menu__Window__dtor(W1767Node* n) {
     W1767Node* prev;
     W1767Node* c;
     n->vt = menu_window_vtable;
-    c = D_01e2c080.head;
+    c = menu_window_list.head;
     if (n == c) {
-        D_01e2c080.head = n->next;
+        menu_window_list.head = n->next;
         prev = 0;
     } else {
         prev = c;
         while (prev->next != n) prev = prev->next;
         prev->next = n->next;
     }
-    if (n == D_01e2c080.tail) D_01e2c080.tail = prev;
+    if (n == menu_window_list.tail) menu_window_list.tail = prev;
     n->next = 0;
     n->vt = menu_widget_vtable;
 }
@@ -1282,32 +1282,32 @@ void menu__Window__dtor(W1767Node* n) {
 // 002ee400 (was gap)
 namespace n002ee400 {
 // destructor twin of 0x2ee448 without the base destructor call
-extern u8 D_01e2c080[] asm("D_01e2c080");
+extern u8 menu_window_list[] asm("menu_window_list");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 void list_unlink_off32(void*, void*) asm("list_unlink_off32");
 void gap_002ee400(void** p) asm("gap_002ee400");
 void gap_002ee400(void** p) {
     *(u32*)p = (u32)menu_window_vtable;
-    list_unlink_off32(D_01e2c080, p);
+    list_unlink_off32(menu_window_list, p);
     *p = menu_widget_vtable;
 }
 }  // namespace n002ee400
 
 // 002ee448 (was src/anon/batch_w54.cpp)
 namespace n002ee448 {
-extern u8 D_01e2c080[] asm("D_01e2c080");
+extern u8 menu_window_list[] asm("menu_window_list");
 extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 void list_unlink_off32(void*, void*) asm("list_unlink_off32");
 void func_00106420(void*) asm("func_00106420");
 /*TARGET 002ee448*/
-// destructor: unregister from the list at D_01e2c080, then the base destructor
+// destructor: unregister from the list at menu_window_list, then the base destructor
 void menu__Window__dtor_delete(void** p) asm("menu__Window__dtor_delete");
-// destructor: unregister from the list at D_01e2c080, then the base destructor
+// destructor: unregister from the list at menu_window_list, then the base destructor
 void menu__Window__dtor_delete(void** p) {
     *(u32*)p = (u32)menu_window_vtable;
-    list_unlink_off32(D_01e2c080, p);
+    list_unlink_off32(menu_window_list, p);
     *p = menu_widget_vtable;
     func_00106420(p);
 }
@@ -1317,7 +1317,7 @@ void menu__Window__dtor_delete(void** p) {
 namespace n002ee0b0 {
 // per-frame task (registered by 0x2ee220): draw the widget tree, or stop when it is empty
 struct List498 { Node2ee0* head; Node2ee0* tail; };
-extern List498 D_01e2c080_498 asm("D_01e2c080");
+extern List498 D_01e2c080_498 asm("menu_window_list");
 extern u32 D_003637f8_498 asm("D_003637f8");
 void func_001024a8_498(void*) asm("TASK__kill");
 u8* func_002ee840_498() asm("menu__Mode__get");
@@ -1376,12 +1376,12 @@ u32 func_002ee530(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002ee540 (was src/anon/batch_w1669.cpp)
 namespace n002ee540 {
 struct W1669Pair { u32 a, b; };
-extern W1669Pair D_01e2c080 asm("D_01e2c080");
+extern W1669Pair menu_window_list asm("menu_window_list");
 void menu_window_list_static_init(u32 a0, u32 a1, u32, u32) asm("_Z28menu_window_list_static_initjjjj");
 /*TARGET 002ee540*/
 void menu_window_list_static_init(u32 a0, u32 a1, u32, u32) asm("_Z28menu_window_list_static_initjjjj");
 void menu_window_list_static_init(u32 a0, u32 a1, u32, u32) {
-    if (a1 == 0xffff && a0 == 1) { D_01e2c080.b = 0; D_01e2c080.a = 0; }
+    if (a1 == 0xffff && a0 == 1) { menu_window_list.b = 0; menu_window_list.a = 0; }
 }
 }  // namespace n002ee540
 

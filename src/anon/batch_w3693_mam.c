@@ -6,7 +6,7 @@ typedef struct Ent { char* name; s32 val; } Ent;
 typedef struct Cur { s8 a, b; } Cur;
 extern Cur* m_card_info;
 extern Rec* D_0035ec9c;
-extern char* D_0035ec88;
+extern char* mcard_fname_buf;
 extern char D_003716e0[];
 extern char D_003716e8[];
 extern Ent D_01dae688[];
@@ -28,7 +28,7 @@ s32 Tz__MCard__ChkFileSize(s32 mode)
         if (strcmp(r->name, D_003716e0) && strcmp(r->name, D_003716e8)) {
             Ent* e = D_01dae688;
             sum += round_up_1024(r->val);
-            if (strcmp(r->name, D_0035ec88) == 0) {
+            if (strcmp(r->name, mcard_fname_buf) == 0) {
                 if (mode == 0) {
                     { s32 rv = r->val; while (0); /* empty loop: its notes keep r->val loaded before e[2].val, as the original */ if (__builtin_expect(rv >= e[2].val, 0)) cnt++; }
                 } else if (r->val == D2_01dae688[2].val) cnt++;

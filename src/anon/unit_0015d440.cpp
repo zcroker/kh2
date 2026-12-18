@@ -23,7 +23,7 @@ public:
 }  // namespace YI
 
 YI::IMAGE D_0034af40;
-YI::SEQUENCE D_0034b0e0;
+YI::SEQUENCE dk_keyhole_jump_effect_seq;
 
 extern "C" {
 void to_236830(void*);  // to_236830
@@ -64,19 +64,19 @@ void dk__KeyHoleJumpEffect__out(void) {
     dk__JumpEffect__outInit();
     TASK_MANAGER__create_thread(((FieldModeV*)c8006_getFieldMode())->f_4, 0, 0x1d4c0, (void (*)())func_0015d4e8, 0x1000);
     YI__IMAGE__Init(&D_0034af40, c8006_getImd(2));
-    YI__SEQUENCE__Init(&D_0034b0e0, c8006_getSqd(2), &D_0034af40);
-    c8006_239bf8(&D_0034b0e0, 1);
+    YI__SEQUENCE__Init(&dk_keyhole_jump_effect_seq, c8006_getSqd(2), &D_0034af40);
+    c8006_239bf8(&dk_keyhole_jump_effect_seq, 1);
 }
 
 void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
     if (!dk__JumpEffect__outIsExist(a0)) { TASK__kill(a0); func_0013f048(); }
     to_236830(&D_0034af40);
-    if (!(u8)func_00239d30(&D_0034b0e0, D_0034b0e0.loop) && !func_00239d10(&D_0034b0e0)
+    if (!(u8)func_00239d30(&dk_keyhole_jump_effect_seq, dk_keyhole_jump_effect_seq.loop) && !func_00239d10(&dk_keyhole_jump_effect_seq)
         && !((FieldV*)func_0014aba8())->f_fc) { TASK__kill(a0); func_0013f048(); }
-    YI__SEQUENCE__Control(&D_0034b0e0);
-    D_0034b0e0.f148 = 0;
-    D_0034b0e0.f14c = 0;
-    YI__SEQUENCE__Draw(&D_0034b0e0);
+    YI__SEQUENCE__Control(&dk_keyhole_jump_effect_seq);
+    dk_keyhole_jump_effect_seq.f148 = 0;
+    dk_keyhole_jump_effect_seq.f14c = 0;
+    YI__SEQUENCE__Draw(&dk_keyhole_jump_effect_seq);
 }
 
 void dk__KeyHoleJumpEffect__in(void) {
@@ -84,8 +84,8 @@ void dk__KeyHoleJumpEffect__in(void) {
     c8006_create_task(*(void**)((u8*)c8006_getFieldMode() + 4), 1, 0x1D4C0, (void*)dk__KeyHoleJumpEffect__jumpEffectIn_task);
     dk__Fade__fadeIn(c8006_getAllFade(), 1, 0);
     YI__IMAGE__Init(&D_0034af40, c8006_getImd(2));
-    YI__SEQUENCE__Init(&D_0034b0e0, c8006_getSqd(2), &D_0034af40);
-    c8006_239bf8(&D_0034b0e0, 0);
+    YI__SEQUENCE__Init(&dk_keyhole_jump_effect_seq, c8006_getSqd(2), &D_0034af40);
+    c8006_239bf8(&dk_keyhole_jump_effect_seq, 0);
 }
 
 }

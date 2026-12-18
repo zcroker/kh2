@@ -286,8 +286,8 @@ void kn__Stitch__Stitch(u8* p) {
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((KnStitch*)p)->vec_640) : "memory");
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((KnStitch*)p)->vec_650) : "memory");
     ((KnStitch*)p)->vec_640[2] = ((KnStitch*)p)->vec_650[2] = 1024.0f;
-    ((KnStitch*)p)->field_628 = 15.0f;
-    ((KnStitch*)p)->field_62c = 0.19634954631328583f;
+    ((KnStitch*)p)->move_speed = 15.0f;
+    ((KnStitch*)p)->turn_speed = 0.19634954631328583f;
     fmatrix_set_identity(((KnStitch*)p)->mtx_6c0);
     for (s32 i = 0; i < 24; i++) entry64_clear_fields(p, i);  // entry64_clear_fields
     ((KnStitch*)p)->handle_620 = 0;

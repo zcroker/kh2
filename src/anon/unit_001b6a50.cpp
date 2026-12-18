@@ -192,7 +192,7 @@ void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 // to_1025f8
 void YS__CHANGEFORM__End(void) {
     if (D_00351184) {
-        to_1025f8(D_00351214, D_00351184->field_18);  // to_1025f8
+        to_1025f8(D_00351214, D_00351184->task);  // to_1025f8
         D_00351184 = 0;
     }
 }

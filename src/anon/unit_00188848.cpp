@@ -430,13 +430,13 @@ u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1, u32, u32) {
 
 // ---- 00189228 from src/anon/batch_w8.cpp
 namespace n00189228 {
-struct RcCountV { u8 pad_0[8]; u16 f_8; };
+struct RcCountV { u8 pad_0[8]; u16 rccount; };
 void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) asm("YS__SAVERAM_BATTLE__inc_rccount");
 void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) {
     // Obj18::rccount[i] (0x1458); a field access folds the two adds and no longer matches.
     u8* q = (u8*)(i * 2) + (u32)p;
     q += 0x1450;
-    if (((RcCountV*)q)->f_8 < 999) ((RcCountV*)q)->f_8 += 1;
+    if (((RcCountV*)q)->rccount < 999) ((RcCountV*)q)->rccount += 1;
 }
 }  // namespace n00189228
 
@@ -450,11 +450,11 @@ void YS__ANMATR__Reset(u32 a0) {
     YsAnmatr* m = (YsAnmatr*)s0;
     YS__COLLISION_FLAG__clear((u32)m->obj->collision_flag_474);
     RECOM_FLAG_clear_0019f578((u32)m->obj->recom_flag_3b4);
-    YsAnmObj* t6 = m->obj;
+    YsAnmObj* obj = m->obj;
     m->field_f8 = 0;
-    u32 t7 = t6->flags_588;
+    u32 t7 = obj->flags_588;
     if ((t7 & 2) != 0) {
-        u32* t5 = t6->field_abc;
+        u32* t5 = obj->field_abc;
         t5[1] = 0;
         t5[2] = 0;
     }

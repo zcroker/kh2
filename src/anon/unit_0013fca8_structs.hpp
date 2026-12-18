@@ -26,7 +26,7 @@ struct ObjCamData {
     u8 pad_0x28[0x8];
     f32 default_fov;               // 0x30 set from preset_fov by dk__ObjCamera__setDefaultFovRoll
     f32 default_roll;               // 0x34 set from preset_roll by dk__ObjCamera__setDefaultFovRoll
-    u8 field_38;                // 0x38 set by func_00140f10, consumed by func_00140f30
+    u8 warp_request;                // 0x38 set by func_00140f10, consumed by func_00140f30
     u8 home_request;            // 0x39 set by setHome, consumed by dk__ObjCamera__checkHomeRequest
     u8 auto_camera;                // 0x3a auto camera enabled when 1
     u8 field_3b;                // 0x3b cleared by dk__ObjCamera__clearState and reset
@@ -57,7 +57,7 @@ U13FCA8_CHECK(ObjCamData, at, 0x10);
 U13FCA8_CHECK(ObjCamData, fov, 0x20);
 U13FCA8_CHECK(ObjCamData, default_fov, 0x30);
 U13FCA8_CHECK(ObjCamData, default_roll, 0x34);
-U13FCA8_CHECK(ObjCamData, field_38, 0x38);
+U13FCA8_CHECK(ObjCamData, warp_request, 0x38);
 U13FCA8_CHECK(ObjCamData, field_3b, 0x3b);
 U13FCA8_CHECK(ObjCamData, home_request, 0x39);
 U13FCA8_CHECK(ObjCamData, auto_camera, 0x3a);

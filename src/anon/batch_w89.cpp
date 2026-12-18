@@ -219,7 +219,7 @@ struct VObj { void (**vt)(VObj*); };
 extern "C" {
 extern VObj* heco_layout;
 extern VObj* D_0035ed2c;
-extern VObj* D_0035ed30;
+extern VObj* heco_item_info_layout;
 extern void* heco_top_sel;
 extern void* heco_sel;
 s32 dk_obj2d_is_registered(void*);
@@ -237,9 +237,9 @@ void Tz__HECO__LeaveAll(void);  // 0x00245ce8: definition moved into src/anon/un
 namespace n0024fd28 {
 struct Tbl6 { s16 a, b, c; };
 extern "C" {
-extern void* D_0035ee3c;
+extern void* lmmu_layout;
 extern void* lmmu_top_sel;
-extern void* D_0035ee44;
+extern void* lmmu_item_info_layout;
 extern void* D_0035ee40;
 extern Tbl6 D_00372448[];
 s32 dk_obj2d_is_registered(void*);
@@ -255,7 +255,7 @@ void Tz__LMMU__LoopAll(void);  // 0x0024fd28: definition moved into src/anon/uni
 // ---- 00252d88
 namespace n00252d88 {
 extern "C" {
-extern void* D_0035eea4;
+extern void* alca_layout;
 extern s16* D_0035ee90[3];
 s32 dk_obj2d_is_registered(void*);
 s32 func_0023f0c0(void*);

@@ -7,6 +7,6 @@
 // YS::SORA: a YS::PLAYER plus its own fields.
 struct YsSoraObj1d1 {
     YsPlayerObj base;       // 0x000
-    u32 field_b68;          // 0xb68 effect from ryj::PAX::start (summon_invoke)
+    u32 summon_effect;          // 0xb68 effect from ryj::PAX::start (summon_invoke)
 };
-typedef char check_YsSoraObj1d1_field_b68[(offsetof(YsSoraObj1d1, field_b68) == 0xb68) ? 1 : -1];
+typedef char check_YsSoraObj1d1_field_b68[(offsetof(YsSoraObj1d1, summon_effect) == 0xb68) ? 1 : -1];

@@ -464,7 +464,7 @@ void Tz__CmItem__SetupStock(void)
     s32 n = cnt ? cnt : 1;
     h = func_00256b68(1);
     s32 c = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    s32 d = func_00236ca8(((SprInfo878*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
+    s32 d = func_00236ca8(((SprInfo878*)func_0023f1b0(camp_menu_lay))->image_freeze, D_0035ef64);
     // p is reused for the half count (one pseudo for p and half gives the original registers)
     p = (u8*)(n / 2);
     p += n & 1;

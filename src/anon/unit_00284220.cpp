@@ -70,11 +70,11 @@ struct Obj444 : MenuObj { u8 b[444]; Obj444() { func_0028d140(this); } };
 
 extern s32 D_0035f2c0 asm("D_0035f2c0");
 extern Lay28* D_0035f2c4 asm("D_0035f2c4");
-extern s32 D_0035f2c8 asm("D_0035f2c8");
+extern s32 ending_layout asm("ending_layout");
 extern Lay8360* ending_work asm("ending_work");
 extern u8 D_0035f2d0 asm("D_0035f2d0");
 extern s32 D_0035f2d4 asm("D_0035f2d4");
-extern Seq436* D_0035f2d8 asm("D_0035f2d8");
+extern Seq436* ending_win_msg asm("ending_win_msg");
 extern Obj56* ending_sel asm("ending_sel");
 extern Obj444* D_0035f2e0 asm("D_0035f2e0");
 
@@ -89,10 +89,10 @@ void func_00284088(void) {
         TITLE__SetFindClearKH2(1);
     }
     D_0035f2c4 = new (func_00103570()) Lay28;
-    D_0035f2c8 = 0;
+    ending_layout = 0;
     ending_work = new (func_00103570()) Lay8360;
     D_0035f2d0 = 0;
-    D_0035f2d8 = new Seq436;
+    ending_win_msg = new Seq436;
     ending_sel = new Obj56(2, 0);
     D_0035f2e0 = new Obj444;
     D_0035f2d4 = 0;
@@ -112,10 +112,10 @@ typedef struct W1572_VObj
   W1572_VFn *vt;
 } W1572_VObj;
 extern W1572_VObj *D_0035f2c4 asm("D_0035f2c4");
-extern W1572_VObj *D_0035f2c8 asm("D_0035f2c8");
+extern W1572_VObj *ending_layout asm("ending_layout");
 extern u8 *ending_work asm("ending_work");
 extern s32 D_0035f2d4 asm("D_0035f2d4");
-extern W1572_VObj *D_0035f2d8 asm("D_0035f2d8");
+extern W1572_VObj *ending_win_msg asm("ending_win_msg");
 extern s32 ending_sel asm("ending_sel");
 extern W1572_VObj *D_0035f2e0 asm("D_0035f2e0");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
@@ -152,10 +152,10 @@ void func_00284220(void)
     D_0035f2c4->vt[1](D_0035f2c4);
     D_0035f2c4 = 0;
   }
-  if (D_0035f2c8)
+  if (ending_layout)
   {
-    D_0035f2c8->vt[4](D_0035f2c8);
-    D_0035f2c8 = 0;
+    ending_layout->vt[4](ending_layout);
+    ending_layout = 0;
   }
   o = ending_work;
   if (o)
@@ -197,10 +197,10 @@ void func_00284220(void)
     func_00106420(o);
     ending_work = 0;
   }
-  if (D_0035f2d8)
+  if (ending_win_msg)
   {
-    D_0035f2d8->vt[4](D_0035f2d8);
-    D_0035f2d8 = 0;
+    ending_win_msg->vt[4](ending_win_msg);
+    ending_win_msg = 0;
   }
   h = ending_sel;
   if (h)
@@ -234,9 +234,9 @@ void ending_leave_all_if_exist(void) {
 namespace n002843e8 {
 typedef void (*VF269)(u8*);
 #define VCALL269(p) ((*(VF269*)(*(u8**)(p) + 20))(p))
-extern u8* D_0035f2c8 asm("D_0035f2c8");
+extern u8* ending_layout asm("ending_layout");
 extern u8* ending_work asm("ending_work");
-extern u8* D_0035f2d8 asm("D_0035f2d8");
+extern u8* ending_win_msg asm("ending_win_msg");
 extern u8* ending_sel asm("ending_sel");
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00139510(u8*) asm("func_00139510");
@@ -246,14 +246,14 @@ void func_0028abe0(u8*) asm("func_0028abe0");
 void Tz__Ending__LeaveAll(void) asm("Tz__Ending__LeaveAll");
 void Tz__Ending__LeaveAll(void) {
     s32 i;
-    if (dk_obj2d_is_registered(D_0035f2c8)) VCALL269(D_0035f2c8);
+    if (dk_obj2d_is_registered(ending_layout)) VCALL269(ending_layout);
     if (dk_obj2d_is_registered(ending_work)) func_00139510(ending_work);
     if (dk_obj2d_is_registered(ending_work + 436)) func_00139510(ending_work + 436);
     for (i = 0; i < 8; i++) {
         if (dk_obj2d_is_registered(ending_work + i * 436 + 872)) VCALL269(ending_work + i * 436 + 872);
         if (dk_obj2d_is_registered(ending_work + i * 436 + 4360)) VCALL269(ending_work + i * 436 + 4360);
     }
-    if (dk_obj2d_is_registered(D_0035f2d8)) VCALL269(D_0035f2d8);
+    if (dk_obj2d_is_registered(ending_win_msg)) VCALL269(ending_win_msg);
     if (func_0028acc8(ending_sel)) func_0028abe0(ending_sel);
 }
 }  // namespace n002843e8
@@ -262,16 +262,16 @@ void Tz__Ending__LeaveAll(void) {
 namespace n00284538 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
-extern u8* D_0035f2c8 asm("D_0035f2c8");
+extern u8* ending_layout asm("ending_layout");
 extern u8* ending_work asm("ending_work");
-extern u8* D_0035f2d8 asm("D_0035f2d8");
+extern u8* ending_win_msg asm("ending_win_msg");
 extern u8* ending_sel asm("ending_sel");
 typedef void (*VFn284)(u8*);
 #define VCALL20(o) (*(VFn284*)(*(u8**)(o) + 20))(o)
 /*TARGET 00284538*/
 s32 Tz__Ending__isExistAll(void) asm("Tz__Ending__isExistAll");
 s32 Tz__Ending__isExistAll(void) {
-    s32 r = dk_obj2d_is_registered(D_0035f2c8);
+    s32 r = dk_obj2d_is_registered(ending_layout);
     if (r) goto out;
     r = dk_obj2d_is_registered(ending_work);
     if (r) goto out;
@@ -282,7 +282,7 @@ s32 Tz__Ending__isExistAll(void) {
         if (dk_obj2d_is_registered(ending_work + i * 436 + 4360)) VCALL20(ending_work + i * 436 + 4360);
     }
     if (r) goto out;
-    r = dk_obj2d_is_registered(D_0035f2d8);
+    r = dk_obj2d_is_registered(ending_win_msg);
     if (r) goto out;
     r = func_0028acc8(ending_sel);
 out:
@@ -294,7 +294,7 @@ out:
 namespace n00284650 {
 struct Item { u8 p[436]; };
 struct Tri { s8 a, b, anim; };
-extern void* D_0035f2c8 asm("D_0035f2c8");
+extern void* ending_layout asm("ending_layout");
 extern Item* ending_work asm("ending_work");
 extern Tri D_00374360[] asm("D_00374360");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -305,8 +305,8 @@ void func_00138c10(void*, s32) asm("func_00138c10");
 void Tz__Ending__LoopAll(void) asm("Tz__Ending__LoopAll");
 void Tz__Ending__LoopAll(void)
 {
-    dk_obj2d_is_registered(D_0035f2c8);
-    func_0023f070(D_0035f2c8, D_00374360[func_002854c0()].anim, -1);
+    dk_obj2d_is_registered(ending_layout);
+    func_0023f070(ending_layout, D_00374360[func_002854c0()].anim, -1);
     dk_obj2d_is_registered(&ending_work[0]);
     func_00138c10(&ending_work[0], 2);
     dk_obj2d_is_registered(&ending_work[1]);
@@ -377,7 +377,7 @@ struct W1715_Pos { s8 x; s8 pad; s8 y; };
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern void* D_0035f2c4 asm("D_0035f2c4");
-extern u8* D_0035f2c8 asm("D_0035f2c8");
+extern u8* ending_layout asm("ending_layout");
 extern W1715_Menu* ending_work asm("ending_work");
 extern u8 D_0035f2d0 asm("D_0035f2d0");
 extern W1715_Pos D_00374360[] asm("D_00374360");
@@ -434,15 +434,15 @@ void Tz__Ending__Setup(void)
     *(u8**)o = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);
     YI__LAYOUT__LAYOUT(o + 48);
-    D_0035f2c8 = o;
+    ending_layout = o;
     best = func_002854c0();
     s32 a = func_0023f948(D_0035f2c4, 0);
     s32 b = func_0023f908(D_0035f2c4, 0);
-    Tz__MenuUtil__CreateLay(D_0035f2c8, 30002, 0, 0, D_00374360[best].x, D_00374360[best].y, a, b, 0);
-    Tz__Layout__SetImageCache(D_0035f2c8);
+    Tz__MenuUtil__CreateLay(ending_layout, 30002, 0, 0, D_00374360[best].x, D_00374360[best].y, a, b, 0);
+    Tz__Layout__SetImageCache(ending_layout);
 
     W1715_Sprite* s = &ending_work->title;
-    func_0028d980(s, 30011, 1, 1, D_0035f2c8, 1, 2, -1, 0);
+    func_0028d980(s, 30011, 1, 1, ending_layout, 1, 2, -1, 0);
     func_00139620(s);
     func_001395f8(s);
     s->mode = 2;
@@ -451,7 +451,7 @@ void Tz__Ending__Setup(void)
     W1715_SetFlag(&s->sub);
 
     s = &ending_work->frame;
-    func_0028d980(s, 30011, 1, 1, D_0035f2c8, 7, 8, -1, 0);
+    func_0028d980(s, 30011, 1, 1, ending_layout, 7, 8, -1, 0);
     func_00139620(s);
     func_001395f8(s);
     s->mode = 2;
@@ -464,7 +464,7 @@ void Tz__Ending__Setup(void)
     off = 0;
     for (i = 0; i < 8; i++) {
         s = (W1715_Sprite*)((u8*)ending_work->icon + off);
-        func_0028d980(s, 30011, 1, 1, D_0035f2c8, 4, 5, -1, 0);
+        func_0028d980(s, 30011, 1, 1, ending_layout, 4, 5, -1, 0);
         s32 h = func_0023aa78(&s->sub);
         s32 x = func_0023aa18(&s->sub);
         s32 y = func_0023aa38(&s->sub);
@@ -476,7 +476,7 @@ void Tz__Ending__Setup(void)
         W1715_SetFlag(&s->sub);
 
         s = (W1715_Sprite*)((u8*)ending_work->label + off);
-        func_0028d980(s, 30012, 1, 1, D_0035f2c8, 10, -1, -1, 0);
+        func_0028d980(s, 30012, 1, 1, ending_layout, 10, -1, -1, 0);
         func_0028dcc0(s, (W1715_Sprite*)((u8*)ending_work->icon + off));
         off += sizeof(W1715_Sprite);
         func_00139620(s);

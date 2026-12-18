@@ -335,23 +335,23 @@ void YS__EVENT__phase_fadeout(Obj14* o) {
 namespace n00197280 {
 void func_00197280(u32 a0) asm("_Z13func_00197280j");
 void func_00197280(u32 a0) {
-    u32 s0 = a0;
+    u32 event = a0;
     if (YS__CACHE_BUFF__IsFlushing(a0) != 0) {
-        ((YsEvent*)s0)->field_34 = 1;
+        ((YsEvent*)event)->field_34 = 1;
         return;
     }
-    u32 t = (u32)((YsEvent*)s0)->info;
+    u32 t = (u32)((YsEvent*)event)->info;
     u32 f = (u32)((YsEventInfo*)t)->bits;
     if ((u8)((f >> 1) & 1) == 0) {
-        if (YS__EVENT__phase_wait_fade(s0) != 0) {
-            ((YsEvent*)s0)->field_34 = 1;
+        if (YS__EVENT__phase_wait_fade(event) != 0) {
+            ((YsEvent*)event)->field_34 = 1;
             return;
         }
     }
     func_00197738();
     func_002bc798();
     sound_event_mode_on();
-    YS__EVENT__set_phase(s0, 2, 3, 0.0f);
+    YS__EVENT__set_phase(event, 2, 3, 0.0f);
 }
 }  // namespace n00197280
 
@@ -942,13 +942,13 @@ extern u32 ys_event_current asm("ys_event_current");
 u32 YS__EVENT__IsScene(void) {
     u32 t6 = 0u;
     u32 t7 = ys_event_current;
-    u32 v0 = 0u;
+    u32 result = 0u;
     if (t7 != 0u) {
         u32 p = *(u32*)((u32)t7 + (s32)(60));
         t6 = (u32)(*(u16*)((u32)p + (s32)(2)));
-        v0 = (u32)(t6 & 0x0001u);
+        result = (u32)(t6 & 0x0001u);
     }
-    return v0;
+    return result;
 }
 }  // namespace n00197e40
 

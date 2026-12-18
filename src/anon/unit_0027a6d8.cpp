@@ -157,7 +157,7 @@ namespace n0027a990 {
 /*TARGET 0027a990*/
 u32 func_0027a990() asm("_Z13func_0027a990v");
 u32 func_0027a990() {
-    u32 s0 = func_00257770();
+    u32 sprite = func_00257770();
     s32 s1 = 231;
 
     u32 mode = func_00287bc0();
@@ -166,10 +166,10 @@ u32 func_0027a990() {
         s1 = D_00373e30[i * 3 + 2];
     }
 
-    if (dk_obj2d_is_registered(s0) == 0) {
+    if (dk_obj2d_is_registered(sprite) == 0) {
         return 0;
     }
-    return (u32)((u32)((DkSprite*)s0)->anim == (u32)s1);
+    return (u32)((u32)((DkSprite*)sprite)->anim == (u32)s1);
 }
 }  // namespace n0027a990
 
@@ -204,11 +204,11 @@ u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 0027aa78*/
 u32 CmAbility_isWorldLK() asm("_Z13func_0027aa78v");
 u32 CmAbility_isWorldLK() {
-    u32 r2 = getSaveRam();
-    r2 = (u32)(((SaveRamV*)r2)->f_c);
-    r2 = (u32)(r2 ^ 0x000au);
-    r2 = ((u32)r2 < 0x00000001u);
-    return r2;
+    u32 saveRam = getSaveRam();
+    saveRam = (u32)(((SaveRamV*)saveRam)->f_c);
+    saveRam = (u32)(saveRam ^ 0x000au);
+    saveRam = ((u32)saveRam < 0x00000001u);
+    return saveRam;
 }
 }  // Tz
 
@@ -888,9 +888,9 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
         } else {
             v = Tz__Select__GetPtr2Idx(camp_menu_list_sel, o);
             if (v == 0) return;
-            s32 p15 = GetSelectPos(15);
+            s32 selectPos = GetSelectPos(15);
             s32 z = Tz__CmAbility__Cur2AbiltyType();
-            cmability_split_type_index(p15, &r0, &r1);
+            cmability_split_type_index(selectPos, &r0, &r1);
             s32 p16 = GetSelectPos(16);
             s8 col = ((u8*)cm_ability_work + p16 * 8)[16];
             if (r0 != 0) return;
@@ -1222,11 +1222,11 @@ u32 cmability_get_item_entry(u32) asm("cmability_get_item_entry");
 /*TARGET 0027c3b8*/
 u32 CmAbility_GetItemTbl(s32 index) asm("_Z13func_0027c3b8i");
 u32 CmAbility_GetItemTbl(s32 index) {
-    u32 r2 = cmability_get_item_entry((u32)index);
-    r2 = (u32)(*(u8*)((u32)r2 + (s32)(6)));
-    r2 = (u32)(r2 ^ 0x0001u);
-    r2 = ((u32)r2 < 0x00000001u);
-    return r2;
+    u32 result = cmability_get_item_entry((u32)index);
+    result = (u32)(*(u8*)((u32)result + (s32)(6)));
+    result = (u32)(result ^ 0x0001u);
+    result = ((u32)result < 0x00000001u);
+    return result;
 }
 }  // Tz
 
@@ -1316,9 +1316,9 @@ u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 0027c570*/
 u32 CmTutorial_LeaveAll() asm("_Z13func_0027c570v");
 u32 CmTutorial_LeaveAll() {
-    u32 r2 = func_00287bc0();
-    if (r2 != 36u) {
-        return r2;
+    u32 result = func_00287bc0();
+    if (result != 36u) {
+        return result;
     }
     return cmconfig_leave_list();
 }

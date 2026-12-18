@@ -212,17 +212,17 @@ void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) asm("_Z29YS__WORLDFLAG__set_s
 // 001b8718: static initialiser, now made by gcc in src/anon/unit_001b82d8.cpp
 
 void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) {
-    u32 s1 = 0;
-    u32 s2 = a0;
-    u32 s3 = a1;
+    u32 index = 0;
+    u32 cmd = a0;
+    u32 state = a1;
     if (((n001b89d0::Cmd_b*)a0)->n != 0) {
-        u32 s0 = a0 + 4;
+        u32 entry = a0 + 4;
         do {
-            u32 v0 = table_entry_ptr_b(((n001b89d0::Ent_b*)s0)->id);  // table_entry_ptr_b
-            s1 = s1 + 1;
-            s0 = s0 + 4;
-            flag_entry_set_state(v0, s3);
-        } while ((s32)s1 < (s32)((n001b89d0::Cmd_b*)s2)->n);
+            u32 flagEntry = table_entry_ptr_b(((n001b89d0::Ent_b*)entry)->id);  // table_entry_ptr_b
+            index = index + 1;
+            entry = entry + 4;
+            flag_entry_set_state(flagEntry, state);
+        } while ((s32)index < (s32)((n001b89d0::Cmd_b*)cmd)->n);
     }
 }
 }  // namespace n001b8bf8
@@ -231,19 +231,19 @@ void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) {
 namespace n001b8c70 {
 void YS__WORLDFLAG__CodeParser(u32 a0, u32 a1) asm("_Z25YS__WORLDFLAG__CodeParserjj");
 void YS__WORLDFLAG__CodeParser(u32 a0, u32 a1) {
-    u32 s1 = 0;
-    u32 s2 = a0;
-    u32 s3 = a1;
+    u32 index = 0;
+    u32 cmd = a0;
+    u32 value = a1;
     if (((n001b89d0::Cmd_b*)a0)->n != 0) {
-        u32 s0 = a0 + 4;
+        u32 entry = a0 + 4;
         do {
-            u32 v0 = func_001c2b58(((n001b89d0::Ent_b*)s0)->id);
-            s1 = s1 + 1;
-            ((n001b89d0::Obj_b*)v0)->b0 = (u8)s3;
-            if (!((s32)s1 < (s32)((n001b89d0::Cmd_b*)s2)->n)) {
+            u32 flagObj = func_001c2b58(((n001b89d0::Ent_b*)entry)->id);
+            index = index + 1;
+            ((n001b89d0::Obj_b*)flagObj)->b0 = (u8)value;
+            if (!((s32)index < (s32)((n001b89d0::Cmd_b*)cmd)->n)) {
                 break;
             }
-            s0 = s0 + 4;
+            entry = entry + 4;
         } while (true);
     }
 }
@@ -294,14 +294,14 @@ namespace n001b8da0 {
 void YS__WORLDFLAG__exec_updated() asm("_Z27YS__WORLDFLAG__exec_updatedv");
 void YS__WORLDFLAG__exec_updated() {
     u8 buf[256];
-    u32 s0 = 0;
-    u32 s1 = YS__WORLDFLAG__GetUpdateFlag(buf);
-    if ((s32)s1 > 0) {
+    u32 index = 0;
+    u32 updateFlag = YS__WORLDFLAG__GetUpdateFlag(buf);
+    if ((s32)updateFlag > 0) {
         do {
-            u32 v0 = YS__WORLDFLAG__Get(buf[s0]);
-            s0 = s0 + 1;
-            YS__WORLDFLAG__exec(v0, 0);
-        } while ((s32)s0 < (s32)s1);
+            u32 flag = YS__WORLDFLAG__Get(buf[index]);
+            index = index + 1;
+            YS__WORLDFLAG__exec(flag, 0);
+        } while ((s32)index < (s32)updateFlag);
     }
 }
 }  // namespace n001b8da0
@@ -478,19 +478,19 @@ s32 YS__COMMAND_ELEM__can_use(YsCommandElem* o, u8* p) {
 namespace n001b91d0 {
 u32 func_001b91d0(u32 a0, u32 a1) asm("_Z13func_001b91d0jj");
 u32 func_001b91d0(u32 a0, u32 a1) {
-    u32 s0 = a1;
-    u32 t5 = a0;
+    u32 shift = a1;
+    u32 commandElem = a0;
     YsCommandElem* e = (YsCommandElem*)a0;
-    u16 t6 = e->kind;
-    u16 t7 = e->field_0;
-    if (t7 != t6) {
-        u32 v0 = YS__COMMAND_ELEM__Get(t6);
+    u16 kind = e->kind;
+    u16 field0 = e->field_0;
+    if (field0 != kind) {
+        u32 elem = YS__COMMAND_ELEM__Get(kind);
         u32 (*rec)(u32, u32) = func_001b91d0;
-        u32 out = rec(v0, s0);
+        u32 out = rec(elem, shift);
         return out;
     }
-    s32 bits = (u32)((YsCommandElem*)t5)->bits_2c;
-    bits = bits >> s0;
+    s32 bits = (u32)((YsCommandElem*)commandElem)->bits_2c;
+    bits = bits >> shift;
     bits = bits & 1;
     u32 v = (u8)bits;
     return v;
@@ -965,28 +965,28 @@ namespace n001b9b28 {
 void func_001b9b28(u32 a0) asm("_Z13func_001b9b28j");
 // 0x001b9230: definition moved into src/anon/unit_001b87a0.cpp
 
-void func_001b9b28(u32 a0) {
-    D_00351210 = a0;
+void func_001b9b28(u32 obj) {
+    D_00351210 = obj;
 
-    if (func_0019c768(a0) == 0) {
-        if (func_001c0cd8(a0) != 0) {
-            YS__OBJ__make_matrix((u32)((U1b87a0Obj*)a0)->parent_1b87a0);
+    if (func_0019c768(obj) == 0) {
+        if (func_001c0cd8(obj) != 0) {
+            YS__OBJ__make_matrix((u32)((U1b87a0Obj*)obj)->parent_1b87a0);
         }
 
-        YS__OBJ__make_matrix(a0);
-        YS__MOTION__calc(a0 + 320, a0 + 1712);
+        YS__OBJ__make_matrix(obj);
+        YS__MOTION__calc(obj + 320, obj + 1712);
 
-        if (func_0019c470(a0) == 0) {
-            YS__OBJOCC__set_matrix(a0 + 2048, a0);
+        if (func_0019c470(obj) == 0) {
+            YS__OBJOCC__set_matrix(obj + 2048, obj);
         }
 
-        u32 t7 = ((U1b87a0Obj*)a0)->clsn_510;
+        u32 t7 = ((U1b87a0Obj*)obj)->clsn_510;
         if (t7 != 0) {
             YS__OBJCLSN__set(t7);
         }
     }
 
-    U1b87a0Obj* o = (U1b87a0Obj*)a0;
+    U1b87a0Obj* o = (U1b87a0Obj*)obj;
     o->flags_7f8 = o->flags_7f8 | 0x500;
 }
 }  // namespace n001b9b28

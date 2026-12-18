@@ -95,7 +95,7 @@ void func_002890e0(s32, s32, s32, s32, s32) asm("func_002890e0");
 void Tz__Select__SetSeqNum(s32, s32, s32, s32, s32, s32, s32) asm("Tz__Select__SetSeqNum");
 void func_0028ce38(void) asm("func_0028ce38");
 void func_0028d5d0(s32) asm("func_0028d5d0");
-extern s32 D_0035f2c8 asm("D_0035f2c8");
+extern s32 ending_layout asm("ending_layout");
 extern s32 D_0035f2e0 asm("D_0035f2e0");
 extern u8 D_00374380[] asm("D_00374380");
 /*TARGET 002851e0*/
@@ -106,10 +106,10 @@ void Tz__Ending__Draw(void) {
     if ((u32)(a - 1) >= 2) return;
     if (st == 1) {
         if (!Tz__MenuCursor__isExist(0)) {
-            Tz__MenuCursor__Create(0, 0, 0, D_0035f2c8, 8, 8);
+            Tz__MenuCursor__Create(0, 0, 0, ending_layout, 8, 8);
             Tz__MenuCursor__SetParent(0, func_002891d0(ending_sel));
             if (!func_0028d6e8(D_0035f2e0)) {
-                Tz__LightCur__Create(D_0035f2e0, 0x754A, 0, 0, D_0035f2c8, D_00374380, 0);
+                Tz__LightCur__Create(D_0035f2e0, 0x754A, 0, 0, ending_layout, D_00374380, 0);
                 Tz__LightCur__setParent(D_0035f2e0, func_002891d0(ending_sel));
             }
         }

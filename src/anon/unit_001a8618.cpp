@@ -32,27 +32,27 @@ YS_OBJ_CHECK(YsTreasureBox, field_9f8, 0x9f8);
 
 // 001a85b8: C2 constructor copy (same body as the C1 at 0x1a8618)
 namespace n001a85b8 {
-void func_001a85b8(u32 a0, u32 a1, u32 a2) asm("func_001a85b8");
-void func_001a85b8(u32 a0, u32 a1, u32 a2) {
-    YS__STDOBJ__STDOBJ_base(a0, a1, 8, a2);
-    *(u32*)a0 = (u32)&D_003509c0;
-    u32 ok = YS__STDOBJ__get_camera_data(a0, D_003509b0);
-    ((YsTreasureBox*)a0)->has_camera = (ok != 0);
-    ((YsTreasureBox*)a0)->field_9f8 = 0;
-    ((YsTreasureBox*)a0)->flags_588 |= 0x200;
+void func_001a85b8(u32 treasureBox, u32 a1, u32 a2) asm("func_001a85b8");
+void func_001a85b8(u32 treasureBox, u32 a1, u32 a2) {
+    YS__STDOBJ__STDOBJ_base(treasureBox, a1, 8, a2);
+    *(u32*)treasureBox = (u32)&D_003509c0;
+    u32 ok = YS__STDOBJ__get_camera_data(treasureBox, D_003509b0);
+    ((YsTreasureBox*)treasureBox)->has_camera = (ok != 0);
+    ((YsTreasureBox*)treasureBox)->field_9f8 = 0;
+    ((YsTreasureBox*)treasureBox)->flags_588 |= 0x200;
 }
 } // n001a85b8
 
 // 001a8618 (from src/anon/auto80_199_queue.cpp)
 namespace n001a8618 {
-void YS__TREASURE_BOX__TREASURE_BOX(u32 a0, u32 a1, u32 a2) asm("YS__TREASURE_BOX__TREASURE_BOX");
-void YS__TREASURE_BOX__TREASURE_BOX(u32 a0, u32 a1, u32 a2) {
-    YS__STDOBJ__STDOBJ_base(a0, a1, 8, a2);
-    *(u32*)a0 = (u32)&D_003509c0;
-    u32 ok = YS__STDOBJ__get_camera_data(a0, D_003509b0);
-    ((YsTreasureBox*)a0)->has_camera = (ok != 0);
-    ((YsTreasureBox*)a0)->field_9f8 = 0;
-    ((YsTreasureBox*)a0)->flags_588 |= 0x200;
+void YS__TREASURE_BOX__TREASURE_BOX(u32 treasureBox, u32 a1, u32 a2) asm("YS__TREASURE_BOX__TREASURE_BOX");
+void YS__TREASURE_BOX__TREASURE_BOX(u32 treasureBox, u32 a1, u32 a2) {
+    YS__STDOBJ__STDOBJ_base(treasureBox, a1, 8, a2);
+    *(u32*)treasureBox = (u32)&D_003509c0;
+    u32 ok = YS__STDOBJ__get_camera_data(treasureBox, D_003509b0);
+    ((YsTreasureBox*)treasureBox)->has_camera = (ok != 0);
+    ((YsTreasureBox*)treasureBox)->field_9f8 = 0;
+    ((YsTreasureBox*)treasureBox)->flags_588 |= 0x200;
 }
 } // n001a8618
 
@@ -488,10 +488,10 @@ namespace n001a9080 {
 u32 YS__MEMBER__find_index(u32, u32) asm("YS__MEMBER__find_index");
 u32 MEMBER_is_exist(const void* self, s32 index) asm("_ZNK2YS6MEMBER8is_existEi");
 u32 MEMBER_is_exist(const void* self, s32 index) {
-    u32 r2 = YS__MEMBER__find_index((u32)self, (u32)index);
-    r2 = (u32)(~(0u | r2));
-    r2 = (u32)(r2 >> 31);
-    return r2;
+    u32 result = YS__MEMBER__find_index((u32)self, (u32)index);
+    result = (u32)(~(0u | result));
+    result = (u32)(result >> 31);
+    return result;
 }
 } // n001a9080
 

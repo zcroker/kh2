@@ -180,10 +180,10 @@ u32 func_0014aba8(...) asm("func_0014aba8");
 void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) asm("_Z43dk__FadeBlackJumpEffect__jumpEffectOut_taskj");
 void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) {
     u32 s0 = a0;
-    u32 r2 = func_0014aba8();
-    u32 t7 = ((DkFade*)r2)->state;
-    t7 = (u32)(t7 ^ 4u);
-    if (t7 == 0u) {
+    u32 fade = func_0014aba8();
+    u32 state = ((DkFade*)fade)->state;
+    state = (u32)(state ^ 4u);
+    if (state == 0u) {
         TASK__kill(s0);
         func_0013f020();
         return;
@@ -199,9 +199,9 @@ u32 func_0014aba8(...) asm("func_0014aba8");
 void dk_jump_effect_wait_fade_task(u32 a0) asm("_Z29dk_jump_effect_wait_fade_taskj");
 void dk_jump_effect_wait_fade_task(u32 a0) {
     u32 s0 = a0;
-    u32 r2 = func_0014aba8();
-    u32 t7 = ((DkFade*)r2)->state;
-    if (t7 == 0u) {
+    u32 fade = func_0014aba8();
+    u32 state = ((DkFade*)fade)->state;
+    if (state == 0u) {
         TASK__kill(s0);
         func_0013f048();
         return;
@@ -215,10 +215,10 @@ u32 dk__JumpEffect__out(void) asm("_Z19dk__JumpEffect__outv");
 u32 dk__JumpEffect__out(void) {
     dk__JumpEffect__outInit();
     u32 v0 = func_00102c80();
-    u32 a0 = ((TaskMgrHolder*)v0)->task_mgr;
+    u32 task_mgr = ((TaskMgrHolder*)v0)->task_mgr;
     u32 a2 = 0x00040000;
     u32 a3 = (u32)&dk__FadeBlackJumpEffect__jumpEffectOut_task;
-    func_00102788(a0, 0, a2 | 0x93E0, a3);
+    func_00102788(task_mgr, 0, a2 | 0x93E0, a3);
     v0 = func_0014aba8();
     return func_0014aa58(v0, 15, 0);
 }
@@ -230,10 +230,10 @@ u32 dk__JumpEffect__in(void) asm("_Z18dk__JumpEffect__inv");
 u32 dk__JumpEffect__in(void) {
     func_0013f030();
     u32 v0 = func_00102c80();
-    u32 a0 = ((TaskMgrHolder*)v0)->task_mgr;
+    u32 task_mgr = ((TaskMgrHolder*)v0)->task_mgr;
     u32 a2 = 0x00040000;
     u32 a3 = (u32)&dk_jump_effect_wait_fade_task;
-    func_00102788(a0, 1, a2 | 0x93E0, a3);
+    func_00102788(task_mgr, 1, a2 | 0x93E0, a3);
     v0 = func_0014aba8();
     return dk__Fade__fadeIn(v0, 15, 0);
 }
@@ -262,9 +262,9 @@ u32 func_0014aba8(...) asm("func_0014aba8");
 void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) asm("_Z42dk__FadeBlackJumpEffect__jumpEffectIn_taskj");
 void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) {
     u32 s0 = a0;
-    u32 r2 = func_0014aba8();
-    u32 t7 = ((DkFade*)r2)->state;
-    if (t7 == 0u) {
+    u32 fade = func_0014aba8();
+    u32 state = ((DkFade*)fade)->state;
+    if (state == 0u) {
         TASK__kill(s0);
         func_0013f048();
         return;
@@ -278,10 +278,10 @@ u32 dk__FadeBlackJumpEffect__out(void) asm("_Z28dk__FadeBlackJumpEffect__outv");
 u32 dk__FadeBlackJumpEffect__out(void) {
     dk__JumpEffect__outInit();
     u32 v0 = func_00102c80();
-    u32 a0 = ((TaskMgrHolder*)v0)->task_mgr;
+    u32 task_mgr = ((TaskMgrHolder*)v0)->task_mgr;
     u32 a2 = 0x00040000;
     u32 a3 = (u32)&func_0013f2e0;
-    func_00102788(a0, 0, a2 | 0x93E0, a3);
+    func_00102788(task_mgr, 0, a2 | 0x93E0, a3);
     v0 = func_0014aba8();
     return func_0014aa58(v0, 15, 1);
 }
@@ -293,10 +293,10 @@ u32 dk__FadeBlackJumpEffect__in(void) asm("_Z27dk__FadeBlackJumpEffect__inv");
 u32 dk__FadeBlackJumpEffect__in(void) {
     func_0013f030();
     u32 v0 = func_00102c80();
-    u32 a0 = ((TaskMgrHolder*)v0)->task_mgr;
+    u32 task_mgr = ((TaskMgrHolder*)v0)->task_mgr;
     u32 a2 = 0x00040000;
     u32 a3 = (u32)&dk__FadeBlackJumpEffect__jumpEffectIn_task;
-    func_00102788(a0, 1, a2 | 0x93E0, a3);
+    func_00102788(task_mgr, 1, a2 | 0x93E0, a3);
     v0 = func_0014aba8();
     return dk__Fade__fadeIn(v0, 15, 1);
 }
@@ -362,7 +362,7 @@ void func_0013f518(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013f518");
 void func_0013f518(u32 a0, u32 a1, u32 a2, u32 a3) {
     ObjCamData* c = (ObjCamData*)a0;
     *(volatile u32*)&c->target = 0u;
-    c->field_38 = (u8)0u;
+    c->warp_request = (u8)0u;
     *(volatile u8*)&c->home_request = (u8)0u;
     c->field_3b = (u8)0u;
     *(volatile u32*)&c->preset = 0u;

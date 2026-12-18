@@ -279,13 +279,13 @@ void YS__CACHE_BUFF__WaitFlush(...) asm("YS__CACHE_BUFF__WaitFlush");
 extern void* YS_CACHE_BUFF_Alloc(char const*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 namespace worldmap {
 void Libretto::waitFlush() {
-    u8* s0 = (u8*)this;
-    u32 t7 = ((Libretto*)s0)->slot;
+    u8* libretto = (u8*)this;
+    u32 t7 = ((Libretto*)libretto)->slot;
     YS__CACHE_BUFF__WaitFlush(((U2BE020_LibrettoSlot*)t7)->field_10);
-    s8 t = *(s8*)&((Libretto*)s0)->file_name;
+    s8 t = *(s8*)&((Libretto*)libretto)->file_name;
     if (t != 0) {
-        u32 v = (u32)YS_CACHE_BUFF_Alloc((char const*)&((Libretto*)s0)->file_name, -1);
-        ((Libretto*)s0)->file_buf = v;
+        u32 v = (u32)YS_CACHE_BUFF_Alloc((char const*)&((Libretto*)libretto)->file_name, -1);
+        ((Libretto*)libretto)->file_buf = v;
     }
 }
 }  // namespace worldmap
@@ -329,12 +329,12 @@ u32 func_002be5b8() asm("_Z13func_002be5b8v");
 u32 func_002be5f8() asm("_Z13func_002be5f8v");
 u32 func_002be5f8() {
     u32 t6 = worldmap_libretto_current;
-    u32 v0 = 0;
+    u32 result = 0;
     if (t6 != 0) {
-        v0 = ((u32(*)(u32))func_002be5b8)(t6);
-        v0 = (v0 != 0);
+        result = ((u32(*)(u32))func_002be5b8)(t6);
+        result = (result != 0);
     }
-    return v0;
+    return result;
 }
 }  // namespace n002be5f8
 

@@ -193,16 +193,16 @@ void Ti__MGHachimitsu__dtor(u8* p) {
 // 002d7390 (was src/anon/auto80_199_queue.cpp)
 namespace n002d7390 {
 /*TARGET 002d7390*/
-void Ti__MGHachimitsu__dtor_delete(u32 a0) asm("_Z29Ti__MGHachimitsu__dtor_deletej");
-void Ti__MGHachimitsu__dtor_delete(u32 a0) {
-    *(u32*)a0 = (u32)&ti_mg_hachimitsu_vtable;
-    u32 s0 = (u32)((TiMgHachimitsu*)a0)->afp;
-    if (s0 != 0) {
-        Ti__Afp__dtor(s0);
-        func_00106420(s0);
+void Ti__MGHachimitsu__dtor_delete(u32 tiMgHachimitsu) asm("_Z29Ti__MGHachimitsu__dtor_deletej");
+void Ti__MGHachimitsu__dtor_delete(u32 tiMgHachimitsu) {
+    *(u32*)tiMgHachimitsu = (u32)&ti_mg_hachimitsu_vtable;
+    u32 afp = (u32)((TiMgHachimitsu*)tiMgHachimitsu)->afp;
+    if (afp != 0) {
+        Ti__Afp__dtor(afp);
+        func_00106420(afp);
     }
-    Ti__MiniGame__dtor_base(a0);
-    func_00105110(a0);
+    Ti__MiniGame__dtor_base(tiMgHachimitsu);
+    func_00105110(tiMgHachimitsu);
 }
 }  // namespace n002d7390
 
@@ -240,12 +240,12 @@ namespace n002d7420 {
 /*TARGET 002d7420*/
 void Ti__MGHachimitsu__show_course_bg_group(u32 a0) asm("_Z38Ti__MGHachimitsu__show_course_bg_groupj");
 void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
-    u8* s1 = (u8*)a0;
+    u8* tiMgHachimitsu = (u8*)a0;
     u32 s0 = 0;
     while (1) {
-        TiMgHachimitsuCourseInfo* t7 = ((TiMgHachimitsu*)s1)->course_info;
-        u32 t6 = t7->bg_group;
-        if (s0 == t6) {
+        TiMgHachimitsuCourseInfo* course_info = ((TiMgHachimitsu*)tiMgHachimitsu)->course_info;
+        u32 bg_group = course_info->bg_group;
+        if (s0 == bg_group) {
             func_0015ee90(s0);
             dk__BgObj__initMotionTimeGroup(s0);
         } else {
@@ -253,7 +253,7 @@ void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
         }
         s0 += 1;
         if (!(s0 < 16)) {
-            TiMgHachimitsuCourseInfo* t7f = ((TiMgHachimitsu*)s1)->course_info;
+            TiMgHachimitsuCourseInfo* t7f = ((TiMgHachimitsu*)tiMgHachimitsu)->course_info;
             TiMgHachimitsuFog* t6p = &t7f->fog;
             u8 t5 = t6p->field_4;
             u8 t7v = t6p->field_5;
@@ -922,12 +922,12 @@ void mghachimitsu_exit_map_jump()
 // 002d8900 (was src/anon/tiny.cpp)
 namespace n002d8900 {
 /*TARGET 002d8900*/
-u32 Ti__MGHachimitsu__is_reverse_control(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36Ti__MGHachimitsu__is_reverse_controljjjj");
-u32 Ti__MGHachimitsu__is_reverse_control(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_state_is_4
+u32 Ti__MGHachimitsu__is_reverse_control(u32 tiMgHachimitsu, u32 a1, u32 a2, u32 a3) asm("_Z36Ti__MGHachimitsu__is_reverse_controljjjj");
+u32 Ti__MGHachimitsu__is_reverse_control(u32 tiMgHachimitsu, u32 a1, u32 a2, u32 a3) {  // obj_state_is_4
     (void)a1;
     (void)a2;
     (void)a3;
-    return ((((TiMgHachimitsu*)a0)->course_kind ^ 0x0004u) == 0);
+    return ((((TiMgHachimitsu*)tiMgHachimitsu)->course_kind ^ 0x0004u) == 0);
 }
 }  // namespace n002d8900
 

@@ -19,7 +19,7 @@ struct EvReadWk {
     u8 pad_0x0[8];
     u8 field_8;             // 0x08 0: the delete-mark task is started
     u8 pad_0x9[0xb];
-    u32 field_14;           // 0x14 passed to func_0017f430
+    u32 binarc;           // 0x14 passed to func_0017f430
 };
 U232F08_CHECK(EvReadWk, field_8, 0x8);
-U232F08_CHECK(EvReadWk, field_14, 0x14);
+U232F08_CHECK(EvReadWk, binarc, 0x14);

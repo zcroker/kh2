@@ -5,7 +5,7 @@
 namespace n0015d440 {
 extern u8 D_0034af40[] asm("D_0034af40");
 struct G { u8 p0[276]; u32 f114; u8 p1[48]; u32 f148; u32 f14c; };
-extern G D_0034b0e0 asm("D_0034b0e0");
+extern G dk_keyhole_jump_effect_seq asm("dk_keyhole_jump_effect_seq");
 void to_236830(void*) asm("to_236830");
 // to_236830
 u32 func_00239d30(void*, u32) asm("func_00239d30");
@@ -19,17 +19,17 @@ void YI__SEQUENCE__Draw(void*) asm("YI__SEQUENCE__Draw");
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() asm("dk__KeyHoleJumpEffect__jumpEffectOut_task");
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() {
     to_236830(D_0034af40);  // to_236830
-    if (!(u8)func_00239d30(&D_0034b0e0, D_0034b0e0.f114)) {
-        if (!func_00239d10(&D_0034b0e0)) {
+    if (!(u8)func_00239d30(&dk_keyhole_jump_effect_seq, dk_keyhole_jump_effect_seq.f114)) {
+        if (!func_00239d10(&dk_keyhole_jump_effect_seq)) {
             func_0014aa58(func_0014aba8(), 1, 0);
             func_0013f020();
             return 1;
         }
     }
-    YI__SEQUENCE__Control(&D_0034b0e0);
-    D_0034b0e0.f148 = 0;
-    D_0034b0e0.f14c = 0;
-    YI__SEQUENCE__Draw(&D_0034b0e0);
+    YI__SEQUENCE__Control(&dk_keyhole_jump_effect_seq);
+    dk_keyhole_jump_effect_seq.f148 = 0;
+    dk_keyhole_jump_effect_seq.f14c = 0;
+    YI__SEQUENCE__Draw(&dk_keyhole_jump_effect_seq);
     return 0;
 }
 }  // namespace n0015d440

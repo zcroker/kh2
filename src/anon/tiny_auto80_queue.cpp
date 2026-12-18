@@ -191,8 +191,8 @@ extern u32 D_0035eb8c;
 extern u32 D_0035ebe0;
 extern u32 D_0035ebec;
 extern u32 D_0035ec84;
-extern u32 D_0035ec88;
-extern u32 D_0035ec90;
+extern u32 mcard_fname_buf;
+extern u32 mcard_save_buf;
 extern u32 m_card_info;
 extern u32 D_0035ec9c;
 extern u32 D_0035ec98;
@@ -212,7 +212,7 @@ extern u32 D_0035ee10;
 extern u32 cana_top_sel;
 extern u32 cana_layout;
 extern u32 D_0035ee7c;
-extern u32 D_0035eea4;
+extern u32 alca_layout;
 extern u32 D_0035eea8;
 extern u32 D_0035ef70;
 extern u32 camp_menu_list_sel;
@@ -244,7 +244,7 @@ extern u32 D_0035f2b0;
 extern u32 D_0035f2b4;
 extern u32 D_0035f2bc;
 extern u32 D_0035f2c0;
-extern u32 D_0035f2d8;
+extern u32 ending_win_msg;
 extern u32 ending_sel;
 extern u32 D_0035f2f0;
 extern s32 D_0035f2f4;
@@ -252,9 +252,9 @@ extern u32 menu_base_mode;
 extern s32 D_0035f2fc;
 extern u32 menu_base_phase;
 extern s32 D_0035f310;
-extern u64* D_0035f324;
+extern u64* menu_base_save_pad;
 extern u16 D_0035f32a;
-extern void* D_0035f338;
+extern void* menu_basic_fade_sprite;
 extern void* D_0035f34c;
 extern void* menu_cursor_sel;
 extern u8  D_00361899;
@@ -8564,20 +8564,20 @@ extern "C" u32 mapcolor_get_current_rgba(...);
 
 void mapcolor_apply_clear_color(void);  // 0x0015c4b8: definition moved into src/anon/unit_0015bab8.cpp
 
-extern u8 D_004f36a8;
+extern u8 dk_map_color_default;
 
 void duplicate_unplaced_0015cb18(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t5 = (u32)&D_004f36a8;
+    u32 t5 = (u32)&dk_map_color_default;
     *(volatile u8*)((u32)a0 + (s32)(0)) = *(volatile u8*)((u32)t5 + (s32)(0));
     *(volatile u8*)((u32)a1 + (s32)(0)) = *(volatile u8*)((u32)t5 + (s32)(1));
     *(volatile u8*)((u32)a2 + (s32)(0)) = *(volatile u8*)((u32)t5 + (s32)(2));
     *(volatile u8*)((u32)a3 + (s32)(0)) = *(volatile u8*)((u32)t5 + (s32)(3));
 }
 
-extern u8 D_004f3700;
+extern u8 dk_map_color_loaded;
 
 void duplicate_unplaced_0015cb78(u32 a0, u32 a1) {
-    u32 p = (u32)((u32)&D_004f3700 + (u32)(a1 << 2));
+    u32 p = (u32)((u32)&dk_map_color_loaded + (u32)(a1 << 2));
     *(volatile u8*)((u32)a0 + (s32)(0)) = *(volatile u8*)((u32)p + (s32)(4));
     a0 = (u32)((s32)a0 + (1));
     *(volatile u8*)((u32)a0 + (s32)(0)) = *(volatile u8*)((u32)p + (s32)(5));
@@ -9656,33 +9656,33 @@ u32 obj_is_blocked(u32 a0);  // 0x0019bb18: definition moved into src/anon/unit_
 u32 YS__OBJ__is_hit_attack(u32 a0);  // 0x0019bb58: definition moved into src/anon/unit_0019ba60.cpp
 
 extern "C" u32 YS__LOCKON__release(...);
-extern u8 D_00350444;
+extern u8 ys_lockon_instance;
 
 void duplicate_unplaced_0019c970(u32 a0) {
     u32 s0 = a0;
     YS__LOCKON__release();
-    u32 t7 = *(u32*)((u32)&D_00350444 + (s32)(0));
+    u32 t7 = *(u32*)((u32)&ys_lockon_instance + (s32)(0));
     u32 t6 = s0;
     s0 = (u32)(t7 ^ t6);
     if (s0 == 0u) {
         t7 = 0u;
     }
-    *(u32*)((u32)&D_00350444 + (s32)(0)) = t7;
+    *(u32*)((u32)&ys_lockon_instance + (s32)(0)) = t7;
 }
 
 extern "C" u32 YS__LOCKON__release(...);
-extern u8 D_00350444;
+extern u8 ys_lockon_instance;
 
 void duplicate_unplaced_0019c9a8(u32 a0) {
     u32 s0 = a0;
     YS__LOCKON__release();
-    u32 t7 = *(u32*)((u32)&D_00350444 + (s32)(0));
+    u32 t7 = *(u32*)((u32)&ys_lockon_instance + (s32)(0));
     u32 t6 = s0;
     s0 = (u32)(t7 ^ t6);
     if (s0 == 0u) {
         t7 = 0u;
     }
-    *(u32*)((u32)&D_00350444 + (s32)(0)) = t7;
+    *(u32*)((u32)&ys_lockon_instance + (s32)(0)) = t7;
 }
 
 extern "C" u32 dk__TargetCamera__create(...);
@@ -10403,7 +10403,7 @@ void duplicate_unplaced_0023fe28(u32 a0) {
 void duplicate_unplaced_002409b8(u32 a0) {
     u32 s0 = a0;
     if (s0 == 0) {
-        s0 = D_0035ec90;
+        s0 = mcard_save_buf;
     }
     set_global_crc_m1();  // set_global_crc_m1
     crc_byte_update(s0, 8);  // crc_byte_update
@@ -10413,7 +10413,7 @@ void duplicate_unplaced_002409b8(u32 a0) {
 void duplicate_unplaced_00240b48(u32 a0) {
     u32 s0 = a0;
     if (s0 == 0) {
-        s0 = D_0035ec90;
+        s0 = mcard_save_buf;
     }
     a0 = func_001058e8();
     memcpy(a0, s0, 0x10FC0);
@@ -10424,7 +10424,7 @@ void duplicate_unplaced_00240e10() {
 
     u32 t5 = m_card_info;
     u32 a1 = D_0035ec9c;
-    u32 a3 = D_0035ec88;
+    u32 a3 = mcard_fname_buf;
     u32 a0 = (u32)*(s8*)t5;
     YI__MCARD__EntryInfoRoot(a0, a1, 99, a3, 0);
 }
@@ -10452,8 +10452,8 @@ void duplicate_unplaced_00241320() {
 }
 
 void duplicate_unplaced_00241528() {
-    strlen(D_0035ec88);  // strlen
-    u32 a1 = D_0035ec88;
+    strlen(mcard_fname_buf);  // strlen
+    u32 a1 = mcard_fname_buf;
     u32 t6 = m_card_info;
     u32 a0 = (u32)*(s8*)t6;
     YI__MCARD__EntryDelete(a0, a1, 0);
@@ -10462,7 +10462,7 @@ void duplicate_unplaced_00241528() {
 void duplicate_unplaced_00241568() {
     u32 t6 = m_card_info;
     u32 a0 = (u32)*(s8*)t6;
-    u32 a1 = D_0035ec88;
+    u32 a1 = mcard_fname_buf;
     YI__MCARD__EntryMakeFile(a0, a1, 0, 0, 0);
 }
 

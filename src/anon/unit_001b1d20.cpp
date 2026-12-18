@@ -8,7 +8,7 @@ struct ItemPicTask {
     u32 item_no;   // 0x4 number printed into "itempic/item-%03d.imd"
 };
 typedef char check_ItemPicTask_item[(offsetof(ItemPicTask, item_no) == 0x4) ? 1 : -1];
-// Path-buffer list node (list D_01d48c80, linked at +0x18; same layout as Lnk below).
+// Path-buffer list node (list ys_path_buffer_list, linked at +0x18; same layout as Lnk below).
 struct PathBufNode {
     u8 pad_0[0x14];
     void* buf;     // 0x14 freed with func_00105110
@@ -18,7 +18,7 @@ typedef char check_PathBufNode_next[(offsetof(PathBufNode, next) == 0x18) ? 1 : 
 
 // 0x1b1d20-0x1b2728: two object classes (ctor pairs storing the vtables 0x350e98 and 0x350f28,
 // with their update hooks), the YS::ITEMPIC loader task ("itempic/item-%03d.imd", .bss buffer
-// 0x1d44440) and the path-buffer list (nodes linked at +24 into D_01d48c80) with its static
+// 0x1d44440) and the path-buffer list (nodes linked at +24 into ys_path_buffer_list) with its static
 // initialiser 0x1b26e0 and _GLOBAL__I_ stub 0x1b2708. The two functions after the stub
 // (0x1b2728, 0x1b2778) belong to the next file and stay outside.
 
@@ -71,20 +71,20 @@ u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 void YS__ENEMY___OVR__dead(u32 a0) asm("YS__ENEMY___OVR__dead");
 void YS__ZAKO___OVR__dead(u32 a0) asm("YS__ZAKO___OVR__dead");
 void YS__ZAKO___OVR__dead(u32 a0) {
-    u32 s0 = a0;
+    u32 btlObj = a0;
 
     u32 v0 = func_0016bff0(a0);
     YS__SIGNAL__Call(75, v0);
 
     f32 f12 = 0.0f;
-    u32 t6 = (u32)((YsBtlObj*)s0)->ctl_btl;
-    u32 t7 = ((YsBtlCtl*)t6)->field_4;
+    u32 btlCtl = (u32)((YsBtlObj*)btlObj)->ctl_btl;
+    u32 t7 = ((YsBtlCtl*)btlCtl)->field_4;
     t7 ^= 0x17;
     if (t7 == 0) {
-        ((void(*)(u32, u32, f32, f32))YS__MOTION__start_2)(s0 + 320, 16, f12, f12);
+        ((void(*)(u32, u32, f32, f32))YS__MOTION__start_2)(btlObj + 320, 16, f12, f12);
     }
 
-    return YS__ENEMY___OVR__dead(s0);
+    return YS__ENEMY___OVR__dead(btlObj);
 }
 }  // namespace n001b1da0
 
@@ -219,18 +219,18 @@ u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("Y
 extern u8 D_00350f28 asm("D_00350f28");
 u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001b2050");
 u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
+    u32 btlObj = a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYBASE__ENEMYBASE_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 vtbl = (u32)&D_00350f28;
-    u32 m1 = ((YsBtlObj*)s0)->flags_588;
-    u32 m2 = ((YsBtlObj*)s0)->field_abc[0];
-    ((YsBtlObj*)s0)->vt = vtbl;
+    u32 m1 = ((YsBtlObj*)btlObj)->flags_588;
+    u32 m2 = ((YsBtlObj*)btlObj)->field_abc[0];
+    ((YsBtlObj*)btlObj)->vt = vtbl;
     m1 |= 0x8000;
     m2 |= 4;
-    ((YsBtlObj*)s0)->flags_588 = m1;
+    ((YsBtlObj*)btlObj)->flags_588 = m1;
     u32 three = 3;
-    ((YsBtlObj*)s0)->field_3b0 = three;
-    ((YsBtlObj*)s0)->field_abc[0] = m2;
+    ((YsBtlObj*)btlObj)->field_3b0 = three;
+    ((YsBtlObj*)btlObj)->field_abc[0] = m2;
     return r;
 }
 }  // namespace n001b2050
@@ -241,18 +241,18 @@ u32 YS__ENEMYBASE__ENEMYBASE_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("Y
 extern u8 D_00350f28 asm("D_00350f28");
 u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001b20a0");
 u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
+    u32 btlObj = a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYBASE__ENEMYBASE_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 vtbl = (u32)&D_00350f28;
-    u32 m1 = ((YsBtlObj*)s0)->flags_588;
-    u32 m2 = ((YsBtlObj*)s0)->field_abc[0];
-    ((YsBtlObj*)s0)->vt = vtbl;
+    u32 m1 = ((YsBtlObj*)btlObj)->flags_588;
+    u32 m2 = ((YsBtlObj*)btlObj)->field_abc[0];
+    ((YsBtlObj*)btlObj)->vt = vtbl;
     m1 |= 0x8000;
     m2 |= 4;
-    ((YsBtlObj*)s0)->flags_588 = m1;
+    ((YsBtlObj*)btlObj)->flags_588 = m1;
     u32 three = 3;
-    ((YsBtlObj*)s0)->field_3b0 = three;
-    ((YsBtlObj*)s0)->field_abc[0] = m2;
+    ((YsBtlObj*)btlObj)->field_3b0 = three;
+    ((YsBtlObj*)btlObj)->field_abc[0] = m2;
     return r;
 }
 }  // namespace n001b20a0
@@ -359,7 +359,7 @@ namespace n001b2308 {
 struct Lnk { u32 f0; u32 f4; u32 f8; u32 f12; f32 f16; void* f20; void* next; };
 struct LList { void* head; void* tail; };
 void* func_001050d8(u32) asm("func_001050d8");
-extern LList D_01d48c80 asm("D_01d48c80");
+extern LList ys_path_buffer_list asm("ys_path_buffer_list");
 void path_buffer_ctor_base(Lnk* a0, u32 n) asm("path_buffer_ctor_base");
 void path_buffer_ctor_base(Lnk* a0, u32 n) {
     a0->f4 = 0;
@@ -368,7 +368,7 @@ void path_buffer_ctor_base(Lnk* a0, u32 n) {
     a0->f8 = 0;
     a0->f12 = 0;
     a0->f20 = func_001050d8(n << 4);
-    LList* l = &D_01d48c80;
+    LList* l = &ys_path_buffer_list;
     if (l->tail == 0) {
         l->tail = a0;
         l->head = a0;
@@ -385,7 +385,7 @@ void path_buffer_ctor_base(Lnk* a0, u32 n) {
 namespace n001b2380 {
 struct Buf1b2 { u32 n; u32 f4; u32 f8; u32 fc; f32 f10; void* data; void* next; };
 struct List1b2 { void* head; void* tail; };
-extern List1b2 D_01d48c80 asm("D_01d48c80");
+extern List1b2 ys_path_buffer_list asm("ys_path_buffer_list");
 void* func_001050d8(u32) asm("func_001050d8");
 void path_buffer_ctor(Buf1b2* p, u32 n) asm("path_buffer_ctor");
 void path_buffer_ctor(Buf1b2* p, u32 n) {
@@ -395,8 +395,8 @@ void path_buffer_ctor(Buf1b2* p, u32 n) {
     p->f8 = 0;
     p->fc = 0;
     p->data = func_001050d8(n << 4);
-    if (!D_01d48c80.tail) { D_01d48c80.tail = p; D_01d48c80.head = p; p->next = 0; }
-    else { ((Buf1b2*)D_01d48c80.tail)->next = p; p->next = 0; D_01d48c80.tail = p; }
+    if (!ys_path_buffer_list.tail) { ys_path_buffer_list.tail = p; ys_path_buffer_list.head = p; p->next = 0; }
+    else { ((Buf1b2*)ys_path_buffer_list.tail)->next = p; p->next = 0; ys_path_buffer_list.tail = p; }
 }
 }  // namespace n001b2380
 
@@ -405,21 +405,21 @@ void path_buffer_ctor(Buf1b2* p, u32 n) {
 namespace n001b23f8 {
 struct Nd { u32 f0, f4, f8, fc; f32 f10; void* data; Nd* next; };
 struct Ls { Nd* head; Nd* tail; };
-extern Ls D_01d48c80 asm("D_01d48c80");
+extern Ls ys_path_buffer_list asm("ys_path_buffer_list");
 void func_00105110(void*) asm("func_00105110");
 void func_001b23f8(Nd* p) asm("func_001b23f8");
 void func_001b23f8(Nd* p) {
     func_00105110(p->data);
     Nd* prev;
-    if (p == D_01d48c80.head) {
-        D_01d48c80.head = p->next;
+    if (p == ys_path_buffer_list.head) {
+        ys_path_buffer_list.head = p->next;
         prev = 0;
     } else {
-        prev = D_01d48c80.head;
+        prev = ys_path_buffer_list.head;
         while (prev->next != p) prev = prev->next;
         prev->next = p->next;
     }
-    if (p == D_01d48c80.tail) D_01d48c80.tail = prev;
+    if (p == ys_path_buffer_list.tail) ys_path_buffer_list.tail = prev;
     p->next = 0;
 }
 }  // namespace n001b23f8
@@ -428,11 +428,11 @@ void func_001b23f8(Nd* p) {
 namespace n001b2488 {
 void func_00105110(void*) asm("func_00105110");
 void list_unlink_off24(void*, void*) asm("list_unlink_off24");
-extern u8 D_01d48c80 asm("D_01d48c80");
+extern u8 ys_path_buffer_list asm("ys_path_buffer_list");
 void path_buffer_free(u8* p) asm("path_buffer_free");
 void path_buffer_free(u8* p) {
     func_00105110(((PathBufNode*)p)->buf);
-    list_unlink_off24(&D_01d48c80, p);
+    list_unlink_off24(&ys_path_buffer_list, p);
 }
 }  // namespace n001b2488
 
@@ -444,12 +444,12 @@ void func_001b24c0(void* self) {}
 
 // 001b24c8 (from src/anon/batch_w55.cpp)
 namespace n001b24c8 {
-extern u8* D_01d48c80 asm("D_01d48c80");
+extern u8* ys_path_buffer_list asm("ys_path_buffer_list");
 void path_buffer_free(u8*) asm("path_buffer_free");
 void func_00105110(void*) asm("func_00105110");
 void path_buffer_free_all(void) asm("path_buffer_free_all");
 void path_buffer_free_all(void) {
-    u8* n = D_01d48c80;
+    u8* n = ys_path_buffer_list;
     while (n) {
         u8* next = ((PathBufNode*)n)->next;
         if (n) {
@@ -538,13 +538,13 @@ u8* func_001050d8(s32) asm("func_001050d8");
 // 001b26e0 (from src/anon/batch_w10.cpp)
 namespace n001b26e0 {
 struct L26e0 { u32 a, b; };
-extern L26e0 D_01d48c80 asm("D_01d48c80");
+extern L26e0 ys_path_buffer_list asm("ys_path_buffer_list");
 void YS__ITEMPIC__static_init_destruct(u32, u32, u32, u32) asm("_Z33YS__ITEMPIC__static_init_destructjjjj");
 void YS__ITEMPIC__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z33YS__ITEMPIC__static_init_destructjjjj");
 void YS__ITEMPIC__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
-        D_01d48c80.b = 0;
-        D_01d48c80.a = 0;
+        ys_path_buffer_list.b = 0;
+        ys_path_buffer_list.a = 0;
     }
 }
 }  // namespace n001b26e0

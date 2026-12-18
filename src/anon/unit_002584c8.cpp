@@ -30,8 +30,8 @@ extern s8 D_0035f06b asm("D_0035f06b");
 extern s16 D_0035f06c asm("D_0035f06c");
 extern s16 D_0035f06e asm("D_0035f06e");
 extern VO* D_0035f074 asm("D_0035f074");
-extern VO* D_0035f078 asm("D_0035f078");
-extern VO* D_0035f07c asm("D_0035f07c");
+extern VO* pause_layout asm("pause_layout");
+extern VO* pause_bg_sprite asm("pause_bg_sprite");
 extern u32 D_0035f080 asm("D_0035f080");
 extern u32 D_0035f084 asm("D_0035f084");
 extern VO* D_0035f088 asm("D_0035f088");
@@ -51,8 +51,8 @@ void func_002582f8(void) {
     if (D_0035f06a_b) campmenu_find_entry(D_0035f06c)->fn();
     if (D_0035f088) { D_0035f088->vt[4](D_0035f088); D_0035f088 = 0; }
     if (D_0035f074) { D_0035f074->vt[1](D_0035f074); D_0035f074 = 0; }
-    if (D_0035f078) { D_0035f078->vt[4](D_0035f078); D_0035f078 = 0; }
-    if (D_0035f07c) { D_0035f07c->vt[4](D_0035f07c); D_0035f07c = 0; }
+    if (pause_layout) { pause_layout->vt[4](pause_layout); pause_layout = 0; }
+    if (pause_bg_sprite) { pause_bg_sprite->vt[4](pause_bg_sprite); pause_bg_sprite = 0; }
     D_0035f08c = 0;
     if (MENU__getReserveType() != 50) {
         D_0035f080 = 0;
@@ -99,7 +99,7 @@ namespace n002584c8 {
 // --- 002584c8: create the global object (inlined constructors) and set it up
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
-extern u8* D_0035f078 asm("D_0035f078");
+extern u8* pause_layout asm("pause_layout");
 extern u32 D_0035f074 asm("D_0035f074");
 extern u32 D_0035f080 asm("D_0035f080");
 extern u32 D_0035f084 asm("D_0035f084");
@@ -126,11 +126,11 @@ void Tz__Pause__PauseThread(void) {
     *(u32*)p = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(p + 48);  // obj_ctor_36eae8
-    D_0035f078 = p;
+    pause_layout = p;
     u32 a = func_0023f948(D_0035f074, 0);
-    Tz__Layout__create(D_0035f078, 30000, a, func_0023f908(D_0035f074, 0), 0, 0);
-    Tz__Layout__setNextNum(D_0035f078, -1);
-    Tz__Layout__SetImageCache(D_0035f078);
+    Tz__Layout__create(pause_layout, 30000, a, func_0023f908(D_0035f074, 0), 0, 0);
+    Tz__Layout__setNextNum(pause_layout, -1);
+    Tz__Layout__SetImageCache(pause_layout);
     Tz__Selector__SetSelectorData(D_0035f080, D_0035f084, -1);  // store_session_globals
 }
 }  // namespace n002584c8

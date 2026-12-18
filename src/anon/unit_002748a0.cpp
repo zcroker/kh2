@@ -521,9 +521,9 @@ u32 Tz_Jiminy_WMRead() asm("_ZN2Tz6Jiminy6WMReadEv");
 u32 Tz_Jiminy_WMRead() {
     D_0035f140 = 0;
     func_00293bd0(0, 0, 1);
-    u32 r2 = func_00274db8();
+    u32 result = func_00274db8();
     D_0035f140 |= 4u;
-    return r2;
+    return result;
 }
 }  // Tz
 
@@ -560,9 +560,9 @@ u32 Tz_Jiminy_WMExit() {
     *(u32*)((u8*)&D_0035f140) &= (u32)-13;
     ((u32(*)())jiminy_message_exit)();
     func_00293eb0();
-    u32 v0 = ((u32(*)(u32))func_00293d80)(0);
+    u32 result = ((u32(*)(u32))func_00293d80)(0);
     *(u32*)((u8*)&D_0035f140) = 0;
-    return v0;
+    return result;
 }
 }  // Tz
 
@@ -1366,11 +1366,11 @@ extern u8 jiminy_parent asm("jiminy_parent");
 u32 Tz__Jiminy__isExistParent(void) asm("_Z25Tz__Jiminy__isExistParentv");
 u32 Tz__Jiminy__isExistParent(void) {
     u32 r14 = *(u32*)((u32)&jiminy_parent + (s32)(0));
-    u32 r2 = 0u;
+    u32 result = 0u;
     if (r14 != 0u) {
-        r2 = dk_obj2d_is_registered(r14);
+        result = dk_obj2d_is_registered(r14);
     }
-    return r2;
+    return result;
 }
 }  // namespace n00276368
 

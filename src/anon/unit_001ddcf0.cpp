@@ -106,10 +106,10 @@ void ryj__PAX__init(u32, u32, u32, u32) asm("_Z14ryj__PAX__initjjjj");
 void ryj__PAX__init(u32 x0, u32 x1, u32, u32) asm("_Z14ryj__PAX__initjjjj");
 void ryj__PAX__init(u32 x0, u32 x1, u32, u32) {
     Lnk2* a0 = (Lnk2*)x0;
-    u8* a1 = (u8*)x1;
-    a0->f0 = (u32)a1;
-    a0->f4 = (u32)(a1 + 16);
-    func_001dc010((u8*)a0 + 8, (u8*)(((U1DDCF0_PaxData*)a1)->effect_off + (u32)a1));
+    u8* paxData = (u8*)x1;
+    a0->f0 = (u32)paxData;
+    a0->f4 = (u32)(paxData + 16);
+    func_001dc010((u8*)a0 + 8, (u8*)(((U1DDCF0_PaxData*)paxData)->effect_off + (u32)paxData));
     LList2* l = &D_01d9e348;
     if (l->tail == 0) {
         l->tail = a0;
@@ -213,21 +213,21 @@ Res_de0a0* eff_create_001dcff0(f32, void*, u16) asm("_ZN3ryj6EFFECT6CreateERNS_1
 Node_de0a0* pax_heap_alloc_1(s32) asm("pax_heap_alloc_1");
 void ryj__PAX__MANAGER__MANAGER_2(f32, Node_de0a0*, Res_de0a0*, u16*, P_de0a0*) asm("ryj__PAX__MANAGER__MANAGER_2");
 /*TARGET 001de0a0*/
-Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) asm("ryj__PAX__create_bind");
-Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) {
+Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* owner, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) asm("ryj__PAX__create_bind");
+Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* owner, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) {
     f32 f = p->f + 0.1f;
-    Res_de0a0* r = eff_create_001dcff0(f, a0->sub, *a1);
-    r->owner = a0;
+    Res_de0a0* r = eff_create_001dcff0(f, owner->sub, *a1);
+    r->owner = owner;
     Node_de0a0* n = pax_heap_alloc_1(0x70);
     ryj__PAX__MANAGER__MANAGER_2(f, n, r, a1, p);
-    List_de0a0* l = &a0->list;
-    if (a0->list.head == 0) {
+    List_de0a0* l = &owner->list;
+    if (owner->list.head == 0) {
         l->tail = n;
-        a0->list.head = n;
+        owner->list.head = n;
         n->next = 0;
     } else {
-        n->next = a0->list.head;
-        a0->list.head = n;
+        n->next = owner->list.head;
+        owner->list.head = n;
     }
     return r;
 }
@@ -301,20 +301,20 @@ void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f)
 // 001de2e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de2e0 {
 /*TARGET 001de2e0*/
-s32 func_001de2e0(u32 a0, u64 a1) asm("_Z13func_001de2e0jy");
-s32 func_001de2e0(u32 a0, u64 a1) {
-    s32 t5 = ((U1DDCF0_PaxHeader*)((U1DDCF0_PaxSet*)a0)->hdr)->count;
+s32 func_001de2e0(u32 paxSet, u64 a1) asm("_Z13func_001de2e0jy");
+s32 func_001de2e0(u32 paxSet, u64 a1) {
+    s32 count = ((U1DDCF0_PaxHeader*)((U1DDCF0_PaxSet*)paxSet)->hdr)->count;
     s32 t6 = 0;
-    if (t5 > 0) {
-        u32 v0 = ((U1DDCF0_PaxSet*)a0)->entries;
+    if (count > 0) {
+        u32 v0 = ((U1DDCF0_PaxSet*)paxSet)->entries;
         while (1) {
-            u64 t7 = ((U1DDCF0_PaxEntry*)v0)->mask;
-            t7 = (u64)(t7 & a1);
-            if (a1 == t7) {
+            u64 mask = ((U1DDCF0_PaxEntry*)v0)->mask;
+            mask = (u64)(mask & a1);
+            if (a1 == mask) {
                 return (s32)(((U1DDCF0_PaxEntry*)v0)->id);
             }
             t6 = (s32)(t6 + 1);
-            if (t6 < t5) {
+            if (t6 < count) {
                 v0 = (u32)((s32)v0 + 80);
                 continue;
             }
@@ -387,25 +387,25 @@ namespace n001de3d8 {
 void ryj__PAX__kill_group(u32 a0, u32 a1) asm("_Z20ryj__PAX__kill_groupjj");
 // 0x001dd140: definition moved into src/anon/unit_001dbfd8.cpp
 
-void ryj__PAX__kill_group(u32 a0, u32 a1) {
+void ryj__PAX__kill_group(u32 paxManager, u32 a1) {
     u32 s2 = a1;
-    u32 s3 = a0;
-    u32 s0 = ((U1DDCF0_PaxManager*)a0)->users;
+    u32 s3 = paxManager;
+    u32 s0 = ((U1DDCF0_PaxManager*)paxManager)->users;
     if (s0 == 0) {
         return;
     }
 
     while (1) {
-        u32 t6 = ((U1DDCF0_PaxUser*)s0)->entry;
-        u32 t7 = ((U1DDCF0_PaxEntry*)t6)->group;
-        u32 s1 = ((U1DDCF0_PaxUser*)s0)->next;
-        if (t7 == s2) {
+        u32 paxEntry = ((U1DDCF0_PaxUser*)s0)->entry;
+        u32 group = ((U1DDCF0_PaxEntry*)paxEntry)->group;
+        u32 next = ((U1DDCF0_PaxUser*)s0)->next;
+        if (group == s2) {
             list_unlink_node(s3 + 12, s0);  // list_unlink_node
             func_001dc920(((U1DDCF0_PaxUser*)s0)->effect);
             ryj__PAX__watch(s0);
         }
-        if (s1 != 0) {
-            s0 = s1;
+        if (next != 0) {
+            s0 = next;
             continue;
         }
         return;
@@ -617,8 +617,8 @@ u32 ryj__EFFECT_DATA__Setup(u32, u32, u32, u32) asm("_Z23ryj__EFFECT_DATA__Setup
 u32 ryj__PAX__Setup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15ryj__PAX__Setupjjjj");
 // 0x001ddcb0: definition moved into src/anon/unit_001dd920.cpp
 
-u32 ryj__PAX__Setup(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return ryj__EFFECT_DATA__Setup((((U1DDCF0_PaxData*)a0)->effect_off + (u32)(a0)), a1, a2, a3);
+u32 ryj__PAX__Setup(u32 paxData, u32 a1, u32 a2, u32 a3) {
+    return ryj__EFFECT_DATA__Setup((((U1DDCF0_PaxData*)paxData)->effect_off + (u32)(paxData)), a1, a2, a3);
 }
 }  // namespace n001de750
 
@@ -626,9 +626,9 @@ u32 ryj__PAX__Setup(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001de770 {
 u32 ryj__EFFECT_DATA__Shift(u32, u32, u32, u32) asm("_Z23ryj__EFFECT_DATA__Shiftjjjj");
 /*TARGET 001de770*/
-u32 ryj__PAX__Shift(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15ryj__PAX__Shiftjjjj");
-u32 ryj__PAX__Shift(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return ryj__EFFECT_DATA__Shift((((U1DDCF0_PaxData*)a0)->effect_off + (u32)(a0)), (((U1DDCF0_PaxData*)a0)->effect_off + (u32)(a1)), a2, a3);
+u32 ryj__PAX__Shift(u32 paxData, u32 a1, u32 a2, u32 a3) asm("_Z15ryj__PAX__Shiftjjjj");
+u32 ryj__PAX__Shift(u32 paxData, u32 a1, u32 a2, u32 a3) {
+    return ryj__EFFECT_DATA__Shift((((U1DDCF0_PaxData*)paxData)->effect_off + (u32)(paxData)), (((U1DDCF0_PaxData*)paxData)->effect_off + (u32)(a1)), a2, a3);
 }
 }  // namespace n001de770
 

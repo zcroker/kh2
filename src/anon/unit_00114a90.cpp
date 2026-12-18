@@ -1835,10 +1835,10 @@ s32 kn__Stitch__isNearTarget(u8* p)
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(((KnStitchView*)p)->field_640), "r"(((KnStitchView*)p)->move_target) : "memory");
     f32 len;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0" : "=f"(len) : "r"(&d) : "$8", "memory");
-    if (!(len < ((KnStitchView*)p)->field_628 * dk_vsync_func_frame_time)) return 0;
+    if (!(len < ((KnStitchView*)p)->move_speed * dk_vsync_func_frame_time)) return 0;
     f32 a = fabsf(func_0017ce10(d.w));  // fabsf
     f32 k = dk_vsync_func_frame_time;
-    if (a < ((KnStitchView*)p)->field_62c * k) return 1;
+    if (a < ((KnStitchView*)p)->turn_speed * k) return 1;
     return 0;
 }
 }  // namespace n00116d08

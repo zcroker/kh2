@@ -228,7 +228,7 @@ void sa__EVENT__set_seq_blend_motion(Sn18* p)
     if (!((EvReadWk*)s)->field_8) *(u8**)&((TASK*)func_00102c18(1, 0xa7f3, sa__EVENT__setDeleteMarkTask))->arg_f = s;
     u8* o = e->obj;
     YS__OBJ__is_valid(o);  // list_contains_ptr
-    func_0017f430(o + 320, ((EvReadWk*)s)->field_14, (f32)p->sx * 2.0f, (f32)p->sy * 2.0f);
+    func_0017f430(o + 320, ((EvReadWk*)s)->binarc, (f32)p->sx * 2.0f, (f32)p->sy * 2.0f);
     event_motion_wk_setup(h, p, e, s);
 }
 }  // namespace n002332a8

@@ -967,13 +967,13 @@ void Tz__GumiPause__CreateAdviceGra(void)
 {
     gumipause_is_exist_advice_gra();
     u8* s0 = D_0035f264;
-    u8* s1 = s0 + 896;
+    u8* sprite = s0 + 896;
     s0 += 920;
     u32 x = func_0023c4b8(func_0023f1b0(gumi_game_over_layout), 0);
     u32 y = func_00236ca8(D_0035f264, 0);
-    dk__Sprite__create(s1, 30047, x, y, 1, 0);
-    ((DkSprite*)s1)->sq_num = 2;
-    ((DkSprite*)s1)->field_195 = 1;
+    dk__Sprite__create(sprite, 30047, x, y, 1, 0);
+    ((DkSprite*)sprite)->sq_num = 2;
+    ((DkSprite*)sprite)->field_195 = 1;
     ((YiSequence*)s0)->flags.w |= 8;
 }
 }  // namespace n002805d0
@@ -1073,13 +1073,13 @@ void Tz__GumiGameOver__Init(void) {
     u8* p0 = Tz__Select__Alloc(56);
     select_init_with_tables(p0, 3, 0);
     gumi_game_over_sel = p0;
-    u8* p1 = menu_alloc_caller(160);
-    ((GpBase*)p1)->vt = (u32)dk_obj2d_vtable;
-    func_0031a838(p1 + 12);
-    ((GpBase*)p1)->vt = (u32)tz_layout_vtable;
-    YI__IMAGE_FREEZE__IMAGE_FREEZE(p1 + 24);
-    YI__LAYOUT__LAYOUT(p1 + 48);
-    inst = p1;
+    u8* gpBase = menu_alloc_caller(160);
+    ((GpBase*)gpBase)->vt = (u32)dk_obj2d_vtable;
+    func_0031a838(gpBase + 12);
+    ((GpBase*)gpBase)->vt = (u32)tz_layout_vtable;
+    YI__IMAGE_FREEZE__IMAGE_FREEZE(gpBase + 24);
+    YI__LAYOUT__LAYOUT(gpBase + 48);
+    inst = gpBase;
     Alloc* al = *(Alloc**)(dk_obj2d_heap + 20);
     u8* p2 = al->vt[0](al, 408, 0);
     ((GpBase*)p2)->field_c = 0;
@@ -1395,17 +1395,17 @@ void func_00281008_impl(void* p) {
 // 00281058 (was src/anon/auto80_199_queue.cpp)
 namespace n00281058 {
 /*TARGET 00281058*/
-void Tz__PartyInfo__Reload(u32 a0, s32 a1) asm("_Z21Tz__PartyInfo__Reloadji");
-void Tz__PartyInfo__Reload(u32 a0, s32 a1) {
+void Tz__PartyInfo__Reload(u32 partyInfoData, s32 a1) asm("_Z21Tz__PartyInfo__Reloadji");
+void Tz__PartyInfo__Reload(u32 partyInfoData, s32 a1) {
     s32 i = 0;
     do {
         if ((a1 < 0) || (i == a1)) {
-            if (((PartyInfoData*)a0)->e[0].obj != 0) {
-                func_001a1460(((PartyInfoData*)a0)->e[0].sheet);
+            if (((PartyInfoData*)partyInfoData)->e[0].obj != 0) {
+                func_001a1460(((PartyInfoData*)partyInfoData)->e[0].sheet);
             }
         }
         i += 1;
-        a0 += 20;
+        partyInfoData += 20;
     } while (i < 4);
 }
 }  // namespace n00281058
@@ -1448,10 +1448,10 @@ namespace n00281128 {
 u32 get_entry20_field16(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19get_entry20_field16jjjj");
 // 00242408: moved to src/tozawa/crc.cpp (linked unit)
 
-u32 get_entry20_field16(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_entry20_field16
+u32 get_entry20_field16(u32 partyInfoData, u32 a1, u32 a2, u32 a3) {  // get_entry20_field16
     (void)a2;
     (void)a3;
-    return ((PartyInfoData*)a0)->e[a1].obj;
+    return ((PartyInfoData*)partyInfoData)->e[a1].obj;
 }
 }  // namespace n00281128
 
@@ -1494,15 +1494,15 @@ s32 PartyInfo::GetParty(s32 index) {
 // 002811b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002811b0 {
 /*TARGET 002811b0*/
-u32 func_002811b0(u32 a0, s32 a1) asm("_Z13func_002811b0ji");
-u32 func_002811b0(u32 a0, s32 a1) {
+u32 func_002811b0(u32 partyInfoData, s32 a1) asm("_Z13func_002811b0ji");
+u32 func_002811b0(u32 partyInfoData, s32 a1) {
     if (a1 < 0) {
         goto fail;
     }
-    if (!(a1 < (s32)(*(u32*)a0))) {
+    if (!(a1 < (s32)(*(u32*)partyInfoData))) {
         goto fail;
     }
-    return (u32)(s32)(((PartyInfoData*)a0)->e[a1].obj_entry);
+    return (u32)(s32)(((PartyInfoData*)partyInfoData)->e[a1].obj_entry);
 fail:
     return 0u;
 }
@@ -1511,8 +1511,8 @@ fail:
 // 002811e0 (was src/anon/tiny_more2.cpp)
 namespace n002811e0 {
 /*TARGET 002811e0*/
-u32 party_info_entry_field4(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z23party_info_entry_field4jjjj");
-u32 party_info_entry_field4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; return (u32)(s32)(((PartyInfoData*)a0)->e[a1].field_4); }
+u32 party_info_entry_field4(u32 partyInfoData,u32 a1,u32 a2,u32 a3) asm("_Z23party_info_entry_field4jjjj");
+u32 party_info_entry_field4(u32 partyInfoData,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; return (u32)(s32)(((PartyInfoData*)partyInfoData)->e[a1].field_4); }
 }  // namespace n002811e0
 
 // 002811f8 (was src/anon/batch_w22.cpp)
@@ -1620,11 +1620,11 @@ u32 func_00281340(u32 a0) {
 namespace Tz { // method 00281388
 /*TARGET 00281388*/
 u32 PartyInfo::isDoubleWeaponForm(s32 index) {
-    u32 v0 = 0u;
+    u32 result = 0u;
     if ((u32)index == 1u || (u32)index == 4u || (u32)index == 5u) {
-        v0 = 1u;
+        result = 1u;
     }
-    return v0;
+    return result;
 }
 }  // Tz
 
@@ -1664,12 +1664,12 @@ u32 PartyInfo::GetAllDoubleWeaponForm() {
 namespace Tz { // method 00281480
 /*TARGET 00281480*/
 u32 PartyInfo::isSora(s32 index) {
-    u32 t6 = ((PartyInfoData*)this)->e[index].obj;
-    u32 v0 = 0u;
-    if (t6 != 0u) {
-        v0 = (u32)(*(u16*)(t6 + 76u) == 1u);
+    u32 obj = ((PartyInfoData*)this)->e[index].obj;
+    u32 result = 0u;
+    if (obj != 0u) {
+        result = (u32)(*(u16*)(obj + 76u) == 1u);
     }
-    return v0;
+    return result;
 }
 }  // Tz
 
@@ -1739,9 +1739,9 @@ namespace Tz { // method 002815b8
 u32 func_001058e8(...) asm("func_001058e8");
 /*TARGET 002815b8*/
 u32 PartyInfo::GetNowForm() {
-    u32 r2 = func_001058e8();
-    r2 = (u32)(*(u8*)((u32)r2 + (s32)(13604)));
-    return r2;
+    u32 result = func_001058e8();
+    result = (u32)(*(u8*)((u32)result + (s32)(13604)));
+    return result;
 }
 }  // Tz
 
@@ -2000,16 +2000,16 @@ u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 /*TARGET 00281be0*/
 u32 cmitem_is_exist_help() asm("_Z20cmitem_is_exist_helpv");
 u32 cmitem_is_exist_help() {
-    u32 v0 = 0u;
+    u32 result = 0u;
     if (*(u32*)(u32)&D_0035f274 == 0u) {
         if (*(u8*)(u32)&D_0035f299 != 0u) {
-            v0 = dk_obj2d_is_registered((void*)(*(u32*)(u32)&D_0035f28c));
+            result = dk_obj2d_is_registered((void*)(*(u32*)(u32)&D_0035f28c));
         }
     }
-    if (v0 == 0u) {
-        v0 = func_00281c30();
+    if (result == 0u) {
+        result = func_00281c30();
     }
-    return v0;
+    return result;
 }
 }  // namespace n00281be0
 

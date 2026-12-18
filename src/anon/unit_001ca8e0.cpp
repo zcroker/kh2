@@ -35,12 +35,12 @@ namespace n001ca910 {
 extern u8 ys_player asm("ys_player");
 void YS__OBJ__get_center_pos(...) asm("YS__OBJ__get_center_pos");
 void sound_create_se_at_pos(...) asm("sound_create_se_at_pos");
-void YS__PRIZEEFFECT_PO__play_se(u8* a0) asm("_Z27YS__PRIZEEFFECT_PO__play_sePh");
-void YS__PRIZEEFFECT_PO__play_se(u8* a0) {
+void YS__PRIZEEFFECT_PO__play_se(u8* prizeEffectArg) asm("_Z27YS__PRIZEEFFECT_PO__play_sePh");
+void YS__PRIZEEFFECT_PO__play_se(u8* prizeEffectArg) {
     u8 tmp[16];
-    u8* s0 = a0;
+    u8* prizeEffect = prizeEffectArg;
     YS__OBJ__get_center_pos(tmp, *(u32*)&ys_player);
-    f32* t7 = ((YsPrizeEffect*)s0)->field_4c;
+    f32* t7 = ((YsPrizeEffect*)prizeEffect)->field_4c;
     sound_create_se_at_pos(*(u32*)&t7[3], tmp);
 }
 }  // namespace n001ca910
@@ -833,19 +833,19 @@ namespace n001cbab0 {
 u32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(Arg* a0) asm("_Z40YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_getP3Arg");
 u32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(Arg* a0) {
     Obj* s0 = (Obj*)func_002d1260(a0);
-    u32 t6 = 0;
+    u32 result = 0;
 
     if (YS__OBJ__is_exist((u32)s0) == 0) {
-        return t6;
+        return result;
     }
 
     if ((a0->flags & 1u) == 0) {
-        return t6;
+        return result;
     }
 
     VirtFn fn = (VirtFn)s0->vtbl[42];
-    t6 = fn(s0, a0);
-    return t6;
+    result = fn(s0, a0);
+    return result;
 }
 }  // namespace n001cbab0
 

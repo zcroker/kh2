@@ -26,13 +26,13 @@ void sys_table_set_limt(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d3c18 (from src/anon/auto80_199_queue.cpp)
 namespace n001d3c18 {
-void YS__LIMIT_TABLE__SummonRead(u32 a0) asm("YS__LIMIT_TABLE__SummonRead");
-void YS__LIMIT_TABLE__SummonRead(u32 a0) {
-    u32 s0 = a0;
-    u32 v0 = YS__LIMIT_TABLE__get_filename(s0);
-    YS__CACHE_BUFF__ReadRequestApdx(v0, 5000, 7, 0);
+void YS__LIMIT_TABLE__SummonRead(u32 limitDataArg) asm("YS__LIMIT_TABLE__SummonRead");
+void YS__LIMIT_TABLE__SummonRead(u32 limitDataArg) {
+    u32 limitData = limitDataArg;
+    u32 filename = YS__LIMIT_TABLE__get_filename(limitData);
+    YS__CACHE_BUFF__ReadRequestApdx(filename, 5000, 7, 0);
 
-    u32 p = ((YsLimitData*)s0)->objentry;
+    u32 p = ((YsLimitData*)limitData)->objentry;
     if (p != 0) {
         YS__OBJENTRY__ReadRequest(p, 5000, 7);
     }
@@ -159,36 +159,36 @@ s32 YS__LIMIT_TABLE__is_enable(u8 *p)
 // 001d3de0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d3de0 {
 u32 func_00170978(u32 a0) asm("func_00170978");
-u32 func_001d3de0(u32 a0) asm("func_001d3de0");
-u32 func_001d3de0(u32 a0) {
-    u32 s0 = a0;
-    u32 t15;
+u32 func_001d3de0(u32 limitDataArg) asm("func_001d3de0");
+u32 func_001d3de0(u32 limitDataArg) {
+    u32 limitData = limitDataArg;
+    u32 result;
     u32 b;
     u8 c;
 
-    if (func_00170978(YS__LIMIT_TABLE__get_filename(s0)) == 0) {
-        t15 = 0;
+    if (func_00170978(YS__LIMIT_TABLE__get_filename(limitData)) == 0) {
+        result = 0;
         goto end;
     }
 
-    t15 = ((YsLimitData*)s0)->objentry;
-    if (t15 == 0) {
+    result = ((YsLimitData*)limitData)->objentry;
+    if (result == 0) {
         goto set1;
     }
 
-    b = YS__OBJENTRY__GetCacheBuffStatus(t15, 0);
+    b = YS__OBJENTRY__GetCacheBuffStatus(result, 0);
     b = b & 1u;
     c = (u8)b;
     b = c;
     if (b != 0) {
-        t15 = 0;
+        result = 0;
         goto end;
     }
 
 set1:
-    t15 = 1;
+    result = 1;
 end:
-    return t15;
+    return result;
 }
 } // n001d3de0
 
@@ -454,10 +454,10 @@ struct LimitScoreV { u8 pad_0[8]; u16 f_8; };
 extern u8 save_data asm("save_data");
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1) asm("YS__LIMIT_TABLE__update_score");
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1) {
-    u8* t6 = (u8*)((u32)&save_data + (a0[0] << 1));
-    t6 += 15680;
-    if ((s32)((LimitScoreV*)t6)->f_8 < (s32)a1) {
-        ((LimitScoreV*)t6)->f_8 = (u16)a1;
+    u8* limitScoreV = (u8*)((u32)&save_data + (a0[0] << 1));
+    limitScoreV += 15680;
+    if ((s32)((LimitScoreV*)limitScoreV)->f_8 < (s32)a1) {
+        ((LimitScoreV*)limitScoreV)->f_8 = (u16)a1;
     }
 }
 } // n001d4570
@@ -761,18 +761,18 @@ u32 dk__INFORMATION__openCounter(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk
 u32 func_001d16f8(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d16f8");
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001d4e00");
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
+    u32 mission2D = a0;
     ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001d16f8)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 r4 = ((Mission2D*)s0)->field_4;
-    u32 r9 = s0 + 44;
-    u32 r5 = ((Mission2D*)s0)->field_8;
-    u32 r10 = s0 + 24;
-    u32 r6 = ((Mission2D*)s0)->field_20;
+    u32 r4 = ((Mission2D*)mission2D)->field_4;
+    u32 r9 = mission2D + 44;
+    u32 r5 = ((Mission2D*)mission2D)->field_8;
+    u32 r10 = mission2D + 24;
+    u32 r6 = ((Mission2D*)mission2D)->field_20;
     u32 r7 = 0;
-    u32 r11 = ((Mission2D*)s0)->field_24;
+    u32 r11 = ((Mission2D*)mission2D)->field_24;
     u32 r8 = 4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__INFORMATION__openCounter)(r4, r5, r6, r7, r8, r9, r10, r11);
-    ((Mission2D*)s0)->dk_counter = ret;
+    ((Mission2D*)mission2D)->dk_counter = ret;
     return ret;
 }
 } // n001d4e00

@@ -7,8 +7,8 @@ namespace YS {
 // One item table entry (24 bytes).
 struct ITEM_TABLE {
     u16 id;       // 0
-    u8 f_2;       // 2
-    u8 f_3;
+    u8 type;       // 2
+    u8 flags;
     u16 f_4;      // 4
     u16 f_6;      // 6
     u16 a;        // 8

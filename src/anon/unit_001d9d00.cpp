@@ -70,7 +70,7 @@ struct Arg { u8 pad_0x0[8]; u16 field_8; };
 u32 func_001d9d88(u8* a0) asm("_Z13func_001d9d88Ph");
 u32 func_001d9d88(u8* a0) {
     u32 s0 = 0;
-    u32 v0;
+    u32 result;
     u32 t15 = ((Arg*)a0)->field_8;
     if (t15 == 0) {
         goto set1;
@@ -81,8 +81,8 @@ u32 func_001d9d88(u8* a0) {
 set1:
     s0 = 1;
 end:
-    v0 = s0;
-    return v0;
+    result = s0;
+    return result;
 }
 }  // namespace n001d9d88
 
@@ -403,17 +403,17 @@ namespace n001da340 {
 void prize_try_collect_b(u32 a0, u32 a1) asm("_Z19prize_try_collect_bjj");
 // 0x001d9768: definition moved into src/anon/unit_001d7458.cpp
 
-void prize_try_collect_b(u32 a0, u32 a1) {
+void prize_try_collect_b(u32 a0, u32 prizeEffectArg) {
     (void)a0;
-    u32 s17 = a1;
+    u32 prizeEffect = prizeEffectArg;
     u32 s16 = ys_player;
 
     if (YS__OBJ__is_exist(s16) != 0) {
-        u32 t7 = ((YsPrizeEffect*)s17)->flags;
-        t7 = t7 & 1u;
-        if (t7 != 0) {
-            if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)(s17, s16, 0.0f, 0.0f) != 0) {
-                YS__PRIZEEFFECT__get(s17, s16, 0);
+        u32 flags = ((YsPrizeEffect*)prizeEffect)->flags;
+        flags = flags & 1u;
+        if (flags != 0) {
+            if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)(prizeEffect, s16, 0.0f, 0.0f) != 0) {
+                YS__PRIZEEFFECT__get(prizeEffect, s16, 0);
                 func_001d86a0(1, 0);
                 return;
             }
@@ -876,11 +876,11 @@ extern u8 ys_player asm("ys_player");
 u32 player_exists_and_can_control() asm("_Z29player_exists_and_can_controlv");
 u32 player_exists_and_can_control() {
     u32 s0 = *(u32*)&ys_player;
-    u32 s1 = 0;
+    u32 result = 0;
     if (YS__OBJ__is_exist(s0) != 0) {
-        s1 = (u32)(YS__OBJ__can_control(s0) != 0);  // vtable_call_slot64_flags
+        result = (u32)(YS__OBJ__can_control(s0) != 0);  // vtable_call_slot64_flags
     }
-    return s1;
+    return result;
 }
 }  // namespace n001db200
 

@@ -451,24 +451,24 @@ u32 Obj2D::isHide() { using namespace ::n001396c0;
 
 // ---- 001396d0 from src/anon/tiny.cpp
 namespace n001396d0 {
-void dk__Obj2D__setPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Obj2D__setPausejjjj");
-void dk__Obj2D__setPause(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = ((Obj2DData*)a0)->flags;
+void dk__Obj2D__setPause(u32 obj2DData, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Obj2D__setPausejjjj");
+void dk__Obj2D__setPause(u32 obj2DData, u32 a1, u32 a2, u32 a3) {
+    u32 t = ((Obj2DData*)obj2DData)->flags;
     t |= 0x0020u;
-    ((Obj2DData*)a0)->flags = t;
+    ((Obj2DData*)obj2DData)->flags = t;
 }
 }  // namespace n001396d0
 
 // ---- 001396e0 from src/anon/tiny.cpp
 namespace n001396e0 {
-void dk__Obj2D__resetPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21dk__Obj2D__resetPausejjjj");
-void dk__Obj2D__resetPause(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Obj2D__resetPause(u32 obj2DData, u32 a1, u32 a2, u32 a3) asm("_Z21dk__Obj2D__resetPausejjjj");
+void dk__Obj2D__resetPause(u32 obj2DData, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = ((Obj2DData*)a0)->flags;
+    u32 v = ((Obj2DData*)obj2DData)->flags;
     v &= (u32)((s32)-33);
-    ((Obj2DData*)a0)->flags = v;
+    ((Obj2DData*)obj2DData)->flags = v;
 }
 }  // namespace n001396e0
 
@@ -490,14 +490,14 @@ void dk__Obj2D__setLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00139718 from src/anon/tiny.cpp
 namespace n00139718 {
-void dk__Obj2D__resetLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__resetLocalPausejjjj");
-void dk__Obj2D__resetLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Obj2D__resetLocalPause(u32 obj2DData, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__resetLocalPausejjjj");
+void dk__Obj2D__resetLocalPause(u32 obj2DData, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = ((Obj2DData*)a0)->flags;
+    u32 v = ((Obj2DData*)obj2DData)->flags;
     v &= (u32)((s32)-257);
-    ((Obj2DData*)a0)->flags = v;
+    ((Obj2DData*)obj2DData)->flags = v;
 }
 }  // namespace n00139718
 

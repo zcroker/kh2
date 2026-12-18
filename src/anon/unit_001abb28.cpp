@@ -286,10 +286,10 @@ void YS__WINDOW_BASE__set_tail(u32 a, u32 b, u32 c, u32 d) {
 
 namespace taq3 {
 void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
-void ys_window_tail_next_frame(u8* a0) asm("ys_window_tail_next_frame");
-void ys_window_tail_next_frame(u8* a0) {
-    YiSequence* p = &((YsWinTail*)a0)->seq;
-    if (((YsWinTail*)a0)->on != 0u) {
+void ys_window_tail_next_frame(u8* winTail) asm("ys_window_tail_next_frame");
+void ys_window_tail_next_frame(u8* winTail) {
+    YiSequence* p = &((YsWinTail*)winTail)->seq;
+    if (((YsWinTail*)winTail)->on != 0u) {
         YI__SEQUENCE__SetNumber((u32)p, p->number + 1u);
     }
 }
@@ -553,21 +553,21 @@ void YS__WINDOW__Init(void) {
 namespace obj2d {
 u32 func_001391c8(u32, u32, u32, u32) asm("func_001391c8");
 extern u8 ys_window_obj2d_vtable asm("ys_window_obj2d_vtable");
-u32 func_001ac790(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001ac790");
-u32 func_001ac790(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 func_001ac790(u32 a0, u32 window, u32 a2, u32 a3) asm("func_001ac790");
+u32 func_001ac790(u32 a0, u32 window, u32 a2, u32 a3) {
     YsWindowObj2d* o = (YsWindowObj2d*)a0;
-    o->window = (YsWindow*)a1;
+    o->window = (YsWindow*)window;
     o->field_c = 0;
     o->vt = &ys_window_obj2d_vtable;
-    return func_001391c8(a0, (u32)((YsWindow*)a1)->priority + 25000u, 0, a3);
+    return func_001391c8(a0, (u32)((YsWindow*)window)->priority + 25000u, 0, a3);
 }
-u32 func_001ac7c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
-u32 func_001ac7c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 func_001ac7c8(u32 a0, u32 window, u32 a2, u32 a3) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
+u32 func_001ac7c8(u32 a0, u32 window, u32 a2, u32 a3) {
     YsWindowObj2d* o = (YsWindowObj2d*)a0;
-    o->window = (YsWindow*)a1;
+    o->window = (YsWindow*)window;
     o->field_c = 0;
     o->vt = &ys_window_obj2d_vtable;
-    return func_001391c8(a0, (u32)((YsWindow*)a1)->priority + 25000u, 0, a3);
+    return func_001391c8(a0, (u32)((YsWindow*)window)->priority + 25000u, 0, a3);
 }
 // Run the window's step, then its own step once the window reached state 7.
 struct W;
@@ -612,24 +612,24 @@ namespace a80 {
 void func_001ac728(u32) asm("func_001ac728");
 void YS__WINDOW_CREDIT__update(YsWindow* a0) asm("YS__WINDOW_CREDIT__update");
 void YS__WINDOW_CREDIT__update(YsWindow* a0) {
-    s32 t6 = a0->state;
-    if (t6 == 1) goto L_state1;
-    if (t6 < 2) {
-        if (t6 == 0) {
+    s32 state = a0->state;
+    if (state == 1) goto L_state1;
+    if (state < 2) {
+        if (state == 0) {
             a0->state = 1;
         }
         return;
     }
-    if (t6 == 4) {
+    if (state == 4) {
         a0->state = 7;
     }
     return;
 
 L_state1:
-    u32 t7 = a0->msg.flags;
-    t7 = t7 & 1;
-    t7 = (u8)t7;
-    if (t7 == 0) {
+    u32 flags = a0->msg.flags;
+    flags = flags & 1;
+    flags = (u8)flags;
+    if (flags == 0) {
         return;
     }
     func_001ac728((u32)a0);

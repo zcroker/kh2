@@ -100,8 +100,8 @@ extern u8 cmdata_entries;
 extern f32 D_003760a0;
 extern f32 D_003760a4;
 extern s16 D_003717c8;
-extern u8 D_004f36a8;
-extern u8 D_004f3700;
+extern u8 dk_map_color_default;
+extern u8 dk_map_color_loaded;
 extern u32 D_004f6290;
 
 static inline u32 addr_D_00347e60() { return (u32)&dk_sprite_vtable; }

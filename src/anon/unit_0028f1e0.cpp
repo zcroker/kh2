@@ -384,12 +384,12 @@ void SetMsgId_impl(void* self, int id, int) {
 namespace n0028fb68 {
 void func_0028fb68(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0028fb68");
 extern u32 D_0035f480 asm("D_0035f480");
-void func_0028fb68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2Tz7SelHist6SetMsgEiPKN2YS7MESSAGEE");
-void func_0028fb68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void func_0028fb68(u32 a0, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2Tz7SelHist6SetMsgEiPKN2YS7MESSAGEE");
+void func_0028fb68(u32 a0, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 stride = 884u;
     u32 base = D_0035f480;
     u32 p = (u32)(a0 * stride + base);
-    ((SelHistEntry*)p)->msg = a1;
+    ((SelHistEntry*)p)->msg = msg;
 }
 }  // namespace n0028fb68
 
@@ -632,11 +632,11 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 munnydraw_is_exist(void* a0) asm("munnydraw_is_exist");
 u32 munnydraw_is_exist(void* a0) {
     TzDrawParts* s0 = (TzDrawParts*)a0;
-    u32 v0 = dk_obj2d_is_registered(s0->obj2d);
-    if (v0 == 0u) {
-        v0 = dk_obj2d_is_registered(s0->multiseq);
+    u32 result = dk_obj2d_is_registered(s0->obj2d);
+    if (result == 0u) {
+        result = dk_obj2d_is_registered(s0->multiseq);
     }
-    return v0;
+    return result;
 }
 }  // namespace n00290060
 
@@ -901,11 +901,11 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 timedraw_is_exist(void* a0) asm("timedraw_is_exist");
 u32 timedraw_is_exist(void* a0) {
     TzDrawParts* s0 = (TzDrawParts*)a0;
-    u32 v0 = dk_obj2d_is_registered(s0->obj2d);
-    if (v0 == 0u) {
-        v0 = dk_obj2d_is_registered(s0->multiseq);
+    u32 result = dk_obj2d_is_registered(s0->obj2d);
+    if (result == 0u) {
+        result = dk_obj2d_is_registered(s0->multiseq);
     }
-    return v0;
+    return result;
 }
 }  // namespace n00290580
 
@@ -958,10 +958,10 @@ void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32) asm("dk__Sprite__create");
 void Selector_CreateHelpGra(u8* t, u32 a1, u32 a2, u32 a3) asm("_ZN2Tz8Selector13CreateHelpGraEz");
 void Selector_CreateHelpGra(u8* t, u32 a1, u32 a2, u32 a3) {
     func_00290740(t);
-    u8* s0 = ((TzHelpGraData*)t)->image;
-    YI__IMAGE__Init(s0, a2);
-    YI__IMAGE__InitLoadImage(s0);  // obj_dispatch_bitfield64
-    dk__Sprite__create(t, ((TzHelpGraData*)t)->field_198, a1, s0, a3, 0);
+    u8* image = ((TzHelpGraData*)t)->image;
+    YI__IMAGE__Init(image, a2);
+    YI__IMAGE__InitLoadImage(image);  // obj_dispatch_bitfield64
+    dk__Sprite__create(t, ((TzHelpGraData*)t)->field_198, a1, image, a3, 0);
     u32* q = (u32*)&((TzHelpGraData*)t)->obj.seq;
     q[46] |= 8;
     t[405] = 1;
@@ -1245,13 +1245,13 @@ void itemstat_ctor_b(u32 self) {
 namespace n00290b70 {
 void itemstat_dtor_a(u32 self) asm("itemstat_dtor_a");
 void itemstat_dtor_a(u32 self) {
-    u32 s18 = self;
+    u32 itemStatView = self;
     u32 s16;
     u32 s17;
 
-    if (s18 != (u32)-4364) {
-        s16 = (u32)((ItemStatView*)s18)->field_2a98;
-        s17 = (u32)((ItemStatView*)s18)->items_110c;
+    if (itemStatView != (u32)-4364) {
+        s16 = (u32)((ItemStatView*)itemStatView)->field_2a98;
+        s17 = (u32)((ItemStatView*)itemStatView)->items_110c;
         for (;;) {
             if (s17 == s16) {
                 break;
@@ -1261,9 +1261,9 @@ void itemstat_dtor_a(u32 self) {
         }
     }
 
-    if (s18 != (u32)-2184) {
-        s16 = (u32)((ItemStatView*)s18)->items_110c;
-        s17 = (u32)((ItemStatView*)s18)->items_888;
+    if (itemStatView != (u32)-2184) {
+        s16 = (u32)((ItemStatView*)itemStatView)->items_110c;
+        s17 = (u32)((ItemStatView*)itemStatView)->items_888;
         for (;;) {
             if (s17 == s16) {
                 break;
@@ -1273,9 +1273,9 @@ void itemstat_dtor_a(u32 self) {
         }
     }
 
-    if (s18 != (u32)-4) {
-        s16 = (u32)((ItemStatView*)s18)->items_888;
-        s17 = (u32)((ItemStatView*)s18)->items_4;
+    if (itemStatView != (u32)-4) {
+        s16 = (u32)((ItemStatView*)itemStatView)->items_888;
+        s17 = (u32)((ItemStatView*)itemStatView)->items_4;
         for (;;) {
             if (s17 == s16) {
                 break;
@@ -1291,13 +1291,13 @@ void itemstat_dtor_a(u32 self) {
 namespace n00290c30 {
 void itemstat_dtor_b(u32 self) asm("itemstat_dtor_b");
 void itemstat_dtor_b(u32 self) {
-    u32 s18 = self;
+    u32 itemStatView = self;
     u32 s16;
     u32 s17;
 
-    if (s18 != (u32)-4364) {
-        s16 = (u32)((ItemStatView*)s18)->field_2a98;
-        s17 = (u32)((ItemStatView*)s18)->items_110c;
+    if (itemStatView != (u32)-4364) {
+        s16 = (u32)((ItemStatView*)itemStatView)->field_2a98;
+        s17 = (u32)((ItemStatView*)itemStatView)->items_110c;
         for (;;) {
             if (s17 == s16) {
                 break;
@@ -1307,9 +1307,9 @@ void itemstat_dtor_b(u32 self) {
         }
     }
 
-    if (s18 != (u32)-2184) {
-        s16 = (u32)((ItemStatView*)s18)->items_110c;
-        s17 = (u32)((ItemStatView*)s18)->items_888;
+    if (itemStatView != (u32)-2184) {
+        s16 = (u32)((ItemStatView*)itemStatView)->items_110c;
+        s17 = (u32)((ItemStatView*)itemStatView)->items_888;
         for (;;) {
             if (s17 == s16) {
                 break;
@@ -1319,9 +1319,9 @@ void itemstat_dtor_b(u32 self) {
         }
     }
 
-    if (s18 != (u32)-4) {
-        s16 = (u32)((ItemStatView*)s18)->items_888;
-        s17 = (u32)((ItemStatView*)s18)->items_4;
+    if (itemStatView != (u32)-4) {
+        s16 = (u32)((ItemStatView*)itemStatView)->items_888;
+        s17 = (u32)((ItemStatView*)itemStatView)->items_4;
         for (;;) {
             if (s17 == s16) {
                 break;
@@ -1336,12 +1336,12 @@ void itemstat_dtor_b(u32 self) {
 // 00290cf0 (from src/anon/auto80_199_queue.cpp)
 namespace n00290cf0 {
 u32 memset(...) asm("memset");
-void func_00290cf0(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("_ZN2Tz8ItemStat4InitEPNS_6LayoutEiiiPKsS4_");
-void func_00290cf0(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
+void func_00290cf0(u32 self, u32 layout, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("_ZN2Tz8ItemStat4InitEPNS_6LayoutEiiiPKsS4_");
+void func_00290cf0(u32 self, u32 layout, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     s32 i;
     u32 dst;
 
-    ((ItemStatData*)self)->layout = a1;
+    ((ItemStatData*)self)->layout = layout;
     i = 0;
     ((ItemStatData*)self)->field_2b14 = a2;
     dst = (u32)((ItemStatView*)self)->field_2b2e;

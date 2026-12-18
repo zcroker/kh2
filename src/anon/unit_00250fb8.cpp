@@ -21,14 +21,14 @@
 
 // 00250fb8 (was src/anon/batch_w256.cpp)
 extern u32 D_0035ee80_g asm("D_0035ee80");
-extern u32 D_0035ee68_g asm("D_0035ee68");
+extern u32 D_0035ee68_g asm("cana_msg_cursor");
 namespace n00250fb8 {
 struct NoTail_w256 { ~NoTail_w256() {} };
 /*AMBIG-MULTI*/ // 0017f268: moved to src/yasui/libys/motion.cpp
 
 
 extern "C" u32 cana_layout;
-extern "C" u32 D_0035ee68;
+extern "C" u32 cana_msg_cursor;
 extern "C" u32 D_0035ee6c;
 extern "C" u32 D_0035ee7c;
 extern "C" u32 D_0035ee78;
@@ -44,7 +44,7 @@ void Tz__CANA__isExistAll(void) asm("Tz__CANA__isExistAll");
 void Tz__CANA__isExistAll(void) {
   NoTail_w256 nt;
   if (call4_w256(cana_layout)) return;
-  if (call4_w256(D_0035ee68)) return;
+  if (call4_w256(cana_msg_cursor)) return;
   if (call4_w256(D_0035ee6c)) return;
   if (call4_w256(D_0035ee7c)) return;
   if (call4_w256(D_0035ee78)) return;
@@ -228,7 +228,7 @@ struct O2513b0;
 struct VT2513b0 { u8 pad[20]; void (*f20)(O2513b0*); };
 struct O2513b0 { VT2513b0* vt; };
 extern u32 cana_top_sel asm("cana_top_sel");
-extern O2513b0* D_0035ee68 asm("D_0035ee68");
+extern O2513b0* cana_msg_cursor asm("cana_msg_cursor");
 s32 func_00287cd0() asm("func_00287cd0");
 void func_00139d78_x9577(s32) asm("dk_obj2d_is_registered");
 s32 func_00289380_x9578(s32) asm("select_update_input");
@@ -286,7 +286,7 @@ void Tz__CANA__ControlMenu() {
             if (cana_cur_item_flag_on(r)) {
                 cana_create_msg_cursor();
             } else {
-                if (cana_msg_cursor_exists()) D_0035ee68->vt->f20(D_0035ee68);
+                if (cana_msg_cursor_exists()) cana_msg_cursor->vt->f20(cana_msg_cursor);
                 Tz__CANA__SetupSel();
                 func_00287bd0(1, 0);
             }
@@ -486,7 +486,7 @@ extern void* cana_top_sel asm("cana_top_sel");
 extern void* cana_sel asm("cana_sel");
 extern void* cana_layout asm("cana_layout");
 extern VObj* D_0035ee64 asm("D_0035ee64");
-extern VObj* D_0035ee68 asm("D_0035ee68");
+extern VObj* cana_msg_cursor asm("cana_msg_cursor");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
 void cana_main_lay_fade_out(void) asm("cana_main_lay_fade_out");
@@ -534,8 +534,8 @@ void Tz__CANA__Draw(void) {
         if (D_0035ee64 && dk_obj2d_is_registered(D_0035ee64)) {
             D_0035ee64->vt[5](D_0035ee64);
         }
-        if (D_0035ee68 && dk_obj2d_is_registered(D_0035ee68)) {
-            D_0035ee68->vt[5](D_0035ee68);
+        if (cana_msg_cursor && dk_obj2d_is_registered(cana_msg_cursor)) {
+            cana_msg_cursor->vt[5](cana_msg_cursor);
         }
         cana_msg_cursor_fade_out();
         cana_main_lay_fade_out();
@@ -651,19 +651,19 @@ namespace n00251f40 {
 /*TARGET 00251f40*/
 void cana_create_msg_cursor(void) asm("_Z22cana_create_msg_cursorv");
 void cana_create_msg_cursor(void) {
-    if (dk_obj2d_is_registered(D_0035ee68) == 0) {
-        func_0028d980(D_0035ee68, 30022, 2, 2, cana_layout, 20, 21, -1, 0);
+    if (dk_obj2d_is_registered(cana_msg_cursor) == 0) {
+        func_0028d980(cana_msg_cursor, 30022, 2, 2, cana_layout, 20, 21, -1, 0);
 
-        u32 s0 = D_0035ee68;
-        // Stores through u32 casts: the plain field form lets gcc keep D_0035ee68 in a register.
-        *(u32*)&((DkSpriteMessage*)s0)->text = func_00192048(18405);
+        u32 spriteMessage = cana_msg_cursor;
+        // Stores through u32 casts: the plain field form lets gcc keep cana_msg_cursor in a register.
+        *(u32*)&((DkSpriteMessage*)spriteMessage)->text = func_00192048(18405);
 
-        *(u32*)&((DkSpriteMessage*)D_0035ee68)->align_type = 2;
+        *(u32*)&((DkSpriteMessage*)cana_msg_cursor)->align_type = 2;
 
-        u32 a = D_0035ee68 + 24;
+        u32 a = cana_msg_cursor + 24;
         *(u32*)&((YiSequence*)a)->flags.w = *(u32*)&((YiSequence*)a)->flags.w | 8;
 
-        *(u8*)&((DkSprite*)D_0035ee68)->field_195 = 1;
+        *(u8*)&((DkSprite*)cana_msg_cursor)->field_195 = 1;
     }
 }
 }  // namespace n00251f40
@@ -724,15 +724,15 @@ namespace n00252098 {
 u32 func_00252098(u32 a0) asm("_Z13func_00252098j");
 u32 func_00252098(u32 a0) {
     u32 s0 = a0;
-    u32 v0 = 1;
+    u32 result = 1;
     u32 t = D_003725d0[a0];
     if (t != 0) {
-        v0 = func_001a6d08(t);
+        result = func_001a6d08(t);
     }
     if (s0 == 1) {
-        v0 = (v0 ^ 1) & 0xFF;
+        result = (result ^ 1) & 0xFF;
     }
-    return v0;
+    return result;
 }
 }  // namespace n00252098
 
@@ -993,7 +993,7 @@ void func_00287b18(u32, u32) asm("func_00287b18");
 union UG_00252760 { u32 i; u16 h; u8* p; };
 extern UG_00252760 D_0035ee9c_2760 asm("D_0035ee9c");
 extern UG_00252760 D_0035eea0_2760 asm("D_0035eea0");
-extern UG_00252760 D_0035eea4_2760 asm("D_0035eea4");
+extern UG_00252760 D_0035eea4_2760 asm("alca_layout");
 extern UG_00252760 D_0035eea8_2760 asm("D_0035eea8");
 extern u8* D_00347f80_2760 asm("dk_obj2d_heap");
 struct VT_00252760 { void* (*f)(void*, u32, u32); };
@@ -1040,11 +1040,11 @@ void Tz__ALCA__Exit(void) {
         D_0035eea8 = 0;
     }
 
-    p = D_0035eea4;
+    p = alca_layout;
     if (p != 0) {
         u32 vt = *(u32*)p;
         ((void(*)(u32))(((u32*)vt)[4]))(p);  // vtable slot 4
-        D_0035eea4 = 0;
+        alca_layout = 0;
     }
 }
 }  // namespace n00252810
@@ -1075,7 +1075,7 @@ namespace n00252900 {
 
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
-extern u32* D_0035eea4 asm("D_0035eea4");
+extern u32* alca_layout asm("alca_layout");
 extern s16* D_0035ee9c asm("D_0035ee9c");
 void Tz__ALCA__SetLayList() asm("Tz__ALCA__SetLayList");
 u32* menu_alloc_caller(u32) asm("menu_alloc_caller");
@@ -1097,9 +1097,9 @@ void Tz__ALCA__PauseThread() {
     *p = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p + 6);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(p + 12);  // obj_ctor_36eae8
-    D_0035eea4 = p;
+    alca_layout = p;
     Tz__MenuUtil__CreateLay(p, 30002, 0, 0, D_0035ee9c[0], D_0035ee9c[1], 0, 0, 0);
-    Tz__Layout__SetImageCache(D_0035eea4);
+    Tz__Layout__SetImageCache(alca_layout);
     Tz__ALCA__ChgMode();
 }
 }  // namespace n00252900
@@ -1147,7 +1147,7 @@ void Tz__ALCA__Control() asm("Tz__ALCA__Control");
 s32 func_00287bc0() asm("func_00287bc0");
 void Tz__MenuBase__SaveMode() asm("Tz__MenuBase__SaveMode");
 s32 func_00287db0() asm("func_00287db0");
-extern void* D_0035eea4 asm("D_0035eea4");
+extern void* alca_layout asm("alca_layout");
 extern void* D_0035eea8 asm("D_0035eea8");
 /*TARGET 00252ad8*/
 s32 alca_update_by_mode(void) asm("alca_update_by_mode");
@@ -1155,7 +1155,7 @@ s32 alca_update_by_mode(void) {
     s32 s = func_00287bc0();
     Tz__MenuBase__SaveMode();
     if (func_00287db0()) {
-        if ((D_0035eea4 && dk_obj2d_is_registered(D_0035eea4)) || dk_obj2d_is_registered(D_0035eea8)) return 0;
+        if ((alca_layout && dk_obj2d_is_registered(alca_layout)) || dk_obj2d_is_registered(D_0035eea8)) return 0;
         MENU__pauseExit();
         return 1;
     }
@@ -1170,7 +1170,7 @@ s32 alca_update_by_mode(void) {
 
 // 00252ba8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00252ba8 {
-extern u32 D_0035eea4 asm("D_0035eea4");
+extern u32 alca_layout asm("alca_layout");
 // set_global_byte1
 extern "C" u32 func_0023f100(...) asm("func_0023f100");
 void Tz__ALCA__SetNextLay(...) asm("Tz__ALCA__SetNextLay");
@@ -1179,7 +1179,7 @@ void Tz__ALCA__SetMess(...) asm("Tz__ALCA__SetMess");
 /*TARGET 00252ba8*/
 void alca_next_lay_when_done() asm("_Z23alca_next_lay_when_donev");
 void alca_next_lay_when_done() {
-    if (func_0023f100(D_0035eea4) == (u32)-1) {
+    if (func_0023f100(alca_layout) == (u32)-1) {
         Tz__ALCA__SetNextLay();
         Tz__ALCA__ChgMode();
         Tz__ALCA__SetMess();
@@ -1189,14 +1189,14 @@ void alca_next_lay_when_done() {
 
 // 00252bf0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00252bf0 {
-extern u32 D_0035eea4 asm("D_0035eea4");
+extern u32 alca_layout asm("alca_layout");
 // set_global_byte1
 extern "C" u32 func_0023f100(...) asm("func_0023f100");
 void func_00287da0(...) asm("_ZN2Tz8MenuBase7SetExitEv");
 /*TARGET 00252bf0*/
 void alca_exit_when_lay_done() asm("_Z23alca_exit_when_lay_donev");
 void alca_exit_when_lay_done() {
-    if (func_0023f100(D_0035eea4) == (u32)-1) {
+    if (func_0023f100(alca_layout) == (u32)-1) {
         func_00287da0();
     }
 }
@@ -1207,7 +1207,7 @@ namespace n00252c20 {
 // 0x00248828: definition moved into src/anon/unit_00247ff0.cpp
 
 // --- 00252c20
-extern u32 D_0035eea4 asm("D_0035eea4");
+extern u32 alca_layout asm("alca_layout");
 extern u8* D_0035ee90[] asm("D_0035ee90");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0023f100(u32) asm("func_0023f100");
@@ -1223,21 +1223,21 @@ void Tz__ALCA__Control(void) asm("Tz__ALCA__Control");
 void Tz__ALCA__Control(void) {
     s32 n = func_00287bc0();
     s16 id = ((U250AlcaEntry*)D_0035ee90[n - 1])->field_4;
-    if (func_0023f100(D_0035eea4) == -1) {
+    if (func_0023f100(alca_layout) == -1) {
         Tz__ALCA__SetNextLay();
         Tz__ALCA__ChgMode();
         Tz__ALCA__SetMess();
     }
-    if (func_0023f0c0(D_0035eea4) != id) return;
+    if (func_0023f0c0(alca_layout) != id) return;
     if (!(((U250Pad*)func_00167f18(0))->trig & 4)) return;
     func_00242618(2, 1);
-    func_0023f108(D_0035eea4);
+    func_0023f108(alca_layout);
 }
 }  // namespace n00252c20
 
 // 00252ce0 (was src/anon/batch_wcx.cpp)
 namespace n00252ce0 {
-extern u8* D_0035eea4 asm("D_0035eea4");
+extern u8* alca_layout asm("alca_layout");
 extern s16 D_0035eea0 asm("D_0035eea0");
 extern s16* D_0035ee9c asm("D_0035ee9c");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -1248,20 +1248,20 @@ void Tz__Layout__setNextNum(u8*, s32) asm("Tz__Layout__setNextNum");
 void Tz__ALCA__SetNextLay(void) asm("Tz__ALCA__SetNextLay");
 void Tz__ALCA__SetNextLay(void)
 {
-    dk_obj2d_is_registered(D_0035eea4);
-    if (func_0023f100(D_0035eea4) != -1) return;
-    s32 v = func_0023f0c0(D_0035eea4);
+    dk_obj2d_is_registered(alca_layout);
+    if (func_0023f100(alca_layout) != -1) return;
+    s32 v = func_0023f0c0(alca_layout);
     s32 r = -1;
     for (s32 i = 0; i < D_0035eea0; i++) {
         if (v == D_0035ee9c[i]) { r = D_0035ee9c[i + 1]; break; }
     }
-    if (r >= 0) Tz__Layout__setNextNum(D_0035eea4, r);
+    if (r >= 0) Tz__Layout__setNextNum(alca_layout, r);
 }
 }  // namespace n00252ce0
 
 // 00252d88 (was src/anon/batch_w89.cpp)
 namespace n00252d88 {
-extern void* D_0035eea4 asm("D_0035eea4");
+extern void* alca_layout asm("alca_layout");
 extern s16* D_0035ee90[3] asm("D_0035ee90");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
@@ -1271,8 +1271,8 @@ void func_00287bd0(s32, s32) asm("func_00287bd0");
 void Tz__ALCA__ChgMode(void) asm("Tz__ALCA__ChgMode");
 void Tz__ALCA__ChgMode(void) {
     s32 idx = 0;
-    dk_obj2d_is_registered(D_0035eea4);
-    s32 v = func_0023f0c0(D_0035eea4);
+    dk_obj2d_is_registered(alca_layout);
+    s32 v = func_0023f0c0(alca_layout);
     if (v != 0) {
         if (v == 1) idx = 4;
         else {
@@ -1292,7 +1292,7 @@ void Tz__ALCA__ChgMode(void) {
 
 // 00252e50 (was src/anon/batch_wcx2.cpp)
 namespace n00252e50 {
-extern u32 D_0035eea4 asm("D_0035eea4");
+extern u32 alca_layout asm("alca_layout");
 extern s16 D_0035eea0 asm("D_0035eea0");
 extern s16* D_0035ee9c asm("D_0035ee9c");
 extern u8* D_0035eea8 asm("D_0035eea8");
@@ -1309,7 +1309,7 @@ s32 func_00192048(s32) asm("func_00192048");
 void Tz__ALCA__SetMess(void) asm("Tz__ALCA__SetMess");
 void Tz__ALCA__SetMess(void)
 {
-    s16 v = func_0023f0c0(D_0035eea4);
+    s16 v = func_0023f0c0(alca_layout);
     s32 idx = -1;
     for (s32 i = 0; i < D_0035eea0; i++) {
         if (v == D_0035ee9c[i]) {
@@ -1325,7 +1325,7 @@ void Tz__ALCA__SetMess(void)
     }
     s32 code = idx >= D_0035eea0 - 4 ? 4101 : 4100;
     if (!dk_obj2d_is_registered(D_0035eea8)) {
-        func_0028d980(D_0035eea8, 30012, 0, 0, D_0035eea4, 13, 14, code, 0);
+        func_0028d980(D_0035eea8, 30012, 0, 0, alca_layout, 13, 14, code, 0);
         u32 x = func_0023aa98(D_0035eea8 + 24);
         u8* o = D_0035eea8;
         ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(x);

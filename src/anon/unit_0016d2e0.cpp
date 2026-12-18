@@ -239,13 +239,13 @@ void func_0016d690(void) {}
 namespace n0016d698 {
 void func_0016d698(u8* a0) asm("_ZN2YS16trap_vector_dumpEP8BD_VALUE");
 void func_0016d698(u8* a0) {
-    u8* s0 = a0;
-    u8* s1 = (u8*)((BD_VALUE*)a0)[0].u;
-    u8* t7 = (u8*)((BD_VALUE*)a0)[1].u;
+    u8* values = a0;
+    u8* from = (u8*)((BD_VALUE*)a0)[0].u;
+    u8* to = (u8*)((BD_VALUE*)a0)[1].u;
 
-    f32 f20 = func_002f8ad0(((BdVec3f*)t7)->x, ((BdVec3f*)t7)->z);
-    f20 = f20 - func_002f8ad0(((BdVec3f*)s1)->x, ((BdVec3f*)s1)->z);
-    ((BD_VALUE*)s0)[0].f = func_0017ce10(f20);
+    f32 angle = func_002f8ad0(((BdVec3f*)to)->x, ((BdVec3f*)to)->z);
+    angle = angle - func_002f8ad0(((BdVec3f*)from)->x, ((BdVec3f*)from)->z);
+    ((BD_VALUE*)values)[0].f = func_0017ce10(angle);
 }
 }  // namespace n0016d698
 
@@ -267,12 +267,12 @@ void func_0016d700(BD_VALUE* bd) {
 // 0016d728 (from anon/tiny_auto80_queue.cpp)
 namespace n0016d728 {
 f32 func_002f8ad0(f32, f32) asm("f_atan2f");
-void func_0016d728(u32 a0) asm("_ZN2YS19method_vector_scaleEP8BD_VALUE");
-void func_0016d728(u32 a0) {
-    u32 t7 = ((BD_VALUE*)a0)[0].u;
-    u32 s0 = a0;
-    f32 f0 = func_002f8ad0(((BdVec3f*)t7)->x, ((BdVec3f*)t7)->z);
-    ((BD_VALUE*)s0)[0].f = f0;
+void func_0016d728(u32 bdValue) asm("_ZN2YS19method_vector_scaleEP8BD_VALUE");
+void func_0016d728(u32 bdValue) {
+    u32 vec = ((BD_VALUE*)bdValue)[0].u;
+    u32 values = bdValue;
+    f32 angle = func_002f8ad0(((BdVec3f*)vec)->x, ((BdVec3f*)vec)->z);
+    ((BD_VALUE*)values)[0].f = angle;
 }
 }  // namespace n0016d728
 
@@ -487,25 +487,25 @@ void trap_vector_to_angle(u8* p) {
 
 // 0016db20 (from anon/auto80_199_queue.cpp)
 namespace n0016db20 {
-void func_0016db20(u8* a0) asm("_ZN2gm17trap_thread_startEP8BD_VALUE");
-void func_0016db20(u8* a0) {
-    u32 s0 = ((BD_VALUE*)a0)[0].u;
+void func_0016db20(u8* bdValue) asm("_ZN2gm17trap_thread_startEP8BD_VALUE");
+void func_0016db20(u8* bdValue) {
+    u32 s0 = ((BD_VALUE*)bdValue)[0].u;
     if (s0 != 0) {
         func_0016cff0(D_0034d8a0, s0, s0);
     }
 
-    u32 v0 = obj_list_insert(
+    u32 gmThreadNode = obj_list_insert(
         D_0034d8a0,
-        ((BD_VALUE*)a0)[0].u,
-        ((BD_VALUE*)a0)[1].u,
-        (u32)&((BD_VALUE*)a0)[3],
-        (u32)(((BD_VALUE*)a0)[3].u != 0));
+        ((BD_VALUE*)bdValue)[0].u,
+        ((BD_VALUE*)bdValue)[1].u,
+        (u32)&((BD_VALUE*)bdValue)[3],
+        (u32)(((BD_VALUE*)bdValue)[3].u != 0));
 
-    u32 t7 = ((BD_VALUE*)a0)[2].u;
+    u32 t7 = ((BD_VALUE*)bdValue)[2].u;
     if (t7 != 0) {
-        ((GmThreadNode*)v0)->field_24 = t7;
+        ((GmThreadNode*)gmThreadNode)->field_24 = t7;
     }
-    ((BD_VALUE*)a0)[0].u = v0;
+    ((BD_VALUE*)bdValue)[0].u = gmThreadNode;
 }
 }  // namespace n0016db20
 
@@ -675,9 +675,9 @@ void YS__func_screen_whitein(f32* p) {
 // 0016dfb8 (from ys/traps.cpp)
 namespace n0016dfb8 {
 extern u32 func_00153f08(u32, u32, u32, u32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
-u32 trap_screen_cross_fade(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS22trap_screen_cross_fadeEP8BD_VALUE");
-u32 trap_screen_cross_fade(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00153f08(((BD_VALUE*)a0)[0].u, ((BD_VALUE*)a0)[1].u, a2, a3);
+u32 trap_screen_cross_fade(u32 bdValue, u32 a1, u32 a2, u32 a3) asm("_ZN2YS22trap_screen_cross_fadeEP8BD_VALUE");
+u32 trap_screen_cross_fade(u32 bdValue, u32 a1, u32 a2, u32 a3) {
+    return func_00153f08(((BD_VALUE*)bdValue)[0].u, ((BD_VALUE*)bdValue)[1].u, a2, a3);
 }
 }  // namespace n0016dfb8
 
@@ -732,9 +732,9 @@ u32 func_0016e090(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0016e0c8 {
 u32 YS__SAVERAM_BATTLE__set_partram(u32, u32, u32, u32) asm("YS__SAVERAM_BATTLE__set_partram");
 extern u8 saveram_battle asm("saveram_battle");
-u32 func_0016e0c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS28trap_saveram_set_form_weaponEP8BD_VALUE");
-u32 func_0016e0c8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__SAVERAM_BATTLE__set_partram((u32)&saveram_battle, ((BD_VALUE*)a0)[0].u, ((BD_VALUE*)a0)[1].u, ((BD_VALUE*)a0)[2].u);
+u32 func_0016e0c8(u32 bdValue, u32 a1, u32 a2, u32 a3) asm("_ZN2YS28trap_saveram_set_form_weaponEP8BD_VALUE");
+u32 func_0016e0c8(u32 bdValue, u32 a1, u32 a2, u32 a3) {
+    return YS__SAVERAM_BATTLE__set_partram((u32)&saveram_battle, ((BD_VALUE*)bdValue)[0].u, ((BD_VALUE*)bdValue)[1].u, ((BD_VALUE*)bdValue)[2].u);
 }
 }  // namespace n0016e0c8
 
@@ -1125,10 +1125,10 @@ namespace n0016e800 {
 u32 YS__ITEM__Get(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__ITEM__Get");
 u32 func_0016e800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2YS13trap_item_getEP8BD_VALUE");
 u32 func_0016e800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
-    u32 v0 = YS__ITEM__Get(((BD_VALUE*)a0)[0].u, ((BD_VALUE*)s0)[1].u, 0, a3, a4, a5, a6, a7);
-    ((BD_VALUE*)s0)[0].u = v0;
-    return v0;
+    u32 values = a0;
+    u32 item = YS__ITEM__Get(((BD_VALUE*)a0)[0].u, ((BD_VALUE*)values)[1].u, 0, a3, a4, a5, a6, a7);
+    ((BD_VALUE*)values)[0].u = item;
+    return item;
 }
 }  // namespace n0016e800
 

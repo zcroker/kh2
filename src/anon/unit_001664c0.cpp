@@ -109,12 +109,12 @@ void func_001666b8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001666d0 from src/anon/tiny_auto80_solver.cpp
 namespace n001666d0 {
 void vec3_set_shorts(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15vec3_set_shortsjjjjjjjj");
-void vec3_set_shorts(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15vec3_set_shortsjjjjjjjj");
-void vec3_set_shorts(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    a1 &= 0xffff;
-    ((GsRect166*)a0)->fbp = a2;
+void vec3_set_shorts(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15vec3_set_shortsjjjjjjjj");
+void vec3_set_shorts(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    psm &= 0xffff;
+    ((GsRect166*)a0)->fbp = fbp;
     a3 &= 0xffff;
-    ((GsRect166*)a0)->psm = a1;
+    ((GsRect166*)a0)->psm = psm;
     a4 &= 0xffff;
     ((GsRect166*)a0)->w = a3;
     ((GsRect166*)a0)->h = a4;
@@ -123,12 +123,12 @@ void vec3_set_shorts(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 
 // ---- 001666f0 from src/anon/tiny_auto80_solver.cpp
 namespace n001666f0 {
-void obj_store_masked(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16obj_store_maskedjjjjjjjj");
-void obj_store_masked(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    a1 &= 0xffff;
-    ((GsRect166*)a0)->fbp = a2;
+void obj_store_masked(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16obj_store_maskedjjjjjjjj");
+void obj_store_masked(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    psm &= 0xffff;
+    ((GsRect166*)a0)->fbp = fbp;
     a3 &= 0xffff;
-    ((GsRect166*)a0)->psm = a1;
+    ((GsRect166*)a0)->psm = psm;
     a4 &= 0xffff;
     ((GsRect166*)a0)->w = a3;
     ((GsRect166*)a0)->h = a4;
@@ -137,12 +137,12 @@ void obj_store_masked(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 
 // ---- 00166710 gap: third copy of the rect setter 0x1666d0
 namespace n00166710 {
-void func_00166710(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00166710");
-void func_00166710(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    a1 &= 0xffff;
-    ((GsRect166*)a0)->fbp = a2;
+void func_00166710(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00166710");
+void func_00166710(u32 a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    psm &= 0xffff;
+    ((GsRect166*)a0)->fbp = fbp;
     a3 &= 0xffff;
-    ((GsRect166*)a0)->psm = a1;
+    ((GsRect166*)a0)->psm = psm;
     a4 &= 0xffff;
     ((GsRect166*)a0)->w = a3;
     ((GsRect166*)a0)->h = a4;
@@ -165,14 +165,14 @@ namespace n001667d0 {
 u32 ceil_log2(u32 a0) asm("_Z9ceil_log2j");
 u32 ceil_log2(u32 a0) {
     u32 t6 = 1u;
-    u32 v0 = 0u;
+    u32 result = 0u;
     if (t6 < a0) {
         do {
             t6 = (u32)(t6 << 1);
-            v0 = (u32)((s32)v0 + (1));
+            result = (u32)((s32)result + (1));
         } while (t6 < a0);
     }
-    return v0;
+    return result;
 }
 }  // namespace n001667d0
 
@@ -325,11 +325,11 @@ void func_00166ca8(u16* x, u16* y) {
 // ---- 00166cc8 from src/anon/tiny_auto80_solver.cpp
 namespace n00166cc8 {
 u32 count_div4_compare(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18count_div4_comparejjjjjjjj");
-u32 func_00166cc8(u32 a0) asm("_Z13func_00166cc8j");
-u32 func_00166cc8(u32 a0) {
+u32 func_00166cc8(u32 frObj) asm("_Z13func_00166cc8j");
+u32 func_00166cc8(u32 frObj) {
     u32 v = 0;
-    if (a0 != 0) {
-        v = ((u32(*)(u32))count_div4_compare)((u32)((FrObj*)a0)->sheet);
+    if (frObj != 0) {
+        v = ((u32(*)(u32))count_div4_compare)((u32)((FrObj*)frObj)->sheet);
     }
     return v;
 }
@@ -362,14 +362,14 @@ f32 int_div_float(s32 a0, s32 a1) {
 // ---- 00166d38 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d38 {
 f32 int_div_float(s32, s32) asm("_Z13int_div_floatii");
-f32 dk__GAUGE_STATUS__getHpRate(u32 a0) asm("_Z27dk__GAUGE_STATUS__getHpRatej");
-f32 dk__GAUGE_STATUS__getHpRate(u32 a0) {
-    if (a0 == 0u) {
+f32 dk__GAUGE_STATUS__getHpRate(u32 frObj) asm("_Z27dk__GAUGE_STATUS__getHpRatej");
+f32 dk__GAUGE_STATUS__getHpRate(u32 frObj) {
+    if (frObj == 0u) {
         return 0.0f;
     }
-    YsSheet* t7 = ((FrObj*)a0)->sheet;
-    u32 y = t7->max_hp;
-    u32 x = t7->hp;
+    YsSheet* sheet = ((FrObj*)frObj)->sheet;
+    u32 y = sheet->max_hp;
+    u32 x = sheet->hp;
     return int_div_float(x, y);
 }
 }  // namespace n00166d38
@@ -377,14 +377,14 @@ f32 dk__GAUGE_STATUS__getHpRate(u32 a0) {
 // ---- 00166d70 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d70 {
 f32 int_div_float(s32, s32) asm("_Z13int_div_floatii");
-f32 dk__GAUGE_STATUS__getMpRate(u32 a0) asm("_Z27dk__GAUGE_STATUS__getMpRatej");
-f32 dk__GAUGE_STATUS__getMpRate(u32 a0) {
-    if (a0 == 0u) {
+f32 dk__GAUGE_STATUS__getMpRate(u32 frObj) asm("_Z27dk__GAUGE_STATUS__getMpRatej");
+f32 dk__GAUGE_STATUS__getMpRate(u32 frObj) {
+    if (frObj == 0u) {
         return 0.0f;
     }
-    YsSheet* t7 = ((FrObj*)a0)->sheet;
-    u32 y = t7->max_mp;
-    u32 x = t7->mp;
+    YsSheet* sheet = ((FrObj*)frObj)->sheet;
+    u32 y = sheet->max_mp;
+    u32 x = sheet->mp;
     return int_div_float(x, y);
 }
 }  // namespace n00166d70

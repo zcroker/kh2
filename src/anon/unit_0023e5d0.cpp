@@ -62,15 +62,15 @@ namespace n0023e660 {
 u32 kn__ModelObj__setDefaultTexanm(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z30kn__ModelObj__setDefaultTexanmjjjjjjjj");
 /*TARGET 0023e660*/
 u32 func_0023e660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023e660jjjjjjjj");
-u32 func_0023e660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    a1 += a0;
+u32 func_0023e660(u32 model, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    a1 += model;
     u32 stride = sizeof(Tz::MenuObjSlot);
     u32 idx = ((Tz::MenuObjLayout*)a1)->slot_idx[0];
     idx *= stride;
     a1 = a2;
-    a0 += idx;
-    a0 = ((Tz::MenuObjLayout*)a0)->slots[0].model;
-    return kn__ModelObj__setDefaultTexanm(a0, a1, a2, a3, a4, a5, a6, a7);
+    model += idx;
+    model = ((Tz::MenuObjLayout*)model)->slots[0].model;
+    return kn__ModelObj__setDefaultTexanm(model, a1, a2, a3, a4, a5, a6, a7);
 }
 }  // namespace n0023e660
 
@@ -744,11 +744,11 @@ u32 Tz_Layout_setNum(u32, u32, u32, u32) asm("_ZN2Tz6Layout6setNumEii");
 /*TARGET 0023f108*/
 u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f108jjjj");
 u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
+    u32 layout = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (-1));
-    r16 = r4;
-    r5 = ((TzLayout*)r4)->nextNum;
-    r2 = Tz_Layout_setNum(r4, r5, r6, r7);
+    r16 = layout;
+    r5 = ((TzLayout*)layout)->nextNum;
+    r2 = Tz_Layout_setNum(layout, r5, r6, r7);
     r15 = (u32)((s32)0u + (1));
     ((TzLayout*)r16)->changed = (u8)r15;
     return r2;
@@ -775,11 +775,11 @@ u32 YI__LAYOUT__SetNumber(...) asm("YI__LAYOUT__SetNumber");
 /*TARGET 0023f168*/
 void Tz__Layout__update(u32 a0) asm("_Z18Tz__Layout__updatej");
 void Tz__Layout__update(u32 a0) {
-    s32 s1 = -10;
+    s32 shown_num = -10;
     TzLayout* l = (TzLayout*)a0;
-    if (l->shown_num != s1) {
+    if (l->shown_num != shown_num) {
         YI__LAYOUT__SetNumber(l->layout, l->num);
-        l->shown_num = s1;
+        l->shown_num = shown_num;
         l->changed = 0;
     }
 }

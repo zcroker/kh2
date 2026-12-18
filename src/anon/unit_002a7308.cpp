@@ -205,7 +205,7 @@ void sprite_message_grid_10x2_ctor(void*) asm("sprite_message_grid_10x2_ctor");
 
 /* 002a7678 */
 extern void* jm_mini_game_work asm("jm_mini_game_work");
-extern void* D_0035f604 asm("D_0035f604");
+extern void* jm_mini_game_grid asm("jm_mini_game_grid");
 /*TARGET 002a7678*/
 void Tz__JmMiniGame__Init(void) asm("Tz__JmMiniGame__Init");
 void Tz__JmMiniGame__Init(void) {
@@ -213,7 +213,7 @@ void Tz__JmMiniGame__Init(void) {
     jm_mini_game_work = tz_alloc(0x104, tz_lsys());
     t = tz_alloc(0x2350, tz_lsys());
     sprite_message_grid_10x2_ctor(t);
-    D_0035f604 = t;
+    jm_mini_game_grid = t;
 }
 }  // namespace n002a7678
 
@@ -222,7 +222,7 @@ namespace n002a76d8 {
 typedef void (*VFn)(void*);
 void func_00106420(void*) asm("func_00106420");
 extern void* jm_mini_game_work asm("jm_mini_game_work");
-extern u8* D_0035f604 asm("D_0035f604");
+extern u8* jm_mini_game_grid asm("jm_mini_game_grid");
 /*TARGET 002a76d8*/
 // 0x0029ec40: definition moved into src/anon/unit_0029d008.cpp
 
@@ -234,7 +234,7 @@ void Tz__JmMiniGame__Exit(void) {
         func_00106420(jm_mini_game_work);
         jm_mini_game_work = 0;
     }
-    u8* p = D_0035f604;
+    u8* p = jm_mini_game_grid;
     if (p) {
         u8* e = p + 8720;
         for (;;) {
@@ -243,7 +243,7 @@ void Tz__JmMiniGame__Exit(void) {
             (*(VFn*)(*(u8**)e + 12))(e);
         }
         func_00106420(p);
-        D_0035f604 = 0;
+        jm_mini_game_grid = 0;
     }
 }
 }  // namespace n002a76d8
@@ -648,28 +648,28 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
-extern u8* D_0035f604 asm("D_0035f604");
+extern u8* jm_mini_game_grid asm("jm_mini_game_grid");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_layout asm("jiminy_layout");
 /*TARGET 002a7f58*/
-/* 002a7f58: sets up 10 rows of three sprites (two 436-byte items in D_0035f604's table at 872 bytes per row,
+/* 002a7f58: sets up 10 rows of three sprites (two 436-byte items in jm_mini_game_grid's table at 872 bytes per row,
    plus one 408-byte item at w+0xa998), each placed from its parent and given draw flags 0x60000008. */
 void Tz__JmMiniGame__CreateList(void) asm("Tz__JmMiniGame__CreateList");
-/* 002a7f58: sets up 10 rows of three sprites (two 436-byte items in D_0035f604's table at 872 bytes per row,
+/* 002a7f58: sets up 10 rows of three sprites (two 436-byte items in jm_mini_game_grid's table at 872 bytes per row,
    plus one 408-byte item at w+0xa998), each placed from its parent and given draw flags 0x60000008. */
 void Tz__JmMiniGame__CreateList(void) {
     s32 i = 0;
     s32 off = 0;
     u8* w = func_002766d0();
     u32 flags = 0x60000000; /* top bits 29-30 = 3 */
-    memset(D_0035f604 + 8720, 0, 320);
+    memset(jm_mini_game_grid + 8720, 0, 320);
     s32 base = tz_menu_priority;
     u8* q = w + 0xa998;
     u8* a;
     for (; i < 10; i++) {
-        a = D_0035f604 + off;
+        a = jm_mini_game_grid + off;
         func_0028d980(a, base, jiminy_item_seq, jiminy_item_image, jiminy_layout, 108, -1, -1, 0);
         s32 x = func_0023aa78(a + 24);
         s32 y = func_0023aa18(a + 24);
@@ -681,16 +681,16 @@ void Tz__JmMiniGame__CreateList(void) {
         u32 f = flags | 8; /* loop-invariant: hoisted after base+1/base+2 like the original */
         ((DkSpriteMessage*)a)->color = f;
         func_00138c10(a, 2);
-        a = D_0035f604 + off + 436;
+        a = jm_mini_game_grid + off + 436;
         func_0028d980(a, base + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, -1, 0);
         func_00139620(a);
         func_00138c68(a, y, z);
-        func_0028dcc0(a, D_0035f604 + off);
+        func_0028dcc0(a, jm_mini_game_grid + off);
         off += 872;
         ((DkSpriteMessage*)a)->font_type = 3;
         ((DkSpriteMessage*)a)->color = f;
         ((DkSpriteMessage*)a)->align_type = 1;
-        ((DkSpriteMessage*)a)->text = (u32)(D_0035f604 + i * 32 + 8720);
+        ((DkSpriteMessage*)a)->text = (u32)(jm_mini_game_grid + i * 32 + 8720);
         func_0028d8c0(q, base + 2, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, a);
         q += 408;
@@ -701,7 +701,7 @@ void Tz__JmMiniGame__CreateList(void) {
 // 002a81a8 (was src/anon/batch_wcx.cpp)
 namespace n002a81a8 {
 typedef void (*VFn)(u8*);
-extern E436 (*D_0035f604b)[2] asm("D_0035f604");
+extern E436 (*D_0035f604b)[2] asm("jm_mini_game_grid");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 void jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
@@ -728,7 +728,7 @@ namespace n002a8258 {
 // ---- 0013793c
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 struct VObj436 { void** vt; u8 pad[432]; };
-extern VObj436 (*D_0035f604)[2] asm("D_0035f604");
+extern VObj436 (*jm_mini_game_grid)[2] asm("jm_mini_game_grid");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
 /*TARGET 002a8258*/
@@ -736,8 +736,8 @@ void jmminigame_leave_list(void) asm("jmminigame_leave_list");
 void jmminigame_leave_list(void) {
     for (s32 i = 0; i < 10; i++) {
         for (s32 j = 0; j < 2; j++) {
-            if (dk_obj2d_is_registered((u8*)&D_0035f604[i][j])) {
-                VObj436* o = &D_0035f604[i][j];
+            if (dk_obj2d_is_registered((u8*)&jm_mini_game_grid[i][j])) {
+                VObj436* o = &jm_mini_game_grid[i][j];
                 ((void (*)(VObj436*))o->vt[5])(o);
             }
         }

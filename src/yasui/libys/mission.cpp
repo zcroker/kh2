@@ -238,7 +238,7 @@ L001bb684:
     (void)param;
 }
 
-struct MissionSignalHook { u8 pad_0x0[8]; u32 f_8; };  // record returned by YS__SIGNAL_HOOK__Search
+struct MissionSignalHook { u8 pad_0x0[8]; u32 progress_flag; };  // record returned by YS__SIGNAL_HOOK__Search
 void func_001bb6d0(u32 signalArg) {
     u32 signal = signalArg;
     u32 hookKey = signal;
@@ -246,7 +246,7 @@ void func_001bb6d0(u32 signalArg) {
     if (hook != 0) {
         hook = YS__SIGNAL_HOOK__Search(7, hookKey);
         if (hook != 0) {
-            u32 flagId = ((MissionSignalHook*)hook)->f_8;
+            u32 flagId = ((MissionSignalHook*)hook)->progress_flag;
             if (flagId != 0xffff) {
                 if (func_00181500(flagId) != 0) {
                     return YS__MISSION__complete(ys_mission_current, 156, signal);

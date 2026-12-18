@@ -1274,8 +1274,8 @@ extern U2_1eaee0 ppp_cur_pobj asm("ppp_cur_pobj");
 void pppMatrixLoc(s32 a0, s32 a1, u32** a2) asm("pppMatrixLoc");
 // Copies the owner's 3-float vector at +0xa0 into the global object's x/y/z (after sceVu0UnitMatrix on it).
 // The vector pointer is formed before the call, so it stays a separate register (t5) after it.
-void pppMatrixLoc(s32 a0, s32 a1, u32** a2) {
-    u8* p = (u8*)(a0 + *((PppCmd*)a2)->offs);
+void pppMatrixLoc(s32 a0, s32 a1, u32** pppCmd) {
+    u8* p = (u8*)(a0 + *((PppCmd*)pppCmd)->offs);
     f32* v = (f32*)(p + 160);
     sceVu0UnitMatrix((u8*)ppp_cur_pobj.p + 0x10);
     ppp_cur_pobj.p->x = v[0];
@@ -1835,10 +1835,10 @@ extern Oeb* ppp_data_header asm("ppp_data_header");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 s32 func_0021d048(u8*, Peb*, s32) asm("func_0021d048");
 /*TARGET 001ebb30*/
-void pppDrawShapeDraw(u8* a0, A1eb* a1, A2eb* a2) asm("pppDrawShapeDraw");
-void pppDrawShapeDraw(u8* a0, A1eb* a1, A2eb* a2) {
-    u8* q = ((PppPObj*)a0)->work + a2->fc->a;
-    u8* t = ((PppPObj*)a0)->work + a2->fc->b;
+void pppDrawShapeDraw(u8* pppPObj, A1eb* a1, A2eb* a2) asm("pppDrawShapeDraw");
+void pppDrawShapeDraw(u8* pppPObj, A1eb* a1, A2eb* a2) {
+    u8* q = ((PppPObj*)pppPObj)->work + a2->fc->a;
+    u8* t = ((PppPObj*)pppPObj)->work + a2->fc->b;
     if (a1->f4 != 0xffff) {
         Eeb* e = &ppp_data_header->f14[a1->f4];
         Peb p;

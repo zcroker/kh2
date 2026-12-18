@@ -32,8 +32,8 @@ struct H2b1 { u8 b0; u8 b1; u16 id; u16 w4; u8 pad[10]; };
 struct T2b1 { s32 x0; s32 x4; s32 count; s32 xc; H2b1 e[1]; };
 struct W2b1 { u8 pad[0x1e4]; u16 bits[2]; struct { s8 v; u8 p[3]; } q[1]; };
 union U2b1 { E2b1* p; u32 u; };
-extern U2b1 D_0035f630_u asm("D_0035f630");
-#define D_0035f630 D_0035f630_u.p
+extern U2b1 D_0035f630_u asm("jm_puzzle_image_info");
+#define jm_puzzle_image_info D_0035f630_u.p
 extern S2b1* jm_puzzle_work asm("jm_puzzle_work");
 T2b1* func_00294000(s32) asm("func_00294000");
 W2b1* func_002a9d68(void) asm("func_002a9d68");
@@ -50,7 +50,7 @@ void Tz__JmPuzzle__ChkImageInfo(void) {
     H2b1* e = t->e;
     W2b1* w = func_002a9d68();
     jm_puzzle_work->cnt = 0;
-    memset(D_0035f630, 0, 0x168);
+    memset(jm_puzzle_image_info, 0, 0x168);
     u16* bits;
     for (i = 0; (s32)i < t->count; i++, e++) {
         bits = w->bits;
@@ -66,19 +66,19 @@ void Tz__JmPuzzle__ChkImageInfo(void) {
                 j++;
             } while (j < n);
         }
-        D_0035f630[i].a = (found || func_00276c18()) ? 1 : 0;
-        D_0035f630[i].b = found;
-        if (D_0035f630[i].b) jm_puzzle_work->cnt++;
-        { s32 m = 1 << (i & 15); D_0035f630[i].c = (bits[i >> 4] & m) != 0; }
-        D_0035f630[i].d = (e->b1 & 0xf) != 0;
-        D_0035f630[i].e = (e->b1 & 0xf0) != 0;
-        if (D_0035f630[i].b) func_00192c90(func_00192048(e->id), D_0035f630[i].name);
-        else Tz__MenuUtil__MakeQuestionStr(e->id, D_0035f630[i].name, 32);
-        D_0035f630[i].kind = e->b0;
-        D_0035f630[i].id = e->w4;
+        jm_puzzle_image_info[i].a = (found || func_00276c18()) ? 1 : 0;
+        jm_puzzle_image_info[i].b = found;
+        if (jm_puzzle_image_info[i].b) jm_puzzle_work->cnt++;
+        { s32 m = 1 << (i & 15); jm_puzzle_image_info[i].c = (bits[i >> 4] & m) != 0; }
+        jm_puzzle_image_info[i].d = (e->b1 & 0xf) != 0;
+        jm_puzzle_image_info[i].e = (e->b1 & 0xf0) != 0;
+        if (jm_puzzle_image_info[i].b) func_00192c90(func_00192048(e->id), jm_puzzle_image_info[i].name);
+        else Tz__MenuUtil__MakeQuestionStr(e->id, jm_puzzle_image_info[i].name, 32);
+        jm_puzzle_image_info[i].kind = e->b0;
+        jm_puzzle_image_info[i].id = e->w4;
     }
 }
-#undef D_0035f630
+#undef jm_puzzle_image_info
 }  // namespace n002b1db8
 
 // 002b20b8 (was src/anon/batch_wcx2.cpp)
@@ -150,11 +150,11 @@ void func_002b2220(void) {
 namespace n002b2338 {
 /*TARGET 002b2338*/
 u32 jmpuzzle_nth_flagged_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26jmpuzzle_nth_flagged_indexjjjjjjjj");
-extern u32 D_0035f630 asm("D_0035f630");
+extern u32 jm_puzzle_image_info asm("jm_puzzle_image_info");
 u32 jmpuzzle_nth_flagged_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r12, r13, r14, r15;
     r13 = 0u;
-    r14 = D_0035f630;
+    r14 = jm_puzzle_image_info;
     r2 = 0u;
     r12 = (u32)(0x0100u << 16);
     while (1) {
@@ -197,7 +197,7 @@ s32 jmpuzzle_grid_index(s32 a0, s32 a1) {
 namespace n002b23e0 {
 s32 func_00276608(s32) asm("func_00276608");
 s32 jmpuzzle_nth_flagged_index(s32) asm("jmpuzzle_nth_flagged_index");
-extern u8* D_0035f630 asm("D_0035f630");
+extern u8* jm_puzzle_image_info asm("jm_puzzle_image_info");
 /*TARGET 002b23e0*/
 // 0x00282c68: definition moved into src/anon/unit_00282c68.cpp
 
@@ -206,7 +206,7 @@ u8* Tz__JmPuzzle__GetImageInfo(s32 i) asm("Tz__JmPuzzle__GetImageInfo");
 
 u8* Tz__JmPuzzle__GetImageInfo(s32 i) {  // list_entry_by_index_checked
     if (i < 0) i = func_00276608(28);
-    return D_0035f630 + jmpuzzle_nth_flagged_index(i) * 36;
+    return jm_puzzle_image_info + jmpuzzle_nth_flagged_index(i) * 36;
 }
 }  // namespace n002b23e0
 
