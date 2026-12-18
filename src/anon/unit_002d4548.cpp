@@ -1439,15 +1439,15 @@ f32 Ti__MGOarashiPo__get_separate_speed(u8* p) {
     MGOConfig* c = (MGOConfig*)func_002d1878(o);
     MGOConfig* d = (MGOConfig*)func_002d1878(o);
     f32 x = ((MGOPo*)p)->separate_time;
-    f32 k = b->field_a0;
+    f32 k = b->separate_hold_time;
     f32 w;
-    if (x < k) return a->field_9c;
-    w = c->field_a4;
+    if (x < k) return a->separate_speed_start;
+    w = c->separate_blend_time;
     if (x < k + w) {
         f32 t = (x - k) / w;
-        return a->field_9c * (1.0f - t) + d->field_a8 * t;
+        return a->separate_speed_start * (1.0f - t) + d->separate_speed_end * t;
     }
-    return d->field_a8;
+    return d->separate_speed_end;
 }
 }  // namespace n002d60e8
 

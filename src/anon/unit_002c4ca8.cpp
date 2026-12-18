@@ -222,7 +222,7 @@ u32 dk__WM_LANDING__get_jump_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = ((WmLanding*)a0)->field_18;
+    u32 v = ((WmLanding*)a0)->flags;
     v &= 0x0002u;
     return (v != 0);
 }

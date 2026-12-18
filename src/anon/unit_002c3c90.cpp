@@ -56,7 +56,7 @@ void dk__WM_LANDING__select(u8* wmLanding) {
         if (func_002891e8((void*)((WmLanding*)wmLanding)->select) == 0) {
             func_002cac40(2);
             ((WmLanding*)wmLanding)->exit_kind = 1;
-            ((WmLanding*)wmLanding)->field_18 |= 2;
+            ((WmLanding*)wmLanding)->flags |= 2;
             *(W254S10*)((WmLanding*)wmLanding)->exit_obj = *(W254S10*)wlds_find(((WmLanding*)wmLanding)->story_kind);
             func_002c3da0(wmLanding);
             func_002c8648();

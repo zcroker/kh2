@@ -1673,7 +1673,7 @@ extern "C" void YS__SHEET__set_mpdrive_time(u32, f32);
 void YS::SHEET::mpdrive(f32 ratio) {
     f32 f0 = ratio;
     YsSheetSub12c* t7 = (YsSheetSub12c*)YS_SHEET(this)->field_12c;
-    f32 f12 = t7->field_1c;
+    f32 f12 = t7->mpdrive_time;
     u32 sheet = ((YsSheetMpdrive*)this)->sheet;
     f12 = (f32)(f12 * f0);
     YS__SHEET__set_mpdrive_time(sheet, f12);

@@ -405,7 +405,7 @@ f32* Ti__Path__get_dir(f32*, u8*, f32, f32) asm("Ti__Path__get_dir");
 f32* Ti__Path__get_next_movement(f32* out, Ti::Path* p) asm("Ti__Path__get_next_movement");
 f32* Ti__Path__get_next_movement(f32* out, Ti::Path* p) {
     Ti__Path__get_dir(out, (u8*)p, p->tension, 1.0f);
-    out[3] = p->field_14;
+    out[3] = p->speed;
     return out;
 }
 }  // namespace n002cbca0
@@ -424,7 +424,7 @@ namespace n002cbd08 {
 u32 Ti__Path__forward_pointer(u32, u32, u32, u32) asm("_Z25Ti__Path__forward_pointerjjjj");
 u32 func_002cbd08(u32 path, u32 a1, u32 a2, u32 a3) asm("_Z13func_002cbd08jjjj");
 u32 func_002cbd08(u32 path, u32 a1, u32 a2, u32 a3) {
-    return Ti__Path__forward_pointer(path, (u32)&((Ti::Path*)path)->field_18, a2, a3);
+    return Ti__Path__forward_pointer(path, (u32)&((Ti::Path*)path)->curve_pos, a2, a3);
 }
 }  // namespace n002cbd08
 
@@ -491,7 +491,7 @@ void split_float_call(f32) asm("_Z16split_float_callf");
 u32 func_002cbed8(...) asm("_Z13func_002cbed8jj");
 u32 func_002cbed8(u32 out, u32 path) asm("_Z13func_002cbed8jj");
 u32 func_002cbed8(u32 out, u32 path) {
-    split_float_call(((Ti::Path*)path)->field_18);                     
+    split_float_call(((Ti::Path*)path)->curve_pos);                     
     return out;
 }
 }  // namespace n002cbed8
@@ -510,7 +510,7 @@ void Ti__Path__calc_curve_pos_at(QW_w1517*, f32) asm("Ti__Path__calc_curve_pos_a
 // Returns the direction the path is going at its current point.
 QW_w1517* Ti__Path__get_current_dir(QW_w1517* out, u32 path) asm("Ti__Path__get_current_dir");
 QW_w1517* Ti__Path__get_current_dir(QW_w1517* out, u32 path) {
-    Ti__Path__calc_curve_pos_at(out, ((Ti::Path*)path)->field_18);
+    Ti__Path__calc_curve_pos_at(out, ((Ti::Path*)path)->curve_pos);
     Normalize_w1517(out);
     return out;
 }
@@ -1073,7 +1073,7 @@ void Ti__Path__clear_active_path(u8* p) {
         q->head = 0;
         q->field_1c = -2.0f;
         q->count = 0;
-        q->field_18 = 0.0f;
+        q->curve_pos = 0.0f;
     }
 }
 }  // namespace n002cd260
@@ -1912,7 +1912,7 @@ void func_002ce870(Ti::Path* a0, u32 a1) {
     ti_path_curve_lerp(tmp, (u32)s0, t6, frac);
     func_0016ace0(s1, tmp);
 
-    s0->field_18 = f20;
+    s0->curve_pos = f20;
 }
 }  // namespace n002ce870
 

@@ -978,7 +978,7 @@ Shared offsets: 3 (names differ at 0, type or sign differs at 1). Offsets named 
 
 Views: `MgJumpCfg` (unit_002da040_structs.hpp, 0xb8); `MgJumpConfig` (unit_002de3c8_structs.hpp, 0x108); `MGOConfig` (unit_002d4548_structs.hpp, 0x108)
 
-Shared offsets: 11 (names differ at 3, type or sign differs at 0). Offsets named by only one view: 21. **Sizes differ:** 0xb8, 0x108.
+Shared offsets: 11 (names differ at 6, type or sign differs at 0). Offsets named by only one view: 21. **Sizes differ:** 0xb8, 0x108.
 
 | Offset | Views (type name: views) | Status | Proposed name |
 |---|---|---|---|
@@ -986,9 +986,9 @@ Shared offsets: 11 (names differ at 3, type or sign differs at 0). Offsets named
 | 0x10 | `f32[12] field_10`: MgJumpCfg, MgJumpConfig | same | `field_10` |
 | 0x40 | `f32[13] field_40`: MgJumpCfg, MgJumpConfig | same | `field_40` |
 | 0x74 | `f32 field_74`: MgJumpCfg, MgJumpConfig | same | `field_74` |
-| 0xa0 | `f32 field_a0`: MgJumpCfg, MgJumpConfig, MGOConfig | same | `field_a0` |
-| 0xa4 | `f32 field_a4`: MgJumpCfg, MgJumpConfig, MGOConfig | same | `field_a4` |
-| 0xa8 | `f32 field_a8`: MgJumpCfg, MgJumpConfig, MGOConfig | same | `field_a8` |
+| 0xa0 | `f32 field_a0`: MgJumpCfg, MgJumpConfig<br>`f32 separate_hold_time`: MGOConfig | names differ | `field_a0` |
+| 0xa4 | `f32 field_a4`: MgJumpCfg, MgJumpConfig<br>`f32 separate_blend_time`: MGOConfig | names differ | `field_a4` |
+| 0xa8 | `f32 field_a8`: MgJumpCfg, MgJumpConfig<br>`f32 separate_speed_end`: MGOConfig | names differ | `field_a8` |
 | 0xb4 | `f32 field_b4`: MgJumpCfg, MgJumpConfig | same | `field_b4` |
 | 0xcc | `f32 voice_param`: MgJumpConfig<br>`f32 field_cc`: MGOConfig | names differ | `voice_param` |
 | 0x100 | `f32 roo_way_b`: MgJumpConfig<br>`f32 field_100`: MGOConfig | names differ | `roo_way_b` |

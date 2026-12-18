@@ -19,8 +19,8 @@ namespace Ti {
         s32 capacity;                     // 0x0c ring size
         u8 loop;                          // 0x10 nonzero = the path loops back to its start
         u8 pad_0x11[3];
-        f32 field_14;                     // 0x14
-        f32 field_18;                     // 0x18
+        f32 speed;                     // 0x14
+        f32 curve_pos;                     // 0x18
         f32 field_1c;                     // 0x1c
         f32 field_20;                     // 0x20
         f32 tension;                      // 0x24 spline tension of the curve
@@ -42,8 +42,8 @@ namespace Ti {
     TI_PATH_CHECK(count, 0x08);
     TI_PATH_CHECK(capacity, 0x0c);
     TI_PATH_CHECK(loop, 0x10);
-    TI_PATH_CHECK(field_14, 0x14);
-    TI_PATH_CHECK(field_18, 0x18);
+    TI_PATH_CHECK(speed, 0x14);
+    TI_PATH_CHECK(curve_pos, 0x18);
     TI_PATH_CHECK(field_1c, 0x1c);
     TI_PATH_CHECK(tension, 0x24);
     TI_PATH_CHECK(points, 0x80);

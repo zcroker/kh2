@@ -52,7 +52,7 @@ namespace g00292e60 {
 // Read request handed to the unit-load read callback.
 struct UnitLoadReq {
     u32 field_0;
-    s32 field_4;   // set to 1 by the callback
+    s32 done;   // set to 1 by the callback
     u32 field_8;   // gets the callback's a1
     s32 field_c;   // callback does nothing when 0
 };
@@ -67,7 +67,7 @@ void cb(u32 a0, u32 a1, u8* a2) {
     UnitLoadReq* r = (UnitLoadReq*)a2;
     if (r && r->field_c) {
         r->field_8 = a1;
-        r->field_4 = 1;
+        r->done = 1;
     }
     D_0035f4e2 = 0;
     unitload_queue_pop_front();

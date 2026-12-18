@@ -20,7 +20,7 @@
 // YS::CURSOR (0x16c bytes): ctor YS__CURSOR__ctor.
 struct YsCursor {
     s32 state;           // 0x00 0 off, 1 choosing (up/down moves cur), 2 confirmed, waiting for the sequence to end (YS__CURSOR__exec)
-    s32 cur;             // 0x04 selected choice index, 0 .. msg.field_20 - 1
+    s32 cur;             // 0x04 selected choice index, 0 .. msg.choice_count - 1
     s32 field_8;         // 0x08
     s32 x;               // 0x0c (draw position, copied to seq)
     s32 y;               // 0x10 draw y position, copied to seq
@@ -65,11 +65,11 @@ struct YsMessageDraw {
     u8 pad_0x04[0x0c - 0x04];
     u32 page;         // 0x0c (passed to set_page)
     u8 pad_0x10[0x20 - 0x10];
-    s32 field_20;        // 0x20 (> 0 selects turn-page mode 2)
+    s32 choice_count;        // 0x20 (> 0 selects turn-page mode 2)
     u8 pad_0x24[0x50 - 0x24];
 };
 YS_WIN_CHECK(YsMessageDraw, page, 0x0c);
-YS_WIN_CHECK(YsMessageDraw, field_20, 0x20);
+YS_WIN_CHECK(YsMessageDraw, choice_count, 0x20);
 YS_WIN_SIZE(YsMessageDraw, 0x50);
 
 union YsWord { u32 u; s32 s; f32 f; };

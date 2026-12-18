@@ -20,7 +20,7 @@ struct MgALEscape {
     u8 pad_0x04[0x54];
     u8 field_58;            // 0x58, set to 1 at the end of the constructor
     u8 pad_0x59[0x7];
-    u8* field_60;           // 0x60, file loaded by func_001708f8 ("al_14")
+    u8* bar_data;           // 0x60, file loaded by func_001708f8 ("al_14")
     u8* course_info;        // 0x64, result of Ti::MapPathOpt::get_course_info
     u8 path[4];             // 0x68, Ti::MapPathOpt (size unknown)
     u32 afp_data;           // 0x6c, data passed to the Ti::Afp constructor
@@ -29,7 +29,7 @@ struct MgALEscape {
     f32 path_pos;           // 0x78, passed to Ti::Afp::calc_all_matrix
 };
 MJ_CHECK(MgALEscape, field_58, 0x58);
-MJ_CHECK(MgALEscape, field_60, 0x60);
+MJ_CHECK(MgALEscape, bar_data, 0x60);
 MJ_CHECK(MgALEscape, course_info, 0x64);
 MJ_CHECK(MgALEscape, path, 0x68);
 MJ_CHECK(MgALEscape, afp_data, 0x6c);

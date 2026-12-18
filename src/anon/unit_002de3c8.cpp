@@ -2604,7 +2604,7 @@ void Ti__MG_ALEscape__MG_ALEscape(u8* p, u32 a)
     ((MgALEscape*)p)->afp_data = 0;
     func_002ceae8(p, &s, (u8*)"al_14");
     u8* r = func_001708f8(&s, -1);
-    ((MgALEscape*)p)->field_60 = r;
+    ((MgALEscape*)p)->bar_data = r;
     Ti__MapPathOpt__set(((MgALEscape*)p)->path, ((MgBarEnt*)bar_find_nth(r, 42, 0))->field_8);
     ((MgALEscape*)p)->afp_data = ((MgBarEnt*)bar_find_nth(r, 42, 1))->field_8;
     u8* x = func_001063c0(12, func_001050c8());

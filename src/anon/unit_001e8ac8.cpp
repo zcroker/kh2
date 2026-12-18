@@ -1424,11 +1424,11 @@ void pppChrSclXYZMatrix(void* a0, f32* s) {
     f32 k = s[1];
     f32 mx = s[2];
     PppMng* t = ppp_part_mng;
-    f32 x = t->field_40;
+    f32 x = t->chr_scale_x;
     m[0] = x + x * k;
     if (mx < m[0]) m[0] = mx;
     m[10] = m[0];
-    f32 y = t->field_44;
+    f32 y = t->chr_scale_y;
     m[5] = y + y * k;
     if (mx < m[5]) m[5] = mx;
     sceVu0MulMatrix((u8*)ppp_cur_pobj->mtx[0], m, (u8*)ppp_cur_pobj->mtx[0]);
@@ -1451,7 +1451,7 @@ void pppChrSclXZMatrix(void* unused, f32* s) asm("pppChrSclXZMatrix");
 void pppChrSclXZMatrix(void* unused, f32* s) {
     f32 m[16];
     sceVu0UnitMatrix(m);  // vu_store_w_splat
-    f32 base = ppp_part_mng->field_40;
+    f32 base = ppp_part_mng->chr_scale_x;
     f32 lim = s[2];
     u8* t = (u8*)ppp_cur_pobj->mtx[0];
     m[0] = base + base * s[1];
@@ -1476,7 +1476,7 @@ void pppChrSclYMatrix(void*, f32* v) asm("pppChrSclYMatrix");
 void pppChrSclYMatrix(void*, f32* v) {
     f32 m[4][4];
     sceVu0UnitMatrix(m);  // vu_store_w_splat
-    f32 h = ppp_part_mng->field_44;
+    f32 h = ppp_part_mng->chr_scale_y;
     f32 y = h + h * v[1];
     m[1][1] = y;
     if (v[2] < y) m[1][1] = v[2];
@@ -1502,7 +1502,7 @@ void pppChrYSclXYZMatrix(void*, f32* v) asm("pppChrYSclXYZMatrix");
 void pppChrYSclXYZMatrix(void*, f32* v) {
     f32 m[4][4];
     sceVu0UnitMatrix(m);  // vu_store_w_splat
-    f32 h = ppp_part_mng->field_44;
+    f32 h = ppp_part_mng->chr_scale_y;
     f32 y = h + h * v[1];
     m[1][1] = y;
     if (v[2] < y) m[1][1] = v[2];
@@ -1526,7 +1526,7 @@ void pppChrXSclXYZMatrix(u32 a0, f32* a1) asm("pppChrXSclXYZMatrix");
 void pppChrXSclXYZMatrix(u32 a0, f32* a1) {
     f32 m[16] __attribute__((aligned(16)));
     sceVu0UnitMatrix(m);  // vu_store_w_splat
-    f32 s = ppp_part_mng->field_40;
+    f32 s = ppp_part_mng->chr_scale_x;
     f32 v = s + s * a1[1];
     m[0] = v;
     if (a1[2] < v) m[0] = a1[2];

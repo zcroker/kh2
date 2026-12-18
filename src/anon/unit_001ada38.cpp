@@ -937,7 +937,7 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
     m->mode = mode;
     m->field_04 = 0;
     m->state = 0;
-    m->field_0c = 0;
+    m->mickey_rescue = 0;
     {
         Sub* p = &m->s1;
         Sub* q = &m->s2;
@@ -988,7 +988,7 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
     m->mode = mode;
     m->field_04 = 0;
     m->state = 0;
-    m->field_0c = 0;
+    m->mickey_rescue = 0;
     {
         Sub* p = &m->s1;
         Sub* q = &m->s2;
@@ -1069,7 +1069,7 @@ s32 YS__FRIEND__can_sacrifice_leave(u8*) asm("YS__FRIEND__can_sacrifice_leave");
 f32 func_002f8b30(f32, f32) asm("func_002f8b30");
 #define MAX257(a, b) ((a) > (b) ? (a) : (b))
 // Game over: when every present party member can sacrifice-leave, rolls a random chance (from
-// player prefs and a save counter) and sets field_0c when it passes (probably Mickey's rescue).
+// player prefs and a save counter) and sets mickey_rescue when it passes (probably Mickey's rescue).
 void YS__GAMEOVER__check_mickey(YsGameOver* gameOver) asm("YS__GAMEOVER__check_mickey");
 void YS__GAMEOVER__check_mickey(YsGameOver* gameOver) {
     for (s32 i = 0; i < 2; i++) {
@@ -1080,7 +1080,7 @@ void YS__GAMEOVER__check_mickey(YsGameOver* gameOver) {
     }
     f32 m = MAX257(func_002f8b30(ys_pref_player->field_d8, (f32)save_data.h), ys_pref_player->field_dc);
     rand_state *= 0x10dcd;
-    if ((f32)rand_state * 2.3283064365386963e-10f < m) gameOver->field_0c = 1;
+    if ((f32)rand_state * 2.3283064365386963e-10f < m) gameOver->mickey_rescue = 1;
 }
 }  // namespace n001aefa0
 
@@ -1100,12 +1100,12 @@ static inline bool Is12(U1ada38Obj* p) { return p->field_b50 == 12; }
 void YS__GAMEOVER__setup(YsGameOver* o) asm("YS__GAMEOVER__setup");
 void YS__GAMEOVER__setup(YsGameOver* o)
 {
-    if (o->field_0c == 0) func_001bb468(o);
+    if (o->mickey_rescue == 0) func_001bb468(o);
     else o->s1.g = (void*)func_001af638;
     if (o->mode == 3) {
-        o->field_10 = request_pool_block64(33);
+        o->pool_block = request_pool_block64(33);
     } else {
-        o->field_10 = request_pool_block64(1);
+        o->pool_block = request_pool_block64(1);
         o->s2.g = (void*)func_001af6f0;
     }
     U1ada38Obj* p = (U1ada38Obj*)ys_player;
@@ -1376,7 +1376,7 @@ void func_001af638(s32 ev, s32 arg) {
         func_001af8d8(ys_gameover_instance);
         func_00170888(arg);
         func_001af778(ys_gameover_instance);
-        func_00253480(ys_gameover_instance->field_10, &ys_gameover_instance->s2);
+        func_00253480(ys_gameover_instance->pool_block, &ys_gameover_instance->s2);
         ys_gameover_instance->state = ev;
         break;
     }

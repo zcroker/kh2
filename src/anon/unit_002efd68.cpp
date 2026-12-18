@@ -46,9 +46,9 @@ struct W1634MotObj {
 // Parameter block behind the ys_pref_player pointer (only the word used here).
 struct W1634Pref {
     u8 pad_0x0[0x3c];
-    f32 field_3c;            // 0x3c (velocity damping factor for FRIEND_FLY_BLOW)
+    f32 fly_blow_damping;            // 0x3c (velocity damping factor for FRIEND_FLY_BLOW)
 };
-typedef char check_W1634Pref_field_3c[(offsetof(W1634Pref, field_3c) == 0x3c) ? 1 : -1];
+typedef char check_W1634Pref_field_3c[(offsetof(W1634Pref, fly_blow_damping) == 0x3c) ? 1 : -1];
 
 struct M2efe18 { u8 pad0[48]; f32 time; };
 struct O2efe18 { u8 pad0[320]; M2efe18 mot; };
@@ -293,7 +293,7 @@ extern "C" {
 // stops, starts the next motion and changes state.
 void kn__ACTION_FRIEND_FLY_BLOW__control(void* self, W1634MotObj* obj) {
     W1634Vec* v = &obj->dir;
-    W1634Scale(v, v, ys_pref_player->field_3c);
+    W1634Scale(v, v, ys_pref_player->fly_blow_damping);
     if (W1634Length(v) < obj->stopSpeed) {
         W1634Zero(v);
         YS__MOTION__start_2(&obj->motion, 0, 0.0f, 0.0f);

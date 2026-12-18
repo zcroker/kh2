@@ -101,11 +101,11 @@ struct PppDecTimer {
     u32 field_0;
     u32 field_4;
     u32 field_8;
-    u8 field_c;            // counts down; wraps to 60
+    u8 timer;            // counts down; wraps to 60
     u8 field_d;
     u8 pad_0xe[2];
 };
-RYJ_CHECK(PppDecTimer, field_c, 0xc);
+RYJ_CHECK(PppDecTimer, timer, 0xc);
 typedef char check_PppDecTimer_size[(sizeof(PppDecTimer) == 16) ? 1 : -1];
 
 // Image/CLUT header used by ppp_clut_load_image (same layout as Hdr1e in dpd_set_monochrome_clut_data).

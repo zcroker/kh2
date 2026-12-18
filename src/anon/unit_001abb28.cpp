@@ -117,7 +117,7 @@ void YS__CURSOR__exec(YsCursor* s, u8* q, Pad1abb* pad)
         } else if ((t & 0x10) && s->cur > 0) {
             func_002ba2e8(1, 0);
             s->cur--;
-        } else if ((t & 0x20) && s->cur + 1 < ((YsWindow*)q)->msg.field_20) {
+        } else if ((t & 0x20) && s->cur + 1 < ((YsWindow*)q)->msg.choice_count) {
             func_002ba2e8(1, 0);
             s->cur++;
         }

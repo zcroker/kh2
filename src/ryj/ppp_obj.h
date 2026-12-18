@@ -20,8 +20,8 @@ struct PppEmit {
 struct PppMng {
     u8 pad_0x0[0x30];
     f32 col_scale[4];      // 0x30 colour scale (r, g, b, a)
-    f32 field_40;          // 0x40 scale factor read by pppChrScl*Matrix
-    f32 field_44;          // 0x44 scale factor read by pppChrScl*Matrix
+    f32 chr_scale_x;          // 0x40 scale factor read by pppChrScl*Matrix
+    f32 chr_scale_y;          // 0x44 scale factor read by pppChrScl*Matrix
     u8 pad_0x48[0xc];
     s32 end_time;          // 0x54 run ends when time reaches this (no loop)
     s32 time;              // 0x58 += 0x1000 each step
@@ -78,7 +78,7 @@ struct PppMng {
 };
 #define PPP_CHECK(T, f, o) typedef char check_ppp_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
 PPP_CHECK(PppMng, col_scale, 0x30);
-PPP_CHECK(PppMng, field_40, 0x40);
+PPP_CHECK(PppMng, chr_scale_x, 0x40);
 PPP_CHECK(PppMng, end_time, 0x54);
 PPP_CHECK(PppMng, time, 0x58);
 PPP_CHECK(PppMng, n_emit, 0x68);

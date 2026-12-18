@@ -56,9 +56,9 @@ struct YsSheetGauge {
 // Object at YsSheet.field_12c.
 struct YsSheetSub12c {
     u8 pad_0x0[0x1c];
-    f32 field_1c;               // 0x1c scaled by SHEET::mpdrive
+    f32 mpdrive_time;               // 0x1c scaled by SHEET::mpdrive
 };
-typedef char check_YsSheetSub12c_field_1c[(offsetof(YsSheetSub12c, field_1c) == 0x1c) ? 1 : -1];
+typedef char check_YsSheetSub12c_field_1c[(offsetof(YsSheetSub12c, mpdrive_time) == 0x1c) ? 1 : -1];
   // owner object view, unit_0019fb70_structs.hpp
 
 struct YsSheet {

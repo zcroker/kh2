@@ -3204,16 +3204,16 @@ namespace n001e6000 {
 void obj_dec_timer(u32 a0) asm("_Z13obj_dec_timerj");
 void obj_dec_timer(u32 a0) {  // obj_dec_timer
     PppDecTimer* t = (PppDecTimer*)a0;
-    u32 t6 = (u32)(t->field_c);
+    u32 t6 = (u32)(t->timer);
     t->field_4 = 0u;
     t6 = (u32)((s32)t6 + (-1));
     t->field_0 = 0u;
-    t->field_c = (u8)t6;
+    t->timer = (u8)t6;
     t6 = (u32)(t6 & 0xffu);
     t->field_d = (u8)0u;
     if (t6 == 255u) {
         t->field_8 = 0u;
-        t->field_c = (u8)60u;
+        t->timer = (u8)60u;
     }
 }
 }  // namespace n001e6000

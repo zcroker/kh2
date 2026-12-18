@@ -105,8 +105,8 @@ struct YsObjOcc {
 
 // YS::FADE value pair (YS::OBJ+0x82c).
 struct YsFade {
-    f32 field_0;           // 0x00
-    f32 field_4;           // 0x04 current value
+    f32 value;           // 0x00 current value
+    f32 speed;           // 0x04 step added to value each frame
 };
 
 struct YsObj {

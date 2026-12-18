@@ -67,7 +67,7 @@ struct WmLanding {
     u8 pad_0x4[0x8];
     u32 field_c;                  // 0x000c
     u8 pad_0x10[0x8];
-    u32 field_18;                 // 0x0018
+    u32 flags;                 // 0x0018
     TzLayout layout;              // 0x001c  Tz::Layout (IMAGE_FREEZE at 0x34, YI::LAYOUT at 0x4c)
     WmLandingLyt lyt[9];          // 0x00bc 9 layout members (76 bytes each)
     u32 select;                   // 0x0368  Tz::Select object, deleted in destroy

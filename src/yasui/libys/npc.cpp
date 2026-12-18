@@ -42,7 +42,7 @@ void func_0018aac0(YsNpc* p) asm("func_0018aac0");
 void func_0018aac0(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
     p->vtable = ys_npc_vtable;
-    p->npc_fade.field_4 = p->npc_fade.field_0 = 0.0f;
+    p->npc_fade.speed = p->npc_fade.value = 0.0f;
     p->appeal_zone_id = 0;
     npc_trap_rtn_action_clear(&p->rtn_action);
     npc_trap_rtn_action_clear(&p->saved_rtn_action);
@@ -75,7 +75,7 @@ void YS__NPC__NPC(YsNpc* p) asm("YS__NPC__NPC");
 void YS__NPC__NPC(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
     p->vtable = ys_npc_vtable;
-    p->npc_fade.field_4 = p->npc_fade.field_0 = 0.0f;
+    p->npc_fade.speed = p->npc_fade.value = 0.0f;
     p->appeal_zone_id = 0;
     npc_trap_rtn_action_clear(&p->rtn_action);
     npc_trap_rtn_action_clear(&p->saved_rtn_action);
@@ -212,7 +212,7 @@ void func_0018ae30(YsNpc* p) {
     u8* t = p->unit_arg_p;
     if (t && t[28] == 2) {
         YsFade* s = &p->fade;
-        if (!nz(s->field_4) && !YS__STATUS__IsDisableZone() && !(((YsUnitGroup*)p->unit_group)->flags & 8)) {
+        if (!nz(s->speed) && !YS__STATUS__IsDisableZone() && !(((YsUnitGroup*)p->unit_group)->flags & 8)) {
             if (++p->fade_wait >= 5) {
                 if (!(p->flags_7f8 & 0x10)) {
                     f32 c = 10.0f;
@@ -222,7 +222,7 @@ void func_0018ae30(YsNpc* p) {
             }
         } else p->fade_wait = 0;
     }
-    if (p->fade_wait || nz(p->fade.field_4)) p->flags_108 |= 0x40;
+    if (p->fade_wait || nz(p->fade.speed)) p->flags_108 |= 0x40;
     else p->flags_108 &= ~0x40;
     YS__OBJ___OVR_pre_exec(p);
 }
@@ -315,7 +315,7 @@ void npc_exec_turn_fade(YsNpc* p) asm("npc_exec_turn_fade");
 void npc_exec_turn_fade(YsNpc* p) {
     if (!npc_is_turn_fading(p)) return;
     YS__FADE__exec(&p->npc_fade);
-    func_0016aeb8(p, p->turn_base + p->turn_delta * p->npc_fade.field_0);
+    func_0016aeb8(p, p->turn_base + p->turn_delta * p->npc_fade.value);
     if (npc_is_turn_fading(p)) return;
     if (p->lookat_after_fade) {
         YS__LOOKAT__start(p->lookat, p->lookat_target, 0, 20.0f);
@@ -330,7 +330,7 @@ namespace n0018b198 {
 u32 npc_is_turn_fading(u32 npc) asm("_Z18npc_is_turn_fadingj");
 u32 npc_is_turn_fading(u32 npc) {
     u32 fading = 1u;
-    if (((YsNpc*)npc)->npc_fade.field_4 == 0.0f) {
+    if (((YsNpc*)npc)->npc_fade.speed == 0.0f) {
         fading = 0u;
     }
     return (u32)(fading & 0xffu);

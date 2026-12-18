@@ -76,10 +76,10 @@ struct MGOConfig {
     u8 pad_0x24[0x50 - 0x24];
     f32 prize_fall_interval;           // 0x050 (prize fall interval, see reserve_fall_prize)
     u8 pad_0x54[0x9c - 0x54];
-    f32 field_9c;           // 0x09c
-    f32 field_a0;           // 0x0a0
-    f32 field_a4;           // 0x0a4
-    f32 field_a8;           // 0x0a8
+    f32 separate_speed_start;           // 0x09c
+    f32 separate_hold_time;           // 0x0a0
+    f32 separate_blend_time;           // 0x0a4
+    f32 separate_speed_end;           // 0x0a8
     f32 tornado_start_time;           // 0x0ac tornado start timer (ACTION_PO_OARASHI_TORNADO_S::start)
     f32 timed_action_time;           // 0x0b0 timer set by ti_oarashi_timed_action_start
     u8 pad_0xb4[0xcc - 0xb4];
@@ -94,8 +94,8 @@ U2D4548_CHECK(MGOConfig, field_4, 0x4);
 U2D4548_CHECK(MGOConfig, field_1c, 0x1c);
 U2D4548_CHECK(MGOConfig, field_20, 0x20);
 U2D4548_CHECK(MGOConfig, prize_fall_interval, 0x50);
-U2D4548_CHECK(MGOConfig, field_9c, 0x9c);
-U2D4548_CHECK(MGOConfig, field_a8, 0xa8);
+U2D4548_CHECK(MGOConfig, separate_speed_start, 0x9c);
+U2D4548_CHECK(MGOConfig, separate_speed_end, 0xa8);
 U2D4548_CHECK(MGOConfig, tornado_start_time, 0xac);
 U2D4548_CHECK(MGOConfig, timed_action_time, 0xb0);
 U2D4548_CHECK(MGOConfig, field_cc, 0xcc);

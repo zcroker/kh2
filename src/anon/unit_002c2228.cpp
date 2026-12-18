@@ -358,7 +358,7 @@ void func_002c26f8(WmLanding* t)
     *(u32*)&t->layout.vt = (u32)dk_obj2d_vtable;
     *(u32*)&t->vtable = (u32)dk_wm_landing_vtable;
     *(u32*)&t->field_c = 0;
-    *(u32*)&t->field_18 = 0;
+    *(u32*)&t->flags = 0;
     func_0031a838(&t->layout.flags);
     *(u32*)&t->layout.vt = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(t->layout.image_freeze);
@@ -451,7 +451,7 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
     *(u32*)&t->layout.vt = (u32)dk_obj2d_vtable;
     *(u32*)&t->vtable = (u32)dk_wm_landing_vtable;
     *(u32*)&t->field_c = 0;
-    *(u32*)&t->field_18 = 0;
+    *(u32*)&t->flags = 0;
     func_0031a838(&t->layout.flags);
     *(u32*)&t->layout.vt = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(t->layout.image_freeze);
