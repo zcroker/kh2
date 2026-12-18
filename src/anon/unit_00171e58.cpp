@@ -1522,13 +1522,13 @@ void func_00173c70(u32 a0) asm("_Z13func_00173c70j");
 void func_00173c70(u32 a0) {
     BD_VALUE* bd = (BD_VALUE*)a0;
     u32 s0 = bd[1].u;
-    u32 trapObj = (u32)((YsTrapRef*)bd[0].p)->obj;
+    YsTrapObj* trapObj = (YsTrapObj*)((YsTrapRef*)bd[0].p)->obj;
 
     if (s0 != 0) {
-        func_0016cff0(((YsTrapObj*)trapObj)->vm, s0, s0);
+        func_0016cff0(trapObj->vm, s0, s0);
     }
 
-    u32 trapListEntry = obj_list_insert(((YsTrapObj*)trapObj)->vm, s0, bd[2].u, (u32)&bd[4], 1);
+    u32 trapListEntry = obj_list_insert(trapObj->vm, s0, bd[2].u, (u32)&bd[4], 1);
     ((YsTrapListEntry*)trapListEntry)->field_24 = bd[3].u;
     bd[0].u = trapListEntry;
 }

@@ -94,14 +94,14 @@ s32 ITEM_EFFECT::exec(void) {
     if (30.0f <= t) use();
     time -= dk_vsync_func_frame_time;
     if (time <= 0.0f) {
-        u8* d = YS__ITEM_TABLE__Get(id);
+        YsItemEffectEntry* d = (YsItemEffectEntry*)YS__ITEM_TABLE__Get(id);
         if (target) {
-            hit(((YsItemEffectEntry*)d)->effect, target);
+            hit(d->effect, target);
         } else {
             for (s32 i = 0; i < 3; i++) {
                 u8* o = func_00176b20(i);
                 if (YS__OBJ__is_exist(o) && !(YS_PARTY(o)->flags_588 & 0x400000))
-                    hit(((YsItemEffectEntry*)d)->effect, func_0016a070((OBJ*)o));
+                    hit(d->effect, func_0016a070((OBJ*)o));
             }
         }
         end();

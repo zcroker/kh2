@@ -91,8 +91,8 @@ struct YsAttack {
     u8 pad_0x2e[2];
     u8 check[0x54];             // 0x30 YS::ATTACK_CHECK
     s32 field_84;
-    void* field_88;             // 0x88
-    void* field_8c;             // 0x8c address passed to ys_trap_ref_syscallback
+    void* hit_obj;             // 0x88
+    void* hit_trap_ref;             // 0x8c address passed to ys_trap_ref_syscallback
     u8 pad_0x90[4];
     void* field_94;             // 0x94
     s32 field_98;
@@ -157,7 +157,7 @@ YSATK_CHECK(YsAttack, info, 0x28);
 YSATK_CHECK(YsAttack, team, 0x2c);
 YSATK_CHECK(YsAttack, check, 0x30);
 YSATK_CHECK(YsAttack, field_84, 0x84);
-YSATK_CHECK(YsAttack, field_8c, 0x8c);
+YSATK_CHECK(YsAttack, hit_trap_ref, 0x8c);
 YSATK_CHECK(YsAttack, field_94, 0x94);
 YSATK_CHECK(YsAttack, field_a4, 0xa4);
 YSATK_CHECK(YsAttack, next, 0xc0);

@@ -1024,9 +1024,9 @@ s32 find_free_bit_index(s32 n) asm("find_free_bit_index");
 s32 find_free_bit_index(s32 n) {  // find_free_bit_index
     s32 r = -1;
     s32 cnt = 0;
-    u8* g = cm_stat_work;
-    s32 base = ((TzCmStatWork*)g)->page * 10;
-    u32 bits = ((TzCmStatWork*)g)->mask;
+    TzCmStatWork* g = (TzCmStatWork*)cm_stat_work;
+    s32 base = g->page * 10;
+    u32 bits = g->mask;
     for (s32 i = 0; i < 10; i++) {
         s32 b = base + i;
         if (bits & (1 << b)) {

@@ -54,7 +54,7 @@ struct DkGaugeEnemy {
     s32 top_bar_hp;             // 0x3cd4
     s32 disp_bar_hp;             // 0x3cd8
     s32 cur_bar_hp;             // 0x3cdc
-    u8 field_3ce0;              // 0x3ce0
+    u8 started;              // 0x3ce0
     u8 on_last_bar;              // 0x3ce1
 };
 DKG_CHECK(DkGaugeEnemy, flags, 0xc);
@@ -65,7 +65,7 @@ DKG_CHECK(DkGaugeEnemy, disp_hp, 0x3cc8);
 DKG_CHECK(DkGaugeEnemy, last_hp, 0x3ccc);
 DKG_CHECK(DkGaugeEnemy, bar_count, 0x3cd0);
 DKG_CHECK(DkGaugeEnemy, cur_bar_hp, 0x3cdc);
-DKG_CHECK(DkGaugeEnemy, field_3ce0, 0x3ce0);
+DKG_CHECK(DkGaugeEnemy, started, 0x3ce0);
 DKG_CHECK(DkGaugeEnemy, on_last_bar, 0x3ce1);
 
 // Common head of dk::GAUGE_FRIEND and dk::GAUGE_PLAYER.
@@ -100,30 +100,30 @@ struct DkGaugeFriend : DkGaugeParty {
     DkSprite spr_394;           // 0x394
     u8 pad_0x52c[0x15a0 - 0x52c];
     u8 field_15a0;              // 0x15a0
-    u8 field_15a1;              // 0x15a1
-    u8 field_15a2;              // 0x15a2
+    u8 face_up;              // 0x15a1
+    u8 owner_bound;              // 0x15a2
 };
 DKG_CHECK(DkGaugeFriend, spr_394, 0x394);
 DKG_CHECK(DkGaugeFriend, field_15a0, 0x15a0);
-DKG_CHECK(DkGaugeFriend, field_15a2, 0x15a2);
+DKG_CHECK(DkGaugeFriend, owner_bound, 0x15a2);
 
 // dk::GAUGE_PLAYER.
 struct DkGaugePlayer : DkGaugeParty {
     u8 pad_0x390[0x3cf0 - 0x390];
     u32 state;             // 0x3cf0 state code compared with YsSheet.field_1af
-    u8 field_3cf4;              // 0x3cf4
-    u8 field_3cf5;              // 0x3cf5
-    u8 field_3cf6;              // 0x3cf6
-    u8 field_3cf7;              // 0x3cf7
-    u8 field_3cf8;              // 0x3cf8
+    u8 drive_count;              // 0x3cf4
+    u8 drive_fill;              // 0x3cf5
+    u8 drive_count_dirty;              // 0x3cf6
+    u8 drive_fill_dirty;              // 0x3cf7
+    u8 drive_rose;              // 0x3cf8
     u8 pad_0x3cf9;
-    u8 field_3cfa;              // 0x3cfa
+    u8 summon_face_set;              // 0x3cfa
     u8 field_3cfb;              // 0x3cfb
 };
 DKG_CHECK(DkGaugePlayer, state, 0x3cf0);
-DKG_CHECK(DkGaugePlayer, field_3cf4, 0x3cf4);
-DKG_CHECK(DkGaugePlayer, field_3cf8, 0x3cf8);
-DKG_CHECK(DkGaugePlayer, field_3cfa, 0x3cfa);
+DKG_CHECK(DkGaugePlayer, drive_count, 0x3cf4);
+DKG_CHECK(DkGaugePlayer, drive_rose, 0x3cf8);
+DKG_CHECK(DkGaugePlayer, summon_face_set, 0x3cfa);
 DKG_CHECK(DkGaugePlayer, field_3cfb, 0x3cfb);
 
 // The task gauge_player_summon_face_task runs on: word 1 is the player gauge.

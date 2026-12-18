@@ -214,9 +214,9 @@ namespace n002e7cd0 {
 
 u32 YS__OBJ__stop_end(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17YS__OBJ__stop_endjjjj");
 /*TARGET 002e7cd0*/
-u32 func_002e7cd0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7cd0jjjj");
-u32 func_002e7cd0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__OBJ__stop_end(((u32)((TsTrapRef*)((u32*)a0)[0])->obj), (((u32*)a0)[1]), a2, a3);
+u32 func_002e7cd0(u32* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7cd0jjjj");
+u32 func_002e7cd0(u32* a0, u32 a1, u32 a2, u32 a3) {
+    return YS__OBJ__stop_end(((u32)((TsTrapRef*)a0[0])->obj), (a0[1]), a2, a3);
 }
 }  // namespace n002e7cd0
 
@@ -369,9 +369,9 @@ void gap_002e7ef8(BD_VALUE* bd) { BD_VALUE a = bd[0]; u32 o = ((O*)a.p)->obj; Ts
 namespace n002e7f38 {
 u32 Ts__TARGET_SEARCHER__add(u32, u32, u32, u32) asm("_Z24Ts__TARGET_SEARCHER__addjjjj");
 /*TARGET 002e7f38*/
-u32 func_002e7f38(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7f38jjjj");
-u32 func_002e7f38(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return Ts__TARGET_SEARCHER__add((((u32*)a0)[0]), ((u32)((TsTrapRef*)((u32*)a0)[1])->obj), 0xffffffffu, a3);
+u32 func_002e7f38(u32* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7f38jjjj");
+u32 func_002e7f38(u32* a0, u32 a1, u32 a2, u32 a3) {
+    return Ts__TARGET_SEARCHER__add((a0[0]), ((u32)((TsTrapRef*)a0[1])->obj), 0xffffffffu, a3);
 }
 }  // namespace n002e7f38
 
@@ -475,9 +475,9 @@ void gap_002e8098(u32* v) { func_00190128_g(v[0]); }
 namespace n002e80b0 {
 u32 YS_TARGET_set_obj(u32, u32, u32, u32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 /*TARGET 002e80b0*/
-u32 func_002e80b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e80b0jjjj");
-u32 func_002e80b0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS_TARGET_set_obj((((u32*)a0)[0]), (((TsTrapRef*)((u32*)a0)[0])->field_0), (((u32*)a0)[1]), a3);
+u32 func_002e80b0(u32* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e80b0jjjj");
+u32 func_002e80b0(u32* a0, u32 a1, u32 a2, u32 a3) {
+    return YS_TARGET_set_obj((a0[0]), (((TsTrapRef*)a0[0])->field_0), (a0[1]), a3);
 }
 }  // namespace n002e80b0
 
@@ -736,9 +736,9 @@ void gap_002e84a8(u32* v) { YS__OBJ__StopEndAll(v[0]); }
 namespace n002e84c0 {
 u32 YS__OBJ__StopAllByType(u32, u32, u32, u32) asm("_Z22YS__OBJ__StopAllByTypejjjj");
 /*TARGET 002e84c0*/
-u32 func_002e84c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e84c0jjjj");
-u32 func_002e84c0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__OBJ__StopAllByType((((u32*)a0)[0]), (((u32*)a0)[1]), a2, a3);
+u32 func_002e84c0(u32* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e84c0jjjj");
+u32 func_002e84c0(u32* a0, u32 a1, u32 a2, u32 a3) {
+    return YS__OBJ__StopAllByType((a0[0]), (a0[1]), a2, a3);
 }
 }  // namespace n002e84c0
 
@@ -1021,9 +1021,9 @@ void gap_002e8ab0(u32* v) { v[0] = YS__STDOBJ__call_se((u32)((TsTrapRef*)v[0])->
 namespace n002e8ae8 {
 u32 SOUND__destroySe(u32, u32, u32, u32) asm("_Z16SOUND__destroySejjjj");
 /*TARGET 002e8ae8*/
-u32 func_002e8ae8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e8ae8jjjj");
-u32 func_002e8ae8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return SOUND__destroySe((((u32*)a0)[0]), (((u32*)a0)[1]), a2, a3);
+u32 func_002e8ae8(u32* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e8ae8jjjj");
+u32 func_002e8ae8(u32* a0, u32 a1, u32 a2, u32 a3) {
+    return SOUND__destroySe((a0[0]), (a0[1]), a2, a3);
 }
 }  // namespace n002e8ae8
 

@@ -417,7 +417,7 @@ void YS__NPC__after_talk(Q265g* p, f32 x) {
     if (!p->b0) {
         q = (u8*)p + 1184;
         if (YS__LOOKAT__is_exec(q)) func_001b0700(q, 0.0f);                          
-        ((YsNpc*)p)->saved_rtn_action.field_0 = 4;
+        ((YsNpc*)p)->saved_rtn_action.kind = 4;
         npc_rtn_action_reset((u8*)&((YsNpc*)p)->rtn_action);
         p->f2816 = ((YsNpc*)p)->time_param[2] + 60.0f;
     }
@@ -564,7 +564,7 @@ void YS__NPC__check_in_zone(YsNpc* npc) {
     if (id == npc->appeal_zone_id) return;
     {
         YsNpcRtnAction* rtn_action = &npc->rtn_action;
-        if (rtn_action->field_30 == 0) {
+        if (rtn_action->reached == 0) {
             npc_rtn_action_reset(rtn_action);
             if (id != 0) {
                 Q16* cur_pos = YS__OBJ__get_pos(npc);                          
@@ -606,7 +606,7 @@ namespace n0018b988 {
 void npc_check_give_way(u32 npc) asm("_Z18npc_check_give_wayj");
 void npc_check_give_way(u32 npc) {
     u32 self = npc;
-    if (((YsNpc*)npc)->rtn_action.field_30 != 0) return;
+    if (((YsNpc*)npc)->rtn_action.reached != 0) return;
 
     u32 obstacle = npc_find_obj_ahead(npc, 0);
     if (obstacle == 0) return;
@@ -635,17 +635,17 @@ void npc_start_give_way(YsNpc* a, YsNpc* b)
     }
     f32 k = 120.0f;
     npc_rtn_action_reset(&hi->rtn_action);
-    hi->rtn_action.field_50 = k;
-    hi->rtn_action.field_31 = 1;
+    hi->rtn_action.timer = k;
+    hi->rtn_action.timed = 1;
     hi->rtn_action.field_4 = 1;
-    hi->rtn_action.field_c = (u8*)lo;
+    hi->rtn_action.target = (u8*)lo;
     hi->rtn_action.field_24 = 0;
-    hi->rtn_action.field_0 = 3;
+    hi->rtn_action.kind = 3;
     npc_set_sidestep_dir(hi, lo, 200.0f);
     npc_rtn_action_reset(&lo->rtn_action);
-    lo->rtn_action.field_50 = k;
-    lo->rtn_action.field_31 = 1;
-    lo->rtn_action.field_0 = 7;
+    lo->rtn_action.timer = k;
+    lo->rtn_action.timed = 1;
+    lo->rtn_action.kind = 7;
 }
 }  // namespace n0018ba28
 
@@ -673,19 +673,19 @@ W1545E18* YS__NPC__check_friendship(W1545O18* self, s32 key) {
 namespace n0018bb70 {
 void npc_start_friend_rtn_action(u32 npc, u32 friend_param, u32 partner, u32 flag, float f12) asm("_Z27npc_start_friend_rtn_actionjjjjf");
 void npc_start_friend_rtn_action(u32 npc, u32 friend_param, u32 partner, u32 flag, float f12) {
-    u32 self = npc;
+    YsNpc* self = (YsNpc*)npc;
     u32 flag_u8 = flag & 0xFF;
     u32 partner_copy = partner;
     u32 param = friend_param;
 
-    npc_rtn_action_reset((u32)&((YsNpc*)self)->rtn_action);
-    ((YsNpc*)self)->rtn_action.field_50 = f12;
-    ((YsNpc*)self)->rtn_action.field_31 = 1;
-    ((YsNpc*)self)->rtn_action.field_0 = 5;
-    ((YsNpc*)self)->rtn_action.field_c = (u8*)partner_copy;
-    ((YsNpc*)self)->rtn_action.field_4 = 1;
-    ((YsNpc*)self)->rtn_action.field_24 = (u8)flag_u8;
-    ((YsNpc*)self)->rtn_action.field_8 = YS__NPC__RTN_ACTION__param_type_to_motion_id(((YsNpcFriendRtnParam*)param)->type);
+    npc_rtn_action_reset((u32)&self->rtn_action);
+    self->rtn_action.timer = f12;
+    self->rtn_action.timed = 1;
+    self->rtn_action.kind = 5;
+    self->rtn_action.target = (u8*)partner_copy;
+    self->rtn_action.field_4 = 1;
+    self->rtn_action.field_24 = (u8)flag_u8;
+    self->rtn_action.motion_id = YS__NPC__RTN_ACTION__param_type_to_motion_id(((YsNpcFriendRtnParam*)param)->type);
 }
 }  // namespace n0018bb70
 
@@ -697,7 +697,7 @@ u32 npc_rtn_action_motion_reached(void*, u32) asm("npc_rtn_action_motion_reached
 void func_0018c480(void*, u32) asm("func_0018c480");
 u32 YS__NPC__get_start_rtn_action(u32 npc, u32, u32, u32) {
     YsNpcRtnAction* rtn_action = &((YsNpc*)npc)->rtn_action;
-    if (rtn_action->field_30) return 0;
+    if (rtn_action->reached) return 0;
     u32 reached = npc_rtn_action_motion_reached(rtn_action, YS__OBJ__get_pos());
     if (reached) func_0018c480(rtn_action, 1);
     return reached;
@@ -897,7 +897,7 @@ void YS__NPC__end_rtn_action(YsNpc* p) {
     *(W78St*)&p->saved_rtn_action = *s;
     func_0018c480(s, 0);
     npc_rtn_action_reset(s);
-    s32 m = p->rtn_action.field_0;
+    s32 m = p->rtn_action.kind;
     f32 f;
     switch (m) {
     case 4: f = p->time_param[2]; break;
@@ -1008,12 +1008,12 @@ void npc_trap_rtn_action_clear(BD_VALUE* bd) { npc_rtn_action_reset(bd); }
 namespace n0018c438 {
 void npc_rtn_action_reset(YsNpcRtnAction* p) asm("_Z20npc_rtn_action_resetjjjj");
 void npc_rtn_action_reset(YsNpcRtnAction* p) {
-    p->field_30 = 0;
-    p->field_0 = 0;
+    p->reached = 0;
+    p->kind = 0;
     p->field_4 = 0;
-    p->field_c = 0;
-    p->field_20 = 0;
-    p->field_31 = 0;
+    p->target = 0;
+    p->zone = 0;
+    p->timed = 0;
 }
 }  // namespace n0018c438
 
@@ -1022,8 +1022,8 @@ namespace n0018c458 {
 u32 npc_rtn_action_is_active(u32 rtn_action) asm("_Z24npc_rtn_action_is_activej");
 u32 npc_rtn_action_is_active(u32 rtn_action) {
     u32 active = 0u;
-    if (((YsNpcRtnAction*)rtn_action)->field_31 != 0u) goto L1;
-    if (((YsNpcRtnAction*)rtn_action)->field_20 == 0) goto L2;
+    if (((YsNpcRtnAction*)rtn_action)->timed != 0u) goto L1;
+    if (((YsNpcRtnAction*)rtn_action)->zone == 0) goto L2;
 L1:
     active = 1u;
 L2:
@@ -1038,7 +1038,7 @@ void func_0018c480(u32 rtn_action, u32 value, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 value_u8 = value & 0x00ffu;
-    ((YsNpcRtnAction*)rtn_action)->field_30 = (u8)value_u8;
+    ((YsNpcRtnAction*)rtn_action)->reached = (u8)value_u8;
 }
 }  // namespace n0018c480
 
@@ -1048,17 +1048,17 @@ f32 YS__ZONE__get_box_ratio(void*) asm("YS__ZONE__get_box_ratio");
 s32 npc_rtn_action_motion_reached(YsNpcRtnAction* rtn_action) asm("npc_rtn_action_motion_reached");
 s32 npc_rtn_action_motion_reached(YsNpcRtnAction* rtn_action) {
     s32 reached = 1;
-    if (!rtn_action->field_31) {
-        void* motion = rtn_action->field_20;
+    if (!rtn_action->timed) {
+        void* motion = rtn_action->zone;
         reached = 0;
         if (motion) {
             bool lt = rtn_action->field_2c < 0.5f;
             f32 box_ratio = YS__ZONE__get_box_ratio(motion);
             reached = 1;
             if (lt) {
-                if (!(rtn_action->field_28 <= box_ratio)) reached = 0;
+                if (!(rtn_action->box_ratio <= box_ratio)) reached = 0;
             } else {
-                if (!(box_ratio <= rtn_action->field_28)) reached = 0;
+                if (!(box_ratio <= rtn_action->box_ratio)) reached = 0;
             }
         }
     }
@@ -1087,11 +1087,11 @@ namespace n0018c570 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void npc_rtn_action_tick_timer(u32 rtn_action) asm("_Z25npc_rtn_action_tick_timerj");
 void npc_rtn_action_tick_timer(u32 rtn_action) {
-    f32 timer = ((YsNpcRtnAction*)rtn_action)->field_50;
+    f32 timer = ((YsNpcRtnAction*)rtn_action)->timer;
     if (0.0f < timer) {
         f32 frame_time = *(f32*)((u32)&dk_vsync_func_frame_time + (s32)(0));
         frame_time = (f32)(timer - frame_time);
-        ((YsNpcRtnAction*)rtn_action)->field_50 = frame_time;
+        ((YsNpcRtnAction*)rtn_action)->timer = frame_time;
     }
 }
 }  // namespace n0018c570

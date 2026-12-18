@@ -186,9 +186,9 @@ void Tz__MUMI__Setup(void) {
     func_0023e8b8(p, 0, 8.0f);
     func_0023e8d8(p, 0, 32.0f);
     {
-        u8* s = mumi_help_msg;
-        dk_obj2d_is_registered(((U247FF0_Ed60*)s)->field_8);
-        s32 x = ((U247FF0_Ed60*)s)->field_8;
+        U247FF0_Ed60* s = (U247FF0_Ed60*)mumi_help_msg;
+        dk_obj2d_is_registered(s->field_8);
+        s32 x = s->field_8;
         func_0023e9b0(p, 0, x);
     }
     func_0023e690(p, 0, 135, 136);

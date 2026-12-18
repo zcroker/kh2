@@ -699,7 +699,7 @@ extern u8 D_0035f222 asm("D_0035f222");
 /*TARGET 00275180*/
 s32 Tz__Jiminy__Control(void) asm("Tz__Jiminy__Control");
 s32 Tz__Jiminy__Control(void) {
-    u8* p = global_ptr_by_flag2();
+    TzJmSelPt* p = (TzJmSelPt*)global_ptr_by_flag2();
     Tz__MenuBase__SaveMode();
     jiminy_clear_select_items();
     if (func_00287db0()) {
@@ -721,9 +721,9 @@ s32 Tz__Jiminy__Control(void) {
 out:
     return 0;
 other:
-    if (dk_obj2d_is_registered(jiminy_layout) && func_0023f0c0(jiminy_layout) != ((TzJmSelPt*)p)->y) {
+    if (dk_obj2d_is_registered(jiminy_layout) && func_0023f0c0(jiminy_layout) != p->y) {
         if (!Tz__MenuBase__isPressAnyKey()) goto out;
-        func_0023f070(jiminy_layout, ((TzJmSelPt*)p)->y, -1);
+        func_0023f070(jiminy_layout, p->y, -1);
     }
     switch (func_00287bc0()) {
     case 0:

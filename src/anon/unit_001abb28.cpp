@@ -601,7 +601,7 @@ extern u8 ys_window_credit_vtable[] asm("ys_window_credit_vtable");
 void YS__WINDOW_CREDIT__ctor_base(YsWindow* p, u32 a) asm("YS__WINDOW_CREDIT__ctor_base");
 void YS__WINDOW_CREDIT__ctor_base(YsWindow* p, u32 a) {
     YS__WINDOW__WINDOW((u8*)p, 4, 3, a, 0, 256, 365);
-    p->field_64 = 4;
+    p->draw_mode = 4;
     p->vt = ys_window_credit_vtable;
     YS__MESSAGEDRAW__set_window((u8*)&p->msg, (u8*)p);
 }
@@ -614,7 +614,7 @@ extern u8 ys_window_credit_vtable[] asm("ys_window_credit_vtable");
 void YS__WINDOW_CREDIT__WINDOW_CREDIT(YsWindow* p, u32 a1) asm("YS__WINDOW_CREDIT__WINDOW_CREDIT");
 void YS__WINDOW_CREDIT__WINDOW_CREDIT(YsWindow* p, u32 a1) {
     YS__WINDOW__WINDOW(p, 4, 3, a1, 0, 256, 365);
-    p->field_64 = 4;
+    p->draw_mode = 4;
     p->vt = ys_window_credit_vtable;
     YS__MESSAGEDRAW__set_window(&p->msg, p);
 }
@@ -885,7 +885,7 @@ void YS__WINDOW_BASE___draw(YsWindow*, u32, u32, u32, u32, u32) asm("YS__WINDOW_
 void YS__WINDOW_BASE__draw(YsWindow* r) asm("YS__WINDOW_BASE__draw");
 void YS__WINDOW_BASE__draw(YsWindow* r) {
     u32 dummy;  // dead store after the second call keeps it from being a tail call
-    if (r->field_64 == 2) {
+    if (r->draw_mode == 2) {
         YS__WINDOW_BASE___draw(r, r->x, r->y + r->height / 2, r->x + r->width / 2, r->y + r->height, 0);
         return;
     }
@@ -958,7 +958,7 @@ void YS__WINDOW_CHECK__ctor_base(YsWindow* p, s32 a1) asm("YS__WINDOW_CHECK__cto
 void YS__WINDOW_CHECK__ctor_base(YsWindow* p, s32 a1) {
     YS__WINDOW_BASE__ctor_base(p, 3, 4, a1, 0, 256, 32, 3);
     p->field_68.s = 0;
-    p->field_64 = 2;
+    p->draw_mode = 2;
     p->vt = ys_window_check_vtable;
 }
 }
@@ -970,7 +970,7 @@ void YS__WINDOW_CHECK__WINDOW_CHECK(YsWindow* p, u32 b) asm("YS__WINDOW_CHECK__W
 void YS__WINDOW_CHECK__WINDOW_CHECK(YsWindow* p, u32 b) {
     YS__WINDOW_BASE__ctor_base((u8*)p, 3, 4, b, 0, 256, 32, 3);
     p->field_68.u = 0;
-    p->field_64 = 2;
+    p->draw_mode = 2;
     p->vt = ys_window_check_vtable;
 }
 }
@@ -1031,7 +1031,7 @@ void YS__WINDOW_TALK__WINDOW_TALK(u8* p, u32 a) {
     YsWindowBase* w = (YsWindowBase*)p;
     YS__WINDOW_BASE__ctor_base(p, 3, 5, a, 0, 256, 336, 0);
     w->win.field_68.u = 0;
-    w->win.field_64 = 3;
+    w->win.draw_mode = 3;
     w->win.vt = ys_window_talk_vtable;
     YS__WINDOW_BASE__set_tail(&w->tail, 1, 1, 0);
     YsMessageDraw* q = &w->win.msg;
@@ -1049,7 +1049,7 @@ void YS__WINDOW_TALK__ctor_dup(u8* o, u32 a) {
     YsWindowBase* w = (YsWindowBase*)o;
     YS__WINDOW_BASE__ctor_base(o, 3, 5, a, 0, 256, 336, 0);
     w->win.field_68.u = 0;
-    w->win.field_64 = 3;
+    w->win.draw_mode = 3;
     w->win.vt = ys_window_talk_vtable;
     YS__WINDOW_BASE__set_tail(&w->tail, 1, 1, 0);
     YsMessageDraw* b = &w->win.msg;

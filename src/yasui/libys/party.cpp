@@ -1974,15 +1974,15 @@ typedef u32 (*Method1)(u32);
 u32 YS__PARTY___OVR_is_withstand(u32 party, u32 attack) {
     u32 savedParty = party;
     u32 savedAttack = attack;
-    u32 param = func_00177860(savedParty);
+    YsPartyParam* param = (YsPartyParam*)func_00177860(savedParty);
     u32 result;
-    s32 tmp = ((YsPartyParam*)param)->flags_c;
+    s32 tmp = param->flags_c;
 
     if (tmp < 0) {
-        u32 sheet = (u32)YS_PARTY(savedParty)->sheet_p;
-        tmp = ((YsSheet*)sheet)->field_8;
+        YsSheet* sheet = (YsSheet*)YS_PARTY(savedParty)->sheet_p;
+        tmp = sheet->field_8;
         if (tmp == 0) {
-            tmp = ((YsSheet*)sheet)->hp;
+            tmp = sheet->hp;
             tmp = (u32)((s32)tmp < 2);
             if (tmp == 0) {
                 result = 1;
@@ -1991,7 +1991,7 @@ u32 YS__PARTY___OVR_is_withstand(u32 party, u32 attack) {
         }
     }
 
-    tmp = ((YsPartyParam*)param)->flags_10;
+    tmp = param->flags_10;
     tmp = tmp & 1;
     tmp = (u8)tmp;
     if (tmp != 0) {

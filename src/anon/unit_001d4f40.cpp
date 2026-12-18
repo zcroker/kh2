@@ -670,11 +670,11 @@ u32 form_level_get_entry(u32 a0, u8* a1) {
 namespace n001d5c70 {
 u32 YS__FORM_LEVEL__get_total_exp(u32 a0, u8* formEntryArg) asm("YS__FORM_LEVEL__get_total_exp");
 u32 YS__FORM_LEVEL__get_total_exp(u32 a0, u8* formEntryArg) {
-    u8* formEntry = formEntryArg;
+    U1d4f40FormEntry* formEntry = (U1d4f40FormEntry*)formEntryArg;
     u32 levelEntry = YS__FORM_LEVEL__find_entry(a0, 1);
-    u32 level = ((U1d4f40FormEntry*)formEntry)->field_2;
+    u32 level = formEntry->field_2;
     u32 remaining = 1;
-    u32 exp = ((U1d4f40FormEntry*)formEntry)->exp;
+    u32 exp = formEntry->exp;
 
     if ((s32)remaining < (s32)level) {
         remaining = level - 1;
@@ -827,13 +827,13 @@ void YS__FORM_LEVEL__AddExp(u8* self, s32 add)
 namespace n001d6020 {
 void YS__FORM_LEVEL__CheckBrave(u32 a0, u32 a1) asm("YS__FORM_LEVEL__CheckBrave");
 void YS__FORM_LEVEL__CheckBrave(u32 a0, u32 a1) {
-    u32 braveArg = a1;
-    U1d4f40Link* t7 = ((U1d4f40BraveArg*)braveArg)->link;
+    U1d4f40BraveArg* braveArg = (U1d4f40BraveArg*)a1;
+    U1d4f40Link* t7 = braveArg->link;
     if (YS__OBJ__is_exist(t7->obj) == 0) {
         return;
     }
 
-    U1d4f40Link* link = ((U1d4f40BraveArg*)braveArg)->link;
+    U1d4f40Link* link = braveArg->link;
     u32 p = link->obj;
     u32 t = ((U1b87a0Obj*)p)->flags_588 & 0x80;
     if (t == 0) {

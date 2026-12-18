@@ -171,7 +171,7 @@ namespace n00231948 {
 /*TARGET 00231948*/
 void sa__EVENT__set_bin_seq_crossfade(u32 evCmd) asm("_Z32sa__EVENT__set_bin_seq_crossfadej");
 void sa__EVENT__set_bin_seq_crossfade(u32 evCmd) {
-    u32 s16v = evCmd;
+    EvCmd* s16v = (EvCmd*)evCmd;
     s32 t14;
     s32 a4;
     f32 f12;
@@ -179,12 +179,12 @@ void sa__EVENT__set_bin_seq_crossfade(u32 evCmd) {
     if (sa__EVENT__checkStart(((EvCmd*)evCmd)->start_id) != 0) {
         return;
     }
-    if (sa__EVENT__isJumpMode(((EvCmd*)s16v)->start_id) != 0) {  // flag_query_by_index
+    if (sa__EVENT__isJumpMode(s16v->start_id) != 0) {  // flag_query_by_index
         return;
     }
 
     t14 = 0;
-    a4 = ((EvCmd*)s16v)->arg_6;
+    a4 = s16v->arg_6;
     if ((a4 & 0x8000) != 0) {
         a4 = a4 & 0x7fff;
         t14 = 1;
@@ -642,11 +642,11 @@ void SOUND__voicePlay(...) asm("SOUND__voicePlay");
 /*TARGET 002326d0*/
 void event_voice_play(u32* a0) asm("_Z16event_voice_playPj");
 void event_voice_play(u32* a0) {
-    u32 evCmdVoice = (u32)a0;
+    EvCmdVoice* evCmdVoice = (EvCmdVoice*)a0;
     if (sa__EVENT__isTTPacheVoicePlay((u32)a0) != 0) {
         return;
     }
-    SOUND__voicePlay(((EvCmdVoice*)evCmdVoice)->voice_a, ((EvCmdVoice*)evCmdVoice)->voice_b, 16383, 64);
+    SOUND__voicePlay(evCmdVoice->voice_a, evCmdVoice->voice_b, 16383, 64);
 }
 }  // namespace n002326d0
 

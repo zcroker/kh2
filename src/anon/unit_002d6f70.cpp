@@ -253,10 +253,10 @@ namespace n002d7420 {
 /*TARGET 002d7420*/
 void Ti__MGHachimitsu__show_course_bg_group(u32 a0) asm("_Z38Ti__MGHachimitsu__show_course_bg_groupj");
 void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
-    u8* tiMgHachimitsu = (u8*)a0;
+    TiMgHachimitsu* tiMgHachimitsu = (TiMgHachimitsu*)a0;
     u32 s0 = 0;
     while (1) {
-        TiMgHachimitsuCourseInfo* course_info = ((TiMgHachimitsu*)tiMgHachimitsu)->course_info;
+        TiMgHachimitsuCourseInfo* course_info = tiMgHachimitsu->course_info;
         u32 bg_group = course_info->bg_group;
         if (s0 == bg_group) {
             func_0015ee90(s0);
@@ -266,7 +266,7 @@ void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
         }
         s0 += 1;
         if (!(s0 < 16)) {
-            TiMgHachimitsuCourseInfo* t7f = ((TiMgHachimitsu*)tiMgHachimitsu)->course_info;
+            TiMgHachimitsuCourseInfo* t7f = tiMgHachimitsu->course_info;
             TiMgHachimitsuFog* t6p = &t7f->fog;
             u8 t5 = t6p->field_4;
             u8 t7v = t6p->field_5;

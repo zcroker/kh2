@@ -131,10 +131,10 @@ u32 select_free_tables(u32) asm("_Z18select_free_tablesj");
 /*TARGET 00288ca8*/
 u32 select_free_tables(u32 a0) asm("_Z18select_free_tablesj");
 u32 select_free_tables(u32 selectData) {
-    u32 s0 = selectData;
+    SelectData* s0 = (SelectData*)selectData;
     ((u32(*)(u32))Tz__Select__Free)((u32)((SelectData*)selectData)->items);
-    ((u32(*)(u32))Tz__Select__Free)(((SelectData*)s0)->seqTableOther);
-    return ((u32(*)(u32))Tz__Select__Free)(((SelectData*)s0)->seqTableSelf);
+    ((u32(*)(u32))Tz__Select__Free)(s0->seqTableOther);
+    return ((u32(*)(u32))Tz__Select__Free)(s0->seqTableSelf);
 }
 }  // namespace n00288ca8
 
@@ -403,10 +403,10 @@ namespace Tz { // method 00289310
 u32 func_0028b040(...) asm("func_0028b040");
 /*TARGET 00289310*/
 u32 Select::isCursorMove() {
-    u32 selectData = (u32)this;
+    SelectData* selectData = (SelectData*)this;
     u32 ret;
-    if (((SelectData*)selectData)->field_2 >= 0) {
-        ret = ((u32(*)(void))func_0028b040)() != (u32)(s32)((SelectData*)selectData)->field_2;
+    if (selectData->field_2 >= 0) {
+        ret = ((u32(*)(void))func_0028b040)() != (u32)(s32)selectData->field_2;
     } else {
         ret = 0;
     }

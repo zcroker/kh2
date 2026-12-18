@@ -688,7 +688,7 @@ namespace n001b76c8 {
 /*TARGET 001b76c8*/
 void func_001b76c8(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b76c8jjj");
 void func_001b76c8(u32 a0, u32 a1, u32 a2) {
-    u32 s0 = a0;
+    YS::LEVELUP::INFO_Layout* s0 = (YS::LEVELUP::INFO_Layout*)a0;
     u32 s1 = a1;
     u32 s2 = a2;
     if (((YS::LEVELUP::INFO_Layout*)a0)->msg[0] == 0) {
@@ -704,7 +704,7 @@ void func_001b76c8(u32 a0, u32 a1, u32 a2) {
         out = YS__MESSAGE__Get(((U1b87a0ItemEntry*)v0)->message_id);
     }
 
-    dk__LEVELUP_INFO__pushRequest(out, ((YS::LEVELUP::INFO_Layout*)s0)->msg[0], ((YS::LEVELUP::INFO_Layout*)s0)->msg[1], s2, s1);
+    dk__LEVELUP_INFO__pushRequest(out, s0->msg[0], s0->msg[1], s2, s1);
 }
 }  // namespace n001b76c8
 

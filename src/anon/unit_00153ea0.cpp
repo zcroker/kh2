@@ -649,7 +649,7 @@ void dk__GAUGE_ENEMY__update(u32 a0) asm("dk__GAUGE_ENEMY__update");
 void dk__GAUGE_ENEMY__update(u32 gaugeEnemy) {
     u32 s0 = gaugeEnemy;
 
-    if (((DkGaugeEnemy*)gaugeEnemy)->field_3ce0 != 0) {
+    if (((DkGaugeEnemy*)gaugeEnemy)->started != 0) {
         if ((((DkGaugeEnemy*)gaugeEnemy)->flags & 0x100) == 0) {
             dk__INFO_BASE__update(gaugeEnemy);
             ((dk::Sprite*)(u32)(s0 + 48))->setPos(((DkGaugeEnemy*)s0)->pos_x, ((DkGaugeEnemy*)s0)->pos_y);
@@ -670,7 +670,7 @@ void dk__Obj2D__resetLocalPauseGroup(s32) asm("dk__Obj2D__resetLocalPauseGroup")
 namespace src11 {
 void dk__GAUGE_ENEMY__start(u8* p) asm("dk__GAUGE_ENEMY__start");
 void dk__GAUGE_ENEMY__start(u8* p) {
-    ((DkGaugeEnemy*)p)->field_3ce0 = 1;
+    ((DkGaugeEnemy*)p)->started = 1;
     dk__Obj2D__localShowGroup(6);
     dk__Obj2D__resetLocalPauseGroup(6);
 }
@@ -1086,10 +1086,10 @@ void gauge_friend_bind_owner(u32 gaugeFriendArg) {
     u32 p;
     ((DkGaugeFriend*)gaugeFriend)->owner = (DkGaugeOwner*)owner;
 
-    if (((DkGaugeFriend*)gaugeFriend)->field_15a2 != 0) {
+    if (((DkGaugeFriend*)gaugeFriend)->owner_bound != 0) {
         goto L_call_55528;
     }
-    ((DkGaugeFriend*)gaugeFriend)->field_15a2 = 1;
+    ((DkGaugeFriend*)gaugeFriend)->owner_bound = 1;
 L_after_flag:
     dk__FACE__reload(gaugeFriend + 64, owner, ((DkGaugeFriend*)gaugeFriend)->face_type);
     ((DkGaugeFriend*)gaugeFriend)->field_15a0 = 1;
@@ -1256,20 +1256,20 @@ void dk__GAUGE_FRIEND__upDown(u8* p)
     if (!g[5536]) return;
     g[5536] = 0;
     if (!func_0013dda0(1)) {
-        if (((DkGaugeFriend*)p)->field_15a1) return;
+        if (((DkGaugeFriend*)p)->face_up) return;
         u8* q = p + 916;
         func_00138c10(q, 73);
         ((DkSprite*)q)->sq_num = dk__GAUGE_FRIEND__getBaseSqNum(p);
         func_0023aa98(p + 940);
         func_00138c40(q, 0, 0);
-        ((DkGaugeFriend*)p)->field_15a1 = s;
+        ((DkGaugeFriend*)p)->face_up = s;
     } else {
-        if (((DkGaugeFriend*)p)->field_15a1 != s) return;
+        if (((DkGaugeFriend*)p)->face_up != s) return;
         u8* q = p + 916;
         func_00138c10(q, 74);
         ((DkSprite*)q)->sq_num = dk__GAUGE_FRIEND__getBaseSqNum(p);
         func_00138c40(q, 0, func_0023aa98(p + 940));
-        ((DkGaugeFriend*)p)->field_15a1 = 0;
+        ((DkGaugeFriend*)p)->face_up = 0;
     }
 }
 }
@@ -1558,13 +1558,13 @@ u32 func_00155d80(u32 gaugePlayerArg) {
 L_common:
     sp4 = 0;
     result = gauge_player_calc_drive_bar_fill(gaugePlayer, (u32)&sp0, (u32)&sp4);
-    old = (u32)((DkGaugePlayer*)gaugePlayer)->field_3cf5;
+    old = (u32)((DkGaugePlayer*)gaugePlayer)->drive_fill;
     if (old != result) {
         if (old < result) {
-            ((DkGaugePlayer*)gaugePlayer)->field_3cf8 = 1;
+            ((DkGaugePlayer*)gaugePlayer)->drive_rose = 1;
         }
-        ((DkGaugePlayer*)gaugePlayer)->field_3cf5 = (u8)result;
-        ((DkGaugePlayer*)gaugePlayer)->field_3cf7 = 1;
+        ((DkGaugePlayer*)gaugePlayer)->drive_fill = (u8)result;
+        ((DkGaugePlayer*)gaugePlayer)->drive_fill_dirty = 1;
     }
     goto L_end;
 
@@ -1575,13 +1575,13 @@ L_path2:
         goto L_end;
     }
     result = (u32)DKG_SHEET((DkGaugeOwner*)p)->drive_count;
-    cur = (u32)((DkGaugePlayer*)gaugePlayer)->field_3cf4;
+    cur = (u32)((DkGaugePlayer*)gaugePlayer)->drive_count;
     if (cur != result) {
         if (cur < result) {
-            ((DkGaugePlayer*)gaugePlayer)->field_3cf8 = 1;
+            ((DkGaugePlayer*)gaugePlayer)->drive_rose = 1;
         }
-        ((DkGaugePlayer*)gaugePlayer)->field_3cf4 = (u8)result;
-        ((DkGaugePlayer*)gaugePlayer)->field_3cf6 = 1;
+        ((DkGaugePlayer*)gaugePlayer)->drive_count = (u8)result;
+        ((DkGaugePlayer*)gaugePlayer)->drive_count_dirty = 1;
     }
 
 L_end:
@@ -2212,7 +2212,7 @@ void dk__GAUGE_PLAYER__returnNormal(u8* p) {
     u32 c = func_0013d7e0();
     func_00138c10(q, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
     func_00138c10(p + 12060, gauge_player_get_panel_sq_num(p));
-    ((DkGaugePlayer*)p)->field_3cf6 = 1;
+    ((DkGaugePlayer*)p)->drive_count_dirty = 1;
     if (((DkGaugePlayer*)p)->field_3cfb == 1) {
         u8* e = p + dk__Obj2D__checkDoubleCreate(p + 4180) * 408 + 4180;
         dk__Sprite__create(e, 7000, b, c, 53, a);
@@ -2294,7 +2294,7 @@ void dk__GAUGE_PLAYER__reload(u8* p) {
         if (state_code_is_2(p) || state_code_is_3(p)) {  // state_code_is_2
             func_00138c10(k, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
             func_00138c10(p + 12060, gauge_player_get_panel_sq_num(p));
-            ((DkGaugePlayer*)p)->field_3cf7 = 1;
+            ((DkGaugePlayer*)p)->drive_fill_dirty = 1;
         } else {
             dk__GAUGE_PLAYER__returnNormal(p);
         }
@@ -2455,7 +2455,7 @@ void dk__GAUGE_PLAYER__summonStart(u8* p) {
     }
     func_00138c10(p + 11648, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
     func_00138c10(p + 12060, gauge_player_get_panel_sq_num(p));
-    ((DkGaugePlayer*)p)->field_3cf7 = 1;
+    ((DkGaugePlayer*)p)->drive_fill_dirty = 1;
 }
 }
 
@@ -2518,8 +2518,8 @@ void wt_001572e8(u8* p, u32 a, u32 b, u32) {
 namespace src6 {
 void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0) asm("dk__GAUGE_PLAYER__checkSummonFaceTask");
 void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 gaugePlayer) {
-    if (((DkGaugePlayer*)gaugePlayer)->field_3cfa != 1u) {
-        ((DkGaugePlayer*)gaugePlayer)->field_3cfa = (u8)1u;
+    if (((DkGaugePlayer*)gaugePlayer)->summon_face_set != 1u) {
+        ((DkGaugePlayer*)gaugePlayer)->summon_face_set = (u8)1u;
         dk__GAUGE_PLAYER__setSummonFace(gaugePlayer, 154u, 155u);
         return;
     }
@@ -2530,7 +2530,7 @@ void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 gaugePlayer) {
 namespace src22 {
 u32 dk__GAUGE_PLAYER__resetSummonFace(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_PLAYER__resetSummonFace");
 u32 dk__GAUGE_PLAYER__resetSummonFace(u32 gaugePlayer, u32 a1, u32 a2, u32 a3) {
-    ((DkGaugePlayer*)gaugePlayer)->field_3cfa = (u8)(0x00000000u);
+    ((DkGaugePlayer*)gaugePlayer)->summon_face_set = (u8)(0x00000000u);
     return dk__GAUGE_PLAYER__setSummonFace(gaugePlayer, 0x0000009cu, 0xffffffffu, a3);
 }
 }

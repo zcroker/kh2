@@ -1098,16 +1098,16 @@ L_c4:
 // 002edfd8 (was src/anon/auto80_199_queue.cpp)
 namespace n002edfd8 {
 /*TARGET 002edfd8*/
-void menu__Widget__unlink(u32 menuWidget, u32 a1) asm("_Z20menu__Widget__unlinkjj");
-void menu__Widget__unlink(u32 menuWidget, u32 a1) {  // list_unlink_and_clear
-    u32 t7 = (u32)((MenuWidget*)menuWidget)->children.head;
+void menu__Widget__unlink(MenuWidget* menuWidget, u32 a1) asm("_Z20menu__Widget__unlinkjj");
+void menu__Widget__unlink(MenuWidget* menuWidget, u32 a1) {  // list_unlink_and_clear
+    u32 t7 = (u32)menuWidget->children.head;
     u32 t5;
-    MenuWidgetList* children = &((MenuWidget*)menuWidget)->children;
+    MenuWidgetList* children = &menuWidget->children;
 
     if (a1 == t7) {
         t7 = (u32)((MenuWidget*)a1)->next;
         t5 = 0;
-        ((MenuWidget*)menuWidget)->children.head = (MenuWidget*)t7;
+        menuWidget->children.head = (MenuWidget*)t7;
     } else {
         u32 t6 = (u32)((MenuWidget*)t7)->next;
         t5 = t7;

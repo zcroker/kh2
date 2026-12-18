@@ -1045,16 +1045,16 @@ extern u32 D_0035f5bc asm("D_0035f5bc");
 /*TARGET 0029e808*/
 void Tz__JmDic__ZoomYrot(s32 dir) asm("Tz__JmDic__ZoomYrot");
 void Tz__JmDic__ZoomYrot(s32 dir) {
-    u8* e = jmdic_info3_entry(jm_dic_work[func_00276638(15) + 4]);
+    JmInfo3Entry* e = (JmInfo3Entry*)jmdic_info3_entry(jm_dic_work[func_00276638(15) + 4]);
     f32 v[4] __attribute__((aligned(16)));
     Tz__MenuObj__GetRot(v, D_0035f5bc, 0);
     f32 a = v[1];
     if (dir == -12) {
         a += 2.0f;
-        if (find_halfword_in_table(((JmInfo3Entry*)e)->field_c) && 16.0f < a) a = 16.0f;
+        if (find_halfword_in_table(e->field_c) && 16.0f < a) a = 16.0f;
     } else {
         a -= 2.0f;
-        if (find_halfword_in_table(((JmInfo3Entry*)e)->field_c) && a < -16.0f) a = -16.0f;
+        if (find_halfword_in_table(e->field_c) && a < -16.0f) a = -16.0f;
     }
     double d = fptodp(a);  // float_to_double
     if (dpcmp(360.0, d) <= 0) a -= 360.0f;

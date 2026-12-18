@@ -405,10 +405,10 @@ void func_0018f6c0(u32 a0) {
 namespace n0018f718 {
 void func_0018f718(u32 a0) asm("_Z13func_0018f718j");
 void func_0018f718(u32 a0) {
-    u32 bdValue = a0;
+    BD_VALUE* bdValue = (BD_VALUE*)a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        YS__ATTACK_MAGIC__set_size(s0, ((BD_VALUE*)bdValue)[1].f, ((BD_VALUE*)bdValue)[2].f);
+        YS__ATTACK_MAGIC__set_size(s0, bdValue[1].f, bdValue[2].f);
     }
 }
 }  // namespace n0018f718
@@ -616,10 +616,10 @@ void func_0018f9f8(u32 a0) {
 namespace n0018fa50 {
 void func_0018fa50(u32 a0) asm("_Z13func_0018fa50j");
 void func_0018fa50(u32 a0) {
-    u32 bdValue = a0;
+    BD_VALUE* bdValue = (BD_VALUE*)a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        YS__ATTACK_MAGIC__set_time(s0, ((BD_VALUE*)bdValue)[1].f, ((BD_VALUE*)bdValue)[2].f, ((BD_VALUE*)bdValue)[3].f);
+        YS__ATTACK_MAGIC__set_time(s0, bdValue[1].f, bdValue[2].f, bdValue[3].f);
     }
 }
 }  // namespace n0018fa50

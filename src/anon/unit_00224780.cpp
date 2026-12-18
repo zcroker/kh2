@@ -2924,8 +2924,8 @@ s32 func_00227c28(s32 id) asm("func_00227c28");
 s32 func_00227c28(s32 id) {
     if (sa_event_read_wk == 0) return -1;
     for (s32 i = 0; i < 128; i++) {
-        u32 e = sa_event_read_wk + i * 84;
-        if (((ReadWk*)e)->id == id) return ((ReadWk*)e)->kind;
+        ReadWk* e = (ReadWk*)(sa_event_read_wk + i * 84);
+        if (e->id == id) return e->kind;
     }
     return -1;
 }

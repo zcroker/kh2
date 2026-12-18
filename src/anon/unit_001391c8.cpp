@@ -65,10 +65,10 @@ void dk__Obj2D__draw(void) {}
 // ---- 00139200 from src/anon/auto80_199_queue.cpp
 namespace n00139200 {
 struct Vtbl { u32 f_0; u32 f_4; };
-void func_00139200(u32 a0) asm("_Z13func_00139200j");
-void func_00139200(u32 a0) {
-    u32 s0 = ((Obj2DTask*)a0)->obj;
-    Obj2DManager* s1 = (Obj2DManager*)((Obj2DTask*)a0)->manager;
+void func_00139200(Obj2DTask* a0) asm("_Z13func_00139200j");
+void func_00139200(Obj2DTask* a0) {
+    u32 s0 = a0->obj;
+    Obj2DManager* s1 = (Obj2DManager*)a0->manager;
 
     s1->cur = s0;
     if ((((Obj2DData*)s0)->flags & 0x20) == 0) {
@@ -442,11 +442,11 @@ void func_00139698(u8* p) { ((Obj2DData*)p)->flags &= ~0x800; }
 
 // ---- 001396b0 from src/anon/tiny.cpp
 namespace n001396b0 {
-void dk__Obj2D__DoubleSuicideOn(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__DoubleSuicideOnjjjj");
-void dk__Obj2D__DoubleSuicideOn(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = ((Obj2DData*)a0)->flags;
+void dk__Obj2D__DoubleSuicideOn(Obj2DData* a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__DoubleSuicideOnjjjj");
+void dk__Obj2D__DoubleSuicideOn(Obj2DData* a0, u32 a1, u32 a2, u32 a3) {
+    u32 t = a0->flags;
     t |= 0x0800u;
-    ((Obj2DData*)a0)->flags = t;
+    a0->flags = t;
 }
 }  // namespace n001396b0
 
@@ -521,11 +521,11 @@ u32 func_00139730(u8* p) { u32 m = ((Obj2DData*)p)->flags & 0x100; return m != 0
 
 // ---- 00139740 from src/anon/tiny.cpp
 namespace n00139740 {
-void dk__Obj2D__setLeaveHide(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dk__Obj2D__setLeaveHidejjjj");
-void dk__Obj2D__setLeaveHide(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = ((Obj2DData*)a0)->flags;
+void dk__Obj2D__setLeaveHide(Obj2DData* a0, u32 a1, u32 a2, u32 a3) asm("_Z23dk__Obj2D__setLeaveHidejjjj");
+void dk__Obj2D__setLeaveHide(Obj2DData* a0, u32 a1, u32 a2, u32 a3) {
+    u32 t = a0->flags;
     t |= 0x0080u;
-    ((Obj2DData*)a0)->flags = t;
+    a0->flags = t;
 }
 }  // namespace n00139740
 

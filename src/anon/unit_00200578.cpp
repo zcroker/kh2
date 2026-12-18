@@ -18,13 +18,13 @@ struct S { u64 a, b, c, d, e, f; u8 pad[496 - 48]; s32 w; s16 h; u8 p2[2]; s16 r
 s32 func_002fea18(void) asm("func_002fea18");
 void func_00200578(u8* self, PppCmd* t) asm("func_00200578");
 void func_00200578(u8* self, PppCmd* t) {
-    u8* b = self + t->offs[0];
-    S* s = (S*)((PppPObj*)b)->work;
+    PppPObj* b = (PppPObj*)(self + t->offs[0]);
+    S* s = (S*)b->work;
     s->b6 = 0;
     s->h = 0;
     s->w = 0;
     s->r = func_002fea18();
-    *(u64*)((PppPObj*)b)->work = 0;  // s->a (through b, not s)
+    *(u64*)b->work = 0;  // s->a (through b, not s)
     s->b = 0;
     s->c = 0;
     s->d = 0;
@@ -38,9 +38,9 @@ namespace n002005d8 {
 struct S { u64 a, b, c, d, e, f; };
 void func_002005d8(u8* self, PppCmd* t) asm("func_002005d8");
 void func_002005d8(u8* self, PppCmd* t) {
-    u8* b = self + t->offs[0];
-    S* s = (S*)((PppPObj*)b)->work;
-    *(u64*)((PppPObj*)b)->work = 0;  // s->a (through b, not s)
+    PppPObj* b = (PppPObj*)(self + t->offs[0]);
+    S* s = (S*)b->work;
+    *(u64*)b->work = 0;  // s->a (through b, not s)
     s->b = 0;
     s->c = 0;
     s->d = 0;

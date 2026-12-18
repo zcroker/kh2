@@ -93,7 +93,7 @@ void Ti__MGOarashiPo__combine(s32 obj) {
         Ti__play_voice_rand(1.0f, obj, 2, D_00362380);
         u8* p = func_002d1878(owner);
         u8* q = func_002d1878(owner);
-        Ti__IntervalVoice__start(((MGOConfig*)p)->field_100, ((MGOConfig*)q)->field_104, fx, obj, 3, D_00362388);
+        Ti__IntervalVoice__start(((MGOConfig*)p)->voice_interval_0, ((MGOConfig*)q)->voice_interval_1, fx, obj, 3, D_00362388);
     }
 }
 }  // namespace n002d6518

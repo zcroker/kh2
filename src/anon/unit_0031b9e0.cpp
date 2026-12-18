@@ -346,7 +346,7 @@ void dk__COUNTER__ctor(DkCounter* t) {
     b30->vt = (u32)&dk_sprite_image_vtable;
     b0->field_c = 0;
     b30->field_c = 0;
-    func_002361a0(t->field_50);
+    func_002361a0(t->image);
     func_00239700(&t->seq_1f0);
     DkSprite* e = t->sprites;
     int i = 12;
@@ -377,7 +377,7 @@ void dk__MISSION_GAUGE__ctor(DkMissionGauge* t) {
     b30->vt = (u32)dk_sprite_image_vtable;
     b0->field_c = 0;
     b30->field_c = 0;
-    func_002361a0(t->field_50);
+    func_002361a0(t->image);
     func_00239700(&t->seq_1f0);
     DkSprite* s = t->sprites;
     for (int i = 4; i != -1; i--) {
@@ -407,7 +407,7 @@ void dk__TIMER__ctor(DkTimer* p) {
     b30->vt = (u32)dk_sprite_image_vtable;
     b0->field_c = 0;
     b30->field_c = 0;
-    func_002361a0(p->field_50);
+    func_002361a0(p->image);
     DkSprite* e = p->digits;
     for (s32 i = 9; i != -1; i--) {
         e->flags = 0;
@@ -621,7 +621,7 @@ void dk__COUNTER__dtor_delete(DkCounter* o) {
 done:
     func_00239870(&o->seq_1f0);
     o->base30.vt = (u32)&dk_sprite_image_vtable;
-    func_002361d0(o->field_50);
+    func_002361d0(o->image);
     o->base.vt = o->base30.vt = (u32)&dk_obj2d_vtable;
     SysAllocator* al = dk_obj2d_heap->alloc;
     al->vt->free(al, o);
@@ -655,7 +655,7 @@ void dk__COUNTER__dtor(DkCounter* p) {
     }
     func_00239870((u8*)&p->seq_1f0);
     p->base30.vt = (u32)dk_sprite_image_vtable;
-    func_002361d0(p->field_50);
+    func_002361d0(p->image);
     p->base30.vt = (u32)dk_obj2d_vtable;
     p->base.vt = (u32)dk_obj2d_vtable;
 }
@@ -746,7 +746,7 @@ void dk__TIMER__dtor_delete(DkTimer* p) {
         }
     }
     p->base30.vt = (u32)dk_sprite_image_vtable;
-    func_002361d0(p->field_50);
+    func_002361d0(p->image);
     p->base30.vt = (u32)dk_obj2d_vtable;
     p->base.vt = (u32)dk_obj2d_vtable;
     SysAllocator* al = dk_obj2d_heap->alloc;
@@ -844,7 +844,7 @@ void dk__MISSION_GAUGE__dtor_delete(DkMissionGauge* p)
 done840:
     func_00239870((u8*)&p->seq_1f0);
     p->base30.vt = (u32)dk_sprite_image_vtable;
-    func_002361d0(p->field_50);
+    func_002361d0(p->image);
     p->base30.vt = (u32)dk_obj2d_vtable;
     p->base.vt = (u32)dk_obj2d_vtable;
     SysAllocator* al = dk_obj2d_heap->alloc;
@@ -875,7 +875,7 @@ void dk__MISSION_GAUGE__dtor(DkMissionGauge* t) {
 out:
     func_00239870(&t->seq_1f0);
     t->base30.vt = (u32)dk_sprite_image_vtable;
-    func_002361d0(t->field_50);
+    func_002361d0(t->image);
     t->base30.vt = (u32)dk_obj2d_vtable;
     t->base.vt = (u32)dk_obj2d_vtable;
 }

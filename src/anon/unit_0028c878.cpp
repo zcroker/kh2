@@ -1186,9 +1186,9 @@ void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w) asm("Tz__MultiSeq__setNum"
 void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w) {
     dk_obj2d_is_registered(p);
     u32 off = i * 380;
-    u32 e = off + (u32)((MultiSeq878*)p)->seqs;
-    if (((Seq878*)e)->number != v) {
-        ((Seq878*)e)->number = v;
+    Seq878* e = (Seq878*)(off + (u32)((MultiSeq878*)p)->seqs);
+    if (e->number != v) {
+        e->number = v;
         YI__SEQUENCE__SetNumber((u32)((MultiSeq878*)p)->seqs + off, v);
     }
     ((Seq878*)(off + (u32)((MultiSeq878*)p)->seqs))->field_15c = w;

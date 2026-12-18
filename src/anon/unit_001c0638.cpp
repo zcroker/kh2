@@ -36,9 +36,9 @@ namespace n001c0648 {
 extern u8* sys_bons asm("sys_bons");
 u8* YS__BONUSLEVEL__find_entry(u32 key) asm("YS__BONUSLEVEL__find_entry");
 u8* YS__BONUSLEVEL__find_entry(u32 key) {
-    u8* t = sys_bons;
-    s32 n = ((SysTableU1c0*)t)->count;
-    u8* e = ((SysTableU1c0*)t)->data;
+    SysTableU1c0* t = (SysTableU1c0*)sys_bons;
+    s32 n = t->count;
+    u8* e = t->data;
     s32 i;
     for (i = 0; i < n; i++, e += 16)
         if (*e == key) return e;
@@ -759,8 +759,8 @@ extern u32 D_00320898 asm("D_00320898");
 u8 bsearch(void*, void*, u32, s32, void*) asm("bsearch");
 s32 request_pool_block64(void* a) asm("request_pool_block64");
 s32 request_pool_block64(void* a) {  // request_pool_block64
-    u8* g = D_01d49508;
-    return bsearch(a, ((SysTableU1c0*)g)->data, (u32)((SysTableU1c0*)g)->count, 64, &D_00320898);
+    SysTableU1c0* g = (SysTableU1c0*)D_01d49508;
+    return bsearch(a, g->data, (u32)g->count, 64, &D_00320898);
 }
 } // n001c10f8
 

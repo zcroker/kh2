@@ -545,9 +545,9 @@ void Tz__CmComm__CreateConfirmSelector(s32 o, s32 id, s32 a2, s32 a3, s32 a4, s3
         Tz__Select__SetExOffset(o, i, x, 0);
         func_00139620(func_002891b8(o, i));
         ((DkSpriteMessage*)func_002891b8(o, i))->align_type = 2;
-        u8* p = func_002891b8(o, i);
-        ((DkSpriteMessage*)p)->text_off_x = y;
-        ((DkSpriteMessage*)p)->text_off_y = 0;
+        DkSpriteMessage* p = (DkSpriteMessage*)func_002891b8(o, i);
+        p->text_off_x = y;
+        p->text_off_y = 0;
     }
     func_0028af28(o, kind);
     Tz__Select__SetCurrent(o, 0, 1, 0, 2);

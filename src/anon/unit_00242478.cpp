@@ -1283,9 +1283,9 @@ void Tz__HEFT__Setup(void)
   func_0023e8b8(p, 0, 0.0f);
   func_0023e8d8(p, 0, 30.0f);
   {
-    u8 *s = heft_help_msg;
-    dk_obj2d_is_registered(((TzSmHelpMsg *) s)->lay_msg);
-    func_0023e9b0(p, 0, inline_fn(((TzSmHelpMsg *) s)->lay_msg));
+    TzSmHelpMsg*s = (TzSmHelpMsg*)(heft_help_msg);
+    dk_obj2d_is_registered(s->lay_msg);
+    func_0023e9b0(p, 0, inline_fn(s->lay_msg));
   }
   func_0023e690(p, 0, 135, -1);
   func_00287bd0(0, 0);

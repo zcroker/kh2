@@ -167,8 +167,8 @@ s32 Tz__JmPuzzle__GameSelCheck(u32 mask) {
     u8* b = w78_9d68();
     u8* t = jm_puzzle_work;
     s32 k = (((JmPuzzleWork*)t)->flags >> 10) & 2;  // sel * 2
-    u8* tk = (u8*)k + (u32)t;
-    s32 v = jmpuzzle_grid_index(((JmPuzzleWork*)tk)->x[0], ((JmPuzzleWork*)tk)->y[0]);  // x[sel], y[sel]
+    JmPuzzleWork* tk = (JmPuzzleWork*)((u8*)k + (u32)t);
+    s32 v = jmpuzzle_grid_index(tk->x[0], tk->y[0]);  // x[sel], y[sel]
     s8 x = ((JmSav3c38*)b)->slot[a[2] * 48 + v].c0;
     if ((mask & 0xc0004) && !(((JmPuzzleWork*)jm_puzzle_work)->flags & 0x800)) r = x >= 0;
     return r;
@@ -396,11 +396,11 @@ typedef char check_SelOpt4388_size[(sizeof(SelOpt4388) == 36) ? 1 : -1];
 /*TARGET 002b4388*/
 // 0x002b2380: definition moved into src/anon/unit_002b1db8.cpp
 
-void func_002b4388(Obj4388* a0, u8* a1, u32 a2) asm("_Z13func_002b4388P7Obj4388Phj");
+void func_002b4388(Obj4388* a0, SelOpt4388* a1, u32 a2) asm("_Z13func_002b4388P7Obj4388Phj");
 // 0x002b2380: definition moved into src/anon/unit_002b1db8.cpp
 
-void func_002b4388(Obj4388* a0, u8* a1, u32 a2) {
-    u16* s0 = ((SelOpt4388*)a1)->msg;
+void func_002b4388(Obj4388* a0, SelOpt4388* a1, u32 a2) {
+    u16* s0 = a1->msg;
     s32 s1 = 2;
     u32 s2 = 0;
 
@@ -414,7 +414,7 @@ void func_002b4388(Obj4388* a0, u8* a1, u32 a2) {
         s2 += 76;
     } while (s1 >= 0);
 
-    u32 v = ((SelOpt4388*)a1)->field_1a;
+    u32 v = a1->field_1a;
     if (v != 0) {
         Tz__LayMsg__setMsg_2((void*)a0->p8, v, a2);
     }

@@ -987,11 +987,11 @@ void dk__OctDrawFile__clearDrawListFlags(u32 octDrawFile) {
     u32 t2 = (u32)-3;
     u32 t3 = (u32)-2;
 L:
-    u32 t7p = (u32)((DkOctDrawFile*)octDrawFile)->draw_list[0].node;
+    DkOctDrawObj* t7p = (DkOctDrawObj*)((DkOctDrawFile*)octDrawFile)->draw_list[0].node;
     t4 = (s32)(t4 - 1);
-    u32 t6 = ((DkOctDrawObj*)t7p)->flags;
+    u32 t6 = t7p->flags;
     t6 = (u32)(t6 & t2);
-    ((DkOctDrawObj*)t7p)->flags = t6;
+    t7p->flags = t6;
     u32 flags = ((DkOctDrawFile*)octDrawFile)->draw_list[0].flags;
     flags = (u32)(flags & t3);
     ((DkOctDrawFile*)octDrawFile)->draw_list[0].flags = flags;

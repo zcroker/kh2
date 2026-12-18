@@ -92,11 +92,11 @@ void kn__IKAdjust__set(O11c148* o, u32 a, u32 id, u8 x, u8 y, f32 k)
 // 0011c210 (was src/anon/auto200_999.cpp)
 namespace n0011c210 {
 /*TARGET 0011c210*/
-void kn__IKAdjust__terminate(u32 ikAdjust) asm("_Z23kn__IKAdjust__terminatej");
-void kn__IKAdjust__terminate(u32 ikAdjust) {
-    u64 v = ((KnIKAdjust*)ikAdjust)->flags;
+void kn__IKAdjust__terminate(KnIKAdjust* ikAdjust) asm("_Z23kn__IKAdjust__terminatej");
+void kn__IKAdjust__terminate(KnIKAdjust* ikAdjust) {
+    u64 v = ikAdjust->flags;
     u64 mask = 1ull << 53;
-    ((KnIKAdjust*)ikAdjust)->flags = v | mask;
+    ikAdjust->flags = v | mask;
 }
 }  // namespace n0011c210
 

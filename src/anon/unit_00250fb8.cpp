@@ -673,8 +673,8 @@ void cana_create_msg_cursor(void) {
 
         *(u32*)&((DkSpriteMessage*)cana_msg_cursor)->align_type = 2;
 
-        u32 a = cana_msg_cursor + 24;
-        *(u32*)&((YiSequence*)a)->flags.w = *(u32*)&((YiSequence*)a)->flags.w | 8;
+        YiSequence* a = (YiSequence*)(cana_msg_cursor + 24);
+        *(u32*)&a->flags.w = *(u32*)&a->flags.w | 8;
 
         *(u8*)&((DkSprite*)cana_msg_cursor)->field_195 = 1;
     }
@@ -809,8 +809,8 @@ void func_00252180(void) {
     if (func_00252098(1) != 0) {
         Tz__LaySeq__create(D_0035ee6c, 30003, 1, 1, cana_layout, (u32)&D_00372608, (u32)&D_00372618, 26, 0);
         ((DkSprite*)D_0035ee6c)->field_195 = 1;
-        u32 a = D_0035ee6c + 24;
-        ((YiSequence*)a)->flags.w = ((YiSequence*)a)->flags.w | 8;
+        YiSequence* a = (YiSequence*)(D_0035ee6c + 24);
+        a->flags.w = a->flags.w | 8;
     }
 }
 }  // namespace n00252180

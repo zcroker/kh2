@@ -439,10 +439,10 @@ extern u8 cmdata_entries asm("cmdata_entries");
 void cmdata_release_slot(u32 a0) asm("_Z19cmdata_release_slotj");
 void cmdata_release_slot(u32 slot) {
     slot <<= 4;
-    u32 ent = slot + (u32)&cmdata_entries;
-    u32 data = ((Ta80Ent16*)ent)->field_c;
+    Ta80Ent16* ent = (Ta80Ent16*)(slot + (u32)&cmdata_entries);
+    u32 data = ent->field_c;
     if (data != 0) {
-        cmdata_release_from_index(((Ta80Ent16*)ent)->field_0);
+        cmdata_release_from_index(ent->field_0);
     }
 }
 }  // namespace n002537e0

@@ -1306,7 +1306,7 @@ void Ti__MGOarashiPo___OVR_initialize(u8* self)
     if (q) {
         MGOConfig* a = (MGOConfig*)func_002d1878(q);
         MGOConfig* b = (MGOConfig*)func_002d1878(q);
-        Ti__IntervalVoice__start(x, self, 3, D_00362388, a->field_100, b->field_104);
+        Ti__IntervalVoice__start(x, self, 3, D_00362388, a->voice_interval_0, b->voice_interval_1);
     }
 }
 }  // namespace n002d5e50

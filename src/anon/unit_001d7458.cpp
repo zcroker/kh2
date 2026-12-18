@@ -290,11 +290,11 @@ u8* func_001ba158(void) asm("func_001ba158");
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
 void YS__HE_COLOSSEUM__Start(void) asm("YS__HE_COLOSSEUM__Start");
 void YS__HE_COLOSSEUM__Start(void) {
-    u8* v = func_001ba158();
-    ((YsColosseumRecord*)v)->prize_count = 0;
-    ((YsColosseumRecord*)v)->field_c = 0;
-    ((YsColosseumRecord*)v)->field_14 = 0;
-    ((YsColosseumRecord*)v)->field_18 = 0;
+    YsColosseumRecord* v = (YsColosseumRecord*)func_001ba158();
+    v->prize_count = 0;
+    v->field_c = 0;
+    v->field_14 = 0;
+    v->field_18 = 0;
     YS__RECOV__Exec(12);
 }
 } // n001d7940
@@ -315,8 +315,8 @@ extern u8* ys_stop_kind_table asm("ys_stop_kind_table");
 extern u8 D_003218b8[] asm("D_003218b8");
 u8 YS__STOP__get_kind_data(u32 a) asm("YS__STOP__get_kind_data");
 u8 YS__STOP__get_kind_data(u32 a) {
-    u8* t = ys_stop_kind_table;
-    return bsearch(a, ((YsStopKindTable*)t)->entries, ((YsStopKindTable*)t)->count, 4, D_003218b8);
+    YsStopKindTable* t = (YsStopKindTable*)ys_stop_kind_table;
+    return bsearch(a, t->entries, t->count, 4, D_003218b8);
 }
 } // n001d7980
 

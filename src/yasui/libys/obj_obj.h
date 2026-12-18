@@ -116,7 +116,7 @@ struct YsObj {
         u8* vt_bytes;
         void* vtable;
     };
-    U170Obj* field_4;               // 0x004
+    U170Obj* ref_obj;               // 0x004
     union {                         // 0x008 entry record
         YsObjEntry* entry;
         u8* entry_bytes;

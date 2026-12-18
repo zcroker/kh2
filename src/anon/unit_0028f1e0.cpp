@@ -346,9 +346,9 @@ s32 func_0028f9d8(s32 idx) {
         if (idx >= 0 && idx != i) continue;
         if (!f_139d78(sel_hist_entries + off)) continue;
         u8* e = f_28f690(i);
-        u8* o = sel_hist_entries + off;
-        if (((SelHistEntry*)o)->spr.sprite.anim != ((TzSelType*)e)->ids[2]) { r = 0; break; }
-        f_28d6e8(((SelHistEntry*)o)->light_cur);
+        SelHistEntry* o = (SelHistEntry*)(sel_hist_entries + off);
+        if (o->spr.sprite.anim != ((TzSelType*)e)->ids[2]) { r = 0; break; }
+        f_28d6e8(o->light_cur);
     }
     return r;
 }

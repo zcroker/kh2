@@ -85,7 +85,7 @@ struct YsWindow {
     YsMessageDraw msg;   // 0x0c
     u32 width;           // 0x5c
     u32 height;          // 0x60
-    s32 field_64;        // 0x64 (draw mode)
+    s32 draw_mode;        // 0x64 (draw mode)
     YsWord field_68;     // 0x68 (1.0f in WINDOW_BALLOON, 0 elsewhere)
     u32* field_6c;       // 0x6c (first word passed to MESSAGEDRAW::draw)
     s32 state;           // 0x70

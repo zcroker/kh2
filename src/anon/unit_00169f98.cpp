@@ -319,14 +319,14 @@ void YS__OBJ__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 void YS__OBJ__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 flags_7f8 = ((U169Obj*)a0)->flags_7f8;
     flags_7f8 = (u32)(flags_7f8 & 0x0040u);
-    u32 s0 = a0;
+    U169Obj* s0 = (U169Obj*)a0;
     if (flags_7f8 == 0u) {
         u32 obj = ((U169Obj*)a0)->vt;
         u32 fn = *(u32*)((u32)obj + (s32)(28));
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))fn)(a0,a1,a2,a3,a4,a5,a6,a7);
-        flags_7f8 = ((U169Obj*)s0)->flags_7f8;
+        flags_7f8 = s0->flags_7f8;
         flags_7f8 = (u32)(flags_7f8 | 0x0040u);
-        ((U169Obj*)s0)->flags_7f8 = flags_7f8;
+        s0->flags_7f8 = flags_7f8;
     }
 }
 }  // namespace n0016a2e0
@@ -905,13 +905,13 @@ f32 func_0016ae58(u32) asm("_Z13func_0016ae58j");
 /*TARGET 0016aeb8*/
 void func_0016aeb8(u32 objArg) asm("_Z13func_0016aeb8j");
 void func_0016aeb8(u32 objArg) {
-    u32 obj = objArg;
+    U169Obj* obj = (U169Obj*)objArg;
     f32 wish_dir = func_0016ae58(objArg);
-    u32 flags_7f8 = ((U169Obj*)obj)->flags_7f8;
+    u32 flags_7f8 = obj->flags_7f8;
     u32 mask = (u32)((s32)0u + (-9));
-    ((U169Obj*)obj)->wish_dir = wish_dir;
+    obj->wish_dir = wish_dir;
     flags_7f8 = (u32)(flags_7f8 & mask);
-    ((U169Obj*)obj)->flags_7f8 = flags_7f8;
+    obj->flags_7f8 = flags_7f8;
 }
 }  // namespace n0016aeb8
 
@@ -1014,11 +1014,11 @@ namespace n0016b070 {
 /*TARGET 0016b070*/
 void YS__OBJ__set_xyzrot(u32 objAddr, u32 src, u32, u32) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void YS__OBJ__set_xyzrot(u32 objAddr, u32 src, u32, u32) {
-    u8* p = (u8*)objAddr;
-    u8* d = (u8*)((U169Obj*)p)->xyzrot;
+    U169Obj* p = (U169Obj*)objAddr;
+    u8* d = (u8*)p->xyzrot;
     if (d != (u8*)src) QCOPY(d, src);
-    ((U169Obj*)p)->yaw = ((f32*)src)[1];
-    ((U169Obj*)p)->flags_7f8 |= 8;
+    p->yaw = ((f32*)src)[1];
+    p->flags_7f8 |= 8;
 }
 }  // namespace n0016b070
 
@@ -1220,9 +1220,9 @@ f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) asm("_Z36YS__OB
 f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) {
     u32 outMtx = outArg;
     u32 obj = objArg;
-    u8* collision = YS__OBJ__search_collision(objArg, 15, 0xFFFFFFFFu);
-    YS__OBJ__get_bone_matrix(obj, ((U169Collision*)collision)->bone, outMtx);
-    return (f32)((U169Collision*)collision)->field_8;
+    U169Collision* collision = (U169Collision*)YS__OBJ__search_collision(objArg, 15, 0xFFFFFFFFu);
+    YS__OBJ__get_bone_matrix(obj, collision->bone, outMtx);
+    return (f32)collision->field_8;
 }
 }  // namespace n0016b558
 

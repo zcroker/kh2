@@ -76,7 +76,7 @@ DK_INFO_SIZE(DkPanelBase30, 0x20);
 struct DkTimer {
     DkInfoBase base;        // 0x0000
     DkPanelBase30 base30;   // 0x0030
-    u8 field_50[0x1a0];     // 0x0050 built by func_002361a0
+    u8 image[0x1a0];     // 0x0050 built by func_002361a0
     DkSprite digits[10];    // 0x01f0 (old DkTimer::sprites_a)
     DkSprite sprites_b[4];  // 0x11e0
     YiSequence seq_1840;    // 0x1840
@@ -101,7 +101,7 @@ DK_INFO_SIZE(DkTimer, 0x19b0);
 struct DkCounter {
     DkInfoBase base;        // 0x000
     DkPanelBase30 base30;   // 0x030
-    u8 field_50[0x1a0];     // 0x050 built by func_002361a0
+    u8 image[0x1a0];     // 0x050 built by func_002361a0
     YiSequence seq_1f0;     // 0x1f0
     DkSprite sprites[13];   // 0x348
     u32* src_a;             // 0x1800, value source
@@ -141,7 +141,7 @@ DK_INFO_SIZE(DkInfoWindow, 0x3e0);
 struct DkMissionGauge {
     DkInfoBase base;        // 0x000
     DkPanelBase30 base30;   // 0x030
-    u8 field_50[0x1a0];     // 0x050 built by func_002361a0
+    u8 image[0x1a0];     // 0x050 built by func_002361a0
     YiSequence seq_1f0;     // 0x1f0
     DkSprite sprites[5];    // 0x348
     f32 max_value;          // 0xb40, divisor of the gauge ratio

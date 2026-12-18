@@ -17,20 +17,20 @@ struct YsNpcVObj { void** vt; };
 // YS::NPC::RTN_ACTION (0x60 bytes). Two of them live in YS::NPC at 0xa40 and 0xaa0
 // (both set up by npc_trap_rtn_action_clear in the constructor).
 struct YsNpcRtnAction {
-    s32 field_0;           // 0x00 kind (3, 4, 5, 7 seen)
+    s32 kind;           // 0x00 kind (3, 4, 5, 7 seen)
     u32 field_4;           // 0x04
-    u32 field_8;           // 0x08
-    u8* field_c;           // 0x0c target object
+    u32 motion_id;           // 0x08
+    u8* target;           // 0x0c target object
     f32 field_10[4];       // 0x10
-    void* field_20;        // 0x20
+    void* zone;        // 0x20
     u8 field_24;           // 0x24 rtn_change_dir (see npc.hpp)
     u8 pad_0x25[3];
-    f32 field_28;          // 0x28
+    f32 box_ratio;          // 0x28
     f32 field_2c;          // 0x2c
-    u8 field_30;           // 0x30
-    u8 field_31;           // 0x31
+    u8 reached;           // 0x30
+    u8 timed;           // 0x31
     u8 pad_0x32[0x50 - 0x32];
-    f32 field_50;          // 0x50
+    f32 timer;          // 0x50
     u8 pad_0x54[0x60 - 0x54];
 };
 
@@ -57,13 +57,13 @@ struct YsNpc : YsObj {
 };
 
 #define YSNPC_CHECK(T, f, o) typedef char check_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
-YSNPC_CHECK(YsNpcRtnAction, field_c, 0xc);
-YSNPC_CHECK(YsNpcRtnAction, field_20, 0x20);
+YSNPC_CHECK(YsNpcRtnAction, target, 0xc);
+YSNPC_CHECK(YsNpcRtnAction, zone, 0x20);
 YSNPC_CHECK(YsNpcRtnAction, field_24, 0x24);
-YSNPC_CHECK(YsNpcRtnAction, field_28, 0x28);
-YSNPC_CHECK(YsNpcRtnAction, field_30, 0x30);
-YSNPC_CHECK(YsNpcRtnAction, field_31, 0x31);
-YSNPC_CHECK(YsNpcRtnAction, field_50, 0x50);
+YSNPC_CHECK(YsNpcRtnAction, box_ratio, 0x28);
+YSNPC_CHECK(YsNpcRtnAction, reached, 0x30);
+YSNPC_CHECK(YsNpcRtnAction, timed, 0x31);
+YSNPC_CHECK(YsNpcRtnAction, timer, 0x50);
 typedef char check_YsNpcRtnAction_size[(sizeof(YsNpcRtnAction) == 0x60) ? 1 : -1];
 YSNPC_CHECK(YsNpc, lookat_after_fade, 0xa00);
 YSNPC_CHECK(YsNpc, field_a10, 0xa10);

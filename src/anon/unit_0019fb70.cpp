@@ -1965,7 +1965,7 @@ void YS__SHEET__add_ap(u8* p, s32 n) {
 namespace n001a26b8 {
 void func_001a26b8(u32 a0) asm("_Z13func_001a26b8j");
 void func_001a26b8(u32 sheet) {
-    u32 s0 = sheet;
+    YsSheet* s0 = (YsSheet*)sheet;
     u32 flags = ((YsSheet*)sheet)->flags;
     if ((flags & 1) == 0) {
         u32 v0;
@@ -1974,7 +1974,7 @@ void func_001a26b8(u32 sheet) {
         if (YS__OBJ__get_face(p, (u32)&v0, (u32)&v1)) {
             gauge_draw_on_set_flag();
         }
-        ((YsSheet*)s0)->flags = ((YsSheet*)s0)->flags | 1;
+        s0->flags = s0->flags | 1;
     }
 }
 }  // namespace n001a26b8
@@ -2083,15 +2083,15 @@ void YS__SHEET__static_init_destruct(u32 a0, u32 a1) {
             p = p + 616;
         } while (i != -1);
 
-        u8* base = ys_sheet_pool;
-        u32* t = (u32*)((YsSheetPool*)base)->free_list;
+        YsSheetPool* base = (YsSheetPool*)ys_sheet_pool;
+        u32* t = (u32*)base->free_list;
         s32 n = 0;
         do {
             *t = (u32)n;
             n = n + 1;
             t = t + 1;
         } while (n < 64);
-        ((YsSheetPool*)base)->nfree = 64;
+        base->nfree = 64;
     }
 }
 }  // namespace n001a27f0

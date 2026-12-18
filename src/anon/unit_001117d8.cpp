@@ -626,8 +626,8 @@ u32 check_2924_lt14(u32 a0, u32 a1, u32 a2, u32 a3) {  // check_2924_lt14
 // 00112730 (was src/anon/tiny_more.cpp)
 namespace n00112730 {
 /*TARGET 00112730*/
-u32 kn__Friend__setFlag(u32 fdObj,u32 flags,u32 a2,u32 a3) asm("_Z19kn__Friend__setFlagjjjj");
-u32 kn__Friend__setFlag(u32 fdObj,u32 flags,u32 a2,u32 a3) { (void)a2; (void)a3; u32 old = ((FdObj*)fdObj)->flags; ((FdObj*)fdObj)->flags = flags; return old; }
+u32 kn__Friend__setFlag(FdObj* fdObj,u32 flags,u32 a2,u32 a3) asm("_Z19kn__Friend__setFlagjjjj");
+u32 kn__Friend__setFlag(FdObj* fdObj,u32 flags,u32 a2,u32 a3) { (void)a2; (void)a3; u32 old = fdObj->flags; fdObj->flags = flags; return old; }
 }  // namespace n00112730
 
 // 00112740 (was src/anon/tiny.cpp)
@@ -659,8 +659,8 @@ s32 Friend::getToScript() { return reinterpret_cast<FriendLayout*>(this)->toScri
 // 00112760 (was src/anon/tiny_more.cpp)
 namespace n00112760 {
 /*TARGET 00112760*/
-u32 kn_friend_exchange_cf4(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z22kn_friend_exchange_cf4jjjj");
-u32 kn_friend_exchange_cf4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 old = ((FdObj*)a0)->field_cf4; ((FdObj*)a0)->field_cf4 = a1; return old; }
+u32 kn_friend_exchange_cf4(FdObj* a0,u32 a1,u32 a2,u32 a3) asm("_Z22kn_friend_exchange_cf4jjjj");
+u32 kn_friend_exchange_cf4(FdObj* a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 old = a0->field_cf4; a0->field_cf4 = a1; return old; }
 }  // namespace n00112760
 
 // 00112770 (was gap, never written)
@@ -905,8 +905,8 @@ u32 friend_get_global_3417d0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00112c58 (was src/anon/tiny_more.cpp)
 namespace n00112c58 {
 /*TARGET 00112c58*/
-void kn__Friend__startLeave(u32 fdObj,u32 a1,u32 a2,u32 a3) asm("_Z22kn__Friend__startLeavejjjj");
-void kn__Friend__startLeave(u32 fdObj,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = ((FdObj*)fdObj)->flags; v |= (u32)0x40000000u; ((FdObj*)fdObj)->flags = v; }
+void kn__Friend__startLeave(FdObj* fdObj,u32 a1,u32 a2,u32 a3) asm("_Z22kn__Friend__startLeavejjjj");
+void kn__Friend__startLeave(FdObj* fdObj,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = fdObj->flags; v |= (u32)0x40000000u; fdObj->flags = v; }
 }  // namespace n00112c58
 
 // 00112c70 (was src/anon/batch_w1666.cpp)
@@ -1210,11 +1210,11 @@ s32 kn__Friend__strike_2(u32 a0, u128* a1, u32 a2, u32 a3, u32 a4, u32 a5) {
 // 001133f8 (was src/anon/tiny.cpp)
 namespace n001133f8 {
 /*TARGET 001133f8*/
-void kn__Friend__disableFollowEnemy(u32 fdObj, u32 a1, u32 a2, u32 a3) asm("_Z30kn__Friend__disableFollowEnemyjjjj");
-void kn__Friend__disableFollowEnemy(u32 fdObj, u32 a1, u32 a2, u32 a3) {
-    u32 t = ((FdObj*)fdObj)->flags;
+void kn__Friend__disableFollowEnemy(FdObj* fdObj, u32 a1, u32 a2, u32 a3) asm("_Z30kn__Friend__disableFollowEnemyjjjj");
+void kn__Friend__disableFollowEnemy(FdObj* fdObj, u32 a1, u32 a2, u32 a3) {
+    u32 t = fdObj->flags;
     t |= 0x1000u;
-    ((FdObj*)fdObj)->flags = t;
+    fdObj->flags = t;
 }
 }  // namespace n001133f8
 

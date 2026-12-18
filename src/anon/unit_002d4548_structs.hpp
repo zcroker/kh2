@@ -80,8 +80,8 @@ struct MGOConfig {
     f32 field_d0;           // 0x0d0
     f32 field_d4;           // 0x0d4
     u8 pad_0xd8[0x100 - 0xd8];
-    f32 field_100;          // 0x100
-    f32 field_104;          // 0x104
+    f32 voice_interval_0;          // 0x100
+    f32 voice_interval_1;          // 0x104
 };
 U2D4548_CHECK(MGOConfig, field_4, 0x4);
 U2D4548_CHECK(MGOConfig, field_1c, 0x1c);
@@ -94,8 +94,8 @@ U2D4548_CHECK(MGOConfig, field_b0, 0xb0);
 U2D4548_CHECK(MGOConfig, field_cc, 0xcc);
 U2D4548_CHECK(MGOConfig, field_d0, 0xd0);
 U2D4548_CHECK(MGOConfig, field_d4, 0xd4);
-U2D4548_CHECK(MGOConfig, field_100, 0x100);
-U2D4548_CHECK(MGOConfig, field_104, 0x104);
+U2D4548_CHECK(MGOConfig, voice_interval_0, 0x100);
+U2D4548_CHECK(MGOConfig, voice_interval_1, 0x104);
 typedef char check_size_MGOConfig[(sizeof(MGOConfig) == 0x108) ? 1 : -1];
 
 // Any object walked by YS::OBJ::Each in func_002d5958. Only the fields used in this unit.
@@ -148,7 +148,7 @@ U2D4548_CHECK(MGOPrize, field_a8, 0xa8);
 U2D4548_CHECK(MGOPrize, field_b4, 0xb4);
 
 // Ti::MGOarashiGimObj and its subclass Ti::MGOarashiPiglet, as seen in unit_002d2498.cpp.
-// field_c84 and voice are only set up by the Piglet constructors (same offsets as MGOPiglet).
+// seen_on_screen and voice are only set up by the Piglet constructors (same offsets as MGOPiglet).
 struct MGOGimObj {
     u8* vtable;             // 0x000
     u8 pad_0x4[0x8 - 0x4];
@@ -181,7 +181,7 @@ struct MGOGimObj {
     u8 pad_0xb70[0xb7c - 0xb70];
     f32 timer;              // 0xb7c (counted down in post_exec; vtable slot 8 called at zero)
     f32 field_b80[65];      // 0xb80 (prize fall times, see reserve_fall_prize)
-    u8 field_c84;           // 0xc84 (Piglet)
+    u8 seen_on_screen;           // 0xc84 (Piglet)
     u8 pad_0xc85[0xc88 - 0xc85];
     u8 voice[4];            // 0xc88 Ti::IntervalVoice (Piglet, size unknown)
 };
@@ -203,5 +203,5 @@ U2D4548_CHECK(MGOGimObj, angle_speed, 0xb58);
 U2D4548_CHECK(MGOGimObj, field_b6c, 0xb6c);
 U2D4548_CHECK(MGOGimObj, timer, 0xb7c);
 U2D4548_CHECK(MGOGimObj, field_b80, 0xb80);
-U2D4548_CHECK(MGOGimObj, field_c84, 0xc84);
+U2D4548_CHECK(MGOGimObj, seen_on_screen, 0xc84);
 U2D4548_CHECK(MGOGimObj, voice, 0xc88);

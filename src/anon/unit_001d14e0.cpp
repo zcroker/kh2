@@ -501,15 +501,15 @@ namespace n001d1c28 {
 void dk__COUNTER__releaseAlert(...) asm("dk__COUNTER__releaseAlert");
 void YS__MISSION_COUNT__reset_warning(u8* a0) asm("_Z32YS__MISSION_COUNT__reset_warningPh");
 void YS__MISSION_COUNT__reset_warning(u8* mission2D) {
-    u8* missionSaved = mission2D;
+    Mission2D* missionSaved = (Mission2D*)mission2D;
     u8* dk_counter = ((u8*)((Mission2D*)mission2D)->dk_counter);
     if (dk_counter != 0) {
         dk__COUNTER__releaseAlert(dk_counter);
     }
-    u32 flags = ((Mission2D*)missionSaved)->flags_w;
+    u32 flags = missionSaved->flags_w;
     u32 mask = 0xFFFFFFF7;
     flags = flags & mask;
-    ((Mission2D*)missionSaved)->flags_w = flags;
+    missionSaved->flags_w = flags;
 }
 }  // namespace n001d1c28
 
@@ -641,15 +641,15 @@ namespace n001d1e88 {
 void dk__MISSION_GAUGE__releaseAlert(...) asm("dk__MISSION_GAUGE__releaseAlert");
 void YS__MISSION_GAUGE__reset_warning(u8* a0) asm("_Z32YS__MISSION_GAUGE__reset_warningPh");
 void YS__MISSION_GAUGE__reset_warning(u8* mission2D) {
-    u8* missionSaved = mission2D;
+    Mission2D* missionSaved = (Mission2D*)mission2D;
     u8* dk_counter = ((u8*)((Mission2D*)mission2D)->dk_counter);
     if (dk_counter != 0) {
         dk__MISSION_GAUGE__releaseAlert(dk_counter);
     }
-    u32 flags = ((Mission2D*)missionSaved)->flags_w;
+    u32 flags = missionSaved->flags_w;
     u32 mask = 0xFFFFFFF7;
     flags = flags & mask;
-    ((Mission2D*)missionSaved)->flags_w = flags;
+    missionSaved->flags_w = flags;
 }
 }  // namespace n001d1e88
 

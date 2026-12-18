@@ -1280,7 +1280,7 @@ void func_002d4240(u8* o)
     Ti__MGOarashiGimObj___OVR_initialize(o);
     u8* p = cur();
     if (p) Ti__MGOarashiPiglet__set_field3100(p, o);
-    ((MGOGimObj*)o)->field_c84 = 0;
+    ((MGOGimObj*)o)->seen_on_screen = 0;
     ((MGOGimObj*)o)->field_3b0 = 1;
 }
 }  // namespace n002d4240
@@ -1358,20 +1358,20 @@ void func_002d42d0(u8* o)
     V pos = *YS__OBJ__get_pos(o);
     V r = Ti__MGOarashi__to_screen_ratio_pos(g, pos);
     f32 t;
-    if (!m->field_c84) {
+    if (!m->seen_on_screen) {
         t = 1.0f;
         if (!(t < r.x) && !(r.x < -1.0f) && !(t < r.y) && !(r.y < -1.0f)) {
-            m->field_c84 = 1;
+            m->seen_on_screen = 1;
             Ti__play_voice_rand(o, 4, D_00362188);
             u8* c1 = config(g);
             u8* c2 = config(g);
-            Ti__IntervalVoice__start(m->voice, o, 4, D_00362188, ((MGOConfig*)c1)->field_100, ((MGOConfig*)c2)->field_104);
+            Ti__IntervalVoice__start(m->voice, o, 4, D_00362188, ((MGOConfig*)c1)->voice_interval_0, ((MGOConfig*)c2)->voice_interval_1);
         }
     }
     V w = *Ti__MGOarashi__get_camera_movement(ti_mini_game_current);
     w.setz(0.0f);
     w.sety(0.0f);
-    if (m->field_c84) func_002d4548(o);
+    if (m->seen_on_screen) func_002d4548(o);
     V* p = (V*)m->pos;
     V* q = (V*)m->field_b40;
     V d = *p - *q;

@@ -1481,7 +1481,7 @@ void dk__INFORMATION_WINDOW__init(u8* p, u32 a) asm("dk__INFORMATION_WINDOW__ini
 void dk__INFORMATION_WINDOW__init(u8* p, u32 a)
 {
     func_002ba2e8(34, 0);
-    u8* q = p + 48;
+    DkSpriteExLayout* q = (DkSpriteExLayout*)(p + 48);
     DkInfoWindow* w = (DkInfoWindow*)p;
     w->flags &= ~2;
     func_001395a8(p + 560);
@@ -1489,8 +1489,8 @@ void dk__INFORMATION_WINDOW__init(u8* p, u32 a)
     YS__MESSAGEDRAW__MESSAGEDRAW(&t, 0, a, 0, 0);
     s32 v = func_0023aa18(p + 72);
     w->scroll_end = v - t.v;
-    ((DkSpriteExLayout*)q)->field_19c = v;
-    ((DkSpriteExLayout*)q)->field_1a0 = 0;
+    q->field_19c = v;
+    q->field_1a0 = 0;
     w->wait = 180.0f;
 }
 }  // namespace n001508a0

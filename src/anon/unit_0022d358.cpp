@@ -182,21 +182,21 @@ namespace n0022d618 {
 /*TARGET 0022d618*/
 void sa__EVENT__set_bin_bg_grupe(u32 evCmd) asm("_Z27sa__EVENT__set_bin_bg_grupej");
 void sa__EVENT__set_bin_bg_grupe(u32 evCmd) {
-    u32 s16v = evCmd;
+    EvCmdB* s16v = (EvCmdB*)evCmd;
     s32 a4;
 
     if (sa__EVENT__checkStart(((EvCmd*)evCmd)->start_id) != 0) {
         return;
     }
-    if (((EvCmdB*)s16v)->arg_7 == 0) {
-        func_0015ee10(((EvCmdB*)s16v)->arg_6);
+    if (s16v->arg_7 == 0) {
+        func_0015ee10(s16v->arg_6);
         return;
     }
-    a4 = ((EvCmdB*)s16v)->arg_6;
+    a4 = s16v->arg_6;
     if (dk__Map__isOnGroup(a4) != 0) {  // test_bit_global64
         return;
     }
-    func_0015ee90(((EvCmdB*)s16v)->arg_6);
+    func_0015ee90(s16v->arg_6);
 }
 }  // namespace n0022d618
 
@@ -854,7 +854,7 @@ namespace n0022e3e8 {
 /*TARGET 0022e3e8*/
 void sa__EVENT__set_kage_seq(u32 evCmd) asm("_Z23sa__EVENT__set_kage_seqj");
 void sa__EVENT__set_kage_seq(u32 evCmd) {
-    u32 s16v = evCmd;
+    EvCmd* s16v = (EvCmd*)evCmd;
     u32 evEntryWork;
     u32 p;
     u32 q;
@@ -862,9 +862,9 @@ void sa__EVENT__set_kage_seq(u32 evCmd) {
     if (sa__EVENT__checkStart(((EvCmd*)evCmd)->start_id) != 0) {
         return;
     }
-    evEntryWork = func_00227d10(((EvCmd*)s16v)->arg_8);
+    evEntryWork = func_00227d10(s16v->arg_8);
     YS__OBJ__is_valid(((EvEntryWork*)evEntryWork)->obj);  // list_contains_ptr
-    if (((EvCmd*)s16v)->arg_a != 0) {
+    if (s16v->arg_a != 0) {
         YS__OBJ__show_shadow(((EvEntryWork*)evEntryWork)->obj);
         return;
     }
@@ -880,7 +880,7 @@ namespace n0022e468 {
 /*TARGET 0022e468*/
 void sa__EVENT__set_ik_seq(u32 evCmd) asm("_Z21sa__EVENT__set_ik_seqj");
 void sa__EVENT__set_ik_seq(u32 evCmd) {
-    u32 s16v = evCmd;
+    EvCmd* s16v = (EvCmd*)evCmd;
     u32 evEntryWork;
     u32 p;
     u32 q;
@@ -889,15 +889,15 @@ void sa__EVENT__set_ik_seq(u32 evCmd) {
     if (sa__EVENT__checkStart(((EvCmd*)evCmd)->start_id) != 0) {
         return;
     }
-    evEntryWork = func_00227d10(((EvCmd*)s16v)->arg_8);
+    evEntryWork = func_00227d10(s16v->arg_8);
     YS__OBJ__is_valid(((EvEntryWork*)evEntryWork)->obj);  // list_contains_ptr
     d = 0xbfff0000;
     d = d | 0xffff;
-    if (((EvCmd*)s16v)->arg_a != 0) {
-        u32 evActor = ((EvEntryWork*)evEntryWork)->obj;
-        u32 q1 = ((EvActor*)evActor)->flags_108;
+    if (s16v->arg_a != 0) {
+        EvActor* evActor = (EvActor*)((EvEntryWork*)evEntryWork)->obj;
+        u32 q1 = evActor->flags_108;
         q1 = q1 & (u32)d;
-        ((EvActor*)evActor)->flags_108 = q1;
+        evActor->flags_108 = q1;
         goto L0022e4c0;
     }
     p = ((EvEntryWork*)evEntryWork)->obj;
@@ -1054,12 +1054,12 @@ void sa__EVENT__set_scale_seq(u8* s) asm("sa__EVENT__set_scale_seq");
 void sa__EVENT__set_scale_seq(u8* s) {
     if (sa__EVENT__checkStart(((EvCmd*)s)->start_id)) return;
     s32 a = sa__EVENT__getEventPriority();  // limit_15000_or_25000
-    u8* b = sa_entry_work_get(((EvCmd*)s)->arg_6);
-    YS__OBJ__is_valid(((EvEntryWork*)b)->obj);  // list_contains_ptr
+    EvEntryWork* b = (EvEntryWork*)sa_entry_work_get(((EvCmd*)s)->arg_6);
+    YS__OBJ__is_valid(b->obj);  // list_contains_ptr
     if (!sa__EVENT__isJumpMode(((EvCmd*)s)->start_id)) {  // flag_query_by_index
         u8* t = field_create_task(1, a, func_0022e728);
         ((TASK*)t)->finalizer = (u32)sa__EVENT__objScaleTaskFinalizer;
-        ((TASK*)t)->obj = ((EvEntryWork*)b)->obj;
+        ((TASK*)t)->obj = b->obj;
         f32* v = tz_load_data_alloc(12, area_get_allocator());
         v[0] = 0.0f;
         v[1] = 0.0f;
@@ -1072,7 +1072,7 @@ void sa__EVENT__set_scale_seq(u8* s) {
         f32 y = sa_get_float(s + 12);
         obj_set_lerp_params(v, x, y, h);  // obj_set_lerp_params
     } else {
-        sa__EVENT__setScale(((EvCmdScale*)s)->which, ((EvEntryWork*)b)->obj, sa_get_float(s + 12));
+        sa__EVENT__setScale(((EvCmdScale*)s)->which, b->obj, sa_get_float(s + 12));
     }
 }
 }  // namespace n0022e818
@@ -1132,16 +1132,16 @@ void sa__EVENT__set_turn_seq(u8* p) asm("sa__EVENT__set_turn_seq");
 void sa__EVENT__set_turn_seq(u8* p) {
     if (sa__EVENT__checkStart(((EvCmd*)p)->start_id)) return;
     u32 parent = sa__EVENT__getEventPriority();  // limit_15000_or_25000
-    u8* m = func_00227d10(((EvCmd*)p)->arg_6);
-    YS__OBJ__is_valid(((EvEntryWork*)m)->obj);  // list_contains_ptr
+    EvEntryWork* m = (EvEntryWork*)func_00227d10(((EvCmd*)p)->arg_6);
+    YS__OBJ__is_valid(m->obj);  // list_contains_ptr
     if (sa__EVENT__isJumpMode(((EvCmd*)p)->start_id) == 0) {  // flag_query_by_index
         u8* o = func_00102c18(1, parent, func_0022e998);
         *(void (**)(void))(o + 48) = sa__EVENT__objTurnTaskFinalizer;
         u8* n = func_001063c0(24, func_001050c8());
         ((Slot*)(o + 8))->p = n;
-        dk__Turn__start(n, ((EvEntryWork*)m)->obj, ((EvCmd*)p)->arg_8, func_00227c78(p + 12), ((EvCmd*)p)->arg_a * 2.0f);
+        dk__Turn__start(n, m->obj, ((EvCmd*)p)->arg_8, func_00227c78(p + 12), ((EvCmd*)p)->arg_a * 2.0f);
     } else {
-        func_0016aeb8(((EvEntryWork*)m)->obj, 3.1415927f - func_00227c78(p + 12) * 0.017453292f);
+        func_0016aeb8(m->obj, 3.1415927f - func_00227c78(p + 12) * 0.017453292f);
     }
 }
 }  // namespace n0022ea28
@@ -1408,7 +1408,7 @@ namespace n0022f200 {
 /*TARGET 0022f200*/
 void sa__EVENT__set_bgcol_seq(u32 evCmd) asm("_Z24sa__EVENT__set_bgcol_seqj");
 void sa__EVENT__set_bgcol_seq(u32 evCmd) {
-    u32 s16v = evCmd;
+    EvCmd* s16v = (EvCmd*)evCmd;
     u32 evEntryWork;
     u32 p;
     u32 q;
@@ -1417,13 +1417,13 @@ void sa__EVENT__set_bgcol_seq(u32 evCmd) {
     if (sa__EVENT__checkStart(((EvCmd*)evCmd)->start_id) != 0) {
         return;
     }
-    evEntryWork = func_00227d10(((EvCmd*)s16v)->arg_8);
+    evEntryWork = func_00227d10(s16v->arg_8);
     YS__OBJ__is_valid(((EvEntryWork*)evEntryWork)->obj);  // list_contains_ptr
-    if (((EvCmd*)s16v)->arg_a != 0) {
-        u32 evActor = ((EvEntryWork*)evEntryWork)->obj;
-        u32 q1 = ((EvActor*)evActor)->flags_108;
+    if (s16v->arg_a != 0) {
+        EvActor* evActor = (EvActor*)((EvEntryWork*)evEntryWork)->obj;
+        u32 q1 = evActor->flags_108;
         q1 = q1 & (u32)mask;
-        ((EvActor*)evActor)->flags_108 = q1;
+        evActor->flags_108 = q1;
         goto L0022f254;
     }
     p = ((EvEntryWork*)evEntryWork)->obj;
@@ -1476,11 +1476,11 @@ void sa__EVENT__set_bin_seq_mem(HP* hp)
 {
     s16* p = hp->h;
     if (sa__EVENT__checkStart(p[2])) return;
-    u8* e = func_00227d10(p[3]);
-    YS__OBJ__is_valid((u8*)((EvEntryWork*)e)->obj);  // list_contains_ptr
-    if (func_001c0cd8((u8*)((EvEntryWork*)e)->obj)) func_001c0e60((u8*)((EvEntryWork*)e)->obj);
-    (*(VFn*)(*(u8**)((EvEntryWork*)e)->obj + 40))((u8*)((EvEntryWork*)e)->obj);
-    ((EvEntryWork*)e)->obj = 0;
+    EvEntryWork* e = (EvEntryWork*)func_00227d10(p[3]);
+    YS__OBJ__is_valid((u8*)e->obj);  // list_contains_ptr
+    if (func_001c0cd8((u8*)e->obj)) func_001c0e60((u8*)e->obj);
+    (*(VFn*)(*(u8**)e->obj + 40))((u8*)e->obj);
+    e->obj = 0;
     sa__EVENT__clearMotionCtrlWk(hp->h[3]);
     ((TASK*)func_00102c18(1, 0xa7ee, event_free_read_wk_task))->arg_s = hp->h[3];
 }

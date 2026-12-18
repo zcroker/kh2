@@ -66,17 +66,17 @@ namespace n0031e2c8 {
 /*TARGET 0031e2c8*/
 // 0x002bcf58: definition moved into src/anon/unit_002bc978.cpp
 
-void list_unlink_off40_b(u32 listHead, u32 a1) asm("_Z19list_unlink_off40_bjj");
+void list_unlink_off40_b(ListHead* listHead, u32 a1) asm("_Z19list_unlink_off40_bjj");
 // 0x002bcf58: definition moved into src/anon/unit_002bc978.cpp
 
-void list_unlink_off40_b(u32 listHead, u32 a1) {
-    u32 first = ((ListHead*)listHead)->first;
+void list_unlink_off40_b(ListHead* listHead, u32 a1) {
+    u32 first = listHead->first;
     u32 t5;
 
     if (a1 == first) {
         u32 t7n = ((LinkNode28*)a1)->next;
         t5 = 0;
-        ((ListHead*)listHead)->first = t7n;
+        listHead->first = t7n;
     } else {
         u32 t6 = ((LinkNode28*)first)->next;
         if (t6 != a1) {
@@ -95,9 +95,9 @@ void list_unlink_off40_b(u32 listHead, u32 a1) {
         ((LinkNode28*)t5)->next = t7n;
     }
 
-    u32 t7c = ((ListHead*)listHead)->last;
+    u32 t7c = listHead->last;
     if (a1 == t7c) {
-        ((ListHead*)listHead)->last = t5;
+        listHead->last = t5;
     }
     ((LinkNode28*)a1)->next = 0;
 }

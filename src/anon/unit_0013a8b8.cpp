@@ -1511,12 +1511,12 @@ namespace n0013cdc8 {
 u32 func_0023aa98(...) asm("func_0023aa98");
 void dk_command_one_set_state_from_seq(u32 a0, u32 a1) asm("dk_command_one_set_state_from_seq");
 void dk_command_one_set_state_from_seq(u32 a0, u32 a1) {
-    u32 commandOne = a1;
+    DkCommandOne* commandOne = (DkCommandOne*)a1;
     if (func_0023aa98((u32)((s32)a1 + (24))) == 0u) {
-        ((DkCommandOne*)commandOne)->field_1b0 = 0u;
+        commandOne->field_1b0 = 0u;
         return;
     }
-    ((DkCommandOne*)commandOne)->field_1b0 = 2u;
+    commandOne->field_1b0 = 2u;
 }
 } // n0013cdc8
 
@@ -1600,13 +1600,13 @@ void dk__COMMAND_DRAW__recom(W1640Cmd* self, s32 n)
     void* p;
     if (id) {
         self->active = 1;
-        u8* item = YS__COMMAND_ELEM__Get(id);
+        YsCommandElem* item = (YsCommandElem*)YS__COMMAND_ELEM__Get(id);
         s32 r = idx * 6;
         c = ((s32*)D_00348548)[r];
         if (kind == 7) c = D_00348548[idx][1];
-        else if ((u8)((((YsCommandElem*)item)->flags >> 3) & 1)) c = D_00348548[idx][2];
+        else if ((u8)((item->flags >> 3) & 1)) c = D_00348548[idx][2];
         if (c != self->lastCol) changed = 1;
-        u32 t = YS__MESSAGE__Get(((YsCommandElem*)item)->msg_id);
+        u32 t = YS__MESSAGE__Get(item->msg_id);
         self->tag = t;
         p = dk__COMMAND_DRAW__open(self, 0, c, info, changed, 36, y, t, D_0036ad70[kind], D_003484f8[kind], 2);
         func_00139580(p);

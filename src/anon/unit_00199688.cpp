@@ -74,8 +74,8 @@ static inline void init199(Sub199b* s, u32 a, u32 m) { s->a = a; s->b = m; s->c 
 S199b* func_00199718(S199b* p, u32 a, s32 k) asm("func_00199718");
 S199b* func_00199718(S199b* p, u32 a, s32 k) {
     if (k < 0) k = area_current;
-    u8* t = D_01c62148[k];
-    u8* v = bsearch(a, (u8*)((AreaKeyTbl*)t)->ent, ((AreaKeyTbl*)t)->count, 4, D_0031f148);
+    AreaKeyTbl* t = (AreaKeyTbl*)D_01c62148[k];
+    u8* v = bsearch(a, (u8*)t->ent, t->count, 4, D_0031f148);
     u16 h = ((AreaKeyEnt*)v)->value;
     p->b0 = k;
     p->b1 = h;
@@ -1220,8 +1220,8 @@ void YS__UNIT_GROUP__appear_npc(u8* o) {
         // entry i, viewed from its +4 (W78Sub: kind/id at 0x18/0x1a); this address form keeps the match
         W78Sub* s = (W78Sub*)&((UgDef*)((u8*)(i * 64) + (u32)((UnitGroup*)o)->def))->e[0].x;
         if (s->kind == 2 && !YS__OBJ__SearchBySerial(s->id)) {
-            u8* r = func_00199938(&((UnitGroup*)o)->def->e[i], o);
-            if (!(((UgBtlObj*)r)->flags_7f8 & 0x10)) YS__FADE__start(((UgBtlObj*)r)->fade_82c_bytes, 0.0f, 1.0f, 10.0f);
+            UgBtlObj* r = (UgBtlObj*)func_00199938(&((UnitGroup*)o)->def->e[i], o);
+            if (!(r->flags_7f8 & 0x10)) YS__FADE__start(r->fade_82c_bytes, 0.0f, 1.0f, 10.0f);
         }
     }
 }
@@ -1235,21 +1235,21 @@ struct Act19Info { u8 pad_0x0[0x2e]; u8 group_2e; u8 group_2f; };
 struct Act19 { u8 pad_0x0[0x6c]; u32 info; };
 void YS__UNIT_GROUP__activate(u32 a0, u32 a1) {
     (void)a0;
-    u32 s0 = a1;
+    Act19* s0 = (Act19*)a1;
     u32 act19Info = ((Act19*)a1)->info;
     u32 t7 = ((Act19Info*)act19Info)->group_2e;
     if (t7 != 0) {
         if (dk__Map__isOnGroup(t7 - 1) == 0) {
-            u32 t7b = ((Act19*)s0)->info;
+            u32 t7b = s0->info;
             func_0015ee90(((Act19Info*)t7b)->group_2e - 1);
         }
-        act19Info = ((Act19*)s0)->info;
+        act19Info = s0->info;
     }
 
     t7 = ((Act19Info*)act19Info)->group_2f;
     if (t7 != 0) {
         if (dk__Map__isOnGroup(t7 - 1) != 0) {
-            u32 t7b = ((Act19*)s0)->info;
+            u32 t7b = s0->info;
             func_0015ee10(((Act19Info*)t7b)->group_2f - 1);
             return;
         }

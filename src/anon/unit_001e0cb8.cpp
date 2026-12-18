@@ -878,8 +878,8 @@ void ryj__LAST_XEMNUS_LASER__start(u8* p) {
     RyjXLaserMng* m = (RyjXLaserMng*)p;
     m->state = 1;
     m->laser_countdown = m->nlasers;
-    m->field_de8_i = 0;
-    m->field_de4_i = 0;
+    m->state_time_i = 0;
+    m->step_time_i = 0;
 }
 }  // namespace n001e1ce0
 
@@ -893,16 +893,16 @@ void ryj_xlaser_state1_activate_lasers(u8* a0) asm("ryj_xlaser_state1_activate_l
 void ryj_xlaser_state1_activate_lasers(u8* a0)
 {
     RyjXLaserMng* o = (RyjXLaserMng*)a0;
-    if (o->field_de8 < 140.0f) {
-        o->field_de4 = 25.0f;
+    if (o->state_time < 140.0f) {
+        o->step_time = 25.0f;
         return;
     }
-    if (0.25f <= o->field_de4) {
+    if (0.25f <= o->step_time) {
         do {
             s32 n = o->laser_countdown;
             if (n <= 0) {
-                o->field_de8 = 0;
-                o->field_de4 = 0;
+                o->state_time = 0;
+                o->step_time = 0;
                 o->state = 2;
                 return;
             }
@@ -911,8 +911,8 @@ void ryj_xlaser_state1_activate_lasers(u8* a0)
                 o->laser_countdown = m;
                 ryj_laser_set_state1(o->lasers + m * 48);
             }
-            o->field_de4 -= 0.25f;
-        } while (0.25f <= o->field_de4);
+            o->step_time -= 0.25f;
+        } while (0.25f <= o->step_time);
     }
 }
 }  // namespace n001e1d20
@@ -938,10 +938,10 @@ void ryj_xlaser_state3_wait_attack(u8* p) asm("ryj_xlaser_state3_wait_attack");
 
 void ryj_xlaser_state3_wait_attack(u8* p) {
     RyjXLaserMng* m = (RyjXLaserMng*)p;
-    if (20.0f <= m->field_de4) {
-        m->field_de8_i = 0;
+    if (20.0f <= m->step_time) {
+        m->state_time_i = 0;
         m->field_dfc_i = 0;
-        m->field_de4 = 0;
+        m->step_time = 0;
         m->field_df4 = 10.0f;
         m->state = 4;
         m->field_df8 = 10.0f;
@@ -1032,7 +1032,7 @@ void ryj_xlaser_state5_attack_all(u8* self)
     for (s32 i = 0; i < m->nlasers; i++) ryj__LASER__attack(m->lasers + i * 48);
     m->field_df4_i = 0;
     m->state = 6;
-    m->field_de4_i = 0;
+    m->step_time_i = 0;
 }
 }  // namespace n001e2130
 
@@ -1109,8 +1109,8 @@ void ryj__LAST_XEMNUS_LASER__exec_state(u8* p) {
     ryj__LAST_XEMNUS_LASER__exec_lasers(p);
     ryj__LAST_XEMNUS_LASER__sort_pos_list_10(p);
     ryj__LAST_XEMNUS_LASER__sort_pos_list_200(p);
-    m->field_de4 += dk_vsync_func_frame_time;
-    m->field_de8 += dk_vsync_func_frame_time;
+    m->step_time += dk_vsync_func_frame_time;
+    m->state_time += dk_vsync_func_frame_time;
 }
 }  // namespace n001e2298
 
@@ -1323,7 +1323,7 @@ void ryj__LAST_XEMNUS_LASER__LAST_XEMNUS_LASER(u8* p) {
     m->slots = 0;
     m->nlasers = 0;
     m->obj = 0;
-    m->field_de4_i = 0;
+    m->step_time_i = 0;
     m->laser_countdown = 0;
     m->se_handle = -1;
     ryj__LAST_XEMNUS_LASER__init(p);
@@ -1342,7 +1342,7 @@ void ryj__LAST_XEMNUS_LASER__clear(u8* p) {
     m->slots = 0;
     m->nlasers = 0;
     m->obj = 0;
-    m->field_de4_i = 0;
+    m->step_time_i = 0;
     m->laser_countdown = 0;
     m->state = 0;
     ryj__LAST_XEMNUS_LASER__init(p);
@@ -1501,7 +1501,7 @@ void ryj_xlaser_set_state3(void) asm("ryj_xlaser_set_state3");
 
 void ryj_xlaser_set_state3(void) {
     ((RyjXLaserMng*)D_00352bd0)->state = 3;
-    ((RyjXLaserMng*)D_00352bd0)->field_de4_i = 0;
+    ((RyjXLaserMng*)D_00352bd0)->step_time_i = 0;
 }
 }  // namespace n001e2aa0
 
@@ -4228,12 +4228,12 @@ void pppCreateHeap(u32 a0, u32 a1, u32 a2) {
     ((PppHeapBlk*)a1)->used = 0u;
     ((PppHeapBlk*)a1)->next = t7;
 
-    u32 t6 = h->last;
+    PppHeapBlk* t6 = (PppHeapBlk*)h->last;
     u32 t7b = 1u;
     u32 t5 = h->first;
-    ((PppHeapBlk*)t6)->used = t7b;
-    ((PppHeapBlk*)t6)->prev = t5;
-    ((PppHeapBlk*)t6)->next = 0u;
+    t6->used = t7b;
+    t6->prev = t5;
+    t6->next = 0u;
     h->total = 0u;
 }
 }  // namespace n001e7650
@@ -4325,8 +4325,8 @@ struct O1e7810 { u8 pad[100]; s32 n; u8 pad2[16]; u8** tbl; };
 void ppp_mng_run_handlers_slot16(O1e7810* p) asm("ppp_mng_run_handlers_slot16");
 void ppp_mng_run_handlers_slot16(O1e7810* p) {
     for (s32 i = 0; i < p->n; i++) {
-        u8* x = p->tbl[i];
-        if (((PppHandler*)x)->fn) ((PppHandler*)x)->fn((u8*)p);
+        PppHandler* x = (PppHandler*)p->tbl[i];
+        if (x->fn) x->fn((u8*)p);
     }
 }
 }  // namespace n001e7810

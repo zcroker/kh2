@@ -1291,15 +1291,15 @@ int func_00325838(int fd) { return 1; }
 // 00325840 (was src/anon/auto80_199_queue.cpp)
 namespace n00325840 {
 /*TARGET 00325840*/
-void list_unlink_off32(u32 list, u32 a1) asm("_Z17list_unlink_off32jj");
-void list_unlink_off32(u32 list, u32 a1) {
-    u32 head = ((U324808List*)list)->head;
+void list_unlink_off32(U324808List* list, u32 a1) asm("_Z17list_unlink_off32jj");
+void list_unlink_off32(U324808List* list, u32 a1) {
+    u32 head = list->head;
     u32 t5;
 
     if (a1 == head) {
         u32 t7n = ((U324808Node20*)a1)->next;
         t5 = 0;
-        ((U324808List*)list)->head = t7n;
+        list->head = t7n;
     } else {
         u32 t6 = ((U324808Node20*)head)->next;
         if (t6 != a1) {
@@ -1318,9 +1318,9 @@ void list_unlink_off32(u32 list, u32 a1) {
         ((U324808Node20*)t5)->next = t7n;
     }
 
-    u32 t7c = ((U324808List*)list)->tail;
+    u32 t7c = list->tail;
     if (a1 == t7c) {
-        ((U324808List*)list)->tail = t5;
+        list->tail = t5;
     }
     ((U324808Node20*)a1)->next = 0;
 }
