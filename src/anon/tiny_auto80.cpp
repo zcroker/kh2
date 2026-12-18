@@ -1046,7 +1046,7 @@ extern u8 class_type_info_vtable;
 extern u8 std_bad_typeid_vtable;
 extern u8 std_bad_cast_vtable;
 extern u8 std_bad_exception_vtable;
-extern u8 D_00371138;
+extern u8 str_mg_lm_mu_2ld_fmt;
 extern u8 D_00372380;
 extern u8 D_00372650;
 extern u8 D_00372a28;

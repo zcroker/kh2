@@ -258,6 +258,9 @@ extern u16 D_0034c876 asm("D_0034c876");
 void config_get_screen_offset(s32*, s32*) asm("config_get_screen_offset");
 void sceGsSetDefDispEnv(sceGsDispEnv*, s16, s16, s16, s16, s16) asm("sceGsSetDefDispEnv");
 void sceGsPutDispEnv(sceGsDispEnv*) asm("sceGsPutDispEnv");
+// Sets the TV display settings for screen `s`: applies the configured screen offset,
+// sets up the display environment and, when `direct` is set, writes the GS display
+// registers directly.
 void screen_set_display_env(Screen1669e0* s) asm("screen_set_display_env");
 void screen_set_display_env(Screen1669e0* s)
 {

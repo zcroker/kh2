@@ -300,6 +300,9 @@ u8* gap_002e6540(u32 a0, u32 a1, Ti::AfpLayout* a2) {
 }
 struct Row { f32 v[8]; };
 struct Tbl { u32 f0; s32 count; f32 start; u32 fc; Row row[1]; };
+// Inverse lookup on a sorted key table: finds the fractional row index where column `c`
+// equals `t` (binary search with linear blend), clamped to the ends, plus the table's
+// start value.
 f32 gap_002e6598(Tbl* h, s32 c, f32 t) asm("gap_002e6598");
 f32 gap_002e6598(Tbl* h, s32 c, f32 t) {
     s32 n = h->count;

@@ -87,6 +87,8 @@ void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 static inline void ScaleRow(f32* row, f32 s) {
     asm volatile("qmtc2 %2, $vf9\n\tlqc2 $vf10, 0(%1)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(row), "r"(s) : "memory");
 }
+// Particle step: builds the part's matrix from ZYX rotation, scale and position, and
+// sets the current object's scale matrix and position.
 void func_001fcc58(u8* o, u8* a1, u8* t) asm("func_001fcc58");
 void func_001fcc58(u8* o, u8* a1, u8* t) {
     u32* d = *(u32**)(t + 12);

@@ -175,12 +175,12 @@ void cd_read_done_callback(s32 x) {
 }  // namespace n001adc48
 
 // ---- .rodata 0x36d7e0-0x36d858: strings of this file (some read only through .data tables)
-extern const char R_0036d7e0[16] asm("D_0036d7e0") = "\\KH2.IDX;1";
-extern const char R_0036d7f0[16] asm("D_0036d7f0") = "\\KH2.IMG;1";
-extern const char R_0036d800[16] asm("D_0036d800") = "\\OVL.IDX;1";
-extern const char R_0036d810[16] asm("D_0036d810") = "\\OVL.IMG;1";
-extern const char R_0036d820[16] asm("D_0036d820") = "000%s.idx";
-extern const char R_0036d830[16] asm("D_0036d830") = "000gumi.idx";
+extern const char R_0036d7e0[16] asm("str_kh2_idx_path") = "\\KH2.IDX;1";
+extern const char R_0036d7f0[16] asm("str_kh2_img_path") = "\\KH2.IMG;1";
+extern const char R_0036d800[16] asm("str_ovl_idx_path") = "\\OVL.IDX;1";
+extern const char R_0036d810[16] asm("str_ovl_img_path") = "\\OVL.IMG;1";
+extern const char R_0036d820[16] asm("str_idx_name_fmt") = "000%s.idx";
+extern const char R_0036d830[16] asm("str_000gumi_idx") = "000gumi.idx";
 extern const char R_0036d840[8] asm("D_0036d840") = "vas";
 extern const char R_0036d848[8] asm("D_0036d848") = "pss";
 extern const char* const R_0036d850[2] asm("D_0036d850") = { R_0036d840, R_0036d848 };
@@ -201,7 +201,7 @@ extern s32 kh2_idx_path asm("kh2_idx_path");
 extern s32 kh2_img_path asm("kh2_img_path");
 extern s32 ovl_idx_path asm("ovl_idx_path");
 extern s32 ovl_img_path asm("ovl_img_path");
-extern char D_0036d820[] asm("D_0036d820");
+extern char str_idx_name_fmt[] asm("str_idx_name_fmt");
 extern Ent1ad D_01c6cf00[4] asm("D_01c6cf00");
 extern s32* D_01c6cfb0 asm("D_01c6cfb0");
 extern s32* D_01c6cfb4 asm("D_01c6cfb4");
@@ -234,7 +234,7 @@ void idx_load(s32 arg0) {
         for (s32 i = 0; i < 4; i++) D_01c6cf00[i].v = 0;
         D_01c6cfb8 = 0;
     } else {
-        sprintf(u.buf, D_0036d820, func_00105ee8(arg0));
+        sprintf(u.buf, str_idx_name_fmt, func_00105ee8(arg0));
         D_01c6cfb8 = ((u32)D_01c6cfb4 + *D_01c6cfb4 * 16 + 0x43) & ~0x3f;
         YS__FILE__ReadBack(u.buf, D_01c6cfb8, add_offset_to_entries, D_01c94000);
     }
@@ -251,7 +251,7 @@ void idx_load_gumi() {
     u32 n = p[0];
     u32 v = ((u32)p + (n << 4) + 67) & (u32)-64;
     D_01c6cfb8 = v;
-    return YS__FILE__ReadBack((u32)D_0036d830, v, (u32)D_001adc08, (u32)D_01c94000);
+    return YS__FILE__ReadBack((u32)str_000gumi_idx, v, (u32)D_001adc08, (u32)D_01c94000);
 }
 }  // namespace n001adea8
 
@@ -773,8 +773,8 @@ namespace n001aeae0 {
 extern u32 D_00350cc8 asm("D_00350cc8");
 extern u32 D_00350cd0 asm("D_00350cd0");
 extern u32 D_00350ccc asm("D_00350ccc");
-void func_001aeae0() asm("func_001aeae0");
-void func_001aeae0() {
+void enemy_dead_pax_globals_clear() asm("enemy_dead_pax_globals_clear");
+void enemy_dead_pax_globals_clear() {
     D_00350cc8 = 0;
     D_00350cd0 = 0;
     D_00350ccc = 0;
@@ -986,8 +986,8 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
 }  // namespace n001aedf8
 
 // ---- .rodata 0x36d860-0x36d884: file names read through .data (0x350de8)
-extern const char R_0036d860[16] asm("D_0036d860") = "12soundinfo.bar";
-extern const char R_0036d870[20] asm("D_0036d870") = "obj/GAMEOVER.mset";
+extern const char R_0036d860[16] asm("str_12soundinfo_bar") = "12soundinfo.bar";
+extern const char R_0036d870[20] asm("str_obj_gameover_mset") = "obj/GAMEOVER.mset";
 
 // ---- 001aefa0 from src/anon/batch_w257.cpp
 namespace n001aefa0 {
@@ -1046,6 +1046,8 @@ s32 YS__PLAYER__is_changing(U1ada38Obj*) asm("YS__PLAYER__is_changing");
 u32 func_001d1438(s32) asm("func_001d1438");
 u32 func_0016a020(U1ada38Obj*) asm("func_0016a020");
 static inline bool Is12(U1ada38Obj* p) { return p->field_b50 == 12; }
+// Sets up the game over sequence: picks the handler, requests the needed pool block
+// (mode 3 uses block 33), and stores the player's form or motion state.
 void YS__GAMEOVER__setup(YsGameOver* o) asm("YS__GAMEOVER__setup");
 void YS__GAMEOVER__setup(YsGameOver* o)
 {
@@ -1823,6 +1825,8 @@ u32 YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 s32 SOUND__isPlaySe(u32) asm("SOUND__isPlaySe");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 void SOUND__setPosSe(u32, u32) asm("SOUND__setPosSe");
+// Voice per-frame update: plays a requested voice at its owner's position, or keeps a
+// playing voice following its owner; clears it when it stops or the owner is gone.
 void YS__VOICE__exec(Obj* o) asm("YS__VOICE__exec");
 void YS__VOICE__exec(Obj* o)
 {

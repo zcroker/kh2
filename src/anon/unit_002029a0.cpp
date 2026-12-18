@@ -212,6 +212,8 @@ void ryj_shipoly_bone_spline_eval(Vec4* out, Vec4* a, Vec4* b, f32 t) {
 
 // 00202c20 (was src/anon/batch_w77.cpp)
 namespace n00202c20 {
+// Returns the UV rectangle of a particle bone texture from its size codes (full, half,
+// quarter) and its horizontal offset code, with a 16-unit inset.
 /*TARGET 00202c20*/
 void ryj_shipoly_bone_uv_rect(u8* p, s32* x, s32* w, s32* y, s32* h) asm("ryj_shipoly_bone_uv_rect");
 void ryj_shipoly_bone_uv_rect(u8* p, s32* x, s32* w, s32* y, s32* h)

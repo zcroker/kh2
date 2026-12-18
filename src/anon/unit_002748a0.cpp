@@ -294,6 +294,9 @@ void Tz__JmQuest__LeaveAll(void) asm("Tz__JmQuest__LeaveAll");
 void jmpuzzle_leave_on_puzzle_mode(s32) asm("jmpuzzle_leave_on_puzzle_mode");
 void Tz__Jiminy__LeaveMainFrame(void) asm("Tz__Jiminy__LeaveMainFrame");
 void jiminy_destroy_menu_obj(void) asm("jiminy_destroy_menu_obj");
+// Closes every part of Jiminy's Journal: the help, world select, reports, album,
+// collection, characters, Ansem reports, diagram, synthesis, minigames, quests, puzzle
+// pages, the main frame and the menu object.
 /*TARGET 002749f0*/
 void Tz__Jiminy__LeaveAll(void) asm("Tz__Jiminy__LeaveAll");
 void Tz__Jiminy__LeaveAll(void) {
@@ -1190,8 +1193,8 @@ s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 struct S275 { u8 pad[408]; s32 v; };
 static inline S275* sub275() { return (S275*)(jiminy_main_frame + offsetof(TzJmFrame, item[3])); }
 /*TARGET 00275f08*/
-void func_00275f08(s32 i) asm("func_00275f08");
-void func_00275f08(s32 i) {
+void jiminy_frame_set_item3_text(s32 i) asm("jiminy_frame_set_item3_text");
+void jiminy_frame_set_item3_text(s32 i) {
     dk_obj2d_is_registered(sub275());
     if (i < 0) {
         ((TzJmFrame*)jiminy_main_frame)->item[3].text = 0;
@@ -2177,6 +2180,9 @@ s32 func_00281140(s32, s32) asm("func_00281140");
 void func_0028fb68(s32, s32) asm("func_0028fb68");
 void Tz__CmAbility__GetAbilityInfo(void) asm("Tz__CmAbility__GetAbilityInfo");
 void Tz__CmAbility__SetupSel(void) asm("Tz__CmAbility__SetupSel");
+// Camp menu abilities: sets up the ability page for party member `a1`, coming from the
+// equip page `a0` (15 goes to the top setup). Stores the member's ability data and
+// count, updates the menu selection and builds the ability list.
 /*TARGET 00277178*/
 void Tz__CmAbility__SetupFromEquip(s32 a0, s32 a1) asm("Tz__CmAbility__SetupFromEquip");
 void Tz__CmAbility__SetupFromEquip(s32 a0, s32 a1) {

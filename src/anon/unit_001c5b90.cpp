@@ -100,6 +100,9 @@ extern QWord D_00352a60 asm("D_00352a60");
 extern u32 ys_player asm("ys_player");
 QWord YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
 void YS__CROWD_M_EX760___Blow(u8*, QWord*) asm("YS__CROWD_M_EX760___Blow");
+// Checks if the player hits a crowd member: it must be attackable and within 1000 in
+// front and 200 to the side of the attack point. On a hit knocks it away and returns 1,
+// else 0.
 s32 YS__CROWD_M_EX760__CheckAttack(u8* o) asm("YS__CROWD_M_EX760__CheckAttack");
 s32 YS__CROWD_M_EX760__CheckAttack(u8* o) {
     if (D_0035169c[o[82] * 8] & 2) {
@@ -675,6 +678,8 @@ extern s32 D_00351670 asm("D_00351670");
 extern s32 D_00351674 asm("D_00351674");
 extern s32 D_0036df78[] asm("D_0036df78");
 extern s32 D_01d498b0 asm("D_01d498b0");
+// Knocks a crowd member away (Pride Lands stampede crowd, probably): gives the player
+// EXP, counts the kill (id 0x404 or 0x405 by kind), and sends it flying along `v`.
 void YS__CROWD_M_EX760___Blow(Act* a, QW* v) asm("YS__CROWD_M_EX760___Blow");
 void YS__CROWD_M_EX760___Blow(Act* a, QW* v) {
     s32 id;

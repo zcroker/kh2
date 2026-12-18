@@ -75,6 +75,9 @@ struct W1821N { s32 a0; W1821Ctx* ctx; s32 a3; s32 a4; u8 pad[8]; W1821B38 b; };
 W1821N* kn__VU1Draw__getDrawQueue() asm("kn__VU1Draw__getDrawQueue");
 void kn__VU1Draw__linkDrawQueue(s32, W1821N*) asm("kn__VU1Draw__linkDrawQueue");
 extern s32 D_0033cca4 asm("D_0033cca4");
+// Queues a VU1 draw entry with the given data and context, linking it into draw queue 4
+// by default, queue 2 for one context kind, or queue 0/1 (first or later call) for its
+// sub kind. Returns the entry.
 W1821N* kn__VU1Draw__draw(s32 a0, W1821B38* b, W1821Ctx* c, s32 a3, s32 a4) asm("kn__VU1Draw__draw");
 W1821N* kn__VU1Draw__draw(s32 a0, W1821B38* b, W1821Ctx* c, s32 a3, s32 a4) {
     W1821N* n = kn__VU1Draw__getDrawQueue();

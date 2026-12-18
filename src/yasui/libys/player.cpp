@@ -273,8 +273,8 @@ typedef u32 (*FnAlloc)(u32, u32, u32);
 typedef u32 (*VCall48)(VObj*);
 typedef void (*VCall4)(Obj*, u32);
 void YS__PLAYER__make_movement_carpet(u32) asm("YS__PLAYER__make_movement_carpet");
-void func_00178570(u32) asm("func_00178570");
-void func_001786e0(u32) asm("func_001786e0");
+void player_make_movement_ctl_mode2(u32) asm("player_make_movement_ctl_mode2");
+void player_make_movement_ctl_obj(u32) asm("player_make_movement_ctl_obj");
 void YS__PLAYER___OVR_make_movement(u32) asm("YS__PLAYER___OVR_make_movement");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
@@ -331,16 +331,16 @@ void YS__PLAYER__make_movement_dispatch(u32 player) {
 
     ctl = ((YsPlayerC*)ctl)->field_4;
     if ((ctl ^ 0x2) == 0) {
-        return func_00178570(player);
+        return player_make_movement_ctl_mode2(player);
     }
 
     u32 modeDiff = ctl ^ 0x18;
     if (modeDiff == 0) {
-        return func_001786e0(player);
+        return player_make_movement_ctl_obj(player);
     }
 
     if ((ctl ^ 0x35) == 0) {
-        return func_001786e0(player);
+        return player_make_movement_ctl_obj(player);
     }
 
     return YS__PLAYER___OVR_make_movement(player);
@@ -451,7 +451,7 @@ void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff"
 u32 YS__MESSAGE__Get(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 u32 CopyMessage(u32, u32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 
-void func_00178570(char* a) {
+void player_make_movement_ctl_mode2(char* a) {
     // VU0: zero vector store
     asm volatile("vsub.xyzw $vf1,$vf0,$vf0\n sqc2 $vf1,0(%0)" :: "r"(a + 16) : "memory");
     YsPlayerCommand* t = YS_PLAYER(a)->command;
@@ -511,7 +511,7 @@ extern W41VObj2* D_00361f60_obj asm("ti_mini_game_current");
 extern u32 ti_mini_game_current asm("ti_mini_game_current");
 u32 get_global_361f60(void) asm("get_global_361f60");  // get_global_361f60
 
-void func_001786e0(u8* p) {
+void player_make_movement_ctl_obj(u8* p) {
     Vec16 t;
     u8* d = p + 16;
     asm volatile(".set noreorder\n\tvsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(d) : "memory");

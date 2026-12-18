@@ -259,6 +259,9 @@ u8* func_0017df58(s32) asm("func_0017df58");
 void func_001136b0(u32, u8*) asm("func_001136b0");
 void kn__ObjObserver__Replace(u32, u32) asm("kn__ObjObserver__Replace");
 void kn__ObjObserver__Update(void) asm("kn__ObjObserver__Update");
+// Updates the party character table: the player in slot 0 and the two allies in slots
+// 1-2 (linking their personality and slot number), then tells object observers about any
+// replaced pointers.
 /*TARGET 00111e50*/
 void kn__Friend__setPartyCharaAddress(void) asm("kn__Friend__setPartyCharaAddress");
 void kn__Friend__setPartyCharaAddress(void)
@@ -1062,6 +1065,8 @@ W260Q YS__TARGET__get_pos(W260Tg*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 int func_0016bba8(u8*, int, int) asm("func_0016bba8");
 void YS__COLLISION__set(W260Col*, u8*, int) asm("YS__COLLISION__set");
+// Returns the hit collision of target `t` nearest to the target position (for objects
+// with flag 2), or 0. Used by allies to aim at a body part (probably).
 /*TARGET 00112f88*/
 int kn__Friend__target2hitCollision(W260Tg* t) asm("kn__Friend__target2hitCollision");
 int kn__Friend__target2hitCollision(W260Tg* t)
@@ -1284,6 +1289,8 @@ extern W1878H kn_friend_warp_points asm("kn_friend_warp_points");
 extern W1878E D_00341750[3] asm("D_00341750");
 extern W1878E D_00341720[3] asm("D_00341720");
 extern u8 friend_leader_target[] asm("friend_leader_target");
+// Static init and cleanup for the ally helpers: on init resets the warp point buffer and
+// leader target; on cleanup destroys the two 4-entry arrays and the 33 warp points.
 /*TARGET 00113470*/
 void kn__Friend__static_init_and_destroy(int a, int b) asm("_Z35kn__Friend__static_init_and_destroyii");
 void kn__Friend__static_init_and_destroy(int a, int b) {

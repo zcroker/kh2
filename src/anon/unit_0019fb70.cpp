@@ -44,6 +44,9 @@
 
 // ---- 0019fb70 from src/anon/batch_w214.cpp
 namespace n0019fb70 {
+// Starts a knock-back: takes the horizontal length of the object's movement vector,
+// multiplies it by a player preference value and stores it as the blow speed, clearing
+// the next field.
 void YS__ACTION_BLOW__start(u32 a0, u8* a1) asm("YS__ACTION_BLOW__start");
 void YS__ACTION_BLOW__start(u32 a0, u8* a1) {
     u32 tmp[4] __attribute__((aligned(16)));
@@ -108,6 +111,9 @@ extern "C" { extern Prmfbe0* ys_pref_player; }
 extern "C" { extern f32 dk_vsync_func_frame_time; }
 extern f32 D_00349e10_b asm("dk_vsync_func_frame_time");
 extern Prmfbe0* D_00352130_b asm("ys_pref_player");
+// Knock-back movement per frame: advances the blow timer, keeps the horizontal speed at
+// no less than the minimum, slows a downward fall, adds gravity capped at the max fall
+// speed and returns the movement vector.
 V4fbe0 YS__ACTION_BLOW__calc_movement(void* unused, Objfbe0* o) asm("YS__ACTION_BLOW__calc_movement");
 V4fbe0 YS__ACTION_BLOW__calc_movement(void* unused, Objfbe0* o) {
     o->f248 = o->f248 + dk_vsync_func_frame_time;
@@ -744,8 +750,8 @@ void trap_score_get(BD_VALUE* bd) { bd->i = YS_MINIGAME_GetScore(bd->i); }
 // ---- 001a06e0 from src/anon/batch_w9.cpp
 namespace n001a06e0 {
 u32 battle_report_counter_inc(u32, u32) asm("battle_report_counter_inc");
-void func_001a06e0(u32* p) asm("func_001a06e0");
-void func_001a06e0(u32* p) {
+void battle_report_counter_step(u32* p) asm("battle_report_counter_step");
+void battle_report_counter_step(u32* p) {
     p[0] = battle_report_counter_inc(p[0], p[1]);
 }
 }  // namespace n001a06e0
@@ -1009,6 +1015,9 @@ struct G { u8 pad[300]; f32 f; };
 extern G* ys_pref_player asm("ys_pref_player");
 u16* entry12_by_index(u16) asm("entry12_by_index");
 u16* get_global_35c63c(void) asm("get_global_35c63c");
+// Fills a stats sheet from data `s`: scales each of 32 stat values by the level table
+// percent, copies the base values, works out two values from HP and the per-mille
+// factors, and copies 7 kind bytes.
 void YS__SHEET__set(Dst* d, Src* s) asm("YS__SHEET__set");
 void YS__SHEET__set(Dst* d, Src* s) {
     u16* t;
@@ -1332,6 +1341,9 @@ void YS__SHEET__Free(Pool1a1* p) {
 namespace n001a1840 {
 union UF91 { f32 f; u32 u; };
 extern u32 D_01c6cabc asm("D_01c6cabc");
+// Writes a stats sheet back to save data: HP, MP and their maxes plus MP charge times
+// (in seconds) to the party entry, and the drive gauge, bar counts and drive times to
+// the battle save data.
 void YS__SHEET__save(u8* p, u32, u32, u32) asm("_Z15YS__SHEET__savejjjj");
 void YS__SHEET__save(u8* p, u32, u32, u32) {
     YsSheet* sh = (YsSheet*)p;
@@ -1450,6 +1462,8 @@ void func_001a1a50(u32 sheet, u32 a1) {
 
 // ---- 001a1aa0 from src/anon/batch_w53.cpp
 namespace n001a1aa0 {
+// Adds `d` to the Drive gauge: every full 100 fills one more drive bar up to the max
+// (then the gauge stays at 100); going below 0 uses up one bar or stops at 0.
 void YS__SHEET__add_drive(u8* p, s32 d) asm("YS__SHEET__add_drive");
 void YS__SHEET__add_drive(u8* p, s32 d) {                      
     YsSheet* sh = (YsSheet*)p;
@@ -2032,6 +2046,8 @@ u32 YS__SHEET__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // ---- 001a27f0 from src/anon/auto80_199_queue.cpp
 namespace n001a27f0 {
+// Static init for the stats sheet pool: constructs the 64 sheets and fills the free
+// index list.
 void YS__SHEET__static_init_destruct(u32 a0, u32 a1) asm("_Z31YS__SHEET__static_init_destructjj");
 void YS__SHEET__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffff && a0 == 1) {

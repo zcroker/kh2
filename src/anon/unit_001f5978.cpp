@@ -161,6 +161,9 @@ void KeVu0CopyVecXYZ(void*, W1833Vec*) asm("KeVu0CopyVecXYZ");
 void sceVu0SubVector(W1833Vec*, W1833Vec*, void*) asm("sceVu0SubVector");
 void sceVu0Normalize(W1833Vec*, W1833Vec*) asm("sceVu0Normalize");
 void sceVu0ScaleVector(W1833Vec*, W1833Vec*, f32) asm("sceVu0ScaleVector");
+// Particle step: spawns a new particle object at point `pos` (transformed by the current
+// matrix) with a velocity pointing away from the emitter center, scaled by the
+// parameter.
 /*TARGET 001f5cc8*/
 void pppKeBornRnd2_Born(void* owner, W1833Prm* prm, s16* pos) asm("pppKeBornRnd2_Born");
 void pppKeBornRnd2_Born(void* owner, W1833Prm* prm, s16* pos) {

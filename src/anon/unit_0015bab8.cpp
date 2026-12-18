@@ -308,6 +308,9 @@ union U15c { u64 v; f32 f; };
 extern U15c D_0034af30 asm("D_0034af30");
 extern Alloc15c* dk_bgobj_allocator asm("dk_bgobj_allocator");
 void dk__BgObj__ctor_b(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s32, s32, s32) asm("dk__BgObj__ctor_b");
+// Creates the map's background objects whose bit is set in `mask`: for each entry builds
+// a BG object with its matrix rows and data at `base` plus its offset, and records its
+// bit.
 void dk__ObjEntry__create(s32 base, u64 mask) asm("dk__ObjEntry__create");
 void dk__ObjEntry__create(s32 base, u64 mask) {
     V4w1574 a, b, c;

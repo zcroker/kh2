@@ -464,6 +464,9 @@ V140 YS__OBJ__get_subjective_camera_pos(u32) asm("YS__OBJ__get_subjective_camera
 void dk__ObjCamera__calcSubjective(u8*) asm("dk__ObjCamera__calcSubjective");
 extern f32 D_004573ec asm("D_004573ec");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// First-person camera control: leaves first person if not allowed or cancelled;
+// otherwise puts the camera at the target's first-person point, follows its yaw and
+// turns the pitch with the stick.
 void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) asm("dk__ObjCamera__subjective_control");
 void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) {
     u8* p = (u8*)c;
@@ -658,6 +661,10 @@ void dk__ScopeCamera__update(u8*) asm("dk__ScopeCamera__update");
 void dk__CannonCamera__update(u8*) asm("dk__CannonCamera__update");
 void dk__FPSCamera__update(u8*) asm("dk__FPSCamera__update");
 void dk__BookCamera__update(u8*) asm("dk__BookCamera__update");
+// Field camera update: unless paused (and `flag` is 0), saves the previous state and
+// runs the update for the current camera mode (follow, first person, light cycle, scope,
+// cannon, book and others), then applies the angle, the event camera and sets the
+// camera.
 void dk__ObjCamera__update(u8* p, u8 flag) asm("_Z21dk__ObjCamera__updatejjjj");
 void dk__ObjCamera__update(u8* p, u8 flag) {
     if (((ObjCamData*)p)->target == 0) return;

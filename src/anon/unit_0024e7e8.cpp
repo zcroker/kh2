@@ -274,9 +274,9 @@ void Tz__TTMY__SetupCMark() asm("Tz__TTMY__SetupCMark");
 void ttmy_set_msg_by_index(s32) asm("ttmy_set_msg_by_index");
 void func_00287c90(s32) asm("func_00287c90");
 void func_00287df0_x9527(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
-s32 func_0024f240() asm("func_0024f240");
+s32 ttmy_sel_item_anim_is_current() asm("ttmy_sel_item_anim_is_current");
 void func_00287da0() asm("func_00287da0");
-void func_0024f1a0() asm("func_0024f1a0");
+void ttmy_sel_item_sync_anim() asm("ttmy_sel_item_sync_anim");
 void Tz__TTMY__CreateHelpWin(s32) asm("Tz__TTMY__CreateHelpWin");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
@@ -304,14 +304,14 @@ void Tz__TTMY__CtrlMenu() {
     func_00287df0_x9527(r, func_00289310_x9519(ttmy_sel), 1, 0, 1);
     switch (r) {
     case -2:
-        if (!func_0024f240()) goto f1a0;
+        if (!ttmy_sel_item_anim_is_current()) goto f1a0;
     case -4:
         func_00287da0();
         break;
     case -3: case -1:
         break;
     f1a0:
-        func_0024f1a0();
+        ttmy_sel_item_sync_anim();
         break;
     case 0: case 1: case 2: case 3: case 4: case 5: case 6:
         Tz__TTMY__CreateHelpWin(r);
@@ -335,7 +335,7 @@ s32 func_0023f0c0(u8*) asm("func_0023f0c0");
 void func_0023f070(u8*, s32, s32) asm("func_0023f070");
 void select_clear_items(u8*) asm("select_clear_items");
 void Tz__TTMY__CloseHelpWin(void) asm("Tz__TTMY__CloseHelpWin");
-void func_0024f1a0(void) asm("func_0024f1a0");
+void ttmy_sel_item_sync_anim(void) asm("ttmy_sel_item_sync_anim");
 void record408_alloc_init(s32) asm("record408_alloc_init");
 // record408_alloc_init
 void refresh_global_record(void) asm("refresh_global_record");
@@ -367,7 +367,7 @@ void Tz__TTMY__Draw(void) {
         }
         select_clear_items(ttmy_sel);
         Tz__TTMY__CloseHelpWin();
-        func_0024f1a0();
+        ttmy_sel_item_sync_anim();
         record408_alloc_init(0);  // record408_alloc_init
     } else {
         s32 r;
@@ -379,7 +379,7 @@ void Tz__TTMY__Draw(void) {
         }
         if (!func_00289310(ttmy_sel)) return;
         if (!Tz__MenuCursor__isExist(0)) return;
-        func_0024f1a0();
+        ttmy_sel_item_sync_anim();
         func_0028cf98(0, to_28dbf8_entry6(r));
         ttmy_set_msg_by_index(r);
     }
@@ -478,8 +478,8 @@ s32 word_table_372368(s32) asm("word_table_372368");
 // word_table_372368
 void func_00138c10(u8*, s32) asm("func_00138c10");
 /*TARGET 0024f1a0*/
-void func_0024f1a0(void) asm("func_0024f1a0");
-void func_0024f1a0(void)
+void ttmy_sel_item_sync_anim(void) asm("ttmy_sel_item_sync_anim");
+void ttmy_sel_item_sync_anim(void)
 {
     if (D_0035ee2c < 0) return;
     if (!ttmy_sel_item) return;
@@ -503,8 +503,8 @@ s32 word_table_372368(u32) asm("word_table_372368");
 struct E372390 { s16 a, b, c; };
 extern E372390 D_00372390[] asm("D_00372390");
 /*TARGET 0024f240*/
-s32 func_0024f240(void) asm("func_0024f240");
-s32 func_0024f240(void) {
+s32 ttmy_sel_item_anim_is_current(void) asm("ttmy_sel_item_anim_is_current");
+s32 ttmy_sel_item_anim_is_current(void) {
     if (ttmy_sel_item == 0 || !dk_obj2d_is_registered(ttmy_sel_item)) return 1;
     s32 i = word_table_372368(D_0035ee2c);  // word_table_372368
     return ((DkSprite*)ttmy_sel_item)->anim == D_00372390[i].b;
@@ -604,6 +604,8 @@ extern W8022_T* lmmu_new_marks asm("lmmu_new_marks");
 extern void* lmmu_help_msg asm("lmmu_help_msg");
 extern "C" u8 D_0035ee50;
 extern "C" u8 D_0035ee51;
+// Opens the LMMU small menu: creates its two selections (5 top entries), help message
+// and 5 "new" marks, sets the cursor priority and starts its thread.
 /*TARGET 0024f398*/
 void Tz__LMMU__Init(void) asm("Tz__LMMU__Init");
 void Tz__LMMU__Init(void) {
@@ -664,6 +666,8 @@ extern Heap0024f528* D_00347f80_x15368 asm("dk_obj2d_heap");
 void func_00288b00(void* w) asm("func_00288b00");
 void Tz__Select__Free(void* w) asm("Tz__Select__Free");
 void Tz__SmHelpMsg__dtor(void* o) asm("Tz__SmHelpMsg__dtor");
+// Closes the LMMU small menu: frees its two selections, layouts, item info layout, help
+// message and panel array.
 /*TARGET 0024f528*/
 void Tz__LMMU__Exit(void) asm("Tz__LMMU__Exit");
 void Tz__LMMU__Exit(void)

@@ -117,6 +117,8 @@ void dk__JumpEffect__out(void) asm("dk__JumpEffect__out");
 void dk__KeyHoleJumpEffect__out(void) asm("dk__KeyHoleJumpEffect__out");
 void dk__FadeBlackJumpEffect__out(void) asm("dk__FadeBlackJumpEffect__out");
 void dk__StopJumpEffect__out(void) asm("dk__StopJumpEffect__out");
+// Starts the exit side of a screen transition of type `a`: keyhole, normal, fade to
+// black or stop. A negative value is only stored.
 void dk__JumpEffect__outByType(s32 a) asm("dk__JumpEffect__outByType");
 void dk__JumpEffect__outByType(s32 a) {
     if (a < 0) {
@@ -618,6 +620,9 @@ void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 void func_0011b720(M4*, f32) asm("func_0011b720");
 f32 YS__MATH__TurnRadian(f32, f32, f32) asm("YS__MATH__TurnRadian");
 void dk__ObjCamera__resetVectors(u8*) asm("dk__ObjCamera__resetVectors");
+// Field camera: works out the eye position from look point `pos`, turning the yaw toward
+// the target yaw (or snapping when `mode` is 1), placing the eye at the camera radius
+// and a height that rises with distance.
 void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) asm("dk__ObjCamera__calcEyeTarget");
 void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) {
     ObjCamData* c = (ObjCamData*)p;

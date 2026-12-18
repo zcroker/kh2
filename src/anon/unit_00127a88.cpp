@@ -126,6 +126,8 @@ void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 motionContextArg) {
 
 // 00127cf8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00127cf8 {
+// Clears the result word of each IK adjust entry in the list (32-byte entries) until the
+// end-marker flag (bit 53).
 /*TARGET 00127cf8*/
 void kn__Motion__clearIKAdjustResult(u32 ikAdjust) asm("_Z31kn__Motion__clearIKAdjustResultj");
 void kn__Motion__clearIKAdjustResult(u32 ikAdjust) {

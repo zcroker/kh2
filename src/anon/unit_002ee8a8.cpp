@@ -201,6 +201,9 @@ void menu__Motion__push_or_queue(Seq2ee8a8* s, u32 id, f32 len) {
 
 void seq_2ef148(u8* ev, u8* user);
 
+// Advances a menu model's motion by `dt`: on reaching the end, plays the next queued
+// motion (4-entry ring) or loops the current one, then updates the attached animation
+// targets.
 void menu__Motion__update(Seq2ee8a8* s, f32 dt) {
     if (!s->src) return;
     if (!s->busy) {

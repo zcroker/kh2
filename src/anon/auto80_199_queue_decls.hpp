@@ -965,9 +965,9 @@ u32 YS__BTLOBJ___OVR_is_withstand(u32, u32);
 
 void YS__PLAYER__make_movement_carpet(u32);
 
-void func_00178570(u32);
+void player_make_movement_ctl_mode2(u32);
 
-void func_001786e0(u32);
+void player_make_movement_ctl_obj(u32);
 
 void YS__PLAYER___OVR_make_movement(u32);
 
@@ -1410,7 +1410,7 @@ u32 sceGsExecLoadImage(...);
 void func_001ac728(u32 a0);
 
 
-extern u8 D_0036d830[];
+extern u8 str_000gumi_idx[];
 
 extern u8 D_001adc08[];
 
@@ -2792,7 +2792,7 @@ u8 flag37;
 
 u32 func_00258b00(void*, u32);
 
-u32 func_002535d0(s32);
+u32 campmenu_get_pause_sound_mode(s32);
 
 u32 Tz__MenuSound__SetPause(u32);
 
@@ -3677,7 +3677,7 @@ void Tz__Ending__Draw(void);
 
 extern u32 D_0035f2c0;
 
-extern u8 D_00374348;
+extern u8 str_vagstream_end_piano_vas;
 
 u32 func_00103580(void);
 

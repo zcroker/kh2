@@ -159,6 +159,8 @@ s32 dk__Shake__calc(void* ov, f32 s)
 // --- 002f1670: progress value for the current fade state
 // local with an empty destructor: keeps the final call a jal (no sibcall)
 struct NoTail81 { ~NoTail81() {} };
+// Screen shake update: computes the shake strength from the mode (constant, rise and
+// fall, fade in or fade out over its duration) and applies it.
 void dk__Shake__exec(u8* o) {
     NoTail81 nt;
     f32 r = 0.0f;

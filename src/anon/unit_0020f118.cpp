@@ -76,7 +76,7 @@ typedef struct {
     u8 pad4[0x48];
     union { struct { s8 a; s8 b; } c; u16 h; } u;
 } Part20f1e0;
-extern char D_003707d0[] asm("D_003707d0");
+extern char str_model_packet_over_fmt[] asm("str_model_packet_over_fmt");
 extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 /* packet write pointer */
 extern s32 D_01d9eaa8 asm("D_01d9eaa8");
@@ -109,7 +109,7 @@ s32 ppp_model_make_packet(s32 h, Part20f1e0* p, s32 n)
         return r;
     }
     if (D_01d9eaa8 + n >= D_01d9eab0) {
-        printf(D_003707d0, n);
+        printf(str_model_packet_over_fmt, n);
         return ppp_model_packet_last;
     }
     if (p->flags & 0x80) {

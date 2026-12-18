@@ -700,6 +700,9 @@ u8* func_0028d0e0(u32) asm("func_0028d0e0");
 void func_00138c78(u32, u32*, u32*) asm("func_00138c78");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void func_00139510(u8*) asm("func_00139510");
+// Camp menu Party page: shows the selection frame sprite on the cursor's current row
+// (creating it if needed, moving it when `sync` is set), or hides it when there is no
+// cursor.
 /*TARGET 0026d620*/
 void Tz__CmParty__UpdateTopSelActive(u32 w, u8 sync) asm("Tz__CmParty__UpdateTopSelActive");
 void Tz__CmParty__UpdateTopSelActive(u32 w, u8 sync)

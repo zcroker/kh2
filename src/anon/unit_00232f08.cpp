@@ -98,9 +98,9 @@ void sa__EVENT__motion_ctrl(void)
 
 // .rodata 0x37136c-0x371388: strings read by 0x2330c8 as extern D_.
 extern const u32 R_0037136c[1] asm("D_0037136c") __attribute__((aligned(4))) = { 0x0 };
-extern const u32 R_00371370[2] asm("D_00371370") __attribute__((aligned(4))) = { 0x2f6d6e61, 0x0 };
+extern const u32 R_00371370[2] asm("str_anm_dir") __attribute__((aligned(4))) = { 0x2f6d6e61, 0x0 };
 extern const u32 R_00371378[2] asm("D_00371378") __attribute__((aligned(4))) = { 0x2f, 0x0 };
-extern const u32 R_00371380[2] asm("D_00371380") __attribute__((aligned(4))) = { 0x626e612e, 0x0 };
+extern const u32 R_00371380[2] asm("str_anb_ext") __attribute__((aligned(4))) = { 0x626e612e, 0x0 };
 
 // 002330b0 (was src/anon/tiny.cpp)
 namespace n002330b0 {
@@ -113,9 +113,9 @@ void sa__EVENT__motionCallback(BD_VALUE* bd) { read_wk_loaded_cb(bd); }
 // 002330c8 (was src/anon/batch_w86.cpp)
 namespace n002330c8 {
 extern char sa_event_motion_file_name[] asm("sa_event_motion_file_name");
-extern char D_00371370[] asm("D_00371370");
+extern char str_anm_dir[] asm("str_anm_dir");
 extern char D_00371378[] asm("D_00371378");
-extern char D_00371380[] asm("D_00371380");
+extern char str_anb_ext[] asm("str_anb_ext");
 char* strcat(char*, const char*) asm("strcat");
 void strlen(char*) asm("strlen");
 /*TARGET 002330c8*/
@@ -126,7 +126,7 @@ char* sa__EVENT__getMotionFileName(const char* path, const char* name)
 {
     char buf[48];
     sa_event_motion_file_name[0] = 0;
-    strcat(sa_event_motion_file_name, D_00371370);
+    strcat(sa_event_motion_file_name, str_anm_dir);
     s32 i = 0;
     const char* p;
     char* q;
@@ -143,7 +143,7 @@ char* sa__EVENT__getMotionFileName(const char* path, const char* name)
     strcat(sa_event_motion_file_name, D_00371378);
     strcat(sa_event_motion_file_name, name);
     strcat(sa_event_motion_file_name, p);
-    strcat(sa_event_motion_file_name, D_00371380);
+    strcat(sa_event_motion_file_name, str_anb_ext);
     strlen(sa_event_motion_file_name);  // strlen
     strlen(buf);  // strlen
     return sa_event_motion_file_name;
@@ -218,6 +218,9 @@ void event_free_read_wk_task() asm("event_free_read_wk_task");
 void sa__EVENT__setDeleteMarkTask() asm("sa__EVENT__setDeleteMarkTask");
 void func_0017f430(u8*, u32, f32, f32) asm("func_0017f430");
 void event_motion_wk_setup(u32, Sn18*, Ev18*, u8*) asm("event_motion_wk_setup");
+// Event script command: plays a blended motion sequence on an event actor. Spawns the
+// actor if needed, loads its skeleton motion, schedules the cleanup tasks, applies the
+// motion with the scale and sets up the motion work.
 /*TARGET 002332a8*/
 void sa__EVENT__set_seq_blend_motion(Sn18* p) asm("sa__EVENT__set_seq_blend_motion");
 void sa__EVENT__set_seq_blend_motion(Sn18* p)

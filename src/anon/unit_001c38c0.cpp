@@ -274,6 +274,8 @@ extern R wlds_find_result asm("wlds_find_result");
 Q* table_entry_ptr_b(s32) asm("table_entry_ptr_b");
 R func_00199718(u8 c, s32 id) asm("func_00199718");
 static inline void init3(S3* s, u32 a, u32 m) { s->x = a; s->y = m; s->z = m; }
+// Finds the world progress entry for script id `id` and builds its place result (direct
+// ids, or a looked-up place for codes 51 and above). Returns the shared result buffer.
 R* wlds_find(s32 id) asm("wlds_find");
 R* wlds_find(s32 id) {
     Q* q = table_entry_ptr_b(id);

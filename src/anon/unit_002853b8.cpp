@@ -671,6 +671,8 @@ namespace n002864f8 {
 struct Flags2 { u8 pad[204]; u32 bits[2]; };
 extern Flags* cm_new_flg_bits asm("cm_new_flg_bits");
 Flags2* func_002859a0(void) asm("func_002859a0");
+// Camp menu "new" marks: returns whether entry `n` is flagged and seen. With `n` < 0
+// returns 1 only if all 9 flagged entries are seen.
 /*TARGET 002864f8*/
 s32 func_002864f8(s32 n) asm("func_002864f8");
 s32 func_002864f8(s32 n) {

@@ -76,6 +76,9 @@ void func_00102c18(s32, s32, void*);
 void event_watch_cancel(s32 event);
 void func_00199280(void);
 
+// Fires game signal `n` with argument `a`: shop signals open the shop menu, a set of
+// menu signals open a menu, all others notify the script, every object and the signal
+// hook. Returns 1, or the hook's result.
 s32 YS__SIGNAL__Call(s32 n, s32 a) {
     s32 r = 1;
     event_watch_cancel(n);

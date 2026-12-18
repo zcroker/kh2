@@ -71,6 +71,9 @@ u8* func_00281180_x9057(s32) asm("func_00281180");
 s32 func_00281480(s32, s32) asm("func_00281480");
 s32 func_002813b8() asm("func_002813b8");
 s32 func_00281420_x9060() asm("func_00281420");
+// Returns the max count of an equip slot kind `k` for item info `p`: 1 for weapons, the
+// number of usable item slots for kind 1, otherwise the member's armor, accessory or
+// item slot counts.
 /*TARGET 002826f8*/
 s32 Tz__ItemInfo__CalcEquipMax(u8* p, s32 a, s32 k) asm("Tz__ItemInfo__CalcEquipMax");
 s32 Tz__ItemInfo__CalcEquipMax(u8* p, s32 a, s32 k) {

@@ -155,6 +155,8 @@ void Aabbox_set_f6(Box* b, f32 a, f32 c, f32 d, f32 e, f32 f, f32 g) {
 namespace n001447e0 {
 struct V3 { f32 x, y, z; };
 struct Box { f32 v0, v1, v2, v3, v4, v5; };
+// Sets an axis-aligned box from two corner points `va` and `vb`, putting the smaller of
+// each coordinate in the min corner and the larger in the max corner.
 void Aabbox_set_vv(Box* l, const V3* va, const V3* vb) asm("_ZN2dk6Aabbox3setERKN2kn7FVectorES4_");
 void Aabbox_set_vv(Box* l, const V3* va, const V3* vb) {
     if (va->x < vb->x) {
@@ -248,6 +250,8 @@ struct QM {
 } __attribute__((aligned(16)));
 void dk__Aabbox__generateVertex8(void*, QV*) asm("dk__Aabbox__generateVertex8");
 void func_001447e0(void*, QV*, QV*) asm("func_001447e0");
+// Transforms an axis-aligned box by matrix `m`: transforms its 8 corners and sets the
+// box to their new min and max.
 /*TARGET 001449a8*/
 void dk__Aabbox__mulMatrix(void* a, QM* m) asm("dk__Aabbox__mulMatrix");
 void dk__Aabbox__mulMatrix(void* a, QM* m) {

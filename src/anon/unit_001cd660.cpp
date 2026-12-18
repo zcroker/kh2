@@ -158,6 +158,9 @@ s32 func_00190140(u32) asm("func_00190140");
 Vq* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void YS__TARGET__make_collision(u32, Vq*) asm("YS__TARGET__make_collision");
 Vq YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
+// Second copy of the attack chooser constructor: stores the object and valid target,
+// saves the object's position and the direction to the target (or the object's own
+// direction).
 void func_001cd948(Lockon* l, u32 obj, u32 tgt) asm("func_001cd948");
 void func_001cd948(Lockon* l, u32 obj, u32 tgt) {
     u32* aim = (u32*)&l->aim;
@@ -221,6 +224,9 @@ s32 func_00190140(u32) asm("func_00190140");
 Vq* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void YS__TARGET__make_collision(u32, Vq*) asm("YS__TARGET__make_collision");
 Vq YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
+// Constructor of the attack chooser: stores the object and valid target, saves the
+// object's position and the direction to the target (or the object's own direction
+// without one).
 void YS__CHOOSE_ATTACK__CHOOSE_ATTACK(Lockon* l, u32 obj, u32 tgt) asm("YS__CHOOSE_ATTACK__CHOOSE_ATTACK");
 void YS__CHOOSE_ATTACK__CHOOSE_ATTACK(Lockon* l, u32 obj, u32 tgt) {
     u32* aim = (u32*)&l->aim;
@@ -404,6 +410,9 @@ static inline __attribute__((always_inline)) void cde58_scan(CDE58O* o) {
         }
     }
 }
+// Enemy attack choice: checks enemies and collisions, scans the attack table, rules out
+// attacks that would walk off a ledge, and picks an entry (falling back to air kind 9 or
+// ground kind 5).
 void YS__CHOOSE_ATTACK__get_attack(CDE58O* o) asm("YS__CHOOSE_ATTACK__get_attack");
 void YS__CHOOSE_ATTACK__get_attack(CDE58O* o) {
     YS__CHOOSE_ATTACK__check_enemy(o);

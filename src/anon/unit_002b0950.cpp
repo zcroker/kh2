@@ -176,6 +176,9 @@ u32 jmpuzzle_grid_index(s32, s32) asm("jmpuzzle_grid_index");
 void Tz__JmPuzzle__UpdatePiece(s32) asm("Tz__JmPuzzle__UpdatePiece");
 void Tz__JmPuzzle__UpdateCursor(s32) asm("Tz__JmPuzzle__UpdateCursor");
 extern G2b0* jm_puzzle_work asm("jm_puzzle_work");
+// Jiminy's Journal puzzle: rotates the selected piece a quarter turn (direction by pad
+// bit 0x40000), marks it changed and redraws; when holding a piece it rotates the cursor
+// piece instead.
 /*TARGET 002b0e78*/
 void Tz__JmPuzzle__PieceRot(u32 a0) asm("Tz__JmPuzzle__PieceRot");
 void Tz__JmPuzzle__PieceRot(u32 a0)

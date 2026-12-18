@@ -520,6 +520,9 @@ Fx_b0a8* lockon_pool_start(s32) asm("lockon_pool_start");
 void func_0013e890(void) asm("func_0013e890");
 void func_0016bd60(Ch_b0a8*, s32) asm("func_0016bd60");
 void dk__FPSCamera__create(Ch_b0a8*, QV_b0a8*, f32) asm("dk__FPSCamera__create");
+// Starts Chicken Little's limit: attaches the ally to the player, fades both in, sets up
+// a 3-target lock-on pool, plays a player motion and switches to the first-person
+// camera.
 void kn__ChickenLittle__start_limit(Ob_b0a8* o) asm("kn__ChickenLittle__start_limit");
 void kn__ChickenLittle__start_limit(Ob_b0a8* o) {
   func_001143d8(o);

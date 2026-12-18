@@ -271,6 +271,9 @@ s32 Ti__MGHachimitsu__is_reverse_control(HachiGame*) asm("Ti__MGHachimitsu__is_r
 f32* func_002d73f0(HachiGame*) asm("func_002d73f0");
 
 
+// Hundred Acre Wood honey minigame: reacts to a player message `m`. Message 498 combines
+// the current gopher, 461 combines the honey pot; then it (re)starts the link effect on
+// the player and the target effect at that object's position.
 void func_002d9ad8(HachiPlayer* o, u16* m) asm("func_002d9ad8");
 void func_002d9ad8(HachiPlayer* o, u16* m)
 {
@@ -394,6 +397,9 @@ s32 Ti__MGHachimitsu__is_reverse_control(HachiGame*) asm("Ti__MGHachimitsu__is_r
 f32* func_002d73f0(HachiGame*) asm("func_002d73f0");
 
 
+// Honey hunt player after update: when the game is over holds him at zero offset and
+// rotation; otherwise moves him along the path next to Pooh and checks collision for
+// damage (unless already hit this frame or in a state that ignores it).
 void func_002d9e00(HachiPlayer* o) asm("func_002d9e00");
 void func_002d9e00(HachiPlayer* o)
 {

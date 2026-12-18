@@ -452,7 +452,7 @@ void YS__TARGET__Init(void) asm("YS__TARGET__Init");
 void func_001b9230(void) asm("func_001b9230");
 void func_0017dec0(void) asm("func_0017dec0");
 void YS__ENEMY__Init(void) asm("YS__ENEMY__Init");
-void func_001aeae0(void) asm("func_001aeae0");
+void enemy_dead_pax_globals_clear(void) asm("enemy_dead_pax_globals_clear");
 void YS__UNITSCRIPT__Init(void) asm("YS__UNITSCRIPT__Init");
 void sheet_pool_init(void) asm("sheet_pool_init");
 void YS__ATTACK__Init(void) asm("YS__ATTACK__Init");
@@ -490,7 +490,7 @@ void YS__AreaStart(void) {
     func_001b9230();
     func_0017dec0();
     YS__ENEMY__Init();
-    func_001aeae0();
+    enemy_dead_pax_globals_clear();
     YS__UNITSCRIPT__Init();
     sheet_pool_init();
     YS__ATTACK__Init();

@@ -309,6 +309,8 @@ void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f)
 
 // 001de2e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de2e0 {
+// Finds the first particle set entry whose mask contains all bits of `a1`. Returns its
+// id, or -1.
 /*TARGET 001de2e0*/
 s32 func_001de2e0(u32 paxSet, u64 a1) asm("_Z13func_001de2e0jy");
 s32 func_001de2e0(u32 paxSet, u64 a1) {

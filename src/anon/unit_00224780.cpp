@@ -1132,6 +1132,9 @@ void bgm_slot_set_volume(s32, s32) asm("bgm_slot_set_volume");
 // entry16_set_field8
 void func_00225738(void) asm("func_00225738");
 void transfer_request(s32, s32, u32, u32, void (*)(void), u8*) asm("transfer_request");
+// Event command: starts streaming background music. Stops pending BGM, loads the BGM
+// file and its wave file, sets the slot ids (mode 2 uses both slots) with volume 0 and
+// sends both to the sound driver.
 /*TARGET 00225898*/
 void sa__EVENT__set_bgm_send(u8* p) asm("sa__EVENT__set_bgm_send");
 void sa__EVENT__set_bgm_send(u8* p) {
@@ -1364,6 +1367,9 @@ extern s32 D_0035de5c asm("D_0035de5c");
 extern u8 D_0035de54 asm("D_0035de54");
 extern char D_0035daf0[] asm("D_0035daf0");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Advances the event (cutscene) frame: checks for the end, then (unless waiting) jumps
+// to the next skip point in skip mode or adds the frame time. The event frame comes from
+// the movie clock when a movie plays, else from the counter.
 /*TARGET 00225d30*/
 void event_update_frame(void) asm("event_update_frame");
 void event_update_frame(void) {
@@ -2141,6 +2147,9 @@ u32 YS__TREASURE__GetInfoNum(void) asm("YS__TREASURE__GetInfoNum");
 void func_001382b8(u32) asm("func_001382b8");
 void func_001978f0(f32) asm("func_001978f0");
 void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) asm("_Z24sa__EVENT__event_end_subjjjj");
+// Ends an event (cutscene): stops the event camera, fades in the wide-screen bars,
+// returns to a single camera, unmutes sounds, removes the event actors, shows a pending
+// treasure info and resets the time scale.
 /*TARGET 00226bd0*/
 void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) asm("_Z24sa__EVENT__event_end_subjjjj");
 void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) {
@@ -2495,6 +2504,9 @@ extern u32 sa_event_heap_size asm("sa_event_heap_size");
 extern char D_01dad918[] asm("D_01dad918");
 void strcpy(char*, const char*) asm("strcpy");
 void event_set_musical_mem_size(u32) asm("event_set_musical_mem_size");
+// Event command: stores the event project name (keeping the first command pointer) and
+// its heap size; a nonzero size is padded by 256 KB, capped at 4 MB, and sets the
+// Atlantica musical memory size.
 /*TARGET 00227130*/
 void sa__EVENT__set_project_name(u8* p) asm("sa__EVENT__set_project_name");
 void sa__EVENT__set_project_name(u8* p) {

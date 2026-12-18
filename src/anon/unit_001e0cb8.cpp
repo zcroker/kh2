@@ -1632,7 +1632,7 @@ namespace n001e2c00 {
 
 // "Assertion failed: %s\n" / "   File %s, Line %u\n" then break.
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
-extern char D_0036e9c0[] asm("D_0036e9c0");
+extern char str_assert_pmng_nonnull[] asm("str_assert_pmng_nonnull");
 extern char str_part_mng_c[] asm("str_part_mng_c");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 u32 printf(const char*, ...) asm("printf");
@@ -1646,7 +1646,7 @@ u8 ppp_part_mng_free_all(void*) asm("ppp_part_mng_free_all");
 /*TARGET 001e2c00*/
 u8 ppp_part_mng_free_checked(void* pMng) asm("ppp_part_mng_free_checked");
 u8 ppp_part_mng_free_checked(void* pMng) {
-    if (!pMng) assert_fail_1e2c00(D_0036e9c0, str_part_mng_c, 357);
+    if (!pMng) assert_fail_1e2c00(str_assert_pmng_nonnull, str_part_mng_c, 357);
     return ppp_part_mng_free_all(pMng);
 }
 }  // namespace n001e2c00
@@ -1695,14 +1695,14 @@ extern const u32 R_0036e974[1] asm("D_0036e974") __attribute__((aligned(4))) = {
 extern const u32 R_0036e978[8] asm("str_ryj_assertion_failed") __attribute__((aligned(4))) = { 0x416a7952, 0x72657373, 0x6e6f6974, 0x69616620, 0x3a64656c, 0xa732520, 0x0, 0x0 };
 extern const u32 R_0036e998[6] asm("str_assert_file_line") __attribute__((aligned(4))) = { 0x46202020, 0x20656c69, 0x202c7325, 0x656e694c, 0xa752520, 0x0 };
 extern const u32 R_0036e9b0[4] asm("D_0036e9b0") __attribute__((aligned(4))) = { 0x22202020, 0xa227325, 0x0, 0x0 };
-extern const u32 R_0036e9c0[4] asm("D_0036e9c0") __attribute__((aligned(4))) = { 0x676e4d70, 0x203d2120, 0x4c4c554e, 0x0 };
+extern const u32 R_0036e9c0[4] asm("str_assert_pmng_nonnull") __attribute__((aligned(4))) = { 0x676e4d70, 0x203d2120, 0x4c4c554e, 0x0 };
 extern const u32 R_0036e9d0[4] asm("str_part_mng_c") __attribute__((aligned(4))) = { 0x74726170, 0x2e676e4d, 0x63, 0x0 };
-extern const u32 R_0036e9e0[12] asm("D_0036e9e0") __attribute__((aligned(4))) = { 0x4e584554, 0x414d524f, 0x54535f4c, 0x20545241, 0x28203d3c, 0x65546873, 0x6c4f7078, 0x202b2064, 0x65546873, 0x69447078, 0x2966, 0x0 };
-extern const u32 R_0036ea10[12] asm("D_0036ea10") __attribute__((aligned(4))) = { 0x54687328, 0x4f707865, 0x2b20646c, 0x54687320, 0x44707865, 0x20296669, 0x4c43203c, 0x4f435455, 0x4e4f4d4d, 0x4154535f, 0x5452, 0x0 };
-extern const u32 R_0036ea40[12] asm("D_0036ea40") __attribute__((aligned(4))) = { 0x54554c43, 0x4d524f4e, 0x535f4c41, 0x54524154, 0x203d3c20, 0x43687328, 0x7074756c, 0x20646c4f, 0x6873202b, 0x74756c43, 0x66694470, 0x29 };
-extern const u32 R_0036ea70[10] asm("D_0036ea70") __attribute__((aligned(4))) = { 0x43687328, 0x7074756c, 0x20646c4f, 0x6873202b, 0x74756c43, 0x66694470, 0x203c2029, 0x54554c43, 0x444e455f, 0x0 };
-extern const u32 R_0036ea98[2] asm("D_0036ea98") __attribute__((aligned(4))) = { 0x534c4146, 0x45 };
-extern const u32 R_0036eaa0[4] asm("D_0036eaa0") __attribute__((aligned(4))) = { 0x6e6b6e75, 0x206e776f, 0x70797470, 0x2e65 };
+extern const u32 R_0036e9e0[12] asm("str_assert_texnormal_start_le_texp") __attribute__((aligned(4))) = { 0x4e584554, 0x414d524f, 0x54535f4c, 0x20545241, 0x28203d3c, 0x65546873, 0x6c4f7078, 0x202b2064, 0x65546873, 0x69447078, 0x2966, 0x0 };
+extern const u32 R_0036ea10[12] asm("str_assert_texp_lt_clutcommon_start") __attribute__((aligned(4))) = { 0x54687328, 0x4f707865, 0x2b20646c, 0x54687320, 0x44707865, 0x20296669, 0x4c43203c, 0x4f435455, 0x4e4f4d4d, 0x4154535f, 0x5452, 0x0 };
+extern const u32 R_0036ea40[12] asm("str_assert_clutnormal_start_le_clutp") __attribute__((aligned(4))) = { 0x54554c43, 0x4d524f4e, 0x535f4c41, 0x54524154, 0x203d3c20, 0x43687328, 0x7074756c, 0x20646c4f, 0x6873202b, 0x74756c43, 0x66694470, 0x29 };
+extern const u32 R_0036ea70[10] asm("str_assert_clutp_lt_clut_end") __attribute__((aligned(4))) = { 0x43687328, 0x7074756c, 0x20646c4f, 0x6873202b, 0x74756c43, 0x66694470, 0x203c2029, 0x54554c43, 0x444e455f, 0x0 };
+extern const u32 R_0036ea98[2] asm("str_false") __attribute__((aligned(4))) = { 0x534c4146, 0x45 };
+extern const u32 R_0036eaa0[4] asm("str_unknown_ptype") __attribute__((aligned(4))) = { 0x6e6b6e75, 0x206e776f, 0x70797470, 0x2e65 };
 
 // 001e2c90 (was src/anon/batch_w3723.c)
 namespace n001e2c90 {
@@ -1711,12 +1711,12 @@ typedef struct { u8 pad0[2]; s16 texp; s16 clutp; } PartCur1e2c90;
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
-extern char D_0036e9e0[] asm("D_0036e9e0");
-extern char D_0036ea10[] asm("D_0036ea10");
-extern char D_0036ea40[] asm("D_0036ea40");
-extern char D_0036ea70[] asm("D_0036ea70");
-extern char D_0036ea98[] asm("D_0036ea98");
-extern char D_0036eaa0[] asm("D_0036eaa0");
+extern char str_assert_texnormal_start_le_texp[] asm("str_assert_texnormal_start_le_texp");
+extern char str_assert_texp_lt_clutcommon_start[] asm("str_assert_texp_lt_clutcommon_start");
+extern char str_assert_clutnormal_start_le_clutp[] asm("str_assert_clutnormal_start_le_clutp");
+extern char str_assert_clutp_lt_clut_end[] asm("str_assert_clutp_lt_clut_end");
+extern char str_false[] asm("str_false");
+extern char str_unknown_ptype[] asm("str_unknown_ptype");
 void printf(const char*, ...) asm("printf");
 void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 static inline void ryj001e2c90(const char* e, const char* f, u32 l)
@@ -1777,7 +1777,7 @@ void dpd_relocate_rsd_texp_clutp(u8* base, PartCur1e2c90* cur, s16 shTexpNew, s1
             sz = 48;
             break;
         default:
-            ryj_assert_fail_msg(D_0036ea98, str_part_mng_c, 464, D_0036eaa0);
+            ryj_assert_fail_msg(str_false, str_part_mng_c, 464, str_unknown_ptype);
             break;
         }
         if (tex) {
@@ -1793,8 +1793,8 @@ void dpd_relocate_rsd_texp_clutp(u8* base, PartCur1e2c90* cur, s16 shTexpNew, s1
                 shTexpOld = p->tex0lo & 0x3fff;
                 if (shTexpOld >= 11264) {
                     s32 n = shTexpOld + shTexpDif;
-                    ASSERT1e2c90(11264 <= n, D_0036e9e0, 495);
-                    ASSERT1e2c90(n < 15616, D_0036ea10, 496);
+                    ASSERT1e2c90(11264 <= n, str_assert_texnormal_start_le_texp, 495);
+                    ASSERT1e2c90(n < 15616, str_assert_texp_lt_clutcommon_start, 496);
                     p->tex0lo = (p->tex0lo & ~0x3fff) + n;
                 }
             }
@@ -1802,8 +1802,8 @@ void dpd_relocate_rsd_texp_clutp(u8* base, PartCur1e2c90* cur, s16 shTexpNew, s1
                 s16 shClutpOld = (p->tex0hi >> 5) & 0x3fff;
                 if (shClutpOld >= 15744) {
                     s32 n = shClutpOld + shClutpDif;
-                    ASSERT1e2c90(15744 <= n, D_0036ea40, 506);
-                    ASSERT1e2c90(n < 16384, D_0036ea70, 507);
+                    ASSERT1e2c90(15744 <= n, str_assert_clutnormal_start_le_clutp, 506);
+                    ASSERT1e2c90(n < 16384, str_assert_clutp_lt_clut_end, 507);
                     p->tex0hi = (p->tex0hi & 0xfff8001f) + (n << 5);
                 }
             }
@@ -1824,10 +1824,10 @@ typedef struct { u8 pad0[2]; s16 texp; s16 clutp; } PartCur1e3040;
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
-extern char D_0036e9e0[] asm("D_0036e9e0");
-extern char D_0036ea10[] asm("D_0036ea10");
-extern char D_0036ea40[] asm("D_0036ea40");
-extern char D_0036ea70[] asm("D_0036ea70");
+extern char str_assert_texnormal_start_le_texp[] asm("str_assert_texnormal_start_le_texp");
+extern char str_assert_texp_lt_clutcommon_start[] asm("str_assert_texp_lt_clutcommon_start");
+extern char str_assert_clutnormal_start_le_clutp[] asm("str_assert_clutnormal_start_le_clutp");
+extern char str_assert_clutp_lt_clut_end[] asm("str_assert_clutp_lt_clut_end");
 void printf(const char*, ...) asm("printf");
 static inline void ryj001e3040(const char* e, const char* f, u32 l)
 {
@@ -1871,8 +1871,8 @@ void dpd_relocate_shape_texp_clutp(PartHdr1e3040* h, PartCur1e3040* cur, s16 shT
             shTexpOld = p->tex0lo & 0x3fff;
             if (shTexpOld >= 11264) {
                 s32 v = shTexpOld + shTexpDif;
-                ASSERT1e3040(11264 <= v, D_0036e9e0, 576);
-                ASSERT1e3040(v < 15616, D_0036ea10, 577);
+                ASSERT1e3040(11264 <= v, str_assert_texnormal_start_le_texp, 576);
+                ASSERT1e3040(v < 15616, str_assert_texp_lt_clutcommon_start, 577);
                 p->tex0lo = (p->tex0lo & ~0x3fff) + v;
             }
         }
@@ -1880,8 +1880,8 @@ void dpd_relocate_shape_texp_clutp(PartHdr1e3040* h, PartCur1e3040* cur, s16 shT
             shClutpOld = (p->tex0hi >> 5) & 0x3fff;
             if (shClutpOld >= 15744) {
                 s32 v = shClutpOld + shClutpDif;
-                ASSERT1e3040(15744 <= v, D_0036ea40, 587);
-                ASSERT1e3040(v < 16384, D_0036ea70, 588);
+                ASSERT1e3040(15744 <= v, str_assert_clutnormal_start_le_clutp, 587);
+                ASSERT1e3040(v < 16384, str_assert_clutp_lt_clut_end, 588);
                 p->tex0hi = (p->tex0hi & 0xfff8001f) + (v << 5);
             }
         }
@@ -2078,11 +2078,11 @@ namespace n001e3690 {
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
-extern char D_0036eb60[] asm("D_0036eb60");
-extern char D_0036eb90[] asm("D_0036eb90");
-extern char D_0036ebc8[] asm("D_0036ebc8");
-extern char D_0036ebf0[] asm("D_0036ebf0");
-extern char D_0036ec18[] asm("D_0036ec18");
+extern char str_assert_mintexvram_ge_start[] asm("str_assert_mintexvram_ge_start");
+extern char str_assert_minclutvram_ge_start[] asm("str_assert_minclutvram_ge_start");
+extern char str_assert_maxclutvram_le_clut_end[] asm("str_assert_maxclutvram_le_clut_end");
+extern char str_assert_ntexvramblock_le_max[] asm("str_assert_ntexvramblock_le_max");
+extern char str_assert_nclutvramblock_le_max[] asm("str_assert_nclutvramblock_le_max");
 u32 printf(const char*, ...) asm("printf");
 // device_vprintf_va
 s32* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
@@ -2111,14 +2111,14 @@ s32 pppGetPdata(u8* o) {
   s32* q;
   q = func_001e3660_x(p, 4);
   if (q[0] == -1) goto none;
-  if (q[0] < 12288) assert_fail_1e3690(D_0036eb60, str_part_mng_c, 822);
+  if (q[0] < 12288) assert_fail_1e3690(str_assert_mintexvram_ge_start, str_part_mng_c, 822);
   s32 a, b;
   a = (q[1] - 12161) / 128;
-  if (q[2] < 15872) assert_fail_1e3690(D_0036eb90, str_part_mng_c, 827);
-  if (!(q[3] <= 16384)) assert_fail_1e3690(D_0036ebc8, str_part_mng_c, 828);
+  if (q[2] < 15872) assert_fail_1e3690(str_assert_minclutvram_ge_start, str_part_mng_c, 827);
+  if (!(q[3] <= 16384)) assert_fail_1e3690(str_assert_maxclutvram_le_clut_end, str_part_mng_c, 828);
   b = (q[3] - 15841) / 32;
-  if (!(a < 35)) assert_fail_1e3690(D_0036ebf0, str_part_mng_c, 833);
-  if (!(b < 21)) assert_fail_1e3690(D_0036ec18, str_part_mng_c, 834);
+  if (!(a < 35)) assert_fail_1e3690(str_assert_ntexvramblock_le_max, str_part_mng_c, 833);
+  if (!(b < 21)) assert_fail_1e3690(str_assert_nclutvramblock_le_max, str_part_mng_c, 834);
   o[145] = a;
   o[146] = b;
   return r;
@@ -2152,12 +2152,15 @@ namespace n001e38f8 {
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
-extern char D_0036ec40[] asm("D_0036ec40");
-extern char D_0036ec58[] asm("D_0036ec58");
-extern char D_0036ec70[] asm("D_0036ec70");
+extern char str_assert_pchbuf_align16[] asm("str_assert_pchbuf_align16");
+extern char str_assert_nidx_lt_petc_useid_len[] asm("str_assert_nidx_lt_petc_useid_len");
+extern char str_assert_nidx_nonneg[] asm("str_assert_nidx_nonneg");
 u32 printf(const char*, ...) asm("printf");
 void dpd_relocate_shape_texp_clutp(void*, void*, s16, s16) asm("dpd_relocate_shape_texp_clutp");
 #define ASSERT_FAIL(e, f, l) do { printf(str_ryj_assertion_failed, e); printf(str_assert_file_line, f, l); asm volatile("break"); } while (0)
+// Relocates particle shape textures: for each entry in list `a` whose bit is set in
+// `bits`, moves its texture and CLUT addresses by `x`/`y` and stores them. Returns the
+// pointer after the list.
 /*TARGET 001e38f8*/
 s32* dpd_set_shape_tex(s32* a, u8* bits, s16 x, s16 y) asm("dpd_set_shape_tex");
 s32* dpd_set_shape_tex(s32* a, u8* bits, s16 x, s16 y) {
@@ -2168,9 +2171,9 @@ s32* dpd_set_shape_tex(s32* a, u8* bits, s16 x, s16 y) {
         u8* e = (u8*)*a++;
         s32 byte = i >> 3;
         s32 bit = i & 7;
-        if ((u32)e & 0xf) ASSERT_FAIL(D_0036ec40, str_part_mng_c, 910);
-        if (!(byte < 16)) ASSERT_FAIL(D_0036ec58, str_part_mng_c, 911);
-        if (!(byte >= 0)) ASSERT_FAIL(D_0036ec70, str_part_mng_c, 911);
+        if ((u32)e & 0xf) ASSERT_FAIL(str_assert_pchbuf_align16, str_part_mng_c, 910);
+        if (!(byte < 16)) ASSERT_FAIL(str_assert_nidx_lt_petc_useid_len, str_part_mng_c, 911);
+        if (!(byte >= 0)) ASSERT_FAIL(str_assert_nidx_nonneg, str_part_mng_c, 911);
         if (bit == 0) cur = bits[byte];
         if (cur & 1) {
             dpd_relocate_shape_texp_clutp(e + 16, e, x, y);
@@ -2188,12 +2191,15 @@ namespace n001e3a88 {
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
-extern char D_0036ec40[] asm("D_0036ec40");
-extern char D_0036ec58[] asm("D_0036ec58");
-extern char D_0036ec70[] asm("D_0036ec70");
+extern char str_assert_pchbuf_align16[] asm("str_assert_pchbuf_align16");
+extern char str_assert_nidx_lt_petc_useid_len[] asm("str_assert_nidx_lt_petc_useid_len");
+extern char str_assert_nidx_nonneg[] asm("str_assert_nidx_nonneg");
 u32 printf(const char*, ...) asm("printf");
 #define ASSERT_FAIL(e, f, l) do { printf(str_ryj_assertion_failed, e); printf(str_assert_file_line, f, l); asm volatile("break"); } while (0)
 void dpd_relocate_rsd_texp_clutp(void*, void*, s16, s16) asm("dpd_relocate_rsd_texp_clutp");
+// Relocates particle sprite textures: for each entry in list `a` whose bit is set in
+// `bits`, moves its texture and CLUT addresses by `x`/`y` and stores them. Returns the
+// pointer after the list.
 /*TARGET 001e3a88*/
 s32* dpd_set_rsd_tex(s32* a, u8* bits, s16 x, s16 y) asm("dpd_set_rsd_tex");
 s32* dpd_set_rsd_tex(s32* a, u8* bits, s16 x, s16 y) {
@@ -2204,9 +2210,9 @@ s32* dpd_set_rsd_tex(s32* a, u8* bits, s16 x, s16 y) {
         u8* e = (u8*)*a++;
         s32 byte = i >> 3;
         s32 bit = i & 7;
-        if ((u32)e & 0xf) ASSERT_FAIL(D_0036ec40, str_part_mng_c, 949);
-        if (!(byte < 16)) ASSERT_FAIL(D_0036ec58, str_part_mng_c, 950);
-        if (!(byte >= 0)) ASSERT_FAIL(D_0036ec70, str_part_mng_c, 950);
+        if ((u32)e & 0xf) ASSERT_FAIL(str_assert_pchbuf_align16, str_part_mng_c, 949);
+        if (!(byte < 16)) ASSERT_FAIL(str_assert_nidx_lt_petc_useid_len, str_part_mng_c, 950);
+        if (!(byte >= 0)) ASSERT_FAIL(str_assert_nidx_nonneg, str_part_mng_c, 950);
         if (bit == 0) cur = bits[byte];
         if (cur & 1) {
             dpd_relocate_rsd_texp_clutp(e + 16, e, x, y);
@@ -2253,7 +2259,7 @@ void printf(const char*, ...) asm("printf");
 // device_vprintf_va
 void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 extern "C" char str_ryj_assertion_failed[], str_assert_file_line[], str_part_mng_c[];
-extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ec80[], D_0036ec98[];
+extern "C" char str_assert_pchbuf_align16[], str_assert_nidx_lt_petc_useid_len[], str_assert_nidx_nonneg[], str_assert_shpno_lt_max[], str_shape_data_over[];
 typedef struct { u32 a; u32 b; } W325E8;
 extern W325E8 D_00353e48[] asm("D_00353e48");
 /* RyjAssert: "RyjAssertion failed: %s\n" then "   File %s, Line %u\n", break. */
@@ -2263,6 +2269,9 @@ static inline void ryjAssert5(const char* a, const char* e, const char* b, const
     asm volatile("break");
 }
 #define RYJ_ASSERT(c, e, l) if (!(c)) ryjAssert5(str_ryj_assertion_failed, e, str_assert_file_line, str_part_mng_c, l)
+// Registers particle shape data: for each entry in the list `p` whose bit is set in
+// `bits`, stores its data pointer and size in the shape table under its id (asserts on
+// bad alignment or id). Returns the pointer after the list.
 /*TARGET 001e3c98*/
 u32* dpd_set_shape_data(s32* p, u8* bits) asm("dpd_set_shape_data");
 u32* dpd_set_shape_data(s32* p, u8* bits) {
@@ -2273,13 +2282,13 @@ u32* dpd_set_shape_data(s32* p, u8* bits) {
         u8* e = (u8*)*p++;
         s32 byte = i >> 3;
         s32 bit = i & 7;
-        RYJ_ASSERT(!((u32)e & 0xf), D_0036ec40, 1014);
-        RYJ_ASSERT(byte < 16, D_0036ec58, 1015);
-        RYJ_ASSERT(byte >= 0, D_0036ec70, 1015);
+        RYJ_ASSERT(!((u32)e & 0xf), str_assert_pchbuf_align16, 1014);
+        RYJ_ASSERT(byte < 16, str_assert_nidx_lt_petc_useid_len, 1015);
+        RYJ_ASSERT(byte >= 0, str_assert_nidx_nonneg, 1015);
         if (bit == 0) m = bits[byte];
         if (m & 1) {
             s32 id = *(s16*)e;
-            if (id >= 128) ryj_assert_fail_msg(D_0036ec80, str_part_mng_c, 1027, D_0036ec98);
+            if (id >= 128) ryj_assert_fail_msg(str_assert_shpno_lt_max, str_part_mng_c, 1027, str_shape_data_over);
             D_00353e48[id].a = (u32)(e + 16);
             D_00353e48[id].b = ((PppRecHdr*)e)->field_8;
         }
@@ -2293,7 +2302,7 @@ u32* dpd_set_shape_data(s32* p, u8* bits) {
 namespace n001e3e48 {
 void printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
-extern "C" char str_ryj_assertion_failed[], str_assert_file_line[], str_part_mng_c[], D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ecb0[], D_0036ecc8[];
+extern "C" char str_ryj_assertion_failed[], str_assert_file_line[], str_part_mng_c[], str_assert_pchbuf_align16[], str_assert_nidx_lt_petc_useid_len[], str_assert_nidx_nonneg[], str_assert_rsdno_lt_max[], str_rsd_data_over[];
 static inline void ryjAssert(const char* e, const char* f, s32 l) {
     printf(str_ryj_assertion_failed, e);  // device_vprintf_va
     printf(str_assert_file_line, f, l);  // device_vprintf_va
@@ -2328,15 +2337,15 @@ u32* dpd_set_rsd_data(s32* p, u8* bits) {
         v = *q++;
         byte = i >> 3;
         bit = i & 7;
-        ASSERTM(!(v & 0xf), D_0036ec40, 1053);
-        ASSERT(byte < 16, D_0036ec58, 1054);
-        ASSERT(byte >= 0, D_0036ec70, 1054);
+        ASSERTM(!(v & 0xf), str_assert_pchbuf_align16, 1053);
+        ASSERT(byte < 16, str_assert_nidx_lt_petc_useid_len, 1054);
+        ASSERT(byte >= 0, str_assert_nidx_nonneg, 1054);
         if (bit == 0) m = bits[byte];
         if ((u8)(m & 1)) {
             s32 k = *(s16*)v;
             u8* d = (u8*)v + 16;
             T* t;
-            if (!(k < 128)) ryj_assert_fail_msg(D_0036ecb0, str_part_mng_c, 1068, D_0036ecc8);
+            if (!(k < 128)) ryj_assert_fail_msg(str_assert_rsdno_lt_max, str_part_mng_c, 1068, str_rsd_data_over);
             t = &D_00352c48[k];
             t->h.p = d;
             t->a.a = ((PppRec3e48*)d)->field_12;
@@ -2357,7 +2366,7 @@ namespace n001e4028 {
 void printf(const char*, ...) asm("printf");
 // device_vprintf_va
 void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
-extern "C" char str_ryj_assertion_failed[], str_assert_file_line[], str_part_mng_c[], D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ece0[], D_0036ecf0[];
+extern "C" char str_ryj_assertion_failed[], str_assert_file_line[], str_part_mng_c[], str_assert_pchbuf_align16[], str_assert_nidx_lt_petc_useid_len[], str_assert_nidx_nonneg[], str_assert_vsfno_lt_max[], str_vsf_data_over[];
 typedef union { u16 h; void* p; u8 c; } U2_331;
 typedef struct T331 { u16 a, b; void* p; } T331;
 extern T331 D_00354248[] asm("D_00354248");
@@ -2376,14 +2385,14 @@ u32* dpd_set_vsf_data(u32* p, u8* bits) {
         u32 v = *p++;
         s32 byte = i >> 3;
         s32 bit = i & 7;
-        ASSERT331(!(v & 0xf), D_0036ec40, 1100);
-        ASSERT331(byte < 16, D_0036ec58, 1101);
-        ASSERTD331(byte >= 0, D_0036ec70, 1101);
+        ASSERT331(!(v & 0xf), str_assert_pchbuf_align16, 1100);
+        ASSERT331(byte < 16, str_assert_nidx_lt_petc_useid_len, 1101);
+        ASSERTD331(byte >= 0, str_assert_nidx_nonneg, 1101);
         if (bit == 0) m = bits[byte];
         if ((u8)(m & 1)) {
             s32 id = *(s32*)v;
             T331* t;
-            if (id >= 128) ryj_assert_fail_msg(D_0036ece0, str_part_mng_c, 1111, D_0036ecf0);
+            if (id >= 128) ryj_assert_fail_msg(str_assert_vsfno_lt_max, str_part_mng_c, 1111, str_vsf_data_over);
             t = &D_00354248[id];
             t->a = ((PppRec4028*)v)->field_4;
             t->b = ((PppRec4028*)v)->field_8;
@@ -2418,25 +2427,28 @@ s32 dpd_set_object_data(u8* p) {
 
 // .rodata 0x36eb5c-0x36ed04 (strings the code reads as extern D_)
 extern const u32 R_0036eb5c[1] asm("D_0036eb5c") __attribute__((aligned(4))) = { 0x0 };
-extern const u32 R_0036eb60[12] asm("D_0036eb60") __attribute__((aligned(4))) = { 0x504d4954, 0x545f534f, 0x4f4e5845, 0x4c414d52, 0x4154535f, 0x3c205452, 0x4870203d, 0x45646165, 0x3e2d6374, 0x6e694d6e, 0x56786554, 0x6d6172 };
-extern const u32 R_0036eb90[14] asm("D_0036eb90") __attribute__((aligned(4))) = { 0x504d4954, 0x435f534f, 0x4e54554c, 0x414d524f, 0x54535f4c, 0x20545241, 0x70203d3c, 0x64616548, 0x2d637445, 0x694d6e3e, 0x756c436e, 0x61725674, 0x6d, 0x0 };
-extern const u32 R_0036ebc8[10] asm("D_0036ebc8") __attribute__((aligned(4))) = { 0x61654870, 0x63744564, 0x4d6e3e2d, 0x6c437861, 0x72567475, 0x3c206d61, 0x4c43203d, 0x455f5455, 0x444e, 0x0 };
-extern const u32 R_0036ebf0[10] asm("D_0036ebf0") __attribute__((aligned(4))) = { 0x7865546e, 0x6d617256, 0x636f6c42, 0x3d3c206b, 0x58455420, 0x4d524f4e, 0x425f4c41, 0x4b434f4c, 0x4d554e5f, 0x0 };
-extern const u32 R_0036ec18[10] asm("D_0036ec18") __attribute__((aligned(4))) = { 0x756c436e, 0x61725674, 0x6f6c426d, 0x3c206b63, 0x4c43203d, 0x4f4e5455, 0x4c414d52, 0x4f4c425f, 0x4e5f4b43, 0x4d55 };
-extern const u32 R_0036ec40[6] asm("D_0036ec40") __attribute__((aligned(4))) = { 0x3d3d2030, 0x6e692820, 0x63702974, 0x66754268, 0x31202520, 0x36 };
-extern const u32 R_0036ec58[6] asm("D_0036ec58") __attribute__((aligned(4))) = { 0x7864496e, 0x50203c20, 0x5f435445, 0x49455355, 0x454c5f44, 0x4e };
-extern const u32 R_0036ec70[4] asm("D_0036ec70") __attribute__((aligned(4))) = { 0x3d3c2030, 0x64496e20, 0x78, 0x0 };
-extern const u32 R_0036ec80[6] asm("D_0036ec80") __attribute__((aligned(4))) = { 0x7068536e, 0x3c206f4e, 0x58414d20, 0x5048535f, 0x0, 0x0 };
-extern const u32 R_0036ec98[6] asm("D_0036ec98") __attribute__((aligned(4))) = { 0x70616873, 0x61642065, 0x69206174, 0x766f2073, 0x217265, 0x0 };
-extern const u32 R_0036ecb0[6] asm("D_0036ecb0") __attribute__((aligned(4))) = { 0x73526873, 0x206f4e64, 0x414d203c, 0x53525f58, 0x44, 0x0 };
-extern const u32 R_0036ecc8[6] asm("D_0036ecc8") __attribute__((aligned(4))) = { 0x20647372, 0x61746164, 0x20736920, 0x7265766f, 0x21, 0x0 };
-extern const u32 R_0036ece0[4] asm("D_0036ece0") __attribute__((aligned(4))) = { 0x6e667376, 0x203c206f, 0x5f58414d, 0x465356 };
-extern const u32 R_0036ecf0[5] asm("D_0036ecf0") __attribute__((aligned(4))) = { 0x20667376, 0x61746164, 0x20736920, 0x7265766f, 0x21 };
+extern const u32 R_0036eb60[12] asm("str_assert_mintexvram_ge_start") __attribute__((aligned(4))) = { 0x504d4954, 0x545f534f, 0x4f4e5845, 0x4c414d52, 0x4154535f, 0x3c205452, 0x4870203d, 0x45646165, 0x3e2d6374, 0x6e694d6e, 0x56786554, 0x6d6172 };
+extern const u32 R_0036eb90[14] asm("str_assert_minclutvram_ge_start") __attribute__((aligned(4))) = { 0x504d4954, 0x435f534f, 0x4e54554c, 0x414d524f, 0x54535f4c, 0x20545241, 0x70203d3c, 0x64616548, 0x2d637445, 0x694d6e3e, 0x756c436e, 0x61725674, 0x6d, 0x0 };
+extern const u32 R_0036ebc8[10] asm("str_assert_maxclutvram_le_clut_end") __attribute__((aligned(4))) = { 0x61654870, 0x63744564, 0x4d6e3e2d, 0x6c437861, 0x72567475, 0x3c206d61, 0x4c43203d, 0x455f5455, 0x444e, 0x0 };
+extern const u32 R_0036ebf0[10] asm("str_assert_ntexvramblock_le_max") __attribute__((aligned(4))) = { 0x7865546e, 0x6d617256, 0x636f6c42, 0x3d3c206b, 0x58455420, 0x4d524f4e, 0x425f4c41, 0x4b434f4c, 0x4d554e5f, 0x0 };
+extern const u32 R_0036ec18[10] asm("str_assert_nclutvramblock_le_max") __attribute__((aligned(4))) = { 0x756c436e, 0x61725674, 0x6f6c426d, 0x3c206b63, 0x4c43203d, 0x4f4e5455, 0x4c414d52, 0x4f4c425f, 0x4e5f4b43, 0x4d55 };
+extern const u32 R_0036ec40[6] asm("str_assert_pchbuf_align16") __attribute__((aligned(4))) = { 0x3d3d2030, 0x6e692820, 0x63702974, 0x66754268, 0x31202520, 0x36 };
+extern const u32 R_0036ec58[6] asm("str_assert_nidx_lt_petc_useid_len") __attribute__((aligned(4))) = { 0x7864496e, 0x50203c20, 0x5f435445, 0x49455355, 0x454c5f44, 0x4e };
+extern const u32 R_0036ec70[4] asm("str_assert_nidx_nonneg") __attribute__((aligned(4))) = { 0x3d3c2030, 0x64496e20, 0x78, 0x0 };
+extern const u32 R_0036ec80[6] asm("str_assert_shpno_lt_max") __attribute__((aligned(4))) = { 0x7068536e, 0x3c206f4e, 0x58414d20, 0x5048535f, 0x0, 0x0 };
+extern const u32 R_0036ec98[6] asm("str_shape_data_over") __attribute__((aligned(4))) = { 0x70616873, 0x61642065, 0x69206174, 0x766f2073, 0x217265, 0x0 };
+extern const u32 R_0036ecb0[6] asm("str_assert_rsdno_lt_max") __attribute__((aligned(4))) = { 0x73526873, 0x206f4e64, 0x414d203c, 0x53525f58, 0x44, 0x0 };
+extern const u32 R_0036ecc8[6] asm("str_rsd_data_over") __attribute__((aligned(4))) = { 0x20647372, 0x61746164, 0x20736920, 0x7265766f, 0x21, 0x0 };
+extern const u32 R_0036ece0[4] asm("str_assert_vsfno_lt_max") __attribute__((aligned(4))) = { 0x6e667376, 0x203c206f, 0x5f58414d, 0x465356 };
+extern const u32 R_0036ecf0[5] asm("str_vsf_data_over") __attribute__((aligned(4))) = { 0x20667376, 0x61746164, 0x20736920, 0x7265766f, 0x21 };
 
 // 001e4248 (was src/anon/batch_w244.cpp)
 namespace n001e4248 {
 // 002cef80: moved to src/taito/minigame_base.cpp (linked unit)
 struct Hdr1e { s16 a; s16 b; s16 c; s16 fmt; u8 pad[16]; s32 off; };
+// Turns particle color tables gray for the monochrome screen effect: for each table,
+// sets every color to its brightness (0.3 R, 0.59 G, 0.11 B). Returns the pointer after
+// the list.
 /*TARGET 001e4248*/
 Hdr1e** dpd_set_monochrome_clut_data(s32* p) asm("dpd_set_monochrome_clut_data");
 Hdr1e** dpd_set_monochrome_clut_data(s32* p) {
@@ -2462,7 +2474,7 @@ Hdr1e** dpd_set_monochrome_clut_data(s32* p) {
 }  // namespace n001e4248
 
 // .rodata 0x36ed10-0x36ed28 (strings the code reads as extern D_)
-extern const u32 R_0036ed10[6] asm("D_0036ed10") __attribute__((aligned(4))) = { 0x3d3d2030, 0x6e692820, 0x6f6d2974, 0x206c6564, 0x36312025, 0x0 };
+extern const u32 R_0036ed10[6] asm("str_assert_model_align16") __attribute__((aligned(4))) = { 0x3d3d2030, 0x6e692820, 0x6f6d2974, 0x206c6564, 0x36312025, 0x0 };
 
 // 001e4320 (was src/anon/batch_w3849_nsa.c)
 namespace n001e4320 {
@@ -2471,9 +2483,9 @@ typedef struct { u8 pad0; s8 type; s16 count; u8 pad4[12]; } PartPrim;
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
-extern char D_0036ea98[] asm("D_0036ea98");
-extern char D_0036eaa0[] asm("D_0036eaa0");
-extern char D_0036ed10[] asm("D_0036ed10");
+extern char str_false[] asm("str_false");
+extern char str_unknown_ptype[] asm("str_unknown_ptype");
+extern char str_assert_model_align16[] asm("str_assert_model_align16");
 void printf(const char*, ...) asm("printf");
 void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 static inline void ryj001e5a00(const char* e, const char* f, u32 l)
@@ -2504,7 +2516,7 @@ s32* dpd_set_monochrome_model_data(s32* pData)
         nSize = 0;
         base = model + 16;
         p = (PartPrim*)(base + ((s32*)base)[1]);
-        ASSERT(0 == (int)model % 16, D_0036ed10, 1196);
+        ASSERT(0 == (int)model % 16, str_assert_model_align16, 1196);
         while (p->type != -1) {
             // start of this primitive's vertex data, kept for the step to the next header (its own variable:
             // p ends here, so p is short-lived and gets s0 before nNum)
@@ -2522,7 +2534,7 @@ s32* dpd_set_monochrome_model_data(s32* pData)
             case 6: LOOP4(40)
             case 7: LOOP4(48)
             default:
-                ryj_assert_fail_msg(D_0036ea98, str_part_mng_c, 1332, D_0036eaa0);
+                ryj_assert_fail_msg(str_false, str_part_mng_c, 1332, str_unknown_ptype);
                 break;
             }
             p = (PartPrim*)(top + nSize * nNum);
@@ -2577,11 +2589,11 @@ void dpd_set_monochrome_all(void) {
 // 001e4f40 (was src/anon/batch_w273.cpp)
 namespace n001e4f40 {
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
-extern char D_0036ed60[] asm("D_0036ed60");
+extern char str_assert_pchdpddata_nonnull[] asm("str_assert_pchdpddata_nonnull");
 extern char str_part_mng_c[] asm("str_part_mng_c");
 extern char str_assert_file_line[] asm("str_assert_file_line");
-extern char D_0036ed78[] asm("D_0036ed78");
-extern char D_0036ed98[] asm("D_0036ed98");
+extern char str_assert_pchdpddata_align16[] asm("str_assert_pchdpddata_align16");
+extern char str_assert_pchpdata_align16[] asm("str_assert_pchpdata_align16");
 extern u8 ppp_program_table[] asm("ppp_program_table");
 extern s32 D_00352c38 asm("D_00352c38");
 #define ASSERT(c, s, l) if (!(c)) assert_fail_1e4f40(s, str_part_mng_c, l)
@@ -2602,8 +2614,8 @@ void dpd_setup(void* p) asm("_Z9dpd_setupPv");
 void dpd_setup(void* p) asm("_Z9dpd_setupPv");
 void dpd_setup(void* p) {
   struct NoTail { ~NoTail(){} } nt;
-  ASSERT(p, D_0036ed60, 1389);
-  ASSERT(((u32)p & 0xf) == 0, D_0036ed78, 1390);
+  ASSERT(p, str_assert_pchdpddata_nonnull, 1389);
+  ASSERT(((u32)p & 0xf) == 0, str_assert_pchdpddata_align16, 1390);
   pppMoveDpd(p, p);
   s32* q = ppp_counted_list_items(p);  // ptr_add4
   s32 n = *q;
@@ -2611,7 +2623,7 @@ void dpd_setup(void* p) {
   q++;
   for (i = 0; i < n; i++) {
     s32 x = *q++;
-    ASSERT((x & 0xf) == 0, D_0036ed98, 1422);
+    ASSERT((x & 0xf) == 0, str_assert_pchpdata_align16, 1422);
     pppInitPdt(x, ppp_program_table);
   }
   if (D_00352c38) dpd_set_monochrome_all(p);
@@ -2624,7 +2636,7 @@ namespace n001e50a8 {
 
 s32 printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
-extern "C" char str_ryj_assertion_failed[], D_0036ed60[], str_assert_file_line[], str_part_mng_c[], D_0036ed78[], D_0036ed98[];
+extern "C" char str_ryj_assertion_failed[], str_assert_pchdpddata_nonnull[], str_assert_file_line[], str_part_mng_c[], str_assert_pchdpddata_align16[], str_assert_pchpdata_align16[];
 void pppMoveDpd(void*, s32) asm("pppMoveDpd");
 s32* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
@@ -2638,14 +2650,14 @@ static inline void assert_fail_1e50a8(const char* e, const char* f, s32 l) {
 void dpd_shift(s32* a0, s32 a1) asm("dpd_shift");
 void dpd_shift(s32* a0, s32 a1) {
     s32 v;
-    if (!a0) assert_fail_1e50a8(D_0036ed60, str_part_mng_c, 1441);
-    if ((u32)a0 & 0xf) assert_fail_1e50a8(D_0036ed78, str_part_mng_c, 1442);
+    if (!a0) assert_fail_1e50a8(str_assert_pchdpddata_nonnull, str_part_mng_c, 1441);
+    if ((u32)a0 & 0xf) assert_fail_1e50a8(str_assert_pchdpddata_align16, str_part_mng_c, 1442);
     pppMoveDpd(a0, a1);
     a0 = ppp_counted_list_items(a0);  // ptr_add4
     s32 n = *a0++;
     for (s32 i = 0; i < n; i++) {
         v = *a0++;
-        if (v & 0xf) assert_fail_1e50a8(D_0036ed98, str_part_mng_c, 1460);
+        if (v & 0xf) assert_fail_1e50a8(str_assert_pchpdata_align16, str_part_mng_c, 1460);
         pppMovePdt(v, a1);
     }
 }
@@ -2699,9 +2711,9 @@ namespace n001e52b8 {
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
-extern char D_0036edb0[] asm("D_0036edb0");
-extern char D_0036edc0[] asm("D_0036edc0");
-extern char D_0036ede0[] asm("D_0036ede0");
+extern char str_assert_ptex_nonnull[] asm("str_assert_ptex_nonnull");
+extern char str_assert_clutcommon_start_le_cltdbp[] asm("str_assert_clutcommon_start_le_cltdbp");
+extern char str_assert_cltdbp_end_le_clut_end[] asm("str_assert_cltdbp_end_le_clut_end");
 extern u8 D_01d9e450[] asm("D_01d9e450");
 u32 printf(const char*, ...) asm("printf");
 // device_vprintf_va
@@ -2714,17 +2726,20 @@ static inline void assert_fail_1e52b8(const char* e, const char* f, s32 l) {
     asm volatile("break");
 }
 struct NoTail52b8 { ~NoTail52b8() {} };
+// Uploads a particle texture's color table (CLUT) to video memory: works out the VRAM
+// address with offset `off`, checks its range and uploads 16x16 or 8x2 entries by pixel
+// format.
 /*TARGET 001e52b8*/
 void ppp_clut_load_image(u8* p, s16 off) asm("ppp_clut_load_image");
 void ppp_clut_load_image(u8* p, s16 off) {
     NoTail52b8 nt;
     s16 v = ((PppImageHdr*)p)->vram_pos;
-    if (!p) assert_fail_1e52b8(D_0036edb0, str_part_mng_c, 1511);
+    if (!p) assert_fail_1e52b8(str_assert_ptex_nonnull, str_part_mng_c, 1511);
     if (v == 0) return;
     if (v >= 15872) v = v + off - 15872;
     else v = v + off - 11776;
-    if (v < 15616) assert_fail_1e52b8(D_0036edc0, str_part_mng_c, 1532);
-    if (v + ((PppImageHdr*)p)->field_1e > 16384) assert_fail_1e52b8(D_0036ede0, str_part_mng_c, 1533);
+    if (v < 15616) assert_fail_1e52b8(str_assert_clutcommon_start_le_cltdbp, str_part_mng_c, 1532);
+    if (v + ((PppImageHdr*)p)->field_1e > 16384) assert_fail_1e52b8(str_assert_cltdbp_end_le_clut_end, str_part_mng_c, 1533);
     switch (((PppImageHdr*)p)->psm) {
     case 19:
         sceGsSetDefLoadImage(D_01d9e450, v, 1, 0, 0, 0, 16, 16);
@@ -2762,23 +2777,23 @@ void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
 s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
 /*AMBIG-MULTI*/ /* ppp_dpd_load_textures_masked */
-extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
+extern "C" char str_assert_pchbuf_align16[], str_assert_nidx_lt_petc_useid_len[], str_assert_nidx_nonneg[], str_assert_pchdpddata_nonnull[];
 void ppp_tex_load_image(u32, s32) asm("ppp_tex_load_image");
 /*TARGET 001e5458*/
 void ppp_dpd_load_textures_masked(u32* p, u8* bits, s16 k) asm("ppp_dpd_load_textures_masked");
 void ppp_dpd_load_textures_masked(u32* p, u8* bits, s16 k) {
     s32 n, i;
     u32 m = 0;
-    ASSERT(p != 0, D_0036ed60, 1565);
+    ASSERT(p != 0, str_assert_pchdpddata_nonnull, 1565);
     p = (u32*)ppp_counted_list_skip(ppp_counted_list_items(p), 1);
     n = *p++;
     for (i = 0; i < n; i++) {
         u32 v = *p++;
         s32 by = i >> 3;
         s32 bi = i & 7;
-        ASSERT5(!(v & 0xf), D_0036ec40, 1578);
-        ASSERT5(by < 16, D_0036ec58, 1579);
-        ASSERT5(by >= 0, D_0036ec70, 1579);
+        ASSERT5(!(v & 0xf), str_assert_pchbuf_align16, 1578);
+        ASSERT5(by < 16, str_assert_nidx_lt_petc_useid_len, 1579);
+        ASSERT5(by >= 0, str_assert_nidx_nonneg, 1579);
         if (bi == 0) m = bits[by];
         if ((u8)(m & 1)) ppp_tex_load_image(v, k);
         m >>= 1;
@@ -2790,7 +2805,7 @@ void ppp_dpd_load_textures_masked(u32* p, u8* bits, s16 k) {
 namespace n001e5610 {
 s32 printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
-extern "C" char str_ryj_assertion_failed[], D_0036ed60[], str_assert_file_line[], str_part_mng_c[], D_0036ec40[];
+extern "C" char str_ryj_assertion_failed[], str_assert_pchdpddata_nonnull[], str_assert_file_line[], str_part_mng_c[], str_assert_pchbuf_align16[];
 void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
 s32* ppp_counted_list_skip(void*, s32) asm("ppp_counted_list_skip");
@@ -2804,12 +2819,12 @@ static inline void assert_fail_1e5610(const char* e, const char* f, s32 l) {
 void ppp_dpd_load_textures(s32* p) asm("ppp_dpd_load_textures");
 void ppp_dpd_load_textures(s32* p) {
     s32 v;
-    if (!p) assert_fail_1e5610(D_0036ed60, str_part_mng_c, 1596);
+    if (!p) assert_fail_1e5610(str_assert_pchdpddata_nonnull, str_part_mng_c, 1596);
     p = ppp_counted_list_skip(ppp_counted_list_items(p), 1);
     s32 n = *p++;
     for (s32 i = 0; i < n; i++) {
         v = *p++;
-        if (v & 0xf) assert_fail_1e5610(D_0036ec40, str_part_mng_c, 1607);
+        if (v & 0xf) assert_fail_1e5610(str_assert_pchbuf_align16, str_part_mng_c, 1607);
         ppp_tex_load_image(v, 0x2800);
     }
 }
@@ -2831,9 +2846,11 @@ void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
 s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
 /*AMBIG-MULTI*/ /* ppp_dpd_load_textures_masked */
-extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
+extern "C" char str_assert_pchbuf_align16[], str_assert_nidx_lt_petc_useid_len[], str_assert_nidx_nonneg[], str_assert_pchdpddata_nonnull[];
 /* ppp_dpd_load_cluts_masked */
 void ppp_clut_load_image(u32, s32) asm("ppp_clut_load_image");
+// Uploads the particle color tables (CLUTs) whose bit is set in `bits`, with VRAM offset
+// `k`.
 /*TARGET 001e5718*/
 void ppp_dpd_load_cluts_masked(u32* p, u8* bits, s16 k) asm("ppp_dpd_load_cluts_masked");
 void ppp_dpd_load_cluts_masked(u32* p, u8* bits, s16 k) {
@@ -2847,9 +2864,9 @@ void ppp_dpd_load_cluts_masked(u32* p, u8* bits, s16 k) {
             u32 v = *p++;
             s32 by = i >> 3;
             s32 bi = i & 7;
-            ASSERT5(!(v & 0xf), D_0036ec40, 1638);
-            ASSERT5(by < 16, D_0036ec58, 1639);
-            ASSERT5(by >= 0, D_0036ec70, 1639);
+            ASSERT5(!(v & 0xf), str_assert_pchbuf_align16, 1638);
+            ASSERT5(by < 16, str_assert_nidx_lt_petc_useid_len, 1639);
+            ASSERT5(by >= 0, str_assert_nidx_nonneg, 1639);
             if (bi == 0) m = bits[by];
             if ((u8)(m & 1)) ppp_clut_load_image(v, k);
             m >>= 1;
@@ -2874,7 +2891,7 @@ void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
 // ptr_add4
 s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
 /*AMBIG-MULTI*/ /* ppp_dpd_load_textures_masked */
-extern "C" char D_0036ec40[], D_0036ec58[], D_0036ec70[], D_0036ed60[];
+extern "C" char str_assert_pchbuf_align16[], str_assert_nidx_lt_petc_useid_len[], str_assert_nidx_nonneg[], str_assert_pchdpddata_nonnull[];
 /* ppp_dpd_load_cluts_masked */
 void ppp_clut_load_image(u32, s32) asm("ppp_clut_load_image");
 /*TARGET 001e5898*/
@@ -2889,7 +2906,7 @@ void ppp_dpd_load_cluts(u32* p) {
         n = *p++;
         for (i = 0; i < n; i++) {
             u32 v = *p++;
-            ASSERT(!(v & 0xf), D_0036ec40, 1669);
+            ASSERT(!(v & 0xf), str_assert_pchbuf_align16, 1669);
             ppp_clut_load_image(v, 0x3d00);
         }
     }
@@ -2914,6 +2931,7 @@ void obj_clear_header(u32 a0) {  // obj_clear_header
 // 001e5990 (was src/anon/auto80_199_queue.cpp)
 namespace n001e5990 {
 void obj_clear_header(u32 a0) asm("_Z16obj_clear_headerj");
+// Clears the 54 headers of a particle vertex cache (two runs of 24-byte headers).
 /*TARGET 001e5990*/
 void ppp_vcache_init(u32 a0) asm("_Z15ppp_vcache_initj");
 void ppp_vcache_init(u32 a0) {
@@ -2947,13 +2965,13 @@ typedef struct { u8 pad[136]; char* pchDpd; u8 pad2[7]; u8 nParId; } ParInfo;
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
-extern char D_0036ea98[] asm("D_0036ea98");
-extern char D_0036ee10[] asm("D_0036ee10");
-extern char D_0036ee28[] asm("D_0036ee28");
-extern char D_0036ee38[] asm("D_0036ee38");
-extern char D_0036ee58[] asm("D_0036ee58");
-extern char D_0036ee80[] asm("D_0036ee80");
-extern char D_0036ee98[] asm("D_0036ee98");
+extern char str_false[] asm("str_false");
+extern char str_assert_nblockmax_le_block_max[] asm("str_assert_nblockmax_le_block_max");
+extern char str_assert_pchdpd_nonnull[] asm("str_assert_pchdpd_nonnull");
+extern char str_assert_nparid_range[] asm("str_assert_nparid_range");
+extern char str_assert_vcache_block_lt_block_max[] asm("str_assert_vcache_block_lt_block_max");
+extern char str_not_find_vramcache[] asm("str_not_find_vramcache");
+extern char str_assert_nstartblock_nonneg[] asm("str_assert_nstartblock_nonneg");
 void printf(const char*, ...) asm("printf");
 void ryj_assert_fail_msg(const char*, const char*, s32, const char*) asm("ryj_assert_fail_msg");
 void obj_clear_header(VCache*) asm("obj_clear_header");
@@ -2980,9 +2998,9 @@ s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
     VCache* pV;
     VCache* pE;
     VCache* pB;
-    ASSERT(nBlockMax <= BLOCK_MAX, D_0036ee10, 1765);
-    ASSERT(0 != pchDpd, D_0036ee28, 1766);
-    ASSERT(0 <= nParId && nParId < 64, D_0036ee38, 1767);
+    ASSERT(nBlockMax <= BLOCK_MAX, str_assert_nblockmax_le_block_max, 1765);
+    ASSERT(0 != pchDpd, str_assert_pchdpd_nonnull, 1766);
+    ASSERT(0 <= nParId && nParId < 64, str_assert_nparid_range, 1767);
     for (i = 0; i < nBlockMax; i++) {
         if (pVcache[i].used && pchDpd == pVcache[i].pchDpd) {
             s32 bit = (pVcache[i].mask >> nParId) & 1;
@@ -2996,7 +3014,7 @@ s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
         pV = &pVcache[i];
         if (pV->used) {
             for (j = 0; j < pV->chBlockNum; j++) {
-                ASSERT((pV->chBlockStart + j) < BLOCK_MAX, D_0036ee58, 1795);
+                ASSERT((pV->chBlockStart + j) < BLOCK_MAX, str_assert_vcache_block_lt_block_max, 1795);
                 abUse[pV->chBlockStart + j] = 1;
             }
         }
@@ -3010,7 +3028,7 @@ s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
             nCnt++;
             if (nCnt == nBlock) {
                 nStartBlock = i - nBlock + 1;
-                ASSERT(0 <= nStartBlock, D_0036ee98, 1812);
+                ASSERT(0 <= nStartBlock, str_assert_nstartblock_nonneg, 1812);
                 break;
             }
         }
@@ -3027,7 +3045,7 @@ s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
                 return nStartBlock;
             }
         }
-        ryj_assert_fail_msg(D_0036ea98, str_part_mng_c, 1835, D_0036ee80);
+        ryj_assert_fail_msg(str_false, str_part_mng_c, 1835, str_not_find_vramcache);
         pBest = 0;
     }
     nBest = -1;
@@ -3067,7 +3085,7 @@ s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
             return 0;
         }
     }
-    ASSERT(0, D_0036ea98, 1903);
+    ASSERT(0, str_false, 1903);
     return -1;
 }
 }  // namespace n001e5a00
@@ -3221,26 +3239,26 @@ char* ppp_format_performance(u8* p) {
 }  // namespace n001e6100
 
 // .rodata 0x36ed60-0x36ef1c (strings the code reads as extern D_)
-extern const u32 R_0036ed60[6] asm("D_0036ed60") __attribute__((aligned(4))) = { 0x4c4c554e, 0x203d2120, 0x44686370, 0x61446470, 0x6174, 0x0 };
-extern const u32 R_0036ed78[8] asm("D_0036ed78") __attribute__((aligned(4))) = { 0x3d3d2030, 0x6e692820, 0x63702974, 0x64704468, 0x61746144, 0x31202520, 0x36, 0x0 };
-extern const u32 R_0036ed98[6] asm("D_0036ed98") __attribute__((aligned(4))) = { 0x3d3d2030, 0x6e692820, 0x63702974, 0x61645068, 0x25206174, 0x363120 };
-extern const u32 R_0036edb0[4] asm("D_0036edb0") __attribute__((aligned(4))) = { 0x4c4c554e, 0x203d2120, 0x78655470, 0x0 };
-extern const u32 R_0036edc0[8] asm("D_0036edc0") __attribute__((aligned(4))) = { 0x54554c43, 0x4d4d4f43, 0x535f4e4f, 0x54524154, 0x203d3c20, 0x6c436873, 0x70624474, 0x0 };
-extern const u32 R_0036ede0[12] asm("D_0036ede0") __attribute__((aligned(4))) = { 0x6c436873, 0x70624474, 0x6554702b, 0x733e2d78, 0x746c4368, 0x6d617256, 0x657a6953, 0x203d3c20, 0x54554c43, 0x444e455f, 0x0, 0x0 };
-extern const u32 R_0036ee10[6] asm("D_0036ee10") __attribute__((aligned(4))) = { 0x6f6c426e, 0x614d6b63, 0x3d3c2078, 0x4f4c4220, 0x4d5f4b43, 0x5841 };
-extern const u32 R_0036ee28[4] asm("D_0036ee28") __attribute__((aligned(4))) = { 0x4c4c554e, 0x203d2120, 0x44686370, 0x6470 };
-extern const u32 R_0036ee38[8] asm("D_0036ee38") __attribute__((aligned(4))) = { 0x3d3c2030, 0x61506e20, 0x20644972, 0x6e202626, 0x49726150, 0x203c2064, 0x3436, 0x0 };
-extern const u32 R_0036ee58[10] asm("D_0036ee58") __attribute__((aligned(4))) = { 0x63567028, 0x65686361, 0x68633e2d, 0x636f6c42, 0x6174536b, 0x6a2b7472, 0x203c2029, 0x434f4c42, 0x414d5f4b, 0x58 };
-extern const u32 R_0036ee80[6] asm("D_0036ee80") __attribute__((aligned(4))) = { 0x20746f4e, 0x646e6966, 0x41525620, 0x4341434d, 0x214548, 0x0 };
-extern const u32 R_0036ee98[6] asm("D_0036ee98") __attribute__((aligned(4))) = { 0x3d3c2030, 0x74536e20, 0x42747261, 0x6b636f6c, 0x0, 0x0 };
+extern const u32 R_0036ed60[6] asm("str_assert_pchdpddata_nonnull") __attribute__((aligned(4))) = { 0x4c4c554e, 0x203d2120, 0x44686370, 0x61446470, 0x6174, 0x0 };
+extern const u32 R_0036ed78[8] asm("str_assert_pchdpddata_align16") __attribute__((aligned(4))) = { 0x3d3d2030, 0x6e692820, 0x63702974, 0x64704468, 0x61746144, 0x31202520, 0x36, 0x0 };
+extern const u32 R_0036ed98[6] asm("str_assert_pchpdata_align16") __attribute__((aligned(4))) = { 0x3d3d2030, 0x6e692820, 0x63702974, 0x61645068, 0x25206174, 0x363120 };
+extern const u32 R_0036edb0[4] asm("str_assert_ptex_nonnull") __attribute__((aligned(4))) = { 0x4c4c554e, 0x203d2120, 0x78655470, 0x0 };
+extern const u32 R_0036edc0[8] asm("str_assert_clutcommon_start_le_cltdbp") __attribute__((aligned(4))) = { 0x54554c43, 0x4d4d4f43, 0x535f4e4f, 0x54524154, 0x203d3c20, 0x6c436873, 0x70624474, 0x0 };
+extern const u32 R_0036ede0[12] asm("str_assert_cltdbp_end_le_clut_end") __attribute__((aligned(4))) = { 0x6c436873, 0x70624474, 0x6554702b, 0x733e2d78, 0x746c4368, 0x6d617256, 0x657a6953, 0x203d3c20, 0x54554c43, 0x444e455f, 0x0, 0x0 };
+extern const u32 R_0036ee10[6] asm("str_assert_nblockmax_le_block_max") __attribute__((aligned(4))) = { 0x6f6c426e, 0x614d6b63, 0x3d3c2078, 0x4f4c4220, 0x4d5f4b43, 0x5841 };
+extern const u32 R_0036ee28[4] asm("str_assert_pchdpd_nonnull") __attribute__((aligned(4))) = { 0x4c4c554e, 0x203d2120, 0x44686370, 0x6470 };
+extern const u32 R_0036ee38[8] asm("str_assert_nparid_range") __attribute__((aligned(4))) = { 0x3d3c2030, 0x61506e20, 0x20644972, 0x6e202626, 0x49726150, 0x203c2064, 0x3436, 0x0 };
+extern const u32 R_0036ee58[10] asm("str_assert_vcache_block_lt_block_max") __attribute__((aligned(4))) = { 0x63567028, 0x65686361, 0x68633e2d, 0x636f6c42, 0x6174536b, 0x6a2b7472, 0x203c2029, 0x434f4c42, 0x414d5f4b, 0x58 };
+extern const u32 R_0036ee80[6] asm("str_not_find_vramcache") __attribute__((aligned(4))) = { 0x20746f4e, 0x646e6966, 0x41525620, 0x4341434d, 0x214548, 0x0 };
+extern const u32 R_0036ee98[6] asm("str_assert_nstartblock_nonneg") __attribute__((aligned(4))) = { 0x3d3c2030, 0x74536e20, 0x42747261, 0x6b636f6c, 0x0, 0x0 };
 extern const u32 R_0036eeb0[16] asm("D_0036eeb0") __attribute__((aligned(4))) = { 0x30252e41, 0x252f6432, 0x20643230, 0x30252e54, 0x43206432, 0x3230252e, 0x2e442064, 0x64323025, 0x252e4f20, 0x20643230, 0x30252e50, 0x206b6432, 0x30252e4d, 0xa6b6433, 0x0, 0x0 };
-extern const u32 R_0036eef0[11] asm("D_0036eef0") __attribute__((aligned(4))) = { 0x253a3450, 0x64252f64, 0x33502020, 0x2f64253a, 0x20206425, 0x3a504853, 0x252f6425, 0x57202064, 0x3a4b524f, 0x66322e25, 0xa2525 };
+extern const u32 R_0036eef0[11] asm("str_ppp_work_stats_fmt") __attribute__((aligned(4))) = { 0x253a3450, 0x64252f64, 0x33502020, 0x2f64253a, 0x20206425, 0x3a504853, 0x252f6425, 0x57202064, 0x3a4b524f, 0x66322e25, 0xa2525 };
 
 // 001e6188 (was src/anon/batch_w325.c)
 namespace n001e6188 {
 extern s32 ppp_perf_counters[8] asm("ppp_perf_counters");
 extern "C" s32 D_00352c40, D_01d9e6c4;
-extern "C" char D_01d9e5b0[], D_0036eef0[];
+extern "C" char D_01d9e5b0[], str_ppp_work_stats_fmt[];
 u64 fptodp(f32) asm("fptodp");
 // float_to_double
 s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z7sprintfjjjj");
@@ -3250,7 +3268,7 @@ char* pppPrintPerformance(void) {
     char* buf = D_01d9e5b0;
     s32* s = ppp_perf_counters;
     u64 d = fptodp((f32)D_01d9e6c4 / (f32)D_00352c40 * 100.0f);  // float_to_double
-    wsprintf_002fee78(buf, D_0036eef0, s[4], s[0], s[5], s[1], s[6], s[2], d);
+    wsprintf_002fee78(buf, str_ppp_work_stats_fmt, s[4], s[0], s[5], s[1], s[6], s[2], d);
     return buf;
 }
 }  // namespace n001e6188
@@ -3312,7 +3330,7 @@ extern f32 D_00352be0 asm("D_00352be0");
 extern PartLast1e6280 D_00354690 asm("D_00354690");
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
-extern char D_0036e9c0[] asm("D_0036e9c0");
+extern char str_assert_pmng_nonnull[] asm("str_assert_pmng_nonnull");
 extern char str_part_mng_c[] asm("str_part_mng_c");
 void printf(const char*, ...) asm("printf");
 void ppp_part_dec_timers(Part1e6280*) asm("ppp_part_dec_timers");
@@ -3346,7 +3364,7 @@ s32 pppPartCalc(Part1e6280* p, s32 force)
     s32 ret = 1;
     s32 stop;
     s32 same;
-    if (!p) ryjAssert1e6280(D_0036e9c0, str_part_mng_c, 2137);
+    if (!p) ryjAssert1e6280(str_assert_pmng_nonnull, str_part_mng_c, 2137);
     ppp_part_mng = p;
     ppp_part_dec_timers(p);
     if (!ppp_stop && !ppp_part_mng->stopA && !ppp_part_mng->stopB && !(p->flags & 8)) {
@@ -3527,7 +3545,7 @@ extern u8 D_00354650[] asm("D_00354650");
 extern s32 D_003591c8 asm("D_003591c8");
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
-extern char D_0036e9c0[] asm("D_0036e9c0");
+extern char str_assert_pmng_nonnull[] asm("str_assert_pmng_nonnull");
 extern char str_part_mng_c[] asm("str_part_mng_c");
 void printf(const char*, ...) asm("printf");
 void dpd_set_object_data(Part1e66e8*) asm("dpd_set_object_data");
@@ -3573,7 +3591,7 @@ s32 pppPartDraw(Part1e66e8* p)
     PartTime1e66e8* tt;
     PartTime1e66e8* t;
     PartTime1e66e8* tp;
-    if (!p) ryjAssert1e66e8(D_0036e9c0, str_part_mng_c, 2311);
+    if (!p) ryjAssert1e66e8(str_assert_pmng_nonnull, str_part_mng_c, 2311);
     ppp_part_mng = p;
     td = &p->tDraw;
     tt = &p->tTotal;
@@ -3737,7 +3755,7 @@ u8 pppDeleteMng(void* p) {  // alloc_336_align_171
 namespace n001e6c40 {
 // Assertion "pMng"-style failure prints the message and file/line, then breaks.
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
-extern char D_0036ef28[] asm("D_0036ef28");
+extern char str_assert_pdata_nonnull[] asm("str_assert_pdata_nonnull");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_part_mng_c[] asm("str_part_mng_c");
 u32 printf(const char*, ...) asm("printf");
@@ -3755,7 +3773,7 @@ s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) {
     m->field_a0 = 0;
     u32 r = pppGetPdata(p);
     if (!r) {
-        printf(str_ryj_assertion_failed, D_0036ef28);  // device_vprintf_va
+        printf(str_ryj_assertion_failed, str_assert_pdata_nonnull);  // device_vprintf_va
         printf(str_assert_file_line, str_part_mng_c, 2563);  // device_vprintf_va
         asm volatile("break");
         return 0;
@@ -3832,7 +3850,7 @@ void ppp_set_pause(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n001e6d28
 
 // .rodata 0x36ef28-0x36ef38 (strings the code reads as extern D_)
-extern const u32 R_0036ef28[4] asm("D_0036ef28") __attribute__((aligned(4))) = { 0x4c4c554e, 0x203d2120, 0x74616470, 0x61 };
+extern const u32 R_0036ef28[4] asm("str_assert_pdata_nonnull") __attribute__((aligned(4))) = { 0x4c4c554e, 0x203d2120, 0x74616470, 0x61 };
 
 // 001e6d38 (was src/anon/batch_w110.cpp)
 namespace n001e6d38 {
@@ -4238,6 +4256,8 @@ void func_001e7648(void) {}
 
 // 001e7650 (was src/anon/auto200_999.cpp)
 namespace n001e7650 {
+// Sets up a particle heap in memory `a1` of size `a2`: one free block at the start and
+// an end marker block 16 bytes before the end.
 /*TARGET 001e7650*/
 void pppCreateHeap(u32 a0, u32 a1, u32 a2) asm("_Z13pppCreateHeapjjj");
 void pppCreateHeap(u32 a0, u32 a1, u32 a2) {
@@ -4319,6 +4339,8 @@ void* w2381_pppAlloc(W2381Heap* h, s32 size)
 
 // 001e7798 (was src/anon/batch_w328.c)
 namespace n001e7798 {
+// Frees a block from a particle heap: marks it free, lowers the used total and merges it
+// with free neighbor blocks.
 /*TARGET 001e7798*/
 void pppFree(u32* h, u32 q) asm("pppFree");
 void pppFree(u32* h, u32 q) {  // heap_free
@@ -4442,7 +4464,7 @@ namespace n001e7a98 {
 // 0x002881c0: definition moved into src/anon/unit_002880b8.cpp
 
 s32 printf(const char*, ...) asm("printf");
-extern "C" char D_0036ef58[], D_0036ef70[], D_0036ef98[], D_0036ef88[];
+extern "C" char str_ppp_part_assert_fmt[], str_assert_apobj_align16[], str_ppp_part_file_line_fmt[], str_ppppart_c[];
 extern void* ppp_data_header asm("ppp_data_header");
 struct W268Item;
 struct W268Desc { u8 pad[0x20]; s32* tbl; s16 pri; s16 idx; };
@@ -4453,8 +4475,8 @@ W268Item* pppAlloc(void*, s32*) asm("pppAlloc");
 // alloc_aligned16
 void ppp_item_run_add_handlers(W268Item*) asm("ppp_item_run_add_handlers");
 static inline void assert_fail_1e7a98(const char* e, const char* f, s32 l) {
-    printf(D_0036ef58, e);  // device_vprintf_va
-    printf(D_0036ef98, f, l);  // device_vprintf_va
+    printf(str_ppp_part_assert_fmt, e);  // device_vprintf_va
+    printf(str_ppp_part_file_line_fmt, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 // Creates a particle object for `own` from the manager `mgr`: allocates it and adds its
@@ -4464,7 +4486,7 @@ W268Item* pppCreatePObject(W268Mgr* mgr, W268Owner* own) asm("pppCreatePObject")
 W268Item* pppCreatePObject(W268Mgr* mgr, W268Owner* own) {
     W268Desc* d = own->desc;
     W268Item* it = pppAlloc(ppp_data_header, &d->tbl[d->idx]);  // alloc_aligned16
-    if ((u32)it & 0xf) assert_fail_1e7a98(D_0036ef70, D_0036ef88, 222);
+    if ((u32)it & 0xf) assert_fail_1e7a98(str_assert_apobj_align16, str_ppppart_c, 222);
     it->f0c = 0;
     it->b9c = 1;
     it->f90 = 0;
@@ -4555,10 +4577,10 @@ void ppp_part_mng_free_all(u8* p) {
 
 // .rodata 0x36ef40-0x36efb0 (strings the code reads as extern D_)
 extern const u32 R_0036ef40[6] asm("str_ppp_alloc_error_fmt") __attribute__((aligned(4))) = { 0x41707070, 0x636f6c6c, 0x72726520, 0x7320726f, 0x3d657a69, 0xa6425 };
-extern const u32 R_0036ef58[6] asm("D_0036ef58") __attribute__((aligned(4))) = { 0x65737341, 0x6f697472, 0x6166206e, 0x64656c69, 0x7325203a, 0xa };
-extern const u32 R_0036ef70[6] asm("D_0036ef70") __attribute__((aligned(4))) = { 0x6e692828, 0x70612974, 0x206a626f, 0x78302026, 0x3d202966, 0x30203d };
-extern const u32 R_0036ef88[4] asm("D_0036ef88") __attribute__((aligned(4))) = { 0x50707070, 0x2e747261, 0x63, 0x0 };
-extern const u32 R_0036ef98[6] asm("D_0036ef98") __attribute__((aligned(4))) = { 0x46202020, 0x20656c69, 0x202c7325, 0x656e694c, 0xa752520, 0x0 };
+extern const u32 R_0036ef58[6] asm("str_ppp_part_assert_fmt") __attribute__((aligned(4))) = { 0x65737341, 0x6f697472, 0x6166206e, 0x64656c69, 0x7325203a, 0xa };
+extern const u32 R_0036ef70[6] asm("str_assert_apobj_align16") __attribute__((aligned(4))) = { 0x6e692828, 0x70612974, 0x206a626f, 0x78302026, 0x3d202966, 0x30203d };
+extern const u32 R_0036ef88[4] asm("str_ppppart_c") __attribute__((aligned(4))) = { 0x50707070, 0x2e747261, 0x63, 0x0 };
+extern const u32 R_0036ef98[6] asm("str_ppp_part_file_line_fmt") __attribute__((aligned(4))) = { 0x46202020, 0x20656c69, 0x202c7325, 0x656e694c, 0xa752520, 0x0 };
 
 // 001e7d20 (was src/anon/batch_w60.cpp)
 namespace n001e7d20 {

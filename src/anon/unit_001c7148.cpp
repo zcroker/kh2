@@ -167,6 +167,9 @@ void collision_to_map_from_obj(void*) asm("collision_to_map_from_obj");
 void YS__PRIZEEFFECT__tick_timer(void*) asm("YS__PRIZEEFFECT__tick_timer");
 void YS__PRIZEEFFECT__PhaseMove_thunk(void) asm("YS__PRIZEEFFECT__PhaseMove_thunk");
 extern u64 D_01d49940 asm("D_01d49940");
+// Prize effect move phase: fades it in over the first 12 frames; after that, every 30
+// frames (when `flag` is set) checks map collision and may switch phase, and calls the
+// owner's move handler. Then ticks the timer.
 void YS__PRIZEEFFECT__phase_move(u8* self, u8 flag) asm("YS__PRIZEEFFECT__phase_move");
 void YS__PRIZEEFFECT__phase_move(u8* self, u8 flag)
 {

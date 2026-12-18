@@ -707,11 +707,16 @@ class_type_info_vtable	00367818	sure: vtable: dtor __class_type_info__dtor (slot
 std_bad_typeid_vtable	00367848	sure: vtable: dtor std__bad_typeid__dtor (slot 0); 10 uses
 std_bad_cast_vtable	00367860	sure: vtable: dtor std__bad_cast__dtor (slot 0); 10 uses
 std_bad_exception_vtable	003678f8	sure: vtable: dtor std__bad_exception__dtor (slot 0); 10 uses
+str_ovl_shop_x	00369f50	retail ELF string 'ovl_shop.x' at the label (string start); used as the string in batch_w66
 str_bgm_music118_vsb	0036ac80	retail ELF string "bgm/music118.vsb"; dk__BGM__transferWaveFile YS_FILE_GetSize(X) / YS__FILE__ReadBack(X, buf)
 str_field2d_zz0command_fmt	0036acb0	retail ELF string "field2d/%s/zz0command.2dd" (extern char array, field 2D command file format)
 str_field2d_command_fmt	0036acd0	retail ELF string "field2d/%s/%s%1dcommand.2dd"
+str_map_path_fmt	0036afb8	retail ELF string 'map/%s/%s.map' at the label (string start); used as the string in tiny_auto80_solver
 str_cdrom0_root	0036b600	retail ELF string "cdrom0:\\"
 str_obj_mdlx_fmt	0036c440	retail ELF string "obj/%s.mdlx"
+str_obj_a_ext_fmt	0036c450	retail ELF string 'obj/%s.a.%s' at the label (string start); used as the string in unit_0016e8f8
+str_obj_path_fmt	0036c460	retail ELF string 'obj/%s' at the label (string start); used as the string in unit_0016e8f8
+str_memo_mset_suffix	0036c468	retail ELF string '_MEMO.mset' at the label (string start); used as the string in unit_0016e8f8
 str_obj_memo_mset_fmt	0036c478	retail ELF string "obj/%s_MEMO.mset"
 str_tag_dsa	0036c600	retail ELF string "dsa" (yasui/libys/progress.cpp: extern const s8 X[8] = "dsa"); YS__PROGRESS__Read: worldpoint_set_table(bar_find_named(bar, 2, TAG(X))->data)
 str_tag_wldf	0036c608	retail ELF string "wldf" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
@@ -750,7 +755,17 @@ str_tag_magc	0036cff8	retail ELF string "magc" at the label (4-char bar entry ta
 str_tag_vbrt	0036d000	retail ELF string "vbrt" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_fmlv	0036d008	retail ELF string "fmlv" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_stop	0036d010	retail ELF string "stop" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_00common_bdx	0036d050	retail ELF string '00common.bdx' at the label (string start); used as the string in unit_00195d00
+str_00worldpoint_bin	0036d060	retail ELF string '00worldpoint.bin' at the label (string start); used as the string in unit_00195d00
 ys_item_magic_to_item	0036d468	sure: YS::ITEM::MagicToItem returns D_0036d468[a0]
+str_kh2_idx_path	0036d7e0	retail ELF string '\\KH2.IDX;1' at the label (string start); used as the string in unit_001ada38
+str_kh2_img_path	0036d7f0	retail ELF string '\\KH2.IMG;1' at the label (string start); used as the string in unit_001ada38
+str_ovl_idx_path	0036d800	retail ELF string '\\OVL.IDX;1' at the label (string start); used as the string in unit_001ada38
+str_ovl_img_path	0036d810	retail ELF string '\\OVL.IMG;1' at the label (string start); used as the string in unit_001ada38
+str_idx_name_fmt	0036d820	retail ELF string '000%s.idx' at the label (string start); used as the string in unit_001ada38
+str_000gumi_idx	0036d830	retail ELF string '000gumi.idx' at the label (string start); used as the string in auto80_199_queue_decls, unit_001ada38
+str_12soundinfo_bar	0036d860	retail ELF string '12soundinfo.bar' at the label (string start); used as the string in unit_001ada38
+str_obj_gameover_mset	0036d870	retail ELF string 'obj/GAMEOVER.mset' at the label (string start); used as the string in unit_001ada38
 str_voice_battle_vsb_fmt	0036d940	retail ELF string "voice/%s/battle/%s%d_%s.vsb"
 str_itempic_imd_fmt	0036d9a8	retail ELF string "itempic/item-%03d.imd"
 str_tag_dead	0036da70	retail ELF string "dead" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
@@ -758,6 +773,7 @@ str_tag_comb	0036da78	retail ELF string "comb" at the label (4-char bar entry ta
 str_tag_gage	0036da80	retail ELF string "gage" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_comd	0036da98	retail ELF string "comd" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_msn_bar_fmt	0036dbf0	retail ELF string "msn/%s/%s.bar"
+str_appear_area_start	0036e068	retail ELF string 'appear_area_start' at the label (string start); used as the string in batch_wcx
 ys_prize_effect_params	0036e228	YS::PRIZE_CA (unit_001cc048): extern f32[], comment "prize effect parameters ([1]: height above the ground)"
 str_tag_plyr	0036e2c0	retail ELF string "plyr" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_fmab	0036e2c8	retail ELF string "fmab" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
@@ -767,19 +783,96 @@ str_tag_sstm	0036e2e0	retail ELF string "sstm" at the label (4-char bar entry ta
 ys_limit_filename_fmt	0036e448	retail ELF string "limit/%s/%s"; YS__LIMIT_TABLE__get_filename sprintf format
 str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; printf'd by ryj_assert_fail_msg, pppLoopEnd
 str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978
+str_assert_pmng_nonnull	0036e9c0	retail ELF string 'pMng != NULL' at the label (string start); used as the string in unit_001e0cb8
 str_part_mng_c	0036e9d0	sure: rodata "partMng.c": file name passed to the ryj assert helper in ppp part code
+str_assert_texnormal_start_le_texp	0036e9e0	retail ELF string 'TEXNORMAL_START <= (shTexpOld + shTexpDif)' at the label (string start); used as the string in unit_001e0cb8
+str_assert_texp_lt_clutcommon_start	0036ea10	retail ELF string '(shTexpOld + shTexpDif) < CLUTCOMMON_START' at the label (string start); used as the string in unit_001e0cb8
+str_assert_clutnormal_start_le_clutp	0036ea40	retail ELF string 'CLUTNORMAL_START <= (shClutpOld + shClutpDif)' at the label (string start); used as the string in unit_001e0cb8
+str_assert_clutp_lt_clut_end	0036ea70	retail ELF string '(shClutpOld + shClutpDif) < CLUT_END' at the label (string start); used as the string in unit_001e0cb8
+str_false	0036ea98	retail ELF string 'FALSE' at the label (string start); used as the string in unit_001e0cb8
+str_unknown_ptype	0036eaa0	retail ELF string 'unknown ptype.' at the label (string start); used as the string in unit_001e0cb8
+str_assert_mintexvram_ge_start	0036eb60	retail ELF string 'TIMPOS_TEXNORMAL_START <= pHeadEtc->nMinTexVram' at the label (string start); used as the string in unit_001e0cb8
+str_assert_minclutvram_ge_start	0036eb90	retail ELF string 'TIMPOS_CLUTNORMAL_START <= pHeadEtc->nMinClutVram' at the label (string start); used as the string in unit_001e0cb8
+str_assert_maxclutvram_le_clut_end	0036ebc8	retail ELF string 'pHeadEtc->nMaxClutVram <= CLUT_END' at the label (string start); used as the string in unit_001e0cb8
+str_assert_ntexvramblock_le_max	0036ebf0	retail ELF string 'nTexVramBlock <= TEXNORMAL_BLOCK_NUM' at the label (string start); used as the string in unit_001e0cb8
+str_assert_nclutvramblock_le_max	0036ec18	retail ELF string 'nClutVramBlock <= CLUTNORMAL_BLOCK_NUM' at the label (string start); used as the string in unit_001e0cb8
+str_assert_pchbuf_align16	0036ec40	retail ELF string '0 == (int)pchBuf % 16' at the label (string start); used as the string in batch_w78, unit_001e0cb8
+str_assert_nidx_lt_petc_useid_len	0036ec58	retail ELF string 'nIdx < PETC_USEID_LEN' at the label (string start); used as the string in unit_001e0cb8
+str_assert_nidx_nonneg	0036ec70	retail ELF string '0 <= nIdx' at the label (string start); used as the string in unit_001e0cb8
+str_assert_shpno_lt_max	0036ec80	retail ELF string 'nShpNo < MAX_SHP' at the label (string start); used as the string in unit_001e0cb8
+str_shape_data_over	0036ec98	retail ELF string 'shape data is over!' at the label (string start); used as the string in unit_001e0cb8
+str_assert_rsdno_lt_max	0036ecb0	retail ELF string 'shRsdNo < MAX_RSD' at the label (string start); used as the string in unit_001e0cb8
+str_rsd_data_over	0036ecc8	retail ELF string 'rsd data is over!' at the label (string start); used as the string in unit_001e0cb8
+str_assert_vsfno_lt_max	0036ece0	retail ELF string 'vsfno < MAX_VSF' at the label (string start); used as the string in unit_001e0cb8
+str_vsf_data_over	0036ecf0	retail ELF string 'vsf data is over!' at the label (string start); used as the string in unit_001e0cb8
+str_assert_model_align16	0036ed10	retail ELF string '0 == (int)model % 16' at the label (string start); used as the string in unit_001e0cb8
+str_assert_pchdpddata_nonnull	0036ed60	retail ELF string 'NULL != pchDpdData' at the label (string start); used as the string in batch_w78, unit_001e0cb8
+str_assert_pchdpddata_align16	0036ed78	retail ELF string '0 == (int)pchDpdData % 16' at the label (string start); used as the string in unit_001e0cb8
+str_assert_pchpdata_align16	0036ed98	retail ELF string '0 == (int)pchPdata % 16' at the label (string start); used as the string in unit_001e0cb8
+str_assert_ptex_nonnull	0036edb0	retail ELF string 'NULL != pTex' at the label (string start); used as the string in unit_001e0cb8
+str_assert_clutcommon_start_le_cltdbp	0036edc0	retail ELF string 'CLUTCOMMON_START <= shCltDbp' at the label (string start); used as the string in unit_001e0cb8
+str_assert_cltdbp_end_le_clut_end	0036ede0	retail ELF string 'shCltDbp+pTex->shCltVramSize <= CLUT_END' at the label (string start); used as the string in unit_001e0cb8
+str_assert_nblockmax_le_block_max	0036ee10	retail ELF string 'nBlockMax <= BLOCK_MAX' at the label (string start); used as the string in unit_001e0cb8
+str_assert_pchdpd_nonnull	0036ee28	retail ELF string 'NULL != pchDpd' at the label (string start); used as the string in unit_001e0cb8
+str_assert_nparid_range	0036ee38	retail ELF string '0 <= nParId && nParId < 64' at the label (string start); used as the string in unit_001e0cb8
+str_assert_vcache_block_lt_block_max	0036ee58	retail ELF string '(pVcache->chBlockStart+j) < BLOCK_MAX' at the label (string start); used as the string in unit_001e0cb8
+str_not_find_vramcache	0036ee80	retail ELF string 'Not find VRAMCACHE!' at the label (string start); used as the string in unit_001e0cb8
+str_assert_nstartblock_nonneg	0036ee98	retail ELF string '0 <= nStartBlock' at the label (string start); used as the string in unit_001e0cb8
+str_ppp_work_stats_fmt	0036eef0	retail ELF string 'P4:%d/%d  P3:%d/%d  SHP:%d/%d  WORK:%.2f%%\n' at the label (string start); used as the string in unit_001e0cb8
+str_assert_pdata_nonnull	0036ef28	retail ELF string 'NULL != pdata' at the label (string start); used as the string in unit_001e0cb8
 str_ppp_alloc_error_fmt	0036ef40	retail string "pppAlloc error size=%d\n" (unit_001e0cb8 comment and R_ word dump); printf(X, size)
+str_ppp_part_assert_fmt	0036ef58	retail ELF string 'Assertion failed: %s\n' at the label (string start); used as the string in unit_001e0cb8, unit_001e8ac8
+str_assert_apobj_align16	0036ef70	retail ELF string '((int)apobj & 0xf) == 0' at the label (string start); used as the string in unit_001e0cb8
+str_ppppart_c	0036ef88	retail ELF string 'pppPart.c' at the label (string start); used as the string in unit_001e0cb8, unit_001e8ac8
+str_ppp_part_file_line_fmt	0036ef98	retail ELF string '   File %s, Line %u\n' at the label (string start); used as the string in unit_001e0cb8, unit_001e8ac8
+str_assert_pdv_nonnull	0036efb8	retail ELF string 'pdv != NULL' at the label (string start); used as the string in unit_001e8ac8
+str_assert_mng_nonnull	0036efc8	retail ELF string 'mng != NULL' at the label (string start); used as the string in unit_001e8ac8
 str_ppp_ryj_draw_shipoly_bone_c	00370398	retail ELF string "ryjProg/pppRyjDrawShipolyBone.c"; file argument of ppp_assert_fail(cond, X, line)
 str_ppp_ryj_mega_birth_c	003704e8	retail ELF string "ryjProg/pppRyjMegaBirth.c" (assert file name)
+str_oef2_texture_load_error	00370720	retail ELF string '\n\top_oef2_texture_load\tdata error\n' at the label (string start); used as the string in unit_0020e490
+str_oef2_clut_load_error	00370748	retail ELF string '\n\top_oef2_clut_load\tdata error\n' at the label (string start); used as the string in unit_0020e490
+str_model_packet_over_fmt	003707d0	retail ELF string 'MODEL: PACKET OVER! size:%d\n' at the label (string start); used as the string in unit_0020f118
+str_shape_assert_fmt	00370aa0	retail ELF string 'Assertion failed: %s\n' at the label (string start); used as the string in unit_0021aee8
+str_assert_sh_counter_le_max_shp_sprite	00370ab8	retail ELF string 'sh->counter <= MAX_SHP_SPRITE' at the label (string start); used as the string in unit_0021aee8
 str_draw_shape_c	00370ad8	retail ELF string "draw/shape.c" (assert file name)
+str_shape_file_line_fmt	00370ae8	retail ELF string '   File %s, Line %u\n' at the label (string start); used as the string in unit_0021aee8
+str_ppp_assertion_failed_fmt	00370bd8	retail ELF string 'pppAssertion failed: %s\n' at the label (string start); used as the string in unit_00222aa8
+str_ppp_assert_file_line_fmt	00370bf8	retail ELF string '   File %s, Line %u\n' at the label (string start); used as the string in unit_00222aa8
+str_matrix_print_fmt	00370c20	retail ELF string '%s =\n{ %f %f %f %f }\n{ %f %f %f %f }\n{ %f %f %f %f }\n{ %f %f %f % at the label (string start); used as the string in unit_00222aa8
+str_fvec4_print_fmt	00370c68	retail ELF string '%s = ( %f %f %f %f )\n' at the label (string start); used as the string in unit_00222aa8
+str_ivec4_print_fmt	00370c80	retail ELF string '%s = ( %d %d %d %d )\n' at the label (string start); used as the string in unit_00222aa8
+str_mg_lm_mu_2ld_fmt	00371138	retail ELF string 'file/%s/mg_lm_mu.2ld' at the label (string start); used as the string in tiny_auto80, tiny_auto80_solver
+str_zmovie_pss_fmt	00371150	retail ELF string 'zmovie/%s/%s.pss' at the label (string start); used as the string in batch_wcx2
+str_event_effect_dir	003711e8	retail ELF string 'event/effect/' at the label (string start); used as the string in batch_w39, unit_0022d358
+str_pax_ext	003711f8	retail ELF string '.pax' at the label (string start); used as the string in batch_w39, unit_0022d358
 sa_event_voice_dir_fmt	003712d8	retail ELF string "voice/%s/event/"; sa__EVENT__getAudioFileName sprintf format
 sa_event_vag_ext	003712e8	retail ELF string ".vag"; sa__EVENT__getAudioFileName strcat suffix
+str_tt_event_618	003712f0	retail ELF string 'tt_event_618' at the label (string start); used as the string in unit_00231500
+str_voice_tt_titlel_fmt	00371300	retail ELF string 'voice/%s/event/tt_titleL' at the label (string start); used as the string in batch_w78, unit_00231500
+str_voice_tt_titler_fmt	00371320	retail ELF string 'voice/%s/event/tt_titleR' at the label (string start); used as the string in batch_w78, unit_00231500
+str_se_seb_fmt	00371340	retail ELF string 'se%03d.seb' at the label (string start); used as the string in unit_00231500
+str_se_path_fmt	00371350	retail ELF string 'se/%s' at the label (string start); used as the string in unit_00231500
+str_wave_wd_fmt	00371358	retail ELF string 'wave%04d.wd' at the label (string start); used as the string in unit_00231500
+str_anm_dir	00371370	retail ELF string 'anm/' at the label (string start); used as the string in unit_00232f08
+str_anb_ext	00371380	retail ELF string '.anb' at the label (string start); used as the string in unit_00232f08
+str_save_name_fm_wild_fmt	00371658	retail ELF string '%s%s-%s%sFM-*' at the label (string start); used as the string in unit_0023f5b8
+str_save_name_fm_sys_fmt	00371668	retail ELF string '%s%s-%s%sFM-SYS' at the label (string start); used as the string in unit_0023f5b8
+str_save_name_fm_num_fmt	00371680	retail ELF string '%s%s-%s%sFM-%02d' at the label (string start); used as the string in unit_0023f5b8
 submenu_table	00371840	submenu_find_entry_by_id: loops X[i].id >= 0 and returns &X[i] when id matches (comment "12-byte entry of the sub-menu table")
+str_time_mmssff_fmt	00372140	retail ELF string '%02d\'%02d"%02d' at the label (string start); used as the string in batch_wcx2, unit_0024cda8
 camp_menu_pause_sound_list	003726c8	unit_002530c8 func_002535d0: "Returns the pause sound mode for camp menu a: 2 if the menu is in the X list"; s8 list ended by negative
 simple_stat_table	00374050	comment "Tz::SimpleStat table at D_00374050 (6-byte entries, indexed by D_0035f24c)"; func_0028da70(simple_stat_sprite, X[simple_stat_index].v)
+str_gumibattle_advice_imz_fmt	003740c8	retail ELF string 'gumibattle/advice/%s/advice_%03d.imz' at the label (string start); used as the string in tiny_wrappers_more80_reloc, unit_0027f2b0
+str_bar_lang_fmt	00374270	retail ELF string '%s_%c.bar' at the label (string start); used as the string in unit_00283eb8
 cm_tutorial_table	003742c8	Tz::CmTutorial: table of tutorial entries ended by id 0; GetDrawList filters X[i].type == type; Ctrl / CreateGra / next_page compare X[list[cur]].g and read X[...].idx for the text
+str_vagstream_end_piano_vas	00374348	retail ELF string 'vagstream/End_Piano.vas' at the label (string start); used as the string in auto80_199_queue_decls, unit_00284220
 tr_cy_2ld_filename_fmt	003743f8	retail ELF string "file/%s/tr_cy.2ld"
+str_itempic_item_imd_fmt	00374578	retail ELF string 'itempic/item-%03d.imd' at the label (string start); used as the string in unit_00292e60
 debug_frame_prefix_fmt	00374dd8	vsb_owner1025_O0.cpp: const char X[] = "\x1b[44m%06d:\x1b[0m" (shared .rodata string), printf(X, main_frame_counter) before debug messages
+str_se_se000_seb	00374f30	retail ELF string 'se/se000.seb' at the label (string start); used as the string in unit_002b9ab8
+str_se_se999_seb	00374f40	retail ELF string 'se/se999.seb' at the label (string start); used as the string in unit_002b9ab8
+str_se_wave0000_wd	00374f50	retail ELF string 'se/wave0000.wd' at the label (string start); used as the string in unit_002b9ab8
+str_se_wave0001_wd	00374f60	retail ELF string 'se/wave0001.wd' at the label (string start); used as the string in unit_002b9ab8
 sound_seb_filename_fmt	00374f70	retail ELF string "se/se%03d.seb"; sound_get_seb_filename sprintf format
 sound_wave_filename_fmt	00374f80	retail ELF string "se/wave%04d.wd"; sound_get_wave_filename sprintf format
 bgm_music_path_fmt	00374fa8	contents: "bgm/music%03d.bgm"; 0x2bd260 sprintf(bgm_music_path_buf, X, n). Was registered as func_00374fa8
@@ -787,6 +880,12 @@ bgm_wave_path_fmt	00374fc0	contents: "bgm/wave%04d.wd" (string after bgm_music_p
 str_libretto_wm_bar_fmt	00374fe8	retail ELF string "libretto/%s/wm%d.bar"; unit_002be020 sprintf(p + 16, X, s, p[0])
 worldmap_pack_path	003753e0	contents: "npack/worldobj.bar"; worldmap__Manager__readPack passes it to YS__CACHE_BUFF__ReadRequestPack. Was registered as func_003753e0
 wm_ws_path_fmt	00375400	contents: "file/%s/wm_ws.2ld"; 0x2beb90 sprintf(wm_ws_path_buf, X, region_data_language). Was registered as func_00375400
+str_minigame_bar_fmt	00375958	retail ELF string 'minigame/%s.bar' at the label (string start); used as the string in tiny_wrappers_more80_reloc
+str_ovl_movie_x	00376210	retail ELF string 'ovl_movie.x' at the label (string start); used as the string in tiny_auto80_solver
+str_rom0_romver	003762c8	retail ELF string 'rom0:ROMVER' at the label (string start); used as the string in batch_w3932, sdk_w1259
+str_cdcbfunc_debug_fmt	00376b48	retail ELF string 'sceCdCbfunc= %d sceCdCbfunc_num= %d\n' at the label (string start); used as the string in libcdvd_002f6698
+str_cd_callback_thread	00376b70	retail ELF string 'SceCdCallbackThread' at the label (string start); used as the string in sdk_w1259
+str_cdchgsys_illegal_call	00376da0	retail ELF string 'sceCdChgSys: Illegal_function_call\n' at the label (string start); used as the string in tiny_jal_wrappers_reloc
 rem_pio2f_two_over_pi	003772b0	fdlibm __ieee754_rem_pio2f (batch_wcx2.cpp): comment "two_over_pi is D_003772b0"
 rem_pio2f_npio2_hw	003775c8	fdlibm __ieee754_rem_pio2f (batch_wcx2.cpp): comment "npio2_hw is D_003775c8"; extern const s32 table read by the rem_pio2f port
 str_libkernl_internal_error	00377e28	sdk libkernl_00306058.c: comment "## internel error in libkernl.a!\n" (retail string)

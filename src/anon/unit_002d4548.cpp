@@ -925,6 +925,9 @@ extern Mg5748* ti_mini_game_current asm("ti_mini_game_current");
 void Ti__MGOarashiPo__combine(void*) asm("Ti__MGOarashiPo__combine");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void Ti__MGOarashiPiglet__game_end(s32) asm("Ti__MGOarashiPiglet__game_end");
+// Hundred Acre Wood Oarashi minigame player message: 0x1f0 combines the pot and restarts
+// the link and self effects; 0x1f1 sends signal 21 and ends Piglet's game; 0x242/0x243
+// trigger the tornado.
 /*TARGET 002d5748*/
 void Ti__MGOarashiPlayer___OVR_exec_command_player(Act5748* self, u16* msg) asm("Ti__MGOarashiPlayer___OVR_exec_command_player");
 void Ti__MGOarashiPlayer___OVR_exec_command_player(Act5748* self, u16* msg)
@@ -1356,6 +1359,9 @@ QV1337* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 QM1337* Ti__MGOarashi__pre_camera_matrix(u8*) asm("Ti__MGOarashi__pre_camera_matrix");
 QM1337* Ti__MGOarashi__camera_matrix(u8*) asm("Ti__MGOarashi__camera_matrix");
 void YS__OBJ__set_wish_dir(void*, QV1337*) asm("YS__OBJ__set_wish_dir");
+// Oarashi minigame honey pot before update: when free it is kept in the camera's plane
+// (z flattened) as the camera moves, facing its move direction; when attached it is
+// flagged as held.
 /*TARGET 002d5f48*/
 void Ti__MGOarashiPo___OVR_pre_exec(u8* self) asm("Ti__MGOarashiPo___OVR_pre_exec");
 void Ti__MGOarashiPo___OVR_pre_exec(u8* self) {

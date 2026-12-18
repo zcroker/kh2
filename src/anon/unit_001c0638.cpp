@@ -584,6 +584,9 @@ static inline u8 busy2(u8* p) {
 #define owner ((u8*)own)
 #define P ((YsObjU1c0*)self)
 #define O ((YsObjU1c0*)own)
+// Attaches object `self` to parent `own` with arguments `a` and flags `b`: detaches it
+// first, zeroes its local position (and rotation unless flag 2), adds it to the parent's
+// child list and shares the link id. Returns its attach data.
 u8* YS__OBJ__attach(u32 self, u32 own, u32 a, u32 b) asm("_Z15YS__OBJ__attachjjjj");
 u8* YS__OBJ__attach(u32 self, u32 own, u32 a, u32 b) {
     if (func_001c0cd8(p)) func_001c0e60(p);

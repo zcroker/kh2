@@ -463,6 +463,9 @@ struct JumpParam82 { u8 pad_0x0[4]; f32 field_4; f32 field_8; };
 JumpParam82* to_1ce2a0_index_minus1(s32) asm("to_1ce2a0_index_minus1");  // to_1ce2a0_index_minus1
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Party member high jump: reads the High Jump ability level of the object's owner; at
+// level 1-4 it needs flag 2. Uses the table entry for that level to set jump height and
+// speed, plays motion 202 and starts the jump.
 void YS__ACTION_JUMP__party_jump(u8* a0, u8* a1_)
 {
     YsObj17c400* a1 = (YsObj17c400*)a1_;

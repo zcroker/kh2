@@ -264,6 +264,9 @@ struct Lst { u8 p0[8]; s32 n; };
 extern u32* jm_new_info_flags asm("jm_new_info_flags");
 u32* func_002a9d68(void) asm("func_002a9d68");
 Lst* func_00294000(s32) asm("func_00294000");
+// Jiminy's Journal: returns 1 if character `id` is flagged and seen (or not flagged),
+// checked against the history bits. With `id` < 0 returns 1 only if every flagged
+// character has been seen.
 s32 Tz__JmNewInfo__isCharaHist(s32 id) asm("Tz__JmNewInfo__isCharaHist");
 s32 Tz__JmNewInfo__isCharaHist(s32 id)
 {
@@ -335,6 +338,9 @@ JmSram* func_002a9d68(void) asm("func_002a9d68");
 s32 Tz__JmNewInfo__isCharaHist(s32) asm("Tz__JmNewInfo__isCharaHist");
 u8* func_00294000(s32) asm("func_00294000");
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
+// Jiminy's Journal: returns 1 if every flagged character entry of world `id` has been
+// seen (its history bit is set); 0 if one is missing. With `id` < 0 it checks all
+// characters.
 s32 Tz__JmNewInfo__isWorldCharaHist(s32 id) asm("Tz__JmNewInfo__isWorldCharaHist");
 s32 Tz__JmNewInfo__isWorldCharaHist(s32 id)
 {
@@ -420,6 +426,8 @@ namespace n002aa378 {
 JmSram* func_002a9d68(void) asm("func_002a9d68");
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 static inline u32 Bit(u32* a, u32 i) { return a[i >> 5] & (1 << (i & 31)); }
+// Jiminy's Journal: returns whether Ansem report `id` is flagged and seen. With `id` < 0
+// returns 1 only if all 13 flagged reports are seen.
 s32 Tz__JmNewInfo__isAnsemHist(s32 id) asm("Tz__JmNewInfo__isAnsemHist");
 s32 Tz__JmNewInfo__isAnsemHist(s32 id)
 {
@@ -501,6 +509,8 @@ namespace n002aa5b8 {
 struct E2aa5b8 { s8 key; u8 pad[11]; };
 struct T2aa5b8 { u8 pad[8]; s32 n; u8 pad2[4]; E2aa5b8 e[1]; };
 T2aa5b8* func_00294000_2aa5b8(s32) asm("func_00294000");
+// Jiminy's Journal: in the album table, finds the entry index of `nth` within the run of
+// rows with world key `key`. Returns the index in that world, or -1.
 s32 Tz__JmNewInfo__GetAlbumWorldIdx(s32 key, s32 nth) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
 s32 Tz__JmNewInfo__GetAlbumWorldIdx(s32 key, s32 nth)
 {
@@ -535,6 +545,8 @@ struct T2aa668 { u8 pad[8]; s32 n; };
 T2aa668* func_00294000_2aa668(s32) asm("func_00294000");
 s32 func_002aa5b8_2aa668(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
 extern JmSram* D_0035f610_2aa668 asm("jm_new_info_flags");
+// Jiminy's Journal: returns whether album entry `nth` of world `key` has its "new" bit
+// set. With `nth` < 0 returns 1 if any entry of that world is new.
 s32 Tz__JmNewInfo__isAlbumNew(s32 key, s32 nth) asm("Tz__JmNewInfo__isAlbumNew");
 s32 Tz__JmNewInfo__isAlbumNew(s32 key, s32 nth)
 {
@@ -1050,6 +1062,9 @@ JmSram* func_002a9d68(void) asm("func_002a9d68");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 void* Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 s32 func_002954e0(void*) asm("func_002954e0");
+// Jiminy's Journal: for every treasure in the table that is tied to a progress flag
+// which is set, and whose world is open in the Journal, sets its "new" bit if it has not
+// been seen.
 void Tz__JmNewInfo__CheckTreasure(void) asm("Tz__JmNewInfo__CheckTreasure");
 void Tz__JmNewInfo__CheckTreasure(void) {
     u32* bits = func_002a9d68()->bits_ec;
@@ -1176,6 +1191,8 @@ W1799E* YS__TREASURE__TABLE__Each(W1799E*) asm("YS__TREASURE__TABLE__Each");
 s32 func_002a43b0(W1799E*) asm("func_002a43b0");
 JmSram* func_002a9d68() asm("func_002a9d68");
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
+// Jiminy's Journal: for every map (navi) treasure that has been found and is not seen,
+// sets its "new" bit.
 void Tz__JmNewInfo__CheckNavi(void) asm("Tz__JmNewInfo__CheckNavi");
 void Tz__JmNewInfo__CheckNavi(void) {
     W1799E* p = 0;
@@ -1235,6 +1252,8 @@ extern JmSram* D_0035f610_2ab9c8 asm("jm_new_info_flags");
 u8* func_001a82b0_2ab9c8(u8*) asm("YS__TREASURE__TABLE__Each");
 u8* func_001a80c8_2ab9c8(u16) asm("YS__ITEM_TABLE__Get");
 s32 func_002764b0_2ab9c8(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
+// Jiminy's Journal: returns 1 if every flagged map (navi) treasure of world `key` (all
+// worlds if negative) has been seen; 0 if one is missing.
 s32 Tz__JmNewInfo__isNaviHist(s32 key) asm("Tz__JmNewInfo__isNaviHist");
 s32 Tz__JmNewInfo__isNaviHist(s32 key)
 {
@@ -1267,6 +1286,7 @@ extern JmSram* D_0035f610_2abac8 asm("jm_new_info_flags");
 u8* func_001a82b0_2abac8(u8*) asm("YS__TREASURE__TABLE__Each");
 u8* func_001a80c8_2abac8(u16) asm("YS__ITEM_TABLE__Get");
 s32 func_002764b0_2abac8(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
+// Jiminy's Journal: marks as seen every flagged map (navi) treasure of world `key`.
 void Tz__JmNewInfo__SetNaviFlg(s32 key) asm("Tz__JmNewInfo__SetNaviFlg");
 void Tz__JmNewInfo__SetNaviFlg(s32 key)
 {
@@ -1328,6 +1348,8 @@ inline static s32 chk2(u32 *b, u32 n)
 {
   return (b[n >> 5] & (1 << (n & 31))) != 0;
 }
+// Jiminy's Journal: returns whether synthesis entry `n` has its "new" mark. With `n` < 0
+// it checks entries 0-3 and returns the first nonzero result.
 s32 Tz__JmNewInfo__isSynthesisNew(s32 n) asm("Tz__JmNewInfo__isSynthesisNew");
 s32 Tz__JmNewInfo__isSynthesisNew(s32 n)
 {
@@ -1359,6 +1381,8 @@ namespace n002abce8 {
 static inline bool TB(u32* b, u32 i) { return (b[i >> 5] & (1 << (i & 31))) != 0; }
 JmSram* func_002a9d68() asm("func_002a9d68");
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
+// Jiminy's Journal: returns whether synthesis entry `x` is flagged and seen. With `x` <
+// 0 returns 1 only if all 4 flagged entries are seen.
 s32 Tz__JmNewInfo__isSynthesisHist(s32 x) asm("Tz__JmNewInfo__isSynthesisHist");
 s32 Tz__JmNewInfo__isSynthesisHist(s32 x)
 {
@@ -1446,6 +1470,8 @@ namespace n002abf40 {
 struct E2abf40 { s8 key; u8 pad[11]; };
 struct T2abf40 { u8 pad[8]; s32 n; u8 pad2[4]; E2abf40 e[1]; };
 T2abf40* func_00294000_2abf40(s32) asm("func_00294000");
+// Jiminy's Journal: same as the album version for the story table; returns the index of
+// row `nth` inside world `key`'s run, or -1.
 s32 Tz__JmNewInfo__GetStoryWorldIdx(s32 key, s32 nth) asm("Tz__JmNewInfo__GetStoryWorldIdx");
 s32 Tz__JmNewInfo__GetStoryWorldIdx(s32 key, s32 nth)
 {
@@ -1629,6 +1655,8 @@ JmSram* func_002a9d68(void) asm("func_002a9d68");
 L2ac* func_00294000(s32) asm("func_00294000");
 s32 func_002b3ac8(s8) asm("func_002b3ac8");
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
+// Jiminy's Journal: returns 1 if every flagged puzzle piece of puzzle `kind` (all
+// puzzles if negative) has been seen; 0 if one is missing.
 s32 Tz__JmNewInfo__isPuzzlePieceHist(s32 kind) asm("Tz__JmNewInfo__isPuzzlePieceHist");
 s32 Tz__JmNewInfo__isPuzzlePieceHist(s32 kind) {
     s32 res = 1;
@@ -2424,6 +2452,8 @@ static inline bool TestBit(u32* bits, u32 i) { return (bits[i >> 5] & (1 << (i &
 extern JmSram* jm_complete_flags asm("jm_complete_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
+// Jiminy's Journal completion: returns true if every progress-flag treasure of world
+// `who` (all worlds if negative) has its complete bit set.
 bool Tz__JmComplete__isTreasureComp(s32 who) asm("Tz__JmComplete__isTreasureComp");
 bool Tz__JmComplete__isTreasureComp(s32 who)
 {
@@ -2528,6 +2558,9 @@ static inline s32 cnt2ad(u8* s, s32 off, s32 n)
     for (j = 0; j < n; j++) if (tb2ad((u32*)(s + off), j)) c++;
     return c;
 }
+// Jiminy's Journal completion for synthesis: adds 4 to the total and counts each
+// finished item (moogle shop level, recipes, materials and related counts) when that
+// part is enabled, setting its complete bit.
 void Tz__JmComplete__CheckSynthesis(void) asm("Tz__JmComplete__CheckSynthesis");
 void Tz__JmComplete__CheckSynthesis(void)
 {
@@ -2614,6 +2647,8 @@ struct JmData_2ae0c0 { int a; int b; int n; int c; JmEnt_2ae0c0 e[1]; };
 JmData_2ae0c0* jm_getdata_2ae0c0(int) asm("_ZN2Tz6JmInfo7GetDataEi");
 u32 Tz__JmNewInfo__GetStoryWorldIdx(int, int) asm("Tz__JmNewInfo__GetStoryWorldIdx");
 extern JmSram* jm_complete_flags asm("jm_complete_flags");
+// Jiminy's Journal completion: returns whether the last story entry of world `id` has
+// its complete bit set (1 if the world is not in the table).
 int Tz__JmComplete__isStoryComp(int id) asm("Tz__JmComplete__isStoryComp");
 int Tz__JmComplete__isStoryComp(int id)
 {

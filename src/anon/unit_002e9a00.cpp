@@ -52,6 +52,7 @@ void Ts__TARGET_SEARCHER__init(T* p, u32 a1) {
 
 // 002e9a38 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002e9a38 {
+// Returns 1 if the target searcher has a record with object `a1` and key `a2`, else 0.
 u32 scan_records_by_pair(u32* tsTargetSearcher, u32 a1, u32 a2) asm("scan_records_by_pair");
 u32 scan_records_by_pair(u32* tsTargetSearcher, u32 a1, u32 a2) {
     s32 count = (s32)((TsTargetSearcher*)tsTargetSearcher)->count;
@@ -350,6 +351,8 @@ struct It36 { u32 cur; u8 pad[28]; };
 void func_00190128(It36*) asm("func_00190128");
 u8* func_0016bba8(u8*, s32, u8*) asm("func_0016bba8");
 void func_00190878(It36*, u8*, u8) asm("func_00190878");
+// Target searcher: finds the hit collision (kind 3) of `obj` whose surface is closest to
+// `pos` and stores it in target `it`.
 void Ts__TARGET_SEARCHER__Search(It36* it, u8* obj, Vec4* pos) asm("Ts__TARGET_SEARCHER__Search");
 void Ts__TARGET_SEARCHER__Search(It36* it, u8* obj, Vec4* pos)
 {
@@ -404,6 +407,9 @@ V YS__OBJ__get_center_pos(u8*) asm("YS__OBJ__get_center_pos");
 void set_pos(O*, const V&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 u32 item_make_message_static(u32, s32) asm("item_make_message_static");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
+// Item flying to the player: over its time moves along an easing arc (dipping 50 units)
+// toward the player's center while spinning and shrinking; at the end opens the prize
+// info for its item and removes itself (probably).
 void func_002ea0f0(void*, O* o) asm("func_002ea0f0");
 void func_002ea0f0(void*, O* o)
 {

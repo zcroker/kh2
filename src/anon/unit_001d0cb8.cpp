@@ -168,6 +168,9 @@ s32 func_001c8ab0() asm("func_001c8ab0");
 void func_001d1408(W8021A*) asm("func_001d1408");
 static inline u8 lt4(s32 id, W8021A* a) { return YS__COMMAND_SLOT__GetStatus(id, a, 0) < 4; }
 static inline u32 is12(W8021A* a) { return a->mb50 == 12; }
+// Sora's per-frame update: after the player update, when no command is blocked and the
+// cooldown is over, handles form change input: starting a Drive, ending a captured form,
+// or a special command in one game mode.
 void YS__SORA___OVR_exec(W8021A* a) asm("YS__SORA___OVR_exec");
 void YS__SORA___OVR_exec(W8021A* a) {
     YS__PLAYER___OVR_exec();

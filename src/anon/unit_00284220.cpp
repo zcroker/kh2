@@ -565,7 +565,7 @@ void sound_stream_start(void*, s32, s32, s32) asm("sound_stream_start");
 // 0x00269ef8: definition moved into src/anon/unit_00269a60.cpp
 
 extern u32 D_0035f2c0 asm("D_0035f2c0");
-extern u8 D_00374348[] asm("D_00374348");
+extern u8 str_vagstream_end_piano_vas[] asm("str_vagstream_end_piano_vas");
 /*TARGET 00284e40*/
 void Tz__Ending__SoundSetup(void) asm("Tz__Ending__SoundSetup");
 void Tz__Ending__SoundSetup(void) {
@@ -574,7 +574,7 @@ void Tz__Ending__SoundSetup(void) {
     u32 a = (v + 63) & ~63;
     D_0035f2c0 = v;
     sound_stream_init(a);
-    sound_stream_start(D_00374348, 16383, 0, 0);
+    sound_stream_start(str_vagstream_end_piano_vas, 16383, 0, 0);
 }
 }  // namespace n00284e40
 

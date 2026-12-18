@@ -365,8 +365,8 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 u32 func_002570a0(s32) asm("func_002570a0");
 s32 Tz__CmCustom__CurPos2CustomType(u32) asm("Tz__CmCustom__CurPos2CustomType");
 /*TARGET 00272538*/
-s32 func_00272538(void) asm("func_00272538");
-s32 func_00272538(void) {
+s32 cmcustom_sel_anim_matches(void) asm("cmcustom_sel_anim_matches");
+s32 cmcustom_sel_anim_matches(void) {
     s32 r = 0;
     u8* p = (u8*)func_00257770();
     s32 id = func_00287bc0();
@@ -599,6 +599,8 @@ s32 func_00257070(s32) asm("_ZN2Tz5CmTop9GetCurPosEi");
 void cmcustom_get_type_table(s32, s8 **, s32 *) asm("cmcustom_get_type_table");
 s32 cmcustom_index_to_type(s32) asm("cmcustom_index_to_type");
 extern s8 *D_01e21edc asm("D_01e21edc");
+// Camp menu Customize page: converts cursor row `n` into the customize option type of
+// the current member by summing the row counts of each type. Returns the type, or -1.
 /*TARGET 00272b60*/
 s32 Tz__CmCustom__CurPos2CustomType(s32 n) asm("Tz__CmCustom__CurPos2CustomType");
 s32 Tz__CmCustom__CurPos2CustomType(s32 n)
@@ -1298,6 +1300,9 @@ u32 func_002570a0(u32) asm("func_002570a0");
 u8* func_00281180(u32, u32) asm("func_00281180");
 s32 func_0028b040(u32) asm("func_0028b040");
 u8* kn__FriendSaveRam__item2index(u32) asm("kn__FriendSaveRam__item2index");
+// Camp menu Customize page: sets the chosen option of the selected party member to entry
+// `sel` of the option table (with `sel` < 0 it cycles to the next one) and writes it to
+// his save data.
 /*TARGET 00273cb8*/
 void Tz__CmCustom__ChageAbility(s32 sel) asm("Tz__CmCustom__ChageAbility");
 void Tz__CmCustom__ChageAbility(s32 sel) {
@@ -1498,7 +1503,7 @@ void Tz__JmReport__Init(void) asm("Tz__JmReport__Init");
 void func_00296fa0(void) asm("func_00296fa0");
 void Tz__JmAlbum__Init(void) asm("Tz__JmAlbum__Init");
 void Tz__JmCollection__Init(void) asm("Tz__JmCollection__Init");
-void func_0029a820(void) asm("func_0029a820");
+void Tz__JmDic__CreateWork(void) asm("Tz__JmDic__CreateWork");
 void Tz__JmAnsem__Init(void) asm("Tz__JmAnsem__Init");
 void Tz__JmDiagram__Init(void) asm("Tz__JmDiagram__Init");
 void Tz__JmBattle__Init(void) asm("Tz__JmBattle__Init");
@@ -1612,7 +1617,7 @@ void func_00273fa0(void) {
     func_00296fa0();
     Tz__JmAlbum__Init();
     Tz__JmCollection__Init();
-    func_0029a820();
+    Tz__JmDic__CreateWork();
     Tz__JmAnsem__Init();
     Tz__JmDiagram__Init();
     Tz__JmBattle__Init();

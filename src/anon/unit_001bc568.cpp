@@ -289,6 +289,9 @@ s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) {
 namespace n001bcc28 {
 void YS__PLAYER_COMMAND__decide(YsCmdPlayer*) asm("YS__PLAYER_COMMAND__decide");
 extern u64 D_0036dc48[] asm("D_0036dc48");
+// Command menu shortcut: picks the entry whose shortcut button was pressed and decides
+// it (command 454 sets a request flag instead). With no match, buttons 0x100 and 0x200
+// set request flags.
 void YS__COMMAND_MENU__exec_shortcut(YsCmdMenu* p) asm("YS__COMMAND_MENU__exec_shortcut");
 void YS__COMMAND_MENU__exec_shortcut(YsCmdMenu* p) {
     YsCmdPlayer* owner = p->owner;
@@ -589,6 +592,8 @@ void func_001bd128(u8* p) {
 
 // ---- 001bd2d0 from src/anon/auto80_199_queue.cpp
 namespace n001bd2d0 {
+// Command menu setup: stores the owner and pad, adds command 439 to sub menu 11, closes
+// all menus and resets, then flags when menu use or items are disabled.
 void func_001bd2d0(u32 a0, u32 obj, u32 a2) asm("_Z13func_001bd2d0jjj");
 void func_001bd2d0(u32 a0, u32 obj, u32 a2) {
     YS_CMDPLAYER(a0)->obj = (YsCmdObj*)obj;
@@ -951,6 +956,8 @@ void YS__PLAYER_COMMAND__decide(Obj18* o) {
 
 // ---- 001bdab0 from src/anon/auto80_199_queue.cpp
 namespace n001bdab0 {
+// Command menu: closes sub menus one by one until the menu stack is back at its base
+// level.
 void YS__PLAYER_COMMAND__close_submenu(u32 a0) asm("_Z33YS__PLAYER_COMMAND__close_submenuj");
 void YS__PLAYER_COMMAND__close_submenu(u32 a0) {
     u32 s0 = a0;
@@ -1163,6 +1170,8 @@ void YS__FIELD_COMMAND__initialize(u8* p) {
 
 // ---- 001bdf68 from src/anon/auto80_199_queue.cpp
 namespace n001bdf68 {
+// Command menu: fills the player's magic list with the magic commands available in slots
+// 0-5 (skipping empty ones) and ends it with 0.
 void YS__FIELD_COMMAND__collect_magic(u32 a0) asm("_Z32YS__FIELD_COMMAND__collect_magicj");
 void YS__FIELD_COMMAND__collect_magic(u32 a0) {
     u32 s0;
@@ -1697,6 +1706,9 @@ s32 func_001a3570(s32) asm("func_001a3570");
 u16* func_001a3868(s32) asm("func_001a3868");
 s32 YS__SACRIFICE__GetCommandStatus(u16*) asm("YS__SACRIFICE__GetCommandStatus");
 Snd64* func_001bc780__91789(u8*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
+// Command menu: builds the Drive form sub menu. Unless locked by a mission, mutex or
+// control flag, adds each owned form (slots 1-6) that is not fully blocked; forms with
+// status 1 get priority 5.
 void YS__FIELD_COMMAND__make_form(Obj64* o) asm("YS__FIELD_COMMAND__make_form");
 void YS__FIELD_COMMAND__make_form(Obj64* o)
 {

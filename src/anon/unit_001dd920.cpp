@@ -33,7 +33,7 @@ extern u8 D_00352af0 asm("D_00352af0");
 extern u8 D_00352af1 asm("D_00352af1");
 extern W93Sp* ryj_effect_list asm("ryj_effect_list");
 void ryj__EFFECT__SortEffect(void) asm("ryj__EFFECT__SortEffect");
-void func_001b81e8(void) asm("func_001b81e8");
+void qwbuf_reset_get_base(void) asm("qwbuf_reset_get_base");
 void pppPartDrawReady(void) asm("pppPartDrawReady");
 s32 func_001dc9d0(W93Sp*) asm("func_001dc9d0");
 void func_001dc878(W93Sp*) asm("func_001dc878");
@@ -56,7 +56,7 @@ void ryj__EFFECT__DrawTask(void)
     if (!D_00352af0) return;
     s32 any = 0;
     ryj__EFFECT__SortEffect();
-    func_001b81e8();
+    qwbuf_reset_get_base();
     pppPartDrawReady();
     W93Sp* next;
     for (W93Sp* o = ryj_effect_list; o; o = next) {
@@ -93,6 +93,8 @@ typedef void (*VFn)(RyjEffectObj*);
 extern RyjEffectObj* ryj_effect_list asm("ryj_effect_list");
 s32 func_001dc9d0(RyjEffectObj*) asm("func_001dc9d0");
 s32 state_gate_flags(RyjEffectObj*) asm("state_gate_flags");
+// Effect cleanup task: for each effect that is not busy or kept, frees it if marked for
+// deletion, or marks it when its end flag is set.
 void ryj__EFFECT__DestroyTask(void) asm("ryj__EFFECT__DestroyTask");
 void ryj__EFFECT__DestroyTask(void)
 {

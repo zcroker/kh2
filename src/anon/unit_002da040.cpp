@@ -1555,6 +1555,9 @@ s32 Ti__MGHachimitsu__check_collision(u8*, u8*, u8*, u8*) asm("Ti__MGHachimitsu_
 HmCfg* func_002d73f0(u8*) asm("func_002d73f0");
 void func_001d86a0(s32, s32) asm("func_001d86a0");
 union UF { f32 f; s32 i; u8 c; };
+// Honey hunt honey pot after update: when attached it is held tilted with zero offset.
+// Otherwise, after the hit timer runs out, checks collision with the player; on a hit it
+// reverses direction, restarts the timer and may update the mission count.
 /*TARGET 002dbb88*/
 void Ti__MGHachimitsuPo___OVR_post_exec(u8* a0) asm("Ti__MGHachimitsuPo___OVR_post_exec");
 void Ti__MGHachimitsuPo___OVR_post_exec(u8* a0) {
@@ -1645,6 +1648,9 @@ static inline void w1992_setdir(QW2dbd30& out, f32 a, f32 r) {
     w1992_scale(res, v, r);
     out = res;
 }
+// Honey hunt: separates a honey pot from Pooh at horizontal offset `x`: plays motion
+// 153, detaches it, sets its matrix from the player's rotation, gives it a launch
+// velocity (left or right by `x`), works out its jump height and plays a voice line.
 /*TARGET 002dbd30*/
 void Ti__MGHachimitsuPo__separate(Ob2dbd30* self, f32 x) asm("Ti__MGHachimitsuPo__separate");
 void Ti__MGHachimitsuPo__separate(Ob2dbd30* self, f32 x) {

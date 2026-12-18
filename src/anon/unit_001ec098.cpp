@@ -522,6 +522,9 @@ f32 ppp_rand_fv_scale(f32, f32) asm("ppp_rand_fv_scale");
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern f32 ke_lns_default_head[] asm("ke_lns_default_head");
+// Particle step: adds a random offset to three floats of the part (or the default
+// target). The random value is made once per part (sum of two rolls, or one doubled) and
+// scaled per axis.
 /*TARGET 001ed140*/
 void pppRandFV(PppPObj* p, A1ed140* __restrict a, B1ed140* b) asm("pppRandFV");
 void pppRandFV(PppPObj* p, A1ed140* __restrict a, B1ed140* b) {
@@ -622,6 +625,9 @@ extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern f32 ke_lns_default_head[] asm("ke_lns_default_head");
 f32 ppp_rand_down_fv_scale(f32, f32) asm("ppp_rand_down_fv_scale");
+// Particle step: adds a random downward offset to three floats of the part (or the
+// default target). The random value is made once per part (averaged with a second roll
+// when set) and scaled per axis.
 /*TARGET 001ed490*/
 void pppRandDownFV(PppPObj* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandDownFV");
 void pppRandDownFV(PppPObj* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
@@ -1177,6 +1183,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_fv_vrand2(u8) asm("ppp_srand_fv_vrand2");
 f32 ppp_srand_fv_scale(f32, f32) asm("ppp_srand_fv_scale");
+// Particle step: adds a random signed offset per axis to three floats of the part (or
+// the default target). Three random values are made once per part and scaled per axis.
 /*TARGET 001ee670*/
 void pppSRandFV(PppPObj* self, W1835Src* p, PppCmd* q) asm("pppSRandFV");
 void pppSRandFV(PppPObj* self, W1835Src* p, PppCmd* q) {
@@ -1234,6 +1242,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_up_fv_vrand2(u8) asm("ppp_srand_up_fv_vrand2");
 f32 ppp_srand_up_fv_scale(f32, f32) asm("ppp_srand_up_fv_scale");
+// Particle step: adds a random upward offset per axis to three floats of the part (or
+// the default target). Three random values are made once per part and scaled per axis.
 /*TARGET 001ee850*/
 void pppSRandUpFV(PppPObj* self, W1835Src* p, PppCmd* q) asm("pppSRandUpFV");
 void pppSRandUpFV(PppPObj* self, W1835Src* p, PppCmd* q) {
@@ -1292,6 +1302,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_down_fv_vrand2(u8) asm("ppp_srand_down_fv_vrand2");
 f32 ppp_srand_down_fv_scale(f32, f32) asm("ppp_srand_down_fv_scale");
+// Particle step: adds a random downward offset per axis to three floats of the part (or
+// the default target). Three random values are made once per part and scaled per axis.
 /*TARGET 001eea30*/
 void pppSRandDownFV(PppPObj* self, W1835Src* p, PppCmd* q) asm("pppSRandDownFV");
 void pppSRandDownFV(PppPObj* self, W1835Src* p, PppCmd* q) {

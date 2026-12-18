@@ -126,6 +126,8 @@ struct T19ef90 { s32 type; S19ef90 s; s32 w; };
 union U19ef90 { s16 h; u16 uh; s32 i; };
 struct Src19ef90 { s16 type; s16 field_2; s16 field_4; s16 field_6; s16 field_8; s16 field_a; };  // 12-byte jump record
 S19ef90 func_00199718(s32, s32) asm("func_00199718");
+// Fills a script place/target description `d` from raw data `s` by its kind: kind 4
+// takes one id, kind 1 three ids, kind 2 looks up the place, kinds 0 and 6 take nothing.
 void func_0019ef90(T19ef90* d, u8* s) asm("func_0019ef90");
 void func_0019ef90(T19ef90* d, u8* s) {
     d->type = ((U19ef90*)s)->h;

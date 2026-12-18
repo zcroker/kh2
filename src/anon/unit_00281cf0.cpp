@@ -332,6 +332,8 @@ u16* func_001a8110(u16*) asm("func_001a8110");
 s32 bit_test_idx(L2822c0*, u8, s32) asm("bit_test_idx");
 u8 func_001a3570(u16) asm("func_001a3570");
 s32 func_00282ec0(u16) asm("func_00282ec0");
+// Builds an item list `l` of owned items of category mask `a2` (excluding hidden ones),
+// with the selection set to item `a1` if given.
 /*TARGET 002822c0*/
 void iteminfo_build_item_list(L2822c0* l, s32 a1, s32 a2) asm("iteminfo_build_item_list");
 void iteminfo_build_item_list(L2822c0* l, s32 a1, s32 a2) {

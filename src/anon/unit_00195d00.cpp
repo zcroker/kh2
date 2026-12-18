@@ -77,8 +77,8 @@ void func_00195dc8(u8*, u8* o) {
 // .data table at 0x350330 points to). aligned(4) keeps the section 4-byte aligned (gcc gives char
 // arrays .align 3 by default, and gas would pad the section to 0x36d0b0, into the next unit at 0x36d0ac).
 extern "C" const s32 D_0036d04c = 0;
-extern "C" const char D_0036d050[16] __attribute__((aligned(4))) = "00common.bdx";
-extern "C" const char D_0036d060[24] __attribute__((aligned(4))) = "00worldpoint.bin";
+extern "C" const char str_00common_bdx[16] __attribute__((aligned(4))) = "00common.bdx";
+extern "C" const char str_00worldpoint_bin[24] __attribute__((aligned(4))) = "00worldpoint.bin";
 
 // ---- 00195e28 from src/anon/batch_wcx.cpp
 namespace n00195e28 {
@@ -404,7 +404,7 @@ s32 worldpoint_get_state(u32 x) {
 namespace n001964d8 {
 struct S1964d8 { u8 a, b, c; u16 d, e, f; };
 S1964d8 YS__WORLDPOINT__GetArea(u32) asm("YS__WORLDPOINT__GetArea");
-void func_001967f0(u8, u8, s32) asm("func_001967f0");
+void worldpoint_pair_get_message(u8, u8, s32) asm("worldpoint_pair_get_message");
 void func_001964d8(u32 x) asm("func_001964d8");
 void func_001964d8(u32 x) {
     S1964d8 s;
@@ -416,7 +416,7 @@ void func_001964d8(u32 x) {
     s.e = m;
     s.f = m;
     s = YS__WORLDPOINT__GetArea(x);
-    func_001967f0(s.a, s.b, 1);
+    worldpoint_pair_get_message(s.a, s.b, 1);
 }
 }  // namespace n001964d8
 
@@ -549,8 +549,8 @@ extern u8 save_data[] asm("save_data");
 s32 find_record_by_pair(u32, u32, s32) asm("find_record_by_pair");
 u32 YS__CA_SHIP__lookup_area(u32, u32) asm("YS__CA_SHIP__lookup_area");
 s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
-s32 func_001967f0(u32 a, u32 b, s32 c) asm("func_001967f0");
-s32 func_001967f0(u32 a, u32 b, s32 c) {
+s32 worldpoint_pair_get_message(u32 a, u32 b, s32 c) asm("worldpoint_pair_get_message");
+s32 worldpoint_pair_get_message(u32 a, u32 b, s32 c) {
     s32 i = find_record_by_pair(a, b, c);
     if (i < 0) return 0;
     u32 v = ((S1967*)save_data)->t[i * 2 + c];

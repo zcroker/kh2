@@ -204,7 +204,7 @@ sceGsSetDefDispEnv:
 	sd	$2,24($19)
 .L002f2394:
 	bne	$5,$2,.L002f2410
-	lui	$4,%hi(D_003762c8+16)
+	lui	$4,%hi(str_rom0_romver+16)
 	li	$2,720
 	lw	$5,0($29)
 	subu	$2,$2,$16
@@ -236,7 +236,7 @@ sceGsSetDefDispEnv:
 	sd	$3,24($19)
 .L002f2410:
 	jal	scePrintf
-	addiu	$4,$4,%lo(D_003762c8+16)
+	addiu	$4,$4,%lo(str_rom0_romver+16)
 .L002f2418:
 	sd	$0,32($19)
 	ld	$31,128($29)

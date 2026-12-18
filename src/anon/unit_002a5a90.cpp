@@ -472,6 +472,8 @@ void Tz__JmNewInfo__SetBattleFlg(s32) asm("Tz__JmNewInfo__SetBattleFlg");
 s32 func_002891e8(s32) asm("func_002891e8");
 s32 dk_obj2d_is_registered(Ent *) asm("dk_obj2d_is_registered");
 void func_00138c10(Ent *, s32) asm("func_00138c10");
+// Jiminy's Journal battle records: when the selected record is unlocked and not seen
+// yet, sets its "new" flag and (on the list page) switches its row to animation 58.
 /*TARGET 002a65d0*/
 void Tz__JmBattle__UpdateNewMark(void) asm("Tz__JmBattle__UpdateNewMark");
 void Tz__JmBattle__UpdateNewMark(void)

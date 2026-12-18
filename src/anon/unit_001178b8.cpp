@@ -282,6 +282,9 @@ void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
 extern u8 kn_stitch_vtable[] asm("kn_stitch_vtable");
 extern u8 D_00347588 asm("D_00347588");
+// Constructor of Stitch's ally behavior: builds the friend personality base, sets the
+// vtable, reads his special parameters, sets move speed 15 and turn speed pi/16, clears
+// his vectors, matrix and 24 effect entries.
 /*TARGET 00117c28*/
 void kn__Stitch__Stitch(u8* p) asm("kn__Stitch__Stitch");
 void kn__Stitch__Stitch(u8* p) {
@@ -393,6 +396,9 @@ void func_001dc920(void*) asm("func_001dc920");
 void func_0018f028(void*) asm("func_0018f028");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Destructor of Stitch (summon ally): clears his 24 effect entries, frees his extra
+// handle, destroys the entry array and runs the friend-personality and base object
+// destructors.
 /*TARGET 00117e98*/
 void kn__Stitch__dtor_2(u8* p) asm("kn__Stitch__dtor_2");
 void kn__Stitch__dtor_2(u8* p) {

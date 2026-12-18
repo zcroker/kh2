@@ -443,6 +443,9 @@ void Tz__MCard__SetFreeSize(s32) asm("Tz__MCard__SetFreeSize");
 void Tz__MCard__SetSizeFullInfo(void) asm("Tz__MCard__SetSizeFullInfo");
 void func_002b4ee0(void) asm("func_002b4ee0");
 void func_00287c00(s32) asm("func_00287c00");
+// Load menu: memory card size check step. Mode 2 waits for the warning window and card
+// sync, then moves on (showing the list in mode 12); otherwise sets the needed free size
+// to 8000, updates the card info and switches to mode 12.
 /*TARGET 0025e370*/
 void cmload_ctrl_check_size(void) asm("cmload_ctrl_check_size");
 void cmload_ctrl_check_size(void)

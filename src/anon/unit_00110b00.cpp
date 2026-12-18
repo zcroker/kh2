@@ -42,6 +42,10 @@ f32 kn__Friend__getMoveSpeed(P*, s32) asm("kn__Friend__getMoveSpeed");
 void YS__FRIEND__attack_(void) asm("YS__FRIEND__attack_");
 void YS__MOTION__start_2(void*, u32, f32, f32) asm("YS__MOTION__start_2");
 void mo_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
+// Ally (kn::Friend) step: if the target has a nonzero height value it moves toward it
+// with a clamped vertical offset at move speed 2 and plays the target motion then motion
+// 4; with no height it plays motion 0; with no target it falls back to the attack
+// routine.
 void func_001109c8(P* p) asm("func_001109c8");
 void func_001109c8(P* p) {
     T* t = p->t;

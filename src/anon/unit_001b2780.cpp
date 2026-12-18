@@ -456,6 +456,9 @@ void func_0016aeb8(Obj_w271*, f32) asm("func_0016aeb8");
 void func_0016ace0(Obj_w271*, V4_w271*) asm("func_0016ace0");
 void func_0016ad68(Obj_w271*, u32) asm("func_0016ad68");
 void YS__OBJ__start_pax(Obj_w271*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
+// Magic carpet object control: when the player is in the air it follows the player's
+// position (never going below its own height) and turns with him; on the ground it
+// follows him and may start a particle effect. Clears its movement each frame.
 /*TARGET 001b2db8*/
 void YS__ACTION_CARPETOBJ__control(u32 self, Obj_w271* o) asm("YS__ACTION_CARPETOBJ__control");
 void YS__ACTION_CARPETOBJ__control(u32 self, Obj_w271* o) {
@@ -2010,6 +2013,9 @@ s32 YS__VM__exec(s32, s32) asm("YS__VM__exec");
 void func_001b5588(W1886Obj*) asm("func_001b5588");
 s32 YS__LIMIT__is_add_time(W1886Obj*) asm("YS__LIMIT__is_add_time");
 void limit_gauge_drain(W1886Obj*, f32) asm("limit_gauge_drain");
+// Limit attack per-frame update: frees the limit when it is done; otherwise stops
+// enemies on start and resumes them later, runs its voice and script and drains the
+// limit gauge while time passes.
 /*TARGET 001b5250*/
 void YS__LIMIT__exec(W1886Obj* t, u8 flag) asm("YS__LIMIT__exec");
 void YS__LIMIT__exec(W1886Obj* t, u8 flag)
@@ -2298,8 +2304,8 @@ namespace n001b58b8 {
 void obj_list_insert(void*, s32, void*, void*, void*) asm("obj_list_insert");
 extern void* ys_limit_instance asm("ys_limit_instance");
 /*TARGET 001b58b8*/
-void func_001b58b8(void* a, void* b, void* c) asm("func_001b58b8");
-void func_001b58b8(void* a, void* b, void* c) {
+void ys_limit_vm_list_insert(void* a, void* b, void* c) asm("ys_limit_vm_list_insert");
+void ys_limit_vm_list_insert(void* a, void* b, void* c) {
     obj_list_insert(U1B_LIMIT(ys_limit_instance)->vm, 0, a, b, c);
 }
 }  // namespace n001b58b8

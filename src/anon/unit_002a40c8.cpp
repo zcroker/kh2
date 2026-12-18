@@ -561,6 +561,8 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 union GP { TzJmTreasureWork* p; s32 i; };
 extern GP jm_treasure_work asm("jm_treasure_work");
 s8* func_00276568(void) asm("func_00276568");
+// Jiminy's Journal treasure page: sets the list scroll row and cursor so the current
+// world's first row is shown (reset to the top in some menu modes).
 /*TARGET 002a4b78*/
 void Tz__JmTreasure__AdjustCurPos(void) asm("Tz__JmTreasure__AdjustCurPos");
 void Tz__JmTreasure__AdjustCurPos(void)

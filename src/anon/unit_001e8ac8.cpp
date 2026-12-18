@@ -30,17 +30,17 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 // 001e8ac8 (was src/anon/batch_w76.cpp)
 namespace n001e8ac8 {
 // 0x001af0c0: definition moved into src/anon/unit_001ada38.cpp
-extern char D_0036ef58[] asm("D_0036ef58");
-extern char D_0036efb8[] asm("D_0036efb8");
-extern char D_0036ef98[] asm("D_0036ef98");
-extern char D_0036ef88[] asm("D_0036ef88");
+extern char str_ppp_part_assert_fmt[] asm("str_ppp_part_assert_fmt");
+extern char str_assert_pdv_nonnull[] asm("str_assert_pdv_nonnull");
+extern char str_ppp_part_file_line_fmt[] asm("str_ppp_part_file_line_fmt");
+extern char str_ppppart_c[] asm("str_ppppart_c");
 void printf(const char*, ...) asm("printf");
 // device_vprintf_va
 PppPObj* pppCreatePObject(PppMng*, PppEmit*) asm("pppCreatePObject");
 static inline void AssertFail(const char* expr, const char* file, u32 line)
 {
-    printf(D_0036ef58, expr);  // device_vprintf_va
-    printf(D_0036ef98, file, line);  // device_vprintf_va
+    printf(str_ppp_part_assert_fmt, expr);  // device_vprintf_va
+    printf(str_ppp_part_file_line_fmt, file, line);  // device_vprintf_va
     asm volatile("break");
 }
 /*TARGET 001e8ac8*/
@@ -49,7 +49,7 @@ void pppRunPartExec(PppMng* o)
 {
     for (s32 i = 0; i < o->n_emit; i++) {
         PppEmit* e = &o->emit[i];
-        if (!e) AssertFail(D_0036efb8, D_0036ef88, 964);
+        if (!e) AssertFail(str_assert_pdv_nonnull, str_ppppart_c, 964);
         if (o->time < e->start) continue;
         e->start = 0x7fffffff;
         PppPObj* r = pppCreatePObject(o, e);
@@ -68,20 +68,20 @@ struct NoTail { ~NoTail() {} };
 
 void printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
-extern "C" char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
+extern "C" char str_ppp_part_assert_fmt[], str_assert_mng_nonnull[], str_ppppart_c[], str_ppp_part_file_line_fmt[];
 void ppp_mng_run_pre_exec_handlers(u8*) asm("ppp_mng_run_pre_exec_handlers");
 void pppRunPartExec(u8*) asm("pppRunPartExec");
 void pppRunPartDraw(u8*) asm("pppRunPartDraw");
 static inline void assert1e8bb8(const char* e, const char* f, s32 l) {
-    printf(D_0036ef58, e);  // device_vprintf_va
-    printf(D_0036ef98, f, l);  // device_vprintf_va
+    printf(str_ppp_part_assert_fmt, e);  // device_vprintf_va
+    printf(str_ppp_part_file_line_fmt, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 /*TARGET 001e8bb8*/
 void ppp_mng_exec_and_draw(u8* p) asm("ppp_mng_exec_and_draw");
 void ppp_mng_exec_and_draw(u8* p) {
     NoTail g;
-    if (!p) assert1e8bb8(D_0036efc8, D_0036ef88, 982);
+    if (!p) assert1e8bb8(str_assert_mng_nonnull, str_ppppart_c, 982);
     ppp_mng_run_pre_exec_handlers(p);
     pppRunPartExec(p);
     pppRunPartDraw(p);
@@ -94,21 +94,24 @@ namespace n001e8c28 {
 
 void printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
-extern "C" char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
+extern "C" char str_ppp_part_assert_fmt[], str_assert_mng_nonnull[], str_ppppart_c[], str_ppp_part_file_line_fmt[];
 static inline void ryjAssert(const char* e, const char* f, s32 l) {
-    printf(D_0036ef58, e);  // device_vprintf_va
-    printf(D_0036ef98, f, l);  // device_vprintf_va
+    printf(str_ppp_part_assert_fmt, e);  // device_vprintf_va
+    printf(str_ppp_part_file_line_fmt, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 void func_001e8558(void*, s32) asm("func_001e8558");
 void ppp_mng_run_handlers_slot24(void*) asm("ppp_mng_run_handlers_slot24");
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
+// Runs one frame of a particle effect manager: runs its handlers and, unless paused,
+// advances its time. Returns 1 when a non-looping effect reached its end time (or a
+// looping one was told to end), else 0.
 /*TARGET 001e8c28*/
 s32 pppRunPart(PppMng* p, void* b) asm("pppRunPart");
 s32 pppRunPart(PppMng* p, void* b) {
     s32 v, nv;
-    if (!p) ryjAssert(D_0036efc8, D_0036ef88, 1000);
+    if (!p) ryjAssert(str_assert_mng_nonnull, str_ppppart_c, 1000);
     func_001e8558(p, (s32)b);
     ppp_mng_run_handlers_slot24(p);
     if (ppp_stop != 0 || (ppp_part_mng->flags & 0xff0000ff00ULL)) return 0;
@@ -131,10 +134,10 @@ s32 pppRunPart(PppMng* p, void* b) {
 // 001e8d38 (gap, written for the unit)
 namespace n001e8d38 {
 extern "C" void printf(const char*, ...);
-extern "C" char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
+extern "C" char str_ppp_part_assert_fmt[], str_assert_mng_nonnull[], str_ppppart_c[], str_ppp_part_file_line_fmt[];
 static inline void ryjAssert(const char* e, const char* f, s32 l) {
-    printf(D_0036ef58, e);
-    printf(D_0036ef98, f, l);
+    printf(str_ppp_part_assert_fmt, e);
+    printf(str_ppp_part_file_line_fmt, f, l);
     asm volatile("break");
 }
 extern s32 ppp_stop asm("ppp_stop");
@@ -142,7 +145,7 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 s32 func_001e8d38(PppMng* p) asm("func_001e8d38");
 s32 func_001e8d38(PppMng* p) {
     s32 v, nv;
-    if (!p) ryjAssert(D_0036efc8, D_0036ef88, 1030);
+    if (!p) ryjAssert(str_assert_mng_nonnull, str_ppppart_c, 1030);
     if (ppp_stop != 0 || (ppp_part_mng->flags & 0xff0000ff00ULL)) return 0;
     v = p->time;
     nv = v + 0x1000;
@@ -182,6 +185,8 @@ static inline s32 inL_w1893(Fn1893 f) {
     }
     return r;
 }
+// Runs the program handlers of a particle object for this frame (updating each handler's
+// work pointer) and advances its time unless paused.
 /*TARGET 001e8e28*/
 void ppp_pobj_run_handlers_and_tick(void* a, O1893* o) asm("ppp_pobj_run_handlers_and_tick");
 void ppp_pobj_run_handlers_and_tick(void* a, O1893* o) {
@@ -1803,6 +1808,9 @@ extern "C" G* ppp_data_header;
 struct V { u16 cnt, frame, idx; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 p0; s32 id; u16 spd; };
+// Particle step: advances a texture animation by the command's speed, moving to the next
+// key when the current one's time is used up; at the end it loops (flag 0x80) or holds
+// the last key.
 void func_001eba40(u8* o, M* m, PDesc* d) asm("func_001eba40");
 void func_001eba40(u8* o, M* m, PDesc* d)
 {
@@ -1841,6 +1849,8 @@ struct Oeb { u8 p0[0x14]; Eeb* f14; };
 extern Oeb* ppp_data_header asm("ppp_data_header");
 extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 func_0021d048(u8*, Peb*, s32) asm("func_0021d048");
+// Particle command: draws a shape model from the particle data with the part's color and
+// current matrix, adding it to the model packet chain.
 /*TARGET 001ebb30*/
 void pppDrawShapeDraw(PppPObj* pppPObj, A1eb* a1, A2eb* a2) asm("pppDrawShapeDraw");
 void pppDrawShapeDraw(PppPObj* pppPObj, A1eb* a1, A2eb* a2) {

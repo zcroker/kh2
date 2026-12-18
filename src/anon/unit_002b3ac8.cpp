@@ -227,6 +227,8 @@ static inline void* alloc76(s32 n) {
     void* a = (void*)((Obj2DManager*)dk_obj2d_heap.p)->allocator;
     return (*(AllocFn*)(*(u8**)a))(a, n, 0);
 }
+// Constructor of the small help message: creates its three parts (one item, a 3-item
+// array and one more item) with the base vtable.
 /*TARGET 002b3df8*/
 void Tz__SmHelpMsg__SmHelpMsg(GA* p) asm("Tz__SmHelpMsg__SmHelpMsg");
 void Tz__SmHelpMsg__SmHelpMsg(GA* p) {
@@ -849,6 +851,9 @@ extern u32 D_0035f664_2b4dd0 asm("cm_sl_layout");
 union B2b4dd0 { u8 b; u32 u; };
 extern B2b4dd0 D_0035f6d0_2b4dd0 asm("cm_sl_warning_win_wait");
 void func_00139620(u8*) asm("func_00139620");
+// Save/load menu: shows the warning window with message `code`: creates the message
+// sprite if needed (or restarts its open animation), centers the text and marks the
+// window open.
 /*TARGET 002b4dd0*/
 void Tz__CmSLBase__SetupWarningWin(s32 code) asm("Tz__CmSLBase__SetupWarningWin");
 void Tz__CmSLBase__SetupWarningWin(s32 code)

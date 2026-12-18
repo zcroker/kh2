@@ -510,6 +510,9 @@ u32 func_00138d48(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00138d60 from src/anon/auto80_199_queue.cpp
 namespace n00138d60 {
+// Creates a sprite message (sprite with text `text`): creates the sprite, then sets the
+// text, offsets, default color, alignment, font and font size (from the layout, default
+// 15).
 void func_00138d60(u32 spriteMessage, u32 a1, u32 a2, u32 a3, u32 a4, u32 text, u32 a6) asm("_Z13func_00138d60jjjjjjj");
 void func_00138d60(u32 spriteMessage, u32 a1, u32 a2, u32 a3, u32 a4, u32 text, u32 a6) {
     dk__Sprite__create(spriteMessage, a1, a2, a3, a4, a6);

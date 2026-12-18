@@ -162,6 +162,8 @@ namespace n002b2338 {
 /*TARGET 002b2338*/
 u32 jmpuzzle_nth_flagged_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26jmpuzzle_nth_flagged_indexjjjjjjjj");
 extern u32 jm_puzzle_image_info asm("jm_puzzle_image_info");
+// Jiminy's Journal puzzle: returns the index (0-9) of the `a0`th puzzle that has its
+// enabled flag set in the puzzle image table, or 10 if none.
 u32 jmpuzzle_nth_flagged_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r12, r13, r14, r15;
     r13 = 0u;
@@ -423,6 +425,9 @@ static inline void Put55(UV55* o, const UV55& t, s32 a, s32 b, s32 c, s32 d)
     o->u[2] = t.u[c]; o->v[2] = t.v[c];
     o->u[3] = t.u[d]; o->v[3] = t.v[d];
 }
+// Jiminy's Journal puzzle: computes the UV corners of piece `idx` from the grid (columns
+// and cell size of the current puzzle set) and writes them to `out`, rotated by `mode`
+// (0-3 quarter turns).
 /*TARGET 002b28b0*/
 void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out) asm("Tz__JmPuzzle__CalcUV");
 void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out)

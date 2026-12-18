@@ -394,6 +394,8 @@ void YS__SINGLETON_SE__stop(u32* bd) {
 
 // 001d5770 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5770 {
+// Single sound effect per frame: when a sound is requested, starts it at position `a1`
+// (replacing a different one) and moves it there; with no request it stops the sound.
 void YS__SINGLETON_SE__exec(u32* a0, u32 a1) asm("YS__SINGLETON_SE__exec");
 void YS__SINGLETON_SE__exec(u32* a0, u32 a1) {
     U1d4f40SingletonSe* s16 = (U1d4f40SingletonSe*)a0;
@@ -421,6 +423,8 @@ void YS__SINGLETON_SE__exec(u32* a0, u32 a1) {
 
 // 001d5800 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5800 {
+// Sets a linked game flag: type 1 sets a story flag, type 2 a world flag, type 3 a menu
+// flag, using the id in `a0[1]`.
 void YS__LINK_FLAG__FLAG__set(u16* a0) asm("YS__LINK_FLAG__FLAG__set");
 void YS__LINK_FLAG__FLAG__set(u16* a0) {
     u32 t6 = a0[0];
@@ -473,6 +477,8 @@ void progress_table_set_link(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d58f0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d58f0 {
+// Returns 1 if at least the needed number of the 13 linked flags in set `a0` are on,
+// else 0.
 u32 link_flag_set_is_reached(u32 a0) asm("link_flag_set_is_reached");
 u32 link_flag_set_is_reached(u32 a0) {
     s32 s17 = 12;
@@ -672,6 +678,8 @@ u32 form_level_get_entry(u32 a0, u8* a1) {
 
 // 001d5c70 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5c70 {
+// Returns the total EXP of a Drive form: its current EXP plus the EXP needed for every
+// level below its current level.
 u32 YS__FORM_LEVEL__get_total_exp(u32 a0, u8* formEntryArg) asm("YS__FORM_LEVEL__get_total_exp");
 u32 YS__FORM_LEVEL__get_total_exp(u32 a0, u8* formEntryArg) {
     U1d4f40FormEntry* formEntry = (U1d4f40FormEntry*)formEntryArg;
@@ -752,6 +760,9 @@ void YS__ITEM__Get(s32, s32, s32) asm("YS__ITEM__Get");
 void func_001b76c8(Buf1d5d80*, void*, s32) asm("func_001b76c8");
 void func_001a1460(Sub1d5d80*) asm("func_001a1460");
 void func_001d7778(void) asm("func_001d7778");
+// Levels up a Drive form: increments its level, finds the level table entry, records the
+// new stats and any bonus ability (which is given to the player) in two result lists,
+// then refreshes the status and the menu.
 void YS__FORM_LEVEL__LevelUp(Obj1d5d80* o, void* a) asm("YS__FORM_LEVEL__LevelUp");
 void YS__FORM_LEVEL__LevelUp(Obj1d5d80* o, void* a) {
     NoTail1d5d80 nt; s32 r;

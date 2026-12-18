@@ -431,6 +431,8 @@ s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_0028afa8(u32) asm("func_0028afa8");
 void func_00139570(u8*) asm("func_00139570");
 void func_00139580(u8*) asm("func_00139580");
+// Jiminy's Journal characters page: shows the up and down scroll arrows by the list
+// position (none for short lists, one at each end, both in the middle).
 /*TARGET 0029daa0*/
 void Tz__JmDic__ChkScrollMark(void) asm("Tz__JmDic__ChkScrollMark");
 void Tz__JmDic__ChkScrollMark(void)
@@ -621,6 +623,8 @@ s32 Tz__UnitLoad__GetAddr(s32) asm("Tz__UnitLoad__GetAddr");
 s8* jmdic_info3_entry(s32) asm("jmdic_info3_entry");
 void Tz__JmDic__ChkGraLoad() asm("Tz__JmDic__ChkGraLoad");
 static inline __attribute__((always_inline)) void w1944_set8(u8* p, s32 v) { *p = v; }
+// Jiminy's Journal characters page: once the current character's picture has loaded,
+// creates its sprite from the loaded image and places it on the page.
 /*TARGET 0029de18*/
 void Tz__JmDic__UpdateGra(void) asm("Tz__JmDic__UpdateGra");
 void Tz__JmDic__UpdateGra(void) {

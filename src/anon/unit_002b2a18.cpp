@@ -161,6 +161,8 @@ s32 IsHide278(CurItem278*) asm("_ZN2dk5Obj2D6isHideEv");
 void Show278(CurItem278*) asm("_ZN2dk5Obj2D4showEv");
 void SetNum278(CurItem278*, s32) asm("_ZN2dk6Sprite6setNumEi");
 void Attach278(CurItem278*, CurItem278*) asm("_ZN2Tz10MenuCursor12AttachSpriteEz");
+// Jiminy's Journal puzzle: shows the cursor parts for piece slot `idx`, sets the piece
+// numbers from the puzzle set and attaches the hand cursor to it.
 /*TARGET 002b2da8*/
 void Tz__JmPuzzle__ShowCursor(s32 idx) asm("Tz__JmPuzzle__ShowCursor");
 void Tz__JmPuzzle__ShowCursor(s32 idx) {

@@ -299,6 +299,8 @@ struct T1d4 { u32 f0; s32 n; E1d4 e[1]; };
 extern T1d4* sys_limt asm("sys_limt");
 extern u32 D_00352738[4] asm("D_00352738");
 void YS__LIMIT_TABLE__SummonRead(E1d4*) asm("YS__LIMIT_TABLE__SummonRead");
+// Loads the limit (summon) data for limit `id`: id 609 loads the four entries listed in
+// a fixed table, any other id loads its matching entry from the limit table.
 void YS__LIMIT_TABLE__ReadById(u32 id) asm("YS__LIMIT_TABLE__ReadById");
 void YS__LIMIT_TABLE__ReadById(u32 id) {
     s32 i, j;
@@ -336,6 +338,8 @@ s32 func_001d3de0(Ent1d4*) asm("func_001d3de0");
 void func_00170320(s32) asm("func_00170320");
 void YS__LIMIT_TABLE__SummonRead(Ent1d4*) asm("YS__LIMIT_TABLE__SummonRead");
 void func_00170888(u32) asm("func_00170888");
+// Loads limit data: if any enabled limit (one per id) is not yet loaded, loads all
+// enabled limit entries into the cache buffer.
 void YS__LIMIT_TABLE__CheckRead(void) asm("YS__LIMIT_TABLE__CheckRead");
 void YS__LIMIT_TABLE__CheckRead(void) {
     u32 mask = 0;

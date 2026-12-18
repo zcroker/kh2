@@ -881,6 +881,9 @@ static inline void vu_Copy11(Vec4* d, Vec4* s)
     if (d != s) QCOPYN(d, s);
 }
 
+// Computes an object's limited movement for this frame: blends its direction (scaled by
+// speed) toward its position value by `t`, or scales the position value by `s` when not
+// moving; stores it back and writes it times frame time to `out`.
 u32 kn__MotionPrototype0__calcLimitValue(u32 out, u32 a1, f32 t, f32 s) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
 u32 kn__MotionPrototype0__calcLimitValue(u32 out, u32 a1, f32 t, f32 s)
 {
@@ -987,6 +990,9 @@ static inline W2042Vec w2042_add(const W2042Vec& a, const W2042Vec& b) {
     return r;
 }
 
+// Checks whether an object can step forward along `dir` (flattened) by distance `s`:
+// casts a line forward at height `d` below its position and then a line up. Returns 3 if
+// blocked or no floor, 1 if the floor is lower, 2 if higher, 0 if level.
 s32 YS__OBJ__check_step(W2042Obj* o, W2042Vec* dir, f32 s, f32 d, f32 e) {
     W2042Seg seg;
     W2042Vec A, B, C, D, o1, o2;
@@ -1471,6 +1477,9 @@ static inline void Copy12(Vec4* d, Vec4* s)
     if (d != s) QCOPY(d, s);
 }
 
+// Probes from the object's position in steps of 100 up to `dist` with map collision and
+// stores the last reached point in `out`. Without `flag` it stops at the first hit.
+// Returns 1 if any point was found (probably finds free space next to the object).
 s32 YS__OBJ__get_move_to_space_pos(u8* p, Vec4* out, u8 flag, f32 dist)
 {
     Ray12 r;
@@ -1560,6 +1569,9 @@ void func_0017fd30(u8*, u8*) asm("func_0017fd30");
 u32 func_001762c0(u8*, u32) asm("func_001762c0");
 void YS__OBJ__attach(u8*, u8*, u32, s32) asm("YS__OBJ__attach");
 
+// Constructor of a weapon object held by `owner`: builds a standard object of type 12,
+// sets its vtable and flags, loads the weapon motion set for weapon `a3` slot `a4`,
+// links it to the owner's motion and attaches it to the owner's weapon bone.
 void ys_weapon_obj_ctor(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     Vq z;
     z.w = z.z = z.y = z.x = 0.0f;

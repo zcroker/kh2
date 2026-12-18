@@ -183,6 +183,8 @@ void func_0014b5e8(u8*, u64, u64) asm("func_0014b5e8");
 void func_0014b208(u8*, u64, u64) asm("func_0014b208");
 void rectbase_set_uv_point(u8*, u64, u64) asm("rectbase_set_uv_point");
 void func_0014b628(u8*, u64) asm("func_0014b628");
+// Constructor of the spot blend overlay: sets the vtable and builds its two rect sprites
+// (registers, blend modes, 512x416 screen texture).
 void dk__SpotBlend__SpotBlend(u8* p) asm("dk__SpotBlend__SpotBlend");
 void dk__SpotBlend__SpotBlend(u8* p) {
     ((DkSpotBlend*)p)->field_4 = 0;
@@ -223,6 +225,9 @@ void func_0014b220(u32, u32, u32, u32, u32) asm("func_0014b220");
 extern u8 dk_spot_blend_vtable[] asm("dk_spot_blend_vtable");
 extern u8 dk_model_sprite_vtable[] asm("dk_model_sprite_vtable");
 extern u8 D_004f3820[] asm("D_004f3820");
+// Constructor-like setup of the spot blend overlay: sets the vtable and builds its two
+// rect sprites (registers, blend modes, 512x416 screen texture) used to draw a 3D model
+// as a sprite.
 void gm__SPRITEFROM3D__draw_common(u32 p) asm("gm__SPRITEFROM3D__draw_common");
 void gm__SPRITEFROM3D__draw_common(u32 p) {
     u32 s1, s2;
@@ -250,6 +255,9 @@ void gm__SPRITEFROM3D__draw_common(u32 p) {
 }  // namespace n15e4e0
 
 namespace n15e608 {
+// Draws the queued models into the model sprite: renders each with the current camera
+// and projection, empties the queue, then draws the rectangle sprite at its depth with
+// the first model's alpha.
 void dk__ModelSprite__draw(Owner15e608* o) asm("dk__ModelSprite__draw");
 void dk__ModelSprite__draw(Owner15e608* o)
 {
@@ -303,6 +311,8 @@ void gm__FRAMEBUFFER__Init(u8* p) {
 }  // namespace n15e3b8
 
 namespace n15e4e0 {
+// Constructor of the model sprite overlay: sets the vtable and sets up the shared screen
+// rect and its own 512x416 rect sprite used to draw queued models.
 void dk__ModelSprite__ModelSprite(u32 p) asm("dk__ModelSprite__ModelSprite");
 void dk__ModelSprite__ModelSprite(u32 p) {
     u32 s2;

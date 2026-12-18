@@ -32,7 +32,7 @@ namespace n00283eb8 {
 struct E1 { u32 p; u8 b[3]; u8 f; };
 extern E1 cm_tutorial_table[] asm("cm_tutorial_table");
 extern s8 D_00374268[] asm("D_00374268");
-extern char D_00374270[] asm("D_00374270");
+extern char str_bar_lang_fmt[] asm("str_bar_lang_fmt");
 u32 func_00283a58(void) asm("func_00283a58");
 void sprintf(char*, const char*, ...) asm("sprintf");
 // Picks the language column: the callee's answer, or 2 when the entry has no usable flag for it.
@@ -49,6 +49,6 @@ void cmtutorial_make_gra_name(char* a0, s32 a1) asm("cmtutorial_make_gra_name");
 // Formats entry a1 of the cm_tutorial_table table into a0.
 void cmtutorial_make_gra_name(char* a0, s32 a1) {
     s32 v = gra_lang(cm_tutorial_table[a1].f);
-    sprintf(a0, D_00374270, cm_tutorial_table[a1].p, D_00374268[v]);
+    sprintf(a0, str_bar_lang_fmt, cm_tutorial_table[a1].p, D_00374268[v]);
 }
 }  // namespace n00283eb8

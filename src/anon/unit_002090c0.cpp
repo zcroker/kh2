@@ -178,6 +178,8 @@ void func_002090c0(u8* base, PppCmd* c) {
 // 002090f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002090f8 {
 extern u8 ppp_data_header asm("ppp_data_header");
+// Particle command cleanup for the model emitter: frees its part array and the two
+// optional extra arrays.
 /*TARGET 002090f8*/
 void pppRyjMegaBirthModelDes(u32 pppPObj, PppCmd* pppCmd) asm("_Z23pppRyjMegaBirthModelDesjj");
 void pppRyjMegaBirthModelDes(u32 pppPObj, PppCmd* pppCmd) {

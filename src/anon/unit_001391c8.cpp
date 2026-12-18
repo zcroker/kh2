@@ -65,6 +65,8 @@ void dk__Obj2D__draw(void) {}
 // ---- 00139200 from src/anon/auto80_199_queue.cpp
 namespace n00139200 {
 struct Vtbl { u32 f_0; u32 f_4; };
+// Runs one queued 2D object task: calls the object's update (unless flag 0x20 is set)
+// while marking it current, then appends the object to the manager's draw queue.
 void func_00139200(Obj2DTask* a0) asm("_Z13func_00139200j");
 void func_00139200(Obj2DTask* a0) {
     u32 s0 = a0->obj;

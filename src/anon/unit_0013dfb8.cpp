@@ -344,6 +344,8 @@ void dk__LockOn__init(void) {
 // ---- 0013e808 from src/anon/auto80_199_queue.cpp
 namespace n0013e808 {
 struct Vtbl { u32 f_0; u32 f_4; u32 f_8; u32 f_c; u32 f_10; };
+// Frees the lock-on display: releases the main object and destroys the array of lock-on
+// mark sprites.
 void dk__LockOn__exit(void) asm("_Z16dk__LockOn__exitv");
 void dk__LockOn__exit(void) {
     u32 p = D_003486a0;

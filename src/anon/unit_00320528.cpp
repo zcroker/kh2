@@ -336,6 +336,8 @@ u32 YS__ACTION_FLYTORNADO__calc_movement(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00320968 (was src/anon/auto80_199_queue.cpp)
 namespace n00320968 {
+// Destructor body of a shop point object: destroys its two sound entries, its voice and
+// the base object (does not free the memory).
 /*TARGET 00320968*/
 void YS__SHOPPOINT__dtor(u32 self) asm("_Z19YS__SHOPPOINT__dtorj");
 void YS__SHOPPOINT__dtor(u32 self) {
@@ -364,6 +366,8 @@ void YS__SHOPPOINT__dtor(u32 self) {
 
 // 003209e8 (was src/anon/auto80_199_queue.cpp)
 namespace n003209e8 {
+// Deleting destructor of a shop point object: runs the shared object teardown (its two
+// sound entries, its voice and the base object) and frees it.
 /*TARGET 003209e8*/
 void YS__SHOPPOINT__dtor_delete(u32 self) asm("_Z26YS__SHOPPOINT__dtor_deletej");
 void YS__SHOPPOINT__dtor_delete(u32 self) {
@@ -400,6 +404,8 @@ extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
+// Destructor body of a game object: destroys its two sound entries, its voice and the
+// base object (does not free the memory).
 /*TARGET 00320a70*/
 void func_00320a70(u32 self) asm("func_00320a70");
 void func_00320a70(u32 self) {  // big_obj_dtor
@@ -428,6 +434,9 @@ void func_00320a70(u32 self) {  // big_obj_dtor
 
 // 00320af0 (was src/anon/auto80_199_queue.cpp)
 namespace n00320af0 {
+// Deleting destructor of a mass object (many simple copies drawn together): runs the
+// shared object teardown (its two sound entries, its voice and the base object) and
+// frees it.
 /*TARGET 00320af0*/
 void YS__MASSOBJ__dtor_delete(u32 self) asm("_Z24YS__MASSOBJ__dtor_deletej");
 void YS__MASSOBJ__dtor_delete(u32 self) {
@@ -559,6 +568,8 @@ void YS__LARGEZAKO__dtor_delete(void* p) {
 
 // 00320cb8 (gap; copy of 0x00320da8, was src/anon/auto80_199_queue.cpp)
 namespace n00320cb8 {
+// Destructor body of a crowd member object (other copy): destroys its two sound entries,
+// its voice and the base object (does not free the memory).
 /*TARGET 00320cb8*/
 void func_00320cb8(u32 self) asm("func_00320cb8");
 void func_00320cb8(u32 self) {
@@ -586,6 +597,8 @@ void func_00320cb8(u32 self) {
 
 // 00320d30 (was src/anon/auto80_199_queue.cpp)
 namespace n00320d30 {
+// Deleting destructor of a crowd member object (ex660): destroys its two sound entries,
+// its voice and the base object and frees it.
 /*TARGET 00320d30*/
 void YS__CROWD_M_EX660__dtor_delete(u32 self) asm("_Z30YS__CROWD_M_EX660__dtor_deletej");
 void YS__CROWD_M_EX660__dtor_delete(u32 self) {
@@ -614,6 +627,8 @@ void YS__CROWD_M_EX660__dtor_delete(u32 self) {
 
 // 00320da8 (was src/anon/auto80_199_queue.cpp)
 namespace n00320da8 {
+// Destructor body of a crowd member object (ex760): destroys its two sound entries, its
+// voice and the base object (does not free the memory).
 /*TARGET 00320da8*/
 void YS__CROWD_M_EX760__dtor(u32 self) asm("_Z23YS__CROWD_M_EX760__dtorj");
 void YS__CROWD_M_EX760__dtor(u32 self) {
@@ -641,6 +656,8 @@ void YS__CROWD_M_EX760__dtor(u32 self) {
 
 // 00320e20 (was src/anon/auto80_199_queue.cpp)
 namespace n00320e20 {
+// Deleting destructor of a crowd member object (ex760): destroys its two sound entries,
+// its voice and the base object and frees it.
 /*TARGET 00320e20*/
 void YS__CROWD_M_EX760__dtor_delete(u32 self) asm("_Z30YS__CROWD_M_EX760__dtor_deletej");
 void YS__CROWD_M_EX760__dtor_delete(u32 self) {
@@ -669,6 +686,8 @@ void YS__CROWD_M_EX760__dtor_delete(u32 self) {
 
 // 00320e98 (was src/anon/auto80_199_queue.cpp)
 namespace n00320e98 {
+// Destructor body of the mass effect manager object: destroys its two sound entries, its
+// voice and the base object (does not free the memory).
 /*TARGET 00320e98*/
 void YS__MASSEFFECT__MANAGER__dtor_complete(u32 self) asm("_Z38YS__MASSEFFECT__MANAGER__dtor_completej");
 void YS__MASSEFFECT__MANAGER__dtor_complete(u32 self) {
@@ -697,6 +716,8 @@ void YS__MASSEFFECT__MANAGER__dtor_complete(u32 self) {
 
 // 00320f18 (was src/anon/auto80_199_queue.cpp)
 namespace n00320f18 {
+// Deleting destructor of the mass effect manager object: runs the shared object teardown
+// (its two sound entries, its voice and the base object) and frees it.
 /*TARGET 00320f18*/
 void YS__MASSEFFECT__MANAGER__dtor_delete(u32 self) asm("_Z36YS__MASSEFFECT__MANAGER__dtor_deletej");
 void YS__MASSEFFECT__MANAGER__dtor_delete(u32 self) {
@@ -846,6 +867,8 @@ void zero_3_words(u32* a0) {  // zero_3_words
 
 // 003211c0 (was src/anon/auto80_199_queue.cpp)
 namespace n003211c0 {
+// Destructor body of a crowd event object: destroys its two sound entries, its voice and
+// the base object (does not free the memory).
 /*TARGET 003211c0*/
 void YS__CROWD_EVENT__dtor(u32 self) asm("_Z21YS__CROWD_EVENT__dtorj");
 void YS__CROWD_EVENT__dtor(u32 self) {
@@ -874,6 +897,8 @@ void YS__CROWD_EVENT__dtor(u32 self) {
 
 // 00321240 (was src/anon/auto80_199_queue.cpp)
 namespace n00321240 {
+// Deleting destructor of a crowd event object: runs the shared object teardown (its two
+// sound entries, its voice and the base object) and frees it.
 /*TARGET 00321240*/
 void YS__CROWD_EVENT__dtor_delete(u32 self) asm("_Z28YS__CROWD_EVENT__dtor_deletej");
 void YS__CROWD_EVENT__dtor_delete(u32 self) {

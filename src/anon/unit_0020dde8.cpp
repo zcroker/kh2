@@ -123,6 +123,8 @@ extern u8 D_01da8c40[] asm("D_01da8c40");
 struct W3728_NoTail { ~W3728_NoTail() {} };
 void dma_pri_list_add(void*, s32, s32, s32) asm("dma_pri_list_add");
 void dma_pri_list_add_b(void*, s32, s32, s32) asm("dma_pri_list_add_b");
+// Builds a chain of 289 DMA tag quadwords (each linked to the next), ends it, and adds
+// the two DMA lists to the priority list 9.
 /*TARGET 0020df70*/
 void u_call0_0020df70() asm("_Z16u_call0_0020df70v");
 void u_call0_0020df70() {

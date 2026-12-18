@@ -133,6 +133,8 @@ namespace n001dc1f8 {
 extern void* ryj_effect_list[2] asm("ryj_effect_list");
 extern s32 ryj_effect_count asm("ryj_effect_count");
 extern u8 ryj_effect_vtable asm("ryj_effect_vtable");
+// Second copy of the effect constructor: sets the vtable, clears its data, sets full
+// alpha, appends it to the global effect list and stores `flags` and `type`.
 void func_001dc1f8(RyjEffectObj* p, s32 a1, s32 a2) asm("func_001dc1f8");
 void func_001dc1f8(RyjEffectObj* p, s32 flags, s32 type) {
     p->relative = 0;
@@ -163,6 +165,8 @@ namespace n001dc278 {
 extern void* ryj_effect_list[2] asm("ryj_effect_list");
 extern s32 ryj_effect_count asm("ryj_effect_count");
 extern u8 ryj_effect_vtable asm("ryj_effect_vtable");
+// Constructor of an effect: sets the vtable, clears its data, sets full alpha, appends
+// it to the global effect list and stores `flags` and `type`.
 void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 a1, s32 a2) asm("_Z19ryj__EFFECT__EFFECTPhii");
 void ryj__EFFECT__EFFECT(RyjEffectObj* p, s32 flags, s32 type) {
     p->relative = 0;
@@ -860,6 +864,7 @@ void ryj__EFFECT__release_all(void) {
 // ---- 001dcf58 from src/anon/auto80_199_queue.cpp
 namespace n001dcf58 {
 extern u8 ryj_effect_list asm("ryj_effect_list");
+// Frees every effect in the global effect list whose type is `a0`.
 void func_001dcf58(u32 a0) asm("_Z13func_001dcf58j");
 void func_001dcf58(u32 a0) {
     u32 s1 = a0;

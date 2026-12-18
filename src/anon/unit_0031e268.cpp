@@ -165,6 +165,8 @@ extern u8 menu_tutorial_widget_vtable[] asm("menu_tutorial_widget_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 void big_obj_dtor_b(void*) asm("big_obj_dtor_b");
 void menu__Window__dtor(void*) asm("menu__Window__dtor");
+// Deleting destructor of the tutorial pause screen: destroys the tutorial window's items
+// and sequence, the window base and the menu window, and frees it.
 /*TARGET 0031e398*/
 void YS__TUTORIAL_PAUSE__dtor_delete(u8* p) asm("YS__TUTORIAL_PAUSE__dtor_delete");
 void YS__TUTORIAL_PAUSE__dtor_delete(u8* p) {
@@ -259,6 +261,8 @@ void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
 struct NoTail { ~NoTail() {} };
+// Destructor body of a message window base: destroys its animation entries, its tail,
+// page-turn cursor and frame sequences, then runs the window base destructor.
 /*TARGET 0031e590*/
 void big_obj_dtor_b(u8* p) asm("big_obj_dtor_b");
 void big_obj_dtor_b(u8* p)
@@ -657,6 +661,8 @@ extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
+// Destructor body of a game object: destroys its two sound entries, its voice and the
+// base object (does not free the memory).
 /*TARGET 0031ea00*/
 void func_0031ea00(u32 self) asm("func_0031ea00");
 void func_0031ea00(u32 self) {  // big_obj_dtor
@@ -685,6 +691,8 @@ void func_0031ea00(u32 self) {  // big_obj_dtor
 
 // 0031ea80 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ea80 {
+// Deleting destructor of a weapon object: runs the shared object teardown (its two sound
+// entries, its voice and the base object) and frees it.
 /*TARGET 0031ea80*/
 void YS__WEAPON__dtor_delete(u32 self) asm("_Z23YS__WEAPON__dtor_deletej");
 void YS__WEAPON__dtor_delete(u32 self) {
@@ -882,6 +890,8 @@ void func_0031ed40(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0031ed48 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ed48 {
+// Destructor body of an NPC object: destroys its two sound entries, its voice and the
+// base object (does not free the memory).
 /*TARGET 0031ed48*/
 void YS__NPC__dtor(u32 self) asm("_Z13YS__NPC__dtorj");
 void YS__NPC__dtor(u32 self) {
@@ -910,6 +920,8 @@ void YS__NPC__dtor(u32 self) {
 
 // 0031edc8 (was src/anon/auto80_199_queue.cpp)
 namespace n0031edc8 {
+// Deleting destructor of an NPC object: runs the shared object teardown (its two sound
+// entries, its voice and the base object) and frees it.
 /*TARGET 0031edc8*/
 void YS__NPC__dtor_delete(u32 self) asm("_Z20YS__NPC__dtor_deletej");
 void YS__NPC__dtor_delete(u32 self) {
@@ -1018,6 +1030,8 @@ u32 func_0031eec8(u32 a, u16* b) { a -= *b; return a; }
 
 // 0031eed8 (was src/anon/auto80_199_queue.cpp)
 namespace n0031eed8 {
+// Destructor body of a save point object: destroys its two sound entries, its voice and
+// the base object (does not free the memory).
 /*TARGET 0031eed8*/
 void YS__SAVEPOINT__dtor(u32 self) asm("_Z19YS__SAVEPOINT__dtorj");
 void YS__SAVEPOINT__dtor(u32 self) {
@@ -1046,6 +1060,8 @@ void YS__SAVEPOINT__dtor(u32 self) {
 
 // 0031ef58 (was src/anon/auto80_199_queue.cpp)
 namespace n0031ef58 {
+// Deleting destructor of a save point object: runs the shared object teardown (its two
+// sound entries, its voice and the base object) and frees it.
 /*TARGET 0031ef58*/
 void YS__SAVEPOINT__dtor_delete(u32 self) asm("_Z26YS__SAVEPOINT__dtor_deletej");
 void YS__SAVEPOINT__dtor_delete(u32 self) {
@@ -1128,6 +1144,8 @@ extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
+// Destructor body of a game object: destroys its two sound entries, its voice and the
+// base object (does not free the memory).
 /*TARGET 0031f040*/
 void func_0031f040(u32 self) asm("func_0031f040");
 void func_0031f040(u32 self) {  // big_obj_dtor
@@ -1156,6 +1174,8 @@ void func_0031f040(u32 self) {  // big_obj_dtor
 
 // 0031f0c0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031f0c0 {
+// Deleting destructor of a standard (generic) object: runs the shared object teardown
+// (its two sound entries, its voice and the base object) and frees it.
 /*TARGET 0031f0c0*/
 void YS__STDOBJ__dtor_delete(u32 self) asm("_Z23YS__STDOBJ__dtor_deletej");
 void YS__STDOBJ__dtor_delete(u32 self) {

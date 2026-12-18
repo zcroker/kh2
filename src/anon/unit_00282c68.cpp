@@ -227,6 +227,8 @@ extern u8* D_0035f2b0 asm("D_0035f2b0");
 extern u8* D_0035f2b4 asm("D_0035f2b4");
 extern u8* cm_tutorial_work asm("cm_tutorial_work");
 typedef void (*VF2830b8)(u8*);
+// Closes the camp menu tutorial screen: releases its two handles and destroys its
+// sprites and work area.
 /*TARGET 002830b8*/
 void cm_tutorial_destroy(void) asm("cm_tutorial_destroy");
 void cm_tutorial_destroy(void) {
@@ -397,6 +399,8 @@ extern s32 camp_menu_lay asm("camp_menu_lay");
 extern char D_00374250[] asm("D_00374250");
 extern Ent283 cm_tutorial_table[] asm("cm_tutorial_table");
 extern u16 D_00374318[] asm("D_00374318");
+// Camp menu tutorial screen: creates the page counter and title text sprites if needed,
+// then writes "page n / total" and the current tutorial's title.
 /*TARGET 002833f8*/
 void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
 void Tz__CmTutorial__CreateList(void) {
@@ -608,6 +612,8 @@ u32 entry416_by_masked_index(u32 a0) {  // entry416_by_masked_index
 
 // 00283a58 (was src/anon/auto80_199_queue.cpp)
 namespace n00283a58 {
+// Returns a story stage 0-2 from progress flags 2256, 2257 and 2267. Probably picks
+// which tutorial set applies.
 /*TARGET 00283a58*/
 u32 func_00283a58(void) asm("_Z13func_00283a58v");
 u32 func_00283a58(void) {

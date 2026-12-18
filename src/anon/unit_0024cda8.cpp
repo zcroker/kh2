@@ -831,7 +831,7 @@ extern u32 ttpt_top_sel asm("ttpt_top_sel");
 extern s32 D_0035edf4 asm("D_0035edf4");
 extern u8 D_003722e0[] asm("D_003722e0");
 extern u8 D_003722e8[] asm("D_003722e8");
-extern char D_00372140[] asm("D_00372140");
+extern char str_time_mmssff_fmt[] asm("str_time_mmssff_fmt");
 extern char D_00372150[] asm("D_00372150");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void memset(void*, s32, s32) asm("memset");
@@ -858,7 +858,7 @@ void Tz__TTPT__UpdateScore(void)
         n = func_00192c40(YS__MESSAGE__Get__94859(0xcb99), buf);
         s32 a, b, c, d;
         dk__Clock__vCountToHMSMS(it->v, &a, &b, &c, &d);
-        YS__MESSAGE__Sprintf(buf + n, D_00372140, b, c, d);
+        YS__MESSAGE__Sprintf(buf + n, str_time_mmssff_fmt, b, c, d);
     } else if (it->type == 3) {
         n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00372150, it->v));
         u32 msg = YS__MESSAGE__Get__94859(0xcb98);

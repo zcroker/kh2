@@ -373,6 +373,9 @@ void func_0010d570(Act* self, s32, Tgt* out) {
         }
     }
 }
+// Ally target search: among attackable enemies within twice the search range of the
+// ally, picks the one farthest from the party character (probably) and writes it to
+// `out`.
 void func_0010d730(Act* self, s32, Tgt* out) asm("func_0010d730");
 void func_0010d730(Act* self, s32, Tgt* out) {
     Hit hit;

@@ -345,7 +345,7 @@ u32 YS__BTLOBJ__turn_to_target(u32 a0, u32 a1, u32 a2, u32 a3);
 // 00187400: moved to src/anon/unit_00185d10.cpp
 u32 YS__BTLOBJ__turn_to_target_range(u32 a0, u32 a1, u32 a2, u32 a3);
 
-void func_00188bf8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00188bf8: definition moved into src/anon/unit_00188848.cpp
+void partram_set_h0_backup(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00188bf8: definition moved into src/anon/unit_00188848.cpp
 
 u32 func_0018b1b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018b1b8: definition moved into src/yasui/libys/npc.cpp
 

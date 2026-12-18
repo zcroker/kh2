@@ -399,7 +399,7 @@ char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) {
 // 0016f4b8 (from src/anon/batch_w41.cpp)
 namespace n0016f4b8 {
 extern char D_004f63d8[] asm("D_004f63d8");
-extern char D_0036c450[] asm("D_0036c450");
+extern char str_obj_a_ext_fmt[] asm("str_obj_a_ext_fmt");
 extern u32 region_language asm("region_language");
 void sprintf(char*, const char*, ...) asm("sprintf");
 char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) asm("YS__OBJENTRY__make_apdx_path");
@@ -407,7 +407,7 @@ char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) {
     s32 notSet = !(p->flags & 1);
     if (notSet) {
         if (!buf) buf = D_004f63d8;
-        sprintf(buf, D_0036c450, p->name, region_language);
+        sprintf(buf, str_obj_a_ext_fmt, p->name, region_language);
         return buf;
     }
     return 0;
@@ -417,8 +417,8 @@ char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) {
 // 0016f520 (from src/anon/batch_w80.cpp)
 namespace n0016f520 {
 extern char D_004f6400[] asm("D_004f6400");
-extern char D_0036c460[] asm("D_0036c460");
-extern char D_0036c468[] asm("D_0036c468");
+extern char str_obj_path_fmt[] asm("str_obj_path_fmt");
+extern char str_memo_mset_suffix[] asm("str_memo_mset_suffix");
 extern char str_obj_memo_mset_fmt[] asm("str_obj_memo_mset_fmt");
 s32 YS__OBJENTRY__is_exist_mset(void) asm("YS__OBJENTRY__is_exist_mset");
 void sprintf(char*, const char*, ...) asm("sprintf");
@@ -431,9 +431,9 @@ char* YS__OBJENTRY__make_mset_path(YsObjEntry* r, u32 key, char* buf) asm("YS__O
 char* YS__OBJENTRY__make_mset_path(YsObjEntry* r, u32 key, char* buf) {
     if (!buf) buf = D_004f6400;
     if (YS__OBJENTRY__is_exist_mset()) {
-        sprintf(buf, D_0036c460, r->mset_name);
+        sprintf(buf, str_obj_path_fmt, r->mset_name);
         if (get_bit28(key) || (YS__OBJENTRY__AllocFriendPriority(key) && r->type && func_00170978(buf) < 2)) {              
-            strcpy(strrchr(buf, '.'), D_0036c468);
+            strcpy(strrchr(buf, '.'), str_memo_mset_suffix);
         }
         return buf;
     }
@@ -1300,6 +1300,8 @@ u32 func_00170950(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00170978 (from src/anon/auto80_199_queue.cpp)
 namespace n00170978 {
+// Cache buffer load status for file `a0`: returns 0 if not cached or a high-priority
+// entry, 1 if still loading, 2 if loaded with no users, otherwise the state (3).
 u32 func_00170978(u32 a0) asm("func_00170978");
 u32 func_00170978(u32 a0) {
     YsCacheHeader* v0 = (YsCacheHeader*)YS__CACHE_BUFF__SearchByName(a0, (u32)-1);
@@ -1543,6 +1545,8 @@ void YS__CACHE_BUFF__WaitFlush(void* a) {
 // 00170e18 (from src/anon/auto200_999.cpp)
 namespace n00170e18 {
 extern u32 ys_cache_buff_list asm("ys_cache_buff_list");
+// Returns 1 if every entry in the cache buffer list has priority 10000 or more (or the
+// list is empty), else 0.
 u32 ys_cache_all_priority_high() asm("ys_cache_all_priority_high");
 u32 ys_cache_all_priority_high() {
     u32 p = ys_cache_buff_list;

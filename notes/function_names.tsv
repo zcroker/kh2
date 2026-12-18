@@ -9547,3 +9547,25 @@ addr	name	source	confidence	reason
 002830b8	cm_tutorial_destroy	opus-helper	likely	unit_00282c68: deletes D_0035f2b0 via vt[1], frees D_0035f2b4, runs dk__Sprite__dtor on the sprites inside cm_tutorial_work and frees it; called from the CmTop unit (2026-12-19)
 0029ad40	jm_dic_chara_any_registered	opus-helper	likely	unit_00299920: returns as soon as dk_obj2d_is_registered is true for any jm_dic_chara_info sprite (bases, 5x2 rows, +6104, +6512); caller uses it in the Jiminy "still busy" test with Tz__Jiminy__isExistParent / isExistSeqTbl (2026-12-19)
 00112ab8	kn__Friend__notify_player	opus-helper	likely	unit_001117d8: mode 0 (from PLAYER exec_damage with the DAMAGE) pushes the attacker onto friend_obj_list via friend_obj_list_push and clears flag 0x100 on both friends of kn_friend_party_chara; mode 1 (from party attack code) records the active enemy target and motion length in D_003417c4..d0 and clears flag 0x200 on both friends (2026-12-19)
+001b81e8	qwbuf_reset_get_base	opus-helper	likely	calls qwbuf_sync_reset, sets D_003511c1=1, returns qwbuf_base; called at the start of ryj__EFFECT__Calc/DrawTask and dk__OctDrawFile__drawObjectAll
+001b58b8	ys_limit_vm_list_insert	opus-helper	likely	obj_list_insert(ys_limit_instance->vm, 0, a, b, c); caller YS__trap_limit_camera_start path
+001a06e0	battle_report_counter_step	opus-helper	likely	p[0] = battle_report_counter_inc(p[0], p[1]); used next to YS__trap_score_update
+0027ea78	simple_stat_anim_is_current	opus-helper	likely	true when simple_stat_sprite anim equals simple_stat_table[simple_stat_index].field_4
+002535d0	campmenu_get_pause_sound_mode	opus-helper	likely	returns 2 if id is in camp_menu_pause_sound_list (or title_has_b9dc), else -1; result is passed to Tz__MenuSound__SetPause by both callers
+00253380	campmenu_id_in_table	opus-helper	likely	linear search of the -1-terminated id table D_003726b8; Tz__CampMenu__Start passes menuId
+0029a820	Tz__JmDic__CreateWork	opus-helper	likely	allocates jm_dic_work (0x388) and jm_dic_chara_info (0x1b3c, jm_dic_chara_info_ctor); called in the Tz__Jm*__Init sequence right before Tz__JmAnsem__Init; avoids the Tz__JmDic__Init clash (00322e58) noted in naming_review; jm_dic_* data now named
+00143318	dk_octree_get_model_obj	opus-helper	likely	returns the first word of dk_octree_model; wrapped by dk__Map__getModelObj and fed to kn__ModelObj__setAnimationSpeedRatio
+001041c0	gumibattle_get_mode_latched	opus-helper	likely	gumibattle.cpp getter of D_0032ba84 (set by func_00104210 to 1..3), lazily set to 1 when 0; Tz__GumiPause compares it with 3
+00104200	gumibattle_set_mode_value	opus-helper	likely	gumibattle.cpp setter D_0032ba80 = a (read by func_001041b0); func_00104210 calls it with mode 1/2/3
+00178570	player_make_movement_ctl_mode2	opus-helper	likely	YS__PLAYER__make_movement_dispatch picks it when ctl_player->field_4 == 2; zeroes movement, sets movement[1]=-1 only when command move_vec[3]>0 and move_vec[1]<0
+001786e0	player_make_movement_ctl_obj	opus-helper	likely	YS__PLAYER__make_movement_dispatch picks it for ctl modes 0x18 and 0x35; zeroes movement then takes it from D_00361f60_obj vt slot 9 with player field_b38+48
+0024f240	ttmy_sel_item_anim_is_current	opus-helper	likely	true when ttmy_sel_item is missing or its anim equals D_00372390[word_table_372368(D_0035ee2c)].b
+0024f1a0	ttmy_sel_item_sync_anim	opus-helper	likely	if ttmy_sel_item anim differs from the D_00372390 target for D_0035ee2c, clears D_0035ee2c and sets the anim (func_00138c10); sibling of 0024f240
+0027a990	cmability_sel_anim_matches	opus-helper	likely	computes the target anim (231, or D_00373e30 by Tz__CmAbility__Cur2AbiltyType) and returns sprite anim == target; CtrlTop/CtrlAbility wait on it before closing
+00272538	cmcustom_sel_anim_matches	opus-helper	likely	same pattern as cmability_sel_anim_matches: target 228 or D_00373a30[Tz__CmCustom__CurPos2CustomType], returns sprite anim == target; used twice in Tz__CmCustom ctrl
+001aeae0	enemy_dead_pax_globals_clear	opus-helper	likely	zeroes D_00350cc8/D_00350ccc/D_00350cd0, the dead obj / pax globals written by the 001aea60 dead override; called by YS__AreaStart
+001967f0	worldpoint_pair_get_message	opus-helper	likely	find_record_by_pair, message id from save_data or YS__CA_SHIP__lookup_area fallback, returns YS__MESSAGE__Get; result shown by billboard_show_disable_reason
+00263688	cmitem_cur_id_in_range_5_7_131	opus-helper	likely	returns id_in_range_5_7_131(*Tz__CmItem__isSoraOnly()); used by Tz__CmItem__SetupItemUseParty
+00275f08	jiminy_frame_set_item3_text	opus-helper	likely	sets jiminy_main_frame item[3] text to YS__MESSAGE__Get(i), or 0 when i < 0
+00244db8	heft_leave_new_marks	opus-helper	likely	vt[5] on each registered heft_new_marks sprite (2 x 408 bytes); same as heco/mumi/trte_leave_new_marks (new evidence since review: heft_new_marks data now named, sibling naming precedent)
+00188bf8	partram_set_h0_backup	opus-helper	likely	saves the u16 at p[0] into SR_0032fb1a then stores a1 there; YS__MISSION__OptionInit calls it on partram 1 with 41

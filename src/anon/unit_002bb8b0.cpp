@@ -143,6 +143,8 @@ s32 se3d_node_is_playing(void*) asm("se3d_node_is_playing");
 void se3d_calc_distance_volume(void*) asm("se3d_calc_distance_volume");
 void ssl_cmd31_update(u32, u32, s16, s16) asm("ssl_cmd31_update");
 void SOUND__destroySe(u32, s32) asm("SOUND__destroySe");
+// Same state machine as the voice-bank version but for a voice played on the IOP sound
+// driver: start, distance volume updates, and free when done.
 void se3d_iop_voice_calc(struct S2bb* p) asm("se3d_iop_voice_calc");
 void se3d_iop_voice_calc(struct S2bb* p) {
     switch (p->state) {
@@ -178,6 +180,9 @@ void SE3D__checkVolume(U20_Fade*) asm("SE3D__checkVolume");
 void vsb_voice_set_volume(u32, u32, s32, s32) asm("vsb_voice_set_volume");
 void vsb_voice_play(u32, u32, s32, s32) asm("vsb_voice_play");
 void SOUND__destroySe(u32, u32) asm("SOUND__destroySe");
+// Per-frame state machine of a 3D positioned voice from the voice bank: state 1 sets the
+// volume and starts playback, state 2 updates volume by distance or frees the sound once
+// it stops, state 3 frees it.
 void se3d_vsb_voice_calc(U20_Fade* f) asm("se3d_vsb_voice_calc");
 void se3d_vsb_voice_calc(U20_Fade* f) {
     switch (f->state) {
@@ -738,6 +743,8 @@ extern L2bc7f0 sound_node_list asm("sound_node_list");
 extern L2bc7f0 D_01e2aa88 asm("D_01e2aa88");
 extern P2bc7f0 D_01e2aa90 asm("D_01e2aa90");
 void zero_one_word_c(void*) asm("zero_one_word_c");
+// Static init and cleanup for the sound node lists: on init clears the two lists and
+// sets up the 64-entry free node pool; on cleanup destroys the pool.
 void se_cpp_static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18se_cpp_static_initjjjj");
 void se_cpp_static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff && a0 == 1) {

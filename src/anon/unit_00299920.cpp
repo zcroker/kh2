@@ -627,10 +627,10 @@ extern s8 D_0035f5c4 asm("D_0035f5c4");
 struct Obj2dHeapV { u8 p0[20]; u32 f_14; };
 /*TARGET 0029a820*/
 // Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
-void func_0029a820(void) asm("func_0029a820");
+void Tz__JmDic__CreateWork(void) asm("Tz__JmDic__CreateWork");
 // Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
 extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
-void func_0029a820(void) {
+void Tz__JmDic__CreateWork(void) {
     jm_dic_work = func_001063c0(0x388, func_00103570());
     // The address of the global is taken before the allocation, so the store after the
     // constructor call is ready as soon as the call returns.
@@ -872,6 +872,8 @@ void jmdic_set_image_index(s32) asm("jmdic_set_image_index");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void Tz__JmDic__SetupCharaSel() asm("Tz__JmDic__SetupCharaSel");
 void jmdic_setup_chara_info_page() asm("jmdic_setup_chara_info_page");
+// Jiminy's Journal characters section setup for the current mode: world select,
+// character list (with the image set for some modes) or character info page.
 /*TARGET 0029ae40*/
 void Tz__JmDic__Setup() asm("Tz__JmDic__Setup");
 void Tz__JmDic__Setup() {

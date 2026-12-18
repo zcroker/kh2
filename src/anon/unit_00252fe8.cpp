@@ -28,7 +28,7 @@
 namespace n00252fe8 {
 void Tz__MenuCommon__SetOneInter() asm("Tz__MenuCommon__SetOneInter");
 s32 func_002888c8() asm("func_002888c8");
-s32 func_002535d0(s32) asm("func_002535d0");
+s32 campmenu_get_pause_sound_mode(s32) asm("campmenu_get_pause_sound_mode");
 void Tz__MenuSound__SetPause(s32) asm("Tz__MenuSound__SetPause");
 s32 func_0028cbf8() asm("func_0028cbf8");
 s16 func_0028d0c8(s32) asm("func_0028d0c8");
@@ -48,7 +48,7 @@ void Tz__CampMenu__Init(s32 id) {
     Tz__MenuCommon__SetOneInter();
     s32 k = id;
     if (id == 10) k = func_002888c8();
-    if (k != 9 && k != 15 && k != 8) Tz__MenuSound__SetPause(func_002535d0(k));
+    if (k != 9 && k != 15 && k != 8) Tz__MenuSound__SetPause(campmenu_get_pause_sound_mode(k));
     campmenu_saved_priority.a = D_0035f3d4v;
     campmenu_saved_priority.b = !func_0028cbf8() ? -1 : func_0028d0c8(0);
     Tz__MenuBase__Init(id, 4, 0);

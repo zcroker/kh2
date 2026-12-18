@@ -76,6 +76,8 @@ void YS__FIELDOBJ__dtor_delete(u8* p) {
 
 // 0031f388 (was src/anon/auto80_199_queue.cpp)
 namespace n0031f388 {
+// Destructor body of a treasure chest object: destroys its two sound entries, its voice
+// and the base object (does not free the memory).
 /*TARGET 0031f388*/
 void YS__TREASURE_BOX__dtor(u32 self) asm("_Z22YS__TREASURE_BOX__dtorj");
 void YS__TREASURE_BOX__dtor(u32 self) {
@@ -104,6 +106,8 @@ void YS__TREASURE_BOX__dtor(u32 self) {
 
 // 0031f408 (was src/anon/auto80_199_queue.cpp)
 namespace n0031f408 {
+// Deleting destructor of a treasure chest object: runs the shared object teardown (its
+// two sound entries, its voice and the base object) and frees it.
 /*TARGET 0031f408*/
 void YS__TREASURE_BOX__dtor_delete(u32 self) asm("_Z29YS__TREASURE_BOX__dtor_deletej");
 void YS__TREASURE_BOX__dtor_delete(u32 self) {
@@ -178,6 +182,8 @@ void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
+// Destructor body of a message window (generic copy): destroys its animation entries,
+// its tail, page-turn cursor and frame sequences, then runs the window base destructor.
 /*TARGET 0031f4f0*/
 void func_0031f4f0(u8* p) asm("func_0031f4f0");
 void func_0031f4f0(u8* p)
@@ -247,6 +253,8 @@ void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
+// Destructor body of a message window (generic copy): destroys its animation entries,
+// its tail, page-turn cursor and frame sequences, then runs the window base destructor.
 /*TARGET 0031f638*/
 void func_0031f638(u8* p) asm("func_0031f638");
 void func_0031f638(u8* p)
@@ -318,6 +326,8 @@ void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
+// Destructor body of a message window (generic copy): destroys its animation entries,
+// its tail, page-turn cursor and frame sequences, then runs the window base destructor.
 /*TARGET 0031f780*/
 void func_0031f780(u8* p) asm("func_0031f780");
 void func_0031f780(u8* p)
@@ -354,6 +364,8 @@ void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
 void func_00105110(u8*) asm("func_00105110");
+// Deleting destructor of the check (yes/no) message window: destroys its animation
+// entries and sequences, runs the window base destructor and frees it.
 /*TARGET 0031f820*/
 void YS__WINDOW_CHECK__dtor_delete(u8* p) asm("YS__WINDOW_CHECK__dtor_delete");
 void YS__WINDOW_CHECK__dtor_delete(u8* p)
@@ -580,6 +592,8 @@ void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
+// Destructor body of a message window (generic copy): destroys its animation entries,
+// its tail, page-turn cursor and frame sequences, then runs the window base destructor.
 /*TARGET 0031fac0*/
 void func_0031fac0(u8* p) asm("func_0031fac0");
 void func_0031fac0(u8* p)

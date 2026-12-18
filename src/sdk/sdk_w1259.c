@@ -53,7 +53,7 @@ typedef struct { int status; void *func; void *stack; int size; void *gp; int pr
 extern TP cdvd_callback_thread_param;
 extern int cdvd_callback_thread_id;
 extern char D_002f67a0[];
-extern char D_00376b70[];
+extern char str_cd_callback_thread[];
 extern int func_00305420(TP *);
 extern void StartThread(int, int);
 extern void func_003054b0(int, int);
@@ -63,5 +63,5 @@ extern int sceOpen(void *, int);
 extern int sceRead(int, void *, int);
 extern int sceClose(int);
 extern int atoi(char *);
-extern char D_003762c8[];
+extern char str_rom0_romver[];
 int gs_romver_is_newer(void);  // 0x002f2020: definition moved into src/sdk/libgraph_002f1e18.c

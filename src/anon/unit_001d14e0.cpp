@@ -462,6 +462,9 @@ u32 YS__MISSION_COUNT__limit_deactivate(u32 a0) {
 // ---- 001d1b60 from src/anon/auto80_199_queue.cpp
 namespace n001d1b60 {
 void func_001d17b0(u32 a0, s32) asm("func_001d17b0");
+// Sets a mission counter to `newCount`, clamped to 0..max. Sends signal 123 when it
+// first reaches the max and signal 14 when it first drops to 0, then updates the
+// display.
 void YS__MISSION_COUNT__set(u32 mission, s32 newCount) asm("_Z22YS__MISSION_COUNT__setji");
 void YS__MISSION_COUNT__set(u32 mission, s32 newCount) {
     Mission2D* m = (Mission2D*)mission;
@@ -565,6 +568,9 @@ u32 YS__MISSION_GAUGE__init(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d1d00 from src/anon/auto80_199_queue.cpp
 namespace n001d1d00 {
+// Opens the gauge display of a mission: sets it up, copies the start value as a float
+// and (when it has a display) reopens the mission gauge bound to that value with the
+// max.
 void func_001d1d00(u32 missionArg) asm("_Z13func_001d1d00j");
 void func_001d1d00(u32 missionArg) {
     u32 missionAddr = missionArg;
@@ -783,6 +789,9 @@ void YS__COMBOCOUNTER__dtor_delete(void** p) {
 
 // ---- 001d20a8 from src/anon/auto80_199_queue.cpp
 namespace n001d20a8 {
+// Opens the on-screen counter of a mission: sets it up, works out the digit count from
+// the max if not set and opens the counter display bound to the count. Stores the
+// counter handle.
 void func_001d20a8(u32 missionArg) asm("_Z13func_001d20a8j");
 void func_001d20a8(u32 missionArg) {
     u32 missionAddr = missionArg;
@@ -1229,6 +1238,8 @@ struct Q001d { u32 a; FU001d f; };
 struct S001d { s32 end; s32 cur; Q001d e[3]; u32 cur_a; f32 cur_f; f32 timer; };
 s32 func_00197920(S001d*) asm("func_00197920");
 void info_win_user_open(S001d*, u32, f32) asm("info_win_user_open");
+// Info window queue update: while a message is shown counts down its timer; then opens
+// the next queued message (3-entry ring) or reopens the current one.
 void YS__INTERVAL_INFO__exec(S001d* info) asm("YS__INTERVAL_INFO__exec");
 void YS__INTERVAL_INFO__exec(S001d* info)
 {

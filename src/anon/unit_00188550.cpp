@@ -34,6 +34,8 @@ namespace src0 {
 // 188550
 namespace src0 {
 using namespace w100_a11;
+// Runs queued shouts (up to 64): each shout is heard by every object at once, or after a
+// random delay up to its time. Clears the shout after use.
 void YS__ACT__ExecTask(void) asm("YS__ACT__ExecTask");
 void YS__ACT__ExecTask(void) {
     E11* e = ys_act_shout_list;

@@ -200,6 +200,8 @@ void dk__POLYGONSE__destroy(void) asm("dk__POLYGONSE__destroy");
 void pointlight_exit(void) asm("pointlight_exit");
 void func_00106420(void*) asm("func_00106420");
 void dk__OctDrawFile__dtor(u8*) asm("dk__OctDrawFile__dtor");
+// Frees the map octree data: polygon sounds, point lights, the map files, the model and
+// the collision and draw files.
 void dk__Octree__destroy(void) asm("dk__Octree__destroy");
 void dk__Octree__destroy(void)
 {
@@ -227,6 +229,8 @@ void dk__Octree__destroy(void)
 
 // ---- 00143060 from src/anon/auto80_199_queue.cpp
 namespace n00143060 {
+// Turns off map group `a0` in the map draw data and in every loaded map file (collision,
+// sound and other parts).
 void dk__Octree__disableGroup(u32 a0) asm("_Z24dk__Octree__disableGroupj");
 void dk__Octree__disableGroup(u32 a0) {
     u32 groupId = a0 & 0xFF;
@@ -253,6 +257,8 @@ void dk__Octree__disableGroup(u32 a0) {
 
 // ---- 00143110 from src/anon/auto80_199_queue.cpp
 namespace n00143110 {
+// Turns on map group `a0` in the map draw data and in every loaded map file (collision,
+// sound and other parts).
 void dk__Octree__enableGroup(u32 a0) asm("_Z23dk__Octree__enableGroupj");
 void dk__Octree__enableGroup(u32 a0) {
     u32 groupId = a0 & 0xFF;
@@ -430,8 +436,8 @@ void dk__Octree__setColor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 // ---- 00143318 from src/anon/tiny_more.cpp
 namespace n00143318 {
 extern u32 dk_octree_model asm("dk_octree_model");
-u32 func_00143318(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00143318jjjj");
-u32 func_00143318(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 p = dk_octree_model; return *(u32*)((u32)p + (0)); }
+u32 dk_octree_get_model_obj(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z23dk_octree_get_model_objjjjj");
+u32 dk_octree_get_model_obj(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 p = dk_octree_model; return *(u32*)((u32)p + (0)); }
 }  // namespace n00143318
 
 // ---- 00143328 from src/anon/tiny_wrappers_imp.cpp
@@ -1087,6 +1093,9 @@ extern W2389Cam* dk_octree_draw_file asm("dk_octree_draw_file");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 W2389Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void mat4_transform_perspective(void* d, void* m, void* v, u32 f) asm("mat4_transform_perspective");
+// Works out the spot light size on screen from the player's position: projects the
+// position and a point 200 units lower, then stores the spot size and position in the
+// map draw data.
 void dk__Octree__calcSpotSize(void) asm("dk__Octree__calcSpotSize");
 void dk__Octree__calcSpotSize(void) {
     if (D_0034881c != 0) {

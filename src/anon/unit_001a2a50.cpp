@@ -374,6 +374,9 @@ namespace i10 {
 extern u8 D_0032f1f0 asm("D_0032f1f0");
 extern u8 save_data asm("save_data");
 u32 YS__ITEM_TABLE__Get(...) asm("YS__ITEM_TABLE__Get");
+// Returns whether item `a0` is owned: for flag items it checks the bit in the key item
+// bitfield; otherwise it reads the stored count from the save data (type 19 items always
+// return 0).
 u32 func_001a3570(u32 a0) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 u32 func_001a3570(u32 a0) {
     u8* p = (u8*)YS__ITEM_TABLE__Get(a0);  // table24_find_by_id

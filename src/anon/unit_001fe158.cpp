@@ -177,6 +177,9 @@ extern "C" G* ppp_data_header;
 struct V { u16 cnt, frame, idx; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 p0; s32 id; u16 spd; };
+// Particle step: advances a texture animation by the command's speed, moving to the next
+// key when the current one's time is used up; at the end it loops (flag 0x80) or holds
+// the last key.
 void func_001fe6a8(u8* o, M* m, PDesc* d) asm("func_001fe6a8");
 void func_001fe6a8(u8* o, M* m, PDesc* d)
 {

@@ -247,6 +247,9 @@ struct Ent64 { s32 h[3]; u8 pad[52]; };
 extern Ent64 ssl_cmd_slots[512] asm("ssl_cmd_slots");
 void func_003058a0(s32) asm("func_003058a0");
 s32 ssl_voice_pending_count(s32 a, s32 b, s32 c) asm("_Z23ssl_voice_pending_countjjjj");
+// Counts pending sound commands: with `c` = 0, voice play commands (code 29) for bank
+// `a` and optionally id `b`; with `c` < 0 all code 25 commands; otherwise code 25
+// commands for `c`.
 /*TARGET 002b79cc*/
 s32 ssl_voice_pending_count(s32 a, s32 b, s32 c) asm("_Z23ssl_voice_pending_countjjjj");
 s32 ssl_voice_pending_count(s32 a, s32 b, s32 c)

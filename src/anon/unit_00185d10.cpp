@@ -695,6 +695,9 @@ void YS__PRIZEBOX__DropNmPresent(u8*, s32) asm("YS__PRIZEBOX__DropNmPresent");
 
 // 186740
 namespace src17 {
+// Battle object blown away by damage `v`: faces toward or away from the hit (picking
+// motion `a2` or `a3`), starts the blow with vertical speed `y` and value `w`, flags a
+// finishing blow and may drop a present.
 void YS__BTLOBJ__exec_damage_blow(u8* p, V186* v, u32 a2, u32 a3, f32 y, f32 w) asm("YS__BTLOBJ__exec_damage_blow");
 void YS__BTLOBJ__exec_damage_blow(u8* p, V186* v, u32 a2, u32 a3, f32 y, f32 w) {
   QV267 c;
@@ -1336,6 +1339,9 @@ static inline void Back187(QW187* t, Obj187* self) { QW187 v; YS__OBJ__get_dir(&
 
 // 187018
 namespace src28 {
+// Default reflect reaction of a battle object (its attack bounced off): Trinity players
+// use their own handler; otherwise plays a reflect motion (air or ground, default 43 or
+// 41) and pushes it back at speed `spd` (default 50). Runs once per event.
 void YS__BTLOBJ__exec_reflect_default(Obj187* self, Ev187* ev, s32 a2, s32 mot, f32 spd) asm("YS__BTLOBJ__exec_reflect_default");
 void YS__BTLOBJ__exec_reflect_default(Obj187* self, Ev187* ev, s32 a2, s32 mot, f32 spd) {
     QW187 t;
@@ -1541,6 +1547,9 @@ void _ZN2YS6BTLOBJ4deadEv(u8*) asm("_ZN2YS6BTLOBJ4deadEv");
 
 // 187520
 namespace src33 {
+// Adds `n` HP to a battle object's sheet entry `idx`. Allies in stun recover from it,
+// others may react; then the sheet changes, the gauge and lock-on update, and the main
+// entry hitting 0 kills the object. Returns the new HP.
 s32 YS__BTLOBJ___OVR_add_hp(u8* self, s32 n, s32 idx, u8 flag) asm("YS__BTLOBJ___OVR_add_hp");
 s32 YS__BTLOBJ___OVR_add_hp(u8* self, s32 n, s32 idx, u8 flag) {
     E187* t = (E187*)YS_BTL(self)->sheet_p;
@@ -1854,6 +1863,9 @@ void YS__ACT__start(W1788Q*, s32*) asm("YS__ACT__start");
 
 // 187be8
 namespace src42 {
+// Starts the next queued action from the 16-entry queue if not busy. Entries with flag 1
+// are passed to Xemnas instead and the next one is tried. Returns 1 if an action
+// started.
 s32 YS__ACT__check_start(W1788Q* q) asm("YS__ACT__check_start");
 s32 YS__ACT__check_start(W1788Q* q) {
     s32 r;

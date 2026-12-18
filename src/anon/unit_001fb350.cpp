@@ -863,6 +863,9 @@ void func_001fc658(u8* a0, u8* t) {
 
 // 001fc678 (was src/anon/auto80_199_queue.cpp)
 namespace n001fc678 {
+// Particle command: normalizes the owner's three axis vectors, transforms its position
+// by the current matrix and multiplies the current matrix by the axes (rotates the
+// effect to match its owner).
 /*TARGET 001fc678*/
 void pppKeParMatR(PppPObj* pppPObj) asm("_Z12pppKeParMatRj");
 void pppKeParMatR(PppPObj* pppPObj) {

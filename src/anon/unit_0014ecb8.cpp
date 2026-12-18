@@ -509,6 +509,9 @@ void dk__NEXT_EXP__ctor(void*) asm("dk__NEXT_EXP__ctor");
 void dk__GET_MUNNY__ctor(void*) asm("dk__GET_MUNNY__ctor");
 extern Sys* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline void* halloc(u32 n) { Sys* s = dk_obj2d_heap; return s->heap->vt->alloc(s->heap, n, 0); }
+// Creates the information displays: clears the slots, then allocates the timer, the info
+// window (with its message and cursor sprite), the next-level EXP display and the munny
+// pickup display.
 /*TARGET 0014f300*/
 void dk__INFORMATION__init(void* a0) asm("_Z21dk__INFORMATION__initPv");
 void dk__INFORMATION__init(void* a0) {
@@ -1219,6 +1222,9 @@ void dk__COUNTER__create(W1630Menu *self, u32 a1, u32 a2, s32 mode, s32 hasExtra
 
 // 00150260 (was src/anon/auto80_199_queue.cpp)
 namespace n00150260 {
+// Prints number `a1` with a format string into a buffer, then for `a2` digits (last
+// digit first) writes the table entry from `a0` for each digit value into `a3`. Probably
+// builds the digit sprites of a counter.
 /*TARGET 00150260*/
 void func_00150260(u32 a0, u32 a1, s32 a2, u32 a3) asm("_Z13func_00150260jjij");
 void func_00150260(u32 a0, u32 a1, s32 a2, u32 a3) {
@@ -2771,6 +2777,8 @@ void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) {
 
 // 00152718 (was src/anon/auto80_199_queue.cpp)
 namespace n00152718 {
+// Level-up info: draws the sub message line of a sprite layout at the given offset (17
+// pixels below the sprite position), if it has one.
 /*TARGET 00152718*/
 void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29levelup_info_draw_sub_messagejjjj");
 void levelup_info_draw_sub_message(u32 spriteExLayout, u32 a1, u32 a2, u32 a3) {

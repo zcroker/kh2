@@ -924,7 +924,7 @@ void func_00281f30(s32) asm("func_00281f30");
 void func_00139620(u8*) asm("func_00139620");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 s32 func_002570a0(s32) asm("func_002570a0");
-s32 func_00263688(s32) asm("func_00263688");
+s32 cmitem_cur_id_in_range_5_7_131(s32) asm("cmitem_cur_id_in_range_5_7_131");
 s32 cmitem_id_in_list(s32) asm("cmitem_id_in_list");
 s32 func_00281100(s32) asm("func_00281100");
 s32 func_00281140(s32, s32) asm("func_00281140");
@@ -960,7 +960,7 @@ void Tz__CmItem__SetupItemUseParty(void)
     func_0028dcc0(b, a);
     ((DkSpriteMessage*)b)->text = YS__MESSAGE__Get(0xb943);
     k = func_002570a0(10);
-    if (func_00263688(k) || cmitem_id_in_list(k)) cnt = 1;
+    if (cmitem_cur_id_in_range_5_7_131(k) || cmitem_id_in_list(k)) cnt = 1;
     else cnt = func_00281100(cm_top_party_info);
     for (i = 0; i < cnt; i++) {
         Tz__Select__SetItem(camp_menu_sub_sel, i, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, -1, h[0], h[1]);
@@ -969,7 +969,7 @@ void Tz__CmItem__SetupItemUseParty(void)
         func_00138c68(p, 0, func_0023aa78(p + 24) * i);
         func_00139620(p);
         func_0028dcc0(p, a);
-        ((DkSpriteMessage*)p)->text = func_00263688(k) ? YS__MESSAGE__Get(0xb944) : func_00281140(cm_top_party_info, i);
+        ((DkSpriteMessage*)p)->text = cmitem_cur_id_in_range_5_7_131(k) ? YS__MESSAGE__Get(0xb944) : func_00281140(cm_top_party_info, i);
     }
     func_0028b1e8(camp_menu_sub_sel, 1);
     Tz__Select__SetCurrent(camp_menu_sub_sel, 0, 1, 0, 2);
@@ -1926,6 +1926,9 @@ I262* Tz__CmItem__isSoraOnly(u32) asm("Tz__CmItem__isSoraOnly");
 void helpmess_set(u16) asm("helpmess_set");
 s32 func_002570a0(s32) asm("func_002570a0");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+// Camp menu items: sets the help text for the current mode: category hint in the
+// category list, the selected item's description (with a Sora-only note) in the item
+// list, and the item's text when using it.
 /*TARGET 00262af8*/
 void Tz__CmItem__UpdateHelpMess(void) asm("Tz__CmItem__UpdateHelpMess");
 void Tz__CmItem__UpdateHelpMess(void) {

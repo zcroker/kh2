@@ -1230,6 +1230,8 @@ void itemstat_ctor_a(u32 self) {
 namespace n00290b00 {
 u32 memset(...) asm("memset");
 void func_00323e98(u32) asm("func_00323e98");
+// Second copy of the item stat display constructor: builds the base, clears the layout
+// and ids, clears its 16-byte work and sets its 7 stat percentages to 100.
 void itemstat_ctor_b(u32 self) asm("itemstat_ctor_b");
 void itemstat_ctor_b(u32 self) {
     func_00323e98(self);

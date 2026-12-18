@@ -90,6 +90,8 @@ extern W1809Heap* ys_vm_allocator asm("ys_vm_allocator");
 void* vm_refcount_alloc(s32) asm("vm_refcount_alloc");
 void* vm_refcount_retain(void*) asm("vm_refcount_retain");
 
+// Second copy of the script VM constructor: stores the info and references, allocates
+// stack and work areas, sets up the shared variable block and adds a reference to `a3`.
 void YS__VM__ctor_b(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
     o->f34 = a2;
     o->f38 = a3;
@@ -121,6 +123,9 @@ extern W1809Heap* ys_vm_allocator asm("ys_vm_allocator");
 void* vm_refcount_alloc(s32) asm("vm_refcount_alloc");
 void* vm_refcount_retain(void*) asm("vm_refcount_retain");
 
+// Constructor of a script VM: stores the script info and references, allocates its stack
+// and work areas (size from the info plus 256 each), allocates or retains the shared
+// variable block and increments the reference count of `a3`.
 void YS__VM__ctor(W1809ObjC8* o, W1809InfoC8* info, void* a2, W1809RefC8* a3) {
     o->f34 = a2;
     o->f38 = a3;

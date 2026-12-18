@@ -50,6 +50,8 @@ u32 Tz__CmItem__isSoraOnly(u32 a0) {
 
 // 00263340 (was src/anon/auto80_199_queue.cpp)
 namespace n00263340 {
+// Camp menu items: called when the selection changes. Kind 1 updates the equip list and
+// help text, kind 10 updates the list text or redraws, others just update the help text.
 /*TARGET 00263340*/
 void cmitem_on_select_change(u32 a0, u32 a1) asm("_Z23cmitem_on_select_changejj");
 void cmitem_on_select_change(u32 a0, u32 a1) {
@@ -150,6 +152,8 @@ void Tz__CmItem__GetItemInfo(s32 a) {
 // 00263570 (was src/anon/auto80_199_queue.cpp)
 namespace n00263570 {
 void func_00262768(void) asm("_Z13func_00262768v");
+// Camp menu items: cycles the item category forward (`a0` = -10) or back through the 5
+// categories and refreshes the list.
 /*TARGET 00263570*/
 void cmitem_cycle_category(s32 a0) asm("_Z21cmitem_cycle_categoryi");
 void cmitem_cycle_category(s32 a0) {
@@ -217,10 +221,10 @@ u8 id_in_range_5_7_131(u16) asm("id_in_range_5_7_131");
 /*TARGET 00263688*/
 // 0x00258d58: definition moved into src/anon/unit_002588e8.cpp
 
-u8 func_00263688(void) asm("func_00263688");
+u8 cmitem_cur_id_in_range_5_7_131(void) asm("cmitem_cur_id_in_range_5_7_131");
 // 0x00258d58: definition moved into src/anon/unit_002588e8.cpp
 
-u8 func_00263688(void) {
+u8 cmitem_cur_id_in_range_5_7_131(void) {
     return id_in_range_5_7_131(*Tz__CmItem__isSoraOnly());  // id_in_range_5_7_131
 }
 }  // namespace n00263688
@@ -302,6 +306,8 @@ s32 func_002637e8(s32 a) {
 
 // 00263858 (was src/anon/auto80_199_queue.cpp)
 namespace n00263858 {
+// Camp menu items: fixes the list cursor after item `a0` was removed, moving the cursor
+// or scroll back one step when needed.
 /*TARGET 00263858*/
 void cmitem_fix_cursor_after_remove(s32 a0) asm("_Z30cmitem_fix_cursor_after_removei");
 void cmitem_fix_cursor_after_remove(s32 a0) {

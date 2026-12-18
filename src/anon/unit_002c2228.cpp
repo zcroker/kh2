@@ -709,6 +709,8 @@ void Tz__LayMsg__SetSeqNum__84943(WmLandingLyt*, Prm54*) asm("Tz__LayMsg__SetSeq
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10__84943(u8*, s32) asm("func_00138c10");
 void func_002cb0e8(u8*, u8*, f32) asm("func_002cb0e8");
+// World map landing screen: switches to mode 2 with the mode 2 sequences and layouts,
+// plays animation 94 on the header sprite and moves the camera to its mode 2 target.
 void dk__WM_LANDING__set_mode2(WmLanding* o) asm("dk__WM_LANDING__set_mode2");
 void dk__WM_LANDING__set_mode2(WmLanding* o)
 {
@@ -767,6 +769,9 @@ void Tz__LayMsg__SetSeqNum__99908(WmLandingLyt*, Prm80*) asm("Tz__LayMsg__SetSeq
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10__99908(u8*, s32) asm("func_00138c10");
 void func_002cb0e8(u8*, u8*, f32) asm("func_002cb0e8");
+// World map landing screen: switches to mode 3 by setting the sequence and layout of
+// both entry lists and the 9 text layouts to the mode 3 set, plays animation 96 on the
+// header sprite and moves the camera to its mode 3 target.
 void dk__WM_LANDING__set_mode3(WmLanding* o) asm("dk__WM_LANDING__set_mode3");
 void dk__WM_LANDING__set_mode3(WmLanding* o)
 {

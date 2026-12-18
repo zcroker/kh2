@@ -578,6 +578,9 @@ u32 func_002cab58() {
 namespace n002cab98 {
 
 
+// Opens the world map Gummi route landing menu (if not already open): sets up 2D,
+// allocates and creates the menu from the world map layout file with argument `a0`, and
+// switches to state 3.
 void func_002cab98(u32 a0) asm("func_002cab98");
 void func_002cab98(u32 a0) {
     u32 s1 = a0;

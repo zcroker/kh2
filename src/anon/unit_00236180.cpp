@@ -416,6 +416,8 @@ void YI__IMAGE__InitLoadImage(u8* p) {  // obj_dispatch_bitfield64
 
 // 00236830 (was src/anon/auto80_199_queue.cpp)
 namespace n00236830 {
+// Uploads an image to video memory: from the image cache if it uses one, otherwise sends
+// its texture and its color table when their upload flags are set.
 /*TARGET 00236830*/
 void func_00236830(void* imageRaw) asm("_Z13func_00236830Pv");
 void func_00236830(void* imageRaw) {
@@ -630,6 +632,8 @@ void yi_image_freeze_clut_gray_all(u8* p, f32 f) {
 
 // 00236c38 (was src/anon/auto80_199_queue.cpp)
 namespace n00236c38 {
+// Frees the images of an image freeze object: destroys each 416-byte image back to
+// front, frees the array and clears the pointer.
 /*TARGET 00236c38*/
 void YI__IMAGE_FREEZE__free_images(void* imageFreezeRaw) asm("_Z29YI__IMAGE_FREEZE__free_imagesPv");
 void YI__IMAGE_FREEZE__free_images(void* imageFreezeRaw) {

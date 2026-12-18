@@ -311,6 +311,9 @@ void dk__Sprite__draw(void*) asm("dk__Sprite__draw");
 s32 dk__SpriteMessage__drawMessage(void*) asm("dk__SpriteMessage__drawMessage");
 void dk__Sprite__getPosAddOffset(void*, s32*, s32*) asm("dk__Sprite__getPosAddOffset");
 s32 func_0023a918(void*) asm("func_0023a918");
+// Draws a menu item: skips if its linked 2D object or sprite is not ready, draws the
+// sprite and its message text (with image-cache handling when the menu has a pending
+// image load), then calls the item's draw callback with its position.
 void func_0028c678(MI* o) asm("func_0028c678");
 void func_0028c678(MI* o) {
     if (o->f396 && !dk_obj2d_is_registered(o->f396)) return;

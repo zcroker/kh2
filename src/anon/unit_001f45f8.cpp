@@ -795,6 +795,9 @@ typedef PppPObj O;
 typedef PppCmd X;
 extern s32 ppp_stop asm("ppp_stop");
 extern M* ppp_part_mng asm("ppp_part_mng");
+// Particle step: when the command matches the part, adds the command's rate values
+// (rotation, position and four corner colors) to the part's rates; then adds the rates
+// to the part's rotation, position and colors.
 void func_001f5670(O* o, P* p, X* c) asm("func_001f5670");
 void func_001f5670(O* o, P* p, X* c) {
     if (ppp_stop != 0) return;

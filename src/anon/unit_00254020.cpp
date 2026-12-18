@@ -977,6 +977,8 @@ void Tz__CmTop__LeaveAll(void)
 
 // 002550e8 (was src/anon/auto80_199_queue.cpp)
 namespace n002550e8 {
+// Camp menu top page: returns the layout, list, munny and time displays to their normal
+// state and sets the side sprite back to animation 47.
 /*TARGET 002550e8*/
 void func_002550e8(void) asm("_Z13func_002550e8v");
 void func_002550e8(void) {
@@ -1723,6 +1725,8 @@ void Tz__CmTop__UpdateHelpMess() {
 
 // 00256aa0 (was src/anon/auto80_199_queue.cpp)
 namespace n00256aa0 {
+// Camp menu top page: removes the menu object, the side sprite, the munny and time
+// displays and the selection history.
 /*TARGET 00256aa0*/
 void cmtop_leave_menuobj_munny_time(void) asm("_Z30cmtop_leave_menuobj_munny_timev");
 void cmtop_leave_menuobj_munny_time(void) {
@@ -2250,6 +2254,8 @@ void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) {
 
 // 00257530 (was src/anon/auto80_199_queue.cpp)
 namespace n00257530 {
+// Camp menu top page: plays the warning window animation for side `a0` and opens the
+// confirm selection if it is not already open.
 /*TARGET 00257530*/
 void func_00257530(u32 a0) asm("_Z13func_00257530j");
 void func_00257530(u32 a0) {
@@ -2299,6 +2305,8 @@ void CmTop_LeaveWarningWin() {
 
 // 00257610 (was src/anon/auto80_199_queue.cpp)
 namespace n00257610 {
+// Pause menu top page: returns 1 if the warning window for side `a0` is shown and the
+// menu sequence sprite is playing its loop animation.
 /*TARGET 00257610*/
 u32 Tz__CmTop__isLoopWarningWin(u32 a0) asm("_Z27Tz__CmTop__isLoopWarningWinj");
 u32 Tz__CmTop__isLoopWarningWin(u32 a0) {

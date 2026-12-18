@@ -36,6 +36,8 @@ void YS__OBJ__attach(YsObj*, YsObj*, u32, u32) asm("YS__OBJ__attach");
 void func_0016bd60(YsObj*, u32) asm("func_0016bd60");
 void YS__STDOBJ__reset_special_command(u32) asm("YS__STDOBJ__reset_special_command");
 void func_00112778(u32, u32) asm("func_00112778");
+// Ends Stitch's limit: resets the player's scale and camera, restores shadows,
+// reattaches his weapons to the player, and clears the special command.
 /*TARGET 001195a8*/
 void kn__Stitch__end_limit(KnStitch* w) asm("kn__Stitch__end_limit");
 void kn__Stitch__end_limit(KnStitch* w) {

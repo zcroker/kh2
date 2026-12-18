@@ -200,7 +200,7 @@ s32 func_00103b38(void) asm("func_00103b38");
 u8 MENU__isPauseMenu(s32) asm("MENU__isPauseMenu");
 s32 MENU__getReserveType(void) asm("MENU__getReserveType");
 void menu_set_request_id(s32) asm("menu_set_request_id");
-s32 func_00253380(u32) asm("func_00253380");
+s32 campmenu_id_in_table(u32) asm("campmenu_id_in_table");
 void func_00253538(s32) asm("func_00253538");
 void MENU__startPauseTask(void) asm("MENU__startPauseTask");
 struct V287 {

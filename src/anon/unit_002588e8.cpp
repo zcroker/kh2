@@ -415,6 +415,8 @@ extern u16 D_0035f096 asm("D_0035f096");
 void func_0014cbe0(u32*, u32*, u32*, u32*) asm("func_0014cbe0");
 void Tz__MultiSeq__setMultiNum(s32, u16*, s32, s32) asm("Tz__MultiSeq__setMultiNum");
 void func_00258eb8_i(s32 a) asm("_Z23Tz__CmComm__SetDrawTimei");
+// Save/load menu: builds the play time as digits (minutes, a separator, then up to 3
+// hour digits without leading zeros) and sets them on number sprite `a`.
 /*TARGET 00258eb8*/
 void func_00258eb8_i(s32 a) asm("_Z23Tz__CmComm__SetDrawTimei");
 void func_00258eb8_i(s32 a)
@@ -1006,6 +1008,9 @@ E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
 
+// Runs the save menu as a blocking loop with key `key`: flushes the cache, loads the
+// menu data, stops soft reset, waits for the pending task, sets up the save screen and
+// loops control, memory card and draw until it ends.
 void func_002598b8(u32 key) {
     if (YS__CACHE_BUFF__IsFlushing()) func_00170888(key);
     Tz__CMData__FreeDataIdx(1);
@@ -3505,6 +3510,9 @@ u32 func_00263d28(void) asm("func_00263d28");
 extern u32 cm_sl_list_sel asm("cm_sl_list_sel");
 extern u32 D_0035f6c4 asm("D_0035f6c4");
 extern u16 D_00372f40[] asm("D_00372f40");
+// Save/load menu: sets the help text for the current mode: the slot description in the
+// slot list, fixed messages for modes 19 and 12, a formatted message for mode 1,
+// otherwise clears it.
 /*TARGET 0025d560*/
 u32 cmsave_update_help_mess(void) asm("cmsave_update_help_mess");
 u32 cmsave_update_help_mess(void) {
@@ -3639,6 +3647,8 @@ u32 Tz__CmSave__Exit(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0025d748 (was src/anon/auto80_199_queue.cpp)
 namespace n0025d748 {
+// Closes the save/load menu windows: removes the layout and both selections, the warning
+// window, the light cursor and the selector items. Returns the last call's result.
 /*TARGET 0025d748*/
 u32 cmsave_destroy_windows(void) asm("_Z22cmsave_destroy_windowsv");
 u32 cmsave_destroy_windows(void) {
@@ -3774,6 +3784,9 @@ extern u8 D_00373100[] asm("D_00373100");
 extern u8 D_00373108[] asm("D_00373108");
 extern u8 D_00373130[] asm("D_00373130");
 extern u8 D_00373138[] asm("D_00373138");
+// Sets up the Load menu: creates its layout, the selection history and help text,
+// selects the last used memory card slot, sets the start mode and builds the confirm
+// window.
 /*TARGET 0025d918*/
 void Tz__CmLoad__Setup(void) asm("Tz__CmLoad__Setup");
 void Tz__CmLoad__Setup(void)

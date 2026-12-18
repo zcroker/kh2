@@ -163,7 +163,7 @@ void ttmy_set_msg_by_index(s32 i);  // 0x0024eff8: definition moved into src/ano
 struct Obj253410 { u8 pad[37]; u8 active : 1; };
 u8* func_0014aba8(void);
 void func_00258b00(void*, s32);
-void* func_002535d0(s32);
+void* campmenu_get_pause_sound_mode(s32);
 void Tz__MenuSound__SetPause(void*);
 void Tz__CampMenu__Start(s32, s32);
 static inline u8 isOff253410(Obj253410* o) { return !o->active; }
@@ -191,7 +191,7 @@ extern u8* jiminy_main_frame;
 s32 YS__MESSAGE__Get(s32);
 struct S275 { u8 pad[408]; s32 v; };
 static inline S275* sub275() { return (S275*)(jiminy_main_frame + 1308); }
-void func_00275f08(s32 i);  // 0x00275f08: definition moved into src/anon/unit_002748a0.cpp
+void jiminy_frame_set_item3_text(s32 i);  // 0x00275f08: definition moved into src/anon/unit_002748a0.cpp
 
 u8* func_00294000(s32);
 u8 func_002941d8(u8*);

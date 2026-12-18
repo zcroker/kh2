@@ -331,6 +331,9 @@ void sprintf(char*, char*, u32) asm("sprintf");
 void func_0023fa90(u8*, char*) asm("func_0023fa90");
 u32 func_0023f988(u8*, s32) asm("func_0023f988");
 void dk__SpriteImage__create(u8*, s32, u32, s32) asm("dk__SpriteImage__create");
+// Constructor of the 2D Light Cycle (Tron) minigame display: creates its image sprite
+// and two sprites, loads its layout file by name and creates the background image
+// sprite.
 /*TARGET 002875e8*/
 void Tz__Mg2DTron__Mg2DTron(u8** o) asm("Tz__Mg2DTron__Mg2DTron");
 void Tz__Mg2DTron__Mg2DTron(u8** o) {
@@ -478,6 +481,9 @@ void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 // clear_global_flag_return_m1
 void Tz__MenuItem__init(u32) asm("Tz__MenuItem__init");
 void Tz__MenuBase__SavePadInit(u32) asm("Tz__MenuBase__SavePadInit");
+// Sets up the menu system: initializes the 2D objects and allocator, clears the image
+// cache, resets mode state and pads, stores the menu kind `a` and argument `b` (creating
+// the 5360-byte menu work when `b` is set) and initializes items and the saved pad.
 /*TARGET 00287910*/
 void Tz__MenuBase__Init(u32 a, u32 b, u8 c) asm("Tz__MenuBase__Init");
 void Tz__MenuBase__Init(u32 a, u32 b, u8 c) {
@@ -1027,6 +1033,8 @@ void global_zero_4dwords(void) {  // global_zero_4dwords
 // 00288040 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00288040
 extern u64* menu_base_save_pad asm("menu_base_save_pad");
+// Returns 1 if a saved pad record exists and any of its four 64-bit words is nonzero (a
+// pad state was saved for the menu), else 0.
 /*TARGET 00288040*/
 u32 MenuBase::isSavePad() {
     u64* p = menu_base_save_pad;

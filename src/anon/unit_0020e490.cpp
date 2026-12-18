@@ -22,7 +22,7 @@ namespace n0020e490 {
 
 void puts(const char*) asm("puts");
 void exit(s32)  asm("exit")__attribute__((noreturn));
-extern char D_00370720[] asm("D_00370720");
+extern char str_oef2_texture_load_error[] asm("str_oef2_texture_load_error");
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32) asm("sceGsSetDefLoadImage");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void func_003058a0(s32) asm("func_003058a0");
@@ -46,7 +46,7 @@ void op_oef2_texture_load(Tex* t, u32 flag) asm("op_oef2_texture_load");
 void op_oef2_texture_load(Tex* t, u32 flag) {
     u8 buf[96];
     if (!t->data) {
-        puts(D_00370720);
+        puts(str_oef2_texture_load_error);
         exit(1);
     }
     sceGsSetDefLoadImage(buf, (s16)t->w, t->b10 >> 2, t->b24, t->b8 << 4, t->b9 << 4, t->h12, t->h14);
@@ -63,14 +63,14 @@ namespace n0020e548 {
 
 void puts(const char*) asm("puts");
 void exit(s32)  asm("exit")__attribute__((noreturn));
-extern char D_00370748[] asm("D_00370748");
+extern char str_oef2_clut_load_error[] asm("str_oef2_clut_load_error");
 void gs_upload_image_blocks(u32, u8, u16, u32) asm("gs_upload_image_blocks");
 struct Oef2ClutV { u16 f_0; u16 p2; u32 f_4; };
 /*TARGET 0020e548*/
 void op_oef2_clut_load(u8* p, u32 b) asm("op_oef2_clut_load");
 void op_oef2_clut_load(u8* p, u32 b) {
     if (!((Oef2ClutV*)p)->f_4) {
-        puts(D_00370748);
+        puts(str_oef2_clut_load_error);
         exit(1);
     }
     gs_upload_image_blocks(((Oef2ClutV*)p)->f_4, p[9], *(u16*)p, b);

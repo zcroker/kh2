@@ -36,6 +36,8 @@ extern G20c580* ppp_part_mng asm("ppp_part_mng");
 extern s32 ppp_stop asm("ppp_stop");
 void megabirth_model_filter_emit(void*, void*, void*, u8*) asm("megabirth_model_filter_emit");
 void megabirth_model_filter_calc(M20c580*, C20c580*, I20c580*, s32, u8*) asm("megabirth_model_filter_calc");
+// Particle emitter that spawns models: each frame (unless effects are paused) updates
+// busy items and emits new ones when the period has passed, up to the per-frame max.
 /*TARGET 0020c580*/
 void megabirth_model_filter_update(M20c580* m, C20c580* c, s32 a2) asm("megabirth_model_filter_update");
 void megabirth_model_filter_update(M20c580* m, C20c580* c, s32 a2) {
@@ -517,6 +519,9 @@ struct Motion {
 struct MotionDef { s32 id; Vec3 p, v, a; f32 s, sv, sa; };
 extern s32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
+// Particle step: when the command matches the part, adds its acceleration, velocity,
+// position and scale rates; then integrates velocity and position and scale, and outputs
+// the scaled position.
 void func_0020cfd8(u8* base, MotionDef* d, PppCmd* c) asm("func_0020cfd8");
 void func_0020cfd8(u8* base, MotionDef* d, PppCmd* c) {
     if (ppp_stop != 0) return;

@@ -316,6 +316,8 @@ extern void* dk_command_special_image asm("dk_command_special_image");
 extern u8* D_00348058 asm("D_00348058");
 extern u8* D_00348054 asm("D_00348054");
 void func_00106420(void*) asm("func_00106420");
+// Frees the command menu display: releases the special command image and destroys the
+// two arrays of command entry sprites.
 void dk__COMMAND_ONE__exit(void) asm("dk__COMMAND_ONE__exit");
 void dk__COMMAND_ONE__exit(void)
 {
@@ -365,6 +367,8 @@ struct T13a {
 extern u8 dk_command_draw_vtable asm("dk_command_draw_vtable");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 u32 func_00239700(void*) asm("func_00239700");
+// Second copy of the command menu display constructor: sets the vtable, clears its ids,
+// flags and slots, constructs its sprite sequence and sets its scales to 1.
 void dk__COMMAND_DRAW__COMMAND_DRAW_2(T13a* t) asm("dk__COMMAND_DRAW__COMMAND_DRAW_2");
 void dk__COMMAND_DRAW__COMMAND_DRAW_2(T13a* t) {
     t->vtbl = &dk_command_draw_vtable;
@@ -597,6 +601,9 @@ u32 command_draw_global_off(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0013b348 (from src/anon/auto80_199_queue.cpp)
 namespace n0013b348 {
+// Opens the battle command menu display for player command `a0`: if it exists just sets
+// the command; otherwise creates the command entries and the display, sets it up and
+// keeps it hidden.
 void func_0013b348(u32 a0) asm("func_0013b348");
 void func_0013b348(u32 a0) {
     u32 playerCmd = a0;
@@ -1740,6 +1747,8 @@ void dk__COMMAND_DRAW__createBGSprite_2(u8* p) {
 // 0013d390 (from src/anon/auto80_199_queue.cpp)
 namespace n0013d390 {
 extern Pair8 D_00348578[] asm("D_00348578");
+// Command menu display: returns 1 if the background sprite is busy or a command skip is
+// active (then plays the skip animation), else 0.
 u32 dk__COMMAND_DRAW__updateBGSkip(u32 a0) asm("dk__COMMAND_DRAW__updateBGSkip");
 u32 dk__COMMAND_DRAW__updateBGSkip(u32 commandDraw) {
     u32 sprite = (u32)&((DkCommandDraw*)commandDraw)->sprite;
@@ -1806,6 +1815,8 @@ u32 COMMAND_DRAW::isSpecialCommand() {
 // 0013d4c8 (from src/anon/auto80_199_queue.cpp)
 namespace n0013d4c8 {
 void dk__COMMAND_DRAW__releaseSlotsFromStart(u32 a0) asm("dk__COMMAND_DRAW__releaseSlotsFromStart");
+// Resets the command menu display: clears four global words, releases its slots and
+// clears its background, mode and state fields.
 void command_draw_global_reset(void) asm("command_draw_global_reset");
 void command_draw_global_reset(void) {
     u32* p = &D_004573c0;

@@ -320,6 +320,8 @@ struct w243_E2c { u8 pad[0xf8]; s32 len; u8 pad2[344 - 0xfc]; };
 struct w243_E14 { u16 h; u8 pad[18]; };
 struct w243_E10 { u32 a; s32 i; s32 off; u8 pad[12]; };
 struct w243_O { u8 pad[0x10]; w243_E10* t10; w243_E14* t14; u8 pad2[0x24 - 0x18]; s32 cnt; u8 pad3[4]; w243_E2c* arr; u8* base; s32 cnt34; u8 pad4[0x4c - 0x38]; s32 idx; };
+// Finds the `n`th sequence of a 2D layout that is placed at frame `x` in the current
+// animation group. Returns its 344-byte sequence, or 0.
 /*TARGET 0023c3e0*/
 u8* YI__LAYOUT__SearchSequence(w243_O* o, s32 x, s32 n) asm("YI__LAYOUT__SearchSequence");
 u8* YI__LAYOUT__SearchSequence(w243_O* o, s32 x, s32 n) {
@@ -495,6 +497,9 @@ void wtarget294_00239bf8(void*, s32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
 s32 yi_layout_get_last_frame(Obj*, s32) asm("yi_layout_get_last_frame");
 void YI__SEQUENCE__Init(Item*, u8*, u8*) asm("YI__SEQUENCE__Init");
 u8 YI__LAYOUT__GetLoopMode(Obj*) asm("YI__LAYOUT__GetLoopMode");
+// Switches a 2D layout to animation group `idx`: rebuilds its sequence array for the
+// group's parts, works out the last frame and loop mode, and starts each sequence with
+// its image.
 /*TARGET 0023c728*/
 void YI__LAYOUT__ChangeNumber(Obj* o, s32 idx) asm("YI__LAYOUT__ChangeNumber");
 void YI__LAYOUT__ChangeNumber(Obj* o, s32 idx) {

@@ -47,6 +47,8 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 cm_equip_work asm("cm_equip_work");
 extern s32 D_00373730 asm("D_00373730");
 extern s32 D_00373734 asm("D_00373734");
+// Camp menu equip page: clears the "new" mark of the selected item and switches its row
+// sprite to the seen or history animation.
 /*TARGET 0026a900*/
 void cmequip_mark_cur_item_seen(void) asm("cmequip_mark_cur_item_seen");
 void cmequip_mark_cur_item_seen(void) {
@@ -202,6 +204,9 @@ namespace n0026ad68 {
 
 u32 func_002811b0(u32, s32) asm("_ZN2Tz9PartyInfo10GetPartNumEi");
 u32 func_002815b8(void) asm("_ZN2Tz9PartyInfo10GetNowFormEv");
+// Equips item `a1` in slot `a0`: returns the old item to the inventory, sets the new one
+// and removes it from the inventory; changes the shown weapon if it is the current
+// member's weapon. Returns 1, or 0 if unchanged.
 /*TARGET 0026ad68*/
 u32 func_0026ad68(u32 a0, u32 a1) asm("_Z13func_0026ad68jj");
 u32 func_0026ad68(u32 a0, u32 a1) {
@@ -350,6 +355,8 @@ struct P26b008 { u8 pad[580]; Q26b008* q; };
 extern u32 D_0035f010_26b008 asm("cm_top_party_info");
 s32 func_00257070_26b008(s32) asm("func_00257070");
 P26b008* func_00281180_26b008(u32, s32) asm("func_00281180");
+// Camp menu equip page: auto replenish check for the current member's item slots: each
+// slot gets back its previous item when that item is still in the equipped list.
 /*TARGET 0026b008*/
 void Tz__CmEquip__CheckAutoReplenishment() asm("Tz__CmEquip__CheckAutoReplenishment");
 void Tz__CmEquip__CheckAutoReplenishment()
@@ -707,6 +714,8 @@ void* Tz_CmEquip_GetFormMsgTbl() { return &D_00373788; }
 
 // 0026b860 (was src/anon/auto80_199_queue.cpp)
 namespace n0026b860 {
+// Camp menu equip page: moves to the next (`a0` nonzero) or previous party member,
+// wrapping around, and shows that member.
 /*TARGET 0026b860*/
 u32 func_0026b860(u32 a0) asm("_Z13func_0026b860j");
 u32 func_0026b860(u32 a0) {

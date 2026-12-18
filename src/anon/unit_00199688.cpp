@@ -481,6 +481,9 @@ void YS__UNIT_GROUP__appear_npc() asm("YS__UNIT_GROUP__appear_npc");
 void YS__UNIT_GROUP__activate() asm("YS__UNIT_GROUP__activate");
 void Ti__ACTION_PO_JUMP__exec_jump() asm("Ti__ACTION_PO_JUMP__exec_jump");
 extern YsPlayerObj* ys_player asm("ys_player");
+// Runs the signal action of a unit group by its type: area jump check, spawn units, end,
+// NPC appear, map group activate, a Pooh jump action, or setting a player value. Returns
+// 0 when the action stops further processing, else 1.
 s32 YS__UNIT_GROUP__run_signal_action(W1809O19a1* o, s32 a1) asm("YS__UNIT_GROUP__run_signal_action");
 s32 YS__UNIT_GROUP__run_signal_action(W1809O19a1* o, s32 a1) {
     W1809S19a1* p = o->p;
@@ -552,6 +555,9 @@ s32 Ti__MiniGame__is_enable_unit(u32) asm("Ti__MiniGame__is_enable_unit");
 u8* Ti__MGObj__find_free_member_buffer(u32) asm("Ti__MGObj__find_free_member_buffer");
 It40* Ti__MGObj__append_member_from_zone(u8*, u32, Obj39*, u8*) asm("Ti__MGObj__append_member_from_zone");
 void Ti__MGObj__append_member__39(u32, Obj39*, Ent39*, It40*, It40*) asm("Ti__MGObj__append_member");
+// Spawns the units of a group for a minigame: adds the zone members first, then the
+// linked members (each tied to its parent), keeping the first members alive while
+// linking.
 void YS__UNIT_GROUP__init_minigame(Obj39* o) asm("YS__UNIT_GROUP__init_minigame");
 void YS__UNIT_GROUP__init_minigame(Obj39* o)
 {
@@ -657,7 +663,7 @@ V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void YS__OBJ__get_dir(V4*, void*) asm("YS__OBJ__get_dir");
 void dk__BILLBOARD__DrawGuide(u8, u8, u8) asm("dk__BILLBOARD__DrawGuide");
 void billboard_show_disable_reason(f32, s32) asm("billboard_show_disable_reason");
-s32 func_001967f0(u8, u8, s32) asm("func_001967f0");
+s32 worldpoint_pair_get_message(u8, u8, s32) asm("worldpoint_pair_get_message");
 static inline f32 vnorm(V4* v) {
     f32 len;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)"
@@ -679,7 +685,7 @@ s32 YS__UNIT_GROUP__jump_area(void* self, u8* ids, f32* pos, u8 flag, u8 arg) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0" : "=f"(dot) : "r"(&v), "r"(&w) : "$8", "memory");
     if (dot >= z) {
         if (flag) dk__BILLBOARD__DrawGuide(ids[1], ids[0], arg);
-        else billboard_show_disable_reason(6.0f, func_001967f0(ids[0], ids[1], 0));
+        else billboard_show_disable_reason(6.0f, worldpoint_pair_get_message(ids[0], ids[1], 0));
         return 1;
     }
     return 0;
@@ -821,6 +827,8 @@ s32 func_0019ab30(s32* p) {
 
 // 0019ab80 (from src/anon/auto80_199_queue.cpp)
 namespace n0019ab80 {
+// Lowers a unit group's remaining count: sends signal 3 with the group id when it
+// reaches 0, and signal 2 when no group has units left (all enemies defeated).
 void unit_group_dec_count(u32 unitGroup) asm("unit_group_dec_count");
 void unit_group_dec_count(u32 unitGroup) {
     u32 flags = ((UnitGroup*)unitGroup)->flags;
@@ -1244,6 +1252,8 @@ void YS__UNIT_GROUP__activate(u32 a0, u32 a1) asm("YS__UNIT_GROUP__activate");
 // a1 holds at +0x6c a record whose bytes 0x2e/0x2f are map group numbers plus one.
 struct Act19Info { u8 pad_0x0[0x2e]; u8 group_2e; u8 group_2f; };
 struct Act19 { u8 pad_0x0[0x6c]; u32 info; };
+// Activates a unit group's map groups: turns on its "show" map group if off and turns
+// off its "hide" map group if on.
 void YS__UNIT_GROUP__activate(u32 a0, u32 a1) {
     (void)a0;
     Act19* s0 = (Act19*)a1;

@@ -188,6 +188,9 @@ void worldmap__MessageWidget__dtor_delete(u8* o) {
 
 // ---- 002beef8 from src/anon/auto80_199_queue.cpp
 namespace n002beef8 {
+// World map message widget update: updates its message box; once the box reaches state 3
+// (and the widget is not done) it closes the box, runs a world map callback and marks
+// the widget done. Always returns 1.
 u32 worldmap_msgwidget_update(WmMessageWidget* self) asm("_Z25worldmap_msgwidget_updatePh");
 u32 worldmap_msgwidget_update(WmMessageWidget* self) {
     WmMessageWidget* w = self;
@@ -660,6 +663,8 @@ typedef struct O2
 void *landing_find_entry_by_kind(u8, void *) asm("landing_find_entry_by_kind");
 s32 test_bit_by_halfword(void *) asm("test_bit_by_halfword");
 void YS__SINGLETON_EFFECT__start_bind(void *, s32, void *) asm("YS__SINGLETON_EFFECT__start_bind");
+// World map symbol: if any landing point of its kind has its episode flag set, starts
+// the episode appear effect on it (kinds 2 and up only).
 void worldmap__Symbol__appearEpisode(O2 *p) asm("worldmap__Symbol__appearEpisode");
 void worldmap__Symbol__appearEpisode(O2 *p)
 {
@@ -1265,6 +1270,9 @@ void YS__TARGET__get_camera_collision_pos(V58a*, void*) asm("YS__TARGET__get_cam
 extern V58a D_01e2bc70 asm("D_01e2bc70");
 extern V58a D_01e2bc80 asm("D_01e2bc80");
 extern V58a D_01e2bc90 asm("D_01e2bc90");
+// World map lock-on camera: computes the eye (`out1`) and look-at (`out2`) points from a
+// point 15% of the way from the ship to the target, with an eye offset that blends from
+// near to far as the distance goes from 1000 to 6000.
 void worldmap__LockOnCamera__getEyeAt(O58a* o, V58a* out1, V58a* out2) asm("worldmap__LockOnCamera__getEyeAt");
 void worldmap__LockOnCamera__getEyeAt(O58a* o, V58a* out1, V58a* out2) {
     V58a c;

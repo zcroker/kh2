@@ -75,6 +75,9 @@ extern G1f34* ys_lightcycle_pref asm("ys_lightcycle_pref");
 s32 YS__ACTION_LIGHTCYCLE__IsRun(Mv*) asm("YS__ACTION_LIGHTCYCLE__IsRun");
 void YS__ACTION_LIGHTCYCLE__CheckCrash(Mv*) asm("YS__ACTION_LIGHTCYCLE__CheckCrash");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
+// Light Cycle control: checks for crashes while running, picks the left or right lean
+// motion from the steering, adds forward speed while running (or stops), and plays the
+// lean motion.
 void YS__ACTION_LIGHTCYCLE__control(void* self, Mv* m) asm("YS__ACTION_LIGHTCYCLE__control");
 void YS__ACTION_LIGHTCYCLE__control(void* self, Mv* m) {
     s32 mot = 0;

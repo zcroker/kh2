@@ -22,7 +22,7 @@ extern int cdvd_callback_sema;
 extern int cdvd_callback_thread_id;
 extern int cdvd_debug_level;
 extern int D_01e331d4;
-extern char D_00376b48[];
+extern char str_cdcbfunc_debug_fmt[];
 extern int func_00305660(int);
 extern void func_00305460(void);
 extern void scePrintf(const char *, ...);
@@ -78,7 +78,7 @@ void cdvd_callback_thread(void)
             func_00305460();
         }
         if (cdvd_debug_level > 0)
-            scePrintf(D_00376b48, cdvd_user_callback, D_00363de4);
+            scePrintf(str_cdcbfunc_debug_fmt, cdvd_user_callback, D_00363de4);
         cb = (void (*)(int))cdvd_user_callback;
         if (cb && V(D_00363de4)) {
             asm volatile("move %0,$28\n\tlw $28,%1" : "=r"(old) : "m"(D_01e331c4) : "memory");

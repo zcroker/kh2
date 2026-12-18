@@ -78,6 +78,8 @@ static inline LV269 operator+(const LV269& a, const LV269& b) {
 void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
+// Second copy of the axis-angle matrix builder: resets `m` to identity and fills its
+// rotation for angle `a->w` around the axis in `a`.
 void fmatrix_from_axis_angle_2(f32* m, const QV269* a) asm("fmatrix_from_axis_angle_2");
 void fmatrix_from_axis_angle_2(f32* m, const QV269* a) {
     fmatrix_set_identity(m);
@@ -135,6 +137,8 @@ static inline LV269 operator+(const LV269& a, const LV269& b) {
 void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
+// Builds rotation matrix `m` (reset to identity first) for a turn of angle `a->w` around
+// the axis in `a` (normalized).
 void fmatrix_from_axis_angle(f32* m, const QV269* a) asm("fmatrix_from_axis_angle");
 void fmatrix_from_axis_angle(f32* m, const QV269* a) {
     fmatrix_set_identity(m);
@@ -212,6 +216,8 @@ u32 FMatrix::rotateZ(f32 a1) {
 
 // ---- 0011b7b0 from src/anon/auto80_199_queue.cpp
 namespace n0011b7b0 {
+// Applies Euler rotations from `a1` (x, y, z, each wrapped to -pi..pi, zeros skipped)
+// onto matrix `a0` with the VU0 rotate calls. Returns `a0`.
 u32 func_0011b7b0(u32 a0, f32* a1) asm("_Z13func_0011b7b0jPf");
 u32 func_0011b7b0(u32 a0, f32* a1) {
     f32 zero = 0.0f;
@@ -287,6 +293,8 @@ static inline void MulM299(M299* d, const M299* a, const M299* b) {
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 void fmatrix_set_identity(void*) asm("_Z20fmatrix_set_identityPv");
+// Rotates matrix `m` by angle `ang` (radians) around `axis` (normalized first): builds
+// the axis-angle rotation matrix and multiplies it onto `m`. Returns `m`.
 M299* fmatrix_rotate_axis_angle(M299* m, const V299& axis, f32 ang) asm("fmatrix_rotate_axis_angle");
 M299* fmatrix_rotate_axis_angle(M299* m, const V299& axis, f32 ang) {
     V299 v;

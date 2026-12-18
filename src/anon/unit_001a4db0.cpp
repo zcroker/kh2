@@ -161,6 +161,9 @@ s32 YS__PRIZEEFFECT__can_get(Act40*, u8*, f32, f32) asm("YS__PRIZEEFFECT__can_ge
 static inline bool Is40(u8* e) { return ((YsPlayerObj*)e)->kind == 6; }
 struct Vec4x { f32 a,b,c,d; } __attribute__((aligned(16)));
 struct NoTail40 { Vec4x v; ~NoTail40() {} };
+// Prize (orb, munny, drive) pickup check: with prize drain (or Peter Pan drain at level
+// 3+) the player collects it at once; otherwise tries each of the three party members
+// that can collect it and gives it to the first match with the pickup effect.
 void YS__PRIZE___OVR_check_get(u8* o, Act40* a) asm("YS__PRIZE___OVR_check_get");
 void YS__PRIZE___OVR_check_get(u8* o, Act40* a)
 {

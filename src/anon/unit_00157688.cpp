@@ -189,6 +189,8 @@ struct P {
 };
 void func_00138c10(u8*, s32) asm("func_00138c10");
 
+// Player HP gauge: when the stored HP differs from the sheet's HP, remembers the
+// previous value and plays the HP change animations (126 and 127).
 void dk__GAUGE_PLAYER__checkHPold(P* p) asm("dk__GAUGE_PLAYER__checkHPold");
 void dk__GAUGE_PLAYER__checkHPold(P* p)
 {
@@ -414,6 +416,9 @@ void func_00157068(void*) asm("func_00157068");
 s32 gauge_player_mode_left_4(void*) asm("gauge_player_mode_left_4");
 void dk__GAUGE_PLAYER__updateDrive(void*) asm("dk__GAUGE_PLAYER__updateDrive");
 
+// Player HP gauge update: processes events and alerts, then unless hidden updates HP and
+// MP bars and the drive gauge, switching the face when a summon or form mode starts or
+// ends, and stores the drive form.
 void gauge_player_update_body(u8* p) asm("gauge_player_update_body");
 void gauge_player_update_body(u8* p) {
     dk_gauge_party_process_events(p);

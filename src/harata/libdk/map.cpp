@@ -56,7 +56,7 @@ void ryj__PAX__kill_group(void*, u32);
 void dk__Octree__enableGroup(u32);
 void pointlight_clear_flag_by_id(u8);
 void dk__ObjEntry__show(u32);
-u32 func_00143318(u32);
+u32 dk_octree_get_model_obj(u32);
 void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32) asm("_Z36kn__ModelObj__setAnimationSpeedRatiojjjj");
 void dk__BgObj__setAnimationSpeedRatioAll(u32, f32);
 
@@ -138,13 +138,13 @@ void* Map::getPax() { return &dk_map_pax; }
 }  // namespace dk
 
 extern "C" {
-u32 dk__Map__getModelObj(u32 type) { return func_00143318(type); }
+u32 dk__Map__getModelObj(u32 type) { return dk_octree_get_model_obj(type); }
 }
 
 namespace dk {
 void Map::setAnimationSpeedRatio(kn::AnimationWork::TYPE type, f32 r)
 {
-    kn__ModelObj__setAnimationSpeedRatio(func_00143318(type), type, 0, 0, r);
+    kn__ModelObj__setAnimationSpeedRatio(dk_octree_get_model_obj(type), type, 0, 0, r);
     dk__BgObj__setAnimationSpeedRatioAll(type, r);
 }
 }  // namespace dk

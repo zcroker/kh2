@@ -354,6 +354,8 @@ void Ti__MGHachimitsu__reset_course(O2d_w8024* o, s32 a1, u8 a2)
 
 // 002d7630 (was src/anon/auto80_199_queue.cpp)
 namespace n002d7630 {
+// Honey hunt minigame: clears its range, counters and player state, then resets the
+// course.
 /*TARGET 002d7630*/
 void clear_obj_fields(u32 a0) asm("_Z16clear_obj_fieldsj");
 void clear_obj_fields(u32 a0) {

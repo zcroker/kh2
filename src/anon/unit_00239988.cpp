@@ -291,6 +291,8 @@ u32 func_00239d30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 00239d50 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239d50 {
+// Sets the X rotation of a 2D sequence to `a1` and sets flag bit 0 when any of its three
+// rotation angles is nonzero.
 /*TARGET 00239d50*/
 void YI__SEQUENCE__SetXRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetXRotatePhf");
 void YI__SEQUENCE__SetXRotate(u8* sequence, f32 a1) {
@@ -319,6 +321,8 @@ patch_flags:
 
 // 00239da0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239da0 {
+// Sets the Y rotation of a 2D sequence to `a1` and sets flag bit 0 when any of its three
+// rotation angles is nonzero.
 /*TARGET 00239da0*/
 void YI__SEQUENCE__SetYRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetYRotatePhf");
 void YI__SEQUENCE__SetYRotate(u8* sequence, f32 a1) {
@@ -348,6 +352,8 @@ patch_flags:
 
 // 00239df0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239df0 {
+// Sets the Z rotation of a 2D sequence to `a1` and sets flag bit 0 when any of its three
+// rotation angles is nonzero.
 /*TARGET 00239df0*/
 void YI__SEQUENCE__SetZRotate(u8* a0, f32 a1) asm("_Z24YI__SEQUENCE__SetZRotatePhf");
 void YI__SEQUENCE__SetZRotate(u8* sequence, f32 a1) {

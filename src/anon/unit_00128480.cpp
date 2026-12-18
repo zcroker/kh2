@@ -85,6 +85,9 @@ void kn__MotionPrototype0__setConstantValue(Self* self, Pose* p) {
 namespace n001285f8 {
 // ---- 0x1285f8: binary search of x in a sorted float table -> bracketing indices ----
 struct Curve { u8 pad[32]; s32 count; u8 pad2[32]; s32 off; };
+// Finds the pair of key indices `lo` and `hi` around time `x` in a motion curve by
+// binary search. Before the first key gives -1/0, at or after the last gives last/count,
+// an exact hit gives the same index twice.
 /*TARGET 001285f8*/
 void kn__MotionPrototype0__getTimeIndex(u8* p, f32 x, s32* lo, s32* hi) asm("kn__MotionPrototype0__getTimeIndex");
 void kn__MotionPrototype0__getTimeIndex(u8* p, f32 x, s32* lo, s32* hi) {

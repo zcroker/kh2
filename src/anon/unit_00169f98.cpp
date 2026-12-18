@@ -33,6 +33,9 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 // 00169f98 (was src/anon/auto80_199_queue.cpp)
 namespace n00169f98 {
+// Object initialize hook: starts the object's script program from its object data
+// (unless flag 0x20 is set), saves its current position and yaw as its first position,
+// and marks it initialized.
 /*TARGET 00169f98*/
 void YS__OBJ___OVR_initialize(u8* a0) asm("_Z24YS__OBJ___OVR_initializePh");
 void YS__OBJ___OVR_initialize(u8* a0) {
@@ -1286,6 +1289,8 @@ void clear_15_words_at1976(Obj*) asm("clear_15_words_at1976");
 // clear_15_words_at1976
 s32 func_001c0cd8(Obj*) asm("func_001c0cd8");
 void func_001c0e60(Obj*) asm("func_001c0e60");
+// Object leave handler: calls the leave hook unless suppressed, kills its script VM,
+// kills all its particle effects, removes its extra link, then marks it as left.
 /*TARGET 0016b668*/
 void YS__OBJ___OVR_leave(Obj* o) asm("YS__OBJ___OVR_leave");
 void YS__OBJ___OVR_leave(Obj* o)
@@ -1518,6 +1523,8 @@ void ys_obj_all_call_slot13(u32 a, u32 b) {
 
 // 0016bba8 (was src/anon/auto80_199_queue.cpp)
 namespace n0016bba8 {
+// Finds the next collision element of `kind` after `result` on the object whose
+// collision is enabled. Returns the element, or 0 at the end.
 /*TARGET 0016bba8*/
 u32 func_0016bba8(u8* objArg, u32 kindArg, u32 a2) asm("_Z13func_0016bba8Phjj");
 u32 func_0016bba8(u8* objArg, u32 kindArg, u32 resultArg) {

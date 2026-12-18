@@ -1189,6 +1189,9 @@ static inline u64 Tag15(s32 qwc, s32 irq)
 {
     return (s64)qwc | (u64)(s64)irq << 63 | 0x70000000;
 }
+// Closes and sends a GIF packet: writes the tag with the packet length (marking it end-
+// of-packet when needed), then sends it on DMA channel 2, waiting for the GS path unless
+// sending in the background.
 /*TARGET 001b80d8*/
 void gif_packet_close(Pkt15* p) asm("gif_packet_close");
 void gif_packet_close(Pkt15* p)
@@ -1225,14 +1228,14 @@ extern u8 D_003511c1 asm("D_003511c1");
 
 // 001b26e0: moved to src/anon/unit_001b1d20.cpp
 
-s32 func_001b81e8(void) asm("func_001b81e8");
+s32 qwbuf_reset_get_base(void) asm("qwbuf_reset_get_base");
 // 0x001a1a20: definition moved into src/anon/unit_0019fb70.cpp
 
 // 001a6c38: moved to src/anon/unit_001a6a10.cpp
 
 // 001b26e0: moved to src/anon/unit_001b1d20.cpp
 
-s32 func_001b81e8(void) {
+s32 qwbuf_reset_get_base(void) {
     qwbuf_sync_reset();
     D_003511c1 = 1;
     return qwbuf_base;

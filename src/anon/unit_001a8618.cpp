@@ -143,6 +143,9 @@ s32 YS__TREASURE__TABLE__Get(s32, s32, s32) asm("YS__TREASURE__TABLE__Get");
 void func_001a8418(s32) asm("func_001a8418");
 void YS__TREASURE_BOX__set_opened(Ob1a8778*) asm("YS__TREASURE_BOX__set_opened");
 void YS__TREASURE__ShowInfo(void) asm("YS__TREASURE__ShowInfo");
+// Opens a treasure chest: plays the open motion on the chest and the player (quick or
+// full), gives the contents (or the default treasure) and marks it opened; shows the
+// info for the full version.
 void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) asm("YS__TREASURE_BOX__open");
 void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) {
     if (a->flag) {

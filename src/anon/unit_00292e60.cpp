@@ -106,7 +106,7 @@ extern GE91 unit_load_cache asm("unit_load_cache");
 extern GU91 D_0035f4c8 asm("D_0035f4c8");
 extern GS91 D_0035f4c0 asm("D_0035f4c0");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
-extern char D_00374578[] asm("D_00374578");
+extern char str_itempic_item_imd_fmt[] asm("str_itempic_item_imd_fmt");
 extern u8 D_00292e60[] asm("D_00292e60");
 void sprintf(char*, char*, ...) asm("sprintf");
 void YS__FILE__ReadBack(char*, u32, u8*, E16*) asm("YS__FILE__ReadBack");
@@ -117,7 +117,7 @@ u32 Tz__UnitLoad__BackReadItem(void) {
     s32 v = *unit_load_queue;
     u32 lo = v & 0xffff;
     s32 hi = v >> 16;
-    sprintf(buf, D_00374578, lo);
+    sprintf(buf, str_itempic_item_imd_fmt, lo);
     unit_load_cache.p[hi].a = lo;
     unit_load_cache.p[hi].b = 2;
     unit_load_cache.p[hi].d = D_0035f4c8.v + hi * D_0035f4c0.v;

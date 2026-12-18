@@ -33,7 +33,7 @@ void dk__COUNTER__releaseAlert(void*);
 void Tz__Layout__End(void*);
 void dk__GAUGE_ENEMY__end(void*);
 void dk__GAUGE_FRIEND__cure(void*);
-void func_00143318(void*);
+void dk_octree_get_model_obj(void*);
 void dk__Octree__showSky(void*);
 void dk__Octree__hideSky(void*);
 void fmatrix_set_identity(void*);

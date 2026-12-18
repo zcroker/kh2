@@ -810,6 +810,9 @@ f32 fabsf(f32) asm("fabsf");
 void func_00141c18(void*, s32, s32, s32, s32) asm("func_00141c18");
 s32 dk__OctCollFile__intersectLine(void*, Seg142*, QV142*, s16*, s32) asm("dk__OctCollFile__intersectLine");
 void dk_octcollfile_test_polygon(void*, u16, Obj142*, QV142) asm("dk_octcollfile_test_polygon");
+// Probes the floor under an object: casts a vertical line around its position and on a
+// hit stores the floor height and tests the polygon. Returns 1 on a hit; on a miss sets
+// the miss flag and a far floor height and returns 0.
 s32 dk__OctCollFile__probeFloor(void* self, Obj142* o) asm("dk__OctCollFile__probeFloor");
 s32 dk__OctCollFile__probeFloor(void* self, Obj142* o)
 {

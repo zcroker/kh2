@@ -939,6 +939,8 @@ static inline void vu0_scaled(Q16& r, const Q16& v, f32 s) {
                  "vmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(&r), "r"(&v), "f"(s) : "$8", "memory");
 }
+// Oarashi minigame breakable object: returns where its prize appears: the center of its
+// collision box (or its position), with z set to 0.
 /*TARGET 002d38e8*/
 Q16* Ti__MGOarashiGimObj__get_appear_przie_pos(Q16* out, u8* o) asm("Ti__MGOarashiGimObj__get_appear_przie_pos");
 Q16* Ti__MGOarashiGimObj__get_appear_przie_pos(Q16* out, u8* o) {

@@ -132,6 +132,9 @@ void find_entry12_set_field(u8*, s32, u32) asm("find_entry12_set_field");
 s32 se_bank_data_slot_count(void*) asm("se_bank_data_slot_count");
 void se_bank_reset_entry(u8*, s32) asm("se_bank_reset_entry");
 void se_bank_clear_slot(u8*, s32) asm("se_bank_clear_slot");
+// Sound bank: finds the slot of data `a`; if it is not loaded, reserves the next free
+// slots for it (count from `b`), clears the extra slots and returns 1. Returns 0 if
+// already loaded. Writes the slot and data id to `out` and `out2`.
 s32 se_bank_alloc_slots(u8* o, void* a, void* b, s32* out, u32* out2) asm("se_bank_alloc_slots");
 s32 se_bank_alloc_slots(u8* o, void* a, void* b, s32* out, u32* out2)
 {
@@ -203,6 +206,9 @@ void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) {
 
 // ---- 002bcc60 from src/anon/auto80_199_queue.cpp
 namespace n002bcc60 {
+// Sound bank: clears and destroys the objects of bank `a0`, clears slots 11-24, then
+// stores the data id of `a1` in `*a4` and slot 30 in `*a3`, and registers that id in
+// slot 30.
 void se_bank_reset_objects_to_slot30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z31se_bank_reset_objects_to_slot30jjjjjjjj");
 void se_bank_reset_objects_to_slot30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a2;

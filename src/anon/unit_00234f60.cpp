@@ -285,6 +285,9 @@ void func_00235638(void) {
         break;
     }
 }
+// Memory card change-directory request step: starts changing folder, waits for the
+// result and turns it into a status code (0 ok, 1-4 for errors), then finishes the
+// command.
 void func_00235748(void) asm("func_00235748");
 void func_00235748(void) {
     switch (yi_mcard_cmd_step) {
@@ -307,6 +310,9 @@ void func_00235748(void) {
         break;
     }
 }
+// Memory card make-directory request step: starts creating the folder, waits for the
+// result and turns it into a status code (0 ok, 1-4 for errors), then finishes the
+// command.
 void func_00235850(void) asm("func_00235850");
 void func_00235850(void) {
     switch (yi_mcard_cmd_step) {
@@ -383,6 +389,9 @@ void func_00235958(void) {
         break;
     }
 }
+// Memory card delete request step: starts deleting the file, waits for the result and
+// turns it into a status code (0 ok, 1-5 for the card errors), then finishes the
+// command.
 void func_00235b40(void) asm("func_00235b40");
 void func_00235b40(void) {
     switch (yi_mcard_cmd_step) {

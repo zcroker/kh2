@@ -207,6 +207,8 @@ struct GifTag7 {
 } __attribute__((aligned(16)));
 struct AD7 { u64 data; u64 addr; };
 struct Pkt7 { GifTag7 tag; AD7 ad[7]; };
+// Second copy of the 7-register GIF packet builder that sets up GS drawing state with
+// fixed values.
 void func_00108438(Pkt7* p) asm("func_00108438");
 void func_00108438(Pkt7* p) {
     *(u128*)&p->tag = 0;
@@ -229,6 +231,8 @@ void func_00108438(Pkt7* p) {
     p->ad[5].data = 0x2000000664023500ULL;
     p->ad[6].data = 5;
 }
+// Writes a 7-register GIF packet that sets up GS drawing state (registers 0x3f, 0x34,
+// 0x36, 0x16, 0x14, 6 and 8) with fixed values. Probably a texture/frame setup packet.
 void func_001084f0(Pkt7* p) asm("func_001084f0");
 void func_001084f0(Pkt7* p) {
     *(u128*)&p->tag = 0;

@@ -86,6 +86,9 @@ void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0Normalize(EmH*, EmH*) asm("sceVu0Normalize");
 s32 megabirth_model_can_update(EmH*, MbDef*) asm("megabirth_model_can_update");
 void megabirth_model_update(EmH*, MbDef*, u8*) asm("megabirth_model_update");
+// Particle emitter of models: on first use allocates the part arrays (176 bytes per part
+// plus the optional extra arrays) and stores the normalized direction, then updates the
+// emitter when allowed.
 void func_00208828(u8* base, MbDef* d, CtxG* c) asm("func_00208828");
 void func_00208828(u8* base, MbDef* d, CtxG* c) {
     EmH* e = (EmH*)(base + c->off[2] + 160);

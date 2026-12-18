@@ -56,7 +56,7 @@ void kn__Camera__getPosition(W2045_Arg1*, W2045_V4*) asm("kn__Camera__getPositio
 void kn__Camera__getReference(W2045_Arg1*, W2045_V4*) asm("kn__Camera__getReference");
 void func_00143f78(void*, W2045_V4*) asm("func_00143f78");
 void copy_quad4_if_diff(void*, W2045_M44*) asm("copy_quad4_if_diff");
-void func_001b81e8(void) asm("func_001b81e8");
+void qwbuf_reset_get_base(void) asm("qwbuf_reset_get_base");
 void zero_global_byte_f(void) asm("zero_global_byte_f");
 s32 state_gate_flags(W2045_Obj*) asm("state_gate_flags");
 s32 func_001dc790(W2045_Obj*) asm("func_001dc790");
@@ -104,7 +104,7 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
     copy_quad4_if_diff(D_00352b00, &r);
     if (a2) func_00143f78(D_00352b00, &v0);
     pppSetFrameTime(dk_vsync_func_frame_time);
-    func_001b81e8();
+    qwbuf_reset_get_base();
     ppp_dec_timers_and_reset_current();
     W2045_Obj* next;
     for (W2045_Obj* o = ryj_effect_list; o; o = next) {
@@ -131,6 +131,8 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
 // ---- 001dd568 from src/anon/batch_w96.cpp
 namespace n001dd568 {
 union FU_w96 { f32 f; u32 u; };
+// Quicksorts effect ids `ids` by their float keys `keys` in descending order, between
+// `lo` and `hi`. Probably used to sort effects by depth.
 void ryj__qsort_effect(u32* ids, FU_w96* keys, s32 lo, s32 hi) asm("ryj__qsort_effect");
 void ryj__qsort_effect(u32* ids, FU_w96* keys, s32 lo, s32 hi) {
     s32 i = lo;

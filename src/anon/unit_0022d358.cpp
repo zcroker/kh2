@@ -735,8 +735,8 @@ namespace n0022e188 {
 // --- 0022e188
 // Builds prefix + s + suffix in a static buffer.
 extern char D_01dadac0[] asm("D_01dadac0");
-extern char D_003711e8[] asm("D_003711e8");
-extern char D_003711f8[] asm("D_003711f8");
+extern char str_event_effect_dir[] asm("str_event_effect_dir");
+extern char str_pax_ext[] asm("str_pax_ext");
 void strcat(char*, const char*) asm("strcat");
 void strlen(char*) asm("strlen");
 /*TARGET 0022e188*/
@@ -745,9 +745,9 @@ char* sa__EVENT__getPaxFileName(const char* s) asm("sa__EVENT__getPaxFileName");
 // strlen
 char* sa__EVENT__getPaxFileName(const char* s) {
     D_01dadac0[0] = 0;
-    strcat(D_01dadac0, D_003711e8);
+    strcat(D_01dadac0, str_event_effect_dir);
     strcat(D_01dadac0, s);
-    strcat(D_01dadac0, D_003711f8);
+    strcat(D_01dadac0, str_pax_ext);
     strlen(D_01dadac0);  // strlen
     return D_01dadac0;
 }

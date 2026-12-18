@@ -748,6 +748,9 @@ void* memset(void*, int, unsigned int) asm("_Z6memsetjjjj");
 s32 round_up_1024(s32) asm("round_up_1024");
 void Tz__McSys__McSys(void*, s32) asm("Tz__McSys__McSys");
 typedef struct W1949_Hd { s8 a; u8 pad; s16 b; } W1949_Hd;
+// Allocates the memory card buffers: file name, save data (the larger of the two save
+// sizes, in KB pages), card info, directory buffers (64-byte aligned) and the memory
+// card system object.
 /*TARGET 0023fe60*/
 void Tz__MCard__CreateBuffer(void) asm("Tz__MCard__CreateBuffer");
 void Tz__MCard__CreateBuffer(void) {
@@ -846,10 +849,10 @@ W93Ver* REGION__GetProductCode(void*) asm("REGION__GetProductCode");
 // entry12_34cae4
 u32 mcard_get_region_fname(void) asm("mcard_get_region_fname");
 void sprintf(char*, const char*, ...) asm("sprintf");
-extern char D_00371658[] asm("D_00371658");
-extern char D_00371668[] asm("D_00371668");
+extern char str_save_name_fm_wild_fmt[] asm("str_save_name_fm_wild_fmt");
+extern char str_save_name_fm_sys_fmt[] asm("str_save_name_fm_sys_fmt");
 extern char D_00371678[] asm("D_00371678");
-extern char D_00371680[] asm("D_00371680");
+extern char str_save_name_fm_num_fmt[] asm("str_save_name_fm_num_fmt");
 extern u32 mcard_sys_dir_name asm("mcard_sys_dir_name");
 /*TARGET 00240118*/
 // Formats the version/build string for the given mode.
@@ -859,13 +862,13 @@ void Tz__MCard__GetFname(char* buf, s32 a, s32 mode)
 {
     W93Ver* v = REGION__GetProductCode(func_00105c30());  // entry12_34cae4
     if (a < 0) {
-        sprintf(buf, D_00371658, mcard_get_region_fname(), v->a, v->b, v->c);
+        sprintf(buf, str_save_name_fm_wild_fmt, mcard_get_region_fname(), v->a, v->b, v->c);
     } else if (mode == 1) {
-        sprintf(buf, D_00371668, mcard_get_region_fname(), v->a, v->b, v->c);
+        sprintf(buf, str_save_name_fm_sys_fmt, mcard_get_region_fname(), v->a, v->b, v->c);
     } else if (mode == 2) {
         sprintf(buf, D_00371678, mcard_get_region_fname(), mcard_sys_dir_name);
     } else {
-        sprintf(buf, D_00371680, mcard_get_region_fname(), v->a, v->b, v->c, a);
+        sprintf(buf, str_save_name_fm_num_fmt, mcard_get_region_fname(), v->a, v->b, v->c, a);
     }
 }
 }  // namespace n00240118

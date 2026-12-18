@@ -36,7 +36,7 @@ s32 func_00289310(s32) asm("func_00289310");
 void Tz__CmAbility__LeaveAbilityList(void) asm("Tz__CmAbility__LeaveAbilityList");
 void Tz__CmAbility__GetAbilityInfo(void) asm("Tz__CmAbility__GetAbilityInfo");
 void Tz__CmAbility__SetupSel(void) asm("Tz__CmAbility__SetupSel");
-s32 func_0027a990(void) asm("func_0027a990");
+s32 cmability_sel_anim_matches(void) asm("cmability_sel_anim_matches");
 void cmability_set_list_sequence(void) asm("cmability_set_list_sequence");
 void func_0028fa98(s32) asm("func_0028fa98");
 void Tz__CmAbility__UpdateHelpMess(void) asm("Tz__CmAbility__UpdateHelpMess");
@@ -73,11 +73,11 @@ void Tz__CmAbility__CtrlAbility(void) {
         }
         return;
     }
-    if ((r != -1 || func_00289310(camp_menu_list_sel)) && func_0027a990() == 0) {
+    if ((r != -1 || func_00289310(camp_menu_list_sel)) && cmability_sel_anim_matches() == 0) {
         cmability_set_list_sequence();
         func_0028fa98(-1);
     }
-    if (st == 0 && func_0027a990()) {
+    if (st == 0 && cmability_sel_anim_matches()) {
         Tz__CmAbility__UpdateHelpMess();
         func_00287c90(1);
     }

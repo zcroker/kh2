@@ -174,6 +174,8 @@ struct Auto80_199QueueCopy {
     u32 e;
 };
 
+// Fills a command `cmd` with element id `elemId` and its kind (looking the element up
+// when `elemArg` is 0), and copies the target from `src` or clears it.
 void YS__COMMAND__set(u32 cmd, u32 elemId, u32 src, u32 elemArg) {
     ((YsCommand17b*)cmd)->id = (u16)elemId;
 
@@ -334,6 +336,9 @@ struct Obj {
 };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 V kn__MotionPrototype0__calcLimitValue(Obj*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
+// Returns the movement for an object this frame: a limited value when locked by flags,
+// otherwise its velocity direction times speed times frame time (also stored as its
+// direction), or zero when it is not moving.
 V func_0017c290(void* self, Obj* o) asm("func_0017c290");
 V func_0017c290(void* self, Obj* o) {
     if (o->f352 & 0x40) return kn__MotionPrototype0__calcLimitValue(o, o->f240, o->f240);

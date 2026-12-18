@@ -167,7 +167,7 @@ s32 kn__getCameraIndex(void) asm("kn__getCameraIndex");
 void* kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, W1649Pos*) asm("kn__Camera__getPosition");
 void dk__OctDrawFile__drawSkyObject(W1649Mgr*, void*) asm("dk__OctDrawFile__drawSkyObject");
-void func_001b81e8(void) asm("func_001b81e8");
+void qwbuf_reset_get_base(void) asm("qwbuf_reset_get_base");
 void zero_global_byte_f(void) asm("zero_global_byte_f");
 void octdrawfile_slot_table_clear(W1649Mgr*) asm("octdrawfile_slot_table_clear");
 void octdrawfile_slot_table_draw(W1649Mgr*) asm("octdrawfile_slot_table_draw");
@@ -213,7 +213,7 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
     cnt = 0;
     m->extraOn[m->slot] = 0;
     m->effCount[m->slot] = 0;
-    func_001b81e8();
+    qwbuf_reset_get_base();
     octdrawfile_slot_table_clear(m);
     kn__Camera__getPosition(kn__getCamera(1), &cam);
     n = m->entCount;
@@ -393,6 +393,8 @@ void dk__OctDrawFile__calcCameraRelative(u32, DkOctDrawObj* o) {
 
 // 00147a68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00147a68 {
+// Searches the u32 array `a2` backwards from index `*a1` for a value that is not 1;
+// stores that index in `*a1` and returns the value, or returns 1 if none.
 /*TARGET 00147a68*/
 u32 array_find_prev_not_one(u32 a0, u32 a1, u32 a2) asm("_Z23array_find_prev_not_onejjj");
 u32 array_find_prev_not_one(u32 a0, u32 a1, u32 a2) {
@@ -1152,6 +1154,8 @@ void dk_octdrawfile_draw_object_shadow(s32 u, s32* p) {
 namespace n00148bc8 {
 struct ShadowArg { u8 pad_0[0x2c]; u32 f_2c; };
 u32 dk__Aabbox__intersectInBox(f32* a0, f32* a1) asm("dk__Aabbox__intersectInBox");
+// Draws the shadows of the map draw objects linked from `a1` whose bounding box is
+// inside box `a3` and which have the shadow flag, unless the list was already drawn.
 /*TARGET 00148bc8*/
 void dk_octdrawfile_draw_shadows_in_box(u32 a0, ShadowArg* a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z34dk_octdrawfile_draw_shadows_in_boxjjjjjjjj");
 void dk_octdrawfile_draw_shadows_in_box(u32 a0, ShadowArg* a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

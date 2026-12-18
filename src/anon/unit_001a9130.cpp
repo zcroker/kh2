@@ -112,6 +112,9 @@ void YS__OBJDATA__clear(s32* p) {
 
 // 001a9218 (from src/anon/auto80_199_queue.cpp)
 namespace n001a9218 {
+// Object data load: requests the model (MDLX) file, the APDX file for non-actor objects
+// that need one, and the motion set (MSET) for non-actors, storing each cache handle in
+// the record.
 void YS__OBJDATA___set(u32* a0) asm("YS__OBJDATA___set");
 void YS__OBJDATA___set(u32* a0) {
     u32 v0 = YS__OBJENTRY__make_mdlx_path(a0[2], 0);

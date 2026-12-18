@@ -340,7 +340,7 @@ void func_00138c68(void*, s32, s32) asm("func_00138c68");
 void func_001395f8(void*) asm("func_001395f8");
 s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 void func_0028af28(void*, s32) asm("func_0028af28");
-s32 func_001041c0(void) asm("func_001041c0");
+s32 gumibattle_get_mode_latched(void) asm("gumibattle_get_mode_latched");
 void func_0028b1b0(void*, s32) asm("func_0028b1b0");
 void Tz__GumiPause__UpdateSubSelector(void) asm("Tz__GumiPause__UpdateSubSelector");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
@@ -387,7 +387,7 @@ void func_0027f4a8(void) {
         }
     }
     func_0028af28(gumi_game_over_sel, 32);
-    if (func_001041c0() != 3) func_0028b1b0(gumi_game_over_sel, 64);
+    if (gumibattle_get_mode_latched() != 3) func_0028b1b0(gumi_game_over_sel, 64);
     Tz__GumiPause__UpdateSubSelector();
     Tz__Select__SetCurrent(gumi_game_over_sel, 0, 1, 0, -1);
     func_00287bd0(0, 0);
@@ -556,6 +556,9 @@ void func_0027fcc0(void) asm("func_0027fcc0");
 extern VObj* gumi_game_over_layout asm("gumi_game_over_layout");
 extern VObj* D_0035f258 asm("D_0035f258");
 extern u32 gumi_game_over_sel asm("gumi_game_over_sel");
+// Gummi Ship game over / pause draw: when the menu is active draws the layout, the extra
+// sprite and the selection; then if a choice was confirmed updates the selection
+// animation and handles the choice.
 /*TARGET 0027fba0*/
 void Tz__GumiPause__Draw(void) asm("Tz__GumiPause__Draw");
 void Tz__GumiPause__Draw(void) {
@@ -615,7 +618,7 @@ apply:
 namespace n0027fd38 {
 struct S8 { s8 a, b, c; };
 S8* func_001040f8(void) asm("func_001040f8");
-s32 func_001041c0(void) asm("func_001041c0");
+s32 gumibattle_get_mode_latched(void) asm("gumibattle_get_mode_latched");
 void func_00138c10(s32, s32) asm("func_00138c10");
 s32 func_00242a00(void) asm("func_00242a00");
 extern s32 D_0035f25c asm("D_0035f25c");
@@ -638,7 +641,7 @@ void Tz__GumiPause__UpdateSubSelector(void) {
         if (i == k3) goto c3;
         goto join;
     join:
-        if (func_001041c0() != 3 && i == 6) {
+        if (gumibattle_get_mode_latched() != 3 && i == 6) {
             func_00138c10(D_0035f25c + n*0x368, 0x1b);
             func_00138c10(D_0035f25c + n*0x368 + 0x1b4, 0x1b);
         } else {
@@ -868,11 +871,11 @@ namespace n00280420 {
 u32 sprintf(u32, u32, u32, u32) asm("_Z7sprintfjjjj");
 extern u8 region_data_language asm("region_data_language");
 extern u8 gumi_pause_work asm("gumi_pause_work");
-extern u8 D_003740c8 asm("D_003740c8");
+extern u8 str_gumibattle_advice_imz_fmt asm("str_gumibattle_advice_imz_fmt");
 /*TARGET 00280420*/
 u32 format_gumi_advice_path(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23format_gumi_advice_pathjjjj");
 u32 format_gumi_advice_path(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return sprintf(a0, (u32)&D_003740c8, ((u32)(*(u32*)((u32)((u32)&region_data_language)))), ((u32)(*(s8*)((u32)(((u32)(((u32)(*(u32*)((u32)((u32)&gumi_pause_work))))) + (u32)(a1))) + 8u))));
+    return sprintf(a0, (u32)&str_gumibattle_advice_imz_fmt, ((u32)(*(u32*)((u32)((u32)&region_data_language)))), ((u32)(*(s8*)((u32)(((u32)(((u32)(*(u32*)((u32)((u32)&gumi_pause_work))))) + (u32)(a1))) + 8u))));
 }
 }  // namespace n00280420
 
@@ -1236,6 +1239,9 @@ s32 func_00289310(u32) asm("func_00289310");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(s32) asm("func_00242848");
 void func_00287da0(void) asm("func_00287da0");
+// Gummi Ship game over screen control: while closing waits for the layouts and selection
+// to finish, then runs the end callback and leaves the pause (returns 1). Otherwise
+// reads input and stores the chosen option. Returns 0 while running.
 /*TARGET 00280c38*/
 s32 Tz__GumiGameOver__Control(void) asm("Tz__GumiGameOver__Control");
 s32 Tz__GumiGameOver__Control(void)
@@ -1825,6 +1831,8 @@ extern s32 D_0035f284 asm("D_0035f284");
 extern void* D_0035f288 asm("D_0035f288");
 extern void* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern void* item_pic_draw_image asm("item_pic_draw_image");
+// Closes the item picture display: resets its ids and state, and releases its extra
+// object, sprite and image.
 /*TARGET 002816f0*/
 void Tz__ItemPicDraw__Exit(void) asm("Tz__ItemPicDraw__Exit");
 void Tz__ItemPicDraw__Exit(void) {

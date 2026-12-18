@@ -86,6 +86,8 @@ s32 YS__OBJ__is_hit_bg(Obj* o) {
 
 // ---- 0019bb18 from src/anon/tiny_auto80_queue.cpp
 namespace n0019bb18 {
+// Returns 1 if an object has active block (guard) collisions and is not prevented by its
+// flags, else 0. Probably the guard check.
 u32 obj_is_blocked(u32 a0) asm("_Z14obj_is_blockedj");
 u32 obj_is_blocked(u32 a0) {                   
     u32 result = 0u;
@@ -111,6 +113,8 @@ u32 obj_is_blocked(u32 a0) {
 
 // ---- 0019bb58 from src/anon/tiny_auto80_queue.cpp
 namespace n0019bb58 {
+// Returns 1 if an object has active attack hit collisions (not disabled by its flags),
+// else 0.
 u32 YS__OBJ__is_hit_attack(u32 a0) asm("_Z22YS__OBJ__is_hit_attackj");
 u32 YS__OBJ__is_hit_attack(u32 a0) {
     u32 result = 0u;
@@ -638,6 +642,8 @@ s32 func_0019c650(u8* p)
 
 // ---- 0019c6f0 from src/anon/auto80_199_queue.cpp
 namespace n0019c6f0 {
+// Returns 1 if an object is stopped: by the Stop status, by one of two object states, or
+// by a global pause check.
 u32 YS__OBJ__is_stop(u32 a0) asm("_Z16YS__OBJ__is_stopj");
 u32 YS__OBJ__is_stop(u32 a0) {
     u32 s0 = a0;
@@ -1568,6 +1574,9 @@ static inline __attribute__((always_inline)) QV vsub_w1883(const QV& p, const QV
 void YS__COMMAND_SLOT__set(u8*, u8*, u8*, u8*, s32) asm("YS__COMMAND_SLOT__set");
 QV YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 QV* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
+// Sets a reaction command candidate: copies the target, fills the command slot, stores
+// the priorities and lowers the priority (bit 0x40000000) when the target is beyond the
+// command's range.
 void YS__RC_SEARCHER__set(u8* a0, u8* commandRec, u8* a2, s32 a3, s32 a4) asm("YS__RC_SEARCHER__set");
 void YS__RC_SEARCHER__set(u8* a0, u8* commandRec, u8* a2, s32 a3, s32 a4) {
     u8* o = (u8*)YS_RCS(a0)->owner->command->owner;
@@ -2004,6 +2013,8 @@ FindEnt* YS__RC_SEARCHER__get_command_elem(FindCtx* c, s32 id) {
 
 // ---- 0019e698 from src/anon/tiny_auto80_queue.cpp
 namespace n0019e698 {
+// Reaction command check: returns the command's type byte, or 202 when its type is below
+// 202 and its linked object id matches the owner's current target.
 u32 func_0019e698(u32 owner, u32 a1) asm("_Z13func_0019e698jj");
 u32 func_0019e698(u32 owner, u32 a1) {
     u32 result = (u32)(*(u8*)((u32)a1 + (s32)(30)));

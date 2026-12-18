@@ -65,6 +65,8 @@ u32 func_003217a0(u32 a, u8* b) { a -= *b; return a; }
 
 // 003217b0 (was src/anon/auto80_199_queue.cpp)
 namespace n003217b0 {
+// Destructor body of the mu060 crowd object: destroys its two sound entries, its voice
+// and the base object (does not free the memory).
 /*TARGET 003217b0*/
 void YS__CROWD_N_MU060__dtor(u32 self) asm("_Z23YS__CROWD_N_MU060__dtorj");
 void YS__CROWD_N_MU060__dtor(u32 self) {
@@ -93,6 +95,8 @@ void YS__CROWD_N_MU060__dtor(u32 self) {
 
 // 00321830 (was src/anon/auto80_199_queue.cpp)
 namespace n00321830 {
+// Deleting destructor of the crowd object used in mu060: runs the shared object teardown
+// (its two sound entries, its voice and the base object) and frees it.
 /*TARGET 00321830*/
 void YS__CROWD_N_MU060__dtor_delete(u32 self) asm("_Z30YS__CROWD_N_MU060__dtor_deletej");
 void YS__CROWD_N_MU060__dtor_delete(u32 self) {
@@ -170,6 +174,8 @@ void YS__ENEMYBASE__dtor_delete(void** p) {
 
 // 00321958 (was src/anon/auto80_199_queue.cpp)
 namespace n00321958 {
+// Destructor body of a jigsaw piece object: destroys its two sound entries, its voice
+// and the base object (does not free the memory).
 /*TARGET 00321958*/
 void YS__JIGSAWPIECE__dtor(u32 self) asm("_Z21YS__JIGSAWPIECE__dtorj");
 void YS__JIGSAWPIECE__dtor(u32 self) {
@@ -198,6 +204,8 @@ void YS__JIGSAWPIECE__dtor(u32 self) {
 
 // 003219d8 (was src/anon/auto80_199_queue.cpp)
 namespace n003219d8 {
+// Deleting destructor of a jigsaw (puzzle) piece object: runs the shared object teardown
+// (its two sound entries, its voice and the base object) and frees it.
 /*TARGET 003219d8*/
 void YS__JIGSAWPIECE__dtor_delete(u32 self) asm("_Z28YS__JIGSAWPIECE__dtor_deletej");
 void YS__JIGSAWPIECE__dtor_delete(u32 self) {
@@ -365,6 +373,8 @@ s64 func_00321b40(s64 param0, s64 param1, s64 param2, s64 param3) {
 
 // 00321b48 (was src/anon/auto80_199_queue.cpp)
 namespace n00321b48 {
+// Destructor body of a crowd object: destroys its two sound entries, its voice and the
+// base object (does not free the memory).
 /*TARGET 00321b48*/
 void YS__CROWDOBJ__dtor(u32 self) asm("_Z18YS__CROWDOBJ__dtorj");
 void YS__CROWDOBJ__dtor(u32 self) {
@@ -393,6 +403,8 @@ void YS__CROWDOBJ__dtor(u32 self) {
 
 // 00321bc8 (was src/anon/auto80_199_queue.cpp)
 namespace n00321bc8 {
+// Deleting destructor of a crowd object: runs the shared object teardown (its two sound
+// entries, its voice and the base object) and frees it.
 /*TARGET 00321bc8*/
 void YS__CROWDOBJ__dtor_delete(u32 self) asm("_Z25YS__CROWDOBJ__dtor_deletej");
 void YS__CROWDOBJ__dtor_delete(u32 self) {
@@ -583,6 +595,8 @@ void sa__MUSICAL_GAUGE4__dtor(u32 self) {
 
 // 00321e60 (was src/anon/auto80_199_queue.cpp)
 namespace n00321e60 {
+// Deleting destructor of Atlantica musical gauge 4: destroys its 3 sprites and frees the
+// object.
 /*TARGET 00321e60*/
 void sa__MUSICAL_GAUGE4__dtor_delete(u32 self) asm("_Z31sa__MUSICAL_GAUGE4__dtor_deletej");
 void sa__MUSICAL_GAUGE4__dtor_delete(u32 self) {
@@ -637,6 +651,8 @@ void sa__MUSICAL_GAUGE3__dtor(u32 self) {
 
 // 00321f70 (was src/anon/auto80_199_queue.cpp)
 namespace n00321f70 {
+// Deleting destructor of Atlantica musical gauge 3: destroys its 3 sprites and frees the
+// object.
 /*TARGET 00321f70*/
 void sa__MUSICAL_GAUGE3__dtor_delete(u32 self) asm("_Z31sa__MUSICAL_GAUGE3__dtor_deletej");
 void sa__MUSICAL_GAUGE3__dtor_delete(u32 self) {
@@ -691,6 +707,8 @@ void sa__MUSICAL_SCORE1__dtor(u32 self) {
 
 // 00322080 (was src/anon/auto80_199_queue.cpp)
 namespace n00322080 {
+// Deleting destructor of the first Atlantica musical score display: destroys its 6 note
+// sprites and frees the object.
 /*TARGET 00322080*/
 void sa__MUSICAL_SCORE1__dtor_delete(u32 self) asm("_Z31sa__MUSICAL_SCORE1__dtor_deletej");
 void sa__MUSICAL_SCORE1__dtor_delete(u32 self) {
@@ -720,6 +738,8 @@ void sa__MUSICAL_SCORE1__dtor_delete(u32 self) {
 
 // 00322118 (was src/anon/auto80_199_queue.cpp)
 namespace n00322118 {
+// Deleting destructor of the Atlantica musical score display: destroys its 7 note
+// sprites and frees the object.
 /*TARGET 00322118*/
 void sa__MUSICAL_SCORE__dtor_delete(u32 self) asm("_Z30sa__MUSICAL_SCORE__dtor_deletej");
 void sa__MUSICAL_SCORE__dtor_delete(u32 self) {
@@ -861,6 +881,9 @@ struct EB322300 { EBVt322300* vt; u8 pad[844]; };
 struct X322300 { u32 vt; u8 pad[20]; u8 y[16]; };
 struct O322300 { u32 vt; u8 pad[20]; u8 m24[416]; EA322300 a[1]; u8 p2[12]; EB322300 b[2]; X322300 x; };
 void dk__Obj2D__dtor_base(O322300*) asm("dk__Obj2D__dtor_base");
+// Deleting destructor of the Atlantica musical combo display: destroys its sprite
+// sequence and its two sprite arrays, runs the base 2D object destructor and frees the
+// object.
 /*TARGET 00322300*/
 void sa__MUSICAL_COMBO__dtor_delete(O322300* o) asm("sa__MUSICAL_COMBO__dtor_delete");
 void sa__MUSICAL_COMBO__dtor_delete(O322300* o)
@@ -1329,6 +1352,8 @@ void sa__ROUND_NUMBER__dtor(u32 self) {
 
 // 00322b10 (was src/anon/auto80_199_queue.cpp)
 namespace n00322b10 {
+// Deleting destructor of the Coliseum round number display: destroys its digit sprites
+// and frees the object.
 /*TARGET 00322b10*/
 void sa__ROUND_NUMBER__dtor_delete(u32 self) asm("_Z29sa__ROUND_NUMBER__dtor_deletej");
 void sa__ROUND_NUMBER__dtor_delete(u32 self) {

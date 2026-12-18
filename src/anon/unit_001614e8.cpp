@@ -764,6 +764,9 @@ void task_kill_group5(void) asm("task_kill_group5");
 void func_00161c88(void) asm("func_00161c88");
 void func_00161d48(void) asm("func_00161d48");
 void func_00161de0(void) asm("func_00161de0");
+// Task that starts a camera cross fade: replaces any running fade, switches to multi-
+// camera mode for kind 0, creates the fade task (kind 1 or other) with its length and
+// fade step, then ends itself.
 /*TARGET 00161df0*/
 void dk__Camera__crossFadeStartTask(W1814Arg* a) asm("dk__Camera__crossFadeStartTask");
 void dk__Camera__crossFadeStartTask(W1814Arg* a) {

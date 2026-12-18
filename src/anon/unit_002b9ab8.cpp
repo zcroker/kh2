@@ -50,6 +50,8 @@ void SE_BANK__clearField(u8*) asm("SE_BANK__clearField");
 void se_bank_reset_slots_2_3(void) asm("se_bank_reset_slots_2_3");
 void sound_global_pair_clear(void) asm("sound_global_pair_clear");
 void SOUND__resetState(void) asm("_Z17SOUND__resetStatev");
+// Resets the sound state: sets output mode and reverb, stops both BGM tracks, puts the
+// sound banks into field mode and clears them, and clears the global sound values.
 /*TARGET 002b9ad0*/
 void SOUND__resetState(void) asm("_Z17SOUND__resetStatev");
 void SOUND__resetState(void)
@@ -162,10 +164,10 @@ void sound_wave_transfer(s32, s32, s32) asm("sound_wave_transfer");
 s32 ssl_transfer_pending_count(void) asm("ssl_transfer_pending_count");
 void func_002b6ab8(void) asm("func_002b6ab8");
 void func_00170c00(s32) asm("func_00170c00");
-extern u8 D_00374f30[] asm("D_00374f30");
-extern u8 D_00374f40[] asm("D_00374f40");
-extern u8 D_00374f50[] asm("D_00374f50");
-extern u8 D_00374f60[] asm("D_00374f60");
+extern u8 str_se_se000_seb[] asm("str_se_se000_seb");
+extern u8 str_se_se999_seb[] asm("str_se_se999_seb");
+extern u8 str_se_wave0000_wd[] asm("str_se_wave0000_wd");
+extern u8 str_se_wave0001_wd[] asm("str_se_wave0001_wd");
 // Loads the common sound effect bank: allocates a fixed cache buffer, reads the bank
 // file and transfers the effects and wave data to the sound chip.
 /*TARGET 002b9c80*/
@@ -176,10 +178,10 @@ void SOUND__initCommonSe(void)
   s32 size;
   s32 buf;
   s32 p;
-  size = func_001688c8(D_00374f30);
+  size = func_001688c8(str_se_se000_seb);
   buf = YS__CACHE_BUFF__FixAlloc((size + 0x83f) & (~0x7ff));
   p = (buf + 0x3f) & (~0x3f);
-  YS__FILE__Read(D_00374f30, p);
+  YS__FILE__Read(str_se_se000_seb, p);
   SOUND__sebTransfer(2, p, size);
   while (ssl_transfer_pending_count())
   {
@@ -187,10 +189,10 @@ void SOUND__initCommonSe(void)
   }
 
   func_00170c00(buf);
-  size = func_001688c8(D_00374f40);
+  size = func_001688c8(str_se_se999_seb);
   buf = YS__CACHE_BUFF__FixAlloc((size + 0x83f) & (~0x7ff));
   p = (buf + 0x3f) & (~0x3f);
-  YS__FILE__Read(D_00374f40, p);
+  YS__FILE__Read(str_se_se999_seb, p);
   SOUND__sebTransfer(3, p, size);
   while (ssl_transfer_pending_count())
   {
@@ -198,10 +200,10 @@ void SOUND__initCommonSe(void)
   }
 
   func_00170c00(buf);
-  size = func_001688c8(D_00374f50);
+  size = func_001688c8(str_se_wave0000_wd);
   buf = YS__CACHE_BUFF__FixAlloc((size + 0x83f) & (~0x7ff));
   p = (buf + 0x3f) & (~0x3f);
-  YS__FILE__Read(D_00374f50, p);
+  YS__FILE__Read(str_se_wave0000_wd, p);
   sound_wave_transfer(2, p, size);
   while (ssl_transfer_pending_count())
   {
@@ -209,10 +211,10 @@ void SOUND__initCommonSe(void)
   }
 
   func_00170c00(buf);
-  size = (new_var = func_001688c8(D_00374f60));
+  size = (new_var = func_001688c8(str_se_wave0001_wd));
   buf = YS__CACHE_BUFF__FixAlloc((size + 0x83f) & (~0x7ff));
   p = (buf + 0x3f) & (~0x3f);
-  YS__FILE__Read(D_00374f60, p);
+  YS__FILE__Read(str_se_wave0001_wd, p);
   sound_wave_transfer(3, p, new_var);
   while (ssl_transfer_pending_count())
   {

@@ -405,7 +405,7 @@ namespace n001d7098 {
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
 void worldmap__Manager__readPack(void) asm("worldmap__Manager__readPack");
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
-void func_00188bf8(void*, s32) asm("func_00188bf8");
+void partram_set_h0_backup(void*, s32) asm("partram_set_h0_backup");
 void YS__SAVERAM_BATTLE__set_partram(void*, s32, s32, s32) asm("YS__SAVERAM_BATTLE__set_partram");
 extern s32 D_0034ece8 asm("D_0034ece8");
 extern u8 saveram_battle asm("saveram_battle");
@@ -423,16 +423,16 @@ void YS__MISSION__OptionInit(s32 id) {
         D_0034ece8 = 3;
         break;
     case 176: case 179: case 184:
-        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 41);
+        partram_set_h0_backup(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 41);
         break;
     case 182: case 183: case 186: case 296: case 297: case 298:
-        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 384);
+        partram_set_h0_backup(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 384);
         break;
     case 187:
         YS__SAVERAM_BATTLE__set_partram(&saveram_battle, 1, 41, 0);
         break;
     case 189:
-        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 43);
+        partram_set_h0_backup(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 43);
         break;
     }
 }
@@ -456,6 +456,9 @@ void worldmap__Manager__initialize(void) asm("worldmap__Manager__initialize");
 void YS__LIGHTCYCLE__Init(void) asm("YS__LIGHTCYCLE__Init");
 void Ti__MG_ALEscape__init(s32) asm("Ti__MG_ALEscape__init");
 void Ti__MG_EHSidecar__init(s32) asm("Ti__MG_EHSidecar__init");
+// Starts the minigame or special mode tied to mission option `k`: Hundred Acre Wood
+// games (three difficulty sets), the world map, Light Cycle, Atlantica escape and the
+// Sidecar game.
 void YS__MISSION__OptionStart(s32 k) asm("YS__MISSION__OptionStart");
 void YS__MISSION__OptionStart(s32 k)
 {

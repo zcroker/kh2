@@ -129,6 +129,9 @@ static inline u8* getp_w1970(Mgr_w1970* m, s32 a, X_w1970* x) {
     if (el) { v = pppCreatePObject(m, el); v->owner = a; }
     return (u8*)v + x->off + 0xa0;
 }
+// Particle emitter: spawns points along the line from the last emit position to the
+// current one so fast-moving emitters leave an even trail, then remembers the current
+// position.
 /*TARGET 001f6c58*/
 void KeBornPtCmlp(s32 a, X_w1970* x, Y_w1970* y) asm("KeBornPtCmlp");
 void KeBornPtCmlp(s32 a, X_w1970* x, Y_w1970* y) {

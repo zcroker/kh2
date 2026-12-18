@@ -425,6 +425,8 @@ extern u8 D_00349c10[] asm("D_00349c10");
 extern u8 D_00349c30[] asm("D_00349c30");
 extern u8 D_00349d50[] asm("D_00349d50");
 static inline void setEnt(ParamEnt* e, u8 f, void* q) { e->flag = f; e->ptr = q; }
+// Second copy of the scissored rect sprite packet builder: sets the vtable and the 16
+// register entries plus the end entry.
 void gap_0014c408(ParamObj* p) asm("gap_0014c408");
 void gap_0014c408(ParamObj* p) {
     dk__RectBase__createPacket((u8*)p);
@@ -465,6 +467,8 @@ extern u8 D_00349c30[] asm("D_00349c30");
 extern u8 D_00349d50[] asm("D_00349d50");
 static inline void setEnt(ParamEnt* e, u8 f, void* q) { e->flag = f; e->ptr = q; }
 void rect_sprite_create_packet_3(ParamObj* p) asm("rect_sprite_create_packet_3");
+// Builds the GS packet of a scissored rect sprite: sets the vtable and the 16 register
+// entries (8 pairs of setup and data) plus the end entry.
 /*TARGET 0014c5a0*/
 void rect_sprite_create_packet_3(ParamObj* p) asm("rect_sprite_create_packet_3");
 void rect_sprite_create_packet_3(ParamObj* p) {

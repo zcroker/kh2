@@ -8616,7 +8616,7 @@ extern u8 D_0034b240;
 // 0015dfd8: moved to src/anon/unit_0015d828.cpp
 
 extern "C" u32 kn__ModelObj__setAnimationSpeedRatio(...);
-extern "C" u32 func_00143318(...);
+extern "C" u32 dk_octree_get_model_obj(...);
 extern "C" u32 dk__BgObj__setAnimationSpeedRatioAll(...);
 
 // 0015ef50: moved to src/harata/libdk/map.cpp

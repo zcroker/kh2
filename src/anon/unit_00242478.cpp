@@ -1391,7 +1391,7 @@ namespace n00243f48 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028abe0(void*) asm("func_0028abe0");
-void func_00244db8(void) asm("func_00244db8");
+void heft_leave_new_marks(void) asm("heft_leave_new_marks");
 void func_0028ce38(void) asm("func_0028ce38");
 extern void* heft_layout asm("heft_layout");
 extern void* D_0035ecf4 asm("D_0035ecf4");
@@ -1412,7 +1412,7 @@ void Tz__HEFT__LeaveAll(void) {
     if (func_0028acc8(heft_sel)) func_0028abe0(heft_sel);
     if (dk_obj2d_is_registered(D_0035ecfc)) VCALL20(D_0035ecfc);
     if (dk_obj2d_is_registered(heft_score_msg)) VCALL20(heft_score_msg);
-    func_00244db8();
+    heft_leave_new_marks();
     func_0028ce38();
 }
 }  // namespace n00243f48
@@ -1632,7 +1632,7 @@ s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_00244ee8(s32) asm("func_00244ee8");
 void func_0028dac8(s32, s32) asm("func_0028dac8");
 void func_0028ce38(void) asm("func_0028ce38");
-void func_00244db8(void) asm("func_00244db8");
+void heft_leave_new_marks(void) asm("heft_leave_new_marks");
 void heft_clear_select_items(void) asm("heft_clear_select_items");
 s32 Tz__MenuCursor__isExist(s32) asm("Tz__MenuCursor__isExist");
 void Tz__MenuCursor__Create(s32, s32, s32, s32, s32, s32) asm("Tz__MenuCursor__Create");
@@ -1668,7 +1668,7 @@ void Tz__HEFT__Draw(void) {
             func_0028dac8(heft_score_msg, 40);
         }
         func_0028ce38();
-        func_00244db8();
+        heft_leave_new_marks();
     }
     heft_clear_select_items();
     if (func_00287db0() == 0) {
@@ -1714,6 +1714,8 @@ extern W279S6 D_00371968[] asm("D_00371968");
 struct W279S36 { u8 x[36]; };
 extern W279S36 D_003719a0[] asm("D_003719a0");
 extern W279S36 D_003719e8[] asm("D_003719e8");
+// HEFT small menu: draws the selection after a choice: updates its animation, the item
+// info layout (top level), the cursor, the help text and "new" marks, and the score.
 /*TARGET 00244708*/
 void Tz__HEFT__DrawSelector(void* a0, s32 a1, void* a2) asm("Tz__HEFT__DrawSelector");
 void Tz__HEFT__DrawSelector(void* a0, s32 a1, void* a2) {
@@ -1927,6 +1929,8 @@ u32 func_0023aa18(u8*) asm("func_0023aa18");
 u32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void Tz__HEFT__UpdateNewMark(void) asm("Tz__HEFT__UpdateNewMark");
+// HEFT small menu: creates the "new" marks on the top list rows whose new bit is set and
+// places them on the rows, then updates them.
 /*TARGET 00244c30*/
 void Tz__HEFT__CreateNewMark(void) asm("Tz__HEFT__CreateNewMark");
 void Tz__HEFT__CreateNewMark(void)
@@ -1958,8 +1962,8 @@ struct W41VO2 { void** vt; };
 extern u8* heft_new_marks asm("heft_new_marks");
 u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 /*TARGET 00244db8*/
-void func_00244db8(void) asm("func_00244db8");
-void func_00244db8(void) {
+void heft_leave_new_marks(void) asm("heft_leave_new_marks");
+void heft_leave_new_marks(void) {
     for (s32 i = 0; i < 2; i++) {
         u32 off = i * 408;
         if (dk_obj2d_is_registered(heft_new_marks + off)) {
@@ -2174,6 +2178,8 @@ void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__HECO__Control() asm("Tz__HECO__Control");
 void Tz__HECO__Draw() asm("Tz__HECO__Draw");
+// Pause thread of the HECO small menu: plays one of two sounds by the task state, waits
+// a frame, sets up the menu and loops control and draw until it ends.
 /*TARGET 00245400*/
 void HECO::PauseThread(TASK* a0) {
     u32 task = (u32)a0;

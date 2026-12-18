@@ -626,6 +626,8 @@ void YS__WINDOW_CREDIT__WINDOW_CREDIT(YsWindow* p, u32 a1) {
 
 namespace a80 {
 void func_001ac728(u32) asm("func_001ac728");
+// Credits message window update: state 0 opens it, state 1 waits for the message flag
+// and then advances it, state 4 closes it (state 7).
 void YS__WINDOW_CREDIT__update(YsWindow* a0) asm("YS__WINDOW_CREDIT__update");
 void YS__WINDOW_CREDIT__update(YsWindow* a0) {
     s32 state = a0->state;

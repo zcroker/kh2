@@ -1043,6 +1043,8 @@ void Tz__ALCA__Init() {
 
 // 00252810 (was src/anon/auto80_199_queue.cpp)
 namespace n00252810 {
+// Closes the ALCA pause screen: frees its layout list and releases its sprite and
+// layout.
 /*TARGET 00252810*/
 void Tz__ALCA__Exit(void) asm("_Z14Tz__ALCA__Exitv");
 void Tz__ALCA__Exit(void) {

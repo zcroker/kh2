@@ -175,6 +175,8 @@ s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) {
 // ---- 0x0015b578 (src/anon/auto80_199_queue.cpp)
 namespace n0015b578 {
 void dk__Sprite3D__update(u32 a0) asm("dk__Sprite3D__update");
+// Updates the EXP number display: advances each digit sequence, then updates the 3D
+// sprite.
 void dk__Exp__update(u32 expLayout) asm("dk__Exp__update");
 void dk__Exp__update(u32 expLayout) {
     u32 s1 = 0;

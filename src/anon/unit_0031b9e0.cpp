@@ -830,6 +830,8 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_002361d0(u8*) asm("func_002361d0");
 typedef void (*FreeFn)(u8*, u8*);
+// Deleting destructor of a mission gauge display: destroys its 5 sprites, its sequence
+// and image, and frees the object.
 /*TARGET 0031c518*/
 void dk__MISSION_GAUGE__dtor_delete(DkMissionGauge* p) asm("dk__MISSION_GAUGE__dtor_delete");
 void dk__MISSION_GAUGE__dtor_delete(DkMissionGauge* p)
@@ -1424,6 +1426,8 @@ union SysP { Sys* p; u32 u; };
 extern SysP g_sys asm("dk_obj2d_heap");
 extern u8 dk_gauge_enemy_vtable[] asm("dk_gauge_enemy_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+// Deleting destructor of the enemy HP gauge: destroys its 32-entry and 6-entry sprite
+// arrays back to front, resets to the base 2D object vtable and frees the object.
 /*TARGET 0031d030*/
 void dk__GAUGE_ENEMY__dtor_delete(Obj* o) asm("dk__GAUGE_ENEMY__dtor_delete");
 void dk__GAUGE_ENEMY__dtor_delete(Obj* o)
@@ -1458,6 +1462,8 @@ extern u32 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u32 dk_gauge_friend_vtable[] asm("dk_gauge_friend_vtable");
 extern u32 dk_gauge_party_vtable[] asm("dk_gauge_party_vtable");
 void dk__FACE__dtor(void*) asm("dk__FACE__dtor");
+// Destructor of an ally HP gauge: destroys its 5 and 4 element sprite arrays and its
+// face icon.
 /*TARGET 0031d0f8*/
 void dk__GAUGE_FRIEND__dtor(DkObj0034a848* p) asm("dk__GAUGE_FRIEND__dtor");
 void dk__GAUGE_FRIEND__dtor(DkObj0034a848* p) {

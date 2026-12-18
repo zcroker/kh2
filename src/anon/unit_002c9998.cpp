@@ -46,6 +46,8 @@ void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 #define ARR(b, e) if (p + (b)) { E284* q = (E284*)(p + (e)); top##b: if ((E284*)(p + (b)) == q) goto out##b; q--; q->vt[3](q); goto top##b; } out##b:
 
+// Destructor of the world map landing info screen: frees its file, clears the current
+// pointer and destroys its sprite arrays, sprites, layout and image.
 void dk__WM_GLANDING_INFO__dtor(u8* p) asm("dk__WM_GLANDING_INFO__dtor");
 void dk__WM_GLANDING_INFO__dtor(u8* p) {
     *(void**)p = dk_wm_glanding_info_vtable;
@@ -88,6 +90,8 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 #define ARR(b, e) if (p + (b)) { E284* q = (E284*)(p + (e)); top##b: if ((E284*)(p + (b)) == q) goto out##b; q--; q->vt[3](q); goto top##b; } out##b:
 
 
+// Second copy of the destructor of the world map landing info screen: frees its file,
+// clears the current pointer and destroys its sprite arrays, sprites, layout and image.
 void dk__WM_GLANDING_INFO__dtor_2(u8* p) asm("dk__WM_GLANDING_INFO__dtor_2");
 void dk__WM_GLANDING_INFO__dtor_2(u8* p) {
     *(void**)p = dk_wm_glanding_info_vtable;

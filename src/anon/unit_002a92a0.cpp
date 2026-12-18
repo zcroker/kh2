@@ -48,6 +48,8 @@ void func_00139620(u8*) asm("func_00139620");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c10(u8*, s32) asm("func_00138c10");
+// Jiminy's Journal quest page: creates the 10 list rows (sprite message with font and
+// color) and the marker sprite placed on each row.
 void Tz__JmQuest__CreateList(void) asm("Tz__JmQuest__CreateList");
 void Tz__JmQuest__CreateList(void) {
     u8* g = func_002766d0();

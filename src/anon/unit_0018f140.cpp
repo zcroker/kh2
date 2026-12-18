@@ -847,10 +847,10 @@ void YS__trap_limit_camera_start(Args* a) {
 
 // ---- 0018fe10 (gap trap, written)
 namespace n0018fe10 {
-void func_001b58b8(s32, BD_VALUE*, s32) asm("func_001b58b8");
+void ys_limit_vm_list_insert(s32, BD_VALUE*, s32) asm("ys_limit_vm_list_insert");
 void func_0018fe10(BD_VALUE* bd) asm("func_0018fe10");
 void func_0018fe10(BD_VALUE* bd) {
-    func_001b58b8(bd[0].i, &bd[1], 1);
+    ys_limit_vm_list_insert(bd[0].i, &bd[1], 1);
 }
 }  // namespace n0018fe10
 

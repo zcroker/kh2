@@ -64,6 +64,9 @@ static inline f32 vu_dot(const void* a, const void* b) {
 }
 // position trail: records a new point once it moved 45 units from the last one
 struct Trail10b { u8 moved; u8 changed; u8 p2[2]; s32 cur; u8 p8[8]; Vec4 pts[32]; };
+// Adds point `a1` to a 32-point position trail: the first call fills every point with
+// it; later points are added only when at least 45 units from the last one. Returns 1 if
+// the trail changed.
 /*TARGET 0010b468*/
 u8 kn__PositionBuffer__entry(u32 a0, u32 a1, u32, u32) asm("_Z25kn__PositionBuffer__entryjjjj");
 u8 kn__PositionBuffer__entry(u32 a0, u32 a1, u32, u32) {
@@ -184,6 +187,7 @@ void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q)
 
 // 0010b6e8 (was gap, never written)
 namespace n0010b6e8 {
+// Maps id `id` (2, 3, 5-13, 15, 200-204) to its table index 0-18, or -1 if unknown.
 s32 func_0010b6e8(s32 id) asm("func_0010b6e8");
 s32 func_0010b6e8(s32 id) {
     switch (id) {
@@ -215,6 +219,8 @@ extern s32 D_00341800[] asm("D_00341800");
 // The offset must be read as *(s32*)((u8*)D + k*4): as D[k] (or through an inline helper) gcc builds the
 // base first and CSEs it into each load; retail shares the lui only for k == 0.
 #define TAB(k) { s32 o = *(s32*)((u8*)D_00341800 + (k) * 4); return (u8*)D_00341800 + o; }
+// Returns the table entry for id `id` (ids 2, 3, 5-13, 15 and 200-204 map to slots
+// 0-18), or 0 if unknown.
 void* func_0010b7e0(s32 id) asm("func_0010b7e0");
 void* func_0010b7e0(s32 id) {
     switch (id) {

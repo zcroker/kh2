@@ -615,6 +615,9 @@ u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void func_00192c90(u32, u8*) asm("func_00192c90");
 s32 func_002891e8(u32) asm("func_002891e8");
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
+// Creates the score text of a small pause screen (TRTE): if score 9 is enabled, creates
+// the message sprite and writes the score (or a no-record message) into its buffer,
+// hiding group 100 when needed.
 /*TARGET 0024ada0*/
 void Tz__TRTE__CreateScore(void) asm("Tz__TRTE__CreateScore");
 void Tz__TRTE__CreateScore(void) {
@@ -800,6 +803,8 @@ extern W1925_T* hbte_new_marks asm("hbte_new_marks");
 extern void* hbte_help_msg asm("hbte_help_msg");
 extern "C" u8 D_0035edc4;
 extern "C" u8 D_0035edc5;
+// Opens the HBTE pause screen: creates its two selections, help message and 3 "new"
+// marks, sets the cursor priority and starts its thread.
 /*TARGET 0024b210*/
 void Tz__HBTE__Init(void) asm("Tz__HBTE__Init");
 void Tz__HBTE__Init(void) {
@@ -864,6 +869,8 @@ extern Heap0024b3a0* D_00347f80_x15327 asm("dk_obj2d_heap");
 void func_00288b00(void* w) asm("func_00288b00");
 void Tz__Select__Free(void* w) asm("Tz__Select__Free");
 void Tz__SmHelpMsg__dtor(void* o) asm("Tz__SmHelpMsg__dtor");
+// Closes the HBTE pause screen: frees its two selections, layouts, item info layout,
+// help message and panel array.
 /*TARGET 0024b3a0*/
 void Tz__HBTE__Exit(void) asm("Tz__HBTE__Exit");
 void Tz__HBTE__Exit(void)

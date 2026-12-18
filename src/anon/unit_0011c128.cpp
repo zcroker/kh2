@@ -267,6 +267,7 @@ void kn__ModelObj__release_2(KnModelObj* p) {
 
 // 0011c438 (was src/anon/auto80_199_queue.cpp)
 namespace n0011c438 {
+// Unlinks a model object from its model's list and from the global model object list.
 /*TARGET 0011c438*/
 void kn__ModelObj__unlink(KnModelObj* a0) asm("_Z20kn__ModelObj__unlinkPh");
 void kn__ModelObj__unlink(KnModelObj* a0) {
@@ -1695,6 +1696,9 @@ u32 kn__ModelObj__partName2matrixNo(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0011ec28 (was src/anon/auto80_199_queue.cpp)
 namespace n0011ec28 {
+// Sets a named data property on a model object: removes any old one with key `keyArg`,
+// allocates a node with a copy of the `sizeArg` bytes from `a2` and puts it at the front
+// of the model's data list.
 /*TARGET 0011ec28*/
 void kn__ModelObj__setProperty(KnModelObj* a0, u32 keyArg, u32 a2, u32 sizeArg) asm("_Z25kn__ModelObj__setPropertyPhjjj");
 void kn__ModelObj__setProperty(KnModelObj* a0, u32 keyArg, u32 a2, u32 sizeArg) {

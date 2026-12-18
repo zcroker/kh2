@@ -112,6 +112,8 @@ inline int inline_fn(s32 arg0, Q *arg1)
 {
   return ((arg0 - arg1->tail) + 16) % 16;
 }
+// Queues a level-up info entry (character `a0`, messages `a1` and `a2`, values `a3` and
+// `a4`) in the 16-entry display queue, if there is room.
 /*TARGET 001531f8*/
 void dk__LEVELUP_INFO__openChara(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) asm("dk__LEVELUP_INFO__openChara");
 void dk__LEVELUP_INFO__openChara(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)

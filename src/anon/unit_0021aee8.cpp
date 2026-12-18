@@ -1804,6 +1804,8 @@ done:
 // 0021c810 (was src/anon/batch_w325.c)
 namespace n0021c810 {
 typedef union { u128 q; u64 d[2]; u32 w[4]; f32 f[4]; } Q128;
+// Writes the GIF header and eight 8-quadword sprite packet templates at `p` (header size
+// by `a`, primitive kind by `b`). Returns the pointer after the templates.
 /*TARGET 0021c810*/
 Q128* gif_init_sprite_templates(Q128* p, s32 a, s32 b) asm("gif_init_sprite_templates");
 Q128* gif_init_sprite_templates(Q128* p, s32 a, s32 b) {
@@ -2023,10 +2025,10 @@ void vif1_kick_preset_list(s32 a) {
 }  // namespace n0021cda0
 
 // .rodata 0x370aa0-0x370b00: shape.c assertion strings (in place)
-extern const u32 R_00370aa0[6] asm("D_00370aa0") __attribute__((aligned(4))) = { 0x65737341, 0x6f697472, 0x6166206e, 0x64656c69, 0x7325203a, 0xa };
-extern const u32 R_00370ab8[8] asm("D_00370ab8") __attribute__((aligned(4))) = { 0x3e2d6873, 0x6e756f63, 0x20726574, 0x4d203d3c, 0x535f5841, 0x535f5048, 0x54495250, 0x45 };
+extern const u32 R_00370aa0[6] asm("str_shape_assert_fmt") __attribute__((aligned(4))) = { 0x65737341, 0x6f697472, 0x6166206e, 0x64656c69, 0x7325203a, 0xa };
+extern const u32 R_00370ab8[8] asm("str_assert_sh_counter_le_max_shp_sprite") __attribute__((aligned(4))) = { 0x3e2d6873, 0x6e756f63, 0x20726574, 0x4d203d3c, 0x535f5841, 0x535f5048, 0x54495250, 0x45 };
 extern const u32 R_00370ad8[4] asm("str_draw_shape_c") __attribute__((aligned(4))) = { 0x77617264, 0x6168732f, 0x632e6570, 0x0 };
-extern const u32 R_00370ae8[6] asm("D_00370ae8") __attribute__((aligned(4))) = { 0x46202020, 0x20656c69, 0x202c7325, 0x656e694c, 0xa752520, 0x0 };
+extern const u32 R_00370ae8[6] asm("str_shape_file_line_fmt") __attribute__((aligned(4))) = { 0x46202020, 0x20656c69, 0x202c7325, 0x656e694c, 0xa752520, 0x0 };
 
 // 0021cdd0 (was src/anon/batch_w2406_nsa.c)
 namespace n0021cdd0 {
@@ -2045,15 +2047,15 @@ typedef struct {
 typedef struct { u8 pad0[8]; s32 sprites; s32 masked; } ShpStat21cdd0;
 extern s32 D_00352c38 asm("D_00352c38");
 extern ShpStat21cdd0 ppp_perf_counters asm("ppp_perf_counters");
-extern char D_00370aa0[] asm("D_00370aa0");
-extern char D_00370ab8[] asm("D_00370ab8");
+extern char str_shape_assert_fmt[] asm("str_shape_assert_fmt");
+extern char str_assert_sh_counter_le_max_shp_sprite[] asm("str_assert_sh_counter_le_max_shp_sprite");
 extern char str_draw_shape_c[] asm("str_draw_shape_c");
-extern char D_00370ae8[] asm("D_00370ae8");
+extern char str_shape_file_line_fmt[] asm("str_shape_file_line_fmt");
 void printf(const char*, ...) asm("printf");
 void vif1_dma_kick_chain(u32) asm("vif1_dma_kick_chain");
 static inline void shpAssert(const char* e, const char* f, s32 l) {
-    printf(D_00370aa0, e);
-    printf(D_00370ae8, f, l);
+    printf(str_shape_assert_fmt, e);
+    printf(str_shape_file_line_fmt, f, l);
     asm volatile("break");
 }
 // Builds the GIF packet for a sprite shape from its work data and kicks the VIF1 DMA
@@ -2069,7 +2071,7 @@ void shape_build_sprite_packet(Shape21cdd0* sh, ShpWork21cdd0* w)
     Tag21cdd0* t;
     Tag21cdd0* p;
     if (!(sh->counter <= 8)) {
-        shpAssert(D_00370ab8, str_draw_shape_c, 338);
+        shpAssert(str_assert_sh_counter_le_max_shp_sprite, str_draw_shape_c, 338);
     }
     if (D_00352c38) {
         w->b = w->g = w->r = (s32)((f32)w->r * 0.30000001192092896f + (f32)w->g * 0.5899999737739563f + (f32)w->b * 0.10999999940395355f);

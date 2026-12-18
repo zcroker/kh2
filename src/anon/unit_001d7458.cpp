@@ -372,6 +372,8 @@ void YS__STOP__end_all(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d7a88 (from src/anon/auto80_199_queue.cpp)
 namespace n001d7a88 {
+// Stop status update: counts down each of the 4 stop entries' timers and clears the
+// entry (updating the stop flags) when it runs out.
 void YS__STOP__exec(u32 a0) asm("YS__STOP__exec");
 void YS__STOP__exec(u32 a0) {
     u32 s16 = a0;
@@ -855,6 +857,8 @@ void func_001d8310(s32 a0, u32 a1) {
 
 // 001d83c0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d83c0 {
+// Returns the time left on timer slot `a0` of the mission, or 0 if the slot is not set
+// or not active.
 u32 func_001d83c0(u32 a0) asm("func_001d83c0");
 u32 func_001d83c0(u32 a0) {
     u32 slot = a0;
@@ -892,6 +896,8 @@ u32 func_001d8438() {
 
 // 001d8470 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8470 {
+// Mission timer slot `a0`: if the slot exists and its timer is flagged active, calls the
+// timer's virtual stop/update routine (vtable slot 3).
 void func_001d8470(u32 a0) asm("func_001d8470");
 void func_001d8470(u32 a0) {
     u32 slot = a0;
@@ -921,6 +927,7 @@ void func_001d8470(u32 a0) {
 
 // 001d84e0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d84e0 {
+// Disables the timer display of mission slot `a0`, if it is active.
 void func_001d84e0(u32 a0) asm("func_001d84e0");
 void func_001d84e0(u32 a0) {
     u32 slot = a0;
@@ -996,6 +1003,8 @@ void YS__MISSION__SetCountParam(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d8618 {
 void func_001d17b0(u32 a0) asm("func_001d17b0");
 void YS__MISSION_COUNT__set(u32 a0, s32 a1) asm("YS__MISSION_COUNT__set");
+// Sets counter slot `a1` of mission `a0` to the mission's value through the counter set
+// routine, if the mission is running and the counter is active.
 void func_001d8618(u32 a0, u32 a1) asm("func_001d8618");
 void func_001d8618(u32 a0, u32 a1) {
     u32 s16 = a1;
@@ -1078,6 +1087,8 @@ s32 mission_get_count(s32 i) {
 namespace n001d8820 {
 void func_001d17b0(u32 a0) asm("func_001d17b0");
 void YS__MISSION_COUNT__set(u32 a0, s32 a1) asm("YS__MISSION_COUNT__set");
+// Refreshes the counter display of mission `a0`: if the mission is running and its
+// counter is active, re-applies the current count.
 void func_001d8820(u32 a0) asm("func_001d8820");
 void func_001d8820(u32 a0) {
     u32 s16 = a0;
@@ -1121,6 +1132,7 @@ u32 YS__MISSION__IsCountWarning(s32 i) {
 
 // 001d8908 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8908 {
+// Disables the counter display of mission `a0`, if it is active.
 void YS__MISSION__DisableCount(u32 a0) asm("YS__MISSION__DisableCount");
 void YS__MISSION__DisableCount(u32 a0) {
     u32 s16 = a0;
@@ -1148,6 +1160,8 @@ void YS__MISSION__DisableCount(u32 a0) {
 
 // 001d8978 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8978 {
+// Sets the warning sound of counter slot `a1` of the running mission to `a0`, if that
+// counter is active.
 void YS__MISSION__SetCountWarningSe(u32 a0, u32 a1) asm("YS__MISSION__SetCountWarningSe");
 void YS__MISSION__SetCountWarningSe(u32 a0, u32 a1) {
     u32 s16 = a1;
@@ -1470,6 +1484,8 @@ u32 YS__MISSION__start_combo(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d9050 (from src/anon/auto80_199_queue.cpp)
 namespace n001d9050 {
+// Adds `a2` to the combo counter display of mission `a0`, slot `a1`, if the mission is
+// running and that counter is active.
 void YS__MISSION__AddComboCounter(u32 a0, u32 a1, f32 a2) asm("YS__MISSION__AddComboCounter");
 void YS__MISSION__AddComboCounter(u32 a0, u32 a1, f32 a2) {
     f32 s20 = a2;
@@ -1498,6 +1514,8 @@ void YS__MISSION__AddComboCounter(u32 a0, u32 a1, f32 a2) {
 
 // 001d90e0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d90e0 {
+// Resets the combo counter display of mission `a0`, if the mission is running and that
+// counter is active.
 void func_001d90e0(u32 a0) asm("func_001d90e0");
 void func_001d90e0(u32 a0) {
     u32 s16 = a0 << 6;
@@ -1539,6 +1557,8 @@ u32 YS__MISSION__GetMaxComboCounter(u32 i, u32, u32, u32) {
 
 // 001d91a8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d91a8 {
+// Updates the peak value of combo counter slot `a1` with `a0`, if that counter is
+// active.
 void func_001d91a8(u32 a0, u32 a1) asm("func_001d91a8");
 void func_001d91a8(u32 a0, u32 a1) {
     u32 s16 = a1 << 6;
@@ -1633,6 +1653,8 @@ void WarningComboCounter(s32 i) {
 
 // 001d9388 (from src/anon/auto80_199_queue.cpp)
 namespace n001d9388 {
+// Sets the warning sound of combo counter slot `a1` of the mission to `a0`, if that
+// counter is active.
 void func_001d9388(u32 a0, u32 a1) asm("func_001d9388");
 void func_001d9388(u32 a0, u32 a1) {
     u32 s16 = a1 << 6;
@@ -1670,6 +1692,8 @@ u32 YS__MISSION__start_watch(u32 a0, u32 missionPartParam) {
 
 // 001d9418 (from src/anon/auto80_199_queue.cpp)
 namespace n001d9418 {
+// Sets the parameter of watch slot `a1` of mission `paramArg` to the mission id, if the
+// slot is active.
 void func_001d9418(u32 a0, u32 a1) asm("func_001d9418");
 void func_001d9418(u32 paramArg, u32 a1) {
     u32 s16 = a1;
@@ -1698,6 +1722,7 @@ void func_001d9418(u32 paramArg, u32 a1) {
 
 // 001d9488 (from src/anon/auto80_199_queue.cpp)
 namespace n001d9488 {
+// Disables the watch display of mission `a0`, if it is active.
 void YS__MISSION__DisableWatch(u32 a0) asm("YS__MISSION__DisableWatch");
 void YS__MISSION__DisableWatch(u32 a0) {
     u32 s16 = a0;
@@ -1731,6 +1756,8 @@ void masked_byte_store(u32*, s32, s32) asm("masked_byte_store");
 u32 func_001a8c10(u32*, s32) asm("func_001a8c10");
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 void give_and_clear_items(u8*, u32) asm("give_and_clear_items");
+// Removes party members: for each member in `a` not also in `other`, returns all their
+// items to the inventory and clears the equip flags of their abilities.
 void party_remove_members_in(u32 a, u32* other) asm("party_remove_members_in");
 void party_remove_members_in(u32 a, u32* other) {
     u32 p = a;
@@ -1822,6 +1849,7 @@ void func_001d9708(u16* p) {
 
 // 001d9768 (from src/anon/auto80_199_queue.cpp)
 namespace n001d9768 {
+// Constructor of the battle report: clears its counters.
 void YS__BATTLE_REPORT__BATTLE_REPORT(u16* a0) asm("YS__BATTLE_REPORT__BATTLE_REPORT");
 void YS__BATTLE_REPORT__BATTLE_REPORT(u16* a0) {
     a0[0] = 0;
@@ -1971,6 +1999,8 @@ u32 area_lottery_reset_global(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001d9af8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d9af8 {
 extern u8 D_0036e648 asm("D_0036e648");
+// Returns the index (0-4) of the area-lottery entry whose world and area match `a0`, or
+// 0 if none.
 u32 area_lottery_find_current(u8* a0) asm("area_lottery_find_current");
 u32 area_lottery_find_current(u8* a0) {
     u32 t11 = a0[0];

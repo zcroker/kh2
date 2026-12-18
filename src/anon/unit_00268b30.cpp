@@ -46,6 +46,8 @@ struct CmTitleItem {
 typedef char check_CmTitleItem_field_198[((u32)&((CmTitleItem*)0)->msg == 0x198) ? 1 : -1];
 typedef char check_CmTitleItem_field_1a8[((u32)&((CmTitleItem*)0)->field_1a8 == 0x1a8) ? 1 : -1];
 typedef char check_CmTitleItem_field_1b0[((u32)&((CmTitleItem*)0)->field_1b0 == 0x1b0) ? 1 : -1];
+// Camp menu equip page: in modes 5-6, shows the ability granted by the selected
+// equipment as a title message sprite placed by the layout.
 /*TARGET 00268b30*/
 void Tz__CmEquip__SetupTitleAbility(s32 idx) asm("Tz__CmEquip__SetupTitleAbility");
 void Tz__CmEquip__SetupTitleAbility(s32 idx) {

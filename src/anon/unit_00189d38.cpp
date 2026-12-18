@@ -485,6 +485,9 @@ struct W1878Src { u8 pad[5]; u8 b5; u16 flags; s16 x, y, z, dy, px, py; };
 struct W1878Dst { s32 f0; f32 f4, f8; W1878Src* src; W1878Q pos; };
 struct W1878Ctx { u8 pad[0x7f8]; s32 f7f8; };
 void YS__OBJ__get_bone_matrix(W1878Ctx*, s32, W1878Mtx*) asm("YS__OBJ__get_bone_matrix");
+// Fills collision record `o` from collision shape `s` of object `c`: copies the id and
+// sizes and computes the world position from the bone matrix (for bone-attached shapes),
+// otherwise zero.
 void YS__COLLISION__set(W1878Dst* o, W1878Ctx* c, W1878Src* s) asm("YS__COLLISION__set");
 void YS__COLLISION__set(W1878Dst* o, W1878Ctx* c, W1878Src* s) {
     W1878Mtx m;
@@ -550,6 +553,8 @@ static inline void w270_vscale(W270V* d, const W270V* a, f32 s) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "f"(s) : "$8", "memory");
 }
 struct W270Sh { s32 type; f32 a; f32 b; u32 pad; W270V pos; };
+// Distance from point `q` to a collision shape: for an ellipsoid (type 0) the distance
+// to its surface, for a sphere (type 3) the distance minus its radius.
 f32 obj_get_distance(W270Sh* s, const W270V* q) asm("obj_get_distance");
 f32 obj_get_distance(W270Sh* s, const W270V* q) {
     f32 r = 0.0f;

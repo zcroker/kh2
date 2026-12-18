@@ -329,6 +329,9 @@ void func_00190128(void*) asm("func_00190128");
 void func_00190878(void*, u8*, s32) asm("func_00190878");
 void YS__PLAYER_COMMAND__override(u32, s32, s32, void*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 void func_00178888(u8*) asm("func_00178888");
+// Control step of a special player (NMPLAYER): adds command 411 to its menu, sets its
+// lamp (and grays out the command when the mission disallows it), overrides with command
+// 412 when a count warning is on, then runs normal control.
 void YS__NMPLAYER___OVR_control(u8* a0) asm("YS__NMPLAYER___OVR_control");
 void YS__NMPLAYER___OVR_control(u8* a0)
 {
@@ -551,6 +554,9 @@ extern u8 ys_mickey_vtable asm("ys_mickey_vtable");
 extern Big1cd save_data asm("save_data");
 extern u8 D_00351ec0 asm("D_00351ec0");
 extern f32 D_0036e3bc asm("D_0036e3bc");
+// Constructor of Mickey as a playable character: builds the player base with type 11,
+// sets the vtable, fills HP, sets 3 drive bars, counts his appearances in the save data
+// (max 999) and starts his time limit.
 void YS__MICKEY__MICKEY(u8* self, u32 a, u32 b, u32 c) asm("YS__MICKEY__MICKEY");
 void YS__MICKEY__MICKEY(u8* self, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(self, a, 11, b, c);
@@ -910,6 +916,9 @@ void YS__MICKEY__start_pax_10_21(u8* a0) {
 
 // ---- 001d05b8 from src/anon/auto80_199_queue.cpp
 namespace n001d05b8 {
+// Mickey's per-frame update: when his HP is down to 1 he drops his lock-on and, if
+// allowed, uses command 554 on a target (probably his revive or escape move), then runs
+// the normal player update.
 void func_001d05b8(u32 a0) asm("_Z13func_001d05b8j");
 void func_001d05b8(u32 a0) {
     u32 s1 = a0;
@@ -1049,6 +1058,10 @@ s32 func_001d6d88(void) asm("func_001d6d88");
 u8* YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void func_001c11a8(s32) asm("func_001c11a8");
+// Constructor of Sora as the player (also used for the skateboard, probably): builds the
+// player base with `kind`, sets Sora's vtable and global pointer, picks the start drive
+// form (Anti, a forced form, Limit or normal) and sets the pause mode (kind 6 shows a
+// special pause message).
 void skateboard_player_ctor(u8* o, u32 a, s32 kind) asm("skateboard_player_ctor");
 void skateboard_player_ctor(u8* o, u32 a, s32 kind)
 {

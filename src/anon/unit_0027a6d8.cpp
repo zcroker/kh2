@@ -53,6 +53,8 @@ s32 cmability_nth_type_bit(s32) asm("cmability_nth_type_bit");
 s32 Tz__CmNewFlg__isAbilityNewForm(s32, s8) asm("Tz__CmNewFlg__isAbilityNewForm");
 void Tz__CmNewFlg__SetAbilityFlgMember(s32, s8) asm("Tz__CmNewFlg__SetAbilityFlgMember");
 void Tz__CmNewFlg__SetAbilityFlgForm(s32, s8) asm("Tz__CmNewFlg__SetAbilityFlgForm");
+// Camp menu abilities: clears the "new" mark of the selected ability (for the member or
+// for the selected Drive form).
 /*TARGET 0027a6d8*/
 void Tz__CmAbility__UpdateNew(void) asm("Tz__CmAbility__UpdateNew");
 void Tz__CmAbility__UpdateNew(void) {
@@ -155,8 +157,8 @@ bool cmability_any_open(u8 a) {
 // 0027a990 (was src/anon/auto80_199_queue.cpp)
 namespace n0027a990 {
 /*TARGET 0027a990*/
-u32 func_0027a990() asm("_Z13func_0027a990v");
-u32 func_0027a990() {
+u32 cmability_sel_anim_matches() asm("_Z26cmability_sel_anim_matchesv");
+u32 cmability_sel_anim_matches() {
     u32 sprite = func_00257770();
     s32 s1 = 231;
 
@@ -1179,6 +1181,9 @@ ColEnt* Tz__CmCustom__GetFriendInfo(u32, s32) asm("Tz__CmCustom__GetFriendInfo")
 // state_dispatch_2_3
 u8* kn__FriendSaveRam__item2index(u32) asm("kn__FriendSaveRam__item2index");
 u8* func_00281180(u32, u32) asm("func_00281180");
+// Camp menu abilities: toggles the equip state of the selected ability; for a party
+// member's customize option that is not locked, also writes the chosen option to his
+// save data.
 /*TARGET 0027c1c0*/
 void Tz__CmAbility__ChgEquipAbility(void) asm("Tz__CmAbility__ChgEquipAbility");
 void Tz__CmAbility__ChgEquipAbility(void) {

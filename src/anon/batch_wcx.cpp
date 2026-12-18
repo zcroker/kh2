@@ -1389,7 +1389,7 @@ extern E6 D_00372390[];
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 word_table_372368(s32);  // word_table_372368
 void func_00138c10(u8*, s32);
-void func_0024f1a0(void);  // 0x0024f1a0: definition moved into src/anon/unit_0024e7e8.cpp
+void ttmy_sel_item_sync_anim(void);  // 0x0024f1a0: definition moved into src/anon/unit_0024e7e8.cpp
 extern u8* D_0035f02c;
 extern u8 D_0035f056;
 void func_0028dac8(u8*, s32);
@@ -1649,7 +1649,7 @@ void YS__PLAYER_COMMAND__open(u8*, s32, s32);
 void YS__PLAYER_COMMAND__set_special_command(u8* p, u32 a, u32 b, u32 c, u32 d);  // 0x001bdb70: definition moved into src/anon/unit_001bc568.cpp
 extern u32 ys_summon_objs;
 extern u32 summon_mode;
-extern u8 D_0036e068[];
+extern u8 str_appear_area_start[];
 u8* func_001d6d88(void);
 u8* func_001050d8(s32);
 u32 func_0016e920(u32);

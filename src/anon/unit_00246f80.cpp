@@ -41,6 +41,8 @@ static inline void w317upd(void* p) {
     W317Obj* o = (W317Obj*)p;
     if (dk_obj2d_is_registered(o)) o->vt->f20(o);
 }
+// Updates the sprites of the HECO small menu: its two header sprites and the 4 rows of 8
+// list sprites.
 /*TARGET 00246f80*/
 void func_00246f80(void) asm("func_00246f80");
 void func_00246f80(void) {

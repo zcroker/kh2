@@ -340,7 +340,7 @@ s32 func_00257070(s32) asm("func_00257070");
 void func_00271b58(s32) asm("func_00271b58");
 void Tz__CmCustom__SetupCustomList(void) asm("Tz__CmCustom__SetupCustomList");
 void Tz__CmCustom__SetupCustom(void) asm("Tz__CmCustom__SetupCustom");
-s32 func_00272538(void) asm("func_00272538");
+s32 cmcustom_sel_anim_matches(void) asm("cmcustom_sel_anim_matches");
 void Tz__CmCustom__SetLoopList(void) asm("Tz__CmCustom__SetLoopList");
 void func_0028fa98(s32) asm("func_0028fa98");
 void func_00256e30(void) asm("func_00256e30");
@@ -413,12 +413,12 @@ void Tz__CmCustom__CtrlCustomList(void)
         Tz__CmCustom__SetupCustom();
         return;
     }
-    if ((sel != -1 || func_00289310(camp_menu_list_sel)) && !func_00272538()) {
+    if ((sel != -1 || func_00289310(camp_menu_list_sel)) && !cmcustom_sel_anim_matches()) {
         Tz__CmCustom__SetLoopList();
         func_0028fa98(-1);
         func_00256e30();
     }
-    if (st == 0 && func_00272538()) {
+    if (st == 0 && cmcustom_sel_anim_matches()) {
         Tz__CmCustom__UpdateHelpMess(1);
         func_00287c90(1);
     }
@@ -857,7 +857,7 @@ void Tz__CmCustom__FadeOutAll(void) asm("Tz__CmCustom__FadeOutAll");
 void cmcustom_leave_list_all(void) asm("cmcustom_leave_list_all");
 s32 cmcustom_any_obj_or_scroll_busy(void) asm("cmcustom_any_obj_or_scroll_busy");
 void Tz__CmCustom__SetLoopList(void) asm("Tz__CmCustom__SetLoopList");
-s32 func_00272538(void) asm("func_00272538");
+s32 cmcustom_sel_anim_matches(void) asm("cmcustom_sel_anim_matches");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
 void Tz__CmCustom__UpdateHelpMess(s32) asm("Tz__CmCustom__UpdateHelpMess");
 void cmcustom_change_selected(void) asm("cmcustom_change_selected");
@@ -914,11 +914,11 @@ void Tz__CmCustom__CtrlCustom(void)
         Tz__CmCustom__SetupCustomList();
         return;
     }
-    if ((sel != -1 || func_00289310(camp_menu_list_sel)) && !func_00272538()) {
+    if ((sel != -1 || func_00289310(camp_menu_list_sel)) && !cmcustom_sel_anim_matches()) {
         Tz__CmCustom__SetLoopList();
         func_0028fa98(-1);
     }
-    if (st == 0 && func_00272538()) {
+    if (st == 0 && cmcustom_sel_anim_matches()) {
         Tz__CmCustom__UpdateHelpMess(1);
         func_00287c90(1);
     }

@@ -621,6 +621,9 @@ s32 gauge_player_get_panel_sq_num(u8* p) asm("gauge_player_get_panel_sq_num");
 
 // 154950
 namespace src10 {
+// Sets up the enemy HP gauge bars: splits max HP into 200-point bars, works out the HP
+// in the top, current and shown bar, hides or shows the bars and updates the three bar
+// layers.
 void dk__GAUGE_ENEMY__initBars(DkGaugeEnemy* p) asm("dk__GAUGE_ENEMY__initBars");
 void dk__GAUGE_ENEMY__initBars(DkGaugeEnemy* p)
 {
@@ -2224,6 +2227,8 @@ void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 
 // 156d20
 namespace src36 {
+// Returns the player HP gauge to normal after a form or summon: restores the drive loop
+// and panel animations and, when needed, creates the drive face sprite again.
 void dk__GAUGE_PLAYER__returnNormal(u8* p) asm("dk__GAUGE_PLAYER__returnNormal");
 void dk__GAUGE_PLAYER__returnNormal(u8* p) {
     u8* q = p + 11648;

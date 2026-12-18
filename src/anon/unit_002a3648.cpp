@@ -149,6 +149,9 @@ void* W270_tail4(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 void W270_dup(void*, u8*) asm("_ZNK2YS7MESSAGE3dupEPc");
 void W270_ctarget2(u8*, u32, s32) asm("_Z21YS__ITEM__MakeMessagejjjj");
 void W270_wtarget(u8*, u32, u32) asm("_Z6memsetjjjj");
+// Jiminy's Journal treasure page: sets the text of the selected treasure entry: its name
+// (by menu mode: puzzle piece, map, or item) when found, or a "???" style placeholder
+// when not.
 /*TARGET 002a3950*/
 void Tz__JmTreasure__UpdateItemMess(void) asm("Tz__JmTreasure__UpdateItemMess");
 void Tz__JmTreasure__UpdateItemMess(void) {
@@ -197,6 +200,9 @@ void Tz__JmNewInfo__SetNaviFlg(s32) asm("Tz__JmNewInfo__SetNaviFlg");
 void Tz__JmTreasure__UpdateList(void) asm("Tz__JmTreasure__UpdateList");
 extern u8* jm_treasure_work asm("jm_treasure_work");
 struct W78Slot8 { u8 a, b, on, done; u8 pad[4]; };
+// Jiminy's Journal treasure page: if the current world's entry is on but not yet marked,
+// sets its "new" flag (puzzle, treasure or navi flag, by menu mode) and marks it done,
+// then rebuilds the list.
 /*TARGET 002a3aa8*/
 void Tz__JmTreasure__UpdateNewMark(void) asm("Tz__JmTreasure__UpdateNewMark");
 void Tz__JmTreasure__UpdateNewMark(void) {

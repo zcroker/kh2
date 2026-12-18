@@ -1070,6 +1070,8 @@ s32 state_dispatch_0_1_3(u8*, u8*) asm("state_dispatch_0_1_3");
 s32 YS__ATTACK_WORK__is_reflect_range(Ent9*, Ent9*) asm("YS__ATTACK_WORK__is_reflect_range");
 void func_0018ea40(Ent9*, Ent9*) asm("func_0018ea40");
 void YS__ATTACK_WORK__reflect(Ent9*, Ent9*) asm("YS__ATTACK_WORK__reflect");
+// Checks attack `q` against each attack in the list for a reflect (attacks of different
+// teams that hit each other and are in reflect range), and makes both reflect.
 void YS__ATTACK_WORK_MANAGER__check_reflect(List9* l, Ent9* q) asm("YS__ATTACK_WORK_MANAGER__check_reflect");
 void YS__ATTACK_WORK_MANAGER__check_reflect(List9* l, Ent9* q)
 {

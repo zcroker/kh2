@@ -556,6 +556,8 @@ extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
+// Destructor body of a large object: destroys its two sound entries, its voice and the
+// base object (does not free the memory).
 /*TARGET 00319fb0*/
 void big_obj_dtor(u32 self) asm("_Z12big_obj_dtorj");
 void big_obj_dtor(u32 self) {  // big_obj_dtor
@@ -1793,6 +1795,8 @@ namespace n0031b4f0 {
 extern u8 dk_gauge_enemy_vtable[] asm("dk_gauge_enemy_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 void func_00239700(void*) asm("func_00239700");
+// Constructor of the enemy HP gauge: sets the vtable and constructs its 6 sprites and
+// its 16x2 grid of sprites.
 /*TARGET 0031b4f0*/
 void dk__GAUGE_ENEMY__ctor(u8* p) asm("dk__GAUGE_ENEMY__ctor");
 void dk__GAUGE_ENEMY__ctor(u8* p) {

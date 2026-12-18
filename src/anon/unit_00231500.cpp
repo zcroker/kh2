@@ -170,6 +170,8 @@ void sa_event_register_cmd(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00231948 (was src/anon/auto80_199_queue.cpp)
 namespace n00231948 {
+// Event command: starts a camera cross fade with the given length (bit 0x8000 selects
+// the mode), unless the event is skipped.
 /*TARGET 00231948*/
 void sa__EVENT__set_bin_seq_crossfade(u32 evCmd) asm("_Z32sa__EVENT__set_bin_seq_crossfadej");
 void sa__EVENT__set_bin_seq_crossfade(u32 evCmd) {
@@ -424,6 +426,9 @@ s32 YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 // list_contains_ptr
 void kn__Camera__lookAt_2(void*, V4*, V4*) asm("kn__Camera__lookAt_2");
 void TASK__kill(void*) asm("TASK__kill");
+// Event camera task: while the player-offset camera mode is on, moves the camera
+// position and look-at point into the space of the event's player actor (one of three
+// ids by game state); otherwise ends the task.
 /*TARGET 00232150*/
 void sa__EVENT__playerOffsetCameraTask(void* self) asm("sa__EVENT__playerOffsetCameraTask");
 void sa__EVENT__playerOffsetCameraTask(void* self) {
@@ -592,7 +597,7 @@ s32 sa__EVENT__isTT(void) asm("sa__EVENT__isTT");
 u32 sa__EVENT__getProjectName(void) asm("sa__EVENT__getProjectName");
 // get_data_1dbd8f8
 s32 strncmp(u32, const char*, u32) asm("strncmp");
-extern const char D_003712f0[] asm("D_003712f0");
+extern const char str_tt_event_618[] asm("str_tt_event_618");
 extern u8 D_0035e359 asm("D_0035e359");
 /*TARGET 00232590*/
 // 0x001e7878: definition moved into src/anon/unit_001e0cb8.cpp
@@ -603,7 +608,7 @@ void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
 void sa__EVENT__set_audio_data(void) {
     D_0035e359 = 0;
     if (sa__EVENT__isTT()) {
-        if (strncmp(sa__EVENT__getProjectName(), D_003712f0, 12) == 0) D_0035e359 = 1;
+        if (strncmp(sa__EVENT__getProjectName(), str_tt_event_618, 12) == 0) D_0035e359 = 1;
     }
 }
 }  // namespace n00232590
@@ -611,8 +616,8 @@ void sa__EVENT__set_audio_data(void) {
 // 002325f0 (was src/anon/batch_w78.cpp)
 namespace n002325f0 {
 extern u8 D_0035e359 asm("D_0035e359");
-extern char D_00371300[] asm("D_00371300");
-extern char D_00371320[] asm("D_00371320");
+extern char str_voice_tt_titlel_fmt[] asm("str_voice_tt_titlel_fmt");
+extern char str_voice_tt_titler_fmt[] asm("str_voice_tt_titler_fmt");
 u32 sa__EVENT__getVoiceLanguage(void) asm("sa__EVENT__getVoiceLanguage");
 void sprintf(char*, const char*, ...) asm("sprintf");
 s32 strncmp(const char*, const char*, s32) asm("strncmp");
@@ -625,12 +630,12 @@ s32 sa__EVENT__isTTPacheVoicePlay(u8* o) {
     char buf[64];
     s32 r = 0;
     if (D_0035e359 == 1) {
-    sprintf(buf, D_00371300, sa__EVENT__getVoiceLanguage());
+    sprintf(buf, str_voice_tt_titlel_fmt, sa__EVENT__getVoiceLanguage());
     if (!strncmp(((EvCmdVoice*)o)->name, buf, 24)) {
         r = 1;
         SOUND__voicePlay(((EvCmdVoice*)o)->voice_a, ((EvCmdVoice*)o)->voice_b, 16383, 0);
     }
-    sprintf(buf, D_00371320, sa__EVENT__getVoiceLanguage());
+    sprintf(buf, str_voice_tt_titler_fmt, sa__EVENT__getVoiceLanguage());
     if (!strncmp(((EvCmdVoice*)o)->name, buf, 24)) {
         r = 1;
         SOUND__voicePlay(((EvCmdVoice*)o)->voice_a, ((EvCmdVoice*)o)->voice_b, 16383, 127);
@@ -825,9 +830,9 @@ void sound_wait_transfer(void*) asm("sound_wait_transfer");
 s32 sprintf(char*, const char*, ...) asm("sprintf");
 void strlen(char*) asm("strlen");
 extern s32 D_0035e35c asm("D_0035e35c");
-extern char D_00371340[] asm("D_00371340");
-extern char D_00371350[] asm("D_00371350");
-extern char D_00371358[] asm("D_00371358");
+extern char str_se_seb_fmt[] asm("str_se_seb_fmt");
+extern char str_se_path_fmt[] asm("str_se_path_fmt");
+extern char str_wave_wd_fmt[] asm("str_wave_wd_fmt");
 struct W2045_Ent { s32 type; u8 pad[16]; s32 h; u8 pad2[24]; char name[32]; };
 struct W2045_Arg { u8 pad[6]; s16 a; s16 b; };
 /*TARGET 00232a48*/
@@ -845,8 +850,8 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
     if (p->a) {
         e1 = (W2045_Ent*)sa__EVENT__get_free_read_wk();
         e1->type = 4;
-        sprintf(e1->name, D_00371340, p->a);
-        sprintf(buf, D_00371350, e1->name);
+        sprintf(e1->name, str_se_seb_fmt, p->a);
+        sprintf(buf, str_se_path_fmt, e1->name);
         strlen(buf);
         r1 = func_001688c8(buf);
         e1->h = func_00227870(buf, e1, 0);
@@ -854,8 +859,8 @@ void sa__EVENT__read_se_data(W2045_Arg* p, void* q) {
         if (p->b) {
             e2 = (W2045_Ent*)sa__EVENT__get_free_read_wk();
             e1->type = 5;
-            sprintf(e2->name, D_00371358, p->b);
-            sprintf(buf2, D_00371350, e2->name);
+            sprintf(e2->name, str_wave_wd_fmt, p->b);
+            sprintf(buf2, str_se_path_fmt, e2->name);
             strlen(buf2);
             r2 = func_001688c8(buf2);
             e2->h = func_00227870(buf2, e2, 0);

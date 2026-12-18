@@ -76,6 +76,9 @@ static inline bool IsValid(Tgt* s) {
     if (func_00190140(s)) ok = s->w[0] != 0;
     return ok;
 }
+// Ally ability check for healing: runs the script action; in heal mode it picks a target
+// (emergency target, then itself, the player or the other ally whose HP ratio is below
+// the range). Returns 1 if a target was found.
 u8 func_001140d0(Owner* o, Req* a, Tgt* t, s32* out, u8 mode) asm("func_001140d0");
 u8 func_001140d0(Owner* o, Req* a, Tgt* t, s32* out, u8 mode) {
     u8 res;

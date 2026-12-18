@@ -241,10 +241,10 @@ u8* ppp_counted_list_items(void*);  // ptr_add4
 s32* ppp_counted_list_skip(u8*, s32);
 void ppp_tex_load_image(u32, s32);
 extern char str_ryj_assertion_failed[];
-extern char D_0036ed60[];
+extern char str_assert_pchdpddata_nonnull[];
 extern char str_assert_file_line[];
 extern char str_part_mng_c[];
-extern char D_0036ec40[];
+extern char str_assert_pchbuf_align16[];
 // "RyjAssertion failed: %s\n" / "   File %s, Line %u\n" (partMng.c), then break.
 static inline void w78_assert(const char* e, const char* f, s32 l) {
     printf(str_ryj_assertion_failed, e);  // device_vprintf_va
@@ -317,8 +317,8 @@ void sa__MUSICAL_GAUGE4__init(void);  // 002289f0: moved to src/anon/unit_002286
 // ---- c6
 extern "C" {
 extern u8 D_0035e359;
-extern char D_00371300[];
-extern char D_00371320[];
+extern char str_voice_tt_titlel_fmt[];
+extern char str_voice_tt_titler_fmt[];
 u32 sa__EVENT__getVoiceLanguage(void);
 void sprintf(char*, const char*, ...);
 s32 strncmp(const char*, const char*, s32);

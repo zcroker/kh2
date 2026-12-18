@@ -96,7 +96,7 @@ s32 func_00103b38(void) asm("func_00103b38");
 u8 MENU__isPauseMenu(s32) asm("MENU__isPauseMenu");
 s32 MENU__getReserveType(void) asm("MENU__getReserveType");
 void menu_set_request_id(s32) asm("menu_set_request_id");
-s32 func_00253380(u32) asm("func_00253380");
+s32 campmenu_id_in_table(u32) asm("campmenu_id_in_table");
 void func_00253538(s32) asm("func_00253538");
 void MENU__startPauseTask(void) asm("MENU__startPauseTask");
 void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Tz__CampMenu__Startjjjj");
@@ -131,7 +131,7 @@ void Tz__CampMenu__Start(u32 menuId, u32 cursorArg, u32 a2, u32 a3) {
         } else *p = cursorPos;
     }
     if (flag) return;
-    if (!func_00253380(menuId)) {
+    if (!campmenu_id_in_table(menuId)) {
         menu_set_request_id(e->id);
         MENU__startPauseTask();
         return;
@@ -162,8 +162,8 @@ namespace n00253380 {
 extern s16 D_003726b8[] asm("D_003726b8");
 // Returns 1 if menu id `x` is in the D_003726b8 list, else 0.
 /*TARGET 00253380*/
-s32 func_00253380(s32 x) asm("func_00253380");
-s32 func_00253380(s32 x) {
+s32 campmenu_id_in_table(s32 x) asm("campmenu_id_in_table");
+s32 campmenu_id_in_table(s32 x) {
     s32 found = 0;
     for (s32 i = 0; D_003726b8[i] >= 0; i++) {
         if (D_003726b8[i] == x) { found = 1; break; }
@@ -196,7 +196,7 @@ namespace n00253410 {
 struct Obj253410 { u8 pad[37]; u8 active : 1; };
 u8* func_0014aba8(void) asm("func_0014aba8");
 void func_00258b00(void*, s32) asm("func_00258b00");
-void* func_002535d0(s32) asm("func_002535d0");
+void* campmenu_get_pause_sound_mode(s32) asm("campmenu_get_pause_sound_mode");
 void Tz__MenuSound__SetPause(void*) asm("Tz__MenuSound__SetPause");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 static inline u8 isOff253410(Obj253410* o) { return !o->active; }
@@ -207,7 +207,7 @@ void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1) asm("Tz__CampMenu__StartS
 void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1) {
     if (!isOff253410(o)) ((Obj_0014aba8*)func_0014aba8())->v252 = 0;
     func_00258b00(o, a1);
-    Tz__MenuSound__SetPause(func_002535d0(8));
+    Tz__MenuSound__SetPause(campmenu_get_pause_sound_mode(8));
     Tz__CampMenu__Start(8, -1);
 }
 }  // namespace n00253410
@@ -347,8 +347,8 @@ s32 title_has_b9dc(void) asm("title_has_b9dc");
 // Returns the pause sound mode for camp menu `a`: 2 if the menu is in the
 // camp_menu_pause_sound_list list or a title flag is set, else -1.
 /*TARGET 002535d0*/
-s32 func_002535d0(s32 a) asm("func_002535d0");
-s32 func_002535d0(s32 a) {
+s32 campmenu_get_pause_sound_mode(s32 a) asm("campmenu_get_pause_sound_mode");
+s32 campmenu_get_pause_sound_mode(s32 a) {
     s32 result = -1;
     for (s32 i = 0; camp_menu_pause_sound_list[i] >= 0; i++) {
         if (a == camp_menu_pause_sound_list[i]) { result = 2; break; }

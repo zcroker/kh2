@@ -147,6 +147,9 @@ void W270_17f488(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 W270Cfg* W270_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 void Ti__play_voice_rand(W270Ys*, s32, void*, f32) asm("Ti__play_voice_rand");
 void Ti__IntervalVoice__start(void*, W270Ys*, s32, void*, f32, f32) asm("Ti__IntervalVoice__start");
+// Oarashi minigame: separates a honey pot from the player: detaches it, switches it to
+// action 38 at the player's position, plays motion 153, sets its flight direction from
+// `dir` (flattened on z) and starts its random voice lines.
 /*TARGET 002d6600*/
 void Ti__MGOarashiPo__separate(W270Ys* o, W270V* dir) asm("Ti__MGOarashiPo__separate");
 void Ti__MGOarashiPo__separate(W270Ys* o, W270V* dir) {

@@ -601,6 +601,9 @@ u32 func_002ed830(void*) asm("func_002ed830");
 void trinity_shot_effect_callback(void) asm("trinity_shot_effect_callback");
 struct Fx { u32 pos[4]; u32 cb; u8 cur; u8 pad[63]; u8 src; u8 pad2[3]; f32 t; u8 pad3[8]; u8 trk[20]; struct { u32 on : 1; } fl; };
 u32 Ts__TRINITY_SHOT_EFFECT__main(Fx* self, u32, u32, u32) asm("_Z29Ts__TRINITY_SHOT_EFFECT__mainjjjj");
+// Trinity attack shot effect update: stops homing when the target is lost or within 30
+// units, moves the shot and ticks its timer; when the timer runs out it resets it to 8
+// and fires the callback.
 /*TARGET 002ed738*/
 u32 Ts__TRINITY_SHOT_EFFECT__main(Fx* self, u32, u32, u32) asm("_Z29Ts__TRINITY_SHOT_EFFECT__mainjjjj");
 u32 Ts__TRINITY_SHOT_EFFECT__main(Fx* self, u32, u32, u32)
@@ -1335,6 +1338,8 @@ extern u32 D_003637f8_498 asm("D_003637f8");
 void func_001024a8_498(void*) asm("TASK__kill");
 u8* func_002ee840_498() asm("menu__Mode__get");
 s32 func_002ee040_498(Node2ee0*) asm("menu__Widget__updateAll");
+// Task that draws the first node of a list at (0,0) with neutral color; when the list is
+// empty it ends the task and sets the menu mode to 3.
 void gap_002ee498(void* task) asm("gap_002ee498");
 void gap_002ee498(void* task) {
     Node2ee0* h = D_01e2c080_498.head;

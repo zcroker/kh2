@@ -62,6 +62,8 @@ void worldmap__Obj__dtor(u32 self) {
 
 // 00324898 (was src/anon/auto80_199_queue.cpp)
 namespace n00324898 {
+// Deleting destructor of a world map object: clears its attack data, destroys its sound
+// entries and voice, runs the base object destructor and frees it.
 /*TARGET 00324898*/
 u32 worldmap__Obj__dtor_delete(u32 self) asm("_Z26worldmap__Obj__dtor_deletej");
 u32 worldmap__Obj__dtor_delete(u32 self) {
@@ -476,6 +478,8 @@ void YI__SPRITE__copy_ctor(Obj *d, const Obj *s)
 
 // 00324eb8 (was src/anon/auto80_199_queue.cpp)
 namespace n00324eb8 {
+// Destructor body of the world map exit object: destroys its two sound entries, its
+// voice and the base object (does not free the memory).
 /*TARGET 00324eb8*/
 void dk__WM_EXIT__dtor(u32 self) asm("_Z17dk__WM_EXIT__dtorj");
 void dk__WM_EXIT__dtor(u32 self) {
@@ -504,6 +508,8 @@ void dk__WM_EXIT__dtor(u32 self) {
 
 // 00324f38 (was src/anon/auto80_199_queue.cpp)
 namespace n00324f38 {
+// Deleting destructor of the world map exit object: destroys its two sound entries, its
+// voice and the base object and frees it.
 /*TARGET 00324f38*/
 u32 dk__WM_EXIT__dtor_delete(u32 self) asm("_Z24dk__WM_EXIT__dtor_deletej");
 u32 dk__WM_EXIT__dtor_delete(u32 self) {
@@ -538,6 +544,8 @@ extern u32 ys_stdobj_vtable asm("ys_stdobj_vtable");
 extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&ys_stdobj_vtable; }
 static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
+// Destructor body of a game object: destroys its two sound entries, its voice and the
+// base object (does not free the memory).
 /*TARGET 00324fc0*/
 void func_00324fc0(u32 self) asm("func_00324fc0");
 void func_00324fc0(u32 self) {  // big_obj_dtor
@@ -566,6 +574,8 @@ void func_00324fc0(u32 self) {  // big_obj_dtor
 
 // 00325040 (was src/anon/auto80_199_queue.cpp)
 namespace n00325040 {
+// Deleting destructor of a world map object: destroys its two sound entries, its voice
+// and the base object and frees it.
 /*TARGET 00325040*/
 u32 dk__WM_OBJ__dtor_delete(u32 self) asm("_Z23dk__WM_OBJ__dtor_deletej");
 u32 dk__WM_OBJ__dtor_delete(u32 self) {
@@ -680,6 +690,8 @@ u32 worldmap__Camera__dtor_delete(u32 vtObj, u32 a1, u32 a2, u32 a3) {
 
 // 00325218 (was src/anon/auto80_199_queue.cpp)
 namespace n00325218 {
+// Destructor body of the world map Gummi Ship object: destroys its two sound entries,
+// its voice and the base object (does not free the memory).
 /*TARGET 00325218*/
 void dk__WM_GUMI__dtor(u32 self) asm("_Z17dk__WM_GUMI__dtorj");
 void dk__WM_GUMI__dtor(u32 self) {
@@ -708,6 +720,8 @@ void dk__WM_GUMI__dtor(u32 self) {
 
 // 00325298 (was src/anon/auto80_199_queue.cpp)
 namespace n00325298 {
+// Deleting destructor of the world map Gummi Ship object: destroys its two sound
+// entries, its voice and the base object and frees it.
 /*TARGET 00325298*/
 u32 dk__WM_GUMI__dtor_delete(u32 self) asm("_Z24dk__WM_GUMI__dtor_deletej");
 u32 dk__WM_GUMI__dtor_delete(u32 self) {
@@ -1202,6 +1216,8 @@ void func_003256f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00325700 (was src/anon/auto80_199_queue.cpp)
 namespace n00325700 {
+// Destructor body of the Trinity shot object: destroys its two sound entries, its voice
+// and the base object (does not free the memory).
 /*TARGET 00325700*/
 void Ts__TRINITY_SHOT_OBJ__dtor(u32 self) asm("_Z26Ts__TRINITY_SHOT_OBJ__dtorj");
 void Ts__TRINITY_SHOT_OBJ__dtor(u32 self) {
@@ -1230,6 +1246,8 @@ void Ts__TRINITY_SHOT_OBJ__dtor(u32 self) {
 
 // 00325780 (was src/anon/auto80_199_queue.cpp)
 namespace n00325780 {
+// Deleting destructor of the Trinity shot object: destroys its two sound entries, its
+// voice and the base object and frees it.
 /*TARGET 00325780*/
 u32 Ts__TRINITY_SHOT_OBJ__dtor_delete(u32 self) asm("_Z33Ts__TRINITY_SHOT_OBJ__dtor_deletej");
 u32 Ts__TRINITY_SHOT_OBJ__dtor_delete(u32 self) {

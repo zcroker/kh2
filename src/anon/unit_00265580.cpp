@@ -1365,6 +1365,8 @@ void cmequip_bd_reset_itempic(BD_VALUE* bd) { itempicdraw_reset_state(bd); }
 
 // 002677f0 (was src/anon/auto80_199_queue.cpp)
 namespace n002677f0 {
+// Camp menu: opens the equip (or, for `mode` 1, the item) top list for party member
+// `chara`, updating the stored member if it changed.
 /*TARGET 002677f0*/
 u32 cmequip_setup_top_by_mode(u32 mode, u32 chara) asm("_Z25cmequip_setup_top_by_modejj");
 u32 cmequip_setup_top_by_mode(u32 mode, u32 chara) {

@@ -188,8 +188,8 @@ void vec2_ftoi_round_pack(void* d, void* s);  // 0x00222800: definition moved in
 // --- 0022e188
 // Builds prefix + s + suffix in a static buffer.
 extern char D_01dadac0[];
-extern char D_003711e8[];
-extern char D_003711f8[];
+extern char str_event_effect_dir[];
+extern char str_pax_ext[];
 void strcat(char*, const char*);
 void strlen(char*);  // strlen
 char* sa__EVENT__getPaxFileName(const char* s);  // 0x0022e188: definition moved into src/anon/unit_0022d358.cpp

@@ -56,7 +56,7 @@ void func_0014df88(void);
 void func_0014e0d8(void);
 struct S32b968 { u8 pad[28]; s32 f28; };
 extern S32b968 field_mode;
-extern char D_00369f50[];
+extern char str_ovl_shop_x[];
 void YS__FILE__ReadBackReserved(char*, s32, s32);
 s32 func_001688b8(void);
 void func_00102448(u32, s32);

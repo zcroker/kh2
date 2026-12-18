@@ -72,6 +72,9 @@ static inline f32 vsqrt(f32 x) {
     asm volatile("qmtc2 %1, $vf2\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tvaddq.x $vf2, $vf0, Q\n\tqmfc2 %0, $vf2" : "=r"(r) : "r"(x));
     return r;
 }
+// Particle step: integrates a value with velocity and acceleration each frame; when the
+// command matches the part it also stores its parameters, an x/y pair with its
+// normalized x, and adds to the motion values.
 void func_001ef7b0(O* o, P* p, C* c) asm("func_001ef7b0");
 void func_001ef7b0(O* o, P* p, C* c) {
     S* s = (S*)((u8*)o + c->ofs[0] + 160);

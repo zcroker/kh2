@@ -104,6 +104,9 @@ extern s32 func_001033b0(s32) asm("func_001033b0");
 extern W268FnHolder* campmenu_find_entry(s32) asm("campmenu_find_entry");
 extern W268FnHolder* submenu_find_entry_by_id(s32) asm("submenu_find_entry_by_id");
 extern void layfile_free_data(void*) asm("layfile_free_data");
+// Closes the basic menu frame: runs the exit function of the open camp menu or sub menu
+// (freeing the lead data for sub menus), releases its handle, fade sprite, image and
+// layout, and resets the menu ids.
 /*TARGET 002881c0*/
 void Tz__MenuBasic__Exit(void) asm("Tz__MenuBasic__Exit");
 void Tz__MenuBasic__Exit(void)

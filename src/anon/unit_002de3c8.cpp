@@ -1410,6 +1410,9 @@ W1965bV* w1965_pos(void*) asm("YS__OBJ__get_pos");
 void Ti__ACTION_PO_JUMP__control(void) asm("Ti__ACTION_PO_JUMP__control");
 W1965bPrm* func_002dc7c8(s32) asm("func_002dc7c8");
 void Ti__MGJump__get_move_range(s32, f32*, f32*) asm("Ti__MGJump__get_move_range");
+// Pooh jumping minigame, Tigger action: same as the Roo version with Tigger's step and
+// near distance; steers Pooh sideways inside 95% of the move range and flags when the
+// player is close.
 /*TARGET 002df500*/
 void Ti__ACTION_PO_JUMP_TIGGER__control(W1965bCtl* a, W1965bBod* b) asm("Ti__ACTION_PO_JUMP_TIGGER__control");
 void Ti__ACTION_PO_JUMP_TIGGER__control(W1965bCtl* a, W1965bBod* b)
@@ -1553,6 +1556,9 @@ QWord* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 u8* func_002dc7c8(u8*) asm("func_002dc7c8");
 void Ti__MGJump__get_move_range(u8*, f32*, f32*) asm("Ti__MGJump__get_move_range");
+// Pooh jumping minigame, Roo action: runs the shared jump control, then steers Pooh
+// sideways by Roo's step in the jump direction, clamped to 95% of the move range, and
+// sets the near-player flag once the player comes within Roo's near distance.
 /*TARGET 002df868*/
 void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o) asm("Ti__ACTION_PO_JUMP_ROO__control");
 void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o)

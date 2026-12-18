@@ -1,7 +1,7 @@
 /*
  * System overview: Functions of Tz::SimpleStat.
  * Functions: Tz::SimpleStat::Loop, Tz::SimpleStat::UpdateNum, Tz::SimpleStat::isExist,
- *   copy_static_data, func_0027ea78.
+ *   copy_static_data, simple_stat_anim_is_current.
  * Uses: YI::SEQUENCE, YS::MESSAGE, dk_obj2d_is_registered, cm_top_party_info, simple_stat_sprite,
  *   simple_stat_work.
  */
@@ -69,8 +69,8 @@ s32 Tz__SimpleStat__isExist(void)
 // 0027ea78 (was src/anon/auto80_199_queue.cpp)
 namespace n0027ea78 {
 /*TARGET 0027ea78*/
-u32 func_0027ea78(void) asm("_Z13func_0027ea78v");
-u32 func_0027ea78(void) {
+u32 simple_stat_anim_is_current(void) asm("_Z27simple_stat_anim_is_currentv");
+u32 simple_stat_anim_is_current(void) {
     dk_obj2d_is_registered(simple_stat_sprite);
     u32 v = ((DkSprite*)simple_stat_sprite)->anim;
     s32 i = (s32)simple_stat_index;

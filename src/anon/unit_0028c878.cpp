@@ -57,6 +57,9 @@ union G414 { MCSave878* p; s32 i; };
 extern "C" G414 menu_cursor_saved;
 void* func_001063c0(s32, s32) asm("func_001063c0");
 s32* func_001063f0(s32, s32) asm("func_001063f0");
+// Sets up menu cursors: saves the previous cursor state if one exists, then allocates
+// `n` cursor objects and their type, sequence and priority tables (priorities -1) from
+// heap `heap`.
 void Tz__MenuCursor__Init(s32 heap, s32 n) asm("Tz__MenuCursor__Init");
 void Tz__MenuCursor__Init(s32 heap, s32 n)
 {

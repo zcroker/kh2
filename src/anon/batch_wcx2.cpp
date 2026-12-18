@@ -975,7 +975,7 @@ static inline s32 RandN42(u32 n)
 void func_00224600(void* out, const void* m, const void* v);  // 0x00224600: definition moved into src/anon/unit_00222aa8.cpp
 
 struct Obj48 { u8 pad[4]; s16 id; char name[1]; };
-extern char D_00371150[];
+extern char str_zmovie_pss_fmt[];
 extern char D_00371168[];
 extern char D_00371170[];
 extern u32 region_language;
@@ -1248,7 +1248,7 @@ extern u32 ttpt_top_sel;
 extern s32 D_0035edf4;
 extern u8 D_003722e0[];
 extern u8 D_003722e8[];
-extern char D_00372140[];
+extern char str_time_mmssff_fmt[];
 extern char D_00372150[];
 s32 dk_obj2d_is_registered(void*);
 void memset(void*, s32, s32);
@@ -3765,9 +3765,9 @@ void Tz__TTMY__SetupCMark();
 void ttmy_set_msg_by_index(s32);
 void func_00287c90(s32);
 void func_00287df0_x9527(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
-s32 func_0024f240();
+s32 ttmy_sel_item_anim_is_current();
 void func_00287da0();
-void func_0024f1a0();
+void ttmy_sel_item_sync_anim();
 void Tz__TTMY__CreateHelpWin(s32);
 s32 func_00288040();
 void global_zero_4dwords();

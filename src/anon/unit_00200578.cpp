@@ -401,6 +401,8 @@ static inline void ScaleRow200e(f32* row, f32 s)
     asm("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(s) : "memory");
 }
+// Particle command: builds an effect part's world matrix with XZY rotation, position and
+// the part's matrix, transformed into the parent part's space, then scales each axis.
 /*TARGET 00200e80*/
 void pppRyjMatrixWorldXZY(u8* p, u32, u8* pppCmd) asm("pppRyjMatrixWorldXZY");
 void pppRyjMatrixWorldXZY(u8* p, u32, u8* pppCmd)
@@ -470,6 +472,8 @@ void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 static inline void ScaleRow(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
+// Particle command: builds an effect part's world matrix with YXZ rotation, position and
+// the part's matrix, transformed into the parent part's space, then scales each axis.
 /*TARGET 002010b0*/
 void pppRyjMatrixWorldYXZ(u8* o, u32 a1, u8* x) asm("pppRyjMatrixWorldYXZ");
 void pppRyjMatrixWorldYXZ(u8* o, u32 a1, u8* x) {

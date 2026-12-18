@@ -161,7 +161,7 @@ u32 getGumiBattleStageNo(void) { return gumi_battle_stage_no; }
 u32 func_001041b0(void) { return D_0032ba80; }
 
 // One-shot latch: returns the flag, setting it to 1 the first time.
-s32 func_001041c0(void) {
+s32 gumibattle_get_mode_latched(void) {
     s32 mode = D_0032ba84;
     if (mode == 0) {
         D_0032ba84 = 1;
@@ -172,16 +172,16 @@ s32 func_001041c0(void) {
 
 u8 func_001041e0(void) { return D_0032ba88; }
 void setGumiBattleStageNo(u32 a) { gumi_battle_stage_no = a; }
-void func_00104200(u32 a) { D_0032ba80 = a; }
+void gumibattle_set_mode_value(u32 a) { D_0032ba80 = a; }
 
 void func_00104210(s32 requested) {
     s32 mode = requested;
     if (mode <= 0) mode = 1;
     D_0032ba84 = mode;
     switch (mode) {
-    case 1: func_00104200(1); break;
-    case 2: func_00104200(2); break;
-    case 3: func_00104200(3); break;
+    case 1: gumibattle_set_mode_value(1); break;
+    case 2: gumibattle_set_mode_value(2); break;
+    case 3: gumibattle_set_mode_value(3); break;
     }
 }
 
