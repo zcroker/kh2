@@ -6,7 +6,6 @@
  * Main functions: jmdic_setup_chara_info_page, Tz__JmDic__CtrlCharaInfo/CtrlZoom,
  *   SetupDiagramCharaInfo, GetCur2World, MovePage, jmdic_on_select_change.
  * Globals: jiminy_list_sel, jiminy_item_seq, jiminy_item_image, jiminy_layout, tz_menu_priority.
- * Connections: the rest of the Journal menu and the Tz layout, list and image classes.
  */
 // Linked unit 0x0029ba88-0x0029cdf8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

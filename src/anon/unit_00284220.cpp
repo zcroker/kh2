@@ -1,6 +1,6 @@
 /*
  * System overview: the ending screen (Tz::Ending).
- * What it does in the game: after the credits, shows the ending window with its layout, title, icon
+ * What it does in the game: probably after the credits, shows the ending window with its layout, title, icon
  *   and message text, streams its sound, keeps the parts on their loop animations and then opens one
  *   of two follow-up windows.
  * Main functions: the ending start (func_00284088) and thread (func_00284738), Tz__Ending__Setup/

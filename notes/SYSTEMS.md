@@ -64,7 +64,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | tz (anon unit) | `src/anon/unit_002588e8.cpp` | Save/Load menus, memory card, pause fades |
 | tz (anon unit) | `src/anon/unit_00242478.cpp` | Config menu and other camp menu screens |
 | ti (anon unit) | `src/anon/unit_002da040.cpp` | 100 Acre Wood honey hunt minigame |
-| ti (anon unit) | `src/anon/unit_002de3c8.cpp` | 100 Acre Wood jumping and escape minigames |
+| ti (anon unit) | `src/anon/unit_002de3c8.cpp` | 100 Acre Wood jumping minigame and the carpet escape (MG_ALEscape, probably Agrabah) |
 | naka/libkn (anon unit) | `src/anon/unit_00114a90.cpp` | Ally personalities per guest character (Auron, Mulan, Beast, ...) and Stitch |
 | naka/libkn (anon unit) | `src/anon/unit_0011c128.cpp` | Model objects: calc, draw, shadow, animation lists, part show/hide |
 | naka/libkn (anon unit) | `src/anon/unit_00128480.cpp` | Motion evaluation: f-curves, constraints, expressions, IK, joints |
@@ -87,9 +87,9 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | ppp (anon unit) | `src/anon/unit_001e0cb8.cpp` | Particle manager (partMng.c/pppPart.c) and the laser attacks built on it |
 | ppp (anon unit) | `src/anon/unit_001e8ac8.cpp` | Particle programs (pppPart.c): run/draw, vertex emitters, matrices, model draws |
 | ppp (anon unit) | `src/anon/unit_001ec098.cpp` | Particle programs (pppPart.c), part 2: random values and colours |
-| draw (anon unit) | `src/anon/unit_0020f118.cpp` | Shape packet builders (draw/shape.c), part 2: model parts and GS tests |
-| draw (anon unit) | `src/anon/unit_00213ea8.cpp` | Shape packet builders (draw/shape.c), part 3: model draw packets |
-| draw (anon unit) | `src/anon/unit_0021aee8.cpp` | Shape packet builders (draw/shape.c), part 1: sprites and textured quads |
+| draw (anon unit) | `src/anon/unit_0020f118.cpp` | Shape packet builders (draw/shape.c), part 1: model parts and GS tests |
+| draw (anon unit) | `src/anon/unit_00213ea8.cpp` | Shape packet builders (draw/shape.c), part 2: model draw packets |
+| draw (anon unit) | `src/anon/unit_0021aee8.cpp` | Shape packet builders (draw/shape.c), part 3: sprites and textured quads |
 | sasa (anon unit) | `src/anon/unit_00224780.cpp` | Event (cutscene) core: start/end, event files, read buffers; Atlantica musical state |
 | sasa (anon unit) | `src/anon/unit_0022d358.cpp` | Event commands: bg groups, widescreen mask, wall clip, messages, effects, splines |
 | tz (anon unit) | `src/anon/unit_0023f5b8.cpp` | Layout messages and files, memory card save file info (Tz::MCard) |
@@ -289,12 +289,12 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_0010b978.cpp` | The party member base class (kn::Friend) |
 | anon | `src/anon/unit_0010ce78.cpp` | Functions of kn::Friend |
 | anon | `src/anon/unit_0010d900.cpp` | Functions of kn::Friend |
-| anon | `src/anon/unit_0010dee8.cpp` | Party member enemy search and movement (kn::Friend, third part) |
+| anon | `src/anon/unit_0010dee8.cpp` | Party member enemy search and movement (kn::Friend, second part) |
 | anon | `src/anon/unit_0010ef48.cpp` | Probably standalone helpers: kn_friend_choose_action |
 | anon | `src/anon/unit_0010f338.cpp` | Functions of kn::Friend |
 | anon | `src/anon/unit_0010fb10.cpp` | Kn__Friend__emergencyAction (camera target pick), was whole asm (src/anon/asm_0010fb10.s). Byte-identical with -G0 ... |
 | anon | `src/anon/unit_0010fea0.cpp` | Functions of kn::Friend |
-| anon | `src/anon/unit_00110b00.cpp` | Party member warping and per-frame update (kn::Friend, second part) |
+| anon | `src/anon/unit_00110b00.cpp` | Party member warping and per-frame update (kn::Friend, third part) |
 | anon | `src/anon/unit_00113628.cpp` | Functions of kn::FriendPersonality |
 | anon | `src/anon/unit_00113fb0.cpp` | Ally AI personality (kn::FriendPersonality) and the Donald and Goofy classes |
 | anon | `src/anon/unit_00117778.cpp` | Functions of kn::Stitch |

@@ -1,8 +1,8 @@
 /*
- * System overview: Hundred Acre Wood minigames, the jumping game and the escape game.
- * What it does in the game: Pooh minigames where Pooh bounces from friend to friend (Tigger, Roo)
- * and on balloons along a course, hitting gimmick objects that burst and give prizes, and an
- * escape minigame (MG_ALEscape) with its own movement and camera control.
+ * System overview: the Hundred Acre Wood jumping game and the carpet escape minigame.
+ * What it does in the game: a Pooh minigame where Pooh bounces from friend to friend (Tigger, Roo)
+ * and on balloons along a course, hitting gimmick objects that burst and give prizes, and the
+ * carpet escape (MG_ALEscape, probably Agrabah) with its own movement and camera control.
  * Main classes: Ti::ACTION_PO_JUMP and its variants ACTION_PO_JUMP_PLAYER/_TIGGER/_ROO (jump,
  * land, fall, balloon), Ti::MGJumpPooh, Ti::MGJumpGimObj (burst, freeze, prize),
  * Ti::MG_ALEscape (init, exec, movement, collision, matrices), Ti::MapPathOpt (course info),

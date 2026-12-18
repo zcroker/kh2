@@ -1,5 +1,5 @@
 /*
- * System overview: party member enemy search and movement (kn::Friend, third part).
+ * System overview: party member enemy search and movement (kn::Friend, second part).
  * What it does in the game: an ally searches for enemies within its search limits, checks and drops
  *   lost targets, stays inside its allowed move range around the leader, checks step heights in front
  *   of it, and follows the leader point by point.

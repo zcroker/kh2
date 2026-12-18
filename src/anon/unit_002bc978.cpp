@@ -1,5 +1,5 @@
 /*
- * System overview: sound effect bank slots and BGM loading helpers (second part of the sound code).
+ * System overview: sound effect bank slots and BGM loading helpers (a later part of the sound code).
  * What it does in the game: assigns and clears the slots of the sound effect banks (field,
  * Gummi, background, footstep, object and weapon banks), switches field/Gummi mode, gives the
  * BGM file name and reads BGM data in a thread, and pauses menu sounds.

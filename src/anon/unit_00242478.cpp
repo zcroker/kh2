@@ -2,7 +2,7 @@
  * System overview: Config menu and other camp menu screens.
  * What it does in the game: the Config screen of the camp menu (camera auto/invert, right stick
  * camera, vibration, summon effect, command menu style, navigation mode) and the HECO and HEFT
- * menu screens (probably the record/score screens; they draw selectors, scores and "new" marks).
+ * menu screens (probably Olympus Coliseum, world code "he"; selectors, scores and "new" marks).
  * Main classes: Tz::Config (Init, SetCameraAuto, SetCameraHRev/VRev, SetRightStickCamera,
  * SetVibration, SetSummonEffect/GetSummonEffect, SetCommandKH2, SetNaviMode), Tz::HECO and
  * Tz::HEFT (Init, Setup, Control, CtrlTop, CtrlSel, Draw, UpdateScore, Exit), Tz::MenuSound

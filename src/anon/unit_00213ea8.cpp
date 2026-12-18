@@ -1,5 +1,5 @@
 /*
- * System overview: shape packet builders, part 3 (draw/shape.c).
+ * System overview: shape packet builders, part 2 in address order (draw/shape.c).
  * What it does in the game: turns a model's list of draw commands into GIF/VIF packets for the
  * PS2 graphics hardware, so the model's polygons appear on screen. These are the model draw
  * variants that follow the whole-asm function at 0x212338.
@@ -7,8 +7,8 @@
  * of func_0020f338 in unit_0020f118.cpp); much of the body is inline assembly kept from retail.
  * Main data: the model header, the 16-byte draw command header and the draw parameters that are
  * copied to scratchpad 0x300; .rodata 0x370890 holds the literal GIF tags.
- * Connections: same file as unit_0021aee8.cpp (part 1) and unit_0020f118.cpp (part 2); probably
- * called by the particle system (ppp_model_make_packet in part 2).
+ * Connections: same file as unit_0020f118.cpp (part 1) and unit_0021aee8.cpp (part 3); probably
+ * called by the particle system (ppp_model_make_packet in part 1).
  */
 // Linked unit 0x00213ea8-0x0021aee8: draw/shape.c shape packet builders after whole-asm 0x212338 (.rodata 0x370890).
 #include "../common/types.h"

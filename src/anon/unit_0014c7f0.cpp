@@ -8,7 +8,6 @@
  *   vsync_update_frame_time, dk__Vsync__gameSpeedTask.
  * Globals: dk_timer_frames, dk_timer_start_frame, dk_timer_limit, dk_timer_count and the frame time
  *   values (dk_vsync_frame_time and friends) read all over the game.
- * Connections: the packet buffer sync and display threads of the graphics side.
  */
 // Linked unit 0x0014c7f0-0x0014d298 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

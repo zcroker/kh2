@@ -1,5 +1,5 @@
 /*
- * System overview: party member warping and per-frame update (kn::Friend, second part).
+ * System overview: party member warping and per-frame update (kn::Friend, third part).
  * What it does in the game: when an ally falls too far behind or gets stuck it warps to a free warp
  *   point near the player (or is forced next to him); the normal update tracks its target and
  *   emergencies and runs the plain step when it has no special action.

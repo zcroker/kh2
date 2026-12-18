@@ -6,7 +6,7 @@
  * Main functions: kn__Vif1__reset/endAndFlip/addRefPacket/setDoubleBuffer, kn_vif1_add_end_packet,
  *   vif1_add_next_tag/_skip, vif1_add_call_tag, the wait and stop helpers.
  * Globals: kn_vif1_packet_buffer.
- * Connections: the sceDma and GS libraries of the SDK, and the vsync task (unit_0014c7f0.cpp).
+ * Connections: the sceDma and GS libraries of the SDK.
  */
 // Linked unit 0x00133cf0-0x001345c0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
