@@ -752,9 +752,9 @@ void friend_obj_list_compact(void)
 namespace n001128d0 {
 extern u32 friend_obj_list[8] asm("friend_obj_list");
 extern s32 friend_obj_list_count asm("friend_obj_list_count");
-void u_tail4(u32 a0, u8 a1) asm("_Z16u_tail4_001128d0jjjj");
+void u_tail4(u32 a0, u8 a1) asm("_Z22friend_obj_list_removejjjj");
 /*TARGET 001128d0*/
-void u_tail4(u32 a0, u8 a1) asm("_Z16u_tail4_001128d0jjjj");
+void u_tail4(u32 a0, u8 a1) asm("_Z22friend_obj_list_removejjjj");
 void u_tail4(u32 a0, u8 a1) {
     s32 i;
     for (i = 0; i < friend_obj_list_count; i++)
@@ -776,14 +776,14 @@ void u_tail4(u32 a0, u8 a1) {
 
 // 001129d8 (was src/anon/batch_w43.cpp)
 namespace n001129d8 {
-void func_001128d0(u32, s32) asm("func_001128d0");
+void friend_obj_list_remove(u32, s32) asm("friend_obj_list_remove");
 extern s32 friend_obj_list_count asm("friend_obj_list_count");
 extern u32 friend_obj_list[] asm("friend_obj_list");
 /*TARGET 001129d8*/
 void friend_obj_list_push(u32 a) asm("friend_obj_list_push");
 void friend_obj_list_push(u32 a) {
-    func_001128d0(a, 1);
-    if (friend_obj_list_count >= 8) func_001128d0(friend_obj_list[0], 1);
+    friend_obj_list_remove(a, 1);
+    if (friend_obj_list_count >= 8) friend_obj_list_remove(friend_obj_list[0], 1);
     friend_obj_list[friend_obj_list_count++] = a;
 }
 }  // namespace n001129d8
@@ -824,8 +824,8 @@ s32 kn__Friend__is_active_enemy_target(W1886Arg*) asm("kn__Friend__is_active_ene
 f32 YS__MOTION__get_length(void*, s32) asm("YS__MOTION__get_length");
 void friend_obj_list_push(s32) asm("friend_obj_list_push");
 /*TARGET 00112ab8*/
-void func_00112ab8(s32 mode, W1886Arg* arg) asm("func_00112ab8");
-void func_00112ab8(s32 mode, W1886Arg* arg)
+void kn__Friend__notify_player(s32 mode, W1886Arg* arg) asm("kn__Friend__notify_player");
+void kn__Friend__notify_player(s32 mode, W1886Arg* arg)
 {
     W1886G* g = &kn_friend_party_chara;
     W1886P0* p = g->p0;

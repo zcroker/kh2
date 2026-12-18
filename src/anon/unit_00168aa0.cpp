@@ -540,7 +540,7 @@ u32 YS__ATTACK__Exit() asm("_Z16YS__ATTACK__Exitv");
 u32 func_001a3b08() asm("_Z13func_001a3b08v");
 u32 YS__LIMIT__DestroyGlobal() asm("_Z24YS__LIMIT__DestroyGlobalv");
 u32 ATTRACT_delete_all() asm("_Z18ATTRACT_delete_allv");
-u32 func_001a6ae8() asm("_Z13func_001a6ae8v");
+u32 YS__TEAMWORK__FreeAll() asm("_Z21YS__TEAMWORK__FreeAllv");
 /*TARGET 00169350*/
 u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00169350jjjj");
 u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -557,7 +557,7 @@ u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_00182d80();
     u32 (*fp_call0_001d3b68)() = ATTRACT_delete_all;
     r2 = fp_call0_001d3b68();
-    return func_001a6ae8();
+    return YS__TEAMWORK__FreeAll();
 }
 }  // namespace n00169350
 

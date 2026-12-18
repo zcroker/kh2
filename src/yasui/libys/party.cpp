@@ -1287,7 +1287,7 @@ struct W1621Pl { u8 pad0[0xc]; W1621Ctl* ctl; u8 pad10[0x9f4 - 0x10]; W1621Rec20
 extern YsPartyPref* ys_pref_player asm("ys_pref_player");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
-u32 func_00112ab8(s32, W1621Rec20*) asm("func_00112ab8");
+u32 kn__Friend__notify_player(s32, W1621Rec20*) asm("kn__Friend__notify_player");
 W1621V4 YS__OBJ__get_dir(u8*) asm("YS__OBJ__get_dir");
 f32 func_0016c4e8(u8*) asm("func_0016c4e8");
 f32 YS__PARTY__collision_offset_to_target(u8*, W1621Rec20*, W1621V4*) asm("YS__PARTY__collision_offset_to_target");
@@ -1342,7 +1342,7 @@ void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r)
         }
     }
     func_0017f5e0(mot, e->motion2, 0, e->f38, 0.0f);
-    func_00112ab8(1, r);
+    kn__Friend__notify_player(1, r);
     YS_PARTY(p)->flags_108 &= ~0x2000000;
 }
 }  // namespace p_7008

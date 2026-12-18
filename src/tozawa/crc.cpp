@@ -26,7 +26,7 @@ void Tz::Crc::Init(ALLOCATOR* a) {
     set_global_crc_m1();
 }
 
-void func_002422f0_impl(void) asm("_Z16u_call0_002422f0v");
+void func_002422f0_impl(void) asm("_Z13Tz__Crc__Termv");
 void func_002422f0_impl(void) {
     D_0035ecbc = 0;
     u32* t = D_0035ecc0;

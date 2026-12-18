@@ -621,7 +621,7 @@ extern Ctl0 D_0032b9e8 asm("D_0032b9e8");
 extern u8 D_0032b930[] asm("D_0032b930");
 extern Ctl1 D_0032ba3c asm("D_0032ba3c");
 void menu_static_init_destruct(u32, u32, u32, u32) asm("_Z25menu_static_init_destructjjjj");
-void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
+void YS__PRIZE__aladdin_drain_all(void) asm("_Z28YS__PRIZE__aladdin_drain_allv");
 Vec4 YS__OBJ__get_target_pos(void*) asm("YS__OBJ__get_target_pos");
 s32 YS__BGHIT__check_line(Vec4*, Vec4*, Vec4*, s32) asm("YS__BGHIT__check_line");
 void YS__PRIZE__Appear(Vec4*, s32) asm("YS__PRIZE__Appear");

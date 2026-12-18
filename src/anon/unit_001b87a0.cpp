@@ -40,13 +40,13 @@ void progress_table_set_wldf(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b87b0 (was src/anon/batch_w24.cpp)
 namespace n001b87b0 {
-void u_tail0_001b87b0(void) asm("_Z16u_tail0_001b87b0v");
+void YS__WORLDFLAG__reset(void) asm("_Z20YS__WORLDFLAG__resetv");
 void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
 void YS__WORLDFLAG__exec_updated(void) asm("YS__WORLDFLAG__exec_updated");
 struct B288 { u32 w[8]; u8 _20[255]; u8 flag; };
 extern B288 ys_worldflag_bits asm("ys_worldflag_bits");
-void u_tail0_001b87b0(void) asm("_Z16u_tail0_001b87b0v");
-void u_tail0_001b87b0(void) {
+void YS__WORLDFLAG__reset(void) asm("_Z20YS__WORLDFLAG__resetv");
+void YS__WORLDFLAG__reset(void) {
     B288* b = &ys_worldflag_bits;
     u32* w = b->w;
     for (s32 i = 7; i >= 0;) {

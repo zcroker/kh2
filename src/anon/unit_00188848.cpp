@@ -310,13 +310,13 @@ void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(Obj18* o)
 // ---- 00188fc0 from src/anon/tiny_auto80.cpp
 namespace n00188fc0 {
 u32 YS__PLAYERPARAM__apply_all(u32, u32, u32, u32) asm("_Z26YS__PLAYERPARAM__apply_alljjjj");
-u32 func_001b87b0() asm("_Z13func_001b87b0v");
+u32 YS__WORLDFLAG__reset() asm("_Z20YS__WORLDFLAG__resetv");
 u32 YS__SAVERAM_BATTLE__new_game(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__SAVERAM_BATTLE__new_gamejjjj");
 u32 YS__SAVERAM_BATTLE__new_game(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = 0u;
     r2 = YS__PLAYERPARAM__apply_all(r4, r5, r6, r7);
-    return func_001b87b0();
+    return YS__WORLDFLAG__reset();
 }
 }  // namespace n00188fc0
 

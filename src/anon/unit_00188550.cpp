@@ -105,7 +105,7 @@ s32 func_001886d0(u8* o) {
 // ==== from src/anon/tiny_jal_tail_wrappers.cpp
 namespace src3 {
 u32 func_00187b90() asm("func_00187b90");
-u32 func_0016d110() asm("func_0016d110");
+u32 YS__VM__list_delete_all() asm("YS__VM__list_delete_all");
 
 }
 
@@ -115,7 +115,7 @@ u32 YS__ACT__end(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ACT__end");
 u32 YS__ACT__end(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = func_00187b90();
-    return func_0016d110();
+    return YS__VM__list_delete_all();
 }
 }
 

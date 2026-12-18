@@ -1776,12 +1776,12 @@ u32 func_0017a1b8(u8* o) { return YS_PLAYER(o)->kind == 0; }
 // 0017a1c8 (src/anon/batch_w22.cpp)
 namespace q_a1c8 {
 void YS__PARTY___OVR_exec_damage(void*) asm("YS__PARTY___OVR_exec_damage");
-void func_00112ab8(u32, void*) asm("func_00112ab8");
+void kn__Friend__notify_player(u32, void*) asm("kn__Friend__notify_player");
 void BTLOBJ_exec_damage(u8*, void*) asm("_ZN2YS6BTLOBJ6VTABLEINS_6PLAYEREE11exec_damageEPS0_PNS_6DAMAGEE");
 void BTLOBJ_exec_damage(u8* o, void* dmg) {
     YS_PLAYER(o)->flags_10c &= ~2;
     YS__PARTY___OVR_exec_damage(o);
-    func_00112ab8(0, dmg);
+    kn__Friend__notify_player(0, dmg);
 }
 }  // namespace q_a1c8
 

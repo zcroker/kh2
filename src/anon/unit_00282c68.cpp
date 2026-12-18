@@ -226,8 +226,8 @@ extern u8* D_0035f2b4 asm("D_0035f2b4");
 extern u8* cm_tutorial_work asm("cm_tutorial_work");
 typedef void (*VF2830b8)(u8*);
 /*TARGET 002830b8*/
-void func_002830b8(void) asm("func_002830b8");
-void func_002830b8(void) {
+void cm_tutorial_destroy(void) asm("cm_tutorial_destroy");
+void cm_tutorial_destroy(void) {
     if (D_0035f2b0) {
         (*(VF2830b8*)(*(u8**)D_0035f2b0 + 4))(D_0035f2b0);
         D_0035f2b0 = 0;

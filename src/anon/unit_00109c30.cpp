@@ -3,7 +3,7 @@
  *   and 0x10a8c0. -g from the old _g copy of 0x109e30, -fno-strict-aliasing from 0x109d00. Each
  *   function keeps the declarations of the source it was.
  * Classes: kn::VU1Draw (11).
- * Functions: ctarget0_0010a618, gs_alpha_for_blend_mode, gs_test_for_blend_mode,
+ * Functions: vu1draw_draw_all_passes, gs_alpha_for_blend_mode, gs_test_for_blend_mode,
  *   kn::VU1Draw::close, kn::VU1Draw::draw, kn::VU1Draw::getDrawQueue, kn::VU1Draw::getFogColor,
  *   kn::VU1Draw::getFogParam, kn::VU1Draw::kick, kn::VU1Draw::linkDrawQueue and 11 more.
  * Uses: kn::VU1DrawContext, kn::Vif1, kn::ModelObj, draw_buffers_reset, draw_reset_bound_texture,
@@ -409,8 +409,8 @@ extern u8 kn_vu1draw_fog_color[3] asm("kn_vu1draw_fog_color");
 extern s32 kn_vu1draw_pass_id asm("kn_vu1draw_pass_id");
 extern u8 kn_vu1draw_context[] asm("kn_vu1draw_context");
 // Runs the scene passes over the four draw lists (pass id in kn_vu1draw_pass_id).
-void ctarget0_0010a618(void) asm("_Z17ctarget0_0010a618v");
-void ctarget0_0010a618(void) {
+void vu1draw_draw_all_passes(void) asm("_Z23vu1draw_draw_all_passesv");
+void vu1draw_draw_all_passes(void) {
     draw_reset_bound_texture();  // set_global_3756_return
     to_109450_zero();  // to_109450_zero
     kn__Vif1__setDoubleBuffer(64);

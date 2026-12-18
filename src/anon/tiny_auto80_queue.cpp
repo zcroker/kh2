@@ -505,7 +505,7 @@ extern "C" void func_00253b30(...);
 extern "C" void Tz__CmTop__ResetCurPos(...);
 extern "C" void Tz__CmTop__SetupWarningConfirm(...);
 extern "C" void Tz__CmTop__SetupWarningWin(...);
-extern "C" void func_002579e0(...);
+extern "C" void cmtop_leave_list_all(...);
 extern "C" u32 func_00258c48(...) asm("_ZN2Tz5Pause10isLoopFadeEv");
 extern "C" u32 func_00258cd8(...);
 extern "C" void set_short_pair(...);
@@ -6219,7 +6219,7 @@ u32 duplicate_unplaced_00179f58(u32 a0) {
     return ((u32(*)(u32))YS__PLAYER__attach)(r4);
 }
 
-extern "C" u32 func_00112ab8(...);
+extern "C" u32 kn__Friend__notify_player(...);
 extern "C" u32 YS__PARTY___OVR_exec_damage(...);
 
 u32 duplicate_unplaced_0017a1c8(u32 a0, u32 a1) {
@@ -6232,7 +6232,7 @@ u32 duplicate_unplaced_0017a1c8(u32 a0, u32 a1) {
     r2 = ((u32(*)(u32,u32))YS__PARTY___OVR_exec_damage)(r4, r5);
     r5 = r16;
     r4 = 0u;
-    return ((u32(*)(u32,u32))func_00112ab8)(r4, r5);
+    return ((u32(*)(u32,u32))kn__Friend__notify_player)(r4, r5);
 }
 
 extern "C" u32 YS__PARTY___OVR_menu_in(...);
@@ -9590,7 +9590,7 @@ void duplicate_unplaced_00196300(void) {
 
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1);  // 0x00196388: definition moved into src/anon/unit_00195d00.cpp
 
-extern "C" u32 func_0016d110(...);
+extern "C" u32 YS__VM__list_delete_all(...);
 extern "C" u32 YS__UNITSCRIPT__Stop(...);
 
 void YS__UNITSCRIPT__Finalizer(void);  // 0x00196a08: definition moved into src/anon/unit_00195d00.cpp
@@ -10500,7 +10500,7 @@ void Tz__McSys__SetGameClear(u32 a0, u32 a1);  // 0x002420d8: definition moved i
 void Tz__McSys__randomize_tail(u32 a0);  // 0x00242258: definition moved into src/anon/unit_00241fd0.cpp
 
 
-void func_002422f0();  // 002422f0: moved to src/tozawa/crc.cpp (linked unit)
+void Tz__Crc__Term();  // 002422f0: moved to src/tozawa/crc.cpp (linked unit)
 
 u32 tz_heap_alloc_caller(u32 a0);  // 00242330: moved to src/tozawa/crc.cpp (linked unit)
 

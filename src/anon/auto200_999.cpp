@@ -33,7 +33,7 @@ void YS__SINGLETON_SE__dtor(u32);  // list_free_nodes
 void func_002361a0(...);
 u32 func_00239700(...);
 void func_00239870(u32);
-void func_002579e0(void);
+void cmtop_leave_list_all(void);
 void func_0028abe0(u32);
 void func_0028be18(u32);
 u32 func_0028acc8(u32);

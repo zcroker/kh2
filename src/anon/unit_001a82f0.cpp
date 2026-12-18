@@ -4,7 +4,7 @@
  * Classes: YS::TREASURE (5), YS::TREASURE::TABLE (3).
  * Functions: YS::TREASURE::GetInfo, YS::TREASURE::GetInfoNum, YS::TREASURE::Init,
  *   YS::TREASURE::IsInfoEmpty, YS::TREASURE::ShowInfo, YS::TREASURE::TABLE::_get,
- *   YS::TREASURE::TABLE::get_treasurebox, YS::TREASURE::TABLE::get_event, u_call4_001a8450.
+ *   YS::TREASURE::TABLE::get_treasurebox, YS::TREASURE::TABLE::get_event, YS__TREASURE__TABLE__IsTaken.
  * Uses: YS::ITEM, YS::ITEMPIC, YS::ITEM_TABLE, YS::MESSAGE, dk::TREASURE_INFO, ys_player.
  */
 #include "../common/types.h"
@@ -114,7 +114,7 @@ u32 TABLE::get_event() const {
 }  // namespace TREASURE
 }  // namespace YS
 
-u32 call4_001a8450(TBOX* a) asm("_Z16u_call4_001a8450jjjj");
+u32 call4_001a8450(TBOX* a) asm("_Z28YS__TREASURE__TABLE__IsTakenjjjj");
 u32 call4_001a8450(TBOX* a) {
     u32 r = 0;
     if (a) {

@@ -199,7 +199,7 @@ kn__VU1Draw__kick	00109e30
 kn__VU1Draw__wait	00109e90
 vu1draw_run_list_callbacks	0010a580
 register_static_buffer	0010a5f0
-_Z17ctarget0_0010a618v	0010a618
+vu1draw_draw_all_passes	0010a618
 kn__VU1Draw__getFogColor	0010a800
 kn__VU1Draw__setFogLimiter	0010a8a8
 kn__VU1Draw__getFogParam	0010a8e0
@@ -268,7 +268,7 @@ kn_friend_exchange_cf4	00112760
 _ZN2kn6Friend17setCallFromScriptEPFiPS0_iE	00112778
 kn__Friend__callFromScript	00112780
 friend_obj_list_clear	001127b0
-_Z16u_tail4_001128d0jjjj	001128d0
+friend_obj_list_remove	001128d0
 friend_get_global_3417c8	00112c28
 friend_get_global_3417cc	00112c38
 friend_get_global_3417d0	00112c48
@@ -1074,7 +1074,7 @@ worker_wait_all	0014d430
 worker_isignal_main	0014d4e8
 unit_0014d298__static_init_and_destroy	0014d530
 unit_0014d298__static_init	0014d640
-_Z16u_call0_0014d680v	0014d680
+dk_boot_reset_gs	0014d680
 dbuf_get_gif_dma_chan	0014d8a8
 gif_dma_send_sync	0014d8d0
 gif_dma_send	0014d910
@@ -1085,7 +1085,7 @@ store_byte_473	0014dda0
 drawbuf_send	0014ddb0
 _ZN2dk21clearDrawFrameDisableEv	0014df88
 zero_global_byte	0014df98
-_Z16u_call0_0014dfa8v	0014dfa8
+dk_boot_init_frame_task	0014dfa8
 dbuf_get_instance	0014e088
 _ZN2dk9loadImageEj	0014e098
 _ZN2dk10storeImageEv	0014e0d8
@@ -1505,9 +1505,9 @@ _ZN2YS2VM3dupEiiP8BD_VALUEi	0016cf00
 obj_list_insert	0016cfa0
 _ZN2YS2VM4stopEii	0016cff0
 _ZN2YS2VM5StartEPvPNS_3OBJE	0016d080
-_Z16wtarget_0016d0d8jjjj	0016d0d8
-func_0016d0f0	0016d0f0
-_Z17ttarget0_0016d110v	0016d110
+bd_trap_table_set	0016d0d8
+bd_trap_table_set_3	0016d0f0
+YS__VM__list_delete_all	0016d110
 vm_refcount_alloc	0016d1a0
 vm_refcount_retain	0016d1d8
 vm_refcount_release	0016d1f0
@@ -2011,7 +2011,7 @@ _ZN2YS3NPC17is_rtn_change_dirEv	0018c250
 npc_trap_rtn_action_clear	0018c420
 npc_rtn_action_reset	0018c438
 npc_rtn_action_is_active	0018c458
-func_0018c480	0018c480
+YS__NPC__rtn_action_set_reached	0018c480
 npc_rtn_action_tick_timer	0018c570
 _Z16u_call4_0018c598jjjj	0018c598
 YS__NPC__static_init_destruct	0018c868
@@ -2433,7 +2433,7 @@ YS__PRIZE__AladdinDrain	001a53d0
 YS__PRIZE__ClearAll	001a58f8
 YS__PRIZE__Read	001a5970
 YS__PRIZE__CheckGetGauge	001a5990
-_Z17ctarget0_001a5a48v	001a5a48
+YS__PRIZE__aladdin_drain_all	001a5a48
 _ZN2YS5PRIZE12GetAppearNumEv	001a5ac8
 get_byte_global_table	001a5af0
 YS__PRIZE__static_init_destruct	001a5b08
@@ -2456,7 +2456,7 @@ _ZN2YS5MAGIC10GetCommandEi	001a67b0
 magic_static_init_destruct	001a68e0
 magic_static_init	001a69d0
 YS__TEAMWORK__Init	001a6a10
-_Z16u_tail0_001a6ae8v	001a6ae8
+YS__TEAMWORK__FreeAll	001a6ae8
 _ZN2YS8FIELDOBJ12mark_historyEv	001a6c38
 _ZN2YS8FIELDOBJ15is_mark_historyEv	001a6c60
 YS__MENUFLAG__Set	001a6c90
@@ -2481,7 +2481,7 @@ sys_table_set_trsr	001a81e0
 YS__TREASURE__TABLE___get	001a82f0
 _ZNK2YS8TREASURE5TABLE15get_treasureboxEv	001a8418
 _ZNK2YS8TREASURE5TABLE9get_eventEv	001a8438
-_Z16u_call4_001a8450jjjj	001a8450
+YS__TREASURE__TABLE__IsTaken	001a8450
 YS__TREASURE__GetInfo	001a84b0
 YS__TREASURE__IsInfoEmpty	001a84f0
 YS__TREASURE__ShowInfo	001a8548
@@ -2718,7 +2718,7 @@ YS__LIBRETTO__exec	001b84b8
 libretto_static_init_destruct	001b8718
 func_001b8780	001b8780
 progress_table_set_wldf	001b87a0
-_Z16u_tail0_001b87b0v	001b87b0
+YS__WORLDFLAG__reset	001b87b0
 _ZN2YS9WORLDFLAG5CheckEi	001b8958
 YS__WORLDFLAG__set_state_list	001b8bf8
 YS__WORLDFLAG__CodeParser	001b8c70
@@ -3955,7 +3955,7 @@ func_00242238	00242238
 Tz__McSys__randomize_tail	00242258
 obj_save_header_merge_words	002422a0
 _ZN2Tz3Crc4InitEP9ALLOCATOR	002422b8
-_Z16u_call0_002422f0v	002422f0
+Tz__Crc__Term	002422f0
 tz_heap_alloc_caller	00242330
 tz_heap_free_if_set	00242368
 Tz__Crc__MakeTable	002423a0
@@ -4126,8 +4126,8 @@ _ZN2Tz5CmTop9DelCursorEv	00257728
 _ZN2Tz5CmTop13GetListBufferEv	00257770
 cmtop_any_obj_exists	00257780
 cmtop_any_list_obj_exists	00257910
-func_002579e0	002579e0
-_Z17ctarget0_00257a00v	00257a00
+cmtop_leave_list_all	002579e0
+cmtop_leave_list_objs	00257a00
 Tz__CmTop__LeaveListSubWin	00257be0
 _ZN2Tz5CmTop7GetSramEv	00258048
 Tz__CmTop__isEnableSelector	00258068
@@ -8817,7 +8817,7 @@ mcard_calc_file_size	002408d0
 Tz__MCard__CopySaveRam2DataBuff	00240a70
 Tz__TTPT__LoopAll	0024d4a0
 ttpt_create_score_cursor	0024e158
-func_002830b8	002830b8
+cm_tutorial_destroy	002830b8
 select_is_all_items_loop	0028ad50
 Tz__MenuUtil__MakeQuestionStr_2	0028def0
 Tz__ItemStat__CreateEquip	00291110
@@ -8947,7 +8947,7 @@ Tz__CmCustom__SetLoopList	00272468
 Tz__CmAbility__GetTopSelMessage	0027b5d0
 Tz__TimeDraw__TimeDraw	00290198
 Tz__UnitLoad__BackReadItem	00292f18
-func_0029ad40	0029ad40
+jm_dic_chara_any_registered	0029ad40
 Tz__JmDiagram__SetCharaName	002a17e8
 Tz__JmNewInfo__isTreasureNew	002ab540
 Tz__JmNewInfo__isPuzzleInfoHist	002ac800
@@ -10979,7 +10979,7 @@ YS__ZONE__ZONE	001daef8
 Tz__CmAbility__CreateGauge	0027b0f8
 Ti__MGOarashiPlayer___OVR_exec_command_player	002d5748
 YS__DEADREQUEST__process_next	001c42c0
-func_00112ab8	00112ab8
+kn__Friend__notify_player	00112ab8
 body_pushout_vector	0018a670
 YS__LIMIT__exec	001b5250
 YI__IMAGE__Init	002362b0

@@ -64,7 +64,7 @@ u32 func_00112570(u32);
 u32 kn__Friend__setFlag(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 kn__Friend__getFlag(u32, u32, u32, u32, u32, u32, u32, u32);  // get_field2940
 u32 kn_friend_exchange_cf4(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_00112ab8(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 kn__Friend__notify_player(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 kn__Friend__startLeave(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 kn__Friend__disableFollowEnemy(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 friend_obj_set_warp_point(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -5448,7 +5448,7 @@ u32 duplicate_unplaced_0017a1c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__PARTY___OVR_exec_damage)(r4, r5, r6, r7, r8, r9, r10, r11);
     r5 = r16;
     r4 = 0u;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00112ab8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Friend__notify_player)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_0017a230(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

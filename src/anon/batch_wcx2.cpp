@@ -1035,7 +1035,7 @@ void cmtop_leave_top_and_base_sprite(void);
 void Tz__SelHist__LeaveAll(void);
 void func_0028d620(u32);
 void func_00263d28(void);
-void func_002579e0(void);
+void cmtop_leave_list_all(void);
 void func_00256c40(void);
 void func_00256ea8(void);
 void munnydraw_leave_parts(u32);

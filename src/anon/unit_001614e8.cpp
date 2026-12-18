@@ -417,7 +417,7 @@ void dk__Camera__packet_kick(BD_VALUE* bd) { kn__VU1Draw__kick(1); }
 
 // 00161880 (was src/anon/tiny_jal_tail_wrappers.cpp)
 namespace n00161880 {
-u32 func_0010a618() asm("_Z13func_0010a618v");
+u32 vu1draw_draw_all_passes() asm("_Z23vu1draw_draw_all_passesv");
 u32 kn__VU1Draw__close() asm("_Z18kn__VU1Draw__closev");
 /*TARGET 00161880*/
 // 0x0014f268: definition moved into src/anon/unit_0014ecb8.cpp
@@ -427,7 +427,7 @@ u32 dk__Camera__draw_queue_flush(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28dk__Ca
 
 u32 dk__Camera__draw_queue_flush(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_0010a618();
+    r2 = vu1draw_draw_all_passes();
     return kn__VU1Draw__close();
 }
 }  // namespace n00161880

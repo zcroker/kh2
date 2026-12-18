@@ -77,7 +77,7 @@ s32 Peterpan_receiveNotifyPlayerTarget(void*) asm("_ZN2kn8Peterpan25receiveNotif
 void Peterpan_acceptNotifyPlayerTarget(void*) asm("_ZN2kn8Peterpan24acceptNotifyPlayerTargetEv");
 s32 Friend_isEquipedAbility(void*, s32, s32) asm("_Z26kn__Friend__equipedAbilityjjjj");
 void Friend_disableInertia(void*) asm("_Z26kn__Friend__disableInertiajjjj");
-void Friend_removePlayerAttacker(void*, s32) asm("_Z16u_tail4_001128d0jjjj");
+void Friend_removePlayerAttacker(void*, s32) asm("_Z22friend_obj_list_removejjjj");
 s32 ATTACK_is_finish(void*) asm("_ZNK2YS6ATTACK9is_finishEv");
 void STDOBJ_set_special_command(void*, s32) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 void Friend_getTargetLastPosition(void*) asm("_Z33YS__STDOBJ__reset_special_commandjjjj");

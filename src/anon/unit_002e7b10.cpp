@@ -536,7 +536,7 @@ void gap_002e8198(u32* v) { ys_status_flags &= ~0x800; }
 
 // 002e81b0 (was src/anon/tiny_jal_tail_wrappers.cpp)
 namespace n002e81b0 {
-u32 func_001a5a48() asm("_Z13func_001a5a48v");
+u32 YS__PRIZE__aladdin_drain_all() asm("_Z28YS__PRIZE__aladdin_drain_allv");
 u32 ys_prizebox_get_all() asm("_Z19ys_prizebox_get_allv");
 /*TARGET 002e81b0*/
 // 0x00271b58: definition moved into src/anon/unit_00271900.cpp
@@ -548,7 +548,7 @@ u32 func_002e81b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e81b0jjjj");
 
 u32 func_002e81b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_001a5a48();
+    r2 = YS__PRIZE__aladdin_drain_all();
     return ys_prizebox_get_all();
 }
 }  // namespace n002e81b0

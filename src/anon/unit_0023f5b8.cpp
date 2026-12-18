@@ -679,7 +679,7 @@ void func_0023fd40(u32 a0) {
 // 0023fdc0 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n0023fdc0 {
 u32 Tz__MCard__End() asm("_Z14Tz__MCard__Endv");
-u32 func_002422f0() asm("_Z13func_002422f0v");
+u32 Tz__Crc__Term() asm("_Z13Tz__Crc__Termv");
 /*TARGET 0023fdc0*/
 // 0x00236478: definition moved into src/anon/unit_00236180.cpp
 
@@ -691,7 +691,7 @@ u32 mcard_shutdown(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     u32 (*fp_call0_00240000)() = Tz__MCard__End;
     r2 = fp_call0_00240000();
-    u32 (*fp_call0_002422f0)() = func_002422f0;
+    u32 (*fp_call0_002422f0)() = Tz__Crc__Term;
     r2 = fp_call0_002422f0();
     D_0035ec84 = 0u;
     return r2;

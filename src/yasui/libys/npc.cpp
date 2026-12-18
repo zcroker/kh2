@@ -694,12 +694,12 @@ namespace n0018bbf8 {
 u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_start_rtn_actionjjjj");
 u32 YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
 u32 npc_rtn_action_motion_reached(void*, u32) asm("npc_rtn_action_motion_reached");
-void func_0018c480(void*, u32) asm("func_0018c480");
+void YS__NPC__rtn_action_set_reached(void*, u32) asm("YS__NPC__rtn_action_set_reached");
 u32 YS__NPC__get_start_rtn_action(u32 npc, u32, u32, u32) {
     YsNpcRtnAction* rtn_action = &((YsNpc*)npc)->rtn_action;
     if (rtn_action->reached) return 0;
     u32 reached = npc_rtn_action_motion_reached(rtn_action, YS__OBJ__get_pos());
-    if (reached) func_0018c480(rtn_action, 1);
+    if (reached) YS__NPC__rtn_action_set_reached(rtn_action, 1);
     return reached;
 }
 }  // namespace n0018bbf8
@@ -889,13 +889,13 @@ struct W78St {
     W78Vec v2;
     f32 x50;
 };
-void func_0018c480(W78St*, s32) asm("func_0018c480");
+void YS__NPC__rtn_action_set_reached(W78St*, s32) asm("YS__NPC__rtn_action_set_reached");
 void npc_rtn_action_reset(W78St*) asm("npc_rtn_action_reset");
 void YS__NPC__end_rtn_action(YsNpc* p) asm("YS__NPC__end_rtn_action");
 void YS__NPC__end_rtn_action(YsNpc* p) {
     W78St* s = (W78St*)&p->rtn_action;
     *(W78St*)&p->saved_rtn_action = *s;
-    func_0018c480(s, 0);
+    YS__NPC__rtn_action_set_reached(s, 0);
     npc_rtn_action_reset(s);
     s32 m = p->rtn_action.kind;
     f32 f;
@@ -1033,8 +1033,8 @@ L2:
 
 // ---- 0018c480 from src/anon/tiny.cpp
 namespace n0018c480 {
-void func_0018c480(u32 rtn_action, u32 value, u32 a2, u32 a3) asm("_Z13func_0018c480jjjj");
-void func_0018c480(u32 rtn_action, u32 value, u32 a2, u32 a3) {
+void YS__NPC__rtn_action_set_reached(u32 rtn_action, u32 value, u32 a2, u32 a3) asm("_Z31YS__NPC__rtn_action_set_reachedjjjj");
+void YS__NPC__rtn_action_set_reached(u32 rtn_action, u32 value, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 value_u8 = value & 0x00ffu;

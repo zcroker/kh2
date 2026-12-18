@@ -1489,13 +1489,13 @@ void CmItem_FadeOutTop(void*) {
 // 00262118 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00262118 {
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
-void func_002579e0(...) asm("func_002579e0");
+void cmtop_leave_list_all(...) asm("cmtop_leave_list_all");
 void func_0028abe0(...) asm("func_0028abe0");
 u32 func_0028acc8(...) asm("func_0028acc8");
 /*TARGET 00262118*/
 void func_00262118() asm("_Z13func_00262118v");
 void func_00262118() {
-    func_002579e0();
+    cmtop_leave_list_all();
     if (func_0028acc8(camp_menu_list_sel) != 0) {
         func_0028abe0(camp_menu_list_sel);
     }

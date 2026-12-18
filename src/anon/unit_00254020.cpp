@@ -269,7 +269,7 @@ void Tz__CmParty__Exit(void) asm("Tz__CmParty__Exit");
 void Tz__CmStat__Exit(void) asm("Tz__CmStat__Exit");
 void cmability_bd_exit(void) asm("cmability_bd_exit");
 void Tz__CmConfig__Exit(void) asm("Tz__CmConfig__Exit");
-void func_002830b8(void) asm("func_002830b8");
+void cm_tutorial_destroy(void) asm("cm_tutorial_destroy");
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
 void Tz__CMenuHelp__Exit(void) asm("Tz__CMenuHelp__Exit");
 void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
@@ -454,7 +454,7 @@ void ExitPartyImpl_4020(void) {
     Tz__CmStat__Exit();
     cmability_bd_exit();
     Tz__CmConfig__Exit();
-    func_002830b8();
+    cm_tutorial_destroy();
     Tz__SelHist__Exit();
     Tz__CMenuHelp__Exit();
     Tz__UnitLoad__Exit();
@@ -913,7 +913,7 @@ void cmtop_leave_top_and_base_sprite(void) asm("cmtop_leave_top_and_base_sprite"
 void Tz__SelHist__LeaveAll(void) asm("Tz__SelHist__LeaveAll");
 void func_0028d620(u32) asm("func_0028d620");
 void func_00263d28(void) asm("func_00263d28");
-void func_002579e0(void) asm("func_002579e0");
+void cmtop_leave_list_all(void) asm("cmtop_leave_list_all");
 void func_00256c40(void) asm("func_00256c40");
 void func_00256ea8(void) asm("func_00256ea8");
 void munnydraw_leave_parts(u32) asm("munnydraw_leave_parts");
@@ -944,7 +944,7 @@ void Tz__CmTop__LeaveAll(void)
     Tz__SelHist__LeaveAll();
     func_0028d620(cm_top_light_cur);
     func_00263d28();
-    func_002579e0();
+    cmtop_leave_list_all();
     func_00256c40();
     func_00256ea8();
     munnydraw_leave_parts(D_0035f044);
@@ -2497,13 +2497,13 @@ void func_00257970(void) {
 
 // 002579e0 (was src/anon/tiny_jal_tail_wrappers.cpp)
 namespace n002579e0 {
-u32 func_00257a00() asm("_Z13func_00257a00v");
+u32 cmtop_leave_list_objs() asm("_Z21cmtop_leave_list_objsv");
 u32 Tz__CmTop__LeaveListSubWin() asm("_Z26Tz__CmTop__LeaveListSubWinv");
 /*TARGET 002579e0*/
-u32 func_002579e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002579e0jjjj");
-u32 func_002579e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 cmtop_leave_list_all(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20cmtop_leave_list_alljjjj");
+u32 cmtop_leave_list_all(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_00257a00();
+    r2 = cmtop_leave_list_objs();
     return Tz__CmTop__LeaveListSubWin();
 }
 }  // namespace n002579e0
@@ -2518,10 +2518,10 @@ struct W5 { O408a a[5]; u8 p0[28]; O436a b[2]; O436a x; O436a c[24]; O436a d[24]
 extern W5* cm_top_list_buffer asm("cm_top_list_buffer");
 s32 chk_139d78(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void lv_139510(void*) asm("_ZN2dk5Obj2D5leaveEv");
-void ctarget0_00257a00(void) asm("_Z17ctarget0_00257a00v");
+void cmtop_leave_list_objs(void) asm("_Z21cmtop_leave_list_objsv");
 /*TARGET 00257a00*/
-void ctarget0_00257a00(void) asm("_Z17ctarget0_00257a00v");
-void ctarget0_00257a00(void) {
+void cmtop_leave_list_objs(void) asm("_Z21cmtop_leave_list_objsv");
+void cmtop_leave_list_objs(void) {
   s32 i;
   if (chk_139d78(&cm_top_list_buffer->a[0])) lv_139510(&cm_top_list_buffer->a[0]);
   if (chk_139d78(&cm_top_list_buffer->a[1])) lv_139510(&cm_top_list_buffer->a[1]);

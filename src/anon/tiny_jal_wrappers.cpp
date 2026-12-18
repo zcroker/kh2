@@ -16,7 +16,7 @@ u32 dk__Octree__getAttr(u32, u32, u32, u32);
 u32 dk__Glow__destroy(u32, u32, u32, u32);
 u32 func_0016a020(u32, u32, u32, u32);
 u32 func_0016a070(u32, u32, u32, u32);
-u32 func_0016d110(u32, u32, u32, u32);
+u32 YS__VM__list_delete_all(u32, u32, u32, u32);
 u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32, u32, u32);
 u32 YS__CACHE_BUFF__SearchByName(u32, u32, u32, u32);
 u32 YS__CACHE_BUFF__SearchByAddr(u32, u32, u32, u32);

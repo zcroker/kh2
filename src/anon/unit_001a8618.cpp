@@ -101,7 +101,7 @@ extern u8 area_current[] asm("area_current");
 void YS__STDOBJ___OVR_initialize(u8*) asm("YS__STDOBJ___OVR_initialize");
 u32 func_0016c008(u8*, s32) asm("func_0016c008");
 u8* YS__TREASURE__TABLE__Get(u8, u8, u32) asm("YS__TREASURE__TABLE__Get");
-s32 func_001a8450(u8*) asm("func_001a8450");
+s32 YS__TREASURE__TABLE__IsTaken(u8*) asm("YS__TREASURE__TABLE__IsTaken");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void YS__TREASURE_BOX__set_opened(u8*) asm("YS__TREASURE_BOX__set_opened");
 void YS__TREASURE_BOX___OVR_initialize(u8* o) asm("YS__TREASURE_BOX___OVR_initialize");
@@ -115,7 +115,7 @@ void YS__TREASURE_BOX___OVR_initialize(u8* o) {
         YS__MOTION__start_2(o + 320, 151, 0.0f, 0.0f);
         return;
     }
-    if (func_001a8450(r)) {
+    if (YS__TREASURE__TABLE__IsTaken(r)) {
         YS__MOTION__start_2(o + 320, 152, 0.0f, 0.0f);
         YS__TREASURE_BOX__set_opened(o);
     } else {

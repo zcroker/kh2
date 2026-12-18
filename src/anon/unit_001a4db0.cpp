@@ -427,14 +427,14 @@ void YS__PRIZE__CheckGetGauge(u32 prizeEffect, u32 a1, f32 a2) {
 
 // 001a5a48 (from anon/batch_w50.cpp)
 namespace n001a5a48 {
-void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
+void YS__PRIZE__aladdin_drain_all(void) asm("_Z28YS__PRIZE__aladdin_drain_allv");
 struct Ent { u8 pad[40]; u32 on : 1; };
 Ent* func_001c16f0(void*, Ent*) asm("_ZN2YS10MASSEFFECT7MANAGER4eachEPS0_");
 void YS__PRIZE__AladdinDrain(void*, u32, Ent*) asm("YS__PRIZE__AladdinDrain");
 extern u8* D_00350790 asm("D_00350790");
 extern u32 ys_player asm("ys_player");
-void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
-void ctarget0_001a5a48(void) {
+void YS__PRIZE__aladdin_drain_all(void) asm("_Z28YS__PRIZE__aladdin_drain_allv");
+void YS__PRIZE__aladdin_drain_all(void) {
     Ent* p = 0;
     Ent* q;
     while ((q = func_001c16f0(((YsPrizeMgr*)D_00350790)->mass, p)) != 0) {

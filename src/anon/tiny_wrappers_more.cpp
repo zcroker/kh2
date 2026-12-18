@@ -105,7 +105,7 @@ extern "C" u32 YS_OBJ_get_unit_arg(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_unit
 u32 YS__OBJ__stop_end(u32, u32, u32, u32);
 u32 YS__OBJ__StopAllByType(u32, u32, u32, u32);
 u32 YS__OBJ__StopEndAll(u32, u32, u32, u32);
-u32 func_0016d0d8(u32, u32, u32, u32);
+u32 bd_trap_table_set(u32, u32, u32, u32);
 u32 YS__VM__static_init(u32, u32, u32, u32);
 u32 YS__static_init_destruct(u32, u32, u32, u32);
 u32 YS__OBJENTRY__ReadRequest(u32, u32, u32, u32);

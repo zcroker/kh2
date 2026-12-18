@@ -1143,7 +1143,7 @@ u32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u32 a0);
 
 u32 npc_rtn_action_motion_reached(u32 a0, u32 a1);
 
-void func_0018c480(u32 a0, u32 a1);
+void YS__NPC__rtn_action_set_reached(u32 a0, u32 a1);
 
 void YS__DAMAGE__set_dir(u32 a0);
 
@@ -3356,7 +3356,7 @@ u32 Tz__CmEquip__SetupTop();
 u32 get_indexed_word(u32 a0, u32 a1);
 
 
-u32 func_002579e0(...);
+u32 cmtop_leave_list_all(...);
 
 
 u32 func_00281180(...);
@@ -3499,7 +3499,7 @@ void Tz__CmAbility__FadeOutAbilityList();
 
 void cmability_fade_out_sub_win();
 
-void func_00257a00();
+void cmtop_leave_list_objs();
 
 void cmability_leave_list_sub_win();
 

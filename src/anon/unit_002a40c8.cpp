@@ -260,7 +260,7 @@ s64 Tz__JmTreasure__isNoneTreasureWorld(s64 param0, s64 param1, s64 param2, s64 
 
 // 002a4390 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002a4390 {
-u32 func_001a8450(u32, u32, u32, u32) asm("_Z13func_001a8450jjjj");
+u32 YS__TREASURE__TABLE__IsTaken(u32, u32, u32, u32) asm("_Z28YS__TREASURE__TABLE__IsTakenjjjj");
 /*TARGET 002a4390*/
 // 00290848: moved to src/anon/unit_0028f1e0.cpp
 
@@ -271,7 +271,7 @@ u32 func_002a4390(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002a4390jjjj");
 
 u32 func_002a4390(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_001a8450)(u32, u32, u32, u32) = func_001a8450;
+    u32 (*fp_call4_001a8450)(u32, u32, u32, u32) = YS__TREASURE__TABLE__IsTaken;
     r2 = fp_call4_001a8450(r4, r5, r6, r7);
     return r2;
 }

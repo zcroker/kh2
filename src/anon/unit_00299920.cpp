@@ -804,8 +804,8 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
 struct NoTail91 { ~NoTail91() {} };
 /*TARGET 0029ad40*/
-void func_0029ad40(void) asm("func_0029ad40");
-void func_0029ad40(void) {
+void jm_dic_chara_any_registered(void) asm("jm_dic_chara_any_registered");
+void jm_dic_chara_any_registered(void) {
     NoTail91 nt;
     if (dk_obj2d_is_registered(jm_dic_chara_info)) return;
     if (dk_obj2d_is_registered(jm_dic_chara_info + 436)) return;

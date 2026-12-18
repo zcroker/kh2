@@ -28,7 +28,7 @@ u32 dk__SoftReset__enable();
 u32 dk__Vsync__update_frame_time();
 u32 dk__Glow__off();
 u32 YS__STATUS__update_battle_mode();
-u32 func_001b87b0();
+u32 YS__WORLDFLAG__reset();
 u32 sa__MUSICAL_2D__read();
 u32 ssl_pcm_stop();
 u32 SOUND__resetState();
@@ -114,7 +114,7 @@ u32 kn__Friend__getEffectObserver(u32, u32, u32, u32);
 u32 func_0010c7e8(u32, u32, u32, u32);
 u32 kn__Friend__setFlag(u32, u32, u32, u32);
 u32 kn__Friend__getFlag(u32, u32, u32, u32);  // get_field2940
-u32 func_00112ab8(u32, u32, u32, u32);
+u32 kn__Friend__notify_player(u32, u32, u32, u32);
 void kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32);
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32);
 u32 kn__FriendPersonality__getActionParam(u32, u32, u32, u32);

@@ -1897,7 +1897,7 @@ extern u32 D_01c60bc0[] asm("D_01c60bc0");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__VM__exec(s32, s32) asm("YS__VM__exec");
 
-void _Z17ttarget0_0016d110v(void) asm("_Z17ttarget0_0016d110v");
+void _Z23YS__VM__list_delete_allv(void) asm("_Z23YS__VM__list_delete_allv");
 void _Z17ctarget0_00187b90v(Obj187 *) asm("_Z17ctarget0_00187b90v");s32 YS__ACT__check_start(Obj187 *) asm("YS__ACT__check_start");
 s32 func_00187e20(Obj187 *) asm("func_00187e20");
 s32 YS__ACT__is_damage_motion(Obj187 *) asm("YS__ACT__is_damage_motion");
@@ -1987,7 +1987,7 @@ void YS__ACT__exec(Obj187 *p)
   }
 
   D_01c60bc0[0] = 0;
-  _Z17ttarget0_0016d110v();
+  _Z23YS__VM__list_delete_allv();
 }
 }
 

@@ -112,7 +112,7 @@ namespace n0027a898 {
 void cmability_leave_list(u32 a0) asm("_Z20cmability_leave_listj");
 void cmability_leave_list(u32 a0) {
     u32 s0 = a0 & 0xff;
-    func_00257a00();
+    cmtop_leave_list_objs();
     if (s0 != 0) {
         cmability_leave_list_sub_win();
     }
@@ -299,7 +299,7 @@ void Tz__CmAbility__FadeOutAbilityList(void) {
 namespace n0027acf8 {
 s32 func_00257770(void) asm("func_00257770");
 s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
-void func_00257a00(void) asm("func_00257a00");
+void cmtop_leave_list_objs(void) asm("cmtop_leave_list_objs");
 void func_00139510(s32) asm("func_00139510");
 s32 func_0028be58(s32) asm("func_0028be58");
 void func_0028be18(s32) asm("func_0028be18");
@@ -311,7 +311,7 @@ extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 void Tz__CmAbility__LeaveAbilityList(void) asm("Tz__CmAbility__LeaveAbilityList");
 void Tz__CmAbility__LeaveAbilityList(void) {
     s32 p = func_00257770();
-    func_00257a00();
+    cmtop_leave_list_objs();
     p += 0x814;
     if (dk_obj2d_is_registered(p)) func_00139510(p);
     if (func_0028be58(camp_menu_scroll_bar)) func_0028be18(camp_menu_scroll_bar);

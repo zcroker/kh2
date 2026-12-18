@@ -28,7 +28,7 @@ extern u8 kn_vu1draw_fog_color[3];
 extern s32 kn_vu1draw_pass_id;
 extern u8 kn_vu1draw_context[];
 // Runs the scene passes over the four draw lists (pass id in kn_vu1draw_pass_id).
-void ctarget0_0010a618(void);  // 0010a618: moved to src/anon/unit_00109c30.cpp
+void vu1draw_draw_all_passes(void);  // 0010a618: moved to src/anon/unit_00109c30.cpp
 
 extern "C" {
 void Tz__MenuObj__SetAdjustPos(void*, s32, s32, s32);  // store_2halfwords_2928

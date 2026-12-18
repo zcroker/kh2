@@ -51,7 +51,7 @@ namespace n0027d350 {
 /*TARGET 0027d350*/
 void cmconfig_leave_list(void) asm("_Z19cmconfig_leave_listv");
 void cmconfig_leave_list(void) {
-    func_002579e0();
+    cmtop_leave_list_all();
 
     if (func_0028acc8(camp_menu_list_sel) != 0) {
         func_0028abe0(camp_menu_list_sel);

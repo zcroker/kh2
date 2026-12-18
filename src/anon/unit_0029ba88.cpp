@@ -309,7 +309,7 @@ s32 func_00287c10(void) asm("func_00287c10");
 s32 Tz__Jiminy__isExistParent(void) asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(void *) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
-s32 func_0029ad40(void) asm("func_0029ad40");
+s32 jm_dic_chara_any_registered(void) asm("jm_dic_chara_any_registered");
 s32 func_00292630(void) asm("func_00292630");
 void Tz__JmDic__CrearCharaObj(void) asm("Tz__JmDic__CrearCharaObj");
 void func_00276690(s32) asm("func_00276690");
@@ -382,7 +382,7 @@ void Tz__JmDic__CtrlCharaInfo(void)
     else
     {
       busy = 0;
-      if (((Tz__Jiminy__isExistParent() || func_0028acc8(jiminy_list_sel)) || Tz__Jiminy__isExistSeqTbl()) || func_0029ad40())
+      if (((Tz__Jiminy__isExistParent() || func_0028acc8(jiminy_list_sel)) || Tz__Jiminy__isExistSeqTbl()) || jm_dic_chara_any_registered())
       {
         busy = 1;
       }

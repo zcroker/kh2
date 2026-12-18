@@ -261,7 +261,7 @@ void Tz__CmEquip__FadeOutList(void) {
 
 // 00269ef8 (was src/anon/batch_w44.cpp)
 namespace n00269ef8 {
-void func_002579e0(void) asm("func_002579e0");
+void cmtop_leave_list_all(void) asm("cmtop_leave_list_all");
 s32 func_0028be58(void*) asm("func_0028be58");
 void func_0028be18(void*) asm("func_0028be18");
 s32 func_0028acc8(void*) asm("func_0028acc8");
@@ -271,7 +271,7 @@ extern void* camp_menu_list_sel asm("camp_menu_list_sel");
 /*TARGET 00269ef8*/
 void Tz__CmEquip__LeaveList(void) asm("Tz__CmEquip__LeaveList");
 void Tz__CmEquip__LeaveList(void) {
-    func_002579e0();
+    cmtop_leave_list_all();
     if (func_0028be58(camp_menu_scroll_bar)) func_0028be18(camp_menu_scroll_bar);
     if (func_0028acc8(camp_menu_list_sel)) func_0028abe0(camp_menu_list_sel);
 }

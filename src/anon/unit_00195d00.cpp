@@ -559,14 +559,14 @@ s32 func_001967f0(u32 a, u32 b, s32 c) {
 
 // ---- 00196888 from src/anon/batch_w63.cpp
 namespace n00196888 {
-void func_0016d110(void) asm("func_0016d110");
+void YS__VM__list_delete_all(void) asm("YS__VM__list_delete_all");
 u32 YS__VM__exec(u32, s32) asm("YS__VM__exec");
 extern u32 ys_status_flags asm("ys_status_flags");
 struct P8 { u32 a; u32 b; };
 extern P8 D_00350338[8] asm("D_00350338");
 void YS__UNITSCRIPT__ExecTask(void) asm("YS__UNITSCRIPT__ExecTask");
 void YS__UNITSCRIPT__ExecTask(void) {
-    func_0016d110();
+    YS__VM__list_delete_all();
     if (ys_status_flags & 0x20) return;
     P8* e = D_00350338;
     for (s32 i = 7; i >= 0; i--, e++) {
@@ -620,7 +620,7 @@ void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 
 // ---- 00196a08 from src/anon/tiny_auto80_queue.cpp
 namespace n00196a08 {
-u32 func_0016d110(...) asm("func_0016d110");
+u32 YS__VM__list_delete_all(...) asm("YS__VM__list_delete_all");
 u32 YS__UNITSCRIPT__Stop(...) asm("YS__UNITSCRIPT__Stop");
 void YS__UNITSCRIPT__Finalizer(void) asm("_Z25YS__UNITSCRIPT__Finalizerv");
 void YS__UNITSCRIPT__Finalizer(void) {
@@ -631,7 +631,7 @@ L0:
     if ((s32)s0 < 8) {
         goto L0;
     }
-    func_0016d110();
+    YS__VM__list_delete_all();
 }
 }  // namespace n00196a08
 

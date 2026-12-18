@@ -27,8 +27,8 @@ extern "C" {
 void sceGsResetGraph(s32, s32, s32, s32);
 void dbuf_clear_both_frames();
 }
-void u_call0_0014d680(void) asm("_Z16u_call0_0014d680v");
-void u_call0_0014d680(void) {
+void dk_boot_reset_gs(void) asm("_Z16dk_boot_reset_gsv");
+void dk_boot_reset_gs(void) {
     sceGsResetPath();
     sceGsResetGraph(0, 1, 2, 0);
     dbuf_clear_both_frames();
@@ -496,8 +496,8 @@ void func_0014df48(void);
 extern u8 D_00349f00[];
 extern u32 D_0032b91c;
 }
-void u_call0_0014dfa8() asm("_Z16u_call0_0014dfa8v");
-void u_call0_0014dfa8() {
+void dk_boot_init_frame_task() asm("_Z23dk_boot_init_frame_taskv");
+void dk_boot_init_frame_task() {
     void* a = ptr_add736(D_00349f00);
     void* b = ptr_add752(D_00349f00);  // ptr_add752
     frame_set_with_offset_3(a, 1, 1, 0, 512, 448, 0, 0);

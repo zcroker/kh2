@@ -2,7 +2,7 @@
  * System overview: YS::VM (0x16c770-0x16d2e0): the script VM objects
  *   (start/stop/call/callback/dup/end), the BD function table lookup and a few traps; incl.
  * Classes: YS::VM (1), v0 (1), v1::YS::VM (1), v2 (1), v3::YS::VM (1), v4::YS::VM (1).
- * Functions: YS::VM::dtor, wtarget_0016d0d8, ttarget0_0016d110, v0::func_0016c770,
+ * Functions: YS::VM::dtor, bd_trap_table_set, YS__VM__list_delete_all, v0::func_0016c770,
  *   v1::YS::VM::alloc, v2::func_0016c7d8, v3::YS::VM::ctor_b, v4::YS::VM::ctor, v5::YS::VM::dtor_b,
  *   v7::func_0016cb88 and 24 more.
  * Uses: YS::VM, bd_trap_tables, dk_vsync_func_frame_time, keyval_table_find, list_unlink_off40_b.
@@ -18,12 +18,12 @@
 // 0016c770 (src/anon/tiny_jal_wrappers.cpp)
 namespace v0 {
 extern u8 D_0032b91c asm("D_0032b91c");
-u32 func_0016d110(u32, u32, u32, u32) asm("func_0016d110");
+u32 YS__VM__list_delete_all(u32, u32, u32, u32) asm("YS__VM__list_delete_all");
 
 extern u8 ys_vm_allocator asm("ys_vm_allocator");
 u32 func_0016c770(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
-    r2 = func_0016d110(r4, r5, r6, r7);
+    r2 = YS__VM__list_delete_all(r4, r5, r6, r7);
     r13 = *(u32*)((u32)&D_0032b91c);
     *(u32*)((u32)&ys_vm_allocator) = r13;
     return r2;
@@ -673,16 +673,16 @@ u32 func_0016d080(u32 a0, u32 a1) {
 namespace v19 {
 extern u32 bd_trap_tables[] asm("bd_trap_tables");
 
-void wtarget_0016d0d8(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_0016d0d8jjjj");
-void wtarget_0016d0d8(u32 a, u32 b, u32 c, u32 d) { bd_trap_tables[a] = b; }
+void bd_trap_table_set(u32 a, u32 b, u32 c, u32 d) asm("_Z17bd_trap_table_setjjjj");
+void bd_trap_table_set(u32 a, u32 b, u32 c, u32 d) { bd_trap_tables[a] = b; }
 }  // namespace v19
 
 // 0016d0f0 (src/anon/tiny_wrappers_more.cpp)
 namespace v20 {
-u32 func_0016d0d8(u32, u32, u32, u32) asm("func_0016d0d8");
+u32 bd_trap_table_set(u32, u32, u32, u32) asm("bd_trap_table_set");
 
-u32 func_0016d0f0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0016d0d8(0x00000003u, a0, a2, a3);
+u32 bd_trap_table_set_3(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return bd_trap_table_set(0x00000003u, a0, a2, a3);
 }
 }  // namespace v20
 
@@ -694,8 +694,8 @@ extern W1531_TL D_004f6290 asm("D_004f6290");
 void YS__VM__dtor(W1531_TT*) asm("YS__VM__dtor");
 void func_0016c7d8(W1531_TT*) asm("func_0016c7d8");
 
-void ttarget0_0016d110(void) asm("_Z17ttarget0_0016d110v");
-void ttarget0_0016d110(void) {
+void YS__VM__list_delete_all(void) asm("_Z23YS__VM__list_delete_allv");
+void YS__VM__list_delete_all(void) {
     W1531_TT* nx;
     W1531_TT* cur = D_004f6290.head;
     W1531_TT* it = cur;

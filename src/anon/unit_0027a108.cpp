@@ -39,7 +39,7 @@ void Tz__CmAbility__FadeOutSelList(void) {
 
 // 0027a180 (was src/anon/auto200_999.cpp)
 namespace n0027a180 {
-void func_002579e0(void) asm("_Z13func_002579e0v");
+void cmtop_leave_list_all(void) asm("_Z20cmtop_leave_list_allv");
 void func_0028abe0(u32) asm("_Z13func_0028abe0j");
 u32 func_0028acc8(u32) asm("_Z13func_0028acc8j");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
@@ -50,7 +50,7 @@ void Tz__CmAbility__LeaveSelList() asm("_Z27Tz__CmAbility__LeaveSelListv");
 // 0x00271e80: definition moved into src/anon/unit_00271e08.cpp
 
 void Tz__CmAbility__LeaveSelList() {
-    func_002579e0();
+    cmtop_leave_list_all();
     if (func_0028acc8(camp_menu_list_sel) != 0) {
         func_0028abe0(camp_menu_list_sel);
     }

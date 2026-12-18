@@ -153,7 +153,7 @@ struct W78St {
     W78Vec v2;
     f32 x50;
 };
-void func_0018c480(W78St*, s32);
+void YS__NPC__rtn_action_set_reached(W78St*, s32);
 void npc_rtn_action_reset(W78St*);
 void YS__NPC__end_rtn_action(u8* p);  // 0x0018c150: definition moved into src/yasui/libys/npc.cpp
 }
@@ -176,7 +176,7 @@ extern u8 area_current[];
 void YS__STDOBJ___OVR_initialize(u8*);
 u32 func_0016c008(u8*, s32);
 u8* YS__TREASURE__TABLE__Get(u8, u8, u32);
-s32 func_001a8450(u8*);
+s32 YS__TREASURE__TABLE__IsTaken(u8*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void YS__TREASURE_BOX__set_opened(u8*);
 void YS__TREASURE_BOX___OVR_initialize(u8* o);  // 0x001a86b8: definition moved into src/anon/unit_001a8618.cpp

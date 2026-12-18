@@ -1171,7 +1171,7 @@ void camera_cover_disable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001617c8: defin
 
 void set_table_word(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016fa98: definition moved into src/anon/unit_0016e8f8.cpp
 
-void func_0018c480(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018c480: definition moved into src/yasui/libys/npc.cpp
+void YS__NPC__rtn_action_set_reached(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018c480: definition moved into src/yasui/libys/npc.cpp
 
 // 00191c30: moved to src/yasui/libys/status.cpp
 

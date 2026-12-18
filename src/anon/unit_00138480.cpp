@@ -116,7 +116,7 @@ void dk__Pause__init(void) {
 
 // ---- 001385f8 from src/anon/tiny_auto80_fptr0.cpp
 namespace n001385f8 {
-u32 func_0014d680() asm("_Z13func_0014d680v");
+u32 dk_boot_reset_gs() asm("_Z16dk_boot_reset_gsv");
 u32 dbuf_get_gif_dma_chan() asm("_Z21dbuf_get_gif_dma_chanv");
 u32 dk__Vsync__init() asm("_Z15dk__Vsync__initv");
 u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17dk_boot_init_dbufjjjj");
@@ -124,7 +124,7 @@ u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call0_0014d8a8)() = dbuf_get_gif_dma_chan;
     r2 = fp_call0_0014d8a8();
-    u32 (*fp_call0_0014d680)() = func_0014d680;
+    u32 (*fp_call0_0014d680)() = dk_boot_reset_gs;
     r2 = fp_call0_0014d680();
     return dk__Vsync__init();
 }
@@ -134,12 +134,12 @@ u32 dk_boot_init_dbuf(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00138620 {
 u32 func_0014a4f0() asm("_Z13func_0014a4f0v");
 u32 dk__createFadeTask() asm("_Z18dk__createFadeTaskv");
-u32 func_0014dfa8() asm("_Z13func_0014dfa8v");
+u32 dk_boot_init_frame_task() asm("_Z23dk_boot_init_frame_taskv");
 u32 softreset_task_start() asm("_Z20softreset_task_startv");
 u32 dk_boot_start_tasks(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk_boot_start_tasksjjjj");
 u32 dk_boot_start_tasks(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call0_0014dfa8)() = func_0014dfa8;
+    u32 (*fp_call0_0014dfa8)() = dk_boot_init_frame_task;
     r2 = fp_call0_0014dfa8();
     u32 (*fp_call0_0014ad20)() = dk__createFadeTask;
     r2 = fp_call0_0014ad20();

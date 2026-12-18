@@ -104,7 +104,7 @@ u8* YS__TEAMWORK__Alloc(u32 key, u32 n) {
     return b;
 }
 
-void u_tail0_001a6ae8(void) {
+void YS__TEAMWORK__FreeAll(void) {
     for (s32 i = 0; i < s_count; i++) f_free((u32)s_cache[i].buf);
     s_count = 0;
 }
