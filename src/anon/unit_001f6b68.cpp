@@ -75,8 +75,9 @@ PPP1FB_CHECK(KeBornRnd6In, field_4, 0x4);
 PPP1FB_CHECK(KeBornRnd6In, field_8, 0x8);
 PPP1FB_CHECK(KeBornRnd6In, field_c, 0xc);
 PPP1FB_CHECK(KeBornRnd6In, field_14, 0x14);
-// Effect program: on the start frame spawns new particles at random points of a point
-// group, a few per frame.
+// Effect program: every in[7] frames (countdown in work byte 2) spawns in[6] particles at points
+// of point group field_4 (random when in[8] is set) through KeBornRnd2; does nothing while effects
+// are stopped.
 /*TARGET 001f6b68*/
 void pppKeBornRnd6(u8* base, u8* in, u8* desc) asm("pppKeBornRnd6");
 void pppKeBornRnd6(u8* base, u8* in, u8* desc)

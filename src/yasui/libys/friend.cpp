@@ -766,8 +766,9 @@ s32 YS__SACRIFICE__CheckForm(u8, u16) asm("YS__SACRIFICE__CheckForm");  // state
 void* func_001050d8(u32) asm("func_001050d8");
 void kn__Friend__Friend(void*, u8*, u32, f32) asm("kn__Friend__Friend");
 
-// Makes an ally appear: during a summon or when the form takes the ally's slot it is
-// replaced; otherwise creates the ally object. Returns it.
+// Makes an ally appear: during a summon starts the ally's sacrifice and returns
+// YS__SUMMON__Appear; if the current form takes the ally's place, starts the sacrifice and returns
+// 0; otherwise creates and returns the ally object.
 u32 YS__FRIEND__Appear(u8* entry, u32 entry_id, f32 f)
 {
     void* friend_obj;

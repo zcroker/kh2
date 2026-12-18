@@ -813,8 +813,8 @@ extern u32 mcard_dir_entries asm("mcard_dir_entries");
 extern void* D_0035eca0 asm("D_0035eca0");
 extern void* mcard_mcsys asm("mcard_mcsys");
 void Tz__MCard__End(void) asm("_Z14Tz__MCard__Endv");
-// Shuts down the memory card system: frees the file name, save, card info and directory
-// buffers.
+// Shuts down the memory card system: frees the file name, save, card info, local save list and two
+// other buffers, clears the directory entry count and destroys the McSys object.
 /*TARGET 00240000*/
 void Tz__MCard__End(void) asm("_Z14Tz__MCard__Endv");
 void Tz__MCard__End(void) {

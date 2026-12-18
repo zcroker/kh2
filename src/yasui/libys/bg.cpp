@@ -190,8 +190,9 @@ u32 func_001a75d8(void* line_start, u32 line_end, u32 hit_mask) {
     return (hit ^ 1u) & 0xFFu;
 }
 
-// Finds the ground under a point by casting a line from below to above it; writes the
-// hit point (or the start point when nothing is hit) and returns 1 on a hit.
+// Ground probe: tests a line from the point's y - down_range to y + up_range + down_range against
+// `hit_mask`; writes the hit point (or the start point when nothing is hit) and returns 1 on a
+// hit.
 s32 YS__BG__GetGroundPos(unsigned int src_pos, unsigned int out_pos, unsigned int hit_mask, float up_range, float down_range) {
     W1788V4 line_start, line_end;
     W1788Hit h2;

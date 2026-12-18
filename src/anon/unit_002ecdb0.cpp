@@ -1167,8 +1167,8 @@ namespace n002ee040 {
 // 0x002d25f0: definition moved into src/anon/unit_002d2498.cpp
 
 typedef s32 (*VFnB)(void*);
-// Updates a menu widget and all its children recursively; returns 1 only if every one of
-// them reports done.
+// Updates a menu widget; only when its own update returns nonzero, updates all its children
+// recursively and returns 1 if every child reports done (0 otherwise).
 /*TARGET 002ee040*/
 s32 menu__Widget__updateAll(u8* p) asm("menu__Widget__updateAll");
 s32 menu__Widget__updateAll(u8* p) {

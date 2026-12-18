@@ -330,7 +330,8 @@ namespace n001e0f90 {
 // --- 001e0f90
 extern u32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 u32 entry64_by_field32(void*) asm("entry64_by_field32");
-// entry64_by_field32
+// Adds an X-laser part at `src` in the first free slot of 200 (field_c == 0): sets field_c to
+// 0x80, field_d to 0, a random field_e and field_f to 60.
 void ryj_xlaser_parts_add(u32, u32) asm("ryj_xlaser_parts_add");
 // Adds a part to Xemnas' laser and moves it to state 5.
 /*TARGET 001e0f90*/

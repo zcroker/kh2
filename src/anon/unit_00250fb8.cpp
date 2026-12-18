@@ -81,7 +81,6 @@ void func_00102448(u32, u32) asm("func_00102448");
 void Tz__CANA__Setup() asm("Tz__CANA__Setup");
 void func_00242678(u32) asm("func_00242678");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
 extern "C" u32 Tz__CANA__Control() asm("Tz__CANA__Control");
 void Tz__CANA__Draw() asm("Tz__CANA__Draw");
 // CANA menu pause thread: loads its data, sets it up, then runs control and draw every

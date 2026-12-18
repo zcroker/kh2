@@ -1145,7 +1145,6 @@ void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__HEFT__Setup() asm("Tz__HEFT__Setup");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
 extern "C" u32 Tz__HEFT__Control() asm("Tz__HEFT__Control");
 void Tz__HEFT__Draw() asm("Tz__HEFT__Draw");
 // HEFT menu pause thread: loads its data, sets it up, then runs control and draw every
@@ -2240,7 +2239,6 @@ void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__HECO__Setup() asm("Tz__HECO__Setup");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
 extern "C" u32 Tz__HECO__Control() asm("Tz__HECO__Control");
 void Tz__HECO__Draw() asm("Tz__HECO__Draw");
 // Pause thread of the HECO small menu: plays one of two sounds by the task state, waits

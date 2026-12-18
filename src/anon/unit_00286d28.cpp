@@ -740,11 +740,11 @@ u32 MenuBase::IsChgMode() {
 
 // 00287c78 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00287c78 {
-// Stores the first argument in menu_base_s_mode and sets D_0035f308 to -1.
+// clear_global_flag_return_m1
 void store_global_m1_pair(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z20store_global_m1_pairjjjjjjjj");
 extern u32 menu_base_s_mode asm("menu_base_s_mode");
 extern u32 D_0035f308 asm("D_0035f308");
-// Stores the menu base mode and resets the next mode to -1.
+// Stores the first argument in menu_base_s_mode and sets D_0035f308 to -1.
 /*TARGET 00287c78*/
 void store_global_m1_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20store_global_m1_pairjjjjjjjj");
 void store_global_m1_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

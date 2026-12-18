@@ -720,8 +720,8 @@ Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) {
 // 0031a260 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0031a260 {
 void dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
-// Sets the parent of a sprite and unlinks it again if the parent is gone; also clears
-// its parent sequence the same way.
+// Sets the sprite's parent and calls DoubleSuicideOn; if the parent is still set, clears
+// parent_seq and calls it again, repeating with parent 0 while parent_seq comes back non-zero.
 /*TARGET 0031a260*/
 void dk_sprite_set_parent(u8* s0, u32 a1) asm("dk_sprite_set_parent");
 void dk_sprite_set_parent(u8* sprite, u32 parent) {

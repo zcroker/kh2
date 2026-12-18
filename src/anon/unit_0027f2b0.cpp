@@ -238,7 +238,6 @@ void Tz__CmComm__DataLoadWait(u32, u32) asm("Tz__CmComm__DataLoadWait");
 void func_00102448(u32, u32) asm("func_00102448");
 void func_002806c8() asm("func_002806c8");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
 extern "C" u32 Tz__GumiPause__Control() asm("Tz__GumiPause__Control");
 void Tz__GumiPause__Draw() asm("Tz__GumiPause__Draw");
 // Gummi Ship pause thread: waits for data, sets up the top page, then runs control and

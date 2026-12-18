@@ -536,8 +536,8 @@ s32 Tz__JmMiniGame__isEnable(s32) asm("Tz__JmMiniGame__isEnable");
 s32 Tz__JmPuzzle__isEnable(void) asm("Tz__JmPuzzle__isEnable");
 s32 Tz__JmBattle__isEnableBattleReport(void) asm("Tz__JmBattle__isEnableBattleReport");
 s32 Tz__JmSynthe__isEnable(void) asm("Tz__JmSynthe__isEnable");
-// Maps a Journal collection list position to its entry number, skipping entries not
-// unlocked yet (reports, quests, minigames, puzzles, battles).
+// Maps a Journal collection list position to its entry number (0-11), skipping entries not
+// unlocked yet (Ansem reports, puzzles, quests, minigames, battle reports, synthesis).
 /*TARGET 0029a5f0*/
 s32 Tz__JmCollection__Cur2SelNum(s32 idx) asm("Tz__JmCollection__Cur2SelNum");
 s32 Tz__JmCollection__Cur2SelNum(s32 idx) {
@@ -634,14 +634,11 @@ extern s32 D_0035f5c0 asm("D_0035f5c0");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
 struct Obj2dHeapV { u8 p0[20]; u32 f_14; };
 /*TARGET 0029a820*/
+void Tz__JmDic__CreateWork(void) asm("Tz__JmDic__CreateWork");
+extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
 // Allocates the Journal dictionary work (0x388 bytes) and character info (0x1b3c, constructed),
 // gets a 0x14f0 byte menu work block from the 2D object heap allocator, and resets the page
 // globals.
-void Tz__JmDic__CreateWork(void) asm("Tz__JmDic__CreateWork");
-// Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
-extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
-// Allocates the Journal dictionary work data, the character info and its 2D work, and
-// resets the dictionary state.
 void Tz__JmDic__CreateWork(void) {
     jm_dic_work = func_001063c0(0x388, func_00103570());
     // The address of the global is taken before the allocation, so the store after the
@@ -824,8 +821,8 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // Returns early as soon as any of the menu's sprites is still alive.
 extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
 struct NoTail91 { ~NoTail91() {} };
-// Checks whether any part of the Journal character info page is still shown (probably
-// for a caller that only waits on it).
+// Tests the Journal character info parts one by one with dk_obj2d_is_registered and stops at the
+// first one shown; returns nothing, so the result is unused.
 /*TARGET 0029ad40*/
 void jm_dic_chara_any_registered(void) asm("jm_dic_chara_any_registered");
 void jm_dic_chara_any_registered(void) {

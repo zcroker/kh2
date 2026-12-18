@@ -127,8 +127,9 @@ void layout_seq_player_init_from_layout(SeqPlayer2ef370* s, u8* layout, u32 img,
 
 void layout_seq_player_set_number(SeqPlayer2ef370* s, s32 id);
 
-// Layout sequence player step: runs the sequence and, when it ends, plays the next
-// queued number (an id of -1 stops it). Returns 1 while a new one starts.
+// Layout sequence player step: returns 0 once stopped (flag 4). Otherwise runs the sequence; when
+// it ends, pops the next queued number and plays it (-1 sets the stop flag and returns 0). Returns
+// 1 otherwise.
 s32 seq_2ef438(SeqPlayer2ef370* s) {
     if (s->flags & 4) return 0;
     YI__SEQUENCE__Control(s->seq);

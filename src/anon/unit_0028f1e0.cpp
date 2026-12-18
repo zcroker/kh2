@@ -692,8 +692,8 @@ void timedraw_set_values(u32, u32, u32) asm("timedraw_set_values");
 typedef u8* (*AllocFn)(void*, u32, u32);
 static inline u8* HeapAlloc(u32 n) { VObj* al = (VObj*)((TzHeapHolder*)dk_obj2d_heap.p)->heap; return ((AllocFn)al->vt[0])(al, n, 0); }
 struct Pair290 { u8* a; u8* b; u16 v[3]; u16 pad; u32 x; };
-// Builds the play time counter parts: a sprite and a multi-sequence, the three sprite
-// ids and the position, then sets the shown time.
+// Builds the play time counter parts (a sprite and a multi-sequence), copies the three ids from
+// src, stores a1 and calls timedraw_set_values(a1, a2, a3).
 void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src) asm("timedraw_construct_parts");
 void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
 {

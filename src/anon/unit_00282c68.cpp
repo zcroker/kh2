@@ -586,7 +586,8 @@ void cmtutorial_fade_out_page(u32 a0) {
 
 // 00283960 (was src/anon/auto80_199_queue.cpp)
 namespace n00283960 {
-// Hides the tutorial list sprites when `a0` is set.
+// Hides the tutorial list sprites: the first one only when `a0` is set, the other two always (each
+// only if still registered).
 /*TARGET 00283960*/
 void Tz__CmTutorial__LeaveList(u32 a0) asm("_Z25Tz__CmTutorial__LeaveListj");
 void Tz__CmTutorial__LeaveList(u32 a0) {

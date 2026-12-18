@@ -629,8 +629,8 @@ s32 sa__EVENT__musical_2d_init(void) {
 
 // 00224e28 (was src/anon/auto80_199_queue.cpp)
 namespace n00224e28 {
-// Musical event end: if the event is done, hides and frees the Atlantica 2D parts and
-// resets the timer.
+// Musical event end: if func_00224e90 is true, hides and frees the Atlantica 2D parts (unless the
+// end flag is set), then calls func_0022b968, func_0022b7b0 and func_0014ce20(1).
 /*TARGET 00224e28*/
 void func_00224e28() asm("_Z13func_00224e28v");
 void func_00224e28() {

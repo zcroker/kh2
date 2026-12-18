@@ -184,8 +184,8 @@ f32 kn__FriendPersonality__getLostTargetDistance(u32) asm("kn__FriendPersonality
 // get_float_at_ptr108
 f32 kn__FriendPersonality__getAwayDistance(u32) asm("kn__FriendPersonality__getAwayDistance");
 extern u32 kn_friend_party_chara asm("kn_friend_party_chara");
-// Party member AI: returns 1 when its target is too far away or Sora has moved too far
-// away from it (far range), else 0.
+// Party member AI: returns 1 when its lock record is off, its target is beyond the lost-target
+// distance from it, or the target is within the away distance of kn_friend_party_chara; else 0.
 /*TARGET 0010d038*/
 s32 kn__Friend__checkLostTarget_far(u8* o) asm("kn__Friend__checkLostTarget_far");
 s32 kn__Friend__checkLostTarget_far(u8* o) {

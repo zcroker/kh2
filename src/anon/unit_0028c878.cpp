@@ -890,7 +890,8 @@ u32 field396;
 u32 field400;
 
 };
-// Sets the image of a menu sprite and refreshes it.
+// Sets the sprite's parent sequence (field 400; unlinks it again if the parent goes away), then
+// refreshes the sprite.
 void func_0028dd28(Obj_0028dd28* self, u32 value) asm("_ZN2Tz8MenuUtil16SetSprtParentSeqEPN2dk6SpriteEPN2YI8SEQUENCEE");
 void func_0028dd28(Obj_0028dd28* self, u32 value) {
     self->field400 = value;
@@ -1365,7 +1366,8 @@ void Tz__MultiSeq__setParent(u32 p, u32 a) {
 // 0028e748 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e748 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
-// Sets the value of sequence `a1` in a multi-sequence sprite.
+// Stores a2 in the word at +376 of sequence a1 of a multi-sequence sprite (written even when it is
+// not registered); returns whether it is registered.
 u32 multiseq_set_seq_field178(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_set_seq_field178");
 u32 multiseq_set_seq_field178(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17, r18;

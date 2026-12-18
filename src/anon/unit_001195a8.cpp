@@ -200,8 +200,8 @@ struct V { f32 x, y, z; u32 w; };
 extern V kn_stitch_marker_pos0 asm("kn_stitch_marker_pos0");
 extern V kn_stitch_marker_pos1 asm("kn_stitch_marker_pos1");
 void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35kn__Stitch__static_init_and_destroyjjjj");
-// Event hook for Stitch: for item 0xffff with type 1, resets the two screen marker
-// positions (kn_stitch_marker_pos0 and kn_stitch_marker_pos1) to their default coordinates.
+// Static constructor: sets the two Stitch screen marker positions (kn_stitch_marker_pos0 and
+// kn_stitch_marker_pos1) to their default coordinates.
 /*TARGET 00119b10*/
 void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35kn__Stitch__static_init_and_destroyjjjj");
 void func_wt119b10(u32 a0, u32 a1, u32 a2, u32 a3) {

@@ -2367,7 +2367,8 @@ void obj_init_large(Obj0031e158* s) {  // obj_init_large
 
 // 0031e208 (was src/anon/batch_w41.cpp)
 namespace n0031e208 {
-// Updates the tracked GPR position fields from the given flags.
+// Unless flags 0x78 are set, copies `src` into vector 4 (flag 0x800) and/or vector 5 (flag 0x1000)
+// and stores `v` in the matching field.
 /*TARGET 0031e208*/
 void gpr_field_update(u32, Obj0031b9e0* p, u32* flags, u32 v, u8* src) asm("gpr_field_update");
 void gpr_field_update(u32, Obj0031b9e0* p, u32* flags, u32 v, u8* src) {  // gpr_field_update

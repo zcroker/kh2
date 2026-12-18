@@ -337,8 +337,9 @@ static inline bool entry_busy(void* e) {
     if (func_001bcf18(e) || YS__COMMAND_MENU__is_shortcut_menu(e)) b = true;
     return b;
 }
-// Command menu close check: if the current submenu is empty and nothing is busy, closes
-// all submenus and the command menu with the cancel sound. Returns 1 when closed.
+// Command menu close check: walks the submenu stack down from the top while entries are not busy;
+// at the first empty submenu closes every submenu down to and including it, plays sound 4 and
+// returns 1. Returns 0 if a busy one comes first.
 s32 YS__COMMAND_MENU__check_close(YsCmdMenu* p) asm("YS__COMMAND_MENU__check_close");
 s32 YS__COMMAND_MENU__check_close(YsCmdMenu* p) {
     YsCmdMenu** s = p->owner->sp;

@@ -1493,7 +1493,8 @@ L0022f254:
 
 // 0022f280 (was src/anon/auto80_199_queue.cpp)
 namespace n0022f280 {
-// Event command: sets (arg 1) or clears a flag value on the event object.
+// Event command: unless sa__EVENT__checkStart returns nonzero, calls func_00194070 (when arg_a is 1) or
+// func_00194088 with arg_8 on the event object; probably sets or clears a flag.
 /*TARGET 0022f280*/
 void func_0022f280(u32 evCmd) asm("_Z13func_0022f280j");
 void func_0022f280(u32 evCmd) {

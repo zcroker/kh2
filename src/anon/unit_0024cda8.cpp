@@ -30,7 +30,6 @@ void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__TTPT__Setup() asm("Tz__TTPT__Setup");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
 extern "C" u32 Tz__TTPT__Control() asm("Tz__TTPT__Control");
 void Tz__TTPT__Draw() asm("Tz__TTPT__Draw");
 // TTPT menu pause thread: loads its data, sets it up, then runs control and draw every

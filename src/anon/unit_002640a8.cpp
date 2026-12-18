@@ -38,8 +38,8 @@ struct Sub8 { s16 a; u16 b; u32 off; };
 H16* get_global_36f1d0(void) asm("get_global_36f1d0");
 u32 func_001a6d08(s32) asm("func_001a6d08");
 void Tz__IShopInfo__AddItemData(u32, u8*, u32, u32) asm("Tz__IShopInfo__AddItemData");
-// Adds the items of every other open shop (skipping shop `a0` and hidden ones) to the
-// shop info list.
+// Adds items of every other shop (skipping shop `a0`, shops failing func_001a6d08 and hidden ones
+// with flag 0x80) to the shop info list; only entries with a negative first field are added.
 /*TARGET 002640a8*/
 void ishopinfo_add_other_shop_items(s32 a0, u16 a1, u32 a2) asm("ishopinfo_add_other_shop_items");
 void ishopinfo_add_other_shop_items(s32 a0, u16 a1, u32 a2) {

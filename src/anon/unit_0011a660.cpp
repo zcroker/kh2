@@ -149,8 +149,9 @@ u32 func_0011a7a0(u32 chickenLittle) {
 // ---- 0011a7f0 from src/anon/auto80_199_queue.cpp
 namespace n0011a7f0 {
 struct ScriptArg { u8 pad_0[0x20]; u32 f_20; };
-// Chicken Little script attack: with check flag set it copies his current target to `a2`
-// and returns 1; otherwise it starts the attack from the script argument. Returns 1.
+// Chicken Little script attack: if flag `a4` is set, clears `*a3` and copies five words from the
+// party object (offset 0x9f4, probably his target) into `a2`; otherwise starts the action named by
+// the script argument. Always returns 1.
 u32 kn__ChickenLittle__execScriptAttack(KnChickenLittle* chickenLittle, ScriptArg* a1, u32* a2, u32* a3, u32 a4) asm("_Z35kn__ChickenLittle__execScriptAttackPhS_PjS0_j");
 u32 kn__ChickenLittle__execScriptAttack(KnChickenLittle* chickenLittle, ScriptArg* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {

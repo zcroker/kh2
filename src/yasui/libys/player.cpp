@@ -1124,8 +1124,8 @@ void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 static inline bool func_00179450_flag(U0_Act* a) { return (a->sub->f8 & 2) || (a->f352 & 0x40); }
 static inline bool func_00179450_busy(U0_Act* a) { bool b = YS__OBJ__is_jump(a) || func_00179450_flag(a); return b == false; }
 
-// Ability check for the Light Cycle style dash: starts it (action 22) when the player
-// can act and the ability flag is set.
+// Starts action 22 and returns 1 when the player is in state 7, func_00179450_busy is nonzero, it
+// can be controlled, f28 is positive and ability flag 0x40 is set; else 0.
 s32 YS__PLAYER__ability_lkdash(U0_Act* a) {
     if (a->state == 7) {
         if (!func_00179450_busy(a)) return 0;
@@ -1489,8 +1489,7 @@ namespace q39 {
 extern void (*yi_mcard_command_table[])(void);
 typedef s32 (*VFn2)(void*, s32);
 
-// Returns 1 if the player is in a Light Cycle style dash motion (kind 7, motions
-// 203/204), else 0.
+// Returns 1 when the player is of kind 7 and in motion 203 or 204, else 0.
 s32 YS__PLAYER__is_lkdash_motion(u8* p) {
     s32 result = 0;
     if (YS_PLAYER(p)->kind == 7) {

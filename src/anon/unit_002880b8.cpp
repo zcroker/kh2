@@ -188,8 +188,9 @@ void func_002883f8(void* self) {}
 
 // 00288400 (was src/anon/auto80_199_queue.cpp)
 namespace n00288400 {
-// Menu basic step: with no menu it leaves pause (returns 1); otherwise on request runs
-// the menu thread. Returns 0.
+// Menu basic step: with no menu leaves pause and returns 1. Otherwise, on an exit request calls
+// reset_globals_chain, then always runs the menu thread (D_0035f328 set while it runs) and returns
+// 0.
 /*TARGET 00288400*/
 u32 func_00288400(u32 a0) asm("_Z13func_00288400j");
 u32 func_00288400(u32 a0) {
@@ -225,8 +226,7 @@ void MENU__SetPauseExitCallBack(void (*)(void)) asm("MENU__SetPauseExitCallBack"
 // set_hook_ptr
 void func_00288638(void) asm("func_00288638");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
-// Runs and clears the pending end-of-fade callback, once the fade sprite is gone or func_00288820
-// returns nonzero.
+// clear_64_entries_24
 void menubasic_run_end_fade_callback(void) asm("menubasic_run_end_fade_callback");
 void layfile_free_data(void*) asm("layfile_free_data");
 extern s16 menu_basic_menu_id asm("menu_basic_menu_id");
@@ -440,7 +440,8 @@ u32 MenuBasic::CheckFade() {
 
 // 00288870 (was src/anon/auto80_199_queue.cpp)
 namespace n00288870 {
-// Runs the pending end-of-fade callback once the menu fade sprite has finished.
+// Runs and clears the pending end-of-fade callback, once the fade sprite is gone or func_00288820
+// returns nonzero.
 /*TARGET 00288870*/
 void menubasic_run_end_fade_callback(void) asm("_Z31menubasic_run_end_fade_callbackv");
 void menubasic_run_end_fade_callback(void) {

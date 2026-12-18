@@ -250,9 +250,9 @@ static inline f32 vlen(void* v) {
                  : "=f"(r) : "r"(v) : "$8");
     return r;
 }
-// Ally follow step: updates the follow movement, then for follow modes 12/15/16 (and 13)
-// caps the move speed so it is at least the party leader's current speed (plus 2 for
-// modes 12/15/16).
+// Ally follow step: updates the follow movement; in follow modes 12/15/16 and 13, when its speed
+// is above getMoveSpeed(p, 1) but below the party leader's speed, raises it to the leader's speed
+// (plus 2 in modes 12/15/16).
 /*TARGET 00110500*/
 void kn__Friend__followPlayer(u8* p) asm("kn__Friend__followPlayer");
 void kn__Friend__followPlayer(u8* p) {

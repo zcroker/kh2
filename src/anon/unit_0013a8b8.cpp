@@ -1833,8 +1833,9 @@ void dk__Obj2D__localShowGroup(s32) asm("dk__Obj2D__localShowGroup");
 void command_draw_global_set_f2b0(f32) asm("command_draw_global_set_f2b0");
 f32 mul_float684_692(u8*) asm("mul_float684_692");
 void func_00138d48(u8*, f32, f32, f32, f32) asm("func_00138d48");
-// Draws the command menu background: while skipping it hides the menu group, otherwise
-// shows it and sets its colour and fade.
+// Draws the command menu background: until byte 253 is set, hides menu group 2 while updateBGSkip
+// returns 0, and once it returns nonzero sets byte 253 and shows the group. Then always sets the
+// sprite colour and fade.
 void dk__COMMAND_DRAW__drawBG(u8* p) asm("dk__COMMAND_DRAW__drawBG");
 void dk__COMMAND_DRAW__drawBG(u8* p)
 {

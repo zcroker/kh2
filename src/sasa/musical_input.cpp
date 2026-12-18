@@ -639,8 +639,8 @@ s32 func_0022afe8_impl(s32 a0) {
     return s0;
 }
 
-// Atlantica song: records a hit or miss and adjusts the score by `n` for stages 3 and 5;
-// returns the score change.
+// Atlantica song: records a hit or miss; in stage 3 adds -n to the score, in stage 5 adds -n only
+// when that is positive; returns -n (0 in other stages).
 s32 func_0022b028_impl(s32 n) asm("sa__MUSICAL_INPUT__BadScore");
 s32 func_0022b028_impl(s32 n) {
     sa__MUSICAL__setSuccessNg(n);

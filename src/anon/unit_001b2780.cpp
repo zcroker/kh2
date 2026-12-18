@@ -260,8 +260,8 @@ struct P300 { u8 pad[40]; f32 f40; f32 f44; };
 struct Ob { u8 p0[32]; QWord q32; u8 p48[300 - 48]; P300* p300; };
 s32 YS__ACTION_CARPET__calc_movement(Ob*) asm("_Z32YS__ACTION_CARPET__calc_movementPh");
 QWord kn__MotionPrototype0__calcLimitValue(Ob*, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
-// Magic carpet speed limit: uses the carpet movement values (or the defaults from the
-// player settings) to limit the speed along the facing.
+// Speed limit: passes the limits at p300+0x40/+0x44 to calcLimitValue, or the player settings'
+// values when YS__ACTION_CARPET__calc_movement returns nonzero.
 QWord func_001b2a90(void* self, Ob* o) asm("func_001b2a90");
 QWord func_001b2a90(void* self, Ob* o) {
     QWord v;
@@ -979,8 +979,8 @@ namespace n001b3b70 {
 u32 YS__BTLOBJ__ctor_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z21YS__BTLOBJ__ctor_basejjjjjjjj");
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001b3b70jjjjjjjj");
 extern u8 ys_pierrot_vtable asm("ys_pierrot_vtable");
-// Carpet-style battle object base constructor: battle object setup, its vtable and flag,
-// no attacker.
+// Battle object base constructor: battle object setup, then the ys_pierrot_vtable vtable, flag 2
+// and no attacker.
 /*TARGET 001b3b70*/
 u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b3b70jjjjjjjj");
 u32 func_001b3b70(u32 objArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

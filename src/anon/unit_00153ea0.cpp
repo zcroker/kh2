@@ -1541,8 +1541,8 @@ extern "C" const s32 D_0036b29c = 100;
 
 // 155bf0
 namespace src30 {
-// Sets the Drive gauge circle size from drive value `a` (100 means full) and its start
-// angle.
+// Sets the Drive gauge circle from drive value `a` (100 is drawn as 200, probably a full ring),
+// then calls func_0014b1e0 on it with 50 and 100.
 void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a) asm("dk__GAUGE_PLAYER__createDriveCircle");
 void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a)
 {

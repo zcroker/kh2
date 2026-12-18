@@ -28,7 +28,6 @@ void func_002430d8(u32) asm("func_002430d8");
 void func_00102448(u32, u32) asm("func_00102448");
 void Tz__MUMI__Setup() asm("Tz__MUMI__Setup");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
 extern "C" u32 Tz__MUMI__Control() asm("Tz__MUMI__Control");
 void Tz__MUMI__Draw() asm("Tz__MUMI__Draw");
 // MUMI menu pause thread: loads its data, sets it up, then runs control and draw every
@@ -1006,7 +1005,6 @@ void func_00102448(u32, u32) asm("func_00102448");
 void Tz__TRTE__Setup() asm("Tz__TRTE__Setup");
 void func_00242678(u32) asm("func_00242678");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
 extern "C" u32 Tz__TRTE__Control() asm("Tz__TRTE__Control");
 void Tz__TRTE__Draw() asm("Tz__TRTE__Draw");
 // TRTE menu pause thread: loads its data, sets it up, then runs control and draw every

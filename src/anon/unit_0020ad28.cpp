@@ -103,8 +103,9 @@ void sceVu0CopyVector(f32*, u8*) asm("sceVu0CopyVector");
 // memcpy16
 void sceVu0ApplyMatrix(f32*, u8*, f32*) asm("sceVu0ApplyMatrix");
 void sceVu0MulMatrix(f32 (*)[4], u8*, f32 (*)[4]) asm("sceVu0MulMatrix");
-// Sets the matrix of a particle birth effect: scale, optional Z rotation, camera
-// transform and a position tweak from the birth settings.
+// Sets the matrix of a particle birth effect: scale, optional Z rotation, position moved into
+// camera space with the Y scale/offset from the birth settings, then times the projection matrix.
+// Returns the camera-space Z.
 /*TARGET 0020aec8*/
 f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], PppMbBirthDef* a2, u32 a3, PppMbPart* s) asm("megabirth_filter_set_matrix");
 f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], PppMbBirthDef* a2, u32 a3, PppMbPart* s)

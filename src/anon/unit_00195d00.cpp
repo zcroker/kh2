@@ -378,7 +378,7 @@ void worldpoint_set_flag(u32 a0) {
 // ---- 001963f8 from src/anon/tiny_auto80_solver.cpp
 namespace n001963f8 {
 extern u8 D_0032da20 asm("D_0032da20");
-// Clears world point flag `a0` (a found save point / world point).
+// Clears bit a0 in the world point flag table at D_0032da20.
 void worldpoint_clear_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21worldpoint_clear_flagjjjjjjjj");
 void worldpoint_clear_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;

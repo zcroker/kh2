@@ -717,7 +717,6 @@ void func_00102448(u32, u32) asm("func_00102448");
 void Tz__LMMU__Setup() asm("Tz__LMMU__Setup");
 void func_00242678(u32) asm("func_00242678");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
 extern "C" u32 Tz__LMMU__Control() asm("Tz__LMMU__Control");
 void Tz__LMMU__Draw() asm("Tz__LMMU__Draw");
 // LMMU menu pause thread: loads its data, sets it up, then runs control and draw every

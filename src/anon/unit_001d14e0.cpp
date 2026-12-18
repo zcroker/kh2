@@ -1010,8 +1010,9 @@ struct Ch {
     u8 snd[0x20];
     u32 flags;
 };
-// Atlantica control: picks the swim motion from the movement (idle, slow, fast or turn
-// up/down) and starts it.
+// Atlantica swim control: picks motion 0 (not moving), 1 or 2 (below or above the mid speed), or
+// 154/155 (vertical-only movement, by its sign), and starts it with a 20-frame blend only when
+// flag 4 is set.
 void YS__ACTION_LM__control(void* a, Ch* c) asm("YS__ACTION_LM__control");
 void YS__ACTION_LM__control(void* a, Ch* c) {
     s32 id;

@@ -54,8 +54,9 @@ void func_00185658(u8* o) {
     YS__STDOBJ___OVR__destroy(o);
 }
 
-// Weapon update: shows the weapon when its owner has no motion; when attached, shows or
-// hides it to match the owner's state.
+// Weapon update: with no motion it resets the fog, calls vtable slot 17 and may show the owner's
+// hilt; when attached it reappears if hidden and the owner state is 0 or 3; otherwise runs the
+// normal object update. Always updates the trail (locus).
 void func_00185688(u8* o) asm("func_00185688");
 void func_00185688(u8* o) {
     if (motion_is_no_motion(o + 320)) {

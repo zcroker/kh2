@@ -955,8 +955,8 @@ u8* lookup_by_index_align(Sel*, s32) asm("lookup_by_index_align");
 // lookup_by_index_align
 void func_00138c10(void*, s32) asm("func_00138c10");
 void sel_start(Sel* s) asm("_ZN2Tz6Select5StartEz");
-// Plays the "selected" animation on each list item whose animation is not already the
-// right one, then marks the list started.
+// When func_0028acc8 returns nonzero, plays the "selected" animation on each list item that has an
+// entry and is not already on it; always marks the list started.
 /*TARGET 0028aa40*/
 void sel_start(Sel* s) asm("_ZN2Tz6Select5StartEz");
 void sel_start(Sel* s) {

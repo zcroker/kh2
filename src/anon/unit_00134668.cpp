@@ -64,7 +64,8 @@ void func_001345c0(LIGHTSET* o) {
     *g = g_ambient_color;
 }
 
-// Resets a light set: zero directions, white light colors and the default ambient color.
+// Resets a light set: zeroes the three directions then sets direction 1 to (1,1,1), makes the
+// three colors white and copies g_ambient_color.
 void LIGHTSET__init(LIGHTSET* o) {
     FVector* b = &o->dir[1]; FVector* c = &o->dir[2]; FVector* d = &o->col[0]; FVector* e = &o->col[1]; FVector* f = &o->col[2]; FVector* g = &o->amb;
     o->dir[0].Zero();

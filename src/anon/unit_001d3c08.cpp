@@ -819,8 +819,8 @@ void YS__MISSION_SCORE__open(u32* p, u32 a, u32 b, u32 c) {
 namespace n001d4e00 {
 u32 dk__INFORMATION__openCounter(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__INFORMATION__openCounter");
 u32 func_001d16f8(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d16f8");
-// Mission 2D refresh: runs the base update and redraws the mission display with its
-// current values.
+// Mission 2D setup: runs the base function func_001d16f8, then opens an information counter
+// (dk__INFORMATION__openCounter) with the mission's values and stores and returns it.
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001d4e00");
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 mission2D = a0;

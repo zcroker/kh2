@@ -260,6 +260,8 @@ u32 FILE::GetSize(const char* name) {
 
 }  // namespace YS
 
+// File request constructor: stores mode and name, clears the read state and pushes the
+// request at the head of the file request list.
 REQ::REQ(u32 m, const char* s) {
     mode = m;
     state = 0;

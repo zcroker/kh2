@@ -115,7 +115,7 @@ void YS__CHANGEFORM__Start(u8* self, s32 id)
 namespace n001b6bd8 {
 u32 func_001050d8(u32, u32, u32, u32) asm("_Z13func_001050d8jjjj");
 u32 YS__CHANGEFORM__begin(u32, u32, u32, u32) asm("_Z21YS__CHANGEFORM__beginjjjj");
-// Allocates and starts a Drive form change (type 12) for an object.
+// Allocates a 32-byte form change object and begins it with type 12 for the two given arguments.
 /*TARGET 001b6bd8*/
 u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__CHANGEFORM__Capturejjjj");
 u32 YS__CHANGEFORM__Capture(u32 a0, u32 a1, u32 a2, u32 a3) {

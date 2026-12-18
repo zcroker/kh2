@@ -200,8 +200,8 @@ static inline T* NewT(void* p)
     t->vt = (u32)D_0035ebb8;
     return t;
 }
-// Help message constructor: allocates its three text parts and the array of three sub
-// parts from the system allocator.
+// Help message constructor: allocates one part, an array of three parts and another part from the
+// system allocator.
 /*TARGET 002b3d00*/
 void Tz__SmHelpMsg__SmHelpMsg_2(Obj* o) asm("Tz__SmHelpMsg__SmHelpMsg_2");
 void Tz__SmHelpMsg__SmHelpMsg_2(Obj* o)
