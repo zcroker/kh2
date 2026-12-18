@@ -12,8 +12,8 @@
 
 // One remembered target: object and its collision/target key.
 struct TsTargetRec {
-    u32 obj;            // 0x0
-    u32 key;            // 0x4
+    u32 obj;            // 0x0 remembered target object
+    u32 key;            // 0x4 collision / target key of the object
 };
 
 // Ts::TARGET_SEARCHER: a ring of remembered targets plus the search limits.
@@ -24,9 +24,9 @@ struct TsTargetSearcher {
     u8 flags_6[2];      // 0x06 bit 0 of 0x06: check_hide_from_friend
     s32 count;          // 0x08 used ring entries (up to max)
     s32 type;           // 0x0c target type (is_type)
-    f32 min_dist;       // 0x10
-    f32 max_dist;       // 0x14
-    f32 max_ang;        // 0x18
+    f32 min_dist;       // 0x10 minimum search distance
+    f32 max_dist;       // 0x14 maximum search distance
+    f32 max_ang;        // 0x18 maximum angle from the facing direction, in radians
     TsTargetRec recs[1];  // 0x1c ring (max entries)
 };
 U2E9A00_CHECK(TsTargetSearcher, cur, 0x4);

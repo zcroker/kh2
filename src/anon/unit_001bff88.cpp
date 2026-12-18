@@ -27,14 +27,14 @@
 // ---- 001bff88 from src/anon/batch_w212.cpp
 namespace n001bff88 {
 struct W212P { u32 a, b; void clr() { this->a = 0; this->b = 0; } };
-extern u32 D_01d49328[8] asm("D_01d49328");
+extern u32 ys_attack_check_slot_bits[8] asm("ys_attack_check_slot_bits");
 extern u32 D_01d49348 asm("D_01d49348");
 extern u32 D_01d4934c asm("D_01d4934c");
 extern W212P ys_attack_check_list asm("ys_attack_check_list");
 // Attack check init: clears the slots and resets the attack id counter and list.
 void YS__ATTACK_CHECK__Init() asm("YS__ATTACK_CHECK__Init");
 void YS__ATTACK_CHECK__Init() {
-    for (s32 i = 7; i >= 0; i--) D_01d49328[7 - i] = 0;
+    for (s32 i = 7; i >= 0; i--) ys_attack_check_slot_bits[7 - i] = 0;
     D_01d4934c = 256;
     D_01d49348 = 0;
     ys_attack_check_list.clr();
@@ -43,7 +43,7 @@ void YS__ATTACK_CHECK__Init() {
 
 // ---- 001bffd8 from src/anon/batch_w53.cpp
 namespace n001bffd8 {
-extern u32 D_01d49328[] asm("D_01d49328");
+extern u32 ys_attack_check_slot_bits[] asm("ys_attack_check_slot_bits");
 extern s32 D_01d49348 asm("D_01d49348");
 // Hands out a new attack id: steps a round-robin counter until it finds an id not marked
 // in the 256-bit in-use table, marks it and returns it (0 when all are taken).
@@ -53,7 +53,7 @@ u32 YS__ATTACK_CHECK__NewAttackId(void) {
         s32 c = (D_01d49348 + 1) % 255;
         D_01d49348 = c;
         u32 id = c + 1;
-        u32* w = &D_01d49328[id >> 5];
+        u32* w = &ys_attack_check_slot_bits[id >> 5];
         u32 m = 1 << (id & 31);
         if (!(*w & m)) {
             *w |= m;
@@ -66,12 +66,12 @@ u32 YS__ATTACK_CHECK__NewAttackId(void) {
 
 // ---- 001c0058 from src/anon/tiny_auto80_solver.cpp
 namespace n001c0058 {
-extern u8 D_01d49328 asm("D_01d49328");
+extern u8 ys_attack_check_slot_bits asm("ys_attack_check_slot_bits");
 // Frees an attack id in the in-use bit table.
 void YS__ATTACK_CHECK__FreeAttackId(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30YS__ATTACK_CHECK__FreeAttackIdjjjjjjjj");
 void YS__ATTACK_CHECK__FreeAttackId(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;
-    u32 base = (u32)&D_01d49328;
+    u32 base = (u32)&ys_attack_check_slot_bits;
     idx <<= 2;
     idx += base;
     a0 &= 31;
@@ -341,13 +341,13 @@ void YS__ATTACK_CHECK__Exec(void) {
 // ---- 001c05b0 from src/anon/batch_w49.cpp
 namespace n001c05b0 {
 void unit_001bff88__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001bff88__static_init_destructjjjj");
-extern u32 D_01d49328[8] asm("D_01d49328");
+extern u32 ys_attack_check_slot_bits[8] asm("ys_attack_check_slot_bits");
 struct S1d49350 { u32 a, b; };
 extern S1d49350 ys_attack_check_list asm("ys_attack_check_list");
 // Clears the attack check slots and list at startup.
 void unit_001bff88__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
-        u32* p = D_01d49328;
+        u32* p = ys_attack_check_slot_bits;
         for (s32 i = 7; i >= 0; i--) *p++ = 0;
     }
     if (b == 0xffff && a == 1) {

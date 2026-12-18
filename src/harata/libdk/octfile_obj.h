@@ -41,7 +41,7 @@ struct DkOctDrawObj {
     u16 field_11a;          // 0x11a
     u16 draw_index;         // 0x11c position in DkOctDrawFile::draw_list
     u8 pad_0x11e;
-    u8 table_slot;          // 0x11f preferred slot in the D_003a99f0 table
+    u8 table_slot;          // 0x11f preferred slot in the dk_octdrawfile_slot_table table
     u32 field_120;          // 0x120
 };
 typedef char check_odo_8[(offsetof(DkOctDrawObj, draw_param) == 0x08) ? 1 : -1];
@@ -106,7 +106,7 @@ struct DkOctDrawFile {
     DkOctDrawObj* sky_obj; // 0x5370 sky object (dk_octdrawfile_set_sky_object, a2 == 0)
     DkOctDrawObj* sky_obj_alt; // 0x5374 sky object (a2 != 0)
     u8 pad_0x5378[4];
-    s32 table_count;        // 0x537c number of objects in the D_003a99f0 table
+    s32 table_count;        // 0x537c number of objects in the dk_octdrawfile_slot_table table
 };
 typedef char check_odf_slots[(offsetof(DkOctDrawFile, slots) == 0x4) ? 1 : -1];
 typedef char check_odf_n_slots[(offsetof(DkOctDrawFile, n_slots) == 0x10) ? 1 : -1];

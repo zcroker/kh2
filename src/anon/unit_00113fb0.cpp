@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of kn::FriendPersonality, kn::Donald, kn::Goofy.
- * Functions: kn::Goofy::dtor, kn::Donald::dtor, kn::Goofy::Goofy, kn::Donald::Donald,
- *   kn::Goofy::dtor_base, kn::Donald::dtor_base, kn::Donald::Donald_base,
- *   kn_ability_info_ability2index, kn::FriendSaveRam::FriendSaveRam,
- *   kn_friend_save_ram_ability2index and 34 more.
- * Uses: kn::FriendPersonality, kn::Friend, YS::ACT, kn_ability_info_ability2index,
- *   kn_donald_vtable, kn_friend_check_action_conditions, kn_goofy_vtable.
+ * System overview: ally AI personality (kn::FriendPersonality) and the Donald and Goofy classes.
+ * What it does in the game: decides how the party allies behave: runs their script actions and
+ *   ability checks (for example healing a hurt member), keeps hop ratio and stay/away distances from
+ *   the personality data, looks up action and special parameters by id, and starts an ally's limit.
+ * Main functions: kn__FriendPersonality__execScriptAction, getHopRatio/getStayDistance/
+ *   getAwayDistance, getActionParam/getSpecialParam/proc2Action, start_limit; the Donald and Goofy
+ *   constructors and destructors.
+ * Globals: ability_item_table, kn_donald_vtable, kn_goofy_vtable.
+ * Connections: the kn friend (ally) AI base classes and the party member objects.
  * Struct layouts: src/anon/unit_00113fb0_structs.hpp.
  */
 // Linked unit 0x00113fb0-0x001149a0 (one namespace per old matched source; class methods in their own namespace).

@@ -45,7 +45,7 @@ extern u8 SR_0035f4f8 asm("chg_party_request_flag");
 extern u8 SR_0035f4f9 asm("D_0035f4f9");
 extern u8 SR_0035f4fa asm("D_0035f4fa");
 extern u8 SR_0035f581 asm("D_0035f581");
-extern u8 SR_0035f591 asm("D_0035f591");
+extern u8 SR_0035f591 asm("jm_report_panels_created");
 
 // 00292e60 (gap: load-done callback)
 namespace g00292e60 {
@@ -805,7 +805,7 @@ u32 func_0016e920(...) asm("func_0016e920");
 u32 YS__OBJENTRY__make_mdlx_path(...) asm("YS__OBJENTRY__make_mdlx_path");
 void YS__CACHE_BUFF__remove_by_name(...) asm("YS__CACHE_BUFF__remove_by_name");
 void YS__OBJENTRY__ReadRequest(...) asm("YS__OBJENTRY__ReadRequest");
-extern u8 D_0035f4b8 asm("D_0035f4b8");
+extern u8 tz_load_data_flushing asm("tz_load_data_flushing");
 // Journal: requests the model of object entry `a0`, removing its cached copy first when
 // asked.
 /*TARGET 00293c40*/
@@ -818,7 +818,7 @@ void JMData::LoadObjRequest(s32 a0, bool a1) {
         YS__CACHE_BUFF__remove_by_name(v);
     }
     YS__OBJENTRY__ReadRequest((u32)a0 | 0x30000000, 5103, 30);
-    D_0035f4b8 = 1;
+    tz_load_data_flushing = 1;
 }
 }  // Tz
 
@@ -2092,7 +2092,7 @@ s32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, s32) asm("func_001063c0");
 void func_0023f800(void*) asm("func_0023f800");
 extern u8 jm_report_file_requested asm("jm_report_file_requested");
-extern u8 D_0035f591 asm("D_0035f591");
+extern u8 jm_report_panels_created asm("jm_report_panels_created");
 extern void* jm_report_layfile asm("jm_report_layfile");
 // Journal report setup: creates its layout file object.
 /*TARGET 002957b8*/
@@ -2101,7 +2101,7 @@ void Tz__JmReport__Init(void)
 {
     void* o;
     jm_report_file_requested = 0;
-    D_0035f591 = 0;
+    jm_report_panels_created = 0;
     o = func_001063c0(28, func_00103570());
     func_0023f800(o);
     jm_report_layfile = o;
@@ -2113,14 +2113,14 @@ namespace n00295810 {
 // 002908f0: moved to src/anon/unit_0028f1e0.cpp
 
 extern u8 jm_report_file_requested asm("jm_report_file_requested");
-extern u8 D_0035f591 asm("D_0035f591");
+extern u8 jm_report_panels_created asm("jm_report_panels_created");
 extern void** jm_report_layfile asm("jm_report_layfile");
 // Closes the Journal report screen and releases its file.
 /*TARGET 00295810*/
 void Tz__JmReport__Exit(void) asm("Tz__JmReport__Exit");
 void Tz__JmReport__Exit(void) {
     jm_report_file_requested = 0;
-    D_0035f591 = 0;
+    jm_report_panels_created = 0;
     if (jm_report_layfile) {
         (*(void (**)(void*))(*(u8**)jm_report_layfile + 4))(jm_report_layfile);
         jm_report_layfile = 0;

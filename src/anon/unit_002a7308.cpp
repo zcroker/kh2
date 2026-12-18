@@ -1,11 +1,14 @@
 /*
- * System overview: Functions of Tz::JmMiniGame, Tz::JmSynthe.
- * Functions: Tz::JmMiniGame::AdjustPos, Tz::JmMiniGame::ChkMGameInfo, Tz::JmMiniGame::Control,
- *   Tz::JmMiniGame::CreateList, Tz::JmMiniGame::DrawUpdate, Tz::JmMiniGame::Exit,
- *   Tz::JmMiniGame::Init, Tz::JmMiniGame::Setup, Tz::JmSynthe::GetMixData,
- *   Tz::JmSynthe::ReadMixData and 11 more.
- * Uses: Tz::Jiminy, Tz::Select, Tz::JmMiniGame, Tz::SelHist, Tz, dk_obj2d_is_registered,
- *   global_zero_4dwords, jiminy_is_exist_list_rows, jiminy_is_exist_list_rows2.
+ * System overview: Journal pages for synthesis and minigames (Tz::JmSynthe, Tz::JmMiniGame).
+ * What it does in the game: in Jiminy's Journal, the synthesis page is shown once recipes or
+ *   materials have been found and loads the mix (synthesis) data; the minigames page lists the
+ *   minigame records in a grid of 10 rows with "new" marks.
+ * Main functions: Tz__JmSynthe__isEnable/isEnableRecipe/isEnableMaterial, ReadMixData,
+ *   jmsynthe_leave_list; Tz__JmMiniGame__Setup/Control/AdjustPos/ChkMGameInfo/DrawUpdate,
+ *   jmminigame_leave_list.
+ * Globals: jm_mini_game_work, jm_mini_game_grid, jiminy_item_seq, jiminy_item_image,
+ *   tz_menu_priority.
+ * Connections: the other Journal pages (for example unit_0029ba88.cpp) and the save flags.
  * Struct layouts: src/anon/unit_002a7308_structs.hpp.
  */
 // Linked unit 0x002a7308-0x002a8330.

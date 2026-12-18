@@ -34,7 +34,7 @@ void dk__ObjCamera__setHome(void*);
 extern s32 dk_obj2d_heap;
 extern s32 D_00347f84;
 extern u8* dk_glow_panel_first;
-extern s32 D_0034c768;
+extern s32 screen_blend_b_alpha;
 extern f32 ys_areadata_cost;
 extern f32 ys_areadata_cost_max;
 extern struct { u32 a, b; } ys_window_list;

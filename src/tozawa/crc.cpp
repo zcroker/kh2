@@ -11,7 +11,7 @@ void func_00106450(u32*);
 }
 
 ALLOCATOR* D_0035ecbc;
-u32* D_0035ecc0;
+u32* tz_crc_table;
 u32 D_0035ecc4 = 0xffffffff;
 
 void Tz__Crc__MakeTable(void);
@@ -21,7 +21,7 @@ namespace Tz { struct Crc { static void Init(ALLOCATOR*); }; }
 
 void Tz::Crc::Init(ALLOCATOR* a) {
     D_0035ecbc = a;
-    D_0035ecc0 = func_001063f0(1024, a);
+    tz_crc_table = func_001063f0(1024, a);
     Tz__Crc__MakeTable();
     set_global_crc_m1();
 }
@@ -29,10 +29,10 @@ void Tz::Crc::Init(ALLOCATOR* a) {
 void func_002422f0_impl(void) asm("_Z13Tz__Crc__Termv");
 void func_002422f0_impl(void) {
     D_0035ecbc = 0;
-    u32* t = D_0035ecc0;
+    u32* t = tz_crc_table;
     if (t != 0) {
         func_00106450(t);
-        D_0035ecc0 = 0;
+        tz_crc_table = 0;
     }
 }
 
@@ -65,7 +65,7 @@ void Tz__Crc__MakeTable(void) {
             }
             t6 += 1;
         } while (t6 < 255);
-        u32 t15 = (u32)D_0035ecc0;
+        u32 t15 = (u32)tz_crc_table;
         u32 t14 = t1 << 2;
         t1 += 1;
         t14 = t14 + t15;
@@ -78,7 +78,7 @@ void set_global_crc_m1(void) { D_0035ecc4 = (u32)-1; }
 u32 crc_byte_update(u8* p, s32 n)
 {
     while (--n >= 0) {
-        D_0035ecc4 = (D_0035ecc4 << 8) ^ D_0035ecc0[(D_0035ecc4 >> 24) ^ *p++];
+        D_0035ecc4 = (D_0035ecc4 << 8) ^ tz_crc_table[(D_0035ecc4 >> 24) ^ *p++];
     }
     return ~D_0035ecc4;
 }

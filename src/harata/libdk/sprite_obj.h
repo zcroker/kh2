@@ -29,9 +29,9 @@ struct DkSprite {
     u32 task;           // 0x014 TASK created by Obj2D link()
     YiSequence seq;     // 0x018 built by func_00239700
     s32 pos_x;          // 0x170 dk::Sprite::setPos
-    s32 pos_y;          // 0x174
+    s32 pos_y;          // 0x174 screen y position (dk::Sprite::setPos)
     s32 offset_x;       // 0x178 dk::Sprite::setOffsetPos (dk::Exp::create stores a centring offset here)
-    s32 offset_y;       // 0x17c
+    s32 offset_y;       // 0x17c y offset added to pos_y (setOffsetPos)
     f32 scale;      // 0x180 set to 1.0 by initWork
     s32 anim;           // 0x184 sequence number set with func_00138c10 (Select::SetSequence); compared with sq numbers
     s32 sq_num;         // 0x188 set to -1 by initSqd
@@ -52,7 +52,7 @@ typedef char check_DkSprite_size[(sizeof(DkSprite) == 0x198) ? 1 : -1];
 
 // dk::SpriteMessage: vtable D_00347e40; a dk::Sprite followed by message fields.
 struct DkSpriteMessage {
-    DkSprite sprite;    // 0x000
+    DkSprite sprite;    // 0x000 base dk::Sprite part
     u32 text;           // 0x198 message address (set by Tz::CmCustom)
     s32 text_off_x;     // 0x19c text offset: -GetParamX (or GetParamEx) of the item sequence
     s32 text_off_y;     // 0x1a0 text offset: -GetParamY of the item sequence
@@ -68,7 +68,7 @@ typedef char check_DkSpriteMessage_size[(sizeof(DkSpriteMessage) == 0x1b4) ? 1 :
 
 // dk::Sprite3D: a dk::Sprite placed at a 3D point.
 struct DkSprite3D {
-    DkSprite sprite;    // 0x000
+    DkSprite sprite;    // 0x000 base dk::Sprite part
     u8 pad_0x198[8];
     f32 pos3d[4];       // 0x1a0 projected by dk__Obj2D__get2DPos into pos_x/pos_y
     u32 field_1b0;      // 0x1b0 third word of the projected point

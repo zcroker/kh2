@@ -1,11 +1,15 @@
 /*
- * System overview: Functions of Tz::JmAnsem, Tz::JmDiagram, Tz::JmDic.
- * Functions: D_002a0518, Tz::JmAnsem::CtrlInfo, Tz::JmAnsem::DrawMess, Tz::JmAnsem::DrawUpdate,
- *   Tz::JmAnsem::GetEnableCnt, Tz::JmAnsem::GetHaveReport, Tz::JmAnsem::MovePage,
- *   Tz::JmAnsem::UpdateNewMark, Tz::JmAnsem::UpdateTopList, Tz::JmAnsem::isEnableAnsemReport and 7
- *   more.
- * Uses: Tz::Jiminy, Tz::JmAnsem, Tz::JmNewInfo, YS::MESSAGEDRAW, Tz, ErrorRaise,
- *   jmdiagram_file_free, dk_obj2d_is_registered, memset.
+ * System overview: Journal pages for the Ansem reports and the diagram (Tz::JmAnsem,
+ *   Tz::JmDiagram).
+ * What it does in the game: in Jiminy's Journal, lists the Ansem reports the player has found (all
+ *   of them in debug mode), shows a report's text with scrolling and page turns, and marks new ones;
+ *   the diagram page (character diagram) is set up and closed here.
+ * Main functions: Tz__JmAnsem__CtrlInfo/GetHaveReport/UpdateTopList/MovePage/GetEnableCnt/
+ *   UpdateNewMark, the select check callback; Tz__JmDiagram__Init/Exit/LeaveAll,
+ *   JmDiagram_FadeOutAll, Tz__JmDic__LeaveDicSeq.
+ * Globals: jm_ansem_work, jiminy_list_sel, jiminy_scroll_bar and the sprite message vtables.
+ * Connections: the Journal character pages (unit_0029ba88.cpp) and the save flags for found
+ *   reports.
  */
 // Linked unit 0x0029f938-0x002a0908 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

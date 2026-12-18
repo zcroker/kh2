@@ -1,14 +1,13 @@
 /*
- * System overview: YS attack objects (0x1a3e70-0x1a4db0): a track attack (vtable 0x350758: C2/C1,
- *   D2/D1/D0 and make_work 0x1a40d0) and YS::ATTACK_MAGIC (vtable 0x350778). Each function keeps
- *   the declarations of the source it was.
- * Classes: YS::ATTACK_MAGIC (11), YS::ATTACK_OBJ (3), YS::ATTACK (1).
- * Functions: YS::ATTACK_MAGIC::ATTACK_MAGIC, YS::ATTACK_MAGIC::get_dir,
- *   YS::ATTACK_MAGIC::get_reflect_vector, YS::ATTACK_MAGIC::make_work,
- *   YS::ATTACK_MAGIC::set_effect, YS::ATTACK_MAGIC::set_line, YS::ATTACK_MAGIC::set_pos,
- *   YS::ATTACK_MAGIC::set_reaction_command, YS::ATTACK_MAGIC::set_size, YS::ATTACK_MAGIC::set_time
- *   and 11 more.
- * Uses: YS::OBJ, YS::ATTACK, YS::COLLISION, YS::TARGET, ryj::EFFECT, bitset_test_after_count,
+ * System overview: attack objects and magic attacks (YS::ATTACK_OBJ, YS::ATTACK_MAGIC).
+ * What it does in the game: an attack object is a hit shape that follows its owner (a weapon swing,
+ *   a body hit) and is checked against other objects every frame; magic attacks add a position, line,
+ *   size and timing for spells, can be reflected, and can carry a reaction command.
+ * Main functions: the ATTACK_OBJ constructors, func_001a40d0 (per-frame step of a track attack),
+ *   YS__ATTACK_OBJ__Exec (collision for every battle object); YS__ATTACK_MAGIC__set_pos/set_line/
+ *   set_size/set_time/get_dir/get_reflect_vector/set_reaction_command.
+ * Globals: ys_attack_obj_vtable, ys_attack_magic_vtable, ys_status_flags, dk_vsync_func_frame_time.
+ * Connections: the YS object and collision systems and the attack chooser (unit_001cd660.cpp).
  */
 #include "../common/types.h"
 #include "unit_001a3e70_structs.hpp"

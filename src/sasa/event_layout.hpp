@@ -10,7 +10,7 @@
 // Command record with an s16 at 0x6 (the start frame at 0x4 goes to EVENT::checkStart/isJumpMode).
 struct EvCmdH {
     u8 unk_0[4];
-    s16 start;      // 0x4
+    s16 start;      // 0x4 event frame the command fires on
     s16 field_6;    // 0x6
     u8 data_8[4];   // 0x8, passed by address
 };
@@ -21,7 +21,7 @@ EVLAY_CHECK(EvCmdH, data_8, 0x8);
 // Same layout with an unsigned value at 0x6.
 struct EvCmdUH {
     u8 unk_0[4];
-    s16 start;      // 0x4
+    s16 start;      // 0x4 event frame the command fires on
     u16 field_6;    // 0x6
     char name[4];   // 0x8, layout file name (layout_noname)
 };
@@ -32,7 +32,7 @@ EVLAY_CHECK(EvCmdUH, name, 0x8);
 // Command record with two bytes at 0x6/0x7 (blur, fog, obj_pause, glow).
 struct EvCmdB {
     u8 unk_0[4];
-    s16 start;      // 0x4
+    s16 start;      // 0x4 event frame the command fires on
     u8 field_6;     // 0x6
     u8 field_7;     // 0x7
     u8 data_8[4];   // 0x8, passed by address
@@ -50,7 +50,7 @@ EVLAY_CHECK(EvCmdB, u, 0xc);
 // Shake record: s16 values from 0x4 to 0xe.
 struct EvCmdShake {
     u8 unk_0[4];
-    s16 start;      // 0x4
+    s16 start;      // 0x4 event frame the command fires on
     s16 field_6;    // 0x6
     s16 field_8;    // 0x8
     s16 field_a;    // 0xa

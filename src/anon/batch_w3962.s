@@ -92,9 +92,9 @@ kn__Motion__calc:
 	jal	skeleton_calc_matrices
 	lw	$4,648($29)
 	lw	$7,644($29)
-	lui	$12,%hi(D_003a99f0)
+	lui	$12,%hi(dk_octdrawfile_slot_table)
 	lw	$8,648($29)
-	addiu	$12,$12,%lo(D_003a99f0)
+	addiu	$12,$12,%lo(dk_octdrawfile_slot_table)
 	lw	$6,672($29)
 	lw	$23,12($7)
 	lw	$21,12($8)
@@ -301,9 +301,9 @@ kn__Motion__calc:
 	sra	$2,$2,0x10
 .L001263ac:
 	sll	$15,$15,0x10
-	lui	$7,%hi(D_003a99f0)
+	lui	$7,%hi(dk_octdrawfile_slot_table)
 	sra	$15,$15,0x10
-	addiu	$7,$7,%lo(D_003a99f0)
+	addiu	$7,$7,%lo(dk_octdrawfile_slot_table)
 	sll	$15,$15,0x6
 	addiu	$8,$29,128
 	addu	$15,$7,$15
@@ -906,13 +906,13 @@ kn__Motion__calc:
 	vmaddw.wxyz	$vf5,$vf4,vf5w
 	sqc2	$vf5,0($16)
 	lwc1	$f0,464($29)
-	lui	$14,%hi(D_003a99f0)
-	addiu	$14,$14,%lo(D_003a99f0)
+	lui	$14,%hi(dk_octdrawfile_slot_table)
+	addiu	$14,$14,%lo(dk_octdrawfile_slot_table)
 	swc1	$f0,48($7)
 	addu	$6,$14,$8
-	lui	$8,%hi(D_003a99f0)
+	lui	$8,%hi(dk_octdrawfile_slot_table)
 	lw	$7,708($29)
-	addiu	$8,$8,%lo(D_003a99f0)
+	addiu	$8,$8,%lo(dk_octdrawfile_slot_table)
 	lw	$14,40($20)
 	lh	$15,4($7)
 	lw	$12,700($29)
@@ -1268,9 +1268,9 @@ kn__Motion__calc:
 	bgez	$17,.L001273d0
 	lui	$13,0x3b
 	lw	$14,40($20)
-	lui	$8,%hi(D_003a99f0)
+	lui	$8,%hi(dk_octdrawfile_slot_table)
 	sll	$15,$22,0x6
-	addiu	$8,$8,%lo(D_003a99f0)
+	addiu	$8,$8,%lo(dk_octdrawfile_slot_table)
 	addu	$15,$8,$15
 	addu	$14,$14,$16
 	beql	$15,$14,.L00127274
@@ -1285,8 +1285,8 @@ kn__Motion__calc:
 	sq	$11,48($15)
 	lw	$13,44($20)
 .L00127274:
-	lui	$14,%hi(D_003a99f0)
-	addiu	$14,$14,%lo(D_003a99f0)
+	lui	$14,%hi(dk_octdrawfile_slot_table)
+	addiu	$14,$14,%lo(dk_octdrawfile_slot_table)
 	addu	$12,$14,$16
 	addu	$15,$13,$16
 	beq	$15,$12,.L001272b4
@@ -1637,10 +1637,10 @@ kn__Motion__calc:
 	lw	$13,40($20)
 .L0012779c:
 	bgezl	$17,.L00127878
-	lui	$6,%hi(D_003a99f0)
-	lui	$15,%hi(D_003a99f0)
+	lui	$6,%hi(dk_octdrawfile_slot_table)
+	lui	$15,%hi(dk_octdrawfile_slot_table)
 	addu	$14,$13,$16
-	addiu	$15,$15,%lo(D_003a99f0)
+	addiu	$15,$15,%lo(dk_octdrawfile_slot_table)
 	addu	$13,$15,$16
 	beql	$13,$14,.L001277e0
 	lw	$13,44($20)
@@ -1654,8 +1654,8 @@ kn__Motion__calc:
 	sq	$11,48($13)
 	lw	$13,44($20)
 .L001277e0:
-	lui	$8,%hi(D_003a99f0)
-	addiu	$8,$8,%lo(D_003a99f0)
+	lui	$8,%hi(dk_octdrawfile_slot_table)
+	addiu	$8,$8,%lo(dk_octdrawfile_slot_table)
 	addu	$12,$8,$16
 	addu	$15,$13,$16
 	beql	$15,$12,.L00127820
@@ -1695,7 +1695,7 @@ kn__Motion__calc:
 	lw	$13,672($29)
 .L00127878:
 	sll	$2,$17,0x6
-	addiu	$6,$6,%lo(D_003a99f0)
+	addiu	$6,$6,%lo(dk_octdrawfile_slot_table)
 	addiu	$18,$29,112
 	addu	$14,$13,$16
 	addu	$15,$6,$2

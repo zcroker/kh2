@@ -23,7 +23,7 @@ struct T2_001b14d8 { u32 a, b; };
 extern T2_001b14d8 ys_light_list;
 struct Sub_001b14d8 { u8 pad[640]; s32 arr[16]; };
 extern Sub_001b14d8 ys_light_pool;
-extern s32 D_01d443c8;
+extern s32 ys_light_pool_free_count;
 extern u8 ys_light_lights_off;
 void YS__LIGHT__Exec();
 void func_001b18e8();
@@ -33,7 +33,7 @@ void YS__LIGHT__Init() {
     ys_light_list.a = 0;
     ys_light_list.b = 0;
     for (s32 i = 0; i < 16; i++) ys_light_pool.arr[i] = i;
-    D_01d443c8 = 16;
+    ys_light_pool_free_count = 16;
     ys_light_lights_off = 0;
     *(void (**)())(func_00102c18_14d8(1, 42000, YS__LIGHT__Exec) + 48) = func_001b18e8;
 }

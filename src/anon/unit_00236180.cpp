@@ -1,12 +1,13 @@
 /*
- * System overview: YI::IMAGE and texture upload helpers (gap functions written here).
- * Classes: YI::IMAGE (10), YI::IMAGE_FREEZE (6), YI::IMAGE_CACHE (2), Tz::MenuBasic (1), W1886Gra
- *   (1).
- * Functions: YI::IMAGE_CACHE::Clear, YI::IMAGE_FREEZE::dtor_delete, YI::IMAGE::ClutGray,
- *   YI::IMAGE::Init, YI::IMAGE::InitLoadImage, YI::IMAGE::ResetGS, yi_image_set_vram,
- *   YI::IMAGE::SetTexBP, YI::IMAGE::SetClutBP, YI::IMAGE::GetTexSize and 27 more.
- * Uses: YI::IMAGE_FREEZE, YI::IMAGE_CACHE, sceGsExecLoadImage, tex_upload_build_packet,
- *   color_to_gray, sceDmaGetChan.
+ * System overview: 2D images and frozen image sets for menus (YI::IMAGE, YI::IMAGE_FREEZE).
+ * What it does in the game: an image is a texture with its size and format; it is uploaded to video
+ *   memory through fixed GIF/VIF packets, or from a 64-slot image cache. Frozen image sets hold the
+ *   images of a menu's graphics resource and can be turned gray all at once.
+ * Main functions: the YI::IMAGE constructors and destructors, YI__IMAGE__Init, the upload
+ *   (func_00236830), W1886_SetGraRes, yi_image_freeze_clut_gray_all, YI__IMAGE_FREEZE__free_images,
+ *   init_00236d10 (image cache VRAM slots).
+ * Globals: yi_image_vtable, yi_image_upload_header0/1, the IMAGE_FREEZE vtable.
+ * Connections: the menu sprite and layout classes that draw these images.
  */
 // Linked unit 0x00236180-0x00236d98: YI::IMAGE and texture upload helpers (gap functions written here).
 #include "../common/types.h"

@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of sa::EVENT.
- * Functions: copy_floats_to_global, event_spline_list_add, event_spline_path_eval,
- *   sa::EVENT::calcValue, sa::EVENT::calcValue_2, sa::EVENT::calcValue_enc,
- *   sa::EVENT::calcValue_objDefault, sa::EVENT::objMoveTask, sa::EVENT::set_bin_seq_pos_move,
- *   sa::EVENT::set_bin_spline_seq and 6 more.
- * Uses: sa::EVENT, YS::OBJ, TASK, Tz, AREA, calc_rot_y_toward, event_spline_eval_segment,
- *   obj_set_lerp_params, sa_event_camera_wk.
+ * System overview: event (cutscene) splines, key curves and event commands (sa::EVENT).
+ * What it does in the game: cutscenes move objects and the camera along spline paths and key
+ *   curves; this file evaluates spline paths by distance, binds spline and camera sequences to free
+ *   work slots, moves objects to set positions, and evaluates plain and encoded key tracks.
+ * Main functions: event_spline_path_eval, sa__EVENT__spline_ctrl, event_spline_list_add,
+ *   set_spline_point_data_set, set_bin_spline_seq, set_bin_seq_pos_move, set_camera_seq,
+ *   calcValue/calcValue_2/calcValue_enc/calcValue_objDefault, copy_floats_to_global.
+ * Globals: sa_event_spline_wk, sa_event_frame, sa_event_entry_pool, sa_event_camera_wk.
+ * Connections: the rest of the sa::EVENT player (event loading, objects and camera).
  */
 // Linked unit 0x002302c0-0x00231500 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

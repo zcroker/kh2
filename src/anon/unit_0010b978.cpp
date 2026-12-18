@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of kn::Friend, kn::Friend::_OVR.
- * Functions: set_bit_and_fields, kn::Friend::getEnemyVec, kn::Friend::_OVR::destroy,
- *   kn_friend_can_attack_target, kn_friend_set_command_target, kn::Friend::getObjObserver,
- *   kn::Friend::getPersonality, kn::Friend::Friend, kn::Friend::Friend_2,
- *   kn::Friend::_OVR_initialize and 10 more.
- * Uses: YS::OBJ, YS::FRIEND, kn::Friend, kn::FriendPersonality, YS::COMMAND, check_2924_lt14, cosf,
- *   kn_friend_clear_action_history, kn_friend_vtable.
+ * System overview: the party member base class (kn::Friend).
+ * What it does in the game: every ally (Donald, Goofy, world partners) is a Friend built from
+ *   player data; it owns an object observer, hops, takes attack and item commands on a target, steps
+ *   through the enemies it may attack, and releases its effects and magic on teardown.
+ * Main functions: the kn::Friend constructors, Friend::getObjObserver, kn__Friend___OVR__destroy,
+ *   startHop, setCommandAttack/setCommandItem, kn_friend_set_command_target,
+ *   kn_friend_can_attack_target, eachEnemy, and an every-object walker (func_0010cd30).
+ * Globals: kn_friend_vtable.
+ * Connections: the friend personality AI (unit_00113fb0.cpp) sits on top of this class.
  */
 // Linked unit 0x0010b978-0x0010cdc8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

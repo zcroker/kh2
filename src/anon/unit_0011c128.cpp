@@ -325,7 +325,7 @@ static inline void VScale(void* v, f32 k) {
                  : : "r"(v), "f"(k) : "$8", "memory");
 }
 extern Mtx11 D_00347af0 asm("D_00347af0");
-extern Mtx11 D_00347b30 asm("D_00347b30");
+extern Mtx11 kn_model_work_matrix asm("kn_model_work_matrix");
 void func_0011d440(void) asm("func_0011d440");
 void fmatrix_set_identity(Mtx11*) asm("fmatrix_set_identity");
 typedef void (*Fn11a)(VObj11*, u8*, Mtx11*, u32, u32, f32);
@@ -346,8 +346,8 @@ void kn__ModelObj__calcWithMatrix(KnModelObj* o, Mtx11* m, VObj11* src, u32 a3, 
         VScale(o->work_mtx + 32, -1.0f);
     } else fmatrix_set_identity(WORK_MTX(o));
     if (WORK_MTX(o) != &D_00347af0) MCOPY(&D_00347af0, WORK_MTX(o));
-    if (m2) { if (m2 != &D_00347b30) MCOPY(&D_00347b30, m2); }
-    else fmatrix_set_identity(&D_00347b30);
+    if (m2) { if (m2 != &kn_model_work_matrix) MCOPY(&kn_model_work_matrix, m2); }
+    else fmatrix_set_identity(&kn_model_work_matrix);
     if (src) ((Fn11a)src->vt[3])(src, (u8*)o, m, a3, a4, f);
     else { VObj11* p = (VObj11*)o->model; ((Fn11b)p->vt[11])(p, (u8*)o); }
     o->last_motion = src;
@@ -359,7 +359,7 @@ void kn__ModelObj__calcWithMatrix(KnModelObj* o, Mtx11* m, VObj11* src, u32 a3, 
 namespace n0011c6a8 {
 typedef unsigned int u128 __attribute__((mode(TI)));
 struct Mtx { u128 q[4]; };
-extern Mtx D_00347b30 asm("D_00347b30");
+extern Mtx kn_model_work_matrix asm("kn_model_work_matrix");
 void func_0011d440(void) asm("func_0011d440");
 void fmatrix_set_identity(Mtx*) asm("fmatrix_set_identity");
 void kn__Motion__calc(u8*, u32, u32, u32, u32, u32, f32) asm("kn__Motion__calc");
@@ -370,11 +370,11 @@ void kn__ModelObj__calcMotion(KnModelObj* o, u32 a1, u32 a2, u32 a3, u32 a4, u32
 void kn__ModelObj__calcMotion(KnModelObj* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, Mtx* m, f32 f) {
     func_0011d440();
     if (m != 0) {
-        if (m != &D_00347b30)
+        if (m != &kn_model_work_matrix)
             asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
                          "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
-                         : : "r"(&D_00347b30), "r"(m) : "$8", "$9", "$10", "$11", "memory");
-    } else fmatrix_set_identity(&D_00347b30);
+                         : : "r"(&kn_model_work_matrix), "r"(m) : "$8", "$9", "$10", "$11", "memory");
+    } else fmatrix_set_identity(&kn_model_work_matrix);
     kn__Motion__calc((u8*)o, a1, a2, a3, a4, a5, f);
     o->last_motion = 0;
     o->flags |= 1;

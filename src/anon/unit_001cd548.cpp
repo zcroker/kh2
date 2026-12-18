@@ -15,7 +15,7 @@
 
 struct G1cd548 { u8 pad0[12]; u8 a; u8 pad1[9456 - 13]; u8 b; u8 pad2[16364 - 9457]; u8 c;
     u8 pad3[16796 - 16365]; u8 d; u8 pad4[21920 - 16797]; u8 e; u8 pad5[0x100e0 - 21921]; u8 f; };
-extern G1cd548 D_01d499b0;
+extern G1cd548 ys_continue_save_data;
 
 extern "C" {
 void clear_18x64_entries(void*);
@@ -32,7 +32,7 @@ void wt_001cd548(u32 init, u32 prio, u32, u32)
 {
     if (prio == 0xffff && init == 1) {
         /* member constructors */
-        G1cd548* g = &D_01d499b0;
+        G1cd548* g = &ys_continue_save_data;
         clear_18x64_entries(&g->a);
         YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(&g->b);
         init_18x4_entries(&g->c);
@@ -42,21 +42,21 @@ void wt_001cd548(u32 init, u32 prio, u32, u32)
         /* the two id structs' ctors fill a, b, c with 0xffff (prio); the store
            order (c, c, a, a, b, b) needs hand-written instructions */
         u32 t4, t5, t6, t7;
-        asm volatile("lui %2,%%hi(D_01d5a970)\n\t"
+        asm volatile("lui %2,%%hi(ys_continue_point)\n\t"
                      "lui %3,%%hi(D_01d5a974)\n\t"
-                     "addiu %1,%2,%%lo(D_01d5a970)\n\t"
+                     "addiu %1,%2,%%lo(ys_continue_point)\n\t"
                      "addiu %0,%3,%%lo(D_01d5a974)\n\t"
                      "sb %4,2(%1)\n\t"
                      "sh %4,4(%0)\n\t"
                      "sh %4,%%lo(D_01d5a974)(%3)\n\t"
-                     "sb %4,%%lo(D_01d5a970)(%2)\n\t"
+                     "sb %4,%%lo(ys_continue_point)(%2)\n\t"
                      "sb %4,1(%1)\n\t"
                      "sh %4,2(%0)"
                      : "=&r"(t4), "=&r"(t5), "=&r"(t6), "=&r"(t7) : "r"(prio) : "memory");
     }
     struct NoTail { ~NoTail() {} } nt;
     if (prio == 0xffff && init == 0) {
-        G1cd548* g = &D_01d499b0;
+        G1cd548* g = &ys_continue_save_data;
         f_002e77a0(&g->e);
     }
 }

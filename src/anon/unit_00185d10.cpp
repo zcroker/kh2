@@ -1669,7 +1669,7 @@ namespace YS {
 class SHEET { public: void mpdrive(f32 ratio); };
 }
 extern "C" void YS__SHEET__set_mpdrive_time(u32, f32);
-// Drives the MP bar recharge by a ratio.
+// Sets the sheet's MP charge (MP drive) time to `ratio` times its full time.
 void YS::SHEET::mpdrive(f32 ratio) {
     f32 f0 = ratio;
     YsSheetSub12c* t7 = (YsSheetSub12c*)YS_SHEET(this)->field_12c;

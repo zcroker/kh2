@@ -1082,13 +1082,13 @@ void dk__OctDrawFile__drawRequestOneObject(u32 octDrawFile, u32 octDrawObj, u32 
 
 // 00148a30 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00148a30 {
-extern u8 D_003a99f0 asm("D_003a99f0");
+extern u8 dk_octdrawfile_slot_table asm("dk_octdrawfile_slot_table");
 // Clears the room draw slot table (256 entries) and its count.
 /*TARGET 00148a30*/
 void octdrawfile_slot_table_clear(u32 octDrawFile) asm("_Z28octdrawfile_slot_table_clearj");
 void octdrawfile_slot_table_clear(u32 octDrawFile) {
     ((DkOctDrawFile*)octDrawFile)->table_count = 0u;
-    u32 t7 = (u32)&D_003a99f0;
+    u32 t7 = (u32)&dk_octdrawfile_slot_table;
     s32 t6 = 255;
 L0:
     *(u32*)t7 = 0u;
@@ -1104,14 +1104,14 @@ L0:
 namespace n00148a68 {
 // 00106a18: moved to src/naka/libkn/camera.cpp
 
-extern u32 D_003a99f0[] asm("D_003a99f0");
+extern u32 dk_octdrawfile_slot_table[] asm("dk_octdrawfile_slot_table");
 struct Obj148 { u8 pad[287]; u8 slot; };
 /*TARGET 00148a68*/
 // Put o into the first free slot at or after its preferred index; bump the owner's count.
 void octdrawfile_slot_table_add(DkOctDrawFile* owner, Obj148* o) asm("octdrawfile_slot_table_add");
 // Put o into the first free slot at or after its preferred index; bump the owner's count.
 void octdrawfile_slot_table_add(DkOctDrawFile* owner, Obj148* o) {
-    u32* t = D_003a99f0;
+    u32* t = dk_octdrawfile_slot_table;
     u32 i = o->slot;
     while (t[i]) i++;
     t[i] = (u32)o;
@@ -1126,7 +1126,7 @@ namespace n00148ac0 {
 void octdrawfile_slot_table_draw(u8* octDrawFile) asm("_Z27octdrawfile_slot_table_drawPh");
 void octdrawfile_slot_table_draw(u8* octDrawFile) {
     s32 s0 = 0;
-    u32* s2 = D_003a99f0;
+    u32* s2 = dk_octdrawfile_slot_table;
     s32 table_count = ((DkOctDrawFile*)octDrawFile)->table_count;
 
     while (s0 < 256) {

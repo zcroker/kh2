@@ -1,13 +1,15 @@
 /*
- * System overview: Functions of Ti::MGOarashiBalloon, Ti::ACTION_PO_OARASHI_TORNADO_S,
- *   Ti::MGOarashiPo.
- * Functions: Ti::ACTION_PO_OARASHI_TORNADO_S::calc_movement, Ti::ACTION_PO_OARASHI::calc_movement,
- *   Ti::MGOarashiBalloon::dtor_delete, Ti::MGOarashiPo::_OVR_exec_damage, Ti::MGOarashiPo::combine,
- *   Ti::MGOarashiPo::separate, Ti::MGObj::VTABLE_MGOarashiPo::correct_draw_matrix,
- *   Ti::Path::search_near_point_from_pre_point_nocycle,
- *   YS::OBJ::VTABLE_MGOarashiBalloon::initialize, Ti::MGOarashiBalloon::dtor and 14 more.
- * Uses: YS::OBJ, Ti::MGOarashiPlayer, Ti::MGOarashi, Ti::MGObj, Ti::IntervalVoice,
- *   obj_init_field1416_bit800, dk_vsync_func_frame_time, fabsf, ti_mg_oarashi_balloon_vtable.
+ * System overview: the Pooh "Oarashi" (windstorm) minigame objects in the 100 Acre Wood
+ *   (Ti::MGOarashiPo, Ti::MGOarashiBalloon and the Pooh tornado actions).
+ * What it does in the game: Sora carries Pooh through the windstorm; Pooh can be separated from the
+ *   player when damaged and joined again, balloons and honey pots are minigame objects, and the
+ *   tornado actions move Pooh and stop the player for a while.
+ * Main functions: Ti__MGOarashiPo__combine/separate/_OVR_exec_damage, the MGOarashiBalloon
+ *   constructors and destructors, Ti__ACTION_PO_OARASHI__calc_movement,
+ *   Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement/control, the timed action, func_002d6f28 (honey
+ *   pot object).
+ * Globals: ti_mini_game_current, ys_player, ti_mg_oarashi_balloon_vtable, dk_vsync_func_frame_time.
+ * Connections: the Ti minigame base and the YS action system.
  * Struct layouts: src/anon/unit_002d62d0_structs.hpp.
  */
 // Linked unit: Ti::MGHachimitsu minigame (honey hunt: gophers, balloons, player). Built from the old per-function sources;

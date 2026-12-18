@@ -1,10 +1,15 @@
 /*
- * System overview: Functions of Tz::HBTE, Tz::TTPT.
- * Functions: Tz::HBTE::Control, Tz::HBTE::CreateNewMark, Tz::HBTE::CtrlSel, Tz::HBTE::CtrlTop,
- *   Tz::HBTE::Draw, Tz::HBTE::DrawSelector, Tz::HBTE::LoopAll, Tz::HBTE::SetupSel, Tz::TTPT::Init,
- *   hbte_pop_cursor_pos and 7 more.
- * Uses: Tz::Select, Tz::MenuCursor, Tz::MenuBase, Tz::SmHelpMsg, MENU, dk_obj2d_is_registered,
- *   dk_obj2d_heap, dk_obj2d_vtable, dk_sprite_message_vtable.
+ * System overview: two world-specific pause menus, HBTE and TTPT (Tz:: menu classes; probably
+ *   Hollow Bastion and Twilight Town special menus, guessed from the prefixes).
+ * What it does in the game: HBTE is a menu with a top page and a two-option select page; it moves
+ *   the cursor, runs and closes its layouts, shows item info and help text, and shows "new" marks on
+ *   top entries until they have been seen. TTPT is a smaller menu of the same kind.
+ * Main functions: Tz__HBTE__Control/CtrlTop/CtrlSel (control per page), SetupSel, LoopAll,
+ *   Draw/DrawSelector, CreateNewMark and hbte_mark_current_seen, hbte_push/pop_cursor_pos,
+ *   Tz__TTPT__Init and its free function.
+ * Globals: hbte_sel, hbte_top_sel, hbte_layout, hbte_item_info_layout, hbte_help_msg and the
+ *   new-item mask.
+ * Connections: the Tz layout, select list and message (help text) classes shared by the menus.
  */
 // Linked unit 0x0024ba58-0x0024cda8.
 #include "../common/types.h"

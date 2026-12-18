@@ -33,11 +33,11 @@ namespace n001d9d00 {
 
 u32 YS__DATABUFF__Read(u32) asm("YS__DATABUFF__Read");
 extern u32 D_003528fc asm("D_003528fc");
-extern u32 D_01d5baa8 asm("D_01d5baa8");
+extern u32 ys_jigsaw_table asm("ys_jigsaw_table");
 /*TARGET 001d9d00*/
 void YS__JIGSAW__Init(void) asm("YS__JIGSAW__Init");
 void YS__JIGSAW__Init(void) {
-    D_01d5baa8 = YS__DATABUFF__Read(D_003528fc);
+    ys_jigsaw_table = YS__DATABUFF__Read(D_003528fc);
 }
 }  // namespace n001d9d00
 
@@ -103,14 +103,14 @@ end:
 namespace n001d9dd0 {
 struct W1759Entry { u8 pad[4]; u8 a, b, c; u8 pad2[3]; };
 struct W1759Table { u32 x0; s32 n; W1759Entry e[1]; };
-extern W1759Table* D_01d5baa8 asm("D_01d5baa8");
+extern W1759Table* ys_jigsaw_table asm("ys_jigsaw_table");
 // Returns the jigsaw table entry that matches the three keys, or 0.
 /*TARGET 001d9dd0*/
 W1759Entry* YS__JIGSAW__GetTable(s32 a, s32 b, s32 c) asm("YS__JIGSAW__GetTable");
 W1759Entry* YS__JIGSAW__GetTable(s32 a, s32 b, s32 c) {
     s32 i = 0;
-    W1759Entry* e = D_01d5baa8->e;
-    while (i < D_01d5baa8->n) {
+    W1759Entry* e = ys_jigsaw_table->e;
+    while (i < ys_jigsaw_table->n) {
         if (e->a == a && e->b == b && e->c == c) return e;
         i++;
         e++;
@@ -121,7 +121,7 @@ W1759Entry* YS__JIGSAW__GetTable(s32 a, s32 b, s32 c) {
 
 // 001d9e30 (was src/anon/batch_w31.cpp)
 namespace n001d9e30 {
-extern u8* D_01d5baa8 asm("D_01d5baa8");
+extern u8* ys_jigsaw_table asm("ys_jigsaw_table");
 /*TARGET 001d9e30*/
 // 0x001ca448: definition moved into src/anon/unit_001ca148.cpp
 
@@ -131,9 +131,9 @@ u8* YS__JIGSAW__Each(u8* e) asm("YS__JIGSAW__Each");
 
 // Next 10-byte entry after e (or the first when e is null); null past the end.
 u8* YS__JIGSAW__Each(u8* e) {  // record_range_check_or_first
-    if (e == 0) return D_01d5baa8 + 8;
+    if (e == 0) return ys_jigsaw_table + 8;
     e += 10;
-    u8* t = D_01d5baa8;
+    u8* t = ys_jigsaw_table;
     return e < t + ((YsJigsawTable1d9*)t)->count * 10 + 8 ? e : 0;
 }
 }  // namespace n001d9e30

@@ -62,7 +62,7 @@ struct Img11f7a8 { u8 pad0[0x20]; u64 bitbltbuf; };
 struct TGrp11f7a8 { u8 pad0[0x70]; u64 tex0; u8 pad78[8]; u64 clamp; };
 #define TXH(t) ((TexHdr11f7a8*)(t))
 struct Grp11f7a8 { s32 n; s32 off; };
-extern Grp11f7a8 D_003a99f0[] asm("D_003a99f0");
+extern Grp11f7a8 dk_octdrawfile_slot_table[] asm("dk_octdrawfile_slot_table");
 s32 func_0010ae90(void) asm("kn__VU1Draw__getContext");
 s32 func_001344f8(void) asm("_Z25kn__Vif1__getPacketBufferjjjj");
 void func_00109360(s32, s32) asm("draw_bind_texture");
@@ -147,16 +147,16 @@ s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a
         tb = tx + TXH(tx)->imgOfs;
         if (func_00109788(dc, tb)) func_00109708(dc);
         i = 0;
-        func_00133078(a5, D_003a99f0, 0xF000, m->nGrp, func_00132018(tx));
+        func_00133078(a5, dk_octdrawfile_slot_table, 0xF000, m->nGrp, func_00132018(tx));
         for (; i < TXH(tx)->nImg; i++) {
             s32 isz = 0x90;
-            s32 n = D_003a99f0[i].n;
+            s32 n = dk_octdrawfile_slot_table[i].n;
             { s32 k = (tx + TXH(tx)->mapOfs)[i] * isz; k += 0x90; tb = tx + (TXH(tx)->imgOfs + k); }
-            s32* e = n ? (s32*)((u8*)D_003a99f0 + D_003a99f0[i].off) : 0;
+            s32* e = n ? (s32*)((u8*)dk_octdrawfile_slot_table + dk_octdrawfile_slot_table[i].off) : 0;
             if (e && n > 0) {
                 s32 o = i * 0xA0;
                 u64 mpsm = 0x3f00000ULL;
-                Grp11f7a8* gp = &D_003a99f0[i];
+                Grp11f7a8* gp = &dk_octdrawfile_slot_table[i];
                 do {
                     s32 h = *e;
                     if (func_00132d90(h, 0)) {
@@ -250,9 +250,9 @@ s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a
             Part11f7a8* p = &((Part11f7a8*)(i * sizeof(Part11f7a8) + (u32)m))[2];
             u8* tb2; { s32 k = ((tx + TXH(tx)->mapOfs)[p->grp] + 1) * 0x90; tb2 = tx + (TXH(tx)->imgOfs + k); }
             s64 c0 = func_00109788(dc, tb2) != 0; s32 chg = c0;
-            Grp11f7a8* g = &D_003a99f0[p->grp];
+            Grp11f7a8* g = &dk_octdrawfile_slot_table[p->grp];
             s32 n = g->n;
-            s32* e = n ? (s32*)((u8*)D_003a99f0 + g->off) : 0;
+            s32* e = n ? (s32*)((u8*)dk_octdrawfile_slot_table + g->off) : 0;
             if (e && n > 0) {
                 chg = 1;
                 do {

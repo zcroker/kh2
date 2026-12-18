@@ -43,7 +43,7 @@ GumiBattleMode gumi_battle_mode;
 u32 gumi_battle_ovl_allocator = 0;           // overlay memory allocator
 PauseParam* pause_param = 0;   // pause parameters
 u32 gumi_battle_stage_no = 0;
-u32 D_0032ba80 = 1;
+u32 gumibattle_mode_value = 1;
 s32 D_0032ba84 = 1;
 u8 D_0032ba88 = 0;
 
@@ -163,7 +163,7 @@ GumiBattleMode* getGumiBattleMode() {
 extern "C" {
 
 u32 getGumiBattleStageNo(void) { return gumi_battle_stage_no; }
-u32 func_001041b0(void) { return D_0032ba80; }
+u32 func_001041b0(void) { return gumibattle_mode_value; }
 
 // One-shot latch: returns the flag, setting it to 1 the first time.
 s32 gumibattle_get_mode_latched(void) {
@@ -177,7 +177,7 @@ s32 gumibattle_get_mode_latched(void) {
 
 u8 func_001041e0(void) { return D_0032ba88; }
 void setGumiBattleStageNo(u32 a) { gumi_battle_stage_no = a; }
-void gumibattle_set_mode_value(u32 a) { D_0032ba80 = a; }
+void gumibattle_set_mode_value(u32 a) { gumibattle_mode_value = a; }
 
 // Gummi battle: sets the mode (at least 1) and passes the matching value on.
 void func_00104210(s32 requested) {

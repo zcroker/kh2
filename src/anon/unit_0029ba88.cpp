@@ -1,11 +1,12 @@
 /*
- * System overview: Functions of Tz::JmDic.
- * Functions: Tz::JmDic::CtrlCharaInfo, Tz::JmDic::CtrlCharaSel, Tz::JmDic::CtrlZoom,
- *   Tz::JmDic::GetCharaIdx, Tz::JmDic::GetCur2World, Tz::JmDic::MovePage,
- *   Tz::JmDic::SetupDiagramCharaInfo, Tz::JmDic::SetupZoom, jmdic_build_world_mask,
- *   jmdic_on_select_change and 1 more.
- * Uses: Tz::JmDic, Tz::Jiminy, Tz::Select, Tz::JmCollection, Tz::JmDiagram, global_zero_4dwords,
- *   glow_menu_create, jiminy_item_image, jiminy_item_seq.
+ * System overview: the Journal character dictionary pages (Tz::JmDic).
+ * What it does in the game: in Jiminy's Journal, the Characters section lists characters per world;
+ *   this file sets up the character info and diagram pages, runs the per-frame control and the zoomed
+ *   character view, maps list positions to unlocked worlds, and moves between pages.
+ * Main functions: jmdic_setup_chara_info_page, Tz__JmDic__CtrlCharaInfo/CtrlZoom,
+ *   SetupDiagramCharaInfo, GetCur2World, MovePage, jmdic_on_select_change.
+ * Globals: jiminy_list_sel, jiminy_item_seq, jiminy_item_image, jiminy_layout, tz_menu_priority.
+ * Connections: the rest of the Journal menu and the Tz layout, list and image classes.
  */
 // Linked unit 0x0029ba88-0x0029cdf8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

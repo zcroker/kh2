@@ -1,12 +1,13 @@
 /*
- * System overview: YS::ITEMPIC loader task.
- * Classes: YS::ITEMPIC (7), YS::ACTION_HOP (2), YS::ZAKO (2), YS::OBJ (1), YS::ZAKO::_OVR (1).
- * Functions: YS::ACTION_HOP::calc_movement, YS::ACTION_HOP::start, YS::ITEMPIC::CanGetImageData,
- *   YS::ITEMPIC::FreeImageData, YS::ITEMPIC::GetImageData, YS::ITEMPIC::Init,
- *   YS::ITEMPIC::ReadImage, YS::ITEMPIC::ReadImageThread, YS::OBJ::prepare_hop, YS::ZAKO::ZAKO and
- *   16 more.
- * Uses: YS::ACTION_JUMP, YS::OBJ, TASK_MANAGER, YS::BTLOBJ, YS::ENEMYBASE,
- *   dk_vsync_func_frame_time, list_unlink_off24, sprintf, ys_path_buffer_list.
+ * System overview: common enemies (YS::ZAKO), path buffers and item pictures (YS::ITEMPIC).
+ * What it does in the game: the zako class is the base of the ordinary enemies (Heartless,
+ *   Nobodies); its death handler sends a signal and drops prizes; path buffers are ring buffers of
+ *   points that objects follow from waypoint to waypoint, built from unit paths.
+ * Main functions: the YS::ZAKO constructors, YS__ZAKO___OVR__dead, the prize drop (func_001b1e00);
+ *   path_buffer_ctor/push/free_all, path_next_waypoint, path_buffer_from_unit;
+ *   YS__ITEMPIC__static_init_destruct.
+ * Globals: ys_zako_vtable, the path buffer list, str_itempic_imd_fmt, ys_itempic_image_buf.
+ * Connections: the YS enemy base and the prize (HP/MP/munny orb) objects.
  */
 #include "../common/types.h"
 #include <stddef.h>

@@ -17,19 +17,19 @@
 // (children.head .. children.tail through next), each child points back to its parent.
 struct MenuWidget;
 struct MenuWidgetList {
-    MenuWidget* head;         // 0x00
-    MenuWidget* tail;         // 0x04
+    MenuWidget* head;         // 0x00 first child, 0 = no children
+    MenuWidget* tail;         // 0x04 last child (append point)
 };
 
 struct MenuWidget {
-    void* vtbl;               // 0x00
-    u32 flags;                // 0x04
-    MenuWidgetList children;  // 0x08
-    s32 x;                    // 0x10
-    s32 y;                    // 0x14
-    u8 col[4];                // 0x18
-    MenuWidget* parent;       // 0x1c
-    MenuWidget* next;         // 0x20
+    void* vtbl;               // 0x00 vtable pointer
+    u32 flags;                // 0x04 bit 0 and bit 1: widget hidden (drawAll skips it)
+    MenuWidgetList children;  // 0x08 child widget list
+    s32 x;                    // 0x10 x offset relative to the parent (added up in drawAll)
+    s32 y;                    // 0x14 y offset relative to the parent
+    u8 col[4];                // 0x18 RGBA colour, multiplied into the parent colour in drawAll
+    MenuWidget* parent;       // 0x1c parent widget, 0 for the root
+    MenuWidget* next;         // 0x20 next sibling in the parent's children list
 };
 U2ECDB0_CHECK(MenuWidget, flags, 0x4);
 U2ECDB0_CHECK(MenuWidget, children, 0x8);
@@ -88,7 +88,7 @@ U2ECDB0_CHECK(Effect2ed508, field_78, 0x78);
 
 // object returned by menu__Mode__get
 struct MenuMode {
-    void* vtbl;               // 0x00
+    void* vtbl;               // 0x00 vtable pointer
     u32 field_4;              // 0x04
     u8 pad_0x8[0x14];
     u32 field_1c;             // 0x1c

@@ -18,7 +18,7 @@
 
 // 0x38-byte element (final vtable ys_mission_count_vtable) with a word at +0x30.
 struct Mission38_320 {
-    YsMission2D base;
+    YsMission2D base;  // YS::MISSION 2D counter base part
     u8 pad_0x2c[4];
     u32 field_30;
     u8 pad_0x34[4];
@@ -78,9 +78,9 @@ CHECK_OFS_320(MissionObj320, sub_2e4, 0x2e4);
 // Object with vtable ys_party_vtable (derived from the ys_btlobj_vtable / ys_stdobj_vtable object): a second vtable
 // word at +2824 (YS::VOICE base, freed by YS__VOICE__dtor_base), members at +2568 and +2640.
 struct Obj34e8b8_320 {
-    u32 vt;
+    u32 vt;  // vtable word of the object
     u8 pad_0x4[2820];
-    u32 sub_vt;                 // +0xb08
+    u32 sub_vt;                 // +0xb08 vtable word of the YS::VOICE member at 0xb08
 };
 CHECK_OFS_320(Obj34e8b8_320, sub_vt, 0xb08);
 
@@ -88,8 +88,8 @@ CHECK_OFS_320(Obj34e8b8_320, sub_vt, 0xb08);
 struct Ent8_320 { u16 id; u16 _2; u32 _4; };
 struct Table8_320 {
     u32 field_0;
-    s32 count;
-    Ent8_320 ents[1];
+    s32 count;  // number of 8-byte entries
+    Ent8_320 ents[1];  // 8-byte entries (count of them)
 };
 CHECK_OFS_320(Table8_320, count, 4);
 CHECK_OFS_320(Table8_320, ents, 8);
@@ -97,18 +97,18 @@ CHECK_OFS_320(Table8_320, ents, 8);
 // Node of an intrusive list whose "next" word sits at byte offset O (LIST<T>::Remove instances).
 template <int O> struct Link320 {
     u8 pad[O];
-    u32 next;
+    u32 next;  // next node address
 };
 typedef char check320_Link320_80_next[(offsetof(Link320<80>, next) == 80) ? 1 : -1];
 
 // A halfword at +0 (cleared by zero_halfword).
 struct Half320 {
-    u16 value;
+    u16 value;  // the halfword, cleared to 0 by zero_halfword
 };
 
 // Any object whose vtable word at +0 is stored as a pointer.
 struct VObjP320 {
-    void* vt;
+    void* vt;  // vtable pointer
 };
 
 #endif

@@ -1,13 +1,15 @@
 /*
- * System overview: Pad and IOP module start-up (0x167358-0x168218): IRX loading from cdrom0:, the
- *   two DualShock2 pad slots (0x34d3c0, 384 B each) with their button-mapping filters (0x34d6c0, 96
- *   B each), the mapping-table stack and the (and more).
- * Classes: YS::PAD (1), YS::HARDPAD (1).
- * Functions: YS::PAD::clear, pad_ports_send_tag_all, sif_load_module_from_path, iop_load_module,
- *   iop_reboot_and_load_modules, pad_system_init, pad_alarm_update, pad_set_repeat_timing,
- *   pad_update_button_state, pad_port_init and 24 more.
- * Uses: YS::HARDPAD, YS::PAD, zero_one_word, cdvd_scmd34_call, dk_vsync_func_frame_time,
- *   iop_load_module.
+ * System overview: IOP module loading and game pad input (YS::PAD, YS::HARDPAD).
+ * What it does in the game: at boot, reboots the IOP and loads the IRX driver modules from the disc
+ *   or from memory (and can unload them); every frame, reads both controllers, applies the button map
+ *   (with region-dependent button swaps), normalises the analog sticks, and keeps pressed, released
+ *   and auto-repeat button states for the two logical pads the game reads.
+ * Main functions: func_001672c8 / sif_load_module_from_path (module load), func_00167468 (unload),
+ *   iop_reboot_and_load_modules; YS__PAD__clear, pad_update_button_state, pad_read_port,
+ *   pad_remap_port, pad_update_logical, YS__HARDPAD__get_stick_value, pad_set_button_map,
+ *   pad_unlock_all.
+ * Globals: pad_ports and pad_ports_logical, str_cdrom0_root, ys_cd_callback_buffer.
+ * Connections: the sceSif/sceCd/scePad libraries from the SDK.
  */
 #include "../common/types.h"
 
@@ -60,10 +62,10 @@ s32 D_0034d780 = 0;
 
 // ---- file statics (.bss 0x4f4250) ----
 static u8 s_cdCbBuf[0x1000] asm("ys_cd_callback_buffer") __attribute__((used));
-static s32 s_tableIdx asm("D_004f5250") __attribute__((used));
+static s32 s_tableIdx asm("ys_pad_button_map_index") __attribute__((used));
 static u32 s_tableStack[4] asm("D_004f5258") __attribute__((used));
 static f32 s_deadZone asm("D_004f5268") __attribute__((used, aligned(4)));
-static f32 s_repeatDelay asm("D_004f526c") __attribute__((used, aligned(4)));
+static f32 s_repeatDelay asm("ys_pad_repeat_delay") __attribute__((used, aligned(4)));
 static f32 s_repeatRate asm("D_004f5270") __attribute__((used, aligned(4)));
 
 // 001672c8: first function of this file (buffer alloc + SIF DMA + free), never written before
@@ -208,12 +210,12 @@ u32 pad_alarm_update(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00167638 (src/anon/batch_w3.cpp)
 namespace p6 {
 extern f32 D_004f5268 asm("D_004f5268");
-extern f32 D_004f526c asm("D_004f526c");
+extern f32 ys_pad_repeat_delay asm("ys_pad_repeat_delay");
 extern f32 D_004f5270 asm("D_004f5270");
 // Sets the pad key repeat timing.
 void pad_set_repeat_timing(f32 x, f32 y, f32 z) {
     D_004f5268 = x;
-    D_004f526c = y;
+    ys_pad_repeat_delay = y;
     D_004f5270 = z;
 }
 }  // namespace p6
@@ -237,7 +239,7 @@ void YS__PAD__clear(u32 a, u64 m, u32, u32) {
 // 001676b0 (src/anon/sweep_001676b0_nsa.cpp)
 namespace p8 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern f32 D_004f526c asm("D_004f526c");
+extern f32 ys_pad_repeat_delay asm("ys_pad_repeat_delay");
 extern f32 D_004f5270 asm("D_004f5270");
 typedef struct S2 { s64 cur, trg, rel, rep; u8 pad[0x20]; f32 t; } S2;
 // Updates pad button state: pressed, released and auto-repeat with initial and repeat
@@ -249,7 +251,7 @@ void pad_update_button_state(S2* p, s64 v) {
     p->cur = v;
     p->trg = x & v;
     p->rel = x & ~v;
-    if (p->trg) { p->t = D_004f526c; p->rep = p->trg; return; }
+    if (p->trg) { p->t = ys_pad_repeat_delay; p->rep = p->trg; return; }
     if (v) {
         p->t -= dk_vsync_func_frame_time;
         if (p->t <= 0.0f) { p->t = D_004f5270; p->rep = v; }
@@ -656,13 +658,13 @@ struct S167a { u8 pad[68]; void* p; u8 pad2[24]; };
 struct S167b { u8 pad[384]; };
 extern S167a pad_ports_logical[] asm("pad_ports_logical");
 extern S167b pad_ports[] asm("pad_ports");
-extern s32 D_004f5250 asm("D_004f5250");
+extern s32 ys_pad_button_map_index asm("ys_pad_button_map_index");
 extern u32 D_0034d780 asm("D_0034d780");
 void pad_set_button_map(int) asm("pad_set_button_map");
 // Links each logical pad to its real port, resets the pad state and loads the default button map.
 void pad_init_logical(void) {
     for (int i = 0; i < 2; i++) pad_ports_logical[i].p = &pad_ports[i];
-    D_004f5250 = -1;
+    ys_pad_button_map_index = -1;
     D_0034d780 = 0;
     pad_set_button_map(0);
 }
@@ -815,7 +817,7 @@ void YS__PAD__clear(void*, s32) asm("YS__PAD__clear");
 extern u32 ys_pad_button_map_sets[] asm("ys_pad_button_map_sets");
 extern u32 D_0034d7ac asm("D_0034d7ac");
 extern u8 pad_ports_logical[] asm("pad_ports_logical");
-extern s32 D_004f5250 asm("D_004f5250");
+extern s32 ys_pad_button_map_index asm("ys_pad_button_map_index");
 // Switches the pad button map to layout `idx` and clears both logical pads.
 void pad_set_button_map(s32 idx) {
     D_0034d7ac = ys_pad_button_map_sets[idx];
@@ -825,26 +827,26 @@ void pad_set_button_map(s32 idx) {
         YS__PAD__clear(p, 255);
         p += 96;
     } while ((s32)p < (s32)end);
-    D_004f5250 = idx;
+    ys_pad_button_map_index = idx;
 }
 }  // namespace p28
 
 // 00167fb8 (never written): current mapping-table index.
 namespace p29 {
-extern s32 D_004f5250 asm("D_004f5250");
+extern s32 ys_pad_button_map_index asm("ys_pad_button_map_index");
 s32 func_00167fb8(void) {
-    return D_004f5250;
+    return ys_pad_button_map_index;
 }
 }  // namespace p29
 
 // 00167fc8 (src/anon/batch_w17.cpp)
 namespace p30 {
-extern u32 D_004f5250 asm("D_004f5250");
+extern u32 ys_pad_button_map_index asm("ys_pad_button_map_index");
 extern u32 D_004f5258[] asm("D_004f5258");
 extern s32 D_0034d780 asm("D_0034d780");
 void pad_set_button_map(void) asm("pad_set_button_map");
 void pad_push_button_map(void) {
-    D_004f5258[D_0034d780++] = D_004f5250;
+    D_004f5258[D_0034d780++] = ys_pad_button_map_index;
     pad_set_button_map();
 }
 }  // namespace p30

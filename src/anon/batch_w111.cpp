@@ -73,7 +73,7 @@ static inline void VScale(void* v, f32 k) {
 }
 extern "C" {
 extern Mtx11 D_00347af0;
-extern Mtx11 D_00347b30;
+extern Mtx11 kn_model_work_matrix;
 void func_0011d440(void);
 void fmatrix_set_identity(Mtx11*);
 typedef void (*Fn11a)(VObj11*, u8*, Mtx11*, u32, u32, f32);

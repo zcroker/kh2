@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of Tz::LMMU, Tz::CANA.
- * Functions: Tz::CANA::Init, Tz::LMMU::Control, Tz::LMMU::CreateNewMark, Tz::LMMU::CtrlTop,
- *   Tz::LMMU::Draw, Tz::LMMU::DrawSelector, Tz::LMMU::LoopAll, Tz::LMMU::SetupSel,
- *   Tz::LMMU::CtrlSel, lmmu_clear_select_items and 6 more.
- * Uses: Tz::Select, Tz::MenuCursor, Tz::MenuBase, YS::MENUFLAG, MENU, dk_obj2d_is_registered,
- *   cana_layout, cana_msg_cursor, cana_sel.
+ * System overview: two world-specific pause menus, LMMU and CANA (Tz:: menu classes; the comments
+ *   link LMMU to Atlantica, probably the song/learn menu there).
+ * What it does in the game: LMMU has a top page and a two-option select page; it moves the cursor,
+ *   runs and closes its layouts, shows item info and help text, and shows "new" marks on top entries
+ *   until seen. CANA is a smaller pause menu of the same kind (init and free only here).
+ * Main functions: Tz__LMMU__Control/CtrlTop and lmmu_ctrl_sel, SetupSel, LoopAll, Draw,
+ *   CreateNewMark and lmmu_mark_current_seen, lmmu_leave_all; Tz__CANA__Init and its free function.
+ * Globals: lmmu_sel, lmmu_top_sel, lmmu_layout, lmmu_item_info_layout, lmmu_help_msg.
+ * Connections: built the same way as the HBTE/TTPT menus (unit_0024ba58.cpp) on the Tz layout,
+ *   select list and message classes.
  */
 // Linked unit 0x0024fbd0-0x00250fb8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

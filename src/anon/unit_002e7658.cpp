@@ -47,7 +47,8 @@ State2e76c8::State2e76c8() {
     init();
 }
 
-// Initialises a state block (clears its fields).
+// Resets a state block: sets bytes 0, 139 and 140 to 1 and clears bytes 1, 2 and 138, the two
+// 16-byte tables at 154 and 170, and the 128 bytes from 186.
 void State2e76c8::init() {
     u8* p = (u8*)this;
     p[0] = 1;
@@ -100,7 +101,7 @@ void Work2e7738::init() {
     memset(y, 0, sizeof(y));
 }
 
-// Returns axis block i of the work area when it is active, else 0.
+// Returns block `i` (1808 bytes each) of the work area when the work is active, else 0.
 u8* Work2e7738::getX(s32 i) {
     u8* r = 0;
     u8* base = x[0];

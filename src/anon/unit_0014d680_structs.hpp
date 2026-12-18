@@ -15,20 +15,20 @@
 #define U14D680_SIZE(T, n) typedef char check_size_##T[(sizeof(T) == (n)) ? 1 : -1]
 
 struct DrawBuf {
-    u32 fbp;            // 0x00
-    u16 w;              // 0x04
-    u16 h;              // 0x06
-    u16 psm;            // 0x08
+    u32 fbp;            // 0x00 frame buffer base pointer (GS)
+    u16 w;              // 0x04 width in pixels
+    u16 h;              // 0x06 height in pixels
+    u16 psm;            // 0x08 GS pixel storage mode
     u8 pad_a[6];
     u8 env_pk[0x80];    // 0x10, draw-environment packet (sent by drawbuf_send)
     u8 clear_pk[0x28];  // 0x90, clear packet (sent when clear_on == 1)
     u64 field_b8;       // 0xb8, built from clear_r/g/b by drawbuf_send
     u8 pad_c0[0x110];
-    u32 zbp;            // 0x1d0
-    u16 zpsm;           // 0x1d4
-    u8 clear_r;         // 0x1d6
-    u8 clear_g;         // 0x1d7
-    u8 clear_b;         // 0x1d8
+    u32 zbp;            // 0x1d0 Z buffer base pointer (GS)
+    u16 zpsm;           // 0x1d4 Z buffer pixel storage mode
+    u8 clear_r;         // 0x1d6 clear colour red (0..255)
+    u8 clear_g;         // 0x1d7 clear colour green (0..255)
+    u8 clear_b;         // 0x1d8 clear colour blue (0..255)
     u8 clear_on;        // 0x1d9, 1 = build and send the clear packet
     u8 pad_1da[6];
 };

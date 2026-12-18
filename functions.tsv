@@ -6372,7 +6372,7 @@ D_0036c278	0036c278
 D_0036c554	0036c554
 D_0036ce98	0036ce98
 D_0036ce9c	0036ce9c
-D_0036d458	0036d458
+ys_item_form_to_item	0036d458
 ys_item_magic_to_item	0036d468
 D_0036d4d8	0036d4d8
 D_0036dad0	0036dad0
@@ -6435,7 +6435,7 @@ ys_status_lock_out_range	01c6196c
 D_01c61af4	01c61af4
 D_01c61af5	01c61af5
 D_01c62f98	01c62f98
-D_01c6cac0	01c6cac0
+ys_item_command_message_buffer	01c6cac0
 D_01c6cae0	01c6cae0
 D_01c6cba0	01c6cba0
 D_01c6cc10	01c6cc10

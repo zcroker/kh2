@@ -3526,8 +3526,8 @@ void ppp_send_fogcol(BD_VALUE* bd) { gs_send_fogcol(bd); }
 
 // 001e6648 (was src/anon/batch_w17.cpp)
 namespace n001e6648 {
-extern u32 D_01d9e6b4 asm("D_01d9e6b4");
-extern u8 D_01d9e6b0 asm("D_01d9e6b0");
+extern u32 ppp_vif1_last_kick_packet asm("ppp_vif1_last_kick_packet");
+extern u8 ppp_spr_buffer_select asm("ppp_spr_buffer_select");
 void ppp_vram_restore(void) asm("ppp_vram_restore");
 void ppp_send_fogcol(void) asm("ppp_send_fogcol");
 void func_0021c9b0(void) asm("func_0021c9b0");
@@ -3538,8 +3538,8 @@ void pppInitDraw(void) {
     ppp_vram_restore();
     ppp_send_fogcol();
     func_0021c9b0();
-    D_01d9e6b4 = 0;
-    D_01d9e6b0 = 0;
+    ppp_vif1_last_kick_packet = 0;
+    ppp_spr_buffer_select = 0;
 }
 }  // namespace n001e6648
 
@@ -4183,7 +4183,7 @@ namespace n001e72a8 {
 // 0x001b5460: definition moved into src/anon/unit_001b2780.cpp
 
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
-extern u32 D_01d9e6b4 asm("D_01d9e6b4");
+extern u32 ppp_vif1_last_kick_packet asm("ppp_vif1_last_kick_packet");
 static inline s32 PathBusy1e7(void) {
     u32 m = *(volatile u32*)0x10009000 & 0x100;
     s32 r = m != 0;
@@ -4200,12 +4200,12 @@ void vif1_dma_kick_if_new(u32 addr) asm("vif1_dma_kick_if_new");
 // Kicks a GIF PATH3 transfer of the given packet once all paths are idle (skips if already sent).
 void vif1_dma_kick_if_new(u32 addr) {
     sceGsSyncPath(0, 0);
-    if (D_01d9e6b4 != addr) {
+    if (ppp_vif1_last_kick_packet != addr) {
         while (PathBusy1e7()) {}
         *(u32*)0x10009020 = 0;
         *(u32*)0x10009030 = addr;
         *(u32*)0x1000e010 = 2;
-        D_01d9e6b4 = addr;
+        ppp_vif1_last_kick_packet = addr;
         *(u32*)0x10009000 = 325;
     } else {
         while (PathBusy1e7()) {}

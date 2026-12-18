@@ -1,11 +1,12 @@
 /*
- * System overview: 0x284088 was whole asm.
- * Classes: Tz::Ending (7).
- * Functions: Tz::Ending::Control, Tz::Ending::LeaveAll, Tz::Ending::LoopAll, Tz::Ending::Setup,
- *   Tz::Ending::SoundBufferFree, Tz::Ending::SoundSetup, Tz::Ending::isExistAll,
- *   ending_leave_all_if_exist, func_00284738, func_00284088 and 2 more.
- * Uses: Tz::Ending, Tz::Select, YS::MESSAGE, MENU, TASK_MANAGER, dk_obj2d_heap,
- *   dk_obj2d_is_registered, dk_obj2d_vtable, dk_sprite_message_vtable.
+ * System overview: the ending screen (Tz::Ending).
+ * What it does in the game: after the credits, shows the ending window with its layout, title, icon
+ *   and message text, streams its sound, keeps the parts on their loop animations and then opens one
+ *   of two follow-up windows.
+ * Main functions: the ending start (func_00284088) and thread (func_00284738), Tz__Ending__Setup/
+ *   SoundSetup/SoundBufferFree/Control/LoopAll/LeaveAll, ending_leave_all_if_exist.
+ * Globals: ending_layout and the ending work, dk_obj2d_heap, the sprite and sprite message vtables.
+ * Connections: the sound stream functions and the Tz layout classes.
  */
 // Linked unit 0x00284088-0x00285070 (0x284088 was whole asm; one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

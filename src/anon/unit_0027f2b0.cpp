@@ -42,7 +42,7 @@ struct HpVt { void* (*alloc)(Hp*, u32, u32); void (*free)(Hp*, void*); };
 struct Hp { HpVt* vt; };
 struct Sys { u8 pad[20]; Hp* heap; };
 struct Mm { u32 a; u32 b; };
-extern u8* D_0035f264 asm("D_0035f264");
+extern u8* gumi_pause_advice_work asm("gumi_pause_advice_work");
 extern void* gumi_pause_work asm("gumi_pause_work");
 extern u8* D_0035f25c asm("D_0035f25c");
 extern u8* D_0035f258 asm("D_0035f258");
@@ -136,7 +136,7 @@ void func_0027ee48(void) {
     CtorC(p + 24);
     CtorC(p + 460);
     CtorB1(p + 896);
-    D_0035f264 = p;
+    gumi_pause_advice_work = p;
     D_0035f268 = -1;
     TASK_MANAGER__create_thread(getMenuMode()->b, 0, 2000, func_0027f2f8, 4096);
 }
@@ -154,7 +154,7 @@ struct Sys { u8 pad[20]; Hp* heap; };
 struct Ob;
 typedef void (*ObFn)(Ob*);
 struct Ob { ObFn* vt; };
-extern u8* D_0035f264 asm("D_0035f264");
+extern u8* gumi_pause_advice_work asm("gumi_pause_advice_work");
 extern void* gumi_pause_work asm("gumi_pause_work");
 extern El* D_0035f25c asm("D_0035f25c");
 extern Ob* D_0035f258 asm("D_0035f258");
@@ -178,7 +178,7 @@ void func_002427c0(void) asm("func_002427c0");
 void func_0027f110(void) asm("func_0027f110");
 void func_0027f110(void) {
     clear_global_call6();
-    u8* p = D_0035f264;
+    u8* p = gumi_pause_advice_work;
     if (p) {
         u8* b = p + 24;
         dk__Sprite__dtor(p + 896);
@@ -188,7 +188,7 @@ void func_0027f110(void) {
         dk__Obj2D__dtor_base(b);
         YI__IMAGE_FREEZE__dtor(p);
         func_00106420(p);
-        D_0035f264 = 0;
+        gumi_pause_advice_work = 0;
     }
     if (gumi_pause_work) { func_00106420(gumi_pause_work); gumi_pause_work = 0; }
     if (D_0035f25c) {
@@ -734,7 +734,7 @@ void Tz__GumiPause__GetAdviceInfo(void) {
 
 // 002800d0 (was src/tozawa/gumi_pause.cpp)
 namespace Tz { // method 002800d0
-extern u32 D_0035f264 asm("D_0035f264");
+extern u32 gumi_pause_advice_work asm("gumi_pause_advice_work");
 extern u32 gumi_pause_work asm("gumi_pause_work");
 extern u32 D_003740c0 asm("D_003740c0");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
@@ -745,7 +745,7 @@ void gumipause_fade_out_advice_gra() asm("gumipause_fade_out_advice_gra");
 // out the advice picture.
 /*TARGET 002800d0*/
 void GumiPause::UpdateAdvice() {
-    u32 s0 = D_0035f264;
+    u32 s0 = gumi_pause_advice_work;
     u32 r = YS__MESSAGE__Get(18694);
     s0 += 1304;
     s0 += func_00192c40(r, s0);
@@ -763,7 +763,7 @@ void GumiPause::UpdateAdvice() {
 
 // 00280148 (was src/anon/batch_w82.cpp)
 namespace n00280148 {
-extern u32 D_0035f264 asm("D_0035f264");
+extern u32 gumi_pause_advice_work asm("gumi_pause_advice_work");
 extern u32 gumi_game_over_layout asm("gumi_game_over_layout");
 void func_0028d980(u8*, s32, s32, s32, u32, s32, s32, s32, s32) asm("func_0028d980");
 void func_00139620(u8*) asm("func_00139620");
@@ -778,33 +778,33 @@ void Tz__GumiPause__CreateAdvice(void) asm("Tz__GumiPause__CreateAdvice");
 
 void Tz__GumiPause__CreateAdvice(void)
 {
-    u8* p = (u8*)D_0035f264 + 24;
+    u8* p = (u8*)gumi_pause_advice_work + 24;
     func_0028d980(p, 30045, 0, 0, gumi_game_over_layout, 7, 8, -1, 0);
     func_00139620(p);
     func_001395f8(p);
     ((DkSpriteMessage*)p)->align_type = 2;
     ((DkSpriteMessage*)p)->text = YS__MESSAGE__Get(18691);
-    p = (u8*)D_0035f264 + 460;
+    p = (u8*)gumi_pause_advice_work + 460;
     func_0028d980(p, 30046, 0, 0, gumi_game_over_layout, 10, 11, -1, 0);
-    wt82((u8*)D_0035f264 + 1304, 0, 8);
+    wt82((u8*)gumi_pause_advice_work + 1304, 0, 8);
     func_00139620(p);
     func_001395f8(p);
     ((DkSpriteMessage*)p)->align_type = 2;
-    ((DkSpriteMessage*)p)->text = D_0035f264 + 1304;
+    ((DkSpriteMessage*)p)->text = gumi_pause_advice_work + 1304;
 }
 }  // namespace n00280148
 
 // 00280240 (was src/anon/batch_w24.cpp)
 namespace n00280240 {
 void func_0028dac8(u8*, s32) asm("func_0028dac8");
-extern u8* D_0035f264 asm("D_0035f264");
+extern u8* gumi_pause_advice_work asm("gumi_pause_advice_work");
 // Fades out the three parts of the Gummi Ship pause advice window.
 /*TARGET 00280240*/
 void Tz__GumiPause__FadeOutAdvice(void) asm("Tz__GumiPause__FadeOutAdvice");
 void Tz__GumiPause__FadeOutAdvice(void) {
-    func_0028dac8(D_0035f264 + 24, 9);
-    func_0028dac8(D_0035f264 + 460, 12);
-    func_0028dac8(D_0035f264 + 896, 3);
+    func_0028dac8(gumi_pause_advice_work + 24, 9);
+    func_0028dac8(gumi_pause_advice_work + 460, 12);
+    func_0028dac8(gumi_pause_advice_work + 896, 3);
 }
 }  // namespace n00280240
 
@@ -814,11 +814,11 @@ namespace n00280290 {
 /*TARGET 00280290*/
 u32 Tz__GumiPause__isExistAdvice(void) asm("_Z28Tz__GumiPause__isExistAdvicev");
 u32 Tz__GumiPause__isExistAdvice(void) {
-    u32 v = dk_obj2d_is_registered(D_0035f264 + 24);
+    u32 v = dk_obj2d_is_registered(gumi_pause_advice_work + 24);
     if (v == 0) {
-        v = dk_obj2d_is_registered(D_0035f264 + 460);
+        v = dk_obj2d_is_registered(gumi_pause_advice_work + 460);
         if (v == 0) {
-            v = dk_obj2d_is_registered(D_0035f264 + 896);
+            v = dk_obj2d_is_registered(gumi_pause_advice_work + 896);
         }
     }
     return v;
@@ -831,16 +831,16 @@ namespace n002802e8 {
 /*TARGET 002802e8*/
 void Tz__GumiPause__LeaveAdvice(void) asm("_Z26Tz__GumiPause__LeaveAdvicev");
 void Tz__GumiPause__LeaveAdvice(void) {
-    if (dk_obj2d_is_registered(D_0035f264 + 24) != 0) {
-        func_00139510(D_0035f264 + 24);
+    if (dk_obj2d_is_registered(gumi_pause_advice_work + 24) != 0) {
+        func_00139510(gumi_pause_advice_work + 24);
     }
 
-    if (dk_obj2d_is_registered(D_0035f264 + 460) != 0) {
-        func_00139510(D_0035f264 + 460);
+    if (dk_obj2d_is_registered(gumi_pause_advice_work + 460) != 0) {
+        func_00139510(gumi_pause_advice_work + 460);
     }
 
-    if (dk_obj2d_is_registered(D_0035f264 + 896) != 0) {
-        func_00139510(D_0035f264 + 896);
+    if (dk_obj2d_is_registered(gumi_pause_advice_work + 896) != 0) {
+        func_00139510(gumi_pause_advice_work + 896);
     }
 }
 }  // namespace n002802e8
@@ -853,13 +853,13 @@ namespace n00280368 {
 u32 gumipause_is_advice_loop(void) asm("_Z24gumipause_is_advice_loopv");
 u32 gumipause_is_advice_loop(void) {
     u32 ok = 0;
-    if (dk_obj2d_is_registered(D_0035f264 + 24) != 0) {
-        ok = (((GpAdvice*)D_0035f264)->text[0].sprite.anim == 8);
+    if (dk_obj2d_is_registered(gumi_pause_advice_work + 24) != 0) {
+        ok = (((GpAdvice*)gumi_pause_advice_work)->text[0].sprite.anim == 8);
     }
 
     if (ok == 0) {
-        if (dk_obj2d_is_registered(D_0035f264 + 460) != 0) {
-            ok = (((GpAdvice*)D_0035f264)->text[1].sprite.anim == 11);
+        if (dk_obj2d_is_registered(gumi_pause_advice_work + 460) != 0) {
+            ok = (((GpAdvice*)gumi_pause_advice_work)->text[1].sprite.anim == 11);
         }
     }
     return ok;
@@ -869,7 +869,7 @@ u32 gumipause_is_advice_loop(void) {
 // 002803e0 (was src/anon/batch_w21.cpp)
 namespace n002803e0 {
 void func_0028da70(void*, s32) asm("func_0028da70");
-extern u8* D_0035f264 asm("D_0035f264");
+extern u8* gumi_pause_advice_work asm("gumi_pause_advice_work");
 /*TARGET 002803e0*/
 // 0x00263a58: definition moved into src/anon/unit_002632d0.cpp
 
@@ -877,8 +877,8 @@ void gumipause_set_advice_loop(void) asm("gumipause_set_advice_loop");
 // 0x00263a58: definition moved into src/anon/unit_002632d0.cpp
 
 void gumipause_set_advice_loop(void) {
-    func_0028da70(D_0035f264 + 24, 8);
-    func_0028da70(D_0035f264 + 460, 11);
+    func_0028da70(gumi_pause_advice_work + 24, 8);
+    func_0028da70(gumi_pause_advice_work + 460, 11);
 }
 }  // namespace n002803e0
 
@@ -968,7 +968,7 @@ void Tz__GumiPause__CreateAdviceGra(void) asm("Tz__GumiPause__CreateAdviceGra");
 struct State280 { s32 v; s8 pad[2]; s8 b6; s8 b7; };
 union StatePtr { State280* p; u8 c; };
 extern StatePtr gumi_pause_work asm("gumi_pause_work");
-extern u32 D_0035f264 asm("D_0035f264");
+extern u32 gumi_pause_advice_work asm("gumi_pause_advice_work");
 /*TARGET 00280528*/
 // 00280528
 void Tz__GumiPause__UpdateAdviceGra(void) asm("Tz__GumiPause__UpdateAdviceGra");
@@ -980,15 +980,15 @@ void Tz__GumiPause__UpdateAdviceGra(void)
     gumi_pause_work.p->b7 = -1;
     gumi_pause_work.p->v = func_002537c8(6);
     if (gumi_pause_work.p->b6 >= 0) return;
-    YI__IMAGE_FREEZE__free_images(D_0035f264);
-    func_00236a58(D_0035f264, gumi_pause_work.p->v, func_00103570());
+    YI__IMAGE_FREEZE__free_images(gumi_pause_advice_work);
+    func_00236a58(gumi_pause_advice_work, gumi_pause_work.p->v, func_00103570());
     Tz__GumiPause__CreateAdviceGra();
 }
 }  // namespace n00280528
 
 // 002805d0 (was src/anon/batch_wcx.cpp)
 namespace n002805d0 {
-extern u8* D_0035f264 asm("D_0035f264");
+extern u8* gumi_pause_advice_work asm("gumi_pause_advice_work");
 extern u32 gumi_game_over_layout asm("gumi_game_over_layout");
 void gumipause_is_exist_advice_gra(void) asm("gumipause_is_exist_advice_gra");
 u32 func_0023f1b0(u32) asm("func_0023f1b0");
@@ -1001,11 +1001,11 @@ void Tz__GumiPause__CreateAdviceGra(void) asm("Tz__GumiPause__CreateAdviceGra");
 void Tz__GumiPause__CreateAdviceGra(void)
 {
     gumipause_is_exist_advice_gra();
-    u8* s0 = D_0035f264;
+    u8* s0 = gumi_pause_advice_work;
     u8* sprite = s0 + 896;
     s0 += 920;
     u32 x = func_0023c4b8(func_0023f1b0(gumi_game_over_layout), 0);
-    u32 y = func_00236ca8(D_0035f264, 0);
+    u32 y = func_00236ca8(gumi_pause_advice_work, 0);
     dk__Sprite__create(sprite, 30047, x, y, 1, 0);
     ((DkSprite*)sprite)->sq_num = 2;
     ((DkSprite*)sprite)->field_195 = 1;
@@ -1018,11 +1018,11 @@ namespace n00280678 {
 u32 func_0028dac8(u32, u32, u32, u32) asm("_Z13func_0028dac8jjjj");
 /*TARGET 00280678*/
 u32 gumipause_fade_out_advice_gra(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29gumipause_fade_out_advice_grajjjj");
-extern u32 D_0035f264 asm("D_0035f264");
+extern u32 gumi_pause_advice_work asm("gumi_pause_advice_work");
 u32 gumipause_fade_out_advice_gra(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = (u32)((s32)0u + (3));
-    r4 = D_0035f264;
+    r4 = gumi_pause_advice_work;
     r4 = (u32)((s32)r4 + (896));
     return func_0028dac8(r4, r5, r6, r7);
 }
@@ -1032,11 +1032,11 @@ u32 gumipause_fade_out_advice_gra(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002806a0 {
 // 0x00265780: definition moved into src/anon/unit_00265580.cpp
 
-extern u32 D_0035f264 asm("D_0035f264");
+extern u32 gumi_pause_advice_work asm("gumi_pause_advice_work");
 u8 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 /*TARGET 002806a0*/
 u32 gumipause_is_exist_advice_gra() asm("gumipause_is_exist_advice_gra");
-u32 gumipause_is_exist_advice_gra() { return dk_obj2d_is_registered(D_0035f264 + 896); }
+u32 gumipause_is_exist_advice_gra() { return dk_obj2d_is_registered(gumi_pause_advice_work + 896); }
 }  // namespace n002806a0
 
 // 002806c8 (was src/anon/batch_w10.cpp)

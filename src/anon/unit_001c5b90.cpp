@@ -1,13 +1,14 @@
 /*
- * System overview: Spawner nodes (vtable 0x351cd8 slots, node state functions). Part of the file
- *   that starts at 0x1c5168 (C2/C1 ctor, whole-asm spawner 0x1c51d8).
- * Classes: YS::CROWD_M_EX760 (6).
- * Functions: YS::CROWD_M_EX760::ActionAppear, YS::CROWD_M_EX760::ActionLeave,
- *   YS::CROWD_M_EX760::AppearObj, YS::CROWD_M_EX760::CheckAttack, YS::CROWD_M_EX760::_Blow,
- *   YS::CROWD_M_EX760::leave_if_requested, is_field92_kind_5bd, crowd_particle_try_cull,
- *   crowd_particle_launch, crowd_particle_step_drag and 8 more.
- * Uses: YS::OBJ, YS::CROWDEFFECT, YS::CROWDOBJ, YS::ENEMYPARAM, YS::PIERROT, crowd_particle_hide,
- *   crowd_particle_try_cull, dk_vsync_func_frame_time, dpcmp.
+ * System overview: crowd spawner and crowd particles (YS::CROWD_M_EX760), probably the stampede or
+ *   crowd scenes where many small figures run past.
+ * What it does in the game: spawns crowd members from spawner nodes, moves them as cheap particles
+ *   (linear move, drag and gravity), hides them when culled or far away, checks if the player hits
+ *   one and knocks it away (_Blow), and makes members leave when their group asks.
+ * Main functions: YS__CROWD_M_EX760__AppearObj/ActionAppear/ActionLeave/leave_if_requested,
+ *   CheckAttack and _Blow; crowd_particle_launch/update_linear/step_drag/update_drag/try_cull; the
+ *   node state functions.
+ * Globals: ys_player, saveram_battle, dk_vsync_func_frame_time (frame time for movement).
+ * Connections: the YS::OBJ object system for the members, and the player's attack hit checks.
  */
 // 0x1c5b90-0x1c6a28: spawner nodes (vtable 0x351cd8 slots, node state functions).
 // Part of the file that starts at 0x1c5168 (C2/C1 ctor, whole-asm spawner 0x1c51d8). The unwritten

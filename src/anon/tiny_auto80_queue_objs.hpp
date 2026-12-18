@@ -102,7 +102,7 @@ struct Ta80MCardEntry {
     u8 pad_0xc[0x14];
 };
 
-// D_0035ec98: 40-byte records from +8, current one at +4.
+// mcard_local_save_list: 40-byte records from +8, current one at +4.
 struct Ta80MCardSlots {
     u32 field_0;           // 0x00
     u32 cur;               // 0x04

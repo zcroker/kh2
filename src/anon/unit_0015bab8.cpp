@@ -202,7 +202,7 @@ struct Alloc1 { AllocFn* vt; };
 struct Holder1 { u32 f[5]; Alloc1* alloc; };
 extern Holder1* dk_obj2d_heap asm("dk_obj2d_heap");
 extern void* dk_radar_vtable asm("dk_radar_vtable");
-extern void* D_0034ae80 asm("D_0034ae80");
+extern void* dk_radar_instance asm("dk_radar_instance");
 extern s32 D_0034ece0 asm("D_0034ece0");
 void dk__RadarMap__ctor(void*) asm("dk__RadarMap__ctor");
 void* mapfile_get_radar_data(void*, s32) asm("mapfile_get_radar_data");
@@ -216,21 +216,21 @@ void dk_radar_create(void* p) {
     ((DkRadar*)o)->base.field_c = 0;
     ((DkRadar*)o)->base.vtbl = &dk_radar_vtable;
     dk__RadarMap__ctor(&((DkRadar*)o)->map);
-    D_0034ae80 = o;
+    dk_radar_instance = o;
     s32 id = D_0034ece0;
     if (id == 99) return;
     void* r = mapfile_get_radar_data(p, id);
-    if (r) dk__Radar__init(D_0034ae80, r);
+    if (r) dk__Radar__init(dk_radar_instance, r);
 }
 }  // namespace n0015c0f8
 
 // ---- 0x0015c1b0 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015c1b0 {
-extern u8 D_0034ae80 asm("D_0034ae80");
+extern u8 dk_radar_instance asm("dk_radar_instance");
 // Destroys the radar (minimap) object if there is one.
 void dk_radar_destroy(void) asm("_Z16dk_radar_destroyv");
 void dk_radar_destroy(void) {
-    u32 s0 = (u32)&D_0034ae80;
+    u32 s0 = (u32)&dk_radar_instance;
     u32 radar = *(u32*)((u32)s0 + (s32)(0));
     if (radar != 0u) {
         u32 a0 = radar;
@@ -244,11 +244,11 @@ void dk_radar_destroy(void) {
 // ---- 0x0015c1f0 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015c1f0 {
 void dk_radar_enable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15dk_radar_enablev");
-extern u32 D_0034ae80 asm("D_0034ae80");
+extern u32 dk_radar_instance asm("dk_radar_instance");
 // Turns the radar (minimap) on.
 void dk_radar_enable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
-    r14 = D_0034ae80;
+    r14 = dk_radar_instance;
     r15 = (u32)((s32)0u + (1));
     if (r14 != 0u) {
         ((DkRadar*)r14)->enabled = (u8)r15;
@@ -258,12 +258,12 @@ void dk_radar_enable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 
 // ---- 0x0015c210 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015c210 {
-extern u8 D_0034ae80 asm("D_0034ae80");
-extern u8 D_0034ae80 asm("D_0034ae80");
+extern u8 dk_radar_instance asm("dk_radar_instance");
+extern u8 dk_radar_instance asm("dk_radar_instance");
 // Turns off the radar, if it exists.
 void dk_radar_disable(void) asm("_Z16dk_radar_disablev");
 void dk_radar_disable(void) {
-    u32 radar = *(u32*)(u32)&D_0034ae80;
+    u32 radar = *(u32*)(u32)&dk_radar_instance;
     if (radar != 0u) {
         ((DkRadar*)radar)->enabled = (u8)0u;
     }

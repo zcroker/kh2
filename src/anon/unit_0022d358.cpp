@@ -236,7 +236,8 @@ u32 get_data_359840(...) asm("get_data_359840");
 extern "C" u32 get_data_359950(...) asm("get_data_359950");
 // get_data_359950
 extern "C" void func_0014aa58(...) asm("func_0014aa58");
-// Turns on the wide screen masks (fades them out of view first) and sets the wide flag.
+// Turns on the cutscene wide-screen bars: starts both bar fades (func_0014aa58 with 1, 0) and sets
+// the wide flag.
 /*TARGET 0022d6d8*/
 void EVENT::wide_on() {
     u32 v0 = get_data_359840();  // get_data_359840
@@ -1236,8 +1237,8 @@ f32 W1975_Ev_get_float(void*) asm("_ZN2sa5EVENT9get_floatEPv");
 W1975Work* W1975_Ev_entry_work_get(s32) asm("_ZN2sa5EVENT14entry_work_getEi");
 // The mangled name lists only the f32, but the call passes a vector pointer in a1 as well.
 void W1975_LookAt_release(u8*, f32, W1975V*) asm("_ZN2YS6LOOKAT7releaseEf");
-extern s8 D_01dadaf0 asm("D_01dadaf0");
-extern W1975V D_01dadb00 asm("D_01dadb00");
+extern s8 sa_event_lookat_up_guard asm("sa_event_lookat_up_guard");
+extern W1975V sa_event_lookat_up_vector asm("sa_event_lookat_up_vector");
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 void YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
@@ -1246,11 +1247,11 @@ void YS__LOOKAT__start_dir(u8*, f32, W1975V*, s32) asm("YS__LOOKAT__start_dir");
 /*TARGET 0022eb80*/
 // 0x001e1160: definition moved into src/anon/unit_001e0cb8.cpp
 
-// D_01dadb00 is a function-local static (guard D_01dadaf0, empty atexit dtor func_0022f8e8).
+// sa_event_lookat_up_vector is a function-local static (guard sa_event_lookat_up_guard, empty atexit dtor func_0022f8e8).
 void sa__EVENT__set_lookat_seq(W1975Ev* self) asm("sa__EVENT__set_lookat_seq");
 // 0x001e1160: definition moved into src/anon/unit_001e0cb8.cpp
 
-// D_01dadb00 is a function-local static (guard D_01dadaf0, empty atexit dtor func_0022f8e8).
+// sa_event_lookat_up_vector is a function-local static (guard sa_event_lookat_up_guard, empty atexit dtor func_0022f8e8).
 void sa__EVENT__set_lookat_seq(W1975Ev* self) {
     W1975Work* w;
     f32 rx, rz;
@@ -1259,9 +1260,9 @@ void sa__EVENT__set_lookat_seq(W1975Ev* self) {
     if (sa__EVENT__checkStart(self->h4) != 0) return;
     w = W1975_Ev_entry_work_get(self->h6);
     YS__OBJ__is_valid(w->p8);
-    if (!D_01dadaf0) {
-        D_01dadaf0 = 1;
-        new (&D_01dadb00) W1975V(0.0f, 1.0f, 0.0f, 1.0f);
+    if (!sa_event_lookat_up_guard) {
+        sa_event_lookat_up_guard = 1;
+        new (&sa_event_lookat_up_vector) W1975V(0.0f, 1.0f, 0.0f, 1.0f);
         func_002fd188(func_0022f8e8);
     }
     f32 k = 0.017453292f;
@@ -1272,7 +1273,7 @@ void sa__EVENT__set_lookat_seq(W1975Ev* self) {
     W1975_identity(&m);
     W1975_rotateX(&m, rx);
     W1975_rotateZ(&m, rz);
-    v = m * D_01dadb00;
+    v = m * sa_event_lookat_up_vector;
     v.normalize();
     if (self->h18 == 0) YS__LOOKAT__start_dir(w->p8 + 1184, (f32)self->h16 * 2.0f, &v, 0);
     else W1975_LookAt_release(w->p8 + 1184, (f32)self->h16 * 2.0f, &v);
@@ -1781,31 +1782,31 @@ struct W1690Mtx {
     }
 } __attribute__((aligned(16)));
 struct W1690Pt { f32 x, y, z; };
-extern s8 D_01dadb10 asm("D_01dadb10");
-extern W1690Mtx D_01dadb20 asm("D_01dadb20");
+extern s8 event_hermite_basis_guard asm("event_hermite_basis_guard");
+extern W1690Mtx event_hermite_basis_matrix asm("event_hermite_basis_matrix");
 void func_00230d68(void) asm("func_00230d68");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 f32 vec4_dot(const W1690Vec*, const W1690Vec*) asm("vec4_dot");
 /*TARGET 0022f928*/
 // Cubic Hermite interpolation: p0, p1 are the end points, t0, t1 the tangents.
-// The basis matrix is a function-local static (guard D_01dadb10, empty atexit dtor func_00230d68).
+// The basis matrix is a function-local static (guard event_hermite_basis_guard, empty atexit dtor func_00230d68).
 void event_hermite_eval(W1690Pt* out, W1690Pt* p0, W1690Pt* p1, W1690Pt* t0, W1690Pt* t1, f32 t) asm("event_hermite_eval");
 // Cubic Hermite interpolation: p0, p1 are the end points, t0, t1 the tangents.
-// The basis matrix is a function-local static (guard D_01dadb10, empty atexit dtor func_00230d68).
+// The basis matrix is a function-local static (guard event_hermite_basis_guard, empty atexit dtor func_00230d68).
 void event_hermite_eval(W1690Pt* out, W1690Pt* p0, W1690Pt* p1, W1690Pt* t0, W1690Pt* t1, f32 t)
 {
-    if (!D_01dadb10) {
+    if (!event_hermite_basis_guard) {
         W1690Vec r0(2.0f, -2.0f, 1.0f, 1.0f);
         W1690Vec r1(-3.0f, 3.0f, -2.0f, -1.0f);
         W1690Vec r2(0.0f, 0.0f, 1.0f, 0.0f);
         W1690Vec r3(1.0f, 0.0f, 0.0f, 0.0f);
-        new (&D_01dadb20) W1690Mtx(r0, r1, r2, r3);
-        D_01dadb10 = 1;
+        new (&event_hermite_basis_matrix) W1690Mtx(r0, r1, r2, r3);
+        event_hermite_basis_guard = 1;
         func_002fd188(func_00230d68);
     }
     f32 t2 = t * t;
     W1690Vec v(t2 * t, t2, t, 1.0f);
-    v = D_01dadb20 * v;
+    v = event_hermite_basis_matrix * v;
     W1690Vec x(p0->x, p1->x, t0->x, t1->x);
     W1690Vec y(p0->y, p1->y, t0->y, t1->y);
     W1690Vec z(p0->z, p1->z, t0->z, t1->z);
@@ -1841,9 +1842,9 @@ struct W1691Mtx {
 struct W1691Point { f32 x, y, z; };
 f32 vec4_dot(const W1691Vec* a, const W1691Vec* b) asm("vec4_dot");
 // vec4_dot
-extern s8 D_01dadb60 asm("D_01dadb60");
+extern s8 event_bspline_basis_guard asm("event_bspline_basis_guard");
 // basis-matrix init guard
-extern W1691Mtx D_01dadb70 asm("D_01dadb70");
+extern W1691Mtx event_bspline_basis_matrix asm("event_bspline_basis_matrix");
 // B-spline basis matrix
 void func_00230d70(void) asm("func_00230d70");
 // basis-matrix destructor (empty)
@@ -1857,17 +1858,17 @@ void event_bspline_eval(W1691Point* out, f32 t, const W1691Point* p0, const W169
 
 // out = B-spline point at parameter t for control points p0..p3.
 void event_bspline_eval(W1691Point* out, f32 t, const W1691Point* p0, const W1691Point* p1, const W1691Point* p2, const W1691Point* p3) {
-    if (!D_01dadb60) {
+    if (!event_bspline_basis_guard) {
         W1691Vec r0(-1.0f / 6, 0.5f, -0.5f, 1.0f / 6);
         W1691Vec r1(0.5f, -1.0f, 0.5f, 0.0f);
         W1691Vec r2(-0.5f, 0.0f, 0.5f, 0.0f);
         W1691Vec r3(1.0f / 6, 2.0f / 3, 1.0f / 6, 0.0f);
-        new (&D_01dadb70) W1691Mtx(r0, r1, r2, r3);
-        D_01dadb60 = 1;
+        new (&event_bspline_basis_matrix) W1691Mtx(r0, r1, r2, r3);
+        event_bspline_basis_guard = 1;
         func_002fd188(func_00230d70);
     }
     W1691Vec c(t * t * t, t * t, t, 1.0f);
-    c = D_01dadb70 * c;
+    c = event_bspline_basis_matrix * c;
     W1691Vec px(p0->x, p1->x, p2->x, p3->x);
     W1691Vec py(p0->y, p1->y, p2->y, p3->y);
     W1691Vec pz(p0->z, p1->z, p2->z, p3->z);

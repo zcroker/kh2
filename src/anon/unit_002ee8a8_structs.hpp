@@ -21,12 +21,12 @@ struct VObj { VObjVt* vt; };
 struct QEnt2ee8a8 { u32 id; f32 len; };
 struct SeqQ2ee8a8 {
     s32 w[2];            // write index, read index
-    QEnt2ee8a8 q[4];
+    QEnt2ee8a8 q[4];  // queued motion entries (up to 4)
 };
 // menu::Motion (0x40 bytes).
 struct Seq2ee8a8 {
-    u32 busy : 1;
-    u32 rest : 31;
+    u32 busy : 1;  // set while a motion is playing
+    u32 rest : 31;  // remaining bits of the state word
     u8* user;            // +4
     VObj* src;           // +8
     u32 target;          // +12
@@ -62,14 +62,14 @@ typedef char check_size_MenuObjWidget[(sizeof(MenuObjWidget) == 0x208) ? 1 : -1]
 // YS::ANMATR range event (texture animation when type == 23).
 struct AnmatrRangeEv {
     u8 pad_0x0[4];
-    u8 type;                 // 0x4
+    u8 type;                 // 0x4 event type (23 = texture animation)
     u8 pad_0x5;
     u16 texanm_id;             // 0x6 texanm id for type 23
 };
 // YS::ANMATR trigger event (sound effect when type == 8).
 struct AnmatrTriggerEv {
     u8 pad_0x0[2];
-    u8 type;                 // 0x2
+    u8 type;                 // 0x2 event type (8 = sound effect)
     u8 pad_0x3;
     u16 se_hi;             // 0x4 se number / 1000
     u16 se_lo;             // 0x6 se number % 1000

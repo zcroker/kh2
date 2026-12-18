@@ -33,7 +33,7 @@ u8* obj_type8_entry(s32 i) {
 // 002a92d8 (was src/anon/batch_w109.cpp)
 namespace n002a92d8 {
 // ---- f20.cpp
-extern u8* D_0035f60c asm("D_0035f60c");
+extern u8* jm_quest_work_buffers asm("jm_quest_work_buffers");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_item_seq asm("jiminy_item_seq");
@@ -56,7 +56,7 @@ void Tz__JmQuest__CreateList(void) {
     s32 id = tz_menu_priority;
     u8* q = g + 0xa998;
     for (s32 i = 0; i < 10; i++) {
-        u8* p = D_0035f60c + i * 436;
+        u8* p = jm_quest_work_buffers + i * 436;
         u8* b = p + 24;
         func_0028d980(p, id, jiminy_item_seq, jiminy_item_image, jiminy_layout, 106, -1, -1, 0);
         s32 h = func_0023aa78(b);
@@ -84,13 +84,13 @@ struct VObj { s32 (**vt)(...); };
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 void jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
-extern u8* D_0035f60c asm("D_0035f60c");
+extern u8* jm_quest_work_buffers asm("jm_quest_work_buffers");
 // Journal quest screen: closes the 10 list rows.
 s32 func_002a9470(void) asm("func_002a9470");
 s32 func_002a9470(void) {
     for (s32 i = 0; i < 10; i++) {
-        if (dk_obj2d_is_registered(D_0035f60c + i * 436)) {
-            VObj* o = (VObj*)(i * 436 + (u32)D_0035f60c);
+        if (dk_obj2d_is_registered(jm_quest_work_buffers + i * 436)) {
+            VObj* o = (VObj*)(i * 436 + (u32)jm_quest_work_buffers);
             ((void (*)(VObj*))o->vt[5])(o);
         }
     }
@@ -103,7 +103,7 @@ s32 func_002a9470(void) {
 namespace n002a94f8 {
 typedef void (*VFn)(u8*);
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
-extern u8* D_0035f60c asm("D_0035f60c");
+extern u8* jm_quest_work_buffers asm("jm_quest_work_buffers");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
 // Hides the Journal quest list: calls the leave method on each of the 10 rows still on
@@ -112,8 +112,8 @@ void jmquest_rows_call_slot20(void) asm("jmquest_rows_call_slot20");
 void jmquest_rows_call_slot20(void) {
     u32 off = 0;
     for (s32 i = 9; i >= 0; i--) {
-        if (dk_obj2d_is_registered(D_0035f60c + off)) {
-            u8* o = (u8*)(off + (u32)D_0035f60c);
+        if (dk_obj2d_is_registered(jm_quest_work_buffers + off)) {
+            u8* o = (u8*)(off + (u32)jm_quest_work_buffers);
             (*(VFn*)(*(u8**)o + 20))(o);
         }
         off += 436;
@@ -175,7 +175,7 @@ struct W1610Base
 };
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
-extern W1610Slot *D_0035f60c asm("D_0035f60c");
+extern W1610Slot *jm_quest_work_buffers asm("jm_quest_work_buffers");
 extern W1610Lst *jm_quest_work asm("jm_quest_work");
 extern s32 D_00374c38 asm("D_00374c38");
 extern s32 D_00374c3c asm("D_00374c3c");
@@ -207,7 +207,7 @@ void Tz__JmQuest__UpdateList(void)
   s32 i;
   for (i = 0; i < 10; i++)
   {
-    W1610Slot *p = &D_0035f60c[i];
+    W1610Slot *p = &jm_quest_work_buffers[i];
     func_00138c10(p, 2);
     p->h = 0;
     func_00138c10(base->lay[i], 2);
@@ -221,7 +221,7 @@ void Tz__JmQuest__UpdateList(void)
   for (i = 0; i < n; i++)
   {
     s32 a = jm_quest_work->e[idx + i].a;
-    W1610Slot *s = &D_0035f60c[i];
+    W1610Slot *s = &jm_quest_work_buffers[i];
     u8 *buf = base->name[i];
     s32 h;
     if ((jm_quest_work->e[idx + i].b < 0) && (jm_quest_work->e[idx + i].c == 0))

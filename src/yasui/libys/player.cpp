@@ -1902,8 +1902,8 @@ extern "C" u32 dk__ObjCamera__isExist(...) asm("dk__ObjCamera__isExist");
 u32 dk__ObjCamera__isSubjective(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__ObjCamera__isSubjective");
 extern "C" u32 YS__PARTY___OVR_is_wish_dir(...) asm("YS__PARTY___OVR_is_wish_dir");
 
-// Player: returns 1 when the party wished-direction check passes and the player has a
-// wished direction.
+// Player: returns 1 when the party wished-direction check passes and the camera is not in
+// subjective (first-person) mode.
 u32 YS__PLAYER___OVR_is_wish_dir(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, ret, wish;
     ret = ((u32(*)())YS__PARTY___OVR_is_wish_dir)();

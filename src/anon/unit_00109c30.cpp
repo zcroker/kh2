@@ -1,13 +1,14 @@
 /*
- * System overview: Draw-state helpers (0x109c30-0x10a918), incl. the never-written getters 0x10a888
- *   and 0x10a8c0. -g from the old _g copy of 0x109e30, -fno-strict-aliasing from 0x109d00. Each
- *   function keeps the declarations of the source it was.
- * Classes: kn::VU1Draw (11).
- * Functions: vu1draw_draw_all_passes, gs_alpha_for_blend_mode, gs_test_for_blend_mode,
- *   kn::VU1Draw::close, kn::VU1Draw::draw, kn::VU1Draw::getDrawQueue, kn::VU1Draw::getFogColor,
- *   kn::VU1Draw::getFogParam, kn::VU1Draw::kick, kn::VU1Draw::linkDrawQueue and 11 more.
- * Uses: kn::VU1DrawContext, kn::Vif1, kn::ModelObj, draw_buffers_reset, draw_reset_bound_texture,
- *   kn_vif1_add_end_packet, kn_vu1draw_context.
+ * System overview: the VU1 draw queue and scene passes (kn::VU1Draw).
+ * What it does in the game: models, images and shadows are queued as VU1 draw entries per draw
+ *   context; each frame the passes run over four draw lists, set blend alpha, test state and fog
+ *   colour, draw the queued shadows, then kick the packet and flip buffers. Fog range and parameters
+ *   are kept here too.
+ * Main functions: kn__VU1Draw__getDrawQueue/draw/kick/setFogRange/getFogParam,
+ *   gs_alpha_for_blend_mode, vu1draw_draw_model_list, vu1draw_draw_image_list,
+ *   vu1draw_flush_shadow_queue, vu1draw_run_list_callbacks, vu1draw_draw_all_passes.
+ * Globals: kn_vu1draw_context, kn_vu1draw_pass_id, kn_vu1draw_fog_color.
+ * Connections: the VIF1 packet path (unit_00133cf0.cpp) that sends the packets.
  */
 #include "../common/types.h"
 #include "unit_0011c128_structs.hpp"

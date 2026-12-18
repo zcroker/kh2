@@ -39,7 +39,7 @@ namespace n002b9ad0 {
 // 0x002b2428: definition moved into src/anon/unit_002b1db8.cpp
 extern u8 se_bank_table[] asm("se_bank_table");
 extern u32 D_003616e0 asm("D_003616e0");
-extern u32 D_01e2a400[3] asm("D_01e2a400");
+extern u32 sound_state_stack[3] asm("sound_state_stack");
 void ssl_cmd50(s32) asm("ssl_cmd50");
 void ssl_set_output_mode(s32) asm("ssl_set_output_mode");
 void SslSetReverbDepth(s32) asm("SslSetReverbDepth");
@@ -67,7 +67,7 @@ void SOUND__resetState(void)
     se_bank_reset_slots_2_3();
     sound_global_pair_clear();
     D_003616e0 = 0;
-    u32* w = D_01e2a400;
+    u32* w = sound_state_stack;
     s32 i = 2;
     do {
         *w = 0;
@@ -884,14 +884,14 @@ void sound_bgm_fade_down_both(void) {
 // 002ba978 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002ba978 {
 u32 ssl_cmd10(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z9ssl_cmd10jjjjjjjj");
-extern u8 D_01e2a400 asm("D_01e2a400");
+extern u8 sound_state_stack asm("sound_state_stack");
 /*TARGET 002ba978*/
 u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18SOUND__pushState10jjjjjjjj");
 extern u32 D_003616e0_z asm("D_003616e0");
 // Sends sound command 10 and pushes its argument on the sound state stack.
 u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
 
-    u32 base = (u32)&D_01e2a400;
+    u32 base = (u32)&sound_state_stack;
     u32 idx = D_003616e0_z;
     idx <<= 2;
     u32 ptr = idx + base;
@@ -908,7 +908,7 @@ u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 namespace n002ba9c0 {
 u32 ssl_cmd10(u32) asm("ssl_cmd10");
 extern s32 D_003616e0 asm("D_003616e0");
-extern u32 D_01e2a400[] asm("D_01e2a400");
+extern u32 sound_state_stack[] asm("sound_state_stack");
 // 0x00285d18: definition moved into src/anon/unit_002853b8.cpp
 
 u32 ResetVoiceState() asm("SOUND__popState10");
@@ -922,7 +922,7 @@ u32 ResetVoiceState() {
         D_003616e0 = n;
         if (n > 0) {
             u32 k = t - 2;
-            a = D_01e2a400[k];
+            a = sound_state_stack[k];
         }
     }
     return ssl_cmd10(a);

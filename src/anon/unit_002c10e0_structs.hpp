@@ -18,7 +18,7 @@
 
 // dk::Obj2D part of dk::WM_TOTAL_INFO at +0x1c (vtable 0x35eb98 while alive).
 struct WmTiObj2D {
-    void* vt;                   // 0x00
+    void* vt;                   // 0x00 vtable pointer (0x35eb98 while alive)
     u8 pad_0x4[0x18 - 0x4];
     u8 image_freeze[0x30 - 0x18];   // 0x18: YI::IMAGE_FREEZE
     u8 layout[0xa0 - 0x30];         // 0x30: YI::LAYOUT
@@ -30,14 +30,14 @@ U2C10E0_CHECK(WmTiObj2D, cache_buf, 0xa0);
 
 // dk::WM_TOTAL_INFO (vtable 0x361a98), 3052 bytes (the size start() allocates).
 struct WmTotalInfo {
-    void* vt;                   // 0x000
+    void* vt;                   // 0x000 vtable pointer (0x361a98)
     u8 pad_0x4[0x18 - 0x4];
     u32 flag_18 : 1;            // 0x018 bit 0: set by update when func_00139538(&seq_c0) is true
     u32 : 31;
-    WmTiObj2D obj2d;            // 0x01c
+    WmTiObj2D obj2d;            // 0x01c embedded dk::Obj2D part
     DkSprite seq_c0;          // 0x0c0 (fadeout target)
     DkSprite digits[3];       // 0x258: numbers from makeNumber(a, 3)
-    DkSprite seq_720;         // 0x720
+    DkSprite seq_720;         // 0x720 dk sprite member
     DkSprite digits2[2];      // 0x8b8: numbers from makeNumber(b, 2)
     u32 image;              // 0xbe8: passed to to_236830
 };
@@ -68,19 +68,19 @@ U2C10E0_CHECK(WmActWarp, field_54, 0x54);
 
 // worldmap::Player as seen by the ActionWarp / ActionDash handlers (vtables 0x361ab8 / 0x361ae8).
 struct WmActor {
-    void* vt;                   // 0x000
+    void* vt;                   // 0x000 vtable pointer (ActionWarp / ActionDash handler variant)
     u8 pad_0x4[0x10 - 0x4];
     f32 field_10[4];            // 0x010: scaled by param->field_24 into field_20 (dash start)
     f32 field_20[4];            // 0x020: zeroed by ActionWarp::start
     u8 pad_0x30[0x108 - 0x30];
     u32 flags_108;              // 0x108: bit 1 set by ActionWarp::start, cleared by slot 1
     u8 pad_0x10c[0x12c - 0x10c];
-    WmActParam* param;          // 0x12c
+    WmActParam* param;          // 0x12c movement parameter block of the player ship
     u8 pad_0x130[0x140 - 0x130];
     u8 motion[0xb44 - 0x140];   // 0x140: YS::MOTION
     WmActCmd* field_b44;        // 0xb44
     u8 pad_0xb48[0xb70 - 0xb48];
-    WmActWarp warp;             // 0xb70
+    WmActWarp warp;             // 0xb70 warp action state
 };
 U2C10E0_CHECK(WmActor, field_10, 0x10);
 U2C10E0_CHECK(WmActor, field_20, 0x20);
@@ -92,7 +92,7 @@ U2C10E0_CHECK(WmActor, warp, 0xb70);
 
 // worldmap::Gumi (vtable 0x361b18, built on the object made by worldmap__Obj__ctor_2).
 struct WmGumi {
-    void* vt;                   // 0x000
+    void* vt;                   // 0x000 vtable pointer (0x361b18)
     u8 pad_0x4[0x108 - 0x4];
     u32 flags_108;              // 0x108: setState clears 0x62 (state 1/2) or sets it
     u8 pad_0x10c[0x58c - 0x10c];

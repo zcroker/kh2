@@ -537,20 +537,20 @@ void Camera::after1CameraTask(TASK* task) {
 
 // 00161a58 (was src/anon/batch_w1.cpp)
 namespace n00161a58 {
-extern s32 D_0034c768 asm("D_0034c768");
+extern s32 screen_blend_b_alpha asm("screen_blend_b_alpha");
 /*TARGET 00161a58*/
 // Clamp to [0, 128].
 void screen_blend_b_set_alpha(s32 v) asm("screen_blend_b_set_alpha");
 // Clamp to [0, 128].
 void screen_blend_b_set_alpha(s32 v) {
     s32 r = (v < 0) ? 0 : (v > 128 ? 128 : v);
-    D_0034c768 = r;
+    screen_blend_b_alpha = r;
 }
 }  // namespace n00161a58
 
 // 00161a80 (was src/anon/batch_w2.cpp)
 namespace n00161a80 {
-extern s32 D_0034c76c asm("D_0034c76c");
+extern s32 screen_blend_a_alpha asm("screen_blend_a_alpha");
 /*TARGET 00161a80*/
 // 0x00152598: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -567,7 +567,7 @@ void screen_blend_a_set_alpha(s32 v) {
     } else {
         r = 0;
     }
-    D_0034c76c = r;
+    screen_blend_a_alpha = r;
 }
 }  // namespace n00161a80
 
@@ -592,8 +592,8 @@ extern s8 D_004f3b50 asm("D_004f3b50");
 extern s8 D_004f3b58 asm("D_004f3b58");
 extern u8 D_004f3b60[] asm("D_004f3b60");
 extern u8 D_004f3e70[] asm("D_004f3e70");
-extern u8 D_0034c768 asm("D_0034c768");
-extern u8 D_0034c76c asm("D_0034c76c");
+extern u8 screen_blend_b_alpha asm("screen_blend_b_alpha");
+extern u8 screen_blend_a_alpha asm("screen_blend_a_alpha");
 void rect_sprite_create_packet_2(u8* s) asm("rect_sprite_create_packet_2");
 void func_002fd188(void (*fn)(void)) asm("func_002fd188");
 void func_001623d8(void) asm("func_001623d8");
@@ -632,7 +632,7 @@ void draw2Camera_161aa8(void)
     func_0014b208(s0, 512, 416);
     func_0014b5e8(s0, 0x80008, 0x1a082008);
     func_0014b628(s0, 0x2000000264121b00ULL);
-    func_0014b220(s0, 128, 128, 128, D_0034c76c);
+    func_0014b220(s0, 128, 128, 128, screen_blend_a_alpha);
     rect_sprite_draw_packet_2(s0);
     func_0014e098(320);
     func_0014b5e0(s1, 342);
@@ -640,7 +640,7 @@ void draw2Camera_161aa8(void)
     func_0014b208(s1, 512, 416);
     func_0014b5e8(s1, 0x80008, 0x1a082008);
     func_0014b628(s1, 0x2000000264122800ULL);
-    func_0014b220(s1, 128, 128, 128, D_0034c768);
+    func_0014b220(s1, 128, 128, 128, screen_blend_b_alpha);
     rect_sprite_draw_packet_2(s1);
 }
 }  // namespace n00161aa8

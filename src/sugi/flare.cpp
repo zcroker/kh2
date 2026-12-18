@@ -96,7 +96,7 @@ extern "C" {
 extern u8* flare_task;          // the task
 extern void* ys_player;
 FLARE_POOL* flare_pool;
-s32 D_01e2bfa4;
+s32 flare_alloc_count;
 s32 YS__OBJ__is_exist(void*);
 void* func_0016bba8(void*, s32, void*);
 void YS__COLLISION__set(COLLISION*, void*, void*);
@@ -206,7 +206,7 @@ void FLARE::Init() {
         *pp = p;
     }
     FLARE_POOL* q = flare_pool;
-    D_01e2bfa4 = 0;
+    flare_alloc_count = 0;
     s32 j;
     for (j = 0; j < 30; j++) q->free[j] = j;
     q->count = 30;
@@ -244,7 +244,7 @@ extern "C" {
 
 // Takes a flare object from the free pool and constructs it.
 FLARE_OBJ* Ts__FLARE__Alloc(void) {
-    D_01e2bfa4++;
+    flare_alloc_count++;
     FLARE_POOL* p = flare_pool;
     p->count--;
     FLARE_OBJ* obj = &p->item[p->free[p->count]];
@@ -255,7 +255,7 @@ FLARE_OBJ* Ts__FLARE__Alloc(void) {
 // Returns a flare object to the free pool.
 void Ts__FLARE__Free(FLARE_OBJ* e) {
     FLARE_POOL* p = flare_pool;
-    D_01e2bfa4--;
+    flare_alloc_count--;
     s32 n = p->count;
     s32* s = (s32*)((u8*)(n * 4) + (u32)p->free);
     n++;

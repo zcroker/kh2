@@ -79,8 +79,8 @@ void func_0016bd60(u32, s32) asm("func_0016bd60");
 u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 s32 func_0016a040(u32) asm("func_0016a040");
 void YS__OBJ__stop(u32, u32, f32) asm("YS__OBJ__stop");
-extern s8 D_01c60500 asm("D_01c60500");
-extern V4 D_01c60510 asm("D_01c60510");
+extern s8 ys_action_zero_vector_guard asm("ys_action_zero_vector_guard");
+extern V4 ys_action_zero_vector asm("ys_action_zero_vector");
 void func_0017bef8(void) asm("func_0017bef8");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 void kn__Friend__disableInertia(u32, u32, u32, u32) asm("_Z26kn__Friend__disableInertiajjjj");
@@ -98,12 +98,12 @@ void YS__OBJ__StopAllByType(u32 a, u32 b, u32, u32) asm("YS__OBJ__StopAllByType"
 
 // Function-local static zero vector, returned by value.
 Q16* YS__ACTION__calc_movement(Q16* out) {
-    if (!D_01c60500) {
-        D_01c60510.w = D_01c60510.z = D_01c60510.y = D_01c60510.x = 0.0f;
-        D_01c60500 = 1;
+    if (!ys_action_zero_vector_guard) {
+        ys_action_zero_vector.w = ys_action_zero_vector.z = ys_action_zero_vector.y = ys_action_zero_vector.x = 0.0f;
+        ys_action_zero_vector_guard = 1;
         func_002fd188(func_0017bef8);  // pool_alloc_block
     }
-    copyQ(out, &D_01c60510);
+    copyQ(out, &ys_action_zero_vector);
     return out;
 }
 }  // namespace b2

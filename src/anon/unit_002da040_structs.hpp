@@ -42,15 +42,15 @@ typedef char check_HmObj_size[(sizeof(HmObj) == 0xb14) ? 1 : -1];
 // Ti::MGHachimitsuPod
 struct HmPod : YsObj {
     HM_OBJ_FIELDS
-    s32 run_effect_id;   // 0xb14
+    s32 run_effect_id;   // 0xb14 id of the running effect, -1 = none (restart skipped if unchanged)
 };
 HM_CHECK(HmPod, run_effect_id, 0xb14);
 
 // Ti::MGHachimitsuPo
 struct HmPo : YsObj {
     HM_OBJ_FIELDS
-    s32 run_effect_id;   // 0xb14
-    f32 horizontal_pos;  // 0xb18
+    s32 run_effect_id;   // 0xb14 id of the running effect, -1 = none
+    f32 horizontal_pos;  // 0xb18 current horizontal offset of the po
     u8 step_positive;        // 0xb1c, picks the sign of the horizontal step
     u8 pad_0xb1d[0x3];
     f32 field_b20[4];    // 0xb20, passed to check_collision
@@ -58,9 +58,9 @@ struct HmPo : YsObj {
     f32 field_b60[4];    // 0xb60, passed to check_collision
     u8 pad_0xb70[0x30];
     u8 interval_voice[0x20];  // 0xba0, initialised by Ti__IntervalVoice__IntervalVoice
-    u8 separate_blow;    // 0xbc0
+    u8 separate_blow;    // 0xbc0 nonzero once the po has been blown away from the player
     u8 pad_0xbc1[0xf];
-    f32 horizontal_vel;       // 0xbd0
+    f32 horizontal_vel;       // 0xbd0 horizontal speed of the po
     u8 pad_0xbd4[0x10];
     f32 field_be4;       // 0xbe4
     u8 pad_0xbe8[0x8];
@@ -81,13 +81,13 @@ HM_CHECK(HmPo, hit_timer, 0xbf0);
 struct HmGopher : YsObj {
     HM_OBJ_FIELDS
     u8* balloon;         // 0xb14, Ti::MGObj*
-    u8 active;           // 0xb18
+    u8 active;           // 0xb18 nonzero while the gopher is out (update returns early when 0)
     u8 pad_0xb19[0x3];
     s32 field_b1c;       // 0xb1c
     f32 vel[4];          // 0xb20, added to ofs each frame
-    f32 ofs[4];          // 0xb30
-    f32 base[4];         // 0xb40
-    f32 rot[4];          // 0xb50
+    f32 ofs[4];          // 0xb30 current offset from base (vel added each frame)
+    f32 base[4];         // 0xb40 base position the offset is applied to
+    f32 rot[4];          // 0xb50 rotation vector
 };
 HM_CHECK(HmGopher, balloon, 0xb14);
 HM_CHECK(HmGopher, active, 0xb18);
@@ -101,14 +101,14 @@ HM_CHECK(HmGopher, rot, 0xb50);
 struct HmPlayer : YsObj {
     HM_OBJ_FIELDS
     u8 pad_0xb14[0xdc];
-    HmPo* po;            // 0xbf0
-    HmPod* pod;          // 0xbf4
+    HmPo* po;            // 0xbf0 the honey pot (Ti::MGHachimitsuPo) carried by the player
+    HmPod* pod;          // 0xbf4 the pod object linked to the player
     u8 pad_0xbf8[0x4];
     u8 field_bfc;        // 0xbfc
     u8 pad_0xbfd[0x8];
     u8 field_c05;        // 0xc05
     u8 pad_0xc06[0x9a];
-    f32 pos_hist[8][4];  // 0xca0
+    f32 pos_hist[8][4];  // 0xca0 last 8 positions (filled with the current position on start)
 };
 HM_CHECK(HmPlayer, po, 0xbf0);
 HM_CHECK(HmPlayer, pod, 0xbf4);
@@ -144,7 +144,7 @@ HM_CHECK(HmGame, field_98, 0x98);
 // Collision record returned by YS__OBJ__search_collision.
 struct HmColl {
     u8 pad_0x00[0x10];
-    s16 radius;          // 0x10
+    s16 radius;          // 0x10 collision radius
 };
 HM_CHECK(HmColl, radius, 0x10);
 

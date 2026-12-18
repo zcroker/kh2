@@ -761,7 +761,7 @@ extern u8* mcard_fname_buf asm("mcard_fname_buf");
 extern u8* D_0035ec8c asm("D_0035ec8c");
 extern u8* mcard_save_buf asm("mcard_save_buf");
 extern u8* m_card_info asm("m_card_info");
-extern u8* D_0035ec98 asm("D_0035ec98");
+extern u8* mcard_local_save_list asm("mcard_local_save_list");
 extern u8* mcard_dir_entries asm("mcard_dir_entries");
 extern u8* D_0035eca0 asm("D_0035eca0");
 extern void* mcard_mcsys asm("mcard_mcsys");
@@ -787,7 +787,7 @@ void Tz__MCard__CreateBuffer(void) {
     m_card_info = func_001063c0(0xc68, mcard_allocator); memset(m_card_info, 0, 0xc68);
     ((W1949_Hd*)m_card_info)->a = -1;
     ((W1949_Hd*)m_card_info)->b = -1;
-    D_0035ec98 = func_001063c0(0xf80, mcard_allocator); memset(D_0035ec98, 0, 0xf80);
+    mcard_local_save_list = func_001063c0(0xf80, mcard_allocator); memset(mcard_local_save_list, 0, 0xf80);
     D_0035eca0 = func_001063f0(0x1900, mcard_allocator); memset(D_0035eca0, 0, 0x1900);
     u8* p = D_0035eca0;
     u32 m = (u32)p & 0x3f;
@@ -808,7 +808,7 @@ extern void* mcard_fname_buf asm("mcard_fname_buf");
 extern void* D_0035ec8c asm("D_0035ec8c");
 extern void* mcard_save_buf asm("mcard_save_buf");
 extern void* m_card_info asm("m_card_info");
-extern void* D_0035ec98 asm("D_0035ec98");
+extern void* mcard_local_save_list asm("mcard_local_save_list");
 extern u32 mcard_dir_entries asm("mcard_dir_entries");
 extern void* D_0035eca0 asm("D_0035eca0");
 extern void* mcard_mcsys asm("mcard_mcsys");
@@ -822,7 +822,7 @@ void Tz__MCard__End(void) {
     if (D_0035ec8c) { func_00106450(D_0035ec8c); D_0035ec8c = 0; }
     if (mcard_save_buf) { func_00106450(mcard_save_buf); mcard_save_buf = 0; }
     if (m_card_info) { func_00106420(m_card_info); m_card_info = 0; }
-    if (D_0035ec98) { func_00106420(D_0035ec98); D_0035ec98 = 0; }
+    if (mcard_local_save_list) { func_00106420(mcard_local_save_list); mcard_local_save_list = 0; }
     if (D_0035eca0) { func_00106450(D_0035eca0); D_0035eca0 = 0; }
     mcard_dir_entries = 0;
     void* p = mcard_mcsys;
@@ -1475,7 +1475,7 @@ struct SaveRec { u32 type; u32 size; char name[32]; };
 struct SaveList { s32 n; u32 pad; SaveRec rec[1]; };
 struct SaveSel { s8 a, b; };
 extern SaveSel* m_card_info asm("m_card_info");
-extern SaveList* D_0035ec98 asm("D_0035ec98");
+extern SaveList* mcard_local_save_list asm("mcard_local_save_list");
 extern DirEnt* mcard_dir_entries asm("mcard_dir_entries");
 extern char D_003716e0[] asm("D_003716e0");
 extern char D_003716e8[] asm("D_003716e8");
@@ -1493,14 +1493,14 @@ s32 Tz__MCard__UpdateLocalInfo(void) {
     DirEnt* e = mcard_dir_entries;
     Tz__MCard__MakeFname(m_card_info->b);
     s32 n = func_002349c8(m_card_info->a, 0);
-    memset(D_0035ec98, 0, 4);
-    D_0035ec98->n = n;
+    memset(mcard_local_save_list, 0, 4);
+    mcard_local_save_list->n = n;
     for (s32 i = 0; i < n; i++, e++) {
         if (strcmp(e->name, D_003716e0) && strcmp(e->name, D_003716e8)) {  // strcmp
-            strcpy(D_0035ec98->rec[i].name, e->name);
-            if (e->attr & 0x20) D_0035ec98->rec[i].type = 1;
-            else D_0035ec98->rec[i].type = 2;
-            D_0035ec98->rec[i].size = e->size;
+            strcpy(mcard_local_save_list->rec[i].name, e->name);
+            if (e->attr & 0x20) mcard_local_save_list->rec[i].type = 1;
+            else mcard_local_save_list->rec[i].type = 2;
+            mcard_local_save_list->rec[i].size = e->size;
         }
     }
     return n;
@@ -1520,7 +1520,7 @@ extern char* mcard_icon_sys_name asm("mcard_icon_sys_name");
 extern char* mcard_icon_name asm("mcard_icon_name");
 extern char* mcard_sys_icon_name asm("mcard_sys_icon_name");
 extern char* mcard_fname_buf asm("mcard_fname_buf");
-extern Tbl* D_0035ec98 asm("D_0035ec98");
+extern Tbl* mcard_local_save_list asm("mcard_local_save_list");
 // Checks the memory card's local info: compares the stored game id and file names
 // against what the current system mode expects and checks there is room for the save
 // data. Returns a status code (0 when the card is usable).
@@ -1529,14 +1529,14 @@ s32 Tz__MCard__ChkLocalInfo(void) asm("Tz__MCard__ChkLocalInfo");
 s32 Tz__MCard__ChkLocalInfo(void) {
     s32 i;
     s32 r = 0;
-    s32 n = D_0035ec98->count;
+    s32 n = mcard_local_save_list->count;
     for (i = 0; i < n; i++) {
         s32 off = (i * 5) << 3;
-        if (!(((EntX*)(off + (u32)D_0035ec98))->flags & 2)) continue;
-        if (strlen(((EntX*)(off + (u32)D_0035ec98))->name) == 0) continue;
-        if (strcmp(((EntX*)((u32)D_0035ec98 + off))->name, mcard_icon_sys_name) == 0) {
+        if (!(((EntX*)(off + (u32)mcard_local_save_list))->flags & 2)) continue;
+        if (strlen(((EntX*)(off + (u32)mcard_local_save_list))->name) == 0) continue;
+        if (strcmp(((EntX*)((u32)mcard_local_save_list + off))->name, mcard_icon_sys_name) == 0) {
             r |= 1;
-            EntX* e = ((EntX*)(off + (u32)D_0035ec98));
+            EntX* e = ((EntX*)(off + (u32)mcard_local_save_list));
             s32 k = 0x3c4;
             if (e->id != k) {
                 r |= 0x100;
@@ -1545,21 +1545,21 @@ s32 Tz__MCard__ChkLocalInfo(void) {
         } else {
             const char* s;
             if (Tz__MCard__GetSystemMode()) s = mcard_sys_icon_name; else s = mcard_icon_name;
-            if (strcmp(D_0035ec98->e[i].name, s) == 0) {
+            if (strcmp(mcard_local_save_list->e[i].name, s) == 0) {
                 r |= 2;
-                if (D_0035ec98->e[i].id != 0x8a58) {
+                if (mcard_local_save_list->e[i].id != 0x8a58) {
                     r |= 0x200;
-                    D_0035ec98->e[i].flags |= 0x10;
+                    mcard_local_save_list->e[i].flags |= 0x10;
                 }
-            } else if (strcmp(D_0035ec98->e[i].name, mcard_fname_buf) == 0) {
+            } else if (strcmp(mcard_local_save_list->e[i].name, mcard_fname_buf) == 0) {
                 r |= 4;
-                if (D_0035ec98->e[i].id != mcard_data_size(2)) {
+                if (mcard_local_save_list->e[i].id != mcard_data_size(2)) {
                     r |= 0x400;
-                    D_0035ec98->e[i].flags |= 0x10;
+                    mcard_local_save_list->e[i].flags |= 0x10;
                 }
             } else {
                 r |= 0x10;
-                D_0035ec98->e[i].flags |= 0x10;
+                mcard_local_save_list->e[i].flags |= 0x10;
             }
         }
     }
@@ -1570,13 +1570,13 @@ s32 Tz__MCard__ChkLocalInfo(void) {
 // 00241320 (was src/anon/batch_w16.cpp)
 namespace n00241320 {
 void memset(void*, u32, u32) asm("memset");
-extern McLocalList* D_0035ec98 asm("D_0035ec98");
+extern McLocalList* mcard_local_save_list asm("mcard_local_save_list");
 /*TARGET 00241320*/
 // Clears the current 40-byte slot.
 void Tz__MCard__ClrLocalInfo(void) asm("Tz__MCard__ClrLocalInfo");
 // Clears the current 40-byte slot.
 void Tz__MCard__ClrLocalInfo(void) {
-    McLocalList* p = D_0035ec98;
+    McLocalList* p = mcard_local_save_list;
     memset(&p->rec[p->cur], 0, sizeof(McLocalRec));
 }
 }  // namespace n00241320
@@ -1588,7 +1588,7 @@ namespace n00241358 {
 // Selects the first entry flagged 0x10 and copies its name; returns its index or -1.
 struct Ent40 { u32 flags; u32 pad; u8 name[32]; };
 struct Tbl40 { s32 n; s32 cur; Ent40 e[1]; };
-extern union { Tbl40* p; s32 i; } D_0035ec98 asm("D_0035ec98");
+extern union { Tbl40* p; s32 i; } mcard_local_save_list asm("mcard_local_save_list");
 extern union { u32 v; u8 c; } mcard_fname_buf asm("mcard_fname_buf");
 void strcpy(u32, void*) asm("strcpy");
 // Finds the first memory card file flagged with an error, copies its name and returns
@@ -1596,12 +1596,12 @@ void strcpy(u32, void*) asm("strcpy");
 /*TARGET 00241358*/
 s32 Tz__MCard__GetErrorFname(void) asm("Tz__MCard__GetErrorFname");
 s32 Tz__MCard__GetErrorFname(void) {
-    s32 n = D_0035ec98.p->n;
+    s32 n = mcard_local_save_list.p->n;
     s32 i;
     for (i = 0; i < n; i++) {
-        if (D_0035ec98.p->e[i].flags & 0x10) {
-            D_0035ec98.p->cur = i;
-            strcpy(mcard_fname_buf.v, D_0035ec98.p->e[i].name);
+        if (mcard_local_save_list.p->e[i].flags & 0x10) {
+            mcard_local_save_list.p->cur = i;
+            strcpy(mcard_fname_buf.v, mcard_local_save_list.p->e[i].name);
             break;
         }
     }
@@ -1640,8 +1640,8 @@ void strlen(...) asm("strlen");
 // strlen
 extern "C" void strcat(...) asm("strcat");
 u32 YI__MCARD__EntryChangedir(...) asm("YI__MCARD__EntryChangedir");
-// Changes the memory card directory to the game's save folder (root plus the save folder
-// name).
+// Changes the memory card directory: to the root "/" when `doSync` is nonzero, otherwise to "/"
+// plus the save folder name.
 /*TARGET 00241450*/
 u32 MCard::ChgDir(s32 doSync) {
     u32 t5 = D_0035ec8c;

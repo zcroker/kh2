@@ -1,14 +1,14 @@
 /*
- * System overview: (starts after the whole-asm ctor 0x2c0ca0, src/anon/batch_w3940.s).
- *   dk::WM_TOTAL_INFO (D2/D1/D0, update, task hooks).
- * Classes: dk::WM_TOTAL_INFO (8), worldmap::Gumi (6), worldmap::ActionDash (4),
- *   worldmap::ActionWarp (2), worldmap::Course (1), worldmap::Gumi::Table (1).
- * Functions: dk::WM_TOTAL_INFO::start, worldmap::Course::applyStateAll,
- *   worldmap::ActionDash::party_jump, dk_wm_total_info_call_slot16_if_set,
- *   dk::WM_TOTAL_INFO::getBaseNum, dk::WM_TOTAL_INFO::exit, dk::WM_TOTAL_INFO::fadeout,
- *   worldmap::Gumi::getCourse, dk::WM_TOTAL_INFO::dtor, dk::WM_TOTAL_INFO::dtor_2 and 20 more.
- * Uses: YS::OBJ, worldmap::BG, YS::MOTION, dk::BgObj, YI::IMAGE_CACHE, dk_obj2d_heap,
- *   dk_obj2d_is_registered, dk_obj2d_vtable, dk_sprite_vtable.
+ * System overview: the world map total info panel and the Gummi Ship routes on the world map
+ *   (dk::WM_TOTAL_INFO, worldmap::Gumi, worldmap::Course).
+ * What it does in the game: the total info window shows totals on the world map screen with digit
+ *   sprites and fades in and out; the Gummi part sets the state of each Gummi route (shown, cleared,
+ *   locked) and shows or hides its background parts, and gives the course names.
+ * Main functions: the WM_TOTAL_INFO destructors and wm_total_info_fadeout; worldmap__Gumi__ctor,
+ *   _OVR_initialize, setState, worldmap__Gumi__Table__setState, func_002c1c88 (course name message),
+ *   func_002c1d48 (route object for a course), worldmap__Course__applyStateAll.
+ * Globals: dk_wm_total_info_vtable and the dk::Sprite, dk::OBJ2D and Tz::Layout vtables.
+ * Connections: the world map manager and objects (unit_002be020.cpp, unit_002c53c8.cpp).
  */
 // Linked unit 0x2c10e0-0x2c1e80 (starts after the whole-asm ctor 0x2c0ca0, src/anon/batch_w3940.s).
 // dk::WM_TOTAL_INFO (D2/D1/D0, update, task hooks; vtable 0x361a98), the worldmap object classes

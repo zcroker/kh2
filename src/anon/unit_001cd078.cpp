@@ -59,18 +59,18 @@ struct Big1cd { u64 d[0x10fc0 / 8]; } __attribute__((aligned(16)));
 struct Dst1cd { A1cd a; u16 pad; B1cd b; B1cd c; };
 struct Src1cd { B1cd b; B1cd c; };
 extern Big1cd save_data;
-extern Big1cd D_01d499b0;
+extern Big1cd ys_continue_save_data;
 extern A1cd area_current;
 extern Src1cd ys_unit_group_table;
-extern Dst1cd D_01d5a970;
+extern Dst1cd ys_continue_point;
 s32 continue_can_save(void);
 // Saves a continue point (area, unit group and position) when allowed.
 void continue_save_if_allowed(void) {
     if (continue_can_save()) {
-        D_01d499b0 = save_data;
-        D_01d5a970.a = area_current;
-        D_01d5a970.b = ys_unit_group_table.b;
-        D_01d5a970.c = ys_unit_group_table.c;
+        ys_continue_save_data = save_data;
+        ys_continue_point.a = area_current;
+        ys_continue_point.b = ys_unit_group_table.b;
+        ys_continue_point.c = ys_unit_group_table.c;
     }
 }
 
@@ -80,11 +80,11 @@ struct Ids81 {
     void Fill81(s32 v) { a = v; b = v; c = v; }
 };
 struct S1cd { u8 a, b, c, pad; Ids81 q; u8 pad2[2]; u8 s1[2088]; u8 s2[16]; };
-extern S1cd D_01d5a970s asm("D_01d5a970");
+extern S1cd D_01d5a970s asm("ys_continue_point");
 void idset_group_init(u8*);
 // Saves the continue point: copies the save data and resets the continue record.
 void continue_save(void) {
-    D_01d499b0 = save_data;
+    ys_continue_save_data = save_data;
     S1cd* s = &D_01d5a970s;
     u8* src = (u8*)&save_data;
     s->q.Fill81(0xffff);
@@ -97,7 +97,7 @@ void continue_save(void) {
 
 // ---- 0x1cd388: restore the saved copies of the game-state blocks
 struct SaveMid { u32 d[2088 / 4]; };
-extern Big1cd D_01d499b0b asm("D_01d499b0");
+extern Big1cd D_01d499b0b asm("ys_continue_save_data");
 extern SaveMid D_01d5a97c;
 extern SaveMid D_0034f250m asm("ys_unit_group_table");
 extern SaveMid D_01d5b1a4;
@@ -137,7 +137,7 @@ s32 continue_can_save(void) {
 
 // ---- 0x1cd520
 struct Blob10 { u16 h[5]; };
-extern Blob10 D_01d5a970b asm("D_01d5a970");
+extern Blob10 D_01d5a970b asm("ys_continue_point");
 Blob10* copy_map_jump_info(Blob10* p) {
     *p = D_01d5a970b;
     return p;

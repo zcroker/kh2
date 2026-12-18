@@ -68,7 +68,7 @@ typedef char check_LayBaseObj_field_28[(offsetof(LayBaseObj, field_28) == 0x28) 
 typedef char check_LayBaseObj_field_40[(offsetof(LayBaseObj, field_40) == 0x40) ? 1 : -1];
 typedef char check_LayBaseObj_field_48[(offsetof(LayBaseObj, field_48) == 0x48) ? 1 : -1];
 
-// Local save list pointed to by D_0035ec98 (allocated with 0xf80 bytes).
+// Local save list pointed to by mcard_local_save_list (allocated with 0xf80 bytes).
 struct McLocalRec {
     u32 type;         // 0x00
     u32 size;         // 0x04

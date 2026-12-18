@@ -1,9 +1,12 @@
 /*
- * System overview: Functions of dk::RectScis.
- * Functions: dk::RectScis::setScis, dk::RectScis::RectScis, gap_0014b8f0, gap_0014c408,
- *   gif_send_2qw, rect_sprite_create_packet, rect_sprite_create_packet_2,
- *   rect_sprite_create_packet_3, rect_sprite_draw_packet, rect_sprite_draw_packet_2 and 5 more.
- * Uses: dk::RectBase, cache_buff_handle_release, gif_dma_send_sync, gif_packet_close, qwbuf_alloc.
+ * System overview: GS packets for rectangle sprites and scissor areas.
+ * What it does in the game: small 2D draw objects that write a filled rectangle (colour and
+ *   corners) or a scissor area (to limit drawing to part of the screen) straight into a GIF packet
+ *   and send it to the GS; used for plain boxes, fades and clipping in the 2D layers.
+ * Main functions: rect_sprite_create_packet/_2/_3 and rect_sprite_draw_packet/_2/_3 (three variants
+ *   with their own parameter tables), scis_init_packet, rectscis_draw_packet, gif_send_2qw.
+ * Globals: none of its own; the objects keep their packet tables.
+ * Connections: the dk 2D object and sprite classes (unit_00138480.cpp).
  * Struct layouts: src/anon/unit_0014b838_structs.hpp.
  */
 // Linked unit 0x0014b838-0x0014c7f0 (one namespace per old matched source; class methods in their own namespace).

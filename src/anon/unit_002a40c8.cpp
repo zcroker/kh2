@@ -1,11 +1,14 @@
 /*
- * System overview: Functions of Tz::JmTreasure, Tz::JmBattle.
- * Functions: Tz::JmBattle::Exit, Tz::JmBattle::Init, Tz::JmTreasure::AdjustCurPos,
- *   Tz::JmTreasure::CreateCursor, Tz::JmTreasure::CreateList, Tz::JmTreasure::Cur2WorldId,
- *   Tz::JmTreasure::GetCurXMax, Tz::JmTreasure::LeaveList, Tz::JmTreasure::MoveCurcor,
- *   Tz::JmTreasure::isExistList and 10 more.
- * Uses: Tz::Jiminy, YS::MESSAGE, Tz::LightCur, Tz::JmTreasure, YS::JIGSAW, record408_alloc_init,
- *   dk_obj2d_is_registered, dk_obj2d_heap, dk_sprite_message_vtable.
+ * System overview: the Journal treasure page and the start of the battle records page
+ *   (Tz::JmTreasure, Tz::JmBattle).
+ * What it does in the game: in Jiminy's Journal, lists the treasures of the current world in a grid
+ *   (up to 8 per row), moves the cursor over them and scrolls the list; JmBattle (only its init is
+ *   here) is the battle records page.
+ * Main functions:
+ *   Tz__JmTreasure__CreateList/isExistList/LeaveList/isNoneTreasureWorld/CreateCursor/
+ *   MoveCurcor/GetCurXMax/AdjustCurPos; Tz__JmBattle__Init.
+ * Globals: jm_treasure_work, jm_treasure_list, jiminy_item_image, tz_menu_priority.
+ * Connections: the other Journal pages and the treasure flags in the save data.
  * Struct layouts: src/anon/unit_002a40c8_structs.hpp.
  */
 // Linked unit 0x002a3ba8-0x002a4e38.

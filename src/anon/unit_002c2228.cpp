@@ -1,14 +1,15 @@
 /*
- * System overview: First part of the worldmap landing file (dk::WM_LANDING, vtable 0x361c20, kept
- *   as retail data): menu helpers, the C2/C1 constructor pair, the D2/D1/D0 destructors (gap code,
- *   written here) and the state setters.
- * Classes: worldmap::BG (4), worldmap::Key (4), dk::WM_LANDING (4), worldmap::Menu (2), dk (1).
- * Functions: landing_entry_count, menu_alloc_and_init, worldmap::BG::hideObj,
- *   worldmap::BG::showObj, worldmap::BG::hideGroup, worldmap::BG::showGroup,
- *   worldmap::Key::setTable, wm_story_msg_lookup_first, wm_story_msg_lookup_second,
- *   worldmap::Key::countBothFlagsSet and 18 more.
- * Uses: Tz::Jiminy, Tz::LayMsg, Tz::LaySeq, Tz::ScrollBar, Tz::Select, bsearch, dk_obj2d_heap,
- *   dk_obj2d_is_registered, dk_obj2d_vtable.
+ * System overview: world map helpers and the world map landing menu (dk::WM_LANDING).
+ * What it does in the game: on the world map (Gummi map) screen, shows and hides background groups
+ *   and objects, counts opened routes from the world map keys, and builds the "landing" menu that
+ *   lists the places Sora can land in a world; also opens the Journal (Jiminy) from the map.
+ * Main functions: worldmap__BG__show/hideGroup and show/hideObj, worldmap__Key__getOpenNum,
+ *   menu_alloc_and_init / Menu_exit (the 1 MB menu heap), Menu_toJiminy, landing_entry_count and the
+ *   landing_nth_entry_* lookups, the dk::WM_LANDING constructors and destructor.
+ * Globals: worldmap_key_table and the vtables of dk::WM_LANDING, dk::OBJ2D, Tz::Layout and
+ *   dk::Sprite.
+ * Connections: dk::BgObj for the map backdrop, the Journal story messages, and the shared 2D menu
+ *   object and layout classes.
  */
 // Linked unit 0x2c2228-0x2c3638: first part of the worldmap landing file (dk::WM_LANDING,
 // vtable 0x361c20, kept as retail data): menu helpers, the C2/C1 constructor pair, the

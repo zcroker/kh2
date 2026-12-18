@@ -62,9 +62,9 @@ static inline void W2043c_m_trans(W2043c_Mat* m, W2043c_Vq* v) {
 static inline void W2043c_m_scale(W2043c_Mat* m, W2043c_Vq* v) {
     asm volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tvmulx.wxyz $vf1, $vf1, $vf4x\n\tvmuly.wxyz $vf2, $vf2, $vf4y\n\tvmulz.wxyz $vf3, $vf3, $vf4z\n\tsqc2 $vf1, 0(%0)\n\tsqc2 $vf2, 16(%0)\n\tsqc2 $vf3, 32(%0)" : : "r"(m), "r"(v) : "memory");
 }
-// Computes the transform of a prototype motion at time `t` into matrix `m`: evaluates
-// the translation, rotation and scale curves and builds the matrix. Returns 0 (probably
-// success).
+// Computes the transform of a prototype motion at time `t` into matrix `m`: evaluates the scale,
+// rotation and translation curves and builds the matrix. Returns 0, or 1 (identity matrix) when
+// the motion has no curves.
 /*TARGET 00131450*/
 s32 kn__MotionPrototype0__getPosition(W2043c_Obj* o, W2043c_Mat* m, f32 t) asm("kn__MotionPrototype0__getPosition");
 s32 kn__MotionPrototype0__getPosition(W2043c_Obj* o, W2043c_Mat* m, f32 t) {

@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of kn::Friend.
- * Functions: kn::Friend::forceWarp, kn::Friend::addWarpPoint, kn::Friend::invalidateWarpPoint,
- *   kn::Friend::canWarp, kn::Friend::normal_exec, kn::Friend::searchWarpPoint,
- *   kn::Friend::warpCntrl, kn::Friend::warpCntrl_2, kn_friend_roll_magic_flag, func_001109c8 and 2
- *   more.
- * Uses: kn::Friend, YS::OBJ, YS::MOTION, YS::PARTY, kn::PositionBuffer, aabbox_transform_vertices,
- *   dk_vsync_func_frame_time, dpcmp, fabsf.
+ * System overview: party member warping and per-frame update (kn::Friend, second part).
+ * What it does in the game: when an ally falls too far behind or gets stuck it warps to a free warp
+ *   point near the player (or is forced next to him); the normal update tracks its target and
+ *   emergencies and runs the plain step when it has no special action.
+ * Main functions: kn__Friend__canWarp/searchWarpPoint/forceWarp/warpCntrl_2,
+ *   kn__Friend__normal_exec, the plain step (func_00111520), kn_friend_roll_magic_flag.
+ * Globals: kn_friend_party_chara, kn_friend_warp_points, dk_vsync_func_frame_time.
+ * Connections: the kn::Friend base (unit_0010b978.cpp) and the friend personality AI
+ *   (unit_00113fb0.cpp).
  */
 // Linked unit 0x001109c8-0x001117d8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

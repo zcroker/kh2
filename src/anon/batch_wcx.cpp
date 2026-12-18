@@ -712,7 +712,7 @@ void YS__PLAYER_COMMAND__exec(u8*);
 void func_001d6ab0(u8*);
 typedef s32 (*Fn64)(u8*);
 void YS__INDICATION__exec(u8* p);  // 0x001d6ba0: definition moved into src/anon/unit_001d68e0.cpp
-extern u8 D_01dad990[];
+extern u8 sa_event_shake[];
 s32 sa__EVENT__checkStart(s16);
 s32 sa__EVENT__isJumpMode(s16);  // flag_query_by_index
 void func_002f1460(u8*, s32, f32, f32, f32, f32);
@@ -747,7 +747,7 @@ void hbte_mark_current_seen(void);  // 0x0024c898: definition moved into src/ano
 u8* func_001058e8(void);
 extern u8* cana_new_marks;
 void Tz__CANA__SetNewFlag(s32 i);  // 0x00252660: definition moved into src/anon/unit_00250fb8.cpp
-extern u8* D_0035f264;
+extern u8* gumi_pause_advice_work;
 extern u32 gumi_game_over_layout;
 void gumipause_is_exist_advice_gra(void);
 u32 func_0023f1b0(u32);
@@ -1205,7 +1205,7 @@ void func_002925c0(void);
 void Tz__JmPuzzle__RequestGraLoad(u32 v);  // 0x002b2428: definition moved into src/anon/unit_002b1db8.cpp
 extern u8 se_bank_table[];
 extern u32 D_003616e0;
-extern u32 D_01e2a400[3];
+extern u32 sound_state_stack[3];
 void ssl_cmd50(s32);
 void ssl_set_output_mode(s32);
 void SslSetReverbDepth(s32);

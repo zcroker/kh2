@@ -29,7 +29,7 @@ struct TiMgHachimitsuCourseInfo {
     u8 kind;             // 0x8, copied to TiMgHachimitsu.course_kind
     u8 bg_group;         // 0x9, the background group shown for this course
     u8 pad_0xa[0x2];
-    TiMgHachimitsuFog fog; // 0xc
+    TiMgHachimitsuFog fog; // 0xc fog settings of the course
 };
 TI_MGH_CHECK(TiMgHachimitsuCourseInfo, kind, 0x8);
 TI_MGH_CHECK(TiMgHachimitsuCourseInfo, bg_group, 0x9);
@@ -50,7 +50,7 @@ TI_MGH_CHECK(TiMgHachimitsuConfig, field_20, 0x20);
 
 // Ti::MGHachimitsu
 struct TiMgHachimitsu {
-    void* vtbl;          // 0x000
+    void* vtbl;          // 0x000 vtable pointer
     u8 pad_0x004[0x64];
     u32 field_68;        // 0x068, low 12 bits: course number
     s32 field_6c[3];     // 0x06c
@@ -61,7 +61,7 @@ struct TiMgHachimitsu {
     void* afp;           // 0x0a0, Ti::Afp
     u32 course_kind;     // 0x0a4, 4: reverse control
     u8 pad_0x0a8[0x10];
-    TiMgHachimitsuCourseInfo* course_info; // 0x0b8
+    TiMgHachimitsuCourseInfo* course_info; // 0x0b8 course record of the current course
     u8 pad_0x0bc[0x4];
     u8 player_op_off;    // 0x0c0, the player cannot be operated while set
     u8 field_c1;         // 0x0c1
@@ -74,7 +74,7 @@ struct TiMgHachimitsu {
     u8 pad_0x1d0[0x4];
     u32 range_max;       // 0x1d4, read as f32 by get_horizontal_range (max)
     u32 range_min;       // 0x1d8, read as f32 by get_horizontal_range (min)
-    s32 gopher;          // 0x1dc
+    s32 gopher;          // 0x1dc probably the gopher object handle
     u8 field_1e0;        // 0x1e0
 };
 TI_MGH_CHECK(TiMgHachimitsu, field_68, 0x68);
@@ -104,7 +104,7 @@ TI_MGH_CHECK(TiMgHachimitsuAppearObj, info, 0xc);
 
 // Prize checked by func_002d8b58 (leave test).
 struct TiMgHachimitsuPrize {
-    f32 pos[4];          // 0x00
+    f32 pos[4];          // 0x00 prize position (quadword)
     u8 pad_0x10[0x48];
     f32 hidden_time;     // 0x58, grows by 2 each check while the prize is not visible
 };
@@ -117,7 +117,7 @@ struct TiMgHachimitsuTarget { u8 pad[4]; f32 x, y, z; };
 struct TiMgHachimitsuZone {
     u8 pad_0x00[0x68];
     u32 flags;           // 0x68, 4: has target, 2: target out of range
-    TiMgHachimitsuTarget* target; // 0x6c
+    TiMgHachimitsuTarget* target; // 0x6c target object of the zone
 };
 TI_MGH_CHECK(TiMgHachimitsuZone, flags, 0x68);
 TI_MGH_CHECK(TiMgHachimitsuZone, target, 0x6c);

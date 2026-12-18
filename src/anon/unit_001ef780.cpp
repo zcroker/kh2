@@ -1,9 +1,14 @@
 /*
- * System overview: Ppp programs.
- * Functions: pppMoveLoopCon, pppMoveLoopCon2, pppDrawMatrixLoop, pppSclMoveLoopCon,
- *   pppAngMoveLoopCon2, pppSclMoveLoopCon2, angle3_wrap_fixed16, ppp_angle_loop_init,
- *   ppp_point_loop_init, ppp_scale_loop_init and 29 more.
- * Uses: sceVu0MulMatrix, pppAngMoveLoopCon, angle3_wrap_fixed16, ke_lns_default_head.
+ * System overview: particle program commands for movement and loops (the "ppp" effect scripts).
+ * What it does in the game: the effect system runs small per-part programs; this file holds steps
+ *   that integrate a value with speed and acceleration, accelerate particles along a direction
+ *   (pppEiWfacc), turn angles and scales in a loop (pppAngleLoop, the scale loop), and draw a looping
+ *   model part (pppDrawMdlLoop and its Draw).
+ * Main functions: pppEiWfacc, pppMoveLoopCon, pppAngleLoop, ppp_scale_loop_init,
+ *   ppp_draw_mdl_loop_init, pppDrawMdlLoop/pppDrawMdlLoopDraw, plus unnamed speed programs.
+ * Globals: ppp_part_mng, ppp_data_header, ppp_cur_pobj, ppp_stop, ke_lns_default_head and the view
+ *   matrix.
+ * Connections: the same particle program runtime as unit_001f45f8.cpp and unit_001fb350.cpp.
  */
 // Linked unit 0x001ef780-0x001f0868 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"

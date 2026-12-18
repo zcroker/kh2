@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of kn::Friend.
- * Functions: kn::Friend::getMoveSpeed, kn::Friend::updateTarget, kn::Friend::searchEnemy_limit,
- *   kn_friend_push_action_history, kn_friend_clear_action_history, kn::Friend::followMove,
- *   kn::Friend::restrictedMove, kn::Friend::searchEnemy, kn_friend_check_step_3_heights,
- *   func_0010eed8.
- * Uses: YS::OBJ, YS::TARGET, kn::FriendPersonality, dk::Octree, kn::Friend, check_2924_lt14,
- *   is_field912_set, kn_friend_check_lost_target, kn_friend_party_chara.
+ * System overview: party member enemy search and movement (kn::Friend, third part).
+ * What it does in the game: an ally searches for enemies within its search limits, checks and drops
+ *   lost targets, stays inside its allowed move range around the leader, checks step heights in front
+ *   of it, and follows the leader point by point.
+ * Main functions: kn__Friend__searchEnemy/searchEnemy_limit, the target check
+ *   (W2043_ctarget_0010e130), kn__Friend__restrictedMove, kn_friend_check_step_3_heights,
+ *   f10e810_followMove, kn_friend_clear_action_history.
+ * Globals: kn_friend_party_chara, kn_friend_warp_points.
+ * Connections: the other kn::Friend parts (unit_0010b978.cpp, unit_00110b00.cpp).
  */
 // Linked unit 0x0010dee8-0x0010ef48 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

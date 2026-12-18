@@ -396,8 +396,8 @@ extern "C" u32 YS_STATUS_IsBattleMode(void) asm("_ZN2YS6STATUS12IsBattleModeEv")
 extern "C" u32 func_001dc9d0(u32) asm("_ZN3ryj6EFFECT8is_aliveEv");
 extern "C" void RECOM_FLAG_clear_0019f578(u32) asm("_ZN2YS10RECOM_FLAG5clearEv");
 
-// Per-frame party battle timers: in battle mode updates star time, handle timer,
-// MP drive and a status effect.
+// Per-frame party update: sets flag bit 0x100000 once battle mode starts, then updates star time,
+// the handle timer and MP drive, and runs func_00187750 (its result is returned).
 u32 func_00175af8(u32 party) {
     u32 savedParty = party;
     u32 bit = 0x00100000;
@@ -1742,8 +1742,9 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 void func_0016cce8(u32, s32, u32*, s32, s32) asm("func_0016cce8");
 typedef void (*VFn4)(void*, u32, u32, u32);
 
-// Override called when a party member's attack hits: runs the motion's hit
-// script and probably the hit effects, then the generic callback.
+// Attack-hit override: runs the base hit handler; when it does not handle the hit and flag 0x4000
+// is set, forwards it to the linked object (if alive and flagged) through vtable slot 29. Then
+// posts event 15 with (a, b) to the member's script VM.
 void YS__PARTY___OVR_attack_callback(u8* o, u32 a, u32 b, u32 c)
 {
     s32 result = func_001b58a8(o, a, b, c);

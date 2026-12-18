@@ -29,10 +29,10 @@ struct Obj0031b9e0 {
     u32 field_68;               // 0x68
     u32 field_6c;               // 0x6c
     union {                     // 0x70: also read as a u64 together with 0x74
-        n0031b9e0::F112 bits;
-        u32 word;
+        n0031b9e0::F112 bits;  // bitfield view of the flag word
+        u32 word;  // whole-word view of the flag word
     } flags_70;
-    n0031b9e0::F116 flags_74;   // 0x74
+    n0031b9e0::F116 flags_74;   // 0x74 second state bitfield word, written by gpr_field_update with flags_70
     u32 field_78;               // 0x78
     u32 field_7c;               // 0x7c
     u32 field_80;               // 0x80
@@ -98,24 +98,24 @@ typedef char check_DkElem250_size[(sizeof(DkElem250) == 0x250) ? 1 : -1];
 // Object with vtable dk_gauge_player_vtable (destructors 0x31d290 / 0x31d490); its base (vtable dk_gauge_party_vtable)
 // holds a dk::FACE at 0x40.
 struct DkObj0034a920 {
-    u32 vt;                         // 0x0000
+    u32 vt;                         // 0x0000 dk_gauge_player_vtable
     u8 pad_4[0x3c];
     u8 face[0x354];                 // 0x0040: dk::FACE
-    DkSprite sprite_394;         // 0x0394
-    DkSprite sprite_52c;         // 0x052c
-    DkSprite sprites_6c4[2];     // 0x06c4
-    DkSprite sprites_9f4[2];     // 0x09f4
-    DkSprite sprites_d24[2];     // 0x0d24
-    DkSprite sprites_1054[2];    // 0x1054
+    DkSprite sprite_394;         // 0x0394 single dk sprite member, reset to dk_obj2d_vtable by the destructor
+    DkSprite sprite_52c;         // 0x052c second single dk sprite member
+    DkSprite sprites_6c4[2];     // 0x06c4 pair of dk sprites, destroyed as an array
+    DkSprite sprites_9f4[2];     // 0x09f4 pair of dk sprites, destroyed as an array
+    DkSprite sprites_d24[2];     // 0x0d24 pair of dk sprites, destroyed as an array
+    DkSprite sprites_1054[2];    // 0x1054 pair of dk sprites, destroyed as an array
     u8 pad_1384[0xc];
-    DkElem350 elems_1390[2];        // 0x1390
-    DkElem19c elems_1a30[15];       // 0x1a30
+    DkElem350 elems_1390[2];        // 0x1390 2 x 0x350-byte gauge parts, destroyed as an array
+    DkElem19c elems_1a30[15];       // 0x1a30 15 x 0x19c-byte gauge parts, destroyed as an array
     u8 pad_3254[0xc];
-    u32 vt_3260;                    // 0x3260
+    u32 vt_3260;                    // 0x3260 vtable word of the member at 0x3260 (D_00348678, then dk_obj2d_vtable on teardown)
     u8 pad_3264[0x1c];
     u32 vt_3280;                    // 0x3280: start of a member set up by set_vtbl_3486a8_c
     u8 pad_3284[0x12c];
-    DkElem250 elems_33b0[4];        // 0x33b0
+    DkElem250 elems_33b0[4];        // 0x33b0 4 x 0x250-byte gauge parts, destroyed first by the destructor
 };
 typedef char check_DkObj0034a920_sprite_394[(offsetof(DkObj0034a920, sprite_394) == 0x394) ? 1 : -1];
 typedef char check_DkObj0034a920_sprites_1054[(offsetof(DkObj0034a920, sprites_1054) == 0x1054) ? 1 : -1];
@@ -128,7 +128,7 @@ typedef char check_DkObj0034a920_size[(sizeof(DkObj0034a920) == 0x3cf0) ? 1 : -1
 
 // Sprite subclass with vtable dk_scis_sprite_message_vtable (constructor 0x31be70).
 struct DkSprite0034a440 {
-    DkSprite sprite;         // 0x000
+    DkSprite sprite;         // 0x000 base dk sprite (vtable replaced by dk_scis_sprite_message_vtable)
     u32 field_198;              // 0x198
     u8 pad_19c[0x24];
     u8 field_1c0[0x20];         // 0x1c0: built by scis_init_packet
@@ -140,12 +140,12 @@ typedef char check_DkSprite0034a440_field_1e0[(offsetof(DkSprite0034a440, field_
 
 // Object with vtable dk_gauge_friend_vtable (destructors 0x31d0f8 / 0x31d1b8); same base as DkObj0034a920.
 struct DkObj0034a848 {
-    u32 vt;                         // 0x000
+    u32 vt;                         // 0x000 dk_gauge_friend_vtable
     u8 pad_4[0x3c];
     u8 face[0x354];                 // 0x040: dk::FACE
-    DkElem19c elems_394[4];         // 0x394
+    DkElem19c elems_394[4];         // 0x394 4 x 0x19c-byte gauge parts, destroyed as an array
     u8 pad_a04[0xc];
-    DkElem250 elems_a10[5];         // 0xa10
+    DkElem250 elems_a10[5];         // 0xa10 5 x 0x250-byte gauge parts, destroyed as an array
 };
 typedef char check_DkObj0034a848_elems_394[(offsetof(DkObj0034a848, elems_394) == 0x394) ? 1 : -1];
 typedef char check_DkObj0034a848_elems_a10[(offsetof(DkObj0034a848, elems_a10) == 0xa10) ? 1 : -1];
@@ -163,5 +163,5 @@ typedef char check_DkObj0034b250_packet_10_vt[(offsetof(DkObj0034b250, packet_10
 
 // The one-word table cleared by func_0031cc28 (W1637TabA in unit_00169398.cpp).
 struct W1637TabView {
-    s32 v[1];                       // 0x0
+    s32 v[1];                       // 0x0 the single table word, cleared to 0 by func_0031cc28
 };

@@ -21,8 +21,8 @@ struct PppMbFilterDef {
     s32 field_4;       // 0x04 0xffff = disabled
     u8 pad_0x8[2];
     u16 count;         // 0x0a number of particles to allocate
-    u16 max;           // 0x0c
-    u16 period;        // 0x0e
+    u16 max;           // 0x0c cap on live particles (no emit at or above it)
+    u16 period;        // 0x0e emit interval in ticks
     u8 pad_0x10[0xd8];
     f32 range;         // 0xe8 emits only while the camera is closer than this
     f32 fade;          // 0xec distance band over which the strength fades in
@@ -40,10 +40,10 @@ U20C580_CHECK(PppMbFilterDef, use_work, 0xf2);
 struct PppMbEmit {
     u8* parts;         // 0x00 count * 0xa0 bytes (pppAlloc)
     u8* work;          // 0x04 count * 0x20 bytes (pppAlloc), optional
-    s32 count;         // 0x08
+    s32 count;         // 0x08 number of particle slots allocated
     f32 f12;           // 0x0c strength 0..1
-    u16 timer;         // 0x10
-    u8 on;             // 0x12
+    u16 timer;         // 0x10 emit tick counter, reset to 0 on start
+    u8 on;             // 0x12 1 while the emitter runs, 0 when stopped
 };
 U20C580_CHECK(PppMbEmit, work, 0x4);
 U20C580_CHECK(PppMbEmit, on, 0x12);
@@ -51,9 +51,9 @@ U20C580_CHECK(PppMbEmit, on, 0x12);
 // pppRyjDrawMegaBirthUserCtrl input record.
 struct PppMbUserCtrlIn {
     s32 id;            // 0x00
-    u32 shape_idx;       // 0x04
+    u32 shape_idx;       // 0x04 shape index passed to megabirth_user_ctrl_draw_shapes
     u8 rgba[8];     // 0x08 passed by address
-    u8 mode;       // 0x10
+    u8 mode;       // 0x10 draw mode passed to the shape draw
     u8 field_11;       // 0x11
 };
 U20C580_CHECK(PppMbUserCtrlIn, rgba, 0x8);
@@ -66,7 +66,7 @@ struct PppMbUserCtrl2In {
     u8 shape_rgba[8];     // 0x08 passed by address
     u32 model_idx;      // 0x10 first argument of megabirth_user_ctrl2_draw_models
     u8 model_rgba[4];    // 0x14 passed by address
-    u8 mode;       // 0x18
+    u8 mode;       // 0x18 draw mode passed to the shape and model draws
     u8 field_19;       // 0x19
 };
 U20C580_CHECK(PppMbUserCtrl2In, model_idx, 0x10);
@@ -75,13 +75,13 @@ U20C580_CHECK(PppMbUserCtrl2In, field_19, 0x19);
 // pppRyjDrawMegaBirthUserCtrl3 input record.
 struct PppMbUserCtrl3In {
     s32 id;            // 0x00
-    u32 shape_idx;       // 0x04
+    u32 shape_idx;       // 0x04 shape index passed to megabirth_user_ctrl3_draw_shapes
     u8 rgba[4];     // 0x08 passed by address
-    f32 scale;       // 0x0c
-    f32 len;      // 0x10
-    u32 count;      // 0x14
+    f32 scale;       // 0x0c probably the shape scale passed to the draw
+    f32 len;      // 0x10 probably the trail / stretch length passed to the draw
+    u32 count;      // 0x14 probably the number of shapes to draw
     u8 pad_0x18[4];
-    u8 mode;       // 0x1c
+    u8 mode;       // 0x1c draw mode passed to the shape draw
     u8 field_1d;       // 0x1d
 };
 U20C580_CHECK(PppMbUserCtrl3In, scale, 0xc);

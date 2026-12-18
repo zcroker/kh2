@@ -181,7 +181,7 @@ void colosseum_prize_appear(u32 a0, s32 i) {
 // 001d76c8 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n001d76c8 {
 u32 prize_colosseum_phase_move(u32, u32, u32, u32) asm("prize_colosseum_phase_move");
-// Coliseum prize: runs one move step and returns whether it is done (probably).
+// Coliseum prize: runs one move step and always returns 1.
 u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3) asm("prize_colosseum_phase_move_step");
 u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -1434,7 +1434,8 @@ void func_001d8da0(u32 a0, f32 a1) {
 
 // 001d8e38 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8e38 {
-// Returns the mission gauge's current value as a fraction of its max (probably).
+// Returns mission gauge `a0`'s value divided by its max, or 0 when the gauge is not shown (flag
+// bit 1 clear).
 f32 func_001d8e38(u32 a0) asm("func_001d8e38");
 f32 func_001d8e38(u32 a0) {
     u32 s16 = a0;
@@ -1465,7 +1466,8 @@ f32 func_001d8e38(u32 a0) {
 
 // 001d8eb8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8eb8 {
-// Returns the mission gauge's fill as a fraction of its max (probably).
+// Returns mission gauge `a0`'s second value (field_1c) divided by its max, or 0 when the gauge is
+// not shown (flag bit 1 clear).
 f32 func_001d8eb8(u32 a0) asm("func_001d8eb8");
 f32 func_001d8eb8(u32 a0) {
     u32 s16 = a0;

@@ -1,10 +1,13 @@
 /*
- * System overview: Identity matrix address.
- * Classes: kn::FMatrix (6).
- * Functions: fmatrix_set_identity, kn::FMatrix::cofactor, fmatrix_rotate_xyz_wrapped,
- *   kn::FMatrix::rotateX, kn::FMatrix::rotateY, kn::FMatrix::rotateZ, angle_wrap_pi,
- *   fmatrix_from_axis_angle, fmatrix_from_axis_angle_2, fmatrix_rotate_axis_angle and 7 more.
- * Uses: kn::FMatrix, angle_wrap_pi, sceVu0RotMatrix, sceVu0RotMatrixX, sceVu0RotMatrixY.
+ * System overview: 4x4 matrix maths (kn::FMatrix).
+ * What it does in the game: the float matrix helpers used by the kn object and camera code: build a
+ *   rotation from an axis and angle, rotate around X/Y/Z or any axis, copy, convert to Euler angles
+ *   (nearest solution), and invert with cofactors and the determinant.
+ * Main functions: fmatrix_from_axis_angle/_2, FMatrix::rotateX (and the Y/Z versions),
+ *   fmatrix_rotate_axis_angle, fmatrix_to_euler_nearest, kn__FMatrix__determinant33/cofactor/
+ *   inverse44, angle_wrap_pi, fmatrix_static_init_destruct.
+ * Globals: the global identity matrix (filled by the static initialiser).
+ * Connections: the quaternion helpers in unit_002e3f58.cpp do similar work for the Ti code.
  */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"
@@ -250,7 +253,8 @@ u32 func_0011b7b0(u32 a0, f32* a1) {
 
 // ---- 0011b868 from src/anon/auto80_199_queue.cpp
 namespace n0011b868 {
-// Builds a rotation matrix from X, Y, Z angles after wrapping each into the -pi..pi range.
+// Rotates matrix `a0` in place by the X, Y, Z angles in `a1`, each first wrapped into -pi..pi;
+// returns `a0`.
 u32 fmatrix_rotate_xyz_wrapped(u32 a0, f32* a1) asm("_Z26fmatrix_rotate_xyz_wrappedjPf");
 u32 fmatrix_rotate_xyz_wrapped(u32 a0, f32* a1) {
     f32 v[3];

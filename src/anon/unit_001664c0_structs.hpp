@@ -18,13 +18,13 @@
 // GS frame/texture rect, 16 bytes. Same layout as the screen passed to screen_set_display_env
 // (fbp, width, height, psm, x, y, direct); gs_make_tex0 builds TEX0 from fbp, w and psm.
 struct GsRect166 {
-    u32 fbp;     // +0x00
-    u16 w;       // +0x04
-    u16 h;       // +0x06
-    u16 psm;     // +0x08
-    s16 x;       // +0x0a
-    s16 y;       // +0x0c
-    u8 direct;   // +0x0e
+    u32 fbp;     // +0x00 frame buffer base pointer (GS word address / 2048)
+    u16 w;       // +0x04 width in pixels
+    u16 h;       // +0x06 height in pixels
+    u16 psm;     // +0x08 GS pixel storage mode
+    s16 x;       // +0x0a display x offset
+    s16 y;       // +0x0c display y offset
+    u8 direct;   // +0x0e nonzero = draw directly to this buffer
 };
 U1664C0_CHECK(GsRect166, w, 0x4);
 U1664C0_CHECK(GsRect166, h, 0x6);
@@ -40,9 +40,9 @@ struct ImgHdr166 {
     u8 pad_8[0xc - 0x8];
     u16 dataOff;     // +0x0c offset of the pixel data from this header
     u8 pad_e[0x13 - 0xe];
-    u8 kind;         // +0x13
-    u16 w;           // +0x14
-    u16 h;           // +0x16
+    u8 kind;         // +0x13 image kind (6 and 7 are the special kinds skipped / rewritten here)
+    u16 w;           // +0x14 image width in pixels
+    u16 h;           // +0x16 image height in pixels
     u32 field_18;    // +0x18
     u8 pad_1c[0x20 - 0x1c];
     u32 field_20;    // +0x20
@@ -59,13 +59,13 @@ U1664C0_CHECK(ImgHdr166, field_28, 0x28);
 
 struct ImgFile166 {
     u8 pad_0[0x10];
-    ImgHdr166 hdr;   // +0x10
+    ImgHdr166 hdr;   // +0x10 image header
 };
 U1664C0_CHECK(ImgFile166, hdr, 0x10);
 
 // Screen fade state screen_fade_state (also passed to screen_effect_draw).
 struct Fade4240 {
-    u8 flag;     // +0x00
+    u8 flag;     // +0x00 1 while a screen fade runs, 0 = idle
     u8 b;        // +0x01
     u8 pad[2];
     s32 time;    // +0x04 (at least 15000)

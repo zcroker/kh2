@@ -7,19 +7,19 @@ namespace kn {
 // kn::Projection object, 0x100 bytes (the static projection tables step by 0x100).
 struct ProjectionLayout {
     f32 matrix[4][4];            // 0x00: written by calcMatrix
-    f32 screenZ;                 // 0x40
+    f32 screenZ;                 // 0x40 distance from the eye to the screen plane
     f32 fovX;                    // 0x44: getFOV(0)
     f32 fovY;                    // 0x48: getFOV(1)
-    f32 aspectX;                 // 0x4c
-    f32 aspectY;                 // 0x50
+    f32 aspectX;                 // 0x4c x aspect factor
+    f32 aspectY;                 // 0x50 y aspect factor
     f32 field_54;
     f32 field_58;
     f32 field_5c;
     f32 field_60;
     f32 field_64;
     f32 field_68;
-    f32 nearZ;                   // 0x6c
-    f32 farZ;                    // 0x70
+    f32 nearZ;                   // 0x6c near clip distance
+    f32 farZ;                    // 0x70 far clip distance
     f32 field_74;
     f32 field_78;
     char _pad7c[4];

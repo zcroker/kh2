@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of SOUND, SE3D.
- * Functions: SE3D::calcSe, SE3D::checkVolume, SE3D::init, SOUND::allocSe, SOUND::calcSe3D,
- *   SOUND::createBgLoopSe, SOUND::createIopVoice, SOUND::createPolygonSe, SOUND::createSe,
- *   SOUND::destroyEventSe and 28 more.
- * Uses: SE3D, SOUND, dk::POLYGONSE, ssl_se_stop, sound_alloc_se_node, se3d_node_init_iop_voice,
- *   se3d_calc_distance_volume.
+ * System overview: positioned 3D sound effects and voices (SE3D and SOUND node lists).
+ * What it does in the game: every 3D sound is a node with a kind (normal sound effect, polygon
+ *   source, event sound, IOP voice or voice bank voice); each frame its volume is worked out from the
+ *   listener's distance (or the nearest point of a polygon) and its state machine starts, updates or
+ *   stops it; nodes can be created and destroyed per voice bank.
+ * Main functions: SE3D__checkVolume/calcSe, se3d_polygon_se_calc, se3d_iop_voice_calc,
+ *   se3d_vsb_voice_calc, se3d_node_calc; SOUND__destroyEventSe, createIopVoice,
+ *   destroyIopVoiceBank/destroyVsbVoiceBank, getLinkNum; se_cpp_static_init.
+ * Globals: sound_node_list, se3d_disabled.
+ * Connections: the IOP sound driver calls for the actual playback.
  * Struct layouts: src/anon/unit_002bb8b0_structs.hpp.
  */
 #include "../common/types.h"

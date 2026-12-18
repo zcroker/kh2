@@ -14,7 +14,7 @@ struct YsAtkBtlObj {
     u8 pad_0x0[0x80];
     u32 effect_list;            // 0x080 passed to YS__EFFECT__CategoryStart
     u8 pad_0x84[0x108 - 0x84];
-    u32 flags_108;              // 0x108
+    u32 flags_108;              // 0x108 state flags: bit 0x200 skips hit effects, bit 0x2000000 set when it attacks
     u32 flags_10c;              // 0x10c bit 0x100000: skipped by YS__ATTACK_OBJ__Exec
     u8 pad_0x110[0x23c - 0x110];
     s32 field_23c;              // 0x23c
@@ -27,11 +27,11 @@ struct YsAtkBtlObj {
     u8 pad_0x490[0x510 - 0x490];
     u32 clsn;                   // 0x510 passed to YS__OBJCLSN__check_collision
     u8 pad_0x514[0x588 - 0x514];
-    u32 flags_588;              // 0x588
+    u32 flags_588;              // 0x588 state flags: bit 0x80 picks the 0x400 effect variant (else 0x800)
     u8 pad_0x58c[0x730 - 0x58c];
     u32 pos[4];                 // 0x730 position (quadword)
     u8 pad_0x740[0x7f8 - 0x740];
-    u32 flags_7f8;              // 0x7f8
+    u32 flags_7f8;              // 0x7f8 probably more state flags (not read in this unit)
     u8 pad_0x7fc[0xa50 - 0x7fc];
     u8 attack_check[0x5c];      // 0xa50 YS::ATTACK_CHECK
     s32 attack_id;              // 0xaac compared with attack ids
@@ -42,19 +42,19 @@ struct YsAtkBtlObj {
 // Attack data row (YS::ATTACK +0x28).
 struct YsAtkInfo {
     u8 pad_0x0[4];
-    u8 kind;                    // 0x04
+    u8 kind;                    // 0x04 attack kind (2 = guard; 5 and 6 are a special pair)
     u8 pad_0x5[3];
-    u8 team;                    // 0x08
+    u8 team;                    // 0x08 attacking team (0 or 1 = player side, passed to YS__ATTACK__set_team)
     u8 pad_0x9;
     u8 field_a;                 // 0x0a
     u8 hitmark;                 // 0x0b hitmark bit index (1-based)
     u8 pad_0xc[6];
-    u8 flags_12;                // 0x12
+    u8 flags_12;                // 0x12 attack flags: bit 2 and bit 8 pick how the attacker is set up
     u8 field_13;                // 0x13
     u8 pad_0x14[8];
     s32 se;                     // 0x1c passed to YS__STDOBJ__call_se
     u8 pad_0x20[0xc];
-    u8 combo_group;                // 0x2c
+    u8 combo_group;                // 0x2c combo group id, 0 = take it from the caller or func_001c0090
     u8 pad_0x2d[2];
     u8 field_2f;                // 0x2f
 };
@@ -62,7 +62,7 @@ struct YsAtkInfo {
 // YS::DAMAGE (returned by YS__DAMAGE__Alloc).
 struct YsAtkDamage {
     u8 pad_0x0[0x18];
-    u32 flags;                  // 0x18
+    u32 flags;                  // 0x18 damage flags: bit 4 = no hit effect, |= 3 when the hit is new
     u8 pad_0x1c[4];
     void* field_20;             // 0x20
     u8 field_24;                // 0x24
@@ -81,23 +81,23 @@ struct YsAtkHit {
 
 // YS::ATTACK (size 0xc4, list ys_attack_list linked through next).
 struct YsAttack {
-    void* vt;                   // 0x00
-    u32 flags;                  // 0x04
+    void* vt;                   // 0x00 vtable pointer
+    u32 flags;                  // 0x04 attack flags: 2 = attacker marked, 0x40 skip, 0x80, 0x100/0x200 guard state, 0x400, 0x800, 0x1000 held
     YsAtkBtlObj* owner;       // 0x08 ref counted
-    YsAtkBtlObj* attacker;       // 0x0c
+    YsAtkBtlObj* attacker;       // 0x0c battle object credited with the attack (ys_player for team 1)
     YsAtkBtlObj* field_10;      // 0x10 ref counted
     s32 field_14;
     s32 field_18;
     s32 attack_id;              // 0x1c NewAttackId / FreeAttackId
-    s32 combo_group;
+    s32 combo_group;  // combo group id (from info, the caller or func_001c0090)
     u32* effect_list;           // 0x24 points at a btlobj effect_list
-    YsAtkInfo* info;            // 0x28
+    YsAtkInfo* info;            // 0x28 attack data row
     u8 team;                    // 0x2c set_team
-    u8 team_mask;               // 0x2d
+    u8 team_mask;               // 0x2d bit mask of the teams this attack hits
     u8 pad_0x2e[2];
     u8 check[0x54];             // 0x30 YS::ATTACK_CHECK
     s32 field_84;
-    void* hit_obj;             // 0x88
+    void* hit_obj;             // 0x88 object passed at creation, probably the hit shape owner
     void* hit_trap_ref;             // 0x8c address passed to ys_trap_ref_syscallback
     u8 pad_0x90[4];
     void* field_94;             // 0x94
@@ -105,7 +105,7 @@ struct YsAttack {
     u8 pad_0x9c[8];
     u8 field_a4;
     u8 pad_0xa5[0x1b];
-    YsAttack* next;             // 0xc0
+    YsAttack* next;             // 0xc0 next attack in ys_attack_list
 };
 
 // One hit-interval timer slot of YS::ATTACK_CHECK.
@@ -116,13 +116,13 @@ struct YsAttackCheckTimer {
 
 // YS::ATTACK_CHECK (size 0x54, list ys_attack_check_list linked through next).
 struct YsAttackCheck {
-    YsAtkBtlObj* owner;         // 0x00
+    YsAtkBtlObj* owner;         // 0x00 battle object this hit check belongs to
     u32 hit_bits[8];            // 0x04 one bit per attack id
     s32 combo_group;            // 0x24 last combo group hit
     s32 combo_count;            // 0x28 hits in the same combo group
     union { f32 combo_timer; u32 combo_timer_bits; }; // 0x2c set to 30.0f, counts down
-    YsAttackCheckTimer timers[4]; // 0x30
-    YsAttackCheck* next;        // 0x50
+    YsAttackCheckTimer timers[4]; // 0x30 recent attack ids with re-hit cooldown timers
+    YsAttackCheck* next;        // 0x50 next hit check in the list
 };
 
 // Row returned by YS__ATTACKPARAM__get_combo_param.

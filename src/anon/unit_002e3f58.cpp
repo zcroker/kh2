@@ -1,9 +1,14 @@
 /*
- * System overview: Functions of Ti::Cord.
- * Functions: Ti::Cord::Cord, Ti::Cord::add_vertical_force, Ti::Cord::apply_forces,
- *   Ti::Cord::get_vertical_pos, Ti::Cord::init, Ti::Cord::reset_nodes, Ti::Cord::step, vec4_dot_2,
- *   vec4_scale, Ti::Cord::get_length and 22 more.
- * Uses: Axa, cosf, sinf, fabsf, quat_copy.
+ * System overview: quaternion maths and a springy cord (rope) simulation (Ti::Cord).
+ * What it does in the game: the first half is a small quaternion library (from axis and angle, from
+ *   a rotation matrix, inverse and vector copies); the second half simulates a 41-point cord with
+ *   spring and damping forces in sub steps, probably for a rope or vine in one of the minigames or
+ *   world gimmicks (Ti:: is the prefix used for minigame code).
+ * Main functions: quat_from_axis_angle_2, quat_from_matrix/_2, the gap_002e44xx vector and
+ *   quaternion helpers; Ti__Cord__reset_nodes, apply_forces, add_vertical_force, get_vertical_pos,
+ *   step.
+ * Globals: none of its own (works on the data passed in).
+ * Connections: probably used by the Ti minigame objects (for example unit_002d62d0.cpp).
  */
 // Linked unit 0x002e3f38-0x002e5518.
 #include "../common/types.h"

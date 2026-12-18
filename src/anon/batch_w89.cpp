@@ -38,7 +38,7 @@ namespace n0011c6a8 {
 typedef unsigned int u128 __attribute__((mode(TI)));
 struct Mtx { u128 q[4]; };
 extern "C" {
-extern Mtx D_00347b30;
+extern Mtx kn_model_work_matrix;
 void func_0011d440(void);
 void fmatrix_set_identity(Mtx*);
 void kn__Motion__calc(u8*, u32, u32, u32, u32, u32, f32);

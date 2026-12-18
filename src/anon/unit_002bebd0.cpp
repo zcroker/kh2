@@ -1263,7 +1263,8 @@ namespace n002c0470 {
 s32 func_00190140(void*) asm("func_00190140");
 void worldmap__LockOnCamera__getEyeAt(void*, void*, void*) asm("worldmap__LockOnCamera__getEyeAt");
 void worldmap__Camera__update(void*) asm("worldmap__Camera__update");
-// World map lock-on camera update: gets its eye and target while its timer runs and updates the camera.
+// World map lock-on camera update: while its lock-on target is valid, gets the eye and look-at
+// points and updates the camera, returning 1; returns 0 when the target is gone.
 s32 worldmap__LockOnCamera__update(u8* p) asm("worldmap__LockOnCamera__update");
 s32 worldmap__LockOnCamera__update(u8* p) {
     if (!func_00190140(p + 100)) return 0;

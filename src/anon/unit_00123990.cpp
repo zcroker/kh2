@@ -722,7 +722,6 @@ void skeleton_matrices_mul(Obj00124810* p, Mtx* m)
 
 // 00124bb8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00124bb8 {
-// list_nth_node_rel
 void kn__Motion__ctor(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16kn__Motion__ctorjjjjjjjj");
 extern u8 kn_motion_vtable asm("kn_motion_vtable");
 // Motion object constructor: sets the motion vtable, stores the owner and clears the
@@ -1016,7 +1015,7 @@ struct Skel1253c0 {
     virtual Bone1253c0* bones();
 };
 struct Self1253c0 { u8 pad0[20]; Skel1253c0* skel; u8 pad1[16]; M1253c0* local; M1253c0* world; };
-extern M1253c0 D_003a99f0[] asm("D_003a99f0");
+extern M1253c0 dk_octdrawfile_slot_table[] asm("dk_octdrawfile_slot_table");
 s32 kn__Model__getParentSkipFlagged(Skel1253c0*, s32) asm("kn__Model__getParentSkipFlagged");
 // Works out the world matrix of each bone in a skeleton from its parent (recursive).
 /*TARGET 001253c0*/
@@ -1024,7 +1023,7 @@ void model_calc_bone_world_tree(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s
 void model_calc_bone_world_tree(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 idx, f32 f)
 {
     Bone1253c0* bones = s->skel->bones();
-    M1253c0* mats = D_003a99f0;
+    M1253c0* mats = dk_octdrawfile_slot_table;
     V1253c0* scales = (V1253c0*)&mats[s->skel->count()];
     while (idx >= 0) {
         V1253c0 t;

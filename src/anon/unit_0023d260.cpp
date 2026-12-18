@@ -1,12 +1,14 @@
 /*
- * System overview: Tz::MenuCommon, Tz::MenuObj.
- * Classes: Tz::MenuObj (6), Tz::MenuCommon (5).
- * Functions: Tz::MenuCommon::BootInit, Tz::MenuCommon::GetLastAccessData,
- *   Tz::MenuCommon::GetLastAccessSlot, Tz::MenuCommon::NewGame, Tz::MenuCommon::SetOneInter,
- *   Tz::MenuObj::CreateObj, Tz::MenuObj::DestroyObj, Tz::MenuObj::Init,
- *   Tz::MenuObj::SetProjectionPos, Tz::MenuObj::update and 8 more.
- * Uses: YS::OBJDATA, kn::Projection, kn::ModelObj, Tz::MenuObj, kn::Camera, obj_ctor_parts,
- *   dk_obj2d_is_registered, rect_sprite_create_packet_2, memset.
+ * System overview: shared menu set-up and 3D model objects in menus (Tz::MenuCommon, Tz::MenuObj).
+ * What it does in the game: MenuCommon handles boot-time menu set-up, the last used save slot, the
+ *   interlace and screen settings, and the new game reset of menu data; MenuObj shows 3D models (such
+ *   as a character) on a menu page, with their own projection, effects and GS draw contexts.
+ * Main functions: Tz__MenuCommon__BootInit/GetLastAccessData/SetOneInter/NewGame,
+ *   menubase_construct_work; Tz__MenuObj__Init/CreateObj/DestroyObj/SetProjectionPos/update,
+ *   menu_obj_destroy_once.
+ * Globals: the shared menu work area and the system settings (read through helpers here).
+ * Connections: the PAX effect manager (unit_001ddcf0.cpp) for the model effects, and the pause and
+ *   title menus that use these objects.
  */
 // Linked unit 0x0023d260-0x0023e188: Tz::MenuCommon, Tz::MenuObj.
 #include "../common/types.h"

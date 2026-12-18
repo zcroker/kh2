@@ -1,11 +1,14 @@
 /*
- * System overview: Functions of Tz::CMenuHelp, Tz::CmItem, Tz::ItemGet.
- * Functions: Tz::CMenuHelp::Create_2, Tz::CMenuHelp::FadeOut, Tz::CMenuHelp::Init,
- *   Tz::CMenuHelp::isExist, Tz::CmItem::GetItemInfo, Tz::CmItem::SelCheck,
- *   Tz::CmItem::UpdateTopSelActive, Tz::CmItem::UseItem, Tz::ItemGet::Init,
- *   Tz::ItemGet::PauseThread and 23 more.
- * Uses: Tz::CmItem, Tz::LaySeqMess, Tz::CMenuHelp, Tz::ItemGet, YS::ITEM, dk_obj2d_is_registered,
- *   camp_menu_lay, cm_top_party_info, cmenu_help_image.
+ * System overview: the Items page of the pause (camp) menu, the menu help window, the "item got"
+ *   pause and shop data checks (Tz::CmItem, Tz::CMenuHelp, Tz::ItemGet, Tz::IShopInfo).
+ * What it does in the game: the Items page builds and sorts the item list per category and reacts
+ *   to selection changes; the help window shows a line of help text at the bottom of the camp menu;
+ *   ItemGet runs the item got info in a pause thread; IShopInfo checks the shop data header.
+ * Main functions: Tz__CmItem__isSoraOnly/GetItemInfo/UpdateTopSelActive, cmitem_on_select_change;
+ *   Tz__CMenuHelp__Create_2/SetLaySeqNum/isExist, CMenuHelp::Leave; Tz__ItemGet__Thread/PauseThread;
+ *   Tz__IShopInfo__ChkData ("TZSH" magic, version 7).
+ * Globals: tz_menu_priority, camp_menu_lay_unit_image, camp_menu_lay_unit_seq.
+ * Connections: the item stat and item info windows (unit_00290f78.cpp, unit_00282c68.cpp).
  * Struct layouts: src/anon/unit_002632d0_structs.hpp.
  */
 // Linked unit 0x002632d0-0x00263ee0 (one namespace per old matched source; class methods in their own namespace).

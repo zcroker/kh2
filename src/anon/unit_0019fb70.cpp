@@ -1168,8 +1168,9 @@ void YS__ABILITY__init(void*, YsSheet*) asm("YS__ABILITY__init");
 void YS__ABILITY__check(void*) asm("YS__ABILITY__check");
 void YS__SHEET__apply_item(YsSheet*, u16) asm("YS__SHEET__apply_item");
 extern W1635Int D_01c6cabc asm("D_01c6cabc");
-// Loads a party member's stats from the saved parameters `d`: level, AP, abilities and
-// the bonus from equipped items.
+// Loads a party member's sheet from saved parameters `d` (or its own saved record when null): HP,
+// MP, strength, magic, defence and AP (level-table base plus saved bonus), MP charge times and the
+// drive gauge.
 void YS__SHEET__load(YsSheet* s, YsPartyParamRaw* d) asm("YS__SHEET__load");
 void YS__SHEET__load(YsSheet* s, YsPartyParamRaw* d) {
     if (d == 0) {
@@ -1913,7 +1914,8 @@ void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) {
 // ---- 001a2478 from src/anon/tiny_auto80_solver.cpp
 namespace n001a2478 {
 u32 count_div4_compare(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18count_div4_comparejjjjjjjj");
-// Compares a counter (divided by 4, rounded toward zero) with its limit.
+// Returns 1 when the counter value divided by 4 (rounded toward zero) has reached its limit, else
+// 0.
 u32 count_div4_compare(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18count_div4_comparejjjjjjjj");
 u32 count_div4_compare(u32 countLimit, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                       
     s32 value = ((YsCountLimit*)countLimit)->value;

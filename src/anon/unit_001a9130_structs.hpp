@@ -17,8 +17,8 @@
 
 // BAR file header.
 struct U1a9BarHdr {
-    u32 magic;               // 0x00
-    s32 count;               // 0x04
+    u32 magic;               // 0x00 BAR file magic
+    s32 count;               // 0x04 number of entries
     u32 field_8;             // 0x08
     u32 flags;               // 0x0c bit 0 and bit 1 tested (get_flag_bit0, func_001a9798)
 };
@@ -44,7 +44,7 @@ U1A9_CHECK(U1a9Model, model_id, 0x4c);
 struct U1a9ObjData {
     u32 field_0;             // 0x00
     u32 field_4;             // 0x04
-    U1a9Model* model;        // 0x08
+    U1a9Model* model;        // 0x08 model data
     u32 bar_c;               // 0x0c BAR file (bar_find_nth)
     u32 field_10;            // 0x10
     u32 bar_14;              // 0x14 BAR file (get_kna)
@@ -56,8 +56,8 @@ U1A9_CHECK(U1a9ObjData, bar_14, 0x14);
 // Table behind sys_ftst[0]: a count, then 80-byte records searched with bsearch.
 struct U1a9Ftst {
     u32 field_0;             // 0x00
-    u32 count;               // 0x04
-    u8 entries[1][80];       // 0x08
+    u32 count;               // 0x04 number of 80-byte records (bsearch length)
+    u8 entries[1][80];       // 0x08 80-byte records sorted by key
 };
 U1A9_CHECK(U1a9Ftst, count, 0x4);
 U1A9_CHECK(U1a9Ftst, entries, 0x8);
@@ -76,12 +76,12 @@ U1A9_CHECK(U1a9Font, glyph_pkt_size, 0x18);
 struct U1a9FontPacket {
     u32 font;                // 0x00 U1a9Font
     u8 pad_0x04[0x20];
-    f32 scale;            // 0x24
-    f32 aspect;            // 0x28
+    f32 scale;            // 0x24 glyph scale passed to font_put_glyph
+    f32 aspect;            // 0x28 glyph aspect (x / y) passed to font_put_glyph
     u8 pad_0x2c[0xc];
-    u32 slant;            // 0x38
+    u32 slant;            // 0x38 italic slant passed to font_put_glyph
     u8 pad_0x3c[0x4];
-    u8 qwbuf[0x10];          // 0x40
+    u8 qwbuf[0x10];          // 0x40 quadword packet buffer the glyph is written to
 };
 U1A9_CHECK(U1a9FontPacket, scale, 0x24);
 U1A9_CHECK(U1a9FontPacket, aspect, 0x28);
@@ -110,9 +110,9 @@ struct U1a9MessageDraw {
     u8 pad_0x1c[0x8];
     U1a9Measure measure;     // 0x24 block passed to message_measure_text
     u8 pad_0x3c[0x3];
-    u8 alpha;                // 0x3f
+    u8 alpha;                // 0x3f message alpha (128 = opaque), scales the colour alpha
     u8 pad_0x40[0x10];
-    char text[1];            // 0x50
+    char text[1];            // 0x50 message text (variable length)
 };
 U1A9_CHECK(U1a9MessageDraw, window, 0x18);
 U1A9_CHECK(U1a9MessageDraw, measure, 0x24);

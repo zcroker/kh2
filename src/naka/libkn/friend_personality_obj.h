@@ -9,25 +9,25 @@
 
 // Low/high pair of the move range table (getMoveRangeLow / getMoveRangeHi).
 struct FpMoveRange {
-    f32 low;  // +0x0
-    f32 hi;   // +0x4
+    f32 low;  // +0x0 lower bound of the move range (distance)
+    f32 hi;   // +0x4 upper bound of the move range (distance)
 };
 
 // Parameter block (KnFriendPersonality::param); names come from the kn::FriendPersonality getters.
 // 0xb0 bytes are known (the hop parameter table follows at hop_param_off).
 struct KnFriendPersonalityParam {
     FpMoveRange move_range[12];   // 0x00 three rows of 4, picked by the two flags
-    f32 magic_ratio;              // 0x60
-    f32 hop_ratio;                // 0x64
-    f32 search_enemy_range;       // 0x68
-    f32 lost_target_distance;     // 0x6c
+    f32 magic_ratio;              // 0x60 chance of choosing magic, ratio 0..1
+    f32 hop_ratio;                // 0x64 chance of a hop move, ratio 0..1
+    f32 search_enemy_range;       // 0x68 distance within which enemies are targeted
+    f32 lost_target_distance;     // 0x6c distance at which the target is dropped
     f32 field_70;                 // 0x70
     f32 field_74;                 // 0x74
     f32 field_78;                 // 0x78
     f32 field_7c;                 // 0x7c
-    f32 battle_cancel_distance;   // 0x80
-    f32 stay_distance;            // 0x84
-    f32 away_distance;            // 0x88
+    f32 battle_cancel_distance;   // 0x80 distance from the player at which the member leaves battle
+    f32 stay_distance;            // 0x84 distance from the player kept while idle
+    f32 away_distance;            // 0x88 distance from the player counted as too far away
     u8 pad_0x8c[0x1c];
     s32 hop_param_num;            // 0xa8 count of 32-byte hop params
     s32 hop_param_off;            // 0xac byte offset of the hop param table from the block start

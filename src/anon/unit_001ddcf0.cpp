@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of ryj::PAX, ryj::PAX::MANAGER.
- * Functions: ryj::PAX::init, ryj::PAX::Setup, ryj::PAX::Shift, ryj::PAX::ExecTask,
- *   ryj::PAX::kill_group, ryj::PAX::ReadRequest, effect_groups_prune_all,
- *   ryj::PAX::WatchTaskFinalizer, ryj::PAX::unbind, ryj::PAX::~PAX and 24 more.
- * Uses: ryj::EFFECT, ryj::PAX, ryj::PAX::MANAGER, ryj::EFFECT_DATA, GAME_MODE, getFieldMode,
- *   list_unlink_node, getGumiBattleMode, effect_groups_prune_all.
+ * System overview: the PAX particle effect manager (ryj::PAX).
+ * What it does in the game: PAX effects are the particle effects attached to objects (hits, magic,
+ *   auras). Each effect node holds users and parts; the manager creates them from data, updates the
+ *   running ones every frame, prunes finished effects and ends them all on area exit.
+ * Main functions: the PAX constructors and destructor, ryj__PAX__init/ensure/create_user,
+ *   ryj__PAX__MANAGER__update_all, effect_group_prune_finished/effect_groups_prune_all,
+ *   ryj__PAX__ExecTask/WatchTaskFinalizer, ReadRequest (common effect textures), Ensure.
+ * Globals: ryj_pax_list (the global effect list), pax_heap.
+ * Connections: the ppp particle program commands (for example unit_001fb350.cpp) that run inside
+ *   each effect part.
  * Struct layouts: src/anon/unit_001ddcf0_structs.hpp.
  */
 // Linked unit 0x001ddcf0-0x001de9a8 (one namespace per old matched source; class methods in their own namespace).

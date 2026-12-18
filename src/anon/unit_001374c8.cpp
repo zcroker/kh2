@@ -1,12 +1,14 @@
 /*
- * System overview: Functions of dk::TREASURE_INFO, dk::TREASURE_BOX_INFO, dk::TREASURE_EVENT_INFO.
- * Functions: dk::TREASURE_INFO::on, dk::TREASURE_INFO::exit, dk_treasure_box_info_init,
- *   dk_treasure_info_create_manager, dk::TREASURE_INFO::openEventInfo,
- *   dk::TREASURE_INFO::isEventInfoExist, dk::TREASURE_INFO::isEventInfoAllEnd,
- *   dk::TREASURE_BOX_INFO::destroy, dk::TREASURE_BOX_INFO::init, dk::TREASURE_BOX_INFO::update and
- *   12 more.
- * Uses: YS::ITEMPIC, dk::Obj2D, dk::Sprite, YI::IMAGE, YI::SEQUENCE, dk_sprite_set_parent,
- *   dk_obj2d_is_registered, dk_obj2d_heap, dk_obj2d_vtable.
+ * System overview: the treasure and prize info windows (dk::TREASURE_INFO and its box, event and
+ *   prize variants).
+ * What it does in the game: when Sora opens a chest, picks up a prize or gets an item from an
+ *   event, a small window shows the item picture and name for a while; requests are queued (8 box
+ *   entries, 16 prize messages) and shown one after another.
+ * Main functions: dk__TREASURE_INFO_BASE__init/update, dk__TREASURE_BOX_INFO__update/destroy,
+ *   dk__TREASURE_EVENT_INFO__init, dk__TREASURE_INFO__update/exit/off, openBoxInfo, openPrizeInfo,
+ *   createEventInfo, dk_treasure_info_create_manager.
+ * Globals: dk_obj2d_heap, dk_vsync_frame_time and the treasure info, dk::OBJ2D and sprite vtables.
+ * Connections: YS::TREASURE (the chest objects) and the 2D object groups.
  */
 #include "../common/types.h"
 #include <stdarg.h>

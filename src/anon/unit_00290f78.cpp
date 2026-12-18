@@ -1,13 +1,13 @@
 /*
- * System overview: Item parameter record (YS__ITEM_TABLE__get_param /
- *   ItemStatLayout::default_param).
- * Classes: Tz::ItemStat (11), Tz::LoadData (2), Tz (1).
- * Functions: Tz::ItemStat::CalcElem, Tz::ItemStat::CheckParam, Tz::ItemStat::CreateEquip,
- *   Tz::ItemStat::Update, Tz::ItemStat::UpdateNewItem, Tz::ItemStat::UpdateNextStat,
- *   Tz::ItemStat::isExist, Tz::LoadDataFlush, Tz::ItemStat::GetFontSeq, Tz::ItemStat::UpdateNowStat
- *   and 15 more.
- * Uses: YS::CACHE_BUFF, YS::ITEM_TABLE, YS::MESSAGE, TASK_MANAGER, Tz::ItemStat,
- *   dk_obj2d_is_registered, memset.
+ * System overview: the item stat window of the menus (Tz::ItemStat) and menu data loading.
+ * What it does in the game: in the Items, Equip and Status pages, shows an item's name, description
+ *   and stats, and works out how Strength, Magic, Defense and elemental resistance would change if
+ *   the selected item replaced the equipped one; marks the stats that change and new items.
+ * Main functions: Tz__ItemStat__Update/UpdateNewItem/UpdateNextStat/UpdateNowStat, CreateEquip,
+ *   CheckParam, CalcElem, itemstat_calc_strength/magic/defense_change, ClearSeq; LoadData::Request
+ *   and Tz::LoadDataFlush (menu data loading and the cache flush thread).
+ * Globals: probably the item table and the party save data (read through helpers here).
+ * Connections: the menu font sequences for the numbers, and the battle save records (party stats).
  */
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
@@ -750,9 +750,9 @@ u32 int_compare_lt2_eq1_gt0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 
 // 00292540 (from src/anon/batch_w1666.cpp)
 namespace n00292540 {
-extern u8 D_0035f4b8 asm("D_0035f4b8");
+extern u8 tz_load_data_flushing asm("tz_load_data_flushing");
 void func_00292540(void) asm("func_00292540");
-void func_00292540(void) { D_0035f4b8 = 0; }
+void func_00292540(void) { tz_load_data_flushing = 0; }
 }  // namespace n00292540
 
 // 00292550 (from src/anon/tiny_wrappers_more.cpp)

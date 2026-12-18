@@ -1,12 +1,14 @@
 /*
- * System overview: YS::ITEM (0x1a2a50-0x1a3a50): item use, counts and the item command list. Each
- *   function keeps the declarations of the source it was.
- * Classes: YS::ITEM (18), Tz::JmInfo (1).
- * Functions: YS::ITEM::CanUse, YS::ITEM::CanUseSub, YS::ITEM::Get, YS::ITEM::GetBackyard,
- *   YS::ITEM::GetCommand, YS::ITEM::GetForm, YS::ITEM::GetNum, YS::ITEM::MagicToItem,
- *   YS::ITEM::ReduceBackyard, YS::ITEM::Use and 13 more.
- * Uses: YS::SHEET, YS::SAVERAM_BATTLE, YS::ITEM_TABLE, YS::PARTRAM, YS::PROGRESS, save_data,
- *   saveram_battle.
+ * System overview: item use and item commands (YS::ITEM).
+ * What it does in the game: uses an item on a party member (or the whole party for some items),
+ *   applying HP, MP, Drive and stat effects; checks whether an item can be used; refills the battle
+ *   item slots from the stock; builds item name messages with icons; and fills the Items entries of
+ *   the battle command menu.
+ * Main functions: YS__ITEM__Use/UseSub, CanUse/CanUseSub, MakeMessage and item_make_message_static,
+ *   GetCommand, GetForm, item_take_backyard_of_kind, item_command_list_add, the party refill
+ *   (func_001a3710).
+ * Globals: saveram_battle, save_data.
+ * Connections: the battle save records (unit_00188848.cpp) and the battle command menu.
  * Struct layouts: src/anon/unit_001a2a50_structs.hpp.
  */
 #include "../common/types.h"
@@ -17,9 +19,9 @@
 // by asm label. Its data: two form/item u16 tables in .rodata (0x36d458) and the 32-byte command
 // message buffer in .bss (0x1c6cac0).
 
-static const u16 D_0036d458[8] = { 0x0000, 0x001a, 0x001b, 0x0233, 0x001f, 0x001d, 0x001e, 0x0000 };
+static const u16 ys_item_form_to_item[8] = { 0x0000, 0x001a, 0x001b, 0x0233, 0x001f, 0x001d, 0x001e, 0x0000 };
 static const u16 ys_item_magic_to_item[6] = { 0x0015, 0x0016, 0x0017, 0x0018, 0x0057, 0x0058 };
-static u8 D_01c6cac0[32];
+static u8 ys_item_command_message_buffer[32];
 
 // 001a2a50
 namespace i0 {
@@ -456,7 +458,7 @@ s32 YS__ITEM__GetNum(u32 id, s32 mode) {
 namespace i12 {
 u32 func_001a36e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS4ITEM10FormToItemEi");
 u32 func_001a36e0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return D_0036d458[a0];
+    return ys_item_form_to_item[a0];
 }
 
 u32 YS__ITEM__MagicToItem(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ITEM__MagicToItem");
@@ -518,7 +520,7 @@ u32 item_make_message_static(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r6 = r5;
     r5 = r4;
-    r16 = (u32)&D_01c6cac0;
+    r16 = (u32)&ys_item_command_message_buffer;
     r4 = r16;
     r2 = YS__ITEM__MakeMessage(r4, r5, r6, r7);
     r2 = r16;

@@ -62,7 +62,7 @@ struct HIT {
     VEC pos;
 };
 
-static VEC D_01e2bf90;
+static VEC ts_trap_result_vector;
 
 extern VEC D_0034eef0;
 
@@ -119,8 +119,8 @@ void trap_attack_hit_mark_pos(BD_VALUE* bd) {
 
 extern "C" void func_002e8b80(BD_VALUE* bd) {
     const VEC& s = D_0034eef0;
-    D_01e2bf90 = s;
-    bd[0].p = &D_01e2bf90;
+    ts_trap_result_vector = s;
+    bd[0].p = &ts_trap_result_vector;
 }
 
 extern "C" void func_002e8ba8(BD_VALUE* bd) {
@@ -165,8 +165,8 @@ extern "C" void func_002e8c90(BD_VALUE* bd) {
 
 extern "C" void Ts__trap_flare_get_pos(BD_VALUE* bd) {
     VEC t(*(VEC*)bd[0].p);
-    D_01e2bf90 = t;
-    bd[0].p = &D_01e2bf90;
+    ts_trap_result_vector = t;
+    bd[0].p = &ts_trap_result_vector;
 }
 
 namespace Ts {
@@ -185,12 +185,12 @@ extern "C" void Ts__trap_limit_aladdin_exclamation_mark_pos(BD_VALUE* bd) {
     nd = EachCollision(e, 0, 0);
     if (nd || (nd = EachCollision(e, 1, 0)) != 0) {
         YS__COLLISION__set(&h, e, nd);
-        D_01e2bf90 = h.pos;
-        D_01e2bf90.y -= h.f8 + 30.0f;
+        ts_trap_result_vector = h.pos;
+        ts_trap_result_vector.y -= h.f8 + 30.0f;
     } else {
-        D_01e2bf90 = *(VEC*)YS__OBJ__get_pos(e);
+        ts_trap_result_vector = *(VEC*)YS__OBJ__get_pos(e);
     }
-    bd[0].p = &D_01e2bf90;
+    bd[0].p = &ts_trap_result_vector;
 }
 
 extern "C" void func_002e8de8(BD_VALUE* bd) {

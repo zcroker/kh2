@@ -1,12 +1,14 @@
 /*
- * System overview: File 0x189d38-0x18aac0: event key walkers, collision shape tests and placement
- *   helpers. Old copies came from _nsa files: the unit.
- * Classes: YS::ANMATR (4), YS::COLLISION_DATA (2), YS::COLLISION (1).
- * Functions: YS::ANMATR::ReactionCommand, YS::ANMATR::TriggerEffect, YS::ANMATR::each_range,
- *   YS::ANMATR::each_trigger, YS::COLLISION_DATA::next_elem, YS::COLLISION_DATA::select,
- *   YS::COLLISION::set, body_pushout_if_round, body_cylinder_overlap, body_ellipsoid_overlap and 8
- *   more.
- * Uses: YS::OBJ, YS::PLAYER_COMMAND, YS::LIMIT, YS::MOTION, ryj::PAX, fabsf, ys_player.
+ * System overview: animation attributes and collision shape tests (YS::ANMATR, YS::COLLISION).
+ * What it does in the game: animations carry attribute keys and ranges that fire effects or offer a
+ *   reaction command (the Triangle prompt) at set times; the collision part tests overlap between
+ *   spheres and other shapes, pushes round bodies apart, fills collision records and measures the
+ *   distance from a point to a shape.
+ * Main functions: YS__ANMATR__TriggerEffect/ReactionCommand/each_range/each_trigger;
+ *   collision_sphere_hit, state_dispatch_0_1_3 (overlap by shape types), body_pushout_vector,
+ *   body_pushout_if_round, YS__COLLISION__set, obj_get_distance.
+ * Globals: ys_player.
+ * Connections: the YS object and motion systems, the special command slot for reaction commands.
  * Struct layouts: src/anon/unit_00189d38_structs.hpp.
  */
 // File 0x189d38-0x18aac0: event key walkers, collision shape tests and placement helpers.

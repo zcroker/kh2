@@ -1,11 +1,14 @@
 /*
- * System overview: Functions of worldmap::Libretto, worldmap::Manager, worldmap::Obj.
- * Functions: entry_set_vec4, dk::WM_COMMON::exit, worldmap::Manager::exit, worldmap::Manager::read,
- *   worldmap::Manager::readPack, worldmap::Libretto::execThread, worldmap::Libretto::pushMotion,
- *   worldmap::Manager::readPackEnable, worldmap::Manager::readPackDisable,
- *   worldmap::Libretto::isExistObj and 28 more.
- * Uses: worldmap::Libretto, YS::OBJ, YS::CACHE_BUFF, menu::ObjWidget, menu::Widget, bar_find_nth,
- *   set_table_word, menu_alloc_and_init, dk_wm_common_world_map.
+ * System overview: world map objects, story scenes ("libretto") and the world map manager.
+ * What it does in the game: on the world map screen, places the world symbols, Gummi Ship and
+ *   exits, applies their states, plays the small story scene widgets (libretto) with their motions,
+ *   and starts and closes the whole world map (camera, root window, lock-on, data pack loading).
+ * Main functions: worldmap__Libretto__start/leaveObj/startMotion/pushMotion
+ *   (Libretto::leaveAllObj), worldmap__Obj__appear/next/applyStateAll,
+ *   worldmap__Manager__readPack/read/initialize/exit.
+ * Globals: worldmap_libretto_current, str_libretto_wm_bar_fmt, region_data_language, ys_player.
+ * Connections: the world map landing menu and background helpers (unit_002c2228.cpp), the camera
+ *   manager and the darkness (fade) effect.
  * Struct layouts: src/anon/unit_002be020_structs.hpp.
  */
 #include "../common/types.h"

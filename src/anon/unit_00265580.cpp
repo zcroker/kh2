@@ -278,8 +278,9 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 struct NoTail_00265b88 { ~NoTail_00265b88() {} };
-// Status menu: returns early when any list row is on screen, otherwise refreshes the
-// list.
+// Status menu: tests in turn whether the base sprite, any of its 20 list rows, the list selection
+// or the sub selection is still on screen, stopping at the first that is (the result is left in
+// the return register).
 /*TARGET 00265b88*/
 void cmstat_is_exist_list_all() asm("cmstat_is_exist_list_all");
 void cmstat_is_exist_list_all() {

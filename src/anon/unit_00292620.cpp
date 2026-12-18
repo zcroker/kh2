@@ -13,9 +13,9 @@
 
 // 00292620 (gap: unwritten in the old code; the task end callback that LoadDataFlush installs)
 namespace n00292620 {
-extern u8 D_0035f4b8 asm("D_0035f4b8");
+extern u8 tz_load_data_flushing asm("tz_load_data_flushing");
 void func_00292620() asm("func_00292620");
-void func_00292620() { D_0035f4b8 = 0; }
+void func_00292620() { tz_load_data_flushing = 0; }
 }  // namespace n00292620
 
 // 00292630 (from src/anon/batch_w44.cpp)
@@ -25,10 +25,10 @@ u8* func_00103eb0(void) asm("func_00103eb0");
 s32 TASK_MANAGER__hasTask(void*, void*) asm("TASK_MANAGER__hasTask");
 void func_00292608(void) asm("func_00292608");
 s32 YS__CACHE_BUFF__IsFlushing(void) asm("YS__CACHE_BUFF__IsFlushing");
-extern u8 D_0035f4b8 asm("D_0035f4b8");
+extern u8 tz_load_data_flushing asm("tz_load_data_flushing");
 // Tz::LoadDataIsFlushing(): true while load data is still being flushed.
 s32 LoadDataIsFlushing(void) {
-    s32 r = D_0035f4b8;
+    s32 r = tz_load_data_flushing;
     if (TASK_MANAGER__hasTask(*(void**)(func_00103eb0() + 4), (void*)func_00292608)) return 1;
     if (!r) r = YS__CACHE_BUFF__IsFlushing();
     return r;

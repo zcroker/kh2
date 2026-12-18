@@ -82,7 +82,7 @@ struct S167a { u8 pad[68]; void* p; u8 pad2[24]; };
 struct S167b { u8 pad[384]; };
 extern S167a pad_ports_logical[];
 extern S167b pad_ports[];
-extern s32 D_004f5250;
+extern s32 ys_pad_button_map_index;
 extern u32 D_0034d780;
 void pad_set_button_map(int);
 // 00167c30: moved to src/anon/unit_00167358.cpp

@@ -1,10 +1,17 @@
 /*
- * System overview: Probably standalone helpers: pppKeParMatR, pppKeLnsArndT, ke_lns_arnd_draw_work,
- *   ke_lns_clm_draw_work and 20 more.
- * Functions: pppKeParMatR, pppKeLnsArndT, ke_lns_arnd_draw_work, ke_lns_clm_draw_work,
- *   ke_lns_crn_draw_work, ke_lns_fls_draw_work, pppKeGrvEff, pppKeHitBorn, pppKeHitChkPxB,
- *   pppKeHmgEff and 34 more.
- * Uses: KeLnsArnd_Draw, KeLnsArnd_Init, KeLnsClm_Draw, KeLnsClm_Init.
+ * System overview: particle program commands for lens flares and particle forces (the "ppp" effect
+ *   scripts, Ke* family).
+ * What it does in the game: the effect system runs small per-part programs; this file holds the
+ *   lens flare parts (loop, around, column, corona/corner, flash), each with an update, a Draw that
+ *   scales its colour by the effect manager's colour scale, and a Con(structor) that sets it up, plus
+ *   particle forces: homing (pppKeHmgEff), gravity point (pppKeGrvEff), hit checks against a ball or
+ *   line (pppKeHitChkPxB, pppKeHitBorn) and matrix commands (pppKeMatSN, pppKeParMatR).
+ * Main functions: pppKeLns*T / *TDraw / *TCon, ke_lns_*_draw_work (draw with the projection
+ *   matrix).
+ * Globals: ppp_cur_pobj (the current effect object), ppp_proj_matrix, ppp_part_mng, ppp_part_scale,
+ *   ppp_stop, ke_lns_default_head.
+ * Connections: the KeLns*_Init/_Draw base parts and sceVu0 vector maths; the matching layouts are
+ *   in unit_001fb350_obj.h.
  */
 // Linked unit 0x001fb350-0x001fc720 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

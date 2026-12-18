@@ -529,7 +529,7 @@ void Tz__JmReport__LeaveAll(void) {
 namespace n00296b08 {
 // 00296b08
 extern u8 jm_report_file_requested asm("jm_report_file_requested");
-extern u8 D_0035f591 asm("D_0035f591");
+extern u8 jm_report_panels_created asm("jm_report_panels_created");
 void Tz__JmReport__FileAlloc(void) asm("Tz__JmReport__FileAlloc");
 void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
 // Journal story page load step: allocates the file if needed, then creates the pictures once it has loaded.
@@ -537,9 +537,9 @@ void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
 void Tz__JmReport__UpdateLoad(void) asm("Tz__JmReport__UpdateLoad");
 void Tz__JmReport__UpdateLoad(void)
 {
-    if (!(jm_report_file_requested && D_0035f591)) {
+    if (!(jm_report_file_requested && jm_report_panels_created)) {
         if (!jm_report_file_requested) Tz__JmReport__FileAlloc();
-        if (jm_report_file_requested && !D_0035f591) Tz__JmReport__CreateGra(1);
+        if (jm_report_file_requested && !jm_report_panels_created) Tz__JmReport__CreateGra(1);
     }
 }
 }  // namespace n00296b08
@@ -558,7 +558,7 @@ void func_00139620(u8*) asm("func_00139620");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 extern u8 jm_report_file_requested asm("jm_report_file_requested");
-extern u8 D_0035f591 asm("D_0035f591");
+extern u8 jm_report_panels_created asm("jm_report_panels_created");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jm_report_layfile asm("jm_report_layfile");
@@ -569,19 +569,19 @@ extern s32 D_00374748 asm("D_00374748");
 extern s32 D_0037474c asm("D_0037474c");
 extern s32 D_00374738 asm("D_00374738");
 /*TARGET 00296b80*/
-// Sets up the two party-member panels (i = 0, 1) once, then marks D_0035f591.
+// Sets up the two party-member panels (i = 0, 1) once, then marks jm_report_panels_created.
 // The globals read through block-local pointers (pd, pa, pb, pg) and the constant in `one` are
 // loop invariants that live two or more insns, so the loop pass moves them out; they get no
 // register and are loaded again at each use. p is set inside the i == 0 arm; the loop pass moves it out too (s7).
 void Tz__JmReport__CreateGra(u8 flag) asm("Tz__JmReport__CreateGra");
-// Sets up the two party-member panels (i = 0, 1) once, then marks D_0035f591.
+// Sets up the two party-member panels (i = 0, 1) once, then marks jm_report_panels_created.
 // The globals read through block-local pointers (pd, pa, pb, pg) and the constant in `one` are
 // loop invariants that live two or more insns, so the loop pass moves them out; they get no
 // register and are loaded again at each use. p is set inside the i == 0 arm; the loop pass moves it out too (s7).
 void Tz__JmReport__CreateGra(u8 flag) {
     u8* w = func_002766d0();
     if (jm_report_file_requested == 0) return;
-    if (D_0035f591 != 0) return;
+    if (jm_report_panels_created != 0) return;
     u8* q0 = w + 0x18;
     s32 i = 0;
     s32 a = func_0023aa18(q0);
@@ -618,7 +618,7 @@ void Tz__JmReport__CreateGra(u8 flag) {
         }
         i++;
     } while (i < 2);
-    D_0035f591 = 1;
+    jm_report_panels_created = 1;
 }
 }  // namespace n00296b80
 

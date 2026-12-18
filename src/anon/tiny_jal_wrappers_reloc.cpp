@@ -66,7 +66,7 @@ extern u8 ti_mg_jump_pooh_vtable;
 extern u8 D_0036a070;
 extern u8 D_003757e0;
 extern u8 str_cdchgsys_illegal_call;
-extern u8 D_01c6cac0;
+extern u8 ys_item_command_message_buffer;
 extern u8 ys_mission_work;
 extern u8 D_01d49388;
 extern u8 D_01d5ba10;

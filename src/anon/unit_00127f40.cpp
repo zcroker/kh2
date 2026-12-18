@@ -19,7 +19,7 @@ struct P3 { u32 vt; H3* h; u32 base; u32 a; u32 b; u32 c; };
 namespace g00127ec8 {
 void kn__Motion__ctor(void*) asm("kn__Motion__ctor");
 extern void* kn_motion_prototype0_vtable[] asm("kn_motion_prototype0_vtable");
-extern E64 D_003a99f0[] asm("D_003a99f0");
+extern E64 dk_octdrawfile_slot_table[] asm("dk_octdrawfile_slot_table");
 void kn__ModelHRC__setHierarchy(u8*, s32) asm("kn__ModelHRC__setHierarchy");
 // Motion prototype constructor (second copy): builds the base motion and points its bone
 // buffers into the shared work area.
@@ -29,8 +29,8 @@ void func_00127ec8(P3* p) {
     p->vt = (u32)kn_motion_prototype0_vtable;
     H3* h = p->h;
     s32 n = h->hi - h->lo;
-    p->base = (u32)D_003a99f0;
-    p->a = (u32)(D_003a99f0 + h->hi);
+    p->base = (u32)dk_octdrawfile_slot_table;
+    p->a = (u32)(dk_octdrawfile_slot_table + h->hi);
     p->b = (u32)((E64*)p->a + n);
     p->c = (u32)((E64*)p->b + n);
     kn__ModelHRC__setHierarchy((u8*)h + h->off, n);
@@ -42,7 +42,7 @@ namespace n00127f40 {
 void kn__Motion__ctor(void*) asm("kn__Motion__ctor");
 // obj_ctor_347b88
 extern void* kn_motion_prototype0_vtable[] asm("kn_motion_prototype0_vtable");
-extern E64 D_003a99f0[] asm("D_003a99f0");
+extern E64 dk_octdrawfile_slot_table[] asm("dk_octdrawfile_slot_table");
 void kn__ModelHRC__setHierarchy(u8*, s32) asm("kn__ModelHRC__setHierarchy");
 // Motion prototype constructor: builds the base motion, sets its vtable and points its
 // bone buffers into the shared work area.
@@ -53,8 +53,8 @@ void kn__MotionPrototype0__ctor(P3* p) {
     p->vt = (u32)kn_motion_prototype0_vtable;
     H3* h = p->h;
     s32 n = h->hi - h->lo;
-    p->base = (u32)D_003a99f0;
-    p->a = (u32)(D_003a99f0 + h->hi);
+    p->base = (u32)dk_octdrawfile_slot_table;
+    p->a = (u32)(dk_octdrawfile_slot_table + h->hi);
     p->b = (u32)((E64*)p->a + n);
     p->c = (u32)((E64*)p->b + n);
     kn__ModelHRC__setHierarchy((u8*)h + h->off, n);

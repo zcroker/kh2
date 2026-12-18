@@ -36,8 +36,8 @@ extern YsChangeForm* ys_changeform_instance asm("ys_changeform_instance");
 void ys_printf(const char*) asm("TASK__kill");
 void YS__SHEET__add_hp(u8*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__add_mp(u8*, s32, s32) asm("YS__SHEET__add_mp");
-// Debug cheat: refills the Drive Form's HP when a form is active, else prints the
-// message.
+// Adds 6 HP and 6 MP to the active Drive Form's sheet; when no form (or no sheet) is active,
+// prints message `m` instead.
 void func_001b6a50(const char* m) asm("func_001b6a50");
 void func_001b6a50(const char* m) {
     if (ys_changeform_instance == 0 || ys_changeform_instance->sheet == 0) {
@@ -1305,7 +1305,7 @@ void zero_global_byte_f(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte_f
 // 001b8228 (was src/anon/batch_w22.cpp)
 namespace n001b8228 {
 // --- 001b8228
-extern u8 D_003a99f0[] asm("D_003a99f0");
+extern u8 dk_octdrawfile_slot_table[] asm("dk_octdrawfile_slot_table");
 extern u8* qwbuf_cur asm("qwbuf_cur");
 extern u8* qwbuf_end asm("qwbuf_end");
 extern u8* qwbuf_base asm("qwbuf_base");
@@ -1314,7 +1314,7 @@ extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
 /*TARGET 001b8228*/
 void qwbuf_use_ram(void) asm("qwbuf_use_ram");
 void qwbuf_use_ram(void) {
-    u8* p = D_003a99f0;
+    u8* p = dk_octdrawfile_slot_table;
     qwbuf_on_spr = 0;
     qwbuf_end = p + 16384;
     qwbuf_base = p;

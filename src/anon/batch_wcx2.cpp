@@ -1130,7 +1130,7 @@ void dk__WM_LANDING__set_mode2(Obj54* o);  // 0x002c3368: definition moved into 
 
 struct Grid55 { s8 cols; u8 pad; s16 size; };
 struct UV55 { s16 u[4]; s16 v[4]; };
-extern Grid55 D_00374cd0[];
+extern Grid55 jm_puzzle_grid_layout_table[];
 u32* func_002b23e0__86355(s32) asm("Tz__JmPuzzle__GetImageInfo");
 static inline void Put55(UV55* o, const UV55& t, s32 a, s32 b, s32 c, s32 d)
 {
@@ -2929,7 +2929,7 @@ struct T2_001b14d8 { u32 a, b; };
 extern T2_001b14d8 ys_light_list;
 struct Sub_001b14d8 { u8 pad[640]; s32 arr[16]; };
 extern Sub_001b14d8 ys_light_pool;
-extern s32 D_01d443c8;
+extern s32 ys_light_pool_free_count;
 extern u8 ys_light_lights_off;
 void YS__LIGHT__Exec();
 void func_001b18e8();
@@ -4569,7 +4569,7 @@ struct V2e8d08 {
 } __attribute__((aligned(16)));
 struct E2e8d08 { u32 f0; u8* e; };
 struct Hit2e8d08 { u32 f0; u32 f4; f32 f8; union { s32 n; u8* p; E2e8d08* q; V2e8d08* v; }; V2e8d08 pos; };
-extern V2e8d08 D_01e2bf90;
+extern V2e8d08 ts_trap_result_vector;
 void* func_0016bba8__2e8d08(u8*, u32, u32) asm("func_0016bba8");
 void func_0018a818__2e8d08(Hit2e8d08*, u8*, void*) asm("YS__COLLISION__set");
 V2e8d08* func_0016c028__2e8d08(u8*) asm("YS__OBJ__get_pos");
@@ -5907,8 +5907,8 @@ extern s8 D_004f3b50;
 extern s8 D_004f3b58;
 extern u8 D_004f3b60[];
 extern u8 D_004f3e70[];
-extern u8 D_0034c768;
-extern u8 D_0034c76c;
+extern u8 screen_blend_b_alpha;
+extern u8 screen_blend_a_alpha;
 void rect_sprite_create_packet_2(u8* s);
 void func_002fd188(void (*fn)(void));
 void func_001623d8(void);

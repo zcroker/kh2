@@ -16,16 +16,16 @@
 
 // Vtable of the YsWindowObj2d child: slot 0x8 is called by the window dtors, slot 0x10 by draw.
 struct WinChildVt {
-    u32 fn_0;
-    u32 fn_4;
-    u32 dtor;     // 0x8
-    u32 fn_c;
-    u32 draw;     // 0x10
+    u32 fn_0;  // vtable slot 0
+    u32 fn_4;  // vtable slot 1
+    u32 dtor;     // 0x8 destructor, called by the window destructors
+    u32 fn_c;  // vtable slot 3
+    u32 draw;     // 0x10 draw function, called by the window draw
 };
 U31F2F8_CHECK(WinChildVt, dtor, 0x8);
 U31F2F8_CHECK(WinChildVt, draw, 0x10);
 struct WinChild {
-    WinChildVt* vt;
+    WinChildVt* vt;  // vtable of the child object
 };
 
 // Object whose word at 0x70 is set to 3 by func_0031f8c8.

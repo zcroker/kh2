@@ -159,14 +159,14 @@ Ent253330* campmenu_find_entry(s32 key) {
 
 // 00253380 (was src/anon/batch_w27.cpp)
 namespace n00253380 {
-extern s16 D_003726b8[] asm("D_003726b8");
-// Returns 1 if menu id `x` is in the D_003726b8 list, else 0.
+extern s16 campmenu_id_list[] asm("campmenu_id_list");
+// Returns 1 if menu id `x` is in the campmenu_id_list list, else 0.
 /*TARGET 00253380*/
 s32 campmenu_id_in_table(s32 x) asm("campmenu_id_in_table");
 s32 campmenu_id_in_table(s32 x) {
     s32 found = 0;
-    for (s32 i = 0; D_003726b8[i] >= 0; i++) {
-        if (D_003726b8[i] == x) { found = 1; break; }
+    for (s32 i = 0; campmenu_id_list[i] >= 0; i++) {
+        if (campmenu_id_list[i] == x) { found = 1; break; }
     }
     return found;
 }

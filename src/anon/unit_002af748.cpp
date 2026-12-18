@@ -1,9 +1,10 @@
 /*
- * System overview: Functions of Tz::JmPuzzle.
- * Functions: Tz::JmPuzzle::CtrlGame, Tz::JmPuzzle::CtrlSel, Tz::JmPuzzle::SetupGame,
- *   Tz::JmPuzzle::SetupTutorial.
- * Uses: Tz::JmPuzzle, Tz::Jiminy, Tz::Select, Tz::SelHist, YS::MESSAGE, global_zero_4dwords,
- *   halfword_table_374cb0, jiminy_item_image, jiminy_item_seq.
+ * System overview: the Journal puzzle board and puzzle tutorial (Tz::JmPuzzle, second part).
+ * What it does in the game: sets up the puzzle game page from the image info, runs the board each
+ *   frame (pad input to move around and place pieces) and sets up the puzzle tutorial page.
+ * Main functions: Tz__JmPuzzle__SetupGame, CtrlGame, SetupTutorial.
+ * Globals: jiminy_list_sel, jiminy_item_seq, jiminy_item_image, tz_menu_priority.
+ * Connections: the rest of the puzzle page (unit_002b0950.cpp).
  */
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"
@@ -183,7 +184,7 @@ extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern U638 jm_puzzle_work asm("jm_puzzle_work");
 extern s32 jm_puzzle_cursor asm("jm_puzzle_cursor");
-extern s8 D_00374cd0[2][4] asm("D_00374cd0");
+extern s8 jm_puzzle_grid_layout_table[2][4] asm("jm_puzzle_grid_layout_table");
 extern s16 D_00374cc0[2] asm("D_00374cc0");
 // Sets up the Journal puzzle game page: reads the image info, sets the current piece
 // flags and creates the cover, pictures and text.
@@ -200,9 +201,9 @@ void Tz__JmPuzzle__SetupGame(void) {
         jm_puzzle_work.p->a[i] = 0;
         jm_puzzle_work.p->b[i] = 0;
     }
-    jm_puzzle_work.p->c = D_00374cd0[(o->w >> 27) & 1][0];
+    jm_puzzle_work.p->c = jm_puzzle_grid_layout_table[(o->w >> 27) & 1][0];
     attr = 0x60000008;
-    jm_puzzle_work.p->d = D_00374cd0[(o->w >> 27) & 1][1];
+    jm_puzzle_work.p->d = jm_puzzle_grid_layout_table[(o->w >> 27) & 1][1];
     jm_puzzle_work.p->flags &= ~0x400;
     jm_puzzle_work.p->flags &= ~0x800;
     jm_puzzle_work.p->flags &= ~0x3000;

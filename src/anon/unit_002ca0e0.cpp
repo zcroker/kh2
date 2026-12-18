@@ -1,14 +1,13 @@
 /*
- * System overview: World map gummi route landing menu (dk::WM_GLANDING): C2/C1, D2/D1/D0, the menu
- *   methods, dk::SE::Play (emitted at the end of this file) and the .rodata tables at 0x375818.
- * Classes: dk::WM_GLANDING (9).
- * Functions: dk::WM_GLANDING::get_jump_flag, dk::WM_GLANDING::WM_GLANDING,
- *   dk::WM_GLANDING::WM_GLANDING_2, dk::WM_GLANDING::create,
- *   dk::WM_GLANDING::createSelectDeparture, dk::WM_GLANDING::draw,
- *   dk::WM_GLANDING::drawSelectDeparture, dk::WM_GLANDING::dtor_delete, dk::WM_GLANDING::select,
- *   func_002ca200 and 9 more.
- * Uses: Tz::Select, Tz::LightCur, Tz::Layout, dk::WM_GLANDING, YI::IMAGE_FREEZE,
- *   pad_set_button_map, dk_obj2d_is_registered, dk_obj2d_heap, dk_obj2d_vtable.
+ * System overview: the Gummi route landing menu on the world map (dk::WM_GLANDING).
+ * What it does in the game: when Sora picks a Gummi route on the world map, this menu lets the
+ *   player choose the departure point; it loads its file and layout, draws the departure list as the
+ *   cursor moves and hands back to the total info window when closed.
+ * Main functions: the WM_GLANDING constructor and destructors, dk__WM_GLANDING__create/
+ *   createSelectDeparture/draw/drawSelectDeparture, the open functions (func_002ca630, func_002cab98)
+ *   and the exists check.
+ * Globals: dk_wm_glanding_vtable, dk_wm_glanding_instance and the dk::OBJ2D and Tz::Layout vtables.
+ * Connections: the world landing menu and total info panel (unit_002c2228.cpp, unit_002c10e0.cpp).
  */
 // Linked unit 0x2ca0e0-0x2cac58: world map gummi route landing menu (dk::WM_GLANDING): C2/C1, D2/D1/D0,
 // the menu methods, dk::SE::Play (emitted at the end of this file) and the .rodata tables at 0x375818.

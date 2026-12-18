@@ -259,8 +259,8 @@ void func_0016bd60(u32, s32) asm("func_0016bd60");
 u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 s32 func_0016a040(u32) asm("func_0016a040");
 void YS__OBJ__stop(u32, u32, f32) asm("YS__OBJ__stop");
-extern s8 D_01c60500 asm("D_01c60500");
-extern V4 D_01c60510 asm("D_01c60510");
+extern s8 ys_action_zero_vector_guard asm("ys_action_zero_vector_guard");
+extern V4 ys_action_zero_vector asm("ys_action_zero_vector");
 void func_0017bef8(void) asm("func_0017bef8");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 s32 func_00180cd0(u8*) asm("func_00180cd0");

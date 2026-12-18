@@ -53,12 +53,12 @@ namespace n0021e9a8 {
 u32 ppp_spr_buffer_flip(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19ppp_spr_buffer_flipjjjj");
 // 0x0019ff78: definition moved into src/anon/unit_0019fb70.cpp
 
-extern u8 D_01d9e6b0 asm("D_01d9e6b0");
+extern u8 ppp_spr_buffer_select asm("ppp_spr_buffer_select");
 // Flips between the two effect sprite buffers and returns the VIF offset code for the
 // one now in use.
 u32 ppp_spr_buffer_flip(u32 a0, u32 a1, u32 a2, u32 a3) {  // select_vif_regs
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
-    r13 = (u32)&D_01d9e6b0;
+    r13 = (u32)&ppp_spr_buffer_select;
     r14 = (u32)(0x7000u << 16);
     r15 = (u32)(*(u8*)((u32)r13));
     r2 = (u32)(0x7000u << 16);

@@ -1,9 +1,11 @@
 /*
- * System overview: Functions of Tz::CmAbility.
- * Functions: Tz::CmAbility::CtrlSel, Tz::CmAbility::CtrlTop, Tz::CmAbility::SetupFormSelector,
- *   Tz::CmAbility::SetupSel.
- * Uses: Tz::CmAbility, Tz::SelHist, Tz::Select, Tz::CmTop, Tz::CMenuHelp, camp_menu_lay,
- *   camp_menu_list_sel, camp_menu_scroll_bar, cm_ability_work.
+ * System overview: the Abilities page of the pause (camp) menu (Tz::CmAbility).
+ * What it does in the game: lets the player pick a party member or Drive Form and turn abilities on
+ *   and off; this file sets up the form selector and the ability list and runs the top control.
+ * Main functions: Tz__CmAbility__SetupFormSelector, SetupSel, CtrlTop.
+ * Globals: cm_ability_work, camp_menu_list_sel, camp_menu_lay, camp_menu_lay_unit_image.
+ * Connections: the battle save records (party and form abilities, unit_00188848.cpp) and the camp
+ *   menu layouts.
  */
 // Linked unit 0x00277708-0x002788c0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

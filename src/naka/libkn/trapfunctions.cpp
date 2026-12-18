@@ -421,7 +421,7 @@ struct TRAP { void (*fn)(BD_VALUE*); u32 flags; };
 }  // namespace kn
 
 extern "C" {
-kn::TRAP D_00363a40[60] = {
+kn::TRAP kn_trap_table[60] = {
     { kn::trap_2f0700, 0 },
     { kn::trap_empty_func, 2 },
     { kn::trap_2f0740, 0x40000001 },

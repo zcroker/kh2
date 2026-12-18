@@ -18,10 +18,10 @@
 // Event bin command, signed view. start_id goes to sa__EVENT__checkStart / isJumpMode.
 struct EvCmd {
     u8 pad_0[4];
-    s16 start_id;   // 0x4
-    s16 arg_6;      // 0x6
-    s16 arg_8;      // 0x8
-    s16 arg_a;      // 0xa
+    s16 start_id;   // 0x4 event frame the command fires on (checked by sa__EVENT__checkStart)
+    s16 arg_6;      // 0x6 first argument, often an actor entry index for func_00227d10
+    s16 arg_8;      // 0x8 second argument (entry index or value, per command)
+    s16 arg_a;      // 0xa third argument (a flag or a time halved in frames)
 };
 U22D358_CHECK(EvCmd, start_id, 0x4);
 U22D358_CHECK(EvCmd, arg_6, 0x6);
@@ -31,9 +31,9 @@ U22D358_CHECK(EvCmd, arg_a, 0xa);
 // Same command header read as unsigned halves.
 struct EvCmdU {
     u8 pad_0[4];
-    u16 start_id;   // 0x4
-    u16 arg_6;      // 0x6
-    u16 arg_8;      // 0x8
+    u16 start_id;   // 0x4 event frame the command fires on, unsigned view
+    u16 arg_6;      // 0x6 first argument, unsigned view (e.g. a frame count read as float)
+    u16 arg_8;      // 0x8 second argument, unsigned view
 };
 U22D358_CHECK(EvCmdU, start_id, 0x4);
 U22D358_CHECK(EvCmdU, arg_8, 0x8);
@@ -41,11 +41,11 @@ U22D358_CHECK(EvCmdU, arg_8, 0x8);
 // Command with byte arguments (set_bin_bg_grupe, func_0022f280).
 struct EvCmdB {
     u8 pad_0[4];
-    s16 start_id;   // 0x4
-    s8 arg_6;       // 0x6
-    s8 arg_7;       // 0x7
-    u16 arg_8;      // 0x8
-    s8 arg_a;       // 0xa
+    s16 start_id;   // 0x4 event frame the command fires on
+    s8 arg_6;       // 0x6 byte argument (BG group id passed to func_0015ee10/90)
+    s8 arg_7;       // 0x7 byte argument, 0 picks the func_0015ee10 path
+    u16 arg_8;      // 0x8 halfword argument
+    s8 arg_a;       // 0xa byte argument
 };
 U22D358_CHECK(EvCmdB, arg_6, 0x6);
 U22D358_CHECK(EvCmdB, arg_7, 0x7);
@@ -58,7 +58,7 @@ struct EvCmdPosi {
     s16 field_4;    // 0x4
     u8 pad_6[0x1e];
     s16 entry_id;   // 0x24, compared with EvEntryWork id
-    u16 start_id;   // 0x26
+    u16 start_id;   // 0x26 event frame the command fires on
 };
 U22D358_CHECK(EvCmdPosi, entry_id, 0x24);
 U22D358_CHECK(EvCmdPosi, start_id, 0x26);
@@ -66,8 +66,8 @@ U22D358_CHECK(EvCmdPosi, start_id, 0x26);
 // set_scale_seq command: floats at 0x8/0xc read through func_00227c78.
 struct EvCmdScale {
     u8 pad_0[4];
-    s16 start_id;   // 0x4
-    s16 entry_id;   // 0x6
+    s16 start_id;   // 0x4 event frame the command fires on
+    s16 entry_id;   // 0x6 actor entry index of the target
     u8 pad_8[8];
     s16 lerp_time;   // 0x10, lerp time (doubled)
     s16 which;      // 0x12, scale axis selector
@@ -90,10 +90,10 @@ struct EvActor {
     u8 pad_0[0x30];
     f32 scale[3];       // 0x30, written by sa__EVENT__setScale
     u8 pad_3c[0xcc];
-    u32 flags_108;      // 0x108
-    u32 flags_10c;      // 0x10c
+    u32 flags_108;      // 0x108 actor flags, set or cleared by the show/hide command depending on arg_a
+    u32 flags_10c;      // 0x10c actor flags, set or cleared by the event command depending on arg_a
     u8 pad_110[0x478];
-    u32 flags_588;      // 0x588
+    u32 flags_588;      // 0x588 actor flags (more state bits)
     u8 pad_58c[0xe4];
     u32 model;          // 0x670, passed to kn__ModelObj__setDisplayFlag
     u8 pad_674[0x254];

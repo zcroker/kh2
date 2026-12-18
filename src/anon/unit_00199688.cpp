@@ -786,7 +786,8 @@ void YS__UNIT_GROUP__spawn_units(W1965cObj* o)
 
 // 0019a9e0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0019a9e0 {
-// Returns 1 when the object's linked data has a byte value of at least 100.
+// Returns 1 when the data linked from object `a1` (field at 2076) has a byte at offset 48 of at
+// least 100, else 0.
 u32 byte48_ge100(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("byte48_ge100");
 u32 byte48_ge100(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;

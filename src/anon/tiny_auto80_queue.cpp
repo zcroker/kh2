@@ -202,10 +202,10 @@ extern u32 mcard_fname_buf;
 extern u32 mcard_save_buf;
 extern u32 m_card_info;
 extern u32 mcard_dir_entries;
-extern u32 D_0035ec98;
+extern u32 mcard_local_save_list;
 extern u32 D_0035ecb8;
 extern u32 D_0035ecbc;
-extern u32 D_0035ecc0;
+extern u32 tz_crc_table;
 extern u16 D_0035ecc8;
 extern u32 heft_top_sel;
 extern u32 heco_top_sel;
@@ -2476,7 +2476,7 @@ u32 duplicate_unplaced_002b3420(u32 a0) {
     return ((u32(*)(u32))Tz__JmNewInfo__SetPuzzlePieceFlg)(r4);
 }
 
-extern u8 D_00374cd0;
+extern u8 jm_puzzle_grid_layout_table;
 
 
 extern "C" u32 cmsl_any_obj_exists(...);
@@ -2517,7 +2517,7 @@ extern "C" u32 func_002ba2e8(...);
 
 
 extern "C" u32 ssl_cmd10(...);
-extern u8 D_01e2a400;
+extern u8 sound_state_stack;
 
 
 extern "C" u32 se3d_node_init_se(...);
@@ -6836,7 +6836,7 @@ u32 duplicate_unplaced_001bf0c8(u32 a0, u32 a1) {
     return ((u32(*)(u32,u32))YS__COMMAND_MENU__make)(r4, r5);
 }
 
-extern u8 D_01d49328;
+extern u8 ys_attack_check_slot_bits;
 
 
 extern "C" u32 func_001c0cd8(...);
@@ -8121,7 +8121,7 @@ void dk__OctDrawFile__showSky(u32 a0);  // 0x00148528: definition moved into src
 
 void dk__OctDrawFile__hideSky(u32 a0);  // 0x00148560: definition moved into src/anon/unit_00147140.cpp
 
-extern u8 D_003a99f0;
+extern u8 dk_octdrawfile_slot_table;
 
 void octdrawfile_slot_table_clear(u32 a0);  // 0x00148a30: definition moved into src/anon/unit_00147140.cpp
 
@@ -8558,11 +8558,11 @@ void duplicate_unplaced_0015b7c0(u32 a0, u32 a1) {
     dk__RadarRect__updateRect(s0);
 }
 
-extern u8 D_0034ae80;
+extern u8 dk_radar_instance;
 
 void dk_radar_destroy(void);  // 0x0015c1b0: definition moved into src/anon/unit_0015bab8.cpp
 
-extern u8 D_0034ae80;
+extern u8 dk_radar_instance;
 
 void dk_radar_disable(void);  // 0x0015c210: definition moved into src/anon/unit_0015bab8.cpp
 
@@ -10451,7 +10451,7 @@ void duplicate_unplaced_00240fd8(s32 cur, u32 a1) {
 }
 
 void duplicate_unplaced_00241320() {
-    u32 a0 = D_0035ec98;
+    u32 a0 = mcard_local_save_list;
     u32 cur = ((Ta80MCardSlots*)a0)->cur;
     a0 += cur * 40;
     a0 += 8;

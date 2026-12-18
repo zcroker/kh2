@@ -369,7 +369,7 @@ struct EFFECT {
     EFFECT() { a = 0; b = 0; c = 0; d = 0; e = 0; f = 0; }
     ~EFFECT() {}
 };
-static EFFECT D_01dad990 asm("D_01dad990");
+static EFFECT sa_event_shake asm("sa_event_shake");
 
 union UUd098 { f32* p; s16 h; u32 u; u8 c; };
 struct P22d098 { u8 pad[4]; s16 h4; s16 h6; u8 x8[4]; u8 x12[4]; };
@@ -389,7 +389,7 @@ void YS__OBJ__Show(s32);
 }
 
 void sa__shakeTask(u8* a) {
-    if (!dk__Shake__exec(&D_01dad990)) TASK__kill(a);
+    if (!dk__Shake__exec(&sa_event_shake)) TASK__kill(a);
 }
 
 // Event command: shakes the camera from data.
@@ -398,7 +398,7 @@ void sa__EVENT__set_bin_shake(s16* p) {
     if (sa__EVENT__checkStart(c->start)) return;
     if (sa__EVENT__isJumpMode(c->start)) return;
     f32 h = (f32)c->field_c;
-    func_002f1460(&D_01dad990, c->field_e, (f32)c->field_6, (f32)c->field_8, (f32)c->field_a, h + h);
+    func_002f1460(&sa_event_shake, c->field_e, (f32)c->field_6, (f32)c->field_8, (f32)c->field_a, h + h);
     func_00102c18(1, 29999, (void*)sa__shakeTask);
 }
 

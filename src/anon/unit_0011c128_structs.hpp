@@ -45,18 +45,18 @@ struct KnModelObj {
 
 // Node of KnModelObj::data_list (0x11ec28 allocates it with the data copied after the header).
 struct KnDataNode {
-    u32 key;  // 0x0
+    u32 key;  // 0x0 lookup key of the data node
     u32 size; // 0x4 bytes of data at 0x10
-    u32 prev; // 0x8
-    u32 next; // 0xc
+    u32 prev; // 0x8 previous node address, 0 at the head
+    u32 next; // 0xc next node address, 0 at the tail
 };
 
 // kn::Model (ctor 0x11ee18, initModelObj, getNextModelObj).
 struct KnModel {
-    u32 vt;       // 0x0
+    u32 vt;       // 0x0 vtable word
     u8* header;   // 0x4 model data (u16 part count at +0x10)
     u32 obj_list; // 0x8 first KnModelObj
-    u32 flags;    // 0xc
+    u32 flags;    // 0xc model flags (bit 0, bit 1 set and cleared by the model code)
 };
 
 // kn::IKAdjust.
@@ -67,7 +67,7 @@ struct KnIKAdjust {
         u32 flags_lo; // 0x10 low word (cleared by kn__Motion__clearIKAdjustResult)
     };
     u8 pad_18[6];
-    u16 bone;    // 0x1e
+    u16 bone;    // 0x1e bone index
 };
 
 typedef char check_KnModelObj_flags[(offsetof(KnModelObj, flags) == 0xc) ? 1 : -1];
@@ -90,7 +90,7 @@ struct KnHrcBone {
     u32 field_0;   // 0x0
     s16 parent;    // 0x4 parent index (< 0: none)
     s16 field_6;   // 0x6
-    u64 flags;     // 0x8
+    u64 flags;     // 0x8 bone flags (bit 53 = terminator)
     u8 pad_10[0x30];
 };
 
@@ -107,9 +107,9 @@ struct KnModelHeader {
     u32 field_0;     // 0x00
     u32 blend_mode;     // 0x04 blend mode given to gs_alpha_for_blend_mode / gs_test_for_blend_mode
     u8 pad_8[0x8];
-    u16 part_count;  // 0x10
+    u16 part_count;  // 0x10 number of entries in parts
     u8 pad_12[0xe];
-    KnModelPart parts[1];  // 0x20
+    KnModelPart parts[1];  // 0x20 model parts (part_count entries)
 };
 
 // Second argument of kn::ModelObj::draw_ (only the field passed on to the draw virtuals).

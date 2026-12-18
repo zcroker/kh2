@@ -20,29 +20,29 @@
 struct UgDefEntry {
     u32 obj;            // 0x00 object entry id (func_0016e920 / YS__OBJENTRY__Appear)
     f32 x;              // 0x04 appear position
-    f32 y;              // 0x08
-    f32 z;              // 0x0c
+    f32 y;              // 0x08 appear position y
+    f32 z;              // 0x0c appear position z
     f32 field_10;       // 0x10
     f32 angle_14;       // 0x14 appear angle is pi minus this
     f32 field_18;       // 0x18
-    u8 kind;            // 0x1c
+    u8 kind;            // 0x1c entry kind (switch in the appear code; 2 = level-gated)
     u8 field_1d;
     u16 id;             // 0x1e
     u8 pad_0x20[0x10];
-    u8 lv;              // 0x30
+    u8 lv;              // 0x30 minimum group level for the entry to appear
     u8 pad_0x31[0x0f];
 };
 
 // Definition record a unit group points to (UnitGroup::def).
 struct UgDef {
-    u8 type;            // 0x00
+    u8 type;            // 0x00 group type (6 skips some members)
     u8 field_1;
     u16 id;             // 0x02
     u16 count;          // 0x04 number of entries in e[]
     u16 field_6;
-    u16 path_count;     // 0x08
+    u16 path_count;     // 0x08 number of path ids in UnitGroup::paths
     u8 pad_0x0a[0x12];
-    u32 end_signal;       // 0x1c
+    u32 end_signal;       // 0x1c signal raised with YS__SIGNAL__Call when the group is wiped out
     u16 field_20;       // 0x20
     u8 field_22;        // 0x22
     u8 levelup_at;        // 0x23 level threshold for check_levelup
@@ -55,7 +55,7 @@ struct UgDef {
 struct UgListObj {
     void (**vt)(void*); // 0x00
     u8 pad_0x04[0x60 - 0x04];
-    UgListObj* next;    // 0x60
+    UgListObj* next;    // 0x60 next object in the group's list
 };
 U199688_CHECK(UgListObj, next, 0x60);
 U199688_CHECK(UgDefEntry, angle_14, 0x14);
@@ -76,15 +76,15 @@ struct UnitGroup {
     u32 field_0;
     u32 flags;          // 0x04 bit 0: disabled
     UgDef* def;         // 0x08
-    void* list;         // 0x0c
+    void* list;         // 0x0c head of the UgListObj list of spawned members
     u32 field_10;
     f32 field_14;       // 0x14
     s32 field_18;       // 0x18
     s32 field_1c;       // 0x1c
-    u8 level;           // 0x20
+    u8 level;           // 0x20 current group level (raised by level-up, capped at 200)
     u8 pad_0x21[0x0b];
-    u16* paths;         // 0x2c
-    u32 rtn_param;      // 0x30
+    u16* paths;         // 0x2c path id table (def->path_count entries)
+    u32 rtn_param;      // 0x30 value returned by YS::UNIT_GROUP::get_rtn_param
 };
 
 // Battle object reached from the unit group code: YS::BTLOBJ (yasui/libys/btlobj_obj.h).

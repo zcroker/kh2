@@ -1,14 +1,15 @@
 /*
- * System overview: Lock-on target file (0x1cd660-0x1ce6e8): the 8-entry target slot list, the
- *   lock-on state (C2/C1 constructor pair 0x1cd948/0x1cda88), the target scan, the 4-char resource
- *   tags ("plyr", "fmab", "prty", "magi", "sstm") (and more).
- * Classes: YS::CHOOSE_ATTACK (5), YS::CROWD_EVENT (5), YS::PREF (5), YS::PRIORITYTARGET (3).
- * Functions: YS::CHOOSE_ATTACK::CHOOSE_ATTACK, YS::CHOOSE_ATTACK::check_collision,
- *   YS::CHOOSE_ATTACK::check_enemy, YS::CHOOSE_ATTACK::get_attack, YS::CHOOSE_ATTACK::select_entry,
- *   YS::CROWD_EVENT::CROWD_EVENT, YS::CROWD_EVENT::CROWD_EVENT_base, YS::CROWD_EVENT::Create,
- *   YS::CROWD_EVENT::_OVR_appear, YS::CROWD_EVENT::_OVR_leave_req and 12 more.
- * Uses: YS::OBJ, YS::CROWDOBJ, YS::PARTYATTACK, YS::TARGET, YS::COLLISION, bar_find_named,
- *   copy_2quads_and_ratio, find_slot_by_byte, offset_table_get_or_default.
+ * System overview: lock-on priority targets, the attack chooser, preferences and crowd events
+ *   (YS::PRIORITYTARGET, YS::CHOOSE_ATTACK, YS::PREF, YS::CROWD_EVENT).
+ * What it does in the game: keeps up to 8 priority lock-on candidates; picks which attack an object
+ *   (enemy or party member) should use by checking its attack table against targets and collision;
+ *   reads the preference table (player and form parameters); and creates crowd event objects that
+ *   spawn crowd members at their spawn points.
+ * Main functions: YS__PRIORITYTARGET__search/set, the CHOOSE_ATTACK constructor, check_collision/
+ *   check_enemy/get_attack, YS__PREF__Init, offset_table_get_or_default, the CROWD_EVENT
+ *   constructors, Create and _OVR_appear.
+ * Globals: rand_state, ys_pref_table, ys_pref_player, the tag strings (PLYR, FMAB, PRTY).
+ * Connections: the crowd spawner (unit_001c5b90.cpp) and the YS object and lock-on systems.
  */
 #include "../common/types.h"
 #include "unit_001cd660_structs.hpp"

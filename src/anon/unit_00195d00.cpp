@@ -1,14 +1,15 @@
 /*
- * System overview: (YS object helpers). Gap functions written: 0x195dc8, 0x195fb8, 0x196210.
- *   .rodata 0x36d048-0x36d078. The unwritten gap function 0x196bf0 (record init, store order not
- *   reproduced) stays outside. Flags: -G0 -fno-strict-aliasing.
- * Classes: YS::UNITSCRIPT (7), YS::WORLDPOINT (4), YS::SAVEPOINT (3), YS::VMCOMMON (2),
- *   YS::ACTION_HANG (1), YS::EVENT (1).
- * Functions: YS::ACTION_HANG::control, YS::EVENT::Init, YS::SAVEPOINT::SAVEPOINT,
- *   YS::SAVEPOINT::ctor_base, YS::SAVEPOINT::recover, YS::UNITSCRIPT::DamageCallback,
- *   YS::UNITSCRIPT::ExecTask, YS::UNITSCRIPT::Init, YS::UNITSCRIPT::Start, YS::UNITSCRIPT::Stop and
- *   26 more.
- * Uses: YS::SHEET, YS::VM, YS::CA_SHIP, YS::OBJ, YS::DATABUFF, area_current, clear_table_entry_u16,
+ * System overview: the ledge hang action, save points, unit scripts and event flags
+ *   (YS::ACTION_HANG, YS::SAVEPOINT, YS::UNITSCRIPT, YS::EVENT).
+ * What it does in the game: the hang action holds Sora on a ledge until the timer runs out; the
+ *   save point object plays its motion and effect and refills the party's HP and MP (or Drive gauge)
+ *   when touched; unit scripts are up to 8 script VMs that run alongside the area and get damage and
+ *   signal events.
+ * Main functions: YS__ACTION_HANG__control; the SAVEPOINT constructors and recover;
+ *   YS__UNITSCRIPT__ExecTask/Start/Stop/Finalizer/DamageCallback, unitscript_signal_callback;
+ *   YS__EVENT__Init.
+ * Globals: ys_savepoint_vtable, area_current, save_data, ys_status_flags, the unit script slots.
+ * Connections: the script VM (unit_0016c770.cpp) and the player and party objects.
  */
 // Linked unit 0x195d00-0x196bf0 (YS object helpers). Gap functions written: 0x195dc8, 0x195fb8,
 // 0x196210. .rodata 0x36d048-0x36d078.

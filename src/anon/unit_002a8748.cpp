@@ -118,7 +118,7 @@ s32 func_00103570(void) asm("func_00103570");
 u8* func_001063c0(s32, s32) asm("func_001063c0");
 void func_00239700(u8*) asm("func_00239700");
 extern u8* jm_quest_work asm("jm_quest_work");
-extern u8* D_0035f60c asm("D_0035f60c");
+extern u8* jm_quest_work_buffers asm("jm_quest_work_buffers");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 /*TARGET 002a8948*/
@@ -139,7 +139,7 @@ void Tz__JmQuest__Init(void)
         ((DkSpriteMessage*)p)->text = 0;
         p += 436;
     } while (--i != -1);
-    D_0035f60c = arr;
+    jm_quest_work_buffers = arr;
 }
 }  // namespace n002a8948
 
@@ -157,7 +157,7 @@ void Tz__JmQuest__Exit(void) {
         jm_quest_work = 0;
     }
 
-    s1 = (u32)D_0035f60c;
+    s1 = (u32)jm_quest_work_buffers;
     if (s1 == 0) {
         return;
     }
@@ -178,7 +178,7 @@ L_loop:
 
 L_done:
     func_00106420((void*)s1);
-    D_0035f60c = 0;
+    jm_quest_work_buffers = 0;
 }
 }  // namespace n002a8a00
 

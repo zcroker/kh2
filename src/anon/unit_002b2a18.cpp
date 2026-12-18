@@ -317,8 +317,8 @@ s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void *, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(void *, s32) asm("YS__MESSAGEDRAW__set_line_space");
 void YS__MESSAGEDRAW__draw(void *, s32, s32, s32) asm("YS__MESSAGEDRAW__draw");
-// Draws the text of a Journal puzzle page inside a clipping rectangle at (`a0`, `a1`,
-// `a2`).
+// Draws the text of a Journal puzzle page, clipped to a scissor rectangle that starts at (`a0`,
+// `a1`) and runs to the right edge of the screen.
 /*TARGET 002b31c0*/
 void Tz__JmPuzzle__DrawMess(s32 a0, s32 a1, s32 a2) asm("Tz__JmPuzzle__DrawMess");
 void Tz__JmPuzzle__DrawMess(s32 a0, s32 a1, s32 a2)

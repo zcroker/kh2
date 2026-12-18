@@ -1,12 +1,15 @@
 /*
- * System overview: Functions of dk::JumpEffect, dk::ObjCamera, dk::FadeBlackJumpEffect.
- * Functions: dk::JumpEffect::in, dk::JumpEffect::out, dk::ObjCamera::clearState,
- *   dk::JumpEffect::outIsExist, dk::FadeBlackJumpEffect::in, dk::FadeBlackJumpEffect::out,
- *   dk_jump_effect_wait_fade_task, dk::ObjCamera::setDefaultFovRoll,
- *   dk::FadeBlackJumpEffect::jumpEffectIn_task, dk::FadeBlackJumpEffect::jumpEffectOut_task and 21
- *   more.
- * Uses: dk::JumpEffect, dk::FadeBlackJumpEffect, TASK, dk::Fade, dk, zero_global_byte,
- *   dk_jump_effect_wait_fade_task, dk_vsync_func_frame_time, fmatrix_set_identity.
+ * System overview: screen transition effects and the object (field) camera (dk::JumpEffect,
+ *   dk::FadeBlackJumpEffect, dk::ObjCamera).
+ * What it does in the game: map jumps play a transition (keyhole, normal, fade to black) on the way
+ *   out and in through small tasks; the field camera follows its target object with a spring-damper,
+ *   works out the eye position from the look point and angles, and keeps default field of view and
+ *   roll.
+ * Main functions: the fade task, dk__JumpEffect__outByType/inByType, the fade-to-black jump tasks;
+ *   dk__ObjCamera__reset/setDefaultFovRoll/initAngle/resetVectors/setTargetFromObj/calcEyeTarget,
+ *   vec_spring_damper_step.
+ * Globals: field_task_manager, dk_vsync_func_frame_time.
+ * Connections: the area map jump (src/common/area.cpp) uses these transitions.
  */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

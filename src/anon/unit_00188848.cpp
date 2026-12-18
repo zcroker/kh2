@@ -1,14 +1,15 @@
 /*
- * System overview: File 0x188848-0x189d38: party/form RAM helpers, the event-table setup and its
- *   two command callbacks (0x1892d8, 0x189740). Functions marked "gap" were never written before.
- *   One namespace per old source function.
- * Classes: YS::SAVERAM_BATTLE (9), YS::PARTRAM (7), YS::ANMATR (4), YS::FORMRAM (2).
- * Functions: YS::ANMATR::CheckRangeCallback, YS::PARTRAM::PARTRAM, YS::PARTRAM::add_item,
- *   YS::PARTRAM::get_next_exp, YS::PARTRAM::recharge, YS::PARTRAM::set_item_max,
- *   YS::SAVERAM_BATTLE::SAVERAM_BATTLE, YS::SAVERAM_BATTLE::SAVERAM_BATTLE_C1,
- *   YS::SAVERAM_BATTLE::inc_kill_count, YS::SAVERAM_BATTLE::inc_rccount and 18 more.
- * Uses: YS::OBJ, YS::ANMATR, YS::BTLOBJ, YS::SAVERAM_BATTLE, YS::COLLISION_FLAG,
- *   pair_flag_table_set_off, bitset_set_bit_off4, pair_flag_table_set_on, save_data.
+ * System overview: battle save data records (YS::PARTRAM, YS::FORMRAM, YS::SAVERAM_BATTLE).
+ * What it does in the game: the part of the save file that holds party and battle progress: each
+ *   party member's stats, level, item slots, 80 ability slots and saved weapon; each Drive Form's
+ *   abilities (24 slots); and the battle record with kill counts per enemy (max 9999) and reaction
+ *   command use counts.
+ * Main functions: the PARTRAM constructor and reset, set_item_max/add_item/recharge (item slots),
+ *   partram_add_ability, pop_weapon; the SAVERAM_BATTLE constructors, new_game,
+ *   get_kill_count_pt/inc_kill_count, get_formram, inc_rccount; the FORMRAM constructor and
+ *   formram_set_ability.
+ * Globals: save_data (the in-memory save file).
+ * Connections: the item stock for recharge, and the player parameter sets applied on a new game.
  */
 // File 0x188848-0x189d38: party/form RAM helpers, the event-table setup and its two command
 // callbacks (0x1892d8, 0x189740). Functions marked "gap" were never written before.
@@ -204,7 +205,7 @@ s32 YS__PARTRAM__get_next_exp(u8* p, u32 a) {
 
 // ---- 00188bf8 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00188bf8 {
-// Backs up the first party slot value.
+// Saves the halfword at the start of `a0` into a backup global, then replaces it with `a1`.
 void partram_set_h0_backup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21partram_set_h0_backupjjjj");
 void partram_set_h0_backup(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;

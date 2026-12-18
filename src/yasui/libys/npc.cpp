@@ -734,7 +734,8 @@ u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_star
 u32 YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
 u32 npc_rtn_action_motion_reached(void*, u32) asm("npc_rtn_action_motion_reached");
 void YS__NPC__rtn_action_set_reached(void*, u32) asm("YS__NPC__rtn_action_set_reached");
-// Returns the NPC's routine action to start, or 0 once it has reached its point.
+// NPC routine action: returns 0 if its point was already reached; otherwise tests whether the
+// motion has reached it now, marks it reached if so, and returns that result.
 u32 YS__NPC__get_start_rtn_action(u32 npc, u32, u32, u32) {
     YsNpcRtnAction* rtn_action = &((YsNpc*)npc)->rtn_action;
     if (rtn_action->reached) return 0;

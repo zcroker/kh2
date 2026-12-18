@@ -48,19 +48,19 @@ struct EvState227118 {
 U224780_CHECK(EvState227118, field_9, 0x9);
 // Block header in the small heap set up by func_00225e70.
 struct HeapBlk {
-    HeapBlk* next;  // 0x0
-    HeapBlk* prev;  // 0x4
-    u8 used;        // 0x8
+    HeapBlk* next;  // 0x0 next block in address order, 0 at the end
+    HeapBlk* prev;  // 0x4 previous block, 0 at the start
+    u8 used;        // 0x8 nonzero while the block is allocated
     u8 pad_9[3];
-    u32 size;       // 0xc
+    u32 size;       // 0xc block size in bytes
 };
 U224780_CHECK(HeapBlk, used, 0x8);
 U224780_CHECK(HeapBlk, size, 0xc);
 
 // Small heap descriptor (func_00225e70).
 struct HeapDesc {
-    u32 size;       // 0x0
-    u32 base;       // 0x4
+    u32 size;       // 0x0 total heap size in bytes
+    u32 base;       // 0x4 heap start address
     HeapBlk* head;  // 0x8, first block (base aligned to 64)
 };
 U224780_CHECK(HeapDesc, base, 0x4);
@@ -69,9 +69,9 @@ U224780_CHECK(HeapDesc, head, 0x8);
 // Command read by sa__EVENT__set_project_name: a size at 0x4 and a name at 0xa.
 struct EvCmdName {
     u8 pad_0[4];
-    u32 size;       // 0x4
+    u32 size;       // 0x4 command size in bytes
     u8 pad_8[2];
-    char name[22];  // 0xa
+    char name[22];  // 0xa project name string
 };
 U224780_CHECK(EvCmdName, size, 0x4);
 U224780_CHECK(EvCmdName, name, 0xa);

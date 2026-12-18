@@ -220,7 +220,8 @@ f32 Ti__MGJumpGimObj__get_top_pos(u32 obj) {
 
 // 002de738 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002de738 {
-// Pooh minigame: returns a 16-bit value from an attached object, or -1.
+// Pooh minigame: returns the signed 16-bit value at offset 22 of the object attached at offset
+// 2808, or -1 when there is none.
 /*TARGET 002de738*/
 u32 func_002de738(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002de738jjjjjjjj");
 u32 func_002de738(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

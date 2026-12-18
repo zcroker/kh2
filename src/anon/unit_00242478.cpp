@@ -252,12 +252,12 @@ namespace n002427d8 {
 u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 002427d8*/
 u32 Tz__MenuSound__is_current_se(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Tz__MenuSound__is_current_sejjjj");
-extern s16 D_0035eccc asm("D_0035eccc");
+extern s16 menu_sound_current_se asm("menu_sound_current_se");
 // Returns 1 when sound `a1` is the menu sound currently playing.
 u32 Tz__MenuSound__is_current_se(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
-    r4 = (u32)(s32)D_0035eccc;
+    r4 = (u32)(s32)menu_sound_current_se;
     u32 (*fp_call4_00242708)(u32, u32, u32, u32) = func_00242708;
     r2 = fp_call4_00242708(r4, r5, r6, r7);
     r16 = (u32)(r16 ^ r2);
@@ -272,12 +272,12 @@ namespace n00242810 {
 u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 00242810*/
 u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22menusound_is_cur_se_idjjjj");
-extern s16 D_0035ecce asm("D_0035ecce");
+extern s16 menu_sound_current_cursor_se asm("menu_sound_current_cursor_se");
 // Returns 1 when sound `a1` is the current menu cursor sound.
 u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
-    r4 = (u32)(s32)D_0035ecce;
+    r4 = (u32)(s32)menu_sound_current_cursor_se;
     u32 (*fp_call4_00242708)(u32, u32, u32, u32) = func_00242708;
     r2 = fp_call4_00242708(r4, r5, r6, r7);
     r16 = (u32)(r16 ^ r2);

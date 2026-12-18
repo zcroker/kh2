@@ -203,7 +203,7 @@ s32 jmpuzzle_grid_index(s32 a0, s32 a1) {
     u32 t7 = p[0];
     t7 >>= 25;
     t7 &= 4;
-    s32 t5 = D_00374cd0[t7];
+    s32 t5 = jm_puzzle_grid_layout_table[t7];
     a1 = a1 * t5;
     a1 = a1 + a0;
     return a1;
@@ -265,7 +265,7 @@ extern S2b2* jm_puzzle_work asm("jm_puzzle_work");
 extern O2b2* jm_puzzle_cursor asm("jm_puzzle_cursor");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_layout asm("jiminy_layout");
-extern const L2b2 D_00374cd0[] asm("D_00374cd0");
+extern const L2b2 jm_puzzle_grid_layout_table[] asm("jm_puzzle_grid_layout_table");
 void Tz__JmPuzzle__RequestGraLoad(s32) asm("Tz__JmPuzzle__RequestGraLoad");
 s32 func_00292630(void) asm("func_00292630");
 u8* func_002766d0(void) asm("func_002766d0");
@@ -288,11 +288,11 @@ void Tz__JmPuzzle__UpdateCursor(s32) asm("Tz__JmPuzzle__UpdateCursor");
 /*TARGET 002b24c8*/
 // 0x00272c90: definition moved into src/anon/unit_00271e08.cpp
 
-// Builds a grid of menu entries (rows x cols from the D_00374cd0 layout table) and lays them out.
+// Builds a grid of menu entries (rows x cols from the jm_puzzle_grid_layout_table layout table) and lays them out.
 void Tz__JmPuzzle__UpdateGra(void) asm("Tz__JmPuzzle__UpdateGra");
 // 0x00272c90: definition moved into src/anon/unit_00271e08.cpp
 
-// Builds a grid of menu entries (rows x cols from the D_00374cd0 layout table) and lays them out.
+// Builds a grid of menu entries (rows x cols from the jm_puzzle_grid_layout_table layout table) and lays them out.
 void Tz__JmPuzzle__UpdateGra(void) {
     if (!jm_puzzle_work->flag) {
         if (jm_puzzle_work->idx >= 0) Tz__JmPuzzle__RequestGraLoad(jm_puzzle_work->idx);
@@ -323,9 +323,9 @@ void Tz__JmPuzzle__UpdateGra(void) {
         YI__IMAGE__Init(w, r);
         w[400] = 1;
         u32 k = info->b27;
-        step = D_00374cd0[k].step;
-        rows = D_00374cd0[k].rows;
-        cols = D_00374cd0[k].cols;
+        step = jm_puzzle_grid_layout_table[k].step;
+        rows = jm_puzzle_grid_layout_table[k].rows;
+        cols = jm_puzzle_grid_layout_table[k].cols;
         for (; row < rows; row++) {
             s32 col;
             for (col = 0; col < cols; col++) {
@@ -424,7 +424,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 
 struct Grid55 { s8 cols; u8 pad; s16 size; };
 struct UV55 { s16 u[4]; s16 v[4]; };
-extern Grid55 D_00374cd0[] asm("D_00374cd0");
+extern Grid55 jm_puzzle_grid_layout_table[] asm("jm_puzzle_grid_layout_table");
 u32* func_002b23e0__86355(s32) asm("Tz__JmPuzzle__GetImageInfo");
 static inline void Put55(UV55* o, const UV55& t, s32 a, s32 b, s32 c, s32 d)
 {
@@ -440,7 +440,7 @@ static inline void Put55(UV55* o, const UV55& t, s32 a, s32 b, s32 c, s32 d)
 void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out) asm("Tz__JmPuzzle__CalcUV");
 void Tz__JmPuzzle__CalcUV(u32 a0, s32 idx, s32 mode, UV55* out)
 {
-    Grid55* g = &D_00374cd0[(*func_002b23e0__86355(-1) >> 27) & 1];
+    Grid55* g = &jm_puzzle_grid_layout_table[(*func_002b23e0__86355(-1) >> 27) & 1];
     s32 cols = g->cols;
     s32 sz = g->size;
     s32 row = idx / cols;

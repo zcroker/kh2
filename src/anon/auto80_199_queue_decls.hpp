@@ -529,7 +529,7 @@ u32 dk__OctCollFile__getNormal(u32, u32, u32);
 
 u32 octdrawfile_draw_request_clear_flag4(u32, u32);
 
-extern u32 D_003a99f0[];
+extern u32 dk_octdrawfile_slot_table[];
 
 u32 dk__OctDrawFile__drawModelBase(u32, u32);
 
@@ -1557,7 +1557,7 @@ extern u32 ys_libretto_table_handle;
 
 extern u32 ys_libretto_table_data;
 
-extern u32 D_01d48cc8;
+extern u32 ys_libretto_pool;
 
 extern u32 D_01d48d88;
 
@@ -2607,7 +2607,7 @@ void Tz__McSys__randomize_tail(u32 a0);
 
 void SysDataKH2__SetGameClear(u32 a0);
 
-extern u32 D_0035ecc0;
+extern u32 tz_crc_table;
 
 extern u32 menu_sound_bg_se;
 
@@ -3574,7 +3574,7 @@ extern u32 gumi_game_over_sel;
 
 extern s8 D_00374168;
 
-extern u32 D_0035f264;
+extern u32 gumi_pause_advice_work;
 
 extern u32 gumi_pause_work;
 
@@ -4102,7 +4102,7 @@ u32 func_0016e920(u32);
 
 void YS__CACHE_BUFF__remove_by_name(u32);
 
-extern u8 D_0035f4b8;
+extern u8 tz_load_data_flushing;
 
 u32 func_00290940(...);
 
@@ -4207,7 +4207,7 @@ u32 Tz__JmSynthe__isEnableMaterial(void);
 
 extern void* jm_quest_work;
 
-extern void* D_0035f60c;
+extern void* jm_quest_work_buffers;
 
 void Tz__JmNewInfo__CheckChara(void);
 
@@ -4257,7 +4257,7 @@ u32 Tz__JmPuzzle__LeaveSeqTbl();
 
 u32* Tz__JmPuzzle__GetImageInfo(s32 a0);
 
-extern s8 D_00374cd0[];
+extern s8 jm_puzzle_grid_layout_table[];
 
 
 void Tz__LayMsg__setMsg_2(void* a0, u32 a1, u32 a2);

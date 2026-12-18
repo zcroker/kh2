@@ -344,7 +344,7 @@ extern void* mcard_fname_buf;
 extern void* D_0035ec8c;
 extern void* mcard_save_buf;
 extern void* m_card_info;
-extern void* D_0035ec98;
+extern void* mcard_local_save_list;
 extern u32 mcard_dir_entries;
 extern void* D_0035eca0;
 extern void* mcard_mcsys;

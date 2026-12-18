@@ -204,8 +204,8 @@ kn__ModelSKL__drawNormal:
 	lw	$4,188($29)
 	li	$6,0xf000
 	lhu	$7,18($15)
-	lui	$15,%hi(D_003a99f0)
-	addiu	$16,$15,%lo(D_003a99f0)
+	lui	$15,%hi(dk_octdrawfile_slot_table)
+	addiu	$16,$15,%lo(dk_octdrawfile_slot_table)
 	jal	kn__TEXAnmWork__getActiveTEXAnmWork_2
 	move	$5,$16
 	lw	$13,200($29)
@@ -217,8 +217,8 @@ kn__ModelSKL__drawNormal:
 	sll	$11,$23,0x3
 	lw	$14,16($15)
 	lw	$13,20($15)
-	lui	$15,%hi(D_003a99f0)
-	addiu	$15,$15,%lo(D_003a99f0)
+	lui	$15,%hi(dk_octdrawfile_slot_table)
+	addiu	$15,$15,%lo(dk_octdrawfile_slot_table)
 	addu	$12,$11,$15
 	lw	$15,224($29)
 	lw	$21,0($12)
@@ -234,17 +234,17 @@ kn__ModelSKL__drawNormal:
 	beqz	$21,.L00122144
 	sw	$13,236($29)
 	lw	$15,4($12)
-	lui	$13,%hi(D_003a99f0)
-	addiu	$13,$13,%lo(D_003a99f0)
+	lui	$13,%hi(dk_octdrawfile_slot_table)
+	addiu	$13,$13,%lo(dk_octdrawfile_slot_table)
 	addu	$30,$15,$13
 .L00121ffc:
 	beqzl	$30,.L0012210c
 	addiu	$23,$23,1
 	blez	$21,.L00122108
-	lui	$14,%hi(D_003a99f0)
+	lui	$14,%hi(dk_octdrawfile_slot_table)
 	li	$15,160
 	mult	$13,$23,$15
-	addiu	$14,$14,%lo(D_003a99f0)
+	addiu	$14,$14,%lo(dk_octdrawfile_slot_table)
 	addu	$11,$11,$14
 	sw	$11,252($29)
 	sw	$13,240($29)
@@ -916,8 +916,8 @@ kn__ModelSKL__drawNormal:
 	jal	kn__VU1Draw__entryImage
 	move	$5,$21
 	lw	$14,36($16)
-	lui	$15,%hi(D_003a99f0)
-	addiu	$4,$15,%lo(D_003a99f0)
+	lui	$15,%hi(dk_octdrawfile_slot_table)
+	addiu	$4,$15,%lo(dk_octdrawfile_slot_table)
 	sltu	$2,$0,$2
 	sll	$14,$14,0x3
 	dsll32	$22,$2,0x0

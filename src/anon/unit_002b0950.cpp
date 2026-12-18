@@ -1,11 +1,13 @@
 /*
- * System overview: Functions of Tz::JmPuzzle.
- * Functions: Tz::JmPuzzle::ChangeImage, Tz::JmPuzzle::CtrlItemGet, Tz::JmPuzzle::CtrlPad,
- *   Tz::JmPuzzle::PieceRot, Tz::JmPuzzle::PieceSel, Tz::JmPuzzle::SetupItemGet,
- *   Tz::JmPuzzle::UpdateHelpMess, Tz::JmPuzzle::UpdatePiece, Tz::JmPuzzle::UpdateSelList,
- *   Tz::JmPuzzle::UpdateTopList and 5 more.
- * Uses: Tz::JmPuzzle, Tz::JmNewInfo, Tz::ItemPicDraw, YI::SPRITE, YS::ITEM_TABLE,
- *   cmitem_is_exist_help, dk_obj2d_is_registered, get_global_36f7d4, helpmess_set.
+ * System overview: the Journal puzzle page (Tz::JmPuzzle).
+ * What it does in the game: in Jiminy's Journal, the puzzle page shows the picture puzzles; the
+ *   player picks a puzzle, chooses and rotates pieces and places them on the board; a window shows
+ *   newly found pieces, and the lists and help text are refreshed as the cursor moves.
+ * Main functions: Tz__JmPuzzle__CtrlPad (board input), PieceSel, PieceRot, ChangeImage,
+ *   SetupItemGet/CtrlItemGet (piece get window), UpdateTopList/UpdateSelList, UpdateHelpMess,
+ *   UpdatePiece (redraws changed pieces).
+ * Globals: jm_puzzle_work, jm_puzzle_image_info, jm_puzzle_cursor, jiminy_item_seq.
+ * Connections: the other Journal pages and the puzzle piece flags in the save data.
  * Struct layouts: src/anon/unit_002b0950_structs.hpp.
  */
 // Linked unit (see linked_units.tsv).
@@ -431,7 +433,8 @@ u8 cmitem_is_exist_help(void) asm("cmitem_is_exist_help");
 
 // The empty-destructor local keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
-// Probably returns early while any of the puzzle screen's objects are still registered.
+// Puzzle screen: tests in turn whether four of its sprites are still registered, stopping at the
+// first that is, then checks the help window (the result is left in the return register).
 /*TARGET 002b1660*/
 void check_global_blocks(void) asm("check_global_blocks");
 void check_global_blocks(void) {
@@ -646,7 +649,7 @@ struct PzBits { u8 pad[0x2c]; u32 mask[1]; };
 struct PzUV { s16 u[4]; s16 v[4]; };
 static inline int PzBit(u32* m, u32 n) { return m[n >> 5] & (1 << (n & 31)); }
 extern s16 D_00374cc8[] asm("D_00374cc8");
-extern s8 D_00374cd0[] asm("D_00374cd0");
+extern s8 jm_puzzle_grid_layout_table[] asm("jm_puzzle_grid_layout_table");
 extern PzObj* jm_puzzle_cursor asm("jm_puzzle_cursor");
 extern PzBits* jm_puzzle_work asm("jm_puzzle_work");
 u8* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
@@ -668,8 +671,8 @@ void Tz__JmPuzzle__UpdatePiece(u8 flag)
     u8* info = Tz__JmPuzzle__GetImageInfo(-1);
     PzWork* work = func_002a9d68();
     u32 kind = (*(u32*)info >> 27) & 1;
-    s8* g = &D_00374cd0[kind * 4];
-    cols = D_00374cd0[kind * 4];
+    s8* g = &jm_puzzle_grid_layout_table[kind * 4];
+    cols = jm_puzzle_grid_layout_table[kind * 4];
     rows = g[1];
     s16 size = D_00374cc8[kind];
     for (row = 0; row < rows; row++) {

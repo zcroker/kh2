@@ -22,7 +22,7 @@
 
 // Object at party+0x00c (has a vtable; slot 8 is called by exec_reaction_command).
 struct YsPlayerC {
-    u8* vt;          // 0x00
+    u8* vt;          // 0x00 vtable pointer
     u32 field_4;     // 0x04 compared with 0x2, 0x16, 0x18, 0x1a, 0x35
     u32 flags_8;     // 0x08 bit 0x40, 0x800 checked by check_blow_recov; bit 2 = busy
 };
@@ -58,24 +58,24 @@ struct YsPartyObj : YsObj {
         u32 rec_9f4[5];         // 0x9f4 the 20-byte record (script attack values; passed to func_00190128)
     };
     u8 pad_0xa08[0xdc];
-    s32 prize_recov_effect;              // 0xae4
-    f32 prize_recov_time;              // 0xae8
-    u32 hook_vm;              // 0xaec
+    s32 prize_recov_effect;              // 0xae4 effect handle of the prize recovery effect, 0 = none
+    f32 prize_recov_time;              // 0xae8 remaining prize recovery effect time in frames, counts down
+    u32 hook_vm;              // 0xaec probably the script VM hook bound to this member, 0 = none
     u32 field_af0;              // 0xaf0
-    u8 pending_mp_cost;               // 0xaf4
+    u8 pending_mp_cost;               // 0xaf4 MP cost of the queued command (byte 5 of the command entry)
     u8 pad_0xaf5[0x3];
     u8* field_af8[2];           // 0xaf8 two optional child objects with vtables
-    f32 star_time;              // 0xb00
-    u8 combo_count;               // 0xb04
+    f32 star_time;              // 0xb00 remaining invincibility (star) time in frames, counts down
+    u8 combo_count;               // 0xb04 hits in the current combo, reset to 0 when the combo ends
     u8 field_b05;               // 0xb05
     u8 pad_0xb06[0x2];
-    YsVoice voice_b08;     // 0xb08
+    YsVoice voice_b08;     // 0xb08 own voice player (voice points here by default)
     s32 field_b28;              // 0xb28
     u16 item_b2c;               // 0xb2c item id given to YS::ITEM_EFFECT::Cast
     u16 field_b2e;              // 0xb2e
     u32 field_b30;              // 0xb30 third ITEM_EFFECT constructor argument
     u8 pad_0xb34[0xc];
-    u32 lockon;              // 0xb40
+    u32 lockon;              // 0xb40 YS::LOCKON object, 0 = none (its target is at +4)
 };
 YS_CHECK_OFFSET(YsPartyObj, voice, 0x9b8);
 YS_CHECK_OFFSET(YsPartyObj, field_9f4, 0x9f4);

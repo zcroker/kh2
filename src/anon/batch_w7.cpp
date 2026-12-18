@@ -59,7 +59,7 @@ extern u32 ys_event_current;
 extern u32 D_01d48db8[];
 extern s32 D_01d4934c;
 struct Blob10 { u16 h[5]; };
-extern Blob10 D_01d5a970;
+extern Blob10 ys_continue_point;
 extern u32 pax_heap;
 struct ZeroPair { u32 a, b; };
 extern ZeroPair ryj_pax_list;

@@ -65,7 +65,7 @@ extern const char* ys_libretto_filename_fmt_ptr;  // libretto file name format
 
 static u32 ys_libretto_table_handle __attribute__((aligned(4)));  // table handle
 static u8* ys_libretto_table_data __attribute__((aligned(4)));  // table data
-static LibrettoPool D_01d48cc8;
+static LibrettoPool ys_libretto_pool;
 
 void YS__LIBRETTO__make_filename(char* buf) {
     sprintf(buf, ys_libretto_filename_fmt_ptr, func_00105ee8(area_current));
@@ -88,8 +88,8 @@ void Init() {
     YS__LIBRETTO__make_filename(buf);
     ys_libretto_table_handle = func_001708f8(buf, -1);
     ys_libretto_table_data = *(u8**)(bar_find_nth(ys_libretto_table_handle, 2, 0) + 8);
-    for (s32 i = 0; i < 8; i++) D_01d48cc8.free[i] = i;
-    D_01d48cc8.nfree = 8;
+    for (s32 i = 0; i < 8; i++) ys_libretto_pool.free[i] = i;
+    ys_libretto_pool.nfree = 8;
 }
 
 void Ensure() {
@@ -175,7 +175,7 @@ s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x) {
 
 // Takes a free libretto slot and sets it up with the given key and callback.
 LibrettoSlot* libretto_slot_alloc(u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
-    LibrettoPool* pool = &D_01d48cc8;
+    LibrettoPool* pool = &ys_libretto_pool;
     LibrettoSlot* s = &pool->slot[pool->free[--pool->nfree]];
     libretto_slot_init(s, key, fn);
     return s;
@@ -183,9 +183,9 @@ LibrettoSlot* libretto_slot_alloc(u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
 
 // Gives a libretto slot back to the free list.
 void YS__LIBRETTO__Free(LibrettoSlot* e) {
-    s32 n = D_01d48cc8.nfree;
-    D_01d48cc8.nfree = n + 1;
-    D_01d48cc8.free[n] = e - D_01d48cc8.slot;
+    s32 n = ys_libretto_pool.nfree;
+    ys_libretto_pool.nfree = n + 1;
+    ys_libretto_pool.free[n] = e - ys_libretto_pool.slot;
 }
 
 }

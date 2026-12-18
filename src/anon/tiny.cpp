@@ -1023,7 +1023,7 @@ extern u32 se3d_disabled;
 extern u32 D_003617d8;
 extern u32 D_003617dc;
 extern u32 D_00361899;
-extern u32 D_0036d458;
+extern u32 ys_item_form_to_item;
 extern u32 ys_item_magic_to_item;
 extern u32 D_0036dad0;
 extern u32 D_0036daf0;

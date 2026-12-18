@@ -308,7 +308,7 @@ void YS__HITMARK__Init(void) asm("YS__HITMARK__Init");
 void func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 void YS__ATTACK__ExecTask(void) asm("YS__ATTACK__ExecTask");
 extern W2 ys_attack_list asm("ys_attack_list");
-extern u8 D_01c60ce0 asm("D_01c60ce0");
+extern u8 ys_attack_initialized asm("ys_attack_initialized");
 // Sets up the attack system (hit checks, hit marks) and starts its task.
 void YS__ATTACK__Init(void) asm("YS__ATTACK__Init");
 void YS__ATTACK__Init(void) {
@@ -317,7 +317,7 @@ void YS__ATTACK__Init(void) {
     ys_attack_list.a = 0;
     ys_attack_list.b = 0;
     func_00102c18(1, 21000, YS__ATTACK__ExecTask);
-    D_01c60ce0 = 1;
+    ys_attack_initialized = 1;
 }
 } // n0018d738
 
@@ -326,7 +326,7 @@ namespace n0018d790 {
 void YS__ATTACK__Exit(void) asm("_Z16YS__ATTACK__Exitv");
 struct O18d { void** vt; u8 pad[188]; O18d* next; };
 extern O18d* ys_attack_list asm("ys_attack_list");
-extern u8 D_01c60ce0 asm("D_01c60ce0");
+extern u8 ys_attack_initialized asm("ys_attack_initialized");
 static inline O18d* Next18d(O18d* n) { if (!n) return ys_attack_list; return n->next; }
 // Destroys every attack hit box in the list and clears the list head.
 void YS__ATTACK__Exit(void) {
@@ -337,7 +337,7 @@ void YS__ATTACK__Exit(void) {
         if (o) ((void (*)(O18d*))o->vt[1])(o);
         o = it;
     }
-    D_01c60ce0 = 0;
+    ys_attack_initialized = 0;
 }
 } // n0018d790
 
@@ -1287,13 +1287,13 @@ u32 YS__ATTACK__is_guard(u32 attack) {
 
 // 0018f028 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018f028 {
-extern u8 D_01c60ce0 asm("D_01c60ce0");
+extern u8 ys_attack_initialized asm("ys_attack_initialized");
 u32 YS__ATTACK__is_exist(...) asm("YS__ATTACK__is_exist");
 // Marks an attack as finished (flag 0x800) if the attack system is running.
 void func_0018f028(u32 attackArg) asm("func_0018f028");
 void func_0018f028(u32 attackArg) {
     YsAttack* attack = (YsAttack*)attackArg;
-    u32 t6 = D_01c60ce0;
+    u32 t6 = ys_attack_initialized;
     if (t6 == 0u) {
         return;
     }

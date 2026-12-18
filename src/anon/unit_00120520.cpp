@@ -756,7 +756,7 @@ struct W2024a_Ent { u8 pad[0x24]; s32 idx; u8 pad2[0x18]; };
 struct W2024a_Obj { s32 f0; u8* ents; };
 struct W2024a_Bb { u8 pad[0x20]; u64 bitblt; };
 struct W2024a_Tx { u8 pad[0x70]; u64 tex0; };
-extern s32 D_003a99f0[] asm("D_003a99f0");
+extern s32 dk_octdrawfile_slot_table[] asm("dk_octdrawfile_slot_table");
 void kn__VU1Draw__entryImage(void*, void*) asm("kn__VU1Draw__entryImage");
 void gif_add_tex2_default(void*) asm("gif_add_tex2_default");
 s32 entry_ptr_from_header(W2024a_Hdr*) asm("entry_ptr_from_header");
@@ -789,9 +789,9 @@ void kn__ModelSKL__setTexture(W2024a_Obj* o, void* ctx, s32 n, void* a3, W2024a_
     kn__VU1Draw__entryImage(ctx, base + h->off14);
     gif_add_tex2_default(ctx);
     kn__VU1Draw__entryImage(ctx, bb);
-    cnt = kn__TEXAnmWork__getActiveTEXAnmWork(a3, e->idx, D_003a99f0, 0x3c00, entry_ptr_from_header(h));
+    cnt = kn__TEXAnmWork__getActiveTEXAnmWork(a3, e->idx, dk_octdrawfile_slot_table, 0x3c00, entry_ptr_from_header(h));
     if (cnt > 0) {
-        p = D_003a99f0;
+        p = dk_octdrawfile_slot_table;
         s32 c = cnt;
         do {
             s32 s = *p++;

@@ -10,18 +10,18 @@ struct CameraLayout {
     char _pad4[12];
     f32 viewMatrix[4][4];   // 0x10: written by calcViewMatrix
     f32 positionX;          // 0x50: eye position (quadword)
-    f32 positionY;
-    f32 positionZ;
-    f32 positionW;
+    f32 positionY;  // eye position y
+    f32 positionZ;  // eye position z
+    f32 positionW;  // eye position w (quadword pad)
     f32 referenceX;         // 0x60: look-at point (quadword)
-    f32 referenceY;
-    f32 referenceZ;
-    f32 referenceW;
+    f32 referenceY;  // look-at point y
+    f32 referenceZ;  // look-at point z
+    f32 referenceW;  // look-at point w (quadword pad)
     f32 upX;                // 0x70: up vector (quadword)
-    f32 upY;
-    f32 upZ;
-    f32 upW;
-    f32 roll;               // 0x80
+    f32 upY;  // up vector y
+    f32 upZ;  // up vector z
+    f32 upW;  // up vector w (quadword pad)
+    f32 roll;               // 0x80 camera roll angle in radians
     char _pad84[12];
 };
 #define KN_CAMERA_CHECK(f, off) typedef char check_CameraLayout_##f[((u32)&((CameraLayout*)0)->f == (off)) ? 1 : -1]

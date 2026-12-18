@@ -19,13 +19,13 @@
 // Object at Friend+0x0c; kind is compared with 0, 31 and 32.
 struct FrKind {
     s32 field_0;
-    s32 kind;  // +0x04
+    s32 kind;  // +0x04 friend kind id (0, 31 and 32 are special cases)
 };
 
 // Range entry tested by kn__Friend__isInActionRange (flags bits pick which tests run).
 struct FrActRange {
     u8 pad_0[0xc];
-    u32 flags;     // +0x0c
+    u32 flags;     // +0x0c bits pick which range tests run
     f32 field_10;  // +0x10
     f32 field_14;  // +0x14
     f32 field_18;  // +0x18
@@ -43,7 +43,7 @@ U10F338_CHECK(FrActRange, field_38, 0x38);
 
 // Relative position block passed to kn__Friend__isInActionRange (Friend+0xbb0).
 struct FrRelPos {
-    f32 x;         // +0x00
+    f32 x;         // +0x00 relative x position
     u8 pad_4[0x2c - 0x4];
     f32 field_2c;  // +0x2c
 };
@@ -55,15 +55,15 @@ struct FrObj : YsObj {
     u8 pad_0xb80[0x70];
     f32 field_bf0;                // +0xbf0
     u8 pad_0xbf4[0xc];
-    u32 movement[4];              // +0xc00
+    u32 movement[4];              // +0xc00 movement vector (quadword)
     u8 pad_0xc10[0x10];
-    u32 inertia[4];               // +0xc20
+    u32 inertia[4];               // +0xc20 inertia vector (quadword)
     u8 pad_0xc30[0x30];
-    u32* action;                  // +0xc60
+    u32* action;                  // +0xc60 current action record
     u8 pad_0xc64[0x70];
-    f32 action_timer;             // +0xcd4
+    f32 action_timer;             // +0xcd4 time spent in the current action, in frames
     u8 pad_0xcd8[0xc];
-    u32 emergency_target;         // +0xce4
+    u32 emergency_target;         // +0xce4 object the friend rushes to in an emergency, 0 = none
     u8 pad_0xce8[0x8];
     u32 field_cf0;                // +0xcf0
 };

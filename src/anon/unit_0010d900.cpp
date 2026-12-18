@@ -141,8 +141,8 @@ s32 YS__BTLOBJ__is_damage_motion(u32) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj"
 s32 YS__BTLOBJ__is_reflect_motion(u32) asm("YS__BTLOBJ__is_reflect_motion");
 void YS__COLLISION__set(TI*, u32, u32) asm("YS__COLLISION__set");
 Q* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-// Picks an enemy target for a party member, skipping enemies in damage or reflect
-// motions; writes it to `out`.
+// Picks an enemy target for a party member from the enemies that are currently in a damage or
+// reflect motion; writes it to `out`.
 void func_0010dc08(u8* self, u32, Tgt* out) asm("func_0010dc08");
 void func_0010dc08(u8* self, u32, Tgt* out)
 {

@@ -1,11 +1,15 @@
 /*
- * System overview: Functions of Tz::CmTutorial, Tz::ItemInfo, Tz::SelHist.
- * Functions: Tz::CmTutorial::CreateGra, Tz::CmTutorial::CreateList, Tz::CmTutorial::Ctrl,
- *   Tz::CmTutorial::GetDrawList, Tz::CmTutorial::Init, Tz::CmTutorial::UpdateSram,
- *   Tz::CmTutorial::isDrawType, Tz::CmTutorial::isNewGet, Tz::ItemInfo::MakeEmptyMsg,
- *   Tz::ItemInfo::SortItemInfo and 18 more.
- * Uses: YS::MESSAGE, dk::Obj2D, dk::Sprite, Tz::CmTutorial, Tz, ErrorRaise, dk_obj2d_is_registered,
- *   cmtutorial_fade_out_page, memset.
+ * System overview: the menu item info window and the camp menu tutorial page (Tz::ItemInfo,
+ *   Tz::CmTutorial).
+ * What it does in the game: the item info part looks up and sorts item descriptions and shows an
+ *   "empty" text for empty slots; the tutorial page of the pause menu lists the unlocked tutorials by
+ *   kind, marks new ones, pages through them and writes cleared tutorial flags to the save data.
+ * Main functions: item_info_lookup_msg, Tz__ItemInfo__MakeEmptyMsg/SortItemInfo;
+ *   Tz__CmTutorial__Init/LeaveList/isDrawType/isNewGet/UpdateSram/GetDrawList, cm_tutorial_destroy,
+ *   cmtutorial_next_page; func_00283a58 (story stage from progress flags, probably for which
+ *   tutorials apply).
+ * Globals: cm_tutorial_work and the dk::Sprite, dk::SpriteMessage and dk::OBJ2D vtables.
+ * Connections: the camp menu and the story progress flags in the save data.
  * Struct layouts: src/anon/unit_00282c68_structs.hpp.
  */
 // Linked unit 0x00282c68-0x00283eb8 (one namespace per old matched source; class methods in their own namespace).

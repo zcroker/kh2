@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of dk::Vsync, dk::Timer, dk::Clock.
- * Functions: timer_tick, s64_identity, dk::Timer::init, dk::Vsync::init, timer_clear_all,
- *   timer_get_count, get_global_359e0c, dk::Clock::newGame, dk::Timer::setCountUp,
- *   dk::Clock::getPlayTime and 25 more.
- * Uses: dk::Vsync, TASK, YS::SIGNAL, dk::Clock, dk::Timer, getSaveRam, timer_clear_all,
- *   area_current, dbuf_get_instance.
+ * System overview: the play clock, timers and the vsync/frame timing (dk::Clock, dk::Vsync).
+ * What it does in the game: counts the total play time and per-world time shown in the save files,
+ *   keeps general timers, and on every vertical blank updates the clock, counts frames and works out
+ *   the frame time used by all movement, including slow or fast game speed changes.
+ * Main functions: timer_clear_all, dk__Clock__vCountToHMSMS/newGame/iupdatePlayTime,
+ *   Clock::getPlayTimeToHMSMS; dk__Vsync__init/vSyncCallback/vsync_task/update_frame_time,
+ *   vsync_update_frame_time, dk__Vsync__gameSpeedTask.
+ * Globals: dk_timer_frames, dk_timer_start_frame, dk_timer_limit, dk_timer_count and the frame time
+ *   values (dk_vsync_frame_time and friends) read all over the game.
+ * Connections: the packet buffer sync and display threads of the graphics side.
  */
 // Linked unit 0x0014c7f0-0x0014d298 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

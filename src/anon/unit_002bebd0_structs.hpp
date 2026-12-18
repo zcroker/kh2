@@ -18,7 +18,7 @@
 
 // Message box object owned by worldmap::MessageWidget (made by YS__WINDOW_BALLOON__ctor_dup / YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL).
 struct WmMsgBox {
-    void* vtbl;             // 0x00
+    void* vtbl;             // 0x00 vtable pointer
     s32 field_4;            // 0x04
     s32 field_8;            // 0x08
     u8 pad_0xc[0x64 - 0xc];
@@ -32,18 +32,18 @@ U2BEBD0_CHECK(WmMsgBox, state, 0x70);
 
 // worldmap::MessageWidget (derived from menu::Widget).
 struct WmMessageWidget {
-    void* vtbl;             // 0x00
+    void* vtbl;             // 0x00 vtable pointer
     u8 pad_0x4[0x24 - 0x4];
-    WmMsgBox* box;          // 0x24
-    u32 flags;              // 0x28
+    WmMsgBox* box;          // 0x24 owned message box window
+    u32 flags;              // 0x28 widget state flags (bit 0 set / cleared by show and hide)
 };
 U2BEBD0_CHECK(WmMessageWidget, box, 0x24);
 U2BEBD0_CHECK(WmMessageWidget, flags, 0x28);
 
 // worldmap::RootWindow (derived from menu::Widget).
 struct WmRootWindow {
-    void* vtbl;             // 0x00
-    u32 flags;              // 0x04
+    void* vtbl;             // 0x00 vtable pointer
+    u32 flags;              // 0x04 menu::Widget flags (bits 0 and 1 hide it)
     void* child;            // 0x08 (deleted through its vtable in the dtor)
     u8 pad_0xc[0x24 - 0xc];
     u32 field_24;           // 0x24 (from func_001050c8)
@@ -63,7 +63,7 @@ struct WmActionShip {
     u8 pad_0x0[0x1c];
     f32 field_1c;           // 0x1c
     u8 pad_0x20[0x108 - 0x20];
-    u32 flags;              // 0x108
+    u32 flags;              // 0x108 object flags (bit 0x80000000 set here)
     u8 pad_0x10c[0x110 - 0x10c];
     f32 field_110;          // 0x110
     f32 field_114;          // 0x114
@@ -91,12 +91,12 @@ U2BEBD0_CHECK(WmSymbol, field_af8, 0xaf8);
 // Object behind ys_player + 0xb40.
 struct WmLayerObj {
     u8 pad_0x0[0x2c];
-    u32 flags;              // 0x2c
+    u32 flags;              // 0x2c bit 0 set by the world map to suspend the layer
 };
 U2BEBD0_CHECK(WmLayerObj, flags, 0x2c);
 struct WmSys {
     u8 pad_0x0[0xb40];
-    WmLayerObj* layer;      // 0xb40
+    WmLayerObj* layer;      // 0xb40 player's layer object
 };
 U2BEBD0_CHECK(WmSys, layer, 0xb40);
 

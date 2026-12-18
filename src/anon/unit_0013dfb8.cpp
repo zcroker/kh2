@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of dk::Ft4Base, dk::LockOn, dk::Ft4.
- * Functions: dk::Ft4::Ft4, dk::Ft4::Ft4_2, dk::LockOn::exit, dk::LockOn::hide, dk::LockOn::init,
- *   dk::LockOn::update, dk::Ft4Base::getRot, dk::Ft4Base::Ft4Base, dk::Ft4Base::Ft4Base_2,
- *   dk::Ft4Base::setGsTex1 and 29 more.
- * Uses: dk::Obj2D, dk::Ft4Base, dk::RectParamBase, dk::Sprite, dk::Sprite3D,
- *   dk_obj2d_is_registered, obj_init_fields_14b150, cache_buff_handle_release, dk_ft4_vtable.
+ * System overview: HUD helper sprites, the lock-on mark and flat textured quads (dk::LockOn,
+ *   dk::CIRCLE_MASK, dk::Ft4Base, dk::Ft4).
+ * What it does in the game: the lock-on mark shows on the targeted enemy; circle masks and follow
+ *   sprites track another sprite on screen; Ft4 sprites are flat four-point quads whose GS packets
+ *   (GIF tag, colours, UVs, corner positions) are built here.
+ * Main functions: the lock-on mark constructor and dk__LockOn__start, dk__CIRCLE_MASK__create and
+ *   its draw, dk__Ft4Base__createPacket/calcRot/calcXYZ, Ft4Base::setGsUV, the dk::Ft4 constructors
+ *   and drawPacket.
+ * Globals: the dk::OBJ2D, dk::Sprite, dk::Sprite3D and dk::LockOn vtables.
+ * Connections: the sprite classes in unit_00138480.cpp.
  * Struct layouts: src/anon/unit_0013dfb8_structs.hpp.
  */
 #include "../common/types.h"

@@ -128,9 +128,9 @@ u32 func_00106178(u32 base, u32 size) {
 namespace n001061d0 {
 typedef kn::MemBlock Block;
 typedef kn::MemoryAllocator Alloc;
-// Allocates `size` bytes (rounded up to 16) from allocator `m` by scanning the
-// free block list, splitting a block when it is larger. Returns the memory or
-// null.
+// Allocates `size` bytes (rounded up to 16, plus a 16-byte block header) from allocator `m`: uses
+// the gap after the last allocated block if it fits, else the first gap in the block list that
+// does. Links the new block in and returns the memory after its header, or null.
 void* func_001061d0(Alloc* m, u32 size) asm("func_001061d0");
 void* func_001061d0(Alloc* m, u32 size) {
     Block* found = 0;

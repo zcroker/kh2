@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of dk::Sprite, dk::Pause, dk::SpriteMessage.
- * Functions: dk_boot_init_dbuf, dk::Sprite::update, dk_boot_start_tasks, dk::Pause::isDisable,
- *   dk::Sprite3D::update, dk::SpriteMessage::update, dk::Sprite::getPosAddOffset,
- *   dk::SpriteImage::change, dk::SpriteMessage::draw, dk::Pause::disable and 23 more.
- * Uses: YI::SEQUENCE, YS::MESSAGEDRAW, Tz::CampMenu, YI::IMAGE, dk::Sprite, softreset_task_start,
- *   dbuf_get_gif_dma_chan, yi_sequence_set_color, dk_obj2d_is_registered.
+ * System overview: the pause thread, boot set-up and the 2D sprite classes (dk::Pause, dk::Sprite,
+ *   dk::SpriteMessage, dk::Sprite3D).
+ * What it does in the game: the pause thread opens the pause menu on Start when allowed and pauses
+ *   groups of 2D objects; boot helpers set up the double draw buffers and start the system tasks;
+ *   sprites are the basic 2D pictures (with parent offsets, colour, sequence), sprite messages add
+ *   text, and 3D sprites follow a 3D position projected to the screen.
+ * Main functions: dk__Pause__pause_thread, dk_boot_init_dbuf, dk_boot_start_tasks,
+ *   dk__Sprite__initWork/draw, dk__SpriteMessage__drawMessage, dk__Sprite3D__update/setPos.
+ * Globals: area_running and the pause group bits.
+ * Connections: the dk::OBJ2D base class and the HUD and menu code built on these sprites.
  * Struct layouts: src/anon/unit_00138480_structs.hpp.
  */
 #include "../common/types.h"

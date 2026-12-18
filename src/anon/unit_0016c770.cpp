@@ -1,11 +1,14 @@
 /*
- * System overview: YS::VM (0x16c770-0x16d2e0): the script VM objects
- *   (start/stop/call/callback/dup/end), the BD function table lookup and a few traps; incl.
- * Classes: YS::VM (1), v0 (1), v1::YS::VM (1), v2 (1), v3::YS::VM (1), v4::YS::VM (1).
- * Functions: YS::VM::dtor, bd_trap_table_set, YS__VM__list_delete_all, v0::func_0016c770,
- *   v1::YS::VM::alloc, v2::func_0016c7d8, v3::YS::VM::ctor_b, v4::YS::VM::ctor, v5::YS::VM::dtor_b,
- *   v7::func_0016cb88 and 24 more.
- * Uses: YS::VM, bd_trap_tables, dk_vsync_func_frame_time, keyval_table_find, list_unlink_off40_b.
+ * System overview: the script virtual machine objects (YS::VM).
+ * What it does in the game: each running script (object AI, events, area scripts) gets a VM with
+ *   its own stack; VMs can create and kill tagged child VMs, call back into the game through
+ *   syscalls, and run an exit stream when destroyed. A global list holds all VMs.
+ * Main functions: the YS::VM constructors and destructors, syscallback, the entry point lookup and
+ *   run, child VM create/kill-by-tag, func_0016d080 (new VM for a script), list_delete_all,
+ *   vm_refcount_alloc/retain (shared reference-counted blocks), static_init.
+ * Globals: ys_vm_allocator, the global VM list, bd_trap_tables (probably the syscall tables),
+ *   pad_ports, dk_vsync_func_frame_time.
+ * Connections: the bdx script interpreter that runs the bytecode, and the YS object system.
  */
 #include "../common/types.h"
 #include "unit_0016c770_vm.hpp"

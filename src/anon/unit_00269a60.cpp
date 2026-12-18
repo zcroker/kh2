@@ -1,11 +1,12 @@
 /*
- * System overview: Functions of Tz::CmEquip.
- * Functions: Tz::CmEquip::DrawUpdate, Tz::CmEquip::FadeOutList, Tz::CmEquip::GetItemTbl,
- *   Tz::CmEquip::LeaveList, Tz::CmEquip::SetLoopList, Tz::CmEquip::UpdateEquipList,
- *   Tz::CmEquip::UpdateHelpMess, Tz::CmEquip::UpdateTopList, Tz::CmEquip::UpdateTopSelActive,
- *   Tz::CmEquip::isBaseLoop and 1 more.
- * Uses: Tz::CmTop, Tz::CmNewFlg, YS::ITEM_TABLE, Tz::CmEquip, Tz::CmTutorial,
- *   dk_obj2d_is_registered, camp_menu_lay, camp_menu_list_sel, camp_menu_scroll_bar.
+ * System overview: the Equipment page of the pause (camp) menu (Tz::CmEquip).
+ * What it does in the game: shows each party member's equipped weapon, armour and accessories,
+ *   lists the items that can go into the chosen slot, updates the help text for the item under the
+ *   cursor, and fades, loops and closes the list columns.
+ * Main functions: Tz__CmEquip__UpdateTopList/UpdateTopSelActive/UpdateEquipList/UpdateHelpMess,
+ *   DrawUpdate, GetItemTbl, FadeOutList/SetLoopList/LeaveList, isExistList/isBaseLoop.
+ * Globals: cm_equip_work, cm_top_party_info, camp_menu_list_sel, camp_menu_scroll_bar.
+ * Connections: the item stat window (unit_00290f78.cpp) that shows the stat changes.
  */
 // Linked unit 0x00269658-0x0026a900 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

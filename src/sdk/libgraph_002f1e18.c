@@ -15,7 +15,7 @@ typedef unsigned int u_long128 __attribute__((mode(TI)));
 
 typedef struct { short inter; short omode; short ffmode; short version; int f8; int fc; } GP;
 extern GP sce_gs_gparam;
-extern unsigned int D_00363c50[];
+extern unsigned int sce_gs_vif1_init_qwords[];
 
 extern void SetGsCrt(short, short, short);
 extern int RemoveIntcHandler(int, int);
@@ -75,8 +75,8 @@ void sceGsResetPath(void)
     *(volatile unsigned int *)0x10003c10 = 1;
     *(volatile unsigned int *)0x10003c20 = 2;
     __asm__ __volatile__(".set noreorder\n\tsync.l\n\tcfc2 %0,$vi28\n\tori %0,%0,0x0200\n\tctc2 %0,$vi28\n\tsync.p\n\t.set reorder" : : "r"(0));
-    *(u_long128 *)0x10005000 = *(u_long128 *)&D_00363c50[0];
-    *(volatile u_long128 *)0x10005000 = *(u_long128 *)&D_00363c50[4];
+    *(u_long128 *)0x10005000 = *(u_long128 *)&sce_gs_vif1_init_qwords[0];
+    *(volatile u_long128 *)0x10005000 = *(u_long128 *)&sce_gs_vif1_init_qwords[4];
     *(volatile unsigned int *)0x10003000 = 1;
 }
 

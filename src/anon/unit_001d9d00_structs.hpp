@@ -45,11 +45,11 @@ typedef char check_YsCrowdObj1d9_size[(sizeof(YsCrowdObj1d9) == 0xa00) ? 1 : -1]
 // Index pool filled by index_pool_reset.
 struct IndexPool1d9 {
     u8 pad_0x0[0x8];
-    s32 count;                   // 0x08
+    s32 count;                   // 0x08 probably the number of indices in use
     u8 pad_0xc[0x10 - 0xc];
-    s32* indices;                // 0x10
+    s32* indices;                // 0x10 index array
     u8 pad_0x14[0x18 - 0x14];
-    s32 capacity;                // 0x18
+    s32 capacity;                // 0x18 size of the index array
 };
 U1D9D00_CHECK(IndexPool1d9, count, 0x8);
 U1D9D00_CHECK(IndexPool1d9, indices, 0x10);
@@ -69,7 +69,7 @@ U1D9D00_CHECK(YsZoneCylinder1d9, ex, 0x50);
 U1D9D00_CHECK(YsZoneCylinder1d9, ey, 0x54);
 U1D9D00_CHECK(YsZoneCylinder1d9, ez, 0x58);
 
-// YS::JIGSAW table (D_01d5baa8): a count followed by 10-byte entries.
+// YS::JIGSAW table (ys_jigsaw_table): a count followed by 10-byte entries.
 struct YsJigsawEntry1d9 {
     u16 field_0;                 // 0x0
     u16 message_id;              // 0x2 passed to YS__MESSAGE__Get (prize info text)
@@ -77,8 +77,8 @@ struct YsJigsawEntry1d9 {
 };
 struct YsJigsawTable1d9 {
     u32 field_0;                 // 0x0
-    s32 count;                   // 0x4
-    YsJigsawEntry1d9 entries[1]; // 0x8
+    s32 count;                   // 0x4 number of entries
+    YsJigsawEntry1d9 entries[1]; // 0x8 jigsaw entries (count of them)
 };
 U1D9D00_CHECK(YsJigsawEntry1d9, message_id, 0x2);
 U1D9D00_CHECK(YsJigsawTable1d9, count, 0x4);

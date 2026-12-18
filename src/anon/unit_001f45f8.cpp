@@ -1,9 +1,15 @@
 /*
- * System overview: Ppp programs.
- * Functions: pppKeThResCon, pppEiDrawShipolyDes, pppKeTh, pppKeThCon, pppKeThTp,
- *   ppp_project_point_on_screen, func_001f4498, func_001f4520, func_001f4d90, func_001f4e78 and 29
- *   more.
- * Uses: KeThCp_AddBp, KeThCp_Draw, KeThCp_Init, KeThCp_Update.
+ * System overview: particle program commands for thunder effects and part transforms (the "ppp"
+ *   effect scripts, Ke and Ei families).
+ * What it does in the game: the effect system runs small per-part programs; this file holds the
+ *   thunder bolt parts (pppKeTh, pppKeThTp and the KeThCp draw), set-up and end steps that clear or
+ *   free a part's work area, a step that adds the command's rate values to a part's rotation and
+ *   position (and one that undoes them), and a command that creates child particle objects.
+ * Main functions: pppKeTh, pppKeThTp, pppEiDrawShipolyDes (frees the work buffer), plus many
+ *   unnamed init/step/draw programs (func_001f44xx-001f56xx).
+ * Globals: ppp_part_mng, ppp_data_header, ppp_cur_pobj, ppp_part_scale, ppp_stop,
+ *   ke_lns_default_head.
+ * Connections: the same particle program runtime as the lens flare commands (unit_001fb350.cpp).
  * Struct layouts: src/anon/unit_001f45f8_structs.h.
  */
 // Linked unit 0x001f4498-0x001f5670 (ppp programs; one namespace per old matched source, gap functions written for the unit).

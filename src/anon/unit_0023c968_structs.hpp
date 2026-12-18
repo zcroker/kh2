@@ -19,8 +19,8 @@ struct U23C968_SeqRec {
     u32 seq_index;          // 0x04 index into the 344-byte sequence array
     u32 field_8;            // 0x08 passed with the sequence to func_00239d30
     s32 start;              // 0x0c start time (compared with the layout time)
-    s32 x;                  // 0x10
-    s32 y;                  // 0x14
+    s32 x;                  // 0x10 screen x of the placed sequence
+    s32 y;                  // 0x14 screen y of the placed sequence
 };
 U23C968_CHECK(U23C968_SeqRec, seq_index, 0x4);
 U23C968_CHECK(U23C968_SeqRec, start, 0xc);
@@ -54,8 +54,8 @@ struct U23C968_Layout {
     u32 anim_index;         // 0x4c selects anim_tab[]
     u8 field_50;            // 0x50
     u8 pad_51[0x54 - 0x51];
-    s32 x;                  // 0x54
-    s32 y;                  // 0x58
+    s32 x;                  // 0x54 layout screen x offset
+    s32 y;                  // 0x58 layout screen y offset
 };
 U23C968_CHECK(U23C968_Layout, seq_tab, 0x10);
 U23C968_CHECK(U23C968_Layout, anim_tab, 0x14);
@@ -71,7 +71,7 @@ U23C968_CHECK(U23C968_Layout, y, 0x58);
 
 // Any object seen only through its vtable word.
 struct U23C968_VObj {
-    u32 vt;                 // 0x0
+    u32 vt;                 // 0x0 vtable word, the only field read
 };
 
 #endif

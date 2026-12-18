@@ -1,10 +1,13 @@
 /*
- * System overview: YI::SPRITE (gap functions written here).
- * Classes: YI::SPRITE (15).
- * Functions: YI::SPRITE::Control, YI::SPRITE::GetGroupH, YI::SPRITE::GetGroupW, YI::SPRITE::Init,
- *   YI::SPRITE::SetGroup, YI::SPRITE::SetGroupH, YI::SPRITE::SetGroupW, YI::SPRITE::SetGroupWH,
- *   YI::SPRITE::SetGroupX, YI::SPRITE::SetGroupY and 31 more.
- * Uses: YI::SPRITE, cosf, dk_vsync_frame_time, sinf, yi_sprite_vtable.
+ * System overview: menu sprites with groups, rotation and fades (YI::SPRITE).
+ * What it does in the game: a YI sprite shows a 2D picture from sprite data with a group (frame
+ *   range), position, rotation (Euler angles turned into a matrix) and a fade that moves in or out
+ *   over time.
+ * Main functions: the YI::SPRITE constructors (YI__SPRITE__Init), yi_sprite_attach_data,
+ *   yi_sprite_select_group and YI__SPRITE__SetGroup, YI__SPRITE__SetRotate and yi_sprite_set_rot_y,
+ *   YI__SPRITE__Control (fade step), and the entry move helper.
+ * Globals: yi_sprite_vtable, dk_vsync_frame_time.
+ * Connections: the YI images (unit_00236180.cpp) that hold the textures.
  * Struct layouts: src/anon/unit_00237068_structs.hpp.
  */
 // Linked unit 0x00237068-0x00237d38: YI::SPRITE (gap functions written here).

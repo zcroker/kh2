@@ -16,7 +16,7 @@
 // Object reached through MGOarashiPlayer+0xc; kind 0x37/0x38 are checked by the player.
 struct MGOPlayerInfo {
     u32 field_0;            // 0x00
-    s32 kind;               // 0x04
+    s32 kind;               // 0x04 player kind id (0x37 and 0x38 are checked)
 };
 
 // Ti::MGOarashiPlayer (derived from YS::PLAYER). Only the fields used in this unit.
@@ -87,8 +87,8 @@ struct MGOConfig {
     f32 field_d0;           // 0x0d0
     f32 field_d4;           // 0x0d4
     u8 pad_0xd8[0x100 - 0xd8];
-    f32 voice_interval_0;          // 0x100
-    f32 voice_interval_1;          // 0x104
+    f32 voice_interval_0;          // 0x100 probably the minimum time between voice clips, in frames
+    f32 voice_interval_1;          // 0x104 probably the random extra time between voice clips, in frames
 };
 U2D4548_CHECK(MGOConfig, field_4, 0x4);
 U2D4548_CHECK(MGOConfig, field_1c, 0x1c);
@@ -157,7 +157,7 @@ U2D4548_CHECK(MGOPrize, field_b4, 0xb4);
 // Ti::MGOarashiGimObj and its subclass Ti::MGOarashiPiglet, as seen in unit_002d2498.cpp.
 // seen_on_screen and voice are only set up by the Piglet constructors (same offsets as MGOPiglet).
 struct MGOGimObj {
-    u8* vtable;             // 0x000
+    u8* vtable;             // 0x000 vtable pointer
     u8 pad_0x4[0x8 - 0x4];
     s32* entry;             // 0x008 (first word = object id)
     u8 pad_0xc[0x108 - 0xc];
@@ -168,9 +168,9 @@ struct MGOGimObj {
     u8 pad_0x3b4[0x510 - 0x3b4];
     void* clsn;             // 0x510 (passed to YS::OBJCLSN::calc_bounding_box)
     u8 pad_0x514[0x540 - 0x514];
-    f32 pos[4];             // 0x540
+    f32 pos[4];             // 0x540 object position (quadword)
     u8 pad_0x550[0x588 - 0x550];
-    u32 flags_588;          // 0x588
+    u32 flags_588;          // 0x588 object state flags (YS::OBJ flags_588)
     u8 pad_0x58c[0xaf0 - 0x58c];
     u8 lflag[8];            // 0xaf0 Ti::LFlag
     u32 field_af8;          // 0xaf8 (exec returns early when zero)

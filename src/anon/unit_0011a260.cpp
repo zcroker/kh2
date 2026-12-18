@@ -155,7 +155,8 @@ namespace n0011a408 {
 u32 kn__Friend__getFlag(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19kn__Friend__getFlagjjjjjjjj");
 u32 func_00119f48(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00119f48jjjjjjjj");
 u32 func_0011a408(u32) asm("_Z13func_0011a408j");
-// Probably returns the flag object of an ally personality when it is set.
+// Gets the friend flag object of the ally personality's owner and returns func_00119f48 applied to
+// it.
 u32 func_0011a408(u32 friendPersonality) asm("_Z13func_0011a408j");
 u32 func_0011a408(u32 friendPersonality) {
     u32 obj = ((u32(*)(u32))kn__Friend__getFlag)(((KnFriendPersonality*)friendPersonality)->obj);

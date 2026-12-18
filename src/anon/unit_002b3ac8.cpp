@@ -29,13 +29,13 @@
 
 // 002b3ac8 (was src/tozawa/jm_puzzle.cpp)
 namespace n002b3ac8 {
-extern s8 D_00374cd0[] asm("D_00374cd0");
+extern s8 jm_puzzle_grid_layout_table[] asm("jm_puzzle_grid_layout_table");
 /*TARGET 002b3ac8*/
 // 0x002aeb28: definition moved into src/anon/unit_002aeb28.cpp
 
 u32 JmPuzzle_CalcMaxPiece(s32 a0) asm("_ZN2Tz8JmPuzzle12CalcMaxPieceEi");
 u32 JmPuzzle_CalcMaxPiece(s32 a0) {
-    s8* p = (s8*)((u8*)&D_00374cd0 + (a0 << 2));
+    s8* p = (s8*)((u8*)&jm_puzzle_grid_layout_table + (a0 << 2));
     return (s32)p[0] * (s32)p[1];
 }
 }  // namespace n002b3ac8

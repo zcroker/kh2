@@ -14,7 +14,7 @@ struct FriendLayout {
     char _pad9f8[0xb60 - 0x9f8];
     s32 personality;    // 0xb60 kn::FriendPersonality object (passed as a u32 handle)
     char _padb64[8];
-    s32 state;          // 0xb6c
+    s32 state;          // 0xb6c friend AI state
     char _padb70[12];
     u32 flags_b7c;      // 0xb7c bit 0 set by warpCntrl, bit 5 magic roll
     f32 field_b80;      // 0xb80
@@ -29,8 +29,8 @@ struct FriendLayout {
     char _padce4[8];
     u32 last_attacker;      // 0xcec compared with target (func_0010cdd8)
     char _padcf0[8];
-    s32 toScript;       // 0xcf8
-    FriendCallback callFromScript;
+    s32 toScript;       // 0xcf8 value passed to the field script
+    FriendCallback callFromScript;  // callback the field script calls
 };
 #define KN_FRIEND_OFF(f) ((u32)&((FriendLayout*)0)->f)
 typedef char check_FriendLayout_field_9f4[(KN_FRIEND_OFF(target) == 0x9f4) ? 1 : -1];

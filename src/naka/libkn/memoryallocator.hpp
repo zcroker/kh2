@@ -13,7 +13,7 @@ struct MemoryAllocator;
 // 0x10 bytes, placed just before each allocation.
 struct MemBlock {
     MemBlock* next;           // 0x00: next block (or the heap end)
-    MemBlock* prev;           // 0x04
+    MemBlock* prev;           // 0x04 previous block, 0 for the first
     u32 size;                 // 0x08: header + data, rounded up to 16
     MemoryAllocator* owner;   // 0x0c: allocator that gave out this block
 };
@@ -24,14 +24,14 @@ struct MemoryAllocatorVtbl {
     void (*free)(MemoryAllocator*, void*);        // 0x04: func_001062b8
     u32 (*heapSize)(MemoryAllocator*);            // 0x08: func_00106340
     u32 (*usedSize)(MemoryAllocator*);            // 0x0c: func_00106350
-    void* slot_10;                                // 0x10
-    void* slot_14;                                // 0x14
+    void* slot_10;                                // 0x10 vtable slot at 0x10
+    void* slot_14;                                // 0x14 vtable slot at 0x14
     void (*destroy)(MemoryAllocator*);            // 0x18
 };
 
 // 0x24 bytes.
 struct MemoryAllocator {
-    MemoryAllocatorVtbl* vt;  // 0x00
+    MemoryAllocatorVtbl* vt;  // 0x00 vtable (0x33cc18)
     u8* start;                // 0x04: heap buffer start
     u8* end;                  // 0x08: heap buffer end
     u32 used;                 // 0x0c: bytes in use

@@ -39,23 +39,23 @@ typedef char check_YsParam_field_8c[(offsetof(YsParam, field_8c) == 0x8c) ? 1 : 
 // Current action of a YS::OBJ (YS::OBJ::is_hover tests kind == 6).
 struct YsObjAction {
     u32 field_0;
-    u32 kind;               // 0x4
+    u32 kind;               // 0x4 action kind (6 = hover, tested by YS::OBJ::is_hover)
 };
 
 
 // YS::OBJ (fields seen in this unit).
 struct YsObj19fb70 {
     u8 pad_0x0[0xc];
-    YsObjAction* action;    // 0xc
+    YsObjAction* action;    // 0xc current action record, 0 = none
     u8 pad_0x10[0x20 - 0x10];
     f32 velocity[4];        // 0x20 (set by YS__OBJ__fly / YS__OBJ__hover)
     u8 pad_0x30[0xd0 - 0x30];
-    f32 jump_time;           // 0xd0
-    f32 jump_duration;           // 0xd4
+    f32 jump_time;           // 0xd0 elapsed jump time in frames, advanced by dk_vsync_func_frame_time
+    f32 jump_duration;           // 0xd4 total jump time in frames (landing starts within 5 frames of it)
     u8 pad_0xd8[0xf0 - 0xd8];
     f32 fly_speed;           // 0xf0 (speed arg of YS__OBJ__fly / hover)
     u8 pad_0xf4[0x108 - 0xf4];
-    u32 flags;              // 0x108
+    u32 flags;              // 0x108 object state flags (YS::OBJ flags_108)
     u8 pad_0x10c[0x140 - 0x10c];
     u8 motion[0x18];        // 0x140 start of YS::MOTION (YsMotion, motion_obj.h)
 };
@@ -74,17 +74,17 @@ struct YsAttackParam {
 };
 struct YsAttackTable {
     u32 field_0;
-    u32 count;              // 0x4
-    YsAttackParam entries[1]; // 0x8
+    u32 count;              // 0x4 number of 48-byte entries
+    YsAttackParam entries[1]; // 0x8 attack parameter rows, indexed by attack param id
 };
 typedef char check_YsAttackParam_size[(sizeof(YsAttackParam) == 0x30) ? 1 : -1];
 typedef char check_YsAttackTable_entries[(offsetof(YsAttackTable, entries) == 0x8) ? 1 : -1];
 
 // Pool of 64 sheets at ys_sheet_pool (YS__SHEET__alloc allocates, YS__SHEET__Free releases).
 struct YsSheetPool {
-    YsSheet items[64];      // 0x0
-    s32 free_list[64];      // 0x9a00
-    s32 nfree;              // 0x9b00
+    YsSheet items[64];      // 0x0 the 64 sheet slots
+    s32 free_list[64];      // 0x9a00 stack of free slot indices
+    s32 nfree;              // 0x9b00 number of entries in free_list
 };
 typedef char check_YsSheetPool_free_list[(offsetof(YsSheetPool, free_list) == 0x9a00) ? 1 : -1];
 typedef char check_YsSheetPool_nfree[(offsetof(YsSheetPool, nfree) == 0x9b00) ? 1 : -1];
@@ -92,14 +92,14 @@ typedef char check_YsSheetPool_nfree[(offsetof(YsSheetPool, nfree) == 0x9b00) ? 
 // System tables at D_01c62fb0: the bar read by func_0019f790, then the attack table pointer
 // (sys_table_set_atkp sets it; the YS__SHEET__ attack helpers read it as D_01c60000 + 0x2fb4).
 struct YsSysTables {
-    u32 bar;                // 0x0
-    YsAttackTable* atkp;    // 0x4
+    u32 bar;                // 0x0 system bar table read by func_0019f790
+    YsAttackTable* atkp;    // 0x4 attack parameter table, set by sys_table_set_atkp
 };
 typedef char check_YsSysTables_atkp[(offsetof(YsSysTables, atkp) == 0x4) ? 1 : -1];
 
 // Record returned by YS::WORLDWORK::Get (word 0 is the current world id, see unit_001d4f40.cpp).
 struct YsWorldWork {
-    u32 world;              // 0x0
+    u32 world;              // 0x0 current world id
     u32 field_4;            // 0x4
     s32 field_8;            // 0x8 adjust_lose_count uses field_8 + 1
 };
@@ -117,7 +117,7 @@ typedef char check_YsItemParam_rate[(offsetof(YsItemParam, rate) == 0x8) ? 1 : -
 
 // Counter pair read by count_div4_compare.
 struct YsCountLimit {
-    s32 limit;              // 0x0
+    s32 limit;              // 0x0 threshold compared with value / 4
     s32 value;              // 0x4 compared as value / 4 >= limit
 };
 typedef char check_YsCountLimit_value[(offsetof(YsCountLimit, value) == 0x4) ? 1 : -1];
@@ -132,7 +132,7 @@ typedef char check_YsComboArg_field_4[(offsetof(YsComboArg, field_4) == 0x4) ? 1
 // Record at YsSheet::field_264 (YS__SHEET__set_element_rate reads its u16 table at 0x48).
 struct YsSheetRec264 {
     u8 pad_0x0[0x48];
-    u16 element_rate[7];    // 0x48
+    u16 element_rate[7];    // 0x48 per-element rate table copied into the sheet (percent, 7 elements)
     u8 pad_0x56[2];
     u16 field_58;           // 0x58 checked after AddExp
 };

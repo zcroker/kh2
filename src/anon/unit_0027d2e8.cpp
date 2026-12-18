@@ -1,10 +1,14 @@
 /*
- * System overview: Functions of Tz::CmGra, Tz::CmConfig, Tz::SimpleStat.
- * Functions: Tz::CmConfig::ChgConfig, Tz::CmConfig::UpdateActive, Tz::SimpleStat::Create,
- *   Tz::SimpleStat::Exit, Tz::SimpleStat::Init, Tz::CmGra::Exit, Tz::CmGra::Setup,
- *   set_pair_globals, Tz::CmGra::GetData, cmconfig_leave_list and 14 more.
- * Uses: Tz::SimpleStat, YI::VIBRATION, dk, dk::Obj2D, MENU, cmgra_control, cmtop_any_obj_exists,
- *   operator delete[], camp_menu_lay.
+ * System overview: pause (camp) menu pages: Config, the graphics viewer and the simple status
+ *   window (Tz::CmConfig, Tz::CmGra, Tz::SimpleStat).
+ * What it does in the game: the Config page lists options with two or more choices and shows the
+ *   current setting of each; the graphics viewer runs in its own pause thread until closed; the
+ *   simple status window is the small HP/MP box used in menus.
+ * Main functions: Tz__CmConfig__FadeOutAll, CmConfig_GetSelSeq, cmconfig_get_option_table and the
+ *   list show/hide helpers; Tz__CmGra__Exit/PauseThread and cmgra_control; Tz__SimpleStat__Init/
+ *   Exit/Create.
+ * Globals: cm_config_work, camp_menu_list_sel, camp_menu_lay, tz_menu_priority.
+ * Connections: the camp top menu (CmTop) and the Tz layout and sprite classes.
  */
 // Linked unit 0x0027d2e8-0x0027dee8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

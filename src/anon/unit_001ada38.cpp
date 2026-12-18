@@ -842,7 +842,8 @@ u32 func_001aeb00(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001aeb40 {
 u32 func_001ae9a0(u32, u32, u32, u32) asm("_Z13func_001ae9a0jjjj");
 extern u8 D_00350d68 asm("D_00350d68");
-// Constructor of a game over related object: builds the base object and sets its vtable.
+// Constructor: runs the base constructor func_001ae9a0, then sets the vtable to D_00350d68 and
+// flag bit 2 at offset 2748. Returns the base constructor's result.
 u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001aeb40jjjj");
 u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;

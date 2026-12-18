@@ -1,11 +1,15 @@
 /*
- * System overview: Functions of YS::LIMIT_TABLE, YS::MISSION_SCORE, YS::SPECIAL_COMMAND.
- * Functions: YS::LIMIT_TABLE::CanExec, YS::LIMIT_TABLE::CheckRead, YS::LIMIT_TABLE::Get,
- *   YS::LIMIT_TABLE::GetAutoCommand, YS::LIMIT_TABLE::ReadById, YS::LIMIT_TABLE::SummonRead,
- *   YS::LIMIT_TABLE::can_exec, YS::LIMIT_TABLE::get_filename, YS::LIMIT_TABLE::is_change_idle,
- *   YS::LIMIT_TABLE::is_enable and 22 more.
- * Uses: YS::OBJ, YS::COMMAND_MENU, YS::CACHE_BUFF, YS::PARTY, YS::OBJENTRY, area_current,
- *   rand_state, region_language, save_data.
+ * System overview: the Limit and summon table (YS::LIMIT_TABLE) and the special (reaction) command
+ *   slot (YS::SPECIAL_COMMAND).
+ * What it does in the game: decides which Limits and summons Sora can use right now, loads their
+ *   files before use, builds the Limit command menu (enabled, disabled or hidden entries), picks the
+ *   limit an ally uses on his own, and keeps the best score per limit; the special command part sets
+ *   and clears the reaction command and its picture on the battle command menu.
+ * Main functions: SummonRead/ReadById/CheckRead (loading), is_enable/can_exec/CanExec, MakeMenu,
+ *   Get/GetLimitEntry, update_score, GetAutoCommand, YS__SPECIAL_COMMAND__set/reset.
+ * Globals: sys_limt (the limit table from the system data), ys_player, area_current, the limit file
+ *   name buffer and format, region_language.
+ * Connections: the player and party objects (YS::OBJ), the battle command menu, and the file cache.
  * Struct layouts: src/anon/unit_001d3c08_structs.hpp.
  */
 #include "../common/types.h"

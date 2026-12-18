@@ -1,14 +1,14 @@
 /*
- * System overview: (YS player helpers: flag bits, JUMPER, RECOM_FLAG, PLACE, OBJ_ATTACK; .rodata
- *   0x36d40c holds the 0x19ef90 jump table). Built -G0 -g -fno-strict-aliasing (_g and _nsa old
- *   copies).
- * Classes: YS::JUMPER (5), YS::OBJ_ATTACK (5), YS::PLACE (2), YS::COLLISION_FLAG (2),
- *   YS::RECOM_FLAG (1).
- * Functions: YS::JUMPER::exec, YS::JUMPER::get_jump_area, YS::OBJ_ATTACK::OBJ_ATTACK,
- *   YS::OBJ_ATTACK::OBJ_ATTACK_C2, YS::OBJ_ATTACK::clear, YS::PLACE::GetElem,
- *   YS::PLACE::get_elem_data, bitset_test, set_bit_in_table, find_empty_entry12 and 23 more.
- * Uses: YS::ATTACK_CHECK, AREA, Tz::CampMenu, YS::AREAINFO, YS::ATTACK_OBJ, find_entry12_pair,
- *   area_current, bar_find_named, party_remove_members_in.
+ * System overview: area exits (jumpers), place names and per-object attack slots (YS::JUMPER,
+ *   YS::PLACE, YS::OBJ_ATTACK).
+ * What it does in the game: a jumper is an area exit; running it moves to the target area or opens
+ *   the world map; places give the name and data of the current location; each object keeps up to
+ *   eight attack slots with their attack objects and combo groups.
+ * Main functions: ys_area_flags_clear, JUMPER::clear, YS__JUMPER__exec, the place/target data
+ *   reader (func_0019ef90), YS__PLACE__get_elem_data and the place name lookup; the OBJ_ATTACK
+ *   constructor, clear, create_attack_obj, combo_start.
+ * Globals: area_current, region_data_language.
+ * Connections: the area map jump (src/common/area.cpp) and the attack objects (unit_001a3e70.cpp).
  */
 // Linked unit 0x19ee80-0x19fb70 (YS player helpers: flag bits, JUMPER, RECOM_FLAG, PLACE, OBJ_ATTACK; .rodata 0x36d40c
 // holds the 0x19ef90 jump table). Built -G0 -g -fno-strict-aliasing (_g and _nsa old copies).

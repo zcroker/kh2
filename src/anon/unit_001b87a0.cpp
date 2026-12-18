@@ -83,7 +83,9 @@ extern Q18 ys_worldflag_bits asm("ys_worldflag_bits");
 s32 func_001b8958(s32) asm("func_001b8958");
 u8* YS__WORLDFLAG__Get(s32) asm("YS__WORLDFLAG__Get");
 s32 func_00181550(void) asm("func_00181550");
-// Sets world flag `code` (queues the change if the flag is not set yet).
+// Sets world flag bit `code` and adds it to the change queue. Does nothing when the bit is already
+// set, or for codes 37, 42, 45 and 46 when their paired flag is set; type-1 flags skip the queue
+// when func_00181550 returns nonzero.
 void YS__WORLDFLAG__Set(s32 code) asm("YS__WORLDFLAG__Set");
 void YS__WORLDFLAG__Set(s32 code)
 {

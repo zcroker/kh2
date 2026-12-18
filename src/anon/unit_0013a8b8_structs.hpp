@@ -25,21 +25,21 @@ typedef YsPlayerCommand CmdDrawPlayerCmd;  // YS::PLAYER_COMMAND (playercommand_
 // followed by a free-index list and a count.
 struct CmdOnePool {
     DkCommandOne e[36];
-    s32 free[36];
-    s32 n;
+    s32 free[36];  // stack of free slot indices
+    s32 n;  // number of entries in free
 };
 typedef char check_CmdOnePool_n[(offsetof(CmdOnePool, n) == 0x6ed0) ? 1 : -1];
 struct CmdSpritePool {
     DkSprite e[32];
-    s32 free[32];
-    s32 n;
+    s32 free[32];  // stack of free slot indices
+    s32 n;  // number of entries in free
 };
 typedef char check_CmdSpritePool_n[(offsetof(CmdSpritePool, n) == 0x3380) ? 1 : -1];
 
 // Three object slots plus a flag word per slot (dk__GAUGE__clearObjs clears it,
 // dk::GAUGE::findObjIndex searches obj[]).
 struct GaugeSlots {
-    u32 obj[3];
+    u32 obj[3];  // the 3 gauge object handles searched by findObjIndex
     u32 flags[3];              // bit 0 set when obj[] is written
 };
 typedef char check_GaugeSlots_flags[(offsetof(GaugeSlots, flags) == 0xc) ? 1 : -1];
@@ -49,15 +49,15 @@ struct CmdMenuEntry {
     u8 pad_0[2];
     u16 id;                    // passed to YS::COMMAND_ELEM::Get
     u8 pad_4;
-    u8 kind;
+    u8 kind;  // entry kind byte
     u8 pad_6[6];
 };
 struct CmdMenu {
-    s32 type;
+    s32 type;  // menu type
     u8 pad_4[4];
-    s32 count;
-    CmdMenuEntry ent[8];
-    s32 sel;
+    s32 count;  // number of used entries in ent (rows drawn 22 pixels apart)
+    CmdMenuEntry ent[8];  // menu entries
+    s32 sel;  // selected entry index
 };
 typedef char check_CmdMenuEntry_size[(sizeof(CmdMenuEntry) == 12) ? 1 : -1];
 typedef char check_CmdMenu_sel[(offsetof(CmdMenu, sel) == 108) ? 1 : -1];
