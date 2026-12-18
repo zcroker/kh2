@@ -600,8 +600,8 @@ s32 get_bits5_at(void*, s32) asm("get_bits5_at");
 u32 func_002812c8(s32) asm("func_002812c8");
 void YS__OBJENTRY__ReadRequest(u32, u32, u32) asm("YS__OBJENTRY__ReadRequest");
 void func_00170888(u32) asm("func_00170888");
-// Loads the models of the four current party members (skipping empty slots) in a
-// background task.
+// Background task: requests the models of the current party members (four slots, skipping member
+// id 18), then ends with func_00170888.
 void task(u32 a0) asm("D_00293848");
 void task(u32 a0) {
     u32* m = func_001a8bd0(-1);
@@ -708,8 +708,8 @@ void YS__CHANGEIN__CHANGEIN(void*, s32, s32, s32) asm("YS__CHANGEIN__CHANGEIN");
 void YS__CHANGEIN__exec(void*, u8*) asm("YS__CHANGEIN__exec");
 void party_move_member_to_last(u32*, s32) asm("party_move_member_to_last");
 void func_00170888(u8*) asm("func_00170888");
-// Weapon change task: runs a form change or swaps a party member to the last slot, then
-// kills itself.
+// Weapon change task: when a form id is set, runs that form change (CHANGEIN) and calls
+// func_00170888; then moves party member user[2] to the last slot.
 void task(u8* p) asm("D_00293b08");
 void task(u8* p) {
     u8 buf[16];

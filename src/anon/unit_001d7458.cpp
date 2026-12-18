@@ -2026,8 +2026,9 @@ u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) asm("_Z42YS__
 s32 func_00105868(void*) asm("func_00105868");
 s32 func_00276fd0(void) asm("func_00276fd0");
 extern u8 save_data[] asm("save_data");
-// Picks the picture shown on the battle report result screen from the game difficulty,
-// using the 100% completion variant when the completion value is 100.
+// Picks the battle report result picture kind from func_00105868(save_data) (probably the
+// difficulty): 0 and 1 map directly, 2 and 3 give 2/3 and 4/5, the higher one when func_00276fd0
+// returns 100.
 u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) {
     s32 v = func_00105868(save_data);
     switch (v) {

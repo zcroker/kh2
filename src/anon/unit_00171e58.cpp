@@ -531,7 +531,7 @@ void func_00172738(BD_VALUE* bd) { ryj__PAX__kill_all(((YsTrapRef*)bd[0].p)->obj
 // ---- 00172758 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00172758 {
 u32 YS__OBJ__can_look(u32, u32, u32, u32) asm("_Z17YS__OBJ__can_lookjjjj");
-// Script call: probably runs an object method with arguments from the call's value list.
+// Script call: stores YS__OBJ__can_look(first object, second object) in slot 0.
 u32 func_00172758(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00172758jjjj");
 u32 func_00172758(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -2424,7 +2424,8 @@ namespace n00174be8 {
 u32 dk__ReactionCamera__create(...) asm("dk__ReactionCamera__create");
 u32 func_00190128(...) asm("func_00190128");
 u32 func_00190878(...) asm("func_00190878");
-// Script call: starts a reaction camera aimed at the given object.
+// Script call: sets up a reaction camera parameter block with the given object and creates the
+// camera from it.
 void func_00174be8(u32 a0) asm("_Z13func_00174be8j");
 void func_00174be8(u32 a0) {
     struct { u32 w0,w1,w2,w3,w4,w5,w6,w7; } spv;
@@ -2761,7 +2762,8 @@ void func_00175260(BD_VALUE* bd) {
 // ---- 001752a0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001752a0 {
 u32 YS__PRIZE_CA__Vacuum(u32, u32, u32, u32) asm("_Z20YS__PRIZE_CA__Vacuumjjjj");
-// Script call: probably runs an object method with arguments from the call's value list.
+// Script call: calls YS__PRIZE_CA__Vacuum with the call's three values (the first two read through
+// their object references) and stores the result in slot 0.
 u32 func_001752a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001752a0jjjj");
 u32 func_001752a0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -2820,7 +2822,8 @@ void menu__Window__Window(u8*) asm("menu__Window__Window");
 void func_002ee5d8(u8*, u32) asm("func_002ee5d8");
 void func_002edfa8(u8*, u8*) asm("func_002edfa8");
 extern void* ys_tutorial_pause_vtable[] asm("ys_tutorial_pause_vtable");
-// Script call: opens the tutorial pause window, allocating it and binding the tutorial text to it.
+// Script call: creates the tutorial pause window (4736 bytes), sets up its part at +36 from the
+// argument and probably opens it.
 void YS__trap_tutorial_pause(u32* a) asm("YS__trap_tutorial_pause");
 void YS__trap_tutorial_pause(u32* a) {
     u8* o = func_001050d8(4736);

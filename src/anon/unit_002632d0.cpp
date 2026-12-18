@@ -261,7 +261,8 @@ s32 cmitem_id_in_list(void) {
 namespace n00263720 {
 u32 Tz__CmItem__isSoraOnly(u32 a0) asm("_Z22Tz__CmItem__isSoraOnlyj");
 u32 func_002811b0(u32, s32) asm("_ZN2Tz9PartyInfo10GetPartNumEi");
-// Checks whether the selected item can be used on the given party member.
+// Calls YS__ITEM__CanUse for the selected item and the given party member; the result is thrown
+// away.
 /*TARGET 00263720*/
 void func_00263720(u32 a0) asm("_Z13func_00263720j");
 void func_00263720(u32 a0) {
@@ -537,7 +538,8 @@ void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 // 00263cc0
 extern u8* cmenu_help_mess asm("cmenu_help_mess");
 extern u8* cmenu_help_layout asm("cmenu_help_layout");
-// Returns 1 while the camp menu help message window is shown.
+// Returns 1 while the camp menu help message is registered; first leaves the help when its layout
+// is gone but the message is still registered.
 /*TARGET 00263cc0*/
 u8 Tz__CMenuHelp__isExist(void) asm("Tz__CMenuHelp__isExist");
 u8 Tz__CMenuHelp__isExist(void)

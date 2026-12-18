@@ -362,7 +362,8 @@ int YS__SUMMON_TABLE__has_any(void) {
 namespace n001d6ec8 {
 u8* YS__SUMMON_TABLE__Each(u8*) asm("YS__SUMMON_TABLE__Each");
 s32 func_001a3570(u16) asm("func_001a3570");
-// Returns the highest summon level: 2 plus the levels of all summons, skipping 6.
+// Returns the highest summon level: 2 plus one for each summon whose item is owned; a result of 6
+// is raised to 7.
 s32 YS__SUMMON_LEVEL__GetMax(void) asm("YS__SUMMON_LEVEL__GetMax");
 s32 YS__SUMMON_LEVEL__GetMax(void) {
     s32 n = 2;

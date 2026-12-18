@@ -518,7 +518,8 @@ struct PadE { u64 b0 : 1; u64 rest : 63; u64 w8; };
 PadE* entry384_get(s32) asm("entry384_get");
 void mghachimitsu_exit_map_jump(u8*) asm("mghachimitsu_exit_map_jump");
 static inline bool on(PadE* p) { u8 r = p->b0; return r; }
-// Honey minigame pad check: leaves on the exit button and toggles a debug flag on another button.
+// Honey minigame pad check: leaves the minigame on the exit button and toggles byte 465 (probably
+// a debug flag) on pad bit 4.
 void func_002d7a80(u8* o) asm("func_002d7a80");
 void func_002d7a80(u8* o)
 {

@@ -66,7 +66,7 @@ namespace n00195dc8 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct VObj { void (**vt)(VObj*, u8*, V4*); };
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
-// Save point: stops the controller's movement and starts its motion.
+// Save point: calls its controller's vtable slot 2 with the object, then starts motion 4.
 void func_00195dc8(u8*, u8* o) asm("func_00195dc8");
 void func_00195dc8(u8*, u8* o) {
     V4 v;

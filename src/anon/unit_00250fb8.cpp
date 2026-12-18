@@ -789,8 +789,8 @@ u32 func_002520f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00252110 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00252110 {
 u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002520f0jjjjjjjj");
-// Converts a cursor position on the pirate map menu to an item index, skipping entries
-// that are not unlocked.
+// Converts a cursor position on the pirate map menu to an item index: positions above 0 move up by
+// one when func_002520f0() returns 0 (probably a locked entry).
 /*TARGET 00252110*/
 u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22cana_sel_to_item_indexjjjjjjjj");
 u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -809,8 +809,8 @@ u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 00252148 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00252148 {
 u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002520f0jjjjjjjj");
-// Converts an item index on the pirate map menu back to the cursor position, skipping
-// entries not unlocked.
+// Converts an item index on the pirate map menu back to a cursor position: indexes above 0 move
+// down by one when func_002520f0() returns 0 (probably a locked entry).
 /*TARGET 00252148*/
 u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22cana_item_to_sel_indexjjjjjjjj");
 u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

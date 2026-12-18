@@ -225,7 +225,8 @@ void MENU__SetPauseExitCallBack(void (*)(void)) asm("MENU__SetPauseExitCallBack"
 // set_hook_ptr
 void func_00288638(void) asm("func_00288638");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
-// clear_64_entries_24
+// Runs and clears the pending end-of-fade callback, once the fade sprite is gone or func_00288820
+// returns nonzero.
 void menubasic_run_end_fade_callback(void) asm("menubasic_run_end_fade_callback");
 void layfile_free_data(void*) asm("layfile_free_data");
 extern s16 menu_basic_menu_id asm("menu_basic_menu_id");
@@ -371,8 +372,8 @@ u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
 u32 func_00258cd8(...) asm("func_00258cd8");
 void func_00258bc0(u32) asm("func_00258bc0");
-// Starts the menu fade out and remembers the callback to run when it ends (runs a
-// pending callback directly when there is one).
+// Starts the menu fade out (fade sprite animation 4) and stores `cb` to run when it ends; when
+// func_00258cd8(cb) is nonzero it passes cb to func_00258bc0 instead.
 /*TARGET 00288750*/
 void MenuBasic::EndFade(void (*cb)()) {
     u32 s1 = (u32)cb;
@@ -462,7 +463,7 @@ void menubasic_run_end_fade_callback(void) {
 namespace Tz { // method 002888c8
 extern u16 menu_basic_menu_id asm("menu_basic_menu_id");
 s32 func_00103398(u32) asm("func_00103398");
-// Returns the current menu id, mapped through the menu table, or -1 when no menu is open.
+// Returns the current menu id passed through func_00103398, or -1 when the stored id is negative.
 /*TARGET 002888c8*/
 s32 MenuBasic::GetMenuId() {
     s32 a0 = (s16)menu_basic_menu_id;

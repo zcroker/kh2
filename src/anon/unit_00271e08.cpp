@@ -122,7 +122,8 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 func_0028acb8(u32) asm("func_0028acb8");
 void func_0028aa40(u32) asm("func_0028aa40");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
-// Fades out the Customize top list and, if the cursor is active and not locked, probably hides it.
+// When the menu mode is 25, fades out the Customize top list and, if the cursor is active and not
+// locked, calls func_0028aa40 on it (probably hides it).
 /*TARGET 00271e08*/
 void cmcustom_fade_out_top_list(void) asm("cmcustom_fade_out_top_list");
 void cmcustom_fade_out_top_list(void) {

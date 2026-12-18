@@ -286,8 +286,8 @@ namespace n00140150 {
 f32 fabsf(f32) asm("fabsf");
 void obj_clamp_min(ObjCamData*) asm("obj_clamp_min");
 void obj_clamp_max(ObjCamData*) asm("obj_clamp_max");
-// Moves the camera distance halfway toward its default each step (by half of `x`),
-// clamped to the allowed range.
+// Moves the camera distance toward its default by half of `x` per call (only when it is off by at
+// least 1), clamped to the allowed range.
 void dk__ObjCamera__stepRadiusHalfToDefault(ObjCamData* p, f32 x) asm("dk__ObjCamera__stepRadiusHalfToDefault");
 void dk__ObjCamera__stepRadiusHalfToDefault(ObjCamData* p, f32 x)
 {

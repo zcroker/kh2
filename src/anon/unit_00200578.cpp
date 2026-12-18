@@ -588,8 +588,8 @@ struct V3 { f32 x, y, z; };
 extern V3 ppp_part_rot asm("ppp_part_rot");
 extern V3 D_00354bc0 asm("D_00354bc0");
 void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
-// Particle matrix: converts the part's world rotation to fixed point angles and builds
-// its matrix in Z-X-Y order.
+// Particle matrix: converts the part's world rotation to fixed point angles, builds the rotation
+// matrix with ppp_rot_matrix_yzx and sets the translation from D_00354bc0.
 /*TARGET 00201438*/
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c) asm("pppRyjMatrixWorldZXYCon");
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c) {

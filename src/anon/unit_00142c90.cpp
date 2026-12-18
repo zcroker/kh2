@@ -736,8 +736,8 @@ struct W78VecC { f32 x,y,z,w; W78VecC(const W78VecC& o) { asm volatile("lq $8, 0
 void pointlight_calc_color(void*, W78VecC) asm("pointlight_calc_color");
 extern u8* dk_octree_ocl_file asm("dk_octree_ocl_file");
 struct W78Hit { u8 pad[12]; u8* tbl; };
-// Reads the map color under a point: casts a line into the collision octree and uses the
-// hit polygon's color index (or 0).
+// Computes the light color at a point: starts from the color index of the collision polygon below
+// it (line cast into the octree, 0 when none), then adds the point lights.
 void* dk__Octree__getColorInfo(void* self, W78VecC* v) asm("dk__Octree__getColorInfo");
 void* dk__Octree__getColorInfo(void* self, W78VecC* v) {
     W78Vec a;

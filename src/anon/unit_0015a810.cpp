@@ -149,8 +149,8 @@ namespace n0015aaf8 {
 typedef void (*VFn)(void*);
 s32 func_00197920(u8*) asm("func_00197920");
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
-// Billboard update: ends the billboard when it is told to or when its timer runs out, else counts the timer
-// down.
+// Billboard update: ends the billboard (vtable slot 5) when func_00197920 says so; otherwise ends
+// it once the timer reaches zero, and counts the timer down.
 void dk__BILLBOARD_BASE__update(u8* p) asm("dk__BILLBOARD_BASE__update");
 void dk__BILLBOARD_BASE__update(u8* p) {
     if (func_00197920(p)) {
@@ -306,7 +306,8 @@ void dk_billboard_disable_reason_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
 namespace n0015aef0 {
 extern "C" u32 func_001390c0(...) asm("func_001390c0");
 extern "C" u32 func_00139538(...) asm("func_00139538");
-// Creates the 2D object if it is not registered yet.
+// Sprite message draw: unless the 2D object has left its group (isLeave), draws the sprite and its
+// message text.
 void func_0015aef0(u32 a0) asm("_ZN2dk24BILLBOARD_DISABLE_REASON4drawEv");
 void func_0015aef0(u32 a0) {
     u32 s0 = a0;

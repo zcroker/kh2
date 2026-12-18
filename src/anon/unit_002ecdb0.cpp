@@ -175,8 +175,9 @@ s32 dpcmp(u64, u64)  asm("dpcmp")__attribute__((const));
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__OBJ__set_wish_dir(W1831Body*, W1831QC) asm("YS__OBJ__set_wish_dir");
 W1831QC YS__OBJ__get_dir(W1831Body*) asm("YS__OBJ__get_dir");
-// Peter Pan Limit movement: moves along the wished direction at the limit's speed when
-// there is input.
+// Peter Pan Limit movement: takes the input direction when there is input, moves along the facing
+// at speed f114 with the vertical speed blended by ff0, stores that and returns it scaled by the
+// frame time.
 /*TARGET 002ecef8*/
 W1831QC Ts__ACTION_LIMIT_PETERPAN__calc_movement(void* self, W1831Body* o) asm("Ts__ACTION_LIMIT_PETERPAN__calc_movement");
 W1831QC Ts__ACTION_LIMIT_PETERPAN__calc_movement(void* self, W1831Body* o) {

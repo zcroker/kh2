@@ -1188,8 +1188,8 @@ u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) {
 // 002d5c98 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002d5c98 {
 u32 func_001c0cd8(...) asm("func_001c0cd8");
-// Oarashi minigame player: returns a value from its linked object, or 0 when it has
-// none.
+// Oarashi player: returns 1 when its object at offset 3092 exists and func_001c0cd8 on it is
+// nonzero, else 0.
 /*TARGET 002d5c98*/
 u32 func_002d5c98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002d5c98jjjjjjjj");
 u32 func_002d5c98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

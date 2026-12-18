@@ -460,7 +460,8 @@ void func_001807d0(u32 a0) {
 // 00180800 (src/anon/tiny_auto80_fptr4.cpp)
 namespace g52 {
 
-// Sets a motion's loop or hold flag and updates the object's flags to match.
+// Stores a motion's loop value (field 28); when it is 0, also sets flag 0x100000 on the owning
+// object.
 void func_00180800(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13, r14, r15;
     *(u32*)((u32)r4 + (s32)(28)) = r5;

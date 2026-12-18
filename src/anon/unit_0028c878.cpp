@@ -588,7 +588,8 @@ void Tz__LightCur__draw(Obj28d* o)
 // 0028d5d0 (from src/tozawa/light_cur.cpp)
 namespace Tz {
 u32 func_00139d78_lc(...) asm("dk_obj2d_is_registered");
-// Fades out the glowing "light" cursor by switching it to its fade animation.
+// Fades out the light cursor: when it exists and its animation differs from field_198, calls its
+// leave method (vtable slot 5).
 void LightCur::FadeOut() {
     u8* lightCur = (u8*)this;
     if (((LightCur*)lightCur)->isExist() != 0u) {
@@ -1320,7 +1321,7 @@ u32 multiseq_get_field18(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0028e678 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e678 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
-// Returns a byte (offset 160) of sequence `a1` of a multi-sequence sprite.
+// Returns the byte at offset 0x160 of sequence `a1` of a multi-sequence sprite.
 u32 multiseq_get_seq_byte160(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_get_seq_byte160");
 u32 multiseq_get_seq_byte160(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17;

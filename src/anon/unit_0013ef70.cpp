@@ -599,7 +599,8 @@ V13f6 vec_spring_damper_step(V13f6* pos, V13f6* anchor, V13f6* vel, f32 dt, f32 
 // ---- 0013f828 from src/anon/batch_w217.cpp
 namespace n0013f828 {
 u32* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
-// Object camera: copies the target object's position into the camera target.
+// Object camera: copies the target object's position into the camera target and lowers its Y by
+// 170.
 void dk__ObjCamera__setTargetFromObj(u32* t) asm("dk__ObjCamera__setTargetFromObj");
 void dk__ObjCamera__setTargetFromObj(u32* t) {
     u32* s0 = t + 32;

@@ -925,7 +925,8 @@ namespace n001db250 {
 extern u8* ys_player asm("ys_player");
 extern void func_0017d0e8(void* out, f32 f) asm("func_0017d0e8");
 extern void YS__OBJ__is_jump_area(void* a, void* b) asm("YS__OBJ__is_jump_area");
-// Zone: checks whether an object jumps across the zone edge.
+// Zone: checks the player against the jump area, using a direction built from the zone's angle
+// (minus 90 degrees).
 /*TARGET 001db250*/
 void YS__ZONE__is_jump(u8* a) asm("YS__ZONE__is_jump");
 void YS__ZONE__is_jump(u8* a) {

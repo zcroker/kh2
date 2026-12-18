@@ -692,7 +692,8 @@ void ryj__LASER__exec(u8*) asm("ryj__LASER__exec");
 void ryj_laser_state4_move_timed(u8*) asm("ryj_laser_state4_move_timed");
 void ryj_laser_state5_clear(u8*) asm("ryj_laser_state5_clear");
 void ryj_laser_state6_reset(u8*) asm("ryj_laser_state6_reset");
-// Runs the laser effect by its state (idle, ramp up, wait, fire, end).
+// Runs the laser effect step for its state (0-6: idle, ramp up, wait, fire, timed move, clear,
+// reset).
 /*TARGET 001e1728*/
 void ryj__LASER__exec_state(u8* p) asm("ryj__LASER__exec_state");
 void ryj__LASER__exec_state(u8* p) {

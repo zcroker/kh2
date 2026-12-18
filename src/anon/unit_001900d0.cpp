@@ -356,8 +356,8 @@ u32 func_00190680(u32 a0, u32 a1) {
 // ---- 001906c0 from src/anon/tiny_auto80_queue.cpp
 namespace n001906c0 {
 u32 func_00190208(...) asm("func_00190208");
-// Returns a byte (probably the target kind) of the object's first target, or 0 if it has
-// none.
+// Returns 1 when the object's first target (func_00190208 index 0) exists and its byte 1 is
+// nonzero, else 0.
 u32 func_001906c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001906c0jjjjjjjj");
 u32 func_001906c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -448,8 +448,7 @@ void YS_TARGET_free(TGT* t) {
 namespace n00190878 {
 void func_00190128(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00190128jjjjjjjj");
 u32 func_00190878(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00190878jjjjjjjj");
-// Sets a target record from an object: clears it and fills it with the object's target
-// data.
+// Sets a target record: clears it, then stores object `a1` and key `a2` in its first two words.
 u32 func_00190878(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00190878jjjjjjjj");
 u32 func_00190878(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16, r17, r18;
@@ -467,7 +466,7 @@ u32 func_00190878(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n001908c0 {
 void func_00190128(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00190128jjjjjjjj");
 u32 func_001908c0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001908c0jjjjjjjj");
-// Sets a target record from an object with extra arguments (clears it first).
+// Sets a target record: clears it, then stores `a2` in word 0 and `a1` in word 2.
 u32 func_001908c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001908c0jjjjjjjj");
 u32 func_001908c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16, r17, r18;

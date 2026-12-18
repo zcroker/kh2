@@ -1900,8 +1900,8 @@ void func_001510b0(u8* p) {
 namespace n00151100 {
 // set_vtbl_36eb28_then_call
 u32 func_0023aa98(u32, u32, u32, u32) asm("_Z13func_0023aa98jjjj");
-// Returns 1 when the timer sequence parameter check matches the given flag (probably
-// whether the timer is in its "one" state).
+// Returns 1 when `a1` is nonzero and func_0023aa98 on the timer sequence (offset 928) returns
+// exactly 1, else 0.
 /*TARGET 00151100*/
 u32 dk_timer_seq_param_is_one(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25dk_timer_seq_param_is_onejjjj");
 u32 dk_timer_seq_param_is_one(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -3035,7 +3035,8 @@ typedef struct W2433_S { u32 a; volatile u32 b; volatile u32 c; volatile u32 d; 
 typedef struct W2433_B {
     u8 pad[24]; W2433_S s1; u8 pad2[9644 - 24 - 20]; W2433_S s2; u8 pad3[12064 - 9644 - 20]; W2433_S s3;
 } W2433_B;
-// Level up info create: clears its two text slots and marks them.
+// Level up info create: clears its three text slots (setting bit 0 of each slot's flag word) and
+// builds its 2D object at priority 9000.
 /*TARGET 00152b50*/
 void dk__LEVELUP_INFO__create(W2433_B* p) asm("dk__LEVELUP_INFO__create");
 void dk__LEVELUP_INFO__create(W2433_B* p) {

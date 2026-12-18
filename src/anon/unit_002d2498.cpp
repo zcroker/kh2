@@ -427,8 +427,8 @@ struct VO { void (**vt)(VO*, s32, s32, VO*, s32); };
 void* func_0016abf8(VO*, s32, s32, s32) asm("func_0016abf8");
 QWord* func_001dc5f8(void*) asm("func_001dc5f8");
 QWord YS__OBJ__get_target_pos(VO*) asm("YS__OBJ__get_target_pos");
-// Oarashi breakable object: starts its tornado attack motion (two variants by state) and
-// places the attack effect at its target position.
+// Starts the tornado attack motion: 1548 when the state is 0, else 1549 plus moving the spawned
+// effect to its target position; does nothing when the state is negative.
 /*TARGET 002d2a90*/
 void Ti__MGOarashiGimObj__start_tornado_attack(VO* o) asm("Ti__MGOarashiGimObj__start_tornado_attack");
 void Ti__MGOarashiGimObj__start_tornado_attack(VO* o) {

@@ -71,8 +71,8 @@ s32 func_00103b38(void) asm("func_00103b38");
 extern s8 D_0035f348 asm("D_0035f348");
 extern u32 D_0035f34c asm("D_0035f34c");
 extern u32 D_0035f350 asm("D_0035f350");
-// Selection end handler: restores the pad state, then pops one level of the nested
-// selection counter.
+// Selection end handler: restores the pad state when needed; if the nesting counter is nonzero
+// decrements it, else moves the pending value D_0035f350 into D_0035f34c and clears it.
 /*TARGET 00288b78*/
 void Select_End(void*) asm("_ZN2Tz6Select3EndEv");
 void Select_End(void*) {
@@ -2011,7 +2011,8 @@ struct LeadData {
 };
 typedef char check_LeadData_num[(offsetof(LeadData, num) == 0x10) ? 1 : -1];
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
-// Leaves the lead data sprite, first putting back its number when it changed.
+// When the lead data sprite is registered and its first number entry differs from the stored
+// number, sets the number again; nothing is removed.
 /*TARGET 0028bdb8*/
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
 void lead_data_leave(u32 a) {

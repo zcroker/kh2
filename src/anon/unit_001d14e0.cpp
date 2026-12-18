@@ -373,7 +373,8 @@ void func_001d19b0(u8* p) {
 // ---- 001d19e8 from src/anon/tiny_auto80_solver.cpp
 namespace n001d19e8 {
 void YS__MISSION2D__init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19YS__MISSION2D__initjjjjjjjj");
-// Mission 2D display setup: runs the base mission 2D init, then clears the gauge fields of the new object.
+// Mission 2D display setup: runs the base mission 2D init, then zeroes the words at +0x30 and
+// +0x34 of the object; returns the init result.
 u32 func_001d19e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001d19e8jjjjjjjj");
 u32 func_001d19e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;

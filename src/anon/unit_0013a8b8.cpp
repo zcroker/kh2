@@ -1253,7 +1253,7 @@ void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s
 
 // 0013c688 (from src/anon/tiny_leaf.cpp)
 namespace n0013c688 {
-// Returns the value at offset 0x24 of the player command data.
+// Returns the word that field_a24 of the player command data points to.
 u32 dk__COMMAND_DRAW__getPlayerCmdA24Value(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__COMMAND_DRAW__getPlayerCmdA24Value");
 u32 dk__COMMAND_DRAW__getPlayerCmdA24Value(u32 commandDrawArg, u32 a1, u32 a2, u32 a3) {
     u32 commandDraw = commandDrawArg, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;

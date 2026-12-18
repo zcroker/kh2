@@ -179,7 +179,8 @@ namespace n002e9cb8 {
 extern "C" u32 func_00190878(...) asm("func_00190878");
 extern "C" u32 func_00190878(...) asm("func_00190878");
 extern "C" u32 func_00190878(...) asm("func_00190878");
-// Target searcher: moves the current target back by `a2` (wrapping around).
+// Target searcher history: writes the record `a2` steps before the newest (index cur - a2 - 1,
+// wrapping) into target `a1`.
 void func_002e9cb8(u8* tsTargetSearcher, u32 a1, u32 a2) asm("_ZN2Ts15TARGET_SEARCHER7get_oldEPN2YS6TARGETEi");
 void func_002e9cb8(u8* tsTargetSearcher, u32 a1, u32 a2) {
     u8* t4 = tsTargetSearcher;

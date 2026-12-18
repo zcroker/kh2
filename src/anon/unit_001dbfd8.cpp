@@ -486,7 +486,8 @@ u32 func_001dc818(u32 a0) {
 namespace n001dc840 {
 u32 func_001dc9e0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001dc9e0jjjjjjjj");
 u32 pppLoopEnd(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10pppLoopEndjjjjjjjj");
-// Marks an effect to end and ends it if it has a manager.
+// Ends an effect: sets its end flag (bit 1), calls func_001dc9e0 on it, then ends its particle
+// manager's loop.
 u32 func_001dc840(u32 a0) asm("_Z13func_001dc840j");
 u32 func_001dc840(u32 ryjEffectObj) {
     RyjEffectObj* s0 = (RyjEffectObj*)ryjEffectObj;
@@ -767,7 +768,8 @@ namespace n001dccc8 {
 u32 ppp_transform_box_corners(u32) asm("ppp_transform_box_corners");
 s32 dk__Octree__isCulled(void*, u32) asm("dk__Octree__isCulled");
 extern u8 D_00352b00 asm("D_00352b00");
-// Returns whether the effect can be seen: not hidden and, if asked, inside the view.
+// Returns 0 when the effect is hidden (flag 0x1000000) or `flag` is 0; otherwise returns the
+// octree cull test result for its bounding box.
 s32 ryj__EFFECT__is_visible(RyjEffectObj* p, u8 flag) asm("ryj__EFFECT__is_visible");
 s32 ryj__EFFECT__is_visible(RyjEffectObj* p, u8 flag) {
     s32 r = 0;

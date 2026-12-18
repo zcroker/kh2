@@ -405,8 +405,8 @@ s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
 void YS__OBJ__set_xyzrot(u8*, f32*) asm("YS__OBJ__set_xyzrot");
 void func_0016ace0(u8*, f32*) asm("func_0016ace0");
-// Jump minigame Pooh post-update: runs the base post-update and lays Pooh flat when he
-// is linked.
+// Jump minigame Pooh post-update: runs the base post-update; while linked, sets the rotation to
+// (-90, -90, 0) degrees and zeroes the func_0016ace0 vector.
 /*TARGET 002de8e8*/
 void YS__OBJ__VTABLE_MGJumpPooh__post_exec(u8* p) asm("YS__OBJ__VTABLE_MGJumpPooh__post_exec");
 void YS__OBJ__VTABLE_MGJumpPooh__post_exec(u8* p) {
@@ -2262,7 +2262,8 @@ void motion_start_or_capture(u8*, u32, f32) asm("motion_start_or_capture");
 s32 func_00197920() asm("func_00197920");
 void func_001d86a0(s32, u32) asm("func_001d86a0");
 void Ti__MGJump__reset_combo_count(u8*) asm("Ti__MGJump__reset_combo_count");
-// Pooh jump action on landing: starts the land motion and resets the combo count when the combo ends.
+// Pooh jump action on landing: starts the land motion, calls func_001d86a0(-1, 1) when a combo is
+// running in play mode 2, then always resets the combo count.
 /*TARGET 002e0698*/
 void Ti__ACTION_PO_JUMP_PLAYER__on_land(VT_002e0698** o, u8* p) asm("Ti__ACTION_PO_JUMP_PLAYER__on_land");
 void Ti__ACTION_PO_JUMP_PLAYER__on_land(VT_002e0698** o, u8* p) {

@@ -276,9 +276,8 @@ void func_001a3458(s32, s32) asm("func_001a3458");
 s32 func_001a3570(s32) asm("func_001a3570");
 void YS__PROGRESS__CheckAndSet(s32, s32) asm("YS__PROGRESS__CheckAndSet");
 
-// Pooh world progress check: for the 100 Acre Wood event ids sets the story flag
-// directly, otherwise applies the five stored progress entries once the world flag is
-// set.
+// Pooh world progress check: for five specific event ids calls func_001a3458(32, 100) and returns;
+// otherwise, when func_001a3570(32) is set, runs CheckAndSet on the five stored flag pairs.
 void YS__PROGRESS__CheckPooh(s32 id) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckPooh(s32 id) {
     switch (id) {

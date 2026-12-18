@@ -909,7 +909,8 @@ void trap_effect_kill(BD_VALUE* bd) { ryj_EFFECT_kill(bd->i); }
 namespace n0016e338 {
 extern u32 func_001dc978(...) asm("_ZN3ryj6EFFECT12fadeout_killEf");
 extern u32 ryj__EFFECT__fadeout_free(...) asm("ryj__EFFECT__fadeout_free");
-// Script call: sets an effect's value (two variants by the third argument).
+// Script call: fades out an effect over time value 1, with func_001dc978 when value 2 is set, else
+// with ryj__EFFECT__fadeout_free.
 void func_0016e338(u32 a0) asm("_ZN2YS19trap_effect_fadeoutEP8BD_VALUE");
 void func_0016e338(u32 a0) {
     u32 t7 = ((BD_VALUE*)a0)[2].u;

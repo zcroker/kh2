@@ -402,8 +402,8 @@ V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void func_0016aef0(void*, V4*) asm("func_0016aef0");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-// Before an NPC talks: turns it toward the speaker unless it is fixed, and plays its
-// talk motion for one entry type.
+// Before an NPC talks: turns it toward point `v` unless option flag 0x10 is set; for entry type 15
+// also starts motion 50 on its talk partner.
 void YS__NPC__before_talk(YsNpc* npc, V4* v, f32 x) asm("YS__NPC__before_talk");
 void YS__NPC__before_talk(YsNpc* npc, V4* v, f32 x)
 {
@@ -900,8 +900,8 @@ struct QV_b0a8 {
     QV_b0a8(const QV_b0a8& o) { QCOPY_b0a8(this, &o); }
 } __attribute__((aligned(16)));
 QV_bfa0* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-// Sets an NPC's sidestep target: a point to the side of the line to the other object, at
-// distance `dist`.
+// Sets an NPC's sidestep direction: the unit vector from it toward a point `dist` to the side of
+// the other object (perpendicular to the line between them).
 void npc_set_sidestep_dir(Act_bfa0* a, void* b, f32 dist) asm("npc_set_sidestep_dir");
 void npc_set_sidestep_dir(Act_bfa0* a, void* b, f32 dist) {
   QV_bfa0 d = *YS__OBJ__get_pos(a) - *YS__OBJ__get_pos(b);                          

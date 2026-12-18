@@ -70,8 +70,8 @@ u32 func_001d4fd0(u32 countObj, u32 a1, u32 a2, u32 a3) {
 // 001d4ff0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d4ff0 {
 u32 YS__LEVELUP__AddExp(...) asm("YS__LEVELUP__AddExp");
-// Turns a count into EXP steps (rounded up, capped) and adds them to the drive form's
-// level EXP.
+// Turns a count into steps (count / step, rounded up, capped at max_steps) and adds them with
+// YS__LEVELUP__AddExp.
 u32 func_001d4ff0(u8* a0) asm("func_001d4ff0");
 u32 func_001d4ff0(u8* a0) {
     U1d4f40CountObj* o = (U1d4f40CountObj*)a0;
@@ -273,7 +273,8 @@ namespace n001d5470 {
 u8* func_00168b38_5470(u32, s32, u32) asm("bar_find_nth");
 void YS__IMAGE_DATA__set_by_bar(u32*, u32, s32) asm("YS__IMAGE_DATA__set_by_bar");
 union UA_001d5470 { u32 i; u16 h; u8 b; };
-// Mission camera: sets the camera data entry and its mode from the mission data.
+// Mission camera: sets the camera data entry and its mode from the mission data; if the data has
+// an image entry, also switches mode 12 to 13 and sets the image.
 void YS__MISSION_CAMERA__set(u32* s, u32 a1, u8* a2) asm("YS__MISSION_CAMERA__set");
 void YS__MISSION_CAMERA__set(u32* s, u32 a1, u8* a2) {
     s[1] = ((BarEntry*)func_00168b38_5470(a1, -1, ((UA_001d5470*)(a2 + 4))->b))->data;

@@ -662,7 +662,8 @@ u32 worldmap__Player___OVR_get_lockon_pos(f32* a) {
 namespace n002c5ff8 {
 void func_00143e50(void*, u16, u32) asm("func_00143e50");
 void YS__BTLOBJ__set_hitback(void*, void*, f32) asm("YS__BTLOBJ__set_hitback");
-// World map player hits a barrier: works out the push back and applies a hit back.
+// World map player hits a barrier: zeroes its velocity, gets a push vector from the barrier and
+// applies a hit back of strength 1000.
 void worldmap__Player___OVR_touch_barrier(u8* p, u32 a) asm("worldmap__Player___OVR_touch_barrier");
 void worldmap__Player___OVR_touch_barrier(u8* p, u32 a) {
     f32 tmp[4] __attribute__((aligned(16)));

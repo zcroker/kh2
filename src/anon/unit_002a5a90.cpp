@@ -150,7 +150,8 @@ s32 func_00276c18() asm("func_00276c18");
 // ---- 002a5d30
 s32 func_002944d0(u8*) asm("func_002944d0");
 extern u8* jm_battle_work asm("jm_battle_work");
-// Builds the list of unlocked battle record entries in the Journal.
+// Builds the list of Journal battle record entries that are unlocked (every entry when
+// func_00276c18 returns nonzero).
 /*TARGET 002a5d30*/
 void Tz__JmBattle__GetEnableLimit() asm("Tz__JmBattle__GetEnableLimit");
 void Tz__JmBattle__GetEnableLimit() {

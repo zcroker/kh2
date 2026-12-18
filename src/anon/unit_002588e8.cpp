@@ -584,7 +584,8 @@ s32 entry16_get_bit1(u32) asm("entry16_get_bit1");
 // entry16_get_bit1
 s32 func_00253918(void) asm("func_00253918");
 s32 Tz__CMData__BackRead(u32, s32) asm("Tz__CMData__BackRead");
-// Returns 1 when the save slot data is ready or failed; 0 while a load is still needed.
+// Returns 1 when the save slot's flag bit or bit 1 is set; otherwise 0 while func_00253918 reports
+// busy, else 1 when the back read returns 0.
 /*TARGET 00259350*/
 s32 Tz__CmComm__DataLoad(u32 a) asm("Tz__CmComm__DataLoad");
 s32 Tz__CmComm__DataLoad(u32 a) {
@@ -3282,7 +3283,8 @@ void* func_0014aba8(void) asm("func_0014aba8");
 void func_0014aa58(void*, s32, s32) asm("func_0014aa58");
 void sound_stream_fade(s32) asm("sound_stream_fade");
 void func_00287cc0(s32) asm("func_00287cc0");
-// Fades out the sound when leaving the save screen: fades music and the stream over 60 frames.
+// Leaving the save screen: calls func_0014aa58 with 15 (probably a music fade), fades the sound
+// stream with 60 and clears the menu state.
 /*TARGET 0025cd40*/
 void cmsave_fade_out_sound(void) asm("cmsave_fade_out_sound");
 void cmsave_fade_out_sound(void) {

@@ -111,7 +111,8 @@ s32 func_0019baa8(u8*) asm("func_0019baa8");
 void func_001cc160(u8*, u32) asm("func_001cc160");
 void YS__PRIZEBOX__DropNmPresent(u8*, u32) asm("YS__PRIZEBOX__DropNmPresent");
 void YS__BTLOBJ___OVR_leave_req(u8*) asm("YS__BTLOBJ___OVR_leave_req");
-// Drops the enemy's prizes and present when it dies, unless it is a special case.
+// Enemy leave: drops its prizes and presents when func_0019baa8 is 0 and bit 0x4 of flags_7f8 is
+// set, then always runs the battle object leave request.
 void func_001b1e00(u8* o) asm("func_001b1e00");
 void func_001b1e00(u8* o) {
     if (func_0019baa8(o) == 0 && (((YsBtlObj*)o)->flags_7f8 & 4)) {

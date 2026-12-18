@@ -1734,8 +1734,8 @@ s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8* p) {
 
 // 155fc0
 namespace src10 {
-// Returns the HUD panel sequence number for Sora's current drive form (Valor, Wisdom or
-// default).
+// Returns the HUD panel sequence number for the current drive form: 49 for form 2, 139 for form 3
+// (probably Valor and Wisdom), else 25.
 s32 gauge_player_get_panel_sq_num(u8* p) asm("gauge_player_get_panel_sq_num");
 s32 gauge_player_get_panel_sq_num(u8* p) {
     DkGaugeOwner* o = ((DkGaugePlayer*)p)->owner;
@@ -1978,8 +1978,8 @@ u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 156540
 namespace src0 {
-// Shows the Drive gauge overlay sprite on the player gauge, restarting its animation,
-// and returns the current drive-in sequence number.
+// Restarts the gauge overlay sprite (hides it, then sets animation 27). Returns the drive-in
+// sequence number, or func_001395a8 on the sprite when that number is 21.
 u32 gauge_player_show_overlay_sprite(u32 a0) asm("gauge_player_show_overlay_sprite");
 u32 gauge_player_show_overlay_sprite(u32 a0) {
     u32 s0 = a0;

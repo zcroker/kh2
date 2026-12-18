@@ -614,7 +614,8 @@ extern s32 D_0035f2f0 asm("D_0035f2f0");
 extern s32 D_0035f2f4 asm("D_0035f2f4");
 extern s32 menu_base_mode asm("menu_base_mode");
 extern s32 D_0035f2fc asm("D_0035f2fc");
-// Resets the menu base mode state and the saved pad values.
+// Resets the menu base state: clears the mode and two state words, sets D_0035f2fc to -1 and
+// clears the global pair.
 /*TARGET 00287b30*/
 void menubase_reset_mode_state(void) asm("menubase_reset_mode_state");
 void menubase_reset_mode_state(void) {
@@ -739,7 +740,7 @@ u32 MenuBase::IsChgMode() {
 
 // 00287c78 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00287c78 {
-// clear_global_flag_return_m1
+// Stores the first argument in menu_base_s_mode and sets D_0035f308 to -1.
 void store_global_m1_pair(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z20store_global_m1_pairjjjjjjjj");
 extern u32 menu_base_s_mode asm("menu_base_s_mode");
 extern u32 D_0035f308 asm("D_0035f308");

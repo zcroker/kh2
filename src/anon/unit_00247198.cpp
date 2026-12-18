@@ -373,7 +373,9 @@ s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00246840(void) asm("func_00246840");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
-// Removes the "new" mark of the selected entry once it has been seen (HECO menu).
+// HECO menu: when the selected entry's new-mark bit is set, switches its new mark sprite to
+// animation 82 and calls Tz__SubMenu__SetNew(4, entry) (entry offset by 4 when func_00246840 is
+// set).
 /*TARGET 00247c20*/
 void heco_mark_current_seen(void) asm("heco_mark_current_seen");
 void heco_mark_current_seen(void) {

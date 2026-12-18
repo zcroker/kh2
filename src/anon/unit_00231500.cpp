@@ -344,7 +344,8 @@ void sa__EVENT__set_objcamera_event_in(s16) asm("sa__EVENT__set_objcamera_event_
 extern u8 D_0035de0a[] asm("D_0035de0a");
 extern u8 D_0035de0c[] asm("D_0035de0c");
 extern s32 D_0035de10 asm("D_0035de10");
-// Event command: switches the game camera on or off during an event (camera mode 0/1).
+// Event command: stores the object camera mode from the command; mode 1 starts the object camera
+// event-in, mode 0 sets D_0035de0c unless func_002ba620() is set.
 /*TARGET 00232070*/
 void sa__EVENT__set_bin_seq_objcamera(s16* p) asm("sa__EVENT__set_bin_seq_objcamera");
 void sa__EVENT__set_bin_seq_objcamera(s16* p) {

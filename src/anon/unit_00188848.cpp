@@ -155,7 +155,8 @@ namespace n00188ac8 {
 s32 func_001a3570(u16) asm("func_001a3570");
 void YS__ITEM__ReduceBackyard(u16, u32) asm("YS__ITEM__ReduceBackyard");
 struct S188 { u8 pad[18]; bool n; };
-// Refills a character's used item slots from the item stock (one of each item set).
+// Refills a character's empty item slots: for each slot with an assigned item and nothing in it,
+// takes one of that item from the stock when any is left.
 void YS__PARTRAM__recharge(S188* p) asm("YS__PARTRAM__recharge");
 void YS__PARTRAM__recharge(S188* p) {
     s32 i;
@@ -330,7 +331,7 @@ void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(Obj18* o)
 namespace n00188fc0 {
 u32 YS__PLAYERPARAM__apply_all(u32, u32, u32, u32) asm("_Z26YS__PLAYERPARAM__apply_alljjjj");
 u32 YS__WORLDFLAG__reset() asm("_Z20YS__WORLDFLAG__resetv");
-// New game battle save setup: applies player parameter set 0.
+// New game battle save setup: applies player parameter set 0, then resets the world flags.
 u32 YS__SAVERAM_BATTLE__new_game(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__SAVERAM_BATTLE__new_gamejjjj");
 u32 YS__SAVERAM_BATTLE__new_game(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;

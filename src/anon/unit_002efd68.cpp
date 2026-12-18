@@ -263,8 +263,8 @@ void kn__ACTION_FRIEND_FLY__control(void* self, W1634MotObj* obj) {
 
 }
 
-// Party motion controller: moves the object along its velocity direction scaled by the
-// frame time.
+// Party motion controller: sets the object's step (dir) to its velocity direction times the
+// velocity's w and the frame time.
 void ctl_2f03b8(void* self, W1634MotObj* obj) {
     W1634Vec v;
     W1634VecCopy(&v, &obj->vel);

@@ -972,7 +972,8 @@ namespace n002995a8 {
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
 u32 jmcollection_file_free(...) asm("jmcollection_file_free");
-// Photo album: hides its list when the album page is active.
+// Photo album leave: when the menu mode is 13, frees the album file, calls func_00274ac8 and
+// clears SR_0035f5a9.
 /*TARGET 002995a8*/
 u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26Tz__JmCollection__LeaveAlljjjjjjjj");
 u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

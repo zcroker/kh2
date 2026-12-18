@@ -365,7 +365,7 @@ namespace n002bce40 {
 void SE_BANK__setFieldMode(u32, u32, u32, u32) asm("_Z21SE_BANK__setFieldModejjjj");
 void SE_BANK__setFieldMode(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21SE_BANK__setFieldModejjjj");
 struct Obj { u8 pad[324]; u32 x144; u8 pad148[336 - 328]; u8 b150; };
-// Turns field mode off on the sound effect bank.
+// Clears the sound bank's field mode word (x144) and byte (b150); the other arguments are unused.
 void SE_BANK__setFieldMode(u32 a0, u32 a1, u32 a2, u32 a3) {
     Obj* o = (Obj*)a0;
     o->x144 = 0;

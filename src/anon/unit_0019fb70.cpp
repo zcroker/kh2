@@ -1498,7 +1498,8 @@ namespace n001a1a50 {
 void YS__SHEET__add_mp(...) asm("YS__SHEET__add_mp");
 void sheet_refill_mp(...) asm("sheet_refill_mp");
 u32 YS__SHEET__is_mpdrive(...) asm("YS__SHEET__is_mpdrive");
-// Fills the MP of a stat sheet in MP drive state back to full.
+// Refills a stat sheet's MP: refills the MP drive gauge first if the sheet is in MP drive, then
+// adds its max MP.
 void func_001a1a50(u32 a0, u32 a1) asm("_Z13func_001a1a50jj");
 void func_001a1a50(u32 sheet, u32 a1) {
     u32 s1 = a1 & 0xFFu;

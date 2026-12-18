@@ -536,7 +536,8 @@ extern u8  D_0035eb80 asm("D_0035eb80");
 extern u8  D_0035eb81 asm("D_0035eb81");
 void pad_pop_button_map(...) asm("pad_pop_button_map");
 void set_global_byte1(...) asm("set_global_byte1");
-// Restores the menu button map if it was changed.
+// Restores the menu button map: calls set_global_byte1 first if D_0035eb81 is 0, then pops the
+// button map and clears the changed flag.
 /*TARGET 0023ed38*/
 void menubase_restore_pad_map() asm("_Z24menubase_restore_pad_mapv");
 void menubase_restore_pad_map() {

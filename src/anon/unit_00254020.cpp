@@ -2249,7 +2249,8 @@ extern P257 camp_warning_window_pos0 asm("camp_warning_window_pos0");
 extern P257 camp_warning_window_pos1 asm("camp_warning_window_pos1");
 void func_0028d980(u32, u32, u32, u32, u32, s32, s32, s32, u32) asm("func_0028d980");
 void func_00139620(u32) asm("func_00139620");
-// Pause top menu: opens the warning window with one of two messages.
+// Pause top menu: opens the warning window with text `a` at one of two positions chosen by `b`,
+// replacing the window already on screen.
 /*TARGET 00257458*/
 void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) asm("Tz__CmTop__SetupWarningWin_2");
 void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) {

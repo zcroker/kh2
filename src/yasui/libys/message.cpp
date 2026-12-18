@@ -384,8 +384,8 @@ void YS__MESSAGE__measure_line(u8* p, MsgFont* font, MsgStyle st, R192868* out) 
 
 struct P2 { u32 x, y; };
 typedef u8* (*LineFn)(u8*, MsgFont*, MsgStyle*, R192868*);
-// Measures a text block line by line with the given font and style and returns its
-// widest line and total height.
+// Measures a text block line by line with the given font and style; writes the largest width and
+// height reported by the line measurer, each rounded up to even.
 void message_measure_text(u8* text, MsgFont* font, MsgStyle c, P2* out_size) {
     P2 l;
     l.x = 0; l.y = 0;

@@ -26,7 +26,8 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 s32 func_0028acb8(u32) asm("func_0028acb8");
 void func_0028aa40(u32) asm("func_0028aa40");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
-// Fades out the camp ability list and, if the cursor is active and not locked, probably hides it.
+// When the menu mode is 15, fades out the camp ability list and, if the cursor is active and not
+// locked, calls func_0028aa40 on it (probably hides it).
 /*TARGET 0027a108*/
 void Tz__CmAbility__FadeOutSelList(void) asm("Tz__CmAbility__FadeOutSelList");
 void Tz__CmAbility__FadeOutSelList(void) {

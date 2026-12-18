@@ -330,8 +330,8 @@ void YS__STDOBJ__reset_special_command(u8* p, u32, u32, u32)
     }
 }
 
-// Hooks the command image of a standard object: finds its command image entry in the
-// object's BAR file and probably registers it.
+// Hooks a standard object's command image: finds the BAR entries of types 24 and 25 with the
+// command image name and passes their data to dk__COMMAND_DRAW__setCommandImage.
 void YS::STDOBJ::hook_command_image()
 {
     u8* p = (u8*)this;

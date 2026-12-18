@@ -513,8 +513,8 @@ static inline void invortho(QM* m) {
 struct Cam { u8 pad[16]; QM m; QV eye; QV at; QV up; f32 roll; };
 void fmatrix_set_identity(QM*) asm("fmatrix_set_identity");
 void func_0011b768(QM*, f32) asm("func_0011b768");
-// Builds the camera view matrix from eye, look-at and up vectors, applies the roll, and
-// inverts it into a world-to-view matrix.
+// Builds the camera matrix from eye, look-at and up vectors, inverts it into a world-to-view
+// matrix, then applies the roll.
 void kn__Camera__calcViewMatrix(Cam* c) asm("kn__Camera__calcViewMatrix");
 void kn__Camera__calcViewMatrix(Cam* c) {
     QM* m = &c->m;

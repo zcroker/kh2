@@ -701,7 +701,8 @@ extern u8 D_0022b108[] asm("D_0022b108");
 void* func_00102c18(int, void*, void*) asm("func_00102c18");
 void* musical_input_new(void*) asm("musical_input_new");
 void sa__printTaskFinalizer() asm("sa__printTaskFinalizer");
-// Atlantica: creates the debug print task and returns it with its data.
+// Atlantica: creates the print task (stored in *a1, with sa__printTaskFinalizer as its finalizer)
+// and a rhythm input object of type a3 (stored in *a2).
 /*TARGET 00224f38*/
 void musical_create_print_task(void* a0, u32* a1, u32* a2, void* a3) asm("musical_create_print_task");
 void musical_create_print_task(void* a0, u32* a1, u32* a2, void* a3) {
@@ -3381,8 +3382,8 @@ void func_00102448(u32, u32) asm("func_00102448");
 s32 func_00225b50(s32) asm("func_00225b50");
 extern s32 sa_event_state asm("sa_event_state");
 extern s32 sa_event_frame asm("sa_event_frame");
-// Returns 1 when no event is waiting to start; else while the start frame is not reached
-// it steps the event and reports if it can start.
+// Event command start check: returns 1 when the event is not in state 3; otherwise waits (yielding
+// task `b`) until the event frame reaches `a`, then returns whether func_00225b50(a) is nonzero.
 /*TARGET 002282f0*/
 s32 sa__EVENT__checkStart(s32 a, u32 b) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__checkStart(s32 a, u32 b) {

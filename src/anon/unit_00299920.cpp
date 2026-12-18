@@ -634,7 +634,9 @@ extern s32 D_0035f5c0 asm("D_0035f5c0");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
 struct Obj2dHeapV { u8 p0[20]; u32 f_14; };
 /*TARGET 0029a820*/
-// Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
+// Allocates the Journal dictionary work (0x388 bytes) and character info (0x1b3c, constructed),
+// gets a 0x14f0 byte menu work block from the 2D object heap allocator, and resets the page
+// globals.
 void Tz__JmDic__CreateWork(void) asm("Tz__JmDic__CreateWork");
 // Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
 extern u32 dk_obj2d_heap asm("dk_obj2d_heap");

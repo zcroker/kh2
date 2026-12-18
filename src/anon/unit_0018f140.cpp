@@ -245,7 +245,8 @@ void func_0018f428(u32 a0) {
 // ---- 0018f478 from src/anon/tiny_wrappers_imp.cpp
 namespace n0018f478 {
 u32 YS__PIERROT__set_attacker(u32, u32, u32, u32) asm("_Z25YS__PIERROT__set_attackerjjjj");
-// Script call: makes the first object the attacker of the second (pierrot attacker link).
+// Script call: calls the pierrot set_attacker on the first object with the second object (probably
+// makes the second object its attacker).
 u32 func_0018f478(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018f478jjjj");
 u32 func_0018f478(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;

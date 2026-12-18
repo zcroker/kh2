@@ -367,8 +367,8 @@ void dk__BGM__GameOver(void) {
     dk__BGSE__terminate();
 }
 
-// Resumes the field music after it was paused: restores the saved slot state, plays slot
-// 0 at full volume and restarts the background sound effects.
+// Resumes the field music: restores the saved slot state, replays slot 0 at volume 12288 with slot
+// 1 muted when D_00347d30_w is set, then restarts the background sound effects.
 void dk__BGM__Continue(void) {
     D_00347d54 = D_00347d56;
     D_00347d50 = 0;

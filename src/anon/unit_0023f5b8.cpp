@@ -59,7 +59,7 @@ void Tz__LayMsg__setMsg_2(O24* o, s32 id) {
 
 // 0023f618 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023f618 {
-// Clears a layout object's message id.
+// Sets field_20 of a layout object to the given value and field_24 to -1.
 /*TARGET 0023f618*/
 void func_0023f618(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f618jjjj");
 void func_0023f618(u32 layBaseObjArg, u32 a1, u32 a2, u32 a3) {

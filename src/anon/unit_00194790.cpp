@@ -207,8 +207,8 @@ struct Entry2363 { u8 pad[50]; u16 id; };
 extern u8 D_01c61af4 asm("D_01c61af4");
 Entry2363* ctarget_001947c0_w2363(s32 a, s32 b) asm("_Z17YS__AREAINFO__Getjjjj");
 s32 has_ansem_entry_w2363(u32 id) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
-// Checks whether any entry of the current table is owned and stores the result in a
-// global flag.
+// Checks only the first entry of the current table: stores 1 in D_01c61af4 when its id is nonzero
+// and it is owned, else 0.
 void ctarget0_00194980(void) asm("_Z17ctarget0_00194980v");
 void ctarget0_00194980(void)
 {

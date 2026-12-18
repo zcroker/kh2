@@ -181,7 +181,7 @@ u32 YS__UNIT_GROUP__operator_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 // 00199998 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n00199998 {
-// Frees a unit group and counts it down.
+// Unit group delete: only decrements the unit group count; no memory is freed here.
 void YS__UNIT_GROUP__operator_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__UNIT_GROUP__operator_delete");
 void YS__UNIT_GROUP__operator_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;

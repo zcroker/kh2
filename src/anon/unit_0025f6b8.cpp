@@ -1504,7 +1504,8 @@ s32 func_0028acc8(void*) asm("func_0028acc8");
 s32 func_0028acb8(void*) asm("func_0028acb8");
 void func_0028aa40(void*) asm("func_0028aa40");
 extern void* camp_menu_list_sel asm("camp_menu_list_sel");
-// Fades out the camp item top list and, if the cursor is active and not locked, probably hides it.
+// When the menu mode is 1, fades out the camp item top list and, if the cursor is active and not
+// locked, calls func_0028aa40 on it (probably hides it).
 /*TARGET 002620a0*/
 void CmItem_FadeOutTop(void*) asm("_ZN2Tz6CmItem10FadeOutTopEv");
 void CmItem_FadeOutTop(void*) {

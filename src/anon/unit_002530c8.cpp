@@ -228,8 +228,8 @@ void CampMenu_RestartSelector(void*, const void*, const void*) {
 namespace Tz { // method 002534a0
 u32 Tz__CampMenu__Start(...) asm("Tz__CampMenu__Start");
 u32 func_00274f98(...) asm("func_00274f98");
-// Opens the Journal from the camp menu on the given page, using the direct entry for
-// page 1 and the normal start otherwise.
+// Opens the Journal from the camp menu: for pages other than 1 first calls func_00274f98 with the
+// sub page, then starts camp menu mode 4 on `page`.
 /*TARGET 002534a0*/
 u32 CampMenu::StartJiminy(s32 page, s32 subPage) {
     u32 callArg0 = (u32)page, callArg1 = (u32)subPage, ret, one, savedPage;

@@ -515,8 +515,8 @@ namespace n00167228 {
 u32 screen_effect_draw(...) asm("screen_effect_draw");
 u32 screen_effect_stop(...) asm("screen_effect_stop");
 extern u8 screen_fade_state asm("screen_fade_state");
-// Screen effect task: stops the screen effect the first time, then probably waits for it
-// to finish.
+// Screen effect task: stops the screen effect on the first call, then draws the screen fade state
+// on every call.
 u32 screen_effect_task(u32 a0) asm("_Z18screen_effect_taskj");
 u32 screen_effect_task(u32 a0) {
     u32 r4 = a0, r2, r15, r16;

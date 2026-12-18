@@ -249,7 +249,8 @@ void YS__OBJ__check_battle_to_relax(u32 a0) {
 namespace n0019bf00 {
 inline void* operator new(unsigned int, void* p) { return p; }
 s32 YS__PLAYER__is_changing(void*) asm("YS__PLAYER__is_changing");
-// Returns whether the object is in battle mode (player only: while changing forms or with the battle flag).
+// Returns whether the object is in battle mode: object flag 0x100000 is set, or it has flag 0x80
+// (probably the player) and is changing forms.
 s32 YS__OBJ__is_battle_mode(u8* o) asm("YS__OBJ__is_battle_mode");
 s32 YS__OBJ__is_battle_mode(u8* o) {
     if (YS_OBJ(o)->flags_588 & 0x80) {
@@ -1397,7 +1398,8 @@ void recom_clear(u8* p) {
 // ---- 0019d548 from src/anon/tiny_auto80_queue.cpp
 namespace n0019d548 {
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
-// Ends the effect of a reaction command and clears it.
+// Reaction command cleanup: when it holds a lock-on (field 8), ends it with dk__LockOn__end and
+// clears fields 4 and 8.
 void recom_end_effect(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16recom_end_effectjjjjjjjj");
 void recom_end_effect(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;

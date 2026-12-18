@@ -971,8 +971,8 @@ void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 void func_0016aef0(W1809O76*, W1809V4*) asm("func_0016aef0");
 
-// Knock-back recovery for a party member: starts recovery motion 40 and keeps the
-// remaining speed (or sets an upward speed when there is none).
+// Knock-back recovery for a party member: starts recovery motion 40 and sets the new speed: the
+// remaining speed if there is one (else zero), with Y always set to the recovery up speed.
 void YS__PARTY__blow_recov(W1809O76* o) {
     W1809S76* s = o->p130;
     YS__MOTION__start_2(o->x140, 40, 0.0f, 0.0f);
@@ -1205,8 +1205,8 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_0016a070(...) asm("func_0016a070");
 extern "C" u32 func_001a3458(...) asm("func_001a3458");
 
-// Returns 1 unless the party member is in a special state and the item `target` check
-// fails (probably whether it can use something).
+// Returns 1 when flag 0x400000 is set or `check` is 0; otherwise returns func_001a3458(target,
+// func_0016a070()).
 u32 func_00176e78(u32 party, u32 target, u32 check) {
     u32 result = 1u;
     u32 flags = YS_PARTY(party)->flags_588;
@@ -2026,8 +2026,9 @@ u8* func_00177860(void*) asm("func_00177860");
 void YS__BTLOBJ__add_mp(void*, s32, s32) asm("YS__BTLOBJ__add_mp");
 void YS__BTLOBJ___OVR_add_hp(void*, s32, u32, u8) asm("YS__BTLOBJ___OVR_add_hp");
 
-// Party member HP change: scales incoming damage by the party damage ratio, then applies
-// the HP change.
+// Party member HP change: when taking damage outside MP drive, gains MP in proportion to the
+// damage (share of max HP times the party damage-MP rate); then applies the HP change (flag
+// cleared when flags_160 has 0x4000).
 void YS__PARTY___OVR_add_hp(u8* o, s32 dmg, u32 c, u8 flag) {
     u32 st = (u32)YS_PARTY(o)->sheet_p;
     if (st && !YS__SHEET__is_mpdrive(st) && dmg < 0) {

@@ -720,8 +720,8 @@ void YS::OBJ::detach() {
 namespace n001c1020 {
 u32 func_001c0cd8(u32, u32, u32, u32) asm("_Z13func_001c0cd8jjjj");
 u32 YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
-// Re-attaches a linked object using its stored attach arguments after checking it is
-// linked.
+// Attaches object a0 to a1 with its stored attach argument and flags (the func_001c0cd8 result is
+// not used).
 u32 func_001c1020(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c1020jjjj");
 u32 func_001c1020(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16, r17;
@@ -807,7 +807,8 @@ Blk64* YS__SELECTOR__SetPauseMode(void) {  // copy_record_block_to_table
 namespace n001c11a8 {
 u32 request_pool_block64(u32, u32, u32, u32) asm("_Z20request_pool_block64jjjj");
 extern u8 D_01d49388 asm("D_01d49388");
-// Takes a block from the request pool and returns a byte of it (probably its kind).
+// Takes a block from the request pool, clears the first halfword of the D_01d49388 entry picked by
+// the block's byte 36, and returns the block.
 u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c11a8jjjj");
 u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;

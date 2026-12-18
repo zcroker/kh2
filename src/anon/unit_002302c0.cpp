@@ -620,8 +620,8 @@ struct K231 { u8 b[16]; };
 struct H231 { u8 pad[6]; struct { u16 start, count; } ch[8]; u8 pad2[40 - 38]; K231 keys[1]; };
 extern u8 sa_event_channels[8][32] asm("sa_event_channels");
 f32 sa__EVENT__calcValue_2(K231*, s32, void*, f32) asm("sa__EVENT__calcValue_2");
-// Event key track: evaluates the X/Y/Z channels of an encoded key track at time `t` (Y
-// and Z flipped).
+// Event key track: evaluates the up to eight channels of an encoded key track at time `t`
+// (channels 1, 2, 4 and 5 negated, channel 6 converted from degrees to radians).
 /*TARGET 002311c0*/
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t) asm("sa__EVENT__calcValue_enc");
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t)

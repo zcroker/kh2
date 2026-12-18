@@ -270,8 +270,8 @@ u8 f73_u8(u32, u32, u32, s32, u32) asm("ssl_se_fade");
 s32 f7d_s(u32, u32, s32, u32) asm("ssl_cmd32");
 s32 f97_s(u32, u32, s32, u32) asm("vsb_voice_fade");
 static inline CT* ct_next(CT* p) { return p ? p->next : sound_node_list; }
-// Stops a 3D sound effect node that is in the active list, using the stop call that fits
-// its kind.
+// Stops a 3D sound effect node with the stop call for its kind (5, 6 or other); the active list
+// walk before it has no effect.
 s32 se3d_node_stop(CT* self, u32 a1, u32 a2, u32 a3) asm("_Z14se3d_node_stopjjjj");
 s32 se3d_node_stop(CT* self, u32 a1, u32 a2, u32 a3) {
     CT* p = 0;

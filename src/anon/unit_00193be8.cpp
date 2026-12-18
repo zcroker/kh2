@@ -319,8 +319,8 @@ void obj_set_effect_colors(u8* p) {
 // ---- 00194318 from src/anon/batch_w90.cpp
 namespace n00194318 {
 u8* YS__PARTS_COLOR__get_work(void*, u32) asm("YS__PARTS_COLOR__get_work");
-// Pirate curse effect update: fades the pirate's skeleton look in or out by moonlight
-// state and updates the part colors.
+// Pirate curse look update: moves a 0-128 blend value down by 16 when byte 2268 is 1, else up by
+// 16, and cross-fades the alphas of two part color groups from it.
 void YS__OBJ__exec_pirate(u8* self) asm("YS__OBJ__exec_pirate");
 void YS__OBJ__exec_pirate(u8* self)
 {

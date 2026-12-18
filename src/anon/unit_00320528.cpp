@@ -1098,8 +1098,8 @@ void YS__SORA__dtor_delete(u32 self) {
 
 // 00321550 (gap; copy of 0x0031e820, was src/anon/auto80_199_queue.cpp)
 namespace n00321550 {
-// Destructor (deleting) of a player kind: tears down voice, attack and battle parts,
-// then frees it.
+// Destructor of a player kind: tears down voice, attack and battle parts (does not free the
+// memory).
 /*TARGET 00321550*/
 void func_00321550(u32 self) asm("func_00321550");
 void func_00321550(u32 self) {
@@ -1117,8 +1117,8 @@ void func_00321550(u32 self) {
 
 // 003215a8 (was src/anon/auto80_199_queue.cpp)
 namespace n003215a8 {
-// Destructor (deleting) for the light/cycle player object: tears down voice, attack and
-// battle parts, then frees it.
+// Deleting destructor of the LM player object: tears down voice, attack and battle parts, then
+// frees it.
 /*TARGET 003215a8*/
 void YS__LMPLAYER__dtor_delete(u32 self) asm("_Z25YS__LMPLAYER__dtor_deletej");
 void YS__LMPLAYER__dtor_delete(u32 self) {

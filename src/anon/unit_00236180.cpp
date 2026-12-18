@@ -215,7 +215,8 @@ u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set32_then_ca
 // 00236440 (was src/anon/tiny_auto80_add_force0.cpp)
 namespace n00236440 {
 u32 tex_upload_build_packet(u32, u32, u32, u32) asm("_Z23tex_upload_build_packetjjjj");
-// Sets the VRAM addresses of an image and its colour table.
+// Sets the VRAM addresses of an image and its colour table, then rebuilds its texture upload
+// packet.
 /*TARGET 00236440*/
 u32 yi_image_set_vram(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17yi_image_set_vramjjjj");
 u32 yi_image_set_vram(u32 a0, u32 a1, u32 a2, u32 a3) {

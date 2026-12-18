@@ -163,8 +163,9 @@ u8* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 u8* w78_9d68(void) asm("func_002a9d68");
 s32 jmpuzzle_grid_index(s16, s16) asm("jmpuzzle_grid_index");
 extern u8* jm_puzzle_work asm("jm_puzzle_work");
-// Journal puzzle game selection check: probably decides whether the selected puzzle
-// piece slot can be chosen given the mask of states.
+// Puzzle selection check: when `mask` has any of bits 0xc0004 and work flag 0x800 is clear,
+// returns whether the save slot of the cursor's grid cell in the current image is filled (>= 0);
+// otherwise returns 1.
 /*TARGET 002b3c38*/
 s32 Tz__JmPuzzle__GameSelCheck(u32 mask) asm("Tz__JmPuzzle__GameSelCheck");
 s32 Tz__JmPuzzle__GameSelCheck(u32 mask) {

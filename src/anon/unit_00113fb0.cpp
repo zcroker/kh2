@@ -593,7 +593,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00345f10 asm("D_00345f10");
 extern u8 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
-// Donald constructor (base variant): builds the friend personality base and sets his vtable.
+// Donald constructor (base variant): builds the friend personality base, sets his vtable and his
+// 20-entry table (probably actions).
 /*TARGET 00114770*/
 u32 kn__Donald__Donald_base(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23kn__Donald__Donald_basejjjjjjjj");
 u32 kn__Donald__Donald_base(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -611,7 +612,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00345f10 asm("D_00345f10");
 extern u8 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
-// Donald constructor: builds the friend personality base and sets his vtable.
+// Donald constructor: builds the friend personality base, sets his vtable and his 20-entry table
+// (probably actions).
 /*TARGET 001147b8*/
 u32 kn__Donald__Donald(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18kn__Donald__Donaldjjjjjjjj");
 u32 kn__Donald__Donald(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -683,8 +685,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346220 asm("D_00346220");
 extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
-// Donald or Goofy AI constructor: builds the base friend personality and sets the action
-// tables.
+// Goofy's party AI constructor: builds the base friend personality, sets the Goofy vtable and his
+// action table (18 entries).
 /*TARGET 001148d0*/
 u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00114888");
 u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -706,7 +708,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346220 asm("D_00346220");
 extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
-// Goofy constructor: builds the friend personality base and sets his vtable.
+// Goofy constructor: builds the friend personality base, sets his vtable and his 18-entry table
+// (probably actions).
 /*TARGET 001148d0*/
 u32 kn__Goofy__Goofy(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Goofy__Goofyjjjjjjjj");
 u32 kn__Goofy__Goofy(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

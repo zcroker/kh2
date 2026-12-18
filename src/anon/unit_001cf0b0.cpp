@@ -40,8 +40,9 @@ s32 YS__PLAYER__exec_reaction_command(Obj1cefb0*, Msg1cefb0*) asm("YS__PLAYER__e
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 s32 func_0017f5e0(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 
-// Mickey's message handler: plays his special reaction motions for messages 401/402,
-// else runs the normal reaction command.
+// Message handler (probably Mickey's): messages 401, 402, 403 and 410 start a reaction motion
+// (401/402 pick one of two by the sign of a field) and return func_0017f5e0's result; other
+// messages go to the normal reaction command.
 s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m) asm("func_001cefb0");
 s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m)
 {

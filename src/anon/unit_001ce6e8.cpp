@@ -57,8 +57,9 @@ struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm vol
 namespace g001ce740 {
 void YS__ACTION_JUMP__control(u32, u8*) asm("YS__ACTION_JUMP__control");
 Vq YS__OBJ__get_wish_dir() asm("YS__OBJ__get_wish_dir");
-// Move step: keeps the wished move direction while the move flag is set, else stops the
-// object's movement.
+// Jump move step: once flag 0x80000 is set the move speed is zeroed; before that it uses the
+// wished direction (taken when not moving yet) at the param speed, and sets 0x80000 when 0x40000
+// is set. Then runs the jump control.
 void func_001ce740(u32 a, u8* o) asm("func_001ce740");
 void func_001ce740(u32 a, u8* o) {
     YsObj1ce6e8* ob = (YsObj1ce6e8*)o;

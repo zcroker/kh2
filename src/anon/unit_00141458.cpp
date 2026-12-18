@@ -341,8 +341,8 @@ namespace n00141988 {
 union U141988 { u32 v; u16 h; };
 struct Idx141988 { u16 f0; u16 a, b, c, d; };
 struct Out141988 { U141988 v[4]; U141988 n; };
-// Fills a polygon record from a collision face: its three or four vertices and its
-// normal.
+// Fills a polygon record from a collision face: pointers to its three or four vertices and the
+// vertex count.
 void dk__OctCollFile__createPolygon(u8* o, Idx141988* ix, Out141988* out) asm("dk__OctCollFile__createPolygon");
 void dk__OctCollFile__createPolygon(u8* o, Idx141988* ix, Out141988* out) {
     out->v[0].v = ((OctCollObj*)o)->verts + ix->a * 16;
@@ -732,7 +732,7 @@ Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) {
 
 // ---- 00142398 from src/harata/libdk/octfile.cpp
 namespace dk {
-// Returns the attribute word of collision polygon `idx`.
+// Returns a pointer to the attribute word of collision polygon `idx`.
 u32 OctCollFile::getAttr(u16 idx) {
     OctCollObj* o = (OctCollObj*)this;
     u32 polys = o->polys;

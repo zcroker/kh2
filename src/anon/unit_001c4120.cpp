@@ -80,7 +80,8 @@ struct W1765Ent { s32 a, b; f32 f; };
 extern s32 D_00351600 asm("D_00351600");
 extern W1765Ent D_01d49658[] asm("D_01d49658");
 void crowd_ex660_list_insert(void*, s32) asm("crowd_ex660_list_insert");
-// Adds a crowd member to the death request list, sorted by its value.
+// Adds a crowd member to the death request list before the first entry with a smaller value; when
+// there is none, it is only added if the list is empty.
 void YS__DEADREQUEST__Add(void* p, f32 x) asm("YS__DEADREQUEST__Add");
 void YS__DEADREQUEST__Add(void* p, f32 x) {
     s32 i;

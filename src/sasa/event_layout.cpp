@@ -349,7 +349,8 @@ void sa__EVENT__set_bin_seq_glow(u8* cmd) {
     }
 }
 
-// Event command: starts or stops the focus (screen blur) effect of an event.
+// Event command: unless the start check blocks it, starts the screen effect from the data at p8
+// (byte 6 zero) or stops it.
 void sa__EVENT__set_bin_seq_focus(S4* p) {
     int new_var;
     if (sa__EVENT__checkStart(p->h) == 0) {

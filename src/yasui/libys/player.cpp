@@ -459,7 +459,8 @@ void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff"
 u32 YS__MESSAGE__Get(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 u32 CopyMessage(u32, u32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 
-// Player movement control mode 2: clears the movement and reads the command input.
+// Player movement control mode 2: clears the movement vector; if the command stick is pushed
+// (move_vec w > 0) with negative Y, sets movement Y to -1.
 void player_make_movement_ctl_mode2(char* a) {
     // VU0: zero vector store
     asm volatile("vsub.xyzw $vf1,$vf0,$vf0\n sqc2 $vf1,0(%0)" :: "r"(a + 16) : "memory");
@@ -522,8 +523,8 @@ extern W41VObj2* D_00361f60_obj asm("ti_mini_game_current");
 extern u32 ti_mini_game_current asm("ti_mini_game_current");
 u32 get_global_361f60(void) asm("get_global_361f60");  // get_global_361f60
 
-// Builds the player's movement input from the pad (or from a minigame override object
-// when one is active).
+// Clears the player's movement input vector, then fills it from the minigame override object
+// (vtable slot 9) when one is active.
 void player_make_movement_ctl_obj(u8* p) {
     Vec16 t;
     u8* d = p + 16;
@@ -1955,8 +1956,8 @@ s32 YS__OBJ__is_jump_area(u8*, Vq81*) asm("YS__OBJ__is_jump_area");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void billboard_show_disable_reason(u32, f32) asm("billboard_show_disable_reason");
 
-// Message wall check: when Sora walks into a message wall, pushes him back and probably
-// shows its message.
+// Message wall check: when the player touches a message wall and a message id is set, shows that
+// message as a billboard (60) if YS__OBJ__is_jump_area passes for the reversed wall direction.
 void YS__PLAYER__check_message_wall(u8* o) {
     u32 id = YS_PLAYER(o)->message_wall_id;
     if (id == 0xffff) return;

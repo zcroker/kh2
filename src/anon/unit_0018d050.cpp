@@ -905,8 +905,9 @@ struct W260Ctl { W260Own* own; };
 f32 cosf(f32) asm("cosf");
 W260V YS__OBJ__get_dir(int) asm("YS__OBJ__get_dir");
 W260V YS__MATH__VectorRotY(const W260V&, f32) asm("YS__MATH__VectorRotY");
-// Returns 1 when the target is outside the attacker's reflect angle range (so the attack
-// can be reflected), using the attack's angle and offset bytes.
+// Reflect angle check: returns 1 when the attack's angle byte is 0, else whether the target vector
+// (vtable slot 3) lies within that angle of the reverse of the attacker's facing (turned by the
+// offset byte).
 int YS__ATTACK_WORK__is_reflect_range(W260Ctl* c, W260Tgt** t) asm("YS__ATTACK_WORK__is_reflect_range");
 int YS__ATTACK_WORK__is_reflect_range(W260Ctl* c, W260Tgt** t)
 {

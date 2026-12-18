@@ -40,7 +40,8 @@ struct Obj1b2728 {
     u8 pad2[268 - 244]; u32 f268;
     u8 pad3[2808 - 272]; Obj1b2728* member[2];
 };
-// Object stop: zeroes its movement, sets a flag and stops its two member objects.
+// Object stop: zeroes its movement vector and f240, and sets flag 0x200 on it and on its two
+// member objects.
 void func_001b2728(void* self, Obj1b2728* o) asm("func_001b2728");
 void func_001b2728(void* self, Obj1b2728* o)
 {
@@ -418,8 +419,8 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 V4* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 f32 YS__OBJ__get_shadow_height(u8*) asm("YS__OBJ__get_shadow_height");
-// Magic carpet jump: returns 1 when the carpet has reached the ground below it (shadow
-// height).
+// Carpet jump landing check: returns 1 when the next height would reach 100 below the shadow
+// height (step q[1] set to 0) or the jump start height (step clamped to it); else 0.
 /*TARGET 001b2d10*/
 s32 YS__ACTION_CARPETJUMP__CheckLand(u8* p, f32* q) asm("YS__ACTION_CARPETJUMP__CheckLand");
 s32 YS__ACTION_CARPETJUMP__CheckLand(u8* p, f32* q)
@@ -955,8 +956,8 @@ void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2) {
 
 // 001b3b10 (was src/anon/auto80_199_queue.cpp)
 namespace n001b3b10 {
-// Magic carpet setup: searches its target, runs the base setup and sets its starting
-// state for carpet entry 5008.
+// Object setup: searches its kind-3 target, runs the standard object setup and, for entry 5008
+// only, sets state 19.
 /*TARGET 001b3b10*/
 u32 func_001b3b10(u32 objArg) asm("_Z13func_001b3b10j");
 u32 func_001b3b10(u32 objArg) {

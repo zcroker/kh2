@@ -252,7 +252,8 @@ u32 Ti::MiniGame::is_visible(const void* box) {
     return visible;
 }
 
-// Calls slot 12 of the current minigame, if any.
+// Calls the current minigame's virtual function at vtable offset 0x0c (entry 3), if there is a
+// minigame.
 void minigame_current_call_slot12(u32 a0) {
     MG* o = ti_mini_game_current;
     if (o != 0) {
@@ -260,7 +261,8 @@ void minigame_current_call_slot12(u32 a0) {
     }
 }
 
-// Minigame view task: builds the view-projection matrix and copies it to the model's matrix slot.
+// Minigame view task: builds the view-projection matrix and copies it to the model's matrix slot,
+// then marks the current minigame as drawn if it is active.
 void Ti__MiniGame__task_proc_view_info(MdlRef* view_ref) {
     u8* mdl = view_ref->mdl + 16;
     M4 m;
@@ -362,7 +364,8 @@ void wt_002cf058(u8* self, MGObj* obj) {
     else obj->flags_68 &= ~1;
 }
 
-// Calls slot 20 of the current minigame, if any.
+// Calls the current minigame's virtual function at vtable offset 0x14 (entry 5) with three
+// arguments, if there is a minigame.
 void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
     MG* o = ti_mini_game_current;
     if (o != 0) {
@@ -370,7 +373,8 @@ void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
     }
 }
 
-// Calls slot 20 of the current minigame; returns 1 if there is no minigame.
+// Calls the current minigame's virtual function at vtable offset 0x20 (entry 8); returns 1 if
+// there is no minigame.
 u32 Ti__MiniGame__current_vcall20(u32 a0) asm("_Z29Ti__MiniGame__current_vcall20jjjj");
 u32 Ti__MiniGame__current_vcall20(u32 a0) {
     MG* o = ti_mini_game_current;
@@ -380,7 +384,8 @@ u32 Ti__MiniGame__current_vcall20(u32 a0) {
     return 1;
 }
 
-// Minigame collision check: in a minigame, objects of the same team do not collide.
+// Minigame collision check: during a minigame, two objects that both have flag 0x8000000 may
+// collide only if their field_af4 (probably team) matches; otherwise returns 1.
 s32 Ti__MiniGame__check_obj_collision_ok(u8* pa, u8* pb) {
     MGObj* a = (MGObj*)pa;
     MGObj* b = (MGObj*)pb;

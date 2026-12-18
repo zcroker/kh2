@@ -824,8 +824,8 @@ void enemy_dead_pax_globals_clear() {
 namespace n001aeb00 {
 u32 func_001ae9a0(u32, u32, u32, u32) asm("_Z13func_001ae9a0jjjj");
 extern u8 D_00350d68 asm("D_00350d68");
-// Constructor of a game over related object (second copy): builds the base object and
-// sets its vtable.
+// Constructor (second copy): runs the func_001ae9a0 base constructor, sets vtable D_00350d68 and
+// flag 0x2 at offset 2748.
 u32 func_001aeb00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001aeb00jjjj");
 u32 func_001aeb00(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -1066,8 +1066,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 YS__FRIEND__can_sacrifice_leave(u8*) asm("YS__FRIEND__can_sacrifice_leave");
 f32 func_002f8b30(f32, f32) asm("func_002f8b30");
 #define MAX257(a, b) ((a) > (b) ? (a) : (b))
-// Game over: checks whether Mickey can rescue Sora (party members can leave and the HP
-// threshold is met).
+// Game over: when every present party member can sacrifice-leave, rolls a random chance (from
+// player prefs and a save counter) and sets field_0c when it passes (probably Mickey's rescue).
 void YS__GAMEOVER__check_mickey(YsGameOver* gameOver) asm("YS__GAMEOVER__check_mickey");
 void YS__GAMEOVER__check_mickey(YsGameOver* gameOver) {
     for (s32 i = 0; i < 2; i++) {

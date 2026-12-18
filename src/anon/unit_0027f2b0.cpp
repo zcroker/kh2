@@ -1440,8 +1440,8 @@ void func_00281008_impl(void* p) {
 
 // 00281058 (was src/anon/auto80_199_queue.cpp)
 namespace n00281058 {
-// Reloads the status sheets of the Gummi pause menu party entries (all four, or only
-// entry `a1`).
+// Reloads the status sheet of each party info entry that has an object (all four entries, or only
+// entry `a1` when it is not negative).
 /*TARGET 00281058*/
 void Tz__PartyInfo__Reload(u32 partyInfoData, s32 a1) asm("_Z21Tz__PartyInfo__Reloadji");
 void Tz__PartyInfo__Reload(u32 partyInfoData, s32 a1) {

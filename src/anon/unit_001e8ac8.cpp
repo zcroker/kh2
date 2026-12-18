@@ -1494,8 +1494,9 @@ void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
-// Particle matrix: scales a character effect part in Y (and X/Z to match) from its
-// settings, clamped to a limit.
+// Particle matrix: computes a Y scale from the manager height and settings (clamped to v[2]), but
+// the chained assignment then resets the diagonal from m[2][2], so as written the part matrix is
+// multiplied by identity.
 /*TARGET 001eb1b0*/
 void pppChrYSclXYZMatrix(void*, f32* v) asm("pppChrYSclXYZMatrix");
 void pppChrYSclXYZMatrix(void*, f32* v) {

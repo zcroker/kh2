@@ -842,7 +842,8 @@ u32 func_0016ad38(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016ad68 (was src/anon/auto80_199_queue.cpp)
 namespace n0016ad68 {
-// Turns the object to face the target plus an angle offset.
+// Puts the object on the target: sets its direction to the target's direction plus the offset,
+// then moves it to the target's position.
 /*TARGET 0016ad68*/
 u32 func_0016ad68(u32 obj, u32 target, f32 offsetArg) asm("_Z13func_0016ad68jjf");
 u32 func_0016ad68(u32 obj, u32 target, f32 offsetArg) {
@@ -1245,7 +1246,8 @@ u8 YS__OBJ__get_bone_matrix_weapon(u8* p, u32 a1, u32 a2) {
 
 // 0016b558 (was src/anon/auto80_199_queue.cpp)
 namespace n0016b558 {
-// Gets the bone matrix of the object's collision shape 15.
+// Gets the bone matrix of the object's collision shape 15; returns that shape's field_8 as a
+// float.
 /*TARGET 0016b558*/
 f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) asm("_Z36YS__OBJ__get_collision15_bone_matrixjj");
 f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) {

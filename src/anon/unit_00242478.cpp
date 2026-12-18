@@ -273,7 +273,8 @@ u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 00242810*/
 u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22menusound_is_cur_se_idjjjj");
 extern s16 menu_sound_current_cursor_se asm("menu_sound_current_cursor_se");
-// Returns 1 when sound `a1` is the current menu cursor sound.
+// Returns 1 when `a0` equals func_00242708 applied to the current menu cursor sound (a1-a3 passed
+// on).
 u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
@@ -520,7 +521,8 @@ s32 func_00242bd0(void) asm("func_00242bd0");
 s32 func_00242b58(void) asm("func_00242b58");
 void Tz__Config__SetCameraAuto(u32) asm("Tz__Config__SetCameraAuto");
 struct F242 { u32 lo : 5; u32 b5 : 1; u32 rest : 26; };
-// Stores the right stick camera option and turns the automatic camera on when both manual camera options are off.
+// Stores the right stick camera option (bit 5 set when off); turns the automatic camera on when
+// func_00242bd0 and func_00242b58 both return 0 (probably both manual camera options off).
 /*TARGET 00242c00*/
 void Tz__Config__SetRightStickCamera(u8 a) asm("Tz__Config__SetRightStickCamera");
 void Tz__Config__SetRightStickCamera(u8 a) {
@@ -902,7 +904,8 @@ namespace n00243150 {
 // Last table entry whose id matches (table ends with a negative id).
 struct E243 { s16 id; s16 pad; u32 a, b; };
 extern E243 submenu_table[] asm("submenu_table");
-// Finds the camp submenu table entry with the given id; returns 0 when none matches.
+// Finds the camp submenu table entry with the given id (the last match if several); returns 0 when
+// none matches.
 /*TARGET 00243150*/
 E243* submenu_find_entry_by_id(s32 id) asm("submenu_find_entry_by_id");
 E243* submenu_find_entry_by_id(s32 id) {
@@ -1872,7 +1875,7 @@ void heft_pop_cursor() {
 namespace n00244a10 {
 u8* func_001d56c8(u32) asm("func_001d56c8");
 s32 func_00276c18(void) asm("func_00276c18");
-// Returns 1 when minigame 8 is cleared (score 2 or more) or a story flag is set.
+// Returns 1 when minigame 8 has score 2 or more, or func_00276c18 returns nonzero.
 /*TARGET 00244a10*/
 s32 heft_is_cleared(void) asm("heft_is_cleared");
 s32 heft_is_cleared(void) {
@@ -2042,8 +2045,8 @@ s32 func_00244ee8(s32) asm("func_00244ee8");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
-// Coliseum (Hercules) menu: removes the "new" mark of the selected entry once it has
-// been seen.
+// Coliseum menu: when the selected entry's bit in D_0035ed14 is set, switches its new mark sprite
+// to animation 37 and calls Tz__SubMenu__SetNew(3, entry).
 /*TARGET 00244e28*/
 void Tz__HEFT__UpdateNewMark(void) asm("Tz__HEFT__UpdateNewMark");
 void Tz__HEFT__UpdateNewMark(void) {
@@ -2062,8 +2065,8 @@ void Tz__HEFT__UpdateNewMark(void) {
 // 00244ee8 (was src/anon/tiny_auto80_harvest_force0.cpp)
 namespace n00244ee8 {
 u32 func_00244938(u32, u32, u32, u32) asm("_Z13func_00244938jjjj");
-// Converts a selection index to an entry id for the config page (or checks the first
-// entry when 0).
+// Returns `a0` unchanged when it is nonzero; for 0 returns 1 when func_00244938() returns 0, else
+// 0.
 /*TARGET 00244ee8*/
 u32 func_00244ee8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00244ee8jjjj");
 u32 func_00244ee8(u32 a0, u32 a1, u32 a2, u32 a3) {

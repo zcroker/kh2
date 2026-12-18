@@ -46,7 +46,7 @@ u32 ys_area_bgm_get(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001a9140 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001a9140 {
 extern u8 save_data asm("save_data");
-// Stores a value in the save data at the given index (probably a 1-based save slot).
+// Stores (value - 1) as a byte in the save data table at offset 9196 plus the given index.
 void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a9140");
 void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
@@ -103,7 +103,8 @@ u32 SAVEFLAG_Check(u32 a0) {
 
 // 001a91f8 (from src/anon/batch_w2.cpp)
 namespace n001a91f8 {
-// Clears an object data record (id -1, rest zeroed).
+// Clears an object data record: id (word 0) to -1 and words 1, 3, 4 and 5 to 0 (word 2 is left
+// alone).
 void YS__OBJDATA__clear(s32* p) asm("YS__OBJDATA__clear");
 void YS__OBJDATA__clear(s32* p) {
     p[0] = -1;

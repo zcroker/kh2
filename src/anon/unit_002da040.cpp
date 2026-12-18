@@ -1530,8 +1530,8 @@ void func_0016bd60(void*, s32) asm("func_0016bd60");
 void YS__OBJ__set_xyzrot(void*, void*) asm("YS__OBJ__set_xyzrot");
 void Ti__Afp__calc_local_matrix(void*, s32) asm("Ti__Afp__calc_local_matrix");
 extern u8 D_003628f0[] asm("D_003628f0");
-// Hunny pot minigame Pooh setup: sets the score limit by story progress, resets
-// rotation, hit timer and position on the path.
+// Pooh setup for the Hunny pot minigame: sets D_003628f0[1] to 21 once story flag 9271 is set (20
+// before), clears its rotation and hit timer, and rebuilds its local matrix.
 /*TARGET 002dba40*/
 void Ti__MGHachimitsuPo___OVR_initialize(u8* p) asm("Ti__MGHachimitsuPo___OVR_initialize");
 void Ti__MGHachimitsuPo___OVR_initialize(u8* p) {

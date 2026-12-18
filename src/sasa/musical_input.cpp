@@ -505,8 +505,8 @@ void sa__MUSICAL_INPUT__initFace(W1636Score* score) {
     }
 }
 
-// Atlantica musical: shows Sebastian's (probably) face sprite on the score for type 4
-// scores.
+// Musical: for type 4 scores, when `show` is 0 sets the face sprite to animation 100 (field_188 =
+// 97); otherwise does nothing.
 void sa__MUSICAL_INPUT__setFace(u8* p, u32 show) {
     W1636Score* score = (W1636Score*)p;
     if (musical_score_is_type4(score) == 0) {

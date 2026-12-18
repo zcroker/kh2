@@ -747,8 +747,8 @@ typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
-// Object fall step: calls the move controller's fall method, then updates the airborne
-// flags.
+// Object fall step: calls the move controller's fall method (vtable slot 3, with 0.0), then sets
+// flag 0x4000000 in flags_108.
 void YS__OBJ___OVR_fall(u32 ctl_move) {
     f32 f12 = 0.0f;
     u32 moveObj = ctl_move;

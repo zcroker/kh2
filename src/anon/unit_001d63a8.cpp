@@ -206,7 +206,8 @@ namespace n001d6850 {
 struct W3w1672 { u32 a; u32 b; f32 c; };
 extern W3w1672 D_01d5ba78 asm("D_01d5ba78");
 extern W3w1672 D_01d5ba88 asm("D_01d5ba88");
-// Static init: fills two global records of crowd/form data when called for unit init.
+// Static init: sets two global records to (0, 0, 108.8) and (3, 0, 112.0) when called for unit
+// init.
 void wt_001d6850(u32 a, u32 b, u32, u32) asm("_Z35unit_001d63a8__static_init_destructjjjj");
 void wt_001d6850(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

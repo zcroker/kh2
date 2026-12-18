@@ -1189,8 +1189,7 @@ void func_00132a60(O* o) { o->b = 0; o->a = 0; }
 // 00132a70 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132a70 {
 extern "C" u32 kn__TEXAnmWork__getChunkData(...);
-// Returns 1 while a texture animation is running (has data and is busy or has a current
-// sequence).
+// Returns 1 while a texture animation has chunk data and its busy flag is set, else 0.
 /*TARGET 00132a70*/
 u32 kn__TEXAnmWork__isBusy(u32 a0) asm("_Z22kn__TEXAnmWork__isBusyj");
 u32 kn__TEXAnmWork__isBusy(u32 a0) {

@@ -571,7 +571,8 @@ void Tz__CmTutorial__CreateGra(void)
 
 // 00283900 (was src/anon/auto80_199_queue.cpp)
 namespace n00283900 {
-// Fades out the three parts of the camp tutorial page when the flag is set.
+// Fades out the camp tutorial page parts at +1288 and +1696; the part at +416 only when the low
+// byte of the flag is set.
 /*TARGET 00283900*/
 void cmtutorial_fade_out_page(u32 a0) asm("_Z24cmtutorial_fade_out_pagej");
 void cmtutorial_fade_out_page(u32 a0) {

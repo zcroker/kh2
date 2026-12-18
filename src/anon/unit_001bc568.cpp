@@ -725,7 +725,7 @@ void YS__PLAYER_COMMAND__override_top(u8* o, u32* v, u32 c) {
 // ---- 001bd570 from src/anon/tiny_auto80_solver.cpp
 namespace n001bd570 {
 u32 func_001bd570(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001bd570jjjjjjjj");
-// Command menu: returns entry `a1` of menu `a0` (36-byte entries).
+// Command menu: returns entry `a1` of menu `a0` (36-byte entries), or 0 when that entry's id is 0.
 u32 func_001bd570(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001bd570jjjjjjjj");
 u32 func_001bd570(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -961,9 +961,9 @@ static inline bool Done18(Hdr18* h) {
     if (func_001bcf18(h) || YS__COMMAND_MENU__is_shortcut_menu(h)) r = true;
     return r;
 }
-// Command menu decide: when the current entry is not waiting it plays the select sound
-// if allowed; otherwise it runs the chosen command and either resets the cursor or
-// closes the command menu.
+// Command menu decide: if the current entry is not waiting, plays sound 5 when its state is 5 or 6
+// (unless flag 8 is set); otherwise runs the command through vtable slot 5 and, if it succeeds,
+// closes submenus down to the top one, resetting each cursor to 0.
 void YS__PLAYER_COMMAND__decide(Obj18* o) asm("YS__PLAYER_COMMAND__decide");
 void YS__PLAYER_COMMAND__decide(Obj18* o) {
     Ent18* e = Cur18(*o->seq);
@@ -1064,8 +1064,8 @@ void reset_special_command(u8* c) {
 // ---- 001bdc48 from src/anon/tiny_auto80_queue.cpp
 namespace n001bdc48 {
 u32 command_draw_global_on(...) asm("command_draw_global_on");
-// Command menu step: probably runs the normal command update unless the menu is locked
-// (flag 0x40).
+// Turns the command draw on once: when flag 0x40 is clear, calls command_draw_global_on and sets
+// the flag.
 void func_001bdc48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001bdc48jjjjjjjj");
 void func_001bdc48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
@@ -1251,7 +1251,8 @@ struct G32bb30 { u8 pad[13606]; u8 n; u8 pad2[14052 - 13607]; s32 total; u8 pad3
 extern G32bb30 save_data asm("save_data");
 u8* YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 u16 func_001a67b0(s32) asm("func_001a67b0");
-// Sets up the command shortcuts from the saved shortcut list, clearing invalid ones.
+// Command shortcut setup: each of the 4 saved shortcuts whose command is of kind 2 is replaced
+// with func_001a67b0 of that command's field_4.
 void YS__FIELD_COMMAND__InitShortcut(void) asm("YS__FIELD_COMMAND__InitShortcut");
 void YS__FIELD_COMMAND__InitShortcut(void) {
     for (s32 i = 0; i < 4; i++) {

@@ -134,7 +134,8 @@ void D_001043e8(TASK* task) {
     func_01f18014(0, &gumimenu_mode);
 }
 
-// Gummi menu exit: waits for loading to finish and frees the three overlay allocators.
+// Gummi menu exit: waits for cache flushes, unloads the overlay, frees two of the overlay
+// allocators and clears all three pointers.
 void D_001044f0(void) {
     YS__CACHE_BUFF__WaitFlush();
     func_003058a0(2);
