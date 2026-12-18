@@ -86,6 +86,7 @@ void* func_0017df58(s32) asm("func_0017df58");
 void* func_0016a070(void*) asm("func_0016a070");
 s32 YS__SACRIFICE__CheckForm(void*, void*) asm("YS__SACRIFICE__CheckForm");
 void func_001c9780(void*, f32) asm("func_001c9780");
+// When a Drive Form starts, sends away each ally that the form needs to use.
 void YS__SACRIFICE__StartForm(void* p) asm("YS__SACRIFICE__StartForm");
 void YS__SACRIFICE__StartForm(void* p) {
     s32 i;
@@ -208,6 +209,7 @@ void YS__SACRIFICE__can_end_all(void) asm("YS__SACRIFICE__can_end_all");
 void YS__SACRIFICE__Return(u32) asm("YS__SACRIFICE__Return");
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
+// Brings back every ally that was sent away for a form or summon.
 void YS__SACRIFICE__return_all(void) asm("YS__SACRIFICE__return_all");
 void YS__SACRIFICE__return_all(void) {
     s32 i;
@@ -222,6 +224,7 @@ namespace n001c9c00 {
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
 s32 func_001c9d88(u32) asm("func_001c9d88");
+// Returns whether all allies that were sent away can come back now.
 s32 YS__SACRIFICE__can_end_all(void) asm("YS__SACRIFICE__can_end_all");
 s32 YS__SACRIFICE__can_end_all(void) {
     for (s32 i = 0; i < D_00351f30; i++) {
@@ -280,6 +283,7 @@ u32 ys_can_end(void) {
 namespace n001c9db0 {
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
+// Returns whether the party member is currently sent away for a form or summon.
 s32 YS__SACRIFICE__IsSacrifice(u32 x) asm("YS__SACRIFICE__IsSacrifice");
 s32 YS__SACRIFICE__IsSacrifice(u32 x) {
     s32 i;

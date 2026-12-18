@@ -160,6 +160,7 @@ static inline f32 w1781_clamp(f32 x, f32 lo, f32 hi) {
     return r;
 }
 
+// Atlantica gauge 4 update: scales the gauge by the remaining part of the score (out of 10000).
 void sa__MUSICAL_GAUGE4__update(u8* self) {
     f32 v = (f32)sa__MUSICAL__getScore() / 10000.0f;
     v = w1781_clamp(v, 0.0f, 1.0f);

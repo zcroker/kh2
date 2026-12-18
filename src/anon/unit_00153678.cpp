@@ -153,6 +153,7 @@ struct E34a778 { u32 id; u8 pad[20]; };
 extern E34a790* pointlight_work asm("pointlight_work");
 extern s32 pointlight_count asm("pointlight_count");
 extern E34a778* pointlight_src asm("pointlight_src");
+// Turns off the point lights with the given id.
 /*TARGET 00153948*/
 void pointlight_clear_flag_by_id(u8 id) asm("pointlight_clear_flag_by_id");
 void pointlight_clear_flag_by_id(u8 id) {
@@ -344,6 +345,7 @@ u8* dk__Layout__create(u32 a, u32 b)
 namespace n00153e28 {
 u32 func_0023ca70(...) asm("func_0023ca70");
 u32 func_0023f1b0(...) asm("func_0023f1b0");
+// Opens a layout at the given screen position.
 /*TARGET 00153e28*/
 u32 func_00153e28(f32 a0, f32 a1) asm("_Z13func_00153e28ff");
 u32 func_00153e28(f32 a0, f32 a1) {

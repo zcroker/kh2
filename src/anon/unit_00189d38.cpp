@@ -187,6 +187,7 @@ W2367Entry* YS__COLLISION_DATA__next_elem(W2367Table* t, s32 id, W2367Entry* p) 
 namespace n0018a160 {
 struct Entry20 { u8 kind; u8 pad[3]; u8 id; u8 pad2[15]; };
 struct Table20 { s32 n; u8 pad[60]; Entry20 e[1]; };
+// Finds the entry in the table with the given id and kind; returns null if none matches.
 Entry20* func_0018a160(Table20* t, s32 id, s32 kind) asm("func_0018a160");
 Entry20* func_0018a160(Table20* t, s32 id, s32 kind) {
     Entry20* p = t->e;
@@ -372,6 +373,7 @@ static inline f32 vdot46(const Vq& a, const Vq& b) {
     return r;
 }
 struct Sph18a { u32 pad; f32 r; u32 pad2[2]; Vq c; };
+// Returns whether two collision spheres overlap.
 s32 collision_sphere_hit(Sph18a* a, Sph18a* b) asm("collision_sphere_hit");
 s32 collision_sphere_hit(Sph18a* a, Sph18a* b) {
     Vq d;
@@ -469,6 +471,7 @@ void body_pushout_vector(W1886Body* a, W1886Body* b, W1886V* out)
 // ---- 0018a7d0 from src/anon/tiny_auto80_queue.cpp
 namespace n0018a7d0 {
 u32 body_pushout_vector(...) asm("body_pushout_vector");
+// Pushes two collision bodies apart, but only when both are round shapes (types 0 or 3).
 void body_pushout_if_round(u32 a0, u32 a1) asm("_Z21body_pushout_if_roundjj");
 void body_pushout_if_round(u32 a0, u32 a1) {
     u32 t = *(u32*)a0;
@@ -533,6 +536,7 @@ void YS__COLLISION__set(W1878Dst* o, W1878Ctx* c, W1878Src* s) {
 
 // ---- 0018a958 from src/anon/tiny_auto80_queue.cpp
 namespace n0018a958 {
+// Fills a record with an id, two floats and a cleared word.
 void func_0018a958(u32 a0, u32 a1, f32 f12, f32 f13) asm("_Z13func_0018a958jjff");
 void func_0018a958(u32 a0, u32 a1, f32 f12, f32 f13) {
     *(u32*)((u32)a0 + (s32)(0)) = a1;

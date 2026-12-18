@@ -309,6 +309,7 @@ void dk__Sprite__initSqd(u8*, u32, u8*, u32) asm("dk__Sprite__initSqd");
 
 // 1542c8
 namespace src5 {
+// Reloads a face sprite with the new face picture for the given state.
 void dk__FACE__reload(u8* p, u32 a, u32 b) asm("dk__FACE__reload");
 void dk__FACE__reload(u8* p, u32 a, u32 b) {
     u32 v = 0;
@@ -348,6 +349,7 @@ u32 gauge_player_mode_entered_3(u8* a0) asm("gauge_player_mode_entered_3");
 
 // 154330
 namespace src6 {
+// Face sprite update: updates the sprite if it has a picture.
 void dk__FACE__update(u32 a0) asm("dk__FACE__update");
 void dk__FACE__update(u32 face) {
     if (((DkFace*)face)->has_image != 0u) {
@@ -568,6 +570,7 @@ void func_001395a8(void*) asm("func_001395a8");
 
 // 1548a8
 namespace src9 {
+// Shows the first n bars of an enemy's HP gauge (up to 16).
 void gauge_enemy_show_bars(u8* p, s32 n) asm("gauge_enemy_show_bars");
 void gauge_enemy_show_bars(u8* p, s32 n) {
     if (((DkGaugeEnemy*)p)->bar_count) {
@@ -876,6 +879,7 @@ namespace src19 {
 
 // 154ee8
 namespace src19 {
+// Returns the base animation sequence number for an ally's gauge face, depending on its face type.
 u32 dk__GAUGE_FRIEND__getBaseSqNum(u8* p) asm("dk__GAUGE_FRIEND__getBaseSqNum");
 u32 dk__GAUGE_FRIEND__getBaseSqNum(u8* p) {  // field24_state_code
     switch (((DkGaugeParty*)p)->face_type) {
@@ -1172,6 +1176,7 @@ void func_00154408(void*, u32) asm("func_00154408");
 
 // 155410
 namespace src21 {
+// Ally gauge cure: snaps the shown HP to the current HP and restarts its face animation.
 void dk__GAUGE_FRIEND__cure(u8* p) asm("dk__GAUGE_FRIEND__cure");
 void dk__GAUGE_FRIEND__cure(u8* p) {
     u32 v = DKG_SHEET(((DkGaugeParty*)p)->owner)->hp;
@@ -1497,6 +1502,7 @@ void dk__GAUGE_PLAYER__createBar(u8* p, u32 a, s32 idx)
 
 // 155ab0
 namespace src2 {
+// Sets the scale of a player gauge bar from a percentage.
 void gauge_player_set_bar_scale(u8* p, s32 v, s32 i) asm("gauge_player_set_bar_scale");
 void gauge_player_set_bar_scale(u8* p, s32 v, s32 i)
 {
@@ -2501,6 +2507,7 @@ void TASK__kill(u8*) asm("TASK__kill");
 
 // 157160
 namespace src39 {
+// Waits until the player is in a summon and then sets the summon face on the gauge.
 void gauge_player_summon_face_task(u8* p) asm("gauge_player_summon_face_task");
 void gauge_player_summon_face_task(u8* p) {
     u8* o = func_0017df58(0);
@@ -2617,6 +2624,7 @@ void wt_001572e8(u8* p, u32 a, u32 b, u32) {
 
 // 1574a0
 namespace src6 {
+// Summon gauge face: sets the summon face on the player gauge the first time it is asked.
 void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0) asm("dk__GAUGE_PLAYER__checkSummonFaceTask");
 void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 gaugePlayer) {
     if (((DkGaugePlayer*)gaugePlayer)->summon_face_set != 1u) {

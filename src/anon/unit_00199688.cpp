@@ -93,6 +93,7 @@ S199b* func_00199718(S199b* p, u32 a, s32 k) {
 // 001997c0 (from src/anon/batch_w34.cpp)
 namespace n001997c0 {
 u8* func_0016e920(u32) asm("func_0016e920");
+// Returns the level cost of a unit (1 for some object kinds, else 0).
 s32 YS__UNIT_GROUP__get_level_cost(u32* p) asm("YS__UNIT_GROUP__get_level_cost");
 s32 YS__UNIT_GROUP__get_level_cost(u32* p) {
     switch (func_0016e920(*p)[4]) {
@@ -168,6 +169,7 @@ void func_00199938(u32 ugDefEntry, u32 a1) {
 // 00199970 (from src/anon/tiny_auto80_solver.cpp)
 namespace n00199970 {
 extern u8 D_01c62198 asm("D_01c62198");
+// Takes the next unit group record from the pool.
 u32 YS__UNIT_GROUP__operator_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__UNIT_GROUP__operator_new");
 u32 YS__UNIT_GROUP__operator_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = SR_00350440;
@@ -179,6 +181,7 @@ u32 YS__UNIT_GROUP__operator_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 // 00199998 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n00199998 {
+// Frees a unit group and counts it down.
 void YS__UNIT_GROUP__operator_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__UNIT_GROUP__operator_delete");
 void YS__UNIT_GROUP__operator_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
@@ -342,6 +345,7 @@ void unit_group_delete_objs(P199* p) {
 namespace n00199d38 {
 s32 YS__UNIT_GROUP__init_appear_sub(u8*) asm("YS__UNIT_GROUP__init_appear_sub");
 void YS__OBJENTRY__ReadRequest(u32, s32, s32) asm("YS__OBJENTRY__ReadRequest");
+// Queues the object file reads for every unit of the group that will appear.
 void YS__UNIT_GROUP__read_request(UnitGroup* p) asm("YS__UNIT_GROUP__read_request");
 void YS__UNIT_GROUP__read_request(UnitGroup* p) {
     for (s32 i = 0; i < p->def->count; i++) {
@@ -538,6 +542,7 @@ static inline N* Next(O* o, N* p) { return !p ? o->head : p->next; }
 static inline void Each(O* o, N* p) {
     while ((p = Next(o, p)) != 0) minigame_current_call_slot12(p);
 }
+// Runs the area's unit group when enabled and allowed in the current minigame.
 void func_0019a288(O* o) asm("func_0019a288");
 void func_0019a288(O* o) {
     if (!get_global_361f60(o)) return;
@@ -801,6 +806,7 @@ namespace n0019aa00 {
 struct BF { u32 f0; u32 flag : 1; };
 s32 byte48_ge100(u8*, u8*) asm("byte48_ge100");
 void unit_group_dec_count(u8*) asm("unit_group_dec_count");
+// Unit group enemy death: counts the enemy as defeated if it counts for the group.
 void YS__UNIT_GROUP__dead_enemy(BF* a0, UgBtlObj* a1) asm("YS__UNIT_GROUP__dead_enemy");
 void YS__UNIT_GROUP__dead_enemy(BF* a0, UgBtlObj* a1) {
     if ((u8)a0->flag) return;
@@ -947,6 +953,7 @@ namespace n0019ad00 {
 struct W2365_Ent { u8 type; u8 pad1[0x13]; u8 id; u8 pad2[0x2b]; };
 struct W2365_Tbl { u8 pad0[4]; u16 count; u8 pad1[0x42]; W2365_Ent e[1]; };
 struct W2365_Own { u8 pad0[8]; W2365_Tbl* tbl; };
+// Returns whether the unit group table has a level entry with the given id.
 s32 unit_group_has_level_entry(W2365_Own* o, s32 id) asm("unit_group_has_level_entry");
 s32 unit_group_has_level_entry(W2365_Own* o, s32 id)
 {
@@ -990,6 +997,7 @@ s32 func_0019ad58(u8* p) {
 // 0019ae60 (from src/anon/batch_w26.cpp)
 namespace n0019ae60 {
 void YS__UNIT_GROUP__check_levelup(void*, u8) asm("YS__UNIT_GROUP__check_levelup");
+// Raises a unit group's level (max 200) and checks for the level up point.
 void YS__UNIT_GROUP__levelup(UnitGroup* p) asm("YS__UNIT_GROUP__levelup");
 void YS__UNIT_GROUP__levelup(UnitGroup* p) {
     if (p->level < 200) {
@@ -1071,6 +1079,7 @@ namespace n0019b0e8 {
 u8* func_0016e920(u32) asm("func_0016e920");
 void YS__BG__RandomPosAir(u8*, u32, s32, f32, f32, f32, f32) asm("YS__BG__RandomPosAir");
 void func_001a7888(u8*, u32, s32, f32, f32, f32, f32) asm("func_001a7888");
+// Picks a random position for a unit in the group's area, in the air for flying objects, else on the ground.
 u8* YS__UNIT_GROUP__RandomPos(u8* a, u32 b, u32 c, f32 f, f32 g) asm("YS__UNIT_GROUP__RandomPos");
 u8* YS__UNIT_GROUP__RandomPos(u8* a, u32 b, u32 c, f32 f, f32 g) {
     u8* o = func_0016e920(b);
@@ -1124,6 +1133,7 @@ namespace n0019b260 {
 struct E56 { u32 a, b; u16* p; u8 pad[44]; };
 extern s32 ys_unit_group_state asm("ys_unit_group_state");
 extern E56 D_01c62198[] asm("D_01c62198");
+// Finds the unit group with the given id; returns null if none.
 u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32) asm("_Z22YS__UNIT_GROUP__Searchjjjj");
 u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32) {
     for (s32 i = 0; i < ys_unit_group_state; i++) {
@@ -1137,6 +1147,7 @@ u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32) {
 // 0019b2b0 (from src/yasui/libys/unitgroup.cpp, YS::UNIT_GROUP::Disable)
 namespace n0019b2b0 {
 u32 YS__UNIT_GROUP__Search(u32) asm("YS__UNIT_GROUP__Search");
+// Turns off the unit group with the given id.
 u32 UG_Disable(s32 group) asm("_ZN2YS10UNIT_GROUP7DisableEi");
 u32 UG_Disable(s32 group) {
     u32 unitGroup = YS__UNIT_GROUP__Search((u32)group);

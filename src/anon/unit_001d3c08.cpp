@@ -290,6 +290,7 @@ namespace n001d3fe0 {
 s32 YS__LIMIT_TABLE__is_enable(void*) asm("YS__LIMIT_TABLE__is_enable");
 struct T64 { u32 f0; s32 count; u8 e[1][64]; };
 extern T64* sys_limt asm("sys_limt");
+// Finds the enabled limit whose command id matches; null if none.
 u8* YS__LIMIT_TABLE__Get(u32 id) asm("YS__LIMIT_TABLE__Get");
 u8* YS__LIMIT_TABLE__Get(u32 id) {
     for (s32 i = 0; i < sys_limt->count; i++) {
@@ -450,6 +451,7 @@ struct LimitEntry { u8 pad[40]; u16 id; u8 pad2[22]; };
 struct LimitTbl { u32 f0; s32 count; LimitEntry e[1]; };
 LimitEntry* GetLimitEntry(s32 id) asm("_ZN2Tz6JmInfo13GetLimitEntryEz");
 extern LimitTbl* sys_limt asm("sys_limt");
+// Finds the limit entry with the given id; null if none.
 LimitEntry* GetLimitEntry(s32 id) {
     for (s32 i = 0; i < sys_limt->count; i++) {
         if (sys_limt->e[i].id == id) return &sys_limt->e[i];
@@ -485,6 +487,7 @@ u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d4570 {
 struct LimitScoreV { u8 pad_0[8]; u16 f_8; };
 extern u8 save_data asm("save_data");
+// Raises the saved best score of a limit to the new score if the new one is higher.
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1) asm("YS__LIMIT_TABLE__update_score");
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1) {
     u8* limitScoreV = (u8*)((u32)&save_data + (a0[0] << 1));
@@ -554,6 +557,7 @@ Z* YS__LIMIT_TABLE__GetAutoCommand(void* self, u32 id) {
 
 // 001d4808 (from src/anon/tiny_leaf.cpp)
 namespace n001d4808 {
+// Returns whether the limit has no item id.
 u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) asm("is_halfword42_zero");
 u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -585,6 +589,7 @@ void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) {
 namespace n001d48b0 {
 struct Obj { u32 f0; u32 f4; };
 void dk__COMMAND_DRAW__resetSpecialCommandImage(Obj*) asm("dk__COMMAND_DRAW__resetSpecialCommandImage");
+// Clears the special command slot and resets its picture on the battle command menu, if one is set.
 void YS__SPECIAL_COMMAND__reset(Obj* o) asm("YS__SPECIAL_COMMAND__reset");
 void YS__SPECIAL_COMMAND__reset(Obj* o) {
     if (o->f0 != 0) {
@@ -693,6 +698,7 @@ s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c)
 namespace n001d4bb8 {
 void YS__SPECIAL_COMMAND__set_entry_488(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__SPECIAL_COMMAND__set_entry_488");
 extern u8 ys_special_command_table asm("ys_special_command_table");
+// Stores a special command entry in the special command table.
 void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__SPECIAL_COMMAND__set_entry_488");
 void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
@@ -903,6 +909,7 @@ void YS__MISSION_SCORE__on_exec(M1d4e50 *m, K1d4e50 *k)
 namespace n001d4ef0 {
 u8* table_find_or_add(void*, s32, u32) asm("table_find_or_add");
 void YS__MISSION_COUNT__add_decayed(void*, u32, u32) asm("YS__MISSION_COUNT__add_decayed");
+// Mission score: counts a hit by attack type and adds its score.
 void YS__MISSION_SCORE__on_attack(u8* p, u8* a) asm("YS__MISSION_SCORE__on_attack");
 void YS__MISSION_SCORE__on_attack(u8* p, u8* a) {
     u8* v = table_find_or_add(p + 56, 1, a[0]);

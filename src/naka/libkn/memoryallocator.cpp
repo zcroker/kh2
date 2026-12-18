@@ -243,6 +243,7 @@ u32 func_001063f0(u32 size, u32 allocator, u32 a2, u32 a3) {
 // ---- 00106420 (from src/anon/tiny_auto80.cpp)
 namespace n00106420 {
 void func_00106420(u32, u32, u32, u32) asm("func_00106420");
+// Frees a memory block back to the allocator that owns it.
 void func_00106420(u32 ptr, u32 a1, u32 a2, u32 a3) asm("func_00106420");
 void func_00106420(u32 ptr, u32 a1, u32 a2, u32 a3) {
     if (ptr != 0u) {
@@ -255,6 +256,7 @@ void func_00106420(u32 ptr, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00106450 (from src/anon/tiny_auto80_harvest_activity.cpp)
 namespace n00106450 {
+// Frees a memory block back to the allocator that owns it (second copy).
 void func_00106450(u32 ptr, u32 a1, u32 a2, u32 a3) asm("func_00106450");
 void func_00106450(u32 ptr, u32 a1, u32 a2, u32 a3) {
     if (ptr != 0u) {

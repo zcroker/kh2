@@ -79,6 +79,7 @@ static inline void assert1e8bb8(const char* e, const char* f, s32 l) {
     printf(str_ppp_part_file_line_fmt, f, l);  // device_vprintf_va
     asm volatile("break");
 }
+// Runs one particle manager: pre-exec handlers, then exec and draw of its parts.
 /*TARGET 001e8bb8*/
 void ppp_mng_exec_and_draw(u8* p) asm("ppp_mng_exec_and_draw");
 void ppp_mng_exec_and_draw(u8* p) {

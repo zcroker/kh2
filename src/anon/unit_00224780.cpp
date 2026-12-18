@@ -684,6 +684,7 @@ void sa__EVENT__set_bin_musical_scene(u32 evCmd) {
 // 00224f08 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00224f08 {
 u32 func_00105110(...) asm("func_00105110");
+// Print task cleanup: frees its work memory if set.
 /*TARGET 00224f08*/
 void sa__printTaskFinalizer(u8* a0) asm("_Z22sa__printTaskFinalizerPh");
 void sa__printTaskFinalizer(u8* task) {
@@ -700,6 +701,7 @@ extern u8 D_0022b108[] asm("D_0022b108");
 void* func_00102c18(int, void*, void*) asm("func_00102c18");
 void* musical_input_new(void*) asm("musical_input_new");
 void sa__printTaskFinalizer() asm("sa__printTaskFinalizer");
+// Atlantica: creates the debug print task and returns it with its data.
 /*TARGET 00224f38*/
 void musical_create_print_task(void* a0, u32* a1, u32* a2, void* a3) asm("musical_create_print_task");
 void musical_create_print_task(void* a0, u32* a1, u32* a2, void* a3) {
@@ -790,6 +792,7 @@ void sa__EVENT__set_bin_musical_target(Arg_f* p)
 namespace n002251c8 {
 u32 func_00242ea8(...) asm("func_00242ea8");
 u32 SOUND__createSe(...) asm("SOUND__createSe");
+// Plays an event sound effect if it is not already playing (probably).
 /*TARGET 002251c8*/
 void func_002251c8(u32 a0) asm("_Z13func_002251c8j");
 void func_002251c8(u32 a0) {
@@ -1088,6 +1091,7 @@ extern u32 sa_event_heap_size asm("sa_event_heap_size");
 u32 isMusical_(void) asm("_ZN2sa5EVENT9isMusicalEv");
 void event_bgm_read_wk_free(void*) asm("event_bgm_read_wk_free");
 void event_read_wk_free(void*) asm("event_read_wk_free");
+// Frees an event read buffer through the right free path (normal or BGM).
 void func_00225738(void* p) asm("func_00225738");
 void func_00225738(void* p) {
     if (isMusical_() != 0 || sa_event_heap_size != 0x400000) {
@@ -1288,6 +1292,7 @@ namespace n00225b00 {
 extern u8 D_0035de54 asm("D_0035de54");
 extern s32 sa_event_frame asm("sa_event_frame");
 extern s32 D_0035de5c asm("D_0035de5c");
+// Returns whether the event is in jump (skip) mode, or for frame n whether it is being jumped over.
 /*TARGET 00225b00*/
 u8 sa__EVENT__isJumpMode(s32 n) asm("sa__EVENT__isJumpMode");
 u8 sa__EVENT__isJumpMode(s32 n) {  // flag_query_by_index
@@ -1569,6 +1574,7 @@ void event_heap_free(void* a0, void* p) {
 
 // 00226030 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00226030 {
+// File read done callback: marks the event read buffer as loaded (state 3) if one exists.
 /*TARGET 00226030*/
 void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2) asm("_Z17read_wk_loaded_cbjjPh");
 void read_wk_loaded_cb(u32 a0, u32 a1, u8* readWk) {
@@ -1583,6 +1589,7 @@ void read_wk_loaded_cb(u32 a0, u32 a1, u8* readWk) {
 // 00226050 (was src/anon/batch_w11.cpp)
 namespace n00226050 {
 extern u32 D_0035dd08[64] asm("D_0035dd08");
+// Adds a value to the first free slot of the 64-entry event jump list.
 /*TARGET 00226050*/
 void event_jump_list_add(u32 v) asm("event_jump_list_add");
 void event_jump_list_add(u32 v) {
@@ -2423,6 +2430,7 @@ void zero_global_block(void) {
 // 00226fa8 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n00226fa8 {
 u32 event_bgm_volume_reset(u32, u32, u32, u32) asm("_Z22event_bgm_volume_resetjjjj");
+// Clears the event BGM flag and resets the BGM volume.
 /*TARGET 00226fa8*/
 u32 clear_and_call(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14clear_and_calljjjj");
 u32 clear_and_call(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2929,6 +2937,7 @@ s32 strcmp(u8*, u32) asm("strcmp");
 // strcmp
 struct E84 { s32 id; u32 used; u8 pad[40]; u8 name[36]; };
 extern E84* D_0035dcf0b asm("sa_event_read_wk");
+// Finds the event read buffer that is in use with the given id and file name; null if none.
 /*TARGET 00227a60*/
 E84* sa__EVENT__get_read_wk_by_name(u32 name, s32 id) asm("sa__EVENT__get_read_wk_by_name");
 E84* sa__EVENT__get_read_wk_by_name(u32 name, s32 id)
@@ -3120,6 +3129,7 @@ namespace n00227da8 {
 // Store a copy of the 40-byte record in the first free (-1) slot.
 struct Rec40 { s32 id; u8 b[36]; };
 extern Rec40* sa_event_entry_pool asm("sa_event_entry_pool");
+// Adds an event index record to the first free slot of the 96-entry pool.
 /*TARGET 00227da8*/
 void event_idx_add(Rec40* src) asm("event_idx_add");
 void event_idx_add(Rec40* src) {
@@ -3447,6 +3457,7 @@ s32 sa__EVENT__getRestFrame() {
 namespace n00228420 {
 extern struct { u32 a, b, c; } D_0035db00 asm("D_0035db00");
 void sa__EVENT__static_init_and_destroy(u32, u32, u32, u32) asm("_Z34sa__EVENT__static_init_and_destroyjjjj");
+// Static setup for the event code: on start clears the event state records.
 /*TARGET 00228420*/
 void sa__EVENT__static_init_and_destroy(u32 a, u32 b, u32, u32) asm("_Z34sa__EVENT__static_init_and_destroyjjjj");
 void sa__EVENT__static_init_and_destroy(u32 a, u32 b, u32, u32) {

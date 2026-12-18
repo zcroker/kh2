@@ -114,6 +114,7 @@ u32 YS__AREAINFO__test_bit(u32 a, u32 b, u32 c, u32 d) {
 // ---- 00194878 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194878 {
 u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
+// Returns whether the area is flagged as known (visited).
 u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__AREAINFO__IsKnownjjjj");
 u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -143,6 +144,7 @@ u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001948c0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001948c0 {
 u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
+// Returns whether the area is flagged as monochrome.
 u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__AREAINFO__IsMonochromejjjj");
 u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -224,6 +226,7 @@ void ctarget0_00194980(void)
 namespace n001949d0 {
 extern u8 D_01c61af4 asm("D_01c61af4");
 extern u8 D_01c61af5 asm("D_01c61af5");
+// Returns whether the area shows the navigation map.
 u32 YS__AREAINFO__IsShowNavimap() asm("_Z27YS__AREAINFO__IsShowNavimapv");
 u32 YS__AREAINFO__IsShowNavimap() {
     u32 ret = 0;
@@ -459,6 +462,7 @@ L0:
 
 // ---- 00195468 from src/anon/batch_w22.cpp
 namespace n00195468 {
+// Returns the slot of the key in a 256-entry id set, or -1.
 s32 idset256_find(u32, u32, u32, u32) asm("_Z13idset256_findjjjj");
 s32 idset256_find(u32 a, u32 key, u32, u32) {
     s16* q = (s16*)(a + 8);
@@ -474,6 +478,7 @@ namespace n001954a0 {
 void idset256_add(u32, u32, u32, u32) asm("_Z12idset256_addjjjj");
 s32 idset256_contains(void*) asm("idset256_contains");
 s32 _Z13idset256_findjjjj(void*, u32) asm("_Z13idset256_findjjjj");
+// Adds an id to a 256-entry id set if it is not already there and there is a free slot.
 void idset256_add(u32 a, u32 b, u32, u32) {
     u8* p = (u8*)a;
     if (idset256_contains(p) == 0) {
@@ -502,6 +507,7 @@ void _Z15idset256_removejjjj(u32 a0, u32 a1) {
 // ---- 00195530 from src/anon/tiny_jal_wrappers.cpp
 namespace n00195530 {
 u32 _Z13idset256_findjjjj(u32, u32, u32, u32) asm("_Z13idset256_findjjjj");
+// Returns whether the id is in a 256-entry id set.
 u32 idset256_contains(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17idset256_containsjjjj");
 u32 idset256_contains(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -581,6 +587,7 @@ u32 idset_group_remove(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00195700 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00195700 {
 u32 idset256_contains(u32, u32, u32, u32) asm("_Z17idset256_containsjjjj");
+// Returns whether the id is in the area's group id set.
 u32 idset_group_contains(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20idset_group_containsjjjj");
 u32 idset_group_contains(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;

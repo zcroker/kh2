@@ -184,6 +184,7 @@ void trap_vector_div_scalar(W1769Obj* o) {
 // 0016d558 .. 0016d588 (never written before: vector length / normalize traps)
 namespace g0016d558 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
+// Script call: returns the length of a vector.
 void func_0016d558(BD_VALUE* bd) asm("func_0016d558");
 void func_0016d558(BD_VALUE* bd) {
     V4* v = (V4*)bd->p;
@@ -222,6 +223,7 @@ extern Vq D_004f6340 asm("D_004f6340");
 void func_0016e898(void) asm("func_0016e898");
 void func_002fd188(void (*)(void)) asm("atexit");
 Vq YS__MATH__VectorRotY(u32, f32) asm("YS__MATH__VectorRotY");
+// Script call: rotates a vector around the Y axis and returns it in a shared static result slot.
 void trap_vector_rot_y(u32* p) asm("trap_vector_rot_y");
 void trap_vector_rot_y(u32* p) {
     if (!D_004f6330) {
@@ -238,6 +240,7 @@ namespace n0016d640 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 extern Q16 D_004f62a0 asm("D_004f62a0");
 void YS__MATH__VectorRotX(Q16*, u32, float) asm("YS__MATH__VectorRotX");
+// Script call: rotates a vector around the X axis, into a shared result.
 void YS__trap_vector_rotx(u32* p) asm("YS__trap_vector_rotx");
 void YS__trap_vector_rotx(u32* p) {
     Q16 tmp;
@@ -422,6 +425,7 @@ void YS__trap_vector_rot(u32* p) {
 namespace n0016d920 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 f32 YS__MATH__VectorAngle(Vec4*, Vec4*) asm("YS__MATH__VectorAngle");
+// Script call: returns the angle between two vectors.
 void trap_vector_angle(Vec4** p) asm("trap_vector_angle");
 void trap_vector_angle(Vec4** p) {
     Vec4 b;
@@ -502,6 +506,7 @@ void trap_vector_dot_normalized(DotArg* p)
 namespace n0016dad8 {
 void YS__MATH__VectorToAngle(void*, u32) asm("YS__MATH__VectorToAngle");
 extern u8 D_004f62a0[] asm("D_004f62a0");
+// Script call: turns a direction vector into angles, into a shared result.
 void trap_vector_to_angle(u8* p) asm("trap_vector_to_angle");
 void trap_vector_to_angle(u8* p) {
     u8 tmp[16] __attribute__((aligned(16)));
@@ -801,6 +806,7 @@ void trap_effect_set_pos(BD_VALUE* bd) { YS__BATTLE_REPORT__IncrementFriendRecov
 // 0016e180 (never written before: set effect position from a vector)
 namespace g0016e180 {
 void* func_001dc5f8(void*) asm("_ZN3ryj6EFFECT3posEv");
+// Script call: sets the position of an effect.
 void func_0016e180(void** p) asm("func_0016e180");
 void func_0016e180(void** p) {
     u8* d = (u8*)func_001dc5f8(p[0]);
@@ -824,6 +830,7 @@ void func_0016e1c0(BD_VALUE* param_1) {
 // 0016e200 (from anon/batch_w14.cpp)
 namespace n0016e200 {
 void* func_001dc648(void*) asm("_ZN3ryj6EFFECT5angleEv");
+// Script call: sets the rotation of an effect.
 void YS__trap_effect_set_rot(void** p) asm("YS__trap_effect_set_rot");
 void YS__trap_effect_set_rot(void** p) {
     u8* d = (u8*)func_001dc648(p[0]);
@@ -920,6 +927,8 @@ extern Vq D_004f6360 asm("D_004f6360");
 void func_0016e8a0(void) asm("func_0016e8a0");
 void func_002fd188(void (*)(void)) asm("atexit");
 Vq* func_001dc5f8(u32) asm("_ZN3ryj6EFFECT3posEv");
+// Script call: copies a vector into a shared static result slot (registered once for cleanup) and returns its
+// address.
 void func_0016e378(u32* p) asm("func_0016e378");
 void func_0016e378(u32* p) {
     if (!D_004f6350) {
@@ -993,6 +1002,7 @@ void func_0016e4e0(BD_VALUE* bd) { set_flag_bit21(bd[0].i, bd[1].i != 0); }
 // 0016e500 (from anon/batch_w15.cpp)
 namespace n0016e500 {
 void* func_001dc670(u32) asm("_ZN3ryj6EFFECT5colorEv");
+// Script call: sets the colour of an effect.
 void YS__trap_effect_set_color(u32* p) asm("YS__trap_effect_set_color");
 void YS__trap_effect_set_color(u32* p) {
     void* d = func_001dc670(p[0]);
@@ -1176,6 +1186,7 @@ void trap_item_reduce(BD_VALUE* bd) { YS_ITEM_Reduce(bd->i, bd[1].i); }
 // 0016e858 (from anon/tiny_auto80_queue.cpp)
 namespace n0016e858 {
 extern u8 D_0034d8a8 asm("D_0034d8a8");
+// Static setup for the script call code: on start stores the init flag.
 void YS__static_init_destruct(u32 a0, u32 a1) asm("_Z24YS__static_init_destructjjjj");
 void YS__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffffu) {

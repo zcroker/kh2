@@ -78,6 +78,7 @@ void YS::UNIT::operator delete(void*) {
     ys_unit_count--;
 }
 
+// Unit constructor for a unit with an object.
 YS::UNIT::UNIT(u32 k, void* o, u8 inactive) {
     key = k;
     obj = o;
@@ -85,6 +86,7 @@ YS::UNIT::UNIT(u32 k, void* o, u8 inactive) {
     if (inactive) flags = 2;
 }
 
+// Unit constructor for a unit with a script.
 YS::UNIT::UNIT(u32 k, u32 v, u8 inactive) {
     key = k;
     flags = 1;
@@ -92,6 +94,7 @@ YS::UNIT::UNIT(u32 k, u32 v, u8 inactive) {
     if (inactive) flags = 3;
 }
 
+// Unit destructor: unless the unit is flagged as not owning it, deletes its unit group and its objects.
 YS::UNIT::~UNIT() {
     u32 f = flags & 1;
     if (f != 0) return;
@@ -107,6 +110,7 @@ void YS::UNIT::update() {
     YS__UNIT_GROUP__read_request(obj);
 }
 
+// Activates a unit: starts its unit script if it has one, else starts its group appear.
 void YS::UNIT::activate() {
     u32 f = flags;
     flags = f & ~2;
@@ -146,6 +150,7 @@ void YS__UNIT__ReadRequest(void) {
 
 void YS__UNIT__ExecTask(void);
 
+// Adds the unit task and activates every unit that is not waiting.
 void YS__UNIT__ActivateAll(void) {
     func_00102c18(1, 12000, YS__UNIT__ExecTask);
     for (s32 i = 0; i < ys_unit_count; i++) {

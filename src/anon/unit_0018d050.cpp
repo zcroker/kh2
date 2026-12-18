@@ -1064,6 +1064,7 @@ struct W1775B { s32 a; f32 y; f32 z; s32 w; W1775B& operator=(const W1775B& o) {
 struct W1775Ent { s32 id; W1775B b; W1775Q v; };
 struct W1775List { s32 n; u8 pad[0xc]; W1775Ent e[256]; };
 void YS__ATTACK_WORK_MANAGER__check_reflect(W1775List*, W1775Ent*) asm("YS__ATTACK_WORK_MANAGER__check_reflect");
+// Adds an attack record to the attack work list (max 256), checking reflects first.
 s32 YS__ATTACK_WORK_MANAGER__add(W1775List* l, W1775Ent* e) asm("YS__ATTACK_WORK_MANAGER__add");
 s32 YS__ATTACK_WORK_MANAGER__add(W1775List* l, W1775Ent* e) {
     YS__ATTACK_WORK_MANAGER__check_reflect(l, e);
@@ -1156,6 +1157,7 @@ void YS__ATTACK_WORK_MANAGER__check(List18e* l) {
 // 0018ee10 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018ee10 {
 extern u32 ys_attack_list asm("ys_attack_list");
+// Steps through the live attack list: the first attack for null, else the next.
 u32 YS__ATTACK__Each(u32 attack) asm("YS__ATTACK__Each");
 u32 YS__ATTACK__Each(u32 attack) {
     if (attack == 0u) {
@@ -1257,6 +1259,7 @@ void YS__ATTACK__Replace(s32 key, s32 val) {
 
 // 0018efe8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018efe8 {
+// Sets flag 0x80 on an attack unless its type is 2.
 void set_flag_80_when_ne2(u32 attack) asm("set_flag_80_when_ne2");
 void set_flag_80_when_ne2(u32 attack) {
     if (((YsAttack*)attack)->info->field_13 == (u8)2u) return;
@@ -1309,6 +1312,7 @@ static inline Node_18f070* next_18f070(Node_18f070* p) {
     if (p == 0) return ys_attack_list;
     return p->next;
 }
+// Returns whether the attack is still in the live attack list.
 int YS__ATTACK__is_exist(Node_18f070* a) asm("YS__ATTACK__is_exist");
 int YS__ATTACK__is_exist(Node_18f070* a) {
     if (!a) return 0;

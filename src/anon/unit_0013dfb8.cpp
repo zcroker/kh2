@@ -141,6 +141,7 @@ u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void dk__Sprite__create(u8*, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
 void func_00139598(u8*) asm("func_00139598");
 void dk__Obj2D__setLocalPause(u8*) asm("dk__Obj2D__setLocalPause");
+// Lock-on marker start: creates its two sprites (sprite 4000) at the given place.
 void dk__LockOn__start(u8* p, u32 a, u32 b) asm("dk__LockOn__start");
 void dk__LockOn__start(u8* p, u32 a, u32 b) {
     ((DkLockOn*)p)->field_1b4 = a;
@@ -199,6 +200,7 @@ void func_0013e410(DkLockOn* o) {
 namespace n0013e470 {
 u32 dk__Sprite3D__update(...) asm("dk__Sprite3D__update");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Lock-on marker update: updates the sprite, then copies its scale to the second marker sprite if it is shown.
 void dk__LockOn__update(u32 a0) asm("_Z18dk__LockOn__updatej");
 void dk__LockOn__update(u32 a0) {
     u32 base = a0;
@@ -635,6 +637,7 @@ void Ft4Base::setGsPrim(u64 v) { reinterpret_cast<Ft4BaseLayout*>(this)->gs_prim
 
 // ---- 0013ee40 from src/anon/auto200_999.cpp
 namespace dk {
+// Sets the four GS UV coordinates of a textured quad.
 void Ft4Base::setGsUV(u64 a0, u64 a1, u64 a2, u64 a3) {
     Ft4Fields* f = (Ft4Fields*)this;
     f->gs_uv0 = a0;
@@ -648,6 +651,7 @@ void Ft4Base::setGsUV(u64 a0, u64 a1, u64 a2, u64 a3) {
 namespace n0013ee58 {
 u32 dk__Ft4Base__Ft4Base(u32, u32, u32, u32) asm("_Z20dk__Ft4Base__Ft4Basejjjj");
 extern u8 dk_ft4_vtable asm("dk_ft4_vtable");
+// Ft4 constructor: builds the base and sets the Ft4 vtable.
 u32 dk__Ft4__Ft4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z12dk__Ft4__Ft4jjjj");
 u32 dk__Ft4__Ft4(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;

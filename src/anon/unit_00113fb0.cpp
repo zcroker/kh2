@@ -124,6 +124,7 @@ f32 kn__FriendPersonality__getMagicRatio(u32 friendPersonality, u32 a1, u32 a2, 
 
 // 001142b0 (was src/anon/tiny.cpp)
 namespace n001142b0 {
+// Returns the ally's hop ratio from its personality data.
 /*TARGET 001142b0*/
 f32 kn__FriendPersonality__getHopRatio(u32 friendPersonality, u32 a1, u32 a2, u32 a3) asm("_Z34kn__FriendPersonality__getHopRatiojjjj");
 f32 kn__FriendPersonality__getHopRatio(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {
@@ -137,6 +138,7 @@ f32 kn__FriendPersonality__getHopRatio(u32 friendPersonality, u32 a1, u32 a2, u3
 
 // 001142c0 (was src/anon/tiny.cpp)
 namespace n001142c0 {
+// Returns how far the ally looks for enemies, from its personality data.
 /*TARGET 001142c0*/
 f32 kn__FriendPersonality__getSearchEnemyRange(u32 friendPersonality, u32 a1, u32 a2, u32 a3) asm("_Z42kn__FriendPersonality__getSearchEnemyRangejjjj");
 f32 kn__FriendPersonality__getSearchEnemyRange(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {  // get_float_104
@@ -150,6 +152,7 @@ f32 kn__FriendPersonality__getSearchEnemyRange(u32 friendPersonality, u32 a1, u3
 
 // 001142d0 (was src/anon/tiny.cpp)
 namespace n001142d0 {
+// Returns the distance at which the ally gives up on its target, from its personality data.
 /*TARGET 001142d0*/
 f32 kn__FriendPersonality__getLostTargetDistance(u32 friendPersonality, u32 a1, u32 a2, u32 a3) asm("_Z44kn__FriendPersonality__getLostTargetDistancejjjj");
 f32 kn__FriendPersonality__getLostTargetDistance(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {  // get_float_at_ptr108
@@ -210,6 +213,7 @@ f32 FriendPersonality::getBattleCancelDistance() const {
 
 // 00114380 (was src/anon/tiny.cpp)
 namespace n00114380 {
+// Returns the distance the ally keeps while staying, from its personality data.
 /*TARGET 00114380*/
 f32 kn__FriendPersonality__getStayDistance(u32 friendPersonality, u32 a1, u32 a2, u32 a3) asm("_Z38kn__FriendPersonality__getStayDistancejjjj");
 f32 kn__FriendPersonality__getStayDistance(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {
@@ -223,6 +227,7 @@ f32 kn__FriendPersonality__getStayDistance(u32 friendPersonality, u32 a1, u32 a2
 
 // 00114390 (was src/anon/tiny.cpp)
 namespace n00114390 {
+// Returns the distance at which the ally moves away, from its personality data.
 /*TARGET 00114390*/
 f32 kn__FriendPersonality__getAwayDistance(u32 friendPersonality, u32 a1, u32 a2, u32 a3) asm("_Z38kn__FriendPersonality__getAwayDistancejjjj");
 f32 kn__FriendPersonality__getAwayDistance(u32 friendPersonality, u32 a1, u32 a2, u32 a3) {
@@ -281,6 +286,7 @@ namespace kn { // method 001143d8
 u32 func_0010eed8(...) asm("func_0010eed8");
 u32 func_001c0cd8(...) asm("func_001c0cd8");
 u32 func_001c0e60(...) asm("func_001c0e60");
+// Ally limit start: puts the ally in limit mode and, if it has a pending reaction, probably clears it.
 /*TARGET 001143d8*/
 void FriendPersonality::start_limit() {
     KnFriendPersonality* s0 = (KnFriendPersonality*)((u32)this);
@@ -407,6 +413,7 @@ namespace n001145b0 {
 // Index of x in the 7-entry table, else 7 + secondary lookup.
 extern s16 D_00345d30[] asm("D_00345d30");
 s32 func_00114738(s32) asm("func_00114738");
+// Returns the ally save index of an item: its slot among the 7 fixed items, or 7 plus its other index.
 /*TARGET 001145b0*/
 s32 kn__FriendSaveRam__item2index(s32 x) asm("kn__FriendSaveRam__item2index");
 s32 kn__FriendSaveRam__item2index(s32 x) {
@@ -584,6 +591,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00345f10 asm("D_00345f10");
 extern u8 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Donald constructor (base variant): builds the friend personality base and sets his vtable.
 /*TARGET 00114770*/
 u32 kn__Donald__Donald_base(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23kn__Donald__Donald_basejjjjjjjj");
 u32 kn__Donald__Donald_base(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -601,6 +609,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00345f10 asm("D_00345f10");
 extern u8 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Donald constructor: builds the friend personality base and sets his vtable.
 /*TARGET 001147b8*/
 u32 kn__Donald__Donald(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18kn__Donald__Donaldjjjjjjjj");
 u32 kn__Donald__Donald(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -636,6 +645,7 @@ u32 kn__Donald__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00114828 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_donald_vtable asm("kn_donald_vtable");
+// Donald destructor: restores the Donald vtable and runs the friend personality destructor.
 /*TARGET 00114828*/
 u32 kn__Donald__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16kn__Donald__dtorjjjj");
 u32 kn__Donald__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -693,6 +703,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346220 asm("D_00346220");
 extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Goofy constructor: builds the friend personality base and sets his vtable.
 /*TARGET 001148d0*/
 u32 kn__Goofy__Goofy(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Goofy__Goofyjjjjjjjj");
 u32 kn__Goofy__Goofy(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -708,6 +719,7 @@ u32 kn__Goofy__Goofy(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 namespace n00114918 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
+// Goofy destructor (base variant): restores the Goofy vtable and runs the friend personality destructor.
 /*TARGET 00114918*/
 u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Goofy__dtor_basejjjj");
 u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -724,6 +736,7 @@ u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00114940 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
+// Goofy destructor: restores the Goofy vtable and runs the friend personality destructor.
 /*TARGET 00114940*/
 u32 kn__Goofy__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Goofy__dtorjjjj");
 u32 kn__Goofy__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {

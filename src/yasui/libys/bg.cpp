@@ -174,6 +174,7 @@ s32 ys_bg_next_search_dir;
 
 extern "C" {
 
+// Casts a line against the level ground; on a hit writes the hit point and returns the polygon attribute.
 u32 YS__BG__GetCrossPos(void* p, u32 hit_mask, Q16* out) {
     u32 tmp[8] __attribute__((aligned(16)));
     if (YS__BGHIT__check_line(tmp, p, hit_mask)) {

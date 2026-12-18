@@ -841,6 +841,7 @@ u32 func_0016ad38(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016ad68 (was src/anon/auto80_199_queue.cpp)
 namespace n0016ad68 {
+// Turns the object to face the target plus an angle offset.
 /*TARGET 0016ad68*/
 u32 func_0016ad68(u32 obj, u32 target, f32 offsetArg) asm("_Z13func_0016ad68jjf");
 u32 func_0016ad68(u32 obj, u32 target, f32 offsetArg) {
@@ -884,6 +885,7 @@ namespace n0016ae18 {
 
 void YS__OBJ__reset_pos(void*, Vec4*) asm("YS__OBJ__reset_pos");
 void func_0016aeb8(void*, f32) asm("func_0016aeb8");
+// Puts the object back at its first position and direction.
 /*TARGET 0016ae18*/
 void YS__OBJ__reset_first_pos(u8* p) asm("YS__OBJ__reset_first_pos");
 void YS__OBJ__reset_first_pos(u8* p) {
@@ -1031,6 +1033,7 @@ void* YS__OBJ__get_wish_dir(void* r, u8* p) {
 // 0016b070 (was src/anon/batch_w9.cpp)
 namespace n0016b070 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
+// Sets the object's rotation and its yaw, and marks its rotation as changed.
 /*TARGET 0016b070*/
 void YS__OBJ__set_xyzrot(u32 objAddr, u32 src, u32, u32) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void YS__OBJ__set_xyzrot(u32 objAddr, u32 src, u32, u32) {
@@ -1241,6 +1244,7 @@ u8 YS__OBJ__get_bone_matrix_weapon(u8* p, u32 a1, u32 a2) {
 
 // 0016b558 (was src/anon/auto80_199_queue.cpp)
 namespace n0016b558 {
+// Gets the bone matrix of the object's collision shape 15.
 /*TARGET 0016b558*/
 f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) asm("_Z36YS__OBJ__get_collision15_bone_matrixjj");
 f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) {
@@ -1382,6 +1386,7 @@ void* YS__OBJ__SearchBySerial(void* serial) {
 namespace n0016b800 {
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 s32 func_0016a070(void*) asm("func_0016a070");
+// Finds the object whose part id matches; returns null if none.
 /*TARGET 0016b800*/
 void* YS__OBJ__SearchByPart(s32 id) asm("YS__OBJ__SearchByPart");
 void* YS__OBJ__SearchByPart(s32 id) {
@@ -1493,6 +1498,7 @@ Obj16b* YS__OBJ__SearchByCamera(s32 kind, const QV16b* pos) {
 // 0016baa8 (was unwritten gap)
 namespace n0016baa8 {
 void func_0016cce8(u32, s32, u32*, s32, s32) asm("func_0016cce8");
+// Sends script event 10 with two values to the object's script.
 void func_0016baa8(u8* o, u32 a, u32 b) asm("func_0016baa8");
 void func_0016baa8(u8* o, u32 a, u32 b) {
     u32 buf[2];
@@ -1581,6 +1587,7 @@ namespace n0016bc20 {
 
 // Finds the next entry, optionally with a matching id (-1 = any).
 u8* func_0016bba8(void*, void*, u8*) asm("func_0016bba8");
+// Finds the next collision shape between the two objects that has the given id (-1 means any).
 /*TARGET 0016bc20*/
 u8* YS__OBJ__search_collision(void* a, void* b, s32 id) asm("YS__OBJ__search_collision");
 u8* YS__OBJ__search_collision(void* a, void* b, s32 id) {
@@ -1661,6 +1668,7 @@ u32 func_0016bd60(u32 ownerArg, u32 stateArg) {
 
 // 0016bda8 (was src/anon/auto80_199_queue.cpp)
 namespace n0016bda8 {
+// Gets the position of a target given by id into the output vector.
 /*TARGET 0016bda8*/
 u32 YS__OBJ__get_target_pos(u32 outPos, u32 target) asm("_Z23YS__OBJ__get_target_posjj");
 u32 YS__OBJ__get_target_pos(u32 outPos, u32 target) {
@@ -1753,6 +1761,7 @@ u128* YS__OBJ__get_center_pos(u128* out, u8* a)
 
 // 0016bf20 (was src/yasui/libys/obj.cpp)
 namespace n0016bf20 { // method (was YS::OBJ::get_appear_way)
+// Returns how the object appears (appear way) from its unit data, or -1 if it has none.
 /*TARGET 0016bf20*/
 u32 OBJ_get_appear_way(void* self) asm("_ZN2YS3OBJ14get_appear_wayEv");
 u32 OBJ_get_appear_way(void* self) {
@@ -1805,6 +1814,7 @@ void YS__OBJ___OVR_set_unit_data(char* a, u32 unit_group_u, char* c) {
 
 // 0016bff0 (was src/yasui/libys/obj.cpp)
 namespace n0016bff0 { // method (was YS::OBJ::get_serial)
+// Returns the object's serial number from its unit data, or 0 if it has none.
 /*TARGET 0016bff0*/
 u32 OBJ_get_serial(void* self) asm("_ZN2YS3OBJ10get_serialEv");
 u32 OBJ_get_serial(void* self) {
@@ -2143,6 +2153,7 @@ u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 s32 func_0016a040(u32) asm("func_0016a040");
 void YS__OBJ__stop(u32, u32, f32) asm("YS__OBJ__stop");
 void YS__OBJ__StopAllByType(u32, u32, u32, u32) asm("_Z22YS__OBJ__StopAllByTypejjjj");
+// Stops every object whose type is in the type mask.
 /*TARGET 0016c5b8*/
 void YS__OBJ__StopAllByType(u32 a, u32 b, u32, u32) asm("_Z22YS__OBJ__StopAllByTypejjjj");
 void YS__OBJ__StopAllByType(u32 a, u32 b, u32, u32) {
@@ -2158,6 +2169,7 @@ namespace n0016c640 {
 void YS__OBJ__StopEndAll(u32, u32, u32, u32) asm("_Z19YS__OBJ__StopEndAlljjjj");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 void YS__OBJ__stop_end(void*, u32) asm("YS__OBJ__stop_end");
+// Ends the stop state of every object with the given reason.
 /*TARGET 0016c640*/
 void YS__OBJ__StopEndAll(u32 a, u32, u32, u32) asm("_Z19YS__OBJ__StopEndAlljjjj");
 void YS__OBJ__StopEndAll(u32 a, u32, u32, u32) {

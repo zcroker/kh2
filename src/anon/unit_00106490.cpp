@@ -23,6 +23,7 @@ namespace n001064a8 {
 struct NoTail { ~NoTail() {} };
 s32 func_002fea18(void) asm("func_002fea18");
 void __fixunssfsi(f32) asm("__fixunssfsi");
+// Returns a random integer from 0 up to n.
 void kn__vrand(void* n) asm("kn__vrand");
 void kn__vrand(void* n) {  
     NoTail g;

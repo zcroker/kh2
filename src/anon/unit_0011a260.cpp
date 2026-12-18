@@ -74,6 +74,7 @@ u32 kn__Peterpan__Peterpan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 namespace n0011a2f0 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_peterpan_vtable asm("kn_peterpan_vtable");
+// Peter Pan destructor (base variant): restores the Peter Pan vtable and runs the friend personality destructor.
 u32 kn__Peterpan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Peterpan__dtor_basejjjj");
 u32 kn__Peterpan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -89,6 +90,7 @@ u32 kn__Peterpan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0011a318 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_peterpan_vtable asm("kn_peterpan_vtable");
+// Peter Pan destructor: restores the Peter Pan vtable and runs the friend personality destructor.
 u32 kn__Peterpan__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18kn__Peterpan__dtorjjjj");
 u32 kn__Peterpan__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -178,6 +180,7 @@ void Peterpan_acceptNotifyPlayerTarget(void* s) {
 namespace n0011a460 {
 u32 kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjj");
 extern u8 kn_tink_vtable asm("kn_tink_vtable");
+// Tinker Bell constructor: builds the friend personality base and sets her vtable.
 u32 kn__Tink__Tink(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14kn__Tink__Tinkjjjj");
 u32 kn__Tink__Tink(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -209,6 +212,8 @@ u32 kn__Tink__Tink_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0011a4c0 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_tink_vtable asm("kn_tink_vtable");
+// Tinker Bell destructor (base variant): restores the Tinker Bell vtable and runs the friend personality
+// destructor.
 u32 kn__Tink__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__Tink__dtor_basejjjj");
 u32 kn__Tink__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -224,6 +229,7 @@ u32 kn__Tink__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0011a4e8 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_tink_vtable asm("kn_tink_vtable");
+// Tinker Bell destructor: restores her vtable and runs the friend personality destructor.
 u32 kn__Tink__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14kn__Tink__dtorjjjj");
 u32 kn__Tink__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;

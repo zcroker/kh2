@@ -67,6 +67,7 @@ struct EventCamera {
     static void start();
 };
 
+// Event camera start: resets the smoothing, leaves first person view and switches to camera 1.
 void EventCamera::start() {
     dk__EventCamera__resetEventInterpolation();
     dk__ObjCamera__cancelSubjective(0.0f);
@@ -116,6 +117,7 @@ void eventcamera_sync_interpolation(void) {
 
 static inline void Spring(FVec& cur, FVec& goal, FVec& vel, f32 dt) { cur = vec_spring_damper_step(cur, goal, vel, dt, 2.5f, 0.5f, 1.0f); }
 
+// Moves the event camera eye and target towards their goals with a spring smoothing step.
 void eventcamera_interpolate_eye_target(FVec* a, FVec* b) {
     dk_event_camera_pos_goal = *b;
     dk_event_camera_target_goal = *a;
@@ -125,6 +127,7 @@ void eventcamera_interpolate_eye_target(FVec* a, FVec* b) {
     *a = dk_event_camera_target;
 }
 
+// Moves the event camera angles towards their goals with a spring smoothing step.
 void eventcamera_interpolate_xy(f32* a, f32* b) {
     dk_event_camera_angle_goal.x = *a;
     dk_event_camera_angle_goal.y = *b;

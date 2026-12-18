@@ -232,6 +232,7 @@ zero:
 // 001a3168: YS::ITEM::CanGet
 namespace i5 {
 u32 YS__ITEM__WhereGet(u32, u32, u32, u32) asm("_Z18YS__ITEM__WhereGetjjjj");
+// Returns whether the item can be found somewhere (has a known place to get it).
 u32 func_001a3168(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS4ITEM6CanGetEiii");
 u32 func_001a3168(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;

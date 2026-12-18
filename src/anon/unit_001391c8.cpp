@@ -702,6 +702,7 @@ struct W41List { u32 f0; W41Node* head; };
 extern W41List* D_00347f80_list asm("dk_obj2d_heap");
 void dk__Obj2D__setLocalPause(W41Node*) asm("dk__Obj2D__setLocalPause");
 static inline W41Node* w41NextNode(W41List* l, W41Node* n) { if (n == 0) return l->head; return n->next; }
+// Pauses every 2D object in the given group (local pause).
 void dk__Obj2D__setLocalPauseGroup(u32 key) asm("dk__Obj2D__setLocalPauseGroup");
 void dk__Obj2D__setLocalPauseGroup(u32 key) {
     W41Node* n = 0;
@@ -798,6 +799,7 @@ struct Mats { u8 p0[16]; Mtx m; };
 extern Cam* dk_obj2d_heap asm("dk_obj2d_heap");
 Mtx* kn__getProjection(s32) asm("kn__getProjection");
 Mats* kn__getCamera(s32) asm("kn__getCamera");
+// Works out the 2D object view-projection matrix from the camera.
 void dk__Obj2D__updateViewProjection(void) asm("dk__Obj2D__updateViewProjection");
 void dk__Obj2D__updateViewProjection(void)
 {

@@ -16,6 +16,8 @@ void YS__DEADREQUEST__process_next(void) asm("YS__DEADREQUEST__process_next");
 s32 global_pair_diff(void) asm("global_pair_diff");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 extern s32 D_00351608 asm("D_00351608");
+// Crowd handler: on a hit message, processes the next death request and sends signal 157 when the count is
+// reached.
 void func_001c4dc8(void* o, s32 msg) asm("func_001c4dc8");
 void func_001c4dc8(void* o, s32 msg) {
     if (msg == 75 && get_global_byte_35d60c()) {
@@ -103,6 +105,7 @@ static inline void addto(V4ff0& a, const V4ff0& b) {
 }
 struct Obj4ff0 { V4ff0 pos; u8 p16[5]; u8 f21; u8 p22[42]; V4ff0 vel; u8 b80; u8 p81[3]; void* fn; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Moves a particle and fades it out after its delay.
 void func_001c4ff0(Obj4ff0* o) asm("func_001c4ff0");
 void func_001c4ff0(Obj4ff0* o) {
     addto(o->pos, o->vel * dk_vsync_func_frame_time);

@@ -30,6 +30,7 @@ extern "C" float fabsf(float);
 
 // 0010dee8 (was src/anon/auto200_999.cpp)
 namespace n0010dee8 {
+// Copies the 5-word enemy search limit record.
 /*TARGET 0010dee8*/
 void kn__Friend__searchEnemy_limit(u32 a0, u32 *a1, u32 *a2) asm("_Z29kn__Friend__searchEnemy_limitjPjS_");
 void kn__Friend__searchEnemy_limit(u32 a0, u32 *a1, u32 *a2) {
@@ -304,6 +305,7 @@ namespace n0010e6e0 {
 
 // ---- 0x10e6e0: probe at three heights; returns the agreeing result ----
 s32 YS__OBJ__check_step(void*, s32, f32, f32, f32) asm("YS__OBJ__check_step");
+// Ally step check: checks three heights for a step in front of the ally.
 /*TARGET 0010e6e0*/
 s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) asm("kn_friend_check_step_3_heights");
 s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) {

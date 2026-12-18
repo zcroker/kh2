@@ -557,6 +557,7 @@ void YS__AREADATA__InitSet(u16* set_ids)
 namespace g9 {
 f32 YS__AREADATA__GetCostRest() asm("YS__AREADATA__GetCostRest");
 
+// Returns whether the cost fits within the area's remaining object cost.
 u32 func_00182690(f32 f12) asm("_ZN2YS8AREADATA10CanAddCostEf");
 u32 func_00182690(f32 f12) {
     f32 f20 = f12;

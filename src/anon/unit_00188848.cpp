@@ -203,6 +203,7 @@ s32 YS__PARTRAM__get_next_exp(u8* p, u32 a) {
 
 // ---- 00188bf8 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00188bf8 {
+// Backs up the first party slot value.
 void partram_set_h0_backup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21partram_set_h0_backupjjjj");
 void partram_set_h0_backup(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
@@ -327,6 +328,7 @@ void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(Obj18* o)
 namespace n00188fc0 {
 u32 YS__PLAYERPARAM__apply_all(u32, u32, u32, u32) asm("_Z26YS__PLAYERPARAM__apply_alljjjj");
 u32 YS__WORLDFLAG__reset() asm("_Z20YS__WORLDFLAG__resetv");
+// New game battle save setup: applies player parameter set 0.
 u32 YS__SAVERAM_BATTLE__new_game(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__SAVERAM_BATTLE__new_gamejjjj");
 u32 YS__SAVERAM_BATTLE__new_game(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -380,6 +382,7 @@ u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32 a0, u32 a1) {
 namespace n001890a8 {
 s32 func_00181a70(u32, u32) asm("func_00181a70");
 u32* YS__SAVERAM_BATTLE__get_kill_count_pt(u32, u32) asm("YS__SAVERAM_BATTLE__get_kill_count_pt");
+// Counts a defeated enemy in the battle save record (max 9999).
 void YS__SAVERAM_BATTLE__inc_kill_count(u32 a, u32 b) asm("YS__SAVERAM_BATTLE__inc_kill_count");
 void YS__SAVERAM_BATTLE__inc_kill_count(u32 a, u32 b) {
     if (func_00181a70(a, b)) {
@@ -452,6 +455,7 @@ void formram_set_ability(FormRam* self, int id) {
 
 // ---- 00189200 from src/anon/auto200_999.cpp
 namespace n00189200 {
+// Returns the battle save record of Drive Form 1-10, or 0.
 u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1, u32, u32) asm("_Z31YS__SAVERAM_BATTLE__get_formramjjjj");
 u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1, u32, u32) {
     if (a1 - 1 < 10) {
@@ -464,6 +468,7 @@ u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1, u32, u32) {
 // ---- 00189228 from src/anon/batch_w8.cpp
 namespace n00189228 {
 struct RcCountV { u8 pad_0[8]; u16 rccount; };
+// Counts up a reaction command use in the battle save record.
 void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) asm("YS__SAVERAM_BATTLE__inc_rccount");
 void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) {
     // Obj18::rccount[i] (0x1458); a field access folds the two adds and no longer matches.
@@ -500,6 +505,7 @@ void YS__ANMATR__Reset(u32 a0) {
 namespace n001892b8 {
 u32 YS__ANMATR__each_range(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22YS__ANMATR__each_rangejjjjjjjj");
 extern u8 D_001892d8 asm("D_001892d8");
+// Runs the animation attribute range events.
 u32 YS__ANMATR__each_range_event(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z28YS__ANMATR__each_range_eventjjjjjjjj");
 u32 YS__ANMATR__each_range_event(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
@@ -796,6 +802,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
 namespace n00189d18 {
 u32 YS__ANMATR__each_trigger(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24YS__ANMATR__each_triggerjjjjjjjj");
 extern u8 D_00189740 asm("D_00189740");
+// Runs the animation attribute trigger events.
 u32 YS__ANMATR__each_trigger_event(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30YS__ANMATR__each_trigger_eventjjjjjjjj");
 u32 YS__ANMATR__each_trigger_event(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;

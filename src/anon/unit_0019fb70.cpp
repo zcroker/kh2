@@ -864,6 +864,7 @@ s32 YS__PARTYATTACK__is_active(A2_w2440* a, B_w2440* b) {
 // ---- 001a09f0 gap function (vtable 0x350708)
 namespace n001a09f0 {
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
+// Near the end of a jump, switches from the jump motion (155) to the landing motion (156).
 void func_001a09f0(void* self, u8* o) asm("func_001a09f0");
 void func_001a09f0(void* self, u8* o) {
     struct NoTail { ~NoTail() {} } nt;
@@ -1303,6 +1304,7 @@ u32 func_001a15d0(u32 a0, s32 a1) {
 namespace n001a1658 {
 s32 func_001a15d0(s32) asm("func_001a15d0");
 s32 func_001a1540(s32) asm("func_001a1540");
+// Allocates a stat sheet part: none for 0, the special allocator for kinds 1 and 14, else the normal one.
 s32 YS__SHEET__AllocPart(s32 x) asm("YS__SHEET__AllocPart");
 s32 YS__SHEET__AllocPart(s32 x) {                          
     switch (x) {
@@ -1365,6 +1367,7 @@ struct Pool1a1 { u8 d[600]; s32 timer; u8 _25c[12]; };
 struct PoolMgr1a1 { Pool1a1 items[64]; s32 free[64]; s32 nfree; };
 extern PoolMgr1a1 ys_sheet_pool asm("ys_sheet_pool");
 void YS__SHEET__save(void*) asm("YS__SHEET__save");
+// Saves a stat sheet and, when its use count reaches zero, puts it back in the sheet pool.
 void YS__SHEET__Free(Pool1a1* p) asm("YS__SHEET__Free");
 void YS__SHEET__Free(Pool1a1* p) {
     YS__SHEET__save(p);
@@ -1488,6 +1491,7 @@ namespace n001a1a50 {
 void YS__SHEET__add_mp(...) asm("YS__SHEET__add_mp");
 void sheet_refill_mp(...) asm("sheet_refill_mp");
 u32 YS__SHEET__is_mpdrive(...) asm("YS__SHEET__is_mpdrive");
+// Fills the MP of a stat sheet in MP drive state back to full.
 void func_001a1a50(u32 a0, u32 a1) asm("_Z13func_001a1a50jj");
 void func_001a1a50(u32 sheet, u32 a1) {
     u32 s1 = a1 & 0xFFu;
@@ -1586,6 +1590,7 @@ s32 sheet_drive_gauge_level(u32 sheet) {
 
 // ---- 001a1c70 from src/anon/auto200_999.cpp
 namespace n001a1c70 {
+// Fills the drive gauge to full and clears the drive timers.
 void YS__SHEET__max_drive(u32 a0) asm("_Z20YS__SHEET__max_drivej");
 void YS__SHEET__max_drive(u32 sheet) {
     u8 v = ((YsSheet*)sheet)->drive_count_max;
@@ -1887,6 +1892,7 @@ s32 YS__SHEET__adjust_combo_damage(u32 unused, s32 dmg, BonusSrc* p, BonusMask* 
 
 // ---- 001a2438 from src/anon/tiny_auto80_queue.cpp
 namespace n001a2438 {
+// Sets an element damage rate on a stat sheet, scaled by a percentage (rounded up).
 void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) asm("_Z27YS__SHEET__set_element_ratejji");
 void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) {
     YsSheet* s = (YsSheet*)a0;

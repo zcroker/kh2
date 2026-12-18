@@ -137,6 +137,7 @@ void ys_trap_set_hitback(BD_VALUE* bd) {
 // ---- 0018f2f8 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0018f2f8 {
 u32 YS__ENEMY__Each(u32, u32, u32, u32) asm("_Z15YS__ENEMY__Eachjjjj");
+// Script call: steps to the next enemy in the enemy list and stores it back in the argument slot.
 u32 func_0018f2f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018f2f8jjjj");
 u32 func_0018f2f8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -183,6 +184,7 @@ void func_0018f378(BD_VALUE* bd) {
 // ---- 0018f380 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0018f380 {
 u32 YS__ENEMY__GetLastAttacker(u32, u32, u32, u32) asm("_Z26YS__ENEMY__GetLastAttackerjjjj");
+// Script call: returns the last object that hit the enemy.
 u32 func_0018f380(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018f380jjjj");
 u32 func_0018f380(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -240,6 +242,7 @@ void func_0018f428(u32 a0) {
 // ---- 0018f478 from src/anon/tiny_wrappers_imp.cpp
 namespace n0018f478 {
 u32 YS__PIERROT__set_attacker(u32, u32, u32, u32) asm("_Z25YS__PIERROT__set_attackerjjjj");
+// Script call: makes the first object the attacker of the second (pierrot attacker link).
 u32 func_0018f478(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018f478jjjj");
 u32 func_0018f478(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -412,6 +415,7 @@ void func_0018f6c0(u32 a0) {
 
 // ---- 0018f718 from src/anon/auto80_199_queue.cpp
 namespace n0018f718 {
+// Script call: sets the size of a magic attack if it still exists.
 void func_0018f718(u32 a0) asm("_Z13func_0018f718j");
 void func_0018f718(u32 a0) {
     BD_VALUE* bdValue = (BD_VALUE*)a0;
@@ -472,6 +476,7 @@ void func_0018f820(BD_VALUE* bd) {
 // ---- 0018f830 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0018f830 {
 extern "C" u32 YS_EFFECT_GetSystemPax(u32, u32, u32, u32) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
+// Script call: gets the system effect (PAX) and stores it in the attack.
 u32 func_0018f830(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018f830jjjj");
 u32 func_0018f830(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -614,6 +619,7 @@ void func_0018f9e8(BD_VALUE* bd) {
 
 // ---- 0018f9f8 from src/anon/auto80_199_queue.cpp
 namespace n0018f9f8 {
+// Script call: sets the effect of a magic attack if it still exists.
 void func_0018f9f8(u32 a0) asm("_Z13func_0018f9f8j");
 void func_0018f9f8(u32 a0) {
     u32 bdValue = a0;
@@ -626,6 +632,7 @@ void func_0018f9f8(u32 a0) {
 
 // ---- 0018fa50 from src/anon/auto80_199_queue.cpp
 namespace n0018fa50 {
+// Script call: sets the timing of a magic attack if it still exists.
 void func_0018fa50(u32 a0) asm("_Z13func_0018fa50j");
 void func_0018fa50(u32 a0) {
     BD_VALUE* bdValue = (BD_VALUE*)a0;

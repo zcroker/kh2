@@ -24,6 +24,7 @@
 namespace n00109788 {
 s32 kn__VU1Draw__checkVRAM(s32, s32) asm("kn__VU1Draw__checkVRAM");
 void forward_sub24_to_133980(s32, s32, s32, s32, s32) asm("forward_sub24_to_133980");
+// Adds an image to the VU1 draw packet if it is not yet in VRAM; returns whether it did.
 s32 kn__VU1Draw__entryImage(s32 a, s32 b) asm("kn__VU1Draw__entryImage");
 s32 kn__VU1Draw__entryImage(s32 a, s32 b) {
     if (kn__VU1Draw__checkVRAM(b, b) == 0) {

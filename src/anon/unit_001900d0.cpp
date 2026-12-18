@@ -39,6 +39,7 @@ extern W1752Tbl ys_target_pool asm("ys_target_pool");
 extern s32 D_01c61950 asm("D_01c61950");
 extern u8 D_01c60d10[] asm("D_01c60d10");
 void w1752_wt_001cd660(void*) asm("_Z25YS__PRIORITYTARGET__clearjjjj");
+// Target init: fills the 128-slot free list and clears the target slots.
 void YS__TARGET__Init(void) asm("YS__TARGET__Init");
 void YS__TARGET__Init(void) {
     s32 i;
@@ -190,6 +191,7 @@ struct Vec4c {
 } __attribute__((aligned(16)));
 struct Buf190 { u32 a, b, c, d; Vec4c v; };
 void YS__TARGET__make_collision(u32, Buf190*) asm("YS__TARGET__make_collision");
+// Returns the position of a target.
 Vec4c YS__TARGET__get_pos(u32 a) asm("YS__TARGET__get_pos");
 Vec4c YS__TARGET__get_pos(u32 a) {
     Buf190 t;
@@ -260,6 +262,7 @@ struct QWord {
 } __attribute__((aligned(16)));
 void YS__TARGET__make_camera_collision(void*, void*) asm("YS__TARGET__make_camera_collision");
 struct Out1904 { u32 a[3]; u32 z; QWord q; };
+// Returns the camera collision position of a target.
 QWord YS__TARGET__get_camera_collision_pos(void* x) asm("YS__TARGET__get_camera_collision_pos");
 QWord YS__TARGET__get_camera_collision_pos(void* x) {
     Out1904 l;
@@ -523,6 +526,7 @@ void* YS__PRIORITYTARGET__set(void*) asm("YS__PRIORITYTARGET__set");
 void target_set_obj(void*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 extern u8 D_01c60d10[] asm("D_01c60d10");
 extern void* ys_player asm("ys_player");
+// Sets a target before the player (a priority target unless flagged; else the player).
 void YS__TARGET__SetBeforePlayer(void* t, u8* o) asm("YS__TARGET__SetBeforePlayer");
 void YS__TARGET__SetBeforePlayer(void* t, u8* o) {
     void* v = 0;

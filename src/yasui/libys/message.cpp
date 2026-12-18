@@ -178,6 +178,7 @@ void MESSAGE::Init(int id, int slot) {
 }  // namespace YS
 
 extern "C" {
+// Unloads the message file in the given slot, if loaded.
 void YS__MESSAGE__Exit(s32 i) {
     void* p = s_files[i].file;
     if (p) {
@@ -548,6 +549,7 @@ char* message_format(u8* s, char* out, s32 unused, ...) {
 }
 }
 
+// Message style constructor: no colour, scale and widths 1.
 MsgStyle::MsgStyle() {
     color = 0;
     scale = 1.0f;

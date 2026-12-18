@@ -98,6 +98,7 @@ void qwbuf_alloc(u8*, u32) asm("qwbuf_alloc");
 u32 font_make_tex0(u8*, u32) asm("font_make_tex0");
 void gif_packet_add_ad_regs(u8*, u32, u32, u32, u32, u32, u32, u32, s32, u64, s32, u64, s32, u64, u64) asm("gif_packet_add_ad_regs");
 void func_001b80d8_b750(u8*) asm("gif_packet_close");
+// Font draw setup: adds the GS packet that sets up the font texture and blending.
 void font_packet_setup(u8* p, u8* q) asm("font_packet_setup");
 void font_packet_setup(u8* p, u8* q) {
     qwbuf_alloc(q, 8);

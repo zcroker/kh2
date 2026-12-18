@@ -196,6 +196,7 @@ struct Q { u32 v[4]; } __attribute__((aligned(16)));
 extern Q D_00341720[] asm("D_00341720");
 extern u32 kn_friend_party_chara[] asm("kn_friend_party_chara");
 void YS__OBJ__reset_pos(u8*, Q*) asm("YS__OBJ__reset_pos");
+// Ally reset: clears its target and puts it back at its start position for its slot.
 void func_00111d18(u8* p) asm("func_00111d18");
 void func_00111d18(u8* p) {
     ((FdObj*)p)->field_cd8 = 0;
@@ -575,6 +576,7 @@ u32 func_001058e8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001058e8
 u32 func_00112570(u32) asm("_Z13func_00112570j");
 u32 func_0016a070(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0016a070jjjjjjjj");
 u32 YS__SAVERAM_BATTLE__get_partram(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjjjjjj");
+// Returns the ally's battle save record for its part id.
 /*TARGET 00112570*/
 u32 func_00112570(u32 a0) asm("_Z13func_00112570j");
 u32 func_00112570(u32 a0) {
@@ -817,6 +819,7 @@ namespace n00112a58 {
 
 extern s32 friend_obj_list_count asm("friend_obj_list_count");
 extern s32 friend_obj_list[] asm("friend_obj_list");
+// Returns the ally list entry at an index (negative counts from the end); 0 if out of range.
 /*TARGET 00112a58*/
 s32 friend_obj_list_get(s32 a0) asm("friend_obj_list_get");
 s32 friend_obj_list_get(s32 a0) {
@@ -1014,6 +1017,7 @@ s32 kn__Friend__is_active_enemy_obj(u8* p) {
 namespace n00112d90 {
 u32 func_00190140(void) asm("func_00190140");
 u32 kn__Friend__is_active_enemy_obj(u32) asm("kn__Friend__is_active_enemy_obj");
+// Returns whether the ally's target is an enemy that can still be attacked.
 /*TARGET 00112d90*/
 u32 kn__Friend__is_active_enemy_target(u32* p) asm("kn__Friend__is_active_enemy_target");
 u32 kn__Friend__is_active_enemy_target(u32* p) {
@@ -1346,6 +1350,7 @@ namespace n001135b0 {
 struct E1135b0 { u8 v[16]; ~E1135b0() {} };
 extern E1135b0 D_003a99b0[2] asm("D_003a99b0");
 void kn__Friend__static_init_and_destroy(int a, int b) asm("_Z35kn__Friend__static_init_and_destroyii");
+// Destroys the 3 entries of the ally data array.
 void func_001135b0(void) asm("func_001135b0");
 void func_001135b0(void)
 {

@@ -77,6 +77,7 @@ void RectParamBase::setZ(u32 v) { reinterpret_cast<RectParamBaseLayout*>(this)->
 }  // namespace dk
 
 namespace k1 {
+// Stores the 16-bit width and height of a rectangle parameter.
 void func_0014b208(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2dk13RectParamBase14setWidthHeightEtt");
 void func_0014b208(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
@@ -103,6 +104,7 @@ void func_0014b248(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u8*)((u32)a0 + (19)) = (u8)v;
 }
 
+// Gets the X and Y of a rectangle parameter.
 void dk__RectParamBase__getXY(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__RectParamBase__getXY");
 void dk__RectParamBase__getXY(u32 a0, u32 a1, u32 a2, u32 a3) {  // copy_halfwords_8_10
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;

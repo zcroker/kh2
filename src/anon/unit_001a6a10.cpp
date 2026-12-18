@@ -161,6 +161,7 @@ void MENUFLAG_Reset(u32 n) {
     menuflag_bits[n >> 5] &= ~(1 << (n & 31));
 }
 
+// Returns whether the given menu flag bit is set.
 u32 MENUFLAG_Check(u32) asm("_ZN2YS8MENUFLAG5CheckEi");
 u32 MENUFLAG_Check(u32 n) {
     u32 idx = n >> 5;
@@ -193,6 +194,7 @@ void YS__TEST_LIBRETTO__ExecThread(u32 jobBuf, u32 a1, u32 a2, u32 a3) {
 }
 
 void f_job_poll(u32, u32) asm("_Z29YS__TEST_LIBRETTO__ExecThreadjjjj");
+// Starts a job with a buffer (allocated if needed) and its settings.
 void job_start_with_buffer(u32* p, u32 b, S20* src, u32 d, u32 e) asm("job_start_with_buffer");
 void job_start_with_buffer(u32* p, u32 b, S20* src, u32 d, u32 e) {
     if (!p[1]) p[1] = f_pool_alloc(p[0], e);

@@ -110,6 +110,7 @@ s32 func_0019baa8(u8*) asm("func_0019baa8");
 void func_001cc160(u8*, u32) asm("func_001cc160");
 void YS__PRIZEBOX__DropNmPresent(u8*, u32) asm("YS__PRIZEBOX__DropNmPresent");
 void YS__BTLOBJ___OVR_leave_req(u8*) asm("YS__BTLOBJ___OVR_leave_req");
+// Drops the enemy's prizes and present when it dies, unless it is a special case.
 void func_001b1e00(u8* o) asm("func_001b1e00");
 void func_001b1e00(u8* o) {
     if (func_0019baa8(o) == 0 && (((YsBtlObj*)o)->flags_7f8 & 4)) {
@@ -151,6 +152,7 @@ extern s32 D_00350f1c asm("D_00350f1c");
 extern u32 D_0032b91c asm("D_0032b91c");
 extern u32 D_01d48c44 asm("D_01d48c44");
 void YS__ITEMPIC__ReadImageThread(void) asm("YS__ITEMPIC__ReadImageThread");
+// Starts a task to load the item picture, unless it is none or already loaded.
 void YS__ITEMPIC__ReadImage(s32 id) asm("YS__ITEMPIC__ReadImage");
 void YS__ITEMPIC__ReadImage(s32 id) {
     if (id == -1 || id == D_00350f1c) return;
@@ -209,6 +211,7 @@ namespace n001b1ff0 {
 extern u32 D_00350f18 asm("D_00350f18");
 extern u32 D_01d44400 asm("D_01d44400");
 extern u8 ys_itempic_image_buf[] asm("ys_itempic_image_buf");
+// Returns the item picture image buffer and marks it used; null for no picture.
 u8* YS__ITEMPIC__GetImageData(s32 a) asm("YS__ITEMPIC__GetImageData");
 u8* YS__ITEMPIC__GetImageData(s32 a) {
     if (a == -1) return 0;
@@ -223,6 +226,7 @@ namespace n001b2028 {
 void YS__ITEMPIC__FreeImageData() asm("YS__ITEMPIC__FreeImageData");
 extern u32 D_00350f18 asm("D_00350f18");
 extern u32 D_01d44400 asm("D_01d44400");
+// Releases one use of the item picture image buffer; marks it free when no one uses it.
 void YS__ITEMPIC__FreeImageData() {
     u32 v = D_01d44400 - 1;
     if (((D_01d44400 = v), v) == 0) {
@@ -575,6 +579,7 @@ namespace n001b26e0 {
 struct L26e0 { u32 a, b; };
 extern L26e0 ys_path_buffer_list asm("ys_path_buffer_list");
 void YS__ITEMPIC__static_init_destruct(u32, u32, u32, u32) asm("_Z33YS__ITEMPIC__static_init_destructjjjj");
+// Static setup for item pictures: clears the path buffer list.
 void YS__ITEMPIC__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z33YS__ITEMPIC__static_init_destructjjjj");
 void YS__ITEMPIC__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

@@ -46,6 +46,7 @@ namespace n001ca910 {
 extern u8 ys_player asm("ys_player");
 void YS__OBJ__get_center_pos(...) asm("YS__OBJ__get_center_pos");
 void sound_create_se_at_pos(...) asm("sound_create_se_at_pos");
+// 100 Acre Wood prize: plays the prize sound effect at the player's position.
 void YS__PRIZEEFFECT_PO__play_se(u8* prizeEffectArg) asm("_Z27YS__PRIZEEFFECT_PO__play_sePh");
 void YS__PRIZEEFFECT_PO__play_se(u8* prizeEffectArg) {
     u8 tmp[16];
@@ -991,6 +992,8 @@ namespace n001cbc50 {
 u8* YS__SIZEBLOCK__alloc(u8*, s32, void*) asm("YS__SIZEBLOCK__alloc");
 void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8*, u8*, u32, u32, void*, u32) asm("YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO");
 void func_001cab08(void) asm("func_001cab08");
+// 100 Acre Wood prize: takes a block from the prize pool and creates a prize effect in it; null when the pool is
+// full.
 u8* YS__PRIZE_PO__appear(u8* p, u32 a, u32 b, u32 c) asm("YS__PRIZE_PO__appear");
 u8* YS__PRIZE_PO__appear(u8* p, u32 a, u32 b, u32 c) {
     YsPrizePoBlock* q = &((YsPrizePo*)p)->pool->block;

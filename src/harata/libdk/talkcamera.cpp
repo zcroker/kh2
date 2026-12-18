@@ -150,6 +150,7 @@ extern "C" void dk__TalkCamera__calcCamera(C159790* c)
 
 namespace dk {
 
+// Talk camera update: on its first frame works out the camera position and runs the camera collision.
 void TalkCamera::update(ObjCamera* cam) {
     if (dk_talk_camera_active == 1) {
         dk_talk_camera_active = 0;

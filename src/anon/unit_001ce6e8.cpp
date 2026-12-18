@@ -150,6 +150,7 @@ u32 YS__LIGHTCYCLE__LIGHTCYCLE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 // ---- 001ce8f0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001ce8f0 {
 u32 Tz__Mg2DTron__dtor(u32, u32, u32, u32) asm("_Z18Tz__Mg2DTron__dtorjjjj");
+// Light cycle destructor (base variant): runs the light cycle 2D minigame destructor on its part.
 u32 YS__LIGHTCYCLE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YS__LIGHTCYCLE__dtor_basejjjj");
 u32 YS__LIGHTCYCLE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -163,6 +164,7 @@ u32 YS__LIGHTCYCLE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001ce910 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001ce910 {
 u32 Tz__Mg2DTron__dtor(u32, u32, u32, u32) asm("_Z18Tz__Mg2DTron__dtorjjjj");
+// Light cycle destructor: runs the light cycle 2D minigame destructor on its embedded part.
 u32 YS__LIGHTCYCLE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__LIGHTCYCLE__dtorjjjj");
 u32 YS__LIGHTCYCLE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -303,6 +305,7 @@ namespace n001cec08 {
 u32 YS__LIGHTCYCLE__exec(u32, u32, u32, u32) asm("_Z20YS__LIGHTCYCLE__execjjjj");
 u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__LIGHTCYCLE__Execjjjj");
 extern u32 D_003521d0_g asm("ys_lightcycle_instance");
+// Runs the light cycle minigame update.
 u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r4 = D_003521d0_g;

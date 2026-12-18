@@ -159,6 +159,7 @@ void kn__ModelSKL__ctor(u32* p) {
 namespace n00120778 {
 u32 kn__Model__dtor_base(u32, u32, u32, u32) asm("_Z20kn__Model__dtor_basejjjj");
 extern u8 kn_model_skl_vtable asm("kn_model_skl_vtable");
+// Skeleton model destructor (base variant): restores its vtable and runs the model destructor.
 /*TARGET 00120778*/
 u32 kn__ModelSKL__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__ModelSKL__dtor_basejjjj");
 u32 kn__ModelSKL__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -175,6 +176,7 @@ u32 kn__ModelSKL__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001207a0 {
 u32 kn__Model__dtor_base(u32, u32, u32, u32) asm("_Z20kn__Model__dtor_basejjjj");
 extern u8 kn_model_skl_vtable asm("kn_model_skl_vtable");
+// Skeleton model destructor: restores its vtable and runs the model destructor.
 /*TARGET 001207a0*/
 u32 kn__ModelSKL__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18kn__ModelSKL__dtorjjjj");
 u32 kn__ModelSKL__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -580,6 +582,7 @@ namespace g001211e0 {
 struct H { u8 pad[28]; u32 n; };
 struct O { void* vt; H* h; };
 H* kn__ModelSKL__getShadowData(O*) asm("kn__ModelSKL__getShadowData");
+// Returns the number of skeleton parts, plus the shadow model parts if it has one.
 u32 func_001211e0(O* o) asm("func_001211e0");
 u32 func_001211e0(O* o) {
     H* a = o->h;

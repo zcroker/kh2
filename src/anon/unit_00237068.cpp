@@ -326,6 +326,7 @@ void YI__SPRITE__SetGroupH(YiSprite* o, s32 i, s32 j, s32 d) {
 // 002375e8 (was gap)
 namespace n002375e8 {
 struct T237 { u32 pad[2]; E237* ent; u16* idx; };
+// Moves a sprite entry to a new position, shifting its other corner by the same amount.
 void func_002375e8(T237* t, s32 i, s32 j, s32 x, s32 y) asm("func_002375e8");
 void func_002375e8(T237* t, s32 i, s32 j, s32 x, s32 y) {
     E237* e = &t->ent[t->idx[i * 2] + j];

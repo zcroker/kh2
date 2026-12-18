@@ -256,6 +256,7 @@ void TASK_MANAGER__destroy(void** p) {
 void* create_task(void* self, int a, int b, void* fn) asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 void func_001022c0_t(void*, void*, int, int, void*) asm("TASK__init");
 void func_00102528_t(void*, void*) asm("TASK_MANAGER__insertTask");
+// Creates a task of the given priority and type with the given function and adds it to the task manager.
 void* create_task(void* self, int a, int b, void* fn) {
     typedef void* (*AllocFn)(void*, int, void*);
     void* t = (**(AllocFn**)self)(self, 72, __builtin_return_address(0));
@@ -340,6 +341,7 @@ s32 TASK_MANAGER__countTasks(TASK_MANAGER* p) {
 // 0x102a38: is a task with this function in the list?
 struct Node38 { u32 key; u8 _4[52]; Node38* next; };
 struct List8 { u32 _0; u32 _4; Node38* head; };
+// Returns whether the task list holds a task with the given key.
 int TASK_MANAGER__hasTask(List8* list, u32 key) {  // list_contains_id
     Node38* n = 0;
     while ((n = !n ? list->head : n->next) != 0) {

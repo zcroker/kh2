@@ -152,6 +152,7 @@ void sa__EVENT__set_bin_seq_mission_effect(W291S22* s) {
     }
 }
 
+// Returns whether the event mission effect still exists.
 s32 event_mission_effect_is_alive(void) {
     s32 group = 0;
     while ((group = ryj__PAX__each_group(sa_event_mission_effect_pax, 0, group)) != 0) {
@@ -282,6 +283,7 @@ void sa__EVENT__vibTask(u8* task) {
     TASK__kill(task);
 }
 
+// Event vibration task cleanup: deletes its object if set.
 void sa__EVENT__vibTaskFinalizer(u8* task) {
     EvVObj* p = ((TASK*)task)->work_obj;
     if (p != 0) {
@@ -416,6 +418,7 @@ done:
     dk__MapColor__setFogFar(*s);
 }
 
+// Event black fog task cleanup: frees its work memory if set.
 void sa__EVENT__blackFogTaskFinalizer(u8* task) {
     void* p = ((TASK*)task)->work_p;
     if (p == 0) {

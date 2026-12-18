@@ -265,6 +265,7 @@ namespace n0013f2e0 {
 u8* getAllFade(void) asm("_ZN2dk10getAllFadeEv");
 void taskEnd(void*) asm("TASK__kill");
 void outFinal(void) asm("_ZN2dk10JumpEffect8outFinalEv");
+// Fade black jump effect: when the fade is done, ends the task and finishes the jump.
 void func_0013f2e0(void* t) asm("func_0013f2e0");
 void func_0013f2e0(void* t) {
     bool done = (s32)((DkFade*)getAllFade())->state == 4;
@@ -345,6 +346,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 void loadImage(u32) asm("_ZN2dk9loadImageEj");
 void TaskYield(...) asm("_ZN2Tz9TaskYieldEz");
 void SignalCall(void) asm("_ZN2Tz8DbgSMenu10SignalCallEv");
+// Jump effect in task: loads image 216 over two frames, then sends the signal.
 void jumpEffectIn_task(void*) asm("_ZN2dk14StopJumpEffect17jumpEffectIn_taskEP4TASK");
 void jumpEffectIn_task(void* task) {
     loadImage(216);
@@ -461,6 +463,7 @@ void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0013f608 from src/anon/batch_w22.cpp
 namespace n0013f608 {
 f32 func_0017ce10(f32) asm("func_0017ce10");
+// Object camera: sets its start angles from the current angles, wrapping the yaw.
 void dk__ObjCamera__initAngle(f32* p) asm("dk__ObjCamera__initAngle");
 void dk__ObjCamera__initAngle(f32* p) {
     f32 a = p[13];
@@ -482,6 +485,7 @@ struct QWord {
     }
 } __attribute__((aligned(16)));
 void dk__ObjCamera__initAngle(void*) asm("dk__ObjCamera__initAngle");
+// Object camera reset: resets its angles and copies its current vectors to the start and goal vectors.
 void dk__ObjCamera__resetVectors(QWord* p) asm("dk__ObjCamera__resetVectors");
 void dk__ObjCamera__resetVectors(QWord* p) {
     dk__ObjCamera__initAngle(p);
@@ -590,6 +594,7 @@ V13f6 vec_spring_damper_step(V13f6* pos, V13f6* anchor, V13f6* vel, f32 dt, f32 
 // ---- 0013f828 from src/anon/batch_w217.cpp
 namespace n0013f828 {
 u32* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
+// Object camera: copies the target object's position into the camera target.
 void dk__ObjCamera__setTargetFromObj(u32* t) asm("dk__ObjCamera__setTargetFromObj");
 void dk__ObjCamera__setTargetFromObj(u32* t) {
     u32* s0 = t + 32;

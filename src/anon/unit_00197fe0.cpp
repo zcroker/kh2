@@ -158,6 +158,7 @@ STDOBJ::STDOBJ(u32* objEntry, s32 a2, s32 a3) {
 extern "C" {
 void to_1b0250_field(u8* a0, u32 a1, u32 a2, u32 a3);
 
+// Standard object init: starts motion 0 if it has one, then runs the base object init.
 void YS__STDOBJ___OVR_initialize(u8* p) {
     u8* q = ((StdObj*)p)->motion;
     if (func_00180cd0(q) && func_001805a8(q, 0))
@@ -218,6 +219,7 @@ void YS__STDOBJ__call_se(u8* o, s32 id)
     sound_create_se_at_pos(id, YS__OBJ__get_pos(o));
 }
 
+// Standard object voice: requests a voice clip if the object has a voice.
 void YS__STDOBJ___OVR_voice(u8* self, u32 a1, u32 a2) {
     u32 p = ((StdObj*)self)->voice;
     if (p != 0) {
@@ -255,6 +257,7 @@ Obj198* obj_each_active(Obj198* p) {
     return p;
 }
 
+// Finds the camera data with the given 4-character name in the object's resources.
 s32 YS__STDOBJ__get_camera_data(u8* o, s8* b) {
     void* p = (void*)((StdObj*)o)->res.bar;
     u8* r;

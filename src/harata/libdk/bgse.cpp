@@ -191,6 +191,7 @@ void dk__BGSE__init(void) {
 
 void dk__BGSE__fieldExit(void) { dk_bgse_stop_current(); }
 
+// Clears the loaded sound bank ids.
 void dk__BGSE__resetBankIds(void) {
     dk_bgse_loaded_info.f10 = -1;
     dk_bgse_loaded_info.f8 = -1;

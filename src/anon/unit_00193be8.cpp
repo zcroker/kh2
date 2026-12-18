@@ -231,6 +231,7 @@ u32 YS__OBJ__texanm_set(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001940b8 from src/anon/batch_w21.cpp
 namespace n001940b8 {
 void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
+// Sets the object's fog colour and starts its fade.
 void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) asm("YS__OBJ__set_fog");
 void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) {                           
     p[1664] = a;
@@ -305,6 +306,7 @@ void YS__OBJ__set_tex_fade(W2368Obj* o, s32 i, f32 v) {
 // ---- 001942b8 from src/anon/batch_w64.cpp
 namespace n001942b8 {
 void ryj__EFFECT__set_color(u32, u8*) asm("ryj__EFFECT__set_color");
+// Applies the object's effect colour to each of its 16 effects.
 void obj_set_effect_colors(u8* p) asm("obj_set_effect_colors");
 void obj_set_effect_colors(u8* p) {
     for (s32 i = 0; i < 16; i++) {
@@ -366,6 +368,7 @@ static inline void setSub(Obj* p, s32 s) {
     case 2: p->f768 &= ~0x200; p->f768 |= 0x400; break;
     }
 }
+// Shows or hides an object's shadow and picks its shadow size from the shadow mode.
 void YS__OBJ__show_shadow(Obj* p, u32, u32, u32) asm("_Z20YS__OBJ__show_shadowjjjj");
 void YS__OBJ__show_shadow(Obj* p, u32, u32, u32) {
     switch (p->mode) {
@@ -381,6 +384,7 @@ namespace n001945a0 {
 u8* YS__PARTS_COLOR__get_work(u8*, s32) asm("YS__PARTS_COLOR__get_work");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 struct Col1945 { u8 r, g, b, a; };
+// Sets the colour of an object's model parts and starts the colour fade.
 void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) asm("YS__OBJ__set_parts_color");
 void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) {
     u8* r = YS__PARTS_COLOR__get_work(a + 2272, b);

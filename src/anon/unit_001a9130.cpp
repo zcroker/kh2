@@ -46,6 +46,7 @@ u32 ys_area_bgm_get(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001a9140 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001a9140 {
 extern u8 save_data asm("save_data");
+// Stores a value in the save data at the given index (probably a 1-based save slot).
 void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a9140");
 void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
@@ -88,6 +89,7 @@ void func_001a9190(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // 001a91c8 (from src/anon/auto200_999.cpp, YS::SAVEFLAG::Check)
 namespace n001a91c8 {
 extern u8 saveflag_bits asm("saveflag_bits");
+// Returns whether the given story save flag bit is set.
 u32 SAVEFLAG_Check(u32 a0) asm("_ZN2YS8SAVEFLAG5CheckEj");
 u32 SAVEFLAG_Check(u32 a0) {
     u32 idx = a0 >> 5;
@@ -101,6 +103,7 @@ u32 SAVEFLAG_Check(u32 a0) {
 
 // 001a91f8 (from src/anon/batch_w2.cpp)
 namespace n001a91f8 {
+// Clears an object data record (id -1, rest zeroed).
 void YS__OBJDATA__clear(s32* p) asm("YS__OBJDATA__clear");
 void YS__OBJDATA__clear(s32* p) {
     p[0] = -1;
@@ -1013,6 +1016,7 @@ u32 YS__MESSAGEDRAW__set_line_space(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001aa6f0 (from src/anon/auto200_999.cpp)
 namespace n001aa6f0 {
+// Scales the alpha of a text colour by the message's fade alpha, capped at 255.
 u32 YS__MESSAGEDRAW__AlignDrawPos(u32 a0, u32 a1) asm("YS__MESSAGEDRAW__AlignDrawPos");
 u32 YS__MESSAGEDRAW__AlignDrawPos(u32 a0, u32 a1) {
     u32 alpha = ((a1 >> 24) * ((U1a9MessageDraw*)a0)->alpha) >> 7;
@@ -1112,6 +1116,7 @@ u8 font_packet_make_italic(u32* p, u32 a, u32 b, u32 c, u32 d) {
 namespace n001aa8f0 {
 struct NoTail { ~NoTail() {} };
 void font_put_glyph(u32, u8*, u32, u32, u32, u32, u32, f32, f32) asm("font_put_glyph");
+// Puts one glyph into the font packet.
 void font_packet_put_glyph(u8* p, u32 a1, u32 a2, u32 a3, u32 a4) asm("font_packet_put_glyph");
 void font_packet_put_glyph(u8* p, u32 a1, u32 a2, u32 a3, u32 a4)
 {

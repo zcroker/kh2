@@ -470,6 +470,7 @@ struct PoolI {
     PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
+// Sets Mickey's player parameters, turning degrees into radians.
 void YS__NMPLAYER__set_param(u8* p, f32 a, f32 b, f32 c, f32 d) asm("YS__NMPLAYER__set_param");
 void YS__NMPLAYER__set_param(u8* p, f32 a, f32 b, f32 c, f32 d) {
     U1CF_NM(p)->param[0] = a * 0.017453292f;
@@ -704,6 +705,7 @@ void func_00198860(u8*, u32) asm("func_00198860");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
 void YS__STDOBJ__start_camera(u8*, void*, u8*) asm("YS__STDOBJ__start_camera");
+// Mickey as player init: runs the player init and starts his first motion (191).
 void YS__OBJ__VTABLE_MICKEY__initialize(u8* p) asm("YS__OBJ__VTABLE_MICKEY__initialize");
 void YS__OBJ__VTABLE_MICKEY__initialize(u8* p) {
     func_001780d8(p);
@@ -781,6 +783,7 @@ void YS__MICKEY__Start(void) {
 // ---- 001d01e0 from src/anon/tiny_jal_wrappers.cpp
 namespace n001d01e0 {
 u32 get_data_1c7cc10(u32, u32, u32, u32) asm("_Z16get_data_1c7cc10jjjj");
+// Returns a 16-bit value from the Mickey data block (probably).
 u32 func_001d01e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d01e0jjjj");
 u32 func_001d01e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;

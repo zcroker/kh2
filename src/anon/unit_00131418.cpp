@@ -149,6 +149,7 @@ namespace n00131720 {
 // set_vtbl_347940
 u32 kn__Motion__dtor_base(u32, u32, u32, u32) asm("_Z21kn__Motion__dtor_basejjjj");
 extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
+// Raw motion destructor (base variant): restores its vtable and runs the motion destructor.
 /*TARGET 00131720*/
 u32 kn__MotionRAW__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24kn__MotionRAW__dtor_basejjjj");
 u32 kn__MotionRAW__dtor_base(u32 vObjArg, u32 a1, u32 a2, u32 a3) {
@@ -166,6 +167,7 @@ namespace n00131748 {
 // set_vtbl_347940
 u32 kn__Motion__dtor_base(u32, u32, u32, u32) asm("_Z21kn__Motion__dtor_basejjjj");
 extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
+// Raw motion destructor: restores its vtable and runs the motion destructor.
 /*TARGET 00131748*/
 u32 kn__MotionRAW__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__MotionRAW__dtorjjjj");
 u32 kn__MotionRAW__dtor(u32 vObjArg, u32 a1, u32 a2, u32 a3) {
@@ -621,6 +623,7 @@ s32 kn__Chunk__isChunkData(void*) asm("kn__Chunk__isChunkData");
 u32 kn__Chunk__getTag(void*) asm("kn__Chunk__getTag");
 // read_u32_be
 void* kn__Chunk__getNext(void*) asm("kn__Chunk__getNext");
+// Walks the chunk list for the first chunk with the given tag; stops at the end tag.
 /*TARGET 00132180*/
 void* kn__Chunk__searchChunkData(void* p, u32 tag) asm("kn__Chunk__searchChunkData");
 void* kn__Chunk__searchChunkData(void* p, u32 tag) {
@@ -922,6 +925,7 @@ namespace n00132540 {
 // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork__dtor_basejjjj");
 extern u8 kn_tex_anm_work_vtable asm("kn_tex_anm_work_vtable");
+// Texture animation work destructor (base variant): restores its vtable and runs the animation work destructor.
 /*TARGET 00132540*/
 u32 kn__TEXAnmWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25kn__TEXAnmWork__dtor_basejjjj");
 u32 kn__TEXAnmWork__dtor_base(u32 animationWorkArg, u32 a1, u32 a2, u32 a3) {
@@ -939,6 +943,7 @@ namespace n00132568 {
 // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork__dtor_basejjjj");
 extern u8 kn_tex_anm_work_vtable asm("kn_tex_anm_work_vtable");
+// Texture animation work destructor: restores its vtable and runs the animation work destructor.
 /*TARGET 00132568*/
 u32 kn__TEXAnmWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__TEXAnmWork__dtorjjjj");
 u32 kn__TEXAnmWork__dtor(u32 animationWorkArg, u32 a1, u32 a2, u32 a3) {
@@ -1069,6 +1074,7 @@ struct O;
 H* kn__TEXAnmWork__getChunkData(O*) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(O*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
 void kn__TEXAnmWork__setCurrentSequence(O*, u8*) asm("kn__TEXAnmWork__setCurrentSequence");
+// Texture animation: switches to the sequence with the given id, if found.
 void func_001327b0(O* o, u32 m, u32 id) asm("func_001327b0");
 void func_001327b0(O* o, u32 m, u32 id) {
     H* h = kn__TEXAnmWork__getChunkData(o);
@@ -1443,6 +1449,7 @@ void kn__TEXAnmWork__setDefaultSequence(u8* p, u32 id) {
 namespace n00132f38 {
 u8* kn__TEXAnmWork__getChunkData(u8*) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(u8*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
+// Texture animation: goes back to its default sequence if it has one.
 /*TARGET 00132f38*/
 void kn__TEXAnmWork__resetDefaultSequence(u8* a0) asm("kn__TEXAnmWork__resetDefaultSequence");
 void kn__TEXAnmWork__resetDefaultSequence(u8* texAnmWork) {
@@ -1550,6 +1557,7 @@ namespace n001331d8 {
 // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork__dtor_basejjjj");
 extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
+// UV scroll work destructor (base variant): restores its vtable and runs the animation work destructor.
 /*TARGET 001331d8*/
 u32 kn__UVScrollWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27kn__UVScrollWork__dtor_basejjjj");
 u32 kn__UVScrollWork__dtor_base(u32 animationWorkArg, u32 a1, u32 a2, u32 a3) {
@@ -1567,6 +1575,7 @@ namespace n00133200 {
 // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork__dtor_basejjjj");
 extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
+// UV scroll work destructor: restores its vtable and runs the animation work destructor.
 /*TARGET 00133200*/
 u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__UVScrollWork__dtorjjjj");
 u32 kn__UVScrollWork__dtor(u32 vObjArg, u32 a1, u32 a2, u32 a3) {
@@ -1600,6 +1609,7 @@ void kn__UVScrollWork__dtor_delete(void** p) {
 namespace n00133260 {
 struct O;
 u32* kn__UVScrollWork__getChunkData(O*) asm("kn__UVScrollWork__getChunkData");
+// UV scroll: returns whether the scroll flags masked by m equal v (only for kind 2).
 s32 func_00133260(O* o, s32 k, u32 m, u32 v) asm("func_00133260");
 s32 func_00133260(O* o, s32 k, u32 m, u32 v) {
     u32* p = kn__UVScrollWork__getChunkData(o);
@@ -1850,6 +1860,7 @@ void kn__Vif1PacketBuffer__saveCurrent(u32 vif1PacketBufferArg, u32 a1, u32 a2, 
 
 // 001336e8 (was src/anon/tiny_leaf.cpp)
 namespace n001336e8 {
+// Restores the current write position of the VIF1 packet buffer.
 /*TARGET 001336e8*/
 void kn__Vif1PacketBuffer__restoreCurrent(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36kn__Vif1PacketBuffer__restoreCurrentjjjj");
 void kn__Vif1PacketBuffer__restoreCurrent(u32 vif1PacketBufferArg, u32 a1, u32 a2, u32 a3) {
@@ -1883,6 +1894,7 @@ namespace n00133720 {
 u32 vif1_packet_buffer_get_current(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z30vif1_packet_buffer_get_currentjjjjjjjj");
 u32 kn__Vif1PacketBuffer__getCurrent(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z32kn__Vif1PacketBuffer__getCurrentjjjjjjjj");
 u32 kn__Vif1PacketBuffer__getUsedSize(u32) asm("_Z33kn__Vif1PacketBuffer__getUsedSizej");
+// Returns how much of the VIF1 packet buffer is used.
 /*TARGET 00133720*/
 u32 kn__Vif1PacketBuffer__getUsedSize(u32 a0) asm("_Z33kn__Vif1PacketBuffer__getUsedSizej");
 u32 kn__Vif1PacketBuffer__getUsedSize(u32 a0) {
@@ -2181,6 +2193,7 @@ void kn__Vif1PacketBuffer__closeGsRegisterPacket(u32 a0, u32 a1, u32, u32) {
 
 // 00133b78 (was src/anon/tiny_leaf.cpp)
 namespace n00133b78 {
+// Restores the top of the VIF1 packet buffer.
 /*TARGET 00133b78*/
 void kn__Vif1PacketBuffer__restoreTop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Vif1PacketBuffer__restoreTopjjjj");
 void kn__Vif1PacketBuffer__restoreTop(u32 vif1PacketBufferArg, u32 a1, u32 a2, u32 a3) {

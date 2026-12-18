@@ -24,6 +24,7 @@
 // ---- 001c2b58 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001c2b58 {
 extern u8 D_0032fc87 asm("D_0032fc87");
+// Returns the address of an entry in a byte table (base plus index).
 u32 func_001c2b58(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c2b58jjjj");
 u32 func_001c2b58(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -57,6 +58,7 @@ void YS__HITMARK__Init(void) {
 namespace n001c2ba8 {
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
 extern u32 D_01d49530[] asm("D_01d49530");
+// Hit marks: forgets each of the 8 hit mark effects that has finished.
 void YS__HITMARK__Exec(void) asm("YS__HITMARK__Exec");
 void YS__HITMARK__Exec(void) {
     u32* p = D_01d49530;
@@ -72,6 +74,7 @@ namespace n001c2c00 {
 extern void* D_01d49530[8] asm("D_01d49530");
 extern s32 D_01d49550 asm("D_01d49550");
 void func_001dc978(void*, f32) asm("func_001dc978");
+// Adds a hit mark effect to the 8-entry ring, fading out the one it replaces.
 void YS__HITMARK__Add(void* x) asm("YS__HITMARK__Add");
 void YS__HITMARK__Add(void* x) {
     void* o = D_01d49530[D_01d49550];
@@ -98,6 +101,7 @@ void YS__OBJTYPE23__ctor_base(u8* p) {
 namespace n001c2ce8 {
 void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00351468[] asm("D_00351468");
+// Enemy type 23 constructor: builds the enemy base, sets its vtable and its flags.
 void YS__OBJTYPE23__ctor(u8* p) asm("YS__OBJTYPE23__ctor");
 void YS__OBJTYPE23__ctor(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
@@ -193,6 +197,7 @@ static inline CEnt* FindC(u32 id) {
         if (p->id == id) return p;
     return 0;
 }
+// Applies every player parameter entry with the given id.
 void YS__PLAYERPARAM__apply_all(u32, u32, u32, u32) asm("_Z26YS__PLAYERPARAM__apply_alljjjj");
 void YS__PLAYERPARAM__apply_all(u32 id, u32, u32, u32) {
     CEnt* p = FindC(id);

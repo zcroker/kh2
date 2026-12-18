@@ -96,6 +96,7 @@ void kn__Vif1__reset(void) {
 
 // 00133e50 (was src/anon/auto80_199_queue.cpp)
 namespace n00133e50 {
+// Adds the end packet to the VIF1 packet buffer and sends it.
 /*TARGET 00133e50*/
 void kn_vif1_add_end_packet(void) asm("_Z22kn_vif1_add_end_packetv");
 void kn_vif1_add_end_packet(void) {

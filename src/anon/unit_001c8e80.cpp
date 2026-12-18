@@ -30,6 +30,7 @@ void sys_table_set_darkness(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c8e90 {
 extern u8  D_0032fcc9 asm("D_0032fcc9");
 void YS__DARKNESS__Set(...) asm("YS__DARKNESS__Set");
+// Applies the darkness setting from the area data, if it has one.
 void YS__DARKNESS__Init() asm("_Z18YS__DARKNESS__Initv");
 void YS__DARKNESS__Init() {
     u8 t6 = D_0032fcc9;

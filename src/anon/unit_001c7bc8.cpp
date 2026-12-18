@@ -59,6 +59,7 @@ void YS__PRIZE_MU__dtor_base(void* p)
     func_001a4e30(p);
 }
 
+// Prize spawner destructor: clears the instance pointer and runs the base destructor.
 void YS__PRIZE_MU__dtor(void* p)
 {
     struct NoTail { ~NoTail() {} } nt;

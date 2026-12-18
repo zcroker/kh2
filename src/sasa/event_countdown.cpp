@@ -98,6 +98,7 @@ void sa__COUNTDOWN__end_event_task(u32 a) {
     TASK__kill(a);
 }
 
+// Countdown end: when the countdown finished, queues the end-event task and deletes the countdown object.
 void func_0022be58(u8* self) {
     if (self[864] == 1) {
         func_00102c18(1, 24989, (void*)sa__COUNTDOWN__end_event_task);

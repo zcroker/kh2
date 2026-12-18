@@ -106,6 +106,7 @@ void dk__Monochrome__setEffectCommonRead(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0013a9f8 {
 u32 func_0013a9d0(...) asm("func_0013a9d0");
 extern u8 D_00347ffd asm("D_00347ffd");
+// Returns whether there is a monochrome request (clearing it) or monochrome is on.
 u32 monochrome_take_request_or_is_on(void) asm("monochrome_take_request_or_is_on");
 u32 monochrome_take_request_or_is_on(void) {
     if (D_00347ffd == (u8)1u) {
@@ -120,6 +121,7 @@ u32 monochrome_take_request_or_is_on(void) {
 namespace n0013aa38 {
 extern s32 dk_monochrome_mode asm("dk_monochrome_mode");
 void ryj__EFFECT__Monochrome(s32) asm("ryj__EFFECT__Monochrome");
+// Sets the monochrome mode and tells the effects; returns the old mode.
 s32 dk__Monochrome__setType(s32 a) asm("dk__Monochrome__setType");
 s32 dk__Monochrome__setType(s32 a) {
     s32 old = dk_monochrome_mode;
@@ -587,6 +589,7 @@ namespace n0013b2f8 {
 u32 dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("dk__COMMAND_DRAW__on");
 u32 command_draw_global_on(u32 a0, u32 a1, u32 a2, u32 a3) asm("command_draw_global_on");
 extern u32 dk_command_draw_instance asm("dk_command_draw_instance");
+// Turns the battle command menu on.
 u32 command_draw_global_on(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
@@ -601,6 +604,7 @@ namespace n0013b320 {
 u32 dk__COMMAND_DRAW__off(u32, u32, u32, u32) asm("dk__COMMAND_DRAW__off");
 u32 command_draw_global_off(u32 a0, u32 a1, u32 a2, u32 a3) asm("command_draw_global_off");
 extern u32 dk_command_draw_instance asm("dk_command_draw_instance");
+// Turns the battle command menu off.
 u32 command_draw_global_off(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r2 = dk__COMMAND_DRAW__off(r4, r5, r6, r7);
@@ -699,6 +703,7 @@ namespace n0013b508 {
 u32 dk__Obj2D__hideGroup(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__Obj2D__hideGroup");
 u32 dk__Obj2D__setPauseGroup(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__Obj2D__setPauseGroup");
 u32 dk__COMMAND_DRAW__off(void) asm("dk__COMMAND_DRAW__off");
+// Hides and pauses the battle command menu sprite groups.
 u32 dk__COMMAND_DRAW__off(void) asm("dk__COMMAND_DRAW__off");
 u32 dk__COMMAND_DRAW__off(void) {
     ((u32(*)(u32))dk__Obj2D__hideGroup)(2);
@@ -714,6 +719,7 @@ u32 dk__Obj2D__leaveGroup(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__Obj2D
 u32 dk__Obj2D__destroyLoopExec(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__Obj2D__destroyLoopExec");
 u32 obj2d_push_manager0_if_menu(u32, u32, u32, u32, u32, u32, u32, u32) asm("obj2d_push_manager0_if_menu");
 u32 obj2d_pop_manager_if_menu(u32, u32, u32, u32, u32, u32, u32, u32) asm("obj2d_pop_manager_if_menu");
+// Removes all battle command menu sprites from their groups and stops their loops.
 u32 dk__COMMAND_DRAW__leaveAll(void) asm("dk__COMMAND_DRAW__leaveAll");
 u32 dk__COMMAND_DRAW__leaveAll(void) {
     ((u32(*)())obj2d_push_manager0_if_menu)();
@@ -729,6 +735,7 @@ namespace n0013b570 {
 u32 func_00103b38(...) asm("func_00103b38");
 u32 dk__Obj2D__selectManager(...) asm("dk__Obj2D__selectManager");
 u32 dk__Obj2D__pushManager(...) asm("dk__Obj2D__pushManager");
+// In a menu, saves the 2D object manager and switches to manager 0.
 void obj2d_push_manager0_if_menu(void) asm("obj2d_push_manager0_if_menu");
 void obj2d_push_manager0_if_menu(void) {
     if (func_00103b38() != 0u) {
@@ -930,6 +937,7 @@ u32 table_by_arg_flags(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
 // 0013b9e0 (from src/anon/batch_w36.cpp)
 namespace n0013b9e0 {
 s32 obj_state_is_5(u8*, s32) asm("obj_state_is_5");
+// Returns whether the command menu switched between menus 0 and 6.
 s32 dk__COMMAND_DRAW__isMenuSwap0And6(u8* p, s32 b) asm("dk__COMMAND_DRAW__isMenuSwap0And6");
 s32 dk__COMMAND_DRAW__isMenuSwap0And6(u8* p, s32 b) {
     if (obj_state_is_5(p, b)) return 0;
@@ -1241,6 +1249,7 @@ void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s
 
 // 0013c688 (from src/anon/tiny_leaf.cpp)
 namespace n0013c688 {
+// Returns the value at offset 0x24 of the player command data.
 u32 dk__COMMAND_DRAW__getPlayerCmdA24Value(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__COMMAND_DRAW__getPlayerCmdA24Value");
 u32 dk__COMMAND_DRAW__getPlayerCmdA24Value(u32 commandDrawArg, u32 a1, u32 a2, u32 a3) {
     u32 commandDraw = commandDrawArg, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
@@ -1287,6 +1296,7 @@ u32 command_draw_global_has_sub(void) {
 namespace n0013c6e8 {
 u32 dk__COMMAND_DRAW__getPlayerCmdA24Value(...) asm("dk__COMMAND_DRAW__getPlayerCmdA24Value");
 extern u8 dk_command_draw_instance asm("dk_command_draw_instance");
+// Returns the command menu's player command value, or 0 if there is no command menu.
 u32 command_draw_global_get_cmd_a24(void) asm("command_draw_global_get_cmd_a24");
 u32 command_draw_global_get_cmd_a24(void) {
     u32 r14 = *(u32*)&dk_command_draw_instance;
@@ -1370,6 +1380,7 @@ u32 dk__COMMAND_DRAW__isFfClear(u32 commandDrawArg, u32 a1, u32 a2, u32 a3) {
 
 // 0013c888 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013c888 {
+// Returns whether the command menu mode changed (by flag or by value), clearing the flag.
 u32 dk__COMMAND_DRAW__isModeChanged(u32 a0, u32 a1) asm("dk__COMMAND_DRAW__isModeChanged");
 u32 dk__COMMAND_DRAW__isModeChanged(u32 commandDraw, u32 a1) {
     if (((DkCommandDraw*)commandDraw)->mode_changed == (u8)1u) {
@@ -1408,6 +1419,7 @@ u32 COMMAND_DRAW::isInsertSkipCommand() {
 // 0013c900 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013c900 {
 void dk__COMMAND_DRAW__releaseRows(...) asm("dk__COMMAND_DRAW__releaseRows");
+// Releases the command menu rows of a page if its command count changed.
 void dk__COMMAND_DRAW__releaseRowsIfCountChanged(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__COMMAND_DRAW__releaseRowsIfCountChanged");
 void dk__COMMAND_DRAW__releaseRowsIfCountChanged(u32 commandDraw, u32 a1, u32 cmdMenu, u32 a3) {
     u32 count = ((CmdMenu*)cmdMenu)->count;
@@ -1472,6 +1484,7 @@ void dk__COMMAND_DRAW__update(P* p)
 
 // 0013cb08 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013cb08 {
+// Returns whether the battle command menu's top menu is menu 14.
 u32 dk_command_draw_top_menu_is_14(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk_command_draw_top_menu_is_14");
 u32 dk_command_draw_top_menu_is_14(u32 commandDraw, u32 a1, u32 a2, u32 a3) {
     u32 cmdDrawPlayerCmd = (u32)((DkCommandDraw*)commandDraw)->player_cmd;
@@ -1836,6 +1849,7 @@ void dk__COMMAND_DRAW__drawBG(u8* p)
 
 // 0013d498
 namespace dk {
+// Returns whether the battle command menu shows a special command top menu; 0 if there is no command menu.
 u32 COMMAND_DRAW::isSpecialCommand() {
     u32 t6 = *(u32*)&dk_command_draw_instance;
     u32 ret = 0u;
@@ -1970,6 +1984,7 @@ void dk__COMMAND_DRAW__resetSpecialCommandImage(void) asm("dk__COMMAND_DRAW__res
 void dk__COMMAND_DRAW__clearSlots(void*) asm("dk__COMMAND_DRAW__clearSlots");
 void dk__COMMAND_DRAW__setBGskip(void) asm("dk__COMMAND_DRAW__setBGskip");
 void TASK__kill(u32) asm("TASK__kill");
+// Clears the command image: resets the special command picture and all command slots.
 void dk__COMMAND_DRAW__resetCommandImageTask(u32 a) asm("dk__COMMAND_DRAW__resetCommandImageTask");
 void dk__COMMAND_DRAW__resetCommandImageTask(u32 a) {
     dk__COMMAND_DRAW__resetSpecialCommandImage();
@@ -2119,6 +2134,7 @@ extern VObj0* D_003485f4 asm("D_003485f4");
 extern VObj0* dk_gauge_draw_friend1 asm("dk_gauge_draw_friend1");
 extern VObj0* D_003485ec asm("D_003485ec");
 extern VObj0* D_003485e8 asm("D_003485e8");
+// Deletes all HUD gauge objects (player, allies, enemy) that exist.
 void dk_gauge_draw_destroy_all(void) asm("_Z25dk_gauge_draw_destroy_allv");
 void dk_gauge_draw_destroy_all(void) {
     if (D_003485f8) { D_003485f8->vt[4](D_003485f8); D_003485f8 = 0; }
@@ -2134,6 +2150,7 @@ namespace n0013dab0 {
 u32 dk__GAUGE_DRAW__on(u32, u32, u32, u32) asm("dk__GAUGE_DRAW__on");
 u32 gauge_draw_on_set_flag(u32 a0, u32 a1, u32 a2, u32 a3) asm("gauge_draw_on_set_flag");
 extern u8 D_003485fc asm("D_003485fc");
+// Turns the HUD gauges on.
 u32 gauge_draw_on_set_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
@@ -2147,6 +2164,7 @@ namespace n0013dad0 {
 u32 dk__GAUGE_DRAW__off(u32, u32, u32, u32) asm("dk__GAUGE_DRAW__off");
 u32 dk__GAUGE_DRAW__drawEnd(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_DRAW__drawEnd");
 extern u8 D_003485fc asm("D_003485fc");
+// HUD gauge draw end: turns the gauges off and clears their shown flag.
 u32 dk__GAUGE_DRAW__drawEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r2 = dk__GAUGE_DRAW__off(r4, r5, r6, r7);
@@ -2223,6 +2241,7 @@ void dk__GAUGE__clearObjs(u32 gaugeSlots) {
 
 // 0013dc08 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013dc08 {
+// Returns the index of an object in the 3-slot gauge list, or -1.
 u32 dk__GAUGE__findObjIndex(u32 a0, u32 a1) asm("dk__GAUGE__findObjIndex");
 u32 dk__GAUGE__findObjIndex(u32 a0, u32 a1) {                       
     for (s32 i = 0; i < 3; i++) {

@@ -587,6 +587,7 @@ void func_001fbf68(void) {}
 // 001fbf70 (was gap)
 namespace n001fbf70 {
 struct V { f32 x, y; u8* p; };
+// Particle step: when the id matches, stores the two values and the target in the work data.
 void func_001fbf70(u8* a0, In* in, u8* t) asm("func_001fbf70");
 void func_001fbf70(u8* a0, In* in, u8* t) {
     if (((PppPObj*)a0)->id != in->id) return;
@@ -663,6 +664,7 @@ void func_001fc150(void) {}
 // 001fc158 (was gap)
 namespace n001fc158 {
 struct In { s32 id; f32 a; };
+// Particle step: when the id matches, points the work data at its target and stores the settings.
 void func_001fc158(u8* a0, In* in, u8* t) asm("func_001fc158");
 void func_001fc158(u8* a0, In* in, u8* t) {
     if (((PppPObj*)a0)->id != in->id) return;
@@ -816,6 +818,7 @@ void func_001fc530(u8* a0, u8* t) {
 // 001fc558 (was gap)
 namespace n001fc558 {
 struct In { s32 id; f32 a, b, c; };
+// Particle step: when the id matches, stores the three values in the work data.
 void func_001fc558(u8* pppPObj, In* in, PppCmd* t) asm("func_001fc558");
 void func_001fc558(u8* pppPObj, In* in, PppCmd* t) {
     if (((PppPObj*)pppPObj)->id != in->id) return;

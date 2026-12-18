@@ -605,6 +605,7 @@ void ke_osc_set_init(U6_OscSet* s, u32 a, u32 seed) {
 namespace n0021fa10 {
 void KeLnsClm_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsClm_Initjjjjjjjj");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
+// Line effect (KeLnsClm) init: sets the default head and clears its fields.
 /*TARGET 0021fa10*/
 void KeLnsClm_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsClm_Initjjjjjjjj");
 void KeLnsClm_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -677,6 +678,7 @@ void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) {
 namespace n0021fbc0 {
 void KeLnsArnd_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z14KeLnsArnd_Initjjjjjjjj");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
+// Line effect (KeLnsArnd) init: sets the default head and clears its fields.
 /*TARGET 0021fbc0*/
 void KeLnsArnd_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z14KeLnsArnd_Initjjjjjjjj");
 void KeLnsArnd_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -795,6 +797,7 @@ u32 KeLnsCrn_SetShp(u32 keLnsHead, u32 a1, u32 a2, u32 a3) {
 namespace n0021fe28 {
 void KeLnsCrn_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsCrn_Initjjjjjjjj");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
+// Line effect (KeLnsCrn) init: sets the default head and clears its fields.
 /*TARGET 0021fe28*/
 void KeLnsCrn_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsCrn_Initjjjjjjjj");
 void KeLnsCrn_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -884,6 +887,7 @@ void KeLnsFls_Draw(DrawArg* a, u32 id) {
 namespace n00220070 {
 void KeLnsFls_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsFls_Initjjjjjjjj");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
+// Line effect (KeLnsFls) init: sets the default head and clears its fields.
 /*TARGET 00220070*/
 void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsFls_Initjjjjjjjj");
 void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

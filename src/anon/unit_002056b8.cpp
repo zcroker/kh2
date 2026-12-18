@@ -50,6 +50,7 @@ void func_002056b8(u8* base, PppCmd* c) {
 namespace n00205718 {
 void pppFree(u32, u32) asm("pppFree");
 extern u32 ppp_data_header asm("ppp_data_header");
+// Particle teardown: frees the megabirth effect's buffers.
 /*TARGET 00205718*/
 void pppRyjMegaBirthDes(u8* a0, PppCmd* a1) asm("pppRyjMegaBirthDes");
 void pppRyjMegaBirthDes(u8* a0, PppCmd* a1) {

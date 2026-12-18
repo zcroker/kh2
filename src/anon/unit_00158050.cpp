@@ -150,6 +150,7 @@ void func_001581f8(u32 gaugePartyLayout) {
     s0->hp_status = 0;
 }
 
+// Returns whether the ally's MP drive state changed since the last check, storing the new state.
 u32 checkMpDrawTrigger(DkGaugePartyLayout* p) asm("_ZN2dk11GAUGE_PARTY18checkMpDrawTriggerEv");
 u32 checkMpDrawTrigger(DkGaugePartyLayout* p) {
     DkGaugePartyLayout* g = p;

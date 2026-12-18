@@ -86,6 +86,7 @@ namespace n0020ea70 {
 // Store two byte arguments as floats into D_00359110 (+8, +12).
 struct S359110 { u32 pad[2]; f32 x; f32 y; };
 extern S359110 D_00359110 asm("D_00359110");
+// Sets the particle fog clamp values.
 /*TARGET 0020ea70*/
 void ppp_fog_set_clamp(u32 a0, u32 a1, u32, u32) asm("_Z17ppp_fog_set_clampjjjj");
 void ppp_fog_set_clamp(u32 a0, u32 a1, u32, u32) {
@@ -126,6 +127,7 @@ extern u32 D_00359810 asm("D_00359810");
 extern u32 ppp_work_stack asm("ppp_work_stack");
 extern u32 D_00359808 asm("D_00359808");
 extern u32 ppp_work_stack_depth asm("ppp_work_stack_depth");
+// Resets the scratchpad work stack allocator.
 /*TARGET 0020eac0*/
 void spr_alloc_reset(void) asm("spr_alloc_reset");
 void spr_alloc_reset(void) {

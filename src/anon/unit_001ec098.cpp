@@ -693,6 +693,7 @@ void pppRandDownFV(PppPObj* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
 
 // 001ed638 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001ed638 {
+// Particle random step: scales an integer value and returns the change.
 /*TARGET 001ed638*/
 s32 ppp_rand_iv_scale(s32 a0, f32 a1) asm("_Z17ppp_rand_iv_scaleif");
 s32 ppp_rand_iv_scale(s32 a0, f32 a1) {  // int_float_mul_sub
@@ -840,6 +841,7 @@ void pppRandDownIV(PppPObj* obj, P1_w1568_ed990* p, P2_w1568_ed990* q)
 
 // 001edb18 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001edb18 {
+// Particle random step: scales a signed byte value and returns the change.
 /*TARGET 001edb18*/
 s8 ppp_rand_cv_scale(s8 a0, f32 a1) asm("_Z17ppp_rand_cv_scaleaf");
 s8 ppp_rand_cv_scale(s8 a0, f32 a1) {  // fix8_mul_e
@@ -1273,6 +1275,7 @@ static inline f32 VRand(void)
     asm volatile("addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvitof0.x $vf2, $vf2\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(u) : : "$8");
     return u;
 }
+// Particle random step: returns a random value, averaged with a second one if asked.
 /*TARGET 001ee7a8*/
 f32 ppp_srand_up_fv_vrand2(u8 two) asm("ppp_srand_up_fv_vrand2");
 f32 ppp_srand_up_fv_vrand2(u8 two)
@@ -1332,6 +1335,7 @@ static inline f32 VRand(void)
     asm volatile("addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvitof0.x $vf2, $vf2\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(u) : : "$8");
     return u;
 }
+// Particle random step: returns a negative random value, averaged with a second one if asked.
 /*TARGET 001ee988*/
 f32 ppp_srand_down_fv_vrand2(u8 two) asm("ppp_srand_down_fv_vrand2");
 f32 ppp_srand_down_fv_vrand2(u8 two)
@@ -1555,6 +1559,7 @@ static inline f32 rnd01(void) {
                  : "=r"(r) : : "$8");
     return r;
 }
+// Particle random step: returns a negative random value, averaged with a second one if asked.
 /*TARGET 001eef90*/
 f32 ppp_srand_down_cv_vrand2(u8 a) asm("ppp_srand_down_cv_vrand2");
 f32 ppp_srand_down_cv_vrand2(u8 a) {
@@ -1627,6 +1632,7 @@ static inline f32 vu0_rand(void)
         "vitof0.x $vf2, $vf2\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(x) : : "$8");
     return x;
 }
+// Particle random step: returns a random value doubled, or the sum of two random values.
 /*TARGET 001ef1a0*/
 f32 ppp_srand_hcv_vrand2(u8 a) asm("ppp_srand_hcv_vrand2");
 f32 ppp_srand_hcv_vrand2(u8 a)

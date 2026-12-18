@@ -296,6 +296,7 @@ void func_0022a200(u8* group_ptr) {
     }
 }
 
+// Creates an Atlantica rhythm input object of the given type.
 void* musical_input_new(s32 type) {
     Heap2* h = dk_obj2d_heap.p->heap;
     W1636Score* o = (W1636Score*)h->vt->alloc(h, sizeof(W1636Score), 0);

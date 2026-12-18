@@ -483,6 +483,7 @@ void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b) {  // store_triple_bytes
 // 0010a800 (from src/anon/auto200_999.cpp)
 namespace n0010a800 {
 extern u8 kn_vu1draw_fog_color asm("kn_vu1draw_fog_color");
+// Gets the fog colour (R, G, B).
 void kn__VU1Draw__getFogColor(u8 *outR, u8 *outG, u8 *outB) asm("kn__VU1Draw__getFogColor");
 void kn__VU1Draw__getFogColor(u8 *outR, u8 *outG, u8 *outB) {  // copy_global_3bytes
     u8 *p = &kn_vu1draw_fog_color;
@@ -495,6 +496,7 @@ void kn__VU1Draw__getFogColor(u8 *outR, u8 *outG, u8 *outB) {  // copy_global_3b
 // 0010a828 (from src/anon/batch_w217.cpp)
 namespace n0010a828 {
 extern f32 D_00340eb4 asm("D_00340eb4"); extern f32 D_00340eb8 asm("D_00340eb8"); extern f32 D_00340ebc asm("D_00340ebc"); extern f32 D_00340ec0 asm("D_00340ec0");
+// Sets the fog start and end distances and the fog scale used when drawing models.
 void kn__VU1Draw__setFogRange(f32 a, f32 b) asm("kn__VU1Draw__setFogRange");
 void kn__VU1Draw__setFogRange(f32 a, f32 b) {
     D_00340eb8 = b;
@@ -539,6 +541,7 @@ namespace n0010a8e0 {
 extern f32 D_00340ebc asm("D_00340ebc");
 extern f32 D_00340ec0 asm("D_00340ec0");
 extern f32 D_00340ec8[] asm("D_00340ec8");
+// Gets the fog parameters (scale, offset and the two fog limits).
 void kn__VU1Draw__getFogParam(f32* out) asm("kn__VU1Draw__getFogParam");
 void kn__VU1Draw__getFogParam(f32* out) {
     out[0] = D_00340ebc;

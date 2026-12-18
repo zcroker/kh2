@@ -110,6 +110,7 @@ void camera_probe_vertical(Q16* out, Q16* in) {
 }
 
 struct PadStateV { u8 pad_0[8]; u64 f_8; };
+// Light cycle camera: on the button press, switches between the two camera views unless a cross fade is running.
 void lightcyclecamera_toggle_view(u8* p) {
     if (((PadStateV*)p)->f_8 & 0x400000) {
         if (!dk__Camera__isCrossFade()) {

@@ -606,6 +606,7 @@ u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 
 // 1b1360
 namespace src12 {
+// Changes every look-at aiming at one object to aim at another.
 void YS__LOOKAT__Replace(s32 from, s32 to) asm("YS__LOOKAT__Replace");
 void YS__LOOKAT__Replace(s32 from, s32 to) {
     u8* o = 0;

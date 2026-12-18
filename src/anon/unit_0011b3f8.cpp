@@ -168,6 +168,7 @@ namespace n0011b6a8 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void func_0011b6a8_impl(void* dst) asm("_Z20fmatrix_set_identityPv");
 extern Q16 D_003478f0[4] asm("D_003478f0");
+// Copies a 4x4 matrix with quadword loads and stores.
 void func_0011b6a8_impl(void* dst) {
     asm volatile(".set noreorder\n\t"
                  "lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
@@ -182,6 +183,7 @@ namespace kn {
 extern "C" f32 angle_wrap_pi(...);  // float_bucket_index
 extern "C" u32 sceVu0RotMatrixX(...);
 
+// Rotates a matrix around X by the given angle (after wrapping), skipping zero.
 u32 FMatrix::rotateX(f32 a1) {
     u32 result = (u32)this;
     if (a1 == 0.0f) return result;
@@ -193,6 +195,7 @@ u32 FMatrix::rotateX(f32 a1) {
 extern "C" u32 sceVu0RotMatrixY(...);
 extern "C" u32 sceVu0RotMatrixZ(...);
 
+// Rotates a matrix around Y by the given angle (after wrapping), skipping zero.
 u32 FMatrix::rotateY(f32 a1) {
     u32 result = (u32)this;
     if (a1 == 0.0f) return result;
@@ -201,6 +204,7 @@ u32 FMatrix::rotateY(f32 a1) {
     return result;
 }
 
+// Rotates a matrix around Z by the given angle (after wrapping), skipping zero.
 u32 FMatrix::rotateZ(f32 a1) {
     u32 result = (u32)this;
     if (a1 == 0.0f) return result;
@@ -246,6 +250,7 @@ u32 func_0011b7b0(u32 a0, f32* a1) {
 
 // ---- 0011b868 from src/anon/auto80_199_queue.cpp
 namespace n0011b868 {
+// Builds a rotation matrix from X, Y, Z angles after wrapping each into the -pi..pi range.
 u32 fmatrix_rotate_xyz_wrapped(u32 a0, f32* a1) asm("_Z26fmatrix_rotate_xyz_wrappedjPf");
 u32 fmatrix_rotate_xyz_wrapped(u32 a0, f32* a1) {
     f32 v[3];
@@ -379,6 +384,7 @@ void fmatrix_to_euler_nearest(W1649Mtx* m, W1649Vec* prev)
 
 // ---- 0011bd70 from src/anon/batch_w24.cpp
 namespace n0011bd70 {
+// Returns the determinant of the 3x3 part of a matrix.
 f32 kn__FMatrix__determinant33(f32* m) asm("kn__FMatrix__determinant33");
 f32 kn__FMatrix__determinant33(f32* m) {             
     f32 a = m[4] * m[8] - m[5] * m[7];
@@ -523,6 +529,7 @@ void fmatrix_static_init_destruct(s32 init, s32 prio, u32, u32)
 
 // ---- 0011c050 from src/anon/batch_w226.cpp
 namespace n0011c050 {
+// Wraps an angle into the -pi..pi range.
 float angle_wrap_pi(float x) asm("angle_wrap_pi");
 float angle_wrap_pi(float x) {                       
     if (x > 0.0f) {

@@ -185,6 +185,7 @@ void Panel_createSecondActive(void) {
     ((u8*)dk_glow_panel_second)[4] = 1;
 }
 
+// Creates the glow effect and turns it on or off depending on the current setting.
 void dk__Glow__createArea(void) {
     dk__Glow__create();
     if (func_00194908_d() != 0) {

@@ -21,6 +21,7 @@ namespace worldmap {
 static void exec(TASK* t);
 static CameraManager s_instance;
 
+// World map camera manager constructor: sets up its task (priority 26000) and clears the camera list.
 CameraManager::CameraManager() {
     m_flag = 1;
     m_priority = 26000;
@@ -54,6 +55,7 @@ void* CameraManager::get() {
     return &s_instance;
 }
 
+// Puts a camera in slot i on the world map (deleting the old one) and starts the manager task.
 void CameraManager::set(s32 i, ManagedCamera* cam) {
     u8* o = (u8*)this;
     remove(i);
@@ -61,6 +63,7 @@ void CameraManager::set(s32 i, ManagedCamera* cam) {
     SINGLETON_TASK__start(o, field_task_manager);
 }
 
+// Deletes the world map camera in the given slot, if any.
 void CameraManager::remove(s32 i) {
     ManagedCamera** s = (ManagedCamera**)(i * 4 + (u32)this + 16);
     if (*s) {

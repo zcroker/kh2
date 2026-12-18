@@ -31,6 +31,7 @@ extern u32 D_01d49328[8] asm("D_01d49328");
 extern u32 D_01d49348 asm("D_01d49348");
 extern u32 D_01d4934c asm("D_01d4934c");
 extern W212P ys_attack_check_list asm("ys_attack_check_list");
+// Attack check init: clears the slots and resets the attack id counter and list.
 void YS__ATTACK_CHECK__Init() asm("YS__ATTACK_CHECK__Init");
 void YS__ATTACK_CHECK__Init() {
     for (s32 i = 7; i >= 0; i--) D_01d49328[7 - i] = 0;
@@ -284,6 +285,7 @@ void YS__ATTACK_CHECK__hit_interval_attack(w1736_S0* a, w1736_S1* b, w1736_S2* c
 
 // ---- 001c0458 from src/anon/batch_w22.cpp
 namespace n001c0458 {
+// Clears the hit bit of an attack so it can hit again.
 void YS__ATTACK_CHECK__unhit(YsAttackCheck* bits, YsAttack* o) asm("YS__ATTACK_CHECK__unhit");
 void YS__ATTACK_CHECK__unhit(YsAttackCheck* bits, YsAttack* o) {
     u32 i = o->attack_id;

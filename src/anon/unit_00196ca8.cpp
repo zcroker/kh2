@@ -740,6 +740,7 @@ u8* func_001050d8(s32) asm("func_001050d8");
 u32 func_00181c80(u32) asm("func_00181c80");
 void YS__EVENT__EVENT(u8*, u32, u32) asm("YS__EVENT__EVENT");
 void YS__EVENT__start(u8*) asm("YS__EVENT__start");
+// Creates an event object for the given event and starts it.
 void YS__EVENT__Start(u32 a, u32 b, S36* c) asm("YS__EVENT__Start");
 void YS__EVENT__Start(u32 a, u32 b, S36* c)
 {
@@ -851,6 +852,7 @@ namespace n00197be8 {
 extern void* ys_event_current asm("ys_event_current");
 void YS__EVENT__dtor(void*) asm("YS__EVENT__dtor");
 u8 opDelete_u8(void*) asm("func_00105110");
+// Ends the running event: destroys and frees it.
 u8 EventExit(void) asm("_ZN2YS5EVENT4ExitEv");
 u8 EventExit(void) {
     void* e = ys_event_current;
@@ -1011,6 +1013,7 @@ u32 YS__EVENT__IsScene(void) {
 namespace n00197e68 {
 void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__EVENT__SetSkipFlagjjjj");
 extern u32 ys_event_current asm("ys_event_current");
+// Sets the skip flag on the running event.
 void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r13 = 0u, r14 = 0u;
     r13 = ys_event_current;
@@ -1024,6 +1027,7 @@ void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00197e80 {
 void EVENT_ContinueControlOff() asm("_ZN2YS5EVENT18ContinueControlOffEv");
 extern u32 ys_event_current asm("ys_event_current");
+// Sets the "continue control off" flag on the event that is running, if any.
 void EVENT_ContinueControlOff() {
     u32 t6 = ys_event_current;
     if (t6 != 0u) {

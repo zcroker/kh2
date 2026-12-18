@@ -117,6 +117,7 @@ void dk__BGM__init(void) {
 }
 }
 
+// Fades out the field music: shorter in the event viewer.
 void dk::BGM::fieldExit() {
     if (Tz_Config_isEventViewer() != 0u) {
         func_002ba848(240u);
@@ -356,6 +357,7 @@ void dk__BGM__fadeToField(void) {
     }
 }
 
+// Music on game over: remembers the current music, fades it out and stops the area sounds.
 void dk__BGM__GameOver(void) {
     D_00347d55 = 0;
     D_00347d56 = D_00347d54;

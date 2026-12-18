@@ -252,6 +252,7 @@ namespace n001dee10 {
 struct E16 { u8 d[16]; ~E16() {} } __attribute__((aligned(16)));
 struct Odee { u8 pad[32]; E16 e[2]; static void operator delete(void* p) asm("pax_heap_free_1"); };
 void pax_heap_free_2(void*) asm("pax_heap_free_2");
+// Frees a PAX effect's buffer, either with delete or from the PAX heap, depending on how it was allocated.
 /*TARGET 001dee10*/
 void ryj__PAX__free_buffer(RyjPaxObj* p) asm("ryj__PAX__free_buffer");
 void ryj__PAX__free_buffer(RyjPaxObj* p)

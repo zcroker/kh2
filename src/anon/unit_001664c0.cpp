@@ -74,6 +74,7 @@ extern u8 D_0034c7b0[] asm("D_0034c7b0");
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32) asm("sceGsSetDefLoadImage");
 void FlushCache(s32) asm("FlushCache");
 void sceGsExecLoadImage(void*, u32) asm("sceGsExecLoadImage");
+// Uploads an image to GS video memory.
 void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) asm("gs_load_image");
 void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) {
     u8* s = D_0034c7b0 + i * 96;
@@ -86,6 +87,7 @@ void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) {
 // ---- 001666a0 from src/anon/tiny_auto80.cpp
 namespace n001666a0 {
 void zero_fields_0_4_6_8(u32, u32, u32, u32) asm("_Z19zero_fields_0_4_6_8jjjj");
+// Clears a GS frame rectangle record (frame base, width, height, pixel format).
 void zero_fields_0_4_6_8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19zero_fields_0_4_6_8jjjj");
 void zero_fields_0_4_6_8(u32 a0, u32 a1, u32 a2, u32 a3) {
     GsRect166* p = (GsRect166*)a0;
@@ -98,6 +100,7 @@ void zero_fields_0_4_6_8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001666b8 gap: second copy of 0x1666a0 (clear the rect)
 namespace n001666b8 {
+// Clears a GS frame rectangle record (pixel format, frame base, width, height).
 void func_001666b8(GsRect166* a0, u32 a1, u32 a2, u32 a3) asm("func_001666b8");
 void func_001666b8(GsRect166* a0, u32 a1, u32 a2, u32 a3) {
     GsRect166* r = a0;
@@ -218,6 +221,7 @@ void gsrect_init_direct(u8* p) {
 // ---- 00166930 from src/anon/batch_w15.cpp
 namespace n00166930 {
 void zero_fields_0_4_6_8(void*) asm("zero_fields_0_4_6_8");
+// Clears a GS rectangle record and marks it as direct.
 void gsrect_init_direct_u16(u8* p) asm("gsrect_init_direct_u16");
 void gsrect_init_direct_u16(u8* p) {
     zero_fields_0_4_6_8(p);
@@ -230,6 +234,7 @@ void gsrect_init_direct_u16(u8* p) {
 // ---- 00166968 from src/anon/batch_w40.cpp
 namespace n00166968 {
 void vec3_set_shorts(u8*, u16, u32, u16, u16) asm("vec3_set_shorts");
+// Sets up a GS frame rectangle with an offset.
 void frame_set_with_offset_3(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i) asm("frame_set_with_offset_3");
 void frame_set_with_offset_3(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i) {
     vec3_set_shorts(p, c, d, e, g);
@@ -331,6 +336,7 @@ void func_00166ca8(u16* x, u16* y) {
 // ---- 00166cc8 from src/anon/tiny_auto80_solver.cpp
 namespace n00166cc8 {
 u32 count_div4_compare(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18count_div4_comparejjjjjjjj");
+// Returns the count check result for the ally's stat sheet, or 0 for no ally.
 u32 func_00166cc8(u32 frObj) asm("_Z13func_00166cc8j");
 u32 func_00166cc8(u32 frObj) {
     u32 v = 0;
@@ -481,6 +487,7 @@ void screen_effect_draw(Src166da8* p)
 // ---- 001671e8 from src/anon/batch_w6.cpp
 namespace n001671e8 {
 extern Fade4240 screen_fade_state asm("screen_fade_state");
+// Starts a screen fade with its time (at least 15000) and flag.
 void screen_effect_start(s32 t, u8 b) asm("screen_effect_start");
 void screen_effect_start(s32 t, u8 b) {
     if (t < 15000) t = 15000;

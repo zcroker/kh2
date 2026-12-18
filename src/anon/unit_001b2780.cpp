@@ -383,6 +383,7 @@ struct W1786VC { virtual void f0(); virtual void f1(); virtual void f2(); virtua
 
 W1786V4 action_jump_calc_movement_limit(f32, f32) asm("action_jump_calc_movement_limit");
 s32 YS__ACTION_CARPETJUMP__CheckLand(void*, W1786V4*) asm("YS__ACTION_CARPETJUMP__CheckLand");
+// Carpet blow back action: moves with a damped jump and checks for landing.
 /*TARGET 001b2c48*/
 W1786V4 YS__ACTION_CARPETBLOW__calc_movement(W1786VC* c, void* x) asm("YS__ACTION_CARPETBLOW__calc_movement");
 W1786V4 YS__ACTION_CARPETBLOW__calc_movement(W1786VC* c, void* x) {
@@ -564,6 +565,7 @@ namespace n001b3098 {
 struct Arr144 { u8* hdr; u8* arr; };
 void dk__ObjOcc__destroy(u32) asm("dk__ObjOcc__destroy");
 void func_00105110(void*) asm("func_00105110");
+// Destroys every occlusion object in the list and frees the list.
 /*TARGET 001b3098*/
 void occ_list_destroy(Arr144* s) asm("occ_list_destroy");
 void occ_list_destroy(Arr144* s) {
@@ -633,6 +635,7 @@ struct OccObj { u32 a, b, flags; };
 struct OccEnt { u8 p[128]; OccObj* obj; u8 q[12]; };
 struct OccSelf { union { OccHdr* h; u32 uh; }; union { OccEnt* arr; u32 uarr; }; };
 void OccDisableAll(OccSelf* t) asm("_ZN2YS6OBJOCC11disable_allEv");
+// Turns off every occlusion object of the area.
 /*TARGET 001b3270*/
 void OccDisableAll(OccSelf* t) asm("_ZN2YS6OBJOCC11disable_allEv");
 void OccDisableAll(OccSelf* t) {
@@ -2810,6 +2813,7 @@ s32 get_bits5_at(u32, s32) asm("get_bits5_at");
 // get_bits5_at
 s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 extern u8 ys_mutex_1[] asm("ys_mutex_1");
+// Returns whether a form change can start now (not blocked, not in a special state, mutex free).
 /*TARGET 001b6070*/
 s32 YS__CHANGEIN__CanExec(void) asm("YS__CHANGEIN__CanExec");
 s32 YS__CHANGEIN__CanExec(void) {

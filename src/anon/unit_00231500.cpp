@@ -378,6 +378,7 @@ void sa__EVENT__set_bin_seq_start_camera(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00232110 {
 extern s16 D_0035de14 asm("D_0035de14");
 extern u8 D_0035de15 asm("D_0035de15");
+// Event command: turns camera collision on or off.
 /*TARGET 00232110*/
 void sa__EVENT__set_bin_seq_cameraCollision(s16* p) asm("sa__EVENT__set_bin_seq_cameraCollision");
 void sa__EVENT__set_bin_seq_cameraCollision(s16* p) {
@@ -586,6 +587,7 @@ char* strcpy(char*, const char*) asm("strcpy");
 u32 func_00227870(char*, void*, void*) asm("func_00227870");
 void read_wk_loaded_cb(void) asm("read_wk_loaded_cb");
 void YS__FILE__ReadBack(char*, u32, void*, void*) asm("YS__FILE__ReadBack");
+// Event audio read: fills a read buffer with the event's audio file name and its id.
 /*TARGET 00232510*/
 void sa__EVENT__audio_read_set(void* a0, void* a1) asm("sa__EVENT__audio_read_set");
 void sa__EVENT__audio_read_set(void* a0, void* a1) {
@@ -654,6 +656,7 @@ s32 sa__EVENT__isTTPacheVoicePlay(u8* o) {
 namespace n002326d0 {
 u32 sa__EVENT__isTTPacheVoicePlay(...) asm("sa__EVENT__isTTPacheVoicePlay");
 void SOUND__voicePlay(...) asm("SOUND__voicePlay");
+// Event command: plays a voice line unless it is a skipped voice.
 /*TARGET 002326d0*/
 void event_voice_play(u32* a0) asm("_Z16event_voice_playPj");
 void event_voice_play(u32* a0) {

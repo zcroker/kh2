@@ -116,6 +116,8 @@ s32 func_001a8168(YS::ITEM_TABLE* p) {
     return p - s_item->e;
 }
 
+// Returns the stat entry of an item: by its equip id for equipment types, by its other id for types 14-15, else
+// 0.
 s32 YS__ITEM_TABLE__get_param(u8* p) {
     switch (p[2]) {
     case 2 ... 13: return item_stat_find(((YS::ITEM_TABLE*)p)->f_6);
@@ -138,6 +140,7 @@ TBOX* YS__TREASURE__TABLE__Get(u32 world, u32 room, u32 no) {
     return 0;
 }
 
+// Finds the treasure box table entry of event type with the given id.
 TBOX* YS__TREASURE__TABLE__GetEvent(u32 id) {
     TBOX_FILE* t = s_tbox;
     TBOX* e = t->e;

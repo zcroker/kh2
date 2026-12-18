@@ -187,6 +187,7 @@ void dk__ObjOcc__destroy(U0_Link* n) {
 namespace n00165830 {
 struct ObjOccV { u32 f_0; u32 f_4; };
 void dk__OctCollFile__setMatrix(u32, void*) asm("dk__OctCollFile__setMatrix");
+// Sets the matrix of an occlusion object.
 void dk__ObjOcc__setMatrix(u8* p, void* m) asm("dk__ObjOcc__setMatrix");
 void dk__ObjOcc__setMatrix(u8* p, void* m) {
     u32 tmp[16] __attribute__((aligned(16)));
@@ -271,6 +272,7 @@ namespace n001659b8 {
 struct Pool16 { u8 e[64][16]; s32 idx[64]; s32 n; };
 extern u8* D_0034c7a0 asm("D_0034c7a0");
 void dk__ObjOcc__setup(void*, u32, u32) asm("dk__ObjOcc__setup");
+// Takes an occlusion object from the pool and sets it up.
 void* dk__ObjOcc__create(u32 a, u32 b) asm("dk__ObjOcc__create");
 void* dk__ObjOcc__create(u32 a, u32 b) {
     Pool16* s = (Pool16*)D_0034c7a0;

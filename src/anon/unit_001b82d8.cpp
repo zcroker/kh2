@@ -127,6 +127,7 @@ struct LibrettoCmd { u16 type; u16 pad; union { f32 f; s32 i; } v; };
 
 extern "C" s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x);
 
+// Runs the libretto (party member stat list) code for the given id.
 u32 YS__LIBRETTO__exec(LibrettoSlot* p, s32 id) {
     if (!p->count) return 0;
     p->id = id;
@@ -171,6 +172,7 @@ s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x) {
     }
 }
 
+// Takes a free libretto slot and sets it up with the given key and callback.
 LibrettoSlot* libretto_slot_alloc(u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
     LibrettoPool* pool = &D_01d48cc8;
     LibrettoSlot* s = &pool->slot[pool->free[--pool->nfree]];

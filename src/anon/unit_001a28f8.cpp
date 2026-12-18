@@ -98,6 +98,7 @@ V4 func_001a29f0(u32, u8* o) {
 // 001a2a18
 namespace j2 {
 void func_0016bd60(void*, u32) asm("func_0016bd60");
+// Fly blow break: stops the object's movement and starts the fall or landing action depending on its state.
 void YS__ACTION_FLYBLOW__Break(u8* p) asm("YS__ACTION_FLYBLOW__Break");
 void YS__ACTION_FLYBLOW__Break(u8* p) {
     u8* vec = p + 32;

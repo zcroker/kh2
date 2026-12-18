@@ -249,6 +249,7 @@ namespace n002092e0 {
 // 0x001e2c00: definition moved into src/anon/unit_001e0cb8.cpp
 
 u8 get_st(void*, void*) asm("get_st");
+// Draws the Kekoto particle part when the id matches (probably a Ryj effect step).
 /*TARGET 002092e0*/
 void pppRyjDrawKekoto(u8* a, u32* b, PppCmd* c) asm("pppRyjDrawKekoto");
 void pppRyjDrawKekoto(u8* a, u32* b, PppCmd* c) {

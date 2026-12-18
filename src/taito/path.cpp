@@ -243,6 +243,7 @@ u32 Ti__Path__calc_curve_pos(Ti::Path* path, s32 index) {
 
 // ---- 002cb8b8 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb8b8 {
+// Returns the address of the first point in a path's ring buffer of points.
 u32 func_002cb8b8(Ti::Path* path) asm("_Z13func_002cb8b8j");
 u32 func_002cb8b8(Ti::Path* path) {
     s32 d = path->capacity;
@@ -254,6 +255,7 @@ u32 func_002cb8b8(Ti::Path* path) {
 
 // ---- 002cb8e0 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb8e0 {
+// Returns the address of the last point in a path's ring buffer of points.
 u32 func_002cb8e0(Ti::Path* path) asm("_Z13func_002cb8e0j");
 u32 func_002cb8e0(Ti::Path* path) {
     s32 extra = path->count;
@@ -304,6 +306,7 @@ static inline W1825QV w1825_hermite(const W1825QV& p0, const W1825QV& m0, const 
     f32 h11 = s3 - s2;
     return p0 * h00 + p1 * h01 + m0 * h10 + m1 * h11;
 }
+// Returns the point on a Hermite curve segment at time t.
 W1825QV Ti__Path__hermite_pos(f32 t, W1825Hermite* c) asm("Ti__Path__hermite_pos");
 W1825QV Ti__Path__hermite_pos(f32 t, W1825Hermite* c)
 {

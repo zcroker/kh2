@@ -171,6 +171,7 @@ s32 func_0019c400(void*) asm("func_0019c400");
 void func_0016ae58(void*, f32) asm("func_0016ae58");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 
+// Turns an object by an angle, unless it is held; updates the wished direction too.
 void YS__OBJ__add_rot(u8* o, f32 d) {
     if (func_0019c400(o)) return;
     YsMoveObj* m = (YsMoveObj*)o;
@@ -722,6 +723,7 @@ struct Sub184vt { u8 pad[16]; void (*f16)(void*, Obj184*); };
 struct Sub184 { Sub184vt* vt; };
 struct Obj184 { Obj184vt* vt; u8 p4[8]; Sub184* f12; u8 p16[248]; u32 flags; u8 p268[500]; u8 f768[388]; void* f1156; };
 
+// Object starts falling: runs the fall callbacks on its action and script unless one of them cancels.
 void YS__OBJ__fall(Obj184* o) {
     o->flags &= ~0x04000000;
     YS__ACT__callback(o->f768, 1, 0, 0);
@@ -1566,6 +1568,7 @@ u32 YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 s32 YS__BG__GetGroundPos(u32, void*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 void func_0016ace0(void*, void*) asm("func_0016ace0");
 
+// Snaps an object onto the ground under it.
 void YS__OBJ__set_ground_pos(u8* p) {
     u8 buf[16];
     u32 v = YS__OBJ__get_pos(p);  // obj_get_attach_or_alt

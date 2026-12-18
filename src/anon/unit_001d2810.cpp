@@ -187,6 +187,7 @@ u8* func_001c16f0(void*, void*) asm("func_001c16f0");
 void YS__PRIZEEFFECT__get(void*, void*, s32) asm("YS__PRIZEEFFECT__get");
 void PrizeTrGetAll(void* o) asm("_ZN2YS8PRIZE_TR6GetAllEPNS_6BTLOBJE");
 struct PrizeNodeV { u8 pad_0[0x48]; s32 f_48; };
+// Collects all treasure prizes that are still on the field.
 void PrizeTrGetAll(void* o) {
     if (!ys_prize_tr_instance) return;
     u8* n = 0;
@@ -336,6 +337,7 @@ namespace n001d2e28 {
 struct PrefPlayerV { u8 pad_0[0xec]; f32 f_ec; };
 extern u8 ys_pref_player asm("ys_pref_player");
 void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
+// Dolphin ride action (Atlantica): works out the movement from the motion and the player speed setting.
 void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) asm("_Z36YS__ACTION_LM_DOLPHIN__calc_movementPvjj");
 void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) {
     (void)a1;

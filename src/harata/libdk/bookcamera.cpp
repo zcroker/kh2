@@ -128,6 +128,7 @@ BcVec ys_obj_get_aim_pos(BcTarget*);
 BcVec* YS__OBJ__get_pos(BcTarget*);
 s32 dk__Octree__intersectLineCamera(BcSeg*, BcVec*, f32*, s32*);
 
+// Book camera update: moves the camera eye and target through the book's matrix.
 void dk__BookCamera__update(u8* p) {
     M4* m = &((BcBook*)dk_book_camera_data)->m;
     ApplyTo(&((BcCam*)p)->v96, m, &((BcBook*)dk_book_camera_data)->field_b70);
@@ -144,6 +145,7 @@ public:
     static u8* create(u8* book);
 };
 
+// Book camera create: starts the object camera in mode 10 and remembers the book data.
 u8* BookCamera::create(u8* book) {
     u8* cam = func_00140df0();
     ((BcCam*)cam)->mode = 10;
@@ -241,6 +243,7 @@ void dk__DangleCamera__update(BcCam* c) {
     }
 }
 
+// Dangle camera: starts the book camera in mode 6.
 void dk__DangleCamera__create(void) {
     dk__ObjCamera__cancelSubjective(30.0f);
     BcCam* p = (BcCam*)func_00140df0();

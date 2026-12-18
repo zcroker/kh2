@@ -204,6 +204,7 @@ void YS__UNIT__SetPlayer(s32) asm("YS__UNIT__SetPlayer");  // store_global_35ed0
 void YS__INDICATION__end(void*) asm("YS__INDICATION__end");
 void* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 
+// Player detach: destroys its camera and command hint and clears the player pointer.
 void YS__PLAYER__detach(u8* p) {
     dk__ObjCamera__destroy(p);
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
@@ -456,6 +457,7 @@ void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff"
 u32 YS__MESSAGE__Get(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 u32 CopyMessage(u32, u32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 
+// Player movement control mode 2: clears the movement and reads the command input.
 void player_make_movement_ctl_mode2(char* a) {
     // VU0: zero vector store
     asm volatile("vsub.xyzw $vf1,$vf0,$vf0\n sqc2 $vf1,0(%0)" :: "r"(a + 16) : "memory");
@@ -595,6 +597,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 YS__INDICATION__exec(...) asm("YS__INDICATION__exec");
 
+// Runs the player's command hint update, if it has one.
 void func_00178888(u32 player) {
     u32 indication = YS_PLAYER(player)->indication;
     if (indication != 0u) {
@@ -954,6 +957,7 @@ u8 YS__PLAYER__ability_airslide_sub(W1775Obj*, void*) asm("YS__PLAYER__ability_a
 static inline bool W1775_CtlBusy(W1775Obj* o) { return (o->ctl->flags & 2) || (o->flags160 & 0x40); }
 static inline bool W1775_CanAct(W1775Obj* o) { bool r = false; if (YS__OBJ__is_jump(o) || W1775_CtlBusy(o)) r = true; return !r; }
 
+// Player air slide: tries it if the player can act and is under control.
 s32 YS__PLAYER__ability_airslide(W1775Obj* o) {
     if (W1775_CanAct(o)) {
         if (YS__OBJ__can_control(o)) return YS__PLAYER__ability_airslide_sub(o, (u8*)o + 0x10);
@@ -1305,6 +1309,7 @@ YS_CHECK_OFFSET(ReflSrc, field_20, 0x20);
 YS_CHECK_OFFSET(ReflHit, target, 0xc);
 YS_CHECK_OFFSET(ReflHit, src, 0x28);
 void YS__PARTY___OVR_exec_reflect(u8*, u8*, ReflHit**) asm("YS__PARTY___OVR_exec_reflect");
+// Player reflect hit: runs the party reflect and copies the attack source's value to the target.
 void func_00179898(u8* a, u8* b, ReflHit** c) asm("func_00179898");
 void func_00179898(u8* a, u8* b, ReflHit** c) {
     YS__PARTY___OVR_exec_reflect(a, b, c);
@@ -2032,6 +2037,7 @@ namespace q55 {
 void func_001d6ae0(u32) asm("func_001d6ae0");
 void YS__INDICATION__hide(u32) asm("YS__INDICATION__hide");
 
+// Sets the player's command phase and shows or hides the command hint to match.
 void YS__PLAYER__set_command_phase(u8* p, s32 m) {
     switch (m) {
     case 1: func_001d6ae0(YS_PLAYER(p)->indication); break;
@@ -2291,6 +2297,7 @@ void func_00194070(void*, u8) asm("func_00194070");
 extern u16 D_0036c4e8[3] asm("D_0036c4e8");
 extern u8 D_0036c4f0[] asm("D_0036c4f0");
 
+// Picks Sora's crown from how many of the 3 crown items he has.
 void YS__PLAYER__CheckCrown(void* p) {
     s32 n = 0;
     s32 i;

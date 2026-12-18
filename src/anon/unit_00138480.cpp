@@ -700,6 +700,7 @@ void func_00139170(u32 a0) {
 
 // ---- 001391a8 from src/anon/batch_w4.cpp
 namespace n001391a8 {
+// Sets the position of a 3D sprite.
 void dk__Sprite3D__setPos(u8* p, void* src) asm("dk__Sprite3D__setPos");
 void dk__Sprite3D__setPos(u8* p, void* src) {
     void* dst = p + 416;

@@ -12,6 +12,7 @@
 typedef struct { u64 a:16; u64 b:16; u64 c:16; u64 d:16; } W3841Bf;
 typedef struct { u8 pad[0xd0]; W3841Bf x; u8 p2[8]; W3841Bf y; } W3841Pair;
 
+// Mirrors a rectangle pair: swaps the X, Y or both corner coordinates depending on the mode.
 void dk__RectBase__setMirror(W3841Pair* p, u32 m) {
     W3841Bf x, y; u16 a;
     switch (m) {

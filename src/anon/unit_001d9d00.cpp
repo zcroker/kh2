@@ -155,6 +155,7 @@ namespace n001d9eb0 {
 
 extern u32 ys_jigsawpiece_vtable asm("ys_jigsawpiece_vtable");
 void YS__STDOBJ__STDOBJ_base(void*, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
+// Jigsaw piece constructor: builds the standard object, clears its entry and effect and sets its vtable.
 /*TARGET 001d9eb0*/
 void YS__JIGSAWPIECE__JIGSAWPIECE_base(u8* p, u32 a, u32 b) asm("YS__JIGSAWPIECE__JIGSAWPIECE_base");
 void YS__JIGSAWPIECE__JIGSAWPIECE_base(u8* p, u32 a, u32 b) {
@@ -402,6 +403,7 @@ namespace n001da2b8 {
 extern u32 ys_prize_kind16_instance asm("ys_prize_kind16_instance");
 extern u8 D_0036e680 asm("D_0036e680");
 u8* prize_appear_scattered(u32, u8*, u32) asm("prize_appear_scattered");
+// Drops n prizes of kind 16 scattered around the given object.
 /*TARGET 001da2b8*/
 void YS__PRIZE_KIND16__Appear(u32 a, s32 n) asm("YS__PRIZE_KIND16__Appear");
 void YS__PRIZE_KIND16__Appear(u32 a, s32 n) {
@@ -921,6 +923,7 @@ namespace n001db250 {
 extern u8* ys_player asm("ys_player");
 extern void func_0017d0e8(void* out, f32 f) asm("func_0017d0e8");
 extern void YS__OBJ__is_jump_area(void* a, void* b) asm("YS__OBJ__is_jump_area");
+// Zone: checks whether an object jumps across the zone edge.
 /*TARGET 001db250*/
 void YS__ZONE__is_jump(u8* a) asm("YS__ZONE__is_jump");
 void YS__ZONE__is_jump(u8* a) {
@@ -1077,6 +1080,7 @@ struct QM1770 {
     }
 } __attribute__((aligned(16)));
 struct Ob1770 { u8 pad[16]; QM1770 m; f32 f50; };
+// Returns where a point lies along the zone box, from 0 at one side to 1 at the other.
 /*TARGET 001db510*/
 f32 YS__ZONE__get_box_ratio(Ob1770* o, const QV1770* p) asm("YS__ZONE__get_box_ratio");
 f32 YS__ZONE__get_box_ratio(Ob1770* o, const QV1770* p) {
@@ -1304,6 +1308,7 @@ s32 YS__SIZEBLOCK__alloc(s32* a0) {  // record_index_calc
 // 001db8b8 (was src/anon/batch_w2029.cpp)
 namespace n001db8b8 {
 struct W2029_Q { int a, b; int n; int base; u32* arr; u32 div; };
+// Puts an index back into an index pool.
 /*TARGET 001db8b8*/
 void index_pool_free(W2029_Q* q, int v) asm("index_pool_free");
 void index_pool_free(W2029_Q* q, int v) {
@@ -1412,6 +1417,7 @@ void YS__CROWDOBJ__inc_child(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001dba98 (was src/anon/batch_w11.cpp)
 namespace n001dba98 {
 typedef void (*VFn)(void*);
+// Crowd object: counts a child as gone and runs the empty handler when none are left.
 /*TARGET 001dba98*/
 void YS__CROWDOBJ__dec_child(u8* p) asm("YS__CROWDOBJ__dec_child");
 void YS__CROWDOBJ__dec_child(u8* p) {

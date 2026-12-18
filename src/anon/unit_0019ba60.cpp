@@ -145,6 +145,7 @@ namespace n0019bb98 {
 f32 YS__OBJ__get_weight(void*) asm("YS__OBJ__get_weight");
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
 s32 YS__OBJ__is_stop(void*) asm("YS__OBJ__is_stop");
+// Returns whether the object is too heavy to be moved (no weight, flagged, in reaction, locked or stopped).
 s32 YS__OBJ__is_heavy(u8* p) asm("YS__OBJ__is_heavy");
 s32 YS__OBJ__is_heavy(u8* p) {
     s32 r = 0;
@@ -247,6 +248,7 @@ void YS__OBJ__check_battle_to_relax(u32 a0) {
 namespace n0019bf00 {
 inline void* operator new(unsigned int, void* p) { return p; }
 s32 YS__PLAYER__is_changing(void*) asm("YS__PLAYER__is_changing");
+// Returns whether the object is in battle mode (player only: while changing forms or with the battle flag).
 s32 YS__OBJ__is_battle_mode(u8* o) asm("YS__OBJ__is_battle_mode");
 s32 YS__OBJ__is_battle_mode(u8* o) {
     if (YS_OBJ(o)->flags_588 & 0x80) {
@@ -515,6 +517,7 @@ u32 YS__OBJ__is_pirate_shade(u32 a0, u32, u32, u32) {
 // ---- 0019c470 from src/anon/tiny_jal_wrappers.cpp
 namespace n0019c470 {
 u32 func_0016a070(u32, u32, u32, u32) asm("_Z13func_0016a070jjjj");
+// Returns whether the object's part id is 0x65.
 u32 func_0019c470(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0019c470jjjj");
 u32 func_0019c470(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -591,6 +594,7 @@ s32 YS__OBJ__is_disable_rc(u8 *p)
 namespace n0019c590 {
 typedef struct Sum { u8 pad[0x588]; u32 w; } Sum;
 s32 Sum_GetMode0(void) asm("_ZN2YS6SUMMON7GetModeEv");
+// Returns whether the summon can be used now (not blocked and in summon mode 1).
 s32 func_0019c590(Sum* s) asm("func_0019c590");
 s32 func_0019c590(Sum* s) {
     u32 w = s->w;
@@ -750,6 +754,7 @@ u32 YS__OBJ__can_hitback(u8* p) {
 
 // ---- 0019c898 from src/yasui/libys/obj.cpp
 namespace YS {  // n0019c898
+// Returns whether the object kind is one of the 13 mushroom (kinoko) enemies.
 u32 OBJ::IsKinoko(int v) {
     u32 r4 = (u32)v;
     r4 = (u32)((s32)r4 + (-1047));
@@ -1260,6 +1265,7 @@ void LOCKON::auto_lock() {
 namespace n0019d380 {
 struct G19d { u32 pad0; s32 a; u8 pad8[24]; s32 v; s32 b; };
 extern G19d* ys_lockon_instance asm("ys_lockon_instance");
+// Returns the lock-on value when its two keys match, else 0.
 s32 match_global_entry(s32 a, s32 b) asm("match_global_entry");
 s32 match_global_entry(s32 a, s32 b) {
     G19d* g = ys_lockon_instance;
@@ -1310,6 +1316,7 @@ namespace n0019d438 {
 s32 func_0019d4a8(void*) asm("func_0019d4a8");
 void func_002c0688(u32, void*) asm("func_002c0688");
 void dk__TargetCamera__create(void*, void*) asm("dk__TargetCamera__create");
+// Starts the lock-on camera: the world map one on the world map, else the target camera.
 void lockon_start_camera(u8* p) asm("lockon_start_camera");
 void lockon_start_camera(u8* p) {
     if (func_0019d4a8(p)) {
@@ -1325,6 +1332,7 @@ namespace n0019d480 {
 u32 dk__TargetCamera__destroy(...) asm("dk__TargetCamera__destroy");
 u32 func_0019d4a8(...) asm("func_0019d4a8");
 u32 worldmap__LockOnCamera__end(...) asm("worldmap__LockOnCamera__end");
+// Ends the lock-on camera: the world map one when on the world map, else the target camera.
 void func_0019d480(void) asm("_Z13func_0019d480v");
 void func_0019d480(void) {
     if (func_0019d4a8() != 0u) {

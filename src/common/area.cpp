@@ -436,6 +436,7 @@ char* AREA__getDebugString(AREA* p) {
     return s_str;
 }
 
+// Sets the current world, area and entrance and stores them in the save data.
 void AREA__setCurrent(AREA* a) {
     AREA__set(&area_current, a);
     save_data[12] = area_current.world;
@@ -465,6 +466,7 @@ void AREA__CreateAllocator(u32 size, u32 drawBufSize) {
 
 }
 
+// Frees the area memory allocator and its draw buffers.
 void AREA::DestroyAllocator() {
     draw_buffers_free(area_allocator);
     func_00170c00(area_allocator);

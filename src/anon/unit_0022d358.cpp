@@ -216,6 +216,7 @@ u32 get_data_359840(...) asm("get_data_359840");
 // get_data_359840
 extern "C" u32 get_data_359950(...) asm("get_data_359950");
 u32 dk__Fade__fadeIn(...) asm("dk__Fade__fadeIn");
+// Event command: fades in the wide screen masks and clears the wide flag.
 /*TARGET 0022d688*/
 void sa__EVENT__set_bin_wide_mask() asm("_Z28sa__EVENT__set_bin_wide_maskv");
 void sa__EVENT__set_bin_wide_mask() {
@@ -235,6 +236,7 @@ u32 get_data_359840(...) asm("get_data_359840");
 extern "C" u32 get_data_359950(...) asm("get_data_359950");
 // get_data_359950
 extern "C" void func_0014aa58(...) asm("func_0014aa58");
+// Turns on the wide screen masks (fades them out of view first) and sets the wide flag.
 /*TARGET 0022d6d8*/
 void EVENT::wide_on() {
     u32 v0 = get_data_359840();  // get_data_359840
@@ -697,6 +699,7 @@ namespace n0022e0a8 {
 
 // ---- 0022e0a8
 u32 ryj__PAX__each_group(u8*, u32, u32) asm("ryj__PAX__each_group");
+// Returns whether the event effect group still exists among the effect groups.
 /*TARGET 0022e0a8*/
 s32 event_effect_is_alive(u8* p) asm("event_effect_is_alive");
 s32 event_effect_is_alive(u8* p) {
@@ -1047,6 +1050,7 @@ void func_0022e728(u8* t) {
 // 0022e7e8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022e7e8 {
 u32 func_00106420(...) asm("func_00106420");
+// Event object scale task cleanup: frees its work memory if set.
 /*TARGET 0022e7e8*/
 void sa__EVENT__objScaleTaskFinalizer(u32* a0) asm("_Z32sa__EVENT__objScaleTaskFinalizerPj");
 void sa__EVENT__objScaleTaskFinalizer(u32* a0) {
@@ -1133,6 +1137,7 @@ void func_0022e998(u32 task) {
 // 0022e9f8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022e9f8 {
 u32 func_00106420(...) asm("func_00106420");
+// Event object turn task cleanup: frees its work memory if set.
 /*TARGET 0022e9f8*/
 void sa__EVENT__objTurnTaskFinalizer(u32* a0) asm("_Z31sa__EVENT__objTurnTaskFinalizerPj");
 void sa__EVENT__objTurnTaskFinalizer(u32* a0) {
@@ -1303,6 +1308,7 @@ void func_0022ed70(u8* t) {
 // 0022ee00 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022ee00 {
 u32 func_00106420(...) asm("func_00106420");
+// Event shadow alpha task cleanup: frees its work memory if set.
 /*TARGET 0022ee00*/
 void sa__EVENT__shadowAlphaTaskFinalizer(u32* a0) asm("_Z35sa__EVENT__shadowAlphaTaskFinalizerPj");
 void sa__EVENT__shadowAlphaTaskFinalizer(u32* a0) {
@@ -1584,6 +1590,7 @@ void sa__EVENT__entry_ctrl(void)
 // 0022f4f0 (was src/anon/batch_w12.cpp)
 namespace n0022f4f0 {
 extern u8* sa_event_entry_pool asm("sa_event_entry_pool");
+// Returns the skeleton name of the event entry with the given id, or null.
 /*TARGET 0022f4f0*/
 u8* sa__EVENT__getSkeltonName(s32 id) asm("sa__EVENT__getSkeltonName");
 u8* sa__EVENT__getSkeltonName(s32 id) {
@@ -1969,6 +1976,7 @@ struct W2367Vec3 { f32 x, y, z; };
 // Yaw that faces from a towards b, written as (0, yaw, 0).
 f32 f_atan2f(f32, f32) asm("f_atan2f");
 f32 FixRadian_w2367(f32) asm("_ZN2YS4MATH9FixRadianEf");
+// Works out the Y rotation that faces from point a to point b.
 /*TARGET 00230260*/
 void calc_rot_y_toward(W2367Vec3* a, W2367Vec3* b, W2367Vec3* out) asm("calc_rot_y_toward");
 void calc_rot_y_toward(W2367Vec3* a, W2367Vec3* b, W2367Vec3* out) {

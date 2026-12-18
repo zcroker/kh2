@@ -213,6 +213,7 @@ u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set32_then_ca
 // 00236440 (was src/anon/tiny_auto80_add_force0.cpp)
 namespace n00236440 {
 u32 tex_upload_build_packet(u32, u32, u32, u32) asm("_Z23tex_upload_build_packetjjjj");
+// Sets the VRAM addresses of an image and its colour table.
 /*TARGET 00236440*/
 u32 yi_image_set_vram(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17yi_image_set_vramjjjj");
 u32 yi_image_set_vram(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -628,6 +629,7 @@ void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 // 0x00232070: definition moved into src/anon/unit_00231500.cpp
 
 void YI__IMAGE__ClutGray(u8*, f32) asm("YI__IMAGE__ClutGray");
+// Turns every image of a frozen image set gray by the given amount and uploads it again.
 /*TARGET 00236bb8*/
 void yi_image_freeze_clut_gray_all(u8* p, f32 f) asm("yi_image_freeze_clut_gray_all");
 void yi_image_freeze_clut_gray_all(u8* p, f32 f) {

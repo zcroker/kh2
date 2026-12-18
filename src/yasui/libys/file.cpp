@@ -139,6 +139,7 @@ u32 YS__FILE__Write(void) {
     return func_001ae4b8();
 }
 
+// Queues a file read into the given buffer with a callback.
 void YS__FILE__ReadBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
     REQ* req = new (__builtin_return_address(0)) REQ(0, name);
     req->buf = buf;
@@ -156,6 +157,7 @@ void YS__FILE__ReadBack_2(const char* name, void* buf, u32 ofs, u16 n, REQ_CB cb
     req->n = n;
 }
 
+// Queues a read of one file from a .bar archive into the given buffer with a callback.
 void YS__FILE__ReadBarBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
     REQ* req = new (__builtin_return_address(0)) REQ(1, name);
     req->buf = buf;

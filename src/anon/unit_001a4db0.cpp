@@ -468,6 +468,7 @@ void YS__PRIZE__aladdin_drain_all(void) {
 // 001a5ac8 (from anon/tiny_auto80_queue.cpp)
 namespace n001a5ac8 {
 extern u32 ys_prize_instance asm("ys_prize_instance");
+// Returns how many prizes are on the field, or 0 if there is no prize manager.
 u32 func_001a5ac8(void) asm("_ZN2YS5PRIZE12GetAppearNumEv");
 u32 func_001a5ac8(void) {
     u32 p = ys_prize_instance;

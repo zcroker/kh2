@@ -94,6 +94,7 @@ void CreateTaskThread(u32 flags, u32 priority, u32 fn, u32 stack_size) {
     TASK_MANAGER__create_thread(shop_mode.manager, flags, priority, fn, stack_size);
 }
 
+// Opens the shop menu with the given signal unless a menu is already open.
 void StartMenu(s32 a) {
     if (func_00103b38(a) == 0 && (D_0032b984 ^ 2) != 0) {
         shop_start_pending = 1;

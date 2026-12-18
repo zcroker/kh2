@@ -76,6 +76,7 @@ extern W1966A kn_projection_multi[2] asm("kn_projection_multi");
 extern W1966B kn_camera_multi[2] asm("kn_camera_multi");
 extern W1966A kn_projection_saved[2] asm("kn_projection_saved");
 extern W1966B kn_camera_saved[2] asm("kn_camera_saved");
+// Saves both cameras and projections into the saved copy.
 void kn__saveCameraState(void) asm("kn__saveCameraState");
 void kn__saveCameraState(void) {
     s32 i;
@@ -121,6 +122,7 @@ extern W1966A kn_projection_multi[2] asm("kn_projection_multi");
 extern W1966B kn_camera_multi[2] asm("kn_camera_multi");
 extern W1966A kn_projection_saved[2] asm("kn_projection_saved");
 extern W1966B kn_camera_saved[2] asm("kn_camera_saved");
+// Restores both cameras and projections from the saved copy.
 void kn__restoreCameraState(void) asm("kn__restoreCameraState");
 void kn__restoreCameraState(void) {
     s32 i;
@@ -413,6 +415,7 @@ f32 kn__Projection__fovXToFovY(W235A* o, f32 x) {
 // ---- 00106fe8 (from src/anon/batch_w239.cpp)
 namespace n00106fe8 {
 f32 atanf(f32) asm("atanf");
+// Sets the projection screen distance and works out the view angles from it.
 void kn__Projection__setScreenZ(kn::ProjectionLayout* a, f32 x) asm("kn__Projection__setScreenZ");
 void kn__Projection__setScreenZ(kn::ProjectionLayout* a, f32 x) {
     f32 k = 0.5f;
@@ -563,6 +566,7 @@ void kn__Camera__lookAt_2(kn::CameraLayout* c, u8* a, u8* b) {
 // ---- 00107300 (from src/anon/batch_w9.cpp)
 namespace n00107300 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
+// Sets a camera's position, look-at point and roll.
 void kn__Camera__lookAtRoll(kn::CameraLayout* p, u8* a, u8* b, f32 f) asm("kn__Camera__lookAtRoll");
 void kn__Camera__lookAtRoll(kn::CameraLayout* p, u8* a, u8* b, f32 f) {
     u8* d = (u8*)&p->positionX;
@@ -599,6 +603,7 @@ void Camera::setRoll(f32 roll) { reinterpret_cast<CameraLayout*>(this)->roll = r
 
 // ---- 00107368 (from src/anon/batch_w4.cpp)
 namespace n00107368 {
+// Gets the camera position.
 void kn__Camera__getPosition(kn::CameraLayout* p, void* dst) asm("kn__Camera__getPosition");
 void kn__Camera__getPosition(kn::CameraLayout* p, void* dst) {
     void* src = &p->positionX;
@@ -657,6 +662,7 @@ f32* kn__Camera__getEyeFromMatrix(f32* out, kn::CameraLayout* o) {
 
 // ---- 00107478 (from src/anon/batch_w5.cpp)
 namespace n00107478 {
+// Gets the camera look-at point.
 void kn__Camera__getReference(u8* src, u8* dst) asm("kn__Camera__getReference");
 void kn__Camera__getReference(u8* src, u8* dst) {
     src += 0x60;
@@ -921,6 +927,7 @@ extern W2399B kn_camera_single[2] asm("kn_camera_single");
 extern s32 kn_camera_index asm("kn_camera_index");
 void kn__Projection__calcMatrix(W2399A*) asm("kn__Projection__calcMatrix");
 void kn__Camera__calcViewMatrix(W2399B*) asm("kn__Camera__calcViewMatrix");
+// Camera task: copies the camera and projection to the single view copies and works out the matrices.
 void kn__camera_task(void) asm("kn__camera_task");
 void kn__camera_task(void)
 {

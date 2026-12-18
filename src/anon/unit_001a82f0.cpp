@@ -134,6 +134,7 @@ void YS__TREASURE__Init(void) {
     s_ring.tail = 0;
 }
 
+// Gets the next slot of the 8-entry treasure info ring buffer.
 RING_ENT* YS__TREASURE__GetInfo(void) {
     u32* p = (u32*)&s_ring;
     s32 idx = (s32)p[1];

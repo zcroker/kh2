@@ -105,6 +105,7 @@ s32 YS__CROWDEFFECT__run_callback(Obj1dbc58* o) {
     return 1;
 }
 
+// Returns whether a crowd effect point is outside the view (tests a box around it).
 void YS__CROWDEFFECT__is_culling(const kn::FVector& p) {
     static const kn::FVector lo(-256.0f, -512.0f, -256.0f, 0.0f);
     static const kn::FVector hi(256.0f, 0.0f, 256.0f, 0.0f);

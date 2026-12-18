@@ -59,6 +59,7 @@ u32 YS__MOTION__release_dtor2(void* p) {
 namespace g3 {
 u32 get_flag_bit0(u32, u32, u32, u32) asm("get_flag_bit0");
 
+// Returns whether a motion set holds raw (baked per-frame) motions.
 u32 YS__MOTIONSET__is_raw(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = *(u32*)((u32)r4 + (s32)(0));

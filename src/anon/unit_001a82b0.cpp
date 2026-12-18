@@ -11,6 +11,7 @@ namespace n001a82b0 {
 struct E2495 { u8 d[12]; };
 struct H2495 { u16 a; u16 n; E2495 e[1]; };
 extern H2495* D_01c6cb98 asm("D_01c6cb98");
+// Steps through the treasure table: the first entry for null, else the next one, or null at the end.
 /*TARGET 001a82b0*/
 E2495* YS__TREASURE__TABLE__Each(E2495* p) asm("YS__TREASURE__TABLE__Each");
 E2495* YS__TREASURE__TABLE__Each(E2495* p) {

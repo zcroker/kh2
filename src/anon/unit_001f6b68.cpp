@@ -166,6 +166,7 @@ struct In { u8 pad[8]; s32 a; u8 p2[4]; s32 b; };
 extern s32 ppp_stop asm("ppp_stop");
 extern Mgr* ppp_part_mng asm("ppp_part_mng");
 void KeBornPtCmlp(u8*, In*, u8*) asm("KeBornPtCmlp");
+// Particle step: spawns particles at points, unless particles are stopped or the inputs are unset.
 void func_001f6e38(u8* o, In* in, u8* c) asm("func_001f6e38");
 void func_001f6e38(u8* o, In* in, u8* c) {
     if (ppp_stop != 0) return;

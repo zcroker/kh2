@@ -114,6 +114,7 @@ extern void* ys_prize_kind7_instance asm("ys_prize_kind7_instance");
 extern const u8 D_0036e0f8[] asm("D_0036e0f8");
 extern const u8 D_0036e108[][16] asm("D_0036e108");
 void prize_appear_scattered(void*, const void*, u32) asm("prize_appear_scattered");
+// Drops prizes by kind: for each of the 9 prize kinds, scatters the given count of that prize.
 void prize_drop_by_counts(u32 a0, u8* cnt) asm("prize_drop_by_counts");
 void prize_drop_by_counts(u32 a0, u8* cnt)
 {

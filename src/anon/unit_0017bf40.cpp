@@ -208,6 +208,7 @@ f32 YS__OBJ__get_jump_height_2(u8*, void*) asm("YS__OBJ__get_jump_height_2");
 void* TASK_MANAGER__create_thread(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 
+// Jump target for the idle action: copies the object position and raises Y to its jump height.
 u8* YS__ACTION_IDLE__Jump(u8* out, u8* obj, void* a2, u8 flag) {
     u8* src = (u8*)&((YsObj17b*)obj)->pos;
     if (out != src) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(out), "r"(src) : "$8", "memory");

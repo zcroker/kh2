@@ -119,6 +119,7 @@ extern St32 save_data asm("save_data");
 void* func_001a15d0(s32, s32) asm("func_001a15d0");
 void YS__SHEET__max_drive(void*) asm("YS__SHEET__max_drive");
 void YS__SHEET__Free(void*) asm("YS__SHEET__Free");
+// Fills the saved drive gauge to full using a temporary stat sheet.
 void sheet_apply_max_drive(void) asm("sheet_apply_max_drive");
 void sheet_apply_max_drive(void) {
     save_data.a = 0;
@@ -248,6 +249,7 @@ void idx_load(s32 arg0) {
 namespace n001adea8 {
 extern u32* D_01c6cfb4 asm("D_01c6cfb4");
 extern u32 D_01c6cfb8 asm("D_01c6cfb8");
+// Loads the group index file (000gumi.idx) into memory after the main index.
 void idx_load_gumi() asm("_Z13idx_load_gumiv");
 void idx_load_gumi() {
     u32* p = D_01c6cfb4;
@@ -858,6 +860,7 @@ u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
 BarEntry* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
 extern u32 D_00350de8 asm("D_00350de8");
 extern u32 D_01c94040[] asm("D_01c94040");
+// Loads the local set table and stores its 19 entries.
 void YS__LOCALSET__SysInit(void) asm("YS__LOCALSET__SysInit");
 void YS__LOCALSET__SysInit(void) {
     u32 v = YS__DATABUFF__ReadBar(D_00350de8);
@@ -1180,6 +1183,7 @@ void YS__GAMEOVER__GAMEOVER(...) asm("YS__GAMEOVER__GAMEOVER");
 u32 func_001050d8(...) asm("func_001050d8");
 void gameover_create_mode1() asm("_Z21gameover_create_mode1v");
 extern u32 ys_gameover_instance asm("ys_gameover_instance");
+// Creates the game over object (mode 1) if there is none.
 void gameover_create_mode1() {
     if (ys_gameover_instance != 0) {
         return;
@@ -1706,6 +1710,7 @@ void voice_wait_clear_pending(void) {
 namespace n001afe30 {
 struct E1af { u32 a; s32 key; u32 c; };
 extern E1af D_01c94090[3] asm("D_01c94090");
+// Returns which of the 3 voice banks holds the given voice key, or -1.
 s32 YS__VOICE__GetBank(s32 key) asm("YS__VOICE__GetBank");
 s32 YS__VOICE__GetBank(s32 key) {
     s32 i;
@@ -1720,6 +1725,7 @@ s32 YS__VOICE__GetBank(s32 key) {
 namespace n001afe70 {
 u8* YS__VOICE__GetTableNum(u32, u32, u32) asm("YS__VOICE__GetTableNum");
 int voice_table_pick_random(u8*, u32, u32) asm("voice_table_pick_random");
+// Picks a voice from the voice table; returns -1 if there is none.
 int voice_table_pick(u32 a, u32 b, u32 c, u32* out) asm("voice_table_pick");
 int voice_table_pick(u32 a, u32 b, u32 c, u32* out) {
     u8* r = YS__VOICE__GetTableNum(a, b, c);
@@ -1809,6 +1815,7 @@ s32 voice_table_pick_random(Tbl273* t, s32 a1, s32 a2) {
 // ---- 001b0148 from src/anon/batch_w12.cpp
 namespace n001b0148 {
 s32 YS__VOICE__GetPartyNum(s32, s32) asm("YS__VOICE__GetPartyNum");
+// Resolves a voice speaker id: -3 means a party member, other negatives give -1.
 s32 voice_resolve_speaker(s32 x, s32 a, s32 v, s32 b) asm("voice_resolve_speaker");
 s32 voice_resolve_speaker(s32 x, s32 a, s32 v, s32 b) {
     if (v < 0) {
@@ -1867,6 +1874,7 @@ void YS__VOICE__deletingDtor(void** p) {
 
 // ---- 001b0210 from src/anon/batch_w13.cpp
 namespace n001b0210 {
+// Requests a voice clip if nothing is playing or the new one has at least the same priority.
 void YS__VOICE__request(YsVoice* p, s32 a1, s32 a2, s32 a3) asm("YS__VOICE__request");
 void YS__VOICE__request(YsVoice* p, s32 request_id, s32 request_priority, s32 a3) {
     if ((p->request_id < 0 && p->field_10 == 0) || request_priority >= p->request_priority) {

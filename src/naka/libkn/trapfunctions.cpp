@@ -264,6 +264,7 @@ static void trap_2f0d20(BD_VALUE* bd) {
     kn__Friend__setCommandItem(OBJ(bd), bd[1].i, ((KnTrapRef*)bd[2].p)->obj, bd[3].i);
 }
 
+// Script call: returns whether the ally's controller is active and the ally has flag 0x20000 set.
 static void trap_2f0d50(BD_VALUE* bd) {
     u8* o = (u8*)bd[0].p;
     YsFriendSub* t = YS_FRIEND(o)->ctl_friend;
@@ -281,6 +282,7 @@ void trap_friend_get_player_attacker(BD_VALUE* bd) {
     kn__Stitch__move_request(Friend_getPersonality(OBJ(bd)), bd[1].i);
 }
 
+// Script call: returns the last ally in the list and, if asked, removes it as a player attacker.
 static void trap_2f0de0(BD_VALUE* bd) {
     s32 add = bd[0].p != 0;
     void* p = friend_obj_list_get(-1);
@@ -297,6 +299,7 @@ void trap_friend_get_action_param(BD_VALUE* bd) {
     bd[0].i = kn__FriendPersonality__getActionParam(Friend_getPersonality(OBJ(bd)), bd[1].i);
 }
 
+// Script call: returns whether the ally is in any of three states (flags 4, 8 or 0x10).
 static void trap_2f0ea0(BD_VALUE* bd) {
     u32 f = YS_FRIEND(OBJ(bd))->flags_160;
     s32 result = 0;

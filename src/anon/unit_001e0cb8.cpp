@@ -49,6 +49,7 @@ extern u32 SR_00354648 asm("D_00354648");
 
 // 001e0cb8 (was src/anon/tiny_auto80.cpp)
 namespace n001e0cb8 {
+// Laser init: sets its index and clears its counters.
 /*TARGET 001e0cb8*/
 void ryj_laser_init_index(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20ryj_laser_init_indexjjjj");
 void ryj_laser_init_index(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -633,6 +634,7 @@ namespace n001e1638 {
 
 void ryj__LASER__move(void*) asm("ryj__LASER__move");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Laser state 4: moves the laser and after 30 frames switches to state 6.
 /*TARGET 001e1638*/
 void ryj_laser_state4_move_timed(u8* a0) asm("ryj_laser_state4_move_timed");
 void ryj_laser_state4_move_timed(u8* a0) {
@@ -1399,6 +1401,7 @@ static inline __attribute__((always_inline)) void DestroyArr(u8* t, s32 off, s32
     done:;
     }
 }
+// Particle manager teardown: frees its data and destroys its three part arrays.
 void func_001e27f8(u8* t) asm("func_001e27f8");
 void func_001e27f8(u8* t)
 {
@@ -3315,6 +3318,7 @@ extern "C" char D_01d9e5b0[], str_ppp_work_stats_fmt[];
 u64 fptodp(f32) asm("fptodp");
 // float_to_double
 s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z7sprintfjjjj");
+// Builds the particle performance text (work use and counters) for the debug display.
 /*TARGET 001e6188*/
 char* pppPrintPerformance(void) asm("pppPrintPerformance");
 char* pppPrintPerformance(void) {
@@ -3524,6 +3528,7 @@ extern u8 D_01d9e6b0 asm("D_01d9e6b0");
 void ppp_vram_restore(void) asm("ppp_vram_restore");
 void ppp_send_fogcol(void) asm("ppp_send_fogcol");
 void func_0021c9b0(void) asm("func_0021c9b0");
+// Particle draw setup: restores the effect VRAM, sends the fog colour and resets the draw counters.
 /*TARGET 001e6648*/
 void pppInitDraw(void) asm("pppInitDraw");
 void pppInitDraw(void) {
@@ -3544,6 +3549,7 @@ extern S8_01da8cd0 ppp_perf_counters asm("ppp_perf_counters");
 extern S2_00354690 D_00354690 asm("D_00354690");
 void pppInitDraw(void) asm("pppInitDraw");
 void func_001e2b68(void) asm("func_001e2b68");
+// Particle draw prepare: clears the performance counters and resets the last used draw state.
 /*TARGET 001e6688*/
 void pppPartDrawReady(void) asm("pppPartDrawReady");
 void pppPartDrawReady(void) {
@@ -4435,6 +4441,7 @@ namespace n001e7810 {
 // Runs every registered handler's optional callback (slot +16).
 typedef void (*Fn1e7810)(u8*);
 struct O1e7810 { u8 pad[100]; s32 n; u8 pad2[16]; u8** tbl; };
+// Runs the handler list of a particle manager.
 /*TARGET 001e7810*/
 void ppp_mng_run_handlers_slot16(O1e7810* p) asm("ppp_mng_run_handlers_slot16");
 void ppp_mng_run_handlers_slot16(O1e7810* p) {
@@ -4469,6 +4476,7 @@ namespace n001e78e0 {
 typedef void (*VFnP)(void*);
 struct Obj1e7 { u8 _0[24]; VFnP fn; };
 struct Mgr1e7 { u8 _0[100]; s32 n; u8 _68[16]; Obj1e7** objs; };
+// Runs the handler list of a particle manager (second list).
 /*TARGET 001e78e0*/
 void ppp_mng_run_handlers_slot24(Mgr1e7* p) asm("ppp_mng_run_handlers_slot24");
 void ppp_mng_run_handlers_slot24(Mgr1e7* p) {

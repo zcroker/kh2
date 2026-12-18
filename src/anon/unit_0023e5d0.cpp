@@ -175,6 +175,7 @@ struct __attribute__((aligned(16))) FV { f32 x, y, z; u32 w;
         return *this;
     }
 };
+// Sets the position of a model slot in a menu 3D layout.
 void func_0023e7d8(Tz::MenuObjLayout* p, s32 i, f32 x, f32 y, f32 z) asm("func_0023e7d8");
 void func_0023e7d8(Tz::MenuObjLayout* p, s32 i, f32 x, f32 y, f32 z) {
     Tz::MenuObjLayout* o = p;
@@ -216,6 +217,7 @@ struct __attribute__((aligned(16))) FV { f32 x, y, z; u32 w;
         return *this;
     }
 };
+// Sets the rotation of a model slot in a menu 3D layout.
 void func_0023e878(Tz::MenuObjLayout* p, s32 i, f32 x, f32 y, f32 z) asm("func_0023e878");
 void func_0023e878(Tz::MenuObjLayout* p, s32 i, f32 x, f32 y, f32 z) {
     Tz::MenuObjLayout* o = p;
@@ -506,6 +508,7 @@ namespace n0023ed00 {
 extern u8  D_0035eb80 asm("D_0035eb80");
 extern u8  D_0035eb81 asm("D_0035eb81");
 void pad_push_button_map(...) asm("pad_push_button_map");
+// Saves the button map and switches to the menu one, if asked.
 /*TARGET 0023ed00*/
 void Tz__MenuPad__Push() asm("_Z17Tz__MenuPad__Pushv");
 void Tz__MenuPad__Push() {
@@ -522,6 +525,7 @@ extern u8  D_0035eb80 asm("D_0035eb80");
 extern u8  D_0035eb81 asm("D_0035eb81");
 void pad_pop_button_map(...) asm("pad_pop_button_map");
 void set_global_byte1(...) asm("set_global_byte1");
+// Restores the menu button map if it was changed.
 /*TARGET 0023ed38*/
 void menubase_restore_pad_map() asm("_Z24menubase_restore_pad_mapv");
 void menubase_restore_pad_map() {
@@ -635,6 +639,7 @@ void menu_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16menu_free
 /*TARGET 0023ee68*/
 void menu_free_if_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16menu_free_if_setjjjjjjjj");
 extern u32 D_0035eb88_ee68 asm("tz_menu_allocator");
+// Frees a menu memory block through the menu allocator, if the pointer is set.
 void menu_free_if_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     if (a0 != 0) {
         u32 obj = D_0035eb88_ee68;
@@ -676,6 +681,7 @@ namespace n0023ef50 {
 char* GetImage_w1517(void* t, s32 i) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
 struct ImgSub_w1517 { u8 pad[0x28]; void* img; char* Get(s32 i) { return GetImage_w1517(img, i); } };
 struct T_0023ef50 { u8 pad[0x28]; s32 n; u8 p2[4]; ImgSub_w1517 sub; };
+// Turns on the image cache flag of every layout entry.
 /*TARGET 0023ef50*/
 void Tz__Layout__SetImageCache(T_0023ef50* a0) asm("Tz__Layout__SetImageCache");
 void Tz__Layout__SetImageCache(T_0023ef50* a0) {  // list_enable_all
@@ -791,6 +797,7 @@ u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0023f140 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0023f140 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns whether the menu layout has changed to the next one.
 /*TARGET 0023f140*/
 u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21Tz__Layout__isChgNextjjjj");
 u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3) {

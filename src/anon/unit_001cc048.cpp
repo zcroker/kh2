@@ -118,6 +118,7 @@ void YS__PRIZE_CA__dtor_delete(void** self) {
     func_00105110(self);
 }
 
+// Drops a prize scattered around a point and marks it.
 u8* PrizeSetAppear(void* self, void* pos) asm("_ZN2YS5PRIZE6appearEPKNS_11PRIZEEFFECT5PARAMERKN2kn7FVectorE");
 u8* PrizeSetAppear(void* self, void* pos)
 {

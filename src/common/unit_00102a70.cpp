@@ -87,6 +87,7 @@ void func_00136b00(void);
 void AREA__Exit(void);
 void func_002b9e80_v(void) asm("SOUND__fieldInit");
 void func_00102448(TASK*, s32);  // Tz::TaskYield
+// Field exit task: stops area sounds, leaves the area and ends the task.
 void func_00102b90(TASK* t) {
     dk__BGSE__fieldExit();
     func_00136b00();

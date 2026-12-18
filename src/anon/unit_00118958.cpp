@@ -19,6 +19,7 @@ namespace n00118958 {
 u32 kn__Friend__checkMpRatio(...) asm("kn__Friend__checkMpRatio");
 // count_reached_threshold_b
 extern "C" u32 func_00111e38(...) asm("func_00111e38");
+// Stitch condition: returns whether the player's MP ratio passes the check in the condition data.
 /*TARGET 00118958*/
 u32 kn_stitch_cond_mp_ratio(u32 a0) asm("_Z23kn_stitch_cond_mp_ratioj");
 u32 kn_stitch_cond_mp_ratio(u32 a0) {

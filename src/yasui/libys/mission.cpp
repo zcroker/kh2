@@ -173,6 +173,7 @@ void YS__MISSION__Activate(void) {
     if (p) YS__MISSION__activate(p);
 }
 
+// Ends the current mission, if any, and clears the current mission pointer.
 void func_001bb468(void) {
     YsMission* p = ys_mission_current;
     if (p) {
@@ -327,6 +328,7 @@ void func_001bb8f0() {
     return func_001c8d98((u32)&ys_mutex_2, 0);
 }
 
+// Opens the information window of the current mission or of the given id.
 void YS__MISSION__ShowInformation(s32 n) {
     if (n == 0) {
         if (!w1758_ys_mission_isexec()) return;
@@ -382,6 +384,7 @@ u32 YS__MISSION__GetCurrentId(void) {
     return p->id;
 }
 
+// Returns whether the current mission gives no EXP.
 u32 YS__MISSION__IsNoExp(void) {
     YsMission* p = ys_mission_current;
     if (p == 0) return 0;

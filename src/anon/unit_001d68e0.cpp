@@ -217,6 +217,7 @@ u32 func_001d6c48() { return D_003527e0; }
 namespace n001d6c58 {
 u32 YS__INDICATION__release_lockon(...) asm("YS__INDICATION__release_lockon");
 extern YsIndication* D_003527e0 asm("D_003527e0");
+// Releases the command hint lock-on, if any.
 void func_001d6c58(void) asm("func_001d6c58");
 void func_001d6c58(void) {
     YsIndication* t6 = D_003527e0;
@@ -230,6 +231,7 @@ void func_001d6c58(void) {
 namespace n001d6c88 {
 u32 func_001d6ab0(...) asm("func_001d6ab0");
 extern YsIndication* D_003527e0 asm("D_003527e0");
+// Hides the command hint, if any (probably).
 void func_001d6c88(void) asm("func_001d6c88");
 void func_001d6c88(void) {
     YsIndication* t6 = D_003527e0;
@@ -270,6 +272,7 @@ W2361Ent* YS__SUMMON_TABLE__Each(W2361Ent* e) {
 namespace n001d6d00 {
 extern YsSummonTable* sys_sumn asm("sys_sumn");
 u16* YS__SUMMON_TABLE__Each(u16*) asm("YS__SUMMON_TABLE__Each");
+// Returns the 1-based index of a summon in the summon table, or 0.
 s32 YS__SUMMON_TABLE__find_index(u32 id) asm("YS__SUMMON_TABLE__find_index");
 s32 YS__SUMMON_TABLE__find_index(u32 id) {
     u16* e = 0;
@@ -316,6 +319,7 @@ u32 func_001d6d88(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d6da8 {
 u8* YS__SUMMON_TABLE__Each(u8*) asm("YS__SUMMON_TABLE__Each");
 s32 func_001a3570(u16) asm("func_001a3570");
+// Writes the ids of all summons the player has into a list ending with 0.
 void YS__SUMMON_TABLE__MakeList(u16* out) asm("YS__SUMMON_TABLE__MakeList");
 void YS__SUMMON_TABLE__MakeList(u16* out) {
     u8* n = 0;
@@ -328,6 +332,7 @@ void YS__SUMMON_TABLE__MakeList(u16* out) {
 // 001d6e08 (from src/anon/batch_w28.cpp)
 namespace n001d6e08 {
 void YS__OBJENTRY__ReadRequest(u32, s32, u32) asm("YS__OBJENTRY__ReadRequest");
+// Summon table: queues reads of the summon's two object entries.
 void YS__SUMMON_TABLE__read(u8* p) asm("YS__SUMMON_TABLE__read");
 void YS__SUMMON_TABLE__read(u8* p) {
     u32* q = (u32*)(p + 4);
@@ -354,6 +359,7 @@ int YS__SUMMON_TABLE__has_any(void) {
 namespace n001d6ec8 {
 u8* YS__SUMMON_TABLE__Each(u8*) asm("YS__SUMMON_TABLE__Each");
 s32 func_001a3570(u16) asm("func_001a3570");
+// Returns the highest summon level: 2 plus the levels of all summons, skipping 6.
 s32 YS__SUMMON_LEVEL__GetMax(void) asm("YS__SUMMON_LEVEL__GetMax");
 s32 YS__SUMMON_LEVEL__GetMax(void) {
     s32 n = 2;

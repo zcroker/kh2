@@ -66,6 +66,7 @@ namespace n00127fb8 {
 // set_vtbl_347940
 u32 kn__Motion__dtor_base(u32, u32, u32, u32) asm("_Z21kn__Motion__dtor_basejjjj");
 extern u8 kn_motion_prototype0_vtable asm("kn_motion_prototype0_vtable");
+// Motion prototype destructor (base variant): restores its vtable and runs the motion destructor.
 /*TARGET 00127fb8*/
 u32 kn__MotionPrototype0__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z31kn__MotionPrototype0__dtor_basejjjj");
 u32 kn__MotionPrototype0__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -83,6 +84,7 @@ namespace n00127fe0 {
 // set_vtbl_347940
 u32 kn__Motion__dtor_base(u32, u32, u32, u32) asm("_Z21kn__Motion__dtor_basejjjj");
 extern u8 kn_motion_prototype0_vtable asm("kn_motion_prototype0_vtable");
+// Motion prototype destructor: restores its vtable and runs the motion destructor.
 /*TARGET 00127fe0*/
 u32 kn__MotionPrototype0__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26kn__MotionPrototype0__dtorjjjj");
 u32 kn__MotionPrototype0__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {

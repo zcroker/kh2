@@ -282,6 +282,7 @@ struct T1b8 {
 };
 extern T1b8* progress_wldf asm("progress_wldf");
 void YS__WORLDFLAG__Set(u8) asm("YS__WORLDFLAG__Set");
+// Progress callback: sets every world flag that is tied to the given progress key.
 void YS__WORLDFLAG__ProgressCallback(u32 key) asm("YS__WORLDFLAG__ProgressCallback");
 void YS__WORLDFLAG__ProgressCallback(u32 key) {
     E1b8* e = progress_wldf->e;
@@ -295,6 +296,7 @@ void YS__WORLDFLAG__ProgressCallback(u32 key) {
 // 001b8d60 (was src/anon/batch_w12.cpp)
 namespace n001b8d60 {
 extern u8 ys_worldflag_bits[] asm("ys_worldflag_bits");
+// Copies out the list of changed world flags and clears the change count; returns the count.
 u8 YS__WORLDFLAG__GetUpdateFlag(u8* dst) asm("YS__WORLDFLAG__GetUpdateFlag");
 u8 YS__WORLDFLAG__GetUpdateFlag(u8* dst) {
     s32 i;

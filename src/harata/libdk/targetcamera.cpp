@@ -180,6 +180,7 @@ u32 dk::TargetCamera::checkVisibleObject(TcVec obj, s32* rc) {
     return f;
 }
 
+// Target camera: saves the camera eye and the locked-on target's position into the saved camera points.
 void targetcamera_save_eye_and_target(TcCam* c) {
     TcVec* src = &c->eye;
     TcVec* v = YS__OBJ__get_pos(c->target);
@@ -192,6 +193,7 @@ void targetcamera_save_eye_and_target(TcCam* c) {
 // A global constant in the original: it stays in .rodata although the multiply becomes an add.
 extern const f32 D_0036b37c = 2.0f;
 
+// Target camera: when the camera is clipped from below only, tilts its pitch; returns whether it did.
 u32 targetcamera_adjust_pitch_on_clip(TcCam* c, u32 clip) {
     f32 k = dk_vsync_func_frame_time;
     if (clip & 1) return 0;

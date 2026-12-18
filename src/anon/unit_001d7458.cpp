@@ -180,6 +180,7 @@ void colosseum_prize_appear(u32 a0, s32 i) {
 // 001d76c8 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n001d76c8 {
 u32 prize_colosseum_phase_move(u32, u32, u32, u32) asm("prize_colosseum_phase_move");
+// Coliseum prize: runs one move step and returns whether it is done (probably).
 u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3) asm("prize_colosseum_phase_move_step");
 u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -213,6 +214,7 @@ struct VT208 { void* f[22]; void (*fn)(void*, void*); };
 struct Obj208 { VT208* vt; };
 struct O80_208 { char pad[80]; Obj208* o; };
 u8 obj_bounce_on_ground(u32 p, f32 f) asm("obj_bounce_on_ground");
+// Coliseum prize move: bounces it on the ground and runs its phase handler.
 void prize_colosseum_phase_move(u32, u32, u32, u32) asm("_Z26prize_colosseum_phase_movejjjj");
 void prize_colosseum_phase_move(u32 a, u32, u32, u32) {
     O80_208* s = (O80_208*)a;
@@ -422,6 +424,7 @@ void YS__STOP__exec(u32 a0) {
 // 001d7b10 (from src/anon/batch_w40.cpp)
 namespace n001d7b10 {
 u8* YS__STOP__get_kind_data(u32) asm("YS__STOP__get_kind_data");
+// Rebuilds the stop flags as the union of the flags of every active stop kind (up to 4).
 void YS__STOP__update_flags(u16* p) asm("YS__STOP__update_flags");
 void YS__STOP__update_flags(u16* p) {
     *p = 0;
@@ -559,6 +562,8 @@ namespace n001d7cd0 {
 extern u8 ys_enemybase_vtable[] asm("ys_enemybase_vtable");
 void func_001b3b70(void*, void*, s32, u32) asm("func_001b3b70");
 s32 YS__OBJ__is_kinoko(void*) asm("YS__OBJ__is_kinoko");
+// Enemy base constructor: builds the battle object, sets the enemy vtable and flags, and default settings unless
+// it is a mushroom enemy.
 void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) asm("YS__ENEMYBASE__ENEMYBASE_base");
 void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) {
     func_001b3b70(p, q, 3, c);
@@ -574,6 +579,8 @@ namespace n001d7d68 {
 void func_001b3b70(void*, void*, s32, u32) asm("func_001b3b70");
 s32 YS__OBJ__is_kinoko(void*) asm("YS__OBJ__is_kinoko");
 extern u8 ys_enemybase_vtable[] asm("ys_enemybase_vtable");
+// Enemy base constructor: builds the battle object, sets the enemy vtable and flags, and default settings unless
+// it is a mushroom enemy.
 void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b) asm("YS__ENEMYBASE__ENEMYBASE");
 void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b) {
     func_001b3b70(o, a, 3, b);
@@ -652,6 +659,7 @@ struct SysPtyaTable {
 };
 typedef char check_SysPtyaTable_count[(offsetof(SysPtyaTable, count) == 4) ? 1 : -1];
 typedef char check_SysPtyaTable_entry[(offsetof(SysPtyaTable, entry) == 8) ? 1 : -1];
+// Returns whether the party table has an entry at the index.
 u32 offset_table_has_entry(u32 a0) {
     SysPtyaTable* t = (SysPtyaTable*)sys_ptya;
     u32 ret = 0;
@@ -664,6 +672,7 @@ u32 offset_table_has_entry(u32 a0) {
 namespace n001d7f40 {
 struct E68 { u8 id; u8 pad[67]; };
 struct T1d7 { s32 n; E68 e[1]; };
+// Returns the slot index whose id byte matches, or -1.
 s32 find_slot_by_byte(T1d7* t, u32 id) asm("find_slot_by_byte");
 s32 find_slot_by_byte(T1d7* t, u32 id) {                      
     s32 i;
@@ -677,6 +686,7 @@ s32 find_slot_by_byte(T1d7* t, u32 id) {
 // 001d7f80 (from src/anon/batch_w63.cpp)
 namespace n001d7f80 {
 typedef void (*VFn)(void*);
+// Mission display: turns on every mission 2D part that is not hidden and marks the parts as active.
 void YS__MISSION__activate_2d(u8* p) asm("YS__MISSION__activate_2d");
 void YS__MISSION__activate_2d(u8* p) {
     for (s32 i = 0; i < ((YsMissionParts*)p)->part2d_count; i++) {
@@ -713,6 +723,7 @@ void YS__MISSION__Reactivate2d(u32 a0) {
 
 // 001d8070 (from src/anon/batch_w57.cpp)
 namespace n001d8070 {
+// Mission display: turns off every mission 2D part and marks the parts as inactive.
 void YS__MISSION__deactivate_2d(u8* t) asm("YS__MISSION__deactivate_2d");
 void YS__MISSION__deactivate_2d(u8* t) {
     for (s32 i = 0; i < ((YsMissionParts*)t)->part2d_count; i++) {
@@ -1370,6 +1381,7 @@ namespace n001d8d08 {
 s32 YS__MISSION__is_exec_flag4_clear(s32) asm("YS__MISSION__is_exec_flag4_clear");
 void* func_001bbcb0(void) asm("func_001bbcb0");
 void YS__MISSION__SetGauge(s32, f32) asm("YS__MISSION__SetGauge");
+// Adds to a mission gauge value if the mission runs and the gauge is shown.
 void YS__MISSION__AddGauge(s32 i, f32 v) asm("YS__MISSION__AddGauge");
 void YS__MISSION__AddGauge(s32 i, f32 v) {
     if (YS__MISSION__is_exec_flag4_clear(i) == 0) return;
@@ -1480,6 +1492,8 @@ f32 func_001d8eb8(u32 a0) {
 namespace n001d8f38 {
 u32 func_001bb4a0() asm("func_001bb4a0");
 u32 func_001bbcb0() asm("func_001bbcb0");
+// Returns whether the given mission gauge is shown and in its warning range; zero when no mission display is
+// active.
 u32 IsGaugeWarning_w1519(s32 i) asm("_ZN2YS7MISSION14IsGaugeWarningEi");
 u32 IsGaugeWarning_w1519(s32 i) {
     if (func_001bb4a0()) {
@@ -1589,6 +1603,7 @@ u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32) asm("_Z31YS__MISSION__Ge
 u32 func_001bb4a0(void) asm("func_001bb4a0");
 u8* func_001bbcb0(void) asm("func_001bbcb0");
 static inline bool entry_on(u32 o) { return ((YsMissionCombo*)(func_001bbcb0() + o + 0x260))->flags.bits.on; }
+// Returns the max combo count of the given mission combo counter, or 0.
 u32 YS__MISSION__GetMaxComboCounter(u32 i, u32, u32, u32) {
     u32 o = i << 6;
     if (func_001bb4a0()) {
@@ -1684,6 +1699,8 @@ namespace n001d9320 {
 struct W41VO { void** vt; u32 f4, f8; u32 flags; };
 u32 func_001bb4a0(void) asm("func_001bb4a0");
 u8* func_001bbcb0(void) asm("func_001bbcb0");
+// Combo counter warning: if the mission display is on and this combo counter is shown but not yet warned,
+// triggers its warning.
 void WarningComboCounter(s32 i) asm("_ZN2YS7MISSION19WarningComboCounterEi");
 void WarningComboCounter(s32 i) {
     u8* e = func_001bbcb0() + i * 64;
@@ -2115,6 +2132,7 @@ bool area_lottery_visit(void)
 
 // 001d9c68 (from src/anon/batch_w23.cpp)
 namespace n001d9c68 {
+// Returns whether all 5 bytes are 1.
 s32 all5_equal_one(u8* p) asm("all5_equal_one");
 s32 all5_equal_one(u8* p) {
     s32 i;

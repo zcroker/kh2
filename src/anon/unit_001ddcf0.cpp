@@ -673,6 +673,7 @@ s32 gap_001de798() { return func_001dcd88_798(); }
 namespace n001de7b0 {
 u32 ryj__EFFECT__TexCommonLoaded(...) asm("ryj__EFFECT__TexCommonLoaded");
 u32 ryj__EFFECT__load_texcommon(...) asm("ryj__EFFECT__load_texcommon");
+// Starts loading the common effect textures, or reports them as loaded.
 /*TARGET 001de7b0*/
 u32 ryj__PAX__ReadRequest(u32 a0) asm("_Z21ryj__PAX__ReadRequestj");
 u32 ryj__PAX__ReadRequest(u32 a0) {
@@ -759,6 +760,7 @@ struct Pair { u32 a, b; };
 void ryj__PAX__ExecTask(u32) asm("ryj__PAX__ExecTask");
 void ryj__EFFECT__release_all(void) asm("ryj__EFFECT__release_all");
 extern Pair ryj_pax_list asm("ryj_pax_list");
+// Ends all PAX effects: runs the task once more, clears the list and releases all effects.
 /*TARGET 001de910*/
 void ryj__PAX__Ensure(void) asm("ryj__PAX__Ensure");
 void ryj__PAX__Ensure(void) {

@@ -282,6 +282,7 @@ void flag_entry_set_state(B4* p, s32 a1) {
 namespace n001b6dd0 {
 struct u128 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__OBJ__prepare_jump(void*, void*) asm("YS__OBJ__prepare_jump");
+// Prepares a fly jump: sets up a normal jump to the target and marks it as a fly jump.
 /*TARGET 001b6dd0*/
 void YS__OBJ__prepare_flyjump(u8* p, u128* v) asm("YS__OBJ__prepare_flyjump");
 void YS__OBJ__prepare_flyjump(u8* p, u128* v) {
@@ -594,6 +595,7 @@ void YS__LEVELUP__ShowEffectDrive(void* p) {
 
 // 001b74b8 (was src/yasui/libys/levelup.cpp)
 namespace YS { namespace LEVELUP { // method 001b74b8
+// Info record constructor: empty, no messages.
 /*TARGET 001b74b8*/
 INFO::INFO() {
     INFO_Layout* i = reinterpret_cast<INFO_Layout*>(this);
@@ -777,6 +779,7 @@ u32 func_001b77a8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001b77d0 (was src/anon/tiny.cpp)
 namespace n001b77d0 {
 extern u32 D_0036dad0 asm("D_0036dad0");
+// Returns the message id of an object part.
 /*TARGET 001b77d0*/
 u32 YS__OBJPART__GetMessageId(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YS__OBJPART__GetMessageIdjjjj");
 u32 YS__OBJPART__GetMessageId(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1153,6 +1156,7 @@ extern u8 D_003511c0 asm("D_003511c0");
 extern u32 qwbuf_base asm("qwbuf_base");
 extern u32 qwbuf_cur asm("qwbuf_cur");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
+// Waits for the GS path to finish and resets the quadword packet buffer, if it was used.
 /*TARGET 001b7f88*/
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void qwbuf_sync_reset(void) {
@@ -1304,6 +1308,7 @@ extern u8* qwbuf_cur asm("qwbuf_cur");
 extern u8* qwbuf_end asm("qwbuf_end");
 extern u8* qwbuf_base asm("qwbuf_base");
 extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
+// Points the quadword packet buffer at main RAM (16 KB) instead of the scratchpad.
 /*TARGET 001b8228*/
 void qwbuf_use_ram(void) asm("qwbuf_use_ram");
 void qwbuf_use_ram(void) {
@@ -1321,6 +1326,7 @@ extern u32 qwbuf_end asm("qwbuf_end");
 extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
 extern u32 qwbuf_base asm("qwbuf_base");
 extern u32 qwbuf_cur asm("qwbuf_cur");
+// Points the quadword packet buffer at the scratchpad (16 KB).
 /*TARGET 001b8258*/
 void qwbuf_use_scratchpad(void) asm("qwbuf_use_scratchpad");
 void qwbuf_use_scratchpad(void) {

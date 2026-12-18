@@ -374,6 +374,7 @@ u32 func_001c78e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001c7900 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001c7900 {
+// Prize effect: calls slot 22 of its owner.
 u32 YS__PRIZEEFFECT__call_owner_slot22(u32 prizeEffect, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZEEFFECT__call_owner_slot22");
 u32 YS__PRIZEEFFECT__call_owner_slot22(u32 prizeEffect, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 obj = (u32)((YsPrizeEffect*)prizeEffect)->owner;
@@ -402,6 +403,7 @@ struct F28 {
     u8 pad[0x28];
     u32 on : 1;
 };
+// Returns whether the prize is active and the object is close enough to pick it up.
 s32 YS__PRIZEEFFECT__can_get(u8* p, void* o) asm("YS__PRIZEEFFECT__can_get");
 s32 YS__PRIZEEFFECT__can_get(u8* p, void* o) {  // copy_quad_if_flag
     if (!((F28*)p)->on) return 0;
@@ -474,6 +476,7 @@ extern f32 D_01d498c0 asm("D_01d498c0");
 extern f32 D_01d498c4 asm("D_01d498c4");
 extern u8 ys_prize_effect_manager asm("ys_prize_effect_manager");
 void obj_reset_state_vectors(u8*) asm("obj_reset_state_vectors");
+// Static setup for prize effects: sets their angle constants.
 void YS__PRIZEEFFECT__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z37YS__PRIZEEFFECT__static_init_destructjjjj");
 void YS__PRIZEEFFECT__static_init_destruct(u32 a, u32 b, u32, u32) {
     NoTail nt;

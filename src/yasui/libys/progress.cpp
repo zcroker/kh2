@@ -242,6 +242,7 @@ u32 progress_CheckFlag(s32 flag) {
 namespace g4 {
 u32 func_00181500(u32, u32, u32, u32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
+// Returns the story progress result for progress flag 4139.
 u32 func_00181550(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS8PROGRESS8IsSecondEv");
 u32 func_00181550(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result;
@@ -257,6 +258,7 @@ namespace g5 {
 s32 func_00181500(void*) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 void func_00181178(void*) asm("_ZN2YS8PROGRESS7SetFlagEi");
 
+// If progress flag a is not set but b is, sets a and returns 1; else 0.
 s32 YS__PROGRESS__CheckAndSet(void* a, void* b) asm("YS__PROGRESS__CheckAndSet");
 s32 YS__PROGRESS__CheckAndSet(void* a, void* b) {
     if (!func_00181500(a) && func_00181500(b)) {
@@ -468,6 +470,7 @@ s32 func_00181a18(void) {
 namespace g12 {
 u32 func_00181500(u32, u32, u32, u32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
+// Returns the story progress result for progress flag 2256.
 u32 func_00181a70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS8PROGRESS13IsChapterSoraEv");
 u32 func_00181a70(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result;
@@ -483,6 +486,7 @@ namespace g13 {
 void func_00181178(u32) asm("_ZN2YS8PROGRESS7SetFlagEi");
 extern u8 save_data[] asm("save_data");
 
+// Sets two story progress flags and fixes a few save data values (probably a debug or story skip helper).
 void set_flag_impl(void* self, int) asm("_ZN2YS13TEST_PROGRESS8set_flagEi");
 void set_flag_impl(void* self, int) {
     func_00181178(0x4848);

@@ -86,6 +86,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 void YS__ITEMPIC__FreeImageData(u32) asm("YS__ITEMPIC__FreeImageData");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
+// Treasure box info teardown: removes its two sprites, frees the item picture and sends signal 36.
 void dk__TREASURE_BOX_INFO__destroy(u8* p) asm("dk__TREASURE_BOX_INFO__destroy");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) {
     if (((TreasureObj*)p)->image_data) {

@@ -27,6 +27,7 @@ extern void* D_0034aaa0 asm("D_0034aaa0");
 typedef void (*VFn)(void*);
 #define VDEL(o) if (o) { ((*(VFn**)o)[4])(o); o = 0; }
 void dk__BILLBOARD__exit(void*) asm("_Z19dk__BILLBOARD__exitPv");
+// Billboard shutdown: deletes the four billboard objects.
 void dk__BILLBOARD__exit(void*) asm("dk__BILLBOARD__exit");
 void dk__BILLBOARD__exit(void*)
 {

@@ -43,6 +43,7 @@ f32 func_002335e8(const V3* v) {
 
 // 00233618 (was gap)
 namespace n00233618 {
+// Returns the distance between two 3D points.
 f32 func_00233618(const V3* a, const V3* b) asm("func_00233618");
 f32 func_00233618(const V3* a, const V3* b) {
     V3 d;
@@ -70,6 +71,7 @@ namespace n00233708 {
         u32 v = (((u8*)&c)[i] * ((u8*)&m)[i]) >> 7; \
         if (v >= 256) ((u8*)&c)[i] = 0xff; else ((u8*)&c)[i] = v; \
     }
+// Multiplies each 8-bit colour channel of c by the matching channel of m.
 /*TARGET 00233708*/
 u32 rgba_modulate(u32 c, u32 m) asm("rgba_modulate");
 u32 rgba_modulate(u32 c, u32 m) {

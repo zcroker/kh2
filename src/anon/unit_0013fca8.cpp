@@ -54,6 +54,7 @@ u32 func_0013fca8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 0013fcd8 from src/anon/tiny_auto80_queue.cpp
 namespace n0013fcd8 {
 f32 func_002f8ad0(f32, f32) asm("_Z13func_002f8ad0ff");
+// Flips a vector in X and Z and passes it on (probably camera direction).
 void func_0013fcd8(u32 a0, f32* a1) asm("_Z13func_0013fcd8jPf");
 void func_0013fcd8(u32 a0, f32* a1) {
     f32 f0 = -a1[0];
@@ -518,6 +519,7 @@ void dk__ObjCamera__setDefaultFovRoll(void*) asm("dk__ObjCamera__setDefaultFovRo
 u32 func_00167f18(u32) asm("func_00167f18");
 void dk__ObjCamera__subjective_control(void*, u32) asm("dk__ObjCamera__subjective_control");
 typedef s32 (*VFn)(void*);
+// First person camera update: sets the field of view and roll and follows the target.
 void dk__ObjCamera__updateSubjective(u8* p) asm("dk__ObjCamera__updateSubjective");
 void dk__ObjCamera__updateSubjective(u8* p) {
     dk__ObjCamera__setDefaultFovRoll(p);                         

@@ -113,6 +113,7 @@ void GUMIBATTLE__Init(void) {
     gumi_battle_mode.ensure = (void*)GUMIBATTLE::Ensure;
 }
 
+// Sets the pause parameters for the Gummi Ship mode.
 void func_001040a8(s8 a, s8 b, s8 c, u32 e) {
     pause_param->a = a;
     pause_param->b = b;

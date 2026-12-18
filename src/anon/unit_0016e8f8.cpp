@@ -377,6 +377,7 @@ u32 func_0016f448(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; r
 
 // 0016f460 (from src/anon/tiny_leaf.cpp)
 namespace n0016f460 {
+// Returns whether the object entry has a motion set name.
 u32 YS__OBJENTRY__is_exist_mset(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__OBJENTRY__is_exist_mset");
 u32 YS__OBJENTRY__is_exist_mset(u32 a0, u32 a1, u32 a2, u32 a3) {                     
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -598,6 +599,7 @@ void objentry_set_friend_priority(void* p) {
 // 0016f930 (from src/anon/batch_w20.cpp)
 namespace n0016f930 {
 extern s32 D_004f63a8[] asm("D_004f63a8");
+// Returns the file cache priority for an ally slot, or the default priority.
 s32 objentry_find_friend_priority(s32 a) asm("objentry_find_friend_priority");
 s32 objentry_find_friend_priority(s32 a) {
     for (s32 i = 0; i < 2; i++) {
@@ -613,6 +615,7 @@ extern u32 D_0034dc98 asm("D_0034dc98");
 extern u32 D_01c5f460[] asm("D_01c5f460");
 u32 func_00106178(void*, int) asm("func_00106178");
 extern u8 D_004f6440[] asm("D_004f6440");
+// File cache init: allocates its heap and sets the default block sizes.
 void YS__CACHE_BUFF__init_heap(void) asm("YS__CACHE_BUFF__init_heap");
 void YS__CACHE_BUFF__init_heap(void) {
     D_0034dc98 = func_00106178(D_004f6440, 16384);
@@ -677,6 +680,7 @@ void set_table_word(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0016fab0 (from src/anon/tiny_auto80.cpp)
 namespace n0016fab0 {
 extern u32 D_01c5f460[] asm("D_01c5f460");
+// Sets the player block size and its address in the file cache.
 void YS__CACHE_BUFF__SetPlayerBlockSize(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__CACHE_BUFF__SetPlayerBlockSize");
 void YS__CACHE_BUFF__SetPlayerBlockSize(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
@@ -1033,6 +1037,7 @@ static inline __attribute__((always_inline)) YsCacheHeader* nxt1702e0(YsCacheHea
     if (p == 0) return ys_cache_buff_list;
     return p->next;
 }
+// Finds the file cache entry that holds the given address.
 YsCacheHeader* YS__CACHE_BUFF__SearchByAddr(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__CACHE_BUFF__SearchByAddrjjjj");
 YsCacheHeader* YS__CACHE_BUFF__SearchByAddr(u32 a0, u32 a1, u32 a2, u32 a3) {
     YsCacheHeader* p = 0;
@@ -1061,6 +1066,7 @@ void CacheBuffClear(s32 n) {
 namespace n001703a8 {
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 void YS__CACHE_BUFF__remove_header(YsCacheHeader*, s32) asm("YS__CACHE_BUFF__remove_header");
+// Removes every cached file with the given priority.
 void w8007_wtarget_001703a8(u32 id) asm("_Z32YS__CACHE_BUFF__RemoveByPriorityjjjj");
 void w8007_wtarget_001703a8(u32 id) {
     YsCacheHeader* n;
@@ -1126,6 +1132,7 @@ u32 func_00170518(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00170530 (from src/anon/batch_w17.cpp)
 namespace n00170530 {
 YsCacheHeader* YS__CACHE_BUFF__ReadRequestSub(u32, u32, u32) asm("YS__CACHE_BUFF__ReadRequestSub");
+// Queues a file cache read of the appendix type with the given sub id.
 YsCacheHeader* YS__CACHE_BUFF__ReadRequestApdx(u32 a, u32 b, s32 c, u32 d) asm("YS__CACHE_BUFF__ReadRequestApdx");
 YsCacheHeader* YS__CACHE_BUFF__ReadRequestApdx(u32 a, u32 b, s32 c, u32 d) {
     YsCacheHeader* v = YS__CACHE_BUFF__ReadRequestSub(a, b, d);
@@ -1538,6 +1545,7 @@ u8 YS__CACHE_BUFF__IsFlushing(void) {
 // 00170d18 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n00170d18 {
 u32 YS__CACHE_BUFF__SearchByAddr(u32, u32, u32, u32) asm("YS__CACHE_BUFF__SearchByAddr");
+// Returns the data address of the cached file at an address.
 u32 obj_get_payload(u32 a0, u32 a1, u32 a2, u32 a3) asm("obj_get_payload");
 u32 obj_get_payload(u32 a0, u32 a1, u32 a2, u32 a3) {                    
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -1566,6 +1574,7 @@ s32 cache_priority_get_category(s32 x) {
 // 00170db0 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n00170db0 {
 u32 YS__CACHE_BUFF__SearchByName(u32, u32, u32, u32) asm("YS__CACHE_BUFF__SearchByName");
+// Returns the priority of the cached file with the given name.
 u32 YS__CACHE_BUFF__GetPriority(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__CACHE_BUFF__GetPriority");
 u32 YS__CACHE_BUFF__GetPriority(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;

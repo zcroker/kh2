@@ -664,6 +664,7 @@ namespace n00142208 {
 u32 dk__OctCollFile__getPolygon(u32, u32, u32, u32) asm("_Z27dk__OctCollFile__getPolygonjjjj");
 void dk__OctCollFile__createPolygon(u8*, u32, u8*) asm("dk__OctCollFile__createPolygon");
 struct Out00142208 { u32 v[5]; ~Out00142208() {} };
+// Builds polygon i of the collision file into a static result and returns it.
 u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) {
     u8* p = (u8*)a0;
     u16 i = a1;

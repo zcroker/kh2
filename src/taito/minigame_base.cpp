@@ -174,6 +174,7 @@ struct MiniGame {
 };
 }
 
+// Minigame destructor (base variant): releases its work and clears the current minigame.
 void Ti__MiniGame__dtor_base(MG* p) {
     p->vt = (MGVt*)ti_mini_game_vtable;
     Ti__MGObj__release_work(p);
@@ -188,6 +189,7 @@ void Ti__MiniGame__dtor(MG* p) {
     p->active = 0;
 }
 
+// Minigame deleting destructor: releases its work, clears the current minigame and frees it.
 void Ti__MiniGame__dtor_delete(MG* p) {
     p->vt = (MGVt*)ti_mini_game_vtable;
     Ti__MGObj__release_work(p);
@@ -200,6 +202,7 @@ void Ti::MiniGame::make_data_path(char* out, char* name) {
     sprintf(out, "minigame/%s.bar", name);
 }
 
+// Returns the current minigame type, or 6 when there is no minigame.
 s32 Ti::MiniGame::type() {
     MG* g = ti_mini_game_current;
     s32 game_type = 6;
@@ -238,6 +241,7 @@ u32 Ti__MiniGame__is_enable_unit(u32 a) {
 
 u32 vf_culling(void* f, void* box) { return aabbox_transform_vertices((u8*)f + 16, box); }
 
+// Returns whether the minigame object is drawn and inside the view.
 u32 Ti::MiniGame::is_visible(const void* box) {
     u32 visible = 0;
     if (((MG*)this)->drawn != 0) {
@@ -246,6 +250,7 @@ u32 Ti::MiniGame::is_visible(const void* box) {
     return visible;
 }
 
+// Calls slot 12 of the current minigame, if any.
 void minigame_current_call_slot12(u32 a0) {
     MG* o = ti_mini_game_current;
     if (o != 0) {
@@ -253,6 +258,7 @@ void minigame_current_call_slot12(u32 a0) {
     }
 }
 
+// Minigame view task: builds the view-projection matrix and copies it to the model's matrix slot.
 void Ti__MiniGame__task_proc_view_info(MdlRef* view_ref) {
     u8* mdl = view_ref->mdl + 16;
     M4 m;
@@ -295,6 +301,7 @@ s32 Ti__MiniGame__obj_is_visible(void* a, u8* p)
     return vf_culling(a, buf) != 0;
 }
 
+// Returns whether the minigame object's bounding box is inside the view.
 bool Ti__MiniGame__obj_is_visible_2(u32, u8* p) {
     MG* d = ti_mini_game_current;
     W41S24* s = &((MGObj*)p)->bbox;
@@ -353,6 +360,7 @@ void wt_002cf058(u8* self, MGObj* obj) {
     else obj->flags_68 &= ~1;
 }
 
+// Calls slot 20 of the current minigame, if any.
 void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
     MG* o = ti_mini_game_current;
     if (o != 0) {
@@ -360,6 +368,7 @@ void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
     }
 }
 
+// Calls slot 20 of the current minigame; returns 1 if there is no minigame.
 u32 Ti__MiniGame__current_vcall20(u32 a0) asm("_Z29Ti__MiniGame__current_vcall20jjjj");
 u32 Ti__MiniGame__current_vcall20(u32 a0) {
     MG* o = ti_mini_game_current;
@@ -369,6 +378,7 @@ u32 Ti__MiniGame__current_vcall20(u32 a0) {
     return 1;
 }
 
+// Minigame collision check: in a minigame, objects of the same team do not collide.
 s32 Ti__MiniGame__check_obj_collision_ok(u8* pa, u8* pb) {
     MGObj* a = (MGObj*)pa;
     MGObj* b = (MGObj*)pb;

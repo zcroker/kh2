@@ -35,6 +35,8 @@ void sa__MUSICAL_TARGET__destroy(u8* p) {
     }
 }
 
+// Atlantica rhythm target update: on the first frame runs the 3D sprite update, after that the plain sprite
+// update.
 void sa__MUSICAL_TARGET__update(u8* p) {
     if (((SaMusicalTarget*)p)->started == 0) {
         dk__Sprite3D__update();
@@ -80,6 +82,7 @@ u32 MUSICAL_TARGET::init() {
     return dk__SpriteImage__create(sa_musical_target_image, 2000, imd, 11);
 }
 
+// Frees the shared Atlantica rhythm target image.
 void MUSICAL_TARGET::free() {
     u8* p = sa_musical_target_image;
     if (p != 0) {

@@ -185,6 +185,7 @@ struct BufG { s32 n0, n1, n2; u8* p0; u8* p1; u8* p2; };
 void draw_shape(BufG*) asm("draw_shape");
 void draw_model(BufG*) asm("draw_model");
 void draw_lamp(BufG*) asm("draw_lamp");
+// Particle step: draws the shape, model and lamp parts of the effect (probably a Ryj mega effect).
 void func_00206fd8(u8* base, u8* d, u8* c) asm("func_00206fd8");
 void func_00206fd8(u8* base, u8* d, u8* c) {
     BufG* s = (BufG*)(base + (*(s32**)(c + 12))[0] + 160);
@@ -245,6 +246,7 @@ void pppRyjMegaPlaceShape(PppPObj* a0, u32 a1, PppCmd* pppCmd) {
 
 // 00207128 (was gap, written for the unit)
 namespace n00207128 {
+// Particle step: clears the flag and counts up the first counter.
 void func_00207128(PppPObj* base, PppCmd* c) asm("func_00207128");
 void func_00207128(PppPObj* base, PppCmd* c) {
     s32* off = c->offs;
@@ -277,6 +279,7 @@ void pppRyjMegaPlaceModel(PppPObj* a0, u32 a1, PppCmd* pppCmd) {
 
 // 002071a8 (was gap, written for the unit)
 namespace n002071a8 {
+// Particle step: clears the flag and counts up the second counter.
 void func_002071a8(PppPObj* base, PppCmd* c) asm("func_002071a8");
 void func_002071a8(PppPObj* base, PppCmd* c) {
     s32* off = c->offs;
@@ -309,6 +312,7 @@ void pppRyjMegaPlaceLamp(PppPObj* a0, u32 a1, PppCmd* pppCmd) {
 
 // 00207230 (was gap, written for the unit)
 namespace n00207230 {
+// Particle step: clears the flag and counts up the third counter.
 void func_00207230(PppPObj* base, PppCmd* c) asm("func_00207230");
 void func_00207230(PppPObj* base, PppCmd* c) {
     s32* off = c->offs;
@@ -369,6 +373,7 @@ s8 rand_spread_s8(u8 n) {
 namespace n00207308 {
 struct A207 { u8 pad[16]; s32 a; s32 b; s32 c; };
 struct B207 { u8 pad[257]; u8 x; u8 pad2[4]; u8 y; };
+// Returns whether the megabirth model step can run (its needed parts are ready).
 /*TARGET 00207308*/
 s32 megabirth_model_can_update(A207* a, B207* b) asm("megabirth_model_can_update");
 s32 megabirth_model_can_update(A207* a, B207* b) {

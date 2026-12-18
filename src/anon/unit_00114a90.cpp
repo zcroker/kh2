@@ -91,6 +91,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_003464e8 asm("D_003464e8");
 extern u8 kn_auron_vtable asm("kn_auron_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Auron constructor: builds the friend personality base, sets the Auron vtable and his 10-entry table (probably actions).
 /*TARGET 00114ab0*/
 u32 kn__Auron__Auron(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Auron__Auronjjjjjjjj");
 u32 kn__Auron__Auron(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -126,6 +127,7 @@ u32 kn__Auron__Auron_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 namespace n00114b40 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_auron_vtable asm("kn_auron_vtable");
+// Auron destructor (base variant): restores the Auron vtable and runs the friend personality destructor.
 /*TARGET 00114b40*/
 u32 kn__Auron__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Auron__dtor_basejjjj");
 u32 kn__Auron__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -142,6 +144,7 @@ u32 kn__Auron__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n00114b68 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_auron_vtable asm("kn_auron_vtable");
+// Auron destructor: restores the Auron vtable and runs the friend personality destructor.
 /*TARGET 00114b68*/
 u32 kn__Auron__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Auron__dtorjjjj");
 u32 kn__Auron__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -192,6 +195,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346690 asm("D_00346690");
 extern u8 kn_pin_vtable asm("kn_pin_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Pin constructor: builds the friend personality base, sets the Pin vtable and his 8-entry table (probably actions).
 /*TARGET 00114be8*/
 u32 kn__Pin__Pin(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z12kn__Pin__Pinjjjjjjjj");
 u32 kn__Pin__Pin(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -228,6 +232,7 @@ u32 kn__Pin__Pin_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 namespace n00114c78 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_pin_vtable asm("kn_pin_vtable");
+// Pin destructor (base variant): restores the Pin vtable and runs the friend personality destructor.
 /*TARGET 00114c78*/
 u32 kn__Pin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18kn__Pin__dtor_basejjjj");
 u32 kn__Pin__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -244,6 +249,7 @@ u32 kn__Pin__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n00114ca0 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_pin_vtable asm("kn_pin_vtable");
+// Pin destructor: restores the Pin vtable and runs the friend personality destructor.
 /*TARGET 00114ca0*/
 u32 kn__Pin__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13kn__Pin__dtorjjjj");
 u32 kn__Pin__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -319,6 +325,7 @@ u32 kn__Mulan__Mulan(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 namespace n00114d90 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_mulan_vtable asm("kn_mulan_vtable");
+// Mulan destructor (base variant): restores the Mulan vtable and runs the friend personality destructor.
 /*TARGET 00114d90*/
 u32 kn__Mulan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Mulan__dtor_basejjjj");
 u32 kn__Mulan__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -335,6 +342,7 @@ u32 kn__Mulan__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n00114db8 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_mulan_vtable asm("kn_mulan_vtable");
+// Mulan destructor: restores the Mulan vtable and runs the friend personality destructor.
 /*TARGET 00114db8*/
 u32 kn__Mulan__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Mulan__dtorjjjj");
 u32 kn__Mulan__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -400,6 +408,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346998 asm("D_00346998");
 extern u8 kn_aladdin_vtable asm("kn_aladdin_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Aladdin constructor: builds the friend personality base, sets the Aladdin vtable and his 10-entry table (probably actions).
 /*TARGET 00114e58*/
 u32 kn__Aladdin__Aladdin(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__Aladdin__Aladdinjjjjjjjj");
 u32 kn__Aladdin__Aladdin(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -435,6 +444,7 @@ u32 kn__Aladdin__Aladdin_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 namespace n00114ee8 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_aladdin_vtable asm("kn_aladdin_vtable");
+// Aladdin destructor (base variant): restores the Aladdin vtable and runs the friend personality destructor.
 /*TARGET 00114ee8*/
 u32 kn__Aladdin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__Aladdin__dtor_basejjjj");
 u32 kn__Aladdin__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -451,6 +461,7 @@ u32 kn__Aladdin__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n00114f10 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_aladdin_vtable asm("kn_aladdin_vtable");
+// Aladdin destructor: restores the Aladdin vtable and runs the friend personality destructor.
 /*TARGET 00114f10*/
 u32 kn__Aladdin__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17kn__Aladdin__dtorjjjj");
 u32 kn__Aladdin__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -513,6 +524,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346b40 asm("D_00346b40");
 extern u8 kn_sparrow_vtable asm("kn_sparrow_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Jack Sparrow constructor: builds the friend personality base, sets the Jack Sparrow vtable and his 11-entry table (probably actions).
 /*TARGET 00114fb0*/
 u32 kn__Sparrow__Sparrow(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__Sparrow__Sparrowjjjjjjjj");
 u32 kn__Sparrow__Sparrow(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -548,6 +560,8 @@ u32 kn__Sparrow__Sparrow_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 namespace n00115040 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_sparrow_vtable asm("kn_sparrow_vtable");
+// Jack Sparrow destructor (base variant): restores the Jack Sparrow vtable and runs the friend personality
+// destructor.
 /*TARGET 00115040*/
 u32 kn__Sparrow__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__Sparrow__dtor_basejjjj");
 u32 kn__Sparrow__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -564,6 +578,7 @@ u32 kn__Sparrow__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n00115068 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_sparrow_vtable asm("kn_sparrow_vtable");
+// Jack Sparrow destructor: restores the Jack Sparrow vtable and runs the friend personality destructor.
 /*TARGET 00115068*/
 u32 kn__Sparrow__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17kn__Sparrow__dtorjjjj");
 u32 kn__Sparrow__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -668,6 +683,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346d10 asm("D_00346d10");
 extern u8 kn_beast_vtable asm("kn_beast_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Beast constructor: builds the friend personality base, sets the Beast vtable and his 10-entry table (probably actions).
 /*TARGET 001151b0*/
 u32 kn__Beast__Beast(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Beast__Beastjjjjjjjj");
 u32 kn__Beast__Beast(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -703,6 +719,7 @@ u32 kn__Beast__Beast_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 namespace n00115240 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_beast_vtable asm("kn_beast_vtable");
+// Beast destructor (base variant): restores the Beast vtable and runs the friend personality destructor.
 /*TARGET 00115240*/
 u32 kn__Beast__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Beast__dtor_basejjjj");
 u32 kn__Beast__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -719,6 +736,7 @@ u32 kn__Beast__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n00115268 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_beast_vtable asm("kn_beast_vtable");
+// Beast destructor: restores the Beast vtable and runs the friend personality destructor.
 /*TARGET 00115268*/
 u32 kn__Beast__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Beast__dtorjjjj");
 u32 kn__Beast__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -781,6 +799,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346eb8 asm("D_00346eb8");
 extern u8 kn_jack_vtable asm("kn_jack_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Jack constructor: builds the friend personality base, sets the Jack vtable and his 11-entry table (probably actions).
 /*TARGET 00115308*/
 u32 kn__Jack__Jack(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z14kn__Jack__Jackjjjjjjjj");
 u32 kn__Jack__Jack(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -817,6 +836,7 @@ u32 kn__Jack__Jack_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 namespace n00115398 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_jack_vtable asm("kn_jack_vtable");
+// Jack destructor (base variant): restores the Jack vtable and runs the friend personality destructor.
 /*TARGET 00115398*/
 u32 kn__Jack__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__Jack__dtor_basejjjj");
 u32 kn__Jack__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -833,6 +853,7 @@ u32 kn__Jack__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n001153c0 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_jack_vtable asm("kn_jack_vtable");
+// Jack destructor: restores the Jack vtable and runs the friend personality destructor.
 /*TARGET 001153c0*/
 u32 kn__Jack__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14kn__Jack__dtorjjjj");
 u32 kn__Jack__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -909,6 +930,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00347088 asm("D_00347088");
 extern u8 kn_simba_vtable asm("kn_simba_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Simba constructor: builds the friend personality base, sets the Simba vtable and his 11-entry table (probably actions).
 /*TARGET 00115480*/
 u32 kn__Simba__Simba(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Simba__Simbajjjjjjjj");
 u32 kn__Simba__Simba(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -944,6 +966,7 @@ u32 kn__Simba__Simba_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 namespace n00115510 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_simba_vtable asm("kn_simba_vtable");
+// Simba destructor (base variant): restores the Simba vtable and runs the friend personality destructor.
 /*TARGET 00115510*/
 u32 kn__Simba__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Simba__dtor_basejjjj");
 u32 kn__Simba__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -960,6 +983,7 @@ u32 kn__Simba__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n00115538 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_simba_vtable asm("kn_simba_vtable");
+// Simba destructor: restores the Simba vtable and runs the friend personality destructor.
 /*TARGET 00115538*/
 u32 kn__Simba__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Simba__dtorjjjj");
 u32 kn__Simba__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -1024,6 +1048,7 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00347258 asm("D_00347258");
 extern u8 kn_tron_vtable asm("kn_tron_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Tron constructor: builds the friend personality base, sets the Tron vtable and his 10-entry table (probably actions).
 /*TARGET 001155d8*/
 u32 kn__Tron__Tron(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z14kn__Tron__Tronjjjjjjjj");
 u32 kn__Tron__Tron(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1059,6 +1084,7 @@ u32 kn__Tron__Tron_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 namespace n00115668 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_tron_vtable asm("kn_tron_vtable");
+// Tron destructor (base variant): restores the Tron vtable and runs the friend personality destructor.
 /*TARGET 00115668*/
 u32 kn__Tron__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__Tron__dtor_basejjjj");
 u32 kn__Tron__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -1075,6 +1101,7 @@ u32 kn__Tron__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n00115690 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_tron_vtable asm("kn_tron_vtable");
+// Tron destructor: restores the Tron vtable and runs the friend personality destructor.
 /*TARGET 00115690*/
 u32 kn__Tron__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14kn__Tron__dtorjjjj");
 u32 kn__Tron__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -1147,6 +1174,7 @@ u32 kn__Riku__Riku(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 namespace n00115780 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_riku_vtable asm("kn_riku_vtable");
+// Riku destructor (base variant): restores the Riku vtable and runs the friend personality destructor.
 /*TARGET 00115780*/
 u32 kn__Riku__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__Riku__dtor_basejjjj");
 u32 kn__Riku__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -1163,6 +1191,7 @@ u32 kn__Riku__dtor_base(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
 namespace n001157a8 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_riku_vtable asm("kn_riku_vtable");
+// Riku destructor: restores the Riku vtable and runs the friend personality destructor.
 /*TARGET 001157a8*/
 u32 kn__Riku__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14kn__Riku__dtorjjjj");
 u32 kn__Riku__dtor(u32 friendPersonalityArg, u32 a1, u32 a2, u32 a3) {
@@ -1730,6 +1759,7 @@ void kn__Stitch__updateYawFromDir(u8* p) {
 
 // 00116938 (was src/anon/auto80_199_queue.cpp)
 namespace n00116938 {
+// Looks up an X/Y pair for the ally from table B by its current mode (probably distance limits).
 /*TARGET 00116938*/
 void float_table_lookup_b(u32 param_1, f32* param_2, f32* param_3) asm("_Z20float_table_lookup_bjPfS_");
 void float_table_lookup_b(u32 param_1, f32* param_2, f32* param_3) {  // float_table_lookup_b
@@ -1743,6 +1773,7 @@ void float_table_lookup_b(u32 param_1, f32* param_2, f32* param_3) {  // float_t
 
 // 00116990 (was src/anon/auto80_199_queue.cpp)
 namespace n00116990 {
+// Looks up an X/Y pair for the ally from table A by its current mode (probably distance limits).
 /*TARGET 00116990*/
 void float_table_lookup_a(u32 param_1, f32* param_2, f32* param_3) asm("_Z20float_table_lookup_ajPfS_");
 void float_table_lookup_a(u32 param_1, f32* param_2, f32* param_3) {  // float_table_lookup_a

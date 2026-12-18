@@ -166,6 +166,7 @@ namespace YS {
 inline void* MAGIC::operator new(u32 n) { return func_001050d8(n); }
 inline void MAGIC::operator delete(void* p) { func_00105110(p); }
 
+// Magic constructor: stores its script VM and owner and adds it to the magic list.
 MAGIC::MAGIC(void* v, void* o) {
     vm = v;
     obj = o;

@@ -128,6 +128,7 @@ void dk__GAUGE__create(s32, void*) asm("dk__GAUGE__create");
 void func_001758b0(void*) asm("func_001758b0");
 void func_00102c18(u32, u32, void (*)(void)) asm("func_00102c18");
 
+// Ally override init: unless flagged, creates its HP gauge (first two slots) and runs the ally init.
 void YS__FRIEND___OVR_initialize(u8* p) {
     if (!(YS_FRIEND(p)->flags_588 & 0x400000)) {
         s32 slot = YS_FRIEND(p)->slot;
@@ -322,6 +323,7 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
+// Ally attack: starts attack motion 151 and the motion's following move.
 u32 YS__FRIEND__attack_(u32 self) {
     u32 motion = self + 320;
     f32 zero = 0.0f;

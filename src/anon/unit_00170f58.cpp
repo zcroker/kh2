@@ -651,6 +651,7 @@ void func_00171998(u32 bdValue) {
 
 // ---- 00171a00 gap
 namespace g00171a00 {
+// Script call: stores two vectors on the attached object.
 void func_00171a00(BD_VALUE* bd) asm("func_00171a00");
 void func_00171a00(BD_VALUE* bd) {
     u8* o = (u8*)U170(bd[0].p)->ref_obj;

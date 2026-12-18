@@ -111,6 +111,7 @@ void dbuf_clear_both_frames(void) {
 namespace n0014d8a8 {
 extern u32 D_00349ef8 asm("D_00349ef8");
 u32 sceDmaGetChan(u32, u32, u32, u32) asm("sceDmaGetChan");
+// Gets the GIF DMA channel and stores it.
 u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21dbuf_get_gif_dma_chanjjjj");
 u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
@@ -443,6 +444,7 @@ void sceGsSetDefStoreImage(u8*, s16, u32, u32, u32, u32, s16, s16);
 void func_003058a0(u32);
 void sceGsSyncPath(u32, u32);
 void sceGsExecStoreImage(u8*, u32);
+// Reads an image back from GS video memory and waits for it.
 void gs_store_image_sync(s16* a, u32 b) {
     sceGsSetDefStoreImage(D_004574d0, (u16)a[0] << 5, (u16)a[2] >> 6, 1, 0, 0, a[2], a[3]);
     func_003058a0(0);
@@ -458,6 +460,7 @@ extern u8 dk_dbuf_instance[] asm("dk_dbuf_instance");
 extern u8 D_0034a3e0 asm("D_0034a3e0");
 void dk__Dbuf__clearDrawFrame(void*) asm("dk__Dbuf__clearDrawFrame");
 void func_0014e098(u32) asm("_Z13func_0014e098j");
+// Clears the draw frame and, when asked, loads image 216 (probably the loading screen).
 void func_0014df48(void) asm("func_0014df48");
 void func_0014df48(void) {
     dk__Dbuf__clearDrawFrame(dk_dbuf_instance);

@@ -460,6 +460,7 @@ namespace n0011c890 {
 
 struct VObj_w1671 { void** vt; };
 s32 kn__Model__isAnyStealth(void*, s32) asm("kn__Model__isAnyStealth");
+// Turns off stealth mode for a model part.
 /*TARGET 0011c890*/
 void kn__ModelObj__resetStealth(KnModelObj* a0, s32 a1) asm("kn__ModelObj__resetStealth");
 void kn__ModelObj__resetStealth(KnModelObj* a0, s32 a1) {
@@ -929,6 +930,7 @@ struct W1806Src {
     virtual W1806Elem* get();
 };
 struct W1806Obj { u8 pad[20]; W1806Src* src; u8 pad2[20]; W1806Mtx* mtx; };
+// Gets the world position of the tip of bone i, scaled by its length times s.
 /*TARGET 0011d5e0*/
 void kn__ModelObj__getBoneTip(W1806Obj* o, s32 i, W1806Vec* out, f32 s) asm("kn__ModelObj__getBoneTip");
 void kn__ModelObj__getBoneTip(W1806Obj* o, s32 i, W1806Vec* out, f32 s) {
@@ -1943,6 +1945,7 @@ struct Obj0011eef8 {
     u32 f10;
     void* f14;
 };
+// Sets up a model object record and runs the model object init.
 /*TARGET 0011eef8*/
 void obj_init_and_call(void* a, Obj0011eef8* b) asm("obj_init_and_call");
 void obj_init_and_call(void* a, Obj0011eef8* b) {  // obj_init_and_call
@@ -1957,6 +1960,7 @@ void obj_init_and_call(void* a, Obj0011eef8* b) {  // obj_init_and_call
 namespace n0011ef20 {
 u32 kn__ModelObj__release_2(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23kn__ModelObj__release_2jjjjjjjj");
 u32 kn__Model__destroyModelObj(u32, u32, u32) asm("_Z26kn__Model__destroyModelObjjjj");
+// Releases a model object and tells its owner to delete it.
 /*TARGET 0011ef20*/
 u32 kn__Model__destroyModelObj(u32 a0, u32 a1, u32 a2) asm("_Z26kn__Model__destroyModelObjjjj");
 u32 kn__Model__destroyModelObj(u32 a0, u32 a1, u32 a2) {
@@ -1976,6 +1980,7 @@ void func_0011ef68(void) {}
 
 // 0011ef70 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0011ef70 {
+// Steps through a model's object list: the first for null, else the next.
 /*TARGET 0011ef70*/
 u32 kn__Model__getNextModelObj(u32 a0, u32 a1) asm("_Z26kn__Model__getNextModelObjjj");
 u32 kn__Model__getNextModelObj(u32 a0, u32 a1) {
@@ -2205,6 +2210,7 @@ void kn__modelDestroy(void** obj) {
 namespace n0011f3e0 {
 void* kn__Model__getNextModelObj(void*, void*) asm("kn__Model__getNextModelObj");
 void kn__modelSetup(void*) asm("kn__modelSetup");
+// Points each model object at the model and sets the model up again.
 /*TARGET 0011f3e0*/
 void kn__modelShift(void* p) asm("kn__modelShift");
 void kn__modelShift(void* p) {
@@ -2268,6 +2274,7 @@ void kn__ModelBG__ctor(KnModel* p) {
 namespace n0011f550 {
 u32 kn__Model__dtor_base(u32, u32, u32, u32) asm("_Z20kn__Model__dtor_basejjjj");
 extern u8 kn_model_bg_vtable asm("kn_model_bg_vtable");
+// Background model destructor (base variant): restores its vtable and runs the model destructor.
 /*TARGET 0011f550*/
 u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__ModelBG__dtor_basejjjj");
 u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2284,6 +2291,7 @@ u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0011f578 {
 u32 kn__Model__dtor_base(u32, u32, u32, u32) asm("_Z20kn__Model__dtor_basejjjj");
 extern u8 kn_model_bg_vtable asm("kn_model_bg_vtable");
+// Background model destructor: restores its vtable and runs the model destructor.
 /*TARGET 0011f578*/
 u32 kn__ModelBG__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17kn__ModelBG__dtorjjjj");
 u32 kn__ModelBG__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {

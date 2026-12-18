@@ -58,6 +58,7 @@ s32 dk__ObjOcc__intersectLine(QWord* a0, QWord* out, u16* outId, s32 a3, s32 t0,
 namespace n00165ef0 {
 struct ObjOccV { u32 f_0; u32 f_4; u32 f_8; };
 extern u8* dk_obj_occ_list asm("dk_obj_occ_list");
+// Steps to the next occlusion object that is not disabled.
 u8* dk__ObjOcc__each(u8* p) asm("dk__ObjOcc__each");
 u8* dk__ObjOcc__each(u8* p) {
     do {
@@ -71,6 +72,7 @@ u8* dk__ObjOcc__each(u8* p) {
 namespace n00165f28 {
 struct LIST2 { u32 head; u32 tail; void init() { head = 0; tail = 0; } };
 extern LIST2 dk_obj_occ_list asm("dk_obj_occ_list");
+// Static setup for occlusion objects: clears their list.
 void dk__ObjOcc__static_init_and_destroy(u32 init, u32 prio) asm("_Z35dk__ObjOcc__static_init_and_destroyjjjj");
 void dk__ObjOcc__static_init_and_destroy(u32 init, u32 prio) {
     if (prio == 0xffff && init == 1) {

@@ -807,6 +807,7 @@ extern u8 D_0034c770 asm("D_0034c770");
 extern u8 D_0034c771 asm("D_0034c771");
 extern u32 dk_camera_crossfade_task asm("dk_camera_crossfade_task");
 extern u32 D_0034c778 asm("D_0034c778");
+// Clears the camera cross fade state.
 /*TARGET 00161ee8*/
 void dk__Camera__crossFadeInit(void) asm("dk__Camera__crossFadeInit");
 void dk__Camera__crossFadeInit(void) {
@@ -1379,6 +1380,7 @@ static inline Vq vsub162(const Vq& a, const Vq& b) {
     return r;
 }
 s32 polygon_contains_point(void*, Vq*) asm("polygon_contains_point");
+// Moves a sphere centre onto a polygon's plane and returns whether that point is inside the polygon.
 /*TARGET 00162bb0*/
 s32 sphere_polygon_contact_point(const Vq* a, void* b, const Vq* c, const f32* s, Vq* out) asm("sphere_polygon_contact_point");
 s32 sphere_polygon_contact_point(const Vq* a, void* b, const Vq* c, const f32* s, Vq* out) {

@@ -43,6 +43,7 @@ extern u8 D_00349e20 asm("D_00349e20");
 extern u32 D_00349e1c asm("D_00349e1c");
 extern u8 D_0035eb50 asm("D_0035eb50");
 extern u32 D_0035eb54 asm("D_0035eb54");
+// Menu boot init: resets the menu ids, menu data and cursor, and copies the system settings.
 /*TARGET 0023d260*/
 void Tz__MenuCommon__BootInit(void) asm("Tz__MenuCommon__BootInit");
 void Tz__MenuCommon__BootInit(void) {
@@ -101,6 +102,7 @@ namespace n0023d300 {
 
 // Writes the current id (0 when unset, -1) and returns whether it was set.
 extern s32 D_0035eb4c asm("D_0035eb4c");
+// Gets the last used save slot; returns whether there is one.
 /*TARGET 0023d300*/
 s32 Tz__MenuCommon__GetLastAccessData(s32* out) asm("Tz__MenuCommon__GetLastAccessData");
 s32 Tz__MenuCommon__GetLastAccessData(s32* out) {
@@ -121,6 +123,7 @@ extern u32 D_0035eb54 asm("D_0035eb54");
 extern u8 D_0035eb50 asm("D_0035eb50");
 void func_0014ce20(u32) asm("func_0014ce20");
 void func_0014ce30(u32) asm("func_0014ce30");
+// Menu: applies the interlace setting from the system settings.
 /*TARGET 0023d320*/
 void Tz__MenuCommon__SetOneInter(void) asm("Tz__MenuCommon__SetOneInter");
 void Tz__MenuCommon__SetOneInter(void) {
@@ -153,6 +156,7 @@ void memset(void*, s32, s32) asm("memset");
 void Tz__Config__Init(void) asm("Tz__Config__Init");
 void newgame_clear_save_area(void) asm("newgame_clear_save_area");
 void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
+// New game menu setup: clears the menu save area and settings and resets the cursor.
 /*TARGET 0023d3d0*/
 void Tz__MenuCommon__NewGame(void) asm("Tz__MenuCommon__NewGame");
 void Tz__MenuCommon__NewGame(void) {
@@ -582,6 +586,7 @@ namespace n0023dd28 {
 void kn__Projection__set(void*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32) asm("kn__Projection__set");
 void kn__Projection__setFOV(void*, s32, f32) asm("kn__Projection__setFOV");
 void kn__Projection__calcMatrix(void*) asm("kn__Projection__calcMatrix");
+// Sets the projection of a menu 3D object slot so it appears at the given screen position.
 /*TARGET 0023dd28*/
 void Tz__MenuObj__SetProjectionPos(u8* p, s32 i, s32 x, s32 y) asm("Tz__MenuObj__SetProjectionPos");
 void Tz__MenuObj__SetProjectionPos(u8* p, s32 i, s32 x, s32 y) {

@@ -109,6 +109,7 @@ void sa__EVENT__movie_end(void* p) {
     }
 }
 
+// Event movie: when the movie is done, resets the loop demo and restarts effects.
 void func_0022bbc8() {
     if (func_002ef7b8() != 0) {
         MOVIE__ensure();

@@ -722,6 +722,7 @@ u32 func_001762c0(u32, u32) asm("func_001762c0");
 u32 sklt_find(u32, u32, u32, u32, u32, u32, u32, u32) asm("sklt_find");
 
 struct YsSklt176 { u32 field_0; s16 field_4[1]; };  // skeleton record from sklt_find: s16 table at 0x4
+// Returns the index of a bone in the object's skeleton.
 u32 func_001762c0(u32 obj, u32 boneIdx) {
     u32 savedIdx = boneIdx;
     u32 sklt = ((u32(*)(u32))func_0016a080)(obj);
@@ -870,6 +871,7 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
+// Party override attack: starts attack motion 151 and the next motion.
 u32 YS__PARTY___OVR_attack(u32 party) {
     u32 motion = (u32)YS_PARTY(party)->motion;
     f32 zero = 0.0f;
@@ -884,6 +886,7 @@ namespace p_67b8 {
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void motion_push(u8*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 
+// Starts party motion 151 and queues the next motion.
 s32 func_001767b8(u8* o) asm("func_001767b8");
 s32 func_001767b8(u8* o) {
     u8* m = YS_PARTY(o)->motion;
@@ -1053,6 +1056,7 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern u8 ys_player asm("ys_player");
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 
+// Returns the party member at index: 0 is the player, else ally index-1.
 u32 func_00176b20(u32 index) {
     if (index != 0u) {
         return func_0017df58((u32)((s32)index + (-1)));
@@ -1182,6 +1186,7 @@ void* func_0016a070(void*) asm("func_0016a070");
 void YS__MOTION__start_2(void*, int, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, int, int, f32, f32) asm("func_0017f5e0");
 
+// Party item use: records the item and target, starts the item motion and the item effect.
 void YS__PARTY__exec_item(W230T* t, W230A* a1, void** a2, u32 a3) {
   t->h2c.h = a1->h4;
   if (*a2) t->w30 = func_0016a070(*a2); else t->w30 = 0;
@@ -1218,6 +1223,7 @@ namespace p34 {
 u32 YS__PARTY___OVR__dead(u32) asm("YS__PARTY___OVR__dead");
 u32 YS__BTLOBJ___OVR__dead(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__BTLOBJ___OVR__dead");
 
+// Party override death: plays death reaction 2, then runs the battle object death.
 u32 YS__PARTY___OVR__dead(u32 party) {
     u32 savedParty = party;
     void (**vt)() = *(void (***)())party;
@@ -1901,6 +1907,7 @@ u32 YS__PARTY___OVR_is_control() {
 // 00177a28 (src/anon/tiny_auto80.cpp)
 namespace p56 {
 
+// Resets the party member's combo state.
 void YS__PARTY__reset_combo(u32 party, u32 a1, u32 a2, u32 a3) {  // set_bytes_2820_2821
     u32 partyArg = party, r5 = a1, r6 = a2, r7 = a3, one;
     one = (u32)((s32)0u + (1));

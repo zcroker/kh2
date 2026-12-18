@@ -67,6 +67,7 @@ void exit(s32)  asm("exit")__attribute__((noreturn));
 extern char str_oef2_clut_load_error[] asm("str_oef2_clut_load_error");
 void gs_upload_image_blocks(u32, u8, u16, u32) asm("gs_upload_image_blocks");
 struct Oef2ClutV { u16 f_0; u16 p2; u32 f_4; };
+// Effect CLUT load: uploads the colour table to the GS; stops the game with an error if it is missing.
 /*TARGET 0020e548*/
 void op_oef2_clut_load(u8* p, u32 b) asm("op_oef2_clut_load");
 void op_oef2_clut_load(u8* p, u32 b) {

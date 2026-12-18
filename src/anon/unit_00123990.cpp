@@ -32,6 +32,7 @@ namespace g00123990 {
 struct SE { u32 w; u8 pad[4]; u32 sz; u8 pad2[20]; };
 struct Sub { u8 pad[28]; s32 n; SE e[1]; };
 struct O { void* vt; Sub* sub; };
+// Adds up the sizes of the model parts whose display flags are set.
 u32 func_00123990(O* o, u8* fl) asm("func_00123990");
 u32 func_00123990(O* o, u8* fl) {
     Sub* s = o->sub;
@@ -122,6 +123,7 @@ void kn__modelDestroy(void*) asm("kn__modelDestroy");
 void kn__Model__dtor_base(void*) asm("kn__Model__dtor_base");
 // Destructor: release each offset-listed entry of the attached table.
 extern u32 kn_model_multi_vtable asm("kn_model_multi_vtable");
+// Multi-model destructor (base variant): destroys each sub model, then runs the base model destructor.
 /*TARGET 00123ba8*/
 void kn__ModelMulti__dtor_base(KnModelMulti* self) asm("kn__ModelMulti__dtor_base");
 void kn__ModelMulti__dtor_base(KnModelMulti* self) {
@@ -141,6 +143,7 @@ void kn__modelDestroy(u8*) asm("kn__modelDestroy");
 void kn__Model__dtor_base(u32*) asm("kn__Model__dtor_base");
 // set_vtbl_347940
 struct NoTail_00123c20 { ~NoTail_00123c20() {} };
+// Multi-model destructor: destroys each sub model, then runs the base model destructor.
 /*TARGET 00123c20*/
 void kn__ModelMulti__dtor(KnModelMulti* p) asm("kn__ModelMulti__dtor");
 void kn__ModelMulti__dtor(KnModelMulti* p) {
@@ -160,6 +163,7 @@ void kn__modelDestroy(u8*) asm("kn__modelDestroy");
 void kn__Model__dtor_base(u32*) asm("kn__Model__dtor_base");
 // ---- 00123c98
 void func_00106420_3c98(u32*) asm("func_00106420");
+// Multi-model deleting destructor: destroys each sub model, then the base model, and frees it.
 /*TARGET 00123c98*/
 void kn__ModelMulti__dtor_delete(KnModelMulti* p) asm("kn__ModelMulti__dtor_delete");
 void kn__ModelMulti__dtor_delete(KnModelMulti* p) {

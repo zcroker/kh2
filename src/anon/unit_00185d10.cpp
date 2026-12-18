@@ -76,6 +76,7 @@ u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 
 // 185da8
 namespace src2 {
+// Steps to the next object that is an enemy; null at the end.
 u32 YS__ENEMY__Each(u32 a0, u32, u32, u32) asm("_Z15YS__ENEMY__Eachjjjj");
 u32 YS__ENEMY__Each(u32 a0, u32, u32, u32) {
     u32 p = a0;
@@ -133,6 +134,7 @@ void YS__OBJCLSN__push_out(u32, u32) asm("YS__OBJCLSN__push_out");
 
 // 185e78
 namespace src5 {
+// Pushes every enemy's collision out of the given shape.
 void YS__ENEMY__push_out_all(u32 a) asm("YS__ENEMY__push_out_all");
 void YS__ENEMY__push_out_all(u32 a) {
     u8* e = 0;
@@ -255,6 +257,7 @@ void YS__BTLOBJ___OVR_leave_req(u32 a0) {
 
 // 186078
 namespace src3 {
+// Steps to the next object that is a battle object; null at the end.
 u8* YS__BTLOBJ__Each(u8* p) asm("YS__BTLOBJ__Each");
 u8* YS__BTLOBJ__Each(u8* p) {
     do {
@@ -1443,6 +1446,7 @@ u32 YS__BTLOBJ__turn_to_target(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__
 
 // 1872e0
 namespace src29 {
+// Turns the battle object towards its current target.
 u32 YS__BTLOBJ__turn_to_target(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__turn_to_target");
 u32 YS__BTLOBJ__turn_to_target(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -1515,6 +1519,7 @@ s32 YS__BTLOBJ___turn_to_target_range(W1816Ob* self, W1816Tg* t, f32 r) {
 
 // 187400
 namespace src29 {
+// Turns the battle object towards its target within a range.
 u32 YS__BTLOBJ__turn_to_target_range(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__BTLOBJ__turn_to_target_range");
 u32 YS__BTLOBJ__turn_to_target_range(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -1710,6 +1715,7 @@ void YS__BTLOBJ__bind_hitmark(u8* o, u32 a, u32 b) {
 
 // 187818
 namespace src15 {
+// Battle object death: calls its dead handler unless it is flagged as not able to die.
 void _ZN2YS6BTLOBJ4deadEv(u32 a0) asm("_ZN2YS6BTLOBJ4deadEv");
 void _ZN2YS6BTLOBJ4deadEv(u32 a0) {
     if ((YS_BTL(a0)->flags_7f8 & 0x0004u) == 0u) {
@@ -1737,6 +1743,7 @@ u32 btlobj_dead_stop_all(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 187890
 namespace src7 {
+// Battle object system death: unless flagged, tells its unit group an enemy died and runs the death handling.
 void _ZN2YS6BTLOBJ8sys_deadEv(u32 a0) asm("_ZN2YS6BTLOBJ8sys_deadEv");
 void _ZN2YS6BTLOBJ8sys_deadEv(u32 a0) {
     u32 s0 = a0;
@@ -1871,6 +1878,7 @@ u32 YS__ACT__TABLE__find_free(u32 a0) {
 
 // 187b68
 namespace src15 {
+// Removes the matching action table entry, if any.
 void YS__ACT__TABLE__remove(void) asm("YS__ACT__TABLE__remove");
 void YS__ACT__TABLE__remove(void) {
     u32 v0 = _Z22YS__ACT__TABLE__searchjjjj();
@@ -2102,6 +2110,7 @@ s32 YS__BTLOBJ__is_damage_motion(W1773Tgt*) asm("_Z28YS__BTLOBJ__is_damage_motio
 
 // 187e58
 namespace src44 {
+// Returns whether the battle object's target is in a damage motion.
 s32 YS__ACT__is_damage_motion(W1773Obj* a) asm("YS__ACT__is_damage_motion");
 s32 YS__ACT__is_damage_motion(W1773Obj* a) {
     if ((u8)a->off) return 0;
@@ -2266,6 +2275,7 @@ void act_pri_start(Act* a) {
 
 // 1881f8
 namespace src7 {
+// Queues the battle action with the given id for the object, unless its action queue is locked.
 void YS__ACT__push(u32 a0, u32 a1) asm("YS__ACT__push");
 void YS__ACT__push(u32 a0, u32 a1) {
     u32 s0 = a0;
@@ -2384,6 +2394,7 @@ u32 _Z22YS__ACT__TABLE__searchjjjj(u32, u32, u32, u32) asm("_Z22YS__ACT__TABLE__
 
 // 1883d8
 namespace src51 {
+// Returns whether the battle object's action table has an action with the given name.
 u32 _ZN2YS3ACT8is_existEPKc(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS3ACT8is_existEPKc");
 u32 _ZN2YS3ACT8is_existEPKc(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -2413,6 +2424,7 @@ extern u32 D_01c60bd0[3] asm("D_01c60bd0");
 
 // 188430
 namespace src52 {
+// Battle action reflect: runs the action's reflect callback with its owner and the two arguments.
 void YS__ACT__reflect(u8* p, u32 a1, u32 a2) asm("YS__ACT__reflect");
 void YS__ACT__reflect(u8* p, u32 a1, u32 a2) {
     u32* t = D_01c60bd0;

@@ -425,6 +425,8 @@ struct C { CVt* vt; };
 void YS__MAGIC__Delete(u32) asm("YS__MAGIC__Delete");
 void area_free(u32) asm("_ZN4AREA4FreeEPv");
 void YS__FRIEND___OVR_force_destroy(u8*) asm("YS__FRIEND___OVR_force_destroy");
+// Ally teardown: notifies its controller, deletes its magic and frees its area buffer, then forces the override
+// state off.
 void func_0010c8d8(u8* p) asm("func_0010c8d8");
 void func_0010c8d8(u8* p) {
     FriendObj10b978* f = (FriendObj10b978*)p;
@@ -638,6 +640,7 @@ namespace n0010cce0 {
 // Advance the object iterator until an object passing the check is found.
 void* func_001b9bc8p(void*) asm("YS__OBJ__Each");
 bool kn__Friend__is_active_enemy_obj(void*) asm("kn__Friend__is_active_enemy_obj");
+// Steps to the next enemy that an ally can attack.
 /*TARGET 0010cce0*/
 void* kn__Friend__eachEnemy(void* p) asm("kn__Friend__eachEnemy");
 void* kn__Friend__eachEnemy(void* p) {
@@ -654,6 +657,8 @@ typedef s32 (*FA)(u32*, u32);
 typedef void (*FB)(s32, u32, u32);
 typedef s32 (*FC)(s32, u32);
 u32 YS__OBJ__Each(u32) asm("_Z13YS__OBJ__Eachjjjj");
+// Walks every object: runs the optional start callback, calls the per-object callback on each, then the optional
+// finish callback; returns its result.
 s32 func_0010cd30(FA a, FB b, FC c, u32 x) asm("func_0010cd30");
 s32 func_0010cd30(FA a, FB b, FC c, u32 x) {
     u32 h = 0;

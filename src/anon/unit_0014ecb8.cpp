@@ -638,6 +638,7 @@ s32 func_00150bc0(void*) asm("func_00150bc0");
 s32 func_00150be0(void*) asm("func_00150be0");
 void func_00150b68(void*) asm("func_00150b68");
 extern void* dk_information_window asm("dk_information_window");
+// Closes the information window (or only the one with the given id).
 /*TARGET 0014f5d0*/
 void dk__INFORMATION__closeInformationWindow(s32 id) asm("dk__INFORMATION__closeInformationWindow");
 void dk__INFORMATION__closeInformationWindow(s32 id) {
@@ -651,6 +652,7 @@ void dk__INFORMATION__closeInformationWindow(s32 id) {
 // 0014f648 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n0014f648 {
 u32 dk__NEXT_EXP__create(u32, u32, u32, u32) asm("_Z20dk__NEXT_EXP__createjjjj");
+// Opens the next EXP display.
 /*TARGET 0014f648*/
 u32 dk__INFORMATION__openNextExp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28dk__INFORMATION__openNextExpjjjj");
 u32 dk__INFORMATION__openNextExp(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -664,6 +666,7 @@ u32 dk__INFORMATION__openNextExp(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0014f668 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n0014f668 {
 u32 dk__GET_MUNNY__create(u32, u32, u32, u32) asm("_Z21dk__GET_MUNNY__createjjjj");
+// Opens the munny pick up display.
 /*TARGET 0014f668*/
 u32 dk__INFORMATION__openGetMunny(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29dk__INFORMATION__openGetMunnyjjjj");
 u32 dk__INFORMATION__openGetMunny(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -694,6 +697,7 @@ namespace n0014f6c8 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__close(...) asm("dk__TIMER__close");
 extern u8 dk_information_timer asm("dk_information_timer");
+// Closes the timer display, if it is on screen.
 /*TARGET 0014f6c8*/
 void dk__INFORMATION__closeTimer() asm("_Z27dk__INFORMATION__closeTimerv");
 void dk__INFORMATION__closeTimer() {
@@ -709,6 +713,7 @@ namespace n0014f708 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__alert(...) asm("dk__TIMER__alert");
 extern u8 dk_information_timer asm("dk_information_timer");
+// Makes the timer display warn, if it is on screen.
 /*TARGET 0014f708*/
 void dk__INFORMATION__alertTimer() asm("_Z27dk__INFORMATION__alertTimerv");
 void dk__INFORMATION__alertTimer() {
@@ -849,6 +854,7 @@ void dk__INFORMATION__closeCounter(void* p) {
 // 0014f9e8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0014f9e8 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns whether the counter display is open.
 /*TARGET 0014f9e8*/
 u32 dk__INFORMATION__isOpenCounter(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30dk__INFORMATION__isOpenCounterjjjj");
 u32 dk__INFORMATION__isOpenCounter(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -879,6 +885,7 @@ struct A1Mgr { u8 pad[0x14]; struct A1Obj* heap; };
 extern struct A1Mgr* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__MISSION_GAUGE__ctor(void*) asm("dk__MISSION_GAUGE__ctor");
 void dk__MISSION_GAUGE__create(void*, s32, s32, s32, f32, s32, s32) asm("dk__MISSION_GAUGE__create");
+// Opens a mission gauge on screen with its settings.
 /*TARGET 0014fa48*/
 void* dk__INFORMATION__openMissionGauge(s32 a, s32 b, s32 c, f32 f, s32 d, s32 e) asm("dk__INFORMATION__openMissionGauge");
 void* dk__INFORMATION__openMissionGauge(s32 a, s32 b, s32 c, f32 f, s32 d, s32 e) {
@@ -906,6 +913,7 @@ void dk__INFORMATION__closeMissionGauge(void* p) {
 // 0014fb40 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0014fb40 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns whether the mission gauge is open.
 /*TARGET 0014fb40*/
 u32 dk__INFORMATION__isOpenMissionGauge(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35dk__INFORMATION__isOpenMissionGaugejjjj");
 u32 dk__INFORMATION__isOpenMissionGauge(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2089,6 +2097,7 @@ void dk__TIMER__close(u32 timer) {
 // 00151590 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00151590 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns whether the timer display is on screen.
 /*TARGET 00151590*/
 u32 dk__TIMER__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__TIMER__isCreatejjjj");
 u32 dk__TIMER__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2380,6 +2389,7 @@ void dk__MISSION_GAUGE__close(u32 missionGauge) {
 // 00151c50 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00151c50 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns whether the mission gauge is on screen.
 /*TARGET 00151c50*/
 u32 dk__MISSION_GAUGE__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__MISSION_GAUGE__isCreatejjjj");
 u32 dk__MISSION_GAUGE__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2580,6 +2590,7 @@ void dk__GET_MUNNY__addMunny(u8* p, s32 a) {
 // 00152100 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00152100 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns whether the munny pick up display is on screen.
 /*TARGET 00152100*/
 u32 dk__GET_MUNNY__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dk__GET_MUNNY__isCreatejjjj");
 u32 dk__GET_MUNNY__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2725,6 +2736,7 @@ void func_001523b8(u8* p) {
 namespace n00152498 {
 void dk__NEXT_EXP__initNumber(...) asm("dk__NEXT_EXP__initNumber");
 u32 func_00138c10(...) asm("func_00138c10");
+// Next EXP display: sets the shown number when it changed.
 /*TARGET 00152498*/
 void dk__NEXT_EXP__setNumber(Obj00152498* a0, u32 a1) asm("_Z23dk__NEXT_EXP__setNumberP11Obj00152498j");
 void dk__NEXT_EXP__setNumber(Obj00152498* a0, u32 a1) {
@@ -2738,6 +2750,7 @@ void dk__NEXT_EXP__setNumber(Obj00152498* a0, u32 a1) {
 // 001524e8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001524e8 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns whether the next EXP display is on screen.
 /*TARGET 001524e8*/
 u32 dk__NEXT_EXP__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22dk__NEXT_EXP__isCreatejjjj");
 u32 dk__NEXT_EXP__isCreate(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2759,6 +2772,7 @@ u32 func_0013a7e8(u32) asm("func_0013a7e8");
 u32 func_0013d7e0(void) asm("func_0013d7e0");
 void func_00138d60(u8*, u32, u32, u32, u32, u32, u32) asm("func_00138d60");
 void func_0023aa78(u8*) asm("func_0023aa78");
+// Level up info: builds the message sprite (text 9000) at the given place with font size 14.
 /*TARGET 00152508*/
 void levelup_info_create_message(u8* p, u32 a, u32 b, u32 c, u32 d) asm("levelup_info_create_message");
 void levelup_info_create_message(u8* p, u32 a, u32 b, u32 c, u32 d) {
@@ -2812,6 +2826,7 @@ extern char D_0036b248[] asm("D_0036b248");
 void* YS__MESSAGE__Sprintf(void*, const char*, u32) asm("YS__MESSAGE__Sprintf");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, void*, u32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__draw(void*, void*, void*, void*) asm("YS__MESSAGEDRAW__draw");
+// Level up summon: draws the summon name message into the sprite.
 /*TARGET 00152688*/
 void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) asm("dk__LEVEL_UP_SUMMON__draw");
 void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) {
@@ -3013,6 +3028,7 @@ typedef struct W2433_S { u32 a; volatile u32 b; volatile u32 c; volatile u32 d; 
 typedef struct W2433_B {
     u8 pad[24]; W2433_S s1; u8 pad2[9644 - 24 - 20]; W2433_S s2; u8 pad3[12064 - 9644 - 20]; W2433_S s3;
 } W2433_B;
+// Level up info create: clears its two text slots and marks them.
 /*TARGET 00152b50*/
 void dk__LEVELUP_INFO__create(W2433_B* p) asm("dk__LEVELUP_INFO__create");
 void dk__LEVELUP_INFO__create(W2433_B* p) {

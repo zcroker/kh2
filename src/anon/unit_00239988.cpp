@@ -671,6 +671,7 @@ void YI__SEQUENCE__UpdateActive(W1702Seq* seq) {
 // 0023a8a8 (was gap)
 namespace n0023a8a8 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
+// Returns the sequence's current X scale, updating it first if needed.
 f32 func_0023a8a8(u8* a0) asm("func_0023a8a8");
 f32 func_0023a8a8(u8* sequence) {
     YiSequence* s0 = (YiSequence*)sequence;
@@ -684,6 +685,7 @@ f32 func_0023a8a8(u8* sequence) {
 // 0023a8e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023a8e0 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
+// Returns the sequence's current Y scale, updating it first if needed.
 /*TARGET 0023a8e0*/
 f32 yi_sequence_get_active_scale_y(u8* a0) asm("_Z30yi_sequence_get_active_scale_yPh");
 f32 yi_sequence_get_active_scale_y(u8* sequence) {

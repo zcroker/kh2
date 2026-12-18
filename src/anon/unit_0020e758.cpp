@@ -23,6 +23,7 @@ u32 sceGsSyncPath(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13sceGsSyncPath
 u32 sceDmaSend(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10sceDmaSendjjjjjjjj");
 u32 func_003058a0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_003058a0jjjjjjjj");
 extern u8 D_01dac450 asm("D_01dac450");
+// Waits for the GS to be idle, then sends the sorted DMA packet list.
 /*TARGET 0020e758*/
 u32 dma_pri_list_send(void) asm("_Z17dma_pri_list_sendv");
 u32 dma_pri_list_send(void) {

@@ -299,6 +299,7 @@ void func_001c86e8(void)
     D_00351e08 = 0;
 }
 
+// Summon start: locks the summon mutex, pauses the menus, sets the mission flag and stops most objects.
 void YS__SUMMON__Start(void)
 {
     func_001c8d80(&ys_mutex_1, 3);
@@ -307,6 +308,7 @@ void YS__SUMMON__Start(void)
     YS__OBJ__StopAllByType(2, 0xfff7ffdc);
 }
 
+// Summon start thread cleanup: unlocks the summon mutex, unpauses the menus and lets objects move again.
 void YS__SUMMON__StartThreadFinalizer(void)
 {
     func_001c8d98(&ys_mutex_1, 3);
@@ -424,6 +426,7 @@ void func_001c8ac8(void)
 
 }  // extern "C"
 
+// Returns the part id of the summon on the field, or 0 if none.
 u32 SUMMON_GetCurrent(void) asm("_ZN2YS6SUMMON10GetCurrentEv");
 u32 SUMMON_GetCurrent(void)
 {
@@ -437,6 +440,7 @@ extern "C" void summon_obj_voice(void* bd) { YS__STDOBJ___OVR_voice(bd); }
 
 namespace YS {
 
+// Returns whether Tinker Bell is the active summon (in summon mode).
 u8 SUMMON::IsTinkExist()
 {
     u8 exists = 0;

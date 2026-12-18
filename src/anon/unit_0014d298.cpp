@@ -92,6 +92,7 @@ extern "C" {
 SEMA D_00349e28;
 WORKER worker_pool[2];
 
+// Worker thread loop: runs the slot's callback, then waits on its semaphore, forever.
 static void func_0014d298(s32 i) {
     WORKER* w = &worker_pool[i];
     for (;;) {
@@ -105,6 +106,7 @@ void worker_clear_slot(s32 i) {
     worker_pool[i].arg = 0;
 }
 
+// Worker thread setup: sets this thread's priority and creates the worker semaphore and slots.
 void worker_system_init(void) {
     struct NoTail { ~NoTail() {} } nt;
     ChangeThreadPriority(GetThreadId(), 30);

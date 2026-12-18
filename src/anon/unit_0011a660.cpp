@@ -227,6 +227,7 @@ void* kn__ChickenLittle__get_shoot_target(void* dst, u8* src) {
 
 // ---- 0011a918 from src/anon/batch_w1.cpp
 namespace n0011a918 {
+// Chicken Little: sets his shooting target position.
 void kn__ChickenLittle__set_shoot_target(u8* d, u8* s) asm("kn__ChickenLittle__set_shoot_target");
 void kn__ChickenLittle__set_shoot_target(u8* d, u8* s) {
     d += 64;

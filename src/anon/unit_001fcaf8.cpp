@@ -42,6 +42,7 @@ extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
+// Particle step: builds the part's view matrices.
 /*TARGET 001fcb18*/
 void pppKeDMat(u8* p, u32, u8* const q) asm("pppKeDMat");
 void pppKeDMat(u8* p, u32, u8* const q) {

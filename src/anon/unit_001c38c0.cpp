@@ -129,6 +129,7 @@ struct W1767Vec {
 struct W1767Obj { u8 pad[0x20]; W1767Vec v20; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 YS__ACTION_GLIDEHOVER__calc_movement_y(void*, W1767Obj*) asm("YS__ACTION_GLIDEHOVER__calc_movement_y");
+// Glide hover action: slows the movement down and works out its height change for this frame.
 W1767Vec YS__ACTION_GLIDEHOVER__calc_movement(void* a, W1767Obj* o) asm("YS__ACTION_GLIDEHOVER__calc_movement");
 W1767Vec YS__ACTION_GLIDEHOVER__calc_movement(void* a, W1767Obj* o) {
     o->v20 *= 0.9f;

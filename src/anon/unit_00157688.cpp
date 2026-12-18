@@ -54,6 +54,7 @@ u32 table_word_indexed_by_3(u8*, int) asm("table_word_indexed_by_3");  // table_
 void func_00138c10(u8*, u32) asm("func_00138c10");
 void func_00154408(u8*, u32) asm("func_00154408");
 
+// Sets the player gauge face pictures.
 void dk__GAUGE_PLAYER__setFace(u8* p) asm("dk__GAUGE_PLAYER__setFace");
 void dk__GAUGE_PLAYER__setFace(u8* p) {
     func_00138c10(p + 6704, table_word_indexed_by_3(p, 0));

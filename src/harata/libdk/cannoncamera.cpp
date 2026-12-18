@@ -40,6 +40,7 @@ void dk__CannonCamera__control(u8* p) {
     ((ObjCamData*)p)->yaw = target_yaw;
 }
 
+// Cannon camera update: steers if the target is valid, then follows the target and works out the camera.
 void dk__CannonCamera__update(u8* p) {
     CcTarget* t = (CcTarget*)((ObjCamData*)p)->target;
     if (t->vt->IsValid(t)) dk__CannonCamera__control(p);

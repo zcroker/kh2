@@ -519,6 +519,8 @@ u32 YS__PREF__Get(s32 kind, const s8* p) {
 
 // ---- 0x1ce2a0
 namespace n001ce2a0 {
+// Returns the address of entry n in an offset table, or of the fallback entry if n is out of range or empty; 0
+// if empty.
 u32 offset_table_get_or_default(u32 a0, u32 a1, u32 a2, u32) asm("_Z27offset_table_get_or_defaultjjjj");
 u32 offset_table_get_or_default(u32 a0, u32 a1, u32 a2, u32) {
     s32* t = (s32*)a0;
@@ -623,6 +625,7 @@ namespace n001ce488 {
 s32 YS__CROWDOBJ__Create(void*, s32, s32) asm("YS__CROWDOBJ__Create");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__CROWD_EVENT__CROWD_EVENT(void*, s32, void*, void*, f32) asm("YS__CROWD_EVENT__CROWD_EVENT");
+// Creates a crowd event object with a crowd.
 void* YS__CROWD_EVENT__Create(void* a0, void* a1, f32 f) asm("YS__CROWD_EVENT__Create");
 void* YS__CROWD_EVENT__Create(void* a0, void* a1, f32 f) {
     s32 h = YS__CROWDOBJ__Create(a0, 0, 1000);

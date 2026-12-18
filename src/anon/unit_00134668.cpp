@@ -251,6 +251,7 @@ struct W78Mtx {
 extern "C" {
 W78Vec* forward_sub24_to_133848(u32, s32, u32, u32);  // forward_sub24_to_133848
 
+// Light set: writes the light vectors and matrix into the draw packet.
 void LIGHTSET__addPacket(W78Vec* v, u32 a) {
     W78Vec* d = forward_sub24_to_133848(a, 3, 0x01000101, 0x6c034005);  // forward_sub24_to_133848
     d[0] = v[0];

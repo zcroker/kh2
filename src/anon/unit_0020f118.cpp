@@ -55,6 +55,7 @@ extern u64 D_00359940[] asm("D_00359940");
 extern u32 D_003591c8 asm("D_003591c8");
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
 u8 sceDmaSend(u32, void*) asm("sceDmaSend");
+// Sends the cached GS register pair again.
 /*TARGET 0020f188*/
 s32 gs_resend_cached_ad_pair(void) asm("gs_resend_cached_ad_pair");
 s32 gs_resend_cached_ad_pair(void) {

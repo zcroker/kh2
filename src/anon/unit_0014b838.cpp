@@ -36,6 +36,7 @@ namespace n0014b838 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
+// Writes a rectangle sprite into a GS packet: colour and corners, then sends it.
 /*TARGET 0014b838*/
 void rect_sprite_draw_packet(Spr* p) asm("rect_sprite_draw_packet");
 void rect_sprite_draw_packet(Spr* p)
@@ -61,6 +62,7 @@ void gap_0014b8f0(u64* p) {
 
 // 0014b920 (was src/anon/batch_wcx2.cpp)
 namespace n0014b920 {
+// Builds the GIF tag packet that sets the GS scissor area.
 /*TARGET 0014b920*/
 void scis_init_packet(u64* p) asm("scis_init_packet");
 void scis_init_packet(u64* p) {
@@ -175,6 +177,7 @@ namespace n0014bb00 {
 
 // set the rectangle at +320 (x, y, w, h)
 struct Rect0014bb00 { u8 pad[320]; s16 x, y; u16 w, h; };
+// Sets the scissor rectangle.
 void dk__RectScis__setScis(Rect0014bb00* r, s16 x, s16 y, u16 w, u16 h) asm("_Z21dk__RectScis__setScisjjjjj");
 void dk__RectScis__setScis(Rect0014bb00* r, s16 x, s16 y, u16 w, u16 h) {
     r->x = x;
@@ -403,6 +406,7 @@ namespace n0014c350 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
+// Writes a rectangle sprite into a GS packet: colour and the two corner positions, then sends it.
 /*TARGET 0014c350*/
 void rect_sprite_draw_packet_2(Spr* p) asm("rect_sprite_draw_packet_2");
 void rect_sprite_draw_packet_2(Spr* p)
@@ -502,6 +506,7 @@ namespace n0014c738 {
 #define GS_SET_RGBAQ(r, g, b, a, q) ((u64)(r) | ((u64)(g) << 8) | ((u64)(b) << 16) | ((u64)(a) << 24) | ((u64)(q) << 32))
 #define GS_SET_XYZ(x, y, z) ((u64)(x) | ((u64)(y) << 16) | ((u64)(z) << 32))
 void gif_dma_send_sync(u8*) asm("gif_dma_send_sync");
+// Writes a rectangle sprite into a GS packet: colour and corners, then sends it.
 /*TARGET 0014c738*/
 void rect_sprite_draw_packet_3(Spr* p) asm("rect_sprite_draw_packet_3");
 void rect_sprite_draw_packet_3(Spr* p)

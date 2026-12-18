@@ -586,6 +586,7 @@ namespace n00147ed0 {
 u32 kn__Vif1__openGsRegisterPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("kn__Vif1__openGsRegisterPacket");
 u32 kn__Vif1__setGsRegisterPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("kn__Vif1__setGsRegisterPacket");
 u32 kn__Vif1__closeGsRegisterPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("kn__Vif1__closeGsRegisterPacket");
+// Sets the default GS screen offset through a GS register packet.
 /*TARGET 00147ed0*/
 u32 dk__set_default_screen_offset(void) asm("dk__set_default_screen_offset");
 u32 dk__set_default_screen_offset(void) {

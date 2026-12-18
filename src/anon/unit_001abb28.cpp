@@ -69,6 +69,7 @@ void YS__CURSOR__ctor(u32* p) {
 
 namespace tw1 {
 u32 YI__SEQUENCE__SetNumber(u32, u32, u32, u32) asm("YI__SEQUENCE__SetNumber");
+// Starts a cursor at its first item.
 u32 YS__CURSOR__start(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__CURSOR__start");
 u32 YS__CURSOR__start(u32 a0, u32 a1, u32 a2, u32 a3) {
     YsCursor* c = (YsCursor*)a0;
@@ -140,6 +141,7 @@ s32 func_001abd00(YsCursor* p) { return (u32)p->state != 0; }
 }
 
 namespace taq1 {
+// Sets a cursor's position if it is on the given item.
 void YS__CURSOR__set_pos(YsCursor* p, u32 id, u32 a, u32 b, u32 c) asm("_Z19YS__CURSOR__set_posjjjj");
 void YS__CURSOR__set_pos(YsCursor* p, u32 id, u32 a, u32 b, u32 c) {
     if ((u32)p->cur == id) {
@@ -267,6 +269,7 @@ void func_00239700(void*) asm("func_00239700");
 u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(void*, u32, u32) asm("YI__SEQUENCE__Init");
+// Speech balloon tail constructor (base variant): sets it hidden and binds its sequence to the font image.
 void ys_window_tail_ctor_base(YsWinTail* o) asm("ys_window_tail_ctor_base");
 void ys_window_tail_ctor_base(YsWinTail* o) {
     o->on = 0;
@@ -282,6 +285,7 @@ void func_00239700(void*) asm("func_00239700");
 void* YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 void* font_get_image(void) asm("_ZN2YS4FONT8GetImageEv");
 void YI__SEQUENCE__Init(void*, void*, void*) asm("YI__SEQUENCE__Init");
+// Speech balloon tail constructor: sets it hidden and binds its animation sequence to the font image.
 void ys_window_tail_ctor(u8* p) asm("ys_window_tail_ctor");
 void ys_window_tail_ctor(u8* p) {
     YsWinTail* t = (YsWinTail*)p;
@@ -311,6 +315,7 @@ void YS__WINDOW_BASE__set_tail(u32 a, u32 b, u32 c, u32 d) {
 
 namespace taq3 {
 void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
+// Speech balloon tail: steps its animation to the next picture while shown.
 void ys_window_tail_next_frame(u8* winTail) asm("ys_window_tail_next_frame");
 void ys_window_tail_next_frame(u8* winTail) {
     YiSequence* p = &((YsWinTail*)winTail)->seq;
@@ -354,6 +359,7 @@ void func_00239700(void*) asm("func_00239700");
 u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(void*, u32, u32) asm("YI__SEQUENCE__Init");
+// Tutorial window part constructor (base variant): sets it hidden and binds its sequence to the font image.
 void ys_window_tutorial_part_ctor_base(YsWinTutorialPart* p) asm("ys_window_tutorial_part_ctor_base");
 void ys_window_tutorial_part_ctor_base(YsWinTutorialPart* p) {
     p->on = 0;
@@ -369,6 +375,7 @@ void func_00239700(u8*) asm("func_00239700");
 u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
+// Tutorial window part constructor: sets it hidden and binds its animation sequence to the font image.
 void ys_window_tutorial_part_ctor(u8* p) asm("ys_window_tutorial_part_ctor");
 void ys_window_tutorial_part_ctor(u8* p) {
     YsWinTutorialPart* t = (YsWinTutorialPart*)p;
@@ -381,6 +388,7 @@ void ys_window_tutorial_part_ctor(u8* p) {
 
 namespace w44a {
 void YI__SEQUENCE__SetNumber(u32*, u32) asm("YI__SEQUENCE__SetNumber");
+// Sets a tutorial window part: its picture number, shown flag and position.
 void ys_window_tutorial_part_set(u32 a, u32 b, u32 c, u32 d) asm("_Z27ys_window_tutorial_part_setjjjj");
 void ys_window_tutorial_part_set(u32 a, u32 b, u32 c, u32 d) {
     YsWinTutorialPart* t = (YsWinTutorialPart*)a;
@@ -587,6 +595,7 @@ void YS__WINDOW__Init(void) {
 namespace obj2d {
 u32 func_001391c8(u32, u32, u32, u32) asm("func_001391c8");
 extern u8 ys_window_obj2d_vtable asm("ys_window_obj2d_vtable");
+// Window 2D object constructor (second copy): binds it to its window, sets its vtable and builds the 2D part.
 u32 func_001ac790(u32 a0, u32 window, u32 a2, u32 a3) asm("func_001ac790");
 u32 func_001ac790(u32 a0, u32 window, u32 a2, u32 a3) {
     YsWindowObj2d* o = (YsWindowObj2d*)a0;
@@ -595,6 +604,7 @@ u32 func_001ac790(u32 a0, u32 window, u32 a2, u32 a3) {
     o->vt = &ys_window_obj2d_vtable;
     return func_001391c8(a0, (u32)((YsWindow*)window)->priority + 25000u, 0, a3);
 }
+// Window 2D object constructor: binds it to its window, sets its vtable and builds the 2D object part.
 u32 func_001ac7c8(u32 a0, u32 window, u32 a2, u32 a3) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
 u32 func_001ac7c8(u32 a0, u32 window, u32 a2, u32 a3) {
     YsWindowObj2d* o = (YsWindowObj2d*)a0;
@@ -633,6 +643,7 @@ namespace w35 {
 void YS__WINDOW__WINDOW(void*, u32, u32, u32, u32, u32, u32) asm("YS__WINDOW__WINDOW");
 void YS__MESSAGEDRAW__set_window(void*, void*) asm("YS__MESSAGEDRAW__set_window");
 extern u8 ys_window_credit_vtable[] asm("ys_window_credit_vtable");
+// Credits window constructor: builds the window and sets its draw mode and vtable.
 void YS__WINDOW_CREDIT__WINDOW_CREDIT(YsWindow* p, u32 a1) asm("YS__WINDOW_CREDIT__WINDOW_CREDIT");
 void YS__WINDOW_CREDIT__WINDOW_CREDIT(YsWindow* p, u32 a1) {
     YS__WINDOW__WINDOW(p, 4, 3, a1, 0, 256, 365);
@@ -853,6 +864,7 @@ void YS__WINDOW_BASE__update(T* t)
 
 namespace flex {
 u32 func_001abe48(u32, u32, u32, u32) asm("_Z16ctarget_001abe48jjjj");
+// Window page end: starts turning the page and sets the window to state 3.
 u32 YS__WINDOW_BASE__page_end(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__WINDOW_BASE__page_end");
 u32 YS__WINDOW_BASE__page_end(u32 a0, u32 a1, u32 a2, u32 a3) {
     YsWindowBase* w = (YsWindowBase*)a0;
@@ -971,6 +983,7 @@ void YS__WINDOW_BALLOON__ctor_dup(YsWindow* t, u32 a1, u32 a2) {
 namespace w1764 {
 void* W1764_AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 void YS__WINDOW_BALLOON__ctor_dup(void*, s32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
+// Opens a speech balloon as a child window of the given window.
 void YS__WINDOW_BALLOON__open_window(YsWindowBase* a0, s32 a1, s32 a2, s32 a3) asm("YS__WINDOW_BALLOON__open_window");
 void YS__WINDOW_BALLOON__open_window(YsWindowBase* a0, s32 a1, s32 a2, s32 a3) {
     YsWindow* o = (YsWindow*)W1764_AREA_Alloc(sizeof(YsWindowBase));
@@ -1045,6 +1058,7 @@ void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8* p, u32 a)
 namespace w29 {
 void YS__WINDOW_BASE___draw(u32*, u32, u32, u32, u32, u32) asm("YS__WINDOW_BASE___draw");
 void ys_window_tutorial_part_draw(u8*) asm("ys_window_tutorial_part_draw");
+// Tutorial window draw: draws the window frame around its centre.
 void YS__WINDOW_TUTORIAL__draw(u32* p) asm("YS__WINDOW_TUTORIAL__draw");
 void YS__WINDOW_TUTORIAL__draw(u32* p) {
     YsWindowTutorial* t = (YsWindowTutorial*)p;
@@ -1116,6 +1130,7 @@ extern void* ys_window_system_tutorial_vtable[] asm("ys_window_system_tutorial_v
 extern u8 D_00350a56 asm("D_00350a56");
 void YS__SELECTOR__SetPauseMode(int) asm("YS__SELECTOR__SetPauseMode");
 void func_0014c9d8(int) asm("func_0014c9d8");
+// System tutorial window constructor: builds the tutorial window, sets its vtable and pauses the game.
 void YS__WINDOW_SYSTEM_TUTORIAL__WINDOW_SYSTEM_TUTORIAL(void** p) asm("YS__WINDOW_SYSTEM_TUTORIAL__WINDOW_SYSTEM_TUTORIAL");
 void YS__WINDOW_SYSTEM_TUTORIAL__WINDOW_SYSTEM_TUTORIAL(void** p) {
     YS__WINDOW_TUTORIAL__ctor_base(p);
@@ -1132,6 +1147,7 @@ void YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 void func_0014c9d8(s32) asm("func_0014c9d8");
 extern u8 ys_window_system_tutorial_vtable[] asm("ys_window_system_tutorial_vtable");
 extern u8 D_00350a56 asm("D_00350a56");
+// System tutorial window constructor: builds the tutorial window, sets its vtable and pauses the game.
 void YS__WINDOW_SYSTEM_TUTORIAL__ctor_dup(void** p) asm("YS__WINDOW_SYSTEM_TUTORIAL__ctor_dup");
 void YS__WINDOW_SYSTEM_TUTORIAL__ctor_dup(void** p) {
     YS__WINDOW_TUTORIAL__ctor_base(p);

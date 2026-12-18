@@ -200,6 +200,7 @@ void func_001720a8(BD_VALUE* bd) {
 // ---- 001720d0 from src/anon/tiny_wrappers_imp.cpp
 namespace n001720d0 {
 u32 kn__ModelObj__setStealth(u32, u32, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
+// Script call: turns stealth (see-through) mode on or off for the object's model.
 u32 func_001720d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001720d0jjjj");
 u32 func_001720d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -493,6 +494,7 @@ u32 func_00172688(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 001726c8 from src/anon/tiny_auto80_solver.cpp
 namespace n001726c8 {
 u32 YS__OBJ__start_pax(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18YS__OBJ__start_paxjjjjjjjj");
+// Script call: starts a PAX effect on the object.
 u32 func_001726c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001726c8jjjjjjjj");
 u32 func_001726c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     BD_VALUE* bd = (BD_VALUE*)a0;
@@ -646,6 +648,7 @@ struct T218 { u32* o; u32 z; f32 x, y; };
 u32 func_0016a020(u32) asm("func_0016a020");
 void YS__UNIT_GROUP__RandomPos(V4*, u32, u32, f32, f32) asm("YS__UNIT_GROUP__RandomPos");
 void func_0016ace0(u32, V4*) asm("func_0016ace0");
+// Script call: places the object at a random position inside its unit group's area.
 void YS__trap_obj_set_random_pos(T218* t) asm("YS__trap_obj_set_random_pos");
 void YS__trap_obj_set_random_pos(T218* t) {
     u32 s = t->o[1];
@@ -713,6 +716,7 @@ namespace n00172a80 {
 struct Fl172 { u32 pad; u32 on : 1; };
 void YS__UNIT_GROUP__levelup(u8*) asm("YS__UNIT_GROUP__levelup");
 void YS__UNIT_GROUP__run_signal_action(u8*, u32) asm("YS__UNIT_GROUP__run_signal_action");
+// Script call: levels up the object's unit group and runs its signal action.
 void YS__trap_obj_levelup_unit(u8*** p) asm("YS__trap_obj_levelup_unit");
 void YS__trap_obj_levelup_unit(u8*** p) {
     Fl172* o = (Fl172*)((YsTrapObj*)(*p)[1])->unit_group_trap;
@@ -796,6 +800,7 @@ void trap_obj_search_by_part(u32* v) {
 namespace n00172c38 {
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 func_0016c008(u8*, u32) asm("func_0016c008");
+// Script call: finds the object whose unit argument matches.
 void trap_obj_search_by_unit_arg(BD_VALUE* bd) asm("trap_obj_search_by_unit_arg");
 void trap_obj_search_by_unit_arg(BD_VALUE* bd) {
     u8* v = 0;
@@ -848,6 +853,7 @@ void trap_obj_count_entry(BD_VALUE* bd) { bd->i = YS_OBJ_CountEntry(bd->i); }
 // ---- 00172da8 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00172da8 {
 u32 YS__OBJ__Each(u32, u32, u32, u32) asm("_Z13YS__OBJ__Eachjjjj");
+// Script call: steps to the next object in the object list and stores it back in the argument slot.
 u32 func_00172da8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00172da8jjjj");
 u32 func_00172da8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -862,6 +868,7 @@ u32 func_00172da8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00172dd8 from src/anon/tiny_wrappers_more_alt.cpp
 namespace n00172dd8 {
 u32 YS__STDOBJ__start_camera(u32, u32, u32, u32) asm("_Z24YS__STDOBJ__start_camerajjjj");
+// Script call: starts a camera from a standard object.
 u32 func_00172dd8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00172dd8jjjj");
 u32 func_00172dd8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 p0 = ((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u)));
@@ -950,6 +957,7 @@ void func_00172fa0(BD_VALUE* bd) { bd->i = area_current.c; }
 namespace n00172fb0 {
 struct W1752Key { u8 a, b, c, d; u16 e, f, g; };
 void AREA__MapJump(W1752Key*, u32, s32, s32, s32) asm("AREA__MapJump");
+// Script call: jumps to the given world and area.
 void YS__trap_area_jump(BD_VALUE* bd) asm("YS__trap_area_jump");
 void YS__trap_area_jump(BD_VALUE* bd) {
     W1752Key s;
@@ -1152,6 +1160,7 @@ void YS__trap_bg_get_normal(void* p) {
 // ---- 001733b8 from src/anon/tiny_auto80_queue.cpp
 namespace n001733b8 {
 u32 YS__BG__GetGroundPos(u32, u32, u32, f32, f32) asm("_Z20YS__BG__GetGroundPosjjjff");
+// Script call: returns the ground position under the given point.
 u32 func_001733b8(u32 a0) asm("_Z13func_001733b8j");
 u32 func_001733b8(u32 a0) {
     BD_VALUE* bd = (BD_VALUE*)a0;
@@ -1471,6 +1480,7 @@ void func_00173a40(BD_VALUE* bd) { ((YsTrapRef*)bd[0].p)->obj->flags_108 |= 0x80
 // ---- 00173a60 from src/anon/tiny_auto80_queue.cpp
 namespace n00173a60 {
 f32 YS__MOTION__get_length(u32, int) asm("_Z22YS__MOTION__get_lengthji");
+// Script call: returns the length of the given motion on the object.
 void func_00173a60(u32 a0) asm("_Z13func_00173a60j");
 void func_00173a60(u32 a0) {
     u32 s0 = a0;
@@ -1485,6 +1495,7 @@ void func_00173a60(u32 a0) {
 // ---- 00173a98 from src/anon/tiny_auto80_queue.cpp
 namespace n00173a98 {
 u32 YS__MOTION__get_loop_top(...) asm("YS__MOTION__get_loop_top");
+// Script call: returns the loop start time of the given motion on the object.
 void func_00173a98(u32 a0) asm("_Z13func_00173a98j");
 void func_00173a98(u32 a0) {
     u32 s0 = a0;
@@ -1587,6 +1598,7 @@ struct Ref173 {
     u32 b;
     Vec4* v;
 };
+// Script call: gets the position of a bone on an object, moved by the given offset, into a shared result vector.
 void trap_obj_bone_pos(Ref173* p) asm("trap_obj_bone_pos");
 void trap_obj_bone_pos(Ref173* p) {
     f32 m[16] __attribute__((aligned(16)));
@@ -1626,6 +1638,7 @@ namespace n00173dc0 {
 struct E16 { u32 w[4]; ~E16() {} } __attribute__((aligned(16)));
 void YS__OBJ__get_target_pos(Q16*, u32) asm("YS__OBJ__get_target_pos");
 extern Q16 D_01c5f480 asm("D_01c5f480");
+// Script call: returns the object's target position.
 void trap_obj_get_target_pos(u32* v) asm("trap_obj_get_target_pos");
 void trap_obj_get_target_pos(u32* v) {
     Q16 t;
@@ -1693,6 +1706,7 @@ Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 union U173 { f32 f[4]; u32 u[4]; } __attribute__((aligned(16)));
 extern U173 D_01c5f480 asm("D_01c5f480");
 f32 func_00184a90(void*) asm("func_00184a90");
+// Script call: returns the object's position with Y set to its ground height.
 void YS__trap_obj_step_pos(u32* p) asm("YS__trap_obj_step_pos");
 void YS__trap_obj_step_pos(u32* p) {
     U173* v = (U173*)YS__OBJ__get_pos(((YsTrapRef*)p[0])->obj);
@@ -1707,6 +1721,7 @@ void YS__trap_obj_step_pos(u32* p) {
 namespace n00173f68 {
 f32 func_00184a90(u32) asm("func_00184a90");
 f32* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
+// Script call: returns how far the object is below its floor height (zero if it is above), negated.
 void YS__trap_obj_float_height(u8* p) asm("YS__trap_obj_float_height");
 void YS__trap_obj_float_height(u8* p) {
     u32 o = (u32)(*(YsTrapRef**)p)->obj;
@@ -1981,6 +1996,7 @@ u32 func_00174400(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00174420 {
 extern u32 ys_player asm("ys_player");
 u32 YS__FIELD_COMMAND__set_side(u32, u32, u32, u32) asm("_Z27YS__FIELD_COMMAND__set_sidejjjj");
+// Script call: sets the field command side to 6.
 u32 func_00174420(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00174420jjjj");
 u32 func_00174420(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -1997,6 +2013,7 @@ extern u8* ys_player asm("ys_player");
 void func_00190128(void*) asm("func_00190128");
 void func_00190878(void*, u32, u32) asm("func_00190878");
 s32 YS__PLAYER_COMMAND__override(u32, s32, s32, void*, s32, s32) asm("YS__PLAYER_COMMAND__override");
+// Script call: overrides a player command with the given target.
 void func_00174448(BD_VALUE* bd) asm("func_00174448");
 void func_00174448(BD_VALUE* bd) {
     u8 t[32];
@@ -2011,6 +2028,7 @@ void func_00174448(BD_VALUE* bd) {
 namespace n001744b8 {
 extern u32 ys_player asm("ys_player");
 u32 YS__PLAYER_COMMAND__mask_ab0_set(u32, u32, u32, u32) asm("_Z32YS__PLAYER_COMMAND__mask_ab0_setjjjj");
+// Script call: sets the player command mask bits.
 u32 func_001744b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001744b8jjjj");
 u32 func_001744b8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -2061,6 +2079,7 @@ void func_00174558(u32 a0) {
 // ---- 001745a0 from src/anon/tiny_wrappers_more_alt.cpp
 namespace n001745a0 {
 u32 YS__TARGET__search_by_kind(u32, u32, u32, u32) asm("_Z26YS__TARGET__search_by_kindjjjj");
+// Script call: searches for a target of the given kind.
 u32 func_001745a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001745a0jjjj");
 u32 func_001745a0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 p0 = ((u32)(*(u32*)((u32)(a0) + 0u)));
@@ -2380,6 +2399,7 @@ namespace n00174be8 {
 u32 dk__ReactionCamera__create(...) asm("dk__ReactionCamera__create");
 u32 func_00190128(...) asm("func_00190128");
 u32 func_00190878(...) asm("func_00190878");
+// Script call: starts a reaction camera aimed at the given object.
 void func_00174be8(u32 a0) asm("_Z13func_00174be8j");
 void func_00174be8(u32 a0) {
     struct { u32 w0,w1,w2,w3,w4,w5,w6,w7; } spv;
@@ -2421,6 +2441,7 @@ static inline void vu_xfp(u8* out, f32 (*m)[4], const u8* v) {
                  "sqc2 $vf5, 0(%0)"
                  : : "r"(out), "r"(m), "r"(v) : "memory");
 }
+// Script call: changes a point from world space into camera space (probably), into the shared result vector.
 void func_00174c50(BD_VALUE* bd) asm("func_00174c50");
 void func_00174c50(BD_VALUE* bd) {
     f32 m[4][4] __attribute__((aligned(16)));
@@ -2556,6 +2577,7 @@ void trap_unit_enable(BD_VALUE* bd) { YS_UNIT_GROUP_Enable(bd->i); }
 // ---- 00174f88 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00174f88 {
 u32 unit_group_sum_remaining(u32, u32, u32, u32) asm("_Z24unit_group_sum_remainingjjjj");
+// Script call: returns how many units are left in the group.
 u32 func_00174f88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00174f88jjjj");
 u32 func_00174f88(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -2769,6 +2791,7 @@ void menu__Window__Window(u8*) asm("menu__Window__Window");
 void func_002ee5d8(u8*, u32) asm("func_002ee5d8");
 void func_002edfa8(u8*, u8*) asm("func_002edfa8");
 extern void* ys_tutorial_pause_vtable[] asm("ys_tutorial_pause_vtable");
+// Script call: opens the tutorial pause window, allocating it and binding the tutorial text to it.
 void YS__trap_tutorial_pause(u32* a) asm("YS__trap_tutorial_pause");
 void YS__trap_tutorial_pause(u32* a) {
     u8* o = func_001050d8(4736);
@@ -2789,6 +2812,7 @@ void func_001753e0(BD_VALUE* bd) asm("func_001753e0");
 struct NoTail {
     ~NoTail() {}
 };
+// Script call: opens a system tutorial window with the given id.
 void func_001753e0(BD_VALUE* bd) {
     NoTail nt;
     u32 x = bd[0].i;

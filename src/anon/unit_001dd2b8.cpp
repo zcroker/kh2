@@ -28,6 +28,7 @@ void* kn__getCamera(s32) asm("kn__getCamera");
 void ryj__EFFECT__Calc(void*, void*, s32) asm("ryj__EFFECT__Calc");
 extern u8 D_00352af0 asm("D_00352af0");
 extern u8 D_00352af1 asm("D_00352af1");
+// Effect update task: runs the effect update with the current camera unless effects are stopped or not loaded.
 void ryj__EFFECT__CalcTask(void) asm("ryj__EFFECT__CalcTask");
 void ryj__EFFECT__CalcTask(void) {
     if (D_00352af1) return;

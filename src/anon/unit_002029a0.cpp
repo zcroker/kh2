@@ -19,6 +19,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 // func_00202428/ryj_shipoly_build's state; same shape as func_002039c0).
 namespace n00202978 {
 struct StG { u32 cur; u8 cnt; u8 on; u8 pad6[2]; void* key; };
+// Particle step: resets the part's state (counter cleared, turned on).
 void func_00202978(u8* base, u8* c) asm("func_00202978");
 void func_00202978(u8* base, u8* c) {
     StG* s = (StG*)(base + (*(s32**)(c + 12))[2] + 160);

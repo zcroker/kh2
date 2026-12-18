@@ -147,6 +147,7 @@ s32 YS__STATUS__CheckBattleMode(void) {
     return YS__MAGIC__IsFriendCasting() != 0;
 }
 
+// Sets the status mode (field, battle, boss) and the pause mode that goes with it.
 void YS__STATUS__Init(s32 v) {
     switch (v) {
     case 0: func_001c11a8(6); break;
@@ -299,6 +300,7 @@ void YS__STATUS__CheckEnemy(void) {
     }
 }
 
+// Returns whether the camp menu is blocked now.
 s32 YS__STATUS__IsDisableCampMenu() {
     if (ys_party_has_unequipped_weapon() || YS__MUTEX__is_lock(ys_mutex_1, 0) || !CanOpenCampMenu_191e40()) return 1;
     P191e40* p = (P191e40*)ys_player;

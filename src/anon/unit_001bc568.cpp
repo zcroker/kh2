@@ -84,6 +84,7 @@ void slot_clear(COMMAND_SLOT* self) {
 namespace n001bc6a8 {
 struct O1bc { u16 f0; u16 f2; u8 f4; u8 f5; u16 pad; u32 f8; };
 u8 YS__COMMAND_SLOT__GetStatus(u16*, u32, u32) asm("YS__COMMAND_SLOT__GetStatus");
+// Fills a command slot with the command id, its status and the slot arguments.
 void YS__COMMAND_SLOT__set(O1bc* o, u16* a, u32 b, u32 c, u32 d) asm("YS__COMMAND_SLOT__set");
 void YS__COMMAND_SLOT__set(O1bc* o, u16* a, u32 b, u32 c, u32 d) {
     o->f2 = *a;
@@ -102,6 +103,7 @@ bool slot_is_exist(YS::COMMAND_SLOT_Layout* self) { return self->value != 0; }
 
 // ---- 001bc710 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001bc710 {
+// Returns whether the command slot state is 5 or 6.
 u32 func_001bc710(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001bc710jjjj");
 u32 func_001bc710(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -191,6 +193,7 @@ namespace n001bc948 {
 struct E1bc { u8 pad[5]; u8 type; u8 pad2[6]; };
 struct S1bc { u8 pad[8]; s32 n; E1bc e[1]; };
 static inline bool isLow(E1bc* e) { return e->type < 4; }
+// Returns whether any command in the list is low (probably not enough MP or items).
 s32 ys_command_list_any_low(S1bc* s) asm("ys_command_list_any_low");
 s32 ys_command_list_any_low(S1bc* s) {
     for (s32 i = 0; i < s->n; i++) {
@@ -423,6 +426,7 @@ out:
 
 // ---- 001bcf38 from src/anon/batch_w24.cpp
 namespace n001bcf38 {
+// Returns whether the command menu id is one of the shortcut style menus.
 s32 YS__COMMAND_MENU__is_shortcut_menu(s32* p) asm("YS__COMMAND_MENU__is_shortcut_menu");
 s32 YS__COMMAND_MENU__is_shortcut_menu(s32* p) {
     switch (*p) {
@@ -736,6 +740,7 @@ u32 func_001bd570(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 001bd590 from src/anon/tiny_jal_wrappers.cpp
 namespace n001bd590 {
 u32 func_001bd570(u32, u32, u32, u32) asm("_Z13func_001bd570jjjj");
+// Returns whether the command count of type 3 is above zero.
 u32 func_001bd590(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001bd590jjjj");
 u32 func_001bd590(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -750,6 +755,7 @@ u32 func_001bd590(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001bd5b0 {
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 struct Obj1bd5b0 { u8 pad[2240]; u8** p; u8 pad2[2536 - 2244]; u8* q; };
+// Opens a command submenu: pushes it on the menu stack and, if asked, plays the open sound.
 void YS__PLAYER_COMMAND__open(Obj1bd5b0* o, s32 i, u8 flag) asm("YS__PLAYER_COMMAND__open");
 void YS__PLAYER_COMMAND__open(Obj1bd5b0* o, s32 i, u8 flag) {
     if (o->p == 0) o->p = (u8**)&o->q;
@@ -762,6 +768,7 @@ void YS__PLAYER_COMMAND__open(Obj1bd5b0* o, s32 i, u8 flag) {
 // ---- 001bd618 from src/anon/batch_w35.cpp
 namespace n001bd618 {
 void func_002ba2e8(u32, u32) asm("func_002ba2e8");
+// Closes the current command submenu: pops the menu stack and, if asked, plays the close sound.
 void YS__PLAYER_COMMAND__close(u8* p, u8 flag) asm("YS__PLAYER_COMMAND__close");
 void YS__PLAYER_COMMAND__close(u8* p, u8 flag) {
     void** sp = (void**)(p + 2240);
@@ -1073,6 +1080,7 @@ void func_001bdc48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // ---- 001bdc88 from src/anon/batch_w63.cpp
 namespace n001bdc88 {
 void command_draw_global_off(void*) asm("command_draw_global_off");
+// Hides the battle command menu, if it is shown.
 void YS__PLAYER_COMMAND__hide(u8* p) asm("YS__PLAYER_COMMAND__hide");
 void YS__PLAYER_COMMAND__hide(u8* p) {
     if (YS_CMDPLAYER(p)->flags & 0x40) {
@@ -1238,6 +1246,7 @@ struct G32bb30 { u8 pad[13606]; u8 n; u8 pad2[14052 - 13607]; s32 total; u8 pad3
 extern G32bb30 save_data asm("save_data");
 u8* YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 u16 func_001a67b0(s32) asm("func_001a67b0");
+// Sets up the command shortcuts from the saved shortcut list, clearing invalid ones.
 void YS__FIELD_COMMAND__InitShortcut(void) asm("YS__FIELD_COMMAND__InitShortcut");
 void YS__FIELD_COMMAND__InitShortcut(void) {
     for (s32 i = 0; i < 4; i++) {
@@ -1573,6 +1582,7 @@ namespace n001be890 {
 void func_001bc778(void*) asm("func_001bc778");
 u8* func_001bd570(void*, s32) asm("func_001bd570");
 void YS__COMMAND_MENU__add(void*, u32, void*, u32) asm("YS__COMMAND_MENU__add");
+// Builds the override command menu from the 4 override slots.
 void YS__PLAYER_COMMAND__make_override_menu(void* o, void* b) asm("YS__PLAYER_COMMAND__make_override_menu");
 void YS__PLAYER_COMMAND__make_override_menu(void* o, void* b) {
     func_001bc778(b);
@@ -1600,6 +1610,7 @@ void command_menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 s32 YS__OBJ__can_control(u32) asm("YS__OBJ__can_control");
 void YS__SUMMON_TABLE__MakeList(void*) asm("YS__SUMMON_TABLE__MakeList");
 void YS__COMMAND_MENU__make(void*, void*) asm("YS__COMMAND_MENU__make");
+// Rebuilds the summon command menu from the summons the player has.
 void YS__FIELD_COMMAND__rebuild_summon_menu(u8* p) asm("YS__FIELD_COMMAND__rebuild_summon_menu");
 void YS__FIELD_COMMAND__rebuild_summon_menu(u8* p)
 {
@@ -1913,6 +1924,7 @@ namespace n001befd8 {
 struct P1be { u8 pad[2728]; u32 a; u32 b; };
 void YS__PLAYER_COMMAND__close_all(void*) asm("YS__PLAYER_COMMAND__close_all");
 void YS__PLAYER_COMMAND__open(void*, s32, s32) asm("YS__PLAYER_COMMAND__open");
+// Field command menu for minigames: stores the settings and opens menu 10 only.
 void YS__FIELD_COMMAND__set_minigame(P1be* p, u32 a, u32 b) asm("YS__FIELD_COMMAND__set_minigame");
 void YS__FIELD_COMMAND__set_minigame(P1be* p, u32 a, u32 b) {
     p->a = a;
@@ -2136,6 +2148,7 @@ u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 extern EntW55 ys_prizebox_model_scales[] asm("ys_prizebox_model_scales");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__PRIZEBOX__PRIZEBOX(void*, u8*, u32, u32, f32) asm("YS__PRIZEBOX__PRIZEBOX");
+// Creates a prize box for the item at its model scale.
 void* YS__PRIZEBOX__Appear(u32 a, u32 b) asm("YS__PRIZEBOX__Appear");
 void* YS__PRIZEBOX__Appear(u32 a, u32 b) {
     EntW55* e = &ys_prizebox_model_scales[YS__ITEM_TABLE__Get(a)[22]];
@@ -2324,6 +2337,7 @@ extern const R_EntW55 R_0036dcf8[12] asm("ys_prizebox_model_scales") = {
 // ---- 001bfbd8 from src/anon/batch_w60.cpp
 namespace n001bfbd8 {
 void YS__OBJENTRY__ReadRequest(s32, s32, s32) asm("YS__OBJENTRY__ReadRequest");
+// Queues the reads of the prize box object files.
 void YS__PRIZEBOX__Read(void) asm("YS__PRIZEBOX__Read");
 void YS__PRIZEBOX__Read(void) {
     YS__OBJENTRY__ReadRequest(952, -1, 30);
@@ -2350,6 +2364,7 @@ void ys_prizebox_get_all(void) {
 // ---- 001bfca0 from src/anon/tiny_jal_wrappers.cpp
 namespace n001bfca0 {
 u32 func_0016a020(u32, u32, u32, u32) asm("_Z13func_0016a020jjjj");
+// Returns whether the object kind is 0x883.
 u32 is_result_0x883(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15is_result_0x883jjjj");
 u32 is_result_0x883(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;

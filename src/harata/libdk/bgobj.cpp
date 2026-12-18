@@ -742,6 +742,7 @@ extern List dk_bgobj_draw_list asm("dk_bgobj_draw_list");
 extern s32 dk_bgobj_task_manager asm("dk_bgobj_task_manager");
 void TASK_MANAGER__execAllTasks(s32) asm("TASK_MANAGER__execAllTasks");
 void TASK_MANAGER__destroy(s32) asm("TASK_MANAGER__destroy");
+// Background object draw: clears the draw list and runs all their tasks.
 void func_00160b88(void) asm("func_00160b88");
 void func_00160b88(void) {
     List* l = &dk_bgobj_draw_list;
@@ -856,6 +857,7 @@ static inline Node160* Next160(Node160* n) {
     if (!n) return dk_bgobj_list;
     return n->next;
 }
+// Hides every background object in the given group.
 void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
 void dk__BgObj__hideGroup(u32 id, u32, u32, u32) {
     Node160* n = 0;
@@ -870,6 +872,7 @@ struct N160 { u8 pad[128]; N160* next; u8 pad2[292]; s32 key; };
 extern N160* dk_bgobj_list asm("dk_bgobj_list");
 void dk__BgObj__show(N160*) asm("dk__BgObj__show");
 static inline N160* Next160(N160* n) { if (!n) return dk_bgobj_list; return n->next; }
+// Shows every background object in the given group.
 void dk__BgObj__showGroup(s32 k) asm("dk__BgObj__showGroup");
 void dk__BgObj__showGroup(s32 k) {
     N160* n = 0;
@@ -899,6 +902,7 @@ static inline BgObjData* next160(BgObjData* p) {
     if (!p) return dk_bgobj_list;
     return p->next;
 }
+// Resets the motion time of every background object in the group.
 void dk__BgObj__initMotionTimeGroup(s32 id) asm("dk__BgObj__initMotionTimeGroup");
 void dk__BgObj__initMotionTimeGroup(s32 id) {
     BgObjData* p = 0;
@@ -922,6 +926,7 @@ namespace taq {
 u32 dk__BgObj__show(u32) asm("dk__BgObj__show");
 u32 dk__BgObj__hide(u32) asm("dk__BgObj__hide");
 u32 dk__BgObj__getNth(void) asm("dk__BgObj__getNth");
+// Shows the background object picked by the current index, if there is one.
 void dk__BgObj__showNth() asm("dk__BgObj__showNth");
 void dk__BgObj__showNth() {
     u32 bgobj = dk__BgObj__getNth();
@@ -930,6 +935,7 @@ void dk__BgObj__showNth() {
     }
     dk__BgObj__show(bgobj);
 }
+// Hides the background object picked by the current index, if there is one.
 void dk__BgObj__hideNth() asm("dk__BgObj__hideNth");
 void dk__BgObj__hideNth() {
     u32 bgobj = dk__BgObj__getNth();

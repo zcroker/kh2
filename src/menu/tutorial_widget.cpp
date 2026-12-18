@@ -56,6 +56,8 @@ struct TutorialWidget {
     void draw(TutorialPos, TutorialArg);
 };
 
+// Tutorial widget constructor: builds the widget, sets its vtable and creates the tutorial window for the given
+// id.
 TutorialWidget::TutorialWidget(s32 a) {
     menu__Widget__ctor(this);
     id = a;
@@ -135,6 +137,7 @@ void Mode::start() {
     menu__Mode__get()->f4 = func_001031b0();
 }
 
+// Game mode init: pauses the menus and sets up the display for this mode.
 void Mode::initialize(TASK* t) {
     func_0014c9d8(1, t);
     func_0014df88();

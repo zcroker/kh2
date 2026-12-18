@@ -80,6 +80,7 @@ struct W1765Ent { s32 a, b; f32 f; };
 extern s32 D_00351600 asm("D_00351600");
 extern W1765Ent D_01d49658[] asm("D_01d49658");
 void crowd_ex660_list_insert(void*, s32) asm("crowd_ex660_list_insert");
+// Adds a crowd member to the death request list, sorted by its value.
 void YS__DEADREQUEST__Add(void* p, f32 x) asm("YS__DEADREQUEST__Add");
 void YS__DEADREQUEST__Add(void* p, f32 x) {
     s32 i;
@@ -112,6 +113,7 @@ void crowd_ex660_list_insert(u32 a, s32 idx, f32 f) {
 namespace n001c42a0 {
 extern u32 D_00351600 asm("D_00351600");
 extern u8 D_01d49658 asm("D_01d49658");
+// Clears the death request list.
 void YS__DEADREQUEST__Clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YS__DEADREQUEST__Clearjjjjjjjj");
 void YS__DEADREQUEST__Clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;

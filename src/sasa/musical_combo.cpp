@@ -74,6 +74,7 @@ void sa__MUSICAL_COMBO__create(W1635Combo* c, s32 mode);
 
 namespace sa { struct MUSICAL_COMBO { static void* start(int); void showFace(); void hideFace(); }; }
 
+// Creates the Atlantica rhythm combo counter for the given mode from the minigame heap.
 void* sa::MUSICAL_COMBO::start(int mode) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 2992, 0);

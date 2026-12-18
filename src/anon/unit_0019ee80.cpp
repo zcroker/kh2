@@ -91,6 +91,7 @@ void YS__JUMPER__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0019ef70 from src/yasui/libys/jumper.cpp
 namespace YS {
+// Resets a jumper record to empty (no target, all fields cleared).
 void JUMPER::clear() {
     field_00 = 0;
     field_14 = (u32)-1;
@@ -418,6 +419,7 @@ u32 find_empty_entry12(u32 a0) {
 // ---- 0019f5d8 from src/anon/batch_w15.cpp
 namespace n0019f5d8 {
 struct Pair12 { u32 a; u32 b; u32 c; };
+// Finds the entry with the pair (a, b) among 8 entries; null if none.
 Pair12* find_entry12_pair(Pair12* e, u32 a, u32 b) asm("find_entry12_pair");
 Pair12* find_entry12_pair(Pair12* e, u32 a, u32 b) {
     for (int i = 0; i < 8; i++) {
@@ -472,6 +474,7 @@ void pair_flag_table_set_off(u32 a0, u32 a1, u32 a2) {
 // ---- 0019f6c8 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f6c8 {
 u32 find_entry12_pair(...) asm("find_entry12_pair");
+// Removes the matching pair entry, if any.
 void pair_flag_table_remove(void) asm("_Z22pair_flag_table_removev");
 void pair_flag_table_remove(void) {
     u32 entry = find_entry12_pair();
@@ -625,6 +628,7 @@ void YS__OBJ_ATTACK__OBJ_ATTACK_C2(W1753S1* p, u32 v) {
 // ---- 0019f950 from src/anon/batch_w1753.cpp
 namespace n0019f950 {
 void YS__ATTACK_CHECK__ATTACK_CHECK(W1753Sub*, u32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
+// Object attack constructor: sets up the attack check and clears its slots.
 void YS__OBJ_ATTACK__OBJ_ATTACK(W1753S1* p, u32 v) asm("YS__OBJ_ATTACK__OBJ_ATTACK");
 void YS__OBJ_ATTACK__OBJ_ATTACK(W1753S1* p, u32 v) {
     p->x0 = v;
@@ -717,6 +721,7 @@ void YS__OBJ_ATTACK__create_attack_obj(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32
 // ---- 0019fb48 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0019fb48 {
 extern "C" u32 YS_ATTACK_CHECK_NewComboGroup(u32, u32, u32, u32) asm("_ZN2YS12ATTACK_CHECK13NewComboGroupEv");
+// Starts a new attack combo group for the object.
 u32 YS__OBJ_ATTACK__combo_start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__OBJ_ATTACK__combo_startjjjj");
 u32 YS__OBJ_ATTACK__combo_start(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;

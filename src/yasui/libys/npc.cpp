@@ -237,6 +237,7 @@ void func_0018af98(u8* p) { YS__STDOBJ___OVR_post_exec(p); }
 
 // ---- 0018afb0 gap: YS::NPC vtable slot (0x34eebc) (never written before)
 namespace n0018afb0 {
+// NPC jump setup: tells its controller, sets the jump flag and clears its jump motions.
 void func_0018afb0(YsNpc* p) asm("func_0018afb0");
 void func_0018afb0(YsNpc* p) {
     YsNpcVObj* o = p->ctl_npc;
@@ -277,6 +278,7 @@ static inline f32 W1788_norm(W1788V4* v) {
 }
 W1788V4* YS__OBJ__get_pos() asm("YS__OBJ__get_pos");
 void func_0018b008(void*, W1788V4*, void*, W1788V4*) asm("func_0018b008");
+// Turns an NPC towards a point.
 void npc_face_point(void* a, W1788V4* p, void* c) asm("npc_face_point");
 void npc_face_point(void* a, W1788V4* p, void* c) {
     W1788V4 d;
@@ -290,6 +292,7 @@ void npc_face_point(void* a, W1788V4* p, void* c) {
 namespace n0018b0c8 {
 u32 ys_obj_get_aim_pos(...) asm("ys_obj_get_aim_pos");
 u32 npc_face_point(...) asm("npc_face_point");
+// Turns an NPC towards the target's aim position at the given speed.
 void npc_face_target_pos(u32 npc, u32 target, u32 speed) asm("_Z19npc_face_target_posjjj");
 void npc_face_target_pos(u32 npc, u32 target, u32 speed) {
     u8 tmp[16];
@@ -323,6 +326,7 @@ void npc_exec_turn_fade(YsNpc* p) {
 
 // ---- 0018b198 from src/anon/tiny_auto80_queue.cpp
 namespace n0018b198 {
+// Returns whether the NPC's turn fade is still running.
 u32 npc_is_turn_fading(u32 npc) asm("_Z18npc_is_turn_fadingj");
 u32 npc_is_turn_fading(u32 npc) {
     u32 fading = 1u;
@@ -729,6 +733,7 @@ u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_star
 u32 YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
 u32 npc_rtn_action_motion_reached(void*, u32) asm("npc_rtn_action_motion_reached");
 void YS__NPC__rtn_action_set_reached(void*, u32) asm("YS__NPC__rtn_action_set_reached");
+// Returns the NPC's routine action to start, or 0 once it has reached its point.
 u32 YS__NPC__get_start_rtn_action(u32 npc, u32, u32, u32) {
     YsNpcRtnAction* rtn_action = &((YsNpc*)npc)->rtn_action;
     if (rtn_action->reached) return 0;

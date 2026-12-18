@@ -465,6 +465,7 @@ void kn__Friend__setMovement(u8* p, u8* src, u8 flag) {  // obj_set_vec_flag
 
 // 0010fa28 (was src/anon/tiny.cpp)
 namespace n0010fa28 {
+// Returns the ally's movement data.
 /*TARGET 0010fa28*/
 u32 kn__Friend__getMovement(u32 frObj, u32 a1, u32 a2, u32 a3) asm("_Z23kn__Friend__getMovementjjjj");
 u32 kn__Friend__getMovement(u32 frObj, u32 a1, u32 a2, u32 a3) {  // ptr_add3072

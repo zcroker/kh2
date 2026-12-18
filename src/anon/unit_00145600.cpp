@@ -1060,6 +1060,7 @@ void dk_octdrawfile_push_draw_entry(u32 octDrawFile, u32 octDrawObj) {
 
 // 00146e70 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00146e70 {
+// Sets the sky object of the room draw file, or the other sky slot.
 /*TARGET 00146e70*/
 void dk_octdrawfile_set_sky_object(u32 octDrawFile, u32 a1, u32 a2) asm("_Z29dk_octdrawfile_set_sky_objectjjj");
 void dk_octdrawfile_set_sky_object(u32 octDrawFile, u32 a1, u32 a2) {
@@ -1105,6 +1106,7 @@ namespace n00146ed8 {
 // 00158fd8 (static initialiser, now made by gcc): moved to src/harata/libdk/bookcamera.cpp
 
 struct S146 { u8 pad[235]; u8 b; u8 pad2[12]; u32 w; };
+// Updates the draw object's visible flag; returns whether it is visible.
 /*TARGET 00146ed8*/
 u32 octdraw_update_visible_flag(void* a0, S146* p) asm("octdraw_update_visible_flag");
 u32 octdraw_update_visible_flag(void* a0, S146* p) {

@@ -529,6 +529,7 @@ namespace n001c0ca0 {
 u32 entry12_by_index(u32, u32, u32, u32) asm("_Z16entry12_by_indexjjjj");
 u32 entry12_by_index_cached(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23entry12_by_index_cachedjjjj");
 extern u32 D_0035133c asm("D_0035133c");
+// Looks up a level table entry by index and remembers it.
 u32 entry12_by_index_cached(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = entry12_by_index(r4, r5, r6, r7);
@@ -741,6 +742,7 @@ namespace n001c1060 {
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 u32 func_001c0cd8(void*) asm("func_001c0cd8");
 void func_001c0e60(void*) asm("func_001c0e60");
+// Detaches every object that is attached to another.
 void YS__OBJ__DetachAll(void) asm("YS__OBJ__DetachAll");
 void YS__OBJ__DetachAll(void) {
     void* p = 0;
@@ -822,6 +824,7 @@ u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c11e0 {
 struct Slot64 { u16 used; u8 pad[62]; };
 extern Slot64 D_01d49388[] asm("D_01d49388");
+// Returns the top used menu selector slot (from 5 down to 1), or null.
 Slot64* YS__SELECTOR__GetCurrent(void) asm("YS__SELECTOR__GetCurrent");
 Slot64* YS__SELECTOR__GetCurrent(void) {
     s32 i;
@@ -1025,6 +1028,7 @@ void YS__MASSEFFECT__MANAGER__exec_zsort(Mgr* g) {
 // 001c16a0 (from src/anon/batch_w27.cpp)
 namespace n001c16a0 {
 void ryj__EFFECT__set_reference_pos(u32, u32, u32) asm("ryj__EFFECT__set_reference_pos");
+// Sets the effect reference position, using the setting that matches the effect type.
 void masseffect_set_reference_pos(u32* p, u32 x) asm("masseffect_set_reference_pos");
 void masseffect_set_reference_pos(u32* p, u32 x) {
     switch (p[1]) {
@@ -1036,6 +1040,7 @@ void masseffect_set_reference_pos(u32* p, u32 x) {
 
 // 001c16f0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001c16f0 {
+// Steps through a node list: the first node for null, else the next one.
 u32 func_001c16f0(u32* a0, u32* a1) asm("_Z13func_001c16f0PjS_");
 u32 func_001c16f0(u32* a0, u32* a1) {
     if (a1 == 0) {
@@ -1593,6 +1598,7 @@ namespace n001c22c8 {
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 s32 func_0016a020(u8*) asm("func_0016a020");
 extern u8 ys_shoppoint_vtable[] asm("ys_shoppoint_vtable");
+// Shop point constructor (second copy): builds the standard object, sets its vtable and shop flags.
 void func_001c22c8(u8* p, u32 a, u32 b) asm("func_001c22c8");
 void func_001c22c8(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, a, 9, b);
@@ -1608,6 +1614,7 @@ namespace n001c2338 {
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 s32 func_0016a020(u8*) asm("func_0016a020");
 extern u8 ys_shoppoint_vtable[] asm("ys_shoppoint_vtable");
+// Shop point constructor: builds the standard object, sets its vtable and shop point flags.
 void YS__SHOPPOINT__SHOPPOINT(u8* p, u32 a, u32 b) asm("YS__SHOPPOINT__SHOPPOINT");
 void YS__SHOPPOINT__SHOPPOINT(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, a, 9, b);

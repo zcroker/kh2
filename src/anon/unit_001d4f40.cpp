@@ -179,6 +179,7 @@ void YS__CA_SHIP__ProgressCallback(s32 id) {
 // 001d52a0 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n001d52a0 {
 u32 YS__CA_SHIP__lookup_area(u32, u32, u32, u32) asm("YS__CA_SHIP__lookup_area");
+// Returns whether the ship (Gummi) has an area for the world.
 u32 YS__CA_SHIP__has_area(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__CA_SHIP__has_area");
 u32 YS__CA_SHIP__has_area(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -253,6 +254,7 @@ void mission_map_prepare_nop(void* self) {}
 
 // 001d5460 (from src/anon/tiny_leaf.cpp)
 namespace n001d5460 {
+// Returns whether the object kind byte is 30.
 u32 is_byte8_eq30(u32 a0, u32 a1, u32 a2, u32 a3) asm("is_byte8_eq30");
 u32 is_byte8_eq30(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -268,6 +270,7 @@ namespace n001d5470 {
 u8* func_00168b38_5470(u32, s32, u32) asm("bar_find_nth");
 void YS__IMAGE_DATA__set_by_bar(u32*, u32, s32) asm("YS__IMAGE_DATA__set_by_bar");
 union UA_001d5470 { u32 i; u16 h; u8 b; };
+// Mission camera: sets the camera data entry and its mode from the mission data.
 void YS__MISSION_CAMERA__set(u32* s, u32 a1, u8* a2) asm("YS__MISSION_CAMERA__set");
 void YS__MISSION_CAMERA__set(u32* s, u32 a1, u8* a2) {
     s[1] = ((BarEntry*)func_00168b38_5470(a1, -1, ((UA_001d5470*)(a2 + 4))->b))->data;
@@ -580,6 +583,7 @@ extern u8 ys_event_skip_skip_flag asm("ys_event_skip_skip_flag");
 extern u8 D_00350379 asm("D_00350379");
 s32 func_001bb4a0(void) asm("func_001bb4a0");
 void YS__SIGNAL_HOOK__GetJumper(Blk36*, s32) asm("YS__SIGNAL_HOOK__GetJumper");
+// Returns whether the event can be skipped now; if so, gets the jump target to skip to.
 s32 YS__EVENT_SKIP__IsSkip(void* self, Blk36* out) asm("YS__EVENT_SKIP__IsSkip");
 s32 YS__EVENT_SKIP__IsSkip(void* self, Blk36* out) {
     if (ys_event_skip_skip_flag == 0 || D_00350379 == 0 || func_001bb4a0() != 0) return 0;
@@ -729,6 +733,7 @@ s32 YS__SUMMON_LEVEL__GetMax() asm("YS__SUMMON_LEVEL__GetMax");
 s32 YS__FORM_LEVEL__find_entry(u32, u32) asm("YS__FORM_LEVEL__find_entry");
 struct G_001d5cd0 { u8 pad[4150]; u8 c; };
 extern G_001d5cd0 saveram_battle asm("saveram_battle");
+// Returns the summon level up table entry for the next summon level, or 0 at max.
 s32 YS__FORM_LEVEL__GetSummonTable() asm("YS__FORM_LEVEL__GetSummonTable");
 s32 YS__FORM_LEVEL__GetSummonTable() {
     G_001d5cd0* g = &saveram_battle;
@@ -913,6 +918,7 @@ void YS__FORM_LEVEL__CheckWisdomAndFinal(u32 id, u8* o) {
 // 001d6110 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d6110 {
 void YS__FORM_LEVEL__AddExp(...) asm("YS__FORM_LEVEL__AddExp");
+// Adds form EXP only when the form is form 4.
 void func_001d6110(u32 a0, u8* obj) asm("func_001d6110");
 void func_001d6110(u32 a0, u8* obj) {
     if (((U1b87a0Obj*)obj)->form_id != 4) {

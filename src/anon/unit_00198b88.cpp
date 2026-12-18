@@ -96,6 +96,7 @@ bool signal_hook_exists(s32 a, s32 b) {
     return YS__SIGNAL_HOOK__Search(a, b) != 0;
 }
 
+// Returns the f14 value of the signal hook with the given id, or -1.
 s32 signal_hook_get_f14(s32 a) {
     EVENT88* e = YS__SIGNAL_HOOK__Search(a, -1);
     s32 r = -1;

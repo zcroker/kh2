@@ -106,6 +106,7 @@ u32 func_00119cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00119ce0 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
 extern u8 kn_genie_vtable asm("kn_genie_vtable");
+// Genie destructor: restores the Genie vtable and runs the friend personality destructor.
 u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Genie__dtorjjjj");
 u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;

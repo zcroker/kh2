@@ -88,6 +88,7 @@ extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 ppp_camera_matrix[] asm("ppp_camera_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
+// Particle step: builds the part's world-view matrices from the camera.
 /*TARGET 00200638*/
 void pppRyjDrawMatrixWorld(u8* a, u32 unused, PppCmd* c) asm("pppRyjDrawMatrixWorld");
 void pppRyjDrawMatrixWorld(u8* a, u32 unused, PppCmd* c) {

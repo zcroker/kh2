@@ -127,6 +127,7 @@ namespace p2 {
 s32 sceSifSearchModuleByName(const char*) asm("sceSifSearchModuleByName");
 void sceSifStopModule(s32, u32, u32, void*) asm("sceSifStopModule");
 void sceSifUnloadModule(s32) asm("sceSifUnloadModule");
+// Stops and unloads the IOP module with the given name if it is loaded.
 void func_00167468(const char* path, u32 a1, u32 a2) {
     u8 st[16];
     s32 fd = sceSifSearchModuleByName(path);
@@ -697,6 +698,7 @@ struct Vec4 {
 u32 pad_map_buttons(u8*, void*) asm("pad_map_buttons");
 extern u8 ys_pad_button_map_tables[] asm("ys_pad_button_map_tables");
 extern void* D_0034d7ac asm("D_0034d7ac");
+// Reads a pad: maps its buttons through the button map tables and copies its stick values.
 u32 pad_remap_port(u8* p) {
     u32 r = pad_map_buttons(p, ys_pad_button_map_tables);
     if (D_0034d7ac) r |= pad_map_buttons(p, D_0034d7ac);

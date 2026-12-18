@@ -233,6 +233,7 @@ void reset_special_command(u8* c) asm("_ZN2YS14PLAYER_COMMAND21reset_special_com
 void effect_angle(u8* e) asm("_ZN3ryj6EFFECT5angleEv");
 void jm_unload(u8* j) asm("_ZN2Tz6JmInfo6UnloadEz");
 
+// Clears the motion's animation attribute flags.
 void reset_anmatr_flag(u8* m) {
     YsMotion* t = (YsMotion*)m;
     t->anmatr_28 = 0;
@@ -420,6 +421,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 YS__ANMATR__each_trigger_event(...) asm("YS__ANMATR__each_trigger_event");
 
+// Runs the trigger events of the current animation attribute data, if any.
 void func_001807a0(u32 a0) {
     u32 a1 = a0;
     u32 t7 = *(u32*)((u32)a0 + (s32)(16));
@@ -444,6 +446,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 YS__ANMATR__each_range_event(...) asm("YS__ANMATR__each_range_event");
 
+// Runs the range events of the current animation attribute data, if any.
 void func_001807d0(u32 a0) {
     u32 a1 = a0;
     u32 t7 = *(u32*)((u32)a0 + (s32)(16));
@@ -704,6 +707,7 @@ void Layout_setNum(void*, s32, s32) asm("_ZN2Tz6Layout6setNumEii");
 void Ti__MG_EHSidecar__PlayPath(u32, u32, u32, u32) asm("_Z26Ti__MG_EHSidecar__PlayPathjjjj");
 void func_001802d8(u32, u32, u32, u32, u32, u32) asm("func_001802d8");
 
+// Starts a motion, or the captured motion set's motion if the motion is captured.
 void motion_start_or_capture(u8* p, u32 a, f32 x) {
     YsMotion* m = (YsMotion*)p;
     u32 t = m->capture_mset;
@@ -790,6 +794,7 @@ void func_00180d88(T180* o, s32 b) {
 // 00180dc0 (src/anon/batch_w15.cpp)
 namespace g63 {
 
+// Returns whether the effect id is in the motion's list of 16 disabled effects.
 int YS__MOTION__is_disable_effect(u8* p, u32 v) {
     u32* a = (u32*)((YsMotion*)p)->disable_effect;
     for (int i = 0; i < 16; i++) {

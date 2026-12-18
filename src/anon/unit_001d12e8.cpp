@@ -74,6 +74,7 @@ u32 member_Get_w1672(s32) asm("_ZN2YS6MEMBER3GetEi");
 u32 member_get_part_w1672(u32, s32) asm("_ZNK2YS6MEMBER8get_partEi");
 void party_voice_part_w1672(u8*, u32) asm("_ZN2YS5PARTY10voice_partEi");
 void YS__CHANGEIN__Start(u32) asm("YS__CHANGEIN__Start");
+// Form change begin: starts the change motion and plays the voice.
 void changein_begin(u8* p, u32 b) asm("changein_begin");
 void changein_begin(u8* p, u32 b) {
     f17f488_w1672(p + 0x140, 0x89, 0.0f, 0.0f);
@@ -90,6 +91,7 @@ u32 GetSystemPax_w1672(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u8*) asm("ryj__PAX__start");
 void YS__SHEET__sub_drive_count(u32, u32) asm("YS__SHEET__sub_drive_count");
 void summon_begin(u8*, u32) asm("summon_begin");
+// Summon call: starts the summon motion and effect and uses up the drive gauge.
 void summon_invoke(u8* p, u8* q) asm("summon_invoke");
 void summon_invoke(u8* p, u8* q) {
     f17f488_w1672(p + 0x140, 0x8a, 8.0f, 0.0f);

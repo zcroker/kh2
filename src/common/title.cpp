@@ -112,6 +112,7 @@ void TITLE__Init(void) {
     title_mode.ensure = (void*)TITLE::Ensure;
 }
 
+// Title boot init: sets the title flags and clears the title state.
 void TITLE__BootInit(void) {
     title_flags.w |= 1;
     title_flags.w &= ~4;

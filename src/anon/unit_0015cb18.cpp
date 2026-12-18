@@ -31,6 +31,7 @@ void mapcolor_get_saved_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 // ---- 0x0015cb48 (src/anon/tiny_auto80_solver.cpp)
 namespace n0015cb48 {
 extern u8 dk_map_color_loaded asm("dk_map_color_loaded");
+// Gets the current map colour as RGBA bytes.
 void mapcolor_get_current_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("mapcolor_get_current_rgba");
 void mapcolor_get_current_rgba(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u8* p = (u8*)&dk_map_color_loaded;
@@ -62,6 +63,7 @@ void dk_MapColor_getOnColorTable(u32 a0, u32 a1) {
 // ---- 0x0015cbb8 (src/anon/batch_w10.cpp)
 namespace n0015cbb8 {
 extern struct { u8 a, b, c, d; } dk_map_color_loaded asm("dk_map_color_loaded");
+// Sets the map colour RGBA.
 void set_global_rgba(u8 a, u8 b, u8 c, u8 d) asm("set_global_rgba");
 void set_global_rgba(u8 a, u8 b, u8 c, u8 d) {  // set_global_rgba
     dk_map_color_loaded.a = a;

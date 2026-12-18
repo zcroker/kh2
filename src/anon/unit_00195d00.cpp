@@ -65,6 +65,7 @@ namespace n00195dc8 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct VObj { void (**vt)(VObj*, u8*, V4*); };
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
+// Save point: stops the controller's movement and starts its motion.
 void func_00195dc8(u8*, u8* o) asm("func_00195dc8");
 void func_00195dc8(u8*, u8* o) {
     V4 v;
@@ -321,6 +322,7 @@ struct W1760C3 {
     W1760Q6 q;
     W1760C3(int v) : r(v), g(v), b(v), q(v) {}
 };
+// Gets the colour of a world map point area from the area colour table.
 W1760C3* YS__WORLDPOINT__GetArea(W1760C3* p, s32 i) asm("YS__WORLDPOINT__GetArea");
 W1760C3* YS__WORLDPOINT__GetArea(W1760C3* p, s32 i) {
     new (p) W1760C3(0xffff);
@@ -470,6 +472,7 @@ namespace n00196618 {
 struct Pair196618 { u8 a, b; };
 struct Tbl196618 { u16 count; Pair196618 e[1]; };
 extern Tbl196618* D_01c61b08 asm("D_01c61b08");
+// Returns the record index with the pair (a, b), or -1.
 s32 find_record_by_pair(s32 a, s32 b) asm("find_record_by_pair");
 s32 find_record_by_pair(s32 a, s32 b) {
     for (s32 i = 0; i < D_01c61b08->count; i++) {
@@ -498,6 +501,7 @@ void save_data_set_area_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 // ---- 00196698 from src/anon/tiny_auto80_solver.cpp
 namespace n00196698 {
 extern u8 save_data asm("save_data");
+// Clears a 16-bit entry in the save data table.
 void clear_table_entry_u16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21clear_table_entry_u16jjjjjjjj");
 void clear_table_entry_u16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
@@ -515,6 +519,7 @@ extern Tbl7928 save_data asm("save_data");
 extern u8* D_01c61b08 asm("D_01c61b08");
 s32 YS__WORLDPOINT__AreaToNum(u32, u32) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
+// Marks a world point entry as unset in the save data and updates its area.
 void worldpoint_entry_mark_unset(s32 i) asm("worldpoint_entry_mark_unset");
 void worldpoint_entry_mark_unset(s32 i) {
     save_data.arr[i].a = -1;
@@ -530,6 +535,7 @@ void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
 extern u8* D_01c61b08 asm("D_01c61b08");
+// Clears a world point entry in the save data and updates its area.
 void worldpoint_entry_clear(u32 i) asm("worldpoint_entry_clear");
 void worldpoint_entry_clear(u32 i) {
     clear_table_entry_u16(i);
@@ -569,6 +575,7 @@ extern u8 save_data[] asm("save_data");
 s32 find_record_by_pair(u32, u32, s32) asm("find_record_by_pair");
 u32 YS__CA_SHIP__lookup_area(u32, u32) asm("YS__CA_SHIP__lookup_area");
 s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
+// Gets the message for a pair of world map points from the saved record, or the default area name.
 s32 worldpoint_pair_get_message(u32 a, u32 b, s32 c) asm("worldpoint_pair_get_message");
 s32 worldpoint_pair_get_message(u32 a, u32 b, s32 c) {
     s32 i = find_record_by_pair(a, b, c);
@@ -685,6 +692,7 @@ struct Pair8 {
 };
 extern Pair8 ys_unitscript_slots[8] asm("ys_unitscript_slots");
 void func_0016cce8(void*, void*, s32, s32, s32) asm("func_0016cce8");
+// Passes a damage event to every script running in the 8 unit script slots.
 void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2) asm("YS__UNITSCRIPT__DamageCallback");
 void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2) {
     s32 i;
@@ -698,6 +706,7 @@ void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2) {
 // ---- 00196b28 from src/anon/tiny_auto80_queue.cpp
 namespace n00196b28 {
 u32 YS__UNITSCRIPT__DamageCallback(...) asm("YS__UNITSCRIPT__DamageCallback");
+// Sends script event 10 with two values to all unit scripts.
 void unitscript_signal_callback(u32 a0, u32 a1) asm("_Z26unitscript_signal_callbackjj");
 void unitscript_signal_callback(u32 a0, u32 a1) {
     u32 sp[2];

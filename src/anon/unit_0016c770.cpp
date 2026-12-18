@@ -21,6 +21,7 @@ extern u8 D_0032b91c asm("D_0032b91c");
 u32 YS__VM__list_delete_all(u32, u32, u32, u32) asm("YS__VM__list_delete_all");
 
 extern u8 ys_vm_allocator asm("ys_vm_allocator");
+// Deletes all script VMs and resets the VM list.
 u32 func_0016c770(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
     r2 = YS__VM__list_delete_all(r4, r5, r6, r7);
@@ -682,6 +683,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Creates a new script VM for the given script.
 u32 func_0016d080(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s2 = a1;
@@ -837,6 +839,7 @@ extern u32 D_0032b91c asm("D_0032b91c");
 struct W2 { u32 a; u32 b; };
 extern W2 D_004f6290 asm("D_004f6290");
 
+// Static setup for the script VM: sets the VM allocator and clears the VM list.
 void YS__VM__static_init(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) ys_vm_allocator = D_0032b91c;
     if (b == 0xffff && a == 1) {

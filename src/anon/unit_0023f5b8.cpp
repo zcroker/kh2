@@ -45,6 +45,7 @@ struct O24 { u8 pad[0x20]; u32 v; s32 id;
   void set(s32 n) { if (n >= 0 && n != id) { u32 r = YS__MESSAGE__Get(n); id = n; v = r; } }
 };
 void Tz__LayMsg__setMsg_2(O24* o, s32 id) asm("_Z20Tz__LayMsg__setMsg_2i");
+// Sets the message id of a layout text object.
 /*TARGET 0023f5b8*/
 void Tz__LayMsg__setMsg_2(O24* o, s32 id) asm("_Z20Tz__LayMsg__setMsg_2i");
 void Tz__LayMsg__setMsg_2(O24* o, s32 id) {
@@ -58,6 +59,7 @@ void Tz__LayMsg__setMsg_2(O24* o, s32 id) {
 
 // 0023f618 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023f618 {
+// Clears a layout object's message id.
 /*TARGET 0023f618*/
 void func_0023f618(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f618jjjj");
 void func_0023f618(u32 layBaseObjArg, u32 a1, u32 a2, u32 a3) {
@@ -82,6 +84,7 @@ void laybase_set_field40(LayBaseObj* p, u32 a) {
 // 0023f660 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0023f660 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("_Z22dk_obj2d_is_registeredjjjj");
+// Returns field 0x40 of a layout object (after checking it is registered).
 /*TARGET 0023f660*/
 u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19laybase_get_field40jjjj");
 u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -442,6 +445,7 @@ void LeadDataSetText(LayFileObj*, u32) asm("_ZN2Tz15LeadDataSetTextEPvj");
 // 0x002344c0: definition moved into src/anon/unit_002335e8.cpp
 
 u32 bar_count_type(u32, s32) asm("bar_count_type");
+// Sets the layout text id and counts its entries of each type.
 /*TARGET 0023fa08*/
 void LeadDataSetText(LayFileObj* p, u32 id) asm("_ZN2Tz15LeadDataSetTextEPvj");
 void LeadDataSetText(LayFileObj* p, u32 id) {
@@ -547,6 +551,7 @@ namespace n0023fb90 {
 // 0x00237540: definition moved into src/anon/unit_00237068.cpp
 
 extern void* D_0035ebe0 asm("D_0035ebe0");
+// Frees a memory block from the menu heap, if set.
 /*TARGET 0023fb90*/
 void global_heap_free_if_set(void* a) asm("global_heap_free_if_set");
 void global_heap_free_if_set(void* a) {
@@ -588,6 +593,7 @@ u32 save_stack_free(void) asm("_Z15save_stack_freev");
 extern u8 save_stack_table asm("save_stack_table");
 extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
 extern u8 save_stack_top asm("save_stack_top");
+// Frees the two save stack buffers and clears the stack.
 /*TARGET 0023fc08*/
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
 u32 save_stack_free(void) {
@@ -645,6 +651,7 @@ extern u32 save_stack_top asm("save_stack_top");
 extern s32 save_stack_count asm("save_stack_count");
 extern S23f* save_stack_table asm("save_stack_table");
 void memcpy(u32, u32, u32) asm("memcpy");
+// Pops the last save stack entry, copying its saved data back.
 /*TARGET 0023fcd0*/
 void save_stack_pop(u32 x) asm("save_stack_pop");
 void save_stack_pop(u32 x) {
@@ -1186,6 +1193,7 @@ struct S240 { u32 a; u32 b; u32 c; };
 extern S240* mcard_save_buf asm("mcard_save_buf");
 u32 savedata_calc_crc(S240*) asm("savedata_calc_crc");
 u32 saveram_get_save_magic(void) asm("saveram_get_save_magic");
+// Returns whether save data is valid (checksum, magic and version 0x3a).
 /*TARGET 00240a08*/
 int savedata_is_valid(S240* p) asm("savedata_is_valid");
 int savedata_is_valid(S240* p) {
@@ -1710,6 +1718,7 @@ u32 mcard_data_size(u32) asm("mcard_data_size");
 void YI__MCARD__EntryRead(s32, u32, u32, u32, u32) asm("YI__MCARD__EntryRead");
 extern u32 mcard_fname_buf asm("mcard_fname_buf");
 extern u32 mcard_save_buf asm("mcard_save_buf");
+// Queues a memory card read for the save entry, using the default file name and buffer when none is given.
 /*TARGET 002415a0*/
 void mcard_read_entry(u32 a, u32 b, u32 c) asm("mcard_read_entry");
 void mcard_read_entry(u32 a, u32 b, u32 c) {
@@ -1754,6 +1763,7 @@ void set_global_crc_m1(void) asm("set_global_crc_m1");
 u32 crc_byte_update(void*, u32) asm("crc_byte_update");
 // crc_byte_update
 extern void* mcard_save_buf asm("mcard_save_buf");
+// Returns whether the save data checksum matches.
 /*TARGET 00241670*/
 s32 savedata_crc_equal(void* a) asm("savedata_crc_equal");
 s32 savedata_crc_equal(void* a) {

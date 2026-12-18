@@ -305,6 +305,7 @@ s32 ryj__EFFECT__find_data(RyjEffectObj* p, u32 a, u32 b, u32 c) {
 // ---- 001dc540 from src/anon/tiny_auto80.cpp
 namespace n001dc540 {
 struct Effect { u32 pad[4]; u32 priority; u32 data; u32 id; };  // ryj::EFFECT: Priority @0x10, Data @0x14, ID @0x18
+// Sets an effect's data, id and priority.
 u32 ryj__EFFECT__set_data(Effect* e, u32* data, u32 id, u32 priority) asm("_Z21ryj__EFFECT__set_datajjjj");
 u32 ryj__EFFECT__set_data(Effect* e, u32* data, u32 id, u32 priority) {
     e->data = *data;
@@ -482,6 +483,7 @@ u32 func_001dc818(u32 a0) {
 namespace n001dc840 {
 u32 func_001dc9e0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001dc9e0jjjjjjjj");
 u32 pppLoopEnd(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10pppLoopEndjjjjjjjj");
+// Marks an effect to end and ends it if it has a manager.
 u32 func_001dc840(u32 a0) asm("_Z13func_001dc840j");
 u32 func_001dc840(u32 ryjEffectObj) {
     RyjEffectObj* s0 = (RyjEffectObj*)ryjEffectObj;
@@ -646,6 +648,7 @@ void ryj__EFFECT__set_reference_matrix(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 
 namespace n001dca70 {
 void pppSetReferencePos(u32, u32) asm("pppSetReferencePos");
 void pppSetReferenceMatrix(u32, u32) asm("pppSetReferenceMatrix");
+// Sets the particle reference position and matrix from the effect, or clears them when not flagged.
 void ryj__EFFECT__set_ppp_reference(RyjEffectObj* p) asm("ryj__EFFECT__set_ppp_reference");
 void ryj__EFFECT__set_ppp_reference(RyjEffectObj* p)
 {
@@ -685,6 +688,7 @@ namespace n001dcb98 {
 typedef unsigned int u128 __attribute__((mode(TI)));
 u128* effect_color(void*) asm("_ZN3ryj6EFFECT5colorEv");
 struct E16 { u8 d[16]; ~E16() {} } __attribute__((aligned(16)));
+// Sets an effect's colour from 8-bit RGBA, scaled so that 128 means 1.0.
 void ryj__EFFECT__set_color(void* fx, u8* rgba) asm("ryj__EFFECT__set_color");
 void ryj__EFFECT__set_color(void* fx, u8* rgba)
 {
@@ -759,6 +763,7 @@ namespace n001dccc8 {
 u32 ppp_transform_box_corners(u32) asm("ppp_transform_box_corners");
 s32 dk__Octree__isCulled(void*, u32) asm("dk__Octree__isCulled");
 extern u8 D_00352b00 asm("D_00352b00");
+// Returns whether the effect can be seen: not hidden and, if asked, inside the view.
 s32 ryj__EFFECT__is_visible(RyjEffectObj* p, u8 flag) asm("ryj__EFFECT__is_visible");
 s32 ryj__EFFECT__is_visible(RyjEffectObj* p, u8 flag) {
     s32 r = 0;
@@ -980,6 +985,7 @@ u32 func_001dd098(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, f32 a5) {
 
 // ---- 001dd140 from src/anon/auto80_199_queue.cpp
 namespace n001dd140 {
+// Creates and starts an effect object bound to the given effect data.
 u32 func_001dd140(u32 a0) asm("_Z13func_001dd140j");
 u32 func_001dd140(u32 dataArg) {
     u32 data = dataArg;
@@ -1044,6 +1050,7 @@ s32 func_001dd220(void) asm("func_001dd220");
 s32 func_001dd220(void) { return ryj_effect_count; }
 void* func_001dd230(void) asm("func_001dd230");
 void* func_001dd230(void) { return ryj_effect_allocator; }
+// Returns the effect after the given one in the effect list, wrapping to the start.
 EFF* func_001dd240(EFF* e) asm("func_001dd240");
 EFF* func_001dd240(EFF* e) {
     if (!e) e = ryj_effect_list[0];

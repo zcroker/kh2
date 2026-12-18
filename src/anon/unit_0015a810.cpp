@@ -134,6 +134,7 @@ s32 blind_collision_test_segment(W1959V* seg, W1959V* out) {
 // ---- 0x0015aa98 (src/anon/batch_w61.cpp)
 namespace n0015aa98 {
 void func_001391c8(void*, u32, u32) asm("func_001391c8");
+// Billboard create: builds its 2D object and stores its message and show time.
 void dk__BILLBOARD_BASE__create(u8* p, u32 a, u32 b, f32 f) asm("dk__BILLBOARD_BASE__create");
 void dk__BILLBOARD_BASE__create(u8* p, u32 a, u32 b, f32 f) {
     func_001391c8(p, 11000, 0);
@@ -148,6 +149,8 @@ namespace n0015aaf8 {
 typedef void (*VFn)(void*);
 s32 func_00197920(u8*) asm("func_00197920");
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
+// Billboard update: ends the billboard when it is told to or when its timer runs out, else counts the timer
+// down.
 void dk__BILLBOARD_BASE__update(u8* p) asm("dk__BILLBOARD_BASE__update");
 void dk__BILLBOARD_BASE__update(u8* p) {
     if (func_00197920(p)) {
@@ -197,6 +200,7 @@ s32 func_001ad938(void) asm("func_001ad938");
 struct Flags34f240 { u32 b0 : 1; };
 extern Flags34f240 ys_status_flags asm("ys_status_flags");
 void dk__Sprite__update(u8*) asm("dk__Sprite__update");
+// Place name billboard update: ends it during events, game over or when told to, else updates the sprite.
 void dk__BILLBOARD_PLACE__update(u8* p) asm("dk__BILLBOARD_PLACE__update");
 void dk__BILLBOARD_PLACE__update(u8* p) {
     if (func_00197920(p) || func_001ad938() || (u8)ys_status_flags.b0) {
@@ -221,6 +225,7 @@ extern "C" void func_0015ace0(u8* o) {
 
 // ---- 0x0015ad28 (src/anon/auto80_199_queue.cpp)
 namespace n0015ad28 {
+// Draws the billboard's message if its 2D object is shown.
 void func_0015ad28(u32 billboardBaseArg) asm("_ZN2dk17BILLBOARD_PLACE_M4drawEv");
 void func_0015ad28(u32 billboardBaseArg) {
     u32 billboardBase = billboardBaseArg;
@@ -301,6 +306,7 @@ void dk_billboard_disable_reason_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
 namespace n0015aef0 {
 extern "C" u32 func_001390c0(...) asm("func_001390c0");
 extern "C" u32 func_00139538(...) asm("func_00139538");
+// Creates the 2D object if it is not registered yet.
 void func_0015aef0(u32 a0) asm("_ZN2dk24BILLBOARD_DISABLE_REASON4drawEv");
 void func_0015aef0(u32 a0) {
     u32 s0 = a0;

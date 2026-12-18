@@ -189,6 +189,7 @@ namespace n001efb18 {
 // 001826e0: moved to src/yasui/libys/areadata.cpp
 
 struct Vec3f { f32 x, y, z; };
+// Particle move loop step: clears the move vector in the part's work data.
 /*TARGET 001efb18*/
 void pppMoveLoopCon(u32 a0, u32 pppCmd, u32, u32) asm("_Z14pppMoveLoopConjjjj");
 void pppMoveLoopCon(u32 a0, u32 pppCmd, u32, u32) {
@@ -579,6 +580,7 @@ void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d)
 
 // 001f02b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001f02b0 {
+// Particle scale loop init: stores its parameters and zeroes its vector.
 /*TARGET 001f02b0*/
 void ppp_scale_loop_init(u32 prm, u8* pppLoopWork) asm("_Z19ppp_scale_loop_initjPh");
 void ppp_scale_loop_init(u32 prm, u8* pppLoopWork) {

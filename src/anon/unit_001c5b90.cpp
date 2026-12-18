@@ -202,6 +202,7 @@ namespace n001c5f38 {
 struct E1c5 { u8 pad[20]; s32 n; u8 pad2[8]; };
 extern E1c5 D_00351680[] asm("D_00351680");
 void YS__CROWD_M_EX760__ActionLeave(void*) asm("YS__CROWD_M_EX760__ActionLeave");
+// Crowd spawner: makes the member leave if its group has a leave request; returns whether it did.
 s32 YS__CROWD_M_EX760__leave_if_requested(u8* p) asm("YS__CROWD_M_EX760__leave_if_requested");
 s32 YS__CROWD_M_EX760__leave_if_requested(u8* p) {
     if (D_00351680[p[82]].n > 0) {
@@ -383,6 +384,7 @@ void func_001c6108(N* o) {
 // ---- 001c6310 from src/anon/tiny.cpp
 namespace n001c6310 {
 extern u32 D_001c6108 asm("D_001c6108");
+// Sets a spawner node's state function.
 void func_001c6310(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c6310jjjj");
 void func_001c6310(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;

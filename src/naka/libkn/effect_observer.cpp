@@ -64,6 +64,7 @@ EffectObserver::EffectObserver() {
     top = this;
 }
 
+// Effect observer destructor: unlinks it from the observer list and from its owner.
 EffectObserver::~EffectObserver() {
     EffectObserver* prev = 0;
     for (EffectObserver* p = top; p && p != this; p = p->next) prev = p;
@@ -135,6 +136,7 @@ void EffectObserver::removeEntry(EFFECT* e) {
 
 s32 EffectObserver::getEntryNum() { return entryNum; }
 
+// Returns the index of an observed effect (checking its data still matches), or -1.
 s32 EffectObserver::getIndex(EFFECT* e) {
     s32 i;
     for (i = 0; i < entryNum; i++) {
@@ -143,6 +145,7 @@ s32 EffectObserver::getIndex(EFFECT* e) {
     return -1;
 }
 
+// Returns the observed effect at index i, wrapping around the list.
 EFFECT* EffectObserver::getEntry(s32 i) {
     s32 n = entryNum;
     if (n == 0) return 0;

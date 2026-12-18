@@ -89,6 +89,7 @@ extern u8 D_00341060[] asm("D_00341060");
 extern u8 D_00341270[] asm("D_00341270");
 extern u8 D_00341480[] asm("D_00341480");
 void kn__Vif1__addGsDirectPacket(void*, int, u32) asm("kn__Vif1__addGsDirectPacket");
+// Sends the soft shadow texture packet for the given shadow size.
 void kn__VU1Draw__shadowTextureSoft(int n) asm("kn__VU1Draw__shadowTextureSoft");
 void kn__VU1Draw__shadowTextureSoft(int n) {
     switch (n) {

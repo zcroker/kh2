@@ -68,6 +68,7 @@ void func_0015d4e8(u32 task);
 
 struct FieldModeV { u32 f_0; s32 f_4; };
 struct FieldV { u8 pad_0[0xfc]; s32 f_fc; };
+// Keyhole jump effect: starts the fade out, its task and its image and animation sequence.
 void dk__KeyHoleJumpEffect__out(void) {
     dk__JumpEffect__outInit();
     TASK_MANAGER__create_thread(((FieldModeV*)c8006_getFieldMode())->f_4, 0, 0x1d4c0, (void (*)())func_0015d4e8, 0x1000);

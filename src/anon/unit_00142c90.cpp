@@ -444,6 +444,7 @@ u32 dk_octree_get_model_obj(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (
 namespace n00143328 {
 extern u32 dk_octree_draw_file asm("dk_octree_draw_file");
 u32 dk_octdrawfile_request_draw_object(u32, u32, u32, u32) asm("_Z34dk_octdrawfile_request_draw_objectjjjj");
+// Requests a draw object from the room octree.
 u32 dk_octree_request_draw_object(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29dk_octree_request_draw_objectjjjj");
 u32 dk_octree_request_draw_object(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
@@ -457,6 +458,7 @@ u32 dk_octree_request_draw_object(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00143348 {
 s16 dk__OctDrawFile__findDrawObject(u32, u32, void*, u32, void*) asm("dk__OctDrawFile__findDrawObject");
 extern u32 dk_octree_draw_file asm("dk_octree_draw_file");
+// Finds where the draw object is in the room octree.
 void dk__Octree__findDrawObject(DkOctDrawObj* p) asm("dk__Octree__findDrawObject");
 void dk__Octree__findDrawObject(DkOctDrawObj* p) {
     s16 t[2];
@@ -837,6 +839,7 @@ namespace n00143ae0 {
 extern void* dk_octree_coll_file asm("dk_octree_coll_file");
 void func_00141c18(void*, u32, u32, u32, u32) asm("func_00141c18");
 void dk__OctCollFile__intersectLine(void*, u32, u32, u32, u32) asm("dk__OctCollFile__intersectLine");
+// Casts a line against the map octree collision.
 void dk__Octree__intersectLineMap_2(u32 a, u32 b, u32 c, u32 d) asm("dk__Octree__intersectLineMap_2");
 void dk__Octree__intersectLineMap_2(u32 a, u32 b, u32 c, u32 d)
 {

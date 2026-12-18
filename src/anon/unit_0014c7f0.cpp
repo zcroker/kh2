@@ -367,6 +367,7 @@ namespace dk { // method 0014cbe0
 u32 func_001058e8(...) asm("func_001058e8");
 u32 dk__Clock__vCountToHMSMS(...) asm("dk__Clock__vCountToHMSMS");
 struct ClockSysV { u8 pad_0[0x2444]; u32 f_2444; };
+// Converts the total play time into hours, minutes, seconds and frames.
 /*TARGET 0014cbe0*/
 u32 Clock::getPlayTimeToHMSMS(u32& a0, u32& a1, u32& a2, u32& a3) {
     u32 s0 = (u32)&a0;
@@ -382,6 +383,7 @@ u32 Clock::getPlayTimeToHMSMS(u32& a0, u32& a1, u32& a2, u32& a3) {
 namespace n0014cc40 {
 void* getSaveRam_w1521(void) asm("_Z10getSaveRamv");
 void dk__Clock__vCountToHMSMS(s32, s32, s32, s32, s32) asm("dk__Clock__vCountToHMSMS");
+// Converts a saved record time into hours, minutes, seconds and frames.
 /*TARGET 0014cc40*/
 void clock_get_record_time_hmsms(s32 a0, s32 a1, s32 a2, s32 a3, s32 idx) asm("clock_get_record_time_hmsms");
 void clock_get_record_time_hmsms(s32 a0, s32 a1, s32 a2, s32 a3, s32 idx) {
@@ -432,6 +434,7 @@ u32 dk__Vsync__setGameSpeed_2(f32) asm("_Z25dk__Vsync__setGameSpeed_2f");
 extern "C" u32 TASK__kill(...) asm("TASK__kill");
 extern u8 D_004574b8 asm("D_004574b8");
 u32 value_approach_step2(...) asm("value_approach_step2");
+// Game speed task: moves the game speed towards its goal and ends when reached.
 /*TARGET 0014cd98*/
 u32 dk__Vsync__gameSpeedTask(u32 a0) asm("_Z24dk__Vsync__gameSpeedTaskj");
 u32 dk__Vsync__gameSpeedTask(u32 a0) {
@@ -601,6 +604,7 @@ void qwbuf_select_by_pause(void) asm("qwbuf_select_by_pause");
 void dk__Vsync__update_frame_time(void) asm("dk__Vsync__update_frame_time");
 u32 dbuf_get_instance(void) asm("dbuf_get_instance");
 void dbuf_send_copy_packet(u32) asm("dbuf_send_copy_packet");
+// Vsync task: syncs the packet buffers, updates the frame time and sends the display copy packet.
 /*TARGET 0014cf88*/
 void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
 void dk__Vsync__vsync_task(void) {
@@ -646,6 +650,7 @@ void dk__Vsync__vSyncCallback(void) asm("dk__Vsync__vSyncCallback");
 void dk__Vsync__vsync_task(void) asm("dk__Vsync__vsync_task");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
 extern u32 D_0032b91c asm("D_0032b91c");
+// Vsync init: sets up the timer, the vsync callback, the worker threads and the vsync task.
 /*TARGET 0014d008*/
 void dk__Vsync__init(void) asm("_Z15dk__Vsync__initv");
 void dk__Vsync__init(void) {

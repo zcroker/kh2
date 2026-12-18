@@ -259,6 +259,7 @@ void dk_radar_enable(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 namespace n0015c210 {
 extern u8 D_0034ae80 asm("D_0034ae80");
 extern u8 D_0034ae80 asm("D_0034ae80");
+// Turns off the radar, if it exists.
 void dk_radar_disable(void) asm("_Z16dk_radar_disablev");
 void dk_radar_disable(void) {
     u32 radar = *(u32*)(u32)&D_0034ae80;
@@ -477,6 +478,7 @@ void dk__MapColor__setup(MapColor* src) {
 // ---- 0x0015c880 (src/anon/batch_w3720.cpp)
 namespace n0015c880 {
 using namespace nfog;
+// Sets the fog far distance, black colour and turns fog on.
 void dk__MapColor__setFogFar(f32 far) asm("dk__MapColor__setFogFar");
 void dk__MapColor__setFogFar(f32 far) {
     D_00340eb0.on = 1;

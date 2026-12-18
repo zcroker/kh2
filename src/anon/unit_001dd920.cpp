@@ -155,6 +155,7 @@ extern char D_001dd2b8[] asm("D_001dd2b8");
 extern char D_001dd920[] asm("D_001dd920");
 extern char D_001dda78[] asm("D_001dda78");
 extern char D_001ddb30[] asm("D_001ddb30");
+// Creates the three effect tasks (update, draw, end) with their priorities.
 u8* ryj__EFFECT__create_tasks(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("ryj__EFFECT__create_tasks");
 u8* ryj__EFFECT__create_tasks(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     func_00102788_p(a0, a1, a2, D_001dd2b8);
@@ -168,6 +169,7 @@ u8* ryj__EFFECT__create_tasks(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 // ---- 001ddc08 from src/anon/batch_w14.cpp
 namespace n001ddc08 {
 extern RyjEffectObj* ryj_effect_list asm("ryj_effect_list");
+// Sets flag 0x4000000 on every effect (probably to end them all).
 void ryj__EFFECT__set_all_flag_4000000(void) asm("ryj__EFFECT__set_all_flag_4000000");
 void ryj__EFFECT__set_all_flag_4000000(void) {
     RyjEffectObj* p;

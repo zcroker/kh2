@@ -117,6 +117,7 @@ void YS__FONT__InitTexture(void) {
 
 // 001aad28 (from src/anon/auto80_199_queue.cpp)
 namespace n001aad28 {
+// Uploads an image to GS video memory and waits until the transfer is done.
 void gs_load_image_sync(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, u32 a5) asm("gs_load_image_sync");
 void gs_load_image_sync(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, u32 a5) {
     u8 stack_70[96];

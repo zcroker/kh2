@@ -122,6 +122,7 @@ extern u32* ys_weapon_entry_table asm("ys_weapon_entry_table");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");  // table24_find_by_id
 
 struct ItemEntV { u32 f_0; u16 f_4; };
+// Finds the weapon entry for a character and weapon item.
 u32 YS__WEAPON_ENTRY__Get(s32 a, u32 b) {
     if (a == 0 || b == 0 || ys_weapon_entry_table[a] == 0) return 0;
     ItemEntV* v = (ItemEntV*)YS__ITEM_TABLE__Get(b);  // table24_find_by_id

@@ -63,6 +63,7 @@ ObjObserver::ObjObserver() {
     top = this;
 }
 
+// Object observer destructor: unlinks it from the observer list and from its owner.
 ObjObserver::~ObjObserver() {
     ObjObserver* prev = 0;
     for (ObjObserver* p = top; p && p != this; p = p->next) prev = p;
@@ -127,6 +128,7 @@ void ObjObserver::replaceEntry(u32 a, u32 b) {
     }
 }
 
+// Returns the observed object at index i, wrapping around the list.
 u32 ObjObserver::getEntry(s32 i) {
     s32 n = entryNum;
     if (n == 0) return 0;

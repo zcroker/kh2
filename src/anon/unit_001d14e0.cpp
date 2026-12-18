@@ -52,6 +52,7 @@ void YS__PLAYER__ctor_b(void*, void*, s32, void*, void*) asm("YS__PLAYER__ctor_b
 void YS__FIELD_COMMAND__set_minigame(void*, void*, s32) asm("YS__FIELD_COMMAND__set_minigame");
 extern u8 ys_lmplayer_vtable[] asm("ys_lmplayer_vtable");
 extern u8 D_0036e3a8[] asm("D_0036e3a8");
+// Atlantica player constructor: builds the player, sets its vtable and flags.
 void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) asm("YS__LMPLAYER__LMPLAYER");
 void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
@@ -143,6 +144,7 @@ void YS__MISSION2D__set_param(u8* missionArg, u32 a1, u32 maxAndFlag, u32 a3) {
 
 // ---- 001d16e8 from src/anon/tiny.cpp
 namespace n001d16e8 {
+// Sets the two position fields of a mission 2D part.
 void func_001d16e8(u32 mission, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d16e8jjjj");
 void func_001d16e8(u32 mission, u32 a1, u32 a2, u32 a3) {
     Mission2D* m = (Mission2D*)mission;
@@ -154,6 +156,7 @@ void func_001d16e8(u32 mission, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d16f8 from src/anon/tiny.cpp
 namespace n001d16f8 {
+// Marks a mission 2D part as active (flag 4).
 void func_001d16f8(u32 mission, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d16f8jjjj");
 void func_001d16f8(u32 mission, u32 a1, u32 a2, u32 a3) {
     Mission2D* m = (Mission2D*)mission;
@@ -296,6 +299,7 @@ namespace n001d18c0 {
 void func_001d16f8(void*) asm("func_001d16f8");
 void dk__INFORMATION__openTimer(u32, u32, u32, u32, u32) asm("dk__INFORMATION__openTimer");
 void YS__MISSION_TIMER__start(void*, u32) asm("YS__MISSION_TIMER__start");
+// Mission timer start: opens the timer on screen with its settings and starts it.
 void YS__MISSION_TIMER__activate_start(u8* p) asm("YS__MISSION_TIMER__activate_start");
 void YS__MISSION_TIMER__activate_start(u8* p) {
     Mission2D* m = (Mission2D*)p;
@@ -367,6 +371,7 @@ void func_001d19b0(u8* p) {
 // ---- 001d19e8 from src/anon/tiny_auto80_solver.cpp
 namespace n001d19e8 {
 void YS__MISSION2D__init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19YS__MISSION2D__initjjjjjjjj");
+// Mission 2D display setup: runs the base mission 2D init, then clears the gauge fields of the new object.
 u32 func_001d19e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001d19e8jjjjjjjj");
 u32 func_001d19e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
@@ -574,6 +579,7 @@ u32 YS__MISSION_COUNT__is_open(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 // ---- 001d1cd8 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001d1cd8 {
 u32 YS__MISSION2D__init(u32, u32, u32, u32) asm("_Z19YS__MISSION2D__initjjjj");
+// Mission gauge init: runs the base mission 2D init and clears the gauge value.
 u32 YS__MISSION_GAUGE__init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__MISSION_GAUGE__initjjjj");
 u32 YS__MISSION_GAUGE__init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -887,6 +893,7 @@ void obj_set_clamped_index(void *p, s32 n)
 namespace n001d2130 {
 void obj_set_clamped_index(void*, s32) asm("obj_set_clamped_index");
 void YS__MISSION2D__update_peak(void*, s32) asm("YS__MISSION2D__update_peak");
+// Mission counter: adds n to its count, updates the peak and restarts its timer.
 void mission2d_add_count(u8* p, s32 n, f32 f) asm("mission2d_add_count");
 void mission2d_add_count(u8* p, s32 n, f32 f) {
     Mission2D* m = (Mission2D*)p;
@@ -1215,6 +1222,7 @@ QW1d2 func_001d2608(void*, Obj1d2* o) { f32 f = ys_pref_player->f232; return kn_
 // ---- 001d2648 from src/anon/batch_w2.cpp
 namespace n001d2648 {
 void YS__INTERVAL_INFO__push(void*) asm("YS__INTERVAL_INFO__push");
+// Starts the interval info display, clearing it and adding the first message.
 void YS__INTERVAL_INFO__start(s32* p) asm("YS__INTERVAL_INFO__start");
 void YS__INTERVAL_INFO__start(s32* p) {
     p[0] = 0;
@@ -1227,6 +1235,7 @@ void YS__INTERVAL_INFO__start(s32* p) {
 // ---- 001d2668 from src/anon/tiny_auto80_queue.cpp
 namespace n001d2668 {
 void dk__INFORMATION__openInformationWindow(...) asm("dk__INFORMATION__openInformationWindow");
+// Opens an information window for the user with its show time.
 void info_win_user_open(u8* winArg, u32 infoId, f32 a2) asm("_Z18info_win_user_openPhjf");
 void info_win_user_open(u8* winArg, u32 infoId, f32 a2) {
     InfoWinUser* win = (InfoWinUser*)winArg;
@@ -1242,6 +1251,7 @@ namespace n001d2690 {
 struct RingEW55 { u32 v; f32 f; };
 struct RingW55 { s32 idx; s32 pad; RingEW55 e[3]; };
 s32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
+// Adds a message to the 3-entry interval info ring with its show time in frames.
 void YS__INTERVAL_INFO__push(RingW55* r, u32 b, f32 f) asm("YS__INTERVAL_INFO__push");
 void YS__INTERVAL_INFO__push(RingW55* r, u32 b, f32 f) {
     s32 i = r->idx;
