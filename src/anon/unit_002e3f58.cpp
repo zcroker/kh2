@@ -103,6 +103,8 @@ void quat_from_axis_angle(f32* out, f32* axis, f32 angle) {
 
 // 002e4010 (was src/anon/auto80_199_queue.cpp)
 namespace n002e4010 {
+// Builds a rotation quaternion from an axis and an angle (w from the cosine, x, y, z
+// from the axis times the sine).
 /*TARGET 002e4010*/
 void quat_from_axis_angle_2(f32* out, f32* axis, f32 angle) asm("_Z22quat_from_axis_angle_2PfS_f");
 void quat_from_axis_angle_2(f32* out, f32* axis, f32 angle) {

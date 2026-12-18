@@ -1881,6 +1881,8 @@ u32 battle_report_counter_get(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d9708 (never written before)
 namespace n001d9708 {
+// Clears a Coliseum record block: three counters, then a group of seven and a group of
+// four halfword values.
 void func_001d9708(u16* p) asm("func_001d9708");
 void func_001d9708(u16* p) {
     p[0] = 0;

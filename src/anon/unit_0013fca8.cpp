@@ -37,6 +37,8 @@ extern u32 SR_00348754 asm("D_00348754");
 // ---- 0013fca8 from src/anon/tiny_auto80_solver.cpp
 namespace n0013fca8 {
 u32 dk__ObjCamera__collision_2(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z26dk__ObjCamera__collision_2jjjjjjjj");
+// Game camera: runs the collision test between the camera position and its target,
+// probably to push the camera out of walls.
 u32 func_0013fca8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0013fca8jjjjjjjj");
 u32 func_0013fca8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     a1 = a0;

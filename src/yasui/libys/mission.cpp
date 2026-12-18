@@ -481,6 +481,8 @@ void YS__MISSION__score_on_attack(u32 attackArg) {
     return YS__MISSION_SCORE__on_attack((u8*)&mission->score, attackId);
 }
 
+// Mission: adds steps to the mission score if a mission is running and counts steps;
+// returns 1 if added.
 s32 YS__MISSION__score_add_steps(u32 steps) {
     if (func_001bb4a0()) {
         if (func_001bbcb0()->score_flags & 4) {

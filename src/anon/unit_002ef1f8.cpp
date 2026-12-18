@@ -179,6 +179,8 @@ XY2ef628 layout_seq_player_get_pos(SeqPlayer2ef370* s) {
     return r;
 }
 
+// Layout sequence player: reads the current packed color of the sequence and splits it
+// into r, g, b, a bytes.
 Rgba2ef340 layout_seq_player_get_color(SeqPlayer2ef370* s) {
     Rgba2ef340 c;
     u32 v = func_0023a918(s->seq);

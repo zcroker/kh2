@@ -832,6 +832,8 @@ namespace n00197b98 {
 struct E197 { u8 pad[48]; s32 st; };
 extern E197* ys_event_current asm("ys_event_current");
 s32 sa__EVENT__getRestFrame() asm("sa__EVENT__getRestFrame");
+// Event: returns the frames left in the running event (3600 if not in the playing phase,
+// 0 if no event).
 float GetRestTime_00197b98() asm("_ZN2YS5EVENT11GetRestTimeEv");
 float GetRestTime_00197b98() {
     float r;

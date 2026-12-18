@@ -115,6 +115,7 @@ void YS__WORLDFLAG__Set(s32 code)
 // 001b8958 (was src/anon/auto200_999.cpp)
 namespace n001b8958 {
 extern u8 ys_worldflag_bits asm("ys_worldflag_bits");
+// World flags: returns whether the given story flag bit is set.
 u32 WORLDFLAG_Check(s32 a0) asm("_ZN2YS9WORLDFLAG5CheckEi");
 u32 WORLDFLAG_Check(s32 a0) {
     u32 v = (u32)a0;

@@ -258,6 +258,8 @@ void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) {
 
 namespace n00108a88 {
 struct S { u64 v[6]; u8 f; };
+// Sets the GS registers chosen by the mask bits (one bit per register) and clears the
+// dirty flag.
 void func_00108a88(S* o, u32 m, u64 a, u64 b, u64 c, u64 d, u64 e, u64 f) asm("func_00108a88");
 void func_00108a88(S* o, u32 m, u64 a, u64 b, u64 c, u64 d, u64 e, u64 f) {  // never written before
     if (m & 1) o->v[0] = a;

@@ -31,6 +31,8 @@ struct S {
 struct G { u8 pad[171]; u8 b171; };
 struct W0 { s32 w0; };  // first word of S, stored through its own view (s->w0 changes the schedule)
 extern G* ppp_part_mng asm("ppp_part_mng");
+// Effect part set-up: clears the work area of the part (matrices, timers, flags) before
+// it starts running.
 void func_001f4498(u8* self, PppCmd* t) asm("func_001f4498");
 void func_001f4498(u8* self, PppCmd* t) {
  u8* b = self + t->offs[3];

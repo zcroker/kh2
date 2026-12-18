@@ -644,6 +644,8 @@ extern u32 jm_diagram_layout asm("jm_diagram_layout");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00139510(u32) asm("func_00139510");
 u32 func_00287bc0() asm("func_00287bc0");
+// Jiminy's Journal diagram: in the journal screen modes, fades out every registered part
+// of the diagram layout.
 /*TARGET 002a0780*/
 void JmDiagram_FadeOutAll(void) asm("_ZN2Tz9JmDiagram10FadeOutAllEv");
 void JmDiagram_FadeOutAll(void) {

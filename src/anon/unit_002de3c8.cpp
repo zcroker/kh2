@@ -1507,6 +1507,8 @@ void Ti__ACTION_PO_JUMP_TIGGER__on_jump(void *action, W *p)
 
 // 002df758 (was src/anon/auto80_199_queue.cpp)
 namespace n002df758 {
+// Pooh minigame: starts Pooh's jump towards Roo using the Roo start values from the
+// minigame config, then the common jump start.
 /*TARGET 002df758*/
 void Ti__ACTION_PO_JUMP_ROO__start(u32 a0, u32 obj) asm("_Z29Ti__ACTION_PO_JUMP_ROO__startjj");
 void Ti__ACTION_PO_JUMP_ROO__start(u32 actPoJump, u32 obj) {

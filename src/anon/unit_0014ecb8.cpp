@@ -2679,6 +2679,8 @@ void dk__INFO_BASE__update(u8*) asm("dk__INFO_BASE__update");
 s32 func_00139538(u8*) asm("func_00139538");
 void func_00138c40(u8*, s32, u32) asm("func_00138c40");
 void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
+// HUD "next level" counter: runs the base update; if hidden it calls the hide handler,
+// else it draws each digit of the number.
 /*TARGET 00152318*/
 void dk__NEXT_EXP__update(u8* p) asm("dk__NEXT_EXP__update");
 void dk__NEXT_EXP__update(u8* p) {

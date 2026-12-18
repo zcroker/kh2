@@ -310,6 +310,7 @@ void kn__Friend__Friend(Pl10c078* p)
 namespace kn { // method 0010c778
 extern void ObjObserver_Create(void*) asm("_ZN2kn11ObjObserver6CreateEPPS0_");
 class Friend;
+// Party member: returns the object observer of this friend, creating it on first use.
 /*TARGET 0010c778*/
 u32 Friend::getObjObserver() {
     FriendObj10b978* f = reinterpret_cast<FriendObj10b978*>(this);

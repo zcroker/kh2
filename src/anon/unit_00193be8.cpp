@@ -468,6 +468,8 @@ u32 YS_OBJ_get_draw_color(u32 a0) {
 namespace n00194710 {
 struct F4_w1670 { f32 a, b, c, d; };
 extern F4_w1670 D_01c61ae0 asm("D_01c61ae0");
+// Static constructor for the object helpers: sets a global value to (0, 1, 0, 1),
+// probably a default scale or color.
 void YS__OBJ__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z29YS__OBJ__static_init_destructjjjj");
 void YS__OBJ__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

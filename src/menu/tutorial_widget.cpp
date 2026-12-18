@@ -110,6 +110,7 @@ struct Mode {
     void finalize();
 };
 
+// Menu mode constructor: fills in the default mode values and sets the menu mode vtable.
 Mode::Mode() {
     f4 = 0;
     f8 = 77;

@@ -227,6 +227,8 @@ s32 kn__Vif1__isBusy(void);
 void poll_timer_status(void);
 }
 extern volatile u8 D_00347cb4 asm("D_00347cb4");
+// VIF1: waits until VIF1 is no longer busy if it has a DMA handler; otherwise resets the
+// GIF mode and its state directly.
 void f1340e8(void*) asm("_Z14kn__Vif1__syncPv");
 void f1340e8(void* p) {
     if (kn__Vif1__getDmacHandlerId(p) >= 0) {
@@ -371,6 +373,7 @@ namespace n00134348 {
 // forward_sub24_to_133848
 u32 forward_sub24_to_133938(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23forward_sub24_to_133938jjjjjjjj");
 extern u8 kn_vif1_packet_buffer asm("kn_vif1_packet_buffer");
+// VIF1 packets: adds a NEXT tag for the given data to the shared VIF1 packet buffer.
 /*TARGET 00134348*/
 u32 vif1_add_next_tag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z17vif1_add_next_tagjjjjjjjj");
 u32 vif1_add_next_tag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -388,6 +391,7 @@ u32 vif1_add_next_tag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 namespace n00134378 {
 u32 kn__Vif1PacketBuffer__addNextPacketSkip(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z39kn__Vif1PacketBuffer__addNextPacketSkipjjjjjjjj");
 extern u8 kn_vif1_packet_buffer asm("kn_vif1_packet_buffer");
+// VIF1 packets: adds a NEXT tag that skips data to the shared VIF1 packet buffer.
 /*TARGET 00134378*/
 u32 vif1_add_next_tag_skip(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22vif1_add_next_tag_skipjjjjjjjj");
 u32 vif1_add_next_tag_skip(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -405,6 +409,7 @@ u32 vif1_add_next_tag_skip(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 namespace n001343a8 {
 u32 forward_sub24_to_133980(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23forward_sub24_to_133980jjjjjjjj");
 extern u8 kn_vif1_packet_buffer asm("kn_vif1_packet_buffer");
+// VIF1 packets: adds a CALL tag for the given data to the shared VIF1 packet buffer.
 /*TARGET 001343a8*/
 u32 vif1_add_call_tag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z17vif1_add_call_tagjjjjjjjj");
 u32 vif1_add_call_tag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -423,6 +428,7 @@ namespace n001343d8 {
 // forward_sub24_to_133980
 u32 kn__Vif1PacketBuffer__addRefPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z34kn__Vif1PacketBuffer__addRefPacketjjjjjjjj");
 extern u8 kn_vif1_packet_buffer asm("kn_vif1_packet_buffer");
+// VIF1 packets: adds a REF tag for the given data to the shared VIF1 packet buffer.
 /*TARGET 001343d8*/
 u32 kn__Vif1__addRefPacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22kn__Vif1__addRefPacketjjjjjjjj");
 u32 kn__Vif1__addRefPacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

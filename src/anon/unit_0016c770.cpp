@@ -312,6 +312,8 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
+// Script VM: looks up the callback id of the VM and passes the call on to the VM syscall
+// handler.
 u32 func_0016cce8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s0 = a0;
     u32 s1 = a2;

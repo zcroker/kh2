@@ -356,6 +356,8 @@ void YS__trap_obj_hover(u32** p) {
 // ---- 001723a0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001723a0 {
 extern "C" u32 YS_OBJ_is_hover(u32, u32, u32, u32) asm("_ZN2YS3OBJ8is_hoverEv");
+// Script call adapter: asks whether the object is hovering (in the air without falling)
+// and writes the answer back.
 u32 func_001723a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001723a0jjjj");
 u32 func_001723a0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -409,6 +411,8 @@ void func_001724d8(BD_VALUE* bd) { bd->i = test(((YsTrapRef*)bd[0].p)->obj->flag
 // ---- 001724f8 from src/anon/tiny_wrappers_imp.cpp
 namespace n001724f8 {
 extern "C" u32 func_0017fd30(u32, u32, u32, u32) asm("_ZN2YS6MOTION4syncEPS0_");
+// Script call adapter: runs a check between the motion parts of two objects (probably
+// distance or facing) and returns its result.
 u32 func_001724f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001724f8jjjj");
 u32 func_001724f8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -536,6 +540,8 @@ u32 func_00172758(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00172790 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00172790 {
 u32 YS__OBJ__can_look_2(u32, u32, u32, u32) asm("_Z19YS__OBJ__can_look_2jjjj");
+// Script call adapter: asks whether the object can look at a target (second check) and
+// writes the answer back into the argument block.
 u32 func_00172790(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00172790jjjj");
 u32 func_00172790(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -667,6 +673,8 @@ void func_001729b8(BD_VALUE* bd) {
 // ---- 001729d8 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001729d8 {
 extern "C" u32 YS_OBJ_get_unit_arg(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_unit_argEi");
+// Script call adapter: reads one of the object's unit arguments and writes it back into
+// the argument block.
 u32 func_001729d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001729d8jjjj");
 u32 func_001729d8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -1415,6 +1423,8 @@ void YS__trap_obj_get_moved(u8** p) {
 // ---- 00173980 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00173980 {
 u32 YS__MOTION__is_in_loop(u32, u32, u32, u32) asm("_Z22YS__MOTION__is_in_loopjjjj");
+// Script call adapter: asks whether the object's motion is in its loop part and writes
+// the answer back into the argument block.
 u32 func_00173980(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00173980jjjj");
 u32 func_00173980(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -1789,6 +1799,8 @@ void trap_obj_hide_part(BD_VALUE* bd) {
 // ---- 00174138 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00174138 {
 extern "C" u32 func_0016bf20(u32, u32, u32, u32) asm("_ZN2YS3OBJ14get_appear_wayEv");
+// Script call adapter: runs an object query on the trap's object and writes the answer
+// back.
 u32 func_00174138(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00174138jjjj");
 u32 func_00174138(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -2644,6 +2656,8 @@ void func_001751a0(BD_VALUE* bd) { bd->i = ((YsTrapRef*)bd[0].p)->obj->field_af8
 // ---- 001751c0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001751c0 {
 extern "C" u32 YS_PARTY_hand_to_bone(u32, u32, u32, u32) asm("_ZN2YS5PARTY12hand_to_boneEi");
+// Script call adapter: asks for the bone that a party member's hand is attached to and
+// writes the answer back into the argument block.
 u32 func_001751c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001751c0jjjj");
 u32 func_001751c0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;

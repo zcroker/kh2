@@ -38,6 +38,8 @@ extern "C" void func_002e99c8(T* p, u32 a1) {
 
 // 002e9a00 (from src/anon/auto200_999.cpp)
 namespace n002e9a00 {
+// Target searcher set-up: stores the owner, clears the state and sets the default search
+// cone (half turn) and range of 1000.
 void Ts__TARGET_SEARCHER__init(T* p, u32 a1) asm("Ts__TARGET_SEARCHER__init");
 void Ts__TARGET_SEARCHER__init(T* p, u32 a1) {
     p->a = a1;

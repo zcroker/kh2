@@ -58,6 +58,8 @@ void dk__Radar__init(u8* p, s32 a1) {
 // ---- 0x0015bc50 (src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0015bc50 {
 u32 dk__INFO_BASE__update(u32, u32, u32, u32) asm("dk__INFO_BASE__update");
+// Radar: runs the base info update, then places the map part 16 units below the base
+// position.
 u32 func_0015bc50(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2dk5Radar6updateEv");
 u32 func_0015bc50(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;

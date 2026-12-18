@@ -2418,6 +2418,8 @@ void CmTop_SetDelCursor(bool value) {
 // 00257728 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { namespace n00257728 { // method (was CmTop::DelCursor)
 extern u32 cm_top_light_cur asm("cm_top_light_cur");
+// Pause menu top page: deletes all menu cursors, including the light cursor if it is
+// still alive.
 /*TARGET 00257728*/
 void CmTop_DelCursor() asm("_ZN2Tz5CmTop9DelCursorEv");
 void CmTop_DelCursor() {

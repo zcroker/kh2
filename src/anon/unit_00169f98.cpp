@@ -2070,6 +2070,8 @@ f32 YS__OBJ__get_jump_height_2(u8* p, S32c* out) {
 // 0016c4e8 (was src/yasui/libys/obj.cpp)
 namespace n0016c4e8 { // method (was YS::OBJ::get_jump_height)
 void YS__OBJ__get_jump_height_2(u32, u32) asm("YS__OBJ__get_jump_height_2");
+// Object: reads the jump height of the object into a temporary vector (probably through
+// the full jump height query).
 /*TARGET 0016c4e8*/
 void OBJ_get_jump_height(void* self) asm("_ZN2YS3OBJ15get_jump_heightEv");
 void OBJ_get_jump_height(void* self) {

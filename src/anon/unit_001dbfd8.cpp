@@ -495,6 +495,8 @@ u32 func_001dc840(u32 ryjEffectObj) {
 namespace n001dc878 {
 void ppp_part_mng_free_checked(void*) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(void*) asm("pppDeleteMng");
+// Frees an attached visual effect: marks it as freed and deletes its effect part manager
+// if it has one.
 void EFFECT_free(RyjEffectObj*) asm("_ZN3ryj6EFFECT4freeEv");
 void EFFECT_free(RyjEffectObj* e) {
     e->flags |= 0x10000;

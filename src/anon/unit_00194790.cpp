@@ -156,6 +156,7 @@ u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001948e0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001948e0 {
 u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
+// Area info: returns whether the current area has the "no shadow" flag set.
 u32 _ZN2YS8AREAINFO10IsNoShadowEv(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001948e0jjjj");
 u32 _ZN2YS8AREAINFO10IsNoShadowEv(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -622,6 +623,8 @@ void idset_groups_init_all(void) {
 namespace n00195778 {
 union U195 { u8* p; f32 f; };
 extern U195 ys_pref_player asm("ys_pref_player");
+// Same as YS__SPEC__SPEC: fills a spec block with the default values and one value from
+// the player preferences.
 void func_00195778(f32* p) asm("func_00195778");
 void func_00195778(f32* p) {
     p[0] = 2.0f;
@@ -640,6 +643,8 @@ void func_00195778(f32* p) {
 namespace n001957e8 {
 union U195 { u8* p; f32 f; };
 extern U195 ys_pref_player asm("ys_pref_player");
+// Fills a spec block with default values (sizes 2, 8, 160, an angle of about 11 degrees,
+// a 0.95 factor) and copies one value from the player preferences.
 void YS__SPEC__SPEC(f32* p) asm("YS__SPEC__SPEC");
 void YS__SPEC__SPEC(f32* p) {
     p[0] = 2.0f;

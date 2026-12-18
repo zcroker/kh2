@@ -95,6 +95,7 @@ u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) asm("gaug
 
 // 153ea0
 namespace src0 {
+// HUD gauge: looks up a layout by index and builds the cached layout buffer from it.
 void cachebufflayout_create_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("cachebufflayout_create_by_index");
 void cachebufflayout_create_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s0 = a0;

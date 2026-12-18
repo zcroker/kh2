@@ -159,6 +159,8 @@ void func_0018f328(BD_VALUE* bd) {
 // ---- 0018f348 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0018f348 {
 u32 YS__BTLOBJ__is_damage_motion(u32, u32, u32, u32) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
+// Script call adapter: asks whether the object is playing a damage (hit reaction) motion
+// and writes the answer back.
 u32 func_0018f348(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018f348jjjj");
 u32 func_0018f348(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -511,6 +513,8 @@ s32 trap_attack_get_type(BD_VALUE* v) {
 // ---- 0018f8c0 (gap trap, written)
 namespace n0018f8c0 {
 extern u32 D_0034d8a0 asm("D_0034d8a0");
+// Script call: sets the first attack position slot of an attack (default value plus two
+// script arguments).
 void func_0018f8c0(BD_VALUE* bd) asm("func_0018f8c0");
 void func_0018f8c0(BD_VALUE* bd) {
     YsAttackPos18f* h = &((YsAttack18f*)bd[0].p)->pos_8c;
@@ -654,6 +658,8 @@ void YS__trap_attack_strike(u32* p) {
 // ---- 0018fb38 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0018fb38 {
 u32 YS__ATTACK__is_strike(u32, u32, u32, u32) asm("_Z21YS__ATTACK__is_strikejjjj");
+// Script call adapter: asks whether an attack strikes the target object and writes the
+// answer back into the argument block.
 u32 func_0018fb38(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018fb38jjjj");
 u32 func_0018fb38(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -738,6 +744,8 @@ void trap_attack_set_hitmark_pos(BD_VALUE* bd) {
 // ---- 0018fc40 (gap trap, written)
 namespace n0018fc40 {
 extern u32 D_0034d8a0 asm("D_0034d8a0");
+// Script call: sets the second attack position slot of an attack (default value plus two
+// script arguments).
 void func_0018fc40(BD_VALUE* bd) asm("func_0018fc40");
 void func_0018fc40(BD_VALUE* bd) {
     YsAttackPos18f* h = &((YsAttack18f*)bd[0].p)->pos_98;
@@ -1011,6 +1019,7 @@ void func_00190058(BD_VALUE* bd) {
 
 // ---- 00190078 (gap trap, written)
 namespace n00190078 {
+// Script call: sets the position of an object to the x, y, z values passed in.
 void func_00190078(BD_VALUE* bd) asm("func_00190078");
 void func_00190078(BD_VALUE* bd) {
     YsObj190038* o = (YsObj190038*)bd[0].p;

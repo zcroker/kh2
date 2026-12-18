@@ -1066,6 +1066,8 @@ u32 JmInfo::isWorldOpen(JmWorldDataInfo const* info) {
 
 // 002941d8 (was src/tozawa/jm_info.cpp)
 namespace Tz { // method 002941d8
+// Journal info: returns whether a world shows its changed name, by checking the story
+// progress flag stored for it (0 if none).
 /*TARGET 002941d8*/
 u32 JmInfo::isWorldChgName(JmWorldDataInfo const* info) {
     u32 result = 0u;

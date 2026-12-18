@@ -1892,6 +1892,8 @@ s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) {
 namespace n001c2ad8 {
 struct F4_w1670 { f32 a, b, c, d; };
 extern F4_w1670 D_01d49520 asm("D_01d49520");
+// Static constructor for this file: sets a global quaternion-like value to (0, 0, 0, 1)
+// used as the default rotation.
 void unit_001c0638__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z35unit_001c0638__static_init_destructjjjj");
 void unit_001c0638__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

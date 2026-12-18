@@ -277,6 +277,8 @@ void ctl_2f03b8(void* self, W1634MotObj* obj) {
     W1634VecAssign(d, &b);
 }
 
+// Party motion: returns the movement for this frame, the normalized velocity scaled by
+// its speed (w) and the frame time.
 W1634Vec ctl_2f0458(void* self, W1634MotObj* obj) {
     W1634Vec r;
     W1634VecAssign(&r, &obj->vel);
@@ -289,6 +291,8 @@ W1634Vec ctl_2f0458(void* self, W1634MotObj* obj) {
 
 extern "C" {
 
+// Party member blown away: slows the movement down each frame; once it is slow enough it
+// stops, starts the next motion and changes state.
 void kn__ACTION_FRIEND_FLY_BLOW__control(void* self, W1634MotObj* obj) {
     W1634Vec* v = &obj->dir;
     W1634Scale(v, v, ys_pref_player->field_3c);

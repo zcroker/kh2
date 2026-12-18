@@ -404,6 +404,8 @@ u32 func_00189108(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00189128 gap: C2 copy of 0x189170 (never written before)
 struct FormRamHdr { u16 a; u8 b; u8 c; u32 d; u16 e[24]; };
 namespace n00189128 {
+// Form RAM reset: sets the header defaults and clears the table of 24 halfwords (same as
+// the constructor).
 void func_00189128(FormRamHdr* a0) asm("func_00189128");
 void func_00189128(FormRamHdr* a0) {
     FormRamHdr* p = a0;
@@ -418,6 +420,7 @@ void func_00189128(FormRamHdr* a0) {
 
 // ---- 00189170 from src/anon/tiny_auto80_queue.cpp
 namespace n00189170 {
+// Form RAM constructor: sets the header defaults and clears the table of 24 halfwords.
 void YS__FORMRAM__FORMRAM(u32 a0) asm("_Z20YS__FORMRAM__FORMRAMj");
 void YS__FORMRAM__FORMRAM(u32 a0) {
     FormRamHdr* p = (FormRamHdr*)a0;

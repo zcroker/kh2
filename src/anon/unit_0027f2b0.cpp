@@ -1701,6 +1701,7 @@ u32 PartyInfo::GetAllHaveForm() {
 // 00281420 (was src/tz/ui_accessors.cpp)
 namespace Tz { // method 00281420
 u32 PartyInfo::isDoubleWeaponForm(s32 index) asm("_ZN2Tz9PartyInfo18isDoubleWeaponFormEi");
+// Party info: returns a bit mask of the Drive forms (0-6) that wield two weapons.
 /*TARGET 00281420*/
 u32 PartyInfo::GetAllDoubleWeaponForm() {
     u32 mask = 0;

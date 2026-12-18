@@ -173,6 +173,8 @@ MAGIC::MAGIC(void* v, void* o) {
     s_list.Append(this);
 }
 
+// Spell destructor: if it has an MP cost it passes the negative cost on (probably to
+// release reserved MP), frees its script VM and removes the spell from the list.
 MAGIC::~MAGIC() {
     if (0.0f < cost) func_001826c8(-cost);
     if (vm) {

@@ -2168,6 +2168,8 @@ void Tz__CmAbility__LeaveSelList() asm("Tz__CmAbility__LeaveSelList");
 void cmability_leave_list(u32) asm("cmability_leave_list");
 void Tz__CmAbility__LeaveAbilityList() asm("Tz__CmAbility__LeaveAbilityList");
 void func_00256ea8() asm("func_00256ea8");
+// Pause menu abilities page: if one of its screen modes is active, closes the selection
+// list, the ability list and the page.
 /*TARGET 00277128*/
 void Tz_CmAbility_LeaveAll() asm("_ZN2Tz9CmAbility8LeaveAllEv");
 void Tz_CmAbility_LeaveAll() {

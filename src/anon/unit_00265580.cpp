@@ -1365,6 +1365,8 @@ u32 func_00287bc0() asm("func_00287bc0");
 void func_00256ea8(...) asm("func_00256ea8");
 void Tz__CmEquip__LeaveList() asm("Tz__CmEquip__LeaveList");
 void func_00281c50() asm("func_00281c50");
+// Pause menu equipment page: if one of its screen modes is active, closes the list, the
+// shortcut info and the page.
 /*TARGET 00267768*/
 void CmEquip_LeaveAll() asm("_ZN2Tz7CmEquip8LeaveAllEv");
 void CmEquip_LeaveAll() {

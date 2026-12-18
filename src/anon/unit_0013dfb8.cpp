@@ -420,6 +420,8 @@ namespace n0013e900 {
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25dk__Ft4Base__createPacketjjjjjjjj");
 void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj_init_fields_14b150jjjjjjjj");
 extern u8 D_003486f0 asm("D_003486f0");
+// Flat sprite (Ft4) constructor: sets up the base fields, clears the rotation and
+// center, sets the vtable and builds the draw packet.
 u32 dk__Ft4Base__Ft4Base_2(u32 a0) asm("_Z22dk__Ft4Base__Ft4Base_2j");
 u32 dk__Ft4Base__Ft4Base_2(u32 a0) {
     u32 ft4Fields = a0;

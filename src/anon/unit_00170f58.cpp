@@ -228,6 +228,8 @@ u32 trap_obj_blow(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00171318 gap
 namespace g00171318 {
+// Script call: returns the difference between the linked objects of two script objects,
+// or 0 if either is missing.
 void func_00171318(BD_VALUE* bd) asm("func_00171318");
 void func_00171318(BD_VALUE* bd) {
     u8* a = (u8*)bd[0].p;
@@ -263,6 +265,8 @@ void trap_obj_show(void** p) {
 // ---- 001713a8 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001713a8 {
 extern "C" u32 func_0016bff0(u32, u32, u32, u32) asm("_ZN2YS3OBJ10get_serialEv");
+// Script call adapter: runs an object query on the linked object and writes the answer
+// back.
 u32 func_001713a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001713a8jjjj");
 u32 func_001713a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -338,6 +342,8 @@ void trap_obj_set_pos_trans(BD_VALUE* bd) {
 // ---- 001714d0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001714d0 {
 extern "C" u32 YS_OBJ_is_attach(u32, u32, u32, u32) asm("_ZN2YS3OBJ9is_attachEv");
+// Script call adapter: asks whether the linked object is attached to another object and
+// writes the answer back.
 u32 func_001714d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001714d0jjjj");
 u32 func_001714d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -360,6 +366,8 @@ void func_00171500(BD_VALUE* bd) { bd->p = U170(bd[0].p)->ref_obj->lockon + 4; }
 namespace n00171518 {
 void YS__OBJ__get_dir(void*, u32) asm("YS__OBJ__get_dir");
 extern u32 D_01c5f480[4] asm("D_01c5f480");
+// Script call: gets the facing direction of the object, copies it to a shared vector and
+// returns a pointer to it.
 void trap_obj_get_dir(u32** p) asm("trap_obj_get_dir");
 void trap_obj_get_dir(u32** p) {
     u32 t[4] __attribute__((aligned(16)));
@@ -385,6 +393,8 @@ void func_001715b8(BD_VALUE* bd) { U170(bd[0].p)->ref_obj->flags_abc &= ~(1 << b
 // ---- 001715e0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001715e0 {
 extern "C" u32 YS_OBJ_get_part_num(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_part_numEv");
+// Script call adapter: reads the number of parts of the linked object and writes it
+// back.
 u32 func_001715e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001715e0jjjj");
 u32 func_001715e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -400,6 +410,7 @@ u32 func_001715e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00171610 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00171610 {
 extern "C" u32 YS_OBJ_get_entry_id(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_entry_idEv");
+// Script call adapter: reads the entry id of the linked object and writes it back.
 u32 func_00171610(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00171610jjjj");
 u32 func_00171610(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -486,6 +497,8 @@ void func_00171798(BD_VALUE* bd) { U170(bd[0].p)->ref_obj->field_3b0 = bd[1].i; 
 // ---- 001717b0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001717b0 {
 u32 YS__OBJ__is_pirate_shade(u32, u32, u32, u32) asm("_Z24YS__OBJ__is_pirate_shadejjjj");
+// Script call adapter: asks whether the linked object is a pirate shade and writes the
+// answer back.
 u32 func_001717b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001717b0jjjj");
 u32 func_001717b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -501,6 +514,8 @@ u32 func_001717b0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001717e0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001717e0 {
 extern "C" u32 YS_OBJ_can_capture_control(u32, u32, u32, u32) asm("_ZN2YS3OBJ19can_capture_controlEv");
+// Script call adapter: asks whether the linked object can be taken over (captured) and
+// writes the answer back.
 u32 func_001717e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001717e0jjjj");
 u32 func_001717e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -538,6 +553,8 @@ void YS__trap_obj_use_mp(void** p) {
 // ---- 00171898 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00171898 {
 extern "C" u32 YS_STDOBJ_show_picture(u32, u32, u32, u32) asm("_ZN2YS6STDOBJ12show_pictureEi");
+// Script call adapter: shows a picture on the linked standard object and writes the
+// answer back into the argument block.
 u32 func_00171898(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00171898jjjj");
 u32 func_00171898(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;

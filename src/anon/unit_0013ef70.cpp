@@ -384,6 +384,7 @@ void dk__StopJumpEffect__in(void) {
 
 // ---- 0013f518 gap (C2 copy of 0x13f538)
 namespace n0013f518 {
+// Object camera: clears the target, the warp and home requests, the preset and the mode.
 void func_0013f518(ObjCamData* a0, u32 a1, u32 a2, u32 a3) asm("func_0013f518");
 void func_0013f518(ObjCamData* a0, u32 a1, u32 a2, u32 a3) {
     ObjCamData* c = a0;

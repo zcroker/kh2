@@ -167,6 +167,8 @@ static inline W1769Vec w1769_div(const W1769Vec* v, f32 s) {
         : : "r"(&r), "r"(v), "f"(s) : "$8", "memory");
     return r;
 }
+// Script call: divides a vector by a number into a shared result vector (set up once on
+// first use) and returns it.
 void trap_vector_div_scalar(W1769Obj* o) asm("trap_vector_div_scalar");
 void trap_vector_div_scalar(W1769Obj* o) {
     W1769Vec* v = o->v;
@@ -254,6 +256,8 @@ void func_0016d690(void) {}
 
 // 0016d698 (from anon/auto80_199_queue.cpp)
 namespace n0016d698 {
+// Script call: returns the angle on the ground plane from one vector to another, wrapped
+// to a half turn.
 void func_0016d698(u8* a0) asm("_ZN2YS16trap_vector_dumpEP8BD_VALUE");
 void func_0016d698(u8* a0) {
     u8* values = a0;
@@ -354,6 +358,8 @@ void ys_trap_rotation_between(VP209* a) {
 namespace g0016d848 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern V4 D_004f62a0 asm("D_004f62a0");
+// Script call: blends between two vectors by the factor t into a shared vector and
+// returns it.
 void func_0016d848(BD_VALUE* bd) asm("func_0016d848");
 void func_0016d848(BD_VALUE* bd) {
     V4* d = &D_004f62a0;
@@ -478,6 +484,8 @@ static inline f32 VDot(V4* a, V4* b)
     return r;
 }
 struct DotArg { V4* a; V4* b; };
+// Script call: returns the dot product of two vectors after normalizing both (the cosine
+// of the angle between them).
 void trap_vector_dot_normalized(DotArg* p) asm("trap_vector_dot_normalized");
 void trap_vector_dot_normalized(DotArg* p)
 {
@@ -738,6 +746,7 @@ void YS__trap_screen_fadein(f32* p) {
 namespace n0016e090 {
 u32 YS__SAVERAM_BATTLE__get_partram(u32, u32, u32, u32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjj");
 extern u8 saveram_battle asm("saveram_battle");
+// Script call adapter: returns the saved battle data of the given party member.
 u32 func_0016e090(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS24trap_saveram_get_partramEP8BD_VALUE");
 u32 func_0016e090(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;

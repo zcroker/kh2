@@ -303,6 +303,8 @@ void drawbuf_reset(u8* p) {
 namespace n0014dc48 {
 extern "C" {
 void obj_store_masked(void*, u16, u32, u16, u16);  // obj_store_masked
+// Draw buffer set-up: sets the frame buffer format and size, the Z buffer address and
+// format, and clears the clear color.
 void drawbuf_init(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     obj_store_masked(p, a, b, c, d);  // obj_store_masked
     ((DrawBuf*)p)->zbp = f;
@@ -319,6 +321,8 @@ void drawbuf_init(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
 namespace n0014dca8 {
 extern "C" {
 void obj_store_masked(u8*, u16, u32, u16, u16);  // obj_store_masked
+// Draw buffer constructor: sets the frame buffer format and size, the Z buffer address
+// and format, and clears the clear color.
 void drawbuf_ctor(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     obj_store_masked(p, a, b, c, d);  // obj_store_masked
     ((DrawBuf*)p)->zbp = f;

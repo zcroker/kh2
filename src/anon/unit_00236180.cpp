@@ -504,6 +504,8 @@ void func_00236978(u32 a0) {
 // 002369a0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002369a0 {
 extern u8 yi_image_freeze_vtable asm("yi_image_freeze_vtable");
+// Freeze-image constructor: sets the vtable and clears the image list, the count and the
+// other fields.
 /*TARGET 002369a0*/
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30YI__IMAGE_FREEZE__IMAGE_FREEZEjjjjjjjj");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // obj_ctor_36eac8

@@ -225,6 +225,8 @@ u32 func_002e7cd0(u32* a0, u32 a1, u32 a2, u32 a3) {
 // 002e7cf0 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n002e7cf0 {
 u32 YS__OBJ__is_hit_attack(u32, u32, u32, u32) asm("_Z22YS__OBJ__is_hit_attackjjjj");
+// Script call adapter: asks whether the object was hit by an attack and writes the
+// answer back.
 /*TARGET 002e7cf0*/
 u32 func_002e7cf0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7cf0jjjj");
 u32 func_002e7cf0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -856,6 +858,8 @@ u32 func_002e86a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002e86c0 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n002e86c0 {
 u32 YS__BTLOBJ__is_damage_motion(u32, u32, u32, u32) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
+// Script call adapter: asks whether the object is playing a damage (hit reaction) motion
+// and writes the answer back.
 /*TARGET 002e86c0*/
 u32 func_002e86c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e86c0jjjj");
 u32 func_002e86c0(u32 a0, u32 a1, u32 a2, u32 a3) {

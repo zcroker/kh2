@@ -4249,6 +4249,7 @@ void dma_wait_and_send(u32 a) {
 
 // 001e74d8 (was src/anon/auto80_199_queue.cpp)
 namespace n001e74d8 {
+// Waits until the VIF1 DMA channel is free, then sends the given DMA chain to it.
 /*TARGET 001e74d8*/
 void vif1_dma_send_sync(u32 a0) asm("_Z18vif1_dma_send_syncj");
 void vif1_dma_send_sync(u32 a0) {

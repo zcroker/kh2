@@ -720,6 +720,8 @@ namespace n00124bb8 {
 // list_nth_node_rel
 void kn__Motion__ctor(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16kn__Motion__ctorjjjjjjjj");
 extern u8 kn_motion_vtable asm("kn_motion_vtable");
+// Motion object constructor: sets the motion vtable, stores the owner and clears the
+// other fields.
 /*TARGET 00124bb8*/
 void kn__Motion__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Motion__ctorjjjjjjjj");
 void kn__Motion__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // obj_ctor_347b88

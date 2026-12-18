@@ -740,6 +740,8 @@ u32 cd_get_last_error(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001ae9a0 {
 void YS__ENEMY__ENEMY_base(void*) asm("YS__ENEMY__ENEMY_base");
 extern u8 D_00350ce0[] asm("D_00350ce0");
+// Enemy constructor for a game over related object: sets the enemy base, vtable and
+// flags and a range of 2000.
 void ctarget_001ae9a0(U1ada38Obj* p) asm("_Z16ctarget_001ae9a0jjjj");
 void ctarget_001ae9a0(U1ada38Obj* p) {
     YS__ENEMY__ENEMY_base(p);

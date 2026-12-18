@@ -422,6 +422,8 @@ void trap_001a00d0(BD_VALUE* bd) { YS_MUTEX_lock(ys_mutex_2, 0); }
 namespace n001a00f0 {
 u32 YS__MUTEX__is_lock(u32, u32, u32, u32) asm("_Z18YS__MUTEX__is_lockjjjj");
 extern u8 ys_mutex_2 asm("ys_mutex_2");
+// Script call adapter: asks whether the second shared script mutex is locked and writes
+// the answer back.
 u32 func_001a00f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a00f0jjjj");
 u32 func_001a00f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;

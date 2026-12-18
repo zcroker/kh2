@@ -282,6 +282,8 @@ typedef void (*VFn)(void*);
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 void YS__OBJ___OVR_leave(u8*) asm("YS__OBJ___OVR_leave");
 
+// Party member leave: runs the leave handler unless a flag forbids it, tells its two
+// attached objects to leave, then the object leave.
 void YS__PARTY___OVR_leave(u8* p) {
     if (!(YS_PARTY(p)->flags_108 & 0x10000000)) ((VFn)(*(VObj*)p).vt[8])(p);
     VObj** a = (VObj**)YS_PARTY(p)->field_af8;

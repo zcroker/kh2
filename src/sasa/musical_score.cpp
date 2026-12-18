@@ -183,6 +183,8 @@ void sa__MUSICAL_SCORE_BASE__create(void* obj, s32 a1) { dk_Obj2D_create(obj, a1
 struct Pause94 { u8 pad_0[0xfc]; u32 field_fc; /* 0xfc, nonzero = local pause group on */ };
 OW94_CHECK(Pause94, field_fc, 0xfc);
 
+// Atlantica score display: pauses or resumes its own pause group depending on the pause
+// flag, then updates the 2D object.
 void sa__MUSICAL_SCORE_BASE__updateInit(void* obj) {
     Pause94* p = (Pause94*)func_0014aba8(obj);
     if (p->field_fc != 0) {

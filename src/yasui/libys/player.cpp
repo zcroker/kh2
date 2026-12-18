@@ -1208,6 +1208,8 @@ void YS__PLAYER__savemenu(u32 a, u32 b) {
 namespace q31 {
 u32 YS__PLAYER__PadToMovement(u32, u32, u32, u32) asm("YS__PLAYER__PadToMovement");
 
+// Player: turns the pad input into Sora's movement using the command block of the player
+// and returns the result buffer.
 u32 func_001796e8(u32 retBuf, u32 player, u32 a2, u32 a3) {
     u32 retBufCopy = retBuf, cmdBuf = player, r6 = a2, r7 = a3, result = 0u, savedRet = 0u;
     savedRet = retBufCopy;

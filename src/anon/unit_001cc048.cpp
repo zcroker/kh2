@@ -87,6 +87,8 @@ u32 YS__PRIZE_CA__PRIZE_CA(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
+// Prize (CA) base destructor: sets the vtable back, clears the shared prize state and
+// runs the base destructor.
 u32 YS__PRIZE_CA__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_ca_vtable;
@@ -97,6 +99,8 @@ u32 YS__PRIZE_CA__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
+// Prize (CA) destructor: sets the vtable back, clears the shared prize state and runs
+// the base destructor.
 u32 YS__PRIZE_CA__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_ca_vtable;

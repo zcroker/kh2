@@ -402,6 +402,8 @@ void trap_set_path_way(BD_VALUE* bd) {
     }
 }
 
+// Script call: reverses the direction the object walks along its path, starting from its
+// current position; 0 if it has no path.
 void trap_reverse_path_way(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (PATH(o)) {
@@ -449,6 +451,8 @@ void trap_create_active_path(BD_VALUE* bd) {
     YS__OBJ__create_active_path(o, (void*)YS_BD_OBJ(bd[1]));
 }
 
+// Script call: if the object follows a path, returns the path direction at the target
+// object's position into a shared vector.
 static void trap_2e38b8(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o) && PATH(o)[135]) {

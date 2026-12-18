@@ -1139,6 +1139,8 @@ s32 Select::SetDisableButton(u32 v) {
 
 // 0028af40 (was src/tozawa/select.cpp)
 namespace Tz { // method 0028af40
+// Menu list cursor: sets which shortcut buttons are enabled (bits 8-10) and returns the
+// new button mask.
 /*TARGET 0028af40*/
 s32 Select::SetEnableShortCut(u32 v) {
     u32 enableButton = ((SelectData*)this)->enableButton;

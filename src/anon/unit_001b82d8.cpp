@@ -109,6 +109,8 @@ u32 YS__LIBRETTO__get_entry_data(u32 key) {
     return (u32)(ys_libretto_table_data + e->data_off);
 }
 
+// Libretto slot set-up: loads the libretto entry for the key and stores its entry count,
+// the callback and a cleared position.
 void libretto_slot_init(LibrettoSlot* s, u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
     u8* e = YS__LIBRETTO__init(key);
     s->key = key;
