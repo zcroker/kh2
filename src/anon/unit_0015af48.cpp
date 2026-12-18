@@ -16,9 +16,9 @@ struct Sys { u8 pad[20]; Heap* heap; };
 extern Sys* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern u8 D_0034ab18[] asm("D_0034ab18");
+extern u8 dk_billboard_guide_vtable[] asm("dk_billboard_guide_vtable");
 extern u8 dk_billboard_disable_reason_vtable[] asm("dk_billboard_disable_reason_vtable");
-extern u8 D_0034aab8[] asm("D_0034aab8");
+extern u8 dk_billboard_place_m_vtable[] asm("dk_billboard_place_m_vtable");
 extern u8 dk_billboard_place_vtable[] asm("dk_billboard_place_vtable");
 void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
@@ -30,13 +30,13 @@ struct MenuObj {
     static void* operator new(u32, void* p) { return p; }
     static void* operator new(u32 size, Sys** ps) { return (*ps)->heap->Alloc(size, 0); }
 };
-struct List : MenuObj { void* vt; u8 pad4[8]; s32 f12; u8 pad16[20]; List() { f12 = 0; vt = D_0034ab18; } };
+struct List : MenuObj { void* vt; u8 pad4[8]; s32 f12; u8 pad16[20]; List() { f12 = 0; vt = dk_billboard_guide_vtable; } };
 struct Task : MenuObj { void* vt; u8 pad4[8]; u8 f12[12]; Task(u8* tv) { vt = tv; func_0031a838(f12); } };
 struct SeqTask : Task { u8 seq[384]; SeqTask(u8* tv) : Task(tv) { vt = dk_sprite_vtable; func_00239700(seq); } };
 struct Target : SeqTask { s32 f408; u8 pad[28]; Target(u8* tv) : SeqTask(tv) { f408 = 0; vt = dk_billboard_disable_reason_vtable; } };
 struct Sub416 { u8 b[416]; Sub416() { func_002361a0(this); } };
 struct TargetB : SeqTask { u8 pad408[8]; u8 sub[416]; TargetB(u8* tv) : SeqTask(tv) { vt = dk_billboard_place_vtable; func_002361a0(sub); } };
-struct TargetS : Task { u8 pad[12]; TargetS(u8* tv) : Task(tv) { vt = D_0034aab8; } };
+struct TargetS : Task { u8 pad[12]; TargetS(u8* tv) : Task(tv) { vt = dk_billboard_place_m_vtable; } };
 extern u32 D_0034aaac asm("D_0034aaac");
 extern s32 D_0034aa98 asm("D_0034aa98");
 extern List* D_0034aaa0 asm("D_0034aaa0");

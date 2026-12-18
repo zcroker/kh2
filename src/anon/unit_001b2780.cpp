@@ -2508,7 +2508,7 @@ s32 YS__SHEET__is_mpdrive(C1b5*) asm("YS__SHEET__is_mpdrive");
 void* func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 s32 YS__FRIEND__can_sacrifice_leave(void*) asm("YS__FRIEND__can_sacrifice_leave");
-extern u8 D_00351ec0 asm("D_00351ec0");
+extern u8 ys_mutex_1 asm("ys_mutex_1");
 // Returns the status of a Limit command `ev` (usable, locked, no MP, party member not
 // available).
 /*TARGET 001b5b20*/
@@ -2518,7 +2518,7 @@ s32 YS__LIMIT__GetCommandStatus(u8* self, u16* ev, s32 r) {
     if (!o) return r;
     if (func_001b58a8()) {
         r = 5;
-    } else if (ev[1] == 81 && YS__MUTEX__is_lock(&D_00351ec0, 0)) {
+    } else if (ev[1] == 81 && YS__MUTEX__is_lock(&ys_mutex_1, 0)) {
         r = 5;
     } else if (func_001d3f80(o)) {
         if (((C1b5*)U1B_OBJ(self)->sheet_p)->f436 == 0.0f) r = 5;
@@ -2695,7 +2695,7 @@ namespace n001b5ef0 {
 extern u32 D_00351214 asm("D_00351214");
 union UDf_001b5ef0 { u8* p; void (*f)(); u32 i; };
 extern UDf_001b5ef0 D_00351180 asm("D_00351180");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 void YS__CHANGEIN__Thread() asm("YS__CHANGEIN__Thread");
 void func_001b5fe0() asm("func_001b5fe0");
 u8* TASK_MANAGER__create_thread(u32, u32, u32, void (*)(), u32) asm("TASK_MANAGER__create_thread");
@@ -2707,7 +2707,7 @@ void YS__CHANGEIN__Start(u8* p) {
     ((TASK*)t)->arg = p;
     ((TASK*)t)->finalizer_fn = func_001b5fe0;
     D_00351180.p = t;
-    func_001c8d80(D_00351ec0, 2);
+    func_001c8d80(ys_mutex_1, 2);
     U1B_OBJ(p)->flags_108 |= 0x100;
 }
 }  // namespace n001b5ef0
@@ -2743,7 +2743,7 @@ void func_001b5fe0(u32 taskArg) {
     u32 v0 = func_001a8bd0(-1);
     party_move_member_to_last(v0, task->work);
     YS__VOICE__ReadEnd();
-    func_001c8d98((u32)&D_00351ec0, 2);
+    func_001c8d98((u32)&ys_mutex_1, 2);
     D_00351180 = 0;
 }
 }  // namespace n001b5fe0
@@ -2777,13 +2777,13 @@ u32 func_001a8bd0(s32) asm("func_001a8bd0");
 s32 get_bits5_at(u32, s32) asm("get_bits5_at");
 // get_bits5_at
 s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 /*TARGET 001b6070*/
 s32 YS__CHANGEIN__CanExec(void) asm("YS__CHANGEIN__CanExec");
 s32 YS__CHANGEIN__CanExec(void) {
     if (func_001b58a8()) return 0;
     s32 r = 0;
-    if (get_bits5_at(func_001a8bd0(-1), 3) != 18) r = YS__MUTEX__is_lock(D_00351ec0, 0) == 0;
+    if (get_bits5_at(func_001a8bd0(-1), 3) != 18) r = YS__MUTEX__is_lock(ys_mutex_1, 0) == 0;
     return r;
 }
 }  // namespace n001b6070
@@ -2792,7 +2792,7 @@ s32 YS__CHANGEIN__CanExec(void) {
 namespace n001b60e0 {
 extern W8021T* ys_changeform_instance asm("ys_changeform_instance");
 extern u32 D_00351214 asm("D_00351214");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 s32 func_001d1438(s32) asm("func_001d1438");
@@ -2847,7 +2847,7 @@ void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) {
         }
     }
 out:
-    func_001c8d80(D_00351ec0, 1);
+    func_001c8d80(ys_mutex_1, 1);
     t->f18 = TASK_MANAGER__create_thread(D_00351214, 0, 1, (void*)func_001b6ca8, 0x2000);
     t->f18->back = t;
     t->f18->cb = (void*)func_001b6cc8;
@@ -2859,7 +2859,7 @@ out:
 namespace n001b6298 {
 extern W8021T* ys_changeform_instance asm("ys_changeform_instance");
 extern u32 D_00351214 asm("D_00351214");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 s32 func_001d1438(s32) asm("func_001d1438");
@@ -2915,7 +2915,7 @@ void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) {
         }
     }
 out:
-    func_001c8d80(D_00351ec0, 1);
+    func_001c8d80(ys_mutex_1, 1);
     t->f18 = TASK_MANAGER__create_thread(D_00351214, 0, 1, (void*)func_001b6ca8, 0x2000);
     t->f18->back = t;
     t->f18->cb = (void*)func_001b6cc8;
@@ -2943,7 +2943,7 @@ void YS__CHANGEFORM__release(u32 changeForm) {
     if (((YsChangeForm*)self)->field_1c != 0) {
         YS__SACRIFICE__return_all();
     }
-    func_001c8d98((u32)&D_00351ec0, 1);
+    func_001c8d98((u32)&ys_mutex_1, 1);
 
     u32 mutex = (u32)&D_00351eb8;
     if ((((YsChangeForm*)self)->flags & 8) == 0) {
@@ -2981,7 +2981,7 @@ void YS__CHANGEFORM__cleanup(u32 changeForm) {
     if (((YsChangeForm*)s0)->field_1c != 0) {
         YS__SACRIFICE__return_all();
     }
-    func_001c8d98((u32)&D_00351ec0, 1);
+    func_001c8d98((u32)&ys_mutex_1, 1);
 
     u32 s1 = (u32)&D_00351eb8;
     if ((((YsChangeForm*)s0)->flags & 8) == 0) {

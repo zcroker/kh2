@@ -40,7 +40,7 @@ struct T1bc { u8 pad[8]; u32 f8; };
 struct P1bc { u8 pad[0x1b1]; u8 b1b1; };
 struct B1bc { u8 pad0[0xc]; T1bc* t; u8 pad10[0x48c - 0x10]; P1bc* p; u8 pad490[0x588 - 0x490]; u32 f588; u8 pad58c[0xb50 - 0x58c]; s32 mode; };
 extern u8 D_00351eb8[] asm("D_00351eb8");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 extern u32 ys_status_flags asm("ys_status_flags");
 s32 elem_is_menu(E1bc*) asm("_ZNK2YS12COMMAND_ELEM7is_menuEv");
 s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
@@ -52,7 +52,7 @@ s32 YS__MISSION__info_flag_bit1(void) asm("YS__MISSION__info_flag_bit1");
 s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) asm("YS__COMMAND_SLOT__CanDrive");
 s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) {
     if (elem_is_menu(e)) return 1;
-    if (YS__MUTEX__is_lock(D_00351eb8, 0) || YS__MUTEX__is_lock(D_00351ec0, 0)) return 0;
+    if (YS__MUTEX__is_lock(D_00351eb8, 0) || YS__MUTEX__is_lock(ys_mutex_1, 0)) return 0;
     if (YS__OBJ__is_exist(b) == 0 || (b->f588 & 0x1000000) == 0) return 0;
     if (YS__SACRIFICE__GetCommandStatus(e) || (b->t->f8 & 0x20)) return 0;
     switch (b->mode) { case 7: case 12: return 0; }
@@ -839,7 +839,7 @@ s32 W1975_ctarget_001c8db8(void*, u32) asm("_Z18YS__MUTEX__is_lockjjjj");
 void W1975_systemSePlay(s32, s32) asm("_ZN5SOUND12systemSePlayEii");
 typedef void (*W1975VFn)(W1975Self*);
 typedef s32 (*W1975AFn)(W1975Ai*);
-extern u8 D_00351ec8 asm("D_00351ec8");
+extern u8 ys_mutex_2 asm("ys_mutex_2");
 void YS__COMMAND__clear(u8*) asm("YS__COMMAND__clear");
 void YS__RECOM__exec(u8*) asm("YS__RECOM__exec");
 void YS__PLAYER_COMMAND__check_alpha(W1975Self*) asm("YS__PLAYER_COMMAND__check_alpha");
@@ -856,7 +856,7 @@ void YS__PLAYER_COMMAND__exec(W1975Self* self) {
     ((W1975VFn)self->vt[3])(self);
     YS__RECOM__exec(self->sub2552);
     YS__PLAYER_COMMAND__check_alpha(self);
-    if (((W1975AFn)self->ai->vt[16])(self->ai) == 0 || self->isB0() || W1975_ctarget_001c8db8(&D_00351ec8, 0) != 0) {
+    if (((W1975AFn)self->ai->vt[16])(self->ai) == 0 || self->isB0() || W1975_ctarget_001c8db8(&ys_mutex_2, 0) != 0) {
         player_command_clear_overrides(self);
         self->v.zero();
         return;
@@ -1720,7 +1720,7 @@ struct V62 {
 } __attribute__((aligned(16)));
 struct Snd64 { u8 pad[5]; u8 pri; };
 struct Obj64 { u8 pad[32]; u32 fl; u8 pad2[348]; u8 m[2144]; YsCmdObj* pl; };
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 extern u8 D_00351eb8[] asm("D_00351eb8");
 void func_001bc778(u8*) asm("func_001bc778");
 s32 YS__MUTEX__is_lock(u8*, s32) asm("YS__MUTEX__is_lock");
@@ -1739,7 +1739,7 @@ void YS__FIELD_COMMAND__make_form(Obj64* o)
     if (o->fl & 0x20) return;
     u8* m = o->m;
     func_001bc778(m);
-    if (YS__MUTEX__is_lock(D_00351ec0, 1)) return;
+    if (YS__MUTEX__is_lock(ys_mutex_1, 1)) return;
     if (YS__MUTEX__is_lock(D_00351eb8, 0)) return;
     if (o->pl->ctl_cmd->flags & 0x20) return;
     if (YS__MISSION__info_flag_bit1()) return;

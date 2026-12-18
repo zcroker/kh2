@@ -76,7 +76,7 @@ struct EvCmdName {
 U224780_CHECK(EvCmdName, size, 0x4);
 U224780_CHECK(EvCmdName, name, 0xa);
 
-// 40-byte index entry (table at sa_event_entry_pool, 96 entries; data at D_0035dd00, 112 bytes each).
+// 40-byte index entry (table at sa_event_entry_pool, 96 entries; data at sa_event_idx_data, 112 bytes each).
 struct IdxEntry {
     s32 kind;       // 0x0, -1 when unused
     u32 key;        // 0x4, search key
@@ -87,11 +87,11 @@ U224780_SIZE(IdxEntry, 0x28);
 
 // Musical / event globals (0x35dac0-0x35de2c). Named by address so each access keeps its own
 // lui/lo pair, as the original code did (a struct base would be shared in a register).
-extern u32 sa_stage asm("D_0035dac0");  // musical stage
+extern u32 sa_stage asm("sa_musical_stage");  // musical stage
 extern s32 sa_max_combo asm("D_0035dac8");
 extern s32 sa_combo asm("D_0035dacc");
-extern s32 sa_success_rest asm("D_0035dad4");  // decremented by sa__MUSICAL__setSuccess
-extern u32 sa_success_frame asm("D_0035dad8");  // frame of the last success
+extern s32 sa_success_rest asm("sa_musical_success_rest");  // decremented by sa__MUSICAL__setSuccess
+extern u32 sa_success_frame asm("sa_musical_success_frame");  // frame of the last success
 extern u32 sa_combo_pending asm("D_0035dae0");
 extern u32 sa_g_dae4 asm("D_0035dae4");  // freed with func_00106420
 extern u32 sa_g_dae8 asm("D_0035dae8");  // freed with func_00170c00
@@ -100,7 +100,7 @@ extern u32 sa_g_db0c asm("D_0035db0c");
 extern u32 sa_g_db10 asm("sa_event_state");
 extern u8* sa_read_wk asm("sa_event_read_wk");  // ReadWk table
 extern u8* sa_idx_tbl asm("D_0035dcfc");  // IdxEntry table
-extern u8* sa_idx_data asm("D_0035dd00");  // data for the index entries
+extern u8* sa_idx_data asm("sa_event_idx_data");  // data for the index entries
 extern u8 sa_g_de08 asm("D_0035de08");
 extern s32 sa_frame asm("sa_event_frame");  // current event frame
 extern u8 sa_g_de27 asm("D_0035de27");

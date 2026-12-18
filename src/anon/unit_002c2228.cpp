@@ -612,12 +612,12 @@ void func_002c3058(WmLanding* t)
 
 // ---- 002c3240 from src/anon/tiny_auto80_fptr4.cpp
 namespace n002c3240 {
-extern u8 D_00375540 asm("D_00375540");
+extern u8 worldmap_total_info_base_num_table asm("worldmap_total_info_base_num_table");
 u32 func_002c3240(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c3240jjjj");
 u32 func_002c3240(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r15 = (u32)((WmLanding*)r4)->state;
-    r14 = (u32)&D_00375540;
+    r14 = (u32)&worldmap_total_info_base_num_table;
     r15 = (u32)(r15 << 2);
     r15 = (u32)(r15 + r5);
     r15 = (u32)(r15 << 1);
@@ -629,12 +629,12 @@ u32 func_002c3240(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002c3268 from src/anon/tiny_auto80_fptr4.cpp
 namespace n002c3268 {
-extern u8 D_00375540 asm("D_00375540");
+extern u8 worldmap_total_info_base_num_table asm("worldmap_total_info_base_num_table");
 u32 func_002c3268(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002c3268jjjj");
 u32 func_002c3268(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r2 = (u32)((WmLanding*)r4)->state;
-    r15 = (u32)&D_00375540;
+    r15 = (u32)&worldmap_total_info_base_num_table;
     r2 = (u32)(r2 << 3);
     r2 = (u32)(r2 + r15);
     return r2;

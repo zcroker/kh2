@@ -96,7 +96,7 @@ extern s16 D_0035ecc8;
 extern u32 D_0035f578;
 extern u8 cm_top_cur_pos;
 extern u8 D_00360000;
-extern u8 D_003616f8;
+extern u8 se_bank_field_slots;
 extern u8 ti_mg_obj_vtable;
 extern u8 ti_mg_player_vtable;
 extern u8 menu_widget_vtable;

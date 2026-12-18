@@ -37,7 +37,7 @@ extern u8 D_0035da80[] asm("D_0035da80");
 extern u8 D_0035dac4[] asm("D_0035dac4");
 extern u8 D_0035dacc[] asm("D_0035dacc");
 extern u8 D_0035dad0[] asm("D_0035dad0");
-extern u8 D_0035dad4[] asm("D_0035dad4");
+extern u8 sa_musical_success_rest[] asm("sa_musical_success_rest");
 extern u8 D_0035dadc[] asm("D_0035dadc");
 extern u8 D_0035dadd[] asm("D_0035dadd");
 extern u8 D_0035dade[] asm("D_0035dade");
@@ -52,12 +52,12 @@ extern u8 D_0035de25[] asm("D_0035de25");
 namespace n00224780 {
 extern u32 D_0035dad0 asm("D_0035dad0");
 extern u8 D_0035dade asm("D_0035dade");
-extern u32 D_0035dad4 asm("D_0035dad4");
+extern u32 sa_musical_success_rest asm("sa_musical_success_rest");
 extern u32 D_0035dac4 asm("D_0035dac4");
 extern u8 D_0035dadd asm("D_0035dadd");
 extern u32 D_0035dacc asm("D_0035dacc");
 extern u32 D_0035dac8 asm("D_0035dac8");
-extern u32 D_0035dad8 asm("D_0035dad8");
+extern u32 sa_musical_success_frame asm("sa_musical_success_frame");
 void musical_combo_pending_clear(void) asm("musical_combo_pending_clear");
 void u_call4_00224780(u32, u32, u32, u32) asm("_Z16u_call4_00224780jjjj");
 /*TARGET 00224780*/
@@ -65,12 +65,12 @@ void u_call4_00224780(u32 a0, u32, u32, u32) asm("_Z16u_call4_00224780jjjj");
 void u_call4_00224780(u32 a0, u32, u32, u32) {
     D_0035dad0 = a0;
     D_0035dade = 0;
-    D_0035dad4 = 5;
+    sa_musical_success_rest = 5;
     D_0035dadd = 0;
     D_0035dac4 = 0;
     D_0035dac8 = 0;
     D_0035dacc = 0;
-    D_0035dad8 = 0;
+    sa_musical_success_frame = 0;
     musical_combo_pending_clear();
 }
 }  // namespace n00224780
@@ -98,16 +98,16 @@ namespace n002247e8 {
 
 // --- 002247e8
 extern s32 sa_event_frame asm("sa_event_frame");
-extern s32 D_0035dad8 asm("D_0035dad8");
-extern s32 D_0035dad4 asm("D_0035dad4");
+extern s32 sa_musical_success_frame asm("sa_musical_success_frame");
+extern s32 sa_musical_success_rest asm("sa_musical_success_rest");
 /*TARGET 002247e8*/
 void sa__MUSICAL__setSuccessNg(void) asm("sa__MUSICAL__setSuccessNg");
 void sa__MUSICAL__setSuccessNg(void) {
-    if (D_0035dad8 != sa_event_frame) {
-        s32 n = D_0035dad4;
+    if (sa_musical_success_frame != sa_event_frame) {
+        s32 n = sa_musical_success_rest;
         if (n < 5) {
-            D_0035dad4 = n + 1;
-            D_0035dad8 = sa_event_frame;
+            sa_musical_success_rest = n + 1;
+            sa_musical_success_frame = sa_event_frame;
         }
     }
 }
@@ -139,7 +139,7 @@ u32 sa__MUSICAL__getSuccessNg(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_3
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(*(u32*)((u32)&D_0035dad4));
+    return (u32)(*(u32*)((u32)&sa_musical_success_rest));
 }
 }  // namespace n00224860
 
@@ -1887,7 +1887,7 @@ extern PoolF* sa_event_read_wk asm("sa_event_read_wk");
 extern PoolE* sa_event_effect_wk asm("sa_event_effect_wk");
 extern PoolG* sa_event_motion_ctrl_wk asm("sa_event_motion_ctrl_wk");
 extern PoolH* sa_event_entry_pool asm("sa_event_entry_pool");
-extern PoolI* D_0035dd00 asm("D_0035dd00");
+extern PoolI* sa_event_idx_data asm("sa_event_idx_data");
 /*TARGET 00226478*/
 // Allocate and construct the event/effect object pools.
 void sa__EVENT__fixAlloc(void) asm("sa__EVENT__fixAlloc");
@@ -1904,7 +1904,7 @@ void sa__EVENT__fixAlloc(void) {
         sa_event_read_wk = 0;
         sa_event_motion_ctrl_wk = 0;
         sa_event_entry_pool = 0;
-        D_0035dd00 = 0;
+        sa_event_idx_data = 0;
         return;
     }
     void* buf = YS__CACHE_BUFF__FixAlloc(sa_event_heap_size);  // alloc_align128
@@ -1914,7 +1914,7 @@ void sa__EVENT__fixAlloc(void) {
     sa_event_read_wk = new PoolF[128];
     sa_event_motion_ctrl_wk = new PoolG[64];
     sa_event_entry_pool = new PoolH[96];
-    D_0035dd00 = new (heap) PoolI[96];
+    sa_event_idx_data = new (heap) PoolI[96];
 }
 }  // namespace n00226478
 
@@ -1949,7 +1949,7 @@ extern void* sa_event_read_wk asm("sa_event_read_wk");
 extern E52* sa_event_effect_wk asm("sa_event_effect_wk");
 extern E64* sa_event_motion_ctrl_wk asm("sa_event_motion_ctrl_wk");
 extern void* sa_event_entry_pool asm("sa_event_entry_pool");
-extern E112* D_0035dd00 asm("D_0035dd00");
+extern E112* sa_event_idx_data asm("sa_event_idx_data");
 extern void* sa_event_heap_buf asm("sa_event_heap_buf");
 /*TARGET 002267a0*/
 // Frees all of this module's buffers.
@@ -1965,7 +1965,7 @@ void sa__EVENT__fixFree(void) {
     if (sa_event_read_wk) { func_00105110(sa_event_read_wk); sa_event_read_wk = 0; }
     if (sa_event_motion_ctrl_wk) { delete[] sa_event_motion_ctrl_wk; sa_event_motion_ctrl_wk = 0; }
     if (sa_event_entry_pool) { func_00105110(sa_event_entry_pool); sa_event_entry_pool = 0; }
-    if (D_0035dd00) { delete[] D_0035dd00; D_0035dd00 = 0; }
+    if (sa_event_idx_data) { delete[] sa_event_idx_data; sa_event_idx_data = 0; }
     if (sa_event_heap_buf) { func_00170c00(sa_event_heap_buf); sa_event_heap_buf = 0; }
 }
 }  // namespace n002267a0

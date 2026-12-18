@@ -6113,11 +6113,11 @@ menu__LayoutWidget__dtor_delete	00325ae8
 Tz__CmTutorial__Exit	00325b80
 D_0032b91c	0032b91c
 field_mode	0032b968
-D_0032b998	0032b998
+field_flag	0032b998
 title_mode	0032b9a0
-D_0032b9d8	0032b9d8
+title_flags	0032b9d8
 D_0032b9dc	0032b9dc
-D_0032b9e8	0032b9e8
+menu_mode	0032b9e8
 D_0032ba2c	0032ba2c
 D_0032ba38	0032ba38
 gumi_battle_mode	0032ba48
@@ -6127,7 +6127,7 @@ area_current	0032bae0
 area_map_jump_exec	0032bb20
 D_0032bb28	0032bb28
 save_data	0032bb30
-D_0032d7c0	0032d7c0
+progress_world_flag_bits	0032d7c0
 D_0032da20	0032da20
 saveram_battle	0032e020
 D_0032f8e4	0032f8e4
@@ -6139,8 +6139,8 @@ D_0034dcb8	0034dcb8
 ryj_last_xemnus_laser_instance	00352bd0
 D_01c60000	01c60000
 region_data_language	0033caf4
-D_0033cbb8	0033cbb8
-D_0033cc18	0033cc18
+world_short_names	0033cbb8
+kn_memory_allocator_vtable	0033cc18
 kn_camera_multi_view	0033cc44
 kn_camera_vtable	0033cc50
 D_00340000	00340000
@@ -6232,7 +6232,7 @@ ys_crowd_m_ex760_vtable	00351cd8
 ys_masseffect_manager_vtable	00351d38
 ys_prize_mu_instance	00351d98
 ys_prize_mu_vtable	00351da8
-D_00351ec8	00351ec8
+ys_mutex_2	00351ec8
 ys_prize_kind7_vtable	00351f78
 ys_prize_po_vtable	00351ff0
 ys_prize_ca_vtable	00352060
@@ -6269,9 +6269,9 @@ D_0035de40	0035de40
 D_0035de54	0035de54
 D_0035de5c	0035de5c
 sa_musical_clear_vtable	0035df98
-D_0035e028	0035e028
-D_0035e050	0035e050
-D_0035e168	0035e168
+sa_musical_gauge4_vtable	0035e028
+sa_musical_gauge3_vtable	0035e050
+sa_musical_score1_vtable	0035e168
 sa_musical_target_image	0035e298
 sa_musical_target_vtable	0035e2a8
 sa_musical_2d_work	0035e2e8
@@ -6301,7 +6301,7 @@ D_0035f090	0035f090
 D_0035f094	0035f094
 jiminy_cur_pos	0035f158
 jiminy_menu_info	0035f1fc
-D_0035f221	0035f221
+jiminy_menu_hide_light_cursor	0035f221
 D_0035f23c	0035f23c
 D_0035f240	0035f240
 D_0035f2f0	0035f2f0
@@ -6403,7 +6403,7 @@ worldmap_pack_path	003753e0
 wm_ws_path_fmt	00375400
 D_003754e8	003754e8
 D_003754ec	003754ec
-D_00375540	00375540
+worldmap_total_info_base_num_table	00375540
 D_003757e0	003757e0
 str_minigame_bar_fmt	00375958
 D_003760a0	003760a0

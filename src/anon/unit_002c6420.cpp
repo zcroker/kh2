@@ -142,10 +142,10 @@ V4* vec3_toward_clamped_speed(V4* out, u32, V4* a, V4* b, f32 k, f32 lim)
 namespace n002c66b8 {
 union PU82 { u8* p; u32 u; f32 f; };
 extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
-extern u8 D_00361dc8[] asm("D_00361dc8");
+extern u8 worldmap_obj_camera_vtable[] asm("worldmap_obj_camera_vtable");
 extern u8 D_01e2bdd0[] asm("D_01e2bdd0");
 extern u8 D_01e2bdc0[] asm("D_01e2bdc0");
-extern PU82 D_00361db8 asm("D_00361db8");
+extern PU82 worldmap_obj_camera_instance asm("worldmap_obj_camera_instance");
 static inline void QCopy82(void* d, const void* s) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory"); }
 void worldmap__Camera__initialize(u8*) asm("worldmap__Camera__initialize");
 // World map object camera constructor: follows object `a1` with value `a2`, copies its
@@ -159,11 +159,11 @@ void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2)
     c->dur.u = 0;
     worldmap__Camera__initialize(a0);
     c->obj = a1;
-    c->vt = (u32)D_00361dc8;
+    c->vt = (u32)worldmap_obj_camera_vtable;
     c->field_64 = a2;
     QCopy82(c->field_70, D_01e2bdd0);
     QCopy82(c->field_80, D_01e2bdc0);
-    D_00361db8.p = a0;
+    worldmap_obj_camera_instance.p = a0;
     c->flags |= 1;
     c->field_90 = 65.0f;
     c->dur.f = 60.0f;
@@ -178,8 +178,8 @@ union UA_002c6780 { u32 i; f32 f; u8* p; };
 void func_0031cc28(u8*) asm("_Z13func_0031cc28Ph");
 void worldmap__Camera__initialize(u8*) asm("worldmap__Camera__initialize");
 extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
-extern u8 D_00361dc8[] asm("D_00361dc8");
-extern UA_002c6780 D_00361db8 asm("D_00361db8");
+extern u8 worldmap_obj_camera_vtable[] asm("worldmap_obj_camera_vtable");
+extern UA_002c6780 worldmap_obj_camera_instance asm("worldmap_obj_camera_instance");
 extern u8 D_01e2bdd0[] asm("D_01e2bdd0");
 extern u8 D_01e2bdc0[] asm("D_01e2bdc0");
 // World map camera constructor: sets up the base camera, switches to the target camera
@@ -191,12 +191,12 @@ void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) {
     func_0031cc28(p + 84);
     ((UA_002c6780*)(p + 92))->i = 0;
     worldmap__Camera__initialize(p);
-    *(u32*)p = (u32)D_00361dc8;
+    *(u32*)p = (u32)worldmap_obj_camera_vtable;
     ((UA_002c6780*)(p + 96))->i = a1;
     ((UA_002c6780*)(p + 100))->i = a2;
     QCOPYS_2c6780(p + 112, D_01e2bdd0);
     QCOPYS_2c6780(p + 128, D_01e2bdc0);
-    D_00361db8.p = p;
+    worldmap_obj_camera_instance.p = p;
     ((UA_002c6780*)(p + 92))->f = 60.0f;
     ((UA_002c6780*)(p + 84))->i |= 1;
     ((UA_002c6780*)(p + 144))->f = 65.0f;
@@ -208,13 +208,13 @@ void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) {
 // ---- 002c6850 / 002c6880 / 002c68b0: derived dtor D2, D1 and D0 (never written before)
 namespace n002c6850 {
 extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
-extern u8 D_00361dc8[] asm("D_00361dc8");
-extern u8* D_00361db8 asm("D_00361db8");
+extern u8 worldmap_obj_camera_vtable[] asm("worldmap_obj_camera_vtable");
+extern u8* worldmap_obj_camera_instance asm("worldmap_obj_camera_instance");
 void func_00105110(u8*) asm("func_00105110");  // operator delete
 static inline void Dtor(u8* p) {
-    *(u8**)p = D_00361dc8;
-    u8* s = D_00361db8;
-    D_00361db8 = (s == p) ? 0 : s;
+    *(u8**)p = worldmap_obj_camera_vtable;
+    u8* s = worldmap_obj_camera_instance;
+    worldmap_obj_camera_instance = (s == p) ? 0 : s;
     *(u8**)p = worldmap_camera_vtable;
 }
 void func_002c6850(u8* p) asm("func_002c6850");
@@ -350,9 +350,9 @@ void worldmap__ObjCamera__create(u32 a0, u32 a1) {
 
 // ---- 002c6cc8: instance getter (never written before)
 namespace n002c6cc8 {
-extern u8* D_00361db8 asm("D_00361db8");
+extern u8* worldmap_obj_camera_instance asm("worldmap_obj_camera_instance");
 u8* func_002c6cc8() asm("func_002c6cc8");
-u8* func_002c6cc8() { return D_00361db8; }
+u8* func_002c6cc8() { return worldmap_obj_camera_instance; }
 }
 
 // ---- 002c6cd8: static initializer for five vectors (from batch_w284.cpp)

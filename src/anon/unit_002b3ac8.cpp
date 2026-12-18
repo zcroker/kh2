@@ -438,7 +438,7 @@ extern Heap* menu_allocator asm("menu_allocator");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
-extern u8 D_0035f360[] asm("D_0035f360");
+extern u8 tz_lay_seq_mess_vtable[] asm("tz_lay_seq_mess_vtable");
 void func_0014a4b0(void) asm("func_0014a4b0");
 s32 func_00103570(void) asm("func_00103570");
 void func_0023fd40(s32) asm("func_0023fd40");
@@ -466,7 +466,7 @@ struct Obj52 { u8 pad[52]; Obj52() { Tz__ScrollBar__ctor(this); }
     static void* operator new(unsigned int n) { return menu_allocator->Alloc(n, __builtin_return_address(0)); } };
 struct Obj444 : HeapObj { u8 pad[444]; Obj444() { func_0028d140(this); } };
 struct Obj460 : HeapObj { u32 vt; u8 p4[8]; s32 f0c; u8 p10[8]; u8 m18[384]; s32 f198; u8 pad[48];
-    Obj460() { *(u32*)this = (u32)dk_obj2d_vtable; func_0031a838(&f0c); *(u32*)this = (u32)dk_sprite_vtable; func_00239700(m18); f198 = 0; *(u32*)this = (u32)D_0035f360; } };
+    Obj460() { *(u32*)this = (u32)dk_obj2d_vtable; func_0031a838(&f0c); *(u32*)this = (u32)dk_sprite_vtable; func_00239700(m18); f198 = 0; *(u32*)this = (u32)tz_lay_seq_mess_vtable; } };
 extern List* cm_sl_list_sel asm("cm_sl_list_sel");
 extern List* cm_sl_confirm_sel asm("cm_sl_confirm_sel");
 extern s32 cm_sl_warning_win asm("cm_sl_warning_win");

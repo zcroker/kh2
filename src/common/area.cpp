@@ -105,7 +105,7 @@ extern s32 D_0034ecd4;
 extern u32 D_0034ecec;
 extern u32 D_0034ecf0;
 extern u64 D_0034ecc0;
-extern char D_00351ec8[];
+extern char ys_mutex_2[];
 
 void GAME_MODE__enable(void);
 void continue_save_if_allowed(void);
@@ -388,7 +388,7 @@ void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
         YS__RECOV__Exec(snd);
         area_map_jump_exec->snd = 0;
     }
-    func_001c8d80(D_00351ec8, 2);
+    func_001c8d80(ys_mutex_2, 2);
     area_next = *pos;
 }
 

@@ -25,7 +25,7 @@ extern Mgr228f18* dk_obj2d_heap;
 extern u8 dk_obj2d_vtable[];
 extern u8 dk_sprite_vtable[];
 extern u8 sa_musical_score_vtable[];
-extern u8 D_0035e168[];
+extern u8 sa_musical_score1_vtable[];
 void func_0031a838(void*);
 void func_00239700(void*);
 void* musical_combo_ptr();
@@ -163,7 +163,7 @@ void musical_score1_new() {
     u8* h = *(u8**)((u8*)dk_obj2d_heap + 20);
     u8* o = (**(AllocFn**)h)(h, 2476, 0);
     ((B0228f18*)o)->f12 = 0;
-    *(u8**)o = D_0035e168;
+    *(u8**)o = sa_musical_score1_vtable;
     u8* e = o + 24;
     s32 i = 5;
     do {

@@ -188,7 +188,7 @@ void func_002c21d8() {}
 }  // namespace n002c21d8
 
 // worldmap::WM_TOTAL_INFO::getBaseNum table (0x375540), last object of the file's .rodata.
-extern const s16 R_00375540[16] asm("D_00375540") = {
+extern const s16 R_00375540[16] asm("worldmap_total_info_base_num_table") = {
     0, 2, 1, -1, 3, 5, 4, -1, 6, 9, 8, -1, 10, 5, 4, -1,
 };
 

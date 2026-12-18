@@ -752,18 +752,18 @@ namespace w1673 {
 struct O160bd8 { void** vt; u8 pad[0x7c]; O160bd8* next; u8 pad2[0xfc]; u32 flags : 1; };
 struct L160bd8 { O160bd8* head; O160bd8* tail; };
 extern L160bd8 dk_bgobj_list asm("dk_bgobj_list");
-extern L160bd8 D_004f3b48 asm("D_004f3b48");
+extern L160bd8 dk_bgobj_destroy_list asm("dk_bgobj_destroy_list");
 // Destroy task: delete the objects on the destroy list, then move the stopped ones there.
 void dk__BgObj__reapStopped() asm("dk__BgObj__reapStopped");
 void dk__BgObj__reapStopped() {
-    O160bd8* p = D_004f3b48.head;
+    O160bd8* p = dk_bgobj_destroy_list.head;
     while (p) {
         O160bd8* n = p->next;
         if (p) ((void (*)(O160bd8*))p->vt[4])(p);
         p = n;
     }
-    D_004f3b48.head = 0;
-    D_004f3b48.tail = 0;
+    dk_bgobj_destroy_list.head = 0;
+    dk_bgobj_destroy_list.tail = 0;
     p = dk_bgobj_list.head;
     if (p) {
         O160bd8* c;
@@ -782,14 +782,14 @@ void dk__BgObj__reapStopped() {
                 }
                 if (p == dk_bgobj_list.tail) dk_bgobj_list.tail = prev;
                 p->next = 0;
-                if (!D_004f3b48.tail) {
-                    D_004f3b48.tail = p;
-                    D_004f3b48.head = p;
+                if (!dk_bgobj_destroy_list.tail) {
+                    dk_bgobj_destroy_list.tail = p;
+                    dk_bgobj_destroy_list.head = p;
                     p->next = 0;
                 } else {
-                    D_004f3b48.tail->next = p;
+                    dk_bgobj_destroy_list.tail->next = p;
                     p->next = 0;
-                    D_004f3b48.tail = p;
+                    dk_bgobj_destroy_list.tail = p;
                 }
             }
             p = c;

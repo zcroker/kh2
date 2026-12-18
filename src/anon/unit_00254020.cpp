@@ -2898,7 +2898,7 @@ extern u8 D_0035f069 asm("D_0035f069");
 extern u8 D_0035f06a asm("D_0035f06a");
 extern s8 D_0035f06b asm("D_0035f06b");
 extern s16 D_0035f06c asm("D_0035f06c");
-extern s16 D_0035f06e asm("D_0035f06e");
+extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");
 extern void* D_0035f074 asm("D_0035f074");
 extern void* pause_layout asm("pause_layout");
 extern void* pause_bg_sprite asm("pause_bg_sprite");
@@ -2924,7 +2924,7 @@ void func_002581b0(void) {
     pause_bg_sprite = mk();
     D_0035f06c = 9;
     pause_fade_sprite = mk();
-    D_0035f06e = -1;
+    tz_pause_next_menu_id = -1;
     Tz__Selector__SetSelectorData(0, 0, -1);
     D_0035f069 = 0;
     D_0035f06a = 0;

@@ -372,7 +372,7 @@ extern u32 cmenu_help_seq asm("cmenu_help_seq");
 extern u32 cmenu_help_layout asm("cmenu_help_layout");
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern u8 D_0035f360[] asm("D_0035f360");
+extern u8 tz_lay_seq_mess_vtable[] asm("tz_lay_seq_mess_vtable");
 extern u32* cmenu_help_mess asm("cmenu_help_mess");
 void Tz__CMenuHelp__SetLaySeqNum(u32, u32) asm("Tz__CMenuHelp__SetLaySeqNum");
 void func_00239700(u32*) asm("func_00239700");
@@ -392,7 +392,7 @@ void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) {  // store_globals_
     o[0] = (u32)dk_sprite_vtable;
     func_00239700(o + 6);
     o[102] = 0;
-    *(u32*)o = (u32)D_0035f360;
+    *(u32*)o = (u32)tz_lay_seq_mess_vtable;
     cmenu_help_mess = o;
 }
 }  // namespace n00263960

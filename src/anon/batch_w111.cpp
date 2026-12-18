@@ -52,7 +52,7 @@ extern s32 menu_current_id;
 struct St32 { u8 pad[28]; s32 f28; };
 extern St32 field_mode;
 extern St32 gumi_battle_mode;
-extern u8 D_0032b9e8[];
+extern u8 menu_mode[];
 #define IsMode156(m) ((m) == 1 || (m) == 5 || (m) == 6)
 static inline bool Is984Two() { return D_0032b984 == 2; }
 static inline bool Is9bcTwo() { return D_0032b9bc == 2; }

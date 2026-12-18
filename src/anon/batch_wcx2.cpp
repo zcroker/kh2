@@ -1203,7 +1203,7 @@ void YS__FIELD_COMMAND__make_top_a(Obj63* o);  // 0x001be5f0: definition moved i
 
 struct Snd64 { u8 pad[5]; u8 pri; };
 struct Obj64 { u8 pad[32]; u32 fl; u8 pad2[348]; u8 m[2144]; u8* pl; };
-extern u8 D_00351ec0[];
+extern u8 ys_mutex_1[];
 extern u8 D_00351eb8[];
 void func_001bc778(u8*);
 s32 YS__MUTEX__is_lock(u8*, s32);
@@ -1604,7 +1604,7 @@ extern PoolF* sa_event_read_wk;
 extern PoolE* sa_event_effect_wk;
 extern PoolG* sa_event_motion_ctrl_wk;
 extern PoolH* sa_event_entry_pool;
-extern PoolI* D_0035dd00;
+extern PoolI* sa_event_idx_data;
 
 // Allocate and construct the event/effect object pools.
 void sa__EVENT__fixAlloc(void);  // 0x00226478: definition moved into src/anon/unit_00224780.cpp
@@ -2910,7 +2910,7 @@ void YS__EVENT__phase_clear_cache(u32* p);  // 0x00197318: definition moved into
 extern u32 D_00351214;
 union UDf_001b5ef0 { u8* p; void (*f)(); u32 i; };
 extern UDf_001b5ef0 D_00351180;
-extern u8 D_00351ec0[];
+extern u8 ys_mutex_1[];
 void YS__CHANGEIN__Thread();
 void func_001b5fe0();
 u8* TASK_MANAGER__create_thread(u32, u32, u32, void (*)(), u32);
@@ -4628,7 +4628,7 @@ extern f32 D_003a6ae4;
 extern f32 D_003a6ae8;
 extern f32 D_003a6aec;
 extern C104640 gumimenu_mode;
-extern u8 D_0032b930[];
+extern u8 proc_vtable[];
 static inline void Set104640(V104640* v, f32 a, f32 b, f32 c, f32 d) { v->x = a; v->y = b; v->z = c; v->w = d; }
 void gumimenu_static_init(s32 init, s32 prio, u32, u32) asm("_Z20gumimenu_static_initjjjj");
 // 00104640: static initialiser, now made by gcc in src/common/gumimenu.cpp
@@ -6072,8 +6072,8 @@ s32 Ts__TARGET_SEARCHER__is_type(void* self, u8* o, s32 k);  // 002e9a78: moved 
 // lq/sq 128-bit copy (hand-written VU-style copy), source operand first
 #define QCOPYS_2c6780(d, s) asm volatile("lq $8, 0(%0)\n\tsq $8, 0(%1)" : : "r"(s), "r"(d) : "$8", "memory")
 union UA_002c6780 { u32 i; f32 f; u8* p; };
-extern u8 D_00361dc8[];
-extern UA_002c6780 D_00361db8;
+extern u8 worldmap_obj_camera_vtable[];
+extern UA_002c6780 worldmap_obj_camera_instance;
 extern u8 D_01e2bdd0[];
 extern u8 D_01e2bdc0[];
 // 002c6780: moved to src/anon/unit_002c6420.cpp (linked unit)
@@ -6408,7 +6408,7 @@ struct ALV31a6d0 { void* f0; void (*free)(AL31a6d0*, void*); };
 struct AL31a6d0 { ALV31a6d0* vt; };
 union G31a6d0 { u8* p; u32 u; };
 extern G31a6d0 D_00347f80_31a6d0 asm("dk_obj2d_heap");
-extern u8 D_00347d70_31a6d0[] asm("D_00347d70");
+extern u8 D_00347d70_31a6d0[] asm("dk_treasure_info_vtable");
 extern u8 D_00347f98_31a6d0[] asm("dk_obj2d_vtable");
 void dk__TREASURE_INFO__dtor_delete(O31a6d0* o);  // 0x0031a6d0: definition moved into src/anon/unit_003197d0.cpp
 

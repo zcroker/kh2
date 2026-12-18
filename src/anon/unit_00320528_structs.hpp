@@ -16,7 +16,7 @@
 
 // YS::MISSION2D is YsMission2D and YS::MISSION_GAUGE is YsMissionGauge (src/yasui/libys/mission_obj.h).
 
-// 0x38-byte element (final vtable D_00352588) with a word at +0x30.
+// 0x38-byte element (final vtable ys_mission_count_vtable) with a word at +0x30.
 struct Mission38_320 {
     YsMission2D base;
     u8 pad_0x2c[4];
@@ -45,10 +45,10 @@ struct MissionObj320 {
     u32 field_ac;
     void* field_b0;
     u8 pad_0xb4[8];
-    YsMission2D sub_bc;        // final vtable D_003525a8
+    YsMission2D sub_bc;        // final vtable ys_mission_timer_vtable
     Mission38_320 m_e8[3];
     YsMissionGauge m_190[3];
-    YsMission2D sub_22c;       // final vtable D_00352858
+    YsMission2D sub_22c;       // final vtable ys_mission_watch_vtable
     u8 pad_0x258[8];
     u8 sub_260[0x70];           // built by obj_ctor_3525c8
     u32 field_2d0;

@@ -5,11 +5,11 @@
 // current allocator pointer (0x33cc08) and the operator new/delete helpers that use it.
 // The vtable (0x33cc18) stays retail data; its methods are plain functions here.
 
-u32 D_0033cc08_def asm("D_0033cc08") = 0;
+u32 D_0033cc08_def asm("kn_memory_allocator_current") = 0;
 
 // ---- 001060b8 (from src/anon/batch_w3684.cpp)
 namespace n001060b8 {
-extern u8 D_0033cc18[] asm("D_0033cc18");
+extern u8 kn_memory_allocator_vtable[] asm("kn_memory_allocator_vtable");
 void kn__MemoryAllocator__reset(void*) asm("kn__MemoryAllocator__reset");
 // The first three members, as const members set by a constructor. The retail stores are
 // unchanging memory (like the ra save slot), so the scheduler keeps them after `sd ra`.
@@ -17,7 +17,7 @@ struct Init {
     kn::MemoryAllocatorVtbl* const vt;
     u8* const start;
     u8* const end;
-    Init(u8* a1, u8* a2) : vt((kn::MemoryAllocatorVtbl*)D_0033cc18), start(a1), end(a2) {}
+    Init(u8* a1, u8* a2) : vt((kn::MemoryAllocatorVtbl*)kn_memory_allocator_vtable), start(a1), end(a2) {}
     static void* operator new(unsigned int, void* where) { return where; }
 };
 typedef kn::MemoryAllocator S;
@@ -31,7 +31,7 @@ void kn__MemoryAllocator__MemoryAllocator_base(S* allocator, u32 start, u32 end)
 
 // ---- 001060e0 (from src/anon/batch_w3684.cpp)
 namespace n001060e0 {
-extern u8 D_0033cc18[] asm("D_0033cc18");
+extern u8 kn_memory_allocator_vtable[] asm("kn_memory_allocator_vtable");
 void kn__MemoryAllocator__reset(void*) asm("kn__MemoryAllocator__reset");
 // The first three members, as const members set by a constructor. The retail stores are
 // unchanging memory (like the ra save slot), so the scheduler keeps them after `sd ra`.
@@ -39,7 +39,7 @@ struct Init {
     kn::MemoryAllocatorVtbl* const vt;
     u8* const start;
     u8* const end;
-    Init(u8* a1, u8* a2) : vt((kn::MemoryAllocatorVtbl*)D_0033cc18), start(a1), end(a2) {}
+    Init(u8* a1, u8* a2) : vt((kn::MemoryAllocatorVtbl*)kn_memory_allocator_vtable), start(a1), end(a2) {}
     static void* operator new(unsigned int, void* where) { return where; }
 };
 typedef kn::MemoryAllocator S;
@@ -73,26 +73,26 @@ void kn__MemoryAllocator__reset(kn::MemoryAllocator* m) {
 
 // ---- 00106138 (gap: D2 destructor, only resets the vptr)
 namespace n00106138 {
-extern u8 D_0033cc18[] asm("D_0033cc18");
+extern u8 kn_memory_allocator_vtable[] asm("kn_memory_allocator_vtable");
 void func_00106138(kn::MemoryAllocator* p) asm("func_00106138");
-void func_00106138(kn::MemoryAllocator* p) { p->vt = (kn::MemoryAllocatorVtbl*)D_0033cc18; }
+void func_00106138(kn::MemoryAllocator* p) { p->vt = (kn::MemoryAllocatorVtbl*)kn_memory_allocator_vtable; }
 }  // namespace n00106138
 
 // ---- 00106148 (gap: D1 destructor)
 namespace n00106148 {
-extern u8 D_0033cc18[] asm("D_0033cc18");
+extern u8 kn_memory_allocator_vtable[] asm("kn_memory_allocator_vtable");
 void func_00106148(kn::MemoryAllocator* p) asm("func_00106148");
-void func_00106148(kn::MemoryAllocator* p) { p->vt = (kn::MemoryAllocatorVtbl*)D_0033cc18; }
+void func_00106148(kn::MemoryAllocator* p) { p->vt = (kn::MemoryAllocatorVtbl*)kn_memory_allocator_vtable; }
 }  // namespace n00106148
 
 // ---- 00106158 (from src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00106158 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00106420");
-extern u8 D_0033cc18 asm("D_0033cc18");
+extern u8 kn_memory_allocator_vtable asm("kn_memory_allocator_vtable");
 u32 kn__MemoryAllocator__deletingDtor(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("kn__MemoryAllocator__deletingDtor");
 u32 kn__MemoryAllocator__deletingDtor(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = self, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
-    vtable = (u32)&D_0033cc18;
+    vtable = (u32)&kn_memory_allocator_vtable;
     ((kn::MemoryAllocator*)r4)->vt = (kn::MemoryAllocatorVtbl*)vtable;
     return ((u32(*)())func_00106420)();
 }
@@ -197,13 +197,13 @@ u32 func_00106350(Alloc* m) { return m->used; }
 
 // ---- 00106358 (from src/anon/auto80_199_queue.cpp)
 namespace n00106358 {
-extern u32 D_0033cc08 asm("D_0033cc08");
+extern u32 kn_memory_allocator_current asm("kn_memory_allocator_current");
 u32 func_00106178(u32 a0, u32 a1) asm("func_00106178");
 // Replaces the global memory allocator with a new one at `base`/`size`, destroying the
 // old one.
 u32 kn_memory_allocator_recreate_global(u32 base, u32 size) asm("kn_memory_allocator_recreate_global");
 u32 kn_memory_allocator_recreate_global(u32 base, u32 size) {
-    u32 old = D_0033cc08;
+    u32 old = kn_memory_allocator_current;
     u32 base_copy = base;
     u32 size_copy = size;
 
@@ -213,7 +213,7 @@ u32 kn_memory_allocator_recreate_global(u32 base, u32 size) {
     }
 
     u32 allocator = func_00106178(base_copy, size_copy);
-    D_0033cc08 = allocator;
+    kn_memory_allocator_current = allocator;
     return allocator;
 }
 }  // namespace n00106358

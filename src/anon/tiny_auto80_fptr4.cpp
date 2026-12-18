@@ -184,7 +184,7 @@ extern u8 std_exception_vtable;
 extern u8 D_0036dad0;
 extern u8 D_00374d80;
 extern u8 D_003754f0;
-extern u8 D_00375540;
+extern u8 worldmap_total_info_base_num_table;
 extern u8 D_00375818;
 extern u8 friend_table;
 extern u8 D_01d5ba20;

@@ -212,14 +212,14 @@ void func_00108990(void* self) {}
 
 // 00108998 (from src/anon/auto80_199_queue.cpp)
 namespace n00108998 {
-extern u8 D_003a8db0 asm("D_003a8db0");
+extern u8 kn_vu1_draw_default_env_packet asm("kn_vu1_draw_default_env_packet");
 void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 // Sends the default GS draw environment packet and stores its register values in the
 // draw context.
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) asm("kn__VU1DrawContext__setVU1DrawDefaultEnv");
 void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) {
     KnVU1DrawContext* s1 = (KnVU1DrawContext*)a0;
-    GsAdPair* s0 = (GsAdPair*)((s32)&D_003a8db0);  // 14-qword GS default-env packet
+    GsAdPair* s0 = (GsAdPair*)((s32)&kn_vu1_draw_default_env_packet);  // 14-qword GS default-env packet
 
     kn__Vif1__addGsDirectPacket((u32)s0, 14, 0x13000000);
 
@@ -235,14 +235,14 @@ void kn__VU1DrawContext__setVU1DrawDefaultEnv(u8* a0) {
 
 // 00108a10 (from src/anon/auto80_199_queue.cpp)
 namespace n00108a10 {
-extern u8 D_003a8cd0 asm("D_003a8cd0");
+extern u8 kn_system_default_env_packet asm("kn_system_default_env_packet");
 void kn__Vif1__addGsDirectPacket(u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 // Sends the default GS environment packet through VIF1 and remembers its FRAME, ZBUF,
 // TEST, ALPHA, FOGCOL and RGBAQ register values in the draw context.
 void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) asm("kn__VU1DrawContext__setSystemDefaultEnv");
 void kn__VU1DrawContext__setSystemDefaultEnv(u8* a0) {
     KnVU1DrawContext* s1 = (KnVU1DrawContext*)a0;
-    GsAdPair* s0 = (GsAdPair*)((s32)&D_003a8cd0);  // 14-qword GS default-env packet
+    GsAdPair* s0 = (GsAdPair*)((s32)&kn_system_default_env_packet);  // 14-qword GS default-env packet
 
     kn__Vif1__addGsDirectPacket((u32)s0, 14, 0x13000000);
 

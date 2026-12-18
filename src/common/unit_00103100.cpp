@@ -9,7 +9,7 @@ extern s32 menu_current_id asm("menu_current_id");
 extern u8 D_0032ba30 asm("D_0032ba30");
 extern void* menu_allocator asm("menu_allocator");
 struct MODE { u32 f0; u32 task; };
-extern MODE D_0032b9e8 asm("D_0032b9e8");
+extern MODE menu_mode asm("menu_mode");
 void pad_unlock_all(void) asm("pad_unlock_all");
 void func_00103748(void) asm("func_00103748");
 void MENU__CreateAllocator(s32, void*) asm("MENU__CreateAllocator");
@@ -34,7 +34,7 @@ void func_00103100(void)
     if (menu_allocator == 0) {
         MENU__CreateAllocator(0, 0);
     }
-    D_0032b9e8.task = func_001031b0();
+    menu_mode.task = func_001031b0();
     cur = menu_current_id;
     if ((u32)(cur - 100) >= 800) {
         Tz__CampMenu__Init(menu_lookup_table_id(cur));

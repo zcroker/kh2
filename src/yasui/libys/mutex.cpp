@@ -25,12 +25,12 @@ u32 MUTEX::is_lock(s32 index) {
 // Three global mutexes (0x351eb8, 0x351ec0, 0x351ec8). Their constructors run from this
 // file's static initialiser (0x1c8e00), called by _GLOBAL__I_D_00351eb8 (0x1c8e60, a .ctors entry).
 YS::MUTEX D_00351eb8;
-YS::MUTEX D_00351ec0;
-YS::MUTEX D_00351ec8;
+YS::MUTEX ys_mutex_1;
+YS::MUTEX ys_mutex_2;
 
 // Clears all three mutexes.
 void YS__MUTEX__Init(void) {
     D_00351eb8.clear();
-    D_00351ec0.clear();
-    D_00351ec8.clear();
+    ys_mutex_1.clear();
+    ys_mutex_2.clear();
 }

@@ -921,7 +921,7 @@ extern u8 D_0032fae4;
 extern u8 ys_worldflag_bits;
 extern u8 D_0033cae8;
 extern u8 region_product_codes;
-extern u8 D_0033cc18;
+extern u8 kn_memory_allocator_vtable;
 extern u8 D_00345f10;
 extern u8 kn_donald_vtable;
 extern u8 D_00346220;

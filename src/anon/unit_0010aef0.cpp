@@ -23,8 +23,8 @@
 namespace n0010aef0 {
 void kn_gsenv_init_packet_2(void*) asm("kn_gsenv_init_packet_2");
 void func_00108990(void*) asm("func_00108990");
-extern u8 D_003a8cd0[] asm("D_003a8cd0");
-extern u8 D_003a8db0[] asm("D_003a8db0");
+extern u8 kn_system_default_env_packet[] asm("kn_system_default_env_packet");
+extern u8 kn_vu1_draw_default_env_packet[] asm("kn_vu1_draw_default_env_packet");
 extern u8 kn_vu1draw_context[] asm("kn_vu1draw_context");
 extern u8 D_00325c00[] asm("D_00325c00"); extern u8 D_003273a0[] asm("D_003273a0"); extern u8 D_00327400[] asm("D_00327400"); extern u8 D_00329790[] asm("D_00329790");
 extern u8 D_00329800[] asm("D_00329800"); extern u8 D_00329b40[] asm("D_00329b40"); extern u8 D_00329b80[] asm("D_00329b80"); extern u8 D_0032a720[] asm("D_0032a720");
@@ -42,8 +42,8 @@ extern u64 D_003a8ed0[46] asm("D_003a8ed0");
 void unit_0010aef0__static_init_and_destroy(int a0, int a1) asm("_Z38unit_0010aef0__static_init_and_destroyii");
 void unit_0010aef0__static_init_and_destroy(int a0, int a1) asm("unit_0010aef0__static_init_and_destroy");
 void unit_0010aef0__static_init_and_destroy(int a0, int a1) {
-    if (a1 == 0xffff && a0 == 1) kn_gsenv_init_packet_2(D_003a8cd0);
-    if (a1 == 0xffff && a0 == 1) kn_gsenv_init_packet_2(D_003a8db0);
+    if (a1 == 0xffff && a0 == 1) kn_gsenv_init_packet_2(kn_system_default_env_packet);
+    if (a1 == 0xffff && a0 == 1) kn_gsenv_init_packet_2(kn_vu1_draw_default_env_packet);
     if (a1 == 0xffff && a0 == 1) D_003a8e90 = (u32)(D_003273a0 - D_00325c00) >> 4;
     if (a1 == 0xffff && a0 == 1) D_003a8e94 = (u32)(D_00329790 - D_00327400) >> 4;
     if (a1 == 0xffff && a0 == 1) D_003a8e98 = (u32)(D_00329b40 - D_00329800) >> 4;

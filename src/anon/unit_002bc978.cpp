@@ -369,7 +369,7 @@ void SE_BANK__setFieldMode(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002bce50 from src/anon/batch_w65.cpp
 namespace n002bce50 {
-extern u32 D_003616f8[] asm("D_003616f8");
+extern u32 se_bank_field_slots[] asm("se_bank_field_slots");
 void SOUND__destroySeBank(u32) asm("SOUND__destroySeBank");
 struct Ent12b { u32 a; s32 b; u32 c; };
 // Clears the field sound effect bank slots: resets the next free slot (30) and BG slot
@@ -381,7 +381,7 @@ void SE_BANK__clearField(u8* p) {
     ((SE_BANK*)p)->next_slot = 30;
     ((SE_BANK*)p)->bg_slot = 20;
     Ent12b* e = (Ent12b*)p;
-    u32* s = D_003616f8;
+    u32* s = se_bank_field_slots;
     s32 i;
     for (i = 26; i >= 0; i--) {
         e->a = *s;
@@ -402,11 +402,11 @@ void SE_BANK::setGumiMode() {
 
 // ---- 002bcee8 from src/anon/batch_w49.cpp
 namespace n002bcee8 {
-extern u32 D_00361768[] asm("D_00361768");
+extern u32 se_bank_gumi_slots[] asm("se_bank_gumi_slots");
 void SOUND__destroySeBank(u32) asm("SOUND__destroySeBank");
 void SE_BANK__clearGumi(u32* p) asm("SE_BANK__clearGumi");
 void SE_BANK__clearGumi(u32* p) {
-    u32* s = D_00361768;
+    u32* s = se_bank_gumi_slots;
     for (s32 i = 0; i < 27; i++) {
         p[0] = *s;
         p[1] = -1;
@@ -420,7 +420,7 @@ void SE_BANK__clearGumi(u32* p) {
 
 // ---- 002bcf58 from src/anon/auto200_999.cpp
 namespace n002bcf58 {
-extern u8 D_003616f8 asm("D_003616f8");
+extern u8 se_bank_field_slots asm("se_bank_field_slots");
 // Clears the object sound bank slots: sets the count to 30 and resets the 14 entries to
 // their default slots with no data.
 void SE_BANK__objectClear(u32 *a0) asm("_Z20SE_BANK__objectClearPj");
@@ -430,7 +430,7 @@ void SE_BANK__objectClear(u32 *a0) {
     a0[82] = thirty;
     s32 i = 13;
     a0 = (u32 *)((u8 *)a0 + 132);
-    u32 *base = (u32 *)&D_003616f8;
+    u32 *base = (u32 *)&se_bank_field_slots;
     u32 *src = (u32 *)((u8 *)base + 44);
     do {
         u32 v = src[0];
@@ -446,11 +446,11 @@ void SE_BANK__objectClear(u32 *a0) {
 
 // ---- 002bcfa0 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcfa0 {
-extern u8 D_003616f8 asm("D_003616f8");
+extern u8 se_bank_field_slots asm("se_bank_field_slots");
 void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
 void SE_BANK__objectDestroy() asm("_Z22SE_BANK__objectDestroyv");
 void SE_BANK__objectDestroy() {
-    u32* base = (u32*)&D_003616f8;
+    u32* base = (u32*)&se_bank_field_slots;
     u32* p = (u32*)((u8*)base + 44);
     s32 i = 13;
     do {
@@ -463,7 +463,7 @@ void SE_BANK__objectDestroy() {
 
 // ---- 002bcfe8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcfe8 {
-extern u8 D_003616f8 asm("D_003616f8");
+extern u8 se_bank_field_slots asm("se_bank_field_slots");
 // Clears the background sound bank slots: sets the count to 20 and resets the 2 entries
 // to their default slots with no data.
 void SE_BANK__backGroundClear(u32* a0) asm("_Z24SE_BANK__backGroundClearPj");
@@ -473,7 +473,7 @@ void SE_BANK__backGroundClear(u32* a0) {
     a0[83] = thirty;
     s32 i = 1;
     a0 = (u32*)((u8*)a0 + 300);
-    u32* base = (u32*)&D_003616f8;
+    u32* base = (u32*)&se_bank_field_slots;
     u32* src = (u32*)((u8*)base + 100);
     do {
         u32 v = src[0];
@@ -489,11 +489,11 @@ void SE_BANK__backGroundClear(u32* a0) {
 
 // ---- 002bd030 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd030 {
-extern u8 D_003616f8 asm("D_003616f8");
+extern u8 se_bank_field_slots asm("se_bank_field_slots");
 void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
 void SE_BANK__backGroundDestroy() asm("_Z26SE_BANK__backGroundDestroyv");
 void SE_BANK__backGroundDestroy() {
-    u32* base = (u32*)&D_003616f8;
+    u32* base = (u32*)&se_bank_field_slots;
     u32* p = (u32*)((u8*)base + 100);
     s32 i = 1;
 loop:
@@ -508,13 +508,13 @@ loop:
 
 // ---- 002bd078 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd078 {
-extern u8 D_003616f8 asm("D_003616f8");
+extern u8 se_bank_field_slots asm("se_bank_field_slots");
 // Clears the 5 footstep sound effect bank slots back to their default bank ids.
 void SE_BANK__footStepClear(u32* a0) asm("_Z22SE_BANK__footStepClearPj");
 void SE_BANK__footStepClear(u32* a0) {
     a0 = (u32*)((u8*)a0 + 24);
     u32 neg1 = 0xFFFFFFFF;
-    u32* base = (u32*)&D_003616f8;
+    u32* base = (u32*)&se_bank_field_slots;
     u32* src = (u32*)((u8*)base + 8);
     s32 i = 4;
     do {
@@ -531,11 +531,11 @@ void SE_BANK__footStepClear(u32* a0) {
 
 // ---- 002bd0b8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd0b8 {
-extern u8 D_003616f8 asm("D_003616f8");
+extern u8 se_bank_field_slots asm("se_bank_field_slots");
 void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
 void SE_BANK__footStepDestroy() asm("_Z24SE_BANK__footStepDestroyv");
 void SE_BANK__footStepDestroy() {
-    u32* base = (u32*)&D_003616f8;
+    u32* base = (u32*)&se_bank_field_slots;
     u32* p = (u32*)((u8*)base + 8);
     s32 i = 4;
 loop:
@@ -550,13 +550,13 @@ loop:
 
 // ---- 002bd100 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd100 {
-extern u8 D_003616f8 asm("D_003616f8");
+extern u8 se_bank_field_slots asm("se_bank_field_slots");
 // Clears the 4 weapon sound effect bank slots back to their default bank ids.
 void SE_BANK__weaponClear(u32* a0) asm("_Z20SE_BANK__weaponClearPj");
 void SE_BANK__weaponClear(u32* a0) {
     a0 = (u32*)((u8*)a0 + 84);
     u32 neg1 = 0xFFFFFFFF;
-    u32* base = (u32*)&D_003616f8;
+    u32* base = (u32*)&se_bank_field_slots;
     u32* src = (u32*)((u8*)base + 28);
     s32 i = 3;
     do {
@@ -573,11 +573,11 @@ void SE_BANK__weaponClear(u32* a0) {
 
 // ---- 002bd140 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd140 {
-extern u8 D_003616f8 asm("D_003616f8");
+extern u8 se_bank_field_slots asm("se_bank_field_slots");
 void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
 void SE_BANK__weaponDestroy() asm("_Z22SE_BANK__weaponDestroyv");
 void SE_BANK__weaponDestroy() {
-    u32* base = (u32*)&D_003616f8;
+    u32* base = (u32*)&se_bank_field_slots;
     u32* p = (u32*)((u8*)base + 28);
     s32 i = 3;
 loop:
@@ -604,15 +604,15 @@ void se_bank_clear_slot(u32 a, u32 b) {
 
 // ---- 002bd1c0 from src/anon/batch_w25.cpp
 namespace n002bd1c0 {
-extern u32 D_003616f8[] asm("D_003616f8");
+extern u32 se_bank_field_slots[] asm("se_bank_field_slots");
 void ssl_clear_bank(u32, u32) asm("ssl_clear_bank");
 void func_002b6ab8(void) asm("func_002b6ab8");
 void se_bank_clear_slots_11_to_24(void) asm("se_bank_clear_slots_11_to_24");
 void se_bank_clear_slots_11_to_24(void) {
     s32 i;
     for (i = 11; i < 25; i++) {
-        ssl_clear_bank(2, D_003616f8[i]);
-        ssl_clear_bank(0, D_003616f8[i]);
+        ssl_clear_bank(2, se_bank_field_slots[i]);
+        ssl_clear_bank(0, se_bank_field_slots[i]);
     }
     func_002b6ab8();
 }

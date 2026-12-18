@@ -38,7 +38,7 @@ typedef void (*Fn_002f07c8)(u32);
 // ---- Namespace declarations ----
 
 namespace worldmap { namespace Gumi { u32 getCourse(); } }
-extern u8 D_0032d7c0;
+extern u8 progress_world_flag_bits;
 extern u8 D_001b8520;
 namespace YS {
 extern u8 D_0035dadc;
@@ -58,9 +58,9 @@ extern u8 yi_mcard_cmd_type;
 extern u8 yi_mcard_command_table;
 extern u8 D_00351604;
 extern u8 D_00351608;
-extern u8 D_00351ec0;
+extern u8 ys_mutex_1;
 extern u8 D_00351eb8;
-extern u8 D_00351ec8;
+extern u8 ys_mutex_2;
     namespace SELECTOR { void ResetPauseMode(s32); }
     namespace EVENT { void ControlOn(); void ControlOff(); }
 }
@@ -103,7 +103,7 @@ extern "C" u32 func_002595e8(...);
 
 // ---- Non-function global symbols used as data/function-pointer values ----
 
-extern u8 D_003616f8;
+extern u8 se_bank_field_slots;
 extern u32 D_003617e0;
 extern u32 D_003617e4;
 extern u8  D_003617e8;
@@ -4621,7 +4621,7 @@ extern u8 title_mode;
 
 extern "C" u32 memset(...);
 extern u8 D_0032b9d0;
-extern u8 D_0032b9d8;
+extern u8 title_flags;
 
 
 extern u8 title_allocator;
@@ -12375,14 +12375,14 @@ void duplicate_unplaced_001c6c60(u8* a0) {
 // 0x1c7ea8: moved to src/anon/unit_001c7bc8.cpp
 
 void duplicate_unplaced_001c8710() {
-    func_001c8d80(((u8*)&D_00351ec0), 3);
+    func_001c8d80(((u8*)&ys_mutex_1), 3);
     func_0014c9d8(16);
     YS__MISSION__set_flags528(1);
     YS__OBJ__StopAllByType(2, 0xFFF7FFDC);
 }
 
 void duplicate_unplaced_001c8750() {
-    func_001c8d98(((u8*)&D_00351ec0), 3);
+    func_001c8d98(((u8*)&ys_mutex_1), 3);
     func_0014c9f0(16);
     YS__MISSION__clear_flags528(1);
     YS__OBJ__StopEndAll(2);
@@ -12394,8 +12394,8 @@ void duplicate_unplaced_001c8750() {
 
 void duplicate_unplaced_001c8de0() {
     *(u32*)&D_00351eb8 = 0;
-    *(u32*)&D_00351ec0 = 0;
-    *(u32*)&D_00351ec8 = 0;
+    *(u32*)&ys_mutex_1 = 0;
+    *(u32*)&ys_mutex_2 = 0;
 }
 
 void YS__DARKNESS__Init();  // 0x001c8e90: definition moved into src/anon/unit_001c8e80.cpp

@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 // One 12-byte row of the SE_BANK slot table (27 rows, filled from the slot lists
-// D_003616f8 / D_00361768 by SE_BANK__clearField / SE_BANK__clearGumi).
+// se_bank_field_slots / se_bank_gumi_slots by SE_BANK__clearField / SE_BANK__clearGumi).
 struct SeBankEntry {
     s32 slot;     // 0x0 slot number (matched by find_entry12_set_field, se_bank_reset_entry)
     s32 data_id;  // 0x4 id of the bank data in the slot, -1 when empty

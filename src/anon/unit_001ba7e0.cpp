@@ -29,10 +29,10 @@ void sprintf(u8*, const char*, u32, u32);
 void func_00170518(u8*, s32, s32);
 u32 YS__MISSION__OptionInit(u32);
 extern u8 ys_mission2d_vtable[];
-extern u8 D_003525a8[];
-extern u8 D_00352588[];
+extern u8 ys_mission_timer_vtable[];
+extern u8 ys_mission_count_vtable[];
 extern u8 ys_mission_gauge_vtable[];
-extern u8 D_00352858[];
+extern u8 ys_mission_watch_vtable[];
 extern char str_msn_bar_fmt[];
 extern u32 region_data_language[];
 }
@@ -136,10 +136,10 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
         func_00320400(o->body);
         YS__MISSION2D__init((u8*)o, -1);
     }
-    *(u32*)&self->objA.vt = (u32)D_003525a8;
+    *(u32*)&self->objA.vt = (u32)ys_mission_timer_vtable;
     for (i = 2, p = self->objB[0]; i != -1; i--, p += 56) {
         ObjBase_ctor((ObjBase*)p);
-        *(u32*)p = (u32)D_00352588;
+        *(u32*)p = (u32)ys_mission_count_vtable;
         ((YsMissionCount*)p)->field_30 = 0;
     }
     {
@@ -153,7 +153,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
     }
     p = self->objD;
     ObjBase_ctor((ObjBase*)p);
-    *(u32*)self->objD = (u32)D_00352858;
+    *(u32*)self->objD = (u32)ys_mission_watch_vtable;
     p = self->objE;
     obj_ctor_3525c8(p);
     self->f2c8 = 0;
@@ -195,10 +195,10 @@ extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2
         func_00320400(o->body);
         YS__MISSION2D__init((u8*)o, -1);
     }
-    *(u32*)&self->objA.vt = (u32)D_003525a8;
+    *(u32*)&self->objA.vt = (u32)ys_mission_timer_vtable;
     for (i = 2, p = self->objB[0]; i != -1; i--, p += 56) {
         ObjBase_ctor((ObjBase*)p);
-        *(u32*)p = (u32)D_00352588;
+        *(u32*)p = (u32)ys_mission_count_vtable;
         ((YsMissionCount*)p)->field_30 = 0;
     }
     {
@@ -212,7 +212,7 @@ extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2
     }
     p = self->objD;
     ObjBase_ctor((ObjBase*)p);
-    *(u32*)self->objD = (u32)D_00352858;
+    *(u32*)self->objD = (u32)ys_mission_watch_vtable;
     p = self->objE;
     obj_ctor_3525c8(p);
     self->f2c8 = 0;

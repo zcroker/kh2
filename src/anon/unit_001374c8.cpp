@@ -455,7 +455,7 @@ void dk__TREASURE_BOX_INFO__ctor(void*) asm("dk__TREASURE_BOX_INFO__ctor");
 void func_00239700(void*) asm("func_00239700");
 void dk__TREASURE_INFO__create(void*) asm("dk__TREASURE_INFO__create");
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
-extern u32 D_00347d70[] asm("D_00347d70");
+extern u32 dk_treasure_info_vtable[] asm("dk_treasure_info_vtable");
 extern u32 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u32 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u32 dk_treasure_prize_info_vtable[] asm("dk_treasure_prize_info_vtable");
@@ -468,7 +468,7 @@ void dk_treasure_info_create_manager(void) {
     void** a = *(void***)(dk_obj2d_heap + 20);
     u8* p = (*(AllocFn*)*a)(a, 18320, 0);
     ((TreasureInfoMgr*)p)->field_c = 0;
-    ((TreasureInfoMgr*)p)->vtable = D_00347d70;
+    ((TreasureInfoMgr*)p)->vtable = dk_treasure_info_vtable;
     u32* r = (u32*)&((TreasureInfoMgr*)p)->field_30;
     zero_one_word(&((TreasureInfoMgr*)p)->field_20);
     u8* q = (u8*)((TreasureInfoMgr*)p)->box_infos;

@@ -33,7 +33,7 @@ extern u8* D_01d49324;
 extern YsMission ys_mission_work;    // the mission object
 extern YsPartyObj* ys_player;
 extern u32 ys_status_flags;
-extern u8 D_00351ec8;
+extern u8 ys_mutex_2;
 u32 YS__MISSION__MISSION(YsMission*, s32, const char*);
 void YS__MISSION__activate(YsMission*);
 void func_001bb020(YsMission*);
@@ -319,7 +319,7 @@ void func_001bb8f0() {
     func_001d6c88();
     func_001bbac0();
     func_002bc798();
-    return func_001c8d98((u32)&D_00351ec8, 0);
+    return func_001c8d98((u32)&ys_mutex_2, 0);
 }
 
 void YS__MISSION__ShowInformation(s32 n) {

@@ -87,8 +87,8 @@ extern u8 dk_sprite_vtable[];
 s32 D_0035dfb0[14] = { 0x96, 0x97, 0x98, 0x99, 0x9a, 0x9b, 0x9c, 0x9d, 0x9e, 0x9f, 0xa0, 0x94, 0x95, 0 };
 s32 D_0035dfe8[13] = { 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 0xa7, 0xa8, 0xa9, 0xaa, 0xab, 0xac, 0x91, 0x92 };
 s32 D_0035e01c[1] __attribute__((aligned(4))) = { 30000 };
-extern u8 D_0035e028[];
-extern u8 D_0035e050[];
+extern u8 sa_musical_gauge4_vtable[];
+extern u8 sa_musical_gauge3_vtable[];
 
 static inline u8* alloc(s32 n) {
     void* a = (void*)((Obj2DManager*)dk_obj2d_heap)->allocator;
@@ -179,7 +179,7 @@ void sa__MUSICAL_GAUGE4__init(void) {
     W78Alloc* a = (W78Alloc*)((Obj2DManager*)dk_obj2d_heap)->allocator;
     u8* v = a->vt[0](a, 1248, 0);
     ((Obj2DData*)v)->flags = 0;
-    *(u8**)v = D_0035e028;
+    *(u8**)v = sa_musical_gauge4_vtable;
     W78Item* it = (W78Item*)(v + 24);
     s32 i = 2;
     do {
@@ -289,7 +289,7 @@ void sa__MUSICAL_GAUGE3__init(void) {
     u8* e;
     s32 i;
     ((Obj2DData*)v)->flags = 0;
-    *(u32*)v = (u32)D_0035e050;
+    *(u32*)v = (u32)sa_musical_gauge3_vtable;
     e = v + 24;
     for (i = 2; i != -1; i--) {
         *(u32*)e = (u32)dk_obj2d_vtable;

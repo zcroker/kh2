@@ -188,10 +188,10 @@ u32 pause_get_bg_layout(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00258af0 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258af0
-extern s16 D_0035f06e asm("D_0035f06e");  // pause next-menu id (u16 at D_0035f068 + 6)
+extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");  // pause next-menu id (u16 at D_0035f068 + 6)
 /*TARGET 00258af0*/
 void Pause::SetNextMenu(s32 nextMenu) {
-    D_0035f06e = (u16)nextMenu;
+    tz_pause_next_menu_id = (u16)nextMenu;
 }
 }  // Tz
 

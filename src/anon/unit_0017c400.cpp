@@ -631,8 +631,8 @@ struct Vec4 {
 } __attribute__((aligned(16)));
 struct Ctl0 { void* p; u32 f4; u8 f8; u8 pad[11]; u32 f20; u32 f24; u32 f28; u32 f32; u32 f36; u32 f40; };
 struct Ctl1 { u16 a; u16 b; u16 c; };
-extern Ctl0 D_0032b9e8 asm("D_0032b9e8");
-extern u8 D_0032b930[] asm("D_0032b930");
+extern Ctl0 menu_mode asm("menu_mode");
+extern u8 proc_vtable[] asm("proc_vtable");
 extern Ctl1 D_0032ba3c asm("D_0032ba3c");
 void menu_static_init_destruct(u32, u32, u32, u32) asm("_Z25menu_static_init_destructjjjj");
 void YS__PRIZE__aladdin_drain_all(void) asm("_Z28YS__PRIZE__aladdin_drain_allv");

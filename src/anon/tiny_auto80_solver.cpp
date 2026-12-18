@@ -1008,7 +1008,7 @@ extern u8 D_00197cf0;
 extern u8 D_001ba6b0;
 extern u8 title_mode;
 extern u8 D_0032b9d0;
-extern u32 D_0032b9d8;
+extern u32 title_flags;
 extern u8 gumi_battle_mode;
 extern u8 gumimenu_mode;
 extern u8 D_0032bb28;
@@ -1073,7 +1073,7 @@ extern u8 D_0032fae4;
 extern u8 ys_worldflag_bits;
 extern u8 D_0033cae8;
 extern u8 region_product_codes;
-extern u8 D_0033cc18;
+extern u8 kn_memory_allocator_vtable;
 extern u8 D_00340000;
 extern u8 kn_friend_personality_vtable;
 extern u8 D_00345f10;
@@ -1494,7 +1494,7 @@ u32 duplicate_unplaced_00105f98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001060b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0033cc18;
+    r15 = (u32)&kn_memory_allocator_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     *(volatile u32*)((u32)r4 + (s32)(8)) = r6;
     *(volatile u32*)((u32)r4 + (s32)(4)) = r5;
@@ -1503,7 +1503,7 @@ u32 duplicate_unplaced_001060b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001060e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0033cc18;
+    r15 = (u32)&kn_memory_allocator_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     *(volatile u32*)((u32)r4 + (s32)(8)) = r6;
     *(volatile u32*)((u32)r4 + (s32)(4)) = r5;

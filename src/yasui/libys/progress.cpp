@@ -23,7 +23,7 @@
 // ---- .data (0x34ec68)
 extern "C" {
 void* ys_progress_filename = (void*)"00progress.bin";
-u32 D_0034ec70[19] = { 0 };
+u32 progress_world_flag_scripts[19] = { 0 };
 }
 
 // ---- .rodata: chunk ids in 00progress.bin
@@ -40,7 +40,7 @@ extern const s8 str_tag_wmky[8] = "wmky";
 namespace g0 {
 struct Res { u32 f0; u32 f4; u32 data; };
 extern void* ys_progress_filename asm("ys_progress_filename");
-extern u32 D_0034ec70[19] asm("D_0034ec70");
+extern u32 progress_world_flag_scripts[19] asm("progress_world_flag_scripts");
 extern s8 str_tag_dsa[8] asm("str_tag_dsa");
 extern s8 str_tag_wldf[8] asm("str_tag_wldf");
 extern s8 str_tag_epsd[8] asm("str_tag_epsd");
@@ -69,8 +69,8 @@ void YS__PROGRESS__Read(void)
     s32 i;
     for (i = 0; i < 19; i++) {
         Res* entry = bar_find_nth(bar, 2, i);  // entry_array_find_nth
-        if (!entry) D_0034ec70[i] = 0;
-        else D_0034ec70[i] = entry->data;
+        if (!entry) progress_world_flag_scripts[i] = 0;
+        else progress_world_flag_scripts[i] = entry->data;
     }
     worldpoint_set_table(bar_find_named(bar, 2, TAG(str_tag_dsa), 0)->data);
     progress_table_set_wldf(bar_find_named(bar, 2, TAG(str_tag_wldf), 0)->data);
@@ -100,8 +100,8 @@ struct W3721WorldEnt {
     u16 v[3];
 };
 
-extern u32 D_0032d7c0[][8] asm("D_0032d7c0");          // progress flag bits, 32 bytes per world
-extern W3721FlagTbl* D_0034ec70[] asm("D_0034ec70");   // per-world flag script tables
+extern u32 progress_world_flag_bits[][8] asm("progress_world_flag_bits");          // progress flag bits, 32 bytes per world
+extern W3721FlagTbl* progress_world_flag_scripts[] asm("progress_world_flag_scripts");   // per-world flag script tables
 extern W3721WorldEnt D_0032bb40[][64] asm("D_0032bb40");
 
 s32 W3721_CheckFlag(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
@@ -131,10 +131,10 @@ void YS__WORLDPOINT__ProgressCallback(s32) asm("YS__WORLDPOINT__ProgressCallback
 void W3721_SetFlag(s32 flag) {
     s32 world = flag >> 10;
     u32 bit = flag & 0x3ff;
-    u32* row = D_0032d7c0[world];
+    u32* row = progress_world_flag_bits[world];
     u32* p = &row[bit >> 5];
     *p = *p | (1 << (flag & 0x1f));
-    W3721FlagTbl* tbl = D_0034ec70[world];
+    W3721FlagTbl* tbl = progress_world_flag_scripts[world];
     W3721FlagCmd* c = (W3721FlagCmd*)((u8*)tbl + tbl->off[bit]);
     while (c->op) {
         u16* a = c->arg;
@@ -209,12 +209,12 @@ extern "C" const E1815d0 D_0036c668[5] = {
 
 // 1814b8: clear a flag
 namespace g2 {
-extern u32 D_0032d7c0[][8] asm("D_0032d7c0");
+extern u32 progress_world_flag_bits[][8] asm("progress_world_flag_bits");
 
 // Clears flag bit `id` (1024 bits per row).
 void progress_clear_flag(s32 id) asm("progress_clear_flag");
 void progress_clear_flag(s32 id) {
-    u32* word = (u32*)((u8*)D_0032d7c0 + (id >> 10) * 32);
+    u32* word = (u32*)((u8*)progress_world_flag_bits + (id >> 10) * 32);
     id &= 0x3ff;
     word += (u32)id >> 5;
     *word &= ~(1 << (id & 31));
@@ -223,14 +223,14 @@ void progress_clear_flag(s32 id) {
 
 // 181500 YS::PROGRESS::CheckFlag
 namespace g3 {
-extern u32 D_0032d7c0[][8] asm("D_0032d7c0");
+extern u32 progress_world_flag_bits[][8] asm("progress_world_flag_bits");
 
 // Story progress flag test (0xffff = none).
 u32 progress_CheckFlag(s32 flag) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 u32 progress_CheckFlag(s32 flag) {
     u32 is_set = 0;
     if (flag != 0xffff) {
-        u32* row = D_0032d7c0[flag >> 10];
+        u32* row = progress_world_flag_bits[flag >> 10];
         flag &= 0x3ff;
         is_set = (row[(u32)flag >> 5] & (1 << (flag & 31))) != 0;
     }

@@ -889,7 +889,7 @@ typedef TASK Tmr;
 typedef YsGameOver Mgr;
 extern Mgr* ys_gameover_instance asm("ys_gameover_instance");
 extern u32 ys_status_flags asm("ys_status_flags");
-extern u8 D_00351ec8[] asm("D_00351ec8");
+extern u8 ys_mutex_2[] asm("ys_mutex_2");
 s32 mission_info_flag_bit9(void) asm("mission_info_flag_bit9");
 void YS__GAMEOVER__check_mickey(Mgr*) asm("YS__GAMEOVER__check_mickey");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
@@ -930,7 +930,7 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
     }
     ys_status_flags |= 2;
     if (m->mode != 2) {
-        func_001c8d80(D_00351ec8, 1);
+        func_001c8d80(ys_mutex_2, 1);
         YS__GAMEOVER__setup(m);
     }
     dk__BGM__GameOver();
@@ -981,7 +981,7 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
     }
     ys_status_flags |= 2;
     if (m->mode != 2) {
-        func_001c8d80(D_00351ec8, 1);
+        func_001c8d80(ys_mutex_2, 1);
         YS__GAMEOVER__setup(m);
     }
     dk__BGM__GameOver();
@@ -1111,7 +1111,7 @@ void func_001af190(YsGameOver* gameOverAddr) {
 
     u32 mode = (u32)gameOver->mode;
     if (mode != 2) {
-        func_001c8d98((u32)&D_00351ec8, 1);
+        func_001c8d98((u32)&ys_mutex_2, 1);
     }
 
     func_001384a0(2);
@@ -1135,7 +1135,7 @@ void func_001af210(u32 gameOverAddr) {
 
     u32 mode = (u32)gameOver->mode;
     if (mode != 2) {
-        func_001c8d98((u32)&D_00351ec8, 1);
+        func_001c8d98((u32)&ys_mutex_2, 1);
     }
 
     func_001384a0(2);
@@ -1230,7 +1230,7 @@ struct W2024d_St { s32 mode; s32 f4; s32 step; u8 flag; u8 pad[3]; s32 f10; u8 f
 struct W2024d_Pl { u8 pad[0xfc]; s32 fc; };
 extern s32 ys_player asm("ys_player");
 extern u8 D_00351eb8[] asm("D_00351eb8");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 void func_002bc788(void) asm("func_002bc788");
 s32 func_00197920(void) asm("func_00197920");
 W2024d_Pl* func_0014ac08(void) asm("func_0014ac08");
@@ -1285,7 +1285,7 @@ s32 YS__GAMEOVER__exec(W2024d_St* self) {
         break;
     case 4:
         if (YS__MUTEX__is_lock(D_00351eb8, 0) != 0) break;
-        if (YS__MUTEX__is_lock(D_00351ec0, 0) != 0) break;
+        if (YS__MUTEX__is_lock(ys_mutex_1, 0) != 0) break;
         if (YS__CACHE_BUFF__IsFlushing() != 0) break;
         func_001c8d80(D_00351eb8, 0);
         if (self->flag) {

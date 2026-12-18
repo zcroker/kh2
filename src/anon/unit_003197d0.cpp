@@ -1043,7 +1043,7 @@ struct ALV31a6d0 { void* f0; void (*free)(AL31a6d0*, void*); };
 struct AL31a6d0 { ALV31a6d0* vt; };
 union G31a6d0 { u8* p; u32 u; };
 extern G31a6d0 D_00347f80_31a6d0 asm("dk_obj2d_heap");
-extern u8 D_00347d70_31a6d0[] asm("D_00347d70");
+extern u8 D_00347d70_31a6d0[] asm("dk_treasure_info_vtable");
 extern u8 D_00347f98_31a6d0[] asm("dk_obj2d_vtable");
 /*TARGET 0031a6d0*/
 void dk__TREASURE_INFO__dtor_delete(O31a6d0* o) asm("dk__TREASURE_INFO__dtor_delete");
@@ -1061,7 +1061,7 @@ void dk__TREASURE_INFO__dtor_delete(O31a6d0* o)
 // 0031a790 (was src/anon/batch_w230.cpp)
 namespace n0031a790 {
 /* 0031a790 */
-extern char D_00347d70[] asm("D_00347d70");
+extern char dk_treasure_info_vtable[] asm("dk_treasure_info_vtable");
 extern char dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void dk__TREASURE_PRIZE_INFO__dtor(void*) asm("dk__TREASURE_PRIZE_INFO__dtor");
 void dk__TREASURE_BOX_INFO__dtor(void*) asm("dk__TREASURE_BOX_INFO__dtor");
@@ -1070,7 +1070,7 @@ void dk__TREASURE_BOX_INFO__dtor(void*) asm("dk__TREASURE_BOX_INFO__dtor");
 /*TARGET 0031a790*/
 void dk__TREASURE_INFO__dtor(char* t) asm("dk__TREASURE_INFO__dtor");
 void dk__TREASURE_INFO__dtor(char* t) {
-  *(char**)t = D_00347d70;
+  *(char**)t = dk_treasure_info_vtable;
   if ((u32)(t + 10692) != 0xfffffff8u) {
     char* elem = t + 18316;
     char* first = t + 10700;

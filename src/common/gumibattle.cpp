@@ -17,7 +17,7 @@
 struct TASK;
 
 // The gumi battle mode object (0x32ba48). Its vtable is TASK's (0x32b930).
-extern u32 D_0032b930;
+extern u32 proc_vtable;
 struct GumiBattleMode {
     u32 vt;          // 0
     u32 f4;          // 4
@@ -30,7 +30,7 @@ struct GumiBattleMode {
     GumiBattleMode() {
         f4 = 0; f1c = 0; setup = 0; ensure = 0;
         f28 = 0x4000; f8 = 71; f18 = 0x29810; f14 = 1;
-        vt = (u32)&D_0032b930;
+        vt = (u32)&proc_vtable;
     }
 };
 

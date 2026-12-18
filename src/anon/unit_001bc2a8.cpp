@@ -48,7 +48,7 @@ struct BtlCmd {
     u8 pad1d[0x2e - 0x1d];
     u8 f2e;                        
 };
-extern u8 D_00351ec0 asm("D_00351ec0");
+extern u8 ys_mutex_1 asm("ys_mutex_1");
 s32 YS__SHEET__is_mpdrive(BtlStatus*) asm("YS__SHEET__is_mpdrive");
 s32 func_001a6598(s16) asm("func_001a6598");
 s32 func_001b58a8(void) asm("func_001b58a8");
@@ -97,7 +97,7 @@ s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) {
         r = YS__SACRIFICE__can_end_all() ? 0 : 5;
     case 0x37:
     case 0x7f:
-        if (YS__MUTEX__is_lock(&D_00351ec0, 0)) r = 5;
+        if (YS__MUTEX__is_lock(&ys_mutex_1, 0)) r = 5;
         break;
     case 0x48:
         r = mission_info_flag_bit14() ? 5 : 0;

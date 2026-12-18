@@ -23,7 +23,7 @@ struct Allocator {
 };
 
 // The title mode object (0x32b9a0). Its vtable is TASK's (0x32b930).
-extern u32 D_0032b930;
+extern u32 proc_vtable;
 struct TitleMode {
     u32 vt;          // 0
     u32 manager;     // 4 (TASK_MANAGER*)
@@ -36,7 +36,7 @@ struct TitleMode {
     TitleMode() {
         manager = 0; f1c = 0; setup = 0; ensure = 0;
         f28 = 0x1000; f8 = 84; f18 = 0x1fbd0; f14 = 1;
-        vt = (u32)&D_0032b930;
+        vt = (u32)&proc_vtable;
     }
 };
 
@@ -55,7 +55,7 @@ union TitleFlags {
         u32 bit3 : 1;
     } b;
 };
-TitleFlags D_0032b9d8 __attribute__((aligned(4))) = {1};  // title flags
+TitleFlags title_flags __attribute__((aligned(4))) = {1};  // title flags
 s8 D_0032b9dc = 0;
 
 extern "C" {
@@ -110,10 +110,10 @@ void TITLE__Init(void) {
 }
 
 void TITLE__BootInit(void) {
-    D_0032b9d8.w |= 1;
-    D_0032b9d8.w &= ~4;
-    D_0032b9d8.w &= ~8;
-    D_0032b9d8.w &= ~16;
+    title_flags.w |= 1;
+    title_flags.w &= ~4;
+    title_flags.w &= ~8;
+    title_flags.w &= ~16;
     memset(&D_0032b9d0, 0, sizeof(D_0032b9d0));
 }
 
@@ -135,16 +135,16 @@ u32 TITLE__CreateThread(s32 flags, s32 priority, void* fn, u32 stack_size) {
     return TASK_MANAGER__create_thread(title_mode.manager, flags, priority, fn, stack_size);
 }
 
-u32 title_get_flag_bit0(void) { return D_0032b9d8.w & 1; }
-void title_clear_flag_bit0(void) { D_0032b9d8.w &= ~1; }
+u32 title_get_flag_bit0(void) { return title_flags.w & 1; }
+void title_clear_flag_bit0(void) { title_flags.w &= ~1; }
 s32 func_00102f98(void) { return 1; }
 s32 title_has_b9dc(void) { return D_0032b9dc != 0; }
 void func_00102fb0(TitleSave* p) { D_0032b9d0 = *p; }
 void func_00102fd0(TitleSave* p) { *p = D_0032b9d0; }
-void TITLE__SetFindClearKH2(u8 on) { D_0032b9d8.b.bit2 = on != 0; }
-void func_00103018(u8 on) { D_0032b9d8.b.bit3 = on != 0; }
-u32 func_00103040(void) { return (D_0032b9d8.w >> 2) & 1; }
-u32 func_00103058(void) { return (D_0032b9d8.w >> 3) & 1; }
+void TITLE__SetFindClearKH2(u8 on) { title_flags.b.bit2 = on != 0; }
+void func_00103018(u8 on) { title_flags.b.bit3 = on != 0; }
+u32 func_00103040(void) { return (title_flags.w >> 2) & 1; }
+u32 func_00103058(void) { return (title_flags.w >> 3) & 1; }
 
 }
 

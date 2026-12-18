@@ -69,7 +69,7 @@ u32 list_unlink_off80(u32, u32, u32, u32);
 extern u8 D_0032ba38;
 extern u8 area_current;
 extern u8 saveram_battle;
-extern u8 D_0033cc18;
+extern u8 kn_memory_allocator_vtable;
 extern u8 kn_camera_vtable;
 extern u8 D_00340f30;
 extern u8 kn_friend_personality_vtable;

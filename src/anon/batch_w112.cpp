@@ -234,7 +234,7 @@ extern void* sa_event_read_wk;
 extern E52* sa_event_effect_wk;
 extern E64* sa_event_motion_ctrl_wk;
 extern void* sa_event_entry_pool;
-extern E112* D_0035dd00;
+extern E112* sa_event_idx_data;
 extern void* sa_event_heap_buf;
 }
 extern "C" {

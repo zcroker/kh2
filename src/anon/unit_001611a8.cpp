@@ -19,7 +19,7 @@ struct BgList { void* head; void* tail; BgList() { tail = 0; head = 0; } };
 static s32 dk_bgobj_task_manager asm("dk_bgobj_task_manager");     // the draw task group
 static BgList dk_bgobj_list asm("dk_bgobj_list");  // all objects (link at +128)
 static BgList dk_bgobj_draw_list asm("dk_bgobj_draw_list");  // the draw list (link at +132)
-static BgList D_004f3b48 asm("D_004f3b48");  // objects to destroy (link at +128)
+static BgList dk_bgobj_destroy_list asm("dk_bgobj_destroy_list");  // objects to destroy (link at +128)
 extern u8 D_0034c740 asm("D_0034c740");
 
 // ---- 001610c0 gap: re-light every object flagged 2 (light colour at its position, alpha 128)

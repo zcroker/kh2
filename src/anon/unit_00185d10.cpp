@@ -1744,7 +1744,7 @@ namespace src37 {
 s32 _ZN2YS4STOP7is_starEv(u8*) asm("_ZN2YS4STOP7is_starEv");
 s32 _ZN4AREA13IsMapJumpExecEv(void) asm("_ZN4AREA13IsMapJumpExecEv");
 s32 _Z18YS__MUTEX__is_lockjjjj(u8*, u32) asm("_Z18YS__MUTEX__is_lockjjjj");
-extern u8 D_00351ec8[] asm("D_00351ec8");
+extern u8 ys_mutex_2[] asm("ys_mutex_2");
 
 
 static inline bool Bit187920(u32 x, u32 m) { return (x & m) != 0; }
@@ -1757,7 +1757,7 @@ s32 YS__BTLOBJ___OVR_is_star(u8* p) {
     s32 r = 0;
     if (Bit187920(YS_BTL(p)->flags_108, 0x100) || Bit187920(YS_BTL(p)->flags_160, 0x400000) || _ZN2YS4STOP7is_starEv(YS_BTL(p)->stop) ||
         Bit187920(YS_BTL(p)->flags_108, 0x10000000) || Bit187920(YS_BTL(p)->flags_108, 0x80000) || Bit187920(YS_BTL(p)->flags_7f8, 0x10) ||
-        Bit187920(YS_BTL(p)->flags_7f8, 0x200) || _ZN4AREA13IsMapJumpExecEv() || _Z18YS__MUTEX__is_lockjjjj(D_00351ec8, 0))
+        Bit187920(YS_BTL(p)->flags_7f8, 0x200) || _ZN4AREA13IsMapJumpExecEv() || _Z18YS__MUTEX__is_lockjjjj(ys_mutex_2, 0))
         r = 1;
     return r;
 }

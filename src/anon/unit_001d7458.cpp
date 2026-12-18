@@ -1822,21 +1822,21 @@ u8 counter_inc_cap99(R3* a, u32 b, u32 c, u32) {
 // 001d96c0 (from src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n001d96c0 {
 u32 counter_inc_cap99(u32, u32, u32, u32) asm("counter_inc_cap99");
-extern u32 D_0036e640 asm("D_0036e640");  // pointer to the battle report counters (save_data + 0x3fc4)
+extern u32 ys_battle_report_counters_ptr asm("ys_battle_report_counters_ptr");  // pointer to the battle report counters (save_data + 0x3fc4)
 u32 battle_report_counter_inc(u32 a0, u32 a1, u32 a2, u32 a3) asm("battle_report_counter_inc");
 u32 battle_report_counter_inc(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return counter_inc_cap99(D_0036e640, a0, a1, a3);
+    return counter_inc_cap99(ys_battle_report_counters_ptr, a0, a1, a3);
 }
 } // n001d96c0
 
 // 001d96e8 (from src/anon/tiny_leaf.cpp)
 namespace n001d96e8 {
 u32 battle_report_counter_get(u32 a0, u32 a1, u32 a2, u32 a3) asm("battle_report_counter_get");
-extern u32 D_0036e640 asm("D_0036e640");
+extern u32 ys_battle_report_counters_ptr asm("ys_battle_report_counters_ptr");
 u32 battle_report_counter_get(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
     r15 = (u32)(r4 << 1);
-    r13 = D_0036e640;
+    r13 = ys_battle_report_counters_ptr;
     r15 = (u32)(r15 + r4);
     r15 = (u32)(r15 + r13);
     r15 = (u32)(r15 + r5);

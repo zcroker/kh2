@@ -810,7 +810,7 @@ extern u8* ys_pref_player;
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0016bd60(u8*, s32);
 // 002f04e0: moved to src/anon/unit_002efd68.cpp
-extern u8 D_00347d70[];
+extern u8 dk_treasure_info_vtable[];
 extern u8 dk_obj2d_vtable[];
 void dk__TREASURE_PRIZE_INFO__dtor(u8*);
 void dk__TREASURE_BOX_INFO__dtor(u8*);

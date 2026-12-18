@@ -55,7 +55,7 @@ extern void* jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern Ob* jiminy_light_cur asm("jiminy_light_cur");
 extern u8* jiminy_seq_tbl asm("jiminy_seq_tbl");
 extern u8 D_0035f220 asm("D_0035f220");
-extern u8 D_0035f221 asm("D_0035f221");
+extern u8 jiminy_menu_hide_light_cursor asm("jiminy_menu_hide_light_cursor");
 extern T32* D_0035f224 asm("D_0035f224");
 extern s8 D_0035f228 asm("D_0035f228");
 extern Hp* menu_allocator asm("menu_allocator");
@@ -197,7 +197,7 @@ void func_00274460(void) {
     Tz__MenuCursor__SetPri(D_0035f13c, -1);
     jiminy_world_no = D_0035f13c = -1;
     D_0035f220 = 0;
-    D_0035f221 = 0;
+    jiminy_menu_hide_light_cursor = 0;
     Tz__SelHist__Exit();
     Tz__UnitLoad__Exit();
 }
@@ -864,7 +864,7 @@ extern VObj* D_0035f208 asm("D_0035f208");
 extern void* jiminy_layout asm("jiminy_layout");
 extern u32 jiminy_light_cur asm("jiminy_light_cur");
 extern u8 D_0035f220 asm("D_0035f220");
-extern u8 D_0035f221 asm("D_0035f221");
+extern u8 jiminy_menu_hide_light_cursor asm("jiminy_menu_hide_light_cursor");
 static inline bool busy_00275438(u8* v) { return ((DkSprite*)v)->parent_seq || ((DkSprite*)v)->parent; }
 static inline void tailL() { if (func_0028d6e8(jiminy_light_cur)) func_0028d5d0(jiminy_light_cur); }
 // Draws Jiminy's Journal main screen: the frame, the page layouts, the cursor and the
@@ -899,7 +899,7 @@ void Tz__Jiminy__Draw(void) {
             if (func_0028acc8(p) && func_00287cd0() == 1) {
                 if (!Tz__MenuCursor__isExist(0)) {
                     Tz__Jiminy__CreateCursor(0, func_002891d0(p));
-                    if (!D_0035f221) func_002759e8(func_002891d0(p));
+                    if (!jiminy_menu_hide_light_cursor) func_002759e8(func_002891d0(p));
                     else func_0028d620(jiminy_light_cur);
                 }
             } else if (func_00287cd0() == 2) {
@@ -1635,12 +1635,12 @@ void Tz_Jiminy_SetHideCursor(bool value) {
 
 // 002766b0 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 002766b0
-extern u8 D_0035f221 asm("D_0035f221");  // jiminy_menu_info + 37 (hide-light-cursor flag)
+extern u8 jiminy_menu_hide_light_cursor asm("jiminy_menu_hide_light_cursor");  // jiminy_menu_info + 37 (hide-light-cursor flag)
 /*TARGET 002766b0*/
 void Tz_Jiminy_SetHideLightCursor(bool value) asm("_ZN2Tz6Jiminy18SetHideLightCursorEb");
 void Tz_Jiminy_SetHideLightCursor(bool value) {
     u32 v = (u32)value & 0xffu;
-    D_0035f221 = (u8)v;
+    jiminy_menu_hide_light_cursor = (u8)v;
 }
 }  // Tz
 

@@ -409,22 +409,22 @@ void trap_mission_is_activate2d(BD_VALUE* bd) {
 
 // ---- 001a00d0 gap trap (trap table 0x350690)
 namespace n001a00d0 {
-extern u8 D_00351ec8[] asm("D_00351ec8");
+extern u8 ys_mutex_2[] asm("ys_mutex_2");
 void YS_MUTEX_lock(void*, s32) asm("_ZN2YS5MUTEX4lockEi");
 void trap_001a00d0(BD_VALUE* bd) asm("func_001a00d0");
-void trap_001a00d0(BD_VALUE* bd) { YS_MUTEX_lock(D_00351ec8, 0); }
+void trap_001a00d0(BD_VALUE* bd) { YS_MUTEX_lock(ys_mutex_2, 0); }
 }  // namespace n001a00d0
 
 // ---- 001a00f0 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001a00f0 {
 u32 YS__MUTEX__is_lock(u32, u32, u32, u32) asm("_Z18YS__MUTEX__is_lockjjjj");
-extern u8 D_00351ec8 asm("D_00351ec8");
+extern u8 ys_mutex_2 asm("ys_mutex_2");
 u32 func_001a00f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a00f0jjjj");
 u32 func_001a00f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r5 = 0u;
     r16 = r4;
-    r4 = (u32)&D_00351ec8;
+    r4 = (u32)&ys_mutex_2;
     r2 = YS__MUTEX__is_lock(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;

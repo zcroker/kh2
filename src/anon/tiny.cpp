@@ -668,7 +668,7 @@ void func_0031ae00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031ae00: definition m
 extern u32 field_mode;
 extern u32 title_mode;
 extern u32 D_0032ba2c;
-extern u32 D_0032b9e8;
+extern u32 menu_mode;
 extern u32 gumi_battle_mode;
 extern u32 gumimenu_mode;
 extern u32 area_map_jump_exec;
@@ -731,7 +731,7 @@ extern u32 D_0035f054;
 extern u32 D_0035f055;
 extern u32 D_00373788;
 extern u32 D_00373d88;
-extern u32 D_0035f221;
+extern u32 jiminy_menu_hide_light_cursor;
 extern u32 D_0035f320;
 extern u32 menu_cursor_sel;
 extern u32 jm_info_init;
@@ -975,7 +975,7 @@ void set_vtbl_348c08_b(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031bbc8: definiti
 void set_vtbl_3486a8_c(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031d6b0: definition moved into src/anon/unit_0031b9e0.cpp
 
 // merged from: tiny_patterns3.cpp
-extern u32 D_0032b998;
+extern u32 field_flag;
 extern u32 D_0032f8e4;
 extern u32 D_0032fb1c;
 extern u32 D_00340eac;
@@ -1034,7 +1034,7 @@ extern u32 D_003729e0;
 extern u32 D_003729f0;
 extern u32 D_00373da0;
 extern u32 D_00374cb0;
-extern u32 D_00375540;
+extern u32 worldmap_total_info_base_num_table;
 extern u32 D_004f3810;
 extern u32 D_004f3814;
 extern u32 D_01c5f460;

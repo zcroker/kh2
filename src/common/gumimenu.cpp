@@ -18,7 +18,7 @@
 struct TASK;
 
 // The gumi menu mode object (0x32ba90). Its vtable is TASK's (0x32b930).
-extern u32 D_0032b930;
+extern u32 proc_vtable;
 struct GumiMenuMode {
     u32 vt;          // 0
     u32 manager;     // 4 (TASK_MANAGER*)
@@ -37,7 +37,7 @@ struct GumiMenuMode {
         f8 = 71;
         f18 = 160000;
         f14 = 1;
-        vt = (u32)&D_0032b930;
+        vt = (u32)&proc_vtable;
     }
 };
 

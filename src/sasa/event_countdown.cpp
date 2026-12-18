@@ -73,7 +73,7 @@ extern Mgr8* dk_obj2d_heap;
 extern u8 dk_sprite_vtable[];
 extern u8 dk_sprite_image_vtable[];
 extern u8 dk_obj2d_vtable[];
-extern u8 D_0035e320[];
+extern u8 sa_round_number_vtable[];
 extern u8 sa_countdown_vtable[];
 extern s32 sa_event_countdown_pending;
 extern u32 sa_event_countdown_mode;
@@ -156,7 +156,7 @@ void sa__EVENT__set_bin_countdown(Arg8* arg) {
         q->vt = dk_obj2d_vtable;
         e = q->e;
         func_0031a838(q->err);
-        q->vt = D_0035e320;
+        q->vt = sa_round_number_vtable;
         for (i = 2; i != -1; i--) {
             e->vt = dk_obj2d_vtable;
             func_0031a838(e->err);

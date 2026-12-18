@@ -211,7 +211,7 @@ u8 dk__Pause__isDisable__b6(void) asm("dk__Pause__isDisable");
 void MENU__exec__b6(void) asm("MENU__exec");
 void func_00103100__b6(void) asm("func_00103100");
 struct S32b9e8 { u8 pad[0x20]; void* f20; void* f24; };
-extern S32b9e8 D_0032b9e8__b6 asm("D_0032b9e8");
+extern S32b9e8 D_0032b9e8__b6 asm("menu_mode");
 extern u8 D_0032ba28__b6 asm("D_0032ba28");
 extern s32 D_0032ba20__b6 asm("menu_next_id");
 extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
@@ -223,7 +223,7 @@ extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
 #define dk__Pause__isDisable dk__Pause__isDisable__b6
 #define MENU__exec MENU__exec__b6
 #define func_00103100 func_00103100__b6
-#define D_0032b9e8 D_0032b9e8__b6
+#define menu_mode D_0032b9e8__b6
 #define D_0032ba28 D_0032ba28__b6
 #define menu_next_id D_0032ba20__b6
 #define D_0032ba1c D_0032ba1c__b6
@@ -231,8 +231,8 @@ extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
 void MENU__initialize(void) {
     D_0032ba28 = 0;
     MENU__SetPauseExitCallBack(0);  // set_hook_ptr
-    D_0032b9e8.f20 = (void*)func_00103100;
-    D_0032b9e8.f24 = (void*)MENU__exec;
+    menu_mode.f20 = (void*)func_00103100;
+    menu_mode.f24 = (void*)MENU__exec;
     menu_set_request_id(-1);
     MENU__ClearMapJump();  // clear_hook_ptr
     menu_clear_ba38();
@@ -249,7 +249,7 @@ void MENU__initialize(void) {
 #undef dk__Pause__isDisable
 #undef MENU__exec
 #undef func_00103100
-#undef D_0032b9e8
+#undef menu_mode
 #undef D_0032ba28
 #undef menu_next_id
 #undef D_0032ba1c
@@ -498,7 +498,7 @@ extern s32 D_003a6a50__b13 asm("menu_current_id");
 struct St32 { u8 pad[28]; s32 f28; };
 extern St32 D_0032b968__b13 asm("field_mode");
 extern St32 D_0032ba48__b13 asm("gumi_battle_mode");
-extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
+extern u8 D_0032b9e8__b13[] asm("menu_mode");
 #define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b13
 #define func_0014c9d8 func_0014c9d8__b13
 #define func_0014df88 func_0014df88__b13
@@ -521,7 +521,7 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define menu_current_id D_003a6a50__b13
 #define field_mode D_0032b968__b13
 #define gumi_battle_mode D_0032ba48__b13
-#define D_0032b9e8 D_0032b9e8__b13
+#define menu_mode D_0032b9e8__b13
 #define IsMode156(m) ((m) == 1 || (m) == 5 || (m) == 6)
 static inline bool Is984Two() { return D_0032b984 == 2; }
 static inline bool Is9bcTwo() { return D_0032b9bc == 2; }
@@ -553,7 +553,7 @@ void MENU__pauseExecTask(void* task)
         MENU__ClearMapJump();  // clear_hook_ptr
         menu_clear_ba38();
     }
-    PROC__start(D_0032b9e8);
+    PROC__start(menu_mode);
     pad_lock_all();
     TASK__kill(task);
 }
@@ -581,7 +581,7 @@ void MENU__pauseExecTask(void* task)
 #undef menu_current_id
 #undef field_mode
 #undef gumi_battle_mode
-#undef D_0032b9e8
+#undef menu_mode
 
 extern "C" {
 extern void (*D_0032ba34__b14)(void) asm("D_0032ba34");
@@ -911,8 +911,8 @@ u32 menu_clear_ba38(u32 a0, u32 a1, u32 a2, u32 a3) {
 #undef memset
 #undef D_0032ba38
 
-extern u32 D_0032b9e8__b22 asm("D_0032b9e8");
-#define D_0032b9e8 D_0032b9e8__b22
+extern u32 D_0032b9e8__b22 asm("menu_mode");
+#define menu_mode D_0032b9e8__b22
 void MENU__SetPauseExitCallBack(u32 callback, u32 a1, u32 a2, u32 a3) {  // set_hook_ptr
     SR_0032ba34 = (u32)callback;
 }
@@ -924,31 +924,31 @@ u32 func_00103eb0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)&D_0032b9e8;
+    return (u32)&menu_mode;
 }
-#undef D_0032b9e8
+#undef menu_mode
 
 struct Ctl0 { void* p; u32 f4; u8 f8; u8 pad[11]; u32 f20; u32 f24; u32 f28; u32 f32; u32 f36; u32 f40; };
 struct Ctl1 { u16 a; u16 b; u16 c; };
-extern Ctl0 D_0032b9e8__b23 asm("D_0032b9e8");
-extern u8 D_0032b930__b23[] asm("D_0032b930");
+extern Ctl0 D_0032b9e8__b23 asm("menu_mode");
+extern u8 D_0032b930__b23[] asm("proc_vtable");
 extern Ctl1 D_0032ba3c__b23 asm("D_0032ba3c");
-#define D_0032b9e8 D_0032b9e8__b23
-#define D_0032b930 D_0032b930__b23
+#define menu_mode D_0032b9e8__b23
+#define proc_vtable D_0032b930__b23
 #define D_0032ba3c D_0032ba3c__b23
 // 0x103ec0: the static initialiser (menu mode object and the pending warp's ids).
 void menu_static_init_destruct(u32, u32, u32, u32) asm("_Z25menu_static_init_destructjjjj");
 void menu_static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
-        D_0032b9e8.p = D_0032b930;
-        D_0032b9e8.f4 = 0;
-        D_0032b9e8.f8 = 77;
-        D_0032b9e8.f20 = 2;
-        D_0032b9e8.f24 = 0x222e0;
-        D_0032b9e8.f28 = 0;
-        D_0032b9e8.f32 = 0;
-        D_0032b9e8.f36 = 0;
-        D_0032b9e8.f40 = 4096;
+        menu_mode.p = proc_vtable;
+        menu_mode.f4 = 0;
+        menu_mode.f8 = 77;
+        menu_mode.f20 = 2;
+        menu_mode.f24 = 0x222e0;
+        menu_mode.f28 = 0;
+        menu_mode.f32 = 0;
+        menu_mode.f36 = 0;
+        menu_mode.f40 = 4096;
     }
     if (b == 0xffff && a == 1) {
         D_0032ba3c.a = 0;
@@ -956,8 +956,8 @@ void menu_static_init_destruct(u32 a, u32 b, u32, u32) {
         D_0032ba3c.c = 0;
     }
 }
-#undef D_0032b9e8
-#undef D_0032b930
+#undef menu_mode
+#undef proc_vtable
 #undef D_0032ba3c
 
 

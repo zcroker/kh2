@@ -49,7 +49,7 @@ extern u8 ys_zako_vtable;
 extern u8 ys_largezako_vtable;
 extern u8 ys_crowd_m_ex760_vtable;
 extern u8 ys_prize_mu_vtable;
-extern u8 D_00351ec8;
+extern u8 ys_mutex_2;
 extern u8 ys_prize_kind7_vtable;
 extern u8 ys_prize_po_vtable;
 extern u8 ys_prize_ca_vtable;

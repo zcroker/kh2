@@ -68,8 +68,8 @@ struct P191e40 { u8 pad[0x160]; u32 flags; u8 pad2[0xb50 - 0x164]; s32 state; };
 extern "C" {
 extern f32 dk_vsync_func_frame_time;  // frame time
 extern u8* ys_player;  // player
-extern u8 D_00351ec0[];
-extern u8 D_00351ec8[];
+extern u8 ys_mutex_1[];
+extern u8 ys_mutex_2[];
 extern u8* ys_pref_player;
 extern u16 area_current;  // room
 s32 YS__OBJ__is_exist(u8*);
@@ -189,7 +189,7 @@ s32 YS__STATUS__IsDisableZone(void) {
     if (f & 0x100) goto one;
     if (f & 2) { r = 1; goto out; }
     if (func_00197920()) goto one;
-    if (!YS__MUTEX__is_lock(D_00351ec8, 0)) goto out;
+    if (!YS__MUTEX__is_lock(ys_mutex_2, 0)) goto out;
 one:
     r = 1;
 out:
@@ -292,7 +292,7 @@ void YS__STATUS__CheckEnemy(void) {
 }
 
 s32 YS__STATUS__IsDisableCampMenu() {
-    if (ys_party_has_unequipped_weapon() || YS__MUTEX__is_lock(D_00351ec0, 0) || !CanOpenCampMenu_191e40()) return 1;
+    if (ys_party_has_unequipped_weapon() || YS__MUTEX__is_lock(ys_mutex_1, 0) || !CanOpenCampMenu_191e40()) return 1;
     P191e40* p = (P191e40*)ys_player;
     if (!YS__OBJ__is_exist((u8*)p) || p->state == 12 || (p->flags & 0x4000)) return 1;
     return YS__MAGIC__IsFriendCasting() != 0;

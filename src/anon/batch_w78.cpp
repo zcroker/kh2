@@ -305,7 +305,7 @@ typedef u8* (*W78AllocFn)(W78Alloc*, s32, s32);
 struct W78Alloc { W78AllocFn* vt; };
 struct W78Item { void* vt; u8 p4[8]; u8 m1[12]; u8 m2[384]; };
 extern u8* dk_obj2d_heap;
-extern u8 D_0035e028[];
+extern u8 sa_musical_gauge4_vtable[];
 extern u8 dk_obj2d_vtable[];
 extern u8 dk_sprite_vtable[];
 void func_0031a838(u8*);

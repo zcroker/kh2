@@ -433,7 +433,7 @@ struct S102c90 {
     u32 f40;
 };
 extern S102c90 field_mode asm("field_mode");
-extern u32 D_0032b930 asm("D_0032b930");
+extern u32 proc_vtable asm("proc_vtable");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 void YS__OBJ__stop_end(void*, u32) asm("YS__OBJ__stop_end");
 void YS__OBJ__set_wish_dir(void*, void*) asm("YS__OBJ__set_wish_dir");  // obj_set_float1644_from_pair

@@ -17,10 +17,10 @@ void AREA__ClearMapJumpExec(void);
 void func_00102b68_v(void) asm("field_init_sound");
 void dk__Field__init(void);
 void gb__PLAYER_CAMERA__exec(void);
-extern u8 D_0032b998_b asm("D_0032b998");
+extern u8 D_0032b998_b asm("field_flag");
 void func_00170a50(void);
 void YS__FieldInit(void);
-extern u32 D_0032b994_w asm("D_0032b994");
+extern u32 D_0032b994_w asm("field_keep_word");
 void area_start_thread(u32);
 void area_start_by_entrance(u8, u8, u8);
 extern u8 save_data[];
@@ -57,14 +57,14 @@ void func_00102b48(void) {
 }
 }
 
-extern u32 D_0032b998;
+extern u32 field_flag;
 extern "C" {
 void field_request_cache_destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 one = (u32)((s32)1);
-    *(u8*)&D_0032b998 = (u8)one;
+    *(u8*)&field_flag = (u8)one;
 }
 }
 
@@ -112,7 +112,7 @@ struct W2039Flag { s32 a; inline void Clear() { a = 0; } };
 
 extern "C" {
 extern W2039Hooks D_0032b968_h asm("field_mode");
-extern W2039Flag D_0032b994_f asm("D_0032b994");
+extern W2039Flag D_0032b994_f asm("field_keep_word");
 
 void FIELD__Init(void) {
     D_0032b968_h.Set();
@@ -163,12 +163,12 @@ struct S102c90 {
     u32 f40;
 };
 extern S102c90 D_0032b968_s asm("field_mode");
-extern u32 D_0032b930;
+extern u32 proc_vtable;
 // Static constructor for the field task manager settings.
 void field_static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z26field_static_init_destructjjjj");
 void field_static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
-        D_0032b968_s.vt = &D_0032b930;
+        D_0032b968_s.vt = &proc_vtable;
         D_0032b968_s.f4 = 0;
         D_0032b968_s.f8 = 70;
         D_0032b968_s.f20 = a;

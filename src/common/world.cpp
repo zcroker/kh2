@@ -15,7 +15,7 @@
 // helpers that read it. Linked as one unit.
 
 // World names (0x33cbb8, .data), the strings are in .rodata from 0x369f60.
-const char* D_0033cbb8_def[19] asm("D_0033cbb8") = {
+const char* D_0033cbb8_def[19] asm("world_short_names") = {
     "zz", "es", "tt", "di", "hb", "bb", "he", "al", "mu", "po",
     "lk", "lm", "dc", "wi", "nm", "wm", "ca", "tr", "eh",
 };
@@ -30,9 +30,9 @@ extern const u32 D_0036a070_def[9] asm("D_0036a070") = { 13, 14, 15, 16, 17, 18,
 
 namespace WORLD {
 
-extern u32 D_0033cbb8 asm("D_0033cbb8");
+extern u32 world_short_names asm("world_short_names");
 
-u32 GetName(s32 world_id) { return *(u32*)((u32)&D_0033cbb8 + ((u32)world_id << 2)); }
+u32 GetName(s32 world_id) { return *(u32*)((u32)&world_short_names + ((u32)world_id << 2)); }
 
 }  // namespace WORLD
 
@@ -40,12 +40,12 @@ u32 GetName(s32 world_id) { return *(u32*)((u32)&D_0033cbb8 + ((u32)world_id << 
 namespace n00105f00 {
 s32 strlen(void*) asm("strlen");
 s32 strncmp(void*, u32, s32) asm("strncmp");
-extern u32 D_0033cbb8[] asm("D_0033cbb8");
+extern u32 world_short_names[] asm("world_short_names");
 s32 WORLD__GetIdFromCode(void* p) asm("WORLD__GetIdFromCode");
 s32 WORLD__GetIdFromCode(void* p) {
     if (strlen(p) == 2) {  
         for (s32 i = 0; i < 19; i++) {
-            if (strncmp(p, D_0033cbb8[i], 2) == 0) return i;
+            if (strncmp(p, world_short_names[i], 2) == 0) return i;
         }
     }
     return 0;

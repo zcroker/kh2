@@ -9,11 +9,11 @@
 namespace n001c4050 {
 void wlds_find(void) asm("wlds_find");
 extern u8 wlds_find_result[] asm("wlds_find_result");
-extern u8* D_0032b994 asm("D_0032b994");
+extern u8* field_keep_word asm("field_keep_word");
 void func_001c4050(void) asm("func_001c4050");
 void func_001c4050(void) {
     wlds_find();
-    D_0032b994 = wlds_find_result;
+    field_keep_word = wlds_find_result;
 }
 }  // namespace n001c4050
 

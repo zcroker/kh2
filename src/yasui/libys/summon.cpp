@@ -49,7 +49,7 @@ extern YsSumObj* ys_player;
 extern f32 dk_vsync_func_frame_time;
 extern u32 rand_state;
 extern u8 D_00351eb8;
-extern u8 D_00351ec0;
+extern u8 ys_mutex_1;
 
 void kn__Friend__Friend_2(void*);
 void func_001e02a0(u8*, u8*);
@@ -301,7 +301,7 @@ void func_001c86e8(void)
 
 void YS__SUMMON__Start(void)
 {
-    func_001c8d80(&D_00351ec0, 3);
+    func_001c8d80(&ys_mutex_1, 3);
     func_0014c9d8(16);
     YS__MISSION__set_flags528(1);
     YS__OBJ__StopAllByType(2, 0xfff7ffdc);
@@ -309,7 +309,7 @@ void YS__SUMMON__Start(void)
 
 void YS__SUMMON__StartThreadFinalizer(void)
 {
-    func_001c8d98(&D_00351ec0, 3);
+    func_001c8d98(&ys_mutex_1, 3);
     func_0014c9f0(16);
     YS__MISSION__clear_flags528(1);
     YS__OBJ__StopEndAll(2);

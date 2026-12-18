@@ -5,7 +5,7 @@
 struct TASK;
 
 // The shop mode object (0x33cb80). Its vtable is TASK's (0x32b930).
-extern u32 D_0032b930;
+extern u32 proc_vtable;
 struct ShopMode {
     u32 vt;          // 0
     u32 manager;     // 4 (TASK_MANAGER*)
@@ -24,7 +24,7 @@ struct ShopMode {
         f14 = 2;
         f18 = 0x222e0;
         manager = 0;
-        vt = (u32)&D_0032b930;
+        vt = (u32)&proc_vtable;
     }
 };
 

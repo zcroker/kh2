@@ -1008,7 +1008,7 @@ namespace n00322530 {
 typedef void (*DtorFn)(void*);
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern u8 D_0035e238[] asm("D_0035e238");
+extern u8 sa_musical_input_vtable[] asm("sa_musical_input_vtable");
 void func_00239870(void*) asm("func_00239870");
 void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
 /*TARGET 00322530*/
@@ -1016,7 +1016,7 @@ void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
 void func_00322530(u8* p) asm("func_00322530");
 void func_00322530(u8* p) {
     u8* q;
-    ((VObj321*)p)->vt = (u32)D_0035e238;
+    ((VObj321*)p)->vt = (u32)sa_musical_input_vtable;
     ((Musical35e238_321*)p)->sub_vt_13d0 = (u32)dk_sprite_vtable;
     q = p + 5072;
     func_00239870(p + 5096);
@@ -1056,7 +1056,7 @@ typedef void (*FreeFn)(void*, void*);
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern u8 D_0035e238[] asm("D_0035e238");
+extern u8 sa_musical_input_vtable[] asm("sa_musical_input_vtable");
 void func_00239870(void*) asm("func_00239870");
 void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
 /*TARGET 00322608*/
@@ -1070,7 +1070,7 @@ void sa__MUSICAL_INPUT__dtor_delete(u8* p) asm("sa__MUSICAL_INPUT__dtor_delete")
 void sa__MUSICAL_INPUT__dtor_delete(u8* p) {
     u8* q;
     u8* a;
-    ((VObj321*)p)->vt = (u32)D_0035e238;
+    ((VObj321*)p)->vt = (u32)sa_musical_input_vtable;
     ((Musical35e238_321*)p)->sub_vt_13d0 = (u32)dk_sprite_vtable;
     q = p + 5072;
     func_00239870(p + 5096);
@@ -1166,7 +1166,7 @@ void func_00322768(u8* p) {
 namespace n00322790 {
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern u8 D_0035e238[] asm("D_0035e238");
+extern u8 sa_musical_input_vtable[] asm("sa_musical_input_vtable");
 extern u8 dk_gauge_one_vtable[] asm("dk_gauge_one_vtable");
 extern u8 D_0035e280[] asm("D_0035e280");
 void func_0031a838(void*) asm("func_0031a838");
@@ -1186,7 +1186,7 @@ void sa__MUSICAL_INPUT__ctor(u8* t) {
     func_00239700(t + 24);
     ((MusicalBase321*)t)->field_1b0 = 0;
     ((MusicalBase321*)t)->field_1b4 = 0;
-    *(u8**)t = D_0035e238;
+    *(u8**)t = sa_musical_input_vtable;
     p = t + 440;
     i = 2;
     do {

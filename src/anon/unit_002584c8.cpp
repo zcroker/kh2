@@ -35,7 +35,7 @@ extern u8 D_0035f069 asm("D_0035f069");
 extern u8 D_0035f06a_b asm("D_0035f06a");
 extern s8 D_0035f06b asm("D_0035f06b");
 extern s16 D_0035f06c asm("D_0035f06c");
-extern s16 D_0035f06e asm("D_0035f06e");
+extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");
 extern VO* D_0035f074 asm("D_0035f074");
 extern VO* pause_layout asm("pause_layout");
 extern VO* pause_bg_sprite asm("pause_bg_sprite");
@@ -69,7 +69,7 @@ void func_002582f8(void) {
     }
     Tz__Selector__SetSelectorData(0, 0, -1);
     D_0035f06c = -1;
-    D_0035f06e = -1;
+    tz_pause_next_menu_id = -1;
     D_0035f069 = 0;
     func_0025f578();
     D_0035f06a = 0;
@@ -227,7 +227,7 @@ struct MenuFn { void (*f0)(); void (*f4)(); void (*f8)(); };
 extern u8 D_0035f069 asm("D_0035f069");
 extern u8 D_0035f06a asm("D_0035f06a");
 extern s16 D_0035f06c asm("D_0035f06c");
-extern s16 D_0035f06e asm("D_0035f06e");
+extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");
 extern u8 D_0035f070 asm("D_0035f070");
 void func_002585a0() asm("func_002585a0");
 void func_00102448(u32, s32) asm("func_00102448");
@@ -275,29 +275,29 @@ void func_002586e0(u32 key) {
         continue;
     E3:
         D_0035f069 = 1;
-        D_0035f06e = 9;
+        tz_pause_next_menu_id = 9;
         break;
     T1:
         if (D_0035f06c != 1) goto T4;
         D_0035f069 = 1;
-        D_0035f06e = 9;
+        tz_pause_next_menu_id = 9;
         break;
     M1:
         func_00258b28(1);
-        D_0035f06e = -1;
+        tz_pause_next_menu_id = -1;
         break;
     T4:
         if (D_0035f06c == 4) {
-            D_0035f06e = 9;
+            tz_pause_next_menu_id = 9;
             D_0035f069 = 1;
         }
         break;
     }
-    if (D_0035f06e < 0) pause_leave_bg();
+    if (tz_pause_next_menu_id < 0) pause_leave_bg();
     func_00102448(key, 1);
     campmenu_find_entry(D_0035f06c)->f8();
-    D_0035f06c = D_0035f06e;
-    D_0035f06e = -1;
+    D_0035f06c = tz_pause_next_menu_id;
+    tz_pause_next_menu_id = -1;
     D_0035f06a = 0;
 }
 }  // namespace n002586e0

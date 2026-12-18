@@ -36,10 +36,10 @@ void YS__MISSION2D__init(void*, s32) asm("YS__MISSION2D__init");
 void obj_ctor_3525c8(void*) asm("obj_ctor_3525c8");
 void YS__MISSION_SCORE__MISSION_SCORE_base(void*) asm("YS__MISSION_SCORE__MISSION_SCORE_base");
 extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
-extern u8 D_003525a8[] asm("D_003525a8");
-extern u8 D_00352588[] asm("D_00352588");
+extern u8 ys_mission_timer_vtable[] asm("ys_mission_timer_vtable");
+extern u8 ys_mission_count_vtable[] asm("ys_mission_count_vtable");
 extern u8 ys_mission_gauge_vtable[] asm("ys_mission_gauge_vtable");
-extern u8 D_00352858[] asm("D_00352858");
+extern u8 ys_mission_watch_vtable[] asm("ys_mission_watch_vtable");
 struct Word4_320 { u32 w0; u32 w4; };          // first two words of a YsMission2D, field_4 outside a union
 struct PtrWord4_320 { void* p0; void* p4; };   // the same, stored as pointers
 static inline void c320528_B(YsMission2D* p) { p->field_4 = 0; p->field_8 = 0; p->vt = ys_mission2d_vtable; func_00320400(p->sub_c); YS__MISSION2D__init(p, -1); }
@@ -65,12 +65,12 @@ void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
     p->field_b0 = 0;
     p->sub_bc.field_8 = 0;
     func_00320400(p->sub_bc.sub_c); YS__MISSION2D__init(q, -1); }
-    p->sub_bc.vt = D_003525a8;
-    { Mission38_320* q = p->m_e8; s32 i = 2; do { c320528_B(&q->base); q->base.vt = D_00352588; q->field_30 = 0; i--; q++; } while (i != -1); }
+    p->sub_bc.vt = ys_mission_timer_vtable;
+    { Mission38_320* q = p->m_e8; s32 i = 2; do { c320528_B(&q->base); q->base.vt = ys_mission_count_vtable; q->field_30 = 0; i--; q++; } while (i != -1); }
     { YsMissionGauge* q = p->m_190; s32 i = 2; do { c320528_B(q); q->vt = ys_mission_gauge_vtable; q->field_30 = 0; i--; q++; } while (i != -1); }
     u8* q;
     q = (u8*)&p->sub_22c;
-    p->sub_22c.field_8 = 0; ((PtrWord4_320*)q)->p4 = 0; p->sub_22c.vt = ys_mission2d_vtable; func_00320400(p->sub_22c.sub_c); YS__MISSION2D__init(q, -1); p->sub_22c.vt = D_00352858;
+    p->sub_22c.field_8 = 0; ((PtrWord4_320*)q)->p4 = 0; p->sub_22c.vt = ys_mission2d_vtable; func_00320400(p->sub_22c.sub_c); YS__MISSION2D__init(q, -1); p->sub_22c.vt = ys_mission_watch_vtable;
     q = p->sub_260;
     obj_ctor_3525c8(q);
     p->field_2d0 = 0;

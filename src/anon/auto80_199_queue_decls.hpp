@@ -109,7 +109,7 @@ void kn__MemoryAllocator__MemoryAllocator(u32, u32, u32);
 
 u32 func_00106178(u32, u32);
 
-extern u32 D_0033cc08;
+extern u32 kn_memory_allocator_current;
 
 u32 forward_sub24_to_133848(u32, u32, u32, u32);
 
@@ -1496,7 +1496,7 @@ void party_move_member_to_last(u32 a0, u32 a1);
 
 extern u32 D_00351180;
 
-extern u32 D_00351ec0;
+extern u32 ys_mutex_1;
 
 u32 func_001b58a8();
 
@@ -1660,7 +1660,7 @@ void func_001d6c88();
 
 void func_001bbac0();
 
-extern u8 D_00351ec8;
+extern u8 ys_mutex_2;
 
 u32 func_001bb4a0(u32 a0);
 
@@ -2350,7 +2350,7 @@ extern u8 dk_sprite_vtable;
 
 u32 func_0031a838(...);
 
-extern u8 D_0035e168;
+extern u8 sa_musical_score1_vtable;
 
 u32 sa__MUSICAL_SCORE1__init(u32);
 
@@ -4753,7 +4753,7 @@ typedef void (*Fn_0031f9c0)(u32);
 
 extern u32 ys_trplayer_vtable;
 
-extern u32 D_0035e028;
+extern u32 sa_musical_gauge4_vtable;
 
 typedef void (*Fn_00321de8)(u32);
 
@@ -4761,7 +4761,7 @@ typedef void (*Fn_00321e60_dtor)(u32);
 
 typedef void (*Fn_00321e60_mgr)(u32, u32);
 
-extern u32 D_0035e050;
+extern u32 sa_musical_gauge3_vtable;
 
 typedef void (*Fn_00321ef8)(u32);
 
@@ -4786,7 +4786,7 @@ typedef void (*Fn_003221b0)(u32);
 
 typedef void (*Fn_00322908)(u32, u32);
 
-extern u32 D_0035e320;
+extern u32 sa_round_number_vtable;
 
 typedef void (*Fn_00322a98)(u32);
 
@@ -4817,15 +4817,15 @@ static inline u32 addr_D_00350c30() { return (u32)&ys_window_obj2d_vtable; }
 
 static inline u32 addr_D_003521e0() { return (u32)&ys_trplayer_vtable; }
 
-static inline u32 addr_D_0035e028() { return (u32)&D_0035e028; }
+static inline u32 addr_D_0035e028() { return (u32)&sa_musical_gauge4_vtable; }
 
-static inline u32 addr_D_0035e050() { return (u32)&D_0035e050; }
+static inline u32 addr_D_0035e050() { return (u32)&sa_musical_gauge3_vtable; }
 
-static inline u32 addr_D_0035e168() { return (u32)&D_0035e168; }
+static inline u32 addr_D_0035e168() { return (u32)&sa_musical_score1_vtable; }
 
 static inline u32 addr_D_0035e190() { return (u32)&sa_musical_score_vtable; }
 
-static inline u32 addr_D_0035e320() { return (u32)&D_0035e320; }
+static inline u32 addr_D_0035e320() { return (u32)&sa_round_number_vtable; }
 
 static inline u32 addr_D_0035e340() { return (u32)&sa_countdown_vtable; }
 

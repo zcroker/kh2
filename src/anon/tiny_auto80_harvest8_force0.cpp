@@ -9,7 +9,7 @@
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32);
 
-extern u8 D_0033cc18;
+extern u8 kn_memory_allocator_vtable;
 extern u8 kn_camera_vtable;
 extern u8 kn_model_vtable;
 extern u8 kn_motion_vtable;

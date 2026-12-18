@@ -204,10 +204,10 @@ void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
 
 // ---- 002c1460 from src/worldmap/wm_total_info.cpp (dk::WM_TOTAL_INFO::getBaseNum)
 namespace n002c1460 {
-extern u32 D_00375540 asm("D_00375540");
+extern u32 worldmap_total_info_base_num_table asm("worldmap_total_info_base_num_table");
 s32 getBaseNum(void*, s32 index) asm("_ZN2dk13WM_TOTAL_INFO10getBaseNumEi");
 s32 getBaseNum(void*, s32 index) {
-    return (s32)(*(s16*)((u32)&D_00375540 + ((u32)index << 1)));
+    return (s32)(*(s16*)((u32)&worldmap_total_info_base_num_table + ((u32)index << 1)));
 }
 }  // namespace n002c1460
 

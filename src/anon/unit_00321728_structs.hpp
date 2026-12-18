@@ -75,7 +75,7 @@ CHECK_OFS_321(Musical35e1b8_321, sub_vt_a00, 0xa00);
 CHECK_OFS_321(Musical35e1b8_321, field_a0c, 0xa0c);
 CHECK_OFS_321(Musical35e1b8_321, m_a18, 0xa18);
 
-// Object with vtable D_0035e238: 3 x 412-byte elements at +440, 4 x 848-byte elements at +1680,
+// Object with vtable sa_musical_input_vtable: 3 x 412-byte elements at +440, 4 x 848-byte elements at +1680,
 // a sub-object at +5072.
 struct Musical35e238_321 {
     MusicalBase321 base;

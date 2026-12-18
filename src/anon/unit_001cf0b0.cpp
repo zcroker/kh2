@@ -509,7 +509,7 @@ extern u8 ys_mickey_vtable[] asm("ys_mickey_vtable");
 struct C32bb30 { u8 pad[15792]; u16 a; u16 b; };
 extern C32bb30 save_data asm("save_data");
 extern f32 D_0036e3bc asm("D_0036e3bc");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 void YS__PLAYER__ctor_b(u8*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32) asm("YS__PLAYER___OVR_add_hp");
 void func_001a1a50(YsSheet*, s32) asm("func_001a1a50");
@@ -541,7 +541,7 @@ void YS__MICKEY__MICKEY_base(u8* p, u32 a1, u32 a2, u32 a3) {
     if (save_data.b < 999) save_data.b++;
     U1CF_PL(p)->flags_abc |= 0x240;
     YS__INTERVAL_INFO__start(s, 0xbbc2, k);                        
-    func_001c8d80(D_00351ec0, 4);
+    func_001c8d80(ys_mutex_1, 4);
 }
 }  // namespace n001cfbd8
 
@@ -559,7 +559,7 @@ void YS__INTERVAL_INFO__start(u8*, u32, f32) asm("YS__INTERVAL_INFO__start");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 extern u8 ys_mickey_vtable asm("ys_mickey_vtable");
 extern Big1cd save_data asm("save_data");
-extern u8 D_00351ec0 asm("D_00351ec0");
+extern u8 ys_mutex_1 asm("ys_mutex_1");
 extern f32 D_0036e3bc asm("D_0036e3bc");
 // Constructor of Mickey as a playable character: builds the player base with type 11,
 // sets the vtable, fills HP, sets 3 drive bars, counts his appearances in the save data
@@ -586,7 +586,7 @@ void YS__MICKEY__MICKEY(u8* self, u32 a, u32 b, u32 c) {
     if (g->c1 < 999) g->c1++;
     U1CF_PL(self)->flags_abc |= 0x240;
     YS__INTERVAL_INFO__start(sub, 0xbbc2, k);                        
-    func_001c8d80(&D_00351ec0, 4);
+    func_001c8d80(&ys_mutex_1, 4);
 }
 }  // namespace n001cfcf8
 
@@ -601,7 +601,7 @@ void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 ys_mickey_vtable[] asm("ys_mickey_vtable");
 extern u8 D_00351eb8[] asm("D_00351eb8");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 extern u8 ys_party_vtable[] asm("ys_party_vtable");
 extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 // Mickey (temporary player) base destructor: same cleanup as the main destructor.
@@ -610,7 +610,7 @@ void YS__MICKEY__dtor_base(u8* p) {
     NoTail g;
     *(u8**)p = ys_mickey_vtable;
     func_001c8d98(D_00351eb8, 0);
-    func_001c8d98(D_00351ec0, 4);
+    func_001c8d98(ys_mutex_1, 4);
     YS__SACRIFICE__return_all();
     func_001d2710(U1CF_MK(p)->interval_b74);
     *(u8**)p = ys_party_vtable;
@@ -635,7 +635,7 @@ extern u8 ys_mickey_vtable[] asm("ys_mickey_vtable");
 extern u8 ys_party_vtable[] asm("ys_party_vtable");
 extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 extern u8 D_00351eb8[] asm("D_00351eb8");
-extern u8 D_00351ec0[] asm("D_00351ec0");
+extern u8 ys_mutex_1[] asm("ys_mutex_1");
 // Mickey (temporary player) destructor: restores the swapped data, returns the borrowed
 // party members and frees his voice, attack and attack check parts.
 void YS__MICKEY__dtor(u8* p) asm("YS__MICKEY__dtor");
@@ -643,7 +643,7 @@ void YS__MICKEY__dtor(u8* p) {
     NoTail g;
     *(u32*)p = (u32)ys_mickey_vtable;
     func_001c8d98(D_00351eb8, 0);
-    func_001c8d98(D_00351ec0, 4);
+    func_001c8d98(ys_mutex_1, 4);
     YS__SACRIFICE__return_all();
     func_001d2710(U1CF_MK(p)->interval_b74);
     *(u32*)p = (u32)ys_party_vtable;
@@ -661,7 +661,7 @@ extern char ys_mickey_vtable[] asm("ys_mickey_vtable");
 extern char ys_party_vtable[] asm("ys_party_vtable");
 extern char ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 extern char D_00351eb8[] asm("D_00351eb8");
-extern char D_00351ec0[] asm("D_00351ec0");
+extern char ys_mutex_1[] asm("ys_mutex_1");
 void func_001c8d98(void*, s32) asm("func_001c8d98");
 void YS__SACRIFICE__return_all(void) asm("YS__SACRIFICE__return_all");
 void func_001d2710(u8*) asm("func_001d2710");
@@ -676,7 +676,7 @@ void YS__OBJ__VTABLE_MICKEY___delete(u8* p) asm("YS__OBJ__VTABLE_MICKEY___delete
 void YS__OBJ__VTABLE_MICKEY___delete(u8* p) {
     *(void**)p = ys_mickey_vtable;
     func_001c8d98(D_00351eb8, 0);
-    func_001c8d98(D_00351ec0, 4);
+    func_001c8d98(ys_mutex_1, 4);
     YS__SACRIFICE__return_all();
     func_001d2710(U1CF_MK(p)->interval_b74);
     *(void**)p = ys_party_vtable;

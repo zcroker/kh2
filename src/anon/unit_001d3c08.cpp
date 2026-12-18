@@ -730,7 +730,7 @@ void YS__MISSION2D__init(u8*, s32) asm("YS__MISSION2D__init");
 void func_001d19e8(u8*, s32) asm("func_001d19e8");
 void func_001d16e8(u8*, u32, u32) asm("func_001d16e8");
 extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
-extern u8 D_00352750[] asm("D_00352750");
+extern u8 ys_mission_score_vtable[] asm("ys_mission_score_vtable");
 // Mission score constructor: runs the mission 2D base setup, switches to the score
 // vtable, clears 128 score entries and resets the score display.
 void YS__MISSION_SCORE__MISSION_SCORE(u8* p) asm("YS__MISSION_SCORE__MISSION_SCORE");
@@ -742,7 +742,7 @@ void YS__MISSION_SCORE__MISSION_SCORE(u8* p) {
     m->flags_w = 0;
     YS__MISSION2D__init(p, -1);
     m->dk_counter = 0;
-    *(u32*)p = (u32)D_00352750;
+    *(u32*)p = (u32)ys_mission_score_vtable;
     u8* e = p + 57;
     for (s32 i = 127; i >= 0; i--) {
         *e = 0;
@@ -756,7 +756,7 @@ void YS__MISSION_SCORE__MISSION_SCORE(u8* p) {
 // 001d4d28 (from src/anon/batch_w65.cpp)
 namespace n001d4d28 {
 extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
-extern u8 D_00352750[] asm("D_00352750");
+extern u8 ys_mission_score_vtable[] asm("ys_mission_score_vtable");
 void func_00320400(void*) asm("func_00320400");
 void YS__MISSION2D__init(void*, s32) asm("YS__MISSION2D__init");
 void func_001d19e8(void*, s32) asm("func_001d19e8");
@@ -772,7 +772,7 @@ void YS__MISSION_SCORE__MISSION_SCORE_base(u32* p) {
     func_00320400(p + 3);
     YS__MISSION2D__init(p, -1);
     p[12] = 0;
-    p[0] = (u32)D_00352750;
+    p[0] = (u32)ys_mission_score_vtable;
     u8* q = (u8*)p + 57;
     s32 i;
     for (i = 127; i >= 0; i--) { *q = 0; q += 4; }

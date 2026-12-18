@@ -187,7 +187,7 @@ void dk__WM_LANDING_INFO__dtor_delete(W290Big* p) {
 
 // ---- 002c83a8 (from tiny.cpp)
 namespace n002c83a8 {
-extern u32 D_00375540 asm("D_00375540");
+extern u32 worldmap_total_info_base_num_table asm("worldmap_total_info_base_num_table");
 
 
 u32 halfword_375540_b(u32 a0, u32 a1, u32 a2, u32 a3) asm("halfword_375540_b");
@@ -195,7 +195,7 @@ u32 halfword_375540_b(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_375540_b
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(s32)(*(s16*)((u32)&D_00375540 + ((u32)a1 << 1) + (0)));
+    return (u32)(s32)(*(s16*)((u32)&worldmap_total_info_base_num_table + ((u32)a1 << 1) + (0)));
 }
 }  // namespace n002c83a8
 
