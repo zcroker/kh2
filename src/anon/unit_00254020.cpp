@@ -2340,6 +2340,8 @@ extern u32 cm_top_seq asm("cm_top_seq");
 extern u8 D_00372a00 asm("D_00372a00");
 extern u8 D_00372a08 asm("D_00372a08");
 void func_0028da70(...) asm("func_0028da70");
+// Camp menu top: shows warning window `which` (0 or 1) if enabled, by setting its
+// sequence.
 /*TARGET 00257670*/
 void CmTop_LoopWarningWin(s32 which) asm("_ZN2Tz5CmTop14LoopWarningWinEi");
 void CmTop_LoopWarningWin(s32 which) {

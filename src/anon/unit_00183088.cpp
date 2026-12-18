@@ -1342,6 +1342,9 @@ u8* YS__UNIT__GetPathByID(u32) asm("YS__UNIT__GetPathByID");
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 u8* Ti__Path__Create(u8*, u8*, u32, f32) asm("Ti__Path__Create");
 
+// Sets an object's movement path to path id `a1`: deletes the old path, looks the id up
+// in its unit group (or the unit's paths when flag 0x80 is set) and creates a new path
+// from the object's position. Returns 1 if found.
 u32 YS__OBJ__set_path_by_id(u8* p, u32 a1, u32, u32) asm("_Z23YS__OBJ__set_path_by_idjjjj");
 u32 YS__OBJ__set_path_by_id(u8* p, u32 a1, u32, u32) {
     YsMoveObj* o = (YsMoveObj*)p;

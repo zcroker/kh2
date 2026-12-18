@@ -102,6 +102,8 @@ Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap)
 
 // 00127c70 (was src/anon/auto80_199_queue.cpp)
 namespace n00127c70 {
+// Frees a motion context: releases its two buffers (at 0xc and 0x10) and the context
+// itself through allocator `a1`, after clearing it.
 /*TARGET 00127c70*/
 void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 motionContextArg) asm("_Z32kn__Motion__destroyMotionContextjP3Objj");
 void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 motionContextArg) {

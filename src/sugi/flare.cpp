@@ -150,6 +150,8 @@ FLARE_OBJ::FLARE_OBJ() {
 
 extern "C" {
 
+// Flare collision: pushes this flare and every overlapping flare apart (half each), then
+// pushes it out of the fixed collision bodies. Drops its effect when finished.
 void Ts__FLARE__resolve_collision(FLARE_OBJ* self) {
     Ts__FLARE__next(0);
     if (self->eff != 0 && !EffectIsActive(self->eff)) self->eff = 0;
@@ -189,6 +191,8 @@ void Ts__FLARE__set_pos(FLARE_OBJ* a, const VEC& b) {
 
 namespace Ts {
 
+// Inits the flares: on first use creates the flare task and the 30-entry pool; then
+// resets the free list and count.
 void FLARE::Init() {
     if (flare_task == 0) {
         u8* t = CreateTask(1, 0x501e, func_002e92e8);

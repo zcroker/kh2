@@ -74,6 +74,9 @@ void dk__WM_LANDING__select(u8* wmLanding) {
 
 // ---- 002c3da0 from src/anon/auto80_199_queue.cpp
 namespace n002c3da0 {
+// World map landing menu: switches the layout, ends the select list and cursor, hides
+// the info sprite, and depending on state hides or replays (sequence 96) an extra
+// sprite.
 void func_002c3da0(u8* self) asm("_Z13func_002c3da0Ph");
 void func_002c3da0(u8* self) {
     u32 v0 = func_002c3240((u32)self, 1);
@@ -214,6 +217,8 @@ void func_002890e0(u32, s32, s32, s32, s32) asm("func_002890e0");
 void Tz__Select__SetSeqNum(u32, s32, s32, s32, s32, s32, s32) asm("Tz__Select__SetSeqNum");
 void Tz__LightCur__setParent(u8*, u32) asm("Tz__LightCur__setParent");
 void func_001396b0_116312(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+// World map landing list draw: creates the two menu cursors if needed and, when the
+// selection changed, updates the selected sequence and moves cursors and light to it.
 void dk__WM_LANDING__drawList(Obj98* o) asm("dk__WM_LANDING__drawList");
 void dk__WM_LANDING__drawList(Obj98* o)
 {

@@ -201,6 +201,8 @@ s32 Tz__CANA__isExistAll(void) asm("Tz__CANA__isExistAll");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__CANA__ControlSel(void) asm("Tz__CANA__ControlSel");
 void Tz__CANA__ControlMenu(void) asm("Tz__CANA__ControlMenu");
+// CANA pause menu control: runs the menu or select page by mode; when closing, waits
+// until all parts are gone, then leaves the pause menu and returns 1.
 /*TARGET 00251318*/
 u32 Tz__CANA__Control(void) asm("Tz__CANA__Control");
 u32 Tz__CANA__Control(void) {
@@ -607,6 +609,9 @@ void func_002890e0(void*, s32, s32, s32, s32) asm("func_002890e0");
 void Tz__Select__SetSeqNum(void*, s32, s32, s32, s32, s32, s32) asm("Tz__Select__SetSeqNum");
 s32 func_002891d0(void*) asm("func_002891d0");
 void Tz__MenuCursor__SetParent(s32, s32) asm("Tz__MenuCursor__SetParent");
+// CANA select callback: in mode 0 moves the cursor, sets the entry's message and new
+// flag and updates the picture; otherwise sets the selected sequence and moves the
+// cursor there.
 /*TARGET 00251d80*/
 void func_00251d80(void* obj, s32 mode, s32 h) asm("func_00251d80");
 void func_00251d80(void* obj, s32 mode, s32 h)
@@ -1135,6 +1140,8 @@ extern P252 alca_lay_list asm("alca_lay_list");
 extern s16 alca_lay_list_count asm("alca_lay_list_count");
 extern u16* alca_table[] asm("alca_table");
 extern s16 D_003726a8[] asm("D_003726a8");
+// Builds the ALCA layout play list: always the first and last layouts, plus three
+// layouts for each of the 3 entries whose story flag is set.
 /*TARGET 002529a8*/
 void Tz__ALCA__SetLayList(void) asm("Tz__ALCA__SetLayList");
 void Tz__ALCA__SetLayList(void) {
@@ -1288,6 +1295,8 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
+// ALCA mode change: picks the menu mode from the current layout id (0, 4 for layout 1,
+// or the entry whose layouts include it) and switches to it if different.
 /*TARGET 00252d88*/
 void Tz__ALCA__ChgMode(void) asm("Tz__ALCA__ChgMode");
 void Tz__ALCA__ChgMode(void) {

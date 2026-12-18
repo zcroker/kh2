@@ -56,6 +56,8 @@ struct S {
     u128 q128, q144; f32 f160, f164, f168, f172; u128 q176, q192;
     f32 f208, f212, f216; R* r;
 };
+// Undoes a particle transform's per-frame changes: subtracts the stored rate values from
+// the position, rotation and scale fields and clears their velocities.
 void func_001f4520(PppPObj* self, PppCmd* t) asm("func_001f4520");
 void func_001f4520(PppPObj* self, PppCmd* t) {
     S* s = (S*)(self->work + t->offs[3]);
@@ -360,6 +362,8 @@ extern u8 D_01d9e900[] asm("D_01d9e900");
 extern u8 ppp_model_packet_last[] asm("ppp_model_packet_last");
 typedef PppCmd Ctx;
 void KeThCp_Draw(u8* p, u8* list, UV* uv, u8* q, u8* pp, u64 tag, u64 mode) asm("KeThCp_Draw");
+// Particle draw program: draws a KeThCp effect from the work area with the part scale,
+// picking the GS blend tag and mode from the input's draw type (normal, 1 or additive).
 void func_001f4d90(PppPObj* obj, u8* in, Ctx* ctx) asm("func_001f4d90");
 void func_001f4d90(PppPObj* obj, u8* in, Ctx* ctx) {
     u8* p = obj->work + *ctx->offs;

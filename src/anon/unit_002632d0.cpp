@@ -442,6 +442,9 @@ extern US8 D_0035f0d0_ asm("D_0035f0d0");
 union UP { u8* p; u32 u; };
 extern UP cmenu_help_mess asm("cmenu_help_mess");
 #define G cmenu_help_mess.p
+// Shows help text `text` in the camp menu help window: creates the window if needed
+// (optionally placed at its sequence point), otherwise just changes the text and replays
+// its animation.
 /*TARGET 00263a90*/
 void Tz__CMenuHelp__Create_2(u32 text, u8 a1) asm("Tz__CMenuHelp__Create_2");
 void Tz__CMenuHelp__Create_2(u32 text, u8 a1) {

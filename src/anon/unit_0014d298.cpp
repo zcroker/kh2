@@ -113,6 +113,9 @@ void worker_system_init(void) {
     worker_clear_slot(1);
 }
 
+// Starts a worker thread with `func(arg)` on stack `stack` of `size` bytes in the first
+// free of the two worker slots: creates its semaphore and thread (priority 40 + slot)
+// and starts it.
 void worker_start(void* stack, s32 size, void (*func)(void*), void* arg) {
     s32 i;
     s32 off;

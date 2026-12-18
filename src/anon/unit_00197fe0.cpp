@@ -173,6 +173,8 @@ s32 YS__STDOBJ___OVR__destroy(u8* stdObj) {
     return YS__OBJ___OVR__destroy(stdObj);
 }
 
+// Standard object leave check: returns 1 only when the base check passes, no sound (pax)
+// is still playing and no voice is playing; also runs a cleanup on the way.
 s32 YS__STDOBJ___OVR_check_leave(u8* stdObj) {
     if (YS__OBJ___OVR_check_leave(stdObj) == 0) {
         return 0;

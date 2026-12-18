@@ -950,6 +950,8 @@ u64 dpadd(u64, u64)  asm("dpadd")__attribute__((const));
 f32 __truncdfsf2(u64)  asm("__truncdfsf2")__attribute__((const));
 W1831QV* YS__OBJ__get_pos(W1831Obj*) asm("YS__OBJ__get_pos");
 s32 dk__Octree__intersectLine_2(W1831Seg, W1831QV*, s32) asm("dk__Octree__intersectLine_2");
+// Returns how far the object is above the floor (a line test from 200 units above to
+// 10200 below its position), or 10000 if no floor is found.
 /*TARGET 002edd20*/
 f32 Ts__ACTION_LIB__HeightFromFloor(W1831Obj* o) asm("Ts__ACTION_LIB__HeightFromFloor");
 f32 Ts__ACTION_LIB__HeightFromFloor(W1831Obj* o) {
@@ -1207,6 +1209,8 @@ u8* menu__Mode__get(void) asm("menu__Mode__get");
 // get_data_1e2c088
 void func_002ee498(void) asm("func_002ee498");
 u32 func_00102788(u32, s32, s32, void (*)(void)) asm("func_00102788");
+// Menu window constructor: builds the widget, sets the window vtable, starts the window
+// update task once and pushes the window on the front of the window list.
 /*TARGET 002ee220*/
 void menu__Window__Window(u8* p) asm("menu__Window__Window");
 void menu__Window__Window(u8* p)

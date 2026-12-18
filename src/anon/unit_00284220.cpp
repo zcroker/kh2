@@ -86,6 +86,9 @@ extern Seq436* ending_win_msg asm("ending_win_msg");
 extern Obj56* ending_sel asm("ending_sel");
 extern Obj444* D_0035f2e0 asm("D_0035f2e0");
 
+// Starts the ending screen: sets the menu mode; on first run stops the sound, ends the
+// background sound and sets the "game cleared" title flag; then allocates the ending
+// layouts, work, window, select and starts its menu thread.
 void func_00284088(void) asm("func_00284088");
 void func_00284088(void) {
     func_00287b18(4, 3);
@@ -277,6 +280,8 @@ extern u8* ending_win_msg asm("ending_win_msg");
 extern u8* ending_sel asm("ending_sel");
 typedef void (*VFn284)(u8*);
 #define VCALL20(o) (*(VFn284*)(*(u8**)(o) + 20))(o)
+// Returns nonzero while any part of the ending screen still exists (layout, work
+// sprites, window message, select); also hides the 16 row sprites on the way.
 /*TARGET 00284538*/
 s32 Tz__Ending__isExistAll(void) asm("Tz__Ending__isExistAll");
 s32 Tz__Ending__isExistAll(void) {
@@ -610,6 +615,9 @@ void MENU__pauseExit(void) asm("MENU__pauseExit");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void Tz__Ending__CtrlInfo(void) asm("Tz__Ending__CtrlInfo");
 void func_00284fd8(void) asm("func_00284fd8");
+// Ending screen control: when closing, waits for all parts to go (leaving them after the
+// fade in phase 2), then leaves the pause menu and returns 1; otherwise runs the top or
+// info page.
 /*TARGET 00284ef0*/
 s32 Tz__Ending__Control(void) asm("Tz__Ending__Control");
 s32 Tz__Ending__Control(void) {

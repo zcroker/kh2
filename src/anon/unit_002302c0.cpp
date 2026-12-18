@@ -291,6 +291,8 @@ struct E23c { T23* p; u32 x; };
 extern E23a* sa_event_spline_wk asm("sa_event_spline_wk");
 extern E23b* sa_event_entry_pool asm("sa_event_entry_pool");
 extern E23c* D_0035dce8 asm("D_0035dce8");
+// Event command: binds a spline command to a free spline work slot, linking the matching
+// event entry and spline data.
 /*TARGET 002308c8*/
 void sa__EVENT__set_bin_spline_seq(A23* a) asm("sa__EVENT__set_bin_spline_seq");
 void sa__EVENT__set_bin_spline_seq(A23* a) {

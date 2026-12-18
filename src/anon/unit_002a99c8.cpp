@@ -310,6 +310,7 @@ namespace n002aa098 {
 extern u32* jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isCharaNew(s32) asm("Tz__JmNewInfo__isCharaNew");
 u8* func_00294000(s32) asm("func_00294000");
+// Returns 1 if world `id` has a new Journal character entry (any world when < 0).
 s32 Tz__JmNewInfo__isWorldCharaNew(s32 id) asm("Tz__JmNewInfo__isWorldCharaNew");
 s32 Tz__JmNewInfo__isWorldCharaNew(s32 id)
 {
@@ -376,6 +377,8 @@ T2aa220* func_00294000_2aa220(s32) asm("func_00294000");
 JmSram* func_002a9d68_2aa220() asm("func_002a9d68");
 s32 func_002943e8_2aa220(E2aa220*) asm("func_002943e8");
 extern JmSram* D_0035f610_2aa220 asm("jm_new_info_flags");
+// Journal: marks as new every Ansem report the player owns that is not yet in the seen
+// list.
 void Tz__JmNewInfo__CheckAnsem() asm("Tz__JmNewInfo__CheckAnsem");
 void Tz__JmNewInfo__CheckAnsem()
 {
@@ -656,6 +659,7 @@ T2aa960* func_00294000_2aa960(s32) asm("func_00294000");
 JmSram* func_002a9d68_2aa960() asm("func_002a9d68");
 s32 func_002944d0_2aa960(E2aa960*) asm("func_002944d0");
 extern JmSram* D_0035f610_2aa960 asm("jm_new_info_flags");
+// Journal: marks as new every unlocked battle record that is not yet in the seen list.
 void Tz__JmNewInfo__CheckBattle() asm("Tz__JmNewInfo__CheckBattle");
 void Tz__JmNewInfo__CheckBattle()
 {
@@ -743,6 +747,8 @@ T2aabe8* func_00294000_2aabe8(s32) asm("func_00294000");
 JmSram* func_002a9d68_2aabe8() asm("func_002a9d68");
 s32 func_002a99c8_2aabe8(E2aabe8*) asm("Tz__JmQuest__GetQuestStat");
 extern JmSram* D_0035f610_2aabe8 asm("jm_new_info_flags");
+// Journal: marks as new every started quest (state not 0 or 3) that is not yet in the
+// seen list.
 void Tz__JmNewInfo__CheckQuest() asm("Tz__JmNewInfo__CheckQuest");
 void Tz__JmNewInfo__CheckQuest()
 {
@@ -841,6 +847,7 @@ struct T2aae88 { u8 pad[8]; s32 n; u8 pad2[4]; E2aae88 e[1]; };
 T2aae88* func_00294000_2aae88(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isQuestNew(s32) asm("Tz__JmNewInfo__isQuestNew");
 extern JmSram* D_0035f610_2aae88 asm("jm_new_info_flags");
+// Returns 1 if world `id` has a new Journal quest entry (any world when < 0).
 s32 Tz__JmNewInfo__isWorldQuestNew(s32 id) asm("Tz__JmNewInfo__isWorldQuestNew");
 s32 Tz__JmNewInfo__isWorldQuestNew(s32 id)
 {
@@ -872,6 +879,8 @@ extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 JmSram* func_002a9d68(void) asm("func_002a9d68");
 Tbl* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isQuestHist(s32) asm("Tz__JmNewInfo__isQuestHist");
+// Returns 1 if every new quest of world `id` (any world when < 0) has been seen; 0 if
+// one has not.
 s32 Tz__JmNewInfo__isWorldQuestHist(s32 id) asm("Tz__JmNewInfo__isWorldQuestHist");
 s32 Tz__JmNewInfo__isWorldQuestHist(s32 id) {
     s32 r = 1;
@@ -1032,6 +1041,8 @@ u8* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isMiniGameHist(s32) asm("Tz__JmNewInfo__isMiniGameHist");
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 static inline u32 Bit(u32* a, u32 i) { return a[i >> 5] & (1 << (i & 31)); }
+// Returns 1 if every new mini-game record of world `id` (any world when < 0) has been
+// seen; 0 if one has not.
 s32 Tz__JmNewInfo__isWorldMiniGameHist(s32 id) asm("Tz__JmNewInfo__isWorldMiniGameHist");
 s32 Tz__JmNewInfo__isWorldMiniGameHist(s32 id)
 {
@@ -1159,6 +1170,8 @@ JmSram* func_002a9d68(s32) asm("func_002a9d68");
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
+// Journal: marks as seen every treasure of Journal world `id` that has a progress flag
+// and is flagged new.
 void Tz__JmNewInfo__SetTreasureFlg(s32 id) asm("Tz__JmNewInfo__SetTreasureFlg");
 void Tz__JmNewInfo__SetTreasureFlg(s32 id) {
     u32* bits = func_002a9d68(id)->bits_ec;
@@ -1709,6 +1722,8 @@ s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 extern JmSram* D_0035f610_2ac748 asm("jm_new_info_flags");
 u8* YS__JIGSAW__Each(u8*) asm("YS__JIGSAW__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
+// Returns 1 if any puzzle info of Journal world `key` (any world when < 0) is flagged
+// new.
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32 key) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32 key)
 {
@@ -1764,6 +1779,7 @@ extern JmSram* D_0035f610_2ac8e0 asm("jm_new_info_flags");
 u8* func_001d9e30_2ac8e0(u8*) asm("YS__JIGSAW__Each");
 s32 func_002764b0_2ac8e0(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 JmSram* func_002a9d68_2ac8e0() asm("func_002a9d68");
+// Journal: marks as seen every puzzle info of Journal world `key` that is flagged new.
 void Tz__JmNewInfo__SetPuzzleInfoFlg(s32 key) asm("Tz__JmNewInfo__SetPuzzleInfoFlg");
 void Tz__JmNewInfo__SetPuzzleInfoFlg(s32 key)
 {
@@ -1918,6 +1934,9 @@ s32 Tz__JmNewInfo__isSynthesisNew(s32) asm("Tz__JmNewInfo__isSynthesisNew");
 s32 Tz__JmNewInfo__isStoryNew(s32, s32) asm("Tz__JmNewInfo__isStoryNew");
 s32 Tz__JmNewInfo__isPuzzlePieceNew(s32) asm("Tz__JmNewInfo__isPuzzlePieceNew");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
+// Returns 1 if anything in Jiminy's Journal is new: characters, reports, battles,
+// quests, mini-games, treasures, navigation, synthesis, puzzles, or album/story pages of
+// the 15 worlds.
 u8 Tz__JmNewInfo__isAnyNew(void) asm("Tz__JmNewInfo__isAnyNew");
 u8 Tz__JmNewInfo__isAnyNew(void) {
     s32 i;
@@ -2057,6 +2076,8 @@ void Tz__JmComplete__CheckSynthesis(void) asm("Tz__JmComplete__CheckSynthesis");
 void Tz__JmComplete__CheckPuzzle(void) asm("Tz__JmComplete__CheckPuzzle");
 void Tz__JmComplete__CheckStory(void) asm("Tz__JmComplete__CheckStory");
 s32 Tz__JmComplete__isStoryComp(s32) asm("Tz__JmComplete__isStoryComp");
+// Works out the Journal completion: resets the counts, then counts done/total entries in
+// every category plus the 15 story pages.
 void Tz__JmComplete__CheckAll(void) asm("Tz__JmComplete__CheckAll");
 void Tz__JmComplete__CheckAll(void) {
     jm_complete_done = 0;
@@ -2492,6 +2513,8 @@ U18_Evt* YS__TREASURE__TABLE__Each(U18_Evt*) asm("YS__TREASURE__TABLE__Each");
 U18_EvtInfo* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_002a43b0(U18_Evt*) asm("func_002a43b0");
+// Journal completion: counts the map (navigation, item type 22) treasures and marks the
+// ones the player has found.
 void Tz__JmComplete__CheckNavi(void) asm("Tz__JmComplete__CheckNavi");
 void Tz__JmComplete__CheckNavi(void) {
     U18_Evt* e = 0;
@@ -2806,6 +2829,7 @@ extern Prog2ae* jm_complete_flags asm("jm_complete_flags");
 List2ae* func_00294000(s32) asm("func_00294000");
 s32 func_002b3ac8(s8) asm("func_002b3ac8");
 static inline bool testb(u32* p, u32 n) { return p[n >> 5] & (1 << (n & 31)); }
+// Returns 1 if all pieces of puzzle `sel` (all puzzles when < 0) have been collected.
 s32 Tz__JmComplete__isPuzzlePieceComp(s32 sel) asm("Tz__JmComplete__isPuzzlePieceComp");
 s32 Tz__JmComplete__isPuzzlePieceComp(s32 sel) {
     s32 i = 0;
@@ -2839,6 +2863,8 @@ static inline u32 bt(u16* b, s32 i) { return b[(u32)i >> 4] & (1 << (i & 15)); }
 static inline void bs(u16* b, s32 i) {
     if (!bt(b, i)) b[(u32)i >> 4] |= 1 << (i & 15);
 }
+// Copies the finished puzzle flags from the save into the completion flags, then returns
+// 1 if puzzle `a0` (all when < 0) is finished.
 s32 Tz__JmComplete__isPuzzleGameComp(s32 a0) asm("Tz__JmComplete__isPuzzleGameComp");
 s32 Tz__JmComplete__isPuzzleGameComp(s32 a0) {
     s32 ret = 1;

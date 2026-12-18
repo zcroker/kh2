@@ -348,6 +348,8 @@ u32 fn(...) asm("fn");
 // Draw list node (same layout as N7 in vu1draw_draw_model_list).
 struct DrawNode { u8 pad_0x0[16]; u8* next; u8 pad_0x14[0x3c]; u32 cb80; u32 cb84; };
 typedef char check_DrawNode_cb80[((u32)&((DrawNode*)0)->cb80 == 80) ? 1 : -1];
+// Walks the VU1 draw node list and calls each node's two optional callbacks (offsets
+// 0x80 and 0x84) with the low byte of `arg`, adding a VIF1 flush tag after each node.
 void vu1draw_run_list_callbacks(u32 arg) asm("vu1draw_run_list_callbacks");
 void vu1draw_run_list_callbacks(u32 arg) {
     u32 argByte = arg & 0xff;

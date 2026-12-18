@@ -344,6 +344,9 @@ extern Ent D_003a9050[] asm("D_003a9050");
 s32 func_001917c0(void) asm("func_001917c0");
 s32 kn__Friend__searchWarpPoint(Obj*) asm("kn__Friend__searchWarpPoint");
 void kn__Friend__warpCntrl(Obj*, Ent*) asm("kn__Friend__warpCntrl");
+// Ally warp check: if a warp is already running it asks the object (vtable slot 24)
+// whether it is done and clears the warp flags when it is; otherwise, when warping is
+// allowed in the current mode, finds a warp point and warps the ally there.
 /*TARGET 001110e8*/
 void kn__Friend__warpCntrl_2(Obj* o) asm("kn__Friend__warpCntrl_2");
 void kn__Friend__warpCntrl_2(Obj* o)

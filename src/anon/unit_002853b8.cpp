@@ -571,6 +571,8 @@ static inline s32 Check286(u32* got, u32 i)
     if (!(cm_new_flg_bits[i >> 5] & m)) return 0;
     return (got[i >> 5] & m) != 0;
 }
+// Returns 1 if magic `id` has been seen; with `id` < 0 checks every flagged magic item
+// and returns 0 if any of them has not been seen yet.
 /*TARGET 00286160*/
 s32 Tz__CmNewFlg__isMagicHist(s32 id) asm("Tz__CmNewFlg__isMagicHist");
 s32 Tz__CmNewFlg__isMagicHist(s32 id)

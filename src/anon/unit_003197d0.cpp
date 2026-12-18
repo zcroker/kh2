@@ -234,6 +234,7 @@ struct St84 {
     s32 a[16]; s32 f64; s32 b[16]; s32 f132; s32 c[3]; s32 d[6]; s32 e[16]; s32 f[16]; s32 g[4];
     s32 f316, f320; Pr84 h[10]; Pr84 k[10]; s16 f484, f486;
 };
+// Clears all fixed arrays and counters of a 488-byte status block.
 /*TARGET 00319a60*/
 void clear_fixed_blocks(St84* s) asm("clear_fixed_blocks");
 void clear_fixed_blocks(St84* s)
@@ -690,6 +691,8 @@ struct Obj31a {
     u8 p, q;
 };
 void dk__TREASURE_INFO_BASE__operator_assign(u8*, u8*) asm("dk__TREASURE_INFO_BASE__operator_assign");
+// Assignment operator of a treasure record: copies all fields, including the treasure
+// info base part.
 /*TARGET 0031a1a0*/
 Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) asm("treasure_record_operator_assign");
 Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) {
@@ -1051,6 +1054,8 @@ extern char D_00347d70[] asm("D_00347d70");
 extern char dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void dk__TREASURE_PRIZE_INFO__dtor(void*) asm("dk__TREASURE_PRIZE_INFO__dtor");
 void dk__TREASURE_BOX_INFO__dtor(void*) asm("dk__TREASURE_BOX_INFO__dtor");
+// Destructor of the treasure info window: destroys its prize info entries and treasure
+// box info entries, then resets to the base 2D object vtable.
 /*TARGET 0031a790*/
 void dk__TREASURE_INFO__dtor(char* t) asm("dk__TREASURE_INFO__dtor");
 void dk__TREASURE_INFO__dtor(char* t) {

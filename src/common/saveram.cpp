@@ -86,6 +86,8 @@ s32 GetGameLevel(void* self) { return reinterpret_cast<Layout*>(self)->gameLevel
 // 00105870: the save id ("KH2J", "KH2E" or "KH2U" by region).
 namespace n00105870 {
 s32 func_00105c30() asm("func_00105c30");
+// Returns the save file magic word "KH2" plus a region letter: 'U' for region 2, 'J' for
+// regions 1 and 8, 'E' for others.
 u32 saveram_get_save_magic() asm("_Z22saveram_get_save_magicv");
 u32 saveram_get_save_magic() {
     s32 region = func_00105c30();

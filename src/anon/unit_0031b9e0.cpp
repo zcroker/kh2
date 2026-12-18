@@ -337,6 +337,8 @@ void func_00239700(void*) asm("func_00239700");
 extern u8 dk_counter_vtable asm("dk_counter_vtable");
 extern u8 dk_sprite_image_vtable asm("dk_sprite_image_vtable");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
+// Constructor of the HUD counter: sets the counter and image vtables, builds its image,
+// sequence and 13 sprites.
 /*TARGET 0031bc58*/
 void dk__COUNTER__ctor(DkCounter* t) asm("dk__COUNTER__ctor");
 void dk__COUNTER__ctor(DkCounter* t) {
@@ -368,6 +370,8 @@ extern void func_00239700(void*) asm("func_00239700");
 extern u8 dk_mission_gauge_vtable[] asm("dk_mission_gauge_vtable");
 extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+// Constructor of the mission gauge: sets the gauge and image vtables, builds its image,
+// sequence and 5 sprites.
 /*TARGET 0031bcf8*/
 void dk__MISSION_GAUGE__ctor(DkMissionGauge* t) asm("dk__MISSION_GAUGE__ctor");
 void dk__MISSION_GAUGE__ctor(DkMissionGauge* t) {
@@ -606,6 +610,8 @@ extern void* dk_obj2d_vtable asm("dk_obj2d_vtable");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00239870(void*) asm("func_00239870");
 void func_002361d0(void*) asm("func_002361d0");
+// Deleting destructor of the HUD counter: destroys its 13 sprites, sequence and image,
+// then frees the object.
 /*TARGET 0031c0f8*/
 void dk__COUNTER__dtor_delete(DkCounter* o) asm("dk__COUNTER__dtor_delete");
 void dk__COUNTER__dtor_delete(DkCounter* o) {
@@ -864,6 +870,8 @@ extern void func_002361d0(void*) asm("func_002361d0");
 extern u8 dk_mission_gauge_vtable[] asm("dk_mission_gauge_vtable");
 extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+// Destructor of the mission gauge: destroys its 5 sprites, sequence and image, and
+// resets to the base 2D object vtable.
 /*TARGET 0031c5d0*/
 void dk__MISSION_GAUGE__dtor(DkMissionGauge* t) asm("dk__MISSION_GAUGE__dtor");
 void dk__MISSION_GAUGE__dtor(DkMissionGauge* t) {
@@ -923,6 +931,8 @@ extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00239870(u8*) asm("func_00239870");
 typedef void (*FreeFn)(u8*, u8*);
 extern u8 dk_get_munny_vtable[] asm("dk_get_munny_vtable");
+// Deleting destructor of the "got munny" display: destroys its 7 number sequences and
+// sprite, then frees the object.
 /*TARGET 0031c6f8*/
 void dk__GET_MUNNY__dtor_delete(DkInfoNumber* p) asm("dk__GET_MUNNY__dtor_delete");
 void dk__GET_MUNNY__dtor_delete(DkInfoNumber* p) {
@@ -985,6 +995,8 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00239870(u8*) asm("func_00239870");
 extern u8 dk_next_exp_vtable[] asm("dk_next_exp_vtable");
+// Deleting destructor of the "next EXP" display: destroys its 7 number sequences and
+// sprite, then frees the object.
 /*TARGET 0031c838*/
 void dk__NEXT_EXP__dtor_delete(DkInfoNumber* p) asm("dk__NEXT_EXP__dtor_delete");
 void dk__NEXT_EXP__dtor_delete(DkInfoNumber* p) {
@@ -1499,6 +1511,8 @@ extern u8 dk_gauge_party_vtable[] asm("dk_gauge_party_vtable");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 typedef void (*Dtor)(u8*);
 typedef void (*VF31d1b8)(u8*, u8*);
+// Deleting destructor of the ally HP gauge: destroys its 5 and 4 element arrays and its
+// face icon, then frees the object.
 /*TARGET 0031d1b8*/
 void dk__GAUGE_FRIEND__dtor_delete(DkObj0034a848* o) asm("dk__GAUGE_FRIEND__dtor_delete");
 void dk__GAUGE_FRIEND__dtor_delete(DkObj0034a848* o) {
@@ -1873,6 +1887,8 @@ void dk__BILLBOARD_PLACE_M__dtor_delete(void** p) {
 
 // 0031d9b8 (was src/anon/auto80_199_queue.cpp)
 namespace n0031d9b8 {
+// Destructor of the EXP display: destroys its 7 sprites (back to front) and its
+// sequence, and resets to the base vtable.
 /*TARGET 0031d9b8*/
 void dk__Exp__dtor(u32 self) asm("_Z13dk__Exp__dtorj");
 void dk__Exp__dtor(u32 self) {

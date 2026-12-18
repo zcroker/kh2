@@ -102,6 +102,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
+// Builds an object's matrix leaning along the ground: gets the ground points under its
+// two collision spheres and uses the normalized direction between them.
 void YS__OBJ__make_matrix_lk(u8* p, u32 a1) asm("YS__OBJ__make_matrix_lk");
 void YS__OBJ__make_matrix_lk(u8* p, u32 a1)
 {

@@ -247,6 +247,9 @@ void KeVu0CopyVecXYZ(u8*, void*) asm("KeVu0CopyVecXYZ");
 void KeLnsLp_Update(void*) asm("KeLnsLp_Update");
 struct W1807V4 { f32 x, y, z, w; };
 struct W1807Arg { u8* s; u8* m; void* a; void* b; };
+// Particle KeLnsLp (lens/line loop) draw program: optionally updates its position from
+// the current object matrix, copies the object's colour/settings and updates it with the
+// view and projection matrices.
 /*TARGET 001fa668*/
 void pppKeLnsLpDraw(u8* a, u32 a1, PppPrgCtx* c) asm("pppKeLnsLpDraw");
 void pppKeLnsLpDraw(u8* a, u32 a1, PppPrgCtx* c) {

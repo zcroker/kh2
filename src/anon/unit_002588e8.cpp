@@ -1946,6 +1946,9 @@ void Tz__MCard__SetFreeSize(u32) asm("Tz__MCard__SetFreeSize");
 void Tz__MCard__SetSizeFullInfo(void) asm("Tz__MCard__SetSizeFullInfo");
 void func_002b4ee0(void) asm("func_002b4ee0");
 void func_00287c00(u32) asm("func_00287c00");
+// Save menu "check card space" step: once the memory card answer is in (mode 2) and no
+// warning is shown, finishes the check and, in mode 12, sets up the slot list; otherwise
+// starts the check (8000 KB needed), marks full slots and moves to mode 12.
 /*TARGET 0025af70*/
 void cmsave_ctrl_check_size(void) asm("cmsave_ctrl_check_size");
 void cmsave_ctrl_check_size(void) {
@@ -3257,6 +3260,8 @@ void cmsave_fade_out_sound(void) {
 // 0025cd78 (was src/anon/auto80_199_queue.cpp)
 namespace n0025cd78 {
 u32 func_002597f0(void) asm("_Z13func_002597f0v");
+// When the fade has finished (fade state 4), shuts down the ending screen: stops the
+// menu, frees its parts and the ending sound buffer.
 /*TARGET 0025cd78*/
 void func_0025cd78(void) asm("_Z13func_0025cd78v");
 void func_0025cd78(void) {

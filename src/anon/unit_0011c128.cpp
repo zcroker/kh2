@@ -1596,6 +1596,8 @@ void kn__ModelObj__playAnimation(KnModelObj* o, f32 t) {
 
 // 0011ea98 (was src/anon/auto80_199_queue.cpp)
 namespace n0011ea98 {
+// Sets texture animation `a1` on every texture animation work in the model's animation
+// list that accepts it.
 /*TARGET 0011ea98*/
 void kn__ModelObj__setTexanm(u32 modelObj, u32 a1) asm("_Z23kn__ModelObj__setTexanmjj");
 void kn__ModelObj__setTexanm(u32 modelObj, u32 a1) {
@@ -1620,6 +1622,8 @@ void kn__ModelObj__setTexanm(u32 modelObj, u32 a1) {
 
 // 0011eb08 (was src/anon/auto80_199_queue.cpp)
 namespace n0011eb08 {
+// Sets texture animation `a1` back to its default sequence on every texture animation
+// work in the model's list that accepts it.
 /*TARGET 0011eb08*/
 void kn__ModelObj__setDefaultTexanm(u32 modelObj, u32 a1) asm("_Z30kn__ModelObj__setDefaultTexanmjj");
 void kn__ModelObj__setDefaultTexanm(u32 modelObj, u32 a1) {
@@ -1644,6 +1648,8 @@ void kn__ModelObj__setDefaultTexanm(u32 modelObj, u32 a1) {
 
 // 0011eb78 (was src/anon/auto80_199_queue.cpp)
 namespace n0011eb78 {
+// Resets the default sequence on every texture animation work in the model's animation
+// list that accepts id `a1`.
 /*TARGET 0011eb78*/
 void kn__ModelObj__resetDefaultTexanm(u32 modelObj, u32 a1) asm("_Z32kn__ModelObj__resetDefaultTexanmjj");
 void kn__ModelObj__resetDefaultTexanm(u32 modelObj, u32 a1) {
@@ -2310,6 +2316,9 @@ struct Obj {
 };
 void obj_clear_16_onwards(Obj*) asm("obj_clear_16_onwards");
 void obj_init_and_call(Mdl*, Obj*) asm("obj_init_and_call");
+// Creates a model object for model data `mdl` using allocator `al`: allocates the object
+// plus a per-part visibility table, clears its fields, marks every part as visible (2),
+// then runs the model init. Returns the object.
 Obj* func_0011f5d8(Mdl* mdl, Alloc* al) asm("func_0011f5d8");
 Obj* func_0011f5d8(Mdl* mdl, Alloc* al)
 {

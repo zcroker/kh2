@@ -878,6 +878,9 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 YS__ACTION_JUMP__calc_movement_y(void*, void*) asm("YS__ACTION_JUMP__calc_movement_y");
 Vec4 kn__MotionPrototype0__calcLimitValue(f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 s32 YS__MOTION__is_in_loop(void*) asm("YS__MOTION__is_in_loop");
+// Dusk jump movement: during the jump time only the vertical move is returned;
+// afterwards the horizontal move comes from the motion (limited), and vertical movement
+// stops once motion 156 is no longer looping.
 Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) asm("YS__ACTION_DUSKJUMP__calc_movement");
 Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) {
     Vec4 r;
@@ -1246,6 +1249,8 @@ u32 func_001a1540(u32 a0) {
 
 // ---- 001a15d0 from src/anon/auto80_199_queue.cpp
 namespace n001a15d0 {
+// Allocates and loads the stat sheet for party member `a0`. For Sora (1) and id 14 it
+// links the battle save data and, when `a1` >= 0, applies form `a1`. Returns the sheet.
 u32 func_001a15d0(u32 a0, s32 a1) asm("_Z13func_001a15d0ji");
 u32 func_001a15d0(u32 a0, s32 a1) {
     u32 s1 = a0;
@@ -1300,6 +1305,9 @@ u32 func_001a16b0(s32 kind, s32 n) {
 // ---- 001a1728 from src/anon/auto80_199_queue.cpp
 namespace n001a1728 {
 void* YS__SHEET__alloc() asm("_Z16YS__SHEET__allocv");
+// Allocates and loads the stat sheet for party member `part_idArg` with its party RAM;
+// for Sora (1) and id 14 it also links the battle save data and applies form `a1`.
+// Returns the sheet.
 u32 func_001a1728(u32 a0, u32 a1) asm("_Z13func_001a1728jj");
 u32 func_001a1728(u32 part_idArg, u32 a1) {
     u32 part_id = part_idArg;
@@ -1744,6 +1752,9 @@ s32 YS__SHEET__calc_damage(YsSheet* s, W1635Attack* a, W1635AttackData* ad, s32 
 namespace n001a2108 {
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 extern s32 D_0032dfc8 asm("D_0032dfc8");
+// Adjusts value `v` (damage) for the game difficulty: on difficulty 0, 2 and 3 it scales
+// it (rounded up) when the sheet owner is the player side (flag 0x4) or when the other
+// object `b` is. Returns the value.
 s32 YS__SHEET__adjust_game_level(u8* a, s32 v, u8* b) asm("YS__SHEET__adjust_game_level");
 s32 YS__SHEET__adjust_game_level(u8* a, s32 v, u8* b) {
     if (v > 0 && YS__OBJ__is_exist((u32)((YsSheet*)a)->owner)) {

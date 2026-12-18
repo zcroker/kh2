@@ -323,6 +323,9 @@ void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
 void func_0018f028(void*) asm("func_0018f028");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
+// Base destructor of the Stitch ally personality: frees the 24 effect entries and clears
+// them, ends the handle at 0x620, destroys the entry array and runs the
+// FriendPersonality base destructor.
 /*TARGET 00117d18*/
 void kn__Stitch__dtor_base(u8* p) asm("kn__Stitch__dtor_base");
 void kn__Stitch__dtor_base(u8* p) {

@@ -1623,7 +1623,7 @@ void YS__COLLISION_FLAG__enable(u8*, u32);
 typedef void (*Fn80)(u8*, u32, u32, u8*, u32);
 // 00198ae0: moved to src/anon/unit_00197fe0.cpp
 extern u32 ys_status_flags;
-extern u8 D_0036d8b8[];
+extern u8 str_act_reraise[];
 void func_001c8ba8(void);
 u8* func_001050d8(s32);
 u32 func_0016e920(s32);

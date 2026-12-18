@@ -250,6 +250,9 @@ static inline f32 vlen(void* v) {
                  : "=f"(r) : "r"(v) : "$8");
     return r;
 }
+// Ally follow step: updates the follow movement, then for follow modes 12/15/16 (and 13)
+// caps the move speed so it is at least the party leader's current speed (plus 2 for
+// modes 12/15/16).
 /*TARGET 00110500*/
 void kn__Friend__followPlayer(u8* p) asm("kn__Friend__followPlayer");
 void kn__Friend__followPlayer(u8* p) {
@@ -286,6 +289,9 @@ void Friend::followEnemy() {
 // 00110630 (was src/anon/auto80_199_queue.cpp)
 namespace n00110630 {
 u32 kn_friend_can_attack_target(u8* a0) asm("_Z27kn_friend_can_attack_targetPh");
+// Ally default action: if the ally is not locked out (flag 0x1000) and can attack its
+// target it switches to the attack routine; otherwise, unless flag 0x20000 is set, it
+// follows the player.
 /*TARGET 00110630*/
 /*AMBIG*/ void func_00110630(u8* a0);
 void func_00110630(u8* fdObjArg) {

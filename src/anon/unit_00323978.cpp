@@ -300,6 +300,8 @@ static inline void ctor_323(u8* e) {
     *(u32*)e = (u32)dk_sprite_message_vtable;
     ((DkSpriteMessage*)e)->text = 0;
 }
+// Constructs the three message sprite arrays of the item status widget (5, 5 and 15
+// entries).
 /*TARGET 00323e98*/
 void func_00323e98(u8* p) asm("func_00323e98");
 void func_00323e98(u8* p) {

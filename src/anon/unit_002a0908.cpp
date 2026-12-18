@@ -328,6 +328,9 @@ extern u32 jiminy_item_seq asm("jiminy_item_seq");
 extern u32 jiminy_item_image asm("jiminy_item_image");
 extern u32 jiminy_layout asm("jiminy_layout");
 static inline Sub2a1* sub2a1(u8* p) { return (Sub2a1*)&((JmDiagramLayout*)p)->cursor.seq; }
+// Journal character diagram: creates the cursor sprite and places it at the selected
+// slot (or the centre of the area), then works out the selected item and creates the
+// active mark.
 /*TARGET 002a10e0*/
 void Tz__JmDiagram__CreateCursor(void) asm("Tz__JmDiagram__CreateCursor");
 void Tz__JmDiagram__CreateCursor(void) {
@@ -540,6 +543,8 @@ u8* jmdiagram_info3_entry(u16) asm("jmdiagram_info3_entry");
 u32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 void message_format(u32, u8*, s32, u32) asm("message_format");
 void func_002595e8(u8*, u32) asm("func_002595e8");
+// Journal character diagram: sets the name text of the selected character (with the
+// world name filled in for some characters), or clears it when none is selected.
 /*TARGET 002a17e8*/
 void Tz__JmDiagram__SetCharaName(void) asm("Tz__JmDiagram__SetCharaName");
 void Tz__JmDiagram__SetCharaName(void) {

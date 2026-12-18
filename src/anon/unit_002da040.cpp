@@ -238,6 +238,8 @@ s32 is_field340_eq14(Obj2da*) asm("is_field340_eq14");
 // is_field340_eq14
 s32 func_001c0cd8(u32) asm("func_001c0cd8");
 Range2da* func_002d73f0(u32) asm("func_002d73f0");
+// Honey hunt minigame: returns 1 if point `p` is within reach (near or far radius) of
+// the object or, for multi-point objects, of any of its 8 points.
 /*TARGET 002da3d8*/
 s32 func_002da3d8(Obj2da* o, const Vq* p) asm("func_002da3d8");
 s32 func_002da3d8(Obj2da* o, const Vq* p) {

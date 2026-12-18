@@ -411,6 +411,9 @@ void npc_rtn_action_reset(u8*) asm("npc_rtn_action_reset");
 s32 func_001883d8(u8*, const char*) asm("func_001883d8");
 void func_001880b0(u8*, const char*) asm("func_001880b0");
 struct Q265g { u8 pad[8]; u8* t; u8 pad1[2620]; s32 a; u8 pad2[180]; f32 f2816; u32 b0 : 1; u32 rest : 31; Q265g* o; };
+// NPC after talking: for routine state 15 restarts its motion (and its partner's); when
+// not in a special mode stops the look-at, resets the routine action and timer; then
+// runs the "after_talk" script if present.
 void YS__NPC__after_talk(Q265g* p, f32 x) asm("YS__NPC__after_talk");
 void YS__NPC__after_talk(Q265g* p, f32 x) {
     u8* q;

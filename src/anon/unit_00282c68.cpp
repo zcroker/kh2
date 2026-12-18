@@ -131,6 +131,7 @@ void Tz__ItemInfo__SortItemInfo(SortList* l) {
 
 // 00282ec0 (was src/anon/auto80_199_queue.cpp)
 namespace n00282ec0 {
+// Returns 1 if any table entry with key `a0` has its story flag set.
 /*TARGET 00282ec0*/
 u32 func_00282ec0(u32 a0) asm("_Z13func_00282ec0j");
 u32 func_00282ec0(u32 a0) {

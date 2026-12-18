@@ -655,6 +655,8 @@ void LayFileBuildData(void*, u32) asm("strcpy");
 void LayFileSetImdData(u32, u32) asm("strcat");
 void LayFileReset() asm("_ZN2Tz12LayFileResetEv");
 void LoadDataFlush() asm("_ZN2Tz13LoadDataFlushEv");
+// Journal album page: requests loading the picture of album entry `albumIndex` unless
+// the loader is busy, and remembers whether it was requested.
 /*TARGET 00298fe8*/
 void JmAlbum::RequestGraLoad(s32 albumIndex) {
     u8 buf[32];

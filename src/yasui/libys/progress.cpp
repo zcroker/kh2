@@ -60,6 +60,8 @@ void worldmap__Key__setTable(u32) asm("worldmap__Key__setTable");
 
 static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 
+// Loads the story progress file: stores the 19 world tables and sets the world point,
+// world flag, episode, world, darkness, link and world map key tables.
 void YS__PROGRESS__Read(void) asm("YS__PROGRESS__Read");
 void YS__PROGRESS__Read(void)
 {

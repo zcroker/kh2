@@ -384,6 +384,8 @@ extern u32 menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 u32 func_00258cd8(...) asm("func_00258cd8");
 u32 func_00258c18(...) asm("func_00258c18");
+// Returns nonzero while the menu fade is still running (the save menu fade if active,
+// else the fade sprite).
 /*TARGET 002887c8*/
 u32 MenuBasic::isExistFade() {
     u32 result = 0;

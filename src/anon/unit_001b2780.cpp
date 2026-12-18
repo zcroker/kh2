@@ -1156,6 +1156,9 @@ void YS__BTLOBJ__exec_reflect_default(u8*, O*, u8*, u32, f32) asm("YS__BTLOBJ__e
 void act_clear(u8*) asm("_ZN2YS3ACT5clearEv");
 u32 YS__ATTACKPARAM__get_reflect_act(D40*) asm("YS__ATTACKPARAM__get_reflect_act");
 void act_push(u8*, u32) asm("_ZN2YS3ACT4pushEPc");
+// Reflect handler: retargets the attacker, lets the script VM react (event 19), runs the
+// default reflect unless already handled or reflect type 2, and pushes the reflect
+// action. Marks the attack handled.
 void func_001b3f88(u8* self, O** po, u8** pk) asm("func_001b3f88");
 void func_001b3f88(u8* self, O** po, u8** pk) {
     w3cb0(self, ((YsU1bSrc*)*pk)->attacker);

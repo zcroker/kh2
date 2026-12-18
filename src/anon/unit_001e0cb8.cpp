@@ -119,6 +119,7 @@ inline static M *get(Obj *o)
 {
   return &ryj_last_xemnus_laser_instance->arr[o->idx];
 }
+// Sets the translation (row 3) of the laser object's matrix to `v`.
 /*TARGET 001e0d08*/
 void ryj_laser_set_matrix_pos(Obj *o, f32 *v) asm("ryj_laser_set_matrix_pos");
 void ryj_laser_set_matrix_pos(Obj *o, f32 *v)
@@ -706,6 +707,9 @@ struct O17 {
     u8* x3524; u8* x3528; s32 x3532; u32 x3536; u32 x3540; u32 x3544; u32 x3548; u32 x3552;
     u8 pad2[3568 - 3556]; s32 x3568; u8 pad3[3584 - 3572]; s32 x3584;
 };
+// Final Xemnas laser set-up: clears the work arrays, sizes and allocates the position
+// and laser buffers (15 rings of growing size), inits each laser and gets a new combo
+// group.
 /*TARGET 001e17b8*/
 void ryj__LAST_XEMNUS_LASER__init(O17* p) asm("ryj__LAST_XEMNUS_LASER__init");
 void ryj__LAST_XEMNUS_LASER__init(O17* p) {
@@ -1098,6 +1102,9 @@ void ryj__LAST_XEMNUS_LASER__stop_se(u8*) asm("ryj__LAST_XEMNUS_LASER__stop_se")
 void ryj__LAST_XEMNUS_LASER__exec_lasers(u8*) asm("ryj__LAST_XEMNUS_LASER__exec_lasers");
 void ryj__LAST_XEMNUS_LASER__sort_pos_list_10(u8*) asm("ryj__LAST_XEMNUS_LASER__sort_pos_list_10");
 void ryj__LAST_XEMNUS_LASER__sort_pos_list_200(u8*) asm("ryj__LAST_XEMNUS_LASER__sort_pos_list_200");
+// Final Xemnas laser update: stops when the owner is gone, runs the current state
+// (start, activate, wait, attack, attack all, stop sound), then updates the lasers,
+// sorts their position lists and advances the timers.
 /*TARGET 001e2298*/
 void ryj__LAST_XEMNUS_LASER__exec_state(u8* p) asm("ryj__LAST_XEMNUS_LASER__exec_state");
 void ryj__LAST_XEMNUS_LASER__exec_state(u8* p) {
@@ -2779,6 +2786,8 @@ s32* ppp_counted_list_skip(void*, s32) asm("_Z21ppp_counted_list_skipji");
 /*AMBIG-MULTI*/ /* ppp_dpd_load_textures_masked */
 extern "C" char str_assert_pchbuf_align16[], str_assert_nidx_lt_petc_useid_len[], str_assert_nidx_nonneg[], str_assert_pchdpddata_nonnull[];
 void ppp_tex_load_image(u32, s32) asm("ppp_tex_load_image");
+// Loads the particle textures of a DPD data block whose bits are set in `bits` (one bit
+// per texture), at texture slot `k`.
 /*TARGET 001e5458*/
 void ppp_dpd_load_textures_masked(u32* p, u8* bits, s16 k) asm("ppp_dpd_load_textures_masked");
 void ppp_dpd_load_textures_masked(u32* p, u8* bits, s16 k) {
@@ -3762,6 +3771,9 @@ u32 printf(const char*, ...) asm("printf");
 // device_vprintf_va
 u32 pppGetPdata(void*) asm("pppGetPdata");
 void pppStartPart(void*, u32, s32) asm("pppStartPart");
+// Starts a particle part manager with part data `a`, index `b` and wait time `f`.
+// Asserts (and returns 0) if the part data is missing; otherwise starts the part and
+// returns 1.
 /*TARGET 001e6c40*/
 s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) asm("pppStartPartMng");
 s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) {
@@ -3930,6 +3942,9 @@ typedef union { f32 f; u128 q; } FQ;
 extern FQ D_01d9e830 asm("D_01d9e830");
 extern "C" u128 ppp_proj_matrix, D_01d9e8d0, D_01d9e8e0, D_01d9e8f0;
 extern u8 ppp_proj_camera_matrix[] asm("ppp_proj_camera_matrix");
+// Sets the particle system's camera: saves the previous camera matrix and position,
+// stores the new camera and projection matrices, position and look-at point, and
+// computes the inverse and combined matrices.
 /*TARGET 001e6ed8*/
 void pppSetPartMatrix(u128* a, u128* b, u128* c, u128* d) asm("pppSetPartMatrix");
 void pppSetPartMatrix(u128* a, u128* b, u128* c, u128* d) {
@@ -4753,6 +4768,8 @@ void pppStartPart(Obj* o, s32* d, s32 go) {
 // 001e8180 (was src/anon/batch_w331.c)
 namespace n001e8180 {
 typedef union { s32 w; u8* p; s16 h[2]; u8 c; } U331;
+// Prepares a loaded particle data (PDT) block: turns its stored offsets into pointers,
+// relative to `p` or to the 72-byte records at `base`.
 /*TARGET 001e8180*/
 void pppInitPdt(u8* p, u8* base) asm("pppInitPdt");
 void pppInitPdt(u8* p, u8* base) {

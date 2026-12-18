@@ -221,6 +221,8 @@ struct P_de0a0 { u8 pad[0x38]; f32 f; };
 Res_de0a0* eff_create_001dcff0(f32, void*, u16) asm("_ZN3ryj6EFFECT6CreateERNS_11EFFECT_DATAEjjjif");
 Node_de0a0* pax_heap_alloc_1(s32) asm("pax_heap_alloc_1");
 void ryj__PAX__MANAGER__MANAGER_2(f32, Node_de0a0*, Res_de0a0*, u16*, P_de0a0*) asm("ryj__PAX__MANAGER__MANAGER_2");
+// Creates a pax effect bound to `owner`: creates the effect, allocates a manager node
+// for it and pushes the node on the front of the owner's pax list. Returns the effect.
 /*TARGET 001de0a0*/
 Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* owner, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) asm("ryj__PAX__create_bind");
 Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* owner, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) {

@@ -423,6 +423,8 @@ static inline void addv(V4* out, V4* a, V4* b) {
                  : : "r"(&t), "r"(a), "r"(b) : "memory");
     qcopy(out, &t);
 }
+// First-person (subjective) camera: wraps yaw and pitch into range, clamps pitch to its
+// limits, and sets the look-at point 350 units ahead of the eye along that yaw/pitch.
 void dk__ObjCamera__calcSubjective(ObjCamData* p) asm("dk__ObjCamera__calcSubjective");
 void dk__ObjCamera__calcSubjective(ObjCamData* p) {
     p->subj_yaw = func_0017ce10(p->subj_yaw);
@@ -722,6 +724,9 @@ void createTask(void) {
 
 // ---- 00140d38 from src/anon/auto80_199_queue.cpp
 namespace n00140d38 {
+// Points the field camera at object `target` with camera preset `preset`: unless the
+// current camera mode is 7 it reloads the preset and, outside mode 1, pushes camera
+// number 0.
 void func_00140d38(u32 target, u32 preset) asm("_Z13func_00140d38jj");
 void func_00140d38(u32 target, u32 preset) {
     ObjCamData* s0 = (ObjCamData*)dk_obj_camera_instance;

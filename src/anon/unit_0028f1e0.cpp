@@ -1203,6 +1203,8 @@ void jm_unload(u8* j) {
 namespace n00290a90 {
 u32 memset(...) asm("memset");
 void func_00323e98(u32) asm("func_00323e98");
+// Item status widget constructor: base init, clears the layout and ids (to -1), clears
+// 16 bytes and fills 7 bytes with 100.
 void itemstat_ctor_a(u32 self) asm("itemstat_ctor_a");
 void itemstat_ctor_a(u32 self) {
     func_00323e98(self);

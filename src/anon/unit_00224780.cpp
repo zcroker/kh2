@@ -533,11 +533,11 @@ namespace n00224c20 {
 char* sa__EVENT__getProjectName(void) asm("sa__EVENT__getProjectName");
 // get_data_1dbd8f8
 s32 strncmp(const char*, const char*, s32) asm("strncmp");
-extern const char R_00370cd8[16] asm("D_00370cd8") __attribute__((aligned(4))) = "lm_event_901";
-extern const char R_00370ce8[16] asm("D_00370ce8") __attribute__((aligned(4))) = "lm_event_902";
-extern const char R_00370cf8[16] asm("D_00370cf8") __attribute__((aligned(4))) = "lm_event_903";
-extern const char R_00370d08[16] asm("D_00370d08") __attribute__((aligned(4))) = "lm_event_904";
-extern const char R_00370d18[16] asm("D_00370d18") __attribute__((aligned(4))) = "lm_event_905";
+extern const char R_00370cd8[16] asm("str_lm_event_901") __attribute__((aligned(4))) = "lm_event_901";
+extern const char R_00370ce8[16] asm("str_lm_event_902") __attribute__((aligned(4))) = "lm_event_902";
+extern const char R_00370cf8[16] asm("str_lm_event_903") __attribute__((aligned(4))) = "lm_event_903";
+extern const char R_00370d08[16] asm("str_lm_event_904") __attribute__((aligned(4))) = "lm_event_904";
+extern const char R_00370d18[16] asm("str_lm_event_905") __attribute__((aligned(4))) = "lm_event_905";
 /*TARGET 00224c20*/
 s32 sa__EVENT__checkMusicalMemory(void) asm("sa__EVENT__checkMusicalMemory");
 s32 sa__EVENT__checkMusicalMemory(void) {
@@ -1312,6 +1312,9 @@ extern s32 sa_event_end_frame asm("sa_event_end_frame");
 extern s32 D_0035de2c asm("D_0035de2c");
 extern u8 D_0035de56 asm("D_0035de56");
 static inline s32 is4_w2387() { return ((DkFade*)func_0014ac08())->state == 4; }
+// Checks if the event should end: ends when the skip/end condition fires or the end
+// frame is reached; near the end it restores the game speed and ends early once the
+// voice and sound are done.
 /*TARGET 00225b88*/
 void sa__EVENT__checkEnd(void) asm("sa__EVENT__checkEnd");
 void sa__EVENT__checkEnd(void) {
@@ -2093,6 +2096,9 @@ extern u32 sa_event_mission_effect asm("sa_event_mission_effect");
 extern u8 D_0035de15 asm("D_0035de15");
 extern u8 D_0035de0c asm("D_0035de0c");
 extern u8 D_0035de44 asm("D_0035de44");
+// Starts running event `a` with the given callback and settings (countdown mode, round
+// number, mission effect): ends a running event first, resets state, inits, sets the
+// project name and creates the event task.
 /*TARGET 00226ac0*/
 s32 sa__EVENT__event_run(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("sa__EVENT__event_run");
 s32 sa__EVENT__event_run(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
@@ -2536,6 +2542,8 @@ init:
 
 // 00227200 (was src/anon/auto80_199_queue.cpp)
 namespace n00227200 {
+// Event set-up: mutes background sound, inits the camera fade, sets state 1, resets read
+// waits and work blocks, inits the event and secret movie, and clears the event flags.
 /*TARGET 00227200*/
 void sa__EVENT__event_init(u32 a0) asm("_Z21sa__EVENT__event_initj");
 void sa__EVENT__event_init(u32 a0) {
@@ -3171,6 +3179,8 @@ void sa__EVENT__audio_ctrl(void) asm("sa__EVENT__audio_ctrl");
 void sa__EVENT__read_ctrl(void) asm("sa__EVENT__read_ctrl");
 void event_update_frame(void) asm("event_update_frame");
 void TASK__kill(void*) asm("TASK__kill");
+// Event task: while the event is running (state 3) updates the camera, entries, motions,
+// splines, lights, audio, file reads and frame. Kills itself when the stop flag is set.
 void func_00228058(void* t) asm("func_00228058");
 void func_00228058(void* t) {
     if (sa_event_state == 3) {

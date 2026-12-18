@@ -882,6 +882,8 @@ void func_002ccf90(u8* p) {
 
 // ---- 002ccf98 from src/anon/auto80_199_queue.cpp
 namespace n002ccf98 {
+// Path update: when a path is active, adds the target's position if the target still
+// exists; otherwise clears the active path.
 void func_002ccf98(u32 path) asm("_Z13func_002ccf98j");
 void func_002ccf98(u32 path) {
     u32 path_copy = path;

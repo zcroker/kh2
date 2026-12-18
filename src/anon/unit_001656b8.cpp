@@ -157,6 +157,8 @@ struct U0_LinkPool { U0_Link e[64]; s32 freeIdx[64]; s32 nfree; };
 extern U0_LinkList dk_obj_occ_list asm("dk_obj_occ_list");
 extern U0_LinkPool* D_0034c7a0 asm("D_0034c7a0");
 void func_00106420(void*) asm("func_00106420");
+// Destroys an object collision (ObjOcc) entry: unlinks it from the list, frees its
+// buffer and returns its index to the pool's free list.
 void dk__ObjOcc__destroy(U0_Link* n) asm("dk__ObjOcc__destroy");
 void dk__ObjOcc__destroy(U0_Link* n) {
     U0_Link* prev;

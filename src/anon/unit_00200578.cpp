@@ -233,6 +233,8 @@ extern W260Q D_01d9e8a0 asm("D_01d9e8a0");
 extern W260Q D_01d9e8b0 asm("D_01d9e8b0");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 D_01d9e940[] asm("D_01d9e940");
+// Particle world matrix for the "wood" billboard type: copies position and scale, builds
+// an axis set facing along the view direction and multiplies it with the projection.
 /*TARGET 00200950*/
 void pppRyjDrawMatrixWorldWoodCon(u8* p, PppCmd* q) asm("pppRyjDrawMatrixWorldWoodCon");
 void pppRyjDrawMatrixWorldWoodCon(u8* p, PppCmd* q)

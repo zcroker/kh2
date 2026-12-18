@@ -242,6 +242,7 @@ void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) {
 
 // 001b8c70 (was src/anon/auto80_199_queue.cpp)
 namespace n001b8c70 {
+// World flag code: sets each flag listed in the command to `a1`.
 void YS__WORLDFLAG__CodeParser(u32 a0, u32 a1) asm("_Z25YS__WORLDFLAG__CodeParserjj");
 void YS__WORLDFLAG__CodeParser(u32 a0, u32 a1) {
     u32 index = 0;
@@ -489,6 +490,8 @@ s32 YS__COMMAND_ELEM__can_use(YsCommandElem* o, u8* p) {
 
 // 001b91d0 (was src/anon/auto80_199_queue.cpp)
 namespace n001b91d0 {
+// Returns bit `a1` of a command element's flag word, following the element's link to its
+// base element first when it has one.
 u32 func_001b91d0(u32 a0, u32 a1) asm("_Z13func_001b91d0jj");
 u32 func_001b91d0(u32 a0, u32 a1) {
     u32 shift = a1;
@@ -512,6 +515,9 @@ u32 func_001b91d0(u32 a0, u32 a1) {
 
 // 001b9230 (was src/anon/auto80_199_queue.cpp)
 namespace n001b9230 {
+// Sets up the object system: starts the object tasks, creates the friend task manager
+// and registers its update callback, inits allies, starts the object task loop, the
+// action system and object collision.
 void func_001b9230() asm("_Z13func_001b9230v");
 void func_001b9230() {
     D_01d48db8 = 0;
@@ -1121,7 +1127,7 @@ void func_001ba740(void) asm("func_001ba740");
 void YS__ATTACK__Exit(void) asm("YS__ATTACK__Exit");
 void func_001d6c58(void) asm("func_001d6c58");
 extern W93Ob* ys_obj_list asm("ys_obj_list");
-extern u8 D_0036dbd8[] asm("D_0036dbd8");
+extern u8 str_event[] asm("str_event");
 void func_00188120(void*, void*) asm("func_00188120");
 s32 func_001c0cd8(W93Ob*) asm("func_001c0cd8");
 void YS__OBJ__reset_first_pos(W93Ob*) asm("YS__OBJ__reset_first_pos");
@@ -1140,7 +1146,7 @@ void YS__OBJ__LeaveAll(s32 lim)
         if (o->vt->prio(o) >= lim) {
             o->vt->kill(o);
         } else {
-            func_00188120(o->f768, D_0036dbd8);
+            func_00188120(o->f768, str_event);
             if (!func_001c0cd8(o)) YS__OBJ__reset_first_pos(o);
         }
     }

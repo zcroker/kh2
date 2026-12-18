@@ -722,6 +722,9 @@ u32 func_0023aa18(u8*) asm("func_0023aa18");
 u32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void mumi_mark_current_seen(void) asm("mumi_mark_current_seen");
+// MUMI pause menu "new" marks: for each top menu entry whose bit is set in the new-item
+// mask, creates a mark sprite (sequence 38) attached to the entry, then marks the
+// current page as seen. Skipped if already made or nothing is new.
 /*TARGET 002491d0*/
 void Tz__MUMI__CreateNewMark(void) asm("Tz__MUMI__CreateNewMark");
 void Tz__MUMI__CreateNewMark(void)

@@ -794,6 +794,8 @@ void func_00138c78(u32, s32*, s32*) asm("func_00138c78");
 s32 func_0023aa18(u32) asm("func_0023aa18");
 s32 func_0023aa38(u32) asm("func_0023aa38");
 void func_00138c68(u32, s32, s32) asm("func_00138c68");
+// Save/load list: replaces the list selector with the confirm selector (layer 30064) and
+// moves its options onto the warning window.
 /*TARGET 002b4c88*/
 void Tz__CmSLBase__SetupWarningConfirm(void* p) asm("Tz__CmSLBase__SetupWarningConfirm");
 void Tz__CmSLBase__SetupWarningConfirm(void* p) {
@@ -969,6 +971,8 @@ extern u8* cm_sl_seq_num_tbl asm("cm_sl_seq_num_tbl");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 u32 func_0028acc8(u32) asm("func_0028acc8");
 u32 func_0028ae28(u32, u32) asm("func_0028ae28");
+// Returns nonzero when the save/load warning window is in its loop animation and (if a
+// confirm selector exists) its first option is ready.
 /*TARGET 002b4ff8*/
 u32 CmSLBase_isLoopWarningWin() asm("_ZN2Tz8CmSLBase16isLoopWarningWinEv");
 u32 CmSLBase_isLoopWarningWin() {
@@ -1151,6 +1155,8 @@ extern u8* D_0035f658 asm("D_0035f658");
 extern u8* cm_sl_seq_num_tbl asm("cm_sl_seq_num_tbl");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 u32 func_0028ae28(u32, u32) asm("func_0028ae28");
+// Returns nonzero when the save/load list frame is in its loop animation and the list
+// selector's first entry is ready.
 /*TARGET 002b5490*/
 u32 CmSLBase_isLoopList() asm("_ZN2Tz8CmSLBase10isLoopListEv");
 u32 CmSLBase_isLoopList() {

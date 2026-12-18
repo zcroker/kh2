@@ -933,6 +933,8 @@ void func_00107330(void*, f32, f32, f32) asm("func_00107330");
 void func_00107340(void*, f32, f32, f32) asm("func_00107340");
 void func_00107350(void*, f32, f32, f32) asm("func_00107350");
 void func_00107360(void*, f32) asm("func_00107360");
+// Gummi battle camera set-up: sets two projections and two cameras with fixed eye, look-
+// at, up vectors and roll, and FOV 1.5.
 void gb__PLAYER_CAMERA__exec(void) asm("gb__PLAYER_CAMERA__exec");
 void gb__PLAYER_CAMERA__exec(void) {
     func_00106998(0);

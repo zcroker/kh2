@@ -13,6 +13,8 @@ extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 ppp_part_matrix asm("ppp_part_matrix");
 void sceVu0ApplyMatrix(f32*, void*, f32*) asm("sceVu0ApplyMatrix");
 struct ShiPolyV { u8 p0[16]; f32 f_10; };
+// Computes the two end points of a particle line (half the length above and below),
+// moved by the current object matrix and, when flagged, the part matrix.
 /*TARGET 00201bb0*/
 void ryj_shipoly_line_ends(u8* p, f32* v1, f32* v2) asm("ryj_shipoly_line_ends");
 void ryj_shipoly_line_ends(u8* p, f32* v1, f32* v2)

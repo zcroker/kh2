@@ -534,6 +534,9 @@ struct Sub2W { u8 p[14]; u8 st; void set(u8 v) { st = v; } };
 // The group count is read through the manager-relative view (Bs) and the time through GT; idx is reused for the
 // status slot address.
 void copy_bytes_232_to_12(MgrW*, NodeW*) asm("copy_bytes_232_to_12");
+// Walks a map draw tree: for each visible node whose table entry is on, it copies its
+// group data into the current draw group (for grouped nodes) and marks it for pass 2,
+// then recurses into the children.
 /*TARGET 00147d80*/
 void dk_octdrawfile_collect_tree_grouped(MgrW* m, NodeW* n, f32 t) asm("dk_octdrawfile_collect_tree_grouped");
 void dk_octdrawfile_collect_tree_grouped(MgrW* m, NodeW* n, f32 t)
@@ -670,6 +673,8 @@ struct W3701Proj {
     ~W3701Proj() { W3701_projDtor(this); }
 };
 
+// Copy constructor of the camera projection block: copies the view, FOV, viewport values
+// and the two 4x4 matrices.
 inline W3701Proj::W3701Proj(const W3701Proj& o) : view(o.view) {
     f64 = o.f64;
     fov[0] = o.fov[0];
@@ -1021,6 +1026,9 @@ static inline f32 Dist34(V34& a, V34& b, V34& c)
                  : "=f"(r) : "r"(&c) : "$8", "memory");
     return r;
 }
+// Returns the view-space Z of a map draw entry (its position times the view matrix) and,
+// when the entry has LOD flags, computes the model and part LOD level from its distance
+// to `q`.
 /*TARGET 00148890*/
 f32 dk__OctDrawFile__calcObjZ(u8* o, Ent34* e, const V34* q) asm("dk__OctDrawFile__calcObjZ");
 f32 dk__OctDrawFile__calcObjZ(u8* o, Ent34* e, const V34* q)
@@ -1102,6 +1110,7 @@ void octdrawfile_slot_table_add(DkOctDrawFile* owner, Obj148* o) {
 
 // 00148ac0 (was src/anon/auto80_199_queue.cpp)
 namespace n00148ac0 {
+// Draws every model base in the 256-slot table until the file's table count is used up.
 /*TARGET 00148ac0*/
 void octdrawfile_slot_table_draw(u8* octDrawFile) asm("_Z27octdrawfile_slot_table_drawPh");
 void octdrawfile_slot_table_draw(u8* octDrawFile) {

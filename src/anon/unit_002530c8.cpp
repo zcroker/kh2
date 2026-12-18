@@ -697,7 +697,7 @@ u32 func_00253b30(u32 buf, u32 fileArg) {
         return savedBuf;
     }
 
-    sprintf(savedBuf, &D_00372868, region_language, fileId);
+    sprintf(savedBuf, &str_menu_path_fmt, region_language, fileId);
     return savedBuf;
 }
 }  // namespace n00253b30

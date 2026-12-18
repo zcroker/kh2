@@ -404,6 +404,9 @@ void dk__ObjCamera__calcEyeTarget(void*, void*, u32) asm("dk__ObjCamera__calcEye
 void dk__ObjCamera__setDefaultFovRoll(void*) asm("dk__ObjCamera__setDefaultFovRoll");
 void dk__ObjCamera__initAngle(void*) asm("dk__ObjCamera__initAngle");
 void dk__ObjCamera__resetVectors(void*) asm("dk__ObjCamera__resetVectors");
+// Resets the field camera: clears its state flags, offset vector and default roll, and
+// if it has a target, takes the target's yaw and recomputes eye/target, default FOV and
+// roll, angles and vectors.
 void dk__ObjCamera__reset(u8* p) asm("dk__ObjCamera__reset");
 void dk__ObjCamera__reset(u8* p) {
     p[57] = 0;

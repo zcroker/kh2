@@ -489,6 +489,8 @@ u32 func_00103570(void) asm("func_00103570");
 u8* func_001063f0(u32, u32) asm("func_001063f0");
 void func_003237e0(void*) asm("func_003237e0");
 typedef u8* (*AllocFn)(void*, u32, u32);
+// Inits the simple status display: creates its sprite and 4 work blocks, and clears the
+// selected indexes (0xff).
 /*TARGET 0027dc40*/
 void Tz__SimpleStat__Init(void) asm("Tz__SimpleStat__Init");
 void Tz__SimpleStat__Init(void) {

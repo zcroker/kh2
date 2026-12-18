@@ -127,6 +127,9 @@ W1597Rec* YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
 s32 func_002595e0() asm("func_002595e0");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 func_002595e8(u32, u32) asm("func_002595e8");
+// Customize page: writes an item line into buffer `a1`: an item or ability icon, then
+// the item name (or its command name when `a2` is set), or "empty" (0x8448) for no item.
+// Returns `a1`.
 /*TARGET 00271710*/
 s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0) asm("Tz__CmCustom__MakeItemMess");
 s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0)

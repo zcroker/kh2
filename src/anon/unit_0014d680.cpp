@@ -394,6 +394,8 @@ void store_byte_473(u32 drawBuf, u32 a1, u32 a2, u32 a3) {  // store_byte_473
 // --- 0014ddb0
 namespace n0014ddb0 {
 void gif_dma_send_sync(u32) asm("gif_dma_send_sync");
+// Sends a draw buffer's GS environment packet and, if clearing is on, builds the clear
+// colour from its RGB bytes and sends the clear packet.
 void drawbuf_send(u32 drawBuf) asm("_Z12drawbuf_sendj");
 void drawbuf_send(u32 drawBuf) {
     DrawBuf* s0 = (DrawBuf*)drawBuf;

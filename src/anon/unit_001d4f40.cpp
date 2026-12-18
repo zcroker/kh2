@@ -818,6 +818,8 @@ Level* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("YS__SAVERAM_BATTLE__get_
 Level* form_level_get_entry(u32, Level*) asm("form_level_get_entry");
 void YS__FORM_LEVEL__LevelUp(void*, u32) asm("YS__FORM_LEVEL__LevelUp");
 void YS__LEVELUP__ShowEffectDrive(void*) asm("YS__LEVELUP__ShowEffectDrive");
+// Adds `add` EXP to the current Drive form and levels it up as many times as needed (EXP
+// reset at max level); shows the Drive level up effect if it rose.
 void YS__FORM_LEVEL__AddExp(u8* self, s32 add) asm("YS__FORM_LEVEL__AddExp");
 void YS__FORM_LEVEL__AddExp(u8* self, s32 add)
 {
@@ -840,6 +842,8 @@ void YS__FORM_LEVEL__AddExp(u8* self, s32 add)
 
 // 001d6020 (from src/anon/auto80_199_queue.cpp)
 namespace n001d6020 {
+// Brave (Valor) form EXP hook: when the linked object is the player in form 1, adds 1
+// form EXP.
 void YS__FORM_LEVEL__CheckBrave(u32 a0, u32 a1) asm("YS__FORM_LEVEL__CheckBrave");
 void YS__FORM_LEVEL__CheckBrave(u32 a0, u32 a1) {
     U1d4f40BraveArg* braveArg = (U1d4f40BraveArg*)a1;

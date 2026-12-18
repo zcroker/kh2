@@ -39,6 +39,8 @@ void func_002595e8(char*, u32) asm("func_002595e8");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u32 func_00259618(u16, char*, s32) asm("func_00259618");
 void func_00192b30(u32) asm("func_00192b30");
+// Item info: builds the equipment text rows: for each equipment type the item names, or
+// the type's icon and "empty" for empty slots.
 /*TARGET 00282b00*/
 void Tz__ItemInfo__MakeEquipMsg(Obj282b00* obj) asm("Tz__ItemInfo__MakeEquipMsg");
 void Tz__ItemInfo__MakeEquipMsg(Obj282b00* obj)

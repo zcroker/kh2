@@ -28,6 +28,9 @@ s32 id_in_range_5_7_131(s32) asm("id_in_range_5_7_131");
 void* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8c10(void*, s32) asm("func_001a8c10");
+// Uses item `id` from `a` on `b`: normal items apply once; items 5-7 and 131 (party-
+// wide) apply to each of the 4 party members. Returns 1 if used on someone other than
+// `b`.
 s32 YS__ITEM__Use(s32 id, s32 a, s32 b, s32 c) asm("YS__ITEM__Use");
 s32 YS__ITEM__Use(s32 id, s32 a, s32 b, s32 c)
 {

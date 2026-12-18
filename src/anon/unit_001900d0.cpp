@@ -474,6 +474,9 @@ void YS__TARGET__search_auto_lockon(void*, void*, f32) asm("YS__TARGET__search_a
 void w920_set_obj(void*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 f32 w920_lockon(void*) asm("_ZN2YS6STATUS14GetLockOnRatioEv");
 extern void* ys_player asm("ys_player");
+// Picks a target by search kind `kind`: 0 the object before the player, 1 revenge, 2 the
+// player, 3/5 the nearest battle NPC, 4 lock-on, 6 auto lock-on in range. Remembers the
+// kind.
 void YS__TARGET__search_by_kind(u8* self, u32 kind, u8* obj, u32 a3) asm("_Z26YS__TARGET__search_by_kindjjjj");
 void YS__TARGET__search_by_kind(u8* self, u32 kind, u8* obj, u32 a3) {
     switch (kind) {

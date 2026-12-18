@@ -268,6 +268,8 @@ u32 se_bank_assign_slot(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 
 // ---- 002bcd60 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcd60 {
+// Searches the 27 sound bank entries for data id `a1`. Returns its slot if it is loaded,
+// else -1.
 s32 se_bank_lookup_loaded(s32 seBankEntry, u32 a1) asm("_Z21se_bank_lookup_loadedij");
 s32 se_bank_lookup_loaded(s32 seBankEntry, u32 a1) {
     s32 end = seBankEntry + 324;
@@ -292,6 +294,8 @@ s32 se_bank_lookup_loaded(s32 seBankEntry, u32 a1) {
 
 // ---- 002bcda8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcda8 {
+// Frees the sound bank entry that uses slot `a1`: resets its slot to its own index, data
+// id to -1 and clears the loaded flag.
 void se_bank_reset_entry(s32 seBankEntry, u32 a1) asm("_Z19se_bank_reset_entryij");
 void se_bank_reset_entry(s32 seBankEntry, u32 a1) {
     s32 i = 0;
@@ -411,6 +415,8 @@ void SE_BANK__clearGumi(u32* p) {
 // ---- 002bcf58 from src/anon/auto200_999.cpp
 namespace n002bcf58 {
 extern u8 D_003616f8 asm("D_003616f8");
+// Clears the object sound bank slots: sets the count to 30 and resets the 14 entries to
+// their default slots with no data.
 void SE_BANK__objectClear(u32 *a0) asm("_Z20SE_BANK__objectClearPj");
 void SE_BANK__objectClear(u32 *a0) {
     u32 thirty = 30;
@@ -452,6 +458,8 @@ void SE_BANK__objectDestroy() {
 // ---- 002bcfe8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcfe8 {
 extern u8 D_003616f8 asm("D_003616f8");
+// Clears the background sound bank slots: sets the count to 20 and resets the 2 entries
+// to their default slots with no data.
 void SE_BANK__backGroundClear(u32* a0) asm("_Z24SE_BANK__backGroundClearPj");
 void SE_BANK__backGroundClear(u32* a0) {
     u32 thirty = 20;

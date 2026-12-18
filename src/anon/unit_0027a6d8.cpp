@@ -506,6 +506,8 @@ s32 YS__MESSAGE__Sprintf(u8*, u8*, s32, s32) asm("YS__MESSAGE__Sprintf");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void Tz__CmAbility__UpdateGauge(s32) asm("Tz__CmAbility__UpdateGauge");
+// Abilities page: creates the AP gauge (frame with "AP x/y" text and two bar parts) if
+// needed, then updates it.
 /*TARGET 0027b0f8*/
 void Tz__CmAbility__CreateGauge(void) asm("Tz__CmAbility__CreateGauge");
 void Tz__CmAbility__CreateGauge(void) {
@@ -639,6 +641,8 @@ u32 cmability_any_list_obj_exists(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0027b548 (was src/anon/auto80_199_queue.cpp)
 namespace n0027b548 {
+// Abilities page: moves the selected member/entry forward or back (wrapping) and shows
+// its name.
 /*TARGET 0027b548*/
 void func_0027b548(u32 a0) asm("_Z13func_0027b548j");
 void func_0027b548(u32 a0) {
@@ -672,6 +676,9 @@ void cmability_split_type_index(u32, s32*, s32*) asm("cmability_split_type_index
 u32 func_00281140(u32, s32) asm("func_00281140");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 extern s16* cm_ability_work asm("cm_ability_work");
+// Abilities page: returns the message for the selected top entry: a party member's name,
+// or the name of the selected ability category (skipping category 6 and those not
+// available).
 /*TARGET 0027b5d0*/
 u32 Tz__CmAbility__GetTopSelMessage(void) asm("Tz__CmAbility__GetTopSelMessage");
 u32 Tz__CmAbility__GetTopSelMessage(void) {
@@ -1263,6 +1270,9 @@ u32 func_0028b040(u32) asm("func_0028b040");
 u32 func_002570a0(u32) asm("func_002570a0");
 void cmability_split_type_index(u32, s32*, s32*) asm("cmability_split_type_index");
 s32 ability_entry_selectable(u32) asm("ability_entry_selectable");
+// Abilities page: returns whether list entry `id` can be selected in mode 16 (special
+// negative ids for buttons, normal ids by their enabled flag); other modes always allow
+// it.
 /*TARGET 0027c3e0*/
 s32 Tz__CmAbility__SelCheck(s32 id) asm("Tz__CmAbility__SelCheck");
 s32 Tz__CmAbility__SelCheck(s32 id) {
@@ -1378,6 +1388,8 @@ extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern u32 tz_menu_priority asm("tz_menu_priority");
+// Config page set-up: reads the current config, builds the 10-row list with cursor and
+// scroll position, creates the scroll bar, updates the buttons and list.
 /*TARGET 0027c5a0*/
 void Tz__CmConfig__Setup(void) asm("Tz__CmConfig__Setup");
 void Tz__CmConfig__Setup(void) {

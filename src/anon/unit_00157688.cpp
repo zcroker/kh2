@@ -73,6 +73,9 @@ u32 dk__GAUGE_STATUS__isDead(u32) asm("dk__GAUGE_STATUS__isDead");
 u32 func_001396c0(u32) asm("func_001396c0");
 void dk__GAUGE_PLAYER__setFace(u32) asm("dk__GAUGE_PLAYER__setFace");
 
+// Party gauge action update: when the owner exists, sets the face icon if the owner's
+// state check matches the current game state (one branch for each result of
+// func_002ba358).
 void dk__GAUGE_PARTY__updateAction(u32 gaugeParty) asm("dk__GAUGE_PARTY__updateAction");
 void dk__GAUGE_PARTY__updateAction(u32 gaugeParty) {
     u32 s0 = gaugeParty;
@@ -222,6 +225,8 @@ void dk__GAUGE_PLAYER__checkHPold(u32) asm("dk__GAUGE_PLAYER__checkHPold");
 void dk__GAUGE_PLAYER__createCircle(u32, u32, u32) asm("dk__GAUGE_PLAYER__createCircle");  // entry592_process
 void dk__GAUGE_PLAYER__createBar(u32, u32, u32) asm("dk__GAUGE_PLAYER__createBar");
 
+// Rebuilds the player HP circle and bars: checks the old HP, then creates the circle and
+// bar parts for max HP, the draining (displayed) HP and the current HP.
 void gauge_player_update_hp_bars(u32 gaugePartyArg) asm("gauge_player_update_hp_bars");
 void gauge_player_update_hp_bars(u32 gaugePartyArg) {
     u32 gaugeParty = gaugePartyArg;

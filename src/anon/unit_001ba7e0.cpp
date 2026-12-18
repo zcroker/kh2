@@ -357,6 +357,8 @@ u32 ryj__PAX__ensure(...);
 u32 func_00170950(...);
 u32 func_001bbb50_v(...) asm("type_is_2_or_25");
 
+// Ends a mission: stops its options and timer, stops its unit script, ends its pax
+// effect and frees its file, then runs the mission cleanup.
 void YS_MISSION_end(u32 a0) asm("_ZN2YS7MISSION3endEv");
 void YS_MISSION_end(u32 a0) {
     u32 s0 = a0;

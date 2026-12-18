@@ -41,6 +41,9 @@ Vq285* YS__OBJ__get_pos(s32) asm("YS__OBJ__get_pos");
 void YS__BG__GetGroundPos(Vq285*, Vq285*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 void func_0016bd60(s32, s32) asm("func_0016bd60");
 
+// Starts a world map warp of object `id` to point `p`: finds the ground at the target
+// and sets up a curved flight path (control points raised above start and end), then
+// changes the object's state.
 void worldmap__Warp__start(Obj285* o, s32 id, void* p) asm("worldmap__Warp__start");
 void worldmap__Warp__start(Obj285* o, s32 id, void* p) {
     Loc285 l;

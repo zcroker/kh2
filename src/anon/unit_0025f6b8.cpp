@@ -1802,6 +1802,8 @@ void cmitem_set_stock_seq_242(void) {
 
 // 00262768 (was src/anon/auto80_199_queue.cpp)
 namespace n00262768 {
+// Items page: creates the item picture sprite if needed, attaches it to the item frame
+// and moves it to the position of the currently selected item row.
 /*TARGET 00262768*/
 void func_00262768(void) asm("_Z13func_00262768v");
 void func_00262768(void) {

@@ -79,6 +79,9 @@ namespace g001205c0 {
 struct E { u32 a; u16 b; u16 fl; u32 c; u32 g; };
 struct H { u8 pad[24]; u32 f24; u8 pad2[4]; struct E e[1]; };
 struct O { void* vt; struct H* h; };
+// Adds up a count (the high halfword of each entry's flags) over all non-hidden entries
+// of the model groups listed in `list` (ended by -1). Returns the total, probably a
+// vertex or packet count.
 u32 func_001205c0(struct O* o, s16* list) asm("func_001205c0");
 u32 func_001205c0(struct O* o, s16* list) {
     struct H* h = o->h;

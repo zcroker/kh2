@@ -217,6 +217,8 @@ u32 func_0017df58(s32) asm("func_0017df58");
 s32 YS__FRIEND__can_sacrifice_leave(u32) asm("YS__FRIEND__can_sacrifice_leave");
 u8* YS__PARTY__GetByPart(u8) asm("YS__PARTY__GetByPart");
 s32 func_0017e310(void*) asm("func_0017e310");
+// Returns 1 if a Limit can be used: its file is loaded, its object entry is ready, both
+// allies can leave, and the party members it needs are available.
 s32 YS__LIMIT_TABLE__can_exec(u8* self) asm("YS__LIMIT_TABLE__can_exec");
 s32 YS__LIMIT_TABLE__can_exec(u8* self)
 {
@@ -379,6 +381,8 @@ s32 func_001d3f80(E1d4*) asm("func_001d3f80");
 s32 is_halfword42_zero(E1d4*) asm("is_halfword42_zero");
 s32 YS__LIMIT_TABLE__is_enable(E1d4*) asm("YS__LIMIT_TABLE__is_enable");
 s32 YS__LIMIT_TABLE__can_exec(E1d4*) asm("YS__LIMIT_TABLE__can_exec");
+// Builds the Limit command menu: one entry per limit type that is enabled, disabled
+// (state 5) when it cannot be used now.
 void YS__LIMIT_TABLE__MakeMenu(List1d4*, u32, u32, u32) asm("_Z25YS__LIMIT_TABLE__MakeMenujjjj");
 void YS__LIMIT_TABLE__MakeMenu(List1d4* L, u32, u32, u32) {
     u32 mask = 0;

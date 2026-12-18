@@ -355,6 +355,8 @@ void func_001d7000(u8, u8*) asm("func_001d7000");
 void YS__LEVELUP__ShowEffectDrive(u32) asm("YS__LEVELUP__ShowEffectDrive");
 extern u8 saveram_battle[] asm("saveram_battle");
 extern u32 ys_player asm("ys_player");
+// Adds `n` summon EXP and raises the summon level as needed (with rewards); shows the
+// level up effect if it rose. Not in no-EXP missions.
 void YS__SUMMON_LEVEL__add_exp(s32 n) asm("YS__SUMMON_LEVEL__add_exp");
 void YS__SUMMON_LEVEL__add_exp(s32 n) {
     if (n <= 0) return;
@@ -378,6 +380,8 @@ void YS__SUMMON_LEVEL__add_exp(s32 n) {
 // 001d7000 (from src/anon/auto80_199_queue.cpp)
 namespace n001d7000 {
 void func_001b7538(u32 a0, u32 a1) asm("func_001b7538");
+// Summon level up to level `a0`: builds the message list, gives the level's item, shows
+// the summon level up info and refreshes the player's stats.
 void func_001d7000(u32 a0, u32 summonLevelEntArg) asm("func_001d7000");
 void func_001d7000(u32 a0, u32 summonLevelEntArg) {
     u8 buf[80];
@@ -491,6 +495,8 @@ void worldmap__Manager__exit(void) asm("worldmap__Manager__exit");
 void YS__PARTRAM__pop_weapon(u32, u32) asm("YS__PARTRAM__pop_weapon");
 u32 YS__SAVERAM_BATTLE__get_partram(void*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 extern u8 saveram_battle[] asm("saveram_battle");
+// Mission option end: option 12 leaves the world map; several weapon-swap missions give
+// back the player's weapon.
 void YS__MISSION__OptionEnd(s32 a0) asm("YS__MISSION__OptionEnd");
 void YS__MISSION__OptionEnd(s32 a0) {
     switch (a0) {

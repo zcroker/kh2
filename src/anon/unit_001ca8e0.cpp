@@ -132,6 +132,9 @@ s32 kn__vrand(s32) asm("kn__vrand");
 void** func_002d1260() asm("func_002d1260");
 bool minigame_current_call_slot32_thunk(Obj1832*) asm("minigame_current_call_slot32_thunk");
 void YS__PRIZEEFFECT_PO__play_se(Obj1832*) asm("YS__PRIZEEFFECT_PO__play_se");
+// Hundred Acre Wood prize "stop" phase: when the minigame allows pickup, starts the get
+// animation (random direction, timer), tells the minigame and plays the sound; returns
+// 1. Otherwise returns whether to keep waiting.
 bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) asm("YS__PRIZEEFFECT_PO__phase_stop");
 bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) {
     if (YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get()) {
@@ -234,6 +237,9 @@ W2023Pl* W2023_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
 s32 W2023_ctarget(W2023Pl*) asm("_Z17YS__OBJ__is_existjjjj");
 void W2023_rotateY(W2023M*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
+// Hundred Acre Wood prize "get" phase: counts down the timer and moves the prize in a
+// shrinking spiral around the player (direction by `o->dir`), fading it out. Returns 0
+// when done.
 s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o) asm("YS__PRIZEEFFECT_PO__phase_get");
 s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o)
 {
@@ -291,6 +297,9 @@ s32 YS__OBJ__is_exist(Tgt1941*) asm("YS__OBJ__is_exist");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
+// Get phase of the po06 minigame prize: counts down the timer and moves the prize on a
+// shrinking spinning circle around the current target, fading it out. Returns 0 when
+// done.
 s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) asm("YS__PRIZEEFFECT_PO__phase_get_po06_rot");
 s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) {
     Tgt1941* t = func_002d1260();
@@ -721,6 +730,8 @@ s32 YS__OBJ__is_exist(W1944Cam*) asm("YS__OBJ__is_exist");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
+// Get phase of the po08 minigame prize: counts down the timer and moves the prize on a
+// shrinking spinning circle around the target, fading it out. Returns 0 when done.
 s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o) asm("YS__PRIZEEFFECT_PO__phase_get_po08");
 s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o)
 {
@@ -1005,6 +1016,8 @@ void func_0011b7b0(Mtx*, void*) asm("func_0011b7b0");
 f32 YS__PRIZE_PO__table_field4(s32) asm("YS__PRIZE_PO__table_field4");
 Obj* YS__PRIZE_PO__appear(s32, QWord*, QWord*, s32) asm("YS__PRIZE_PO__appear");
 s32 func_002ceb08(void) asm("func_002ceb08");
+// Spawns Hundred Acre Wood prize type `i` below position `p` rotated by `rot`, with the
+// default move routine; in minigame mode 2 it also flags it. Returns the prize or null.
 Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) asm("YS__PRIZE_PO__Appear");
 Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) {
     Obj* r = 0;
@@ -1034,6 +1047,8 @@ u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Fall(u32, u32, u32, u32) asm("YS__PRIZEEFFE
 extern s32 D_00351fe4 asm("D_00351fe4");
 extern u8 D_0036e180[] asm("D_0036e180");
 typedef struct W2433_O { u8 pad[0x10]; void* fn; u8 pad2[0x28 - 0x14]; u32 fl; } W2433_O;
+// Spawns a po06 minigame prize of type `a1` at `a0` with the spinning (`a2` 0) or
+// falling (1) move routine. Returns the prize or null.
 W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) asm("YS__PRIZE_PO__AppearForPO06");
 W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) {
     W2433_O* r = 0;

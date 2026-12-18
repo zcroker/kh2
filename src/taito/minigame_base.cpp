@@ -273,6 +273,8 @@ void Ti__MiniGame__create_task(s32 n, E16* e) {
     }
 }
 
+// Minigame check: returns 1 if the object's appear bounding box (rotated and moved to
+// its position) is inside the camera view.
 s32 Ti__MiniGame__obj_is_visible(void* a, u8* p)
 {
     MGObj* o = (MGObj*)p;

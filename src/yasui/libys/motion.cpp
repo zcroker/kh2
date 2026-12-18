@@ -1477,6 +1477,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Captures motion `motion_id` from motion set `mset` for party object `party`: clears
+// its motion queue, starts the capture and stores the set and id.
 void func_001802d8(u32 a0, u32 mset, u32 a2, u32 party, u32 motion_id, u32 a5, f32 a6) {
     f32 f20 = a6;
     u32 s4 = a0;

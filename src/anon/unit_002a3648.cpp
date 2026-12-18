@@ -108,6 +108,8 @@ namespace n002a3910 {
 u32 menu_mode_is_7_or_26(...) asm("menu_mode_is_7_or_26");
 u32 func_00276c50(...) asm("func_00276c50");
 u32 menu_mode_is_8_or_33() asm("menu_mode_is_8_or_33");
+// Journal treasure page: shows help message 20346, 18676 or 18677 depending on the menu
+// mode.
 /*TARGET 002a3910*/
 u32 select_id_by_check() asm("_Z18select_id_by_checkv");
 u32 select_id_by_check() {

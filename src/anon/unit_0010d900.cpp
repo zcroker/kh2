@@ -47,6 +47,9 @@ void func_00190878(Tgt*, u32, s32) asm("func_00190878");
 s32 YS__TARGET__each(Tgt*, s32) asm("YS__TARGET__each");
 s32 func_001901c0(Tgt*) asm("func_001901c0");
 s32 kn__Friend__is_active_enemy_obj(u32) asm("kn__Friend__is_active_enemy_obj");
+// Ally enemy search: walks the friend object list from the end and, for each object,
+// scans its targets for the first one that passes the target check and is an active
+// enemy; that target is copied to `out`.
 /*TARGET 0010d918*/
 void kn__Friend__searchEnemy_playerAttacker(s32 a0, s32 a1, Tgt* out) asm("kn__Friend__searchEnemy_playerAttacker");
 void kn__Friend__searchEnemy_playerAttacker(s32 a0, s32 a1, Tgt* out) {

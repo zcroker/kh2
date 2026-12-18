@@ -59,6 +59,9 @@ static inline f32 rnd(void)
                  : "=r"(r) : : "$8");
     return r;
 }
+// Particle program: adds a random float in [-s, s) to a float in the particle work area.
+// On the first run (object id 0) it rolls and stores a random factor; later runs reuse
+// it if the message id matches. Skipped while particles are paused.
 void func_001ec098(PppPObj* o, M* m, PppCmd* d) asm("func_001ec098");
 void func_001ec098(PppPObj* o, M* m, PppCmd* d)
 {
@@ -95,6 +98,9 @@ static inline f32 rnd(void)
                  : "=r"(r) : : "$8");
     return r;
 }
+// Particle program: adds a random float in [0, s) to a float in the particle work area.
+// On the first run (object id 0) it rolls and stores a random factor; later runs reuse
+// it if the message id matches. Skipped while particles are paused.
 void func_001ec1d8(PppPObj* o, M* m, PppCmd* d) asm("func_001ec1d8");
 void func_001ec1d8(PppPObj* o, M* m, PppCmd* d)
 {
@@ -131,6 +137,9 @@ static inline f32 rnd(void)
                  : "=r"(r) : : "$8");
     return r;
 }
+// Particle program: adds a random float in (-s, 0] to a float in the particle work area.
+// On the first run (object id 0) it rolls and stores a random factor; later runs reuse
+// it if the message id matches. Skipped while particles are paused.
 void func_001ec328(PppPObj* o, M* m, PppCmd* d) asm("func_001ec328");
 void func_001ec328(PppPObj* o, M* m, PppCmd* d)
 {
@@ -168,6 +177,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
+// Particle program: adds a random value in [-s, s) to a byte in the particle work area.
+// On the first run (object id 0) it rolls and stores a random factor; later runs reuse
+// it if the message id matches. Skipped while particles are paused.
 void func_001ec478(PppPObj* o, M* m, PppCmd* d) asm("func_001ec478");
 void func_001ec478(PppPObj* o, M* m, PppCmd* d)
 {
@@ -205,6 +217,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
+// Particle program: adds a random value in [0, s) to a byte in the particle work area.
+// On the first run (object id 0) it rolls and stores a random factor; later runs reuse
+// it if the message id matches. Skipped while particles are paused.
 void func_001ec5c8(PppPObj* o, M* m, PppCmd* d) asm("func_001ec5c8");
 void func_001ec5c8(PppPObj* o, M* m, PppCmd* d)
 {
@@ -242,6 +257,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
+// Particle program: adds a random value in (-s, 0] to a byte in the particle work area.
+// On the first run (object id 0) it rolls and stores a random factor; later runs reuse
+// it if the message id matches. Skipped while particles are paused.
 void func_001ec728(PppPObj* o, M* m, PppCmd* d) asm("func_001ec728");
 void func_001ec728(PppPObj* o, M* m, PppCmd* d)
 {
@@ -279,6 +297,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
+// Particle program: adds a random value in [-s, s) to a 16-bit value in the particle
+// work area. On the first run (object id 0) it rolls and stores a random factor; later
+// runs reuse it if the message id matches. Skipped while particles are paused.
 void func_001ec888(PppPObj* o, M* m, PppCmd* d) asm("func_001ec888");
 void func_001ec888(PppPObj* o, M* m, PppCmd* d)
 {
@@ -316,6 +337,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
+// Particle program: adds a random value in [0, s) to a 16-bit value in the particle work
+// area. On the first run (object id 0) it rolls and stores a random factor; later runs
+// reuse it if the message id matches. Skipped while particles are paused.
 void func_001ec9d8(PppPObj* o, M* m, PppCmd* d) asm("func_001ec9d8");
 void func_001ec9d8(PppPObj* o, M* m, PppCmd* d)
 {
@@ -353,6 +377,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
+// Particle program: adds a random value in (-s, 0] to a 16-bit value in the particle
+// work area. On the first run (object id 0) it rolls and stores a random factor; later
+// runs reuse it if the message id matches. Skipped while particles are paused.
 void func_001ecb38(PppPObj* o, M* m, PppCmd* d) asm("func_001ecb38");
 void func_001ecb38(PppPObj* o, M* m, PppCmd* d)
 {
@@ -390,6 +417,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
+// Particle program: adds a random value in [-s, s) to a 32-bit value in the particle
+// work area. On the first run (object id 0) it rolls and stores a random factor; later
+// runs reuse it if the message id matches. Skipped while particles are paused.
 void func_001ecc98(PppPObj* o, M* m, PppCmd* d) asm("func_001ecc98");
 void func_001ecc98(PppPObj* o, M* m, PppCmd* d)
 {
@@ -427,6 +457,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
+// Particle program: adds a random value in [0, s) to a 32-bit value in the particle work
+// area. On the first run (object id 0) it rolls and stores a random factor; later runs
+// reuse it if the message id matches. Skipped while particles are paused.
 void func_001ece30(PppPObj* o, M* m, PppCmd* d) asm("func_001ece30");
 void func_001ece30(PppPObj* o, M* m, PppCmd* d)
 {
@@ -464,6 +497,9 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
+// Particle program: adds a random value in (-s, 0] to a 32-bit value in the particle
+// work area. On the first run (object id 0) it rolls and stores a random factor; later
+// runs reuse it if the message id matches. Skipped while particles are paused.
 void func_001ecfb0(PppPObj* o, M* m, PppCmd* d) asm("func_001ecfb0");
 void func_001ecfb0(PppPObj* o, M* m, PppCmd* d)
 {
@@ -894,6 +930,8 @@ extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u8 ppp_rand_up_cv_scale(s32, f32) asm("ppp_rand_up_cv_scale");
+// Particle program: rolls a random factor (0..1, or the average of two) and adds that
+// share of the per-channel amounts to a byte RGBA colour in the work area.
 /*TARGET 001edd08*/
 void pppRandUpCV(PppPObj* a0, W1572_Arg8* a1, PppCmd* a2) asm("pppRandUpCV");
 void pppRandUpCV(PppPObj* a0, W1572_Arg8* a1, PppCmd* a2) {
@@ -948,6 +986,8 @@ extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u8 ppp_rand_down_cv_scale(s32, f32) asm("ppp_rand_down_cv_scale");
+// Particle program: rolls a negative random factor (0..-1, or the average of two) and
+// adds that share of the per-channel amounts to a byte RGBA colour in the work area.
 /*TARGET 001eded0*/
 void pppRandDownCV(PppPObj* a0, W1572_Arg8* a1, PppCmd* a2) asm("pppRandDownCV");
 void pppRandDownCV(PppPObj* a0, W1572_Arg8* a1, PppCmd* a2) {
@@ -1007,6 +1047,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 // fix8_mul_e
 u16 ppp_rand_hcv_scale(s32, f32) asm("ppp_rand_hcv_scale");
+// Particle program: rolls a random factor (0..2) and adds that share of the per-channel
+// amounts to a 16-bit RGBA colour in the work area.
 /*TARGET 001ee0a0*/
 void pppRandHCV(PppPObj* a0, W283_Arg16* a1, PppCmd* a2) asm("pppRandHCV");
 void pppRandHCV(PppPObj* a0, W283_Arg16* a1, PppCmd* a2) {
@@ -1061,6 +1103,8 @@ extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u16 ppp_rand_up_hcv_scale(s32, f32) asm("ppp_rand_up_hcv_scale");
+// Particle program: rolls a random factor (0..1, or the average of two) and adds that
+// share of the per-channel amounts to a 16-bit RGBA colour in the work area.
 /*TARGET 001ee260*/
 void pppRandUpHCV(PppPObj* a0, W1572_Arg16* a1, PppCmd* a2) asm("pppRandUpHCV");
 void pppRandUpHCV(PppPObj* a0, W1572_Arg16* a1, PppCmd* a2) {
@@ -1115,6 +1159,8 @@ extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u16 ppp_rand_down_hcv_scale(s32, f32) asm("ppp_rand_down_hcv_scale");
+// Particle program: rolls a negative random factor (0..-1, or the average of two) and
+// adds that share of the per-channel amounts to a 16-bit RGBA colour in the work area.
 /*TARGET 001ee428*/
 void pppRandDownHCV(PppPObj* a0, W1572_Arg16* a1, PppCmd* a2) asm("pppRandDownHCV");
 void pppRandDownHCV(PppPObj* a0, W1572_Arg16* a1, PppCmd* a2) {
@@ -1528,6 +1574,8 @@ extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 f32 ppp_srand_down_cv_vrand2(u8) asm("ppp_srand_down_cv_vrand2");
 s8 ppp_srand_down_cv_scale(s32, f32) asm("ppp_srand_down_cv_scale");
+// Particle program: rolls a separate negative random factor for each of R, G, B and A
+// and adds that share of the per-channel amounts to a byte RGBA colour in the work area.
 /*TARGET 001ef038*/
 void pppSRandDownCV(PppPObj* a0, W1840Arg8* a1, PppCmd* a2) asm("pppSRandDownCV");
 void pppSRandDownCV(PppPObj* a0, W1840Arg8* a1, PppCmd* a2) {

@@ -435,6 +435,9 @@ Vq YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
 void sound_create_se_at_pos(u32, Vq*) asm("sound_create_se_at_pos");
 void func_001c7700(void) asm("func_001c7700");
 void func_001c78e0(void) asm("func_001c78e0");
+// Sends a prize effect flying to `target`: stores the direction from the target's
+// centre, sets speed and step routine by `mode` (40 slow, 80 fast) and plays its sound
+// at the target.
 void YS__PRIZEEFFECT__get(Homing* h, u32 target, s32 mode) asm("YS__PRIZEEFFECT__get");
 void YS__PRIZEEFFECT__get(Homing* h, u32 target, s32 mode) {
     h->target = target;

@@ -112,6 +112,9 @@ u8* gumimenu_get_buf(s32 i) {
     return s_buf[i];
 }
 
+// Gummi Ship menu mode set-up task: sets the pad map, loads the ovl_gumimenu.x overlay
+// and the Gummi index, creates its four allocators, clears the buffer flags and starts
+// the menu mode.
 void D_001043e8(TASK* task) {
     pad_set_button_map(4);
     YS__FILE__ReadBackReserved("ovl_gumimenu.x", 0, 0);

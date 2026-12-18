@@ -472,6 +472,8 @@ void pair_flag_table_remove(void) {
 
 // ---- 0019f6f0 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f6f0 {
+// Searches an 8-entry table of 12-byte records for one with key `a1`, sub-key `a2` (or
+// -1 for any) and a nonzero flag byte. Returns 1 if found.
 u32 has_entry12_flag_set(u32 a0, u32 a1, u32 a2) asm("_Z20has_entry12_flag_setjjj");
 u32 has_entry12_flag_set(u32 a0, u32 a1, u32 a2) {
     u32 t5 = 0xffffffffu;

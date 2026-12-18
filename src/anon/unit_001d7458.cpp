@@ -482,6 +482,8 @@ u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001d7c38 (from src/anon/auto80_199_queue.cpp)
 namespace n001d7c38 {
 u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("dk__INFORMATION__openHiTimer");
+// Activates a mission watch and, if its timer flag is set, opens the on-screen timer
+// with its settings.
 void YS__MISSION_WATCH__activate(u32 a0) asm("YS__MISSION_WATCH__activate");
 void YS__MISSION_WATCH__activate(u32 missionWatchArg) {
     u32 missionWatch = missionWatchArg;
@@ -662,6 +664,8 @@ void YS__MISSION__activate_2d(u8* p) {
 
 // 001d8010 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8010 {
+// Rebuilds the mission 2D display: if the mission has parts, deactivates them when
+// active and activates them again.
 void YS__MISSION__Reactivate2d(u32 a0) asm("YS__MISSION__Reactivate2d");
 void YS__MISSION__Reactivate2d(u32 a0) {
     u32 parts = func_001bb4a0(a0);
@@ -696,6 +700,8 @@ void YS__MISSION__deactivate_2d(u8* t) {
 
 // 001d80f0 (from src/anon/auto80_199_queue.cpp)
 namespace n001d80f0 {
+// Hides the mission 2D display: deactivates its parts if active, otherwise flags them
+// (bit 0x2) to stay hidden.
 void YS__MISSION__Deactivate2d(u32 a0) asm("YS__MISSION__Deactivate2d");
 void YS__MISSION__Deactivate2d(u32 a0) {
     u32 parts = func_001bb4a0(a0);
@@ -1233,6 +1239,8 @@ void YS__MISSION__WarningCount(s32 idx, u8 flag) {
 
 // 001d8b68 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8b68 {
+// Sets up one mission gauge part: inits its 2D object in slot `slot` (52-byte slots from
+// offset 400) and sets the gauge to the param's start value.
 void func_001d8b68(u32 a0, u32 a1) asm("func_001d8b68");
 void func_001d8b68(u32 a0, u32 missionPartParamArg) {
     u32 s16 = a0;
@@ -2034,6 +2042,9 @@ s32 area_lottery_find_current(void) asm("area_lottery_find_current");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
 s32 all5_equal_one(u8*) asm("all5_equal_one");
 void area_lottery_reset_global(s32) asm("area_lottery_reset_global");
+// Area lottery: marks the current area as visited, returns whether it was the chosen one
+// (2), picks a new random unvisited area of the 5 as chosen, and resets once all are
+// visited.
 bool area_lottery_visit(void) asm("area_lottery_visit");
 bool area_lottery_visit(void)
 {

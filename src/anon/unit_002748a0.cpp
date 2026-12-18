@@ -335,6 +335,8 @@ void func_0028abe0(...) asm("func_0028abe0");
 u32 func_0028be58(...) asm("func_0028be58");
 void func_0028be18(...) asm("func_0028be18");
 void Tz__Jiminy__LeaveSeqTbl() asm("Tz__Jiminy__LeaveSeqTbl");
+// Leaves a Jiminy's Journal page: closes its list, hides its parent sprite and scroll
+// bar, and leaves the sequence table.
 /*TARGET 00274ac8*/
 void Tz_Jiminy_JmCommonLeave() asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 void Tz_Jiminy_JmCommonLeave() {
@@ -1285,6 +1287,8 @@ done:;
 namespace n00276150 {
 void Tz__Jiminy__GetMainFrameLRMess(u32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMess");
 extern u16 D_00373d70[3] asm("D_00373d70");
+// Jiminy's Journal: gets the left and right frame message ids for page `a` and turns
+// each into a frame mode (0, 2, 13 or -1).
 /*TARGET 00276150*/
 void Tz__Jiminy__GetMainFrameLRMode(u32 a, s32* out0, s32* out1) asm("Tz__Jiminy__GetMainFrameLRMode");
 void Tz__Jiminy__GetMainFrameLRMode(u32 a, s32* out0, s32* out1)

@@ -2390,6 +2390,8 @@ static inline void SetXyz(VO* p, f32 a, f32 b, f32 c) {
     func_0023e8b8(p, 0, b);
     func_0023e8d8(p, 0, c);
 }
+// Creates the HECO pause menu 3D model object with one of two layouts (by a menu mode
+// check) and links its help message.
 /*TARGET 00245968*/
 void Tz__HECO__CreateObj(void) asm("Tz__HECO__CreateObj");
 void Tz__HECO__CreateObj(void) {
@@ -2431,6 +2433,9 @@ u32 func_0028ddd8(u32) asm("func_0028ddd8");
 void func_001395f8(u8*) asm("func_001395f8");
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_002b4388(u32, Ent245*, s32) asm("func_002b4388");
+// Sets up the HECO option select list: sets up the two options with their layout text,
+// offsets, alignment and font, selects the one marked as default and shows its help
+// text.
 /*TARGET 00245a90*/
 void Tz__HECO__SetupSel(void) asm("Tz__HECO__SetupSel");
 void Tz__HECO__SetupSel(void) {
@@ -2535,6 +2540,8 @@ void func_00246f80(void) asm("func_00246f80");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__HECO__CtrlSel(void) asm("Tz__HECO__CtrlSel");
 void Tz__HECO__CtrlTop(void) asm("Tz__HECO__CtrlTop");
+// HECO pause menu control: runs the top or select page by mode; when closing, waits
+// until all its parts are gone, then leaves the pause menu and returns 1.
 /*TARGET 00245dd0*/
 u32 Tz__HECO__Control(void) asm("Tz__HECO__Control");
 u32 Tz__HECO__Control(void) {
@@ -2981,6 +2988,7 @@ u8 Cur2SelPos(s32 i) {
 
 // 002469a0 (was src/anon/auto80_199_queue.cpp)
 namespace n002469a0 {
+// Returns the index (0-3) of the `a0`-th enabled HECO entry.
 /*TARGET 002469a0*/
 u32 heco_nth_enabled_index(u32 a0) asm("_Z22heco_nth_enabled_indexj");
 u32 heco_nth_enabled_index(u32 a0) {

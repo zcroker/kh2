@@ -759,6 +759,7 @@ extern U7_SeTbl* D_0035de4c asm("D_0035de4c");
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 s32 func_002baa20(u32) asm("func_002baa20");
 void ssl_voice_fade(u32, u32, s32) asm("ssl_voice_fade");
+// Event command: fades out every playing voice over the given time.
 /*TARGET 002328c0*/
 void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r) asm("sa__EVENT__set_bin_voice_all_fadeout");
 void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r) {
@@ -794,6 +795,7 @@ void func_002baa48(s32) asm("func_002baa48");
 void decrement_global_clamped(void) asm("decrement_global_clamped");
 // decrement_global_clamped
 void event_read_wk_free(Obj*) asm("event_read_wk_free");
+// Frees event audio: stops every playing type-3 audio stream and frees its read work.
 /*TARGET 00232988*/
 void sa__EVENT__audio_free(void) asm("sa__EVENT__audio_free");
 void sa__EVENT__audio_free(void)
@@ -953,6 +955,7 @@ void sa__EVENT__clearMotionCtrlWk(s32 id) {
 // 00232e18 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00232e18 {
 extern u8 sa_event_motion_ctrl_wk asm("sa_event_motion_ctrl_wk");
+// Returns the event motion work slot (of 64) with id `a0`, or 0.
 /*TARGET 00232e18*/
 u32 event_motion_wk_find(u32 a0) asm("_Z20event_motion_wk_findj");
 u32 event_motion_wk_find(u32 a0) {

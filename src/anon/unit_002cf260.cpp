@@ -723,6 +723,9 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void Ti__MGObj__hibernate_req(u8*) asm("Ti__MGObj__hibernate_req");
 extern Mgr2d0* ti_mini_game_current asm("ti_mini_game_current");
 void wt_002d00e0(void) asm("_Z26Ti__MGObj__check_all_leavejjjj");
+// Minigame object wake-up pass: for each minigame object that is not hidden, sleeps it
+// on flag 0x2000; otherwise when its appear flag is set (or the minigame allows it)
+// clears the flags and starts it or puts it to sleep.
 /*TARGET 002d00e0*/
 void wt_002d00e0(void) asm("_Z26Ti__MGObj__check_all_leavejjjj");
 void wt_002d00e0(void) {

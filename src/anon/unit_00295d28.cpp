@@ -443,6 +443,8 @@ void func_00287c90(u32) asm("func_00287c90");
 u32 Tz__MenuBase__PadSE(s32, s32, u32, u32, u32) asm("Tz__MenuBase__PadSE");
 s32 func_00242848(u32) asm("func_00242848");
 void func_00287da0(void) asm("func_00287da0");
+// Journal Roxas report page control: updates input and loading, sets the parent
+// sequence, plays pad sounds, and goes back on cancel.
 /*TARGET 002968d8*/
 void Tz__JmReport__ControlRoxas(void) asm("Tz__JmReport__ControlRoxas");
 void Tz__JmReport__ControlRoxas(void) {
@@ -481,6 +483,8 @@ u32 get_global_36f594(void) asm("get_global_36f594");
 // get_global_36f594
 u32 func_00293db8(s32, u32) asm("func_00293db8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
+// Journal report page: loads the report layout file for the selected world (or the
+// default one) unless the data is already loaded; remembers whether a request was made.
 /*TARGET 002969e0*/
 void Tz__JmReport__FileAlloc(void) asm("Tz__JmReport__FileAlloc");
 void Tz__JmReport__FileAlloc(void)
@@ -657,6 +661,8 @@ void Jiminy::DrawSelector(Select*, s32, s32) {
 namespace Tz { // method 00296ed0
 extern u16 D_00374770[] asm("D_00374770");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
+// Journal report page: draws the help message for the selected list entry, or message
+// 18751 in mode 1.
 /*TARGET 00296ed0*/
 void JmReport::DrawUpdate(Select*, s32, s32) {
     u32 a0 = 0;

@@ -181,8 +181,8 @@ extern const char R_0036d800[16] asm("str_ovl_idx_path") = "\\OVL.IDX;1";
 extern const char R_0036d810[16] asm("str_ovl_img_path") = "\\OVL.IMG;1";
 extern const char R_0036d820[16] asm("str_idx_name_fmt") = "000%s.idx";
 extern const char R_0036d830[16] asm("str_000gumi_idx") = "000gumi.idx";
-extern const char R_0036d840[8] asm("D_0036d840") = "vas";
-extern const char R_0036d848[8] asm("D_0036d848") = "pss";
+extern const char R_0036d840[8] asm("str_ext_vas") = "vas";
+extern const char R_0036d848[8] asm("str_ext_pss") = "pss";
 extern const char* const R_0036d850[2] asm("D_0036d850") = { R_0036d840, R_0036d848 };
 
 // ---- 001adcf8 from src/anon/batch_w8002_g.cpp
@@ -269,6 +269,9 @@ void to_306698_arg10(void) asm("to_306698_arg10");
 u32 sceCdGetError(void) asm("sceCdGetError");
 void func_003058a0(s32) asm("func_003058a0");
 void lz_decompress_backward(u32, u32, s32) asm("lz_decompress_backward");
+// Reads file `key` from the disc using the IDX table, retrying on read errors;
+// compressed files are decompressed to their destination. Returns the destination
+// address or 0 if not found.
 u32 idx_read_file(u32 key, u32 buf) asm("idx_read_file");
 u32 idx_read_file(u32 key, u32 buf) {
     Ent17* e = idx_find_entry(key);
@@ -604,6 +607,8 @@ struct R { u8 pad[8]; s32 m8; s32 m12; };
 extern w1805_a::A D_0034d800[] asm("D_0034d800");
 extern w1805_a::B D_01c6cf00[] asm("D_01c6cf00");
 w1805_a::R* idx_find_entry() asm("idx_find_entry");
+// Opens an IDX stream: takes a free stream slot and a free buffer slot, links them, and
+// sets their size and start sector from the file's IDX entry. Returns the stream.
 w1805_a::A* idx_stream_open() asm("idx_stream_open");
 w1805_a::A* idx_stream_open() {
     using namespace w1805_a;
@@ -651,6 +656,8 @@ s32 sceCdGetError(void) asm("sceCdGetError");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
 extern u8 D_00350ca8 asm("D_00350ca8");
 extern s32 idx_cd_error asm("idx_cd_error");
+// Reads `size` bytes from an IDX stream into `buf` with a blocking CD read (retrying on
+// errors) and advances the stream's sector and position. Returns `size`.
 u32 idx_read_sync(S1ae* s, u8* buf, u32 size) asm("idx_read_sync");
 u32 idx_read_sync(S1ae* s, u8* buf, u32 size) {
     u32 n = (size + 2047) >> 11;
@@ -747,6 +754,8 @@ extern u32 D_00350cc8 asm("D_00350cc8");
 extern u32 D_00350ccc asm("D_00350ccc");
 extern u32 D_00350cd0 asm("D_00350cd0");
 struct Pax { u32 field_0; u32 field_4; };
+// Enemy death that triggers game over: runs the enemy death handler, remembers the
+// object and its id, starts its pax effect (type 3) and calls signal 4.
 u32 func_001aea60(u32 objArg) asm("_Z13func_001aea60j");
 u32 func_001aea60(u32 objArg) {
     u32 obj = objArg;
@@ -1097,6 +1106,8 @@ void func_001af190(YsGameOver* gameOverAddr) {
     ys_gameover_instance = 0;
 }
 
+// Ends the game over: frees its file, clears the game over status bit, unless mode 2
+// does a restart step, restores the display state and clears the game over instance.
 void func_001af210(u32 gameOverAddr) asm("_Z13func_001af210j");
 void func_001af210(u32 gameOverAddr) {
     YsGameOver* gameOver = (YsGameOver*)gameOverAddr;
@@ -1306,6 +1317,9 @@ void func_001af8d8(YsGameOver*) asm("func_001af8d8");
 void func_00170888(s32) asm("func_00170888");
 void func_001af778(YsGameOver*) asm("func_001af778");
 void func_00253480(s32, YsGameOverSub*) asm("func_00253480");
+// Game over load callback: event 9 waits for the file and sets state 7; event 8 resets
+// volume and image buffer, sets up the menu and starts its layout, then stores the event
+// as state.
 void func_001af638(s32 ev, s32 arg) asm("func_001af638");
 void func_001af638(s32 ev, s32 arg) {
     switch (ev) {
@@ -1374,6 +1388,9 @@ W8008CD* w8008_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 w8008_sprintf(char*, const char*, u32) asm("_Z7sprintfjjjj");
 W8008Ent* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 W8008Ent* bar_find_named(s32, s32, s32, s32) asm("bar_find_named");
+// Returns the game over motion for character `id`: picks the motion archive by type,
+// finds the entry named from the character number, and returns its motion data (0 if
+// missing).
 s32 YS__GAMEOVER__get_motion(W8008Arg* a, u32 id) asm("YS__GAMEOVER__get_motion");
 s32 YS__GAMEOVER__get_motion(W8008Arg* a, u32 id)
 {
@@ -1425,7 +1442,7 @@ void W1578_YS_ACT_push(u8*, char*) asm("_ZN2YS3ACT4pushEPc");
 void dk__BGM__Continue(void) asm("dk__BGM__Continue");
 extern u32 ys_player asm("ys_player");
 extern u32 ys_status_flags asm("ys_status_flags");
-extern char D_0036d8b8[] asm("D_0036d8b8");
+extern char str_act_reraise[] asm("str_act_reraise");
 void YS__GAMEOVER__Reraise(void) asm("YS__GAMEOVER__Reraise");
 void YS__GAMEOVER__Reraise(void) {
     W1578_YS_SUMMON_LeaveTink();
@@ -1434,7 +1451,7 @@ void YS__GAMEOVER__Reraise(void) {
     void* cd = W1578_JmInfo_GetCharaData(0x4f4);
     s32 r = YS__OBJ__get_pos(obj);
     YS__SUMMON__SUMMON(W1578_ObjCamera_getObjBackDirection(obj), p, cd, r);
-    W1578_YS_ACT_push(p + 0x300, D_0036d8b8);
+    W1578_YS_ACT_push(p + 0x300, str_act_reraise);
     ys_status_flags &= ~2;
     dk__BGM__Continue();
 }
@@ -1524,6 +1541,8 @@ void YS__VOICE__ReadEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001afaf0 from src/anon/auto80_199_queue.cpp
 namespace n001afaf0 {
 void voice_wait_acquire(u32 a0) asm("_Z18voice_wait_acquirej");
+// Loads the three game over voice entries (566-568) into a temporary buffer after
+// clearing the voice flags, then finishes the voice read.
 void func_001afaf0(u32 owner) asm("_Z13func_001afaf0j");
 void func_001afaf0(u32 owner) {
     voice_wait_acquire(owner);
@@ -1573,7 +1592,7 @@ struct VO { u8 pad[48]; u16 sub; };
 struct Slot { u32 flags; u32 id; u32 sub; };
 extern Slot D_01c94090[3] asm("D_01c94090");
 extern char* region_data_language asm("region_data_language");
-extern char D_0036d938[] asm("D_0036d938");
+extern char str_voice_folder_us[] asm("str_voice_folder_us");
 extern char str_voice_battle_vsb_fmt[] asm("str_voice_battle_vsb_fmt");
 extern u8 area_current asm("area_current");
 extern u32 D_00350e00[] asm("D_00350e00");
@@ -1613,7 +1632,7 @@ void YS__VOICE__ReadEntryId(u32 a, void* b)
     D_01c94090[i].flags |= 1;
     D_01c94090[i].id = id;
     D_01c94090[i].sub = sub;
-    if (func_00105c30() == 8) lang = D_0036d938;
+    if (func_00105c30() == 8) lang = str_voice_folder_us;
     sprintf(buf, str_voice_battle_vsb_fmt, lang, func_00105ee8(area_current), sub, D_00350e00[id]);
     YS__FILE__ReadBack(buf, b, func_001afdd0, i);
     ys_voice_read_end->pending = 1;
@@ -1925,22 +1944,22 @@ u32 unit_001ada38__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- .rodata 0x36d8b0-0x36d960: formats and voice folder names (0x350e04 table)
 extern const char R_0036d8b0[8] asm("D_0036d8b0") = "%03d0";
-extern const char R_0036d8b8[8] asm("D_0036d8b8") = "reraise";
-extern const char R_0036d8c0[8] asm("D_0036d8c0") = "sora";
-extern const char R_0036d8c8[8] asm("D_0036d8c8") = "donald";
-extern const char R_0036d8d0[8] asm("D_0036d8d0") = "goofy";
-extern const char R_0036d8d8[8] asm("D_0036d8d8") = "micky";
-extern const char R_0036d8e0[8] asm("D_0036d8e0") = "auron";
-extern const char R_0036d8e8[8] asm("D_0036d8e8") = "mulan";
-extern const char R_0036d8f0[8] asm("D_0036d8f0") = "aladdin";
-extern const char R_0036d8f8[8] asm("D_0036d8f8") = "sparrow";
-extern const char R_0036d900[8] asm("D_0036d900") = "beast";
-extern const char R_0036d908[8] asm("D_0036d908") = "jack";
-extern const char R_0036d910[8] asm("D_0036d910") = "simba";
-extern const char R_0036d918[8] asm("D_0036d918") = "tron";
-extern const char R_0036d920[8] asm("D_0036d920") = "riku";
-extern const char R_0036d928[8] asm("D_0036d928") = "roxas";
-extern const char R_0036d930[8] asm("D_0036d930") = "pin";
-extern const char R_0036d938[8] asm("D_0036d938") = "us";
+extern const char R_0036d8b8[8] asm("str_act_reraise") = "reraise";
+extern const char R_0036d8c0[8] asm("str_voice_folder_sora") = "sora";
+extern const char R_0036d8c8[8] asm("str_voice_folder_donald") = "donald";
+extern const char R_0036d8d0[8] asm("str_voice_folder_goofy") = "goofy";
+extern const char R_0036d8d8[8] asm("str_voice_folder_micky") = "micky";
+extern const char R_0036d8e0[8] asm("str_voice_folder_auron") = "auron";
+extern const char R_0036d8e8[8] asm("str_voice_folder_mulan") = "mulan";
+extern const char R_0036d8f0[8] asm("str_voice_folder_aladdin") = "aladdin";
+extern const char R_0036d8f8[8] asm("str_voice_folder_sparrow") = "sparrow";
+extern const char R_0036d900[8] asm("str_voice_folder_beast") = "beast";
+extern const char R_0036d908[8] asm("str_voice_folder_jack") = "jack";
+extern const char R_0036d910[8] asm("str_voice_folder_simba") = "simba";
+extern const char R_0036d918[8] asm("str_voice_folder_tron") = "tron";
+extern const char R_0036d920[8] asm("str_voice_folder_riku") = "riku";
+extern const char R_0036d928[8] asm("str_voice_folder_roxas") = "roxas";
+extern const char R_0036d930[8] asm("str_voice_folder_pin") = "pin";
+extern const char R_0036d938[8] asm("str_voice_folder_us") = "us";
 extern const char R_0036d940[32] asm("str_voice_battle_vsb_fmt") = "voice/%s/battle/%s%d_%s.vsb";
 

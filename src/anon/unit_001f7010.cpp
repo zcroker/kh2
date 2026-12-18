@@ -18,6 +18,9 @@ extern s32 ppp_stop asm("ppp_stop");
 extern Mgr* ppp_part_mng asm("ppp_part_mng");
 s32 ke_born_pt_vec2_angle(V4*, f32*) asm("ke_born_pt_vec2_angle");
 f32 vu_sqrt_f12(f32) asm("vu_sqrt_f12");
+// Particle program: turns the direction vector in the work area into rotation angles (Z
+// from its XY direction, X from its pitch), stored in the 16-bit angle units of the
+// rotation fields.
 void func_001f7010(u8* o, u8* in, Ctx* c) asm("func_001f7010");
 void func_001f7010(u8* o, u8* in, Ctx* c) {
     if (ppp_stop != 0) return;

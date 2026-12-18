@@ -36,6 +36,9 @@ u32 func_0028ddd8(u32) asm("func_0028ddd8");
 void func_001395f8(u8*) asm("func_001395f8");
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_002b4388_249ef0(u32, E249e*, s32) asm("func_002b4388");
+// Sets up the TRTE option select list: sets up the two options with their layout text,
+// offsets, alignment and font, selects the one marked as default and shows its help
+// text.
 /*TARGET 00249ef0*/
 void Tz__TRTE__SetupSel(void) asm("Tz__TRTE__SetupSel");
 void Tz__TRTE__SetupSel(void)
@@ -550,6 +553,8 @@ namespace n0024ac88 {
 struct S24_w1796 { u8 pad[28]; s8 a[4]; s8 b[4]; };
 s32 func_001a6d08(s32) asm("func_001a6d08");
 extern S24_w1796 D_00371f30 asm("D_00371f30");
+// TRTE menu check: returns 1 if all story flags in the first list are set and none in
+// the second list are.
 /*TARGET 0024ac88*/
 s32 Tz__TRTE__GetSeqInfo(void) asm("Tz__TRTE__GetSeqInfo");
 s32 Tz__TRTE__GetSeqInfo(void) {
@@ -675,6 +680,9 @@ u32 func_0023aa18(u8*) asm("func_0023aa18");
 u32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void trte_mark_current_seen(void) asm("trte_mark_current_seen");
+// TRTE pause menu "new" marks: for each top menu entry whose bit is set in the new-item
+// mask, creates a mark sprite (sequence 38) attached to the entry, then marks the
+// current page as seen. Skipped if already made or nothing is new.
 /*TARGET 0024aef0*/
 void Tz__TRTE__CreateNewMark(void) asm("Tz__TRTE__CreateNewMark");
 void Tz__TRTE__CreateNewMark(void)

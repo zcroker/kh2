@@ -48,6 +48,9 @@ void func_00110630(In*) asm("func_00110630");
 V4* kn__Friend__getMovement(In*) asm("kn__Friend__getMovement");
 f32 kn__Friend__getMoveSpeed(In*, s32) asm("kn__Friend__getMoveSpeed");
 void kn__Friend__setMovement(In*, V4*, s32) asm("kn__Friend__setMovement");
+// Ally personality action. With `mode` set it only checks (0 if a running action has bit
+// 3 set or timed out, or the ally cannot attack); otherwise it starts the action or
+// reapplies its saved movement. Returns 1.
 u8 func_001149a0(O* o, u32 a1, u32 a2, u32 a3, u8 mode) asm("func_001149a0");
 u8 func_001149a0(O* o, u32 a1, u32 a2, u32 a3, u8 mode) {
     if (mode) {

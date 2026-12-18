@@ -179,6 +179,8 @@ u32 se3d_node_init_bg_loop_se(u32 se3dNodeArg, u32 a1, u32 bankArg, u32 a3, u32 
 
 // 002bb310 (from src/anon/auto80_199_queue.cpp)
 namespace n002bb310 {
+// Sets up a 3D sound node for a polygon sound source: new id, position data, bank and
+// polygon index. Returns the handle check result.
 u32 SE3D__playPolygonSe(u32 se3dNodeArg, u32 a1, u32 bankArg, u32 polygonArg, u32 a4, u32 a5, u32 a6, u32 a7) asm("SE3D__playPolygonSe");
 u32 SE3D__playPolygonSe(u32 se3dNodeArg, u32 a1, u32 bankArg, u32 polygonArg, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a4;
@@ -201,6 +203,8 @@ u32 SE3D__playPolygonSe(u32 se3dNodeArg, u32 a1, u32 bankArg, u32 polygonArg, u3
 
 // 002bb378 (from src/anon/auto80_199_queue.cpp)
 namespace n002bb378 {
+// Sets up a 3D sound node for an IOP voice: new id, position `a3`, bank, sound number
+// and the extra value `a4`. Returns the handle check result.
 u32 se3d_node_init_iop_voice(u32 se3dNodeArg, u32 bankArg, u32 sound_noArg, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("se3d_node_init_iop_voice");
 u32 se3d_node_init_iop_voice(u32 se3dNodeArg, u32 bankArg, u32 sound_noArg, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a5;

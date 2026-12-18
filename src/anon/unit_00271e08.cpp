@@ -396,6 +396,8 @@ void cmcustom_fill_indi_fixed(void) asm("cmcustom_fill_indi_fixed");
 void Tz__CmCustom__UpdateItemList(void) asm("Tz__CmCustom__UpdateItemList");
 void cmcustom_fill_indi_friend3(void) asm("cmcustom_fill_indi_friend3");
 void cmcustom_fill_indi_friend4(void) asm("cmcustom_fill_indi_friend4");
+// Customize page: updates the per-member customize list (scroll bar, clears all rows)
+// and fills it by the current customize type.
 /*TARGET 002725d8*/
 void Tz__CmCustom__UpdateIndiCustomList(void) asm("Tz__CmCustom__UpdateIndiCustomList");
 void Tz__CmCustom__UpdateIndiCustomList(void) {
@@ -499,6 +501,8 @@ u32 func_00257140(s32) asm("func_00257140");
 u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s32 func_00257070(s32) asm("func_00257070");
 extern u16 D_00373a88[] asm("D_00373a88");
+// Customize page: fills the two item rows (and two more for the second list when a
+// member is selected) with their fixed messages.
 /*TARGET 00272938*/
 void Tz__CmCustom__UpdateItemList(void) asm("Tz__CmCustom__UpdateItemList");
 void Tz__CmCustom__UpdateItemList(void) {
@@ -1186,6 +1190,8 @@ void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
+// Customize page: clamps the list's cursor and scroll position after the list size
+// changed, then updates the scroll bar and select list.
 /*TARGET 00273a28*/
 void func_00273a28() asm("func_00273a28");
 void func_00273a28() {
@@ -1341,6 +1347,8 @@ void func_00257050(s32, s32, s32) asm("func_00257050");
 u32 func_00281140(u8*, s32) asm("func_00281140");
 void func_0028fb68(s32, u32) asm("func_0028fb68");
 s32 Jiminy_Init(u8, u8) asm("_ZN2Tz6Jiminy4InitEv");
+// Moves the Customize page's party member selection forward or back (wrapping). When
+// `apply` is set it stores it and shows the member's name. Returns the new index.
 /*TARGET 00273de0*/
 s32 Jiminy_Init(u8 fwd, u8 apply) asm("_ZN2Tz6Jiminy4InitEv");
 s32 Jiminy_Init(u8 fwd, u8 apply)

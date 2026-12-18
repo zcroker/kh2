@@ -1238,6 +1238,9 @@ f32 YS__OBJ__get_collision15_bone_matrix(u32 objArg, u32 outArg) {
 
 // 0016b5b8 (was src/anon/auto80_199_queue.cpp)
 namespace n0016b5b8 {
+// Object leave request (default): unless already leaving, ends its script action and VM,
+// releases its motion and adjusts a global count by the entry's value; then marks the
+// object as leaving (0x10000000).
 /*TARGET 0016b5b8*/
 void YS__OBJ___OVR_leave_req(u8* obj) asm("_Z23YS__OBJ___OVR_leave_reqPh");
 void YS__OBJ___OVR_leave_req(u8* obj) {
@@ -1571,6 +1574,8 @@ u8* YS__OBJ__search_collision(void* a, void* b, s32 id) {
 
 // 0016bc98 (was src/anon/auto80_199_queue.cpp)
 namespace n0016bc98 {
+// Finds the next collision of kind `kind` in the object's collision data after
+// `resultArg` that is currently enabled. Returns it or 0.
 /*TARGET 0016bc98*/
 u32 func_0016bc98(u8* objArg, u32 kindArg, u32 a2) asm("_Z13func_0016bc98Phjj");
 u32 func_0016bc98(u8* objArg, u32 kindArg, u32 resultArg) {

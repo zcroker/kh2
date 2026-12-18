@@ -293,6 +293,8 @@ void YI__SEQUENCE__dtor_base(void*) asm("YI__SEQUENCE__dtor_base");
 // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(void*) asm("YS__WINDOW__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Deleting destructor of the talk window: destroys its animation entries, tail and page-
+// turn sequences and frame, unlinks it and frees it.
 /*TARGET 0031f6d8*/
 void YS__WINDOW_TALK__dtor_delete(u8* o) asm("YS__WINDOW_TALK__dtor_delete");
 void YS__WINDOW_TALK__dtor_delete(u8* o) {

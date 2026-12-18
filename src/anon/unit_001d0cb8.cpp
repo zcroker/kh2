@@ -212,6 +212,9 @@ s32 YS__COMMAND_SLOT__GetStatus(void*, u8*, s32) asm("YS__COMMAND_SLOT__GetStatu
 void func_00190128(B1d1*) asm("func_00190128");
 void YS__PLAYER_COMMAND__override(u32, s32, u16, B1d1*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 extern u16 D_0036e390[] asm("D_0036e390");
+// Sora item shortcut: when not changing form and the item slots allow it, uses the first
+// of 4 special items the player has and can use as an override command. Returns 1 if
+// used.
 s32 YS__SORA__try_item_command_override(u8* self) asm("YS__SORA__try_item_command_override");
 s32 YS__SORA__try_item_command_override(u8* self) {
     if (YS__PLAYER__is_changing(self) || !count_div4_compare(YS_PLAYER(self)->sheet_u)) return 0;

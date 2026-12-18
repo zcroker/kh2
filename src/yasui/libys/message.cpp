@@ -417,6 +417,8 @@ int MESSAGE::get_size() const {
 }  // namespace YS
 
 extern "C" {
+// Counts the lines in message `n` (line breaks are control code 2), not counting a break
+// right before the end. Returns the line count.
 s32 YS__MESSAGE__count_lines(u8* n) {
     s32 depth = 1;
     if (n) {

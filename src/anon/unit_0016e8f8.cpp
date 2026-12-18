@@ -693,6 +693,8 @@ void YS__CACHE_BUFF__heap_free(u32 a) {
 
 // 0016fb30 (from src/anon/auto80_199_queue.cpp)
 namespace n0016fb30 {
+// Base constructor of a cache buffer header: stores size, priority and name `a1`, and
+// clears type, state, refs, flags and address.
 void YS__CACHE_BUFF__HEADER__ctor_base(YsCacheHeader* a0, u32 a1, u32 a2, u32 size) asm("YS__CACHE_BUFF__HEADER__ctor_base");
 void YS__CACHE_BUFF__HEADER__ctor_base(YsCacheHeader* a0, u32 a1, u32 a2, u32 size) {
     YsCacheHeader* s0 = a0;
@@ -717,6 +719,8 @@ void YS__CACHE_BUFF__HEADER__ctor_base(YsCacheHeader* a0, u32 a1, u32 a2, u32 si
 
 // 0016fba0 (from src/anon/auto80_199_queue.cpp)
 namespace n0016fba0 {
+// Constructor of a cache buffer header (copy of the base ctor): stores size, priority
+// and name `a1`, and clears the other fields.
 void func_0016fba0(YsCacheHeader* a0, u32 a1, u32 a2, u32 size) asm("func_0016fba0");
 void func_0016fba0(YsCacheHeader* a0, u32 a1, u32 a2, u32 size) {
     YsCacheHeader* s0 = a0;
@@ -888,6 +892,9 @@ extern s32 D_0034dcc0[] asm("D_0034dcc0");
 extern s32 D_0034dcc8[] asm("D_0034dcc8");
 s32 ys_cache_get_priority(void*) asm("ys_cache_get_priority");
 static inline bool is_big(s32 id) { return id >= 10000; }
+// Recomputes a cache header's priority: special ids become 29000, known priorities map
+// to 15400+index, other priorities get +10000 (or 30000 if negative); big ids below
+// 30000 just get +50.
 void YS__CACHE_BUFF__HEADER__clear(YsCacheHeader* p) asm("YS__CACHE_BUFF__HEADER__clear");
 void YS__CACHE_BUFF__HEADER__clear(YsCacheHeader* p) {
     s32 i = 0;
@@ -1226,6 +1233,8 @@ extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 extern u32 D_0034dcb0 asm("D_0034dcb0");
 void YS__CACHE_BUFF__remove_header(YsCacheHeader*, s32) asm("YS__CACHE_BUFF__remove_header");
 void YS__CACHE_BUFF__HEADER__flush(YsCacheHeader*) asm("YS__CACHE_BUFF__HEADER__flush");
+// Flushes the whole cache buffer: removes entries above the limit and flushes the rest,
+// then removes every entry flagged for removal (flag 0x2).
 void YS__CACHE_BUFF__flush_all(void) asm("YS__CACHE_BUFF__flush_all");
 void YS__CACHE_BUFF__flush_all(void)
 {
@@ -1248,6 +1257,8 @@ void YS__CACHE_BUFF__flush_all(void)
 
 // 00170888 (from src/anon/auto80_199_queue.cpp)
 namespace n00170888 {
+// Waits for cache entry `a0` to flush, then, unless all entries have high priority,
+// compacts the cache, sets the compaction flag and waits again.
 void func_00170888(u32 a0) asm("func_00170888");
 void func_00170888(u32 a0) {
     u32 s0 = a0;

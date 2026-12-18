@@ -1596,6 +1596,9 @@ struct W1784O1 {
     s32 iy;       /* 0x28 */
 };
 W1784V3* kn__UVScrollWork__getChunkData(W1784O1*) asm("kn__UVScrollWork__getChunkData");
+// Advances a UV scroll animation by `dt` scaled by its speed: unless paused, adds the
+// scroll step to the U and V offsets and the time; a one-shot reset flag is cleared
+// instead on that frame.
 /*TARGET 001332e8*/
 void kn__UVScrollWork__play(W1784O1* o, f32 dt) asm("kn__UVScrollWork__play");
 void kn__UVScrollWork__play(W1784O1* o, f32 dt) {

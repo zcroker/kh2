@@ -198,6 +198,7 @@ s32 ys_command_list_any_low(S1bc* s) {
 
 // ---- 001bc990 from src/anon/auto80_199_queue.cpp
 namespace n001bc990 {
+// Adds every command id in a 0-terminated u16 list to command menu `a0`.
 void YS__COMMAND_MENU__make(u32 a0, u32 a1) asm("_Z22YS__COMMAND_MENU__makejj");
 void YS__COMMAND_MENU__make(u32 a0, u32 a1) {
     u32 s0 = a1;
@@ -1086,6 +1087,9 @@ namespace n001bdd50 {
 void YS__OBJ__get_target_pos(void*, void*) asm("YS__OBJ__get_target_pos");
 void YS__MATH__GetScreenPos(void*, void*) asm("YS__MATH__GetScreenPos");
 void command_draw_global_set_f2b4(f32) asm("command_draw_global_set_f2b4");
+// Fades the command menu alpha by 1/8 per frame: down when the player's target is on
+// screen in the menu's corner area, up otherwise, kept between 0.5 and 1. Only when flag
+// 0x40 is set.
 void YS__PLAYER_COMMAND__check_alpha(u8* self) asm("YS__PLAYER_COMMAND__check_alpha");
 void YS__PLAYER_COMMAND__check_alpha(u8* self)
 {
@@ -1228,6 +1232,9 @@ void YS__FIELD_COMMAND__check_shortcut(u8*) asm("YS__FIELD_COMMAND__check_shortc
 u32 func_001bdcd0(u8*) asm("func_001bdcd0");
 void YS__FIELD_COMMAND__reset_side(u8*) asm("YS__FIELD_COMMAND__reset_side");
 void YS__PLAYER_COMMAND__close(u8*, s32) asm("YS__PLAYER_COMMAND__close");
+// Field command menu update: runs the current menu; when a selection is made with the
+// confirm button it opens the side menu at the top level or closes the menu at deeper
+// levels.
 void YS__FIELD_COMMAND___exec(u8* p) asm("YS__FIELD_COMMAND___exec");
 void YS__FIELD_COMMAND___exec(u8* p) {
     E1be** cur = (E1be**)YS_CMDPLAYER(p)->sp;
@@ -1322,6 +1329,9 @@ void YS__FIELD_COMMAND__rebuild_summon_menu(u8*) asm("YS__FIELD_COMMAND__rebuild
 void YS__FIELD_COMMAND__make_top_a(u8*) asm("YS__FIELD_COMMAND__make_top_a");
 void YS__FIELD_COMMAND__make_top_b(u8*) asm("YS__FIELD_COMMAND__make_top_b");
 void YS__FIELD_COMMAND__make_shortcut(u8*) asm("YS__FIELD_COMMAND__make_shortcut");
+// Rebuilds the field command menus: uses a fixed table if one is set, otherwise (when
+// the player has stats) builds the top, party, sub, item, form, limit, summon and
+// shortcut menus.
 void func_001be358(u8* p) asm("func_001be358");
 void func_001be358(u8* p) {
     u8* q = (u8*)&YS_CMDPLAYER(p)->menu[10];
@@ -1505,6 +1515,9 @@ void YS__PLAYER_COMMAND__make_override_menu(W22PC*, W22Menu*) asm("YS__PLAYER_CO
 void YS__FIELD_COMMAND__make_genie_form(W22PC*) asm("YS__FIELD_COMMAND__make_genie_form");
 void command_menu_add_first_command(W22PC*, W22Menu*) asm("command_menu_add_first_command");
 void YS__COMMAND_MENU__add(W22Menu*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
+// Builds the second top command menu: the override menu if active; else the first
+// command, then summon or attack entry, Genie form or a magic/blank entry, and an
+// items/blank entry.
 void YS__FIELD_COMMAND__make_top_b(W22PC* p) asm("YS__FIELD_COMMAND__make_top_b");
 void YS__FIELD_COMMAND__make_top_b(W22PC* p)
 {
@@ -1829,6 +1842,9 @@ void func_00190878(u8*, u32, s32) asm("func_00190878");
 u32 YS__OBJPART__GetChangeinCommand(u32) asm("YS__OBJPART__GetChangeinCommand");
 void YS__COMMAND_MENU__add(u8*, u32, u8*, s32) asm("YS__COMMAND_MENU__add");
 s32 YS__FRIEND__can_sacrifice(u32) asm("YS__FRIEND__can_sacrifice");
+// Builds the party "change" command menu: adds an entry for each existing party member
+// (slots 1 and 2), disabled (state 5) unless a change is allowed and that member can be
+// swapped.
 void YS__FIELD_COMMAND__make_changein(u8* p) asm("YS__FIELD_COMMAND__make_changein");
 void YS__FIELD_COMMAND__make_changein(u8* p) {
     YsCmdMenu* list = &YS_CMDPLAYER(p)->menu[8];
@@ -2017,6 +2033,8 @@ void func_0016bd60(void*, s32) asm("func_0016bd60");
 void* func_0016a070(void*) asm("func_0016a070");
 void* YS__ITEM__WhereGet(void*, void*, s32) asm("YS__ITEM__WhereGet");
 void YS__ITEM__Get(void*, void*, s32) asm("YS__ITEM__Get");
+// Collects a prize (orb/munny) for object `t`: counts it or gives the item, starts its
+// fly-to-getter animation timed by distance (30-60 frames) and changes its state.
 void YS__PRIZEBOX__get(u8* p, u8* t) asm("YS__PRIZEBOX__get");
 void YS__PRIZEBOX__get(u8* p, u8* t) {
     YS_PRIZE(p)->getter = (YsCmdObj*)t;
@@ -2051,6 +2069,8 @@ s32 YS__STATUS__IsPrizeDrain(void) asm("YS__STATUS__IsPrizeDrain");
 s32 YS__STATUS__IsPeterpanPrizeDrain(void) asm("YS__STATUS__IsPeterpanPrizeDrain");
 void YS__PRIZEBOX__get(u8*, u8*) asm("YS__PRIZEBOX__get");
 static inline s32 hit(u8* o, u8* p) { return YS__PRIZE__CanGet(o, YS__OBJ__get_pos(p), 0.0f, 0.0f); }
+// Prize pickup check: if the player exists and touches the prize (or prize drain is
+// active), the player gets it; special prizes can also be picked up by enemies.
 void func_001bf4e8(u8* p) asm("func_001bf4e8");
 void func_001bf4e8(u8* p) {
     u8* o = ys_player;
@@ -2356,6 +2376,9 @@ static inline Col scale(Ent* p) {
           (s32)((f32)(p->c.b - 0x80) * k) + 0x80, (s32)((f32)(p->c.a - 0x80) * k) + 0x80);
     return c;
 }
+// Builds the draw colour list for model part colours: updates each of the 8 fades
+// (dropping finished ones) and writes part id and scaled colour. Returns the list or
+// null if empty.
 Out* YS__PARTS_COLOR__make_draw_color(Blk* blk, Col* src) asm("YS__PARTS_COLOR__make_draw_color");
 Out* YS__PARTS_COLOR__make_draw_color(Blk* blk, Col* src) {
     s32 n = 0;

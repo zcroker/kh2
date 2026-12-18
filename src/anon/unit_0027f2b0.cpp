@@ -593,6 +593,8 @@ u32 func_0028af88(...) asm("func_0028af88");
 u32 func_0028b040(...) asm("func_0028b040");
 void func_0028af18(...) asm("func_0028af18");
 extern u8 D_00374168 asm("D_00374168");
+// Gummi game over select: hides the left/right arrows (bits 0xc) for the current option
+// unless it has a value or is option 2.
 /*TARGET 0027fcc0*/
 void CmConfig::DrawUpdate(Select*, s32, s32) {
     u32 s1 = func_0028af88(gumi_game_over_sel);
@@ -1198,6 +1200,8 @@ void func_0028af28(s32, s32) asm("func_0028af28");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 static inline void setf8(u8* p) { ((YiSequence*)p)->flags.w |= 8; }
 static inline void set432(u8* p, s32 v) { ((DkSpriteMessage*)p)->align_type = v; }
+// Sets up the Gummi Ship game over screen: creates the layout and title, then the three
+// options (text depends on a game mode) and selects the first.
 /*TARGET 00280a50*/
 void Tz__GumiGameOver__Setup(void) asm("Tz__GumiGameOver__Setup");
 void Tz__GumiGameOver__Setup(void) {
@@ -1886,6 +1890,8 @@ extern u8 D_0035f299 asm("D_0035f299");
 extern u16 D_0035f2a0[3] asm("D_0035f2a0");
 extern u16 D_0035f2a8[2] asm("D_0035f2a8");
 extern u16 D_003741a8[] asm("D_003741a8");
+// Sets the item picture draw data: position and size values, the optional 3 picture ids
+// (`f`) and 2 colour/style values (`g`, default table).
 /*TARGET 002817d8*/
 void Tz__ItemPicDraw__SetData(s32 a, s32 b, s32 c, s32 d, s32 e, u16* f, u16* g) asm("Tz__ItemPicDraw__SetData");
 void Tz__ItemPicDraw__SetData(s32 a, s32 b, s32 c, s32 d, s32 e, u16* f, u16* g)

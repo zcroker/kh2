@@ -394,6 +394,8 @@ struct QV {
 } __attribute__((aligned(16)));
 struct Path { u32 pad0; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }
+// Returns in `out` the path position at time `t`, interpolated between the two nearest
+// keys (clamped to the path).
 void gap_002e67e8(Path* p, QV* out, f32 t) asm("gap_002e67e8");
 void gap_002e67e8(Path* p, QV* out, f32 t)
 {
@@ -445,6 +447,8 @@ static inline f32 Normalize(QV* v)
 }
 struct Path { u32 pad0; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }
+// Returns in `out` the normalized path direction at time `t` (from the key before to the
+// key after; the last segment past the end).
 /*TARGET 002e6930*/
 void Ti__Afp__Data__path_direction(Path* p, QV* out, f32 t) asm("Ti__Afp__Data__path_direction");
 void Ti__Afp__Data__path_direction(Path* p, QV* out, f32 t)
@@ -757,6 +761,9 @@ struct Node1762 { Node1762* next; s32 a; s32 b; u8* p; f32 x; f32 y; s32 c; };
 struct List1762 { Node1762* head; Node1762* tail; };
 extern List1762 ti_interval_voice_list asm("ti_interval_voice_list");
 void Ti__IntervalVoice__reset_timer(Node1762*) asm("Ti__IntervalVoice__reset_timer");
+// Starts an interval voice for object `a`: sets the voice list (first byte is the
+// count), interval range `x`-`y`, adds it to the interval voice list and resets its
+// timer.
 /*TARGET 002e7340*/
 void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) asm("Ti__IntervalVoice__start");
 void Ti__IntervalVoice__start(Node1762* n, s32 a, s32 b, u8* p, f32 x, f32 y) {

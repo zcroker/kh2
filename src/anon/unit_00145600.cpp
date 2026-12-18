@@ -553,6 +553,7 @@ void dk__OctDrawFile__classifyEntry(u8* self, s32* cnt, s16 idx)
 
 // 001461f0 (was src/anon/auto80_199_queue.cpp)
 namespace n001461f0 {
+// Sends a draw request for every object in the octree slot's linked list.
 /*TARGET 001461f0*/
 void dk__OctDrawFile__drawSlotList(u32 a0, u8* octSlot) asm("_Z29dk__OctDrawFile__drawSlotListjPh");
 void dk__OctDrawFile__drawSlotList(u32 a0, u8* octSlot) {
@@ -986,6 +987,8 @@ void dk__OctDrawFile__clearObjDrawList(W1765Mg* m) {
 
 // 00146de0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00146de0 {
+// Clears the "queued" bit (0x2) on every draw object in the draw list and the low bit on
+// each list entry.
 /*TARGET 00146de0*/
 void dk__OctDrawFile__clearDrawListFlags(u32 octDrawFile) asm("_Z35dk__OctDrawFile__clearDrawListFlagsj");
 void dk__OctDrawFile__clearDrawListFlags(u32 octDrawFile) {
@@ -1066,6 +1069,8 @@ static inline u32 add_lhs(u32 a, u32 b) { return a + b; }
 // 0x00143f78: definition moved into src/anon/unit_00142c90.cpp
 
 void dk_octdrawfile_push_draw_entry(u32 a0, u32 a1) asm("_Z30dk_octdrawfile_push_draw_entryjj");
+// Queues a map draw object if it is flagged visible (0x4 or 0x8): marks the next draw
+// list entry and pushes the object onto it.
 /*TARGET 00146e88*/
 void dk_octdrawfile_request_draw_object(u32 a0, u32 a1) asm("_Z34dk_octdrawfile_request_draw_objectjj");
 void dk_octdrawfile_request_draw_object(u32 a0, u32 a1) {
@@ -1152,6 +1157,8 @@ namespace n00147050 {
 struct Node { s16 link[8]; u8 box[32]; };
 struct Graph { u32 f0; Node* nodes; };
 s32 dk__Aabbox__fitsInBox(void*, void*) asm("dk__Aabbox__fitsInBox");
+// Finds the deepest octree node (from `idx` down) whose box fully contains the object's
+// bounding box at offset 208. Returns its index (0 if none); `best` tracks the depth.
 /*TARGET 00147050*/
 s32 dk__OctDrawFile__findDrawObject(Graph* g, s32 idx, u8* c, s32 depth, s32* best) asm("dk__OctDrawFile__findDrawObject");
 s32 dk__OctDrawFile__findDrawObject(Graph* g, s32 idx, u8* c, s32 depth, s32* best)

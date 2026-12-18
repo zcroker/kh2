@@ -37,9 +37,9 @@ func_0021d048:
 	slt	$15,$15,$14
 	bnez	$15,.L0021d0c4
 	lui	$15,%hi(D_00352c38)
-	lui	$4,%hi(D_00370b10)
+	lui	$4,%hi(str_shape_packet_over_fmt)
 	jal	printf
-	addiu	$4,$4,%lo(D_00370b10)
+	addiu	$4,$4,%lo(str_shape_packet_over_fmt)
 	lui	$15,%hi(ppp_model_packet_last)
 	lw	$2,%lo(ppp_model_packet_last)($15)
 .L0021d0a8:

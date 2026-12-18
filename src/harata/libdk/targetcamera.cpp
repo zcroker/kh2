@@ -251,6 +251,9 @@ void targetcamera_apply_saved_yaw(TcCam* c) {
     c->f80 = func_0017ce10(targetcamera_calc_saved_yaw() + dk_target_camera_yaw_offset);
 }
 
+// Lock-on camera control: turns the yaw with the camera buttons, runs pad control
+// (always when the target allows it), and on a button press snaps the yaw back behind
+// the player and saves the height.
 void dk::TargetCamera::control(TcPad* p, TcCam* o) {
     f32 k = dk_vsync_func_frame_time;
     if (cameraconfig_is_yaw_dec(p)) {

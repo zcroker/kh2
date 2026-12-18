@@ -37,6 +37,8 @@ extern u16 SR_0032fb1a asm("D_0032fb1a");
 // ---- 00188848 gap: C2 copy of the constructor body at 0x1888c8 (same code, never written before)
 namespace n00188848 {
 void kn__FriendSaveRam__FriendSaveRam(u8*) asm("kn__FriendSaveRam__FriendSaveRam");
+// Resets a party member's RAM block: four stats to 100, six counters to 0, level and two
+// other values to 1, clears the 80 ability slots and resets the ally save data.
 void func_00188848(YsPartRam* p) asm("func_00188848");
 void func_00188848(YsPartRam* p) {
     YsPartRam* r = p;
@@ -102,6 +104,8 @@ void u16pair_store(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00188958 {
 struct O9 { u8 pad[18]; u8 count; u8 pad2[33]; u16 a[8]; u16 b[8]; };
 void YS__ITEM__Get(u32, u32, u32) asm("YS__ITEM__Get");
+// Changes the number of item slots of a party member to `n`: new slots are cleared; when
+// shrinking, items in the removed slots go back to the item stock.
 void YS__PARTRAM__set_item_max(O9* o, s32 n) asm("YS__PARTRAM__set_item_max");
 void YS__PARTRAM__set_item_max(O9* o, s32 n) {
     s32 i;

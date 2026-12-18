@@ -324,6 +324,8 @@ W1760C3* YS__WORLDPOINT__GetArea(W1760C3* p, s32 i) {
 // ---- 00196388 from src/anon/tiny_auto80_queue.cpp
 namespace n00196388 {
 extern u32 D_01c61b04 asm("D_01c61b04");
+// Returns the world point index (0-53) for world `a0` and area `a1`, or -1 if none
+// matches.
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1) asm("_Z25YS__WORLDPOINT__AreaToNumjj");
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1) {
     u32 result = 0u;

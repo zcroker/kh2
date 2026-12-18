@@ -194,6 +194,8 @@ s32 YS__ATTACK__is_guard(W1965aTgt*) asm("YS__ATTACK__is_guard");
 void YS__BTLOBJ__set_hitback(u8*, W1965aV*, f32) asm("YS__BTLOBJ__set_hitback");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
+// Temporary player reflect: knocks the player back sideways from target `t` (harder if
+// `t` guards) and plays side reflect motion 140 or 141.
 void YS__TRPLAYER__ExecReflect(u8* o, s32 a1, W1965aTgt* t) asm("YS__TRPLAYER__ExecReflect");
 void YS__TRPLAYER__ExecReflect(u8* o, s32 a1, W1965aTgt* t)
 {
@@ -382,6 +384,8 @@ void func_001d86a0(s32, u32) asm("func_001d86a0");
 void func_001d8820(s32) asm("func_001d8820");
 void func_0017f488_f8d0(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
+// Command handler for the special playable character: command 411 starts motion 201 with
+// one setting, command 412 motion 161 with another.
 void YS__NMPLAYER___OVR_exec_command_player(u8* p, u8* a1) asm("YS__NMPLAYER___OVR_exec_command_player");
 void YS__NMPLAYER___OVR_exec_command_player(u8* p, u8* a1) {
     f32 z;

@@ -492,6 +492,8 @@ u32 func_002bc238(u32 a0, u32 a1) {
 
 // 002bc288 (from src/anon/auto80_199_queue.cpp)
 namespace n002bc288 {
+// Creates a background loop sound with bank `a0` and sound `a1`. Returns its handle, or
+// 0 if no sound node is free.
 u32 SOUND__createBgLoopSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("SOUND__createBgLoopSe");
 u32 SOUND__createBgLoopSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a2;
@@ -632,6 +634,8 @@ void SOUND__destroyEventSe(void) {
 
 // 002bc588 (from src/anon/auto80_199_queue.cpp)
 namespace n002bc588 {
+// Creates an IOP voice sound with bank `a0`, sound `a1`, position `a2` and value `a3`.
+// Returns its handle, or 0 if no sound node is free.
 u32 SOUND__createIopVoice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("SOUND__createIopVoice");
 u32 SOUND__createIopVoice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     (void)a5;

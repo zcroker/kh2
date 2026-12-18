@@ -334,6 +334,8 @@ u32 cmparty_update_help_mess() {
 
 // 0026cb90 (was src/anon/auto80_199_queue.cpp)
 namespace n0026cb90 {
+// Party page (modes 20/22): fades out the list frame (sequence 314) and the list select,
+// and clears the confirm select.
 /*TARGET 0026cb90*/
 void func_0026cb90() asm("_Z13func_0026cb90v");
 void func_0026cb90() {
@@ -375,6 +377,9 @@ void select_clear_items(s32) asm("select_clear_items");
 void cmparty_destroy_menu_obj(void) asm("cmparty_destroy_menu_obj");
 void cmparty_reset_cursor_if_changed(void) asm("cmparty_reset_cursor_if_changed");
 void Tz_CmParty_LeaveList_26cc30(void) asm("_ZN2Tz7CmParty9LeaveListEv");
+// Party page leave (mode 20): hides the frame, member sprites and labels, closes the
+// list and confirm selects, destroys the 3D models and resets the top cursor if the
+// party changed.
 /*TARGET 0026cc30*/
 void Tz_CmParty_LeaveList_26cc30(void) asm("_ZN2Tz7CmParty9LeaveListEv");
 void Tz_CmParty_LeaveList_26cc30(void)
@@ -787,6 +792,8 @@ s32 func_0026d818(void) { return D_0035f0f8; }
 
 // 0026d828 (was src/anon/auto80_199_queue.cpp)
 namespace n0026d828 {
+// Resets the camp menu top cursor if any of the 4 party slots differs from the saved
+// party.
 /*TARGET 0026d828*/
 void cmparty_reset_cursor_if_changed() asm("_Z31cmparty_reset_cursor_if_changedv");
 void cmparty_reset_cursor_if_changed() {
@@ -1372,6 +1379,9 @@ void Tz_Selector_SetupHelpGra() {
 namespace Tz { // method 0026e8a0
 extern u32 D_0035f124 asm("D_0035f124");
 void func_0028dac8(...) asm("func_0028dac8");
+// Selector task: in state 2 waits for the help graphics to finish, then goes back to
+// mode 0 and state 1; otherwise on a confirm/cancel press plays the sound, starts the
+// close animation and goes to state 2.
 /*TARGET 0026e8a0*/
 void Tz_Selector_Control(TASK*) asm("_ZN2Tz8Selector7ControlEP4TASK");
 void Tz_Selector_Control(TASK*) {

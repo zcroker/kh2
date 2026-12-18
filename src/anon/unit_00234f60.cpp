@@ -522,6 +522,8 @@ void func_00235e28(void) {
         break;
     }
 }
+// Memory card rename request step: starts the rename, waits for it, then maps the result
+// to a status code (0 ok, 3 not found, 1 / 2 errors) and finishes the command.
 void func_00236010(void) asm("func_00236010");
 void func_00236010(void) {
     switch (yi_mcard_cmd_step) {

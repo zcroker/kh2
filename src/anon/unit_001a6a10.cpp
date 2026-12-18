@@ -84,6 +84,8 @@ void YS__TEAMWORK__Init() {
     s_count = 0;
 }
 
+// Teamwork buffer: returns the cached buffer for `key` (marking it used) or allocates
+// and clears a new `n`+1 byte buffer and caches it.
 u8* YS__TEAMWORK__Alloc(u32 key, u32 n) asm("YS__TEAMWORK__Alloc");
 u8* YS__TEAMWORK__Alloc(u32 key, u32 n) {
     s32 i;

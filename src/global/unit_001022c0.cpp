@@ -289,6 +289,8 @@ static inline Task2* Next2(Mgr2* m, Task2* t, u32 mask, u32 val)
     } while (t && (t->flags & mask) != val);
     return t;
 }
+// Runs every task in the task manager whose flags match `val` under `mask`, making each
+// the current task while it runs and removing tasks that finished.
 void TASK_MANAGER__execTasks(Mgr2* m, u32 mask, u32 val) asm("_Z23TASK_MANAGER__execTasksjjjj");
 void TASK_MANAGER__execTasks(Mgr2* m, u32 mask, u32 val)
 {

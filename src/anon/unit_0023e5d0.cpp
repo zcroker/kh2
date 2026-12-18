@@ -391,6 +391,7 @@ void Tz__MenuObj__SetHidePartAll(void* a0, u32 a1, s32 a2, s32 a3) {
 
 // 0023eb50 (was src/anon/auto80_199_queue.cpp)
 namespace n0023eb50 {
+// Hides the menu 3D model parts whose bits are set in mask `a2` for model slot `a1`.
 /*TARGET 0023eb50*/
 void Tz__MenuObj__SetHidePart(void* a0, u32 a1, s32 a2) asm("_Z24Tz__MenuObj__SetHidePartPvji");
 void Tz__MenuObj__SetHidePart(void* a0, u32 a1, s32 a2) {
@@ -576,6 +577,8 @@ namespace n0023ede8 {
 extern u8  D_0035eb84 asm("D_0035eb84");
 extern u32 tz_menu_allocator asm("tz_menu_allocator");
 extern u32 D_0035eb8c asm("D_0035eb8c");
+// Ends a layout block: lowers the nesting count, and at the outermost level restores the
+// saved menu allocator.
 /*TARGET 0023ede8*/
 void Tz__Layout__End() asm("_Z15Tz__Layout__Endv");
 void Tz__Layout__End() {
@@ -674,6 +677,8 @@ void YI__LAYOUT__Control(u8*) asm("YI__LAYOUT__Control");
 s32 YI__LAYOUT__isPlaying(u8*) asm("YI__LAYOUT__isPlaying");
 void func_0023f108(u8*) asm("func_0023f108");
 typedef void (*VFn)(u8*);
+// Layout update: updates and runs the layout; when it stops playing, starts the queued
+// next layout if there is one, otherwise calls the layout's end handler.
 /*TARGET 0023efb8*/
 void layout_full_control(u8* p) asm("layout_full_control");
 void layout_full_control(u8* p)
@@ -904,6 +909,8 @@ u8* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s16, s32) asm("YI__LAYOUT__SearchSequence");
 u32 func_0023aa78(u32) asm("func_0023aa78");
 void entry_set_field68(LM*, u32) asm("entry_set_field68");
+// Layout message follow: if the sprite bank's current sequence changed to one of the 3
+// watched ids, sets the matching message; closes itself if the bank is gone.
 void func_0023f340(LM* p) asm("func_0023f340");
 void func_0023f340(LM* p) {
     if (p->f36 < 0 && p->f32_ == 0) return;

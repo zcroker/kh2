@@ -135,6 +135,8 @@ s32 to_28dbf8_entry6(s32) asm("to_28dbf8_entry6");
 // to_28dbf8_entry6
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void func_0031ac78(void*, s32) asm("func_0031ac78");
+// Sets up the TTMY menu check marks: for each of 5 entries whose story flag is set (or
+// with no flag), creates a check mark sprite parented to that entry.
 /*TARGET 0024e9c0*/
 void Tz__TTMY__SetupCMark(void) asm("Tz__TTMY__SetupCMark");
 void Tz__TTMY__SetupCMark(void) {

@@ -597,6 +597,8 @@ u32 trap_obj_get_weight(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00171998 from src/anon/auto80_199_queue.cpp
 namespace n00171998 {
+// Script trap: attaches object arg 0 to object arg 1 at point arg 2, using arg 3's
+// object as the reference target.
 void func_00171998(u32 bdValue) asm("_Z13func_00171998j");
 void func_00171998(u32 bdValue) {
     u8 local[32];

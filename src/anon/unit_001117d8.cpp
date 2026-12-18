@@ -484,6 +484,9 @@ extern Vec4 D_00341750[3] asm("D_00341750");
 extern u8 D_00341700 asm("D_00341700");
 extern u32 D_00341780 asm("D_00341780");
 extern u8 friend_leader_target[] asm("friend_leader_target");
+// Sets up the ally system: registers its update and effect callbacks, clears the three
+// party slots and saved positions, sets warp mode 2, clears the friend list and leader
+// target, and inits the observers.
 /*TARGET 001123f0*/
 void kn__Friend__Init(void) asm("kn__Friend__Init");
 void kn__Friend__Init(void) {
@@ -761,6 +764,8 @@ namespace n001128d0 {
 extern u32 friend_obj_list[8] asm("friend_obj_list");
 extern s32 friend_obj_list_count asm("friend_obj_list_count");
 void u_tail4(u32 a0, u8 a1) asm("_Z22friend_obj_list_removejjjj");
+// Removes object `a0` from the friend object list. With `a1` zero only that entry is
+// removed; with `a1` nonzero it and every entry before it are dropped.
 /*TARGET 001128d0*/
 void u_tail4(u32 a0, u8 a1) asm("_Z22friend_obj_list_removejjjj");
 void u_tail4(u32 a0, u8 a1) {
@@ -929,6 +934,8 @@ u32 kn__Friend__isStartLeave(u8* p) { return ((s32)((FdObj*)p)->flags >> 30) & 1
 // 00112c80 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00112c80 {
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
+// Returns 1 if object `a0` is non-null, still exists and has flag 0x4 set in its field
+// at 0x588; otherwise 0.
 /*TARGET 00112c80*/
 u32 obj_exists_with_flag4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21obj_exists_with_flag4jjjjjjjj");
 u32 obj_exists_with_flag4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

@@ -166,6 +166,8 @@ u8* ys_light_create(s32 t) {
 // 0x1b19a8 (not in the layout) and 0x1b1a30: the effect's constructor, C2 and C1 copies.
 struct C4_001b1a30 { u8 r, g, b, a; };
 f32* func_0015cc70();
+// Resets a light/fog effect of type `a1`: clears flags, full fade, grey colour (128);
+// for type 1 copies the current fog near/far/min/max values.
 void func_001b19a8(u8* p, s32 a1) {
     *(s32*)p = a1;
     ((YsLight*)p)->fade_step_u = 0;
@@ -186,6 +188,8 @@ void func_001b19a8(u8* p, s32 a1) {
     }
 }
 
+// Creates a light/fog effect of type `a1`: clears flags, full fade, grey colour (128);
+// for type 1 copies the current fog near/far/min/max values.
 void YS__LIGHT__Create(u8* p, s32 a1) {
     *(s32*)p = a1;
     ((YsLight*)p)->fade_step_u = 0;

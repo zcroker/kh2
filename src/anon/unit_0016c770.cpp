@@ -165,6 +165,8 @@ void vm_refcount_release(u32) asm("vm_refcount_release");
 void func_0016ce90(u8*) asm("func_0016ce90");
 static inline void Kill(u8* n) { if (n) { YS__VM__dtor(n); func_0016c7d8(n); } }
 
+// Destructor of a script VM: runs its exit stream if any, kills all child VMs, frees its
+// two buffers, releases its reference and marks it finished.
 void YS__VM__dtor_b(u8* o)
 {
     YsVm* vm = (YsVm*)o;
@@ -206,6 +208,8 @@ static inline void Kill(Node* c)
     }
 }
 
+// Destructor of a script VM: runs its exit stream if any, kills all child VMs, frees its
+// two buffers, releases its reference and marks it finished.
 void YS__VM__dtor(Node* p)
 {
     if (p->f36) {
@@ -387,6 +391,8 @@ typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
+// Marks a script VM as finished (flag 0x2) once, lowering its owner's reference count if
+// it has one.
 void func_0016ce90(u32 a0) {
     YsVm* vm = (YsVm*)a0;
     u32 flags = vm->flags;
@@ -486,6 +492,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Creates a child script VM with tag `a1` from parent `a0`'s info and owner, marks it as
+// a child and starts it on stream `a2` with args `a3`/`a4`. Returns the new VM.
 u32 func_0016cf00(u8* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     YsVm* parent = (YsVm*)((u32)a0);
     u32 s2 = a2;
@@ -593,6 +601,8 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Kills every child VM of `a0` whose tag masked with `a1` equals `a2`: unlinks,
+// destructs and frees it.
 void func_0016cff0(u8* a0, u32 a1, u32 a2) {
     u32 value = a2;
     u32 mask = a1;

@@ -148,6 +148,8 @@ void ctl_2efd68(void* self, W1634MotObj* obj) {
 
 extern "C" {
 
+// Works out the start time for switching to motion `id` so it keeps the same phase as
+// the current motion (separately for the intro and loop parts).
 f32 kn__calc_motion_start_offset(O2efe18* o, s32 id, f32 dt) {
     M2efe18* m = &o->mot;
     f32 t = m->time + dk_vsync_func_frame_time + dt;

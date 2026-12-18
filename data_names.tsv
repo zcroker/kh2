@@ -725,6 +725,9 @@ str_tag_wlds	0036c618	retail ELF string "wlds" at the label (4-char bar entry ta
 str_tag_link	0036c620	retail ELF string "link" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_wmky	0036c628	retail ELF string "wmky" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_ard_fmt	0036c7b8	retail ELF string "ard/%s.ard"
+str_areadata_chunk_map	0036c878	retail ELF string 'map' at the label (string start, preceding byte 0x00); area part chunk id passed to bar_find_named in YS areadata (src/yasui/libys/areadata.cpp comment: chunk ids of the three area parts)
+str_areadata_chunk_btl	0036c880	retail ELF string 'btl' at the label (string start, preceding byte 0x00); area part chunk id passed to bar_find_named in YS areadata (same comment)
+str_areadata_chunk_evt	0036c888	retail ELF string 'evt' at the label (string start, preceding byte 0x00); area part chunk id passed to bar_find_named in YS areadata (same comment)
 str_obj_mset_fmt	0036c8f0	retail ELF string "obj/%s.mset"
 str_tag_pref	0036cf28	retail ELF string "pref" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_rcct	0036cf30	retail ELF string "rcct" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
@@ -764,14 +767,34 @@ str_ovl_idx_path	0036d800	retail ELF string '\\OVL.IDX;1' at the label (string s
 str_ovl_img_path	0036d810	retail ELF string '\\OVL.IMG;1' at the label (string start); used as the string in unit_001ada38
 str_idx_name_fmt	0036d820	retail ELF string '000%s.idx' at the label (string start); used as the string in unit_001ada38
 str_000gumi_idx	0036d830	retail ELF string '000gumi.idx' at the label (string start); used as the string in auto80_199_queue_decls, unit_001ada38
+str_ext_vas	0036d840	retail ELF string 'vas' at the label (string start, preceding byte 0x00); extension string, entry 0 of the {vas, pss} table D_0036d850 in unit_001ada38
+str_ext_pss	0036d848	retail ELF string 'pss' at the label (string start, preceding byte 0x00); extension string, entry 1 of the {vas, pss} table D_0036d850 in unit_001ada38
 str_12soundinfo_bar	0036d860	retail ELF string '12soundinfo.bar' at the label (string start); used as the string in unit_001ada38
 str_obj_gameover_mset	0036d870	retail ELF string 'obj/GAMEOVER.mset' at the label (string start); used as the string in unit_001ada38
+str_act_reraise	0036d8b8	retail ELF string 'reraise' at the label (string start, preceding byte 0x00); passed to W1578_YS_ACT_push as the action name (unit_001ada38)
+str_voice_folder_sora	0036d8c0	retail ELF string 'sora' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_donald	0036d8c8	retail ELF string 'donald' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_goofy	0036d8d0	retail ELF string 'goofy' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_micky	0036d8d8	retail ELF string 'micky' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_auron	0036d8e0	retail ELF string 'auron' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_mulan	0036d8e8	retail ELF string 'mulan' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_aladdin	0036d8f0	retail ELF string 'aladdin' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_sparrow	0036d8f8	retail ELF string 'sparrow' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_beast	0036d900	retail ELF string 'beast' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_jack	0036d908	retail ELF string 'jack' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_simba	0036d910	retail ELF string 'simba' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_tron	0036d918	retail ELF string 'tron' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_riku	0036d920	retail ELF string 'riku' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_roxas	0036d928	retail ELF string 'roxas' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_pin	0036d930	retail ELF string 'pin' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
+str_voice_folder_us	0036d938	retail ELF string 'us' at the label (string start, preceding byte 0x00); voice folder name, entry of the 0x350e04 table (unit_001ada38 comment: voice folder names), used with str_voice_battle_vsb_fmt
 str_voice_battle_vsb_fmt	0036d940	retail ELF string "voice/%s/battle/%s%d_%s.vsb"
 str_itempic_imd_fmt	0036d9a8	retail ELF string "itempic/item-%03d.imd"
 str_tag_dead	0036da70	retail ELF string "dead" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_comb	0036da78	retail ELF string "comb" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_gage	0036da80	retail ELF string "gage" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_comd	0036da98	retail ELF string "comd" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+str_event	0036dbd8	retail ELF string 'event' at the label (string start, preceding byte 0x00); passed as a name string to func_00188120 in unit_001b87a0
 str_msn_bar_fmt	0036dbf0	retail ELF string "msn/%s/%s.bar"
 str_appear_area_start	0036e068	retail ELF string 'appear_area_start' at the label (string start); used as the string in batch_wcx
 ys_prize_effect_params	0036e228	YS::PRIZE_CA (unit_001cc048): extern f32[], comment "prize effect parameters ([1]: height above the ground)"
@@ -827,7 +850,10 @@ str_ppppart_c	0036ef88	retail ELF string 'pppPart.c' at the label (string start)
 str_ppp_part_file_line_fmt	0036ef98	retail ELF string '   File %s, Line %u\n' at the label (string start); used as the string in unit_001e0cb8, unit_001e8ac8
 str_assert_pdv_nonnull	0036efb8	retail ELF string 'pdv != NULL' at the label (string start); used as the string in unit_001e8ac8
 str_assert_mng_nonnull	0036efc8	retail ELF string 'mng != NULL' at the label (string start); used as the string in unit_001e8ac8
+jtbl_drawShipoly	00370164	jump table: 5 words, all case labels inside drawShipoly (001f1978); used by lw/jr in batch_w3958
 str_ppp_ryj_draw_shipoly_bone_c	00370398	retail ELF string "ryjProg/pppRyjDrawShipolyBone.c"; file argument of ppp_assert_fail(cond, X, line)
+str_assert_pval_pvecsmp_nonnull	003703e0	retail ELF string 'NULL != pVal->pvecSmp' at the label (string start, preceding byte 0x00); assert expression passed to ppp_assert_fail in unit_00203408
+str_assert_psh_counter_le_8	003704d0	retail ELF string 'pSh->counter <= 8' at the label (string start, preceding byte 0x00); assert expression passed as the string in batch_w3683c_nsa
 str_ppp_ryj_mega_birth_c	003704e8	retail ELF string "ryjProg/pppRyjMegaBirth.c" (assert file name)
 str_oef2_texture_load_error	00370720	retail ELF string '\n\top_oef2_texture_load\tdata error\n' at the label (string start); used as the string in unit_0020e490
 str_oef2_clut_load_error	00370748	retail ELF string '\n\top_oef2_clut_load\tdata error\n' at the label (string start); used as the string in unit_0020e490
@@ -836,11 +862,17 @@ str_shape_assert_fmt	00370aa0	retail ELF string 'Assertion failed: %s\n' at the 
 str_assert_sh_counter_le_max_shp_sprite	00370ab8	retail ELF string 'sh->counter <= MAX_SHP_SPRITE' at the label (string start); used as the string in unit_0021aee8
 str_draw_shape_c	00370ad8	retail ELF string "draw/shape.c" (assert file name)
 str_shape_file_line_fmt	00370ae8	retail ELF string '   File %s, Line %u\n' at the label (string start); used as the string in unit_0021aee8
+str_shape_packet_over_fmt	00370b10	retail ELF string 'SHAPE: PACKET OVER! size:%d\n' at the label (string start, preceding byte 0x00); printf format in batch_w3961 (shape packet code next to str_shape_assert_fmt)
 str_ppp_assertion_failed_fmt	00370bd8	retail ELF string 'pppAssertion failed: %s\n' at the label (string start); used as the string in unit_00222aa8
 str_ppp_assert_file_line_fmt	00370bf8	retail ELF string '   File %s, Line %u\n' at the label (string start); used as the string in unit_00222aa8
 str_matrix_print_fmt	00370c20	retail ELF string '%s =\n{ %f %f %f %f }\n{ %f %f %f %f }\n{ %f %f %f %f }\n{ %f %f %f % at the label (string start); used as the string in unit_00222aa8
 str_fvec4_print_fmt	00370c68	retail ELF string '%s = ( %f %f %f %f )\n' at the label (string start); used as the string in unit_00222aa8
 str_ivec4_print_fmt	00370c80	retail ELF string '%s = ( %d %d %d %d )\n' at the label (string start); used as the string in unit_00222aa8
+str_lm_event_901	00370cd8	retail ELF string 'lm_event_901' at the label (string start, preceding byte 0x00); project name compared by sa__EVENT__checkMusicalMemory (strncmp, unit_00224780)
+str_lm_event_902	00370ce8	retail ELF string 'lm_event_902' at the label (string start, preceding byte 0x00); project name compared by sa__EVENT__checkMusicalMemory (strncmp, unit_00224780)
+str_lm_event_903	00370cf8	retail ELF string 'lm_event_903' at the label (string start, preceding byte 0x00); project name compared by sa__EVENT__checkMusicalMemory (strncmp, unit_00224780)
+str_lm_event_904	00370d08	retail ELF string 'lm_event_904' at the label (string start, preceding byte 0x00); project name compared by sa__EVENT__checkMusicalMemory (strncmp, unit_00224780)
+str_lm_event_905	00370d18	retail ELF string 'lm_event_905' at the label (string start, preceding byte 0x00); project name compared by sa__EVENT__checkMusicalMemory (strncmp, unit_00224780)
 str_mg_lm_mu_2ld_fmt	00371138	retail ELF string 'file/%s/mg_lm_mu.2ld' at the label (string start); used as the string in tiny_auto80, tiny_auto80_solver
 str_zmovie_pss_fmt	00371150	retail ELF string 'zmovie/%s/%s.pss' at the label (string start); used as the string in batch_wcx2
 str_event_effect_dir	003711e8	retail ELF string 'event/effect/' at the label (string start); used as the string in batch_w39, unit_0022d358
@@ -858,9 +890,11 @@ str_anb_ext	00371380	retail ELF string '.anb' at the label (string start); used 
 str_save_name_fm_wild_fmt	00371658	retail ELF string '%s%s-%s%sFM-*' at the label (string start); used as the string in unit_0023f5b8
 str_save_name_fm_sys_fmt	00371668	retail ELF string '%s%s-%s%sFM-SYS' at the label (string start); used as the string in unit_0023f5b8
 str_save_name_fm_num_fmt	00371680	retail ELF string '%s%s-%s%sFM-%02d' at the label (string start); used as the string in unit_0023f5b8
+str_ps2d	003716c0	retail ELF string 'PS2D' at the label (string start, preceding byte 0x00); memcpy into p->magic (4 bytes, save icon header) in unit_0023f5b8
 submenu_table	00371840	submenu_find_entry_by_id: loops X[i].id >= 0 and returns &X[i] when id matches (comment "12-byte entry of the sub-menu table")
 str_time_mmssff_fmt	00372140	retail ELF string '%02d\'%02d"%02d' at the label (string start); used as the string in batch_wcx2, unit_0024cda8
 camp_menu_pause_sound_list	003726c8	unit_002530c8 func_002535d0: "Returns the pause sound mode for camp menu a: 2 if the menu is in the X list"; s8 list ended by negative
+str_menu_path_fmt	00372868	retail ELF string 'menu/%s/%s' at the label (string start, preceding byte 0x00); sprintf format with region_language and file id in unit_002530c8
 simple_stat_table	00374050	comment "Tz::SimpleStat table at D_00374050 (6-byte entries, indexed by D_0035f24c)"; func_0028da70(simple_stat_sprite, X[simple_stat_index].v)
 str_gumibattle_advice_imz_fmt	003740c8	retail ELF string 'gumibattle/advice/%s/advice_%03d.imz' at the label (string start); used as the string in tiny_wrappers_more80_reloc, unit_0027f2b0
 str_bar_lang_fmt	00374270	retail ELF string '%s_%c.bar' at the label (string start); used as the string in unit_00283eb8
@@ -878,6 +912,47 @@ sound_wave_filename_fmt	00374f80	retail ELF string "se/wave%04d.wd"; sound_get_w
 bgm_music_path_fmt	00374fa8	contents: "bgm/music%03d.bgm"; 0x2bd260 sprintf(bgm_music_path_buf, X, n). Was registered as func_00374fa8
 bgm_wave_path_fmt	00374fc0	contents: "bgm/wave%04d.wd" (string after bgm_music_path_fmt). Was registered as func_00374fc0
 str_libretto_wm_bar_fmt	00374fe8	retail ELF string "libretto/%s/wm%d.bar"; unit_002be020 sprintf(p + 16, X, s, p[0])
+str_obj_wm_cursor_mdlx	00375008	retail ELF string 'obj/WM_CURSOR.mdlx' at the label (string start, preceding bytes are the float 3.14159 0x40490fdb, non-string data); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_tt_mdlx	00375020	retail ELF string 'obj/WM_SYMBOL_TT.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_hb_mdlx	00375038	retail ELF string 'obj/WM_SYMBOL_HB.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_mu_mdlx	00375050	retail ELF string 'obj/WM_SYMBOL_MU.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_bb_mdlx	00375068	retail ELF string 'obj/WM_SYMBOL_BB.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_he_mdlx	00375080	retail ELF string 'obj/WM_SYMBOL_HE.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_dc_mdlx	00375098	retail ELF string 'obj/WM_SYMBOL_DC.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_lm_mdlx	003750b0	retail ELF string 'obj/WM_SYMBOL_LM.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_ca_mdlx	003750c8	retail ELF string 'obj/WM_SYMBOL_CA.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_nm_mdlx	003750e0	retail ELF string 'obj/WM_SYMBOL_NM.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_al_mdlx	003750f8	retail ELF string 'obj/WM_SYMBOL_AL.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_lk_mdlx	00375110	retail ELF string 'obj/WM_SYMBOL_LK.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_eh_mdlx	00375128	retail ELF string 'obj/WM_SYMBOL_EH.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_gumi_01_mdlx	00375140	retail ELF string 'obj/WM_GUMI_01.mdlx' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_cursor_a_fm	00375158	retail ELF string 'obj/WM_CURSOR.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_tt_a_fm	00375170	retail ELF string 'obj/WM_SYMBOL_TT.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_hb_a_fm	00375188	retail ELF string 'obj/WM_SYMBOL_HB.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_mu_a_fm	003751a0	retail ELF string 'obj/WM_SYMBOL_MU.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_bb_a_fm	003751b8	retail ELF string 'obj/WM_SYMBOL_BB.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_he_a_fm	003751d0	retail ELF string 'obj/WM_SYMBOL_HE.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_dc_a_fm	003751e8	retail ELF string 'obj/WM_SYMBOL_DC.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_lm_a_fm	00375200	retail ELF string 'obj/WM_SYMBOL_LM.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_ca_a_fm	00375218	retail ELF string 'obj/WM_SYMBOL_CA.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_nm_a_fm	00375230	retail ELF string 'obj/WM_SYMBOL_NM.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_al_a_fm	00375248	retail ELF string 'obj/WM_SYMBOL_AL.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_lk_a_fm	00375260	retail ELF string 'obj/WM_SYMBOL_LK.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_eh_a_fm	00375278	retail ELF string 'obj/WM_SYMBOL_EH.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_gumi_01_a_fm	00375290	retail ELF string 'obj/WM_GUMI_01.a.fm' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_cursor_mset	003752a8	retail ELF string 'obj/WM_CURSOR.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_tt_mset	003752c0	retail ELF string 'obj/WM_SYMBOL_TT.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_hb_mset	003752d8	retail ELF string 'obj/WM_SYMBOL_HB.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_mu_mset	003752f0	retail ELF string 'obj/WM_SYMBOL_MU.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_bb_mset	00375308	retail ELF string 'obj/WM_SYMBOL_BB.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_he_mset	00375320	retail ELF string 'obj/WM_SYMBOL_HE.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_dc_mset	00375338	retail ELF string 'obj/WM_SYMBOL_DC.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_lm_mset	00375350	retail ELF string 'obj/WM_SYMBOL_LM.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_ca_mset	00375368	retail ELF string 'obj/WM_SYMBOL_CA.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_nm_mset	00375380	retail ELF string 'obj/WM_SYMBOL_NM.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_al_mset	00375398	retail ELF string 'obj/WM_SYMBOL_AL.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_lk_mset	003753b0	retail ELF string 'obj/WM_SYMBOL_LK.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
+str_obj_wm_symbol_eh_mset	003753c8	retail ELF string 'obj/WM_SYMBOL_EH.mset' at the label (string start, preceding byte 0x00); worldmap model/anim file name in unit_002be020 (the .data table 0x3618a0 points to it)
 worldmap_pack_path	003753e0	contents: "npack/worldobj.bar"; worldmap__Manager__readPack passes it to YS__CACHE_BUFF__ReadRequestPack. Was registered as func_003753e0
 wm_ws_path_fmt	00375400	contents: "file/%s/wm_ws.2ld"; 0x2beb90 sprintf(wm_ws_path_buf, X, region_data_language). Was registered as func_00375400
 str_minigame_bar_fmt	00375958	retail ELF string 'minigame/%s.bar' at the label (string start); used as the string in tiny_wrappers_more80_reloc
@@ -886,9 +961,23 @@ str_rom0_romver	003762c8	retail ELF string 'rom0:ROMVER' at the label (string st
 str_cdcbfunc_debug_fmt	00376b48	retail ELF string 'sceCdCbfunc= %d sceCdCbfunc_num= %d\n' at the label (string start); used as the string in libcdvd_002f6698
 str_cd_callback_thread	00376b70	retail ELF string 'SceCdCallbackThread' at the label (string start); used as the string in sdk_w1259
 str_cdchgsys_illegal_call	00376da0	retail ELF string 'sceCdChgSys: Illegal_function_call\n' at the label (string start); used as the string in tiny_jal_wrappers_reloc
+k_atanf_atanhi	00376ed8	fdlibm atanf atanhi table {atan(0.5), pi/4, atan(1.5), pi/2} (retail floats 0.463648 0.785398 0.982794 1.5708); batch_wcx2 #define atanhi_at
+k_atanf_atanlo	00376ee8	fdlibm atanf atanlo table (5.01e-09 3.77e-08 3.45e-08 7.55e-08); batch_wcx2 #define atanlo_at
+k_expf_halF	003770c8	fdlibm expf halF {0.5,-0.5} (retail floats); batch_wcx2 #define halF_ex
+k_expf_ln2HI	003770d8	fdlibm expf ln2HI {0.693138,-0.693138}; batch_wcx2 #define ln2HI_ex
+k_expf_ln2LO	003770e0	fdlibm expf ln2LO {9.058e-06,-9.058e-06}; batch_wcx2 #define ln2LO_ex
+k_powf_bp	003771b0	fdlibm powf bp {1.0,1.5}; batch_wcx2 #define bp
+k_powf_dp_h	003771b8	fdlibm powf dp_h {0.0,0.584961}; batch_wcx2 #define dp_h
+k_powf_dp_l	003771c0	fdlibm powf dp_l {0.0,1.56322e-06}; batch_wcx2 #define dp_l
 rem_pio2f_two_over_pi	003772b0	fdlibm __ieee754_rem_pio2f (batch_wcx2.cpp): comment "two_over_pi is D_003772b0"
 rem_pio2f_npio2_hw	003775c8	fdlibm __ieee754_rem_pio2f (batch_wcx2.cpp): comment "npio2_hw is D_003775c8"; extern const s32 table read by the rem_pio2f port
+k_rem_pio2f_init_jk	003776e0	fdlibm __kernel_rem_pio2f init_jk {4,7,9} (retail words); extern next to __kernel_rem_pio2f in batch_wcx2
+k_rem_pio2f_PIo2	003776f0	fdlibm __kernel_rem_pio2f PIo2 table (1.5703125 4.5776e-04 2.5988e-05 7.5437e-08 ...)
 str_libkernl_internal_error	00377e28	sdk libkernl_00306058.c: comment "## internel error in libkernl.a!\n" (retail string)
+str_tlb_spad_kernel_fmt	00378418	retail ELF string '# TLB spad=0 kernel=1:%d default=%d:%d extended=%d:%d\n' at the label (string start, preceding byte 0x00); printf format in sdk_asm_00311530 (libkernl TLB setup)
+str_tlb_overflow_1	00378450	retail ELF string '# TLB over flow (1)' at the label (string start, preceding byte 0x00); printf format in sdk_asm_00311530 (libkernl TLB setup)
+str_tlb_overflow_2	00378468	retail ELF string '# TLB over flow (2)' at the label (string start, preceding byte 0x00); printf format in sdk_asm_00311530 (libkernl TLB setup)
+str_tlb_overflow_3	00378480	retail ELF string '# TLB over flow (3)' at the label (string start, preceding byte 0x00); printf format in sdk_asm_00311530 (libkernl TLB setup)
 clz_tab	003784b0	libgcc udivmoddi4.h: count_leading_zeros reads X[__xr >> __a] (declared as __clz_tab)
 ssl_esc_red	00378ac8	unit_002b6678 comment: the short string "\x1b[41m" (D_00378ac8), printf'd before SSL error messages
 ssl_esc_reset	00378ad0	unit_002b6678 comment: the short string "\x1b[0m" (D_00378ad0), printf'd after SSL error messages

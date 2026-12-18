@@ -50,6 +50,9 @@ void getPos(u8*, s32*, s32*) asm("_ZN2dk6Sprite6getPosERiS1_");
 void getOfs(u8*, s16*, s16*) asm("dk__RectParamBase__getXY");
 void setXY(u8*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void draw(u8*) asm("dk__Ft4__drawPacket");
+// Draws a 2D HUD sprite that follows a target sprite: if a target is set, places the
+// sprite at the target's position plus its active sequence point and its own offset,
+// then draws it.
 void func_0013e028(u8* o) asm("func_0013e028");
 void func_0013e028(u8* o) {
     s16 x, y;
@@ -105,6 +108,9 @@ void getOfs(u8*, u16*, u16*) asm("dk__RectParamBase__getXY");
 void setXY(u8*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void draw(u8*) asm("dk__Ft4__drawPacket");
 void draw2(u8*) asm("dk__Rect__drawPacket");
+// Draws a circle mask that follows a target sprite: places it at the target's position
+// plus its active point; in mode 1 a second layer (at 0x140) is moved by its own offset
+// and drawn too.
 void func_0013e1c8(u8* o) asm("func_0013e1c8");
 void func_0013e1c8(u8* o) {
     u16 x, y;

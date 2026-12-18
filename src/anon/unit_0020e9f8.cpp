@@ -252,6 +252,8 @@ s32 func_0020ec90(s32 size) {
 
 // 0020ecc8 (was src/anon/auto80_199_queue.cpp)
 namespace n0020ecc8 {
+// Debug host file read: opens file `path`, reads it all into `a1` and returns its size
+// (0 if the read was short). Crashes on purpose if the file cannot be opened.
 /*TARGET 0020ecc8*/
 u32 host_file_read_all(u32 path, u32 a1) asm("_Z18host_file_read_alljj");
 u32 host_file_read_all(u32 path, u32 a1) {

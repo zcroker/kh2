@@ -84,6 +84,9 @@ void func_0016bd60(void*, s32) asm("func_0016bd60");
 void YS__SACRIFICE__StartForm(s32) asm("YS__SACRIFICE__StartForm");
 extern u8 D_0032f054 asm("D_0032f054");
 extern u8 save_data[] asm("save_data");
+// Starts a Drive form change to form `id` (if not already in it): creates the change-
+// form object; for a real form it plays motion 52, stops movement and starts the form.
+// Saves the form id in the save data.
 /*TARGET 001b6b10*/
 void YS__CHANGEFORM__Start(u8* self, s32 id) asm("YS__CHANGEFORM__Start");
 void YS__CHANGEFORM__Start(u8* self, s32 id)
@@ -282,6 +285,8 @@ void YS__OBJ__prepare_flyjump(u8* p, u128* v) {
 
 // 001b6e08 (was src/anon/auto80_199_queue.cpp)
 namespace n001b6e08 {
+// Starts a fly jump: takes the jump power from the controller, starts a normal jump and
+// stores the starting height above the ground (0 if below).
 /*TARGET 001b6e08*/
 void YS__ACTION_FLYJUMP__start(u32 a0, u32 jumpObj) asm("_Z25YS__ACTION_FLYJUMP__startjj");
 void YS__ACTION_FLYJUMP__start(u32 a0, u32 jumpObj) {
@@ -401,6 +406,8 @@ u8* YS__LEVELUP__Get(void* self, s32 a) {
 
 // 001b7038 (was src/anon/auto80_199_queue.cpp)
 namespace n001b7038 {
+// Returns 1 if the player may gain EXP now: the mission allows EXP and the player object
+// exists, is the current party leader and does not have the "no EXP" flag (0x100000).
 /*TARGET 001b7038*/
 u32 YS__LEVELUP__CanAddExp() asm("_Z22YS__LEVELUP__CanAddExpv");
 u32 YS__LEVELUP__CanAddExp() {
@@ -502,6 +509,8 @@ void func_001b7538(Buf1b72*, u16) asm("func_001b7538");
 u32 func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a9080(u32, u32) asm("func_001a9080");
 void func_001b75e8(Buf1b72*, u32, u32) asm("func_001b75e8");
+// Applies a level up: queues messages for each stat gained (strength, magic, defence,
+// AP), gives the level's item reward if any and adds new ability messages when needed.
 /*TARGET 001b72c0*/
 void YS__LEVELUP__exec(u8* p, u32 b, u32 c, s32 idx) asm("YS__LEVELUP__exec");
 void YS__LEVELUP__exec(u8* p, u32 b, u32 c, s32 idx)
@@ -614,6 +623,7 @@ void YS__LEVELUP__INFO__add_message_if_positive(u32 a0, s32 a1, u32 a2) {
 
 // 001b7538 (was src/anon/auto80_199_queue.cpp)
 namespace n001b7538 {
+// Adds a "got item" level up message for item `a1` to the level up message list.
 /*TARGET 001b7538*/
 void func_001b7538(u32 a0, u32 a1) asm("_Z13func_001b7538jj");
 void func_001b7538(u32 a0, u32 a1) {
@@ -686,6 +696,8 @@ u32 func_001b7658(u32 a0, u32 a1, u32 a2) {
 
 // 001b76c8 (was src/anon/auto80_199_queue.cpp)
 namespace n001b76c8 {
+// Pushes a level up info request: uses the item's name (or a default message when `a1`
+// is 0) with the first two queued messages, if any.
 /*TARGET 001b76c8*/
 void func_001b76c8(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b76c8jjj");
 void func_001b76c8(u32 a0, u32 a1, u32 a2) {
@@ -1007,6 +1019,8 @@ struct Obj90 { union { s32 n; f32 nf; }; u8 pad[16]; Sp90 s[1]; };
 void func_00144450(f32*) asm("func_00144450");
 void func_001447c0(f32*, f32, f32, f32, f32, f32, f32) asm("func_001447c0");
 #define MIN90(a, b) ((a) < (b) ? (a) : (b))
+// Computes the axis-aligned bounding box `b` (min xyz, max xyz) around all collision
+// spheres/cylinders of an object; an empty box when it has none.
 /*TARGET 001b7c80*/
 void YS__OBJCLSN__calc_bounding_box(Obj90* o, f32* b) asm("YS__OBJCLSN__calc_bounding_box");
 void YS__OBJCLSN__calc_bounding_box(Obj90* o, f32* b)
@@ -1057,6 +1071,9 @@ extern u32 qwbuf_end asm("qwbuf_end");
 extern u8 D_003511c3 asm("D_003511c3");
 extern u32 qwbuf_cur asm("qwbuf_cur");
 typedef struct { u32 start; u32 end; u32 data; } Buf;
+// Allocates `n`+1 quadwords for a buffer: small requests come from the ring buffer
+// (synced and reset when full), large ones from the cache buffer. Sets start, end and
+// data pointers.
 /*TARGET 001b7e68*/
 void qwbuf_alloc(Buf* b, s32 n) asm("qwbuf_alloc");
 void qwbuf_alloc(Buf* b, s32 n) {

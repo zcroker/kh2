@@ -88,6 +88,8 @@ s32 func_0027aa78(void) asm("func_0027aa78");
 s32 Tz__PartyInfo__isIllegalWorld(void) asm("Tz__PartyInfo__isIllegalWorld");
 static inline bool TestBit(u32* a, u32 b) { return (a[b >> 5] & (1 << (b & 31))) != 0; }
 static inline s32 IsOffI(s32 f, s32 i) { return (u8)!((f >> i) & 1); }
+// Returns 1 if any ability of Drive form `sel` (all forms when < 0), slot `n` (all when
+// < 0), is still marked new. Only forms the player has are checked.
 /*TARGET 00286ec8*/
 s32 Tz__CmNewFlg__isAbilityNewForm(s32 sel, s32 n) asm("Tz__CmNewFlg__isAbilityNewForm");
 s32 Tz__CmNewFlg__isAbilityNewForm(s32 sel, s32 n) {
@@ -288,6 +290,8 @@ static inline u8* heap_alloc_w96(u32 size) {
     void* h = *(void**)(dk_obj2d_heap + 20);
     return (**(AllocFn_w96**)h)(h, size, 0);
 }
+// Creates the ending credits image objects: one image sprite and two sprites, then loads
+// the language's layout file and creates the image sprite from it (layer 26000).
 /*TARGET 002874b0*/
 void func_002874b0(u8* self) asm("func_002874b0");
 void func_002874b0(u8* self) {
@@ -529,6 +533,9 @@ extern s32 D_0035f2f0 asm("D_0035f2f0");
 extern s32 D_0035f2f4 asm("D_0035f2f4");
 extern VObj* menu_base_menu_obj asm("menu_base_menu_obj");
 extern void* menu_base_signal asm("menu_base_signal");
+// Leaves a menu: ends the menu cursor and layout, restores the pad mapping, clears menu
+// state, deletes the menu object, restores saved pad input and calls the exit signal if
+// one is set.
 /*TARGET 00287a28*/
 void Tz__MenuBase__Exit(void) asm("Tz__MenuBase__Exit");
 void Tz__MenuBase__Exit(void) {
@@ -979,6 +986,8 @@ typedef unsigned long long u64;
 typedef signed int s32;
 s32 func_00167f18(void) asm("_ZN2Tz10MenuCursor13GetInputStateEz");
 extern volatile long * volatile menu_base_save_pad asm("menu_base_save_pad");
+// Adds the 4 pad bit masks in `s` (or the current pad state when null) to the menu's
+// saved pad mask.
 /*TARGET 00287f90*/
 void menu_pad_mask_add(u64 *s) asm("menu_pad_mask_add");
 void menu_pad_mask_add(u64 *s)

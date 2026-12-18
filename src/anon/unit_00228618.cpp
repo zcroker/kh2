@@ -129,6 +129,8 @@ static inline void Upd_w(W_w* w) {
     }
 }
 
+// Creates the Atlantica musical gauge type 4: the score base on layer 2800 and three
+// sprites (sequences 32, 30 and 35), the second one parented to the first.
 void sa__MUSICAL_GAUGE4__create(O_w3* o) {
     sa__MUSICAL_SCORE_BASE__create(o, 2800);
     W_w* w1 = &o->w[1];

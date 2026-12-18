@@ -407,6 +407,9 @@ void sa__EVENT__blackFogTaskFinalizer(u8* task) {
     func_00106420(p);
 }
 
+// Event command: black fog. In jump mode sets the fog far distance at once, otherwise
+// starts a task that blends the fog from the start to the end distance over the given
+// time.
 void sa__EVENT__set_bin_black_fog(P22d098* p) {
     if (sa__EVENT__checkStart(p->h4)) return;
     s32 id = sa__EVENT__getEventPriority();

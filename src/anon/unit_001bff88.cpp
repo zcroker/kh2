@@ -94,6 +94,8 @@ s32 new_combo_group(void) {
 namespace n001c00c0 {
 struct L_001c00c0 { YsAttackCheck* head; YsAttackCheck* tail; };
 extern L_001c00c0 ys_attack_check_list asm("ys_attack_check_list");
+// Attack check constructor for `owner`: clears hit bits, combo data and the 4 timers,
+// and appends it to the attack check list.
 void func_001c00c0(YsAttackCheck* p, u32 owner) asm("func_001c00c0");
 void func_001c00c0(YsAttackCheck* p, u32 owner) {
     p->owner = (YsAtkBtlObj*)owner;
@@ -140,6 +142,8 @@ struct PoolI {
 } __attribute__((aligned(16)));
 struct L_001c0150 { YsAttackCheck* head; YsAttackCheck* tail; };
 extern L_001c0150 ys_attack_check_list asm("ys_attack_check_list");
+// Attack check constructor for `owner`: clears hit bits, combo data and the 4 timers,
+// and appends it to the attack check list.
 void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 owner) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 owner) {
     p->owner = (YsAtkBtlObj*)owner;
@@ -230,6 +234,9 @@ static inline void SetBit(u32* bits, u32 k) {
     u32* w = bits + (k >> 5);
     *w |= 1 << (k & 31);
 }
+// Registers a hit of attack `b`: updates the combo count (reset when the combo group
+// changes), starts the combo timer for the player side, applies the hit interval, and
+// marks the attack as hit. Returns the combo params.
 YsComboParam* YS__ATTACK_CHECK__hit(YsAttackCheck* a, YsAttack* b, u8* out) asm("YS__ATTACK_CHECK__hit");
 YsComboParam* YS__ATTACK_CHECK__hit(YsAttackCheck* a, YsAttack* b, u8* out) {
     u8 r = YS__ATTACK_CHECK__is_hit(a, b, out);
@@ -286,6 +293,8 @@ struct U3_TmrSet { u32 f0; u32 bits[10]; f32 f44; U3_Tmr tm[4]; };
 extern union { f32 f; u32 u; } U3_D_00349e10_u asm("dk_vsync_func_frame_time");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__BTLOBJ__is_damage_motion(u32) asm("YS__BTLOBJ__is_damage_motion");
+// Attack check update: counts down the combo timer (unless in a damage motion) and each
+// of the 4 hit interval timers, clearing the attack's hit bit when one runs out.
 void YS__ATTACK_CHECK__exec(U3_TmrSet* s) asm("YS__ATTACK_CHECK__exec");
 void YS__ATTACK_CHECK__exec(U3_TmrSet* s) {
     s32 i;

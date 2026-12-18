@@ -114,6 +114,9 @@ typedef void (*VFn4)(void*, u32, u32, u32);
 struct Bits8 { u32 b0 : 1; u32 hi : 31; };
 static inline bool InfoFlag(u8* info) { return ((Bits8*)(info + 8))->b0; }
 
+// Object flag update after a jump step: copies the "on ground" flag to the previous-
+// frame flag, adds the height change, copies the saved velocity when it is active, and
+// resets several move flags.
 void flagupd_0017c578(void*, YsObj17c400* o) asm("_Z22YS__ACTION_JUMP__startPv");
 void flagupd_0017c578(void*, YsObj17c400* o)
 {
@@ -581,6 +584,8 @@ struct W268Cam { u8 pad_0x0[0x10]; W268Mtx mtx; };
 typedef char check_w268cam_mtx[(offsetof(W268Cam, mtx) == 0x10) ? 1 : -1];
 W268Cam* kn__getCamera(s32) asm("kn__getCamera");  // buffer_get_by_index
 
+// Returns the screen position of world point `in`: multiplies it by the projection and
+// camera matrices and divides by w.
 W268V4 YS__MATH__GetScreenPos(const W268V4& in)
 {
     W268V4 r(in);

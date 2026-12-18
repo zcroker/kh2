@@ -69,6 +69,8 @@ f32 sinf(f32) asm("sinf");
 void* kn__getProjection(s32) asm("kn__getProjection");  // buffer_get_256
 void kn__Camera__lookAtRoll(void*, V4*, V4*, f32) asm("kn__Camera__lookAtRoll");  // copy_blocks_and_store_float
 void kn__Projection__setFOV(void*, s32, f32) asm("kn__Projection__setFOV");
+// World map camera update: inits it on first use, eases eye and target from their start
+// to end values over the duration (sine curve), and sets the camera and FOV. Returns 1.
 s32 worldmap__Camera__update(C6490* p) asm("worldmap__Camera__update");
 s32 worldmap__Camera__update(C6490* p) {
     u32 m = p->flags & 1;
@@ -146,6 +148,8 @@ extern u8 D_01e2bdc0[] asm("D_01e2bdc0");
 extern PU82 D_00361db8 asm("D_00361db8");
 static inline void QCopy82(void* d, const void* s) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory"); }
 void worldmap__Camera__initialize(u8*) asm("worldmap__Camera__initialize");
+// World map object camera constructor: follows object `a1` with value `a2`, copies its
+// default offsets, sets FOV 65 and a 60 frame blend, and becomes the current camera.
 void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2) asm("worldmap__ObjCamera__ctor");
 void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2)
 {

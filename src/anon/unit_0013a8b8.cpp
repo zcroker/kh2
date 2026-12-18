@@ -185,6 +185,8 @@ s32 seq_GetParamX(void*) asm("_ZN2YI8SEQUENCE9GetParamXEv");
 s32 seq_GetParamY(void*) asm("_ZN2YI8SEQUENCE9GetParamYEv");
 void YI__SEQUENCE__Draw(W1790Pos*) asm("YI__SEQUENCE__Draw");
 extern s32 D_0034805c asm("D_0034805c");
+// Draws one battle command menu entry: the sprite and its text, and once its timer
+// reaches the threshold also the sequence (cursor/icon) at the sprite's active position.
 void dk__COMMAND_ONE__draw(W1790Obj* o) asm("dk__COMMAND_ONE__draw");
 void dk__COMMAND_ONE__draw(W1790Obj* o) {
     s32 x = 0, y = 0;

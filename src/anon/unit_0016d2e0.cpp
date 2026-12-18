@@ -500,6 +500,9 @@ void trap_vector_to_angle(u8* p) {
 
 // 0016db20 (from anon/auto80_199_queue.cpp)
 namespace n0016db20 {
+// Script trap: starts a game thread. Kills existing threads with the same tag first,
+// inserts the new thread with the given args, sets its optional value, and returns the
+// thread in arg 0.
 void func_0016db20(BD_VALUE* bdValue) asm("_ZN2gm17trap_thread_startEP8BD_VALUE");
 void func_0016db20(BD_VALUE* bdValue) {
     u32 s0 = bdValue[0].u;

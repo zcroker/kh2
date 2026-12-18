@@ -162,6 +162,8 @@ void KeThResHd_Init(u32 keThResHd, u32 a1, u32 a2) {
 
 // 00222018 (was src/anon/auto80_199_queue.cpp)
 namespace n00222018 {
+// Shuts down every KeThBP node of a KeThCp effect and returns the nodes to the resource
+// free list.
 /*TARGET 00222018*/
 void ke_thbp_list_quit_all(u32 keThCp, u32 keThResHdArg) asm("_Z21ke_thbp_list_quit_alljj");
 void ke_thbp_list_quit_all(u32 keThCp, u32 keThResHdArg) {

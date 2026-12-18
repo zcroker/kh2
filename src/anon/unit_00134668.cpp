@@ -84,6 +84,8 @@ void func_00134710(LIGHTSET* o, const FVector* v) {
 }
 
 static inline void Zero_w2050a(FVector* v) { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(v) : "memory"); }
+// Inverts the affine matrix `m` in place with VU0 code (3x3 inverse via cross products,
+// translation negated and rotated).
 static inline void Inverse_w2050a(FMatrixC* m)
 {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tlqc2 $vf4, 48(%0)\n\t"
@@ -173,6 +175,8 @@ static inline void w2048_mcopy(W2048M4* d, W2048M4* s) {
 static inline void w2048_vzero(f32* v) {
     asm volatile("vsub.wxyz $vf1,$vf0,$vf0\n\tsqc2 $vf1,0(%0)" : : "r"(v) : "memory");
 }
+// Inverts affine matrix `s` into `d` with VU0 code (3x3 inverse via cross products,
+// translation negated and rotated).
 static inline void w2048_vinv(W2048M4* d, W2048M4* s) {
     asm volatile(
 "lqc2 $vf1,0(%1)\n\tlqc2 $vf2,16(%1)\n\tlqc2 $vf3,32(%1)\n\tlqc2 $vf4,48(%1)\n\t"

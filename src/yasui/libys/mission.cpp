@@ -392,6 +392,8 @@ s32 type_is_2_or_25(void) {  // type_is_2_or_25
     return 0;
 }
 
+// Quits a mission: mode 3 may start a Coliseum match and uses jump 139, mode 4 recovers
+// the party and uses jump 141; then ends the mission and runs the jump.
 void YS__MISSION__Quit(s32 m) {
     s32 id = -1;
     u8 buf[48];

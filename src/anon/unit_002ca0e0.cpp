@@ -97,6 +97,8 @@ void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
 
 extern union { WMGlanding* v; u8 c; } dk_wm_glanding_instance asm("dk_wm_glanding_instance");
+// Gummi route landing menu constructor: sets vtables, builds its layout, image and light
+// cursor, clears its fields, becomes the current instance and sets the pad button map.
 void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) asm("dk__WM_GLANDING__WM_GLANDING");
 void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
     *(u32*)&p->layout.vt = (u32)dk_obj2d_vtable;
@@ -527,6 +529,8 @@ u32 func_0023f948(T2caa50*, u32) asm("func_0023f948");
 u32 func_0023f908(T2caa50*, u32) asm("func_0023f908");
 void func_0023f848(T2caa50*) asm("func_0023f848");
 
+// Creates the Gummi route landing menu: loads its file, creates the layout (layer 30001)
+// with its first and next layouts, the departure select list and the frame sprite.
 void dk__WM_GLANDING__create(WMGlanding* p, u32 a, u32 b) asm("dk__WM_GLANDING__create");
 void dk__WM_GLANDING__create(WMGlanding* p, u32 a, u32 b) {
     p->menu_no = b;

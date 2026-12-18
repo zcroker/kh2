@@ -510,6 +510,8 @@ extern u8* jm_ansem_work asm("jm_ansem_work");
 u32 func_00287bc0(void) asm("func_00287bc0");
 void* obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 func_002943e8(void*) asm("func_002943e8");
+// Journal select check callback: negative ids are always allowed; in mode 24 entry `a0`
+// is allowed if its Ansem report is owned; in mode 25 always; else not.
 s32 cb(s32 a0) asm("D_002a0518");
 s32 cb(s32 a0) {
     s32 r;

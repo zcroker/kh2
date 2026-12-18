@@ -10,9 +10,9 @@
 	.ent InitTLB32MB
 InitTLB32MB:
 	addiu	$29,$29,-64
-	lui	$4,%hi(D_00378418)
+	lui	$4,%hi(str_tlb_spad_kernel_fmt)
 	sd	$18,32($29)
-	addiu	$4,$4,%lo(D_00378418)
+	addiu	$4,$4,%lo(str_tlb_spad_kernel_fmt)
 	sd	$17,16($29)
 	lui	$18,%hi(D_00367770)
 	sd	$16,0($29)
@@ -35,9 +35,9 @@ InitTLB32MB:
 	slti	$2,$17,49
 	bnez	$2,.L003115ac
 	move	$25,$0
-	lui	$4,%hi(D_00378450)
+	lui	$4,%hi(str_tlb_overflow_1)
 	jal	sio_printf
-	addiu	$4,$4,%lo(D_00378450)
+	addiu	$4,$4,%lo(str_tlb_overflow_1)
 	jal	thread_exit
 	li	$4,1
 .L003115ac:
@@ -64,9 +64,9 @@ InitTLB32MB:
 	slti	$3,$17,49
 	bnez	$3,.L00311618
 	slt	$2,$25,$17
-	lui	$4,%hi(D_00378468)
+	lui	$4,%hi(str_tlb_overflow_2)
 	jal	sio_printf
-	addiu	$4,$4,%lo(D_00378468)
+	addiu	$4,$4,%lo(str_tlb_overflow_2)
 	jal	thread_exit
 	li	$4,1
 	slt	$2,$25,$17
@@ -98,9 +98,9 @@ InitTLB32MB:
 	slti	$2,$17,49
 	bnez	$2,.L00311694
 	slt	$2,$25,$17
-	lui	$4,%hi(D_00378480)
+	lui	$4,%hi(str_tlb_overflow_3)
 	jal	sio_printf
-	addiu	$4,$4,%lo(D_00378480)
+	addiu	$4,$4,%lo(str_tlb_overflow_3)
 	jal	thread_exit
 	li	$4,1
 	slt	$2,$25,$17

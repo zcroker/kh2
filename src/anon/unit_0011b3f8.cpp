@@ -457,6 +457,8 @@ static inline LV269 operator+(const LV269& a, const LV269& b) {
     return r;
 }
 f32 kn__FMatrix__cofactor(M269*, s32, s32) asm("kn__FMatrix__cofactor");
+// Inverts 4x4 matrix `m` in place using cofactors (adjugate divided by the determinant).
+// Returns the determinant.
 f32 kn__FMatrix__inverse44(M269* m) asm("kn__FMatrix__inverse44");
 f32 kn__FMatrix__inverse44(M269* m) {
     M269 t;

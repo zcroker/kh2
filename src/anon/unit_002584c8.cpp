@@ -162,6 +162,8 @@ extern s16 D_0035f06c asm("D_0035f06c");
 extern u8 D_0035f069 asm("D_0035f069");
 void Tz__Pause__CreateBg(s32) asm("Tz__Pause__CreateBg");
 void Tz__Selector__SetSelectorData(P *, s32, s32) asm("Tz__Selector__SetSelectorData");
+// Pause menu: if a selector is pending and the mode is 9, creates the pause background
+// and sets the selector data; then clears the pending flag.
 /*TARGET 002585a0*/
 void func_002585a0(void) asm("func_002585a0");
 void func_002585a0(void)

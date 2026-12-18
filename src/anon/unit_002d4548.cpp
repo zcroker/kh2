@@ -333,6 +333,8 @@ u8* Ti__MGOarashi__camera_matrix(u32) asm("Ti__MGOarashi__camera_matrix");
 void func_0016ace0(u8*, V4*) asm("func_0016ace0");
 void func_0016aef0(u8*, V4*) asm("func_0016aef0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
+// Oarashi minigame player set-up: base init, faces along the minigame camera, clears its
+// facing helper, sets the facing to +X and changes to state 37.
 /*TARGET 002d4aa0*/
 void Ti__MGOarashiPlayer___OVR_initialize(u8* p) asm("Ti__MGOarashiPlayer___OVR_initialize");
 void Ti__MGOarashiPlayer___OVR_initialize(u8* p)
@@ -612,6 +614,9 @@ s32 YS__OBJ__can_control(void) asm("YS__OBJ__can_control");
 // vtable_call_slot64_flags
 s32 oarashi_is_tornado_action(C5088*) asm("oarashi_is_tornado_action");
 u8* func_002d1878(u8*) asm("func_002d1878");
+// Oarashi minigame player movement: reads the stick direction (flat) and, when big
+// enough, moves that way at normal speed (or tornado speed). No movement without
+// control.
 /*TARGET 002d5088*/
 void Ti__MGOarashiPlayer___OVR_make_movement(C5088* p) asm("Ti__MGOarashiPlayer___OVR_make_movement");
 void Ti__MGOarashiPlayer___OVR_make_movement(C5088* p) {
@@ -1138,6 +1143,8 @@ f32* vec4_clear(f32* v) {  // vec4_clear
 
 // 002d5c40 (was src/anon/auto80_199_queue.cpp)
 namespace n002d5c40 {
+// Returns the Oarashi player's current attack type: 1 during the attack move, 2 for
+// control 0x37, 3 for 0x38, else 0.
 /*TARGET 002d5c40*/
 u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) asm("_Z44Ti__MGOarashiPlayer__get_current_attack_typej");
 u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) {
@@ -1297,6 +1304,8 @@ extern u8 D_00362380[] asm("D_00362380");
 extern u8 D_00362388[] asm("D_00362388");
 union PtrWord { void* p; u32 w; };
 extern PtrWord ti_mini_game_current asm("ti_mini_game_current");
+// Oarashi minigame Po set-up: base init, picks its voice set by a story flag, attaches
+// it to the player, clears movement and starts its interval voice.
 /*TARGET 002d5e50*/
 void Ti__MGOarashiPo___OVR_initialize(u8* self) asm("Ti__MGOarashiPo___OVR_initialize");
 void Ti__MGOarashiPo___OVR_initialize(u8* self)
@@ -1443,6 +1452,9 @@ void YS__OBJ__set_xyzrot(u8*, V*) asm("YS__OBJ__set_xyzrot");
 void func_0016ace0(u8*, V*) asm("func_0016ace0");
 void Ti__Path__search_near_point_from_pre_point_nocycle(u8*) asm("Ti__Path__search_near_point_from_pre_point_nocycle");
 f32 Ti__MGOarashiPo__get_separate_speed(u8*) asm("Ti__MGOarashiPo__get_separate_speed");
+// Oarashi minigame Po update: when attached it holds a fixed rotation and stops;
+// otherwise follows its path and moves away at its separate speed, counting the separate
+// time.
 void func_002d61c0(u8* o) asm("func_002d61c0");
 void func_002d61c0(u8* o)
 {

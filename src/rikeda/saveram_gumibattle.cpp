@@ -19,6 +19,8 @@ void ryj_xlaser_set_state7(BD_VALUE*);
 
 namespace ryj {
 
+// Gummi battle save data constructor: clears the 20 record words and 4 bytes, adds the
+// starting data and sets up the record ids.
 SAVERAM_GUMIBATTLE::SAVERAM_GUMIBATTLE() {
     SAVERAM_GUMIBATTLE_DATA* d = (SAVERAM_GUMIBATTLE_DATA*)this;
     s32 t6 = 19;

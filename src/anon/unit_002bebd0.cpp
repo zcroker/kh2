@@ -260,6 +260,9 @@ u8* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 void func_002ef1f8(u8*, u32, u32) asm("func_002ef1f8");
 void worldmap__RootWindow__execTask(void) asm("worldmap__RootWindow__execTask");
 void func_00102c18(s32, u32, void*) asm("func_00102c18");
+// World map root window constructor: builds the widget, image and layout, loads the
+// world map 2D file and creates the layout from its entries 28 and 29, then starts its
+// update task.
 void worldmap__RootWindow__RootWindow_2(u8* o) asm("worldmap__RootWindow__RootWindow_2");
 void worldmap__RootWindow__RootWindow_2(u8* o)
 {
@@ -296,6 +299,9 @@ u32 func_001708f8(u32, s32) asm("func_001708f8");
 u8* bar_find_nth(u32, s32, s32) asm("bar_find_nth");
 void func_002ef1f8(u8*, u32, u32) asm("func_002ef1f8");
 void func_00102c18(s32, s32, void*) asm("func_00102c18");
+// World map root window constructor: builds the widget, image and layout, loads the
+// world map 2D file and creates the layout from its entries 28 and 29, then starts its
+// update task.
 void worldmap__RootWindow__RootWindow(u8* p) asm("worldmap__RootWindow__RootWindow");
 void worldmap__RootWindow__RootWindow(u8* p)
 {
@@ -370,6 +376,8 @@ void worldmap__RootWindow__dtor(WmRootWindow* self) {
 
 // ---- 002bf270 from src/anon/auto80_199_queue.cpp
 namespace n002bf270 {
+// Deleting destructor of the world map root window: deletes its child, frees its file,
+// destroys the layout and image and frees the object.
 u32 worldmap__RootWindow__dtor_delete(u8* self) asm("_Z33worldmap__RootWindow__dtor_deletePh");
 u32 worldmap__RootWindow__dtor_delete(u8* self) {
     WmRootWindow* r = (WmRootWindow*)self;
@@ -459,6 +467,8 @@ extern Ent_2bf398 D_00375420[] asm("D_00375420");
 void worldmap__Obj__ctor_2(Obj_2bf398*) asm("worldmap__Obj__ctor_2");
 s32 table_entry_ptr_b(u8) asm("table_entry_ptr_b");
 void worldmap__Symbol__setState(Obj_2bf398*, s32) asm("worldmap__Symbol__setState");
+// World map symbol constructor: base init, clears its fields, finds its entry in the
+// 12-symbol table by `*key` and sets its starting state.
 void func_002bf398(Obj_2bf398* p, s32* key) asm("func_002bf398");
 void func_002bf398(Obj_2bf398* p, s32* key) {
     worldmap__Obj__ctor_2(p);
@@ -503,6 +513,8 @@ extern Ent_2bf468 D_00375420[] asm("D_00375420");
 void worldmap__Obj__ctor_2(Obj_2bf468*) asm("worldmap__Obj__ctor_2");
 s32 table_entry_ptr_b(u8) asm("table_entry_ptr_b");
 void worldmap__Symbol__setState(Obj_2bf468*, s32) asm("worldmap__Symbol__setState");
+// World map symbol constructor: base init, clears its fields, finds its entry in the
+// 12-symbol table by `*key` and sets its starting state.
 void worldmap__Symbol__ctor(Obj_2bf468* p, s32* key) asm("worldmap__Symbol__ctor");
 void worldmap__Symbol__ctor(Obj_2bf468* p, s32* key) {
     worldmap__Obj__ctor_2(p);
@@ -1088,6 +1100,8 @@ struct O2c01a8 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 V YS__MATH__Bezier4(V*, f32) asm("YS__MATH__Bezier4");
 void worldmap__Camera__update(O2c01a8*) asm("worldmap__Camera__update");
+// World map camera move step: advances the time, moves the eye along a Bezier curve and
+// the look-at point along a blended offset, then updates the camera. Returns 1.
 s32 func_002c01a8(O2c01a8* p) asm("func_002c01a8");
 s32 func_002c01a8(O2c01a8* p) {
     if (p->f60 < p->f64) {

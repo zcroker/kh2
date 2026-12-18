@@ -289,6 +289,9 @@ namespace n15e3b8 {
 extern u8 dk_model_sprite_vtable[] asm("dk_model_sprite_vtable");
 extern u8 D_004f3820[] asm("D_004f3820");
 void func_0014b220(u8*, u64, u64, u64, u64) asm("func_0014b220");
+// Sets up the frame buffer overlay object: uses the model sprite vtable, builds its rect
+// packet, and sets the GS registers, texture and size (512x416) for copying the frame
+// buffer.
 void gm__FRAMEBUFFER__Init(u8* p) asm("gm__FRAMEBUFFER__Init");
 void gm__FRAMEBUFFER__Init(u8* p) {
     ((DkModelSprite*)p)->field_4 = 0;

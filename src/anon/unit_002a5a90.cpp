@@ -619,6 +619,8 @@ extern s8 D_0035f5fc asm("D_0035f5fc");
 extern s8 D_0035f5fd asm("D_0035f5fd");
 void func_00106420(u8*) asm("func_00106420");
 typedef void (*VFn)(u8*);
+// Leaves the Journal synthesis page: destroys its 8 row sprites and frees them, deletes
+// its data object and clears the cached counts.
 /*TARGET 002a6970*/
 void Tz__JmSynthe__Exit(void) asm("Tz__JmSynthe__Exit");
 void Tz__JmSynthe__Exit(void)

@@ -29,6 +29,8 @@ s32 Tz__JmQuest__GetQuestStat(u32) asm("Tz__JmQuest__GetQuestStat");
 void Tz__JmNewInfo__SetQuestFlg(s32) asm("Tz__JmNewInfo__SetQuestFlg");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
 extern Tbl* jm_quest_work asm("jm_quest_work");
+// Journal quest page: for the up to 10 visible quests that are not finished (state 3)
+// and not yet seen, marks them as seen.
 void Tz__JmQuest__UpdateNewMark(void) asm("Tz__JmQuest__UpdateNewMark");
 void Tz__JmQuest__UpdateNewMark(void) {
     u8* p = func_002a9d68();

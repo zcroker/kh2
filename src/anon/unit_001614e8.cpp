@@ -847,6 +847,9 @@ struct U8Flag { u8 v; };
 extern U8Flag D_0034c770 asm("D_0034c770");
 extern U8Flag D_0034c771 asm("D_0034c771");
 extern void* D_0034c778 asm("D_0034c778");
+// Starts a camera cross-fade over time `t`. Mode 1 also stores the current image and
+// starts the single-after-two-camera task (replacing any running one); other modes start
+// the fade with time t-1 and set the other fade flag.
 /*TARGET 00161f48*/
 void func_00161f48_impl(u8 mode, f32 t) asm("_Z26dk__Camera__crossFadeStarti");
 void func_00161f48_impl(u8 mode, f32 t) {

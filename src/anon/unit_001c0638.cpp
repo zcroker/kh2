@@ -210,6 +210,7 @@ void clear_bytes19(u8* p) {
 
 // 001c0ab0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001c0ab0 {
+// Adds 19 bytes of `a1` to `a0`, byte by byte.
 void add_bytes19(u8* a0, u8* a1) asm("_Z11add_bytes19PhS_");
 void add_bytes19(u8* a0, u8* a1) {
     s32 t3 = 0;
@@ -417,6 +418,7 @@ typedef struct Tab
 } Tab;
 extern Tab *sys_btlv asm("sys_btlv");
 extern u32 D_0032f254[] asm("D_0032f254");
+// Sets the flag bit of every bonus-level table entry with key `key`.
 void flag_table_set_bits_by_key(s32 key) asm("flag_table_set_bits_by_key");
 void flag_table_set_bits_by_key(s32 key)
 {
@@ -1295,6 +1297,9 @@ static inline f32 w1957_frand(void) {
 static inline bool w1957_flag(W1957Obj* o) {
     return (o->info->flags & 2) || (o->flags & 0x40);
 }
+// Starts a tornado lift on the object toward `tgt`: picks a random distance in the
+// target's range, plays motion 20 (or 21), sets the direction and changes to action 15
+// or 14.
 void YS__BTLOBJ__tornado(W1957Obj* self, W1957Tgt* tgt, u8 on) asm("YS__BTLOBJ__tornado");
 void YS__BTLOBJ__tornado(W1957Obj* self, W1957Tgt* tgt, u8 on) {
     self->tgt = tgt;
@@ -1401,6 +1406,9 @@ static inline void w1972_addto(W1972Vec& a, const W1972Vec& b) {
 W1972Vec YS__OBJ__get_center_pos(W1972Obj*) asm("YS__OBJ__get_center_pos");
 W1972Vec YS__MATH__VectorRotY(f32, const W1972Vec&) asm("YS__MATH__VectorRotY");
 W1972Vec w1972_ctarget(W1972Obj* self) asm("_Z32YS__ACTION_TORNADO__CalcMovementjjjj");
+// Tornado movement step: pulls the object toward its set distance from the target
+// (clamped to +/-20 per step), adds a sideways circling speed, and returns that velocity
+// scaled by the frame time.
 W1972Vec w1972_ctarget(W1972Obj* self) asm("w1972_ctarget");
 W1972Vec w1972_ctarget(W1972Obj* self) {
     W1972Vec d;
@@ -1747,6 +1755,9 @@ void YS__PRIZE_PO__PRIZE_PO(void*, u8*) asm("YS__PRIZE_PO__PRIZE_PO");
 void YS__PRIZE_TR__PRIZE_TR(void*, u8*) asm("YS__PRIZE_TR__PRIZE_TR");
 void YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(void*, u8*) asm("YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM");
 void YS__PRIZE_KIND16__PRIZE_KIND16(void*, u8*) asm("YS__PRIZE_KIND16__PRIZE_KIND16");
+// Creates a mass object (crowd or prize spawner) from data `d` by its kind byte `d[5]`:
+// crowds for kinds 2, 3, 10, 11, 14 and 15, and the matching prize type for the other
+// kinds. Returns it or null.
 void* YS__MASSOBJ__Create(u8* d) asm("YS__MASSOBJ__Create");
 void* YS__MASSOBJ__Create(u8* d) {
 

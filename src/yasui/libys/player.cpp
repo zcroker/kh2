@@ -1361,6 +1361,8 @@ void YS__SHEET__add_drive(void*, s32) asm("YS__SHEET__add_drive");  // ring_buff
 void YS__SHEET__add_drive_time(void*, f32) asm("YS__SHEET__add_drive_time");
 static inline bool Is12(u8* p) { return YS_PLAYER(p)->kind == 12; }
 
+// Adds Drive gauge or form time for the player: in forms 2 and 3 adds form time; in form
+// 1 adds Drive (scaled in MP drive and by the mission rate).
 void YS__PLAYER__add_drive(u8* p, f32 f) {
     YsSheet* q = YS_PLAYER(p)->sheet;
     switch (q->drive_form) {

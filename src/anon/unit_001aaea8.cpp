@@ -75,6 +75,8 @@ static inline void ad1aafe8(Pkt1aafe8* p, u64 reg, u64 data)
 extern s32 D_00350a30 asm("D_00350a30");
 s32 YS__FONT__is_clip(Tex1aafe8*, s32, s32, s32, s32) asm("YS__FONT__is_clip");
 u64 font_make_tex0(Tex1aafe8*, s32) asm("font_make_tex0");
+// Builds a GS packet for one italic font character `code` at `x`,`y` with colour
+// `color`, scale and aspect. Returns 0 if clipped, 1 if added.
 s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect) asm("YS__FONT__make_packet_italic");
 s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect)
 {

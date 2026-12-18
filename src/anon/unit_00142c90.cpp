@@ -777,6 +777,9 @@ s32 dk__ObjOcc__collisionSphere() asm("dk__ObjOcc__collisionSphere");
 s32 dk__OctCollFile__collisionSphere_2(s32, O143*) asm("dk__OctCollFile__collisionSphere_2");
 s32 dk__ObjOcc__collisionDown(O143*, f32*) asm("dk__ObjOcc__collisionDown");
 s32 dk__OctCollFile__probeFloor(s32, O143*) asm("dk__OctCollFile__probeFloor");
+// Moves a collision object against the map: resets its hit polygon ids, tests spheres
+// against objects and the map, then tests downward for a floor. Stores the floor height
+// when one was found. Returns the hit flags.
 s32 dk__Octree__collisionToMap(O143* o) asm("dk__Octree__collisionToMap");
 s32 dk__Octree__collisionToMap(O143* o) {
     o->h64 = -1;
@@ -923,6 +926,8 @@ void dk__Octree__intersectLineMapKind(u32 a, u32 b, u32 c, u32 d, u32 e) {
 
 // ---- 00143e50 from src/anon/auto80_199_queue.cpp
 namespace n00143e50 {
+// Returns in `resultArg` the normal of collision polygon `a1`, taken from the alternate
+// collision file when `a2` is set and one is loaded, else from the main map collision.
 u32 func_00143e50(u32 resultArg, u32 a1, u32 a2) asm("_Z13func_00143e50jjj");
 u32 func_00143e50(u32 resultArg, u32 a1, u32 a2) {
     u32 index = a1 & 0xFFFF;

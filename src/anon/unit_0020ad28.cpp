@@ -252,6 +252,7 @@ void func_0020b358(u8* base, u8* c) {
 // 0020b3a0 (was src/anon/auto80_199_queue.cpp)
 namespace n0020b3a0 {
 extern u8 ppp_data_header asm("ppp_data_header");
+// Destroys a MegaBirth filter particle: frees its parts buffer and work buffer.
 /*TARGET 0020b3a0*/
 void pppRyjMegaBirthFilterDes(u32 a0, PppCmd* pppCmd) asm("_Z24pppRyjMegaBirthFilterDesjj");
 void pppRyjMegaBirthFilterDes(u32 a0, PppCmd* pppCmd) {

@@ -505,6 +505,8 @@ u32 func_00257130() asm("func_00257130");
 s32 get_indexed_word(u32, s32) asm("get_indexed_word");
 s32 func_002813b8() asm("func_002813b8");
 s32 func_00281420() asm("func_00281420");
+// Equipment page: turns cursor row `a` (after the weapon rows) into a form type index
+// (0-6) counting only the forms the player has. Returns 7 if none matches.
 /*TARGET 002695a0*/
 s32 Tz__CmEquip__CurPos2FormType(s32 a) asm("Tz__CmEquip__CurPos2FormType");
 s32 Tz__CmEquip__CurPos2FormType(s32 a) {

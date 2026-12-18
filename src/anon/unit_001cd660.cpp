@@ -42,6 +42,8 @@ static inline bool w1825_dead(void* p)
     if (!p || !YS__OBJ__is_exist(p)) r = 1;
     return r;
 }
+// Priority target list: clears dead entries from the 8 slots, then stores `obj` with
+// value `val` in its existing slot or in a free one.
 void YS__PRIORITYTARGET__search(W1825Slot* s, u32 val, void* obj) asm("YS__PRIORITYTARGET__search");
 void YS__PRIORITYTARGET__search(W1825Slot* s, u32 val, void* obj) {
     W1825Slot* e;
@@ -292,6 +294,9 @@ struct W1980Bits81 {
 struct W1980Self81 { u8 pad[0x30]; W1980V81 dir; void* ctx; W1980List81* list; u8 pad2[8]; W1980V81 pos; W1980Bits81 bits; };
 s32 YS__PARTYATTACK__is_active(W1980Ent81*, void*) asm("YS__PARTYATTACK__is_active");
 s32 YS__PARTYATTACK__is_in(W1980Ent81*, void*, W1980Tgt81*, f32, f32, f32) asm("YS__PARTYATTACK__is_in");
+// Party attack check: for each attack of kind `kind` that is active, tests the target's
+// horizontal distance, height difference and facing angle and sets the bit for attacks
+// in range.
 void YS__CHOOSE_ATTACK__check_collision(W1980Self81* self, W1980Tgt81* t, s32 kind) asm("YS__CHOOSE_ATTACK__check_collision");
 void YS__CHOOSE_ATTACK__check_collision(W1980Self81* self, W1980Tgt81* t, s32 kind) {
     W1980V81 d;

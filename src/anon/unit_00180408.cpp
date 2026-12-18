@@ -621,6 +621,9 @@ s32 YS__OBJ__is_stop(s32);
 void SOUND__setPosSe(void*, Vec*);
 void SOUND__setVolume0(void*, Vec*);
 s32 SOUND__isPlaySe(void*);
+// Updates the 8 sound effects attached to an object's motion: while the object moves,
+// sets their 3D position; when it stops, sets their volume at that position; finished
+// sounds are dropped.
 void motion_update_se(Obj6* o) {
     Vec v;
     v = *YS__OBJ__get_pos(o->id);

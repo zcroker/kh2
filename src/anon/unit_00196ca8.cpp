@@ -45,6 +45,9 @@ void func_0019ef70(u8*) asm("func_0019ef70");
 s32 event_table_bsearch(u32) asm("event_table_bsearch");
 void fmatrix_set_identity(u8*) asm("fmatrix_set_identity");
 void func_00138480(s32) asm("func_00138480");
+// Constructor of an event record with value `v`: clears its fields and id triples, looks
+// up the event table entry for the low 6 bits of `flags`, sets an identity matrix, and
+// when flag 0x80 is set turns on a display mode.
 void func_00196bf0(REC* o, u32 flags, u32 v) asm("func_00196bf0");
 void func_00196bf0(REC* o, u32 flags, u32 v) {
     s32 m = 0xffff;
@@ -108,6 +111,9 @@ static inline void Init196ca8(X196ca8* x, s32 v)
     A196ca8* p = (A196ca8*)((u8*)x - 4);
     p->a = v; p->b = v; p->c = v; x->d = v; x->e = v; x->f = v;
 }
+// Event constructor: stores value `v`, clears fields and id triples, looks up the event
+// table entry for the low 6 bits of `flags`, sets an identity matrix, and when flag 0x80
+// is set turns on a display mode.
 void YS__EVENT__EVENT(u8* p, s32 flags, u32 v) asm("YS__EVENT__EVENT");
 void YS__EVENT__EVENT(u8* p, s32 flags, u32 v)
 {
@@ -232,6 +238,9 @@ extern P196* ys_event_current asm("ys_event_current");
 extern G196 field_mode asm("field_mode");
 extern u8 D_01c61b10 asm("D_01c61b10");
 extern u8 D_01c61b20 asm("D_01c61b20");
+// Starts event `p`: runs it, deletes the previous current event, makes `p` current,
+// pauses the game (mode 12), optionally stops sounds and effects, starts the event and
+// event camera tasks and sets phase 0.
 void YS__EVENT__start(P196* p) asm("YS__EVENT__start");
 void YS__EVENT__start(P196* p) {
     if (p->f4) sa__EVENT__event_run(p->f4, p->f80, p->f68, p->f8, func_00197d40, p->f156, p->f160);
@@ -346,6 +355,8 @@ void YS__EVENT__phase_fadeout(Obj14* o) {
 
 // ---- 00197280 from src/anon/auto80_199_queue.cpp
 namespace n00197280 {
+// Event phase step: waits while the cache is flushing or (unless flagged) the fade is
+// running; then stops field actions, switches sound to event mode and goes to phase 2.
 void func_00197280(u32 a0) asm("_Z13func_00197280j");
 void func_00197280(u32 a0) {
     u32 event = a0;
@@ -462,6 +473,9 @@ void func_0014aa58(u32, s32, s32) asm("func_0014aa58");
 void dk__Fade__fadeIn(u32, s32, s32) asm("dk__Fade__fadeIn");
 void func_0013f160(void) asm("func_0013f160");
 void YS__EVENT__set_phase(Obj15*, s32, s32, f32) asm("YS__EVENT__set_phase");
+// Event fade-in phase: optionally restores sound volumes, then fades the screen in
+// (normal or alternate type, at half the event's time) and moves on to phase 7, or phase
+// 8 for the alternate path.
 void YS__EVENT__phase_fadein(Obj15* p) asm("YS__EVENT__phase_fadein");
 void YS__EVENT__phase_fadein(Obj15* p)
 {
@@ -1003,6 +1017,8 @@ extern TASK D_01c61b30 asm("D_01c61b30");
 void YS__EVENT__ExecTask(u8*) asm("YS__EVENT__ExecTask");
 void YS__EVENT__ExecCameraTask(u8*) asm("YS__EVENT__ExecCameraTask");
 void func_00197af8(u8*) asm("func_00197af8");
+// Static init for the event tasks: sets up the event task (priority 16000), the event
+// camera task (24500) and a third event task (200000).
 void YS__EVENT__static_init_destruct(s32 init, s32 prio) asm("_Z31YS__EVENT__static_init_destructjjjj");
 void YS__EVENT__static_init_destruct(s32 init, s32 prio) {
     if (prio == 0xffff && init == 1) {

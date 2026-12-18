@@ -71,6 +71,9 @@ extern "C" VObj* func_001045f0(void);
 
 namespace GUMIBATTLE {
 
+// Gummi Ship battle mode set-up task: sets the pad map, loads the ovl_gumibattle.x
+// overlay and the Gummi index, creates a 0xce0000 byte allocator, clears the pause
+// params and starts the battle mode.
 void Setup(TASK* t) {
     pad_set_button_map(2);
     YS__FILE__ReadBackReserved("ovl_gumibattle.x", 0, 0);

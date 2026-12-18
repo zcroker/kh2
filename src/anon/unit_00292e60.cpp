@@ -802,6 +802,8 @@ extern const char* jiminy_ext_2ld asm("jiminy_ext_2ld");
 extern const char* jiminy_ext_bin asm("jiminy_ext_bin");
 void func_00253b30(char*, const char*) asm("func_00253b30");
 void strcat(char*, const char*) asm("strcat");
+// Builds a Journal data file name in `buf` from the file type `k` name, adding the name
+// `s` and a .2ld or .bin extension for types 2-5.
 /*TARGET 00293cb8*/
 void Tz__JMData__MakeFname(char* buf, s32 k, const char* s) asm("Tz__JMData__MakeFname");
 void Tz__JMData__MakeFname(char* buf, s32 k, const char* s)
@@ -1858,6 +1860,9 @@ struct E295430 { s8 key; u8 pad[3]; u16 a, b; u8 pad8[2]; u16 c, d; u8 pade[2]; 
 struct T295430 { u8 pad[8]; s32 n; u8 pad2[4]; E295430 e[1]; };
 T295430* func_00294000_295430(s32) asm("func_00294000");
 s32 func_002941d8(E295430*) asm("func_002941d8");
+// Returns the world name message id for world `key` from the Journal world table; `alt`
+// picks the second name set, and an entry flag switches between the two names of each
+// set.
 /*TARGET 00295430*/
 u16 Tz__JmWorldSel__GetId2WorldName(s32 key, u8 alt) asm("Tz__JmWorldSel__GetId2WorldName");
 u16 Tz__JmWorldSel__GetId2WorldName(s32 key, u8 alt)

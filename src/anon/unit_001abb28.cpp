@@ -233,6 +233,8 @@ namespace wcx1 {
 void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
 void YS__CURSOR__draw(u8*, u32, u32) asm("YS__CURSOR__draw");
+// Draws the page-turn marker of a message window at `a`,`b`: mode 1 an animated
+// sequence, mode 2 a cursor, mode 0 nothing.
 void YS__TURNPAGE__draw(YsTurnPage* p, u32 a, u32 b) asm("YS__TURNPAGE__draw");
 void YS__TURNPAGE__draw(YsTurnPage* p, u32 a, u32 b)
 {
@@ -445,6 +447,9 @@ void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32
         prev->next = self;
     }
 }
+// Window constructor: sets the window vtable, creates its message drawer with message
+// `a3`, sets its frame and priority, and inserts it into the window list ordered by
+// priority.
 void func_001ac4c0(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) asm("func_001ac4c0");
 void func_001ac4c0(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) {
     self->f4 = b4;
@@ -471,6 +476,8 @@ struct W1521Node { void* vt; u8 pad[0x78]; W1521Node* next; };
 struct W1521NodeList { W1521Node* first; W1521Node* cur; };
 extern W1521NodeList ys_window_list asm("ys_window_list");
 extern u8 ys_window_vtable asm("ys_window_vtable");
+// Base window destructor: unlinks the window from the window list (fixing the current
+// pointer) and resets its vtable.
 void YS__WINDOW__dtor_base(W1521Node* p) asm("YS__WINDOW__dtor_base");
 void YS__WINDOW__dtor_base(W1521Node* p) {
     W1521Node* prev;
@@ -1229,6 +1236,8 @@ void func_0014c9f0(u32) asm("func_0014c9f0");
             e_->vt->dtor(e_); \
         } \
     }
+// Deleting destructor of the tutorial window: clears the tutorial flag, restores two
+// display states, destroys its item and frame sequences, unlinks it and frees it.
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_delete(u8* o) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor_delete");
 void YS__WINDOW_SYSTEM_TUTORIAL__dtor_delete(u8* o) {
     YsWindowTutorial* t = (YsWindowTutorial*)o;

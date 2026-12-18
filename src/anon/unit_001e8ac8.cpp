@@ -142,6 +142,8 @@ static inline void ryjAssert(const char* e, const char* f, s32 l) {
 }
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
+// Advances a particle manager's time by one frame (0x1000). Looping managers clamp the
+// time; returns 1 when a non-looping manager has reached its end time (0 while paused).
 s32 func_001e8d38(PppMng* p) asm("func_001e8d38");
 s32 func_001e8d38(PppMng* p) {
     s32 v, nv;
@@ -574,6 +576,9 @@ struct C4 { u16 x, y, z, w; };
 struct V { C4 c; u8 r, g, b, a; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; C4 d; };
+// Particle colour step: adds the colour delta from the message if its id matches, then
+// converts the 16-bit colour to bytes scaled by the manager colour; in greyscale mode
+// the colour becomes grey.
 void func_001e9870(PObj* o, M* m, PDesc* d) asm("func_001e9870");
 void func_001e9870(PObj* o, M* m, PDesc* d)
 {
@@ -1029,6 +1034,8 @@ struct W1944MorphOut { u8 pad0[0x90]; W1944SV* buf; };
 extern W1944MorphMgr* ppp_data_header asm("ppp_data_header");
 extern W1944MorphOut* ppp_cur_pobj asm("ppp_cur_pobj");
 W1944SV* pppAlloc(W1944MorphMgr*, s32) asm("pppAlloc");
+// Particle shape morph: blends the vertices of shape `from` toward shape `to` by the
+// state's factor into a work buffer (allocated on first use) and uses it for drawing.
 /*TARGET 001ea758*/
 void pppDrawVtMime(u8* base, W1944MorphKeys* k, W1944MorphCtx* c) asm("pppDrawVtMime");
 void pppDrawVtMime(u8* base, W1944MorphKeys* k, W1944MorphCtx* c)

@@ -36,6 +36,8 @@ extern E436 (*D_0035f5f4b)[2] asm("D_0035f5f4");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 s32 jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
+// Returns nonzero while any of the Journal mini-game page's 8 sprites or list rows still
+// exist; hides the sprites on the way.
 s32 func_002a7308(void) asm("func_002a7308");
 s32 func_002a7308(void)
 {
@@ -185,6 +187,8 @@ void func_002b64d8(u8*) asm("func_002b64d8");
 u8* func_00290948(u8*, s32) asm("func_00290948");
 void func_002b6530(u8*) asm("func_002b6530");
 void func_00293d80(s32) asm("func_00293d80");
+// Reads the synthesis recipe data: counts the recipes (two for entries with a second
+// result), reads a count from the second table, then frees the data and its file.
 /*TARGET 002a75c0*/
 void Tz__JmSynthe__GetMixData(void) asm("Tz__JmSynthe__GetMixData");
 void Tz__JmSynthe__GetMixData(void)

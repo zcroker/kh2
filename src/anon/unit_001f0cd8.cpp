@@ -569,6 +569,9 @@ void shipoly_transform_by_mode(struct A1f1728* a, struct B1f1728* b, u128_1f1728
 // 001f1870 (was src/anon/batch_w1673.cpp)
 namespace n001f1870 {
 struct S1f1870 { u8 pad[0x9c]; u8 a; u8 b; u8 c; };
+// Works out the texture coordinate rectangle for a split texture: the width and height
+// are halved or quartered by modes `a` and `b`, and `c` picks the cell offset. Writes
+// the four edges (shrunk by 0.01).
 /*TARGET 001f1870*/
 void get_st_2(S1f1870* o, f32* pa, f32* pb, f32* pc, f32* pd) asm("get_st_2");
 void get_st_2(S1f1870* o, f32* pa, f32* pb, f32* pc, f32* pd) {

@@ -51,6 +51,9 @@ u8 D_0035e2ec;
 
 struct Obj48 { u8 pad[4]; s16 id; char name[1]; };
 
+// Plays a movie from an event: silences background sound, turns off glow, loads the
+// movie overlay and waits frame by frame until it is done, then cleans up and stops
+// effects.
 void func_0022ba08(u32 a0, u32 a1) {
     SOUND__silentBgSeOn(a0);
     func_0014a4b0();

@@ -342,6 +342,8 @@ static inline f32 vu_normalize(void* v) {
     return len;
 }
 void YS__OBJ__set_prepare_jump(u8*, s32) asm("YS__OBJ__set_prepare_jump");
+// Prepares a small jump (hop) for an object along `dir`: the horizontal speed comes from
+// `dir.w`, the gravity from the height and `speed`, and `h` is stored as jump height.
 void YS__OBJ__prepare_hop(u8* o, Vec4* dir, f32 speed, f32 h) asm("YS__OBJ__prepare_hop");
 void YS__OBJ__prepare_hop(u8* o, Vec4* dir, f32 speed, f32 h) {
     f32 y = dir->y;
@@ -370,6 +372,8 @@ struct Lnk { u32 f0; u32 f4; u32 f8; u32 f12; f32 f16; void* f20; void* next; };
 struct LList { void* head; void* tail; };
 void* func_001050d8(u32) asm("func_001050d8");
 extern LList ys_path_buffer_list asm("ys_path_buffer_list");
+// Path buffer constructor: allocates room for `n` points, sets the default spacing 50
+// and adds the buffer to the global path buffer list.
 void path_buffer_ctor_base(Lnk* a0, u32 n) asm("path_buffer_ctor_base");
 void path_buffer_ctor_base(Lnk* a0, u32 n) {
     a0->f4 = 0;

@@ -136,6 +136,8 @@ namespace n002b2220 {
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void check_global_blocks(void) asm("check_global_blocks");
+// Journal puzzle page: once none of its sprites (48 pieces, cursors, frames) exist any
+// more, runs the final cleanup.
 /*TARGET 002b2220*/
 void func_002b2220(void) asm("func_002b2220");
 void func_002b2220(void) {

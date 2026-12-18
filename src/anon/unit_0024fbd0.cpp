@@ -44,6 +44,9 @@ u32 func_0028ddd8(u32) asm("func_0028ddd8");
 void func_001395f8(u8*) asm("func_001395f8");
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_002b4388(u32, Opt28*, s32) asm("func_002b4388");
+// Sets up the LMMU option select list: sets up the two options with their layout text,
+// offsets, alignment and font, selects the one marked as default and shows its help
+// text.
 /*TARGET 0024fbd0*/
 void Tz__LMMU__SetupSel(void) asm("Tz__LMMU__SetupSel");
 void Tz__LMMU__SetupSel(void)
@@ -513,6 +516,9 @@ u32 func_0023aa18(u8*) asm("func_0023aa18");
 u32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void lmmu_mark_current_seen(void) asm("lmmu_mark_current_seen");
+// LMMU pause menu "new" marks: for each top entry whose bit is set in the new-item mask,
+// creates a mark sprite (sequence 35) attached to the entry, then marks the page as
+// seen.
 /*TARGET 002507a0*/
 void Tz__LMMU__CreateNewMark(void) asm("Tz__LMMU__CreateNewMark");
 void Tz__LMMU__CreateNewMark(void)
@@ -683,6 +689,7 @@ extern DO* D_0035ee7c asm("D_0035ee7c");
 extern DO* D_0035ee80 asm("D_0035ee80");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
+// Frees the CANA pause menu: its select lists, layouts, messages and new-mark arrays.
 void func_00250da8(void) asm("func_00250da8");
 void func_00250da8(void) {
     void* p;

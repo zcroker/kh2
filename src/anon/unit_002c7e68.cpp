@@ -255,6 +255,7 @@ void func_002c8478(u8* p) { to_236830(((WmLandingInfo*)p)->image); }
 namespace n002c8490 {
 
 
+// Hides the world map landing info window's three sprites.
 void dk__WM_LANDING_INFO__leave_req(u8* self) asm("dk__WM_LANDING_INFO__leave_req");
 void dk__WM_LANDING_INFO__leave_req(u8* self) {
     u8* s0 = self + 196;

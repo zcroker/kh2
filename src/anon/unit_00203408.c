@@ -22,7 +22,7 @@ typedef struct { s32 w0; u8 pad4[4]; s32 w8; u8 pad12[16]; u8* data; } Set203408
 extern Res203408* ppp_data_header;
 extern V203408* D_00354680;
 extern s32 D_00354684;
-extern char D_003703e0[];
+extern char str_assert_pval_pvecsmp_nonnull[];
 extern char str_ppp_ryj_draw_shipoly_bone_c[];
 extern char D_00370378[];
 void* pppAlloc(Res203408*, s32);
@@ -46,7 +46,7 @@ s32 ryj_shipoly_bone_update_samples(u8* base, Ent203408* e, Ctx203408* c)
         u8 n = e->n;
         st->n = n;
         st->hist = pppAlloc(ppp_data_header, n * 32);
-        if (st->hist == 0) ppp_assert_fail(D_003703e0, str_ppp_ryj_draw_shipoly_bone_c, 551);
+        if (st->hist == 0) ppp_assert_fail(str_assert_pval_pvecsmp_nonnull, str_ppp_ryj_draw_shipoly_bone_c, 551);
         for (i = 0; i < st->n; i++) {
             sceVu0CopyVector(&st->hist[i * 2], &D_00354680[0]);
             sceVu0CopyVector(&st->hist[i * 2 + 1], &D_00354680[1]);

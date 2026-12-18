@@ -186,6 +186,7 @@ void YS__OBJDATA__set(B1 *p, s32 a, s32 b)
 
 // 001a9350 (from src/anon/auto80_199_queue.cpp)
 namespace n001a9350 {
+// Frees an object data record's three loaded files (slots 3-5), then clears it.
 void func_001a9350(u32* a0) asm("func_001a9350");
 void func_001a9350(u32* a0) {
     u32 t7 = a0[3];
@@ -273,6 +274,9 @@ static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsu
 s32 get_flag_bit0(u32) asm("get_flag_bit0");
 u8* func_001a97b8(u32, s32) asm("func_001a97b8");
 u8* bar_find_nth(u8*, s32, s32) asm("bar_find_nth");
+// Returns the data pointer of the motion file (entry 9) for slot `a`; if the object has
+// 4 variants per slot it uses variant `b`, or the highest available one. Returns 0 if
+// not found.
 u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b) asm("YS__OBJDATA__get_kna");
 u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b) {
     u8* r = 0;

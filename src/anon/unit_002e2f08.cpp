@@ -256,6 +256,8 @@ extern "C" s32 Ti__MGUnitSeq__find_return_end(u8* p, u32 a, u32 b) {
 namespace n2e3418 {
 struct PairW55 { u16 a; u16 x; u16 b; u16 v; };
 struct SecW55 { u8 k; u8 type; u16 cnt; PairW55 p[1]; };
+// Searches a minigame unit sequence file for the section of type `d` and returns the
+// value of its pair (`b`, `c`), or -1.
 s32 Ti__MGUnitSeq__find_pair_value(u32, u32, u32, u32) asm("_Z30Ti__MGUnitSeq__find_pair_valuejjjj");
 s32 Ti__MGUnitSeq__find_pair_value(u32 a, u32 b, u32 c, u32 d) {
     u8* h = (u8*)a;

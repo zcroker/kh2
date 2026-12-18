@@ -276,6 +276,9 @@ static inline f32 vdot3m(const W253Vec& a, const W253Vec& b) {
     asm volatile("lqc2 vf1,0(%1)\n\tlqc2 vf2,0(%2)\n\tvmul.xyz vf1,vf1,vf2\n\tvaddy.x vf1,vf1,vf1\n\tvaddz.x vf1,vf1,vf1\n\tqmfc2 $8,vf1\n\tmtc1 $8,%0" : "=f"(r) : "r"(&a), "r"(&b) : "$8", "memory");
     return r;
 }
+// Tests whether two body cylinders overlap: first by height, then by horizontal distance
+// against their radii (narrowed near the top and bottom ends). Returns 1 if they
+// overlap.
 s32 body_cylinder_overlap(u8* bodyCylinder, u8* a1) asm("body_cylinder_overlap");
 s32 body_cylinder_overlap(u8* bodyCylinder, u8* a1) {
     W253Vec d;
@@ -426,6 +429,8 @@ struct W1886V {
     }
 } __attribute__((aligned(16)));
 struct W1886Body { u8 pad[4]; f32 h; f32 r; u8 pad2[4]; W1886V pos; };
+// Works out the horizontal push-out vector that separates body `b` from body `a`, based
+// on their sizes, with a 5 unit margin. The result goes in `out` (Y is always 0).
 void body_pushout_vector(W1886Body* a, W1886Body* b, W1886V* out) asm("body_pushout_vector");
 void body_pushout_vector(W1886Body* a, W1886Body* b, W1886V* out)
 {

@@ -696,6 +696,9 @@ f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 extern s32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
+// Particle model loop program: sets up the loop state on first use, adds the message's
+// speed/acceleration changes when its id matches, then steps two looping values (wrapped
+// at 32768) unless paused.
 /*TARGET 001f04a8*/
 void pppDrawMdlLoop(u8* self, u8* ent, PppCmd* desc) asm("pppDrawMdlLoop");
 void pppDrawMdlLoop(u8* self, u8* ent, PppCmd* desc) {

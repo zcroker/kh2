@@ -509,6 +509,8 @@ struct Ent_w96 { u16 id; u8 kind; u8 pad[5]; };
 struct EntTbl_w96 { u32 hdr; s32 count; Ent_w96 ents[1]; };
 extern EntTbl_w96* progress_epsd asm("progress_epsd");
 s32 landing_entry_flag_test(Ent_w96*) asm("landing_entry_flag_test");
+// Finds the next progress entry of kind `kind` after `e` (or the first when `e` is null)
+// whose landing flag test passes. Returns it or null.
 Ent_w96* landing_find_entry_by_kind(u32 kind, Ent_w96* e) asm("landing_find_entry_by_kind");
 Ent_w96* landing_find_entry_by_kind(u32 kind, Ent_w96* e) {
     if (e == 0) {

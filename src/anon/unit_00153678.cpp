@@ -282,6 +282,8 @@ void dk__Layout__destroy(W1669VObj* p) {
 
 // 00153cc8 (was src/anon/auto80_199_queue.cpp)
 namespace n00153cc8 {
+// Sets the layout's text data and creates the layout from it, using the first message
+// and its size from the text data.
 /*TARGET 00153cc8*/
 void func_00153cc8(u32 layoutArg, u32 textData, u32 a2, u32 a3, u32 a4) asm("_Z13func_00153cc8jjjjj");
 void func_00153cc8(u32 layoutArg, u32 textData, u32 a2, u32 a3, u32 a4) {

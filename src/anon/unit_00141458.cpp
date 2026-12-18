@@ -250,6 +250,8 @@ s32 dk__OctCollFile__isExistPolygon(T *t, u16 v)
 
 // ---- 00141808 from src/anon/tiny_auto80_queue.cpp
 namespace n00141808 {
+// Sets the collision file's "has kind 5 attribute" flag (0xd2) if any of its attributes
+// has kind 5 in its low 4 bits.
 void dk__OctCollFile__checkAttrKind5(u32 a0) asm("_Z31dk__OctCollFile__checkAttrKind5j");
 void dk__OctCollFile__checkAttrKind5(u32 a0) {
     OctCollObj* o = (OctCollObj*)a0;
@@ -696,6 +698,8 @@ struct Mc {
     Mc() {}
     Mc(const Mc& o) { asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory"); }
 } __attribute__((aligned(16)));
+// Returns in `out` the face normal of collision polygon `idx`. If the collision file is
+// moved by a matrix, the normal is rotated by that matrix (no translation).
 Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) asm("dk__OctCollFile__getNormal");
 Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) {
     OctCollObj* o = (OctCollObj*)obj;
@@ -745,6 +749,7 @@ struct FV {
     }
 } __attribute__((aligned(16)));
 struct M44 { FV r[4]; };
+// Multiplies vector `v` by 4x4 matrix `m` with VU0 code and returns the result.
 static inline FV MulMV(const M44* m, const FV* v)
 {
     FV out;
@@ -950,6 +955,8 @@ static inline void MtxCopy(Mtx* d, const Mtx* s) {
                      "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                      : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory");
 }
+// Inverts the affine matrix `m` in place with VU0 code (3x3 inverse via cross products,
+// translation negated and rotated).
 static inline void MtxInverse(Mtx* m) {
     asm volatile(
         "lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tlqc2 $vf4, 48(%0)\n\t"

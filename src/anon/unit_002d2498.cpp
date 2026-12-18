@@ -326,6 +326,8 @@ void func_002d2948(u8* self) {
 // 002d29a8 (was src/anon/auto80_199_queue.cpp)
 namespace n002d29a8 {
 extern u8 ti_mg_oarashi_gim_obj_vtable asm("ti_mg_oarashi_gim_obj_vtable");
+// Constructor of an Oarashi minigame gimmick object: base init, sets its vtable, local
+// flag 1 and two object flags.
 /*TARGET 002d29a8*/
 void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* self) asm("_Z36Ti__MGOarashiGimObj__MGOarashiGimObjPh");
 void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* self) {
@@ -1227,6 +1229,9 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
 s32 func_002cf270(void*, s32) asm("func_002cf270");
 void YS__OBJ__get_target_pos(QVW2037a*, void*) asm("YS__OBJ__get_target_pos");
+// Oarashi minigame vacuum pull: returns the frame's pull movement on object `b` toward
+// `a` (flat, stronger farther from the centre), or zero when out of range or not
+// affected.
 /*TARGET 002d3fa8*/
 QVW2037a Ti__MGOarashiGimObj__vacuum_movement(ObjW2037a* a, ObjW2037a* b) asm("Ti__MGOarashiGimObj__vacuum_movement");
 QVW2037a Ti__MGOarashiGimObj__vacuum_movement(ObjW2037a* a, ObjW2037a* b) {

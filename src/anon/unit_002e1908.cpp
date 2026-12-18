@@ -517,6 +517,8 @@ void Ti__MG_EHSidecar__update_path_matrix(u8*) asm("Ti__MG_EHSidecar__update_pat
 extern V4 D_00362e70 asm("D_00362e70");
 extern u8* ys_player asm("ys_player");
 void func_0016ace0(u8*, V4*) asm("func_0016ace0");
+// Sidecar minigame update: starts a queued path, clears the offset, updates the path
+// matrix and, when flagged, moves the player to the path position plus offset.
 void Ti__MG_EHSidecar__exec(u32, u32, u32, u32) asm("_Z22Ti__MG_EHSidecar__execjjjj");
 void Ti__MG_EHSidecar__exec(u32 a, u32, u32, u32)
 {

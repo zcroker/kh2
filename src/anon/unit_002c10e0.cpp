@@ -580,6 +580,8 @@ u32 func_002c1c88(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c1cb0 {
 void dk__BgObj__hideNth(u8) asm("dk__BgObj__hideNth");
 void dk__BgObj__showNth(u8) asm("dk__BgObj__showNth");
+// Shows or hides the three background parts of a Gummi table: mode 1 shows the first,
+// mode 2 the other two, other modes hide all.
 void worldmap__Gumi__Table__setState(u8* c, s32 mode) asm("worldmap__Gumi__Table__setState");
 void worldmap__Gumi__Table__setState(u8* c, s32 mode) {
     switch (mode) {

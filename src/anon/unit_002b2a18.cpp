@@ -213,6 +213,9 @@ s32 func_001396c0(u8*) asm("func_001396c0");
 void func_00139570(u8*) asm("func_00139570");
 void func_00138c10(u8*, s16) asm("func_00138c10");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
+// Journal puzzle page: hides cursor `idx` and the frame cursor; for cursor 0 also hides
+// the other frame, otherwise switches the first cursor's sequence by the image info and
+// reattaches it.
 /*TARGET 002b2f28*/
 void Tz__JmPuzzle__HideCursor(s32 idx) asm("Tz__JmPuzzle__HideCursor");
 void Tz__JmPuzzle__HideCursor(s32 idx) {

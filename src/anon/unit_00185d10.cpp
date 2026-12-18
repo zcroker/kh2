@@ -615,6 +615,9 @@ namespace src16 {
 // 186590
 namespace src16 {
 using namespace w254_v2;
+// Small damage reaction in the air: faces the attacker (or away, depending on the hit
+// direction), plays the matching air damage motion (front or back), pushes it with `a2`,
+// and marks the damage message as handled.
 void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* damageMsg, u32 a2) asm("YS__BTLOBJ___exec_damage_small_air");
 void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* damageMsg, u32 a2) {
     Vec v;
@@ -1369,6 +1372,9 @@ void YS__BTLOBJ__exec_reflect_default(Obj187* self, Ev187* ev, s32 a2, s32 mot, 
 
 // 1871c8
 namespace src27 {
+// Battle object turns toward target `t`. With range `r` > 0 it uses the ranged version;
+// otherwise, if the target is valid and not itself, it sets the wished direction toward
+// the target when farther than 50 units. Returns 1 on success.
 s32 YS__BTLOBJ___turn_to_target(W1825Act* o, W1825Tgt* t, f32 r) asm("_Z27YS__BTLOBJ___turn_to_targetjjjj");
 s32 YS__BTLOBJ___turn_to_target(W1825Act* o, W1825Tgt* t, f32 r)
 {

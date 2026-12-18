@@ -203,6 +203,8 @@ void set_field28_half(void*, s32) asm("set_field28_half");
 union S16U { s16 s; u8 c; };
 union U32U { u32 w; u8 c; };
 struct Obj288 { u8 p0[4]; s16 n; u8 p6[8]; s16 h14; u8 p16[2]; s16 h18; u8 p20[2]; s16 h22; u8 p24[16]; U32U* a; S16U* b; S16U* c; };
+// Clears a menu select list: empties all items and their sequence ids, resets cursor and
+// scroll, and restores the default flags and page mode.
 /*TARGET 00288e88*/
 void select_clear_items(Obj288* o) asm("select_clear_items");
 void select_clear_items(Obj288* o) {
@@ -359,6 +361,9 @@ s32 test_bit_field32(O2891f0*) asm("test_bit_field32");
 void select_cursor_next_enabled(O2891f0*, O2891f0*, s16*) asm("select_cursor_next_enabled");
 void func_00138c10_2891f0(W2891f0*, s32) asm("func_00138c10");
 void func_002891f0_def(O2891f0* o, s32 v, u8 flag, s32 a, s32 b) asm("Tz__Select__SetCurrent");
+// Sets the select list cursor to `v`, scrolling when it is past the visible rows,
+// skipping disabled entries; when `flag` is set plays the selected item's sequence `a`
+// (and stores `b` when >= 0).
 /*TARGET 002891f0*/
 void func_002891f0_def(O2891f0* o, s32 v, u8 flag, s32 a, s32 b) asm("Tz__Select__SetCurrent");
 void func_002891f0_def(O2891f0* o, s32 v, u8 flag, s32 a, s32 b)
@@ -1397,6 +1402,8 @@ void Tz__LaySeq__SetLayNum(u8*, u32) asm("Tz__LaySeq__SetLayNum");
 u8* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s16, s32) asm("YI__LAYOUT__SearchSequence");
 void func_0028dd28(u8*, u32) asm("func_0028dd28");
+// Creates a layout sequence sprite on layout `layout`: stores its 3 sequence and 3
+// layout numbers and starts the sequence that matches the layout's current state.
 /*TARGET 0028b300*/
 void Tz__LaySeq__create(u8* a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3) asm("Tz__LaySeq__create");
 void Tz__LaySeq__create(u8* laySeq, u32 a1, u32 a2, u32 a3, u32 layout, u32 t1, u32 t2, u32 t3)
@@ -1478,6 +1485,7 @@ void Tz__LaySeq__SetSeqNum(void* a0, void* a1) {  // copy_3halfwords_416
 
 // 0028b4f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0028b4f0 {
+// Copies the 3 layout numbers from `a1` into the layout sequence sprite.
 /*TARGET 0028b4f0*/
 void Tz__LaySeq__SetLayNum(void* a0, void* a1) asm("_Z21Tz__LaySeq__SetLayNumPvS_");
 void Tz__LaySeq__SetLayNum(void* laySeq, void* a1) {  // copy_3halfwords_422
@@ -1538,6 +1546,9 @@ void* YI__LAYOUT__SearchSequence(u8*, s32, s32) asm("YI__LAYOUT__SearchSequence"
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void func_0031ac78(void*, s32) asm("func_0031ac78");
 void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
+// Layout sequence message update: when the layout's state changed to one of 3 watched
+// ids, switches to the matching sequence (unparenting it); closes itself when the layout
+// is gone.
 void func_0028b5f0(LD* o) asm("func_0028b5f0");
 void func_0028b5f0(LD* o) {
     if (!dk_obj2d_is_registered(o->f436)) { o->vt[5](o); return; }
@@ -1563,6 +1574,7 @@ void func_0028b5f0(LD* o) {
 
 // 0028b6f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0028b6f0 {
+// Copies the 3 layout numbers from `a1` into the layout sequence message.
 /*TARGET 0028b6f0*/
 void Tz__LaySeqMess__SetLayNum(void* a0, void* a1) asm("_Z25Tz__LaySeqMess__SetLayNumPvS_");
 void Tz__LaySeqMess__SetLayNum(void* a0, void* a1) {
@@ -1587,6 +1599,7 @@ void Tz__LaySeqMess__SetLayNum(void* a0, void* a1) {
 
 // 0028b720 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0028b720 {
+// Copies the 3 sequence numbers from `a1` into the layout sequence message.
 /*TARGET 0028b720*/
 void Tz__LaySeqMess__SetSeqNum(void* a0, void* a1) asm("_Z25Tz__LaySeqMess__SetSeqNumPvS_");
 void Tz__LaySeqMess__SetSeqNum(void* a0, void* a1) {  // anim_copy3

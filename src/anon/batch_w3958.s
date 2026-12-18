@@ -180,8 +180,8 @@ drawShipoly:
 	beqz	$15,.L001f245c
 	li	$17,5
 	sll	$15,$14,0x2
-	lui	$14,%hi(D_00370164)
-	addiu	$14,$14,%lo(D_00370164)
+	lui	$14,%hi(jtbl_drawShipoly)
+	addiu	$14,$14,%lo(jtbl_drawShipoly)
 	addu	$15,$15,$14
 	lw	$13,0($15)
 	jr	$13

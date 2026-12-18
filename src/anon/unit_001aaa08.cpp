@@ -92,6 +92,8 @@ void gs_load_image_sync(u32, u32, u32, u32, u32, u32) asm("gs_load_image_sync");
 void func_00170c00(u32) asm("func_00170c00");
 extern const char* D_00350a2c asm("D_00350a2c");
 extern u32 region_data_language asm("region_data_language");
+// Loads the font texture file for the current language and uploads its three images to
+// fixed spots in GS memory, then frees the load buffer.
 void YS__FONT__InitTexture(void) asm("YS__FONT__InitTexture");
 void YS__FONT__InitTexture(void) {
     char path[48];

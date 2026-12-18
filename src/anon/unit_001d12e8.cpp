@@ -41,6 +41,9 @@ s32 summon_invoke(u8*, Msg*) asm("summon_invoke");
 s32 YS__LIMIT__Start(u16, u8*) asm("YS__LIMIT__Start");
 s32 func_001d1408(u8*, Msg*) asm("func_001d1408");
 s32 changein_begin(u8*, u32) asm("changein_begin");
+// Sora command handler: 5 reverts form, 4 starts a Drive (anti-form check, drive cost,
+// report count), 72 summon, 81/707 Limit, 316 a special command, 73 party change; others
+// go to the player handler.
 s32 func_001d1190(u8* p, Msg* m) asm("func_001d1190");
 s32 func_001d1190(u8* p, Msg* m) {
     s32 r = (s32)m;

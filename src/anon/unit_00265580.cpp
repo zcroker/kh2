@@ -209,6 +209,8 @@ void Tz__CmStat__UpdateTopList(void) {
 
 // 00265a30 (was src/anon/auto80_199_queue.cpp)
 namespace n00265a30 {
+// Status page: when in mode 24, fades out the list frame (sequence 322) and both the
+// list and sub select lists.
 /*TARGET 00265a30*/
 void cmstat_fade_out_list_all(void) asm("_Z24cmstat_fade_out_list_allv");
 void cmstat_fade_out_list_all(void) {
@@ -1126,6 +1128,7 @@ void Tz__CmStat__AllocPlayerSheet(void) {
 
 // 00267398 (was src/anon/auto80_199_queue.cpp)
 namespace n00267398 {
+// Frees the six stat sheets loaded for the Status page.
 /*TARGET 00267398*/
 void Tz__CmStat__FreePlayerSheet(void) asm("_Z27Tz__CmStat__FreePlayerSheetv");
 void Tz__CmStat__FreePlayerSheet(void) {

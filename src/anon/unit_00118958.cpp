@@ -400,6 +400,9 @@ s32 func_00119108(Who119000* w, void* e, void* t, s32* score, u8 check)
     return 1;
 }
 
+// Stitch ukulele action (motion 242). With `check` set returns 1 only if it is running.
+// Otherwise it starts it if needed (target, screen marker, motion capture, effects 12
+// and 13), then plays the strike. Returns 1.
 s32 func_001192b0(Who119000* w, void* e, void* t, s32* score, u8 check) asm("func_001192b0");
 s32 func_001192b0(Who119000* w, void* e, void* t, s32* score, u8 check)
 {

@@ -467,9 +467,9 @@ void YS__AREADATA__SETINDEX__signal_hook(void* unused, u8* p) {
 }  // namespace g7
 
 // chunk ids of the three area parts
-extern "C" const char D_0036c878[8] = "map";
-extern "C" const char D_0036c880[8] = "btl";
-extern "C" const char D_0036c888[8] = "evt";
+extern "C" const char str_areadata_chunk_map[8] = "map";
+extern "C" const char str_areadata_chunk_btl[8] = "btl";
+extern "C" const char str_areadata_chunk_evt[8] = "evt";
 
 // 1823d0: area set-up
 namespace g8 {
@@ -490,9 +490,9 @@ extern s32 D_01c60540 asm("D_01c60540");
 extern s64 D_01c60548 asm("D_01c60548");
 extern s64 D_01c60550 asm("D_01c60550");
 extern s32 D_01c60558 asm("D_01c60558");
-extern const char D_0036c878[] asm("D_0036c878");
-extern const char D_0036c880[] asm("D_0036c880");
-extern const char D_0036c888[] asm("D_0036c888");
+extern const char str_areadata_chunk_map[] asm("str_areadata_chunk_map");
+extern const char str_areadata_chunk_btl[] asm("str_areadata_chunk_btl");
+extern const char str_areadata_chunk_evt[] asm("str_areadata_chunk_evt");
 extern u8 D_0034f250[] asm("D_0034f250");
 extern u8 D_0034fa78[] asm("D_0034fa78");
 void YS__UNIT__ClearPlayer(void) asm("YS__UNIT__ClearPlayer");
@@ -524,9 +524,9 @@ void YS__AREADATA__InitSet(u16* set_ids)
     D_01c60550 = 0;
     D_01c60558 = 0;
     YS__UNIT__ClearPlayer();
-    if ((e = bar_find_named(ys_areadata_buffer, 13, FCC_3d0(D_0036c878), 0)) != 0) { u32 chunk = e->data; chunk_find(chunk, set_ids[0]); }
-    if ((e = bar_find_named(ys_areadata_buffer, 13, FCC_3d0(D_0036c880), 0)) != 0) { u32 chunk = e->data; chunk_find(chunk, set_ids[1]); }
-    if ((e = bar_find_named(ys_areadata_buffer, 13, FCC_3d0(D_0036c888), 0)) != 0) { u32 chunk = e->data; chunk_find(chunk, set_ids[2]); }
+    if ((e = bar_find_named(ys_areadata_buffer, 13, FCC_3d0(str_areadata_chunk_map), 0)) != 0) { u32 chunk = e->data; chunk_find(chunk, set_ids[0]); }
+    if ((e = bar_find_named(ys_areadata_buffer, 13, FCC_3d0(str_areadata_chunk_btl), 0)) != 0) { u32 chunk = e->data; chunk_find(chunk, set_ids[1]); }
+    if ((e = bar_find_named(ys_areadata_buffer, 13, FCC_3d0(str_areadata_chunk_evt), 0)) != 0) { u32 chunk = e->data; chunk_find(chunk, set_ids[2]); }
     if (!D_0034ecd0) D_0034ecd0 = 0x280000;
     if (!D_0034ecd4) D_0034ecd4 = 0x100000;
     if (!D_0034ecec) D_0034ecec = 0x80000;

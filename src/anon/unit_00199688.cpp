@@ -411,6 +411,9 @@ char* func_0016e920(u32) asm("func_0016e920");
 u32 YS__UNIT_GROUP__init_appear_sub(char*) asm("YS__UNIT_GROUP__init_appear_sub");
 u32 func_0019ab30(char*, u32) asm("func_0019ab30");
 void func_00199938(char*, char*) asm("_ZNK2YS13UNIT_DATA_OBJ6appearEPNS_10UNIT_GROUPE");
+// Makes one unit group entry appear: unless the group is off, and if the entry may
+// appear, spawns it; type 4 and 21 entries spawn only if their id is not already
+// present.
 void unit_group_appear_obj(char* t, char* s) asm("unit_group_appear_obj");
 void unit_group_appear_obj(char* t, char* s) {
     u32 w = ((UnitGroup*)t)->flags;
@@ -446,6 +449,9 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__UNIT_GROUP__exec_battle(Obj15*, u32) asm("YS__UNIT_GROUP__exec_battle");
 s32 YS__STATUS__IsDisableZone(Obj15*, u32) asm("YS__STATUS__IsDisableZone");
 s32 YS__UNIT_GROUP__run_signal_action(Obj15*, Sub15*) asm("YS__UNIT_GROUP__run_signal_action");
+// Unit group update: battle groups use the battle routine; otherwise, unless the zone is
+// disabled, counts down the timer and checks each area test; when one is hit the group's
+// signal action runs.
 void YS__UNIT_GROUP__exec(Obj15* o, u32 arg) asm("YS__UNIT_GROUP__exec");
 void YS__UNIT_GROUP__exec(Obj15* o, u32 arg) {
     Sub15* p;
@@ -670,6 +676,8 @@ static inline f32 vnorm(V4* v) {
         : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
+// Area jump check: if the player faces toward the jump point at `pos`, shows the guide
+// billboard (or the "cannot enter" message) and returns 1; otherwise 0.
 s32 YS__UNIT_GROUP__jump_area(void* self, u8* ids, f32* pos, u8 flag, u8 arg) asm("YS__UNIT_GROUP__jump_area");
 s32 YS__UNIT_GROUP__jump_area(void* self, u8* ids, f32* pos, u8 flag, u8 arg) {
     f32 z = 0.0f;
@@ -932,6 +940,9 @@ struct T19ad58 { u8 pad[4]; u16 n; u8 pad2[26]; E19ad58 e[1]; };
 s32 func_0019ac30(u8*, u16) asm("func_0019ac30");
 u8* func_0016e920(u32) asm("func_0016e920");
 #define TAB19ad58 ((T19ad58*)((UnitGroup*)p)->def)
+// Adds up a value from the object entries of the group table entries that may appear
+// (kind 0/3 always, kind 2 when the level `p[32]` is high enough) and are not already
+// present.
 s32 func_0019ad58(u8* p) asm("func_0019ad58");
 s32 func_0019ad58(u8* p) {
     s32 sum = 0;
@@ -1058,6 +1069,8 @@ struct VTest { virtual void f0(); virtual void f4(); virtual s32 test(QWord*); u
 u8* YS__BTLOBJ__Each(u8*) asm("YS__BTLOBJ__Each");
 QWord* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void YS__SIGNAL__Call(s32, u32) asm("YS__SIGNAL__Call");
+// Battle unit group update: for each battle object inside one of the group's areas,
+// calls the group's end signal when it changes groups, and stores the group id on it.
 void YS__UNIT_GROUP__exec_battle(UnitGroup* p) asm("YS__UNIT_GROUP__exec_battle");
 void YS__UNIT_GROUP__exec_battle(UnitGroup* p) {
     QWord v;

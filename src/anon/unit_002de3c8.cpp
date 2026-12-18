@@ -105,6 +105,8 @@ V4w258* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 void Ti__MGJumpGimObj__appear_prize(u8*, V4w258*) asm("Ti__MGJumpGimObj__appear_prize");
 void Ti__LFlag__set(u8*, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
+// Jumping minigame gimmick burst: starts its effect, drops a prize at the centre of its
+// collision box (or its position) and sets its broken flags.
 /*TARGET 002de3e0*/
 void Ti__MGJumpGimObj__burst(u8* p) asm("Ti__MGJumpGimObj__burst");
 void Ti__MGJumpGimObj__burst(u8* p) {
@@ -1456,6 +1458,7 @@ typedef struct W
   u8 pad[0x9b8];
   s32 h;
 } W;
+// Jumping minigame, Tigger jump: plays a random voice unless one is already playing.
 /*TARGET 002df6d8*/
 void Ti__ACTION_PO_JUMP_TIGGER__on_jump(void *action, W *p) asm("Ti__ACTION_PO_JUMP_TIGGER__on_jump");
 void Ti__ACTION_PO_JUMP_TIGGER__on_jump(void *action, W *p)
@@ -1606,6 +1609,7 @@ inline f32 inline_fn(s32 miniGame)
 {
   return ((f32 *) func_002dc7c8(miniGame))[0xcc / 4];
 }
+// Jumping minigame, Roo jump: plays a random voice unless one is already playing.
 /*TARGET 002dfa40*/
 void Ti__ACTION_PO_JUMP_ROO__on_jump(void *action, W *p) asm("Ti__ACTION_PO_JUMP_ROO__on_jump");
 void Ti__ACTION_PO_JUMP_ROO__on_jump(void *action, W *p)
@@ -1799,6 +1803,9 @@ f32 Ti__MGJump__cfg_get_field10(u32, s32) asm("Ti__MGJump__cfg_get_field10");
 void Ti__ACTION_PO_JUMP__start(P2dfb*, u8*) asm("Ti__ACTION_PO_JUMP__start");
 V2dfb* func_0016c028_2dfba8(u8*) asm("YS__OBJ__get_pos");
 f32* func_002dc7c8(u32) asm("func_002dc7c8");
+// Jumping minigame, player jump start: sets the jump speed from the minigame settings
+// (in percent), starts the base jump, clears its state, remembers the start position and
+// reads the jump limits from the settings.
 /*TARGET 002dfba8*/
 void Ti__ACTION_PO_JUMP_PLAYER__start(P2dfb* p, u8* o) asm("Ti__ACTION_PO_JUMP_PLAYER__start");
 void Ti__ACTION_PO_JUMP_PLAYER__start(P2dfb* p, u8* o)
@@ -2957,6 +2964,9 @@ void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void Ti__MG_ALEscape__player_control_ok(NO269*, s32) asm("Ti__MG_ALEscape__player_control_ok");
 NM269 Ti__Afp__calc_node_world_matrix(s32, u8, s32) asm("Ti__Afp__calc_node_world_matrix");
 void wt269(NO269* a0, u32, u32, u32) asm("_Z26Ti__MG_ALEscape__post_execjjjj");
+// Atlantica escape minigame step: advances the path time by the speed (unless stopped);
+// at the end of a course moves to the next one (or calls signal 21 after the last) and
+// updates the path node matrix.
 /*TARGET 002e1288*/
 void wt269(NO269* escape, u32, u32, u32) asm("_Z26Ti__MG_ALEscape__post_execjjjj");
 void wt269(NO269* escape, u32, u32, u32) {

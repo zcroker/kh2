@@ -16,6 +16,8 @@ typedef struct W327Item388 { f32 x, y, z, w; void* src; W327U h; s32 p18; u8 r, 
 typedef struct W327Src388 { s32 a; s32 id; u8 pad[0x1c]; W327UF x, y, z; u8 pad2[0x10]; u8 r, g, b; } W327Src388;
 typedef struct W327Mgr388 { s32 a, b; u32 n; s32 c, d; W327Item388* items; } W327Mgr388;
 
+// Adds a lamp to the MegaPlace manager: fills the first free item from source `s` (light
+// id, colour, falloff, position offset). Returns 0 if the manager has no items.
 s32 entry_megaplace_lamp(W327Mgr388* m, W327Src388* s) {
     u32 i;
     if (m->items == 0) return 0;

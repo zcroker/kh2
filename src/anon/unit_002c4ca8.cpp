@@ -246,6 +246,9 @@ u32 dk__WM_LANDING__is_jump() {
 
 // ---- 002c5190 from src/anon/auto80_199_queue.cpp
 namespace n002c5190 {
+// Opens the world map landing menu (once): sets the display mode, allocates and
+// constructs it, creates it from the world map 2D file with option `a0` and changes the
+// world map state.
 void func_002c5190(u32 a0) asm("_Z13func_002c5190j");
 void func_002c5190(u32 a0) {
     if (dk_wm_landing_instance != 0) {

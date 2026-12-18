@@ -367,6 +367,8 @@ namespace n0019c170 {
 struct W235B { u8 p[352]; u32 fl; u8 q[1060]; u32 fl2; u8 r[644]; W235B* o2064; u8 r2[712]; f32 f; };
 s32 func_0016a040(W235B*) asm("func_0016a040");
 static inline bool w235_pos(f32 x) { return 0.0f < x; }
+// Returns 1 if the object is "straddling" something: flag 0x800000, riding an active
+// carrier, standing on a special position, or in state 15.
 s32 YS__OBJ__is_straddle(W235B* o) asm("YS__OBJ__is_straddle");
 s32 YS__OBJ__is_straddle(W235B* o) {
     s32 r = 0;
@@ -882,6 +884,8 @@ void lockon_release_libra(W231S*) asm("lockon_release_libra");
 u32* func_00177860(W231Q*) asm("func_00177860");
 s32 YS__OBJ__is_exist(W231Q*) asm("YS__OBJ__is_exist");
 u32 gauge_enemy_set_hp(u32, u32) asm("gauge_enemy_set_hp");
+// Libra (scan) on the locked target: releases the old scan, and if the target allows it
+// and exists, shows its HP gauge from its HP table entry.
 void YS__LOCKON__libra(W231S* s) asm("YS__LOCKON__libra");
 void YS__LOCKON__libra(W231S* s) {
     u32 z[5];
@@ -2086,6 +2090,9 @@ u8* func_0017df58_19e758(s32) asm("func_0017df58");
 s32 func_0019ba60_19e758(u8*) asm("YS__OBJ__is_exist");
 u8 func_0019e848_19e758(u8*, u8*, u8*, s32) asm("YS__RC_SEARCHER__check_auto");
 extern u8 D_0036d400[] asm("D_0036d400");
+// Reaction command search for auto-summon: if target `t` has the auto-summon flag and
+// its command stack top is 6, and one of the two party members has flag 0x4, tests
+// reaction command D_0036d400 (type 4). Returns 0 otherwise.
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t) asm("YS__RC_SEARCHER__check_auto_summon");
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t)
 {

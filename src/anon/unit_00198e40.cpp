@@ -55,6 +55,8 @@ extern "C" {
 void func_0031cc28(void*);
 void func_0019ef70(void*);
 }
+// Clears an event slot: all ids to -1 or 0xffff, flags to 0, and resets its id triples
+// and list.
 void func_00198d50(W1530_C* p) asm("func_00198d50");
 void func_00198d50(W1530_C* p) {
     s32 m = -1;
@@ -75,6 +77,8 @@ void func_00198d50(W1530_C* p) {
     *(s32*)p->x54 = 0;
     func_0019ef70(q);
 }
+// Constructor of an event slot: all ids to -1 or 0xffff, flags to 0, and constructs its
+// id triples and list.
 void func_00198dc0(W1530_C* p) asm("_ZN7EVENT88C1Ev");
 void func_00198dc0(W1530_C* p) {
     s32 m = -1;

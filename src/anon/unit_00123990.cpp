@@ -87,6 +87,9 @@ extern u8 kn_model_multi_vtable[] asm("kn_model_multi_vtable");
 void kn__Model__ctor(Obj*) asm("kn__Model__ctor");
 // obj_ctor_347940
 void kn__modelSetup(Elem*) asm("kn__modelSetup");
+// Constructor of a multi-part model: runs the Model base ctor, sets the ModelMulti
+// vtable, and for each sub-model in the data sets it up and stores running totals of
+// their part counts and group counts.
 /*TARGET 00123ac0*/
 void kn__ModelMulti__ctor(Obj* o) asm("kn__ModelMulti__ctor");
 void kn__ModelMulti__ctor(Obj* o)
@@ -341,6 +344,7 @@ void kn__ModelMulti__calc(void* a, s32 b) {
 
 // 00124140 (was src/anon/auto80_199_queue.cpp)
 namespace n00124140 {
+// Returns the total group count of all sub-models of the multi-part model.
 /*TARGET 00124140*/
 u32 kn__ModelMulti__getGroupNum(KnModelMulti* a0) asm("_Z27kn__ModelMulti__getGroupNumPh");
 u32 kn__ModelMulti__getGroupNum(KnModelMulti* a0) {
@@ -788,6 +792,8 @@ typedef struct Hdr00124c48 { u32 x0; u32 x4; s32 off; s32 cnt; } Hdr00124c48;
 typedef struct Item00124c48 { u32 a, b, c, d; } Item00124c48;
 typedef struct Ent00124c48 { s32 id; s32 n; u32 x8, xc; } Ent00124c48;
 typedef struct Obj00124c48 { u32 x0; Hdr00124c48* h; } Obj00124c48;
+// Finds the motion entry with id `id` in the object's motion table (entries end with id
+// -1). Returns it or null.
 /*TARGET 00124c48*/
 Ent00124c48* motion_find_entry_by_id(Obj00124c48* o, s32 id) asm("motion_find_entry_by_id");
 Ent00124c48* motion_find_entry_by_id(Obj00124c48* o, s32 id) {

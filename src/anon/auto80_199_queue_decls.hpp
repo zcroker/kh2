@@ -2842,7 +2842,7 @@ extern u32 region_language;
 
 extern u8 D_00372858;
 
-extern u8 D_00372868;
+extern u8 str_menu_path_fmt;
 
 struct Vtbl00254f08 {
     u32 pad0[5];

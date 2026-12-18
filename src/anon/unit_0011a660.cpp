@@ -68,6 +68,8 @@ namespace n0011a700 {
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
+// Base destructor of the Chicken Little ally personality: ends its lock-on (slot 12) if
+// any, then runs the FriendPersonality base destructor.
 u32 kn__ChickenLittle__dtor_base(u32 a0) asm("_Z28kn__ChickenLittle__dtor_basej");
 u32 kn__ChickenLittle__dtor_base(u32 a0) {
     u32 r4 = a0, r2, r14, r15, r16;
@@ -93,6 +95,8 @@ namespace n0011a750 {
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
 extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
+// Destructor of the Chicken Little ally personality: ends its lock-on (slot 12) if any,
+// then runs the FriendPersonality base destructor.
 u32 kn__ChickenLittle__dtor(u32 a0) asm("_Z23kn__ChickenLittle__dtorj");
 u32 kn__ChickenLittle__dtor(u32 a0) {
     u32 r4 = a0, r2, r14, r15, r16;

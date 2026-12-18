@@ -372,6 +372,8 @@ struct CnsRec {
     u16 field_6;    // 0x6
 };
 typedef char check_CnsRec_field_6[(offsetof(CnsRec, field_6) == 0x6) ? 1 : -1];
+// Wrapper for getting a constraint position: for constraint type 5 it passes the
+// record's own index, otherwise -1, along with the target record to the main getCnsPos.
 /*TARGET 00129008*/
 u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, CnsRec* a2, u32 a3, u32 a4, u32 a5) asm("_Z33kn__MotionPrototype0__getCnsPos_2jjPhjjj");
 u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, CnsRec* a2, u32 a3, u32 a4, u32 a5) {

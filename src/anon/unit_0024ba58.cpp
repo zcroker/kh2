@@ -141,6 +141,8 @@ extern u32 hbte_sel asm("hbte_sel");
 extern void* hbte_layout asm("hbte_layout");
 extern void* D_0035edb4 asm("D_0035edb4");
 extern void* hbte_item_info_layout asm("hbte_item_info_layout");
+// HBTE pause menu control: runs the top or select page by mode; when closing, waits
+// until all its parts are gone, then leaves the pause menu and returns 1.
 /*TARGET 0024bd90*/
 s32 Tz__HBTE__Control(void) asm("Tz__HBTE__Control");
 s32 Tz__HBTE__Control(void)
@@ -519,6 +521,9 @@ u32 func_0023aa18(u8*) asm("func_0023aa18");
 u32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void hbte_mark_current_seen(void) asm("hbte_mark_current_seen");
+// HBTE pause menu "new" marks: for each top menu entry whose bit is set in the new-item
+// mask, creates a mark sprite (sequence 38) attached to the entry, then marks the
+// current page as seen. Skipped if already made or nothing is new.
 /*TARGET 0024c6a0*/
 void Tz__HBTE__CreateNewMark(void) asm("Tz__HBTE__CreateNewMark");
 void Tz__HBTE__CreateNewMark(void)

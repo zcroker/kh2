@@ -296,6 +296,8 @@ void push_1d2(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OB
 void chg_1d2(Obj1d2*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 extern Cfg1d2* ys_pref_player asm("ys_pref_player");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Ariel dolphin ride control: moves toward the nearest path point and, when the timer
+// ends, aims at the target, plays motion 153 and changes to action 29.
 void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) asm("YS__ACTION_LM_DOLPHIN__control");
 void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) {
     Cfg1d2* cfg = ys_pref_player;

@@ -217,6 +217,9 @@ u32 func_0028ddd8(u32) asm("func_0028ddd8");
 void func_001395f8(u8*) asm("func_001395f8");
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_002b4388(u32, Opt28*, s32) asm("func_002b4388");
+// Sets up the TTPT option select list: sets up the two options with their layout text,
+// offsets, alignment and font, selects the one marked as default and shows its help
+// text.
 /*TARGET 0024d348*/
 void Tz__TTPT__SetupSel(void) asm("Tz__TTPT__SetupSel");
 void Tz__TTPT__SetupSel(void)
@@ -904,6 +907,9 @@ u32 func_0023aa18(u8*) asm("func_0023aa18");
 u32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 void ttpt_mark_current_seen(void) asm("ttpt_mark_current_seen");
+// TTPT pause menu "new" marks: for each top menu entry whose bit is set in the new-item
+// mask, creates a mark sprite (sequence 38) attached to the entry, then marks the
+// current page as seen. Skipped if already made or nothing is new.
 /*TARGET 0024e3a8*/
 void Tz__TTPT__CreateNewMark(void) asm("Tz__TTPT__CreateNewMark");
 void Tz__TTPT__CreateNewMark(void)

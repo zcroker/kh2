@@ -991,7 +991,7 @@ extern char* mcard_sys_icon_name asm("mcard_sys_icon_name");
 extern char* mcard_icon_name asm("mcard_icon_name");
 extern Cfg84 D_0035ec30 asm("D_0035ec30");
 extern Cfg84 D_0032df74 asm("D_0032df74");
-extern u8 D_003716c0[] asm("D_003716c0");
+extern u8 str_ps2d[] asm("str_ps2d");
 extern u8 D_003716f8[] asm("D_003716f8");
 extern u8 D_00371738[] asm("D_00371738");
 extern u8 D_00371768[] asm("D_00371768");
@@ -1002,12 +1002,15 @@ void Tz__MCard__MakeTitle(u8*, s32) asm("Tz__MCard__MakeTitle");
 s32 Tz__MCard__GetSystemMode(void) asm("Tz__MCard__GetSystemMode");
 // get_global_36eb68
 void strcpy(char*, const char*) asm("strcpy");
+// Builds the memory card icon.sys header for save slot `n` (into the save buffer if `p`
+// is null): background colours, lights, title, and the icon file names (system or
+// normal).
 /*TARGET 00240450*/
 void Tz__MCard__MakeIconsys(McIconSys* p, s32 n) asm("Tz__MCard__MakeIconsys");
 void Tz__MCard__MakeIconsys(McIconSys* p, s32 n) {
     if (!p) p = (McIconSys*)mcard_save_buf;
     memset(p, 0, sizeof(McIconSys));
-    memcpy(p->magic, D_003716c0, 4);
+    memcpy(p->magic, str_ps2d, 4);
     p->title_line_offset = 32;
     p->bg_alpha = 96;
     memcpy(p->bg_color, D_003716f8, 64);
@@ -1746,6 +1749,8 @@ s32 func_002416c8(void) { return mcard_save_buf; }
 
 // 002416d8 (was src/anon/auto80_199_queue.cpp)
 namespace n002416d8 {
+// Returns the size of a memory card file: 964 for type 0 (icon.sys), 0x8a58 for type 1
+// (icon), else 0x10fc0 for a save, or 1024 in system file modes.
 /*TARGET 002416d8*/
 u32 mcard_data_size(u32 a0) asm("_Z15mcard_data_sizej");
 u32 mcard_data_size(u32 a0) {
@@ -1800,6 +1805,8 @@ struct T2417a0 { u8 pad[2]; s16 lim; u8 pad4; s8 b5; };
 union G2417a0 { T2417a0* p; u32 u; };
 extern G2417a0 m_card_info asm("m_card_info");
 s32 mcard_calc_file_size(s32) asm("mcard_calc_file_size");
+// When the memory card has too little space for a save (normal or system), marks each of
+// the 99 slot entries without a status as "full" (64).
 /*TARGET 002417a0*/
 void Tz__MCard__SetSizeFullInfo() asm("Tz__MCard__SetSizeFullInfo");
 void Tz__MCard__SetSizeFullInfo()
@@ -2001,6 +2008,8 @@ s32 strcmp(const char*, const char*) asm("strcmp");
 // strcmp
 void Tz__MCard__GetFname(char*, s32, s32) asm("Tz__MCard__GetFname");
 s32 W283_GetFileTableMax(s32, s32) asm("_ZN2YI5MCARD15GetFileTableMaxEii");
+// Returns 1 if the memory card already has a complete system save folder: the system
+// file (1024 bytes), icon.sys (964) and the icon (0x8a58).
 /*TARGET 00241a88*/
 s32 Tz__MCard__CheckSystem(u8 a) asm("Tz__MCard__CheckSystem");
 s32 Tz__MCard__CheckSystem(u8 a) {

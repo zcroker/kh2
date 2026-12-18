@@ -2462,8 +2462,8 @@ void init_dwarf_reg_size_table(void);  // 0x003191f8: definition moved into src/
 // ---- 002fac40
 f32 scalbnf(f32, s32);  // float_round_abs
 f32 floorf(f32);
-extern const s32 D_003776e0[];
-extern const f32 D_003776f0[];
+extern const s32 k_rem_pio2f_init_jk[];
+extern const f32 k_rem_pio2f_PIo2[];
 static const f32 zero_krp = 0.0f, one_krp = 1.0f, two8 = 2.5600000000e+02f, twon8 = 3.9062500000e-03f;
 // fdlibm/newlib __kernel_rem_pio2f (scalbnf is scalbnf, floorf is floorf).
 s32 __kernel_rem_pio2f(f32 *x, f32 *y, s32 e0, s32 nx, s32 prec, const s32 *ipio2);  // 0x002fac40: definition moved into src/newlib/libm/kf_rem_pio2.c
@@ -2472,15 +2472,15 @@ s32 __kernel_rem_pio2f(f32 *x, f32 *y, s32 e0, s32 nx, s32 prec, const s32 *ipio
 f32 __ieee754_sqrtf(f32 x);
 f32 fabsf(f32 x);  // fabsf
 f32 scalbnf(f32 x, s32 n);  // float_round_abs
-extern const f32 D_003771b0[];
-extern const f32 D_003771b8[];
-extern const f32 D_003771c0[];
+extern const f32 k_powf_bp[];
+extern const f32 k_powf_dp_h[];
+extern const f32 k_powf_dp_l[];
 typedef union { f32 value; u32 word; } FloatShapePw;
 #define GET_FLOAT_WORD_PW(i, d) do { FloatShapePw gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD_PW(d, i) do { FloatShapePw sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
-#define bp D_003771b0
-#define dp_h D_003771b8
-#define dp_l D_003771c0
+#define bp k_powf_bp
+#define dp_h k_powf_dp_h
+#define dp_l k_powf_dp_l
 static const f32
 zero_pw =  0.0,
 one_pw  =  1.0,
@@ -2575,9 +2575,9 @@ extern s32 D_01c60540;
 extern s64 D_01c60548;
 extern s64 D_01c60550;
 extern s32 D_01c60558;
-extern const char D_0036c878[];
-extern const char D_0036c880[];
-extern const char D_0036c888[];
+extern const char str_areadata_chunk_map[];
+extern const char str_areadata_chunk_btl[];
+extern const char str_areadata_chunk_evt[];
 extern u8 D_0034f250[];
 extern u8 D_0034fa78[];
 void YS__UNIT__ClearPlayer(void);
@@ -2654,12 +2654,12 @@ void dk__WM_LANDING__update(u8* p);  // 0x002c3e58: definition moved into src/an
 typedef union { f32 value; u32 word; } FloatShapeEx;
 #define GET_FLOAT_WORD_EX(i, d) do { FloatShapeEx gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD_EX(d, i) do { FloatShapeEx sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
-extern const f32 D_003770c8[];
-extern const f32 D_003770d8[];
-extern const f32 D_003770e0[];
-#define halF_ex D_003770c8
-#define ln2HI_ex D_003770d8
-#define ln2LO_ex D_003770e0
+extern const f32 k_expf_halF[];
+extern const f32 k_expf_ln2HI[];
+extern const f32 k_expf_ln2LO[];
+#define halF_ex k_expf_halF
+#define ln2HI_ex k_expf_ln2HI
+#define ln2LO_ex k_expf_ln2LO
 static const f32
 one_ex = 1.0,
 huge_ex = 1.0e+30,
@@ -2724,10 +2724,10 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
 typedef union { f32 value; u32 word; } FloatShapeAt;
 #define GET_FLOAT_WORD_AT(i, d) do { FloatShapeAt gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 f32 fabsf(f32 x);  // fabsf
-extern const f32 D_00376ed8[];
-extern const f32 D_00376ee8[];
-#define atanhi_at D_00376ed8
-#define atanlo_at D_00376ee8
+extern const f32 k_atanf_atanhi[];
+extern const f32 k_atanf_atanlo[];
+#define atanhi_at k_atanf_atanhi
+#define atanlo_at k_atanf_atanlo
 static const f32 atanhi3_at = 1.5707962513e+00, atanlo3_at = 7.5497894159e-08;
 static const f32 aT_at[] = {
   3.3333334327e-01,

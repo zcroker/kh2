@@ -570,6 +570,8 @@ u32 sa__MUSICAL_CLEAR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00321de8 (was src/anon/auto80_199_queue.cpp)
 namespace n00321de8 {
+// Destructor of the Atlantica musical gauge 4: destroys its 3 sprites and resets to the
+// base vtable.
 /*TARGET 00321de8*/
 void sa__MUSICAL_GAUGE4__dtor(u32 self) asm("_Z24sa__MUSICAL_GAUGE4__dtorj");
 void sa__MUSICAL_GAUGE4__dtor(u32 self) {
@@ -626,6 +628,8 @@ void sa__MUSICAL_GAUGE4__dtor_delete(u32 self) {
 
 // 00321ef8 (was src/anon/auto80_199_queue.cpp)
 namespace n00321ef8 {
+// Destructor of the Atlantica musical gauge 3: destroys its 3 sprites and resets to the
+// base vtable.
 /*TARGET 00321ef8*/
 void sa__MUSICAL_GAUGE3__dtor(u32 self) asm("_Z24sa__MUSICAL_GAUGE3__dtorj");
 void sa__MUSICAL_GAUGE3__dtor(u32 self) {
@@ -682,6 +686,8 @@ void sa__MUSICAL_GAUGE3__dtor_delete(u32 self) {
 
 // 00322008 (was src/anon/auto80_199_queue.cpp)
 namespace n00322008 {
+// Destructor of Atlantica musical score 1: destroys its 6 sprites and resets to the base
+// vtable.
 /*TARGET 00322008*/
 void sa__MUSICAL_SCORE1__dtor(u32 self) asm("_Z24sa__MUSICAL_SCORE1__dtorj");
 void sa__MUSICAL_SCORE1__dtor(u32 self) {
@@ -769,6 +775,8 @@ void sa__MUSICAL_SCORE__dtor_delete(u32 self) {
 
 // 003221b0 (was src/anon/auto80_199_queue.cpp)
 namespace n003221b0 {
+// Destructor of the Atlantica musical score: destroys its 7 sprites and resets to the
+// base vtable.
 /*TARGET 003221b0*/
 void sa__MUSICAL_SCORE__dtor(u32 self) asm("_Z23sa__MUSICAL_SCORE__dtorj");
 void sa__MUSICAL_SCORE__dtor(u32 self) {
@@ -1301,6 +1309,8 @@ void sa__COUNTDOWN__dtor(u32 self) {
 
 // 00322a10 (was src/anon/auto80_199_queue.cpp)
 namespace n00322a10 {
+// Deleting destructor of the countdown display: destroys its image and sequence and
+// frees the object.
 /*TARGET 00322a10*/
 void sa__COUNTDOWN__dtor_delete(u32 self) asm("_Z26sa__COUNTDOWN__dtor_deletej");
 void sa__COUNTDOWN__dtor_delete(u32 self) {
@@ -1327,6 +1337,8 @@ void sa__COUNTDOWN__dtor_delete(u32 self) {
 
 // 00322a98 (was src/anon/auto80_199_queue.cpp)
 namespace n00322a98 {
+// Destructor of the round number display: destroys its 3 sprites and resets to the base
+// vtable.
 /*TARGET 00322a98*/
 void sa__ROUND_NUMBER__dtor(u32 self) asm("_Z22sa__ROUND_NUMBER__dtorj");
 void sa__ROUND_NUMBER__dtor(u32 self) {

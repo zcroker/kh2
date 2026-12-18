@@ -92,6 +92,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Clears a command: sets its id to 0, clears its target queue and its low five flags.
 void YS__COMMAND__clear(u32 cmd) {
     ((YsCommand17b*)cmd)->id = 0;
 

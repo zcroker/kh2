@@ -930,6 +930,8 @@ void dk__INFORMATION__clearSlots(void) {
 // 0014fbf8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014fbf8 {
 extern u8 D_0034a458 asm("D_0034a458");
+// Adds up a column of the info table: sums `table_row` 16-bit values in column
+// `table_col` of the 3-column table D_0034a458. Returns the total.
 /*TARGET 0014fbf8*/
 u32 sum_table_shorts(u32 a0) asm("_Z16sum_table_shortsj");
 u32 sum_table_shorts(u32 infoBase) {  // sum_table_shorts
@@ -1003,6 +1005,8 @@ static inline void w2381_spring(W2381V4& cur, const W2381V4& goal, const W2381V4
     cur = vec_spring_damper_step(cur, goal, vel, dt, k, d, r);
 }
 void w2381_ctarget(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21dk__INFO_BASE__updatejjjj");
+// Info window number spring: moves the displayed value toward the summed table total
+// with a spring step and stores the new value as both current and target.
 /*TARGET 0014fcd8*/
 void w2381_ctarget(u32 a0, u32, u32, u32) asm("_Z21dk__INFO_BASE__updatejjjj");
 void w2381_ctarget(u32 a0, u32, u32, u32)
@@ -1453,6 +1457,9 @@ void dk__Sprite__create(S1507b8 *, s32, u32, u32, s32, s32) asm("dk__Sprite__cre
 u32 func_0023aa78(u8 *) asm("func_0023aa78");
 void dk__INFO_BASE__create(O1507b8 *, s32, u32, s32, s32, s32) asm("dk__INFO_BASE__create");
 void dk__INFORMATION_WINDOW__init(O1507b8 *, s32) asm("dk__INFORMATION_WINDOW__init");
+// Creates the information window: builds its message sprite and second sprite on layer
+// 8000, sets their roles, creates the info base with its text, and initialises the
+// window with `v`.
 /*TARGET 001507b8*/
 void dk__INFORMATION_WINDOW__create(O1507b8 *o, s32 v) asm("dk__INFORMATION_WINDOW__create");
 void dk__INFORMATION_WINDOW__create(O1507b8 *o, s32 v)
@@ -2365,6 +2372,8 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510(void*) asm("func_00139510");
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(void*, s32) asm("dk_sprite_set_parent");
+// Removes the mission gauge right away: hides the gauge and its sub sprite, and for each
+// of the 5 elements turns off their linked kill flags, unparents them and hides them.
 /*TARGET 00151c70*/
 void dk__MISSION_GAUGE__forceLeave(Own* p) asm("dk__MISSION_GAUGE__forceLeave");
 void dk__MISSION_GAUGE__forceLeave(Own* p)
@@ -3025,6 +3034,8 @@ struct W1631Disp {
     W1631Queue<4> q1;   // 0x25ac
     W1631Queue<4> q2;   // 0x2f20
 };
+// Level-up info update: for each of the three queues (16, 4 and 4 entries) that is ready
+// and not empty, creates the next queued level-up message, then updates the queue.
 /*TARGET 00152bd8*/
 void dk__LEVELUP_INFO__update(W1631Disp* self) asm("dk__LEVELUP_INFO__update");
 void dk__LEVELUP_INFO__update(W1631Disp* self) {

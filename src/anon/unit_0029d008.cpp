@@ -1055,6 +1055,8 @@ s32 dpcmp(double, double) asm("dpcmp");
 void func_0023e8d8(u32, s32, f32) asm("func_0023e8d8");
 extern s16* jm_dic_work asm("jm_dic_work");
 extern u32 D_0035f5bc asm("D_0035f5bc");
+// Journal character page: turns the 3D model 2 degrees left or right (by `dir`), clamped
+// to +/-16 degrees for some characters and wrapped at 360.
 /*TARGET 0029e808*/
 void Tz__JmDic__ZoomYrot(s32 dir) asm("Tz__JmDic__ZoomYrot");
 void Tz__JmDic__ZoomYrot(s32 dir) {

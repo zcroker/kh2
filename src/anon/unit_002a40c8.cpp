@@ -226,6 +226,8 @@ struct Mgr51 {
 extern Mgr51* jm_treasure_list asm("jm_treasure_list");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00139510__82352(void*) asm("func_00139510");
+// Journal treasure page leave: hides the frame, the 9x8 treasure icons, the other frames
+// and the 9 world labels.
 /*TARGET 002a41f0*/
 void Tz__JmTreasure__LeaveList(void) asm("Tz__JmTreasure__LeaveList");
 void Tz__JmTreasure__LeaveList(void)
@@ -353,6 +355,8 @@ extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 jiminy_item_image asm("jiminy_item_image");
 extern u32 jiminy_item_seq asm("jiminy_item_seq");
 extern u32 jiminy_layout asm("jiminy_layout");
+// Journal treasure page: creates the cursor sprite at the selected treasure's position
+// and, when that world has no treasures yet, switches it to sequence 66.
 /*TARGET 002a4470*/
 void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
 void Tz__JmTreasure__CreateCursor(void) {
@@ -533,6 +537,8 @@ s32 Tz__JmTreasure__GetCurXMax(s32 i) {
 namespace n002a4ad8 {
 extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 s32 Tz__JmTreasure__Cur2WorldId(u8*) asm("Tz__JmTreasure__Cur2WorldId");
+// Journal treasure page: turns cursor index `a` (the current cursor when < 0) into the
+// position within its world's list, by subtracting the rows of the worlds before it.
 /*TARGET 002a4ad8*/
 s32 func_002a4ad8(s32 a) asm("func_002a4ad8");
 s32 func_002a4ad8(s32 a)

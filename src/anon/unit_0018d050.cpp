@@ -272,6 +272,9 @@ void YS__ATTACK_CHECK__Exec(void) asm("YS__ATTACK_CHECK__Exec");
 void YS__ATTACK_OBJ__Exec(void) asm("YS__ATTACK_OBJ__Exec");
 void YS__ATTACK_WORK_MANAGER__check(W1578Cont*) asm("YS__ATTACK_WORK_MANAGER__check");
 extern W1578Obj* ys_attack_list asm("ys_attack_list");
+// Attack system task: runs hit marks, attack checks and attack objects, then deletes
+// finished attacks (flag 0x800) and updates the rest with a shared context, which the
+// work manager checks.
 void YS__ATTACK__ExecTask(void) asm("YS__ATTACK__ExecTask");
 void YS__ATTACK__ExecTask(void) {
     YS__HITMARK__Exec();
@@ -378,6 +381,9 @@ static inline void vu0_normalize_f1(Q16& v) {
                  "vmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(&v) : "$8", "$f1", "memory");
 }
+// Returns in `out` the push direction of attack `o` on object `a`: the flat direction
+// from the attacker to the object, or the object's reversed facing when there is no
+// attacker.
 Q16* YS__ATTACK__get_dir(Q16* out, YsAttack* o, void* a) asm("YS__ATTACK__get_dir");
 Q16* YS__ATTACK__get_dir(Q16* out, YsAttack* o, void* a) {
     if (o->attacker != 0) {
@@ -432,6 +438,9 @@ YsAtkDamage* YS__DAMAGE__Alloc(void*, void*, void*) asm("YS__DAMAGE__Alloc");
 void YS__STDOBJ__call_se(void*, s32) asm("YS__STDOBJ__call_se");
 s32 func_001de2e0(u32*, u64) asm("func_001de2e0");
 void YS__BTLOBJ__bind_hitmark(void*, u32*, s32) asm("YS__BTLOBJ__bind_hitmark");
+// Forces attack `o` to hit battle object `act` with hit info `info`: creates the damage
+// record, flags the attacker and the attack, and unless the hit was blocked plays the
+// hit sound and the hit mark effect. Returns the damage record.
 YsAtkDamage* YS__ATTACK__force_strike(YsAttack* o, YsAtkBtlObj* act, YsAtkInfo* info) asm("YS__ATTACK__force_strike");
 YsAtkDamage* YS__ATTACK__force_strike(YsAttack* o, YsAtkBtlObj* act, YsAtkInfo* info) {
     YsAtkDamage* r = YS__DAMAGE__Alloc(o, info, act);
@@ -1180,6 +1189,9 @@ Res* YS__ATTACK__force_strike(Q*, Tgt*, s32, s32) asm("YS__ATTACK__force_strike"
 Res* YS__ATTACK__strike(Q*, Tgt*, s32, s32) asm("YS__ATTACK__strike");
 void YS__DAMAGE__Free(Res*) asm("YS__DAMAGE__Free");
 void func_0018f028(Q*) asm("func_0018f028");
+// Makes a one-off attack (attack id `a` of object `b`) hit target `t`, forced when
+// `flag` is set. Sends the damage with position `v` to the target and returns 1 if the
+// hit was not guarded.
 s32 YS__ATTACK__Strike(s32 a, s32 b, Tgt* t, QWord* v, u8 flag) asm("YS__ATTACK__Strike");
 s32 YS__ATTACK__Strike(s32 a, s32 b, Tgt* t, QWord* v, u8 flag)
 {

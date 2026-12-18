@@ -261,6 +261,9 @@ void bar_release(Rel168eHdr* h) {
 
 // 00168f18 (was src/anon/auto80_199_queue.cpp)
 namespace n00168f18 {
+// Game system start-up: inits files, pads and the data buffer, then loads object
+// entries, progress, battle, VM, world points, sound info, local sets, mission table,
+// fonts, messages and jigsaw data.
 /*TARGET 00168f18*/
 u32 func_00168f18() asm("_Z13func_00168f18v");
 u32 func_00168f18() {

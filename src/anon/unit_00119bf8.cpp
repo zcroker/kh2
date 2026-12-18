@@ -149,6 +149,9 @@ static inline __attribute__((always_inline)) u8 valid(u32* t) {
     if (func_00190140(t)) ok = *t != 0;
     return ok;
 }
+// Genie potion command. With `t0` set it checks: clears `*a3` and targets the player if
+// the player's HP is at or below 25%; returns 1 only if a target is set. Otherwise it
+// uses item command 1 on the player and returns 1.
 u32 kn__Genie__potion(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0) asm("kn__Genie__potion");
 u32 kn__Genie__potion(u32* a0, u32 a1, u32* a2, u32* a3, u8 t0) {
     if (t0) {

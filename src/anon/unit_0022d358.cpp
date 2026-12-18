@@ -179,6 +179,7 @@ void func_0022d598(u32 evCmd, u32 a1) {
 
 // 0022d618 (was src/anon/auto80_199_queue.cpp)
 namespace n0022d618 {
+// Event command: shows (arg 7 set) or hides map background group arg 6.
 /*TARGET 0022d618*/
 void sa__EVENT__set_bin_bg_grupe(u32 evCmd) asm("_Z27sa__EVENT__set_bin_bg_grupej");
 void sa__EVENT__set_bin_bg_grupe(u32 evCmd) {
@@ -697,6 +698,8 @@ s32 event_effect_is_alive(u8* p) {
 namespace n0022e110 {
 u32 ryj__PAX__each_group(...) asm("ryj__PAX__each_group");
 u32 func_001de568(...) asm("func_001de568");
+// Returns 1 if the event entry's pax effect is active and still has a running group;
+// otherwise 0.
 /*TARGET 0022e110*/
 u32 func_0022e110(u8* a0) asm("_Z13func_0022e110Ph");
 u32 func_0022e110(u8* a0) {
@@ -855,6 +858,7 @@ void sa__EVENT__set_effect_wk(UA_0022e368* a0) {
 
 // 0022e3e8 (was src/anon/auto80_199_queue.cpp)
 namespace n0022e3e8 {
+// Event command: shows (arg a set) or hides the shadow of event entry arg 8.
 /*TARGET 0022e3e8*/
 void sa__EVENT__set_kage_seq(u32 evCmd) asm("_Z23sa__EVENT__set_kage_seqj");
 void sa__EVENT__set_kage_seq(u32 evCmd) {
@@ -949,6 +953,8 @@ void sa__EVENT__set_mirror_seq(Rot* r) {
 
 // 0022e5f8 (was src/anon/auto80_199_queue.cpp)
 namespace n0022e5f8 {
+// Event command: starts a fade on event entry arg 6 with the three values read from the
+// command.
 /*TARGET 0022e5f8*/
 void func_0022e5f8(u32 evCmd) asm("_Z13func_0022e5f8j");
 void func_0022e5f8(u32 evCmd) {
@@ -1305,6 +1311,9 @@ void obj_set_lerp_params(W22e*, f32, f32, f32) asm("obj_set_lerp_params");
 // obj_set_lerp_params
 void func_0022ed70(void) asm("func_0022ed70");
 void sa__EVENT__shadowAlphaTaskFinalizer(void) asm("sa__EVENT__shadowAlphaTaskFinalizer");
+// Event command: changes an event entry's shadow alpha: in jump mode sets it at once,
+// otherwise starts a task that blends it from the start to the end value over the given
+// time.
 /*TARGET 0022ee30*/
 void sa__EVENT__set_shadow_alpha_seq(A22e* a) asm("sa__EVENT__set_shadow_alpha_seq");
 void sa__EVENT__set_shadow_alpha_seq(A22e* a) {

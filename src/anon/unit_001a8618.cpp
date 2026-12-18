@@ -104,6 +104,9 @@ u8* YS__TREASURE__TABLE__Get(u8, u8, u32) asm("YS__TREASURE__TABLE__Get");
 s32 YS__TREASURE__TABLE__IsTaken(u8*) asm("YS__TREASURE__TABLE__IsTaken");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void YS__TREASURE_BOX__set_opened(u8*) asm("YS__TREASURE_BOX__set_opened");
+// Treasure chest set-up: finds its treasure table entry for the current area and its
+// index; plays the closed motion (151), or the open motion (152) and marks it opened if
+// already taken.
 void YS__TREASURE_BOX___OVR_initialize(u8* o) asm("YS__TREASURE_BOX___OVR_initialize");
 void YS__TREASURE_BOX___OVR_initialize(u8* o) {
     YS__STDOBJ___OVR_initialize(o);
@@ -216,6 +219,9 @@ extern G1a8 D_01c6cc10 asm("D_01c6cc10");
 extern u8 area_current[] asm("area_current");
 s32 YS__MEMBER__TABLE__InitArea(E1a8*, u8, u8) asm("YS__MEMBER__TABLE__InitArea");
 void YS__CACHE_BUFF__SetPlayerBlockSize(s32, s32) asm("YS__CACHE_BUFF__SetPlayerBlockSize");
+// Member table area set-up: clears the 18 member slots, then for each table entry
+// matching the current world and area copies its member ids and player block sizes, and
+// sets the cache's player block size.
 void YS__MEMBER__TABLE__InitArea_2(void) asm("YS__MEMBER__TABLE__InitArea_2");
 void YS__MEMBER__TABLE__InitArea_2(void) {
     u8* p = area_current;

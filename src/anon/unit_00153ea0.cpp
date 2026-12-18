@@ -395,6 +395,8 @@ void func_00154408(u32 face, u32 a1) {
 // 154450
 namespace src0 {
 struct GaugeVtbl { u32 f_0; u32 f_4; };
+// Sets the enemy HP gauge to `hpArg` of `maxHp` (all HP values the same), starts it,
+// plays the cure fill and calls its refresh slot. Returns the gauge.
 u32 dk__GAUGE_ENEMY__setHP(u32 a0, u32 a1, u32 a2) asm("dk__GAUGE_ENEMY__setHP");
 u32 dk__GAUGE_ENEMY__setHP(u32 gaugeEnemy, u32 hpArg, u32 maxHp) {
     ((DkGaugeEnemy*)gaugeEnemy)->max_hp = maxHp;
@@ -765,6 +767,8 @@ s32 dk__GAUGE_ENEMY__getDispBarIndex(void*) asm("dk__GAUGE_ENEMY__getDispBarInde
 
 // 154c10
 namespace src16 {
+// Enemy HP gauge damage: sets HP to `n` (not below 0), remembers the previous value for
+// the drain animation, flashes the gauge and sets each HP bar to full or empty frame.
 void dk__GAUGE_ENEMY__damage(u8* p, s32 n) asm("dk__GAUGE_ENEMY__damage");
 void dk__GAUGE_ENEMY__damage(u8* p, s32 n) {
     s32 i = 0;
@@ -1606,6 +1610,8 @@ L_end:
 
 // 155e30
 namespace src10 {
+// Returns the Drive gauge counter for the player's current drive form: form 2 and form 3
+// use their own tables, others the default table, indexed by the current drive level.
 s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p) asm("dk__GAUGE_PLAYER__getDriveCounter");
 s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p) {
     DkGaugeOwner* o = ((DkGaugePlayer*)p)->owner;
@@ -1652,6 +1658,8 @@ s32 YS__SHEET__is_mpdrive(void*) asm("YS__SHEET__is_mpdrive");
 
 // 155f40
 namespace src32 {
+// Returns the looping sequence number for the Drive gauge: 0x13 for form 4, 0x33 for
+// form 2, 0x8d for form 3, 0x1a when the player is in MP drive (forms 0/1), else 0x17.
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8* p) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8* p) {
     DkGaugeOwner* q = ((DkGaugePlayer*)p)->owner;
@@ -1763,6 +1771,9 @@ namespace src33 {
 
 // 1560a8
 namespace src33 {
+// Works out the Drive form time bar fill: splits the max drive time into `drive_bars`
+// equal bars and returns the index of the current bar; `outA` gets the fill within it
+// and `outB` the size of one bar.
 u8 gauge_player_calc_drive_bar_fill(u8* o, s32* outA, s32* outB) asm("gauge_player_calc_drive_bar_fill");
 u8 gauge_player_calc_drive_bar_fill(u8* o, s32* outA, s32* outB) {
     YsSheet* x = DKG_SHEET(((DkGaugePlayer*)o)->owner);
@@ -1885,6 +1896,8 @@ L_after_56030:
 
 // 1564b0
 namespace src0 {
+// Creates the player gauge overlay sprite (layer 7005, sequence 27), parents it to the
+// gauge frame, then hides it. Returns the hide result.
 u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) asm("gauge_player_create_overlay_sprite");
 u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 sprite = a0 + 1324;
@@ -2464,6 +2477,9 @@ void func_00138c10(void*, s32) asm("func_00138c10");
 
 // 1571c0
 namespace src40 {
+// Summon start on the player gauge: starts the summon face task, and unless the gauge is
+// in mode 4 creates the summon icon sprite (sequence 130) under the gauge frame and
+// switches the Drive gauge to its loop and panel sequences.
 void dk__GAUGE_PLAYER__summonStart(u8* p) asm("dk__GAUGE_PLAYER__summonStart");
 void dk__GAUGE_PLAYER__summonStart(u8* p) {
     func_00102c18(1, 0x19258, gauge_player_summon_face_task)->f4 = p;

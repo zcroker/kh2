@@ -142,6 +142,9 @@ u32 cmequip_set_accessory(s32, u32) asm("cmequip_set_accessory");
 u32 cmequip_set_item(s32, u32) asm("cmequip_set_item");
 s32 func_00257070(s32) asm("func_00257070");
 void Tz__PartyInfo__Reload(u32, s32) asm("Tz__PartyInfo__Reload");
+// Equipment page: equips item `a0` in the selected row (weapon, form keyblade, armor,
+// accessory or item slot, by row type) unless it is already there, and reloads the party
+// info on success.
 /*TARGET 0026ab18*/
 void cmequip_equip_selected(u32 a0) asm("cmequip_equip_selected");
 void cmequip_equip_selected(u32 a0) {
