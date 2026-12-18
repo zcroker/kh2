@@ -49,7 +49,7 @@ struct ActPoJump {
     u8 field_31;            // 0x31
     u8 pad_0x32[0x2];
     s32 dir;                // 0x34, multiplies the per-direction x step in TIGGER/ROO control
-    s32 field_38;           // 0x38, set to 1 once the player is near (TIGGER/ROO control)
+    s32 player_near;           // 0x38, set to 1 once the player is near (TIGGER/ROO control)
     u8 pad_0x3c[0xc];
     u32 gim_obj;            // 0x48, Ti::MGJumpGimObj landed on (0 when none)
     u8 pad_0x4c[0x8];
@@ -61,7 +61,7 @@ MJ_CHECK(ActPoJump, field_24, 0x24);
 MJ_CHECK(ActPoJump, field_28, 0x28);
 MJ_CHECK(ActPoJump, field_30, 0x30);
 MJ_CHECK(ActPoJump, dir, 0x34);
-MJ_CHECK(ActPoJump, field_38, 0x38);
+MJ_CHECK(ActPoJump, player_near, 0x38);
 MJ_CHECK(ActPoJump, gim_obj, 0x48);
 MJ_CHECK(ActPoJump, field_54, 0x54);
 

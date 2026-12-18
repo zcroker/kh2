@@ -173,7 +173,7 @@ void dk__Motion__calc(u8* p) {
     DkMotion1614* m = (DkMotion1614*)p;
     DkMotionOwner1614* o = (DkMotionOwner1614*)m->owner;
     u32 t = (u32)m->anim;
-    u32 h = o->field_1c0;
+    u32 h = o->model;
     if (t) kn__ModelObj__calcWithMatrix(h, o->field_200, t, 0, 0, 0, m->time);
     else kn__ModelObj__calc(h, o->field_200);
 }

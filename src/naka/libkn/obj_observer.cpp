@@ -93,26 +93,26 @@ void ObjObserver::update() {
     entryNum = n;
 }
 
-void ObjObserver::addEntry(u32 v) {
-    removeEntry(v);
+void ObjObserver::addEntry(u32 obj) {
+    removeEntry(obj);
     s32 n = entryNum;
     if (n == 32) {
         update();
         if (entryNum == n) removeEntry(array[0]);
     }
-    array[entryNum++] = v;
+    array[entryNum++] = obj;
 }
 
-void ObjObserver::removeEntry(u32 v) {
-    replaceEntry(v, 0);
+void ObjObserver::removeEntry(u32 obj) {
+    replaceEntry(obj, 0);
     update();
 }
 
 s32 ObjObserver::getEntryNum() { return entryNum; }
 
-s32 ObjObserver::getIndex(u32 v) {
+s32 ObjObserver::getIndex(u32 obj) {
     for (s32 i = 0; i < entryNum; i++) {
-        if (array[i] == v) return i;
+        if (array[i] == obj) return i;
     }
     return -1;
 }

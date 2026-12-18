@@ -179,7 +179,7 @@ void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) {
     W1545V4 t;
     asm volatile(W1545_VSCALE : : "r"(&t), "r"(v), "f"(w) : "$8", "memory");
     *d = t;
-    ((YsObj19fb70*)self)->field_f0 = s;
+    ((YsObj19fb70*)self)->fly_speed = s;
     func_0016bd60(self, 5);
 }
 }  // namespace n0019fdc0
@@ -189,7 +189,7 @@ namespace n0019fe48 {
 void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
 u32 YS__ACTION__calc_movement_obj_limit(u32 a0, u32, u32 a2) asm("_Z35YS__ACTION__calc_movement_obj_limitjjj");
 u32 YS__ACTION__calc_movement_obj_limit(u32 a0, u32, u32 a2) {
-    f32 v = ((YsObj19fb70*)a2)->field_f0;
+    f32 v = ((YsObj19fb70*)a2)->fly_speed;
     kn__MotionPrototype0__calcLimitValue(a0, a2, v, v);
     return a0;
 }
@@ -733,7 +733,7 @@ void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) {
     W1545V4 t;
     asm volatile(W1545_VSCALE : : "r"(&t), "r"(v), "f"(w) : "$8", "memory");
     *d = t;
-    ((YsObj19fb70*)self)->field_f0 = s;
+    ((YsObj19fb70*)self)->fly_speed = s;
     func_0016bd60(self, 6);
 }
 }  // namespace n001a0710

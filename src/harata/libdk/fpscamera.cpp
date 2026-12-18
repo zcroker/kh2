@@ -223,15 +223,15 @@ void dk__FPSCamera__clamp(Cam14e8b8* c) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(a), "r"(b) : "memory");
     d.y += dk_fps_camera_height;
     f32 t = func_002f8ad0(d.x, d.z);
-    f32 r = func_0017ce10(c->yaw - t);
+    f32 delta = func_0017ce10(c->yaw - t);
     f32 lim = func_00106f30(kn__getProjection(1), 0) * 0.5f - 0.17453292f;
-    if (r < -lim) c->yaw = func_0017ce10(t - lim);
-    else if (lim < r) c->yaw = func_0017ce10(t + lim);
+    if (delta < -lim) c->yaw = func_0017ce10(t - lim);
+    else if (lim < delta) c->yaw = func_0017ce10(t + lim);
     t = -func_002f8ad0(d.y, __builtin_sqrtf(d.x * d.x + d.z * d.z));
-    r = func_0017ce10(c->pitch - t);
+    delta = func_0017ce10(c->pitch - t);
     lim = func_00106f30(kn__getProjection(1), 1) * 0.5f - 0.17453292f;
-    if (r < -lim) c->pitch = func_0017ce10(t - lim);
-    else if (lim < r) c->pitch = func_0017ce10(t + lim);
+    if (delta < -lim) c->pitch = func_0017ce10(t - lim);
+    else if (lim < delta) c->pitch = func_0017ce10(t + lim);
     if (s_pitchMax < c->pitch) c->pitch = s_pitchMax;
     else if (c->pitch < s_pitchMin) c->pitch = s_pitchMin;
 }
@@ -257,15 +257,15 @@ void dk__FPSCamera__update(Cam14e8b8* c)
         else if (cameraconfig_is_pitch_dec(pad)) c->pitch = func_0017ce10(c->pitch - fabsf(pad->stick * pad->scale) * 0.05235987901687622f * dt);
     }
     dk__FPSCamera__clamp(c);
-    V14e8b8 v;
-    v.w = v.y = v.x = 0.0f;
-    v.z = 100.0f;
+    V14e8b8 offset;
+    offset.w = offset.y = offset.x = 0.0f;
+    offset.z = 100.0f;
     M14e8b8 m;
     c14e8b8_11b6a8(&m);
     c14e8b8_11b6d8(&m, c->pitch);
     c14e8b8_11b720(&m, c->yaw);
-    v = m * v;
-    c->pos = c->tgt + v;
+    offset = m * offset;
+    c->pos = c->tgt + offset;
     c->at = c->tgt;
     c->eye = c->pos;
 }

@@ -567,7 +567,7 @@ void Tz__JmAlbum__UpdateMess(void) {
     u8* v;
     u8* s = func_002766d0() + 3376;
     v = func_002983d8(D_0035f598[D_0035f5a0 + 2]);
-    ((DkSpriteMessage*)s)->text = func_00192048(((JmAlbumEntry*)v)->field_8);
+    ((DkSpriteMessage*)s)->text = func_00192048(((JmAlbumEntry*)v)->msg_id);
     u8* s2 = func_002891b8(jiminy_list_sel, 0);
     ((DkSpriteMessage*)s2)->text = func_00192048(((JmAlbumEntry*)v)->field_a);
 }

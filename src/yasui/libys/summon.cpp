@@ -201,26 +201,26 @@ void summon_obj_delete(SumObj* p)
     func_00105110(p);
 }
 
-u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* a0, s32 a1)
+u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* summon, s32 hp_delta)
 {
-    if (a1 < 0) {
-        f32 f1 = (f32)a1;
-        YsSheet* obj = (YsSheet*)((YsSumObj*)a0)->sheet_p;
-        f32 f12 = ys_pref_player->field_68;
-        f32 f0 = (f32)obj->max_hp;
-        f12 = f12 * f1;
-        f12 = f12 / f0;
-        YS__SHEET__add_drive_time((u32)ys_player->sheet_p, f12);
+    if (hp_delta < 0) {
+        f32 hp_delta_f = (f32)hp_delta;
+        YsSheet* obj = (YsSheet*)((YsSumObj*)summon)->sheet_p;
+        f32 drive_delta = ys_pref_player->field_68;
+        f32 max_hp = (f32)obj->max_hp;
+        drive_delta = drive_delta * hp_delta_f;
+        drive_delta = drive_delta / max_hp;
+        YS__SHEET__add_drive_time((u32)ys_player->sheet_p, drive_delta);
     }
-    return ((YsSheet*)((YsSumObj*)a0)->sheet_p)->max_hp;
+    return ((YsSheet*)((YsSumObj*)summon)->sheet_p)->max_hp;
 }
 
 // 0x1c8300: start a summon (id), runs the appear thread 0x1c83f8.
 void summon_begin(YsSumObj* o, s32 id)
 {
-    u8 v = YS__SUMMON_TABLE__find_index(id);
+    u8 summon_index = YS__SUMMON_TABLE__find_index(id);
     func_001c8d80(&D_00351eb8, 0);
-    save_data.summon_id = v;
+    save_data.summon_id = summon_index;
     summon_mode = 2;
     if (id != 89) {
         if (id == 306) save_data.summon_form = 1;
@@ -233,7 +233,7 @@ void summon_begin(YsSumObj* o, s32 id)
     *(u8**)&t->finalizer_p = (u8*)func_001c86e8;
     YS__SACRIFICE__start_for_friends(15.0f);
     YS__SUMMON__Start();
-    YS__BATTLE_REPORT__IncrementSummonCount(v);
+    YS__BATTLE_REPORT__IncrementSummonCount(summon_index);
 }
 
 // 0x1c83f8: summon appear thread.
@@ -314,13 +314,13 @@ void YS__SUMMON__StartThreadFinalizer(void)
 s32 YS__SUMMON__IsPlayEvent(u32 id, YsSumObj* o)
 {
     if (o->field_810) return 0;
-    s32 r = 0;
+    s32 play = 0;
     switch (Tz__Config__GetSummonEffect(id)) {
-    case 1: r = 1; break;
-    case 2: r = (D_01d49970[id >> 5] & (1 << (id & 31))) == 0; break;
+    case 1: play = 1; break;
+    case 2: play = (D_01d49970[id >> 5] & (1 << (id & 31))) == 0; break;
     }
-    if (r) D_01d49970[id >> 5] |= 1 << (id & 31);
-    return r;
+    if (play) D_01d49970[id >> 5] |= 1 << (id & 31);
+    return play;
 }
 
 }  // extern "C"
@@ -429,10 +429,10 @@ namespace YS {
 
 u8 SUMMON::IsTinkExist()
 {
-    u8 r = 0;
+    u8 exists = 0;
     u32 id = YS__SUMMON_TABLE__find_index(306);
-    if (SUMMON_GetMode() && save_data.summon_id == id) r = save_data.summon_form != 0;
-    return r;
+    if (SUMMON_GetMode() && save_data.summon_id == id) exists = save_data.summon_form != 0;
+    return exists;
 }
 
 void SUMMON::LeaveTink()
@@ -475,9 +475,9 @@ u32 YS__SUMMON__get_current_tink_msg(void)
     return YS__SUMMON__get_tink_msg(save_data.summon_form);
 }
 
-void YS__SUMMON__set_tink_id(u32 v)
+void YS__SUMMON__set_tink_id(u32 form)
 {
-    save_data.summon_form = v;
+    save_data.summon_form = form;
 }
 
 void YS__SUMMON__Stop(void)

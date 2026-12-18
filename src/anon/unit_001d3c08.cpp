@@ -854,7 +854,7 @@ void YS__MISSION_SCORE__on_attack(u8* p, u8* a) {
     u8* v = table_find_or_add(p + 56, 1, a[0]);
     u32 c = v[1];
     v[1] = c + 1;
-    YS__MISSION_COUNT__add_decayed(p, ((U1d3c08Attack*)a)->field_42, c);
+    YS__MISSION_COUNT__add_decayed(p, ((U1d3c08Attack*)a)->mission_score, c);
 }
 } // n001d4ef0
 

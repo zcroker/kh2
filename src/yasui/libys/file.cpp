@@ -101,24 +101,24 @@ REQ* file_queue_pick_nearest(void) {
     u32 bestv = -1;
     DIntr();
     while ((n = s_list.Next(n))) {
-        u32 v = idx_get_file_block(n->name);
+        u32 block = idx_get_file_block(n->name);
         if (n->state) continue;
-        if (best == 0 || v < bestv) { bestv = v; best = n; }
+        if (best == 0 || block < bestv) { bestv = block; best = n; }
     }
     EIntr();
     return best;
 }
 
 u32 YS__FILE__Read(const char* name, void* buf) {
-    u32 r = idx_read_file(name, buf);
+    u32 read_size = idx_read_file(name, buf);
     func_003058a0(0);
-    return r;
+    return read_size;
 }
 
 u32 YS__FILE__ReadPart(const char* name, void* buf, u32 ofs, u16 n) {
-    u32 r = idx_read_sectors(name, buf, ofs, n);
+    u32 read_size = idx_read_sectors(name, buf, ofs, n);
     func_003058a0(0);
-    return r;
+    return read_size;
 }
 
 }  // extern "C"
@@ -126,9 +126,9 @@ u32 YS__FILE__ReadPart(const char* name, void* buf, u32 ofs, u16 n) {
 namespace YS {
 
 u32 FILE::ReadBar(const char* name, void* buf) {
-    u32 r = YS__FILE__Read(name, buf);
-    if (r) bar_relocate(buf);
-    return r;
+    u32 read_size = YS__FILE__Read(name, buf);
+    if (read_size) bar_relocate(buf);
+    return read_size;
 }
 
 }  // namespace YS
@@ -140,34 +140,34 @@ u32 YS__FILE__Write(void) {
 }
 
 void YS__FILE__ReadBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
-    REQ* r = new (__builtin_return_address(0)) REQ(0, name);
-    r->buf = buf;
-    r->cb = cb;
-    r->arg = arg;
+    REQ* req = new (__builtin_return_address(0)) REQ(0, name);
+    req->buf = buf;
+    req->cb = cb;
+    req->arg = arg;
 }
 
 void YS__FILE__ReadBack_2(const char* name, void* buf, u32 ofs, u16 n, REQ_CB cb, u32 arg) {
-    REQ* r = new (__builtin_return_address(0)) REQ(0, name);
-    r->buf = buf;
-    r->cb = cb;
-    r->arg = arg;
-    r->ofs = ofs;
-    r->n = n;
+    REQ* req = new (__builtin_return_address(0)) REQ(0, name);
+    req->buf = buf;
+    req->cb = cb;
+    req->arg = arg;
+    req->ofs = ofs;
+    req->n = n;
 }
 
 void YS__FILE__ReadBarBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
-    REQ* r = new (__builtin_return_address(0)) REQ(1, name);
-    r->buf = buf;
-    r->cb = cb;
-    r->arg = arg;
+    REQ* req = new (__builtin_return_address(0)) REQ(1, name);
+    req->buf = buf;
+    req->cb = cb;
+    req->arg = arg;
 }
 
 void YS__FILE__ReadBackReserved(const char* name, REQ_CB cb, u32 arg) {
     memset(D_01f18000, 0, D_01fc0000 - D_01f18000);
-    REQ* r = new (__builtin_return_address(0)) REQ(2, name);
-    r->buf = D_01f18000;
-    r->cb = cb;
-    r->arg = arg;
+    REQ* req = new (__builtin_return_address(0)) REQ(2, name);
+    req->buf = D_01f18000;
+    req->cb = cb;
+    req->arg = arg;
 }
 
 // The reader thread.

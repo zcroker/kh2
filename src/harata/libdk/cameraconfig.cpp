@@ -34,8 +34,8 @@ s32 cameraconfig_is_yaw_inc(u64* p) {
 
 u32 isManual(u64* pad) asm("_ZN2dk12CameraConfig8isManualEPN2YS3PADE");
 u32 isManual(u64* pad) {
-    u32 r = 1;
-    if (!(*pad & 0x100000000ULL)) r = 0;
-    if (!isCameraAuto()) r = !r;
-    return r;
+    u32 manual = 1;
+    if (!(*pad & 0x100000000ULL)) manual = 0;
+    if (!isCameraAuto()) manual = !manual;
+    return manual;
 }

@@ -27,7 +27,7 @@ void YS__OBJ___OVR_initialize(u8* a0) {
         u32 t2 = bar_find_nth(((U169Obj*)a0)->field_7ac, 3, 0);  // entry_array_find_nth
         D_004f6284 = t2;
         if (t2 != 0) {
-            u32 t5 = ((U169BarEntry*)t2)->field_8;
+            u32 t5 = ((U169BarEntry*)t2)->vm_program;
             if (t5 != 0) {
                 YS__OBJ__start_vm((u32)a0, t5);
             }

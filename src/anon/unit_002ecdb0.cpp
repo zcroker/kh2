@@ -497,7 +497,7 @@ void Ts__TRINITY_SHOT_EFFECT__init(u8* p) {
     ((Effect2ed508*)p)->field_78 = 1;
     ((Effect2ed508*)p)->field_14 = 8;
     ((Effect2ed508*)p)->field_16 = 0xff;
-    ((Effect2ed508*)p)->field_58 = 60.0f;
+    ((Effect2ed508*)p)->life_timer = 60.0f;
     ((Effect2ed508*)p)->field_5c = 20.0f;
     ((Effect2ed508*)p)->field_54 = 7;
     // normalize the vector at +64 (VU0)
@@ -565,10 +565,10 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void trinity_shot_effect_tick_timer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     f32 f0 = 0.0f, f1 = 0.0f;
-    f0 = ((Effect2ed508*)r4)->field_58;
+    f0 = ((Effect2ed508*)r4)->life_timer;
     f1 = dk_vsync_func_frame_time;
     f0 = f0 - f1;
-    ((Effect2ed508*)r4)->field_58 = f0;
+    ((Effect2ed508*)r4)->life_timer = f0;
 }
 }  // namespace n002ed720
 
@@ -633,7 +633,7 @@ u32 u_call4_002ed830(u32 a, u32, u32, u32) {
     u8* o = (u8*)a;
     Ts__TRINITY_SHOT_EFFECT__exec_move(o);
     trinity_shot_effect_tick_timer(o);
-    f32 f = ((Effect2ed508*)o)->field_58;
+    f32 f = ((Effect2ed508*)o)->life_timer;
     if (f < 0.0f) return 0;
     ((Effect2ed508*)o)->field_15 = (s32)(f * 0.125f * 128.0f);
     return 1;

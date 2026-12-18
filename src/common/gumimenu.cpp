@@ -96,15 +96,15 @@ u8 gumimenu_get_flag(s32 i) {
     return D_0032bad0[i];
 }
 
-void func_00104358(s32 i, u8 v) {
-    D_0032bad0[i] = v;
+void func_00104358(s32 i, u8 flag) {
+    D_0032bad0[i] = flag;
 }
 
 u8* gumimenu_get_buf0(void) {
     u8 ok = gumimenu_get_flag(0);
-    u8* r = 0;
-    if (ok) r = s_buf0;
-    return r;
+    u8* buf = 0;
+    if (ok) buf = s_buf0;
+    return buf;
 }
 
 u8* gumimenu_get_buf(s32 i) {
@@ -147,8 +147,8 @@ void GUMIMENU__Init(void) {
     gumimenu_mode.ensure = (void*)D_001044f0;
 }
 
-u32 GUMIMENU__CreateTask(u32 a0, u32 a1, u32 a2) {
-    return func_00102788(gumimenu_mode.manager, a0, a1, a2);
+u32 GUMIMENU__CreateTask(u32 flags, u32 priority, u32 fn) {
+    return func_00102788(gumimenu_mode.manager, flags, priority, fn);
 }
 
 void gumimenu_create_thread(u32 a, u32 b, u32 c, u32 d) {

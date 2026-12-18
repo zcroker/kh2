@@ -131,7 +131,7 @@ void func_0011c278(KnModelObj* a0) {
     a0->field_34 = 0;
     a0->anim_list = 0;
     a0->field_100 = 0;
-    a0->field_104 = 0;
+    a0->part_index = 0;
     a0->next_in_model = 0;
     a0->data_list = 0;
 
@@ -165,7 +165,7 @@ void obj_clear_16_onwards(KnModelObj* a0) {  // obj_clear_16_onwards
     a0->field_34 = 0;
     a0->anim_list = 0;
     a0->field_100 = 0;
-    a0->field_104 = 0;
+    a0->part_index = 0;
     a0->next_in_model = 0;
     a0->data_list = 0;
 
@@ -373,7 +373,7 @@ void kn__ModelObj__setDisplayFlag(KnModelObj* p, u32 a) asm("kn__ModelObj__setDi
 
 void kn__ModelObj__setDisplayFlag(KnModelObj* p, u32 a) {
     VObj* o = (VObj*)p->model;
-    ((void (*)(VObj*, u32, u32))o->vt[13])(o, p->field_104, a);
+    ((void (*)(VObj*, u32, u32))o->vt[13])(o, p->part_index, a);
 }
 }  // namespace n0011c798
 
@@ -390,7 +390,7 @@ void kn__ModelObj__showPart(KnModelObj* a0, u32 a1) asm("kn__ModelObj__showPart"
 // Virtual call (slot 15) on the object at +20, forwarding the field at +260.
 void kn__ModelObj__showPart(KnModelObj* a0, u32 a1) {
     VObj* o = (VObj*)a0->model;
-    ((void (*)(VObj*, u32, u32))o->vtbl[15])(o, a0->field_104, a1);
+    ((void (*)(VObj*, u32, u32))o->vtbl[15])(o, a0->part_index, a1);
 }
 }  // namespace n0011c7c8
 
@@ -401,15 +401,15 @@ typedef void (*VF3)(void*, u32, u32);
 // Copy quadword a -> p+0x50 and b -> p+0x60 (each unless aliasing).
 // 001072d0: moved to src/naka/libkn/camera.cpp
 
-// Forward to the owned object's virtual slot 16 with this->field_104.
+// Forward to the owned object's virtual slot 16 with this->part_index.
 void kn__ModelObj__hidePart(KnModelObj* self, u32 x) asm("kn__ModelObj__hidePart");
 // Copy quadword a -> p+0x50 and b -> p+0x60 (each unless aliasing).
 // 001072d0: moved to src/naka/libkn/camera.cpp
 
-// Forward to the owned object's virtual slot 16 with this->field_104.
+// Forward to the owned object's virtual slot 16 with this->part_index.
 void kn__ModelObj__hidePart(KnModelObj* self, u32 x) {
     void** o = (void**)self->model;
-    ((VF3)(*(void***)o)[16])(o, self->field_104, x);
+    ((VF3)(*(void***)o)[16])(o, self->part_index, x);
 }
 }  // namespace n0011c7f8
 
@@ -425,8 +425,8 @@ s32 kn__Model__isAnyStealth(VObj11c*, u32) asm("kn__Model__isAnyStealth");
 void kn__ModelObj__setStealth(KnModelObj* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
 void kn__ModelObj__setStealth(KnModelObj* o, u32 a1, u32, u32) {
     VObj11c* x = (VObj11c*)o->model;
-    x->vt[17](x, o->field_104, a1);
-    if (kn__Model__isAnyStealth((VObj11c*)o->model, o->field_104))
+    x->vt[17](x, o->part_index, a1);
+    if (kn__Model__isAnyStealth((VObj11c*)o->model, o->part_index))
         o->flags |= 2;
     else
         o->flags &= ~2;
@@ -443,8 +443,8 @@ s32 kn__Model__isAnyStealth(void*, s32) asm("kn__Model__isAnyStealth");
 void kn__ModelObj__resetStealth(KnModelObj* a0, s32 a1) asm("kn__ModelObj__resetStealth");
 void kn__ModelObj__resetStealth(KnModelObj* a0, s32 a1) {
     VObj_w1671* o = (VObj_w1671*)a0->model;
-    ((void (*)(VObj_w1671*, s32, s32))o->vt[0x48 / 4])(o, (s32)a0->field_104, a1);
-    if (kn__Model__isAnyStealth(a0->model, (s32)a0->field_104)) a0->flags |= 2;
+    ((void (*)(VObj_w1671*, s32, s32))o->vt[0x48 / 4])(o, (s32)a0->part_index, a1);
+    if (kn__Model__isAnyStealth(a0->model, (s32)a0->part_index)) a0->flags |= 2;
     else a0->flags &= ~2;
 }
 }  // namespace n0011c890

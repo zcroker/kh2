@@ -123,12 +123,12 @@ void sa__MUSICAL_SCORE1__init(u8* p) {
 
 void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
     m->vt->fn(m);
-    s32 v = sa__MUSICAL__getSuccessNg();
-    if (m->cur != v) {
+    s32 success_count = sa__MUSICAL__getSuccessNg();
+    if (m->cur != success_count) {
         s32 a = func_0022b9e0();
         s32 b = func_0022b720();
         s32 i;
-        s32 n = 6 - v;
+        s32 n = 6 - success_count;
         i = 1;
         if (i < n) {
             W1572_Obj* o = m->objs;
@@ -146,12 +146,12 @@ void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
             } while (--i != 0);
         }
         s32 k;
-        for (k = m->cur; k < v; k++) {
+        for (k = m->cur; k < success_count; k++) {
             if (k >= 5) break;
             func_00138c10(&m->objs[4 - k], D_0035e148[4 - k]);
         }
     }
-    m->cur = v;
+    m->cur = success_count;
 }
 
 void musical_score1_new() {
@@ -171,20 +171,20 @@ void musical_score1_new() {
     sa__MUSICAL_SCORE1__init(o);
 }
 
-void sa__MUSICAL_SCORE_BASE__create(void* a0, s32 a1) { dk_Obj2D_create(a0, a1, 11); }
+void sa__MUSICAL_SCORE_BASE__create(void* obj, s32 a1) { dk_Obj2D_create(obj, a1, 11); }
 
 // Object returned by func_0014aba8.
 struct Pause94 { u8 pad_0[0xfc]; u32 field_fc; /* 0xfc, nonzero = local pause group on */ };
 OW94_CHECK(Pause94, field_fc, 0xfc);
 
-void sa__MUSICAL_SCORE_BASE__updateInit(void* a0) {
-    Pause94* p = (Pause94*)func_0014aba8(a0);
+void sa__MUSICAL_SCORE_BASE__updateInit(void* obj) {
+    Pause94* p = (Pause94*)func_0014aba8(obj);
     if (p->field_fc != 0) {
         dk__Obj2D__setLocalPauseGroup(11);
     } else {
         dk__Obj2D__resetLocalPauseGroup(11);
     }
-    dk__Obj2D__update(a0);
+    dk__Obj2D__update(obj);
 }
 
 void func_00229498(u8* p) {

@@ -229,9 +229,9 @@ namespace kn {
 
 static void trap_2f0bd0(BD_VALUE* bd) {
     YsFriendSub* t = YS_FRIEND(bd[0].p)->ctl_friend;
-    s32 r = 0;
-    if (t) r = test(t->flags_8, 0x40);
-    bd[0].i = r;
+    s32 result = 0;
+    if (t) result = test(t->flags_8, 0x40);
+    bd[0].i = result;
 }
 
 static void trap_2f0bf8(BD_VALUE* bd) {
@@ -267,10 +267,10 @@ static void trap_2f0d20(BD_VALUE* bd) {
 static void trap_2f0d50(BD_VALUE* bd) {
     u8* o = (u8*)bd[0].p;
     YsFriendSub* t = YS_FRIEND(o)->ctl_friend;
-    s32 r = 0;
+    s32 result = 0;
     if (t && (t->flags_8 & 0x40))
-        r = test(YS_FRIEND(o)->flags_10c, 0x20000);
-    bd[0].i = r;
+        result = test(YS_FRIEND(o)->flags_10c, 0x20000);
+    bd[0].i = result;
 }
 
 static void trap_2f0d88(BD_VALUE* bd) {
@@ -299,10 +299,10 @@ void trap_friend_get_action_param(BD_VALUE* bd) {
 
 static void trap_2f0ea0(BD_VALUE* bd) {
     u32 f = YS_FRIEND(OBJ(bd))->flags_160;
-    s32 r = 0;
+    s32 result = 0;
     if (test(f, 4) || test(f, 8) || test(f, 0x10))
-        r = 1;
-    bd[0].i = r;
+        result = 1;
+    bd[0].i = result;
 }
 
 static void trap_2f0ee0(BD_VALUE* bd) {
@@ -330,8 +330,8 @@ static void trap_2f0fb8(BD_VALUE* bd) {
 }
 
 static void trap_2f0fe8(BD_VALUE* bd) {
-    s32 v = bd[1].i;
-    YS_FRIEND(OBJ(bd))->field_af4 = v;
+    s32 value = bd[1].i;
+    YS_FRIEND(OBJ(bd))->field_af4 = value;
 }
 
 static void trap_2f1000(BD_VALUE* bd) {

@@ -130,10 +130,10 @@ s32 dk__Field2DD__readCommand(void) {
 
 // Loads the field demo file for the current language when it changed.
 void dk__Field2DD__read(void) {
-    u32 v = area_current;
-    if (v == dk_field2d_loaded_lang) return;
-    dk_field2d_loaded_lang = v;
-    sprintf((char*)D_003b8b80, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(v));
+    u32 area = area_current;
+    if (area == dk_field2d_loaded_lang) return;
+    dk_field2d_loaded_lang = area;
+    sprintf((char*)D_003b8b80, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(area));
     func_001688c8(D_003b8b80);
     YS__FILE__ReadBarBack(D_003b8b80, D_003b8bc0, 0, 0);
 }

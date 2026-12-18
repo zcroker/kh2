@@ -151,7 +151,7 @@ void YS__ACTION_GLIDE__start(void* a0, u8* a1) {
     u8* s0 = a1;
     YS__ACTION_JUMP__start(a0);
     u8* t7 = YS_PLAYER(s0)->field_f0_ptr;
-    YS_PLAYER(s0)->turn_speed = ((YsGlideEntry*)t7)->field_3c;
+    YS_PLAYER(s0)->turn_speed = ((YsGlideEntry*)t7)->turn_speed;
 }
 }  // namespace n001c3ca8
 
@@ -160,7 +160,7 @@ namespace n001c3cd8 {
 void YS__ACTION_JUMP__end(u8*, u8*) asm("YS__ACTION_JUMP__end");
 void YS__ACTION_GLIDE__end(u8* a, u8* b) asm("YS__ACTION_GLIDE__end");
 void YS__ACTION_GLIDE__end(u8* a, u8* b) {
-    YS_PLAYER(b)->turn_speed = ((YsPlayerParamRec*)YS_PLAYER(b)->param)->field_c;
+    YS_PLAYER(b)->turn_speed = ((YsPlayerParamRec*)YS_PLAYER(b)->param)->turn_speed;
     YS__ACTION_JUMP__end(a, b);
 }
 }  // namespace n001c3cd8

@@ -27,17 +27,17 @@ void dk__ObjCamera__loadPreset(u8*, u32) asm("_Z25dk__ObjCamera__loadPresetjjjj"
 void dk__CannonCamera__control(u8* p) {
     u8* pad = func_00167f18(0);
     f32 t = dk_vsync_func_frame_time;
-    f32 r;
+    f32 yaw;
     if (((ObjCamInput*)pad)->trig & 0x20000) {
-        r = t;
-        func_0013fd78(r, p, pad);
+        yaw = t;
+        func_0013fd78(yaw, p, pad);
     } else {
         dk__ObjCamera__objectiveUpDown(t, p, pad);
     }
-    r = dk__ObjCamera__getTargetYaw(p);
-    f32 v = r;
-    ((ObjCamData*)p)->field_50 = v;
-    ((ObjCamData*)p)->field_4c = v;
+    yaw = dk__ObjCamera__getTargetYaw(p);
+    f32 target_yaw = yaw;
+    ((ObjCamData*)p)->field_50 = target_yaw;
+    ((ObjCamData*)p)->field_4c = target_yaw;
 }
 
 void dk__CannonCamera__update(u8* p) {

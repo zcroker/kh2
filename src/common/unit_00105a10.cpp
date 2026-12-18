@@ -40,7 +40,7 @@ void func_00105a20(void) {
 
     SOUND__getBgmFileName(0);
 
-    f32 f20 = 0.0f;
+    f32 angle = 0.0f;
     SOUND__readBgmThread(0);
 
     SOUND__bgmPlay(0, 12288, 12288, 0, 0, 0);
@@ -53,8 +53,8 @@ void func_00105a20(void) {
     sound_stream_fade(720);
     global_cleanup();
 
-    func_002f8aa0(f20);
-    cosf_v(f20);
+    func_002f8aa0(angle);
+    cosf_v(angle);
 
     func_0016f448(0);
     index(0, 0);

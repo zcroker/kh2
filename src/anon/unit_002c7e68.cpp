@@ -234,7 +234,7 @@ L_fail:
 namespace n002c8478 {
 void to_236830(u32) asm("to_236830");
 void func_002c8478(u8* p) asm("func_002c8478");
-void func_002c8478(u8* p) { to_236830(((WmLandingInfo*)p)->field_1730); }
+void func_002c8478(u8* p) { to_236830(((WmLandingInfo*)p)->image); }
 }  // namespace n002c8478
 
 // ---- 002c8490 (from auto80_199_queue.cpp)
@@ -370,7 +370,7 @@ void dk__WM_LANDING_INFO__setupKey(Self* self, s32 arg) {
         if (i < n) {
 c = &self->cnt; z = (u8*)self + 0x290;
             do {
-                dk__Sprite__create(SubAt(self, i), 0x7585, ((WmLandingInfo*)self)->field_1734, (s32)((WmLandingInfo*)self)->field_1730, i < m ? 150 : 149, 201);
+                dk__Sprite__create(SubAt(self, i), 0x7585, ((WmLandingInfo*)self)->unit, (s32)((WmLandingInfo*)self)->image, i < m ? 150 : 149, 201);
                 SubAt(self, i)->p18c = c;
                 dk__Obj2D__DoubleSuicideOn(SubAt(self, i));
                 if (SubAt(self, i)->p18c) {

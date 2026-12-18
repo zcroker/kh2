@@ -19,9 +19,9 @@ void PRIZETABLE::Init(void* t) {
 }
 
 void* PRIZETABLE::Get(s32 id) {
-    void* r = bsearch(id, s_table->e, s_table->n, 24, D_0031f288);
-    if (!r) r = bsearch(72, s_table->e, s_table->n, 24, D_0031f288);
-    return r;
+    void* entry = bsearch(id, s_table->e, s_table->n, 24, D_0031f288);
+    if (!entry) entry = bsearch(72, s_table->e, s_table->n, 24, D_0031f288);
+    return entry;
 }
 
 s32 PRIZETABLE::get_num(s32 i, f32 rate) {

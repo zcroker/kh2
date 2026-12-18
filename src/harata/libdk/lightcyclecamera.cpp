@@ -25,8 +25,8 @@ void dk__ReactionCamera__update(O159070* o) {
     if (YS__OBJ__can_control(o->c) || !D_0034a9f0.is_exist()) {
         dk::LightCycleCamera::create();
     } else {
-        V159070 v = YS__TARGET__get_camera_collision_pos(&D_0034a9f0);
-        dk__TargetCamera__updateTargetCamera(o, &v, 1.0f);
+        V159070 target_pos = YS__TARGET__get_camera_collision_pos(&D_0034a9f0);
+        dk__TargetCamera__updateTargetCamera(o, &target_pos, 1.0f);
         u32 k = func_00167f18(0);
         if (o->c->vt->f64(o->c)) dk__TargetCamera__control(k, o);
         dk__TargetCamera__checkEyeCollision(o);

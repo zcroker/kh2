@@ -47,9 +47,9 @@ U169_CHECK(U169Obj, field_acc, 0xacc);
 // Entry returned by bar_find_nth on U169Obj.field_7ac (type 3).
 struct U169BarEntry {
     u8 pad_0x0[8];
-    u32 field_8;             // 0x08 VM program given to YS__OBJ__start_vm (0 = none)
+    u32 vm_program;             // 0x08 VM program given to YS__OBJ__start_vm (0 = none)
 };
-U169_CHECK(U169BarEntry, field_8, 0x8);
+U169_CHECK(U169BarEntry, vm_program, 0x8);
 
 // Record returned by YS__OBJ__search_collision (func_0016b558).
 struct U169Collision {

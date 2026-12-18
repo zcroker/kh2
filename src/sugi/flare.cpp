@@ -242,9 +242,9 @@ FLARE_OBJ* Ts__FLARE__Alloc(void) {
     D_01e2bfa4++;
     FLARE_POOL* p = D_01e2bfa0;
     p->count--;
-    FLARE_OBJ* r = &p->item[p->free[p->count]];
-    new (r) FLARE_OBJ;
-    return r;
+    FLARE_OBJ* obj = &p->item[p->free[p->count]];
+    new (obj) FLARE_OBJ;
+    return obj;
 }
 
 void Ts__FLARE__Free(FLARE_OBJ* e) {

@@ -174,75 +174,75 @@ s32 D_003509a0;
 
 extern "C" {
 
-u32 YS__BG__GetCrossPos(void* p, u32 a1, Q16* out) {
+u32 YS__BG__GetCrossPos(void* p, u32 hit_mask, Q16* out) {
     u32 tmp[8] __attribute__((aligned(16)));
-    if (YS__BGHIT__check_line(tmp, p, a1)) {
+    if (YS__BGHIT__check_line(tmp, p, hit_mask)) {
         if (out != (Q16*)tmp) { QCOPY(out, tmp); }
     }
     return tmp[5];
 }
 
-u32 func_001a75d8(void* p, u32 a1, u32 a2) {
+u32 func_001a75d8(void* line_start, u32 line_end, u32 hit_mask) {
     u8 tmp[32];
-    u32 r = (u32)func_001d35e0_4(tmp, (u32)p, a1, a2);
-    return (r ^ 1u) & 0xFFu;
+    u32 hit = (u32)func_001d35e0_4(tmp, (u32)line_start, line_end, hit_mask);
+    return (hit ^ 1u) & 0xFFu;
 }
 
-s32 YS__BG__GetGroundPos(unsigned int a0, unsigned int a1, unsigned int a2, float f, float g) {
-    W1788V4 p, q;
+s32 YS__BG__GetGroundPos(unsigned int src_pos, unsigned int out_pos, unsigned int hit_mask, float up_range, float down_range) {
+    W1788V4 line_start, line_end;
     W1788Hit h2;
     W1788Hit out;
-    p = *(W1788V4*)a0;
-    p.y -= g;
-    q = *(W1788V4*)a0;
-    q.y += f + g;
-    if (func_001d35e0_hit(&out, &p, &q, a2)) {
-        *(W1788V4*)a1 = out.pos;
+    line_start = *(W1788V4*)src_pos;
+    line_start.y -= down_range;
+    line_end = *(W1788V4*)src_pos;
+    line_end.y += up_range + down_range;
+    if (func_001d35e0_hit(&out, &line_start, &line_end, hit_mask)) {
+        *(W1788V4*)out_pos = out.pos;
         return 1;
     }
-    *(W1788V4*)a1 = *(W1788V4*)a0;
+    *(W1788V4*)out_pos = *(W1788V4*)src_pos;
     return 0;
 }
 
-u32 YS__BG__GetFootPrintPos(Vk* a, Vk* out) {
-    Vk v0, v1;
+u32 YS__BG__GetFootPrintPos(Vk* pos, Vk* out) {
+    Vk seg_start, seg_end;
     Seg91 s;
-    v0 = *a;
-    v0.y -= 50.0f;
-    v1 = *a;
-    v1.y += 100.0f;
-    s.a = v0;
-    s.b = v1;
+    seg_start = *pos;
+    seg_start.y -= 50.0f;
+    seg_end = *pos;
+    seg_end.y += 100.0f;
+    s.a = seg_start;
+    s.b = seg_end;
     if (dk__Octree__intersectFootPrint(&s)) return 1;
-    *out = *a;
+    *out = *pos;
     return 0;
 }
 
-u32 YS__BG__IsCulling(u8* a) {
+u32 YS__BG__IsCulling(u8* bbox) {
     Ob64 ob;
     Mc m(*func_00106ad0(kn__getProjection(1)));
     u8* t = kn__getCamera(1);  // buffer_get_by_index
     Mc* n = t ? (Mc*)(t + 16) : 0;
-    Mc r;
-    mmul91(&r, &m, n);
-    copy_quad4_if_diff(&ob, &r);  // copy_quad4_if_diff
-    return aabbox_transform_vertices(&ob, a) == 0;
+    Mc view_mtx;
+    mmul91(&view_mtx, &m, n);
+    copy_quad4_if_diff(&ob, &view_mtx);  // copy_quad4_if_diff
+    return aabbox_transform_vertices(&ob, bbox) == 0;
 }
 
-V7b func_001a7888(W1835Vec* v, f32 lo, f32 hi, s32 n) {
-    SEARCH s(v, lo, hi, n);
+V7b func_001a7888(W1835Vec* center, f32 lo, f32 hi, s32 n) {
+    SEARCH s(center, lo, hi, n);
     return YS__BG__RANDOM_POS__search((O7b*)&s);
 }
 
-V1a7da8 YS__BG__RandomPosAir(W1835Vec* v, f32 lo, f32 hi, s32 n, f32 z, f32 w) {
-    SEARCH s(v, lo, hi, n);
-    return bg_search_visible_pos((S1a7da8*)&s, z, w);
+V1a7da8 YS__BG__RandomPosAir(W1835Vec* center, f32 lo, f32 hi, s32 n, f32 min_height, f32 max_height) {
+    SEARCH s(center, lo, hi, n);
+    return bg_search_visible_pos((S1a7da8*)&s, min_height, max_height);
 }
 
 }  // extern "C"
 
-SEARCH::SEARCH(W1835Vec* v, f32 lo_, f32 hi, s32 n_) {
-    W1835Copy(&pos, v);
+SEARCH::SEARCH(W1835Vec* center, f32 lo_, f32 hi, s32 n_) {
+    W1835Copy(&pos, center);
     lo = lo_;
     val = lo_ + W1835Rnd() * (hi - lo_);
     n = n_;
@@ -278,7 +278,7 @@ V7b YS__BG__RANDOM_POS__search(O7b* o) {
 
 V1a7da8 bg_search_visible_pos(S1a7da8* s, f32 lo, f32 hi)
 {
-    V1a7da8 v;
+    V1a7da8 dir;
     V1a7da8 p;
     V1a7da8 tsum;
     V1a7da8 tmul;
@@ -294,17 +294,17 @@ V1a7da8 bg_search_visible_pos(S1a7da8* s, f32 lo, f32 hi)
         f32 a = func_0017ce10(s->angle + (f32)s->count * step);
         f32 sx = sinf(a);
         f32 cz = cosf(a);
-        v.x = sx; v.z = cz; v.y = zero; v.w = zero;
-        vmul(pm, &v, s->top);
+        dir.x = sx; dir.z = cz; dir.y = zero; dir.w = zero;
+        vmul(pm, &dir, s->top);
         vadd(pu, &s->pos, pm);
         vcpy(pp, pu);
         rand_state *= 0x10dcd;
         p.y -= lo + (f32)rand_state * scale * (hi - lo);
-        vmul(pm, &v, s->top + up);
+        vmul(pm, &dir, s->top + up);
         vadd(pu, &s->pos, pm);
-        vcpy(&v, pu);
-        v.y = p.y - 100.0f;
-        if (func_001a75d8_s(s, &v, s->arg)) return p;
+        vcpy(&dir, pu);
+        dir.y = p.y - 100.0f;
+        if (func_001a75d8_s(s, &dir, s->arg)) return p;
         if (s->count >= 8) {
             s->count = 0;
             s->top -= 100.0f;

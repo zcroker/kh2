@@ -18,14 +18,14 @@
 
 struct YsPlayerObj : YsObj {
     u8 pad_0x9b4[0x40];
-    u8 field_9f4[0xdc];         // 0x9f4 target record (lockon_magic)
+    u8 target[0xdc];         // 0x9f4 target record (lockon_magic)
     f32 field_ad0[4];           // 0xad0 vector
     u8 pad_0xae0[0x48];
     s32 magic;              // 0xb28 result of YS__MAGIC__Cast
     u8 pad_0xb2c[0xc];
     u64* field_b38;             // 0xb38 constructor argument a3
     u32 indication;             // 0xb3c YS::INDICATION (start/exec/hide/end)
-    u8* field_b40;              // 0xb40 points at D_01c5f530 + 0xac0
+    u8* lockon;              // 0xb40 YS::LOCKON (D_01c5f530 + 0xac0; LOCKON::start/auto_lock)
     YsPlayerCommand* command;   // 0xb44 YS::PLAYER_COMMAND (D_01c5f530)
     u32 field_b48;              // 0xb48
     s32 field_b4c;              // 0xb4c
@@ -37,7 +37,7 @@ struct YsPlayerObj : YsObj {
     u8 command_phase;           // 0xb64 set_command_phase
     u8 pad_0xb65[0x3];
 };
-YS_CHECK_OFFSET(YsPlayerObj, field_9f4, 0x9f4);
+YS_CHECK_OFFSET(YsPlayerObj, target, 0x9f4);
 YS_CHECK_OFFSET(YsPlayerObj, field_ad0, 0xad0);
 YS_CHECK_OFFSET(YsPlayerObj, magic, 0xb28);
 YS_CHECK_OFFSET(YsPlayerObj, field_b38, 0xb38);

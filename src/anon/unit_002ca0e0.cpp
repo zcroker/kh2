@@ -56,7 +56,7 @@ void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) {
     YI__LAYOUT__LAYOUT(p->layout.layout);  // obj_ctor_36eae8
     p->select = 0;
     func_0028d140((u8*)&p->light_cur);
-    p->field_27c = 0;
+    p->file_buf = 0;
     p->menu_no = 0;
     p->jump_on_exit = 0;
     p->field_288 = 0;
@@ -97,7 +97,7 @@ void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
     YI__LAYOUT__LAYOUT(p->layout.layout);  // obj_ctor_36eae8
     p->select = 0;
     func_0028d140(&p->light_cur);
-    p->field_27c = 0;
+    p->file_buf = 0;
     p->menu_no = 0;
     p->jump_on_exit = 0;
     p->field_288 = 0;
@@ -236,7 +236,7 @@ void func_002ca410(WMGlanding* a0) asm("func_002ca410");
 void func_002ca410(WMGlanding* a0) {
     WMGlanding* s1 = a0;
 
-    func_00170950(a0->field_27c);
+    func_00170950(a0->file_buf);
     func_002c5f60();
 
     u32 v0 = func_002c6218();
@@ -514,7 +514,7 @@ void dk__WM_GLANDING__create(WMGlanding* p, u32 a, u32 b) {
     T2caa50 t;
     func_0023f800(&t);
     u32 r = func_001708f8(a, -1);
-    p->field_27c = r;
+    p->file_buf = r;
     func_0023fa08(&t, r);
     u32 x = func_0023f948(&t, 0);
     u32 y = func_0023f908(&t, 0);

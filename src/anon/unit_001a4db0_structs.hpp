@@ -20,9 +20,9 @@ YS_CHECK_OFFSET(YsPrizeEffect, lv, 0x44);
 // YS::MASSEFFECT::MANAGER as seen from YS::PRIZE.
 struct YsMassEffectMgr {
     u8 pad_0x0[0x34];
-    u32 field_34;     // 0x34 returned by YS::PRIZE::GetAppearNum
+    u32 appear_num;     // 0x34 returned by YS::PRIZE::GetAppearNum
 };
-YS_CHECK_OFFSET(YsMassEffectMgr, field_34, 0x34);
+YS_CHECK_OFFSET(YsMassEffectMgr, appear_num, 0x34);
 
 // YS::PRIZE manager (global D_00350790).
 struct YsPrizeMgr {

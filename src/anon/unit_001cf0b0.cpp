@@ -589,7 +589,7 @@ void YS__MICKEY__dtor_base(u8* p) {
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
     *(u8**)p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
-    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
+    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->attack_check);
     big_obj_dtor(p);                 
 }
 }  // namespace n001cfe18
@@ -621,7 +621,7 @@ void YS__MICKEY__dtor(u8* p) {
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
     *(u32*)p = (u32)ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
-    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
+    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->attack_check);
     big_obj_dtor(p);                 
 }
 }  // namespace n001cfeb0
@@ -652,7 +652,7 @@ void YS__OBJ__VTABLE_MICKEY___delete(u8* p) {
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
     *(void**)p = ys_btlobj_vtable;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
-    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
+    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->attack_check);
     big_obj_dtor(p);                 
     func_00105110(p);
 }

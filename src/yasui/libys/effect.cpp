@@ -84,25 +84,25 @@ void EFFECT::Ensure(void) {
 
 extern "C" {
 
-u8* YS__EFFECT__CategoryStart(u32 a, u32 b, V4* v, u32 c, u32 d, u32 e)
+u8* YS__EFFECT__CategoryStart(u32 pax, u32 effect_no, V4* pos, u32 c, u32 d, u32 e)
 {
-    s32 id = func_001de2e0(a, b);
-    u8* r = 0;
+    s32 id = func_001de2e0(pax, effect_no);
+    u8* effect = 0;
     if (id >= 0) {
-        u8* o = ryj__PAX__start(a, id, c, d, e, 0);
+        u8* o = ryj__PAX__start(pax, id, c, d, e, 0);
         if (o) {
             V4* dst = func_001dc5f8(o);
-            if (dst != v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(v) : "$8", "memory");
+            if (dst != pos) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(pos) : "$8", "memory");
         }
-        r = o;
+        effect = o;
     }
-    return r;
+    return effect;
 }
 
-u8* effect_start_pax_lookup(u32 a, u32 b, u32 e, u32 c, u32 d, u32 f) {
-    s32 r = func_001de2e0(a, b);
-    if (r < 0) return 0;
-    return ryj__PAX__start(a, r, c, d, f, e);
+u8* effect_start_pax_lookup(u32 pax, u32 effect_no, u32 e, u32 c, u32 d, u32 f) {
+    s32 effect_id = func_001de2e0(pax, effect_no);
+    if (effect_id < 0) return 0;
+    return ryj__PAX__start(pax, effect_id, c, d, f, e);
 }
 
 }  // extern "C"
@@ -123,11 +123,11 @@ void EFFECT::Exec(void) {
 
 void EFFECT::AddDeadEffect(ryj::EFFECT* e) {
     if (!e) return;
-    DEAD_RING* r = &s_dead;
-    void* old = r->e[r->idx];
+    DEAD_RING* ring = &s_dead;
+    void* old = ring->e[ring->idx];
     if (old) func_001dc978(old, 4.0f);
-    r->e[r->idx] = e;
-    r->idx = (r->idx + 1) % 4;
+    ring->e[ring->idx] = e;
+    ring->idx = (ring->idx + 1) % 4;
 }
 
 }  // namespace YS

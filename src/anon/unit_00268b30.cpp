@@ -154,9 +154,9 @@ s32 func_00257070(s32 a) asm("func_00257070");
 // Record returned by func_00281180; only the word passed to YS__PARTRAM__recharge is known.
 struct CmMemberRec {
     u8 pad_0x0[0x244];
-    u32 field_244;    // 0x244 YS::PARTRAM handle
+    u32 partram;    // 0x244 YS::PARTRAM handle
 };
-typedef char check_CmMemberRec_field_244[((u32)&((CmMemberRec*)0)->field_244 == 0x244) ? 1 : -1];
+typedef char check_CmMemberRec_field_244[((u32)&((CmMemberRec*)0)->partram == 0x244) ? 1 : -1];
 CmMemberRec* func_00281180(void* p, s32 i) asm("func_00281180");
 void YS__PARTRAM__recharge(u32 a) asm("YS__PARTRAM__recharge");
 void Tz__CmEquip__SetupTop(void) asm("Tz__CmEquip__SetupTop");
@@ -215,7 +215,7 @@ void Tz__CmEquip__CtrlEquip(void) {
         func_00287c30();
         func_0028f7e8(2);
         Tz__CmEquip__CheckAutoReplenishment();
-        YS__PARTRAM__recharge(func_00281180(D_0035f010_8db8, func_00257070(1))->field_244);
+        YS__PARTRAM__recharge(func_00281180(D_0035f010_8db8, func_00257070(1))->partram);
         Tz__CmEquip__SetupTop();
         return;
     }
@@ -236,7 +236,7 @@ void Tz__CmEquip__CtrlEquip(void) {
             cmequip_pack_and_sort();
             statwin_stop_all_parts(D_0035f018_8db8);
             Tz__CmEquip__CheckAutoReplenishment();
-            YS__PARTRAM__recharge(func_00281180(D_0035f010_8db8, func_00257070(1))->field_244);
+            YS__PARTRAM__recharge(func_00281180(D_0035f010_8db8, func_00257070(1))->partram);
             func_00287da0();
             break;
         case -7:

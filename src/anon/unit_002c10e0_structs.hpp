@@ -32,14 +32,14 @@ struct WmTotalInfo {
     DkSprite digits[3];       // 0x258: numbers from makeNumber(a, 3)
     DkSprite seq_720;         // 0x720
     DkSprite digits2[2];      // 0x8b8: numbers from makeNumber(b, 2)
-    u32 field_be8;              // 0xbe8: passed to to_236830
+    u32 image;              // 0xbe8: passed to to_236830
 };
 U2C10E0_CHECK(WmTotalInfo, obj2d, 0x1c);
 U2C10E0_CHECK(WmTotalInfo, seq_c0, 0xc0);
 U2C10E0_CHECK(WmTotalInfo, digits, 0x258);
 U2C10E0_CHECK(WmTotalInfo, seq_720, 0x720);
 U2C10E0_CHECK(WmTotalInfo, digits2, 0x8b8);
-U2C10E0_CHECK(WmTotalInfo, field_be8, 0xbe8);
+U2C10E0_CHECK(WmTotalInfo, image, 0xbe8);
 typedef char check_u2c10e0_WmTotalInfo_size[(sizeof(WmTotalInfo) == 3052) ? 1 : -1];
 
 // Record reached through worldmap::Player +0x12c (f32 at 0x24 read by ActionDash).

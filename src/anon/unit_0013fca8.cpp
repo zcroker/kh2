@@ -83,7 +83,7 @@ void ObjCamera::initRadius() {
 // ---- 0013fd88 from src/anon/misc_1.cpp
 namespace n0013fd88 {
 void dk_objcamera_clear_c4(void* self) asm("_Z21dk_objcamera_clear_c4Pv");
-void dk_objcamera_clear_c4(void* self) { *(s32*)&((ObjCamData*)self)->field_c4 = 0; }
+void dk_objcamera_clear_c4(void* self) { *(s32*)&((ObjCamData*)self)->subj_pitch = 0; }
 }  // namespace n0013fd88
 
 // ---- 0013fd90 from src/harata/libdk/objcamera.cpp
@@ -412,9 +412,9 @@ static inline void addv(V4* out, V4* a, V4* b) {
 }
 void dk__ObjCamera__calcSubjective(ObjCamData* p) asm("dk__ObjCamera__calcSubjective");
 void dk__ObjCamera__calcSubjective(ObjCamData* p) {
-    p->field_c0 = func_0017ce10(p->field_c0);
-    f32 v = func_0017ce10(p->field_c4);
-    f32* pv = &p->field_c4;
+    p->subj_yaw = func_0017ce10(p->subj_yaw);
+    f32 v = func_0017ce10(p->subj_pitch);
+    f32* pv = &p->subj_pitch;
     *pv = v;
     if (D_004573f4 < v) *pv = D_004573f4;
     else if (v < D_004573f0) *pv = D_004573f0;
@@ -423,8 +423,8 @@ void dk__ObjCamera__calcSubjective(ObjCamData* p) {
     d.w = d.y = d.x = 0.0f;
     d.z = 350.0f;
     fmatrix_set_identity(m);
-    func_0011b6d8(m, p->field_c4);
-    func_0011b720(m, p->field_c0);
+    func_0011b6d8(m, p->subj_pitch);
+    func_0011b720(m, p->subj_yaw);
     mulv(&d, m, &d);
     addv((V4*)p->field_80, (V4*)p->field_60, &d);
 }
@@ -467,9 +467,9 @@ void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) {
     f32 x = dk__ObjCamera__getTargetYaw(p);
     c->field_50 = x;
     c->field_4c = x;
-    c->field_c0 = x + 3.1415925f;
+    c->subj_yaw = x + 3.1415925f;
     if (!func_0019c4d0(c->target) && (in->f0 & 0xc0000)) {
-        c->field_c4 -= in->f36 * in->f44 * D_004573ec * k;
+        c->subj_pitch -= in->f36 * in->f44 * D_004573ec * k;
     }
     dk__ObjCamera__calcSubjective(p);
 }

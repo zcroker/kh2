@@ -86,9 +86,9 @@ s32 vsprintf(char*, const char*, va_list);
 
 struct StopTableHdr { u32 f_0; u32 count; };  // then count 8-byte entries
 u8* YS__STOP_TABLE__Get(u8* p, u32 key) {
-    u32* r = (u32*)bsearch(key & 0xffff7fff, p + 8, ((StopTableHdr*)p)->count, 8, &D_0031eec8);
-    if (r == 0) return 0;
-    return p + r[1];
+    u32* entry = (u32*)bsearch(key & 0xffff7fff, p + 8, ((StopTableHdr*)p)->count, 8, &D_0031eec8);
+    if (entry == 0) return 0;
+    return p + entry[1];
 }
 
 static inline bool has4(Prop4* p) { return p && p->val; }
@@ -116,13 +116,13 @@ void u_tail4_00192048(u32 id, u32, u32, u32) asm("_Z16u_tail4_00192048jjjj");
 void u_tail4_00192048(u32 id, u32, u32, u32)
 {
     NoTail g;
-    u8* r = 0;
+    u8* stop_entry = 0;
     for (s32 i = 0; i < 3; i++) {
         u8* o = s_files[i].data;
-        if (o && (r = YS__STOP_TABLE__Get(o, id))) break;
+        if (o && (stop_entry = YS__STOP_TABLE__Get(o, id))) break;
     }
-    if (!r) r = YS__STOP_TABLE__Get(s_files[1].data, 0x8adc);
-    if (id - 19136 < 3) YS__MESSAGE__format_six_numbers(r);
+    if (!stop_entry) stop_entry = YS__STOP_TABLE__Get(s_files[1].data, 0x8adc);
+    if (id - 19136 < 3) YS__MESSAGE__format_six_numbers(stop_entry);
 }
 
 extern "C" {
@@ -214,9 +214,9 @@ u8* message_next_page(u8* p) {
         if (YS__MESSAGE__is_control_code(p, 0)) {
             if (*p == 16) return YS__MESSAGE__each(p);
         }
-        u8* v = YS__MESSAGE__each(p);
-        if (v == 0) return 0;
-        p = v;
+        u8* next = YS__MESSAGE__each(p);
+        if (next == 0) return 0;
+        p = next;
     }
 }
 
@@ -227,7 +227,7 @@ s32 YS__MESSAGE__is_control_code(u8* p, s32 i) {
 // Decodes the text code at p[i]: plain codes >= 32, two-byte codes 25..31 + next byte, else -1.
 s32 message_decode_char(u8* p, s32 i) {
     u32 c = p[i];
-    s32 r = c - 32;
+    s32 char_code = c - 32;
     if (c < 32) {
         if ((u8)(c - 25) < 7) {
             i++;
@@ -235,7 +235,7 @@ s32 message_decode_char(u8* p, s32 i) {
         }
         return -1;
     }
-    return r;
+    return char_code;
 }
 
 s32 YS__MESSAGE__get_short(u8* p, s32 i) {
@@ -370,17 +370,17 @@ void YS__MESSAGE__measure_line(u8* p, MsgFont* font, MsgStyle st, R192868* out) 
 
 struct P2 { u32 x, y; };
 typedef u8* (*LineFn)(u8*, MsgFont*, MsgStyle*, R192868*);
-void message_measure_text(u8* a0, MsgFont* a1, MsgStyle c, P2* a3) {
+void message_measure_text(u8* text, MsgFont* font, MsgStyle c, P2* out_size) {
     P2 l;
     l.x = 0; l.y = 0;
-    a3->x = 0; a3->y = 0;
-    while (a0) {
-        a0 = ((LineFn)message_measure_line)(a0, a1, &c, (R192868*)&l);
-        a3->x = l.x < a3->x ? a3->x : l.x;
-        a3->y = l.y < a3->y ? a3->y : l.y;
+    out_size->x = 0; out_size->y = 0;
+    while (text) {
+        text = ((LineFn)message_measure_line)(text, font, &c, (R192868*)&l);
+        out_size->x = l.x < out_size->x ? out_size->x : l.x;
+        out_size->y = l.y < out_size->y ? out_size->y : l.y;
     }
-    a3->x = (a3->x + 1) & ~1;
-    a3->y = (a3->y + 1) & ~1;
+    out_size->x = (out_size->x + 1) & ~1;
+    out_size->y = (out_size->y + 1) & ~1;
 }
 
 s32 YS__MESSAGE__get_line_length(u8* p) {
@@ -400,14 +400,14 @@ s32 YS__MESSAGE__get_line_length(u8* p) {
 
 namespace YS {
 int MESSAGE::get_size() const {
-    u8* v = (u8*)this;
+    u8* cur = (u8*)this;
     u8* s = (u8*)this;
     int n = 0;
-    if (v) {
+    if (cur) {
         do {
-            n = v - s;
-            v = YS__MESSAGE__each(v);
-        } while (v);
+            n = cur - s;
+            cur = YS__MESSAGE__each(cur);
+        } while (cur);
     }
     return n;
 }

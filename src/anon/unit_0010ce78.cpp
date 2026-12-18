@@ -56,7 +56,7 @@ s32 func_0010cdd8(u8* o) asm("func_0010cdd8");
 s32 func_0010cdd8(u8* o)
 {
     u32 t = ((kn::FriendLayout*)o)->field_cec;
-    if (t && ((kn::FriendLayout*)o)->field_9f4 != t) return 1;
+    if (t && ((kn::FriendLayout*)o)->target != t) return 1;
     V10ce d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(o);
     f32 r = kn__FriendPersonality__getLostTargetDistance(((kn::FriendLayout*)o)->personality);
     r = r * r;

@@ -69,9 +69,9 @@ void func_0022ba08(u32 a0, u32 a1) {
     dk__Octree__setSkipAll();
 }
 
-void func_0022ba88(u32 a0) {
+void func_0022ba88(u32 task) {
     if (func_002ef7b8() == 0) {
-        TASK__kill(a0, 0);
+        TASK__kill(task, 0);
         return;
     }
     s32 p = func_002ef7a0(6, 0);

@@ -1975,7 +1975,7 @@ void YS__PRIZEBOX__get(u8* p, u8* t) {
     YS_PRIZE(p)->getter = (YsCmdObj*)t;
     if (is_result_0x883(p)) {
         if (YS_PRIZE(p)->getter->flags_588 & 0x80) YS__SIGNAL__Call(81, 1);
-        YS_PRIZE(p)->getter->field_acc++;
+        YS_PRIZE(p)->getter->present_count++;
     } else {
         void* r = YS__ITEM__WhereGet((void*)YS_PRIZE(p)->item, func_0016a070(YS_PRIZE(p)->getter), 1);
         if (r) YS__ITEM__Get((void*)YS_PRIZE(p)->item, r, 0);
@@ -2261,9 +2261,9 @@ void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) {
     s32 i;
     if (!n) return;
     YS__OBJ__get_target_pos(buf, p);
-    if (YS_CMDOBJ(p)->field_acc < n) n = YS_CMDOBJ(p)->field_acc;
+    if (YS_CMDOBJ(p)->present_count < n) n = YS_CMDOBJ(p)->present_count;
     for (i = 0; i < n; i++) YS__OBJENTRY__Appear(2179, buf, 0.0f);
-    YS_CMDOBJ(p)->field_acc -= n;
+    YS_CMDOBJ(p)->present_count -= n;
     if (YS_CMDOBJ(p)->flags_588 & 0x80) YS__SIGNAL__Call(80, n);
 }
 }  // namespace n001bfcc8

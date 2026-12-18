@@ -12,7 +12,7 @@
 // One YI::SEQUENCE slot in a MultiSeq array (380 bytes, stride 380).
 struct Seq878 {
     u8 pad_0x0[0x114];
-    s32 field_114;      // passed to GetLoopMode / func_00239d30
+    s32 cur_number;      // passed to GetLoopMode / func_00239d30
     u8 pad_0x118[0x158 - 0x118];
     u32 number;         // compared and passed to YI::SEQUENCE::SetNumber
     u32 field_15c;
@@ -23,7 +23,7 @@ struct Seq878 {
     u32 field_16c;
     u8 pad_0x170[0x17c - 0x170];
 };
-U28C878_CHECK(Seq878, field_114, 0x114);
+U28C878_CHECK(Seq878, cur_number, 0x114);
 U28C878_CHECK(Seq878, number, 0x158);
 U28C878_CHECK(Seq878, field_15c, 0x15c);
 U28C878_CHECK(Seq878, field_160, 0x160);

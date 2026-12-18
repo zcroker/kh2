@@ -48,21 +48,21 @@ public:
     void setGsTex0(u64 v);
     void setGsTex1(u64 v);
 };
-void RectBase::setGsPrim(u64 v) { reinterpret_cast<RectBaseLayout*>(this)->gs_prim = v; }
-void RectBase::setGsUV(u64 a0, u64 a1) {
-    reinterpret_cast<RectBaseLayout*>(this)->gs_uv_d0 = a0;
-    reinterpret_cast<RectBaseLayout*>(this)->gs_uv_e0 = a1;
+void RectBase::setGsPrim(u64 prim) { reinterpret_cast<RectBaseLayout*>(this)->gs_prim = prim; }
+void RectBase::setGsUV(u64 uv0, u64 uv1) {
+    reinterpret_cast<RectBaseLayout*>(this)->gs_uv_d0 = uv0;
+    reinterpret_cast<RectBaseLayout*>(this)->gs_uv_e0 = uv1;
 }
 // 14b5f8 (never written before): the second UV register pair
-void func_0014b5f8(u8* p, u64 a0, u64 a1) asm("func_0014b5f8");
-void func_0014b5f8(u8* p, u64 a0, u64 a1) {
-    ((RectBaseLayout*)p)->gs_uv_d8 = a0;
-    ((RectBaseLayout*)p)->gs_uv_e8 = a1;
+void func_0014b5f8(u8* p, u64 uv0, u64 uv1) asm("func_0014b5f8");
+void func_0014b5f8(u8* p, u64 uv0, u64 uv1) {
+    ((RectBaseLayout*)p)->gs_uv_d8 = uv0;
+    ((RectBaseLayout*)p)->gs_uv_e8 = uv1;
 }
-void RectBase::setGsFrame(u64 v) { reinterpret_cast<RectBaseLayout*>(this)->gs_frame = v; }
-void RectBase::setGsZbuf(u64 v) { reinterpret_cast<RectBaseLayout*>(this)->gs_zbuf = v; }
-void RectBase::setGsTest(u64 v) { reinterpret_cast<RectBaseLayout*>(this)->gs_test = v; }
-void RectBase::setGsAlpha(u64 v) { reinterpret_cast<RectBaseLayout*>(this)->gs_alpha = v; }
-void RectBase::setGsTex0(u64 v) { reinterpret_cast<RectBaseLayout*>(this)->gs_tex0 = v; }
-void RectBase::setGsTex1(u64 v) { reinterpret_cast<RectBaseLayout*>(this)->gs_tex1 = v; }
+void RectBase::setGsFrame(u64 frame) { reinterpret_cast<RectBaseLayout*>(this)->gs_frame = frame; }
+void RectBase::setGsZbuf(u64 zbuf) { reinterpret_cast<RectBaseLayout*>(this)->gs_zbuf = zbuf; }
+void RectBase::setGsTest(u64 test) { reinterpret_cast<RectBaseLayout*>(this)->gs_test = test; }
+void RectBase::setGsAlpha(u64 alpha) { reinterpret_cast<RectBaseLayout*>(this)->gs_alpha = alpha; }
+void RectBase::setGsTex0(u64 tex0) { reinterpret_cast<RectBaseLayout*>(this)->gs_tex0 = tex0; }
+void RectBase::setGsTex1(u64 tex1) { reinterpret_cast<RectBaseLayout*>(this)->gs_tex1 = tex1; }
 }  // namespace dk

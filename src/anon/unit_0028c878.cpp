@@ -765,7 +765,7 @@ u32 Tz__MenuUtil__SprtIsLoop(u32 self) {
     if (self != 0) {
         if (dk_obj2d_is_registered(self) != 0) {
             u32 p = self + 24;
-            u32 v = func_00239d30(p, ((Seq878*)p)->field_114);
+            u32 v = func_00239d30(p, ((Seq878*)p)->cur_number);
             ret = ((v & 0xff) != 0);
         }
     }
@@ -1282,7 +1282,7 @@ u8 multiseq_get_seq_loop_mode(u8* o, s32 i) asm("multiseq_get_seq_loop_mode");
 u8 multiseq_get_seq_loop_mode(u8* o, s32 i) {
     dk_obj2d_is_registered(o);
     Seq878* s = &((MultiSeq878*)o)->seqs[i];
-    return seq_get_loop_mode(s, s->field_114);
+    return seq_get_loop_mode(s, s->cur_number);
 }
 }  // namespace n0028e6c0
 

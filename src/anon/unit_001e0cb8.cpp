@@ -2069,8 +2069,8 @@ s32 pppGetPdata(u8* o) {
   s32 r = 0;
   s32* p;
   u8 idx;
-  p = (s32*)((PppMng*)o)->field_88;
-  idx = ((PppMng*)o)->field_93;
+  p = (s32*)((PppMng*)o)->part_data;
+  idx = ((PppMng*)o)->part_index;
   p = ppp_counted_list_items(p);  // ptr_add4
   s32 n = *p++;
   s32 i;
@@ -2371,7 +2371,7 @@ u8 dpd_set_vsf_data(void*, void*) asm("dpd_set_vsf_data");
 /*TARGET 001e41e0*/
 s32 dpd_set_object_data(u8* p) asm("dpd_set_object_data");
 s32 dpd_set_object_data(u8* p) {
-    void* q = (void*)((PppMng*)p)->field_88;
+    void* q = (void*)((PppMng*)p)->part_data;
     void* t;
     q = ppp_counted_list_items(q);  // ptr_add4
     t = ppp_counted_list_skip(q, 2);
@@ -3045,12 +3045,12 @@ void ppp_vcache_alloc_tex(u32 a0, u32 a1) {
     u32 a3 = (u32)(((PppMng*)a1)->field_91);
     s32 v0 = ppp_vcache_alloc(a0, 34u, s0, a3);
     if (v0 < 0) {
-        ((PppMng*)s0)->field_9c = (u16)0u;
+        ((PppMng*)s0)->tex_tbp = (u16)0u;
         return;
     }
     u32 t7 = (u32)(v0 << 7);
     t7 = (u32)((s32)t7 + (11264));
-    ((PppMng*)s0)->field_9c = (u16)t7;
+    ((PppMng*)s0)->tex_tbp = (u16)t7;
 }
 }  // namespace n001e5f40
 
@@ -3065,12 +3065,12 @@ void ppp_vcache_alloc_clut(u32 a0, u32 a1) {
     u32 a3 = (u32)(((PppMng*)a1)->field_92);
     s32 v0 = ppp_vcache_alloc(a0, 20u, s0, a3);
     if (v0 < 0) {
-        ((PppMng*)s0)->field_9e = (u16)0u;
+        ((PppMng*)s0)->clut_cbp = (u16)0u;
         return;
     }
     u32 t7 = (u32)(v0 << 5);
     t7 = (u32)((s32)t7 + (15744));
-    ((PppMng*)s0)->field_9e = (u16)t7;
+    ((PppMng*)s0)->clut_cbp = (u16)t7;
 }
 }  // namespace n001e5f88
 
@@ -3703,8 +3703,8 @@ void pppStartPart(void*, u32, s32) asm("pppStartPart");
 s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) asm("pppStartPartMng");
 s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) {
     PppMng* m = (PppMng*)p;
-    m->field_88 = a;
-    m->field_93 = b;
+    m->part_data = a;
+    m->part_index = b;
     m->field_94 = c;
     m->field_a4 = f;
     m->field_a0 = 0;

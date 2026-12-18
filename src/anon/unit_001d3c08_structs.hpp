@@ -38,8 +38,8 @@ struct U1d3c08SpecialEntry {
 struct U1d3c08Attack {
     u8 field_0;          // 0x00, key of the score table
     u8 pad_0x1[0x41];
-    u16 field_42;        // 0x42, passed to YS__MISSION_COUNT__add_decayed
+    u16 mission_score;        // 0x42, passed to YS__MISSION_COUNT__add_decayed
 };
-U1D3C08_CHECK(U1d3c08Attack, field_42, 0x42);
+U1D3C08_CHECK(U1d3c08Attack, mission_score, 0x42);
 
 #endif

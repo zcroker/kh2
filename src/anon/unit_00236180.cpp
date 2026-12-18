@@ -403,7 +403,7 @@ void func_00236830(void* a0) {
     u64 t6;
     s32 t7;
 
-    if (((YiImageRaw*)a0)->field_190 != 0) {
+    if (((YiImageRaw*)a0)->use_cache != 0) {
         YI__IMAGE_CACHE__Load(a0);
         return;
     }

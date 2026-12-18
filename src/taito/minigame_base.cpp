@@ -202,9 +202,9 @@ void Ti::MiniGame::make_data_path(char* out, char* name) {
 
 s32 Ti::MiniGame::type() {
     MG* g = ti_mini_game_current;
-    s32 r = 6;
-    if (g != 0) r = g->type;
-    return r;
+    s32 game_type = 6;
+    if (g != 0) game_type = g->type;
+    return game_type;
 }
 
 u8 Ti::MiniGame::be_ready() {
@@ -238,11 +238,11 @@ u32 Ti__MiniGame__is_enable_unit(u32 a) {
 u32 vf_culling(void* f, void* box) { return aabbox_transform_vertices((u8*)f + 16, box); }
 
 u32 Ti::MiniGame::is_visible(const void* box) {
-    u32 r = 0;
+    u32 visible = 0;
     if (((MG*)this)->drawn != 0) {
-        r = vf_culling(this, (void*)box) != 0;
+        visible = vf_culling(this, (void*)box) != 0;
     }
-    return r;
+    return visible;
 }
 
 void minigame_current_call_slot12(u32 a0) {
@@ -252,8 +252,8 @@ void minigame_current_call_slot12(u32 a0) {
     }
 }
 
-void Ti__MiniGame__task_proc_view_info(MdlRef* r) {
-    u8* mdl = r->mdl + 16;
+void Ti__MiniGame__task_proc_view_info(MdlRef* view_ref) {
+    u8* mdl = view_ref->mdl + 16;
     M4 m;
     MCOPY(&m, func_00106ad0(kn__getProjection(1)));
     MMulTo(&m, &m, (M4*)kn__getCamera(1)->viewMatrix);
@@ -307,10 +307,10 @@ u8 Ti__MiniGame__prize_is_visible(void* a0, V2c* pos) {
     V2c hi(100.0f, 100.0f, 100.0f, 0.0f);
     Box2c box;
     Mat2c m;
-    V2c* r3 = &m.r[3];
+    V2c* trans_row = &m.r[3];
     func_001444c8(&box, &lo, &hi);
     fmatrix_set_identity(&m);
-    *r3 = *pos;
+    *trans_row = *pos;
     m.r[3].w = 1.0f;
     dk__Aabbox__mulMatrix(&box, &m);
     return vf_culling(ti_mini_game_current, &box) != 0;
@@ -325,10 +325,10 @@ void wt_002cf058(u8* self, MGObj* obj) {
     T2cf* t = obj->zone;
     if (t->kind != 3) return;
     f32 zero = 0.0f;
-    V2cf v(t->x, t->y, t->z, zero);
+    V2cf zone_pos(t->x, t->y, t->z, zero);
     M2cf m;
     fmatrix_set_identity(&m);
-    trans2cf(&m, &v);
+    trans2cf(&m, &zone_pos);
     V2cf lo, hi;
     Box2cf box;
     lo.x = 1.0f;

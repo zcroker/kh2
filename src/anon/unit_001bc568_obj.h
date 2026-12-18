@@ -21,13 +21,13 @@ struct YsCmdObjSub {
 // YS::OBJ (the player object a PLAYER_COMMAND belongs to, prize targets).
 struct YsCmdObj : YsObj {
     u8 pad_0x9b4[0x118];
-    s32 field_acc;              // 0xacc prize counter
+    s32 present_count;              // 0xacc prize counter
     u8 pad_0xad0[0x70];
     u8* field_b40;              // 0xb40
     u8 pad_0xb44[0xc];
     s32 field_b50;              // 0xb50 mode
 };
-YSC_CHECK(YsCmdObj, field_acc, 0xacc);
+YSC_CHECK(YsCmdObj, present_count, 0xacc);
 YSC_CHECK(YsCmdObj, field_b40, 0xb40);
 YSC_CHECK(YsCmdObj, field_b50, 0xb50);
 

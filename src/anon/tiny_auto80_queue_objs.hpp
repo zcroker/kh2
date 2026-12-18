@@ -67,7 +67,7 @@ struct Ta80B40 {
 // sa::READ_WK (event read work).
 struct Ta80ReadWk {
     u8 pad_0x0[0x14];
-    u32 field_14;          // 0x14 passed to ryj::PAX::Setup
+    u32 pax_data;          // 0x14 passed to ryj::PAX::Setup
     u32 buffer;            // 0x18 event heap block
 };
 
@@ -331,7 +331,7 @@ TA80_CHECK(Ta80YsObj, field_b18, 0xb18);
 TA80_CHECK(Ta80YsObj, field_b1c, 0xb1c);
 TA80_CHECK(Ta80YsObj, field_b40, 0xb40);
 TA80_CHECK(Ta80B40, flags, 0x2c);
-TA80_CHECK(Ta80ReadWk, field_14, 0x14);
+TA80_CHECK(Ta80ReadWk, pax_data, 0x14);
 TA80_CHECK(Ta80ReadWk, buffer, 0x18);
 TA80_CHECK(Ta80Obj239cf0, table, 0xb4);
 TA80_CHECK(Ta80Obj239cf0, index, 0x114);

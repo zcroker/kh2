@@ -292,7 +292,7 @@ void getBaseNum(u8*, s32) asm("_ZN2dk13WM_TOTAL_INFO10getBaseNumEi");
 void func_002c16e8(WmTotalInfo* self) asm("func_002c16e8");
 void func_002c16e8(WmTotalInfo* self) {
     u8* s = (u8*)&self->obj2d;
-    to_236830(self->field_be8);
+    to_236830(self->image);
     if (isLeave(s)) return;
     getNum(s);
     getBaseNum((u8*)self, 2);

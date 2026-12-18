@@ -30,7 +30,7 @@ struct YiImageRaw {
     u8 tex_xfer[0x60]; // 0x40 sceGsLoadImage for the texture
     u8 clut_xfer[0x60];// 0xa0 sceGsLoadImage for the CLUT
     u8 pad_100[0x90];  // 0x100 GIF packet
-    u8 field_190;      // 0x190 nonzero: upload through YI__IMAGE_CACHE__Load
+    u8 use_cache;      // 0x190 nonzero: upload through YI__IMAGE_CACHE__Load
     u8 pad_191[3];
     u32 field_194;     // 0x194
     s8* gray_done;     // 0x198 set to 1 by ClutGray
@@ -52,7 +52,7 @@ typedef char check_YiImageRaw_tex_psm[(offsetof(YiImageRaw, tex_psm) == 0x1c) ? 
 typedef char check_YiImageRaw_clut_psm[(offsetof(YiImageRaw, u30) == 0x30) ? 1 : -1];
 typedef char check_YiImageRaw_tex_data[(offsetof(YiImageRaw, tex_data) == 0x38) ? 1 : -1];
 typedef char check_YiImageRaw_clut_xfer[(offsetof(YiImageRaw, clut_xfer) == 0xa0) ? 1 : -1];
-typedef char check_YiImageRaw_field_190[(offsetof(YiImageRaw, field_190) == 0x190) ? 1 : -1];
+typedef char check_YiImageRaw_field_190[(offsetof(YiImageRaw, use_cache) == 0x190) ? 1 : -1];
 typedef char check_YiImageRaw_gray_done[(offsetof(YiImageRaw, gray_done) == 0x198) ? 1 : -1];
 typedef char check_YiImageFreezeRaw_images[(offsetof(YiImageFreezeRaw, images) == 0x14) ? 1 : -1];
 typedef char check_YiImageFreezeRaw_size[(sizeof(YiImageFreezeRaw) == 0x18) ? 1 : -1];

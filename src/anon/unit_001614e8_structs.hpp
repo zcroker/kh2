@@ -26,11 +26,11 @@ M1614_CHECK(DkMotion1614, field_54, 0x54);
 // Owner object fields read by dk__Motion__calc.
 struct DkMotionOwner1614 {
     u8 pad_0x0[0x1c0];
-    u32 field_1c0;              // 0x1c0 handle passed to kn__ModelObj__calcWithMatrix/kn__ModelObj__calc
+    u32 model;              // 0x1c0 handle passed to kn__ModelObj__calcWithMatrix/kn__ModelObj__calc
     u8 pad_0x1c4[0x200 - 0x1c4];
     u8 field_200[4];            // 0x200 buffer passed with it
 };
-M1614_CHECK(DkMotionOwner1614, field_1c0, 0x1c0);
+M1614_CHECK(DkMotionOwner1614, model, 0x1c0);
 M1614_CHECK(DkMotionOwner1614, field_200, 0x200);
 
 // Six packed floats (two xyz triples) and the padded vec4 pair they are copied into.

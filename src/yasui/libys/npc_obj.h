@@ -73,9 +73,9 @@ YSNPC_CHECK(YsNpc, time_param, 0xb10);
 // Data block at YsUnitGroup.data.
 struct YsUnitGroupData {
     u8 pad_0x0[0xa];
-    u16 field_a;           // 0x0a passed to YS::NPC::RTN_ACTION::lot
+    u16 entry_count;           // 0x0a passed to YS::NPC::RTN_ACTION::lot
 };
-YSNPC_CHECK(YsUnitGroupData, field_a, 0xa);
+YSNPC_CHECK(YsUnitGroupData, entry_count, 0xa);
 
 // YS::UNIT_GROUP as YsObj.unit_group points at it.
 struct YsUnitGroup {

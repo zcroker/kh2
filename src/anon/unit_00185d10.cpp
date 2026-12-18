@@ -1591,7 +1591,7 @@ void YS::SHEET::mpdrive(f32 ratio) {
     f32 f0 = ratio;
     u32 t7 = (u32)YS_SHEET(this)->field_12c;
     f32 f12 = ((YsSheetSub12c*)t7)->field_1c;
-    u32 a0 = ((YsSheetMpdrive*)this)->field_48c;
+    u32 a0 = ((YsSheetMpdrive*)this)->sheet;
     f12 = (f32)(f12 * f0);
     YS__SHEET__set_mpdrive_time(a0, f12);
 }

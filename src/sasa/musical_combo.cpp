@@ -190,8 +190,8 @@ void sa__MUSICAL_COMBO__createCircle(W2023Self* s, s32 i, u32 z1, u32 z2, f32 x)
     W2023_show(p->obj);
 }
 
-void sa__MUSICAL_COMBO__updateGauge(u8* a0) {
-    sa__MUSICAL_COMBO__createCircle((W2023Self*)a0, 1, 200, 0, (f32)((W2023Self*)a0)->gauge);
+void sa__MUSICAL_COMBO__updateGauge(u8* combo) {
+    sa__MUSICAL_COMBO__createCircle((W2023Self*)combo, 1, 200, 0, (f32)((W2023Self*)combo)->gauge);
 }
 
 void sa__MUSICAL_COMBO__update(void* p) {
@@ -203,25 +203,25 @@ static inline void call20(u8* a0) {
     (*(void (**)(u8*))(*(u8**)a0 + 20))(a0);
 }
 
-void sa__MUSICAL_COMBO__close(u8* a0) {
-    u8* s = a0;
-    call20(a0);
-    call20(a0 + 440);
+void sa__MUSICAL_COMBO__close(u8* combo) {
+    u8* s = combo;
+    call20(combo);
+    call20(combo + 440);
     s32 i = 1;
     do {
         call20(s + 864);
         i--;
         s += 848;
     } while (i >= 0);
-    dk_Obj2D_leave(a0 + 2560);
+    dk_Obj2D_leave(combo + 2560);
 }
 
-void func_00229e08(u8* a0, s32 v) { ((W2023Self*)a0)->b98 = v; }
+void func_00229e08(u8* combo, s32 base) { ((W2023Self*)combo)->b98 = base; }
 
-void func_00229e10(u8* a0, s32 v) {
-    s32 d = ((W2023Self*)a0)->b98 - v;
+void func_00229e10(u8* combo, s32 amount) {
+    s32 d = ((W2023Self*)combo)->b98 - amount;
     if (d < 0) d = 0;
-    ((W2023Self*)a0)->gauge = d;
+    ((W2023Self*)combo)->gauge = d;
 }
 
 }  // extern "C"

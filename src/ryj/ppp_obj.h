@@ -39,16 +39,16 @@ struct PppMng {
     u8 loop;               // 0x84 nonzero: run loops
     u8 loop_end;           // 0x85 set to 1 by pppLoopEnd
     u16 field_86;          // 0x86 (8 after ppp_part_mng_clear)
-    u32 field_88;          // 0x88 data passed to pppStartPartMng
+    u32 part_data;          // 0x88 data passed to pppStartPartMng
     union { u8* field_8c; s32 field_8c_i; };  // 0x8c part data (bit masks at +0xc0/+0xd0/+0xe0)
     u8 pad_0x90;
     u8 field_91;           // 0x91 passed to ppp_vcache_alloc (ppp_vcache_alloc_tex)
     u8 field_92;           // 0x92 passed to ppp_vcache_alloc (ppp_vcache_alloc_clut)
-    u8 field_93;           // 0x93 index set by pppStartPartMng
+    u8 part_index;           // 0x93 index set by pppStartPartMng
     u32 field_94;          // 0x94
     u8 pad_0x98[4];
-    u16 field_9c;          // 0x9c set by ppp_vcache_alloc_tex
-    u16 field_9e;          // 0x9e set by ppp_vcache_alloc_clut
+    u16 tex_tbp;          // 0x9c set by ppp_vcache_alloc_tex
+    u16 clut_cbp;          // 0x9e set by ppp_vcache_alloc_clut
     u32 field_a0;          // 0xa0
     f32 field_a4;          // 0xa4 > 0 means waiting (pppPartMngIsWaiting)
     union {                // 0xa8
@@ -89,7 +89,7 @@ PPP_CHECK(PppMng, field_86, 0x86);
 PPP_CHECK(PppMng, field_8c, 0x8c);
 PPP_CHECK(PppMng, field_91, 0x91);
 PPP_CHECK(PppMng, field_94, 0x94);
-PPP_CHECK(PppMng, field_9c, 0x9c);
+PPP_CHECK(PppMng, tex_tbp, 0x9c);
 PPP_CHECK(PppMng, field_a4, 0xa4);
 PPP_CHECK(PppMng, flags, 0xa8);
 PPP_CHECK(PppMng, stop, 0xa9);

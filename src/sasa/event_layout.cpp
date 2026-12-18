@@ -150,33 +150,33 @@ void sa__EVENT__set_bin_seq_mission_effect(W291S22* s) {
 }
 
 s32 event_mission_effect_is_alive(void) {
-    s32 v = 0;
-    while ((v = ryj__PAX__each_group(sa_event_mission_effect_pax, 0, v)) != 0) {
-        if (sa_event_mission_effect == v) return 1;
+    s32 group = 0;
+    while ((group = ryj__PAX__each_group(sa_event_mission_effect_pax, 0, group)) != 0) {
+        if (sa_event_mission_effect == group) return 1;
     }
     return 0;
 }
 
 void sa__EVENT__callTag(s32 a);
 
-void func_0022c7c0(u8* a0) {
-    EvCmdH* c = (EvCmdH*)a0;
+void func_0022c7c0(u8* cmd) {
+    EvCmdH* c = (EvCmdH*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
     if (sa__EVENT__isJumpMode(c->start) != 0) {
         return;
     }
-    s32 v0 = func_00227ca8(c->data_8);
-    if (v0 >= 100) {
-        sa__EVENT__callTag(v0);
+    s32 tag = func_00227ca8(c->data_8);
+    if (tag >= 100) {
+        sa__EVENT__callTag(tag);
         return;
     }
     u32 fp = D_0035de8c;
     if (fp == 0) {
         return;
     }
-    ((void (*)(s32))fp)(v0);
+    ((void (*)(s32))fp)(tag);
 }
 
 // The casts through f32* keep the original load/store order (plain field access reschedules).
@@ -204,8 +204,8 @@ void sa__EVENT__callTag(s32 a) {
     }
 }
 
-void func_0022c998(u8* a0) {
-    EvCmdUH* c = (EvCmdUH*)a0;
+void func_0022c998(u8* cmd) {
+    EvCmdUH* c = (EvCmdUH*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
@@ -216,7 +216,7 @@ void func_0022c998(u8* a0) {
     dk::TREASURE_INFO::openEventInfo(c->field_6);
 }
 
-void sa__EVENT__set_bin_light(u32 a0) { sa_event_light_table = (Tbl*)a0; }
+void sa__EVENT__set_bin_light(u32 light_table) { sa_event_light_table = (Tbl*)light_table; }
 
 void sa__EVENT__light_ctrl(void) {
     Tbl* t = sa_event_light_table;
@@ -234,8 +234,8 @@ void sa__EVENT__light_ctrl(void) {
         Obj* o = func_00227d10(e->id);
         if (!o || !o->act.p) continue;
         if (!YS__OBJ__is_valid(o->act.p)) continue;
-        s32 v = event_idx_find_data(e->id);
-        o->act.p->f1704 = v;
+        s32 data_idx = event_idx_find_data(e->id);
+        o->act.p->f1704 = data_idx;
         o->act.p->f1904 = d;
     }
 }
@@ -255,21 +255,21 @@ void sa__EVENT__set_bin_vib_data(u8* p) {
     YI__VIBRATION__Create(c->data_8);
 }
 
-void sa__EVENT__vibTask(u8* a0) {
-    TASK* t = (TASK*)a0;
+void sa__EVENT__vibTask(u8* task) {
+    TASK* t = (TASK*)task;
     EvVObj* p = t->work_obj;
-    if (YI__VIBRATION__IsBusy(a0) != 0) {
+    if (YI__VIBRATION__IsBusy(task) != 0) {
         return;
     }
     if (p != 0) {
         p->vtbl[1](p);
     }
     t->work_p = 0;
-    TASK__kill(a0);
+    TASK__kill(task);
 }
 
-void sa__EVENT__vibTaskFinalizer(u8* a0) {
-    EvVObj* p = ((TASK*)a0)->work_obj;
+void sa__EVENT__vibTaskFinalizer(u8* task) {
+    EvVObj* p = ((TASK*)task)->work_obj;
     if (p != 0) {
         p->vtbl[1](p);
     }
@@ -303,8 +303,8 @@ void sa__EVENT__set_bin_seq_blur(u8* o) {
     func_0014a7f8(a);
 }
 
-void sa__EVENT__set_bin_seq_obj_pause(u8* a0) {
-    EvCmdB* c = (EvCmdB*)a0;
+void sa__EVENT__set_bin_seq_obj_pause(u8* cmd) {
+    EvCmdB* c = (EvCmdB*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
@@ -315,8 +315,8 @@ void sa__EVENT__set_bin_seq_obj_pause(u8* a0) {
     }
 }
 
-void sa__EVENT__set_bin_seq_glow(u8* a0) {
-    EvCmdB* c = (EvCmdB*)a0;
+void sa__EVENT__set_bin_seq_glow(u8* cmd) {
+    EvCmdB* c = (EvCmdB*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
@@ -378,8 +378,8 @@ void sa__EVENT__set_bin_shake(s16* p) {
     func_00102c18(1, 29999, (void*)sa__shakeTask);
 }
 
-void sa__EVENT__blackFogTask(u8* a0) {
-    TASK* t = (TASK*)a0;
+void sa__EVENT__blackFogTask(u8* task) {
+    TASK* t = (TASK*)task;
     f32* s = t->work_fp;
     if (value_approach_step_frame(s) != 0) {
         goto done;
@@ -387,14 +387,14 @@ void sa__EVENT__blackFogTask(u8* a0) {
     dk__MapColor__setFogFar(*s);
     func_00106420(s);
     t->work_p = 0;
-    TASK__kill(a0);
+    TASK__kill(task);
     return;
 done:
     dk__MapColor__setFogFar(*s);
 }
 
-void sa__EVENT__blackFogTaskFinalizer(u8* a0) {
-    void* p = ((TASK*)a0)->work_p;
+void sa__EVENT__blackFogTaskFinalizer(u8* task) {
+    void* p = ((TASK*)task)->work_p;
     if (p == 0) {
         return;
     }
@@ -405,11 +405,11 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
     if (sa__EVENT__checkStart(p->h4)) return;
     s32 id = sa__EVENT__getEventPriority();
     if (!sa__EVENT__isJumpMode(p->h4)) {
-        TASK* s1 = (TASK*)func_00102c18(1, id, (void*)sa__EVENT__blackFogTask);
-        s1->finalizer_p = (void*)sa__EVENT__blackFogTaskFinalizer;
+        TASK* task = (TASK*)func_00102c18(1, id, (void*)sa__EVENT__blackFogTask);
+        task->finalizer_p = (void*)sa__EVENT__blackFogTaskFinalizer;
         f32* o = (f32*)func_001063c0(12, func_001050c8());
         ((UUd098*)o)[0].u = 0; ((UUd098*)o)[1].u = 0; o[2] = 1.0f;
-        ((UUd098*)&s1->work)->p = o;
+        ((UUd098*)&task->work)->p = o;
         f32 a = ((UUd098*)&p->h6)->h;
         f32 x = func_00227c78(p->x8);
         a = a + a;
@@ -422,12 +422,12 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
 void sa__EVENT__set_bin_fog(u8* p) {
     EvCmdB* c = (EvCmdB*)p;
     if (sa__EVENT__checkStart(c->start)) return;
-    u32 v = func_00227ca8(c->data_8);
-    dk__MapColor__setFog(v, c->u.b[0], c->u.b[1], c->u.b[2], c->field_6, c->field_7);
+    u32 fog_color = func_00227ca8(c->data_8);
+    dk__MapColor__setFog(fog_color, c->u.b[0], c->u.b[1], c->u.b[2], c->field_6, c->field_7);
 }
 
-void sa__EVENT__set_bin_sky_off(u8* a0) {
-    EvCmdH* c = (EvCmdH*)a0;
+void sa__EVENT__set_bin_sky_off(u8* cmd) {
+    EvCmdH* c = (EvCmdH*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }
@@ -438,8 +438,8 @@ void sa__EVENT__set_bin_sky_off(u8* a0) {
     }
 }
 
-void sa__EVENT__set_bin_hide_fobj(u8* a0) {
-    EvCmdH* c = (EvCmdH*)a0;
+void sa__EVENT__set_bin_hide_fobj(u8* cmd) {
+    EvCmdH* c = (EvCmdH*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
         return;
     }

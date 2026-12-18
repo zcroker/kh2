@@ -16,7 +16,7 @@ typedef YsPlayerCommand Ys1cfCommand;  // YS::PLAYER_COMMAND (playercommand_obj.
 struct Ys1cfPlayer : YsObj {
     u8 pad_0x9b4[0x54];
     u8 attack_a08[0x48];     // 0xa08 YS::OBJ_ATTACK
-    u8 field_a50[0x6c];      // 0xa50 sub-object (YS__ATTACK_CHECK__dtor in the destructor)
+    u8 attack_check[0x6c];      // 0xa50 sub-object (YS__ATTACK_CHECK__dtor in the destructor)
     u32 flags_abc;           // 0xabc
     u8 pad_0xac0[0x34];
     u8 field_af4;            // 0xaf4
@@ -31,7 +31,7 @@ struct Ys1cfPlayer : YsObj {
     u8 pad_0xb54[0x1c];
 };
 U1CF_CHECK(Ys1cfPlayer, attack_a08, 0xa08);
-U1CF_CHECK(Ys1cfPlayer, field_a50, 0xa50);
+U1CF_CHECK(Ys1cfPlayer, attack_check, 0xa50);
 U1CF_CHECK(Ys1cfPlayer, flags_abc, 0xabc);
 U1CF_CHECK(Ys1cfPlayer, voice_b08, 0xb08);
 U1CF_CHECK(Ys1cfPlayer, field_af4, 0xaf4);

@@ -392,15 +392,15 @@ s32 kn__Friend__is_active_enemy_obj(u32) asm("kn__Friend__is_active_enemy_obj");
 // Damage record passed to func_001108f0.
 struct Dmg1108f0 {
     u8 pad_0[0x10];
-    u32 field_10;       // 0x10, object checked with kn__Friend__is_active_enemy_obj
+    u32 attacker;       // 0x10, object checked with kn__Friend__is_active_enemy_obj
 };
-typedef char check_Dmg1108f0_field_10[(offsetof(Dmg1108f0, field_10) == 0x10) ? 1 : -1];
+typedef char check_Dmg1108f0_field_10[(offsetof(Dmg1108f0, attacker) == 0x10) ? 1 : -1];
 void func_001108f0(u8* p, u8* m) asm("func_001108f0");
 void func_001108f0(u8* p, u8* m) {
     C* c = (C*)((FdObj*)p)->personality;
     c->vt->f12(c);
     YS__FRIEND___OVR_exec_damage(p, m);
-    if (((Dmg1108f0*)m)->field_10 && kn__Friend__is_active_enemy_obj(((Dmg1108f0*)m)->field_10)) ((FdObj*)p)->field_cec = ((Dmg1108f0*)m)->field_10;
+    if (((Dmg1108f0*)m)->attacker && kn__Friend__is_active_enemy_obj(((Dmg1108f0*)m)->attacker)) ((FdObj*)p)->field_cec = ((Dmg1108f0*)m)->attacker;
 }
 }
 

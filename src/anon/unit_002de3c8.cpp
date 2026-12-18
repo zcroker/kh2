@@ -442,7 +442,7 @@ void obj_init_with_floats(u8* o, f32 a, f32 b) {  // obj_init_with_floats
     ((ActPoJump*)o)->field_c = b;
     ((ActPoJump*)o)->field_10 = 10.0f;
     ((ActPoJump*)o)->field_14 = a;
-    ((ActPoJump*)o)->field_38 = -1;
+    ((ActPoJump*)o)->player_near = -1;
 }
 }  // namespace n002dea00
 
@@ -1568,10 +1568,10 @@ void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o)
     f32 len = Length(d);
     Normalize(d);
     ((MgYsObj*)o)->field_10[3] = len;
-    if (((ActPoJump*)s)->field_38 == 0) {
+    if (((ActPoJump*)s)->player_near == 0) {
         QWord e = Sub(*YS__OBJ__get_pos(ys_player), t);  // obj_get_attach_or_alt
         f32 dist = Length(&e);
-        if (dist <= ((TiMgJumpConfig*)func_002dc7c8(m))->roo_near_dist) ((ActPoJump*)s)->field_38 = 1;
+        if (dist <= ((TiMgJumpConfig*)func_002dc7c8(m))->roo_near_dist) ((ActPoJump*)s)->player_near = 1;
     }
 }
 }  // namespace n002df868

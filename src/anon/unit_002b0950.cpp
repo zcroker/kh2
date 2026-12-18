@@ -304,7 +304,7 @@ void Tz__JmPuzzle__SetupItemGet(void)
 {
     u16 id = *Tz__JmPuzzle__GetImageInfo(-1);  // list_entry_by_index_checked
     u8* info = YS__ITEM_TABLE__Get(id);  // table24_find_by_id
-    helpmess_set(((JmItemEntry*)info)->field_14);
+    helpmess_set(((JmItemEntry*)info)->help_msg_id);
     func_0028d8c0((u8*)jm_puzzle_cursor + 21624, 30061, jiminy_item_seq, jiminy_item_image, jiminy_layout, 125, 126, 0);
     u8* o = (u8*)jm_puzzle_cursor + 23776;
     func_0028d980(o, 30061, jiminy_item_seq, jiminy_item_image, jiminy_layout, 122, 123, -1, 0);

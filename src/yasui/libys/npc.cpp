@@ -569,7 +569,7 @@ void YS__NPC__check_in_zone(YsNpc* npc) {
             if (id != 0) {
                 Q16* cur_pos = YS__OBJ__get_pos(npc);                          
                 void* tt = npc->unit_group;
-                u32 group_param = ((YsUnitGroup*)tt)->data->field_a;
+                u32 group_param = ((YsUnitGroup*)tt)->data->entry_count;
                 YS__NPC__RTN_ACTION__lot(rtn_action, cur_pos, group_param, func_0019b308(tt), id, npc->time_param[6], npc->time_param[7]);
             }
         }

@@ -93,9 +93,9 @@ void Ensure(TASK*) {
     func_003058a0(2);
     func_01f18014(1, &gumi_battle_mode);
     func_00106420(pause_param);
-    u32 v = gumi_battle_ovl_allocator;
+    u32 allocator = gumi_battle_ovl_allocator;
     pause_param = 0;
-    func_00170c00(v);
+    func_00170c00(allocator);
     func_00170320(0);
     gumi_battle_ovl_allocator = 0;
 }
@@ -162,23 +162,23 @@ u32 func_001041b0(void) { return D_0032ba80; }
 
 // One-shot latch: returns the flag, setting it to 1 the first time.
 s32 func_001041c0(void) {
-    s32 v = D_0032ba84;
-    if (v == 0) {
+    s32 mode = D_0032ba84;
+    if (mode == 0) {
         D_0032ba84 = 1;
-        v = 1;
+        mode = 1;
     }
-    return v;
+    return mode;
 }
 
 u8 func_001041e0(void) { return D_0032ba88; }
 void setGumiBattleStageNo(u32 a) { gumi_battle_stage_no = a; }
 void func_00104200(u32 a) { D_0032ba80 = a; }
 
-void func_00104210(s32 a) {
-    s32 v = a;
-    if (v <= 0) v = 1;
-    D_0032ba84 = v;
-    switch (v) {
+void func_00104210(s32 requested) {
+    s32 mode = requested;
+    if (mode <= 0) mode = 1;
+    D_0032ba84 = mode;
+    switch (mode) {
     case 1: func_00104200(1); break;
     case 2: func_00104200(2); break;
     case 3: func_00104200(3); break;

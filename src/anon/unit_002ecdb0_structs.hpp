@@ -62,7 +62,7 @@ struct Effect2ed508 {
     u32 field_50;             // 0x50
     u8 field_54;              // 0x54
     u8 pad_0x55[3];
-    f32 field_58;             // 0x58 (counts down, object ends below 0)
+    f32 life_timer;             // 0x58 (counts down, object ends below 0)
     f32 field_5c;             // 0x5c
     u32 field_60;             // 0x60
     u8 field_64[0x14];        // 0x64 (initialised by func_00190128)
@@ -73,7 +73,7 @@ U2ECDB0_CHECK(Effect2ed508, field_15, 0x15);
 U2ECDB0_CHECK(Effect2ed508, field_16, 0x16);
 U2ECDB0_CHECK(Effect2ed508, field_50, 0x50);
 U2ECDB0_CHECK(Effect2ed508, field_54, 0x54);
-U2ECDB0_CHECK(Effect2ed508, field_58, 0x58);
+U2ECDB0_CHECK(Effect2ed508, life_timer, 0x58);
 U2ECDB0_CHECK(Effect2ed508, field_5c, 0x5c);
 U2ECDB0_CHECK(Effect2ed508, field_60, 0x60);
 U2ECDB0_CHECK(Effect2ed508, field_64, 0x64);

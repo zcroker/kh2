@@ -194,14 +194,14 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c) {
     f32 dt = dk_vsync_func_frame_time;
     f32 h = c->field_d8 * (d * d);
     c->val = YS__MATH__TurnRadian(c->val, c->out, D_004f35a8 * dt);
-    V4 v;
-    v.w = v.y = v.x = 0.0f;
-    v.z = c->radius;
+    V4 offset;
+    offset.w = offset.y = offset.x = 0.0f;
+    offset.z = c->radius;
     M4 m;
     fmatrix_set_identity(&m);
     func_0011b720(&m, c->val);
-    ApplyTo(&v, &m, &v);
-    VAddTo(&c->v96, &c->v128, &v);
+    ApplyTo(&offset, &m, &offset);
+    VAddTo(&c->v96, &c->v128, &offset);
     c->v96.y = c->v128.y - -220.0f - h;
 }
 
@@ -213,9 +213,9 @@ void dk__DangleCamera__update(BcCam* c) {
         BcVec pos = ys_obj_get_aim_pos(c->target);
         BcSeg seg;
         BcVec* pa = &seg.a;
-        BcVec& r = *YS__OBJ__get_pos(c->target);
+        BcVec& target_pos = *YS__OBJ__get_pos(c->target);
         BcVec* pb = &seg.b;
-        *pa = r;
+        *pa = target_pos;
         *pb = pos;
         BcVec hit;
         f32 t;

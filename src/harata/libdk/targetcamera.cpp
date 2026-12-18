@@ -327,10 +327,10 @@ extern "C" {
 // Collision step with the eye at the player.
 void dk::TargetCamera::checkEyeCollision(TcCam* c) {
     TcVec saved(c->eye);
-    TcVec v;
-    dk__TargetCamera__getTargetPos(c, &v);
-    dk__ObjCamera__calcEyeTarget(c, &v, 0);
-    c->eye = v;
+    TcVec target_pos;
+    dk__TargetCamera__getTargetPos(c, &target_pos);
+    dk__ObjCamera__calcEyeTarget(c, &target_pos, 0);
+    c->eye = target_pos;
     func_0013fca8(c);
     c->eye = saved;
 }

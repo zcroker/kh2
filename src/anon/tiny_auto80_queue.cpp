@@ -10254,7 +10254,7 @@ extern "C" void read_wk_loaded_cb(...);
 void duplicate_unplaced_0022e160(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a2;
     read_wk_loaded_cb(a0, a1, a2);
-    ryj__PAX__Setup(((Ta80ReadWk*)s0)->field_14);
+    ryj__PAX__Setup(((Ta80ReadWk*)s0)->pax_data);
 }
 
 void sa__EVENT__objScaleTaskFinalizer(u32* a0);  // 0x0022e7e8: definition moved into src/anon/unit_0022d358.cpp

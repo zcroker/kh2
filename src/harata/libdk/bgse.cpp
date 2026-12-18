@@ -69,14 +69,14 @@ void dk__BGSE__clearIfRequested(void);
 // Loads the two banks of the record (f6, f4) unless they are the current ones.
 void dk__BGSE__loadAreaSe(u32 p) {
     u32 sz[2];
-    SeInfo* v = get_global_1c9408c(p);
-    if (v->f6 == dk_bgse_loaded_info.f6 && v->f4 == dk_bgse_loaded_info.f4) return;
-    if (v->f6 == -1) return;
-    if (v->f4 == -1) return;
-    u32 h0 = sound_get_seb_filename(v->f6);
+    SeInfo* se_info = get_global_1c9408c(p);
+    if (se_info->f6 == dk_bgse_loaded_info.f6 && se_info->f4 == dk_bgse_loaded_info.f4) return;
+    if (se_info->f6 == -1) return;
+    if (se_info->f4 == -1) return;
+    u32 h0 = sound_get_seb_filename(se_info->f6);
     u32 d0 = dk::BGSE::alloc((char*)h0, sz[0]);
     dk__BGSE__readFileThread(p, h0, d0);
-    u32 h1 = sound_get_wave_filename(v->f4);
+    u32 h1 = sound_get_wave_filename(se_info->f4);
     u32 d1 = dk::BGSE::alloc((char*)h1, sz[1]);
     dk__BGSE__readFileThread(p, h1, d1);
     sound_set_se_impl(20, d0, sz[0], d1, sz[1], &dk_bgse_back_ground_se_bank, 0, 0);
@@ -98,9 +98,9 @@ void func_001364b8(u32 p, s32 id, u32 slot) {
 }
 
 void dk__BGSE__loadWave(u32 self) {
-    SeInfo* v = get_global_1c9408c(self);
-    if (v->r[0] != dk_bgse_loaded_info.r[0]) {
-        u32 a = sound_get_wave_filename(v->r[0]);
+    SeInfo* se_info = get_global_1c9408c(self);
+    if (se_info->r[0] != dk_bgse_loaded_info.r[0]) {
+        u32 a = sound_get_wave_filename(se_info->r[0]);
         u32 n;
         u32 b = dk::BGSE::alloc((char*)a, n);
         if (n) {
@@ -110,19 +110,19 @@ void dk__BGSE__loadWave(u32 self) {
         }
         dk::BGSE::free((void*)b);
     }
-    if (v->r[1] != -1 && v->r[1] != dk_bgse_loaded_info.r[1]) func_001364b8(self, v->r[1], 10);
-    if (v->r[2] != -1 && v->r[2] != dk_bgse_loaded_info.r[2]) func_001364b8(self, v->r[2], 11);
-    if (v->r[3] != -1 && v->r[3] != dk_bgse_loaded_info.r[3]) func_001364b8(self, v->r[3], 12);
-    if (v->r[4] != -1 && v->r[4] != dk_bgse_loaded_info.r[4]) func_001364b8(self, v->r[4], 13);
-    if (v->r[5] != -1 && v->r[5] != dk_bgse_loaded_info.r[5]) func_001364b8(self, v->r[5], 14);
+    if (se_info->r[1] != -1 && se_info->r[1] != dk_bgse_loaded_info.r[1]) func_001364b8(self, se_info->r[1], 10);
+    if (se_info->r[2] != -1 && se_info->r[2] != dk_bgse_loaded_info.r[2]) func_001364b8(self, se_info->r[2], 11);
+    if (se_info->r[3] != -1 && se_info->r[3] != dk_bgse_loaded_info.r[3]) func_001364b8(self, se_info->r[3], 12);
+    if (se_info->r[4] != -1 && se_info->r[4] != dk_bgse_loaded_info.r[4]) func_001364b8(self, se_info->r[4], 13);
+    if (se_info->r[5] != -1 && se_info->r[5] != dk_bgse_loaded_info.r[5]) func_001364b8(self, se_info->r[5], 14);
 }
 
 void dk__BGSE__areaRead(u32 a) {
-    SeInfo* r = get_global_1c9408c(a);
-    if (!r) return;
-    if (r->f0 == -1) SslSetReverbDepth(20);
-    else SslSetReverbDepth(r->f0);
-    SOUND_setReverb(r->f2);
+    SeInfo* se_info = get_global_1c9408c(a);
+    if (!se_info) return;
+    if (se_info->f0 == -1) SslSetReverbDepth(20);
+    else SslSetReverbDepth(se_info->f0);
+    SOUND_setReverb(se_info->f2);
     if (area_current != D_00347d20) {
         dk__BGSE__resetBankIds();
         dk__BGSE__fieldInit();

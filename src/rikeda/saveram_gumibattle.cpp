@@ -73,10 +73,10 @@ void ryj__SAVERAM_GUMIBATTLE__new_game(void* self) {}
 
 namespace ryj {
 
-GB_REC* SAVERAM_GUMIBATTLE::get_record(s32 a0, s32 a1, bool a2) {
-    a1--;
-    s32 i = a0 * 3 + a1;
-    if (a2) i += 27;
+GB_REC* SAVERAM_GUMIBATTLE::get_record(s32 course, s32 level, bool second_set) {
+    level--;
+    s32 i = course * 3 + level;
+    if (second_set) i += 27;
     return &((GB_REC*)this)[i];
 }
 
@@ -97,9 +97,9 @@ bool SAVERAM_GUMIBATTLE::is_treasure_complete(void) {
 
 void trap_obj_target_radius(BD_VALUE* bd) {
     GB_TARGET spv;
-    u32 s0 = (u32)YS_BD_OBJ(bd[0]);
+    u32 obj = (u32)YS_BD_OBJ(bd[0]);
     func_00190128((u32)&spv);
-    func_00190878((u32)&spv, s0, 0);
+    func_00190878((u32)&spv, obj, 0);
     spv.field_2c = 0;
     YS__TARGET__make_collision((u32)&spv, (u32)&spv.col_20);
     bd[0].f = spv.col_24;

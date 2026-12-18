@@ -441,7 +441,7 @@ u32 func_001a5ac8(void) asm("_ZN2YS5PRIZE12GetAppearNumEv");
 u32 func_001a5ac8(void) {
     u32 p = D_00350790;
     if (p != 0u) {
-        return ((YsPrizeMgr*)p)->mass->field_34;
+        return ((YsPrizeMgr*)p)->mass->appear_num;
     }
     return 0;
 }

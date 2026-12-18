@@ -9,9 +9,9 @@ struct JmItemEntry {
     u8 pad_0[0xa];
     u16 msg_id;    // 0x0a message id passed to func_00192048
     u8 pad_c[0x14 - 0xc];
-    u16 field_14;   // 0x14 passed to helpmess_set
+    u16 help_msg_id;   // 0x14 passed to helpmess_set
 };
 typedef char check_JmItemEntry_msg_id[(offsetof(JmItemEntry, msg_id) == 0xa) ? 1 : -1];
-typedef char check_JmItemEntry_field_14[(offsetof(JmItemEntry, field_14) == 0x14) ? 1 : -1];
+typedef char check_JmItemEntry_field_14[(offsetof(JmItemEntry, help_msg_id) == 0x14) ? 1 : -1];
 
 #endif

@@ -48,13 +48,13 @@ struct U131418_TEXAnmWork {
     u32 member_index;               // 0x270 selects members[]
     u8* default_seq;                // 0x274 set by setDefaultSequence
     u32 field_278;                  // 0x278
-    s32 field_27c;                  // 0x27c nonzero = busy (isBusy)
+    s32 busy;                  // 0x27c nonzero = busy (isBusy)
 };
 U131418_CHECK(U131418_TEXAnmWork, members, 0x30);
 U131418_CHECK(U131418_TEXAnmWork, member_index, 0x270);
 U131418_CHECK(U131418_TEXAnmWork, default_seq, 0x274);
 U131418_CHECK(U131418_TEXAnmWork, field_278, 0x278);
-U131418_CHECK(U131418_TEXAnmWork, field_27c, 0x27c);
+U131418_CHECK(U131418_TEXAnmWork, busy, 0x27c);
 U131418_SIZE(U131418_TEXAnmWork, 0x280);
 
 // Chunk data of a TEXAnmWork (what kn__TEXAnmWork__getChunkData returns).

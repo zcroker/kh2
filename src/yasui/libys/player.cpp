@@ -53,7 +53,7 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 b38, u32 partyArg)
     YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
     YS_PLAYER(p)->field_b4c = -1;
     YS_PLAYER(p)->indication = (u32)D_01c5f530;
-    YS_PLAYER(p)->field_b40 = D_01c5f530 + 2752;
+    YS_PLAYER(p)->lockon = D_01c5f530 + 2752;
     YS_PLAYER(p)->applied_barrier_id = 0xffff;
     YS_PLAYER(p)->flags_588 |= 0x80;
     YS_PLAYER(p)->field_b48 = 0;
@@ -109,7 +109,7 @@ void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 b38, u32 partyArg)
     YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
     YS_PLAYER(p)->field_b4c = -1;
     YS_PLAYER(p)->indication = (u32)D_01c5f530;
-    YS_PLAYER(p)->field_b40 = D_01c5f530 + 2752;
+    YS_PLAYER(p)->lockon = D_01c5f530 + 2752;
     YS_PLAYER(p)->applied_barrier_id = 0xffff;
     YS_PLAYER(p)->flags_588 |= 0x80;
     YS_PLAYER(p)->field_b48 = 0;
@@ -659,8 +659,8 @@ void YS__PLAYER__exec_command_camera(u8* p, u8* q) {
         dk__ReactionCamera__create((u8*)&YS_PLAYER(p)->command->field_c);
         break;
     case 3:
-        if (YS_PLAYER(p)->field_b40 && func_00190140(YS_PLAYER(p)->field_b40 + 4))
-            dk__ReactionCamera__create(YS_PLAYER(p)->field_b40 + 4);
+        if (YS_PLAYER(p)->lockon && func_00190140(YS_PLAYER(p)->lockon + 4))
+            dk__ReactionCamera__create(YS_PLAYER(p)->lockon + 4);
         break;
     }
 }
@@ -795,10 +795,10 @@ void YS__PLAYER___OVR_attack(u8* p) {
     }
     if (!e) {
         Tmp178 t;
-        YS__CHOOSE_ATTACK__CHOOSE_ATTACK(&t, p, (u32)YS_PLAYER(p)->field_b40 + 4);
+        YS__CHOOSE_ATTACK__CHOOSE_ATTACK(&t, p, (u32)YS_PLAYER(p)->lockon + 4);
         e = YS__CHOOSE_ATTACK__get_attack(&t);
     }
-    YS__PARTY__partyattack(p, e, (u32)YS_PLAYER(p)->field_b40 + 4);
+    YS__PARTY__partyattack(p, e, (u32)YS_PLAYER(p)->lockon + 4);
     if (YS_PLAYER(p)->ctl_player->flags_8 & 0x20) {
         u16 id = ((YsAttackEntry*)e)->id;
         if (id > 210) {
@@ -900,7 +900,7 @@ void YS__PARTY__partyattack(u8*, u8*, u32) asm("YS__PARTY__partyattack");
 s32 YS__PLAYER___OVR_ability_2(u8* player) {
     u8* partyAttack = func_00176fb0(player, 11);
     if (partyAttack && YS__PARTYATTACK__is_active(partyAttack, player) && YS__OBJ__can_control(player)) {
-        YS__PARTY__partyattack(player, partyAttack, (u32)YS_PLAYER(player)->field_b40 + 4);
+        YS__PARTY__partyattack(player, partyAttack, (u32)YS_PLAYER(player)->lockon + 4);
         asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(player + 16) : "memory");
         return 1;
     }
@@ -2240,12 +2240,12 @@ void func_0019ca90(u32, u32, u8*) asm("func_0019ca90");
 void func_0019d358(u32) asm("func_0019d358");
 
 void YS__PLAYER__lockon_magic(u8* p) {
-    u8* s = YS_PLAYER(p)->field_9f4;
+    u8* s = YS_PLAYER(p)->target;
     if (!func_00190140(s)) {
         YS__TARGET__search_auto_lockon(s, p, 0.0f);
         if (func_00190140(s)) {
-            func_0019ca90((u32)YS_PLAYER(p)->field_b40, 1, s);
-            func_0019d358((u32)YS_PLAYER(p)->field_b40);
+            func_0019ca90((u32)YS_PLAYER(p)->lockon, 1, s);
+            func_0019d358((u32)YS_PLAYER(p)->lockon);
         }
     }
 }

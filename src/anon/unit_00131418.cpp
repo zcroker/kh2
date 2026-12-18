@@ -845,7 +845,7 @@ void kn__TEXAnmWork__ctor_base(u8* p) {
     ((U131418_TEXAnmWork*)p)->base.type = 1;
     ((U131418_TEXAnmWork*)p)->default_seq = 0;
     ((U131418_TEXAnmWork*)p)->field_278 = 0;
-    ((U131418_TEXAnmWork*)p)->field_27c = 0;
+    ((U131418_TEXAnmWork*)p)->busy = 0;
     ((U131418_TEXAnmWork*)p)->member_index = 0;
 }
 }  // namespace n00132430
@@ -883,7 +883,7 @@ void kn__TEXAnmWork__TEXAnmWork(u8* p) {
     ((U131418_TEXAnmWork*)p)->member_index = 0;
     ((U131418_TEXAnmWork*)p)->default_seq = 0;
     ((U131418_TEXAnmWork*)p)->field_278 = 0;
-    ((U131418_TEXAnmWork*)p)->field_27c = 0;
+    ((U131418_TEXAnmWork*)p)->busy = 0;
     ((U131418_TEXAnmWork*)p)->base.type = 1;
 }
 }  // namespace n001324b8
@@ -1156,7 +1156,7 @@ u32 kn__TEXAnmWork__isBusy(u32 a0) {
     u32 chunkData = kn__TEXAnmWork__getChunkData(a0);
     s32 result = 1;
     if (chunkData == 0u) goto ZERO;
-    if ((u32)((U131418_TEXAnmWork*)texAnmWork)->field_27c != 0u) goto RET;
+    if ((u32)((U131418_TEXAnmWork*)texAnmWork)->busy != 0u) goto RET;
 ZERO:
     result = 0u;
 RET:
@@ -1424,7 +1424,7 @@ s32 kn__TEXAnmWork__getActiveTEXAnmWork(u8* p, u32 id, u8** out, u32, u8* owner)
     if (p) do {
         if (kn__AnimationWork__getType(p) == 1) {  // get_field8
             u8* d = kn__TEXAnmWork__getChunkData(p);
-            if ((!owner || (u8*)((U131418_AnimationWork*)p)->owner == owner) && d && ((U131418_TexAnmData*)d)->id == id && ((U131418_TEXAnmWork*)p)->field_27c) {
+            if ((!owner || (u8*)((U131418_AnimationWork*)p)->owner == owner) && d && ((U131418_TexAnmData*)d)->id == id && ((U131418_TEXAnmWork*)p)->busy) {
                 if (out) out[n] = p;
                 n++;
             }

@@ -127,12 +127,12 @@ void TITLE__Free(void* p) {
     title_allocator->vt->free(title_allocator, p);
 }
 
-u32 TITLE__CreateTask(s32 a, s32 b, void* fn) {
-    return func_00102788(title_mode.manager, a, b, fn);
+u32 TITLE__CreateTask(s32 flags, s32 priority, void* fn) {
+    return func_00102788(title_mode.manager, flags, priority, fn);
 }
 
-u32 TITLE__CreateThread(s32 a, s32 b, void* fn, u32 d) {
-    return TASK_MANAGER__create_thread(title_mode.manager, a, b, fn, d);
+u32 TITLE__CreateThread(s32 flags, s32 priority, void* fn, u32 stack_size) {
+    return TASK_MANAGER__create_thread(title_mode.manager, flags, priority, fn, stack_size);
 }
 
 u32 title_get_flag_bit0(void) { return D_0032b9d8.w & 1; }

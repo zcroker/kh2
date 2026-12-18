@@ -43,8 +43,8 @@ struct ObjCamData {
     f32 field_90[4];            // 0x90 quadword, previous field_80 (dk__ObjCamera__savePrevious)
     f32 field_a0[4];            // 0xa0 quadword
     f32 field_b0[4];            // 0xb0 quadword, previous field_a0
-    f32 field_c0;               // 0xc0 subjective yaw
-    f32 field_c4;               // 0xc4 subjective pitch (clamped)
+    f32 subj_yaw;               // 0xc0 subjective yaw
+    f32 subj_pitch;               // 0xc4 subjective pitch (clamped)
     f32 defaultRadius;          // 0xc8
     f32 defaultLockRadius;      // 0xcc
     f32 min_radius;             // 0xd0 radius is clamped up to this
@@ -72,7 +72,7 @@ U13FCA8_CHECK(ObjCamData, field_70, 0x70);
 U13FCA8_CHECK(ObjCamData, field_80, 0x80);
 U13FCA8_CHECK(ObjCamData, field_90, 0x90);
 U13FCA8_CHECK(ObjCamData, field_b0, 0xb0);
-U13FCA8_CHECK(ObjCamData, field_c0, 0xc0);
+U13FCA8_CHECK(ObjCamData, subj_yaw, 0xc0);
 U13FCA8_CHECK(ObjCamData, defaultRadius, 0xc8);
 U13FCA8_CHECK(ObjCamData, min_radius, 0xd0);
 U13FCA8_CHECK(ObjCamData, max_radius, 0xd4);

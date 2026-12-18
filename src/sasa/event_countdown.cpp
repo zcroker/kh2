@@ -174,38 +174,38 @@ static inline u8* alloc_obj(s32 size) {
 void sa__EVENT__last_countdown(void) {
     s32 m = sa_event_countdown_pending;
     s32 mode;
-    u8* v;
+    u8* obj;
     if (m == 0) return;
     mode = 0;
     if (m != 1) mode = m == 2 ? 5 : 0;
     sa_event_countdown_pending = 0;
-    v = alloc_obj(880);
-    *(u32*)v = (u32)dk_obj2d_vtable;
-    func_0031a838(v + 12);
-    *(u32*)v = (u32)dk_sprite_vtable;
-    func_00239700(v + 24);
-    ((Obj8*)v)->vt2 = dk_obj2d_vtable;
-    *(u32*)v = (u32)sa_countdown_vtable;
-    func_0031a838(v + 428);
-    ((Obj8*)v)->vt2 = dk_sprite_image_vtable;
-    func_002361a0(v + 448);
-    func_0022bda0(v, mode, 0);
+    obj = alloc_obj(880);
+    *(u32*)obj = (u32)dk_obj2d_vtable;
+    func_0031a838(obj + 12);
+    *(u32*)obj = (u32)dk_sprite_vtable;
+    func_00239700(obj + 24);
+    ((Obj8*)obj)->vt2 = dk_obj2d_vtable;
+    *(u32*)obj = (u32)sa_countdown_vtable;
+    func_0031a838(obj + 428);
+    ((Obj8*)obj)->vt2 = dk_sprite_image_vtable;
+    func_002361a0(obj + 448);
+    func_0022bda0(obj, mode, 0);
 }
 
-void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* a2) {
+void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* parent_obj) {
     s32 buf[3];
     s32 x, y;
     s32 i;
     s32 sum;
     Th* t;
-    u8* p = a2 + 0x1c0;
-    self->f18 = (s32)a2;
+    u8* p = parent_obj + 0x1c0;
+    self->f18 = (s32)parent_obj;
     sum = 0;
     t = func_00197df8();
     func_00150260(D_0035e2f0, a1, 3, buf);
-    func_0023a9c0(a2 + 0x18, &x, &y);
-    x += func_0023aa18(a2 + 0x18);
-    y += func_0023aa38(a2 + 0x18);
+    func_0023a9c0(parent_obj + 0x18, &x, &y);
+    x += func_0023aa18(parent_obj + 0x18);
+    y += func_0023aa38(parent_obj + 0x18);
     {
         // Counting down with explicit stepping pointers (an index loop gets an iteration-count
         // prediction that swaps two saved registers).
@@ -213,7 +213,7 @@ void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* a2) {
         s32* bp = buf;
         for (i = 2; i >= 0; i--) {
         dk__Sprite__create(s, 26000, t->f4, p, *bp, 16);
-        s->f18c = (s32)a2;
+        s->f18c = (s32)parent_obj;
         dk__Obj2D__DoubleSuicideOn(s);
         if (s->f18c != 0) {
             s->f190 = 0;

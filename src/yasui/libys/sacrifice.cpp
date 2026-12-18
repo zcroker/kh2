@@ -48,11 +48,11 @@ void func_001c9770(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c9780 {
 void YS__SACRIFICE__StartPart(void*, f32) asm("_Z24YS__SACRIFICE__StartPartPvf");
 void* func_0016a070(f32) asm("func_0016a070");
-void func_001c9780(f32 f12) asm("_Z13func_001c9780f");
-void func_001c9780(f32 f12) {
-    f32 f20 = f12;
-    void* v0 = func_0016a070(f12);
-    YS__SACRIFICE__StartPart(v0, f20);
+void func_001c9780(f32 fade_time) asm("_Z13func_001c9780f");
+void func_001c9780(f32 fade_time) {
+    f32 saved_time = fade_time;
+    void* part = func_0016a070(fade_time);
+    YS__SACRIFICE__StartPart(part, saved_time);
 }
 }  // namespace n001c9780
 
@@ -64,16 +64,16 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void* YS__MEMBER__PartToMemberPart(void*) asm("YS__MEMBER__PartToMemberPart");
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
-void YS__SACRIFICE__StartPart(void* a, f32 f) asm("_Z24YS__SACRIFICE__StartPartPvf");
-void YS__SACRIFICE__StartPart(void* a, f32 f) {
-    YsObj* s0 = (YsObj*)func_0017e668();
-    if (YS__OBJ__is_exist(s0)) {
-        if (!(*(volatile u32*)&s0->flags_7f8 & 0x10)) {
-            YS__FADE__start((u32)s0->fade_82c_bytes, 1.0f, 0.0f, f);
+void YS__SACRIFICE__StartPart(void* part, f32 fade_time) asm("_Z24YS__SACRIFICE__StartPartPvf");
+void YS__SACRIFICE__StartPart(void* part, f32 fade_time) {
+    YsObj* player = (YsObj*)func_0017e668();
+    if (YS__OBJ__is_exist(player)) {
+        if (!(*(volatile u32*)&player->flags_7f8 & 0x10)) {
+            YS__FADE__start((u32)player->fade_82c_bytes, 1.0f, 0.0f, fade_time);
         }
-        s0->flags_7f8 |= 0x10;
+        player->flags_7f8 |= 0x10;
     }
-    D_01d49980[D_00351f30++] = (u32)YS__MEMBER__PartToMemberPart(a);                  
+    D_01d49980[D_00351f30++] = (u32)YS__MEMBER__PartToMemberPart(part);                  
 }
 }  // namespace n001c97b0
 
@@ -96,14 +96,14 @@ void YS__SACRIFICE__StartForm(void* p) {
 
 // ---- 001c98f0 from src/anon/auto80_199_queue.cpp
 namespace n001c98f0 {
-void YS__SACRIFICE__start_for_friends(f32 a0) asm("_Z32YS__SACRIFICE__start_for_friendsf");
-void YS__SACRIFICE__start_for_friends(f32 a0) {
-    s32 s17 = 0;
-    while (s17 < 2) {
-        u32 s16 = func_0017df58((u32)s17);
-        s17 = s17 + 1;
-        if (YS__OBJ__is_exist(s16) != 0) {
-            func_001c9780(s16, a0);
+void YS__SACRIFICE__start_for_friends(f32 fade_time) asm("_Z32YS__SACRIFICE__start_for_friendsf");
+void YS__SACRIFICE__start_for_friends(f32 fade_time) {
+    s32 friend_idx = 0;
+    while (friend_idx < 2) {
+        u32 friend_obj = func_0017df58((u32)friend_idx);
+        friend_idx = friend_idx + 1;
+        if (YS__OBJ__is_exist(friend_obj) != 0) {
+            func_001c9780(friend_obj, fade_time);
         }
     }
 }
@@ -178,18 +178,18 @@ int YS__SACRIFICE__CanSummon(void*) asm("YS__SACRIFICE__CanSummon");
 int YS__SACRIFICE__GetFormStatus(int) asm("YS__SACRIFICE__GetFormStatus");
 int YS__SACRIFICE__GetCommandStatus(YsSacCmd* p) asm("YS__SACRIFICE__GetCommandStatus");
 int YS__SACRIFICE__GetCommandStatus(YsSacCmd* p) {
-    int r;
+    int status;
     switch (p->kind) {
     case 4:
         return YS__SACRIFICE__GetFormStatus(p->arg);
     case 72:
-        r = 2;
+        status = 2;
         if (!YS__SACRIFICE__CanSummon(p)) goto out;
     default:
-        r = 0;
+        status = 0;
     }
 out:
-    return r;
+    return status;
 }
 }  // namespace n001c9b38
 
@@ -231,26 +231,26 @@ s32 get_bits5_at(void*, s32) asm("get_bits5_at");
 YsSacData* get_data_1c7cc10(void) asm("get_data_1c7cc10");
 YsObj* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32) asm("YS__FRIEND__AppearNearPlayer");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
-YsObj* YS__SACRIFICE__Return(s32 a0) asm("YS__SACRIFICE__Return");
-YsObj* YS__SACRIFICE__Return(s32 a0) {
+YsObj* YS__SACRIFICE__Return(s32 friend_slot) asm("YS__SACRIFICE__Return");
+YsObj* YS__SACRIFICE__Return(s32 friend_slot) {
     void* m;
     s32 i;
-    YsObj* r;
+    YsObj* member;
     if (YS__OBJ__is_exist(ys_player) == 0) return 0;
     m = func_001a8bd0(-1);
     for (i = 1; i < 3; i++) {
-        if (get_bits5_at(m, i) == a0) break;
+        if (get_bits5_at(m, i) == friend_slot) break;
     }
     if (i >= 3) return 0;
-    r = YS__FRIEND__AppearNearPlayer(get_data_1c7cc10()->friend_id[a0], 0, 100.0f, 200.0f, 300.0f);
-    if (r != 0) {
-        if (!(r->flags_7f8 & 0x10)) {
+    member = YS__FRIEND__AppearNearPlayer(get_data_1c7cc10()->friend_id[friend_slot], 0, 100.0f, 200.0f, 300.0f);
+    if (member != 0) {
+        if (!(member->flags_7f8 & 0x10)) {
             f32 c = 15.0f;
             f32 b = 1.0f;
-            YS__FADE__start(r->fade_82c_bytes, 0.0f, b, c);
+            YS__FADE__start(member->fade_82c_bytes, 0.0f, b, c);
         }
     }
-    return r;
+    return member;
 }
 }  // namespace n001c9c78
 

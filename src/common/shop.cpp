@@ -83,12 +83,12 @@ void Init(void) {
     shop_mode.ensure = (void*)Ensure;
 }
 
-u32 CreateTask(u32 a0, u32 a1, u32 a2) {
-    return func_00102788(shop_mode.manager, a0, a1, a2);
+u32 CreateTask(u32 flags, u32 priority, u32 fn) {
+    return func_00102788(shop_mode.manager, flags, priority, fn);
 }
 
-void CreateTaskThread(u32 a0, u32 a1, u32 a2, u32 a3) {
-    TASK_MANAGER__create_thread(shop_mode.manager, a0, a1, a2, a3);
+void CreateTaskThread(u32 flags, u32 priority, u32 fn, u32 stack_size) {
+    TASK_MANAGER__create_thread(shop_mode.manager, flags, priority, fn, stack_size);
 }
 
 void StartMenu(s32 a) {

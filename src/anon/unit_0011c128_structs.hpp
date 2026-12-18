@@ -28,7 +28,7 @@ struct KnModelObj {
     u8 work_mtx[0x40]; // 0x080 work matrix
     u8 pad_c0[0x40];   // 0x0c0
     u32 field_100;     // 0x100
-    u32 field_104;     // 0x104 part index passed to the model's part virtuals
+    u32 part_index;     // 0x104 part index passed to the model's part virtuals
     u32 field_108;     // 0x108
     u32 field_10c;     // 0x10c
     u8 pad_110[0x14];  // 0x110

@@ -150,7 +150,7 @@ void colosseum_prize_appear(u32 a0, s32 i) {
     *(void**)&((YsPrizeEffect*)r)->phase_fn = (void*)prize_colosseum_phase_move_step;
     if (!func_001bb4a0()) return;
     YS__MISSION__AddCountForce(v, 0);
-    ((YsColosseumRecord*)func_001ba158())->field_4 += v;
+    ((YsColosseumRecord*)func_001ba158())->prize_count += v;
 }
 } // n001d7638
 
@@ -278,7 +278,7 @@ void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
 void YS__HE_COLOSSEUM__Start(void) asm("YS__HE_COLOSSEUM__Start");
 void YS__HE_COLOSSEUM__Start(void) {
     u8* v = func_001ba158();
-    ((YsColosseumRecord*)v)->field_4 = 0;
+    ((YsColosseumRecord*)v)->prize_count = 0;
     ((YsColosseumRecord*)v)->field_c = 0;
     ((YsColosseumRecord*)v)->field_14 = 0;
     ((YsColosseumRecord*)v)->field_18 = 0;
