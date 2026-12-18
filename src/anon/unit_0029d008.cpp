@@ -348,10 +348,11 @@ void Tz__JmDic__CreateCharaInfo(void)
                 if (id == 0) continue;
                 it = YS__COMMAND_ELEM__Get(id);
                 if (halfword_table_3948(it) == 0 && func_00276c18() == 0) continue;
-                v = 0;
                 if (it != 0) {
                     v = halfword_table_3948(it);
-                    if (v >= 1000) { v = 999; asm(""); }
+                    if (v >= 1000) v = 999;
+                } else {
+                    v = 0;
                 }
                 s = &jm_dic_chara_info.p->item[n];
                 func_0028d980(s, 30052, D_0035f14c, D_0035f148, jiminy_layout, 79, -1, -1, 0);

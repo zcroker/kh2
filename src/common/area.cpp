@@ -120,7 +120,7 @@ void kn__VU1Draw__init(void);
 void YS__AreaInit(TASK*);
 void set_table_word(s32, u32);
 s32 YS__TREASURE__IsInfoEmpty(void);
-s32 YS__TREASURE__GetInfoNum(Jumper*);
+s32 YS__TREASURE__GetInfoNum(void);
 void func_001382b8(s32);
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void TASK_MANAGER__killTasks(u32, s32, s32);
@@ -220,12 +220,11 @@ void AREA__mainThread(TASK* task) {
         AREA__CreateAllocator(0x380000, 0x100000);
         ryj__PAX__Init(area_allocator, 0x80000, 0x20000);
         while (!YS__TREASURE__IsInfoEmpty()) {
-            func_001382b8(YS__TREASURE__GetInfoNum(&j));
+            func_001382b8(YS__TREASURE__GetInfoNum());
             func_00102448(task, 0);
         }
         D_003a7b08 = area_current;
         D_003a7b00 = 1;
-        asm volatile("");  // sched2 barrier: keeps move a1,zero after the sb, for the jal delay slot
         YS__JUMPER__exec(&j, 0);
         func_00102448(task, 0);
         D_003a7b00 = 0;

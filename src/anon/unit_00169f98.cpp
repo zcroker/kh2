@@ -1400,30 +1400,31 @@ static inline f32 normalize16b(QV16b* v) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\tvsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, %0\n\tvnop\n\tvdiv Q, $vf0w, $vf2x\n\tvwaitq\n\tvmulq.xyz $vf1, $vf1, Q\n\tsqc2 $vf1, 0(%1)" : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
-u8* kn__getCamera(s32) asm("kn__getCamera");
+// The camera object holds its matrix in a base class at offset 16.
+struct CamHead16b { u8 pad[16]; };
+struct Cam16b : CamHead16b, QM16b {};
+Cam16b* kn__getCamera(s32) asm("kn__getCamera");
 Obj16b* YS__OBJ__Each(Obj16b*) asm("YS__OBJ__Each");
 s32 func_0016a020(Obj16b*) asm("func_0016a020");
 QV16b* YS__OBJ__get_pos(Obj16b*) asm("YS__OBJ__get_pos");
 /*TARGET 0016b8b8*/
-Obj16b* YS__OBJ__SearchByCamera(s32 kind0, const QV16b* pos0) asm("YS__OBJ__SearchByCamera");
-Obj16b* YS__OBJ__SearchByCamera(s32 kind0, const QV16b* pos0) {
-    s32 kind = kind0;
-    register const QV16b* pos asm("$17") = pos0;
+Obj16b* YS__OBJ__SearchByCamera(s32 kind, const QV16b* pos) asm("YS__OBJ__SearchByCamera");
+Obj16b* YS__OBJ__SearchByCamera(s32 kind, const QV16b* pos) {
     QM16b m;
     QV16b local;
     QV16b d;
     Obj16b* o = 0;
     Obj16b* best = 0;
-    u8* cam = kn__getCamera(1);
     f32 bestDist = 0.0f;
-    m = *(QM16b*)(cam ? cam + 16 : 0);
-    m.invOrtho(); asm("" : "+r"(pos));
-    register QV16b* q asm("$7") = &local; asm("" : "+r"(q)); m.apply(q, pos); pos = q; asm("" : "+r"(pos));register QV16b* dp asm("$16") = &d; asm("" : "+r"(dp));
+    m = *(QM16b*)kn__getCamera(1);
+    m.invOrtho();
+    m.apply(&local, pos);
+    pos = &local;
     while ((o = YS__OBJ__Each(o)) != 0) {
         if (func_0016a020(o) != kind) continue;
         if (o->flags & 0x2000) continue;
-        vsub16b(dp, YS__OBJ__get_pos(o), pos);
- f32 len = normalize16b(dp);
+        vsub16b(&d, YS__OBJ__get_pos(o), pos);
+        f32 len = normalize16b(&d);
         Obj16b* other = best;
         if (!best || len < bestDist) {
             bestDist = len;

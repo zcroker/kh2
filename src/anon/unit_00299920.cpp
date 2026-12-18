@@ -464,11 +464,13 @@ extern u32 D_00374900 asm("D_00374900");
 extern u32 D_00374904 asm("D_00374904");
 static inline u32 rd(const u32* p) { return *p; }
 /*TARGET 0029a3e0*/
-// Partial: one register pin left (one t6). rd() reads make loop.c hoist the high halves (life 2), which
-// reload then rematerializes as the original's lui t6 before each load. See asm_review.tsv.
+// rd() reads make loop.c hoist the high halves (life 2), which reload then rematerializes as the
+// original's lui t6 before each load. `on` is one variable set to 1 before each of the two flag stores:
+// set twice, it is allocated across both blocks and takes t6 (t7 is busy at the second store).
 void Tz__JmCollection__CreateGra(u8 flag) asm("Tz__JmCollection__CreateGra");
-// Partial: one register pin left (one t6). rd() reads make loop.c hoist the high halves (life 2), which
-// reload then rematerializes as the original's lui t6 before each load. See asm_review.tsv.
+// rd() reads make loop.c hoist the high halves (life 2), which reload then rematerializes as the
+// original's lui t6 before each load. `on` is one variable set to 1 before each of the two flag stores:
+// set twice, it is allocated across both blocks and takes t6 (t7 is busy at the second store).
 void Tz__JmCollection__CreateGra(u8 flag) {
     Big3e0* b = func_002766d0();
     if (D_0035f5a8 && !D_0035f5a9) {
@@ -481,7 +483,9 @@ void Tz__JmCollection__CreateGra(u8 flag) {
         u32 k1 = rd(&D_003748f4); u32 k0 = rd(&D_003748f0); if (i != 0) k1 = k0; u32 g = rd(&jiminy_layout); u32 k = k1;
         s32 sh = func_0023c4b8(func_0023f1b0(g), k);
         YI__IMAGE__Init(o, func_0023f988(D_0035f5a4, i));
-        {register u8 one asm("$14") = 1; o->b400 = one;}
+        u8 on;
+        on = 1;
+        o->b400 = on;
         u32 col;
         s32 c2;
         if (flag) {
@@ -497,7 +501,8 @@ void Tz__JmCollection__CreateGra(u8 flag) {
         s->f392 = c2;
         func_00139620(s);
         sub->f184 |= 8;
-        s->b405 = 1;
+        on = 1;
+        s->b405 = on;
         if (i == 0) {
             func_0028dcc0(b->spr, b);
             func_00138c68(b->spr, x, y);
@@ -614,19 +619,17 @@ struct Obj2dHeapV { u8 p0[20]; u32 f_14; };
 // Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
 void func_0029a820(void) asm("func_0029a820");
 // Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
+extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
 void func_0029a820(void) {
     jm_dic_work = func_001063c0(0x388, func_00103570());
+    // The address of the global is taken before the allocation, so the store after the
+    // constructor call is ready as soon as the call returns.
+    s32* info = &jm_dic_chara_info;
     s32 p = func_001063c0(0x1b3c, func_00103570());
     func_00323fd8(p);
-    // Partial asm: the original issues the lui of dk_obj2d_heap (in t6) above the store to
-    // jm_dic_chara_info, sets a2 right after that store and loads dk_obj2d_heap into t5 last.
-    // gcc rematerialises the lui next to its load, reusing t7, and sinks the a2 move.
-    register u32 h asm("$14"); asm volatile("lui %0,%%hi(dk_obj2d_heap)" : "=r"(h));
-    jm_dic_chara_info = p;
-    s32 z; asm volatile("move %0,$0" : "=r"(z));
-    register u32 g asm("$13"); asm volatile("lw %0,%%lo(dk_obj2d_heap)(%1)" : "=r"(g) : "r"(h));
-    u32 obj = ((Obj2dHeapV*)g)->f_14;
-    s32 q = ((VFn)**(u32**)obj)(obj, 0x14f0, z);
+    *info = p;
+    u32 obj = ((Obj2dHeapV*)dk_obj2d_heap)->f_14;
+    s32 q = ((VFn)**(u32**)obj)(obj, 0x14f0, 0);
     menubase_construct_work(q, 1);
     s32 m = -1;
     D_0035f5b4 = 0; D_0035f5bc = q; D_0035f5b6 = m; D_0035f5c4 = m; D_0035f5b8 = 0; D_0035f5c0 = 0;

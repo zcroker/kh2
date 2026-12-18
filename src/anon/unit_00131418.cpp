@@ -1331,14 +1331,16 @@ H6* kn__TEXAnmWork__getChunkData(O6*) asm("kn__TEXAnmWork__getChunkData");
 /*TARGET 00132d90*/
 u8* kn__TEXAnmWork__getPixelData(O6* o, s32 i) asm("kn__TEXAnmWork__getPixelData");
 u8* kn__TEXAnmWork__getPixelData(O6* o, s32 i) {
-    register H6* h asm("$10") = kn__TEXAnmWork__getChunkData(o);
-    u8* r = 0;
-    if (h) {
-        u16* t;
-t = o->t; if (t) for (;;) { if (t[0] & 0xf) break;             r = (u8*)h + (h->x20 + t[i + 3] * (((u32)(h->x14 * h->x6) >> 3) * h->x16));
- break; }
+    u8* r = (u8*)kn__TEXAnmWork__getChunkData(o);
+    H6* h = (H6*)r;
+    u16* t;
+    if (!h) return 0;
+    t = o->t;
+    if (t && !(t[0] & 0xf)) {
+        r = (u8*)h + (h->x20 + t[i + 3] * (((u32)(h->x14 * h->x6) >> 3) * h->x16));
+        return r;
     }
-    return r;
+    return 0;
 }
 }  // namespace n00132d90
 

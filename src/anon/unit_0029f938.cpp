@@ -465,12 +465,12 @@ s32 func_002891e8(s32) asm("func_002891e8");
 s32 func_00139d78(Ent *) asm("func_00139d78");
 void func_00138c10(Ent *, s32) asm("func_00138c10");
 /*TARGET 002a03d0*/
-// Register pin: idx in s1 (the original keeps the jm_ansem_work %hi in s0).
 void Tz__JmAnsem__UpdateNewMark(void) asm("Tz__JmAnsem__UpdateNewMark");
-// Register pin: idx in s1 (the original keeps the jm_ansem_work %hi in s0).
+// idx is one variable for the list index and for the func_00139d78 result.
+// Its last use overlaps p (s0), so idx gets s1 and the jm_ansem_work %hi gets s0.
 void Tz__JmAnsem__UpdateNewMark(void)
 {
-  register s32 idx asm("$17");
+  s32 idx;
   Sram *a = func_002a9d68();
   Seq *b = func_002766d0();
   s32 c = func_00287bc0();
@@ -484,7 +484,8 @@ void Tz__JmAnsem__UpdateNewMark(void)
   s32 m = 408;
   m = func_002891e8(jiminy_list_sel) * m;
   Ent *p = (Ent*)((u8*)b + m + 0xa998);
-  if (func_00139d78(p)) func_00138c10(p, 93);
+  idx = func_00139d78(p);
+  if (idx) func_00138c10(p, 93);
 }
 }  // namespace n002a03d0
 

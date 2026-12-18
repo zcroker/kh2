@@ -11,7 +11,7 @@ struct BGHIT { u8 pad[16]; s32 hit; s32 id; };  // hit: BGHIT_OBJ* or 0; id read
 
 extern "C" {
 s32 dk__Octree__intersectLine(LINE*, BGHIT*, u16*, s32*, u32);
-s32 dk__Octree__intersectLineMap_2(LINE*, BGHIT*, u16*);
+s32 dk__Octree__intersectLineMap_2(LINE*, BGHIT*, u16*, u32);
 void func_00143e50(void*, u32, u32);
 void dk__OctCollFile__getNormal(void*, u32, u32);
 u32* func_00142398(u32, u32);
@@ -37,14 +37,10 @@ s32 YS__BGHIT__check_line(BGHIT* o, const VEC& a, const VEC& b, u32 flags) {
     o->id = -1;
     s32 r;
     if (flags & 0x10000) {
-        asm("" : "+r"(flags));
-        u32 f = flags & 0xffff;
-        asm("" : "+r"(f));
-        s32* hit = &o->hit;
-        r = dk__Octree__intersectLine(&l, o, &id, hit, f);
+        r = dk__Octree__intersectLine(&l, o, &id, &o->hit, flags & 0xffff);
     } else {
         o->hit = 0;
-        r = dk__Octree__intersectLineMap_2(&l, o, &id);
+        r = dk__Octree__intersectLineMap_2(&l, o, &id, flags);
     }
     if (r) o->id = id;
     return o->id != -1;

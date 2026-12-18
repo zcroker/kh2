@@ -19,11 +19,6 @@ struct W3906HitInfo {
     u16 id;
     u8 _pad2[14];
 };
-struct W3906HitObj {
-    u8* obj;        /* hit object (0 = map) */
-    s32 again;      /* second probe done */
-    W3906HitObj() : obj(0), again(0) {}
-} __attribute__((aligned(8)));
 static inline void W3906VSub(W3906Q& r, const W3906Q& a, const W3906Q& b)
 {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
@@ -42,7 +37,7 @@ static inline void W3906VScale(W3906Q& r, const W3906Q& v, f32 s)
 extern "C" {
 void func_0015a8a0(void);
 s32 blind_collision_test_segment(W3906Seg*, W3906Q*);
-s32 dk__Octree__intersectLineCamera(W3906Seg*, W3906Q*, W3906HitInfo*, W3906HitObj*);
+s32 dk__Octree__intersectLineCamera(W3906Seg*, W3906Q*, W3906HitInfo*, u8**);
 void func_00143e50(W3906Q*, u16, s32);
 s32 func_00143f28(u16, s32);
 void dk__OctCollFile__getNormal(W3906Q*, u8*, u16);
@@ -58,7 +53,8 @@ s32 dk__ObjCamera__collision_2(W3906Q* pos, W3906Q* from, W3906Q* to, u8 mode, u
     W3906Q base;
     W3906Q dir;
     W3906Seg seg2;
-    W3906HitObj res;
+    u8* obj = 0;    /* hit object (0 = map), filled by the probe */
+    s32 again = 0;  /* second probe done */
     s32 ret = 0;
     s32 kind;
     f32 len;
@@ -76,15 +72,15 @@ s32 dk__ObjCamera__collision_2(W3906Q* pos, W3906Q* from, W3906Q* to, u8 mode, u
             ret = 1;
         }
     }
-    if (dk__Octree__intersectLineCamera(ps, ph, &info, &res)) {
+    if (dk__Octree__intersectLineCamera(ps, ph, &info, &obj)) {
         W3906Q* pn = &normal;
         kind = 0;
-        if (res.obj == 0) {
+        if (obj == 0) {
             func_00143e50(&work, info.id, 1);
             *pn = work;
             kind = func_00143f28(info.id, 1);
         } else {
-            dk__OctCollFile__getNormal(&work, *(u8**)(res.obj + 4), info.id);
+            dk__OctCollFile__getNormal(&work, *(u8**)(obj + 4), info.id);
             *pn = work;
         }
         if (kind == 5) {
@@ -104,24 +100,12 @@ s32 dk__ObjCamera__collision_2(W3906Q* pos, W3906Q* from, W3906Q* to, u8 mode, u
             W3906Q* s2e = &seg2.v[1];
             s2->v[0] = *from;
             *s2e = *ph;
-            dk__Octree__intersectLineCamera(s2, ph, &info, &res);
-            res.again = 1;
+            dk__Octree__intersectLineCamera(s2, ph, &info, &obj);
+            again = 1;
         }
         f32 s;
-        {
-            s32 one = 1;
-            /* s is written here so the 30.0f load is scheduled after li 1 (the original puts li between lui and addiu) */
-            asm("" : "+r"(one), "=f"(s) : : "$f0");
-            s = 30.0f;
-            if (flag != one) s = 5.0f;
-        }
-        {
-            s32 one = 1;
-            asm("" : "+r"(one));
-            len = 5.0f;
-            asm volatile("");
-            if (res.again != one) len = s;
-        }
+        if (flag == 1) s = 30.0f; else s = 5.0f;
+        if (again == 1) len = 5.0f; else len = s;
         W3906VScale(work, *pn, len);
         W3906VAdd(v0, *ph, work);
         *to = v0;

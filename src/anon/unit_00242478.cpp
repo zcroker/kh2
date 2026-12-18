@@ -936,9 +936,6 @@ extern s8 D_0035ed0c asm("D_0035ed0c");
 void Tz__HEFT__Init(void) asm("Tz__HEFT__Init");
 void Tz__HEFT__Init(void) {
     s32 v;
-    u8* o;
-    void* e60 = &dk_sprite_vtable;
-    void* e40 = &dk_sprite_message_vtable;
     s32& g1 = D_0035ed08;
     func_00287b18(2, 3);
     v = Tz__Select__Alloc(0x38);
@@ -956,23 +953,27 @@ void Tz__HEFT__Init(void) {
     g1 = v;
     D_0035ed0c = 0;
     {
+        // Each object pointer is its own block-local variable and the vtable addresses are written at
+        // each use (no shared locals, no register pin): local-alloc then gives the pointer s0 first and
+        // the vtable addresses s1/s2, and the loop's hoisted vtable copy is born late, so it gets s5
+        // and the hoisted -1 gets s6.
         Alloc* al = dk_obj2d_heap->al;
-        o = (u8*)(*al->vt)(al, 436, 0);
-        *(void**)o = e60;
+        u8* o = (u8*)(*al->vt)(al, 436, 0);
+        *(void**)o = &dk_sprite_vtable;
         ((DkSpriteMessage*)o)->sprite.flags = 0;
         func_00239700(&((DkSprite*)o)->seq);
         ((DkSpriteMessage*)o)->text = 0;
-        *(void**)o = e40;
+        *(void**)o = &dk_sprite_message_vtable;
         D_0035ecfc = o;
     }
     {
         Alloc* al = dk_obj2d_heap->al;
-        o = (u8*)(*al->vt)(al, 436, 0);
+        u8* o = (u8*)(*al->vt)(al, 436, 0);
         *(void**)o = &dk_obj2d_vtable;
         func_0031a838(o + 12);
-        *(void**)o = e60;
+        *(void**)o = &dk_sprite_vtable;
         func_00239700(&((DkSprite*)o)->seq);
-        *(void**)o = e40;
+        *(void**)o = &dk_sprite_message_vtable;
         ((DkSpriteMessage*)o)->text = 0;
         D_0035ed00 = o;
     }
@@ -990,16 +991,14 @@ void Tz__HEFT__Init(void) {
         u8* base = (u8*)(p + 1);
         u8* q = base;
         s32 i = 1;
-        void* vt = e60;
-        register s32 m1 asm("$22") = -1;
         *p = 2;
         do {
             ((DkSprite*)q)->flags = 0;
-            *(void**)q = vt;
+            *(void**)q = &dk_sprite_vtable;
             i--;
             func_00239700(&((DkSprite*)q)->seq);
             q += 0x198;
-        } while (i != m1);
+        } while (i != -1);
         *dst = base;
         D_0035ed14 = 0;
         Tz__MenuCursor__SetPri(30026, -1);

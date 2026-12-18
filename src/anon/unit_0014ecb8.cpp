@@ -3050,16 +3050,21 @@ template <int K, int N> struct Grp1577 {
     In1577<K, N> in;
     u8 pad[8];
 };
-struct ObjB1577 { u32 vt; u32 f4, f8, f12; ObjB1577() { f12 = 0; vt = (u32)dk_levelup_info_vtable; } };
+// The header derives from the same obj2d base as the sprites. The base constructor stores
+// dk_obj2d_vtable first, and the compiler removes that store because the next one overwrites it.
+struct ObjB1577 : EA0_1577 { u32 f4, f8, f12; ObjB1577() { f12 = 0; vt = (u32)dk_levelup_info_vtable; } };
 struct Obj152f40 : ObjB1577 {
     u8 pad[16];
     Grp1577<0, 16> g0;
     Grp1577<1, 4> g1;
     Grp1577<2, 4> g2;
 };
-extern Obj152f40* volatile D_0034a6f0 asm("D_0034a6f0");
+extern Obj152f40* D_0034a6f0 asm("D_0034a6f0");
 void dk__LEVELUP_INFO__init(void) asm("_Z22dk__LEVELUP_INFO__initv");
-void dk__LEVELUP_INFO__init(void) { register Obj152f40* o asm("$20") = (Obj152f40*)dk_obj2d_heap->heap->Alloc(14484, 0); new (o) ObjB1577; {EC1577<0>* eb; asm("addiu %0,%1,44" : "=r"(eb) : "r"(o));P1577* p; asm("addiu %0,%1,36" : "=r"(p) : "r"(o)); func_0031cc28(&o->g0.s); new (eb) EC1577<0>[16]; p->clr();} {P1577* p=&o->g1.in.p; func_0031cc28(&o->g1.s); new (o->g1.in.e) EC1577<1>[4]; p->clr();} {P1577* p=&o->g2.in.p; func_0031cc28(&o->g2.s); new (o->g2.in.e) EC1577<2>[4]; p->clr();} D_0034a6f0 = o; dk__LEVELUP_INFO__create(D_0034a6f0); }
+void dk__LEVELUP_INFO__init(void) {
+    D_0034a6f0 = new (dk_obj2d_heap->heap->Alloc(14484, 0)) Obj152f40;
+    dk__LEVELUP_INFO__create(D_0034a6f0);
+}
 }  // namespace n00152f40
 
 // 00153100 (was src/anon/batch_w21.cpp)
