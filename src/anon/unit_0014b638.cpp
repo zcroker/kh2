@@ -24,12 +24,12 @@ u32 rect_ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z9rect_ctorjjjj");
 // 0x0013ee88: definition moved into src/anon/unit_0013dfb8.cpp
 
 u32 rect_ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = dk__RectBase__createPacket(r4, r5, r6, r7);
+    result = dk__RectBase__createPacket(r4, r5, r6, r7);
     r15 = (u32)&D_00349dd8;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    return r2;
+    return result;
 }
 }  // namespace n0014b638
 
@@ -40,12 +40,12 @@ extern u8 D_00349dd8 asm("D_00349dd8");
 /*TARGET 0014b668*/
 u32 rect_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14rect_ctor_basejjjj");
 u32 rect_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = dk__RectBase__createPacket(r4, r5, r6, r7);
+    result = dk__RectBase__createPacket(r4, r5, r6, r7);
     r15 = (u32)&D_00349dd8;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    return r2;
+    return result;
 }
 }  // namespace n0014b668
 

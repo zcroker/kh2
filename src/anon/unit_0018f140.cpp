@@ -858,7 +858,7 @@ void func_0018fe10(BD_VALUE* bd) {
 namespace n0018fe38 {
 void func_0018fe38(BD_VALUE* bd) asm("func_0018fe38");
 void func_0018fe38(BD_VALUE* bd) {
-    bd[0].i = ((YsLimit*)bd[0].p)->field_38;
+    bd[0].i = ((YsLimit*)bd[0].p)->limit_fx;
 }
 }  // namespace n0018fe38
 

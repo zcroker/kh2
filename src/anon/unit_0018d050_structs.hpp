@@ -77,13 +77,13 @@ struct YsAtkHit {
 struct YsAttack {
     void* vt;                   // 0x00
     u32 flags;                  // 0x04
-    YsAtkBtlObj* field_8;       // 0x08 ref counted
-    YsAtkBtlObj* field_c;       // 0x0c
+    YsAtkBtlObj* owner;       // 0x08 ref counted
+    YsAtkBtlObj* attacker;       // 0x0c
     YsAtkBtlObj* field_10;      // 0x10 ref counted
     s32 field_14;
     s32 field_18;
     s32 attack_id;              // 0x1c NewAttackId / FreeAttackId
-    s32 field_20;
+    s32 combo_group;
     u32* effect_list;           // 0x24 points at a btlobj effect_list
     YsAtkInfo* info;            // 0x28
     u8 team;                    // 0x2c set_team

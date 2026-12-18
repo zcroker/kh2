@@ -265,9 +265,9 @@ u32 func_001a4550(u32 a0, u32 a1) {
     YsAttack* src = (YsAttack*)a0;
     YS__ATTACK_MAGIC__ATTACK_MAGIC(
         attack,
-        (u32)src->field_c,
+        (u32)src->attacker,
         a1,
-        src->field_20,
+        src->combo_group,
         src->field_18,
         src->attack_id);
     ((YsAttack*)attack)->effect_list = src->effect_list;
@@ -581,7 +581,7 @@ void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 command,
 void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 command, u32 a4) {
     YsAttackMagic* m = (YsAttackMagic*)a2;
     m->reaction.command = command;
-    m->reaction.target = (u32)m->base.field_c;
+    m->reaction.target = (u32)m->base.attacker;
     m->reaction.field_8 = a4;
     m->reaction.field_c = a0;
     if (!(0.0f < a1)) {

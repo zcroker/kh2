@@ -47,7 +47,7 @@ void dk__GAUGE_PLAYER__setFace(u8* p) {
     func_00138c10(p + 6704, table_word_indexed_by_3(p, 0));
     func_00138c10(p + 7116, table_word_indexed_by_3(p, 1));
     func_00138c10(p + 8352, table_word_indexed_by_3(p, 2));
-    func_00154408(p + 64, ((DkGaugeParty*)p)->field_18);
+    func_00154408(p + 64, ((DkGaugeParty*)p)->face_type);
 }
 }  // namespace g1
 
@@ -220,8 +220,8 @@ void gauge_player_update_hp_bars(u32 gaugePartyArg) {
 
     dk__GAUGE_PLAYER__createCircle(gaugeParty, maxHp, 1);  // entry592_process
     dk__GAUGE_PLAYER__createBar(gaugeParty, maxHp, 4);
-    dk__GAUGE_PLAYER__createCircle(gaugeParty, ((DkGaugeParty*)gaugeParty)->field_24, 2);  // entry592_process
-    dk__GAUGE_PLAYER__createBar(gaugeParty, ((DkGaugeParty*)gaugeParty)->field_24, 5);
+    dk__GAUGE_PLAYER__createCircle(gaugeParty, ((DkGaugeParty*)gaugeParty)->disp_hp, 2);  // entry592_process
+    dk__GAUGE_PLAYER__createBar(gaugeParty, ((DkGaugeParty*)gaugeParty)->disp_hp, 5);
     dk__GAUGE_PLAYER__createCircle(gaugeParty, s2, 3);  // entry592_process
     return dk__GAUGE_PLAYER__createBar(gaugeParty, s2, 6);
 }

@@ -174,12 +174,12 @@ namespace sa { // method 00233280
 /*TARGET 00233280*/
 void EVENT::setActorParam(YS::OBJ* obj) {
     YsObj* o = (YsObj*)this;  // the flags written are YS::OBJ fields of this
-    u32 v0 = o->flags_108;
-    u32 v1 = o->flags_768;
-    v0 |= 0x40000003u;
-    v1 |= 0x6010u;
-    o->flags_108 = v0;
-    o->flags_768 = v1;
+    u32 flags108 = o->flags_108;
+    u32 flags768 = o->flags_768;
+    flags108 |= 0x40000003u;
+    flags768 |= 0x6010u;
+    o->flags_108 = flags108;
+    o->flags_768 = flags768;
     (void)obj;
 }
 }  // sa

@@ -91,13 +91,13 @@ u32 func_001058e8(...) asm("func_001058e8");
 /*TARGET 002a7490*/
 u32 Tz__JmSynthe__isEnableRecipe() asm("_Z28Tz__JmSynthe__isEnableRecipev");
 u32 Tz__JmSynthe__isEnableRecipe() {
-    u32 t7 = ((McSaveBuf*)func_001058e8())->field_4a28;
-    u32 v0 = t7 & 1;
-    if (v0 == 0) {
-        u32 t6 = t7 & 0x400;
-        v0 = 0u < t6;
+    u32 saveFlags = ((McSaveBuf*)func_001058e8())->field_4a28;
+    u32 result = saveFlags & 1;
+    if (result == 0) {
+        u32 flag400 = saveFlags & 0x400;
+        result = 0u < flag400;
     }
-    return v0;
+    return result;
 }
 }  // namespace n002a7490
 
@@ -127,7 +127,7 @@ namespace n002a7530 {
 /*TARGET 002a7530*/
 u32 Tz__JmSynthe__isEnable(void) asm("_Z22Tz__JmSynthe__isEnablev");
 u32 Tz__JmSynthe__isEnable(void) {
-    u32 s0 = 0;
+    u32 result = 0;
     if (Tz__JmSynthe__isEnableRecipe() != 0) {
         goto L_set;
     }
@@ -138,9 +138,9 @@ u32 Tz__JmSynthe__isEnable(void) {
         goto L_ret;
     }
 L_set:
-    s0 = 1;
+    result = 1;
 L_ret:
-    return s0;
+    return result;
 }
 }  // namespace n002a7530
 
@@ -263,8 +263,8 @@ u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 002a7760*/
 void Tz__JmMiniGame__LeaveAll() asm("_Z24Tz__JmMiniGame__LeaveAllv");
 void Tz__JmMiniGame__LeaveAll() {
-    u32 v0 = func_00287bc0();
-    if (v0 == 11 || v0 == 36) {
+    u32 mode = func_00287bc0();
+    if (mode == 11 || mode == 36) {
         jmminigame_leave_list();
         func_00274ac8();
     }

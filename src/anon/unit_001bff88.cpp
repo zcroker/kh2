@@ -206,7 +206,7 @@ s32 YS__ATTACK_CHECK__is_hit(YsAttackCheck* a, YsAttack* b)
     u32 k = b->attack_id;
     u32* bits = a->hit_bits;
     if (bits[k >> 5] & (1 << (k & 31))) return 0;
-    s32 c = b->field_20;
+    s32 c = b->combo_group;
     if (c == a->combo_group || c == 255) return 1;
     if (0.0f < a->combo_timer) return 0;
     return 1;
@@ -227,8 +227,8 @@ YsComboParam* YS__ATTACK_CHECK__hit(YsAttackCheck* a, YsAttack* b, u8* out) {
     u8 r = YS__ATTACK_CHECK__is_hit(a, b, out);
     *out = r;
     if (r) {
-        if ((u32)b->field_20 != (u32)a->combo_group) {
-            a->combo_group = b->field_20;
+        if ((u32)b->combo_group != (u32)a->combo_group) {
+            a->combo_group = b->combo_group;
             a->combo_count = 0;
         } else {
             a->combo_count++;

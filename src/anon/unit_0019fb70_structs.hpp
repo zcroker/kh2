@@ -43,8 +43,8 @@ struct YsObj19fb70 {
     u8 pad_0x10[0x20 - 0x10];
     f32 velocity[4];        // 0x20 (set by YS__OBJ__fly / YS__OBJ__hover)
     u8 pad_0x30[0xd0 - 0x30];
-    f32 field_d0;           // 0xd0
-    f32 field_d4;           // 0xd4
+    f32 jump_time;           // 0xd0
+    f32 jump_duration;           // 0xd4
     u8 pad_0xd8[0xf0 - 0xd8];
     f32 fly_speed;           // 0xf0 (speed arg of YS__OBJ__fly / hover)
     u8 pad_0xf4[0x108 - 0xf4];
@@ -54,7 +54,7 @@ struct YsObj19fb70 {
 };
 typedef char check_YsObj_action[(offsetof(YsObj19fb70, action) == 0xc) ? 1 : -1];
 typedef char check_YsObj_velocity[(offsetof(YsObj19fb70, velocity) == 0x20) ? 1 : -1];
-typedef char check_YsObj_field_d0[(offsetof(YsObj19fb70, field_d0) == 0xd0) ? 1 : -1];
+typedef char check_YsObj_field_d0[(offsetof(YsObj19fb70, jump_time) == 0xd0) ? 1 : -1];
 typedef char check_YsObj_field_f0[(offsetof(YsObj19fb70, fly_speed) == 0xf0) ? 1 : -1];
 typedef char check_YsObj_flags[(offsetof(YsObj19fb70, flags) == 0x108) ? 1 : -1];
 typedef char check_YsObj_motion[(offsetof(YsObj19fb70, motion) == 0x140) ? 1 : -1];

@@ -848,7 +848,7 @@ namespace src19 {
 namespace src19 {
 u32 dk__GAUGE_FRIEND__getBaseSqNum(u8* p) asm("dk__GAUGE_FRIEND__getBaseSqNum");
 u32 dk__GAUGE_FRIEND__getBaseSqNum(u8* p) {  // field24_state_code
-    switch (((DkGaugeParty*)p)->field_18) {
+    switch (((DkGaugeParty*)p)->face_type) {
     case 1: return 67;
     case 0: case 2: return 72;
     default: return 72;
@@ -1091,14 +1091,14 @@ void gauge_friend_bind_owner(u32 gaugeFriendArg) {
     }
     ((DkGaugeFriend*)gaugeFriend)->field_15a2 = 1;
 L_after_flag:
-    dk__FACE__reload(gaugeFriend + 64, owner, ((DkGaugeFriend*)gaugeFriend)->field_18);
+    dk__FACE__reload(gaugeFriend + 64, owner, ((DkGaugeFriend*)gaugeFriend)->face_type);
     ((DkGaugeFriend*)gaugeFriend)->field_15a0 = 1;
 
     p = (u32)((DkGaugeFriend*)gaugeFriend)->owner;
     if (p != 0) {
         u32 v = DKG_SHEET((DkGaugeOwner*)p)->hp;
-        ((DkGaugeFriend*)gaugeFriend)->field_28 = v;
-        ((DkGaugeFriend*)gaugeFriend)->field_24 = v;
+        ((DkGaugeFriend*)gaugeFriend)->last_hp = v;
+        ((DkGaugeFriend*)gaugeFriend)->disp_hp = v;
     }
     return;
 
@@ -1116,13 +1116,13 @@ void dk__GAUGE_FRIEND__setDamage(u32 a0, u32 a1) {
     u32 sprite = gaugeFriend + 916;
     u32 s2 = a1;
 
-    ((DkGaugeFriend*)gaugeFriend)->field_24 = ((DkGaugeFriend*)a0)->field_28;
-    ((DkGaugeFriend*)gaugeFriend)->field_28 = DKG_SHEET(((DkGaugeFriend*)gaugeFriend)->owner)->hp;
+    ((DkGaugeFriend*)gaugeFriend)->disp_hp = ((DkGaugeFriend*)a0)->last_hp;
+    ((DkGaugeFriend*)gaugeFriend)->last_hp = DKG_SHEET(((DkGaugeFriend*)gaugeFriend)->owner)->hp;
 
     func_00138c10(a0 + 1328, 64);
     func_00138c10(sprite, s2);
     ((DkSprite*)sprite)->sq_num = dk__GAUGE_FRIEND__getBaseSqNum(gaugeFriend);
-    dk__FACE__setFaceType_2(gaugeFriend + 64, 1, ((DkGaugeFriend*)gaugeFriend)->field_18);
+    dk__FACE__setFaceType_2(gaugeFriend + 64, 1, ((DkGaugeFriend*)gaugeFriend)->face_type);
 }
 }
 
@@ -1139,10 +1139,10 @@ namespace src21 {
 void dk__GAUGE_FRIEND__cure(u8* p) asm("dk__GAUGE_FRIEND__cure");
 void dk__GAUGE_FRIEND__cure(u8* p) {
     u32 v = DKG_SHEET(((DkGaugeParty*)p)->owner)->hp;
-    ((DkGaugeParty*)p)->field_28 = v;
-    ((DkGaugeParty*)p)->field_24 = v;
+    ((DkGaugeParty*)p)->last_hp = v;
+    ((DkGaugeParty*)p)->disp_hp = v;
     func_00138c10(p + 916, dk__GAUGE_FRIEND__getBaseSqNum(p));
-    func_00154408(p + 64, ((DkGaugeFriend*)p)->field_18);
+    func_00154408(p + 64, ((DkGaugeFriend*)p)->face_type);
 }
 }
 
@@ -1289,7 +1289,7 @@ void gauge_friend_update_hp_rings(DkGaugeFriend* p) asm("gauge_friend_update_hp_
 void gauge_friend_update_hp_rings(DkGaugeFriend* p) {
     f32 a = dk__GAUGE_STATUS__getHpRate(p->owner);
     DkGaugeOwner* o = p->owner;
-    void* q = (void*)p->field_24;
+    void* q = (void*)p->disp_hp;
     f32 b = int_div_float(q, DKG_SHEET(o)->max_hp);
     gauge_friend_set_hp_ring(p, 1, b);
     gauge_friend_set_hp_ring(p, 2, a);
@@ -1524,7 +1524,7 @@ namespace src31 {
 u32 table_word_indexed_by_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("table_word_indexed_by_3");
 u32 table_word_indexed_by_3(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // table_word_indexed_by_3
     u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r14 = ((DkGaugePlayer*)gaugePlayer)->field_18;
+    r14 = ((DkGaugePlayer*)gaugePlayer)->face_type;
     r15 = (u32)(r5 << 1);
     r15 = (u32)(r15 + r5);
     r15 = (u32)(r15 + r14);
@@ -2303,7 +2303,7 @@ out:
     func_00156408(p);
     ((DkGaugePlayer*)p)->owner = (DkGaugeOwner*)a;
     func_001581f8(p);
-    dk__FACE__reload(p + 64, a, ((DkGaugePlayer*)p)->field_18);
+    dk__FACE__reload(p + 64, a, ((DkGaugePlayer*)p)->face_type);
     if (((DkGaugePlayer*)p)->owner) dk__GAUGE_PLAYER__setCure(p);
 }
 }
@@ -2558,7 +2558,7 @@ void dk__GAUGE_PLAYER__setDamage(u32 a, u32 b, u32, u32) {
     ((DkSprite*)o)->sq_num = table_word_indexed_by_3(a, 0);
     func_00138c10(a + 7116, table_word_indexed_by_3(a, 1));
     func_00138c10(a + 8352, table_word_indexed_by_3(a, 2));
-    dk__FACE__setFaceType_2(a + 64, 1, ((DkGaugePlayer*)a)->field_18);
+    dk__FACE__setFaceType_2(a + 64, 1, ((DkGaugePlayer*)a)->face_type);
     if (func_001581a8(a) != 0 && func_002ba358() == 0) sound_se_alert_play_on();
 }
 }
@@ -2569,13 +2569,13 @@ void dk__GAUGE_PLAYER__setCure(u8* p) asm("_Z25dk__GAUGE_PLAYER__setCurejjjj");
 void dk__GAUGE_PLAYER__setCure(u8* p) {
     u32 v = DKG_SHEET(((DkGaugeParty*)p)->owner)->hp;
     u8 c = ((DkGaugePlayer*)p)->field_3cfb;
-    ((DkGaugeParty*)p)->field_28 = v;
-    ((DkGaugeParty*)p)->field_24 = v;
+    ((DkGaugeParty*)p)->last_hp = v;
+    ((DkGaugeParty*)p)->disp_hp = v;
     if (c == 0) ((DkGaugePlayer*)p)->field_3cfb = 1;
     else func_00138c10((u32)(p + 6704), table_word_indexed_by_3((u32)p, 0));
     func_00138c10((u32)(p + 7116), table_word_indexed_by_3((u32)p, 1));
     func_00138c10((u32)(p + 8352), table_word_indexed_by_3((u32)p, 2));
-    func_00154408((u32)(p + 64), ((DkGaugePlayer*)p)->field_18);
+    func_00154408((u32)(p + 64), ((DkGaugePlayer*)p)->face_type);
     if (func_001581d0((u32)p) && func_002ba358()) func_002ba390();
 }
 }

@@ -245,26 +245,26 @@ s32 func_0020ec90(s32 size) {
 // 0020ecc8 (was src/anon/auto80_199_queue.cpp)
 namespace n0020ecc8 {
 /*TARGET 0020ecc8*/
-u32 host_file_read_all(u32 a0, u32 a1) asm("_Z18host_file_read_alljj");
-u32 host_file_read_all(u32 a0, u32 a1) {
+u32 host_file_read_all(u32 path, u32 a1) asm("_Z18host_file_read_alljj");
+u32 host_file_read_all(u32 path, u32 a1) {
     u32 s18 = a1;
-    s32 s17 = sceOpen(a0, 1);
-    if (s17 < 0) {
+    s32 fd = sceOpen(path, 1);
+    if (fd < 0) {
         *(u32*)0 = 0;
         return 0;
     }
 
-    s32 s16 = sceLseek(s17, 0, 2);
-    sceLseek(s17, 0, 0);
+    s32 result = sceLseek(fd, 0, 2);
+    sceLseek(fd, 0, 0);
 
-    s32 t = sceRead(s17, s18, s16);
-    if ((s16 ^ t) != 0) {
-        s16 = 0;
+    s32 t = sceRead(fd, s18, result);
+    if ((result ^ t) != 0) {
+        result = 0;
     }
 
-    sceClose(s17);
+    sceClose(fd);
     func_003058a0(0);
-    return (u32)s16;
+    return (u32)result;
 }
 }  // namespace n0020ecc8
 

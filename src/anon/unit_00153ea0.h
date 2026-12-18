@@ -73,12 +73,12 @@ struct DkGaugeParty {
     u8 pad_0x0[0xc];
     u32 flags;                  // 0x00c bit 0x100 skips update
     u8 pad_0x10[8];
-    s32 field_18;               // 0x018 face type
+    s32 face_type;               // 0x018 face type
     u8 pad_0x1c[4];
     u8 field_20;                // 0x020
     u8 pad_0x21[3];
-    u32 field_24;               // 0x024
-    u32 field_28;               // 0x028
+    u32 disp_hp;               // 0x024
+    u32 last_hp;               // 0x028
     u8 pad_0x2c[4];
     s32 field_30;               // 0x030 index passed (+1) to func_0013dda0
     DkGaugeOwner* owner;          // 0x034 object from func_0013dda0
@@ -86,10 +86,10 @@ struct DkGaugeParty {
     DkFace face;                // 0x040
 };
 DKG_CHECK(DkGaugeParty, flags, 0xc);
-DKG_CHECK(DkGaugeParty, field_18, 0x18);
+DKG_CHECK(DkGaugeParty, face_type, 0x18);
 DKG_CHECK(DkGaugeParty, field_20, 0x20);
-DKG_CHECK(DkGaugeParty, field_24, 0x24);
-DKG_CHECK(DkGaugeParty, field_28, 0x28);
+DKG_CHECK(DkGaugeParty, disp_hp, 0x24);
+DKG_CHECK(DkGaugeParty, last_hp, 0x28);
 DKG_CHECK(DkGaugeParty, field_30, 0x30);
 DKG_CHECK(DkGaugeParty, owner, 0x34);
 DKG_CHECK(DkGaugeParty, face, 0x40);

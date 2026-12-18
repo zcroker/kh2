@@ -1520,8 +1520,8 @@ void func_0019d9d8(u8* o, u32 a) {
     func_001bc688(&YS_RCS(o)->slot);
     func_00190128(YS_RCS(o)->target);
     YS_RCS(o)->field_3c = 0;
-    YS_RCS(o)->field_24 = -1;
-    *(u32*)&YS_RCS(o)->field_50 = 0;
+    YS_RCS(o)->sub_priority = -1;
+    *(u32*)&YS_RCS(o)->priority = 0;
 }
 }  // namespace n0019d9d8
 
@@ -1536,8 +1536,8 @@ void YS__RECOM__release(u8* o, u32 a) {
     func_001bc688(&YS_RCS(o)->slot);
     func_00190128(YS_RCS(o)->target);
     YS_RCS(o)->field_3c = 0;
-    YS_RCS(o)->field_24 = -1;
-    *(u32*)&YS_RCS(o)->field_50 = 0;
+    YS_RCS(o)->sub_priority = -1;
+    *(u32*)&YS_RCS(o)->priority = 0;
 }
 }  // namespace n0019da20
 
@@ -1558,19 +1558,19 @@ void YS__RC_SEARCHER__set(u8* a0, u8* commandRec, u8* a2, s32 a3, s32 a4) {
     u8* o = (u8*)YS_RCS(a0)->owner->command->owner;
     *(S20*)YS_RCS(a0)->target = *(S20*)a2;
     YS__COMMAND_SLOT__set((u8*)&YS_RCS(a0)->slot, commandRec, o, (u8*)YS_RCS(a0)->target, 1);
-    YS_RCS(a0)->field_24 = a4;
-    YS_RCS(a0)->field_50 = a3;
+    YS_RCS(a0)->sub_priority = a4;
+    YS_RCS(a0)->priority = a3;
     if (a3 != 0xc9 && ((s32)YS_OBJ(o)->flags_588 & 0x80)) {
         YS_OBJ(o)->field_b48 = 0;
     }
-    if (((YsCommandRec*)commandRec)->field_28 != 0 && YS_RCS(a0)->field_24 <= 0x3fffffff) {
+    if (((YsCommandRec*)commandRec)->field_28 != 0 && YS_RCS(a0)->sub_priority <= 0x3fffffff) {
         QV d = vsub_w1883(YS__TARGET__get_pos(a2), YS__OBJ__get_pos(o));
         f32 len;
         d.y = 0;
                                                                       
         asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0" : "=f"(len) : "r"(&d) : "$8", "memory");
         if ((f32)((YsCommandRec*)commandRec)->field_28 < len) {
-            YS_RCS(a0)->field_24 |= 0x40000000;
+            YS_RCS(a0)->sub_priority |= 0x40000000;
         }
     }
 }
@@ -1614,9 +1614,9 @@ s32 YS__OBJ__is_disable_rc(u32) asm("YS__OBJ__is_disable_rc");
 void YS__RC_SEARCHER__set(u8*, u16*, u32*, s32, s32) asm("YS__RC_SEARCHER__set");
 s32 YS__RC_SEARCHER__check_set(u8* a0, s32 a1, u32* a2, s32 a3, s32 a4) asm("YS__RC_SEARCHER__check_set");
 s32 YS__RC_SEARCHER__check_set(u8* a0, s32 a1, u32* a2, s32 a3, s32 a4) {
-    if (a3 >= YS_RCS(a0)->field_50) {
-        if (a3 != YS_RCS(a0)->field_50) goto body;
-        if (a4 < YS_RCS(a0)->field_24) goto body;
+    if (a3 >= YS_RCS(a0)->priority) {
+        if (a3 != YS_RCS(a0)->priority) goto body;
+        if (a4 < YS_RCS(a0)->sub_priority) goto body;
     }
     return 0;
 body:
@@ -1692,7 +1692,7 @@ void YS__RC_SEARCHER__exec(u8* self)
         }
     }
     {
-        s32 f = YS_RCS(self)->field_24;
+        s32 f = YS_RCS(self)->sub_priority;
         if (f >= 0 && (f & 0x40000000)) self[9] = 5;
     }
     if (dd_is_exist(self + 4)) return;

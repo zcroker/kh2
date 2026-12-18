@@ -1125,15 +1125,15 @@ namespace n0025f588 {
 /*TARGET 0025f588*/
 u32 Tz__CmLoad__UpdateHelpMess(void) asm("_Z26Tz__CmLoad__UpdateHelpMessv");
 u32 Tz__CmLoad__UpdateHelpMess(void) {
-    u32 v0 = func_00287bc0();
+    u32 mode = func_00287bc0();
 
-    if (v0 == 1) {
+    if (mode == 1) {
         u32 a3 = func_0028b040(cm_sl_list_sel);
         hash_with_seed_choice(D_0035f6c4, 512, 0xB85B, a3);  // hash_with_seed_choice
         return Tz__CMenuHelp__Create_2(D_0035f6c4, 1);
     }
 
-    if (v0 == 12) {
+    if (mode == 12) {
         return func_00263a58(0x8AA2, 1);
     }
 

@@ -36,8 +36,8 @@ void dk__CannonCamera__control(u8* p) {
     }
     yaw = dk__ObjCamera__getTargetYaw(p);
     f32 target_yaw = yaw;
-    ((ObjCamData*)p)->field_50 = target_yaw;
-    ((ObjCamData*)p)->field_4c = target_yaw;
+    ((ObjCamData*)p)->target_yaw = target_yaw;
+    ((ObjCamData*)p)->yaw = target_yaw;
 }
 
 void dk__CannonCamera__update(u8* p) {

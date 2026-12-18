@@ -150,8 +150,8 @@ void YS__ACTION_GLIDE__start(void* a0, u8* a1) asm("_Z23YS__ACTION_GLIDE__startP
 void YS__ACTION_GLIDE__start(void* a0, u8* a1) {
     u8* s0 = a1;
     YS__ACTION_JUMP__start(a0);
-    u8* t7 = YS_PLAYER(s0)->field_f0_ptr;
-    YS_PLAYER(s0)->turn_speed = ((YsGlideEntry*)t7)->turn_speed;
+    u8* glideEntry = YS_PLAYER(s0)->field_f0_ptr;
+    YS_PLAYER(s0)->turn_speed = ((YsGlideEntry*)glideEntry)->turn_speed;
 }
 }  // namespace n001c3ca8
 

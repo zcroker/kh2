@@ -28,35 +28,35 @@ namespace n00241e18 {
 u32 mcard_pick_random_available_entry(void) asm("_Z33mcard_pick_random_available_entryv");
 u32 mcard_pick_random_available_entry(void) {
     u32 picks[8];
-    u16* s16 = D_003717a8;
-    s32 s17 = 0;
-    u32* s18 = picks;
-    u32 s19 = 0;
+    u16* entry = D_003717a8;
+    s32 index = 0;
+    u32* outPick = picks;
+    u32 count = 0;
 
     do {
-        u32 v0;
-        u16 t7 = s16[0];
-        if (t7 != 0) {
-            v0 = func_00181500(t7);
-            if (v0 == 0) {
-                v0 = 1;
+        u32 available;
+        u16 firstId = entry[0];
+        if (firstId != 0) {
+            available = func_00181500(firstId);
+            if (available == 0) {
+                available = 1;
                 goto decided;
             }
         }
-        v0 = func_00181500(s16[1]);
+        available = func_00181500(entry[1]);
 decided:
-        if (v0 != 0) {
-            *s18 = s17;
-            s19 += 1;
-            s18 += 1;
+        if (available != 0) {
+            *outPick = index;
+            count += 1;
+            outPick += 1;
         }
-        s17 += 1;
-        s16 = (u16*)((u8*)s16 + 4);
-    } while (s17 < 8);
+        index += 1;
+        entry = (u16*)((u8*)entry + 4);
+    } while (index < 8);
 
-    u32 v0 = dk__Clock__getPlayTime();
-    u32 t7 = v0 % s19;
-    return picks[t7];
+    u32 playTime = dk__Clock__getPlayTime();
+    u32 pick = playTime % count;
+    return picks[pick];
 }
 }  // namespace n00241e18
 
@@ -66,15 +66,15 @@ u32 func_00181500(...) asm("func_00181500");
 /*TARGET 00241ed8*/
 u32 MCard::ChgWorldName(s32 world) {
     u32 r14 = (u32)world;
-    u32 r2 = 0u;
+    u32 result = 0u;
     u32 r15 = 4u;
     u32 r4 = 4235u;
     if (r14 == r15) {
-        r2 = func_00181500(r4);
-        r2 = ((u32)0u < (u32)r2);
+        result = func_00181500(r4);
+        result = ((u32)0u < (u32)result);
     }
-    r2 = ((u32)0u < (u32)r2);
-    return r2;
+    result = ((u32)0u < (u32)result);
+    return result;
 }
 }  // Tz
 

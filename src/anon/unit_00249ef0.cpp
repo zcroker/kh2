@@ -496,8 +496,8 @@ u32 func_002891e8(...) asm("func_002891e8");
 void trte_push_cursor_pos() asm("_Z20trte_push_cursor_posv");
 void trte_push_cursor_pos() {
     global_flag_nonzero();  // global_flag_nonzero
-    u32 v0 = func_002891e8(trte_top_sel);
-    save_stack_push(&v0, 4);
+    u32 cursorPos = func_002891e8(trte_top_sel);
+    save_stack_push(&cursorPos, 4);
 }
 }  // namespace n0024abb0
 
@@ -525,16 +525,16 @@ extern u8  D_00371ee8 asm("D_00371ee8");
 extern u8  D_00371f30 asm("D_00371f30");
 u32 Tz__TRTE__GetSeqInfo(...) asm("Tz__TRTE__GetSeqInfo");
 /*TARGET 0024ac38*/
-u32 entry36_by_index(u32 a0) asm("_Z16entry36_by_indexj");
-u32 entry36_by_index(u32 a0) {
-    u32 t6 = a0 * 36;
-    u32 s0 = (u32)&D_00371ee8 + t6;
-    if (a0 == 1) {
+u32 entry36_by_index(u32 index) asm("_Z16entry36_by_indexj");
+u32 entry36_by_index(u32 index) {
+    u32 offset = index * 36;
+    u32 result = (u32)&D_00371ee8 + offset;
+    if (index == 1) {
         if (Tz__TRTE__GetSeqInfo() != 0) {
-            s0 = (u32)&D_00371f30;
+            result = (u32)&D_00371f30;
         }
     }
-    return s0;
+    return result;
 }
 }  // namespace n0024ac38
 

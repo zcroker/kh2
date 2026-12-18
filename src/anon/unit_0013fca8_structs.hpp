@@ -34,8 +34,8 @@ struct ObjCamData {
     u32 mode;                   // 0x40 selects the update routine in dk__ObjCamera__update
     u32 target;                 // 0x44 followed object (ObjCamTarget*), 0 = none
     f32 radius;                 // 0x48
-    f32 field_4c;               // 0x4c angle (radians)
-    f32 field_50;               // 0x50 angle (radians)
+    f32 yaw;               // 0x4c angle (radians)
+    f32 target_yaw;               // 0x50 angle (radians)
     u8 pad_0x54[0xc];
     f32 field_60[4];            // 0x60 quadword
     f32 field_70[4];            // 0x70 quadword, previous field_60 (dk__ObjCamera__savePrevious)
@@ -65,8 +65,8 @@ U13FCA8_CHECK(ObjCamData, preset, 0x3c);
 U13FCA8_CHECK(ObjCamData, mode, 0x40);
 U13FCA8_CHECK(ObjCamData, target, 0x44);
 U13FCA8_CHECK(ObjCamData, radius, 0x48);
-U13FCA8_CHECK(ObjCamData, field_4c, 0x4c);
-U13FCA8_CHECK(ObjCamData, field_50, 0x50);
+U13FCA8_CHECK(ObjCamData, yaw, 0x4c);
+U13FCA8_CHECK(ObjCamData, target_yaw, 0x50);
 U13FCA8_CHECK(ObjCamData, field_60, 0x60);
 U13FCA8_CHECK(ObjCamData, field_70, 0x70);
 U13FCA8_CHECK(ObjCamData, field_80, 0x80);

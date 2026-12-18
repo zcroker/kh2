@@ -85,7 +85,7 @@ void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b)
     ((YsSavePoint*)p)->vtbl = ys_savepoint_vtable;
     ((YsSavePoint*)p)->field_9fd = 1;
     ((YsSavePoint*)p)->flags_588 |= 0x1000;
-    ((YsSavePoint*)p)->field_9fc = 0;
+    ((YsSavePoint*)p)->effect_request = 0;
     ((YsSavePoint*)p)->pax_9f4 = YS__OBJ__start_pax(p, 1, 1, 0, 0);
     if (func_0016a020(p) == 569) {
         s32 r = YS__WORLDPOINT__AreaToNum(area_current[0], area_current[1]);
@@ -111,7 +111,7 @@ void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b)
     ((YsSavePoint*)p)->vtbl = ys_savepoint_vtable;
     ((YsSavePoint*)p)->field_9fd = 1;
     ((YsSavePoint*)p)->flags_588 |= 0x1000;
-    ((YsSavePoint*)p)->field_9fc = 0;
+    ((YsSavePoint*)p)->effect_request = 0;
     ((YsSavePoint*)p)->pax_9f4 = YS__OBJ__start_pax(p, 1, 1, 0, 0);
     if (func_0016a020(p) == 569) {
         s32 r = YS__WORLDPOINT__AreaToNum(D_0032bae0a[0], D_0032bae0a[1]);
@@ -138,7 +138,7 @@ void func_001dc818(u32) asm("func_001dc818");
 void func_00195fb8(u8* o) asm("func_00195fb8");
 void func_00195fb8(u8* o) {
     YsSavePoint* sp = (YsSavePoint*)o;
-    if (sp->field_9fc) {
+    if (sp->effect_request) {
         if (sp->pax_9f8 == 0) sp->pax_9f8 = YS__OBJ__start_pax(o, 2, 1, 0, 0);
     } else {
         u32 h = sp->pax_9f8;
@@ -147,7 +147,7 @@ void func_00195fb8(u8* o) {
             sp->pax_9f8 = 0;
         }
     }
-    sp->field_9fc = 0;
+    sp->effect_request = 0;
 }
 }  // namespace n00195fb8
 

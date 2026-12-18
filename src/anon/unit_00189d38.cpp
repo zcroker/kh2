@@ -265,21 +265,21 @@ static inline f32 vdot3m(const W253Vec& a, const W253Vec& b) {
     asm volatile("lqc2 vf1,0(%1)\n\tlqc2 vf2,0(%2)\n\tvmul.xyz vf1,vf1,vf2\n\tvaddy.x vf1,vf1,vf1\n\tvaddz.x vf1,vf1,vf1\n\tqmfc2 $8,vf1\n\tmtc1 $8,%0" : "=f"(r) : "r"(&a), "r"(&b) : "$8", "memory");
     return r;
 }
-s32 body_cylinder_overlap(u8* a0, u8* a1) asm("body_cylinder_overlap");
-s32 body_cylinder_overlap(u8* a0, u8* a1) {
+s32 body_cylinder_overlap(u8* bodyCylinder, u8* a1) asm("body_cylinder_overlap");
+s32 body_cylinder_overlap(u8* bodyCylinder, u8* a1) {
     W253Vec d;
-    d = vsub(((BodyCylinder*)a1)->pos, ((BodyCylinder*)a0)->pos);
+    d = vsub(((BodyCylinder*)a1)->pos, ((BodyCylinder*)bodyCylinder)->pos);
     f32 dy;
     dy = fabsf(d.y);
     f32 r1 = ((BodyCylinder*)a1)->height;
-    f32 r0 = ((BodyCylinder*)a0)->height;
-    if (r0 + r1 <= dy) return 0;
+    f32 height = ((BodyCylinder*)bodyCylinder)->height;
+    if (height + r1 <= dy) return 0;
     f32 lim;
     if (r1 < dy) {
-        dy = (dy - r1) / r0;
-        lim = __builtin_sqrtf(1.0f - dy * dy) * ((BodyCylinder*)a0)->radius + ((BodyCylinder*)a1)->radius;
+        dy = (dy - r1) / height;
+        lim = __builtin_sqrtf(1.0f - dy * dy) * ((BodyCylinder*)bodyCylinder)->radius + ((BodyCylinder*)a1)->radius;
     } else {
-        lim = ((BodyCylinder*)a0)->radius + ((BodyCylinder*)a1)->radius;
+        lim = ((BodyCylinder*)bodyCylinder)->radius + ((BodyCylinder*)a1)->radius;
     }
     d.y = 0;
     if (vdot3m(d, d) < lim * lim) return 1;

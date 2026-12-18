@@ -844,7 +844,7 @@ void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
 V func_002ded78(u8* self, u8* x) asm("func_002ded78");
 V func_002ded78(u8* self, u8* x) {
-    V r = *(V*)((MgYsObj*)x)->field_10;
+    V r = *(V*)((MgYsObj*)x)->movement;
     r *= r.w;
     r.z = 0.0f;
     return r;
@@ -1555,7 +1555,7 @@ void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o)
     Ti__ACTION_PO_JUMP__control(s, o);
     u8* m = ti_mini_game_current;
     QWord t = *YS__OBJ__get_pos(o);  // obj_get_attach_or_alt
-    QWord* d = (QWord*)((MgYsObj*)o)->field_10;
+    QWord* d = (QWord*)((MgYsObj*)o)->movement;
     t.v[0] = t.v[0] + ((TiMgJumpConfig*)func_002dc7c8(m))->roo_step * (f32)((ActPoJump*)s)->dir;
     f32 lo, hi;
     Ti__MGJump__get_move_range(m, &lo, &hi);
@@ -1563,11 +1563,11 @@ void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o)
     lo *= 0.95f;
     if (hi < t.v[0]) t.v[0] = hi;
     if (t.v[0] < lo) t.v[0] = lo;
-    ScaleIn(d, ((MgYsObj*)o)->field_10[3]);
-    ((MgYsObj*)o)->field_10[0] = t.v[0] - YS__OBJ__get_pos(o)->v[0];
+    ScaleIn(d, ((MgYsObj*)o)->movement[3]);
+    ((MgYsObj*)o)->movement[0] = t.v[0] - YS__OBJ__get_pos(o)->v[0];
     f32 len = Length(d);
     Normalize(d);
-    ((MgYsObj*)o)->field_10[3] = len;
+    ((MgYsObj*)o)->movement[3] = len;
     if (((ActPoJump*)s)->player_near == 0) {
         QWord e = Sub(*YS__OBJ__get_pos(ys_player), t);  // obj_get_attach_or_alt
         f32 dist = Length(&e);
@@ -1853,7 +1853,7 @@ void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b)
     if (((ActPoJump*)a)->gim_obj) Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon(a, b);
     else Ti__ACTION_PO_JUMP_PLAYER__check_collision(a, b);
     if (((ActPoJump*)a)->gim_obj) {
-        QZero((QWord*)((MgYsObj*)b)->field_10);
+        QZero((QWord*)((MgYsObj*)b)->movement);
         QWord w = *YS__OBJ__get_pos(b);  // obj_get_attach_or_alt
         w.f[1] = Ti__MGJumpGimObj__get_top_pos(((ActPoJump*)a)->gim_obj);
         func_0016ace0(b, &w);

@@ -846,7 +846,7 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_001a09f0(void* self, u8* o) asm("func_001a09f0");
 void func_001a09f0(void* self, u8* o) {
     struct NoTail { ~NoTail() {} } nt;
-    if (((YsObj19fb70*)o)->field_d4 <= ((YsObj19fb70*)o)->field_d0 + 5.0f) {
+    if (((YsObj19fb70*)o)->jump_duration <= ((YsObj19fb70*)o)->jump_time + 5.0f) {
         u8* s = (u8*)&((YsObj19fb70*)o)->motion;
         if (((YsMotion*)s)->cur == 155) YS__MOTION__start_2(s, 156, 0.0f, 0.0f);
     }
@@ -873,9 +873,9 @@ s32 YS__MOTION__is_in_loop(void*) asm("YS__MOTION__is_in_loop");
 Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) asm("YS__ACTION_DUSKJUMP__calc_movement");
 Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) {
     Vec4 r;
-    f32 t = ((YsObj19fb70*)o)->field_d0 + dk_vsync_func_frame_time;
-    if (t < ((YsObj19fb70*)o)->field_d4) {
-        ((YsObj19fb70*)o)->field_d0 = t;
+    f32 t = ((YsObj19fb70*)o)->jump_time + dk_vsync_func_frame_time;
+    if (t < ((YsObj19fb70*)o)->jump_duration) {
+        ((YsObj19fb70*)o)->jump_time = t;
         r.y = YS__ACTION_JUMP__calc_movement_y(a, o);
         r.x = r.z = 0.0f;
         return r;
@@ -886,7 +886,7 @@ Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) {
         r.y = 0;
         return r;
     }
-    ((YsObj19fb70*)o)->field_d0 = t;
+    ((YsObj19fb70*)o)->jump_time = t;
     r.y = YS__ACTION_JUMP__calc_movement_y(a, o);
     return r;
 }

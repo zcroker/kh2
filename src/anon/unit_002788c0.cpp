@@ -119,7 +119,7 @@ done:
         func_001395f8(&M->spr[53 + i]);
     }
     lay = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    img = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
+    img = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->image_freeze, D_0035ef64);
     s32 t = func_002570f0();
     Tz__ScrollBar__Create(camp_menu_scroll_bar, id, lay, img, t, cnt, cnt, m, 0);
     Tz__CmAbility__SetIndiAbilityDefaultPos();

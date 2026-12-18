@@ -268,7 +268,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     Tz__Layout__setNextNum(&self->lay, halfword_375540_b(self, 2));
     func_00139570(&self->lay);
     self->unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
-    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->field_28, 1);
+    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->image_freeze, 1);
     if (kind == 4 && func_00181500(0x1077) != 0) {
         msg = 0x8ae9;
     } else {
@@ -468,7 +468,7 @@ void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) {
     Tz__Layout__setNextNum(&self->lay, halfword_375540_b(self, 2));
     func_00139570(&self->lay);
     self->unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
-    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->field_28, 1);
+    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->image_freeze, 1);
     if (kind == 4 && func_00181500(0x1077) != 0) {
         msg = 0x8ae9;
     } else {

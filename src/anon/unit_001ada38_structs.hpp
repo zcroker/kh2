@@ -29,7 +29,7 @@ struct YsGameOver {
     s32 field_10;           // 0x10
     YsGameOverSub s1;       // 0x14
     YsGameOverSub s2;       // 0x30
-    TASK* field_4c;  // 0x4c
+    TASK* task;  // 0x4c
 };
 
 typedef char check_YsGameOverSub_size[(sizeof(YsGameOverSub) == 0x1c) ? 1 : -1];
@@ -37,7 +37,7 @@ typedef char check_YsGameOver_field_08[(offsetof(YsGameOver, field_08) == 0x8) ?
 typedef char check_YsGameOver_field_10[(offsetof(YsGameOver, field_10) == 0x10) ? 1 : -1];
 typedef char check_YsGameOver_s1[(offsetof(YsGameOver, s1) == 0x14) ? 1 : -1];
 typedef char check_YsGameOver_s2[(offsetof(YsGameOver, s2) == 0x30) ? 1 : -1];
-typedef char check_YsGameOver_field_4c[(offsetof(YsGameOver, field_4c) == 0x4c) ? 1 : -1];
+typedef char check_YsGameOver_field_4c[(offsetof(YsGameOver, task) == 0x4c) ? 1 : -1];
 typedef char check_YsGameOver_size[(sizeof(YsGameOver) == 0x50) ? 1 : -1];
 
 // 16-byte IDX entry returned by idx_find_entry (lookup by key); sector is the CD LBN read with sceCdRead.

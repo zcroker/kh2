@@ -684,14 +684,14 @@ void kn__Projection__calcMatrix(s32) asm("kn__Projection__calcMatrix");
 u8* kn__getCamera(s32) asm("kn__getCamera");
 NM1567 Ti__Afp__calc_node_world_matrix(s32, u8, s32) asm("Ti__Afp__calc_node_world_matrix");
 void kn__Camera__lookAt_2(u8*, u8*, QV1567*) asm("kn__Camera__lookAt_2");
-void wt1567(u8* a0, u32, u32, u32) {
+void wt1567(u8* tiEHSidecar, u32, u32, u32) {
     if (func_00197920() == 0) {
         s32 b = kn__getProjection(1);
         kn__Projection__setFOV(D_00362e60 * 0.017453292f, b, 1);
         kn__Projection__calcMatrix(b);
         u8* cam = kn__getCamera(1);
-        NM1567 m = Ti__Afp__calc_node_world_matrix((s32)((TiEHSidecar*)a0)->afp, ((TiEHSidecar*)a0)->course->node, 1);
-        asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(&m), "r"(a0 + 0xf0) : "memory");
+        NM1567 m = Ti__Afp__calc_node_world_matrix((s32)((TiEHSidecar*)tiEHSidecar)->afp, ((TiEHSidecar*)tiEHSidecar)->course->node, 1);
+        asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(&m), "r"(tiEHSidecar + 0xf0) : "memory");
         NM1567* d = (NM1567*)(cam + 0x10);
         *d = m;
         QV1567 t;

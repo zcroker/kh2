@@ -18,7 +18,7 @@ struct YsSavePoint {
     u8 pad_0x58c[0x468];
     u32 pax_9f4;            // 0x9f4 effect handle from YS__OBJ__start_pax(p, 1, ...)
     u32 pax_9f8;            // 0x9f8 effect handle from YS__OBJ__start_pax(p, 2, ...)
-    u8 field_9fc;           // 0x9fc requests the 0x9f8 effect for one frame
+    u8 effect_request;           // 0x9fc requests the 0x9f8 effect for one frame
     u8 field_9fd;           // 0x9fd
 };
 U195D00_CHECK(YsSavePoint, ctl, 0xc);

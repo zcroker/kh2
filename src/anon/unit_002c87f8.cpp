@@ -166,7 +166,7 @@ void func_002c87f8(M2c90c8* t, s32 course)
     func_00139570(t->lay);
     course = func_0023c4b8(func_0023f1b0(t->lay), 1);
 
-    t->img = func_00236ca8(((YiLayout259*)func_0023f1b0(t->lay))->field_28, 1);
+    t->img = func_00236ca8(((YiLayout259*)func_0023f1b0(t->lay))->image_freeze, 1);
     Rec2c90c8* rec[3];
     Rec2c90c8* rec2[3];
     for (s32 r = 0; r < 3; r++) rec[r] = ryj__SAVERAM_GUMIBATTLE__get_record(D_0033bc10, cm1, r + 1, 0);
@@ -355,7 +355,7 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
     func_00139570(t->lay);
     course = func_0023c4b8(func_0023f1b0(t->lay), 1);
 
-    t->img = func_00236ca8(((YiLayout259*)func_0023f1b0(t->lay))->field_28, 1);
+    t->img = func_00236ca8(((YiLayout259*)func_0023f1b0(t->lay))->image_freeze, 1);
     Rec2c90c8* rec[3];
     Rec2c90c8* rec2[3];
     for (s32 r = 0; r < 3; r++) rec[r] = ryj__SAVERAM_GUMIBATTLE__get_record(D_0033bc10, cm1, r + 1, 0);

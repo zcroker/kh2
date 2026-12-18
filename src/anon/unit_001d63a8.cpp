@@ -107,9 +107,9 @@ u32 YS__CROWD_N_MU060__Create(u32 a0, u32 a1, f32 a2) {
     u32 s19 = a1;
     u32 s18 = a0;
     u32 s17 = YS__CROWDOBJ__Create(a0, 0, 6000);
-    u32 s16 = func_001050d8(2560);
-    YS__CROWD_N_MU060__CROWD_N_MU060(s16, s17, s18, s19, f20);
-    return s16;
+    u32 result = func_001050d8(2560);
+    YS__CROWD_N_MU060__CROWD_N_MU060(result, s17, s18, s19, f20);
+    return result;
 }
 } // n001d6578
 

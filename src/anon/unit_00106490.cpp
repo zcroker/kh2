@@ -30,14 +30,14 @@ namespace n00106520 {
 u32 kn__vrand(u32, u32, u32, u32) asm("kn__vrand");
 u32 kn__vrand_range(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__vrand_range");
 u32 kn__vrand_range(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r16 = 0u;
     r5 = (u32)(r5 - r4);
     r16 = r4;
     r4 = r5;
-    r2 = kn__vrand(r4, r5, r6, r7);  
-    r16 = (u32)(r16 + r2);
-    r2 = r16;
-    return r2;
+    result = kn__vrand(r4, r5, r6, r7);  
+    r16 = (u32)(r16 + result);
+    result = r16;
+    return result;
 }
 }  // namespace n00106520
 

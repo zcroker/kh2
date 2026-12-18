@@ -35,13 +35,13 @@ extern u8 ppp_data_header asm("ppp_data_header");
 // alloc_aligned16
 extern "C" void pppFree(...) asm("pppFree");
 /*TARGET 002039f8*/
-void pppRyjDrawShipolyBoneDes(u32 a0, u8* a1) asm("_Z24pppRyjDrawShipolyBoneDesjPh");
-void pppRyjDrawShipolyBoneDes(u32 a0, u8* a1) {
-    u8* s0 = (u8*)(a0 + (u32)((PppCmd*)a1)->offs[1] + 160);
-    u32 v = ((PppShipolyWork*)s0)->buf;
+void pppRyjDrawShipolyBoneDes(u32 a0, u8* pppCmd) asm("_Z24pppRyjDrawShipolyBoneDesjPh");
+void pppRyjDrawShipolyBoneDes(u32 a0, u8* pppCmd) {
+    u8* pppShipolyWork = (u8*)(a0 + (u32)((PppCmd*)pppCmd)->offs[1] + 160);
+    u32 v = ((PppShipolyWork*)pppShipolyWork)->buf;
     if (v != 0) {
         pppFree(*(u32*)&ppp_data_header, v);
-        ((PppShipolyWork*)s0)->buf = 0;
+        ((PppShipolyWork*)pppShipolyWork)->buf = 0;
     }
 }
 }  // namespace n002039f8
@@ -91,9 +91,9 @@ s32 megabirth_rand_spread_s8(u32 a0) {
     f20 = f20 * f0;
     f0 = (f32)(s32)s0;
     f20 = f20 - f0;
-    s32 v0 = (s32)f20;
-    v0 = (v0 << 24) >> 24;
-    return v0;
+    s32 result = (s32)f20;
+    result = (result << 24) >> 24;
+    return result;
 }
 }  // namespace n00203a88
 

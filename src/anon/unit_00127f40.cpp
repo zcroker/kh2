@@ -59,12 +59,12 @@ extern u8 kn_motion_prototype0_vtable asm("kn_motion_prototype0_vtable");
 /*TARGET 00127fb8*/
 u32 kn__MotionPrototype0__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z31kn__MotionPrototype0__dtor_basejjjj");
 u32 kn__MotionPrototype0__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&kn_motion_prototype0_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result, vtable;
+    vtable = (u32)&kn_motion_prototype0_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     u32 (*fp_call4_00124c08)(u32, u32, u32, u32) = kn__Motion__dtor_base;
-    r2 = fp_call4_00124c08(r4, r5, r6, r7);
-    return r2;
+    result = fp_call4_00124c08(r4, r5, r6, r7);
+    return result;
 }
 }  // namespace n00127fb8
 
@@ -76,12 +76,12 @@ extern u8 kn_motion_prototype0_vtable asm("kn_motion_prototype0_vtable");
 /*TARGET 00127fe0*/
 u32 kn__MotionPrototype0__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26kn__MotionPrototype0__dtorjjjj");
 u32 kn__MotionPrototype0__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&kn_motion_prototype0_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result, vtable;
+    vtable = (u32)&kn_motion_prototype0_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     u32 (*fp_call4_00124c08)(u32, u32, u32, u32) = kn__Motion__dtor_base;
-    r2 = fp_call4_00124c08(r4, r5, r6, r7);
-    return r2;
+    result = fp_call4_00124c08(r4, r5, r6, r7);
+    return result;
 }
 }  // namespace n00127fe0
 

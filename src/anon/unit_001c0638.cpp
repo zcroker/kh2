@@ -1104,7 +1104,7 @@ u8 index_pool_free(void*, void*) asm("index_pool_free");
 s32 YS__MASSEFFECT__ELEM__unlink_free(u8* p) asm("YS__MASSEFFECT__ELEM__unlink_free");
 s32 YS__MASSEFFECT__ELEM__unlink_free(u8* p) {
     list_unlink_off36(&((YsMassEffectElemU1c0*)p)->owner->head, p);
-    return index_pool_free(((YsMassEffectElemU1c0*)p)->owner->field_14, p);
+    return index_pool_free(((YsMassEffectElemU1c0*)p)->owner->elem_pool, p);
 }
 } // n001c1890
 

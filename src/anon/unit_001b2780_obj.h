@@ -72,7 +72,7 @@ struct YsLimit {
     u8* member[2];           // 0x10 up to two other party members
     YsLimitPax pax;          // 0x18
     u8* vm;                  // 0x34 YS::VM
-    u32 field_38;            // 0x38
+    u32 limit_fx;            // 0x38
     s32 special_command_count;            // 0x3c special command count
     u32 flags_40;            // 0x40
     u32 field_44;            // 0x44 points at voice

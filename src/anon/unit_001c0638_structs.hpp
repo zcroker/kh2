@@ -42,12 +42,12 @@ struct YsMassEffectU1c0 {
     s32 field_8;                      // 0x08 set to f * 16 by func_001c2790
     YsMassEffectElemU1c0* head;       // 0x0c element list
     YsMassEffectElemU1c0* tail;       // 0x10
-    u8 field_14[0x24];                // 0x14 passed to index_pool_free
+    u8 elem_pool[0x24];                // 0x14 passed to index_pool_free
 };
 U1C0638_CHECK(YsMassEffectU1c0, type, 0x4);
 U1C0638_CHECK(YsMassEffectU1c0, field_8, 0x8);
 U1C0638_CHECK(YsMassEffectU1c0, head, 0xc);
-U1C0638_CHECK(YsMassEffectU1c0, field_14, 0x14);
+U1C0638_CHECK(YsMassEffectU1c0, elem_pool, 0x14);
 
 struct YsObjU1c0 : YsObj {
     u8 pad_0x9b4[0x40];

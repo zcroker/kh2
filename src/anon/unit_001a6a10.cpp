@@ -159,22 +159,22 @@ u32 MENUFLAG_Check(u32 n) {
 
 // ---- job pool handle ----
 
-void job_buffer_free(u32 a0) asm("job_buffer_free");
-void job_buffer_free(u32 a0) {
-    u32 p = ((JobBuf*)a0)->buf;
+void job_buffer_free(u32 jobBuf) asm("job_buffer_free");
+void job_buffer_free(u32 jobBuf) {
+    u32 p = ((JobBuf*)jobBuf)->buf;
     if (p != 0u) f_pool_free(p);
 }
 
-void YS__SYSRC__dtor(u32 a0) asm("YS__SYSRC__dtor");
-void YS__SYSRC__dtor(u32 a0) {
-    u32 p = ((JobBuf*)a0)->buf;
+void YS__SYSRC__dtor(u32 jobBuf) asm("YS__SYSRC__dtor");
+void YS__SYSRC__dtor(u32 jobBuf) {
+    u32 p = ((JobBuf*)jobBuf)->buf;
     if (p != 0u) f_pool_free(p);
 }
 
-void YS__TEST_LIBRETTO__ExecThread(u32 a0, u32 a1, u32 a2, u32 a3) {
-    if (f_pool_alive(((JobBuf*)a0)->buf, a1, a2, a3) == 0u) {
-        f_pool_free(((JobBuf*)a0)->buf);
-        ((JobBuf*)a0)->buf = 0;
+void YS__TEST_LIBRETTO__ExecThread(u32 jobBuf, u32 a1, u32 a2, u32 a3) {
+    if (f_pool_alive(((JobBuf*)jobBuf)->buf, a1, a2, a3) == 0u) {
+        f_pool_free(((JobBuf*)jobBuf)->buf);
+        ((JobBuf*)jobBuf)->buf = 0;
     }
 }
 

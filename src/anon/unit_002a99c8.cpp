@@ -177,9 +177,9 @@ void JmNewInfo::Exit() {
 namespace Tz { // method 002a9d68
 u32 getSaveRam() asm("_Z10getSaveRamv");
 u32 JmNewInfo::GetSram() {
-    u32 r2 = getSaveRam();
-    r2 = (u32)((s32)r2 + 19512);
-    return r2;
+    u32 result = getSaveRam();
+    result = (u32)((s32)result + 19512);
+    return result;
 }
 }  // Tz
 
@@ -1472,11 +1472,11 @@ s32 Tz__JmNewInfo__GetStoryWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetStoryWorldI
 static inline s32 tst_002abff0(s32 a0, s32 b) {
     u32* p = &jm_new_info_flags->bits_ac[a0]; return (p[(u32)b >> 5] & (1 << (b & 31))) != 0;
 }
-s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 a1) asm("Tz__JmNewInfo__isStoryNew");
-s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 a1) {
+s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 storyWorldIdx) asm("Tz__JmNewInfo__isStoryNew");
+s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 storyWorldIdx) {
     s32 res = 0;
     u8* v = func_00294000(1);
-    if (a1 < 0) {
+    if (storyWorldIdx < 0) {
         for (s32 i = 0; i < ((JmDataHdr*)v)->count; i++) {
             s32 b = Tz__JmNewInfo__GetStoryWorldIdx(a0, i);
             if (b >= 0) {
@@ -1485,7 +1485,7 @@ s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 a1) {
             }
         }
     } else {
-        res = tst_002abff0(a0, a1 = Tz__JmNewInfo__GetStoryWorldIdx(a0, a1));
+        res = tst_002abff0(a0, storyWorldIdx = Tz__JmNewInfo__GetStoryWorldIdx(a0, storyWorldIdx));
     }
     return res;
 }
@@ -2814,7 +2814,7 @@ u32 YS__JIGSAW__is_get(void*) asm("YS__JIGSAW__is_get");
 u32 JmComplete::isPuzzleInfoComp(s32 a0) {
     u32 s0 = 0;
     s32 s1 = a0;
-    u32 s2 = 1;
+    u32 result = 1;
 
 L_loop:
     {
@@ -2836,11 +2836,11 @@ L_loop:
             goto L_loop;
         }
 
-        s2 = 0;
+        result = 0;
     }
 
 L_ret:
-    return s2;
+    return result;
 }
 }  // Tz
 

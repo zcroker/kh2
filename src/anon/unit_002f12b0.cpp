@@ -105,13 +105,13 @@ typedef char check_Obj_mode[((u32)&((Obj*)0)->mode == 0xc) ? 1 : -1];
 typedef char check_Obj_elapsed[((u32)&((Obj*)0)->elapsed == 0x14) ? 1 : -1];
 typedef char check_Obj_pos[((u32)&((Obj*)0)->pos == 0x20) ? 1 : -1];
 
-void func_002f1460(u32* a0, u32 a1, f32 f12, f32 f13, f32 f14, f32 f15) {
-    ((Obj*)a0)->mode = a1;
-    *(u32*)&((Obj*)a0)->elapsed = 0;
-    ((Obj*)a0)->sx = f12;
-    ((Obj*)a0)->sy = f13;
-    ((Obj*)a0)->sz = f14;
-    ((Obj*)a0)->duration = f15;
+void func_002f1460(u32* obj, u32 mode, f32 f12, f32 f13, f32 f14, f32 duration) {
+    ((Obj*)obj)->mode = mode;
+    *(u32*)&((Obj*)obj)->elapsed = 0;
+    ((Obj*)obj)->sx = f12;
+    ((Obj*)obj)->sy = f13;
+    ((Obj*)obj)->sz = f14;
+    ((Obj*)obj)->duration = duration;
 }
 
 // --- 002f1480: put the effect at a random offset (scaled box) around the camera

@@ -82,9 +82,9 @@ extern u8 D_00348d58 asm("D_00348d58");
 /*TARGET 0031ba88*/
 u32 rect_abstract_dtor_delete_b(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27rect_abstract_dtor_delete_bjjjjjjjj");
 u32 rect_abstract_dtor_delete_b(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00348d58;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
+    vtable = (u32)&D_00348d58;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0031ba88
@@ -110,12 +110,12 @@ extern u8 D_00349d90 asm("D_00349d90");
 /*TARGET 0031bab8*/
 u32 rect_sprite_2_dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18rect_sprite_2_dtorjjjj");
 u32 rect_sprite_2_dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00349d90;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result, vtable;
+    vtable = (u32)&D_00349d90;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     u32 (*fp_call4_0031baa8)(u32, u32, u32, u32) = set_vtbl_3486a8_b;
-    r2 = fp_call4_0031baa8(r4, r5, r6, r7);
-    return r2;
+    result = fp_call4_0031baa8(r4, r5, r6, r7);
+    return result;
 }
 }  // namespace n0031bab8
 
@@ -174,9 +174,9 @@ extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031bb28*/
 u32 dk__Rect__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21dk__Rect__dtor_deletejjjjjjjj");
 u32 dk__Rect__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&dk_rect_param_base_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
+    vtable = (u32)&dk_rect_param_base_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0031bb28
@@ -201,9 +201,9 @@ extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031bb58*/
 u32 rect_abstract_dtor_delete_c(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27rect_abstract_dtor_delete_cjjjjjjjj");
 u32 rect_abstract_dtor_delete_c(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&dk_rect_param_base_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
+    vtable = (u32)&dk_rect_param_base_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0031bb58
@@ -215,9 +215,9 @@ extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031bb78*/
 u32 rect_sprite_2_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25rect_sprite_2_dtor_deletejjjjjjjj");
 u32 rect_sprite_2_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&dk_rect_param_base_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
+    vtable = (u32)&dk_rect_param_base_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0031bb78
@@ -242,9 +242,9 @@ extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031bba8*/
 u32 rect_sprite_3_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25rect_sprite_3_dtor_deletejjjjjjjj");
 u32 rect_sprite_3_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&dk_rect_param_base_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
+    vtable = (u32)&dk_rect_param_base_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0031bba8
@@ -269,9 +269,9 @@ extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031bbd8*/
 u32 rect_subclass_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25rect_subclass_dtor_deletejjjjjjjj");
 u32 rect_subclass_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&dk_rect_param_base_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
+    vtable = (u32)&dk_rect_param_base_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0031bbd8
@@ -296,9 +296,9 @@ extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031bc08*/
 u32 rect_sprite_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23rect_sprite_dtor_deletejjjjjjjj");
 u32 rect_sprite_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&dk_rect_param_base_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
+    vtable = (u32)&dk_rect_param_base_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0031bc08
@@ -323,9 +323,9 @@ extern u8 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 /*TARGET 0031bc38*/
 u32 rectscis_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20rectscis_dtor_deletejjjjjjjj");
 u32 rectscis_dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&dk_rect_param_base_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, vtable;
+    vtable = (u32)&dk_rect_param_base_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0031bc38
@@ -524,15 +524,15 @@ extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 0031c028*/
 u32 dk__ScisSpriteMessage__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__ScisSpriteMessage__dtorjjjj");
 u32 dk__ScisSpriteMessage__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
-    r15 = (u32)&dk_sprite_vtable;
-    r16 = r4;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, vtable = 0u, self = 0u;
+    vtable = (u32)&dk_sprite_vtable;
+    self = r4;
+    *(u32*)((u32)self + (s32)(0)) = vtable;
     r4 = (u32)((s32)r4 + (24));
-    r2 = func_00239870(r4, r5, r6, r7);
-    r15 = (u32)&dk_obj2d_vtable;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
-    return r2;
+    result = func_00239870(r4, r5, r6, r7);
+    vtable = (u32)&dk_obj2d_vtable;
+    *(u32*)((u32)self + (s32)(0)) = vtable;
+    return result;
 }
 }  // namespace n0031c028
 
@@ -1051,12 +1051,12 @@ extern u8 dk_sprite_message_vtable asm("dk_sprite_message_vtable");
 /*TARGET 0031c980*/
 u32 levelup_info_opt_summon_dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28levelup_info_opt_summon_dtorjjjj");
 u32 levelup_info_opt_summon_dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&dk_sprite_message_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result, vtable;
+    vtable = (u32)&dk_sprite_message_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     u32 (*fp_call4_0031cd50)(u32, u32, u32, u32) = dk__Sprite__dtor_3;
-    r2 = fp_call4_0031cd50(r4, r5, r6, r7);
-    return r2;
+    result = fp_call4_0031cd50(r4, r5, r6, r7);
+    return result;
 }
 }  // namespace n0031c980
 
@@ -1085,12 +1085,12 @@ extern u8 dk_sprite_message_vtable asm("dk_sprite_message_vtable");
 /*TARGET 0031c9f8*/
 u32 levelup_info_no_sub_dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24levelup_info_no_sub_dtorjjjj");
 u32 levelup_info_no_sub_dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&dk_sprite_message_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result, vtable;
+    vtable = (u32)&dk_sprite_message_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     u32 (*fp_call4_0031cd50)(u32, u32, u32, u32) = dk__Sprite__dtor_3;
-    r2 = fp_call4_0031cd50(r4, r5, r6, r7);
-    return r2;
+    result = fp_call4_0031cd50(r4, r5, r6, r7);
+    return result;
 }
 }  // namespace n0031c9f8
 
@@ -1243,15 +1243,15 @@ extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 0031cd50*/
 u32 dk__Sprite__dtor_3(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__Sprite__dtor_3jjjj");
 u32 dk__Sprite__dtor_3(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
-    r2 = func_00239870(r4, r5, r6, r7);
+    result = func_00239870(r4, r5, r6, r7);
     r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    return r2;
+    return result;
 }
 }  // namespace n0031cd50
 
@@ -1653,15 +1653,15 @@ extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 0031d6c0*/
 u32 dk__GAUGE_ONE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__GAUGE_ONE__dtorjjjj");
 u32 dk__GAUGE_ONE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
-    r2 = func_00239870(r4, r5, r6, r7);
+    result = func_00239870(r4, r5, r6, r7);
     r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    return r2;
+    return result;
 }
 }  // namespace n0031d6c0
 
@@ -1761,15 +1761,15 @@ extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 0031d800*/
 u32 dk__BILLBOARD_DISABLE_REASON__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34dk__BILLBOARD_DISABLE_REASON__dtorjjjj");
 u32 dk__BILLBOARD_DISABLE_REASON__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
-    r2 = func_00239870(r4, r5, r6, r7);
+    result = func_00239870(r4, r5, r6, r7);
     r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    return r2;
+    return result;
 }
 }  // namespace n0031d800
 
@@ -2254,12 +2254,12 @@ u32 func_0031e0e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0031e0e8");
 /*TARGET 0031e0e8*/
 u32 func_0031e0e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0031e0e8");
 u32 func_0031e0e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&dk_sky_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result, vtable;
+    vtable = (u32)&dk_sky_vtable;
+    *(u32*)((u32)r4 + (s32)(0)) = vtable;
     u32 (*fp_call4_00160268)(u32, u32, u32, u32) = dk__BgObj__dtor_a;
-    r2 = fp_call4_00160268(r4, r5, r6, r7);
-    return r2;
+    result = fp_call4_00160268(r4, r5, r6, r7);
+    return result;
 }
 }  // namespace n0031e0e8
 

@@ -144,7 +144,7 @@ void func_0011c278(KnModelObj* a0) {
     a0->field_1c = 0;
     a0->field_20 = 0;
     a0->field_24 = 0;
-    a0->field_28 = 0;
+    a0->pending_block = 0;
     a0->matrices = 0;
     a0->field_30 = 0;
     a0->field_34 = 0;
@@ -178,7 +178,7 @@ void obj_clear_16_onwards(KnModelObj* a0) {  // obj_clear_16_onwards
     a0->field_1c = 0;
     a0->field_20 = 0;
     a0->field_24 = 0;
-    a0->field_28 = 0;
+    a0->pending_block = 0;
     a0->matrices = 0;
     a0->field_30 = 0;
     a0->field_34 = 0;
@@ -215,10 +215,10 @@ struct Node11c {
 void kn__ModelObj__release(KnModelObj* p) asm("kn__ModelObj__release");
 // Releases the pending handle and every queued node, then tears down.
 void kn__ModelObj__release(KnModelObj* p) {
-    if (p->field_28) {
+    if (p->pending_block) {
         Obj* o = (Obj*)p->allocator;
-        o->vt[1](o, p->field_28);
-        p->field_28 = 0;
+        o->vt[1](o, p->pending_block);
+        p->pending_block = 0;
     }
     Node11c* n = (Node11c*)p->data_list;
     while (n) {
@@ -249,10 +249,10 @@ void kn__ModelObj__release_2(KnModelObj* p) asm("kn__ModelObj__release_2");
 // Release the pending entry and every node of the list through the owner's vtable slot 1.
 void kn__ModelObj__release_2(KnModelObj* p) {
     NoTail g;
-    if (p->field_28) {
+    if (p->pending_block) {
         u8* o = (u8*)p->allocator;
-        (*(Fn1*)(*(u8**)o + 4))(o, (void*)p->field_28);
-        p->field_28 = 0;
+        (*(Fn1*)(*(u8**)o + 4))(o, (void*)p->pending_block);
+        p->pending_block = 0;
     }
     for (Node12* n = (Node12*)p->data_list; n;) {
         u8* o = (u8*)p->allocator;

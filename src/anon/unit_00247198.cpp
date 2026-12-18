@@ -114,7 +114,7 @@ u32 heco_nth_enabled_index(u32 a0) asm("_Z22heco_nth_enabled_indexj");
 /*TARGET 002474e0*/
 u32 func_002474e0(u32 a0) asm("_Z13func_002474e0j");
 u32 func_002474e0(u32 a0) {
-    u32 s1 = 0;
+    u32 result = 0;
     u32 s0 = heco_nth_enabled_index(a0);
     if (func_00246840() != 0) {
         s0 = *((u8*)((u32)&D_00371cb0 + s0));
@@ -126,17 +126,17 @@ struct Ent1d56V { u8 f_0; u8 p1[3]; u32 f_4; };
     u8* p = func_001d56c8(s0);
     u32 t = p[0];
     if (t == 3) {
-        s1 = 1;
+        result = 1;
     }
     else if (t == 2) {
         if (s0 == 7) {
             u32 t0 = ((Ent1d56V*)p)->f_4;
             t0 = (u32)(t0 < 10);
-            s1 = (u32)(t0 < 1);
+            result = (u32)(t0 < 1);
         }
     }
 
-    return s1;
+    return result;
 }
 }  // namespace n002474e0
 

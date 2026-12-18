@@ -77,11 +77,11 @@ void func_00204dd8(u8* base, PppMbMtxDef* d, CtxG* c) {
 // 00204fe0 (was src/anon/auto80_199_queue.cpp)
 namespace n00204fe0 {
 /*TARGET 00204fe0*/
-void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27megabirth_mul_work_matricesjjjj");
-void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t6 = a2;
+void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 pppMbMtxDefArg, u32 a3) asm("_Z27megabirth_mul_work_matricesjjjj");
+void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 pppMbMtxDefArg, u32 a3) {
+    u32 pppMbMtxDef = pppMbMtxDefArg;
     u32 s0 = a1;
-    if (((PppMbMtxDef*)t6)->field_cc != 0) {
+    if (((PppMbMtxDef*)pppMbMtxDef)->field_cc != 0) {
         return;
     }
     sceVu0MulMatrix(a1, a3, a1 + 256);

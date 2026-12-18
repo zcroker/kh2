@@ -14,9 +14,9 @@ typedef char check_TzObj2DHead_c[(offsetof(TzObj2DHead, field_c) == 0x0c) ? 1 : 
 // Object returned by func_0023f1b0 (layout of a Tz::Layout); word +0x28 goes to func_00236ca8.
 struct YiLayout259 {
     u8 pad_00[0x28];
-    u32 field_28;        // 0x28
+    u32 image_freeze;        // 0x28
 };
-typedef char check_YiLayout259_28[(offsetof(YiLayout259, field_28) == 0x28) ? 1 : -1];
+typedef char check_YiLayout259_28[(offsetof(YiLayout259, image_freeze) == 0x28) ? 1 : -1];
 
 // 32-byte memory-card file entry (array returned by func_00241f10).
 struct McFileEntry {

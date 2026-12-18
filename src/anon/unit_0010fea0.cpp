@@ -280,23 +280,23 @@ namespace n00110630 {
 u32 kn_friend_can_attack_target(u8* a0) asm("_Z27kn_friend_can_attack_targetPh");
 /*TARGET 00110630*/
 /*AMBIG*/ void func_00110630(u8* a0);
-void func_00110630(u8* a0) {
-    u8* s0 = a0;
-    u32 t6 = ((FdObj*)s0)->flags;
+void func_00110630(u8* fdObjArg) {
+    u8* fdObj = fdObjArg;
+    u32 flags = ((FdObj*)fdObj)->flags;
 
-    if ((t6 & 0x1000) == 0) {
-        if (kn_friend_can_attack_target(s0) != 0) {
-            func_00110618(s0);
+    if ((flags & 0x1000) == 0) {
+        if (kn_friend_can_attack_target(fdObj) != 0) {
+            func_00110618(fdObj);
             return;
         }
-        t6 = ((FdObj*)s0)->flags;
+        flags = ((FdObj*)fdObj)->flags;
     }
 
-    if ((t6 & 0x20000) != 0) {
+    if ((flags & 0x20000) != 0) {
         return;
     }
 
-    kn__Friend__followPlayer(s0);
+    kn__Friend__followPlayer(fdObj);
 }
 }  // namespace n00110630
 
@@ -407,19 +407,19 @@ void func_001108f0(u8* p, u8* m) {
 // 00110960 (was src/anon/auto80_199_queue.cpp)
 namespace n00110960 {
 /*TARGET 00110960*/
-void kn__Friend___OVR_attack_callback(u8* a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Friend___OVR_attack_callbackPhjjj");
-void kn__Friend___OVR_attack_callback(u8* a0, u32 a1, u32 a2, u32 a3) {
-    u8* s0 = a0;
+void kn__Friend___OVR_attack_callback(u8* fdObjArg, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Friend___OVR_attack_callbackPhjjj");
+void kn__Friend___OVR_attack_callback(u8* fdObjArg, u32 a1, u32 a2, u32 a3) {
+    u8* fdObj = fdObjArg;
     u32 s3 = a1;
     u32 s1 = a2;
     u32 s2 = a3;
 
-    u32 p = (u32)((FdObj*)s0)->personality;
+    u32 p = (u32)((FdObj*)fdObj)->personality;
     u32 vtbl = *(u32*)p;
     u32 fn = ((u32*)vtbl)[4];
     ((void (*)(u32))fn)(p);
 
-    YS__PARTY___OVR_attack_callback(s0, s3, s1, s2);
+    YS__PARTY___OVR_attack_callback(fdObj, s3, s1, s2);
 }
 }  // namespace n00110960
 

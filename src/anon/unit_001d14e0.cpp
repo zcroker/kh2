@@ -1176,7 +1176,7 @@ void dk__INFORMATION__openInformationWindow(...) asm("dk__INFORMATION__openInfor
 void info_win_user_open(u8* winArg, u32 infoId, f32 a2) asm("_Z18info_win_user_openPhjf");
 void info_win_user_open(u8* winArg, u32 infoId, f32 a2) {
     InfoWinUser* win = (InfoWinUser*)winArg;
-    win->field_20 = infoId;
+    win->info_id = infoId;
     win->field_24 = a2;
     win->field_28 = a2;
     dk__INFORMATION__openInformationWindow(infoId);

@@ -20,9 +20,9 @@ extern u8 D_00349dc0 asm("D_00349dc0");
 /*TARGET 0014b7a8*/
 u32 rect_sprite_ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16rect_sprite_ctorjjjj");
 u32 rect_sprite_ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r13 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = dk__RectBase__createPacket(r4, r5, r6, r7);
+    result = dk__RectBase__createPacket(r4, r5, r6, r7);
     r15 = (u32)&D_00349dc0;
     r13 = (u32)((s32)r16 + (256));
     *(u32*)((u32)r16 + (s32)(0)) = r15;
@@ -31,7 +31,7 @@ u32 rect_sprite_ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)r13 + (s32)(4)) = r14;
     *(u16*)((u32)r16 + (s32)(256)) = (u16)r15;
     *(u8*)((u32)r13 + (s32)(3)) = (u8)0u;
-    return r2;
+    return result;
 }
 }  // namespace n0014b7a8
 
@@ -42,9 +42,9 @@ extern u8 D_00349dc0 asm("D_00349dc0");
 /*TARGET 0014b7f0*/
 u32 rect_sprite_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21rect_sprite_ctor_basejjjj");
 u32 rect_sprite_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r13 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = dk__RectBase__createPacket(r4, r5, r6, r7);
+    result = dk__RectBase__createPacket(r4, r5, r6, r7);
     r15 = (u32)&D_00349dc0;
     r13 = (u32)((s32)r16 + (256));
     *(u32*)((u32)r16 + (s32)(0)) = r15;
@@ -53,7 +53,7 @@ u32 rect_sprite_ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)r13 + (s32)(4)) = r14;
     *(u16*)((u32)r16 + (s32)(256)) = (u16)r15;
     *(u8*)((u32)r13 + (s32)(3)) = (u8)0u;
-    return r2;
+    return result;
 }
 }  // namespace n0014b7f0
 

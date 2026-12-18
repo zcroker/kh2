@@ -29,31 +29,31 @@ u8* wlds_find(s32) asm("wlds_find");
 void func_002c3da0(u8*) asm("func_002c3da0");
 void func_002c8648(void) asm("func_002c8648");
 struct W254S10 { s16 h[5]; };
-void dk__WM_LANDING__select(u8* a0) asm("dk__WM_LANDING__select");
-void dk__WM_LANDING__select(u8* a0) {
-    s32 r = select_update_input((void*)((WmLanding*)a0)->select);
-    if (func_00289310((void*)((WmLanding*)a0)->select)) func_002cac40(1);
+void dk__WM_LANDING__select(u8* wmLanding) asm("dk__WM_LANDING__select");
+void dk__WM_LANDING__select(u8* wmLanding) {
+    s32 r = select_update_input((void*)((WmLanding*)wmLanding)->select);
+    if (func_00289310((void*)((WmLanding*)wmLanding)->select)) func_002cac40(1);
     switch (r) {
     case -2:
         func_002cac40(4);
-        ((WmLanding*)a0)->exit_kind = 0;
-        func_002c3da0(a0);
+        ((WmLanding*)wmLanding)->exit_kind = 0;
+        func_002c3da0(wmLanding);
         return;
     case -1:
     case -4:
         break;
     default:
-        if (func_002891e8((void*)((WmLanding*)a0)->select) == 0) {
+        if (func_002891e8((void*)((WmLanding*)wmLanding)->select) == 0) {
             func_002cac40(2);
-            ((WmLanding*)a0)->exit_kind = 1;
-            ((WmLanding*)a0)->field_18 |= 2;
-            *(W254S10*)((WmLanding*)a0)->exit_obj = *(W254S10*)wlds_find(((WmLanding*)a0)->story_kind);
-            func_002c3da0(a0);
+            ((WmLanding*)wmLanding)->exit_kind = 1;
+            ((WmLanding*)wmLanding)->field_18 |= 2;
+            *(W254S10*)((WmLanding*)wmLanding)->exit_obj = *(W254S10*)wlds_find(((WmLanding*)wmLanding)->story_kind);
+            func_002c3da0(wmLanding);
             func_002c8648();
         } else {
             func_002cac40(2);
-            ((WmLanding*)a0)->exit_kind = 0;
-            func_002c3da0(a0);
+            ((WmLanding*)wmLanding)->exit_kind = 0;
+            func_002c3da0(wmLanding);
         }
         break;
     }
@@ -229,16 +229,16 @@ namespace n002c4240 {
 void func_002c4240(u8* self) asm("_Z13func_002c4240Ph");
 void func_002c4240(u8* self) {
     u8* s2 = self + 876;
-    u32 s1 = ((WmLanding*)self)->select;
-    if (((Tz::Select*)s1)->isCursorMove() == 0) {
+    u32 select = ((WmLanding*)self)->select;
+    if (((Tz::Select*)select)->isCursorMove() == 0) {
         return;
     }
 
-    u32 s0 = func_002891e8(s1);
-    func_002890e0(s1, 1, 2, 0, -1);
-    Tz__Select__SetSeqNum(s1, s0, 1, 1, 2, 0, -1);
-    u32 v0 = func_002891d0(s1);
-    Tz__LightCur__setParent(s2, v0);                             
+    u32 seqNum = func_002891e8(select);
+    func_002890e0(select, 1, 2, 0, -1);
+    Tz__Select__SetSeqNum(select, seqNum, 1, 1, 2, 0, -1);
+    u32 target = func_002891d0(select);
+    Tz__LightCur__setParent(s2, target);                             
     dk__Obj2D__DoubleSuicideOn(s2);
 }
 }  // namespace n002c4240

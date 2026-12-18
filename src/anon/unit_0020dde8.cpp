@@ -39,11 +39,11 @@ u32 gif_dma_chan_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17gif_dma_chan_init
 // 0x001d76c8: definition moved into src/anon/unit_001d7458.cpp
 
 u32 gif_dma_chan_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u;
     r4 = (u32)((s32)0u + (2));
-    r2 = sceDmaGetChan(r4, r5, r6, r7);
-    D_003591c8 = r2;
-    return r2;
+    result = sceDmaGetChan(r4, r5, r6, r7);
+    D_003591c8 = result;
+    return result;
 }
 }  // namespace n0020de08
 

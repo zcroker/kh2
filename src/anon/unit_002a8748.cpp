@@ -160,9 +160,9 @@ L_loop:
     s0 = s0 - 436;
 
     {
-        u32 t6 = *(u32*)s0;
-        u32 t7 = ((u32*)t6)[3];  // vtable slot 3 (destructor)
-        ((void (*)(u32))t7)(s0);
+        u32 vtbl = *(u32*)s0;
+        u32 dtorFn = ((u32*)vtbl)[3];  // vtable slot 3 (destructor)
+        ((void (*)(u32))dtorFn)(s0);
     }
     goto L_loop;
 
@@ -187,8 +187,8 @@ u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 002a8a88*/
 void Tz__JmQuest__LeaveAll() asm("_Z21Tz__JmQuest__LeaveAllv");
 void Tz__JmQuest__LeaveAll() {
-    u32 v0 = func_00287bc0();
-    if (v0 == 10 || v0 == 35) {
+    u32 mode = func_00287bc0();
+    if (mode == 10 || mode == 35) {
         jmquest_rows_call_slot20();
         func_00274ac8();
     }

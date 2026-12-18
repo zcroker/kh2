@@ -402,8 +402,8 @@ void dk__ObjCamera__reset(u8* p) {
     *(u32*)&((ObjCamData*)p)->default_roll = 0;
     if (((ObjCamData*)p)->target) {
         f32 x = dk__ObjCamera__getTargetYaw(p);
-        ((ObjCamData*)p)->field_50 = x;
-        ((ObjCamData*)p)->field_4c = x;
+        ((ObjCamData*)p)->target_yaw = x;
+        ((ObjCamData*)p)->yaw = x;
         dk__ObjCamera__setTargetFromObj(p);
         dk__ObjCamera__calcEyeTarget(p, p + 128, 0);
         dk__ObjCamera__setDefaultFovRoll(p);
@@ -613,17 +613,17 @@ void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) {
     ObjCamData* c = (ObjCamData*)p;
     f32 d = c->radius - c->min_radius;
     f32 h = c->field_d8 * (d * d);
-    if (mode == 1) c->field_4c = c->field_50;
+    if (mode == 1) c->yaw = c->target_yaw;
     else {
         f32 dt = dk_vsync_func_frame_time;
-        c->field_4c = YS__MATH__TurnRadian(c->field_4c, c->field_50, D_004573dc * dt);
+        c->yaw = YS__MATH__TurnRadian(c->yaw, c->target_yaw, D_004573dc * dt);
     }
     V4 v;
     v.w = v.y = v.x = 0.0f;
     v.z = c->radius;
     M4 m;
     fmatrix_set_identity(&m);
-    func_0011b720(&m, c->field_4c);
+    func_0011b720(&m, c->yaw);
     ApplyTo(&v, &m, &v);
     VAddTo((V4*)c->field_60, pos, &v);
     c->field_60[1] = pos->y - -150.0f - h;

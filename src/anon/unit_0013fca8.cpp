@@ -163,7 +163,7 @@ void func_0013fd78(void*) asm("func_0013fd78");
 void dk__ObjCamera__resetToHome(u8* p) asm("dk__ObjCamera__resetToHome");
 void dk__ObjCamera__resetToHome(u8* p) {
     ObjCamData* c = (ObjCamData*)p;
-    c->field_50 = dk__ObjCamera__getTargetYaw(p);
+    c->target_yaw = dk__ObjCamera__getTargetYaw(p);
     func_0013fd78(p);
     u8* d = (u8*)c->at;
     u8* s = (u8*)c->field_60;
@@ -308,9 +308,9 @@ void dk__ObjCamera__auto_camera(ObjCamData* o, ObjCamInput* b, f32 k) {
     r = dk__ObjCamera__getTargetYaw(o);
     sc = D_004573e0 + D_004573e4 * (((ObjCamTarget*)o->target)->field_114 - 8.0f);
     a = (fabsf(b->field_34) + h) * ((fabsf(b->field_30) + h) * 2.0f) * b->field_3c * sc * k;
-    v = YS__MATH__TurnRadian(o->field_4c, r, a);
-    o->field_4c = v;
-    o->field_50 = v;
+    v = YS__MATH__TurnRadian(o->yaw, r, a);
+    o->yaw = v;
+    o->target_yaw = v;
     dk__ObjCamera__stepRadiusHalfToDefault(o, k);
 }
 }  // namespace n00140210
@@ -467,7 +467,7 @@ void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) {
     u8* p = (u8*)c;
     if (!YS__OBJ__can_subjective(c->target) || (in->f8 & 0x400000)) {
         dk__ObjCamera__cancelSubjective(30.0f);
-        c->field_4c = c->field_50 = dk__ObjCamera__getTargetYaw(p);
+        c->yaw = c->target_yaw = dk__ObjCamera__getTargetYaw(p);
         dk__ObjCamera__setTargetFromObj(p);
         dk__ObjCamera__calcEyeTarget(p, (u8*)c->field_80, 0);
         return;
@@ -476,8 +476,8 @@ void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) {
     f32 k = dk_vsync_func_frame_time;
     *(V140*)c->field_60 = YS__OBJ__get_subjective_camera_pos(c->target);
     f32 x = dk__ObjCamera__getTargetYaw(p);
-    c->field_50 = x;
-    c->field_4c = x;
+    c->target_yaw = x;
+    c->yaw = x;
     c->subj_yaw = x + 3.1415925f;
     if (!func_0019c4d0(c->target) && (in->f0 & 0xc0000)) {
         c->subj_pitch -= in->f36 * in->f44 * D_004573ec * k;

@@ -18,7 +18,7 @@ struct KnModelObj {
     u32 field_1c;      // 0x01c
     u32 field_20;      // 0x020
     u32 field_24;      // 0x024
-    u32 field_28;      // 0x028 pending block, freed through allocator
+    u32 pending_block;      // 0x028 pending block, freed through allocator
     u8* matrices;      // 0x02c table of 64-byte matrices (getGMatrix)
     u32 field_30;      // 0x030
     u32 field_34;      // 0x034
@@ -64,7 +64,7 @@ struct KnIKAdjust {
 
 typedef char check_KnModelObj_flags[(offsetof(KnModelObj, flags) == 0xc) ? 1 : -1];
 typedef char check_KnModelObj_model[(offsetof(KnModelObj, model) == 0x14) ? 1 : -1];
-typedef char check_KnModelObj_field_28[(offsetof(KnModelObj, field_28) == 0x28) ? 1 : -1];
+typedef char check_KnModelObj_pending_block[(offsetof(KnModelObj, pending_block) == 0x28) ? 1 : -1];
 typedef char check_KnModelObj_anim_list[(offsetof(KnModelObj, anim_list) == 0x38) ? 1 : -1];
 typedef char check_KnModelObj_field_40[(offsetof(KnModelObj, field_40) == 0x40) ? 1 : -1];
 typedef char check_KnModelObj_work_mtx[(offsetof(KnModelObj, work_mtx) == 0x80) ? 1 : -1];

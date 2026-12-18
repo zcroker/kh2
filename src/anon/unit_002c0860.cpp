@@ -93,7 +93,7 @@ void func_002c0860(Menu* self) {
     Tz__Layout__setNextNum(&self->lay, func_002c1460(self, 2));
     func_00139570(&self->lay);
     unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
-    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->field_28, 1);
+    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->image_freeze, 1);
     dk__Sprite__create(title, 30105, unit, self->image, 75, 201);
     title->m188 = 76;
     for (s32 j = 0; j < 3; j++) {
@@ -158,7 +158,7 @@ void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) {
     Tz__Layout__setNextNum(&self->lay, func_002c1460(self, 2));
     func_00139570(&self->lay);
     unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
-    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->field_28, 1);
+    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->image_freeze, 1);
     dk__Sprite__create(title, 30105, unit, self->image, 75, 201);
     title->m188 = 76;
     for (s32 j = 0; j < 3; j++) {

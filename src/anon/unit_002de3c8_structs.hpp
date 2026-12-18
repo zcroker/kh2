@@ -82,7 +82,7 @@ MJ_CHECK(MgJumpGimObj, freeze_time, 0xbf4);
 struct MgYsObj {
     void** vtbl;            // 0x000
     u8 pad_0x4[0xc];
-    f32 field_10[4];        // 0x010 vector; [3] is its length (speed)
+    f32 movement[4];        // 0x010 vector; [3] is its length (speed)
     u8 pad_0x20[0x120];
     u8 motion[0x3d0];       // 0x140 YS::MOTION (size unknown)
     void* clsn;             // 0x510 YS::OBJCLSN (calc_bounding_box)
@@ -91,7 +91,7 @@ struct MgYsObj {
     u8 pad_0x58c[0x530];
     u32 flags_abc;          // 0xabc
 };
-MJ_CHECK(MgYsObj, field_10, 0x10);
+MJ_CHECK(MgYsObj, movement, 0x10);
 MJ_CHECK(MgYsObj, motion, 0x140);
 MJ_CHECK(MgYsObj, clsn, 0x510);
 MJ_CHECK(MgYsObj, flags_588, 0x588);

@@ -79,17 +79,17 @@ struct YsRcSearcher {
     u8 field_9;            // 0x09
     u8 pad_0xa[6];
     s32 target[5];         // 0x10 YS::TARGET record
-    s32 field_24;          // 0x24 bit 30 = out of range
+    s32 sub_priority;          // 0x24 bit 30 = out of range
     u8 pad_0x28[0x14];
     u32 field_3c;          // 0x3c
     u8 pad_0x40[0x10];
-    s32 field_50;          // 0x50
+    s32 priority;          // 0x50
 };
 YS_OBJ_CHECK(YsRcSearcher, field_9, 0x9);
 YS_OBJ_CHECK(YsRcSearcher, target, 0x10);
-YS_OBJ_CHECK(YsRcSearcher, field_24, 0x24);
+YS_OBJ_CHECK(YsRcSearcher, sub_priority, 0x24);
 YS_OBJ_CHECK(YsRcSearcher, field_3c, 0x3c);
-YS_OBJ_CHECK(YsRcSearcher, field_50, 0x50);
+YS_OBJ_CHECK(YsRcSearcher, priority, 0x50);
 
 #define YS_RCS(p) ((YsRcSearcher*)(p))
 

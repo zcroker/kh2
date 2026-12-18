@@ -624,8 +624,8 @@ u32 func_00287bc0() asm("func_00287bc0");
 /*TARGET 002a0780*/
 void JmDiagram_FadeOutAll(void) asm("_ZN2Tz9JmDiagram10FadeOutAllEv");
 void JmDiagram_FadeOutAll(void) {
-    u32 v0 = func_00287bc0();
-    if (v0 == 6 || v0 == 12 || v0 == 40) {
+    u32 mode = func_00287bc0();
+    if (mode == 6 || mode == 12 || mode == 40) {
         u32* s0 = &jm_diagram_layout;
         if (dk_obj2d_is_registered(*s0 + 816) != 0) {
             func_00139510(*s0 + 816);
@@ -640,9 +640,9 @@ namespace n002a07f0 {
 void Tz__JmDiagram__LeaveAll(u32 a0) asm("_Z23Tz__JmDiagram__LeaveAllj");
 void Tz__JmDiagram__LeaveAll(u32 a0) {
     u32 s0 = a0;
-    u32 v0 = func_00287bc0();
+    u32 mode = func_00287bc0();
 
-    if (v0 == 6 || v0 == 12 || v0 == 40) {
+    if (mode == 6 || mode == 12 || mode == 40) {
         jmdiagram_file_free();
         func_00274ac8();
         if (s0 != 16) {

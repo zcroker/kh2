@@ -923,8 +923,8 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
         YS__EVENT__start(o);
     }
     func_00138480(2);
-    m->field_4c = func_00102c18(1, 15000, (void*)func_001af398);
-    m->field_4c->finalizer_p = (void*)func_001af3e0;
+    m->task = func_00102c18(1, 15000, (void*)func_001af398);
+    m->task->finalizer_p = (void*)func_001af3e0;
 }
 
 void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) asm("YS__GAMEOVER__GAMEOVER");
@@ -971,8 +971,8 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
         YS__EVENT__start(o);
     }
     func_00138480(2);
-    m->field_4c = func_00102c18(1, 15000, (void*)func_001af398);
-    m->field_4c->finalizer_p = (void*)func_001af3e0;
+    m->task = func_00102c18(1, 15000, (void*)func_001af398);
+    m->task->finalizer_p = (void*)func_001af3e0;
 }
 }  // namespace n001aedf8
 
@@ -1450,7 +1450,7 @@ void YS__GAMEOVER__Abort() {
     if (p == 0) {
         return;
     }
-    u32 handle = (u32)p->field_4c;
+    u32 handle = (u32)p->task;
     to_1025f8(D_0032b96c, handle);
 }
 }  // namespace n001af9f8

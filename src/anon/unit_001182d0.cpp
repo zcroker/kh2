@@ -42,14 +42,14 @@ u32 kn_stitch_cond_hp_ratio_with_enemies(u32 a0) asm("_Z36kn_stitch_cond_hp_rati
 u32 kn_stitch_cond_hp_ratio_with_enemies(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_00111e38(0u);
-    u32 t7 = *(u32*)((u32)s0 + (s32)(20));
-    u32 v0 = ((u32(*)(u32, f32))kn__Friend__checkHpRatio)(r2, *(f32*)((u32)t7 + (s32)(8)));
-    u32 r15 = 0u;
-    if (v0 != 0u) {
-        v0 = kn_stitch_count_visible_enemies();
-        r15 = (u32)((s32)0 < (s32)v0);
+    u32 friendData = *(u32*)((u32)s0 + (s32)(20));
+    u32 cond = ((u32(*)(u32, f32))kn__Friend__checkHpRatio)(r2, *(f32*)((u32)friendData + (s32)(8)));
+    u32 result = 0u;
+    if (cond != 0u) {
+        cond = kn_stitch_count_visible_enemies();
+        result = (u32)((s32)0 < (s32)cond);
     }
-    return r15;
+    return result;
 }
 }  // namespace n00118328
 

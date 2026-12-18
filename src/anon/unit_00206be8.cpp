@@ -216,10 +216,10 @@ void pppRyjMegaPlaceDes(u8* p, u8* d) {
 // 002070d0 (was src/anon/auto80_199_queue.cpp)
 namespace n002070d0 {
 /*TARGET 002070d0*/
-void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 a2) asm("_Z20pppRyjMegaPlaceShapejjj");
-void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 a2) {
+void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 pppCmd) asm("_Z20pppRyjMegaPlaceShapejjj");
+void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 pppCmd) {
     PppPObj* o = (PppPObj*)a0;
-    s32* offs = ((PppCmd*)a2)->offs;
+    s32* offs = ((PppCmd*)pppCmd)->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
         return;
@@ -247,10 +247,10 @@ void func_00207128(u8* base, u8* c) {
 // 00207150 (was src/anon/auto80_199_queue.cpp)
 namespace n00207150 {
 /*TARGET 00207150*/
-void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 a2) asm("_Z20pppRyjMegaPlaceModeljjj");
-void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 a2) {
+void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 pppCmd) asm("_Z20pppRyjMegaPlaceModeljjj");
+void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 pppCmd) {
     PppPObj* o = (PppPObj*)a0;
-    s32* offs = ((PppCmd*)a2)->offs;
+    s32* offs = ((PppCmd*)pppCmd)->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
         return;
@@ -278,10 +278,10 @@ void func_002071a8(u8* base, u8* c) {
 // 002071d8 (was src/anon/auto80_199_queue.cpp)
 namespace n002071d8 {
 /*TARGET 002071d8*/
-void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 a2) asm("_Z19pppRyjMegaPlaceLampjjj");
-void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 a2) {
+void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 pppCmd) asm("_Z19pppRyjMegaPlaceLampjjj");
+void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 pppCmd) {
     PppPObj* o = (PppPObj*)a0;
-    s32* offs = ((PppCmd*)a2)->offs;
+    s32* offs = ((PppCmd*)pppCmd)->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
         return;

@@ -45,8 +45,8 @@ void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s
     *(u32*)&o->flags = 0;
     o->field_10 = (YsAtkBtlObj*)a2;
     o->vt = ys_attack_vtable;
-    o->field_8 = (YsAtkBtlObj*)a1;
-    o->field_c = (YsAtkBtlObj*)a1;
+    o->owner = (YsAtkBtlObj*)a1;
+    o->attacker = (YsAtkBtlObj*)a1;
     o->field_14 = a3;
     o->field_18 = a4;
     o->attack_id = a5 >= 0 ? a5 : YS__ATTACK_CHECK__NewAttackId();
@@ -59,19 +59,19 @@ void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s
     o->field_98 = 0;
     o->field_a4 = 0;
     if (a5 >= 0) o->flags |= 0x400;
-    if (o->info->team == 0 && o->field_c != 0) {
-        YS__ATTACK__set_team(o, o->field_c->team);
+    if (o->info->team == 0 && o->attacker != 0) {
+        YS__ATTACK__set_team(o, o->attacker->team);
     } else {
-        if (o->info->team == 1) o->field_c = (YsAtkBtlObj*)ys_player;
+        if (o->info->team == 1) o->attacker = (YsAtkBtlObj*)ys_player;
         YS__ATTACK__set_team(o, o->info->team);
     }
     if (o->info->flags_12 & 2) {
         o->effect_list = (u32*)YS__LIMIT__GetPax();
     } else if (o->info->flags_12 & 8) {
-        o->effect_list = (u32*)(o->field_c->field_23c + 128);
+        o->effect_list = (u32*)(o->attacker->field_23c + 128);
     }
-    o->field_20 = o->info->field_2c ? o->info->field_2c : (a6 >= 0 ? a6 : func_001c0090());
-    if (o->field_8) o->field_8->ref_count++;
+    o->combo_group = o->info->field_2c ? o->info->field_2c : (a6 >= 0 ? a6 : func_001c0090());
+    if (o->owner) o->owner->ref_count++;
     if (o->field_10) o->field_10->ref_count++;
     if (D_list.tail == 0) {
         D_list.tail = o;
@@ -104,8 +104,8 @@ void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s3
     *(u32*)&o->flags = 0;
     o->field_10 = (YsAtkBtlObj*)a2;
     o->vt = ys_attack_vtable;
-    o->field_8 = (YsAtkBtlObj*)a1;
-    o->field_c = (YsAtkBtlObj*)a1;
+    o->owner = (YsAtkBtlObj*)a1;
+    o->attacker = (YsAtkBtlObj*)a1;
     o->field_14 = a3;
     o->field_18 = a4;
     o->attack_id = a5 >= 0 ? a5 : YS__ATTACK_CHECK__NewAttackId();
@@ -118,19 +118,19 @@ void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s3
     o->field_98 = 0;
     o->field_a4 = 0;
     if (a5 >= 0) o->flags |= 0x400;
-    if (o->info->team == 0 && o->field_c != 0) {
-        YS__ATTACK__set_team(o, o->field_c->team);
+    if (o->info->team == 0 && o->attacker != 0) {
+        YS__ATTACK__set_team(o, o->attacker->team);
     } else {
-        if (o->info->team == 1) o->field_c = (YsAtkBtlObj*)ys_player;
+        if (o->info->team == 1) o->attacker = (YsAtkBtlObj*)ys_player;
         YS__ATTACK__set_team(o, o->info->team);
     }
     if (o->info->flags_12 & 2) {
         o->effect_list = (u32*)YS__LIMIT__GetPax();
     } else if (o->info->flags_12 & 8) {
-        o->effect_list = (u32*)(o->field_c->field_23c + 128);
+        o->effect_list = (u32*)(o->attacker->field_23c + 128);
     }
-    o->field_20 = o->info->field_2c ? o->info->field_2c : (a6 >= 0 ? a6 : func_001c0090());
-    if (o->field_8) o->field_8->ref_count++;
+    o->combo_group = o->info->field_2c ? o->info->field_2c : (a6 >= 0 ? a6 : func_001c0090());
+    if (o->owner) o->owner->ref_count++;
     if (o->field_10) o->field_10->ref_count++;
     if (D_list.tail == 0) {
         D_list.tail = o;
@@ -158,7 +158,7 @@ void YS__ATTACK__dtor_base(Node18d* o) asm("YS__ATTACK__dtor_base");
 void YS__ATTACK__dtor_base(Node18d* o) {
     NoTail81 nt;
     o->vt = ys_attack_vtable;
-    if (o->field_8) o->field_8->ref_count--;
+    if (o->owner) o->owner->ref_count--;
     if (o->field_10) o->field_10->ref_count--;
     Node18d* prev;
     if (o == ys_attack_list.head) {
@@ -196,7 +196,7 @@ struct NoTail { ~NoTail() {} };
 void func_0018d500(YsAttack* p) {
     NoTail nt;
     p->vt = &ys_attack_vtable;
-    YsAtkBtlObj* o = p->field_8;
+    YsAtkBtlObj* o = p->owner;
     if (o) o->ref_count--;
     o = p->field_10;
     if (o) o->ref_count--;
@@ -221,7 +221,7 @@ void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void YS__ATTACK__dtor(YsAttack* p) asm("YS__ATTACK__dtor");
 void YS__ATTACK__dtor(YsAttack* p) {
     p->vt = ys_attack_vtable;
-    if (p->field_8) p->field_8->ref_count--;
+    if (p->owner) p->owner->ref_count--;
     if (p->field_10) p->field_10->ref_count--;
     list_unlink_off192(ys_attack_list, p);
     if (!(p->flags & 0x400)) {
@@ -374,9 +374,9 @@ static inline void vu0_normalize_f1(Q16& v) {
 }
 Q16* YS__ATTACK__get_dir(Q16* out, YsAttack* o, void* a) asm("YS__ATTACK__get_dir");
 Q16* YS__ATTACK__get_dir(Q16* out, YsAttack* o, void* a) {
-    if (o->field_c != 0) {
+    if (o->attacker != 0) {
         Q16 d;
-        vu0_sub(d, *YS__OBJ__get_pos(a), *(Q16*)o->field_c->pos);
+        vu0_sub(d, *YS__OBJ__get_pos(a), *(Q16*)o->attacker->pos);
         *out = d;
         ((s32*)out)[1] = 0;
         vu0_normalize_f1(*out);
@@ -429,7 +429,7 @@ void YS__BTLOBJ__bind_hitmark(void*, u32*, s32) asm("YS__BTLOBJ__bind_hitmark");
 YsAtkDamage* YS__ATTACK__force_strike(YsAttack* o, YsAtkBtlObj* act, YsAtkInfo* info) asm("YS__ATTACK__force_strike");
 YsAtkDamage* YS__ATTACK__force_strike(YsAttack* o, YsAtkBtlObj* act, YsAtkInfo* info) {
     YsAtkDamage* r = YS__DAMAGE__Alloc(o, info, act);
-    if (o->field_c) o->field_c->flags_108 |= 0x2000000;
+    if (o->attacker) o->attacker->flags_108 |= 0x2000000;
     o->flags |= 2;
     if (r->flags & 4) return r;
     if (ActFlags18d(act) & 0x2000) return r;
@@ -609,7 +609,7 @@ V4* ys_attack_dir_xz(V4* out, YsAttack* p, u8* o) asm("ys_attack_dir_xz");
 V4* ys_attack_dir_xz(V4* out, YsAttack* p, u8* o)
 {
     V4 d, a;
-    u8* q = (u8*)p->field_c->pos;
+    u8* q = (u8*)p->attacker->pos;
     (*(PosFn*)(*(u8**)o + 8))(&a, o);
     VSub(&d, (V4*)q, &a);
     VCopyChk(out, &d);
@@ -762,7 +762,7 @@ void YS__ATTACK_WORK__hit(YsAttack** a0, YsAtkBtlObj* a1, YsAtkHit* a2)
 
     u8 x = (*a0)->info->field_2f;
     if (x) {
-        void* o = (*a0)->field_c;
+        void* o = (*a0)->attacker;
         VT(o, 30)(o, x, 0, 0);
     }
     VTv(a1, 25)(a1, r);

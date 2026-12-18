@@ -1370,7 +1370,7 @@ void Tz__CmConfig__Setup(void) {
     Tz__Select__SetPageMode(camp_menu_list_sel, 1);  // obj_set_flag39_bits3000
     set_field28_half(camp_menu_list_sel, 9);  // set_field28_half
     u32 b = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    u32 c = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
+    u32 c = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->image_freeze, D_0035ef64);
     u32 d = tz_menu_priority;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, d, b, c, func_002570f0(), 10, 9, a, 0);
     func_0028af28(camp_menu_list_sel, 16);

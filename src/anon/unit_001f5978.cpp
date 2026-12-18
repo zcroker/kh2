@@ -64,7 +64,7 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
     W2417Grp* g2;
     u8* base;
     u16* slot;
-    W2417Pt* p0;
+    W2417Pt* pts;
     W2417Pt* p1;
     s32 rnd;
     s32 idx;
@@ -82,10 +82,10 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
     g2 = (W2417Grp*)((u32)(prm->g1 * 8) + (u32)ppp_data_header->grp);
     base = (u8*)owner + *c->ofs;
     slot = (u16*)(base + 160);
-    p0 = ppp_cur_pobj->pts;
+    pts = ppp_cur_pobj->pts;
     p1 = ppp_data_header->mdl[g2->a].pts;
     if (g->cnt != g2->cnt) return;
-    if (p0 == 0) p0 = ppp_data_header->mdl[g->a].pts;
+    if (pts == 0) pts = ppp_data_header->mdl[g->a].pts;
     rnd = prm->rnd;
     v.w = 1.0f;
     sceVu0CopyMatrix(m, ppp_cur_pobj->m0);
@@ -108,7 +108,7 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
         {
         register u32 h asm("$15");
         register W2417Cam* cam asm("$5");
-        u8* pp = (u8*)p0 + k;
+        u8* pp = (u8*)pts + k;
         asm("lui %0,%%hi(ppp_cur_pobj)" : "=r"(h) : "r"(a));
         asm("lw %0,%%lo(ppp_cur_pobj)(%2)" : "=r"(cam), "+r"(pp) : "r"(h), "r"(q));
         v.x = ((PppSVec3*)pp)->x;
@@ -196,7 +196,7 @@ void KeBornRnd2(u8*, Ev001f*, void*, u8*, s16, u8, u8) asm("KeBornRnd2");
 void pppKeBornRnd2(u8* a0, Ev001f* e, u8* a2) asm("pppKeBornRnd2");
 // 0x001e1d20: definition moved into src/anon/unit_001e0cb8.cpp
 
-void pppKeBornRnd2(u8* a0, Ev001f* e, u8* a2)
+void pppKeBornRnd2(u8* pppPObj, Ev001f* e, u8* pppCmd)
 {
     if (D_01d9eab4) return;
     if (ppp_stop) return;
@@ -205,7 +205,7 @@ void pppKeBornRnd2(u8* a0, Ev001f* e, u8* a2)
     if ((KeVu0RndI() >> 8) & e->f13) return;
     if (e->f16 == -1) return;
     if (e->f24 == -1) return;
-    KeBornRnd2(a0, e, (void*)pppKeBornRnd2_Born, ((PppPObj*)a0)->work + *((PppCmd*)a2)->offs, e->f4, e->f14, e->f12);
+    KeBornRnd2(pppPObj, e, (void*)pppKeBornRnd2_Born, ((PppPObj*)pppPObj)->work + *((PppCmd*)pppCmd)->offs, e->f4, e->f14, e->f12);
 }
 }  // namespace n001f5df8
 

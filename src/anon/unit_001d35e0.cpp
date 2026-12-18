@@ -48,19 +48,19 @@ s32 YS__BGHIT__check_line(BGHIT* o, const VEC& a, const VEC& b, u32 flags) {
 
 }
 
-void* BGHIT_get_normal(void* a0, u8* a1) asm("_ZN2YS5BGHIT10get_normalEv");
-void* BGHIT_get_normal(void* a0, u8* a1) {
-    u32 t7 = ((BGHIT*)a1)->hit;
-    void* s0 = a0;
-    if (t7 == 0) {
-        u32 a5 = *(u16*)&((BGHIT*)a1)->id;
-        func_00143e50(s0, a5, 0);
-        return s0;
+void* BGHIT_get_normal(void* a0, u8* bghit) asm("_ZN2YS5BGHIT10get_normalEv");
+void* BGHIT_get_normal(void* a0, u8* bghit) {
+    u32 bghitObj = ((BGHIT*)bghit)->hit;
+    void* result = a0;
+    if (bghitObj == 0) {
+        u32 a5 = *(u16*)&((BGHIT*)bghit)->id;
+        func_00143e50(result, a5, 0);
+        return result;
     }
-    u32 a6 = *(u16*)&((BGHIT*)a1)->id;
-    u32 a5 = ((BGHIT_OBJ*)t7)->coll;
-    dk__OctCollFile__getNormal(s0, a5, a6);
-    return s0;
+    u32 a6 = *(u16*)&((BGHIT*)bghit)->id;
+    u32 a5 = ((BGHIT_OBJ*)bghitObj)->coll;
+    dk__OctCollFile__getNormal(result, a5, a6);
+    return result;
 }
 
 extern "C" u32 YS__BGHIT__get_kind(u8* a0) {

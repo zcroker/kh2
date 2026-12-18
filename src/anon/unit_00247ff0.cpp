@@ -661,8 +661,8 @@ void mumi_push_cursor_pos() asm("_Z20mumi_push_cursor_posv");
 
 void mumi_push_cursor_pos() {
     global_flag_nonzero();  // global_flag_nonzero
-    u32 v0 = func_002891e8(mumi_top_sel);
-    save_stack_push(&v0, 4);
+    u32 cursorPos = func_002891e8(mumi_top_sel);
+    save_stack_push(&cursorPos, 4);
 }
 }  // namespace n00249148
 

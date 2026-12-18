@@ -10,14 +10,14 @@ u32 YS__CROWDOBJ__CROWDOBJ_base(u32, u32, u32, u32) asm("_Z27YS__CROWDOBJ__CROWD
 extern u8 ys_crowd_m_ex760_vtable asm("ys_crowd_m_ex760_vtable");
 u32 func_001c5168(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c5168");
 u32 func_001c5168(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;
     r6 = 0u;
     r7 = (u32)((s32)0u + (2000));
     r16 = r4;
-    r2 = YS__CROWDOBJ__CROWDOBJ_base(r4, r5, r6, r7);
+    result = YS__CROWDOBJ__CROWDOBJ_base(r4, r5, r6, r7);
     r15 = (u32)&ys_crowd_m_ex760_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    return r2;
+    return result;
 }
 }  // namespace n001c5168
 
@@ -27,14 +27,14 @@ u32 YS__CROWDOBJ__CROWDOBJ_base(u32, u32, u32, u32) asm("_Z27YS__CROWDOBJ__CROWD
 extern u8 ys_crowd_m_ex760_vtable asm("ys_crowd_m_ex760_vtable");
 u32 YS__CROWD_M_EX760__CROWD_M_EX760(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32YS__CROWD_M_EX760__CROWD_M_EX760jjjj");
 u32 YS__CROWD_M_EX760__CROWD_M_EX760(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;
     r6 = 0u;
     r7 = (u32)((s32)0u + (2000));
     r16 = r4;
-    r2 = YS__CROWDOBJ__CROWDOBJ_base(r4, r5, r6, r7);
+    result = YS__CROWDOBJ__CROWDOBJ_base(r4, r5, r6, r7);
     r15 = (u32)&ys_crowd_m_ex760_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
-    return r2;
+    return result;
 }
 }  // namespace n001c51a0
 

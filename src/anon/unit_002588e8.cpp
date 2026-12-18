@@ -1098,7 +1098,7 @@ void Tz__CmSave__Setup(void)
     func_002590b0(m, 30040, cm_sl_layout, D_00372e70, D_00372e78, -1, 0, 0);
     if (D_0035f0b2) func_0023f618(D_0035f668, func_00192048(0xce7b));
     u32 seq = func_0023c4b8(GetLayout259(cm_sl_layout), 0);
-    u32 img = func_00236ca8(((YiLayout259*)GetLayout259(cm_sl_layout))->field_28, 0);
+    u32 img = func_00236ca8(((YiLayout259*)GetLayout259(cm_sl_layout))->image_freeze, 0);
     void* p = Alloc259(20);
     Tz__MunnyDraw__MunnyDraw(p, 19, 28, D_00372e88);
     D_0035f66c = p;

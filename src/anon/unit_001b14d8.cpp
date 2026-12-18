@@ -213,10 +213,10 @@ void YS__LIGHT__destroy(u1b14d8_list::N1b* n) {
 
 // 0x1b1b58: steps the effect's fade; 0 once it has faded out.
 void YS__FADE__exec(...);  // float_accumulate_clamped
-u32 fade_exec_is_active(u8* a0) {
-    u8* s0 = a0;
-    YS__FADE__exec(s0 + 8);
-    if (((YsLight*)s0)->fade == 0.0f) {
+u32 fade_exec_is_active(u8* lightArg) {
+    u8* light = lightArg;
+    YS__FADE__exec(light + 8);
+    if (((YsLight*)light)->fade == 0.0f) {
         return 0;
     }
     return 1;
@@ -248,8 +248,8 @@ void func_001b1be0_f(u8* p, f32 x) {
 
 // 0x1b1c10: fades the effect out over a1.
 void func_001ad990_u(u32, f32, f32, f32) asm("YS__FADE__start");
-void fade_to_zero(u8* a0, f32 a1) {
-    func_001ad990_u((u32)&((YsLight*)a0)->fade, ((YsLight*)a0)->fade, 0.0f, a1);
+void fade_to_zero(u8* light, f32 a1) {
+    func_001ad990_u((u32)&((YsLight*)light)->fade, ((YsLight*)light)->fade, 0.0f, a1);
 }
 }
 

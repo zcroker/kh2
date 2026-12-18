@@ -157,7 +157,7 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
     Tz__Layout__SetImageCache(lay);
     Tz__Layout__setNextNum(lay, func_002c3240_4e98(p, 2));
     ((WmLanding*)p)->field_3548 = func_0023c4b8_4e98(func_0023f1b0_4e98(lay), 1);
-    ((WmLanding*)p)->field_354c = func_00236ca8_4e98(((YiLayout259*)func_0023f1b0_4e98(lay))->field_28, 1);
+    ((WmLanding*)p)->field_354c = func_00236ca8_4e98(((YiLayout259*)func_0023f1b0_4e98(lay))->image_freeze, 1);
     if (func_002c5120(p)) {
         func_002cb0e8_4e98(arg, D_01e2bd30, 0.0f);
         dk__WM_LANDING__createSelect(p);

@@ -1432,7 +1432,7 @@ void func_001b45b0(u8* self, u8* data, u8* owner, f32 scale)
     U1B_LIMIT(self)->field_8 = 0;
     func_001ddd10((u8*)&U1B_LIMIT(self)->pax);
     U1B_LIMIT(self)->vm = 0;
-    U1B_LIMIT(self)->field_38 = 0;
+    U1B_LIMIT(self)->limit_fx = 0;
     U1B_LIMIT(self)->special_command_count = 0;
     U1B_LIMIT(self)->flags_40 = 0;
     U1B_LIMIT(self)->field_44 = 0;
@@ -1489,7 +1489,7 @@ void func_001b45b0(u8* self, u8* data, u8* owner, f32 scale)
         }
     }
     p = func_001b1928(0);
-    U1B_LIMIT(self)->field_38 = (u32)p;
+    U1B_LIMIT(self)->limit_fx = (u32)p;
     ((YsU1bLimitFx*)p)->flags |= 2;
     U1B_LIMIT(self)->flags_40 |= 1;
 }
@@ -1533,7 +1533,7 @@ void YS__LIMIT__LIMIT(u8* self, u8* data, u8* owner, f32 scale)
     U1B_LIMIT(self)->field_8 = 0;
     func_001ddd10((u8*)&U1B_LIMIT(self)->pax);
     U1B_LIMIT(self)->vm = 0;
-    U1B_LIMIT(self)->field_38 = 0;
+    U1B_LIMIT(self)->limit_fx = 0;
     U1B_LIMIT(self)->special_command_count = 0;
     U1B_LIMIT(self)->flags_40 = 0;
     U1B_LIMIT(self)->field_44 = 0;
@@ -1590,7 +1590,7 @@ void YS__LIMIT__LIMIT(u8* self, u8* data, u8* owner, f32 scale)
         }
     }
     p = func_001b1928(0);
-    U1B_LIMIT(self)->field_38 = (u32)p;
+    U1B_LIMIT(self)->limit_fx = (u32)p;
     ((YsU1bLimitFx*)p)->flags |= 2;
     U1B_LIMIT(self)->flags_40 |= 1;
 }
@@ -1814,7 +1814,7 @@ void YS__LIMIT__dtor(u8* p)
     u8* a = (u8*)&U1B_LIMIT(p)->pax;
     if (U1B_LIMIT(p)->pax.field_0) ryj__PAX__ensure(a);
     u8* w = (u8*)&U1B_LIMIT(p)->count;
-    fade_to_zero(U1B_LIMIT(p)->field_38, 30.0f);
+    fade_to_zero(U1B_LIMIT(p)->limit_fx, 30.0f);
     YS__OBJ__StopEndAll(1);
     YS__LIMIT_TABLE__update_score((u32)U1B_LIMIT(p)->data, ((YsLimitCount*)w)->score);
     if (U1B_LIMIT(p)->bar) func_00170950(U1B_LIMIT(p)->bar);
@@ -1870,7 +1870,7 @@ void YS__LIMIT__dtor2(u8* p) {
     u8* m24 = (u8*)&U1B_LIMIT(p)->pax;
     if (U1B_LIMIT(p)->pax.field_0) ryj__PAX__ensure(m24);
     u8* m = (u8*)&U1B_LIMIT(p)->count;
-    fade_to_zero((void*)U1B_LIMIT(p)->field_38, 30.0f);
+    fade_to_zero((void*)U1B_LIMIT(p)->limit_fx, 30.0f);
     YS__OBJ__StopEndAll(1);
     YS__LIMIT_TABLE__update_score(U1B_LIMIT(p)->data, (void*)((YsLimitCount*)m)->score);
     void* o4 = (void*)U1B_LIMIT(p)->bar; if (o4) func_00170950(o4);

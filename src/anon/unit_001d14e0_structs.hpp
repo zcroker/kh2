@@ -69,11 +69,11 @@ typedef char check_KnLimitObj_12c[(offsetof(KnLimitObj, field_12c) == 0x12c) ? 1
 // Object set up by info_win_user_open before it opens an information window.
 struct InfoWinUser {
     u8 pad_0[0x20];
-    u32 field_20;               // 0x20 passed to openInformationWindow
+    u32 info_id;               // 0x20 passed to openInformationWindow
     f32 field_24;               // 0x24
     f32 field_28;               // 0x28
 };
-typedef char check_InfoWinUser_20[(offsetof(InfoWinUser, field_20) == 0x20) ? 1 : -1];
+typedef char check_InfoWinUser_20[(offsetof(InfoWinUser, info_id) == 0x20) ? 1 : -1];
 
 // Table at D_01d5ba00 searched by item_stat_find: a count, then 16-byte entries.
 struct SearchTable {

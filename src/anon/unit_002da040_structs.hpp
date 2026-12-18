@@ -45,7 +45,7 @@ struct HmPo : YsObj {
     HM_OBJ_FIELDS
     s32 run_effect_id;   // 0xb14
     f32 horizontal_pos;  // 0xb18
-    u8 field_b1c;        // 0xb1c, picks the sign of the horizontal step
+    u8 step_positive;        // 0xb1c, picks the sign of the horizontal step
     u8 pad_0xb1d[0x3];
     f32 field_b20[4];    // 0xb20, passed to check_collision
     u8 pad_0xb30[0x30];
@@ -62,7 +62,7 @@ struct HmPo : YsObj {
 };
 HM_CHECK(HmPo, run_effect_id, 0xb14);
 HM_CHECK(HmPo, horizontal_pos, 0xb18);
-HM_CHECK(HmPo, field_b1c, 0xb1c);
+HM_CHECK(HmPo, step_positive, 0xb1c);
 HM_CHECK(HmPo, field_b20, 0xb20);
 HM_CHECK(HmPo, field_b60, 0xb60);
 HM_CHECK(HmPo, field_ba0, 0xba0);

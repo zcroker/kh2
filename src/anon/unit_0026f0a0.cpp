@@ -265,7 +265,7 @@ void Tz__CmCustom__SetupCustomList(void) {
     s32 cnt = cm_custom_work->count;
     if (func_00257070(25)) cnt++;
     s32 a = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    s32 b = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
+    s32 b = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->image_freeze, D_0035ef64);
     s32 vis = cnt < 10 ? cnt : 9;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, id, a, b, func_002570f0(), cnt, vis, w, 0);
     Tz__Select__SetSelectMax(camp_menu_list_sel, cnt);

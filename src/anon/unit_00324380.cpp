@@ -22,28 +22,28 @@ namespace n00324380 {
 /*TARGET 00324380*/
 void sprite_message_grid_4x2_ctor(u32 self) asm("_Z28sprite_message_grid_4x2_ctorj");
 void sprite_message_grid_4x2_ctor(u32 self) {
-    u32 s18 = self;
-    s32 s23 = 3;
-    s32 s19 = -1;
-    s32 s30 = -1;
+    u32 row = self;
+    s32 rowsLeft = 3;
+    s32 colEnd = -1;
+    s32 rowEnd = -1;
 
     do {
-        u32 s16 = s18;
-        s32 s17 = 1;
+        u32 cell = row;
+        s32 colsLeft = 1;
         do {
-            *(u32*)s16 = addr_D_00347f98();
-            func_0031a838(s16 + 12);
-            *(u32*)s16 = addr_D_00347e60();
-            func_00239700(s16 + 24);
-            *(u32*)s16 = addr_D_00347e40();
-            ((DkSpriteMessage*)s16)->text = 0;
-            s16 += 436;
-            --s17;
-        } while (s17 != s19);
+            *(u32*)cell = addr_D_00347f98();
+            func_0031a838(cell + 12);
+            *(u32*)cell = addr_D_00347e60();
+            func_00239700(cell + 24);
+            *(u32*)cell = addr_D_00347e40();
+            ((DkSpriteMessage*)cell)->text = 0;
+            cell += 436;
+            --colsLeft;
+        } while (colsLeft != colEnd);
 
-        --s23;
-        s18 += 872;
-    } while (s23 != s30);
+        --rowsLeft;
+        row += 872;
+    } while (rowsLeft != rowEnd);
 }
 }  // namespace n00324380
 
@@ -52,28 +52,28 @@ namespace n00324448 {
 /*TARGET 00324448*/
 void sprite_message_grid_10x2_ctor(u32 self) asm("_Z29sprite_message_grid_10x2_ctorj");
 void sprite_message_grid_10x2_ctor(u32 self) {
-    u32 s18 = self;
-    s32 s23 = 9;
-    s32 s19 = -1;
-    s32 s30 = -1;
+    u32 row = self;
+    s32 rowsLeft = 9;
+    s32 colEnd = -1;
+    s32 rowEnd = -1;
 
     do {
-        u32 s16 = s18;
-        s32 s17 = 1;
+        u32 cell = row;
+        s32 colsLeft = 1;
         do {
-            *(u32*)s16 = addr_D_00347f98();
-            func_0031a838(s16 + 12);
-            *(u32*)s16 = addr_D_00347e60();
-            func_00239700(s16 + 24);
-            *(u32*)s16 = addr_D_00347e40();
-            ((DkSpriteMessage*)s16)->text = 0;
-            s16 += 436;
-            --s17;
-        } while (s17 != s19);
+            *(u32*)cell = addr_D_00347f98();
+            func_0031a838(cell + 12);
+            *(u32*)cell = addr_D_00347e60();
+            func_00239700(cell + 24);
+            *(u32*)cell = addr_D_00347e40();
+            ((DkSpriteMessage*)cell)->text = 0;
+            cell += 436;
+            --colsLeft;
+        } while (colsLeft != colEnd);
 
-        --s23;
-        s18 += 872;
-    } while (s23 != s30);
+        --rowsLeft;
+        row += 872;
+    } while (rowsLeft != rowEnd);
 }
 }  // namespace n00324448
 
