@@ -38,6 +38,8 @@ E3440* YS__JIGSAW__Each(E3440*) asm("YS__JIGSAW__Each");
 s32 YS__JIGSAW__is_get(E3440*) asm("YS__JIGSAW__is_get");
 s32 func_002b3ac8(s32) asm("func_002b3ac8");
 u32 kn__vrand(s32) asm("kn__vrand");
+// Places the puzzle pieces the player has found on the Journal puzzle board
+// and marks which are new.
 /*TARGET 002b3440*/
 void Tz__JmPuzzle__SetPiece(void) asm("Tz__JmPuzzle__SetPiece");
 void Tz__JmPuzzle__SetPiece(void) {

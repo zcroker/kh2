@@ -238,6 +238,8 @@ void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
 void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 void KeThCp_AddBp(E46*, u8*, f32*, f32*) asm("KeThCp_AddBp");
 void KeThCp_Update(A46*) asm("KeThCp_Update");
+// Particle program for a thunder effect: places the bolt from the owner's
+// matrix and parameters, adds new bolt points and updates the bolt.
 /*TARGET 001f46f8*/
 void pppKeTh(O46* owner, P46* prm, X46* ctx) asm("pppKeTh");
 void pppKeTh(O46* owner, P46* prm, X46* ctx)

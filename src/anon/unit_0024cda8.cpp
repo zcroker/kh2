@@ -115,6 +115,8 @@ static inline u8* NewLayout(void) {
     YI__LAYOUT__LAYOUT(o + 48);
     return o;
 }
+// Sets up the TTPT world pause screen: creates its layout and fills its list
+// with items and "new" marks.
 /*TARGET 0024ce18*/
 void Tz__TTPT__Setup(void) asm("Tz__TTPT__Setup");
 void Tz__TTPT__Setup(void) {

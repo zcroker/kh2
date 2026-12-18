@@ -198,6 +198,6 @@ U1B_CHECK(YsU1bWarn, field_1c, 0x1c);
 struct YsU1bSrc {
     u32 field_0;             // 0x00
     u32 field_4;             // 0x04
-    u32 field_8;             // 0x08
+    u32 attacker;             // 0x08
 };
-U1B_CHECK(YsU1bSrc, field_8, 0x8);
+U1B_CHECK(YsU1bSrc, attacker, 0x8);

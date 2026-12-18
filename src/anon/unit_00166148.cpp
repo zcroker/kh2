@@ -15,6 +15,8 @@ s32 ceil_log2(u16);
 s32 sceGsSetDefLoadImage(LoadImage166148*, s16, s16, s16, s16, s16, s16, s16);
 void func_003058a0(s32);
 s32 sceGsExecLoadImage(LoadImage166148*, void*);
+// Uploads a TIM2 texture `img` to GS memory at `tbp` (in two halves when it is
+// large) and its CLUT at `cbp`. Returns the TEX0 register value for it.
 u64 dk__Tim2__loadImage(u8* img, s32 tbp, s32 cbp)
 {
     u8* pix; s32 tcc, psm, tbw, tw, th;

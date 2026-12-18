@@ -55,6 +55,9 @@ s32 sceDmaGetChan(s32);
 void sceDmaSend(s32, u32);
 void func_002f25a0(s32, s32);
 
+// Draws a projected sprite quad for a particle: works out the two edge widths
+// from perspective, then writes the texture, alpha and vertex data into a GIF
+// packet.
 void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
 {
     Vq q[2];

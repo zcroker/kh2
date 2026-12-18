@@ -46,6 +46,8 @@ void Tz__JmAnsem__FadeOutAll() asm("Tz__JmAnsem__FadeOutAll");
 void Tz__JmAnsem__LeaveAll() asm("Tz__JmAnsem__LeaveAll");
 void Tz__JmAnsem__SetupInfo() asm("Tz__JmAnsem__SetupInfo");
 extern char D_002a0518[] asm("D_002a0518");
+// Per-frame control of the Ansem report list in the Journal: moves the cursor,
+// opens a report or goes back to the parent page.
 /*TARGET 0029f220*/
 void Tz__JmAnsem__CtrlTop(void) asm("Tz__JmAnsem__CtrlTop");
 void Tz__JmAnsem__CtrlTop(void) {
@@ -174,6 +176,8 @@ void set_field28_half(s32, s32) asm("set_field28_half");
 void sel_loop(s32, s32) asm("func_0028b1e8");
 void select_id_by_state_b(void) asm("select_id_by_state_b");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
+// Sets up the text page of the chosen Ansem report: creates the list and cover
+// and fills it with the report's text lines.
 void Tz__JmAnsem__SetupInfo(void) asm("Tz__JmAnsem__SetupInfo");
 void Tz__JmAnsem__SetupInfo(void) {
     s32 i; s32 pg; u8* seq2; Obj* c; s32 m; s32 n;

@@ -911,17 +911,17 @@ s32 YS__ANTI_FORM__CheckForm(void* a, s32 b) asm("YS__ANTI_FORM__CheckForm");
 s32 YS__ANTI_FORM__CheckForm(void* a, s32 b) {
     u8* e = YS__SAVERAM_BATTLE__get_formram(saveram_battle, 6);
     if (b == 5) {
-        sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->field_a4);
+        sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->anti_drop_final);
         return 5;
     }
     if (!YS__ANTI_FORM__IsAnti(a, e)) return b;
     if (!func_001917c0()) return b;
     if (YS__ANTI_FORM__IsFinal(a)) {
         YS__ITEM__GetBackyard(29, 1);
-        sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->field_a4);
+        sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->anti_drop_final);
         return 5;
     }
-    sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->field_90);
+    sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->anti_drop_anti);
     return 6;
 }
 } // n001d61b8

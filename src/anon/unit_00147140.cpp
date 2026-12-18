@@ -733,6 +733,8 @@ W3701Pkt* kn__ModelObj__draw(s32, void*, W3701Mtx*, void*, u8);
 void dk__set_screen_offset(void);
 void dk__set_default_screen_offset(void);
 
+// Draws one map model of the room: works out its projection and screen depth
+// from the camera, checks clipping, and draws the model.
 void dk__OctDrawFile__drawModelBase(W3701Mgr* m, W3701Ob* o)
 {
     copy_bytes_232_to_12(m, o);

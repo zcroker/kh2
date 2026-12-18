@@ -1646,6 +1646,8 @@ extern u8 dk_gauge_player_vtable[] asm("dk_gauge_player_vtable");
 extern u8 dk_gauge_one_vtable[] asm("dk_gauge_one_vtable");
 extern u8 D_00348678[] asm("D_00348678");
 extern u8 D_00348658[] asm("D_00348658");
+// Constructor of a large menu object (probably a window with layout, sprites
+// and Ft4 quads): builds its sub-objects and sets the vtable.
 /*TARGET 0031b130*/
 void obj_3d00_ctor(u8* t) asm("obj_3d00_ctor");
 void obj_3d00_ctor(u8* t)

@@ -99,6 +99,9 @@ extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 /*TARGET 0021aee8*/
 u32 func_0021aee8(MdlHdr* obj, u128* param) asm("func_0021aee8");
 static inline u8* posOf(DrawParam* h, MdlHdr* o) { if (h->pos.p != 0) return h->pos.p; return (u8*)o + o->posOfs; }
+// Builds the GIF packet for a model (`obj`): texture and CLUT setup, fog,
+// vertex positions, normals and colours, from the model's command list.
+// Returns the packet size or end (probably the next free quadword).
 u32 func_0021aee8(MdlHdr* obj, u128* param)
 {
     asm volatile("");
@@ -1890,6 +1893,8 @@ extern u64 D_01daa930[] asm("D_01daa930");
 Q128* gif_init_sprite_templates(Q128* p, s32 a, s32 b) asm("gif_init_sprite_templates");
 Q128* gif_init_quad_templates(Q128* p, s32 a, s32 b) asm("gif_init_quad_templates");
 void func_003058a0(s32) asm("func_003058a0");
+// Builds the fixed GIF tag templates used by the shape drawing code (sprite and
+// quad templates and the packet headers).
 /*TARGET 0021c9b0*/
 void func_0021c9b0(void) asm("func_0021c9b0");
 void func_0021c9b0(void) {

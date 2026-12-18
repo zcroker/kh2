@@ -303,7 +303,7 @@ void YS__SUMMON_TABLE__MakeList(u16* out) asm("YS__SUMMON_TABLE__MakeList");
 void YS__SUMMON_TABLE__MakeList(u16* out) {
     u8* n = 0;
     while ((n = YS__SUMMON_TABLE__Each(n)) != 0)
-        if (func_001a3570(((YsSummonEnt*)n)->field_2) > 0) *out++ = ((YsSummonEnt*)n)->id;
+        if (func_001a3570(((YsSummonEnt*)n)->item_id) > 0) *out++ = ((YsSummonEnt*)n)->id;
     *out = 0;
 }
 } // n001d6da8
@@ -341,7 +341,7 @@ s32 YS__SUMMON_LEVEL__GetMax(void) asm("YS__SUMMON_LEVEL__GetMax");
 s32 YS__SUMMON_LEVEL__GetMax(void) {
     s32 n = 2;
     u8* p = 0;
-    while ((p = YS__SUMMON_TABLE__Each(p)) != 0) n += func_001a3570(((YsSummonEnt*)p)->field_2) > 0;
+    while ((p = YS__SUMMON_TABLE__Each(p)) != 0) n += func_001a3570(((YsSummonEnt*)p)->item_id) > 0;
     if (n == 6) n++;
     return n;
 }

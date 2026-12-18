@@ -628,6 +628,8 @@ static inline s32& W1714R2() { return camp_menu_lay; }
 static inline void W1714SetText(W1714Obj* o, char* s) { o->text = s; }
 static inline void W1714SetSize(W1714Obj* o, s32 v) { o->size = v; }
 static inline void W1714SetMode(W1714Obj* o, s32 v) { o->mode = v; }
+// Creates the small status window (HP, MP and similar) using the given layout,
+// style and type: sets up its texts, numbers and mode.
 void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) asm("Tz__SimpleStat__Create");
 void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) {
     s32 i;

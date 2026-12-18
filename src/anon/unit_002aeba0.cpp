@@ -269,6 +269,8 @@ void Tz__JmPuzzle__SelCheck(void) asm("Tz__JmPuzzle__SelCheck");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 struct S374cb0 { s16 a; s16 b; };
 extern S374cb0 D_00374cb0[] asm("D_00374cb0");
+// Per-frame control of the Journal puzzle list: moves the cursor, opens a
+// puzzle or goes back to the parent page.
 void Tz__JmPuzzle__CtrlTop(void) asm("Tz__JmPuzzle__CtrlTop");
 void Tz__JmPuzzle__CtrlTop(void)
 {

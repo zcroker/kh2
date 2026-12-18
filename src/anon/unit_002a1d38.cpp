@@ -505,6 +505,8 @@ void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
 void jmtreasure_leave_cursor(void) asm("jmtreasure_leave_cursor");
 void Tz__JmTreasure__MoveCurcor(Pad2a23a0*) asm("Tz__JmTreasure__MoveCurcor");
 void Tz__JmPuzzle__SetupTop(void) asm("Tz__JmPuzzle__SetupTop");
+// Per-frame control of the puzzle piece info on the Journal treasure page:
+// waits for input and goes back to the treasure list.
 /*TARGET 002a2818*/
 void Tz__JmTreasure__CtrlPieceInfo(void) asm("Tz__JmTreasure__CtrlPieceInfo");
 void Tz__JmTreasure__CtrlPieceInfo(void) {

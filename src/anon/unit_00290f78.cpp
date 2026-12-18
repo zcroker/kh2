@@ -225,6 +225,8 @@ inline int inline_fn(u8 *arg0, int arg1)
 {
   return arg0[2] == arg1;
 }
+// Tells whether item `id` has stat parameter `a` to show (looks up the item
+// table and the item kind). Returns non-zero when it does.
 u32 Tz__ItemStat__CheckParam(u32 a, u32 id) asm("Tz__ItemStat__CheckParam");
 u32 Tz__ItemStat__CheckParam(u32 a, u32 id)
 {
@@ -324,6 +326,8 @@ s32 func_00291370(u8*, s32) asm("func_00291370");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void YS__MESSAGE__Sprintf(u8*, u32*, s32) asm("YS__MESSAGE__Sprintf");
+// Refreshes the item info box for item `id`: name, description and the stat
+// numbers from the item table; `mode` and `mask` pick which lines are shown.
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask) asm("Tz__ItemStat__Update");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
 {

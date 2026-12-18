@@ -729,6 +729,8 @@ struct Tbl
   Ent e[1];
 };
 extern Tbl *cm_ability_work asm("cm_ability_work");
+// Updates the help text at the bottom of the Abilities page for the ability
+// under the cursor.
 /*TARGET 0027b6b8*/
 void Tz__CmAbility__UpdateHelpMess(void) asm("Tz__CmAbility__UpdateHelpMess");
 void Tz__CmAbility__UpdateHelpMess(void)
@@ -1434,6 +1436,8 @@ void Tz__CmConfig__FadeOutAll() asm("Tz__CmConfig__FadeOutAll");
 void func_00287c00(s32) asm("func_00287c00");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Per-frame control of the Config page: moves the cursor, changes the chosen
+// setting and goes back to the pause menu top.
 /*TARGET 0027c700*/
 void Tz__CmConfig__Ctrl() asm("Tz__CmConfig__Ctrl");
 void Tz__CmConfig__Ctrl() {

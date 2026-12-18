@@ -54,7 +54,7 @@ struct YsAtkInfo {
     u8 pad_0x14[8];
     s32 se;                     // 0x1c passed to YS__STDOBJ__call_se
     u8 pad_0x20[0xc];
-    u8 field_2c;                // 0x2c
+    u8 combo_group;                // 0x2c
     u8 pad_0x2d[2];
     u8 field_2f;                // 0x2f
 };
@@ -153,7 +153,7 @@ YSATK_CHECK(YsAtkInfo, hitmark, 0xb);
 YSATK_CHECK(YsAtkInfo, flags_12, 0x12);
 YSATK_CHECK(YsAtkInfo, field_13, 0x13);
 YSATK_CHECK(YsAtkInfo, se, 0x1c);
-YSATK_CHECK(YsAtkInfo, field_2c, 0x2c);
+YSATK_CHECK(YsAtkInfo, combo_group, 0x2c);
 YSATK_CHECK(YsAtkInfo, field_2f, 0x2f);
 YSATK_CHECK(YsAtkDamage, flags, 0x18);
 YSATK_CHECK(YsAtkDamage, field_20, 0x20);

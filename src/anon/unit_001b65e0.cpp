@@ -77,6 +77,9 @@ void YS__SACRIFICE__WaitStable(void*);
 static inline bool W1624IsForm(W1624Change* c) { if (c->form == 0) return 0; if (c->form < 7) return 1; return 0; }
 static inline bool W1624NoFlag(void* p, s32 i) { return !YS__MUTEX__is_lock(p, i); }
 
+// Runs a Drive form change: plays the change effect and light, swaps the
+// player model and motion to the new form, and releases the party members
+// used up by the change.
 /*TARGET 001b65e0*/
 void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y) asm("_Z20YS__CHANGEFORM__execjjjj");
 void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)

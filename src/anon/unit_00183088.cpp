@@ -498,6 +498,9 @@ static inline u32 W1675_F20(W1675Obj* self) { return self->flags160 & 0x20; }
 static inline u32 W1675_F1000000(W1675Obj* self) { return self->flags160 & 0x1000000; }
 static inline bool W1675_Frozen(W1675Obj* self) { return W1675_F20(self) || W1675_F1000000(self); }
 
+// Moves an object through the level for one frame with background collision:
+// applies the movement (`acc`, `a`, `b`), checks hits with walls, floor and
+// other objects, works out landing and stores the new position.
 void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
 {
     W1675Vec mv;

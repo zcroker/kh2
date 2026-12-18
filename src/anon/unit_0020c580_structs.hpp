@@ -51,41 +51,41 @@ U20C580_CHECK(PppMbEmit, on, 0x12);
 // pppRyjDrawMegaBirthUserCtrl input record.
 struct PppMbUserCtrlIn {
     s32 id;            // 0x00
-    u32 field_4;       // 0x04
-    u8 field_8[8];     // 0x08 passed by address
-    u8 field_10;       // 0x10
+    u32 shape_idx;       // 0x04
+    u8 rgba[8];     // 0x08 passed by address
+    u8 mode;       // 0x10
     u8 field_11;       // 0x11
 };
-U20C580_CHECK(PppMbUserCtrlIn, field_8, 0x8);
+U20C580_CHECK(PppMbUserCtrlIn, rgba, 0x8);
 U20C580_CHECK(PppMbUserCtrlIn, field_11, 0x11);
 
 // pppRyjDrawMegaBirthUserCtrl2 input record.
 struct PppMbUserCtrl2In {
     s32 id;            // 0x00
-    u32 field_4;       // 0x04 first argument of megabirth_user_ctrl2_draw_shapes
-    u8 field_8[8];     // 0x08 passed by address
-    u32 field_10;      // 0x10 first argument of megabirth_user_ctrl2_draw_models
-    u8 field_14[4];    // 0x14 passed by address
-    u8 field_18;       // 0x18
+    u32 shape_idx;       // 0x04 first argument of megabirth_user_ctrl2_draw_shapes
+    u8 shape_rgba[8];     // 0x08 passed by address
+    u32 model_idx;      // 0x10 first argument of megabirth_user_ctrl2_draw_models
+    u8 model_rgba[4];    // 0x14 passed by address
+    u8 mode;       // 0x18
     u8 field_19;       // 0x19
 };
-U20C580_CHECK(PppMbUserCtrl2In, field_10, 0x10);
+U20C580_CHECK(PppMbUserCtrl2In, model_idx, 0x10);
 U20C580_CHECK(PppMbUserCtrl2In, field_19, 0x19);
 
 // pppRyjDrawMegaBirthUserCtrl3 input record.
 struct PppMbUserCtrl3In {
     s32 id;            // 0x00
-    u32 field_4;       // 0x04
-    u8 field_8[4];     // 0x08 passed by address
-    f32 field_c;       // 0x0c
-    f32 field_10;      // 0x10
-    u32 field_14;      // 0x14
+    u32 shape_idx;       // 0x04
+    u8 rgba[4];     // 0x08 passed by address
+    f32 scale;       // 0x0c
+    f32 len;      // 0x10
+    u32 count;      // 0x14
     u8 pad_0x18[4];
-    u8 field_1c;       // 0x1c
+    u8 mode;       // 0x1c
     u8 field_1d;       // 0x1d
 };
-U20C580_CHECK(PppMbUserCtrl3In, field_c, 0xc);
-U20C580_CHECK(PppMbUserCtrl3In, field_14, 0x14);
-U20C580_CHECK(PppMbUserCtrl3In, field_1c, 0x1c);
+U20C580_CHECK(PppMbUserCtrl3In, scale, 0xc);
+U20C580_CHECK(PppMbUserCtrl3In, count, 0x14);
+U20C580_CHECK(PppMbUserCtrl3In, mode, 0x1c);
 
 #endif

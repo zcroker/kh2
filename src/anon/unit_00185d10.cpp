@@ -1908,6 +1908,8 @@ s32 func_001886d0(Obj187 *) asm("func_001886d0");
 
 // 187ca0
 namespace src43 {
+// Runs an object's action (ACT) system for one frame: listens for events,
+// starts a new action when allowed, and runs the action script.
 void YS__ACT__exec(Obj187 *p) asm("YS__ACT__exec");
 void YS__ACT__exec(Obj187 *p)
 {

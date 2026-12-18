@@ -1094,6 +1094,8 @@ static inline void cross125860(V125860* d, const V125860* a, const V125860* b)
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf3, $vf0, $vf0\n\tvopmula.xyz ACC, $vf1, $vf2\n\tvopmsub.xyz $vf3, $vf2, $vf1\n\tsqc2 $vf3, 0(%0)\n\t.set reorder"
                  : : "r"(d), "r"(a), "r"(b) : "memory");
 }
+// Blends two rotation matrices `a` and `b` by `t` into `d`, then makes the
+// result orthonormal again starting from the axis that changed least.
 /*TARGET 00125860*/
 void matrix_lerp_orthonormal_best_axis(M125860* d, const M125860* a, const M125860* b, f32 t) asm("matrix_lerp_orthonormal_best_axis");
 void matrix_lerp_orthonormal_best_axis(M125860* d, const M125860* a, const M125860* b, f32 t)

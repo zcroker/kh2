@@ -68,6 +68,8 @@ s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
 void func_00287da0(void) asm("func_00287da0");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
+// Per-frame control of the Customize page top list: moves the cursor, opens a
+// member's custom list or goes back to the pause menu top.
 /*TARGET 0026f0a0*/
 void Tz__CmCustom__CtrlTop(void) asm("Tz__CmCustom__CtrlTop");
 void Tz__CmCustom__CtrlTop(void) {
@@ -201,6 +203,8 @@ void Tz__CmCustom__UpdateCustomList(void) asm("Tz__CmCustom__UpdateCustomList");
 s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Sets up the Customize list of the chosen party member: creates the list,
+// fills its rows with icons and texts and places the cursor.
 /*TARGET 0026f388*/
 void Tz__CmCustom__SetupCustomList(void) asm("Tz__CmCustom__SetupCustomList");
 void Tz__CmCustom__SetupCustomList(void) {
@@ -370,6 +374,8 @@ void Tz__CmCustom__SetupAutoConfirm(void) asm("Tz__CmCustom__SetupAutoConfirm");
 void Tz__CmCustom__ChangeAutoReplenishment(void) asm("Tz__CmCustom__ChangeAutoReplenishment");
 void func_0028fb28(s32, s32) asm("func_0028fb28");
 void func_00273e88(void) asm("func_00273e88");
+// Per-frame control of a party member's Customize list: moves the cursor,
+// changes the chosen entry and goes back to the top list.
 /*TARGET 0026f920*/
 void Tz__CmCustom__CtrlCustomList(void) asm("Tz__CmCustom__CtrlCustomList");
 void Tz__CmCustom__CtrlCustomList(void)
@@ -760,6 +766,8 @@ R270* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectTop(s32, s32) asm("Tz__Select__SetSelectTop");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
+// Puts the cursor of a member's Customize list back on the default row for the
+// current custom type, and updates the scroll bar.
 /*TARGET 00270648*/
 void Tz__CmCustom__SetIndiCustomDefaultPos(void) asm("Tz__CmCustom__SetIndiCustomDefaultPos");
 void Tz__CmCustom__SetIndiCustomDefaultPos(void) {
@@ -877,6 +885,8 @@ void func_00273e88(void) asm("func_00273e88");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s8 D_0035f128 asm("D_0035f128");
 extern s8* cm_custom_work asm("cm_custom_work");
+// Per-frame control of the Customize page member list: moves the cursor, opens
+// the member's list or changes auto-replenishment.
 /*TARGET 002708c0*/
 void Tz__CmCustom__CtrlCustom(void) asm("Tz__CmCustom__CtrlCustom");
 void Tz__CmCustom__CtrlCustom(void)
@@ -1023,6 +1033,8 @@ u8 W1712_GetMpDriveStatus(s32) asm("_ZN2YS5MAGIC16GetMpDriveStatusEi");
 extern void* cm_top_party_info asm("cm_top_party_info");
 extern W1712List* cm_custom_work asm("cm_custom_work");
 void W1712_func(s32 arg0) asm("_Z17ctarget0_00270c70v");
+// Builds the Customize list for party member `arg0`: counts and fills items,
+// magic, summons and Drive forms the member can use, from the save data.
 /*TARGET 00270c70*/
 void W1712_func(s32 arg0) asm("_Z17ctarget0_00270c70v");
 void W1712_func(s32 arg0)

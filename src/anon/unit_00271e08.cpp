@@ -1535,6 +1535,9 @@ static inline void CtorB3(u8* q, u32 f98) {
 }
 struct Q4 { u8 d[1872]; Q4() { u8* q = (u8*)this; u32 k98 = (u32)dk_obj2d_vtable; CtorA(q); CtorB1(q + 436, k98); CtorB2(q + 872, k98); CtorB3(q + 1308, k98); } static void* operator new(unsigned int n, Sys* s) { return LoadDataAlloc(n, s); } };
 struct Big { u8 d[0x11320]; Big() { obj_11320_ctor(this); } static void* operator new(unsigned int n, Sys* s) { return LoadDataAlloc(n, s); } };
+// Loads the camp menu data and starts the first page (probably on opening the
+// pause menu): frees old data, loads the common data and sets monochrome mode
+// and the Journal start page.
 void func_00273fa0(void) asm("func_00273fa0");
 void func_00273fa0(void) {
     s32 sel;

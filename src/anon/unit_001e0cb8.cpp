@@ -1718,6 +1718,8 @@ static inline void ryj001e2c90(const char* e, const char* f, u32 l)
     asm volatile("break"); /* assert trap: hand-written break */
 }
 #define ASSERT1e2c90(c, s, line) if (!(c)) ryj001e2c90(s, str_part_mng_c, line)
+// Moves a particle part's texture and CLUT addresses to the new GS pages
+// `shTexpNew` and `shClutpNew` by patching the TEX0 values in its data.
 /*TARGET 001e2c90*/
 void dpd_relocate_rsd_texp_clutp(u8* base, PartCur1e2c90* cur, s16 shTexpNew, s16 shClutpNew) asm("dpd_relocate_rsd_texp_clutp");
 void dpd_relocate_rsd_texp_clutp(u8* base, PartCur1e2c90* cur, s16 shTexpNew, s16 shClutpNew)
@@ -2946,6 +2948,8 @@ static inline void ryj001e5a00(const char* e, const char* f, u32 l)
 }
 #define ASSERT(c, s, line) if (!(c)) ryj001e5a00(s, str_part_mng_c, line)
 #define BLOCK_MAX 40
+// Finds `nBlock` free blocks in the particle vertex cache and gives them to
+// particle `pPar`. Returns the first block index (probably -1 when full).
 /*TARGET 001e5a00*/
 s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock) asm("ppp_vcache_alloc");
 s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
@@ -3538,6 +3542,8 @@ static inline void ryjAssert1e66e8(const char* e, const char* f, u32 l)
     printf(str_assert_file_line, f, l);
     asm volatile("break"); /* assert trap */
 }
+// Updates and draws one particle part: loads its textures and CLUTs into the
+// vertex cache, runs the part and times each step. Returns a status.
 /*TARGET 001e66e8*/
 s32 pppPartDraw(Part1e66e8* p) asm("pppPartDraw");
 s32 pppPartDraw(Part1e66e8* p)
@@ -4855,6 +4861,8 @@ static inline Node*& GCur() { return ppp_cur_pobj; }
 static inline u64 Tst(u64 m) { return GDev()->flags & m; }
 static inline void Restart(Node* n, s32 v, u8 f) { n->val = v; n->b9d = f; ppp_node_run_restart_handlers(n); }
 #define T0_8558 (*(volatile s32*)0x10000000)
+// Runs the particle manager for one frame (or stops it when `flag` asks):
+// walks the effect slots, runs each part's handlers, restarts or frees them.
 /*TARGET 001e8558*/
 void func_001e8558(Self* self, s32 flag) asm("func_001e8558");
 void func_001e8558(Self* self, s32 flag)

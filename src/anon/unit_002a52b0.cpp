@@ -54,6 +54,8 @@ void func_002766b0(s32) asm("func_002766b0");
 void Tz__JmBattle__SetupInfo(void) asm("Tz__JmBattle__SetupInfo");
 void Tz__JmBattle__SelCheck(void) asm("Tz__JmBattle__SelCheck");
 void Tz__JmBattle__FadeOutAll(void) asm("Tz__JmBattle__FadeOutAll");
+// Per-frame control of the Journal battle records list: moves the cursor,
+// opens a record or goes back to the parent page.
 /*TARGET 002a52b0*/
 void Tz__JmBattle__CtrlTop(void) asm("Tz__JmBattle__CtrlTop");
 void Tz__JmBattle__CtrlTop(void)

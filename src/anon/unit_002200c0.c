@@ -110,6 +110,10 @@ typedef struct Work {
     Vtx* vl[2];         /* 544 */
 } Work;
 
+// Builds a textured strip (ribbon) packet along a list of points: projects each
+// point, works out the strip edge from the 2D direction between points, and
+// writes vertices, UVs and colours. Returns a count or status (probably the
+// number of vertices written).
 s32 func_00220da0(Arg* a)
 {
     Work w;

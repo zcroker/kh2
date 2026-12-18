@@ -47,6 +47,8 @@ s32 func_0028afa8(u32) asm("func_0028afa8");
 s32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 Tz__CmTop__GetItemFontColor(u16, u8, s32) asm("Tz__CmTop__GetItemFontColor");
 static inline s16& A38(s32 k) { return D_00373738[k]; }
+// Refreshes the Equipment page top list: equipped item names per slot and the
+// scroll bar.
 /*TARGET 00269658*/
 void Tz__CmEquip__UpdateTopList(void) asm("Tz__CmEquip__UpdateTopList");
 void Tz__CmEquip__UpdateTopList(void)
@@ -557,6 +559,8 @@ s32 Tz__CmNewFlg__isItemHist(u16) asm("Tz__CmNewFlg__isItemHist");
 void Tz__CmEquip__UpdateEquipList(void) asm("Tz__CmEquip__UpdateEquipList");
 static inline s32& Lst() { return camp_menu_list_sel; }
 static inline s32& Mnu() { return cm_equip_work; }
+// Refreshes the list of items that can be equipped in the chosen slot: names,
+// counts and the scroll bar.
 void Tz__CmEquip__UpdateEquipList(void) {
     s32 adj;
     s32 st;

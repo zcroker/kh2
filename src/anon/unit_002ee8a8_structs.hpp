@@ -64,7 +64,7 @@ struct AnmatrRangeEv {
     u8 pad_0x0[4];
     u8 type;                 // 0x4
     u8 pad_0x5;
-    u16 field_6;             // 0x6 texanm id for type 23
+    u16 texanm_id;             // 0x6 texanm id for type 23
 };
 // YS::ANMATR trigger event (sound effect when type == 8).
 struct AnmatrTriggerEv {
@@ -74,7 +74,7 @@ struct AnmatrTriggerEv {
     u16 se_hi;             // 0x4 se number / 1000
     u16 se_lo;             // 0x6 se number % 1000
 };
-U2EE8A8_CHECK(AnmatrRangeEv, field_6, 0x6);
+U2EE8A8_CHECK(AnmatrRangeEv, texanm_id, 0x6);
 U2EE8A8_CHECK(AnmatrTriggerEv, se_lo, 0x6);
 
 #endif

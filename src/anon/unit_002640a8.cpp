@@ -300,6 +300,8 @@ void Tz__CmStat__UpdateTopList(void) asm("Tz__CmStat__UpdateTopList");
 void Tz__CmStat__UpdateNew(void) asm("Tz__CmStat__UpdateNew");
 void Tz__CmStat__UpdateHelpMess(void) asm("Tz__CmStat__UpdateHelpMess");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Sets up the Status page top list (one row per party member) and its texts;
+// `flag` changes how the list is first shown.
 /*TARGET 002644a0*/
 void Tz__CmStat__SetupTop(u8 flag) asm("Tz__CmStat__SetupTop");
 void Tz__CmStat__SetupTop(u8 flag)

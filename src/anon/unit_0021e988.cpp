@@ -335,6 +335,8 @@ f32 sceVu0InnerProduct(f32*, f32*) asm("sceVu0InnerProduct");
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]) asm("sceVu0MulMatrix");
 f32 vec3_length(f32*) asm("vec3_length");
 f32 vec2_length(f32*) asm("vec2_length");
+// Updates a lens-flare effect part: works out the direction and distance from
+// the light to the camera centre and places the flare pieces along that line.
 /*TARGET 0021f0d8*/
 void KeLnsLp_Update(ArgF0d8* a) asm("KeLnsLp_Update");
 void KeLnsLp_Update(ArgF0d8* a)

@@ -73,6 +73,8 @@ s32 Tz__JmComplete__isMiniGameComp(s32) asm("Tz__JmComplete__isMiniGameComp");
 extern s32 D_00374750 asm("D_00374750");
 extern s32 D_00374754 asm("D_00374754");
 extern u16 D_00374758[] asm("D_00374758");
+// Builds the texts of the Journal report menu rows (diagram, story, album and
+// the rest) with their "new" and completed marks.
 /*TARGET 00295d28*/
 void Tz__JmReport__SetupSelMess(void) asm("Tz__JmReport__SetupSelMess");
 void Tz__JmReport__SetupSelMess(void)
@@ -813,6 +815,8 @@ void func_0028b1e8_m7050(s32, s32) asm("func_0028b1e8");
 void Tz__JmStory__UpdateNewMark(void) asm("Tz__JmStory__UpdateNewMark");
 void jmstory_show_help_48d7(void) asm("jmstory_show_help_48d7");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Sets up the Journal story page for the chosen world: creates the list and
+// cover and the story text rows.
 /*TARGET 00297050*/
 void Tz__JmStory__Setup(void) asm("Tz__JmStory__Setup");
 void Tz__JmStory__Setup(void)

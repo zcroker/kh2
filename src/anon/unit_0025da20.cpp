@@ -317,6 +317,8 @@ void func_002b5af0(void) asm("func_002b5af0");
 extern u8 D_0035f0b3 asm("D_0035f0b3");
 extern s32 cm_sl_confirm_sel asm("cm_sl_confirm_sel");
 extern u8 D_00373110[] asm("D_00373110");
+// Per-frame control of the load error prompt (card missing or damaged):
+// waits for the answer, then retries the card or leaves.
 /*TARGET 0025dfb0*/
 void Tz__CmLoad__CtrlErrorConfirm(void) asm("Tz__CmLoad__CtrlErrorConfirm");
 void Tz__CmLoad__CtrlErrorConfirm(void)
@@ -505,6 +507,8 @@ void Tz__CmSLBase__SetupList(void*, s32) asm("Tz__CmSLBase__SetupList");
 void func_002b5af0(void) asm("func_002b5af0");
 extern u8 D_00373110 asm("D_00373110");
 extern s8 D_0035f0b3 asm("D_0035f0b3");
+// Per-frame control of the Load slot list: checks the memory card, moves the
+// cursor, and opens the confirm prompt when a slot is chosen.
 /*TARGET 0025e450*/
 void Tz__CmLoad__CtrlLoadList(void) asm("Tz__CmLoad__CtrlLoadList");
 void Tz__CmLoad__CtrlLoadList(void)
@@ -693,6 +697,8 @@ void func_00240bc0(s32) asm("func_00240bc0");
 s32 Tz__MCard__isFileUse(s32) asm("Tz__MCard__isFileUse");
 void func_00241450(s32) asm("func_00241450");
 void func_00287d20(s32) asm("func_00287d20");
+// Per-frame control of the Load screen list: moves the cursor, opens the
+// confirm prompt for a slot or leaves the screen.
 /*TARGET 0025e8a0*/
 void Tz__CmLoad__CtrlList(void) asm("Tz__CmLoad__CtrlList");
 void Tz__CmLoad__CtrlList(void)
@@ -802,6 +808,8 @@ s32 Tz__CmSLBase__isExistWarningWin(void) asm("Tz__CmSLBase__isExistWarningWin")
 s32 func_002b4ff8(void) asm("func_002b4ff8");
 void Tz__CmSLBase__SetWarningMess(s32, s32) asm("Tz__CmSLBase__SetWarningMess");
 void Tz__CmSLBase__UpdateListMess(s32) asm("Tz__CmSLBase__UpdateListMess");
+// Per-frame control of loading a slot: waits for the memory card read, updates
+// the list message and fades out when the load is done.
 /*TARGET 0025ebb0*/
 void Tz__CmLoad__CtrlDataLoad(void) asm("Tz__CmLoad__CtrlDataLoad");
 void Tz__CmLoad__CtrlDataLoad(void)

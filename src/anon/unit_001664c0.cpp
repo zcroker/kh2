@@ -398,6 +398,8 @@ extern u8 D_0034cce0[] asm("D_0034cce0");
 extern u8 D_0034d150[] asm("D_0034d150");
 extern u8 D_0034d180[] asm("D_0034d180");
 void gif_dma_send_sync(void*) asm("gif_dma_send_sync");
+// Draws a full-screen effect quad (fade or flash) by GIF packet, with the
+// colour and depth from `p`; `mode` picks the blend.
 void screen_effect_draw(Src166da8* p) asm("screen_effect_draw");
 void screen_effect_draw(Src166da8* p)
 {

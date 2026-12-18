@@ -92,6 +92,9 @@ void func_00109690(s32) asm("gif_add_texflush");
 void func_00108eb8(s32, s64) asm("kn__VU1DrawContext__setAlpha");
 void func_00109008(s32) asm("kn__VU1DrawContext__flush");
 static inline void set11f7a8(f32& d, f32 v) { d = v; }
+// Draws a background (map) model: walks its groups and parts, uploads their
+// textures, sets texture and clamp registers, and builds the draw packets with
+// the given matrices. Returns a status or packet count.
 s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a5, u8 mode, M11f7a8* proj) asm("kn__ModelBG__drawCommon");
 s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a5, u8 mode, M11f7a8* proj)
 {

@@ -36,7 +36,7 @@ struct YsIndication {
 // YS::SUMMON_TABLE entry (64 bytes) and table (sys_sumn).
 struct YsSummonEnt {
     u16 id;                    // 0x0 compared with the requested id
-    u16 field_2;               // 0x2 passed to func_001a3570
+    u16 item_id;               // 0x2 passed to func_001a3570
     u8 pad_0x4[0x40 - 0x4];
 };
 struct YsSummonTable {
@@ -71,7 +71,7 @@ U1D68E0_CHECK(YsIndication, lockon, 0xac0);
 U1D68E0_CHECK(YsIndication, flags, 0xaf0);
 U1D68E0_CHECK(YsIndication, player, 0xaf4);
 U1D68E0_CHECK(YsIndication, counter, 0xaf8);
-U1D68E0_CHECK(YsSummonEnt, field_2, 0x2);
+U1D68E0_CHECK(YsSummonEnt, item_id, 0x2);
 typedef char check_YsSummonEnt_size[(sizeof(YsSummonEnt) == 0x40) ? 1 : -1];
 U1D68E0_CHECK(YsSummonTable, count, 0x4);
 U1D68E0_CHECK(YsSummonTable, e, 0x8);

@@ -47,9 +47,9 @@ struct JmInfo3Entry {
     u8 pad_0[2];
     s8 field_2;             /* 0x02 */
     u8 pad_3[3];
-    u16 field_6;            /* 0x06 message id */
+    u16 name_msg;            /* 0x06 message id */
     u8 pad_8[8];
     u16 flags;              /* 0x10 */
 };
-typedef char check_JmInfo3Entry_field_6[(offsetof(JmInfo3Entry, field_6) == 0x6) ? 1 : -1];
+typedef char check_JmInfo3Entry_field_6[(offsetof(JmInfo3Entry, name_msg) == 0x6) ? 1 : -1];
 typedef char check_JmInfo3Entry_flags[(offsetof(JmInfo3Entry, flags) == 0x10) ? 1 : -1];

@@ -410,6 +410,8 @@ s32 func_002891e8(void *s) asm("func_002891e8");
 void Tz__JmReport__Setup(void) asm("Tz__JmReport__Setup");
 void Tz__JmMiniGame__LeaveAll(void) asm("Tz__JmMiniGame__LeaveAll");
 void Tz__JmMiniGame__FadeOutAll(void) asm("Tz__JmMiniGame__FadeOutAll");
+// Per-frame control of the Journal minigame records page: moves the cursor and
+// goes back to the parent page.
 /*TARGET 002a7a60*/
 void Tz__JmMiniGame__Control(void) asm("Tz__JmMiniGame__Control");
 void Tz__JmMiniGame__Control(void)

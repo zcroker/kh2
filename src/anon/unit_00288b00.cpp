@@ -769,6 +769,8 @@ struct W1610Pd { u8 p0[8]; u64 rep; u8 p16[8]; u64 trg; };
 // 0028a5a8: list cursor scroll up/down with wrap and grid paging.
 s32 func_0028b040(W1610Lc*) asm("func_0028b040");
 s32 obj_test_flag_mask(W1610Lc*, s32) asm("obj_test_flag_mask");
+// Moves a menu list or grid cursor by a page when the page buttons are held,
+// with wrap and repeat. Returns non-zero when the cursor moved (probably).
 /*TARGET 0028a5a8*/
 s32 select_move_page(W1610Lc* l, W1610Pd* p) asm("select_move_page");
 s32 select_move_page(W1610Lc* l, W1610Pd* p) {

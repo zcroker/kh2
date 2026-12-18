@@ -85,6 +85,8 @@ static inline void mulMat(f32 (*d)[4], f32 (*m)[4], f32 (*n)[4])
         "lqc2 $vf31,48(%2)\n\tvmulax.wxyz ACC,$vf27,$vf31x\n\tvmadday.wxyz ACC,$vf28,$vf31y\n\tvmaddaz.wxyz ACC,$vf29,$vf31z\n\tvmaddw.wxyz $vf26,$vf30,$vf31w\n\tsqc2 $vf26,48(%0)" : : "r"(d), "r"(m), "r"(n));
 }
 
+// Draws a trail of sprites along the trail's ring of past positions, fading
+// colour and scale along the trail and animating the frames.
 void func_001feb18(u8* a, Info* b, Offs* c) asm("func_001feb18");
 void func_001feb18(u8* a, Info* b, Offs* c)
 {

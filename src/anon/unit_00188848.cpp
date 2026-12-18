@@ -542,6 +542,9 @@ void YS__OBJ__texanm_set(W1645Obj*, u16) asm("YS__OBJ__texanm_set");
 void YS__STDOBJ__set_se(W1645Obj*, u16, u16, u16) asm("YS__STDOBJ__set_se");
 static inline u32 W1645_F588(W1645Obj* o) { return o->flags588 & 1; }
 static inline bool W1645_Flag588b0(W1645Obj* o) { return (u8)W1645_F588(o); }
+// Runs one animation range command (frame-range event) for an object: turns
+// collision and attack flags on or off, turns toward the target and starts
+// texture animations.
 void YS__ANMATR__CheckRangeCallback(W1645Cmd* cmd, W1645Ctx* ctx) asm("YS__ANMATR__CheckRangeCallback");
 void YS__ANMATR__CheckRangeCallback(W1645Cmd* cmd, W1645Ctx* ctx)
 {
@@ -671,6 +674,8 @@ static inline bool Busy2(u8* o) {
 }
 static inline bool ShouldTurn(u8* o) { bool r = 0; if (YS__OBJ__is_jump(o) || Busy2(o)) r = 1; return r; }
 static inline bool Ge(u8* o) { return ANM(o)->field_af0 >= ANM(o)->field_af4; }
+// Runs one animation event command `cmd` for an object: effects, footsteps and
+// footprints, sound, turning to the target, magic shots and similar.
 void func_00189740(Cmd* cmd, Ctx* ctx) asm("func_00189740");
 void func_00189740(Cmd* cmd, Ctx* ctx)
 {

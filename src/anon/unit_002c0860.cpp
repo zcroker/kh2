@@ -132,6 +132,8 @@ void func_002c0860(Menu* self) {
     func_001391c8(self, 30102, 201);
     func_0023f848(&lf);
 }
+// Constructor of the world map total info window: loads its layout and images
+// and sets up title and icons.
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) asm("dk__WM_TOTAL_INFO__WM_TOTAL_INFO");
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) {
     LayFile lf;

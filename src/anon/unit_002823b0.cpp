@@ -40,6 +40,8 @@ s32 func_00281480(s32, s32) asm("func_00281480");
 s32 func_002813b8(void) asm("func_002813b8");
 s32 func_00281420(void) asm("func_00281420");
 u16 func_002814b0(s32) asm("func_002814b0");
+// Fills the item info box with the equip data of the chosen item: how many
+// are equipped, the maximum and the stat numbers.
 /*TARGET 002823b0*/
 void Tz__ItemInfo__SetEquip(Self2823* self, s32 b, s32 r) asm("Tz__ItemInfo__SetEquip");
 void Tz__ItemInfo__SetEquip(Self2823* self, s32 b, s32 r) {

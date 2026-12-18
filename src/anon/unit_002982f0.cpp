@@ -87,6 +87,8 @@ extern List* D_0035f598 asm("D_0035f598");
 void msg_dup2(void*, void*) asm("_ZNK2YS7MESSAGE3dupEPc");
 extern s32 D_003747c0 asm("D_003747c0");
 extern s32 D_bc asm("D_003747bc");
+// Sets up the Journal photo album: builds the list of owned photos with their
+// names and places the cursor.
 void Tz__JmAlbum__Setup(void) asm("Tz__JmAlbum__Setup");
 void Tz__JmAlbum__Setup(void) {
     u8* par = jm_parent();
@@ -245,6 +247,8 @@ void func_00287da0(void) asm("func_00287da0");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
+// Per-frame control of the Journal photo album: moves the cursor and goes back
+// to the parent page.
 /*TARGET 00298410*/
 void Tz__JmAlbum__Control(void) asm("Tz__JmAlbum__Control");
 void Tz__JmAlbum__Control(void)
@@ -579,7 +583,7 @@ void Tz__JmAlbum__UpdateMess(void) {
     v = func_002983d8(D_0035f598[D_0035f5a0 + 2]);
     s->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->msg_id);
     DkSpriteMessage* spriteMessage = (DkSpriteMessage*)func_002891b8(jiminy_list_sel, 0);
-    spriteMessage->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->field_a);
+    spriteMessage->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->row_msg_id);
 }
 }  // namespace n00298e48
 

@@ -4,7 +4,7 @@
 extern "C" {
 // Layout/sprite object view (built by func_0028d980): fields touched in this unit.
 struct Lay268460 { u8 pad0[0x198]; s32 field_198; u8 pad19c[0x14]; s32 field_1b0; void* field_1b4; };
-struct Res268460 { u8 pad0[0x28]; s32 field_28; };
+struct Res268460 { u8 pad0[0x28]; s32 image_freeze; };
 extern s32 D_0035f010;
 extern s32 D_0035f0ec;
 extern s32 tz_menu_priority;
@@ -72,6 +72,8 @@ void func_00287cc0(s32);
 void func_0026a5a0(void);
 void func_0026a900(void);
 
+// Camp menu page setup (probably the equip/item list page): builds the list
+// objects, text and layouts.
 void func_00268460(void) {
     s32 id;
     s32 idx;
@@ -168,7 +170,7 @@ void func_00268460(void) {
     if (lt9) n = cnt;
     Res268460* t = (Res268460*)func_0023f1b0(D_0035f03c);
     s32 y = camp_menu_lay_unit_seq;
-    s32 b = func_00236ca8(t->field_28, y);
+    s32 b = func_00236ca8(t->image_freeze, y);
     func_0028bae0(D_0035f04c, id, a, b, func_002570f0(), cnt, n, base, 0);
     id = tz_menu_priority;
     u8* help = base + 0xb350;

@@ -92,6 +92,8 @@ Cam* kn__getCamera(s32) asm("kn__getCamera");
 V YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
 Node* YS__ENEMY__Each(Node*) asm("YS__ENEMY__Each");
 void YS__CROWDOBJ___OVR_exec(Obj*) asm("YS__CROWDOBJ___OVR_exec");
+// Per-frame target and camera update for an object (probably crowd enemies):
+// finds attacks and enemies near the player in front of the camera.
 void func_001c5580(Obj* o) asm("func_001c5580");
 void func_001c5580(Obj* o) {
     V v;

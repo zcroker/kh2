@@ -13,10 +13,10 @@
 struct JmAlbumEntry {
     u8 pad_0[8];
     u16 msg_id;   // 0x08 message id for the screen text
-    u16 field_a;   // 0x0a message id for the first list row
+    u16 row_msg_id;   // 0x0a message id for the first list row
 };
 typedef char check_JmAlbumEntry_field_8[(offsetof(JmAlbumEntry, msg_id) == 0x8) ? 1 : -1];
-typedef char check_JmAlbumEntry_field_a[(offsetof(JmAlbumEntry, field_a) == 0xa) ? 1 : -1];
+typedef char check_JmAlbumEntry_field_a[(offsetof(JmAlbumEntry, row_msg_id) == 0xa) ? 1 : -1];
 
 // Tz::JmNewInfo work (func_002a9d68).
 struct JmNewInfoWork {

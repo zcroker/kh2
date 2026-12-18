@@ -93,6 +93,8 @@ void sceVu0CopyMatrix(f32 (*out)[4], f32 (*in)[4]) asm("sceVu0CopyMatrix");
 void sceVu0UnitMatrix(f32 (*m)[4]) asm("sceVu0UnitMatrix");
 // sceVu0UnitMatrix
 u8* func_0021d048(u8* data, DrawParam206b* p, s32 x) asm("func_0021d048");
+// Draws the lamp particles in `list`: for each lamp works out flicker, decay
+// and animation frame, then its matrix and colour.
 /*TARGET 00206be8*/
 void draw_lamp(List206b* list) asm("draw_lamp");
 void draw_lamp(List206b* list) {

@@ -1342,6 +1342,8 @@ extern s32 D_003746b8 asm("D_003746b8");
 struct Sub208 { u8 pad[184]; s32 flags; };
 struct E408 { u8 pad[24]; Sub208 sub; u8 pad2[408 - 212]; };
 struct B408 { u8 pad[30360]; E408 e[64]; };
+// Sets up the Journal world select list: loads its file and fills one row per
+// world the player has visited.
 /*TARGET 002945e8*/
 void Tz__JmWorldSel__Setup(void) asm("Tz__JmWorldSel__Setup");
 void Tz__JmWorldSel__Setup(void)
@@ -1510,6 +1512,8 @@ s32 Tz__JmWorldSel__GetCur2Id(s32) asm("Tz__JmWorldSel__GetCur2Id");
 void jiminy_menu_info_set_field0(s32) asm("jiminy_menu_info_set_field0");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 s32 func_00287bc0() asm("func_00287bc0");
+// Per-frame control of the Journal world select list: moves the cursor, loads
+// the chosen world's data and goes back to the parent page.
 /*TARGET 00294b80*/
 void Tz__JmWorldSel__Control(void) asm("Tz__JmWorldSel__Control");
 void Tz__JmWorldSel__Control(void) {
@@ -2114,6 +2118,8 @@ void Tz__JmReport__CreateGra(s32) asm("Tz__JmReport__CreateGra");
 void jmreport_set_story_mess(void) asm("jmreport_set_story_mess");
 void Tz__JmReport__SetupSelMess(void) asm("Tz__JmReport__SetupSelMess");
 struct Cur { u8 pad[432]; s32 x1b0; };
+// Sets up the Journal report page: loads its file, sets the main frame text
+// and world name, and creates the list.
 /*TARGET 002958b0*/
 void Tz__JmReport__Setup(void) asm("Tz__JmReport__Setup");
 void Tz__JmReport__Setup(void) {

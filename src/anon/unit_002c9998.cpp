@@ -131,6 +131,8 @@ void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 static inline void Free(void* p) { Alloc* al = ((Holder*)dk_obj2d_heap)->al; al->vt[1](al, p); }
 
+// Deleting destructor of the gummi landing info window: frees its file buffer,
+// sprites, layout and image freeze, then the object.
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) asm("dk__WM_GLANDING_INFO__dtor_delete");
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) {
     *(void**)self = &dk_wm_glanding_info_vtable;

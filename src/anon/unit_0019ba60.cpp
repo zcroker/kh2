@@ -1030,6 +1030,9 @@ s32 func_0019d4a8(W1720Obj*) asm("func_0019d4a8");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_002c0688(W1720Owner*, W1720Rec*) asm("func_002c0688");
 void func_0015a6c8(W1720Rec*) asm("func_0015a6c8");
+// Per-frame lock-on check for an object: keeps, changes or releases the
+// locked target depending on input, range and whether the target can still be
+// locked.
 void YS__LOCKON__check_lockon(W1720Obj* self) asm("YS__LOCKON__check_lockon");
 void YS__LOCKON__check_lockon(W1720Obj* self) {
     W1720Flags* f = self->owner->xb38;

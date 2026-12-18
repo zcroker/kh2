@@ -77,6 +77,8 @@ extern W1695Mtx* D_0035de18 asm("D_0035de18");
 extern W1695Camera D_0035db20 asm("D_0035db20");
 extern u8 sa_event_channels[8][32] asm("sa_event_channels");
 static inline __attribute__((always_inline)) void W1695_Ctl(W1695Key* k, void* c, f32 t) { sa__EVENT__calcValue_objDefault(k, c, t); }
+// Moves the event (cutscene) camera each frame: works out eye, target, field
+// of view and roll from the event's camera keys and sets the camera.
 /*TARGET 00231500*/
 void sa__EVENT__camera_ctrl(void) asm("sa__EVENT__camera_ctrl");
 void sa__EVENT__camera_ctrl(void) {

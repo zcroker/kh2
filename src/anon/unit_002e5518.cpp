@@ -140,6 +140,9 @@ static inline u64* w3830_vtx(u64* o, u64 l, u64 q, u64 su, u64 tv, W3830QI* c, u
     return o + 6;
 }
 
+// Draws a cord (rope or cloth strip) object: works out quad normals and simple
+// lighting, projects the points to the screen, and writes the vertices into
+// packet `pk` with texture `tex0`.
 void Ti__Cord__draw(W3830Cloth* s, W3830Mtx* mtx, s32 pk, u64 tex0) {
     for (s32 i = 0; i < 21; i++)
         for (s32 j = 0; j < 41; j++)

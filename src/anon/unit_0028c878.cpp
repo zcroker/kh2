@@ -491,6 +491,8 @@ double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
 f32 hermite_key_interp(f32*, f32*, f32) asm("hermite_key_interp");
 void YI__SEQUENCE__Draw(Sub28d*) asm("YI__SEQUENCE__Draw");
+// Draws the glowing menu cursor: moves it smoothly (hermite curve) toward its
+// target position and draws its sequence.
 void Tz__LightCur__draw(Obj28d* o) asm("Tz__LightCur__draw");
 void Tz__LightCur__draw(Obj28d* o)
 {

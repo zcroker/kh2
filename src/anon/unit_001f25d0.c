@@ -81,6 +81,8 @@ s32 ppp_project_point_on_screen(V25d0*, I25d0*, f32*);
         "sqc2 $vf12,0(%0)\n" \
         ".set reorder\n" : : "r"(out), "r"(v), "r"(m), "r"(ofs), "r"(scl) : "memory")
 
+// Draws a distortion polygon strip for an effect: projects the vertices to the
+// screen, blends colour with fade and pulse values, and sends the packet by DMA.
 void drawDistShipoly(O25d0* self, P25d0* prm, C25d0* col, V25d0* verts)
 {
     V25d0 scale;

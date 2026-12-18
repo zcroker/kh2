@@ -87,6 +87,8 @@ static inline f32 vlength(V* v) {
     return r;
 }
 
+// Draws a particle trail (plain variant) along its ring of past positions:
+// builds each segment's quad with colour and width fading along the trail.
 void func_001f87f0(u8* o, Prm* p, Ctx* c) asm("func_001f87f0");
 void func_001f87f0(u8* o, Prm* p, Ctx* c)
 {

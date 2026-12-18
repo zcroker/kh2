@@ -242,6 +242,9 @@ struct Req {
     s32 w44;        /* 2c */
     V4 b;           /* 30 */
 };
+// Particle draw callback: transforms the particle points with VU0 matrix code
+// and writes them into the draw packet. Returns a status (probably the number
+// of points drawn).
 /*TARGET 002231b8*/
 s32 func_002231b8(Req* r) asm("func_002231b8");
 s32 func_002231b8(Req* r)
@@ -639,6 +642,8 @@ PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void shape_build_sprite_packet(u8*, PrtReq*) asm("shape_build_sprite_packet");
 void hw_regs_setup(void) asm("hw_regs_setup");
 void gs_resend_cached_ad_pairs(void) asm("gs_resend_cached_ad_pairs");
+// Draws the shape sprites of particle `idx` with colour `rgba`: picks the
+// animation frame and builds the sprite packets; `mode` picks the draw type.
 /*TARGET 00223af8*/
 void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) asm("megabirth_user_ctrl2_draw_shapes");
 void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {

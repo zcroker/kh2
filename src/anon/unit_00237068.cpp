@@ -592,6 +592,8 @@ struct Fade237ae8 {
 };
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 f32 sinf(f32 x) asm("sinf");
+// Steps a sprite fade each frame: waits, then moves the fade value in or out
+// over its duration (with a sine curve).
 /*TARGET 00237ae8*/
 void YI__SPRITE__Control(Fade237ae8* p) asm("YI__SPRITE__Control");
 void YI__SPRITE__Control(Fade237ae8* p)

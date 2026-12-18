@@ -548,11 +548,11 @@ void Tz__JmDiagram__SetCharaName(void) {
     }
     JmInfo3Entry* it = (JmInfo3Entry*)jmdiagram_info3_entry(((JmDiagramWork*)jm_diagram_work)->it[k].id);
     if (it->flags & 0x400) {
-        u32 m = YS__MESSAGE__Get(it->field_6);
+        u32 m = YS__MESSAGE__Get(it->name_msg);
         u32 m2 = YS__MESSAGE__Get(Tz__JmWorldSel__GetId2WorldName(((s8*)jm_diagram_work)[2], 1));
         message_format(m, (u8*)((JmDiagramWork*)jm_diagram_work)->name, 64, m2);
     } else {
-        func_002595e8((u8*)((JmDiagramWork*)jm_diagram_work)->name, YS__MESSAGE__Get(it->field_6));
+        func_002595e8((u8*)((JmDiagramWork*)jm_diagram_work)->name, YS__MESSAGE__Get(it->name_msg));
     }
     ((JmDiagramLayout*)jm_diagram_layout)->name_sprite.field_198 = (u32)((JmDiagramWork*)jm_diagram_work)->name;
 }

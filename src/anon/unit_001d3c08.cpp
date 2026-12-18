@@ -89,6 +89,9 @@ inline static u32 bit3c(u32 *b, u32 n)
 {
   return b[n >> 5] & (1 << (n & 31));
 }
+// Tells whether the limit command in record `p` can be used now: checks that
+// the needed party member is present and the item/ability conditions.
+// Returns non-zero when it is enabled.
 s32 YS__LIMIT_TABLE__is_enable(u8 *p) asm("YS__LIMIT_TABLE__is_enable");
 s32 YS__LIMIT_TABLE__is_enable(u8 *p)
 {

@@ -692,6 +692,8 @@ int func_002f2aa0(void*, s16, s16, s16, s16, s16, s16, s16) asm("func_002f2aa0")
 void func_003058a0(s32) asm("func_003058a0");
 int func_002f2d60(void*, u8*) asm("func_002f2d60");
 int func_002f25a0(s32, s32) asm("func_002f25a0");
+// Draws a full-screen sprite effect for `frame`: sets scissor, offsets and
+// alpha, draws the sprite, then frees it.
 void func_001faea8(Obj4ea8* o, s32 unused, s32 frame) asm("func_001faea8");
 void func_001faea8(Obj4ea8* o, s32 unused, s32 frame)
 {

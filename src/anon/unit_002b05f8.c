@@ -50,6 +50,8 @@ s32 func_002891e8(void*);
 void func_002765e8(s32, s32, s32);
 void func_00287da0(void);
 
+// Per-frame control of the puzzle tutorial in the Journal: waits for input and
+// goes back to the puzzle page.
 void Tz__JmPuzzle__CtrlTutorial(void) {
     s32 r = select_update_input(jiminy_list_sel);
     s32 st = func_00287cd0();

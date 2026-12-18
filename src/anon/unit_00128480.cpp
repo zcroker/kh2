@@ -501,6 +501,8 @@ f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 void fmatrix_to_euler_nearest(MotMtx*, MotVec*) asm("fmatrix_to_euler_nearest");
 void kn__MotionPrototype0__getTimeIndex(MotCtx*, f32, s32*, s32*) asm("kn__MotionPrototype0__getTimeIndex");
 f32 kn__MotionPrototype0__calcFcurveValue(MotCtx*, MotKey*, s32, s32, f32) asm("kn__MotionPrototype0__calcFcurveValue");
+// Evaluates one animation expression node `idx` (a small math tree: sin, cos,
+// pow, sqrt, curve lookup, joint values) and returns its value.
 /*TARGET 00129060*/
 f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) asm("kn__MotionPrototype0__evalExpression");
 f32 kn__MotionPrototype0__evalExpression(MotCtx* ctx, MotPose* pose, u16 idx) {
@@ -1026,6 +1028,9 @@ static inline bool motIsEndType(s32 t) {
     }
     return false;
 }
+// Works out every joint's pose for the current animation frame: translation,
+// rotation and scale per joint, expressions, constraints, IK chains and joint
+// limits, then local and world matrices. Writes the result into `pose`.
 /*TARGET 00129c38*/
 void kn_motion_prototype0_eval_joints(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) asm("kn_motion_prototype0_eval_joints");
 void kn_motion_prototype0_eval_joints(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) {
@@ -1630,6 +1635,9 @@ static inline bool motIsEndType(s32 t) {
     }
     return false;
 }
+// Second version of the joint evaluator: like the one above (expressions,
+// constraints, IK, limits, local/world matrices) but without the scale steps.
+// Writes the result into `pose`.
 /*TARGET 0012d728*/
 void kn_motion_prototype0_eval_joints_2(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) asm("kn_motion_prototype0_eval_joints_2");
 void kn_motion_prototype0_eval_joints_2(MotCtx* ctx, MotPose* pose, MotMtx* base, MotTarget* tgt, MotEnt* ents) {

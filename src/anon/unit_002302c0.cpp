@@ -55,6 +55,9 @@ struct Path {
 };
 void event_spline_eval_segment(Vec* out, f32 s, Path* p, s32 i) asm("event_spline_eval_segment");
 void calc_rot_y_toward(Vec* a, Vec* b, Rot* rot) asm("calc_rot_y_toward");
+// Gets the point at distance `t` along an event (cutscene) spline path: finds
+// the segment, writes the position to `out` and the facing angle to `rot`.
+// Returns a status (probably whether the end of the path was reached).
 /*TARGET 002302c0*/
 s32 event_spline_path_eval(f32 t, Path* p, Vec* out, Rot* rot) asm("event_spline_path_eval");
 s32 event_spline_path_eval(f32 t, Path* p, Vec* out, Rot* rot) {

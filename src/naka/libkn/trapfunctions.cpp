@@ -92,9 +92,9 @@ static inline bool test(u32 v, u32 m) { return (v & m) != 0; }
 // Script trap argument that refers to an object (OBJ() reads the pointer at +4).
 struct KnTrapRef {
     u32 field_0;   // 0x0
-    s32 field_4;   // 0x4
+    s32 obj;   // 0x4
 };
-YS_FRIEND_CHECK(KnTrapRef, field_4, 0x4);
+YS_FRIEND_CHECK(KnTrapRef, obj, 0x4);
 
 namespace kn {
 
@@ -168,7 +168,7 @@ namespace kn {
 
 void trap_stitch_effect_start(BD_VALUE* bd) {
     void* p = Friend_getPersonality(OBJ(bd));
-    bd[0].i = kn__Stitch__startEffect(p, bd[1].i, bd[2].p ? ((KnTrapRef*)bd[2].p)->field_4 : 0, bd[3].i, bd[4].i,
+    bd[0].i = kn__Stitch__startEffect(p, bd[1].i, bd[2].p ? ((KnTrapRef*)bd[2].p)->obj : 0, bd[3].i, bd[4].i,
                             bd[5].i != 0, bd[6].i, bd[7].i);
 }
 
@@ -235,7 +235,7 @@ static void trap_2f0bd0(BD_VALUE* bd) {
 }
 
 static void trap_2f0bf8(BD_VALUE* bd) {
-    bd[0].i = YS_FRIEND(OBJ(bd))->field_ae4 == ((KnTrapRef*)bd[1].p)->field_4;
+    bd[0].i = YS_FRIEND(OBJ(bd))->field_ae4 == ((KnTrapRef*)bd[1].p)->obj;
 }
 
 void tarp_friend_is_equiped_ability(BD_VALUE* bd) {
@@ -261,7 +261,7 @@ static void trap_2f0d00(BD_VALUE* bd) {
 }
 
 static void trap_2f0d20(BD_VALUE* bd) {
-    kn__Friend__setCommandItem(OBJ(bd), bd[1].i, ((KnTrapRef*)bd[2].p)->field_4, bd[3].i);
+    kn__Friend__setCommandItem(OBJ(bd), bd[1].i, ((KnTrapRef*)bd[2].p)->obj, bd[3].i);
 }
 
 static void trap_2f0d50(BD_VALUE* bd) {

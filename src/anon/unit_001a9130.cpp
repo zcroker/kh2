@@ -643,6 +643,9 @@ s32 YS__MESSAGE__get_short(u8*, s32) asm("YS__MESSAGE__get_short");
 s32 message_decode_char(u8*, s32) asm("message_decode_char");
 f32 YS__MESSAGE__STYLE__get_h_scale(Style1a9c20*) asm("YS__MESSAGE__STYLE__get_h_scale");
 s32 YS__MESSAGEDRAW__draw_letter(Win1a9c20*, Ctx1a9c20*, s32, u32, s32) asm("YS__MESSAGEDRAW__draw_letter");
+// Draws one line of message text starting at `p`: handles control codes,
+// font style, ruby text, icons and alignment. Returns the pointer to the next
+// line.
 u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p) asm("YS__MESSAGEDRAW__draw_line");
 u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p)
 {
@@ -1060,7 +1063,7 @@ namespace n001aa8a8 {
 u8 YS__FONT__make_packet_italic(u32, u32*, u32, u32, u32, u32, f32, f32) asm("YS__FONT__make_packet_italic");
 u8 font_packet_make_italic(u32* p, u32 a, u32 b, u32 c, u32 d) asm("font_packet_make_italic");
 u8 font_packet_make_italic(u32* p, u32 a, u32 b, u32 c, u32 d) {
-    return YS__FONT__make_packet_italic(p[0], p + 16, a, b, c, d, ((U1a9FontPacket*)p)->field_24, ((U1a9FontPacket*)p)->field_28);
+    return YS__FONT__make_packet_italic(p[0], p + 16, a, b, c, d, ((U1a9FontPacket*)p)->scale, ((U1a9FontPacket*)p)->aspect);
 }
 } // n001aa8a8
 
@@ -1073,7 +1076,7 @@ void font_packet_put_glyph(u8* p, u32 a1, u32 a2, u32 a3, u32 a4)
 {
     NoTail g;
     U1a9FontPacket* fp = (U1a9FontPacket*)p;
-    font_put_glyph(fp->font, fp->qwbuf, a1, a2, a3, a4, fp->field_38, fp->field_24, fp->field_28);
+    font_put_glyph(fp->font, fp->qwbuf, a1, a2, a3, a4, fp->slant, fp->scale, fp->aspect);
 }
 } // n001aa8f0
 

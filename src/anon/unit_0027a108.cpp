@@ -118,6 +118,8 @@ extern u16 D_00373e28[] asm("D_00373e28");
 extern u8 D_00373de0[] asm("D_00373de0");
 extern s32 D_00373dfc asm("D_00373dfc");
 extern s32 D_00373e00 asm("D_00373e00");
+// Refreshes the visible rows of the ability list: names, AP costs, on/off
+// state and greyed-out rows, plus the scroll bar.
 /*TARGET 0027a208*/
 void Tz__CmAbility__UpdateSelList(void) asm("Tz__CmAbility__UpdateSelList");
 void Tz__CmAbility__UpdateSelList(void) {

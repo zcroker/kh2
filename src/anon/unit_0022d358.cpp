@@ -425,6 +425,8 @@ inline static bool W1688_busy(void **o)
 {
   return (*((s32 *) (((u8 *) o) + 0x70))) != 3;
 }
+// Event command: opens a message window (balloon or tutorial window) for the
+// cutscene and makes the event wait until the message is closed.
 /*TARGET 0022d9b0*/
 void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task) asm("sa__EVENT__set_bin_seq_wait_message");
 void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
@@ -604,6 +606,8 @@ void eff_kill(void*) asm("_ZN3ryj6EFFECT4killEv");
 void eff_fadeout_kill(void*, f32) asm("_ZN3ryj6EFFECT12fadeout_killEf");
 s32 eff_is_alive(void*) asm("_ZN3ryj6EFFECT8is_aliveEv");
 s32 eff_is_active(void*) asm("_ZN3ryj6EFFECT9is_activeEv");
+// Event command: starts, stops or fades out an effect in the cutscene, linked
+// to an object, and keeps track of it in the event effect slots.
 /*TARGET 0022dd80*/
 void sa__EVENT__set_effect_seq(Cmd* c) asm("sa__EVENT__set_effect_seq");
 void sa__EVENT__set_effect_seq(Cmd* c) {

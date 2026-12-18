@@ -144,6 +144,9 @@ Cfg *config(void *) asm("_ZN2Ti6MGJump6configEv");
 void YS__OBJ___OVR_exec(P *) asm("YS__OBJ___OVR_exec");
 void YS__OBJ__start_pax(P *, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 f32 clamp_angle(f32) asm("clamp_angle");
+// Object update (probably a moving effect object): runs the base update, moves
+// the object along its direction with speed and a sine wobble, and starts its
+// effect.
 void func_002de028(P *o) asm("func_002de028");
 void func_002de028(P *o)
 {

@@ -1114,6 +1114,8 @@ inline static void W1630_setParent(W1630Sprite *obj, W1630Sprite *parent)
     }
   }
 }
+// Creates a counter window: its sprites, sequence animation, title and the
+// number fields, with `count` entries and an optional extra part.
 /*TARGET 0014fe00*/
 void dk__COUNTER__create(W1630Menu *self, u32 a1, u32 a2, s32 mode, s32 hasExtra, s32 count, u32 *p1, u32 *p2, u32 a8) asm("dk__COUNTER__create");
 void dk__COUNTER__create(W1630Menu *self, u32 a1, u32 a2, s32 mode, s32 hasExtra, s32 count, u32 *p1, u32 *p2, u32 a8)
@@ -1901,6 +1903,8 @@ s32 func_0014c9a0(void) asm("func_0014c9a0");
 void dk__Sprite__create(W1898Sprite*, u32, u32, void*, u32, u32) asm("dk__Sprite__create");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 extern u8 D_0034a580[] asm("D_0034a580");
+// Updates the on-screen timer window: turns the counter into minutes,
+// seconds and hundredths and updates its sprites; leaves when asked.
 /*TARGET 00151138*/
 void dk__TIMER__update(W1898Menu2* self) asm("dk__TIMER__update");
 void dk__TIMER__update(W1898Menu2* self) {
@@ -2696,7 +2700,7 @@ void levelup_info_create_message(u8* p, u32 a, u32 b, u32 c, u32 d) {
     u32 r = func_0013a7e8(1);
     func_00138d60(p, 9000, r, func_0013d7e0(), a, c, 14);
     ((DkSpriteExLayout*)p)->sprite.pos_y = d;
-    ((DkSpriteExLayout*)p)->field_1a8 = 14;
+    ((DkSpriteExLayout*)p)->font_size = 14;
     func_0023aa78(p + 24);
 }
 }  // namespace n00152508
@@ -2747,7 +2751,7 @@ void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) {
     char name[16];
     u8 obj[96];
     void* r = YS__MESSAGE__Sprintf(name, D_0036b248, ((DkSpriteExLayout*)a)->field_1bc);
-    YS__MESSAGEDRAW__MESSAGEDRAW(obj, 1, r, ((DkSpriteExLayout*)a)->field_1a8, 0);
+    YS__MESSAGEDRAW__MESSAGEDRAW(obj, 1, r, ((DkSpriteExLayout*)a)->font_size, 0);
     YS__MESSAGEDRAW__draw(obj, b, c, d);
 }
 }  // namespace n00152688
@@ -2789,7 +2793,7 @@ void levelup_info_draw_main_message(u32 spriteExLayout, u32 a1, u32 a2, u32 a3) 
     u32 s0 = a1;
     u32 s1 = a2;
 
-    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((DkSpriteExLayout*)spriteExLayout)->field_1b4, ((DkSpriteExLayout*)spriteExLayout)->field_1a8, 1);
+    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((DkSpriteExLayout*)spriteExLayout)->field_1b4, ((DkSpriteExLayout*)spriteExLayout)->font_size, 1);
     YS__MESSAGEDRAW__draw(buf, s0, s1, s2);
 }
 }  // namespace n001527b8

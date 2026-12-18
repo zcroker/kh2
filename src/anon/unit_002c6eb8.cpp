@@ -207,6 +207,8 @@ static inline void W1722SetParent(DkSprite* s, DkSprite* p) {
 }
 
 
+// Second copy of the landing info window constructor (probably the other
+// constructor variant): same setup of layout, images, title and numbers.
 void func_002c7108(W1722Menu* self, s32 kind) asm("func_002c7108");
 void func_002c7108(W1722Menu* self, s32 kind) {
     W1722LayFile lf;
@@ -407,6 +409,8 @@ static inline void W1722SetParent(DkSprite* s, DkSprite* p) {
 }
 
 
+// Constructor of the world map landing info window: loads its layout and
+// images and sets up title, icons and numbers for `kind`.
 void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) asm("dk__WM_LANDING_INFO__WM_LANDING_INFO");
 void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) {
     W1722LayFile lf;

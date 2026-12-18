@@ -60,6 +60,9 @@ f32 func_002f8870(f32);
 Node1c51d8* YS__SIZEBLOCK__alloc(u8*, s32, void*);
 void YS__CROWDEFFECT__CROWDEFFECT(Node1c51d8*, u8*, V1c51d8*, u8*);
 void func_001c6310(Node1c51d8*);
+// Spawns a group of crowd enemies at `pos` in `area`: picks free slots with a
+// random number, puts them on the ground and creates their effect. Returns
+// the new group.
 Grp1c51d8* YS__CROWD_M_EX760__Create(void* area, V1c51d8* pos)
 {
     Iter1c51d8 it;

@@ -1695,8 +1695,8 @@ void kn__Stitch__updateYawFromDir(u8* p) asm("kn__Stitch__updateYawFromDir");
 // double_compare
 void kn__Stitch__updateYawFromDir(u8* p) {
     KnStitchView* st = (KnStitchView*)p;
-    if (dpcmp(fptodp(st->field_660), 0.0) != 0 || dpcmp(fptodp(st->field_664), 0.0) != 0)
-        st->field_65c = func_002f8ad0(st->field_660, -st->field_664);
+    if (dpcmp(fptodp(st->dir_x), 0.0) != 0 || dpcmp(fptodp(st->dir_z), 0.0) != 0)
+        st->yaw = func_002f8ad0(st->dir_x, -st->dir_z);
 }
 }  // namespace n001168c0
 
@@ -1737,6 +1737,8 @@ void float_table_lookup_b(Obj1169e8* p, f32* px, f32* py) asm("float_table_looku
 void float_table_lookup_a(Obj1169e8* p, f32* px, f32* py) asm("float_table_lookup_a");
 f32 kn__Friend__getFRand(void) asm("kn__Friend__getFRand");
 u32 func_0010f648(s32 n) asm("func_0010f648");
+// Picks the next point Stitch moves to around the player, with some random
+// spread; `mode` picks the pattern.
 /*TARGET 001169e8*/
 void kn__Stitch__calc_move_target(Obj1169e8* p, s32 mode) asm("kn__Stitch__calc_move_target");
 void kn__Stitch__calc_move_target(Obj1169e8* p, s32 mode)
@@ -1980,6 +1982,9 @@ void kn__Stitch__stitch2world(E116Obj*, E116Mtx*, E116Vec*, E116Vec*, E116Vec*, 
 void kn__Stitch__player2world(E116Obj*, E116Mtx*, E116Vec*, E116Vec*, E116Vec*, u8) asm("kn__Stitch__player2world");
 f32 func_00194690(E116Model*) asm("func_00194690");
 void func_0018f028(s32) asm("func_0018f028");
+// Stitch's update before the main step each frame: checks his owner object,
+// updates his state flags and works out his world matrix from the bone he
+// follows.
 /*TARGET 00116db0*/
 void kn__Stitch__pre_exec(E116Obj* o) asm("kn__Stitch__pre_exec");
 void kn__Stitch__pre_exec(E116Obj* o)

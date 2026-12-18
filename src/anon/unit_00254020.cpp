@@ -278,6 +278,9 @@ void Tz__ChgWeapon__Exit(void) asm("Tz__ChgWeapon__Exit");
 void Tz__ChgMember__Exit(void) asm("Tz__ChgMember__Exit");
 void YS__PARTY__MenuOut(void) asm("YS__PARTY__MenuOut");
 void ExitPartyImpl_4020(void) asm("_ZN2Tz5CmTop13ExitPartyImplEz");
+// Closes the pause menu top page: frees the party info, item info, sprites,
+// munny display, scroll bar and every sub page (equip, party, status, custom,
+// abilities), and commits the "new" flags.
 /*TARGET 00254020*/
 void ExitPartyImpl_4020(void) asm("_ZN2Tz5CmTop13ExitPartyImplEz");
 void ExitPartyImpl_4020(void) {
@@ -712,7 +715,7 @@ void Tz__CmTop__Setup(void) {
     u32 seq = func_0023c4b8(GetLayout254(g_menuObj254), camp_menu_lay_unit_image);
     TzLayoutHead* lay = (TzLayoutHead*)GetLayout254(g_menuObj254);
     u32 id = camp_menu_lay_unit_seq;
-    u32 img = func_00236ca8((u32)lay->field_28, id);
+    u32 img = func_00236ca8((u32)lay->image_freeze, id);
     void* p = Alloc254(20);
     Tz__MunnyDraw__MunnyDraw(p, 31, 51, D_00372998);
     g_sel0_254 = p;
@@ -1281,6 +1284,8 @@ extern void* camp_menu_list_sel asm("camp_menu_list_sel");
 extern u8 D_0035f056 asm("D_0035f056");
 extern u8 D_0035f057 asm("D_0035f057");
 extern u8 D_0035ef60 asm("D_0035ef60");
+// Per-frame control of the pause menu top list: moves the cursor, opens the
+// chosen page and updates the party display.
 /*TARGET 00255900*/
 void Tz__CmTop__CtrlTop(void) asm("Tz__CmTop__CtrlTop");
 void Tz__CmTop__CtrlTop(void) {
@@ -1478,6 +1483,8 @@ static inline u8 isBusy(SelItem* it)
     if (func_0028acc8(sel) && !func_0028acb8(sel)) {                \
         if (!isBusy(func_002891b8(sel, 0))) func_0028aa40(sel);     \
     }
+// Draws the pause menu top page and whichever sub page is open, and runs the
+// menu's 2D objects.
 /*TARGET 00255df0*/
 void Tz__CmTop__Draw(void) asm("Tz__CmTop__Draw");
 void Tz__CmTop__Draw(void)

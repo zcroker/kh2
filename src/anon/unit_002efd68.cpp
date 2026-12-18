@@ -173,6 +173,8 @@ s32 check_halfwindow(W1634MotObj* o) {
     f32 t = (o->f272 + o->f276) * 0.5f;
     return t <= o->vel.w;
 }
+// Movement control for a flying party member: turns toward the move direction
+// within the turn limit and picks and starts the matching flying motion.
 void kn__ACTION_FRIEND_FLY__control(void* self, W1634MotObj* obj) {
     const s32* tbl;
     W1634Motion* mot;

@@ -95,6 +95,8 @@ void func_002c5380() asm("func_002c5380");
 void func_002fd188(void (*)()) asm("func_002fd188");
 static inline void vset(V2c3638& v, f32 a, f32 b, f32 c, f32 d) { v.x = a; v.y = b; v.z = c; v.w = d; }
 static inline s32 m2c3638_f1(u32 f) { return f & 1; }
+// World map landing menu: handles the cursor in the destination list, plays
+// sounds, updates the numbers and images for the chosen row.
 void dk__WM_LANDING__selectList(M2c3638* m) asm("dk__WM_LANDING__selectList");
 void dk__WM_LANDING__selectList(M2c3638* m)
 {

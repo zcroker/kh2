@@ -289,6 +289,8 @@ s32 jmpuzzle_any_obj_exists() asm("jmpuzzle_any_obj_exists");
 s32 Tz__JmPuzzle__UpdateCursor(s32) asm("Tz__JmPuzzle__UpdateCursor");
 s32 Tz__JmPuzzle__CheckComplete() asm("Tz__JmPuzzle__CheckComplete");
 extern JmPuzzleWork* jm_puzzle_work asm("jm_puzzle_work");
+// Per-frame control of the Journal puzzle board: reads the pad to move around
+// the board and goes back to the puzzle list when the player leaves.
 /*TARGET 002afe18*/
 void Tz__JmPuzzle__CtrlGame(void) asm("Tz__JmPuzzle__CtrlGame");
 void Tz__JmPuzzle__CtrlGame(void) {
@@ -427,6 +429,8 @@ extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32 jm_puzzle_cursor asm("jm_puzzle_cursor");
 struct Rec { u8 pad[40]; s16 a, b; };
 extern Rec* jm_puzzle_work asm("jm_puzzle_work");
+// Sets up the puzzle tutorial page in the Journal: creates the list and cover
+// and fills it with the tutorial text lines.
 /*TARGET 002b01d8*/
 void Tz__JmPuzzle__SetupTutorial(void) asm("Tz__JmPuzzle__SetupTutorial");
 void Tz__JmPuzzle__SetupTutorial(void) {

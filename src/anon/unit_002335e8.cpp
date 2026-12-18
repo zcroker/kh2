@@ -1206,6 +1206,8 @@ extern s32 yi_mcard_queue_tail asm("yi_mcard_queue_tail");
 extern s32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 extern McPoll D_01dae420 asm("D_01dae420");
 extern s32 D_01dae588[2] asm("D_01dae588");
+// Memory card state step (probably the main per-frame update of the card queue):
+// moves the current card request through its stages and stores the results.
 void func_00234a30(void) asm("func_00234a30");
 void func_00234a30(void) {
     if (yi_mcard_queue_head != yi_mcard_queue_tail) {

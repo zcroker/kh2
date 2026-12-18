@@ -39,6 +39,8 @@ void YI__MCARD__command_finish(void) asm("YI__MCARD__command_finish");
 s32 sceMcGetSlotMax(s32) asm("sceMcGetSlotMax");
 s32 sceMcSync(s32, s32, s32*) asm("sceMcSync");
 void sceMcGetInfo(s32, s32, s32*, s32*, s32*) asm("sceMcGetInfo");
+// Memory card request step for "get info": asks each slot for its card type,
+// free space and format, waits for the result and finishes the request.
 /*TARGET 00234f60*/
 void YI__MCARD__command_get_info(void) asm("YI__MCARD__command_get_info");
 void YI__MCARD__command_get_info(void) {

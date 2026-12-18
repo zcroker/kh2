@@ -187,6 +187,8 @@ W1610Rec *obj_type8_entry(s32) asm("obj_type8_entry");
 s32 Tz__JmQuest__GetQuestStat(W1610Rec *) asm("Tz__JmQuest__GetQuestStat");
 s32 Tz__JmNewInfo__isQuestNew(s32) asm("Tz__JmNewInfo__isQuestNew");
 s32 Tz__JmNewInfo__isQuestHist(s32) asm("Tz__JmNewInfo__isQuestHist");
+// Refreshes the Journal quest list: one row per quest with world name, title
+// (or "???" when unknown) and done state, plus the scroll bar.
 void Tz__JmQuest__UpdateList(void) asm("Tz__JmQuest__UpdateList");
 void Tz__JmQuest__UpdateList(void)
 {

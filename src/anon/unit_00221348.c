@@ -108,6 +108,9 @@ void func_002f3ef8(TV*, TV*, TV*);
 TNode* func_00221f98(u8*);
 void func_00221e28(TKey*);
 
+// Updates a branching thunder/beam effect each frame: ages and moves its
+// nodes, grows new branches up to the maximum count and length, adds jitter
+// and frees nodes that end.
 void KeThBP_Update(TObj* obj) {
     TM rm;
     TV d;

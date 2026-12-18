@@ -112,6 +112,8 @@ void func_00141c18(Obj*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(Obj*, s32, V*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
 s32 dk__OctCollFile__intersectLine(Obj*, Seg*, V*, u16*, s32) asm("dk__OctCollFile__intersectLine");
 void dk__OctCollFile__collisionSphere(Obj*, Ent*, Sphere*, u16, s32*, V, f32) asm("dk__OctCollFile__collisionSphere");
+// Checks a sphere against the map collision of the room: picks the nearby
+// polygons from the octree and tests them. Returns non-zero on a hit.
 s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) asm("dk__OctCollFile__collisionSphere_2");
 s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) {
     if (e->kind == 6) e->mode = 2;

@@ -265,7 +265,7 @@ u32 landing_nth_entry_name(u32 a, s32 n) {
     s32 i = 0;
     u8* v = 0;
     while ((v = landing_find_entry_by_kind(a, v)) != 0) {
-        if (i == n) return YS__MESSAGE__Get(((WmLandingEntryRec*)v)->field_4);
+        if (i == n) return YS__MESSAGE__Get(((WmLandingEntryRec*)v)->msg_id);
         i++;
     }
     return 0;
@@ -333,6 +333,8 @@ void Tz__ScrollBar__ctor(void*) asm("Tz__ScrollBar__ctor");
 void func_00190128(void*) asm("func_00190128");
 void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
+// Second copy of the landing menu constructor (probably the other constructor
+// variant); same setup as dk__WM_LANDING__WM_LANDING.
 void func_002c26f8(WmLanding* t) asm("func_002c26f8");
 void func_002c26f8(WmLanding* t)
 {
@@ -424,6 +426,8 @@ void Tz__ScrollBar__ctor(void*) asm("Tz__ScrollBar__ctor");
 void func_00190128(void*) asm("func_00190128");
 void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
+// Constructor of the world map landing menu: sets up its layout, image freeze,
+// list entries, scroll bar and the pad button map.
 void dk__WM_LANDING__WM_LANDING(WmLanding* t) asm("dk__WM_LANDING__WM_LANDING");
 void dk__WM_LANDING__WM_LANDING(WmLanding* t)
 {
@@ -513,6 +517,8 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF)(u8*);
 typedef void (*FreeFn)(u8*, u8*);
 static inline void vdtor(u8* p) { ((VF)(*(void***)p)[3])(p); }
+// Shared body of the landing menu destructor: stops the info window, then
+// destroys its sequences, scroll bar, images, layout and image freeze.
 static inline void body(WmLanding* t) __attribute__((always_inline));
 static inline void body(WmLanding* t)
 {

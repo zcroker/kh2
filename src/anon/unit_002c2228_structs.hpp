@@ -50,10 +50,10 @@ typedef char check_WmLandingImgView_size[(sizeof(WmLandingImgView) == 448) ? 1 :
 // Landing entry record returned by landing_find_entry_by_kind.
 struct WmLandingEntryRec {
     u8 pad0[4];
-    u16 field_4;        // 0x4 message id (YS__MESSAGE__Get)
+    u16 msg_id;        // 0x4 message id (YS__MESSAGE__Get)
     u16 episode_id;        // 0x6 episode content id
 };
-U2C2228_CHECK(WmLandingEntryRec, field_4, 0x4);
+U2C2228_CHECK(WmLandingEntryRec, msg_id, 0x4);
 U2C2228_CHECK(WmLandingEntryRec, episode_id, 0x6);
 // Key table at worldmap_key_table: a header and 16-byte entries searched with bsearch.
 struct WmKeyTable {

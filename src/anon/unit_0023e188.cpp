@@ -95,6 +95,8 @@ inline void Obj::fx()
         if (w220[15 - k]) ryj__EFFECT__set_color(w220[15 - k], col);
     }
 }
+// Draws the 4-slot model viewer used by the menus: sorts the active slots,
+// draws each model with its camera and matrix, and its effects.
 void func_0023e188(Mgr* m) asm("func_0023e188");
 void func_0023e188(Mgr* m)
 {

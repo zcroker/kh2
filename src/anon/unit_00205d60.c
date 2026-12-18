@@ -42,6 +42,8 @@ void func_002f4000(M205d60*);
 void func_002f3f40(V205d60*, V205d60*, f32);
 void hw_regs_setup(void);
 void gs_resend_cached_ad_pairs(void);
+// Draws the prize (orb) particles of an emitter: builds a scale matrix per
+// live entry, picks the animation frame and colour, and builds sprite packets.
 void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
 {
     M205d60 m[10];

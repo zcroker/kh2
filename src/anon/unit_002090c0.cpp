@@ -72,6 +72,8 @@ void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(ModelD*, PkD*, s32) asm("ppp_model_make_packet");
 void func_00208cb0(u8* base, ParD* d, CtxD* c) asm("func_00208cb0");
 static inline void ini(PkD* q, void* m) { q->f1c = 0; q->f38 = ppp_cur_pobj->f90; q->f3c = ppp_cur_pobj->f94; q->tex = D_01d9eac0; q->f0c = 0; q->flags = 32; q->mtx = m; q->pos = 0; q->f40 = 0; }
+// Updates and draws the model particles of an emitter: moves each live entry,
+// sets its matrix, colour and fade, and builds the model packet.
 void func_00208cb0(u8* base, ParD* d, CtxD* c)
 {
     EmD* e = (EmD*)(base + c->off[2] + 160);

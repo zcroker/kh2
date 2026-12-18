@@ -54,6 +54,8 @@ extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern u32 D_00374b90 asm("D_00374b90");
+// Builds the Journal treasure list for the current world: one row per treasure
+// with its name and found/not-found state.
 /*TARGET 002a3ba8*/
 void Tz__JmTreasure__CreateList(void) asm("Tz__JmTreasure__CreateList");
 void Tz__JmTreasure__CreateList(void)
@@ -409,6 +411,8 @@ s32 Tz__JmTreasure__GetCurXMax(s32) asm("Tz__JmTreasure__GetCurXMax");
 extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
 struct Pad2a { u8 p0[8]; u64 trig; u8 p1[8]; u64 rep; };
+// Moves the cursor on the Journal treasure grid from the pad input (with
+// repeat), scrolls rows and updates the world and "new" mark shown.
 /*TARGET 002a4620*/
 void Tz__JmTreasure__MoveCurcor(Pad2a* pad) asm("Tz__JmTreasure__MoveCurcor");
 void Tz__JmTreasure__MoveCurcor(Pad2a* pad) {

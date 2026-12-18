@@ -72,6 +72,8 @@ void func_00287da0() asm("func_00287da0");
 void Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Per-frame control of a Journal battle record page: waits for input and goes
+// back to the list.
 /*TARGET 002a5a90*/
 void Tz__JmBattle__CtrlInfo() asm("Tz__JmBattle__CtrlInfo");
 void Tz__JmBattle__CtrlInfo() {
@@ -851,6 +853,8 @@ extern char D_00374be0[] asm("D_00374be0");
 extern char D_00374be8[] asm("D_00374be8");
 
 static inline u8*& Tb() { return D_0035f5f4; }
+// Builds the Journal synthesis list: one row per recipe or material the player
+// can see, with colour for unlocked ones and the "new" marks.
 void Tz__JmSynthe__CreateList(void) asm("Tz__JmSynthe__CreateList");
 void Tz__JmSynthe__CreateList(void)
 {

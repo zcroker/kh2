@@ -28,7 +28,7 @@ struct DkSpriteExLayout {
     s32 field_19c;          // 0x19c
     s32 field_1a0;          // 0x1a0
     u32 flags;              // 0x1a4, low 24 bits; the top byte comes from the sequence
-    u32 field_1a8;          // 0x1a8
+    u32 font_size;          // 0x1a8
     u32 field_1ac;          // 0x1ac
     s32 field_1b0;          // 0x1b0
     u32 field_1b4;          // 0x1b4

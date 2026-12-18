@@ -190,9 +190,9 @@ V11a858 kn__ChickenLittle__calc_center(void) asm("kn__ChickenLittle__calc_center
 V11a858 kn__ChickenLittle__calc_center(void) {
     u8* c = kn__getCamera(1);
     V11a858 p = kn__Camera__getEyeFromMatrix(c);
-    f32 x = ((KnCameraView*)c)->field_18;
-    f32 y = ((KnCameraView*)c)->field_28;
-    f32 z = ((KnCameraView*)c)->field_38;
+    f32 x = ((KnCameraView*)c)->fwd_x;
+    f32 y = ((KnCameraView*)c)->fwd_y;
+    f32 z = ((KnCameraView*)c)->fwd_z;
     V11a858 d;
     d.x = x; d.y = y; d.z = z; d.w = 0.0f;
     V11a858 r = p + d * 300.0f;
@@ -365,6 +365,8 @@ static inline s32 W1650_next(void* obs, s32 prev) {
     return i;
 }
 static inline bool W1650_valid(W1650Tgt* t) { return W1650_is_exist(t) && t->a != 0; }
+// Chicken Little's lock-on update: collects the targets he can attack and
+// switches the locked target when the button is pressed.
 void kn__ChickenLittle__update_lockon(W1650Fps* self) asm("kn__ChickenLittle__update_lockon");
 void kn__ChickenLittle__update_lockon(W1650Fps* self) {
     bool fps = false;
@@ -456,8 +458,8 @@ void kn__ChickenLittle__exec_fps(s32 a) {
     kn__ChickenLittle__update_lockon(a);
     KnCameraView* p = (KnCameraView*)kn__getCamera(1);
     f32 v[4];
-    f32 x = p->field_18;
-    f32 z = p->field_38;
+    f32 x = p->fwd_x;
+    f32 z = p->fwd_z;
     v[0] = x;
     v[2] = z;
     v[3] = v[1] = 0.0f;

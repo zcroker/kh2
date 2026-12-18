@@ -177,6 +177,8 @@ void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 extern s8 D_01c62fa0 asm("D_01c62fa0");
 extern Mem D_01c62fa8 asm("D_01c62fa8") __attribute__((aligned(4)));
 extern s32 D_01c62f98 asm("D_01c62f98");
+// Runs a jump point (area exit): moves to the target area, opens the world map
+// or the camp menu, and resets party members and magic as needed.
 void YS__JUMPER__exec(Cmd* o, u32 a1) asm("YS__JUMPER__exec");
 void YS__JUMPER__exec(Cmd* o, u32 a1) {
     Sel s;

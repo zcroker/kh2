@@ -71,12 +71,12 @@ U1D4F40_CHECK(U1d4f40SingletonSe, req_se, 0x8);
 // Global parameter block at ys_pref_player (anti form).
 struct U1d4f40Params {
     u8 pad_0x0[0x90];
-    s32 field_90;             // 0x90 subtracted from the anti form entry (normal form change)
+    s32 anti_drop_anti;             // 0x90 subtracted from the anti form entry (normal form change)
     u8 pad_0x94[0xa4 - 0x94];
-    s32 field_a4;             // 0xa4 subtracted from the anti form entry (final form / form 5)
+    s32 anti_drop_final;             // 0xa4 subtracted from the anti form entry (final form / form 5)
 };
-U1D4F40_CHECK(U1d4f40Params, field_90, 0x90);
-U1D4F40_CHECK(U1d4f40Params, field_a4, 0xa4);
+U1D4F40_CHECK(U1d4f40Params, anti_drop_anti, 0x90);
+U1D4F40_CHECK(U1d4f40Params, anti_drop_final, 0xa4);
 
 // Second argument of YS__FORM_LEVEL__CheckBrave: holds a link whose 0x8 word is an object.
 struct U1d4f40Link {

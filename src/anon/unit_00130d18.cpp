@@ -155,6 +155,9 @@ struct Self { u32 x0; Hdr* h; };
 static Pick D_003b8a10[32];  // .bss@003b8a10 (file static, 128 bytes)
 s32 kn__Model__getParentSkipFlagged(Skel*, s32) asm("kn__Model__getParentSkipFlagged");
 
+// Builds the joint records for a motion from the model skeleton: allocates
+// them, links each joint to its parent and stores the inverse rest matrices.
+// Returns the new record block.
 Out* func_00130ea0(Self* self, Arg* a, Alloc* al) asm("func_00130ea0");
 Out* func_00130ea0(Self* self, Arg* a, Alloc* al) {
     Pick t;

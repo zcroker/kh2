@@ -431,6 +431,8 @@ void slot_clear(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void menu_reset(void*) asm("_ZN2YS12COMMAND_MENU12reset_cursorEv");
 extern u8 ys_player_command_vtable[] asm("ys_player_command_vtable");
+// Constructor of Sora's command menu logic: clears the command slots, menus,
+// overrides and reaction commands for player object `p`.
 void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p) asm("YS__PLAYER_COMMAND__PLAYER_COMMAND");
 void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p) {
     u8* m;
@@ -512,6 +514,8 @@ void slot_clear(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void menu_reset(void*) asm("_ZN2YS12COMMAND_MENU12reset_cursorEv");
 extern u8 ys_player_command_vtable[] asm("ys_player_command_vtable");
+// Second copy of the player command menu constructor (probably the other
+// constructor variant): clears the command slots, menus and overrides.
 void func_001bd128(u8* p) asm("func_001bd128");
 void func_001bd128(u8* p) {
     u8* m;

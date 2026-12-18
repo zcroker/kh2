@@ -969,6 +969,8 @@ extern s32 D_0032ba14_i asm("menu_allocator");
 static inline void* Al(u32 n) { s32 a = D_0032ba14_i; return (*(AF*)*(s32*)a)(a, n, __builtin_return_address(0)); }
 extern s32 heft_help_msg asm("heft_help_msg");
 extern s8 D_0035ed0c asm("D_0035ed0c");
+// Opens the HEFT screen: allocates its list, help message, sprites and texts,
+// sets the cursor priority and starts the screen's own thread.
 /*TARGET 00243298*/
 void Tz__HEFT__Init(void) asm("Tz__HEFT__Init");
 void Tz__HEFT__Init(void) {
@@ -3045,6 +3047,8 @@ u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa38(void*) asm("func_0023aa38");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
+// Builds the info text rows for the HECO screen's selection list (probably the
+// Olympus cups list).
 /*TARGET 00246ab8*/
 void Tz__HECO__CleateSelInfo(void) asm("Tz__HECO__CleateSelInfo");
 void Tz__HECO__CleateSelInfo(void) {

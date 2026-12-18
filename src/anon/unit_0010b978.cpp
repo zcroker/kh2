@@ -83,6 +83,8 @@ static inline void* Tab10b978(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
 #define NEW10b978(sz, fn) { void* c = func_001050d8__10b978(sz); fn##__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; }
 #define NEW10b978(sz, fn) { void* c = func_001050d8__10b978(sz); fn##__10b978(c, p, Tab10b978(p->kind)); p->ctl = c; }
 static inline void CtorM10b978(u8* m) { func_00190128__10b978(m + 8); func_0017bf40__10b978(m); }
+// Second copy of the party member constructor (probably the other constructor
+// variant); same setup as kn__Friend__Friend.
 /*TARGET 0010b978*/
 void kn__Friend__Friend_2(Pl10b978* p) asm("kn__Friend__Friend_2");
 void kn__Friend__Friend_2(Pl10b978* p)
@@ -216,6 +218,9 @@ CTL10c078(kn__Pin__Pin_2) CTL10c078(kn__Jack__Jack_2)
 static inline void* Tab10c078(s32 k) { return (u8*)D_00341800 + D_00341800[k]; }
 #define NEW10c078(sz, fn) { void* c = func_001050d8__10c078(sz); fn##__10c078(c, p, Tab10c078(p->kind)); p->ctl = c; }
 static inline void CtorM10c078(u8* m) { func_00190128__10c078(m + 8); func_0017bf40__10c078(m); }
+// Constructor of a party member (kn::Friend) from player data `p`: sets up the
+// base object, action history and model, and creates the world-specific
+// helper object (Stitch, Genie, Peter Pan and the rest).
 /*TARGET 0010c078*/
 void kn__Friend__Friend(Pl10c078* p) asm("kn__Friend__Friend");
 void kn__Friend__Friend(Pl10c078* p)

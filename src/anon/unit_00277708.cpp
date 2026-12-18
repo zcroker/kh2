@@ -309,6 +309,8 @@ void func_00287cc0(s32) asm("func_00287cc0");
 static inline __attribute__((always_inline)) void W1713InitIcon(void* p, s32 id, s32 color, s32 w, s32 h, s32 tex) {
     func_0028d8c0(p, id, w, h, tex, color, -1, 0);
 }
+// Sets up the ability list on the Abilities page: fills the slots with the
+// member's abilities, icons, labels and AP costs.
 /*TARGET 00277d20*/
 void Tz__CmAbility__SetupSel(void) asm("Tz__CmAbility__SetupSel");
 void Tz__CmAbility__SetupSel(void) {

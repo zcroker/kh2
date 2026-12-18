@@ -30,6 +30,8 @@ void ppp_assert_fail(char*, char*, s32);
 void sceVu0CopyVector(V203408*, V203408*);
 s32 puts(char*);
 void ryj_shipoly_bone_build(Set203408*, Ent203408*, St203408*);
+// Records the latest bone positions into the trail's history buffer
+// (allocating it on first use) and rebuilds the trail strip. Returns a status.
 s32 ryj_shipoly_bone_update_samples(u8* base, Ent203408* e, Ctx203408* c)
 {
     St203408* st = (St203408*)(base + c->off[1] + 160);

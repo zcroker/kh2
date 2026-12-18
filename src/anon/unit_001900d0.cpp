@@ -484,7 +484,7 @@ void YS__TARGET__search_by_kind(u8* self, u32 kind, u8* obj, u32 a3) {
     case 6: {
         u8* t = ((YsPartyObj*)obj)->field_130;
         if (t) {
-            YS__TARGET__search_auto_lockon(self, obj, ((YsObjParam130*)t)->field_5c * w920_lockon(self));
+            YS__TARGET__search_auto_lockon(self, obj, ((YsObjParam130*)t)->auto_lockon_range * w920_lockon(self));
         }
         break;
     }

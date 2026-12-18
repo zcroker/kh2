@@ -1551,6 +1551,8 @@ static inline __attribute__((always_inline)) void W1628_ctor436(u8* e)
     ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
     ((DkSpriteMessage*)e)->text = 0; ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable;
 }
+// Constructor of the Journal character page object: builds its sub-objects and
+// sets the vtable.
 /*TARGET 00322e58*/
 void Tz__JmDic__Init(u8* t) asm("Tz__JmDic__Init");
 void Tz__JmDic__Init(u8* t)

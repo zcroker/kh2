@@ -1089,7 +1089,7 @@ void YS__PIERROT___OVR_exec_damage(Chr11* p, Hit11* h)
         if (U1B_OBJ(b)->flags_7f8 & 4) return;
         if (((s32 (*)(Chr11*))p->vt[24])(p)) return;
         U1B_OBJ(b)->field_ae8 = *h->def;
-        YS__PIERROT__set_attacker(p, ((YsU1bSrc*)h->src)->field_8);
+        YS__PIERROT__set_attacker(p, ((YsU1bSrc*)h->src)->attacker);
         YS__BTLOBJ__add_damage(p, h);
         if (!(U1B_OBJ(b)->flags_7f8 & 4) || !(U1B_OBJ(b)->flags_588 & 0x800)) YS__PATTERN__Convert((U1B_OBJ(b)->mask_abc[0] | m->set) & ~m->off, h, p);
         if (U1B_OBJ(b)->vm) {
@@ -1149,7 +1149,7 @@ u32 YS__ATTACKPARAM__get_reflect_act(D40*) asm("YS__ATTACKPARAM__get_reflect_act
 void act_push(u8*, u32) asm("_ZN2YS3ACT4pushEPc");
 void func_001b3f88(u8* self, O** po, u8** pk) asm("func_001b3f88");
 void func_001b3f88(u8* self, O** po, u8** pk) {
-    w3cb0(self, ((YsU1bSrc*)*pk)->field_8);
+    w3cb0(self, ((YsU1bSrc*)*pk)->attacker);
     if (U1B_OBJ(self)->vm) {
         YS__ACT__reflect(U1B_OBJ(self)->act_bytes, *po, *pk);
         u32 args[2];

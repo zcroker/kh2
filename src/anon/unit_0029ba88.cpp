@@ -348,6 +348,8 @@ s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
 extern void *jiminy_list_sel asm("jiminy_list_sel");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
+// Per-frame control of the Journal character page: builds the character list,
+// handles moving between characters, zoom and leaving back to the parent page.
 /*TARGET 0029c098*/
 void Tz__JmDic__CtrlCharaInfo(void) asm("Tz__JmDic__CtrlCharaInfo");
 void Tz__JmDic__CtrlCharaInfo(void)

@@ -101,6 +101,8 @@ s32 sceDmaGetChan(s32) asm("sceDmaGetChan");
 void sceDmaSend(s32, void*) asm("sceDmaSend");
 extern u64 D_0035e3c0[6] asm("D_0035e3c0");
 extern u64 D_0035e3f0[10] asm("D_0035e3f0");
+// Builds and sends the GS packet for a 2D sprite: UVs, scale, rotation, clamp
+// and colour (with alpha), from the sprite object.
 void func_00237d38(W1699Obj* obj) asm("func_00237d38");
 void func_00237d38(W1699Obj* obj)
 {
@@ -518,6 +520,9 @@ void gif_packet_close(W1700Pkt*) asm("gif_packet_close");
 void cache_buff_handle_release(W1700Pkt*) asm("cache_buff_handle_release");
 u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
+// Draws a 2D sprite made of several cells at (x, y) with origin (ox, oy):
+// applies the sprite's 2x2 matrix, colour mode and alpha, and writes a GS
+// packet.
 /*TARGET 00238c90*/
 void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) asm("YI__SPRITE___Draw2");
 void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) {

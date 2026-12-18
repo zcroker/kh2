@@ -120,6 +120,8 @@ extern "C" u8 D_00371d60[];
 extern "C" u8 D_00371d68[];
 extern "C" u8 D_00371d70[];
 extern "C" u8 D_00371d78[];
+// Sets up the MUMI world pause screen: creates its layout and fills its list
+// with the entries that can be chosen and "new" marks.
 /*TARGET 00248060*/
 void Tz__MUMI__Setup(void) asm("Tz__MUMI__Setup");
 void Tz__MUMI__Setup(void) {
@@ -835,6 +837,8 @@ void PauseThread_243(void*) asm("_ZN2Tz4TRTE11PauseThreadEP4TASK");
 typedef void* (*AF)(s32, u32, void*);
 extern s32 D_0032ba14_i asm("menu_allocator");
 static inline void* Al(u32 n) { s32 a = D_0032ba14_i; return (*(AF*)*(s32*)a)(a, n, __builtin_return_address(0)); }
+// Opens the TRTE world pause screen: allocates its list and help message
+// objects, sets the cursor priority and starts the screen's own thread.
 /*TARGET 00243298*/
 void func_00249508(void) asm("func_00249508");
 void func_00249508(void) {
@@ -1065,6 +1069,8 @@ static inline u8* NewLayout(void) {
     return o;
 }
 static inline Ent36* GetEnt(s32 i) { return D_0035eda0 = entry36_by_index(i); }
+// Sets up the TRTE world pause screen: creates its layout and fills its list
+// with the entries and "new" marks.
 /*TARGET 002499b8*/
 void Tz__TRTE__Setup(void) asm("Tz__TRTE__Setup");
 void Tz__TRTE__Setup(void) {

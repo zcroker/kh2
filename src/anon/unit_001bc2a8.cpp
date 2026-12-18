@@ -63,6 +63,9 @@ s32 YS__PLAYER_COMMAND__mask_ab0_test(s32, u8) asm("YS__PLAYER_COMMAND__mask_ab0
 s32 func_001c8ab0(void) asm("func_001c8ab0");
 s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 s32 YS__SACRIFICE__can_end_all(void) asm("YS__SACRIFICE__can_end_all");
+// Tells whether battle command `cmd` can be used by `obj` right now (Drive,
+// limits, summons, MP, mission locks and similar). Returns the command's
+// status (usable, greyed out or hidden).
 s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) asm("YS__COMMAND_SLOT__GetStatus");
 s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) {
     s32 r = 0;

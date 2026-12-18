@@ -225,7 +225,7 @@ void menu__Motion__update(Seq2ee8a8* s, f32 dt) {
 
 void seq_2ef148(u8* ev, u8* user) {
     if (ev[4] == 23)
-        menu__ObjWidget__setTexanm(user, ((AnmatrRangeEv*)ev)->field_6);
+        menu__ObjWidget__setTexanm(user, ((AnmatrRangeEv*)ev)->texanm_id);
 }
 
 s32 seq_2ef1b8(u8* ev);

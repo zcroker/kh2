@@ -76,16 +76,16 @@ U1A9_CHECK(U1a9Font, glyph_pkt_size, 0x18);
 struct U1a9FontPacket {
     u32 font;                // 0x00 U1a9Font
     u8 pad_0x04[0x20];
-    f32 field_24;            // 0x24
-    f32 field_28;            // 0x28
+    f32 scale;            // 0x24
+    f32 aspect;            // 0x28
     u8 pad_0x2c[0xc];
-    u32 field_38;            // 0x38
+    u32 slant;            // 0x38
     u8 pad_0x3c[0x4];
     u8 qwbuf[0x10];          // 0x40
 };
-U1A9_CHECK(U1a9FontPacket, field_24, 0x24);
-U1A9_CHECK(U1a9FontPacket, field_28, 0x28);
-U1A9_CHECK(U1a9FontPacket, field_38, 0x38);
+U1A9_CHECK(U1a9FontPacket, scale, 0x24);
+U1A9_CHECK(U1a9FontPacket, aspect, 0x28);
+U1A9_CHECK(U1a9FontPacket, slant, 0x38);
 U1A9_CHECK(U1a9FontPacket, qwbuf, 0x40);
 
 // 24-byte block of YS::MESSAGEDRAW at 0x24 (copied whole for message_measure_text).

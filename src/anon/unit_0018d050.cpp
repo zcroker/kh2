@@ -70,7 +70,7 @@ void YS__ATTACK__ctor_base(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s
     } else if (o->info->flags_12 & 8) {
         o->effect_list = (u32*)(o->attacker->field_23c + 128);
     }
-    o->combo_group = o->info->field_2c ? o->info->field_2c : (a6 >= 0 ? a6 : func_001c0090());
+    o->combo_group = o->info->combo_group ? o->info->combo_group : (a6 >= 0 ? a6 : func_001c0090());
     if (o->owner) o->owner->ref_count++;
     if (o->field_10) o->field_10->ref_count++;
     if (D_list.tail == 0) {
@@ -129,7 +129,7 @@ void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s3
     } else if (o->info->flags_12 & 8) {
         o->effect_list = (u32*)(o->attacker->field_23c + 128);
     }
-    o->combo_group = o->info->field_2c ? o->info->field_2c : (a6 >= 0 ? a6 : func_001c0090());
+    o->combo_group = o->info->combo_group ? o->info->combo_group : (a6 >= 0 ? a6 : func_001c0090());
     if (o->owner) o->owner->ref_count++;
     if (o->field_10) o->field_10->ref_count++;
     if (D_list.tail == 0) {

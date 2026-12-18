@@ -220,6 +220,9 @@ void* kn__Stitch__startEffect(Who1185b0*, s32, Model1185b0*, s32, s32, s32, s32,
 void entry64_set_bit10(Who1185b0*, void*) asm("entry64_set_bit10");
 void kn__Stitch__ukulele_strike(Who1185b0*, s32) asm("kn__Stitch__ukulele_strike");
 
+// Scores one action choice for Stitch: checks HP and enemies, works out where
+// to move and his facing, and writes the score. Returns whether the action can
+// be used (probably).
 s32 func_001185b0(Who1185b0* w, void* e, Tgt1185b0* t, s32* score, u8 check) asm("func_001185b0");
 s32 func_001185b0(Who1185b0* w, void* e, Tgt1185b0* t, s32* score, u8 check)
 {

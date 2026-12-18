@@ -812,6 +812,7 @@ inline static void vdtor(void *e)
 {
   (*((DtorFn *) ((*((u8 **) e)) + 12)))(e);
 }
+// Closes the Party page: destroys its 2D objects and layouts.
 /*TARGET 0026bab8*/
 void Tz__CmParty__Exit(void) asm("Tz__CmParty__Exit");
 void Tz__CmParty__Exit(void)
@@ -963,6 +964,8 @@ void Tz__CmParty__SetupPartyObj(void) asm("Tz__CmParty__SetupPartyObj");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void cmparty_setup_second_select(void) asm("cmparty_setup_second_select");
 void cmparty_update_help_mess(void) asm("cmparty_update_help_mess");
+// Sets up the Party page: starts loading member models, creates the member
+// list with names and sets its offsets.
 /*TARGET 0026bc10*/
 void Tz__CmParty__Setup(void) asm("Tz__CmParty__Setup");
 void Tz__CmParty__Setup(void)

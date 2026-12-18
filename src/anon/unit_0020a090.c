@@ -27,6 +27,8 @@ typedef struct { u8 pad0[20]; ShapeEnt20a090* shapes; } Res20a090;
 extern Res20a090* D_01d9e6e4_20a090 asm("ppp_data_header"); /* same global as ppp_data_header, typed for this function */
 s8 megabirth_filter_rand_spread_s8(u8);
 f32 vu0_rand01_c(void);
+// Sets up one new strip particle at `pos`: copies its kind, life, texture and
+// colour from the source settings with random spread.
 void birth(Src20a090* s, Dst20a090* d, f32* pos)
 {
     d->col[0] = megabirth_filter_rand_spread_s8(s->col[0]);

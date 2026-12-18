@@ -84,6 +84,6 @@ U265580_CHECK(YsFormLevelEntry, exp, 0x4);
 // Layout object returned by func_0023f1b0. Only the field used here.
 struct TzLayoutHead {
     u8 pad_0x0[0x28];
-    s32 field_28;           // 0x28
+    s32 image_freeze;           // 0x28
 };
-U265580_CHECK(TzLayoutHead, field_28, 0x28);
+U265580_CHECK(TzLayoutHead, image_freeze, 0x28);

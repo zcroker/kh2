@@ -2098,6 +2098,9 @@ extern u128 D_01da8bb0[] asm("D_01da8bb0");
 extern u128 D_01da8c40[] asm("D_01da8c40");
 extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 extern u8 D_01dac550[] asm("D_01dac550");
+// Builds the GIF packet for a model (`mdl`) from its command list: texture and
+// CLUT setup, fog, vertex positions, normals and colours.
+// Returns the packet size or end (probably the next free quadword).
 /*TARGET 00215f28*/
 u32 func_00215f28(MdlHdr* mdl, u128* param) asm("func_00215f28");
 u32 func_00215f28(MdlHdr* mdl, u128* param)
@@ -4025,6 +4028,9 @@ extern u128 D_01da8c40[] asm("D_01da8c40");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 void func_00224600(void*, void*, void*) asm("func_00224600");
 #define QCOPY(d, s) asm volatile("lq $2,0(%1)\n\tsq $2,0(%0)" : : "r"(d), "r"(s) : "$2", "memory")
+// Turns one model's draw commands into GIF/VIF packet data: vertex positions,
+// normals, colours and the alpha settings, with the model's matrices.
+// Returns the packet size or end (probably the next free quadword).
 /*TARGET 00217d80*/
 u32 func_00217d80(Mdl* m_, u128* src) asm("func_00217d80");
 u32 func_00217d80(Mdl* m_, u128* src) {

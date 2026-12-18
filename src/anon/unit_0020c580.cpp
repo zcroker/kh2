@@ -248,6 +248,8 @@ s32 megabirth_model_filter_can_emit(Grp20c9d0*, Par20c9d0*) asm("megabirth_model
 void megabirth_model_filter_nop(Obj20c9d0*, Par20c9d0*, Grp20c9d0*) asm("megabirth_model_filter_nop");
 f32 megabirth_model_filter_set_matrix(Obj20c9d0*, f32*, Par20c9d0*, Grp20c9d0*, Elem20c9d0*) asm("megabirth_model_filter_set_matrix");
 s32 ppp_model_make_packet(u16*, Param20c9d0*, s32) asm("ppp_model_make_packet");
+// Draws the model particles of an emitter: for each live entry sets its matrix,
+// colour and fade by distance, and builds the model packet.
 /*TARGET 0020c9d0*/
 void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg) asm("pppRyjDrawMegaBirthModelFilter");
 void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg)
@@ -418,7 +420,7 @@ void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* pppMbUserCtrlIn) {
     if (*(s32*)&D_00354680 != 0) {
         PppMbUserCtrlIn* t5 = (PppMbUserCtrlIn*)pppMbUserCtrlIn;
         if (*(s32*)&D_00354684 > 0) {
-            megabirth_user_ctrl_draw_shapes(t5->field_4, (u32)((PppMbUserCtrlIn*)pppMbUserCtrlIn)->field_8, ((PppMbUserCtrlIn*)pppMbUserCtrlIn)->field_10, t5->field_11);
+            megabirth_user_ctrl_draw_shapes(t5->shape_idx, (u32)((PppMbUserCtrlIn*)pppMbUserCtrlIn)->rgba, ((PppMbUserCtrlIn*)pppMbUserCtrlIn)->mode, t5->field_11);
         }
     }
 }
@@ -445,13 +447,13 @@ void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 pppMbUserCtrl2InArg) {
     PppMbUserCtrl2In* pppMbUserCtrl2In = (PppMbUserCtrl2In*)pppMbUserCtrl2InArg;
     if (*(s32*)&D_00354688 != 0) {
         if (*(s32*)&D_0035468c > 0) {
-            u32 a2 = pppMbUserCtrl2In->field_18;
+            u32 a2 = pppMbUserCtrl2In->mode;
             u32 a3 = pppMbUserCtrl2In->field_19;
-            megabirth_user_ctrl2_draw_models(pppMbUserCtrl2In->field_10, (u32)pppMbUserCtrl2In->field_14, a2, a3);
+            megabirth_user_ctrl2_draw_models(pppMbUserCtrl2In->model_idx, (u32)pppMbUserCtrl2In->model_rgba, a2, a3);
 
-            a2 = pppMbUserCtrl2In->field_18;
+            a2 = pppMbUserCtrl2In->mode;
             a3 = pppMbUserCtrl2In->field_19;
-            megabirth_user_ctrl2_draw_shapes(pppMbUserCtrl2In->field_4, (u32)pppMbUserCtrl2In->field_8, a2, a3);
+            megabirth_user_ctrl2_draw_shapes(pppMbUserCtrl2In->shape_idx, (u32)pppMbUserCtrl2In->shape_rgba, a2, a3);
         }
     }
 }
@@ -480,7 +482,7 @@ void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) asm("pppRyjDrawMegaBirthUserCtrl
 
 void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) {
     if (D_00354688 && D_0035468c > 0)
-        megabirth_user_ctrl3_draw_shapes(((PppMbUserCtrl3In*)e)->field_4, ((PppMbUserCtrl3In*)e)->field_8, ((PppMbUserCtrl3In*)e)->field_1c, ((PppMbUserCtrl3In*)e)->field_1d, ((PppMbUserCtrl3In*)e)->field_c, ((PppMbUserCtrl3In*)e)->field_10, ((PppMbUserCtrl3In*)e)->field_14);
+        megabirth_user_ctrl3_draw_shapes(((PppMbUserCtrl3In*)e)->shape_idx, ((PppMbUserCtrl3In*)e)->rgba, ((PppMbUserCtrl3In*)e)->mode, ((PppMbUserCtrl3In*)e)->field_1d, ((PppMbUserCtrl3In*)e)->scale, ((PppMbUserCtrl3In*)e)->len, ((PppMbUserCtrl3In*)e)->count);
 }
 }  // namespace n0020cf60
 

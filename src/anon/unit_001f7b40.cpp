@@ -53,6 +53,8 @@ extern "C" s32 D_00352be4, D_00352be8, D_00352bec, D_00352bf0, D_00352bf8, D_003
 extern u64 D_00352c18 asm("D_00352c18");
 void sceVu0ScaleVector(V1f7b40*, V1f7b40*, f32) asm("sceVu0ScaleVector");
 void op_shape_draw(Req1f7b40*) asm("op_shape_draw");
+// Particle program: draws the model shape sets of an effect with the given
+// scale and flags.
 /*TARGET 001f7b40*/
 void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c) asm("pppKeMdlDttDraw");
 void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)

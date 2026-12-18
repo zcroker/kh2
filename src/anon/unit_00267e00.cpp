@@ -90,6 +90,8 @@ void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void func_00281e20(void) asm("func_00281e20");
 s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
+// Sets up the Equipment page: builds and sorts the equip list for the chosen
+// member, closes old lists, and sets the cursor and help text.
 /*TARGET 00267e00*/
 void Tz__CmEquip__SetupEquip(void) asm("Tz__CmEquip__SetupEquip");
 void Tz__CmEquip__SetupEquip(void)

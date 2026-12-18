@@ -225,6 +225,10 @@ void func_00224600(void*, void*, void*) asm("func_00224600");
         } while (busy); \
         asm volatile("nop\n\tnop\n\tnop\n\tnop"); \
     } while (0)
+// Builds the DMA/GIF packet that draws one model part: copies positions,
+// normals, colours and alpha from the model data in `src` into the packet,
+// using the part's matrices. Returns the size or end of the packet written
+// (probably the next free quadword).
 /*TARGET 0020f338*/
 u32 func_0020f338(Mdl* m_, u128* src) asm("func_0020f338");
 u32 func_0020f338(Mdl* const m, u128* const src) {

@@ -975,6 +975,9 @@ extern u8 D_01dae590[][0x30] asm("D_01dae590");
 extern u8 D_01dae5f0[][0x30] asm("D_01dae5f0");
 #define ILERP(a, b, t) ((a) + (s32)((f32)((b) - (a)) * (t)))
 #define FLERP(a, b, t) ((a) + ((b) - (a)) * (t))
+// Draws one animated 2D sequence: for the current time works out each key's
+// position, scale, rotation and colour (linear, bezier or wave easing), loads
+// the image and draws the sprite.
 /*TARGET 0023ade0*/
 void YI__SEQUENCE__Draw(SprAnim* o) asm("YI__SEQUENCE__Draw");
 void YI__SEQUENCE__Draw(SprAnim* o)

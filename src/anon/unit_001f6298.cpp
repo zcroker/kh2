@@ -103,6 +103,8 @@ void KeVu0CopyVecXYZ(void *, void *) asm("KeVu0CopyVecXYZ");
 void sceVu0SubVector(void *, void *, void *) asm("sceVu0SubVector");
 void sceVu0Normalize(void *, void *) asm("sceVu0Normalize");
 void sceVu0ScaleVector(void *, void *, f32) asm("sceVu0ScaleVector");
+// Particle program: spawns new particle objects at random points on a model,
+// with a direction and speed from the parameters.
 /*TARGET 001f6298*/
 void pppKeBornRnd4(void *owner, W2426Prm *prm, W2426Ctx *c) asm("pppKeBornRnd4");
 void pppKeBornRnd4(void *owner, W2426Prm *prm, W2426Ctx *c)

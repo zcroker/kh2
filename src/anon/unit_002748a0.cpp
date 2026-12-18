@@ -89,6 +89,9 @@ void LoadDataFree(void*) asm("func_00106420");
 void Tz__MenuCursor__SetPri(s32, s32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
 void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
+// Closes Jiminy's Journal: calls Exit on every Journal page (treasure, world
+// select, reports, story, album, collection, characters, Ansem reports and the
+// rest) and frees its data.
 void func_00274460(void) asm("func_00274460");
 void func_00274460(void) {
     if (D_0035f228 >= 0) dk__Monochrome__setType(D_0035f228);
@@ -696,6 +699,9 @@ u32 func_00287bc0(void) asm("func_00287bc0");
 extern u32 jiminy_layout asm("jiminy_layout");
 extern u32 D_0035f140 asm("D_0035f140");
 extern u8 D_0035f222 asm("D_0035f222");
+// Per-frame control of Jiminy's Journal: runs the open page, handles leaving
+// and closing back to the pause menu. Returns a status (probably non-zero
+// while open).
 /*TARGET 00275180*/
 s32 Tz__Jiminy__Control(void) asm("Tz__Jiminy__Control");
 s32 Tz__Jiminy__Control(void) {

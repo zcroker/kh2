@@ -97,6 +97,8 @@ static inline void setcol(V* v, u8* c, f32 k) {
     v->z = c[2];
     v->w = c[3] * k;
 }
+// Draws a particle trail along its ring of past positions with blend flags:
+// builds each segment's quad with colour and width fading along the trail.
 void func_001ff350(u8* o, Prm* p, Ctx* c)
 {
     M mc;

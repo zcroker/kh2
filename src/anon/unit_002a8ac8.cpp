@@ -57,7 +57,7 @@ extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32* jm_quest_work asm("jm_quest_work");
-struct LayoutV { u8 p0[40]; s32 f_28; };
+struct LayoutV { u8 p0[40]; s32 image_freeze; };
 /*TARGET 002a8ac8*/
 void Tz__JmQuest__Setup(void) asm("Tz__JmQuest__Setup");
 void Tz__JmQuest__Setup(void) {
@@ -91,7 +91,7 @@ void Tz__JmQuest__Setup(void) {
     if (cnt > 0) cnt = lim - 9; else cnt = 1;
     r1 = func_0023c4b8(func_0023f1b0(jiminy_layout), jiminy_item_seq);
     { void* o = func_0023f1b0(jiminy_layout); s32 k = jiminy_item_image;
-    r2 = func_00236ca8(((LayoutV*)o)->f_28, k); }
+    r2 = func_00236ca8(((LayoutV*)o)->image_freeze, k); }
     Tz__ScrollBar__Create(jiminy_scroll_bar, n, r1, r2, func_00276678(), v, 10, c, 0);
     Tz__Select__SetSelectMax(jiminy_list_sel, cnt);
     Tz__Select__SetCurrent(jiminy_list_sel, 0, 0, -1, -1);
@@ -148,6 +148,8 @@ s32 func_002891e8(void *s) asm("func_002891e8");
 void Tz__JmReport__Setup(void) asm("Tz__JmReport__Setup");
 void Tz__JmQuest__LeaveAll(void) asm("Tz__JmQuest__LeaveAll");
 void Tz__JmQuest__FadeOutAll(void) asm("Tz__JmQuest__FadeOutAll");
+// Per-frame control of the Journal quest page: moves the cursor, loads the
+// page data and goes back to the parent page.
 /*TARGET 002a8d98*/
 void Tz__JmQuest__Control(void) asm("Tz__JmQuest__Control");
 void Tz__JmQuest__Control(void)

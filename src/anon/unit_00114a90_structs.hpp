@@ -35,14 +35,14 @@ struct KnStitchView {
     u8 pad_630[0x10];
     f32 field_640[4];   // 0x640, quadword
     f32 move_target[3]; // 0x650, written by kn__Stitch__calc_move_target
-    f32 field_65c;      // 0x65c, set from field_660/field_664 by updateYawFromDir
-    f32 field_660;      // 0x660
-    f32 field_664;      // 0x664
+    f32 yaw;      // 0x65c, set from dir_x/dir_z by updateYawFromDir
+    f32 dir_x;      // 0x660
+    f32 dir_z;      // 0x664
 };
 U114A90_CHECK(KnStitchView, move_speed, 0x628);
 U114A90_CHECK(KnStitchView, field_640, 0x640);
 U114A90_CHECK(KnStitchView, move_target, 0x650);
-U114A90_CHECK(KnStitchView, field_65c, 0x65c);
-U114A90_CHECK(KnStitchView, field_664, 0x664);
+U114A90_CHECK(KnStitchView, yaw, 0x65c);
+U114A90_CHECK(KnStitchView, dir_z, 0x664);
 
 #endif

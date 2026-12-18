@@ -135,6 +135,8 @@ typedef struct Hdr_00279040 { u16 h0; u16 h2; u8 pad4[3]; s8 count; u8 cnt[4]; E
 extern Hdr_00279040* cm_ability_work asm("cm_ability_work");
 extern u32 cm_top_party_info asm("cm_top_party_info");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+// Collects the ability list for the chosen member and type (own, weapon, Drive
+// form or party member abilities) with AP costs and counts.
 /*TARGET 00279040*/
 void Tz__CmAbility__GetAbilityInfo(void) asm("Tz__CmAbility__GetAbilityInfo");
 void Tz__CmAbility__GetAbilityInfo(void) {

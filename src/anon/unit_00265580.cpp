@@ -333,6 +333,8 @@ extern "C" const s32 D_0037336c = 100;  // .rodata word no code loads
 extern const char D_00373370[8] asm("D_00373370") __attribute__((aligned(4))) = "%d";
 extern const char D_00373378[8] asm("D_00373378") __attribute__((aligned(4))) = "%d/%d";
 extern const char D_00373380[8] asm("D_00373380") __attribute__((aligned(4))) = "%d%%";
+// Refreshes the numbers on the Status page for the chosen member: level, HP,
+// MP, AP, strength, defence, experience to next level and Drive form levels.
 /*TARGET 00265c78*/
 void Tz__CmStat__UpdateTopListNum(void) asm("Tz__CmStat__UpdateTopListNum");
 void Tz__CmStat__UpdateTopListNum(void) {
@@ -441,6 +443,8 @@ extern Col4 D_00373500[] asm("D_00373500");
 // The item's +0x198 word is written through a union: such a store may alias anything, so the
 // reload of the spilled table cursor is ordered after it (as in the original).
 union Tex { u32 v; void* p; };
+// Refreshes the help list rows on the Status page: texts and "new" marks for
+// each stat line.
 /*TARGET 00266248*/
 void Tz__CmStat__UpdateHelpList(void) asm("Tz__CmStat__UpdateHelpList");
 void Tz__CmStat__UpdateHelpList(void) {
@@ -580,6 +584,8 @@ s32 global_ptr_by_flag32(void) asm("global_ptr_by_flag32");
 u32 func_00257070(s32) asm("func_00257070");
 s32 find_free_bit_index(s32) asm("find_free_bit_index");
 void func_00263a58(u16, s32) asm("func_00263a58");
+// Updates the help text at the bottom of the Status page for the item under the
+// cursor.
 /*TARGET 002666a8*/
 void Tz__CmStat__UpdateHelpMess(void) asm("Tz__CmStat__UpdateHelpMess");
 void Tz__CmStat__UpdateHelpMess(void)
@@ -1480,7 +1486,7 @@ void Tz__CmEquip__SetupTop(void) {
         ((DkSpriteMessage*)OBJ(m + 3376, i))->align_type = 2;
     }
     lay = func_0023c4b8(func_0023f1b0(camp_menu_lay), camp_menu_lay_unit_image);
-    img = func_00236ca8(((TzLayoutHead*)func_0023f1b0(camp_menu_lay))->field_28, camp_menu_lay_unit_seq);
+    img = func_00236ca8(((TzLayoutHead*)func_0023f1b0(camp_menu_lay))->image_freeze, camp_menu_lay_unit_seq);
     v = func_00281f18(func_00257130());
     i = 9;
     if (v < 10) i = v;

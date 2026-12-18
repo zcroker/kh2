@@ -82,6 +82,8 @@ void *YS__MESSAGE__get_line_length(void *) asm("YS__MESSAGE__get_line_length");
 void Tz__MenuUtil__MakeQuestionStr_2(char *, void *) asm("Tz__MenuUtil__MakeQuestionStr_2");
 s32 Tz__JmNewInfo__isCharaNew(u32) asm("Tz__JmNewInfo__isCharaNew");
 s32 Tz__JmNewInfo__isCharaHist(u32) asm("Tz__JmNewInfo__isCharaHist");
+// Refreshes the Journal character list rows for the current world: names (or
+// "???" when not met), "new" marks and the scroll bar.
 /*TARGET 0029d008*/
 void Tz__JmDic__UpdateCharaSel(void) asm("Tz__JmDic__UpdateCharaSel");
 void Tz__JmDic__UpdateCharaSel(void)
@@ -245,6 +247,8 @@ extern s32 jiminy_layout asm("jiminy_layout");
 extern void* jiminy_list_sel asm("jiminy_list_sel");
 extern s16 D_00374ae0[] asm("D_00374ae0");
 extern char D_003749e8[] asm("D_003749e8");
+// Builds the text page for the chosen Journal character: name, world name and
+// description lines, and sets up the scrolling list for it.
 /*TARGET 0029d318*/
 void Tz__JmDic__CreateCharaInfo(void) asm("Tz__JmDic__CreateCharaInfo");
 void Tz__JmDic__CreateCharaInfo(void)
@@ -1380,6 +1384,8 @@ void Tz__JmAnsem__GetHaveReport() asm("Tz__JmAnsem__GetHaveReport");
 void Tz__JmAnsem__UpdateTopList() asm("Tz__JmAnsem__UpdateTopList");
 void select_id_by_state_b() asm("select_id_by_state_b");
 void Tz__JmAnsem__UpdateNewMark() asm("Tz__JmAnsem__UpdateNewMark");
+// Sets up the Ansem report list in the Journal: creates the list and cover and
+// enables the reports the player has found.
 /*TARGET 0029ee68*/
 void Tz__JmAnsem__SetupTop(void) asm("Tz__JmAnsem__SetupTop");
 void Tz__JmAnsem__SetupTop(void) {

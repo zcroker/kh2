@@ -135,6 +135,7 @@ void dk__Obj2D__dtor_base(void *) asm("dk__Obj2D__dtor_base");
 void func_00106420(void *) asm("func_00106420");
 void func_00288b00(s32) asm("func_00288b00");
 void Tz__Select__Free(s32) asm("Tz__Select__Free");
+// Frees the ending window: its sound buffer, sprites, 2D objects and list.
 /*TARGET 00284220*/
 void func_00284220(void) asm("func_00284220");
 void func_00284220(void)
@@ -429,6 +430,7 @@ s32 func_002887c8(void) asm("func_002887c8");
 void Tz__Ending__LoopAll(void) asm("Tz__Ending__LoopAll");
 void func_00288750(void (*)(void)) asm("func_00288750");
 static inline void W1715_SetFlag(W1715_Sub* s) { s->flags |= 8; }
+// Sets up the ending window: loads its layout, title, icon and message text.
 /*TARGET 002847e0*/
 void Tz__Ending__Setup(void) asm("Tz__Ending__Setup");
 void Tz__Ending__Setup(void)

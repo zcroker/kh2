@@ -1666,6 +1666,8 @@ void func_00170518(const char *, s32, u32) asm("func_00170518");
 void func_00170888(void *) asm("func_00170888");
 const char *YS__MESSAGE__GetFilename(u32) asm("YS__MESSAGE__GetFilename");
 void func_00192260(u32, s32) asm("func_00192260");
+// Starts reading the files for the next map after an event: the area to jump
+// to, its message file and cache buffer space.
 /*TARGET 00226268*/
 void sa__EVENT__readNextMapFile(void) asm("sa__EVENT__readNextMapFile");
 void sa__EVENT__readNextMapFile(void)

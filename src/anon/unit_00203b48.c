@@ -47,6 +47,9 @@ double fptodp(f32);
 double __subdf3(double, double);
 f32 __truncdfsf2(double);
 
+// Spawns new particles for a "megabirth" emitter: sets each particle's start
+// position, speed, colour and life with random spread from the emitter
+// parameters in `p` and the base position.
 void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, f32* base, Cf203b48* cf)
 {
     f32 dir[4];

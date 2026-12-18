@@ -138,6 +138,8 @@ s32 func_0021d048(u8*, W2418Pk*, s32) asm("func_0021d048");
 s32 megabirth_filter_can_emit(W2418Q*, W2418A1*) asm("megabirth_filter_can_emit");
 void megabirth_filter_nop(void*, W2418A1*, W2418Q*) asm("megabirth_filter_nop");
 f32 megabirth_filter_set_matrix(void*, f32 (*)[4], W2418A1*, W2418Q*, W2418It*) asm("megabirth_filter_set_matrix");
+// Draws the particles of a "megabirth" emitter: for each live particle sets
+// its matrix and scale and draws it.
 /*TARGET 0020aff8*/
 void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) asm("pppRyjDrawMegaBirth");
 void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {

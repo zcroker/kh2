@@ -96,6 +96,8 @@ void func_00287da0() asm("func_00287da0");
 void Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00288040() asm("func_00288040");
 void global_zero_4dwords() asm("global_zero_4dwords");
+// Per-frame control of an Ansem report text page: scrolls the text and goes
+// back to the report list.
 /*TARGET 0029f938*/
 void Tz__JmAnsem__CtrlInfo() asm("Tz__JmAnsem__CtrlInfo");
 void Tz__JmAnsem__CtrlInfo() {

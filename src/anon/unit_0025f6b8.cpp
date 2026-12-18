@@ -417,6 +417,8 @@ void func_00257708(s32) asm("func_00257708");
 s32 Tz__CmItem__isExistStock(void) asm("Tz__CmItem__isExistStock");
 void Tz__CmItem__CreateCategory(void) asm("Tz__CmItem__CreateCategory");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Sets up the item stock list on the Items page: creates the list, item
+// pictures and texts for the chosen category.
 /*TARGET 0025ffd0*/
 void Tz__CmItem__SetupStock(void) asm("Tz__CmItem__SetupStock");
 void Tz__CmItem__SetupStock(void)
@@ -539,6 +541,8 @@ void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void func_00281e20(void) asm("func_00281e20");
 s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
+// Per-frame control of the item stock list on the Items page: moves the
+// cursor, uses or moves the chosen item, and goes back to the categories.
 /*TARGET 00260418*/
 void Tz__CmItem__CtrlStock(void) asm("Tz__CmItem__CtrlStock");
 void Tz__CmItem__CtrlStock(void)
@@ -818,6 +822,8 @@ void func_00262c40() asm("func_00262c40");
 void Tz__ItemPicDraw__ChkLoadEntry() asm("Tz__ItemPicDraw__ChkLoadEntry");
 void func_00281e20() asm("func_00281e20");
 extern char D_002638e0[] asm("D_002638e0");
+// Per-frame control of using an item from the Items page: picks the target
+// party member, uses the item and closes the sub window.
 /*TARGET 00260ce0*/
 void Tz__CmItem__CtrlItemUse(void) asm("Tz__CmItem__CtrlItemUse");
 void Tz__CmItem__CtrlItemUse(void) {
@@ -1008,6 +1014,8 @@ void func_00287bd0(s32, s32) asm("func_00287bd0");
 void Tz__CmItem__SetupItemUseWarning(void) asm("Tz__CmItem__SetupItemUseWarning");
 void func_00287cc0(s32) asm("func_00287cc0");
 void func_0027e6e0(void) asm("func_0027e6e0");
+// Per-frame control of choosing the party member to use an item on: moves the
+// cursor, uses the item and goes back to the stock list.
 /*TARGET 002612c8*/
 void Tz__CmItem__CtrlItemUseParty(void) asm("Tz__CmItem__CtrlItemUseParty");
 void Tz__CmItem__CtrlItemUseParty(void) {

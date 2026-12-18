@@ -279,6 +279,8 @@ void Tz__Jiminy__FadeOutMainFrameLR(void) asm("Tz__Jiminy__FadeOutMainFrameLR");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
+// Per-frame control of a Journal collection page: moves the cursor, loads the
+// page data and goes back to the parent page.
 /*TARGET 00299e70*/
 void Tz__JmCollection__Control(void) asm("Tz__JmCollection__Control");
 void Tz__JmCollection__Control(void)

@@ -54,6 +54,8 @@ s32 Tz__JmNewInfo__isMiniGameHist(s32);
 // Row offset in the 872-byte row table. The inline call keeps %hi(jm_mini_game_grid) live long enough
 // (loop.c counts the inline block notes) for loop.c to hoist it; reload then rematerialises it.
 static inline s32 RowOff(s32 i) { return i * 872; }
+// Refreshes the Journal minigame records list: world name, minigame name (or
+// "???") and the best score or time per row.
 /*TARGET 002a8330*/
 void Tz__JmMiniGame__UpdateList(void) asm("Tz__JmMiniGame__UpdateList");
 void Tz__JmMiniGame__UpdateList(void)

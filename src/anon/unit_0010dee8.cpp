@@ -435,6 +435,8 @@ s32 func_00143f28(u16, s32) asm("func_00143f28");
 s32 dk__Octree__intersectLineMap_2(Seg10e810*, V10e810*, V10e810*, s32) asm("dk__Octree__intersectLineMap_2");
 void f10e810_warp(Fr10e810*, s32, f32) asm("set_bit_and_fields");
 void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs) asm("_ZN2kn6Friend10followMoveEPKNS_6VecSetE");
+// Moves a party member that follows the leader: picks the next point to walk
+// to, checks steps and heights against the map, and warps when too far away.
 /*TARGET 0010e810*/
 void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs) asm("_ZN2kn6Friend10followMoveEPKNS_6VecSetE");
 void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs)

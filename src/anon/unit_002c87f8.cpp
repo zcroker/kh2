@@ -124,6 +124,8 @@ static inline void Attach2c90c8(DkSprite* w, DkSprite* parent)
 }
 
 
+// Second copy of the gummi landing info window constructor (probably the other
+// constructor variant).
 void func_002c87f8(M2c90c8* t, s32 course) asm("func_002c87f8");
 void func_002c87f8(M2c90c8* t, s32 course)
 {
@@ -313,6 +315,8 @@ static inline void Attach2c90c8(DkSprite* w, DkSprite* parent)
 }
 
 
+// Constructor of the gummi route landing info window for `course`: loads its
+// layout and images and sets up title, icons and text.
 void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course) asm("dk__WM_GLANDING_INFO__WM_GLANDING_INFO");
 void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
 {

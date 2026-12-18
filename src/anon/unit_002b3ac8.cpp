@@ -388,7 +388,7 @@ namespace n002b4388 {
 struct SelOpt4388 {
     u8 pad_0x0[0x14];
     u16 msg[3];             // 0x14 messages for the three LayMsg slots (0 = none)
-    u16 field_1a;           // 0x1a message for a0->p8 (0 = none)
+    u16 extra_msg;           // 0x1a message for a0->p8 (0 = none)
     u8 pad_0x1c[8];
 };
 typedef char check_SelOpt4388_msg[(offsetof(SelOpt4388, msg) == 0x14) ? 1 : -1];
@@ -414,7 +414,7 @@ void func_002b4388(Obj4388* a0, SelOpt4388* a1, u32 a2) {
         s2 += 76;
     } while (s1 >= 0);
 
-    u32 v = a1->field_1a;
+    u32 v = a1->extra_msg;
     if (v != 0) {
         Tz__LayMsg__setMsg_2((void*)a0->p8, v, a2);
     }
@@ -1354,6 +1354,8 @@ extern s32 cm_sl_dummy_seq asm("cm_sl_dummy_seq");
 extern s32 cm_sl_list_sel asm("cm_sl_list_sel");
 extern s32 cm_sl_layout asm("cm_sl_layout");
 extern Obj *cm_sl_list_sprites[][4] asm("cm_sl_list_sprites");
+// Sets up the graphics of the save/load slot list: starts the list items and
+// links their sprites to the list.
 /*TARGET 002b57e0*/
 void Tz__CmSLBase__SetupListGra(void) asm("Tz__CmSLBase__SetupListGra");
 void Tz__CmSLBase__SetupListGra(void)
@@ -1604,6 +1606,8 @@ extern const s32 D_00374db8[] asm("D_00374db8");
 static inline u8 IsLang(s32 a) { u8 r = 0; if (func_00105c30() == a || func_00105c30() == 8) r = 1; return r; }
 static inline s32 Print2(char* d, const char* f, s32 a, s32 b) { return YS__MESSAGE__Sprintf(d, f, a, b); }
 static inline s32 Print(char* d, const char* f, s32 v) { return YS__MESSAGE__Sprintf(d, f, v); }
+// Refreshes the text of the save/load slot rows: slot number, play time,
+// location and level, or "no data", plus the scroll bar.
 void Tz__CmSLBase__UpdateListMess(s32 arg0) asm("Tz__CmSLBase__UpdateListMess");
 void Tz__CmSLBase__UpdateListMess(s32 arg0)
 {

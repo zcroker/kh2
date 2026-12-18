@@ -108,6 +108,8 @@ static inline void Area_set(Area* a, u32 w, u32 ar, u32 e, u32 v)
     a->event = v;
     a->btl = v;
 }
+// Runs one script command `cmd` of the world map cutscene script: shows
+// messages, starts motions, loads objects and flushes. Returns a status.
 u32 worldmap__Libretto__parse(u32 self, LibCmd* cmd, u32 a2, u32 a3) asm("_Z25worldmap__Libretto__parsejjjj");
 u32 worldmap__Libretto__parse(u32 self, LibCmd* cmd, u32 a2, u32 a3)
 {

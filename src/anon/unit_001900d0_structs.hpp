@@ -30,6 +30,6 @@ typedef char check_YsCollisionPos_pos[(offsetof(YsCollisionPos, pos) == 0x10) ? 
 // Record at YS::OBJ+0x130; the float at 0x5c scales the auto lock-on range.
 struct YsObjParam130 {
     u8 pad_00[0x5c];
-    f32 field_5c;        // 0x5c
+    f32 auto_lockon_range;        // 0x5c
 };
-typedef char check_YsObjParam130_5c[(offsetof(YsObjParam130, field_5c) == 0x5c) ? 1 : -1];
+typedef char check_YsObjParam130_5c[(offsetof(YsObjParam130, auto_lockon_range) == 0x5c) ? 1 : -1];

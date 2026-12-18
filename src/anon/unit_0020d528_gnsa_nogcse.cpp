@@ -76,6 +76,8 @@ struct Scr {
 struct B8 { u8 v; };
 union U8 { u8 u; s8 s; };
 struct Pk { u64 d[28]; };
+// Builds and sends the GS packet for a particle model with normals, using two
+// hand-written VU0 blocks for the transform; `flag` picks the draw mode.
 void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
 {
     Pk* pkt;

@@ -58,6 +58,8 @@ void jmdic_build_world_mask(void) asm("jmdic_build_world_mask");
 void Tz__JmDic__UpdateWorldSel(void) asm("Tz__JmDic__UpdateWorldSel");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
 void Tz__JmDic__UpdateHelpMess(void) asm("Tz__JmDic__UpdateHelpMess");
+// Sets up the world select list of the Journal character pages: creates the
+// list and cover, and enables only worlds that have characters.
 void Tz__JmDic__SetupWorldSel(void) asm("Tz__JmDic__SetupWorldSel");
 void Tz__JmDic__SetupWorldSel(void) {
     s16 tab[2][4];
@@ -200,6 +202,8 @@ void Tz__JmDic__FadeOutAll(void) asm("Tz__JmDic__FadeOutAll");
 s8 Tz__JmDic__GetCur2World(s32) asm("Tz__JmDic__GetCur2World");
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 void func_0028fb28(s32, s32) asm("func_0028fb28");
+// Per-frame control of the world list of the Journal character pages: moves
+// the cursor, opens the chosen world's characters or goes back.
 /*TARGET 0029b378*/
 void Tz__JmDic__CtrlWorldSel(void) asm("Tz__JmDic__CtrlWorldSel");
 void Tz__JmDic__CtrlWorldSel(void)
@@ -318,6 +322,8 @@ void Tz__JmDic__GetCharaIdx() asm("Tz__JmDic__GetCharaIdx");
 void Tz__JmDic__UpdateCharaSel() asm("Tz__JmDic__UpdateCharaSel");
 void Tz__JmDic__UpdateNewMark() asm("Tz__JmDic__UpdateNewMark");
 void Tz__JmDic__UpdateHelpMess() asm("Tz__JmDic__UpdateHelpMess");
+// Sets up the character list of the Journal for the chosen world: creates the
+// list and cover and places the cursor.
 void Tz__JmDic__SetupCharaSel(void) asm("Tz__JmDic__SetupCharaSel");
 void Tz__JmDic__SetupCharaSel(void) {
     s16 tab[2][4];

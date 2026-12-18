@@ -79,6 +79,8 @@ struct CmStatWork264 {
 typedef char check_CmStatWork264_field_18[(offsetof(CmStatWork264, selectable_bits) == 0x18) ? 1 : -1];
 typedef char check_CmStatWork264_field_20[(offsetof(CmStatWork264, field_20) == 0x20) ? 1 : -1];
 typedef char check_CmStatWork264_field_524[(offsetof(CmStatWork264, field_524) == 0x524) ? 1 : -1];
+// Sets up the help list on the Status page: creates the list of stat lines
+// that can be chosen, with their texts.
 /*TARGET 00264be0*/
 void Tz__CmStat__SetupHelp(void) asm("Tz__CmStat__SetupHelp");
 void Tz__CmStat__SetupHelp(void) {
@@ -196,6 +198,8 @@ extern u8 D_00267590[] asm("D_00267590");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
+// Per-frame control of the help list on the Status page: moves the cursor and
+// goes back to the top list.
 /*TARGET 00265018*/
 void Tz__CmStat__CtrlHelp(void) asm("Tz__CmStat__CtrlHelp");
 void Tz__CmStat__CtrlHelp(void) {

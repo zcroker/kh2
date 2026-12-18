@@ -1103,6 +1103,9 @@ f32 YS__OBJ__get_bone_matrix_weapon(W1637BObj3*, s32) asm("YS__OBJ__get_bone_mat
 void* YS__OBJ__search_collision(W1637BObj3*, s32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(W1637BInfo*, W1637BObj3*, void*) asm("YS__COLLISION__set");
 f32 kn__ModelObj__getPartMatrix(W1637BModel*, u32, W1637BMtx*) asm("kn__ModelObj__getPartMatrix");
+// Gets the matrix of bone `id` of an object into `out`; special ids give the
+// position, centre, weapon or a collision point. Returns a value from the
+// lookup (probably the bone's radius or scale).
 /*TARGET 0016b0e0*/
 f32 YS__OBJ__get_bone_matrix(W1637BObj3* o, u32 id, W1637BMtx* out) asm("YS__OBJ__get_bone_matrix");
 f32 YS__OBJ__get_bone_matrix(W1637BObj3* o, u32 id, W1637BMtx* out)

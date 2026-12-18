@@ -1471,6 +1471,8 @@ void Tz__CmSLBase__SetupWarningConfirm(s32) asm("Tz__CmSLBase__SetupWarningConfi
 void func_00234570(s32, s32) asm("func_00234570");
 s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
+// Per-frame memory card check on the save screen: reads the card type, format
+// and free space, and shows a warning when a save is not possible.
 /*TARGET 0025a468*/
 void cmsave_ctrl_card_check(void) asm("cmsave_ctrl_card_check");
 void cmsave_ctrl_card_check(void)
@@ -1736,6 +1738,8 @@ static inline __attribute__((always_inline)) bool chk(s32 st)
     if (st == 1) return !func_0028acc8b(cm_sl_list_sel);
     return true;
 }
+// Per-frame control of the "save over this file?" yes/no prompt: waits for the
+// answer, then starts the save or goes back to the slot list.
 /*TARGET 0025aa10*/
 void Tz__CmSave__CtrlYesNo(void) asm("Tz__CmSave__CtrlYesNo");
 void Tz__CmSave__CtrlYesNo(void)
@@ -2055,6 +2059,8 @@ void Tz__CmSLBase__SetupWarningConfirm(s32) asm("Tz__CmSLBase__SetupWarningConfi
 s32 func_002b4ff8(void) asm("func_002b4ff8");
 void Tz__CmSLBase__SetWarningMess(s32, s32) asm("Tz__CmSLBase__SetWarningMess");
 extern s8 D_0035f0b0 asm("D_0035f0b0");
+// Per-frame control of the slot list on the load side of the save menu: reads
+// the card folder info, moves the cursor and picks a slot.
 /*TARGET 0025b218*/
 void Tz__CmSave__CtrlLoadList(void) asm("Tz__CmSave__CtrlLoadList");
 void Tz__CmSave__CtrlLoadList(void)
@@ -2537,6 +2543,9 @@ void func_00287c00(s32) asm("func_00287c00");
 void Tz__CmSLBase__SetupWarningConfirm(s32) asm("Tz__CmSLBase__SetupWarningConfirm");
 void Tz__CmSLBase__SetWarningMess(s32, s32) asm("Tz__CmSLBase__SetWarningMess");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
+// Runs the save flow for a game data slot each frame: waits for the card,
+// makes the folder, writes the slot, updates the slot list message and
+// handles errors.
 /*TARGET 0025bd98*/
 void Tz__CmSave__CtrlDataSave(void) asm("Tz__CmSave__CtrlDataSave");
 void Tz__CmSave__CtrlDataSave(void) {
@@ -2833,6 +2842,9 @@ s32 Tz__McSys__isEnableDataKH2(s32) asm("Tz__McSys__isEnableDataKH2");
 void Tz__McSys__InitKH2_2(s32) asm("Tz__McSys__InitKH2_2");
 s32 func_0028b8d0(s32) asm("func_0028b8d0");
 s32 func_0028b8d8(s32) asm("func_0028b8d8");
+// Runs the save flow for the system file each frame: checks the memory card,
+// makes the save folder if needed, writes the file and shows errors
+// (no card, full card, write failed). Also stores the game-clear flag.
 /*TARGET 0025c3c0*/
 void Tz__CmSave__CtrlSysSave(void) asm("Tz__CmSave__CtrlSysSave");
 void Tz__CmSave__CtrlSysSave(void) {
@@ -3291,6 +3303,8 @@ static inline s32 W1709_UseSubCursor(W1709Select* sel) {
     if (sel != cm_sl_list_sel && sel_isCreated(cm_sl_list_sel)) return 1;
     return 0;
 }
+// Draws the save menu and handles its closing: fades out the warning window,
+// slot list, help and other parts when the menu leaves.
 /*TARGET 0025cde0*/
 void Tz__CmSave__Draw(void) asm("Tz__CmSave__Draw");
 void Tz__CmSave__Draw(void) {
