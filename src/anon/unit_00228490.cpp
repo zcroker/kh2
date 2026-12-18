@@ -1,9 +1,9 @@
 /*
- * System overview: A musical (Atlantica) minigame object with vtable 0x35df98.
- * Classes: sa::MUSICAL_CLEAR (4).
- * Functions: sa::MUSICAL_CLEAR::create, sa::MUSICAL_CLEAR::destroy, sa::MUSICAL_CLEAR::startClear,
- *   sa::MUSICAL_CLEAR::startFailed.
- * Uses: dk::Sprite, dk_obj2d_vtable, dk_sprite_vtable, sa_musical_clear_vtable.
+ * System overview: the result display of the Atlantica musical minigame (sa::MUSICAL_CLEAR).
+ * What it does in the game: creates and destroys the display object, and when a song ends shows the
+ *   "clear" message sprite with its sound, or the "failed" sprite.
+ * Main functions: sa::MUSICAL_CLEAR::create/destroy, startClear, startFailed.
+ * Connections: the rest of the musical minigame (sa) and the 2D sprite library.
  */
 // A musical (Atlantica) minigame object with vtable 0x35df98. Linked unit 0x228490-0x228618.
 #include "../common/types.h"

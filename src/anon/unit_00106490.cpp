@@ -1,9 +1,10 @@
 /*
- * System overview: Random number helpers (0x106490-0x1065d8): srand wrapper, integer and float
- *   ranges.
- * Classes: kn (4).
- * Functions: kn::vrand, kn::vrand_range, kn::vrandf, kn::vrandf_range, rand_seed.
- * Uses: srand.
+ * System overview: the game's random number helpers.
+ * What it does in the game: wraps srand for seeding and returns random integers (0 up to n, or a
+ *   range [a, b)) and random floats (0 up to x, or a range); used everywhere for AI, effects and
+ *   drops.
+ * Main functions: rand_seed, kn::vrand_range, kn::vrandf, kn::vrandf_range.
+ * Connections: the C library rand/srand.
  */
 #include "../common/types.h"
 

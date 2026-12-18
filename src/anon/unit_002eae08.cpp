@@ -1,8 +1,11 @@
 /*
- * System overview: Functions of Ts::ACTION_CARD.
- * Functions: Ts::ACTION_CARD::SetSpec, Ts::ACTION_CARD::calc_movement, func_002ead98,
- *   func_002eadd8.
- * Uses: kn::MotionPrototype0, action_adjust_height_to_floor.
+ * System overview: an object action (Ts::ACTION_CARD), probably the movement of a card-like or
+ *   flying object.
+ * What it does in the game: Ts::ACTION_CARD::calc_movement returns the object's movement vector for
+ *   the frame, and SetSpec stores seven tuning parameters (speeds and limits); two small helpers
+ *   write parameters into the object.
+ * Globals: the seven parameters at 0x3634e8 (one set by the static initialiser).
+ * Connections: YS::OBJ (the game object base).
  */
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"

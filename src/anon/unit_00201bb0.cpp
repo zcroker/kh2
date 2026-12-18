@@ -1,7 +1,9 @@
 /*
- * System overview: Probably standalone helpers: ryj_shipoly_line_ends, ryj_shipoly_uv_rect.
- * Functions: ryj_shipoly_line_ends, ryj_shipoly_uv_rect.
- * Uses: ppp_cur_pobj, ppp_part_matrix, sceVu0ApplyMatrix.
+ * System overview: two helpers of the ryj particle polygon ("shipoly") code.
+ * What it does in the game: ryj_shipoly_line_ends computes the two end points of a particle line,
+ *   moved by the object matrix and, when flagged, the part matrix; ryj_shipoly_uv_rect gives the
+ *   texture rectangle of a particle.
+ * Connections: the rest of the shipoly code (unit_001fb350.cpp).
  */
 // Linked unit 0x00201bb0-0x00201d60 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

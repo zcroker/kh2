@@ -1,11 +1,12 @@
 /*
- * System overview: A work area with two parts (a flag and a state block), plus the axis vectors and
- *   +-pi/2 constants that this file's static initialiser (0x2e7870) sets.
- * Classes: Work2e7738 (7), Flag2e7688 (3), State2e76c8 (3), Ts::EDITSAVE (1).
- * Functions: Ts::EDITSAVE::Get, Flag2e7688::init, Flag2e7688::Flag2e7688, Work2e7738::getX,
- *   Work2e7738::getY, Work2e7738::init, Work2e7738::Work2e7738, Work2e7738::~Work2e7738,
- *   State2e76c8::init, State2e76c8::State2e76c8.
- * Uses: memset.
+ * System overview: a work area returned by Ts::EDITSAVE::Get, probably holding edited save data.
+ * What it does in the game: keeps an "active" flag, a state block of reset bytes and tables, and 18
+ *   blocks of 1808 bytes plus a Y array that callers fetch by index while the work is active.
+ * Main functions: Flag2e7688::init, State2e76c8::init (resets the state bytes and tables),
+ *   Work2e7738::init, getX/getY (return entry i, or 0 when inactive), Ts::EDITSAVE::Get.
+ * Globals: the work object, plus axis vectors and +-pi/2 constants set by the static initialiser.
+ * Connections: probably the save and prize code (the prize file's static initialiser also builds
+ *   the edit-save object).
  */
 #include "../common/types.h"
 

@@ -1,7 +1,8 @@
 /*
- * System overview: Probably standalone helpers: pppSnoScaleAllCon.
- * Functions: pppSnoScaleAllCon, func_0020d1a0, func_0020d1b8.
- * Uses: pppMemClear.
+ * System overview: small particle programs of the ryj effect system.
+ * What it does in the game: pppSnoScaleAllCon probably applies a scale to all of an effect's parts;
+ *   two helpers clear the program's work area when a part starts.
+ * Connections: the other ppp particle programs (for example unit_001f45f8.cpp).
  */
 // Linked unit 0x0020d178-0x0020d1d0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

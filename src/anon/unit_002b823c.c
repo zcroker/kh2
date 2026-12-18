@@ -1,7 +1,8 @@
 /*
- * System overview: Probably standalone helpers: ssl_get_iop_buffer.
- * Functions: ssl_get_iop_buffer.
- * Uses: ssl_send_command.
+ * System overview: one helper of the sound library (ssl).
+ * What it does in the game: ssl_get_iop_buffer returns the sound driver word set up earlier (after
+ *   driver command 33), probably the address of the sound buffer in IOP memory.
+ * Connections: the sound driver start-up code at 0x2b691c.
  */
 // Linked unit (see linked_units.tsv); built with -G8 so the driver word is gp-relative.
 #include "../common/types.h"

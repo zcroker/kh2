@@ -1,11 +1,13 @@
 /*
- * System overview: Linkonce (template) copies of game code that the linker gathered after the
- *   toolchain libraries.
- * Classes: Tz::LaySeq (2), Tz::HelpGra (2), Tz::LightCur (2), dk::Sprite (2), Tz::LaySeqMess (2).
- * Functions: Tz::LaySeq::dtor, Tz::HelpGra::dtor, Tz::LightCur::dtor, dk::Sprite::dtor_4,
- *   Tz::LaySeqMess::dtor, Tz::LaySeq::dtor_delete, Tz::HelpGra::dtor_delete,
- *   Tz::LightCur::dtor_delete, dk::Sprite::dtor_delete_3, Tz::LaySeqMess::dtor_delete and 6 more.
- * Uses: ErrorRaise, dk_obj2d_heap, dk_obj2d_vtable, dk_sprite_message_vtable.
+ * System overview: out-of-line (linkonce) copies of small 2D object members that the linker placed
+ *   after the toolchain libraries.
+ * What it does in the game: builds and tears down the sprite objects used by the menus: layout
+ *   sequences (Tz::LaySeq, Tz::LaySeqMess), the light cursor, the help picture and dk::Sprite.
+ * Main functions: the Tz::LaySeq/LaySeqMess/LightCur/HelpGra and dk::Sprite destructors (plain and
+ *   deleting, the deleting ones free into dk_obj2d_heap), and constructors of big sprite containers
+ *   such as the item status widget and the character dictionary page (jm_dic_chara_info_ctor).
+ * Globals: the vtable chain dk_obj2d_vtable -> dk_sprite_vtable -> dk_sprite_message_vtable.
+ * Connections: the 2D object library (dk::Obj2D, dk::Sprite) and the camp menu (Tz) screens.
  * Struct layouts: src/anon/unit_00323978_structs.hpp.
  */
 // Linked unit 0x00323978: linkonce (template) copies of game code that the linker gathered after the

@@ -1,8 +1,10 @@
 /*
- * System overview: Jump table builder.
- * Classes: Tz::JmQuest (1).
- * Functions: Tz::JmQuest::ChkQuestInfo.
- * Uses: Tz::JmQuest, Tz::JmInfo, memset, jm_quest_work.
+ * System overview: part of the Journal's quest page (Tz::JmQuest).
+ * What it does in the game: Tz::JmQuest::ChkQuestInfo builds the display table from the usable
+ *   quest rows: a key row when the id changes, a group row when the value changes, then the row
+ *   itself.
+ * Globals: jm_quest_work (the quest page work area).
+ * Connections: the other Journal (Jm) pages.
  */
 // Linked unit 0x002a9100-0x002a92a0 (jump table builder; was whole asm in src/anon/batch_w3874.s).
 #include "../common/types.h"

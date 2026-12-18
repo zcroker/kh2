@@ -1,6 +1,8 @@
 /*
- * System overview: YS file 0x1a8618-0x1abad8, part.
- * Functions: ys_area_bgm_set.
+ * System overview: one small setter from the YS area file.
+ * What it does in the game: ys_area_bgm_set copies a 4-byte BGM setting (probably the field and
+ *   battle music ids of the area) into the global that the music code reads.
+ * Connections: the rest of the YS area file (0x1a8618-0x1abad8) and dk::BGM.
  */
 // Linked unit 0x1a9110-0x1a9130 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"

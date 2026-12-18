@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of Tz::ItemStat.
- * Functions: Tz::ItemStat::CreateSeq.
- * Uses: dk_obj2d_is_registered.
+ * System overview: part of the item stat window (Tz::ItemStat), the panel that shows an item's
+ *   strength, magic and other numbers.
+ * What it does in the game: Tz::ItemStat::CreateSeq creates the text and number sequences of the
+ *   window under its parent object.
+ * Connections: Tz::ItemInfo and the camp menu item and equipment screens.
  */
 #include "../common/types.h"
 typedef struct Cur68 Cur68; typedef struct Own68 Own68;

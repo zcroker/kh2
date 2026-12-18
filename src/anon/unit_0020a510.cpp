@@ -1,7 +1,8 @@
 /*
- * System overview: Probably standalone helpers: megabirth_filter_emit.
- * Functions: megabirth_filter_emit.
- * Uses: birth, memset, ppp_camera_inv_matrix, sceVu0ApplyMatrix.
+ * System overview: one particle program step of the ryj effect system.
+ * What it does in the game: megabirth_filter_emit emits one particle from a "mega birth" emitter,
+ *   with a random direction around the emitter matrix.
+ * Connections: the model version in unit_0020bdb0.cpp and the teardown in unit_002056b8.cpp.
  */
 // Linked unit 0x0020a510-0x0020a658 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

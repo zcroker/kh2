@@ -1,8 +1,8 @@
 /*
- * System overview: Functions of Tz::CampMenu.
- * Functions: Tz::CampMenu::Init.
- * Uses: Tz::MenuSound, Tz::CampMenu, Tz::MenuBase, Tz::MenuCommon, Tz::MenuCursor,
- *   campmenu_find_entry, campmenu_saved_priority, tz_menu_priority.
+ * System overview: the entry point of the camp (pause) menu (Tz::CampMenu).
+ * What it does in the game: Tz::CampMenu::Init opens the menu on a given screen: it sets the pause
+ *   sound, saves the draw priority, starts the menu base and cursor, and runs that screen's init.
+ * Connections: all the camp menu pages (Tz::Cm*), the menu sound code and the 2D library.
  */
 // Linked unit 0x00252fe8-0x002530c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

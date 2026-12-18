@@ -1,7 +1,9 @@
 /*
- * System overview: Own flags: -fno-strength-reduce.
- * Functions: func_00246f80.
- * Uses: dk_obj2d_is_registered, heco_sel_info.
+ * System overview: one update function of the small "HECO" menu (probably the Hercules/Olympus
+ *   Coliseum menu).
+ * What it does in the game: updates the menu's sprites each frame: its two header sprites and the 4
+ *   rows of 8 list sprites.
+ * Connections: the 2D sprite library and the other small menu code.
  */
 // Linked unit 0x00246f80-0x00247198 (own flags: -fno-strength-reduce)
 #include "../common/types.h"

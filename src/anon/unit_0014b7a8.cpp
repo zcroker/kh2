@@ -1,7 +1,9 @@
 /*
- * System overview: Probably standalone helpers: rect_sprite_ctor, rect_sprite_ctor_base.
- * Functions: rect_sprite_ctor, rect_sprite_ctor_base.
- * Uses: dk::RectBase.
+ * System overview: constructors of a rectangle sprite, a basic 2D drawing object.
+ * What it does in the game: creates the sprite's GS drawing packet and sets its vtable, packet
+ *   header fields and default values; used by menus and other 2D screens.
+ * Main functions: rect_sprite_ctor and rect_sprite_ctor_base.
+ * Connections: the 2D object library (dk::RectBase and dk::Sprite).
  */
 // Linked unit 0x0014b7a8-0x0014b838 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

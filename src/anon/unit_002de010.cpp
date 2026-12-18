@@ -1,8 +1,8 @@
 /*
- * System overview: Pre_exec wrapper of the Ti::MGJump object whose jump set-up (0x2ddbf0) and jump
- *   move (0x2de028) sit on either side (vtable D_00362b74); never written as a separate match.
- * Functions: func_002de010.
- * Uses: YS::BTLOBJ.
+ * System overview: one vtable method of the Hundred Acre Wood jump minigame object (Ti::MGJump).
+ * What it does in the game: the pre-exec step just calls the battle object's pre_exec
+ *   (YS::BTLOBJ::_OVR_pre_exec) before the frame update.
+ * Connections: the jump set-up (unit_002ddbf0.cpp) and jump move (unit_002de028.cpp).
  */
 // Linked unit 0x2de010-0x2de028: pre_exec wrapper of the Ti::MGJump object whose jump set-up (0x2ddbf0) and
 // jump move (0x2de028) sit on either side (vtable D_00362b74); never written as a separate match.

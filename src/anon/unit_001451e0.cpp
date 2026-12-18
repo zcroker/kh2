@@ -1,6 +1,10 @@
 /*
- * System overview: Probably standalone helpers: cmp_halfword_triples.
- * Functions: cmp_halfword_triples, func_001451e0, func_00145390.
+ * System overview: small geometry helpers for boxes stored as six s16 values (min xyz, max xyz).
+ * What it does in the game: builds the 8 corner points of a box (one copy with y and z negated) and
+ *   tests whether two boxes overlap; probably used by collision and culling code.
+ * Main functions: func_001451e0 and func_00145390 (corner points), cmp_halfword_triples (compares
+ *   two s16 triples).
+ * Connections: the overlap tests' other copies live in unit_00141458.cpp.
  */
 // Linked unit 0x001451e0-0x00145600 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of Tz::JmQuest.
- * Functions: Tz::JmQuest::UpdateNewMark.
- * Uses: Tz::JmNewInfo, Tz::JmQuest, jiminy_list_sel, jm_quest_work, obj_type8_entry.
+ * System overview: part of the Journal's quest page (Tz::JmQuest).
+ * What it does in the game: Tz::JmQuest::UpdateNewMark marks the visible quests (up to 10) that are
+ *   not finished and not yet seen as seen, so their "new" mark goes away.
+ * Connections: the quest list builder in unit_002a9100.cpp and the other Journal pages.
  */
 // Linked unit 0x002a98a8-0x002a99c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of Tz::CmConfig.
- * Functions: Tz::CmConfig::UpdateList.
- * Uses: Tz::CmConfig, YS::MESSAGE, camp_menu_list_sel, camp_menu_scroll_bar, cm_config_work.
+ * System overview: part of the camp menu "Config" page (Tz::CmConfig).
+ * What it does in the game: Tz::CmConfig::UpdateList refreshes the option list: for each option it
+ *   sets the text and current value and marks the selected one.
+ * Connections: Tz::CmConfig::CreateList (unit_0027ccf8.cpp) builds the list first.
  */
 #include "../common/types.h"
 struct W1610Cl { u8 pad[24]; u8 sub[384]; s32 txt; s32 h; s32 z; u8 pad2[436 - 420]; };

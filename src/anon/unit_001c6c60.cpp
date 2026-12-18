@@ -1,7 +1,11 @@
 /*
- * System overview: End of the spawner file: state setter, static init (plain function), its
- *   _GLOBAL__I_ stub and the _GLOBAL__D_ stub 0x1c6e38. The objects stay retail data.
- * Functions: crowd_particle_hide, func_001c6e38.
+ * System overview: the tail of the spawner (crowd effect) file.
+ * What it does in the game: crowd_particle_hide hides a crowd's particles; the static
+ *   constructor/destructor builds or destroys the file's global objects at start-up and exit.
+ * Main functions: crowd_particle_hide, unit_001c6c60__static_init_destruct and its _GLOBAL__I_ /
+ *   _GLOBAL__D_ stubs.
+ * Connections: the rest of the spawner file sits in the units just before this one; the global
+ *   objects themselves stay retail data.
  */
 // 0x1c6c60-0x1c6e58: end of the spawner file: state setter, static init (plain function), its
 // _GLOBAL__I_ stub and the _GLOBAL__D_ stub 0x1c6e38. The objects stay retail data.

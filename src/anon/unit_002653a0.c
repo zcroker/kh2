@@ -1,8 +1,9 @@
 /*
- * System overview: Functions of Tz::CmStat.
- * Functions: Tz::CmStat::CreateTopList.
- * Uses: YI::SEQUENCE, dk::Obj2D, Tz::MenuCursor, Tz::CmTop, dk::Sprite, dk_obj2d_is_registered,
- *   camp_menu_lay, cm_stat_work.
+ * System overview: part of the camp menu "Status" page (Tz::CmStat).
+ * What it does in the game: Tz::CmStat::CreateTopList builds the page's top list: it gets the list
+ *   buffer, creates the fade and the cursor, and places one entry per line from the layout
+ *   parameters.
+ * Connections: the other camp menu (Tz) pages and the 2D sprite and layout code.
  */
 #include "../common/types.h"
 u8* w1967_GetListBuffer(void) asm("_ZN2Tz5CmTop13GetListBufferEv");

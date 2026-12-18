@@ -315,7 +315,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00133cf0.cpp` | The VIF1 DMA packet path (kn::Vif1) |
 | anon | `src/anon/unit_00134668.cpp` | Lights: single lights (LIGHT), the three-light set sent to VU1 (LIGHTSET) and a shadow camera |
 | anon | `src/anon/unit_00144450.cpp` | Axis-aligned bounding boxes (dk::Aabbox) |
-| anon | `src/anon/unit_001451e0.cpp` | Probably standalone helpers: cmp_halfword_triples |
+| anon | `src/anon/unit_001451e0.cpp` | Box helpers: corner points of an s16 box and box overlap tests |
 | anon | `src/anon/unit_00148c50.cpp` | Functions of dk::OctDrawFile |
 | anon | `src/anon/unit_00148ef0.cpp` | The shadow models of a room (dk::OctDrawFile::drawShadowModel) |
 | anon | `src/anon/unit_00149fa8.cpp` | Field start helpers (dk::Field), the attract demo flag (dk::LoopDemo), soft reset (dk::SoftReset) and the full-screen blur (dk::Blur) |
@@ -333,21 +333,21 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00158050.cpp` | Dk gauge parts (0x158050-0x158450): a gauge sprite with a sound handle (0x158050-0x158138) and dk::GAUGE_PARTY ... |
 | anon | `src/anon/unit_00159240.cpp` | The light-cycle follow camera, second file (0x159240-0x159790): follows the bike from behind, or from a fixed ... |
 | anon | `src/anon/unit_0015a810.cpp` | On-screen billboards (dk::BILLBOARD_*) and view-blocking collision (dk::BlindCollision) |
-| anon | `src/anon/unit_0015af48.cpp` | Dk__BILLBOARD__init: allocates the target-system objects through the heap allocator (a 0x24 list, a 0x1b8 object ...) |
+| anon | `src/anon/unit_0015af48.cpp` | Billboard (target marker) system init: allocates the list and target sprites |
 | anon | `src/anon/unit_0015b100.cpp` | The EXP number display (dk::Exp) and billboard and radar creation |
-| anon | `src/anon/unit_0015b7f8.cpp` | Functions of dk::RadarRect |
+| anon | `src/anon/unit_0015b7f8.cpp` | Radar (mini map) window sprite set-up (RadarWin::init) |
 | anon | `src/anon/unit_0015bab8.cpp` | The radar (minimap), map colour and fog, and the map's background object list |
 | anon | `src/anon/unit_0015cb18.cpp` | Functions of dk::MapColor |
 | anon | `src/anon/unit_0015cdb0.cpp` | Dk::EventCamera (0x15cdb0-0x15d440): event camera state with spring-smoothed position, target and angles |
 | anon | `src/anon/unit_0015d440.cpp` | (unit: 0x15d540-0x15d828): the field 2D-demo sequence player. It owns a YI::IMAGE (0x34af40) and a YI::SEQUENCE ... |
-| anon | `src/anon/unit_0015d440a.cpp` | Functions of dk::KeyHoleJumpEffect |
+| anon | `src/anon/unit_0015d440a.cpp` | Keyhole jump effect: fade-out task and the wait task |
 | anon | `src/anon/unit_0015d828.cpp` | A full-screen 2D overlay panel (0x1340 bytes) built from dk rects: a clear rect at +16, a texture rect at +544 ... |
 | anon | `src/anon/unit_0015e070.cpp` | Overlays that draw 3D models into 2D (dk::ModelSprite, dk::SpotBlend) |
 | anon | `src/anon/unit_001611a8.cpp` | Dk::BgObj, last part (0x1610c0-0x1614a8; bgobj.cpp has the first part up to 0x1610c0): the re-light loop over all ... |
 | anon | `src/anon/unit_00164578.cpp` | Sphere collision against the map (dk::OctCollFile) |
 | anon | `src/anon/unit_001656b8.cpp` | Collision of moving map objects (dk::ObjOcc) and ledge finding |
-| anon | `src/anon/unit_00165f70.cpp` | Unit 0x165f70-0x166148: polygon gather (one function). 0x166148 (whole asm, batch_w3933.s) follows; the rest of ... |
-| anon | `src/anon/unit_00166148.cpp` | Dk__Tim2__loadImage: uploads a texture (two halves when size > 32767) and its CLUT, returns the TEX0 value. Row |
+| anon | `src/anon/unit_00165f70.cpp` | Collision polygon gather for an occlusion frustum (dk::OctCollFile) |
+| anon | `src/anon/unit_00166148.cpp` | TIM2 texture upload to GS memory (dk::Tim2::loadImage) |
 | anon | `src/anon/unit_001664c0.cpp` | Unit 0x1664c0-0x1672c8: texture/display helpers and the screen fade (D_004f4240), up to this file's _GLOBAL__D_ ... |
 | anon | `src/anon/unit_00167358.cpp` | IOP module loading and game pad input (YS::PAD, YS::HARDPAD) |
 | anon | `src/anon/unit_00168aa0.cpp` | Game start-up and area loading (YS::AreaInit and friends) plus BAR archive helpers |
@@ -364,7 +364,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00193038.cpp` | YS model object per-frame colour/shadow update and its helper 0x193330). The whole-asm function 0x193608 ... |
 | anon | `src/anon/unit_00193608_nsa.cpp` | YS__OBJ__make_matrix (object world-matrix build), converted from whole asm. The vector/matrix helpers are the VU0 ... |
 | anon | `src/anon/unit_00193be8.cpp` | YS::OBJ helpers for matrices, colour fades, fog, part colours and camera attachment |
-| anon | `src/anon/unit_00195c80.cpp` | One function from an old _gnsa file. It |
+| anon | `src/anon/unit_00195c80.cpp` | In-place vector normalise (VU0), one function from an old file |
 | anon | `src/anon/unit_00195d00.cpp` | The ledge hang action, save points, unit scripts and event flags (YS::ACTION_HANG, YS::SAVEPOINT, YS::UNITSCRIPT, YS::EVENT) |
 | anon | `src/anon/unit_00197fe0.cpp` | The standard game object (YS::STDOBJ), first part |
 | anon | `src/anon/unit_00198b88.cpp` | Event slots, part 1 (0x198b88-0x198d50): reset, lookup and allocation of the 16 event slots |
@@ -373,12 +373,12 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_0019ee80.cpp` | Area exits (jumpers), place names and per-object attack slots (YS::JUMPER, YS::PLACE, YS::OBJ_ATTACK) |
 | anon | `src/anon/unit_001a28f8.cpp` | Fly-blow action (YS::ACTION_FLYBLOW) and movement damping helpers |
 | anon | `src/anon/unit_001a2a50.cpp` | Item use and item commands (YS::ITEM) |
-| anon | `src/anon/unit_001a3d70.cpp` | YS::EFFECT file tail (0x1a3d70-0x1a3e70): the static initialiser / teardown of the effect work (0x1c6cae0, a ...) |
+| anon | `src/anon/unit_001a3d70.cpp` | YS::EFFECT file tail: static init/teardown of the effect work |
 | anon | `src/anon/unit_001a3e70.cpp` | Attack objects and magic attacks (YS::ATTACK_OBJ, YS::ATTACK_MAGIC) |
 | anon | `src/anon/unit_001a4db0.cpp` | The prize manager (YS::PRIZE), which drops and collects HP orbs, MP orbs, munny, Drive orbs and items |
 | anon | `src/anon/unit_001a6a10.cpp` | Field objects, menu flags, teamwork buffers and the test talk and check jobs |
 | anon | `src/anon/unit_001a8098.cpp` | Item and treasure tables, first part (0x1a8098-0x1a82b0): look-ups in the loaded item table (24-byte entries) and ... |
-| anon | `src/anon/unit_001a82b0.cpp` | Functions of YS::TREASURE::TABLE |
+| anon | `src/anon/unit_001a82b0.cpp` | Treasure table iterator (YS::TREASURE::TABLE::Each) |
 | anon | `src/anon/unit_001a82f0.cpp` | Item and treasure tables, second part (0x1a82f0-0x1a85b8): opening a treasure, and a ring of the last 8 treasures ... |
 | anon | `src/anon/unit_001a8618.cpp` | Treasure chests (YS::TREASURE_BOX) and the party member list (YS::MEMBER) |
 | anon | `src/anon/unit_001a9110.cpp` | YS file 0x1a8618-0x1abad8, part |
@@ -392,7 +392,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001b65e0.cpp` | (drive form change task). Notes for the next reader: - YS__SACRIFICE__IsExec takes no argument (see its definition ...) |
 | anon | `src/anon/unit_001b82d8.cpp` | YS::LIBRETTO (0x1b82d8-0x1b87a0): loads the libretto table for the current language and runs its commands through ... |
 | anon | `src/anon/unit_001ba7e0.cpp` | Missions (YS::MISSION), first part: the timed or scored challenges such as minigames and special battles |
-| anon | `src/anon/unit_001c4050.cpp` | (calls 001c3f58, then publishes the record pointer) |
+| anon | `src/anon/unit_001c4050.cpp` | World search result: lookup wrapper and static init |
 | anon | `src/anon/unit_001c4120.cpp` | Large enemies (YS::LARGEZAKO), the death request list and the EX660 crowd manager (YS::CROWD_M_EX660) |
 | anon | `src/anon/unit_001c4dc8.cpp` | Message handler (75 = hit) |
 | anon | `src/anon/unit_001c5168.cpp` | C2 (gap, 0x1c5168) and C1 (0x1c51a0) constructors of the spawner group (base ctor 0x1db8f8, vtable 0x351cd8). The ... |
@@ -413,7 +413,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001cc048.cpp` | The prize manager of the Caribbean world (YS::PRIZE_CA, Port Royal) |
 | anon | `src/anon/unit_001cc868.cpp` | Prize variants, second part: the prize vacuum (YS::PRIZE_CA) and the Twilight Town prize manager (YS::PRIZE_TT) |
 | anon | `src/anon/unit_001cd078.cpp` | Last part of the PRIZE file before its static init (0x1cd078-0x1cd548): the HP-orb drop on hit, and the ... |
-| anon | `src/anon/unit_001cd548.cpp` | PRIZE file tail (0x1cd548-0x1cd660): the static initialiser / teardown of the prize work object (0x1d499b0: member ...) |
+| anon | `src/anon/unit_001cd548.cpp` | Prize file tail: static init/teardown of the prize work object |
 | anon | `src/anon/unit_001cd660.cpp` | Lock-on priority targets, the attack chooser, preferences and crowd events (YS::PRIORITYTARGET, YS::CHOOSE_ATTACK, YS::PREF, YS::CROWD_EVENT) |
 | anon | `src/anon/unit_001ce6e8.cpp` | The Light Cycle minigame in Space Paranoids (YS::LIGHTCYCLE and the light cycle player YS::TRPLAYER) |
 | anon | `src/anon/unit_001d0cb8.cpp` | Sora's own overrides of the player class (YS::SORA) |
@@ -421,7 +421,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001d30b0.cpp` | A registry of up to three 96-byte-entry tables (searched by key), plus a camera-matrix follower and its command setter |
 | anon | `src/anon/unit_001d35e0.cpp` | Background-hit queries (line test, surface normal and attribute) and the attractor fields (ATTRACT) that pull ... |
 | anon | `src/anon/unit_001dbbe0.cpp` | Functions of YS::CROWDEFFECT, Obj1dbc58 |
-| anon | `src/anon/unit_001dd6a0.c` | Functions of ryj::EFFECT |
+| anon | `src/anon/unit_001dd6a0.c` | Effect sorting (ryj::EFFECT::SortEffect) |
 | anon | `src/anon/unit_001ddcf0.cpp` | The PAX particle effect manager (ryj::PAX) |
 | anon | `src/anon/unit_001de9a8.cpp` | Functions of ryj::PAX::MANAGER |
 | anon | `src/anon/unit_001e0398.cpp` | Pad vibration wave (PadWave) and screen shake task (ryj::SHAKE) |
@@ -456,7 +456,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002039c0.cpp` | Probably standalone helpers: megabirth_rand_spread_s8, pppRyjDrawShipolyBoneDes, megabirth_can_emit, vu0_rand01_a |
 | anon | `src/anon/unit_00203b48.c` | The "megabirth" particle emitter physics (plain C) |
 | anon | `src/anon/unit_00204dd8.cpp` | Probably standalone helpers: megabirth_mul_work_matrices, qsort_desc_f32_idx |
-| anon | `src/anon/unit_002056b8.cpp` | Probably standalone helpers: pppRyjMegaBirthDes |
+| anon | `src/anon/unit_002056b8.cpp` | Particle program RyjMegaBirth: init and teardown |
 | anon | `src/anon/unit_00205d60.c` | 0x00205d60: particle/emitter draw. Per-entry scale matrices, then for each live point: packet alloc, colour from ... |
 | anon | `src/anon/unit_002061d8.cpp` | Probably standalone helpers: ppp_entry_table_attach_src, ppp_entry_table_attach_src_b |
 | anon | `src/anon/unit_00206388.c` | Part of the "MegaPlace" particle program (plain C): item buffers, lamp entries and the shape and model render lists |
@@ -466,23 +466,23 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00209328.c` | Was whole asm). Projected sprite/quad -> GIF packet: two edge widths from the camera, 8 corners, colour scale + ... |
 | anon | `src/anon/unit_00209d68.cpp` | Probably standalone helpers: megabirth_filter_can_emit, pppRyjDrawMatrixWorldDttCon ... |
 | anon | `src/anon/unit_0020a090.c` | Strip particle init; moved from src/anon/batch_wcx2_nsi.c |
-| anon | `src/anon/unit_0020a510.cpp` | Probably standalone helpers: megabirth_filter_emit |
+| anon | `src/anon/unit_0020a510.cpp` | Particle program: particle emit from a "mega birth" emitter |
 | anon | `src/anon/unit_0020ad28.cpp` | The "MegaBirth" particle emitter of the ryj particle programs (the sprite version; the model version is in unit_0020c580.cpp) |
-| anon | `src/anon/unit_0020bdb0.cpp` | Probably standalone helpers: megabirth_model_filter_emit |
+| anon | `src/anon/unit_0020bdb0.cpp` | Particle program: model particle emit from a "mega birth" emitter |
 | anon | `src/anon/unit_0020c580.cpp` | The "MegaBirth" model particle emitter of the ryj particle programs |
-| anon | `src/anon/unit_0020d178.cpp` | Probably standalone helpers: pppSnoScaleAllCon |
+| anon | `src/anon/unit_0020d178.cpp` | Particle programs: pppSnoScaleAllCon and two work clears |
 | anon | `src/anon/unit_0020d528_gnsa_nogcse.cpp` | The GS packet builder for particle models with normals (pppSnoMdlDttNormDrawPacket) |
 | anon | `src/anon/unit_0020dde8.cpp` | GS and DMA packet helpers of the effect renderer |
 | anon | `src/anon/unit_0020e490.cpp` | Texture/CLUT upload wrappers and the GS clear packet builder |
 | anon | `src/anon/unit_0020e758.cpp` | Packet node list inserts |
-| anon | `src/anon/unit_0020e8b0.c` | (C, -fno-schedule-insns): GS packet fill before whole-asm 0x20e960 |
+| anon | `src/anon/unit_0020e8b0.c` | Particle draw helper: fills and sends a coloured rectangle GS packet |
 | anon | `src/anon/unit_0020e9f8.cpp` | Effect fog settings, the scratchpad packet stack and host file helpers |
 | anon | `src/anon/unit_0020efe8.cpp` | Relocation wrappers, header table lookup and two VU0 random helpers |
 | anon | `src/anon/unit_002200c0.c` | The textured strip (ribbon) builder of the particle effects |
 | anon | `src/anon/unit_00221348.c` | The update of a branching bolt effect (KeThBP_Update), probably for thunder or lightning beams |
 | anon | `src/anon/unit_00221e28.cpp` | Set-up, update and drawing of the branching bolt effects (KeThBP and KeThCp) |
 | anon | `src/anon/unit_00222548.cpp` | Small VU0 vector maths helpers (KeVu0* and vec*) |
-| anon | `src/anon/unit_00228490.cpp` | A musical (Atlantica) minigame object with vtable 0x35df98 |
+| anon | `src/anon/unit_00228490.cpp` | Atlantica musical: clear and failed displays (sa::MUSICAL_CLEAR) |
 | anon | `src/anon/unit_00228618.cpp` | Gauges of the Atlantica musical (rhythm) minigame (sa::MUSICAL_GAUGE3 and MUSICAL_GAUGE4) |
 | anon | `src/anon/unit_002302c0.cpp` | Event (cutscene) splines, key curves and event commands (sa::EVENT) |
 | anon | `src/anon/unit_00232f08.cpp` | Cutscene (event) commands for actors and motions (sa::EVENT) |
@@ -498,17 +498,17 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00241e18.cpp` | Tz::MCard tail |
 | anon | `src/anon/unit_00241f20.cpp` | Save-file name table, built by gcc's static initialiser (0x241f20) with its _GLOBAL__I_ stub (0x241f78) |
 | anon | `src/anon/unit_00241fd0.cpp` | The system save data on the memory card (Tz::McSys) |
-| anon | `src/anon/unit_00246f80.cpp` | Own flags: -fno-strength-reduce |
+| anon | `src/anon/unit_00246f80.cpp` | HECO small menu sprite update |
 | anon | `src/anon/unit_00247198.cpp` | Two pause-menu screens: the HECO minigame records screen (Tz::HECO) and the Moogle shop menu (Tz::MUMI) |
 | anon | `src/anon/unit_0024ba58.cpp` | Two world-specific pause menus, HBTE and TTPT (Tz:: menu classes; probably Hollow Bastion and Twilight Town special menus, guessed from the prefixes) |
 | anon | `src/anon/unit_0024fbd0.cpp` | Two world-specific pause menus, LMMU and CANA (Tz:: menu classes; the comments link LMMU to Atlantica, probably the song/learn menu there) |
-| anon | `src/anon/unit_00252fe8.cpp` | Functions of Tz::CampMenu |
+| anon | `src/anon/unit_00252fe8.cpp` | Camp (pause) menu open (Tz::CampMenu::Init) |
 | anon | `src/anon/unit_002584c8.cpp` | The pause key and the pause menu thread (Tz::Pause) |
 | anon | `src/anon/unit_002632d0.cpp` | The Items page of the pause (camp) menu, the menu help window, the "item got" pause and shop data checks (Tz::CmItem, Tz::CMenuHelp, Tz::ItemGet, Tz::IShopInfo) |
-| anon | `src/anon/unit_00263ee0.cpp` | Functions of Tz::IShopInfo |
+| anon | `src/anon/unit_00263ee0.cpp` | Shop item list builder (Tz::IShopInfo::GetShopTbl) |
 | anon | `src/anon/unit_002640a8.cpp` | The Status page of the camp menu (Tz::CmStat) and shop item list helpers (Tz::IShopInfo) |
 | anon | `src/anon/unit_00264be0.cpp` | The help list of the camp menu Status page (Tz::CmStat) |
-| anon | `src/anon/unit_002653a0.c` | Functions of Tz::CmStat |
+| anon | `src/anon/unit_002653a0.c` | Camp menu Status page top list (Tz::CmStat::CreateTopList) |
 | anon | `src/anon/unit_00267e00.cpp` | Set-up of the camp menu Equipment page (Tz::CmEquip::SetupEquip) |
 | anon | `src/anon/unit_00268b30.cpp` | The Equipment page of the camp menu (Tz::CmEquip) |
 | anon | `src/anon/unit_00269a60.cpp` | The Equipment page of the pause (camp) menu (Tz::CmEquip) |
@@ -522,30 +522,30 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_00278dd0.cpp` | Functions of Tz::CmAbility |
 | anon | `src/anon/unit_002793b0.cpp` | The Abilities page of the camp menu (Tz::CmAbility) |
 | anon | `src/anon/unit_0027a108.cpp` | The ability list of the camp menu Abilities page (Tz::CmAbility), second part |
-| anon | `src/anon/unit_0027ccf8.cpp` | Functions of Tz::CmConfig |
-| anon | `src/anon/unit_0027d008.cpp` | Functions of Tz::CmConfig |
+| anon | `src/anon/unit_0027ccf8.cpp` | Camp menu Config page list creation (Tz::CmConfig::CreateList) |
+| anon | `src/anon/unit_0027d008.cpp` | Camp menu Config page list refresh (Tz::CmConfig::UpdateList) |
 | anon | `src/anon/unit_0027d2e8.cpp` | Pause (camp) menu pages: Config, the graphics viewer and the simple status window (Tz::CmConfig, Tz::CmGra, Tz::SimpleStat) |
 | anon | `src/anon/unit_0027e6e0.cpp` | Functions of Tz::SimpleStat |
 | anon | `src/anon/unit_0027e920.cpp` | Functions of Tz::SimpleStat |
 | anon | `src/anon/unit_00281cf0.cpp` | Item info lists and item pictures in menus (Tz::ItemInfo, Tz::ItemPicDraw) |
 | anon | `src/anon/unit_002823b0.cpp` | Functions of Tz::ItemInfo |
 | anon | `src/anon/unit_00282620.cpp` | Functions of Tz::ItemInfo |
-| anon | `src/anon/unit_00282b00.cpp` | Functions of Tz::ItemInfo |
+| anon | `src/anon/unit_00282b00.cpp` | Item info: equipment text rows (Tz::ItemInfo::MakeEquipMsg) |
 | anon | `src/anon/unit_00282c68.cpp` | The menu item info window and the camp menu tutorial page (Tz::ItemInfo, Tz::CmTutorial) |
-| anon | `src/anon/unit_00283eb8.cpp` | Probably standalone helpers: cmtutorial_make_gra_name |
-| anon | `src/anon/unit_00283f50.cpp` | Functions of Tz::CmTutorial, Tz::ChgMember |
+| anon | `src/anon/unit_00283eb8.cpp` | Tutorial picture file name builder (cmtutorial_make_gra_name) |
+| anon | `src/anon/unit_00283f50.cpp` | Tutorial screen picture loading (Tz::CmTutorial) and member change data free (ChgMember) |
 | anon | `src/anon/unit_00284220.cpp` | The ending screen (Tz::Ending) |
 | anon | `src/anon/unit_00285070.cpp` | Functions of Tz::Ending |
 | anon | `src/anon/unit_002880b8.cpp` | The basic menu frame (Tz::MenuBasic) that hosts the camp (pause) menu and its sub menus |
-| anon | `src/anon/unit_0028be78.cpp` | Scroll bar position update |
+| anon | `src/anon/unit_0028be78.cpp` | Menu scroll bar position update (Tz::ScrollBar::SetPos) |
 | anon | `src/anon/unit_0028bfc0.cpp` | Menu item sprites (Tz::MenuItem) and the scroll bar size |
-| anon | `src/anon/unit_00290d68.c` | Functions of Tz::ItemStat |
+| anon | `src/anon/unit_00290d68.c` | Item stat window sequences (Tz::ItemStat::CreateSeq) |
 | anon | `src/anon/unit_00290f78.cpp` | The item stat window of the menus (Tz::ItemStat) and menu data loading |
 | anon | `src/anon/unit_00292620.cpp` | (gap: unwritten in the old code; the task end callback that LoadDataFlush installs) |
 | anon | `src/anon/unit_00297b30.cpp` | Tz Jiminy journal: story list |
 | anon | `src/anon/unit_0029b378.cpp` | The character pages of Jiminy's Journal (Tz::JmDic), world and character lists |
 | anon | `src/anon/unit_0029ba88.cpp` | The Journal character dictionary pages (Tz::JmDic) |
-| anon | `src/anon/unit_0029cdf8.c` | Rebuilds a list of up to 10 names: for each set bit i >= n of the list mask, looks up id (i-1, or 16 for bit 0) ... |
+| anon | `src/anon/unit_0029cdf8.c` | Journal character pages: world select list refresh (Tz::JmDic::UpdateWorldSel) |
 | anon | `src/anon/unit_0029f220.cpp` | The Ansem Reports page of Jiminy's Journal (Tz::JmAnsem) |
 | anon | `src/anon/unit_0029f938.cpp` | Journal pages for the Ansem reports and the diagram (Tz::JmAnsem, Tz::JmDiagram) |
 | anon | `src/anon/unit_002a3318.cpp` | Functions of Tz::JmTreasure |
@@ -558,10 +558,10 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002a8330.cpp` | List page setup . Flags: -G0 -g -fno-strict-aliasing. .rodata@00374c18: the two format strings |
 | anon | `src/anon/unit_002a8748.cpp` | Functions of Tz::JmQuest, Tz::JmMiniGame |
 | anon | `src/anon/unit_002a8ac8.cpp` | The Quest page of Jiminy's Journal (Tz::JmQuest) |
-| anon | `src/anon/unit_002a9100.cpp` | Jump table builder |
+| anon | `src/anon/unit_002a9100.cpp` | Journal quest list table builder (Tz::JmQuest::ChkQuestInfo) |
 | anon | `src/anon/unit_002a92a0.cpp` | The list of the Journal Quest page (Tz::JmQuest), second part |
-| anon | `src/anon/unit_002a98a8.cpp` | Functions of Tz::JmQuest |
-| anon | `src/anon/unit_002aeb28.cpp` | Functions of Tz::JmPuzzle |
+| anon | `src/anon/unit_002a98a8.cpp` | Journal quest page: clears the "new" marks of seen quests (Tz::JmQuest::UpdateNewMark) |
+| anon | `src/anon/unit_002aeb28.cpp` | Journal puzzle info reset (JmPuzzle::InitInfo) |
 | anon | `src/anon/unit_002aeba0.cpp` | The puzzle page of Jiminy's Journal (Tz::JmPuzzle), control part |
 | anon | `src/anon/unit_002af418.cpp` | Tz__JmPuzzle__SetupSel: builds the ten list rows (two labels each), then counts the flagged entries. Row flags ... |
 | anon | `src/anon/unit_002af748.cpp` | The Journal puzzle board and puzzle tutorial (Tz::JmPuzzle, second part) |
@@ -573,7 +573,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002b60e8.cpp` | Helpers of the save/load menu (Tz::CmSLBase) and the synthesis recipe data (Tz::SyntheData) |
 | anon | `src/anon/unit_002b6678.cpp` | Probably standalone helpers: ssl_bgm_transfer, ssl_wave_transfer, ssl_set_reverb_depth, SslInit and 7 more |
 | anon | `src/anon/unit_002b6f28.cpp` | Sound command wrappers (the ssl_* functions) |
-| anon | `src/anon/unit_002b823c.c` | Probably standalone helpers: ssl_get_iop_buffer |
+| anon | `src/anon/unit_002b823c.c` | Sound driver IOP buffer address (ssl_get_iop_buffer) |
 | anon | `src/anon/unit_002b8274.cpp` | Sound driver RPC calls and voice streaming (the ssl_* and voice_stream_* functions) |
 | anon | `src/anon/unit_002b95e8.cpp` | Probably standalone helpers: ssl_get_1e2a3c0, ssl_all_voice_stop, ssl_cmd41, ssl_cmd42 and 7 more |
 | anon | `src/anon/unit_002bac78.cpp` | Request queue (0x2bac78-0x2bb070): up to 32 requests, run one after another by a task. Each request starts one of ... |
@@ -595,7 +595,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002cac58.cpp` | The world map close-up camera (worldmap::CloseUpCamera) |
 | anon | `src/anon/unit_002cb200.cpp` | Dk::WM_GUMI (a YS::WORLDPOINT object on the world map) |
 | anon | `src/anon/unit_002d62d0.cpp` | The Pooh "Oarashi" (windstorm) minigame objects in the 100 Acre Wood (Ti::MGOarashiPo, Ti::MGOarashiBalloon and the Pooh tornado actions) |
-| anon | `src/anon/unit_002d9588.cpp` | Hachimitsu minigame: bump a gopher's hit counters, play the sound once all three counts add up, never written in C ... |
+| anon | `src/anon/unit_002d9588.cpp` | Hundred Acre Wood honey (Hachimitsu) minigame: gopher hit counters |
 | anon | `src/anon/unit_002d96d8.cpp` | The player of the Pooh honey hunt minigame in the 100 Acre Wood (Ti::MGHachimitsuPlayer, "hachimitsu" is honey) |
 | anon | `src/anon/unit_002dd650.cpp` | The jump minigame in the Hundred Acre Wood (Ti::MGJump), with Pooh as the player |
 | anon | `src/anon/unit_002ddbf0.cpp` | Ti::MGJump jump set-up (vtable slot after YS::BTLOBJ; base 0x2d00d8), never written as a separate match. The VU0 ... |
@@ -605,20 +605,20 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_002e2f08.cpp` | Minigame unit sequence files and path-following script calls for trap objects (Ti::MGUnitSeq and the trap_* script built-ins) |
 | anon | `src/anon/unit_002e3f58.cpp` | Quaternion maths and a springy cord (rope) simulation (Ti::Cord) |
 | anon | `src/anon/unit_002e5518.cpp` | Drawing of cord objects (Ti::Cord), ropes or cloth strips |
-| anon | `src/anon/unit_002e7658.cpp` | A work area with two parts (a flag and a state block), plus the axis vectors and +-pi/2 constants that this file's ... |
+| anon | `src/anon/unit_002e7658.cpp` | The edit-save work area (Ts::EDITSAVE) and its flag and state blocks |
 | anon | `src/anon/unit_002e8b50.cpp` | Ts traps (0x2e8b50-0x2e9248): script traps for attacks, flares, friends and Trinity shots, with one static work ... |
 | anon | `src/anon/unit_002e9a00.cpp` | The target searcher (Ts::TARGET_SEARCHER) and a flying item helper |
 | anon | `src/anon/unit_002ea2b8.cpp` | Two small lock-on action classes and movement helpers, including Ts::ACTION_TT_BALL_BLOW |
 | anon | `src/anon/unit_002eaa68.cpp` | Lock-on callbacks and the dice actions (Ts::ACTION_DICE, DICEJUMP, DICEBLOW) |
-| anon | `src/anon/unit_002eae08.cpp` | Functions of Ts::ACTION_CARD |
+| anon | `src/anon/unit_002eae08.cpp` | Ts::ACTION_CARD: movement calculation and its seven tuning parameters |
 | anon | `src/anon/unit_002ec5f8.cpp` | The skateboard rail and edge states (Ts::ACTION_SKATEBOARDEDGE and Ts::ACTION_SKATEBOARDRIDEEDGE), the end of the skateboard action code |
 | anon | `src/anon/unit_002ee8a8.cpp` | A model view object (model, light/camera block at +80, a motion sequencer at +456 with a 4-entry request queue). ... |
 | anon | `src/anon/unit_002ef1f8.cpp` | Menu::LayoutWidget (graphics/message resources at +40/+64) and a layout sequence player (YI::SEQUENCE at +468 with ...) |
-| anon | `src/anon/unit_002ef6b0.cpp` | Movie playback (the movie overlay "ovl_movie.x", its heap, the pause flag and the sound pause count). Linked unit ... |
-| anon | `src/anon/unit_002ef8d0.cpp` | Starts a task once and clears the handle when the task ends. Linked unit |
-| anon | `src/anon/unit_002ef938.cpp` | The "KH2S" save header (magic, region code, version, a random key and flags, then 152 words OR-ed from the save ...) |
-| anon | `src/anon/unit_002efbb8.cpp` | The "COM" save header (magic, region code, version, flags). Linked unit |
-| anon | `src/anon/unit_002efcc0.c` | Backwards LZ-style decompressor, in place: the stream ends with a key byte (after zero padding) and is read from ... |
+| anon | `src/anon/unit_002ef6b0.cpp` | Movie playback: movie overlay, heap, pause flag and sound pause count |
+| anon | `src/anon/unit_002ef8d0.cpp` | Singleton task: start once, clear the handle when it ends |
+| anon | `src/anon/unit_002ef938.cpp` | The "KH2S" system save header: create, check, game-clear flag and progress merge |
+| anon | `src/anon/unit_002efbb8.cpp` | The "COM" save header: region code and header checks |
+| anon | `src/anon/unit_002efcc0.c` | Backwards in-place LZ decompressor |
 | anon | `src/anon/unit_002efd68.cpp` | Motion and movement controllers for party members |
 | anon | `src/anon/unit_002f12b0.cpp` | Game file 0x2f12b0-0x2f17e0: a timed turn of an object towards an angle, a random effect position around the ... |
 | anon | `src/anon/unit_002f17e0.cpp` | Game file 0x2f17e0-0x2f1a68: the "70landing.bar" archive (loaded by name, entries looked up by kind) and small ... |

@@ -1,7 +1,10 @@
 /*
- * System overview: Functions of dk::ObjOcc.
- * Functions: dk::ObjOcc::each, dk::ObjOcc::intersectLine.
- * Uses: dk::OctCollFile, dk_obj_occ_list.
+ * System overview: occlusion objects (dk::ObjOcc), shapes that block the view or a line of sight.
+ * What it does in the game: dk::ObjOcc::intersectLine tests a line against the occluders and
+ *   returns the hit point, its id and the object; probably used by the camera and targeting.
+ * Main functions: intersectLine, each (steps to the next enabled occluder), and the static
+ *   initialiser that clears the list.
+ * Globals: dk_obj_occ_list (the list head of all occlusion objects).
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

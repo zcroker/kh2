@@ -1,7 +1,10 @@
 /*
- * System overview: Functions of dk::KeyHoleJumpEffect.
- * Functions: dk::KeyHoleJumpEffect::jumpEffectOut_task, func_0015d4e8.
- * Uses: YI::SEQUENCE, dk_keyhole_jump_effect_seq, to_236830.
+ * System overview: the keyhole transition effect (dk::KeyHoleJumpEffect).
+ * What it does in the game: plays the keyhole-shaped screen transition used when jumping between
+ *   worlds/areas; the fade-out task runs the effect sequence and restores the screen when it ends,
+ *   and a field task waits each frame until the fade-out has finished.
+ * Main functions: dk__KeyHoleJumpEffect__jumpEffectOut_task, func_0015d4e8 (wait task).
+ * Connections: the map jump code (common/area.cpp) and the task system (TaskYield).
  */
 // Linked unit 0x0015d440-0x0015d540.
 #include "../common/types.h"

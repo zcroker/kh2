@@ -1,9 +1,11 @@
 /*
- * System overview: Unit 0x165f70-0x166148: polygon gather (one function). 0x166148 (whole asm,
- *   batch_w3933.s) follows; the rest of the file is unit_001664c0.cpp.
- * Classes: dk::OctCollFile (1).
- * Functions: dk::OctCollFile::selectOcclusionFrustum.
- * Uses: dk::OctCollFile, mat4_transform_vecs, poly_to_prism_vertices, pyramid_corners_to_planes.
+ * System overview: one query of the octree collision file (dk::OctCollFile).
+ * What it does in the game: dk::OctCollFile::selectOcclusionFrustum collects the collision polygons
+ *   that fall inside an occlusion frustum: for each candidate triangle it builds a prism and its
+ *   planes and writes the hits to an output list with a count. Probably used to decide what blocks
+ *   the camera's view.
+ * Connections: the occlusion objects (dk::ObjOcc, unit_00165db8.cpp) and the rest of the collision
+ *   file code in unit_001664c0.cpp.
  */
 // Unit 0x165f70-0x166148: polygon gather (one function). 0x166148 (whole asm, batch_w3933.s) follows; the
 // rest of the file is unit_001664c0.cpp.

@@ -1,7 +1,11 @@
 /*
- * System overview: Functions of ryj::PAX::MANAGER.
- * Functions: ryj::PAX::MANAGER::MANAGER, ryj::PAX::MANAGER::MANAGER_base.
- * Uses: ryj::EFFECT, pax_heap_alloc_2, pax_ref_pos_init_nop.
+ * System overview: constructors of ryj::PAX::MANAGER, the object that drives one particle (PAX)
+ *   effect for its owner.
+ * What it does in the game: stores the owner object, the effect info and the scale, and sets up a
+ *   reference position when the info asks for it.
+ * Main functions: ryj__PAX__MANAGER__MANAGER_base and ryj__PAX__MANAGER__MANAGER (two identical
+ *   bodies, the base and complete constructors).
+ * Connections: the ryj effect library (ryj::EFFECT, PAX particle files) and the owning game object.
  */
 // Linked unit 0x001de9a8-0x001deb58 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

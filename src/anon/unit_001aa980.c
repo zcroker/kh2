@@ -1,8 +1,7 @@
 /*
- * System overview: (one C function built without sched1). 001aa980: writes a two-word GIF tag
- *   header into the packet.
- * Functions: func_001aa980.
- * Uses: gif_packet_close.
+ * System overview: a draw packet helper of the YS code.
+ * What it does in the game: writes the two-word GIF tag at the start of a packet (two forms
+ *   depending on a mode), probably to close the packet before it is sent to the GS.
  */
 #include "../common/types.h"
 

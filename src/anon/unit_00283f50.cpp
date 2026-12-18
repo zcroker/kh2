@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of Tz::CmTutorial, Tz::ChgMember.
- * Functions: Tz::CmTutorial::Setup, Tz::ChgMember::Load, func_00283fb0.
- * Uses: YI::IMAGE, Tz::MenuFile, cmtutorial_make_gra_name, cm_tutorial_work.
+ * System overview: two small camp menu (Tz) helpers.
+ * What it does in the game: Tz::CmTutorial::Setup and a helper load the picture file of the current
+ *   tutorial page and set up its image; ChgMember::Load frees the party member change data when it
+ *   is loaded and clears its load slot (5100).
+ * Connections: the file loader and the camp menu tutorial and party member screens.
  */
 // Linked unit 0x00283f50-0x00284088 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

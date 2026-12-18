@@ -1,7 +1,9 @@
 /*
- * System overview: (calls 001c3f58, then publishes the record pointer).
- * Functions: func_001c4050.
- * Uses: wlds_find.
+ * System overview: small helpers around the world search result (wlds_find_result).
+ * What it does in the game: func_001c4050 runs wlds_find and stores a pointer to its result in
+ *   field_keep_word; the static initialiser sets the result's three bytes and three halfwords to
+ *   all ones (no result). Probably used to find a world/area record for the field.
+ * Globals: wlds_find_result, field_keep_word.
  */
 #include "../common/types.h"
 

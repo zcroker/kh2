@@ -1,8 +1,8 @@
 /*
- * System overview: Hachimitsu minigame: bump a gopher's hit counters, play the sound once all three
- *   counts add up, never written in C before.
- * Functions: func_002d9588.
- * Uses: Ti::MGObj, YS::OBJ.
+ * System overview: one function of the honey (Hachimitsu) minigame in the Hundred Acre Wood.
+ * What it does in the game: bumps a gopher's hit counters and plays a sound once all three counts
+ *   add up.
+ * Connections: the rest of the Hundred Acre Wood minigame code (Ti).
  */
 // Linked unit 0x002d9588-0x002d96d8 (Hachimitsu minigame: bump a gopher's hit counters, play the sound once all three counts add up;
 // was whole asm in src/anon/asm_002d9588.s, never written in C before).

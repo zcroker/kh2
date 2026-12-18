@@ -1,6 +1,8 @@
 /*
- * System overview: Probably standalone helpers: align_and_zero_fill.
- * Functions: align_and_zero_fill.
+ * System overview: a start-up helper from crt0.
+ * What it does in the game: clears memory from one address to another (bytes up to 16-byte
+ *   alignment, then quadwords, then the tail); used at boot to zero the .bss section.
+ * Main functions: align_and_zero_fill (register inputs v0/v1).
  */
 // Linked unit 0x00100228-0x001002a0.
 #include "../common/types.h"

@@ -1,7 +1,10 @@
 /*
- * System overview: Probably standalone helpers: cmtutorial_make_gra_name.
- * Functions: cmtutorial_make_gra_name.
- * Uses: cm_tutorial_table, sprintf.
+ * System overview: a helper of the camp menu tutorial screen.
+ * What it does in the game: cmtutorial_make_gra_name formats the picture file name of a tutorial
+ *   page from cm_tutorial_table, picking the language column (or a default when the entry has no
+ *   version for that language).
+ * Globals: cm_tutorial_table.
+ * Connections: Tz::CmTutorial::Setup (unit_00283f50.cpp) loads the file.
  */
 // Linked unit 0x00283eb8-0x00283f50 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

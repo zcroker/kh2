@@ -1,8 +1,9 @@
 /*
- * System overview: Starts a task once and clears the handle when the task ends. Linked unit.
- * Classes: SINGLETON_TASK (1).
- * Functions: SINGLETON_TASK::start, on_task_end.
- * Uses: TASK_MANAGER.
+ * System overview: a "singleton task" helper.
+ * What it does in the game: SINGLETON_TASK::start creates the owner's task with the task manager
+ *   only when it is not already running, and the end callback clears the handle, so at most one
+ *   copy of that task runs at a time.
+ * Connections: TASK_MANAGER::create_task.
  */
 #include "../common/types.h"
 

@@ -1,8 +1,8 @@
 /*
- * System overview: Rect pair helper (0x14b518-0x14b5e0), between unit_0014b150.cpp and rect.cpp: a
- *   C function.
- * Classes: dk::RectBase (1).
- * Functions: dk::RectBase::setMirror.
+ * System overview: one helper of the 2D rectangle code (dk::RectBase).
+ * What it does in the game: dk::RectBase::setMirror flips a rectangle pair by swapping its X, Y or
+ *   both corner coordinates, depending on the mode; used to draw mirrored sprites.
+ * Connections: the rest of the rectangle code (unit_0014b150.cpp and rect.cpp).
  */
 #include "../common/types.h"
 

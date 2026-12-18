@@ -1,10 +1,9 @@
 /*
- * System overview: Tz__CmCustom__SetupTop: creates up to four menu entry objects (one per active
- *   slot) and, for slot 0, a linked label.
- * Classes: Tz::CmCustom (1).
- * Functions: Tz::CmCustom::SetupTop.
- * Uses: Tz::CmNewFlg, Tz::SelHist, camp_menu_lay, camp_menu_list_sel, cm_top_party_info,
- *   tz_menu_priority.
+ * System overview: part of the camp menu "Customize" page (Tz::CmCustom).
+ * What it does in the game: Tz::CmCustom::SetupTop builds the top list of the page: up to four
+ *   entries (shortcut sets, magic and others), one per active slot, with their "new" marks, and a
+ *   linked label for the first slot.
+ * Connections: the other Tz camp menu pages and the 2D sprite library.
  */
 // Linked unit 0x0026ee78-0x0026f0a0.
 // Tz__CmCustom__SetupTop: creates up to four menu entry objects (one per active slot) and, for slot 0, a linked label.

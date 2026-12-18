@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of dk::RadarRect.
- * Functions: dk::RadarRect::createRect.
- * Uses: dk::RectBase, dk::Ft4Base, dk::Tim2, rectbase_set_uv_point.
+ * System overview: the window frame of the radar (mini map, dk::Radar).
+ * What it does in the game: RadarWin::init sets up the window sprites: back panel, four edges, four
+ *   corners, a body sized from the texture and an icon, with their textures, sizes, colours, UVs,
+ *   flips and scale.
+ * Connections: dk::RectBase (setGsUV) and the rest of the radar code.
  */
 // Linked unit: 0x0015b7f8 (was whole asm). dk::Radar window set-up: back panel, four edges, four corners,
 // body sized from the texture, icon. Plain member function; the edges are indexed directly in every call

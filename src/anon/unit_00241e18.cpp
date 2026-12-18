@@ -1,8 +1,9 @@
 /*
- * System overview: Tz::MCard tail.
- * Classes: Tz::MCard (2).
- * Functions: mcard_pick_random_available_entry, Tz::MCard::ChgWorldName, Tz::MCard::GetMCInfo.
- * Uses: dk::Clock, m_card_info.
+ * System overview: the end of the memory card (save/load) screen code (Tz::MCard).
+ * What it does in the game: picks a random available entry seeded from the play time (probably a
+ *   hint or background picture), and MCard::ChgWorldName tells whether world 4's name is revealed
+ *   yet, so save files show the right world name.
+ * Connections: the rest of Tz::MCard and the story flags.
  */
 // Linked unit 0x00241e18-0x00241f20: Tz::MCard tail.
 #include "../common/types.h"

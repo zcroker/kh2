@@ -1,7 +1,10 @@
 /*
- * System overview: Linkonce (template) copies of game code that the linker gathered after the
- *   toolchain libraries.
- * Functions: offset_table_get_u16.
+ * System overview: one out-of-line (linkonce) helper that the linker placed after the toolchain
+ *   libraries.
+ * What it does in the game: wt_00324750 (offset_table_get_u16) looks up an entry in a table of
+ *   offsets with a u16 count; with index -1 it scans the table. Probably used by the data archives
+ *   that the menus and field code read.
+ * Connections: the game code that included the inline definition (libdk sprites, camp menu).
  */
 // Linked unit 0x00324750: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.

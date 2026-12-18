@@ -1,6 +1,9 @@
 /*
- * System overview: Functions of YS::PRIZEEFFECT.
- * Functions: YS::PRIZEEFFECT::Init.
+ * System overview: start-up of the prize effect manager (YS::PRIZEEFFECT), the sparkles and effects
+ *   shown with prizes (orbs, munny, items).
+ * What it does in the game: YS::PRIZEEFFECT::Init resets the manager's flags and float values.
+ * Globals: ys_prize_effect_manager.
+ * Connections: the prize file (unit_001cc048.cpp and neighbours).
  */
 // Linked unit 0x001c70e8-0x001c7148.
 #include "../common/types.h"

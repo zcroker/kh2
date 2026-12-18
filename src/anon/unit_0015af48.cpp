@@ -1,11 +1,11 @@
 /*
- * System overview: Dk__BILLBOARD__init: allocates the target-system objects through the heap
- *   allocator (a 0x24 list, a 0x1b8 object, then a 0x340 or 0x24 object depending on
- *   mapfile_get_bar24_data / mapfile_get_bar25_data).
- * Classes: dk::BILLBOARD (1).
- * Functions: dk::BILLBOARD::init.
- * Uses: dk_billboard_disable_reason_vtable, dk_billboard_place_vtable, dk_obj2d_heap,
- *   dk_obj2d_vtable.
+ * System overview: start-up of the billboard system (dk::BILLBOARD), the 2D markers drawn over
+ *   targets in the field.
+ * What it does in the game: dk::BILLBOARD::init allocates the marker list and target objects from
+ *   the 2D heap, choosing the big target sprite only when the map file has the needed data.
+ * Globals: dk_obj2d_heap and the vtables of the guide, "disable reason" and place markers.
+ * Connections: mapfile_get_bar24_data / mapfile_get_bar25_data (map file parts that decide the
+ *   marker type), dk::Sprite.
  */
 // dk__BILLBOARD__init: allocates the target-system objects through the heap allocator (a 0x24 list, a 0x1b8 object,
 // then a 0x340 or 0x24 object depending on mapfile_get_bar24_data / mapfile_get_bar25_data).

@@ -1,11 +1,10 @@
 /*
- * System overview: Movie playback (the movie overlay "ovl_movie.x", its heap, the pause flag and
- *   the sound pause count). Linked unit; the globals are .data at 0x3638c0.
- * Classes: MOVIE (3), Tz::MenuSound (1).
- * Functions: MOVIE::ensure, MOVIE::init, Tz::MenuSound::isPauseActive, MOVIE::functionCall,
- *   movie_overlay_load, movie_overlay_loaded, movie_sound_pause_request, qwbuf_select_by_pause.
- * Uses: MENU, YS::CACHE_BUFF, YS::FILE, kn::MemoryAllocator, FlushCache, wtarget_01f18014,
- *   qwbuf_use_ram, qwbuf_use_scratchpad.
+ * System overview: movie (FMV) playback support.
+ * What it does in the game: loads the movie overlay "ovl_movie.x" with its own heap, calls into it
+ *   by function id (functionCall), and keeps the pause flag and a sound pause count so menu sounds
+ *   and BGM pause while a movie plays.
+ * Main functions: functionCall, MenuSound::isPauseActive.
+ * Globals: the overlay and pause state (.data at 0x3638c0).
  */
 #include "../common/types.h"
 

@@ -1,8 +1,8 @@
 /*
- * System overview: Scroll bar position update.
- * Classes: Tz::ScrollBar (1).
- * Functions: Tz::ScrollBar::SetPos.
- * Uses: multiseq_set_item_pair.
+ * System overview: part of the menu scroll bar (Tz::ScrollBar).
+ * What it does in the game: Tz::ScrollBar::SetPos stores the new list position, then sizes and
+ *   places the bar: its length from the visible part of the list and its offset from the position.
+ * Connections: used by the camp menu and Journal lists.
  */
 // Linked unit 0x0028be78-0x0028bfc0 (scroll bar position update; was whole asm in src/anon/batch_w3884.s).
 #include "../common/types.h"

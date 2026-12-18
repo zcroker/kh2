@@ -1,7 +1,8 @@
 /*
- * System overview: A ppp init (never written as a separate match, no layout.tsv row), alone between
- *   two files that are not linked yet. Stores rotated: gcc emits the last zero store first.
- * Functions: func_001ff928.
+ * System overview: the init step of one ryj particle program.
+ * What it does in the game: when an effect part starts, sets the first field of its work to 31 and
+ *   clears the rest.
+ * Connections: the same init appears in unit_001f95a8.cpp and unit_001ff0e0.cpp.
  */
 // Linked unit 0x1ff928-0x1ff958: a ppp init (never written as a separate match, no layout.tsv row),
 // alone between two files that are not linked yet. Stores rotated: gcc emits the last zero store first.

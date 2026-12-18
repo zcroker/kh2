@@ -1,11 +1,11 @@
 /*
- * System overview: The "KH2S" save header (magic, region code, version, a random key and flags,
- *   then 152 words OR-ed from the save RAM). Linked unit.
- * Classes: SysDataKH2 (6).
- * Functions: SysDataKH2::Init, SysDataKH2::MergeProgress, SysDataKH2::SetGameClear,
- *   SysDataKH2::Update, SysDataKH2::isGameClear, SysDataKH2::isValidHeader, get_region_code,
- *   save_header_kh2s_merge_words, save_header_kh2s_update.
- * Uses: kn, REGION, getSaveRam, memset.
+ * System overview: the "KH2S" system save header (SysDataKH2).
+ * What it does in the game: builds the header (magic, region code, version 1, a random key and
+ *   flags), checks it when loading, keeps the "game cleared" flag, and ORs 152 words of progress
+ *   bits from the save data into it, so the system file remembers progress over all saves.
+ * Main functions: SysDataKH2::Init, get_region_code (Japan, US or Europe), isValidHeader,
+ *   isGameClear/SetGameClear, MergeProgress, Update and the word-merge helpers.
+ * Connections: the save/load screens and the memory card code.
  */
 #include "../common/types.h"
 

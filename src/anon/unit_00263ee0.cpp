@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of Tz::IShopInfo.
- * Functions: Tz::IShopInfo::GetShopTbl.
- * Uses: Tz::IShopInfo, YS::MENUFLAG, get_global_36f1d0, ishopinfo_add_other_shop_items.
+ * System overview: the item list of a shop (Tz::IShopInfo).
+ * What it does in the game: Tz::IShopInfo::GetShopTbl builds the list of items a given shop sells:
+ *   it checks each item's data and unlock (story) flags, then adds the extra shop items.
+ * Connections: the shop menu screens and the item and story flag tables.
  */
 // Linked unit 0x00263ee0-0x002640a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/cmenu_item.hpp"

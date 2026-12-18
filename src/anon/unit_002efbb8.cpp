@@ -1,8 +1,10 @@
 /*
- * System overview: The "COM" save header (magic, region code, version, flags). Linked unit.
- * Classes: SysDataCOM (1).
- * Functions: SysDataCOM::isValidHeader, save_region_code, func_002efc70.
- * Uses: REGION.
+ * System overview: the "COM" save header (SysDataCOM), probably the common part of the system save
+ *   data.
+ * What it does in the game: returns the region code (Japan, US or Europe) and checks that a "COM"
+ *   header has the right magic, region and version 1, and whether its two flag bits are set.
+ * Main functions: save_region_code, SysDataCOM::isValidHeader, func_002efc70 (flag check).
+ * Connections: the "KH2S" header code in unit_002ef938.cpp and the save/load screens.
  */
 #include "../common/types.h"
 

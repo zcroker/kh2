@@ -1,10 +1,9 @@
 /*
- * System overview: C2 (gap, 0x1c5168) and C1 (0x1c51a0) constructors of the spawner group (base
- *   ctor 0x1db8f8, vtable 0x351cd8). The file starts here, after the previous file's _GLOBAL__D_
- *   stub at 0x1c5148.
- * Classes: YS::CROWD_M_EX760 (1).
- * Functions: YS::CROWD_M_EX760::CROWD_M_EX760, func_001c5168.
- * Uses: YS::CROWDOBJ, ys_crowd_m_ex760_vtable.
+ * System overview: the start of the crowd spawner file.
+ * What it does in the game: the two constructor copies of the EX760 crowd spawner run the base
+ *   constructor and set the vtable; the spawner probably creates groups of crowd enemies or extras.
+ * Main functions: func_001c5168 (C2 copy), YS__CROWD_M_EX760__CROWD_M_EX760 (C1).
+ * Connections: the rest of the file is unit_001c5b90.cpp and unit_001c6c60.cpp.
  */
 // 0x1c5168-0x1c51d8: C2 (gap, 0x1c5168) and C1 (0x1c51a0) constructors of the spawner group
 // (base ctor 0x1db8f8, vtable 0x351cd8). The file starts here, after the previous file's

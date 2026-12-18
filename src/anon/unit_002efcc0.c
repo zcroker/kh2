@@ -1,7 +1,8 @@
 /*
- * System overview: Backwards LZ-style decompressor, in place: the stream ends with a key byte
- *   (after zero padding) and is read from the end towards buf.
- * Functions: lz_decompress_backward.
+ * System overview: a data decompressor.
+ * What it does in the game: lz_decompress_backward unpacks LZ-style compressed data in place,
+ *   reading from the end of the buffer towards the start (the stream ends with a key byte after
+ *   zero padding); probably used for compressed save or game data.
  */
 #include "../common/types.h"
 

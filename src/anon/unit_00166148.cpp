@@ -1,9 +1,9 @@
 /*
- * System overview: Dk__Tim2__loadImage: uploads a texture (two halves when size > 32767) and its
- *   CLUT, returns the TEX0 value. Row.
- * Classes: dk::Tim2 (1).
- * Functions: dk::Tim2::loadImage.
- * Uses: ceil_log2, sceGsExecLoadImage, sceGsSetDefLoadImage.
+ * System overview: texture loading for TIM2 images.
+ * What it does in the game: dk::Tim2::loadImage uploads a TIM2 picture to GS video memory at a
+ *   given block (in two halves when it is large) and its colour table (CLUT), then returns the TEX0
+ *   register value that draws with it.
+ * Connections: used by the 2D and model code that draws TIM2 textures (dk library).
  */
 /* dk__Tim2__loadImage: uploads a texture (two halves when size > 32767) and its CLUT, returns the TEX0 value. Row needs -fno-strict-aliasing: the texture parameters are plain locals that reload spills, and without strict aliasing their stack slots conflict with the header loads in sched2. cpsm is a named zero so the 1<<61 term stays outermost in the OR tree. */
 #include "../common/types.h"

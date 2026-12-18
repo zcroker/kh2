@@ -1,7 +1,10 @@
 /*
- * System overview: Probably standalone helpers: pppRyjMegaBirthDes.
- * Functions: pppRyjMegaBirthDes, func_002056b8.
- * Uses: pppFree, ppp_data_header, sceVu0UnitMatrix.
+ * System overview: start and end of the RyjMegaBirth particle program (ryj effects).
+ * What it does in the game: the init resets the part's matrix, counters and the shared matrix;
+ *   pppRyjMegaBirthDes frees the effect's buffers when it ends.
+ * Main functions: func_002056b8 (init), pppRyjMegaBirthDes (teardown).
+ * Connections: the emit steps in unit_0020a510.cpp and unit_0020bdb0.cpp; the work area sits at obj
+ *   + PppCmd::offs[2] + 0xa0.
  */
 // Linked unit 0x002056b8-0x00205798 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

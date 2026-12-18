@@ -1,7 +1,9 @@
 /*
- * System overview: (C, -fno-schedule-insns): GS packet fill before whole-asm 0x20e960.
- * Functions: ppp_add_color_rect_packet.
- * Uses: dma_pri_list_add_b, ppp_perf_counters.
+ * System overview: a draw helper of the ryj particle code.
+ * What it does in the game: ppp_add_color_rect_packet fills a GS packet (tag, register pair, colour
+ *   widened from RGBA bytes and fixed values), sends it and bumps the packet counters, returning
+ *   the end of the packet.
+ * Connections: the whole-asm particle draw function that follows at 0x20e960.
  */
 // Linked unit 0x0020e8b0-0x0020e960 (C, -fno-schedule-insns): GS packet fill before whole-asm 0x20e960.
 #include "../common/types.h"

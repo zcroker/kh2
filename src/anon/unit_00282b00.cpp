@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of Tz::ItemInfo.
- * Functions: Tz::ItemInfo::MakeEquipMsg.
- * Uses: YS::MESSAGE, cmcomm_item_font_icon.
+ * System overview: part of the item information panel (Tz::ItemInfo).
+ * What it does in the game: Tz::ItemInfo::MakeEquipMsg builds the equipment text rows: for each
+ *   equipment type the names of the equipped items, or the type's icon and "empty" for empty slots.
+ * Connections: the camp menu equipment screens and the item tables.
  */
 // Linked unit 0x00282b00-0x00282c68 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

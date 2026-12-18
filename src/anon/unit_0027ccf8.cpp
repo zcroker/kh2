@@ -1,7 +1,9 @@
 /*
- * System overview: Functions of Tz::CmConfig.
- * Functions: Tz::CmConfig::CreateList.
- * Uses: camp_menu_lay, camp_menu_list_sel, cm_config_work, tz_menu_priority.
+ * System overview: part of the camp menu "Config" page (Tz::CmConfig).
+ * What it does in the game: Tz::CmConfig::CreateList builds the list of options (camera, vibration,
+ *   sound and the like) with their current values.
+ * Connections: Tz::CmConfig::UpdateList (unit_0027d008.cpp) refreshes the same list; the option
+ *   values come from the system config data.
  */
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"

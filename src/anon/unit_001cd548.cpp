@@ -1,10 +1,12 @@
 /*
- * System overview: PRIZE file tail (0x1cd548-0x1cd660): the static initialiser / teardown of the
- *   prize work object (0x1d499b0: member constructors, then the two 0xffff-filled id structs at
- *   0x1d5a970/0x1d5a974) and its _GLOBAL__I_ / (and more).
- * Functions: func_001cd640.
- * Uses: Ts::EDITSAVE, YS::SAVERAM_BATTLE, ryj::SAVERAM_GUMIBATTLE, clear_18x64_entries,
- *   clear_19_words, init_18x4_entries.
+ * System overview: the end of the PRIZE file (drops such as HP orbs, munny and items).
+ * What it does in the game: the static constructor/destructor builds or clears the prize work
+ *   object at start-up: the battle save data, Gummi battle data and edit-save members, then two
+ *   0xffff-filled id structs.
+ * Main functions: wt_001cd548 (the static init/teardown body) and its _GLOBAL__I_ / _GLOBAL__D_
+ *   stubs.
+ * Connections: the rest of the prize file is unit_001cc048.cpp, unit_001cc868.cpp and
+ *   unit_001cd078.cpp; the work object itself stays data.
  */
 #include "../common/types.h"
 

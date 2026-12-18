@@ -1,10 +1,10 @@
 /*
- * System overview: Game file 0x2f1a68-0x2f1b48: gumibattle/advice.bin (loaded into a static buffer;
- *   64-byte entries after an 8-byte header) and a flag bitset test/set on the bit array at
- *   0x33cae8.
- * Functions: bitmask_test, entry_ptr, gumi_advice_count, gumi_advice_load, func_002f1a68,
- *   func_002f1b10.
- * Uses: YS::FILE.
+ * System overview: the advice (hint) text data of the Gummi ship battles.
+ * What it does in the game: loads gumibattle/advice.bin into a static buffer and returns its entry
+ *   count and the 64-byte entries (after an 8-byte header); two helpers test and set bits in a flag
+ *   bit array, probably recording which advice was already shown.
+ * Main functions: gumi_advice_load, gumi_advice_count, entry_ptr, bitmask_test and the bit setter.
+ * Globals: the advice.bin load buffer and the bit array at 0x33cae8.
  */
 #include "../common/types.h"
 

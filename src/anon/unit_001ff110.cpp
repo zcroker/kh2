@@ -1,7 +1,8 @@
 /*
- * System overview: Probably standalone helpers: pppKeShpTail2X.
- * Functions: pppKeShpTail2X.
- * Uses: KeVu0CopyVecXYZ, ppp_cur_pobj, ppp_data_header, ppp_part_matrix.
+ * System overview: one particle program of the ryj effect system (tail/trail shapes).
+ * What it does in the game: pppKeShpTail2X updates a trail shape: each point moves toward the one
+ *   before it, then the matrix is applied, giving the streaks behind moving effects.
+ * Connections: the older version pppKeShpTail2 (unit_001f8dd0.cpp).
  */
 // Linked unit 0x001ff110-0x001ff350.
 #include "../common/types.h"

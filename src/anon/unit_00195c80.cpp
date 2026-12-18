@@ -1,6 +1,9 @@
 /*
- * System overview: One function from an old _gnsa file. It.
- * Functions: func_00195c80.
+ * System overview: a single maths helper kept in its own unit because it needs its own compiler
+ *   flags.
+ * What it does in the game: func_00195c80 probably normalises a vector in place with VU0 code
+ *   (makes it length 1 while keeping its direction).
+ * Connections: called by the neighbouring game object code.
  */
 // Linked unit 0x195c80-0x195d00: one function from an old _gnsa file. It needs -g
 // (empty call delay slots), which breaks other functions of the neighbouring units.

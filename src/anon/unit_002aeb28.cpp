@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of Tz::JmPuzzle.
- * Functions: Tz::JmPuzzle::InitInfo.
- * Uses: jm_puzzle_work, memset.
+ * System overview: part of the Journal's puzzle page (JmPuzzle).
+ * What it does in the game: JmPuzzle::InitInfo clears the puzzle page work and sets its starting
+ *   flags.
+ * Connections: the other Journal (Jm) pages and the puzzle piece data.
  */
 // Linked unit 0x002aeb28-0x002aeba0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"

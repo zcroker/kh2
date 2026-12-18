@@ -1,7 +1,8 @@
 /*
- * System overview: Functions of ryj::EFFECT.
- * Functions: ryj::EFFECT::SortEffect.
- * Uses: kn, ryj::EFFECT, ryj, pppIsDrawFirst, pppIsDrawLast, ryj_effect_allocator, ryj_effect_list.
+ * System overview: one function of the ryj effect manager (ryj::EFFECT).
+ * What it does in the game: ryj::EFFECT::SortEffect probably reorders the active effects (for
+ *   example by draw priority or depth) before they are drawn.
+ * Connections: the rest of the ryj effect library (PAX particles, effect managers).
  */
 #include "../common/types.h"
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;

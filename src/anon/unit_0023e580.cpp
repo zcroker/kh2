@@ -1,9 +1,9 @@
 /*
- * System overview: Motion change of one slot of the 4-slot model viewer (Mgr23da00 in
- *   unit_0023d260), never written as a separate match (no layout.tsv row). The draw before it
- *   (0x23e188) is not linked yet.
- * Functions: func_0023e580.
- * Uses: YS::OBJDATA.
+ * System overview: one function of the 4-slot model viewer (Mgr23da00, see unit_0023d260.cpp),
+ *   probably a debug or gallery viewer.
+ * What it does in the game: changes the motion (animation) of the model in one slot and loads that
+ *   motion.
+ * Connections: the rest of the viewer in unit_0023d260.cpp.
  */
 // Linked unit 0x23e580-0x23e5d0: motion change of one slot of the 4-slot model viewer (Mgr23da00 in
 // unit_0023d260), never written as a separate match (no layout.tsv row). The draw before it (0x23e188) is

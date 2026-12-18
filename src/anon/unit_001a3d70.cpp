@@ -1,8 +1,9 @@
 /*
- * System overview: YS::EFFECT file tail (0x1a3d70-0x1a3e70): the static initialiser / teardown of
- *   the effect work (0x1c6cae0, a ryj::PAX, and the 4+1 words at 0x1c6cb00, all defined in
- *   effect.cpp) and its _GLOBAL__I_ / _GLOBAL__D_ stubs (and more).
- * Functions: func_001a3e50.
+ * System overview: the end of the YS::EFFECT file.
+ * What it does in the game: the static constructor/destructor sets up and tears down the effect
+ *   system's work (a ryj::PAX and a few words) at start-up and exit.
+ * Main functions: YS__EFFECT__static_init_destruct and its _GLOBAL__I_ / _GLOBAL__D_ stubs.
+ * Connections: the effect work is defined in effect.cpp; the ryj effect library.
  */
 #include "../common/types.h"
 

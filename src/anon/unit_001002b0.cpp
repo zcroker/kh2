@@ -1,6 +1,10 @@
 /*
- * System overview: Functions of call_.
- * Functions: frame_dummy, __do_global_dtors_aux, call_::do_global_dtors_aux, call_frame_dummy.
+ * System overview: the C runtime helpers at the start of the program text (from crtbegin).
+ * What it does in the game: nothing game-specific; at exit __do_global_dtors_aux runs the global
+ *   destructors once and removes the exception frame info, and frame_dummy registers the exception
+ *   frame info at start-up. A few empty stubs keep the original layout.
+ * Main functions: __do_global_dtors_aux, call___do_global_dtors_aux, frame_dummy.
+ * Connections: __register_frame_info / __deregister_frame_info in src/libgcc/unwind-dw2-fde.c.
  */
 // Linked unit 0x001002b0-0x001003c8.
 #include "../common/types.h"

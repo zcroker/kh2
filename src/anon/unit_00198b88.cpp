@@ -1,10 +1,12 @@
 /*
- * System overview: Event slots, part 1 (0x198b88-0x198d50): reset, lookup and allocation of the 16
- *   event slots.
- * Classes: YS::SIGNAL_HOOK (1).
- * Functions: YS::SIGNAL_HOOK::Search, signal_hook_call, signal_hook_exists, signal_hook_get_f14,
- *   signal_hook_get_or_add, signal_hook_pool_init.
- * Uses: YS::SIGNAL_HOOK, EVENT88.
+ * System overview: the 16 event (signal hook) slots, part 1.
+ * What it does in the game: each slot ties a key pair (a, b) to a sound, a flag, resources and
+ *   entries to run, and a YS::JUMPER; game code fires a signal and the matching hook runs.
+ * Main functions: signal_hook_pool_init (reset), YS__SIGNAL_HOOK__Search (exact match first, then a
+ *   wildcard key), signal_hook_get_or_add, signal_hook_call, signal_hook_exists,
+ *   signal_hook_get_f14.
+ * Globals: the slot array (16 x 88 bytes at 0x1c61b48).
+ * Connections: part 2 is unit_00198e40.cpp; the slot constructor stays outside the units.
  */
 // Event slots, part 1 (0x198b88-0x198d50): reset, lookup and allocation of the 16 event slots.
 // The slot constructor (0x198d50 C2, 0x198dc0 C1) stays outside the units: its C1 copy calls an

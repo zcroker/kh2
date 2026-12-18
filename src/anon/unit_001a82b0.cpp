@@ -1,6 +1,9 @@
 /*
- * System overview: Functions of YS::TREASURE::TABLE.
- * Functions: YS::TREASURE::TABLE::Each.
+ * System overview: one function of the treasure chest table (YS::TREASURE::TABLE).
+ * What it does in the game: YS::TREASURE::TABLE::Each steps through the 12-byte treasure entries:
+ *   the first entry when given null, otherwise the next one, or null at the end.
+ * Globals: the treasure table at D_01c6cb98.
+ * Connections: the treasure chest code (YS::TREASURE) and the area data.
  */
 // Linked unit 0x001a82b0-0x001a82f0.
 #include "../common/types.h"

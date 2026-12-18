@@ -1,12 +1,13 @@
 /*
- * System overview: Ti::MG_EHSidecar (the side-car shooting minigame), second part 0x2e2d18-0x2e2ed0
- *   (after 0x2e2c98). Linked unit. The vtables and task tables (0x362e80-0x362f48) stay retail
- *   data.
- * Classes: Ti::MG_EHSidecar (5).
- * Functions: Ti::MG_EHSidecar::IsPointMoving, Ti::MG_EHSidecar::current_move_to_next_point,
- *   Ti::MG_EHSidecar::current_move_to_prev_point, Ti::MG_EHSidecar::PlayPath,
- *   Ti::MG_EHSidecar::GetCurrentPoint.
- * Uses: Ti::MG_EHSidecar, Ti::MiniGame, ti_mini_game_current.
+ * System overview: second part of the side-car shooting minigame (Ti::MG_EHSidecar), probably a ride
+ *   shooting section in world EH.
+ * What it does in the game: queues the next path and its argument on the running minigame, moves to
+ *   the next point (called by a trap) and returns the current point.
+ * Main functions: Ti__MG_EHSidecar__PlayPath, MoveToNextPoint wrapper,
+ *   MG_EHSidecar::GetCurrentPoint.
+ * Globals: the vtables and task tables stay retail data; the up vector is set by the static
+ *   initialiser.
+ * Connections: the first part at 0x2e2c98 and the minigame base classes (Ti).
  */
 #include "../common/types.h"
 #include "unit_002e1908_structs.hpp"

@@ -1,9 +1,8 @@
 /*
- * System overview: One function between the whole-asm functions 0x109708 and 0x1097e8. Each
- *   function keeps the declarations of the source it was.
- * Classes: kn::VU1Draw (1).
- * Functions: kn::VU1Draw::entryImage.
- * Uses: kn::VU1Draw, forward_sub24_to_133980.
+ * System overview: one function of the VU1 model drawing code (kn::VU1Draw).
+ * What it does in the game: kn::VU1Draw::entryImage adds a texture image to the VU1 draw packet
+ *   when it is not yet in video memory, and returns whether it did.
+ * Connections: the whole-asm draw functions on either side (0x109708 and 0x1097e8).
  */
 #include "../common/types.h"
 
