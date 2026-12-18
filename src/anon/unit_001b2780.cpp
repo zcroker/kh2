@@ -2733,7 +2733,7 @@ namespace n001b5ef0 {
 // ---- 001b5ef0
 extern u32 D_00351214 asm("D_00351214");
 union UDf_001b5ef0 { u8* p; void (*f)(); u32 i; };
-extern UDf_001b5ef0 D_00351180 asm("D_00351180");
+extern UDf_001b5ef0 ys_changein_thread asm("ys_changein_thread");
 extern u8 ys_mutex_1[] asm("ys_mutex_1");
 void YS__CHANGEIN__Thread() asm("YS__CHANGEIN__Thread");
 void func_001b5fe0() asm("func_001b5fe0");
@@ -2746,7 +2746,7 @@ void YS__CHANGEIN__Start(u8* p) {
     u8* t = TASK_MANAGER__create_thread(D_00351214, 0, 2, YS__CHANGEIN__Thread, 8192);
     ((TASK*)t)->arg = p;
     ((TASK*)t)->finalizer_fn = func_001b5fe0;
-    D_00351180.p = t;
+    ys_changein_thread.p = t;
     func_001c8d80(ys_mutex_1, 2);
     U1B_OBJ(p)->flags_108 |= 0x100;
 }
@@ -2786,13 +2786,13 @@ void func_001b5fe0(u32 taskArg) {
     party_move_member_to_last(v0, task->work);
     YS__VOICE__ReadEnd();
     func_001c8d98((u32)&ys_mutex_1, 2);
-    D_00351180 = 0;
+    ys_changein_thread = 0;
 }
 }  // namespace n001b5fe0
 
 // 001b6038 (was src/anon/auto200_999.cpp)
 namespace n001b6038 {
-extern u8 D_00351180 asm("D_00351180");
+extern u8 ys_changein_thread asm("ys_changein_thread");
 extern u8 D_00351214 asm("D_00351214");
 void to_1025f8(u32, u32) asm("_Z9to_1025f8jj");
 /*TARGET 001b6038*/
@@ -2802,7 +2802,7 @@ void YS__CHANGEIN__Stop() asm("_Z18YS__CHANGEIN__Stopv");
 // 0x001d5698: definition moved into src/anon/unit_001d4f40.cpp
 
 void YS__CHANGEIN__Stop() {
-    u32 handle = *(u32 *)&D_00351180;
+    u32 handle = *(u32 *)&ys_changein_thread;
     if (handle == 0) {
         return;
     }

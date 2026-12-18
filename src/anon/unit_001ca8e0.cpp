@@ -21,24 +21,24 @@
 // ---- 001ca8e0 from src/anon/tiny_auto80_queue.cpp
 extern u32 D_00351fe4_g asm("ys_prize_po_instance");
 namespace n001ca8e0 {
-extern u8* D_0036e180 asm("D_0036e180");
+extern u8* ys_prize_po_table asm("ys_prize_po_table");
 // Returns a value from the 100 Acre Wood prize table.
 f32 YS__PRIZE_PO__table_field4(u32 a0) asm("_Z26YS__PRIZE_PO__table_field4j");
 f32 YS__PRIZE_PO__table_field4(u32 a0) {
     a0 = a0 << 4;
-    YsPoTableEntry* p = (YsPoTableEntry*)((u8*)&D_0036e180 + a0);
+    YsPoTableEntry* p = (YsPoTableEntry*)((u8*)&ys_prize_po_table + a0);
     return p->field_4;
 }
 }  // namespace n001ca8e0
 
 // ---- 001ca8f8 from src/anon/tiny_auto80_queue.cpp
 namespace n001ca8f8 {
-extern u8 D_00351fd8 asm("D_00351fd8");
-extern u8 D_00351fe0 asm("D_00351fe0");
+extern u8 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
+extern u8 ys_prizeeffect_po_get_param_b asm("ys_prizeeffect_po_get_param_b");
 void YS__PRIZEEFFECT_PO__set_get_param(f32 a0, f32 a1) asm("_Z33YS__PRIZEEFFECT_PO__set_get_paramff");
 void YS__PRIZEEFFECT_PO__set_get_param(f32 a0, f32 a1) {
-    *(f32*)&D_00351fd8 = a0;
-    *(f32*)&D_00351fe0 = a1;
+    *(f32*)&ys_prizeeffect_po_get_param_a = a0;
+    *(f32*)&ys_prizeeffect_po_get_param_b = a1;
 }
 }  // namespace n001ca8f8
 
@@ -129,7 +129,7 @@ struct Obj1832 {
     s32 b8;
 };
 extern u8 D_001cad40 asm("D_001cad40");
-extern f32 D_00351fd8 asm("D_00351fd8");
+extern f32 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
 extern void* ti_mini_game_current asm("ti_mini_game_current");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get() asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 s32 kn__vrand(s32) asm("kn__vrand");
@@ -148,7 +148,7 @@ bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) {
         QM1832* m = ((QM1832* (*)(void**))((void**)*o)[41])(o);
         *d = *m * self->pos;
         self->dir.w = norm1832(d);
-        self->f40 = D_00351fd8;
+        self->f40 = ys_prizeeffect_po_get_param_a;
         self->fn = &D_001cad40;
         void* g = ti_mini_game_current;
         ((void (*)(void*, s32, s32))((void**)*(void**)g)[10])(g, 1, *self->p4c);
@@ -235,8 +235,8 @@ struct W2023Pl;
 typedef W2023M* (*W2023PlFn)(W2023Pl*);
 struct W2023Pl { W2023PlFn* vt; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern f32 D_00351fd8 asm("D_00351fd8");
-extern f32 D_00351fe0 asm("D_00351fe0");
+extern f32 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
+extern f32 ys_prizeeffect_po_get_param_b asm("ys_prizeeffect_po_get_param_b");
 W2023Pl* W2023_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
 s32 W2023_ctarget(W2023Pl*) asm("_Z17YS__OBJ__is_existjjjj");
 void W2023_rotateY(W2023M*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
@@ -251,15 +251,15 @@ s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o)
     f32 t;
     o->timer -= dk_vsync_func_frame_time;
     if (o->timer <= 0.0f || !W2023_ctarget(pl)) return 0;
-    t = o->timer / D_00351fd8;
+    t = o->timer / ys_prizeeffect_po_get_param_a;
     W2023V v = o->vel;
     v *= o->vel.w * t;
     f32 one = 1.0f;
     v.w = one;
     W2023M m;
     fmatrix_set_identity(&m);
-    if (o->dir) W2023_rotateY(&m, float_bucket_index_c(D_00351fe0 * (one - t)));
-    else W2023_rotateY(&m, float_bucket_index_c(-D_00351fe0 * (one - t)));
+    if (o->dir) W2023_rotateY(&m, float_bucket_index_c(ys_prizeeffect_po_get_param_b * (one - t)));
+    else W2023_rotateY(&m, float_bucket_index_c(-ys_prizeeffect_po_get_param_b * (one - t)));
     m = W2023Mul(*pl->vt[40](pl), m);
     o->pos = W2023MulV(m, v);
     o->b16 = t * 255.0f;
@@ -295,7 +295,7 @@ struct TgtVt1941 { void* f[40]; Mot1941* (*get)(Tgt1941*); };
 struct Tgt1941 { TgtVt1941* vt; };
 struct Ob1941 { Q1941 pos; u8 pad0[6]; u8 b22; u8 pad1[41]; f32 f64; u8 pad2[44]; Q1941 v112; u8 pad3[32]; f32 f160; u8 pad4[4]; f32 f168; f32 f172; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern f32 D_00351fd8 asm("D_00351fd8");
+extern f32 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
 Tgt1941* func_002d1260(void) asm("func_002d1260");
 s32 YS__OBJ__is_exist(Tgt1941*) asm("YS__OBJ__is_exist");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
@@ -310,7 +310,7 @@ s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) {
     self->f64 -= dk_vsync_func_frame_time;
     if (self->f64 <= 0.0f || !YS__OBJ__is_exist(t)) return 0;
     self->f160 += self->f168 * dk_vsync_func_frame_time;
-    f32 k = self->f64 / D_00351fd8;
+    f32 k = self->f64 / ys_prizeeffect_po_get_param_a;
     f32 a = float_bucket_index_c(self->f160);
     self->pos.x = cosf(a);
     self->pos.y = sinf(a);
@@ -360,8 +360,8 @@ struct Pl1567;
 struct PlVt1567 { u8 pad[0xa0]; u8* (*get)(Pl1567*); };
 struct Pl1567 { PlVt1567* vt; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern f32 D_00351fd8 asm("D_00351fd8");
-extern f32 D_00351fe0 asm("D_00351fe0");
+extern f32 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
+extern f32 ys_prizeeffect_po_get_param_b asm("ys_prizeeffect_po_get_param_b");
 Pl1567* func_002d1260(void) asm("func_002d1260");
 s32 YS__OBJ__is_exist(Pl1567*) asm("YS__OBJ__is_exist");
 void fmatrix_set_identity(QM1567b*) asm("fmatrix_set_identity");
@@ -374,13 +374,13 @@ s32 uc1567(u8* o, u32, u32, u32) {
     Pl1567* pl = func_002d1260();
     ((YsPrizeEffect*)o)->timer -= dk_vsync_func_frame_time;
     if (((YsPrizeEffect*)o)->timer <= 0.0f || !YS__OBJ__is_exist(pl)) return 0;
-    f32 t = ((YsPrizeEffect*)o)->timer / D_00351fd8;
+    f32 t = ((YsPrizeEffect*)o)->timer / ys_prizeeffect_po_get_param_a;
     QV1567b v(*(QV1567b*)((YsPrizeEffectPo*)o)->field_90);
     v.scale(((YsPrizeEffectPo*)o)->field_90[3] * t);
     v.w = 1.0f;
     QM1567b m;
     fmatrix_set_identity(&m);
-    func_0011b768(&m, float_bucket_index_c(D_00351fe0 * (1.0f - t)));
+    func_0011b768(&m, float_bucket_index_c(ys_prizeeffect_po_get_param_b * (1.0f - t)));
     m.r[3] = *(QV1567b*)((YsObjMatrix*)pl->vt->get(pl))->trans;
     *(QV1567b*)o = m * v;
     ((YsPrizeEffect*)o)->alpha = (s32)(t * 255.0f);
@@ -521,7 +521,7 @@ struct W1985Self {
     f32 fa0, fa4, fa8, fac, fb0, fb4;
 };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern f32 D_00351fd8 asm("D_00351fd8");
+extern f32 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
 extern W1985Mgr* ti_mini_game_current asm("ti_mini_game_current");
 W1985Vec* Ti__MGOarashi__pre_camera_movement(W1985Mgr*) asm("Ti__MGOarashi__pre_camera_movement");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
@@ -553,7 +553,7 @@ u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
         W1985Pl* p = func_002d1260();
         w1985_vsub((W1985Vec*)self->v70, (W1985Vec*)((YsObjMatrix*)p->vt->fn160(p))->trans);
         self->f7c = w1985_vnorm((W1985Vec*)self->v70);
-        self->time = D_00351fd8;
+        self->time = ys_prizeeffect_po_get_param_a;
         self->fn = func_001caee0;
         ti_mini_game_current->vt->fn40(ti_mini_game_current, 1, *self->p4c);
         YS__PRIZEEFFECT_PO__play_se(self);
@@ -616,7 +616,7 @@ struct CB470 {
 };
 extern void* ti_mini_game_current asm("ti_mini_game_current");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern f32 D_00351fd8 asm("D_00351fd8");
+extern f32 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
 void func_001cb088(void) asm("func_001cb088");
 void YS__PRIZEEFFECT_PO__play_se(CB470*) asm("YS__PRIZEEFFECT_PO__play_se");
 bool minigame_current_call_slot32_thunk(CB470*) asm("minigame_current_call_slot32_thunk");
@@ -648,7 +648,7 @@ s32 u_call4_001cb470(CB470* o) {
             f32 len = NormQ(pv);
             o->vel.w = len;
             s32* q = o->f4c;
-            o->t = D_00351fd8;
+            o->t = ys_prizeeffect_po_get_param_a;
             o->f10 = (u32)func_001cb088;
             ((CB470F28)(*(void***)ti_mini_game_current)[0x28 / 4])(ti_mini_game_current, 1, *q);
             YS__PRIZEEFFECT_PO__play_se(o);
@@ -734,7 +734,7 @@ struct W1944Fx {
     f32 scale;
 };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern f32 D_00351fd8 asm("D_00351fd8");
+extern f32 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
 W1944Cam* func_002d1260() asm("func_002d1260");
 s32 YS__OBJ__is_exist(W1944Cam*) asm("YS__OBJ__is_exist");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
@@ -749,7 +749,7 @@ s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o)
     o->time -= dk_vsync_func_frame_time;
     if (o->time <= 0.0f || YS__OBJ__is_exist(cam) == 0) return 0;
     o->ang += o->angVel * dk_vsync_func_frame_time;
-    f32 r = o->time / D_00351fd8;
+    f32 r = o->time / ys_prizeeffect_po_get_param_a;
     f32 a = float_bucket_index_c(o->ang);
     o->v.x = cosf(a);
     o->v.y = sinf(a);
@@ -795,7 +795,7 @@ struct S {
     f32 fa0, fa4, fa8, fac, fb0, fb4;
 };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
-extern f32 D_00351fd8 asm("D_00351fd8");
+extern f32 ys_prizeeffect_po_get_param_a asm("ys_prizeeffect_po_get_param_a");
 extern ObjB* ti_mini_game_current asm("ti_mini_game_current");
 void func_001cb8a0() asm("func_001cb8a0");
 void YS__PRIZEEFFECT_PO__play_se(S*) asm("YS__PRIZEEFFECT_PO__play_se");
@@ -843,7 +843,7 @@ s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
             ObjA* c = func_002d1260();
             sub(q, (V4*)((YsObjMatrix*)c->vt->get(c))->trans);
             o->v70.w = nrm(q);
-            o->t = D_00351fd8;
+            o->t = ys_prizeeffect_po_get_param_a;
             o->state = (void*)func_001cb8a0;
             ti_mini_game_current->vt->f(ti_mini_game_current, 1, *o->p4c);
             YS__PRIZEEFFECT_PO__play_se(o);
@@ -1033,7 +1033,7 @@ static inline QWord* SetV(QWord* d, f32 x, f32 y, f32 z, f32 w)
 }
 extern s32 ys_prize_po_instance asm("ys_prize_po_instance");
 extern s32 ti_mini_game_current asm("ti_mini_game_current");
-extern QWord D_0036e180[] asm("D_0036e180");
+extern QWord ys_prize_po_table[] asm("ys_prize_po_table");
 void D_001cab08(void) asm("D_001cab08");
 void fmatrix_set_identity(Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(Mtx*, void*) asm("func_0011b7b0");
@@ -1053,7 +1053,7 @@ Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) {
         QWord v;
         MulMV(&m, SetV(&v, 0.0f, -YS__PRIZE_PO__table_field4(i), 0.0f, 0.0f), &t);
         VAdd(&v, p, &t);
-        Obj* o = YS__PRIZE_PO__appear(ys_prize_po_instance, &D_0036e180[i], &v, 0);
+        Obj* o = YS__PRIZE_PO__appear(ys_prize_po_instance, &ys_prize_po_table[i], &v, 0);
         o->fn = (void*)D_001cab08;
         o->flags |= 1;
         if (ti_mini_game_current && func_002ceb08() == 2) o->flags |= 2;
@@ -1069,7 +1069,7 @@ u8* YS__PRIZE_PO__appear(s32, void*, s32, s32) asm("YS__PRIZE_PO__appear");
 u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Rot(u32, u32, u32, u32) asm("YS__PRIZEEFFECT_PO__PhaseMovePO06Rot");
 u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Fall(u32, u32, u32, u32) asm("YS__PRIZEEFFECT_PO__PhaseMovePO06Fall");
 extern s32 ys_prize_po_instance asm("ys_prize_po_instance");
-extern u8 D_0036e180[] asm("D_0036e180");
+extern u8 ys_prize_po_table[] asm("ys_prize_po_table");
 typedef struct W2433_O { u8 pad[0x10]; void* fn; u8 pad2[0x28 - 0x14]; u32 fl; } W2433_O;
 // Spawns a po06 minigame prize of type `a1` at `a0` with the spinning (`a2` 0) or
 // falling (1) move routine. Returns the prize or null.
@@ -1077,7 +1077,7 @@ W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) asm("YS__PRIZE_PO__
 W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) {
     W2433_O* r = 0;
     if (ys_prize_po_instance != 0) {
-        W2433_O* o = (W2433_O*)YS__PRIZE_PO__appear(ys_prize_po_instance, D_0036e180 + a1 * 16, a0, 0);
+        W2433_O* o = (W2433_O*)YS__PRIZE_PO__appear(ys_prize_po_instance, ys_prize_po_table + a1 * 16, a0, 0);
         switch (a2) {
         case 0:
         default:
@@ -1097,7 +1097,7 @@ W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) {
 // ---- 001cbeb8 from src/anon/batch_w37.cpp
 namespace n001cbeb8 {
 extern void* ys_prize_po_instance asm("ys_prize_po_instance");
-extern u8 D_0036e180[] asm("D_0036e180");
+extern u8 ys_prize_po_table[] asm("ys_prize_po_table");
 u8* YS__PRIZE_PO__appear(void*, void*, void*, u32) asm("YS__PRIZE_PO__appear");
 void func_001cba90(void) asm("func_001cba90");
 // 100 Acre Wood minigame: makes prize `i` appear for minigame po_08 with its own phase
@@ -1107,7 +1107,7 @@ u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i) {
     u8* r = 0;
     void* m = ys_prize_po_instance;
     if (m) {
-        u8* v = YS__PRIZE_PO__appear(m, (YsPoTableEntry*)D_0036e180 + i, a, 0);
+        u8* v = YS__PRIZE_PO__appear(m, (YsPoTableEntry*)ys_prize_po_table + i, a, 0);
         ((YsPrizeEffect*)v)->phase_fn = (u32)func_001cba90;
         ((YsPrizeEffect*)v)->flags |= 3;
         r = v;
@@ -1118,10 +1118,10 @@ u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i) {
 
 // ---- 001cbf20 from src/anon/batch_w1669.cpp
 namespace n001cbf20 {
-extern f32 D_00351fe0 asm("D_00351fe0");
+extern f32 ys_prizeeffect_po_get_param_b asm("ys_prizeeffect_po_get_param_b");
 void unit_001ca8e0__static_init_destruct(u32 a0, u32 a1) asm("unit_001ca8e0__static_init_destruct");
 void unit_001ca8e0__static_init_destruct(u32 a0, u32 a1) {
-    if (a1 == 0xffff && a0 == 1) { D_00351fe0 = 4.7123885f; }
+    if (a1 == 0xffff && a0 == 1) { ys_prizeeffect_po_get_param_b = 4.7123885f; }
 }
 }  // namespace n001cbf20
 

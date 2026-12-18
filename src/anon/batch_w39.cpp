@@ -38,9 +38,9 @@ void align_and_zero_fill(void);  // 0x00100228: definition moved into src/anon/u
 int setjmp_qregs(void* jb);  // 0x00105550: definition moved into src/anon/unit_00105550.cpp
 
 // --- 0010ab08
-extern u8 D_00341060[];
-extern u8 D_00341270[];
-extern u8 D_00341480[];
+extern u8 kn_shadow_texture_soft_packet0[];
+extern u8 kn_shadow_texture_soft_packet1[];
+extern u8 kn_shadow_texture_soft_packet2[];
 void kn__Vif1__addGsDirectPacket(void*, int, u32);
 void kn__VU1Draw__shadowTextureSoft(int n);  // 0010ab08: moved to src/anon/unit_0010a918.cpp
 
@@ -83,21 +83,21 @@ struct S167b { u8 pad[384]; };
 extern S167a pad_ports_logical[];
 extern S167b pad_ports[];
 extern s32 ys_pad_button_map_index;
-extern u32 D_0034d780;
+extern u32 pad_button_map_depth;
 void pad_set_button_map(int);
 // 00167c30: moved to src/anon/unit_00167358.cpp
 
 // --- 0016f970
-extern u32 D_0034dc98;
+extern u32 ys_cache_buff_heap;
 extern u32 D_01c5f460[];
 u32 func_00106178(void*, int);
-extern u8 D_004f6440[];
+extern u8 ys_cache_buff_heap_mem[];
 void YS__CACHE_BUFF__init_heap(void);  // 0x0016f970: definition moved into src/anon/unit_0016e8f8.cpp
 
 // --- 00173348
 // Lazily registers the cleanup of a static vector, fills it and hands it out.
-extern s8 D_01c5f4d0;
-extern Vec4 D_01c5f4e0;
+extern s8 ys_trap_bg_normal_guard;
+extern Vec4 ys_trap_bg_normal;
 void func_00175538(void);
 void func_002fd188(void (*)(void));  // pool_alloc_block
 Vec4 func_00143e50(u16, int);
@@ -187,7 +187,7 @@ void vec2_ftoi_round_pack(void* d, void* s);  // 0x00222800: definition moved in
 
 // --- 0022e188
 // Builds prefix + s + suffix in a static buffer.
-extern char D_01dadac0[];
+extern char sa_event_pax_file_name_buf[];
 extern char str_event_effect_dir[];
 extern char str_pax_ext[];
 void strcat(char*, const char*);

@@ -10,7 +10,7 @@ u32* func_001063f0(u32, ALLOCATOR*);
 void func_00106450(u32*);
 }
 
-ALLOCATOR* D_0035ecbc;
+ALLOCATOR* tz_heap_allocator;
 u32* tz_crc_table;
 u32 D_0035ecc4 = 0xffffffff;
 
@@ -20,7 +20,7 @@ void set_global_crc_m1(void);
 namespace Tz { struct Crc { static void Init(ALLOCATOR*); }; }
 
 void Tz::Crc::Init(ALLOCATOR* a) {
-    D_0035ecbc = a;
+    tz_heap_allocator = a;
     tz_crc_table = func_001063f0(1024, a);
     Tz__Crc__MakeTable();
     set_global_crc_m1();
@@ -28,7 +28,7 @@ void Tz::Crc::Init(ALLOCATOR* a) {
 
 void func_002422f0_impl(void) asm("_Z13Tz__Crc__Termv");
 void func_002422f0_impl(void) {
-    D_0035ecbc = 0;
+    tz_heap_allocator = 0;
     u32* t = tz_crc_table;
     if (t != 0) {
         func_00106450(t);
@@ -37,12 +37,12 @@ void func_002422f0_impl(void) {
 }
 
 void* tz_heap_alloc_caller(u32 size) {
-    return D_0035ecbc->vt->alloc(D_0035ecbc, size, __builtin_return_address(0));
+    return tz_heap_allocator->vt->alloc(tz_heap_allocator, size, __builtin_return_address(0));
 }
 
 void tz_heap_free_if_set(void* p) {
     if (p) {
-        D_0035ecbc->vt->free(D_0035ecbc, p);
+        tz_heap_allocator->vt->free(tz_heap_allocator, p);
     }
 }
 

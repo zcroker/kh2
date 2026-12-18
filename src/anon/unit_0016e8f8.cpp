@@ -32,10 +32,10 @@
 namespace n0016e8f8 {
 u32 YS__DATABUFF__Read(u32) asm("YS__DATABUFF__Read");
 void registry96_add(u32) asm("registry96_add");
-extern u32 D_0034dc28 asm("D_0034dc28");
+extern u32 ys_objentry_file_name asm("ys_objentry_file_name");
 void YS__OBJENTRY__Load(void) asm("YS__OBJENTRY__Load");
 void YS__OBJENTRY__Load(void) {
-    registry96_add(YS__DATABUFF__Read(D_0034dc28));
+    registry96_add(YS__DATABUFF__Read(ys_objentry_file_name));
 }
 } // n0016e8f8
 
@@ -152,7 +152,7 @@ void w1992_tail4_16eb48(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0016ed50 {
 void* GetCharaData_0016e920(u32 id) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 extern u32 D_004f63a0 asm("D_004f63a0");
-extern u32 D_004f63a8 asm("D_004f63a8");
+extern u32 ys_objentry_friend_ids asm("ys_objentry_friend_ids");
 extern u32 D_004f63ac asm("D_004f63ac");
 extern u8 save_current_form_id asm("save_current_form_id");
 u32 func_001d1438(u32) asm("func_001d1438");
@@ -189,7 +189,7 @@ u32 YS__OBJENTRY__ReadRequest(u32 id, u32 kind, u32 mode, u32) {
         }
     }
     switch (kind) {
-    case 2410: D_004f63a8 = id; break;
+    case 2410: ys_objentry_friend_ids = id; break;
     case 2420: D_004f63ac = id; break;
     }
     YS__OBJENTRY__ReadRequestSub(id, kind, mode, -1);
@@ -391,12 +391,12 @@ u32 YS__OBJENTRY__is_exist_mset(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0016f470 (from src/anon/batch_w34.cpp)
 namespace n0016f470 {
 void sprintf(char*, const char*, void*) asm("sprintf");
-extern char D_004f63b0[] asm("D_004f63b0");
+extern char ys_objentry_mdlx_path_buf[] asm("ys_objentry_mdlx_path_buf");
 extern const char str_obj_mdlx_fmt[] asm("str_obj_mdlx_fmt");
 // Builds the model (.mdlx) file path of an object entry.
 char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) asm("YS__OBJENTRY__make_mdlx_path");
 char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) {
-    if (!buf) buf = D_004f63b0;
+    if (!buf) buf = ys_objentry_mdlx_path_buf;
     sprintf(buf, str_obj_mdlx_fmt, e + 8);
     return buf;
 }
@@ -545,14 +545,14 @@ u32 get_bit28(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016f7b0 (from src/anon/batch_w5.cpp)
 namespace n0016f7b0 {
-extern u32 D_004f63a8[2] asm("D_004f63a8");
+extern u32 ys_objentry_friend_ids[2] asm("ys_objentry_friend_ids");
 extern u32 D_004f63a0 asm("D_004f63a0");
 // Clears the object entry request ids.
 void YS__OBJENTRY__reset_request_ids(void) asm("YS__OBJENTRY__reset_request_ids");
 void YS__OBJENTRY__reset_request_ids(void) {
-    D_004f63a8[0] = 0;
+    ys_objentry_friend_ids[0] = 0;
     D_004f63a0 = 0;
-    D_004f63a8[1] = 0;
+    ys_objentry_friend_ids[1] = 0;
 }
 } // n0016f7b0
 
@@ -586,7 +586,7 @@ u32 YS__OBJENTRY__GetCacheBuffStatus(u32 a0, u32 a1, u32, u32)
 // 0016f8d0 (from src/anon/batch_w44.cpp)
 namespace n0016f8d0 {
 s32 objentry_find_friend_priority(s32) asm("objentry_find_friend_priority");
-extern void* D_004f63a8 asm("D_004f63a8");
+extern void* ys_objentry_friend_ids asm("ys_objentry_friend_ids");
 extern void* D_004f63ac asm("D_004f63ac");
 // Looks up the ally priority for p (falling back to entry 0 when it is 2400) and stores p in the
 // 2410 or 2420 slot.
@@ -595,7 +595,7 @@ void objentry_set_friend_priority(void* p) {
     s32 v = objentry_find_friend_priority((s32)p);
     if (v == 2400) v = objentry_find_friend_priority(0);
     switch (v) {
-    case 2410: D_004f63a8 = p; break;
+    case 2410: ys_objentry_friend_ids = p; break;
     case 2420: D_004f63ac = p; break;
     }
 }
@@ -603,12 +603,12 @@ void objentry_set_friend_priority(void* p) {
 
 // 0016f930 (from src/anon/batch_w20.cpp)
 namespace n0016f930 {
-extern s32 D_004f63a8[] asm("D_004f63a8");
+extern s32 ys_objentry_friend_ids[] asm("ys_objentry_friend_ids");
 // Returns the file cache priority for an ally slot, or the default priority.
 s32 objentry_find_friend_priority(s32 a) asm("objentry_find_friend_priority");
 s32 objentry_find_friend_priority(s32 a) {
     for (s32 i = 0; i < 2; i++) {
-        if (D_004f63a8[i] == a) return 2410 + i * 10;
+        if (ys_objentry_friend_ids[i] == a) return 2410 + i * 10;
     }
     return 2400;
 }
@@ -616,14 +616,14 @@ s32 objentry_find_friend_priority(s32 a) {
 
 // 0016f970 (from src/anon/batch_w39.cpp)
 namespace n0016f970 {
-extern u32 D_0034dc98 asm("D_0034dc98");
+extern u32 ys_cache_buff_heap asm("ys_cache_buff_heap");
 extern u32 D_01c5f460[] asm("D_01c5f460");
 u32 func_00106178(void*, int) asm("func_00106178");
-extern u8 D_004f6440[] asm("D_004f6440");
+extern u8 ys_cache_buff_heap_mem[] asm("ys_cache_buff_heap_mem");
 // File cache init: allocates its heap and sets the default block sizes.
 void YS__CACHE_BUFF__init_heap(void) asm("YS__CACHE_BUFF__init_heap");
 void YS__CACHE_BUFF__init_heap(void) {
-    D_0034dc98 = func_00106178(D_004f6440, 16384);
+    ys_cache_buff_heap = func_00106178(ys_cache_buff_heap_mem, 16384);
     for (int i = 0; i < 7; i++) D_01c5f460[i] = 0;
     D_01c5f460[1] = 0xe0000;
     D_01c5f460[5] = 0x300000;
@@ -698,20 +698,20 @@ void YS__CACHE_BUFF__SetPlayerBlockSize(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0016fac8 (from src/anon/batch_w19.cpp)
 namespace n0016fac8 {
-extern void* D_0034dc98 asm("D_0034dc98");
+extern void* ys_cache_buff_heap asm("ys_cache_buff_heap");
 u32 YS__CACHE_BUFF__heap_alloc(u32 a) asm("YS__CACHE_BUFF__heap_alloc");
 u32 YS__CACHE_BUFF__heap_alloc(u32 a) {
-    void* o = D_0034dc98;
+    void* o = ys_cache_buff_heap;
     return (*(u32 (**)(void*, u32, void*))*(u8**)o)(o, a, __builtin_return_address(0));
 }
 } // n0016fac8
 
 // 0016fb00 (from src/anon/batch_w9.cpp)
 namespace n0016fb00 {
-extern void* D_0034dc98 asm("D_0034dc98");
+extern void* ys_cache_buff_heap asm("ys_cache_buff_heap");
 void YS__CACHE_BUFF__heap_free(u32 a) asm("YS__CACHE_BUFF__heap_free");
 void YS__CACHE_BUFF__heap_free(u32 a) {
-    void* o = D_0034dc98;
+    void* o = ys_cache_buff_heap;
     (*(void (**)(void*, u32))(*(u8**)o + 4))(o, a);
 }
 } // n0016fb00

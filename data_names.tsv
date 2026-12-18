@@ -1,6 +1,7 @@
 # Data-label names (tools/rename_data.py). build_elf.py binds each name to its address
 # with PROVIDE(name = addr) in out/generated/symbols.ld.
 name	addr	evidence
+kn_vif1_end_packet	0032a870	unit_00133cf0.cpp kn_vif1_add_end_packet / kn__Vif1__endAndFlip: forward_sub24_to_133980(kn_vif1_packet_buffer, &X, ...) before closing the buffer
 main_frame_counter	0032b920	global/unit_00101d50 main loop: X = (X + 1) % 1000 after every TASK_MANAGER__execAllTasks; debug prints show it as %06d
 proc_vtable	0032b930	vtable: retail words hold PROC__start (slot 0) and PROC__end (slot 2); title/gumibattle/gumimenu/shop mode objects store it (comments: "Its vtable is TASK's (0x32b930)")
 field_mode	0032b968	getFieldMode() (_Z12getFieldModev, 0x102c80) returns &X; static initialiser 0x102c90 fills it
@@ -15,6 +16,7 @@ menu_task_manager	0032b9ec	likely: MENU::CreateThread passes it to TASK_MANAGER:
 menu_allocator	0032ba14	sure: MENU::CreateAllocator sets it (func_00106178(p, 0x40000)); Alloc254/Alloc259/new call D_0032ba14->vt->alloc
 menu_next_id	0032ba20	MENU: menu_set_request_id stores the id in X (or X = -1); func_001031b0 takes next = X, sets X = -1, then Tz__CampMenu__Start(menu_lookup_table_id(next))
 menu_game_mode	0032ba24	MENU::SetGameMode(mode) (_ZN4MENU11SetGameModeEi): X = mode, or 1/4/2/3 from GAME_MODE__getExecMode; MENU__CreateAllocator branches on X
+menu_pause_exit_callback	0032ba34	common/unit_001031b0.cpp MENU__pauseExit: if (X) { X(); MENU__SetPauseExitCallBack(0); }
 gumi_battle_mode	0032ba48	sure: getGumiBattleMode returns &D_0032ba48
 gumi_battle_ovl_allocator	0032ba74	common/gumibattle.cpp: overlay memory allocator of the gumi battle mode
 pause_param	0032ba78	sure: GetPauseParam returns it
@@ -29,10 +31,12 @@ gumimenu_buf_flags	0032bad0	common/gumimenu.cpp: u8 X[3]; gumimenu_get_flag(i) r
 area_running	0032bad8	common/area.cpp: area thread sets X = 1 at start and 0 at exit (1 while an area runs)
 area_current	0032bae0	likely: u8 world + u8 area (D_0032bae1) of the current map: compared with 2056/781, passed to YS::AREAINFO::Get, AREA::setCurrent writes it
 area_next	0032baf0	AREA__MapJump copies *pos into X; area_start_thread(&X); dk::Area finalizer/Monochrome exit take &X
+area_last_arrived	0032bb10	yasui/libys/player.cpp player_arrive_area: set_bit_in_table(area_current...); X = area_current; YS__CA_SHIP__ArriveArea(&area_current)
 area_allocator	0032bb1c	sure: AREA::GetAllocator returns it; AREA::Alloc uses it
 area_map_jump_exec	0032bb20	sure: AREA::IsMapJumpExec returns D_0032bb20 != 0
 save_data	0032bb30	likely: big save block: YS::LEVELUP::AddExp, set_flag_impl, SUMMON::LeaveTink (.field_3527) write into it; halfword table at +0x3948
 progress_world_flag_bits	0032d7c0	progress: extern u32 D_0032d7c0[][8] // progress flag bits, 32 bytes per world
+ys_area_flag_bits	0032de28	unit_0019ee80.cpp set_bit_in_table(a, b): X + a*8 bit b set; ys_area_is_known_or_flagged: YS__AREAINFO__IsKnown(b, a) or bit b of X[a]
 menuflag_bits	0032dec0	sure: MENUFLAG_Reset clears bit n of D_0032dec0[n>>5]
 save_treasure_opened_flags	0032dedc	save_data + 0x23ac; unit_001a82f0.cpp: opening a treasure "sets its opened flag": X[f >> 5] |= 1 << (f & 31); the opened check tests the same bit
 saveflag_bits	0032df30	sure: YS::SAVEFLAG::Set sets bit n of D_0032df30[n>>5]
@@ -40,6 +44,7 @@ jigsaw_bits	0032dfd0	sure: YS::JIGSAW::is_get tests D_0032dfd0[id].w bits
 saveram_battle	0032e020	likely: passed to YS::SAVERAM_BATTLE::inc_kill_count / get_partram / get_formram
 save_current_form_id	0032f054	save_data + 0x3524: YS__CHANGEFORM__Start returns if id == X, writes save_data[13604] = id; YS__CHANGEFORM__Dead sets X = 0; CaptureEnd comment "probably the current form id"
 save_current_summon_id	0032f055	save_data + 0x3525: unit_001d68e0.cpp func_001d6d88 "Returns the summon table entry for the current summon": YS__SUMMON_TABLE__Get(X)
+ys_bonuslevel_flag_bits	0032f234	unit_001c0638.cpp YS__BONUSLEVEL__is_flag_set(a0): bit (a0 & 31) of word X[a0 >> 5]
 magic_mp_drive_bits	0032f274	sure: MAGIC::MpDriveEnable clears bit a
 ys_worldflag_bits	0032fb68	YS::WORLDFLAG: WORLDFLAG_Check reads X.bits[code >> 5]; YS__WORLDFLAG__Set / GetUpdateFlag use &X
 gumibattle_advice_flag_bits	0033cae8	unit_002f1a68.cpp (gumibattle/advice.bin): "a flag bitset test/set on the bit array at 0x33cae8"
@@ -59,29 +64,52 @@ kn_camera_number_prev	0033cc3c	camera.cpp: previous camera number; func_001069d0
 kn_camera_index	0033cc40	kn__getProjection / kn__getCamera index their tables with X
 kn_camera_multi_view	0033cc44	setCameraMulti(value) stores X; kn__getProjection / kn__getCamera pick the multi tables when set
 kn_camera_vtable	0033cc50	sure: vtable: dtor _ZN2kn6CameraD1Ev (slot 0); 33 uses
+kn_vu1draw_queue_head	0033cc78	unit_00109c30.cpp kn__VU1Draw__linkDrawQueue: if (!tail[i]) X[i] = v (first entry of queue i)
+kn_vu1draw_queue_tail	0033cc90	unit_00109c30.cpp kn__VU1Draw__linkDrawQueue: X[i]->f16 = v when set, then X[i] = v (last entry)
+kn_vu1draw_fog_near	00340eb4	unit_00109c30.cpp kn__VU1Draw__setFogRange(a, b): X = a
+kn_vu1draw_fog_far	00340eb8	unit_00109c30.cpp kn__VU1Draw__setFogRange(a, b): X = b
+kn_vu1draw_fog_scale	00340ebc	unit_00109c30.cpp kn__VU1Draw__setFogRange: X = -255 / (far - near)
+kn_vu1draw_fog_offset	00340ec0	unit_00109c30.cpp kn__VU1Draw__setFogRange: X = 255 * far / (far - near)
 kn_vu1draw_fog_color	00340ed0	kn::VU1Draw: setFogColor / getFogColor read / write X[0..2]; draw pass kn__VU1DrawContext__setFogcol(ctx, X[0] | X[1] << 8 | X[2] << 16); model nodes copy X into b32..b34
 kn_vu1draw_pass_id	00340ed4	unit comment "Runs the scene passes over the four draw lists (pass id in D_00340ed4)"; gs_alpha_for_blend_mode / gs_test_for_blend_mode / image size lookups take X as the pass
 kn_vu1draw_context	00340ed8	kn::VU1Draw: kn__VU1Draw__getContext returns &X; kn__VU1DrawContext__setPacket / setVU1DrawDefaultEnv / setFogcol / flush(X)
+kn_shadow_texture_soft_packet0	00341060	unit_0010a918.cpp kn__VU1Draw__shadowTextureSoft case 0: kn__Vif1__addGsDirectPacket(X, 33, ...)
+kn_shadow_texture_soft_packet1	00341270	unit_0010a918.cpp kn__VU1Draw__shadowTextureSoft case 1: kn__Vif1__addGsDirectPacket(X, 33, ...)
+kn_shadow_texture_soft_packet2	00341480	unit_0010a918.cpp kn__VU1Draw__shadowTextureSoft case 2: kn__Vif1__addGsDirectPacket(X, 33, ...)
 kn_friend_party_chara	00341708	sure: void*[6]: Friend::getPartyChara(index) returns D_00341708[index]; kn::Friend::setPartyCharaAddress fills it
 friend_obj_list	00341788	kn::Friend: friend_obj_list_push / _get / _compact walk X[0..7] (YS__OBJ__is_exist(X[i])); searchEnemy_playerAttacker reads it
 friend_obj_list_count	003417a8	kn::Friend: friend_obj_list_compact sets X = n and clears friend_obj_list[X..7]; loops i < X
 friend_leader_target	003417b0	kn::Friend::pre_friend_proc: X = kn_friend_party_chara[0]->tgt when the leader's target is valid; searchEnemy_playerTarget / setTarget read X
 kn_friend_vtable	00345c08	sure: vtable: dtor kn__Friend__dtor (slot 0); 18 uses
 kn_friend_personality_vtable	00345cf8	sure: vtable: deleting dtor kn__FriendPersonality::dtor_delete
+kn_friend_save_ram_item_ids	00345d30	unit_00113fb0.cpp kn__FriendSaveRam__item2index(x): for i < 7 if (X[i] == x) return i
 ability_item_table	00345d40	unit_00113fb0: local abilityItemEntry = &X; comment "One 16-byte row of the ability table D_00345d40 (29 rows)"
+kn_donald_action_table	00345f10	unit_00113fb0.cpp kn__Donald__Donald(_base): action_tbl = &X, action_tbl_size = 20
 kn_donald_vtable	003461e8	sure: vtable: deleting dtor kn__Donald::dtor_delete
+kn_goofy_action_table	00346220	unit_00113fb0.cpp kn__Goofy__Goofy: action_tbl = &X, action_tbl_size = 18
 kn_goofy_vtable	003464b0	sure: vtable: deleting dtor kn__Goofy::dtor_delete
+kn_auron_action_table	003464e8	unit_00114a90.cpp kn__Auron__Auron(_2): p[4] (FriendPersonality action table) = &X, p[3] = 10
 kn_auron_vtable	00346658	sure: vtable: deleting dtor kn__Auron::dtor_delete
+kn_pin_action_table	00346690	unit_00114a90.cpp kn__Pin__Pin(_2): p[4] (FriendPersonality action table) = &X, p[3] = 8
 kn_pin_vtable	003467b8	sure: vtable: dtor kn__Pin__dtor (slot 0); 27 uses
+kn_mulan_action_table	003467f0	unit_00114a90.cpp kn__Mulan__Mulan: p[4] (FriendPersonality action table) = &X, p[3] = 10
 kn_mulan_vtable	00346960	sure: vtable: deleting dtor kn__Mulan::dtor_delete
+kn_aladdin_action_table	00346998	unit_00114a90.cpp kn__Aladdin__Aladdin(_2): p[4] (FriendPersonality action table) = &X, p[3] = 10
 kn_aladdin_vtable	00346b08	sure: vtable: deleting dtor kn__Aladdin::dtor_delete
+kn_sparrow_action_table	00346b40	unit_00114a90.cpp kn__Sparrow__Sparrow(_2): p[4] (FriendPersonality action table) = &X, p[3] = 11
 kn_sparrow_vtable	00346cd8	sure: vtable: deleting dtor kn__Sparrow::dtor_delete
+kn_beast_action_table	00346d10	unit_00114a90.cpp kn__Beast__Beast(_2): p[4] (FriendPersonality action table) = &X, p[3] = 10
 kn_beast_vtable	00346e80	sure: vtable: dtor kn__Beast__dtor (slot 0); 27 uses
+kn_jack_action_table	00346eb8	unit_00114a90.cpp kn__Jack__Jack(_2): p[4] (FriendPersonality action table) = &X, p[3] = 11
 kn_jack_vtable	00347050	sure: vtable: dtor kn__Jack__dtor (slot 0); 27 uses
+kn_simba_action_table	00347088	unit_00114a90.cpp kn__Simba__Simba(_2): p[4] (FriendPersonality action table) = &X, p[3] = 11
 kn_simba_vtable	00347220	sure: vtable: dtor kn__Simba__dtor (slot 0); 27 uses
+kn_tron_action_table	00347258	unit_00114a90.cpp kn__Tron__Tron(_2): p[4] (FriendPersonality action table) = &X, p[3] = 10
 kn_tron_vtable	003473c8	sure: vtable: dtor kn__Tron__dtor (slot 0); 27 uses
+kn_riku_action_table	00347400	unit_00114a90.cpp kn__Riku__Riku: p[4] (FriendPersonality action table) = &X, p[3] = 9
 kn_riku_vtable	00347550	sure: vtable: dtor kn__Riku__dtor (slot 0); 26 uses
 kn_stitch_vtable	003476f0	sure: vtable: dtor kn__Stitch::dtor
+kn_genie_limit_command_table	00347770	unit_00119bf8.cpp kn__Genie__getLimitCommand: 6 entries, if (form == X[i].key) return X[i].val
 kn_genie_vtable	003477a0	sure: vtable: deleting dtor kn__Genie::dtor_delete
 kn_peterpan_vtable	00347808	sure: vtable: deleting dtor kn__Peterpan::dtor_delete
 kn_tink_vtable	00347848	sure: vtable: deleting dtor kn__Tink::dtor_delete
@@ -99,6 +127,8 @@ kn_animation_work_vtable	00347c00	sure: vtable: deleting dtor kn__AnimationWork:
 kn_tex_anm_work_vtable	00347c30	sure: vtable: deleting dtor kn__TEXAnmWork::dtor_delete
 kn_uv_scroll_work_vtable	00347c60	sure: vtable: deleting dtor kn__UVScrollWork::dtor_delete
 kn_vif1_packet_buffer	00347c88	sure: kn::Vif1::addGsDirectPacket/closeGsRegisterPacket pass &D_00347c88 to kn::Vif1PacketBuffer
+kn_vif1_dmac_handler_id	00347cb0	unit_00133cf0.cpp kn__Vif1__getDmacHandlerId: return X
+kn_vif1_busy	00347cb4	unit_00133cf0.cpp kn__Vif1__isBusy returns X; set to 1 / 0 elsewhere in the unit (lines 183 / 95)
 g_ambient_color	00347ce0	Lights unit_00134668: FVector(0.3,0.3,0.3,1), comment "ambient colour"; overview "the global ambient colour"; getter *g = X
 dk_bgse_loaded_area	00347d20	harata/libdk/bgse.cpp dk__BGSE__areaRead: "on a new area resets the field banks and world sound": if (area_current != X) { reset; X = area_current; }
 dk_bgse_back_ground_se_handle	00347d24	harata/libdk/bgse.cpp dk__BGSE__playBackGroundSe ("Starts the map's background sound"): X = SOUND__createBgLoopSe(...); stop path StopBgSeHandle(X, 480) when X != -1
@@ -123,11 +153,13 @@ dk_field2d_loaded_chapter	00347ff0	harata/libdk/field2dd.cpp: chapter of the loa
 dk_field2dd_read_config_command	00347ff4	sure: dk::Field2DD::isReadConfigCommand returns it
 dk_monochrome_mode	00347ff8	sure: Monochrome::isMonochrome returns D_00347ff8 == 1
 dk_command_special_image	00348050	dk::COMMAND_DRAW::create: o = new dk::SpriteImage (dk_sprite_image_vtable); X = o; set/resetSpecialCommandImage use X; deleted via vslot at exit
+dk_command_one_pool	00348058	unit_0013a8b8.cpp command_one_pool_start: p = X; takes free index p->free[--n], object at p + idx*784, dk__COMMAND_ONE__start
 dk_command_draw_instance	003484a0	likely: pointer: dk::COMMAND_DRAW object (->sprite, ->special_image); set from dk::COMMAND_DRAW::create
 dk_command_draw_vtable	00348590	sure: vtable: deleting dtor dk__COMMAND_DRAW::dtor_delete
 dk_command_one_vtable	003485b0	sure: vtable: deleting dtor dk__COMMAND_ONE::dtor_delete
 dk_reaction_decide_sprite_vtable	003485d0	sure: vtable: dtor dk__ReactionDecideSprite::dtor
 dk_gauge_draw_friend1	003485f0	sure: GAUGE_DRAW::getFriend1 returns it
+dk_gauge_draw_on	003485fc	unit_0013a8b8.cpp gauge_draw_on_set_flag: X = 1 then dk__GAUGE_DRAW__on; dk__GAUGE_DRAW__drawEnd: dk__GAUGE_DRAW__off then X = 0
 dk_gauge_party_vtable	00348608	sure: vtable: deleting dtor dk__GAUGE_PARTY::dtor_delete
 dk_gauge_work	00348638	likely: int[8]: &D_00348638 passed to every dk::GAUGE create/init helper
 dk_rect_param_base_vtable	00348698	sure: vtable: deleting dtor dk__RectParamBase__dtor_delete (slot 1); 139 uses
@@ -142,9 +174,12 @@ dk_octree_ocl_file	0034880c	dk__Octree__create: q = dk::OctCollFile set up from 
 dk_octree_owa_file	00348810	dk__Octree__create: q = dk::OctCollFile set up from dk__MapFile__getOwaAddress; X = q; enableGroup / buildOcclusionFrustum use X
 dk_octree_mon_file	00348814	dk__Octree__create: q = dk::OctCollFile set up from dk__MapFile__getMonAddress; X = q; getSkeltonType / disableGroup use X
 dk_octree_model	00348818	dk__Octree__create: m = alloc(0x90) map model (res, heap, kn ModelObj handle, map tex); X = m; setColor / setFlag140 / clearFlag140 use X; freed at exit
+dk_octree_occlusion_count	00348820	unit_00142c90.cpp dk__Octree__isCulled: for (i < X) occlusion_frustum_contains_points(frustums[i], b)
+dk_octree_occlusion_frustums	00348830	unit_00142c90.cpp dk__Octree__isCulled: occlusion_frustum_contains_points(X[i], b) for i < count
 dk_loop_demo_flag	00349268	sure: LoopDemo_set sets 1, dk::LoopDemo::reset sets 0
 dk_soft_reset_disabled	0034926b	sure: SoftReset_disable sets 1, dk::SoftReset::enable sets 0
 dk_blur_ft4	00349270	dk::Blur::init: f14a500_setGsUV / setGsTex0 / dk__Ft4Base__setGsTex1(X, ...) (an Ft4 sprite primitive owned by dk::Blur)
+dk_blur_enable	0034939c	unit_00149fa8.cpp dk__Blur__setEnable(f) (comment "dk::Blur::setBlurFlag"): X = f; resets blur rotation when f == 0
 dk_blur_type	0034939d	sure: dk::Blur::setBlurType stores it
 dk_fade_all	003493a0	sure: getAllFade returns it
 dk_fade_3d	003494b0	sure: get3DFade returns it
@@ -167,10 +202,13 @@ dk_vsync_func_frame_time	00349e10	sure: float (709 uses): dk::Vsync::getFuncFram
 dk_vsync_frame_time	00349e14	likely: float: frame time before the game-speed multiply (same Vsync code)
 dk_vsync_inv_func_frame_time	00349e18	likely: float: set to 1.0f / D_00349e10
 worker_pool	00349e48	unit_0014d298: WORKER X[2]; worker_start / worker_clear_slot / worker_wait_all (X[i].sema.wait()) / worker_signal_all walk it
+dbuf_gif_dma_chan	00349ef8	unit_0014d680.cpp dbuf_get_gif_dma_chan: X = sceDmaGetChan(2); gif_dma_send(_sync): sceDmaSend(X, p)
 dk_dbuf_instance	00349f00	dbuf_get_instance returns &X; dk__Dbuf__clearDrawFrame(X), dbuf_build_copy_packet(X), dbuf_set_clear_color use it
 dk_fps_camera_target	0034a3f0	harata/libdk/fpscamera.cpp: target object; YS__OBJ__get_pos(X) in dk::FPSCamera
 dk_fps_camera_eye	0034a3f4	harata/libdk/fpscamera.cpp: point the FPS camera looks from
 dk_fps_camera_height	0034a3f8	harata/libdk/fpscamera.cpp: height offset added to d[1]
+dk_polygonse_count	0034a400	unit_0014ecb8.cpp dk__POLYGONSE__createSe: handles[X] = SOUND__createPolygonSe(...); X++; destroy loops i < X
+dk_polygonse_handles	0034a408	unit_0014ecb8.cpp dk__POLYGONSE__createSe: X[count] = SOUND__createPolygonSe(...); dk__POLYGONSE__destroy: SOUND__destroySe(X[i], 1)
 dk_information_timer	0034a428	dk::INFORMATION::init: p = alloc(0x19b0) + dk__TIMER__ctor(p); X = p; exit releases X; openTimer / closeTimer / alertTimer / forceLeaveTimer use X
 dk_information_window	0034a42c	dk::INFORMATION::init: q = alloc(0x3e0) with dk_information_window_vtable (ScisSpriteMessage + cursor sprite); X = q; exit releases X; openInformationWindow dk__INFORMATION_WINDOW__setMessage / create(X, msg)
 dk_scis_sprite_message_vtable	0034a440	sure: vtable: deleting dtor dk__ScisSpriteMessage::dtor_delete
@@ -185,6 +223,9 @@ dk_levelup_info_instance	0034a6f0	dk::LEVELUP_INFO: init X = new (dk_obj2d_heap)
 dk_levelup_info_vtable	0034a700	likely: vtable: dk::LEVELUP_INFO::update
 pointlight_src	0034a778	pointlight_init: X = file header + h->off (24-byte entries: id, x, y, z, w...); set/clear_flag_by_id match X[i].id
 pointlight_count	0034a77c	pointlight_init: X = h->size / 24; loop bound of every pointlight_* function
+pointlight_atten_const	0034a780	unit_00153158.cpp pointlight_set_attenuation(a0, a1, a2): X = a0; pointlight_calc_attenuation: 1 / (X + lin*x + quad*x*x)
+pointlight_atten_linear	0034a784	unit_00153158.cpp pointlight_set_attenuation: X = a1; pointlight_calc_attenuation: X * x term
+pointlight_atten_quad	0034a788	unit_00153158.cpp pointlight_set_attenuation: X = a2; pointlight_calc_attenuation: X * x * x term
 pointlight_work	0034a790	pointlight_init allocates count*64 bytes into X; pointlight_calc_color / exit / set_flag use it
 dk_cache_buff_layout_vtable	0034a7a0	sure: vtable: deleting dtor dk__CacheBuffLayout::dtor_delete
 dk_layout_vtable	0034a7c0	sure: vtable: deleting dtor dk__Layout::dtor_delete
@@ -214,6 +255,7 @@ dk_target_camera_points	0034aa50	targetcamera.cpp: TcPoint[2] target and player 
 dk_target_camera_lock_target	0034aa70	targetcamera.cpp: locked-on YS::TARGET; YS__TARGET__get_camera_collision_pos(buf, &X)
 dk_target_camera_height	0034aa84	targetcamera.cpp: camera height (b->f72 +- speed*8*dt)
 dk_blind_collision_buf	0034aa90	dk::BlindCollision::init: X = alloc(0x800); exit frees X through the allocator (vslot 4) and clears it; bc_make / blind_collision_test_segment use it
+dk_blind_collision_count	0034aa94	unit_0015a810.cpp bc_make: X = YS__OBJ__collect_collisions18(dk_blind_collision_buf, 64)
 dk_billboard_place_m_vtable	0034aab8	vtable: retail words hold dk__BILLBOARD_BASE__update (slot 1), dk::BILLBOARD_PLACE_M::draw (slot 2), dk__BILLBOARD_PLACE_M__dtor_delete (slot 4); dtor_delete in one .data word
 dk_billboard_place_vtable	0034aad8	sure: vtable: deleting dtor dk__BILLBOARD_PLACE::dtor_delete
 dk_billboard_disable_reason_vtable	0034aaf8	sure: vtable: deleting dtor dk__BILLBOARD_DISABLE_REASON::dtor_delete
@@ -237,13 +279,18 @@ dk_bg_obj_vtable	0034c750	sure: vtable: dtor dk__BgObj::dtor
 screen_blend_b_alpha	0034c768	unit_001614e8.cpp screen_blend_b_set_alpha ("Clamp to [0, 128]") stores X; draw passes it as the alpha to func_0014b220
 screen_blend_a_alpha	0034c76c	unit_001614e8.cpp screen_blend_a_set_alpha ("Clamp to 0..128 and store") stores X; draw passes it as the alpha to func_0014b220
 dk_camera_crossfade_task	0034c774	dk__Camera__crossFadeStartTask: kills the old X (to_1025f8), then X = func_00102c18(1, 0x16007, crossfade step); the fade tasks clear X when done
+dk_objocc_pool	0034c7a0	unit_001656b8.cpp dk__ObjOcc__create: s = X; r = s->e[s->idx[--s->n]]; dk__ObjOcc__exit destroys and frees X
 pad_ports	0034d3c0	likely: pad_read_all_ports / pad_init_ports loop over it
 pad_ports_logical	0034d6c0	likely: pad_lock_all / pad_update_logical_all loop over it
+pad_button_map_depth	0034d780	unit_00167358.cpp pad_push_button_map: stack[X++] = ys_pad_button_map_index; pad_pop_button_map: pad_set_button_map(stack[--X]); pad_init_logical: X = 0
 ys_pad_button_map_sets	0034d788	unit_00167358.cpp: "Mapping-table set per index (.data 0x34d788)": const u64* D_0034d788[9]
+pad_extra_button_map	0034d7ac	unit_00167358.cpp pad_remap_port: r = pad_map_buttons(p, ys_pad_button_map_tables); if (X) r |= pad_map_buttons(p, X)
 trap_random_seed	0034d8a8	unit_0016d2e0.cpp trap_random_int ("Script call: steps the random seed and returns a random number"): X = X * 0x10dcd; also func_0016dda8 (random float)
 bd_trap_table_0	0034d8b0	likely: struct BdMethod[105]; entry 0 of D_0034dbf8
 bd_trap_tables	0034dbf8	likely: void*[12] list of the trap tables above (index = trap table number); passed as &D_0034dbf8 to func_001da558 (BD VM setup)
+ys_objentry_file_name	0034dc28	unit_0016e8f8.cpp YS__OBJENTRY__Load: registry96_add(YS__DATABUFF__Read(X)); retail pointer to "00objentry.bin"
 obj_entry_kind_names	0034dc30	contents: { "PLAYER", "FRIEND", "NPC", "BOSS", "ZAKO", "WEAPON", "E_WEAPON", "SP", "F_OBJ", "BTLNPC", ... } after "00objentry.bin"
+ys_cache_buff_heap	0034dc98	unit_0016e8f8.cpp YS__CACHE_BUFF__init_heap: X = func_00106178(mem, 16384); YS__CACHE_BUFF__heap_alloc / heap_free call X's vtable
 ys_cache_buff_list	0034dca0	likely: list header (.first/.last/.head/.tail) walked by YS::CACHE_BUFF::Link/clearLink/SearchByName/remove_header
 bd_trap_table_1	0034dd00	sure: struct BdMethod[369] {func, nargs}: script (BD) trap functions trap_obj_set_rot, trap_obj_set_wish_dir, YS::trap_sysobj_moveto ...; entry 1 of D_0034dbf8
 ys_tutorial_pause_vtable	0034e888	sure: vtable: deleting dtor YS__TUTORIAL_PAUSE__dtor_delete (slot 1); 9 uses
@@ -256,7 +303,9 @@ ys_action_singletons	0034e9f8	unit_00169f98.cpp (was YS::ACTION::Get): "One sing
 ys_friend_vtable	0034ebc8	sure: vtable: dtor YS__FRIEND__dtor (slot 0); 10 uses
 ys_progress_filename	0034ec68	yasui/libys/progress.cpp: void* X = "00progress.bin"; YS__PROGRESS__Read: YS__DATABUFF__ReadBar(X)
 progress_world_flag_scripts	0034ec70	progress: extern W3721FlagTbl* D_0034ec70[] // per-world flag script tables
+ys_area_hide_groups	0034ecc8	unit_0019ea10.cpp ys_area_apply_hide_groups: for i < 64 if (bit i of X) func_0015ee10(i) (64-bit mask)
 ys_message_wall_msg_id	0034ece4	yasui/libys/player.cpp YS__PLAYER__check_message_wall ("when a message id is set, shows that message"): if (!X) return; billboard YS__MESSAGE__Get(X); areadata.cpp sets X = code->arg[0], resets to -1
+ys_player_camera_type	0034ece8	yasui/libys/player.cpp YS__PLAYER__start_player_camera: switch (X) picks normal / light-cycle / ... player camera
 ys_areadata_buffer	0034ecf4	yasui/libys/areadata.cpp YS::AREADATA::Init: frees the old X, X = YS__CACHE_BUFF__FixAlloc(size), YS__FILE__ReadBarBack(buf, X, 0, 0); GetUnitData / find_* read X
 ys_areadata_menu_prefix	0034ecf8	yasui/libys/areadata.cpp: char* X = "menu/"; strncmp(s, X, strlen(X)) path prefix test
 ys_unit_count	0034ed00	YS::UNIT: comment "units in use"; new returns &ys_unit_pool[X++]; delete X--; loops i < X
@@ -265,17 +314,23 @@ ys_weapon_vtable	0034ed18	sure: vtable rule (notes/data_names.md): retail words 
 ys_enemy_vtable	0034ed78	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__ENEMY__dtor (slot 0), the only .data table holding it
 ys_btlobj_vtable	0034ee08	sure: vtable: dtor YS__BTLOBJ__dtor (slot 0); 143 uses
 ys_npc_vtable	0034ee90	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__NPC__dtor (slot 0), the only .data table holding it
+ys_attack_hitmark_pos_a	0034eef0	unit_0018d050.cpp YS__ATTACK__SetHitmarkPos(a, b): QCOPY(&X, a)
+ys_attack_hitmark_pos_b	0034ef00	unit_0018d050.cpp YS__ATTACK__SetHitmarkPos(a, b): QCOPY(&X, b)
 ys_attack_vtable	0034ef18	sure: vtable: dtor YS__ATTACK__dtor (slot 1); 15 uses
 bd_trap_table_2	0034ef30	likely: ntraptable::TRAP[98] (src/anon/unit_0018f140.cpp); entry 2 of D_0034dbf8
 ys_status_flags	0034f240	likely: bit field: YS::STATUS::StopStart sets 0x20; YS::STATUS::CheckEnemy, trap_pax_start test bits
 ys_unit_group_table	0034f250	unit_00199688.cpp (unit groups: who appears in a room): "Globals: the group table at 0x34f250 and the state at 0x350440"
+fieldobj_mark_history	0034fa78	unit_001a6a10.cpp FIELDOBJ_mark_history: f_history_set(&X, serial); FIELDOBJ_is_mark_history: f_history_test(&X, serial)
 ys_savepoint_vtable	003502d8	sure: vtable: dtor YS__SAVEPOINT__dtor (slot 0); 8 uses
+ys_vmcommon_file_name	00350330	unit_00195d00.cpp YS__VMCOMMON__Init: data = YS__DATABUFF__Read(X); retail pointer to "00common.bdx"
+ys_worldpoint_file_name	00350334	unit_00195d00.cpp YS__WORLDPOINT__SysInit: data = YS__DATABUFF__Read(X); retail pointer to "00worldpoint.bin"
 ys_unitscript_slots	00350338	YS::UNITSCRIPT: E196 X[8]; YS__UNITSCRIPT__Start takes the first X[i] with f4 == 0; Init clears X[i].b; DamageCallback walks X
 ys_event_current	0035037c	likely: EVENT_IsExec returns D_0035037c != 0; YS::EVENT::GetJumpArea uses D_0035037c + 12
 ys_stdobj_vtable	003503e0	sure: vtable: deleting dtor YS__STDOBJ__dtor_delete (slot 1); 25 uses
 ys_unit_group_state	00350440	unit_00199688.cpp: "the state at 0x350440" of the unit-group system
 ys_lockon_instance	00350444	YS::LOCKON: YS__LOCKON__LOCKON sets X = X ? X : this; lockon_unregister / LOCKON_dtor clear X when X == this
 bd_trap_table_4	003504e0	sure: struct BdMethod[60]: YS::trap_event_is_exec ... (event traps); entry 4 of D_0034dbf8
+ys_effect_bar_file_name	00350748	yasui/libys/effect.cpp const char* X = "00effect.bar"; EFFECT::Init: s_cache = func_001708f8(X, -1)
 ys_attack_obj_vtable	00350758	sure: vtable: dtor YS__ATTACK_OBJ__dtor (slot 1); 8 uses
 ys_attack_magic_vtable	00350778	sure: vtable: deleting dtor YS__ATTACK_MAGIC__dtor_delete (slot 1); 15 uses
 ys_prize_instance	00350790	unit_001a4db0 overview: "constructors that register the single instance (D_00350790)"; YS__PRIZE__ctor / YS__PRIZE__PRIZE set X; ClearAll / drop_items read it
@@ -299,6 +354,7 @@ kh2_img_path	00350c90	contents: pointer to "\\KH2.IMG;1" (entry after kh2_idx_pa
 ovl_idx_path	00350c94	contents: pointer to "\\OVL.IDX;1"
 ovl_img_path	00350c98	contents: pointer to "\\OVL.IMG;1"
 cd_idx_read_req	00350cb0	CD read request {fn, entry, a, b/buf, result}: idx_read_async fills X; cd_read_done_callback sets X.c and calls X.fn(X.a, X.b, result), then clears X.fn
+ys_soundinfo_file_name	00350de8	unit_001ada38.cpp YS__LOCALSET__SysInit: YS__DATABUFF__ReadBar(X); retail pointer to "12soundinfo.bar"
 ys_gameover_instance	00350df0	YS::GAMEOVER: ctor stores X = m; YS__GAMEOVER__exec(X) each frame; end sets X = 0; field_08 state writes through X
 ys_voice_read_end	00350df8	sure: YS::VOICE::ReadEnd clears it
 ys_voice_ee_vtable	00350e48	sure: vtable: dtor YS__VOICE_EE::dtor
@@ -311,6 +367,7 @@ ys_itempic_image_state	00350f18	unit_001b1d20.cpp YS__ITEMPIC__ReadImageThread w
 ys_itempic_loaded_item	00350f1c	unit_001b1d20.cpp YS__ITEMPIC__ReadImageThread: "records which item is shown": X = item_no after the load; load skipped when id == X
 ys_btlnpc_vtable	00351078	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__BTLNPC__dtor_delete (slot 1), the only .data table holding it
 ys_pierrot_vtable	00351100	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__PIERROT__dtor (slot 0), the only .data table holding it
+ys_changein_thread	00351180	unit_001b2780.cpp YS__CHANGEIN__Start: X.p = TASK_MANAGER__create_thread(..., YS__CHANGEIN__Thread, 8192); YS__CHANGEIN__Stop kills X when set
 ys_changeform_instance	00351184	YS__CHANGEFORM__CHANGEFORM: if X then YS__CHANGEFORM__End(); X = this; End / release / cleanup / begin use X
 qwbuf_base	003511b8	qwbuf: RAM setup X = D_003a99f0, scratchpad setup X = 0x70000000; qwbuf_cur is reset to X
 qwbuf_end	003511bc	qwbuf: RAM setup X = base + 16384, scratchpad setup X = 0x70004000; qwbuf_alloc compares X < qwbuf_cur + n * 16
@@ -323,6 +380,7 @@ ys_prizebox_vtable	003512e8	sure: vtable: dtor YS__PRIZEBOX__dtor (slot 0); 18 u
 ys_shoppoint_vtable	003513a8	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__SHOPPOINT__dtor (slot 0), the only .data table holding it
 ys_massobj_vtable	00351408	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__MASSOBJ__dtor_delete (slot 1), the only .data table holding it
 ys_largezako_vtable	00351580	sure: vtable: dtor YS__LARGEZAKO__dtor (slot 0); 10 uses
+ys_deadrequest_count	00351600	unit_001c4120.cpp YS__DEADREQUEST__Add: for (i < X) compares list[i].f; YS__DEADREQUEST__Clear: X = 0
 ys_crowd_m_ex660_vtable	00351618	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__CROWD_M_EX660__dtor_delete (slot 1), the only .data table holding it
 ys_crowd_m_ex760_vtable	00351cd8	sure: vtable: dtor YS__CROWD_M_EX760__dtor (slot 0); 7 uses
 ys_masseffect_manager_vtable	00351d38	sure: vtable: dtor YS__MASSEFFECT__MANAGER__dtor_complete (slot 0); 7 uses
@@ -332,9 +390,12 @@ ys_summon_appear_task	00351e08	yasui/libys/summon.cpp summon_begin ("start a sum
 ys_summon_vtable	00351e18	sure: vtable: dtor summon_obj_dtor (slot 0), summon_obj_delete (slot 1); summon.cpp overview "vtable D_00351e18"
 ys_mutex_1	00351ec0	mutex.cpp: second of the three global YS::MUTEX objects (0x351eb8, 0x351ec0, 0x351ec8), cleared by YS__MUTEX__Init
 ys_mutex_2	00351ec8	mutex.cpp: third of the three global YS::MUTEX objects, cleared by YS__MUTEX__Init
+ys_sacrifice_count	00351f30	yasui/libys/sacrifice.cpp YS__SACRIFICE__return_all / can_end_all / IsSacrifice: for (i < X) list[i]; return_all sets X = 0
 ys_lightcycle_pref	00351f34	YS::ACTION_LIGHTCYCLE unit overview: "the cached parameter pointer D_00351f34"; func_001c9ea0: if !X then X = YS__PREF__Party(54); reads X->f_4 / reach / b
 ys_prize_kind7_instance	00351f68	YS::PRIZE_KIND7: ctor (func_001ca638 and copy) stores X = this after ys_prize_kind7_vtable; dtors set X = 0 (unit_001ca638 overview: instance pointer 0x351f68)
 ys_prize_kind7_vtable	00351f78	sure: vtable: dtor YS__PRIZE_KIND7__dtor (slot 0); 24 uses
+ys_prizeeffect_po_get_param_a	00351fd8	unit_001ca8e0.cpp YS__PRIZEEFFECT_PO__set_get_param(a0, a1): X = a0
+ys_prizeeffect_po_get_param_b	00351fe0	unit_001ca8e0.cpp YS__PRIZEEFFECT_PO__set_get_param(a0, a1): X = a1 (static init 3pi/2)
 ys_prize_po_instance	00351fe4	YS::PRIZE_PO: YS__PRIZE_PO__PRIZE_PO_base and ctor store X = this after ys_prize_po_vtable; dtors set X = 0
 ys_prize_po_vtable	00351ff0	sure: vtable: dtor YS__PRIZE_PO__dtor (slot 0); 26 uses
 ys_prize_ca_instance	00352050	YS::PRIZE_CA: ctor stores X = this after ys_prize_ca_vtable; dtor_base / dtor_delete set X = 0; InitAppear / VacuumRange read X
@@ -360,6 +421,7 @@ ys_prize_tr_instance	00352668	YS::PRIZE_TR: ctor (PRIZE_TR / PRIZE_TR_base) stor
 ys_prize_tr_vtable	00352678	sure: vtable: dtor YS__PRIZE_TR__dtor (slot 0); 26 uses
 ys_mission_score_vtable	00352750	vtable: retail words hold YS::MISSION_SCORE::activate (slot 1) with the rest inherited from YS::MISSION_COUNT (init, deactivate, reset_warning, set_param)
 sys_vbrt	00352768	sys_table_set_vbrt(a) sets X = a (sys_table_set_* family); the vbrt bar
+ys_mission_table_file_name	0035276c	unit_001d4f40.cpp YS__MISSION_TABLE__Init: YS__DATABUFF__ReadBar(X); retail pointer to "14mission.bar"
 ys_event_skip_skip_flag	00352770	sure: YS::EVENT_SKIP::ResetSkipFlag clears it
 ys_crowd_n_mu060_vtable	00352780	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__CROWD_N_MU060__dtor (slot 0), the only .data table holding it
 ys_prize_colosseum_instance	003527e4	YS::PRIZE_COLOSSEUM: ctor stores X = this; YS__PRIZE_COLOSSEUM__dtor_delete sets X = 0 after ys_prize_colosseum_vtable
@@ -367,6 +429,7 @@ ys_prize_colosseum_vtable	003527f0	sure: vtable: dtor YS__PRIZE_COLOSSEUM__dtor 
 ys_mission_watch_vtable	00352858	vtable: retail words hold YS__MISSION_WATCH__init / activate / deactivate / set_param (slots 0-2, 5) and YS__MISSION2D__set_warning
 ys_enemybase_vtable	00352878	sure: vtable: dtor YS__ENEMYBASE__dtor (slot 0); 27 uses
 sys_ptya	003528f8	sure: sys_table_set_ptya stores the 03system ptya table pointer
+ys_jigsaw_file_name	003528fc	unit_001d9d00.cpp YS__JIGSAW__Init: ys_jigsaw_table = YS__DATABUFF__Read(X); retail pointer to "15jigsaw.bin"
 ys_jigsawpiece_vtable	00352908	sure: vtable: dtor YS__JIGSAWPIECE__dtor (slot 0); 9 uses
 ys_prize_kind16_instance	00352960	YS::PRIZE_KIND16: ctor stores X = this after ys_prize_kind16_vtable; YS__PRIZE_KIND16__dtor_delete sets X = 0; users check X != 0
 ys_prize_kind16_vtable	00352970	sure: vtable: dtor YS__PRIZE_KIND16__dtor (slot 0); 24 uses
@@ -377,12 +440,16 @@ ys_sizeblock_vtable	00352a38	sure: vtable: deleting dtor YS__SIZEBLOCK::dtor_del
 ys_crowdobj_vtable	00352a78	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__CROWDOBJ__dtor (slot 0), the only .data table holding it
 ryj_effect_list	00352ae0	likely: list walked by ryj::EFFECT::SortEffect/DrawTask/CalcTask
 ryj_effect_count	00352ae8	ryj::EFFECT::SortEffect: returns when X < 2; allocates X node / key slots from ryj_effect_allocator and ryj__qsort_effect(nodes, keys, 0, X - 1)
+ryj_effect_texcommon_file_name	00352aec	unit_001dbfd8.cpp ryj__EFFECT__load_texcommon: YS__FILE__ReadBack(X, &buf, ...texcommon_read_callback); retail pointer to "effect/texcommon.dpd"
 ryj_effect_vtable	00352b48	sure: vtable: dtor ryj__EFFECT__dtor (slot 1); 14 uses
 bd_trap_table_8	00352b88	sure: ryj::TRAP[9]: ryj::trap_obj_target_radius, ryj::trap_obj_set_xyzrot (src/rikeda/saveram_gumibattle.cpp); entry 8 of D_0034dbf8
 ryj_last_xemnus_laser_instance	00352bd0	unit_001e0cb8_obj.h: "ryj::LAST_XEMNUS_LASER ... the live one is pointed to by D_00352bd0"; ryj__LAST_XEMNUS_LASER__Start sets X, destroy_instance frees and clears X
 ppp_part_rot	00354bd0	pppSetMatrix: X[0..2] = euler angles extracted from the normalized ppp_part_matrix rows (atan2 / asin); users convert X * 32768 / pi to fixed angles or pppGetRotMatrixXYZ(&m, X)
 ppp_part_scale	00354be0	pppSetMatrix: X[i] = length of row i of ppp_part_matrix (vec3_normalize_len_w w), f32[3]; pppDrawMatrixNoRot etc. scale vectors by X[0..2]
 ppp_program_table	00354bf0	sure: PppProgram[244]: name string + up to 9 handlers per particle program (pppDummyFunc, pppKeThRes, ...). Comment in data_00354bd0.c says so
+ppp_fog_params	00359110	unit_0020e9f8.cpp ppp_fog_set_range: X.a = -255/(far-near), X.b = 255*far/(far-near); ppp_fog_set_clamp: X.x / X.y
+ppp_fog_color	00359150	unit_0020e9f8.cpp ppp_fog_set_color(a, b, c): X[0..2] = a, b, c
+ppp_gif_dma_chan	003591c8	unit_0020dde8.cpp gif_dma_chan_init: X = sceDmaGetChan(2) (GIF); dma_pri_list_send / gs_send_test1_* use sceDmaSend(X, ...)
 ppp_work_stack_depth	00359780	ppp draw handlers: buf = ppp_work_stack[X++]; ppp_work_stack[X] = buf + size (0x800 / 0x1800); X-- when the handler ends
 ppp_work_stack	00359788	ppp draw handlers: buf = X[ppp_work_stack_depth++]; X[depth] = buf + size; stack of packet work buffers
 ppp_work_stack_high_depth	00359808	unit_0020e9f8.cpp spr_alloc_reset: X = 0 next to ppp_work_stack_depth = 0; index into ppp_work_stack_high
@@ -391,6 +458,10 @@ ppp_sin_table	00359a20	sure: float table 0.0, 0.00153398 (= sin(2pi/4096)), ...;
 sa_musical_stage	0035dac0	unit_00224780_structs.hpp: extern u32 sa_stage asm("D_0035dac0"); // musical stage
 sa_musical_success_rest	0035dad4	extern s32 sa_success_rest asm("D_0035dad4"); // decremented by sa__MUSICAL__setSuccess
 sa_musical_success_frame	0035dad8	extern u32 sa_success_frame asm("D_0035dad8"); // frame of the last success
+musical_combo_pending	0035dadc	unit_00224780.cpp musical_combo_pending_set: X = 1; _clear: X = 0; _is_set: return X
+musical_combo_pending_arg	0035dae0	unit_00224780.cpp musical_combo_pending_set(a): X = a
+sa_event_bgm_heap	0035dae4	unit_00224780.cpp sa__EVENT__readBgmBuffAlloc: sa__EVENT_ALLOC__alloc(X, ...); event_bgm_read_wk_free: event_heap_free(X, id)
+sa_event_read_heap	0035db00	unit_00224780.cpp event_read_wk_free: event_heap_free(X, id); static init clears X.a/b/c
 sa_event_state	0035db10	sa::EVENT: event_set_state_ready sets X = 2; event_init / clear_area_state set 0; func_00226ab0 returns X; event_ctrl / checkStart test X == 4
 sa_event_heap_buf	0035db14	sa::EVENT::fixAlloc: X = YS__CACHE_BUFF__FixAlloc(sa_event_heap_size); fixFree func_00170c00(X), X = 0
 sa_event_heap_size	0035db18	sa::EVENT: event_set_musical_mem_size sets X = 0x700000 / 0x600000; fixAlloc buf = YS__CACHE_BUFF__FixAlloc(X) and EvAllocInitE(..., buf, X); read paths compare X with 0x400000
@@ -403,6 +474,8 @@ sa_event_effect_wk	0035dcf4	sa::EVENT: fixAlloc / fixFree own X; leaveAllEffect 
 sa_event_motion_ctrl_wk	0035dcf8	sa::EVENT: fixAlloc X = new PoolG[64] next to sa_event_read_wk / sa_event_entry_pool; fixFree deletes it; motion_ctrl / clearMotionCtrlWk / event_motion_wk_find / get_free walk X
 sa_event_entry_pool	0035dcfc	likely: new PoolH[96] in sa::EVENT; entry_ctrl, leaveAllActor/Obj
 sa_event_idx_data	0035dd00	extern u8* sa_idx_data asm("D_0035dd00"); // data for the index entries (112 bytes each)
+sa_event_jump_list	0035dd08	unit_00224780.cpp event_jump_list_add(v): first zero slot of X[64] = v
+sa_event_end_request	0035de0c	unit_00224780.cpp sa__EVENT__request_end(v): X = v; event_end_begin()
 sa_event_frame	0035de20	sa::EVENT: light_ctrl compares X with entry start frames; sa__EVENT__next_jump_point(&X, ...) moves it (current event frame)
 sa_event_end_frame	0035de28	sa__EVENT__seq_event_end_frame sets X = cmd->start_id; checkEnd: X != -1 && sa_event_frame >= X; fade starts at X - 40
 sa_event_file_thread	0035de30	sa::EVENT::event_task_create: if (!X) X = TASK_MANAGER__create_thread(sa_event_task_mgr, ..., sa__EVENT__event_file, 0x2000); killed with to_1025f8(sa_event_task_mgr, X) and cleared
@@ -429,6 +502,7 @@ sa_musical_2d_work	0035e2e8	sa::MUSICAL_2D::read allocates 144 bytes (layout at 
 sa_event_secret_movie_flag	0035e2ec	sasa/event_movie.cpp sa__EVENT__set_bin_seq_movie ("handles the secret movies"): X = 1 when the movie name starts with "sec" / "sec2"; sa__EVENT__initSecretMovie clears X
 sa_round_number_vtable	0035e320	vtable: retail words hold sa__ROUND_NUMBER__destroy (slot 0), __update (slot 1), __dtor (slot 3) / __dtor_delete (slot 4); dtor in one .data word
 sa_countdown_vtable	0035e340	sure: vtable: deleting dtor sa__COUNTDOWN::dtor_delete
+sa_event_wide_on	0035e358	unit_0022d358.cpp EVENT::wide_on sets X = 1; sa__EVENT__set_bin_wide_mask / initWide set X = 0; sa__EVENT__isWide returns X
 sa_event_tt_voice_play	0035e359	unit_00231500.cpp sa__EVENT__set_audio_data: X = 1 when sa__EVENT__isTT and the project name matches str_tt_event_618; sa__EVENT__isTTPacheVoicePlay ("Plays the title voice lines when the event name matches") checks X == 1
 yi_mcard_queue_head	0035e360	likely: (x + 1) & 63 ring index in YI::MCARD::queue_* functions
 yi_mcard_queue_tail	0035e364	likely: second (t + 1) & 63 ring index next to D_0035e360
@@ -451,9 +525,11 @@ yi_vibration_length	0035eb30	YI::VIBRATION::Create: X = 0, then X = max key time
 yi_vibration_vtable	0035eb40	sure: vtable: deleting dtor YI__VIBRATION::dtor_delete
 menu_common_last_access_slot	0035eb48	unit_0023d260.cpp Tz__MenuCommon__GetLastAccessSlot: *out = X unless X == -1 (unset); menucommon_boot_reset_ids sets X = -1
 tz_menu_obj_vtable	0035eb60	sure: vtable: deleting dtor Tz__MenuObj::dtor_delete
+menu_pad_map_pushed	0035eb80	unit_0023e5d0.cpp Tz__MenuPad__Push: pad_push_button_map(); X = 1; menubase_restore_pad_map: pad_pop_button_map(); X = 0
 tz_menu_allocator	0035eb88	menu_set_allocator(x): if X != x then X = x; menu_free_if_set / Tz__Layout__End use X
 tz_layout_vtable	0035eb98	sure: vtable: deleting dtor Tz__Layout::dtor_delete
 tz_lay_file_vtable	0035ebd8	sure: vtable: deleting dtor Tz__LayFile::dtor_delete
+save_stack_heap	0035ebe0	unit_0023f5b8.cpp save_stack_open(a): X = a, save_stack_alloc; save_stack_close: X = 0; global_heap_alloc_caller / global_heap_free_if_set call X's vtable alloc / free
 save_stack_top	0035ebe8	save_stack_push memcpy(X, src, size), records X in save_stack_table[save_stack_count], X += size; save_stack_pop sets X = popped entry; save_stack_alloc / free set / clear X
 save_stack_count	0035ebec	comment "save stack table at D_0035ebf0 (D_0035ebec entries used ...)"; reset to 0 on init
 save_stack_table	0035ebf0	comment "One 8-byte entry of the save stack table at D_0035ebf0 (D_0035ebec entries used)"; heap pointer stored / freed through X
@@ -470,6 +546,7 @@ mcard_local_save_list	0035ec98	unit_0023f5b8_mcard.hpp: "Local save list pointed
 mcard_dir_entries	0035ec9c	Tz::MCard::CreateBuffer: X = 64-byte aligned pointer into the 0x1900 buffer; YI__MCARD__EntryInfoRoot(slot, X, 99, mcard_fname_buf, 0) fills it; GetDirInfo / UpdateDirInfo walk X as DirEnt[]
 mcard_mcsys	0035eca4	Tz::MCard::CreateBuffer: q = alloc(8); Tz__McSys__McSys(q, heap); X = q; Tz__MCard__End frees it
 m_card_system_mode	0035eca8	sure: MCard::SetSystemMode stores it
+tz_heap_allocator	0035ecbc	tozawa/crc.cpp Tz::Crc::Init(ALLOCATOR* a): X = a; tz_heap_alloc_caller / tz_heap_free_if_set call X->vt->alloc / free
 tz_crc_table	0035ecc0	tozawa/crc.cpp Tz__Crc__MakeTable: "Builds the CRC lookup table (polynomial 0x04C11DB7) used by the save data checksum": X = alloc(1024), filled with 256 words
 menu_sound_common_se	0035ecc8	unit_00242478.cpp Tz__MenuSound__SetCommonSE: "Copies the six common menu sound effect ids for menu sound set a0" into u16 X[6]; MenuSound::GetSeId maps se < 6 through X
 menu_sound_current_se	0035eccc	unit_00242478.cpp Tz__MenuSound__is_current_se: "Returns 1 when sound a1 is the menu sound currently playing" (compares against s16 X)
@@ -599,6 +676,7 @@ jiminy_layout	0035f210	likely: layout object used with D_0035f14c/D_0035f148 by 
 jiminy_scroll_bar	0035f214	likely: Tz::ScrollBar (Create/SetPos) in Jm* pages
 jiminy_light_cur	0035f218	likely: Tz::LightCur in Tz_Jiminy_CreateLightCursor
 jiminy_seq_tbl	0035f21c	sure: Tz_Jiminy_GetSeqTbl returns it
+jiminy_hide_cursor	0035f220	unit_002748a0.cpp Tz_Jiminy_SetHideCursor(value): X = value; Tz_Jiminy_SetHideLightCursor(value)
 jiminy_menu_hide_light_cursor	0035f221	extern u8 D_0035f221 // jiminy_menu_info + 37 (hide-light-cursor flag)
 cm_ability_work	0035f230	likely: Tz::CmAbility::Init clears it; SortAbilityInfo / GetAbilityInfo / UpdateSelList read it
 cm_config_work	0035f234	sure: Tz::CmConfig::Init allocates it (10 bytes); Tz::Config::SetCamera* read it
@@ -609,10 +687,12 @@ gumi_game_over_layout	0035f250	likely: layout (Tz::MenuUtil::CreateLay) in Tz::G
 gumi_game_over_sel	0035f254	likely: selector in Tz::GumiGameOver::Setup/Control
 gumi_pause_work	0035f260	likely: Tz::GumiPause (LoadDataAlloc(88))
 gumi_pause_advice_work	0035f264	unit_0027f2b0_structs.hpp: "The advice window work at D_0035f264"; set up next to gumi_pause_work (YI::IMAGE_FREEZE + 3 sub-objects, 1312 bytes); GumiPause::UpdateAdvice reads it
+help_mess_current_id	0035f280	unit_00281cf0.cpp helpmess_set(a): loads message a, X = a; itempicdraw_reset_state: X = -1
 item_pic_draw_sprite	0035f290	Tz::ItemPicDraw: Init X = new sprite; Create dk__Sprite__create(X, seq, r, item_pic_draw_image, ...); Exit deletes X; CmItem help fade / leave call X's vfuncs
 itempicdraw_load_wait	0035f294	helpmess_set sets X = 15.0f; Tz::ItemPicDraw::ChkLoadEntry returns while X > 0 and subtracts dk_vsync_func_frame_time from it; reset to 0
 item_pic_draw_image	0035f29c	Tz::ItemPicDraw: Init creates X; Create YI__IMAGE__Init(X, Tz__UnitLoad__GetAddr(id)) and dk__Sprite__create(item_pic_draw_sprite, ..., X, ...); Exit deletes X
 cm_tutorial_work	0035f2b8	Tz::CmTutorial: Init stores the work block in X; func_002830b8 clears it; CreateList uses X + 852
+ending_sound_buffer	0035f2c0	unit_00284220.cpp Tz__Ending__SoundSetup: X = alloc(0x48800); sound_stream_init(aligned X); Tz__Ending__SoundBufferFree: free(X); X = 0
 ending_layout	0035f2c8	Tz::Ending: func_00284738 X = new Tz::Layout (tz_layout_vtable); CreateWin passes X as layout (30013) and Tz__CmComm__CreateConfirmSelector(ending_sel, 30013, 0, 0, X, ...); all users Tz__Ending__*
 ending_work	0035f2cc	likely: Tz::Ending (new Lay8360)
 ending_win_msg	0035f2d8	Tz::Ending: func_00284088 X = new 436-byte sprite message; Tz__Ending__CreateWin func_0028d980(X, 30013, 0, 0, ending_layout, 4, 5, ...); FadeOutWin / isExistWin use X
@@ -652,12 +732,14 @@ menu_cursor_type_seqs	0035f400	Tz::MenuCursor::Create(idx, ...) stores X[idx].a 
 menu_cursor_count	0035f404	Tz::MenuCursor::Init: X = n; the per-cursor arrays are allocated with X * 4; Exit / DeleteAll loop i < X
 menu_cursor_type	0035f408	Tz::MenuCursor::SetType(i, v): returns when X[i] == v, else X[i] = v and the cursor sequence is switched; Create sets X[idx] = 0
 menu_cursor_prio	0035f40c	sure: MenuCursor::GetPri(index) reads word [index]
+menu_cursor_deleted_mask	0035f410	unit_0028c878.cpp record408_alloc_init: deletes cursor i and sets bit i of X; DeleteAll: X = 0; Tz__MenuCursor__isExist: not existing when bit i of X set
 menu_cursor_saved	0035f414	Tz::MenuCursor::Init: when a cursor set is already live, X = 28-byte record of menu_cursor_sel / count / objs / seqs / prio; Exit restores those from X and frees it
 tz_light_cur_vtable	0035f420	sure: vtable: Tz::LightCur::update/draw
 tz_multi_seq_vtable	0035f440	sure: vtable: deleting dtor Tz__MultiSeq::dtor_delete
 sel_hist_image	0035f458	Tz::SelHist: Init stores arg a; Create yi_GetImage(tz_getLayout(sel_hist_layout)->f28, X); Exit sets -1
 sel_hist_seq	0035f45c	Tz::SelHist: Init stores arg b; Create yi_GetSequenceUnit(tz_getLayout(sel_hist_layout), X); Exit sets -1
 sel_hist_layout	0035f460	Tz::SelHist: Init stores it; Create calls tz_getLayout(X) and passes X as layout to Tz__LightCur__Create
+sel_hist_seq_list2	0035f470	unit_0028f1e0.cpp Tz__SelHist__SetSeqList2(src): X[i] = src[i] for 3 entries
 sel_hist_entries	0035f480	Tz::SelHist::Init: X = new Rec[4]; Exit deletes the array; Tz__SelHist__* read X[idx].msg and fade / leave / isExist each entry
 tz_help_gra_vtable	0035f490	sure: vtable: deleting dtor Tz__HelpGra::dtor_delete
 tz_menu_file_vtable	0035f4b0	sure: vtable: deleting dtor Tz__MenuFile::dtor_delete
@@ -687,6 +769,7 @@ jm_report_panels_created	0035f591	unit_00295d28.cpp Tz__JmReport__CreateGra: "Se
 jm_story_work	0035f594	Tz::JmStory: Init X = LoadDataAlloc(520); Exit clears it; Setup / GetStoryInfo read X->n / X->e[]
 jm_album_layfile	0035f59c	Tz::JmAlbum::Init: X = new Tz::LayFile (_ZN2Tz7LayFileC1Ev); func_0023fa08(X, ...) loads, layfile_free_data(X) frees
 jm_album_load_index	0035f5a1	unit_002982f0.cpp JmAlbum::RequestGraLoad: "requests loading the picture of album entry albumIndex": X = (s8)albumIndex; reset to -1 at setup
+jm_album_file_requested	0035f5a2	unit_002982f0.cpp LayFileReset: if (X) free jm_album_layfile if loaded; X = 0 (same pattern as jm_diagram_file_requested); set to 1 when the file is requested
 jm_album_gra_load_requested	0035f5a3	unit_002982f0.cpp JmAlbum::RequestGraLoad: "remembers whether it was requested": X = 0 when the loader is busy, X = 1 after RequestLoad
 jm_collection_layfile	0035f5a4	Tz::JmCollection::Init: X = new Tz::LayFile (_ZN2Tz7LayFileC1Ev); FileAlloc func_0023fa08(X, ...); Exit deletes it
 jm_collection_file_requested	0035f5a8	JmCollection::FileAlloc: X = 1 after func_0023fa08(jm_collection_layfile, ...); Init / free set X = 0
@@ -728,6 +811,7 @@ cm_sl_warning_win_wait	0035f6d0	sure: Tz::CmSLBase::ResetWarningWinWait clears i
 synthe_data_mix_data_fname	0035f6d8	sure: SyntheData_GetMixDataFname returns it
 ssl_cmd_dma	0035f6e0	SSL sound: ssl_send_command fills X[id] (sceSifDmaData: src = &ssl_cmd_slots[id * 16], dst = ssl_iop_cmd_buf + id * 64, size 64) and sceSifSetDma(&X[id], 1)
 se_alert_play	003616e4	sure: isSeAlertPlay returns it
+se3d_distance_scale	003616ec	unit_002bb070.cpp se3d_set_distance_scale(a0): X = a0 (100 when a0 == -1)
 se3d_disabled	003616f0	sure: SE3DDisable sets 1, SE3DEnable sets 0
 se_bank_field_slots	003616f8	sebank: SE_BANK__clearField copies the slot list D_003616f8 into the 27-row SE_BANK slot table
 se_bank_gumi_slots	00361768	sebank: SE_BANK__clearGumi copies the slot list D_00361768 into the SE_BANK slot table
@@ -765,7 +849,9 @@ ti_mini_game_current	00361f60	likely: pointer: current Ti::MiniGame (get_global_
 ti_mini_game_vtable	00361f70	sure: vtable: deleting dtor Ti__MiniGame::dtor_delete
 ti_mg_obj_member_count	00361fa0	Ti::MGObj::alloc_work: X = n and allocates n members into ti_mg_obj_members; release_work clears it; find_free_member_buffer / reset_all_members loop i < X
 ti_mg_obj_members	00361fa4	Ti::MGObj::alloc_work: X = new Elem[n] (40-byte members); release_work frees X; append_member / find_free_member_buffer use it
+ti_mg_obj_count	00361fa8	unit_002cf260.cpp Ti__MGObj__appear: X++ when an object is created; Ti__MGObj___OVR__destroy: X--; reset to 0
 ti_mg_obj_vtable	00361fc8	sure: vtable: dtor Ti__MGObj::dtor
+ti_mg_player_instance	00362050	unit_002cf260.cpp Ti__MGPlayer__MGPlayer(_2): X = this after setting ti_mg_player_vtable
 ti_mg_player_vtable	00362060	sure: vtable: dtor Ti__MGPlayer::dtor
 ti_mg_oarashi_vtable	00362158	sure: vtable: dtor Ti__MGOarashi::dtor
 ti_mg_oarashi_piglet_vtable	003621a0	sure: vtable: dtor Ti__MGOarashiPiglet__dtor (slot 0); 28 uses
@@ -809,6 +895,7 @@ friend_motion_id_tables	003638d8	unit_002efd68 (friend/party motion controllers)
 kn_trap_table	00363a40	naka/libkn/trapfunctions.cpp header: "the trap table in .data at 0x363a40"; defined kn::TRAP X[60]
 landing_bar_file_name	00363c20	unit_002f17e0.cpp: const char* X = "70landing.bar"; YS__LANDING__Init "Loads the landing bar archive": func_00170518(X, 950, 0)
 ys_landing_list	00363c24	sure: YS::LANDING::GetList returns it
+gumi_advice_file_name	00363c28	unit_002f1a68.cpp const char* X = "gumibattle/advice.bin"; gumi_advice_load: YS__FILE__ReadBack(X, buf, ...)
 sce_gs_gparam	00363c40	sure: sceGsGetGParam returns &D_00363c40 (libgraph)
 sce_gs_vif1_init_qwords	00363c50	libgraph_002f1e18.c: "the VIF1 init quadwords (0x363c50)"; sceGsResetPath "sends the two init quadwords to the VIF1 FIFO" from X[0] / X[4] (next to sce_gs_gparam)
 dma_channel_table	00363c90	libdma.c header: "its globals (channel table 0x363c90, ..."; sceDmaGetChan returns D_00363c90[a]
@@ -865,6 +952,7 @@ str_bgm_music118_vsb	0036ac80	retail ELF string "bgm/music118.vsb"; dk__BGM__tra
 str_field2d_zz0command_fmt	0036acb0	retail ELF string "field2d/%s/zz0command.2dd" (extern char array, field 2D command file format)
 str_field2d_command_fmt	0036acd0	retail ELF string "field2d/%s/%s%1dcommand.2dd"
 str_map_path_fmt	0036afb8	retail ELF string 'map/%s/%s.map' at the label (string start); used as the string in tiny_auto80_solver
+dk_levelup_summon_fmt	0036b248	unit_0014ecb8.cpp dk__LEVEL_UP_SUMMON__draw: YS__MESSAGE__Sprintf(name, X, summon_pic); defined const char "%2d"
 str_cdrom0_root	0036b600	retail ELF string "cdrom0:\\"
 ys_pad_button_map_tables	0036b628	unit_00167358.cpp: "Button-mapping tables (.rodata 0x36b628): {required buttons, result bits} pairs, zero-terminated"
 str_obj_mdlx_fmt	0036c440	retail ELF string "obj/%s.mdlx"
@@ -963,13 +1051,17 @@ ys_field_command_alt_ids	0036dc88	unit_001bc568.cpp: ".rodata 0x36dc88: alternat
 ys_prizebox_model_scales	0036dcf8	unit_001bc568.cpp: ".rodata 0x36dcf8: (model id, scale) table, read by 0x1bf620" (YS__PRIZEBOX__Appear)
 str_appear_area_start	0036e068	retail ELF string 'appear_area_start' at the label (string start); used as the string in batch_wcx
 str_leave	0036e080	string "leave" in retail ELF (single user)
+ys_prize_po_table	0036e180	unit_001ca8e0.cpp YS__PRIZE_PO__table_field4: 16-byte entries at X + a0*16, returns ->field_4
 ys_prize_effect_params	0036e228	YS::PRIZE_CA (unit_001cc048): extern f32[], comment "prize effect parameters ([1]: height above the ground)"
 str_tag_plyr	0036e2c0	retail ELF string "plyr" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_fmab	0036e2c8	retail ELF string "fmab" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_prty	0036e2d0	retail ELF string "prty" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_magi	0036e2d8	retail ELF string "magi" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 str_tag_sstm	0036e2e0	retail ELF string "sstm" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
+ys_lmplayer_minigame_commands	0036e3a8	unit_001d14e0.cpp YS__LMPLAYER__LMPLAYER_base: YS__FIELD_COMMAND__set_minigame(command, &X, 2)
 ys_limit_filename_fmt	0036e448	retail ELF string "limit/%s/%s"; YS__LIMIT_TABLE__get_filename sprintf format
+ys_ca_ship_arrive_table	0036e538	unit_001d4f40.cpp YS__CA_SHIP__ArriveArea: for i < 4 if (X[i].key == p[1]) { *r = X[i].val; func_00181178(X[i].arg) }
+ys_mission_table_slct_tag	0036e598	unit_001d4f40.cpp YS__MISSION_TABLE__Init: 4-char bar entry name read from X for bar_find_named, then sys_table_set_slct; retail bytes "slct"
 ys_battle_report_counters_ptr	0036e640	unit_001d7458.cpp: extern u32 D_0036e640 // pointer to the battle report counters (save_data + 0x3fc4); passed to counter_inc_cap99
 str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; printf'd by ryj_assert_fail_msg, pppLoopEnd
 str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978
@@ -1033,6 +1125,7 @@ str_shape_file_line_fmt	00370ae8	retail ELF string '   File %s, Line %u\n' at th
 str_shape_packet_over_fmt	00370b10	retail ELF string 'SHAPE: PACKET OVER! size:%d\n' at the label (string start, preceding byte 0x00); printf format in batch_w3961 (shape packet code next to str_shape_assert_fmt)
 str_ppp_assertion_failed_fmt	00370bd8	retail ELF string 'pppAssertion failed: %s\n' at the label (string start); used as the string in unit_00222aa8
 str_ppp_assert_file_line_fmt	00370bf8	retail ELF string '   File %s, Line %u\n' at the label (string start); used as the string in unit_00222aa8
+ppp_assert_msg_fmt	00370c10	unit_00222aa8.cpp ppp_assert_fail_msg: printf(X, d) after the assertion / file-line formats; retail string "   \"%s\"\n"
 str_matrix_print_fmt	00370c20	retail ELF string '%s =\n{ %f %f %f %f }\n{ %f %f %f %f }\n{ %f %f %f %f }\n{ %f %f %f % at the label (string start); used as the string in unit_00222aa8
 str_fvec4_print_fmt	00370c68	retail ELF string '%s = ( %f %f %f %f )\n' at the label (string start); used as the string in unit_00222aa8
 str_ivec4_print_fmt	00370c80	retail ELF string '%s = ( %d %d %d %d )\n' at the label (string start); used as the string in unit_00222aa8
@@ -1062,6 +1155,7 @@ str_save_name_fm_num_fmt	00371680	retail ELF string '%s%s-%s%sFM-%02d' at the la
 str_ps2d	003716c0	retail ELF string 'PS2D' at the label (string start, preceding byte 0x00); memcpy into p->magic (4 bytes, save icon header) in unit_0023f5b8
 menu_sound_se_id_table	003717c8	unit_00242478.cpp MenuSound::GetSeId: "Returns the sound effect id of a menu sound": return X[se - 6]
 menu_sound_common_se_sets	003717e8	unit_00242478.cpp Tz__MenuSound__SetCommonSE: source table of the six common ids, 12 bytes per set (a0 * 12)
+submenu_lead_data_path_fmt	00371830	unit_00242478.cpp SubMenu::SetLeadData: sprintf(buf, &X, region_data_language, name); retail string "file/%s/%s"
 submenu_table	00371840	submenu_find_entry_by_id: loops X[i].id >= 0 and returns &X[i] when id matches (comment "12-byte entry of the sub-menu table")
 submenu_id_table	003718d0	unit_00242478.cpp submenu_find_index: "Index of v in an 11-entry table, or 11": u32 X[11]
 str_time_mmssff_fmt	00372140	retail ELF string '%02d\'%02d"%02d' at the label (string start); used as the string in batch_wcx2, unit_0024cda8
@@ -1072,6 +1166,8 @@ str_menu_path_fmt	00372868	retail ELF string 'menu/%s/%s' at the label (string s
 camp_warning_window_pos0	00372a00	unit_00254020.cpp (camp menu top page): "Warning-window position pairs D_00372a00 / D_00372a08"; picked when a1 == 0
 camp_warning_window_pos1	00372a08	unit_00254020.cpp: second warning-window position pair (picked when a1 != 0)
 cm_comm_item_icon_msg_table	00372be0	unit_002588e8.cpp Tz__CmComm__GetItemIconMsgId: "Map key to value through a table terminated by a negative key": X[i].k / X[i].v
+cm_comm_pad_icon_table	00372c30	unit_002588e8.cpp Tz__CmComm__GetPadIcon: for (i; X[i].key != -1) if (X[i].key == k) r = X[i].val (default 11)
+cm_custom_message_ids	00373970	unit_002713c8.cpp cmcustom_copy_table_message(i, b): CopyMessage(b, YS__MESSAGE__Get(X[i]))
 simple_stat_table	00374050	comment "Tz::SimpleStat table at D_00374050 (6-byte entries, indexed by D_0035f24c)"; func_0028da70(simple_stat_sprite, X[simple_stat_index].v)
 str_gumibattle_advice_imz_fmt	003740c8	retail ELF string 'gumibattle/advice/%s/advice_%03d.imz' at the label (string start); used as the string in tiny_wrappers_more80_reloc, unit_0027f2b0
 party_info_illegal_world_list	00374188	unit_0027f2b0.cpp Tz__PartyInfo__isIllegalWorld: "Is the current id in the -1-terminated table?": for (i; X[i] >= 0) if (X[i] == world byte)
@@ -1189,6 +1285,8 @@ dk_field2dd_field_filename	003b8b80	field2dd.cpp: comment "field file name"; spr
 dk_field2dd_command_filename	003b8ba0	field2dd.cpp: comment "command file name"; sprintf(X, "field2d/%s/zz0command.2dd" / "%s%1dcommand.2dd") then ReadBarBack(X, command buf)
 dk_field2dd_field_buf	003b8bc0	field2dd.cpp: comment "field file buffer"; ReadBarBack target; dk_field2dd_files.res = X
 dk_field2dd_command_buf	004193c0	field2dd.cpp: comment "command file buffer"; ReadBarBack target; dk_field2dd_command_files.res = X
+dk_vsync_game_speed_lerp	004574b8	unit_0014c7f0.cpp Vsync_setGameSpeed: obj_set_lerp_params(&X, a, b, c); dk__Vsync__gameSpeedTask: steps X, setGameSpeed(X value)
+dbuf_store_image_packet	004574d0	unit_0014d680.cpp gs_store_image_sync: sceGsSetDefStoreImage(X, ...); sceGsExecStoreImage(X, b)
 dk_dbuf_buffer	00457580	unit_0014d680.cpp: "load/store helpers on the buffer D_00457580" (dbuf_load_frame_fields / gs_store_image_sync), next to dk_dbuf_instance
 dk_gauge_player_turn_step	004f3588	Dk::GAUGE_PLAYER (unit_00157688): static f32 = Radians(4.5), comment "gauge turn step"; *ang = n * X
 dk_book_camera_data	004f35a0	dk book camera (bookcamera.cpp): static u8*, comment "book data"
@@ -1201,6 +1299,7 @@ dk_map_color_current	004f3650	dk::MapColor: init / setup copy dk_map_color_defau
 dk_fog_default	004f3694	sure: getFogDefault returns &D_004f3694
 dk_map_color_default	004f36a8	dk::MapColor: dk__MapColor__setDefaultFog writes X.fog (near, far, min, max, rgba); init and setup copy X into dk_map_color_current
 dk_map_color_loaded	004f3700	dk::MapColor: init fills X.fog with the default range 1000..1000000 and rgba 128; dk__MapColor__setup(src) copies *src into X (fog max 0 fixed to 255)
+dk_map_color_on_color_table	004f3704	unit_0015cb18.cpp dk__MapColor__setOnColorTable(i, r, g, b, a): X[i] = rgba
 dk_event_camera_pos	004f3760	dk::EventCamera (unit_0015cdb0): static FVec, comment "position (smoothed)"; getter returns it as the camera position
 dk_event_camera_target	004f3770	dk::EventCamera (unit_0015cdb0): static FVec, comment "target (smoothed)"
 dk_event_camera_target_goal	004f3780	dk::EventCamera (unit_0015cdb0): static FVec, comment "target goal"
@@ -1220,11 +1319,21 @@ dk_obj_occ_list	004f41c0	dk::ObjOcc setup/destroy/init/each: head/tail list of o
 screen_fade_state	004f4240	unit_001664c0 comment "the screen fade (D_004f4240)" and "Screen fade state D_004f4240 (also passed to screen_effect_draw)"; X.time = t; X.flag = 1
 ys_cd_callback_buffer	004f4250	unit_00167358.cpp: static u8 s_cdCbBuf[0x1000] asm("D_004f4250"); passed to sceCdInitEeCB(10, buf, 0x1000)
 ys_pad_button_map_index	004f5250	unit_00167358.cpp: static s32 s_tableIdx asm(X); pad_set_button_map ("Switches the pad button map to layout idx") stores X = idx; -1 at init
+pad_button_map_stack	004f5258	unit_00167358.cpp pad_push_button_map: X[depth++] = ys_pad_button_map_index; pad_pop_button_map: pad_set_button_map(X[--depth])
 ys_pad_stick_dead_zone	004f5268	unit_00167358.cpp: stick axis values are shifted by -/+ X and divided by (127.5 - X); set by pad_set_repeat_timing (x); static s_deadZone asm(X)
 ys_pad_repeat_delay	004f526c	unit_00167358.cpp: static f32 s_repeatDelay asm(X); pad_update_button_state ("auto-repeat with initial and repeat delays") loads p->t = X on a fresh press
 ys_pad_repeat_interval	004f5270	unit_00167358.cpp pad_set_repeat_timing ("Sets the pad key repeat timing"): X = z next to ys_pad_repeat_delay; pad_update_button_state reloads p->t = X on each auto-repeat
 ys_vm_allocator	004f6288	YS__VM__Init(a): X = a; comment "The heap object at D_004f6288: vtable slot 0 = alloc, slot 1 = free"; unit_0016c770 allocates through X's vtable
 ys_vm_list	004f6290	unit_0016c770.cpp YS__VM__list_append: "Adds script VM a0 to the end of the global VM list": YsVmList* list = &X; unit_00169f98 clears X.a / X.b
+ys_trap_vector_result	004f62a0	unit_0016d2e0.cpp YS__trap_vector_rotx / trap_vector_cross / YS__trap_vector_rot / trap_vector_to_angle: copy the result into X and return &X
+ys_trap_vector_rot_y_guard	004f6330	unit_0016d2e0.cpp trap_vector_rot_y: if (!X) { X = 1; func_002fd188(...); } guard of the function-local static
+ys_trap_vector_rot_y_result	004f6340	unit_0016d2e0.cpp trap_vector_rot_y: X = YS__MATH__VectorRotY(p[0], p[1]); p[0] = &X
+ys_objentry_friend_ids	004f63a8	unit_0016e8f8.cpp objentry_find_friend_priority: for i < 2 if (X[i] == a) return 2410 + i*10; objentry_set_friend_priority stores into X[0] / X[1]
+ys_objentry_mdlx_path_buf	004f63b0	unit_0016e8f8.cpp YS__OBJENTRY__make_mdlx_path: if (!buf) buf = X; sprintf(buf, str_obj_mdlx_fmt, e + 8)
+ys_cache_buff_heap_mem	004f6440	unit_0016e8f8.cpp YS__CACHE_BUFF__init_heap: heap = func_00106178(X, 16384)
+ys_trap_obj_result_vec	01c5f480	unit_00171e58.cpp / unit_00170f58.cpp trap_obj_* getters (path movement, bone pos, target pos, pos, camera at): copy the result into X and return &X
+ys_trap_bg_normal_guard	01c5f4d0	unit_00171e58.cpp YS__trap_bg_get_normal: if (!X) { X = 1; func_002fd188(...); } guard of the function-local static
+ys_trap_bg_normal	01c5f4e0	unit_00171e58.cpp YS__trap_bg_get_normal: X = func_00143e50(id, 0); *p = &X
 ys_player_res	01c5f530	yasui/libys/player.cpp: static PlayerRes s_res asm("D_01c5f530"); YS::PLAYER FieldInit/AreaInit point command / indication at X and lockon at X + 0xac0
 ys_action_zero_vector_guard	01c60500	unit_0017a8f8.cpp YS__ACTION__calc_movement: "Function-local static zero vector" - if (!X) { init vector; X = 1; } (guard 0x1c60500 per the unit header)
 ys_action_zero_vector	01c60510	unit_0017a8f8.cpp YS__ACTION__calc_movement: function-local static zero vector (x = y = z = w = 0), copied to out
@@ -1239,7 +1348,11 @@ ys_areadata_path	01c60560	yasui/libys/areadata.cpp: static char s_path[40] asm(X
 ys_unit_pool	01c60588	YS::UNIT: static YS::UNIT X[64]; new returns &X[ys_unit_count++]; ActivateAll / ExecTask / DeleteAll loop X[0..ys_unit_count)
 ys_weapon_entry_table	01c60888	sure: YS::WEAPON_ENTRY::SysInit stores its argument
 ys_weapon_mset_table	01c6088c	sure: YS::WEAPON_MSET::SysInit stores its argument
+ys_weapon_mset_filename_buf	01c60890	unit_001855e0.cpp YS__WEAPON_MSET__GetFilename: if (!buf) buf = X; sprintf(buf, str_obj_mset_fmt, s)
+ys_enemy_last_attacker	01c608b8	unit_00185d10.cpp YS__ENEMY__GetLastAttacker: return X if it exists, else the player; YS__ENEMY__Init: X = 0
 ys_act_shout_list	01c608c0	YS::ACT: 64-entry list; YS__ACT__Init clears X[i].a for i < 64; act_shout_list_add inserts into X; ExecTask walks it
+ys_act_damage_args	01c60bc8	unit_00185d10.cpp YS__ACT__damage: X[0] = owner, X[1] = a; YS__ACT__callback(p, 3, X, 2)
+ys_act_reflect_args	01c60bd0	unit_00185d10.cpp YS__ACT__reflect: X[0] = owner, X[1] = a1, X[2] = a2; YS__ACT__callback(p, 7, X, 3)
 ys_attack_list	01c60cd8	YS::ATTACK: {head, tail} list of attack objects; YS__ATTACK__dtor_base unlinks this from X (fixes head / tail); Init / ExecTask / Each / EachMagic walk it
 ys_attack_initialized	01c60ce0	unit_0018d050.cpp: YS__ATTACK__Init sets X = 1 after creating the attack task, YS__ATTACK__Exit sets X = 0 after destroying every hit box
 ys_trap_reflect_vector_guard	01c60cf0	unit_0018f140.cpp YS__trap_attack_get_reflect_vector: if (!X) { X = 1; func_002fd188(func_001900c8); } guard of the function-local static (file header: "local static of 0x18f940 (guard 0x1c60cf0")
@@ -1253,7 +1366,10 @@ ys_status_lock_on_ratio	01c61968	sure: STATUS::GetLockOnRatio returns it
 ys_status_lock_out_range	01c6196c	sure: STATUS::GetLockOutRange returns it
 sys_arif	01c61af0	sure: sys_table_set_arif
 ys_battle_data_file	01c61afc	unit_00194790.cpp: X = func_001b1490(D_0034f24c), then the atkp system table is read from it; YS::BATTLE::GetCameraData "Returns the battle camera data entry (type 22) from the battle data file" finds in X
+ys_vmcommon_data	01c61b00	unit_00195d00.cpp YS__VMCOMMON__Init: X = YS__DATABUFF__Read(ys_vmcommon_file_name)
+ys_worldpoint_data	01c61b04	unit_00195d00.cpp YS__WORLDPOINT__SysInit: X = YS__DATABUFF__Read(...); YS__WORLDPOINT__GetArea reads X[i*4 + 0..2]
 signal_hook_pool	01c61b48	signal_hook_pool_init: placement-new 16 EVENT88 entries in X; YS__SIGNAL_HOOK__Search / signal_hook_get_or_add walk X[0..15] (a < 0 = free)
+ys_unit_group_pool	01c62198	unit_00199688.cpp YS__UNIT_GROUP__operator_new: returns &X + idx*56; YS__UNIT_GROUP__Search: X[i] for i < ys_unit_group_state
 ys_sheet_pool	01c62fb8	YS::SHEET: pool of 64 entries with a free list (X.nfree, X.freel[]); sheet_pool_init sets it up; YS__SHEET__Free pushes the index back
 ys_item_command_message_buffer	01c6cac0	unit_001a2a50.cpp (YS::ITEM): "the 32-byte command message buffer in .bss (0x1c6cac0)"; static u8 X[32]
 ys_treasure_table	01c6cb98	unit_001a82b0.cpp (overview "the treasure table at D_01c6cb98") YS__TREASURE__TABLE__Each: "Steps through the treasure table": X->e[0 .. X->n); defined TBOX_FILE* X in unit_001a8098.cpp
@@ -1261,6 +1377,9 @@ sys_memt	01c6cc08	sys_table_set_memt(a0) sets X = a0 (sys_table_set_* family)
 sys_memt_part2	01c6cc0c	sys_table_set_memt(a0): X = a0 + 8 + a0->count * 52, the part after the 52-byte entries of sys_memt
 sys_ftst	01c6cc50	sure: sys_table_set_ftst
 ys_window_list	01c6ced0	YS::WINDOW: list of all windows sorted by priority (head/tail, link at +124); WINDOW ctor/Init/dtor
+ys_localset_tables	01c94040	unit_001ada38.cpp YS__LOCALSET__SysInit: X[i] = bar_find_nth(v, 2, i)->data for 19 entries; YS__LOCALSET__select reads X[a[0]]
+ys_localset_current	01c9408c	unit_001ada38.cpp YS__LOCALSET__select: X = entry a[1] (24 bytes each) of table a[0], or 0 when out of range
+ys_voice_bank_slots	01c94090	unit_001ada38.cpp YS__VOICE__GetBank: index i < 3 with X[i].key == key; sys_table_vtbl_reset_slots clears the 3 slots
 sys_vtbl	01c940b4	sys_table_set_vtbl(a0) sets X = a0, then sys_table_vtbl_reset_slots (sys_table_set_* family, cf. sys_cmd / sys_lvup)
 ys_lookat_face_req_set	01c940c0	yasui/libys/lookat.cpp overview: "D_01c940c0/D_01c940d0 (the shared face this request built by make_to_face)"; make_to_face sets X = 1 once
 ys_lookat_face_req	01c940d0	yasui/libys/lookat.cpp overview: shared "face this" request built by make_to_face (X.v = s->v, X.id = s->id)
@@ -1280,29 +1399,39 @@ progress_wldf	01d48d90	sure: progress_table_set_wldf
 sys_cmd	01d48d98	sure: sys_table_set_cmd
 ys_obj_list	01d48da0	YS::OBJ::link / ExecAllTask / DestroyTask: head/tail list of all YS::OBJ objects
 ys_obj_exec_list	01d48db0	YS::OBJ::sys_exec / CalcMotion: head/tail list linked through exec_next
+ys_control_off_bits	01d48db8	unit_001b87a0.cpp control_off(i): X[i >> 5] |= 1 << (i & 31); YS__OBJ___OVR_is_control: not controllable when the object's bit in X is set
 ys_mission_work	01d48de8	YS__MISSION__MISSION(&X, id, name) constructs the mission object here, then ys_mission_current = &X
 ys_mission_current	01d49320	yasui/libys/mission.cpp: Init clears X; X = &ys_mission_work after YS::MISSION ctor; func_001bb4a0 returns X != 0; MISSION__complete(X, ...)
 ys_mission_map	01d49324	unit_001ba7e0.cpp YS__MISSION__prepare ("loads its map data"): f->map = m; X.p = m; YS__MISSION__Init clears X next to ys_mission_current
 ys_attack_check_slot_bits	01d49328	unit_001bff88.cpp: "Clears the attack check slots and list at startup" (8 words zeroed); bit test/set on &X[id >> 5]
+ys_attack_check_combo_group	01d4934c	unit_001bff88.cpp new_combo_group: if (++X > 0x10000000) X = 256; return X; YS__ATTACK_CHECK__Init sets X = 256
 ys_attack_check_list	01d49350	comment "YS::ATTACK_CHECK (size 0x54, list D_01d49350 linked through next)"; X.clr() on init, add/remove walk &X
 sys_bons	01d49358	sure: sys_table_set_bons
 sys_btlv	01d49360	sure: sys_table_set_btlv
 sys_slct	01d49508	sys_table_set_slct(a0) sets X = a0 (same family as sys_bons / sys_btlv / sys_patn); request_pool_block64 bsearches the 64-byte entries of X
 sys_patn	01d49510	sure: sys_table_set_patn
+ys_hitmark_slots	01d49530	unit_001c2b58.cpp YS__HITMARK__Add: X[next] = x (8-entry ring); YS__HITMARK__Exec clears finished entries of X[8]
+ys_hitmark_next	01d49550	unit_001c2b58.cpp YS__HITMARK__Add: slots[X] = x; X = (X + 1) % 8
 sys_sklt	01d49558	sure: sys_table_set_sklt
 sys_plrp	01d4955c	sure: sys_table_set_plrp
 progress_epsd	01d49560	sure: progress_table_set_epsd
 progress_wlds	01d49568	sure: progress_table_set_wlds
 wlds_find_result	01d49570	wlds_find (001c3f58) comment: "fill the static result record D_01d49570 from it and return the record"; X.a = id, X.b, X.c set there
+ys_deadrequest_list	01d49658	unit_001c4120.cpp YS__DEADREQUEST__Add: if (X[i].f < x) insert at i; YS__DEADREQUEST__Clear clears it
 ys_prize_effect_manager	01d498d0	unit_001c6e58 comment "effect objects that fly out of D_01d498d0"; m = &X in the prize-effect step functions; YS__PRIZEEFFECT__Init / static_init_destruct own it
 ys_summon_objs	01d49960	yasui/libys/summon.cpp: the two summon objects; YS::SUMMON stores o in the first free X[i], summon_obj dtor clears it
 summon_mode	01d49968	sure: SUMMON_GetMode returns it
 ys_summon_seen_flags	01d49970	yasui/libys/summon.cpp overview: "Globals: ys_summon_objs, summon_mode, D_01d49970 (seen flags)"
 ys_darkness_table	01d49978	YS::DARKNESS: sys_table_set_darkness(a0) sets X = a0; YS__DARKNESS__Set bsearches the 24-byte on/off bit entries at X + 8 (count at X + 4); comment "Darkness table (D_01d49978)"
+ys_sacrifice_list	01d49980	yasui/libys/sacrifice.cpp YS__SACRIFICE__IsSacrifice: X[i] == x for i < count; return_all: YS__SACRIFICE__Return(X[i])
 ys_prize_ca_return_offset_guard	01d49990	YS::PRIZE_CA::Return (unit_001cc048): comment "guard of the function-static offset below"; if X == 0 { X = 1; offset.set(...) }
 ys_prize_ca_return_offset	01d499a0	YS::PRIZE_CA::Return (unit_001cc048): comment "static FVector(0, -100, -80, 1)", the fixed source-local appear offset
 ys_continue_save_data	01d499b0	unit_001cd078.cpp continue_save_if_allowed ("Saves a continue point"): X = save_data; continue_save "copies the save data"; YS__CONTINUE__Load restores from the continue copy
 ys_continue_point	01d5a970	unit_001cd078.cpp continue_save_if_allowed: "Saves a continue point (area, unit group and position)": X.a = area_current, X.b/.c = ys_unit_group_table.b/.c
+ys_pref_plyr	01d5b9d0	unit_001cd660.cpp YS__PREF__Init: X = YS__PREF__Get(2, str_tag_plyr); YS__PREF__Player reads offset table X
+ys_pref_fmab	01d5b9d4	unit_001cd660.cpp YS__PREF__Init: X = YS__PREF__Get(2, str_tag_fmab)
+ys_pref_prty	01d5b9d8	unit_001cd660.cpp YS__PREF__Init: X = YS__PREF__Get(2, str_tag_prty); YS__PREF__Party reads offset table X
+ys_pref_magi	01d5b9dc	unit_001cd660.cpp YS__PREF__Init: X = YS__PREF__Get(2, str_tag_magi); YS__PREF__Magic reads offset table X
 item_stat_table	01d5ba00	sys_table_set_item_stat(value): X = value; comment "Table at D_01d5ba00 searched by item_stat_find: a count, then 16-byte entries"; item_stat_find bsearches X
 sys_rcct	01d5ba04	sure: sys_table_set_rcct
 sys_evtp	01d5ba0c	sure: sys_table_set_evtp
@@ -1317,9 +1446,13 @@ ys_stop_kind_table	01d5ba9c	comment "Stop kind table at D_01d5ba9c."; set_* stor
 ys_jigsaw_table	01d5baa8	unit_001d9d00_structs.hpp: "YS::JIGSAW table (D_01d5baa8): a count followed by 10-byte entries"; X = YS__DATABUFF__Read(...); YS__JIGSAW__Each walks it
 sys_enmp	01d5baac	sure: sys_table_set_enmp
 ryj_effect_allocator	01d5bb00	ryj::EFFECT Init/SortEffect/operator new/delete: X->vt->alloc(X, n, 0) allocator object
+ryj_effect_texcommon_buf	01d5bb40	unit_001dbfd8.cpp ryj__EFFECT__load_texcommon: YS__FILE__ReadBack(name, &X, ryj__EFFECT__texcommon_read_callback, 0)
 pax_heap	01d9e340	ryj__PAX__Init(a0): X = a0; pax_heap_alloc_1 / pax_heap_alloc_2 / pax_heap_free use X
 ryj_pax_list	01d9e348	ryj::PAX: comment "PAX manager (global list at D_01d9e348)"; Init clears X.a/X.b; Next() starts from X; ensure / replace_bind walk it
 ke_lns_default_head	01d9e360	likely: bss: empty/default KeLns drawer head (KeLnsClm/Arnd/Crn/Fls _Init set obj = &D_01d9e360)
+ppp_box_corners	01d9e370	unit_001e0cb8.cpp ppp_transform_box_corners: X + i*16 = ppp_part_matrix * corner i for 8 corners, returns X
+ppp_tex_load_image_packet	01d9e3f0	unit_001e0cb8.cpp ppp_tex_load_image: sceGsSetDefLoadImage(&X, ...); sceGsExecLoadImage(&X, p + 16)
+ppp_perf_text_buf	01d9e5b0	unit_001e0cb8.cpp pppPrintPerformance: wsprintf(X, str_ppp_work_stats_fmt, counters...); return X
 ppp_spr_buffer_select	01d9e6b0	unit_0021e988.cpp ppp_spr_buffer_flip: "Flips between the two effect sprite buffers": X ^= 1, picks the VIF offset code by it
 ppp_vif1_last_kick_packet	01d9e6b4	unit_001e0cb8.cpp vif1_dma_kick_if_new: "Kicks a GIF PATH3 transfer of the given packet ... (skips if already sent)": if (X != addr) { kick; X = addr; }
 ppp_part_mng	01d9e6e0	likely: bss pointer: current particle part manager (comment "Particle part manager (336 bytes; the current one is D_01d9e6e0)"); getter GDev
@@ -1337,6 +1470,7 @@ ppp_view_matrix	01d9e840	likely: bss matrix: camera view matrix (comment on 0021
 ppp_proj_matrix	01d9e8c0	likely: bss matrix: projection (comment "D_01d9e8c0 projection"); FMTX
 ppp_proj_camera_matrix	01d9ea00	pppSetPartMatrix: sceVu0MulMatrix(X, &ppp_proj_matrix, &ppp_camera_matrix)
 ppp_stop	01d9ea9c	likely: bss int: getter GStop; ppp handlers return early when non-zero
+ppp_draw_hook_table	01d9eaa0	unit_001e8ac8.cpp pppDrawHookDraw: t = X; if (t) f = t[data[14]]; if (f) f(a, b->field_4)
 ppp_model_packet_last	01d9eaa4	ppp model draws: prm.prev = X; X = ppp_model_make_packet(model, &prm, ...) (each new model packet chains to the last one)
 ppp_perf_counters	01da8cd0	likely: bss MdlCounters[]: used by pppPartDrawReady, ppp_format_performance, pppPrintPerformance
 dma_pri_list16	01dac450	unit_0020e758.cpp (file overview: "the list heads at ..."): dma_pri_list_add inserts into X[pri] (pri clamped 0..15); dma_pri_list_send sceDmaSend(chan, &X)
@@ -1346,6 +1480,7 @@ sa_musical_2d_file_name	01dad938	sasa/musical_2d.cpp: sprintf(X, "file/%s/mg_lm_
 sa_event_layout_file_name	01dad960	sa__EVENT__getLayoutFileName: sprintf(X, "event/layout/%s/%s.2ld", ...) and returns X
 sa_event_shake	01dad990	sasa/event_layout.cpp: static EFFECT X; sa__EVENT__set_bin_shake ("shakes the camera from data") sets it up, sa__shakeTask runs dk__Shake__exec(&X)
 sa_event_message_slots	01dad9c0	sa::EVENT initMessage clears 32 slots; ensureMessage / set_bin_seq_wait_message / set_bin_seq_mes use X[i].obj
+sa_event_pax_file_name_buf	01dadac0	unit_0022d358.cpp sa__EVENT__getPaxFileName: X = event effect dir + s + pax ext (strcat), returns X
 sa_event_lookat_up_guard	01dadaf0	unit_0022d358.cpp sa__EVENT__set_lookat_seq: "D_01dadb00 is a function-local static (guard D_01dadaf0 ...)"
 sa_event_lookat_up_vector	01dadb00	unit_0022d358.cpp sa__EVENT__set_lookat_seq: function-local static vector (0, 1, 0, 1), v = m * X
 event_hermite_basis_guard	01dadb10	unit_0022d358.cpp event_hermite_eval ("Cubic Hermite interpolation"): "The basis matrix is a function-local static (guard D_01dadb10 ...)"
@@ -1393,8 +1528,10 @@ flare_alloc_count	01e2bfa4	sugi/flare.cpp: FLARE::Init sets X = 0 when it resets
 ts_flare_field_collisions	01e2bfb0	sugi/flare.cpp Ts__ExecAllFlare: "Collects the field's collision shapes": X.count = 0; YS__COLLISION__set(&X.e[X.count], ...); FIELD_COLS X
 menu_window_list	01e2c080	menu::Window: {head, tail} list; menu__Window__Window pushes this at X.head; menu__Window__dtor unlinks it; menu_window_list_static_init sets it up
 landing_bar_archive	01e2c0d0	unit_002f17e0.cpp YS__LANDING__Init: "Loads the landing bar archive": X = func_001708f8(landing_bar_file_name); func_002f1850 "Frees the landing bar archive": func_00170950(X); X = 0
+gumi_advice_buf	01e2c100	unit_002f1a68.cpp static u8 X[0x1860]; gumi_advice_load: YS__FILE__ReadBack(gumi_advice_file_name, X, ...)
 rpc210_client	01e2d900	rpc210_client_bind: sceSifBindRpc(&X, 0x80000210); client of rpc210_call_cmd1
 rpc210_send_buf	01e2d940	rpc210_call_cmd1: 32-byte send buffer of sceSifCallRpc(&rpc210_client, 1, ...)
+dma_current_env	01e2d960	sdk/libdma.c sceDmaGetEnv(env): *env = X
 dbc_rpc_client	01e2d980	sceDbcInit: sceSifBindRpc(&X, 0x80001300); client of libdbc sceSifCallRpc calls
 dbc_rpc_buf	01e2da80	libdbc: send and receive buffer (144 bytes) of sceSifCallRpc(dbc_rpc_client, ...)
 dbc_work_area	01e2fd80	libdbc: init prints "libdbc: SifDmaAddr %08x" with X and calls sceDbcSetWorkAddr(X); port state read after SyncDCache(&X, &X + 128)
@@ -1442,6 +1579,8 @@ loadfile_rpc_buf	01e38c40	eeloadfile.c: send and receive packet of the loadfile 
 loadfile_rpc_client	01e38e40	eeloadfile.c: func_0030dd70 binds sceSifBindRpc(&X, 0x80000006); client of every loadfile sceSifCallRpc (u_call4_0030df38 fno 6, sceSifStopModule, ...)
 iop_reset_packet	01e38e80	sdk/iopreset.c sceSifResetIop: fills X.mode, X.arg[i], X.arglen, X.hdr.dest and sends it; header "the reset packet (0x1e38e80)"
 timer_counter_pool	01e38f00	InitTimer: memset(X, 0, 8192), links X[0..127] as the free list of timer_mgr
+ys_file_reserved_buf	01f18000	yasui/libys/file.cpp YS__FILE__ReadBackReserved: memset(X, 0, end - X); req->buf = X
+ys_file_reserved_buf_end	01fc0000	yasui/libys/file.cpp YS__FILE__ReadBackReserved: memset(buf, 0, X - buf) (end of the reserved read buffer)
 osd_config	80074700	kernel_load_osd_config copies the OSD configuration into X and tests its bit fields
 kernel_osd_config2_buf	800747b0	sdk/libkernl_00366450.c GetOsdConfigParam2 / SetOsdConfigParam2: "copy up to 128 bytes of the kernel's extended OSD config buffer (0x800747b0)": u8 X[128]
 alarm_count	80076700	kernel_SetAlarm refuses when X >= 64 and increments it; kernel_alarm_handler / ReleaseAlarm loop i < X

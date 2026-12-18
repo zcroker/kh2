@@ -56,13 +56,13 @@ void trap_obj_action_lightcycle(BD_VALUE* bd) {
 // ---- 00171ea8 from src/anon/batch_w30.cpp
 namespace n00171ea8 {
 void YS__OBJ__get_lightcycle_movement(void*, u32, u32, f32) asm("YS__OBJ__get_lightcycle_movement");
-extern u8 D_01c5f480[16] asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec[16] asm("ys_trap_obj_result_vec");
 // Script built-in: returns the light cycle movement of an object.
 void trap_obj_lightcycle_movement(BD_VALUE* bd) asm("trap_obj_lightcycle_movement");
 void trap_obj_lightcycle_movement(BD_VALUE* bd) {
     u8 tmp[16] __attribute__((aligned(16)));
     YS__OBJ__get_lightcycle_movement(tmp, (u32)((YsTrapRef*)bd[0].p)->obj, (u32)((YsTrapRef*)bd[1].p)->obj, bd[2].f);
-    u8* d = D_01c5f480;
+    u8* d = ys_trap_obj_result_vec;
     if (d != tmp) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(tmp) : "$8", "memory");
     }
@@ -615,14 +615,14 @@ struct Vec4 {
 namespace n00172890 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void YS__OBJ__get_path_movement(Q16*, u32) asm("YS__OBJ__get_path_movement");
-extern Q16 D_01c5f480 asm("D_01c5f480");
+extern Q16 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 // Script call: returns the object's movement along its path.
 void YS__trap_obj_get_path_movement(u8** p) asm("YS__trap_obj_get_path_movement");
 void YS__trap_obj_get_path_movement(u8** p) {
     Q16 t;
     YS__OBJ__get_path_movement(&t, (u32)((YsTrapRef*)*p)->obj);
-    if (&t != &D_01c5f480) QCOPY(&D_01c5f480, &t);
-    *p = (u8*)&D_01c5f480;
+    if (&t != &ys_trap_obj_result_vec) QCOPY(&ys_trap_obj_result_vec, &t);
+    *p = (u8*)&ys_trap_obj_result_vec;
 }
 }  // namespace n00172890
 
@@ -1046,7 +1046,7 @@ void func_00173120(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // ---- 00173148 gap
 namespace g00173148 {
 extern Key D_0032bb00 asm("D_0032bb00");
-extern Key D_0032bb10 asm("D_0032bb10");
+extern Key area_last_arrived asm("area_last_arrived");
 extern u16 D_0032bb14 asm("D_0032bb14");
 // Script built-in: sets up a map jump to the stored destination, with fixed entrances
 // for some areas.
@@ -1055,7 +1055,7 @@ void func_00173148(BD_VALUE* bd) {
     u32 x = D_0032bb14;
     bool b = x > 50;
     if (b) return;
-    D_0032bb00 = D_0032bb10;
+    D_0032bb00 = area_last_arrived;
     if (D_0032bb00.a != 17) return;
     D_0032bb00.c = 50;
     if ((D_0032bb00.b == 5 && D_0032bb00.g == 21) || (D_0032bb00.b == 8 && D_0032bb00.g == 22)) D_0032bb00.c = 55;
@@ -1154,8 +1154,8 @@ struct Vec4 {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern s8 D_01c5f4d0 asm("D_01c5f4d0");
-extern Vec4 D_01c5f4e0 asm("D_01c5f4e0");
+extern s8 ys_trap_bg_normal_guard asm("ys_trap_bg_normal_guard");
+extern Vec4 ys_trap_bg_normal asm("ys_trap_bg_normal");
 void func_00175538(void) asm("func_00175538");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 Vec4 func_00143e50(u16, int) asm("func_00143e50");
@@ -1163,12 +1163,12 @@ Vec4 func_00143e50(u16, int) asm("func_00143e50");
 // *p with a pointer to the normal of map polygon *p.
 void YS__trap_bg_get_normal(void* p) asm("YS__trap_bg_get_normal");
 void YS__trap_bg_get_normal(void* p) {
-    if (!D_01c5f4d0) {
-        D_01c5f4d0 = 1;
+    if (!ys_trap_bg_normal_guard) {
+        ys_trap_bg_normal_guard = 1;
         func_002fd188(func_00175538);
     }
-    D_01c5f4e0 = func_00143e50(*(u16*)p, 0);
-    *(Vec4**)p = &D_01c5f4e0;
+    ys_trap_bg_normal = func_00143e50(*(u16*)p, 0);
+    *(Vec4**)p = &ys_trap_bg_normal;
 }
 }  // namespace n00173348
 
@@ -1287,14 +1287,14 @@ void YS__trap_bg_set_uvscroll_speed(f32* p) {
 
 // ---- 00173558 from src/anon/batch_w31.cpp
 namespace n00173558 {
-extern u8 D_01c5f480[] asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec[] asm("ys_trap_obj_result_vec");
 void func_001a7888(void*, u32, int, f32, f32) asm("func_001a7888");
 // Script built-in: returns a random position on the ground.
 void YS__trap_bg_get_random_pos(BD_VALUE* bd) asm("YS__trap_bg_get_random_pos");
 void YS__trap_bg_get_random_pos(BD_VALUE* bd) {
     u32 tmp[4] __attribute__((aligned(16)));
     func_001a7888(tmp, bd[0].u, 1, bd[1].f, bd[2].f);
-    u8* d = D_01c5f480;
+    u8* d = ys_trap_obj_result_vec;
     if ((u8*)tmp != d) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(tmp) : "$8", "memory");
     }
@@ -1304,14 +1304,14 @@ void YS__trap_bg_get_random_pos(BD_VALUE* bd) {
 
 // ---- 001735b0 from src/anon/batch_w31.cpp
 namespace n001735b0 {
-extern u8 D_01c5f480[] asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec[] asm("ys_trap_obj_result_vec");
 void* YS__BG__RandomPosAir(void*, u32, int, f32, f32, f32, f32) asm("YS__BG__RandomPosAir");
 // Script built-in: returns a random position in the air.
 void YS__trap_bg_get_random_pos_air(BD_VALUE* bd) asm("YS__trap_bg_get_random_pos_air");
 void YS__trap_bg_get_random_pos_air(BD_VALUE* bd) {
     u32 tmp[4] __attribute__((aligned(16)));
     YS__BG__RandomPosAir(tmp, bd[0].u, 2, bd[1].f, bd[2].f, bd[3].f, bd[4].f);
-    u8* d = D_01c5f480;
+    u8* d = ys_trap_obj_result_vec;
     if ((u8*)tmp != d) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(tmp) : "$8", "memory");
     }
@@ -1610,7 +1610,7 @@ f32 YS__OBJ__get_bone_matrix(u32, u32, f32*) asm("YS__OBJ__get_bone_matrix");
     "lqc2 $vf5, 0(%1)\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 16(%0)\n\tlqc2 $vf3, 32(%0)\n\tlqc2 $vf4, 48(%0)\n\t" \
     "vmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n\tvmaddaz.xyzw ACC, $vf3, $vf5z\n\t" \
     "vmaddw.xyzw $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%2)" : : "r"(m), "r"(v), "r"(out) : "memory")
-extern Vec4 D_01c5f480 asm("D_01c5f480");
+extern Vec4 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 struct Ref173 {
     u32* a;
     u32 b;
@@ -1623,8 +1623,8 @@ void trap_obj_bone_pos(Ref173* p) {
     Vec4 t;
     YS__OBJ__get_bone_matrix((u32)((YsTrapRef*)p->a)->obj, p->b, m);
     MULV(m, p->v, &t);
-    if (&t != &D_01c5f480) QCOPY(&D_01c5f480, &t);
-    p->a = (u32*)&D_01c5f480;
+    if (&t != &ys_trap_obj_result_vec) QCOPY(&ys_trap_obj_result_vec, &t);
+    p->a = (u32*)&ys_trap_obj_result_vec;
 }
 }  // namespace n00173ce8
 
@@ -1655,13 +1655,13 @@ namespace n00173dc0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct E16 { u32 w[4]; ~E16() {} } __attribute__((aligned(16)));
 void YS__OBJ__get_target_pos(Q16*, u32) asm("YS__OBJ__get_target_pos");
-extern Q16 D_01c5f480 asm("D_01c5f480");
+extern Q16 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 // Script call: returns the object's target position.
 void trap_obj_get_target_pos(u32* v) asm("trap_obj_get_target_pos");
 void trap_obj_get_target_pos(u32* v) {
     Q16 t;
     YS__OBJ__get_target_pos(&t, (u32)((YsTrapRef*)v[0])->obj);
-    Q16* d = &D_01c5f480;
+    Q16* d = &ys_trap_obj_result_vec;
     if (d != &t) QCOPY(d, &t);
     v[0] = (u32)d;
 }
@@ -1723,13 +1723,13 @@ namespace n00173f08 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 union U173 { f32 f[4]; u32 u[4]; } __attribute__((aligned(16)));
-extern U173 D_01c5f480 asm("D_01c5f480");
+extern U173 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 f32 func_00184a90(void*) asm("func_00184a90");
 // Script call: returns the object's position with Y set to its ground height.
 void YS__trap_obj_step_pos(u32* p) asm("YS__trap_obj_step_pos");
 void YS__trap_obj_step_pos(u32* p) {
     U173* v = (U173*)YS__OBJ__get_pos(((YsTrapRef*)p[0])->obj);
-    U173* d = &D_01c5f480;
+    U173* d = &ys_trap_obj_result_vec;
     if (v != d) QCOPY(d, v);
     d->f[1] = func_00184a90(((YsTrapRef*)p[0])->obj);
     *p = (u32)d;
@@ -1875,7 +1875,7 @@ void YS__trap_obj_set_movement(Args00174168* p) {
 // ---- 00174190 from src/anon/tiny_auto80_queue.cpp
 namespace n00174190 {
 u32 func_001796e8(...) asm("func_001796e8");
-extern u8 D_01c5f480 asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 // Script built-in: returns the vector func_001796e8 gives for the object (probably its movement
 // from pad input) in the shared result buffer.
 void func_00174190(u32 a0) asm("_Z13func_00174190j");
@@ -1883,7 +1883,7 @@ void func_00174190(u32 a0) {
     u32 s0 = a0;
     kn::FVector tmp;
     func_001796e8((u32)&tmp, *(u32*)((u32)*(u32*)((u32)a0 + (s32)(0)) + (s32)(4)));
-    u32 t7 = (u32)&D_01c5f480;
+    u32 t7 = (u32)&ys_trap_obj_result_vec;
     kn::FVector* dst = (kn::FVector*)(u32)t7;
     *dst = tmp;
     *(u32*)((u32)s0 + (s32)(0)) = t7;
@@ -2088,14 +2088,14 @@ void YS__trap_obj_check_step(P174* p) {
 // ---- 00174558 from src/anon/tiny_auto80_queue.cpp
 namespace n00174558 {
 u32 YS__TARGET__get_pos(...) asm("YS__TARGET__get_pos");
-extern u8 D_01c5f480 asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 // Script built-in: returns the target position of an object.
 void func_00174558(u32 a0) asm("_Z13func_00174558j");
 void func_00174558(u32 a0) {
     u32 s0 = a0;
     kn::FVector tmp;
     YS__TARGET__get_pos((u32)&tmp, *(u32*)((u32)a0 + (s32)(0)));
-    u32 t7 = (u32)&D_01c5f480;
+    u32 t7 = (u32)&ys_trap_obj_result_vec;
     kn::FVector* dst = (kn::FVector*)(u32)t7;
     *dst = tmp;
     *(u32*)((u32)s0 + (s32)(0)) = t7;
@@ -2450,7 +2450,7 @@ void trap_camera_apply_pos(BD_VALUE* bd) { sa__EVENT__request_end((s32)(bd->i !=
 // ---- 00174c50 gap
 namespace g00174c50 {
 extern u8 D_003511d0[] asm("D_003511d0");
-extern u8 D_01c5f480[] asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec[] asm("ys_trap_obj_result_vec");
 static inline void vu_mcopy(f32 (*d)[4], const u8* s) {
     asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                  : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory");
@@ -2476,8 +2476,8 @@ void func_00174c50(BD_VALUE* bd) {
     f32 m[4][4] __attribute__((aligned(16)));
     vu_mcopy(m, D_003511d0);
     vu_minv(m, m);
-    vu_xfp(D_01c5f480, m, (u8*)bd[0].p);
-    bd->p = D_01c5f480;
+    vu_xfp(ys_trap_obj_result_vec, m, (u8*)bd[0].p);
+    bd->p = ys_trap_obj_result_vec;
 }
 }  // namespace g00174c50
 
@@ -2504,25 +2504,25 @@ void trap_camera_end_scope(BD_VALUE* bd) {
 
 // ---- 00174d50 gap
 namespace g00174d50 {
-extern u8 D_01c5f480[] asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec[] asm("ys_trap_obj_result_vec");
 u32 kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(u32, u8*) asm("kn__Camera__getPosition");
 void func_00174d50(BD_VALUE* bd) asm("func_00174d50");
 void func_00174d50(BD_VALUE* bd) {
-    kn__Camera__getPosition(kn__getCamera(1), D_01c5f480);
-    bd->p = D_01c5f480;
+    kn__Camera__getPosition(kn__getCamera(1), ys_trap_obj_result_vec);
+    bd->p = ys_trap_obj_result_vec;
 }
 }  // namespace g00174d50
 
 // ---- 00174d98 from src/anon/batch_w30.cpp
 namespace n00174d98 {
-extern u8 D_01c5f480[16] asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec[16] asm("ys_trap_obj_result_vec");
 u32 kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__getReference(u32, void*) asm("kn__Camera__getReference");
 void trap_camera_at(void**) asm("_ZN2YS14trap_camera_atEP8BD_VALUE");
 void trap_camera_at(void** v) {
-    kn__Camera__getReference(kn__getCamera(1), D_01c5f480);
-    *v = D_01c5f480;
+    kn__Camera__getReference(kn__getCamera(1), ys_trap_obj_result_vec);
+    *v = ys_trap_obj_result_vec;
 }
 }  // namespace n00174d98
 
@@ -2557,7 +2557,7 @@ namespace n00174e38 {
 struct M174 { f32 m[4][4]; } __attribute__((aligned(16)));
 struct IV174 { f32 x, y, z; s32 w; };
 union PU174 { IV174* p; f32 f; };
-extern IV174 D_01c5f480 asm("D_01c5f480");
+extern IV174 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 u8* kn__getProjection(s32) asm("kn__getProjection");
 u8* kn__getCamera(s32) asm("kn__getCamera");
 void mat4_transform_perspective(void*, void*, void*, u32) asm("mat4_transform_perspective");
@@ -2582,11 +2582,11 @@ void YS__trap_camera_get_projection_pos(PU174* pv) {
     u8* b = kn__getCamera(1);
     mulmat174(&m, a, b ? b + 16 : 0);
     mat4_transform_perspective(o, &m, pv->p, 0);
-    D_01c5f480.x = (f32)((o[0] >> 4) - 2048);
-    D_01c5f480.y = (f32)((o[1] >> 4) - 2048);
-    D_01c5f480.z = (f32)(o[2] >> 4);
-    D_01c5f480.w = 0;
-    pv->p = &D_01c5f480;
+    ys_trap_obj_result_vec.x = (f32)((o[0] >> 4) - 2048);
+    ys_trap_obj_result_vec.y = (f32)((o[1] >> 4) - 2048);
+    ys_trap_obj_result_vec.z = (f32)(o[2] >> 4);
+    ys_trap_obj_result_vec.w = 0;
+    pv->p = &ys_trap_obj_result_vec;
 }
 }  // namespace n00174e38
 

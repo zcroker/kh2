@@ -5,7 +5,7 @@
  *   anchor plus an offset, queues a death request by distance and sinks it below the anchor when
  *   close to the reference point; a particle helper moves a particle and fades it out; a static
  *   init clears the 30 hit message slots (destroyed on exit).
- * Connections: YS::DEADREQUEST and YS::SIGNAL. Globals: D_01d49590, D_01d49658.
+ * Connections: YS::DEADREQUEST and YS::SIGNAL. Globals: D_01d49590, ys_deadrequest_list.
  */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
@@ -124,7 +124,7 @@ struct T16_w2440 { u32 w[4]; ~T16_w2440() {} } __attribute__((aligned(16)));
 struct Arr_w2440 { T16_w2440 e[8]; };
 struct W3_w2440 { u32 a; u32 b; f32 c; };
 extern W3_w2440 D_01d49580 asm("D_01d49580");
-extern W3_w2440 D_01d49658[30] asm("D_01d49658");
+extern W3_w2440 ys_deadrequest_list[30] asm("ys_deadrequest_list");
 extern Arr_w2440 D_01d49590 asm("D_01d49590");
 // Static init/destroy for the hit message system: sets the defaults and clears the 30
 // slots; destroys the array on exit.
@@ -136,7 +136,7 @@ void wt_001c5060(u32 a, u32 b, u32, u32) {
         D_01d49580.c = 64.0f;
     }
     if (b == 0xffff && a == 1) {
-        W3_w2440* p = D_01d49658;
+        W3_w2440* p = ys_deadrequest_list;
         s32 i = 29;
         do { p->b = 0; i--; p++; } while (i != -1);
     }

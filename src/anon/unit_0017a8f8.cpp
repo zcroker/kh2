@@ -23,7 +23,7 @@ struct Q16;
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 
 namespace b0 {
-extern u32 D_004574b8 asm("D_004574b8");
+extern u32 dk_vsync_game_speed_lerp asm("dk_vsync_game_speed_lerp");
 extern u32 D_0032b91c asm("D_0032b91c");
 void obj_set_lerp_params(void*, f32, f32, f32) asm("obj_set_lerp_params");  // obj_set_lerp_params
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");

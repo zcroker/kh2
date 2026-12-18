@@ -32,12 +32,12 @@ namespace n001d9d00 {
 // 0x001d9820: definition moved into src/anon/unit_001d7458.cpp
 
 u32 YS__DATABUFF__Read(u32) asm("YS__DATABUFF__Read");
-extern u32 D_003528fc asm("D_003528fc");
+extern u32 ys_jigsaw_file_name asm("ys_jigsaw_file_name");
 extern u32 ys_jigsaw_table asm("ys_jigsaw_table");
 /*TARGET 001d9d00*/
 void YS__JIGSAW__Init(void) asm("YS__JIGSAW__Init");
 void YS__JIGSAW__Init(void) {
-    ys_jigsaw_table = YS__DATABUFF__Read(D_003528fc);
+    ys_jigsaw_table = YS__DATABUFF__Read(ys_jigsaw_file_name);
 }
 }  // namespace n001d9d00
 

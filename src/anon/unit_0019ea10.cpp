@@ -80,23 +80,23 @@ u32 YS__RC_SEARCHER__set_limit_auto_command(u8* p, u32 b) {
 // ---- 0019eb60 from src/anon/batch_w46.cpp
 namespace n0019eb60 {
 void Activate46(char*) asm("_ZN2YS4UNIT8ActivateEPc");
-extern u64 D_0034ecc8 asm("D_0034ecc8");
+extern u64 ys_area_hide_groups asm("ys_area_hide_groups");
 void func_0015ee90(s32) asm("func_0015ee90");
 // Starts every map effect whose bit is set.
 void Activate46(char*) {
     for (s32 i = 0; i < 64; i++) {
-        if ((u8)((D_0034ecc8 >> i) & 1)) func_0015ee90(i);
+        if ((u8)((ys_area_hide_groups >> i) & 1)) func_0015ee90(i);
     }
 }
 }  // namespace n0019eb60
 
 // ---- 0019ebc0 from src/anon/batch_w47.cpp
 namespace n0019ebc0 {
-extern u64 D_0034ecc8 asm("D_0034ecc8");
+extern u64 ys_area_hide_groups asm("ys_area_hide_groups");
 void func_0015ee10(s32) asm("func_0015ee10");
 void ys_area_apply_hide_groups(void) asm("ys_area_apply_hide_groups");
 void ys_area_apply_hide_groups(void) {
-    for (s32 i = 0; i < 64; i++) if ((u8)((D_0034ecc8 >> i) & 1)) func_0015ee10(i);
+    for (s32 i = 0; i < 64; i++) if ((u8)((ys_area_hide_groups >> i) & 1)) func_0015ee10(i);
 }
 }  // namespace n0019ebc0
 

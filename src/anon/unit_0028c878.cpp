@@ -52,7 +52,7 @@ extern "C" s32 menu_cursor_count;
 extern "C" s32* menu_cursor_type;
 union G40c { s32* p; s32 i; };
 extern "C" G40c menu_cursor_prio;
-extern "C" s32 D_0035f410;
+extern "C" s32 menu_cursor_deleted_mask;
 union G414 { MCSave878* p; s32 i; };
 extern "C" G414 menu_cursor_saved;
 void* func_001063c0(s32, s32) asm("func_001063c0");
@@ -71,7 +71,7 @@ void Tz__MenuCursor__Init(s32 heap, s32 n)
         menu_cursor_saved.p->a4.q = ((F878*)&menu_cursor_type_seqs)->q;
         menu_cursor_saved.p->ac.q = ((F878*)&menu_cursor_type)->q;
         menu_cursor_saved.p->a14.q = ((F878*)&menu_cursor_prio)->q;
-        menu_cursor_saved.p->a18.i = ((F878*)&D_0035f410)->i;
+        menu_cursor_saved.p->a18.i = ((F878*)&menu_cursor_deleted_mask)->i;
     }
     menu_cursor_sel = heap;
     menu_cursor_count = n;
@@ -80,7 +80,7 @@ void Tz__MenuCursor__Init(s32 heap, s32 n)
     menu_cursor_type = func_001063f0(menu_cursor_count * 4, menu_cursor_sel);
     menu_cursor_prio.p = func_001063f0(menu_cursor_count * 4, menu_cursor_sel);
     for (s32 i = 0; i < menu_cursor_count; i++) menu_cursor_prio.p[i] = -1;
-    D_0035f410 = 0;
+    menu_cursor_deleted_mask = 0;
 }
 }  // namespace n0028c878
 
@@ -105,7 +105,7 @@ extern void* menu_cursor_type_seqs asm("menu_cursor_type_seqs");
 extern s32 menu_cursor_count asm("menu_cursor_count");
 extern void* menu_cursor_type asm("menu_cursor_type");
 extern void* menu_cursor_prio asm("menu_cursor_prio");
-extern s32 D_0035f410 asm("D_0035f410");
+extern s32 menu_cursor_deleted_mask asm("menu_cursor_deleted_mask");
 extern MCSave278* menu_cursor_saved asm("menu_cursor_saved");
 void record408_alloc_init(s32) asm("record408_alloc_init");
 // record408_alloc_init
@@ -133,7 +133,7 @@ void Exit278() {
         ((F278*)&menu_cursor_type_seqs)->p = s->a4.p;
         ((F278*)&menu_cursor_type)->p = s->ac.p;
         ((F278*)&menu_cursor_prio)->p = s->a14.p;
-        ((F278*)&D_0035f410)->i = s->a18.i;
+        ((F278*)&menu_cursor_deleted_mask)->i = s->a18.i;
         LoadDataFree278(s);
         menu_cursor_saved = 0;
     }
@@ -187,7 +187,7 @@ extern GP menu_cursor_type_seqs asm("menu_cursor_type_seqs");
 union GW { u32* p; s16 h; };
 extern GW menu_cursor_type asm("menu_cursor_type");
 extern s32* menu_cursor_prio asm("menu_cursor_prio");
-extern u32 D_0035f410 asm("D_0035f410");
+extern u32 menu_cursor_deleted_mask asm("menu_cursor_deleted_mask");
 Obj* func_0023f1b0(u8*) asm("func_0023f1b0");
 s32 func_0023c4b8(Obj*, s32) asm("func_0023c4b8");
 u8* func_00236ca8(s32, s32) asm("func_00236ca8");
@@ -202,7 +202,7 @@ void Tz__MenuCursor__Create(s32 idx, s32 spriteNo, s32 sequenceNo, u8* sprInfoId
     menu_cursor_type_seqs.p[idx].a = a4;
     menu_cursor_type_seqs.p[idx].b = a5;
     menu_cursor_type.p[idx] = 0;
-    D_0035f410 &= ~(1 << idx);
+    menu_cursor_deleted_mask &= ~(1 << idx);
     if (sequence[400]) setf(&menu_cursor_objs.p[idx].sub);
 }
 }  // namespace n0028cc78
@@ -212,14 +212,14 @@ namespace n0028cdb8 {
 typedef void (*VFn)(void*);
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern u8* menu_cursor_objs asm("menu_cursor_objs");
-extern u32 D_0035f410 asm("D_0035f410");
+extern u32 menu_cursor_deleted_mask asm("menu_cursor_deleted_mask");
 // Removes a menu cursor object if it is registered and marks its bit in the cursor flag word.
 void record408_alloc_init(s32 i) asm("record408_alloc_init");
 void record408_alloc_init(s32 i) {  // record408_alloc_init
     if (dk_obj2d_is_registered(menu_cursor_objs + i * 408)) {
         u8* o = (u8*)(i * 408 + (u32)menu_cursor_objs);
         (*(VFn*)(*(u8**)o + 20))(o);
-        D_0035f410 |= 1 << i;
+        menu_cursor_deleted_mask |= 1 << i;
     }
 }
 }  // namespace n0028cdb8
@@ -228,12 +228,12 @@ void record408_alloc_init(s32 i) {  // record408_alloc_init
 namespace n0028ce38 {
 void DeleteAll(...) asm("_ZN2Tz10MenuCursor9DeleteAllEz");
 extern s32 menu_cursor_count asm("menu_cursor_count");
-extern u32 D_0035f410 asm("D_0035f410");
+extern u32 menu_cursor_deleted_mask asm("menu_cursor_deleted_mask");
 void record408_alloc_init(s32) asm("record408_alloc_init");
 // record408_alloc_init
 void DeleteAll(...) {
     for (s32 i = 0; i < menu_cursor_count; i++) record408_alloc_init(i);  // record408_alloc_init
-    D_0035f410 = 0;
+    menu_cursor_deleted_mask = 0;
 }
 }  // namespace n0028ce38
 
@@ -317,13 +317,13 @@ void MenuCursor::SetParentSeq(s32 index, YI::SEQUENCE* seq) {
 namespace n0028d008 {
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 extern u8* menu_cursor_objs asm("menu_cursor_objs");
-extern s32 D_0035f410 asm("D_0035f410");
+extern s32 menu_cursor_deleted_mask asm("menu_cursor_deleted_mask");
 // Returns 1 when menu cursor i is registered and not marked as removed.
 u8 Tz__MenuCursor__isExist(s32 i) asm("Tz__MenuCursor__isExist");
 u8 Tz__MenuCursor__isExist(s32 i)
 {
     u8 r = menu_cursor_objs ? dk_obj2d_is_registered(menu_cursor_objs + i * 408) : 0;
-    if (r && ((D_0035f410 >> i) & 1)) r = 0;
+    if (r && ((menu_cursor_deleted_mask >> i) & 1)) r = 0;
     return r;
 }
 }  // namespace n0028d008

@@ -38,7 +38,7 @@ namespace n00281cf0 {
 extern void func_00281b30(u32) asm("func_00281b30");
 extern u8 D_0035f298 asm("D_0035f298");
 extern f32 itempicdraw_load_wait asm("itempicdraw_load_wait");
-extern u16 D_0035f280 asm("D_0035f280");
+extern u16 help_mess_current_id asm("help_mess_current_id");
 // Sets the item help message: restarts the picture load wait (15 frames) and loads the item picture.
 /*TARGET 00281cf0*/
 void helpmess_set(u32 a) asm("helpmess_set");
@@ -46,16 +46,16 @@ void helpmess_set(u32 a) {
     itempicdraw_load_wait = 15.0f;
     D_0035f298 = 0;
     func_00281b30(a);
-    D_0035f280 = a;
+    help_mess_current_id = a;
 }
 }  // namespace n00281cf0
 
 // 00281d38 (was gap, written for the unit)
 namespace n00281d38 {
-extern s16 D_0035f280 asm("D_0035f280");
+extern s16 help_mess_current_id asm("help_mess_current_id");
 s16 func_00281d38(void) asm("func_00281d38");
 s16 func_00281d38(void) {
-    return D_0035f280;
+    return help_mess_current_id;
 }
 }  // namespace n00281d38
 
@@ -65,7 +65,7 @@ extern f32 itempicdraw_load_wait asm("itempicdraw_load_wait");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern u8 D_0035f298 asm("D_0035f298");
 struct Snd281 { s16 id; };
-extern Snd281 D_0035f280 asm("D_0035f280");
+extern Snd281 help_mess_current_id asm("help_mess_current_id");
 double fptodp(f32) asm("fptodp");
 // float_to_double
 s32 dpcmp(double, double) asm("dpcmp");
@@ -82,14 +82,14 @@ void Tz__ItemPicDraw__ChkLoadEntry(void) {
     if (dpcmp(fptodp(itempicdraw_load_wait), 0.0) < 0) itempicdraw_load_wait = 0.0f;
     if (dpcmp(fptodp(itempicdraw_load_wait), 0.0) > 0) return;
     if (func_001688b8()) return;
-    if (!Tz__UnitLoad__isLoad(D_0035f280.id)) unitload_add_ids(&D_0035f280, 1);
+    if (!Tz__UnitLoad__isLoad(help_mess_current_id.id)) unitload_add_ids(&help_mess_current_id, 1);
     D_0035f298 = 1;
 }
 }  // namespace n00281d48
 
 // 00281e20 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00281e20 {
-extern u16 D_0035f280 asm("D_0035f280");
+extern u16 help_mess_current_id asm("help_mess_current_id");
 extern u8  D_0035f298 asm("D_0035f298");
 void Tz__ItemPicDraw__Create(...) asm("Tz__ItemPicDraw__Create");
 u32 Tz__UnitLoad__isLoad(...) asm("Tz__UnitLoad__isLoad");
@@ -98,8 +98,8 @@ u32 Tz__UnitLoad__isLoad(...) asm("Tz__UnitLoad__isLoad");
 void func_00281e20() asm("_Z13func_00281e20v");
 void func_00281e20() {
     if (*(u8*)(u32)&D_0035f298 != 0u) {
-        if (Tz__UnitLoad__isLoad((u32)(s32)(*(s16*)(u32)&D_0035f280)) != 0u) {
-            Tz__ItemPicDraw__Create((u32)(s32)(*(s16*)(u32)&D_0035f280));
+        if (Tz__UnitLoad__isLoad((u32)(s32)(*(s16*)(u32)&help_mess_current_id)) != 0u) {
+            Tz__ItemPicDraw__Create((u32)(s32)(*(s16*)(u32)&help_mess_current_id));
             *(u8*)(u32)&D_0035f298 = 0u;
         }
     }

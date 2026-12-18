@@ -725,7 +725,7 @@ struct O2d5200 {
 struct G2d5200 { u8 pad[320]; u8 f320; };
 struct Hit2d5200 { u8 pad[16]; O2d5200* other; u8 pad2[8]; s32 f28; };
 extern G2d5200* g2d5200_game asm("ti_mini_game_current");
-extern V2d5200 g2d5200_zero asm("D_0034eef0");
+extern V2d5200 g2d5200_zero asm("ys_attack_hitmark_pos_a");
 V2d5200 o2d5200_0016bda8(O2d5200*) asm("_Z23YS__OBJ__get_target_posjjjj");
 s32 obj_state_is_14(O2d5200*) asm("obj_state_is_14");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");

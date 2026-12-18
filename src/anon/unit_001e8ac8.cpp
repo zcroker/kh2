@@ -296,7 +296,7 @@ void pppGetRotMatrixXYZ(u32 a0, u32 a1) {
 // 001e9078 (was src/anon/batch_w55.cpp)
 namespace n001e9078 {
 typedef void (*CbW55)(PppPObj*, u32);
-extern u32 D_01d9eaa0 asm("D_01d9eaa0");
+extern u32 ppp_draw_hook_table asm("ppp_draw_hook_table");
 /*TARGET 001e9078*/
 // 0x001d2690: definition moved into src/anon/unit_001d14e0.cpp
 
@@ -309,7 +309,7 @@ void pppDrawHookDraw(PppPObj* a, PppPrmHdr8ac8* b, PppCmd* c) asm("pppDrawHookDr
 
 void pppDrawHookDraw(PppPObj* a, PppPrmHdr8ac8* b, PppCmd* c) {
     *(u32*)(a->work + *c->offs) = b->field_4;
-    CbW55* t = (CbW55*)D_01d9eaa0;
+    CbW55* t = (CbW55*)ppp_draw_hook_table;
     if (!t) return;
     CbW55 f = t[a->data[14]];
     if (f) f(a, b->field_4);

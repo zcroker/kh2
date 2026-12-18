@@ -112,7 +112,7 @@ void dbuf_clear_both_frames(void) {
 
 // --- 0014d8a8
 namespace n0014d8a8 {
-extern u32 D_00349ef8 asm("D_00349ef8");
+extern u32 dbuf_gif_dma_chan asm("dbuf_gif_dma_chan");
 u32 sceDmaGetChan(u32, u32, u32, u32) asm("sceDmaGetChan");
 // Gets the GIF DMA channel and stores it.
 u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21dbuf_get_gif_dma_chanjjjj");
@@ -120,7 +120,7 @@ u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r4 = (u32)((s32)0u + (2));
     r2 = sceDmaGetChan(r4, r5, r6, r7);
-    D_00349ef8 = r2;
+    dbuf_gif_dma_chan = r2;
     return r2;
 }
 }  // namespace n0014d8a8
@@ -128,7 +128,7 @@ u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) {
 // --- 0014d8d0
 namespace n0014d8d0 {
 extern "C" {
-extern void* D_00349ef8;
+extern void* dbuf_gif_dma_chan;
 void func_003058a0(u32);
 void sceGsSyncPath(u32, u32);
 void sceDmaSend(void*, void*);
@@ -136,7 +136,7 @@ void sceDmaSend(void*, void*);
 void gif_dma_send_sync(void* p) {
     func_003058a0(0);
     sceGsSyncPath(0, 0);
-    sceDmaSend(D_00349ef8, p);
+    sceDmaSend(dbuf_gif_dma_chan, p);
 }
 }
 }  // namespace n0014d8d0
@@ -144,12 +144,12 @@ void gif_dma_send_sync(void* p) {
 // --- 0014d910
 namespace n0014d910 {
 extern "C" {
-extern u32 D_00349ef8;
+extern u32 dbuf_gif_dma_chan;
 void sceGsSyncPath(u32, u32);
 void sceDmaSend(u32, u32);
 void gif_dma_send(u32 a) {
     sceGsSyncPath(0, 0);
-    sceDmaSend(D_00349ef8, a);
+    sceDmaSend(dbuf_gif_dma_chan, a);
 }
 }
 }  // namespace n0014d910
@@ -446,17 +446,17 @@ void dbuf_load_frame_fields(P14d* p, u8* q, s32 n) {
 // --- 0014dec0
 namespace n0014dec0 {
 extern "C" {
-extern u8 D_004574d0[];
+extern u8 dbuf_store_image_packet[];
 void sceGsSetDefStoreImage(u8*, s16, u32, u32, u32, u32, s16, s16);
 void func_003058a0(u32);
 void sceGsSyncPath(u32, u32);
 void sceGsExecStoreImage(u8*, u32);
 // Reads an image back from GS video memory and waits for it.
 void gs_store_image_sync(s16* a, u32 b) {
-    sceGsSetDefStoreImage(D_004574d0, (u16)a[0] << 5, (u16)a[2] >> 6, 1, 0, 0, a[2], a[3]);
+    sceGsSetDefStoreImage(dbuf_store_image_packet, (u16)a[0] << 5, (u16)a[2] >> 6, 1, 0, 0, a[2], a[3]);
     func_003058a0(0);
     sceGsSyncPath(0, 0);
-    sceGsExecStoreImage(D_004574d0, b);
+    sceGsExecStoreImage(dbuf_store_image_packet, b);
 }
 }
 }  // namespace n0014dec0

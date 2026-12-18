@@ -88,7 +88,7 @@ u32 func_00114a90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00114ab0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114ab0 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_003464e8 asm("D_003464e8");
+extern u8 kn_auron_action_table asm("kn_auron_action_table");
 extern u8 kn_auron_vtable asm("kn_auron_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Auron constructor: builds the friend personality base, sets the Auron vtable and his 10-entry table (probably actions).
@@ -99,7 +99,7 @@ u32 kn__Auron__Auron(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_auron_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_003464e8;
+    p[4] = (u32)&kn_auron_action_table;
     return result;
 }
 }  // namespace n00114ab0
@@ -107,7 +107,7 @@ u32 kn__Auron__Auron(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 // 00114af8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114af8 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_003464e8 asm("D_003464e8");
+extern u8 kn_auron_action_table asm("kn_auron_action_table");
 extern u8 kn_auron_vtable asm("kn_auron_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Auron ally constructor body: builds the base personality and sets his vtable.
@@ -118,7 +118,7 @@ u32 kn__Auron__Auron_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_auron_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_003464e8;
+    p[4] = (u32)&kn_auron_action_table;
     return result;
 }
 }  // namespace n00114af8
@@ -192,7 +192,7 @@ u32 func_00114bc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00114be8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114be8 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346690 asm("D_00346690");
+extern u8 kn_pin_action_table asm("kn_pin_action_table");
 extern u8 kn_pin_vtable asm("kn_pin_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Pin constructor: builds the friend personality base, sets the Pin vtable and his 8-entry table (probably actions).
@@ -203,7 +203,7 @@ u32 kn__Pin__Pin(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_pin_vtable;
     p[3] = 8;
-    p[4] = (u32)&D_00346690;
+    p[4] = (u32)&kn_pin_action_table;
     return result;
 }
 }  // namespace n00114be8
@@ -211,7 +211,7 @@ u32 kn__Pin__Pin(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // 00114c30 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114c30 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346690 asm("D_00346690");
+extern u8 kn_pin_action_table asm("kn_pin_action_table");
 extern u8 kn_pin_vtable asm("kn_pin_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Probably the Pinocchio-world ally constructor body: builds the base personality and
@@ -223,7 +223,7 @@ u32 kn__Pin__Pin_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_pin_vtable;
     p[3] = 8;
-    p[4] = (u32)&D_00346690;
+    p[4] = (u32)&kn_pin_action_table;
     return result;
 }
 }  // namespace n00114c30
@@ -283,7 +283,7 @@ void kn__Pin__deletingDtor(void** p) {
 // 00114d00 (gap function, not written before)
 namespace g00114d00 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_003467f0 asm("D_003467f0");
+extern u8 kn_mulan_action_table asm("kn_mulan_action_table");
 extern u8 kn_mulan_vtable asm("kn_mulan_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Guest ally AI constructor (another world): builds the base friend personality and sets
@@ -293,7 +293,7 @@ u32 func_00114d00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_00114d00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 friendPersonality = a0;
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 action_tbl = (u32)&D_003467f0;
+    u32 action_tbl = (u32)&kn_mulan_action_table;
     u32 r14 = (u32)&D_00340000;
     *(volatile u32*)&((KnFriendPersonality*)friendPersonality)->action_tbl = action_tbl;
     r14 = (u32)&kn_mulan_vtable;
@@ -306,7 +306,7 @@ u32 func_00114d00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00114d48 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114d48 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_003467f0 asm("D_003467f0");
+extern u8 kn_mulan_action_table asm("kn_mulan_action_table");
 extern u8 kn_mulan_vtable asm("kn_mulan_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Mulan ally constructor body: builds the base personality and sets her vtable.
@@ -317,7 +317,7 @@ u32 kn__Mulan__Mulan(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_mulan_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_003467f0;
+    p[4] = (u32)&kn_mulan_action_table;
     return result;
 }
 }  // namespace n00114d48
@@ -406,7 +406,7 @@ u32 kn__Mulan__actFlametongue(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 // 00114e58 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114e58 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346998 asm("D_00346998");
+extern u8 kn_aladdin_action_table asm("kn_aladdin_action_table");
 extern u8 kn_aladdin_vtable asm("kn_aladdin_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Aladdin constructor: builds the friend personality base, sets the Aladdin vtable and his 10-entry table (probably actions).
@@ -417,7 +417,7 @@ u32 kn__Aladdin__Aladdin(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_aladdin_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_00346998;
+    p[4] = (u32)&kn_aladdin_action_table;
     return result;
 }
 }  // namespace n00114e58
@@ -425,7 +425,7 @@ u32 kn__Aladdin__Aladdin(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 00114ea0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114ea0 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346998 asm("D_00346998");
+extern u8 kn_aladdin_action_table asm("kn_aladdin_action_table");
 extern u8 kn_aladdin_vtable asm("kn_aladdin_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Aladdin ally constructor body: builds the base personality and sets his vtable.
@@ -436,7 +436,7 @@ u32 kn__Aladdin__Aladdin_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_aladdin_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_00346998;
+    p[4] = (u32)&kn_aladdin_action_table;
     return result;
 }
 }  // namespace n00114ea0
@@ -523,7 +523,7 @@ u32 kn__Aladdin__scriptAction_b(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 // 00114fb0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114fb0 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346b40 asm("D_00346b40");
+extern u8 kn_sparrow_action_table asm("kn_sparrow_action_table");
 extern u8 kn_sparrow_vtable asm("kn_sparrow_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Jack Sparrow constructor: builds the friend personality base, sets the Jack Sparrow vtable and his 11-entry table (probably actions).
@@ -534,7 +534,7 @@ u32 kn__Sparrow__Sparrow(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_sparrow_vtable;
     p[3] = 11;
-    p[4] = (u32)&D_00346b40;
+    p[4] = (u32)&kn_sparrow_action_table;
     return result;
 }
 }  // namespace n00114fb0
@@ -542,7 +542,7 @@ u32 kn__Sparrow__Sparrow(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 00114ff8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114ff8 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346b40 asm("D_00346b40");
+extern u8 kn_sparrow_action_table asm("kn_sparrow_action_table");
 extern u8 kn_sparrow_vtable asm("kn_sparrow_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Jack Sparrow ally constructor body: builds the base personality and sets his vtable.
@@ -553,7 +553,7 @@ u32 kn__Sparrow__Sparrow_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_sparrow_vtable;
     p[3] = 11;
-    p[4] = (u32)&D_00346b40;
+    p[4] = (u32)&kn_sparrow_action_table;
     return result;
 }
 }  // namespace n00114ff8
@@ -682,7 +682,7 @@ void func_00115128(u32 param_1, u32 param_2) {
 // 001151b0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001151b0 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346d10 asm("D_00346d10");
+extern u8 kn_beast_action_table asm("kn_beast_action_table");
 extern u8 kn_beast_vtable asm("kn_beast_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Beast constructor: builds the friend personality base, sets the Beast vtable and his 10-entry table (probably actions).
@@ -693,7 +693,7 @@ u32 kn__Beast__Beast(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_beast_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_00346d10;
+    p[4] = (u32)&kn_beast_action_table;
     return result;
 }
 }  // namespace n001151b0
@@ -701,7 +701,7 @@ u32 kn__Beast__Beast(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 // 001151f8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001151f8 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346d10 asm("D_00346d10");
+extern u8 kn_beast_action_table asm("kn_beast_action_table");
 extern u8 kn_beast_vtable asm("kn_beast_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Beast ally constructor body: builds the base personality and sets his vtable.
@@ -712,7 +712,7 @@ u32 kn__Beast__Beast_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_beast_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_00346d10;
+    p[4] = (u32)&kn_beast_action_table;
     return result;
 }
 }  // namespace n001151f8
@@ -799,7 +799,7 @@ u32 kn__Beast__scriptAction_b(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 // 00115308 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00115308 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346eb8 asm("D_00346eb8");
+extern u8 kn_jack_action_table asm("kn_jack_action_table");
 extern u8 kn_jack_vtable asm("kn_jack_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Jack constructor: builds the friend personality base, sets the Jack vtable and his 11-entry table (probably actions).
@@ -810,7 +810,7 @@ u32 kn__Jack__Jack(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_jack_vtable;
     p[3] = 11;
-    p[4] = (u32)&D_00346eb8;
+    p[4] = (u32)&kn_jack_action_table;
     return result;
 }
 }  // namespace n00115308
@@ -818,7 +818,7 @@ u32 kn__Jack__Jack(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 00115350 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00115350 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346eb8 asm("D_00346eb8");
+extern u8 kn_jack_action_table asm("kn_jack_action_table");
 extern u8 kn_jack_vtable asm("kn_jack_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Jack Skellington ally constructor body: builds the base personality and sets his
@@ -830,7 +830,7 @@ u32 kn__Jack__Jack_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_jack_vtable;
     p[3] = 11;
-    p[4] = (u32)&D_00346eb8;
+    p[4] = (u32)&kn_jack_action_table;
     return result;
 }
 }  // namespace n00115350
@@ -931,7 +931,7 @@ u32 kn__Jack__scriptAction_c(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 // 00115480 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00115480 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00347088 asm("D_00347088");
+extern u8 kn_simba_action_table asm("kn_simba_action_table");
 extern u8 kn_simba_vtable asm("kn_simba_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Simba constructor: builds the friend personality base, sets the Simba vtable and his 11-entry table (probably actions).
@@ -942,7 +942,7 @@ u32 kn__Simba__Simba(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_simba_vtable;
     p[3] = 11;
-    p[4] = (u32)&D_00347088;
+    p[4] = (u32)&kn_simba_action_table;
     return result;
 }
 }  // namespace n00115480
@@ -950,7 +950,7 @@ u32 kn__Simba__Simba(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 // 001154c8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001154c8 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00347088 asm("D_00347088");
+extern u8 kn_simba_action_table asm("kn_simba_action_table");
 extern u8 kn_simba_vtable asm("kn_simba_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Simba ally constructor body: builds the base personality and sets his vtable.
@@ -961,7 +961,7 @@ u32 kn__Simba__Simba_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_simba_vtable;
     p[3] = 11;
-    p[4] = (u32)&D_00347088;
+    p[4] = (u32)&kn_simba_action_table;
     return result;
 }
 }  // namespace n001154c8
@@ -1049,7 +1049,7 @@ u32 kn__Simba__scriptAction_b(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 // 001155d8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001155d8 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00347258 asm("D_00347258");
+extern u8 kn_tron_action_table asm("kn_tron_action_table");
 extern u8 kn_tron_vtable asm("kn_tron_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Tron constructor: builds the friend personality base, sets the Tron vtable and his 10-entry table (probably actions).
@@ -1060,7 +1060,7 @@ u32 kn__Tron__Tron(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_tron_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_00347258;
+    p[4] = (u32)&kn_tron_action_table;
     return result;
 }
 }  // namespace n001155d8
@@ -1068,7 +1068,7 @@ u32 kn__Tron__Tron(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 00115620 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00115620 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00347258 asm("D_00347258");
+extern u8 kn_tron_action_table asm("kn_tron_action_table");
 extern u8 kn_tron_vtable asm("kn_tron_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Tron ally constructor body: builds the base personality and sets his vtable.
@@ -1079,7 +1079,7 @@ u32 kn__Tron__Tron_2(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_tron_vtable;
     p[3] = 10;
-    p[4] = (u32)&D_00347258;
+    p[4] = (u32)&kn_tron_action_table;
     return result;
 }
 }  // namespace n00115620
@@ -1136,7 +1136,7 @@ void kn__Tron__deletingDtor(void** p) {
 // 001156f0 (gap function, not written before)
 namespace g001156f0 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00347400 asm("D_00347400");
+extern u8 kn_riku_action_table asm("kn_riku_action_table");
 extern u8 kn_riku_vtable asm("kn_riku_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Guest ally AI constructor: builds the base friend personality and sets this ally's
@@ -1146,7 +1146,7 @@ u32 func_001156f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_001156f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 friendPersonality = a0;
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 action_tbl = (u32)&D_00347400;
+    u32 action_tbl = (u32)&kn_riku_action_table;
     u32 r14 = (u32)&D_00340000;
     *(volatile u32*)&((KnFriendPersonality*)friendPersonality)->action_tbl = action_tbl;
     r14 = (u32)&kn_riku_vtable;
@@ -1159,7 +1159,7 @@ u32 func_001156f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00115738 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00115738 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00347400 asm("D_00347400");
+extern u8 kn_riku_action_table asm("kn_riku_action_table");
 extern u8 kn_riku_vtable asm("kn_riku_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Riku ally constructor body: builds the base personality and sets his vtable.
@@ -1170,7 +1170,7 @@ u32 kn__Riku__Riku(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(self, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_riku_vtable;
     p[3] = 9;
-    p[4] = (u32)&D_00347400;
+    p[4] = (u32)&kn_riku_action_table;
     return result;
 }
 }  // namespace n00115738

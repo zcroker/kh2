@@ -48,7 +48,7 @@ void YS__VOICE_EE__dtor(u32);
 void timer_clear_all();
 typedef void (*Fn_00322908)(u32, u32);
 extern u8 D_0014c7f0;
-extern u8 D_0032f234;
+extern u8 ys_bonuslevel_flag_bits;
 extern u8 D_01c61af4;
 extern u8 D_01c61af5;
 extern u32 D_01c6cba0;

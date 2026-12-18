@@ -211,7 +211,7 @@ void sa__EVENT__set_bin_bg_grupe(u32 evCmd) {
 
 // 0022d688 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022d688 {
-extern u8 D_0035e358 asm("D_0035e358");
+extern u8 sa_event_wide_on asm("sa_event_wide_on");
 u32 get_data_359840(...) asm("get_data_359840");
 // get_data_359840
 extern "C" u32 get_data_359950(...) asm("get_data_359950");
@@ -224,13 +224,13 @@ void sa__EVENT__set_bin_wide_mask() {
     dk__Fade__fadeIn(v0, 1, 0);
     v0 = get_data_359950();  // get_data_359950
     dk__Fade__fadeIn(v0, 1, 0);
-    *(u8*)((u8*)&D_0035e358) = 0;
+    *(u8*)((u8*)&sa_event_wide_on) = 0;
 }
 }  // namespace n0022d688
 
 // 0022d6d8 (was src/sasa/event.cpp)
 namespace sa { // method 0022d6d8
-extern u8 D_0035e358 asm("D_0035e358");
+extern u8 sa_event_wide_on asm("sa_event_wide_on");
 u32 get_data_359840(...) asm("get_data_359840");
 // get_data_359840
 extern "C" u32 get_data_359950(...) asm("get_data_359950");
@@ -244,7 +244,7 @@ void EVENT::wide_on() {
     func_0014aa58(v0, 1, 0);
     v0 = get_data_359950();  // get_data_359950
     func_0014aa58(v0, 1, 0);
-    *(u8*)((u8*)&D_0035e358) = 1;
+    *(u8*)((u8*)&sa_event_wide_on) = 1;
 }
 }  // sa
 
@@ -298,9 +298,9 @@ namespace n0022d7c8 {
 void sa__EVENT__initWide(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19sa__EVENT__initWidejjjj");
 // 0022c9f0: moved to src/sasa/event_layout.cpp (linked unit)
 
-extern u8 D_0035e358 asm("D_0035e358");
+extern u8 sa_event_wide_on asm("sa_event_wide_on");
 void sa__EVENT__initWide(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_0035e358 = (u8)0;
+    sa_event_wide_on = (u8)0;
 }
 }  // namespace n0022d7c8
 
@@ -308,13 +308,13 @@ void sa__EVENT__initWide(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0022d7d8 {
 /*TARGET 0022d7d8*/
 u32 sa__EVENT__isWide(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17sa__EVENT__isWidejjjj");
-extern u8 D_0035e358 asm("D_0035e358");
+extern u8 sa_event_wide_on asm("sa_event_wide_on");
 u32 sa__EVENT__isWide(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(D_0035e358);
+    return (u32)(sa_event_wide_on);
 }
 }  // namespace n0022d7d8
 
@@ -755,7 +755,7 @@ void sa__EVENT__effectCallback(u32 a, u32 b, u8* c) {
 namespace n0022e188 {
 // --- 0022e188
 // Builds prefix + s + suffix in a static buffer.
-extern char D_01dadac0[] asm("D_01dadac0");
+extern char sa_event_pax_file_name_buf[] asm("sa_event_pax_file_name_buf");
 extern char str_event_effect_dir[] asm("str_event_effect_dir");
 extern char str_pax_ext[] asm("str_pax_ext");
 void strcat(char*, const char*) asm("strcat");
@@ -765,12 +765,12 @@ void strlen(char*) asm("strlen");
 char* sa__EVENT__getPaxFileName(const char* s) asm("sa__EVENT__getPaxFileName");
 // strlen
 char* sa__EVENT__getPaxFileName(const char* s) {
-    D_01dadac0[0] = 0;
-    strcat(D_01dadac0, str_event_effect_dir);
-    strcat(D_01dadac0, s);
-    strcat(D_01dadac0, str_pax_ext);
-    strlen(D_01dadac0);  // strlen
-    return D_01dadac0;
+    sa_event_pax_file_name_buf[0] = 0;
+    strcat(sa_event_pax_file_name_buf, str_event_effect_dir);
+    strcat(sa_event_pax_file_name_buf, s);
+    strcat(sa_event_pax_file_name_buf, str_pax_ext);
+    strlen(sa_event_pax_file_name_buf);  // strlen
+    return sa_event_pax_file_name_buf;
 }
 }  // namespace n0022e188
 

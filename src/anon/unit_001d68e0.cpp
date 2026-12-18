@@ -441,7 +441,7 @@ void worldmap__Manager__readPack(void) asm("worldmap__Manager__readPack");
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
 void partram_set_h0_backup(void*, s32) asm("partram_set_h0_backup");
 void YS__SAVERAM_BATTLE__set_partram(void*, s32, s32, s32) asm("YS__SAVERAM_BATTLE__set_partram");
-extern s32 D_0034ece8 asm("D_0034ece8");
+extern s32 ys_player_camera_type asm("ys_player_camera_type");
 extern u8 saveram_battle asm("saveram_battle");
 // Initialises a mission's options for mission `id`: recovers the party, reads the world
 // map pack and sets the party RAM.
@@ -450,11 +450,11 @@ void YS__MISSION__OptionInit(s32 id) {
     switch (id) {
     case 12:
         YS__RECOV__Exec(1);
-        D_0034ece8 = 4;
+        ys_player_camera_type = 4;
         worldmap__Manager__readPack();
         break;
     case 50: case 51: case 52:
-        D_0034ece8 = 3;
+        ys_player_camera_type = 3;
         break;
     case 176: case 179: case 184:
         partram_set_h0_backup(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 41);

@@ -91,8 +91,8 @@ extern s32 sa_max_combo asm("D_0035dac8");
 extern s32 sa_combo asm("D_0035dacc");
 extern s32 sa_success_rest asm("sa_musical_success_rest");  // decremented by sa__MUSICAL__setSuccess
 extern u32 sa_success_frame asm("sa_musical_success_frame");  // frame of the last success
-extern u32 sa_combo_pending asm("D_0035dae0");
-extern u32 sa_g_dae4 asm("D_0035dae4");  // freed with func_00106420
+extern u32 sa_combo_pending asm("musical_combo_pending_arg");
+extern u32 sa_g_dae4 asm("sa_event_bgm_heap");  // freed with func_00106420
 extern u32 sa_g_dae8 asm("D_0035dae8");  // freed with func_00170c00
 extern s32 sa_g_daf0 asm("D_0035daf0");
 extern u32 sa_g_db0c asm("D_0035db0c");

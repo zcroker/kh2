@@ -58,12 +58,12 @@ typedef char check_PadPortView_connected[((u32)&((PadPortView*)0)->connected == 
 typedef char check_PadLogical_port[((u32)&((PadLogical*)0)->port == 0x44) ? 1 : -1];
 typedef char check_PadLogical_flags[((u32)&((PadLogical*)0)->flags == 0x48) ? 1 : -1];
 PadFilter pad_ports_logical[2];
-s32 D_0034d780 = 0;
+s32 pad_button_map_depth = 0;
 
 // ---- file statics (.bss 0x4f4250) ----
 static u8 s_cdCbBuf[0x1000] asm("ys_cd_callback_buffer") __attribute__((used));
 static s32 s_tableIdx asm("ys_pad_button_map_index") __attribute__((used));
-static u32 s_tableStack[4] asm("D_004f5258") __attribute__((used));
+static u32 s_tableStack[4] asm("pad_button_map_stack") __attribute__((used));
 static f32 s_deadZone asm("ys_pad_stick_dead_zone") __attribute__((used, aligned(4)));
 static f32 s_repeatDelay asm("ys_pad_repeat_delay") __attribute__((used, aligned(4)));
 static f32 s_repeatRate asm("ys_pad_repeat_interval") __attribute__((used, aligned(4)));
@@ -503,7 +503,7 @@ extern "C" const u64 D_0036bef8[] = {
 const u64* ys_pad_button_map_sets[9] = {
     0, D_0036b6f8, D_0036b918, D_0036ba88, D_0036bac8, D_0036bb68, D_0036bda8, D_0036be08, D_0036bef8,
 };
-const u64* D_0034d7ac = 0;
+const u64* pad_extra_button_map = 0;
 u32 D_0034d7b0[2][8] = { { 2, 0, 0, 0, 0, 0, 0, 0 }, { 2, 1, 0, 0, 0, 0, 0, 0 } };
 u32 D_0034d7f0[4] = { 3, 0, 0, 0 };
 
@@ -659,13 +659,13 @@ struct S167b { u8 pad[384]; };
 extern S167a pad_ports_logical[] asm("pad_ports_logical");
 extern S167b pad_ports[] asm("pad_ports");
 extern s32 ys_pad_button_map_index asm("ys_pad_button_map_index");
-extern u32 D_0034d780 asm("D_0034d780");
+extern u32 pad_button_map_depth asm("pad_button_map_depth");
 void pad_set_button_map(int) asm("pad_set_button_map");
 // Links each logical pad to its real port, resets the pad state and loads the default button map.
 void pad_init_logical(void) {
     for (int i = 0; i < 2; i++) pad_ports_logical[i].p = &pad_ports[i];
     ys_pad_button_map_index = -1;
-    D_0034d780 = 0;
+    pad_button_map_depth = 0;
     pad_set_button_map(0);
 }
 }  // namespace p18
@@ -703,11 +703,11 @@ struct Vec4 {
 } __attribute__((aligned(16)));
 u32 pad_map_buttons(u8*, void*) asm("pad_map_buttons");
 extern u8 ys_pad_button_map_tables[] asm("ys_pad_button_map_tables");
-extern void* D_0034d7ac asm("D_0034d7ac");
+extern void* pad_extra_button_map asm("pad_extra_button_map");
 // Reads a pad: maps its buttons through the button map tables and copies its stick values.
 u32 pad_remap_port(u8* p) {
     u32 r = pad_map_buttons(p, ys_pad_button_map_tables);
-    if (D_0034d7ac) r |= pad_map_buttons(p, D_0034d7ac);
+    if (pad_extra_button_map) r |= pad_map_buttons(p, pad_extra_button_map);
     *(Vec4*)(p + 32) = *(Vec4*)(*(u8**)(p + 68) + 32);
     *(Vec4*)(p + 48) = *(Vec4*)(*(u8**)(p + 68) + 48);
     return r;
@@ -815,12 +815,12 @@ u32 func_00167f18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace p28 {
 void YS__PAD__clear(void*, s32) asm("YS__PAD__clear");
 extern u32 ys_pad_button_map_sets[] asm("ys_pad_button_map_sets");
-extern u32 D_0034d7ac asm("D_0034d7ac");
+extern u32 pad_extra_button_map asm("pad_extra_button_map");
 extern u8 pad_ports_logical[] asm("pad_ports_logical");
 extern s32 ys_pad_button_map_index asm("ys_pad_button_map_index");
 // Switches the pad button map to layout `idx` and clears both logical pads.
 void pad_set_button_map(s32 idx) {
-    D_0034d7ac = ys_pad_button_map_sets[idx];
+    pad_extra_button_map = ys_pad_button_map_sets[idx];
     u8* p = pad_ports_logical;
     u8* end = p + 192;
     do {
@@ -842,22 +842,22 @@ s32 func_00167fb8(void) {
 // 00167fc8 (src/anon/batch_w17.cpp)
 namespace p30 {
 extern u32 ys_pad_button_map_index asm("ys_pad_button_map_index");
-extern u32 D_004f5258[] asm("D_004f5258");
-extern s32 D_0034d780 asm("D_0034d780");
+extern u32 pad_button_map_stack[] asm("pad_button_map_stack");
+extern s32 pad_button_map_depth asm("pad_button_map_depth");
 void pad_set_button_map(void) asm("pad_set_button_map");
 void pad_push_button_map(void) {
-    D_004f5258[D_0034d780++] = ys_pad_button_map_index;
+    pad_button_map_stack[pad_button_map_depth++] = ys_pad_button_map_index;
     pad_set_button_map();
 }
 }  // namespace p30
 
 // 00168008 (src/anon/batch_w22.cpp)
 namespace p31 {
-extern s32 D_0034d780 asm("D_0034d780");
-extern u32 D_004f5258[] asm("D_004f5258");
+extern s32 pad_button_map_depth asm("pad_button_map_depth");
+extern u32 pad_button_map_stack[] asm("pad_button_map_stack");
 void pad_set_button_map(u32) asm("pad_set_button_map");
 void pad_pop_button_map(void) {
-    pad_set_button_map(D_004f5258[--D_0034d780]);
+    pad_set_button_map(pad_button_map_stack[--pad_button_map_depth]);
 }
 }  // namespace p31
 

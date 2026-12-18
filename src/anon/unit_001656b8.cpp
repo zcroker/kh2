@@ -159,7 +159,7 @@ struct U0_Link { u32 f0; void* buf; u32 f8; U0_Link* next; };
 struct U0_LinkList { U0_Link* head; U0_Link* tail; };
 struct U0_LinkPool { U0_Link e[64]; s32 freeIdx[64]; s32 nfree; };
 extern U0_LinkList dk_obj_occ_list asm("dk_obj_occ_list");
-extern U0_LinkPool* D_0034c7a0 asm("D_0034c7a0");
+extern U0_LinkPool* dk_objocc_pool asm("dk_objocc_pool");
 void func_00106420(void*) asm("func_00106420");
 // Destroys an object collision (ObjOcc) entry: unlinks it from the list, frees its
 // buffer and returns its index to the pool's free list.
@@ -180,7 +180,7 @@ void dk__ObjOcc__destroy(U0_Link* n) {
     if (n->buf) func_00106420(n->buf);
     n->buf = 0;
 
-    pool = D_0034c7a0;
+    pool = dk_objocc_pool;
     pool->freeIdx[pool->nfree++] = n - pool->e;
 }
 } // n00165768
@@ -229,7 +229,7 @@ void* tz_alloc_165898(u32, u32) asm("_ZN2Tz13LoadDataAllocEjj");
 void lst_165898(void*) asm("_Z13zero_one_wordPv");
 extern Pair_165898 dk_obj_occ_list asm("dk_obj_occ_list");
 extern s32 D_0034c7a4 asm("D_0034c7a4");
-extern Pool_165898* D_0034c7a0 asm("D_0034c7a0");
+extern Pool_165898* dk_objocc_pool asm("dk_objocc_pool");
 // Sets up the occlusion object pool: allocates 64 nodes, clears them and fills the free
 // index list.
 void dk__ObjOcc__init(u32 arg) asm("dk__ObjOcc__init");
@@ -247,7 +247,7 @@ void dk__ObjOcc__init(u32 arg) {
     }
     for (s32 i = 0; i < 64; i++) p->idx[i] = i;
     p->cnt = 64;
-    D_0034c7a0 = p;
+    dk_objocc_pool = p;
 }
 } // n00165898
 
@@ -255,16 +255,16 @@ void dk__ObjOcc__init(u32 arg) {
 namespace n00165968 {
 struct W1746Elem { u32 w[4]; ~W1746Elem() {} } __attribute__((aligned(16)));
 struct W1746ElemArray { W1746Elem e[64]; };
-extern W1746ElemArray* D_0034c7a0 asm("D_0034c7a0");
+extern W1746ElemArray* dk_objocc_pool asm("dk_objocc_pool");
 void LoadDataFree(...) asm("_ZdlPv");
 // Frees the occlusion object data.
 void dk__ObjOcc__exit(void) asm("dk__ObjOcc__exit");
 void dk__ObjOcc__exit(void) {
-    W1746ElemArray* p = D_0034c7a0;
+    W1746ElemArray* p = dk_objocc_pool;
     if (p) {
         p->~W1746ElemArray();
         LoadDataFree(p);
-        D_0034c7a0 = 0;
+        dk_objocc_pool = 0;
     }
 }
 } // n00165968
@@ -272,12 +272,12 @@ void dk__ObjOcc__exit(void) {
 // 001659b8 (from src/anon/batch_w65.cpp)
 namespace n001659b8 {
 struct Pool16 { u8 e[64][16]; s32 idx[64]; s32 n; };
-extern u8* D_0034c7a0 asm("D_0034c7a0");
+extern u8* dk_objocc_pool asm("dk_objocc_pool");
 void dk__ObjOcc__setup(void*, u32, u32) asm("dk__ObjOcc__setup");
 // Takes an occlusion object from the pool and sets it up.
 void* dk__ObjOcc__create(u32 a, u32 b) asm("dk__ObjOcc__create");
 void* dk__ObjOcc__create(u32 a, u32 b) {
-    Pool16* s = (Pool16*)D_0034c7a0;
+    Pool16* s = (Pool16*)dk_objocc_pool;
     void* r = s->e[s->idx[--s->n]];
     dk__ObjOcc__setup(r, a, b);
     return r;

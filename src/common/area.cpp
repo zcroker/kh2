@@ -89,7 +89,7 @@ u8 area_running;                // 1 while an area runs
 AREA area_current;              // current area
 AREA area_next;              // next area
 AREA D_0032bb00;
-AREA D_0032bb10;
+AREA area_last_arrived;
 Allocator* area_allocator;        // area heap
 MAPJUMP_TASK* volatile area_map_jump_exec;
 
@@ -358,7 +358,7 @@ void AREA::MapJumpTask(TASK* t) {
     AREA__Exit();
     if (self->flag8 != 0) {
         YS__CONTINUE__Load();
-        D_0032bb10.world = 0xff;
+        area_last_arrived.world = 0xff;
     }
     area_start_thread(&area_next);
     AREA__ClearMapJumpExec();

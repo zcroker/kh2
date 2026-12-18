@@ -403,7 +403,7 @@ s32 func_002231b8(Req* r)
 // .rodata strings 0x370bd8-0x370c98 (debug print formats; read below as extern D_)
 extern const u32 R_00370bd8[8] asm("str_ppp_assertion_failed_fmt") __attribute__((aligned(4))) = { 0x41707070, 0x72657373, 0x6e6f6974, 0x69616620, 0x3a64656c, 0xa732520, 0x0, 0x0 };
 extern const u32 R_00370bf8[6] asm("str_ppp_assert_file_line_fmt") __attribute__((aligned(4))) = { 0x46202020, 0x20656c69, 0x202c7325, 0x656e694c, 0xa752520, 0x0 };
-extern const u32 R_00370c10[4] asm("D_00370c10") __attribute__((aligned(4))) = { 0x22202020, 0xa227325, 0x0, 0x0 };
+extern const u32 R_00370c10[4] asm("ppp_assert_msg_fmt") __attribute__((aligned(4))) = { 0x22202020, 0xa227325, 0x0, 0x0 };
 extern const u32 R_00370c20[18] asm("str_matrix_print_fmt") __attribute__((aligned(4))) = { 0x3d207325, 0x25207b0a, 0x66252066, 0x20662520, 0x7d206625, 0x25207b0a, 0x66252066, 0x20662520, 0x7d206625, 0x25207b0a, 0x66252066, 0x20662520, 0x7d206625, 0x25207b0a, 0x66252066, 0x20662520, 0x7d206625, 0xa0a };
 extern const u32 R_00370c68[6] asm("str_fvec4_print_fmt") __attribute__((aligned(4))) = { 0x3d207325, 0x25202820, 0x66252066, 0x20662520, 0x29206625, 0xa };
 extern const u32 R_00370c80[6] asm("str_ivec4_print_fmt") __attribute__((aligned(4))) = { 0x3d207325, 0x25202820, 0x64252064, 0x20642520, 0x29206425, 0xa };
@@ -436,14 +436,14 @@ void printf(const char*, ...) asm("printf");
 // device_vprintf_va
 extern char str_ppp_assertion_failed_fmt[] asm("str_ppp_assertion_failed_fmt");
 extern char str_ppp_assert_file_line_fmt[] asm("str_ppp_assert_file_line_fmt");
-extern char D_00370c10[] asm("D_00370c10");
+extern char ppp_assert_msg_fmt[] asm("ppp_assert_msg_fmt");
 // Particle error: prints the assertion message with its file and line, then stops the game.
 /*TARGET 00223448*/
 void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) asm("ppp_assert_fail_msg");
 void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) {
     printf(str_ppp_assertion_failed_fmt, a);  // device_vprintf_va
     printf(str_ppp_assert_file_line_fmt, b, c);  // device_vprintf_va
-    printf(D_00370c10, d);  // device_vprintf_va
+    printf(ppp_assert_msg_fmt, d);  // device_vprintf_va
     asm volatile("break");
 }
 }  // namespace n00223448

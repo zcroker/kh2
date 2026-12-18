@@ -7,8 +7,8 @@
  * Main class: YS::FILE (GetSize, IsReading, ReadBar). Key functions: YS__FILE__Init, Read,
  * ReadPart, ReadBack/ReadBack_2/ReadBackReserved, ReadBarBack, LoadGumiIndex, Write,
  * ReadThread, walk_requests, file_queue_pick_nearest, bar_relocate.
- * Globals: D_0032b91c (the allocator object: slot 0 allocates, slot 1 frees), D_01f18000 and
- * D_01fc0000 (fixed load buffers, probably overlay areas).
+ * Globals: D_0032b91c (the allocator object: slot 0 allocates, slot 1 frees), ys_file_reserved_buf and
+ * ys_file_reserved_buf_end (fixed load buffers, probably overlay areas).
  * Connections: the IDX archive layer (idx_load, idx_read_async/sync, idx_stream_open/close),
  * interrupt enable/disable (DIntr/EIntr). Used by almost every system, e.g. YS::DATABUFF,
  * dk::MapFile, dk::BGSE, title/gumi mode loaders.
@@ -31,8 +31,8 @@ struct ALLOC { ALLOC_VT* vt; };
 
 extern "C" {
 extern ALLOC* D_0032b91c;
-extern u8 D_01f18000[];
-extern u8 D_01fc0000[];
+extern u8 ys_file_reserved_buf[];
+extern u8 ys_file_reserved_buf_end[];
 void DIntr(void);
 void EIntr(void);
 void func_003058a0(s32);         // FlushCache
@@ -171,9 +171,9 @@ void YS__FILE__ReadBarBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
 // Queues a read of the named file into the reserved back buffer (cleared first), with a callback run when it is
 // done.
 void YS__FILE__ReadBackReserved(const char* name, REQ_CB cb, u32 arg) {
-    memset(D_01f18000, 0, D_01fc0000 - D_01f18000);
+    memset(ys_file_reserved_buf, 0, ys_file_reserved_buf_end - ys_file_reserved_buf);
     REQ* req = new (__builtin_return_address(0)) REQ(2, name);
-    req->buf = D_01f18000;
+    req->buf = ys_file_reserved_buf;
     req->cb = cb;
     req->arg = arg;
 }

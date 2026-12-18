@@ -784,8 +784,8 @@ func_0021d048:
 	b	.L0021d3fc
 	nop
 .L0021db8c:
-	lui	$7,%hi(D_00359110)
-	addiu	$7,$7,%lo(D_00359110)
+	lui	$7,%hi(ppp_fog_params)
+	addiu	$7,$7,%lo(ppp_fog_params)
 	lhu	$15,2($4)
 	move	$9,$0
 	lw	$2,4($16)
@@ -1411,8 +1411,8 @@ func_0021d048:
 	b	.L0021d3fc
 	nop
 .L0021e528:
-	lui	$7,%hi(D_00359110)
-	addiu	$7,$7,%lo(D_00359110)
+	lui	$7,%hi(ppp_fog_params)
+	addiu	$7,$7,%lo(ppp_fog_params)
 	lhu	$15,2($4)
 	move	$9,$0
 	lw	$2,4($16)

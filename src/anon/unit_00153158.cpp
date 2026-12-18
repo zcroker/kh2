@@ -300,24 +300,24 @@ void pointlight_set_color_index(u8* p, s32 i) {
 
 // 001535f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001535f0 {
-extern u32 D_0034a780 asm("D_0034a780");
-extern u32 D_0034a784 asm("D_0034a784");
-extern u32 D_0034a788 asm("D_0034a788");
+extern u32 pointlight_atten_const asm("pointlight_atten_const");
+extern u32 pointlight_atten_linear asm("pointlight_atten_linear");
+extern u32 pointlight_atten_quad asm("pointlight_atten_quad");
 // Sets the point light falloff.
 /*TARGET 001535f0*/
 void pointlight_set_attenuation(f32 a0, f32 a1, f32 a2) asm("_Z26pointlight_set_attenuationfff");
 void pointlight_set_attenuation(f32 a0, f32 a1, f32 a2) {
-    *(f32*)&D_0034a780 = a0;
-    *(f32*)&D_0034a784 = a1;
-    *(f32*)&D_0034a788 = a2;
+    *(f32*)&pointlight_atten_const = a0;
+    *(f32*)&pointlight_atten_linear = a1;
+    *(f32*)&pointlight_atten_quad = a2;
 }
 }  // namespace n001535f0
 
 // 00153610 (was src/anon/batch_w36.cpp)
 namespace n00153610 {
-extern f32 D_0034a780 asm("D_0034a780");
-extern f32 D_0034a784 asm("D_0034a784");
-extern f32 D_0034a788 asm("D_0034a788");
+extern f32 pointlight_atten_const asm("pointlight_atten_const");
+extern f32 pointlight_atten_linear asm("pointlight_atten_linear");
+extern f32 pointlight_atten_quad asm("pointlight_atten_quad");
 /*TARGET 00153610*/
 // 0x00142208: definition moved into src/anon/unit_00141458.cpp
 
@@ -329,7 +329,7 @@ f32 pointlight_calc_attenuation(f32 x) asm("pointlight_calc_attenuation");
 // 00149c40: moved to src/harata/libdk/area.cpp
 
 f32 pointlight_calc_attenuation(f32 x) {
-    f32 r = 1.0f / (D_0034a780 + D_0034a784 * x + D_0034a788 * x * x);
+    f32 r = 1.0f / (pointlight_atten_const + pointlight_atten_linear * x + pointlight_atten_quad * x * x);
     if (1.0f < r) r = 1.0f;
     if (r < 0.0f) r = 0.0f;
     return r;

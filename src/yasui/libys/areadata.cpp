@@ -23,14 +23,14 @@
 // ---- .data (0x34ecc0)
 extern "C" {
 u64 D_0034ecc0 = 0;
-u64 D_0034ecc8 = 0;
+u64 ys_area_hide_groups = 0;
 s32 D_0034ecd0 = 0;
 s32 D_0034ecd4 = 0;
 s32 D_0034ecd8 = 0;
 s32 D_0034ecdc = 0;
 s32 D_0034ece0 = 0;
 s32 ys_message_wall_msg_id = 0;
-s32 D_0034ece8 = 0;
+s32 ys_player_camera_type = 0;
 s32 D_0034ecec = 0;
 s32 D_0034ecf0 = 0;
 void* ys_areadata_buffer = 0;
@@ -235,14 +235,14 @@ struct W1639Code {
     s32 arg[1];
 };
 extern u64 D_0034ecc0 asm("D_0034ecc0");
-extern u64 D_0034ecc8 asm("D_0034ecc8");
+extern u64 ys_area_hide_groups asm("ys_area_hide_groups");
 extern s32 D_0034ecd0 asm("D_0034ecd0");
 extern s32 D_0034ecd4 asm("D_0034ecd4");
 extern s32 D_0034ecd8 asm("D_0034ecd8");
 extern s32 D_0034ecdc asm("D_0034ecdc");
 extern s32 D_0034ece0 asm("D_0034ece0");
 extern s32 ys_message_wall_msg_id asm("ys_message_wall_msg_id");
-extern s32 D_0034ece8 asm("D_0034ece8");
+extern s32 ys_player_camera_type asm("ys_player_camera_type");
 extern s32 D_0034ecec asm("D_0034ecec");
 extern s32 D_0034ecf0 asm("D_0034ecf0");
 extern s32 ys_areadata_buffer asm("ys_areadata_buffer");
@@ -329,7 +329,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         break;
     }
     case 11:
-        D_0034ecc8 = (u32)code->arg[0] | ((u64)(u32)code->arg[1] << 32);
+        ys_area_hide_groups = (u32)code->arg[0] | ((u64)(u32)code->arg[1] << 32);
         break;
     case 12:
         YS__AREADATA__SETINDEX__signal_hook();
@@ -350,7 +350,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         D_0034ecd4 = code->arg[0];
         break;
     case 19:
-        D_0034ece8 = code->arg[0];
+        ys_player_camera_type = code->arg[0];
         break;
     case 20:
         ys_status_flags |= 4;
@@ -488,10 +488,10 @@ extern s32 D_0034ecec asm("D_0034ecec");
 extern s32 D_0034ecf0 asm("D_0034ecf0");
 extern s32 ys_message_wall_msg_id asm("ys_message_wall_msg_id");
 extern s64 D_0034ecc0 asm("D_0034ecc0");
-extern s64 D_0034ecc8 asm("D_0034ecc8");
+extern s64 ys_area_hide_groups asm("ys_area_hide_groups");
 extern s32 D_0034ecdc asm("D_0034ecdc");
 extern s32 D_0034ecd8 asm("D_0034ecd8");
-extern s32 D_0034ece8 asm("D_0034ece8");
+extern s32 ys_player_camera_type asm("ys_player_camera_type");
 extern s32 D_0034ece0 asm("D_0034ece0");
 extern u32 ys_areadata_buffer asm("ys_areadata_buffer");
 extern f32 ys_areadata_cost_max asm("ys_areadata_cost_max");
@@ -503,7 +503,7 @@ extern const char str_areadata_chunk_map[] asm("str_areadata_chunk_map");
 extern const char str_areadata_chunk_btl[] asm("str_areadata_chunk_btl");
 extern const char str_areadata_chunk_evt[] asm("str_areadata_chunk_evt");
 extern u8 ys_unit_group_table[] asm("ys_unit_group_table");
-extern u8 D_0034fa78[] asm("D_0034fa78");
+extern u8 fieldobj_mark_history[] asm("fieldobj_mark_history");
 void YS__UNIT__ClearPlayer(void) asm("YS__UNIT__ClearPlayer");
 BarEntry* bar_find_named(u32, s32, u32, s32) asm("bar_find_named");  // find_entry16_by_half_word
 void chunk_find(u32, u16) asm("chunk_find");
@@ -523,12 +523,12 @@ void YS__AREADATA__InitSet(u16* set_ids)
     D_0034ecf0 = 0;
     ys_message_wall_msg_id = -1;
     D_0034ecc0 = -1;
-    D_0034ecc8 = 0;
+    ys_area_hide_groups = 0;
     ys_areadata_cost = 0;
     D_0034ecd8 = 3;
     D_0034ecdc = 4;
     D_0034ece0 = 0;
-    D_0034ece8 = 0;
+    ys_player_camera_type = 0;
     ys_areadata_flags_on = 0;
     ys_areadata_flags_off = 0;
     ys_areadata_light = 0;
@@ -546,7 +546,7 @@ void YS__AREADATA__InitSet(u16* set_ids)
         D_0034ecdc = 0;
     }
     YS__HISTORY__next(ys_unit_group_table, D_0034ecd8);
-    YS__HISTORY__next(D_0034fa78, D_0034ecdc);
+    YS__HISTORY__next(fieldobj_mark_history, D_0034ecdc);
     func_001c0a00(ys_areadata_light);
     D_0034ecc0 = (D_0034ecc0 | ys_areadata_flags_on) & ~ys_areadata_flags_off;
 }

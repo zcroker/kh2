@@ -5,7 +5,7 @@
  *   only targets the player at 25% HP or less); changeForm switches his form and swaps the matching
  *   model parts and summon id; getLimitCommand returns his limit command for the form.
  * Connections: kn::FriendPersonality / kn::Friend (the shared party AI, unit_0010d900.cpp and
- *   neighbours); D_00347770 is probably a vtable.
+ *   neighbours); kn_genie_limit_command_table is probably a vtable.
  */
 #include "../common/types.h"
 #include "tiny_auto80_solver_structs.hpp"
@@ -182,7 +182,7 @@ one:
 // ---- 00119e60 from src/anon/batch_wcx.cpp
 namespace n00119e60 {
 struct E6 { s16 a, b, c; };
-extern E6 D_00347770[6] asm("D_00347770");
+extern E6 kn_genie_limit_command_table[6] asm("kn_genie_limit_command_table");
 void func_00194108(u32, s16) asm("func_00194108");
 void func_001940f0(u32, s16) asm("func_001940f0");
 void YS__SUMMON__set_tink_id(s32) asm("YS__SUMMON__set_tink_id");
@@ -192,9 +192,9 @@ void kn__Genie__changeForm(KnGenie* p, s32 v)
 {
     p->form = v;
     s32 i;
-    for (i = 0; i < 6; i++) func_00194108(p->owner, D_00347770[i].c);
+    for (i = 0; i < 6; i++) func_00194108(p->owner, kn_genie_limit_command_table[i].c);
     for (i = 0; i < 6; i++)
-        if (p->form == D_00347770[i].a) { func_001940f0(p->owner, D_00347770[i].c); break; }
+        if (p->form == kn_genie_limit_command_table[i].a) { func_001940f0(p->owner, kn_genie_limit_command_table[i].c); break; }
     YS__SUMMON__set_tink_id(i + 1);
 }
 }  // namespace n00119e60
@@ -202,15 +202,15 @@ void kn__Genie__changeForm(KnGenie* p, s32 v)
 // ---- 00119f08 from src/anon/batch_w1670.cpp
 namespace n00119f08 {
 struct E6_347770 { s16 key; s16 val; s16 pad; };
-extern E6_347770 D_00347770[6] asm("D_00347770");
+extern E6_347770 kn_genie_limit_command_table[6] asm("kn_genie_limit_command_table");
 // Returns Genie's limit command for his current form.
 s32 kn__Genie__getLimitCommand(KnGenie* p) asm("kn__Genie__getLimitCommand");
 s32 kn__Genie__getLimitCommand(KnGenie* p) {
-    E6_347770* e = D_00347770;
+    E6_347770* e = kn_genie_limit_command_table;
     do {
         if (p->form == e->key) return e->val;
         e++;
-    } while ((s32)e < (s32)(D_00347770 + 6));
+    } while ((s32)e < (s32)(kn_genie_limit_command_table + 6));
     return 0;
 }
 }  // namespace n00119f08

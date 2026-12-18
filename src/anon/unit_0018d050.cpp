@@ -685,12 +685,12 @@ void YS__ATTACK__set_team(W2361Mode* p, s32 mode) {
 namespace n0018e108 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-extern Q16 D_0034eef0 asm("D_0034eef0");
-extern Q16 D_0034ef00 asm("D_0034ef00");
+extern Q16 ys_attack_hitmark_pos_a asm("ys_attack_hitmark_pos_a");
+extern Q16 ys_attack_hitmark_pos_b asm("ys_attack_hitmark_pos_b");
 void YS__ATTACK__SetHitmarkPos(Q16* a, Q16* b) asm("YS__ATTACK__SetHitmarkPos");
 void YS__ATTACK__SetHitmarkPos(Q16* a, Q16* b) {
-    if (a != &D_0034eef0) QCOPY(&D_0034eef0, a);
-    if (b != &D_0034ef00) QCOPY(&D_0034ef00, b);
+    if (a != &ys_attack_hitmark_pos_a) QCOPY(&ys_attack_hitmark_pos_a, a);
+    if (b != &ys_attack_hitmark_pos_b) QCOPY(&ys_attack_hitmark_pos_b, b);
 }
 } // n0018e108
 
@@ -821,7 +821,7 @@ struct W2049Fx { u8 pad0[11]; u8 count; u8 pad0c[0x24 - 0xc]; u8 slot; u8 pad25[
 struct W2049Hit { u8 pad0[0x18]; u32 flags; u8 pad1c[4]; W2049Fx* fx; };
 struct W2049List { u32 n; };
 struct W2049Ctx { u8 pad0[0x24]; W2049List* list; };
-extern W2049Q D_0034eef0 asm("D_0034eef0");
+extern W2049Q ys_attack_hitmark_pos_a asm("ys_attack_hitmark_pos_a");
 extern s32 rand_state asm("rand_state");
 W2049Q YS__ATTACK_WORK__get_hitmark_pos(W2049Ctx**, void*) asm("YS__ATTACK_WORK__get_hitmark_pos");
 void YS__ATTACK__SetHitmarkPos(W2049Q*, W2049Hit*) asm("YS__ATTACK__SetHitmarkPos");
@@ -848,7 +848,7 @@ void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src,
             s32 id;
             if (hit->flags & 4) {
                 id = ryj__PAX__start(func_001a3a78(), 18, 1, 1, 10000, 0);
-                *func_001dc5f8(id) = D_0034eef0;
+                *func_001dc5f8(id) = ys_attack_hitmark_pos_a;
             } else {
                 u32 k = fx->spread;
                 if (k) {
@@ -862,7 +862,7 @@ void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src,
                 } else {
                     mask |= 0x100000000ULL << (n - 1);
                 }
-                id = YS__EFFECT__CategoryStart((*ctx)->list, mask, &D_0034eef0, 1, 1, 10000);
+                id = YS__EFFECT__CategoryStart((*ctx)->list, mask, &ys_attack_hitmark_pos_a, 1, 1, 10000);
             }
             if (id) {
                 W2049Q* m = func_001dc648(id);
@@ -875,7 +875,7 @@ void YS__ATTACK_WORK__hitmark(W2049Ctx** ctx, u8* obj, W2049Hit* hit, void* src,
     }
     u32* lst = &((YsAtkBtlObj*)obj)->effect_list;
     if (*lst && fx->slot && !(((YsAtkBtlObj*)obj)->flags_108 & 0x200) && !(hit->flags & 4)) {
-        W2049Q v = D_0034eef0;
+        W2049Q v = ys_attack_hitmark_pos_a;
         v.y -= 1.0f;
         mask = (0x100000000ULL << (fx->slot - 1)) | 0x200;
         YS__EFFECT__CategoryStart(lst, mask, &v, 1, 1, 10000);

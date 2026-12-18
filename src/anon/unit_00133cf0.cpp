@@ -92,8 +92,8 @@ void kn__Vif1__reset(void) {
     sceDmaSend(v0, (u32)&D_0032a780);
     poll_timer_status();  // poll_timer_status
 
-    D_00347cb4 = 0;
-    D_00347cb0 = 0xFFFFFFFF;
+    kn_vif1_busy = 0;
+    kn_vif1_dmac_handler_id = 0xFFFFFFFF;
 }
 }  // namespace n00133de8
 
@@ -105,7 +105,7 @@ void kn_vif1_add_end_packet(void) asm("_Z22kn_vif1_add_end_packetv");
 void kn_vif1_add_end_packet(void) {
     u32 s0 = (u32)&kn_vif1_packet_buffer;
 
-    forward_sub24_to_133980(s0, (u32)&D_0032a870, 0, 0, 0);  // forward_sub24_to_133980
+    forward_sub24_to_133980(s0, (u32)&kn_vif1_end_packet, 0, 0, 0);  // forward_sub24_to_133980
     forward_sub24_to_1338e8(s0, 0, 0, 0);  // forward_sub24_to_1338e8
     kn__Vif1PacketBuffer__getFreeSize(s0);
 }
@@ -119,7 +119,7 @@ void kn__Vif1__endAndFlip(void) asm("_Z20kn__Vif1__endAndFlipv");
 void kn__Vif1__endAndFlip(void) {
     u32 s0 = (u32)&kn_vif1_packet_buffer;
 
-    forward_sub24_to_133980(s0, (u32)&D_0032a870, 0, 0, 0);  // forward_sub24_to_133980
+    forward_sub24_to_133980(s0, (u32)&kn_vif1_end_packet, 0, 0, 0);  // forward_sub24_to_133980
     forward_sub24_to_1338e8(s0, 0, 0, 0);  // forward_sub24_to_1338e8
     kn__Vif1PacketBuffer__swapBuffer(s0);
     forward_sub24_to_133980(s0, (u32)&D_0032a850, 0, 0, 0);  // forward_sub24_to_133980
@@ -168,7 +168,7 @@ s32 kn__Vif1__getUsedSize(void) asm("kn__Vif1__getUsedSize");
 u32 vif1_packet_buffer_get_current(void*) asm("vif1_packet_buffer_get_current");
 void sceDmaSend(s32, u32) asm("sceDmaSend");
 extern s32 D_00347cac asm("D_00347cac");
-extern volatile u8 D_00347cb4 asm("D_00347cb4");
+extern volatile u8 kn_vif1_busy asm("kn_vif1_busy");
 extern u8 kn_vif1_packet_buffer[] asm("kn_vif1_packet_buffer");
 /*TARGET 00133f80*/
 /* sync.p is the EE pipeline barrier; gcc has no C form for it. */
@@ -180,7 +180,7 @@ s32 kn__Vif1__kick(void) {
     *(u32*)0x10003010 = 1;
     asm volatile("sync.p");
     func_003058a0(0);
-    D_00347cb4 = 1;
+    kn_vif1_busy = 1;
     s32 r = kn__Vif1__getUsedSize();
     asm volatile("sync.p");
     sceDmaSend(D_00347cac, vif1_packet_buffer_get_current(kn_vif1_packet_buffer) & 0xcfffffff);
@@ -191,12 +191,12 @@ s32 kn__Vif1__kick(void) {
 
 // 00134020 (was src/anon/tiny_auto80.cpp)
 namespace n00134020 {
-extern volatile u8 D_00347cb4 asm("D_00347cb4");
+extern volatile u8 kn_vif1_busy asm("kn_vif1_busy");
 /*TARGET 00134020*/
 u32 kn__Vif1__isBusy(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16kn__Vif1__isBusyjjjj");
 u32 kn__Vif1__isBusy(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r2 = (u32)D_00347cb4;
+    r2 = (u32)kn_vif1_busy;
     r2 = (u32)(r2 & 0x00ffu);
     return r2;
 }
@@ -230,7 +230,7 @@ s32 kn__Vif1__getDmacHandlerId(void*);
 s32 kn__Vif1__isBusy(void);
 void poll_timer_status(void);
 }
-extern volatile u8 D_00347cb4 asm("D_00347cb4");
+extern volatile u8 kn_vif1_busy asm("kn_vif1_busy");
 // VIF1: waits until VIF1 is no longer busy if it has a DMA handler; otherwise resets the
 // GIF mode and its state directly.
 void f1340e8(void*) asm("_Z14kn__Vif1__syncPv");
@@ -239,7 +239,7 @@ void f1340e8(void* p) {
         while (kn__Vif1__isBusy()) poll_timer_status();
     } else {
         poll_timer_status();  // poll_timer_status
-        D_00347cb4 = 0;
+        kn_vif1_busy = 0;
     }
     *(u32*)0x10003010 = 0;  // GIF_MODE
 }
@@ -252,23 +252,23 @@ s32 func_00305330(s32, s32 (*)(s32), s32);
 s32 func_00306238(s32);
 s32 func_00305350(s32, s32);
 }
-extern s32 D_00347cb0 asm("D_00347cb0");
-extern u8 D_00347cb4 asm("D_00347cb4");
+extern s32 kn_vif1_dmac_handler_id asm("kn_vif1_dmac_handler_id");
+extern u8 kn_vif1_busy asm("kn_vif1_busy");
 s32 func_001341f8(s32) asm("func_001341f8");
 // Sets up the VIF1 DMA channel and installs its interrupt handler.
 void func_00134150(void) asm("func_00134150");
 void func_00134150(void) {
     func_003061d0(1);
     *(u32*)0x1000e010 = 2;
-    D_00347cb0 = func_00305330(1, func_001341f8, -1);
+    kn_vif1_dmac_handler_id = func_00305330(1, func_001341f8, -1);
     func_00306238(1);
 }
 // Removes the VIF1 interrupt handler.
 void func_001341a0(void) asm("func_001341a0");
 void func_001341a0(void) {
     func_003061d0(1);
-    if (D_00347cb0 >= 0) func_00305350(1, D_00347cb0);
-    D_00347cb0 = -1;
+    if (kn_vif1_dmac_handler_id >= 0) func_00305350(1, kn_vif1_dmac_handler_id);
+    kn_vif1_dmac_handler_id = -1;
 }
 }  // namespace
 
@@ -276,19 +276,19 @@ void func_001341a0(void) {
 namespace n001341e8 {
 /*TARGET 001341e8*/
 u32 kn__Vif1__getDmacHandlerId(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26kn__Vif1__getDmacHandlerIdjjjj");
-extern u32 D_00347cb0 asm("D_00347cb0");
+extern u32 kn_vif1_dmac_handler_id asm("kn_vif1_dmac_handler_id");
 u32 kn__Vif1__getDmacHandlerId(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(D_00347cb0);
+    return (u32)(kn_vif1_dmac_handler_id);
 }
 }  // namespace n001341e8
 
 // 001341f8 (was unwritten gap)
 namespace n001341f8 {
-extern volatile u8 D_00347cb4 asm("D_00347cb4");
+extern volatile u8 kn_vif1_busy asm("kn_vif1_busy");
 // Stops VIF1 DMA if it is running and returns 0.
 s32 func_001341f8(s32) asm("func_001341f8");
 s32 func_001341f8(s32) {
@@ -298,7 +298,7 @@ s32 func_001341f8(s32) {
         *(u32*)0x1000e010 = 2;
         *chcr |= 0x100;
     } else {
-        D_00347cb4 = 0;
+        kn_vif1_busy = 0;
     }
     asm volatile("sync.l\n\tei");
     return 0;

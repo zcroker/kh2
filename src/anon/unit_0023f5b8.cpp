@@ -502,7 +502,7 @@ u32 layfile_free_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 // 0023fb00 (was src/anon/batch_w10.cpp)
 namespace n0023fb00 {
 void save_stack_alloc(void) asm("save_stack_alloc");
-extern s32 D_0035ebe0 asm("D_0035ebe0");
+extern s32 save_stack_heap asm("save_stack_heap");
 extern s32 save_stack_count asm("save_stack_count");
 /*TARGET 0023fb00*/
 // 0x002346c0: definition moved into src/anon/unit_002335e8.cpp
@@ -511,7 +511,7 @@ void save_stack_open(s32 a) asm("save_stack_open");
 // 0x002346c0: definition moved into src/anon/unit_002335e8.cpp
 
 void save_stack_open(s32 a) {
-    D_0035ebe0 = a;
+    save_stack_heap = a;
     save_stack_alloc();
     save_stack_count = 0;
 }
@@ -520,28 +520,28 @@ void save_stack_open(s32 a) {
 // 0023fb28 (was src/anon/batch_w6.cpp)
 namespace n0023fb28 {
 void save_stack_free(void) asm("save_stack_free");
-extern u32 D_0035ebe0 asm("D_0035ebe0");
+extern u32 save_stack_heap asm("save_stack_heap");
 extern u32 save_stack_count asm("save_stack_count");
 // Closes the save stack: frees it and clears its count.
 /*TARGET 0023fb28*/
 void save_stack_close(void) asm("save_stack_close");
 void save_stack_close(void) {
     save_stack_free();
-    D_0035ebe0 = 0;
+    save_stack_heap = 0;
     save_stack_count = 0;
 }
 }  // namespace n0023fb28
 
 // 0023fb58 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023fb58 {
-extern u32 D_0035ebe0 asm("D_0035ebe0");
+extern u32 save_stack_heap asm("save_stack_heap");
 // Allocates from the global heap, passing the caller address for debugging.
 /*TARGET 0023fb58*/
 u32 global_heap_alloc_caller(u32 a0) asm("_Z24global_heap_alloc_callerj");
 u32 global_heap_alloc_caller(u32 a0) {
     u32 a1 = a0;
     u32 a2 = (u32)__builtin_return_address(0);
-    a0 = D_0035ebe0;
+    a0 = save_stack_heap;
     u32 t7 = *(u32*)a0;
     u32 v0 = *(u32*)t7;
     return ((u32(*)(u32, u32, u32))v0)(a0, a1, a2);
@@ -552,13 +552,13 @@ u32 global_heap_alloc_caller(u32 a0) {
 namespace n0023fb90 {
 // 0x00237540: definition moved into src/anon/unit_00237068.cpp
 
-extern void* D_0035ebe0 asm("D_0035ebe0");
+extern void* save_stack_heap asm("save_stack_heap");
 // Frees a memory block from the menu heap, if set.
 /*TARGET 0023fb90*/
 void global_heap_free_if_set(void* a) asm("global_heap_free_if_set");
 void global_heap_free_if_set(void* a) {
     if (a) {
-        void* o = D_0035ebe0;
+        void* o = save_stack_heap;
         (*(void (**)(void*, void*))((*(u8**)o) + 4))(o, a);
     }
 }
@@ -574,7 +574,7 @@ u32 global_heap_alloc_caller(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24gl
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 extern u8 save_stack_table asm("save_stack_table");
 extern u8 save_stack_top asm("save_stack_top");
-extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
+extern SaveStackV save_stack_heap asm("save_stack_heap");
 // Allocates the save stack table (128 bytes) and its stack (256 bytes).
 /*TARGET 0023fbc8*/
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
@@ -583,7 +583,7 @@ u32 save_stack_alloc(void) {
     *(u32*)((u8*)&save_stack_table) = result;
     result = ((u32(*)(u32))global_heap_alloc_caller)(256);
     *(u32*)((u8*)&save_stack_top) = result;
-    D_0035ebe0.f_4 = result;
+    save_stack_heap.f_4 = result;
     return result;
 }
 }  // namespace n0023fbc8
@@ -593,14 +593,14 @@ namespace n0023fc08 {
 void global_heap_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23global_heap_free_if_setjjjjjjjj");
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
 extern u8 save_stack_table asm("save_stack_table");
-extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
+extern SaveStackV save_stack_heap asm("save_stack_heap");
 extern u8 save_stack_top asm("save_stack_top");
 // Frees the two save stack buffers and clears the stack.
 /*TARGET 0023fc08*/
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
 u32 save_stack_free(void) {
     ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&save_stack_table));
-    u32 result = ((u32(*)(u32))global_heap_free_if_set)(D_0035ebe0.f_4);
+    u32 result = ((u32(*)(u32))global_heap_free_if_set)(save_stack_heap.f_4);
     *(u32*)((u8*)&save_stack_top) = 0;
     return result;
 }

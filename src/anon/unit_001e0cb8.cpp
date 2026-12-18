@@ -1980,7 +1980,7 @@ void pppSetUp(void)
 namespace n001e3468 {
 // 0x001d5d20: definition moved into src/anon/unit_001d4f40.cpp
 
-extern u8 D_01d9e370[] asm("D_01d9e370");
+extern u8 ppp_box_corners[] asm("ppp_box_corners");
 extern u8 ppp_part_matrix[] asm("ppp_part_matrix");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 // Transforms the 8 corners of the effect's box by the part matrix.
@@ -1988,8 +1988,8 @@ void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 u8* ppp_transform_box_corners(u8* o) asm("ppp_transform_box_corners");
 u8* ppp_transform_box_corners(u8* o) {
     u8* b = ((PppMng*)o)->field_8c;
-    for (s32 i = 0; i < 8; i++) sceVu0ApplyMatrix(D_01d9e370 + i * 16, ppp_part_matrix, b + i * 16);
-    return D_01d9e370;
+    for (s32 i = 0; i < 8; i++) sceVu0ApplyMatrix(ppp_box_corners + i * 16, ppp_part_matrix, b + i * 16);
+    return ppp_box_corners;
 }
 }  // namespace n001e3468
 
@@ -2738,7 +2738,7 @@ struct NoTail_w3727 { ~NoTail_w3727() {} };
 void sceGsSetDefLoadImage(void*, s16, s16, s16, s16, s16, s16, s16) asm("sceGsSetDefLoadImage");
 void func_003058a0(s32) asm("func_003058a0");
 void sceGsExecLoadImage(void*, void*) asm("sceGsExecLoadImage");
-extern u8 D_01d9e3f0 asm("D_01d9e3f0");
+extern u8 ppp_tex_load_image_packet asm("ppp_tex_load_image_packet");
 /*TARGET 001e5220*/
 // Draws an entry: the first value is shifted by d and rebased (12288 or 10752) before the call.
 void ppp_tex_load_image(s16* p, s16 d) asm("ppp_tex_load_image");
@@ -2747,9 +2747,9 @@ void ppp_tex_load_image(s16* p, s16 d) {
     NoTail_w3727 nt;
     s16 a = p[0];
     if (a >= 12288) a = a + d - 12288; else a = a + d - 10752;
-    sceGsSetDefLoadImage(&D_01d9e3f0, a, p[2], p[3], p[4], p[5], p[6], p[7]);
+    sceGsSetDefLoadImage(&ppp_tex_load_image_packet, a, p[2], p[3], p[4], p[5], p[6], p[7]);
     func_003058a0(0);
-    sceGsExecLoadImage(&D_01d9e3f0, p + 16);
+    sceGsExecLoadImage(&ppp_tex_load_image_packet, p + 16);
 }
 }  // namespace n001e5220
 
@@ -3318,7 +3318,7 @@ extern const u32 R_0036eef0[11] asm("str_ppp_work_stats_fmt") __attribute__((ali
 namespace n001e6188 {
 extern s32 ppp_perf_counters[8] asm("ppp_perf_counters");
 extern "C" s32 D_00352c40, D_01d9e6c4;
-extern "C" char D_01d9e5b0[], str_ppp_work_stats_fmt[];
+extern "C" char ppp_perf_text_buf[], str_ppp_work_stats_fmt[];
 u64 fptodp(f32) asm("fptodp");
 // float_to_double
 s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z7sprintfjjjj");
@@ -3326,7 +3326,7 @@ s32 wsprintf_002fee78(char*, const char*, ...) asm("_Z7sprintfjjjj");
 /*TARGET 001e6188*/
 char* pppPrintPerformance(void) asm("pppPrintPerformance");
 char* pppPrintPerformance(void) {
-    char* buf = D_01d9e5b0;
+    char* buf = ppp_perf_text_buf;
     s32* s = ppp_perf_counters;
     u64 d = fptodp((f32)D_01d9e6c4 / (f32)D_00352c40 * 100.0f);  // float_to_double
     wsprintf_002fee78(buf, str_ppp_work_stats_fmt, s[4], s[0], s[5], s[1], s[6], s[2], d);
@@ -3495,7 +3495,7 @@ namespace n001e65d0 {
 // 001e65d0
 extern u8 D_00354698[] asm("D_00354698");
 extern u32 D_00354648 asm("D_00354648");
-extern u32 D_003591c8 asm("D_003591c8");
+extern u32 ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 extern u8 D_00354650[] asm("D_00354650");
 void ppp_vcache_init(void*) asm("ppp_vcache_init");
 void ppp_dpd_load_textures(u32) asm("ppp_dpd_load_textures");
@@ -3513,7 +3513,7 @@ void ppp_vram_restore(void)
     ppp_dpd_load_cluts(D_00354648);
     sceGsSyncPath(0, 0);
     FlushCache(0);
-    sceDmaSend(D_003591c8, D_00354650);
+    sceDmaSend(ppp_gif_dma_chan, D_00354650);
 }
 }  // namespace n001e65d0
 
@@ -3607,7 +3607,7 @@ extern s32 D_01d9eaac asm("D_01d9eaac");
 extern PartLast1e66e8 D_00354690 asm("D_00354690");
 extern u8 D_00354698[] asm("D_00354698");
 extern u8 D_00354650[] asm("D_00354650");
-extern s32 D_003591c8 asm("D_003591c8");
+extern s32 ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 extern char str_ryj_assertion_failed[] asm("str_ryj_assertion_failed");
 extern char str_assert_file_line[] asm("str_assert_file_line");
 extern char str_assert_pmng_nonnull[] asm("str_assert_pmng_nonnull");
@@ -3694,7 +3694,7 @@ s32 pppPartDraw(Part1e66e8* p)
             if (p->u.gs & 0xffffffff00000000ULL) {
                 sceGsSyncPath(0, 0);
                 func_003058a0(0);
-                sceDmaSend(D_003591c8, D_00354650);
+                sceDmaSend(ppp_gif_dma_chan, D_00354650);
             }
         } else {
             p->u.h.h156 = 0;
@@ -3933,7 +3933,7 @@ extern "C" u32 D_00352c40, D_00352c44;
 extern "C" u8 D_00352c48[], D_00353e48[], D_00354248[];
 extern Obj6 D_01d9e6b8 asm("D_01d9e6b8");
 extern Obj6* ppp_data_header asm("ppp_data_header");
-extern "C" u32 ppp_stop, D_01d9eaa0;
+extern "C" u32 ppp_stop, ppp_draw_hook_table;
 extern u8 D_01d9ea40[] asm("D_01d9ea40");
 union QU { u128 q; f32 f[4]; };
 extern QU D_01d9ea80 asm("D_01d9ea80");
@@ -3975,7 +3975,7 @@ void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u
     D_01d9e6b8.f20 = D_00353e48;
     D_01d9e6b8.f24 = D_00354248;
     ppp_data_header = &D_01d9e6b8;
-    D_01d9eaa0 = 0;
+    ppp_draw_hook_table = 0;
     sceVu0UnitMatrix(D_01d9ea40);  // vu_store_w_splat
     D_01d9ea80.q = 0;
     D_01d9ea80.f[3] = 1.0f;

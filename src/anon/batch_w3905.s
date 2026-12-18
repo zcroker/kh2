@@ -122,8 +122,8 @@ func_00212338:
 	vitof0.wxyz	vf31,vf31
 	sqc2	vf31,880($25)
 	lw	$20,4($22)
-	lui	$14,%hi(D_00359110)
-	addiu	$14,$14,%lo(D_00359110)
+	lui	$14,%hi(ppp_fog_params)
+	addiu	$14,$14,%lo(ppp_fog_params)
 	sw	$20,916($25)
 	lh	$15,18($16)
 	lw	$13,4($22)

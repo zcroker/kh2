@@ -100,7 +100,7 @@ extern Big1cd D_01d499b0b asm("ys_continue_save_data");
 extern SaveMid D_01d5a97c;
 extern SaveMid D_0034f250m asm("ys_unit_group_table");
 extern SaveMid D_01d5b1a4;
-extern SaveMid D_0034fa78;
+extern SaveMid fieldobj_mark_history;
 void YS__RECOV__Exec(u32);
 void YS__WORLDWORK__Clear(void);  // to_2fd310_block
 void config_apply_vibration_sound(void);
@@ -110,7 +110,7 @@ void YS__FieldInit(void);
 void YS__CONTINUE__Load(void) {
     save_data = D_01d499b0b;
     D_0034f250m = D_01d5a97c;
-    D_0034fa78 = D_01d5b1a4;
+    fieldobj_mark_history = D_01d5b1a4;
     YS__RECOV__Exec(8);
     YS__WORLDWORK__Clear();  // to_2fd310_block
     config_apply_vibration_sound();

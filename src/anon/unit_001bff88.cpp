@@ -31,13 +31,13 @@ namespace n001bff88 {
 struct W212P { u32 a, b; void clr() { this->a = 0; this->b = 0; } };
 extern u32 ys_attack_check_slot_bits[8] asm("ys_attack_check_slot_bits");
 extern u32 D_01d49348 asm("D_01d49348");
-extern u32 D_01d4934c asm("D_01d4934c");
+extern u32 ys_attack_check_combo_group asm("ys_attack_check_combo_group");
 extern W212P ys_attack_check_list asm("ys_attack_check_list");
 // Attack check init: clears the slots and resets the attack id counter and list.
 void YS__ATTACK_CHECK__Init() asm("YS__ATTACK_CHECK__Init");
 void YS__ATTACK_CHECK__Init() {
     for (s32 i = 7; i >= 0; i--) ys_attack_check_slot_bits[7 - i] = 0;
-    D_01d4934c = 256;
+    ys_attack_check_combo_group = 256;
     D_01d49348 = 0;
     ys_attack_check_list.clr();
 }
@@ -88,11 +88,11 @@ void YS__ATTACK_CHECK__FreeAttackId(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 
 // ---- 001c0090 from src/anon/batch_w7.cpp
 namespace n001c0090 {
-extern s32 D_01d4934c asm("D_01d4934c");
+extern s32 ys_attack_check_combo_group asm("ys_attack_check_combo_group");
 s32 new_combo_group(void) asm("_ZN2YS12ATTACK_CHECK13NewComboGroupEv");
 s32 new_combo_group(void) {
-    if (++D_01d4934c > 0x10000000) D_01d4934c = 256;
-    return D_01d4934c;
+    if (++ys_attack_check_combo_group > 0x10000000) ys_attack_check_combo_group = 256;
+    return ys_attack_check_combo_group;
 }
 }  // namespace n001c0090
 

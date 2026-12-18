@@ -1820,7 +1820,7 @@ extern u8* D_0035f288 asm("D_0035f288");
 extern u8* D_0035f28c asm("D_0035f28c");
 extern u8* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern u8* item_pic_draw_image asm("item_pic_draw_image");
-extern s16 D_0035f280 asm("D_0035f280");
+extern s16 help_mess_current_id asm("help_mess_current_id");
 extern s8 D_0035f299 asm("D_0035f299");
 extern s32 D_0035f274 asm("D_0035f274");
 extern s32 D_0035f270 asm("D_0035f270");
@@ -1852,7 +1852,7 @@ void Tz__ItemPicDraw__Init(void)
     c = func_001063c0(416, func_00103570());
     func_002361a0(c);
     item_pic_draw_image = c;
-    D_0035f280 = D_0035f27c = D_0035f278 = D_0035f270 = D_0035f274 = -1;
+    help_mess_current_id = D_0035f27c = D_0035f278 = D_0035f270 = D_0035f274 = -1;
     D_0035f299 = 1;
     D_0035f284 = 0;
     itempicdraw_reset_state();
@@ -1863,7 +1863,7 @@ void Tz__ItemPicDraw__Init(void)
 namespace n002816f0 {
 // ---- 0x2816f0: reset state and release three owned objects ----
 typedef void (*VFn)(void*);
-extern s16 D_0035f280 asm("D_0035f280");
+extern s16 help_mess_current_id asm("help_mess_current_id");
 extern s32 D_0035f274 asm("D_0035f274");
 extern u8 D_0035f299 asm("D_0035f299");
 extern s32 D_0035f270 asm("D_0035f270");
@@ -1882,7 +1882,7 @@ void Tz__ItemPicDraw__Exit(void) {
     D_0035f270 = -1;
     D_0035f278 = -1;
     D_0035f27c = -1;
-    D_0035f280 = -1;
+    help_mess_current_id = -1;
     D_0035f284 = 0;
     D_0035f299 = 1;
     if (D_0035f288) {
@@ -1903,14 +1903,14 @@ void Tz__ItemPicDraw__Exit(void) {
 // 002817b8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002817b8 {
 void itempicdraw_reset_state(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23itempicdraw_reset_statejjjjjjjj");
-extern u8 D_0035f280 asm("D_0035f280");
+extern u8 help_mess_current_id asm("help_mess_current_id");
 extern u8 itempicdraw_load_wait asm("itempicdraw_load_wait");
 extern u8 D_0035f298 asm("D_0035f298");
 // Resets the item picture drawer: no item and no load wait.
 /*TARGET 002817b8*/
 void itempicdraw_reset_state(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23itempicdraw_reset_statejjjjjjjj");
 void itempicdraw_reset_state(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    *(u16*)((u32)&D_0035f280) = (u16)-1;
+    *(u16*)((u32)&help_mess_current_id) = (u16)-1;
     *(u32*)((u32)&itempicdraw_load_wait) = 0u;
     *(u8*)((u32)&D_0035f298) = 0u;
 }
@@ -2042,7 +2042,7 @@ extern u8* D_0035f28c asm("D_0035f28c");
 extern u8* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern s16 D_0035f2a2 asm("D_0035f2a2");
 extern s16 D_0035f2aa asm("D_0035f2aa");
-extern s16 D_0035f280 asm("D_0035f280");
+extern s16 help_mess_current_id asm("help_mess_current_id");
 void func_0028dac8(u8*, s32) asm("func_0028dac8");
 s32 func_00281c30(void) asm("func_00281c30");
 void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
@@ -2053,11 +2053,11 @@ void CmItem_FadeOutHelp(void)
 {
     if (D_0035f299 && !D_0035f274 && dk_obj2d_is_registered(D_0035f28c) && ((DkSprite*)D_0035f28c)->anim != D_0035f2a2) {
         func_0028dac8(D_0035f28c, D_0035f2a2);
-        D_0035f280 = -1;
+        help_mess_current_id = -1;
     }
     if (func_00281c30() && ((DkSprite*)item_pic_draw_sprite)->anim != D_0035f2aa) {
         func_0028dac8(item_pic_draw_sprite, D_0035f2aa);
-        D_0035f280 = -1;
+        help_mess_current_id = -1;
     }
 }
 }  // namespace n00281b30
@@ -2109,7 +2109,7 @@ extern u32 D_0035f274 asm("D_0035f274");
 extern u8 D_0035f299 asm("D_0035f299");
 extern void* D_0035f28c asm("D_0035f28c");
 extern void* item_pic_draw_sprite asm("item_pic_draw_sprite");
-extern s16 D_0035f280 asm("D_0035f280");
+extern s16 help_mess_current_id asm("help_mess_current_id");
 extern u32 itempicdraw_load_wait asm("itempicdraw_load_wait");
 extern u8 D_0035f298 asm("D_0035f298");
 void cmItemLeavePopup(void) asm("_ZN2Tz6CmItem10LeavePopupEv");
@@ -2122,7 +2122,7 @@ void cmItemLeavePopup(void)
         if (dk_obj2d_is_registered(D_0035f28c)) (*(VFn*)(*(u8**)D_0035f28c + 20))(D_0035f28c);
     }
     if (dk_obj2d_is_registered(item_pic_draw_sprite)) (*(VFn*)(*(u8**)item_pic_draw_sprite + 20))(item_pic_draw_sprite);
-    D_0035f280 = -1;
+    help_mess_current_id = -1;
     itempicdraw_load_wait = 0;
     D_0035f298 = 0;
 }

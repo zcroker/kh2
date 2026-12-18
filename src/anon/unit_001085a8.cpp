@@ -625,8 +625,8 @@ struct Rec288 { u32 a; u32 b; u32 c; u8 pad[276]; };
 union P88 { Rec88* p; u32 u; u16 h; };
 union P288 { Rec288* p; u32 u; u16 h; };
 union I32 { s32 v; u32 u; u16 h; };
-extern u32 D_0033cc78[5] asm("D_0033cc78");
-extern u32 D_0033cc90[5] asm("D_0033cc90");
+extern u32 kn_vu1draw_queue_head[5] asm("kn_vu1draw_queue_head");
+extern u32 kn_vu1draw_queue_tail[5] asm("kn_vu1draw_queue_tail");
 extern I32 D_0033cc68 asm("D_0033cc68");
 extern P88 D_0033cc6c asm("D_0033cc6c");
 extern P288 D_0033cc70 asm("D_0033cc70");
@@ -638,7 +638,7 @@ extern u32 D_0033cca4 asm("D_0033cca4");
 void draw_buffers_reset(void) asm("draw_buffers_reset");
 void draw_buffers_reset(void) {
     s32 i;
-    for (i = 0; i < 5; i++) D_0033cc78[i] = D_0033cc90[i] = 0;
+    for (i = 0; i < 5; i++) kn_vu1draw_queue_head[i] = kn_vu1draw_queue_tail[i] = 0;
     for (i = 0; i < D_0033cc68.v; i++) {
         D_0033cc6c.p[i].a = 0;
         D_0033cc6c.p[i].b = D_0033cc60.u;

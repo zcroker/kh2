@@ -158,10 +158,10 @@ void dk__COMMAND_ONE__start(u8* p, u32 x, u32 y, u32 z, u32 w, u32 v, u32 u)
 namespace n0013ab20 {
 struct E784 { u8 d[784]; };
 struct Pool { E784 e[36]; s32 free[36]; s32 n; };
-extern Pool* D_00348058 asm("D_00348058");
+extern Pool* dk_command_one_pool asm("dk_command_one_pool");
 void func_0013ab20(E784* r) asm("func_0013ab20");
 void func_0013ab20(E784* r) {
-    Pool* p = D_00348058;
+    Pool* p = dk_command_one_pool;
     p->free[p->n++] = r - p->e;
 }
 } // n0013ab20
@@ -240,12 +240,12 @@ u32 func_0013ac60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 0013aca0 (from src/anon/batch_w47.cpp)
 namespace n0013aca0 {
 struct Pool13a { u8 pad[28224]; s32 free[36]; s32 n; };
-extern u8* D_00348058 asm("D_00348058");
+extern u8* dk_command_one_pool asm("dk_command_one_pool");
 u8* dk__COMMAND_ONE__start(u8*, u32, u32, u32, u32, u32, u32) asm("dk__COMMAND_ONE__start");
 // Takes a command menu entry from the free pool and starts it.
 u8* command_one_pool_start(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("command_one_pool_start");
 u8* command_one_pool_start(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
-    Pool13a* p = (Pool13a*)D_00348058;
+    Pool13a* p = (Pool13a*)dk_command_one_pool;
     s32 n = p->n - 1;
     p->n = n;
     u8* r = (u8*)p + p->free[n] * 784;
@@ -268,7 +268,7 @@ extern u8 dk_command_one_vtable[] asm("dk_command_one_vtable");
 extern u8 dk_reaction_decide_sprite_vtable[] asm("dk_reaction_decide_sprite_vtable");
 extern void* dk_command_special_image asm("dk_command_special_image");
 extern void* D_00348054 asm("D_00348054");
-extern void* D_00348058 asm("D_00348058");
+extern void* dk_command_one_pool asm("dk_command_one_pool");
 u32 func_001050c8(void) asm("func_001050c8");
 u8* func_001063c0(u32, u32) asm("func_001063c0");
 void func_0031a838(void*) asm("func_0031a838");
@@ -296,7 +296,7 @@ void dk__COMMAND_ONE__init(void) {
     s32* q = (s32*)(m + 0x6e40);
     do { *q++ = i; i++; } while (i < 36);
     ((CmdOnePool*)m)->n = 36;
-    *(u32*)&D_00348058 = (u32)m;
+    *(u32*)&dk_command_one_pool = (u32)m;
     u8* m2 = func_001063c0(0x3384, h);
     p = m2;
     n = 31;
@@ -326,7 +326,7 @@ void dk__COMMAND_ONE__init(void) {
 namespace n0013aed8 {
 typedef void (*VFn)(void*);
 extern void* dk_command_special_image asm("dk_command_special_image");
-extern u8* D_00348058 asm("D_00348058");
+extern u8* dk_command_one_pool asm("dk_command_one_pool");
 extern u8* D_00348054 asm("D_00348054");
 void func_00106420(void*) asm("func_00106420");
 // Frees the command menu display: releases the special command image and destroys the
@@ -338,13 +338,13 @@ void dk__COMMAND_ONE__exit(void)
         (*(VFn*)(*(u8**)dk_command_special_image + 16))(dk_command_special_image);
         dk_command_special_image = 0;
     }
-    u8* p = D_00348058;
+    u8* p = dk_command_one_pool;
     if (p) {
         u8* q = p + 28224;
     l1: if (p == q) goto d1; q -= 784; (*(VFn*)(*(u8**)q + 12))(q); goto l1;
     d1:
         func_00106420(p);
-        D_00348058 = 0;
+        dk_command_one_pool = 0;
     }
     p = D_00348054;
     if (p) {
@@ -2078,7 +2078,7 @@ struct Sys1956 { u8 pad[20]; Heap1956* heap; };
 struct Obj13d820w1956 { u32 vt; u32 f4; u32 f8; u32 f12; u8 pad[16]; u8 sub[1]; };
 extern Sys1956* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
-extern u8 D_003485fc asm("D_003485fc");
+extern u8 dk_gauge_draw_on asm("dk_gauge_draw_on");
 extern Obj13d820w1956* D_003485e8 asm("D_003485e8");
 extern void* D_003485ec asm("D_003485ec");
 extern void* dk_gauge_draw_friend1 asm("dk_gauge_draw_friend1");
@@ -2101,7 +2101,7 @@ void dk_gauge_draw_create_all(void) asm("_Z24dk_gauge_draw_create_allv");
 void dk_gauge_draw_create_all(void) {
     Heap1956* h;
     void* p;
-    D_003485fc = 0;
+    dk_gauge_draw_on = 0;
     h = dk_obj2d_heap->heap;
     Obj13d820w1956* o = (Obj13d820w1956*)h->vt->alloc(h, 448, 0);
     o->f12 = 0;
@@ -2156,12 +2156,12 @@ void dk_gauge_draw_destroy_all(void) {
 namespace n0013dab0 {
 u32 dk__GAUGE_DRAW__on(u32, u32, u32, u32) asm("dk__GAUGE_DRAW__on");
 u32 gauge_draw_on_set_flag(u32 a0, u32 a1, u32 a2, u32 a3) asm("gauge_draw_on_set_flag");
-extern u8 D_003485fc asm("D_003485fc");
+extern u8 dk_gauge_draw_on asm("dk_gauge_draw_on");
 // Turns the HUD gauges on.
 u32 gauge_draw_on_set_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
-    D_003485fc = (u8)r14;
+    dk_gauge_draw_on = (u8)r14;
     return dk__GAUGE_DRAW__on(r4, r5, r6, r7);
 }
 } // n0013dab0
@@ -2170,12 +2170,12 @@ u32 gauge_draw_on_set_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0013dad0 {
 u32 dk__GAUGE_DRAW__off(u32, u32, u32, u32) asm("dk__GAUGE_DRAW__off");
 u32 dk__GAUGE_DRAW__drawEnd(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_DRAW__drawEnd");
-extern u8 D_003485fc asm("D_003485fc");
+extern u8 dk_gauge_draw_on asm("dk_gauge_draw_on");
 // HUD gauge draw end: turns the gauges off and clears their shown flag.
 u32 dk__GAUGE_DRAW__drawEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r2 = dk__GAUGE_DRAW__off(r4, r5, r6, r7);
-    D_003485fc = (u8)0u;
+    dk_gauge_draw_on = (u8)0u;
     return r2;
 }
 } // n0013dad0
@@ -2186,7 +2186,7 @@ namespace n0013daf8 {
 // state (skipped when the gauge draw is disabled).
 void dk__GAUGE_DRAW__on(void) asm("dk__GAUGE_DRAW__on");
 void dk__GAUGE_DRAW__on(void) {
-    if (D_003485fc == 0) {
+    if (dk_gauge_draw_on == 0) {
         return;
     }
 

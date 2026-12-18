@@ -57,14 +57,14 @@ namespace n00109cc0 {
 // 00103b78: moved to src/common/unit_001031b0.cpp
 
 struct Obj109 { u8 pad[16]; u32 f16; };
-extern Obj109* D_0033cc90[] asm("D_0033cc90");
-extern u32 D_0033cc78[] asm("D_0033cc78");
+extern Obj109* kn_vu1draw_queue_tail[] asm("kn_vu1draw_queue_tail");
+extern u32 kn_vu1draw_queue_head[] asm("kn_vu1draw_queue_head");
 // Adds a draw packet to the end of one VU1 draw queue.
 void kn__VU1Draw__linkDrawQueue(s32 i, u32 v) asm("kn__VU1Draw__linkDrawQueue");
 void kn__VU1Draw__linkDrawQueue(s32 i, u32 v) {
-    if (!D_0033cc90[i]) D_0033cc78[i] = v;
-    else D_0033cc90[i]->f16 = v;
-    D_0033cc90[i] = (Obj109*)v;
+    if (!kn_vu1draw_queue_tail[i]) kn_vu1draw_queue_head[i] = v;
+    else kn_vu1draw_queue_tail[i]->f16 = v;
+    kn_vu1draw_queue_tail[i] = (Obj109*)v;
 }
 }  // namespace n00109cc0
 
@@ -419,7 +419,7 @@ void vu1draw_run_list_callbacks(void*) asm("vu1draw_run_list_callbacks");
 void vu1draw_flush_shadow_queue(void) asm("vu1draw_flush_shadow_queue");
 void kn__VU1DrawContext__setSystemDefaultEnv(void*) asm("kn__VU1DrawContext__setSystemDefaultEnv");
 void draw_buffers_reset(void) asm("draw_buffers_reset");
-extern void* D_0033cc78[5] asm("D_0033cc78");
+extern void* kn_vu1draw_queue_head[5] asm("kn_vu1draw_queue_head");
 extern u8 kn_vu1draw_fog_color[3] asm("kn_vu1draw_fog_color");
 extern s32 kn_vu1draw_pass_id asm("kn_vu1draw_pass_id");
 extern u8 kn_vu1draw_context[] asm("kn_vu1draw_context");
@@ -432,34 +432,34 @@ void vu1draw_draw_all_passes(void) {
     kn__VU1DrawContext__setVU1DrawDefaultEnv(kn_vu1draw_context);
     kn__VU1DrawContext__setFogcol(kn_vu1draw_context, (u64)kn_vu1draw_fog_color[0] | ((u64)kn_vu1draw_fog_color[1] << 8) | ((u64)kn_vu1draw_fog_color[2] << 16));
     kn__VU1DrawContext__flush(kn_vu1draw_context);
-    if (D_0033cc78[0]) {
+    if (kn_vu1draw_queue_head[0]) {
         kn_vu1draw_pass_id = 1;
-        vu1draw_draw_model_list(D_0033cc78[0]);
+        vu1draw_draw_model_list(kn_vu1draw_queue_head[0]);
         kn_vu1draw_pass_id = 2;
-        vu1draw_draw_image_list(D_0033cc78[0]);
+        vu1draw_draw_image_list(kn_vu1draw_queue_head[0]);
         register_static_buffer();
         kn__VU1DrawContext__setPacketForce(kn_vu1draw_context, 4, 0, 0, kn__VU1DrawContext__getTest(kn_vu1draw_context), 0, 0, 0);
     }
-    if (D_0033cc78[1]) {
+    if (kn_vu1draw_queue_head[1]) {
         kn_vu1draw_pass_id = 3;
-        vu1draw_draw_model_list(D_0033cc78[1]);
+        vu1draw_draw_model_list(kn_vu1draw_queue_head[1]);
         kn_vu1draw_pass_id = 4;
-        vu1draw_draw_image_list(D_0033cc78[1]);
+        vu1draw_draw_image_list(kn_vu1draw_queue_head[1]);
         register_static_buffer();
         kn__VU1DrawContext__setPacketForce(kn_vu1draw_context, 4, 0, 0, kn__VU1DrawContext__getTest(kn_vu1draw_context), 0, 0, 0);
     }
     kn_vu1draw_pass_id = 5;
-    vu1draw_draw_model_list(D_0033cc78[2]);
+    vu1draw_draw_model_list(kn_vu1draw_queue_head[2]);
     kn_vu1draw_pass_id = 6;
     vu1draw_run_list_callbacks(0);
     kn_vu1draw_pass_id = 7;
-    vu1draw_draw_model_list(D_0033cc78[4]);
+    vu1draw_draw_model_list(kn_vu1draw_queue_head[4]);
     kn_vu1draw_pass_id = 8;
-    vu1draw_draw_image_list(D_0033cc78[2]);
+    vu1draw_draw_image_list(kn_vu1draw_queue_head[2]);
     kn_vu1draw_pass_id = 10;
     vu1draw_flush_shadow_queue();
     kn_vu1draw_pass_id = 11;
-    vu1draw_draw_image_list(D_0033cc78[4]);
+    vu1draw_draw_image_list(kn_vu1draw_queue_head[4]);
     kn__VU1DrawContext__setSystemDefaultEnv(kn_vu1draw_context);
     kn_vu1draw_pass_id = 0;
     draw_buffers_reset();
@@ -497,25 +497,25 @@ void kn__VU1Draw__getFogColor(u8 *outR, u8 *outG, u8 *outB) {  // copy_global_3b
 
 // 0010a828 (from src/anon/batch_w217.cpp)
 namespace n0010a828 {
-extern f32 D_00340eb4 asm("D_00340eb4"); extern f32 D_00340eb8 asm("D_00340eb8"); extern f32 D_00340ebc asm("D_00340ebc"); extern f32 D_00340ec0 asm("D_00340ec0");
+extern f32 kn_vu1draw_fog_near asm("kn_vu1draw_fog_near"); extern f32 kn_vu1draw_fog_far asm("kn_vu1draw_fog_far"); extern f32 kn_vu1draw_fog_scale asm("kn_vu1draw_fog_scale"); extern f32 kn_vu1draw_fog_offset asm("kn_vu1draw_fog_offset");
 // Sets the fog start and end distances and the fog scale used when drawing models.
 void kn__VU1Draw__setFogRange(f32 a, f32 b) asm("kn__VU1Draw__setFogRange");
 void kn__VU1Draw__setFogRange(f32 a, f32 b) {
-    D_00340eb8 = b;
-    D_00340eb4 = a;
+    kn_vu1draw_fog_far = b;
+    kn_vu1draw_fog_near = a;
     f32 d = b - a;
-    D_00340ebc = -255.0f / d;
-    D_00340ec0 = 255.0f * b / d;
+    kn_vu1draw_fog_scale = -255.0f / d;
+    kn_vu1draw_fog_offset = 255.0f * b / d;
 }
 }  // namespace n0010a828
 
 namespace n0010a888 {
-extern f32 D_00340eb4 asm("D_00340eb4");
-extern f32 D_00340eb8 asm("D_00340eb8");
+extern f32 kn_vu1draw_fog_near asm("kn_vu1draw_fog_near");
+extern f32 kn_vu1draw_fog_far asm("kn_vu1draw_fog_far");
 void func_0010a888(f32* a, f32* b) asm("func_0010a888");
 void func_0010a888(f32* a, f32* b) {  // never written before
-    *a = D_00340eb4;
-    *b = D_00340eb8;
+    *a = kn_vu1draw_fog_near;
+    *b = kn_vu1draw_fog_far;
 }
 }  // namespace n0010a888
 
@@ -540,14 +540,14 @@ void func_0010a8c0(f32* a, f32* b) {  // never written before
 
 // 0010a8e0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0010a8e0 {
-extern f32 D_00340ebc asm("D_00340ebc");
-extern f32 D_00340ec0 asm("D_00340ec0");
+extern f32 kn_vu1draw_fog_scale asm("kn_vu1draw_fog_scale");
+extern f32 kn_vu1draw_fog_offset asm("kn_vu1draw_fog_offset");
 extern f32 D_00340ec8[] asm("D_00340ec8");
 // Gets the fog parameters (scale, offset and the two fog limits).
 void kn__VU1Draw__getFogParam(f32* out) asm("kn__VU1Draw__getFogParam");
 void kn__VU1Draw__getFogParam(f32* out) {
-    out[0] = D_00340ebc;
-    out[1] = D_00340ec0;
+    out[0] = kn_vu1draw_fog_scale;
+    out[1] = kn_vu1draw_fog_offset;
     out[2] = D_00340ec8[0];
     out[3] = D_00340ec8[1];
 }

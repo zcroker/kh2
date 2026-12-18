@@ -25,38 +25,38 @@ namespace n0020e960 {
 // Fog table: sixteen separately named floats (fog a/b, max, min, ...). Named fields, not an array: with f32 m[16]
 // the m[0] store counts as overlapping its neighbour m[1] and is scheduled one slot early.
 struct FogTable { f32 f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15; };
-extern FogTable D_00359110 asm("D_00359110");
-extern u8 D_00359150[3] asm("D_00359150");
+extern FogTable ppp_fog_params asm("ppp_fog_params");
+extern u8 ppp_fog_color[3] asm("ppp_fog_color");
 /*TARGET 0020e960*/
 // Resets the fog table and the fog colour (grey 0x80). The colour is one chained assignment at the end
 // (it stores [2] first and [0] last) and f5 is written before f4: both orders show in the retail schedule.
 void u_call0_0020e960(void) asm("_Z16u_call0_0020e960v");
 void u_call0_0020e960(void) {
     f32 z = 0.0f;
-    D_00359110.f0 = z;
-    D_00359110.f1 = z;
-    D_00359110.f2 = 255.0f;
-    D_00359110.f3 = z;
-    D_00359110.f5 = z;
-    D_00359110.f4 = z;
-    D_00359110.f6 = 255.0f;
-    D_00359110.f7 = 255.0f;
-    D_00359110.f8 = 0.79999995f;
-    D_00359110.f9 = -32.0f;
-    D_00359110.f10 = 128.0f;
-    D_00359110.f11 = z;
-    D_00359110.f12 = z;
-    D_00359110.f13 = 128.0f;
-    D_00359110.f14 = 128.0f;
-    D_00359110.f15 = z;
-    D_00359150[0] = D_00359150[1] = D_00359150[2] = 0x80;
+    ppp_fog_params.f0 = z;
+    ppp_fog_params.f1 = z;
+    ppp_fog_params.f2 = 255.0f;
+    ppp_fog_params.f3 = z;
+    ppp_fog_params.f5 = z;
+    ppp_fog_params.f4 = z;
+    ppp_fog_params.f6 = 255.0f;
+    ppp_fog_params.f7 = 255.0f;
+    ppp_fog_params.f8 = 0.79999995f;
+    ppp_fog_params.f9 = -32.0f;
+    ppp_fog_params.f10 = 128.0f;
+    ppp_fog_params.f11 = z;
+    ppp_fog_params.f12 = z;
+    ppp_fog_params.f13 = 128.0f;
+    ppp_fog_params.f14 = 128.0f;
+    ppp_fog_params.f15 = z;
+    ppp_fog_color[0] = ppp_fog_color[1] = ppp_fog_color[2] = 0x80;
 }
 }  // namespace n0020e960
 
 // 0020e9f8 (was src/anon/batch_w211.cpp)
 namespace n0020e9f8 {
 struct W211Q { f32 a; f32 b; };
-extern W211Q D_00359110 asm("D_00359110");
+extern W211Q ppp_fog_params asm("ppp_fog_params");
 // 0x001e1df8: definition moved into src/anon/unit_001e0cb8.cpp
 
 void ppp_fog_set_range(f32 a, f32 b) asm("_Z17ppp_fog_set_rangejjjj");
@@ -65,37 +65,37 @@ void ppp_fog_set_range(f32 a, f32 b) asm("_Z17ppp_fog_set_rangejjjj");
 void ppp_fog_set_range(f32 a, f32 b) {
     f32 x = b * 255.0f;
     b = b - a;
-    D_00359110.a = -255.0f / b;
-    D_00359110.b = x / b;
+    ppp_fog_params.a = -255.0f / b;
+    ppp_fog_params.b = x / b;
 }
 }  // namespace n0020e9f8
 
 // 0020ea48 (was src/anon/batch_w5.cpp)
 namespace n0020ea48 {
-extern u8 D_00359150[3] asm("D_00359150");
+extern u8 ppp_fog_color[3] asm("ppp_fog_color");
 // Sets the particle fog color.
 /*TARGET 0020ea48*/
 void ppp_fog_set_color(u8 a, u8 b, u8 c) asm("ppp_fog_set_color");
 void ppp_fog_set_color(u8 a, u8 b, u8 c) {
-    D_00359150[0] = a;
-    D_00359150[1] = b;
-    D_00359150[2] = c;
+    ppp_fog_color[0] = a;
+    ppp_fog_color[1] = b;
+    ppp_fog_color[2] = c;
 }
 }  // namespace n0020ea48
 
 // 0020ea70 (was src/anon/batch_w8.cpp)
 namespace n0020ea70 {
-// Store two byte arguments as floats into D_00359110 (+8, +12).
+// Store two byte arguments as floats into ppp_fog_params (+8, +12).
 struct S359110 { u32 pad[2]; f32 x; f32 y; };
-extern S359110 D_00359110 asm("D_00359110");
+extern S359110 ppp_fog_params asm("ppp_fog_params");
 // Sets the particle fog clamp values.
 /*TARGET 0020ea70*/
 void ppp_fog_set_clamp(u32 a0, u32 a1, u32, u32) asm("_Z17ppp_fog_set_clampjjjj");
 void ppp_fog_set_clamp(u32 a0, u32 a1, u32, u32) {
     u8 y = a0;
     u8 x = a1;
-    D_00359110.x = x;
-    D_00359110.y = y;
+    ppp_fog_params.x = x;
+    ppp_fog_params.y = y;
 }
 }  // namespace n0020ea70
 

@@ -4,7 +4,7 @@
  *   default colour, gets and sets entries of the map colour table, and returns the fog settings
  *   (current, base and default); a check returns 1 (and marks fog off) when the fog is the neutral
  *   default; a static init resets the three fog settings.
- * Connections: dk::Map's fog (src/harata/libdk/map.cpp). Globals: D_004f3704.
+ * Connections: dk::Map's fog (src/harata/libdk/map.cpp). Globals: dk_map_color_on_color_table.
  */
 // Linked unit (extracted from the matched per-function sources).
 #include "../common/types.h"
@@ -88,10 +88,10 @@ extern "C" void func_0015cbe8(u8 a, u8 b, u8 c, u8 d) {
 // ---- 0x0015cc18 (src/anon/batch_w12.cpp)
 namespace n0015cc18 {
 struct Rgba { u8 r, g, b, a; };
-extern Rgba D_004f3704[] asm("D_004f3704");
+extern Rgba dk_map_color_on_color_table[] asm("dk_map_color_on_color_table");
 void dk__MapColor__setOnColorTable(s32 i, u8 r, u8 g, u8 b, u8 a) asm("dk__MapColor__setOnColorTable");
 void dk__MapColor__setOnColorTable(s32 i, u8 r, u8 g, u8 b, u8 a) {
-    Rgba* c = &D_004f3704[i];
+    Rgba* c = &dk_map_color_on_color_table[i];
     c->r = r; c->g = g; c->b = b; c->a = a;
 }
 }  // namespace n0015cc18

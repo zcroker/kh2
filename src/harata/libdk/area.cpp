@@ -18,7 +18,7 @@
 
 extern "C" {
 extern u8 area_current;     // the current area (AREA; first byte is the world)
-extern u8 D_0032bb10;     // the previous area
+extern u8 area_last_arrived;     // the previous area
 extern u32 D_0034b278;
 void dk__Field2DD__read(void);
 void dk__Field2DD__readCommand(void);
@@ -110,7 +110,7 @@ void Area::start(void) {
     func_0014f208();
     func_0014f118();
     dk__COMMAND_DRAW__resetBGskip();
-    if (func_001051a0(&area_current, &D_0032bb10) == 0 && YS__MISSION__IsActivate2d() != 0) {
+    if (func_001051a0(&area_current, &area_last_arrived) == 0 && YS__MISSION__IsActivate2d() != 0) {
         billboard_draw_place_from_map();
         dk__COMMAND_DRAW__setBGskip();
     }

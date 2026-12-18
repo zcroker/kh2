@@ -38,7 +38,7 @@ struct DEAD_RING {
 };
 
 extern "C" {
-const char* D_00350748 = "00effect.bar";
+const char* ys_effect_bar_file_name = "00effect.bar";
 void func_00170518(const char*, s32, s32);
 s32 func_001708f8(const char*, s32);
 u8* bar_find_nth(s32, s32, s32);
@@ -61,7 +61,7 @@ static DEAD_RING s_dead;
 namespace YS {
 
 void EFFECT::Read(void) {
-    func_00170518(D_00350748, 1000, 0);
+    func_00170518(ys_effect_bar_file_name, 1000, 0);
 }
 
 ryj::PAX* EFFECT::GetSystemPax(void) {
@@ -70,7 +70,7 @@ ryj::PAX* EFFECT::GetSystemPax(void) {
 
 // Loads the shared effect file, starts its PAX effects and clears the dead effect list.
 void EFFECT::Init(void) {
-    s_cache = func_001708f8(D_00350748, -1);
+    s_cache = func_001708f8(ys_effect_bar_file_name, -1);
     ryj__PAX__init(&s_pax, ((EffBarEntry*)bar_find_nth(s_cache, 18, 0))->f_8);
     s_dead.Clear();
 }

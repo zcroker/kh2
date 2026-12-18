@@ -666,14 +666,14 @@ int Tz__CmComm__GetItemIconMsgId(int k) {
 // 00259510 (was src/anon/batch_w41.cpp)
 namespace n00259510 {
 struct W41KV { s16 key, val; };
-extern W41KV D_00372c30[] asm("D_00372c30");
+extern W41KV cm_comm_pad_icon_table[] asm("cm_comm_pad_icon_table");
 // Returns the pad icon number for a key, or 11 when not found.
 /*TARGET 00259510*/
 s32 Tz__CmComm__GetPadIcon(s32 k) asm("Tz__CmComm__GetPadIcon");
 s32 Tz__CmComm__GetPadIcon(s32 k) {
     s32 r = 11;
-    for (s32 i = 0; D_00372c30[i].key != -1; i++) {
-        if (D_00372c30[i].key == k) { r = D_00372c30[i].val; break; }
+    for (s32 i = 0; cm_comm_pad_icon_table[i].key != -1; i++) {
+        if (cm_comm_pad_icon_table[i].key == k) { r = cm_comm_pad_icon_table[i].val; break; }
     }
     return r;
 }

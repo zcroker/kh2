@@ -115,7 +115,7 @@ typedef struct {
 const unsigned char D_00376810[10] = { 0, 0, 0, 3, 0, 1, 0, 0, 2, 0 };
 const unsigned char D_00376820[10] = { 0, 1, 2, 0, 0, 0, 3, 0, 0, 0 };
 const unsigned char D_00376830[10] = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
-extern DmaEnv D_01e2d960;
+extern DmaEnv dma_current_env;
 
 int sceDmaPutEnv(DmaEnv *env)
 {
@@ -147,14 +147,14 @@ int sceDmaPutEnv(DmaEnv *env)
     *(volatile unsigned int *)0x1000e030 = sqwc;
     *(volatile unsigned int *)0x1000e050 = rbor;
     *(volatile unsigned int *)0x1000e040 = rbsr;
-    D_01e2d960 = *env;
+    dma_current_env = *env;
     return 0;
 }
 
 /* 0x2f38c8 (gap) sceDmaGetEnv: the env last set by sceDmaPutEnv */
 DmaEnv *sceDmaGetEnv(DmaEnv *env)
 {
-    *env = D_01e2d960;
+    *env = dma_current_env;
     return env;
 }
 

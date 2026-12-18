@@ -38,7 +38,7 @@ extern u8 D_0035dac4[] asm("D_0035dac4");
 extern u8 D_0035dacc[] asm("D_0035dacc");
 extern u8 D_0035dad0[] asm("D_0035dad0");
 extern u8 sa_musical_success_rest[] asm("sa_musical_success_rest");
-extern u8 D_0035dadc[] asm("D_0035dadc");
+extern u8 musical_combo_pending[] asm("musical_combo_pending");
 extern u8 D_0035dadd[] asm("D_0035dadd");
 extern u8 D_0035dade[] asm("D_0035dade");
 extern u8 D_0035daec[] asm("D_0035daec");
@@ -267,19 +267,19 @@ namespace n00224940 {
 /*TARGET 00224940*/
 void musical_combo_pending_clear(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27musical_combo_pending_clearjjjj");
 void musical_combo_pending_clear(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u8*)((u32)&D_0035dadc) = (u8)0;
+    *(u8*)((u32)&musical_combo_pending) = (u8)0;
 }
 }  // namespace n00224940
 
 // 00224950 (was src/anon/batch_w3.cpp)
 namespace n00224950 {
-extern u8 D_0035dadc asm("D_0035dadc");
-extern u32 D_0035dae0 asm("D_0035dae0");
+extern u8 musical_combo_pending asm("musical_combo_pending");
+extern u32 musical_combo_pending_arg asm("musical_combo_pending_arg");
 /*TARGET 00224950*/
 void musical_combo_pending_set(u32 a) asm("musical_combo_pending_set");
 void musical_combo_pending_set(u32 a) {
-    D_0035dadc = 1;
-    D_0035dae0 = a;
+    musical_combo_pending = 1;
+    musical_combo_pending_arg = a;
 }
 }  // namespace n00224950
 
@@ -292,7 +292,7 @@ u32 musical_combo_pending_is_set(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(*(u8*)((u32)&D_0035dadc));
+    return (u32)(*(u8*)((u32)&musical_combo_pending));
 }
 }  // namespace n00224968
 
@@ -1006,7 +1006,7 @@ u32 func_00170b30_5550(u32) asm("YS__CACHE_BUFF__FixAlloc");
 void func_00225e70(u32*, u32, u32) asm("func_00225e70");
 union UP_00225550 { u32* p; u32 i; };
 extern u32 D_0035db18_5550 asm("sa_event_heap_size");
-extern UP_00225550 D_0035dae4 asm("D_0035dae4");
+extern UP_00225550 sa_event_bgm_heap asm("sa_event_bgm_heap");
 extern u32 D_0035dae8 asm("D_0035dae8");
 // Allocates the 2 MB background music buffer used by events, unless it already exists or
 // memory mode does not allow it.
@@ -1015,14 +1015,14 @@ void sa__EVENT__initBgmMemory() asm("sa__EVENT__initBgmMemory");
 void sa__EVENT__initBgmMemory() {
     if (func_00224e90()) return;
     if (D_0035db18_5550 != 0x400000) return;
-    if (D_0035dae4.p) return;
+    if (sa_event_bgm_heap.p) return;
     u32* o = func_001063c0_5550(12, func_001050c8());
     o[0] = 0;
     o[1] = 0;
     o[2] = 0;
-    D_0035dae4.p = o;
+    sa_event_bgm_heap.p = o;
     D_0035dae8 = func_00170b30_5550(0x200000);
-    func_00225e70(D_0035dae4.p, D_0035dae8, 0x200000);
+    func_00225e70(sa_event_bgm_heap.p, D_0035dae8, 0x200000);
 }
 }  // namespace n00225550
 
@@ -1045,14 +1045,14 @@ void func_002255f0() {
 
 // 00225640 (was src/anon/batch_w35.cpp)
 namespace n00225640 {
-extern u32 D_0035dae4 asm("D_0035dae4");
+extern u32 sa_event_bgm_heap asm("sa_event_bgm_heap");
 u32 func_00227818(u32) asm("func_00227818");
 u32 sa__EVENT_ALLOC__alloc(u32, u32, u32) asm("sa__EVENT_ALLOC__alloc");
 u32 sa__READ_WK__set_buffer(u32, u32, u32) asm("sa__READ_WK__set_buffer");
 /*TARGET 00225640*/
 u32 sa__EVENT__readBgmBuffAlloc(u32 a, u32 b, u32 c) asm("sa__EVENT__readBgmBuffAlloc");
 u32 sa__EVENT__readBgmBuffAlloc(u32 a, u32 b, u32 c) {
-    return sa__READ_WK__set_buffer(sa__EVENT_ALLOC__alloc(D_0035dae4, func_00227818(a), c), b, c);
+    return sa__READ_WK__set_buffer(sa__EVENT_ALLOC__alloc(sa_event_bgm_heap, func_00227818(a), c), b, c);
 }
 }  // namespace n00225640
 
@@ -1060,13 +1060,13 @@ u32 sa__EVENT__readBgmBuffAlloc(u32 a, u32 b, u32 c) {
 namespace n00225690 {
 // 0x001e6648: definition moved into src/anon/unit_001e0cb8.cpp
 
-extern u32 D_0035dae4 asm("D_0035dae4");
+extern u32 sa_event_bgm_heap asm("sa_event_bgm_heap");
 void event_heap_free(u32, u32) asm("event_heap_free");
 void read_wk_clear(void*) asm("read_wk_clear");
 /*TARGET 00225690*/
 void event_bgm_read_wk_free(u8* p) asm("event_bgm_read_wk_free");
 void event_bgm_read_wk_free(u8* p) {
-    event_heap_free(D_0035dae4, ((ReadWk*)p)->id);
+    event_heap_free(sa_event_bgm_heap, ((ReadWk*)p)->id);
     read_wk_clear(p);
 }
 }  // namespace n00225690
@@ -1590,16 +1590,16 @@ void read_wk_loaded_cb(u32 a0, u32 a1, u8* readWk) {
 
 // 00226050 (was src/anon/batch_w11.cpp)
 namespace n00226050 {
-extern u32 D_0035dd08[64] asm("D_0035dd08");
+extern u32 sa_event_jump_list[64] asm("sa_event_jump_list");
 // Adds a value to the first free slot of the 64-entry event jump list.
 /*TARGET 00226050*/
 void event_jump_list_add(u32 v) asm("event_jump_list_add");
 void event_jump_list_add(u32 v) {
     s32 i;
     for (i = 0; i < 64; i++) {
-        if (D_0035dd08[i] == 0) break;
+        if (sa_event_jump_list[i] == 0) break;
     }
-    D_0035dd08[i] = v;
+    sa_event_jump_list[i] = v;
 }
 }  // namespace n00226050
 
@@ -1624,7 +1624,7 @@ struct W1966CmdU {
 };
 extern s32 D_0035daf0 asm("D_0035daf0");
 extern u32 D_0035dd04 asm("D_0035dd04");
-extern W1966Hdr* D_0035dd08[64] asm("D_0035dd08");
+extern W1966Hdr* sa_event_jump_list[64] asm("sa_event_jump_list");
 extern s32 sa_event_frame asm("sa_event_frame");
 extern s32 sa_event_end_frame asm("sa_event_end_frame");
 extern u32 D_0035de60 asm("D_0035de60");
@@ -1645,7 +1645,7 @@ void sa__EVENT__read_ctrl(void) {
     s32 i, n, odd;
     u32 next;
     if (D_0035dd04 >= 64) return;
-    h = D_0035dd08[D_0035dd04];
+    h = sa_event_jump_list[D_0035dd04];
     if (h != 0) {
     if (sa_event_frame < h->start) return;
     if (h->end < sa_event_frame) return;
@@ -1676,7 +1676,7 @@ void sa__EVENT__read_ctrl(void) {
             break;
         }
     }
-    D_0035daf0 = D_0035dd08[D_0035dd04]->end - 1;
+    D_0035daf0 = sa_event_jump_list[D_0035dd04]->end - 1;
     if (D_0035daf0 < 0) D_0035daf0 = sa_event_end_frame;
     next = D_0035dd04 + 1;
     D_0035dd04 = next;
@@ -1814,7 +1814,7 @@ u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) {
     u32 p;
     s32 n;
 
-    t4 = D_0035dd08[D_0035de60];
+    t4 = sa_event_jump_list[D_0035de60];
 
     if (t4 == 0) {
         goto FAIL;
@@ -1828,7 +1828,7 @@ u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) {
 
     *(u32*)a0 = (u32)end;
 
-    p = D_0035dd08[D_0035de60];
+    p = sa_event_jump_list[D_0035de60];
 
     n = ((n00226090::W1966Hdr*)p)->end;
     n = n - 1;
@@ -1846,9 +1846,9 @@ FAIL:
 
 // 00226468: gap (unwritten before)
 namespace n00226468 {
-extern u8 D_0035db00[] asm("D_0035db00");
+extern u8 sa_event_read_heap[] asm("sa_event_read_heap");
 u8* func_00226468(void) asm("func_00226468");
-u8* func_00226468(void) { return D_0035db00; }
+u8* func_00226468(void) { return sa_event_read_heap; }
 }  // namespace n00226468
 
 // 00226478 (was src/anon/batch_wcx2.cpp)
@@ -1913,7 +1913,7 @@ extern PoolA* D_0035dce0 asm("D_0035dce0");
 extern PoolB* sa_event_camera_wk asm("sa_event_camera_wk");
 extern PoolC* D_0035dce8 asm("D_0035dce8");
 extern PoolD* sa_event_spline_wk asm("sa_event_spline_wk");
-extern u8 D_0035db00[] asm("D_0035db00");
+extern u8 sa_event_read_heap[] asm("sa_event_read_heap");
 extern void* sa_event_heap_buf asm("sa_event_heap_buf");
 extern s32 sa_event_heap_size asm("sa_event_heap_size");
 extern PoolF* sa_event_read_wk asm("sa_event_read_wk");
@@ -1941,7 +1941,7 @@ void sa__EVENT__fixAlloc(void) {
         return;
     }
     void* buf = YS__CACHE_BUFF__FixAlloc(sa_event_heap_size);  // alloc_align128
-    EvAllocInitE(D_0035db00, buf, sa_event_heap_size);
+    EvAllocInitE(sa_event_read_heap, buf, sa_event_heap_size);
     sa_event_heap_buf = buf;
     sa_event_effect_wk = new PoolE[96];
     sa_event_read_wk = new PoolF[128];
@@ -2019,7 +2019,7 @@ extern u8 D_0035de15 asm("D_0035de15");
 extern u32 D_0035de80 asm("D_0035de80");
 extern u32 sa_event_mission_effect_pax asm("sa_event_mission_effect_pax");
 extern u32 sa_event_mission_effect asm("sa_event_mission_effect");
-extern u8 D_0035de0c asm("D_0035de0c");
+extern u8 sa_event_end_request asm("sa_event_end_request");
 extern u32 sa_event_state asm("sa_event_state");
 extern u32 sa_event_heap_buf asm("sa_event_heap_buf");
 extern u32 sa_event_heap_size asm("sa_event_heap_size");
@@ -2051,7 +2051,7 @@ void sa__EVENT__BootInit(void)
     D_0035de80 = 0;
     sa_event_mission_effect_pax = 0;
     sa_event_mission_effect = 0;
-    D_0035de0c = 0;
+    sa_event_end_request = 0;
     sa_event_state = 0;
     sa_event_heap_buf = 0;
     sa_event_heap_size = 0;
@@ -2134,7 +2134,7 @@ extern u8 D_0035de14 asm("D_0035de14");
 extern f32 D_0035de48 asm("D_0035de48");
 extern u32 sa_event_mission_effect asm("sa_event_mission_effect");
 extern u8 D_0035de15 asm("D_0035de15");
-extern u8 D_0035de0c asm("D_0035de0c");
+extern u8 sa_event_end_request asm("sa_event_end_request");
 extern u8 D_0035de44 asm("D_0035de44");
 // Starts running event `a` with the given callback and settings (countdown mode, round
 // number, mission effect): ends a running event first, resets state, inits, sets the
@@ -2154,7 +2154,7 @@ s32 sa__EVENT__event_run(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
     D_0035de15 = 0;
     sa_event_mission_effect = 0;
     D_0035de44 = 0;
-    D_0035de0c = 0;
+    sa_event_end_request = 0;
     sa__EVENT__event_init(0);
     sa__EVENT__set_project_name(a);
     sa__EVENT__event_task_create(1);
@@ -2169,7 +2169,7 @@ namespace n00226bd0 {
 
 // ---- 00226bd0
 extern u8 D_0035de55 asm("D_0035de55");
-extern u8 D_0035de0c asm("D_0035de0c");
+extern u8 sa_event_end_request asm("sa_event_end_request");
 void dk__EventCamera__end(u8) asm("dk__EventCamera__end");
 s32 sa__EVENT__isWide(void) asm("sa__EVENT__isWide");
 u32 get_data_359840(void) asm("get_data_359840");
@@ -2199,7 +2199,7 @@ void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) asm("_Z24sa__EVENT__event_e
 /*TARGET 00226bd0*/
 void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) asm("_Z24sa__EVENT__event_end_subjjjj");
 void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) {
-    if (D_0035de55 == 1) dk__EventCamera__end(D_0035de0c);
+    if (D_0035de55 == 1) dk__EventCamera__end(sa_event_end_request);
     if (sa__EVENT__isWide()) {
         dk__Fade__fadeIn(get_data_359840(), 15, 0);
         dk__Fade__fadeIn(get_data_359950(), 15, 0);
@@ -2328,7 +2328,7 @@ void event_end_begin(void)
 namespace n00226e60 {
 s32 func_00197920(void) asm("func_00197920");
 void event_end_begin(void) asm("event_end_begin");
-extern u8 D_0035de0c asm("D_0035de0c");
+extern u8 sa_event_end_request asm("sa_event_end_request");
 /*TARGET 00226e60*/
 // 0x001e2788: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -2337,7 +2337,7 @@ void sa__EVENT__request_end(u8 v) asm("sa__EVENT__request_end");
 
 void sa__EVENT__request_end(u8 v) {
     if (func_00197920()) {
-        D_0035de0c = v;
+        sa_event_end_request = v;
         event_end_begin();
     }
 }
@@ -2455,7 +2455,7 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" u8 D_0035de24, D_0035de25, D_0035de56;
 extern "C" s32 sa_event_end_frame, D_0035dd04;
 extern "C" u32 D_0035de4c, sa_event_light_table, D_0035de2c;
-extern u32 D_0035dd08[64] asm("D_0035dd08");
+extern u32 sa_event_jump_list[64] asm("sa_event_jump_list");
 extern V4 D_0035de70 asm("D_0035de70");
 void sa__EVENT__initWide(void) asm("sa__EVENT__initWide");
 void sa__EVENT__waitSoundOff(void) asm("sa__EVENT__waitSoundOff");
@@ -2479,7 +2479,7 @@ void sa__EVENT__Init(void)
     D_0035de2c = 0;
     D_0035de56 = 0;
     D_0035dd04 = -1;
-    u32* w = D_0035dd08;
+    u32* w = sa_event_jump_list;
     s32 i = 63;
     do {
         *w = 0;
@@ -2514,7 +2514,7 @@ void read_wk_free_all_state2(void) {
 
 // 002270f8: gap (unwritten before)
 namespace n002270f8 {
-extern u32 D_0035db00_w[] asm("D_0035db00");
+extern u32 D_0035db00_w[] asm("sa_event_read_heap");
 u32 func_002270f8(void) asm("func_002270f8");
 u32 func_002270f8(void) { return D_0035db00_w[3]; }
 }  // namespace n002270f8
@@ -2853,7 +2853,7 @@ u32 func_00227870(u32 a0, u32 a1, u32 a2) {
     s1 = a2;
     s2 = a1;
 
-    s0 = sa__EVENT_ALLOC__alloc((u32)&D_0035db00, func_00227818(), s1);
+    s0 = sa__EVENT_ALLOC__alloc((u32)&sa_event_read_heap, func_00227818(), s1);
     memset(s0, 0, 2048);
     return sa__READ_WK__set_buffer(s0, s2, s1);
 }
@@ -2862,7 +2862,7 @@ u32 func_00227870(u32 a0, u32 a1, u32 a2) {
 // 002278e0 (was src/anon/batch_w62.cpp)
 namespace n002278e0 {
 extern s32 sa_event_read_wk asm("sa_event_read_wk");
-extern u8 D_0035db00[] asm("D_0035db00");
+extern u8 sa_event_read_heap[] asm("sa_event_read_heap");
 void event_heap_free(u8*, u32) asm("event_heap_free");
 void read_wk_clear(u8*) asm("read_wk_clear");
 // Frees an event read work entry and its heap memory.
@@ -2870,7 +2870,7 @@ void read_wk_clear(u8*) asm("read_wk_clear");
 void event_read_wk_free(u8* p) asm("event_read_wk_free");
 void event_read_wk_free(u8* p) {
     if (sa_event_read_wk == 0) return;
-    event_heap_free(D_0035db00, ((ReadWk*)p)->id);
+    event_heap_free(sa_event_read_heap, ((ReadWk*)p)->id);
     read_wk_clear(p);
 }
 }  // namespace n002278e0
@@ -3468,16 +3468,16 @@ s32 sa__EVENT__getRestFrame() {
 
 // 00228420 (was src/anon/batch_w10.cpp)
 namespace n00228420 {
-extern struct { u32 a, b, c; } D_0035db00 asm("D_0035db00");
+extern struct { u32 a, b, c; } sa_event_read_heap asm("sa_event_read_heap");
 void sa__EVENT__static_init_and_destroy(u32, u32, u32, u32) asm("_Z34sa__EVENT__static_init_and_destroyjjjj");
 // Static setup for the event code: on start clears the event state records.
 /*TARGET 00228420*/
 void sa__EVENT__static_init_and_destroy(u32 a, u32 b, u32, u32) asm("_Z34sa__EVENT__static_init_and_destroyjjjj");
 void sa__EVENT__static_init_and_destroy(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
-        D_0035db00.a = 0;
-        D_0035db00.b = 0;
-        D_0035db00.c = 0;
+        sa_event_read_heap.a = 0;
+        sa_event_read_heap.b = 0;
+        sa_event_read_heap.c = 0;
     }
 }
 }  // namespace n00228420

@@ -39,7 +39,7 @@ u32 ppp_gif_spr_init(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0020de08 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n0020de08 {
-extern u32 D_003591c8 asm("D_003591c8");
+extern u32 ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 u32 sceDmaGetChan(u32, u32, u32, u32) asm("_Z13sceDmaGetChanjjjj");
 /*TARGET 0020de08*/
 // 0x001d76c8: definition moved into src/anon/unit_001d7458.cpp
@@ -51,7 +51,7 @@ u32 gif_dma_chan_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u;
     r4 = (u32)((s32)0u + (2));
     result = sceDmaGetChan(r4, r5, r6, r7);
-    D_003591c8 = result;
+    ppp_gif_dma_chan = result;
     return result;
 }
 }  // namespace n0020de08
@@ -162,8 +162,8 @@ void func_003058a0(s32) asm("func_003058a0");
 void sceDmaSend(void*, void*) asm("sceDmaSend");
 struct Pkt20 { u128 tag; u8 pad[112]; u64 rgb; u64 reg; };
 extern Pkt20 D_01da8c40 asm("D_01da8c40");
-extern u8 D_00359150[] asm("D_00359150");
-extern void* D_003591c8 asm("D_003591c8");
+extern u8 ppp_fog_color[] asm("ppp_fog_color");
+extern void* ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 // Sends the fog color register to the GS with a one-off DMA packet.
 /*TARGET 0020dff0*/
 void gs_send_fogcol(void*) asm("_Z14gs_send_fogcolPv");
@@ -171,11 +171,11 @@ void gs_send_fogcol(void*)
 {
     u128 save = D_01da8c40.tag;
     D_01da8c40.tag = 0x70000008;
-    D_01da8c40.rgb = D_00359150[0] | ((u64)D_00359150[1] << 8) | ((u64)D_00359150[2] << 16);
+    D_01da8c40.rgb = ppp_fog_color[0] | ((u64)ppp_fog_color[1] << 8) | ((u64)ppp_fog_color[2] << 16);
     D_01da8c40.reg = 61;
     sceGsSyncPath(0, 0);
     func_003058a0(0);
-    sceDmaSend(D_003591c8, &D_01da8c40);
+    sceDmaSend(ppp_gif_dma_chan, &D_01da8c40);
     sceGsSyncPath(0, 0);
     D_01da8c40.tag = save;
 }
@@ -186,7 +186,7 @@ namespace n0020e0a0 {
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void FlushCache(s32) asm("FlushCache");
 void sceDmaSend(s32, void*) asm("sceDmaSend");
-extern s32 D_003591c8 asm("D_003591c8");
+extern s32 ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 extern u64 D_01da8c40[] asm("D_01da8c40");
 // GIF packet: 128-bit tag, GIFtag (NLOOP=1, EOP, NREG=2, REGS=A+D,A+D), two A+D pairs.
 struct Pkt_w1772 { u128 tag; u64 a; u64 b; u64 c[4]; };
@@ -207,7 +207,7 @@ void gs_resend_cached_ad_pairs(void) {
     p[5] = s[7];
     sceGsSyncPath(0, 0);
     FlushCache(0);
-    sceDmaSend(D_003591c8, &k);
+    sceDmaSend(ppp_gif_dma_chan, &k);
     sceGsSyncPath(0, 0);
 }
 }  // namespace n0020e0a0

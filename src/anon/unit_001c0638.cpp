@@ -154,12 +154,12 @@ void bonuslevel_up(u32 id)
 
 // 001c09c0 (from src/anon/auto200_999.cpp)
 namespace n001c09c0 {
-extern u8 D_0032f234 asm("D_0032f234");
+extern u8 ys_bonuslevel_flag_bits asm("ys_bonuslevel_flag_bits");
 // Tests one bonus level flag bit.
 u32 YS__BONUSLEVEL__is_flag_set(u32 a0) asm("_Z27YS__BONUSLEVEL__is_flag_setj");
 u32 YS__BONUSLEVEL__is_flag_set(u32 a0) {
     u32 idx = a0 >> 5;
-    u32 *p = (u32 *)((u8 *)&D_0032f234 + (idx << 2));
+    u32 *p = (u32 *)((u8 *)&ys_bonuslevel_flag_bits + (idx << 2));
     u32 bit = a0 & 31;
     u32 val = *p;
     u32 mask = 1u << bit;

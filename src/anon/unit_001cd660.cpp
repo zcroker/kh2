@@ -481,10 +481,10 @@ extern "C" const char str_tag_sstm[8] = "sstm";
 namespace n001ce1a0 {
 extern u32 ys_pref_table asm("ys_pref_table");
 extern u32 ys_pref_player asm("ys_pref_player");
-extern u32 D_01d5b9d0 asm("D_01d5b9d0");
-extern u32 D_01d5b9d4 asm("D_01d5b9d4");
-extern u32 D_01d5b9d8 asm("D_01d5b9d8");
-extern u32 D_01d5b9dc asm("D_01d5b9dc");
+extern u32 ys_pref_plyr asm("ys_pref_plyr");
+extern u32 ys_pref_fmab asm("ys_pref_fmab");
+extern u32 ys_pref_prty asm("ys_pref_prty");
+extern u32 ys_pref_magi asm("ys_pref_magi");
 extern char str_tag_plyr[] asm("str_tag_plyr");
 extern char str_tag_fmab[] asm("str_tag_fmab");
 extern char str_tag_prty[] asm("str_tag_prty");
@@ -496,10 +496,10 @@ u32 offset_table_get_or_default(u32, u32, u32) asm("offset_table_get_or_default"
 void YS__PREF__Init(u32 a) asm("YS__PREF__Init");
 void YS__PREF__Init(u32 a) {
     ys_pref_table = a;
-    D_01d5b9d0 = YS__PREF__Get(2, str_tag_plyr);
-    D_01d5b9d4 = YS__PREF__Get(2, str_tag_fmab);
-    D_01d5b9d8 = YS__PREF__Get(2, str_tag_prty);
-    D_01d5b9dc = YS__PREF__Get(2, str_tag_magi);
+    ys_pref_plyr = YS__PREF__Get(2, str_tag_plyr);
+    ys_pref_fmab = YS__PREF__Get(2, str_tag_fmab);
+    ys_pref_prty = YS__PREF__Get(2, str_tag_prty);
+    ys_pref_magi = YS__PREF__Get(2, str_tag_magi);
     ys_pref_player = offset_table_get_or_default(YS__PREF__Get(2, str_tag_sstm), 0, 0);
 }
 }  // namespace n001ce1a0
@@ -535,41 +535,41 @@ u32 offset_table_get_or_default(u32 a0, u32 a1, u32 a2, u32) {
 
 // ---- 0x1ce2d8
 namespace n001ce2d8 {
-extern u8 D_01d5b9d0 asm("D_01d5b9d0");
+extern u8 ys_pref_plyr asm("ys_pref_plyr");
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
 u32 YS__PREF__Player(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16YS__PREF__Playerjjjj");
 u32 YS__PREF__Player(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return offset_table_get_or_default(((u32)(*(u32*)&D_01d5b9d0)), a0, 0x00000001u, a3);
+    return offset_table_get_or_default(((u32)(*(u32*)&ys_pref_plyr)), a0, 0x00000001u, a3);
 }
 }  // namespace n001ce2d8
 
 // ---- 0x1ce300
 namespace n001ce300 {
-extern u8 D_01d5b9d4 asm("D_01d5b9d4");
+extern u8 ys_pref_fmab asm("ys_pref_fmab");
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
 u32 to_1ce2a0_index_minus1(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22to_1ce2a0_index_minus1jjjj");
 u32 to_1ce2a0_index_minus1(u32 a0, u32 a1, u32 a2, u32 a3) {                           
-    return offset_table_get_or_default(((u32)(*(u32*)&D_01d5b9d4)), ((u32)(a0) - 1u), 0x00000000u, a3);
+    return offset_table_get_or_default(((u32)(*(u32*)&ys_pref_fmab)), ((u32)(a0) - 1u), 0x00000000u, a3);
 }
 }  // namespace n001ce300
 
 // ---- 0x1ce328
 namespace n001ce328 {
-extern u8 D_01d5b9d8 asm("D_01d5b9d8");
+extern u8 ys_pref_prty asm("ys_pref_prty");
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
 u32 YS__PREF__Party(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15YS__PREF__Partyjjjj");
 u32 YS__PREF__Party(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return offset_table_get_or_default(((u32)(*(u32*)&D_01d5b9d8)), a0, 0x00000001u, a3);
+    return offset_table_get_or_default(((u32)(*(u32*)&ys_pref_prty)), a0, 0x00000001u, a3);
 }
 }  // namespace n001ce328
 
 // ---- 0x1ce350
 namespace n001ce350 {
-extern u8 D_01d5b9dc asm("D_01d5b9dc");
+extern u8 ys_pref_magi asm("ys_pref_magi");
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
 u32 YS__PREF__Magic(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15YS__PREF__Magicjjjj");
 u32 YS__PREF__Magic(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return offset_table_get_or_default(((u32)(*(u32*)&D_01d5b9dc)), a0, 0x00000000u, a3);
+    return offset_table_get_or_default(((u32)(*(u32*)&ys_pref_magi)), a0, 0x00000000u, a3);
 }
 }  // namespace n001ce350
 

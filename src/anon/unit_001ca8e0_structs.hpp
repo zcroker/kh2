@@ -39,7 +39,7 @@ struct YsPrizePo {
 };
 U1CA8E0_CHECK(YsPrizePo, pool, 0x9f4);
 
-// 16-byte entries of the table at D_0036e180.
+// 16-byte entries of the table at ys_prize_po_table.
 struct YsPoTableEntry {
     u32 field_0;          // 0x0
     f32 field_4;          // 0x4

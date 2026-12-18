@@ -220,11 +220,11 @@ void YS__SAVEPOINT__recover(Self* self) {
 // ---- 00196170 from src/anon/batch_w4.cpp
 namespace n00196170 {
 u32 YS__DATABUFF__Read(u32) asm("YS__DATABUFF__Read");
-extern u32 D_00350330 asm("D_00350330");
-extern u32 D_01c61b00 asm("D_01c61b00");
+extern u32 ys_vmcommon_file_name asm("ys_vmcommon_file_name");
+extern u32 ys_vmcommon_data asm("ys_vmcommon_data");
 void YS__VMCOMMON__Init(void) asm("YS__VMCOMMON__Init");
 void YS__VMCOMMON__Init(void) {
-    D_01c61b00 = YS__DATABUFF__Read(D_00350330);
+    ys_vmcommon_data = YS__DATABUFF__Read(ys_vmcommon_file_name);
 }
 }  // namespace n00196170
 
@@ -238,12 +238,12 @@ void YS__VM__dtor(void*) asm("YS__VM__dtor");
 void func_0016c7d8(void*) asm("func_0016c7d8");
 void func_0016c770(void) asm("func_0016c770");
 extern u32 D_0032b91c asm("D_0032b91c");
-extern u32 D_01c61b00 asm("D_01c61b00");
+extern u32 ys_vmcommon_data asm("ys_vmcommon_data");
 // Runs the new game common script once, then frees its VM.
 void YS__VMCOMMON__NewGame(void) asm("YS__VMCOMMON__NewGame");
 void YS__VMCOMMON__NewGame(void) {
     YS__VM__Init(D_0032b91c);
-    void* h = func_0016d080(D_01c61b00, 0);
+    void* h = func_0016d080(ys_vmcommon_data, 0);
     func_0016cbc8(h, 7, 0, 0);
     YS__VM__exec(h, 0);
     if (h) {
@@ -256,7 +256,7 @@ void YS__VMCOMMON__NewGame(void) {
 
 // ---- 00196210 gap
 namespace n00196210 {
-extern u32 D_01c61b00 asm("D_01c61b00");
+extern u32 ys_vmcommon_data asm("ys_vmcommon_data");
 u8* func_0016d080(u32, s32) asm("func_0016d080");
 void func_0016cbc8(u8*, s32, void*, s32) asm("func_0016cbc8");
 void YS__VM__exec(u8*, s32) asm("YS__VM__exec");
@@ -266,7 +266,7 @@ void func_0016c7d8(u8*) asm("func_0016c7d8");
 void func_00196210(u32 a) asm("func_00196210");
 void func_00196210(u32 a) {
     u32 arg[4];
-    u8* vm = func_0016d080(D_01c61b00, 0);
+    u8* vm = func_0016d080(ys_vmcommon_data, 0);
     arg[0] = a;
     func_0016cbc8(vm, 8, arg, 1);
     YS__VM__exec(vm, 0);
@@ -284,11 +284,11 @@ void func_0016cbc8(u8*, s32, u32*, s32) asm("func_0016cbc8");
 void YS__VM__exec(u8*, s32) asm("YS__VM__exec");
 void YS__VM__dtor(u8*) asm("YS__VM__dtor");
 void func_0016c7d8(u8*) asm("func_0016c7d8");
-extern u32 D_01c61b00 asm("D_01c61b00");
+extern u32 ys_vmcommon_data asm("ys_vmcommon_data");
 // Runs common script function 12 with an argument once, then frees the script.
 void vmcommon_exec_script(u32 a) asm("vmcommon_exec_script");
 void vmcommon_exec_script(u32 a) {
-    u8* v = func_0016d080(D_01c61b00, 0);
+    u8* v = func_0016d080(ys_vmcommon_data, 0);
     u32 t = a;
     func_0016cbc8(v, 12, &t, 1);
     YS__VM__exec(v, 0);
@@ -302,18 +302,18 @@ void vmcommon_exec_script(u32 a) {
 // ---- 00196300 from src/anon/batch_w5.cpp
 namespace n00196300 {
 u32 YS__DATABUFF__Read(u32) asm("YS__DATABUFF__Read");
-extern u32 D_00350334 asm("D_00350334");
-extern u32 D_01c61b04 asm("D_01c61b04");
+extern u32 ys_worldpoint_file_name asm("ys_worldpoint_file_name");
+extern u32 ys_worldpoint_data asm("ys_worldpoint_data");
 void YS__WORLDPOINT__SysInit(void) asm("YS__WORLDPOINT__SysInit");
 void YS__WORLDPOINT__SysInit(void) {
-    D_01c61b04 = YS__DATABUFF__Read(D_00350334);
+    ys_worldpoint_data = YS__DATABUFF__Read(ys_worldpoint_file_name);
 }
 }  // namespace n00196300
 
 // ---- 00196328 from src/anon/batch_w1760_nsa.cpp
 namespace n00196328 {
 inline void* operator new(unsigned int, void* p) { return p; }
-extern u8* D_01c61b04 asm("D_01c61b04");
+extern u8* ys_worldpoint_data asm("ys_worldpoint_data");
 struct W1760Q6 {
     u16 x, y, z;
     W1760Q6(int v) : x(v), y(v), z(v) {}
@@ -327,22 +327,22 @@ struct W1760C3 {
 W1760C3* YS__WORLDPOINT__GetArea(W1760C3* p, s32 i) asm("YS__WORLDPOINT__GetArea");
 W1760C3* YS__WORLDPOINT__GetArea(W1760C3* p, s32 i) {
     new (p) W1760C3(0xffff);
-    p->r = D_01c61b04[i * 4 + 0];
-    p->g = D_01c61b04[i * 4 + 1];
-    p->b = D_01c61b04[i * 4 + 2];
+    p->r = ys_worldpoint_data[i * 4 + 0];
+    p->g = ys_worldpoint_data[i * 4 + 1];
+    p->b = ys_worldpoint_data[i * 4 + 2];
     return p;
 }
 }  // namespace n00196328
 
 // ---- 00196388 from src/anon/tiny_auto80_queue.cpp
 namespace n00196388 {
-extern u32 D_01c61b04 asm("D_01c61b04");
+extern u32 ys_worldpoint_data asm("ys_worldpoint_data");
 // Returns the world point index (0-53) for world `a0` and area `a1`, or -1 if none
 // matches.
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1) asm("_Z25YS__WORLDPOINT__AreaToNumjj");
 u32 YS__WORLDPOINT__AreaToNum(u32 a0, u32 a1) {
     u32 result = 0u;
-    u32 t6 = D_01c61b04;
+    u32 t6 = ys_worldpoint_data;
 L0:
     u32 t7v = *(u8*)((u32)t6 + (s32)(0));
     if (t7v == a0) {

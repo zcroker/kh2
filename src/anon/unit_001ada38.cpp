@@ -866,41 +866,41 @@ u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001aeb80 {
 u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
 BarEntry* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
-extern u32 D_00350de8 asm("D_00350de8");
-extern u32 D_01c94040[] asm("D_01c94040");
+extern u32 ys_soundinfo_file_name asm("ys_soundinfo_file_name");
+extern u32 ys_localset_tables[] asm("ys_localset_tables");
 // Loads the local set table and stores its 19 entries.
 void YS__LOCALSET__SysInit(void) asm("YS__LOCALSET__SysInit");
 void YS__LOCALSET__SysInit(void) {
-    u32 v = YS__DATABUFF__ReadBar(D_00350de8);
+    u32 v = YS__DATABUFF__ReadBar(ys_soundinfo_file_name);
     for (s32 i = 0; i < 19; i++) {
-        D_01c94040[i] = bar_find_nth(v, 2, i)->data;
+        ys_localset_tables[i] = bar_find_nth(v, 2, i)->data;
     }
 }
 }  // namespace n001aeb80
 
 // ---- 001aebf0 from src/anon/batch_w30.cpp
 namespace n001aebf0 {
-extern s32* D_01c94040[] asm("D_01c94040");
-extern void* D_01c9408c asm("D_01c9408c");
+extern s32* ys_localset_tables[] asm("ys_localset_tables");
+extern void* ys_localset_current asm("ys_localset_current");
 // Selects a local set entry, or none if the index is too large.
 void YS__LOCALSET__select(u8* a) asm("YS__LOCALSET__select");
 void YS__LOCALSET__select(u8* a) {
-    s32* t = D_01c94040[a[0]];
-    if (a[1] >= *t) D_01c9408c = 0;
-    else D_01c9408c = (u8*)t + a[1] * 24 + 4;
+    s32* t = ys_localset_tables[a[0]];
+    if (a[1] >= *t) ys_localset_current = 0;
+    else ys_localset_current = (u8*)t + a[1] * 24 + 4;
 }
 }  // namespace n001aebf0
 
 // ---- 001aec40 from src/anon/tiny.cpp
 namespace n001aec40 {
-extern u32 D_01c9408c asm("D_01c9408c");
+extern u32 ys_localset_current asm("ys_localset_current");
 u32 get_global_1c9408c(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18get_global_1c9408cjjjj");
 u32 get_global_1c9408c(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(D_01c9408c);
+    return (u32)(ys_localset_current);
 }
 }  // namespace n001aec40
 
@@ -1551,12 +1551,12 @@ u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001afa50 from src/anon/batch_w19.cpp
 namespace n001afa50 {
 struct Trio { s32 a, b, c; };
-extern Trio D_01c94090[3] asm("D_01c94090");
+extern Trio ys_voice_bank_slots[3] asm("ys_voice_bank_slots");
 // Clears the 3 voice table slots.
 void sys_table_vtbl_reset_slots(u32, u32, u32, u32) asm("_Z26sys_table_vtbl_reset_slotsjjjj");
 void sys_table_vtbl_reset_slots(u32, u32, u32, u32) {
     Trio* p;
-    for (p = D_01c94090; (s32)p < (s32)(D_01c94090 + 3); p++) {
+    for (p = ys_voice_bank_slots; (s32)p < (s32)(ys_voice_bank_slots + 3); p++) {
         p->a = 0;
         p->b = -1;
         p->c = -1;
@@ -1644,7 +1644,7 @@ namespace n001afc00 {
 struct VT { u8 pad[76]; u16 id; };
 struct VO { u8 pad[48]; u16 sub; };
 struct Slot { u32 flags; u32 id; u32 sub; };
-extern Slot D_01c94090[3] asm("D_01c94090");
+extern Slot ys_voice_bank_slots[3] asm("ys_voice_bank_slots");
 extern char* region_data_language asm("region_data_language");
 extern char str_voice_folder_us[] asm("str_voice_folder_us");
 extern char str_voice_battle_vsb_fmt[] asm("str_voice_battle_vsb_fmt");
@@ -1675,18 +1675,18 @@ void YS__VOICE__ReadEntryId(u32 a, void* b)
     u32 sub = YS__AREAINFO__Get(-1, -1)->sub;
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (same(&D_01c94090[i], id, sub)) {
-            D_01c94090[i].flags |= 1;
+        if (same(&ys_voice_bank_slots[i], id, sub)) {
+            ys_voice_bank_slots[i].flags |= 1;
             return;
         }
     }
     for (i = 0; i < 3; i++) {
-        if ((D_01c94090[i].flags & 1) == 0) break;
+        if ((ys_voice_bank_slots[i].flags & 1) == 0) break;
     }
     char* lang = region_data_language;
-    D_01c94090[i].flags |= 1;
-    D_01c94090[i].id = id;
-    D_01c94090[i].sub = sub;
+    ys_voice_bank_slots[i].flags |= 1;
+    ys_voice_bank_slots[i].id = id;
+    ys_voice_bank_slots[i].sub = sub;
     if (func_00105c30() == 8) lang = str_voice_folder_us;
     sprintf(buf, str_voice_battle_vsb_fmt, lang, func_00105ee8(area_current), sub, D_00350e00[id]);
     YS__FILE__ReadBack(buf, b, func_001afdd0, i);
@@ -1720,13 +1720,13 @@ void voice_wait_clear_pending(void) {
 // ---- 001afe30 from src/anon/batch_w11.cpp
 namespace n001afe30 {
 struct E1af { u32 a; s32 key; u32 c; };
-extern E1af D_01c94090[3] asm("D_01c94090");
+extern E1af ys_voice_bank_slots[3] asm("ys_voice_bank_slots");
 // Returns which of the 3 voice banks holds the given voice key, or -1.
 s32 YS__VOICE__GetBank(s32 key) asm("YS__VOICE__GetBank");
 s32 YS__VOICE__GetBank(s32 key) {
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (D_01c94090[i].key == key) return i;
+        if (ys_voice_bank_slots[i].key == key) return i;
     }
     return -1;
 }

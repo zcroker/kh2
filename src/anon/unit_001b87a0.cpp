@@ -538,7 +538,7 @@ namespace n001b9230 {
 // action system and object collision.
 void func_001b9230() asm("_Z13func_001b9230v");
 void func_001b9230() {
-    D_01d48db8 = 0;
+    ys_control_off_bits = 0;
     D_00351210 = 0;
 
     u32 v0 = func_00102c18(1, 20000, (u32)&D_001b92d0);
@@ -1054,26 +1054,26 @@ u8* ct_001b9bc8(u8* p) {
 
 // 001b9c28 (was src/anon/batch_w7.cpp)
 namespace n001b9c28 {
-extern u32 D_01d48db8[] asm("D_01d48db8");
+extern u32 ys_control_off_bits[] asm("ys_control_off_bits");
 // 0x001b90c8: definition moved into src/anon/unit_001b87a0.cpp
 
 // Sets control-off bit i in the global bitset.
 void control_off(s32 i) asm("_ZN2YS3OBJ10ControlOffEi");
 void control_off(s32 i) asm("_ZN2YS3OBJ10ControlOffEi");
 void control_off(s32 i) {
-    D_01d48db8[(u32)i >> 5] |= 1 << (i & 31);
+    ys_control_off_bits[(u32)i >> 5] |= 1 << (i & 31);
 }
 }  // namespace n001b9c28
 
 // 001b9c58 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001b9c58 {
 void func_001b9c58(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001b9c58jjjjjjjj");
-extern u8 D_01d48db8 asm("D_01d48db8");
+extern u8 ys_control_off_bits asm("ys_control_off_bits");
 // Clears bit `a0` in the world flag bit table.
 void func_001b9c58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b9c58jjjjjjjj");
 void func_001b9c58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;
-    u32 base = (u32)&D_01d48db8;
+    u32 base = (u32)&ys_control_off_bits;
     idx <<= 2;
     idx += base;
     a0 &= 31;
@@ -1092,13 +1092,13 @@ namespace n001b9c90 {
 // ---- 001b9c90
 u32 func_0016a040(U1b87a0Obj*) asm("func_0016a040");
 s32 func_00105300(void) asm("func_00105300");
-extern u32 D_01d48db8[] asm("D_01d48db8");
+extern u32 ys_control_off_bits[] asm("ys_control_off_bits");
 // Returns whether an object may be controlled now (not locked by flags or the script).
 s32 YS__OBJ___OVR_is_control(U1b87a0Obj* p) asm("YS__OBJ___OVR_is_control");
 s32 YS__OBJ___OVR_is_control(U1b87a0Obj* p) {
     s32 r = 0;
     u32 id = func_0016a040(p);
-    if (!(D_01d48db8[id >> 5] & (1 << (id & 31))) && !(p->flags_10c & 0x200000) && !func_00105300()) {
+    if (!(ys_control_off_bits[id >> 5] & (1 << (id & 31))) && !(p->flags_10c & 0x200000) && !func_00105300()) {
         if (func_0016a040(p) || (p->flags_7f8 & 0x80)) r = 1;
     }
     return r;
@@ -1256,5 +1256,5 @@ struct CtrlBits {
 static ObjList s_list0 asm("ys_obj_list");
 static ObjList s_list1 asm("D_01d48da8");
 static ObjList s_list2 asm("ys_obj_exec_list");
-static CtrlBits s_ctrl asm("D_01d48db8");
+static CtrlBits s_ctrl asm("ys_control_off_bits");
 }  // namespace nstatics

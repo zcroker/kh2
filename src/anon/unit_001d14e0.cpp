@@ -33,7 +33,7 @@
 // ---- 001d14e0 from src/anon/batch_w25.cpp
 namespace n001d14e0 {
 extern u8 ys_lmplayer_vtable asm("ys_lmplayer_vtable");
-extern u8 D_0036e3a8 asm("D_0036e3a8");
+extern u8 ys_lmplayer_minigame_commands asm("ys_lmplayer_minigame_commands");
 void YS__PLAYER__ctor_b(u8*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(u32, void*, u32) asm("YS__FIELD_COMMAND__set_minigame");
 // LM player base constructor (mermaid Sora in Atlantica, world code "lm"): builds a player of kind 8, sets flag 0x4000000
@@ -43,7 +43,7 @@ void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
     *(void**)o = &ys_lmplayer_vtable;
     ((LmPlayer*)o)->flags_588 |= 0x4000000;
-    YS__FIELD_COMMAND__set_minigame((u32)((LmPlayer*)o)->command, &D_0036e3a8, 2);
+    YS__FIELD_COMMAND__set_minigame((u32)((LmPlayer*)o)->command, &ys_lmplayer_minigame_commands, 2);
 }
 }  // namespace n001d14e0
 
@@ -53,14 +53,14 @@ inline void* operator new(unsigned int, void* p) { return p; }
 void YS__PLAYER__ctor_b(void*, void*, s32, void*, void*) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(void*, void*, s32) asm("YS__FIELD_COMMAND__set_minigame");
 extern u8 ys_lmplayer_vtable[] asm("ys_lmplayer_vtable");
-extern u8 D_0036e3a8[] asm("D_0036e3a8");
+extern u8 ys_lmplayer_minigame_commands[] asm("ys_lmplayer_minigame_commands");
 // Atlantica player constructor: builds the player, sets its vtable and flags.
 void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) asm("YS__LMPLAYER__LMPLAYER");
 void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
     *(u8**)o = ys_lmplayer_vtable;
     ((LmPlayer*)o)->flags_588 |= 0x4000000;
-    YS__FIELD_COMMAND__set_minigame(((LmPlayer*)o)->command, D_0036e3a8, 2);
+    YS__FIELD_COMMAND__set_minigame(((LmPlayer*)o)->command, ys_lmplayer_minigame_commands, 2);
 }
 }  // namespace n001d1540
 
@@ -98,7 +98,7 @@ s32 func_001d15d0(u8* p, Msg* m) {
 }  // namespace g001d15d0
 
 // (id, count) pairs read by 0x1d14e0 and 0x1d1540
-extern "C++" const u16 R_0036e3a8[4] asm("D_0036e3a8") __attribute__((aligned(8))) = { 0x1a6, 1, 0x1a5, 4 };
+extern "C++" const u16 R_0036e3a8[4] asm("ys_lmplayer_minigame_commands") __attribute__((aligned(8))) = { 0x1a6, 1, 0x1a5, 4 };
 
 // ---- 001d1678 from src/anon/batch_w2.cpp
 namespace n001d1678 {

@@ -79,49 +79,49 @@ s32 global_pair_diff(void) {
 // ---- 001c4188 from src/anon/batch_w1765.cpp
 namespace n001c4188 {
 struct W1765Ent { s32 a, b; f32 f; };
-extern s32 D_00351600 asm("D_00351600");
-extern W1765Ent D_01d49658[] asm("D_01d49658");
+extern s32 ys_deadrequest_count asm("ys_deadrequest_count");
+extern W1765Ent ys_deadrequest_list[] asm("ys_deadrequest_list");
 void crowd_ex660_list_insert(void*, s32) asm("crowd_ex660_list_insert");
 // Adds a crowd member to the death request list before the first entry with a smaller value; when
 // there is none, it is only added if the list is empty.
 void YS__DEADREQUEST__Add(void* p, f32 x) asm("YS__DEADREQUEST__Add");
 void YS__DEADREQUEST__Add(void* p, f32 x) {
     s32 i;
-    for (i = 0; i < D_00351600; i++) {
-        if (D_01d49658[i].f < x) { crowd_ex660_list_insert(p, i); return; }
+    for (i = 0; i < ys_deadrequest_count; i++) {
+        if (ys_deadrequest_list[i].f < x) { crowd_ex660_list_insert(p, i); return; }
     }
-    if (D_00351600 == 0) crowd_ex660_list_insert(p, 0);
+    if (ys_deadrequest_count == 0) crowd_ex660_list_insert(p, 0);
 }
 }  // namespace n001c4188
 
 // ---- 001c4200 from src/anon/batch_w2369_nsa.cpp
 namespace n001c4200 {
 struct ListEnt12 { u32 a; u32 b; f32 c; };
-extern ListEnt12 D_01d49658[30] asm("D_01d49658");
-extern s32 D_00351600 asm("D_00351600");
+extern ListEnt12 ys_deadrequest_list[30] asm("ys_deadrequest_list");
+extern s32 ys_deadrequest_count asm("ys_deadrequest_count");
 // Crowd list: inserts an entry at `idx`, keeping at most 30.
 void crowd_ex660_list_insert(u32 a, s32 idx, f32 f) asm("crowd_ex660_list_insert");
 void crowd_ex660_list_insert(u32 a, s32 idx, f32 f) {
-    for (s32 i = D_00351600 - 2; i >= idx; i--) D_01d49658[i + 1] = D_01d49658[i];
-    ListEnt12* e = &D_01d49658[idx];
+    for (s32 i = ys_deadrequest_count - 2; i >= idx; i--) ys_deadrequest_list[i + 1] = ys_deadrequest_list[i];
+    ListEnt12* e = &ys_deadrequest_list[idx];
     e->a = a;
-    (&D_01d49658[0].b)[idx * 3] = 0;
+    (&ys_deadrequest_list[0].b)[idx * 3] = 0;
     e->c = f;
-    s32 n = D_00351600 + 1;
-    D_00351600 = (n < 31) ? n : 30;
+    s32 n = ys_deadrequest_count + 1;
+    ys_deadrequest_count = (n < 31) ? n : 30;
 }
 }  // namespace n001c4200
 
 // ---- 001c42a0 from src/anon/tiny_auto80_solver.cpp
 namespace n001c42a0 {
-extern u32 D_00351600 asm("D_00351600");
-extern u8 D_01d49658 asm("D_01d49658");
+extern u32 ys_deadrequest_count asm("ys_deadrequest_count");
+extern u8 ys_deadrequest_list asm("ys_deadrequest_list");
 // Clears the death request list.
 void YS__DEADREQUEST__Clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YS__DEADREQUEST__Clearjjjjjjjj");
 void YS__DEADREQUEST__Clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_01d49658;
-    D_00351600 = 0u;    *(u32*)((u32)r15 + (s32)(8)) = 0u;
+    r15 = (u32)&ys_deadrequest_list;
+    ys_deadrequest_count = 0u;    *(u32*)((u32)r15 + (s32)(8)) = 0u;
     *(u32*)((u32)r15 + (s32)(4)) = 0u;
 }
 }  // namespace n001c42a0
@@ -136,9 +136,9 @@ struct Q1882V4 {
 } __attribute__((aligned(16)));
 struct Q1882Obj { Q1882V4 pos; u8 pad[48]; Q1882V4 vel; u8 b80; u8 pad2[3]; void* fn; };
 struct Q1882Ent { Q1882Obj* p; u32 flags; u32 pad; };
-extern s32 D_00351600 asm("D_00351600");
+extern s32 ys_deadrequest_count asm("ys_deadrequest_count");
 extern Q1882V4 D_00352a60 asm("D_00352a60");
-extern Q1882Ent D_01d49658[] asm("D_01d49658");
+extern Q1882Ent ys_deadrequest_list[] asm("ys_deadrequest_list");
 s32 global_pair_diff(void) asm("global_pair_diff");
 void func_001c4ff0(void) asm("func_001c4ff0");
 // Takes the first death request not yet handled, marks it, sets the object's launch velocity (zero
@@ -146,8 +146,8 @@ void func_001c4ff0(void) asm("func_001c4ff0");
 void YS__DEADREQUEST__process_next(void) asm("YS__DEADREQUEST__process_next");
 void YS__DEADREQUEST__process_next(void) {
     s32 i;
-    u32* fb = &D_01d49658[0].flags;
-    for (i = 0; i < D_00351600; i++) {
+    u32* fb = &ys_deadrequest_list[0].flags;
+    for (i = 0; i < ys_deadrequest_count; i++) {
         f32 k = 20.0f;
         u32* fp = fb + i * 3;
         u32 f = *fp;

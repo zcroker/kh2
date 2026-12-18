@@ -160,7 +160,7 @@ u32 func_001780d8(u32 player) {
 
 // 00178100 (src/anon/batch_w66.cpp)
 namespace q3 {
-extern s32 D_0034ece8 asm("D_0034ece8");
+extern s32 ys_player_camera_type asm("ys_player_camera_type");
 u32 YS__AREAINFO__IsIndoor(void) asm("YS__AREAINFO__IsIndoor");
 void func_00140d38(u32, s32) asm("func_00140d38");
 void func_001586b8(void) asm("func_001586b8");
@@ -168,7 +168,7 @@ void dk__LightCycleCamera__start(void) asm("dk__LightCycleCamera__start");
 
 // Starts the player camera kind used in the current world (normal, Light Cycle, others).
 void YS__PLAYER__start_player_camera(u32 a) {
-    switch (D_0034ece8) {
+    switch (ys_player_camera_type) {
     case 0: func_00140d38(a, YS__AREAINFO__IsIndoor() != 0); break;
     case 1: func_00140d38(a, 0); dk__LightCycleCamera__start(); break;
     case 2: func_00140d38(a, 2); break;
@@ -218,14 +218,14 @@ void YS__PLAYER__detach(u8* p) {
 namespace q6 {
 struct S10 { u8 a; u8 b; s16 c[4]; };
 extern S10 area_current asm("area_current");
-extern S10 D_0032bb10 asm("D_0032bb10");
+extern S10 area_last_arrived asm("area_last_arrived");
 void set_bit_in_table(s32, s32) asm("set_bit_in_table");
 void YS__CA_SHIP__ArriveArea(S10*) asm("YS__CA_SHIP__ArriveArea");
 
 // Marks the current area as visited, remembers it and tells the Gummi Ship code.
 void player_arrive_area(void) {
     set_bit_in_table(area_current.a, area_current.b);
-    D_0032bb10 = area_current;
+    area_last_arrived = area_current;
     YS__CA_SHIP__ArriveArea(&area_current);
 }
 }  // namespace q6
@@ -2301,7 +2301,7 @@ u32 YS__PLAYER__IsMotionCapture(void) {
 
 // 0017a718 (src/anon/batch_w54.cpp)
 namespace q62 {
-extern void (*D_0032ba34)(void);
+extern void (*menu_pause_exit_callback)(void);
 typedef s32 (*VFn124)(void*, s32, s32, s32, s32, s32, u8, s32);
 s32 YS__ITEM__GetNum(u32, s32) asm("YS__ITEM__GetNum");
 void func_00194070(void*, u8) asm("func_00194070");

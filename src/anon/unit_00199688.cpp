@@ -168,12 +168,12 @@ void func_00199938(u32 ugDefEntry, u32 a1) {
 
 // 00199970 (from src/anon/tiny_auto80_solver.cpp)
 namespace n00199970 {
-extern u8 D_01c62198 asm("D_01c62198");
+extern u8 ys_unit_group_pool asm("ys_unit_group_pool");
 // Takes the next unit group record from the pool.
 u32 YS__UNIT_GROUP__operator_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__UNIT_GROUP__operator_new");
 u32 YS__UNIT_GROUP__operator_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = SR_00350440;
-    u32 ret = (u32)&D_01c62198 + idx * 56;
+    u32 ret = (u32)&ys_unit_group_pool + idx * 56;
     SR_00350440 = idx + 1;
     return ret;
 }
@@ -889,7 +889,7 @@ void unit_group_dec_count(u32 unitGroup) {
 // 0019abe8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0019abe8 {
 extern u8 ys_unit_group_state asm("ys_unit_group_state");
-extern u8 D_01c62198 asm("D_01c62198");
+extern u8 ys_unit_group_pool asm("ys_unit_group_pool");
 // Adds up the remaining counts (offset 24) of all loaded unit groups. Probably the
 // number of enemies still left to appear in the area.
 u32 unit_group_sum_remaining(void) asm("unit_group_sum_remaining");
@@ -898,7 +898,7 @@ u32 unit_group_sum_remaining(void) {
     u32 result = 0u;
     if ((s32)t7 > 0) {
         u32 t6 = t7;
-        t7 = (u32)&D_01c62198;
+        t7 = (u32)&ys_unit_group_pool;
         u32 t5 = (u32)((s32)t7 + (24));
         do {
             t7 = *(u32*)((u32)t5 + (s32)(0));
@@ -1135,12 +1135,12 @@ void YS__UNIT_GROUP__exec_battle(UnitGroup* p) {
 namespace n0019b260 {
 struct E56 { u32 a, b; u16* p; u8 pad[44]; };
 extern s32 ys_unit_group_state asm("ys_unit_group_state");
-extern E56 D_01c62198[] asm("D_01c62198");
+extern E56 ys_unit_group_pool[] asm("ys_unit_group_pool");
 // Finds the unit group with the given id; returns null if none.
 u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32) asm("_Z22YS__UNIT_GROUP__Searchjjjj");
 u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32) {
     for (s32 i = 0; i < ys_unit_group_state; i++) {
-        E56* e = &D_01c62198[i];
+        E56* e = &ys_unit_group_pool[i];
         if (e->p[1] == id) return (u32)e;
     }
     return 0;
@@ -1251,14 +1251,14 @@ namespace n0019b478 {
 struct S16 { u32 a, b, c, d; void reset() { c = d; } };
 struct E56 { u8 pad[16]; S16 s; u8 pad2[24]; };
 extern s32 ys_unit_group_state asm("ys_unit_group_state");
-extern E56 D_01c62198[] asm("D_01c62198");
+extern E56 ys_unit_group_pool[] asm("ys_unit_group_pool");
 extern u8 ys_unit_group_table asm("ys_unit_group_table");
 void idset_group_clear_current(void*) asm("idset_group_clear_current");
 // Resets the current member set of each unit group.
 void func_0019b478(void) asm("func_0019b478");
 void func_0019b478(void) {
     for (s32 i = 0; i < ys_unit_group_state; i++) {
-        E56* e = &D_01c62198[i];
+        E56* e = &ys_unit_group_pool[i];
         S16* p = &e->s;
         p->c = p->d;
     }
@@ -1434,14 +1434,14 @@ struct Sub19 { u32 a; u32 b; u32 c; u32 d; };
 struct Elem19 { u32 x0; Sub19 s; u8 pad[36]; ~Elem19(); };
 void unit_group_delete_objs(Elem19*) asm("unit_group_delete_objs");
 inline Elem19::~Elem19() { unit_group_delete_objs(this); }
-extern Elem19 D_01c62198[64] asm("D_01c62198");
+extern Elem19 ys_unit_group_pool[64] asm("ys_unit_group_pool");
 // Static setup/teardown of the 64 unit groups (for priority 0xffff): with `init` 1 clears their
 // fields, with `init` 0 deletes the objects of every group, last group first.
 void wt19(u32 init, u32 prio, u32, u32) asm("_Z36YS__UNIT_GROUP__static_init_destructjjjj");
 void wt19(u32 init, u32 prio, u32, u32)
 {
     if (prio == 0xffff && init == 1) {
-        Elem19* e = D_01c62198;
+        Elem19* e = ys_unit_group_pool;
         Sub19* p = &e->s;
         for (int i = 63; i != -1; i--) {
             p->a = 0;
@@ -1451,7 +1451,7 @@ void wt19(u32 init, u32 prio, u32, u32)
         }
     }
     if (prio == 0xffff && init == 0) {
-        Elem19* a = D_01c62198;
+        Elem19* a = ys_unit_group_pool;
         if (a) {
             Elem19* p = a + 64;
             Elem19* base = a;

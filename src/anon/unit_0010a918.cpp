@@ -83,17 +83,17 @@ void kn__VU1Draw__shadowEnv(s32 mode) {
 
 // 0010ab08 (from src/anon/batch_w39.cpp)
 namespace n0010ab08 {
-extern u8 D_00341060[] asm("D_00341060");
-extern u8 D_00341270[] asm("D_00341270");
-extern u8 D_00341480[] asm("D_00341480");
+extern u8 kn_shadow_texture_soft_packet0[] asm("kn_shadow_texture_soft_packet0");
+extern u8 kn_shadow_texture_soft_packet1[] asm("kn_shadow_texture_soft_packet1");
+extern u8 kn_shadow_texture_soft_packet2[] asm("kn_shadow_texture_soft_packet2");
 void kn__Vif1__addGsDirectPacket(void*, int, u32) asm("kn__Vif1__addGsDirectPacket");
 // Sends the soft shadow texture packet for the given shadow size.
 void kn__VU1Draw__shadowTextureSoft(int n) asm("kn__VU1Draw__shadowTextureSoft");
 void kn__VU1Draw__shadowTextureSoft(int n) {
     switch (n) {
-    case 0: kn__Vif1__addGsDirectPacket(D_00341060, 33, 0x13000000); break;
-    case 1: kn__Vif1__addGsDirectPacket(D_00341270, 33, 0x13000000); break;
-    case 2: kn__Vif1__addGsDirectPacket(D_00341480, 33, 0x13000000); break;
+    case 0: kn__Vif1__addGsDirectPacket(kn_shadow_texture_soft_packet0, 33, 0x13000000); break;
+    case 1: kn__Vif1__addGsDirectPacket(kn_shadow_texture_soft_packet1, 33, 0x13000000); break;
+    case 2: kn__Vif1__addGsDirectPacket(kn_shadow_texture_soft_packet2, 33, 0x13000000); break;
     }
 }
 }  // namespace n0010ab08

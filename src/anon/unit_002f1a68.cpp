@@ -16,20 +16,20 @@ void YS__FILE__ReadBack(const char*, void*, void (*)(void), u32);
 extern u32 gumibattle_advice_flag_bits[];
 }
 
-const char* D_00363c28 = "gumibattle/advice.bin";
+const char* gumi_advice_file_name = "gumibattle/advice.bin";
 u8* D_00363c2c;
 // Load buffer for advice.bin (size not known; the next known .bss object is at 0x1e2d960).
-static u8 D_01e2c100[0x1860] __attribute__((aligned(64)));
+static u8 gumi_advice_buf[0x1860] __attribute__((aligned(64)));
 
 extern "C" {
 
 void func_002f1a68(void) {
-    D_00363c2c = D_01e2c100;
+    D_00363c2c = gumi_advice_buf;
 }
 
 void gumi_advice_load(void) {
     D_00363c2c = 0;
-    YS__FILE__ReadBack(D_00363c28, D_01e2c100, func_002f1a68, 0);
+    YS__FILE__ReadBack(gumi_advice_file_name, gumi_advice_buf, func_002f1a68, 0);
 }
 
 typedef struct GumiAdviceHdrV { u32 f_0; u32 count; } GumiAdviceHdrV;

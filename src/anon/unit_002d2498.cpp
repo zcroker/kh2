@@ -1101,7 +1101,7 @@ struct O2d3b78 {
 };
 struct Hit2d3b78 { u8 pad[16]; O2d3b78* other; u8 pad2[8]; s32 f28; };
 extern void* ti_mini_game_current asm("ti_mini_game_current");
-extern V2d3b78 D_0034eef0 asm("D_0034eef0");
+extern V2d3b78 ys_attack_hitmark_pos_a asm("ys_attack_hitmark_pos_a");
 void Ti__MGOarashiGimObj__exec_damage_self(O2d3b78*, Hit2d3b78*) asm("Ti__MGOarashiGimObj__exec_damage_self");
 void* o2d3b78_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
 s32 Ti__MGOarashiPlayer__get_current_attack_type(void*) asm("Ti__MGOarashiPlayer__get_current_attack_type");
@@ -1153,7 +1153,7 @@ void Ti__MGOarashiGimObj___OVR_exec_damage(O2d3b78* o, Hit2d3b78* h)
     }
     if (eff >= 0 && h->f28) {
         void* e = o2d3b78_start_effect(h->other, eff, 1, 0);
-        if (e) *o2d3b78_effect_pos(e) = D_0034eef0;
+        if (e) *o2d3b78_effect_pos(e) = ys_attack_hitmark_pos_a;
     }
     if (o2d3b78_appear_prize_ok(o2d3b78_current())) {
         if (*o->kind == 1629 || (need > 0 && !(o->hits < need))) done = 1;

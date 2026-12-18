@@ -146,7 +146,7 @@ extern "C" const char str_obj_mset_fmt[16] = "obj/%s.mset";
 // 00185920 (src/anon/batch_w47.cpp)
 namespace r4 {
 extern u8* ys_weapon_mset_table asm("ys_weapon_mset_table");
-extern char D_01c60890[] asm("D_01c60890");
+extern char ys_weapon_mset_filename_buf[] asm("ys_weapon_mset_filename_buf");
 extern char str_obj_mset_fmt[] asm("str_obj_mset_fmt");
 void _Z7sprintfjjjj(char*, const char*, ...) asm("_Z7sprintfjjjj");
 
@@ -155,7 +155,7 @@ char* YS__WEAPON_MSET__GetFilename(s32 i, s32 j, char* buf) {
     u8* row = ys_weapon_mset_table + i * 64;
     char* s = (char*)(j * 32 + (u32)row);
     if (!*s) return 0;
-    if (!buf) buf = D_01c60890;
+    if (!buf) buf = ys_weapon_mset_filename_buf;
     _Z7sprintfjjjj(buf, str_obj_mset_fmt, s);
     return buf;
 }

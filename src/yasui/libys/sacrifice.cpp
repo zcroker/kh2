@@ -34,7 +34,7 @@ struct YsSacData {
 YS_OBJ_CHECK(YsSacData, friend_id, 0x10);
 
 // Globals reached by address (symbols for the shiftable build).
-extern u32 SR_00351f30 asm("D_00351f30");
+extern u32 SR_00351f30 asm("ys_sacrifice_count");
 
 // ---- 001c9770 from src/anon/tiny.cpp
 namespace n001c9770 {
@@ -64,8 +64,8 @@ void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
 void* func_0017e668(void) asm("func_0017e668");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void* YS__MEMBER__PartToMemberPart(void*) asm("YS__MEMBER__PartToMemberPart");
-extern s32 D_00351f30 asm("D_00351f30");
-extern u32 D_01d49980[] asm("D_01d49980");
+extern s32 ys_sacrifice_count asm("ys_sacrifice_count");
+extern u32 ys_sacrifice_list[] asm("ys_sacrifice_list");
 // Starts fading the player out (only once, tracked by flag 0x10) and appends the member part for
 // `part` to the sacrifice list so it can be restored later; probably used for Drives and Summons.
 void YS__SACRIFICE__StartPart(void* part, f32 fade_time) asm("_Z24YS__SACRIFICE__StartPartPvf");
@@ -77,7 +77,7 @@ void YS__SACRIFICE__StartPart(void* part, f32 fade_time) {
         }
         player->flags_7f8 |= 0x10;
     }
-    D_01d49980[D_00351f30++] = (u32)YS__MEMBER__PartToMemberPart(part);                  
+    ys_sacrifice_list[ys_sacrifice_count++] = (u32)YS__MEMBER__PartToMemberPart(part);                  
 }
 }  // namespace n001c97b0
 
@@ -209,28 +209,28 @@ out:
 namespace n001c9b90 {
 void YS__SACRIFICE__can_end_all(void) asm("YS__SACRIFICE__can_end_all");
 void YS__SACRIFICE__Return(u32) asm("YS__SACRIFICE__Return");
-extern s32 D_00351f30 asm("D_00351f30");
-extern u32 D_01d49980[] asm("D_01d49980");
+extern s32 ys_sacrifice_count asm("ys_sacrifice_count");
+extern u32 ys_sacrifice_list[] asm("ys_sacrifice_list");
 // Brings back every ally that was sent away for a form or summon.
 void YS__SACRIFICE__return_all(void) asm("YS__SACRIFICE__return_all");
 void YS__SACRIFICE__return_all(void) {
     s32 i;
     YS__SACRIFICE__can_end_all();
-    for (i = 0; i < D_00351f30; i++) YS__SACRIFICE__Return(D_01d49980[i]);
-    D_00351f30 = 0;
+    for (i = 0; i < ys_sacrifice_count; i++) YS__SACRIFICE__Return(ys_sacrifice_list[i]);
+    ys_sacrifice_count = 0;
 }
 }  // namespace n001c9b90
 
 // ---- 001c9c00 from src/anon/batch_w38.cpp
 namespace n001c9c00 {
-extern s32 D_00351f30 asm("D_00351f30");
-extern u32 D_01d49980[] asm("D_01d49980");
+extern s32 ys_sacrifice_count asm("ys_sacrifice_count");
+extern u32 ys_sacrifice_list[] asm("ys_sacrifice_list");
 s32 func_001c9d88(u32) asm("func_001c9d88");
 // Returns whether all allies that were sent away can come back now.
 s32 YS__SACRIFICE__can_end_all(void) asm("YS__SACRIFICE__can_end_all");
 s32 YS__SACRIFICE__can_end_all(void) {
-    for (s32 i = 0; i < D_00351f30; i++) {
-        if (!func_001c9d88(D_01d49980[i])) return 0;
+    for (s32 i = 0; i < ys_sacrifice_count; i++) {
+        if (!func_001c9d88(ys_sacrifice_list[i])) return 0;
     }
     return 1;
 }
@@ -283,14 +283,14 @@ u32 ys_can_end(void) {
 
 // ---- 001c9db0 from src/anon/batch_w25.cpp
 namespace n001c9db0 {
-extern s32 D_00351f30 asm("D_00351f30");
-extern u32 D_01d49980[] asm("D_01d49980");
+extern s32 ys_sacrifice_count asm("ys_sacrifice_count");
+extern u32 ys_sacrifice_list[] asm("ys_sacrifice_list");
 // Returns whether the party member is currently sent away for a form or summon.
 s32 YS__SACRIFICE__IsSacrifice(u32 x) asm("YS__SACRIFICE__IsSacrifice");
 s32 YS__SACRIFICE__IsSacrifice(u32 x) {
     s32 i;
-    for (i = 0; i < D_00351f30; i++)
-        if (D_01d49980[i] == x) return 1;
+    for (i = 0; i < ys_sacrifice_count; i++)
+        if (ys_sacrifice_list[i] == x) return 1;
     return 0;
 }
 }  // namespace n001c9db0

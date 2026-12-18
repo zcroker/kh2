@@ -28,7 +28,7 @@
 
 // .rodata 0x37396c-0x37399c: tables that old code reads as extern D_
 extern const u32 R_0037396c[1] asm("D_0037396c") __attribute__((aligned(4))) = { 0x0 };
-extern const u32 R_00373970[8] asm("D_00373970") __attribute__((aligned(4))) = { 0x8486, 0x8487, 0x8488, 0x8489, 0x848a, 0x848b, 0x96, 0x0 };
+extern const u32 R_00373970[8] asm("cm_custom_message_ids") __attribute__((aligned(4))) = { 0x8486, 0x8487, 0x8488, 0x8489, 0x848a, 0x848b, 0x96, 0x0 };
 extern const u32 R_00373990[3] asm("D_00373990") __attribute__((aligned(4))) = { 0x900095, 0x8a008f, 0x89 };
 
 // 002713c8 (was src/anon/batch_w3808_g.cpp)
@@ -159,7 +159,7 @@ s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0)
 
 // 00271828 (was src/anon/batch_w210.cpp)
 namespace n00271828 {
-extern u32 D_00373970[] asm("D_00373970");
+extern u32 cm_custom_message_ids[] asm("cm_custom_message_ids");
 u32 YS__MESSAGE__Get(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 u32 CopyMessage(u32, u32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 /*TARGET 00271828*/
@@ -174,7 +174,7 @@ u32 cmcustom_copy_table_message(u32 i, u32 b) asm("cmcustom_copy_table_message")
 
 u32 cmcustom_copy_table_message(u32 i, u32 b) {
     u32 s = b;
-    CopyMessage(s, YS__MESSAGE__Get(D_00373970[i]));
+    CopyMessage(s, YS__MESSAGE__Get(cm_custom_message_ids[i]));
     return s;
 }
 }  // namespace n00271828

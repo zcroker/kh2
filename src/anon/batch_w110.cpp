@@ -23,7 +23,7 @@ void vu1draw_flush_shadow_queue(void);
 void kn__VU1DrawContext__setSystemDefaultEnv(void*);
 void draw_buffers_reset(void);
 }
-extern void* D_0033cc78[5];
+extern void* kn_vu1draw_queue_head[5];
 extern u8 kn_vu1draw_fog_color[3];
 extern s32 kn_vu1draw_pass_id;
 extern u8 kn_vu1draw_context[];
@@ -92,7 +92,7 @@ extern u32 D_00352c40, D_00352c44;
 extern u8 D_00352c48[], D_00353e48[], D_00354248[];
 extern Obj6 D_01d9e6b8;
 extern Obj6* ppp_data_header;
-extern u32 ppp_stop, D_01d9eaa0;
+extern u32 ppp_stop, ppp_draw_hook_table;
 extern u8 D_01d9ea40[];
 union QU { u128 q; f32 f[4]; };
 extern QU D_01d9ea80;
@@ -177,7 +177,7 @@ void* GetCharaData_0016e920(u32 id);  // 0x0016e920: definition moved into src/a
 struct JmEnt { u32 id; u8 type; u8 pad[82]; s8 f87; };
 extern "C" {
 extern u32 D_004f63a0;
-extern u32 D_004f63a8;
+extern u32 ys_objentry_friend_ids;
 extern u32 D_004f63ac;
 extern u8 save_current_form_id;
 u32 func_001d1438(u32);

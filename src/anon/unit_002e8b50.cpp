@@ -5,7 +5,7 @@
  * Notes: the 128-bit copies are inline asm as in the original (see src/sugi/flare.cpp); gcc's
  *   soft-float double routines are called for a few computations; the object types passed to some
  *   traps (func_002e8c80, func_002e8c90, func_002e9148) are not known yet.
- * Globals: D_0034eef0 (probably a trap table or constant block).
+ * Globals: ys_attack_hitmark_pos_a (probably a trap table or constant block).
  */
 #include "../common/types.h"
 #include "../yasui/libys/friend_obj.h"
@@ -62,7 +62,7 @@ struct HIT {
 
 static VEC ts_trap_result_vector;
 
-extern VEC D_0034eef0;
+extern VEC ys_attack_hitmark_pos_a;
 
 extern "C" {
 void YS__ENEMY__StopStartAll(void*);
@@ -116,7 +116,7 @@ void trap_attack_hit_mark_pos(BD_VALUE* bd) {
 }  // namespace Ts
 
 extern "C" void func_002e8b80(BD_VALUE* bd) {
-    const VEC& s = D_0034eef0;
+    const VEC& s = ys_attack_hitmark_pos_a;
     ts_trap_result_vector = s;
     bd[0].p = &ts_trap_result_vector;
 }

@@ -620,12 +620,12 @@ void ys_trap_idset_groups_init(BD_VALUE* bd) { idset_groups_init_all(bd); }
 // ---- 00195750 from src/anon/batch_w2.cpp
 namespace n00195750 {
 extern u8 ys_unit_group_table[] asm("ys_unit_group_table");
-extern u8 D_0034fa78[] asm("D_0034fa78");
+extern u8 fieldobj_mark_history[] asm("fieldobj_mark_history");
 void idset_group_init(void*) asm("idset_group_init");
 void idset_groups_init_all(void) asm("idset_groups_init_all");
 void idset_groups_init_all(void) {
     idset_group_init(ys_unit_group_table);
-    idset_group_init(D_0034fa78);
+    idset_group_init(fieldobj_mark_history);
 }
 }  // namespace n00195750
 

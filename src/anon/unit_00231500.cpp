@@ -342,10 +342,10 @@ u32 sa__EVENT__checkStart(s16) asm("sa__EVENT__checkStart");
 u32 func_002ba620(void) asm("func_002ba620");
 void sa__EVENT__set_objcamera_event_in(s16) asm("sa__EVENT__set_objcamera_event_in");
 extern u8 D_0035de0a[] asm("D_0035de0a");
-extern u8 D_0035de0c[] asm("D_0035de0c");
+extern u8 sa_event_end_request[] asm("sa_event_end_request");
 extern s32 D_0035de10 asm("D_0035de10");
 // Event command: stores the object camera mode from the command; mode 1 starts the object camera
-// event-in, mode 0 sets D_0035de0c unless func_002ba620() is set.
+// event-in, mode 0 sets sa_event_end_request unless func_002ba620() is set.
 /*TARGET 00232070*/
 void sa__EVENT__set_bin_seq_objcamera(s16* p) asm("sa__EVENT__set_bin_seq_objcamera");
 void sa__EVENT__set_bin_seq_objcamera(s16* p) {
@@ -356,7 +356,7 @@ void sa__EVENT__set_bin_seq_objcamera(s16* p) {
     if (m != 0) {
         if (m == 1) sa__EVENT__set_objcamera_event_in(p[2]);
     } else if (!func_002ba620()) {
-        D_0035de0c[0] = 1;
+        sa_event_end_request[0] = 1;
     }
 }
 }  // namespace n00232070

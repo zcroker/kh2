@@ -27,7 +27,7 @@ u32 _ZN2YS3OBJ12get_part_numEv(void*) asm("_ZN2YS3OBJ12get_part_numEv");
 void YS__FORM_LEVEL__CheckWisdomAndFinal(u32, u8*) asm("YS__FORM_LEVEL__CheckWisdomAndFinal");
 void YS__SAVERAM_BATTLE__inc_kill_count(void*, u32) asm("YS__SAVERAM_BATTLE__inc_kill_count");
 void YS__ENEMYBASE___OVR__dead(void*) asm("YS__ENEMYBASE___OVR__dead");
-extern u8* D_01c608b8 asm("D_01c608b8");
+extern u8* ys_enemy_last_attacker asm("ys_enemy_last_attacker");
 extern u8 saveram_battle[] asm("saveram_battle");
 
 }
@@ -38,7 +38,7 @@ namespace src0 {
 void YS__ENEMY___OVR__dead(u8* a0) asm("YS__ENEMY___OVR__dead");
 void YS__ENEMY___OVR__dead(u8* a0) {
     if (YS__OBJ__is_exist((void*)YS_BTL(a0)->field_ae4)) {
-        D_01c608b8 = YS_BTL(a0)->field_ae4;
+        ys_enemy_last_attacker = YS_BTL(a0)->field_ae4;
         u8* s = YS_BTL(a0)->field_ae4;
         if (YS_BTL(s)->flags_588 & 0x80) YS__FORM_LEVEL__CheckWisdomAndFinal(_ZN2YS3OBJ12get_part_numEv(a0), s);
     }
@@ -59,9 +59,9 @@ void YS__BTLOBJ___OVR__dead(BD_VALUE* bd) asm("YS__BTLOBJ___OVR__dead");
 // 185d98
 namespace src1 {
 void YS__ENEMY__Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ENEMY__Init");
-extern u8 D_01c608b8 asm("D_01c608b8");
+extern u8 ys_enemy_last_attacker asm("ys_enemy_last_attacker");
 void YS__ENEMY__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01c608b8) = (u32)0;
+    *(u32*)((u32)&ys_enemy_last_attacker) = (u32)0;
 }
 }
 
@@ -88,14 +88,14 @@ u32 YS__ENEMY__Each(u32 a0, u32, u32, u32) {
 
 // ==== from src/anon/batch_w17.cpp
 namespace src3 {
-extern void* D_01c608b8 asm("D_01c608b8");
+extern void* ys_enemy_last_attacker asm("ys_enemy_last_attacker");
 u32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void* _ZN2YS3OBJ9GetPlayerEv(void) asm("_ZN2YS3OBJ9GetPlayerEv");
 
 void* YS__ENEMY__GetLastAttacker(u32, u32, u32, u32) asm("_Z26YS__ENEMY__GetLastAttackerjjjj");void* YS__ENEMY__GetLastAttacker(u32, u32, u32, u32) asm("YS__ENEMY__GetLastAttacker");
 u8* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 u8* YS__BTLOBJ__Each(u8* p) asm("YS__BTLOBJ__Each");
-extern u32 D_01c60bc8[2] asm("D_01c60bc8");
+extern u32 ys_act_damage_args[2] asm("ys_act_damage_args");
 void YS__ACT__callback(void*, u32, void*, u32) asm("YS__ACT__callback");
 
 }
@@ -104,7 +104,7 @@ void YS__ACT__callback(void*, u32, void*, u32) asm("YS__ACT__callback");
 namespace src3 {
 void* YS__ENEMY__GetLastAttacker(u32, u32, u32, u32) asm("_Z26YS__ENEMY__GetLastAttackerjjjj");
 void* YS__ENEMY__GetLastAttacker(u32, u32, u32, u32) {
-    if (YS__OBJ__is_exist(D_01c608b8)) return D_01c608b8;
+    if (YS__OBJ__is_exist(ys_enemy_last_attacker)) return ys_enemy_last_attacker;
     return _ZN2YS3OBJ9GetPlayerEv();
 }
 }
@@ -2412,16 +2412,16 @@ namespace src3 {
 // Sends a damage callback to an act with its owner and a value.
 void YS__ACT__damage(u8* p, u32 a) asm("YS__ACT__damage");
 void YS__ACT__damage(u8* p, u32 a) {
-    D_01c60bc8[0] = (u32)YS_ACT(p)->owner;
-    D_01c60bc8[1] = a;
-    YS__ACT__callback(p, 3, D_01c60bc8, 2);
+    ys_act_damage_args[0] = (u32)YS_ACT(p)->owner;
+    ys_act_damage_args[1] = a;
+    YS__ACT__callback(p, 3, ys_act_damage_args, 2);
 }
 }
 
 // ==== from src/anon/batch_w13.cpp
 namespace src52 {
 void YS__ACT__callback(void*, s32, void*, s32) asm("YS__ACT__callback");
-extern u32 D_01c60bd0[3] asm("D_01c60bd0");
+extern u32 ys_act_reflect_args[3] asm("ys_act_reflect_args");
 
 }
 
@@ -2430,7 +2430,7 @@ namespace src52 {
 // Battle action reflect: runs the action's reflect callback with its owner and the two arguments.
 void YS__ACT__reflect(u8* p, u32 a1, u32 a2) asm("YS__ACT__reflect");
 void YS__ACT__reflect(u8* p, u32 a1, u32 a2) {
-    u32* t = D_01c60bd0;
+    u32* t = ys_act_reflect_args;
     t[0] = (u32)YS_ACT(p)->owner;
     t[1] = a1;
     t[2] = a2;

@@ -2091,7 +2091,7 @@ typedef struct SprWork {
 extern A32 ppp_work_stack_depth asm("ppp_work_stack_depth");
 extern SprWork* ppp_work_stack[] asm("ppp_work_stack");
 extern A32 D_00352c38 asm("D_00352c38");
-extern u8 D_00359110[] asm("D_00359110");
+extern u8 ppp_fog_params[] asm("ppp_fog_params");
 extern u8 D_00359180[] asm("D_00359180");
 extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
@@ -2164,7 +2164,7 @@ u32 func_00215f28(MdlHdr* mdl, u128* param)
         : "$2", "memory");
     {
     register u8* vtx asm("$20") = h->vtxBuf;
-    u8* tbl = D_00359110;
+    u8* tbl = ppp_fog_params;
     u8* vend;
     spr->vtxBase.p = vtx;
     vend = h->vtxBuf + obj->nVtx * 16;

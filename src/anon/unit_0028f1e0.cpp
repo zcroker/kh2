@@ -81,7 +81,7 @@ extern u32 sel_hist_image asm("sel_hist_image");
 extern u32 sel_hist_seq asm("sel_hist_seq");
 extern u32 sel_hist_layout asm("sel_hist_layout");
 extern u16 D_0035f468[] asm("D_0035f468");
-extern u16 D_0035f470[] asm("D_0035f470");
+extern u16 sel_hist_seq_list2[] asm("sel_hist_seq_list2");
 extern u16 D_0035f478[] asm("D_0035f478");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
@@ -118,7 +118,7 @@ void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e)
     for (k = 0; k < 4; k++) ((Rec0028f280*)sel_hist_entries.p)[k].f880 = 0;
     for (k = 0; k < 3; k++) {
         D_0035f468[k] = d[k];
-        D_0035f470[k] = d[k];
+        sel_hist_seq_list2[k] = d[k];
         D_0035f478[k] = e[k];
     }
 }
@@ -161,10 +161,10 @@ void Tz__SelHist__Exit(void) {
 
 // 0028f4a0 (from src/anon/batch_w15.cpp)
 namespace n0028f4a0 {
-extern u16 D_0035f470[3] asm("D_0035f470");
+extern u16 sel_hist_seq_list2[3] asm("sel_hist_seq_list2");
 void Tz__SelHist__SetSeqList2(u16* src) asm("Tz__SelHist__SetSeqList2");
 void Tz__SelHist__SetSeqList2(u16* src) {
-    for (int i = 0; i < 3; i++) D_0035f470[i] = src[i];
+    for (int i = 0; i < 3; i++) sel_hist_seq_list2[i] = src[i];
 }
 }  // namespace n0028f4a0
 
@@ -178,7 +178,7 @@ extern u32 sel_hist_layout asm("sel_hist_layout");
 extern s32 sel_hist_seq asm("sel_hist_seq");
 extern s32 sel_hist_image asm("sel_hist_image");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s16 D_0035f470[] asm("D_0035f470");
+extern s16 sel_hist_seq_list2[] asm("sel_hist_seq_list2");
 extern s16 D_0035f468[] asm("D_0035f468");
 extern u8 D_0035f478[] asm("D_0035f478");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -200,7 +200,7 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     void* unit = yi_GetSequenceUnit(tz_getLayout((void*)sel_hist_layout), sel_hist_seq);
     void* img = yi_GetImage(tz_getLayout((void*)sel_hist_layout)->f28, sel_hist_image);
     s32 id = tz_menu_priority;
-    s16* t = sel ? D_0035f470 : D_0035f468;
+    s16* t = sel ? sel_hist_seq_list2 : D_0035f468;
     dk_SpriteMessage_create(e, id, unit, img, t[0], 0, 0);
     ((SelHistEntry*)e)->spr.sprite.sq_num = t[2];
     dk_setOffsetPos(e, yi_GetParamEx((u8*)&((SelHistEntry*)e)->spr.sprite.seq) * idx, 0);
@@ -278,7 +278,7 @@ void func_0028f7a0() {
 
 // 0028f7e8 (from src/anon/batch_w54.cpp)
 namespace n0028f7e8 {
-extern void (*D_0032ba34)(void) asm("void");
+extern void (*menu_pause_exit_callback)(void) asm("void");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern u8* sel_hist_entries asm("sel_hist_entries");
 void func_00139510(void*) asm("func_00139510");

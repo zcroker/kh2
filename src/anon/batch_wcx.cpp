@@ -679,7 +679,7 @@ static inline u32 Key4(s8* k) { return k[0] | k[3] << 24 | (k[2] << 16 | k[1] <<
 void STDOBJ_hook_command_image(u8*) asm("_ZN2YS6STDOBJ18hook_command_imageEv");
 typedef s32 (*Fn8)(u8*, u32);
 static inline u8* NextR(u8* p, u8* n) { if (!n) return *(u8**)(p + 12); return *(u8**)(n + 96); }
-extern E56 D_01c62198[64];
+extern E56 ys_unit_group_pool[64];
 void unit_group_delete_objs(E56*);
 void YS__UNIT_GROUP__static_init_destruct(u32, u32, u32, u32) asm("_Z36YS__UNIT_GROUP__static_init_destructjjjj");
 void YS__RC_SEARCHER__check_obj(u8**, u32);
@@ -762,7 +762,7 @@ extern u8* D_0035f28c;
 extern u8* item_pic_draw_sprite;
 extern s16 D_0035f2a2;
 extern s16 D_0035f2aa;
-extern s16 D_0035f280;
+extern s16 help_mess_current_id;
 void func_0028dac8(u8*, s32);
 s32 func_00281c30(void);
 void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
@@ -1424,7 +1424,7 @@ s32 func_00295710(s32 a);  // 0x00295710: definition moved into src/anon/unit_00
 extern u32 jm_album_layfile;
 extern s16* D_0035f598;
 extern s8 jm_album_load_index;
-extern u8 D_0035f5a2;
+extern u8 jm_album_file_requested;
 void func_0023f900(u32);
 s32 func_00292630(void);
 s8* func_002983d8(s16);
@@ -1535,7 +1535,7 @@ void STDOBJ_hook_command_image(u8*) asm("_ZN2YS6STDOBJ18hook_command_imageEv");
 // image: moved to src/anon/unit_00197fe0.cpp
 typedef s32 (*Fn8)(u8*, u32);
 static inline u8* NextR(u8* p, u8* n) { if (!n) return *(u8**)(p + 12); return *(u8**)(n + 96); }
-extern E56 D_01c62198[64];
+extern E56 ys_unit_group_pool[64];
 void unit_group_delete_objs(E56*);
 void YS__UNIT_GROUP__static_init_destruct(u32, u32, u32, u32) asm("_Z36YS__UNIT_GROUP__static_init_destructjjjj");
 void YS__RC_SEARCHER__check_obj(u8**, u32);
@@ -1556,7 +1556,7 @@ extern void* D_0033cc6c;
 extern void* D_0033cc70;
 void kn__Vif1__setPacketBuffer(void*, u32);
 void draw_buffers_reset(void);
-extern E6 D_00347770[6];
+extern E6 kn_genie_limit_command_table[6];
 void func_00194108(u32, s16);
 void func_001940f0(u32, s16);
 void YS__SUMMON__set_tink_id(s32);
@@ -1670,7 +1670,7 @@ f32 ppp_srand_down_fv_vrand2(u8 two);  // 0x001ee988: definition moved into src/
 extern u8 D_0035de24, D_0035de25, D_0035de56;
 extern s32 sa_event_end_frame, D_0035dd04;
 extern u32 D_0035de4c, sa_event_light_table, D_0035de2c;
-extern u32 D_0035dd08[64];
+extern u32 sa_event_jump_list[64];
 extern V4 D_0035de70;
 void sa__EVENT__initWide(void);
 void sa__EVENT__waitSoundOff(void);  // zero_global_byte_e

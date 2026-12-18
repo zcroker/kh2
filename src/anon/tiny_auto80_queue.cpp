@@ -41,9 +41,9 @@ namespace worldmap { namespace Gumi { u32 getCourse(); } }
 extern u8 progress_world_flag_bits;
 extern u8 D_001b8520;
 namespace YS {
-extern u8 D_0035dadc;
-extern u8 D_0035dae0;
-extern u8 D_0035dae4;
+extern u8 musical_combo_pending;
+extern u8 musical_combo_pending_arg;
+extern u8 sa_event_bgm_heap;
 extern u8 sa_event_state;
 extern u8 D_0035de27;
 extern u8 sa_event_file_thread;
@@ -144,8 +144,8 @@ extern u32 D_0032fae4[];
 extern u8  D_0032fcc9;
 extern u32 region_language;
 extern u32 region_data_language;
-extern f32 D_00340ebc;
-extern f32 D_00340ec0;
+extern f32 kn_vu1draw_fog_scale;
+extern f32 kn_vu1draw_fog_offset;
 extern f32 D_00340ec8[];
 extern f32 kn_vu1draw_fog_color[];
 extern u8 ability_item_table;
@@ -155,8 +155,8 @@ extern u32 dk_octree_coll_file;
 extern u32 dk_octree_och_file;
 extern u32 dk_octree_owa_file;
 extern u8  D_0034881f;
-extern u32 D_00348820;
-extern u32 D_00348830;
+extern u32 dk_octree_occlusion_count;
+extern u32 dk_octree_occlusion_frustums;
 extern u32 dk_timer_frames;
 extern u32 dk_timer_start_frame;
 extern u32 dk_timer_limit;
@@ -166,9 +166,9 @@ extern u32 dk_timer_is_down;
 extern f32 dk_vsync_frame_time;
 extern u32 D_00349e1c;
 extern u8  D_00349e20;
-extern u32 D_0034a780;
-extern u32 D_0034a784;
-extern u32 D_0034a788;
+extern u32 pointlight_atten_const;
+extern u32 pointlight_atten_linear;
+extern u32 pointlight_atten_quad;
 extern u32 D_0034a78c;
 extern u32 pointlight_work;
 extern u8  D_0034c770;
@@ -176,7 +176,7 @@ extern u8  D_0034c771;
 extern u32 dk_camera_crossfade_task;
 extern u32 D_0034c778;
 extern u32 D_00350470;
-extern u32 D_00350748;
+extern u32 ys_effect_bar_file_name;
 extern u32 ys_prize_instance;
 extern u8  ys_magic_entries;
 extern u8  D_00350990;
@@ -190,12 +190,12 @@ extern u32 yi_vibration_active;
 extern u32 D_0035eb34;
 extern u8  D_0035eb50;
 extern u32 D_0035eb54;
-extern u8  D_0035eb80;
+extern u8  menu_pad_map_pushed;
 extern u8  D_0035eb81;
 extern u8  D_0035eb84;
 extern u32 tz_menu_allocator;
 extern u32 D_0035eb8c;
-extern u32 D_0035ebe0;
+extern u32 save_stack_heap;
 extern u32 save_stack_count;
 extern u32 mcard_allocator;
 extern u32 mcard_fname_buf;
@@ -204,7 +204,7 @@ extern u32 m_card_info;
 extern u32 mcard_dir_entries;
 extern u32 mcard_local_save_list;
 extern u32 D_0035ecb8;
-extern u32 D_0035ecbc;
+extern u32 tz_heap_allocator;
 extern u32 tz_crc_table;
 extern u16 menu_sound_common_se;
 extern u32 heft_top_sel;
@@ -243,14 +243,14 @@ extern u32 D_0035f23c;
 extern u32 D_0035f240;
 extern u32 gumi_pause_work;
 extern u32 D_0035f274;
-extern u16 D_0035f280;
+extern u16 help_mess_current_id;
 extern u32 D_0035f28c;
 extern u8  D_0035f298;
 extern u8  D_0035f299;
 extern u32 D_0035f2b0;
 extern u32 D_0035f2b4;
 extern u32 D_0035f2bc;
-extern u32 D_0035f2c0;
+extern u32 ending_sound_buffer;
 extern u32 ending_win_msg;
 extern u32 ending_sel;
 extern u32 menu_base_mode_max;
@@ -268,11 +268,11 @@ extern u8  D_00361899;
 extern u32 D_00361a50;
 extern u32 D_00361fb0;
 extern u32 ti_mg_obj_vtable;
-extern u32 D_00362050;
+extern u32 ti_mg_player_instance;
 extern u32 ti_mg_player_vtable;
 extern u32 D_00365c48;
 extern f32 D_0036e030[];
-extern u8* D_0036e180;
+extern u8* ys_prize_po_table;
 extern u8 ys_areadata_cost_max;
 extern u8 ys_areadata_cost;
 extern u8  ys_limit_filename_fmt;
@@ -1308,7 +1308,7 @@ extern "C" u32 dk__LockOn__end(...);
 
 void recom_end_effect(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0019d548: definition moved into src/anon/unit_0019ba60.cpp
 
-extern u8 D_0032de28;
+extern u8 ys_area_flag_bits;
 
 
 extern "C" u32 YS__PRIZEOBJ__PRIZEOBJ(...);
@@ -1403,7 +1403,7 @@ extern "C" u32 YS__ZAKO__ZAKO_base(...);
 extern u8 ys_largezako_vtable;
 
 
-extern u8 D_01d49658;
+extern u8 ys_deadrequest_list;
 
 
 extern "C" u32 YS__PRIZEEFFECT__call_owner_slot22(...);
@@ -4830,11 +4830,11 @@ u32 duplicate_unplaced_00114f38(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern u8 D_00346b40;
+extern u8 kn_sparrow_action_table;
 extern u8 kn_sparrow_vtable;
 
 
-extern u8 D_00346b40;
+extern u8 kn_sparrow_action_table;
 extern u8 kn_sparrow_vtable;
 
 
@@ -4852,11 +4852,11 @@ u32 duplicate_unplaced_00115090(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern u8 D_00346d10;
+extern u8 kn_beast_action_table;
 extern u8 kn_beast_vtable;
 
 
-extern u8 D_00346d10;
+extern u8 kn_beast_action_table;
 extern u8 kn_beast_vtable;
 
 
@@ -4874,11 +4874,11 @@ u32 duplicate_unplaced_00115290(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern u8 D_00346eb8;
+extern u8 kn_jack_action_table;
 extern u8 kn_jack_vtable;
 
 
-extern u8 D_00346eb8;
+extern u8 kn_jack_action_table;
 extern u8 kn_jack_vtable;
 
 
@@ -4896,11 +4896,11 @@ u32 duplicate_unplaced_001153e8(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern u8 D_00347088;
+extern u8 kn_simba_action_table;
 extern u8 kn_simba_vtable;
 
 
-extern u8 D_00347088;
+extern u8 kn_simba_action_table;
 extern u8 kn_simba_vtable;
 
 
@@ -4918,11 +4918,11 @@ u32 duplicate_unplaced_00115560(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern u8 D_00347258;
+extern u8 kn_tron_action_table;
 extern u8 kn_tron_vtable;
 
 
-extern u8 D_00347258;
+extern u8 kn_tron_action_table;
 extern u8 kn_tron_vtable;
 
 
@@ -4940,7 +4940,7 @@ u32 duplicate_unplaced_001156b8(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern u8 D_00347400;
+extern u8 kn_riku_action_table;
 extern u8 kn_riku_vtable;
 
 
@@ -6113,13 +6113,13 @@ u32 duplicate_unplaced_00174bc8(u32 a0) {
 
 extern "C" u32 kn__getCamera(...);  // buffer_get_by_index
 extern "C" u32 kn__Camera__getReference(...);  // vec_copy_at96_if_diff
-extern u8 D_01c5f480;
+extern u8 ys_trap_obj_result_vec;
 
 u32 duplicate_unplaced_00174d98(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r16, r17;
     r17 = r4;
     r4 = (u32)((s32)0u + (1));
-    r16 = (u32)&D_01c5f480;
+    r16 = (u32)&ys_trap_obj_result_vec;
     r2 = ((u32(*)(u32,u32))kn__getCamera)(r4, r5);
     r5 = r16;
     r4 = r2;
@@ -6415,7 +6415,7 @@ u32 duplicate_unplaced_00197780(u32 a0) {
     return ((u32(*)(u32))func_001b9c58)(r4);
 }
 
-extern u8 D_01c62198;
+extern u8 ys_unit_group_pool;
 
 
 u32 byte48_ge100(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0019a9e0: definition moved into src/anon/unit_00199688.cpp
@@ -6542,23 +6542,23 @@ extern u8 magic_mp_drive_bits;
 
 
 extern "C" u32 YS__HISTORY__set(...);
-extern u8 D_0034fa78;
+extern u8 fieldobj_mark_history;
 
 u32 duplicate_unplaced_001a6c38(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2;
     r2 = ((u32(*)())func_0016bff0)();
-    r4 = (u32)&D_0034fa78;
+    r4 = (u32)&fieldobj_mark_history;
     r5 = r2;
     return ((u32(*)(u32,u32))YS__HISTORY__set)(r4, r5);
 }
 
-extern u8 D_0034fa78;
+extern u8 fieldobj_mark_history;
 
 u32 duplicate_unplaced_001a6c60(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2;
     u32 (*fp_call0_0016bff0)() = (u32(*)())func_0016bff0;
     r2 = fp_call0_0016bff0();
-    r4 = (u32)&D_0034fa78;
+    r4 = (u32)&fieldobj_mark_history;
     r5 = r2;
     u32 (*fp_call4_00195700)(u32, u32) = (u32(*)(u32,u32))idset_group_contains;
     r2 = fp_call4_00195700(r4, r5);
@@ -7722,11 +7722,11 @@ u32 duplicate_unplaced_0026ec70(u32 a0, u32 a1) {
 }
 
 extern "C" u32 YS__MESSAGE__Get(...);
-extern u8 D_00373970;
+extern u8 cm_custom_message_ids;
 
 u32 duplicate_unplaced_00271828(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
-    r15 = (u32)&D_00373970;
+    r15 = (u32)&cm_custom_message_ids;
     r4 = (u32)(r4 << 2);
     r4 = (u32)(r4 + r15);
     r4 = *(volatile u32*)((u32)r4 + (s32)(0));
@@ -7844,43 +7844,43 @@ f32 duplicate_unplaced_00114390(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     return *(volatile f32*)((u32)r15 + (s32)(136));
 }
 
-extern u8 D_00345f10;
+extern u8 kn_donald_action_table;
 extern u8 kn_donald_vtable;
 
 
-extern u8 D_00345f10;
+extern u8 kn_donald_action_table;
 extern u8 kn_donald_vtable;
 
 
-extern u8 D_00346220;
+extern u8 kn_goofy_action_table;
 extern u8 kn_goofy_vtable;
 
 
-extern u8 D_003464e8;
+extern u8 kn_auron_action_table;
 extern u8 kn_auron_vtable;
 
 
-extern u8 D_003464e8;
+extern u8 kn_auron_action_table;
 extern u8 kn_auron_vtable;
 
 
-extern u8 D_00346690;
+extern u8 kn_pin_action_table;
 extern u8 kn_pin_vtable;
 
 
-extern u8 D_00346690;
+extern u8 kn_pin_action_table;
 extern u8 kn_pin_vtable;
 
 
-extern u8 D_003467f0;
+extern u8 kn_mulan_action_table;
 extern u8 kn_mulan_vtable;
 
 
-extern u8 D_00346998;
+extern u8 kn_aladdin_action_table;
 extern u8 kn_aladdin_vtable;
 
 
-extern u8 D_00346998;
+extern u8 kn_aladdin_action_table;
 extern u8 kn_aladdin_vtable;
 
 
@@ -8193,7 +8193,7 @@ extern u8 D_00349398;
 void dk__Blur__setBlurRot(u32 a0, u32 a1, u32 a2, f32 a3);  // 0014a7b8: moved to src/anon/unit_00149fa8.cpp
 
 extern "C" u32 dk__Blur__setBlurRot(...);
-extern u8 D_0034939c;
+extern u8 dk_blur_enable;
 
 void dk__Blur__setEnable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a7f8: moved to src/anon/unit_00149fa8.cpp
 
@@ -8269,10 +8269,10 @@ extern "C" u32 func_00102788(...);
 extern "C" u32 obj_set_lerp_params(...);  // obj_set_lerp_params
 extern u8 D_0014cd98;
 extern u8 D_0032b91c;
-extern u8 D_004574b8;
+extern u8 dk_vsync_game_speed_lerp;
 
 u32 duplicate_unplaced_0014cde0() {
-    obj_set_lerp_params((u32)&D_004574b8);  // obj_set_lerp_params
+    obj_set_lerp_params((u32)&dk_vsync_game_speed_lerp);  // obj_set_lerp_params
     u32 a0 = *(u32*)((u32)&D_0032b91c + (s32)(0));
     return func_00102788(a0, 0u, 0x000c3500u, (u32)&D_0014cd98);
 }
@@ -8326,8 +8326,8 @@ extern "C" u32 func_00140dc0(...);
 extern "C" u32 func_00140dd0(...);
 extern "C" u32 func_00140df0(...);
 
-extern u8 D_0034a400;
-extern u8 D_0034a408;
+extern u8 dk_polygonse_count;
+extern u8 dk_polygonse_handles;
 
 void dk__POLYGONSE__init();  // 0x0014ecb8: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -8534,12 +8534,12 @@ void duplicate_unplaced_0015a6c8(u32 a0) {
 
 extern "C" u32 YS__OBJ__collect_collisions18(...);
 extern u32 dk_blind_collision_buf;
-extern u8 D_0034aa94;
+extern u8 dk_blind_collision_count;
 
 void duplicate_unplaced_0015a8a0(void) {
     u32 a0 = *(volatile u32*)(u32)&dk_blind_collision_buf;
     u32 v0 = YS__OBJ__collect_collisions18(a0, 64u);
-    *(volatile u32*)(u32)&D_0034aa94 = v0;
+    *(volatile u32*)(u32)&dk_blind_collision_count = v0;
 }
 
 extern "C" u32 func_001390c0(...);
@@ -8860,20 +8860,20 @@ extern u8 trap_random_seed;
 // 0016e858: moved to src/anon/unit_0016d2e0.cpp
 
 extern u8 D_004f63a0;
-extern u32 D_004f63a8;
+extern u32 ys_objentry_friend_ids;
 
 void duplicate_unplaced_0016f7b0(void) {
-    u32* t5 = &D_004f63a8;
-    D_004f63a8 = 0u;
+    u32* t5 = &ys_objentry_friend_ids;
+    ys_objentry_friend_ids = 0u;
     D_004f63a0 = 0u;
     t5[1] = 0u;
 }
 
-extern u8 D_0034dc98;
+extern u8 ys_cache_buff_heap;
 
 void duplicate_unplaced_0016fb00(u32 a0) {
     u32 a1 = a0;
-    u32 a0x = *(u32*)((u32)&D_0034dc98 + (s32)(0));
+    u32 a0x = *(u32*)((u32)&ys_cache_buff_heap + (s32)(0));
     u32 t6 = *(u32*)((u32)a0x + (s32)(0));
     u32 t7 = *(u32*)((u32)t6 + (s32)(4));
     ((void(*)(u32,u32))t7)(a0x, a1);
@@ -9351,11 +9351,11 @@ extern "C" u32 func_001883d8(...);
 void func_00188120(u32 a0, u32 a1);
 
 extern "C" u32 YS__ACT__callback(...);
-extern u8 D_01c60bc8;
+extern u8 ys_act_damage_args;
 
 void duplicate_unplaced_001883f8(u32 a0, u32 a1) {
     u32 t4 = a1;
-    u32 t6 = (u32)&D_01c60bc8;
+    u32 t6 = (u32)&ys_act_damage_args;
     u32 t7 = (u32)((s32)t6 + (0));
     u32 t5 = *(u32*)((u32)a0 + (s32)(136));
     *(u32*)((u32)t6 + (s32)(0)) = t5;
@@ -9364,10 +9364,10 @@ void duplicate_unplaced_001883f8(u32 a0, u32 a1) {
 }
 
 extern "C" u32 YS__ACT__callback(...);
-extern u8 D_01c60bd0;
+extern u8 ys_act_reflect_args;
 
 void duplicate_unplaced_00188430(u32 a0, u32 a1, u32 a2) {
-    u32 t6 = (u32)&D_01c60bd0;
+    u32 t6 = (u32)&ys_act_reflect_args;
     u32 t7 = (u32)((s32)t6 + (0));
     u32 t4 = a2;
     u32 t5 = *(u32*)((u32)a0 + (s32)(136));
@@ -9563,11 +9563,11 @@ void idset256_remove(u32 a0, u32 a1);  // 0x001954f8: definition moved into src/
 
 extern "C" u32 idset_group_init(...);
 extern u8 ys_unit_group_table;
-extern u8 D_0034fa78;
+extern u8 fieldobj_mark_history;
 
 void duplicate_unplaced_00195750(void) {
     idset_group_init((u32)&ys_unit_group_table);
-    idset_group_init((u32)&D_0034fa78);
+    idset_group_init((u32)&fieldobj_mark_history);
 }
 
 extern "C" u32 YS__DATABUFF__Read(...);
@@ -9636,7 +9636,7 @@ extern "C" u32 YS__UNIT_DATA_OBJ__appear(...);
 void func_00199938(u32 a0, u32 a1);  // 0x00199938: definition moved into src/anon/unit_00199688.cpp
 
 extern u8 ys_unit_group_state;
-extern u8 D_01c62198;
+extern u8 ys_unit_group_pool;
 
 u32 unit_group_sum_remaining(void);  // 0x0019abe8: definition moved into src/anon/unit_00199688.cpp
 
@@ -9746,7 +9746,7 @@ void YS__FADE__start(u32, f32, f32, f32);
 
 void func_0019ed78(u32 a0, f32 a1);  // 0x0019ed78: definition moved into src/anon/unit_0019ea10.cpp
 
-extern u8 D_0032de28;
+extern u8 ys_area_flag_bits;
 
 void ys_area_flags_clear(void);  // 0x0019ef30: definition moved into src/anon/unit_0019ee80.cpp
 
@@ -9799,12 +9799,12 @@ extern "C" u32 func_001dc620(...);
 
 // 0016e1c0: moved to src/anon/unit_0016d2e0.cpp
 extern "C" u32 func_001796e8(...);
-extern u8 D_01c5f480;
+extern u8 ys_trap_obj_result_vec;
 
 void func_00174190(u32 a0);  // 0x00174190: definition moved into src/anon/unit_00171e58.cpp
 
 extern "C" u32 YS__TARGET__get_pos(...);  // vec4_from_arg
-extern u8 D_01c5f480;
+extern u8 ys_trap_obj_result_vec;
 
 void func_00174558(u32 a0);  // 0x00174558: definition moved into src/anon/unit_00171e58.cpp
 void duplicate_unplaced_00198ea8(u32 a0, u32 a1) {
@@ -10127,8 +10127,8 @@ void sa__MUSICAL__setSuccess();  // 0x00224828: definition moved into src/anon/u
 s32 musical_update_max_combo();  // 0x00224890: definition moved into src/anon/unit_00224780.cpp
 
 void duplicate_unplaced_00224950(u32 a0) {
-    *(u8*)&D_0035dadc = 1;
-    *(u32*)&D_0035dae0 = a0;
+    *(u8*)&musical_combo_pending = 1;
+    *(u32*)&musical_combo_pending_arg = a0;
 }
 
 void func_00224b88(u32 a0);  // 0x00224b88: definition moved into src/anon/unit_00224780.cpp
@@ -10145,14 +10145,14 @@ u32 duplicate_unplaced_00225640(u32 a0, u32 a1, u32 a2) {
     u32 s16 = a2;
     u32 s17 = a1;
     u32 v = func_00227818(a0);
-    u32 r = sa__EVENT_ALLOC__alloc(*(u32*)&D_0035dae4, v, s16);
+    u32 r = sa__EVENT_ALLOC__alloc(*(u32*)&sa_event_bgm_heap, v, s16);
     return sa__READ_WK__set_buffer(r, s17, s16);
 }
 
 extern "C" void read_wk_clear(...);
 extern "C" u32 func_00225a30(...);
 void duplicate_unplaced_00225690(u8* a0) {
-    event_heap_free(*(u32*)&D_0035dae4, ((Ta80ReadWk*)a0)->buffer);
+    event_heap_free(*(u32*)&sa_event_bgm_heap, ((Ta80ReadWk*)a0)->buffer);
     read_wk_clear((u32)a0);
 }
 
@@ -10372,14 +10372,14 @@ void Tz__LayMsg__SetLayNum(u32 a0, u32 a1);  // 0x0023f778: definition moved int
 void Tz__LayMsg__SetSeqNum(u32 a0, u32 a1);  // 0x0023f7a8: definition moved into src/anon/unit_0023f5b8.cpp
 
 void duplicate_unplaced_0023fb00(u32 a0) {
-    D_0035ebe0 = a0;
+    save_stack_heap = a0;
     save_stack_alloc();
     save_stack_count = 0;
 }
 
 void duplicate_unplaced_0023fb28() {
     save_stack_free();
-    D_0035ebe0 = 0;
+    save_stack_heap = 0;
     save_stack_count = 0;
 }
 
@@ -10388,7 +10388,7 @@ u32 global_heap_alloc_caller(u32 a0);  // 0x0023fb58: definition moved into src/
 void duplicate_unplaced_0023fb90(u32 a0) {
     if (a0 != 0) {
         u32 a1 = a0;
-        a0 = D_0035ebe0;
+        a0 = save_stack_heap;
         u32 t6 = *(u32*)a0;
         u32 slot_04 = ((Ta80Vtbl*)t6)->slot_04;
         ((void(*)(u32, u32))slot_04)(a0, a1);
@@ -10507,7 +10507,7 @@ u32 tz_heap_alloc_caller(u32 a0);  // 00242330: moved to src/tozawa/crc.cpp (lin
 void duplicate_unplaced_00242368(u32 a0) {
     if (a0 != 0) {
         u32 a1 = a0;
-        a0 = D_0035ecbc;
+        a0 = tz_heap_allocator;
         u32 t6 = *(u32*)a0;
         u32 slot_04 = ((Ta80Vtbl*)t6)->slot_04;
         ((void(*)(u32, u32))slot_04)(a0, a1);
@@ -10868,8 +10868,8 @@ void duplicate_unplaced_00284ea8() {
     u32 a0 = func_00103580();
     u32 vt = *(u32*)a0;
     u32 fn = ((Ta80Vtbl*)vt)->slot_04;
-    ((void(*)(u32, u32))fn)(a0, *(u32*)(u32)&D_0035f2c0);
-    *(u32*)(u32)&D_0035f2c0 = 0u;
+    ((void(*)(u32, u32))fn)(a0, *(u32*)(u32)&ending_sound_buffer);
+    *(u32*)(u32)&ending_sound_buffer = 0u;
 }
 
 void func_00285418();  // 0x00285418: definition moved into src/anon/unit_002853b8.cpp
@@ -11415,7 +11415,7 @@ void Ti__MGObj__set_matrix_2(u32 a0, u32 a1);  // 0x002d0bd8: definition moved i
 void duplicate_unplaced_002d0ef0(u32 a0, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(a0, a1, 11, a2, a3);
     *(u32*)a0 = (u32)ti_mg_player_vtable;
-    D_00362050 = a0;
+    ti_mg_player_instance = a0;
     YS__UNIT__SetPlayer(a0);  // store_global_35ed04
 }
 
@@ -11995,7 +11995,7 @@ extern "C" void func_001a1c90(u32, u32, s32) asm("_ZN2YS5SHEET11start_driveEii")
 void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2);  // 0x001a2438: definition moved into src/anon/unit_0019fb70.cpp
 
 void duplicate_unplaced_001a3a50(void) {
-    func_00170518(D_00350748, 1000, 0);
+    func_00170518(ys_effect_bar_file_name, 1000, 0);
 }
 
 // 001a49d8: moved to src/anon/unit_001a3e70.cpp

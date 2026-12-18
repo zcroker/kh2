@@ -54,7 +54,7 @@ extern Ob* jiminy_layout asm("jiminy_layout");
 extern void* jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern Ob* jiminy_light_cur asm("jiminy_light_cur");
 extern u8* jiminy_seq_tbl asm("jiminy_seq_tbl");
-extern u8 D_0035f220 asm("D_0035f220");
+extern u8 jiminy_hide_cursor asm("jiminy_hide_cursor");
 extern u8 jiminy_menu_hide_light_cursor asm("jiminy_menu_hide_light_cursor");
 extern T32* D_0035f224 asm("D_0035f224");
 extern s8 D_0035f228 asm("D_0035f228");
@@ -196,7 +196,7 @@ void func_00274460(void) {
     }
     Tz__MenuCursor__SetPri(D_0035f13c, -1);
     jiminy_world_no = D_0035f13c = -1;
-    D_0035f220 = 0;
+    jiminy_hide_cursor = 0;
     jiminy_menu_hide_light_cursor = 0;
     Tz__SelHist__Exit();
     Tz__UnitLoad__Exit();
@@ -867,7 +867,7 @@ extern void* jiminy_list_sel asm("jiminy_list_sel");
 extern VObj* D_0035f208 asm("D_0035f208");
 extern void* jiminy_layout asm("jiminy_layout");
 extern u32 jiminy_light_cur asm("jiminy_light_cur");
-extern u8 D_0035f220 asm("D_0035f220");
+extern u8 jiminy_hide_cursor asm("jiminy_hide_cursor");
 extern u8 jiminy_menu_hide_light_cursor asm("jiminy_menu_hide_light_cursor");
 static inline bool busy_00275438(u8* v) { return ((DkSprite*)v)->parent_seq || ((DkSprite*)v)->parent; }
 static inline void tailL() { if (func_0028d6e8(jiminy_light_cur)) func_0028d5d0(jiminy_light_cur); }
@@ -899,7 +899,7 @@ void Tz__Jiminy__Draw(void) {
     if (func_00287db0()) return;
     p = jiminy_list_sel;
     if (mode != 7 && mode != 9 && mode != 26 && mode != 34) {
-        if (!D_0035f220) {
+        if (!jiminy_hide_cursor) {
             if (func_0028acc8(p) && func_00287cd0() == 1) {
                 if (!Tz__MenuCursor__isExist(0)) {
                     Tz__Jiminy__CreateCursor(0, func_002891d0(p));
@@ -1640,14 +1640,14 @@ s32 func_00276688(void) { return 0; }
 
 // 00276690 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 00276690
-extern u8 D_0035f220 asm("D_0035f220");
+extern u8 jiminy_hide_cursor asm("jiminy_hide_cursor");
 void Tz_Jiminy_SetHideLightCursor(bool value) asm("_ZN2Tz6Jiminy18SetHideLightCursorEb");
 // Sets the Journal hide cursor flag and hides or shows the light cursor too.
 /*TARGET 00276690*/
 void Tz_Jiminy_SetHideCursor(bool value) asm("_ZN2Tz6Jiminy13SetHideCursorEb");
 void Tz_Jiminy_SetHideCursor(bool value) {
     u32 v = (u32)value & 0xffu;
-    D_0035f220 = (u8)v;
+    jiminy_hide_cursor = (u8)v;
     Tz_Jiminy_SetHideLightCursor(value);
 }
 }  // Tz

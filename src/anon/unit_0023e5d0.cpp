@@ -516,7 +516,7 @@ f32* Tz__DrawObj__GetBoneMatrix(f32* out, u8* obj, u32 a2) {
 
 // 0023ed00 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023ed00 {
-extern u8  D_0035eb80 asm("D_0035eb80");
+extern u8  menu_pad_map_pushed asm("menu_pad_map_pushed");
 extern u8  D_0035eb81 asm("D_0035eb81");
 void pad_push_button_map(...) asm("pad_push_button_map");
 // Saves the button map and switches to the menu one, if asked.
@@ -525,14 +525,14 @@ void Tz__MenuPad__Push() asm("_Z17Tz__MenuPad__Pushv");
 void Tz__MenuPad__Push() {
     if (D_0035eb81 != 0) {
         pad_push_button_map();
-        D_0035eb80 = 1;
+        menu_pad_map_pushed = 1;
     }
 }
 }  // namespace n0023ed00
 
 // 0023ed38 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023ed38 {
-extern u8  D_0035eb80 asm("D_0035eb80");
+extern u8  menu_pad_map_pushed asm("menu_pad_map_pushed");
 extern u8  D_0035eb81 asm("D_0035eb81");
 void pad_pop_button_map(...) asm("pad_pop_button_map");
 void set_global_byte1(...) asm("set_global_byte1");
@@ -545,16 +545,16 @@ void menubase_restore_pad_map() {
         set_global_byte1();  // set_global_byte1
     }
     pad_pop_button_map();
-    D_0035eb80 = 0;
+    menu_pad_map_pushed = 0;
 }
 }  // namespace n0023ed38
 
 // 0023ed78 (was gap)
 namespace n0023ed78 {
-extern u8 D_0035eb80 asm("D_0035eb80");
+extern u8 menu_pad_map_pushed asm("menu_pad_map_pushed");
 extern u8 D_0035eb81 asm("D_0035eb81");
 void func_0023ed78(void) asm("func_0023ed78");
-void func_0023ed78(void) { D_0035eb80 = 0; D_0035eb81 = 1; }
+void func_0023ed78(void) { menu_pad_map_pushed = 0; D_0035eb81 = 1; }
 }  // namespace n0023ed78
 
 // 0023ed90 (was src/anon/tiny.cpp)

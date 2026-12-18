@@ -256,7 +256,7 @@ extern u8 dk_blur_ft4[] asm("dk_blur_ft4");
 extern f32 D_00349390 asm("D_00349390");
 extern s32 D_00349394 asm("D_00349394");
 extern f32 D_00349398 asm("D_00349398");
-extern u8 D_0034939c asm("D_0034939c");
+extern u8 dk_blur_enable asm("dk_blur_enable");
 extern u8 dk_blur_type asm("dk_blur_type");
 extern u8 D_0034939e asm("D_0034939e");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
@@ -275,7 +275,7 @@ f32 f14a500_FixRadian(f32) asm("_ZN2YS4MATH9FixRadianEf");
 void dk__Blur__update(void) asm("dk__Blur__update");
 void dk__Blur__update(void)
 {
-    if (!D_0034939c) {
+    if (!dk_blur_enable) {
         D_0034939e = 1;
         return;
     }
@@ -325,7 +325,7 @@ void dk__Blur__init(void) {
     func_0013edd0(dk_blur_ft4, 0.0f);
     func_0014b248(dk_blur_ft4, 112);
     func_0013ee38(dk_blur_ft4, 340);
-    D_0034939c = 0;
+    dk_blur_enable = 0;
 }
 
 // 0014a768: dk::Blur::setBlurAlpha
@@ -352,7 +352,7 @@ void dk__Blur__setBlurType(u8 t) { dk_blur_type = t; }
 // 0014a7f8: dk::Blur::setBlurFlag
 void dk__Blur__setEnable(u8 f) asm("_Z19dk__Blur__setEnablejjjj");
 void dk__Blur__setEnable(u8 f) {
-    D_0034939c = f;
+    dk_blur_enable = f;
     if (f == 0) dk__Blur__setBlurRot(1, 0.0f);
 }
 

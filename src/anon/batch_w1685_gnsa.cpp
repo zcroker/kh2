@@ -64,7 +64,7 @@ struct W1685Fade {
 };
 f32 W1685_fixRadian(f32) asm("_ZN2YS4MATH9FixRadianEf");
 extern "C" {
-extern s32 D_003616ec;
+extern s32 se3d_distance_scale;
 W1685Cam* kn__getCamera(s32);
 f32 YS__MATH__VectorAngle(W1685Vec, W1685Vec);
 
@@ -76,7 +76,7 @@ void se3d_calc_distance_volume(W1685Fade* p)
     W1685Mtx* pm = &m;
     pm->applyPoint(d, p->pos);
     f32 len = d.length();
-    s32 v = (s32)(len * len / D_003616ec);
+    s32 v = (s32)(len * len / se3d_distance_scale);
     if (v >= 16384) p->fade = 0;
     else p->fade = 16383 - v;
     if (p->fade < p->fadeMin) p->fade = p->fadeMin;

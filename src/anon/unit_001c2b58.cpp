@@ -41,12 +41,12 @@ u32 func_001c2b58(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001c2b70 from src/anon/batch_w12.cpp
 namespace n001c2b70 {
-extern s32 D_01d49530[8] asm("D_01d49530");
-extern s32 D_01d49550 asm("D_01d49550");
+extern s32 ys_hitmark_slots[8] asm("ys_hitmark_slots");
+extern s32 ys_hitmark_next asm("ys_hitmark_next");
 // Clears the eight hit mark slots and their count.
 void YS__HITMARK__Init(void) asm("YS__HITMARK__Init");
 void YS__HITMARK__Init(void) {
-    s32* p = D_01d49530;
+    s32* p = ys_hitmark_slots;
     s32 i = 7;
     do {
         *p = 0;
@@ -54,18 +54,18 @@ void YS__HITMARK__Init(void) {
 
         p++;
     } while (i >= 0);
-    D_01d49550 = 0;
+    ys_hitmark_next = 0;
 }
 }  // namespace n001c2b70
 
 // ---- 001c2ba8 from src/anon/batch_w29.cpp
 namespace n001c2ba8 {
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
-extern u32 D_01d49530[] asm("D_01d49530");
+extern u32 ys_hitmark_slots[] asm("ys_hitmark_slots");
 // Hit marks: forgets each of the 8 hit mark effects that has finished.
 void YS__HITMARK__Exec(void) asm("YS__HITMARK__Exec");
 void YS__HITMARK__Exec(void) {
-    u32* p = D_01d49530;
+    u32* p = ys_hitmark_slots;
     for (s32 i = 7; i >= 0; i--) {
         if (*p && !func_001dc9d0(*p)) *p = 0;
         p++;
@@ -75,16 +75,16 @@ void YS__HITMARK__Exec(void) {
 
 // ---- 001c2c00 from src/anon/batch_w60.cpp
 namespace n001c2c00 {
-extern void* D_01d49530[8] asm("D_01d49530");
-extern s32 D_01d49550 asm("D_01d49550");
+extern void* ys_hitmark_slots[8] asm("ys_hitmark_slots");
+extern s32 ys_hitmark_next asm("ys_hitmark_next");
 void func_001dc978(void*, f32) asm("func_001dc978");
 // Adds a hit mark effect to the 8-entry ring, fading out the one it replaces.
 void YS__HITMARK__Add(void* x) asm("YS__HITMARK__Add");
 void YS__HITMARK__Add(void* x) {
-    void* o = D_01d49530[D_01d49550];
+    void* o = ys_hitmark_slots[ys_hitmark_next];
     if (o) func_001dc978(o, 4.0f);
-    D_01d49530[D_01d49550] = x;
-    D_01d49550 = (D_01d49550 + 1) % 8;
+    ys_hitmark_slots[ys_hitmark_next] = x;
+    ys_hitmark_next = (ys_hitmark_next + 1) % 8;
 }
 }  // namespace n001c2c00
 

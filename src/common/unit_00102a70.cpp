@@ -24,7 +24,7 @@ extern u32 D_0032b994_w asm("field_keep_word");
 void area_start_thread(u32);
 void area_start_by_entrance(u8, u8, u8);
 extern u8 save_data[];
-extern s8 D_0032bb10;
+extern s8 area_last_arrived;
 void func_00226a70(void);
 void func_0013ef70(void);
 void dk__JumpEffect__outByType(s32);
@@ -48,7 +48,7 @@ void func_00102a70(TASK* t) {
     func_00226a70();
     func_0013ef70();
     dk__JumpEffect__outByType(1);
-    D_0032bb10 = -1;
+    area_last_arrived = -1;
 }
 
 // 0x102b48 (not in the layout): clears the field flag.

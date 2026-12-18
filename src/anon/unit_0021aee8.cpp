@@ -90,7 +90,7 @@ typedef struct SprWork {
 extern A32 ppp_work_stack_depth asm("ppp_work_stack_depth");
 extern SprWork* ppp_work_stack[] asm("ppp_work_stack");
 extern A32 D_00352c38 asm("D_00352c38");
-extern u8 D_00359110[] asm("D_00359110");
+extern u8 ppp_fog_params[] asm("ppp_fog_params");
 extern u8 D_00359180[] asm("D_00359180");
 extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
@@ -157,7 +157,7 @@ u32 func_0021aee8(MdlHdr* obj, u128* param)
         : "$2", "memory");
     {
     register u8* vtx asm("$20") = h->vtxBuf;
-    u8* tbl = D_00359110;
+    u8* tbl = ppp_fog_params;
     register u8* vend asm("$21");
     spr->vtxBase.p = vtx;
     u8* e = h->vtxBuf + obj->nVtx * 16;
@@ -1890,7 +1890,7 @@ extern u64 D_0032b840[6] asm("D_0032b840");
 extern u64 D_0032b880[6] asm("D_0032b880");
 extern f32 D_0032b8c0[4] asm("D_0032b8c0");
 extern DmaTag D_0032b8e0 asm("D_0032b8e0");
-extern f32 D_00359110[4] asm("D_00359110");
+extern f32 ppp_fog_params[4] asm("ppp_fog_params");
 extern s32 D_00352bf4 asm("D_00352bf4");
 extern u64 D_01da9010[] asm("D_01da9010");
 extern u64 D_01daa930[] asm("D_01daa930");
@@ -1988,10 +1988,10 @@ void func_0021c9b0(void) {
     p[4] = (u64)(*zbp | 0x31000000) | (0ULL << 32);
     p[5] = 0x4e;
     p = (u64*)D_0032b8c0;
-    ((f32*)p)[0] = D_00359110[0];
-    ((f32*)p)[1] = D_00359110[1];
-    ((f32*)p)[2] = D_00359110[2];
-    ((f32*)p)[3] = D_00359110[3];
+    ((f32*)p)[0] = ppp_fog_params[0];
+    ((f32*)p)[1] = ppp_fog_params[1];
+    ((f32*)p)[2] = ppp_fog_params[2];
+    ((f32*)p)[3] = ppp_fog_params[3];
     D_0032b8e0.qwc = 374;
     D_0032b8e0.id = 0x30;
     D_0032b8e0.next = (u32)D_01daa930;

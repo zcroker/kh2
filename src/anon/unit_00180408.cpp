@@ -224,7 +224,7 @@ u32 YS__OBJ__SearchByPart(u32) asm("YS__OBJ__SearchByPart");
 u32 func_001d14a0(void) asm("func_001d14a0");
 void YS__CHANGEFORM__Capture(u32, u32) asm("YS__CHANGEFORM__Capture");
 extern u32 dk_blind_collision_buf asm("dk_blind_collision_buf");
-extern u32 D_0034aa94 asm("D_0034aa94");
+extern u32 dk_blind_collision_count asm("dk_blind_collision_count");
 void bc_make(void) asm("_ZN2dk14BlindCollision4makeEv");
 void trap_obj_search_by_part(u32* v) asm("_ZN2YS23trap_obj_search_by_partEP8BD_VALUE");
 void trap_player_capture_form(u32* v) asm("_ZN2YS24trap_player_capture_formEP8BD_VALUE");

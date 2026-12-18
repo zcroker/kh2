@@ -1489,7 +1489,7 @@ extern Lst* jiminy_scroll_bar asm("jiminy_scroll_bar");
 struct IStat;
 extern IStat* jiminy_light_cur asm("jiminy_light_cur");
 extern void* jiminy_seq_tbl asm("jiminy_seq_tbl");
-extern u8 D_0035f220 asm("D_0035f220");
+extern u8 jiminy_hide_cursor asm("jiminy_hide_cursor");
 extern u8 jiminy_menu_hide_light_cursor asm("jiminy_menu_hide_light_cursor");
 extern u8 D_0035f222 asm("D_0035f222");
 extern T32* D_0035f224 asm("D_0035f224");
@@ -1639,7 +1639,7 @@ void func_00273fa0(void) {
         D_0035f222 = 1;
         Tz__MenuBasic__StartFade(func_002766c0);
     }
-    D_0035f220 = 0;
+    jiminy_hide_cursor = 0;
     jiminy_menu_hide_light_cursor = 0;
     Tz__JmTreasure__Init();
     Tz__JmNewInfo__Init();

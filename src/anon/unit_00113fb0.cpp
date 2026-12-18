@@ -413,7 +413,7 @@ void kn__FriendSaveRam__FriendSaveRam(u32 frSaveRam) {
 // 001145b0 (was src/anon/batch_w65.cpp)
 namespace n001145b0 {
 // Index of x in the 7-entry table, else 7 + secondary lookup.
-extern s16 D_00345d30[] asm("D_00345d30");
+extern s16 kn_friend_save_ram_item_ids[] asm("kn_friend_save_ram_item_ids");
 s32 func_00114738(s32) asm("func_00114738");
 // Returns the ally save index of an item: its slot among the 7 fixed items, or 7 plus its other index.
 /*TARGET 001145b0*/
@@ -421,7 +421,7 @@ s32 kn__FriendSaveRam__item2index(s32 x) asm("kn__FriendSaveRam__item2index");
 s32 kn__FriendSaveRam__item2index(s32 x) {
     s32 i;
     for (i = 0; i < 7; i++)
-        if (D_00345d30[i] == x) return i;
+        if (kn_friend_save_ram_item_ids[i] == x) return i;
     return func_00114738(x) + 7;
 }
 }  // namespace n001145b0
@@ -590,7 +590,7 @@ s32 AbilityInfo::item2index(s32 a0) {
 // 00114770 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00114770 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00345f10 asm("D_00345f10");
+extern u8 kn_donald_action_table asm("kn_donald_action_table");
 extern u8 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Donald constructor (base variant): builds the friend personality base, sets his vtable and his
@@ -601,7 +601,7 @@ u32 kn__Donald__Donald_base(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(friendPersonality, a1, a2, a3, a4, a5, a6, a7);
     ((KnFriendPersonality*)friendPersonality)->vtbl = (u32)&kn_donald_vtable;
     ((KnFriendPersonality*)friendPersonality)->action_tbl_size = 20;
-    ((KnFriendPersonality*)friendPersonality)->action_tbl = (s32)&D_00345f10;
+    ((KnFriendPersonality*)friendPersonality)->action_tbl = (s32)&kn_donald_action_table;
     return result;
 }
 }  // namespace n00114770
@@ -609,7 +609,7 @@ u32 kn__Donald__Donald_base(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a
 // 001147b8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001147b8 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00345f10 asm("D_00345f10");
+extern u8 kn_donald_action_table asm("kn_donald_action_table");
 extern u8 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Donald constructor: builds the friend personality base, sets his vtable and his 20-entry table
@@ -620,7 +620,7 @@ u32 kn__Donald__Donald(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u3
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(friendPersonality, a1, a2, a3, a4, a5, a6, a7);
     ((KnFriendPersonality*)friendPersonality)->vtbl = (u32)&kn_donald_vtable;
     ((KnFriendPersonality*)friendPersonality)->action_tbl_size = 20;
-    ((KnFriendPersonality*)friendPersonality)->action_tbl = (s32)&D_00345f10;
+    ((KnFriendPersonality*)friendPersonality)->action_tbl = (s32)&kn_donald_action_table;
     return result;
 }
 }  // namespace n001147b8
@@ -682,7 +682,7 @@ void kn__Donald__deletingDtor(void** p) {
 // 00114888 (gap function, not written before)
 namespace g00114888 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346220 asm("D_00346220");
+extern u8 kn_goofy_action_table asm("kn_goofy_action_table");
 extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Goofy's party AI constructor: builds the base friend personality, sets the Goofy vtable and his
@@ -692,7 +692,7 @@ u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     KnFriendPersonality* friendPersonality = (KnFriendPersonality*)a0;
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 action_tbl = (u32)&D_00346220;
+    u32 action_tbl = (u32)&kn_goofy_action_table;
     u32 r14 = (u32)&D_00340000;
     *(volatile s32*)&friendPersonality->action_tbl = action_tbl;
     r14 = (u32)&kn_goofy_vtable;
@@ -705,7 +705,7 @@ u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 001148d0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n001148d0 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00346220 asm("D_00346220");
+extern u8 kn_goofy_action_table asm("kn_goofy_action_table");
 extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Goofy constructor: builds the friend personality base, sets his vtable and his 18-entry table
@@ -716,7 +716,7 @@ u32 kn__Goofy__Goofy(u32 friendPersonality, u32 a1, u32 a2, u32 a3, u32 a4, u32 
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(friendPersonality, a1, a2, a3, a4, a5, a6, a7);
     ((KnFriendPersonality*)friendPersonality)->vtbl = (u32)&kn_goofy_vtable;
     ((KnFriendPersonality*)friendPersonality)->action_tbl_size = 18;
-    ((KnFriendPersonality*)friendPersonality)->action_tbl = (s32)&D_00346220;
+    ((KnFriendPersonality*)friendPersonality)->action_tbl = (s32)&kn_goofy_action_table;
     return result;
 }
 }  // namespace n001148d0

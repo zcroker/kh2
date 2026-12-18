@@ -841,12 +841,12 @@ u32 ryj__EFFECT__texcommon_read_callback(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001dcd88 from src/anon/batch_w6.cpp
 namespace n001dcd88 {
 void YS__FILE__ReadBack(u32, void*, void (*)(void), u32) asm("YS__FILE__ReadBack");
-extern u32 D_00352aec asm("D_00352aec");
-extern u8 D_01d5bb40 asm("D_01d5bb40");
+extern u32 ryj_effect_texcommon_file_name asm("ryj_effect_texcommon_file_name");
+extern u8 ryj_effect_texcommon_buf asm("ryj_effect_texcommon_buf");
 void ryj__EFFECT__texcommon_read_callback(void) asm("ryj__EFFECT__texcommon_read_callback");
 void ryj__EFFECT__load_texcommon(void) asm("ryj__EFFECT__load_texcommon");
 void ryj__EFFECT__load_texcommon(void) {
-    YS__FILE__ReadBack(D_00352aec, &D_01d5bb40, ryj__EFFECT__texcommon_read_callback, 0);
+    YS__FILE__ReadBack(ryj_effect_texcommon_file_name, &ryj_effect_texcommon_buf, ryj__EFFECT__texcommon_read_callback, 0);
 }
 }  // namespace n001dcd88
 

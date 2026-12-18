@@ -55,7 +55,7 @@ static YS::TARGET s_job_tgt asm("D_01c6cb7c") __attribute__((aligned(4)));
 
 extern u32 menuflag_bits[] asm("menuflag_bits");
 extern u32 ys_status_flags asm("ys_status_flags");
-extern u8 D_0034fa78 asm("D_0034fa78");
+extern u8 fieldobj_mark_history asm("fieldobj_mark_history");
 extern void* ys_fieldobj_vtable[] asm("ys_fieldobj_vtable");
 
 void* f_alloc(u32) asm("func_001050d8");
@@ -141,12 +141,12 @@ void YS__FIELDOBJ__FIELDOBJ(u8* p, u32 a, u32 b) {
 
 void FIELDOBJ_mark_history(void*) asm("_ZN2YS8FIELDOBJ12mark_historyEv");
 void FIELDOBJ_mark_history(void* o) {
-    f_history_set(&D_0034fa78, f_get_serial(o));
+    f_history_set(&fieldobj_mark_history, f_get_serial(o));
 }
 
 u32 FIELDOBJ_is_mark_history(void*) asm("_ZN2YS8FIELDOBJ15is_mark_historyEv");
 u32 FIELDOBJ_is_mark_history(void* o) {
-    return f_history_test(&D_0034fa78, f_get_serial(o));
+    return f_history_test(&fieldobj_mark_history, f_get_serial(o));
 }
 
 // ---- menu flags ----

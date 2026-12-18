@@ -143,7 +143,7 @@ u32 YS__CA_SHIP__IsSkipArea(u8* p, B36* out) {
 // 001d5198 (from src/anon/batch_w56.cpp)
 namespace n001d5198 {
 struct T1d5 { u8 key; u8 val; u16 arg; };
-extern T1d5 D_0036e538[] asm("D_0036e538");
+extern T1d5 ys_ca_ship_arrive_table[] asm("ys_ca_ship_arrive_table");
 u32* func_001ba158(u8*) asm("func_001ba158");
 void func_00181178(u16) asm("func_00181178");
 // Carpet/ship arrival: on entering an area, stores the matching value and runs its flag.
@@ -153,7 +153,7 @@ void YS__CA_SHIP__ArriveArea(u8* p)
     if (p[0] != 16) return;
     u32* r = func_001ba158(p);
     for (u32 i = 0; i < 4; i++) {
-        if (D_0036e538[i].key == p[1]) { *r = D_0036e538[i].val; func_00181178(D_0036e538[i].arg); return; }
+        if (ys_ca_ship_arrive_table[i].key == p[1]) { *r = ys_ca_ship_arrive_table[i].val; func_00181178(ys_ca_ship_arrive_table[i].arg); return; }
     }
 }
 } // n001d5198
@@ -230,15 +230,15 @@ void YS__IMAGE_DATA__set_by_bar(u32* out, u32 a, s32 b) {
 // 001d53e8 (from src/anon/batch_w38.cpp)
 namespace n001d53e8 {
 u32 YS__DATABUFF__ReadBar(const char*) asm("YS__DATABUFF__ReadBar");
-extern const char D_0036e598[] asm("D_0036e598");
-extern u32 D_0035276c asm("D_0035276c");
+extern const char ys_mission_table_slct_tag[] asm("ys_mission_table_slct_tag");
+extern u32 ys_mission_table_file_name asm("ys_mission_table_file_name");
 u8* bar_find_named(u32, s32, u32, s32) asm("bar_find_named");
 void sys_table_set_slct(u32) asm("sys_table_set_slct");
 // Loads the mission table file and selects the table for the current world.
 void YS__MISSION_TABLE__Init(void) asm("YS__MISSION_TABLE__Init");
 void YS__MISSION_TABLE__Init(void) {
-    u32 v = YS__DATABUFF__ReadBar((const char*)D_0035276c);
-    const char* s = D_0036e598;
+    u32 v = YS__DATABUFF__ReadBar((const char*)ys_mission_table_file_name);
+    const char* s = ys_mission_table_slct_tag;
     sys_table_set_slct(((BarEntry*)bar_find_named(v, -1, s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24), 0))->data);
 }
 } // n001d53e8

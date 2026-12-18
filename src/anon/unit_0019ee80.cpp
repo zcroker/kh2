@@ -38,11 +38,11 @@
 
 // ---- 0019ee80 from src/anon/tiny_auto80_solver.cpp (rewritten without volatile: under -g gcc fills the delay slot itself)
 namespace n0019ee80 {
-extern u8 D_0032de28[] asm("D_0032de28");
+extern u8 ys_area_flag_bits[] asm("ys_area_flag_bits");
 // Sets one bit in a bit table row.
 void set_bit_in_table(s32 a, u32 b) asm("_Z16set_bit_in_tablejjjjjjjj");
 void set_bit_in_table(s32 a, u32 b) {
-    u8* p = D_0032de28 + a * 8;
+    u8* p = ys_area_flag_bits + a * 8;
     p += (b >> 5) * 4;
     *(u32*)p |= 1 << (b & 31);
 }
@@ -51,22 +51,22 @@ void set_bit_in_table(s32 a, u32 b) {
 // ---- 0019eeb8 from src/anon/batch_w36.cpp
 namespace n0019eeb8 {
 s32 YS__AREAINFO__IsKnown(u32, s32) asm("YS__AREAINFO__IsKnown");
-extern u32 D_0032de28[][2] asm("D_0032de28");
+extern u32 ys_area_flag_bits[][2] asm("ys_area_flag_bits");
 static inline s32 bit_test(const u32* bits, u32 n) { return (bits[n >> 5] & (1 << (n & 31))) != 0; }
 s32 ys_area_is_known_or_flagged(s32 a, u32 b) asm("ys_area_is_known_or_flagged");
 s32 ys_area_is_known_or_flagged(s32 a, u32 b) {
     if (YS__AREAINFO__IsKnown(b, a)) return 1;
-    return bit_test(D_0032de28[a], b);
+    return bit_test(ys_area_flag_bits[a], b);
 }
 }  // namespace n0019eeb8
 
 // ---- 0019ef30 from src/anon/tiny_auto80_queue.cpp
 namespace n0019ef30 {
-extern u8 D_0032de28 asm("D_0032de28");
+extern u8 ys_area_flag_bits asm("ys_area_flag_bits");
 // Clears the per-area flag words.
 void ys_area_flags_clear(void) asm("_Z19ys_area_flags_clearv");
 void ys_area_flags_clear(void) {
-    u32 t7 = (u32)&D_0032de28;
+    u32 t7 = (u32)&ys_area_flag_bits;
     s32 t6 = 18;
     do {
         *(u32*)((u32)t7 + (s32)(0)) = 0u;

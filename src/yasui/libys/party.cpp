@@ -1646,7 +1646,7 @@ struct W1669Tri { u32 a, b; f32 c; };
 extern W1669Pair ti_path_list asm("ti_path_list");
 extern W1669Pair ti_interval_voice_list asm("ti_interval_voice_list");
 extern W1669Pair menu_window_list asm("menu_window_list");
-extern W1669Tri D_004574b8 asm("D_004574b8");
+extern W1669Tri dk_vsync_game_speed_lerp asm("dk_vsync_game_speed_lerp");
 void func_001a1460(u32) asm("_ZN2YS5SHEET6reloadEv");
 void func_001bc688(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 f32 kn__vrandf_range(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");

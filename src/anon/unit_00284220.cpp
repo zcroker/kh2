@@ -77,7 +77,7 @@ struct Seq436 : Seq408 {
 struct Obj56 { u8 b[56]; Obj56(s32 a, s32 c) { select_init_with_tables(this, a, c); } static void* operator new(u32 n) { return Tz__Select__Alloc(n); } };
 struct Obj444 : MenuObj { u8 b[444]; Obj444() { func_0028d140(this); } };
 
-extern s32 D_0035f2c0 asm("D_0035f2c0");
+extern s32 ending_sound_buffer asm("ending_sound_buffer");
 extern Lay28* D_0035f2c4 asm("D_0035f2c4");
 extern s32 ending_layout asm("ending_layout");
 extern Lay8360* ending_work asm("ending_work");
@@ -96,7 +96,7 @@ void func_00284088(void) {
     if (!func_002887c8()) {
         func_002ba848(960);
         dk__BGSE__terminate();
-        D_0035f2c0 = 0;
+        ending_sound_buffer = 0;
         set_flag();
         TITLE__SetFindClearKH2(1);
     }
@@ -574,7 +574,7 @@ void sound_stream_init(u32) asm("sound_stream_init");
 void sound_stream_start(void*, s32, s32, s32) asm("sound_stream_start");
 // 0x00269ef8: definition moved into src/anon/unit_00269a60.cpp
 
-extern u32 D_0035f2c0 asm("D_0035f2c0");
+extern u32 ending_sound_buffer asm("ending_sound_buffer");
 extern u8 str_vagstream_end_piano_vas[] asm("str_vagstream_end_piano_vas");
 // Ending credits: allocates and starts the sound stream.
 /*TARGET 00284e40*/
@@ -583,7 +583,7 @@ void Tz__Ending__SoundSetup(void) {
     void** o = (void**)func_00103580();
     u32 v = (**(AllocFn**)o)(o, 0x48800, 0);
     u32 a = (v + 63) & ~63;
-    D_0035f2c0 = v;
+    ending_sound_buffer = v;
     sound_stream_init(a);
     sound_stream_start(str_vagstream_end_piano_vas, 16383, 0, 0);
 }
@@ -593,7 +593,7 @@ void Tz__Ending__SoundSetup(void) {
 namespace n00284ea8 {
 struct VObj { void (**vt)(...); };
 typedef void (*VFn)(void*, void*);
-extern u32 D_0035f2c0 asm("D_0035f2c0");
+extern u32 ending_sound_buffer asm("ending_sound_buffer");
 void global_cleanup(void) asm("global_cleanup");
 VObj* func_00103580(void) asm("func_00103580");
 // Ending: cleans up and frees the ending sound buffer.
@@ -602,8 +602,8 @@ void Tz__Ending__SoundBufferFree(void) asm("Tz__Ending__SoundBufferFree");
 void Tz__Ending__SoundBufferFree(void) {
     global_cleanup();
     VObj* o = func_00103580();
-    ((VFn)o->vt[1])(o, (void*)D_0035f2c0);
-    D_0035f2c0 = 0;
+    ((VFn)o->vt[1])(o, (void*)ending_sound_buffer);
+    ending_sound_buffer = 0;
 }
 }  // namespace n00284ea8
 

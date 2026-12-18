@@ -71,7 +71,7 @@ void AREA__ClearMapJumpExec();
 
 u32 TASK__kill(...);
 
-extern s8 D_0032bb10;
+extern s8 area_last_arrived;
 
 struct S00104e98 {
     u32 unk0;
@@ -280,9 +280,9 @@ extern u32 D_0032a780;
 
 extern u32 D_00347cac;
 
-extern u8 D_00347cb4;
+extern u8 kn_vif1_busy;
 
-extern u32 D_00347cb0;
+extern u32 kn_vif1_dmac_handler_id;
 
 void forward_sub24_to_133980(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
@@ -290,7 +290,7 @@ void kn__Vif1PacketBuffer__getFreeSize(u32 a0);
 
 extern u32 kn_vif1_packet_buffer;
 
-extern u32 D_0032a870;
+extern u32 kn_vif1_end_packet;
 
 extern u32 D_0032a850;
 
@@ -418,7 +418,7 @@ void dk__COMMAND_DRAW__resetBGskip(void);
 
 void dk__Obj2D__resetLocalPauseGroup(u32 a0);
 
-extern u8 D_003485fc;
+extern u8 dk_gauge_draw_on;
 
 u32 func_001391c8(...);
 
@@ -1491,7 +1491,7 @@ typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 
 void party_move_member_to_last(u32 a0, u32 a1);
 
-extern u32 D_00351180;
+extern u32 ys_changein_thread;
 
 extern u32 ys_mutex_1;
 
@@ -1586,7 +1586,7 @@ void YS__OBJOCC__Init();
 
 extern u32 D_00351210;
 
-extern u32 D_01d48db8;
+extern u32 ys_control_off_bits;
 
 extern u32 D_00351214;
 
@@ -2221,7 +2221,7 @@ struct Fade {
 };
 }
 
-extern u32 D_0035dd08[];
+extern u32 sa_event_jump_list[];
 
 extern u32 D_0035de60;
 
@@ -2291,7 +2291,7 @@ void sa__EVENT__Init();
 
 void sa__EVENT__initSecretMovie();
 
-extern u8 D_0035db00;
+extern u8 sa_event_read_heap;
 
 u32 func_00227818();
 
@@ -2628,7 +2628,7 @@ void func_0023d368(void);
 
 extern u32 region_data_language;
 
-extern u8 D_00371830;
+extern u8 submenu_lead_data_path_fmt;
 
 
 
@@ -3621,7 +3621,7 @@ extern u32 D_0035f28c;
 
 extern s16 D_0035f2a2;
 
-extern s16 D_0035f280;
+extern s16 help_mess_current_id;
 
 extern u32 item_pic_draw_sprite;
 
@@ -3672,7 +3672,7 @@ u32 Tz__Ending__Control(void);
 
 void Tz__Ending__Draw(void);
 
-extern u32 D_0035f2c0;
+extern u32 ending_sound_buffer;
 
 extern u8 str_vagstream_end_piano_vas;
 
@@ -3814,7 +3814,7 @@ s16 field16;
 
 extern s32 menu_cursor_count;
 
-extern u32 D_0035f410;
+extern u32 menu_cursor_deleted_mask;
 
 u32 record408_alloc_init(...);
 
@@ -4137,7 +4137,7 @@ extern s8 D_0035f5a0;
 
 extern s8 jm_album_load_index;
 
-extern s8 D_0035f5a2;
+extern s8 jm_album_file_requested;
 
 extern s8 jm_album_gra_load_requested;
 

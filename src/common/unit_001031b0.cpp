@@ -282,7 +282,7 @@ extern u32 SR_0032ba18 asm("D_0032ba18");
 extern u32 SR_0032ba20 asm("menu_next_id");
 extern u8 SR_0032ba28 asm("D_0032ba28");
 extern u32 SR_0032ba2c asm("D_0032ba2c");
-extern u32 SR_0032ba34 asm("D_0032ba34");
+extern u32 SR_0032ba34 asm("menu_pause_exit_callback");
 
 // 0x103550: MENU::getType().
 namespace MENU {
@@ -584,23 +584,23 @@ void MENU__pauseExecTask(void* task)
 #undef menu_mode
 
 extern "C" {
-extern void (*D_0032ba34__b14)(void) asm("D_0032ba34");
+extern void (*D_0032ba34__b14)(void) asm("menu_pause_exit_callback");
 extern s32 D_0032ba04__b14 asm("D_0032ba04");
 void MENU__SetPauseExitCallBack__b14(s32) asm("MENU__SetPauseExitCallBack");
-#define D_0032ba34 D_0032ba34__b14
+#define menu_pause_exit_callback D_0032ba34__b14
 #define D_0032ba04 D_0032ba04__b14
 #define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b14
 // 0x1039f8: runs the registered hook if any, otherwise sets the state to 3.
 void MENU__pauseExit(void) {
-    if (D_0032ba34) {
-        D_0032ba34();
+    if (menu_pause_exit_callback) {
+        menu_pause_exit_callback();
         MENU__SetPauseExitCallBack(0);  // set_hook_ptr
         return;
     }
     D_0032ba04 = 3;
 }
 }
-#undef D_0032ba34
+#undef menu_pause_exit_callback
 #undef D_0032ba04
 #undef MENU__SetPauseExitCallBack
 

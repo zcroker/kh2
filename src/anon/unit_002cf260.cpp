@@ -111,14 +111,14 @@ struct SubQ_w8024 { s32 x; SubQ_w8024() { func_002cf268(this, 0); } };
 struct ElemQ_w8024 { s32 a; SubQ_w8024 b; s32 c[8]; ElemQ_w8024() : a(0) { c[0]=0; c[1]=0; c[2]=0; c[3]=0; c[4]=0; c[5]=0; c[6]=0; c[7]=0; } };
 extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
 extern ElemQ_w8024* ti_mg_obj_members asm("ti_mg_obj_members");
-extern s32 D_00361fa8 asm("D_00361fa8");
+extern s32 ti_mg_obj_count asm("ti_mg_obj_count");
 // Allocates the work array for n minigame objects.
 /*TARGET 002cf320*/
 void Ti__MGObj__alloc_work(s32 n) asm("Ti__MGObj__alloc_work");
 void Ti__MGObj__alloc_work(s32 n)
 {
     ti_mg_obj_member_count = n;
-    D_00361fa8 = 0;
+    ti_mg_obj_count = 0;
     ti_mg_obj_members = 0;
     if (n > 0) ti_mg_obj_members = new (func_001050c8()) ElemQ_w8024[n];
     else ti_mg_obj_members = 0;
@@ -186,7 +186,7 @@ struct Ctx2cf {
     u32 f92;
 };
 extern Ctx2cf* ti_mini_game_current asm("ti_mini_game_current");
-extern s32 D_00361fa8 asm("D_00361fa8");
+extern s32 ti_mg_obj_count asm("ti_mg_obj_count");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 func_0016a020(u8*) asm("func_0016a020");
 s32 func_0019c768(u8*) asm("func_0019c768");
@@ -238,7 +238,7 @@ u8* Ti__MGObj__appear(Params2cf* p)
         func_0016ace0(obj, pos);
         Ti__MGObj__awake_from_hibernation(obj);
     } else {
-        D_00361fa8++;
+        ti_mg_obj_count++;
     }
     return obj;
 }
@@ -464,7 +464,7 @@ struct Game2cfb30 { Game2cfb30Vt* vt; u8 pad[88]; s32 table; };
 struct Rec2cfb30 { u8 pad[16]; s16 time; };
 extern s32 ti_mg_obj_member_count asm("ti_mg_obj_member_count");
 extern Ent2cfb30* ti_mg_obj_members asm("ti_mg_obj_members");
-extern s32 D_00361fa8 asm("D_00361fa8");
+extern s32 ti_mg_obj_count asm("ti_mg_obj_count");
 extern Game2cfb30* ti_mini_game_current asm("ti_mini_game_current");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 g2cfb30_be_ready(void) asm("_ZN2Ti8MiniGame8be_readyEv");
@@ -528,7 +528,7 @@ void Ti__MGObj__exec_appear(void)
                 Obj2cfb30* b = YS__OBJENTRY__Appear(1634, &z, 0.0f);
                 g2cfb30_001c0d38s(b, owner, 0x4000, 0);
                 g2cfb30_set_balloon(owner, b);
-                D_00361fa8++;
+                ti_mg_obj_count++;
                 g2cfb30_set(owner->lflag, 64, 0);
                 g2cfb30_set(b->lflag, 64, 0);
             }
@@ -678,7 +678,7 @@ void Ti__MGObj__dtor_delete(u8* p) {
 
 // 002d0070 (was src/anon/tiny_jal_wrappers.cpp)
 namespace n002d0070 {
-extern u8 D_00361fa8 asm("D_00361fa8");
+extern u8 ti_mg_obj_count asm("ti_mg_obj_count");
 u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32) asm("_Z25YS__BTLOBJ___OVR__destroyjjjj");
 /*TARGET 002d0070*/
 // 0x002c60f8: definition moved into src/anon/unit_002c53c8.cpp
@@ -689,9 +689,9 @@ u32 Ti__MGObj___OVR__destroy(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24Ti__MGObj_
 u32 Ti__MGObj___OVR__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r2 = YS__BTLOBJ___OVR__destroy(r4, r5, r6, r7);
-    r15 = *(u32*)((u32)&D_00361fa8);
+    r15 = *(u32*)((u32)&ti_mg_obj_count);
     r15 = (u32)((s32)r15 + (-1));
-    *(u32*)((u32)&D_00361fa8) = r15;
+    *(u32*)((u32)&ti_mg_obj_count) = r15;
     return r2;
 }
 }  // namespace n002d0070
@@ -1223,7 +1223,7 @@ u32 YS__PLAYER__ctor_b(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18YS__PLAY
 u32 YS__UNIT__SetPlayer(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19YS__UNIT__SetPlayerjjjjjjjj");
 u32 Ti__MGPlayer__MGPlayer_2(u32, u32, u32, u32) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
 extern u8 ti_mg_player_vtable asm("ti_mg_player_vtable");
-extern u8 D_00362050 asm("D_00362050");
+extern u8 ti_mg_player_instance asm("ti_mg_player_instance");
 // Minigame player constructor: builds the base player, sets its vtable, stores it as the current player and registers it.
 /*TARGET 002d0ea8*/
 u32 Ti__MGPlayer__MGPlayer_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
@@ -1231,7 +1231,7 @@ u32 Ti__MGPlayer__MGPlayer_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s0 = a0;
     ((u32(*)(u32, u32, u32, u32, u32))YS__PLAYER__ctor_b)(a0, a1, 11, a2, a3);
     *(u32*)s0 = (u32)&ti_mg_player_vtable;
-    *(u32*)((u8*)&D_00362050) = s0;
+    *(u32*)((u8*)&ti_mg_player_instance) = s0;
     return ((u32(*)(u32))YS__UNIT__SetPlayer)(s0);
 }
 }  // namespace n002d0ea8
@@ -1240,7 +1240,7 @@ u32 Ti__MGPlayer__MGPlayer_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d0ef0 {
 u32 YS__PLAYER__ctor_b(...) asm("_Z18YS__PLAYER__ctor_bz");
 u32 YS__UNIT__SetPlayer(...) asm("_Z19YS__UNIT__SetPlayerz");
-extern u8 D_00362050 asm("D_00362050");
+extern u8 ti_mg_player_instance asm("ti_mg_player_instance");
 extern u8 ti_mg_player_vtable asm("ti_mg_player_vtable");
 // Minigame player constructor: builds the base player, sets its vtable, stores it as the current player and registers it.
 /*TARGET 002d0ef0*/
@@ -1249,7 +1249,7 @@ u32 Ti__MGPlayer__MGPlayer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s0 = a0;
     ((u32 (*)(u32, u32, u32, u32, u32))YS__PLAYER__ctor_b)(a0, a1, 11, a2, a3);
     *(u32 *)s0 = (u32)&ti_mg_player_vtable;
-    *(u32 *)((u8 *)&D_00362050) = s0;
+    *(u32 *)((u8 *)&ti_mg_player_instance) = s0;
     return ((u32 (*)(u32))YS__UNIT__SetPlayer)(s0);
 }
 }  // namespace n002d0ef0
@@ -1268,7 +1268,7 @@ void big_obj_dtor(u8*) asm("big_obj_dtor");
 // big_obj_dtor
 extern void* ti_mg_player_vtable[] asm("ti_mg_player_vtable");
 union U362 { u32 v; void* p; };
-extern U362 D_00362050 asm("D_00362050");
+extern U362 ti_mg_player_instance asm("ti_mg_player_instance");
 extern void* ys_party_vtable[] asm("ys_party_vtable");
 extern void* ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 void u_call4_dtor(u32 a, u32, u32, u32) asm("_Z16u_call4_002d0f38jjjj");
@@ -1281,7 +1281,7 @@ void u_call4_dtor(u32 a, u32, u32, u32) {
     u8* p = (u8*)a;
     *(void**)p = ti_mg_player_vtable;
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
-    D_00362050.v = 0;
+    ti_mg_player_instance.v = 0;
     *(void**)p = ys_party_vtable;
     YS__VOICE_IOP__dtor(p + 2824);
     *(void**)p = ys_btlobj_vtable;
@@ -1298,7 +1298,7 @@ namespace n002d0fb0 {
 extern void* ti_mg_player_vtable[] asm("ti_mg_player_vtable");
 extern void* ys_party_vtable[] asm("ys_party_vtable");
 extern void* ys_btlobj_vtable[] asm("ys_btlobj_vtable");
-extern void* D_00362050 asm("D_00362050");
+extern void* ti_mg_player_instance asm("ti_mg_player_instance");
 void YS__UNIT__SetPlayer(u32) asm("YS__UNIT__SetPlayer");
 // store_global_35ed04
 void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
@@ -1314,7 +1314,7 @@ void Ti__MGPlayer__dtor(u8* p) {
     NoTail nt;
     *(void**)p = ti_mg_player_vtable;
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
-    D_00362050 = 0;
+    ti_mg_player_instance = 0;
     *(void**)p = ys_party_vtable;
     YS__VOICE_IOP__dtor(p + 2824);
     *(void**)p = ys_btlobj_vtable;
@@ -1337,7 +1337,7 @@ void big_obj_dtor(void*) asm("big_obj_dtor");
 void func_00105110(void*) asm("func_00105110");
 // Destructor chain: vtables reset as each base is torn down.
 extern u8 ti_mg_player_vtable[] asm("ti_mg_player_vtable");
-extern void* D_00362050 asm("D_00362050");
+extern void* ti_mg_player_instance asm("ti_mg_player_instance");
 extern u8 ys_party_vtable[] asm("ys_party_vtable");
 extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
 // Minigame player destructor: clears the minigame player globals and tears down the
@@ -1347,7 +1347,7 @@ void YS__OBJ__VTABLE_MGPlayer___delete(u8* o) asm("YS__OBJ__VTABLE_MGPlayer___de
 void YS__OBJ__VTABLE_MGPlayer___delete(u8* o) {
     *(void**)o = ti_mg_player_vtable;
     YS__UNIT__SetPlayer(0);  // store_global_35ed04
-    D_00362050 = 0;
+    ti_mg_player_instance = 0;
     *(void**)o = ys_party_vtable;
     YS__VOICE_IOP__dtor(o + 2824);
     *(void**)o = ys_btlobj_vtable;
@@ -1443,7 +1443,7 @@ u8* func_002d1250(u8* p) { return p + 2992; }
 
 // 002d1260 (was src/anon/tiny.cpp)
 namespace n002d1260 {
-extern u8 D_00362050 asm("D_00362050");
+extern u8 ti_mg_player_instance asm("ti_mg_player_instance");
 /*TARGET 002d1260*/
 // 0x002cb530: definition moved into src/anon/unit_002cb200.cpp
 
@@ -1455,7 +1455,7 @@ u32 func_002d1260(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(*(u32*)((u32)&D_00362050));
+    return (u32)(*(u32*)((u32)&ti_mg_player_instance));
 }
 }  // namespace n002d1260
 

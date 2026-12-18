@@ -1597,7 +1597,7 @@ extern PoolA* D_0035dce0;
 extern PoolB* sa_event_camera_wk;
 extern PoolC* D_0035dce8;
 extern PoolD* sa_event_spline_wk;
-extern u8 D_0035db00[];
+extern u8 sa_event_read_heap[];
 extern void* sa_event_heap_buf;
 extern s32 sa_event_heap_size;
 extern PoolF* sa_event_read_wk;
@@ -2564,10 +2564,10 @@ extern s32 D_0034ecec;
 extern s32 D_0034ecf0;
 extern s32 ys_message_wall_msg_id;
 extern s64 D_0034ecc0;
-extern s64 D_0034ecc8;
+extern s64 ys_area_hide_groups;
 extern s32 D_0034ecdc;
 extern s32 D_0034ecd8;
-extern s32 D_0034ece8;
+extern s32 ys_player_camera_type;
 extern s32 D_0034ece0;
 extern u32 ys_areadata_buffer;
 extern f32 ys_areadata_cost_max;
@@ -2579,7 +2579,7 @@ extern const char str_areadata_chunk_map[];
 extern const char str_areadata_chunk_btl[];
 extern const char str_areadata_chunk_evt[];
 extern u8 ys_unit_group_table[];
-extern u8 D_0034fa78[];
+extern u8 fieldobj_mark_history[];
 void YS__UNIT__ClearPlayer(void);
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void chunk_find(u32, u16);
@@ -2909,7 +2909,7 @@ void YS__EVENT__phase_clear_cache(u32* p);  // 0x00197318: definition moved into
 // ---- 001b5ef0
 extern u32 D_00351214;
 union UDf_001b5ef0 { u8* p; void (*f)(); u32 i; };
-extern UDf_001b5ef0 D_00351180;
+extern UDf_001b5ef0 ys_changein_thread;
 extern u8 ys_mutex_1[];
 void YS__CHANGEIN__Thread();
 void func_001b5fe0();
@@ -3012,7 +3012,7 @@ u32* func_001063c0_5550(u32, u32) asm("func_001063c0");
 u32 func_00170b30_5550(u32) asm("YS__CACHE_BUFF__FixAlloc");
 void func_00225e70(u32*, u32, u32);
 union UP_00225550 { u32* p; u32 i; };
-extern u32 D_0035db18_5550 asm("sa_event_heap_size"); extern UP_00225550 D_0035dae4; extern u32 D_0035dae8;
+extern u32 D_0035db18_5550 asm("sa_event_heap_size"); extern UP_00225550 sa_event_bgm_heap; extern u32 D_0035dae8;
 void sa__EVENT__initBgmMemory();  // 0x00225550: definition moved into src/anon/unit_00224780.cpp
 
 // ---- 0028e2a8
@@ -6853,7 +6853,7 @@ extern u8 dk_blur_ft4[];
 extern f32 D_00349390;
 extern s32 D_00349394;
 extern f32 D_00349398;
-extern u8 D_0034939c;
+extern u8 dk_blur_enable;
 extern u8 dk_blur_type;
 extern u8 D_0034939e;
 extern f32 dk_vsync_func_frame_time;

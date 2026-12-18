@@ -18,7 +18,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 namespace n0020f118 {
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 u8 sceDmaSend(void*, void*) asm("sceDmaSend");
-extern void* D_003591c8 asm("D_003591c8");
+extern void* ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 extern u8 D_003598e0[] asm("D_003598e0");
 /*TARGET 0020f118*/
 // 0x001ddc08: definition moved into src/anon/unit_001dd920.cpp
@@ -28,7 +28,7 @@ s32 gs_send_test1_alpha_greater(void) asm("gs_send_test1_alpha_greater");
 
 s32 gs_send_test1_alpha_greater(void) {
     sceGsSyncPath(0, 0);
-    return sceDmaSend(D_003591c8, D_003598e0);
+    return sceDmaSend(ppp_gif_dma_chan, D_003598e0);
 }
 }  // namespace n0020f118
 
@@ -38,13 +38,13 @@ namespace n0020f150 {
 
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
 u8 sceDmaSend(u32, void*) asm("sceDmaSend");
-extern u32 D_003591c8 asm("D_003591c8");
+extern u32 ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 extern u8 D_00359910 asm("D_00359910");
 /*TARGET 0020f150*/
 u8 gs_send_test1_zbuffer_only(void) asm("gs_send_test1_zbuffer_only");
 u8 gs_send_test1_zbuffer_only(void) {
     sceGsSyncPath(0, 0);
-    return sceDmaSend(D_003591c8, &D_00359910);
+    return sceDmaSend(ppp_gif_dma_chan, &D_00359910);
 }
 }  // namespace n0020f150
 
@@ -52,7 +52,7 @@ u8 gs_send_test1_zbuffer_only(void) {
 namespace n0020f188 {
 extern u64 D_01da8bb0[] asm("D_01da8bb0");
 extern u64 D_00359940[] asm("D_00359940");
-extern u32 D_003591c8 asm("D_003591c8");
+extern u32 ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
 u8 sceDmaSend(u32, void*) asm("sceDmaSend");
 // Sends the cached GS register pair again.
@@ -62,7 +62,7 @@ s32 gs_resend_cached_ad_pair(void) {
     D_00359940[4] = D_01da8bb0[8];
     D_00359940[5] = D_01da8bb0[9];
     sceGsSyncPath(0, 0);
-    return sceDmaSend(D_003591c8, D_00359940);
+    return sceDmaSend(ppp_gif_dma_chan, D_00359940);
 }
 }  // namespace n0020f188
 

@@ -305,13 +305,13 @@ namespace n00171418 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 Q16* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
-extern Q16 D_01c5f480 asm("D_01c5f480");
+extern Q16 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 // Script call: returns an object's position.
 void trap_obj_get_pos(u8** p) asm("trap_obj_get_pos");
 void trap_obj_get_pos(u8** p) {
     Q16* v = YS__OBJ__get_pos((u32)U170(*p)->ref_obj);                          
-    if (v != &D_01c5f480) QCOPY(&D_01c5f480, v);
-    *p = (u8*)&D_01c5f480;
+    if (v != &ys_trap_obj_result_vec) QCOPY(&ys_trap_obj_result_vec, v);
+    *p = (u8*)&ys_trap_obj_result_vec;
 }
 }  // namespace n00171418
 
@@ -371,14 +371,14 @@ void func_00171500(BD_VALUE* bd) { bd->p = U170(bd[0].p)->ref_obj->lockon + 4; }
 // ---- 00171518 from src/anon/batch_w27.cpp
 namespace n00171518 {
 void YS__OBJ__get_dir(void*, u32) asm("YS__OBJ__get_dir");
-extern u32 D_01c5f480[4] asm("D_01c5f480");
+extern u32 ys_trap_obj_result_vec[4] asm("ys_trap_obj_result_vec");
 // Script call: gets the facing direction of the object, copies it to a shared vector and
 // returns a pointer to it.
 void trap_obj_get_dir(u32** p) asm("trap_obj_get_dir");
 void trap_obj_get_dir(u32** p) {
     u32 t[4] __attribute__((aligned(16)));
     YS__OBJ__get_dir(t, (*p)[1]);
-    u32* d = D_01c5f480;
+    u32* d = ys_trap_obj_result_vec;
     if (d != t) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(t) : "$8", "memory");
     }
@@ -431,12 +431,12 @@ u32 func_00171610(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00171640 from src/anon/batch_w25.cpp
 namespace n00171640 {
-extern u8 D_01c5f480 asm("D_01c5f480");
+extern u8 ys_trap_obj_result_vec asm("ys_trap_obj_result_vec");
 void YS__OBJ__get_move_to_space_pos(u32, void*, s32, float) asm("YS__OBJ__get_move_to_space_pos");
 void YS__trap_obj_get_move_to_space_pos(u32* p) asm("YS__trap_obj_get_move_to_space_pos");
 void YS__trap_obj_get_move_to_space_pos(u32* p) {
-    YS__OBJ__get_move_to_space_pos((u32)U170(p[0])->ref_obj, &D_01c5f480, p[2] != 0, *(float*)&p[1]);
-    p[0] = (u32)&D_01c5f480;
+    YS__OBJ__get_move_to_space_pos((u32)U170(p[0])->ref_obj, &ys_trap_obj_result_vec, p[2] != 0, *(float*)&p[1]);
+    p[0] = (u32)&ys_trap_obj_result_vec;
 }
 }  // namespace n00171640
 

@@ -20,7 +20,7 @@ typedef unsigned int w3728_u128 __attribute__((mode(TI)));
 
 // 0020e758 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0020e758 {
-extern u8 D_003591c8 asm("D_003591c8");
+extern u8 ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 u32 sceGsSyncPath(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13sceGsSyncPathjjjjjjjj");
 u32 sceDmaSend(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10sceDmaSendjjjjjjjj");
 u32 func_003058a0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_003058a0jjjjjjjj");
@@ -32,7 +32,7 @@ u32 dma_pri_list_send(void) {
     ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
     ((u32(*)(u32))func_003058a0)(0);
     ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
-    ((u32(*)(u32, u32))sceDmaSend)(*(u32*)&D_003591c8, (u32)&dma_pri_list16);
+    ((u32(*)(u32, u32))sceDmaSend)(*(u32*)&ppp_gif_dma_chan, (u32)&dma_pri_list16);
     return ((u32(*)(u32, u32))sceGsSyncPath)(0, 0);
 }
 }  // namespace n0020e758

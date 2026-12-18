@@ -38,14 +38,14 @@ extern f32 D_00349e10_g asm("dk_vsync_func_frame_time");
 extern u32 D_0034a430_g asm("D_0034a430");
 extern u32 D_0034a434_g asm("D_0034a434");
 namespace n0014ecb8 {
-extern u8 D_0034a400 asm("D_0034a400");
-extern u8 D_0034a408 asm("D_0034a408");
+extern u8 dk_polygonse_count asm("dk_polygonse_count");
+extern u8 dk_polygonse_handles asm("dk_polygonse_handles");
 // Area sound init: clears the count and marks the eight sound slots as unused.
 /*TARGET 0014ecb8*/
 void dk__POLYGONSE__init() asm("_Z19dk__POLYGONSE__initv");
 void dk__POLYGONSE__init() {
-    *(u32*)((u32)&D_0034a400 + (s32)(0)) = 0u;
-    u32 t6 = (u32)&D_0034a408;
+    *(u32*)((u32)&dk_polygonse_count + (s32)(0)) = 0u;
+    u32 t6 = (u32)&dk_polygonse_handles;
     s32 t7 = 7;
     do {
         *(u32*)((u32)t6 + (s32)(0)) = (u32)-1;
@@ -84,8 +84,8 @@ namespace n0014ed28 {
 u32 func_0014ecf8(u32) asm("func_0014ecf8");
 u32 dk__BGSE__getBackGroundSeBank(void) asm("dk__BGSE__getBackGroundSeBank");
 u32 SOUND__createPolygonSe(u32, u32, u32) asm("SOUND__createPolygonSe");
-extern s32 D_0034a400 asm("D_0034a400");
-extern u32 D_0034a408[] asm("D_0034a408");
+extern s32 dk_polygonse_count asm("dk_polygonse_count");
+extern u32 dk_polygonse_handles[] asm("dk_polygonse_handles");
 // Creates a sound effect that plays from an area polygon.
 /*TARGET 0014ed28*/
 void dk__POLYGONSE__createSe(u32 a, u32 b) asm("dk__POLYGONSE__createSe");
@@ -93,16 +93,16 @@ void dk__POLYGONSE__createSe(u32 a, u32 b) {
     u32 r = func_0014ecf8(a);
     if (r) {
         u32 x = dk__BGSE__getBackGroundSeBank();
-        D_0034a408[D_0034a400] = SOUND__createPolygonSe(r, x, b);
-        D_0034a400++;
+        dk_polygonse_handles[dk_polygonse_count] = SOUND__createPolygonSe(r, x, b);
+        dk_polygonse_count++;
     }
 }
 }  // namespace n0014ed28
 
 // 0014eda8 (was src/anon/batch_w60.cpp)
 namespace n0014eda8 {
-extern s32 D_0034a400 asm("D_0034a400");
-extern s32 D_0034a408[] asm("D_0034a408");
+extern s32 dk_polygonse_count asm("dk_polygonse_count");
+extern s32 dk_polygonse_handles[] asm("dk_polygonse_handles");
 void SOUND__destroySe(s32, s32) asm("SOUND__destroySe");
 /*TARGET 0014eda8*/
 // 0x00143fc8: definition moved into src/anon/unit_00142c90.cpp
@@ -112,8 +112,8 @@ void dk__POLYGONSE__destroy(void) asm("dk__POLYGONSE__destroy");
 
 void dk__POLYGONSE__destroy(void) {
     s32 i;
-    for (i = 0; i < D_0034a400; i++) {
-        s32 v = D_0034a408[i];
+    for (i = 0; i < dk_polygonse_count; i++) {
+        s32 v = dk_polygonse_handles[i];
         if (v != -1) SOUND__destroySe(v, 1);
     }
 }
@@ -2829,7 +2829,7 @@ void levelup_info_create_q0_entry(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u
 
 // 00152688 (was src/anon/batch_w60.cpp)
 namespace n00152688 {
-extern char D_0036b248[] asm("D_0036b248");
+extern char dk_levelup_summon_fmt[] asm("dk_levelup_summon_fmt");
 void* YS__MESSAGE__Sprintf(void*, const char*, u32) asm("YS__MESSAGE__Sprintf");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, void*, u32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__draw(void*, void*, void*, void*) asm("YS__MESSAGEDRAW__draw");
@@ -2839,7 +2839,7 @@ void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) asm("dk__LEVEL_
 void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) {
     char name[16];
     u8 obj[96];
-    void* r = YS__MESSAGE__Sprintf(name, D_0036b248, ((DkSpriteExLayout*)a)->summon_pic);
+    void* r = YS__MESSAGE__Sprintf(name, dk_levelup_summon_fmt, ((DkSpriteExLayout*)a)->summon_pic);
     YS__MESSAGEDRAW__MESSAGEDRAW(obj, 1, r, ((DkSpriteExLayout*)a)->font_size, 0);
     YS__MESSAGEDRAW__draw(obj, b, c, d);
 }
@@ -3223,5 +3223,5 @@ void dk__LEVELUP_INFO__on(BD_VALUE* bd) { func_00139858(14); }
 
 // .rodata 0x36b244-0x36b250: gas pad + a format string that the code reads as extern D_
 extern "C" const u32 D_0036b244 = 0;
-extern const char R_0036b248[8] asm("D_0036b248") __attribute__((aligned(4))) = "%2d";
+extern const char R_0036b248[8] asm("dk_levelup_summon_fmt") __attribute__((aligned(4))) = "%2d";
 

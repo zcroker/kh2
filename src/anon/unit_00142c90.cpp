@@ -1041,14 +1041,14 @@ u32 dk__Octree__getVertex(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00143f78 {
 extern u32 dk_octree_owa_file asm("dk_octree_owa_file");
 extern u8  D_0034881f asm("D_0034881f");
-extern u32 D_00348820 asm("D_00348820");
-extern u32 D_00348830 asm("D_00348830");
+extern u32 dk_octree_occlusion_count asm("dk_octree_occlusion_count");
+extern u32 dk_octree_occlusion_frustums asm("dk_octree_occlusion_frustums");
 void dk__OctCollFile__selectOcclusionFrustum(...) asm("dk__OctCollFile__selectOcclusionFrustum");
 // Selects the occlusion data for the camera frustum, when the map has an occlusion file
 // and occlusion is on.
 void func_00143f78(u32 a0, u32 a1) asm("_Z13func_00143f78jj");
 void func_00143f78(u32 a0, u32 a1) {
-    D_00348820 = 0;
+    dk_octree_occlusion_count = 0;
     u32 p = dk_octree_owa_file;
     if (p == 0) {
         return;
@@ -1056,14 +1056,14 @@ void func_00143f78(u32 a0, u32 a1) {
     if (D_0034881f == 0) {
         return;
     }
-    dk__OctCollFile__selectOcclusionFrustum(p, a1, (u32)&D_00348830, (u32)&D_00348820, a0);
+    dk__OctCollFile__selectOcclusionFrustum(p, a1, (u32)&dk_octree_occlusion_frustums, (u32)&dk_octree_occlusion_count, a0);
 }
 }  // namespace n00143f78
 
 // ---- 00143fc8 from src/anon/batch_w60.cpp
 namespace n00143fc8 {
-extern s32 D_00348820 asm("D_00348820");
-extern u8 D_00348830[][80] asm("D_00348830");
+extern s32 dk_octree_occlusion_count asm("dk_octree_occlusion_count");
+extern u8 dk_octree_occlusion_frustums[][80] asm("dk_octree_occlusion_frustums");
 s32 mat4_transform_vecs(void*) asm("mat4_transform_vecs");
 s32 occlusion_frustum_contains_points(void*, void*) asm("occlusion_frustum_contains_points");
 // Returns whether an octree node is culled (outside the view or hidden by an occluder).
@@ -1071,8 +1071,8 @@ s32 dk__Octree__isCulled(void* a, void* b) asm("dk__Octree__isCulled");
 s32 dk__Octree__isCulled(void* a, void* b) {
     s32 i;
     if (!mat4_transform_vecs(a)) return 1;
-    for (i = 0; i < D_00348820; i++) {
-        if (occlusion_frustum_contains_points(D_00348830[i], b)) return 1;
+    for (i = 0; i < dk_octree_occlusion_count; i++) {
+        if (occlusion_frustum_contains_points(dk_octree_occlusion_frustums[i], b)) return 1;
     }
     return 0;
 }
@@ -1213,11 +1213,11 @@ namespace n001443c0 {
 struct Slot2363 { u8 b[16]; ~Slot2363() {} } __attribute__((aligned(16)));
 struct Entry50_2363 { Slot2363 s[5]; };
 struct Table2363 { Entry50_2363 e[16]; };
-extern Table2363 D_00348830 asm("D_00348830");
+extern Table2363 dk_octree_occlusion_frustums asm("dk_octree_occlusion_frustums");
 void dk__Octree__static_init_and_destroy(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35dk__Octree__static_init_and_destroyjjjj");
 void dk__Octree__static_init_and_destroy(u32 a0, u32 a1, u32 a2, u32 a3)
 {
-    if (a1 == 0xffff && a0 == 0) D_00348830.~Table2363();
+    if (a1 == 0xffff && a0 == 0) dk_octree_occlusion_frustums.~Table2363();
 }
 }  // namespace n001443c0
 

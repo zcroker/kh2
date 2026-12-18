@@ -123,7 +123,7 @@ extern void* D_0035f598 asm("D_0035f598");
 extern void* jm_album_layfile asm("jm_album_layfile");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
 extern s8 jm_album_load_index asm("jm_album_load_index");
-extern s8 D_0035f5a2 asm("D_0035f5a2");
+extern s8 jm_album_file_requested asm("jm_album_file_requested");
 extern s8 jm_album_gra_load_requested asm("jm_album_gra_load_requested");
 // Journal photo album setup: allocates its work data and layout file and resets the
 // selection.
@@ -138,7 +138,7 @@ void Tz__JmAlbum__Init(void) {
     D_0035f5a0 = -1;
     jm_album_load_index = -1;
     jm_album_gra_load_requested = 0;
-    D_0035f5a2 = 0;
+    jm_album_file_requested = 0;
 }
 }  // namespace n00297cf8
 
@@ -161,7 +161,7 @@ void Tz__JmAlbum__Exit(void) {
     D_0035f5a0 = -1;
     jm_album_load_index = -1;
     jm_album_gra_load_requested = 0;
-    D_0035f5a2 = 0;
+    jm_album_file_requested = 0;
 }
 }  // namespace n00297d78
 

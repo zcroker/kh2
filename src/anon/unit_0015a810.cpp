@@ -59,11 +59,11 @@ void dk__BlindCollision__exit() {
 namespace n0015a8a0 {
 u32 YS__OBJ__collect_collisions18(u32, u32) asm("YS__OBJ__collect_collisions18");
 extern u32 dk_blind_collision_buf asm("dk_blind_collision_buf");
-extern u32 D_0034aa94 asm("D_0034aa94");
+extern u32 dk_blind_collision_count asm("dk_blind_collision_count");
 void bc_make(void) asm("_ZN2dk14BlindCollision4makeEv");
 void bc_make(void) asm("_ZN2dk14BlindCollision4makeEv");
 void bc_make(void) {
-    D_0034aa94 = YS__OBJ__collect_collisions18(dk_blind_collision_buf, 64);
+    dk_blind_collision_count = YS__OBJ__collect_collisions18(dk_blind_collision_buf, 64);
 }
 }  // namespace n0015a8a0
 
@@ -92,7 +92,7 @@ struct W1959V {
 struct W1959Sphere { W1959V c; f32 r; };
 struct W1959Item { u32 pad0; f32 r; u32 pad8[2]; W1959V c; };
 extern W1959Item* dk_blind_collision_buf asm("dk_blind_collision_buf");
-extern s32 D_0034aa94 asm("D_0034aa94");
+extern s32 dk_blind_collision_count asm("dk_blind_collision_count");
 s32 vec3_distance(W1959Sphere*, W1959V*, f32*) asm("vec3_distance");
 s32 sphere_segment_collide(W1959Sphere*, W1959V*, W1959V*) asm("sphere_segment_collide");
 // Tests segment `seg` against the blind (view-blocking) collision spheres. Returns
@@ -108,7 +108,7 @@ s32 blind_collision_test_segment(W1959V* seg, W1959V* out) {
     W1959Item* it = dk_blind_collision_buf;
     s32 found = 0;
     s32 i;
-    for (i = 0; i < D_0034aa94; i++) {
+    for (i = 0; i < dk_blind_collision_count; i++) {
         W1959Sphere s;
         W1959V x;
         W1959V y;

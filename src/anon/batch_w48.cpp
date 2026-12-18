@@ -63,7 +63,7 @@ static inline u8* next160(u8* p) {
 
 struct S10 { u8 a; u8 b; s16 c[4]; };
 extern S10 area_current;
-extern S10 D_0032bb10;
+extern S10 area_last_arrived;
 void set_bit_in_table(s32, s32);
 void YS__CA_SHIP__ArriveArea(S10*);
 // 00178220: moved to src/yasui/libys/player.cpp
@@ -91,7 +91,7 @@ void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
 void func_0016c770(void);
 extern u32 D_0032b91c;
-extern u32 D_01c61b00;
+extern u32 ys_vmcommon_data;
 void YS__VMCOMMON__NewGame(void);  // 0x00196198: definition moved into src/anon/unit_00195d00.cpp
 
 u8* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
@@ -129,7 +129,7 @@ u8* YS__FORM_LEVEL__find_entry(s32, s32);
 /* sum of the 'count' fields of the first n-1 entries; the nops are the R5900 short-loop padding */
 s32 YS__FORM_LEVEL__GetSummonExp(void);  // 0x001d5d20: definition moved into src/anon/unit_001d4f40.cpp
 
-extern u8 D_01d9e370[];
+extern u8 ppp_box_corners[];
 extern u8 ppp_part_matrix[];
 void sceVu0ApplyMatrix(void*, void*, void*);
 u8* ppp_transform_box_corners(u8* o);  // 0x001e3468: definition moved into src/anon/unit_001e0cb8.cpp

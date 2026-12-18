@@ -232,7 +232,7 @@ void YS__PRIZE__get_common(void* a0, void** o, u8* c) {
 
 // 001a5380 (from anon/batch_w54.cpp)
 namespace n001a5380 {
-extern void (*D_0032ba34)(void);
+extern void (*menu_pause_exit_callback)(void);
 void YS__PRIZEEFFECT__get(void*, void*, s32) asm("YS__PRIZEEFFECT__get");
 void YS__PRIZE__get_common(void*, void*, void*) asm("YS__PRIZE__get_common");
 void prize_get_with_effect(void* a0, void* a1, void* a2) asm("prize_get_with_effect");

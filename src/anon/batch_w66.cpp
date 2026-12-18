@@ -102,7 +102,7 @@ extern u8 dk_talk_camera_mode;
 extern u8 dk_talk_camera_active;
 // 00159b40: moved to src/harata/libdk/talkcamera.cpp
 // ---- 00178100
-extern s32 D_0034ece8;
+extern s32 ys_player_camera_type;
 u32 YS__AREAINFO__IsIndoor(void);
 void func_00140d38(u32, s32);
 void func_001586b8(void);
@@ -170,7 +170,7 @@ void YS__OBJ__link(O1b9* o);  // 0x001b9380: definition moved into src/anon/unit
 // ---- 001b9c90
 u32 func_0016a040(u8*);
 s32 func_00105300(void);
-extern u32 D_01d48db8[];
+extern u32 ys_control_off_bits[];
 s32 YS__OBJ___OVR_is_control(u8* p);  // 0x001b9c90: definition moved into src/anon/unit_001b9880.cpp
 // ---- 001bf930
 u32 YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt

@@ -438,16 +438,16 @@ u32 dk__Vsync__setGameSpeed_2(f32) asm("_Z25dk__Vsync__setGameSpeed_2f");
 // 0x0013f1e8: definition moved into src/anon/unit_0013ef70.cpp
 
 extern "C" u32 TASK__kill(...) asm("TASK__kill");
-extern u8 D_004574b8 asm("D_004574b8");
+extern u8 dk_vsync_game_speed_lerp asm("dk_vsync_game_speed_lerp");
 u32 value_approach_step2(...) asm("value_approach_step2");
 // Game speed task: moves the game speed towards its goal and ends when reached.
 /*TARGET 0014cd98*/
 u32 dk__Vsync__gameSpeedTask(u32 a0) asm("_Z24dk__Vsync__gameSpeedTaskj");
 u32 dk__Vsync__gameSpeedTask(u32 a0) {
-    if (value_approach_step2(&D_004574b8) == 0u) {
+    if (value_approach_step2(&dk_vsync_game_speed_lerp) == 0u) {
         TASK__kill(a0);
     }
-    return dk__Vsync__setGameSpeed_2(*(f32*)&D_004574b8);
+    return dk__Vsync__setGameSpeed_2(*(f32*)&dk_vsync_game_speed_lerp);
 }
 }  // namespace n0014cd98
 
@@ -455,7 +455,7 @@ u32 dk__Vsync__gameSpeedTask(u32 a0) {
 namespace n0014cde0 {
 // 00135900: moved to src/naka/libkn/obj_observer.cpp
 
-extern u32 D_004574b8 asm("D_004574b8");
+extern u32 dk_vsync_game_speed_lerp asm("dk_vsync_game_speed_lerp");
 extern u32 D_0032b91c asm("D_0032b91c");
 void obj_set_lerp_params(void*, f32, f32, f32) asm("obj_set_lerp_params");
 // obj_set_lerp_params
@@ -465,7 +465,7 @@ void Vsync_setGameSpeed(f32, f32, f32) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 /*TARGET 0014cde0*/
 void Vsync_setGameSpeed(f32 a, f32 b, f32 c) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 void Vsync_setGameSpeed(f32 a, f32 b, f32 c) {
-    obj_set_lerp_params(&D_004574b8, a, b, c);  // obj_set_lerp_params
+    obj_set_lerp_params(&dk_vsync_game_speed_lerp, a, b, c);  // obj_set_lerp_params
     func_00102788(D_0032b91c, 0, 800000, dk__Vsync__gameSpeedTask);
 }
 }  // namespace n0014cde0
@@ -710,13 +710,13 @@ void dk__Vsync__update_frame_time(void)
 // 0014d240 (was src/anon/batch_w1669.cpp)
 namespace n0014d240 {
 struct W1669Tri { u32 a, b; f32 c; };
-extern W1669Tri D_004574b8 asm("D_004574b8");
+extern W1669Tri dk_vsync_game_speed_lerp asm("dk_vsync_game_speed_lerp");
 // 0x001cbf20: definition moved into src/anon/unit_001ca8e0.cpp
 void unit_0014c7f0__static_init_and_destroy(u32 a0, u32 a1, u32, u32) asm("_Z38unit_0014c7f0__static_init_and_destroyjjjj");
 /*TARGET 0014d240*/
 void unit_0014c7f0__static_init_and_destroy(u32 a0, u32 a1, u32, u32) asm("_Z38unit_0014c7f0__static_init_and_destroyjjjj");
 void unit_0014c7f0__static_init_and_destroy(u32 a0, u32 a1, u32, u32) {
-    if (a1 == 0xffff && a0 == 1) { D_004574b8.a = 0; D_004574b8.b = 0; D_004574b8.c = 1.0f; }
+    if (a1 == 0xffff && a0 == 1) { dk_vsync_game_speed_lerp.a = 0; dk_vsync_game_speed_lerp.b = 0; dk_vsync_game_speed_lerp.c = 1.0f; }
 }
 }  // namespace n0014d240
 

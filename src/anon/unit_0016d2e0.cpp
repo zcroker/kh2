@@ -220,36 +220,36 @@ struct Vq {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern s8 D_004f6330 asm("D_004f6330");
-extern Vq D_004f6340 asm("D_004f6340");
+extern s8 ys_trap_vector_rot_y_guard asm("ys_trap_vector_rot_y_guard");
+extern Vq ys_trap_vector_rot_y_result asm("ys_trap_vector_rot_y_result");
 void func_0016e898(void) asm("func_0016e898");
 void func_002fd188(void (*)(void)) asm("atexit");
 Vq YS__MATH__VectorRotY(u32, f32) asm("YS__MATH__VectorRotY");
 // Script call: rotates a vector around the Y axis and returns it in a shared static result slot.
 void trap_vector_rot_y(u32* p) asm("trap_vector_rot_y");
 void trap_vector_rot_y(u32* p) {
-    if (!D_004f6330) {
-        D_004f6330 = 1;
+    if (!ys_trap_vector_rot_y_guard) {
+        ys_trap_vector_rot_y_guard = 1;
         func_002fd188(func_0016e898);  // pool_alloc_block
     }
-    D_004f6340 = YS__MATH__VectorRotY(p[0], *(f32*)&p[1]);
-    p[0] = (u32)&D_004f6340;
+    ys_trap_vector_rot_y_result = YS__MATH__VectorRotY(p[0], *(f32*)&p[1]);
+    p[0] = (u32)&ys_trap_vector_rot_y_result;
 }
 }  // namespace n0016d5d0
 
 // 0016d640 (from anon/batch_w25.cpp)
 namespace n0016d640 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
-extern Q16 D_004f62a0 asm("D_004f62a0");
+extern Q16 ys_trap_vector_result asm("ys_trap_vector_result");
 void YS__MATH__VectorRotX(Q16*, u32, float) asm("YS__MATH__VectorRotX");
 // Script call: rotates a vector around the X axis, into a shared result.
 void YS__trap_vector_rotx(u32* p) asm("YS__trap_vector_rotx");
 void YS__trap_vector_rotx(u32* p) {
     Q16 tmp;
     YS__MATH__VectorRotX(&tmp, p[0], *(float*)&p[1]);
-    if (&tmp != &D_004f62a0)
-        asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&D_004f62a0), "r"(&tmp) : "$8", "memory");
-    p[0] = (u32)&D_004f62a0;
+    if (&tmp != &ys_trap_vector_result)
+        asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&ys_trap_vector_result), "r"(&tmp) : "$8", "memory");
+    p[0] = (u32)&ys_trap_vector_result;
 }
 }  // namespace n0016d640
 
@@ -365,12 +365,12 @@ void ys_trap_rotation_between(VP209* a) {
 // 0016d848 (never written before: lerp of two vectors into the shared result vector)
 namespace g0016d848 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern V4 D_004f62a0 asm("D_004f62a0");
+extern V4 ys_trap_vector_result asm("ys_trap_vector_result");
 // Script call: blends between two vectors by the factor t into a shared vector and
 // returns it.
 void func_0016d848(BD_VALUE* bd) asm("func_0016d848");
 void func_0016d848(BD_VALUE* bd) {
-    V4* d = &D_004f62a0;
+    V4* d = &ys_trap_vector_result;
     V4* a = (V4*)bd[0].p;
     V4* b = (V4*)bd[1].p;
     f32 t = bd[2].f;
@@ -400,11 +400,11 @@ static inline QWord Cross(const QWord& a, const QWord& b)
     return r;
 }
 struct VPair { QWord* a; QWord* b; };
-extern QWord D_004f62a0 asm("D_004f62a0");
+extern QWord ys_trap_vector_result asm("ys_trap_vector_result");
 void trap_vector_cross(VPair* p) asm("trap_vector_cross");
 void trap_vector_cross(VPair* p) {
-    D_004f62a0 = Cross(*p->a, *p->b);
-    p->a = &D_004f62a0;
+    ys_trap_vector_result = Cross(*p->a, *p->b);
+    p->a = &ys_trap_vector_result;
 }
 }  // namespace n0016d888
 
@@ -416,14 +416,14 @@ static inline void vcopy(void* d, void* s) {
     if (d != s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
 void YS__MATH__VectorRot(V16*, u32, u32, f32) asm("YS__MATH__VectorRot");
-extern V16 D_004f62a0 asm("D_004f62a0");
+extern V16 ys_trap_vector_result asm("ys_trap_vector_result");
 // Script call: rotates a vector by an angle and returns the result.
 void YS__trap_vector_rot(u32* p) asm("YS__trap_vector_rot");
 void YS__trap_vector_rot(u32* p) {
     V16 tmp;
     YS__MATH__VectorRot(&tmp, p[0], p[1], ((BD_VALUE*)p)[2].f);
-    vcopy(&D_004f62a0, &tmp);
-    ((BD_VALUE*)p)->p = &D_004f62a0;
+    vcopy(&ys_trap_vector_result, &tmp);
+    ((BD_VALUE*)p)->p = &ys_trap_vector_result;
 }
 }  // namespace n0016d8d0
 
@@ -511,13 +511,13 @@ void trap_vector_dot_normalized(DotArg* p)
 // 0016dad8 (from anon/batch_w35.cpp)
 namespace n0016dad8 {
 void YS__MATH__VectorToAngle(void*, u32) asm("YS__MATH__VectorToAngle");
-extern u8 D_004f62a0[] asm("D_004f62a0");
+extern u8 ys_trap_vector_result[] asm("ys_trap_vector_result");
 // Script call: turns a direction vector into angles, into a shared result.
 void trap_vector_to_angle(u8* p) asm("trap_vector_to_angle");
 void trap_vector_to_angle(u8* p) {
     u8 tmp[16] __attribute__((aligned(16)));
     YS__MATH__VectorToAngle(tmp, ((BD_VALUE*)p)->u);
-    u8* d = D_004f62a0;
+    u8* d = ys_trap_vector_result;
     if (d != tmp) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(tmp) : "$8", "memory");
     ((BD_VALUE*)p)->p = d;
 }
