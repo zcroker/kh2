@@ -60,7 +60,7 @@ struct M159790 {
 } __attribute__((aligned(16)));
 struct S159790 { f32 f0, dist, height; s32 flag; V159790 pos; };
 struct Obj159790 { u8 pad[1712]; M159790 mtx; };
-struct C159790 { u8 p0[48]; f32 f48; s32 x52; u8 p38[8]; u32 field_40; void* target; u8 p48[24]; V159790 v96; u8 p70[16]; V159790 v128; };
+struct C159790 { u8 p0[48]; f32 f48; s32 x52; u8 p38[8]; u32 cam_mode; void* target; u8 p48[24]; V159790 v96; u8 p70[16]; V159790 v128; };
 
 namespace YS {
 class TARGET {
@@ -162,7 +162,7 @@ void TalkCamera::update(ObjCamera* cam) {
 
 extern "C" void dk__TalkCamera__create(YS::TARGET* t, u8 mode) {
     dk__ObjCamera__cancelSubjective(30.0f);
-    ((C159790*)dk::ObjCamera::getInstance())->field_40 = 4;
+    ((C159790*)dk::ObjCamera::getInstance())->cam_mode = 4;
     dk_talk_camera_target = *t;
     to_161f48_arg1(8.0f);
     dk_talk_camera_active = 1;

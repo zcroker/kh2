@@ -1229,8 +1229,8 @@ The full list of duplicate groups found that day is in the coordination repo (`e
 
 | Unit | Structs (copies removed) | Probably |
 |---|---|---|
-| unit_002c6eb8.cpp | `W1722LayFile`, `W1722Sprite`, `W1722SpriteMsg`, `W1722Lay`, `W1722Menu` (2 each) | dk::Sprite (0x198) / SpriteMessage / Tz::Layout (0xa0) views; not yet folded into `DkSprite`/`TzLayout` (vt and parent field types differ) |
-| unit_002c87f8.cpp | `W2c90c8` (2) | dk::Sprite view (0x198, `parent` typed `W2c90c8*`) |
+| unit_002c6eb8.cpp | `W1722LayFile`, `W1722Sprite`, `W1722SpriteMsg`, `W1722Lay`, `W1722Menu` (2 each) | dk::Sprite (0x198) / SpriteMessage / Tz::Layout (0xa0) views; W1722Sprite and W1722SpriteMsg folded into `DkSprite`/`DkSpriteMessage` on 19 Dec (3g) |
+| unit_002c87f8.cpp | `W2c90c8` (2) | dk::Sprite view (0x198, `parent` typed `W2c90c8*`); replaced by `DkSprite` on 19 Dec (3g) |
 | unit_001900d0.cpp | `W1655QW`, `W1655Prm`, `W1655ObjVt`, `W1655Obj` (0x58c), `W1655Tgt`, `W1655Elem`, `W1655Hit` (3 each, plus 3 forward declarations) | |
 | unit_0019fb70.cpp | `W1635Gauge`, `W1635Drive`, `W1635SheetData`, `W1635Obj`, `W1635Sheet` (2-4 each) | `W1635Sheet` (0x264) is a short YS::SHEET view (data@0x244 = `YsSheet::partram`, owner@0x25c); not folded into `YsSheet` because of the size |
 | unit_00222aa8.cpp | `PrtReq` (3) | |
@@ -1400,3 +1400,26 @@ file-scope copy would clash with `VObj` (`u32* vtbl`) and `V4` (`u32 x..`) in au
 `MotCtx` (unit_00128480, `scl`/`workScale`): uses the namespace-local `MotHeader`/`MotMtx`. Only these 11 groups in the tree differ
 by names alone; the rest of the ~190 differing groups differ in field types, field count, methods (copy constructors, QCOPY macro
 variants) or are different views that share a name, so they need a type decision rather than a rename.
+
+### 3g. Cross-name views merged into the canonical struct (19 Dec 2026)
+
+Each view was compared field by field with the canonical struct (offset, size, type). Prefix/subset views were replaced
+by the canonical type at every use; offsets the canonical struct covered with padding were split into named members
+(an access through the old view only ever touched those bytes). Every affected object was rebuilt and its code and data
+compared with the previous build; full build MATCHED! and `cmp kh2.elf SLPM_666.75` clean. No size or layout changed.
+
+| View (unit) | Now | Notes |
+|---|---|---|
+| `W1635Sheet` 0x264 (unit_0019fb70) | `YsSheet` | New canonical members: `gauge[1]` (union with `hp`/`max_hp`/`field_8`; calc_damage indexes it), `damage_max` 0x198, `damage_min` 0x19c, `taken_max` 0x1a0, `taken_min` 0x1a4, `field_1fc`, `low_hp_rate` 0x240, `partram_raw` (union with `partram`), `extra_item` 0x248. `drive` (0x260) is `saveram` cast to the local `W1635Drive`. `W1635SheetData` renamed `YsPartyParamRaw` (byte view of the partram row). |
+| `W1635Obj` (unit_0019fb70) | `YsSheetOwner` | sheet 0x48c, flags 0x588 (`flags_588`), 0xb50 (`field_b50`). |
+| `W2c90c8` (unit_002c87f8) | `DkSprite` | `parent` was a self pointer; now stored as `(u32)p`. Sequence calls take `&s->seq`. |
+| `W1722Sprite`, `W1722SpriteMsg` (unit_002c6eb8) | `DkSprite`, `DkSpriteMessage` | `m188`=`sq_num`, `m190`=`parent_seq`, `m198`=`text`, `m1b0`=`align_type`. |
+| `MCObj878`, `W1934B408`, `W2417_A`, `W1925_T`, `W8022_T`, `Seq408` (x2) | `struct X : DkSprite` | These views carry constructors/operator new, so they stay as thin derived classes with no fields of their own. `Seq408 : MenuObj, DkSprite` (MenuObj is empty and only supplies operator new). |
+
+Left apart:
+- `Ys1cfPlayer` (0xb70): bigger than `YsPlayerObj` (0xb68), not a prefix; its 0xa08..0xac0 attack/flags fields fall inside
+  `YsPlayerObj::target`; `field_b38` u32 vs `u64*`, command `Ys1cfCommand*` vs `YsPlayerCommand*`.
+- `LmPlayer` (0xb48): a prefix, but has a struct `LmPlayerW5` at 0x9f4 where `YsPlayerObj` has `u8 target[0xdc]` (struct vs bytes).
+- `YsU1bObj`, `YsSheetOwner`: derive from `YsBtlObj` (via `YsStdObj`), not from `YsPlayerObj`'s base chain; their 0xb44
+  command is `void*`. Merging needs a player class built on `YsBtlObj` or unions in `YsObj`.
+- `W1934C436`, `Seq436` (DkSpriteMessage-sized, derived from the merged ctor views): kept as derived views (`f408`/`f198` = `text`).

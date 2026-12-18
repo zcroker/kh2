@@ -38,9 +38,8 @@ struct Heap878 { u8 pad[20]; Alloc878* a; };
 extern "C" Heap878* dk_obj2d_heap;
 extern "C" u8 dk_sprite_vtable[];
 extern "C" void func_00239700(void*) asm("func_00239700");
-struct MCObj878 {
-    void* vt; u8 p4[8]; u32 f0c; u8 p10[8]; u8 m[384];
-    MCObj878() { f0c = 0; vt = dk_sprite_vtable; func_00239700(m); }
+struct MCObj878 : DkSprite {  // dk::Sprite constructed in place (was a local u8 view of the same 0x198 bytes)
+    MCObj878() { flags = 0; vt = (u32*)dk_sprite_vtable; func_00239700(&seq); }
     ~MCObj878() {}
     static void* operator new[](unsigned int n) { return dk_obj2d_heap->a->Alloc(n, 0); }
 };
@@ -813,7 +812,7 @@ u32 Tz__MenuUtil__GetLaySeq(void* a, s16* keys, s16* vals)
 {
     if (!dk_obj2d_is_registered(a)) return 0;
     s32 idx = -1;
-    s32 cur = ((SprInfo878*)func_0023f1b0(a))->field_4c;
+    s32 cur = ((SprInfo878*)func_0023f1b0(a))->cur_seq;
     for (s32 i = 0; i < 3; i++) {
         if (cur == keys[i]) { idx = vals[i]; break; }
     }

@@ -16,10 +16,10 @@
 // Record at YsPartyObj.field_12c.
 struct U1c91c8Param {
     u8 pad_0x00[0x24];
-    f32 field_24;        // 0x24, dash speed (scales the move vector, copied to field_10[3])
+    f32 dash_speed;        // 0x24, dash speed (scales the move vector, copied to field_10[3])
     f32 field_28;        // 0x28, limit value while dashing
 };
-U1C91C8_CHECK(U1c91c8Param, field_24, 0x24);
+U1C91C8_CHECK(U1c91c8Param, dash_speed, 0x24);
 U1C91C8_CHECK(U1c91c8Param, field_28, 0x28);
 
 // Global settings block ys_pref_player (other view: Cfg in unit_001c91c8.cpp).

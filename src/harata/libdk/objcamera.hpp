@@ -6,9 +6,9 @@ namespace dk {
 
 struct ObjCameraLayout {
     char _pad0[59];
-    u8 field_3b;           // 0x3b nonzero: returnMode sets field_40 to 2, else 0
+    u8 field_3b;           // 0x3b nonzero: returnMode sets cam_mode to 2, else 0
     char _pad_3c[4];
-    u32 field_40;          // 0x40
+    u32 cam_mode;          // 0x40
     char _pad_44[4];
     f32 radius;
     char _pad1[124];
@@ -16,7 +16,7 @@ struct ObjCameraLayout {
     f32 defaultLockRadius;
 };
 typedef char check_ObjCameraLayout_field_3b[((u32)&((ObjCameraLayout*)0)->field_3b == 0x3b) ? 1 : -1];
-typedef char check_ObjCameraLayout_field_40[((u32)&((ObjCameraLayout*)0)->field_40 == 0x40) ? 1 : -1];
+typedef char check_ObjCameraLayout_field_40[((u32)&((ObjCameraLayout*)0)->cam_mode == 0x40) ? 1 : -1];
 typedef char check_ObjCameraLayout_radius[((u32)&((ObjCameraLayout*)0)->radius == 0x48) ? 1 : -1];
 
 class ObjCamera {

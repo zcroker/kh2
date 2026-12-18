@@ -301,7 +301,7 @@ void YS__ACTION_FLYJUMP__start(u32 a0, u32 jumpObj) {
         f1 = 0.0f;
     }
 
-    ((YsJumpObj*)s0)->field_e0 = f1;
+    ((YsJumpObj*)s0)->start_height = f1;
 }
 }  // namespace n001b6e08
 
@@ -329,7 +329,7 @@ void YS__ACTION_FLYJUMP__control(u32 vtObjArg, u32 jumpObjArg) {
             f1 = 0.0f;
         }
 
-        if (f1 <= ((YsJumpObj*)jumpObj)->field_e0) {
+        if (f1 <= ((YsJumpObj*)jumpObj)->start_height) {
             VirtCall2 fn = (VirtCall2)(((YsVtObj*)vtObj)->vt[5]);
             fn(vtObj, jumpObj);
         }

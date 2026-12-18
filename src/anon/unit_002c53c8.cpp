@@ -303,7 +303,7 @@ void worldmap__Player___OVR_control(u8* p) {
     u8* s = (u8*)&((WmPlayer*)p)->field_cmd->menu[10];
     func_001bc778(s);
     u8* r;
-    if (func_00190140(((WmPlayer*)p)->field_b40 + 4)) r = YS__COMMAND_MENU__add(s, 582, 0, 1);
+    if (func_00190140(((WmPlayer*)p)->target_src + 4)) r = YS__COMMAND_MENU__add(s, 582, 0, 1);
     else r = YS__COMMAND_MENU__add(s, 583, 0, 1);
     r[6] = 4;
     func_00178888(p);
@@ -320,7 +320,7 @@ void func_002c5980(u8* p) asm("func_002c5980");
 void func_002c5980(u8* p) {
     s32 id = 0;
     YS__PLAYER___OVR_exec(p);
-    s32* t = (s32*)((WmPlayer*)p)->field_b40;
+    s32* t = (s32*)((WmPlayer*)p)->target_src;
     if (t[0] == 2) id = t[1];
     WmCmdSlot* s = &((WmPlayer*)p)->field_cmd->slot;
     CmdElemV* r = (CmdElemV*)YS__COMMAND_ELEM__Get(s->elem_id);
@@ -409,7 +409,7 @@ void worldmap__Player___OVR_exec_command_player(u8* o, Msg2c5* m) {
         worldmap__Player__landingWorld(o, (u8*)&((WmPlayer*)o)->field_cmd->field_c);
         break;
     case 582: {
-        Rec2c5* sr = &((Src2c5*)((WmPlayer*)o)->field_b40)->r;
+        Rec2c5* sr = &((Src2c5*)((WmPlayer*)o)->target_src)->r;
         ((WmPlayer*)o)->target.obj = sr->obj;
         ((WmPlayer*)o)->target.tail = sr->tail;
         Rec2c5* r = &((WmPlayer*)o)->target;

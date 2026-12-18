@@ -14,16 +14,16 @@
 
 // One drawable object of dk::OctDrawFile, linked into a slot list (DkOctSlot::head).
 struct DkOctDrawObj {
-    u32 field_0;            // 0x000 passed as the model to kn__ModelObj__drawWithDisplayFlag
+    u32 model;            // 0x000 passed as the model to kn__ModelObj__drawWithDisplayFlag
     u8 pad_0x4[4];
-    u32 field_8;            // 0x008 bit2 set/cleared by octdrawfile_draw_request_set_flag4/clear_flag4; address passed to drawWithDisplayFlag
+    u32 draw_param;            // 0x008 bit2 set/cleared by octdrawfile_draw_request_set_flag4/clear_flag4; address passed to drawWithDisplayFlag
     u8 pad_0xc[0xc];
     u64 field_18;           // 0x018
     u64 field_20;           // 0x020
     u8 pad_0x28[0x10];
     u32 field_38;           // 0x038
     u8 pad_0x3c[4];
-    f32 field_40[16];       // 0x040 4x4 matrix (made camera relative by calcCameraRelative)
+    f32 world_mtx[16];       // 0x040 4x4 matrix (made camera relative by calcCameraRelative)
     u8 pad_0x80[0x40];
     f32 field_c0[4];        // 0x0c0 vector (made camera relative by calcCameraRelative)
     u8 aabb[0x1b];          // 0x0d0 bounding box, passed to dk__Aabbox__intersectInBox
@@ -44,11 +44,11 @@ struct DkOctDrawObj {
     u8 table_slot;          // 0x11f preferred slot in the D_003a99f0 table
     u32 field_120;          // 0x120
 };
-typedef char check_odo_8[(offsetof(DkOctDrawObj, field_8) == 0x08) ? 1 : -1];
+typedef char check_odo_8[(offsetof(DkOctDrawObj, draw_param) == 0x08) ? 1 : -1];
 typedef char check_odo_18[(offsetof(DkOctDrawObj, field_18) == 0x18) ? 1 : -1];
 typedef char check_odo_20[(offsetof(DkOctDrawObj, field_20) == 0x20) ? 1 : -1];
 typedef char check_odo_38[(offsetof(DkOctDrawObj, field_38) == 0x38) ? 1 : -1];
-typedef char check_odo_40[(offsetof(DkOctDrawObj, field_40) == 0x40) ? 1 : -1];
+typedef char check_odo_40[(offsetof(DkOctDrawObj, world_mtx) == 0x40) ? 1 : -1];
 typedef char check_odo_c0[(offsetof(DkOctDrawObj, field_c0) == 0xc0) ? 1 : -1];
 typedef char check_odo_aabb[(offsetof(DkOctDrawObj, aabb) == 0xd0) ? 1 : -1];
 typedef char check_odo_eb[(offsetof(DkOctDrawObj, field_eb) == 0xeb) ? 1 : -1];
@@ -88,7 +88,7 @@ struct DkOctDrawFile {
     u8 pad_0x18[0x1c - 0x18];
     u16* idx_list;          // 0x001c
     u8 pad_0x20[0x1b0 - 0x20];
-    u8 field_1b0[0xc0];     // 0x01b0 address passed to drawWithDisplayFlag (drawSkyObject)
+    u8 camera[0xc0];     // 0x01b0 address passed to drawWithDisplayFlag (drawSkyObject)
     u8 frustums[0x500];     // 0x0270 80-byte occlusion frustums
     s32 n_occl;             // 0x0770 used entries of frustums
     f32 field_774;          // 0x0774
@@ -112,7 +112,7 @@ typedef char check_odf_slots[(offsetof(DkOctDrawFile, slots) == 0x4) ? 1 : -1];
 typedef char check_odf_n_slots[(offsetof(DkOctDrawFile, n_slots) == 0x10) ? 1 : -1];
 typedef char check_odf_n_ents28[(offsetof(DkOctDrawFile, n_ents28) == 0x14) ? 1 : -1];
 typedef char check_odf_idx_list[(offsetof(DkOctDrawFile, idx_list) == 0x1c) ? 1 : -1];
-typedef char check_odf_1b0[(offsetof(DkOctDrawFile, field_1b0) == 0x1b0) ? 1 : -1];
+typedef char check_odf_1b0[(offsetof(DkOctDrawFile, camera) == 0x1b0) ? 1 : -1];
 typedef char check_odf_frustums[(offsetof(DkOctDrawFile, frustums) == 0x270) ? 1 : -1];
 typedef char check_odf_n_occl[(offsetof(DkOctDrawFile, n_occl) == 0x770) ? 1 : -1];
 typedef char check_odf_774[(offsetof(DkOctDrawFile, field_774) == 0x774) ? 1 : -1];

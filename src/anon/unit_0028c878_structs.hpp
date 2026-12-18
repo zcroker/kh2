@@ -67,9 +67,9 @@ struct SprInfo878 {
     u8 pad_0x0[0x28];
     u32 image_freeze;       // passed to func_00236ca8
     u8 pad_0x2c[0x4c - 0x2c];
-    s32 field_4c;       // compared with GetLaySeq keys
+    s32 cur_seq;       // compared with GetLaySeq keys
 };
 U28C878_CHECK(SprInfo878, image_freeze, 0x28);
-U28C878_CHECK(SprInfo878, field_4c, 0x4c);
+U28C878_CHECK(SprInfo878, cur_seq, 0x4c);
 
 #endif

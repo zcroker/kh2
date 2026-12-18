@@ -1311,7 +1311,7 @@ void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 typedef void (*VF1cc8)(u8*, u8*, f32);
 void func_001c1cc8(u32, u8* p) asm("func_001c1cc8");
 void func_001c1cc8(u32, u8* p) {
-    if (((YsObjU1c0*)p)->field_aac == 0) {
+    if (((YsObjU1c0*)p)->tornado_target == 0) {
         rand_state = rand_state * 0x10dcd;
         f32 r = (f32)rand_state * 2.3283064e-10f * 20.0f;
         u8* o = (u8*)((YsObjU1c0*)p)->ctl_1c0;
@@ -1330,7 +1330,7 @@ void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void YS__ACTION_TORNADO__SetDir(u8*) asm("YS__ACTION_TORNADO__SetDir");
 void YS__ACTION_FLYTORNADO__control(u32, u8* p) asm("YS__ACTION_FLYTORNADO__control");
 void YS__ACTION_FLYTORNADO__control(u32, u8* p) {
-    if (((YsObjU1c0*)p)->field_aac == 0) {
+    if (((YsObjU1c0*)p)->tornado_target == 0) {
         func_0016bd60(p, 5);
         YS__MOTION__start_2(((YsObjU1c0*)p)->motion, 0, 8.0f, 0.0f);
         return;
@@ -1471,7 +1471,7 @@ void YS__ACTION_TORNADO__SetDir(u8* p) asm("YS__ACTION_TORNADO__SetDir");
 void YS__ACTION_TORNADO__SetDir(u8* p)
 {
     QWord n;
-    VObj* o = (VObj*)((YsObjU1c0*)p)->field_aac;
+    VObj* o = (VObj*)((YsObjU1c0*)p)->tornado_target;
     n = Sub(((PosFn)o->vt[2])(o), YS__OBJ__get_center_pos(p));
     Normalize(&n);
     f32 k = -1.0f;

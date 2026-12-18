@@ -51,10 +51,10 @@ struct KnTexfadeParam {
     u8 pad_00[7];
     u8 blend_mode;         // 0x07: blend argument
     u8 pad_08[8];
-    u64 field_10;        // 0x10: GS register value
-    u64 field_18;        // 0x18: GS register value
+    u64 gs_frame;        // 0x10: GS register value
+    u64 gs_zbuf;        // 0x18: GS register value
     u8 pad_20[8];
-    u8 field_28;         // 0x28: alpha (halved)
+    u8 alpha;         // 0x28: alpha (halved)
 };
-typedef char check_KnTexfadeParam_18[(offsetof(KnTexfadeParam, field_18) == 0x18) ? 1 : -1];
-typedef char check_KnTexfadeParam_28[(offsetof(KnTexfadeParam, field_28) == 0x28) ? 1 : -1];
+typedef char check_KnTexfadeParam_18[(offsetof(KnTexfadeParam, gs_zbuf) == 0x18) ? 1 : -1];
+typedef char check_KnTexfadeParam_28[(offsetof(KnTexfadeParam, alpha) == 0x28) ? 1 : -1];

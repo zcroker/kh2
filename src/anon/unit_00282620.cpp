@@ -121,7 +121,7 @@ void Tz__ItemInfo__MakeEquipMsg(u8*) asm("Tz__ItemInfo__MakeEquipMsg");
 void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) asm("Tz__ItemInfo__MakeMsgTbl");
 void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) {
     item_info_clear_table(a);
-    if (((TzItemInfo283*)a)->field_1008 == 0) Tz__ItemInfo__MakeStockMsg(a, b, c);
+    if (((TzItemInfo283*)a)->use_equip_msg == 0) Tz__ItemInfo__MakeStockMsg(a, b, c);
     else Tz__ItemInfo__MakeEquipMsg(a);
 }
 }  // namespace n002827f0

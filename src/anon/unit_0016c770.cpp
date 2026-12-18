@@ -490,7 +490,7 @@ u32 func_0016cf00(u8* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     YS__VM__ctor(result, parent->info, parent->ref_34, parent->owner);
 
     u32 flags = ((YsVm*)result)->flags;
-    ((YsVm*)result)->field_20 = tag;
+    ((YsVm*)result)->tag = tag;
     ((YsVm*)result)->flags = flags | 1;
 
     stream_init_fields(result, s2, s3, s5);  // stream_init_fields
@@ -594,7 +594,7 @@ void func_0016cff0(u8* a0, u32 a1, u32 a2) {
 
     while (kid != 0) {
         u32 next = ((YsVm*)kid)->next;
-        if ((((YsVm*)kid)->field_20 & mask) == value) {
+        if ((((YsVm*)kid)->tag & mask) == value) {
             list_unlink_off40_b((u32)&vm->kids_head, kid);
             if (kid != 0) {
                 YS__VM__dtor(kid);

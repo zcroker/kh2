@@ -56,14 +56,14 @@ U2D4548_CHECK(MGOPiglet, voice, 0xc88);
 // Ti::MGOarashiPo. Only the fields used in this unit.
 struct MGOPo : YsObj {
     u8 pad_0x9b4[0x16c];
-    f32 field_b20[4];       // 0xb20 (direction)
+    f32 move_dir[4];       // 0xb20 (direction)
     u32 field_b30;          // 0xb30
-    f32 field_b34;          // 0xb34 (time, see get_separate_speed)
+    f32 separate_time;          // 0xb34 (time, see get_separate_speed)
     u8 voice[4];            // 0xb38 Ti::IntervalVoice (size unknown)
 };
-U2D4548_CHECK(MGOPo, field_b20, 0xb20);
+U2D4548_CHECK(MGOPo, move_dir, 0xb20);
 U2D4548_CHECK(MGOPo, field_b30, 0xb30);
-U2D4548_CHECK(MGOPo, field_b34, 0xb34);
+U2D4548_CHECK(MGOPo, separate_time, 0xb34);
 U2D4548_CHECK(MGOPo, voice, 0xb38);
 
 // Ti::MGOarashi settings block returned by func_002d1878. Only the fields used in this unit.

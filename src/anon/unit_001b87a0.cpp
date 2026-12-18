@@ -494,7 +494,7 @@ u32 func_001b91d0(u32 a0, u32 a1) {
     YsCommandElem* commandElem = (YsCommandElem*)a0;
     YsCommandElem* e = (YsCommandElem*)a0;
     u16 kind = e->kind;
-    u16 field0 = e->field_0;
+    u16 field0 = e->id;
     if (field0 != kind) {
         u32 elem = YS__COMMAND_ELEM__Get(kind);
         u32 (*rec)(u32, u32) = func_001b91d0;

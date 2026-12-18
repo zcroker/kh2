@@ -1298,9 +1298,9 @@ void Ti__MGOarashiPo___OVR_initialize(u8* self)
     YS__OBJ__attach(self, func_002d1260(), 67, 0);
     MGOPo* s = (MGOPo*)self;
     s->flags_108 |= 2;
-    asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(s->field_b20) : "memory");
+    asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(s->move_dir) : "memory");
     s->field_b30 = 0;
-    *(u32*)&s->field_b34 = 0;
+    *(u32*)&s->separate_time = 0;
     u8* x = s->voice;
     void* q = ti_mini_game_current.p;
     if (q) {
@@ -1367,7 +1367,7 @@ void Ti__MGOarashiPo___OVR_pre_exec(u8* self) {
         QV1337 world = *Ti__MGOarashi__camera_matrix(other) * local;
         world.z = 0.0f;
         Obj_set_pos(self, &world);
-        QV1337 v(*(QV1337*)((MGOPo*)self)->field_b20);
+        QV1337 v(*(QV1337*)((MGOPo*)self)->move_dir);
         YS__OBJ__set_wish_dir(self, &v);
     } else {
         ((MGOPo*)self)->flags_108 |= 2;
@@ -1393,7 +1393,7 @@ f32 Ti__MGOarashiPo__get_separate_speed(u8* p) {
     MGOConfig* b = (MGOConfig*)func_002d1878(o);
     MGOConfig* c = (MGOConfig*)func_002d1878(o);
     MGOConfig* d = (MGOConfig*)func_002d1878(o);
-    f32 x = ((MGOPo*)p)->field_b34;
+    f32 x = ((MGOPo*)p)->separate_time;
     f32 k = b->field_a0;
     f32 w;
     if (x < k) return a->field_9c;
@@ -1445,10 +1445,10 @@ void func_002d61c0(u8* o)
         func_0016ace0(o, &b);
     } else {
         Ti__Path__search_near_point_from_pre_point_nocycle(o);
-        *d = *(V*)s->field_b20;
+        *d = *(V*)s->move_dir;
         d->normalize();
         s->movement[3] = Ti__MGOarashiPo__get_separate_speed(o);
-        s->field_b34 += dk_vsync_func_frame_time;
+        s->separate_time += dk_vsync_func_frame_time;
     }
 }
 }  // namespace n002d61c0

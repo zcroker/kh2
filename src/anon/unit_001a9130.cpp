@@ -320,7 +320,7 @@ void YS__OBJDATA__start_model_effect(u8* self, s32 a1, s32 a2, s32* out) {
     ryj__PAX__init(a2, v);
     u8* o = (u8*)((U1a9ObjData*)self)->model;
     s32 i;
-    switch (((U1a9Model*)o)->field_4c) {
+    switch (((U1a9Model*)o)->model_id) {
     case 5013:
         for (i = 0; i < 3; i++) out[i] = ryj__PAX__start(a2, i, 0, 1, 0, a1);
         break;
@@ -1045,7 +1045,7 @@ void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a) {
 namespace n001aa850 {
 void font_packet_alloc(s32* a0, s32 a1) asm("font_packet_alloc");
 void font_packet_alloc(s32* a0, s32 a1) {
-    qwbuf_alloc(a0 + 16, (((U1a9Font*)a0[0])->field_18 * a1) + 1);
+    qwbuf_alloc(a0 + 16, (((U1a9Font*)a0[0])->glyph_pkt_size * a1) + 1);
     s32 t15 = a0[18];
     a0[1] = 0;
     s32 t14 = t15;

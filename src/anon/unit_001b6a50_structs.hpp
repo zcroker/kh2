@@ -55,14 +55,14 @@ struct YsJumpObj {
     f32 field_d0;    // 0xd0
     f32 field_d4;    // 0xd4
     u8 pad_0xd8[8];
-    f32 field_e0;    // 0xe0 height above ground at jump start
+    f32 start_height;    // 0xe0 height above ground at jump start
     u8 pad_0xe4[0xc];
     u32 field_f0;    // 0xf0
 };
 U1B6A50_CHECK(YsJumpObj, ctl, 0xc);
 U1B6A50_CHECK(YsJumpObj, field_d0, 0xd0);
 U1B6A50_CHECK(YsJumpObj, field_d4, 0xd4);
-U1B6A50_CHECK(YsJumpObj, field_e0, 0xe0);
+U1B6A50_CHECK(YsJumpObj, start_height, 0xe0);
 U1B6A50_CHECK(YsJumpObj, field_f0, 0xf0);
 
 // Object returned by func_00177860 (only the flag word at 0x0c is used here).

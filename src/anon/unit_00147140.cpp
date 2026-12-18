@@ -64,10 +64,10 @@ u32 octdrawfile_draw_request_clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
     r2 = dk__OctDrawFile__drawRequestOneObject(r4, r5, r6, r7);
-    r15 = ((DkOctDrawObj*)r16)->field_8;
+    r15 = ((DkOctDrawObj*)r16)->draw_param;
     r14 = (u32)((s32)0u + (-5));
     r15 = (u32)(r15 & r14);
-    ((DkOctDrawObj*)r16)->field_8 = r15;
+    ((DkOctDrawObj*)r16)->draw_param = r15;
     return r2;
 }
 }  // namespace n001471d8
@@ -81,9 +81,9 @@ u32 octdrawfile_draw_request_set_flag4(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
     r2 = dk__OctDrawFile__drawRequestOneObject(r4, r5, r6, r7);
-    r15 = ((DkOctDrawObj*)r16)->field_8;
+    r15 = ((DkOctDrawObj*)r16)->draw_param;
     r15 = (u32)(r15 | 0x0004u);
-    ((DkOctDrawObj*)r16)->field_8 = r15;
+    ((DkOctDrawObj*)r16)->draw_param = r15;
     return r2;
 }
 }  // namespace n00147210
@@ -384,9 +384,9 @@ void dk__OctDrawFile__calcCameraRelative(u32, DkOctDrawObj* o) {
     Cam323 c(*kn__getCamera(1));  // buffer_get_by_index
     c.m.invOrtho();
     p = c.m * *(QV323*)o->field_c0;
-    w = *(QM323*)o->field_40;
+    w = *(QM323*)o->world_mtx;
     w = c.m * w;
-    *(QM323*)o->field_40 = w;
+    *(QM323*)o->world_mtx = w;
     *(QV323*)o->field_c0 = p;
 }
 }  // namespace n00147810
@@ -889,7 +889,7 @@ void dk__OctDrawFile__drawSkyObject(DkOctDrawFile* a0, DkOctDrawObj* a1) {
         a1->field_18 = 0x800d8;
         buf.a = -32768;
         buf.b = -1;
-        kn__ModelObj__drawWithDisplayFlag(a1->field_0, a0->field_1b0, (u8*)a1->field_40, (u8*)&a1->field_8, &buf, 0);
+        kn__ModelObj__drawWithDisplayFlag(a1->model, a0->camera, (u8*)a1->world_mtx, (u8*)&a1->draw_param, &buf, 0);
     }
 }
 }  // namespace n00148598

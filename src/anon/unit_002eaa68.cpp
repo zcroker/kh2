@@ -88,7 +88,7 @@ void func_002eab20(void*, u8* o) {
 void func_002eab40(void*, u8* o) asm("func_002eab40");
 void func_002eab40(void*, u8* o) {
     TsDiceParam* t = (TsDiceParam*)YS_PARTY(o)->param;
-    YS_PARTY(o)->turn_speed = t->field_c;
+    YS_PARTY(o)->turn_speed = t->turn_speed;
     YS_PARTY(o)->jump_height = t->field_8;
 }
 void func_002eab58(void*, u8* o) asm("func_002eab58");

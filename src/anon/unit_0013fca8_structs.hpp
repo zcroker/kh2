@@ -17,9 +17,9 @@
 // Object the camera follows (only the field read here).
 struct ObjCamTarget {
     u8 pad_0x0[0x114];
-    f32 field_114;              // scales the auto-camera turn speed
+    f32 turn_speed_scale;              // scales the auto-camera turn speed
 };
-U13FCA8_CHECK(ObjCamTarget, field_114, 0x114);
+U13FCA8_CHECK(ObjCamTarget, turn_speed_scale, 0x114);
 
 // dk::ObjCamera data (global instance dk_obj_camera_instance). Same layout as ObjCameraLayout
 // in harata/libdk/objcamera.hpp for radius/defaultRadius/defaultLockRadius.

@@ -848,14 +848,13 @@ void func_00239700(void*) asm("func_00239700");
 s32 func_00103570(void) asm("func_00103570");
 s16* func_001063f0(s32, s32) asm("func_001063f0");
 static inline void* W1934Alloc(u32 n) { W1934Heap* h = ((W1934Mgr*)dk_obj2d_heap)->heap; return h->vt[0](h, n, 0); }
-struct W1934B408 {
-    void* vt; u8 p4[8]; u32 f0c; u8 p10[8]; u8 m[384];
-    W1934B408() { f0c = 0; vt = dk_sprite_vtable; func_00239700(m); }
+struct W1934B408 : DkSprite {  // dk::Sprite constructed in place (was a local u8 view of the same 0x198 bytes)
+    W1934B408() { flags = 0; vt = (u32*)dk_sprite_vtable; func_00239700(&seq); }
     static void* operator new(unsigned int n) { return W1934Alloc(n); }
 };
 struct W1934C436 : W1934B408 {
     u32 f198; u8 p19c[24];
-    W1934C436() { vt = dk_sprite_message_vtable; f198 = 0; }
+    W1934C436() { vt = (u32*)dk_sprite_message_vtable; f198 = 0; }
     ~W1934C436() {}
     static void* operator new[](unsigned int n) { return W1934Alloc(n); }
 };

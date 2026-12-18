@@ -279,14 +279,14 @@ struct BornRnd3In {
     u8 pad_0[4];
     s16 field_4;    // 0x4
     u8 field_6;     // 0x6
-    u8 field_7;     // 0x7, random mask (255 = never)
+    u8 rand_mask;     // 0x7, random mask (255 = never)
     u8 field_8;     // 0x8
     u8 pad_9[3];
     s32 field_c;    // 0xc, -1 = off
     u8 pad_10[4];
     s32 field_14;   // 0x14, -1 = off
 };
-PPP1FB_CHECK(BornRnd3In, field_7, 0x7);
+PPP1FB_CHECK(BornRnd3In, rand_mask, 0x7);
 PPP1FB_CHECK(BornRnd3In, field_c, 0xc);
 PPP1FB_CHECK(BornRnd3In, field_14, 0x14);
 void pppKeBornRnd3(u8* p, u8* e, PppCmd* c) asm("pppKeBornRnd3");
@@ -295,8 +295,8 @@ void pppKeBornRnd3(u8* p, u8* e, PppCmd* c) {
     if (ppp_stop) return;
     BornRnd3In* in = (BornRnd3In*)e;
     if (((PppMng*)ppp_part_mng)->flags & 0xff0000ff00ull) return;
-    if (in->field_7 == 255) return;
-    if ((KeVu0RndI() >> 8) & in->field_7) return;
+    if (in->rand_mask == 255) return;
+    if ((KeVu0RndI() >> 8) & in->rand_mask) return;
     if (in->field_c == -1) return;
     if (in->field_14 == -1) return;
     KeBornRnd2(p, e, pppKeBornRnd3_Born, ((PppPObj*)p)->work + *c->offs, in->field_4, in->field_8, in->field_6);

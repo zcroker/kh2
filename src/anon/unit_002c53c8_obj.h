@@ -47,13 +47,13 @@ typedef YsPlayerCommand WmFieldCommand;  // YS::FIELD_COMMAND (playercommand_obj
 // worldmap::Player (vtable 0x361d00), built on YS::PLAYER by 0x2c5850.
 struct WmPlayer : YsObj {
     u8 pad_0x9b4[0x40];
-    YsTarget target;                // 0x9f4: copied from field_b40->r
+    YsTarget target;                // 0x9f4: copied from target_src->r
     u8 pad_0xa08[0xb4];
     u32 flags_abc;                  // 0xabc: ctor sets 0x10
     u8 pad_0xac0[0x78];
     u32 field_b38;                  // 0xb38: passed to 0x2c6c60 by ObjCamera::start
     u8 pad_0xb3c[0x4];
-    u8* field_b40;                  // 0xb40: YS::TARGET source (word 0 kind, word 1 id)
+    u8* target_src;                  // 0xb40: YS::TARGET source (word 0 kind, word 1 id)
     WmFieldCommand* field_cmd;      // 0xb44
     u8 pad_0xb48[0x28];
     u8 warp[0xbc4 - 0xb70];         // 0xb70: worldmap::Warp
@@ -65,7 +65,7 @@ struct WmPlayer : YsObj {
 WM53_CHECK(WmPlayer, target, 0x9f4);
 WM53_CHECK(WmPlayer, flags_abc, 0xabc);
 WM53_CHECK(WmPlayer, field_b38, 0xb38);
-WM53_CHECK(WmPlayer, field_b40, 0xb40);
+WM53_CHECK(WmPlayer, target_src, 0xb40);
 WM53_CHECK(WmPlayer, field_cmd, 0xb44);
 WM53_CHECK(WmPlayer, warp, 0xb70);
 WM53_CHECK(WmPlayer, field_bc4, 0xbc4);

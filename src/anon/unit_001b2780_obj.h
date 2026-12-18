@@ -39,7 +39,7 @@ typedef char check_u1b_YsU1bObj_size[(sizeof(YsU1bObj) == 0xb50) ? 1 : -1];
 
 // YS::LIMIT data entry (first word of YS::LIMIT).
 struct YsLimitData {
-    u8 field_0;              // 0x00 index of the limit's best score (save_data + 0x3d48)
+    u8 best_score_idx;              // 0x00 index of the limit's best score (save_data + 0x3d48)
     u8 party[3];             // 0x01 party parts that take part (YS__PARTY__GetByPart)
     u8 pad_0x4[0x20];
     u32 objentry;            // 0x24 object entry: YS__OBJENTRY__ReadRequest, checked with GetCacheBuffStatus

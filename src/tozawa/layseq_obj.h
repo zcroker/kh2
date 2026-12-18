@@ -13,11 +13,11 @@ struct TzLaySeq : DkSprite {
     u8 pad_19c[4];
     s16 seqNum[3];        // 0x1a0 (SetSeqNum)
     s16 layNum[3];        // 0x1a6 (SetLayNum)
-    s16 field_1ac;        // 0x1ac last value of the layout's field_4c
+    s16 last_seq;        // 0x1ac last value of the layout's field_4c
     u8 pad_1ae[2];
 };
 typedef char check_TzLaySeq_layout[(offsetof(TzLaySeq, layout) == 0x198) ? 1 : -1];
 typedef char check_TzLaySeq_seqNum[(offsetof(TzLaySeq, seqNum) == 0x1a0) ? 1 : -1];
 typedef char check_TzLaySeq_layNum[(offsetof(TzLaySeq, layNum) == 0x1a6) ? 1 : -1];
-typedef char check_TzLaySeq_field_1ac[(offsetof(TzLaySeq, field_1ac) == 0x1ac) ? 1 : -1];
+typedef char check_TzLaySeq_field_1ac[(offsetof(TzLaySeq, last_seq) == 0x1ac) ? 1 : -1];
 typedef char check_TzLaySeq_size[(sizeof(TzLaySeq) == 0x1b0) ? 1 : -1];

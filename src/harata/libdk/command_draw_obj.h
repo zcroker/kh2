@@ -26,10 +26,10 @@ struct DkCommandDraw {
     u32 flags;                 // 0x00c Obj2D flags, cleared by the constructor
     s32 group;                 // 0x010
     u32 task;                  // 0x014
-    void* field_18[4][9];      // 0x018 per menu page and row, released through vtable slot 5
+    void* row_sprites[4][9];      // 0x018 per menu page and row, released through vtable slot 5
     u8 field_a8[4][9];         // 0x0a8 per menu page and row
-    s32 field_cc[4];           // 0x0cc per menu page
-    u32 field_dc[4];           // 0x0dc per menu page
+    s32 page_sel[4];           // 0x0cc per menu page
+    u32 page_count[4];           // 0x0dc per menu page
     s32 menu_type;             // 0x0ec first word of the top menu, set by update
     u32 field_f0;              // 0x0f0
     s32 field_f4;              // 0x0f4
@@ -51,10 +51,10 @@ struct DkCommandDraw {
     f32 scale;             // 0x2b4
 };
 typedef char check_DkCommandDraw_flags[(offsetof(DkCommandDraw, flags) == 0xc) ? 1 : -1];
-typedef char check_DkCommandDraw_18[(offsetof(DkCommandDraw, field_18) == 0x18) ? 1 : -1];
+typedef char check_DkCommandDraw_18[(offsetof(DkCommandDraw, row_sprites) == 0x18) ? 1 : -1];
 typedef char check_DkCommandDraw_a8[(offsetof(DkCommandDraw, field_a8) == 0xa8) ? 1 : -1];
-typedef char check_DkCommandDraw_cc[(offsetof(DkCommandDraw, field_cc) == 0xcc) ? 1 : -1];
-typedef char check_DkCommandDraw_dc[(offsetof(DkCommandDraw, field_dc) == 0xdc) ? 1 : -1];
+typedef char check_DkCommandDraw_cc[(offsetof(DkCommandDraw, page_sel) == 0xcc) ? 1 : -1];
+typedef char check_DkCommandDraw_dc[(offsetof(DkCommandDraw, page_count) == 0xdc) ? 1 : -1];
 typedef char check_DkCommandDraw_ec[(offsetof(DkCommandDraw, menu_type) == 0xec) ? 1 : -1];
 typedef char check_DkCommandDraw_f8[(offsetof(DkCommandDraw, last_mode) == 0xf8) ? 1 : -1];
 typedef char check_DkCommandDraw_fc[(offsetof(DkCommandDraw, field_fc) == 0xfc) ? 1 : -1];

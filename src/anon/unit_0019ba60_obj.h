@@ -118,18 +118,18 @@ YS_OBJ_CHECK(YsRecom, slot, 0x24);
 // Command record passed to YS::RC_SEARCHER::set (a1) and YS::COMMAND_SLOT::set.
 struct YsCommandRec {
     u8 pad_0x0[0x28];
-    u16 field_28;          // 0x28 range: 0 = none, else max distance to the target
+    u16 range;          // 0x28 range: 0 = none, else max distance to the target
 };
-YS_OBJ_CHECK(YsCommandRec, field_28, 0x28);
+YS_OBJ_CHECK(YsCommandRec, range, 0x28);
 
 // Record returned by YS::PLAYER_COMMAND::get_override.
 struct YsCommandOverride {
     u16 field_0;           // 0x00
-    u16 field_2;           // 0x02 command id
+    u16 command_id;           // 0x02 command id
     u8 pad_0x4[8];
     u8 target[0x14];       // 0x0c YS::TARGET record
 };
-YS_OBJ_CHECK(YsCommandOverride, field_2, 0x2);
+YS_OBJ_CHECK(YsCommandOverride, command_id, 0x2);
 YS_OBJ_CHECK(YsCommandOverride, target, 0xc);
 
 #endif

@@ -24,11 +24,11 @@ struct YsMissionTimer {
     u8 pad_0x4[8];
     YsMissionPartFlags flags;  // 0x0c (bit 2 = running?)
     u8 pad_0x10[8];
-    u32 field_18;              // 0x18 start value used when the given one is negative
+    u32 default_start;              // 0x18 start value used when the given one is negative
     u8 pad_0x1c[0x10];
 };
 YS_CHECK_OFFSET(YsMissionTimer, flags, 0xc);
-YS_CHECK_OFFSET(YsMissionTimer, field_18, 0x18);
+YS_CHECK_OFFSET(YsMissionTimer, default_start, 0x18);
 typedef char check_YsMissionTimer_size[(sizeof(YsMissionTimer) == 0x2c) ? 1 : -1];
 
 // YS::MISSION_COUNT (56 bytes, three at 0xe8).

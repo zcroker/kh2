@@ -69,10 +69,10 @@ struct EvCmdScale {
     s16 start_id;   // 0x4
     s16 entry_id;   // 0x6
     u8 pad_8[8];
-    s16 field_10;   // 0x10, lerp time (doubled)
+    s16 lerp_time;   // 0x10, lerp time (doubled)
     s16 which;      // 0x12, scale axis selector
 };
-U22D358_CHECK(EvCmdScale, field_10, 0x10);
+U22D358_CHECK(EvCmdScale, lerp_time, 0x10);
 U22D358_CHECK(EvCmdScale, which, 0x12);
 
 // One of the 96 actor entries at sa_event_entry_pool (40 bytes), as returned by func_00227d10.

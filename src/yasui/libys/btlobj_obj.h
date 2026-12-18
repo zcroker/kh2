@@ -43,7 +43,7 @@ struct YsBtlObj : YsStdObj {
     };
     u32 field_ae8;         // 0xae8
     u32 field_aec;         // 0xaec attacker when its field_3b0 == 1
-    u32 field_af0;         // 0xaf0 id saved by the lock-on code (Lockon::objId)
+    u32 lockon_id;         // 0xaf0 id saved by the lock-on code (Lockon::objId)
     f32 field_af4;         // 0xaf4 set by trap 0x18f410 (old YsBtlObjAf4::field_af4)
     u8 pad_0xaf8[0x48];
     u8* lockon;            // 0xb40 YS::LOCKON
@@ -58,7 +58,7 @@ YS_BTLOBJ_CHECK(YsBtlObj, hitback, 0xad0);
 YS_BTLOBJ_CHECK(YsBtlObj, hitmark, 0xae0);
 YS_BTLOBJ_CHECK(YsBtlObj, field_ae4, 0xae4);
 YS_BTLOBJ_CHECK(YsBtlObj, field_aec, 0xaec);
-YS_BTLOBJ_CHECK(YsBtlObj, field_af0, 0xaf0);
+YS_BTLOBJ_CHECK(YsBtlObj, lockon_id, 0xaf0);
 YS_BTLOBJ_CHECK(YsBtlObj, field_af4, 0xaf4);
 YS_BTLOBJ_CHECK(YsBtlObj, lockon, 0xb40);
 typedef char check_YsBtlObj_size[(sizeof(YsBtlObj) == 0xb44) ? 1 : -1];

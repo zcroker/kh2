@@ -51,10 +51,10 @@ typedef char check_WmLandingImgView_size[(sizeof(WmLandingImgView) == 448) ? 1 :
 struct WmLandingEntryRec {
     u8 pad0[4];
     u16 field_4;        // 0x4 message id (YS__MESSAGE__Get)
-    u16 field_6;        // 0x6 episode content id
+    u16 episode_id;        // 0x6 episode content id
 };
 U2C2228_CHECK(WmLandingEntryRec, field_4, 0x4);
-U2C2228_CHECK(WmLandingEntryRec, field_6, 0x6);
+U2C2228_CHECK(WmLandingEntryRec, episode_id, 0x6);
 // Key table at worldmap_key_table: a header and 16-byte entries searched with bsearch.
 struct WmKeyTable {
     u32 field_0;        // 0x0
@@ -96,8 +96,8 @@ struct WmLanding {
     u8 exit_obj[0x4];             // 0x3528  colour triple (u8), passed to WM_EXIT::jumpField
     u8 rgb16_352c[0x8];           // 0x352c  colour triple (u16)
     u8 obj_3534[0x14];            // 0x3534  20-byte record (copied from the create argument; func_00190128)
-    u32 field_3548;               // 0x3548  first argument of menuitem_alloc_from_pool
-    u32 field_354c;               // 0x354c  second argument of menuitem_alloc_from_pool
+    u32 menu_seq;               // 0x3548  first argument of menuitem_alloc_from_pool
+    u32 menu_img;               // 0x354c  second argument of menuitem_alloc_from_pool
     u8 obj_3550[0x1b4];           // 0x3550  vtable at +0, YI::SEQUENCE at +0x18
 };
 
@@ -122,8 +122,8 @@ U2C2228_CHECK(WmLanding, seq, 0x3060);
 U2C2228_CHECK(WmLanding, exit_obj, 0x3528);
 U2C2228_CHECK(WmLanding, rgb16_352c, 0x352c);
 U2C2228_CHECK(WmLanding, obj_3534, 0x3534);
-U2C2228_CHECK(WmLanding, field_3548, 0x3548);
-U2C2228_CHECK(WmLanding, field_354c, 0x354c);
+U2C2228_CHECK(WmLanding, menu_seq, 0x3548);
+U2C2228_CHECK(WmLanding, menu_img, 0x354c);
 U2C2228_CHECK(WmLanding, obj_3550, 0x3550);
 U2C2228_SIZE(WmLanding, 0x3704);
 

@@ -574,9 +574,8 @@ inline void* operator new[](unsigned int sz, n0024f398::W8022_Al* a) { return a-
 namespace n0024f398 {
 void func_00239700(void*) asm("func_00239700");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
-struct W8022_T {
-    u32 vt; u8 p4[8]; u32 f12; u8 p16[8]; u8 sub[384];
-    W8022_T() { f12 = 0; vt = (u32)&dk_sprite_vtable; func_00239700(sub); }
+struct W8022_T : DkSprite {  // dk::Sprite constructed in place (was a local u8 view of the same 0x198 bytes)
+    W8022_T() { flags = 0; vt = (u32*)&dk_sprite_vtable; func_00239700(&seq); }
     ~W8022_T();
 };
 void func_00287b18(s32, s32) asm("func_00287b18");

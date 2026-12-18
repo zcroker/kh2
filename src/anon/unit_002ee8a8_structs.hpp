@@ -71,10 +71,10 @@ struct AnmatrTriggerEv {
     u8 pad_0x0[2];
     u8 type;                 // 0x2
     u8 pad_0x3;
-    u16 field_4;             // 0x4 se number / 1000
-    u16 field_6;             // 0x6 se number % 1000
+    u16 se_hi;             // 0x4 se number / 1000
+    u16 se_lo;             // 0x6 se number % 1000
 };
 U2EE8A8_CHECK(AnmatrRangeEv, field_6, 0x6);
-U2EE8A8_CHECK(AnmatrTriggerEv, field_6, 0x6);
+U2EE8A8_CHECK(AnmatrTriggerEv, se_lo, 0x6);
 
 #endif

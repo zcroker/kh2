@@ -45,6 +45,13 @@ typedef char check_YsPartyAbility_flags_10[(offsetof(YsPartyAbility, flags_10) =
 typedef char check_YsPartyAbility_flags_14[(offsetof(YsPartyAbility, flags_14) == 0x14) ? 1 : -1];
 
 struct YsSheetOwner;  // owner object view, unit_0019fb70_structs.hpp
+struct YsPartyParamRaw;  // the partram row as read byte by byte by YS__SHEET__load (unit_0019fb70.cpp)
+// HP gauge triple at 0x0; YS__SHEET__calc_damage indexes it as an array (stride 0xc).
+struct YsSheetGauge {
+    s32 cur;
+    s32 max;
+    s32 field_8;
+};
 
 // Object at YsSheet.field_12c.
 struct YsSheetSub12c {
@@ -55,9 +62,14 @@ typedef char check_YsSheetSub12c_field_1c[(offsetof(YsSheetSub12c, field_1c) == 
   // owner object view, unit_0019fb70_structs.hpp
 
 struct YsSheet {
-    s32 hp;                     // 0x000 copied into the gauge on cure/reload
-    s32 max_hp;                 // 0x004 divisor in add_hp
-    s32 field_8;                // 0x008
+    union {
+        struct {
+        s32 hp;                     // 0x000 copied into the gauge on cure/reload
+        s32 max_hp;                 // 0x004 divisor in add_hp
+        s32 field_8;                // 0x008
+        };
+        YsSheetGauge gauge[1];  // 0x000 the same three words (calc_damage: gauge[idx])
+    };
     u8 pad_0xc[0x12c - 0xc];
     YsSheetSub12c* field_12c;   // 0x12c read by SHEET::mpdrive
     u8 pad_0x130[0x180 - 0x130];
@@ -71,7 +83,10 @@ struct YsSheet {
     u16 wisdom2;                // 0x192
     u16 defence2;               // 0x194
     u16 ap2;                    // 0x196
-    u8 pad_0x198[0x1a8 - 0x198];
+    s32 damage_max;             // 0x198 attacker side: upper clamp of the damage (YS__SHEET__calc_damage)
+    s32 damage_min;             // 0x19c attacker side: lower clamp
+    s32 taken_max;              // 0x1a0 target side: upper clamp of the damage taken
+    s32 taken_min;              // 0x1a4 target side: lower clamp
     u8 element_rate[7];         // 0x1a8 YS__SHEET__set_element_rate (percent, scaled by the 0x264 record)
     u8 drive_form;              // 0x1af start_drive arg 1; state code switched on (0..4)
     u8 drive_gauge;             // 0x1b0 add_drive, 0..100 (passed to dk__GAUGE_PLAYER__createDriveCircle)
@@ -85,12 +100,17 @@ struct YsSheet {
     f32 prize_radius_add;        // 0x1c4 added to the prize pick-up radius
     f32 hitback_add;             // 0x1c8 added to the hitback strength (BTLOBJ::set_hitback)
     YsPartyAbility ability;     // 0x1cc
-    u8 pad_0x1e4[0x244 - 0x1e4];
+    u8 pad_0x1e4[0x1fc - 0x1e4];
+    u8 field_1fc;               // 0x1fc subtracted from the damage when count_div4_compare(sheet) is set
+    u8 pad_0x1fd[0x240 - 0x1fd];
+    f32 low_hp_rate;            // 0x240 calc_damage: max_hp * this >= hp applies the low-HP damage scale
     union {
         YsPartyParam* partram;  // 0x244 YS__SAVERAM_BATTLE__get_partram
         u8* partram_bytes;      // 0x244 the same row read byte by byte (unit_0019fb70)
+        YsPartyParamRaw* partram_raw; // 0x244 the same row as YS__SHEET__load reads it
     };
-    u8 pad_0x248[0x250 - 0x248];
+    u16* extra_item;            // 0x248 optional extra item applied by YS__SHEET__load
+    u8 pad_0x24c[0x250 - 0x24c];
     u32 flags;                  // 0x250
     s32 part_id;                // 0x254 key for get_partram / AllocParty
     s32 ref_count;              // 0x258 AllocParty ++, Free --
@@ -103,6 +123,11 @@ struct YsSheet {
 };
 typedef char check_YsSheet_max_hp[(offsetof(YsSheet, max_hp) == 0x4) ? 1 : -1];
 typedef char check_YsSheet_field_12c[(offsetof(YsSheet, field_12c) == 0x12c) ? 1 : -1];
+typedef char check_YsSheet_gauge[(offsetof(YsSheet, gauge) == 0x0) ? 1 : -1];
+typedef char check_YsSheet_damage_max[(offsetof(YsSheet, damage_max) == 0x198) ? 1 : -1];
+typedef char check_YsSheet_field_1fc[(offsetof(YsSheet, field_1fc) == 0x1fc) ? 1 : -1];
+typedef char check_YsSheet_low_hp_rate[(offsetof(YsSheet, low_hp_rate) == 0x240) ? 1 : -1];
+typedef char check_YsSheet_extra_item[(offsetof(YsSheet, extra_item) == 0x248) ? 1 : -1];
 typedef char check_YsSheet_mp[(offsetof(YsSheet, mp) == 0x180) ? 1 : -1];
 typedef char check_YsSheet_attack[(offsetof(YsSheet, attack) == 0x188) ? 1 : -1];
 typedef char check_YsSheet_drive_form[(offsetof(YsSheet, drive_form) == 0x1af) ? 1 : -1];

@@ -36,29 +36,25 @@ extern "C" const s16 D_003757f0[20] = {
 
 // ---- 002c87f8: C2 copy of the ctor at 0x2c90c8 (never written before; same body)
 // shared by the functions below (was copied into each namespace)
-struct W2c90c8;
-struct W2c90c8 {
-    u32 vt; u8 pad0[8]; s32 f12; u8 pad1[8]; u8 seq[368];
-    s32 f392; W2c90c8* parent; s32 f400; u8 pad2[4];
-};
+// The sprite elements below are dk::Sprite (DkSprite, harata/libdk/sprite_obj.h; was the local view DkSprite).
 
 // shared by the functions below (was copied into each namespace)
 struct WP2c90c8;
 struct Rec2c90c8;
 struct M2c90c8;
 // 2D-object widget, 408 bytes; member at +24 is its sequence.
-struct WP2c90c8 { W2c90c8 w; s32 f408; s32 f412; s32 f416; u8 pad[12]; s32 f432; };
+struct WP2c90c8 { DkSprite w; s32 f408; s32 f412; s32 f416; u8 pad[12]; s32 f432; };
 struct Rec2c90c8 { u8 pad[27]; u8 icon; u8 pad1[2]; u8 flag; u8 pad2; f32 f32_; };
 struct M2c90c8 {
     u32 vt; u8 pad0[8]; s32 f12; u8 pad1[8]; s32 f24;
     u8 lay[160];
     WP2c90c8 head;
-    W2c90c8 title;
-    W2c90c8 a[3];
-    W2c90c8 b[3];
-    W2c90c8 c[3];
-    W2c90c8 d[3][3];
-    W2c90c8 e[3];
+    DkSprite title;
+    DkSprite a[3];
+    DkSprite b[3];
+    DkSprite c[3];
+    DkSprite d[3][3];
+    DkSprite e[3];
     s32 img;
     s32 cache;
     s32 course;
@@ -104,26 +100,26 @@ Rec2c90c8* ryj__SAVERAM_GUMIBATTLE__get_record(u8*, s32, s32, s32) asm("ryj__SAV
 s32 func_002c1c88(s32) asm("func_002c1c88");
 void func_00138d60(WP2c90c8*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(WP2c90c8*) asm("func_00139620");
-void dk__Sprite__create(W2c90c8*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
-void dk__Obj2D__DoubleSuicideOn(W2c90c8*) asm("dk__Obj2D__DoubleSuicideOn");
-void dk_sprite_set_parent(W2c90c8*, s32) asm("dk_sprite_set_parent");
-void func_00139660(W2c90c8*) asm("func_00139660");
-void func_00139688(W2c90c8*) asm("func_00139688");
-void func_00138c68(W2c90c8*, s32, s32) asm("func_00138c68");
+void dk__Sprite__create(DkSprite*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
+void dk__Obj2D__DoubleSuicideOn(DkSprite*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(DkSprite*, s32) asm("dk_sprite_set_parent");
+void func_00139660(DkSprite*) asm("func_00139660");
+void func_00139688(DkSprite*) asm("func_00139688");
+void func_00138c68(DkSprite*, s32, s32) asm("func_00138c68");
 s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa58(void*) asm("func_0023aa58");
 s32 func_0023aa78(void*) asm("func_0023aa78");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 void func_001391c8(M2c90c8*, s32, s32) asm("func_001391c8");
-static inline void Attach2c90c8(W2c90c8* w, W2c90c8* parent)
+static inline void Attach2c90c8(DkSprite* w, DkSprite* parent)
 {
-    w->parent = parent;
+    w->parent = (u32)parent;
     dk__Obj2D__DoubleSuicideOn(w);
     if (w->parent) {
-        w->f400 = 0;
+        w->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(w);
-        if (w->f400) dk_sprite_set_parent(w, 0);
+        if (w->parent_seq) dk_sprite_set_parent(w, 0);
     }
 }
 
@@ -136,28 +132,28 @@ void func_002c87f8(M2c90c8* t, s32 course)
     t->f24 = 0;
     *(u32*)t->lay = (u32)dk_obj2d_vtable;
     WP2c90c8* head = &t->head;
-    W2c90c8* title = &t->title;
+    DkSprite* title = &t->title;
     func_0031a838(t->lay + 12);
     *(u32*)t->lay = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(t->lay + 24);
     YI__LAYOUT__LAYOUT(t->lay + 48);
-    t->head.w.vt = (u32)dk_obj2d_vtable;
+    t->head.w.vt = (u32*)dk_obj2d_vtable;
     func_0031a838((u8*)&t->head + 12);
-    t->head.w.vt = (u32)dk_sprite_vtable;
-    func_00239700(t->head.w.seq);
+    t->head.w.vt = (u32*)dk_sprite_vtable;
+    func_00239700(&t->head.w.seq);
     head->f408 = 0;
-    t->title.f12 = 0;
-    t->title.vt = (u32)dk_sprite_vtable;
-    t->head.w.vt = (u32)dk_sprite_message_vtable;
-    func_00239700(title->seq);
-    W2c90c8* p;
+    t->title.flags = 0;
+    t->title.vt = (u32*)dk_sprite_vtable;
+    t->head.w.vt = (u32*)dk_sprite_message_vtable;
+    func_00239700(&title->seq);
+    DkSprite* p;
     s32 i;
-    { W2c90c8* q; s32 n; for (q = t->a, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
-    { W2c90c8* q; s32 n; for (q = t->b, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
-    { W2c90c8* q; s32 n; for (q = t->c, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
-    W2c90c8 (*row)[3] = t->d;
-    { for (s32 j = 2; j != -1; j--, row++) { W2c90c8* q; s32 n; for (q = *row, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } } }
-    { W2c90c8* q; s32 n; for (q = t->e, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
+    { DkSprite* q; s32 n; for (q = t->a, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } }
+    { DkSprite* q; s32 n; for (q = t->b, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } }
+    { DkSprite* q; s32 n; for (q = t->c, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } }
+    DkSprite (*row)[3] = t->d;
+    { for (s32 j = 2; j != -1; j--, row++) { DkSprite* q; s32 n; for (q = *row, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } } }
+    { DkSprite* q; s32 n; for (q = t->e, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } }
 
     asm("" : : "r"(row));
     t->cache = func_001708f8(worldmap__Manager__get2ldFile(), -1);
@@ -184,7 +180,7 @@ void func_002c87f8(M2c90c8* t, s32 course)
     func_00138d60(head, 0x7585, course, t->img, D_003757d8[t->mode], func_002c1c88(t->course), 201);
     head->f432 = 2;
     func_00139620(head);
-    head->w.f392 = D_003757e8[t->mode];
+    head->w.sq_num = D_003757e8[t->mode];
     dk__Sprite__create(title, 0x7586, course, t->img, t->mode ? 150 : 149, 201);
     Attach2c90c8(title, &head->w);
     // A plain copy in the block of the next use: gcse then sees two different expressions and
@@ -192,9 +188,9 @@ void func_002c87f8(M2c90c8* t, s32 course)
     M2c90c8* tt = t;
     func_00139660(title);
     func_00139688(title);
-    func_00138c68(title, func_0023aa18(tt->title.seq), 0);
+    func_00138c68(title, func_0023aa18(&tt->title.seq), 0);
     dk__Obj2D__DoubleSuicideOn(title);
-    s32 h = -func_0023aa58(tt->title.seq);
+    s32 h = -func_0023aa58(&tt->title.seq);
     head->f416 = 0;
     head->f412 = h / 2;
     if (tt->mode) {
@@ -230,10 +226,10 @@ void func_002c87f8(M2c90c8* t, s32 course)
             func_00139688(&tt->e[k]);
             func_00138c68(&tt->e[k], 0, y);
             dk__Obj2D__DoubleSuicideOn(&tt->e[k]);
-            s32 ex = func_0023aa98(tt->e[k].seq);
+            s32 ex = func_0023aa98(&tt->e[k].seq);
             s32 x = -ex;
             if (cnt > 0) {
-                W2c90c8* d = (W2c90c8*)(k * 1224 + (u32)tt + 4704);
+                DkSprite* d = (DkSprite*)(k * 1224 + (u32)tt + 4704);
                 s32* xp = &xs[2];
                 for (s32 m = cnt; m != 0; m--) {
                     dk__Sprite__create(d, 0x7588, course, tt->img, *xp-- + 134, 201);
@@ -246,7 +242,7 @@ void func_002c87f8(M2c90c8* t, s32 course)
                     d++;
                 }
             }
-            y += func_0023aa78(tt->a[k].seq);
+            y += func_0023aa78(&tt->a[k].seq);
         }
     }
     func_001391c8(tt, 0x7582, 201);
@@ -293,26 +289,26 @@ Rec2c90c8* ryj__SAVERAM_GUMIBATTLE__get_record(u8*, s32, s32, s32) asm("ryj__SAV
 s32 func_002c1c88(s32) asm("func_002c1c88");
 void func_00138d60(WP2c90c8*, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 void func_00139620(WP2c90c8*) asm("func_00139620");
-void dk__Sprite__create(W2c90c8*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
-void dk__Obj2D__DoubleSuicideOn(W2c90c8*) asm("dk__Obj2D__DoubleSuicideOn");
-void dk_sprite_set_parent(W2c90c8*, s32) asm("dk_sprite_set_parent");
-void func_00139660(W2c90c8*) asm("func_00139660");
-void func_00139688(W2c90c8*) asm("func_00139688");
-void func_00138c68(W2c90c8*, s32, s32) asm("func_00138c68");
+void dk__Sprite__create(DkSprite*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
+void dk__Obj2D__DoubleSuicideOn(DkSprite*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(DkSprite*, s32) asm("dk_sprite_set_parent");
+void func_00139660(DkSprite*) asm("func_00139660");
+void func_00139688(DkSprite*) asm("func_00139688");
+void func_00138c68(DkSprite*, s32, s32) asm("func_00138c68");
 s32 func_0023aa18(void*) asm("func_0023aa18");
 s32 func_0023aa58(void*) asm("func_0023aa58");
 s32 func_0023aa78(void*) asm("func_0023aa78");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
 void func_001391c8(M2c90c8*, s32, s32) asm("func_001391c8");
-static inline void Attach2c90c8(W2c90c8* w, W2c90c8* parent)
+static inline void Attach2c90c8(DkSprite* w, DkSprite* parent)
 {
-    w->parent = parent;
+    w->parent = (u32)parent;
     dk__Obj2D__DoubleSuicideOn(w);
     if (w->parent) {
-        w->f400 = 0;
+        w->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(w);
-        if (w->f400) dk_sprite_set_parent(w, 0);
+        if (w->parent_seq) dk_sprite_set_parent(w, 0);
     }
 }
 
@@ -325,28 +321,28 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
     t->f24 = 0;
     *(u32*)t->lay = (u32)dk_obj2d_vtable;
     WP2c90c8* head = &t->head;
-    W2c90c8* title = &t->title;
+    DkSprite* title = &t->title;
     func_0031a838(t->lay + 12);
     *(u32*)t->lay = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(t->lay + 24);
     YI__LAYOUT__LAYOUT(t->lay + 48);
-    t->head.w.vt = (u32)dk_obj2d_vtable;
+    t->head.w.vt = (u32*)dk_obj2d_vtable;
     func_0031a838((u8*)&t->head + 12);
-    t->head.w.vt = (u32)dk_sprite_vtable;
-    func_00239700(t->head.w.seq);
+    t->head.w.vt = (u32*)dk_sprite_vtable;
+    func_00239700(&t->head.w.seq);
     head->f408 = 0;
-    t->title.f12 = 0;
-    t->title.vt = (u32)dk_sprite_vtable;
-    t->head.w.vt = (u32)dk_sprite_message_vtable;
-    func_00239700(title->seq);
-    W2c90c8* p;
+    t->title.flags = 0;
+    t->title.vt = (u32*)dk_sprite_vtable;
+    t->head.w.vt = (u32*)dk_sprite_message_vtable;
+    func_00239700(&title->seq);
+    DkSprite* p;
     s32 i;
-    { W2c90c8* q; s32 n; for (q = t->a, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
-    { W2c90c8* q; s32 n; for (q = t->b, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
-    { W2c90c8* q; s32 n; for (q = t->c, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
-    W2c90c8 (*row)[3] = t->d;
-    { for (s32 j = 2; j != -1; j--, row++) { W2c90c8* q; s32 n; for (q = *row, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } } }
-    { W2c90c8* q; s32 n; for (q = t->e, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
+    { DkSprite* q; s32 n; for (q = t->a, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } }
+    { DkSprite* q; s32 n; for (q = t->b, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } }
+    { DkSprite* q; s32 n; for (q = t->c, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } }
+    DkSprite (*row)[3] = t->d;
+    { for (s32 j = 2; j != -1; j--, row++) { DkSprite* q; s32 n; for (q = *row, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } } }
+    { DkSprite* q; s32 n; for (q = t->e, n = 2; n != -1; n--, q++) { q->flags = 0; q->vt = (u32*)dk_sprite_vtable; func_00239700(&q->seq); } }
 
     asm("" : : "r"(row));
     t->cache = func_001708f8(worldmap__Manager__get2ldFile(), -1);
@@ -373,7 +369,7 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
     func_00138d60(head, 0x7585, course, t->img, D_003757d8[t->mode], func_002c1c88(t->course), 201);
     head->f432 = 2;
     func_00139620(head);
-    head->w.f392 = D_003757e8[t->mode];
+    head->w.sq_num = D_003757e8[t->mode];
     dk__Sprite__create(title, 0x7586, course, t->img, t->mode ? 150 : 149, 201);
     Attach2c90c8(title, &head->w);
     // A plain copy in the block of the next use: gcse then sees two different expressions and
@@ -381,9 +377,9 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
     M2c90c8* tt = t;
     func_00139660(title);
     func_00139688(title);
-    func_00138c68(title, func_0023aa18(tt->title.seq), 0);
+    func_00138c68(title, func_0023aa18(&tt->title.seq), 0);
     dk__Obj2D__DoubleSuicideOn(title);
-    s32 h = -func_0023aa58(tt->title.seq);
+    s32 h = -func_0023aa58(&tt->title.seq);
     head->f416 = 0;
     head->f412 = h / 2;
     if (tt->mode) {
@@ -419,10 +415,10 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
             func_00139688(&tt->e[k]);
             func_00138c68(&tt->e[k], 0, y);
             dk__Obj2D__DoubleSuicideOn(&tt->e[k]);
-            s32 ex = func_0023aa98(tt->e[k].seq);
+            s32 ex = func_0023aa98(&tt->e[k].seq);
             s32 x = -ex;
             if (cnt > 0) {
-                W2c90c8* d = (W2c90c8*)(k * 1224 + (u32)tt + 4704);
+                DkSprite* d = (DkSprite*)(k * 1224 + (u32)tt + 4704);
                 s32* xp = &xs[2];
                 for (s32 m = cnt; m != 0; m--) {
                     dk__Sprite__create(d, 0x7588, course, tt->img, *xp-- + 134, 201);
@@ -435,7 +431,7 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
                     d++;
                 }
             }
-            y += func_0023aa78(tt->a[k].seq);
+            y += func_0023aa78(&tt->a[k].seq);
         }
     }
     func_001391c8(tt, 0x7582, 201);

@@ -26,7 +26,7 @@ struct FriendObj10b978 : YsObj {
     u32 flags_b7c;               // 0xb7c
     u8 field_b80[0xbb0 - 0xb80]; // 0xb80
     u8 enemy_vec[0xc30 - 0xbb0]; // 0xbb0 getEnemyVec (size unknown)
-    s16 field_c30;               // 0xc30 command kind
+    s16 command_kind;               // 0xc30 command kind
     s16 field_c32;               // 0xc32
     u8 field_c34;                // 0xc34
     u8 field_c35;                // 0xc35
@@ -46,7 +46,7 @@ typedef char check_f10b978_b78[(offsetof(FriendObj10b978, field_b78) == 0xb78) ?
 typedef char check_f10b978_b7c[(offsetof(FriendObj10b978, flags_b7c) == 0xb7c) ? 1 : -1];
 typedef char check_f10b978_b80[(offsetof(FriendObj10b978, field_b80) == 0xb80) ? 1 : -1];
 typedef char check_f10b978_bb0[(offsetof(FriendObj10b978, enemy_vec) == 0xbb0) ? 1 : -1];
-typedef char check_f10b978_c30[(offsetof(FriendObj10b978, field_c30) == 0xc30) ? 1 : -1];
+typedef char check_f10b978_c30[(offsetof(FriendObj10b978, command_kind) == 0xc30) ? 1 : -1];
 typedef char check_f10b978_c35[(offsetof(FriendObj10b978, field_c35) == 0xc35) ? 1 : -1];
 typedef char check_f10b978_c38[(offsetof(FriendObj10b978, cmd_target) == 0xc38) ? 1 : -1];
 typedef char check_f10b978_c4c[(offsetof(FriendObj10b978, field_c4c) == 0xc4c) ? 1 : -1];

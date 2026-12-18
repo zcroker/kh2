@@ -12,10 +12,10 @@
 struct U1a28f8Pref {
     u8 pad_0x0[0x3c];
     f32 flyblow_damping;   // 0x3c velocity damping factor (YS::ACTION_FLYBLOW)
-    f32 field_40;   // 0x40 scales the minimum speed
+    f32 min_speed_scale;   // 0x40 scales the minimum speed
 };
 YS_OBJ_CHECK(U1a28f8Pref, flyblow_damping, 0x3c);
-YS_OBJ_CHECK(U1a28f8Pref, field_40, 0x40);
+YS_OBJ_CHECK(U1a28f8Pref, min_speed_scale, 0x40);
 
 // Object movement helpers (0x1a28b8-0x1a2a50), the end of the file before YS::ITEM: a forwarder,
 // a velocity damping step that stops the object below a minimum speed, the velocity scaled
@@ -33,7 +33,7 @@ static inline f32 vu_len(void* v) {
 extern u8* ys_pref_player asm("ys_pref_player");
 void func_001a28b8(u32, u8* o) asm("func_001a28b8");
 void func_001a28b8(u32, u8* o) {
-    ((YsObj*)o)->field_f4 = vu_len(o + 32) * ((U1a28f8Pref*)ys_pref_player)->field_40;
+    ((YsObj*)o)->field_f4 = vu_len(o + 32) * ((U1a28f8Pref*)ys_pref_player)->min_speed_scale;
     ((YsObj*)o)->field_f8 = 0.0f;
 }
 }  // namespace jm1

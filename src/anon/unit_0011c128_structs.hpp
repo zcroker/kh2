@@ -22,7 +22,7 @@ struct KnModelObj {
     u32 flags;         // 0x00c bit 0, bit 1 (stealth state)
     void* allocator;   // 0x010 vtable slot 0 allocates, slot 1 frees
     void* model;       // 0x014 owning kn::Model (virtual calls)
-    void* field_18;    // 0x018 last motion source given to 0x11c4e8
+    void* last_motion;    // 0x018 last motion source given to 0x11c4e8
     u32 field_1c;      // 0x01c
     u32 field_20;      // 0x020
     u32 field_24;      // 0x024

@@ -639,7 +639,7 @@ void npc_start_give_way(YsNpc* a, YsNpc* b)
     hi->rtn_action.timed = 1;
     hi->rtn_action.field_4 = 1;
     hi->rtn_action.target = (u8*)lo;
-    hi->rtn_action.field_24 = 0;
+    hi->rtn_action.change_dir = 0;
     hi->rtn_action.kind = 3;
     npc_set_sidestep_dir(hi, lo, 200.0f);
     npc_rtn_action_reset(&lo->rtn_action);
@@ -684,7 +684,7 @@ void npc_start_friend_rtn_action(u32 npc, u32 friend_param, u32 partner, u32 fla
     self->rtn_action.kind = 5;
     self->rtn_action.target = (u8*)partner_copy;
     self->rtn_action.field_4 = 1;
-    self->rtn_action.field_24 = (u8)flag_u8;
+    self->rtn_action.change_dir = (u8)flag_u8;
     self->rtn_action.motion_id = YS__NPC__RTN_ACTION__param_type_to_motion_id(((YsNpcFriendRtnParam*)param)->type);
 }
 }  // namespace n0018bb70

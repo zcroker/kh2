@@ -163,7 +163,7 @@ void func_001cd948(Lockon* l, u32 obj, u32 tgt) {
     l->target = func_00190140(tgt) ? tgt : 0;
     aim[3] = 0;
     l->obj = obj;
-    l->objId = ((YsBtlObj*)obj)->field_af0;
+    l->objId = ((YsBtlObj*)obj)->lockon_id;
     QCOPY(opos, YS__OBJ__get_pos((u8*)obj));                          
     l->t96 = 0;
     l->t100 = 0;
@@ -226,7 +226,7 @@ void YS__CHOOSE_ATTACK__CHOOSE_ATTACK(Lockon* l, u32 obj, u32 tgt) {
     l->target = func_00190140(tgt) ? tgt : 0;
     aim[3] = 0;
     l->obj = obj;
-    l->objId = ((YsBtlObj*)obj)->field_af0;
+    l->objId = ((YsBtlObj*)obj)->lockon_id;
     QCOPY(opos, YS__OBJ__get_pos((u8*)obj));                          
     l->t96 = 0;
     l->t100 = 0;

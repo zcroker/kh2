@@ -21,9 +21,9 @@
 struct U1d3c08SkateUser {
     YsPartyObj party;    // 0x000
     u8 pad_0xb44[0x2c];
-    s32 field_b70;       // 0xb70, 1..3 picks the skateboard command table, 0 = none
+    s32 skate_cmd_table;       // 0xb70, 1..3 picks the skateboard command table, 0 = none
 };
-U1D3C08_CHECK(U1d3c08SkateUser, field_b70, 0xb70);
+U1D3C08_CHECK(U1d3c08SkateUser, skate_cmd_table, 0xb70);
 
 // Command menu filled by YS__SPECIAL_COMMAND__make_skateboard_menu.
 struct U1d3c08CmdMenu {

@@ -24,8 +24,8 @@ struct PppMbBirthDef {
     f32 field_94;      // 0x94 distance where the particles start to fade
     f32 field_98;      // 0x98 width of that fade band
     u8 pad_0x9c[8];
-    f32 field_a4;      // 0xa4 multiplies the matrix y translation
-    f32 field_a8;      // 0xa8 added to the matrix y translation
+    f32 y_scale;      // 0xa4 multiplies the matrix y translation
+    f32 y_offset;      // 0xa8 added to the matrix y translation
     f32 range;         // 0xac emits only while the camera is closer than this
     f32 fade;          // 0xb0 distance band over which the strength fades in
     u8 dist_check;     // 0xb4 non-zero: apply range/fade
@@ -36,7 +36,7 @@ U20C580_CHECK(PppMbBirthDef, field_4, 0x4);
 U20C580_CHECK(PppMbBirthDef, field_c, 0xc);
 U20C580_CHECK(PppMbBirthDef, count, 0xe);
 U20C580_CHECK(PppMbBirthDef, field_94, 0x94);
-U20C580_CHECK(PppMbBirthDef, field_a4, 0xa4);
+U20C580_CHECK(PppMbBirthDef, y_scale, 0xa4);
 U20C580_CHECK(PppMbBirthDef, range, 0xac);
 U20C580_CHECK(PppMbBirthDef, dist_check, 0xb4);
 U20C580_CHECK(PppMbBirthDef, use_work, 0xb6);

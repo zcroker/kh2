@@ -67,7 +67,7 @@ struct LaySeqMessData {
 // Object returned by func_0023f1b0 (layout).
 struct LayoutData4c {
     u8 pad_0[0x4c];
-    s32 field_4c;
+    s32 cur_seq;
 };
 
 // Tz::LayFile-based object with two words cleared after Init.
@@ -93,5 +93,5 @@ U288B00_CHECK(LaySeqMessData, layout, 0x1b4);
 U288B00_CHECK(LaySeqMessData, field_1bc, 0x1bc);
 U288B00_CHECK(LaySeqMessData, field_1c2, 0x1c2);
 U288B00_CHECK(LaySeqMessData, field_1c8, 0x1c8);
-U288B00_CHECK(LayoutData4c, field_4c, 0x4c);
+U288B00_CHECK(LayoutData4c, cur_seq, 0x4c);
 U288B00_CHECK(LayFileData, field_20, 0x20);

@@ -50,7 +50,7 @@ struct PppMng {
     u16 tex_tbp;          // 0x9c set by ppp_vcache_alloc_tex
     u16 clut_cbp;          // 0x9e set by ppp_vcache_alloc_clut
     u32 field_a0;          // 0xa0
-    f32 field_a4;          // 0xa4 > 0 means waiting (pppPartMngIsWaiting)
+    f32 wait_time;          // 0xa4 > 0 means waiting (pppPartMngIsWaiting)
     union {                // 0xa8
         u64 flags;         // nonzero bits under 0xff0000ff00 stop the update
         struct {
@@ -90,7 +90,7 @@ PPP_CHECK(PppMng, field_8c, 0x8c);
 PPP_CHECK(PppMng, field_91, 0x91);
 PPP_CHECK(PppMng, field_94, 0x94);
 PPP_CHECK(PppMng, tex_tbp, 0x9c);
-PPP_CHECK(PppMng, field_a4, 0xa4);
+PPP_CHECK(PppMng, wait_time, 0xa4);
 PPP_CHECK(PppMng, flags, 0xa8);
 PPP_CHECK(PppMng, stop, 0xa9);
 PPP_CHECK(PppMng, field_c4, 0xc4);

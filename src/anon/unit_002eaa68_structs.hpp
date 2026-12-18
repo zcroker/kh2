@@ -12,6 +12,6 @@
 struct TsDiceParam {
     u8 pad_0x0[8];
     f32 field_8;    // 0x8 copied to obj field_118
-    f32 field_c;    // 0xc copied to obj turn_speed
+    f32 turn_speed;    // 0xc copied to obj turn_speed
 };
-YS_CHECK_OFFSET(TsDiceParam, field_c, 0xc);
+YS_CHECK_OFFSET(TsDiceParam, turn_speed, 0xc);

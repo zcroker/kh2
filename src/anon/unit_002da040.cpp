@@ -1350,7 +1350,7 @@ void Ti__MGHachimitsuPo__MGHachimitsuPo_2(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 3, b);  // obj_init_field1416_bit800
     ((HmPo*)p)->run_effect_id = -1;
     *(u8**)p = ti_mg_hachimitsu_po_vtable;
-    Ti__IntervalVoice__IntervalVoice(((HmPo*)p)->field_ba0);
+    Ti__IntervalVoice__IntervalVoice(((HmPo*)p)->interval_voice);
 }
 }  // namespace n002db808
 
@@ -1368,7 +1368,7 @@ s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 3, b);  // obj_init_field1416_bit800
     ((HmPo*)p)->run_effect_id = -1;
     *(void**)p = ti_mg_hachimitsu_po_vtable;
-    return Ti__IntervalVoice__IntervalVoice(((HmPo*)p)->field_ba0);
+    return Ti__IntervalVoice__IntervalVoice(((HmPo*)p)->interval_voice);
 }
 }  // namespace n002db858
 

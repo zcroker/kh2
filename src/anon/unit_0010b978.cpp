@@ -506,12 +506,12 @@ namespace n0010cac8 {
 void set_bit_and_fields(u8* a0, u32 a1, f32 f12) asm("_Z18set_bit_and_fieldsPhjf");
 void set_bit_and_fields(u8* a0, u32 a1, f32 f12) {  // set_bit_and_fields
     FriendObj10b978* f = (FriendObj10b978*)a0;
-    u64 t6 = *(u64*)&f->field_c30;
+    u64 t6 = *(u64*)&f->command_kind;
     u64 t7 = ((u64)1) << 33;
     f->field_c50 = a1;
     t6 |= t7;
     f->field_c4c = f12;
-    *(u64*)&f->field_c30 = t6;
+    *(u64*)&f->command_kind = t6;
 }
 }  // namespace n0010cac8
 
@@ -524,7 +524,7 @@ void kn__Friend__setCommandAttack(u8* a0, u8* a1) asm("kn__Friend__setCommandAtt
 struct CmdAtk10b978 { u32 field_0; u32 field_4; union { s32 field_8; u8 field_8_b; }; };
 void kn__Friend__setCommandAttack(u8* a0, u8* a1) {
     FriendObj10b978* f = (FriendObj10b978*)a0;
-    f->field_c30 = 1;
+    f->command_kind = 1;
     f->cmd_target = f->target;
     f->field_b78 = 0;
     f->field_c68 = a1;
@@ -546,7 +546,7 @@ void kn_friend_set_command_target(FriendObj10b978* a0, s32 a1, u32 a2) {
     f->field_c32 = (s16)a1;
     f->field_b78 = 0;
     f->field_c35 = 0;
-    f->field_c30 = 2;
+    f->command_kind = 2;
     if (f->target.obj != a2) {
         func_00190878(p, a2, 0);
     }

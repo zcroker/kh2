@@ -50,7 +50,7 @@ struct U23C968_Layout {
     u8 pad_3c[0x40 - 0x3c];
     s32 field_40;           // 0x40
     u8 pad_44[0x48 - 0x44];
-    f32 field_48;           // 0x48 frame scale (layout_get_all_frame_scaled)
+    f32 frame_scale;           // 0x48 frame scale (layout_get_all_frame_scaled)
     u32 anim_index;         // 0x4c selects anim_tab[]
     u8 field_50;            // 0x50
     u8 pad_51[0x54 - 0x51];
@@ -63,7 +63,7 @@ U23C968_CHECK(U23C968_Layout, sequences, 0x2c);
 U23C968_CHECK(U23C968_Layout, sequences_2, 0x30);
 U23C968_CHECK(U23C968_Layout, state, 0x38);
 U23C968_CHECK(U23C968_Layout, field_40, 0x40);
-U23C968_CHECK(U23C968_Layout, field_48, 0x48);
+U23C968_CHECK(U23C968_Layout, frame_scale, 0x48);
 U23C968_CHECK(U23C968_Layout, field_50, 0x50);
 U23C968_CHECK(U23C968_Layout, anim_index, 0x4c);
 U23C968_CHECK(U23C968_Layout, x, 0x54);

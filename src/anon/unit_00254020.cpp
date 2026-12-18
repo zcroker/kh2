@@ -110,9 +110,8 @@ struct MenuObj {
     static void* operator new[](u32 size) { return dk_obj2d_heap->heap->Alloc(size, 0); }
 };
 // 408-byte sequence holder (vtable 0x347e60, YI::SEQUENCE at +24). The destructor makes new[] keep a count.
-struct Seq408 : MenuObj {
-    void* vt; u8 pad4[8]; s32 f12; u8 pad16[8]; u8 seq[384];
-    Seq408() { f12 = 0; vt = dk_sprite_vtable; func_00239700(seq); }
+struct Seq408 : MenuObj, DkSprite {  // dk::Sprite (DkSprite) built in place; MenuObj only supplies operator new
+    Seq408() { flags = 0; vt = (u32*)dk_sprite_vtable; func_00239700(&seq); }
     ~Seq408();
 };
 struct Seq436 : MenuObj {

@@ -1638,9 +1638,8 @@ void func_00239700(void*) asm("func_00239700");
 void func_0031a838(void*) asm("func_0031a838");
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void* operator new[](unsigned int, void* p) { return p; }
-struct W2417_A {
-    void* vt; u8 p4[8]; u32 f0c; u8 p10[8]; u8 m[384];
-    W2417_A() { f0c = 0; vt = dk_sprite_vtable; func_00239700(m); }
+struct W2417_A : DkSprite {  // dk::Sprite constructed in place (was a local u8 view of the same 0x198 bytes)
+    W2417_A() { flags = 0; vt = (u32*)dk_sprite_vtable; func_00239700(&seq); }
 };
 struct W2417_B {
     void* vt; u8 p4[8]; u8 m0c[12]; u8 m[384]; u32 f198; u8 pad[24];

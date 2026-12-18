@@ -113,8 +113,8 @@ f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], PppMbBirthDef* a2, u32 a3, 
     sceVu0CopyVector(m[3], (u8*)s);  // memcpy16
     sceVu0ApplyMatrix(m[3], ppp_camera_matrix, m[3]);
     f32 z = m[3][2];
-    m[3][1] *= a2->field_a4;
-    m[3][1] += a2->field_a8;
+    m[3][1] *= a2->y_scale;
+    m[3][1] += a2->y_offset;
     sceVu0MulMatrix(m, ppp_proj_matrix, m);
     return z;
 }

@@ -306,7 +306,7 @@ void dk__ObjCamera__auto_camera(ObjCamData* o, ObjCamInput* b, f32 k) {
     if (!(b->field_34 < 0.9f)) return;
     h = 1.0f;
     r = dk__ObjCamera__getTargetYaw(o);
-    sc = D_004573e0 + D_004573e4 * (((ObjCamTarget*)o->target)->field_114 - 8.0f);
+    sc = D_004573e0 + D_004573e4 * (((ObjCamTarget*)o->target)->turn_speed_scale - 8.0f);
     a = (fabsf(b->field_34) + h) * ((fabsf(b->field_30) + h) * 2.0f) * b->field_3c * sc * k;
     v = YS__MATH__TurnRadian(o->yaw, r, a);
     o->yaw = v;
@@ -751,10 +751,10 @@ namespace dk {
 void ObjCamera::returnMode() {
     ObjCameraLayout* c = reinterpret_cast<ObjCameraLayout*>(this);
     if (c->field_3b != 0) {
-        c->field_40 = 2;
+        c->cam_mode = 2;
         return;
     }
-    c->field_40 = 0;
+    c->cam_mode = 0;
 }
 }  // namespace dk
 

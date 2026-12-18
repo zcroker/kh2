@@ -57,7 +57,7 @@ struct HmPo : YsObj {
     u8 pad_0xb30[0x30];
     f32 field_b60[4];    // 0xb60, passed to check_collision
     u8 pad_0xb70[0x30];
-    u8 field_ba0[0x20];  // 0xba0, initialised by Ti__IntervalVoice__IntervalVoice
+    u8 interval_voice[0x20];  // 0xba0, initialised by Ti__IntervalVoice__IntervalVoice
     u8 separate_blow;    // 0xbc0
     u8 pad_0xbc1[0xf];
     f32 field_bd0;       // 0xbd0
@@ -71,7 +71,7 @@ HM_CHECK(HmPo, horizontal_pos, 0xb18);
 HM_CHECK(HmPo, step_positive, 0xb1c);
 HM_CHECK(HmPo, field_b20, 0xb20);
 HM_CHECK(HmPo, field_b60, 0xb60);
-HM_CHECK(HmPo, field_ba0, 0xba0);
+HM_CHECK(HmPo, interval_voice, 0xba0);
 HM_CHECK(HmPo, separate_blow, 0xbc0);
 HM_CHECK(HmPo, field_bd0, 0xbd0);
 HM_CHECK(HmPo, field_be4, 0xbe4);

@@ -14,8 +14,8 @@
 
 // YS::COMMAND_ELEM: command table record returned by YS__COMMAND_ELEM__Get.
 struct YsCommandElem {
-    u16 field_0;            // 0x00 element id (passed to YS__COMMAND__set)
-    u16 kind;               // 0x02 another element id (followed while it differs from field_0)
+    u16 id;            // 0x00 element id (passed to YS__COMMAND__set)
+    u16 kind;               // 0x02 another element id (followed while it differs from id)
     s16 field_4;            // 0x04
     s8 submenu;             // 0x06 menu opened by this command (< 0: none)
     u8 field_7;             // 0x07

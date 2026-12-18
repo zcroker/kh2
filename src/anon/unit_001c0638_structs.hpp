@@ -59,12 +59,12 @@ struct YsObjU1c0 : YsObj {
     u8 pad_0x9b4[0x40];
     YsMassEffectU1c0* mass_effect;          // 0x9f4 YS::MASSEFFECT::MANAGER (MASSOBJ)
     u8 pad_0x9f8[0xb4];
-    u32 field_aac;                // 0xaac target object (tornado actions)
+    u32 tornado_target;                // 0xaac target object (tornado actions)
     u8 pad_0xab0[0x8];
     s32 field_ab8;                // 0xab8
 };
 U1C0638_CHECK(YsObjU1c0, mass_effect, 0x9f4);
-U1C0638_CHECK(YsObjU1c0, field_aac, 0xaac);
+U1C0638_CHECK(YsObjU1c0, tornado_target, 0xaac);
 U1C0638_CHECK(YsObjU1c0, field_ab8, 0xab8);
 
 // Sorted table header used by the sys_table lookups (count at 4, records from 8).

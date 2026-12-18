@@ -66,13 +66,12 @@ struct MenuObj {
 };
 struct Lay28 { u8 b[28]; Lay28() { func_0023f800(this); } static void* operator new(u32 n, s32 sys) { return func_001063c0(n, sys); } };
 struct Lay8360 { u8 b[8360]; Lay8360() { func_00323978(this); } static void* operator new(u32 n, s32 sys) { return func_001063c0(n, sys); } };
-struct Seq408 : MenuObj {
-    void* vt; u8 pad4[8]; s32 f12; u8 pad16[8]; u8 seq[384];
-    Seq408() { f12 = 0; vt = dk_sprite_vtable; func_00239700(seq); }
+struct Seq408 : MenuObj, DkSprite {  // dk::Sprite (DkSprite) built in place; MenuObj only supplies operator new
+    Seq408() { flags = 0; vt = (u32*)dk_sprite_vtable; func_00239700(&seq); }
 };
 struct Seq436 : Seq408 {
     s32 f408; u8 pad412[24];
-    Seq436() { f408 = 0; vt = dk_sprite_message_vtable; }
+    Seq436() { f408 = 0; vt = (u32*)dk_sprite_message_vtable; }
 };
 struct Obj56 { u8 b[56]; Obj56(s32 a, s32 c) { select_init_with_tables(this, a, c); } static void* operator new(u32 n) { return Tz__Select__Alloc(n); } };
 struct Obj444 : MenuObj { u8 b[444]; Obj444() { func_0028d140(this); } };

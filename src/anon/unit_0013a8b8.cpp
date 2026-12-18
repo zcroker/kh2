@@ -433,9 +433,9 @@ void dk__COMMAND_DRAW__clearSlots(u32 commandDraw) {
 L0013b13c:
     {
         u32 t15 = (u32)t11 << 3;
-        ((DkCommandDraw*)t12)->field_dc[0] = (u32)t10;
+        ((DkCommandDraw*)t12)->page_count[0] = (u32)t10;
         u32 t14 = t15 + (u32)t11;
-        ((DkCommandDraw*)t12)->field_cc[0] = (u32)t10;
+        ((DkCommandDraw*)t12)->page_sel[0] = (u32)t10;
         u32 t9 = t15 + commandDraw;
         t14 = (t14 << 2);
         t15 = t9 + (u32)t11;
@@ -804,15 +804,15 @@ L0013b864:
             u32 off = (rowIndex << 3) + rowIndex;
             off = off + colIndex;
             off = off << 2;
-            // cell walks the row: cell->field_18[0][0] is field_18[rowIndex][colIndex] of commandDraw
+            // cell walks the row: cell->row_sprites[0][0] is row_sprites[rowIndex][colIndex] of commandDraw
             DkCommandDraw* cell = (DkCommandDraw*)(off + commandDraw);
 
 L0013b884:
             {
-                u32 p = (u32)cell->field_18[0][0];
+                u32 p = (u32)cell->row_sprites[0][0];
                 if (p != 0) {
                     ((void (*)(u32))(((u32*)*(u32*)p)[5]))(p);
-                    cell->field_18[0][0] = 0;
+                    cell->row_sprites[0][0] = 0;
                 }
                 colIndex = colIndex + 1;
                 if (colIndex < 9) {
@@ -848,15 +848,15 @@ L0013b91c:
         s32 colsLeft = 8;
         u32 off = ((u32)rowIndex << 3) + (u32)rowIndex;
         off = off << 2;
-        // cell walks the row: cell->field_18[0][0] is field_18[rowIndex][8 - colsLeft] of commandDraw
+        // cell walks the row: cell->row_sprites[0][0] is row_sprites[rowIndex][8 - colsLeft] of commandDraw
         DkCommandDraw* cell = (DkCommandDraw*)(off + commandDraw);
 
 L0013b92c:
         {
-            u32 p = (u32)cell->field_18[0][0];
+            u32 p = (u32)cell->row_sprites[0][0];
             if (p != 0) {
                 ((void (*)(u32))(((u32*)*(u32*)p)[5]))(p);
-                cell->field_18[0][0] = 0;
+                cell->row_sprites[0][0] = 0;
             }
             colsLeft = colsLeft - 1;
             if (colsLeft >= 0) {
@@ -1085,8 +1085,8 @@ void dk__COMMAND_DRAW__drawCurrent(u8* p, u8* cmdMenu, s32 slot, s32 a3, u8 t0, 
     u8* commandElem;
     u8* sprite;
     flag = 0;
-    { u32 x = ((CmdMenu*)cmdMenu)->count; if (((DkCommandDraw*)p)->field_dc[slot] != x) flag = 1; }
-    if (((DkCommandDraw*)p)->field_cc[slot] != sel) flag = 1;
+    { u32 x = ((CmdMenu*)cmdMenu)->count; if (((DkCommandDraw*)p)->page_count[slot] != x) flag = 1; }
+    if (((DkCommandDraw*)p)->page_sel[slot] != sel) flag = 1;
     w24 = -1;
     w20 = D_00348060[t1 * 12 + a3 + 3];
     if (t0 == 1) {
@@ -1099,7 +1099,7 @@ void dk__COMMAND_DRAW__drawCurrent(u8* p, u8* cmdMenu, s32 slot, s32 a3, u8 t0, 
     sprite = dk__COMMAND_DRAW__open(p, slot, w20, s6, flag, t2 + 8, t3, YS__MESSAGE__Get(((YsCommandElem*)commandElem)->msg_id), 1.0f, table, 2);
     if (w24 != -1) ((DkSprite*)sprite)->sq_num = w24;
     dk__COMMAND_DRAW__drawCurrentIcon(p, cmdMenu, slot, a3, flag, table, commandElem, sprite);
-    ((DkCommandDraw*)p)->field_cc[slot] = sel;
+    ((DkCommandDraw*)p)->page_sel[slot] = sel;
 }
 } // n0013c190
 
@@ -1360,7 +1360,7 @@ void dk__COMMAND_DRAW__releaseRows(...) asm("dk__COMMAND_DRAW__releaseRows");
 void dk__COMMAND_DRAW__releaseRowsIfCountChanged(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__COMMAND_DRAW__releaseRowsIfCountChanged");
 void dk__COMMAND_DRAW__releaseRowsIfCountChanged(u32 commandDraw, u32 a1, u32 cmdMenu, u32 a3) {
     u32 count = ((CmdMenu*)cmdMenu)->count;
-    u32 t6 = ((DkCommandDraw*)commandDraw)->field_dc[a1];
+    u32 t6 = ((DkCommandDraw*)commandDraw)->page_count[a1];
     if (t6 != count) {
         dk__COMMAND_DRAW__releaseRows(commandDraw, a1, a3);
     }
@@ -1409,7 +1409,7 @@ void dk__COMMAND_DRAW__update(P* p)
             dk__COMMAND_DRAW__releaseRowsIfCountChanged(p, i, e, n);
             dk__COMMAND_DRAW__drawCommandPage(p, e, i, t, m);
         }
-        for (k = n; k < 4; k++) p->field_cc[k] = -1;
+        for (k = n; k < 4; k++) p->page_sel[k] = -1;
     }
     p->menu_type = *p->player_cmd->stack_u32[0];
     dk__COMMAND_DRAW__releaseSlotsFromStart(p);
@@ -1500,7 +1500,7 @@ void dk__COMMAND_DRAW__shortCut(u8* self, W317H* h, u8 a2) {
             e++;
         } while (i < h->count);
     }
-    ((DkCommandDraw*)self)->field_dc[0] = h->count;
+    ((DkCommandDraw*)self)->page_count[0] = h->count;
     for (s32 j = h->count; j < 7; j++) dk__COMMAND_DRAW__openHidden(self, 0);
     dk__COMMAND_DRAW__recom(self, h->count);
 }

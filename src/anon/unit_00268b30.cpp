@@ -37,13 +37,13 @@ extern u32 camp_menu_lay asm("camp_menu_lay");
 // Layout item at w + 2504 (set up by func_0028d980).
 struct CmTitleItem {
     u8 pad_0x0[0x198];
-    u32 field_198;    // 0x198 message string
+    u32 msg;    // 0x198 message string
     u8 pad_0x19c[0xc];
     u32 field_1a8;    // 0x1a8
     u8 pad_0x1ac[4];
     u32 field_1b0;    // 0x1b0
 };
-typedef char check_CmTitleItem_field_198[((u32)&((CmTitleItem*)0)->field_198 == 0x198) ? 1 : -1];
+typedef char check_CmTitleItem_field_198[((u32)&((CmTitleItem*)0)->msg == 0x198) ? 1 : -1];
 typedef char check_CmTitleItem_field_1a8[((u32)&((CmTitleItem*)0)->field_1a8 == 0x1a8) ? 1 : -1];
 typedef char check_CmTitleItem_field_1b0[((u32)&((CmTitleItem*)0)->field_1b0 == 0x1b0) ? 1 : -1];
 /*TARGET 00268b30*/
@@ -58,7 +58,7 @@ void Tz__CmEquip__SetupTitleAbility(s32 idx) {
     id = YS__ITEM_TABLE__Get(id)[4];
     u8* m = w + 1656;
     func_0028d980(o, idx + 1, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(2), -1, -1, 0);
-    ((CmTitleItem*)o)->field_198 = YS__MESSAGE__Get(id);
+    ((CmTitleItem*)o)->msg = YS__MESSAGE__Get(id);
     func_0028dcc0(o, w + 1632);
     func_00139620(o);
     func_001395f8(o);

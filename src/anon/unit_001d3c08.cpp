@@ -449,7 +449,7 @@ extern u8 save_data asm("save_data");
 u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d4550");
 u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
-    r14 = (u32)(((YsLimitData*)r4)->field_0);
+    r14 = (u32)(((YsLimitData*)r4)->best_score_idx);
     r15 = (u32)&save_data;
     r14 = (u32)(r14 << 1);
     r14 = (u32)(r14 + r15);
@@ -646,9 +646,9 @@ s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c) asm("YS__SPEC
 s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c)
 {
     U1d3c08SkateUser* u = (U1d3c08SkateUser*)b;
-    if (!(u->party.flags_160 & 0x4000) || !u->field_b70) return 0;
+    if (!(u->party.flags_160 & 0x4000) || !u->skate_cmd_table) return 0;
     func_00190878(a + 12, ((U1d3c08CmdMenu*)a)->field_4, 0);
-    switch (u->field_b70) {
+    switch (u->skate_cmd_table) {
     case 1: YS__COMMAND_MENU__make_by_table(c, D_0036e4a0, 3, a + 12); break;
     case 2: YS__COMMAND_MENU__make_by_table(c, D_0036e4b0, 3, a + 12); break;
     case 3: YS__COMMAND_MENU__make_by_table(c, D_0036e4c0, 3, a + 12); break;

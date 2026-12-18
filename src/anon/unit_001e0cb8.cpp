@@ -2159,8 +2159,8 @@ s32* dpd_set_shape_tex(s32* a, u8* bits, s16 x, s16 y) {
         if (bit == 0) cur = bits[byte];
         if (cur & 1) {
             dpd_relocate_shape_texp_clutp(e + 16, e, x, y);
-            if (x) ((PppRecHdr*)e)->field_2 = x;
-            if (y) ((PppRecHdr*)e)->field_4 = y;
+            if (x) ((PppRecHdr*)e)->texp = x;
+            if (y) ((PppRecHdr*)e)->clutp = y;
         }
         cur >>= 1;
     }
@@ -2195,8 +2195,8 @@ s32* dpd_set_rsd_tex(s32* a, u8* bits, s16 x, s16 y) {
         if (bit == 0) cur = bits[byte];
         if (cur & 1) {
             dpd_relocate_rsd_texp_clutp(e + 16, e, x, y);
-            if (x) ((PppRecHdr*)e)->field_2 = x;
-            if (y) ((PppRecHdr*)e)->field_4 = y;
+            if (x) ((PppRecHdr*)e)->texp = x;
+            if (y) ((PppRecHdr*)e)->clutp = y;
         }
         cur >>= 1;
     }
@@ -2699,7 +2699,7 @@ struct NoTail52b8 { ~NoTail52b8() {} };
 void ppp_clut_load_image(u8* p, s16 off) asm("ppp_clut_load_image");
 void ppp_clut_load_image(u8* p, s16 off) {
     NoTail52b8 nt;
-    s16 v = ((PppImageHdr*)p)->field_2;
+    s16 v = ((PppImageHdr*)p)->vram_pos;
     if (!p) assert_fail_1e52b8(D_0036edb0, str_part_mng_c, 1511);
     if (v == 0) return;
     if (v >= 15872) v = v + off - 15872;
@@ -3725,7 +3725,7 @@ s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) {
     m->part_data = a;
     m->part_index = b;
     m->field_94 = c;
-    m->field_a4 = f;
+    m->wait_time = f;
     m->field_a0 = 0;
     u32 r = pppGetPdata(p);
     if (!r) {
@@ -3791,7 +3791,7 @@ u32 pppPartMngIsWaiting(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19pppPartMngIsWai
 // 0x001b6038: definition moved into src/anon/unit_001b2780.cpp
 
 u32 pppPartMngIsWaiting(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return (((PppMng*)a0)->field_a4 > 0.0f) ? 1u : 0u;
+    return (((PppMng*)a0)->wait_time > 0.0f) ? 1u : 0u;
 }
 }  // namespace n001e6d08
 

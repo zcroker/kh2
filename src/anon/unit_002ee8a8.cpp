@@ -237,7 +237,7 @@ void menu__Motion___start(Seq2ee8a8* s, f32 from, f32 to) {
 s32 seq_2ef1b8(u8* ev) {
     s32 r;
     if (ev[2] == 8)
-        r = SOUND__createSe(((AnmatrTriggerEv*)ev)->field_4 * 1000 + ((AnmatrTriggerEv*)ev)->field_6);
+        r = SOUND__createSe(((AnmatrTriggerEv*)ev)->se_hi * 1000 + ((AnmatrTriggerEv*)ev)->se_lo);
     return r;
 }
 

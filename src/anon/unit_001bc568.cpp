@@ -893,7 +893,7 @@ u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 commandElemArg, u32 a2) {
     u32 obj = YS__COMMAND_ELEM__can_decide(commandElem, (u32)YS_CMDPLAYER(a0)->obj);
     u32 result = 0;
     if (obj != 0) {
-        YS__COMMAND__set(s1 + 4, ((YsCommandElem*)commandElem)->field_0, s0, 0);
+        YS__COMMAND__set(s1 + 4, ((YsCommandElem*)commandElem)->id, s0, 0);
         YS_CMDPLAYER(s1)->field_9 = ((YsCommandElem*)commandElem)->field_1c;
         result = 1;
     }

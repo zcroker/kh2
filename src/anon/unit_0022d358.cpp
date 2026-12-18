@@ -1066,7 +1066,7 @@ void sa__EVENT__set_scale_seq(u8* s) {
         v[2] = 1.0f;
         ((W279P*)(t + 8))->p = v;
         ((TASK*)t)->which = ((EvCmdScale*)s)->which;
-        f32 h = ((EvCmdScale*)s)->field_10;
+        f32 h = ((EvCmdScale*)s)->lerp_time;
         f32 x = sa_get_float(s + 8);
         h = h * 2.0f;
         f32 y = sa_get_float(s + 12);

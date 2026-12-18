@@ -113,7 +113,7 @@ typedef char check_PppDecTimer_size[(sizeof(PppDecTimer) == 16) ? 1 : -1];
 // Image/CLUT header used by ppp_clut_load_image (same layout as Hdr1e in dpd_set_monochrome_clut_data).
 struct PppImageHdr {
     s16 field_0;
-    s16 field_2;           // 0x02 VRAM position (0 = none)
+    s16 vram_pos;           // 0x02 VRAM position (0 = none)
     s16 field_4;
     s16 psm;               // 0x06 GS pixel format (19 = PSMT8, 20 = PSMT4)
     u8 pad_0x8[0x10];
@@ -139,8 +139,8 @@ RYJ_CHECK(PppRec3e48, field_14, 0x14);
 // dpd_set_shape_data and dpd_set_rsd_data.
 struct PppRecHdr {
     s16 id;                // 0x00 table index (< 128)
-    s16 field_2;           // 0x02
-    s16 field_4;           // 0x04
+    s16 texp;           // 0x02
+    s16 clutp;           // 0x04
     u8 pad_0x6[2];
     u32 field_8;           // 0x08
     u8 pad_0xc[4];

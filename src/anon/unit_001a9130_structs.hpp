@@ -36,9 +36,9 @@ U1A9_CHECK(U1a9BarEntry, data, 0x8);
 // Model data behind U1a9ObjData::model.
 struct U1a9Model {
     u8 pad_0x00[0x4c];
-    u16 field_4c;            // 0x4c model id (switch in start_model_effect)
+    u16 model_id;            // 0x4c model id (switch in start_model_effect)
 };
-U1A9_CHECK(U1a9Model, field_4c, 0x4c);
+U1A9_CHECK(U1a9Model, model_id, 0x4c);
 
 // YS::OBJDATA (fields seen in this unit).
 struct U1a9ObjData {
@@ -67,10 +67,10 @@ struct U1a9Font {
     u8 pad_0x00[0x11];
     u8 size_11;              // 0x11 base glyph size (font size ratio = n / size_11)
     u8 pad_0x12[0x6];
-    s32 field_18;            // 0x18 per-glyph packet size
+    s32 glyph_pkt_size;            // 0x18 per-glyph packet size
 };
 U1A9_CHECK(U1a9Font, size_11, 0x11);
-U1A9_CHECK(U1a9Font, field_18, 0x18);
+U1A9_CHECK(U1a9Font, glyph_pkt_size, 0x18);
 
 // Font packet (font_packet_*).
 struct U1a9FontPacket {

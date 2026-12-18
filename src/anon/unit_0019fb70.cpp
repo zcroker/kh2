@@ -1098,22 +1098,12 @@ u32 func_001a11b0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001a11e0 from src/anon/batch_w1635.cpp
 // shared by the functions below (was copied into each namespace)
-struct W1635Gauge;
-struct W1635Drive;
-struct W1635SheetData;
-struct W1635Obj;
-struct W1635Sheet;
-struct W1635Gauge {
-    s32 cur;                    
-    s32 max;                    
-    s32 x8;                     
-};
 struct W1635Drive {
     u8 pad0[0x1038];
     u8 c[4];                        
     f32 f0, f1;                     
 };
-struct W1635SheetData {
+struct YsPartyParamRaw {
     u16 ability[2];               
     u8 b4, b5, b6, b7;            
     u8 b8, b9, b10, b11;          
@@ -1122,43 +1112,6 @@ struct W1635SheetData {
     u8 pad12[2];
     u16 list10[8];                
     u16 list11[8];                
-};
-struct W1635Obj {
-    u8 pad0[0x48c];
-    W1635Sheet* sheet;             
-    u8 pad490[0x588 - 0x490];
-    u32 flags;                     
-    u8 pad58c[0xb50 - 0x58c];
-    s32 xb50;                      
-};
-struct W1635Sheet {
-    W1635Gauge g[1];                                                                   
-    u8 pad0c[0x180 - 0xc];
-    s32 x180;                      
-    s32 x184;                      
-    u16 stat[4];                   
-    u16 stat2[4];                  
-    s32 lo;                                           
-    s32 hi;                                           
-    s32 x1a0;                      
-    s32 x1a4;                      
-    u8 rate[7];                                               
-    u8 pad1af;
-    u8 c[4];                       
-    f32 f1b4, f1b8;                
-    f32 f1bc, f1c0;                
-    u8 pad1c4[0x1cc - 0x1c4];
-    u8 sub[0x1fc - 0x1cc];         
-    u8 b1fc;                       
-    u8 pad1fd[0x240 - 0x1fd];
-    f32 f240;                      
-    W1635SheetData* data;          
-    u16* extra;                    
-    u8 pad24c[0x254 - 0x24c];
-    s32 form;                      
-    u8 pad258[0x25c - 0x258];
-    W1635Obj* owner;               
-    W1635Drive* drive;             
 };
 
 namespace n001a11e0 {
@@ -1169,50 +1122,50 @@ struct W1635FormInfo {
 union W1635Int { s32 v; f32 f; };
 W1635FormInfo* YS__LEVELUP__Get(s32, u8) asm("YS__LEVELUP__Get");
 s32 YS__LEVELUP__get_ap(W1635FormInfo*, s32) asm("YS__LEVELUP__get_ap");
-void YS__ABILITY__init(void*, W1635Sheet*) asm("YS__ABILITY__init");
+void YS__ABILITY__init(void*, YsSheet*) asm("YS__ABILITY__init");
 void YS__ABILITY__check(void*) asm("YS__ABILITY__check");
-void YS__SHEET__apply_item(W1635Sheet*, u16) asm("YS__SHEET__apply_item");
+void YS__SHEET__apply_item(YsSheet*, u16) asm("YS__SHEET__apply_item");
 extern W1635Int D_01c6cabc asm("D_01c6cabc");
-void YS__SHEET__load(W1635Sheet* s, W1635SheetData* d) asm("YS__SHEET__load");
-void YS__SHEET__load(W1635Sheet* s, W1635SheetData* d) {
+void YS__SHEET__load(YsSheet* s, YsPartyParamRaw* d) asm("YS__SHEET__load");
+void YS__SHEET__load(YsSheet* s, YsPartyParamRaw* d) {
     if (d == 0) {
-        W1635SheetData* p = s->data;
+        YsPartyParamRaw* p = s->partram_raw;
         if (p == 0) return;
         d = p;
     }
-    W1635FormInfo* fi = YS__LEVELUP__Get(s->form, d->b15);
+    W1635FormInfo* fi = YS__LEVELUP__Get(s->part_id, d->b15);
     s32 v = d->b5;
-    s->g[0].cur = v;
-    s->g[0].max = v;
-    s->g[0].x8 = 0;
+    s->hp = v;
+    s->max_hp = v;
+    s->field_8 = 0;
     s32 m = d->b4;
     if (v < m) m = v;
-    s->g[0].cur = m;
-    s->x180 = (u32)d->b6 < (u32)d->b7 ? d->b6 : d->b7;
-    s->x184 = d->b7;
-    s->stat[0] = s->stat2[0] = fi->str + d->b9;
-    s->stat[1] = s->stat2[1] = fi->mag + d->b10;
-    s->stat[2] = s->stat2[2] = fi->def + d->b11;
-    s32 r = YS__LEVELUP__get_ap(fi, s->form);
-    s->stat[3] = s->stat2[3] = d->b8 + r;
-    s->f1bc = d->b12 * 60.0f;
-    s->f1c0 = d->b13 * 60.0f;
-    W1635Drive* dr = s->drive;
+    s->hp = m;
+    s->mp = (u32)d->b6 < (u32)d->b7 ? d->b6 : d->b7;
+    s->max_mp = d->b7;
+    s->attack = s->attack2 = fi->str + d->b9;
+    s->wisdom = s->wisdom2 = fi->mag + d->b10;
+    s->defence = s->defence2 = fi->def + d->b11;
+    s32 r = YS__LEVELUP__get_ap(fi, s->part_id);
+    s->ap = s->ap2 = d->b8 + r;
+    s->mpdrive_time = d->b12 * 60.0f;
+    s->mpdrive_time_max = d->b13 * 60.0f;
+    W1635Drive* dr = (W1635Drive*)s->saveram;
     if (dr) {
-        s->c[0] = dr->c[0];
-        s->c[1] = dr->c[1];
-        s->c[2] = dr->c[2];
-        s->c[3] = dr->c[3];
-        s->f1b4 = dr->f0;
-        s->f1b8 = dr->f1;
-        s->g[0].x8 = D_01c6cabc.v;
+        s->drive_gauge = dr->c[0];
+        s->drive_count = dr->c[1];
+        s->drive_count_max = dr->c[2];
+        s->drive_bars = dr->c[3];
+        s->drive_time = dr->f0;
+        s->drive_time_max = dr->f1;
+        s->field_8 = D_01c6cabc.v;
     }
-    void* sub = s->sub;
+    void* sub = &s->ability;
     YS__ABILITY__init(sub, s);
-    for (s32 j = 0; j < 7; j++) s->rate[j] = 100;
+    for (s32 j = 0; j < 7; j++) s->element_rate[j] = 100;
     s32 i;
     for (i = 0; i < 2; i++) YS__SHEET__apply_item(s, d->ability[i]);
-    if (s->extra) YS__SHEET__apply_item(s, *s->extra);
+    if (s->extra_item) YS__SHEET__apply_item(s, *s->extra_item);
     for (i = 0; i < d->n10; i++) YS__SHEET__apply_item(s, d->list10[i]);
     for (i = 0; i < d->n11; i++) YS__SHEET__apply_item(s, d->list11[i]);
     YS__ABILITY__check(sub);
@@ -1672,7 +1625,7 @@ namespace n001a1e20 {
 struct W1635Attack {
     u8 pad0[8];
     s32 x8;                      
-    W1635Obj* obj;               
+    YsSheetOwner* obj;               
 };
 struct W1635AttackData {
     u8 pad0[4];
@@ -1700,34 +1653,34 @@ struct W1635Param {
     s32 x178;                      
 };
 extern W1635Param* ys_pref_player asm("ys_pref_player");
-W1635Info* func_00177860(W1635Obj*) asm("func_00177860");
-s32 YS__OBJ__is_exist(W1635Obj*) asm("YS__OBJ__is_exist");
-s32 YS__SHEET__is_mpdrive(W1635Sheet*) asm("YS__SHEET__is_mpdrive");
-s32 YS__SHEET__adjust_game_level(W1635Sheet*, s32, s32) asm("YS__SHEET__adjust_game_level");
-s32 YS__SHEET__adjust_lose_count(W1635Sheet*, s32) asm("YS__SHEET__adjust_lose_count");
-s32 YS__SHEET__adjust_element_ability(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*) asm("YS__SHEET__adjust_element_ability");
-s32 YS__SHEET__adjust_combo_damage(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*) asm("YS__SHEET__adjust_combo_damage");
-s32 count_div4_compare(W1635Sheet*) asm("count_div4_compare");
+W1635Info* func_00177860(YsSheetOwner*) asm("func_00177860");
+s32 YS__OBJ__is_exist(YsSheetOwner*) asm("YS__OBJ__is_exist");
+s32 YS__SHEET__is_mpdrive(YsSheet*) asm("YS__SHEET__is_mpdrive");
+s32 YS__SHEET__adjust_game_level(YsSheet*, s32, s32) asm("YS__SHEET__adjust_game_level");
+s32 YS__SHEET__adjust_lose_count(YsSheet*, s32) asm("YS__SHEET__adjust_lose_count");
+s32 YS__SHEET__adjust_element_ability(YsSheet*, s32, YsSheet*, W1635AttackData*) asm("YS__SHEET__adjust_element_ability");
+s32 YS__SHEET__adjust_combo_damage(YsSheet*, s32, YsSheet*, W1635AttackData*) asm("YS__SHEET__adjust_combo_damage");
+s32 count_div4_compare(YsSheet*) asm("count_div4_compare");
 W1635Default* get_global_35c63c(void) asm("get_global_35c63c") __attribute__((pure));
-static inline bool W1635_is6(W1635Obj* o) { return o->xb50 == 6; }
-s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx) asm("YS__SHEET__calc_damage");
-s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx) {
+static inline bool W1635_is6(YsSheetOwner* o) { return o->field_b50 == 6; }
+s32 YS__SHEET__calc_damage(YsSheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx) asm("YS__SHEET__calc_damage");
+s32 YS__SHEET__calc_damage(YsSheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx) {
     s32 v = 0;
-    W1635Sheet* sh = 0;
+    YsSheet* sh = 0;
     s32 lo, hi;
-    W1635Obj* o = a->obj;
+    YsSheetOwner* o = a->obj;
     if (o && (sh = o->sheet)) {
         switch (ad->kind) {
         case 0:
-            v = sh->stat[0];
-            if ((o->flags & 4) && YS__SHEET__is_mpdrive(sh)) v += func_00177860(a->obj)->bonus;
+            v = sh->attack;
+            if ((o->flags_588 & 4) && YS__SHEET__is_mpdrive(sh)) v += func_00177860(a->obj)->bonus;
             break;
         case 1:
-            v = sh->stat[1];
+            v = sh->wisdom;
             break;
         }
-        lo = sh->lo;
-        hi = sh->hi;
+        lo = sh->damage_max;
+        hi = sh->damage_min;
     } else {
         W1635Default* dft = get_global_35c63c();
         v = dft->v;
@@ -1736,32 +1689,32 @@ s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s
     }
     switch (ad->type) {
     case 5:
-        v = (s->g[idx].max * v * ad->power + 9999) / 10000;
+        v = (s->gauge[idx].max * v * ad->power + 9999) / 10000;
         break;
     case 6:
         v = (v * ad->power + 99) / 100;
         break;
     default: {
-        v -= s->stat[2];
-        if (count_div4_compare(s)) v -= s->b1fc;
-        s32 mx = lo < s->x1a0 ? lo : s->x1a0;
-        s32 mn = s->x1a4 < hi ? hi : s->x1a4;
+        v -= s->defence;
+        if (count_div4_compare(s)) v -= s->field_1fc;
+        s32 mx = lo < s->taken_max ? lo : s->taken_max;
+        s32 mn = s->taken_min < hi ? hi : s->taken_min;
         v = v < mx ? v : mx;
         v = mn < v ? v : mn;
-        s32 rate = s->rate[ad->elem] * s->rate[6];
+        s32 rate = s->element_rate[ad->elem] * s->element_rate[6];
         v = (v * ad->power * rate + 999999) / 1000000;
         v = YS__SHEET__adjust_game_level(s, v, a->x8);
         v = YS__SHEET__adjust_lose_count(s, v);
-        if (YS__OBJ__is_exist(s->owner)) {
-            W1635Obj* ow = s->owner;
-            if ((ow->flags & 0x80) && W1635_is6(ow)) v = (s32)(v * ys_pref_player->f94);
+        if (YS__OBJ__is_exist(s->owner_obj)) {
+            YsSheetOwner* ow = s->owner_obj;
+            if ((ow->flags_588 & 0x80) && W1635_is6(ow)) v = (s32)(v * ys_pref_player->f94);
         }
         v = YS__SHEET__adjust_element_ability(s, v, sh, ad);
         v = YS__SHEET__adjust_combo_damage(s, v, sh, ad);
         break;
     }
     }
-    if ((s32)(s->g[idx].max * s->f240) >= s->g[idx].cur) v = (v * ys_pref_player->x178 + 99) / 100;
+    if ((s32)(s->gauge[idx].max * s->low_hp_rate) >= s->gauge[idx].cur) v = (v * ys_pref_player->x178 + 99) / 100;
     return v;
 }
 }  // namespace n001a1e20

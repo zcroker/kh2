@@ -810,7 +810,7 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
     kn__ModelSKL__setTexture(p, a1, a2, a4, a6);
     kn__Vif1__openGsRegisterPacket();
     kn__Vif1__setGsRegisterPacket(76, 0x40140);
-    kn__Vif1__setGsRegisterPacket(78, ((KnTexfadeParam*)q)->field_18 | (1ull << 32));
+    kn__Vif1__setGsRegisterPacket(78, ((KnTexfadeParam*)q)->gs_zbuf | (1ull << 32));
     kn__Vif1__setGsRegisterPacket(71, 0x30003);
     kn__Vif1__setGsRegisterPacket(8, 5);
     kn__Vif1__setGsRegisterPacket(24, (15ull << 43) | 0x7800);
@@ -828,7 +828,7 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
     kn__Vif1__setGsRegisterPacket(76, 0xff00000000040140ull);
     kn__Vif1__setGsRegisterPacket(8, 5);
     kn__Vif1__setGsRegisterPacket(0, 86);
-    kn__Vif1__setGsRegisterPacket(1, ((u64)((((KnTexfadeParam*)q)->field_28 >> 1) & 0xff) << 24) | 0x3f80000000808080ull);
+    kn__Vif1__setGsRegisterPacket(1, ((u64)((((KnTexfadeParam*)q)->alpha >> 1) & 0xff) << 24) | 0x3f80000000808080ull);
     kn__Vif1__setGsRegisterPacket(2, 0);
     kn__Vif1__setGsRegisterPacket(5, 0x78007800);
     kn__Vif1__setGsRegisterPacket(2, 0x3f8000003f800000ull);
@@ -840,11 +840,11 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
     if (!flag) {
         u32 x = gs_alpha_for_blend_mode(7, ((KnModelSKL*)p)->data->field_04, ((KnTexfadeParam*)q)->blend_mode);
         u32 y = gs_test_for_blend_mode(7, ((KnModelSKL*)p)->data->field_04, ((KnTexfadeParam*)q)->blend_mode);
-        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, ((KnTexfadeParam*)q)->field_10, ((KnTexfadeParam*)q)->field_18 & ~(1ull << 32), y, x, 0, 0);
+        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, ((KnTexfadeParam*)q)->gs_frame, ((KnTexfadeParam*)q)->gs_zbuf & ~(1ull << 32), y, x, 0, 0);
     } else {
         u32 x = gs_alpha_for_blend_mode(11, ((KnModelSKL*)p)->data->field_04, ((KnTexfadeParam*)q)->blend_mode);
         u32 y = gs_test_for_blend_mode(11, ((KnModelSKL*)p)->data->field_04, ((KnTexfadeParam*)q)->blend_mode);
-        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, ((KnTexfadeParam*)q)->field_10 | (0xffull << 56), ((KnTexfadeParam*)q)->field_18 | (1ull << 32), y, x, 0, 0);
+        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, ((KnTexfadeParam*)q)->gs_frame | (0xffull << 56), ((KnTexfadeParam*)q)->gs_zbuf | (1ull << 32), y, x, 0, 0);
     }
     vram_block_reserve_default();
 }

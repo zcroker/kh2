@@ -23,7 +23,7 @@ struct YsNpcRtnAction {
     u8* target;           // 0x0c target object
     f32 field_10[4];       // 0x10
     void* zone;        // 0x20
-    u8 field_24;           // 0x24 rtn_change_dir (see npc.hpp)
+    u8 change_dir;           // 0x24 rtn_change_dir (see npc.hpp)
     u8 pad_0x25[3];
     f32 box_ratio;          // 0x28
     f32 field_2c;          // 0x2c
@@ -59,7 +59,7 @@ struct YsNpc : YsObj {
 #define YSNPC_CHECK(T, f, o) typedef char check_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
 YSNPC_CHECK(YsNpcRtnAction, target, 0xc);
 YSNPC_CHECK(YsNpcRtnAction, zone, 0x20);
-YSNPC_CHECK(YsNpcRtnAction, field_24, 0x24);
+YSNPC_CHECK(YsNpcRtnAction, change_dir, 0x24);
 YSNPC_CHECK(YsNpcRtnAction, box_ratio, 0x28);
 YSNPC_CHECK(YsNpcRtnAction, reached, 0x30);
 YSNPC_CHECK(YsNpcRtnAction, timed, 0x31);

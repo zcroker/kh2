@@ -140,7 +140,7 @@ void func_0011c278(KnModelObj* a0) asm("func_0011c278");
 void func_0011c278(KnModelObj* a0) {
     a0->allocator = 0;
     a0->model = 0;
-    a0->field_18 = 0;
+    a0->last_motion = 0;
     a0->field_1c = 0;
     a0->field_20 = 0;
     a0->field_24 = 0;
@@ -174,7 +174,7 @@ void obj_clear_16_onwards(KnModelObj* a0) asm("_Z20obj_clear_16_onwardsPh");
 void obj_clear_16_onwards(KnModelObj* a0) {  // obj_clear_16_onwards
     a0->allocator = 0;
     a0->model = 0;
-    a0->field_18 = 0;
+    a0->last_motion = 0;
     a0->field_1c = 0;
     a0->field_20 = 0;
     a0->field_24 = 0;
@@ -342,7 +342,7 @@ void kn__ModelObj__calcWithMatrix(KnModelObj* o, Mtx11* m, VObj11* src, u32 a3, 
     else fmatrix_set_identity(&D_00347b30);
     if (src) ((Fn11a)src->vt[3])(src, (u8*)o, m, a3, a4, f);
     else { VObj11* p = (VObj11*)o->model; ((Fn11b)p->vt[11])(p, (u8*)o); }
-    o->field_18 = src;
+    o->last_motion = src;
     o->flags &= ~1;
 }
 }  // namespace n0011c4e8
@@ -368,7 +368,7 @@ void kn__ModelObj__calcMotion(KnModelObj* o, u32 a1, u32 a2, u32 a3, u32 a4, u32
                          : : "r"(&D_00347b30), "r"(m) : "$8", "$9", "$10", "$11", "memory");
     } else fmatrix_set_identity(&D_00347b30);
     kn__Motion__calc((u8*)o, a1, a2, a3, a4, a5, f);
-    o->field_18 = 0;
+    o->last_motion = 0;
     o->flags |= 1;
 }
 }  // namespace n0011c6a8

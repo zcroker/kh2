@@ -1399,7 +1399,7 @@ void Tz__LaySeq__create(u8* laySeq, u32 a1, u32 a2, u32 a3, u32 layout, u32 t1, 
     func_0028d8c0(laySeq, a1, a2, a3, layout, t3, -1, 0);
     Tz__LaySeq__SetSeqNum(laySeq, t1);  // copy_3halfwords_416
     Tz__LaySeq__SetLayNum(laySeq, t2);  // copy_3halfwords_422
-    cur = ((LayoutData4c*)func_0023f1b0(((TzLaySeq*)laySeq)->layout))->field_4c;
+    cur = ((LayoutData4c*)func_0023f1b0(((TzLaySeq*)laySeq)->layout))->cur_seq;
     {
         u8* p = laySeq;
         for (i = 0; i < 3; i++, p += 2) {
@@ -1407,7 +1407,7 @@ void Tz__LaySeq__create(u8* laySeq, u32 a1, u32 a2, u32 a3, u32 layout, u32 t1, 
                 func_0028dd28(laySeq, YI__LAYOUT__SearchSequence(func_0023f1b0(((TzLaySeq*)laySeq)->layout), ((TzLaySeq*)p)->layNum[0], 0));
         }
     }
-    ((TzLaySeq*)laySeq)->field_1ac = cur;
+    ((TzLaySeq*)laySeq)->last_seq = cur;
 }
 }  // namespace n0028b300
 
@@ -1429,8 +1429,8 @@ void Tz__LaySeq__update(u8* o) {
         ((VObjV81*)o)->vt[5](o);
         return;
     }
-    s32 cur = ((LayoutData4c*)func_0023f1b0(((TzLaySeq*)o)->layout))->field_4c;
-    if (cur != ((TzLaySeq*)o)->field_1ac) {
+    s32 cur = ((LayoutData4c*)func_0023f1b0(((TzLaySeq*)o)->layout))->cur_seq;
+    if (cur != ((TzLaySeq*)o)->last_seq) {
         s32 k = 0;
         u8* q = o;
         for (; k < 3; k++, q += 2) {
@@ -1446,7 +1446,7 @@ void Tz__LaySeq__update(u8* o) {
             }
         }
     }
-    ((TzLaySeq*)o)->field_1ac = cur;
+    ((TzLaySeq*)o)->last_seq = cur;
     dk__Sprite__update(o);
 }
 }  // namespace n0028b3c0
@@ -1506,7 +1506,7 @@ void Tz__LaySeqMess__create(u8* p, u32 a, u32 b, u32 c, u32 id, u32 x, u32 y, u3
     func_0028d980(p, a, b, c, id, z, -1, w, 0);
     Tz__LaySeqMess__SetLayNum(p, x);
     Tz__LaySeqMess__SetSeqNum(p, y);
-    s32 v = ((LayoutData4c*)func_0023f1b0(((LaySeqMessData*)p)->layout))->field_4c;
+    s32 v = ((LayoutData4c*)func_0023f1b0(((LaySeqMessData*)p)->layout))->cur_seq;
     for (s32 i = 0; i < 3; i++) {
         if (v == ((LaySeqMessData*)p)->field_1bc[i]) {
             func_0028dd28(p, YI__LAYOUT__SearchSequence(func_0023f1b0(((LaySeqMessData*)p)->layout), ((LaySeqMessData*)p)->field_1c2[i], 0));
@@ -1531,7 +1531,7 @@ void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
 void func_0028b5f0(LD* o) asm("func_0028b5f0");
 void func_0028b5f0(LD* o) {
     if (!dk_obj2d_is_registered(o->f436)) { o->vt[5](o); return; }
-    s32 v = ((LayoutData4c*)func_0023f1b0(o->f436))->field_4c;
+    s32 v = ((LayoutData4c*)func_0023f1b0(o->f436))->cur_seq;
     if (v != o->f456) {
         for (s32 i = 0; i < 3; i++) {
             if (v == o->a444[i]) {

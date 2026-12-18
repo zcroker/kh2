@@ -70,13 +70,13 @@ struct Num { s16 n;  };
 // Tz::CmStat work (cm_stat_work) as seen by SetupHelp.
 struct CmStatWork264 {
     u8 pad_0x0[0x18];
-    u32 field_18;           // 0x18 bit per entry (idx 0..19); set bits are counted as selectable
+    u32 selectable_bits;           // 0x18 bit per entry (idx 0..19); set bits are counted as selectable
     u8 pad_0x1c[4];
     u8 field_20;            // 0x20 cleared by SetupHelp
     u8 pad_0x21[0x524 - 0x21];
     u8 field_524[20][32];   // 0x524 per-entry text buffers (cleared, given to the entry sprites)
 };
-typedef char check_CmStatWork264_field_18[(offsetof(CmStatWork264, field_18) == 0x18) ? 1 : -1];
+typedef char check_CmStatWork264_field_18[(offsetof(CmStatWork264, selectable_bits) == 0x18) ? 1 : -1];
 typedef char check_CmStatWork264_field_20[(offsetof(CmStatWork264, field_20) == 0x20) ? 1 : -1];
 typedef char check_CmStatWork264_field_524[(offsetof(CmStatWork264, field_524) == 0x524) ? 1 : -1];
 /*TARGET 00264be0*/
@@ -126,7 +126,7 @@ void Tz__CmStat__SetupHelp(void) {
             func_0028d8c0(fade, fadeId, D_0035ef68, D_0035ef64, camp_menu_lay, D_0035ef6c, -1, 0);
             func_0028dcc0(fade, item);
             func_00138c68(fade, px, py);
-            if (((CmStatWork264*)cm_stat_work)->field_18 & (1 << idx)) cnt++;
+            if (((CmStatWork264*)cm_stat_work)->selectable_bits & (1 << idx)) cnt++;
         }
         Tz__Select__SetSelectMax(sel, cnt);
     }

@@ -1563,13 +1563,13 @@ void YS__RC_SEARCHER__set(u8* a0, u8* commandRec, u8* a2, s32 a3, s32 a4) {
     if (a3 != 0xc9 && ((s32)YS_OBJ(o)->flags_588 & 0x80)) {
         YS_OBJ(o)->field_b48 = 0;
     }
-    if (((YsCommandRec*)commandRec)->field_28 != 0 && YS_RCS(a0)->sub_priority <= 0x3fffffff) {
+    if (((YsCommandRec*)commandRec)->range != 0 && YS_RCS(a0)->sub_priority <= 0x3fffffff) {
         QV d = vsub_w1883(YS__TARGET__get_pos(a2), YS__OBJ__get_pos(o));
         f32 len;
         d.y = 0;
                                                                       
         asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0" : "=f"(len) : "r"(&d) : "$8", "memory");
-        if ((f32)((YsCommandRec*)commandRec)->field_28 < len) {
+        if ((f32)((YsCommandRec*)commandRec)->range < len) {
             YS_RCS(a0)->sub_priority |= 0x40000000;
         }
     }
@@ -1674,7 +1674,7 @@ void YS__RC_SEARCHER__exec(u8* self)
     }
     {
         u8* v = dd_get_override(**(void***)self, 1);
-        if (v) YS__RC_SEARCHER__check_set(self, ((YsCommandOverride*)v)->field_2, ((YsCommandOverride*)v)->target, 203, 0);
+        if (v) YS__RC_SEARCHER__check_set(self, ((YsCommandOverride*)v)->command_id, ((YsCommandOverride*)v)->target, 203, 0);
     }
     Sub140* sub = (Sub140*)(ob + 0x140);
     if (YS_OBJ(ob)->flags_160 & 0x100000) {

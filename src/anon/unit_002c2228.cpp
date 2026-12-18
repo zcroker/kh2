@@ -281,7 +281,7 @@ s32 dk__get_episode_content(s32 a0, s32 n) {
     s32 i = 0;
     void* p = 0;
     while ((p = landing_find_entry_by_kind(a0, p)) != 0) {
-        if (i == n) return u_tail4(((WmLandingEntryRec*)p)->field_6);
+        if (i == n) return u_tail4(((WmLandingEntryRec*)p)->episode_id);
         i++;
     }
     return 0;

@@ -843,7 +843,7 @@ void func_001d8310(s32 a0, u32 a1) {
     if (s17 >= 0) {
         p5 = (u32)s17;
     } else {
-        p5 = ((YsMissionTimer*)slot)->field_18;
+        p5 = ((YsMissionTimer*)slot)->default_start;
     }
 
     YS__MISSION_TIMER__start(slot, p5);

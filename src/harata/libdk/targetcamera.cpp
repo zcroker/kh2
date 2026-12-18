@@ -353,7 +353,7 @@ void dk::TargetCamera::create(YS::TARGET* t) {
     if (m == 6 || m == 8) return;
     dk::ObjCameraLayout* oc = (dk::ObjCameraLayout*)o;
     f32 x = oc->radius;
-    oc->field_40 = 2;
+    oc->cam_mode = 2;
     dk_target_camera_height = x;
     change(t);
 }

@@ -68,7 +68,7 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
     for (s32 i = 0; i < 2; i++) {
         s32 id = 18564;
         if (i == 0) id = D_00375608[(s32)((WmLanding*)p)->story_kind];
-        u8* o = menuitem_alloc_from_pool((s32)((WmLanding*)p)->field_3548, (s32)((WmLanding*)p)->field_354c, 58, id, 0);
+        u8* o = menuitem_alloc_from_pool((s32)((WmLanding*)p)->menu_seq, (s32)((WmLanding*)p)->menu_img, 58, id, 0);
         ((DkSpriteMessage*)o)->sprite.sq_num = 59;
         func_00138c68(o, 0, func_0023aa98(o + 24) * i);
         ((DkSpriteMessage*)o)->align_type = 2;
@@ -167,8 +167,8 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
     Tz__Layout__create(lay, 30001, w, h, func_002c3240_4e98(p, 0), 0);
     Tz__Layout__SetImageCache(lay);
     Tz__Layout__setNextNum(lay, func_002c3240_4e98(p, 2));
-    ((WmLanding*)p)->field_3548 = func_0023c4b8_4e98(func_0023f1b0_4e98(lay), 1);
-    ((WmLanding*)p)->field_354c = func_00236ca8_4e98(((YiLayout259*)func_0023f1b0_4e98(lay))->image_freeze, 1);
+    ((WmLanding*)p)->menu_seq = func_0023c4b8_4e98(func_0023f1b0_4e98(lay), 1);
+    ((WmLanding*)p)->menu_img = func_00236ca8_4e98(((YiLayout259*)func_0023f1b0_4e98(lay))->image_freeze, 1);
     if (func_002c5120(p)) {
         func_002cb0e8_4e98(arg, D_01e2bd30, 0.0f);
         dk__WM_LANDING__createSelect(p);
