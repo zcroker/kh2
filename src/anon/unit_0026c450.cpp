@@ -811,7 +811,7 @@ void cmparty_reset_cursor_if_changed() {
     u32 s2 = func_00293bc0();
 
     while (1) {
-        u32 s0 = get_bits5_at(D_0035f0fc, (u32)s1);  // get_bits5_at
+        u32 s0 = get_bits5_at(cm_party_member, (u32)s1);  // get_bits5_at
         u32 v = get_bits5_at(s2, (u32)s1);  // get_bits5_at
         s1 = s1 + 1;
         if (s0 != v) {
@@ -827,7 +827,7 @@ void cmparty_reset_cursor_if_changed() {
 
 // 0026d8c0 (was src/anon/batch_wcx.cpp)
 namespace n0026d8c0 {
-extern u32 D_0035f0fc asm("D_0035f0fc");
+extern u32 cm_party_member asm("cm_party_member");
 u32 func_00293bc0(void) asm("func_00293bc0");
 s32 get_bits5_at(u32, s32) asm("get_bits5_at");
 /*TARGET 0026d8c0*/
@@ -839,7 +839,7 @@ s32 cmparty_find_old_member_slot(s32 x)
     s32 r = -1;
     u32 a = func_00293bc0();
     for (s32 i = 0; i < 4; i++)
-        if (get_bits5_at(D_0035f0fc, i) == get_bits5_at(a, x)) { r = i; break; }
+        if (get_bits5_at(cm_party_member, i) == get_bits5_at(a, x)) { r = i; break; }
     return r;
 }
 }  // namespace n0026d8c0

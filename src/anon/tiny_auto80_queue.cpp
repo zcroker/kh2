@@ -105,9 +105,9 @@ extern "C" u32 func_002595e8(...);
 
 extern u8 se_bank_field_slots;
 extern u32 sound_iop_buffer;
-extern u32 D_003617e4;
+extern u32 menu_sound_pause_depth;
 extern u8  D_003617e8;
-extern u32 D_003617ec;
+extern u32 sound_stream_voice;
 extern u32 D_003617f0;
 extern u32 D_003617f4;
 extern u8  D_003617f8;
@@ -115,7 +115,7 @@ extern u32 worldmap_libretto_current;
 extern u8  worldmap_obj_vtable;
 extern u8  worldmap_pack_file_names;
 extern u32 worldmap_message_widget_vtable;
-extern u32 D_00361a90;
+extern u32 dk_wm_total_info_instance;
 extern u8  bgm_music_path_fmt;
 extern u8  worldmap_pack_path;
 extern u8  wm_ws_path_fmt;
@@ -149,12 +149,12 @@ extern f32 kn_vu1draw_fog_offset;
 extern f32 D_00340ec8[];
 extern f32 kn_vu1draw_fog_color[];
 extern u8 ability_item_table;
-extern u32 D_00347e08;
+extern u32 dk_pause_disable_mask;
 extern u32 dk_obj2d_heap;
 extern u32 dk_octree_coll_file;
 extern u32 dk_octree_och_file;
 extern u32 dk_octree_owa_file;
-extern u8  D_0034881f;
+extern u8  dk_octree_wall_clip;
 extern u32 dk_octree_occlusion_count;
 extern u32 dk_octree_occlusion_frustums;
 extern u32 dk_timer_frames;
@@ -187,7 +187,7 @@ extern u32 sys_vbrt;
 extern u8  ys_jigsawpiece_vtable;
 extern u8* ryj_last_xemnus_laser_instance;
 extern u32 yi_vibration_active;
-extern u32 D_0035eb34;
+extern u32 yi_vibration_enabled;
 extern u8  D_0035eb50;
 extern u32 D_0035eb54;
 extern u8  menu_pad_map_pushed;
@@ -226,9 +226,9 @@ extern u32 camp_menu_list_sel;
 extern u32 camp_menu_sub_sel;
 extern u32 camp_menu_scroll_bar;
 extern u32 cm_top_light_cur;
-extern u16 D_0035f090;
-extern u16 D_0035f092;
-extern u16 D_0035f096;
+extern u16 cm_comm_num_blank_seq;
+extern u16 cm_comm_time_separator_seq;
+extern u16 cm_comm_time_digit_seq;
 extern u32 cmenu_help_mess;
 extern u32 cm_stat_work;
 extern u32 D_0035f118;
@@ -249,7 +249,7 @@ extern u8  D_0035f298;
 extern u8  D_0035f299;
 extern u32 D_0035f2b0;
 extern u32 cm_tutorial_state;
-extern u32 D_0035f2bc;
+extern u32 ending_2ld_file_name;
 extern u32 ending_sound_buffer;
 extern u32 ending_win_msg;
 extern u32 ending_sel;
@@ -264,7 +264,7 @@ extern u16 menu_basic_menu_id;
 extern void* menu_basic_fade_sprite;
 extern void* menu_pad_owner;
 extern void* menu_cursor_sel;
-extern u8  D_00361899;
+extern u8  worldmap_read_pack_disabled;
 extern u32 D_00361a50;
 extern u32 D_00361fb0;
 extern u32 ti_mg_obj_vtable;
@@ -5505,12 +5505,12 @@ extern "C" u32 func_00242c70(...) asm("_ZN2Tz6Config12isCommandKH2Ev");
 
 extern "C" u32 color_tree_to_gray(...);
 extern u8 dk_monochrome_mode;
-extern u8 D_00347ffc;
+extern u8 dk_monochrome_initialized;
 
 void dk_monochrome_apply(void);  // 0x0013a8b8: definition moved into src/anon/unit_0013a8b8.cpp
 
 extern "C" u32 func_0013a9d0(...);
-extern u8 D_00347ffd;
+extern u8 dk_monochrome_effect_common_read;
 
 u32 monochrome_take_request_or_is_on(void);  // 0x0013a9f8: definition moved into src/anon/unit_0013a8b8.cpp
 
@@ -6844,7 +6844,7 @@ extern "C" u32 YS__OBJ__attach(...);
 
 
 extern "C" u32 request_pool_block64(...);  // request_pool_block64
-extern u8 D_01d49388;
+extern u8 ys_selector_entries;
 
 
 extern "C" u32 index_pool_free(...);
@@ -8295,7 +8295,7 @@ void duplicate_unplaced_0014cfc8() {
 extern "C" u32 func_003054b0(...);
 extern "C" u32 func_00305510(...);
 extern "C" u32 func_00305620(...);
-extern u8 D_00349e28;
+extern u8 worker_sema;
 
 extern "C" u32 func_00305660(...);
 extern u8 D_00349e7c;
@@ -8304,7 +8304,7 @@ extern u8 D_00349e7c;
 
 extern "C" u32 func_00305650(...);
 extern "C" u32 func_003056a0(...);
-extern u8 D_00349e28;
+extern u8 worker_sema;
 
 // 0014d4e8: moved to src/anon/unit_0014d298.cpp
 
@@ -8500,10 +8500,10 @@ extern "C" u32 func_00140df0(...);
 // 001591e8: static initialiser, now made by gcc in src/harata/libdk/lightcyclecamera.cpp
 
 extern "C" u32 func_00140df0(...);
-extern u8 D_0034aa08;
+extern u8 dk_lightcycle_camera_fixed_view;
 
 void duplicate_unplaced_00159700(void) {
-    *(volatile u32*)(u32)&D_0034aa08 = 0u;
+    *(volatile u32*)(u32)&dk_lightcycle_camera_fixed_view = 0u;
     u32 v0 = func_00140df0();
     *(volatile u32*)((u32)v0 + (s32)(64)) = 5u;
 }
@@ -10329,7 +10329,7 @@ f32 layout_get_all_frame_scaled(u32 a0);  // 0x0023c6b8: definition moved into s
 u32 YI__LAYOUT__isPlaying(u32 a0);  // 0x0023c900: definition moved into src/anon/unit_0023bc58.cpp
 
 void duplicate_unplaced_0023cdb8() {
-    D_0035eb34 = 1;
+    yi_vibration_enabled = 1;
     yi_vibration_active = 0;
     yi_vibration_task_state = 0;
 }
@@ -10667,9 +10667,9 @@ u32 duplicate_unplaced_00258068(s32 a0) {
 }
 
 void duplicate_unplaced_00258d58(u32 a0, u32 a1, u32 a2) {
-    D_0035f090 = (u16)a0;
-    D_0035f092 = (u16)a1;
-    D_0035f096 = (u16)a2;
+    cm_comm_num_blank_seq = (u16)a0;
+    cm_comm_time_separator_seq = (u16)a1;
+    cm_comm_time_digit_seq = (u16)a2;
 }
 
 void duplicate_unplaced_00258d78(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -11201,7 +11201,7 @@ u32 duplicate_unplaced_002bd260(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 void duplicate_unplaced_002bd538() {
-    D_003617e4 = 0;
+    menu_sound_pause_depth = 0;
     u32 v = ssl_get_iop_buffer();
     sound_iop_buffer = v;
     D_003617e8 = 1;
@@ -11211,12 +11211,12 @@ void Tz__MenuSound__SetPauseImpl();  // 0x002bd680: definition moved into src/an
 
 u32 duplicate_unplaced_002bd730(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_003617f0 = a0;
-    return voice_stream_setup(D_003617ec, a1, 64, a2, a3);
+    return voice_stream_setup(sound_stream_voice, a1, 64, a2, a3);
 }
 
 void duplicate_unplaced_002bd788(u32 a0) {
     u8* pf = &D_003617f8;
-    u32* pe = &D_003617ec;
+    u32* pe = &sound_stream_voice;
     *pe = a0;
     *pf = 0;
     voice_stream_reset();
@@ -11822,7 +11822,7 @@ u32 duplicate_unplaced_001344b8(u32 a0) {
 void dk_treasure_box_info_init(u32 a0, u32 a1);  // 0x00137840: definition moved into src/anon/unit_001374c8.cpp
 
 u32 duplicate_unplaced_001385c0() {
-    D_00347e08 = 0;
+    dk_pause_disable_mask = 0;
     u32 a2 = (u32)&D_001384d0;
     u32 a3 = 4096;
     u32 a0 = 1;

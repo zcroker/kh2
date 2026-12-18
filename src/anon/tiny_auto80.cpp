@@ -1062,7 +1062,7 @@ extern u8 wm_ws_path_fmt;
 extern u8 dk_vsync_game_speed_lerp;
 extern u8 pad_button_map_stack;
 extern u8 D_00ffffff;
-extern u8 D_01c5f460;
+extern u8 ys_cache_buff_block_sizes;
 extern u8 ys_player_res;
 extern u8 ys_unit_pool;
 extern u8 D_01c60bf0;

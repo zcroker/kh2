@@ -895,7 +895,7 @@ void Tz__JmDic__CrearCharaObj(void) asm("Tz__JmDic__CrearCharaObj");
 void func_00293c40(s32, u32) asm("func_00293c40");
 void func_002925c0(void) asm("func_002925c0");
 extern s8 D_0035f228 asm("D_0035f228");
-extern s16 D_0035f5b6 asm("D_0035f5b6");
+extern s16 jm_dic_chara_obj_id asm("jm_dic_chara_obj_id");
 /*TARGET 0029e3e0*/
 // 0x002956c0: definition moved into src/anon/unit_00292e60.cpp
 
@@ -905,7 +905,7 @@ void jmdic_request_chara_obj(u32 a) asm("jmdic_request_chara_obj");
 void jmdic_request_chara_obj(u32 a) {
     func_00292630();
     Tz__JmDic__CrearCharaObj();
-    D_0035f5b6 = a;
+    jm_dic_chara_obj_id = a;
     func_00293c40((s16)a, D_0035f228 == 1);
     func_002925c0();
 }
@@ -921,7 +921,7 @@ void Tz__MenuObj__DestroyObj(void*) asm("Tz__MenuObj__DestroyObj");
 void Tz_JMData_Clear(s32) asm("_ZN2Tz6JMData5ClearEi");
 void Tz_JMData_Destroy(s32) asm("_ZN2Tz6JMData7DestroyEi");
 extern void* D_0035f5bc asm("D_0035f5bc");
-extern s16 D_0035f5b6 asm("D_0035f5b6");
+extern s16 jm_dic_chara_obj_id asm("jm_dic_chara_obj_id");
 extern s8 D_0035f228 asm("D_0035f228");
 // Journal characters: removes the character models and frees their data.
 /*TARGET 0029e430*/
@@ -931,7 +931,7 @@ void Tz__JmDic__CrearCharaObj(void) {
     void* o = Tz_MenuBase_GetMenuObj();
     if (dk_obj2d_is_registered(o)) Tz__MenuObj__DestroyObj(o);
     if (dk_obj2d_is_registered(D_0035f5bc)) Tz__MenuObj__DestroyObj(D_0035f5bc);
-    D_0035f5b6 = -1;
+    jm_dic_chara_obj_id = -1;
     if (D_0035f228 == 1) Tz_JMData_Destroy(5103);
     else Tz_JMData_Clear(5103);
 }
@@ -948,7 +948,7 @@ struct W1610Tb { u8 pad[8]; s16 idx[1]; };
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 00291de0: moved to src/anon/unit_00290f78.cpp
 extern W1610Tb* jm_dic_work asm("jm_dic_work");
-extern s16 D_0035f5b6 asm("D_0035f5b6");
+extern s16 jm_dic_chara_obj_id asm("jm_dic_chara_obj_id");
 extern W1610Mdl* D_0035f5bc asm("D_0035f5bc");
 u8* func_002766d0(void) asm("func_002766d0");
 s32 jmdic_is_exist_row_obj(s32) asm("jmdic_is_exist_row_obj");
@@ -981,7 +981,7 @@ void Tz__JmDic__CreateCharaObj(s32 n) {
     if (func_00293200()) return;
     s32 k = func_00276638(15);
     W1610Fx* fx = jmdic_info3_entry(jm_dic_work->idx[k]);
-    if (D_0035f5b6 < 0) {
+    if (jm_dic_chara_obj_id < 0) {
         jmdic_request_chara_obj(fx->id);
         return;
     }
@@ -1110,12 +1110,12 @@ namespace n0029e960 {
 /*TARGET 0029e960*/
 void glow_menu_create(void) asm("_Z16glow_menu_createv");
 void glow_menu_create(void) {
-    if (D_0035f5c0 != 0) {
+    if (glow_menu_task != 0) {
         return;
     }
 
     u32 v0 = MENU__CreateTask(0, 0x0001adb0, &D_0015de58);
-    D_0035f5c0 = v0;
+    glow_menu_task = v0;
     u32 v1 = func_00103580();
 
     u32 t = dk_glow_panel_allocator;
@@ -1128,7 +1128,7 @@ void glow_menu_create(void) {
 
 // 0029e9d0 (was src/harata/libdk/glow.cpp)
 namespace dk { // method 0029e9d0
-extern u32 D_0035f5c0 asm("D_0035f5c0");
+extern u32 glow_menu_task asm("glow_menu_task");
 extern u32 dk_glow_panel_allocator asm("dk_glow_panel_allocator");
 extern u32 dk_glow_panel_saved_allocator asm("dk_glow_panel_saved_allocator");
 u32 func_00103eb0() asm("func_00103eb0");
@@ -1138,15 +1138,15 @@ extern "C" void glow_destroy_panel() asm("glow_destroy_panel");
 // Destroys the Journal glow panel and its task, restoring the saved setting.
 /*TARGET 0029e9d0*/
 void Glow::menuDestroy() {
-    if (D_0035f5c0 == 0) {
+    if (glow_menu_task == 0) {
         return;
     }
 
     u32 v0 = func_00103eb0();
-    to_1025f8(((Ta80Sys*)v0)->task_mgr, D_0035f5c0);  // to_1025f8
+    to_1025f8(((Ta80Sys*)v0)->task_mgr, glow_menu_task);  // to_1025f8
     glow_destroy_panel();
 
-    D_0035f5c0 = 0;
+    glow_menu_task = 0;
     dk_glow_panel_allocator = dk_glow_panel_saved_allocator;
 }
 }  // dk

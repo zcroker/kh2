@@ -32,8 +32,8 @@ struct W93Dr;
 struct W93DrVt { void* a; void* b; void (*draw)(W93Dr*); };
 struct W93Dr { W93DrVt* vt; };
 struct W93Sp { u8 pad[4]; s32 type; s32 flags; u8 p2[20 - 12]; W93Dr* dr; u8 p3[28 - 24]; u32 tex; u8 p4[40 - 32]; W93Sp* next; };
-extern u8 D_00352af0 asm("D_00352af0");
-extern u8 D_00352af1 asm("D_00352af1");
+extern u8 ryj_effect_tex_common_loaded asm("ryj_effect_tex_common_loaded");
+extern u8 ryj_effect_task_stopped asm("ryj_effect_task_stopped");
 extern W93Sp* ryj_effect_list asm("ryj_effect_list");
 void ryj__EFFECT__SortEffect(void) asm("ryj__EFFECT__SortEffect");
 void qwbuf_reset_get_base(void) asm("qwbuf_reset_get_base");
@@ -55,8 +55,8 @@ void ryj__EFFECT__DrawTask(void) asm("ryj__EFFECT__DrawTask");
 void ryj__EFFECT__DrawTask(void)
 {
     W93NoTail keep;
-    if (D_00352af1) return;
-    if (!D_00352af0) return;
+    if (ryj_effect_task_stopped) return;
+    if (!ryj_effect_tex_common_loaded) return;
     s32 any = 0;
     ryj__EFFECT__SortEffect();
     qwbuf_reset_get_base();
@@ -130,21 +130,21 @@ void func_001ddb30(u8* o) { ryj__EFFECT__DestroyTask(o); ryj__EFFECT__DestroyTas
 
 // ---- 001ddb58 from src/anon/tiny.cpp
 namespace n001ddb58 {
-extern u32 D_00352af1 asm("D_00352af1");
+extern u32 ryj_effect_task_stopped asm("ryj_effect_task_stopped");
 void ryj__EFFECT__StopTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21ryj__EFFECT__StopTaskjjjj");
 void ryj__EFFECT__StopTask(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_00352af1 = (u8)v;
+    *(u8*)&ryj_effect_task_stopped = (u8)v;
 }
 }  // namespace n001ddb58
 
 // ---- 001ddb68 from src/anon/tiny.cpp
 namespace n001ddb68 {
 void ryj__EFFECT__StartTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22ryj__EFFECT__StartTaskjjjj");
-extern u8 D_00352af1_g asm("D_00352af1");
+extern u8 D_00352af1_g asm("ryj_effect_task_stopped");
 void ryj__EFFECT__StartTask(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_00352af1_g = 0;
 

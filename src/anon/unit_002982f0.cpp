@@ -28,7 +28,7 @@
 #include "unit_002982f0_structs.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
-extern u8 SR_0035f5a9 asm("D_0035f5a9");
+extern u8 SR_0035f5a9 asm("jm_collection_gra_created");
 
 // 00297e68 (album menu setup; was whole asm src/anon/batch_w3900.s)
 namespace n00297e68 {
@@ -916,7 +916,7 @@ s32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, s32) asm("func_001063c0");
 void func_0023f800(void*) asm("func_0023f800");
 extern u8 jm_collection_file_requested asm("jm_collection_file_requested");
-extern u8 D_0035f5a9 asm("D_0035f5a9");
+extern u8 jm_collection_gra_created asm("jm_collection_gra_created");
 extern void* jm_collection_layfile asm("jm_collection_layfile");
 /*TARGET 002994f8*/
 // 0x002957b8: definition moved into src/anon/unit_00292e60.cpp
@@ -928,7 +928,7 @@ void Tz__JmCollection__Init(void)
 {
     void* o;
     jm_collection_file_requested = 0;
-    D_0035f5a9 = 0;
+    jm_collection_gra_created = 0;
     o = func_001063c0(28, func_00103570());
     func_0023f800(o);
     jm_collection_layfile = o;
@@ -938,7 +938,7 @@ void Tz__JmCollection__Init(void)
 // 00299550 (was src/anon/batch_w28.cpp)
 namespace n00299550 {
 extern u8 jm_collection_file_requested asm("jm_collection_file_requested");
-extern u8 D_0035f5a9 asm("D_0035f5a9");
+extern u8 jm_collection_gra_created asm("jm_collection_gra_created");
 extern u8* jm_collection_layfile asm("jm_collection_layfile");
 /*TARGET 00299550*/
 // 002924d0: moved to src/anon/unit_00290f78.cpp
@@ -948,7 +948,7 @@ void Tz__JmCollection__Exit(void) asm("Tz__JmCollection__Exit");
 
 void Tz__JmCollection__Exit(void) {
     jm_collection_file_requested = 0;
-    D_0035f5a9 = 0;
+    jm_collection_gra_created = 0;
     if (jm_collection_layfile) {
         u8* o = jm_collection_layfile;
         (*(void (**)(void*))(*(u8**)o + 4))(o);

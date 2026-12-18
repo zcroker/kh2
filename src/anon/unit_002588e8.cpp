@@ -345,25 +345,25 @@ void Tz__CmComm__InitConfirmMess(u16* a) {
 
 // 00258d40 (was src/anon/tiny_more2.cpp)
 namespace n00258d40 {
-extern u32 D_0035f090 asm("D_0035f090");
-extern u32 D_0035f094 asm("D_0035f094");
+extern u32 cm_comm_num_blank_seq asm("cm_comm_num_blank_seq");
+extern u32 cm_comm_munny_digit_seq asm("cm_comm_munny_digit_seq");
 /*TARGET 00258d40*/
 void set_short_pair(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z14set_short_pairjjjj");
-void set_short_pair(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; *(u16*)&D_0035f090=(u16)a0; *(u16*)&D_0035f094=(u16)a1; }
+void set_short_pair(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; *(u16*)&cm_comm_num_blank_seq=(u16)a0; *(u16*)&cm_comm_munny_digit_seq=(u16)a1; }
 }  // namespace n00258d40
 
 // 00258d58 (was src/anon/batch_w2.cpp)
 namespace n00258d58 {
-extern s16 D_0035f090 asm("D_0035f090");
-extern s16 D_0035f092 asm("D_0035f092");
-extern s16 D_0035f096 asm("D_0035f096");
+extern s16 cm_comm_num_blank_seq asm("cm_comm_num_blank_seq");
+extern s16 cm_comm_time_separator_seq asm("cm_comm_time_separator_seq");
+extern s16 cm_comm_time_digit_seq asm("cm_comm_time_digit_seq");
 // Stores the munny and play time values shown on the save screen.
 /*TARGET 00258d58*/
 void timedraw_set_values(s32 a, s32 b, s32 c) asm("timedraw_set_values");
 void timedraw_set_values(s32 a, s32 b, s32 c) {
-    D_0035f090 = a;
-    D_0035f092 = b;
-    D_0035f096 = c;
+    cm_comm_num_blank_seq = a;
+    cm_comm_time_separator_seq = b;
+    cm_comm_time_digit_seq = c;
 }
 }  // namespace n00258d58
 
@@ -381,18 +381,18 @@ void timedraw_set_all(u32 a, u32 b, u32 c, u32 d) {
 
 // 00258dc8 (was src/anon/batch_w8.cpp)
 namespace n00258dc8 {
-extern s16 D_0035f090 asm("D_0035f090");
-extern s16 D_0035f092 asm("D_0035f092");
-extern s16 D_0035f094 asm("D_0035f094");
-extern s16 D_0035f096 asm("D_0035f096");
+extern s16 cm_comm_num_blank_seq asm("cm_comm_num_blank_seq");
+extern s16 cm_comm_time_separator_seq asm("cm_comm_time_separator_seq");
+extern s16 cm_comm_munny_digit_seq asm("cm_comm_munny_digit_seq");
+extern s16 cm_comm_time_digit_seq asm("cm_comm_time_digit_seq");
 // Clears the saved munny and play time values shown on the save screen.
 /*TARGET 00258dc8*/
 void Tz__CmComm__ResetMunnyAndTime(void) asm("Tz__CmComm__ResetMunnyAndTime");
 void Tz__CmComm__ResetMunnyAndTime(void) {
-    D_0035f090 = -1;
-    D_0035f092 = -1;
-    D_0035f094 = -1;
-    D_0035f096 = -1;
+    cm_comm_num_blank_seq = -1;
+    cm_comm_time_separator_seq = -1;
+    cm_comm_munny_digit_seq = -1;
+    cm_comm_time_digit_seq = -1;
 }
 }  // namespace n00258dc8
 
@@ -400,8 +400,8 @@ void Tz__CmComm__ResetMunnyAndTime(void) {
 namespace n00258df0 {
 u32 func_002424a0(void) asm("func_002424a0");
 void Tz__MultiSeq__setMultiNum(s32, u16*, s32, s32) asm("Tz__MultiSeq__setMultiNum");
-extern u16 D_0035f090 asm("D_0035f090");
-extern u16 D_0035f094 asm("D_0035f094");
+extern u16 cm_comm_num_blank_seq asm("cm_comm_num_blank_seq");
+extern u16 cm_comm_munny_digit_seq asm("cm_comm_munny_digit_seq");
 void Tz__CmComm__SetDrawMunnies(s32 a) asm("_Z12func_00258df0i");
 // Shows the player's munny in a six-digit counter, blank leading zeros.
 /*TARGET 00258df0*/
@@ -409,13 +409,13 @@ void Tz__CmComm__SetDrawMunnies(s32 a) asm("_Z12func_00258df0i");
 void Tz__CmComm__SetDrawMunnies(s32 a) {
     u16 buf[6];
     s32 i;
-    for (i = 5; i >= 0; i--) buf[5 - i] = D_0035f090;
+    for (i = 5; i >= 0; i--) buf[5 - i] = cm_comm_num_blank_seq;
     u32 v = func_002424a0();
     for (i = 0; i < 6; i++) {
         u32 d = v % 10;
         v = v / 10;
         if (i != 0 && d == 0 && v == 0) break;
-        buf[i] = d + D_0035f094;
+        buf[i] = d + cm_comm_munny_digit_seq;
     }
     Tz__MultiSeq__setMultiNum(a, buf, 6, -1);
 }
@@ -424,9 +424,9 @@ void Tz__CmComm__SetDrawMunnies(s32 a) {
 // 00258eb8 (was src/anon/batch_w1601.cpp)
 namespace n00258eb8 {
 // ---- b3.cpp
-extern u16 D_0035f090 asm("D_0035f090");
-extern u16 D_0035f092 asm("D_0035f092");
-extern u16 D_0035f096 asm("D_0035f096");
+extern u16 cm_comm_num_blank_seq asm("cm_comm_num_blank_seq");
+extern u16 cm_comm_time_separator_seq asm("cm_comm_time_separator_seq");
+extern u16 cm_comm_time_digit_seq asm("cm_comm_time_digit_seq");
 void func_0014cbe0(u32*, u32*, u32*, u32*) asm("func_0014cbe0");
 void Tz__MultiSeq__setMultiNum(s32, u16*, s32, s32) asm("Tz__MultiSeq__setMultiNum");
 void func_00258eb8_i(s32 a) asm("_Z23Tz__CmComm__SetDrawTimei");
@@ -440,18 +440,18 @@ void func_00258eb8_i(s32 a)
   u32 h, m, s, f;
   s32 i, j, n;
   u16* p = buf;
-  for (i = 8; i >= 0; i--) *p++ = D_0035f090;
+  for (i = 8; i >= 0; i--) *p++ = cm_comm_num_blank_seq;
   func_0014cbe0(&h, &m, &s, &f);
   n = 0;
   for (i = 0; i < 2; i++) {
     u32 v, lead; s32 nd;
     if (i == 0) { v = m; nd = 2; lead = *(volatile u32*)&h; } else { v = h; lead = 0; nd = 3; }
-    if (i != 0) buf[n++] = D_0035f092;
+    if (i != 0) buf[n++] = cm_comm_time_separator_seq;
     for (j = 0; j < nd; j++) {
       u32 r = v % 10;
       v = v / 10;
       if (i != 0 && j != 0 && r == 0 && v == 0 && lead == 0) break;
-      buf[n++] = r + D_0035f096;
+      buf[n++] = r + cm_comm_time_digit_seq;
     }
     if (j < nd) break;
   }

@@ -63,7 +63,7 @@ extern void* dk_octree_owa_file asm("dk_octree_owa_file");
 extern void* dk_octree_mon_file asm("dk_octree_mon_file");
 extern W1677Model* dk_octree_model asm("dk_octree_model");
 extern u8 D_0034881c asm("D_0034881c");
-extern u8 D_0034881d asm("D_0034881d");
+extern u8 dk_octree_force_hide_sky asm("dk_octree_force_hide_sky");
 void* func_001063c0(s32 size, s32 heap) asm("func_001063c0");
 void kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
@@ -95,7 +95,7 @@ void dk__MapColor__setup(s32) asm("dk__MapColor__setup");
 void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) asm("dk__Octree__create");
 void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     D_0034881c = flag;
-    D_0034881d = 0;
+    dk_octree_force_hide_sky = 0;
     dk__Octree__wallClipOn();
     dk__Octree__resetSkipAll();
 
@@ -331,27 +331,27 @@ u32 dk__Octree__hideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00143228 from src/anon/tiny_wrappers_imp.cpp
 namespace n00143228 {
-extern u8 D_0034881d[] asm("D_0034881d");
+extern u8 dk_octree_force_hide_sky[] asm("dk_octree_force_hide_sky");
 u32 dk__Octree__hideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__hideSkyjjjj");
 // Forces the sky to stay hidden (sets the force flag) and then hides the sky.
 u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__Octree__forceHideSkyjjjj");
 u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (1));
-    D_0034881d[0] = (u8)r14;
+    dk_octree_force_hide_sky[0] = (u8)r14;
     return dk__Octree__hideSky(r4, r5, r6, r7);
 }
 }  // namespace n00143228
 
 // ---- 00143248 from src/anon/tiny_wrappers_imp.cpp
 namespace n00143248 {
-extern u8 D_0034881d[] asm("D_0034881d");
+extern u8 dk_octree_force_hide_sky[] asm("dk_octree_force_hide_sky");
 u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__showSkyjjjj");
 // Lets the sky show again and shows it.
 u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Octree__releaseHideSkyjjjj");
 u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    D_0034881d[0] = (u8)0u;
+    dk_octree_force_hide_sky[0] = (u8)0u;
     return dk__Octree__showSky(r4, r5, r6, r7);
 }
 }  // namespace n00143248
@@ -371,41 +371,41 @@ void dk__Octree__setSkipAll(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00143278 from src/anon/tiny.cpp
 namespace n00143278 {
-extern u8 D_0034881d[] asm("D_0034881d");
+extern u8 dk_octree_force_hide_sky[] asm("dk_octree_force_hide_sky");
 void dk__Octree__resetSkipAll(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__Octree__resetSkipAlljjjj");
 void dk__Octree__resetSkipAll(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_0034881d[1] = (u8)0;
+    dk_octree_force_hide_sky[1] = (u8)0;
 }
 }  // namespace n00143278
 
 // ---- 00143288: unwritten gap getter (byte flag at 0x34881f)
 namespace n00143288 {
-extern u8 D_0034881f[] asm("D_0034881f");
+extern u8 dk_octree_wall_clip[] asm("dk_octree_wall_clip");
 u32 func_00143288(void) asm("func_00143288");
 u32 func_00143288(void) {
-    return D_0034881f[0];
+    return dk_octree_wall_clip[0];
 }
 }  // namespace n00143288
 
 // ---- 00143298 from src/anon/tiny.cpp
 namespace n00143298 {
-extern u32 D_0034881f asm("D_0034881f");
+extern u32 dk_octree_wall_clip asm("dk_octree_wall_clip");
 void dk__Octree__wallClipOn(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22dk__Octree__wallClipOnjjjj");
 void dk__Octree__wallClipOn(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_0034881f = (u8)v;
+    *(u8*)&dk_octree_wall_clip = (u8)v;
 }
 }  // namespace n00143298
 
 // ---- 001432a8 from src/anon/tiny.cpp
 namespace n001432a8 {
-extern u8 D_0034881f[] asm("D_0034881f");
+extern u8 dk_octree_wall_clip[] asm("dk_octree_wall_clip");
 void dk__Octree__wallClipOff(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dk__Octree__wallClipOffjjjj");
 void dk__Octree__wallClipOff(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_0034881f[0] = (u8)0;
+    dk_octree_wall_clip[0] = (u8)0;
 }
 }  // namespace n001432a8
 
@@ -1040,7 +1040,7 @@ u32 dk__Octree__getVertex(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00143f78 from src/anon/tiny_auto80_queue.cpp
 namespace n00143f78 {
 extern u32 dk_octree_owa_file asm("dk_octree_owa_file");
-extern u8  D_0034881f asm("D_0034881f");
+extern u8  dk_octree_wall_clip asm("dk_octree_wall_clip");
 extern u32 dk_octree_occlusion_count asm("dk_octree_occlusion_count");
 extern u32 dk_octree_occlusion_frustums asm("dk_octree_occlusion_frustums");
 void dk__OctCollFile__selectOcclusionFrustum(...) asm("dk__OctCollFile__selectOcclusionFrustum");
@@ -1053,7 +1053,7 @@ void func_00143f78(u32 a0, u32 a1) {
     if (p == 0) {
         return;
     }
-    if (D_0034881f == 0) {
+    if (dk_octree_wall_clip == 0) {
         return;
     }
     dk__OctCollFile__selectOcclusionFrustum(p, a1, (u32)&dk_octree_occlusion_frustums, (u32)&dk_octree_occlusion_count, a0);
@@ -1085,14 +1085,14 @@ void kn__Camera__getPosition(void*, void*) asm("kn__Camera__getPosition");
 void dk__OctCollFile__selectOcclusionFrustum(void*, void*, void*, void*, void*) asm("dk__OctCollFile__selectOcclusionFrustum");
 extern u8* dk_octree_draw_file asm("dk_octree_draw_file");
 extern u32 dk_octree_owa_file asm("dk_octree_owa_file");
-extern u8 D_0034881f asm("D_0034881f");
+extern u8 dk_octree_wall_clip asm("dk_octree_wall_clip");
 // Room: builds the occlusion frustum from the camera position when occlusion data
 // exists.
 void dk__Octree__buildOcclusionFrustum(void) asm("dk__Octree__buildOcclusionFrustum");
 void dk__Octree__buildOcclusionFrustum(void) {
     u8 buf[16];
     ((DkOctDrawFile*)dk_octree_draw_file)->n_occl = 0;
-    if (dk_octree_owa_file != 0 && D_0034881f != 0) {
+    if (dk_octree_owa_file != 0 && dk_octree_wall_clip != 0) {
         kn__Camera__getPosition(kn__getCamera(1), buf);                          
         u8* q = dk_octree_draw_file;
         dk__OctCollFile__selectOcclusionFrustum((void*)dk_octree_owa_file, buf, q + 624, q + 1904, q + 496);
@@ -1157,7 +1157,7 @@ void dk__Octree__calcSpotSize(void) {
 namespace n00144250 {
 extern u8* dk_octree_draw_file asm("dk_octree_draw_file");
 extern u8* dk_octree_model asm("dk_octree_model");
-extern u8 D_0034881d asm("D_0034881d");
+extern u8 dk_octree_force_hide_sky asm("dk_octree_force_hide_sky");
 extern u8 dk_octree_skip_all asm("dk_octree_skip_all");
 void dk__OctDrawFile__calcViewFrustumMatrix(u8*) asm("dk__OctDrawFile__calcViewFrustumMatrix");
 void dk__OctDrawFile__clearDrawListFlags(u8*) asm("dk__OctDrawFile__clearDrawListFlags");
@@ -1188,7 +1188,7 @@ void func_00144250(void) {
     dk__OctDrawFile__setDrawMapModel(dk_octree_draw_file, *(u32*)dk_octree_model);
     dk__OctDrawFile__drawTree(dk_octree_draw_file, 0, &n);
     list[n] = -1;
-    if (D_0034881d == 0) {
+    if (dk_octree_force_hide_sky == 0) {
         u8* o = dk_octree_model;
         u8* c = kn__getCamera(1);
         u8* s = kn__getProjection(1);

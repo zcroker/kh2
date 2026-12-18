@@ -814,14 +814,14 @@ void ryj__EFFECT__boot_init_nop(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001dcd58 from src/anon/tiny.cpp
 namespace n001dcd58 {
-extern u32 D_00352af0 asm("D_00352af0");
+extern u32 ryj_effect_tex_common_loaded asm("ryj_effect_tex_common_loaded");
 void ryj__EFFECT__TexCommonLoaded(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28ryj__EFFECT__TexCommonLoadedjjjj");
 void ryj__EFFECT__TexCommonLoaded(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_00352af0 = (u8)v;
+    *(u8*)&ryj_effect_tex_common_loaded = (u8)v;
 }
 }  // namespace n001dcd58
 
@@ -887,7 +887,7 @@ void ryj__EFFECT__Monochrome(s32) asm("ryj__EFFECT__Monochrome");
 extern VObj* ryj_effect_allocator asm("ryj_effect_allocator");
 extern u32 D_01d5bb04 asm("D_01d5bb04");
 extern u32 D_01d5bb08 asm("D_01d5bb08");
-extern u8 D_00352af0 asm("D_00352af0");
+extern u8 ryj_effect_tex_common_loaded asm("ryj_effect_tex_common_loaded");
 // Frees all effects, their two buffers and turns monochrome effect mode off.
 void ryj__EFFECT__release_all(void) asm("ryj__EFFECT__release_all");
 void ryj__EFFECT__release_all(void) {
@@ -901,7 +901,7 @@ void ryj__EFFECT__release_all(void) {
         D_01d5bb08 = 0;
     }
     ryj__EFFECT__Monochrome(0);
-    D_00352af0 = 0;
+    ryj_effect_tex_common_loaded = 0;
 }
 }  // namespace n001dced0
 

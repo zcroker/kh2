@@ -433,16 +433,16 @@ namespace n0029a368 {
 
 // ---- 0029a368
 extern bool jm_collection_file_requested asm("jm_collection_file_requested");
-extern bool D_0035f5a9 asm("D_0035f5a9");
+extern bool jm_collection_gra_created asm("jm_collection_gra_created");
 void func_0029a2a0() asm("func_0029a2a0");
 void Tz__JmCollection__CreateGra(u32) asm("Tz__JmCollection__CreateGra");
 // Journal collection page load step: allocates the file if needed, then creates the pictures once it has loaded.
 /*TARGET 0029a368*/
 void Tz__JmCollection__UpdateLoad() asm("Tz__JmCollection__UpdateLoad");
 void Tz__JmCollection__UpdateLoad() {
-    if (jm_collection_file_requested && D_0035f5a9) return;
+    if (jm_collection_file_requested && jm_collection_gra_created) return;
     if (!jm_collection_file_requested) func_0029a2a0();
-    if (jm_collection_file_requested && !D_0035f5a9) Tz__JmCollection__CreateGra(1);
+    if (jm_collection_file_requested && !jm_collection_gra_created) Tz__JmCollection__CreateGra(1);
 }
 }  // namespace n0029a368
 
@@ -466,7 +466,7 @@ void func_00139620(Spr3e0*) asm("func_00139620");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
 extern u8 jm_collection_file_requested asm("jm_collection_file_requested");
-extern u8 D_0035f5a9 asm("D_0035f5a9");
+extern u8 jm_collection_gra_created asm("jm_collection_gra_created");
 extern u8* tz_menu_priority asm("tz_menu_priority");
 extern u32 jm_collection_layfile asm("jm_collection_layfile");
 extern u32 D_003748f0 asm("D_003748f0");
@@ -486,7 +486,7 @@ void Tz__JmCollection__CreateGra(u8 flag) asm("Tz__JmCollection__CreateGra");
 // set twice, it is allocated across both blocks and takes t6 (t7 is busy at the second store).
 void Tz__JmCollection__CreateGra(u8 flag) {
     Big3e0* b = func_002766d0();
-    if (jm_collection_file_requested && !D_0035f5a9) {
+    if (jm_collection_file_requested && !jm_collection_gra_created) {
     s32 i;
     u8* base = tz_menu_priority + 4;
     s32 x = func_0023aa18((u8*)b + 24);
@@ -523,7 +523,7 @@ void Tz__JmCollection__CreateGra(u8 flag) {
             func_0028dcc0(s, (u8*)b + 816);
         }
     }
-    D_0035f5a9 = 1;
+    jm_collection_gra_created = 1;
     }
 }
 }  // namespace n0029a3e0
@@ -626,11 +626,11 @@ void menubase_construct_work(s32, u32) asm("menubase_construct_work");
 typedef s32 (*VFn)(u32, s32, s32);
 extern s32 jm_dic_work asm("jm_dic_work");
 extern s32 jm_dic_chara_info asm("jm_dic_chara_info");
-extern s8 D_0035f5b4 asm("D_0035f5b4");
-extern s16 D_0035f5b6 asm("D_0035f5b6");
+extern s8 jm_dic_setup_flag asm("jm_dic_setup_flag");
+extern s16 jm_dic_chara_obj_id asm("jm_dic_chara_obj_id");
 extern s32 D_0035f5b8 asm("D_0035f5b8");
 extern s32 D_0035f5bc asm("D_0035f5bc");
-extern s32 D_0035f5c0 asm("D_0035f5c0");
+extern s32 glow_menu_task asm("glow_menu_task");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
 struct Obj2dHeapV { u8 p0[20]; u32 f_14; };
 /*TARGET 0029a820*/
@@ -651,7 +651,7 @@ void Tz__JmDic__CreateWork(void) {
     s32 q = ((VFn)**(u32**)obj)(obj, 0x14f0, 0);
     menubase_construct_work(q, 1);
     s32 m = -1;
-    D_0035f5b4 = 0; D_0035f5bc = q; D_0035f5b6 = m; D_0035f5c4 = m; D_0035f5b8 = 0; D_0035f5c0 = 0;
+    jm_dic_setup_flag = 0; D_0035f5bc = q; jm_dic_chara_obj_id = m; D_0035f5c4 = m; D_0035f5b8 = 0; glow_menu_task = 0;
 }
 }  // namespace n0029a820
 
@@ -663,8 +663,8 @@ typedef void (*KVF269)(u8*);
 
 extern u8* jm_dic_work asm("jm_dic_work");
 extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
-extern u8 D_0035f5b4 asm("D_0035f5b4");
-extern s16 D_0035f5b6 asm("D_0035f5b6");
+extern u8 jm_dic_setup_flag asm("jm_dic_setup_flag");
+extern s16 jm_dic_chara_obj_id asm("jm_dic_chara_obj_id");
 extern u32 D_0035f5b8 asm("D_0035f5b8");
 extern u8* D_0035f5bc asm("D_0035f5bc");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
@@ -720,8 +720,8 @@ void Tz__JmDic__Exit(void) {
         KVCALL269(D_0035f5bc, 16);
         D_0035f5bc = 0;
     }
-    D_0035f5b4 = 0;
-    D_0035f5b6 = -1;
+    jm_dic_setup_flag = 0;
+    jm_dic_chara_obj_id = -1;
     D_0035f5b8 = 0;
     D_0035f5c4 = -1;
 }
@@ -842,7 +842,7 @@ void jm_dic_chara_any_registered(void) {
 
 // 0029ae30 (was src/anon/tiny.cpp)
 namespace n0029ae30 {
-extern u32 D_0035f5b4 asm("D_0035f5b4");
+extern u32 jm_dic_setup_flag asm("jm_dic_setup_flag");
 /*TARGET 0029ae30*/
 // 0x00293bb0: definition moved into src/anon/unit_00292e60.cpp
 
@@ -854,7 +854,7 @@ void jmdic_set_setup_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_0035f5b4 = (u8)v;
+    *(u8*)&jm_dic_setup_flag = (u8)v;
 }
 }  // namespace n0029ae30
 

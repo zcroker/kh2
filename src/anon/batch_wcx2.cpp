@@ -2878,14 +2878,14 @@ void pppKeLnsClmT(u8* a0, u8* a1, u8* a2);  // 0x001fb720: definition moved into
 
 // ---- 00294f00
 extern bool jm_world_sel_file_requested;
-extern bool D_0035f581;
+extern bool jm_world_sel_gra_created;
 void Tz__JmWorldSel__FileAlloc();
 void Tz__JmWorldSel__CreateGra(u32);
 void Tz__JmWorldSel__UpdateLoad();  // 0x00294f00: definition moved into src/anon/unit_00292e60.cpp
 
 // ---- 0029a368
 extern bool jm_collection_file_requested;
-extern bool D_0035f5a9;
+extern bool jm_collection_gra_created;
 void func_0029a2a0();
 void Tz__JmCollection__CreateGra(u32);
 void Tz__JmCollection__UpdateLoad();  // 0x0029a368: definition moved into src/anon/unit_00299920.cpp
@@ -6815,7 +6815,7 @@ struct E2c10e0 { EVt2c10e0* vt; u8 pad[404]; };
 struct X2c10e0 { u32 vt; u8 pad[20]; u8 y[16]; };
 struct Z2c10e0 { u32 vt; u8 pad[20]; u8 m24[24]; u8 m48[112]; u32 f160; };
 struct O2c10e0 { u32 vt; u8 pad[24]; Z2c10e0 z; X2c10e0 y; u8 p2[368]; E2c10e0 b[3]; X2c10e0 x; u8 p3[368]; E2c10e0 a[2]; u8 p4[188 - 188]; };
-extern struct O2c10e0* D_00361a90;
+extern struct O2c10e0* dk_wm_total_info_instance;
 void func_00170950(u32);
 void YI__LAYOUT__dtor(u8*);
 void YI__IMAGE_FREEZE__dtor(u8*);

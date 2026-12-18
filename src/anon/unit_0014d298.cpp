@@ -90,7 +90,7 @@ struct WORKER : THREAD {
 };
 
 extern "C" {
-SEMA D_00349e28;
+SEMA worker_sema;
 WORKER worker_pool[2];
 
 // Worker thread loop: runs the slot's callback, then waits on its semaphore, forever.
@@ -111,7 +111,7 @@ void worker_clear_slot(s32 i) {
 void worker_system_init(void) {
     struct NoTail { ~NoTail() {} } nt;
     ChangeThreadPriority(GetThreadId(), 30);
-    D_00349e28.create();
+    worker_sema.create();
     worker_clear_slot(0);
     worker_clear_slot(1);
 }
@@ -147,12 +147,12 @@ void worker_wait_all(void) {
 // Wakes both worker threads.
 void worker_signal_all(void) {
     s32 i;
-    D_00349e28.wait();
+    worker_sema.wait();
     for (i = 0; i < 2; i++) worker_pool[i].sema.signal();
 }
 
 void worker_isignal_main(void) {
-    D_00349e28.isignal();
+    worker_sema.isignal();
 }
 
 }

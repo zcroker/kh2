@@ -34,7 +34,7 @@ void kn__Camera__getPosition(void*, void*);  // vec_copy_at80_if_diff
 void dk__OctCollFile__selectOcclusionFrustum(void*, void*, void*, void*, void*);
 extern u8* dk_octree_draw_file;
 extern u32 dk_octree_owa_file;
-extern u8 D_0034881f;
+extern u8 dk_octree_wall_clip;
 
 /* wrap a signed index into [0, n) and fetch that slot */
 // 00135d00: moved to src/naka/libkn/obj_observer.cpp

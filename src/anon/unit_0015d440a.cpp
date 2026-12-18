@@ -11,7 +11,7 @@
 
 // 0015d440 (was src/anon/batch_w233.cpp)
 namespace n0015d440 {
-extern u8 D_0034af40[] asm("D_0034af40");
+extern u8 dk_keyhole_jump_effect_image[] asm("dk_keyhole_jump_effect_image");
 struct G { u8 p0[276]; u32 f114; u8 p1[48]; u32 f148; u32 f14c; };
 extern G dk_keyhole_jump_effect_seq asm("dk_keyhole_jump_effect_seq");
 void to_236830(void*) asm("to_236830");
@@ -28,7 +28,7 @@ void YI__SEQUENCE__Draw(void*) asm("YI__SEQUENCE__Draw");
 /*TARGET 0015d440*/
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() asm("dk__KeyHoleJumpEffect__jumpEffectOut_task");
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() {
-    to_236830(D_0034af40);  // to_236830
+    to_236830(dk_keyhole_jump_effect_image);  // to_236830
     if (!(u8)func_00239d30(&dk_keyhole_jump_effect_seq, dk_keyhole_jump_effect_seq.f114)) {
         if (!func_00239d10(&dk_keyhole_jump_effect_seq)) {
             func_0014aa58(func_0014aba8(), 1, 0);

@@ -87,8 +87,8 @@ U224780_SIZE(IdxEntry, 0x28);
 // Musical / event globals (0x35dac0-0x35de2c). Named by address so each access keeps its own
 // lui/lo pair, as the original code did (a struct base would be shared in a register).
 extern u32 sa_stage asm("sa_musical_stage");  // musical stage
-extern s32 sa_max_combo asm("D_0035dac8");
-extern s32 sa_combo asm("D_0035dacc");
+extern s32 sa_max_combo asm("sa_musical_max_combo");
+extern s32 sa_combo asm("sa_musical_combo");
 extern s32 sa_success_rest asm("sa_musical_success_rest");  // decremented by sa__MUSICAL__setSuccess
 extern u32 sa_success_frame asm("sa_musical_success_frame");  // frame of the last success
 extern u32 sa_combo_pending asm("musical_combo_pending_arg");

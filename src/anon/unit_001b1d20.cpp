@@ -126,14 +126,14 @@ void func_001b1e00(u8* o) {
 // 001b1e58 (from src/anon/tiny.cpp)
 namespace n001b1e58 {
 extern u32 ys_itempic_sequence_data asm("ys_itempic_sequence_data");
-extern u32 D_01d48c44 asm("D_01d48c44");
+extern u32 ys_itempic_read_thread asm("ys_itempic_read_thread");
 void YS__ITEMPIC__Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ITEMPIC__Init");
 void YS__ITEMPIC__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     ys_itempic_sequence_data = a0;
-    D_01d48c44 = 0;
+    ys_itempic_read_thread = 0;
 }
 }  // namespace n001b1e58
 
@@ -152,14 +152,14 @@ struct Tk { u32 f0; s32 id; };
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 extern s32 ys_itempic_loaded_item asm("ys_itempic_loaded_item");
 extern u32 D_0032b91c asm("D_0032b91c");
-extern u32 D_01d48c44 asm("D_01d48c44");
+extern u32 ys_itempic_read_thread asm("ys_itempic_read_thread");
 void YS__ITEMPIC__ReadImageThread(void) asm("YS__ITEMPIC__ReadImageThread");
 // Starts a task to load the item picture, unless it is none or already loaded.
 void YS__ITEMPIC__ReadImage(s32 id) asm("YS__ITEMPIC__ReadImage");
 void YS__ITEMPIC__ReadImage(s32 id) {
     if (id == -1 || id == ys_itempic_loaded_item) return;
     Tk* t = func_00102818_t(D_0032b91c, 0, 0x55730, (void*)YS__ITEMPIC__ReadImageThread, 4096);
-    D_01d48c44 = (u32)t;
+    ys_itempic_read_thread = (u32)t;
     t->id = id;
 }
 }  // namespace n001b1e80
@@ -171,7 +171,7 @@ extern u32 ys_itempic_loaded_item asm("ys_itempic_loaded_item");
 extern char str_itempic_imd_fmt[] asm("str_itempic_imd_fmt");
 extern u8 ys_itempic_image_buf[] asm("ys_itempic_image_buf");
 extern u32 ys_itempic_use_count asm("ys_itempic_use_count");
-extern u32 D_01d48c44 asm("D_01d48c44");
+extern u32 ys_itempic_read_thread asm("ys_itempic_read_thread");
 void func_00102448(void*, s32) asm("func_00102448");
 void sprintf(char*, const char*, ...) asm("sprintf");
 void func_001688c8(char*) asm("func_001688c8");
@@ -193,7 +193,7 @@ void YS__ITEMPIC__ReadImageThread(u8* o) {
     ys_itempic_loaded_item = v;
     ys_itempic_image_state = 0;
     ys_itempic_use_count = 0;
-    D_01d48c44 = 0;
+    ys_itempic_read_thread = 0;
 }
 s32 func_001688b8(void) asm("func_001688b8");
 }  // namespace n001b1ee8

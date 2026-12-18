@@ -36,11 +36,11 @@
 namespace n0013a8b8 {
 u32 color_tree_to_gray(...) asm("color_tree_to_gray");
 extern u8 dk_monochrome_mode asm("dk_monochrome_mode");
-extern u8 D_00347ffc asm("D_00347ffc");
+extern u8 dk_monochrome_initialized asm("dk_monochrome_initialized");
 // Turns the screen colors gray when monochrome mode is on.
 void dk_monochrome_apply(void) asm("dk_monochrome_apply");
 void dk_monochrome_apply(void) {
-    if (D_00347ffc == (u8)0u) return;
+    if (dk_monochrome_initialized == (u8)0u) return;
     if (*(u32*)&dk_monochrome_mode != 1u) return;
     color_tree_to_gray();
 }
@@ -63,7 +63,7 @@ void dk__Monochrome__init(void) {
     }
 
     ryj__EFFECT__Monochrome(a0);
-    D_00347ffc = 1;
+    dk_monochrome_initialized = 1;
 }
 } // n0013a8f8
 
@@ -74,14 +74,14 @@ void func_0013a690_x(void) asm("_ZN2dk8Field2DD16ensureMonochromeEv");
 void dk__Monochrome__setEffectCommonRead(s32) asm("dk__Monochrome__setEffectCommonRead");
 void destroyAll(void) asm("_ZN2YS10CACHE_BUFF10DestroyAllEv");
 extern s32 dk_monochrome_mode asm("dk_monochrome_mode");
-extern u8 D_00347ffc asm("D_00347ffc");
+extern u8 dk_monochrome_initialized asm("dk_monochrome_initialized");
 static inline s32 conv2(s32 v) { if (v == 0xffff) v = -1; return v; }
 // Leaves monochrome mode if the new area is not monochrome.
 void dk__Monochrome__exit(u8* p) asm("dk__Monochrome__exit");
 void dk__Monochrome__exit(u8* p) {
     bool ok = YS__AREAINFO__IsMonochrome(conv2(p[1]), conv2(p[0]));
     if (dk_monochrome_mode == 1 && !ok) { func_0013a690_x(); dk__Monochrome__setEffectCommonRead(1); destroyAll(); }
-    D_00347ffc = 0;
+    dk_monochrome_initialized = 0;
 }
 } // n0013a958
 
@@ -93,26 +93,26 @@ bool Monochrome::isMonochrome() { return dk_monochrome_mode == 1; }
 
 // 0013a9e8 (from src/anon/tiny.cpp)
 namespace n0013a9e8 {
-extern u32 D_00347ffd asm("D_00347ffd");
+extern u32 dk_monochrome_effect_common_read asm("dk_monochrome_effect_common_read");
 void dk__Monochrome__setEffectCommonRead(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__Monochrome__setEffectCommonRead");
 void dk__Monochrome__setEffectCommonRead(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = a0 & 0xffu;
-    *(u8*)&D_00347ffd = (u8)v;
+    *(u8*)&dk_monochrome_effect_common_read = (u8)v;
 }
 } // n0013a9e8
 
 // 0013a9f8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013a9f8 {
 u32 func_0013a9d0(...) asm("func_0013a9d0");
-extern u8 D_00347ffd asm("D_00347ffd");
+extern u8 dk_monochrome_effect_common_read asm("dk_monochrome_effect_common_read");
 // Returns whether there is a monochrome request (clearing it) or monochrome is on.
 u32 monochrome_take_request_or_is_on(void) asm("monochrome_take_request_or_is_on");
 u32 monochrome_take_request_or_is_on(void) {
-    if (D_00347ffd == (u8)1u) {
-        D_00347ffd = (u8)0u;
+    if (dk_monochrome_effect_common_read == (u8)1u) {
+        dk_monochrome_effect_common_read = (u8)0u;
         return 1u;
     }
     return (u32)(func_0013a9d0() != 0u);

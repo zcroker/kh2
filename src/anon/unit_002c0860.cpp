@@ -30,7 +30,7 @@ extern u8 dk_wm_total_info_vtable[] asm("dk_wm_total_info_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern Menu* D_00361a90 asm("D_00361a90");
+extern Menu* dk_wm_total_info_instance asm("dk_wm_total_info_instance");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
@@ -88,7 +88,7 @@ void func_002c0860(Menu* self) {
     INIT(self->mid);
     mid = &self->mid;
     InitArray(self->tail, 1);
-    D_00361a90 = self;
+    dk_wm_total_info_instance = self;
     x = 0;
     func_0023f800(&lf);
     self->cache = func_001708f8(worldmap__Manager__get2ldFile(), -1);
@@ -155,7 +155,7 @@ void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) {
     INIT(self->mid);
     mid = &self->mid;
     InitArray(self->tail, 1);
-    D_00361a90 = self;
+    dk_wm_total_info_instance = self;
     x = 0;
     func_0023f800(&lf);
     self->cache = func_001708f8(worldmap__Manager__get2ldFile(), -1);

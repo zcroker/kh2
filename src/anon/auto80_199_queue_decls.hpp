@@ -362,7 +362,7 @@ extern u8 area_current;
 
 extern u32 dk_monochrome_mode;
 
-extern u8 D_00347ffc;
+extern u8 dk_monochrome_initialized;
 
 void dk_command_draw_set_player_cmd(u32 a0, u32 a1);
 
@@ -2772,7 +2772,7 @@ extern u32 D_0035eea8;
 
 extern u32 alca_layout;
 
-extern u32 D_0035ee88;
+extern u32 cana_2ld_file_name;
 
 void Tz__ALCA__PauseThread(void);
 
@@ -3378,7 +3378,7 @@ u32 func_002892f8(...);
 
 u32 select_clear_items(...);
 
-extern u32 D_0035f0fc;
+extern u32 cm_party_member;
 
 u32 func_00293bc0();
 
@@ -3682,7 +3682,7 @@ void sound_stream_init(u32);
 
 void sound_stream_start(u32, s32, u32, u32);
 
-extern u32 D_0035f2bc;
+extern u32 ending_2ld_file_name;
 
 extern u32 D_0035f2c4;
 
@@ -4085,7 +4085,7 @@ extern u32 chg_weapon_org_table;
 
 u32 TASK_MANAGER__hasTask(u32, u32);
 
-extern u8 D_0035f4f9;
+extern u8 chg_member_load_exec;
 
 extern u8 D_00293848;
 
@@ -4168,7 +4168,7 @@ u32 MENU__CreateTask(u32 a0, u32 a1, void* a2);
 
 void Panel_createSecondActive(void);
 
-extern u32 D_0035f5c0;
+extern u32 glow_menu_task;
 
 extern u32 dk_glow_panel_allocator;
 

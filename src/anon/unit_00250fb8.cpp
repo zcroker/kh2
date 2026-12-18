@@ -1108,7 +1108,7 @@ namespace n00252890 {
 void func_00252890(u32 a0) asm("_Z13func_00252890j");
 void func_00252890(u32 a0) {
     u32 s0 = a0;
-    func_002430d8(D_0035ee88);
+    func_002430d8(cana_2ld_file_name);
     func_00102448(s0, 1);
     Tz__ALCA__PauseThread();
     while (1) {

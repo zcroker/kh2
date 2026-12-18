@@ -777,12 +777,12 @@ void SOUND__readBgmThread(Ctx2bd310* c)
 namespace n002bd538 {
 u32 ssl_get_iop_buffer(void) asm("ssl_get_iop_buffer");
 extern u32 sound_iop_buffer asm("sound_iop_buffer");
-extern u32 D_003617e4 asm("D_003617e4");
+extern u32 menu_sound_pause_depth asm("menu_sound_pause_depth");
 extern u8 D_003617e8 asm("D_003617e8");
 // Sets up the IOP sound buffer address and marks it ready.
 void sound_iop_buffer_init(void) asm("sound_iop_buffer_init");
 void sound_iop_buffer_init(void) {
-    D_003617e4 = 0;
+    menu_sound_pause_depth = 0;
     sound_iop_buffer = ssl_get_iop_buffer();
     D_003617e8 = 1;
 }
@@ -867,7 +867,7 @@ u32 func_002bd668(void) {
 
 // ---- 002bd680 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd680 {
-extern u32 D_003617e4 asm("D_003617e4");
+extern u32 menu_sound_pause_depth asm("menu_sound_pause_depth");
 extern u8  D_003617e8 asm("D_003617e8");
 void ssl_rpc_set_pause(...) asm("ssl_rpc_set_pause");
 // Menu sound pause: pauses the sound system on the first request and counts nested
@@ -875,12 +875,12 @@ void ssl_rpc_set_pause(...) asm("ssl_rpc_set_pause");
 void Tz__MenuSound__SetPauseImpl() asm("_Z27Tz__MenuSound__SetPauseImplv");
 void Tz__MenuSound__SetPauseImpl() {
     if (D_003617e8 != 1) {
-        u32 t = D_003617e4;
+        u32 t = menu_sound_pause_depth;
         if (t == 0) {
             ssl_rpc_set_pause(1);
-            t = D_003617e4;
+            t = menu_sound_pause_depth;
         }
-        D_003617e4 = t + 1;
+        menu_sound_pause_depth = t + 1;
     }
 }
 }  // namespace n002bd680
@@ -888,20 +888,20 @@ void Tz__MenuSound__SetPauseImpl() {
 // ---- 002bd6d0 from src/anon/batch_w33.cpp
 namespace n002bd6d0 {
 extern u8 D_003617e8 asm("D_003617e8");
-extern s32 D_003617e4 asm("D_003617e4");
+extern s32 menu_sound_pause_depth asm("menu_sound_pause_depth");
 void ssl_rpc_set_pause(s32) asm("ssl_rpc_set_pause");
 void ResetPauseImpl_002bd6d0(void) asm("_ZN2Tz9MenuSound14ResetPauseImplEv");
 void ResetPauseImpl_002bd6d0(void) {
-    if (D_003617e8 != 1 && D_003617e4 > 0 && --D_003617e4 == 0) ssl_rpc_set_pause(0);
+    if (D_003617e8 != 1 && menu_sound_pause_depth > 0 && --menu_sound_pause_depth == 0) ssl_rpc_set_pause(0);
 }
 }  // namespace n002bd6d0
 
 // ---- 002bd720 gap
 namespace n002bd720 {
-extern u32 D_003617e4 asm("D_003617e4");
+extern u32 menu_sound_pause_depth asm("menu_sound_pause_depth");
 u32 func_002bd720(void) asm("func_002bd720");
 u32 func_002bd720(void) {
-    return D_003617e4 != 0;
+    return menu_sound_pause_depth != 0;
 }
 }  // namespace n002bd720
 
@@ -909,27 +909,27 @@ u32 func_002bd720(void) {
 namespace n002bd730 {
 void voice_stream_setup(void*, void*, s32, void*, void*) asm("voice_stream_setup");
 extern s32 D_003617f0 asm("D_003617f0");
-extern void* D_003617ec asm("D_003617ec");
+extern void* sound_stream_voice asm("sound_stream_voice");
 void sound_stream_start(s32 a, void* b, void* c, void* d) asm("sound_stream_start");
 void sound_stream_start(s32 a, void* b, void* c, void* d) {
     D_003617f0 = a;
-    voice_stream_setup(D_003617ec, b, 64, c, d);
+    voice_stream_setup(sound_stream_voice, b, 64, c, d);
 }
 }  // namespace n002bd730
 
 // ---- 002bd760 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n002bd760 {
 u32 voice_stream_fade(u32, u32, u32, u32) asm("_Z17voice_stream_fadejjjj");
-extern u8 D_003617ec asm("D_003617ec");
+extern u8 sound_stream_voice asm("sound_stream_voice");
 u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17sound_stream_fadejjjj");
 u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return voice_stream_fade(((u32)(*(u32*)((u32)((u32)&D_003617ec)))), 0x00000000u, a0, a3);
+    return voice_stream_fade(((u32)(*(u32*)((u32)((u32)&sound_stream_voice)))), 0x00000000u, a0, a3);
 }
 }  // namespace n002bd760
 
 // ---- 002bd788 from src/anon/batch_w57.cpp
 namespace n002bd788 {
-extern u32 D_003617ec asm("D_003617ec"); extern u32 D_003617f4 asm("D_003617f4");
+extern u32 sound_stream_voice asm("sound_stream_voice"); extern u32 D_003617f4 asm("D_003617f4");
 extern u8 D_003617f8 asm("D_003617f8");
 extern u32 D_0032b91c asm("D_0032b91c");
 void voice_stream_reset(void) asm("voice_stream_reset");
@@ -939,7 +939,7 @@ void sound_stream_task(void) asm("sound_stream_task");
 void sound_stream_init(u32 a) asm("sound_stream_init");
 void sound_stream_init(u32 a) {
     D_003617f8 = 0;
-    D_003617ec = a;
+    sound_stream_voice = a;
     voice_stream_reset();
     D_003617f4 = func_00102788(D_0032b91c, 0, 0x5cc60, (u32)sound_stream_task);
 }
@@ -948,7 +948,7 @@ void sound_stream_init(u32 a) {
 // ---- 002bd7d8 from src/anon/batch_w39.cpp
 namespace n002bd7d8 {
 extern u32 D_0032b91c asm("D_0032b91c");
-extern u32 D_003617ec asm("D_003617ec");
+extern u32 sound_stream_voice asm("sound_stream_voice");
 extern u32 D_003617f0 asm("D_003617f0");
 extern u32 D_003617f4 asm("D_003617f4");
 extern u8 D_003617f8 asm("D_003617f8");
@@ -957,8 +957,8 @@ void to_1025f8(u32, u32) asm("to_1025f8");
 // Stops the voice stream and frees the sound buffers it used.
 void global_cleanup(void) asm("global_cleanup");
 void global_cleanup(void) {
-    voice_stream_stop(D_003617ec);
-    D_003617ec = 0;
+    voice_stream_stop(sound_stream_voice);
+    sound_stream_voice = 0;
     D_003617f0 = 0;
     to_1025f8(D_0032b91c, D_003617f4);
     D_003617f4 = 0;
@@ -968,13 +968,13 @@ void global_cleanup(void) {
 
 // ---- 002bd838 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd838 {
-extern u32 D_003617ec asm("D_003617ec");
+extern u32 sound_stream_voice asm("sound_stream_voice");
 extern u8  D_003617f8 asm("D_003617f8");
 void voice_stream_update(...) asm("voice_stream_update");
 // Finishes a sound stream read: updates the voice stream and clears the reading flag.
 void sound_stream_read_done() asm("_Z22sound_stream_read_donev");
 void sound_stream_read_done() {
-    u32 t = D_003617ec;
+    u32 t = sound_stream_voice;
     if (t != 0) {
         voice_stream_update(t);
         D_003617f8 = 0;
@@ -986,7 +986,7 @@ void sound_stream_read_done() {
 namespace n002bd870 {
 struct VoiceStreamV { u8 p0[0x4802c]; u32 f_4802c; };
 s32 voice_stream_check_refill(u8*) asm("voice_stream_check_refill");
-extern u8* D_003617ec asm("D_003617ec");
+extern u8* sound_stream_voice asm("sound_stream_voice");
 extern u8* D_003617f0 asm("D_003617f0");
 extern u8 D_003617f8 asm("D_003617f8");
 void YS__FILE__ReadBack_2(u8*, u8*, u32, s32, void*, s32) asm("YS__FILE__ReadBack_2");
@@ -994,11 +994,11 @@ void sound_stream_read_done(void) asm("sound_stream_read_done");
 // Sound stream task: when the voice stream needs more data, reads the next block.
 void sound_stream_task(void) asm("sound_stream_task");
 void sound_stream_task(void) {
-    if (!voice_stream_check_refill(D_003617ec)) return;
+    if (!voice_stream_check_refill(sound_stream_voice)) return;
     if (D_003617f8) return;
     u8* p = D_003617f0;
     if (!p) return;
-    YS__FILE__ReadBack_2(p, D_003617ec, ((VoiceStreamV*)D_003617ec)->f_4802c, 16, (void*)sound_stream_read_done, 0);
+    YS__FILE__ReadBack_2(p, sound_stream_voice, ((VoiceStreamV*)sound_stream_voice)->f_4802c, 16, (void*)sound_stream_read_done, 0);
     D_003617f8 = 1;
 }
 }  // namespace n002bd870

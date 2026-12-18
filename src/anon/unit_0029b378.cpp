@@ -26,7 +26,7 @@ extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32* jm_dic_work asm("jm_dic_work");
-extern u8 D_0035f5b4 asm("D_0035f5b4");
+extern u8 jm_dic_setup_flag asm("jm_dic_setup_flag");
 void setOffsetPos(void*, s32, s32) asm("func_00138c68");
 void reset_alpha(void*) asm("func_001395f8");
 void obj_xyoff(void*) asm("func_00139620");
@@ -120,7 +120,7 @@ void Tz__JmDic__SetupWorldSel(void) {
         }
     }
     s32 top;
-    if (D_0035f5b4 != 0) {
+    if (jm_dic_setup_flag != 0) {
         s32 v = cnt - 10;
         if (sel < v) {
             top = sel;
@@ -129,7 +129,7 @@ void Tz__JmDic__SetupWorldSel(void) {
             top = v < 0 ? 0 : v;
             n = sel - top;
         }
-        D_0035f5b4 = 0;
+        jm_dic_setup_flag = 0;
     } else {
         s32 m = mb_mode();
         n = jm_curpos(m);

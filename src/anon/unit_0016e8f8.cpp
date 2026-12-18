@@ -617,17 +617,17 @@ s32 objentry_find_friend_priority(s32 a) {
 // 0016f970 (from src/anon/batch_w39.cpp)
 namespace n0016f970 {
 extern u32 ys_cache_buff_heap asm("ys_cache_buff_heap");
-extern u32 D_01c5f460[] asm("D_01c5f460");
+extern u32 ys_cache_buff_block_sizes[] asm("ys_cache_buff_block_sizes");
 u32 func_00106178(void*, int) asm("func_00106178");
 extern u8 ys_cache_buff_heap_mem[] asm("ys_cache_buff_heap_mem");
 // File cache init: allocates its heap and sets the default block sizes.
 void YS__CACHE_BUFF__init_heap(void) asm("YS__CACHE_BUFF__init_heap");
 void YS__CACHE_BUFF__init_heap(void) {
     ys_cache_buff_heap = func_00106178(ys_cache_buff_heap_mem, 16384);
-    for (int i = 0; i < 7; i++) D_01c5f460[i] = 0;
-    D_01c5f460[1] = 0xe0000;
-    D_01c5f460[5] = 0x300000;
-    D_01c5f460[6] = 0xc0000;
+    for (int i = 0; i < 7; i++) ys_cache_buff_block_sizes[i] = 0;
+    ys_cache_buff_block_sizes[1] = 0xe0000;
+    ys_cache_buff_block_sizes[5] = 0x300000;
+    ys_cache_buff_block_sizes[6] = 0xc0000;
 }
 } // n0016f970
 
@@ -673,25 +673,25 @@ u32 func_0016fa88() { return 0x01762000; }
 
 // 0016fa98 (from src/anon/tiny.cpp)
 namespace n0016fa98 {
-extern u32 D_01c5f460[] asm("D_01c5f460");
+extern u32 ys_cache_buff_block_sizes[] asm("ys_cache_buff_block_sizes");
 void set_table_word(u32 a0, u32 a1, u32 a2, u32 a3) asm("set_table_word");
 void set_table_word(u32 a0, u32 a1, u32 a2, u32 a3) {                   
     (void)a2;
     (void)a3;
-    D_01c5f460[a0] = a1;
+    ys_cache_buff_block_sizes[a0] = a1;
 }
 } // n0016fa98
 
 // 0016fab0 (from src/anon/tiny_auto80.cpp)
 namespace n0016fab0 {
-extern u32 D_01c5f460[] asm("D_01c5f460");
+extern u32 ys_cache_buff_block_sizes[] asm("ys_cache_buff_block_sizes");
 // Sets the player block size and its address in the file cache.
 void YS__CACHE_BUFF__SetPlayerBlockSize(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__CACHE_BUFF__SetPlayerBlockSize");
 void YS__CACHE_BUFF__SetPlayerBlockSize(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    volatile u32* vb = D_01c5f460;
+    volatile u32* vb = ys_cache_buff_block_sizes;
     vb[3] = r5;
-    D_01c5f460[2] = r4;
+    ys_cache_buff_block_sizes[2] = r4;
     vb[4] = r5;
 }
 } // n0016fab0
@@ -1219,7 +1219,7 @@ namespace n00170670 {
 extern u32 ys_cache_buff_end asm("ys_cache_buff_end");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 extern u32 ys_cache_buff_flush_limit asm("ys_cache_buff_flush_limit");
-extern u32 D_01c5f460[] asm("D_01c5f460");
+extern u32 ys_cache_buff_block_sizes[] asm("ys_cache_buff_block_sizes");
 extern u8 D_004fa440[] asm("D_004fa440");
 void YS__CACHE_BUFF__clearLink(void) asm("YS__CACHE_BUFF__clearLink");
 s32 cache_priority_get_category(s32) asm("cache_priority_get_category");
@@ -1244,7 +1244,7 @@ void YS__CACHE_BUFF__FlushCompaction(void) {
       s32 k = cache_priority_get_category(t);
       if (a[k] == 0) {
         a[k] = a[0];
-        a[0] += D_01c5f460[k];
+        a[0] += ys_cache_buff_block_sizes[k];
       }
       p->addr = a[k];
       a[k] += p->size;

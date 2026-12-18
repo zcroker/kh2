@@ -42,9 +42,9 @@ extern u32 SR_0035f574 asm("jm_info_data_file");
 extern u8 SR_0035f4e2 asm("D_0035f4e2");
 extern u8 SR_0035f4f0 asm("chg_weapon_pause");
 extern u8 SR_0035f4f8 asm("chg_party_request_flag");
-extern u8 SR_0035f4f9 asm("D_0035f4f9");
-extern u8 SR_0035f4fa asm("D_0035f4fa");
-extern u8 SR_0035f581 asm("D_0035f581");
+extern u8 SR_0035f4f9 asm("chg_member_load_exec");
+extern u8 SR_0035f4fa asm("chg_member_init_info_set");
+extern u8 SR_0035f581 asm("jm_world_sel_gra_created");
 extern u8 SR_0035f591 asm("jm_report_panels_created");
 
 // 00292e60 (gap: load-done callback)
@@ -526,17 +526,17 @@ void YS__MEMBER__MEMBER(void*) asm("YS__MEMBER__MEMBER");
 W1590C4* func_001a8bd0(s32) asm("func_001a8bd0");
 extern W1590C4* chg_member_member asm("chg_member_member");
 extern u8 chg_party_request_flag asm("chg_party_request_flag");
-extern u8 D_0035f4f9 asm("D_0035f4f9");
-extern u8 D_0035f4fa asm("D_0035f4fa");
+extern u8 chg_member_load_exec asm("chg_member_load_exec");
+extern u8 chg_member_init_info_set asm("chg_member_init_info_set");
 // Party change menu setup: resets its flags and makes a copy of the current party member
 // list.
 /*TARGET 00293708*/
 void Tz__ChgMember__Init(void) asm("Tz__ChgMember__Init");
 void Tz__ChgMember__Init(void) {
     W1590C4* p;
-    D_0035f4fa = 1;
+    chg_member_init_info_set = 1;
     chg_party_request_flag = 0;
-    D_0035f4f9 = 0;
+    chg_member_load_exec = 0;
     p = (W1590C4*)func_001063c0(4, func_00103570());
     YS__MEMBER__MEMBER(p);
     chg_member_member = p;
@@ -565,8 +565,8 @@ void Tz__ChgMember__Exit() {
 // 002937c0 (was src/anon/batch_w60.cpp)
 namespace n002937c0 {
 extern u8 chg_party_request_flag asm("chg_party_request_flag");
-extern u8 D_0035f4f9 asm("D_0035f4f9");
-extern u8 D_0035f4fa asm("D_0035f4fa");
+extern u8 chg_member_load_exec asm("chg_member_load_exec");
+extern u8 chg_member_init_info_set asm("chg_member_init_info_set");
 s32 func_002938f0(void) asm("func_002938f0");
 void func_00170320(s32) asm("func_00170320");
 u8* func_00103eb0(void) asm("func_00103eb0");
@@ -580,13 +580,13 @@ void chgmember_start_load_thread(void) asm("chgmember_start_load_thread");
 
 void chgmember_start_load_thread(void) {
     if (func_002938f0()) {
-        D_0035f4f9 = 0;
+        chg_member_load_exec = 0;
 
     }
-    if (D_0035f4f9 == 0) {
-        D_0035f4f9 = 1;
+    if (chg_member_load_exec == 0) {
+        chg_member_load_exec = 1;
         chg_party_request_flag = 0;
-        D_0035f4fa = 0;
+        chg_member_init_info_set = 0;
         func_00170320(5100);
         TASK_MANAGER__create_thread(((Ta80Sys*)func_00103eb0())->task_mgr, 0, 0x222e0, func_00293848, 4096);
     }
@@ -617,17 +617,17 @@ void task(u32 a0) {
 
 // 002938e0 (was src/tozawa/chg_member.cpp)
 namespace Tz { // method 002938e0
-extern u8 D_0035f4f9 asm("D_0035f4f9");
+extern u8 chg_member_load_exec asm("chg_member_load_exec");
 /*TARGET 002938e0*/
 u32 ChgMember::isLoadExec() {
-    (void)D_0035f4f9;
+    (void)chg_member_load_exec;
     return (u32)(SR_0035f4f9);
 }
 }  // Tz
 
 // 002938f0 (was src/tozawa/chg_member.cpp)
 namespace Tz { // method 002938f0
-extern u8 D_0035f4f9 asm("D_0035f4f9");
+extern u8 chg_member_load_exec asm("chg_member_load_exec");
 u32 TASK_MANAGER__hasTask(...) asm("TASK_MANAGER__hasTask");
 // list_contains_id
 extern "C" u32 func_00103eb0(...) asm("func_00103eb0");
@@ -636,7 +636,7 @@ extern u8 D_00293848 asm("D_00293848");
 // Party change menu: returns true once its loading task and cache flush are done.
 /*TARGET 002938f0*/
 u32 ChgMember::isLoadFinish() {
-    if (D_0035f4f9 == 0) {
+    if (chg_member_load_exec == 0) {
         return 0;
     }
     if (TASK_MANAGER__hasTask(((Ta80Sys*)func_00103eb0())->task_mgr, (u32)&D_00293848) != 0) {  // list_contains_id
@@ -755,7 +755,7 @@ u32 Tz__ChgMember__isInitInfo(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00293bb0 (was src/anon/tiny.cpp)
 namespace n00293bb0 {
-extern u32 D_0035f4fa asm("D_0035f4fa");
+extern u32 chg_member_init_info_set asm("chg_member_init_info_set");
 /*TARGET 00293bb0*/
 // 0x0028b200: definition moved into src/anon/unit_00288b00.cpp
 
@@ -767,7 +767,7 @@ void Tz__ChgMember__SetInitInfo(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_0035f4fa = (u8)v;
+    *(u8*)&chg_member_init_info_set = (u8)v;
 }
 }  // namespace n00293bb0
 
@@ -1282,14 +1282,14 @@ s32 func_001063c0(s32, s32) asm("func_001063c0");
 void func_0023f800(s32) asm("func_0023f800");
 extern s32 jm_world_sel_layfile asm("jm_world_sel_layfile");
 extern u8 jm_world_sel_file_requested asm("jm_world_sel_file_requested");
-extern u8 D_0035f581 asm("D_0035f581");
+extern u8 jm_world_sel_gra_created asm("jm_world_sel_gra_created");
 /*TARGET 002944f8*/
 // 0x0027d450: definition moved into src/anon/unit_0027d2e8.cpp
 void Tz__JmWorldSel__Init(void) asm("Tz__JmWorldSel__Init");
 // 0x0027d450: definition moved into src/anon/unit_0027d2e8.cpp
 void Tz__JmWorldSel__Init(void) {
     jm_world_sel_file_requested = 0;
-    D_0035f581 = 0;
+    jm_world_sel_gra_created = 0;
     s32 r = func_001063c0(0x1C, func_00103570());
     func_0023f800(r);
     jm_world_sel_layfile = r;
@@ -1299,7 +1299,7 @@ void Tz__JmWorldSel__Init(void) {
 // 00294550 (was src/anon/batch_w26.cpp)
 namespace n00294550 {
 extern u8 jm_world_sel_file_requested asm("jm_world_sel_file_requested");
-extern u8 D_0035f581 asm("D_0035f581");
+extern u8 jm_world_sel_gra_created asm("jm_world_sel_gra_created");
 extern void* jm_world_sel_layfile asm("jm_world_sel_layfile");
 struct Obj { void (**vt)(Obj*); };
 /*TARGET 00294550*/
@@ -1310,7 +1310,7 @@ void Tz__JmWorldSel__Exit(void) asm("Tz__JmWorldSel__Exit");
 
 void Tz__JmWorldSel__Exit(void) {
     jm_world_sel_file_requested = 0;
-    D_0035f581 = 0;
+    jm_world_sel_gra_created = 0;
     Obj* o = (Obj*)jm_world_sel_layfile;
     if (o) {
         o->vt[1](o);
@@ -1695,23 +1695,23 @@ void Tz__JmWorldSel__LeaveAll(void) {
 namespace n00294f00 {
 // ---- 00294f00
 extern bool jm_world_sel_file_requested asm("jm_world_sel_file_requested");
-extern bool D_0035f581 asm("D_0035f581");
+extern bool jm_world_sel_gra_created asm("jm_world_sel_gra_created");
 void Tz__JmWorldSel__FileAlloc() asm("Tz__JmWorldSel__FileAlloc");
 void Tz__JmWorldSel__CreateGra(u32) asm("Tz__JmWorldSel__CreateGra");
 // Journal world select load step: allocates the file if needed, then creates the pictures once it has loaded.
 /*TARGET 00294f00*/
 void Tz__JmWorldSel__UpdateLoad() asm("Tz__JmWorldSel__UpdateLoad");
 void Tz__JmWorldSel__UpdateLoad() {
-    if (jm_world_sel_file_requested && D_0035f581) return;
+    if (jm_world_sel_file_requested && jm_world_sel_gra_created) return;
     if (!jm_world_sel_file_requested) Tz__JmWorldSel__FileAlloc();
-    if (jm_world_sel_file_requested && !D_0035f581) Tz__JmWorldSel__CreateGra(1);
+    if (jm_world_sel_file_requested && !jm_world_sel_gra_created) Tz__JmWorldSel__CreateGra(1);
 }
 }  // namespace n00294f00
 
 // 00294f78 (was src/anon/batch_w3875_nsamam.cpp)
 namespace n00294f78 {
 extern u8 jm_world_sel_file_requested asm("jm_world_sel_file_requested");
-extern u8 D_0035f581 asm("D_0035f581");
+extern u8 jm_world_sel_gra_created asm("jm_world_sel_gra_created");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jm_world_sel_layfile asm("jm_world_sel_layfile");
@@ -1735,7 +1735,7 @@ void Tz__JmWorldSel__CreateGra(u8 flag) asm("Tz__JmWorldSel__CreateGra");
 void Tz__JmWorldSel__CreateGra(u8 flag) {
     u8* w = func_002766d0();
     if (!jm_world_sel_file_requested) return;
-    if (D_0035f581) return;
+    if (jm_world_sel_gra_created) return;
     s32 v;
     s32 cnt = 0;
     u8* t = func_00294000(0);
@@ -1775,7 +1775,7 @@ void Tz__JmWorldSel__CreateGra(u8 flag) {
         e += 16;
     } while (--c);
     }
-    D_0035f581 = 1;
+    jm_world_sel_gra_created = 1;
 }
 }  // namespace n00294f78
 

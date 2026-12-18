@@ -1816,17 +1816,17 @@ struct W1825Sys { u8 pad[20]; W1825Heap* heap; };
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 #define SYS ((W1825Sys*)dk_obj2d_heap)
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
-extern u8* D_0035f288 asm("D_0035f288");
+extern u8* item_pic_draw_help_sprite asm("item_pic_draw_help_sprite");
 extern u8* cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern u8* item_pic_draw_image asm("item_pic_draw_image");
 extern s16 help_mess_current_id asm("help_mess_current_id");
 extern s8 D_0035f299 asm("D_0035f299");
 extern s32 D_0035f274 asm("D_0035f274");
-extern s32 D_0035f270 asm("D_0035f270");
-extern s32 D_0035f278 asm("D_0035f278");
-extern s32 D_0035f27c asm("D_0035f27c");
-extern s32 D_0035f284 asm("D_0035f284");
+extern s32 item_pic_draw_lay_id asm("item_pic_draw_lay_id");
+extern s32 item_pic_draw_lay_image asm("item_pic_draw_lay_image");
+extern s32 item_pic_draw_lay_seq asm("item_pic_draw_lay_seq");
+extern s32 item_pic_draw_lay asm("item_pic_draw_lay");
 void func_00239700(u8*) asm("func_00239700");
 u32 func_00103570() asm("func_00103570");
 u8* func_001063c0(s32, u32) asm("func_001063c0");
@@ -1846,15 +1846,15 @@ void Tz__ItemPicDraw__Init(void) asm("Tz__ItemPicDraw__Init");
 void Tz__ItemPicDraw__Init(void)
 {
     u8* a; u8* c;
-    D_0035f288 = w1825_mk();
-    cm_item_help_sprite = D_0035f288;
+    item_pic_draw_help_sprite = w1825_mk();
+    cm_item_help_sprite = item_pic_draw_help_sprite;
     item_pic_draw_sprite = w1825_mk();
     c = func_001063c0(416, func_00103570());
     func_002361a0(c);
     item_pic_draw_image = c;
-    help_mess_current_id = D_0035f27c = D_0035f278 = D_0035f270 = D_0035f274 = -1;
+    help_mess_current_id = item_pic_draw_lay_seq = item_pic_draw_lay_image = item_pic_draw_lay_id = D_0035f274 = -1;
     D_0035f299 = 1;
-    D_0035f284 = 0;
+    item_pic_draw_lay = 0;
     itempicdraw_reset_state();
 }
 }  // namespace n002815d8
@@ -1866,11 +1866,11 @@ typedef void (*VFn)(void*);
 extern s16 help_mess_current_id asm("help_mess_current_id");
 extern s32 D_0035f274 asm("D_0035f274");
 extern u8 D_0035f299 asm("D_0035f299");
-extern s32 D_0035f270 asm("D_0035f270");
-extern s32 D_0035f278 asm("D_0035f278");
-extern s32 D_0035f27c asm("D_0035f27c");
-extern s32 D_0035f284 asm("D_0035f284");
-extern void* D_0035f288 asm("D_0035f288");
+extern s32 item_pic_draw_lay_id asm("item_pic_draw_lay_id");
+extern s32 item_pic_draw_lay_image asm("item_pic_draw_lay_image");
+extern s32 item_pic_draw_lay_seq asm("item_pic_draw_lay_seq");
+extern s32 item_pic_draw_lay asm("item_pic_draw_lay");
+extern void* item_pic_draw_help_sprite asm("item_pic_draw_help_sprite");
 extern void* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern void* item_pic_draw_image asm("item_pic_draw_image");
 // Closes the item picture display: resets its ids and state, and releases its extra
@@ -1879,15 +1879,15 @@ extern void* item_pic_draw_image asm("item_pic_draw_image");
 void Tz__ItemPicDraw__Exit(void) asm("Tz__ItemPicDraw__Exit");
 void Tz__ItemPicDraw__Exit(void) {
     D_0035f274 = -1;
-    D_0035f270 = -1;
-    D_0035f278 = -1;
-    D_0035f27c = -1;
+    item_pic_draw_lay_id = -1;
+    item_pic_draw_lay_image = -1;
+    item_pic_draw_lay_seq = -1;
     help_mess_current_id = -1;
-    D_0035f284 = 0;
+    item_pic_draw_lay = 0;
     D_0035f299 = 1;
-    if (D_0035f288) {
-        (*(VFn*)((*(u8**)D_0035f288) + 16))(D_0035f288);
-        D_0035f288 = 0;
+    if (item_pic_draw_help_sprite) {
+        (*(VFn*)((*(u8**)item_pic_draw_help_sprite) + 16))(item_pic_draw_help_sprite);
+        item_pic_draw_help_sprite = 0;
     }
     if (item_pic_draw_sprite) {
         (*(VFn*)((*(u8**)item_pic_draw_sprite) + 16))(item_pic_draw_sprite);
@@ -1918,12 +1918,12 @@ void itempicdraw_reset_state(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 
 // 002817d8 (was src/anon/batch_w86.cpp)
 namespace n002817d8 {
-extern s32 D_0035f270 asm("D_0035f270");
+extern s32 item_pic_draw_lay_id asm("item_pic_draw_lay_id");
 extern s32 D_0035f274 asm("D_0035f274");
-extern s32 D_0035f278 asm("D_0035f278");
-extern s32 D_0035f27c asm("D_0035f27c");
-extern s32 D_0035f284 asm("D_0035f284");
-extern s32 D_0035f288 asm("D_0035f288");
+extern s32 item_pic_draw_lay_image asm("item_pic_draw_lay_image");
+extern s32 item_pic_draw_lay_seq asm("item_pic_draw_lay_seq");
+extern s32 item_pic_draw_lay asm("item_pic_draw_lay");
+extern s32 item_pic_draw_help_sprite asm("item_pic_draw_help_sprite");
 extern s32 cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8 D_0035f299 asm("D_0035f299");
 extern u16 D_0035f2a0[3] asm("D_0035f2a0");
@@ -1935,13 +1935,13 @@ extern u16 D_003741a8[] asm("D_003741a8");
 void Tz__ItemPicDraw__SetData(s32 a, s32 b, s32 c, s32 d, s32 e, u16* f, u16* g) asm("Tz__ItemPicDraw__SetData");
 void Tz__ItemPicDraw__SetData(s32 a, s32 b, s32 c, s32 d, s32 e, u16* f, u16* g)
 {
-    D_0035f270 = a;
-    D_0035f278 = b;
-    D_0035f27c = c;
-    D_0035f284 = d;
+    item_pic_draw_lay_id = a;
+    item_pic_draw_lay_image = b;
+    item_pic_draw_lay_seq = c;
+    item_pic_draw_lay = d;
     D_0035f274 = e;
     if (f) {
-        cm_item_help_sprite = D_0035f288;
+        cm_item_help_sprite = item_pic_draw_help_sprite;
         D_0035f299 = 1;
     } else {
         cm_item_help_sprite = 0;
@@ -1972,11 +1972,11 @@ void func_0031ac78(u8*, s32) asm("func_0031ac78");
 u64 fptodp(f32) asm("fptodp");
 u64 dpdiv(u64, u64)  asm("dpdiv")__attribute__((const));
 f32 __truncdfsf2(u64) asm("__truncdfsf2");
-extern s32 D_0035f270 asm("D_0035f270");
+extern s32 item_pic_draw_lay_id asm("item_pic_draw_lay_id");
 extern s32 D_0035f274 asm("D_0035f274");
-extern s32 D_0035f278 asm("D_0035f278");
-extern s32 D_0035f27c asm("D_0035f27c");
-extern s32 D_0035f284 asm("D_0035f284");
+extern s32 item_pic_draw_lay_image asm("item_pic_draw_lay_image");
+extern s32 item_pic_draw_lay_seq asm("item_pic_draw_lay_seq");
+extern s32 item_pic_draw_lay asm("item_pic_draw_lay");
 extern s32 cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern u8* item_pic_draw_image asm("item_pic_draw_image");
@@ -1994,12 +1994,12 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
         return;
     }
     if (D_0035f274 == 0 && dk_obj2d_is_registered(cm_item_help_sprite) == 0) {
-        func_0028d8c0(cm_item_help_sprite, D_0035f270, D_0035f278, D_0035f27c, D_0035f284, D_0035f2a0[0], D_0035f2a0[2], 0);
+        func_0028d8c0(cm_item_help_sprite, item_pic_draw_lay_id, item_pic_draw_lay_image, item_pic_draw_lay_seq, item_pic_draw_lay, D_0035f2a0[0], D_0035f2a0[2], 0);
     }
     s32 r = func_001b1e70();
     YI__IMAGE__Init(item_pic_draw_image, Tz__UnitLoad__GetAddr(arg0));
     item_pic_draw_image[0x190] = 1;
-    dk__Sprite__create(item_pic_draw_sprite, D_0035f270, r, item_pic_draw_image, D_0035f2a8[0], 0);
+    dk__Sprite__create(item_pic_draw_sprite, item_pic_draw_lay_id, r, item_pic_draw_image, D_0035f2a8[0], 0);
     if (D_0035f274 == 0) {
         n = func_0023aa98(cm_item_help_sprite + 0x18);
         u8* p = item_pic_draw_sprite;
@@ -2011,9 +2011,9 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
             if (((DkSprite*)p)->parent_seq != 0) dk_sprite_set_parent(p, 0);
         }
     } else {
-        n = func_0023aa98(YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0));
+        n = func_0023aa98(YI__LAYOUT__SearchSequence(func_0023f1b0(item_pic_draw_lay), D_0035f2a0[2], 0));
         o = item_pic_draw_sprite;
-        ((DkSprite*)o)->parent_seq = YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0);
+        ((DkSprite*)o)->parent_seq = YI__LAYOUT__SearchSequence(func_0023f1b0(item_pic_draw_lay), D_0035f2a0[2], 0);
         dk__Obj2D__DoubleSuicideOn(o);
         if (((DkSprite*)o)->parent_seq != 0) {
             ((DkSprite*)o)->parent = 0;

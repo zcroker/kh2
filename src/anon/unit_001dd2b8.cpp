@@ -29,13 +29,13 @@ namespace n001dd2b8 {
 void* kn__getProjection(s32) asm("kn__getProjection");
 void* kn__getCamera(s32) asm("kn__getCamera");
 void ryj__EFFECT__Calc(void*, void*, s32) asm("ryj__EFFECT__Calc");
-extern u8 D_00352af0 asm("D_00352af0");
-extern u8 D_00352af1 asm("D_00352af1");
+extern u8 ryj_effect_tex_common_loaded asm("ryj_effect_tex_common_loaded");
+extern u8 ryj_effect_task_stopped asm("ryj_effect_task_stopped");
 // Effect update task: runs the effect update with the current camera unless effects are stopped or not loaded.
 void ryj__EFFECT__CalcTask(void) asm("ryj__EFFECT__CalcTask");
 void ryj__EFFECT__CalcTask(void) {
-    if (D_00352af1) return;
-    if (!D_00352af0) return;
+    if (ryj_effect_task_stopped) return;
+    if (!ryj_effect_tex_common_loaded) return;
     void* a = kn__getProjection(0);                   
     ryj__EFFECT__Calc(a, kn__getCamera(0), 1);
 }

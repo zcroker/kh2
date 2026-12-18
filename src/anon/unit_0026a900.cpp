@@ -811,7 +811,7 @@ void func_00323408(void*) asm("func_00323408");
 void YS__MEMBER__MEMBER(void*) asm("YS__MEMBER__MEMBER");
 extern u8 D_0035f0f0 asm("D_0035f0f0");
 extern void* cm_party_work asm("cm_party_work");
-extern void* D_0035f0fc asm("D_0035f0fc");
+extern void* cm_party_member asm("cm_party_member");
 // Party menu setup: allocates its work data and the member list.
 /*TARGET 0026ba48*/
 void Tz__CmParty__Init(void) asm("Tz__CmParty__Init");
@@ -824,7 +824,7 @@ void Tz__CmParty__Init(void)
     cm_party_work = o;
     o = func_001063c0(4, func_00103570());
     YS__MEMBER__MEMBER(o);
-    D_0035f0fc = o;
+    cm_party_member = o;
 }
 }  // namespace n0026ba48
 
@@ -837,7 +837,7 @@ void func_00106420(void *) asm("_ZdlPv");
 void func_00239870(void *) asm("_ZN2YI8SEQUENCED1Ev");
 extern u8 D_0035f0f0 asm("D_0035f0f0");
 extern u32 D_0035f0f8 asm("D_0035f0f8");
-extern void *D_0035f0fc asm("D_0035f0fc");
+extern void *cm_party_member asm("cm_party_member");
 extern u8 *cm_party_work asm("cm_party_work");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
@@ -852,10 +852,10 @@ void Tz__CmParty__Exit(void)
 {
   D_0035f0f0 = 0;
   D_0035f0f8 = 0;
-  if (D_0035f0fc)
+  if (cm_party_member)
   {
-    func_00106420(D_0035f0fc);
-    D_0035f0fc = 0;
+    func_00106420(cm_party_member);
+    cm_party_member = 0;
   }
   u8 *p = cm_party_work;
   if (p)
@@ -954,7 +954,7 @@ struct B4 { u8 b[4]; };
 struct Elem { u8 pad0[0x18]; u8 f18[0x198 - 0x18]; s32 f198; u8 pad1[0x1b0 - 0x19c]; s32 f1b0; };
 union HU { s16 h; u8 c; };
 struct Big { u8 pad0[0x7f8]; Elem e[4]; HU arr[4][4]; };
-extern B4* D_0035f0fc asm("D_0035f0fc");
+extern B4* cm_party_member asm("cm_party_member");
 extern Big* cm_party_work asm("cm_party_work");
 union BigU { Big* p; u8 c; };
 extern BigU D_f0f4u asm("cm_party_work");
@@ -1010,7 +1010,7 @@ void Tz__CmParty__Setup(void)
     s32 mask;
     s32 sel;
     B4* st = func_00293bc0();
-    *D_0035f0fc = *st;
+    *cm_party_member = *st;
     chgmember_start_load_thread();
     func_00288f48(camp_menu_list_sel, 64, 128, 0, 0);
     func_00288f48(camp_menu_confirm_sel, 64, 128, 0, 0);

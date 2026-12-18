@@ -83,7 +83,7 @@ static inline f32 deg2rad(f32 d) { return d * 3.1415927f / 180.0f; }
 static f32 dk_lightcycle_camera_view_angle = deg2rad(60.0f);  // view angle
 
 extern "C" {
-u32 D_0034aa08;  // 1: fixed view
+u32 dk_lightcycle_camera_fixed_view;  // 1: fixed view
 
 s32 dk__Octree__intersectLineCamera(Q16Pair*, Q16*, Q16*, s32*);
 s32 dk__Camera__isCrossFade(void);
@@ -113,7 +113,7 @@ struct PadStateV { u8 pad_0[8]; u64 f_8; };
 void lightcyclecamera_toggle_view(u8* p) {
     if (((PadStateV*)p)->f_8 & 0x400000) {
         if (!dk__Camera__isCrossFade()) {
-            D_0034aa08 ^= 1;
+            dk_lightcycle_camera_fixed_view ^= 1;
             to_161f48_arg1(12.0f);
         }
     }
@@ -132,7 +132,7 @@ void dk__LightCycleCamera__update(Cam159368* c)
     V159368 p;
     V159368 b;
     V159368 a;
-    if (D_0034aa08) {
+    if (dk_lightcycle_camera_fixed_view) {
         a = s_fixEye;
         b = s_fixAt;
         c->f48 = 1.5f;
@@ -165,7 +165,7 @@ void dk__LightCycleCamera__update(Cam159368* c)
 
 struct CameraCtlV { u8 pad_0[0x40]; u32 f_40; };
 void dk__LightCycleCamera__start(void) {
-    D_0034aa08 = 0;
+    dk_lightcycle_camera_fixed_view = 0;
     ((CameraCtlV*)func_00140df0())->f_40 = 5;
 }
 

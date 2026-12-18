@@ -92,7 +92,7 @@ void dk__BILLBOARD__exit(void*) asm("_Z19dk__BILLBOARD__exitPv");
 // 0015b100: destroy the four global singletons
 void dk__BILLBOARD__exit(void*);  // 0x0015b100: definition moved into src/anon/unit_0015b100.cpp
 
-extern u8 D_0034af40[];
+extern u8 dk_keyhole_jump_effect_image[];
 extern u8 dk_keyhole_jump_effect_seq[];
 void func_002361a0(u8*);
 void func_00239700(u8*);
@@ -1264,7 +1264,7 @@ void func_00153cc8(u8*, u32, s32, u32, s32);
 s32 func_0013a9d0(void);
 void yi_image_freeze_clut_gray_all(u8*, f32);
 u8* dk__Layout__create(u32 a, u32 b);  // 0x00153d70: definition moved into src/anon/unit_00153678.cpp
-extern u8 D_0034af40[];
+extern u8 dk_keyhole_jump_effect_image[];
 extern u8 dk_keyhole_jump_effect_seq[];
 void to_236830(u8*);  // to_236830
 u8 func_00239d30(u8*, u32);
@@ -1703,7 +1703,7 @@ u32 func_00257130(void);
 s32 get_indexed_word(u32, s32);  // get_indexed_word
 s32 func_002813b8(void);
 s32 func_00281420(void);
-extern u32 D_0035f0fc;
+extern u32 cm_party_member;
 u32 func_00293bc0(void);
 s32 get_bits5_at(u32, s32);  // get_bits5_at
 s32 cmparty_find_old_member_slot(s32 x);  // 0x0026d8c0: definition moved into src/anon/unit_0026c450.cpp

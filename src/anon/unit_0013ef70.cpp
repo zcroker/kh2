@@ -37,19 +37,19 @@
 
 // ---- 0013ef70 from src/anon/tiny.cpp
 namespace n0013ef70 {
-extern u32 D_00348700 asm("D_00348700");
+extern u32 dk_jump_effect_out_exist asm("dk_jump_effect_out_exist");
 void jump_effect_out_set_exist(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25jump_effect_out_set_existjjjj");
 void jump_effect_out_set_exist(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_00348700 = (u8)v;
+    *(u8*)&dk_jump_effect_out_exist = (u8)v;
 }
 }  // namespace n0013ef70
 
 // ---- 0013ef80 from src/anon/tiny.cpp
-extern u8 D_00348700_g asm("D_00348700");
+extern u8 D_00348700_g asm("dk_jump_effect_out_exist");
 namespace n0013ef80 {
 u32 dk__JumpEffect__outIsExist(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__JumpEffect__outIsExistjjjj");
 u32 dk__JumpEffect__outIsExist(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -79,27 +79,27 @@ u32 func_0013ef90(u32 a0) {
 
 // ---- 0013efe8 from src/anon/batch_w18.cpp
 namespace n0013efe8 {
-extern u8 D_00348700 asm("D_00348700");
+extern u8 dk_jump_effect_out_exist asm("dk_jump_effect_out_exist");
 extern void* field_task_manager asm("field_task_manager");
 void func_0013ef90(void) asm("func_0013ef90");
 void func_00102788(void*, u32, u32, void*) asm("func_00102788");
 void dk__JumpEffect__outInit(void) asm("dk__JumpEffect__outInit");
 void dk__JumpEffect__outInit(void) {
-    D_00348700 = 0;
+    dk_jump_effect_out_exist = 0;
     func_00102788(field_task_manager, 0, 300000, (void*)func_0013ef90);
 }
 }  // namespace n0013efe8
 
 // ---- 0013f020 from src/anon/tiny.cpp
 namespace n0013f020 {
-extern u32 D_00348700 asm("D_00348700");
+extern u32 dk_jump_effect_out_exist asm("dk_jump_effect_out_exist");
 void func_0013f020(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0013f020jjjj");
 void func_0013f020(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_00348700 = (u8)v;
+    *(u8*)&dk_jump_effect_out_exist = (u8)v;
 }
 }  // namespace n0013f020
 

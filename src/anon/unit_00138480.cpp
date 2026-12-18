@@ -31,7 +31,7 @@
 
 // ---- 00138480 from src/anon/auto200_999.cpp
 namespace n00138480 {
-extern u32 D_00347e08 asm("D_00347e08");
+extern u32 dk_pause_disable_mask asm("dk_pause_disable_mask");
 }  // namespace n00138480
 namespace dk {
 class Pause {
@@ -40,37 +40,37 @@ class Pause {
 };
 void Pause::disable(s32 a0) { using namespace ::n00138480;
     u32 mask = 1u << a0;
-    D_00347e08 |= mask;
+    dk_pause_disable_mask |= mask;
 }
 }  // namespace dk
 
 // ---- 001384a0 from src/anon/tiny_auto80_solver.cpp
 namespace n001384a0 {
-extern u8 D_00347e08 asm("D_00347e08");
+extern u8 dk_pause_disable_mask asm("dk_pause_disable_mask");
 void func_001384a0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001384a0jjjjjjjj");
 // Clears pause-group bit `a0` (unpauses that group of 2D objects).
 void func_001384a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001384a0jjjjjjjj");
 void func_001384a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r13, r14, r15;
     r15 = (u32)((s32)0u + (1));
-    r14 = *(u32*)((u32)&D_00347e08);
+    r14 = *(u32*)((u32)&dk_pause_disable_mask);
     r15 = (u32)(r15 << r4);
     r15 = (u32)(~(0u | r15));
     r14 = (u32)(r14 & r15);
-    *(u32*)((u32)&D_00347e08) = r14;
+    *(u32*)((u32)&dk_pause_disable_mask) = r14;
 }
 }  // namespace n001384a0
 
 // ---- 001384c0 from src/anon/tiny.cpp
 namespace n001384c0 {
-extern u32 D_00347e08 asm("D_00347e08");
+extern u32 dk_pause_disable_mask asm("dk_pause_disable_mask");
 u32 dk__Pause__isDisable(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20dk__Pause__isDisablejjjj");
 u32 dk__Pause__isDisable(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (D_00347e08 != 0);
+    return (dk_pause_disable_mask != 0);
 }
 }  // namespace n001384c0
 
@@ -113,10 +113,10 @@ void dk__Pause__pause_thread(u32 a)
 namespace n001385c0 {
 void FIELD__CreateThread(u32, u32, void*, u32) asm("FIELD__CreateThread");
 void dk__Pause__pause_thread(void) asm("dk__Pause__pause_thread");
-extern u32 D_00347e08 asm("D_00347e08");
+extern u32 dk_pause_disable_mask asm("dk_pause_disable_mask");
 void dk__Pause__init(void) asm("dk__Pause__init");
 void dk__Pause__init(void) {
-    D_00347e08 = 0;
+    dk_pause_disable_mask = 0;
     FIELD__CreateThread(1, 0x4baf0, (void*)dk__Pause__pause_thread, 0x1000);
 }
 }  // namespace n001385c0

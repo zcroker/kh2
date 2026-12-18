@@ -765,12 +765,12 @@ void sys_table_set_slct(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001c10c8 (from src/anon/batch_w23.cpp)
 namespace n001c10c8 {
 struct E64 { u16 h; u8 pad[62]; };
-extern E64 D_01d49388[6] asm("D_01d49388");
+extern E64 ys_selector_entries[6] asm("ys_selector_entries");
 // Clears the 6 selector entries when an area starts.
 void YS__SELECTOR__AreaInit(void) asm("YS__SELECTOR__AreaInit");
 void YS__SELECTOR__AreaInit(void) {
     s32 i;
-    E64* e = D_01d49388;
+    E64* e = ys_selector_entries;
     for (i = 5; i >= 0; i--) {
         e->h = 0;
         e++;
@@ -794,28 +794,28 @@ s32 request_pool_block64(void* a) {  // request_pool_block64
 namespace n001c1130 {
 struct Blk64 { u32 w[16]; };
 u8* request_pool_block64(void) asm("request_pool_block64");
-extern Blk64 D_01d49388[] asm("D_01d49388");
+extern Blk64 ys_selector_entries[] asm("ys_selector_entries");
 // Copies a pooled 64-byte request block into its slot in the table.
 Blk64* YS__SELECTOR__SetPauseMode(void) asm("YS__SELECTOR__SetPauseMode");
 Blk64* YS__SELECTOR__SetPauseMode(void) {  // copy_record_block_to_table
     u8* p = request_pool_block64();  // request_pool_block64
-    D_01d49388[p[36]] = *(Blk64*)p;
-    return &D_01d49388[p[36]];
+    ys_selector_entries[p[36]] = *(Blk64*)p;
+    return &ys_selector_entries[p[36]];
 }
 } // n001c1130
 
 // 001c11a8 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n001c11a8 {
 u32 request_pool_block64(u32, u32, u32, u32) asm("_Z20request_pool_block64jjjj");
-extern u8 D_01d49388 asm("D_01d49388");
-// Takes a block from the request pool, clears the first halfword of the D_01d49388 entry picked by
+extern u8 ys_selector_entries asm("ys_selector_entries");
+// Takes a block from the request pool, clears the first halfword of the ys_selector_entries entry picked by
 // the block's byte 36, and returns the block.
 u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c11a8jjjj");
 u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
     r2 = request_pool_block64(r4, r5, r6, r7);  // request_pool_block64
     r14 = (u32)(*(u8*)((u32)r2 + (s32)(36)));
-    r15 = (u32)&D_01d49388;
+    r15 = (u32)&ys_selector_entries;
     r14 = (u32)(r14 << 6);
     r14 = (u32)(r14 + r15);
     *(u16*)((u32)r14 + (s32)(0)) = (u16)0u;
@@ -826,13 +826,13 @@ u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001c11e0 (from src/anon/batch_w12.cpp)
 namespace n001c11e0 {
 struct Slot64 { u16 used; u8 pad[62]; };
-extern Slot64 D_01d49388[] asm("D_01d49388");
+extern Slot64 ys_selector_entries[] asm("ys_selector_entries");
 // Returns the top used menu selector slot (from 5 down to 1), or null.
 Slot64* YS__SELECTOR__GetCurrent(void) asm("YS__SELECTOR__GetCurrent");
 Slot64* YS__SELECTOR__GetCurrent(void) {
     s32 i;
     for (i = 5; i > 0; i--)
-        if (D_01d49388[i].used) return &D_01d49388[i];
+        if (ys_selector_entries[i].used) return &ys_selector_entries[i];
     return 0;
 }
 } // n001c11e0

@@ -63,7 +63,7 @@ extern u8 ys_worldflag_bits;
 extern u8 kn_vu1draw_fog_color;
 extern u32 dk_obj2d_heap;
 extern u8 D_00347d18;
-extern u32 D_00347e08;
+extern u32 dk_pause_disable_mask;
 extern u8 kn_model_vtable;
 extern u8 dk_ft4_base_vtable;
 extern u8 dk_sprite_vtable;

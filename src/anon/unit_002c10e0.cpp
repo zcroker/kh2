@@ -54,7 +54,7 @@ struct E2c10e0 { EVt2c10e0* vt; u8 pad[404]; };
 struct X2c10e0 { u32 vt; u8 pad[20]; u8 y[16]; };
 struct Z2c10e0 { u32 vt; u8 pad[20]; u8 m24[24]; u8 m48[112]; u32 f160; };
 struct O2c10e0 { u32 vt; u8 pad[24]; Z2c10e0 z; X2c10e0 y; u8 p2[368]; E2c10e0 b[3]; X2c10e0 x; u8 p3[368]; E2c10e0 a[2]; u8 p4[188 - 188]; };
-extern struct O2c10e0* D_00361a90 asm("D_00361a90");
+extern struct O2c10e0* dk_wm_total_info_instance asm("dk_wm_total_info_instance");
 void func_00170950(u32) asm("func_00170950");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
@@ -65,7 +65,7 @@ void dk__WM_TOTAL_INFO__dtor_2(O2c10e0* o)
 {
     o->vt = (u32)D_00361aa0_2c10e0;
     func_00170950(o->z.f160);
-    if (D_00361a90 == o) D_00361a90 = 0;
+    if (dk_wm_total_info_instance == o) dk_wm_total_info_instance = 0;
     if (o->a != 0) {
         E2c10e0* p = o->a + 2;
         E2c10e0* b = o->a;
@@ -94,7 +94,7 @@ void dk__WM_TOTAL_INFO__dtor_2(O2c10e0* o)
 // ---- 002c1200 from src/anon/batch_w258.cpp
 namespace n002c1200 {
 extern u8 dk_wm_total_info_vtable[] asm("dk_wm_total_info_vtable");
-extern u8* D_00361a90 asm("D_00361a90");
+extern u8* dk_wm_total_info_instance asm("dk_wm_total_info_instance");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
@@ -110,7 +110,7 @@ void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
     DkSprite* e;
     p->vt = dk_wm_total_info_vtable;
     CACHE_BUFF_Free((void*)p->obj2d.cache_buf);
-    D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
+    dk_wm_total_info_instance = (dk_wm_total_info_instance == (u8*)p) ? 0 : dk_wm_total_info_instance;
     if (p->digits2) {
         e = p->digits2 + 2;
     L1:
@@ -146,7 +146,7 @@ void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
 // ---- 002c1320 from src/anon/batch_w265.cpp
 namespace n002c1320 {
 extern u8 dk_wm_total_info_vtable[] asm("dk_wm_total_info_vtable");
-extern u8* D_00361a90 asm("D_00361a90");
+extern u8* dk_wm_total_info_instance asm("dk_wm_total_info_instance");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
@@ -163,7 +163,7 @@ void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) asm("dk__WM_TOTAL_INFO__dtor
 void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
     p->vt = dk_wm_total_info_vtable;
     func_00170950(p->obj2d.cache_buf);
-    D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
+    dk_wm_total_info_instance = (dk_wm_total_info_instance == (u8*)p) ? 0 : dk_wm_total_info_instance;
     if (p->digits2 != 0) {
         DkSprite* e = p->digits2 + 2;
     top1:
@@ -324,13 +324,13 @@ void func_002c16e8(WmTotalInfo* self) {
 
 // ---- 002c1750 from src/anon/tiny_auto80_queue.cpp
 namespace n002c1750 {
-extern u32 D_00361a90 asm("D_00361a90");
+extern u32 dk_wm_total_info_instance asm("dk_wm_total_info_instance");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(...) asm("dk__WM_TOTAL_INFO__WM_TOTAL_INFO");
 // Creates the world map total info screen if it does not exist yet.
 void dk__WM_TOTAL_INFO__start() asm("_Z24dk__WM_TOTAL_INFO__startv");
 void dk__WM_TOTAL_INFO__start() {
-    if (D_00361a90 != 0) {
+    if (dk_wm_total_info_instance != 0) {
         return;
     }
     SysAllocator* alloc = dk_obj2d_heap->alloc;
@@ -341,15 +341,15 @@ void dk__WM_TOTAL_INFO__start() {
 
 // ---- 002c17a0 from src/worldmap/wm_total_info.cpp (dk::WM_TOTAL_INFO::exit)
 namespace n002c17a0 {
-extern u32 D_00361a90 asm("D_00361a90");
+extern u32 dk_wm_total_info_instance asm("dk_wm_total_info_instance");
 void fadeout(u32) asm("_ZN2dk13WM_TOTAL_INFO7fadeoutEv");
 // Fades out and forgets the world map window.
 void wm_exit() asm("_ZN2dk13WM_TOTAL_INFO4exitEv");
 void wm_exit() {
-    u32 ptr = D_00361a90;
+    u32 ptr = dk_wm_total_info_instance;
     if (ptr) {
         fadeout(ptr);
-        D_00361a90 = 0;
+        dk_wm_total_info_instance = 0;
     }
 }
 }  // namespace n002c17a0

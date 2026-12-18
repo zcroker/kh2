@@ -570,23 +570,23 @@ void worldmap__Obj__applyStateAll(void) {
 
 // ---- 002bea00 from src/anon/tiny.cpp
 namespace n002bea00 {
-extern u8 D_00361899 asm("D_00361899");
+extern u8 worldmap_read_pack_disabled asm("worldmap_read_pack_disabled");
 void worldmap__Manager__readPackEnable(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33worldmap__Manager__readPackEnablejjjj");
 void worldmap__Manager__readPackEnable(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_00361899 = (u8)0;
+    worldmap_read_pack_disabled = (u8)0;
 }
 }  // namespace n002bea00
 
 // ---- 002bea10 from src/anon/tiny.cpp
 namespace n002bea10 {
-extern u32 D_00361899 asm("D_00361899");
+extern u32 worldmap_read_pack_disabled asm("worldmap_read_pack_disabled");
 void worldmap__Manager__readPackDisable(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34worldmap__Manager__readPackDisablejjjj");
 void worldmap__Manager__readPackDisable(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_00361899 = (u8)v;
+    *(u8*)&worldmap_read_pack_disabled = (u8)v;
 }
 }  // namespace n002bea10
 
@@ -638,12 +638,12 @@ extern "C" const char worldmap_pack_path[] = "npack/worldobj.bar";
 namespace n002bea20 {
 extern u8  worldmap_pack_file_names asm("worldmap_pack_file_names");
 extern u8  worldmap_pack_path asm("worldmap_pack_path");
-extern u8  D_00361899 asm("D_00361899");
+extern u8  worldmap_read_pack_disabled asm("worldmap_read_pack_disabled");
 void YS__CACHE_BUFF__ReadRequestPack(...) asm("YS__CACHE_BUFF__ReadRequestPack");
 // Requests the world map data pack unless pack reading is turned off.
 void worldmap__Manager__readPack() asm("_Z27worldmap__Manager__readPackv");
 void worldmap__Manager__readPack() {
-    if (D_00361899 != 1) {
+    if (worldmap_read_pack_disabled != 1) {
         YS__CACHE_BUFF__ReadRequestPack((u32)&worldmap_pack_path, (u32)&worldmap_pack_file_names, 0);
     }
 }

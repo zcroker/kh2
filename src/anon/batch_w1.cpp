@@ -42,7 +42,7 @@ extern s32 D_00351eb8;
 extern s32 ys_mutex_1;
 extern s32 ys_mutex_2;
 extern s32 sa_event_heap_size;
-extern s32 D_0035eb34;
+extern s32 yi_vibration_enabled;
 extern s32 yi_vibration_active;
 extern s32 yi_vibration_task_state;
 extern s32 D_0035f118;

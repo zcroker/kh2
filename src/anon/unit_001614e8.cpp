@@ -32,7 +32,7 @@
 // Globals reached by address (symbols for the shiftable build).
 extern u8 SR_0034c770 asm("D_0034c770");
 extern u8 SR_0034c771 asm("D_0034c771");
-extern u8 SR_0034c772 asm("D_0034c772");
+extern u8 SR_0034c772 asm("dk_camera_cover_disabled");
 
 // 001614a8: C2 constructor copy (same body as the C1 at 0x1614e8)
 namespace n001614a8 {
@@ -328,7 +328,7 @@ void dk__Motion__setBoundingBox(u8* p) {
 
 // 001617c8 (was src/anon/tiny.cpp)
 namespace n001617c8 {
-extern u32 D_0034c772 asm("D_0034c772");
+extern u32 dk_camera_cover_disabled asm("dk_camera_cover_disabled");
 /*TARGET 001617c8*/
 // 0x0014ce78: definition moved into src/anon/unit_0014c7f0.cpp
 
@@ -364,7 +364,7 @@ void camera_cover_disable(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_0034c772 = (u8)v;
+    *(u8*)&dk_camera_cover_disabled = (u8)v;
 }
 }  // namespace n001617c8
 
@@ -398,7 +398,7 @@ void Camera_onceCover(void* task) {
 
 // 00161818 (was gap)
 namespace g00161818 {
-extern u8 D_0034c772 asm("D_0034c772");
+extern u8 dk_camera_cover_disabled asm("dk_camera_cover_disabled");
 u8* func_00102c18(s32, s32, void (*)(void*)) asm("func_00102c18");
 void Camera_onceCover(void*) asm("_ZN2dk6Camera9onceCoverEP4TASK");
 void kn__VU1Draw__kick(s32) asm("_Z17kn__VU1Draw__kicki");
@@ -406,8 +406,8 @@ void camera_cover_disable(void) asm("camera_cover_disable");
 // Camera kick task: queue the cover task unless kicking is off, then hand the flag on.
 void f(void) asm("func_00161818");
 void f(void) {
-    if (!D_0034c772) func_00102c18(3, 0x16184, Camera_onceCover);
-    kn__VU1Draw__kick(D_0034c772);
+    if (!dk_camera_cover_disabled) func_00102c18(3, 0x16184, Camera_onceCover);
+    kn__VU1Draw__kick(dk_camera_cover_disabled);
     camera_cover_disable();
 }
 }  // namespace g00161818

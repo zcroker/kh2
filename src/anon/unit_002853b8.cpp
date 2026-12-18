@@ -38,7 +38,7 @@ void Tz__JmInfo__Init(u32) asm("Tz__JmInfo__Init");
 void Tz__JmInfo__SetLeadData(void) asm("Tz__JmInfo__SetLeadData");
 void func_00253b30(void*, u32) asm("func_00253b30");
 void func_0023fa90(u32, void*) asm("func_0023fa90");
-extern u32 D_0035f2bc asm("D_0035f2bc");
+extern u32 ending_2ld_file_name asm("ending_2ld_file_name");
 extern u32 D_0035f2c4 asm("D_0035f2c4");
 // Journal: sets up its info and lead data when not done yet.
 /*TARGET 002853b8*/
@@ -49,14 +49,14 @@ void ending_init_info_and_layout(void) {
         Tz__JmInfo__Init(func_00103570());
         Tz__JmInfo__SetLeadData();
     }
-    func_00253b30(buf, D_0035f2bc);
+    func_00253b30(buf, ending_2ld_file_name);
     func_0023fa90(D_0035f2c4, buf);
 }
 }  // namespace n002853b8
 
 // 00285418 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00285418 {
-extern u32 D_0035f2bc asm("D_0035f2bc");
+extern u32 ending_2ld_file_name asm("ending_2ld_file_name");
 void func_00253b30(...) asm("func_00253b30");
 void func_00293bd0(...) asm("func_00293bd0");
 // 00191c88: moved to src/yasui/libys/status.cpp
@@ -68,7 +68,7 @@ void ending_load_menu_file() asm("_Z21ending_load_menu_filev");
 void ending_load_menu_file() {
     u8 buf[128];
     func_00293bd0(0u, 0u, 0u);
-    func_00253b30(buf, *(u32*)(u32)&D_0035f2bc);
+    func_00253b30(buf, *(u32*)(u32)&ending_2ld_file_name);
     func_00170518(buf, 5100u, 0u);
 }
 }  // namespace n00285418

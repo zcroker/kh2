@@ -89,7 +89,7 @@ void pad_set_button_map(int);
 
 // --- 0016f970
 extern u32 ys_cache_buff_heap;
-extern u32 D_01c5f460[];
+extern u32 ys_cache_buff_block_sizes[];
 u32 func_00106178(void*, int);
 extern u8 ys_cache_buff_heap_mem[];
 void YS__CACHE_BUFF__init_heap(void);  // 0x0016f970: definition moved into src/anon/unit_0016e8f8.cpp
@@ -278,7 +278,7 @@ static inline Node2bc* next2bc(Node2bc* n) {
 void SOUND__destroyEventSe(void);  // 0x002bc518: definition moved into src/anon/unit_002bb8b0.cpp
 
 // --- 002bd7d8
-extern u32 D_003617ec;
+extern u32 sound_stream_voice;
 extern u32 D_003617f0;
 extern u32 D_003617f4;
 extern u8 D_003617f8;

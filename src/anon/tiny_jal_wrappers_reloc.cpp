@@ -68,7 +68,7 @@ extern u8 D_003757e0;
 extern u8 str_cdchgsys_illegal_call;
 extern u8 ys_item_command_message_buffer;
 extern u8 ys_mission_work;
-extern u8 D_01d49388;
+extern u8 ys_selector_entries;
 extern u8 D_01d5ba10;
 
 // 00105f98: moved to src/common/world.cpp
