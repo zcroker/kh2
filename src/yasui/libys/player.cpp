@@ -1334,8 +1334,9 @@ void func_0016cce8__67414(u32, s32, u32*, s32, s32) asm("func_0016cce8");
 void YS__PLAYER__add_drive(u8*, f32) asm("YS__PLAYER__add_drive");
 void func_001a1b68__67414(Sub37*, f32) asm("YS__SHEET__add_drive_time");
 void YS__PARTY___OVR_attack_callback(u8*, u8*, u32, Arg37*) asm("YS__PARTY___OVR_attack_callback");
-// Override called when the player's attack hits `t`: adds drive gauge depending
-// on the hit and player state, then runs the generic party attack callback.
+// Override called when the player's attack hits `t`: first sends the hit to both party members'
+// script VMs, then, when the attack has a gauge value and the target allows it, adds drive gauge
+// (or lowers the form gauge in sheet state 2). Ends with the generic party attack callback.
 void YS__PLAYER___OVR_attack_callback(u8* o, u8* t, u32 v, Arg37* a) asm("YS__PLAYER___OVR_attack_callback");
 void YS__PLAYER___OVR_attack_callback(u8* o, u8* t, u32 v, Arg37* a)
 {

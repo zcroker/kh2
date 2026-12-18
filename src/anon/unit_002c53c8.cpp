@@ -517,7 +517,9 @@ void worldmap__Player__landingWorld(void* a, u32* b) {
 namespace n002c5d38 {
 u32 func_001b8958(u32) asm("func_001b8958");
 void worldmap__Event__create(u32) asm("worldmap__Event__create");
-// Creates a world map event for id `a1`. Returns the result.
+// Starts a world map event for id `a1`: only ids 930 (creates event 1837) and 1110 do anything,
+// and only when their story flags (func_001b8958) allow. Returns 1 if an event was created, else
+// 0.
 u32 func_002c5d38(u32 a0, u32 a1) asm("func_002c5d38");
 u32 func_002c5d38(u32 a0, u32 a1) {
     (void)a0;

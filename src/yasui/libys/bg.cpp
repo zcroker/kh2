@@ -287,8 +287,8 @@ V7b YS__BG__RANDOM_POS__search(O7b* o) {
     return ret;
 }
 
-// Searches around a point at heights between `lo` and `hi` for a free, visible
-// position (sampling angles with sin/cos). Returns the found position.
+// Searches around a point at heights between `lo` and `hi` for a free, visible position (sampling
+// angles with sin/cos). Returns the position found, or `s->pos` if none.
 V1a7da8 bg_search_visible_pos(S1a7da8* s, f32 lo, f32 hi)
 {
     V1a7da8 dir;

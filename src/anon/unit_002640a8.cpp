@@ -61,7 +61,6 @@ void ishopinfo_add_other_shop_items(s32 a0, u16 a1, u32 a2) {
 
 // 002641c8 (was src/anon/batch_w84.cpp)
 namespace n002641c8 {
-// Adds each id from the list that is not present yet and passes the mask.
 u16 Tz__IShopInfo__GetItemStat(u16) asm("Tz__IShopInfo__GetItemStat");
 struct Lst { u8 _0[10]; u16 cnt; u8 _12[4]; u16 ids[1]; };
 // Adds the items in `list` to the shop item list, skipping ones already present and ones

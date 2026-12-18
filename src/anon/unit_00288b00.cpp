@@ -474,8 +474,9 @@ W1717Pad* get_global_36f7d4(void) asm("get_global_36f7d4");
 s32 select_move_list(W1717Obj*, W1717Pad*) asm("select_move_list");
 s32 select_move_grid(W1717Obj*, W1717Pad*) asm("select_move_grid");
 s32 obj_test_flag_mask(W1717Obj*, s32) asm("obj_test_flag_mask");
-// Reads the pad for a menu selection list and moves the cursor (grid or list mode).
-// Returns the input bits that were handled (decide, cancel and so on).
+// Reads the pad for a menu selection list and moves the cursor (grid or list mode). Returns the
+// selected index on decide, a negative code for other enabled buttons (-2 probably cancel, -4 to
+// -13 for the rest), or -1 when nothing was handled.
 /*TARGET 00289380*/
 s16 select_update_input(W1717Obj* o) asm("select_update_input");
 s16 select_update_input(W1717Obj* o) {
@@ -565,8 +566,8 @@ done:
 // 00289b30 (was src/anon/match_00289b30_mam.cpp)
 namespace n00289b30 {
 s32 test_bit_field32(ListCur*, s32) asm("test_bit_field32");
-// Moves a list cursor to the next enabled row, wrapping if allowed. Returns nonzero if
-// it moved.
+// Moves a list cursor (`cur` row, `top` scroll) to the next enabled item, wrapping if allowed; if
+// every item is disabled it falls back to the default position. Returns the new item index.
 /*TARGET 00289b30*/
 s32 select_cursor_next_enabled(ListCur* o, s16* cur, s16* top) asm("select_cursor_next_enabled");
 s32 select_cursor_next_enabled(ListCur* o, s16* cur, s16* top) {

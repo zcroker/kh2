@@ -1197,9 +1197,9 @@ int YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 f32 kn__vrandf(f32) asm("kn__vrandf");
 f32 YS__ZONE__get_box_ratio(O318*, Q318) asm("YS__ZONE__get_box_ratio");
 f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
-// Picks a random routine action for an NPC from table `tab` (weighted by
-// percent), resolves its motion and any partner object, and fills in random
-// position/timing parameters using `fa`/`fb`. Returns the chosen index.
+// Picks a random routine action for an NPC from table `tab` (weighted by percent) and fills in
+// `rtn_action`: motion, optional partner object or position, a random value in `fa`..`fb` and the
+// zone box ratio. Returns 1 if an action was chosen, else 0.
 int YS__NPC__RTN_ACTION__lot(R318c* rtn_action, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb) asm("YS__NPC__RTN_ACTION__lot");
 int YS__NPC__RTN_ACTION__lot(R318c* rtn_action, Q318* v, int n, E318c* tab, O318* obj, f32 fa, f32 fb) {
     E318c* sel = 0;

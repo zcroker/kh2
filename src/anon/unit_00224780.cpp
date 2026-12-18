@@ -1801,8 +1801,9 @@ void sa__EVENT__readNextMapFile(void)
 
 // 002263f0 (was src/anon/auto80_199_queue.cpp)
 namespace n002263f0 {
-// Returns the next jump point (skip position) in an event after frame `a1`, from the
-// event's jump table `a0`.
+// Steps through the current event's jump table (skip points): once the event frame has reached the
+// current entry's end, writes that end to `a0` and end - 1 to `a1`, moves to the next entry and
+// returns 1. Otherwise writes the current frame to `a0` (if there is an entry) and returns 0.
 /*TARGET 002263f0*/
 u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) asm("_Z26sa__EVENT__next_jump_pointjj");
 u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) {
@@ -2220,8 +2221,8 @@ void sa__EVENT__event_end_sub(u32 a0, u32, u32, u32) {
 
 // 00226ce8 (was src/anon/auto80_199_queue.cpp)
 namespace n00226ce8 {
-// Finishes an event (cutscene): waits for the movie and cache flush, frees the event
-// heap buffers and runs the last countdown. Returns nonzero when done.
+// Finishes an event (cutscene): ends the movie, waits while the cache is flushing (when `a0` is
+// set), frees the event heap buffers, runs the last countdown and re-enables map colour changes.
 /*TARGET 00226ce8*/
 u32 event_end_finish(u32 a0) asm("_Z16event_end_finishj");
 u32 event_end_finish(u32 a0) {

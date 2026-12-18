@@ -577,9 +577,9 @@ s8* func_00276568(void) asm("func_00276568");
 Tab* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmInfo__isEnableDiagram(Grp*) asm("Tz__JmInfo__isEnableDiagram");
 extern Dst* jm_diagram_work asm("jm_diagram_work");
-// Finds the character index for the Journal character diagram from the overall index
-// `all` and the selected one `sel`, skipping characters whose diagram is not enabled
-// yet.
+// Fills the Journal character diagram list for character `sel` (16 when `all` is set, the current
+// one when `sel` < 0): copies the active items of the last enabled unflagged diagram group of that
+// character, then those of its enabled flagged groups, and stores the item count.
 /*TARGET 002a18d0*/
 void Tz__JmDiagram__GetCharaIdx(s32 all, s32 sel) asm("Tz__JmDiagram__GetCharaIdx");
 void Tz__JmDiagram__GetCharaIdx(s32 all, s32 sel) {

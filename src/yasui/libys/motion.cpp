@@ -356,9 +356,9 @@ void YS__MOTION__start_blend(O6*, f32, f32) asm("YS__MOTION__start_blend");
 void YS__MOTION__exec(O6*) asm("YS__MOTION__exec");
 void func_001807a0(O6*, f32, f32) asm("func_001807a0");
 
-// Starts motion `r` on an object: ends stop states, releases the old motion,
-// resets animation attributes and either blends (`a`, `b`) or starts directly,
-// then runs one exec step. Returns a status.
+// Starts motion `r` on an object: ends stop states, releases the old motion and resets animation
+// attributes, then blends over `a` when `a` > 2 and blending is allowed, else starts at frame `b`.
+// Runs one exec step if the old motion had flag 0x80. Returns 0 when `r` is null, else 1.
 s32 YS__MOTION__start_motion(O6* o, void* r, f32 a, f32 b) {
     if (YS__OBJ__is_stop(o->p8)) YS__STOP__end_all(YS_PARTY(o->p8)->stop);
     if (o->ref) {

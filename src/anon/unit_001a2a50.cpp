@@ -194,8 +194,9 @@ typedef struct { u8 pad[0x12]; u8 n; u8 pad2[0x21]; u16 a[8]; u16 b[8]; } Q3018;
 extern G3018 saveram_battle asm("saveram_battle");
 Q3018* YS__SAVERAM_BATTLE__get_partram(G3018*, u32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjj");
 P3018* YS__ITEM_TABLE__Get(void) asm("YS__ITEM_TABLE__Get");
-// Finds where item `arg0` is: in the stock or equipped on a party member. Returns a code
-// for the place.
+// Decides where picking up item `arg0` (count `arg2`) puts it: returns party member `arg1` when it
+// fits that member's slots (or is kind 19), 100 for the stock while the stock count stays below
+// 100, else 0. Flagged unique items go to the stock (100) only when not owned yet.
 s32 YS__ITEM__WhereGet(u32 arg0, u32 arg1, u32 arg2, u32 arg3) asm("_Z18YS__ITEM__WhereGetjjjj");
 s32 YS__ITEM__WhereGet(u32 arg0, u32 arg1, u32 arg2, u32 arg3)
 {

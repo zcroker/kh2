@@ -446,8 +446,8 @@ static inline f32 vlen284(const QV284* v) {
 void split_float_call(QV284*, u8*, f32) asm("split_float_call");
 f32 fabsf(f32) asm("fabsf");
 s32 get_sum_fields_minus1(u8*) asm("get_sum_fields_minus1");
-// Moves the path parameter `t` forward by distance `dist` along the straight
-// segments; returns nonzero when the end is passed (probably).
+// Moves the path parameter `t` forward in small steps (wrapping at the end of the path) until the
+// curve length walked reaches `dist`, keeping the closer of the last two steps. Always returns 1.
 s32 Ti__Path__forward_pointer(u8*, f32*, f32) asm("_Z25Ti__Path__forward_pointerjjjj");
 s32 Ti__Path__forward_pointer(u8* obj, f32* t, f32 dist) {
     QV284 a;
@@ -569,10 +569,10 @@ f32 Ti__Path__calc_current_condition(Path2cbf70*, V2cbf70*) asm("Ti__Path__calc_
 void Ti__Path__reverse_way(Path2cbf70*, V2cbf70*) asm("Ti__Path__reverse_way");
 void Ti__Path__reset_current(Path2cbf70*, V2cbf70*, f32) asm("Ti__Path__reset_current");
 f32 fabsf(f32) asm("fabsf");
-// Advances a position along the path by `dist` from `pos` and writes the new
-// point to `out`. Walks segment by segment (hermite curve), handling the path
-// end by resetting or reversing direction depending on the path mode.
-// Returns a status code for the step (probably whether the end was reached).
+// Steps along the hermite path from `pos` until the curve point is more than `dist` away
+// (horizontally), writes it to `out` and returns 1. Looping paths wrap and paths with the stop
+// flag reverse direction; returns 0 when the path end is reached or the path has fewer than 2
+// points.
 s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist) asm("Ti__Path__get_next_pos");
 s32 Ti__Path__get_next_pos(Path2cbf70* const p, V2cbf70* const out, V2cbf70* const pos, const f32 dist)
 {
@@ -1283,8 +1283,8 @@ struct Cam323 {
     Cam323(const Cam323& o) : m(o.m), a((vt = (u32)&kn_camera_vtable, o.a)), b(o.b), c(o.c), d(o.d) {}
     ~Cam323() { func_001070e8(this); }
 } __attribute__((aligned(16)));
-// Returns the distance from point `a` to the segment `b`-`c` and writes the
-// nearest-point parameter (0..1) to `out`.
+// Projects point `a` onto the segment `b`-`c`: writes the distance from `a` to the nearest point
+// of the segment to `out` and returns that point's parameter (0 at `b`, 1 at `c`).
 f32 ti_path_point_segment_dist(u32, f32* out, const QV323* a, const QV323* b, const QV323* c) asm("ti_path_point_segment_dist");
 f32 ti_path_point_segment_dist(u32, f32* out, const QV323* a, const QV323* b, const QV323* c) {
     QV323 d1 = *c - *b;
@@ -1579,9 +1579,9 @@ struct V165ad8 {
         return *this;
     }
 } __attribute__((aligned(16)));
-// Finds the point on the path curve nearest to `pos`, searching around the
-// current segment up to `maxDist`. Writes the segment index and curve parameter
-// to `idx`/`t` and returns the distance.
+// Finds the point on the path curve nearest to `pos`, searching from the current segment. Writes
+// the segment index and curve parameter to `idx`/`t` and returns the distance, or -1 when the best
+// match is not within `maxDist`.
 f32 Ti__Path__find_nearest_on_curve(Path2cdcd8* p, s32* idx, f32* t, V2cdcd8* pos, f32 maxDist) asm("Ti__Path__find_nearest_on_curve");
 f32 Ti__Path__find_nearest_on_curve(Path2cdcd8* p, s32* idx, f32* t, V2cdcd8* pos, f32 maxDist)
 {
@@ -1648,9 +1648,9 @@ typedef struct Path2cdfb0 { u8 pad0[8]; s32 count; u8 pad1[4]; u8 loop; u8 pad1b
 V2cdfb0* Ti__Path__calc_curve_pos(Path2cdfb0*, s32) asm("Ti__Path__calc_curve_pos");
 f32 ti_path_bisect_nearest_t(Path2cdfb0*, f32*, V2cdfb0*, V2cdfb0*, V2cdfb0*, f32, f32) asm("ti_path_bisect_nearest_t");
 f32 Ti__Path__find_nearest_on_curve(Path2cdfb0*, s32*, f32*, V2cdfb0*, f32) asm("Ti__Path__find_nearest_on_curve");
-// Like Ti__Path__search_near_point, but starts from the previous result in
-// `idx`/`t` and only looks within `maxDist`, falling back to neighbouring
-// segments. Returns the distance found.
+// Like Ti__Path__search_near_point, but starts from the previous result in `idx`/`t` and checks
+// the neighbouring segments. Returns the distance, or -1 when the best match is not within
+// `maxDist`.
 f32 Ti__Path__search_near_point_from_pre_point(Path2cdfb0* p, s32* idx, f32* t, V2cdfb0* pos, f32 maxDist) asm("Ti__Path__search_near_point_from_pre_point");
 f32 Ti__Path__search_near_point_from_pre_point(Path2cdfb0* p, s32* idx, f32* t, V2cdfb0* pos, f32 maxDist)
 {

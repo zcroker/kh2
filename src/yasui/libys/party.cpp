@@ -1545,7 +1545,9 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
-// Runs the party member's hook VM script for this frame and handles its result.
+// Runs the party member's hook VM script for this frame (skipped while flag 0x40000 of flags_160
+// is set) and calls func_00177498 when the script returns 1. Returns 0 if there is no hook VM,
+// else 1.
 u32 YS__PARTY__exec_hook(u32 party) {
     u32 savedParty = party;
     u32 vm = YS_PARTY(party)->hook_vm;
@@ -1815,8 +1817,9 @@ typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
 typedef u32 (*Method1)(u32);
 
-// Returns nonzero if the party member has combo attacks left: compares the
-// combo count with the air or ground maximum depending on whether it is jumping.
+// Returns nonzero when the party member's combo count plus `arg1` has reached the air or ground
+// maximum (depending on whether it is jumping), i.e. no combo hits are left. Returns 1 when flag
+// 0x20 of flags_168 is set and 0 when func_00177870 is true.
 u32 func_001778c0(u32 party, u32 arg1) {
     u32 savedParty = party;
     u32 savedArg1 = arg1;

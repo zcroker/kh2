@@ -112,8 +112,9 @@ typedef unsigned int u32;
 typedef signed int s32;
 s32 Tz__JmPuzzle__GameSelCheck(void) asm("Tz__JmPuzzle__GameSelCheck");
 s32 PlaySE_2b0(s32, s32) asm("_ZN2Tz9MenuSound6PlaySEEib");
-// Pad handler of the Journal puzzle select: returns 1 for confirm/cancel style buttons
-// (mask 0xc00f0), otherwise checks if the puzzle can be chosen and plays the menu sound.
+// Pad handler of the Journal puzzle select: turns the buttons in `a` into an action code (1 for
+// mask 0xc00f0, then 3, 2, 5, 2 or 0 for other buttons), forced to 4 when the puzzle cannot be
+// chosen. Nonzero codes go through the menu sound call, whose result is returned.
 /*TARGET 002b0de0*/
 s32 func_002b0de0(u32 a) asm("func_002b0de0");
 s32 func_002b0de0(u32 a)

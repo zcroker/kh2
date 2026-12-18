@@ -989,9 +989,8 @@ extern W1633Virt w1633_003a83b0[2] asm("kn_camera_saved");
 void w1633_00106ab8(W1633Big*) asm("kn__Projection__Projection");
 void w1633_00106ac8(W1633Big*) asm("func_00106ac8");
 void w1633_001070c8(W1633Virt*) asm("kn__Camera__Camera");
-// Compiler-style static initialiser/destructor for the camera module: when
-// `init` is set and `prio` is 0xffff it sets up the static camera objects,
-// otherwise it tears them down.
+// Static constructor/destructor hook for the camera module: with `prio` 0xffff, `init` 1
+// constructs the static camera objects and `init` 0 destroys them.
 void camera_static_init_destruct(int init, int prio) asm("camera_static_init_destruct");
 void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 1) {

@@ -626,8 +626,9 @@ void cmdata_bd_read_callback(void*) asm("cmdata_bd_read_callback");
 void YS__FILE__ReadBarBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBarBack");
 void YS__FILE__ReadBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBack");
 /*TARGET 002539e8*/
-// Starts slot idx's request (idx 6 copies the caller's name into buf with strcpy, a
-// two-argument string copy): records a ticket, sets state 2 and queues it with a completion callback.
+// Starts a background read for camp-menu data slot `idx` from `key0` or the slot's default file
+// name (slot 6 reads a plain file, the others go through a BAR archive) and marks the slot as
+// loading. Returns -1 if a read is already running, else 0.
 s32 Tz__CMData__BackRead(s32 idx0, u32 key0) asm("Tz__CMData__BackRead");
 s32 Tz__CMData__BackRead(s32 idx, u32 key0)
 {

@@ -595,9 +595,9 @@ struct W1622Printer { u8 b[96]; };
 void W1622_print(W1622Printer*, s32, s32, u32) asm("_Z21YS__MESSAGEDRAW__drawjjjj");
 void YS__MESSAGEDRAW__MESSAGEDRAW(W1622Printer*, s32, const void*, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__set_line_space(W1622Printer*, s32) asm("YS__MESSAGEDRAW__set_line_space");
-// Draws the text of a sprite message: if active, sets the message drawer's position,
-// colour and line space from the sprite and draws the message. Returns the result of the
-// draw.
+// Draws the text of a sprite message: works out its position and colour (taking the sequence
+// colour or alpha when flagged), then draws the message if the sprite has one. Returns the colour
+// value it worked out.
 u32 dk__SpriteMessage__drawMessage(W1622Sprite* s) asm("dk__SpriteMessage__drawMessage");
 u32 dk__SpriteMessage__drawMessage(W1622Sprite* s) {
     if ((s->parent && !W1622_isActive(s->parent)) || (s->parentSeq && !W1622_getPlayMode(s->parentSeq))) return 0;

@@ -178,9 +178,10 @@ V oc_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 void* get_player() asm("_ZN2YS3OBJ9GetPlayerEv");
 V turn_toward(f32, V, V) asm("func_002ea360");
 
-// Lock-on helper step: casts a ray from the object along its velocity against the map
-// collision, reads the surface normal and turns the object toward the player. Probably a
-// ball blow action.
+// Movement step: scales the horizontal speed (at least 1), adds gravity with a speed cap and moves
+// the object through map collision for one frame. On hitting a type-2 wall it reflects the
+// velocity off the wall and turns it up to 5 degrees toward the player. Returns the frame's
+// movement vector.
 V func_002ea450(void*, OBJ* o) asm("func_002ea450");
 V func_002ea450(void*, OBJ* o) {
     V t;
