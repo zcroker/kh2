@@ -1203,12 +1203,10 @@ s32 func_00257070(s32) asm("func_00257070");
 Y* func_00281180(s32, s32) asm("func_00281180");
 /*TARGET 00273b30*/
 // Returns 1 when the selected entry's id is in some slot's b list but not in its a list.
-// Register pins: ok in t7, table base in t4, the GetData&1 result kept in v0 (tie stops combine
-// folding it into ok); without them gcc picks v0 for ok and fills the first branch slot.
 s32 Tz__CmCustom__isTakeOff(void) asm("Tz__CmCustom__isTakeOff");
-// Returns 1 when the selected entry's id is in some slot's b list but not in its a list.
-// Register pins: ok in t7, table base in t4, the GetData&1 result kept in v0 (tie stops combine
-// folding it into ok); without them gcc picks v0 for ok and fills the first branch slot.
+// The entry flag is read into its own bool before the mode test and copied into ok in the 26/27
+// case (ok then shares the lb register t7, not v0). `% 2 == 0` keeps the andi/sltiu pair that
+// `!(x & 1)` folds to xori.
 s32 Tz__CmCustom__isTakeOff(void)
 {
     s32 mode = func_00287bc0();
@@ -1218,18 +1216,12 @@ s32 Tz__CmCustom__isTakeOff(void)
     default: k = func_002570a0(26); break;
     }
     if (func_002570a0(25)) k--;
-    register T8* bp asm("$12") = cm_custom_work;
+    T8* bp = cm_custom_work;
     s16 id = bp->e[k].id;
-    register s32 ok asm("$15") = bp->e[k].f != 0;
-    switch (mode) {
-    case 26: case 27: break;
-    default: {
-        register s32 v asm("$2") = func_0028b040(camp_menu_list_sel) & 1;
-        asm("" : "+r"(v));
-        ok = v == 0;
-        break;
-    }
-    }
+    bool entryOk = bp->e[k].f != 0;
+    bool ok;
+    if (mode == 26 || mode == 27) ok = entryOk;
+    else ok = func_0028b040(camp_menu_list_sel) % 2 == 0;
     if (ok) {
         X244* x = func_00281180(cm_top_party_info, func_00257070(25))->x;
         s32 n = x->cnt;
