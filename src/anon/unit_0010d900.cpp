@@ -35,8 +35,8 @@ struct Tgt {
     Tgt() { func_00190128(this); }
 };
 struct Hit { s32 p0; f32 r; s32 p8; s32 z; QW v; Hit() { z = 0; } };
-extern u32 D_00341788[8] asm("D_00341788");
-extern s32 D_003417a8 asm("D_003417a8");
+extern u32 friend_obj_list[8] asm("friend_obj_list");
+extern s32 friend_obj_list_count asm("friend_obj_list_count");
 void func_00190878(Tgt*, u32, s32) asm("func_00190878");
 s32 YS__TARGET__each(Tgt*, s32) asm("YS__TARGET__each");
 s32 func_001901c0(Tgt*) asm("func_001901c0");
@@ -45,16 +45,16 @@ s32 kn__Friend__is_active_enemy_obj(u32) asm("kn__Friend__is_active_enemy_obj");
 void kn__Friend__searchEnemy_playerAttacker(s32 a0, s32 a1, Tgt* out) asm("kn__Friend__searchEnemy_playerAttacker");
 void kn__Friend__searchEnemy_playerAttacker(s32 a0, s32 a1, Tgt* out) {
     s32 i;
-    for (i = D_003417a8 - 1; i >= 0; i--) {
+    for (i = friend_obj_list_count - 1; i >= 0; i--) {
         Hit hit;
-        u32 id = D_00341788[i];
+        u32 id = friend_obj_list[i];
         Tgt it;
         func_00190878(&it, id, 0);
         s32 k = 0;
         while ((k = YS__TARGET__each(&it, k)) != 0) {
-            if (it.a != D_00341788[i]) break;
+            if (it.a != friend_obj_list[i]) break;
             if (!func_001901c0(&it)) continue;
-            if (!kn__Friend__is_active_enemy_obj(D_00341788[i])) continue;
+            if (!kn__Friend__is_active_enemy_obj(friend_obj_list[i])) continue;
             *out = it;
             break;
         }

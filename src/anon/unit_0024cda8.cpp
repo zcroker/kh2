@@ -987,7 +987,7 @@ extern s32 ttmy_layout asm("ttmy_layout");
 extern s32 ttmy_lay_msg asm("ttmy_lay_msg");
 extern s32 D_0035ee2c asm("D_0035ee2c");
 extern s32 ttmy_sel_item asm("ttmy_sel_item");
-extern s32 D_0035ee18[5] asm("D_0035ee18");
+extern s32 ttmy_cmark_items[5] asm("ttmy_cmark_items");
 struct U13_SysInfo { u32 f0; u32 f4; };
 void func_00287b18(u32, u32) asm("func_00287b18");
 void* Tz__Select__Alloc(u32) asm("Tz__Select__Alloc");
@@ -1017,7 +1017,7 @@ void Tz__TTMY__Init(void) {
     ttmy_lay_msg = 0;
     ttmy_sel_item = 0;
     D_0035ee2c = -1;
-    for (i = 0; i < 5; i++) D_0035ee18[i] = 0;
+    for (i = 0; i < 5; i++) ttmy_cmark_items[i] = 0;
     func_00287bd0(0, 0);
     TASK_MANAGER__create_thread(func_00103eb0()->f4, 0, 2000, func_0024e7e8, 4096);
 }

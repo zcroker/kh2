@@ -28,7 +28,7 @@ struct U250Pad {
 };
 U250FB8_CHECK(U250Pad, trig, 0x8);
 
-// Entry of the ALCA table D_0035ee90 (three halfwords).
+// Entry of the ALCA table alca_table (three halfwords).
 struct U250AlcaEntry {
     u16 field_0;         // 0x0
     u16 field_2;         // 0x2

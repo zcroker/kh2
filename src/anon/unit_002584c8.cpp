@@ -34,7 +34,7 @@ extern VO* pause_layout asm("pause_layout");
 extern VO* pause_bg_sprite asm("pause_bg_sprite");
 extern u32 D_0035f080 asm("D_0035f080");
 extern u32 D_0035f084 asm("D_0035f084");
-extern VO* D_0035f088 asm("D_0035f088");
+extern VO* pause_fade_sprite asm("pause_fade_sprite");
 extern u32 D_0035f08c asm("D_0035f08c");
 Ent* campmenu_find_entry(s32) asm("campmenu_find_entry");
 s32 MENU__getReserveType(void) asm("MENU__getReserveType");
@@ -49,7 +49,7 @@ extern "C" u8 D_0035f06a;
 void func_002582f8(void) asm("func_002582f8");
 void func_002582f8(void) {
     if (D_0035f06a_b) campmenu_find_entry(D_0035f06c)->fn();
-    if (D_0035f088) { D_0035f088->vt[4](D_0035f088); D_0035f088 = 0; }
+    if (pause_fade_sprite) { pause_fade_sprite->vt[4](pause_fade_sprite); pause_fade_sprite = 0; }
     if (D_0035f074) { D_0035f074->vt[1](D_0035f074); D_0035f074 = 0; }
     if (pause_layout) { pause_layout->vt[4](pause_layout); pause_layout = 0; }
     if (pause_bg_sprite) { pause_bg_sprite->vt[4](pause_bg_sprite); pause_bg_sprite = 0; }

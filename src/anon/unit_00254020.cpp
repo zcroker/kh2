@@ -1732,11 +1732,11 @@ void cmtop_leave_menuobj_munny_time(void) {
 namespace n00256b40 {
 u32 func_002537c8(u32) asm("func_002537c8");
 void func_0023fa08(void*, u32) asm("func_0023fa08");
-extern u8 D_0035f3a8 asm("D_0035f3a8");
+extern u8 lead_data_layfile asm("lead_data_layfile");
 /*TARGET 00256b40*/
 void cmtop_set_lead_text(void) asm("cmtop_set_lead_text");
 void cmtop_set_lead_text(void) {
-    func_0023fa08(&D_0035f3a8, func_002537c8(2));
+    func_0023fa08(&lead_data_layfile, func_002537c8(2));
 }
 }  // namespace n00256b40
 
@@ -2857,7 +2857,7 @@ extern s16 D_0035f06e asm("D_0035f06e");
 extern void* D_0035f074 asm("D_0035f074");
 extern void* pause_layout asm("pause_layout");
 extern void* pause_bg_sprite asm("pause_bg_sprite");
-extern void* D_0035f088 asm("D_0035f088");
+extern void* pause_fade_sprite asm("pause_fade_sprite");
 void movie_sound_pause_request(s32) asm("movie_sound_pause_request");
 u32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, u32) asm("func_001063c0");
@@ -2876,7 +2876,7 @@ void func_002581b0(void) {
     pause_layout = 0;
     pause_bg_sprite = mk();
     D_0035f06c = 9;
-    D_0035f088 = mk();
+    pause_fade_sprite = mk();
     D_0035f06e = -1;
     Tz__Selector__SetSelectorData(0, 0, -1);
     D_0035f069 = 0;

@@ -1041,9 +1041,9 @@ namespace n001e0230 {
 // 0x001b9d40: definition moved into src/anon/unit_001b9880.cpp
 
 struct N1e0 { u8 pad[20]; N1e0* next; };
-extern N1e0* D_01d9e348 asm("D_01d9e348");
+extern N1e0* ryj_pax_list asm("ryj_pax_list");
 void ryj__PAX__MANAGER__replace_bind(N1e0*, u32, u32) asm("ryj__PAX__MANAGER__replace_bind");
-static inline N1e0* Next1e0(N1e0* n) { if (!n) return D_01d9e348; return n->next; }
+static inline N1e0* Next1e0(N1e0* n) { if (!n) return ryj_pax_list; return n->next; }
 /*TARGET 001e0230*/
 void ryj__PAX__Rebind(u32 a, u32 b) asm("ryj__PAX__Rebind");
 void ryj__PAX__Rebind(u32 a, u32 b) {
@@ -1141,13 +1141,13 @@ namespace n001e0348 {
 
 void wtarget_impl(u32, u32, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 struct W2 { u32 a; u32 b; };
-extern W2 D_01d9e348 asm("D_01d9e348");
+extern W2 ryj_pax_list asm("ryj_pax_list");
 /*TARGET 001e0348*/
 void wtarget_impl(u32 a, u32 b, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 void wtarget_impl(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
-        D_01d9e348.b = 0;
-        D_01d9e348.a = 0;
+        ryj_pax_list.b = 0;
+        ryj_pax_list.a = 0;
     }
 }
 }  // namespace n001e0348

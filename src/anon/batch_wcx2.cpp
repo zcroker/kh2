@@ -2197,7 +2197,7 @@ extern VObj2b4* D_0035f658;
 extern void* D_0035f65c;
 extern void* D_0035f660;
 extern u32 cm_sl_list_item_sprites[4];
-extern u32 D_0035f690[3][4];
+extern u32 cm_sl_list_sprites[3][4];
 extern VObj2b4* cm_sl_layout;
 extern VObj2b4* D_0035f668;
 extern void* D_0035f66c;
@@ -2810,8 +2810,8 @@ void YS__STOP__start(P_001d79b8* p, s32 key, f32 v);  // 0x001d79b8: definition 
 
 // ---- 001ddd30
 struct Nd_001ddd30 { u8 pad[20]; Nd_001ddd30* next; };
-extern Nd_001ddd30* D_01d9e348;
-static inline Nd_001ddd30* Next_001ddd30(Nd_001ddd30* n) { if (!n) return D_01d9e348; return n->next; }
+extern Nd_001ddd30* ryj_pax_list;
+static inline Nd_001ddd30* Next_001ddd30(Nd_001ddd30* n) { if (!n) return ryj_pax_list; return n->next; }
 static inline bool Has_001ddd30(Nd_001ddd30* x) {
     Nd_001ddd30* n = 0;
     while ((n = Next_001ddd30(n))) { if (n == x) return true; }
@@ -2918,9 +2918,9 @@ void landing_flag_set_both(u32 id);  // 0x001c3670: definition moved into src/an
 
 // ---- 001b14d8
 struct T2_001b14d8 { u32 a, b; };
-extern T2_001b14d8 D_01d44100;
+extern T2_001b14d8 ys_light_list;
 struct Sub_001b14d8 { u8 pad[640]; s32 arr[16]; };
-extern Sub_001b14d8 D_01d44108;
+extern Sub_001b14d8 ys_light_pool;
 extern s32 D_01d443c8;
 extern u8 D_00350e8c;
 void YS__LIGHT__Exec();
@@ -2986,7 +2986,7 @@ f32* func_0015cc70();
 
 // ---- 001c0150
 struct L_001c0150 { u8* head; u8* tail; };
-extern L_001c0150 D_01d49350;
+extern L_001c0150 ys_attack_check_list;
 void YS__ATTACK_CHECK__ATTACK_CHECK(u8* p, u32 a1);  // 0x001c0150: definition moved into src/anon/unit_001bff88.cpp
 
 // ---- 00265b88
@@ -3359,7 +3359,7 @@ void YS__SHEET__add_drive(u8*, s32);
 
 // --------------------
 struct V1cd078 { f32 x, y, z, w; };
-extern s32 D_003520c0;
+extern s32 ys_prize_tt_effect;
 s32 func_0018ca48_x8557(s32) asm("func_0018ca48");
 s32 func_001d87b8(s32);
 void func_001d86a0_x8559(s32, s32) asm("func_001d86a0");
@@ -5213,17 +5213,17 @@ union Ent292b40 { s16 v; u8 c; };
 union Slot292b40 { u32 w; struct { u16 id; u16 slot; } h; };
 struct Res292b40 { s32 id; s32 used; s32 pad[2]; };
 union U0035f4bc { s32 v; u8 c; };
-extern U0035f4bc D_0035f4bc;
+extern U0035f4bc unit_load_cache_count;
 union U0035f4d0 { s32 v; u8 c; };
-extern U0035f4d0 D_0035f4d0;
+extern U0035f4d0 unit_load_queue_max;
 union U0035f4d4 { Res292b40* v; u8 c; };
 extern U0035f4d4 unit_load_cache;
 union U0035f4d8 { s16 v; u8 c; };
-extern U0035f4d8 D_0035f4d8;
+extern U0035f4d8 unit_load_cur_slot;
 union U0035f4dc { Slot292b40* v; u8 c; };
-extern U0035f4dc D_0035f4dc;
+extern U0035f4dc unit_load_queue;
 union U0035f4e0 { s16 v; u8 c; };
-extern U0035f4e0 D_0035f4e0;
+extern U0035f4e0 unit_load_queue_count;
 s32 Tz__UnitLoad__isLoad(s16 id);
 s32 unitload_has_id(s16 id);
 void unitload_reset_requests(void);
@@ -6840,7 +6840,7 @@ extern f32 D_0036d4a8;
 
 // --------------------
 // 0014a500: per-frame update of the full-screen Ft4 sprite (store/load image, UVs, rotation)
-extern u8 D_00349270[];
+extern u8 dk_blur_ft4[];
 extern f32 D_00349390;
 extern s32 D_00349394;
 extern f32 D_00349398;
@@ -7211,7 +7211,7 @@ struct E10a1d0 {
     Cb10a1d0 pre;
     Cb10a1d0 post;
 };
-extern s32 D_00340ed4;
+extern s32 kn_vu1draw_pass_id;
 extern u8 kn_vu1draw_context[];
 u32 f10a1d0_w(s32, s32, u8) asm("gs_alpha_for_blend_mode");
 u32 f10a1d0_h(s32, s32, u8) asm("gs_test_for_blend_mode");

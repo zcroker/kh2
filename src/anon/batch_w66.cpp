@@ -151,8 +151,8 @@ S199b* func_00199718(S199b* p, u32 a, s32 k);  // 0x00199718: definition moved i
 struct N1b { u32 f0; N1b* next; u8 pad[32]; };
 struct Pool1b { N1b items[16]; s32 freeIdx[16]; s32 nfree; };
 struct List1b { N1b* head; N1b* tail; };
-extern Pool1b D_01d44108;
-extern List1b D_01d44100;
+extern Pool1b ys_light_pool;
+extern List1b ys_light_list;
 // 001b1ab8: moved to src/anon/unit_001b14d8.cpp
 // ---- 001b9380
 struct O1b9 { u8 pad[2228]; O1b9* next; u8 pad2[245]; u8 prio; };

@@ -1,4 +1,4 @@
-// YS::LIGHT effect record (40 bytes; 16 in the pool at D_01d44108, live ones linked from D_01d44100).
+// YS::LIGHT effect record (40 bytes; 16 in the pool at ys_light_pool, live ones linked from ys_light_list).
 // Same layout as Eff1b1560 in unit_001b14d8.cpp, which names the colour part for the frame task.
 #ifndef UNIT_001B14D8_OBJ_H
 #define UNIT_001B14D8_OBJ_H

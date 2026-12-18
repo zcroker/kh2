@@ -256,7 +256,7 @@ void Tz__LMMU__LoopAll(void);  // 0x0024fd28: definition moved into src/anon/uni
 namespace n00252d88 {
 extern "C" {
 extern void* alca_layout;
-extern s16* D_0035ee90[3];
+extern s16* alca_table[3];
 s32 dk_obj2d_is_registered(void*);
 s32 func_0023f0c0(void*);
 s32 func_00287bc0(void);

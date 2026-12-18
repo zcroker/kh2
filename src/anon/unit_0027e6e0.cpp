@@ -26,8 +26,8 @@
 // 0027e6e0 (was src/tozawa/simple_stat.cpp)
 namespace Tz { // method 0027e6e0
 extern u32 simple_stat_sprite asm("simple_stat_sprite");
-extern s8 D_0035f24c asm("D_0035f24c");
-extern u8 D_00374050 asm("D_00374050");
+extern s8 simple_stat_index asm("simple_stat_index");
+extern u8 simple_stat_table asm("simple_stat_table");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0028dac8(...) asm("func_0028dac8");
 /*TARGET 0027e6e0*/
@@ -36,8 +36,8 @@ void SimpleStat_FadeOut() {
     if (dk_obj2d_is_registered(simple_stat_sprite) == 0) {
         return;
     }
-    s32 i = (s32)D_0035f24c;
-    u32 ptab = (u32)&D_00374050 + i * 6;
+    s32 i = (s32)simple_stat_index;
+    u32 ptab = (u32)&simple_stat_table + i * 6;
     s16 target = ((SimpleStatEnt*)ptab)->field_2;
     if (dk_obj2d_is_registered(simple_stat_sprite) == 0) {
         return;

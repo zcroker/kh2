@@ -31,7 +31,7 @@ namespace n002ca0e0 {
 extern char dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
 extern char dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern char tz_layout_vtable[] asm("tz_layout_vtable");
-extern u8* D_00361e28 asm("D_00361e28");
+extern u8* dk_wm_glanding_instance asm("dk_wm_glanding_instance");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
@@ -60,7 +60,7 @@ void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) {
     p->menu_no = 0;
     p->jump_on_exit = 0;
     p->field_288 = 0;
-    *(u32*)&D_00361e28 = (u32)p;
+    *(u32*)&dk_wm_glanding_instance = (u32)p;
     pad_set_button_map(3);
     func_002c5f48();
 }
@@ -84,7 +84,7 @@ void func_0028d140(void*) asm("func_0028d140");
 void pad_set_button_map(s32) asm("pad_set_button_map");
 void func_002c5f48(void) asm("func_002c5f48");
 
-extern union { WMGlanding* v; u8 c; } D_00361e28 asm("D_00361e28");
+extern union { WMGlanding* v; u8 c; } dk_wm_glanding_instance asm("dk_wm_glanding_instance");
 void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) asm("dk__WM_GLANDING__WM_GLANDING");
 void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
     *(u32*)&p->layout.vt = (u32)dk_obj2d_vtable;
@@ -101,7 +101,7 @@ void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
     p->menu_no = 0;
     p->jump_on_exit = 0;
     p->field_288 = 0;
-    D_00361e28.v = p;
+    dk_wm_glanding_instance.v = p;
     pad_set_button_map(3);
     func_002c5f48();
 }
@@ -111,7 +111,7 @@ void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
 namespace n002ca200 {
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
-extern u8* D_00361e28 asm("D_00361e28");
+extern u8* dk_wm_glanding_instance asm("dk_wm_glanding_instance");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
@@ -122,7 +122,7 @@ void func_002ca200(WMGlanding* o) asm("func_002ca200");
 void func_002ca200(WMGlanding* o)
 {
     *(u8**)&o->vtbl = dk_wm_glanding_vtable;
-    D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
+    dk_wm_glanding_instance = dk_wm_glanding_instance == (u8*)o ? 0 : dk_wm_glanding_instance;
     dk__WM_TOTAL_INFO__start((u8*)o);
     *(u8**)&o->light_cur.vt = dk_sprite_vtable;
     func_00239870((u8*)&o->light_cur.seq);
@@ -139,7 +139,7 @@ void func_002ca200(WMGlanding* o)
 namespace n002ca290 {
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
-extern u8* D_00361e28 asm("D_00361e28");
+extern u8* dk_wm_glanding_instance asm("dk_wm_glanding_instance");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
@@ -150,7 +150,7 @@ void func_002ca290(WMGlanding* o) asm("func_002ca290");
 void func_002ca290(WMGlanding* o)
 {
     *(u8**)&o->vtbl = dk_wm_glanding_vtable;
-    D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
+    dk_wm_glanding_instance = dk_wm_glanding_instance == (u8*)o ? 0 : dk_wm_glanding_instance;
     dk__WM_TOTAL_INFO__start((u8*)o);
     *(u8**)&o->light_cur.vt = dk_sprite_vtable;
     func_00239870((u8*)&o->light_cur.seq);
@@ -168,7 +168,7 @@ namespace n002ca320 {
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 typedef void (*VFn2)(void*, void*);
 extern u8 dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
-extern u8* D_00361e28 asm("D_00361e28");
+extern u8* dk_wm_glanding_instance asm("dk_wm_glanding_instance");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
@@ -187,7 +187,7 @@ void dk__WM_GLANDING__dtor_delete(WMGlanding* o) asm("dk__WM_GLANDING__dtor_dele
 void dk__WM_GLANDING__dtor_delete(WMGlanding* o)
 {
     *(u8**)&o->vtbl = dk_wm_glanding_vtable;
-    D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
+    dk_wm_glanding_instance = dk_wm_glanding_instance == (u8*)o ? 0 : dk_wm_glanding_instance;
     dk__WM_TOTAL_INFO__start((u8*)o);
     *(u8**)&o->light_cur.vt = dk_sprite_vtable;
     func_00239870((u8*)&o->light_cur.seq);
@@ -542,7 +542,7 @@ extern "C" u32 func_002cab48(...) asm("func_002cab48");
 
 
 u32 func_002cab58() asm("func_002cab58");
-extern u32 D_00361e28_cab58 asm("D_00361e28");
+extern u32 D_00361e28_cab58 asm("dk_wm_glanding_instance");
 u32 func_002cab58() {
     u32 v = D_00361e28_cab58;
     if (v != 0) {
@@ -562,7 +562,7 @@ void func_002cab98(u32 a0) asm("func_002cab98");
 void func_002cab98(u32 a0) {
     u32 s1 = a0;
 
-    if (D_00361e28 != 0) {
+    if (dk_wm_glanding_instance != 0) {
         return;
     }
 

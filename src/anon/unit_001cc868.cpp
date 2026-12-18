@@ -2,7 +2,7 @@
 #include "unit_001cc868_obj.h"
 
 // YS::PRIZE / PRIZE_CA, second part (0x1cc868-0x1cd078): prize motion callbacks (fall, scatter,
-// fly to the owner), the pick-up area check, a second effect set (D_003520c0) and the
+// fly to the owner), the pick-up area check, a second effect set (ys_prize_tt_effect) and the
 // HP-orb drop on hit. unit_001cc048.cpp has the start of the file.
 
 extern "C" {
@@ -199,9 +199,9 @@ void YS__OBJ__VTABLE_PRIZE_CA__exec(u8* p) {
 
 void func_001ccdf0(void) {}
 
-// ---- the second effect set (vtable ys_prize_tt_vtable, instance D_003520c0)
+// ---- the second effect set (vtable ys_prize_tt_vtable, instance ys_prize_tt_effect)
 extern u8 ys_prize_tt_vtable;
-extern void* D_003520c0;
+extern void* ys_prize_tt_effect;
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001a4e30(...);
 void func_001a4e30v(void*) asm("func_001a4e30");
@@ -215,7 +215,7 @@ u32 YS__PRIZE_TT__PRIZE_TT_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&ys_prize_tt_vtable;
     ((YsVtHead*)r16)->vt = r15;
-    *(u32*)&D_003520c0 = r16;
+    *(u32*)&ys_prize_tt_effect = r16;
     return r2;
 }
 
@@ -227,7 +227,7 @@ u32 YS__PRIZE_TT__PRIZE_TT(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&ys_prize_tt_vtable;
     ((YsVtHead*)r16)->vt = r15;
-    *(u32*)&D_003520c0 = r16;
+    *(u32*)&ys_prize_tt_effect = r16;
     return r2;
 }
 
@@ -235,7 +235,7 @@ u32 YS__PRIZE_TT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_tt_vtable;
     ((YsVtHead*)r4)->vt = r14;
-    *(u32*)&D_003520c0 = 0u;
+    *(u32*)&ys_prize_tt_effect = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = (u32 (*)(u32, u32, u32, u32))func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -245,7 +245,7 @@ u32 YS__PRIZE_TT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_tt_vtable;
     ((YsVtHead*)r4)->vt = r14;
-    *(u32*)&D_003520c0 = 0u;
+    *(u32*)&ys_prize_tt_effect = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = (u32 (*)(u32, u32, u32, u32))func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
     return r2;
@@ -253,7 +253,7 @@ u32 YS__PRIZE_TT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 void YS__PRIZE_TT__dtor_delete(void* p) {
     *(void**)p = &ys_prize_tt_vtable;
-    D_003520c0 = 0;
+    ys_prize_tt_effect = 0;
     func_001a4e30v(p);
     func_00105110(p);
 }
@@ -261,10 +261,10 @@ void YS__PRIZE_TT__dtor_delete(void* p) {
 extern u8 D_0036e278[][16];
 u8* prize_appear_scattered(void*, void*, void*);
 void YS__PRIZE_TT__Scatter(void* a0, s32 a1, s32 n) {
-    if (D_003520c0) {
+    if (ys_prize_tt_effect) {
         s32 i;
         for (i = 0; i < n; i++) {
-            u8* r = prize_appear_scattered(D_003520c0, D_0036e278[a1], a0);
+            u8* r = prize_appear_scattered(ys_prize_tt_effect, D_0036e278[a1], a0);
             ((YsPrizeEffect*)r)->flags |= 4;
         }
     }

@@ -1,5 +1,5 @@
 #pragma once
-// Tz::SimpleStat table at D_00374050 (6-byte entries, indexed by D_0035f24c).
+// Tz::SimpleStat table at simple_stat_table (6-byte entries, indexed by simple_stat_index).
 #include "../common/types.h"
 #include <stddef.h>
 

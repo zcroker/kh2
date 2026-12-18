@@ -2159,12 +2159,12 @@ namespace n0016c750 {
 struct Pair {
     u32 a, b;
 };
-extern u32 D_004f6288 asm("D_004f6288");
+extern u32 ys_vm_allocator asm("ys_vm_allocator");
 extern Pair D_004f6290 asm("D_004f6290");
 /*TARGET 0016c750*/
 void YS__VM__Init(u32 a) asm("YS__VM__Init");
 void YS__VM__Init(u32 a) {  // list_init_global
-    D_004f6288 = a;
+    ys_vm_allocator = a;
     D_004f6290.b = 0;
     D_004f6290.a = 0;
 }

@@ -19,7 +19,7 @@ struct YsGameOverSub {
 };
 
 
-// Game-over manager, 0x50 bytes (allocated by gameover_create), current one at D_00350df0.
+// Game-over manager, 0x50 bytes (allocated by gameover_create), current one at ys_gameover_instance.
 struct YsGameOver {
     s32 mode;               // 0x00 (0..3, set by YS__GAMEOVER__GAMEOVER)
     s32 field_04;           // 0x04

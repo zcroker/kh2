@@ -1501,13 +1501,13 @@ void func_0023fa08(void*, void*) asm("func_0023fa08");
 // 0x00263d70: definition moved into src/anon/unit_002632d0.cpp
 
 
-extern u8 D_0035f3a8[] asm("D_0035f3a8");
+extern u8 lead_data_layfile[] asm("lead_data_layfile");
 void* func_002537c8(u32) asm("func_002537c8");
 void PauseTaskSetup(...) asm("_ZN2Tz14PauseTaskSetupEz");
 /*TARGET 0026ec70*/
 void PauseTaskSetup(...) asm("_ZN2Tz14PauseTaskSetupEz");
 void PauseTaskSetup(...) {
-    func_0023fa08(D_0035f3a8, func_002537c8(0));
+    func_0023fa08(lead_data_layfile, func_002537c8(0));
 }
 }  // namespace n0026ec70
 

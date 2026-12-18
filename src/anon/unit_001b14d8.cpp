@@ -10,18 +10,18 @@
 extern "C" {
 // 0x1b14d8: resets the pool and list and starts the per-frame task (exit hook 0x1b18e8).
 struct T2_001b14d8 { u32 a, b; };
-extern T2_001b14d8 D_01d44100;
+extern T2_001b14d8 ys_light_list;
 struct Sub_001b14d8 { u8 pad[640]; s32 arr[16]; };
-extern Sub_001b14d8 D_01d44108;
+extern Sub_001b14d8 ys_light_pool;
 extern s32 D_01d443c8;
 extern u8 D_00350e8c;
 void YS__LIGHT__Exec();
 void func_001b18e8();
 u8* func_00102c18_14d8(u32, u32, void (*)()) asm("func_00102c18");
 void YS__LIGHT__Init() {
-    D_01d44100.a = 0;
-    D_01d44100.b = 0;
-    for (s32 i = 0; i < 16; i++) D_01d44108.arr[i] = i;
+    ys_light_list.a = 0;
+    ys_light_list.b = 0;
+    for (s32 i = 0; i < 16; i++) ys_light_pool.arr[i] = i;
     D_01d443c8 = 16;
     D_00350e8c = 0;
     *(void (**)())(func_00102c18_14d8(1, 42000, YS__LIGHT__Exec) + 48) = func_001b18e8;
@@ -57,7 +57,7 @@ static inline void Mod1b1560(Col1b1560* d, const Col1b1560* s, f32 t)
 }  // namespace u1b14d8_frame
 
 extern "C" {
-extern u1b14d8_frame::Eff1b1560* D_01d44100_e asm("D_01d44100");
+extern u1b14d8_frame::Eff1b1560* D_01d44100_e asm("ys_light_list");
 u1b14d8_frame::Fog1b1560* f1b1560_getFogDefault(void) asm("_ZN2dk8MapColor13getFogDefaultEv");
 s32 func_001b1b58_e(u1b14d8_frame::Eff1b1560*) asm("fade_exec_is_active");
 void func_001b1ab8_e(u1b14d8_frame::Eff1b1560*) asm("YS__LIGHT__destroy");
@@ -116,8 +116,8 @@ struct List1b { N1b* head; N1b* tail; };
 }  // namespace u1b14d8_list
 
 extern "C" {
-extern u1b14d8_list::List1b D_01d44100_l asm("D_01d44100");
-extern u1b14d8_list::Pool1b D_01d44108_l asm("D_01d44108");
+extern u1b14d8_list::List1b D_01d44100_l asm("ys_light_list");
+extern u1b14d8_list::Pool1b D_01d44108_l asm("ys_light_pool");
 void YS__LIGHT__destroy(u1b14d8_list::N1b* n);
 void func_001b18e8() {
     using namespace u1b14d8_list;
@@ -131,9 +131,9 @@ void func_001b18e8() {
 
 // 0x1b1928: YS::LIGHT::Create(int): takes an effect from the pool, initialises it and appends it.
 struct LightPool { u8 ent[16][40]; s32 idx[16]; s32 count; };
-extern LightPool D_01d44108_c asm("D_01d44108");
+extern LightPool D_01d44108_c asm("ys_light_pool");
 struct LightList { u8* head; u8* tail; };
-extern LightList D_01d44100_c asm("D_01d44100");
+extern LightList D_01d44100_c asm("ys_light_list");
 void YS__LIGHT__Create(u8*, s32);
 u8* ys_light_create(s32 t) asm("_ZN2YS5LIGHT6CreateEi");
 u8* ys_light_create(s32 t) {
@@ -255,25 +255,25 @@ void fade_to_zero(u8* light, f32 a1) {
 
 // ---- 0x1b1c38: static initialiser (kept as a plain function) and its _GLOBAL__I_ stub (0x1b1d00).
 namespace n001b1c38 {
-extern struct { u32 a, b; } D_01d44100 asm("D_01d44100");
-extern u8 D_01d44108[] asm("D_01d44108");
+extern struct { u32 a, b; } ys_light_list asm("ys_light_list");
+extern u8 ys_light_pool[] asm("ys_light_pool");
 void zero_one_word(void*) asm("_Z13zero_one_wordPv");
 void index_pool_init16(void*) asm("index_pool_init16");
 void YS__LIGHT__static_init_destruct(u32 a, u32 b) asm("_Z31YS__LIGHT__static_init_destructjjjj");
 void YS__LIGHT__static_init_destruct(u32 a, u32 b)
 {
     if (b == 0xffff && a == 1) {
-        D_01d44100.a = 0;
-        D_01d44100.b = 0;
+        ys_light_list.a = 0;
+        ys_light_list.b = 0;
     }
     if (b == 0xffff && a == 1) {
-        u8* p = D_01d44108;
+        u8* p = ys_light_pool;
         for (s32 i = 15; i != -1; i--) {
             ((YsLight*)p)->fade_step = ((YsLight*)p)->fade = 0.0f;
             zero_one_word(p + 16);
             p += 40;
         }
-        index_pool_init16(D_01d44108);
+        index_pool_init16(ys_light_pool);
     }
 }
 void YS__LIGHT__static_init(void) asm("YS__LIGHT__static_init");

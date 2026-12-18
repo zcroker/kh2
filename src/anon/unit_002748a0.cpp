@@ -1420,7 +1420,7 @@ u32 jiminy_destroy_menu_obj(u32 a0) {
 namespace n00276410 {
 u32 func_002537c8(u32) asm("func_002537c8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
-extern char D_0035f3a8[] asm("D_0035f3a8");
+extern char lead_data_layfile[] asm("lead_data_layfile");
 /*TARGET 00276410*/
 // 0x002691c8: definition moved into src/anon/unit_00268b30.cpp
 
@@ -1428,7 +1428,7 @@ void jiminy_set_lead_text(void) asm("jiminy_set_lead_text");
 // 0x002691c8: definition moved into src/anon/unit_00268b30.cpp
 
 void jiminy_set_lead_text(void) {
-    func_0023fa08((u32)D_0035f3a8, func_002537c8(3));
+    func_0023fa08((u32)lead_data_layfile, func_002537c8(3));
 }
 }  // namespace n00276410
 

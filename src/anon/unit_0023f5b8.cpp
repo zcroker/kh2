@@ -491,7 +491,7 @@ u32 layfile_free_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 namespace n0023fb00 {
 void save_stack_alloc(void) asm("save_stack_alloc");
 extern s32 D_0035ebe0 asm("D_0035ebe0");
-extern s32 D_0035ebec asm("D_0035ebec");
+extern s32 save_stack_count asm("save_stack_count");
 /*TARGET 0023fb00*/
 // 0x002346c0: definition moved into src/anon/unit_002335e8.cpp
 
@@ -501,7 +501,7 @@ void save_stack_open(s32 a) asm("save_stack_open");
 void save_stack_open(s32 a) {
     D_0035ebe0 = a;
     save_stack_alloc();
-    D_0035ebec = 0;
+    save_stack_count = 0;
 }
 }  // namespace n0023fb00
 
@@ -509,13 +509,13 @@ void save_stack_open(s32 a) {
 namespace n0023fb28 {
 void save_stack_free(void) asm("save_stack_free");
 extern u32 D_0035ebe0 asm("D_0035ebe0");
-extern u32 D_0035ebec asm("D_0035ebec");
+extern u32 save_stack_count asm("save_stack_count");
 /*TARGET 0023fb28*/
 void save_stack_close(void) asm("save_stack_close");
 void save_stack_close(void) {
     save_stack_free();
     D_0035ebe0 = 0;
-    D_0035ebec = 0;
+    save_stack_count = 0;
 }
 }  // namespace n0023fb28
 
@@ -557,14 +557,14 @@ struct SaveStackV { u32 f_0; u32 f_4; };
 namespace n0023fbc8 {
 u32 global_heap_alloc_caller(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24global_heap_alloc_callerjjjjjjjj");
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
-extern u8 D_0035ebf0 asm("D_0035ebf0");
+extern u8 save_stack_table asm("save_stack_table");
 extern u8 D_0035ebe8 asm("D_0035ebe8");
 extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
 /*TARGET 0023fbc8*/
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 u32 save_stack_alloc(void) {
     u32 result = ((u32(*)(u32))global_heap_alloc_caller)(128);
-    *(u32*)((u8*)&D_0035ebf0) = result;
+    *(u32*)((u8*)&save_stack_table) = result;
     result = ((u32(*)(u32))global_heap_alloc_caller)(256);
     *(u32*)((u8*)&D_0035ebe8) = result;
     D_0035ebe0.f_4 = result;
@@ -576,13 +576,13 @@ u32 save_stack_alloc(void) {
 namespace n0023fc08 {
 void global_heap_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23global_heap_free_if_setjjjjjjjj");
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
-extern u8 D_0035ebf0 asm("D_0035ebf0");
+extern u8 save_stack_table asm("save_stack_table");
 extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
 extern u8 D_0035ebe8 asm("D_0035ebe8");
 /*TARGET 0023fc08*/
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
 u32 save_stack_free(void) {
-    ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&D_0035ebf0));
+    ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&save_stack_table));
     u32 result = ((u32(*)(u32))global_heap_free_if_set)(D_0035ebe0.f_4);
     *(u32*)((u8*)&D_0035ebe8) = 0;
     return result;
@@ -591,7 +591,7 @@ u32 save_stack_free(void) {
 
 // 0023fc40 (was src/anon/auto80_199_queue.cpp)
 namespace n0023fc40 {
-// One 8-byte entry of the save stack table at D_0035ebf0 (D_0035ebec entries used, data copied to D_0035ebe8).
+// One 8-byte entry of the save stack table at save_stack_table (save_stack_count entries used, data copied to D_0035ebe8).
 struct SaveStackEnt {
     u32 ptr;          // 0x0 copy destination
     u32 size;         // 0x4 bytes copied
@@ -605,22 +605,22 @@ u32 save_stack_push(u32 a0, u32 sizeArg) {
     u32 result = memcpy(t7, a0, size);
 
     u32 ptr = D_0035ebe8;
-    u32 t6 = D_0035ebec;
-    u32 t7a = D_0035ebf0;
+    u32 t6 = save_stack_count;
+    u32 t7a = save_stack_table;
     t6 = t6 << 3;
     ((SaveStackEnt*)(t6 + t7a))->ptr = ptr;
 
-    u32 t7b = D_0035ebec;
-    u32 t6a = D_0035ebf0;
+    u32 t7b = save_stack_count;
+    u32 t6a = save_stack_table;
     t7b = t7b << 3;
     ((SaveStackEnt*)(t7b + t6a))->size = size;
 
     u32 t6b = D_0035ebe8;
-    u32 t7c = D_0035ebec;
+    u32 t7c = save_stack_count;
     t6b = t6b + size;
     D_0035ebe8 = t6b;
     t7c = t7c + 1;
-    D_0035ebec = t7c;
+    save_stack_count = t7c;
     return result;
 }
 }  // namespace n0023fc40
@@ -631,16 +631,16 @@ namespace n0023fcd0 {
 // Pops the top entry of a stack and makes its first word current.
 struct S23f { u32 a; u32 b; };
 extern u32 D_0035ebe8 asm("D_0035ebe8");
-extern s32 D_0035ebec asm("D_0035ebec");
-extern S23f* D_0035ebf0 asm("D_0035ebf0");
+extern s32 save_stack_count asm("save_stack_count");
+extern S23f* save_stack_table asm("save_stack_table");
 void memcpy(u32, u32, u32) asm("memcpy");
 /*TARGET 0023fcd0*/
 void save_stack_pop(u32 x) asm("save_stack_pop");
 void save_stack_pop(u32 x) {
-    S23f* e = &D_0035ebf0[D_0035ebec];
+    S23f* e = &save_stack_table[save_stack_count];
     memcpy(x, e[-1].a, e[-1].b);
     D_0035ebe8 = e[-1].a;
-    D_0035ebec--;
+    save_stack_count--;
 }
 }  // namespace n0023fcd0
 
@@ -648,9 +648,9 @@ void save_stack_pop(u32 x) {
 namespace n0023fd30 {
 /*TARGET 0023fd30*/
 u32 global_flag_nonzero(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19global_flag_nonzerojjjj");
-extern s32 D_0035ebec asm("D_0035ebec");
+extern s32 save_stack_count asm("save_stack_count");
 u32 global_flag_nonzero(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_flag_nonzero
-    return 0 < D_0035ebec;
+    return 0 < save_stack_count;
 }
 }  // namespace n0023fd30
 

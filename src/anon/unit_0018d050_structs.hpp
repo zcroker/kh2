@@ -108,7 +108,7 @@ struct YsAttackCheckTimer {
     f32 time;                   // 0x04 counts down by D_00349e10
 };
 
-// YS::ATTACK_CHECK (size 0x54, list D_01d49350 linked through next).
+// YS::ATTACK_CHECK (size 0x54, list ys_attack_check_list linked through next).
 struct YsAttackCheck {
     YsAtkBtlObj* owner;         // 0x00
     u32 hit_bits[8];            // 0x04 one bit per attack id

@@ -126,7 +126,7 @@ namespace n0024e9c0 {
 s32 func_001a6d08(s32) asm("func_001a6d08");
 union UP { u8* p; s32 i; };
 extern s32 D_00372308[] asm("D_00372308");
-extern UP D_0035ee18[] asm("D_0035ee18");
+extern UP ttmy_cmark_items[] asm("ttmy_cmark_items");
 extern s32 ttmy_layout asm("ttmy_layout");
 u8* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32) asm("Tz__MenuItem__start");
 s32 to_28dbf8_entry6(s32) asm("to_28dbf8_entry6");
@@ -139,9 +139,9 @@ void Tz__TTMY__SetupCMark(void) {
     for (s32 i = 0; i < 5; i++) {
         s32 id = D_00372308[i];
         if (id == 0 || func_001a6d08(id)) {
-            D_0035ee18[i].p = Tz__MenuItem__start(0, 2, 2, ttmy_layout, -1, 0);
-            ((DkSprite*)D_0035ee18[i].p)->sq_num = 1;
-            u8* o = D_0035ee18[i].p;
+            ttmy_cmark_items[i].p = Tz__MenuItem__start(0, 2, 2, ttmy_layout, -1, 0);
+            ((DkSprite*)ttmy_cmark_items[i].p)->sq_num = 1;
+            u8* o = ttmy_cmark_items[i].p;
             ((DkSprite*)o)->parent_seq = to_28dbf8_entry6(i);
             dk__Obj2D__DoubleSuicideOn(o);
             if (((DkSprite*)o)->parent_seq) {
@@ -157,21 +157,21 @@ void Tz__TTMY__SetupCMark(void) {
 // 0024eac0 (was src/anon/batch_w54.cpp)
 namespace n0024eac0 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
-extern u8* D_0035ee18[5] asm("D_0035ee18");
+extern u8* ttmy_cmark_items[5] asm("ttmy_cmark_items");
 void func_00138c10(void*, s32) asm("func_00138c10");
 /*TARGET 0024eac0*/
 void Tz__TTMY__CloseHelpWin(void) asm("Tz__TTMY__CloseHelpWin");
 void Tz__TTMY__CloseHelpWin(void) {
     s32 i;
     for (i = 0; i < 5; i++) {
-        if (D_0035ee18[i]) {
-            if (dk_obj2d_is_registered(D_0035ee18[i])) {
-                if (((DkSprite*)D_0035ee18[i])->anim != 2) {
-                    func_00138c10(D_0035ee18[i], 2);
-                    ((DkSprite*)D_0035ee18[i])->sq_num = -1;
+        if (ttmy_cmark_items[i]) {
+            if (dk_obj2d_is_registered(ttmy_cmark_items[i])) {
+                if (((DkSprite*)ttmy_cmark_items[i])->anim != 2) {
+                    func_00138c10(ttmy_cmark_items[i], 2);
+                    ((DkSprite*)ttmy_cmark_items[i])->sq_num = -1;
                 }
             } else {
-                D_0035ee18[i] = 0;
+                ttmy_cmark_items[i] = 0;
             }
         }
     }
@@ -188,14 +188,14 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 // 0x00232498: definition moved into src/anon/unit_00231500.cpp
 
 // ---- 0024eb50
-extern VObj* D_0035ee18[5] asm("D_0035ee18");
+extern VObj* ttmy_cmark_items[5] asm("ttmy_cmark_items");
 /*TARGET 0024eb50*/
 void ttmy_leave_cmarks(void) asm("ttmy_leave_cmarks");
 void ttmy_leave_cmarks(void) {
     for (s32 i = 0; i < 5; i++) {
-        if (D_0035ee18[i]) {
-            if (dk_obj2d_is_registered(D_0035ee18[i])) D_0035ee18[i]->vt[5](D_0035ee18[i]);
-            else D_0035ee18[i] = 0;
+        if (ttmy_cmark_items[i]) {
+            if (dk_obj2d_is_registered(ttmy_cmark_items[i])) ttmy_cmark_items[i]->vt[5](ttmy_cmark_items[i]);
+            else ttmy_cmark_items[i] = 0;
         }
     }
 }
@@ -425,7 +425,7 @@ namespace n0024f070 {
 struct W93Mdl { u8 pad[392]; s32 f392; u8 p2[408 - 396]; u32 f408; u8 p3[432 - 412]; s32 f432; };
 struct W93Six { s16 id; s16 pad; s16 val; };
 extern s32 D_0035ee2c asm("D_0035ee2c");
-extern s32 D_0035ee18[] asm("D_0035ee18");
+extern s32 ttmy_cmark_items[] asm("ttmy_cmark_items");
 extern u32 D_003723b8[] asm("D_003723b8");
 union W93MdlP { W93Mdl* p; s32 i; };
 extern W93MdlP ttmy_sel_item asm("ttmy_sel_item");
@@ -446,7 +446,7 @@ void Tz__TTMY__CreateHelpWin(s32 idx)
     s32 prev = D_0035ee2c;
     D_0035ee2c = idx;
     s32 r = word_table_372368();  // word_table_372368
-    u32 res = D_003723b8[D_0035ee18[idx] ? idx + 5 : idx];
+    u32 res = D_003723b8[ttmy_cmark_items[idx] ? idx + 5 : idx];
     if (!dk_obj2d_is_registered(ttmy_sel_item.p)) {
         W93Six* e = &D_00372390[r];
         ttmy_sel_item.p = Tz__MenuItem__start(e->id, 2, 2, ttmy_layout, res, 0);

@@ -22,13 +22,13 @@ struct W212P { u32 a, b; void clr() { this->a = 0; this->b = 0; } };
 extern u32 D_01d49328[8] asm("D_01d49328");
 extern u32 D_01d49348 asm("D_01d49348");
 extern u32 D_01d4934c asm("D_01d4934c");
-extern W212P D_01d49350 asm("D_01d49350");
+extern W212P ys_attack_check_list asm("ys_attack_check_list");
 void YS__ATTACK_CHECK__Init() asm("YS__ATTACK_CHECK__Init");
 void YS__ATTACK_CHECK__Init() {
     for (s32 i = 7; i >= 0; i--) D_01d49328[7 - i] = 0;
     D_01d4934c = 256;
     D_01d49348 = 0;
-    D_01d49350.clr();
+    ys_attack_check_list.clr();
 }
 }  // namespace n001bff88
 
@@ -85,7 +85,7 @@ s32 new_combo_group(void) {
 // ---- 001c00c0 gap
 namespace n001c00c0 {
 struct L_001c00c0 { YsAttackCheck* head; YsAttackCheck* tail; };
-extern L_001c00c0 D_01d49350 asm("D_01d49350");
+extern L_001c00c0 ys_attack_check_list asm("ys_attack_check_list");
 void func_001c00c0(YsAttackCheck* p, u32 owner) asm("func_001c00c0");
 void func_001c00c0(YsAttackCheck* p, u32 owner) {
     p->owner = (YsAtkBtlObj*)owner;
@@ -95,7 +95,7 @@ void func_001c00c0(YsAttackCheck* p, u32 owner) {
     p->combo_timer_bits = 0;
     YsAttackCheckTimer* q = p->timers;
     for (s32 n = 3; n != -1; n--) { q->attack_id = 0; q++; }
-    L_001c00c0* l = &D_01d49350;
+    L_001c00c0* l = &ys_attack_check_list;
     if (!l->tail) {
         l->tail = p;
         l->head = p;
@@ -131,7 +131,7 @@ struct PoolI {
     ~PoolI() {}
 } __attribute__((aligned(16)));
 struct L_001c0150 { YsAttackCheck* head; YsAttackCheck* tail; };
-extern L_001c0150 D_01d49350 asm("D_01d49350");
+extern L_001c0150 ys_attack_check_list asm("ys_attack_check_list");
 void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 owner) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 owner) {
     p->owner = (YsAtkBtlObj*)owner;
@@ -141,7 +141,7 @@ void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 owner) {
     p->combo_timer_bits = 0;
     YsAttackCheckTimer* q = p->timers;
     for (s32 n = 3; n != -1; n--) { q->attack_id = 0; q++; }
-    L_001c0150* l = &D_01d49350;
+    L_001c0150* l = &ys_attack_check_list;
     if (!l->tail) {
         l->tail = p;
         l->head = p;
@@ -157,20 +157,20 @@ void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 owner) {
 // ---- 001c01e0 gap
 namespace n001c01e0 {
 struct L_001c01e0 { YsAttackCheck* head; YsAttackCheck* tail; };
-extern L_001c01e0 D_01d49350 asm("D_01d49350");
+extern L_001c01e0 ys_attack_check_list asm("ys_attack_check_list");
 #define NX(o) ((o)->next)
 void func_001c01e0(YsAttackCheck* p) asm("func_001c01e0");
 void func_001c01e0(YsAttackCheck* p) {
     YsAttackCheck* prev;
-    if (p == D_01d49350.head) {
-        D_01d49350.head = NX(p);
+    if (p == ys_attack_check_list.head) {
+        ys_attack_check_list.head = NX(p);
         prev = 0;
     } else {
-        prev = D_01d49350.head;
+        prev = ys_attack_check_list.head;
         while (NX(prev) != p) prev = NX(prev);
         NX(prev) = NX(p);
     }
-    if (p == D_01d49350.tail) D_01d49350.tail = prev;
+    if (p == ys_attack_check_list.tail) ys_attack_check_list.tail = prev;
     NX(p) = 0;
 }
 #undef NX
@@ -179,10 +179,10 @@ void func_001c01e0(YsAttackCheck* p) {
 // ---- 001c0248 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n001c0248 {
 u32 list_unlink_off80(u32, u32, u32, u32) asm("_Z17list_unlink_off80jjjj");
-extern u8 D_01d49350 asm("D_01d49350");
+extern u8 ys_attack_check_list asm("ys_attack_check_list");
 u32 YS__ATTACK_CHECK__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__ATTACK_CHECK__dtorjjjj");
 u32 YS__ATTACK_CHECK__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return list_unlink_off80((u32)&D_01d49350, a0, a2, a3);
+    return list_unlink_off80((u32)&ys_attack_check_list, a0, a2, a3);
 }
 }  // namespace n001c0248
 
@@ -302,12 +302,12 @@ void YS__ATTACK_CHECK__exec(U3_TmrSet* s) {
 // ---- 001c0560 from src/anon/batch_w24.cpp
 namespace n001c0560 {
 struct N80 { u8 _0[80]; N80* next; };
-extern N80* D_01d49350 asm("D_01d49350");
+extern N80* ys_attack_check_list asm("ys_attack_check_list");
 void YS__ATTACK_CHECK__exec(N80*) asm("YS__ATTACK_CHECK__exec");
 void YS__ATTACK_CHECK__Exec(void) asm("YS__ATTACK_CHECK__Exec");
 void YS__ATTACK_CHECK__Exec(void) {
     N80* n = 0;
-    while ((n = !n ? *(N80* volatile*)&D_01d49350 : n->next) != 0) YS__ATTACK_CHECK__exec(n);
+    while ((n = !n ? *(N80* volatile*)&ys_attack_check_list : n->next) != 0) YS__ATTACK_CHECK__exec(n);
 }
 }  // namespace n001c0560
 
@@ -316,15 +316,15 @@ namespace n001c05b0 {
 void unit_001bff88__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001bff88__static_init_destructjjjj");
 extern u32 D_01d49328[8] asm("D_01d49328");
 struct S1d49350 { u32 a, b; };
-extern S1d49350 D_01d49350 asm("D_01d49350");
+extern S1d49350 ys_attack_check_list asm("ys_attack_check_list");
 void unit_001bff88__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         u32* p = D_01d49328;
         for (s32 i = 7; i >= 0; i--) *p++ = 0;
     }
     if (b == 0xffff && a == 1) {
-        D_01d49350.a = 0;
-        D_01d49350.b = 0;
+        ys_attack_check_list.a = 0;
+        ys_attack_check_list.b = 0;
     }
 }
 }  // namespace n001c05b0

@@ -238,7 +238,7 @@ void func_0014a4f0(void) asm("func_0014a4f0");
 void func_0014a4f0(void) { D_0034926b_a[1] = 0; }
 
 // ---- Blur ----
-extern u8 D_00349270[] asm("D_00349270");
+extern u8 dk_blur_ft4[] asm("dk_blur_ft4");
 extern f32 D_00349390 asm("D_00349390");
 extern s32 D_00349394 asm("D_00349394");
 extern f32 D_00349398 asm("D_00349398");
@@ -271,27 +271,27 @@ void dk__Blur__update(void)
             D_0034939e = 0;
         }
         f14a500_loadImage(320);
-        f14a500_setGsUV(D_00349270, 0x80008, 0x82008, 0x1a080008, 0x1a082008);
-        f14a500_setGsTex0(D_00349270, 0x2000000264122800ULL);
-        dk__Ft4Base__setGsTex1(D_00349270, 0);
+        f14a500_setGsUV(dk_blur_ft4, 0x80008, 0x82008, 0x1a080008, 0x1a082008);
+        f14a500_setGsTex0(dk_blur_ft4, 0x2000000264122800ULL);
+        dk__Ft4Base__setGsTex1(dk_blur_ft4, 0);
     } else {
-        f14a500_setGsUV(D_00349270, 0x80008, 0x82008, 0x1c080008, 0x1c082008);
-        f14a500_setGsTex0(D_00349270, 0x2000000264120000ULL);
-        dk__Ft4Base__setGsTex1(D_00349270, 96);
+        f14a500_setGsUV(dk_blur_ft4, 0x80008, 0x82008, 0x1c080008, 0x1c082008);
+        f14a500_setGsTex0(dk_blur_ft4, 0x2000000264120000ULL);
+        dk__Ft4Base__setGsTex1(dk_blur_ft4, 96);
     }
-    f14a500_setXY(D_00349270, 256, 208);
+    f14a500_setXY(dk_blur_ft4, 256, 208);
     f32 rot;
     if (D_00349390 == 0.0f) rot = 0.0f;
     else {
-        rot = dk__Ft4Base__getRot(D_00349270);
+        rot = dk__Ft4Base__getRot(dk_blur_ft4);
         if ((s32)D_00349398 < D_00349394) {
             rot += D_00349390 * dk_vsync_func_frame_time;
             rot = f14a500_FixRadian(rot);
             D_00349398 += dk_vsync_func_frame_time;
         }
     }
-    f14a500_setRot(D_00349270, rot);
-    dk__Ft4__drawPacket(D_00349270);
+    f14a500_setRot(dk_blur_ft4, rot);
+    dk__Ft4__drawPacket(dk_blur_ft4);
     if (dk_blur_type == 1) f14a500_storeImage();
 }
 
@@ -307,20 +307,20 @@ void dk__Blur__init(void) {
     dk_blur_type = 0;
     D_00349390 = 0;
     D_00349398 = 0;
-    func_0014b208(D_00349270, 256, 208);
-    func_0013edd0(D_00349270, 0.0f);
-    func_0014b248(D_00349270, 112);
-    func_0013ee38(D_00349270, 340);
+    func_0014b208(dk_blur_ft4, 256, 208);
+    func_0013edd0(dk_blur_ft4, 0.0f);
+    func_0014b248(dk_blur_ft4, 112);
+    func_0013ee38(dk_blur_ft4, 340);
     D_0034939c = 0;
 }
 
 // 0014a768: dk::Blur::setBlurAlpha
 void Blur_setBlurAlpha(u8 a) asm("_ZN2dk4Blur12setBlurAlphaEh");
-void Blur_setBlurAlpha(u8 a) { func_0014b248(D_00349270, a); }
+void Blur_setBlurAlpha(u8 a) { func_0014b248(dk_blur_ft4, a); }
 
 // 0014a788: dk::Blur::setBlurXYSize
 void Blur_setBlurXYSize(u16 x, u16 y) asm("_ZN2dk4Blur13setBlurXYSizeEtt");
-void Blur_setBlurXYSize(u16 x, u16 y) { func_0014b208(D_00349270, (u16)(x * 2), (u16)(y * 2)); }
+void Blur_setBlurXYSize(u16 x, u16 y) { func_0014b208(dk_blur_ft4, (u16)(x * 2), (u16)(y * 2)); }
 
 // 0014a7b8: dk::Blur::setBlurRot
 void dk__Blur__setBlurRot(s32 n, f32 rot) asm("dk__Blur__setBlurRot");
@@ -352,14 +352,14 @@ void func_0014a830(u8* p) {
 }
 
 void dk__Ft4__Ft4_2(void*) asm("dk__Ft4__Ft4_2");
-extern u32 D_00349270_w asm("D_00349270");
+extern u32 D_00349270_w asm("dk_blur_ft4");
 extern u8 dk_rect_param_base_vtable[] asm("dk_rect_param_base_vtable");
 
 // 0014a868: static init/destroy of the blur sprite (built by the sprite C1 0x13ee88, destroyed by the
 // inline base dtor that only sets vptr 0x348698).
 void unit_00149fa8__static_init_and_destroy(int a, int b) asm("_Z38unit_00149fa8__static_init_and_destroyii");
 void unit_00149fa8__static_init_and_destroy(int a, int b) {
-    if (b == 0xffff && a == 1) dk__Ft4__Ft4_2(D_00349270);
+    if (b == 0xffff && a == 1) dk__Ft4__Ft4_2(dk_blur_ft4);
     if (b == 0xffff && a == 0) D_00349270_w = (u32)dk_rect_param_base_vtable;
 }
 

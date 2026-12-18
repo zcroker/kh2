@@ -439,7 +439,7 @@ extern u32 D_00347d70[] asm("D_00347d70");
 extern u32 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u32 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u32 dk_treasure_prize_info_vtable[] asm("dk_treasure_prize_info_vtable");
-extern u8* volatile D_00347d64 asm("D_00347d64");
+extern u8* volatile dk_treasure_info_manager asm("dk_treasure_info_manager");
 typedef u8* (*AllocFn)(void*, u32, u32);
 void dk_treasure_info_create_manager(void) asm("_Z31dk_treasure_info_create_managerv");
 void dk_treasure_info_create_manager(void) {
@@ -470,15 +470,15 @@ void dk_treasure_info_create_manager(void) {
     }
     prizeHead[0] = 0;
     prizeHead[1] = 0;
-    D_00347d64 = p;
-    dk__TREASURE_INFO__create(D_00347d64);
+    dk_treasure_info_manager = p;
+    dk__TREASURE_INFO__create(dk_treasure_info_manager);
 }
 }  // namespace n00137fb8
 
 // ---- 001380e8 from src/anon/tiny_auto80_queue.cpp
 namespace n001380e8 {
 void dk__TREASURE_INFO__exit(void) asm("_Z23dk__TREASURE_INFO__exitv");
-extern u32 D_00347d64_380e8 asm("D_00347d64");
+extern u32 D_00347d64_380e8 asm("dk_treasure_info_manager");
 void dk__TREASURE_INFO__exit(void) {
     u32 t7 = D_00347d64_380e8;
     if (t7 != 0u) {
@@ -503,16 +503,16 @@ void dk__Obj2D__hideGroup(u32) asm("dk__Obj2D__hideGroup");
 void dk__Obj2D__leaveGroup(u32) asm("dk__Obj2D__leaveGroup");
 struct G347 { u8 pad[0x20]; u32 f20; u8 p2[0xc]; u32 f30; u32 f34; u8 p3[0x29c0 - 0x38]; u32 f29c0; u32 f29c4; u32 f29c8; };
 union G347Ptr { G347* p; u32 w; };
-extern G347Ptr D_00347d64 asm("D_00347d64");
+extern G347Ptr dk_treasure_info_manager asm("dk_treasure_info_manager");
 void dk__TREASURE_INFO__off(void) asm("dk__TREASURE_INFO__off");
 void dk__TREASURE_INFO__off(void) {
     dk__Obj2D__hideGroup(13);
     dk__Obj2D__leaveGroup(13);
-    G347* p = D_00347d64.p;
+    G347* p = dk_treasure_info_manager.p;
     p->f20 = 1;
     p->f30 = 0;
     p->f34 = 0;
-    G347* q = D_00347d64.p;
+    G347* q = dk_treasure_info_manager.p;
     q->f29c0 = 1;
     q->f29c4 = 0;
     q->f29c8 = 0;
@@ -542,7 +542,7 @@ typedef struct Q
   u8 pad[0x30];
   Ring r;
 } Q;
-extern Q *D_00347d64 asm("D_00347d64");
+extern Q *dk_treasure_info_manager asm("dk_treasure_info_manager");
 inline int inline_fn(s32 arg0, Ring *arg1)
 {
   return ((arg0 - arg1->tail) + 8) % 8;
@@ -550,7 +550,7 @@ inline int inline_fn(s32 arg0, Ring *arg1)
 void dk__TREASURE_INFO__openBoxInfo(s32 a, s32 b) asm("dk__TREASURE_INFO__openBoxInfo");
 void dk__TREASURE_INFO__openBoxInfo(s32 a, s32 b)
 {
-  Q *q = D_00347d64;
+  Q *q = dk_treasure_info_manager;
   Ring *r = &q->r;
   s32 h = q->r.head;
   s32 n;
@@ -567,12 +567,12 @@ void dk__TREASURE_INFO__openBoxInfo(s32 a, s32 b)
 
 // ---- 00138210 from src/anon/batch_w233.cpp
 namespace n00138210 {
-extern u8* D_00347d64 asm("D_00347d64");
+extern u8* dk_treasure_info_manager asm("dk_treasure_info_manager");
 void func_00192c90(u32, void*) asm("func_00192c90");
 void func_00192b30(u32) asm("func_00192b30");
 void dk__TREASURE_INFO__openPrizeInfo(u32 a) asm("dk__TREASURE_INFO__openPrizeInfo");
 void dk__TREASURE_INFO__openPrizeInfo(u32 a) {
-    u8* q = (u8*)&((TreasureInfoMgr*)D_00347d64)->prize_head;
+    u8* q = (u8*)&((TreasureInfoMgr*)dk_treasure_info_manager)->prize_head;
     s32 h = *(s32*)q;
     s32 d = h - ((s32*)q)[1];  // prize_tail, the word after prize_head
     s32 r = (d + 16) % 16;

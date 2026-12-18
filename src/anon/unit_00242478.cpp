@@ -773,7 +773,7 @@ u32 Tz__MenuBase__Exit(...) asm("Tz__MenuBase__Exit");
 u32 func_00242790(...) asm("func_00242790");
 u32 func_0023d368(...) asm("func_0023d368");
 extern s32 D_0035ece0 asm("D_0035ece0");
-extern u8 D_0035f3a8 asm("D_0035f3a8");
+extern u8 lead_data_layfile asm("lead_data_layfile");
 /*TARGET 00242fc8*/
 u32 SubMenu::Exit(s32) {
     D_0035ece0 = -1;
@@ -781,7 +781,7 @@ u32 SubMenu::Exit(s32) {
     void (*fn)(void) = ((TzSubMenuEntry*)subMenuEntry)->exit;
     fn();
     func_0028ca78();
-    layfile_free_data((void*)&D_0035f3a8);
+    layfile_free_data((void*)&lead_data_layfile);
     Tz__MenuBase__Exit();
     func_00242790();
     return func_0023d368();
@@ -832,14 +832,14 @@ u32 func_0023fa90(...) asm("func_0023fa90");
 u32 func_0023f900(...) asm("func_0023f900");
 extern u32 D_0033caf4 asm("D_0033caf4");
 extern u8 D_00371830 asm("D_00371830");
-extern u8 D_0035f3a8 asm("D_0035f3a8");
+extern u8 lead_data_layfile asm("lead_data_layfile");
 /*TARGET 002430d8*/
 void SubMenu::SetLeadData(const char* a0) {
     u8 spbuf[128];
     ((void (*)(void*, const void*, u32, const char*))(u32)&sprintf)(spbuf, &D_00371830,
                                                                            D_0033caf4, a0);
-    ((void (*)(void*, const void*))(u32)&func_0023fa90)(&D_0035f3a8, spbuf);
-    ((void (*)(void*))(u32)&func_0023f900)(&D_0035f3a8);
+    ((void (*)(void*, const void*))(u32)&func_0023fa90)(&lead_data_layfile, spbuf);
+    ((void (*)(void*))(u32)&func_0023f900)(&lead_data_layfile);
 }
 }  // Tz
 
@@ -860,13 +860,13 @@ namespace n00243150 {
 // --- 00243150
 // Last table entry whose id matches (table ends with a negative id).
 struct E243 { s16 id; s16 pad; u32 a, b; };
-extern E243 D_00371840[] asm("D_00371840");
+extern E243 submenu_table[] asm("submenu_table");
 /*TARGET 00243150*/
 E243* submenu_find_entry_by_id(s32 id) asm("submenu_find_entry_by_id");
 E243* submenu_find_entry_by_id(s32 id) {
     E243* r = 0;
-    for (s32 i = 0; D_00371840[i].id >= 0; i++) {
-        if (D_00371840[i].id == id) r = &D_00371840[i];
+    for (s32 i = 0; submenu_table[i].id >= 0; i++) {
+        if (submenu_table[i].id == id) r = &submenu_table[i];
     }
     return r;
 }

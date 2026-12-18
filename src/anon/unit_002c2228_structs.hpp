@@ -47,7 +47,7 @@ struct WmLandingEntryRec {
 };
 U2C2228_CHECK(WmLandingEntryRec, field_4, 0x4);
 U2C2228_CHECK(WmLandingEntryRec, field_6, 0x6);
-// Key table at D_01e2bd00: a header and 16-byte entries searched with bsearch.
+// Key table at worldmap_key_table: a header and 16-byte entries searched with bsearch.
 struct WmKeyTable {
     u32 field_0;        // 0x0
     u32 count;          // 0x4

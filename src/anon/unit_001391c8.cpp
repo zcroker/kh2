@@ -817,12 +817,12 @@ u8 dk_obj2d_is_registered(u32 a, u32, u32, u32) {
 
 // ---- 00139dc0 from src/anon/tiny_auto80_solver.cpp
 namespace n00139dc0 {
-extern u8 D_00347ea0 asm("D_00347ea0");
+extern u8 dk_obj2d_managers asm("dk_obj2d_managers");
 extern u32 D_00347f80_139dc0 asm("dk_obj2d_heap");
 void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z24dk__Obj2D__selectManagerjjjjjjjj");
 void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                 
     u32 stride = 112;
-    u32 base = (u32)&D_00347ea0;
+    u32 base = (u32)&dk_obj2d_managers;
     a0 *= stride;
     a0 += base;
     D_00347f80_139dc0 = a0;
@@ -1022,12 +1022,12 @@ void func_0013a238(u8*) {}
 // ---- 0013a240 from src/anon/batch_w3749.cpp
 namespace n0013a240 {
 struct Obj { s32 a0; s32 a4; s32 a8; s32 ac; s32 b0; s32 b4; u8 pad[8]; u8 sub[0x40]; s32 c0; u8 pad2[0xc]; ~Obj() {} };
-extern Obj D_00347ea0[2] asm("D_00347ea0");
+extern Obj dk_obj2d_managers[2] asm("dk_obj2d_managers");
 void func_0031ae00(void*) asm("func_0031ae00");
 void dk__Obj2D__static_init_and_destroy(int a, int b) asm("_Z34dk__Obj2D__static_init_and_destroyii");
 void dk__Obj2D__static_init_and_destroy(int a, int b) {
     if (b == 0xffff && a == 1) {
-        Obj* p = D_00347ea0; s32 n = 1; s32* q = (s32*)((u8*)p + 96);
+        Obj* p = dk_obj2d_managers; s32 n = 1; s32* q = (s32*)((u8*)p + 96);
         do {
             q[-22] = 0; q[-23] = 0; q[-20] = 0; q[-21] = 0;
             void* s = p->sub; p++; n--;
@@ -1036,7 +1036,7 @@ void dk__Obj2D__static_init_and_destroy(int a, int b) {
             q += 28;
         } while (n != -1);
     }
-    if (b == 0xffff && a == 0) { if (D_00347ea0) { Obj* e = D_00347ea0 + 2; for (;;) { e->~Obj(); if (e == D_00347ea0) break; --e; } } }
+    if (b == 0xffff && a == 0) { if (dk_obj2d_managers) { Obj* e = dk_obj2d_managers + 2; for (;;) { e->~Obj(); if (e == dk_obj2d_managers) break; --e; } } }
 }
 }  // namespace n0013a240
 

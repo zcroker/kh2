@@ -670,7 +670,7 @@ u32 func_0017d0e8(u32 a0) {
 // 0017d130 (src/anon/auto200_999.cpp)
 namespace x25 {
 typedef void (*Fn_00322908)(u32, u32);
-extern u8 D_01c60d50 asm("D_01c60d50");
+extern u8 ys_target_pool asm("ys_target_pool");
 extern u8 dk_map_color_loaded asm("dk_map_color_loaded");
 void dk_MapColor_getOnColorTable(u32, u32) asm(
     "_ZN2dk8MapColor15getOnColorTableEPhi");

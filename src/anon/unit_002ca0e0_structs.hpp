@@ -11,7 +11,7 @@
 
 // Layout member at WM_GLANDING+0x1c: TzLayout (vtable 0x35eb98; Tz::Layout calls take its address).
 
-// dk::WM_GLANDING, 0x28c bytes (allocated with size 652; global instance at D_00361e28).
+// dk::WM_GLANDING, 0x28c bytes (allocated with size 652; global instance at dk_wm_glanding_instance).
 struct WMGlanding {
     void* vtbl;                 // 0x000
     u8 pad_0x4[0xc - 0x4];

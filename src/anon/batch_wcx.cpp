@@ -119,7 +119,7 @@ s32 YS__OBJ__is_exist(u8*);
 s32 YS__SHEET__adjust_lose_count(u8* p, s32 n);  // 0x001a2200: definition moved into src/anon/unit_0019fb70.cpp
 
 struct Rd { u32 a; u32 obj; u32 buf; u32 size; u32 e; };
-extern Rd D_00350cb0;
+extern Rd cd_idx_read_req;
 extern u8 D_00350ca8[];
 s32 sceCdDiskReady(s32);
 s32 sceCdRead(u32, u32, u32, u8*);
@@ -188,7 +188,7 @@ s32 Tz__JmQuest__GetQuestStat(Ent16*);
 s32 Tz__JmQuest__isEnable(s32 id);  // 0x002a9b88: definition moved into src/anon/unit_002a99c8.cpp
 
 // Tz::CmSLBase::GetCurrentListItem: release every live item in the 3x4 slot grid
-extern u8* D_0035f690[3][4];
+extern u8* cm_sl_list_sprites[3][4];
 void CmSLBase_GetCurrentListItem(void) asm("_ZN2Tz8CmSLBase18GetCurrentListItemEv");
 void CmSLBase_GetCurrentListItem(void);  // 0x002b5a50: definition moved into src/anon/unit_002b3ac8.cpp
 
@@ -1101,7 +1101,7 @@ void YS__CURSOR__draw(u8*, u32, u32);
 // 001abf38: moved to src/anon/unit_001abb28.cpp
 typedef void (*CbFn)(u32, u32, s32);
 struct Rd { CbFn volatile cb; u8* obj; u32 buf; u32 size; s32 e; };
-extern Rd D_00350cb0;
+extern Rd cd_idx_read_req;
 void func_003058a0(s32);
 s32 sceCdGetError(void);
 void obj_init_from_src(u8*, u32, u32, u32);  // obj_init_from_src
@@ -1397,11 +1397,11 @@ s32 func_00287bc0(void);
 s32 func_002570a0(s32);
 s32 func_00269508(s32);
 s32 Tz__CmEquip__isBaseLoop(void);  // 0x00269fc0: definition moved into src/anon/unit_00269a60.cpp
-extern u32 D_0035f4bc, D_0035f4c0, D_0035f4c4, D_0035f4c8, D_0035f4cc, D_0035f4d0;
-extern u16 D_0035f4d8, D_0035f4e0;
+extern u32 unit_load_cache_count, D_0035f4c0, D_0035f4c4, D_0035f4c8, D_0035f4cc, unit_load_queue_max;
+extern u16 unit_load_cur_slot, unit_load_queue_count;
 extern u8 D_0035f4e2;
 extern void* unit_load_cache;
-extern void* D_0035f4dc;
+extern void* unit_load_queue;
 extern void* unit_load_fname;
 void func_00106450(void*);
 void Tz__UnitLoad__Exit(void);  // 002927b8: moved to src/anon/unit_00292620.cpp
@@ -1556,7 +1556,7 @@ void YS__SUMMON__set_tink_id(s32);
 void kn__Genie__changeForm(u8* p, s32 v);  // 0x00119e60: definition moved into src/anon/unit_00119bf8.cpp
 u32* sceDmaGetChan(s32);
 void func_003058a0(s32);
-extern u8* D_00347d64;
+extern u8* dk_treasure_info_manager;
 void func_00192c90(u8*, u8*);
 void func_00192b30(u8*);
 void YI__IMAGE__Init(u8*, u32);

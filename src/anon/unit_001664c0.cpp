@@ -1,4 +1,4 @@
-// Unit 0x1664c0-0x1672c8: texture/display helpers and the screen fade (D_004f4240), up to this file's
+// Unit 0x1664c0-0x1672c8: texture/display helpers and the screen fade (screen_fade_state), up to this file's
 // _GLOBAL__D_ stub. 0x166148 before it is whole asm (batch_w3933.s); 0x165f70 is unit_00165f70.cpp.
 // 0x1672c8 after the D stub is the first function of the next (pad/IOP) file.
 #include "../common/types.h"
@@ -469,22 +469,22 @@ void screen_effect_draw(Src166da8* p)
 
 // ---- 001671e8 from src/anon/batch_w6.cpp
 namespace n001671e8 {
-extern Fade4240 D_004f4240 asm("D_004f4240");
+extern Fade4240 screen_fade_state asm("screen_fade_state");
 void screen_effect_start(s32 t, u8 b) asm("screen_effect_start");
 void screen_effect_start(s32 t, u8 b) {
     if (t < 15000) t = 15000;
-    D_004f4240.time = t;
-    D_004f4240.flag = 1;
-    D_004f4240.b = b;
+    screen_fade_state.time = t;
+    screen_fade_state.flag = 1;
+    screen_fade_state.b = b;
 }
 }  // namespace n001671e8
 
 // ---- 00167218 from src/anon/tiny.cpp
 namespace n00167218 {
 void screen_effect_stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18screen_effect_stopjjjj");
-extern Fade4240 D_004f4240 asm("D_004f4240");
+extern Fade4240 screen_fade_state asm("screen_fade_state");
 void screen_effect_stop(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_004f4240.flag = 0;
+    screen_fade_state.flag = 0;
 }
 }  // namespace n00167218
 
@@ -492,7 +492,7 @@ void screen_effect_stop(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00167228 {
 u32 screen_effect_draw(...) asm("screen_effect_draw");
 u32 screen_effect_stop(...) asm("screen_effect_stop");
-extern u8 D_004f4240 asm("D_004f4240");
+extern u8 screen_fade_state asm("screen_fade_state");
 u32 screen_effect_task(u32 a0) asm("_Z18screen_effect_taskj");
 u32 screen_effect_task(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -503,16 +503,16 @@ u32 screen_effect_task(u32 a0) {
         r15 = (u32)((s32)0u + (1));
         ((Once167228*)r16)->field_4 = (u8)r15;
     }
-    return ((u32(*)(u32))screen_effect_draw)((u32)&D_004f4240);
+    return ((u32(*)(u32))screen_effect_draw)((u32)&screen_fade_state);
 }
 }  // namespace n00167228
 
 // ---- 00167268 from src/anon/batch_w1667.cpp
 namespace n00167268 {
-extern Fade4240 D_004f4240 asm("D_004f4240");
+extern Fade4240 screen_fade_state asm("screen_fade_state");
 void unit_001664c0__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) asm("_Z38unit_001664c0__static_init_and_destroyjjjj");
 void unit_001664c0__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) {
-    if (b == 0xffff && a == 1) D_004f4240.flag = 0;
+    if (b == 0xffff && a == 1) screen_fade_state.flag = 0;
 }
 }  // namespace n00167268
 

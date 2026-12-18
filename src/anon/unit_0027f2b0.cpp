@@ -1008,12 +1008,12 @@ u32 gumipause_is_exist_advice_gra() { return dk_obj2d_is_registered(D_0035f264 +
 namespace n002806c8 {
 void* func_002537c8(s32) asm("func_002537c8");
 void* func_0023fa08(void*, void*) asm("func_0023fa08");
-extern u8 D_0035f3a8 asm("D_0035f3a8");
+extern u8 lead_data_layfile asm("lead_data_layfile");
 void* CMData_GetPtr(s32) asm("_ZN2Tz6CMData6GetPtrEi");
 /*TARGET 002806c8*/
 void* CMData_GetPtr(s32) asm("_ZN2Tz6CMData6GetPtrEi");
 void* CMData_GetPtr(s32) {
-    return func_0023fa08(&D_0035f3a8, func_002537c8(5));
+    return func_0023fa08(&lead_data_layfile, func_002537c8(5));
 }
 }  // namespace n002806c8
 

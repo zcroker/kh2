@@ -7,7 +7,7 @@
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
 
-// One 12-byte entry of the sub-menu table D_00371840 (returned by submenu_find_entry_by_id).
+// One 12-byte entry of the sub-menu table submenu_table (returned by submenu_find_entry_by_id).
 struct TzSubMenuEntry {
     s16 id;                 // 0x0, table ends with a negative id
     s16 request_id;         // 0x2, passed to menu_set_request_id / func_00253538

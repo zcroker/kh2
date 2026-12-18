@@ -46,13 +46,13 @@ void* LoadData_CacheAlloc(const char* path) {
 // 002926c0 (from src/anon/batch_w85.cpp)
 namespace n002926c0 {
 extern s32 D_0035f4c4 asm("D_0035f4c4");
-extern s32 D_0035f4bc asm("D_0035f4bc");
+extern s32 unit_load_cache_count asm("unit_load_cache_count");
 extern s32 D_0035f4c0 asm("D_0035f4c0");
 extern s32 D_0035f4c8 asm("D_0035f4c8");
 extern s32 D_0035f4cc asm("D_0035f4cc");
-extern s32 D_0035f4d0 asm("D_0035f4d0");
+extern s32 unit_load_queue_max asm("unit_load_queue_max");
 extern void* unit_load_cache asm("unit_load_cache");
-extern void* D_0035f4dc asm("D_0035f4dc");
+extern void* unit_load_queue asm("unit_load_queue");
 extern void* unit_load_fname asm("unit_load_fname");
 extern "C" s8 D_00374590[][2];
 u32 func_00103570(void) asm("func_00103570");
@@ -61,15 +61,15 @@ void memset(void*, s32, s32) asm("memset");
 void Tz__UnitLoad__Init(s32 idx) asm("Tz__UnitLoad__Init");
 void Tz__UnitLoad__Init(s32 idx) {
     D_0035f4c4 = idx;
-    D_0035f4bc = D_00374590[idx][0];
+    unit_load_cache_count = D_00374590[idx][0];
     D_0035f4c0 = D_00374590[idx][1] << 11;
     D_0035f4c8 = 0;
     D_0035f4cc = 0;
-    D_0035f4d0 = 0;
-    unit_load_cache = func_001063f0(D_0035f4bc * 16, func_00103570());
-    memset(unit_load_cache, 0, D_0035f4bc * 16);
-    D_0035f4dc = func_001063f0(D_0035f4bc * 4, func_00103570());
-    memset(D_0035f4dc, 0, D_0035f4bc * 4);
+    unit_load_queue_max = 0;
+    unit_load_cache = func_001063f0(unit_load_cache_count * 16, func_00103570());
+    memset(unit_load_cache, 0, unit_load_cache_count * 16);
+    unit_load_queue = func_001063f0(unit_load_cache_count * 4, func_00103570());
+    memset(unit_load_queue, 0, unit_load_cache_count * 4);
     unit_load_fname = func_001063f0(128, func_00103570());
     memset(unit_load_fname, 0, 128);
 }
@@ -77,27 +77,27 @@ void Tz__UnitLoad__Init(s32 idx) {
 
 // 002927b8 (from src/anon/batch_wcx.cpp)
 namespace n002927b8 {
-extern u32 D_0035f4bc asm("D_0035f4bc"); extern u32 D_0035f4c0 asm("D_0035f4c0"); extern u32 D_0035f4c4 asm("D_0035f4c4"); extern u32 D_0035f4c8 asm("D_0035f4c8"); extern u32 D_0035f4cc asm("D_0035f4cc"); extern u32 D_0035f4d0 asm("D_0035f4d0");
-extern u16 D_0035f4d8 asm("D_0035f4d8"); extern u16 D_0035f4e0 asm("D_0035f4e0");
+extern u32 unit_load_cache_count asm("unit_load_cache_count"); extern u32 D_0035f4c0 asm("D_0035f4c0"); extern u32 D_0035f4c4 asm("D_0035f4c4"); extern u32 D_0035f4c8 asm("D_0035f4c8"); extern u32 D_0035f4cc asm("D_0035f4cc"); extern u32 unit_load_queue_max asm("unit_load_queue_max");
+extern u16 unit_load_cur_slot asm("unit_load_cur_slot"); extern u16 unit_load_queue_count asm("unit_load_queue_count");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern void* unit_load_cache asm("unit_load_cache");
-extern void* D_0035f4dc asm("D_0035f4dc");
+extern void* unit_load_queue asm("unit_load_queue");
 extern void* unit_load_fname asm("unit_load_fname");
 void func_00106450(void*) asm("func_00106450");
 void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
 void Tz__UnitLoad__Exit(void)
 {
-    D_0035f4bc = 0;
+    unit_load_cache_count = 0;
     D_0035f4c0 = 0;
     D_0035f4c4 = 0;
-    D_0035f4d8 = 0;
-    D_0035f4e0 = 0;
-    D_0035f4d0 = 0;
+    unit_load_cur_slot = 0;
+    unit_load_queue_count = 0;
+    unit_load_queue_max = 0;
     D_0035f4c8 = 0;
     D_0035f4cc = 0;
     D_0035f4e2 = 0;
     if (unit_load_cache) { func_00106450(unit_load_cache); unit_load_cache = 0; }
-    if (D_0035f4dc) { func_00106450(D_0035f4dc); D_0035f4dc = 0; }
+    if (unit_load_queue) { func_00106450(unit_load_queue); unit_load_queue = 0; }
     if (unit_load_fname) { func_00106450(unit_load_fname); unit_load_fname = 0; }
 }
 }  // namespace n002927b8
@@ -110,20 +110,20 @@ void unitload_clear_table(void) asm("unitload_clear_table");
 extern s32 D_0035f4c8 asm("D_0035f4c8");
 extern s32 D_0035f4cc asm("D_0035f4cc");
 extern s32 D_0035f4c0 asm("D_0035f4c0");
-extern s32 D_0035f4bc asm("D_0035f4bc");
-extern s16 D_0035f4e0 asm("D_0035f4e0");
-extern s16 D_0035f4d8 asm("D_0035f4d8");
+extern s32 unit_load_cache_count asm("unit_load_cache_count");
+extern s16 unit_load_queue_count asm("unit_load_queue_count");
+extern s16 unit_load_cur_slot asm("unit_load_cur_slot");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
-extern s32 D_0035f4d0 asm("D_0035f4d0");
+extern s32 unit_load_queue_max asm("unit_load_queue_max");
 void unitload_init_buffers(void) asm("unitload_init_buffers");
 void unitload_init_buffers(void) {
     D_0035f4c8 = get_global_ptr_1dae6c0();  // get_global_ptr_1dae6c0
     D_0035f4cc = Tz__CMData__GetFreeSize();
-    D_0035f4d0 = D_0035f4cc / D_0035f4c0;
-    if (D_0035f4d0 > D_0035f4bc) D_0035f4d0 = D_0035f4bc;
+    unit_load_queue_max = D_0035f4cc / D_0035f4c0;
+    if (unit_load_queue_max > unit_load_cache_count) unit_load_queue_max = unit_load_cache_count;
     D_0035f4cc = 0;
-    D_0035f4d8 = 0;
-    D_0035f4e0 = 0;
+    unit_load_cur_slot = 0;
+    unit_load_queue_count = 0;
     D_0035f4e2 = 0;
     unitload_clear_table();
 }
@@ -135,24 +135,24 @@ void unitload_init_buffers(void) {
 namespace g002928f0 {
 struct E16 { s32 a, b, c, d; };
 struct E4 { s16 x, y; };
-extern u16 D_0035f4e0 asm("D_0035f4e0");
-extern E4* D_0035f4dc asm("D_0035f4dc");
+extern u16 unit_load_queue_count asm("unit_load_queue_count");
+extern E4* unit_load_queue asm("unit_load_queue");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
-extern s16 D_0035f4d8 asm("D_0035f4d8");
+extern s16 unit_load_cur_slot asm("unit_load_cur_slot");
 extern E16* unit_load_cache asm("unit_load_cache");
 void func_002928f0(s32 n) asm("func_002928f0");
 void func_002928f0(s32 n) {
-    s16 c = D_0035f4e0;
+    s16 c = unit_load_queue_count;
     if (c == 0) return;
-    D_0035f4e0 -= n;
-    s16 nc = D_0035f4e0;
-    s16 y = D_0035f4dc[nc].y;
-    D_0035f4d8 = y;
+    unit_load_queue_count -= n;
+    s16 nc = unit_load_queue_count;
+    s16 y = unit_load_queue[nc].y;
+    unit_load_cur_slot = y;
     if (!D_0035f4e2) return;
     if (nc != 0) return;
     unit_load_cache[y].a = 0;
-    unit_load_cache[D_0035f4d8].b = 0;
-    unit_load_cache[D_0035f4d8].d = 0;
-    unit_load_cache[D_0035f4d8].c = 0;
+    unit_load_cache[unit_load_cur_slot].b = 0;
+    unit_load_cache[unit_load_cur_slot].d = 0;
+    unit_load_cache[unit_load_cur_slot].c = 0;
 }
 }  // namespace g002928f0

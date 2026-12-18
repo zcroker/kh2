@@ -45,7 +45,7 @@ extern u8 D_01c61af4;
 extern u8 D_01c61af5;
 extern u32 D_01c6cba0;
 extern u8 D_01c60bf0;
-extern u8 D_01c60d50;
+extern u8 ys_target_pool;
 extern u32 ys_mission_current;
 extern u8 D_0032da20;
 extern u32 D_0032b91c;

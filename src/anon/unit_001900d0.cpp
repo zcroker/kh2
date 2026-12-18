@@ -35,14 +35,14 @@
 // ---- 001900d0 from src/anon/batch_w1752.cpp
 namespace n001900d0 {
 struct W1752Tbl { u8 pad[0xa00]; s32 arr[128]; };
-extern W1752Tbl D_01c60d50 asm("D_01c60d50");
+extern W1752Tbl ys_target_pool asm("ys_target_pool");
 extern s32 D_01c61950 asm("D_01c61950");
 extern u8 D_01c60d10[] asm("D_01c60d10");
 void w1752_wt_001cd660(void*) asm("_Z25YS__PRIORITYTARGET__clearjjjj");
 void YS__TARGET__Init(void) asm("YS__TARGET__Init");
 void YS__TARGET__Init(void) {
     s32 i;
-    for (i = 0; i < 128; i++) D_01c60d50.arr[i] = i;
+    for (i = 0; i < 128; i++) ys_target_pool.arr[i] = i;
     D_01c61950 = 128;
     w1752_wt_001cd660(D_01c60d10);
 }
@@ -284,21 +284,21 @@ void YS__TARGET__make_talk_camera_collision(u32* a, u8* b) {
 namespace n00190570 {
 struct W254PE { s32 key; u8 pad[16]; };
 struct W254Pool { W254PE e[128]; s32 idx[128]; s32 count; };
-extern W254Pool D_01c60d50 asm("D_01c60d50");
+extern W254Pool ys_target_pool asm("ys_target_pool");
 u8* YS__BTLOBJ__Each(u8*) asm("YS__BTLOBJ__Each");
 static inline __attribute__((always_inline)) W254PE* w254_next(W254PE* prev) {
-    W254PE* cur = D_01c60d50.e;
+    W254PE* cur = ys_target_pool.e;
     if (prev) cur = prev + 1;
-    while (cur < &D_01c60d50.e[128]) {
-        s32 i = cur - D_01c60d50.e;
+    while (cur < &ys_target_pool.e[128]) {
+        s32 i = cur - ys_target_pool.e;
         s32 j;
-        for (j = 0; j < D_01c60d50.count; j++) {
-            if (D_01c60d50.idx[j] == i) {
+        for (j = 0; j < ys_target_pool.count; j++) {
+            if (ys_target_pool.idx[j] == i) {
                 cur++;
                 break;
             }
         }
-        if (j == D_01c60d50.count) return cur;
+        if (j == ys_target_pool.count) return cur;
     }
     return 0;
 }
@@ -396,11 +396,11 @@ W1784It* YS__TARGET__each(W1784Iter* it, W1784It* cur) {
 namespace n001907e0 {
 struct TGT { u32 w[5]; };
 struct TPool { TGT items[128]; s32 freel[128]; s32 count; };
-extern TPool D_01c60d50 asm("D_01c60d50");
+extern TPool ys_target_pool asm("ys_target_pool");
 TGT* tgt_dup(TGT*) asm("_ZN2YS6TARGET3dupEv");
 TGT* tgt_dup(TGT* self) {
-    s32 n = --D_01c60d50.count;
-    TGT* t = &D_01c60d50.items[D_01c60d50.freel[n]];
+    s32 n = --ys_target_pool.count;
+    TGT* t = &ys_target_pool.items[ys_target_pool.freel[n]];
     *t = *self;
     return t;
 }
@@ -410,12 +410,12 @@ TGT* tgt_dup(TGT* self) {
 namespace n00190840 {
 struct TGT { u32 w[5]; };
 struct TPool { TGT items[128]; s32 freel[128]; s32 count; };
-extern TPool D_01c60d50 asm("D_01c60d50");
+extern TPool ys_target_pool asm("ys_target_pool");
 void YS_TARGET_free(TGT* t) asm("_ZN2YS6TARGET4freeEv");
 void YS_TARGET_free(TGT* t) {
-    s32 i = t - D_01c60d50.items;
-    D_01c60d50.freel[D_01c60d50.count] = i;
-    D_01c60d50.count++;
+    s32 i = t - ys_target_pool.items;
+    ys_target_pool.freel[ys_target_pool.count] = i;
+    ys_target_pool.count++;
 }
 }  // namespace n00190840
 
@@ -923,7 +923,7 @@ struct A91658 { s32 a; s32 b; };
 struct E91658 { u8 d[20]; };
 struct B91658 { E91658 e[128]; s32 idx[128]; s32 n; };
 extern A91658 D_01c60d10[8] asm("D_01c60d10");
-extern B91658 D_01c60d50 asm("D_01c60d50");
+extern B91658 ys_target_pool asm("ys_target_pool");
 void func_00190128(E91658*) asm("func_00190128");
 void YS__TARGET__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32YS__TARGET__static_init_destructjjjj");
 void YS__TARGET__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -932,9 +932,9 @@ void YS__TARGET__static_init_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
         for (s32 i = 7; i != -1; i--, p++) p->b = 0;
     }
     if (a1 == 0xffff && a0 == 1) {
-        E91658* e = D_01c60d50.e;
+        E91658* e = ys_target_pool.e;
         for (s32 i = 127; i != -1; e++) { i--; func_00190128(e); }
-        B91658* b = &D_01c60d50;
+        B91658* b = &ys_target_pool;
         s32* q = b->idx;
         for (s32 j = 0; j < 128; j++) *q++ = j;
         b->n = 128;

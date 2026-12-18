@@ -701,7 +701,7 @@ extern u32 D_01c6cae0;
 extern u32 D_01c6cc10;
 extern u32 D_01c6cc48;
 extern u32 D_01c6cd20;
-extern u32 D_00350df0;
+extern u32 ys_gameover_instance;
 extern u32 D_01d48c40;
 extern u32 D_01d48c44;
 extern u32 ys_limit_instance;

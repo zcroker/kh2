@@ -28,7 +28,7 @@ struct U1d3c08CmdMenu {
 U1D3C08_CHECK(U1d3c08CmdMenu, field_4, 0x4);
 U1D3C08_CHECK(U1d3c08CmdMenu, field_c, 0xc);
 
-// 4-byte entry of the table D_01d5ba58 (YS__SPECIAL_COMMAND__set_entry_488).
+// 4-byte entry of the table ys_special_command_table (YS__SPECIAL_COMMAND__set_entry_488).
 struct U1d3c08SpecialEntry {
     u16 field_0;         // 0x0
     u16 field_2;         // 0x2

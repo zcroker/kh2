@@ -56,7 +56,7 @@ struct ImgFile166 {
 };
 U1664C0_CHECK(ImgFile166, hdr, 0x10);
 
-// Screen fade state D_004f4240 (also passed to screen_effect_draw).
+// Screen fade state screen_fade_state (also passed to screen_effect_draw).
 struct Fade4240 {
     u8 flag;     // +0x00
     u8 b;        // +0x01

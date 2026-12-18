@@ -66,9 +66,9 @@ u32 func_0027ea78(void) asm("_Z13func_0027ea78v");
 u32 func_0027ea78(void) {
     dk_obj2d_is_registered(simple_stat_sprite);
     u32 v = ((DkSprite*)simple_stat_sprite)->anim;
-    s32 i = (s32)D_0035f24c;
+    s32 i = (s32)simple_stat_index;
     s32 off = i * 6;
-    u32 p = (u32)&D_00374050 + off;
+    u32 p = (u32)&simple_stat_table + off;
     s32 y = (s32)((SimpleStatEnt*)p)->field_4;
     return ((v ^ (u32)y) == 0);
 }
@@ -78,13 +78,13 @@ u32 func_0027ea78(void) {
 namespace n0027ead0 {
 void func_0028da70(void*, s32) asm("func_0028da70");
 extern u8* simple_stat_sprite asm("simple_stat_sprite");
-extern s8 D_0035f24c asm("D_0035f24c");
+extern s8 simple_stat_index asm("simple_stat_index");
 struct E374050 { u8 pad[4]; s16 v; };
-extern E374050 D_00374050[] asm("D_00374050");
+extern E374050 simple_stat_table[] asm("simple_stat_table");
 /*TARGET 0027ead0*/
 void Tz__SimpleStat__Loop(void) asm("Tz__SimpleStat__Loop");
 void Tz__SimpleStat__Loop(void) {
-    func_0028da70(simple_stat_sprite, D_00374050[D_0035f24c].v);
+    func_0028da70(simple_stat_sprite, simple_stat_table[simple_stat_index].v);
 }
 }  // namespace n0027ead0
 

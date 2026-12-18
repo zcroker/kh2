@@ -9,7 +9,7 @@ extern "C" {
 
 // ---- 0x1cd078: drop orbs from the hit object
 struct V1cd078 { f32 x, y, z, w; };
-extern s32 D_003520c0;
+extern s32 ys_prize_tt_effect;
 s32 func_0018ca48_x8557(s32) asm("func_0018ca48");
 s32 func_001d87b8(s32);
 void func_001d86a0_x8559(s32, s32) asm("func_001d86a0");
@@ -18,7 +18,7 @@ void YS__PRIZE_TT__Scatter(V1cd078*, s32, s32);
 void YS__PRIZE_TT__ExecDamage(u8* p) {
     V1cd078 v;
     s32 n, a, b;
-    if (D_003520c0 == 0) return;
+    if (ys_prize_tt_effect == 0) return;
     n = 0;
     if (((YsObj*)*(u8**)(p + 20))->flags_588 & 0x80) {
         a = 0;

@@ -202,8 +202,8 @@ void YI__SEQUENCE__SetScaleX(S239* p, f32 v);  // 0x00239eb8: definition moved i
 // Pops the top entry of a stack and makes its first word current.
 struct S23f { u32 a; u32 b; };
 extern u32 D_0035ebe8;
-extern s32 D_0035ebec;
-extern S23f* D_0035ebf0;
+extern s32 save_stack_count;
+extern S23f* save_stack_table;
 void memcpy(u32, u32, u32);
 void save_stack_pop(u32 x);  // 0x0023fcd0: definition moved into src/anon/unit_0023f5b8.cpp
 

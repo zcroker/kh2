@@ -1045,7 +1045,7 @@ extern u8 dk_map_color_loaded;
 extern u8 D_01c5c440;
 extern u8 D_01c61970;
 extern u8 D_01d49658;
-extern u8 D_01d5ba58;
+extern u8 ys_special_command_table;
 extern u8 ke_lns_default_head;
 extern u32 menu_base_s_mode;
 extern u32 D_0035f308;
@@ -1111,14 +1111,14 @@ extern u8 D_00347d18;
 extern u8 dk_sprite_message_vtable;
 extern u8 dk_sprite_vtable;
 extern u8 dk_sprite_image_vtable;
-extern u8 D_00347ea0;
+extern u8 dk_obj2d_managers;
 extern u8 dk_obj2d_vtable;
 extern u8 D_00348000;
 extern u8 dk_gauge_work;
 extern u8 dk_ft4_vtable;
 extern u8 dk_obj_camera_instance;
 extern u8 D_00348d68;
-extern u8 D_00349270;
+extern u8 dk_blur_ft4;
 extern u8 dk_fade_all;
 extern u8 dk_rect_vtable;
 extern u8 D_00349d90;
@@ -1215,7 +1215,7 @@ extern u8 D_00372380;
 extern u8 D_00372650;
 extern u8 D_00372a28;
 extern u8 D_00373970;
-extern u8 D_00374050;
+extern u8 simple_stat_table;
 extern u8 D_00374928;
 extern u8 D_00374d30;
 extern u8 D_00374f70;
@@ -3561,7 +3561,7 @@ u32 duplicate_unplaced_0014a470(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_0014a768(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
     r5 = (u32)(r4 & 0x00ffu);
-    r4 = (u32)&D_00349270;
+    r4 = (u32)&dk_blur_ft4;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0014b248)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
@@ -11198,7 +11198,7 @@ u32 duplicate_unplaced_0027ead0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r13 = (u32)(0x0036u << 16);
     r12 = (u32)(s32)(*(volatile s8*)((u32)r15 + (s32)(-3508)));
     r4 = *(volatile u32*)((u32)r13 + (s32)(-3516));
-    r15 = (u32)&D_00374050;
+    r15 = (u32)&simple_stat_table;
     r12 = (u32)(r12 + r15);
     r5 = (u32)(s32)(*(volatile s16*)((u32)r12 + (s32)(4)));
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0028da70)(r4, r5, r6, r7, r8, r9, r10, r11);

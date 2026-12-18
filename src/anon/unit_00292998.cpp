@@ -6,24 +6,24 @@ namespace n00292998 {
 union GP { struct E16* p; u32 u; s16 h; };
 union GS { s16 v; u32 u; };
 struct E16 { u32 a, b, c, d; };
-extern s16* D_0035f4dc asm("D_0035f4dc");
-extern s32 D_0035f4bc asm("D_0035f4bc");
-extern s16 D_0035f4e0 asm("D_0035f4e0");
-extern GS D_0035f4d8 asm("D_0035f4d8");
+extern s16* unit_load_queue asm("unit_load_queue");
+extern s32 unit_load_cache_count asm("unit_load_cache_count");
+extern s16 unit_load_queue_count asm("unit_load_queue_count");
+extern GS unit_load_cur_slot asm("unit_load_cur_slot");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern GP unit_load_cache asm("unit_load_cache");
 void memset(void*, s32, u32) asm("memset");
 void unitload_reset_requests(void) asm("unitload_reset_requests");
 void unitload_reset_requests(void) {
-    D_0035f4e0 = 0;
-    memset(D_0035f4dc, 0, D_0035f4bc * 4);
-    s16 k = D_0035f4dc[D_0035f4e0 * 2 + 1];
-    D_0035f4d8.v = k;
+    unit_load_queue_count = 0;
+    memset(unit_load_queue, 0, unit_load_cache_count * 4);
+    s16 k = unit_load_queue[unit_load_queue_count * 2 + 1];
+    unit_load_cur_slot.v = k;
     if (D_0035f4e2) {
-        unit_load_cache.p[D_0035f4d8.v].a = 0;
-        unit_load_cache.p[D_0035f4d8.v].b = 0;
-        unit_load_cache.p[D_0035f4d8.v].d = 0;
-        unit_load_cache.p[D_0035f4d8.v].c = 0;
+        unit_load_cache.p[unit_load_cur_slot.v].a = 0;
+        unit_load_cache.p[unit_load_cur_slot.v].b = 0;
+        unit_load_cache.p[unit_load_cur_slot.v].d = 0;
+        unit_load_cache.p[unit_load_cur_slot.v].c = 0;
     }
 }
 }  // namespace n00292998
@@ -32,15 +32,15 @@ void unitload_reset_requests(void) {
 namespace n00292a58 {
 void memset(void*, s32, s32) asm("memset");
 void unitload_reset_requests(void) asm("unitload_reset_requests");
-extern u16 D_0035f4d8 asm("D_0035f4d8");
+extern u16 unit_load_cur_slot asm("unit_load_cur_slot");
 extern void* unit_load_cache asm("unit_load_cache");
-extern s32 D_0035f4bc asm("D_0035f4bc");
+extern s32 unit_load_cache_count asm("unit_load_cache_count");
 // 0028e710: moved to src/anon/unit_0028c878.cpp
 
 void unitload_clear_table(void) asm("unitload_clear_table");
 void unitload_clear_table(void) {
-    D_0035f4d8 = 0;
-    memset(unit_load_cache, 0, D_0035f4bc << 4);
+    unit_load_cur_slot = 0;
+    memset(unit_load_cache, 0, unit_load_cache_count << 4);
     unitload_reset_requests();
 }
 }  // namespace n00292a58
@@ -48,14 +48,14 @@ void unitload_clear_table(void) {
 // 00292a90 (from src/anon/batch_w45.cpp)
 namespace n00292a90 {
 struct E16 { s32 id; u32 flag : 1; u32 pad[2]; };
-extern s32 D_0035f4d0 asm("D_0035f4d0");
+extern s32 unit_load_queue_max asm("unit_load_queue_max");
 extern E16* unit_load_cache asm("unit_load_cache");
 // 0028ce98: moved to src/anon/unit_0028c878.cpp
 
 s32 Tz__UnitLoad__isLoad(s32 id) asm("Tz__UnitLoad__isLoad");
 s32 Tz__UnitLoad__isLoad(s32 id) {
     s32 r = 0;
-    for (s32 i = 0; i < D_0035f4d0; i++) {
+    for (s32 i = 0; i < unit_load_queue_max; i++) {
         E16* e = &unit_load_cache[i];
         if ((u8)e->flag && e->id == id) { r = 1; break; }
     }
@@ -65,15 +65,15 @@ s32 Tz__UnitLoad__isLoad(s32 id) {
 
 // 00292af0 (from src/anon/batch_w1749.cpp)
 namespace n00292af0 {
-extern s16 D_0035f4e0 asm("D_0035f4e0");
+extern s16 unit_load_queue_count asm("unit_load_queue_count");
 struct E4 { u16 id; u16 x; };
-extern E4* D_0035f4dc asm("D_0035f4dc");
+extern E4* unit_load_queue asm("unit_load_queue");
 s32 unitload_has_id(s32 id) asm("unitload_has_id");
 s32 unitload_has_id(s32 id)
 {
     s32 r = 0;
-    for (s32 i = 0; i < D_0035f4e0; i++) {
-        if (D_0035f4dc[i].id == id) { r = 1; break; }
+    for (s32 i = 0; i < unit_load_queue_count; i++) {
+        if (unit_load_queue[i].id == id) { r = 1; break; }
     }
     return r;
 }
@@ -102,17 +102,17 @@ union Ent292b40 { s16 v; u8 c; };
 union Slot292b40 { u32 w; struct { u16 id; u16 slot; } h; };
 struct Res292b40 { s32 id; s32 used; s32 pad[2]; };
 union U0035f4bc { s32 v; u8 c; };
-extern U0035f4bc D_0035f4bc asm("D_0035f4bc");
+extern U0035f4bc unit_load_cache_count asm("unit_load_cache_count");
 union U0035f4d0 { s32 v; u8 c; };
-extern U0035f4d0 D_0035f4d0 asm("D_0035f4d0");
+extern U0035f4d0 unit_load_queue_max asm("unit_load_queue_max");
 union U0035f4d4 { Res292b40* v; u8 c; };
 extern U0035f4d4 unit_load_cache asm("unit_load_cache");
 union U0035f4d8 { s16 v; u8 c; };
-extern U0035f4d8 D_0035f4d8 asm("D_0035f4d8");
+extern U0035f4d8 unit_load_cur_slot asm("unit_load_cur_slot");
 union U0035f4dc { Slot292b40* v; u8 c; };
-extern U0035f4dc D_0035f4dc asm("D_0035f4dc");
+extern U0035f4dc unit_load_queue asm("unit_load_queue");
 union U0035f4e0 { s16 v; u8 c; };
-extern U0035f4e0 D_0035f4e0 asm("D_0035f4e0");
+extern U0035f4e0 unit_load_queue_count asm("unit_load_queue_count");
 s32 Tz__UnitLoad__isLoad(s16 id) asm("Tz__UnitLoad__isLoad");
 s32 unitload_has_id(s16 id) asm("unitload_has_id");
 void unitload_reset_requests(void) asm("unitload_reset_requests");
@@ -120,7 +120,7 @@ void Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
 void unitload_add_ids(s16* list, s32 n) asm("unitload_add_ids");
 void unitload_add_ids(s16* list, s32 n)
 {
-    Ent292b40 buf[D_0035f4bc.v];
+    Ent292b40 buf[unit_load_cache_count.v];
     s32 cnt, i, k;
     s32 mask;
 
@@ -130,10 +130,10 @@ void unitload_add_ids(s16* list, s32 n)
         if (unitload_has_id(list[i])) continue;
         buf[cnt++].v = list[i];
     }
-    if (cnt + D_0035f4e0.v > D_0035f4d0.v) {
+    if (cnt + unit_load_queue_count.v > unit_load_queue_max.v) {
         for (i = 0; i < n; i++) {
-            for (k = 0; k < D_0035f4e0.v; k++) {
-                if (D_0035f4dc.v[k].h.id == list[i]) {
+            for (k = 0; k < unit_load_queue_count.v; k++) {
+                if (unit_load_queue.v[k].h.id == list[i]) {
                     buf[cnt++].v = list[i];
                     break;
                 }
@@ -142,7 +142,7 @@ void unitload_add_ids(s16* list, s32 n)
         unitload_reset_requests();
     }
     mask = 0;
-    for (i = 0; i < D_0035f4d0.v; i++) {
+    for (i = 0; i < unit_load_queue_max.v; i++) {
         k = 0;
         if (unit_load_cache.v[i].used) {
             for (k = 0; k < n; k++) {
@@ -152,23 +152,23 @@ void unitload_add_ids(s16* list, s32 n)
         if (!unit_load_cache.v[i].used || k >= n) mask |= 1 << i;
     }
     for (i = 0; i < cnt; i++) {
-        for (k = 0; k < D_0035f4d0.v; k++) {
-            s32 p = D_0035f4d8.v + k;
-            if (p >= D_0035f4d0.v) p = 0;
+        for (k = 0; k < unit_load_queue_max.v; k++) {
+            s32 p = unit_load_cur_slot.v + k;
+            if (p >= unit_load_queue_max.v) p = 0;
             if ((mask >> p) & 1) {
-                D_0035f4d8.v = p;
+                unit_load_cur_slot.v = p;
                 mask &= ~(1 << p);
                 break;
             }
         }
         {
             s16 b = buf[i].v;
-            s32 e = D_0035f4e0.v++;
-            Slot292b40* tab = D_0035f4dc.v;
-            u16 d = D_0035f4d8.v++;
+            s32 e = unit_load_queue_count.v++;
+            Slot292b40* tab = unit_load_queue.v;
+            u16 d = unit_load_cur_slot.v++;
             tab[e].w = (d << 16) | (u16)b;
         }
-        if (D_0035f4d8.v >= D_0035f4d0.v) D_0035f4d8.v = 0;
+        if (unit_load_cur_slot.v >= unit_load_queue_max.v) unit_load_cur_slot.v = 0;
     }
     Tz__UnitLoad__ReadCallback();
 }

@@ -89,7 +89,7 @@ extern W268VObj* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern W268VObj* D_0035f33c asm("D_0035f33c");
 extern W268VObj* D_0035f340 asm("D_0035f340");
 extern s32 D_0035f344 asm("D_0035f344");
-extern u8 D_0035f3a8[] asm("D_0035f3a8");
+extern u8 lead_data_layfile[] asm("lead_data_layfile");
 extern s32 func_00103398(s32) asm("func_00103398");
 extern s32 func_001033b0(s32) asm("func_001033b0");
 extern W268FnHolder* campmenu_find_entry(s32) asm("campmenu_find_entry");
@@ -105,7 +105,7 @@ void Tz__MenuBasic__Exit(void)
             campmenu_find_entry(id)->fn();
         } else {
             submenu_find_entry_by_id(id)->fn();
-            layfile_free_data(D_0035f3a8);
+            layfile_free_data(lead_data_layfile);
         }
     }
     if (D_0035f334) { D_0035f334->vt[1](D_0035f334); D_0035f334 = 0; }
@@ -215,7 +215,7 @@ extern s16 D_0035f32a asm("D_0035f32a");
 extern s16 D_0035f32c asm("D_0035f32c");
 extern s16 D_0035f32e asm("D_0035f32e");
 extern u8 D_0035f330 asm("D_0035f330");
-extern u8 D_0035f3a8 asm("D_0035f3a8");
+extern u8 lead_data_layfile asm("lead_data_layfile");
 /*TARGET 00288478*/
 void Tz__MenuBasic__MenuThread(void* ctx) asm("Tz__MenuBasic__MenuThread");
 void Tz__MenuBasic__MenuThread(void* ctx) {
@@ -242,7 +242,7 @@ void Tz__MenuBasic__MenuThread(void* ctx) {
         campmenu_find_entry(id)->f8();
     } else {
         submenu_find_entry_by_id(id)->f8();
-        layfile_free_data(&D_0035f3a8);
+        layfile_free_data(&lead_data_layfile);
     }
     D_0035f32a = D_0035f32c;
     D_0035f32c = D_0035f32e;

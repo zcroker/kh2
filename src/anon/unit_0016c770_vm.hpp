@@ -50,7 +50,7 @@ struct YsRefBlock {
 };
 typedef char check_YsRefBlock_data[(offsetof(YsRefBlock, data) == 0x10) ? 1 : -1];
 
-// The heap object at D_004f6288: vtable slot 0 = alloc, slot 1 = free.
+// The heap object at ys_vm_allocator: vtable slot 0 = alloc, slot 1 = free.
 struct YsHeapVt {
     u32 alloc;  // 0x0
     u32 free;   // 0x4

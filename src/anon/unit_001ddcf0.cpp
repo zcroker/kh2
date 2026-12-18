@@ -48,8 +48,8 @@ namespace n001ddd30 {
 
 // ---- 001ddd30
 struct Nd_001ddd30 { u8 pad[20]; Nd_001ddd30* next; };
-extern Nd_001ddd30* D_01d9e348 asm("D_01d9e348");
-static inline Nd_001ddd30* Next_001ddd30(Nd_001ddd30* n) { if (!n) return D_01d9e348; return n->next; }
+extern Nd_001ddd30* ryj_pax_list asm("ryj_pax_list");
+static inline Nd_001ddd30* Next_001ddd30(Nd_001ddd30* n) { if (!n) return ryj_pax_list; return n->next; }
 static inline bool Has_001ddd30(Nd_001ddd30* x) {
     Nd_001ddd30* n = 0;
     while ((n = Next_001ddd30(n))) { if (n == x) return true; }
@@ -67,7 +67,7 @@ void ryj__PAX__dtor_base(Nd_001ddd30* a0) {
 namespace n001ddd88 {
 u32 func_00321cb0(void*, void*) asm("func_00321cb0");
 void ryj__PAX__ensure(void*) asm("ryj__PAX__ensure");
-extern u8 D_01d9e348[] asm("D_01d9e348");
+extern u8 ryj_pax_list[] asm("ryj_pax_list");
 // 0x001d9148: definition moved into src/anon/unit_001d7458.cpp
 
 // ryj::PAX::~PAX() (D1), called by the static destructors of PAX members.
@@ -75,7 +75,7 @@ void func_001ddd88(void* p) asm("_ZN3ryj3PAXD1Ev");
 /*TARGET 001ddd88*/
 void func_001ddd88(void* p) asm("_ZN3ryj3PAXD1Ev");
 void func_001ddd88(void* p) {
-    if (func_00321cb0(D_01d9e348, p)) ryj__PAX__ensure(p);
+    if (func_00321cb0(ryj_pax_list, p)) ryj__PAX__ensure(p);
 }
 }  // namespace n001ddd88
 
@@ -85,7 +85,7 @@ namespace n001dddd0 {
 struct Lnk2 { u32 f0; u32 f4; u8 pad[12]; struct Lnk2* next; };
 struct LList2 { Lnk2* head; Lnk2* tail; };
 void func_001dc010(u8*, u8*) asm("func_001dc010");
-extern LList2 D_01d9e348 asm("D_01d9e348");
+extern LList2 ryj_pax_list asm("ryj_pax_list");
 // 0x001aeb80: definition moved into src/anon/unit_001ada38.cpp
 
 // 001b0858: moved to src/yasui/libys/lookat.cpp
@@ -110,7 +110,7 @@ void ryj__PAX__init(u32 x0, u32 x1, u32, u32) {
     a0->f0 = (u32)paxData;
     a0->f4 = (u32)(paxData + 16);
     func_001dc010((u8*)a0 + 8, (u8*)(((U1DDCF0_PaxData*)paxData)->effect_off + (u32)paxData));
-    LList2* l = &D_01d9e348;
+    LList2* l = &ryj_pax_list;
     if (l->tail == 0) {
         l->tail = a0;
         l->head = a0;
@@ -128,23 +128,23 @@ namespace n001dde40 {
 /* ---- 001dde40: unlink n from the list ---- */
 struct LNode { u32 used; u32 pad[4]; LNode* next; };
 struct LList { LNode* head; LNode* tail; };
-extern LList D_01d9e348 asm("D_01d9e348");
+extern LList ryj_pax_list asm("ryj_pax_list");
 s32 func_00321cb0(void*, void*) asm("func_00321cb0");
 void ryj__PAX__kill_all(void*) asm("ryj__PAX__kill_all");
 /*TARGET 001dde40*/
 void ryj__PAX__ensure(LNode* n) asm("ryj__PAX__ensure");
 void ryj__PAX__ensure(LNode* n) {
     LNode* prev;
-    if (!func_00321cb0(&D_01d9e348, n)) return;
+    if (!func_00321cb0(&ryj_pax_list, n)) return;
     ryj__PAX__kill_all(n);
-    if (n == D_01d9e348.head) {
-        D_01d9e348.head = n->next;
+    if (n == ryj_pax_list.head) {
+        ryj_pax_list.head = n->next;
         prev = 0;
     } else {
-        for (prev = D_01d9e348.head; prev->next != n; prev = prev->next) ;
+        for (prev = ryj_pax_list.head; prev->next != n; prev = prev->next) ;
         prev->next = n->next;
     }
-    if (n == D_01d9e348.tail) D_01d9e348.tail = prev;
+    if (n == ryj_pax_list.tail) ryj_pax_list.tail = prev;
     n->next = 0;
     n->used = 0;
 }
@@ -486,7 +486,7 @@ void PAX_unbind(u8* pax, void* e) {
 // 001de568 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001de568 {
 u32 func_00321cb0(u32, u32, u32, u32) asm("_Z13func_00321cb0jjjj");
-extern u8 D_01d9e348 asm("D_01d9e348");
+extern u8 ryj_pax_list asm("ryj_pax_list");
 /*TARGET 001de568*/
 // 0x001dcc48: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -496,7 +496,7 @@ u32 func_001de568(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001de568jjjj");
 u32 func_001de568(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r5 = r4;
-    r4 = (u32)&D_01d9e348;
+    r4 = (u32)&ryj_pax_list;
     u32 (*fp_call4_00321cb0)(u32, u32, u32, u32) = func_00321cb0;
     r2 = fp_call4_00321cb0(r4, r5, r6, r7);
     return r2;
@@ -562,12 +562,12 @@ void effect_group_prune_finished(u8* t) {
 
 // 001de690 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de690 {
-extern u32 D_01d9e348 asm("D_01d9e348");
+extern u32 ryj_pax_list asm("ryj_pax_list");
 void ryj__PAX__MANAGER__update_all(...) asm("ryj__PAX__MANAGER__update_all");
 /*TARGET 001de690*/
 void ryj__PAX__ExecTask(void) asm("_Z18ryj__PAX__ExecTaskv");
 void ryj__PAX__ExecTask(void) {
-    u32 s0 = D_01d9e348;
+    u32 s0 = ryj_pax_list;
     while (s0 != 0u) {
         u32 next = ((U1DDCF0_PaxManager*)s0)->next;
         ryj__PAX__MANAGER__update_all(s0);
@@ -578,12 +578,12 @@ void ryj__PAX__ExecTask(void) {
 
 // 001de6d0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de6d0 {
-extern u32 D_01d9e348 asm("D_01d9e348");
+extern u32 ryj_pax_list asm("ryj_pax_list");
 void effect_group_prune_finished(...) asm("effect_group_prune_finished");
 /*TARGET 001de6d0*/
 void effect_groups_prune_all(void) asm("_Z23effect_groups_prune_allv");
 void effect_groups_prune_all(void) {
-    u32 s0 = D_01d9e348;
+    u32 s0 = ryj_pax_list;
     while (s0 != 0u) {
         u32 next = ((U1DDCF0_PaxManager*)s0)->next;
         effect_group_prune_finished(s0);
@@ -594,12 +594,12 @@ void effect_groups_prune_all(void) {
 
 // 001de710 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de710 {
-extern u32 D_01d9e348 asm("D_01d9e348");
+extern u32 ryj_pax_list asm("ryj_pax_list");
 u32 ryj__PAX__ensure(...) asm("ryj__PAX__ensure");
 /*TARGET 001de710*/
 void ryj__PAX__WatchTaskFinalizer(void) asm("_Z28ryj__PAX__WatchTaskFinalizerv");
 void ryj__PAX__WatchTaskFinalizer(void) {
-    u32 s0 = D_01d9e348;
+    u32 s0 = ryj_pax_list;
     while (s0 != 0u) {
         u32 next = ((U1DDCF0_PaxManager*)s0)->next;
         ryj__PAX__ensure(s0);
@@ -660,7 +660,7 @@ void ryj__EFFECT__Init(void) asm("ryj__EFFECT__Init");
 void ryj__PAX__TaskStart(void) asm("ryj__PAX__TaskStart");
 extern u32 D_01d9e340 asm("D_01d9e340");
 struct ZeroPair { u32 a, b; };
-extern ZeroPair D_01d9e348 asm("D_01d9e348");
+extern ZeroPair ryj_pax_list asm("ryj_pax_list");
 /*TARGET 001de7d8*/
 // 0x001dc5f8: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -670,8 +670,8 @@ void ryj__PAX__Init(u32 a0) asm("ryj__PAX__Init");
 void ryj__PAX__Init(u32 a0) {
     D_01d9e340 = a0;
     ryj__EFFECT__Init();
-    D_01d9e348.a = 0;
-    D_01d9e348.b = 0;
+    ryj_pax_list.a = 0;
+    ryj_pax_list.b = 0;
     ryj__PAX__TaskStart();
 }
 }  // namespace n001de7d8
@@ -728,13 +728,13 @@ namespace n001de910 {
 struct Pair { u32 a, b; };
 void ryj__PAX__ExecTask(u32) asm("ryj__PAX__ExecTask");
 void ryj__EFFECT__release_all(void) asm("ryj__EFFECT__release_all");
-extern Pair D_01d9e348 asm("D_01d9e348");
+extern Pair ryj_pax_list asm("ryj_pax_list");
 /*TARGET 001de910*/
 void ryj__PAX__Ensure(void) asm("ryj__PAX__Ensure");
 void ryj__PAX__Ensure(void) {
     ryj__PAX__ExecTask(0);
-    D_01d9e348.a = 0;
-    D_01d9e348.b = 0;
+    ryj_pax_list.a = 0;
+    ryj_pax_list.b = 0;
     ryj__EFFECT__release_all();
 }
 }  // namespace n001de910

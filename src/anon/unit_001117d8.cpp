@@ -714,11 +714,11 @@ u8* kn__Friend__getFieldBe0(u8* p) { return ((FdObj*)p)->field_be0; }
 
 // 001127b0 (was src/anon/tiny.cpp)
 namespace n001127b0 {
-extern u32 D_003417a8[2] asm("D_003417a8");
+extern u32 friend_obj_list_count[2] asm("friend_obj_list_count");
 /*TARGET 001127b0*/
 void friend_obj_list_clear(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21friend_obj_list_clearjjjj");
 void friend_obj_list_clear(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_003417a8[0] = 0u;
+    friend_obj_list_count[0] = 0u;
 }
 }  // namespace n001127b0
 
@@ -728,8 +728,8 @@ namespace n001127c0 {
 // 00106af0: moved to src/naka/libkn/camera.cpp
 
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
-extern u32 D_00341788[8] asm("D_00341788");
-extern s32 D_003417a8 asm("D_003417a8");
+extern u32 friend_obj_list[8] asm("friend_obj_list");
+extern s32 friend_obj_list_count asm("friend_obj_list_count");
 /*TARGET 001127c0*/
 // Drops dead entries from the 8-slot list, compacting the survivors.
 void friend_obj_list_compact(void) asm("friend_obj_list_compact");
@@ -739,36 +739,36 @@ void friend_obj_list_compact(void)
     u32 tmp[8];
     s32 n = 0;
     s32 i;
-    for (i = 0; i < D_003417a8; i++) {
-        if (YS__OBJ__is_exist(D_00341788[i])) tmp[n++] = D_00341788[i];
+    for (i = 0; i < friend_obj_list_count; i++) {
+        if (YS__OBJ__is_exist(friend_obj_list[i])) tmp[n++] = friend_obj_list[i];
     }
-    D_003417a8 = n;
-    for (i = 0; i < D_003417a8; i++) D_00341788[i] = tmp[i];
-    for (i = D_003417a8; i < 8; i++) D_00341788[i] = 0;
+    friend_obj_list_count = n;
+    for (i = 0; i < friend_obj_list_count; i++) friend_obj_list[i] = tmp[i];
+    for (i = friend_obj_list_count; i < 8; i++) friend_obj_list[i] = 0;
 }
 }  // namespace n001127c0
 
 // 001128d0 (was src/anon/batch_w253.cpp)
 namespace n001128d0 {
-extern u32 D_00341788[8] asm("D_00341788");
-extern s32 D_003417a8 asm("D_003417a8");
+extern u32 friend_obj_list[8] asm("friend_obj_list");
+extern s32 friend_obj_list_count asm("friend_obj_list_count");
 void u_tail4(u32 a0, u8 a1) asm("_Z16u_tail4_001128d0jjjj");
 /*TARGET 001128d0*/
 void u_tail4(u32 a0, u8 a1) asm("_Z16u_tail4_001128d0jjjj");
 void u_tail4(u32 a0, u8 a1) {
     s32 i;
-    for (i = 0; i < D_003417a8; i++)
-        if (D_00341788[i] == a0) break;
-    s32 n = D_003417a8;
+    for (i = 0; i < friend_obj_list_count; i++)
+        if (friend_obj_list[i] == a0) break;
+    s32 n = friend_obj_list_count;
     if (i < n) {
         if (a1 == 0) {
             s32 j;
-            for (j = i + 1; j < n; j++) D_00341788[j - 1] = D_00341788[j];
-            D_003417a8--;
+            for (j = i + 1; j < n; j++) friend_obj_list[j - 1] = friend_obj_list[j];
+            friend_obj_list_count--;
         } else {
             s32 j;
-            for (j = i + 1; j < n; j++) D_00341788[j - i - 1] = D_00341788[j];
-            D_003417a8 = D_003417a8 - i - 1;
+            for (j = i + 1; j < n; j++) friend_obj_list[j - i - 1] = friend_obj_list[j];
+            friend_obj_list_count = friend_obj_list_count - i - 1;
         }
     }
 }
@@ -777,14 +777,14 @@ void u_tail4(u32 a0, u8 a1) {
 // 001129d8 (was src/anon/batch_w43.cpp)
 namespace n001129d8 {
 void func_001128d0(u32, s32) asm("func_001128d0");
-extern s32 D_003417a8 asm("D_003417a8");
-extern u32 D_00341788[] asm("D_00341788");
+extern s32 friend_obj_list_count asm("friend_obj_list_count");
+extern u32 friend_obj_list[] asm("friend_obj_list");
 /*TARGET 001129d8*/
 void friend_obj_list_push(u32 a) asm("friend_obj_list_push");
 void friend_obj_list_push(u32 a) {
     func_001128d0(a, 1);
-    if (D_003417a8 >= 8) func_001128d0(D_00341788[0], 1);
-    D_00341788[D_003417a8++] = a;
+    if (friend_obj_list_count >= 8) func_001128d0(friend_obj_list[0], 1);
+    friend_obj_list[friend_obj_list_count++] = a;
 }
 }  // namespace n001129d8
 
@@ -792,16 +792,16 @@ void friend_obj_list_push(u32 a) {
 namespace n00112a58 {
 // 00105e68: static initialiser, now made by gcc in src/common/shop.cpp
 
-extern s32 D_003417a8 asm("D_003417a8");
-extern s32 D_00341788[] asm("D_00341788");
+extern s32 friend_obj_list_count asm("friend_obj_list_count");
+extern s32 friend_obj_list[] asm("friend_obj_list");
 /*TARGET 00112a58*/
 s32 friend_obj_list_get(s32 a0) asm("friend_obj_list_get");
 s32 friend_obj_list_get(s32 a0) {
-    s32 n = D_003417a8;
+    s32 n = friend_obj_list_count;
     if (n == 0) return 0;
-    if (a0 < 0) { s32 j = n + a0; if (j < 0) return 0; return D_00341788[j]; }
+    if (a0 < 0) { s32 j = n + a0; if (j < 0) return 0; return friend_obj_list[j]; }
     if (a0 >= n) return 0;
-    return D_00341788[a0];
+    return friend_obj_list[a0];
 }
 }  // namespace n00112a58
 

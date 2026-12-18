@@ -41,7 +41,7 @@ extern u32 SR_0035f570 asm("jm_info_init");
 extern u32 SR_0035f574 asm("D_0035f574");
 extern u8 SR_0035f4e2 asm("D_0035f4e2");
 extern u8 SR_0035f4f0 asm("chg_weapon_pause");
-extern u8 SR_0035f4f8 asm("D_0035f4f8");
+extern u8 SR_0035f4f8 asm("chg_party_request_flag");
 extern u8 SR_0035f4f9 asm("D_0035f4f9");
 extern u8 SR_0035f4fa asm("D_0035f4fa");
 extern u8 SR_0035f581 asm("D_0035f581");
@@ -56,7 +56,7 @@ struct UnitLoadReq {
     u32 field_8;   // gets the callback's a1
     s32 field_c;   // callback does nothing when 0
 };
-extern s16 D_0035f4e0 asm("D_0035f4e0");
+extern s16 unit_load_queue_count asm("unit_load_queue_count");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 void unitload_queue_pop_front(void) asm("unitload_queue_pop_front");
 s32 Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
@@ -69,7 +69,7 @@ void cb(u32 a0, u32 a1, u8* a2) {
     }
     D_0035f4e2 = 0;
     unitload_queue_pop_front();
-    if (D_0035f4e0) Tz__UnitLoad__ReadCallback();
+    if (unit_load_queue_count) Tz__UnitLoad__ReadCallback();
 }
 }  // namespace g00292e60
 
@@ -78,7 +78,7 @@ namespace n00292eb0 {
 // 0028d068: moved to src/anon/unit_0028c878.cpp
 
 s32 func_00293200(void) asm("func_00293200");
-extern s16 D_0035f4e0 asm("D_0035f4e0");
+extern s16 unit_load_queue_count asm("unit_load_queue_count");
 extern s32 D_0035f4c4 asm("D_0035f4c4");
 u8 Tz__UnitLoad__BackReadItem(void) asm("Tz__UnitLoad__BackReadItem");
 u8 Tz__UnitLoad__BackReadFace(void) asm("Tz__UnitLoad__BackReadFace");
@@ -86,7 +86,7 @@ u8 Tz__UnitLoad__BackReadFace(void) asm("Tz__UnitLoad__BackReadFace");
 s32 Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
 s32 Tz__UnitLoad__ReadCallback(void) {
     if (func_00293200()) return -1;
-    if (!D_0035f4e0) return 0;
+    if (!unit_load_queue_count) return 0;
     if (!D_0035f4c4) return Tz__UnitLoad__BackReadItem();
     return Tz__UnitLoad__BackReadFace();
 }
@@ -101,7 +101,7 @@ struct E16 { u32 a; u32 b; u32 c; u32 d; };
 union GE91 { E16* p; u32 u; };
 union GU91 { u32 v; u8 c; };
 union GS91 { s32 v; u8 c; };
-extern u32* D_0035f4dc asm("D_0035f4dc");
+extern u32* unit_load_queue asm("unit_load_queue");
 extern GE91 unit_load_cache asm("unit_load_cache");
 extern GU91 D_0035f4c8 asm("D_0035f4c8");
 extern GS91 D_0035f4c0 asm("D_0035f4c0");
@@ -114,7 +114,7 @@ void YS__FILE__ReadBack(char*, u32, u8*, E16*) asm("YS__FILE__ReadBack");
 u32 Tz__UnitLoad__BackReadItem(void) asm("Tz__UnitLoad__BackReadItem");
 u32 Tz__UnitLoad__BackReadItem(void) {
     char buf[32];
-    s32 v = *D_0035f4dc;
+    s32 v = *unit_load_queue;
     u32 lo = v & 0xffff;
     s32 hi = v >> 16;
     sprintf(buf, D_00374578, lo);
@@ -134,7 +134,7 @@ namespace n00292fe8 {
 struct Ent292 { s32 a; s32 b; s32 c; s32 d; };
 union G292p { Ent292* p; s32* q; void* v; s32 i; u8 c; };
 extern G292p unit_load_fname asm("unit_load_fname");
-extern G292p D_0035f4dc asm("D_0035f4dc");
+extern G292p unit_load_queue asm("unit_load_queue");
 extern G292p unit_load_cache asm("unit_load_cache");
 extern G292p D_0035f4c0 asm("D_0035f4c0");
 extern G292p D_0035f4c8 asm("D_0035f4c8");
@@ -147,7 +147,7 @@ void func_00292e60(void) asm("func_00292e60");
 s32 Tz__UnitLoad__BackReadFace(void) asm("Tz__UnitLoad__BackReadFace");
 s32 Tz__UnitLoad__BackReadFace(void) {
     strlen(unit_load_fname.v);  // strlen
-    s32 v = *D_0035f4dc.q;
+    s32 v = *unit_load_queue.q;
     s32 hi = v >> 16;
     s32 lo = v & 0xffff;
     unit_load_cache.p[hi].a = lo;
@@ -167,18 +167,18 @@ namespace n002930d8 {
 // 002930d8: drop the first element of a global list
 union Count293 { s16 n; u32 w; };
 union List293 { u32* p; u32 w; };
-extern Count293 D_0035f4e0 asm("D_0035f4e0");
-extern List293 D_0035f4dc asm("D_0035f4dc");
+extern Count293 unit_load_queue_count asm("unit_load_queue_count");
+extern List293 unit_load_queue asm("unit_load_queue");
 /*TARGET 002930d8*/
 void unitload_queue_pop_front(void) asm("unitload_queue_pop_front");
 void unitload_queue_pop_front(void)
 {
-    s16 n = D_0035f4e0.n;
+    s16 n = unit_load_queue_count.n;
     if (n == 0) return;
     if (n >= 2) {
-        for (s32 i = 1; i < D_0035f4e0.n; i++) D_0035f4dc.p[i - 1] = D_0035f4dc.p[i];
+        for (s32 i = 1; i < unit_load_queue_count.n; i++) unit_load_queue.p[i - 1] = unit_load_queue.p[i];
     }
-    D_0035f4e0.n--;
+    unit_load_queue_count.n--;
 }
 }  // namespace n002930d8
 
@@ -188,12 +188,12 @@ namespace n00293148 {
 
 // ---- 00293148
 struct E293 { s32 id; u32 on : 1; u32 pad; u32 val; };
-extern s32 D_0035f4d0 asm("D_0035f4d0");
+extern s32 unit_load_queue_max asm("unit_load_queue_max");
 extern E293* unit_load_cache asm("unit_load_cache");
 /*TARGET 00293148*/
 u32 Tz__UnitLoad__GetAddr(s32 id) asm("Tz__UnitLoad__GetAddr");
 u32 Tz__UnitLoad__GetAddr(s32 id) {
-    for (s32 i = 0; i < D_0035f4d0; i++) {
+    for (s32 i = 0; i < unit_load_queue_max; i++) {
         E293* e = &unit_load_cache[i];
         if ((u8)e->on && e->id == id) return e->val;
     }
@@ -505,7 +505,7 @@ void* func_001063c0(s32, u32) asm("func_001063c0");
 void YS__MEMBER__MEMBER(void*) asm("YS__MEMBER__MEMBER");
 W1590C4* func_001a8bd0(s32) asm("func_001a8bd0");
 extern W1590C4* chg_member_member asm("chg_member_member");
-extern u8 D_0035f4f8 asm("D_0035f4f8");
+extern u8 chg_party_request_flag asm("chg_party_request_flag");
 extern u8 D_0035f4f9 asm("D_0035f4f9");
 extern u8 D_0035f4fa asm("D_0035f4fa");
 /*TARGET 00293708*/
@@ -513,7 +513,7 @@ void Tz__ChgMember__Init(void) asm("Tz__ChgMember__Init");
 void Tz__ChgMember__Init(void) {
     W1590C4* p;
     D_0035f4fa = 1;
-    D_0035f4f8 = 0;
+    chg_party_request_flag = 0;
     D_0035f4f9 = 0;
     p = (W1590C4*)func_001063c0(4, func_00103570());
     YS__MEMBER__MEMBER(p);
@@ -541,7 +541,7 @@ void Tz__ChgMember__Exit() {
 
 // 002937c0 (was src/anon/batch_w60.cpp)
 namespace n002937c0 {
-extern u8 D_0035f4f8 asm("D_0035f4f8");
+extern u8 chg_party_request_flag asm("chg_party_request_flag");
 extern u8 D_0035f4f9 asm("D_0035f4f9");
 extern u8 D_0035f4fa asm("D_0035f4fa");
 s32 func_002938f0(void) asm("func_002938f0");
@@ -562,7 +562,7 @@ void chgmember_start_load_thread(void) {
     }
     if (D_0035f4f9 == 0) {
         D_0035f4f9 = 1;
-        D_0035f4f8 = 0;
+        chg_party_request_flag = 0;
         D_0035f4fa = 0;
         func_00170320(5100);
         TASK_MANAGER__create_thread(((Ta80Sys*)func_00103eb0())->task_mgr, 0, 0x222e0, func_00293848, 4096);
@@ -627,7 +627,7 @@ JmSrc* get_data_1c7cc10(void) asm("get_data_1c7cc10");
 struct ReqObj { u32 f0; u32 f4; u32 f8; u32 f12; };
 struct SysA { u32 f0; u32 f4; };
 struct Tbl16 { u8 pad[16]; u16 v[1]; };
-extern u8 D_0035f4f8 asm("D_0035f4f8");
+extern u8 chg_party_request_flag asm("chg_party_request_flag");
 extern void* chg_member_member asm("chg_member_member");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 void func_00170320(s32) asm("func_00170320");
@@ -642,14 +642,14 @@ u32 func_001a8c10(void*, s32) asm("func_001a8c10");
 u32 func_0017e668(u32) asm("func_0017e668");
 void func_00293b08(void) asm("func_00293b08");
 /*TARGET 00293948*/
-// Starts the party-change request once (flag D_0035f4f8) when the slot setup differs.
+// Starts the party-change request once (flag chg_party_request_flag) when the slot setup differs.
 u8 Tz__ChgMember__ChkChangeMember(void) asm("Tz__ChgMember__ChkChangeMember");
-// Starts the party-change request once (flag D_0035f4f8) when the slot setup differs.
+// Starts the party-change request once (flag chg_party_request_flag) when the slot setup differs.
 u8 Tz__ChgMember__ChkChangeMember(void) {
     void* cur = func_001a8bd0(-1);
-    if (D_0035f4f8) return D_0035f4f8;
+    if (chg_party_request_flag) return chg_party_request_flag;
     func_00170320(5100);
-    D_0035f4f8 = 1;
+    chg_party_request_flag = 1;
     if (get_bits5_at(cur, 1) != get_bits5_at(chg_member_member, 1) && get_bits5_at(cur, 2) != get_bits5_at(chg_member_member, 2))
         YS__MEMBER__swap(cur, 1, 2);  // swap_bytes
     s32 k = get_bits5_at(cur, 3);  // get_bits5_at
@@ -671,7 +671,7 @@ u8 Tz__ChgMember__ChkChangeMember(void) {
             }
         }
     }
-    return D_0035f4f8;
+    return chg_party_request_flag;
 }
 }  // namespace n00293948
 

@@ -340,13 +340,13 @@ void lead_data_static_init_destruct(s32 a0, s32 a1) {
 
     if (a1 == 0xFFFF) {
         if (a0 == 1) {
-            func_0023f800((u32)&D_0035f3a8);
+            func_0023f800((u32)&lead_data_layfile);
         }
     }
 
     if (s0 == 0xFFFF) {
         if (s1 == 0) {
-            func_0023f848((u32)&D_0035f3a8);
+            func_0023f848((u32)&lead_data_layfile);
         }
     }
 }

@@ -137,7 +137,7 @@ struct YsStopKind {
     u16 kind;                  // 0x0
     u16 flags;                 // 0x2 or-ed into YsStopData::flags
 };
-// Stop kind table at D_01d5ba9c.
+// Stop kind table at ys_stop_kind_table.
 struct YsStopKindTable {
     u32 field_0;               // 0x0
     u32 count;                 // 0x4

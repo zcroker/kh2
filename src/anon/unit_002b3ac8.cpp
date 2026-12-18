@@ -473,7 +473,7 @@ extern s32 D_0035f674 asm("D_0035f674");
 extern s32 D_0035f678 asm("D_0035f678");
 extern s32 cm_sl_light_cur asm("cm_sl_light_cur");
 extern s32 cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
-extern s32 D_0035f690[3][4] asm("D_0035f690");
+extern s32 cm_sl_list_sprites[3][4] asm("cm_sl_list_sprites");
 extern s32 D_0035f6c0 asm("D_0035f6c0");
 extern void* D_0035f6c4 asm("D_0035f6c4");
 extern void* D_0035f6c8 asm("D_0035f6c8");
@@ -501,7 +501,7 @@ void Tz__CmSLBase__Init(void)
     Tz__MenuCursor__SetPri(30065, -1);
     for (i = 0; i < 4; i++) cm_sl_list_item_sprites[i] = 0;
     for (i = 0; i < 3; i++)
-        for (j = 0; j < 4; j++) D_0035f690[i][j] = 0;
+        for (j = 0; j < 4; j++) cm_sl_list_sprites[i][j] = 0;
     cm_sl_list_sel = new List(4, 1);
     cm_sl_confirm_sel = new List(2, 0);
     func_00288f48(cm_sl_confirm_sel, 128, 64, 0, 0);
@@ -549,7 +549,7 @@ extern VObj2b4* D_0035f658 asm("D_0035f658");
 extern void* D_0035f65c asm("D_0035f65c");
 extern void* D_0035f660 asm("D_0035f660");
 extern u32 cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
-extern u32 D_0035f690[3][4] asm("D_0035f690");
+extern u32 cm_sl_list_sprites[3][4] asm("cm_sl_list_sprites");
 extern VObj2b4* cm_sl_layout asm("cm_sl_layout");
 extern VObj2b4* D_0035f668 asm("D_0035f668");
 extern void* D_0035f66c asm("D_0035f66c");
@@ -614,7 +614,7 @@ void ttarget_2b47a0(void) {
     s32 i, j;
     for (j = 0; j < 4; j++) cm_sl_list_item_sprites[j] = 0;
     for (j = 0; j < 3; j++)
-        for (i = 0; i < 4; i++) D_0035f690[j][i] = 0;
+        for (i = 0; i < 4; i++) cm_sl_list_sprites[j][i] = 0;
     if (cm_sl_layout) {
         cm_sl_layout->vt[4](cm_sl_layout);
         cm_sl_layout = 0;
@@ -1353,7 +1353,7 @@ extern s32 D_0035f644 asm("D_0035f644");
 extern s32 cm_sl_dummy_seq asm("cm_sl_dummy_seq");
 extern s32 cm_sl_list_sel asm("cm_sl_list_sel");
 extern s32 cm_sl_layout asm("cm_sl_layout");
-extern Obj *D_0035f690[][4] asm("D_0035f690");
+extern Obj *cm_sl_list_sprites[][4] asm("cm_sl_list_sprites");
 /*TARGET 002b57e0*/
 void Tz__CmSLBase__SetupListGra(void) asm("Tz__CmSLBase__SetupListGra");
 void Tz__CmSLBase__SetupListGra(void)
@@ -1395,7 +1395,7 @@ void Tz__CmSLBase__SetupListGra(void)
     for (j = new_var2; j < 4; j++)
     {
       Obj *o = Tz__MenuItem__start(a, c, b, cm_sl_layout, -1, new_var2);
-      D_0035f690[i][j] = o;
+      cm_sl_list_sprites[i][j] = o;
       (*o).a18c = func_002891b8(cm_sl_list_sel, j);
       dk__Obj2D__DoubleSuicideOn(o);
       if (o->a18c != new_var2)
@@ -1408,9 +1408,9 @@ void Tz__CmSLBase__SetupListGra(void)
  do { } while (new_var2);
         }
       }
-      func_00139620(D_0035f690[i][j]);
-      func_00139660(D_0035f690[i][j]);
-      func_00139688(D_0035f690[i][j]);
+      func_00139620(cm_sl_list_sprites[i][j]);
+      func_00139660(cm_sl_list_sprites[i][j]);
+      func_00139688(cm_sl_list_sprites[i][j]);
     }
 
     if (i == 2)
@@ -1433,7 +1433,7 @@ u32 Tz__CmSLBase__SetListMess(void) {
     while (1) {
         u32 s1 = 0;
         u32 off = s2 << 2;
-        void** s0 = &D_0035f690[off];
+        void** s0 = &cm_sl_list_sprites[off];
 
         while (1) {
             void* t7 = *s0;
@@ -1485,14 +1485,14 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // 0x002a9b88: definition moved into src/anon/unit_002a99c8.cpp
 
 // Tz::CmSLBase::GetCurrentListItem: release every live item in the 3x4 slot grid
-extern u8* D_0035f690[3][4] asm("D_0035f690");
+extern u8* cm_sl_list_sprites[3][4] asm("cm_sl_list_sprites");
 void CmSLBase_GetCurrentListItem(void) asm("_ZN2Tz8CmSLBase18GetCurrentListItemEv");
 /*TARGET 002b5a50*/
 void CmSLBase_GetCurrentListItem(void) asm("_ZN2Tz8CmSLBase18GetCurrentListItemEv");
 void CmSLBase_GetCurrentListItem(void)
 {
     for (s32 i = 0; i < 3; i++) {
-        u8** p = D_0035f690[i];
+        u8** p = cm_sl_list_sprites[i];
         for (s32 j = 3; j >= 0; j--, p++) {
             if (*p) {
                 if (dk_obj2d_is_registered(*p)) (*(VFn**)*p)[5](*p);
@@ -1594,7 +1594,7 @@ extern s32 cm_sl_dummy_seq asm("cm_sl_dummy_seq");
 extern void* cm_sl_list_sel asm("cm_sl_list_sel");
 extern Line* D_0035f65c asm("D_0035f65c");
 extern s32 D_0035f678 asm("D_0035f678");
-extern void* D_0035f690[3][4] asm("D_0035f690");
+extern void* cm_sl_list_sprites[3][4] asm("cm_sl_list_sprites");
 extern const char D_00374cf0[] asm("D_00374cf0");
 extern const char D_00374cf8[] asm("D_00374cf8");
 extern const char D_00374d00[] asm("D_00374d00");
@@ -1608,7 +1608,7 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0) asm("Tz__CmSLBase__UpdateListMess");
 void Tz__CmSLBase__UpdateListMess(s32 arg0)
 {
     s32 i; s32 j; s32 start; Rec* recs; s32 cnt;
-    void* (*tbl)[4] = D_0035f690;
+    void* (*tbl)[4] = cm_sl_list_sprites;
     recs = func_00241f10();
     for (i = 0; i < 4; i++)
         for (j = 0; j < 5; j++)
@@ -1656,15 +1656,15 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
             s32 v;
             n = info->f1a;
             if (n >= 0) v = entry_get_short(n, info->f1c); else v = 0;
-            func_00138c10(D_0035f690[0][i], v);
+            func_00138c10(cm_sl_list_sprites[0][i], v);
             n = info->f1b;
-            func_00138c10(D_0035f690[1][i], D_00374da8[n]);
+            func_00138c10(cm_sl_list_sprites[1][i], D_00374da8[n]);
             n = (info->flags & 0x10000000) ? 20 : cm_sl_dummy_seq;
             func_00138c10(tbl[2][i], n);
         } else {
-            func_00138c10(D_0035f690[0][i], 0);
-            func_00138c10(D_0035f690[1][i], 0);
-            func_00138c10(D_0035f690[2][i], cm_sl_dummy_seq);
+            func_00138c10(cm_sl_list_sprites[0][i], 0);
+            func_00138c10(cm_sl_list_sprites[1][i], 0);
+            func_00138c10(cm_sl_list_sprites[2][i], cm_sl_dummy_seq);
         }
     }
 }

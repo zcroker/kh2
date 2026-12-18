@@ -115,17 +115,17 @@ extern s32 D_01dae40c asm("D_01dae40c");
 extern s32 D_01dae410 asm("D_01dae410");
 extern s32 D_01dae414 asm("D_01dae414");
 extern s32 D_01dae418 asm("D_01dae418");
-extern s32 D_01dae41c asm("D_01dae41c");
+extern s32 yi_mcard_cmd_callback asm("yi_mcard_cmd_callback");
 extern s32 mcard_result_info_root asm("mcard_result_info_root");
 extern s32 D_01dae440 asm("D_01dae440");
 extern s32 D_01dae444 asm("D_01dae444");
 extern s32 D_01dae448 asm("D_01dae448");
 extern s32 mcard_result_change_dir asm("mcard_result_change_dir");
 extern s32 D_01dae450 asm("D_01dae450");
-extern s32 D_01dae454 asm("D_01dae454");
+extern s32 yi_mcard_makefile_result asm("yi_mcard_makefile_result");
 extern s32 D_01dae458 asm("D_01dae458");
 extern s32 D_01dae45c asm("D_01dae45c");
-extern s32 D_01dae460 asm("D_01dae460");
+extern s32 yi_mcard_write_result asm("yi_mcard_write_result");
 extern s32 D_01dae464 asm("D_01dae464");
 extern s32 D_01dae46c asm("D_01dae46c");
 extern s32 yi_mcard_sync_result asm("yi_mcard_sync_result");
@@ -326,12 +326,12 @@ void func_00235958(void) {
             D_01dae474 = yi_mcard_sync_result;
             yi_mcard_cmd_step++;
         } else {
-            if (yi_mcard_sync_result == -2) D_01dae454 = 6;
-            else if (yi_mcard_sync_result == -3) D_01dae454 = 1;
-            else if (yi_mcard_sync_result == -4) D_01dae454 = 2;
-            else if (yi_mcard_sync_result == -5) D_01dae454 = 3;
-            else if (yi_mcard_sync_result == -7) D_01dae454 = 7;
-            else D_01dae454 = 5;
+            if (yi_mcard_sync_result == -2) yi_mcard_makefile_result = 6;
+            else if (yi_mcard_sync_result == -3) yi_mcard_makefile_result = 1;
+            else if (yi_mcard_sync_result == -4) yi_mcard_makefile_result = 2;
+            else if (yi_mcard_sync_result == -5) yi_mcard_makefile_result = 3;
+            else if (yi_mcard_sync_result == -7) yi_mcard_makefile_result = 7;
+            else yi_mcard_makefile_result = 5;
             YI__MCARD__command_finish();
         }
         break;
@@ -341,15 +341,15 @@ void func_00235958(void) {
         break;
     case 5:
         if (yi_mcard_sync_result >= 0) {
-            if (yi_mcard_sync_result == D_01dae414) D_01dae454 = 0;
-            else D_01dae454 = 4;
+            if (yi_mcard_sync_result == D_01dae414) yi_mcard_makefile_result = 0;
+            else yi_mcard_makefile_result = 4;
         } else {
-            if (yi_mcard_sync_result == -2) D_01dae454 = 6;
-            else if (yi_mcard_sync_result == -3) D_01dae454 = 1;
-            else if (yi_mcard_sync_result == -4) D_01dae454 = 7;
-            else if (yi_mcard_sync_result == -5) D_01dae454 = 3;
-            else if (yi_mcard_sync_result == -8) D_01dae454 = 4;
-            else D_01dae454 = 5;
+            if (yi_mcard_sync_result == -2) yi_mcard_makefile_result = 6;
+            else if (yi_mcard_sync_result == -3) yi_mcard_makefile_result = 1;
+            else if (yi_mcard_sync_result == -4) yi_mcard_makefile_result = 7;
+            else if (yi_mcard_sync_result == -5) yi_mcard_makefile_result = 3;
+            else if (yi_mcard_sync_result == -8) yi_mcard_makefile_result = 4;
+            else yi_mcard_makefile_result = 5;
         }
         yi_mcard_cmd_step++;
         break;
@@ -452,12 +452,12 @@ void func_00235e28(void) {
             D_01dae474 = yi_mcard_sync_result;
             yi_mcard_cmd_step++;
         } else {
-            if (yi_mcard_sync_result == -2) D_01dae460 = 7;
-            else if (yi_mcard_sync_result == -3) D_01dae460 = 1;
-            else if (yi_mcard_sync_result == -4) D_01dae460 = 2;
-            else if (yi_mcard_sync_result == -5) D_01dae460 = 3;
-            else if (yi_mcard_sync_result == -7) D_01dae460 = 4;
-            else D_01dae460 = 6;
+            if (yi_mcard_sync_result == -2) yi_mcard_write_result = 7;
+            else if (yi_mcard_sync_result == -3) yi_mcard_write_result = 1;
+            else if (yi_mcard_sync_result == -4) yi_mcard_write_result = 2;
+            else if (yi_mcard_sync_result == -5) yi_mcard_write_result = 3;
+            else if (yi_mcard_sync_result == -7) yi_mcard_write_result = 4;
+            else yi_mcard_write_result = 6;
             YI__MCARD__command_finish();
         }
         break;
@@ -467,15 +467,15 @@ void func_00235e28(void) {
         break;
     case 5:
         if (yi_mcard_sync_result >= 0) {
-            if (yi_mcard_sync_result == D_01dae414) D_01dae460 = 0;
-            else D_01dae460 = 5;
+            if (yi_mcard_sync_result == D_01dae414) yi_mcard_write_result = 0;
+            else yi_mcard_write_result = 5;
         } else {
-            if (yi_mcard_sync_result == -2) D_01dae460 = 7;
-            else if (yi_mcard_sync_result == -3) D_01dae460 = 1;
-            else if (yi_mcard_sync_result == -4) D_01dae460 = 4;
-            else if (yi_mcard_sync_result == -5) D_01dae460 = 3;
-            else if (yi_mcard_sync_result == -8) D_01dae460 = 5;
-            else D_01dae460 = 6;
+            if (yi_mcard_sync_result == -2) yi_mcard_write_result = 7;
+            else if (yi_mcard_sync_result == -3) yi_mcard_write_result = 1;
+            else if (yi_mcard_sync_result == -4) yi_mcard_write_result = 4;
+            else if (yi_mcard_sync_result == -5) yi_mcard_write_result = 3;
+            else if (yi_mcard_sync_result == -8) yi_mcard_write_result = 5;
+            else yi_mcard_write_result = 6;
         }
         yi_mcard_cmd_step++;
         break;
@@ -511,7 +511,7 @@ void func_00236010(void) {
 }
 void func_00236110(void) asm("func_00236110");
 void func_00236110(void) {
-    D_01dae438.a[11] = ((s32 (*)(s32))D_01dae41c)(yi_mcard_cmd_id) == 0;
+    D_01dae438.a[11] = ((s32 (*)(s32))yi_mcard_cmd_callback)(yi_mcard_cmd_id) == 0;
     YI__MCARD__command_finish();
 }
 }  // namespace n002351f8

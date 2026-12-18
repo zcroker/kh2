@@ -56,13 +56,13 @@ struct Blob10 { u16 h[5]; };
 extern Blob10 D_01d5a970;
 extern u32 D_01d9e340;
 struct ZeroPair { u32 a, b; };
-extern ZeroPair D_01d9e348;
+extern ZeroPair ryj_pax_list;
 extern char D_0035e3f0[];
 extern u8* m_card_info;
 extern u32 D_003718d0[11];
 extern u32 D_0035f074;
 extern u32 D_0035f334;
-extern char D_0035f3a8[];
+extern char lead_data_layfile[];
 extern u32 jiminy_seq_tbl;
 
 struct VObj { void** vtbl; };

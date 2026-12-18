@@ -217,9 +217,9 @@ u32 dk__WM_LANDING__get_jump_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c5150 {
 u32 dk__WM_LANDING__get_jump_flag(...) asm("dk__WM_LANDING__get_jump_flag");
 u32 dk__WM_LANDING__is_jump() asm("_Z23dk__WM_LANDING__is_jumpv");
-extern u32 D_00361c10 asm("D_00361c10");
+extern u32 dk_wm_landing_instance asm("dk_wm_landing_instance");
 u32 dk__WM_LANDING__is_jump() {
-    u32 v = D_00361c10;
+    u32 v = dk_wm_landing_instance;
     if (v != 0) {
         if (dk__WM_LANDING__get_jump_flag(v) != 0) {
             return 1;
@@ -233,7 +233,7 @@ u32 dk__WM_LANDING__is_jump() {
 namespace n002c5190 {
 void func_002c5190(u32 a0) asm("_Z13func_002c5190j");
 void func_002c5190(u32 a0) {
-    if (D_00361c10 != 0) {
+    if (dk_wm_landing_instance != 0) {
         return;
     }
 

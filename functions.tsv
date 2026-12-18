@@ -6146,7 +6146,7 @@ kn_camera_vtable	0033cc50
 D_00340000	00340000
 D_00340eac	00340eac
 D_00340ed0	00340ed0
-D_00340ed4	00340ed4
+kn_vu1draw_pass_id	00340ed4
 kn_vu1draw_context	00340ed8
 D_00340f30	00340f30
 D_00341698	00341698
@@ -6193,7 +6193,7 @@ D_00348d58	00348d58
 D_00348d68	00348d68
 D_00349269	00349269
 dk_soft_reset_disabled	0034926b
-D_00349270	00349270
+dk_blur_ft4	00349270
 dk_blur_type	0034939d
 dk_fade_all	003493a0
 dk_fade_3d	003494b0
@@ -6225,7 +6225,7 @@ D_00350000	00350000
 ys_event_current	0035037c
 ys_window_obj2d_vtable	00350c30
 D_00350d68	00350d68
-D_00350df0	00350df0
+ys_gameover_instance	00350df0
 ys_zako_vtable	00350e98
 ys_largezako_vtable	00351580
 ys_crowd_m_ex760_vtable	00351cd8
@@ -6427,7 +6427,7 @@ D_01c5f530	01c5f530
 D_01c60bf0	01c60bf0
 friend_table	01c60528
 D_01c60d10	01c60d10
-D_01c60d50	01c60d50
+ys_target_pool	01c60d50
 ys_status_mode	01c61958
 ys_status_prize_ratio	01c61964
 ys_status_lock_on_ratio	01c61968
@@ -6449,7 +6449,7 @@ D_01d48dc0	01d48dc0
 ys_mission_work	01d48de8
 ys_mission_current	01d49320
 D_01d49324	01d49324
-D_01d49350	01d49350
+ys_attack_check_list	01d49350
 D_01d49388	01d49388
 D_01d50000	01d50000
 D_01d5ba10	01d5ba10

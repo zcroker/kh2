@@ -153,20 +153,20 @@ struct W1786Q4 { u8 pad[8]; s32 x; };
 struct W1786S350 { void (*fn)(s32, u32, s32); W1786Q4* p; s32 a; u32 b; s32 c; };
 void FlushCache(s32) asm("FlushCache");
 s32 sceCdGetError() asm("sceCdGetError");
-extern W1786S350 D_00350cb0 asm("D_00350cb0");
+extern W1786S350 cd_idx_read_req asm("cd_idx_read_req");
 void cd_read_done_callback(s32 x) asm("cd_read_done_callback");
 void cd_read_done_callback(s32 x) {
-    if (x == 1 && D_00350cb0.fn) {
+    if (x == 1 && cd_idx_read_req.fn) {
         FlushCache(0);
         if (sceCdGetError()) {
-            D_00350cb0.c = -1;
-            D_00350cb0.fn(D_00350cb0.a, D_00350cb0.b, -1);
-            D_00350cb0.fn = 0;
+            cd_idx_read_req.c = -1;
+            cd_idx_read_req.fn(cd_idx_read_req.a, cd_idx_read_req.b, -1);
+            cd_idx_read_req.fn = 0;
         } else {
-            D_00350cb0.c = 0;
-            D_00350cb0.fn(D_00350cb0.a, D_00350cb0.b, 0);
-            D_00350cb0.fn = 0;
-            D_00350cb0.p->x += (D_00350cb0.b + 0x7ff) >> 11;
+            cd_idx_read_req.c = 0;
+            cd_idx_read_req.fn(cd_idx_read_req.a, cd_idx_read_req.b, 0);
+            cd_idx_read_req.fn = 0;
+            cd_idx_read_req.p->x += (cd_idx_read_req.b + 0x7ff) >> 11;
         }
     }
 }
@@ -668,7 +668,7 @@ u32 idx_read_sync(S1ae* s, u8* buf, u32 size) {
 // ---- 001ae8d8 from src/anon/batch_wcx.cpp
 namespace n001ae8d8 {
 struct Rd { u32 a; u32 obj; u32 buf; u32 size; u32 e; };
-extern Rd D_00350cb0 asm("D_00350cb0");
+extern Rd cd_idx_read_req asm("cd_idx_read_req");
 extern u8 D_00350ca8[] asm("D_00350ca8");
 s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
@@ -677,11 +677,11 @@ void idx_read_async(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e) asm("idx_
 void idx_read_async(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e)
 {
     u32* f = &p->entry->sector;
-    D_00350cb0.a = a;
-    D_00350cb0.obj = (u32)p->entry;
-    D_00350cb0.size = size;
-    D_00350cb0.buf = buf;
-    D_00350cb0.e = e;
+    cd_idx_read_req.a = a;
+    cd_idx_read_req.obj = (u32)p->entry;
+    cd_idx_read_req.size = size;
+    cd_idx_read_req.buf = buf;
+    cd_idx_read_req.e = e;
     u32 n = (size + 2047) >> 11;
     for (;;) {
         if (sceCdDiskReady(1) == 2 && sceCdRead(*f, n, buf, D_00350ca8) == 1) break;
@@ -860,7 +860,7 @@ struct Byte { u8 v; };
 #define CLEAR_BYTE(base, off) (((Byte*)((u8*)(base) + (off)))->v = 0)
 typedef TASK Tmr;
 typedef YsGameOver Mgr;
-extern Mgr* D_00350df0 asm("D_00350df0");
+extern Mgr* ys_gameover_instance asm("ys_gameover_instance");
 extern u32 ys_status_flags asm("ys_status_flags");
 extern u8 D_00351ec8[] asm("D_00351ec8");
 s32 mission_info_flag_bit9(void) asm("mission_info_flag_bit9");
@@ -897,7 +897,7 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
         CLEAR_BYTE(m, 56); CLEAR_WORD(m, 60); CLEAR_WORD(m, 64); CLEAR_WORD(m, 68);
         q->g = 0;
     }
-    D_00350df0 = m;
+    ys_gameover_instance = m;
     if (m->mode == 0) {
         if (mission_info_flag_bit9()) YS__GAMEOVER__check_mickey(m);
     }
@@ -945,7 +945,7 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
         CLEAR_BYTE(m, 56); CLEAR_WORD(m, 60); CLEAR_WORD(m, 64); CLEAR_WORD(m, 68);
         q->g = 0;
     }
-    D_00350df0 = m;
+    ys_gameover_instance = m;
     if (m->mode == 0) {
         if (mission_info_flag_bit9()) YS__GAMEOVER__check_mickey(m);
     }
@@ -1062,7 +1062,7 @@ void YS__GAMEOVER__setup(YsGameOver* o)
 
 // ---- 001af210 from src/anon/auto80_199_queue.cpp
 namespace n001af210 {
-extern u32 D_00350df0 asm("D_00350df0");
+extern u32 ys_gameover_instance asm("ys_gameover_instance");
 // 0x001af190: unwritten C2/D2 copy, same body
 void func_001af190(u32 gameOverAddr) asm("func_001af190");
 void func_001af190(u32 gameOverAddr) {
@@ -1083,7 +1083,7 @@ void func_001af190(u32 gameOverAddr) {
     }
 
     func_001384a0(2);
-    D_00350df0 = 0;
+    ys_gameover_instance = 0;
 }
 
 void func_001af210(u32 gameOverAddr) asm("_Z13func_001af210j");
@@ -1105,17 +1105,17 @@ void func_001af210(u32 gameOverAddr) {
     }
 
     func_001384a0(2);
-    D_00350df0 = 0;
+    ys_gameover_instance = 0;
 }
 }  // namespace n001af210
 
 // ---- 001af290 from src/anon/auto80_199_queue.cpp
 namespace n001af290 {
-extern u32 D_00350df0 asm("D_00350df0");
+extern u32 ys_gameover_instance asm("ys_gameover_instance");
 void gameover_create(u32 paramArg) asm("_Z15gameover_createj");
 void gameover_create(u32 paramArg) {
     u32 param = paramArg;
-    if (D_00350df0 != 0) {
+    if (ys_gameover_instance != 0) {
         return;
     }
     u32 gameOverMem = func_001050d8(80);
@@ -1128,9 +1128,9 @@ namespace n001af2e8 {
 void YS__GAMEOVER__GAMEOVER(...) asm("YS__GAMEOVER__GAMEOVER");
 u32 func_001050d8(...) asm("func_001050d8");
 void gameover_create_mode1() asm("_Z21gameover_create_mode1v");
-extern u32 D_00350df0 asm("D_00350df0");
+extern u32 ys_gameover_instance asm("ys_gameover_instance");
 void gameover_create_mode1() {
-    if (D_00350df0 != 0) {
+    if (ys_gameover_instance != 0) {
         return;
     }
     u32 p = func_001050d8(80);
@@ -1160,12 +1160,12 @@ void gameover_create_mode3(void* a) {
 
 // ---- 001af398 (gap: GAMEOVER task step callback)
 namespace n001af398 {
-extern u8* D_00350df0 asm("D_00350df0");
+extern u8* ys_gameover_instance asm("ys_gameover_instance");
 s32 YS__GAMEOVER__exec(u8*) asm("YS__GAMEOVER__exec");
 void TASK__kill(void*) asm("TASK__kill");
 void func_001af398(void* t) asm("func_001af398");
 void func_001af398(void* t) {
-    if (YS__GAMEOVER__exec(D_00350df0)) return;
+    if (YS__GAMEOVER__exec(ys_gameover_instance)) return;
     TASK__kill(t);
 }
 }  // namespace n001af398
@@ -1175,10 +1175,10 @@ namespace n001af3e0 {
 u32 func_00105110(...) asm("func_00105110");
 u32 func_001af210(...) asm("func_001af210");
 void func_001af3e0(u32 a0) asm("_Z13func_001af3e0j");
-extern u32 D_00350df0 asm("D_00350df0");
+extern u32 ys_gameover_instance asm("ys_gameover_instance");
 void func_001af3e0(u32 a0) {
     u32 r4 = a0, r16;
-    r16 = D_00350df0;
+    r16 = ys_gameover_instance;
     r4 = r16;
     if (r16 != 0u) {
     u32 (*fp_call4_001af210)(u32) = (u32(*)(u32))func_001af210;
@@ -1284,7 +1284,7 @@ s32 YS__GAMEOVER__exec(W2024d_St* self) {
 
 // ---- 001af638 (gap: GAMEOVER callbacks)
 namespace n001af638 {
-extern YsGameOver* D_00350df0 asm("D_00350df0");
+extern YsGameOver* ys_gameover_instance asm("ys_gameover_instance");
 void* func_0014ac08(void) asm("func_0014ac08");
 void func_0014aa58(void*, s32, s32) asm("func_0014aa58");
 void dbuf_clear_image_buffer(void) asm("dbuf_clear_image_buffer");
@@ -1297,16 +1297,16 @@ void func_001af638(s32 ev, s32 arg) {
     switch (ev) {
     case 9:
         func_00170888(arg);
-        D_00350df0->field_08 = 7;
+        ys_gameover_instance->field_08 = 7;
         break;
     case 8:
         func_0014aa58(func_0014ac08(), 0, 0);
         dbuf_clear_image_buffer();
-        func_001af8d8(D_00350df0);
+        func_001af8d8(ys_gameover_instance);
         func_00170888(arg);
-        func_001af778(D_00350df0);
-        func_00253480(D_00350df0->field_10, &D_00350df0->s2);
-        D_00350df0->field_08 = ev;
+        func_001af778(ys_gameover_instance);
+        func_00253480(ys_gameover_instance->field_10, &ys_gameover_instance->s2);
+        ys_gameover_instance->field_08 = ev;
         break;
     }
 }
@@ -1428,14 +1428,14 @@ void YS__GAMEOVER__Reraise(void) {
 
 // ---- 001af9e8 from src/anon/tiny.cpp
 namespace n001af9e8 {
-extern u32 D_00350df0 asm("D_00350df0");
+extern u32 ys_gameover_instance asm("ys_gameover_instance");
 u32 YS__GAMEOVER__IsExec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__GAMEOVER__IsExecjjjj");
 u32 YS__GAMEOVER__IsExec(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (D_00350df0 != 0);
+    return (ys_gameover_instance != 0);
 }
 }  // namespace n001af9e8
 
@@ -1443,10 +1443,10 @@ u32 YS__GAMEOVER__IsExec(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001af9f8 {
 void to_1025f8(...) asm("to_1025f8");
 void YS__GAMEOVER__Abort() asm("_Z19YS__GAMEOVER__Abortv");
-extern u32 D_00350df0 asm("D_00350df0");
+extern u32 ys_gameover_instance asm("ys_gameover_instance");
 extern u32 D_0032b96c asm("D_0032b96c");
 void YS__GAMEOVER__Abort() {
-    YsGameOver* p = (YsGameOver*)D_00350df0;
+    YsGameOver* p = (YsGameOver*)ys_gameover_instance;
     if (p == 0) {
         return;
     }

@@ -7,7 +7,7 @@
 
 #define U113FB0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// One 16-byte row of the ability table D_00345d40 (29 rows).
+// One 16-byte row of the ability table ability_item_table (29 rows).
 struct AbilityItemEntry {
     u32 ability;   // +0x0 (key of ability2item)
     u32 item;      // +0x4 (key of item2index)

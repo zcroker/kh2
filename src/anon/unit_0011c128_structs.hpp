@@ -8,7 +8,7 @@
 
 // kn::ModelObj (functions kn__ModelObj__*, 0x11c2d0 init, 0x11c438 unlink).
 struct KnModelObj {
-    u32 next;          // 0x000 next object in the live-object list D_00347930
+    u32 next;          // 0x000 next object in the live-object list kn_model_obj_list
     u32 next_in_model; // 0x004 next object in the owning model's list (Model::obj_list)
     u32 field_8;       // 0x008
     u32 flags;         // 0x00c bit 0, bit 1 (stealth state)

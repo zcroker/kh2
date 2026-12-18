@@ -219,19 +219,19 @@ void func_00258b28(s32 a) { D_0035f06b = a; }
 // 00258b38 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258b38
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
-extern u32 D_0035f088 asm("D_0035f088");
+extern u32 pause_fade_sprite asm("pause_fade_sprite");
 extern u32 pause_layout asm("pause_layout");
 extern u32 D_0035f08c asm("D_0035f08c");
 /*TARGET 00258b38*/
 void Pause::StartFade(void (*cb)()) {
     u32 callback = (u32)cb;
-    dk_obj2d_is_registered((u32)D_0035f088);
-    CreateFadeObject((u32)D_0035f088, 30036, 0, 0, pause_layout, 5, 1, 0);
-    YiSequence* seq = &((DkSprite*)D_0035f088)->seq;  // the union member form (flags.w) costs 2 instructions
+    dk_obj2d_is_registered((u32)pause_fade_sprite);
+    CreateFadeObject((u32)pause_fade_sprite, 30036, 0, 0, pause_layout, 5, 1, 0);
+    YiSequence* seq = &((DkSprite*)pause_fade_sprite)->seq;  // the union member form (flags.w) costs 2 instructions
     u32 seqFlags = *(u32*)&seq->flags;
     seqFlags |= 8u;
     *(u32*)&seq->flags = seqFlags;
-    ((DkSprite*)D_0035f088)->field_195 = 1;
+    ((DkSprite*)pause_fade_sprite)->field_195 = 1;
     D_0035f08c = callback;
 }
 }  // Tz
@@ -240,14 +240,14 @@ void Pause::StartFade(void (*cb)()) {
 namespace Tz { // method 00258bc0
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
-extern u32 D_0035f088 asm("D_0035f088");
+extern u32 pause_fade_sprite asm("pause_fade_sprite");
 extern u32 D_0035f08c asm("D_0035f08c");
 /*TARGET 00258bc0*/
 void Pause::EndFade(void (*cb)()) {
     u32 callback = (u32)cb;
-    dk_obj2d_is_registered((u32)D_0035f088);
-    func_00138c10((u32)D_0035f088, 4);
-    ((DkSprite*)D_0035f088)->sq_num = -1;
+    dk_obj2d_is_registered((u32)pause_fade_sprite);
+    func_00138c10((u32)pause_fade_sprite, 4);
+    ((DkSprite*)pause_fade_sprite)->sq_num = -1;
     D_0035f08c = callback;
 }
 }  // Tz
@@ -255,10 +255,10 @@ void Pause::EndFade(void (*cb)()) {
 // 00258c18 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258c18
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
-extern u32 D_0035f088 asm("D_0035f088");
+extern u32 pause_fade_sprite asm("pause_fade_sprite");
 /*TARGET 00258c18*/
 u32 Pause::isExistFade() {
-    u32 r14 = D_0035f088;
+    u32 r14 = pause_fade_sprite;
     u32 result = 0u;
     if (r14 != 0u) {
         result = dk_obj2d_is_registered(r14);
@@ -272,9 +272,9 @@ namespace Tz { // method 00258c48
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 /*TARGET 00258c48*/
 u32 Pause::isLoopFade() {
-    u32 r4 = *(u32*)((u32)&D_0035f088);
+    u32 r4 = *(u32*)((u32)&pause_fade_sprite);
     u32 result = dk_obj2d_is_registered(r4);
-    u32 r15 = *(u32*)((u32)&D_0035f088);
+    u32 r15 = *(u32*)((u32)&pause_fade_sprite);
     result = *(u32*)((u32)r15 + (s32)(388));
     result = (u32)(result ^ 0x0001u);
     result = ((u32)result < 0x00000001u);
@@ -288,7 +288,7 @@ namespace n00258c80 {
 void pause_run_end_fade_callback(void) asm("_Z27pause_run_end_fade_callbackv");
 void pause_run_end_fade_callback(void) {
     if (D_0035f08c != 0) {
-        if (dk_obj2d_is_registered(D_0035f088) != 0) {
+        if (dk_obj2d_is_registered(pause_fade_sprite) != 0) {
             if (func_00258c48() == 0) {
                 return;
             }

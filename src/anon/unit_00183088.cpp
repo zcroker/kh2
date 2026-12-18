@@ -298,7 +298,7 @@ void YS__PLAYER___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__PLAYER___OVR_po
 void YS__PLAYER___OVR_post_exec(u32 a0, u32, u32, u32) asm("YS__PLAYER___OVR_post_exec");
 struct TGT { u32 w[5]; };
 struct TPool { TGT items[128]; s32 freel[128]; s32 count; };
-extern TPool D_01c60d50 asm("D_01c60d50");
+extern TPool ys_target_pool asm("ys_target_pool");
 TGT* tgt_dup(TGT*) asm("_ZN2YS6TARGET3dupEv");
 void cmitem_leave(void) asm("_ZN2Tz6CmItem13LeaveCategoryEv");
 struct W63Vec {

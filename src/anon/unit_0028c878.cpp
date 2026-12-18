@@ -674,15 +674,15 @@ static inline void vsub(W78Vec* d, const W78Vec* a, const W78Vec* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
-extern u8 D_0035f3a8 asm("D_0035f3a8");
+extern u8 lead_data_layfile asm("lead_data_layfile");
 u32 func_0023f948(void*, u32) asm("func_0023f948");
 u32 func_0023f908(void*, u32) asm("func_0023f908");
 void Tz__Layout__create(u32, u32, u32, u32, u32, u32) asm("Tz__Layout__create");
 void Tz__Layout__setNextNum(u32, u32) asm("Tz__Layout__setNextNum");
 void Tz__MenuUtil__CreateLay(u32 layout, u32 a1, u32 spriteNo, u32 sequenceNo, u32 t0, u32 nextNum, u32 x, u32 y, u32 z) asm("Tz__MenuUtil__CreateLay");
 void Tz__MenuUtil__CreateLay(u32 layout, u32 a1, u32 spriteNo, u32 sequenceNo, u32 t0, u32 nextNum, u32 x, u32 y, u32 z) {
-    if (!x) x = func_0023f948(&D_0035f3a8, spriteNo);
-    if (!y) y = func_0023f908(&D_0035f3a8, sequenceNo);
+    if (!x) x = func_0023f948(&lead_data_layfile, spriteNo);
+    if (!y) y = func_0023f908(&lead_data_layfile, sequenceNo);
     Tz__Layout__create(layout, a1, x, y, t0, z);
     Tz__Layout__setNextNum(layout, nextNum);
 }
@@ -1290,7 +1290,7 @@ namespace n0028e6c0 {
 // set_bit_in_array_b
 bool dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 seq_get_loop_mode(void*, s32) asm("_ZN2YI8SEQUENCE11GetLoopModeEi");
-extern void (*D_01dae41c)(u32) asm("void");
+extern void (*yi_mcard_cmd_callback)(u32) asm("void");
 u8 multiseq_get_seq_loop_mode(u8* o, s32 i) asm("multiseq_get_seq_loop_mode");
 u8 multiseq_get_seq_loop_mode(u8* o, s32 i) {
     dk_obj2d_is_registered(o);

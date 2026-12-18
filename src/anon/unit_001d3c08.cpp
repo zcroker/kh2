@@ -531,7 +531,7 @@ u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001d4818 (from src/anon/batch_w64.cpp)
 namespace n001d4818 {
 struct B4 { u8 b[4]; };
-extern B4 D_01d5ba58[] asm("D_01d5ba58");
+extern B4 ys_special_command_table[] asm("ys_special_command_table");
 extern B4 D_0036e4d0[] asm("D_0036e4d0");
 void dk__COMMAND_DRAW__setSpecialCommandImage(u32, u32) asm("dk__COMMAND_DRAW__setSpecialCommandImage");
 void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) asm("YS__SPECIAL_COMMAND__set");
@@ -540,7 +540,7 @@ void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) {
     dk__COMMAND_DRAW__setSpecialCommandImage(a2, a3);
     p[1] = a4;
     if (a1 == 3) {
-        for (u32 i = 0; i < 3; i++) D_01d5ba58[i] = D_0036e4d0[i];
+        for (u32 i = 0; i < 3; i++) ys_special_command_table[i] = D_0036e4d0[i];
     }
 }
 } // n001d4818
@@ -588,7 +588,7 @@ extern char D_0036e500[] asm("D_0036e500");
 extern char D_0036e508[] asm("D_0036e508");
 extern char D_0036e510[] asm("D_0036e510");
 extern char D_0036e520[] asm("D_0036e520");
-extern char D_01d5ba58[] asm("D_01d5ba58");
+extern char ys_special_command_table[] asm("ys_special_command_table");
 void func_00190878(void*, s32, s32) asm("func_00190878");
 s32 YS__OBJ__is_exist(s32) asm("YS__OBJ__is_exist");
 void func_001bc778(void*) asm("func_001bc778");
@@ -611,7 +611,7 @@ s32 YS__SPECIAL_COMMAND___check(S* p, void* a1, void* a2) {
     switch (p->type) {
     case 1: YS__COMMAND_MENU__make_by_table(a2, D_0036e490, 3, 0); break;
     case 2: return YS__SPECIAL_COMMAND__make_skateboard_menu(p, a1, a2);
-    case 3: YS__COMMAND_MENU__make_by_table(a2, D_01d5ba58, 3, 0); break;
+    case 3: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_table, 3, 0); break;
     case 4: YS__COMMAND_MENU__make_by_table(a2, D_0036e4e0, 2, 0); break;
     case 5: YS__COMMAND_MENU__make_by_table(a2, D_0036e4e8, 3, 0); break;
     case 6: YS__COMMAND_MENU__make_by_table(a2, D_0036e4f8, 1, 0); break;
@@ -650,11 +650,11 @@ s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c)
 // 001d4bb8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d4bb8 {
 void YS__SPECIAL_COMMAND__set_entry_488(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__SPECIAL_COMMAND__set_entry_488");
-extern u8 D_01d5ba58 asm("D_01d5ba58");
+extern u8 ys_special_command_table asm("ys_special_command_table");
 void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__SPECIAL_COMMAND__set_entry_488");
 void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
-    r15 = (u32)&D_01d5ba58;
+    r15 = (u32)&ys_special_command_table;
     r4 = (u32)(r4 << 2);    r14 = (u32)((s32)0u + (488));
     r4 = (u32)(r4 + r15);
     ((U1d3c08SpecialEntry*)r4)->field_0 = (u16)r14;

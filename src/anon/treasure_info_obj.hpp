@@ -48,7 +48,7 @@ struct TreasurePrizeEntry {
     u8 pad_19c[0x40];
 };
 
-// dk::TREASURE_INFO manager (18320 bytes, pointer in D_00347d64).
+// dk::TREASURE_INFO manager (18320 bytes, pointer in dk_treasure_info_manager).
 struct TreasureInfoMgr {
     void* vtable;           // 0x0000
     u8 pad_4[8];

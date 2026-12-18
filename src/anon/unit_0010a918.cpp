@@ -14,7 +14,7 @@
 #include "../yasui/libys/progress.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
-extern u32 SR_00340ed4 asm("D_00340ed4");
+extern u32 SR_00340ed4 asm("kn_vu1draw_pass_id");
 
 // 0010a918 (from src/anon/batch_w1980_nsa.cpp)
 namespace n0010a918 {
@@ -157,11 +157,11 @@ u32 get_global_34ed4(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_34ed4
 
 // 0010abb8 (from src/anon/tiny_more3.cpp)
 namespace n0010abb8 {
-extern u32 D_00340ed4 asm("D_00340ed4");
+extern u32 kn_vu1draw_pass_id asm("kn_vu1draw_pass_id");
 // 00102fa0: moved to src/common/title.cpp
 
 u32 get_and_set_global_34ed4(u32 a0,u32 a1,u32 a2,u32 a3) asm("get_and_set_global_34ed4");
-u32 get_and_set_global_34ed4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 old=D_00340ed4; D_00340ed4=a0; return old; }
+u32 get_and_set_global_34ed4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 old=kn_vu1draw_pass_id; kn_vu1draw_pass_id=a0; return old; }
 }  // namespace n0010abb8
 
 // 0010abc8 (from src/anon/batch_w3.cpp)

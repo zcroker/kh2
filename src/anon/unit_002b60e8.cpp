@@ -144,7 +144,7 @@ u32 func_002537c8(u32) asm("func_002537c8");
 void func_0023fa08(void*, u32) asm("func_0023fa08");
 void func_0028b8e0(void*, u32) asm("func_0028b8e0");
 extern void* D_0035f674 asm("D_0035f674");
-extern u8 D_0035f3a8 asm("D_0035f3a8");
+extern u8 lead_data_layfile asm("lead_data_layfile");
 /*TARGET 002b63a8*/
 void CmSLBase_SetLeadData() asm("_ZN2Tz8CmSLBase11SetLeadDataEv");
 void CmSLBase_SetLeadData() {
@@ -154,7 +154,7 @@ void CmSLBase_SetLeadData() {
     D_0035f674 = s0;
 
     u32 s0i = func_002537c8(1);
-    func_0023fa08(&D_0035f3a8, s0i);
+    func_0023fa08(&lead_data_layfile, s0i);
     func_0028b8e0(D_0035f674, s0i);
 }
 }  // namespace n002b63a8

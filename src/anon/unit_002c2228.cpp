@@ -70,21 +70,21 @@ void worldmap__BG__hideObj(u32 a0) {
 
 // ---- 002c22a8 from src/anon/tiny.cpp
 namespace n002c22a8 {
-extern u32 D_01e2bd00 asm("D_01e2bd00");
+extern u32 worldmap_key_table asm("worldmap_key_table");
 void worldmap__Key__setTable(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23worldmap__Key__setTablejjjj");
 void worldmap__Key__setTable(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01e2bd00 = (u32)a0;
+    worldmap_key_table = (u32)a0;
 }
 }  // namespace n002c22a8
 
 // ---- 002c22b8 from src/anon/batch_w16.cpp
 namespace n002c22b8 {
 u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
-extern u32* D_01e2bd00 asm("D_01e2bd00");
+extern u32* worldmap_key_table asm("worldmap_key_table");
 extern u8 D_00324bb0 asm("D_00324bb0");
 u8 worldmap__Key__get(u32 a) asm("worldmap__Key__get");
 u8 worldmap__Key__get(u32 a) {
-    u32* p = D_01e2bd00;
+    u32* p = worldmap_key_table;
     return bsearch(a, ((WmKeyTable*)p)->entries, ((WmKeyTable*)p)->count, 16, &D_00324bb0);
 }
 }  // namespace n002c22b8
@@ -309,7 +309,7 @@ extern u8 D_0035ebb8[] asm("D_0035ebb8");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 tz_lay_seq_vtable[] asm("tz_lay_seq_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
-extern u8* D_00361c10 asm("D_00361c10");
+extern u8* dk_wm_landing_instance asm("dk_wm_landing_instance");
 void func_0031a838(void*) asm("func_0031a838");
 void zero_one_word(void*) asm("zero_one_word");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
@@ -385,7 +385,7 @@ void func_002c26f8(WmLanding* t)
     u8* m2 = t->obj_3550;
     *(u32*)m2 = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)m2)->flags);
     *(u32*)m2 = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)m2)->seq);
-    ((DkSpriteMessage*)m2)->text = 0; D_00361c10 = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
+    ((DkSpriteMessage*)m2)->text = 0; dk_wm_landing_instance = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
     pad_set_button_map(3);
     func_002c5f48();
 }
@@ -400,7 +400,7 @@ extern u8 D_0035ebb8[] asm("D_0035ebb8");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 tz_lay_seq_vtable[] asm("tz_lay_seq_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
-extern u8* D_00361c10 asm("D_00361c10");
+extern u8* dk_wm_landing_instance asm("dk_wm_landing_instance");
 void func_0031a838(void*) asm("func_0031a838");
 void zero_one_word(void*) asm("zero_one_word");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
@@ -476,7 +476,7 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
     u8* m2 = t->obj_3550;
     *(u32*)m2 = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)m2)->flags);
     *(u32*)m2 = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)m2)->seq);
-    ((DkSpriteMessage*)m2)->text = 0; D_00361c10 = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
+    ((DkSpriteMessage*)m2)->text = 0; dk_wm_landing_instance = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
     pad_set_button_map(3);
     func_002c5f48();
 }
@@ -490,7 +490,7 @@ extern u8 dk_wm_landing_vtable[] asm("dk_wm_landing_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
-extern u8* D_00361c10 asm("D_00361c10");
+extern u8* dk_wm_landing_instance asm("dk_wm_landing_instance");
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__WM_TOTAL_INFO__start() asm("dk__WM_TOTAL_INFO__start");
 void YI_SEQUENCE_D1(u8*) asm("_ZN2YI8SEQUENCED1Ev");
@@ -505,7 +505,7 @@ static inline void body(WmLanding* t) __attribute__((always_inline));
 static inline void body(WmLanding* t)
 {
     *(u8**)&t->vtable = dk_wm_landing_vtable;
-    if (D_00361c10 == (u8*)t) D_00361c10 = 0;
+    if (dk_wm_landing_instance == (u8*)t) dk_wm_landing_instance = 0;
     dk__WM_TOTAL_INFO__start();
     *(u8**)t->obj_3550 = dk_sprite_vtable;
     YI_SEQUENCE_D1((u8*)&((DkSprite*)t->obj_3550)->seq);

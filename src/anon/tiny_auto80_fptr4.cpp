@@ -182,7 +182,7 @@ extern u8 D_00375540;
 extern u8 D_00375818;
 extern u8 friend_table;
 extern u8 D_01d5ba20;
-extern u8 D_01d9e348;
+extern u8 ryj_pax_list;
 extern u8 ppp_part_matrix;
 
 // 00102f80: moved to src/common/title.cpp

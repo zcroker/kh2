@@ -61,7 +61,7 @@ U1DDCF0_CHECK(U1DDCF0_PaxUser, effect, 0x40);
 U1DDCF0_CHECK(U1DDCF0_PaxUser, entry, 0x44);
 U1DDCF0_CHECK(U1DDCF0_PaxUser, next, 0x60);
 
-// PAX manager (global list at D_01d9e348).
+// PAX manager (global list at ryj_pax_list).
 struct U1DDCF0_PaxManager {
     u8 pad_0[0xc];
     u32 users;              // 0x0c head of the user list

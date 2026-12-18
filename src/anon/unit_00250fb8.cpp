@@ -1125,7 +1125,7 @@ s32 func_001a6d08(s16) asm("func_001a6d08");
 union P252 { s16* p; u32 u; s16 h; };
 extern P252 D_0035ee9c asm("D_0035ee9c");
 extern s16 D_0035eea0 asm("D_0035eea0");
-extern u16* D_0035ee90[] asm("D_0035ee90");
+extern u16* alca_table[] asm("alca_table");
 extern s16 D_003726a8[] asm("D_003726a8");
 /*TARGET 002529a8*/
 void Tz__ALCA__SetLayList(void) asm("Tz__ALCA__SetLayList");
@@ -1137,7 +1137,7 @@ void Tz__ALCA__SetLayList(void) {
     s32 n = 1;
     for (i = 0; i < 3; i++) {
         if (func_001a6d08(D_003726a8[i])) {
-            u16* t = D_0035ee90[i];
+            u16* t = alca_table[i];
             D_0035ee9c.p[n++] = t[0];
             D_0035ee9c.p[n++] = t[2];
             D_0035ee9c.p[n++] = t[1];
@@ -1221,7 +1221,7 @@ namespace n00252c20 {
 
 // --- 00252c20
 extern u32 alca_layout asm("alca_layout");
-extern u8* D_0035ee90[] asm("D_0035ee90");
+extern u8* alca_table[] asm("alca_table");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_0023f100(u32) asm("func_0023f100");
 s32 func_0023f0c0(u32) asm("func_0023f0c0");
@@ -1235,7 +1235,7 @@ void func_0023f108(u32) asm("func_0023f108");
 void Tz__ALCA__Control(void) asm("Tz__ALCA__Control");
 void Tz__ALCA__Control(void) {
     s32 n = func_00287bc0();
-    s16 id = ((U250AlcaEntry*)D_0035ee90[n - 1])->field_4;
+    s16 id = ((U250AlcaEntry*)alca_table[n - 1])->field_4;
     if (func_0023f100(alca_layout) == -1) {
         Tz__ALCA__SetNextLay();
         Tz__ALCA__ChgMode();
@@ -1275,7 +1275,7 @@ void Tz__ALCA__SetNextLay(void)
 // 00252d88 (was src/anon/batch_w89.cpp)
 namespace n00252d88 {
 extern void* alca_layout asm("alca_layout");
-extern s16* D_0035ee90[3] asm("D_0035ee90");
+extern s16* alca_table[3] asm("alca_table");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0023f0c0(void*) asm("func_0023f0c0");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -1291,7 +1291,7 @@ void Tz__ALCA__ChgMode(void) {
         else {
             idx = -1;
             for (s32 i = 0; i < 3; i++) {
-                s16* p = D_0035ee90[i];
+                s16* p = alca_table[i];
                 for (s32 j = 0; j < 3; j++) {
                     if (v == p[j]) { idx = i + 1; break; }
                 }

@@ -18,9 +18,9 @@ void draw_buffers_reset(void);
 }
 extern void* D_0033cc78[5];
 extern u8 D_00340ed0[3];
-extern s32 D_00340ed4;
+extern s32 kn_vu1draw_pass_id;
 extern u8 kn_vu1draw_context[];
-// Runs the scene passes over the four draw lists (pass id in D_00340ed4).
+// Runs the scene passes over the four draw lists (pass id in kn_vu1draw_pass_id).
 void ctarget0_0010a618(void);  // 0010a618: moved to src/anon/unit_00109c30.cpp
 
 extern "C" {
@@ -237,7 +237,7 @@ struct ReqObj { u32 f0; u32 f4; u32 f8; u32 f12; };
 struct SysA { u32 f0; u32 f4; };
 struct Tbl16 { u8 pad[16]; u16 v[1]; };
 extern "C" {
-extern u8 D_0035f4f8;
+extern u8 chg_party_request_flag;
 extern void* chg_member_member;
 void* func_001a8bd0(s32);
 void func_00170320(s32);
@@ -249,7 +249,7 @@ ReqObj* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
 u32 func_001a8c10(void*, s32);
 u32 func_0017e668(u32);
 void func_00293b08(void);
-// Starts the party-change request once (flag D_0035f4f8) when the slot setup differs.
+// Starts the party-change request once (flag chg_party_request_flag) when the slot setup differs.
 u8 Tz__ChgMember__ChkChangeMember(void);  // 0x00293948: definition moved into src/anon/unit_00292e60.cpp
 }
 

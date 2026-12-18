@@ -554,22 +554,22 @@ namespace src16 {
 struct W254PE { s32 key; u8 pad[16]; };
 
 struct W254Pool { W254PE e[128]; s32 idx[128]; s32 count; };
-extern W254Pool D_01c60d50 asm("D_01c60d50");
+extern W254Pool ys_target_pool asm("ys_target_pool");
 
 
 static inline __attribute__((always_inline)) W254PE* w254_next(W254PE* prev) {
-    W254PE* cur = D_01c60d50.e;
+    W254PE* cur = ys_target_pool.e;
     if (prev) cur = prev + 1;
-    while (cur < &D_01c60d50.e[128]) {
-        s32 i = cur - D_01c60d50.e;
+    while (cur < &ys_target_pool.e[128]) {
+        s32 i = cur - ys_target_pool.e;
         s32 j;
-        for (j = 0; j < D_01c60d50.count; j++) {
-            if (D_01c60d50.idx[j] == i) {
+        for (j = 0; j < ys_target_pool.count; j++) {
+            if (ys_target_pool.idx[j] == i) {
                 cur++;
                 break;
             }
         }
-        if (j == D_01c60d50.count) return cur;
+        if (j == ys_target_pool.count) return cur;
     }
     return 0;
 }}

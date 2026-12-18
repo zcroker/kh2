@@ -370,7 +370,7 @@ extern W78E6 D_00373e30[];
 
 // ---- c7
 extern "C" {
-extern u8 D_0035f3a8;
+extern u8 lead_data_layfile;
 u32 func_0023f948(void*, u32);
 u32 func_0023f908(void*, u32);
 void Tz__Layout__create(u32, u32, u32, u32, u32, u32);

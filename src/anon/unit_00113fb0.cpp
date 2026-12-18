@@ -421,11 +421,11 @@ u32 kn_friend_save_ram_ability2index(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00114620 (was src/naka/libkn/ability.cpp)
 namespace kn { // method 00114620
-extern u8 D_00345d40 asm("D_00345d40");
+extern u8 ability_item_table asm("ability_item_table");
 /*TARGET 00114620*/
 u32 AbilityInfo::ability2item(s32 a0) {
     u32 t6 = 0;
-    u8* abilityItemEntry = &D_00345d40;
+    u8* abilityItemEntry = &ability_item_table;
     while (1) {
         u32 ability = ((AbilityItemEntry*)abilityItemEntry)->ability;
         if (ability == (u32)a0) {
@@ -443,12 +443,12 @@ u32 AbilityInfo::ability2item(s32 a0) {
 
 // 00114658 (gap function, not written before)
 namespace g00114658 {
-extern u8 D_00345d40 asm("D_00345d40");
+extern u8 ability_item_table asm("ability_item_table");
 /*TARGET 00114690*/
 s32 func_00114658(u32 a0) asm("func_00114658");
 s32 func_00114658(u32 a0) {
     u32 t6 = 0;
-    u8* abilityItemEntry = &D_00345d40;
+    u8* abilityItemEntry = &ability_item_table;
     while (1) {
         u32 ability = ((AbilityItemEntry*)abilityItemEntry)->ability;
         if (ability == a0) {
@@ -466,12 +466,12 @@ s32 func_00114658(u32 a0) {
 
 // 00114690 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00114690 {
-extern u8 D_00345d40 asm("D_00345d40");
+extern u8 ability_item_table asm("ability_item_table");
 /*TARGET 00114690*/
 s32 kn_ability_info_ability2index(u32 a0) asm("_Z29kn_ability_info_ability2indexj");
 s32 kn_ability_info_ability2index(u32 a0) {
     u32 t6 = 0;
-    u8* abilityItemEntry = &D_00345d40;
+    u8* abilityItemEntry = &ability_item_table;
     while (1) {
         u32 ability = ((AbilityItemEntry*)abilityItemEntry)->ability;
         if (ability == a0) {
@@ -489,12 +489,12 @@ s32 kn_ability_info_ability2index(u32 a0) {
 
 // 001146c8 (gap function, not written before)
 namespace g001146c8 {
-extern u8 D_00345d40 asm("D_00345d40");
+extern u8 ability_item_table asm("ability_item_table");
 /*TARGET 00114690*/
 s32 func_001146c8(u32 a0) asm("func_001146c8");
 s32 func_001146c8(u32 a0) {
     u32 t6 = 0;
-    u8* abilityItemEntry = &D_00345d40;
+    u8* abilityItemEntry = &ability_item_table;
     while (1) {
         u32 item = ((AbilityItemEntry*)abilityItemEntry)->item;
         if (item == a0) {
@@ -512,12 +512,12 @@ s32 func_001146c8(u32 a0) {
 
 // 00114700 (gap function, not written before)
 namespace g00114700 {
-extern u8 D_00345d40 asm("D_00345d40");
+extern u8 ability_item_table asm("ability_item_table");
 /*TARGET 00114690*/
 s32 func_00114700(u32 a0) asm("func_00114700");
 s32 func_00114700(u32 a0) {
     u32 t6 = 0;
-    u8* abilityItemEntry = &D_00345d40;
+    u8* abilityItemEntry = &ability_item_table;
     while (1) {
         u32 item = ((AbilityItemEntry*)abilityItemEntry)->item;
         if (item == a0) {
@@ -535,11 +535,11 @@ s32 func_00114700(u32 a0) {
 
 // 00114738 (was src/naka/libkn/ability.cpp)
 namespace kn { // method 00114738
-extern u8 D_00345d40 asm("D_00345d40");
+extern u8 ability_item_table asm("ability_item_table");
 /*TARGET 00114738*/
 s32 AbilityInfo::item2index(s32 a0) {
     u32 t6 = 0;
-    u8* abilityItemEntry = &D_00345d40;
+    u8* abilityItemEntry = &ability_item_table;
     while (1) {
         u32 item = ((AbilityItemEntry*)abilityItemEntry)->item;
         if (item == (u32)a0) {

@@ -212,7 +212,7 @@ u32 sceVu0RotMatrix(u32 a0, u32 a1, void* a2);
 
 f32 kn__FMatrix__determinant33(void* a0);
 
-extern u32 D_00347930;
+extern u32 kn_model_obj_list;
 
 u32 slist_remove_node(u32 a0, u32 a1);
 
@@ -2558,9 +2558,9 @@ u32 bar_count_type(...);
 
 extern u32 D_0035ebe8;
 
-extern u32 D_0035ebec;
+extern u32 save_stack_count;
 
-extern u32 D_0035ebf0;
+extern u32 save_stack_table;
 
 extern u32 D_0035ec84;
 
@@ -2608,7 +2608,7 @@ u32 SOUND__isPlaySe(u32 a0);
 
 extern s32 D_0035ece0;
 
-extern u8 D_0035f3a8;
+extern u8 lead_data_layfile;
 
 u32 submenu_find_entry_by_id(void);
 
@@ -2945,7 +2945,7 @@ extern u32 cm_top_list_buffer;
 
 u32 func_0028d8c0(...);
 
-extern u32 D_0035f088;
+extern u32 pause_fade_sprite;
 
 extern u32 pause_layout;
 
@@ -3537,9 +3537,9 @@ void Tz__CmGra__PauseThread(u32);
 
 extern u32 simple_stat_sprite;
 
-extern s8 D_0035f24c;
+extern s8 simple_stat_index;
 
-extern u8 D_00374050;
+extern u8 simple_stat_table;
 
 extern u32 gumi_game_over_layout;
 
@@ -4282,7 +4282,7 @@ void func_002b5a20();
 
 void func_002b5af0(void);
 
-extern void* D_0035f690[];
+extern void* cm_sl_list_sprites[];
 
 void func_0028b788(void* a0);
 
@@ -4450,7 +4450,7 @@ void dk__WM_LANDING__create(u32, u32, u32);
 
 void func_002cac40(u32);
 
-extern u32 D_00361c10;
+extern u32 dk_wm_landing_instance;
 
 u32 func_001b8958(u32);
 
@@ -4492,7 +4492,7 @@ void dk__WM_GLANDING__WM_GLANDING(u32);
 
 void dk__WM_GLANDING__create(u32, u32, u32);
 
-extern u32 D_00361e28;
+extern u32 dk_wm_glanding_instance;
 
 void func_002cb160(u32);
 

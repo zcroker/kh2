@@ -762,7 +762,7 @@ end:
 
 // 0028a5a8 (was src/anon/batch_w2415.cpp)
 namespace n0028a5a8 {
-// 002c29d8: large constructor (vtable stores, member ctors, D_00361c10 = this).
+// 002c29d8: large constructor (vtable stores, member ctors, dk_wm_landing_instance = this).
 struct W1610Lc { s16 cur; u8 p2[2]; s16 vis; u8 p6[12]; s16 top; u8 p20[2]; s16 n; s16 cols; s16 rows; s16 step; u8 p30[6]; u8 wrap; u8 grid; u8 p38; u8 on; };
 struct W1610Pd { u8 p0[8]; u64 rep; u8 p16[8]; u64 trg; };
 // 0x002c29d8: definition moved into src/anon/unit_002c2228.cpp

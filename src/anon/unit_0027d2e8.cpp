@@ -471,7 +471,7 @@ extern Heap20* dk_obj2d_heap asm("dk_obj2d_heap");
 extern void* dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern void* simple_stat_sprite asm("simple_stat_sprite");
 extern u8* simple_stat_work asm("simple_stat_work");
-extern u8 D_0035f24c asm("D_0035f24c");
+extern u8 simple_stat_index asm("simple_stat_index");
 extern u8 D_0035f24d asm("D_0035f24d");
 extern u8 D_0035f24e asm("D_0035f24e");
 void func_00239700(void*) asm("func_00239700");
@@ -497,7 +497,7 @@ void Tz__SimpleStat__Init(void) {
         q += 5116;
     }
     simple_stat_work = arr;
-    D_0035f24c = 0xff;
+    simple_stat_index = 0xff;
     D_0035f24d = 0xff;
     D_0035f24e = 0xff;
 }
@@ -536,7 +536,7 @@ struct Group {
 };
 extern Poly* simple_stat_sprite asm("simple_stat_sprite");
 extern Group* simple_stat_work asm("simple_stat_work");
-extern s8 D_0035f24c asm("D_0035f24c");
+extern s8 simple_stat_index asm("simple_stat_index");
 extern s8 D_0035f24d asm("D_0035f24d");
 extern s8 D_0035f24e asm("D_0035f24e");
 /*TARGET 0027dd18*/
@@ -544,7 +544,7 @@ void Tz__SimpleStat__Exit(void) asm("Tz__SimpleStat__Exit");
 void Tz__SimpleStat__Exit(void) {
     if (simple_stat_sprite) { delete simple_stat_sprite; simple_stat_sprite = 0; }
     if (simple_stat_work) { delete[] simple_stat_work; simple_stat_work = 0; }
-    D_0035f24c = -1;
+    simple_stat_index = -1;
     D_0035f24d = -1;
     D_0035f24e = -1;
 }
@@ -605,12 +605,12 @@ extern s32 cm_top_party_info asm("cm_top_party_info");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern W1714Obj* simple_stat_sprite asm("simple_stat_sprite");
 extern W1714Panel* simple_stat_work asm("simple_stat_work");
-extern s8 D_0035f24c asm("D_0035f24c");
+extern s8 simple_stat_index asm("simple_stat_index");
 extern s8 D_0035f24d asm("D_0035f24d");
 extern s8 D_0035f24e asm("D_0035f24e");
 extern const s32 D_00374044 asm("D_00374044");
 extern const s32 D_00374048 asm("D_00374048");
-extern const W1714Pos D_00374050[] asm("D_00374050");
+extern const W1714Pos simple_stat_table[] asm("simple_stat_table");
 extern const s16 D_00374060[] asm("D_00374060");
 extern const u16 D_00374070[] asm("D_00374070");
 
@@ -638,7 +638,7 @@ void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) {
     mp = 0xb9fe;
     g99 = 99;
     Tz__SimpleStat__isExist();
-    D_0035f24c = layout;
+    simple_stat_index = layout;
     D_0035f24d = style;
     D_0035f24e = type;
     if (type == 4) {
@@ -647,13 +647,13 @@ void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) {
         count = 1;
     }
     func_0028d8c0(simple_stat_sprite, 0x753b, D_0035ef68, D_0035ef64, camp_menu_lay,
-                  D_00374050[D_0035f24c].x, D_00374050[D_0035f24c].z, 0);
+                  simple_stat_table[simple_stat_index].x, simple_stat_table[simple_stat_index].z, 0);
     h = func_0023aa78(simple_stat_sprite->seq);
     w = func_0023aa98(simple_stat_sprite->seq);
     for (i = 0; i < count; i++) {
         func_0028d980(&simple_stat_work[i], 0x753c, D_0035ef68, D_0035ef64, camp_menu_lay,
                       (D_0035f24d != 5) ? D_00374044 : D_00374048, -1, -1, 0);
-        if (D_0035f24c == 0) {
+        if (simple_stat_index == 0) {
             y = 0;
             x = w * (count - i);
         } else {

@@ -123,18 +123,18 @@ u64 kn__IKAdjust__is_terminator(u32 a0) {
 
 // 0011c240 (gap function, not written before)
 namespace g0011c240 {
-extern u32* D_00347930 asm("D_00347930");
+extern u32* kn_model_obj_list asm("kn_model_obj_list");
 // Walks the live-object list to its end.
 void func_0011c240(void) asm("func_0011c240");
 void func_0011c240(void) {
-    u32* p = D_00347930;
+    u32* p = kn_model_obj_list;
     while (p) p = (u32*)*p;
 }
 }  // namespace g0011c240
 
 // 0011c278 (gap function, not written before)
 namespace g0011c278 {
-extern u32 D_00347930 asm("D_00347930");
+extern u32 kn_model_obj_list asm("kn_model_obj_list");
 // C2 copy of the object init at 0x11c2d0.
 void func_0011c278(KnModelObj* a0) asm("func_0011c278");
 void func_0011c278(KnModelObj* a0) {
@@ -154,9 +154,9 @@ void func_0011c278(KnModelObj* a0) {
     a0->next_in_model = 0;
     a0->data_list = 0;
 
-    u32 next = D_00347930;
+    u32 next = kn_model_obj_list;
     a0->next = next;
-    D_00347930 = (u32)a0;
+    kn_model_obj_list = (u32)a0;
 
     a0->field_108 = 0;
     a0->field_10c = 0;
@@ -188,9 +188,9 @@ void obj_clear_16_onwards(KnModelObj* a0) {  // obj_clear_16_onwards
     a0->next_in_model = 0;
     a0->data_list = 0;
 
-    u32 next = D_00347930;
+    u32 next = kn_model_obj_list;
     a0->next = next;
-    D_00347930 = (u32)a0;
+    kn_model_obj_list = (u32)a0;
 
     a0->field_108 = 0;
     a0->field_10c = 0;
@@ -273,7 +273,7 @@ void kn__ModelObj__unlink(KnModelObj* a0) {
     u8* s0 = (u8*)a0;
     slist_remove_node((u32)a0->model, (u32)s0);
 
-    u8* t7 = (u8*)D_00347930;
+    u8* t7 = (u8*)kn_model_obj_list;
     u8* t5 = 0;
 
     if (t7 != 0 && t7 != s0) {
@@ -289,7 +289,7 @@ void kn__ModelObj__unlink(KnModelObj* a0) {
     if (t5 != 0) {
         *(u32*)t5 = *(u32*)s0;
     } else {
-        D_00347930 = *(u32*)s0;
+        kn_model_obj_list = *(u32*)s0;
     }
 }
 }  // namespace n0011c438

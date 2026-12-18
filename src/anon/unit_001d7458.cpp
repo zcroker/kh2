@@ -301,21 +301,21 @@ void YS__HE_COLOSSEUM__Start(void) {
 
 // 001d7970 (from src/anon/tiny.cpp)
 namespace n001d7970 {
-extern u32 D_01d5ba9c asm("D_01d5ba9c");
+extern u32 ys_stop_kind_table asm("ys_stop_kind_table");
 void sys_table_set_stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_stop");
 void sys_table_set_stop(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d5ba9c = (u32)a0;
+    ys_stop_kind_table = (u32)a0;
 }
 } // n001d7970
 
 // 001d7980 (from src/anon/batch_w20.cpp)
 namespace n001d7980 {
 u8 bsearch(u32, u8*, u32, u32, void*) asm("bsearch");
-extern u8* D_01d5ba9c asm("D_01d5ba9c");
+extern u8* ys_stop_kind_table asm("ys_stop_kind_table");
 extern u8 D_003218b8[] asm("D_003218b8");
 u8 YS__STOP__get_kind_data(u32 a) asm("YS__STOP__get_kind_data");
 u8 YS__STOP__get_kind_data(u32 a) {
-    u8* t = D_01d5ba9c;
+    u8* t = ys_stop_kind_table;
     return bsearch(a, ((YsStopKindTable*)t)->entries, ((YsStopKindTable*)t)->count, 4, D_003218b8);
 }
 } // n001d7980

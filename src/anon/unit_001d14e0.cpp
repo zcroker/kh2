@@ -914,21 +914,21 @@ void YS__MISSION2D__update_peak(M2D* o, s32 v)
 
 // ---- 001d2298 from src/anon/tiny.cpp
 namespace n001d2298 {
-extern u32 D_01d5ba00 asm("D_01d5ba00");
+extern u32 item_stat_table asm("item_stat_table");
 void sys_table_set_item_stat(u32 value, u32 a1, u32 a2, u32 a3) asm("_Z23sys_table_set_item_statjjjj");
 void sys_table_set_item_stat(u32 value, u32 a1, u32 a2, u32 a3) {
-    D_01d5ba00 = (u32)value;
+    item_stat_table = (u32)value;
 }
 }  // namespace n001d2298
 
 // ---- 001d22a8 from src/anon/batch_w15.cpp
 namespace n001d22a8 {
 u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
-extern u8* D_01d5ba00 asm("D_01d5ba00");
+extern u8* item_stat_table asm("item_stat_table");
 extern u8 D_00321688 asm("D_00321688");
 u8 item_stat_find(u32 a) asm("item_stat_find");
 u8 item_stat_find(u32 a) {
-    SearchTable* t = (SearchTable*)D_01d5ba00;
+    SearchTable* t = (SearchTable*)item_stat_table;
     return bsearch(a, t->entries, t->count, 16, &D_00321688);
 }
 }  // namespace n001d22a8
